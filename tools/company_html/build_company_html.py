@@ -926,7 +926,9 @@ def build(cdir, xlsx=None, root=None):
             body.append(f'<p class="note">{cx.cell_html(s["intro"])}</p>')
         for blk in s.get('blocks', []):
             body.append(render_block(cx, blk, cfg, root))
-        secs.append(f'<section id="{s["id"]}"><h2>{esc(s["title"])}</h2>{"".join(body)}</section>')
+        # 頂層 "unlisted": true（可選）：未上市、無市場價格的模型，估值章帶 data-unlisted="1"（規格 J 節 a；check_layout_v13.py 據此豁免 G、H 與反向 DCF 章）。未設此鍵時輸出逐位元組不變。
+        flag = ' data-unlisted="1"' if (s['id'] == 'valuation' and cfg.get('unlisted') is True) else ''
+        secs.append(f'<section id="{s["id"]}"{flag}><h2>{esc(s["title"])}</h2>{"".join(body)}</section>')
     hero_html = render_hero(cx, cfg['hero']) if cfg.get('hero') else ''
     toc = ''.join(f'<a href="#{s["id"]}">{esc(s["title"])}</a>' for s in cfg['sections'])
     # 外部稽核優化 W3-6（2026-11-23）：Sens 頁有 build_id 列、而頁面內文沒有帶出同一字串時，在頁尾補上（治理核對要求 README、Sens、HTML 三處相同）。
