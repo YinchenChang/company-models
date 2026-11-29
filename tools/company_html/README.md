@@ -59,6 +59,8 @@ Excel 是計算事實的來源；HTML 只負責呈現，給 Andy 與投資處同
 
 - 頂層 `"layout": "v1.3"`（可選，2026-11-14，首例 CoreWeave v5.0.2）：產生器與 `check_company_html.py` 改依 v1.3 章節順序檢查（`thesis → valuation → sens → revdcf → pl → drivers →` 個別模組 0 到多個（id 自訂）`→ recon → status`；函式 `v13_order_error`）。未設此鍵的公司沿用七章順序，輸出逐位元組不變。
 
+- 頂層 `"unlisted": true`（可選，2026-11-29，AI實體應用 11-23 經 `交流/` 提出）：未上市、無市場價格的模型，估值章輸出 `<section id="valuation" data-unlisted="1">`（版面規格 J 節 a）；`check_layout_v13.py` 據此不檢查 G、H，估值章免圖，且開頭章節不含 `revdcf`（設此鍵的公司須自行拿掉 `revdcf` 章或改為個別模組）。只接受布林值 true；未設此鍵的公司輸出逐位元組不變。已上市但未建目標價的模型（J 節 b，`data-novaluation`）不適用此鍵。
+
 ## 橫幅的共用提示（外部稽核優化第三波，2026-11-23）
 `render_hero` 會先呼叫 `hero_w3`，由 xlsx 判斷後自動加上以下內容，各家 `html.json` 不必改；判斷不成立時輸出與原本逐位元組相同。
 - **未調整的 Comparable 格**（W3-1）：Val 頁有「Comparable 目標價（相對倍數調整後）」列，且橫幅某格的主值指向未調整的 Comparable 列時，該格標籤加「〔未調整，不進加權〕」，副值並列「相對倍數調整後（進加權）」的值；兩值相同（調整係數為一）時只在標籤說明。沒有調整後列的模型（Comparable 直接進加權）不動。
