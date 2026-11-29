@@ -1,0 +1,37 @@
+{
+ "company": "小鵬汽車 XPeng",
+ "ticker": "9868.HK",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "汽車銷售（Vehicle sales）",
+   "label": "汽車銷售營收",
+   "period": "FY2025",
+   "value": 68378.92,
+   "unit": "RMB m",
+   "source": "公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/"
+  },
+  {
+   "name": "服務及其他（Services and others）",
+   "label": "服務及其他營收",
+   "period": "FY2025",
+   "value": 8340.822,
+   "unit": "RMB m",
+   "source": "公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "服務及其他（Services and others）",
+   "labels": [
+    "服務及其他：既有業務（子列）",
+    "服務及其他：人形機器人 IRON（命題子列）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：子列合計 − 服務及其他（應為 0）"
+ ],
+ "note": "公司為單一營運分部，營收分類為汽車銷售、服務及其他（季度與年度業績新聞稿）；PL 頁營收列直接用這兩類，Hist 頁（FY2023–FY2025）與 Q 頁（Q3'25、2026 前三季）另有分部合計核對。人形機器人 IRON 尚無營收，公司未揭露未來列報位置，暫列為服務及其他之下的命題子列（FY2026 以前為 0）"
+}

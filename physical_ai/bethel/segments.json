@@ -1,0 +1,53 @@
+{
+ "company": "bethel",
+ "ticker": "603596.SS",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "機械制動產品",
+   "label": "機械制動產品營收",
+   "period": "FY2025",
+   "value": 5170.247,
+   "unit": "百萬元",
+   "source": "公司 2025 年年度報告（巨潮資訊網 2026-03-28）https://static.cninfo.com.cn/finalpage/2026-03-28/1225048434.PDF"
+  },
+  {
+   "name": "智能電控產品",
+   "label": "智能電控產品營收",
+   "period": "FY2025",
+   "value": 5855.054,
+   "unit": "百萬元",
+   "source": "公司 2025 年年度報告（巨潮資訊網 2026-03-28）https://static.cninfo.com.cn/finalpage/2026-03-28/1225048434.PDF"
+  },
+  {
+   "name": "機械轉向產品",
+   "label": "機械轉向產品營收",
+   "period": "FY2025",
+   "value": 573.716,
+   "unit": "百萬元",
+   "source": "公司 2025 年年度報告（巨潮資訊網 2026-03-28）https://static.cninfo.com.cn/finalpage/2026-03-28/1225048434.PDF"
+  },
+  {
+   "name": "其他（其他主營＋其他業務收入）",
+   "label": "其他營收（其他主營＋其他業務收入）",
+   "period": "FY2025",
+   "value": 415.063,
+   "unit": "百萬元",
+   "source": "公司 2025 年年度報告（巨潮資訊網 2026-03-28）https://static.cninfo.com.cn/finalpage/2026-03-28/1225048434.PDF"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "智能電控產品",
+   "labels": [
+    "其中：既有智能電控（EPB、線控制動 WCBS、ADAS、EPS；已扣 EMB 替代）",
+    "其中：EMB（線控制動命題子列）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：智能電控子列合計 − 智能電控產品（應為 0）"
+ ],
+ "note": "官方分部＝年報「主營業務分產品」四項；其他業務收入併入其他。公司只在年報揭露分產品營收，FY2026 各分部為假設（機械轉向為餘額）；EMB 為智能電控之下的命題子列，歷史未揭露。FY2023 分產品未取得。"
+}

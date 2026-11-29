@@ -1,0 +1,29 @@
+{
+ "company": "理想汽車 Li Auto",
+ "ticker": "2015.HK",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Vehicle sales",
+   "label": "車輛銷售（Vehicle sales）營收",
+   "period": "FY2025",
+   "value": 106683.1,
+   "unit": "百萬人民幣",
+   "source": "公司 2025 年第四季及全年財報新聞稿（SEC 6-K 附件 99.1，2026-03-12）https://www.sec.gov/Archives/edgar/data/1791706/000110465926026803/tm268559d1_ex99-1.htm 營收明細"
+  },
+  {
+   "name": "Other sales and services",
+   "label": "其他銷售及服務（Other sales and services）營收",
+   "period": "FY2025",
+   "value": 5629.4,
+   "unit": "百萬人民幣",
+   "source": "公司 2025 年第四季及全年財報新聞稿（SEC 6-K 附件 99.1，2026-03-12）https://www.sec.gov/Archives/edgar/data/1791706/000110465926026803/tm268559d1_ex99-1.htm 營收明細"
+  }
+ ],
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：交付量 × 每台收入 − 車輛銷售（應為 0）"
+ ],
+ "note": "公司只有一個營運分部；營收固定揭露兩線（車輛銷售、其他銷售及服務），作為營收分部層。命題模組（中國零售 × 份額 × 每台收入）驅動車輛銷售；自駕或軟體沒有單獨揭露的營收，不設子列"
+}
