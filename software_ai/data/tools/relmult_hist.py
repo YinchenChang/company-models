@@ -57,6 +57,16 @@ CUR = {t: "JPY" for t in ["FUJITSU", "NRI", "TIS", "TRENDMICRO", "LYCORP", "BIPR
                           "CYBERAGENT", "RAKUTEN", "ZOZO", "MERCARI", "MONOTARO", "HITACHI"]}
 CUR.update({"NAVER": "KRW", "KAKAO": "KRW"})
 
+# 第二批起（工作單 G11）：每家公司的同業設定放 data/relmult_hist/companies.d/<slug>.json，
+# 格式 {"name": slug, "ticker": 資料代號, "groups": {"all": [...], ...}, "currency": {代號: 幣別（非 USD 者）}}。
+# 一家一檔，平行建置時不必改本檔；與上表同名者以上表為準。
+import glob as _glob
+for _p in sorted(_glob.glob(os.path.join(DATA, "companies.d", "*.json"))):
+    _J = json.load(open(_p, encoding="utf-8"))
+    COMPANIES.setdefault(_J["name"], (_J["ticker"], _J["groups"]))
+    for _t, _c in (_J.get("currency") or {}).items():
+        CUR.setdefault(_t, _c)
+
 
 def q_end(d):
     """對齊到最近的日曆季末（財季末與日曆季末相差 ≤ 約 1 個月）。"""

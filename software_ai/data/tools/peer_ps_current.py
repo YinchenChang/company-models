@@ -17,6 +17,8 @@ DATA = os.path.join(ROOT, "data", "relmult_hist")
 OUT = os.path.join(DATA, "out")
 TARGET = "2026-11-13"
 MIN_PEERS = 2
+FIRST_BATCH = {"accenture", "fujitsu", "nri", "salesforce", "hubspot", "lycorp", "naver", "applovin", "snowflake",
+               "datadog", "palantir", "crowdstrike", "paloalto", "trendmicro"}
 
 spec = importlib.util.spec_from_file_location("relmult_hist", os.path.join(HERE, "relmult_hist.py"))
 RH = importlib.util.module_from_spec(spec); spec.loader.exec_module(RH)
@@ -44,12 +46,51 @@ def db_last_median(name):
     return res
 
 
+def main_company(date, name):
+    """第二批起（工作單 G11）：單一公司、指定價格日。
+    讀 data/relmult_hist/peer_ps.d/<date>/<name>.csv（欄位同 peer_ps_20261113.csv），
+    寫 out/peer_ps_<date>_<name>.json（結構同 peer_ps_20261113.json，只含這一家）。一家一檔，平行建置互不覆寫。"""
+    target = f"{date[:4]}-{date[4:6]}-{date[6:]}"
+    src = os.path.join(DATA, "peer_ps.d", date, name + ".csv")
+    D = {}
+    for r in csv.DictReader(open(src, encoding="utf-8-sig")):
+        ps = r["P/S"].strip()
+        D[r["代號"]] = dict(ps=float(ps) if ps else None, date=r["價格日"], cur=r["幣別"], flag=r["標記"])
+    tk, groups = RH.COMPANIES[name]
+    db = db_last_median(name)
+    co = dict(ticker=tk, own_ps=D.get(tk, {}).get("ps"), groups={})
+    for g, plist in groups.items():
+        used = [(t, D[t]) for t in plist if t in D and D[t]["ps"] is not None]
+        miss = [t for t in plist if t not in D or D[t]["ps"] is None]
+        vals = [x["ps"] for _, x in used]
+        stale = [f"{t}({x['date']})" for t, x in used if x["date"] != target]
+        m = st.median(vals) if len(vals) >= MIN_PEERS else None
+        dbm = db.get(g)
+        co["groups"][g] = dict(peer_median_ps=m, n_peers=len(vals), n_listed=len(plist), missing=miss,
+                               n_stale=len(stale), stale=stale, peers={t: x["ps"] for t, x in used},
+                               db_last_quarter=dbm, change_vs_db=(m / dbm["median"] - 1) if (m and dbm) else None,
+                               note="N/M（有值同業 < %d）" % MIN_PEERS if m is None else "")
+    out = dict(as_of=target, source=f"data/relmult_hist/peer_ps.d/{date}/{name}.csv（Derived）", min_peers=MIN_PEERS,
+               companies={name: co})
+    dst = os.path.join(OUT, f"peer_ps_{date}_{name}.json")
+    json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(dst); print(json.dumps(co, ensure_ascii=False, indent=1))
+
+
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--date"); ap.add_argument("--company"); A = ap.parse_args()
+    if A.date or A.company:
+        if not (A.date and A.company):
+            raise SystemExit("--date YYYYMMDD 與 --company <slug> 須同時給")
+        return main_company(A.date, A.company)
     D = load()
     os.makedirs(OUT, exist_ok=True)
     out = dict(as_of=TARGET, source="data/relmult_hist/peer_ps_20261113.csv（StockAnalysis，WebFetch；Derived）",
                min_peers=MIN_PEERS, companies={})
     for name, (tk, groups) in RH.COMPANIES.items():
+        if not os.path.exists(os.path.join(OUT, name + ".json")) or name not in FIRST_BATCH:
+            continue      # 2026-11-13 檔只含第一批 14 家；第二批起用 --date --company
         db = db_last_median(name)
         co = dict(ticker=tk, own_ps=D.get(tk, {}).get("ps"), groups={})
         for g, plist in groups.items():
