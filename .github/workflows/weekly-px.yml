@@ -67,7 +67,7 @@ jobs:
       - name: 快照重跑（分片 ${{ matrix.shard }}/8）
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 snap ${{ matrix.shard }}/8 | tee /tmp/snap.txt
-          ! grep -E 'FAIL' /tmp/snap.txt
+          if grep -E 'FAIL' /tmp/snap.txt; then exit 1; fi
           mkdir -p /tmp/snapout
           # 快照程式改過的檔（sens.json、coord_alt.json、sens_snapshot.json 等）原樣帶到下一個 job
           git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
@@ -101,7 +101,7 @@ jobs:
       - name: 模型重建
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 build | tee /tmp/wpx_run.txt
-          ! grep -E 'FAIL' /tmp/wpx_run.txt
+          if grep -E 'FAIL' /tmp/wpx_run.txt; then exit 1; fi
           # 第二輪 cascade 必須全部 SAME（順序依賴已收斂）
           test "$(grep -c '^CHANGED' /tmp/wpx/cascade2.txt)" -eq 0
       - name: 地圖換價重抽

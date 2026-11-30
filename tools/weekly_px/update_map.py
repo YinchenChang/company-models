@@ -50,7 +50,7 @@ def main():
     w.writeheader(); w.writerows(rows)
     open(p, "w", encoding="utf-8").write(buf.getvalue())
     last = max(dates)
-    old = sorted({r["ticker"] + "（" + r["date"] + "）" for r in rows if r["date"] < last})   # 收盤缺值、沿用舊收盤者
+    stale = sorted({r["ticker"] + "（" + r["date"] + "）" for r in rows if r["date"] < last})   # 收盤缺值、沿用舊收盤者
     today = (dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y%m%d")
     # 版號
     bx = os.path.join(M, "build_xlsx.py")
@@ -66,7 +66,7 @@ def main():
     s = re.sub(r'^LAST_CLOSE = "[^"]*"', f'LAST_CLOSE = "{last}"', s, count=1, flags=re.M)
     note = (f"上市公司一律用 {last} 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價"
             f"同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）"
-            + (f"；例外：{'、'.join(old)} 當週未取得收盤，沿用括號內日期的收盤" if old else ""))
+            + (f"；例外：{'、'.join(stale)} 當週未取得收盤，沿用括號內日期的收盤" if stale else ""))
     s = re.sub(r'^PRICE_NOTE = \(.*?\)\n', f'PRICE_NOTE = ("{note}")\n', s, count=1, flags=re.M | re.S)
     open(bh, "w", encoding="utf-8").write(s)
     # README 版本列
