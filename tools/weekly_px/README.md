@@ -18,7 +18,7 @@
    換算方法與 px1113、px1120 工作單相同（共識 EPS、rf、β 輸入、預測匯率、營運假設、情境權重、三層基準讀數都不變）。
 3. **掛鉤** `hook.py`：各建置程式在最後 `wb.save` 前一行呼叫 `hook.apply(wb, "<公司>")`。最新收盤與錨點相差在 1e-6 以內時不動任何格（數值與改造前相同；成品只因 build_id 不同而同版重建）。
    錨點對不上（模型改版移動了儲存格）或錨點日後有股票分割時直接報錯，不猜。
-4. **每週流程** `run.sh`：快照重跑（`sens_<公司>.py`、`tools/coord/alt_run.py`）→ `siliconomics/tools/cascade.sh` 兩輪 → HTML → `markets/overview/extract.py`。
+4. **每週流程** `run.sh`：快照重跑（`sens_<公司>.py`、`tools/coord/alt_run.py`）→ `siliconomics/tools/cascade.sh` 三輪（第 1 輪後以 `gov_refresh.py` 更新治理快照） → HTML → `markets/overview/extract.py`。
    地圖：`update_map.py`（prices.csv、版號、說明文字）→ `extract_models.py` → `build_xlsx.py` → `build_html.py`。
 5. **核對** `verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；無 STALE 與錯誤格；收盤與上週比單週變動超過 ±40% 一律停下（錯價或未標記分割；人工確認後把代號加進 `markets/prices/px_move_ok.csv`）；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
 6. **排程**：`.github/workflows/weekly-px.yml`，每週六 06:17（台北）。也可手動觸發（可設 `publish=no` 只跑不發布）。

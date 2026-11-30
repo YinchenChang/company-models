@@ -4,7 +4,7 @@
 #   GitHub Actions 把快照拆成多個分片並行（snap），再在一個 job 做 build。
 # 步驟：
 #   1. 各模型快照重跑（有 sens_<資料夾>.py → 敏感度快照；有 coord_alt.json → tools/coord/alt_run.py）
-#   2. siliconomics/tools/cascade.sh 兩輪（與 CI ai-semis-build 同順序：建檔 → LibreOffice 重算 → 有差異就覆寫 dist）
+#   2. siliconomics/tools/cascade.sh 三輪（第 1 輪後更新治理快照）（與 CI ai-semis-build 同順序：建檔 → LibreOffice 重算 → 有差異就覆寫 dist）
 #   3. 有變動的模型重產 HTML（tools/company_html/build_company_html.py；html.json 沿用已提交版本）
 #   4. markets/overview/extract.py
 # 建置程式在存檔前呼叫 tools/weekly_px/hook.py 換價，所以這裡不直接改任何儲存格。
@@ -43,12 +43,13 @@ if [ "$STEP" != build ]; then
   [ "$STEP" = snap ] && { echo DONE; exit 0; }
 fi
 
-# 2. 兩輪 cascade（第二輪應全部 SAME）
-for r in 1 2; do
+# 2. cascade：第 1 輪換價 → 更新治理快照（gov_snapshot.json，英特爾）→ 第 2 輪帶入快照 → 第 3 輪必須全部 SAME（已收斂）
+for r in 1 2 3; do
   WEEKLY_PX_STRICT=1 bash siliconomics/tools/cascade.sh "$W/c$r" > "$W/cascade$r.txt" 2>&1
   echo "cascade 第 $r 輪：$(grep -c '^CHANGED' "$W/cascade$r.txt") 家變動；$(grep -c 'FAIL' "$W/cascade$r.txt") 家失敗"
+  [ "$r" = 1 ] && python3 tools/weekly_px/gov_refresh.py
 done
-grep 'FAIL' "$W/cascade1.txt" "$W/cascade2.txt"
+grep 'FAIL' "$W/cascade1.txt" "$W/cascade2.txt" "$W/cascade3.txt"
 
 # 3. HTML（全部目標都重產：下游 HTML 會帶上游的 build_id，例 AMD、Broadcom 帶 NVIDIA；每家約 0.4 秒）
 for f in $(cat "$W/targets.txt"); do
