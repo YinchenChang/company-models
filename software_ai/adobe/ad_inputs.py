@@ -225,4 +225,5 @@ HIST = [
     ("seg_dm", "舊分部：Digital Media 營收（FY2026 起合併為單一分部；僅對照）", [14216, 15864, 17649, N, N, N, N, N, N, N], "Verified"),
     ("seg_dx", "舊分部：Digital Experience 營收", [4893, 5366, 5864, N, N, N, N, N, N, N], "Verified"),
     ("seg_pa", "舊分部：Publishing and Advertising 營收", [300, 275, 256, N, N, N, N, N, N, N], "Verified"),
+    ("termfee", "併購終止費（Figma；FY2024 GAAP 營業費用單獨列示，Q1 FY2024 認列；非經常）", [0, 1000, 0, 0, 0, 0, "sum", 0, 0, 0], "Verified"),
 ]

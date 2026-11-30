@@ -226,6 +226,8 @@ def build(out, ov=None, sens=None, kreq=None):
         f_(H, f"N{rr}", "10-K FY2025／各季 10-Q 與新聞稿（facts_adobe.csv）")
         if tag == "Interested-party":
             f_(H, f"O{rr}", "來源誘因：公司自訂 non-GAAP 或 KPI 口徑，傾向呈現成長與獲利改善；定義可變更（例：AI-first ARR、Total Adobe ARR）")
+        elif key == "termfee":
+            f_(H, f"O{rr}", "10-K FY2024 合併損益表單獨列示（Figma 合併案終止，支付 10 億美元）；非經常項目，不進預測與費用率")
         elif key in ("ngcogs", "ngopx", "amcogs", "oneoff", "amort", "othinc"):
             f_(H, f"O{rr}", "推估或差額（Derived）：由公司揭露的 GAAP 與非 GAAP 調節表推算，非公司直接揭露")
         elif key in ("seg_dm", "seg_dx", "seg_pa"):
@@ -233,12 +235,12 @@ def build(out, ov=None, sens=None, kreq=None):
     rr = 3 + len(HIST) + 1
     f_(H, f"A{rr}", "核對：CMP＋BP&C＋其他訂閱 − 訂閱合計（應為 0）", bold=True)
     f_(H, f"A{rr + 1}", "核對：訂閱＋產品＋服務 − 營收合計（應為 0）", bold=True)
-    f_(H, f"A{rr + 2}", "核對：營收 − 成本 − 研發 − 銷售行銷 − 一般行政 − 攤銷 − 營業利益（應為 0）", bold=True)
+    f_(H, f"A{rr + 2}", "核對：營收 − 成本 − 研發 − 銷售行銷 − 一般行政 − 攤銷 − 併購終止費 − 營業利益（應為 0）", bold=True)
     f_(H, f"A{rr + 3}", "核對：舊分部（Digital Media＋Digital Experience＋Publishing and Advertising）− 營收（FY2023–FY2025；應為 0）", bold=True)
     for c in HCOLS:
         f_(H, f"{c}{rr}", f"=IFERROR({c}{hr['cmp']}+{c}{hr['bpc']}+{c}{hr['osub']}-{c}{hr['sub']},\"n/a\")", "0.000")
         f_(H, f"{c}{rr + 1}", f"=IFERROR({c}{hr['sub']}+{c}{hr['prod']}+{c}{hr['svc']}-{c}{hr['rev']},\"n/a\")", "0.000")
-        f_(H, f"{c}{rr + 2}", f"=IFERROR({c}{hr['rev']}-{c}{hr['cogs']}-{c}{hr['rd']}-{c}{hr['sm']}-{c}{hr['ga']}-{c}{hr['amort']}-{c}{hr['oi']},\"n/a\")", "0.000")
+        f_(H, f"{c}{rr + 2}", f"=IFERROR({c}{hr['rev']}-{c}{hr['cogs']}-{c}{hr['rd']}-{c}{hr['sm']}-{c}{hr['ga']}-{c}{hr['amort']}-{c}{hr['termfee']}-{c}{hr['oi']},\"n/a\")", "0.000")
     for c in "CDE":
         f_(H, f"{c}{rr + 3}", f"={c}{hr['seg_dm']}+{c}{hr['seg_dx']}+{c}{hr['seg_pa']}-{c}{hr['rev']}", "0.000")
     H.column_dimensions["A"].width = 52
