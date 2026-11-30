@@ -16,14 +16,24 @@
    "cell": "H84",
    "kind": "note",
    "symbol": "ARM",
-   "anchor": 152.199997
+   "anchor": 152.199997,
+   "anchor_close": 152.199997
   },
   {
    "sheet": "In",
    "cell": "E84",
    "kind": "value",
    "symbol": "ARM",
-   "anchor": 152.2
+   "anchor": 152.2,
+   "anchor_close": 152.199997
+  },
+  {
+   "sheet": "README",
+   "cell": "A17",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ARM",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -90,42 +100,48 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "QCOM",
-   "anchor": 149.940002
+   "anchor": 149.940002,
+   "anchor_close": 149.940002
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "AVGO",
-   "anchor": 304.410004
+   "anchor": 304.410004,
+   "anchor_close": 304.410004
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "MRVL",
-   "anchor": 122.279999
+   "anchor": 122.279999,
+   "anchor_close": 122.279999
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "RMBS",
-   "anchor": 66.349998
+   "anchor": 66.349998,
+   "anchor_close": 66.349998
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "SNPS",
-   "anchor": 396.170013
+   "anchor": 396.170013,
+   "anchor_close": 396.170013
   },
   {
    "sheet": "Val",
    "cell": "E33",
    "kind": "note",
    "symbol": "CDNS",
-   "anchor": 281.579987
+   "anchor": 281.579987,
+   "anchor_close": 281.579987
   },
   {
    "sheet": "Val",

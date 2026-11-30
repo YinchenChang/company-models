@@ -1,0 +1,13 @@
+{
+ "_說明": "make_manifest.py 比對抓不到的換價項目（px1120 前後收盤相同、或單位不同），2026-11-30 獨立核對發現後補列。同格同種類時取代自動項目。",
+ "ajinomoto": [
+  {"sheet": "In", "cell": "E144", "kind": "sub", "subs": [
+   {"symbol": "JPY=X", "text": "159.707001", "anchor_close": 159.707001},
+   {"symbol": "MYR=X", "text": "4.1107", "anchor_close": 4.1107},
+   {"symbol": "2658.KL", "text": "19.74", "anchor_close": 19.74}]}
+ ],
+ "samsung": [
+  {"sheet": "In", "cell": "E289", "kind": "sub", "subs": [
+   {"symbol": "277810.KQ", "text": "0.408", "anchor_close": 408000.0, "unit": 1e-06}]}
+ ]
+}

@@ -12,14 +12,17 @@
     {
      "symbol": "DELTA.BK",
      "text": "173.5",
-     "anchor": 173.5
+     "anchor_close": 173.5
+    },
+    {
+     "symbol": "TWD=X",
+     "text": "33.026",
+     "anchor_close": 33.026299
     },
     {
      "symbol": "THB=X",
      "text": "33.942",
-     "anchor": 33.942,
-     "count": 2,
-     "occ": 1
+     "anchor_close": 33.942001
     }
    ]
   },
@@ -35,28 +38,32 @@
    "cell": "H122",
    "kind": "note",
    "symbol": "DELTA.BK",
-   "anchor": 173.5
+   "anchor": 173.5,
+   "anchor_close": 173.5
   },
   {
    "sheet": "In",
    "cell": "H88",
    "kind": "note",
    "symbol": "2308.TW",
-   "anchor": 900.0
+   "anchor": 900.0,
+   "anchor_close": 900.0
   },
   {
    "sheet": "In",
    "cell": "I122",
    "kind": "note",
    "symbol": "DELTA.BK",
-   "anchor": 173.5
+   "anchor": 173.5,
+   "anchor_close": 173.5
   },
   {
    "sheet": "In",
    "cell": "I88",
    "kind": "note",
    "symbol": "2308.TW",
-   "anchor": 900.0
+   "anchor": 900.0,
+   "anchor_close": 900.0
   },
   {
    "sheet": "In",
@@ -66,14 +73,17 @@
     {
      "symbol": "DELTA.BK",
      "text": "173.5",
-     "anchor": 173.5
+     "anchor_close": 173.5
+    },
+    {
+     "symbol": "TWD=X",
+     "text": "33.026",
+     "anchor_close": 33.026299
     },
     {
      "symbol": "THB=X",
      "text": "33.942",
-     "anchor": 33.942,
-     "count": 2,
-     "occ": 1
+     "anchor_close": 33.942001
     }
    ]
   },
@@ -82,7 +92,8 @@
    "cell": "E88",
    "kind": "value",
    "symbol": "2308.TW",
-   "anchor": 900
+   "anchor": 900,
+   "anchor_close": 900.0
   },
   {
    "sheet": "Val",
@@ -129,28 +140,32 @@
    "cell": "E109",
    "kind": "note",
    "symbol": "VRT",
-   "anchor": 166.240005
+   "anchor": 166.240005,
+   "anchor_close": 166.240005
   },
   {
    "sheet": "Val",
    "cell": "E110",
    "kind": "note",
    "symbol": "ETN",
-   "anchor": 311.329987
+   "anchor": 311.329987,
+   "anchor_close": 311.329987
   },
   {
    "sheet": "Val",
    "cell": "E111",
    "kind": "note",
    "symbol": "SU.PA",
-   "anchor": 226.55
+   "anchor": 226.55,
+   "anchor_close": 226.55
   },
   {
    "sheet": "Val",
    "cell": "E112",
    "kind": "note",
    "symbol": "2301.TW",
-   "anchor": 175.5
+   "anchor": 175.5,
+   "anchor_close": 175.5
   },
   {
    "sheet": "Val",
@@ -160,7 +175,7 @@
     {
      "symbol": "VRT",
      "text": "166.24",
-     "anchor": 166.24
+     "anchor_close": 166.240005
     }
    ]
   },
@@ -172,7 +187,7 @@
     {
      "symbol": "ETN",
      "text": "311.33",
-     "anchor": 311.33
+     "anchor_close": 311.329987
     }
    ]
   },
@@ -184,7 +199,7 @@
     {
      "symbol": "SU.PA",
      "text": "226.55",
-     "anchor": 226.55
+     "anchor_close": 226.55
     }
    ]
   },
@@ -196,7 +211,7 @@
     {
      "symbol": "2301.TW",
      "text": "175.5",
-     "anchor": 175.5
+     "anchor_close": 175.5
     }
    ]
   }

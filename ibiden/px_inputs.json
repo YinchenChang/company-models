@@ -15,21 +15,40 @@
    "sheet": "In",
    "cell": "B93",
    "kind": "date",
-   "anchor": "2026-11-20"
+   "anchor": "2026-11-20",
+   "symbol": "4062.T"
   },
   {
    "sheet": "In",
    "cell": "I92",
    "kind": "note",
    "symbol": "4062.T",
-   "anchor": 4672.0
+   "anchor": 4672.0,
+   "anchor_close": 4672.0
+  },
+  {
+   "sheet": "In",
+   "cell": "I93",
+   "kind": "note",
+   "symbol": "4062.T",
+   "anchor": 4672.0,
+   "anchor_close": 4672.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "scale",
+   "symbol": "4062.T",
+   "anchor": 25.82,
+   "anchor_close": 4672.0
   },
   {
    "sheet": "In",
    "cell": "E92",
    "kind": "value",
    "symbol": "4062.T",
-   "anchor": 4672
+   "anchor": 4672,
+   "anchor_close": 4672.0
   },
   {
    "sheet": "Val",
@@ -89,35 +108,40 @@
    "cell": "E85",
    "kind": "note",
    "symbol": "3037.TW",
-   "anchor": 537.0
+   "anchor": 537.0,
+   "anchor_close": 537.0
   },
   {
    "sheet": "Val",
    "cell": "E86",
    "kind": "note",
    "symbol": "8046.TW",
-   "anchor": 629.0
+   "anchor": 629.0,
+   "anchor_close": 629.0
   },
   {
    "sheet": "Val",
    "cell": "E87",
    "kind": "note",
    "symbol": "3189.TW",
-   "anchor": 470.0
+   "anchor": 470.0,
+   "anchor_close": 470.0
   },
   {
    "sheet": "Val",
    "cell": "E88",
    "kind": "note",
    "symbol": "009150.KS",
-   "anchor": 774000.0
+   "anchor": 774000.0,
+   "anchor_close": 774000.0
   },
   {
    "sheet": "Val",
    "cell": "E89",
    "kind": "note",
    "symbol": "ATS.VI",
-   "anchor": 97.5
+   "anchor": 97.5,
+   "anchor_close": 97.5
   },
   {
    "sheet": "Val",

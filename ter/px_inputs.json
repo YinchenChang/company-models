@@ -9,7 +9,8 @@
    "cell": "B106",
    "kind": "note",
    "symbol": "TPRO.MI",
-   "anchor": 18.41
+   "anchor": 18.41,
+   "anchor_close": 18.41
   },
   {
    "sheet": "DCF",
@@ -19,7 +20,12 @@
     {
      "symbol": "TPRO.MI",
      "text": "18.41",
-     "anchor": 18.41
+     "anchor_close": 18.41
+    },
+    {
+     "symbol": "EURUSD=X",
+     "text": "1.097",
+     "anchor_close": 1.096972
     }
    ]
   },
@@ -35,14 +41,16 @@
    "cell": "H130",
    "kind": "note",
    "symbol": "TPRO.MI",
-   "anchor": 18.41
+   "anchor": 18.41,
+   "anchor_close": 18.41
   },
   {
    "sheet": "In",
    "cell": "I108",
    "kind": "note",
    "symbol": "TER",
-   "anchor": 204.779999
+   "anchor": 204.779999,
+   "anchor_close": 204.779999
   },
   {
    "sheet": "In",
@@ -52,7 +60,12 @@
     {
      "symbol": "TPRO.MI",
      "text": "18.41",
-     "anchor": 18.41
+     "anchor_close": 18.41
+    },
+    {
+     "symbol": "EURUSD=X",
+     "text": "1.097",
+     "anchor_close": 1.096972
     }
    ]
   },
@@ -61,7 +74,24 @@
    "cell": "E108",
    "kind": "value",
    "symbol": "TER",
-   "anchor": 204.78
+   "anchor": 204.78,
+   "anchor_close": 204.779999
+  },
+  {
+   "sheet": "README",
+   "cell": "A72",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TER",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A77",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TER",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -121,35 +151,40 @@
    "cell": "E115",
    "kind": "note",
    "symbol": "6857.T",
-   "anchor": 24255.0
+   "anchor": 24255.0,
+   "anchor_close": 24255.0
   },
   {
    "sheet": "Val",
    "cell": "E116",
    "kind": "note",
    "symbol": "KLAC",
-   "anchor": 126.870003
+   "anchor": 126.870003,
+   "anchor_close": 126.870003
   },
   {
    "sheet": "Val",
    "cell": "E117",
    "kind": "note",
    "symbol": "COHU",
-   "anchor": 37.310001
+   "anchor": 37.310001,
+   "anchor_close": 37.310001
   },
   {
    "sheet": "Val",
    "cell": "E118",
    "kind": "note",
    "symbol": "FORM",
-   "anchor": 73.019997
+   "anchor": 73.019997,
+   "anchor_close": 73.019997
   },
   {
    "sheet": "Val",
    "cell": "E119",
    "kind": "note",
    "symbol": "AMAT",
-   "anchor": 302.630005
+   "anchor": 302.630005,
+   "anchor_close": 302.630005
   },
   {
    "sheet": "Val",

@@ -42,42 +42,64 @@
    "cell": "H166",
    "kind": "note",
    "symbol": "2330.TW",
-   "anchor": 2000.0
+   "anchor": 2000.0,
+   "anchor_close": 2000.0
   },
   {
    "sheet": "In",
    "cell": "H234",
    "kind": "note",
    "symbol": "3443.TW",
-   "anchor": 5400.0
+   "anchor": 5400.0,
+   "anchor_close": 5400.0
   },
   {
    "sheet": "In",
    "cell": "H238",
    "kind": "note",
    "symbol": "6789.TW",
-   "anchor": 290.0
+   "anchor": 290.0,
+   "anchor_close": 290.0
   },
   {
    "sheet": "In",
    "cell": "E166",
    "kind": "value",
    "symbol": "2330.TW",
-   "anchor": 2000
+   "anchor": 2000,
+   "anchor_close": 2000.0
   },
   {
    "sheet": "In",
    "cell": "E234",
    "kind": "value",
    "symbol": "3443.TW",
-   "anchor": 5400
+   "anchor": 5400,
+   "anchor_close": 5400.0
   },
   {
    "sheet": "In",
    "cell": "E238",
    "kind": "value",
    "symbol": "6789.TW",
-   "anchor": 290
+   "anchor": 290,
+   "anchor_close": 290.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A21",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2330.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A39",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2330.TW",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -131,35 +153,40 @@
    "cell": "E83",
    "kind": "note",
    "symbol": "2303.TW",
-   "anchor": 80.300003
+   "anchor": 80.300003,
+   "anchor_close": 80.300003
   },
   {
    "sheet": "Val",
    "cell": "E84",
    "kind": "note",
    "symbol": "GFS",
-   "anchor": 35.560001
+   "anchor": 35.560001,
+   "anchor_close": 35.560001
   },
   {
    "sheet": "Val",
    "cell": "E85",
    "kind": "note",
    "symbol": "INTC",
-   "anchor": 51.279999
+   "anchor": 51.279999,
+   "anchor_close": 51.279999
   },
   {
    "sheet": "Val",
    "cell": "E86",
    "kind": "note",
    "symbol": "0981.HK",
-   "anchor": 49.119999
+   "anchor": 49.119999,
+   "anchor_close": 49.119999
   },
   {
    "sheet": "Val",
    "cell": "E87",
    "kind": "note",
    "symbol": "005930.KS",
-   "anchor": 183100.0
+   "anchor": 183100.0,
+   "anchor_close": 183100.0
   },
   {
    "sheet": "Val",
@@ -169,7 +196,7 @@
     {
      "symbol": "2303.TW",
      "text": "80.300003",
-     "anchor": 80.300003
+     "anchor_close": 80.300003
     }
    ]
   },
@@ -181,7 +208,7 @@
     {
      "symbol": "GFS",
      "text": "35.560001",
-     "anchor": 35.560001
+     "anchor_close": 35.560001
     }
    ]
   },
@@ -193,7 +220,7 @@
     {
      "symbol": "INTC",
      "text": "51.279999",
-     "anchor": 51.279999
+     "anchor_close": 51.279999
     }
    ]
   },
@@ -205,7 +232,7 @@
     {
      "symbol": "0981.HK",
      "text": "49.119999",
-     "anchor": 49.119999
+     "anchor_close": 49.119999
     }
    ]
   },
@@ -217,7 +244,7 @@
     {
      "symbol": "005930.KS",
      "text": "183100",
-     "anchor": 183100.0
+     "anchor_close": 183100.0
     }
    ]
   }

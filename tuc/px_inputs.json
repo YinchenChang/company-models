@@ -16,14 +16,16 @@
    "cell": "I64",
    "kind": "note",
    "symbol": "6274.TWO",
-   "anchor": 623.0
+   "anchor": 623.0,
+   "anchor_close": 623.0
   },
   {
    "sheet": "In",
    "cell": "E64",
    "kind": "value",
    "symbol": "6274.TWO",
-   "anchor": 623
+   "anchor": 623,
+   "anchor_close": 623.0
   },
   {
    "sheet": "Val",
@@ -69,21 +71,24 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "2383.TW",
-   "anchor": 2810.0
+   "anchor": 2810.0,
+   "anchor_close": 2810.0
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "6213.TW",
-   "anchor": 355.5
+   "anchor": 355.5,
+   "anchor_close": 355.5
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "2368.TW",
-   "anchor": 711.0
+   "anchor": 711.0,
+   "anchor_close": 711.0
   },
   {
    "sheet": "Val",

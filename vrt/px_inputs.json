@@ -16,14 +16,24 @@
    "cell": "H68",
    "kind": "note",
    "symbol": "VRT",
-   "anchor": 166.240005
+   "anchor": 166.240005,
+   "anchor_close": 166.240005
   },
   {
    "sheet": "In",
    "cell": "E68",
    "kind": "value",
    "symbol": "VRT",
-   "anchor": 166.240005
+   "anchor": 166.240005,
+   "anchor_close": 166.240005
+  },
+  {
+   "sheet": "README",
+   "cell": "A25",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "VRT",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -69,21 +79,24 @@
    "cell": "E38",
    "kind": "note",
    "symbol": "ETN",
-   "anchor": 311.329987
+   "anchor": 311.329987,
+   "anchor_close": 311.329987
   },
   {
    "sheet": "Val",
    "cell": "E39",
    "kind": "note",
    "symbol": "SU.PA",
-   "anchor": 226.55
+   "anchor": 226.55,
+   "anchor_close": 226.55
   },
   {
    "sheet": "Val",
    "cell": "E40",
    "kind": "note",
    "symbol": "2308.TW",
-   "anchor": 900.0
+   "anchor": 900.0,
+   "anchor_close": 900.0
   },
   {
    "sheet": "Val",
@@ -93,7 +106,7 @@
     {
      "symbol": "ETN",
      "text": "311.33",
-     "anchor": 311.33
+     "anchor_close": 311.329987
     }
    ]
   },
@@ -105,7 +118,7 @@
     {
      "symbol": "SU.PA",
      "text": "226.55",
-     "anchor": 226.55
+     "anchor_close": 226.55
     }
    ]
   },
@@ -117,7 +130,7 @@
     {
      "symbol": "2308.TW",
      "text": "900",
-     "anchor": 900.0
+     "anchor_close": 900.0
     }
    ]
   }

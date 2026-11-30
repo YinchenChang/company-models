@@ -40,14 +40,16 @@
    "cell": "I104",
    "kind": "note",
    "symbol": "2802.T",
-   "anchor": 3819.0
+   "anchor": 3819.0,
+   "anchor_close": 3819.0
   },
   {
    "sheet": "In",
    "cell": "I144",
    "kind": "note",
    "symbol": "JPY=X",
-   "anchor": 159.707001
+   "anchor": 159.707001,
+   "anchor_close": 159.707001
   },
   {
    "sheet": "In",
@@ -57,16 +59,17 @@
     {
      "symbol": "JPY=X",
      "text": "159.707001",
-     "anchor": 159.707001,
-     "count": 2,
-     "occ": 1
+     "anchor_close": 159.707001
     },
     {
      "symbol": "MYR=X",
      "text": "4.1107",
-     "anchor": 4.1107,
-     "count": 2,
-     "occ": 1
+     "anchor_close": 4.1107
+    },
+    {
+     "symbol": "2658.KL",
+     "text": "19.74",
+     "anchor_close": 19.74
     }
    ]
   },
@@ -75,7 +78,16 @@
    "cell": "E104",
    "kind": "value",
    "symbol": "2802.T",
-   "anchor": 3819
+   "anchor": 3819,
+   "anchor_close": 3819.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2802.T",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -183,77 +195,88 @@
    "cell": "E146",
    "kind": "note",
    "symbol": "4004.T",
-   "anchor": 10995.0
+   "anchor": 10995.0,
+   "anchor_close": 10995.0
   },
   {
    "sheet": "Val",
    "cell": "E147",
    "kind": "note",
    "symbol": "4186.T",
-   "anchor": 6416.0
+   "anchor": 6416.0,
+   "anchor_close": 6416.0
   },
   {
    "sheet": "Val",
    "cell": "E148",
    "kind": "note",
    "symbol": "3110.T",
-   "anchor": 2098.5
+   "anchor": 2098.5,
+   "anchor_close": 2098.5
   },
   {
    "sheet": "Val",
    "cell": "E149",
    "kind": "note",
    "symbol": "4063.T",
-   "anchor": 5237.0
+   "anchor": 5237.0,
+   "anchor_close": 5237.0
   },
   {
    "sheet": "Val",
    "cell": "E150",
    "kind": "note",
    "symbol": "4062.T",
-   "anchor": 4672.0
+   "anchor": 4672.0,
+   "anchor_close": 4672.0
   },
   {
    "sheet": "Val",
    "cell": "E28",
    "kind": "note",
    "symbol": "2801.T",
-   "anchor": 1783.0
+   "anchor": 1783.0,
+   "anchor_close": 1783.0
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "2897.T",
-   "anchor": 2825.5
+   "anchor": 2825.5,
+   "anchor_close": 2825.5
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "2269.T",
-   "anchor": 4618.0
+   "anchor": 4618.0,
+   "anchor_close": 4618.0
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "2809.T",
-   "anchor": 4858.0
+   "anchor": 4858.0,
+   "anchor_close": 4858.0
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "MKC",
-   "anchor": 47.400002
+   "anchor": 47.400002,
+   "anchor_close": 47.400002
   },
   {
    "sheet": "Val",
    "cell": "E33",
    "kind": "note",
    "symbol": "NESN.SW",
-   "anchor": 85.55
+   "anchor": 85.55,
+   "anchor_close": 85.55
   },
   {
    "sheet": "Val",
@@ -263,7 +286,7 @@
     {
      "symbol": "4004.T",
      "text": "10995",
-     "anchor": 10995.0
+     "anchor_close": 10995.0
     }
    ]
   },
@@ -275,7 +298,7 @@
     {
      "symbol": "4186.T",
      "text": "6416",
-     "anchor": 6416.0
+     "anchor_close": 6416.0
     }
    ]
   },
@@ -287,7 +310,7 @@
     {
      "symbol": "3110.T",
      "text": "2098.5",
-     "anchor": 2098.5
+     "anchor_close": 2098.5
     }
    ]
   },
@@ -299,7 +322,7 @@
     {
      "symbol": "4063.T",
      "text": "5237",
-     "anchor": 5237.0
+     "anchor_close": 5237.0
     }
    ]
   },
@@ -311,7 +334,7 @@
     {
      "symbol": "4062.T",
      "text": "4672",
-     "anchor": 4672.0
+     "anchor_close": 4672.0
     }
    ]
   },
@@ -323,7 +346,7 @@
     {
      "symbol": "2801.T",
      "text": "1783",
-     "anchor": 1783.0
+     "anchor_close": 1783.0
     }
    ]
   },
@@ -335,7 +358,7 @@
     {
      "symbol": "2897.T",
      "text": "2825.5",
-     "anchor": 2825.5
+     "anchor_close": 2825.5
     }
    ]
   },
@@ -347,7 +370,7 @@
     {
      "symbol": "2269.T",
      "text": "4618",
-     "anchor": 4618.0
+     "anchor_close": 4618.0
     }
    ]
   },
@@ -359,7 +382,7 @@
     {
      "symbol": "2809.T",
      "text": "4858",
-     "anchor": 4858.0
+     "anchor_close": 4858.0
     }
    ]
   },
@@ -371,7 +394,7 @@
     {
      "symbol": "MKC",
      "text": "47.400002",
-     "anchor": 47.400002
+     "anchor_close": 47.400002
     }
    ]
   },
@@ -383,7 +406,7 @@
     {
      "symbol": "NESN.SW",
      "text": "85.55",
-     "anchor": 85.55
+     "anchor_close": 85.55
     }
    ]
   }

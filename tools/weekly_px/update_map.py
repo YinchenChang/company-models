@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 M = os.path.join(ROOT, "markets", "invest_map")
 LATEST = os.path.join(ROOT, "markets", "prices", "closes_latest.csv")
-SYM = re.compile(r"Yahoo Finance 日線收盤（([^；（）]+)；")
+SYM = re.compile(r"Yahoo Finance [^（]*(?:（[^）]*）)?（([^；（）]+)；")   # 「日線收盤（SNDK；」或「報價中繼資料最近成交價（…）（ASML.AS；」
 
 
 def main():
@@ -30,6 +30,9 @@ def main():
     for r in rows:
         m = SYM.search(r["source"])
         s = m.group(1) if m else None
+        if s not in px:                       # 出處格式不同時：在出處文字裡找收盤檔有的代號
+            cand = [x for x in re.findall(r"[（(]([A-Z0-9.=^-]+)；", r["source"]) if x in px]
+            s = cand[0] if len(cand) == 1 else s
         if not s or s not in px:
             missing.append(r["ticker"]); continue
         n = px[s]

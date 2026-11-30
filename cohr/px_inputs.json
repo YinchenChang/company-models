@@ -16,14 +16,32 @@
    "cell": "H112",
    "kind": "note",
    "symbol": "COHR",
-   "anchor": 187.220001
+   "anchor": 187.220001,
+   "anchor_close": 187.220001
   },
   {
    "sheet": "In",
    "cell": "E112",
    "kind": "value",
    "symbol": "COHR",
-   "anchor": 187.22
+   "anchor": 187.22,
+   "anchor_close": 187.220001
+  },
+  {
+   "sheet": "README",
+   "cell": "A19",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "COHR",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A62",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "COHR",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -70,28 +88,32 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "FN",
-   "anchor": 285.040009
+   "anchor": 285.040009,
+   "anchor_close": 285.040009
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "AAOI",
-   "anchor": 32.93
+   "anchor": 32.93,
+   "anchor_close": 32.93
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "CIEN",
-   "anchor": 234.369995
+   "anchor": 234.369995,
+   "anchor_close": 234.369995
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "GLW",
-   "anchor": 94.379997
+   "anchor": 94.379997,
+   "anchor_close": 94.379997
   },
   {
    "sheet": "Val",
@@ -101,7 +123,7 @@
     {
      "symbol": "FN",
      "text": "285.04",
-     "anchor": 285.04
+     "anchor_close": 285.040009
     }
    ]
   },
@@ -113,7 +135,7 @@
     {
      "symbol": "AAOI",
      "text": "32.93",
-     "anchor": 32.93
+     "anchor_close": 32.93
     }
    ]
   },
@@ -125,7 +147,7 @@
     {
      "symbol": "CIEN",
      "text": "234.37",
-     "anchor": 234.37
+     "anchor_close": 234.369995
     }
    ]
   },
@@ -137,7 +159,7 @@
     {
      "symbol": "GLW",
      "text": "94.38",
-     "anchor": 94.38
+     "anchor_close": 94.379997
     }
    ]
   }

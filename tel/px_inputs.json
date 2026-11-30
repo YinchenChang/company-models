@@ -23,7 +23,8 @@
    "cell": "H169",
    "kind": "note",
    "symbol": "8035.T",
-   "anchor": 8309.0
+   "anchor": 8309.0,
+   "anchor_close": 8309.0
   },
   {
    "sheet": "In",
@@ -38,7 +39,8 @@
    "cell": "E169",
    "kind": "value",
    "symbol": "8035.T",
-   "anchor": 8309
+   "anchor": 8309,
+   "anchor_close": 8309.0
   },
   {
    "sheet": "Sources",
@@ -105,7 +107,8 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "AMAT",
-   "anchor": 302.630005
+   "anchor": 302.630005,
+   "anchor_close": 302.630005
   },
   {
    "sheet": "Val",

@@ -16,14 +16,32 @@
    "cell": "H91",
    "kind": "note",
    "symbol": "300502.SZ",
-   "anchor": 165.0
+   "anchor": 165.0,
+   "anchor_close": 165.0
   },
   {
    "sheet": "In",
    "cell": "E91",
    "kind": "value",
    "symbol": "300502.SZ",
-   "anchor": 165
+   "anchor": 165,
+   "anchor_close": 165.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A19",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300502.SZ",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A62",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300502.SZ",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -77,35 +95,40 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "300308.SZ",
-   "anchor": 393.200012
+   "anchor": 393.200012,
+   "anchor_close": 393.200012
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "300394.SZ",
-   "anchor": 102.18
+   "anchor": 102.18,
+   "anchor_close": 102.18
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "002281.SZ",
-   "anchor": 79.919998
+   "anchor": 79.919998,
+   "anchor_close": 79.919998
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "000988.SZ",
-   "anchor": 58.5
+   "anchor": 58.5,
+   "anchor_close": 58.5
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "603083.SS",
-   "anchor": 94.029999
+   "anchor": 94.029999,
+   "anchor_close": 94.029999
   },
   {
    "sheet": "Val",
@@ -115,7 +138,7 @@
     {
      "symbol": "300308.SZ",
      "text": "393.2",
-     "anchor": 393.2
+     "anchor_close": 393.200012
     }
    ]
   },
@@ -127,7 +150,7 @@
     {
      "symbol": "300394.SZ",
      "text": "102.18",
-     "anchor": 102.18
+     "anchor_close": 102.18
     }
    ]
   },
@@ -139,7 +162,7 @@
     {
      "symbol": "002281.SZ",
      "text": "79.92",
-     "anchor": 79.92
+     "anchor_close": 79.919998
     }
    ]
   },
@@ -151,7 +174,7 @@
     {
      "symbol": "000988.SZ",
      "text": "58.5",
-     "anchor": 58.5
+     "anchor_close": 58.5
     }
    ]
   },
@@ -163,7 +186,7 @@
     {
      "symbol": "603083.SS",
      "text": "94.03",
-     "anchor": 94.03
+     "anchor_close": 94.029999
     }
    ]
   }

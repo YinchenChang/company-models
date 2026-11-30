@@ -22,14 +22,16 @@
    "cell": "H127",
    "kind": "note",
    "symbol": "AVGO",
-   "anchor": 304.410004
+   "anchor": 304.410004,
+   "anchor_close": 304.410004
   },
   {
    "sheet": "In",
    "cell": "E127",
    "kind": "value",
    "symbol": "AVGO",
-   "anchor": 304.41
+   "anchor": 304.41,
+   "anchor_close": 304.410004
   },
   {
    "sheet": "Val",
@@ -83,35 +85,40 @@
    "cell": "E27",
    "kind": "note",
    "symbol": "NVDA",
-   "anchor": 125.529999
+   "anchor": 125.529999,
+   "anchor_close": 125.529999
   },
   {
    "sheet": "Val",
    "cell": "E28",
    "kind": "note",
    "symbol": "AMD",
-   "anchor": 424.390015
+   "anchor": 424.390015,
+   "anchor_close": 424.390015
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "MRVL",
-   "anchor": 122.279999
+   "anchor": 122.279999,
+   "anchor_close": 122.279999
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "QCOM",
-   "anchor": 149.940002
+   "anchor": 149.940002,
+   "anchor_close": 149.940002
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "TSM",
-   "anchor": 318.709991
+   "anchor": 318.709991,
+   "anchor_close": 318.709991
   },
   {
    "sheet": "Val",

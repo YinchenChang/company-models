@@ -58,49 +58,56 @@
    "cell": "H146",
    "kind": "note",
    "symbol": "601138.SS",
-   "anchor": 37.169998
+   "anchor": 37.169998,
+   "anchor_close": 37.169998
   },
   {
    "sheet": "In",
    "cell": "H147",
    "kind": "note",
    "symbol": "TWD=X",
-   "anchor": 33.026299
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
   },
   {
    "sheet": "In",
    "cell": "H150",
    "kind": "note",
    "symbol": "TWD=X",
-   "anchor": 33.026299
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
   },
   {
    "sheet": "In",
    "cell": "H155",
    "kind": "note",
    "symbol": "6088.HK",
-   "anchor": 2.165
+   "anchor": 2.165,
+   "anchor_close": 2.165
   },
   {
    "sheet": "In",
    "cell": "H159",
    "kind": "note",
    "symbol": "2038.HK",
-   "anchor": 12.59
+   "anchor": 12.59,
+   "anchor_close": 12.59
   },
   {
    "sheet": "In",
    "cell": "H163",
    "kind": "note",
    "symbol": "6414.TW",
-   "anchor": 287.5
+   "anchor": 287.5,
+   "anchor_close": 287.5
   },
   {
    "sheet": "In",
    "cell": "H92",
    "kind": "note",
    "symbol": "2317.TW",
-   "anchor": 210.0
+   "anchor": 210.0,
+   "anchor_close": 210.0
   },
   {
    "sheet": "In",
@@ -110,12 +117,12 @@
     {
      "symbol": "TWD=X",
      "text": "33.0263",
-     "anchor": 33.0263
+     "anchor_close": 33.026299
     },
     {
      "symbol": "CNY=X",
      "text": "6.6665",
-     "anchor": 6.6665
+     "anchor_close": 6.6665
     }
    ]
   },
@@ -127,12 +134,12 @@
     {
      "symbol": "TWD=X",
      "text": "33.0263",
-     "anchor": 33.0263
+     "anchor_close": 33.026299
     },
     {
      "symbol": "HKD=X",
      "text": "7.8426",
-     "anchor": 7.8426
+     "anchor_close": 7.8426
     }
    ]
   },
@@ -141,35 +148,56 @@
    "cell": "E146",
    "kind": "value",
    "symbol": "601138.SS",
-   "anchor": 37.17
+   "anchor": 37.17,
+   "anchor_close": 37.169998
   },
   {
    "sheet": "In",
    "cell": "E155",
    "kind": "value",
    "symbol": "6088.HK",
-   "anchor": 2.165
+   "anchor": 2.165,
+   "anchor_close": 2.165
   },
   {
    "sheet": "In",
    "cell": "E159",
    "kind": "value",
    "symbol": "2038.HK",
-   "anchor": 12.59
+   "anchor": 12.59,
+   "anchor_close": 12.59
   },
   {
    "sheet": "In",
    "cell": "E163",
    "kind": "value",
    "symbol": "6414.TW",
-   "anchor": 287.5
+   "anchor": 287.5,
+   "anchor_close": 287.5
   },
   {
    "sheet": "In",
    "cell": "E92",
    "kind": "value",
    "symbol": "2317.TW",
-   "anchor": 210
+   "anchor": 210,
+   "anchor_close": 210.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -195,7 +223,7 @@
    "cell": "D110",
    "kind": "date",
    "anchor": "2026-11-20",
-   "symbol": "3231.TW"
+   "symbol": "4585.TW"
   },
   {
    "sheet": "Val",
@@ -235,35 +263,40 @@
    "cell": "E109",
    "kind": "note",
    "symbol": "2382.TW",
-   "anchor": 252.0
+   "anchor": 252.0,
+   "anchor_close": 252.0
   },
   {
    "sheet": "Val",
    "cell": "E110",
    "kind": "note",
-   "symbol": "3231.TW",
-   "anchor": 147.0
+   "symbol": "4585.TW",
+   "anchor": 171.0,
+   "anchor_close": 171.0
   },
   {
    "sheet": "Val",
    "cell": "E111",
    "kind": "note",
    "symbol": "4938.TW",
-   "anchor": 78.099998
+   "anchor": 78.099998,
+   "anchor_close": 78.099998
   },
   {
    "sheet": "Val",
    "cell": "E112",
    "kind": "note",
    "symbol": "JBL",
-   "anchor": 225.770004
+   "anchor": 225.770004,
+   "anchor_close": 225.770004
   },
   {
    "sheet": "Val",
    "cell": "E113",
    "kind": "note",
    "symbol": "FLEX",
-   "anchor": 66.239998
+   "anchor": 66.239998,
+   "anchor_close": 66.239998
   },
   {
    "sheet": "Val",
@@ -273,7 +306,7 @@
     {
      "symbol": "2382.TW",
      "text": "252",
-     "anchor": 252.0
+     "anchor_close": 252.0
     }
    ]
   },
@@ -283,9 +316,14 @@
    "kind": "sub",
    "subs": [
     {
+     "symbol": "4585.TW",
+     "text": "171",
+     "anchor_close": 171.0
+    },
+    {
      "symbol": "3231.TW",
      "text": "147",
-     "anchor": 147.0
+     "anchor_close": 147.0
     }
    ]
   },
@@ -297,7 +335,7 @@
     {
      "symbol": "4938.TW",
      "text": "78.1",
-     "anchor": 78.1
+     "anchor_close": 78.099998
     }
    ]
   },
@@ -309,7 +347,7 @@
     {
      "symbol": "JBL",
      "text": "225.77",
-     "anchor": 225.77
+     "anchor_close": 225.770004
     }
    ]
   },
@@ -321,7 +359,7 @@
     {
      "symbol": "FLEX",
      "text": "66.24",
-     "anchor": 66.24
+     "anchor_close": 66.239998
     }
    ]
   }

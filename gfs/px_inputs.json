@@ -16,14 +16,32 @@
    "cell": "H91",
    "kind": "note",
    "symbol": "GFS",
-   "anchor": 35.560001
+   "anchor": 35.560001,
+   "anchor_close": 35.560001
   },
   {
    "sheet": "In",
    "cell": "E91",
    "kind": "value",
    "symbol": "GFS",
-   "anchor": 35.56
+   "anchor": 35.56,
+   "anchor_close": 35.560001
+  },
+  {
+   "sheet": "README",
+   "cell": "A24",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GFS",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A60",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GFS",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -86,7 +104,7 @@
     {
      "symbol": "TSM",
      "text": "318.71",
-     "anchor": 318.71
+     "anchor_close": 318.709991
     }
    ]
   },
@@ -98,7 +116,7 @@
     {
      "symbol": "UMC",
      "text": "12.04",
-     "anchor": 12.04
+     "anchor_close": 12.04
     }
    ]
   },
@@ -110,7 +128,7 @@
     {
      "symbol": "TSEM",
      "text": "115.56",
-     "anchor": 115.56
+     "anchor_close": 115.559998
     }
    ]
   },
@@ -122,7 +140,7 @@
     {
      "symbol": "TXN",
      "text": "263.75",
-     "anchor": 263.75
+     "anchor_close": 263.75
     }
    ]
   },
@@ -134,12 +152,12 @@
     {
      "symbol": "0981.HK",
      "text": "49.12",
-     "anchor": 49.12
+     "anchor_close": 49.119999
     },
     {
      "symbol": "HKD=X",
      "text": "7.8426",
-     "anchor": 7.8426
+     "anchor_close": 7.8426
     }
    ]
   }

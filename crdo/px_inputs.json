@@ -16,14 +16,24 @@
    "cell": "H100",
    "kind": "note",
    "symbol": "CRDO",
-   "anchor": 99.860001
+   "anchor": 99.860001,
+   "anchor_close": 99.860001
   },
   {
    "sheet": "In",
    "cell": "E100",
    "kind": "value",
    "symbol": "CRDO",
-   "anchor": 99.86
+   "anchor": 99.86,
+   "anchor_close": 99.860001
+  },
+  {
+   "sheet": "README",
+   "cell": "A19",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRDO",
+   "need_px_formula": true
   },
   {
    "sheet": "Sources",
@@ -76,28 +86,32 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "ALAB",
-   "anchor": 180.350006
+   "anchor": 180.350006,
+   "anchor_close": 180.350006
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "MRVL",
-   "anchor": 122.279999
+   "anchor": 122.279999,
+   "anchor_close": 122.279999
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "AVGO",
-   "anchor": 304.410004
+   "anchor": 304.410004,
+   "anchor_close": 304.410004
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "MTSI",
-   "anchor": 194.910004
+   "anchor": 194.910004,
+   "anchor_close": 194.910004
   },
   {
    "sheet": "Val",
@@ -107,7 +121,7 @@
     {
      "symbol": "ALAB",
      "text": "180.35",
-     "anchor": 180.35
+     "anchor_close": 180.350006
     }
    ]
   },
@@ -119,7 +133,7 @@
     {
      "symbol": "MRVL",
      "text": "122.28",
-     "anchor": 122.28
+     "anchor_close": 122.279999
     }
    ]
   },
@@ -131,7 +145,7 @@
     {
      "symbol": "AVGO",
      "text": "304.41",
-     "anchor": 304.41
+     "anchor_close": 304.410004
     }
    ]
   },
@@ -143,7 +157,7 @@
     {
      "symbol": "MTSI",
      "text": "194.91",
-     "anchor": 194.91
+     "anchor_close": 194.910004
     }
    ]
   }

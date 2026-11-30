@@ -16,14 +16,32 @@
    "cell": "I123",
    "kind": "note",
    "symbol": "6146.T",
-   "anchor": 41350.0
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
   },
   {
    "sheet": "In",
    "cell": "E123",
    "kind": "value",
    "symbol": "6146.T",
-   "anchor": 41350
+   "anchor": 41350,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A80",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A84",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -83,35 +101,40 @@
    "cell": "E100",
    "kind": "note",
    "symbol": "7729.T",
-   "anchor": 11185.0
+   "anchor": 11185.0,
+   "anchor_close": 11185.0
   },
   {
    "sheet": "Val",
    "cell": "E96",
    "kind": "note",
    "symbol": "8035.T",
-   "anchor": 8309.0
+   "anchor": 8309.0,
+   "anchor_close": 8309.0
   },
   {
    "sheet": "Val",
    "cell": "E97",
    "kind": "note",
    "symbol": "6857.T",
-   "anchor": 24255.0
+   "anchor": 24255.0,
+   "anchor_close": 24255.0
   },
   {
    "sheet": "Val",
    "cell": "E98",
    "kind": "note",
    "symbol": "6920.T",
-   "anchor": 30250.0
+   "anchor": 30250.0,
+   "anchor_close": 30250.0
   },
   {
    "sheet": "Val",
    "cell": "E99",
    "kind": "note",
    "symbol": "6525.T",
-   "anchor": 4897.0
+   "anchor": 4897.0,
+   "anchor_close": 4897.0
   },
   {
    "sheet": "Val",

@@ -16,14 +16,24 @@
    "cell": "H66",
    "kind": "note",
    "symbol": "DELL",
-   "anchor": 278.019989
+   "anchor": 278.019989,
+   "anchor_close": 278.019989
   },
   {
    "sheet": "In",
    "cell": "E66",
    "kind": "value",
    "symbol": "DELL",
-   "anchor": 278.02
+   "anchor": 278.02,
+   "anchor_close": 278.019989
+  },
+  {
+   "sheet": "README",
+   "cell": "A5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DELL",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -83,35 +93,40 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "HPE",
-   "anchor": 40.91
+   "anchor": 40.91,
+   "anchor_close": 40.91
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "SMCI",
-   "anchor": 21.65
+   "anchor": 21.65,
+   "anchor_close": 21.65
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "0992.HK",
-   "anchor": 16.35
+   "anchor": 16.35,
+   "anchor_close": 16.35
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "HPQ",
-   "anchor": 27.959999
+   "anchor": 27.959999,
+   "anchor_close": 27.959999
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "NTAP",
-   "anchor": 157.649994
+   "anchor": 157.649994,
+   "anchor_close": 157.649994
   },
   {
    "sheet": "Val",
@@ -121,7 +136,7 @@
     {
      "symbol": "HPE",
      "text": "40.91",
-     "anchor": 40.91
+     "anchor_close": 40.91
     }
    ]
   },
@@ -133,7 +148,7 @@
     {
      "symbol": "SMCI",
      "text": "21.65",
-     "anchor": 21.65
+     "anchor_close": 21.65
     }
    ]
   },
@@ -145,7 +160,7 @@
     {
      "symbol": "0992.HK",
      "text": "16.35",
-     "anchor": 16.35
+     "anchor_close": 16.35
     }
    ]
   },
@@ -157,7 +172,7 @@
     {
      "symbol": "HPQ",
      "text": "27.96",
-     "anchor": 27.96
+     "anchor_close": 27.959999
     }
    ]
   },
@@ -169,7 +184,7 @@
     {
      "symbol": "NTAP",
      "text": "157.65",
-     "anchor": 157.65
+     "anchor_close": 157.649994
     }
    ]
   }

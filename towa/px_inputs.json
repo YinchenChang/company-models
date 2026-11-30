@@ -16,14 +16,32 @@
    "cell": "H145",
    "kind": "note",
    "symbol": "6315.T",
-   "anchor": 2352.0
+   "anchor": 2352.0,
+   "anchor_close": 2352.0
   },
   {
    "sheet": "In",
    "cell": "E145",
    "kind": "value",
    "symbol": "6315.T",
-   "anchor": 2352
+   "anchor": 2352,
+   "anchor_close": 2352.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6315.T",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A3",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6315.T",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -83,35 +101,40 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "6146.T",
-   "anchor": 41350.0
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "7729.T",
-   "anchor": 11185.0
+   "anchor": 11185.0,
+   "anchor_close": 11185.0
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "0522.HK",
-   "anchor": 81.849998
+   "anchor": 81.849998,
+   "anchor_close": 81.849998
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "BESI.AS",
-   "anchor": 142.7
+   "anchor": 142.7,
+   "anchor_close": 142.7
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "KLIC",
-   "anchor": 54.709999
+   "anchor": 54.709999,
+   "anchor_close": 54.709999
   },
   {
    "sheet": "Val",
@@ -121,7 +144,7 @@
     {
      "symbol": "6146.T",
      "text": "41350",
-     "anchor": 41350.0
+     "anchor_close": 41350.0
     }
    ]
   },
@@ -133,7 +156,7 @@
     {
      "symbol": "7729.T",
      "text": "11185",
-     "anchor": 11185.0
+     "anchor_close": 11185.0
     }
    ]
   },
@@ -145,7 +168,7 @@
     {
      "symbol": "0522.HK",
      "text": "81.849998",
-     "anchor": 81.849998
+     "anchor_close": 81.849998
     }
    ]
   },
@@ -157,7 +180,7 @@
     {
      "symbol": "BESI.AS",
      "text": "142.7",
-     "anchor": 142.7
+     "anchor_close": 142.7
     }
    ]
   },
@@ -169,7 +192,7 @@
     {
      "symbol": "KLIC",
      "text": "54.709999",
-     "anchor": 54.709999
+     "anchor_close": 54.709999
     }
    ]
   }

@@ -16,14 +16,32 @@
    "cell": "I124",
    "kind": "note",
    "symbol": "LRCX",
-   "anchor": 183.270004
+   "anchor": 183.270004,
+   "anchor_close": 183.270004
   },
   {
    "sheet": "In",
    "cell": "E124",
    "kind": "value",
    "symbol": "LRCX",
-   "anchor": 183.27
+   "anchor": 183.27,
+   "anchor_close": 183.270004
+  },
+  {
+   "sheet": "README",
+   "cell": "A70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LRCX",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A74",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LRCX",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -76,28 +94,32 @@
    "cell": "E118",
    "kind": "note",
    "symbol": "AMAT",
-   "anchor": 302.630005
+   "anchor": 302.630005,
+   "anchor_close": 302.630005
   },
   {
    "sheet": "Val",
    "cell": "E119",
    "kind": "note",
    "symbol": "KLAC",
-   "anchor": 126.870003
+   "anchor": 126.870003,
+   "anchor_close": 126.870003
   },
   {
    "sheet": "Val",
    "cell": "E120",
    "kind": "note",
    "symbol": "ASML",
-   "anchor": 1266.219971
+   "anchor": 1266.219971,
+   "anchor_close": 1266.219971
   },
   {
    "sheet": "Val",
    "cell": "E121",
    "kind": "note",
    "symbol": "8035.T",
-   "anchor": 8309.0
+   "anchor": 8309.0,
+   "anchor_close": 8309.0
   },
   {
    "sheet": "Val",

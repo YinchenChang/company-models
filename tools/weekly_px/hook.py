@@ -4,28 +4,43 @@
 `<資料夾>/px_inputs.json`（由 tools/weekly_px/make_manifest.py 產生）把價格相關的輸入格換成
 `markets/prices/closes_latest.csv` 的最新收盤；建置程式裡寫的價格是「錨點」（2026-11-20 收盤），不再逐週改寫。
 
-三種項目：
+項目種類：
   value  ：輸入格本身就是收盤價（現價、子公司股價）→ 換成最新收盤。
-  sub    ：公式內含錨點收盤（同業倍數 P/E＝原倍數 × 收盤比、換算匯率等）→ 把該數字直接換成最新收盤
-           （共識 EPS 不變，與 px1113、px1120 工作單同一換算方法；公式裡看得到換進去的價格）。
-  scale  ：程式算好寫入的同業倍數常數 → 錨點倍數 × 最新收盤 ÷ 錨點收盤。
-  note   ：同一列的出處說明 → 末尾加註「已換至某日收盤」（原文保留為錨點說明）。
-  date   ：標籤裡的收盤日期（例「股價（2026-11-20 收盤）」）→ 改成該公司最新收盤日。
-最新收盤等於錨點時不動任何格（建置結果與改造前逐位元相同）。
-錨點對不上（模型改版移動了儲存格）或期間有股票分割時直接報錯，不猜：重跑 make_manifest.py 或人工處理。
+  sub    ：公式裡寫著錨點收盤的數字（同業倍數的換價鏈、子公司或少數股權市值、換算匯率）→ 該數字的每一處都換成最新收盤
+           （× unit；換價鏈是連乘，舊收盤若剛好與錨點同值，分子分母會互相抵銷，結果仍正確）。
+  scale  ：程式算好寫入的同業倍數或本公司「換算到收盤」的前瞻 P/E → 錨點值 × 最新收盤 ÷ 錨點收盤（共識 EPS 不變）。
+  date   ：標籤裡的收盤日期 → 該代號最新收盤日（同一格出現多次時只換第一處，其餘是版本沿革）。
+  datefn ：公式 =DATE(2026,11,20) 這類現價日 → 最新收盤日。
+  note   ：同列出處說明 → 末尾加註「已換至某日收盤」（原文保留為錨點說明）。
+最新收盤與錨點收盤相差在 1e-6 以內時不動任何格（建置結果與改造前相同）。
+錨點對不上：正式建置（環境變數 WEEKLY_PX_STRICT=1；run.sh 的 cascade 與 CI）直接報錯；敏感度等案例建置會改版面，略過該格。
+錨點日後有股票分割：一律報錯，需人工處理（tools/weekly_px/README.md「股票分割」）。
 """
 import csv
 import json
 import os
 import re
 
-_NOTE = re.compile(r"〔每週換價：[^〕]*〕")
-# 公式裡的數字（不含儲存格位址、名稱裡的數字）
-_TOK = re.compile(r"(?<![A-Za-z0-9_.$])\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\d.A-Za-z_(])")
-
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LATEST = os.environ.get("WEEKLY_PX_FILE", os.path.join(ROOT, "markets", "prices", "closes_latest.csv"))
 SPLITS = os.path.join(ROOT, "markets", "prices", "splits_since_anchor.csv")
+_NOTE = re.compile(r"〔每週換價：[^〕]*〕")
+# 公式裡的數字（不含儲存格位址、名稱、函數裡的數字）
+_TOK = re.compile(r"(?<![A-Za-z0-9_.$])\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\d.A-Za-z_(])")
+_DATEFN = re.compile(r"DATE\(\s*2026\s*,\s*11\s*,\s*20\s*\)")
+
+
+class _Skip(Exception):
+    pass
+
+
+def _fail(msg):
+    if os.environ.get("WEEKLY_PX_STRICT") == "1":
+        raise RuntimeError(msg)
+    if os.environ.get("WEEKLY_PX_LOG"):
+        with open(os.environ["WEEKLY_PX_LOG"], "a", encoding="utf-8") as f:
+            f.write("SKIP\t" + msg + "\n")
+    raise _Skip()
 
 
 def _load():
@@ -39,22 +54,20 @@ def _load():
 
 
 def _fmt(x):
-    r = repr(float(x))
+    r = repr(round(float(x), 10))
     return r[:-2] if r.endswith(".0") else r
 
 
-class _Skip(Exception):
-    pass
+def _near(t, x):
+    """公式裡的數字字串 t 是否就是 x（依 t 的小數位數四捨五入比對：33.026、33.026299 都算 33.026299）。"""
+    v = float(t)
+    if "." in t and "e" not in t.lower():
+        return abs(v - x) <= 0.5 * 10 ** -len(t.split(".")[1]) + 1e-12 and len(t.replace(".", "").lstrip("0")) >= 3
+    return abs(v - x) <= 1e-6 * max(1, abs(x))
 
 
-def _fail(msg):
-    """正式建置（WEEKLY_PX_STRICT=1，run.sh 的 cascade 與 CI）錨點對不上就停；敏感度等案例建置會改版面，略過該格並記錄。"""
-    if os.environ.get("WEEKLY_PX_STRICT") == "1":
-        raise RuntimeError(msg)
-    if os.environ.get("WEEKLY_PX_LOG"):
-        with open(os.environ["WEEKLY_PX_LOG"], "a", encoding="utf-8") as f:
-            f.write("SKIP\t" + msg + "\n")
-    raise _Skip()
+def same(a, b):
+    return abs(float(a) / float(b) - 1) < 1e-6 if b else a == b
 
 
 def apply(wb, folder):
@@ -67,75 +80,71 @@ def apply(wb, folder):
     log = []
     for it in man["items"]:
         try:
-            if it["kind"] == "sub":
-                c = wb[it["sheet"]][it["cell"]]
-                v = c.value
+            syms = [sb["symbol"] for sb in it.get("subs", [])] or [it.get("symbol") or own]
+            for s in syms:
+                if s in splits:
+                    raise RuntimeError(f"{folder}：{s} 在錨點日後有股票分割，需人工處理（tools/weekly_px/README.md「股票分割」）")
+            c = wb[it["sheet"]][it["cell"]]
+            v = c.value
+            k = it["kind"]
+            if k == "sub":
                 if not (isinstance(v, str) and v.startswith("=")):
                     _fail(f"{folder} {it['sheet']}!{it['cell']}：不是公式（模型已改版？重跑 make_manifest.py）")
                 for sb in it["subs"]:
-                    if sb["symbol"] in splits:
-                        raise RuntimeError(f"{folder}：{sb['symbol']} 在錨點日後有股票分割，需人工處理")
-                    hit = [m for m in _TOK.finditer(v) if abs(float(m.group(0)) / sb["anchor"] - 1) < 1e-12]
+                    hit = [m for m in _TOK.finditer(v) if _near(m.group(0), sb["anchor_close"] * sb.get("unit", 1))]
                     if not hit:
                         _fail(f"{folder} {it['sheet']}!{it['cell']}：公式內找不到錨點 {sb['text']}（重跑 make_manifest.py）")
-                    if sb["symbol"] in px and px[sb["symbol"]][0] != sb["anchor"]:
-                        now, d = px[sb["symbol"]]
-                        if len(hit) != sb.get("count", 1):
-                            _fail(f"{folder} {it['sheet']}!{it['cell']}：錨點 {sb['text']} 出現次數與清單不符（重跑 make_manifest.py）")
-                        m = hit[sb.get("occ", 0)]        # 同一數字出現多次時，只換清單指定的那一個（換價鏈最後一段）
-                        v = v[:m.start()] + _fmt(now) + v[m.end():]
-                        log.append((it["sheet"], it["cell"], "sub", sb["symbol"], sb["anchor"], now, d))
+                    s = sb["symbol"]
+                    if s in px and not same(px[s][0], sb["anchor_close"]):
+                        now, d = px[s]
+                        new = _fmt(now * sb.get("unit", 1))
+                        for m in reversed(hit):
+                            v = v[:m.start()] + new + v[m.end():]
+                        log.append((it["sheet"], it["cell"], "sub", s, sb["anchor_close"], now, d))
                 c.value = v
                 continue
-            sym = it.get("symbol") or own
-            if sym in splits:
-                raise RuntimeError(f"{folder}：{sym} 在錨點日後有股票分割，需人工處理（tools/weekly_px/README.md）")
-            ws, ref = wb[it["sheet"]], it["cell"]
-            c = ws[ref]
-            if it["kind"] == "date":
+            sym = syms[0]
+            if k in ("date", "datefn"):
                 if sym not in px:
                     continue
                 d = px[sym][1]
+                if k == "datefn":
+                    if not (isinstance(v, str) and _DATEFN.search(v)):
+                        _fail(f"{folder} {it['sheet']}!{it['cell']}：找不到 DATE(2026,11,20)（重跑 make_manifest.py）")
+                    if d != "2026-11-20":
+                        y, mo, dd = d.split("-")
+                        c.value = _DATEFN.sub(f"DATE({int(y)},{int(mo)},{int(dd)})", v)
+                        log.append((it["sheet"], it["cell"], "datefn", d))
+                    continue
                 if len(it["anchor"]) == 5:          # 「11-20」短格式
                     d = d[5:]
                 if d == it["anchor"]:
                     continue
-                v = c.value
                 if not (isinstance(v, str) and it["anchor"] in v):
-                    _fail(f"{folder} {it['sheet']}!{ref}：找不到錨點日期 {it['anchor']}（模型已改版？重跑 make_manifest.py）")
-                c.value = v.replace(it["anchor"], d)
-                log.append((it["sheet"], ref, "date", d))
+                    _fail(f"{folder} {it['sheet']}!{it['cell']}：找不到錨點日期 {it['anchor']}（重跑 make_manifest.py）")
+                c.value = v.replace(it["anchor"], d, 1)
+                log.append((it["sheet"], it["cell"], "date", d))
                 continue
             if sym not in px:
-                log.append((it["sheet"], ref, "missing", sym))
+                log.append((it["sheet"], it["cell"], "missing", sym))
                 continue
             now, d = px[sym]
-            a = float(it["anchor"])
-            if it["kind"] == "value":
-                v = c.value
+            ac = float(it.get("anchor_close", it["anchor"]))
+            if k in ("value", "scale"):
+                a = float(it["anchor"])
                 if not isinstance(v, (int, float)) or abs(v / a - 1) > 1e-9:
-                    _fail(f"{folder} {it['sheet']}!{ref}：值 {v!r} 不等於錨點 {a}（模型已改版？重跑 make_manifest.py）")
-                if now != a:
-                    c.value = now
-                    log.append((it["sheet"], ref, "value", sym, a, now, d))
-            elif it["kind"] == "scale":
-                v = c.value
-                if not isinstance(v, (int, float)) or abs(v / a - 1) > 1e-9:
-                    _fail(f"{folder} {it['sheet']}!{ref}：值 {v!r} 不等於錨點 {a}（重跑 make_manifest.py）")
-                ac = float(it["anchor_close"])
-                if now != ac:
-                    c.value = a * now / ac
-                    log.append((it["sheet"], ref, "scale", sym, ac, now, d))
-            elif it["kind"] == "note":
-                v = c.value
-                if now != a and isinstance(v, str):
+                    _fail(f"{folder} {it['sheet']}!{it['cell']}：值 {v!r} 不等於錨點 {a}（模型已改版？重跑 make_manifest.py）")
+                if not same(now, ac):
+                    c.value = now if k == "value" else a * now / ac
+                    log.append((it["sheet"], it["cell"], k, sym, ac, now, d))
+            elif k == "note":
+                if not same(now, ac) and isinstance(v, str):
                     tag = f"〔每週換價：已換至 {d} 收盤 {_fmt(now)}（{sym}；markets/prices/closes_latest.csv；本格其餘文字為 2026-11-20 錨點說明）〕"
                     c.value = _NOTE.sub("", v) + tag
             else:
-                raise RuntimeError(f"未知項目種類 {it['kind']}")
+                raise RuntimeError(f"未知項目種類 {k}")
         except _Skip:
             continue
-
     if log and os.environ.get("WEEKLY_PX_LOG"):
         with open(os.environ["WEEKLY_PX_LOG"], "a", encoding="utf-8") as f:
             for x in log:

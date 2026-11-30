@@ -9,7 +9,8 @@
    "cell": "B96",
    "kind": "note",
    "symbol": "6805.TW",
-   "anchor": 1430.0
+   "anchor": 1430.0,
+   "anchor_close": 1430.0
   },
   {
    "sheet": "DCF",
@@ -19,7 +20,7 @@
     {
      "symbol": "6805.TW",
      "text": "1430",
-     "anchor": 1430.0
+     "anchor_close": 1430.0
     }
    ]
   },
@@ -35,21 +36,24 @@
    "cell": "H133",
    "kind": "note",
    "symbol": "6805.TW",
-   "anchor": 1430.0
+   "anchor": 1430.0,
+   "anchor_close": 1430.0
   },
   {
    "sheet": "In",
    "cell": "H99",
    "kind": "note",
    "symbol": "3017.TW",
-   "anchor": 2205.0
+   "anchor": 2205.0,
+   "anchor_close": 2205.0
   },
   {
    "sheet": "In",
    "cell": "I133",
    "kind": "note",
    "symbol": "6805.TW",
-   "anchor": 1430.0
+   "anchor": 1430.0,
+   "anchor_close": 1430.0
   },
   {
    "sheet": "In",
@@ -59,7 +63,7 @@
     {
      "symbol": "6805.TW",
      "text": "1430",
-     "anchor": 1430.0
+     "anchor_close": 1430.0
     }
    ]
   },
@@ -68,7 +72,16 @@
    "cell": "E99",
    "kind": "value",
    "symbol": "3017.TW",
-   "anchor": 2205
+   "anchor": 2205,
+   "anchor_close": 2205.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3017.TW",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -121,28 +134,32 @@
    "cell": "E109",
    "kind": "note",
    "symbol": "3324.TWO",
-   "anchor": 794.0
+   "anchor": 794.0,
+   "anchor_close": 794.0
   },
   {
    "sheet": "Val",
    "cell": "E110",
    "kind": "note",
    "symbol": "3653.TW",
-   "anchor": 3705.0
+   "anchor": 3705.0,
+   "anchor_close": 3705.0
   },
   {
    "sheet": "Val",
    "cell": "E111",
    "kind": "note",
    "symbol": "VRT",
-   "anchor": 166.240005
+   "anchor": 166.240005,
+   "anchor_close": 166.240005
   },
   {
    "sheet": "Val",
    "cell": "E112",
    "kind": "note",
    "symbol": "2308.TW",
-   "anchor": 900.0
+   "anchor": 900.0,
+   "anchor_close": 900.0
   },
   {
    "sheet": "Val",
@@ -152,7 +169,7 @@
     {
      "symbol": "3324.TWO",
      "text": "794",
-     "anchor": 794.0
+     "anchor_close": 794.0
     }
    ]
   },
@@ -164,7 +181,7 @@
     {
      "symbol": "3653.TW",
      "text": "3705",
-     "anchor": 3705.0
+     "anchor_close": 3705.0
     }
    ]
   },
@@ -176,7 +193,7 @@
     {
      "symbol": "VRT",
      "text": "166.24",
-     "anchor": 166.24
+     "anchor_close": 166.240005
     }
    ]
   },
@@ -188,7 +205,7 @@
     {
      "symbol": "2308.TW",
      "text": "900",
-     "anchor": 900.0
+     "anchor_close": 900.0
     }
    ]
   }

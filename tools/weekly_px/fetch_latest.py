@@ -19,9 +19,12 @@ ANCHOR_DATE = "2026-11-20"
 
 
 def main():
-    end = sys.argv[1] if len(sys.argv) > 1 else dt.date.today().isoformat()
+    # 預設迄日＝昨天（UTC）：避免手動觸發時抓到亞洲盤中價；排程在週五 22:17 UTC 執行時另傳當天日期
+    end = sys.argv[1] if len(sys.argv) > 1 and sys.argv[1] else (dt.datetime.utcnow().date() - dt.timedelta(days=1)).isoformat()
     anchor = list(csv.DictReader(open(os.path.join(D, "anchor_20261120.csv"), encoding="utf-8")))
     prev = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(D, "closes_latest.csv"), encoding="utf-8"))}
+    import shutil
+    shutil.copyfile(os.path.join(D, "closes_latest.csv"), os.path.join(D, "closes_prev.csv"))   # 上週收盤，供 verify.py 檢查週變幅
     syms = [r["symbol"] for r in anchor]
     cur = {r["symbol"]: r["currency"] for r in anchor}
     start = (dt.date.fromisoformat(end) - dt.timedelta(days=14)).isoformat()
@@ -68,6 +71,9 @@ def main():
                 p = prev.get(s) or next(r for r in anchor if r["symbol"] == s)
                 w.writerow([s, cur[s], p["date"], p["close"]])
     open(os.path.join(D, "closes_latest.missing.txt"), "w", encoding="utf-8").write("\n".join(missing) + ("\n" if missing else ""))
+    hp = os.path.join(D, "splits_handled.csv")      # 已人工處理（錨點已改分割後）的分割：symbol,date
+    handled = {(r["symbol"], r["date"]) for r in csv.DictReader(open(hp, encoding="utf-8"))} if os.path.exists(hp) else set()
+    splits = [x for x in splits if (x[0], x[1]) not in handled]
     with open(os.path.join(D, "splits_since_anchor.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["symbol", "date", "ratio"])

@@ -30,42 +30,56 @@
    "cell": "H108",
    "kind": "note",
    "symbol": "3231.TW",
-   "anchor": 147.0
+   "anchor": 147.0,
+   "anchor_close": 147.0
   },
   {
    "sheet": "In",
    "cell": "H126",
    "kind": "note",
    "symbol": "6669.TW",
-   "anchor": 1325.0
+   "anchor": 1325.0,
+   "anchor_close": 1325.0
   },
   {
    "sheet": "In",
    "cell": "H131",
    "kind": "note",
    "symbol": "4953.TWO",
-   "anchor": 96.5
+   "anchor": 96.5,
+   "anchor_close": 96.5
   },
   {
    "sheet": "In",
    "cell": "E108",
    "kind": "value",
    "symbol": "3231.TW",
-   "anchor": 147
+   "anchor": 147,
+   "anchor_close": 147.0
   },
   {
    "sheet": "In",
    "cell": "E126",
    "kind": "value",
    "symbol": "6669.TW",
-   "anchor": 1325
+   "anchor": 1325,
+   "anchor_close": 1325.0
   },
   {
    "sheet": "In",
    "cell": "E131",
    "kind": "value",
    "symbol": "4953.TWO",
-   "anchor": 96.5
+   "anchor": 96.5,
+   "anchor_close": 96.5
+  },
+  {
+   "sheet": "README",
+   "cell": "A66",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3231.TW",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -125,35 +139,40 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "2382.TW",
-   "anchor": 252.0
+   "anchor": 252.0,
+   "anchor_close": 252.0
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "2317.TW",
-   "anchor": 210.0
+   "anchor": 210.0,
+   "anchor_close": 210.0
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "2356.TW",
-   "anchor": 39.25
+   "anchor": 39.25,
+   "anchor_close": 39.25
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "6669.TW",
-   "anchor": 1325.0
+   "anchor": 1325.0,
+   "anchor_close": 1325.0
   },
   {
    "sheet": "Val",
    "cell": "E32",
    "kind": "note",
    "symbol": "SMCI",
-   "anchor": 21.65
+   "anchor": 21.65,
+   "anchor_close": 21.65
   },
   {
    "sheet": "Val",
@@ -163,7 +182,7 @@
     {
      "symbol": "2382.TW",
      "text": "252",
-     "anchor": 252.0
+     "anchor_close": 252.0
     }
    ]
   },
@@ -175,7 +194,7 @@
     {
      "symbol": "2317.TW",
      "text": "210",
-     "anchor": 210.0
+     "anchor_close": 210.0
     }
    ]
   },
@@ -187,7 +206,7 @@
     {
      "symbol": "2356.TW",
      "text": "39.25",
-     "anchor": 39.25
+     "anchor_close": 39.25
     }
    ]
   },
@@ -199,7 +218,7 @@
     {
      "symbol": "6669.TW",
      "text": "1325",
-     "anchor": 1325.0
+     "anchor_close": 1325.0
     }
    ]
   },
@@ -211,7 +230,7 @@
     {
      "symbol": "SMCI",
      "text": "21.65",
-     "anchor": 21.65
+     "anchor_close": 21.65
     }
    ]
   }

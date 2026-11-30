@@ -22,14 +22,24 @@
    "cell": "H117",
    "kind": "note",
    "symbol": "BESI.AS",
-   "anchor": 142.7
+   "anchor": 142.7,
+   "anchor_close": 142.7
   },
   {
    "sheet": "In",
    "cell": "E117",
    "kind": "value",
    "symbol": "BESI.AS",
-   "anchor": 142.7
+   "anchor": 142.7,
+   "anchor_close": 142.7
+  },
+  {
+   "sheet": "README",
+   "cell": "A19",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "BESI.AS",
+   "need_px_formula": true
   },
   {
    "sheet": "Val",
@@ -83,35 +93,40 @@
    "cell": "E101",
    "kind": "note",
    "symbol": "ASM.AS",
-   "anchor": 639.6
+   "anchor": 639.6,
+   "anchor_close": 639.6
   },
   {
    "sheet": "Val",
    "cell": "E102",
    "kind": "note",
    "symbol": "0522.HK",
-   "anchor": 81.849998
+   "anchor": 81.849998,
+   "anchor_close": 81.849998
   },
   {
    "sheet": "Val",
    "cell": "E103",
    "kind": "note",
    "symbol": "KLIC",
-   "anchor": 54.709999
+   "anchor": 54.709999,
+   "anchor_close": 54.709999
   },
   {
    "sheet": "Val",
    "cell": "E104",
    "kind": "note",
    "symbol": "6146.T",
-   "anchor": 41350.0
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
   },
   {
    "sheet": "Val",
    "cell": "E105",
    "kind": "note",
    "symbol": "042700.KS",
-   "anchor": 153800.0
+   "anchor": 153800.0,
+   "anchor_close": 153800.0
   },
   {
    "sheet": "Val",
@@ -121,7 +136,7 @@
     {
      "symbol": "ASM.AS",
      "text": "639.6",
-     "anchor": 639.6
+     "anchor_close": 639.6
     }
    ]
   },
@@ -133,7 +148,7 @@
     {
      "symbol": "0522.HK",
      "text": "81.849998",
-     "anchor": 81.849998
+     "anchor_close": 81.849998
     }
    ]
   },
@@ -145,7 +160,7 @@
     {
      "symbol": "KLIC",
      "text": "54.709999",
-     "anchor": 54.709999
+     "anchor_close": 54.709999
     }
    ]
   },
@@ -157,7 +172,7 @@
     {
      "symbol": "6146.T",
      "text": "41350",
-     "anchor": 41350.0
+     "anchor_close": 41350.0
     }
    ]
   },
@@ -169,7 +184,7 @@
     {
      "symbol": "042700.KS",
      "text": "153800",
-     "anchor": 153800.0
+     "anchor_close": 153800.0
     }
    ]
   }

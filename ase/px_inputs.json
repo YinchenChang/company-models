@@ -36,21 +36,24 @@
    "cell": "H104",
    "kind": "note",
    "symbol": "3711.TW",
-   "anchor": 457.0
+   "anchor": 457.0,
+   "anchor_close": 457.0
   },
   {
    "sheet": "In",
    "cell": "H66",
    "kind": "note",
    "symbol": "601231.SS",
-   "anchor": 16.129999
+   "anchor": 16.129999,
+   "anchor_close": 16.129999
   },
   {
    "sheet": "In",
    "cell": "H67",
    "kind": "note",
    "symbol": "TWD=X",
-   "anchor": 33.026299
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
   },
   {
    "sheet": "In",
@@ -60,12 +63,12 @@
     {
      "symbol": "TWD=X",
      "text": "33.026299",
-     "anchor": 33.026299
+     "anchor_close": 33.026299
     },
     {
      "symbol": "CNY=X",
      "text": "6.6665",
-     "anchor": 6.6665
+     "anchor_close": 6.6665
     }
    ]
   },
@@ -74,14 +77,16 @@
    "cell": "E104",
    "kind": "value",
    "symbol": "3711.TW",
-   "anchor": 457
+   "anchor": 457,
+   "anchor_close": 457.0
   },
   {
    "sheet": "In",
    "cell": "E66",
    "kind": "value",
    "symbol": "601231.SS",
-   "anchor": 16.129999
+   "anchor": 16.129999,
+   "anchor_close": 16.129999
   },
   {
    "sheet": "Val",
@@ -127,8 +132,7 @@
    "sheet": "Val",
    "cell": "D32",
    "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "8150.TW"
+   "anchor": "2026-11-20"
   },
   {
    "sheet": "Val",
@@ -141,35 +145,32 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "AMKR",
-   "anchor": 30.24
+   "anchor": 30.24,
+   "anchor_close": 30.24
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "6239.TW",
-   "anchor": 181.5
+   "anchor": 181.5,
+   "anchor_close": 181.5
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "2449.TW",
-   "anchor": 157.5
+   "anchor": 157.5,
+   "anchor_close": 157.5
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "6257.TW",
-   "anchor": 128.0
-  },
-  {
-   "sheet": "Val",
-   "cell": "E32",
-   "kind": "note",
-   "symbol": "8150.TW",
-   "anchor": 61.0
+   "anchor": 128.0,
+   "anchor_close": 128.0
   },
   {
    "sheet": "Val",
@@ -179,7 +180,7 @@
     {
      "symbol": "AMKR",
      "text": "30.24",
-     "anchor": 30.24
+     "anchor_close": 30.24
     }
    ]
   },
@@ -191,7 +192,7 @@
     {
      "symbol": "6239.TW",
      "text": "181.5",
-     "anchor": 181.5
+     "anchor_close": 181.5
     }
    ]
   },
@@ -203,7 +204,7 @@
     {
      "symbol": "2449.TW",
      "text": "157.5",
-     "anchor": 157.5
+     "anchor_close": 157.5
     }
    ]
   },
@@ -215,19 +216,7 @@
     {
      "symbol": "6257.TW",
      "text": "128",
-     "anchor": 128.0
-    }
-   ]
-  },
-  {
-   "sheet": "Val",
-   "cell": "C32",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "8150.TW",
-     "text": "61",
-     "anchor": 61.0
+     "anchor_close": 128.0
     }
    ]
   }

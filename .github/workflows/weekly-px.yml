@@ -30,7 +30,13 @@ jobs:
       - run: pip install -q yfinance
       - name: 抓收盤
         run: |
-          python3 -u tools/weekly_px/fetch_latest.py ${{ github.event.inputs.end }}
+          END="${{ github.event.inputs.end }}"
+          # 排程在週五 22:17 UTC 執行：迄日＝當天（美股已收盤）；手動觸發未填時由程式取昨天（避免盤中價）
+          if [ -z "$END" ] && [ "${{ github.event_name }}" = "schedule" ]; then END=$(date -u +%F); fi
+          python3 -u tools/weekly_px/fetch_latest.py "$END"
+          if [ -s markets/prices/closes_latest.missing.txt ]; then
+            echo "::warning::收盤缺值（沿用上週）：$(tr '\n' ' ' < markets/prices/closes_latest.missing.txt)"
+          fi
           if [ "$(tail -n +2 markets/prices/splits_since_anchor.csv | wc -l)" -gt 0 ]; then
             echo "::warning::錨點後有股票分割：$(tail -n +2 markets/prices/splits_since_anchor.csv | tr '\n' ' ')（相關模型會停下，需人工處理）"
           fi
@@ -115,12 +121,12 @@ jobs:
           python3 tools/company_html/check_company_html.py $(ls */html.json | xargs -n1 dirname | grep -v -E '^(software_ai|physical_ai)')
       - name: 推分支與 main
         run: |
-          d=$(date -u +%Y%m%d)
+          d=$(date -u +%Y%m%d)-${{ github.run_id }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "weekly-px/$d"
           git add -A -- . ':!build'
-          git commit -m "每週換價 $d：收盤 $(tail -n +2 markets/prices/closes_latest.csv | cut -d, -f3 | sort | tail -1)（tools/weekly_px）" || { echo "無變動"; exit 0; }
+          git commit -m "每週換價 ${d%%-*}：收盤 $(tail -n +2 markets/prices/closes_latest.csv | cut -d, -f3 | sort | tail -1)（tools/weekly_px）" || { echo "無變動"; exit 0; }
           git push origin "weekly-px/$d"
           if [ "${{ github.event.inputs.publish || 'yes' }}" = "yes" ]; then
             git fetch origin main --depth=1

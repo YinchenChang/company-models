@@ -8,23 +8,36 @@
 
 ## 做法
 1. **錨點**：2026-11-20 收盤（`markets/prices/anchor_20261120.csv`）。各公司建置程式裡寫的價格就是錨點，**之後不再逐週改寫建置程式**。
-2. **換價清單** `<公司>/px_inputs.json`：哪些格隨收盤變動。由 `make_manifest.py` 比對 px1120（PR #711）換價前後的成品自動產生：
+2. **換價清單** `<公司>/px_inputs.json`：哪些格隨收盤變動。由 `make_manifest.py` 比對 px1120（PR #711）換價前後的成品自動產生，再併入 `manual_items.json`（比對抓不到的：px1120 前後收盤相同、單位不同）：
    - `value`：現價、子公司股價等輸入格 → 最新收盤
-   - `sub`：公式裡寫著錨點收盤的同業倍數或換算匯率 → 把該數字換成最新收盤（公式裡看得到新價格）
-   - `scale`：程式算好寫入的同業倍數 → 錨點倍數 × 最新收盤 ÷ 錨點收盤
-   - `date`：「股價（2026-11-20 收盤）」等標籤 → 該代號最新收盤日
+   - `sub`：公式裡寫著錨點收盤的同業倍數、子公司或少數股權市值、換算匯率 → 該數字每一處都換成最新收盤（依小數位數比對，33.026 與 33.026299 都算台幣匯率；公式裡看得到新價格）
+   - `scale`：程式算好寫入的同業倍數，與本公司「換算到收盤」的前瞻 P/E（共識 EPS＝現價 ÷ 前瞻 P/E，要跟著現價走才不變）→ 錨點值 × 最新收盤 ÷ 錨點收盤
+   - `date`：「股價（2026-11-20 收盤）」等標籤、README 以公式帶現價的句子 → 該代號最新收盤日（同格多處只換第一處，其餘是版本沿革）
+   - `datefn`：`=DATE(2026,11,20)` 的現價日（目標時點 t_tgt 依此計算）→ 最新收盤日
    - `note`：同列出處說明 → 末尾加註「已換至某日收盤」（原文保留為錨點說明）
    換算方法與 px1113、px1120 工作單相同（共識 EPS、rf、β 輸入、預測匯率、營運假設、情境權重、三層基準讀數都不變）。
-3. **掛鉤** `hook.py`：各建置程式在最後 `wb.save` 前一行呼叫 `hook.apply(wb, "<公司>")`。最新收盤等於錨點時不動任何格。
+3. **掛鉤** `hook.py`：各建置程式在最後 `wb.save` 前一行呼叫 `hook.apply(wb, "<公司>")`。最新收盤與錨點相差在 1e-6 以內時不動任何格（數值與改造前相同；成品只因 build_id 不同而同版重建）。
    錨點對不上（模型改版移動了儲存格）或錨點日後有股票分割時直接報錯，不猜。
 4. **每週流程** `run.sh`：快照重跑（`sens_<公司>.py`、`tools/coord/alt_run.py`）→ `siliconomics/tools/cascade.sh` 兩輪 → HTML → `markets/overview/extract.py`。
    地圖：`update_map.py`（prices.csv、版號、說明文字）→ `extract_models.py` → `build_xlsx.py` → `build_html.py`。
-5. **核對** `verify.py`：模型輸入格逐格對收盤重算、無 STALE 與錯誤格；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
+5. **核對** `verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；無 STALE 與錯誤格；收盤與上週比單週變動超過 ±40% 一律停下（錯價或未標記分割；人工確認後把代號加進 `markets/prices/px_move_ok.csv`）；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
 6. **排程**：`.github/workflows/weekly-px.yml`，每週六 06:17（台北）。也可手動觸發（可設 `publish=no` 只跑不發布）。
 
-## 驗證紀錄（2026-11-30 建置時）
+## 驗證紀錄（2026-11-30 建置時；獨立核對後修正版）
 - 台積電：以 11-13 收盤重播，Val 頁同業 P/E、Comparable、加權目標價 2,280.31、上檔空間 −2.97% 與 v0.5.6（px1113 版）逐值相同；Sens、Coord 快照與 v0.5.6 的 sens.json（46 值）、coord_alt.json（11 值）相同。
 - 66 家硬體供應鏈模型清單：自身代號 66／66 對到、無歧義、無位移項。
+
+## 股票分割
+`fetch_latest.py` 把錨點日後的分割寫進 `markets/prices/splits_since_anchor.csv`；用到該代號的模型（含當同業者）建置會停下，該週不發布。處理：
+1. 受影響模型照舊例人工改分割後口徑（股數、每股數字），建置程式裡該代號的錨點價改分割後；
+2. 把該代號在 `anchor_20261120.csv` 的收盤改為分割調整後的值，重跑 `make_manifest.py`（或直接改 px_inputs.json 的 anchor／anchor_close）；
+3. 在 `markets/prices/splits_handled.csv`（symbol,date）加一列；之後 `fetch_latest.py` 不再列這次分割。
+
+## 已知限制（2026-11-30 獨立核對）
+- 每週流程從開始到推 main 約 2–3 小時；期間 main 若合併了改同一批成品的 PR，rebase 會衝突，該週不發布（job 失敗、看得到），下週再跑。
+- 敏感度程式重跑時，README 裡「目標價變動拆解」等沿革列會以當週價格重算（px1113、px1120 時也是如此），屬既有做法。
+- 模型改版若新增價格格（新同業、新子公司），要重跑 `make_manifest.py` 或補 `manual_items.json`，否則該格不會換價。
+- 快照分片在 cascade 之前跑：下游模型讀上游成品的鍵（顆數、售價等）不含價格，實測不受影響。
 
 ## 改模型時要注意
 - 模型改版（列號位移、同業換人）後重跑 `make_manifest.py`；若該版本身也換了錨點，先更新 `anchor_*.csv` 與本 README。

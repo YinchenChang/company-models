@@ -16,14 +16,16 @@
    "cell": "H91",
    "kind": "note",
    "symbol": "CBRS",
-   "anchor": 82.669998
+   "anchor": 82.669998,
+   "anchor_close": 82.669998
   },
   {
    "sheet": "In",
    "cell": "E91",
    "kind": "value",
    "symbol": "CBRS",
-   "anchor": 82.67
+   "anchor": 82.67,
+   "anchor_close": 82.669998
   },
   {
    "sheet": "Sources",
@@ -79,7 +81,7 @@
     {
      "symbol": "NVDA",
      "text": "125.53",
-     "anchor": 125.53
+     "anchor_close": 125.529999
     }
    ]
   },
@@ -91,7 +93,7 @@
     {
      "symbol": "AMD",
      "text": "424.39",
-     "anchor": 424.39
+     "anchor_close": 424.390015
     }
    ]
   },
@@ -103,7 +105,7 @@
     {
      "symbol": "AVGO",
      "text": "304.41",
-     "anchor": 304.41
+     "anchor_close": 304.410004
     }
    ]
   },
@@ -115,7 +117,7 @@
     {
      "symbol": "MRVL",
      "text": "122.28",
-     "anchor": 122.28
+     "anchor_close": 122.279999
     }
    ]
   }

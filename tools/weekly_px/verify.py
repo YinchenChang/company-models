@@ -5,6 +5,9 @@
   A. 有 px_inputs.json 的模型：成品 xlsx 自身現價格＝closes_latest.csv 收盤（同代號）；同業價格與換算格的值
      ＝錨點 × 新收盤 ÷ 錨點收盤（逐格重算，容差 1e-9）。
   B. 成品沒有 STALE、沒有錯誤格（Sens／Coord 快照已重跑）。
+  D. 公式換價（sub）：公式裡的錨點數字已換成新收盤；日期標籤與 DATE() 已換成新收盤日。
+  E. 收盤合理性：與上週收盤（closes_prev.csv）比，單週變動超過 ±40% 的代號一律停下（可能是錯價或未標記的分割），
+     需人工確認後把代號加進 markets/prices/px_move_ok.csv 再重跑；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
@@ -16,6 +19,8 @@ import sys
 
 import openpyxl
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ERR = ("#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!", "Err:502", "STALE")
 
@@ -26,7 +31,23 @@ def tier(u):
 
 def main():
     px = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
+    import hook as H
+    latest = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
     bad, n = [], 0
+    # E. 收盤合理性
+    prevp = os.path.join(ROOT, "markets/prices/closes_prev.csv")
+    okp = os.path.join(ROOT, "markets/prices/px_move_ok.csv")
+    ok = {r["symbol"] for r in csv.DictReader(open(okp, encoding="utf-8"))} if os.path.exists(okp) else set()
+    if os.path.exists(prevp):
+        for r in csv.DictReader(open(prevp, encoding="utf-8")):
+            s = r["symbol"]
+            if s in px and float(r["close"]) and abs(px[s] / float(r["close"]) - 1) > 0.40 and s not in ok:
+                bad.append(f"收盤 {s} 單週變動 {px[s] / float(r['close']) - 1:+.1%}（{r['close']} → {px[s]}），需人工確認")
+    last = max(r["date"] for r in latest.values())
+    import datetime as _dt
+    stale = [s for s, r in latest.items() if (_dt.date.fromisoformat(last) - _dt.date.fromisoformat(r["date"])).days >= 7]
+    if stale:
+        print(f"警告：收盤日期早於 {last} 7 天以上（沿用舊收盤）：{', '.join(stale)}")
     for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json"))):
         m = json.load(open(man, encoding="utf-8"))
         f = m["folder"]
@@ -34,14 +55,36 @@ def main():
         if len(xs) != 1:
             bad.append(f"{f}：dist 應有一個 xlsx"); continue
         wb = openpyxl.load_workbook(xs[0], data_only=True)
+        wf = openpyxl.load_workbook(xs[0])
         for it in m["items"]:
+            if it["kind"] == "sub":
+                v = wf[it["sheet"]][it["cell"]].value
+                for sb in it["subs"]:
+                    s = sb["symbol"]
+                    if s in px and not H.same(px[s], sb["anchor_close"]):
+                        n += 1
+                        if not (isinstance(v, str) and any(H._near(t, px[s] * sb.get("unit", 1)) for t in H._TOK.findall(v))):
+                            bad.append(f"{f} {it['sheet']}!{it['cell']}（{s}）公式未換成新收盤 {px[s]}")
+                continue
+            if it["kind"] in ("date", "datefn"):
+                s = it.get("symbol") or m.get("own_symbol")
+                if s in latest and latest[s]["date"] != "2026-11-20":
+                    d = latest[s]["date"]
+                    v = wf[it["sheet"]][it["cell"]].value
+                    want = (f"DATE({int(d[:4])},{int(d[5:7])},{int(d[8:])})" if it["kind"] == "datefn" else (d if len(it["anchor"]) == 10 else d[5:]))
+                    if not (isinstance(v, str) and want.replace(" ", "") in v.replace(" ", "")):
+                        bad.append(f"{f} {it['sheet']}!{it['cell']} 日期未換成 {d}")
+                continue
             if it["kind"] not in ("value", "scale"):
                 continue
             s = it["symbol"]
             if s not in px:
                 continue
             v = wb[it["sheet"]][it["cell"]].value
-            exp = px[s] if it["kind"] == "value" else it["anchor"] * px[s] / it["anchor_close"]
+            if H.same(px[s], it["anchor_close"]):
+                exp = it["anchor"]
+            else:
+                exp = px[s] if it["kind"] == "value" else it["anchor"] * px[s] / it["anchor_close"]
             n += 1
             if not isinstance(v, (int, float)) or abs(v - exp) > 1e-9 * max(1, abs(exp)):
                 bad.append(f"{f} {it['sheet']}!{it['cell']}（{s}）＝{v}，應為 {exp}")

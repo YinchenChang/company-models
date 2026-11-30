@@ -16,14 +16,16 @@
    "cell": "H117",
    "kind": "note",
    "symbol": "AMKR",
-   "anchor": 30.24
+   "anchor": 30.24,
+   "anchor_close": 30.24
   },
   {
    "sheet": "In",
    "cell": "E117",
    "kind": "value",
    "symbol": "AMKR",
-   "anchor": 30.24
+   "anchor": 30.24,
+   "anchor_close": 30.24
   },
   {
    "sheet": "Val",
@@ -69,8 +71,7 @@
    "sheet": "Val",
    "cell": "D32",
    "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "8150.TW"
+   "anchor": "2026-11-20"
   },
   {
    "sheet": "Val",
@@ -83,35 +84,32 @@
    "cell": "E28",
    "kind": "note",
    "symbol": "3711.TW",
-   "anchor": 457.0
+   "anchor": 457.0,
+   "anchor_close": 457.0
   },
   {
    "sheet": "Val",
    "cell": "E29",
    "kind": "note",
    "symbol": "6239.TW",
-   "anchor": 181.5
+   "anchor": 181.5,
+   "anchor_close": 181.5
   },
   {
    "sheet": "Val",
    "cell": "E30",
    "kind": "note",
    "symbol": "2449.TW",
-   "anchor": 157.5
+   "anchor": 157.5,
+   "anchor_close": 157.5
   },
   {
    "sheet": "Val",
    "cell": "E31",
    "kind": "note",
    "symbol": "6257.TW",
-   "anchor": 128.0
-  },
-  {
-   "sheet": "Val",
-   "cell": "E32",
-   "kind": "note",
-   "symbol": "8150.TW",
-   "anchor": 61.0
+   "anchor": 128.0,
+   "anchor_close": 128.0
   },
   {
    "sheet": "Val",
@@ -121,7 +119,7 @@
     {
      "symbol": "3711.TW",
      "text": "457",
-     "anchor": 457.0
+     "anchor_close": 457.0
     }
    ]
   },
@@ -133,7 +131,7 @@
     {
      "symbol": "6239.TW",
      "text": "181.5",
-     "anchor": 181.5
+     "anchor_close": 181.5
     }
    ]
   },
@@ -145,7 +143,7 @@
     {
      "symbol": "2449.TW",
      "text": "157.5",
-     "anchor": 157.5
+     "anchor_close": 157.5
     }
    ]
   },
@@ -157,19 +155,7 @@
     {
      "symbol": "6257.TW",
      "text": "128",
-     "anchor": 128.0
-    }
-   ]
-  },
-  {
-   "sheet": "Val",
-   "cell": "C32",
-   "kind": "sub",
-   "subs": [
-    {
-     "symbol": "8150.TW",
-     "text": "61",
-     "anchor": 61.0
+     "anchor_close": 128.0
     }
    ]
   }

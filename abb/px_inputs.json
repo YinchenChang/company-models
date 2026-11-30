@@ -16,14 +16,16 @@
    "cell": "H5",
    "kind": "note",
    "symbol": "ABBN.SW",
-   "anchor": 65.34
+   "anchor": 65.34,
+   "anchor_close": 65.34
   },
   {
    "sheet": "In",
    "cell": "E5",
    "kind": "value",
    "symbol": "ABBN.SW",
-   "anchor": 65.34
+   "anchor": 65.34,
+   "anchor_close": 65.34
   },
   {
    "sheet": "Sources",
@@ -51,7 +53,7 @@
     {
      "symbol": "ETN",
      "text": "311.329987",
-     "anchor": 311.329987
+     "anchor_close": 311.329987
     }
    ]
   },
@@ -63,7 +65,7 @@
     {
      "symbol": "SU.PA",
      "text": "226.55",
-     "anchor": 226.55
+     "anchor_close": 226.55
     }
    ]
   },
@@ -75,7 +77,7 @@
     {
      "symbol": "NVT",
      "text": "101.839996",
-     "anchor": 101.839996
+     "anchor_close": 101.839996
     }
    ]
   },
@@ -87,7 +89,7 @@
     {
      "symbol": "VRT",
      "text": "166.240005",
-     "anchor": 166.240005
+     "anchor_close": 166.240005
     }
    ]
   }
