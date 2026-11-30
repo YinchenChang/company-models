@@ -1,0 +1,125 @@
+{
+ "folder": "vrt",
+ "own_symbol": "VRT",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261117_Vertiv個股模型_v0.1.0.xlsx → 20261121_Vertiv個股模型_v0.1.1.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B68",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "VRT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H68",
+   "kind": "note",
+   "symbol": "VRT",
+   "anchor": 166.240005
+  },
+  {
+   "sheet": "In",
+   "cell": "E68",
+   "kind": "value",
+   "symbol": "VRT",
+   "anchor": 166.240005
+  },
+  {
+   "sheet": "Val",
+   "cell": "A2",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A52",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D38",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ETN"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D39",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SU.PA"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D40",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E38",
+   "kind": "note",
+   "symbol": "ETN",
+   "anchor": 311.329987
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "note",
+   "symbol": "SU.PA",
+   "anchor": 226.55
+  },
+  {
+   "sheet": "Val",
+   "cell": "E40",
+   "kind": "note",
+   "symbol": "2308.TW",
+   "anchor": 900.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C38",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ETN",
+     "text": "311.33",
+     "anchor": 311.33
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C39",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SU.PA",
+     "text": "226.55",
+     "anchor": 226.55
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C40",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2308.TW",
+     "text": "900",
+     "anchor": 900.0
+    }
+   ]
+  }
+ ]
+}

@@ -1212,6 +1212,7 @@ if V36 and not OVR:
                                            "已公布月數 6 → 9；主讀數（累計實績對層級同期間換算）差距 −31.1% → −23.9%，仍超過 ±15%；第二讀數（最近一季 × 4 對層級全年）由 Q2 改 Q3，差距 −25.3% → −9.7%，在門檻內；"
                                            "判定由「對帳中」改為「時差邊界（參考）」，對帳中項目數 1 → 0。兩讀數的定義沒有改。第二讀數改用較晚的一季後差距偏小（成長年度裡最近一季年化高於全年平均），讀法見 Coord 頁 F3。"
                                            "Siliconomics 的公司錨點（375.46）與它自己的 C0 判定還沒有納入第三季，與本頁不同步。加權目標價 316.02、上檔空間、評等與所有估值數字不變。"))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "nvidia")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("NV_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

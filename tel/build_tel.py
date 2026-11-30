@@ -1062,4 +1062,5 @@ if _CR:
         import tel_post  # noqa: E402
         print(tel_post.apply(wb, os.path.dirname(os.path.abspath(__file__)), SIL, _CR, PB, EQ_F))
 _RD = wb["README"]; _RD["A1"] = str(_RD["A1"].value) + f"；build_id {BUILD_ID}"
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "tel")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

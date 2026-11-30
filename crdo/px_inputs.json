@@ -1,0 +1,151 @@
+{
+ "folder": "crdo",
+ "own_symbol": "CRDO",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Credo個股模型_v0.3.7.xlsx → 20261121_Credo個股模型_v0.3.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B100",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRDO"
+  },
+  {
+   "sheet": "In",
+   "cell": "H100",
+   "kind": "note",
+   "symbol": "CRDO",
+   "anchor": 99.860001
+  },
+  {
+   "sheet": "In",
+   "cell": "E100",
+   "kind": "value",
+   "symbol": "CRDO",
+   "anchor": 99.86
+  },
+  {
+   "sheet": "Sources",
+   "cell": "A12",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A63",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ALAB"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MTSI"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E54",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "ALAB",
+   "anchor": 180.350006
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "MRVL",
+   "anchor": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "AVGO",
+   "anchor": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "MTSI",
+   "anchor": 194.910004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ALAB",
+     "text": "180.35",
+     "anchor": 180.35
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MRVL",
+     "text": "122.28",
+     "anchor": 122.28
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AVGO",
+     "text": "304.41",
+     "anchor": 304.41
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MTSI",
+     "text": "194.91",
+     "anchor": 194.91
+    }
+   ]
+  }
+ ]
+}

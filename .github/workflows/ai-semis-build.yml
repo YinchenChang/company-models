@@ -11,6 +11,8 @@ on:
       - 'siliconomics/**'
       - 'tools/memory_model/**'
       - 'tools/xlsx_diff.py'
+      - 'tools/weekly_px/**'
+      - 'markets/prices/**'
       - 'tools/cycle_position.py'
       - 'tools/valuation_rule.py'
       - 'tools/relative_multiple.py'
@@ -96,6 +98,8 @@ on:
       - 'siliconomics/**'
       - 'tools/memory_model/**'
       - 'tools/xlsx_diff.py'
+      - 'tools/weekly_px/**'
+      - 'markets/prices/**'
       - 'tools/cycle_position.py'
       - 'tools/valuation_rule.py'
       - 'tools/relative_multiple.py'
@@ -185,6 +189,7 @@ jobs:
     timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: '1'   # markets/memory/__pycache__ 已被追蹤，避免重建時改動工作樹
+      WEEKLY_PX_STRICT: '1'           # 每週換價掛鉤錨點對不上就停（tools/weekly_px/hook.py）
     steps:
       - uses: actions/checkout@v4
 

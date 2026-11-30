@@ -1,0 +1,123 @@
+{
+ "folder": "cbrs",
+ "own_symbol": "CBRS",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Cerebras個股模型_v0.1.4.xlsx → 20261121_Cerebras個股模型_v0.1.5.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B91",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CBRS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H91",
+   "kind": "note",
+   "symbol": "CBRS",
+   "anchor": 82.669998
+  },
+  {
+   "sheet": "In",
+   "cell": "E91",
+   "kind": "value",
+   "symbol": "CBRS",
+   "anchor": 82.67
+  },
+  {
+   "sheet": "Sources",
+   "cell": "B11",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A57",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C27",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NVDA"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMD"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NVDA",
+     "text": "125.53",
+     "anchor": 125.53
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AMD",
+     "text": "424.39",
+     "anchor": 424.39
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AVGO",
+     "text": "304.41",
+     "anchor": 304.41
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MRVL",
+     "text": "122.28",
+     "anchor": 122.28
+    }
+   ]
+  }
+ ]
+}

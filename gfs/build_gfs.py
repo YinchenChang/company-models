@@ -1072,6 +1072,7 @@ _a1 = wb["README"]["A1"].value
 _h, _sep, _rest = _a1.partition("；")
 assert "v0.1.0" in _h
 wb["README"]["A1"].value = _h.replace("v0.1.0", "v0.1.1", 1).replace("2026-11-17", "2026-11-21") + _sep + _rest + "；v0.1.1（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；共識 EPS、rf、β、ERP、匯率與營運假設不變"
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "gfs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     json.dump({"PB": PB, "SUMR": {f"{k[0]}|{k[1]}": v for k, v in SUMR.items()}, "UR": UR, "CHK": CHK, "VAL": VAL, "INROW": INROW,

@@ -1,0 +1,163 @@
+{
+ "folder": "ibiden",
+ "own_symbol": "4062.T",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Ibiden個股模型_v0.5.7.xlsx → 20261121_Ibiden個股模型_v0.5.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B92",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4062.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "B93",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "I92",
+   "kind": "note",
+   "symbol": "4062.T",
+   "anchor": 4672.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "value",
+   "symbol": "4062.T",
+   "anchor": 4672
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D85",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3037.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D86",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8046.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3189.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D88",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "009150.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D89",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ATS.VI"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E99",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E85",
+   "kind": "note",
+   "symbol": "3037.TW",
+   "anchor": 537.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E86",
+   "kind": "note",
+   "symbol": "8046.TW",
+   "anchor": 629.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E87",
+   "kind": "note",
+   "symbol": "3189.TW",
+   "anchor": 470.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E88",
+   "kind": "note",
+   "symbol": "009150.KS",
+   "anchor": 774000.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E89",
+   "kind": "note",
+   "symbol": "ATS.VI",
+   "anchor": 97.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "C85",
+   "kind": "scale",
+   "symbol": "3037.TW",
+   "anchor": 20.93,
+   "anchor_close": 537.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C86",
+   "kind": "scale",
+   "symbol": "8046.TW",
+   "anchor": 20.2,
+   "anchor_close": 629.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C87",
+   "kind": "scale",
+   "symbol": "3189.TW",
+   "anchor": 21.31,
+   "anchor_close": 470.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C88",
+   "kind": "scale",
+   "symbol": "009150.KS",
+   "anchor": 23.64,
+   "anchor_close": 774000.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C89",
+   "kind": "scale",
+   "symbol": "ATS.VI",
+   "anchor": 10.46,
+   "anchor_close": 97.5
+  }
+ ]
+}

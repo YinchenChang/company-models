@@ -1016,6 +1016,7 @@ if _CR:
     # v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；只改版本文字
     import px1120_post as PX20
     print(PX20.apply(wb, P13))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "liteon")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LITEON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

@@ -885,5 +885,6 @@ if COORD.enabled(os.path.basename(_cdir)):   # 版號與說明由各公司 compa
 if C.get("v13"):
     import v13_post as V13
     V13.apply(wb, C, SIL, _cdir)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "..", "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, _o.path.basename(_o.path.dirname(_o.path.abspath(sys.argv[1]))))  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[2])
 print("saved", sys.argv[2])

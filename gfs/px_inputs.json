@@ -1,0 +1,147 @@
+{
+ "folder": "gfs",
+ "own_symbol": "GFS",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261117_格芯個股模型_v0.1.0.xlsx → 20261121_格芯個股模型_v0.1.1.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B91",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GFS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H91",
+   "kind": "note",
+   "symbol": "GFS",
+   "anchor": 35.560001
+  },
+  {
+   "sheet": "In",
+   "cell": "E91",
+   "kind": "value",
+   "symbol": "GFS",
+   "anchor": 35.56
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TSM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "UMC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TSEM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TXN"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0981.HK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E33",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TSM",
+     "text": "318.71",
+     "anchor": 318.71
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "UMC",
+     "text": "12.04",
+     "anchor": 12.04
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TSEM",
+     "text": "115.56",
+     "anchor": 115.56
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TXN",
+     "text": "263.75",
+     "anchor": 263.75
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0981.HK",
+     "text": "49.12",
+     "anchor": 49.12
+    },
+    {
+     "symbol": "HKD=X",
+     "text": "7.8426",
+     "anchor": 7.8426
+    }
+   ]
+  }
+ ]
+}

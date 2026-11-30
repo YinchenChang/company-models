@@ -1,0 +1,195 @@
+{
+ "folder": "ter",
+ "own_symbol": "TER",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_泰瑞達個股模型_v0.4.6.xlsx → 20261121_泰瑞達個股模型_v0.4.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "DCF",
+   "cell": "B106",
+   "kind": "note",
+   "symbol": "TPRO.MI",
+   "anchor": 18.41
+  },
+  {
+   "sheet": "DCF",
+   "cell": "C106",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TPRO.MI",
+     "text": "18.41",
+     "anchor": 18.41
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B108",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TER"
+  },
+  {
+   "sheet": "In",
+   "cell": "H130",
+   "kind": "note",
+   "symbol": "TPRO.MI",
+   "anchor": 18.41
+  },
+  {
+   "sheet": "In",
+   "cell": "I108",
+   "kind": "note",
+   "symbol": "TER",
+   "anchor": 204.779999
+  },
+  {
+   "sheet": "In",
+   "cell": "E130",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TPRO.MI",
+     "text": "18.41",
+     "anchor": 18.41
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E108",
+   "kind": "value",
+   "symbol": "TER",
+   "anchor": 204.78
+  },
+  {
+   "sheet": "Val",
+   "cell": "A73",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D115",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D116",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KLAC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "COHU"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D118",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "FORM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D119",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMAT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E129",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E83",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E115",
+   "kind": "note",
+   "symbol": "6857.T",
+   "anchor": 24255.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E116",
+   "kind": "note",
+   "symbol": "KLAC",
+   "anchor": 126.870003
+  },
+  {
+   "sheet": "Val",
+   "cell": "E117",
+   "kind": "note",
+   "symbol": "COHU",
+   "anchor": 37.310001
+  },
+  {
+   "sheet": "Val",
+   "cell": "E118",
+   "kind": "note",
+   "symbol": "FORM",
+   "anchor": 73.019997
+  },
+  {
+   "sheet": "Val",
+   "cell": "E119",
+   "kind": "note",
+   "symbol": "AMAT",
+   "anchor": 302.630005
+  },
+  {
+   "sheet": "Val",
+   "cell": "C115",
+   "kind": "scale",
+   "symbol": "6857.T",
+   "anchor": 26.55,
+   "anchor_close": 24255.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C116",
+   "kind": "scale",
+   "symbol": "KLAC",
+   "anchor": 23.22,
+   "anchor_close": 126.870003
+  },
+  {
+   "sheet": "Val",
+   "cell": "C117",
+   "kind": "scale",
+   "symbol": "COHU",
+   "anchor": 26.36,
+   "anchor_close": 37.310001
+  },
+  {
+   "sheet": "Val",
+   "cell": "C118",
+   "kind": "scale",
+   "symbol": "FORM",
+   "anchor": 20.88,
+   "anchor_close": 73.019997
+  },
+  {
+   "sheet": "Val",
+   "cell": "C119",
+   "kind": "scale",
+   "symbol": "AMAT",
+   "anchor": 17.17,
+   "anchor_close": 302.630005
+  }
+ ]
+}

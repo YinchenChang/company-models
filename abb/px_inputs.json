@@ -1,0 +1,95 @@
+{
+ "folder": "abb",
+ "own_symbol": "ABBN.SW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261117_ABB個股模型_v0.1.0.xlsx → 20261121_ABB個股模型_v0.1.1.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ABBN.SW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "ABBN.SW",
+   "anchor": 65.34
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "ABBN.SW",
+   "anchor": 65.34
+  },
+  {
+   "sheet": "Sources",
+   "cell": "D7",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E12",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C53",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ETN",
+     "text": "311.329987",
+     "anchor": 311.329987
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C54",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SU.PA",
+     "text": "226.55",
+     "anchor": 226.55
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C55",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NVT",
+     "text": "101.839996",
+     "anchor": 101.839996
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C56",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "VRT",
+     "text": "166.240005",
+     "anchor": 166.240005
+    }
+   ]
+  }
+ ]
+}

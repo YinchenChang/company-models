@@ -1074,6 +1074,7 @@ if _CR:   # v0.3.8（2026-11-16）：現價與同業報價改 2026-11-13 收盤�
     print(PX.apply(wb, POST))
     import px1120_post as PX2  # noqa: E402   v0.3.9（2026-11-21）：改 2026-11-20 收盤（工作單 px1120）
     print(PX2.apply(wb, POST))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "smci")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("R4_NOOP"): pass
 if os.environ.get("SMCI_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

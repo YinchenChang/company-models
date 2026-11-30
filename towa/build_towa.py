@@ -1119,6 +1119,7 @@ import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme_note.txt"), encoding="utf-8").read().strip()
 print(P1120.apply(wb, _HERE, dict(ver="v0.3.8", old_ver="v0.3.7", tk="6315.T", old_date="2026-11-13", note=_N1120 + " ",
                                   sweep=(("2026-11-13 收盤", "2026-11-20 收盤"), ("日線收盤 2026-11-13", "日線收盤 2026-11-20")))))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "towa")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TOWA_ROWS"):
     json.dump(dict(IN=IN_ROW, SUMR={f"{a}|{b}": v for (a, b), v in SUMR.items()}, PB=PB, EXT=EXT, T=T, EPSR=EPSR, PL_CHK=PL_CHK,

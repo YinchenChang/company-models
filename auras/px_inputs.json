@@ -1,0 +1,145 @@
+{
+ "folder": "auras",
+ "own_symbol": "3324.TWO",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_雙鴻個股模型_v0.2.7.xlsx → 20261121_雙鴻個股模型_v0.2.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B97",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3324.TWO"
+  },
+  {
+   "sheet": "In",
+   "cell": "H97",
+   "kind": "note",
+   "symbol": "3324.TWO",
+   "anchor": 794.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E97",
+   "kind": "value",
+   "symbol": "3324.TWO",
+   "anchor": 794
+  },
+  {
+   "sheet": "Val",
+   "cell": "A62",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A69",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3017.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3653.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "VRT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "3017.TW",
+   "anchor": 2205.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "3653.TW",
+   "anchor": 3705.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "VRT",
+   "anchor": 166.240005
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "2308.TW",
+   "anchor": 900.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3017.TW",
+     "text": "2205",
+     "anchor": 2205.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3653.TW",
+     "text": "3705",
+     "anchor": 3705.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "VRT",
+     "text": "166.24",
+     "anchor": 166.24
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2308.TW",
+     "text": "900",
+     "anchor": 900.0
+    }
+   ]
+  }
+ ]
+}

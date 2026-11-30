@@ -1230,6 +1230,7 @@ import px1120_post as P1120  # noqa: E402
 _R1120 = os.path.join(_HERE, "px1120_readme.txt")
 _N1120 = open(_R1120, encoding="utf-8").read().strip() if os.path.exists(_R1120) else "v0.3.3（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, _HERE, dict(ver="v0.3.3", old_ver="v0.3.2", tk="5347.TWO", note=_N1120 + " ")))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "vis")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     json.dump({"PB": PB, "SUMR": {f"{k[0]}|{k[1]}": v for k, v in SUMR.items()}, "UR": UR, "CHK": CHK, "VAL": VAL, "INROW": INROW,

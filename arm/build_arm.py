@@ -904,6 +904,7 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
     print(px1113_post.apply(wb))
     import px1120_post  # noqa: E402   v0.3.7：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
     print(px1120_post.apply(wb))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "arm")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ARM_ROWMAP"):
     json.dump({"PB": PB, "SUMR": {f"{k[0]}|{k[1]}": v for k, v in SUMR.items()}, "UR": UR, "CHK": CHK, "XT": XT, "XH": XH, "XR": XR, "T": T, "EPSR": EPSR, "CFR": CFR,

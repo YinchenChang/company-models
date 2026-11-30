@@ -734,4 +734,5 @@ SO.column_dimensions["A"].width = 40; SO.column_dimensions["B"].width = 90; SO.c
 # =============================================================== README（最後建立，插到最前）
 import readme_abb  # noqa: E402
 readme_abb.build(wb, dict(VER=VER, BUILD_DATE=BUILD_DATE, PX_DATE=PX_DATE, BID=BID, T=T, S=S, q2=q2, m0=m0, PB=PB, YC=YC, QR=QR, rv=rv, HR=HR, WSHA=WSHA, SJ_MAP=SJ_MAP))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "abb")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

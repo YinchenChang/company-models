@@ -1,0 +1,179 @@
+{
+ "folder": "arm",
+ "own_symbol": "ARM",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Arm個股模型_v0.3.6.xlsx → 20261121_Arm個股模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B84",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ARM"
+  },
+  {
+   "sheet": "In",
+   "cell": "H84",
+   "kind": "note",
+   "symbol": "ARM",
+   "anchor": 152.199997
+  },
+  {
+   "sheet": "In",
+   "cell": "E84",
+   "kind": "value",
+   "symbol": "ARM",
+   "anchor": 152.2
+  },
+  {
+   "sheet": "Val",
+   "cell": "A2",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A64",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "QCOM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "RMBS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNPS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D33",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CDNS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E47",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "QCOM",
+   "anchor": 149.940002
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "AVGO",
+   "anchor": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "MRVL",
+   "anchor": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "RMBS",
+   "anchor": 66.349998
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "SNPS",
+   "anchor": 396.170013
+  },
+  {
+   "sheet": "Val",
+   "cell": "E33",
+   "kind": "note",
+   "symbol": "CDNS",
+   "anchor": 281.579987
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "QCOM",
+   "anchor": 16.2,
+   "anchor_close": 149.940002
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "AVGO",
+   "anchor": 17.5,
+   "anchor_close": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "MRVL",
+   "anchor": 21.66,
+   "anchor_close": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "RMBS",
+   "anchor": 17.81,
+   "anchor_close": 66.349998
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "scale",
+   "symbol": "SNPS",
+   "anchor": 22.43,
+   "anchor_close": 396.170013
+  },
+  {
+   "sheet": "Val",
+   "cell": "C33",
+   "kind": "scale",
+   "symbol": "CDNS",
+   "anchor": 29.88,
+   "anchor_close": 281.579987
+  }
+ ]
+}

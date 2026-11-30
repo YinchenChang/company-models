@@ -1162,6 +1162,7 @@ if os.environ.get("ALCHIP_SENS") != "1":
     print(VPOST6.apply(wb))
     import px1120_post as VPOST7  # noqa: E402  v0.2.7：現價與同業報價改 2026-11-20 收盤（版號與本版要點）
     print(VPOST7.apply(wb))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "alchip")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ALCHIP_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

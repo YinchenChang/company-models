@@ -1,0 +1,145 @@
+{
+ "folder": "accretech",
+ "own_symbol": "7729.T",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_東京精密個股模型_v0.3.7.xlsx → 20261121_東京精密個股模型_v0.3.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B103",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "7729.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "I103",
+   "kind": "note",
+   "symbol": "7729.T",
+   "anchor": 11185.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E103",
+   "kind": "value",
+   "symbol": "7729.T",
+   "anchor": 11185
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8035.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6920.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6525.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "6146.T",
+   "anchor": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "8035.T",
+   "anchor": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "6857.T",
+   "anchor": 24255.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "6920.T",
+   "anchor": 30250.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "6525.T",
+   "anchor": 4897.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "6146.T",
+   "anchor": 21.83,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "8035.T",
+   "anchor": 22.15,
+   "anchor_close": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "6857.T",
+   "anchor": 26.55,
+   "anchor_close": 24255.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.05,
+   "anchor_close": 30250.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "scale",
+   "symbol": "6525.T",
+   "anchor": 17.46,
+   "anchor_close": 4897.0
+  }
+ ]
+}

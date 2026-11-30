@@ -1,0 +1,141 @@
+{
+ "folder": "guc",
+ "own_symbol": "3443.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_創意個股模型_v0.3.6.xlsx → 20261121_創意個股模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3443.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B119",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "3443.TW",
+   "anchor": 5400.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "value",
+   "symbol": "3443.TW",
+   "anchor": 5400
+  },
+  {
+   "sheet": "Val",
+   "cell": "A164",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3661.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2454.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "3661.TW",
+   "anchor": 3240.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "2454.TW",
+   "anchor": 3350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "AVGO",
+   "anchor": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "MRVL",
+   "anchor": 122.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "3661.TW",
+   "anchor": 15.89,
+   "anchor_close": 3240.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "2454.TW",
+   "anchor": 32.38,
+   "anchor_close": 3350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "AVGO",
+   "anchor": 17.5,
+   "anchor_close": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "MRVL",
+   "anchor": 21.66,
+   "anchor_close": 122.279999
+  }
+ ]
+}

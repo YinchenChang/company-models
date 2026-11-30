@@ -52,6 +52,11 @@ python3 markets/invest_map/build_html.py
 - **對方頁面的介面**：子目錄頁同樣在頁首放三格切換，「算力」連回 `../`。若附模型成品，放自己子目錄下的 `models/`，不要用站根的 `models/`（本地圖 `publish_map_only.sh` 每次 `rm -rf models/` 後重建）。發布比照 `wattonomics/`、`siliconomics/`，在 gh-pages 上追加 commit、只動自己的子目錄。`publish_pages.sh` 發布前先從現有 gh-pages 原樣複製 `physical_ai/`、`software_ai/`、`physical/`、`tokenomics/`，複製失敗或檔數不符即停止。`publish_map_only.sh` 不受影響。
 - 造訪計數器（`counter/`）只計本地圖；其他頁要計數須另行約定（`Code.gs` 的 `TABS` 只認本地圖分頁）。
 
+## 每週換價（2026-11-30 起）
+- **Andy 2026-11-30 13:56 定：** 收盤價（地圖與個股模型的現價、上檔空間、評等）每週更新一次，更新完自動發布（常設授權，限價格與近期重點）。
+- 由 `.github/workflows/weekly-px.yml` 每週六 06:17（台北）執行：`tools/weekly_px/`（程式重算，不用 API 額度）→ 本地圖 `update_map.py` 換 `data/prices.csv`、小版號 +1 → 重抽 → 核對全過才發布。細節與做法見 `tools/weekly_px/README.md`。
+- 近期重點每週一次：Gemini 起草、Claude 查出處寫入 `profiles/`。
+
 ## 跨圖標註：另見實體 AI 地圖（v0.6.52 起）
 
 **規則**（AI實體應用 專案來訊，Andy 2026-11-16 22:09「同意你的做法」）：同一家公司同時出現在 AI 算力地圖與實體 AI 地圖時，**主圖＝持有該公司個股模型的專案所屬地圖**；另一張圖照列（計入該圖排名）並標「跨圖」；**公司檔案、目標價、評等只讀主圖的模型**。兩圖的地位分數可以不同（價值鏈分母不同：本圖為每 GW AI 資本支出，實體 AI 地圖為人形機器人每台 BOM 等），不互相覆寫。

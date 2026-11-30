@@ -1047,6 +1047,7 @@ if COORD.add_sheet(wb, os.path.dirname(os.path.abspath(__file__)), SIL):
     if not (os.environ.get("COORD_RUN") == "1" or os.environ.get("AVGO_SENS") == "1"):
         print(px1113_post.apply(wb, wb._v056["RM"]["ver"]))
         print(px1120_post.apply(wb, wb._v056["RM"]["ver"]))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "avgo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AVGO_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

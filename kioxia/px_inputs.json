@@ -1,0 +1,274 @@
+{
+ "folder": "kioxia",
+ "own_symbol": "285A.T",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Kioxia個股模型_v0.5.6.xlsx → 20261121_Kioxia個股模型_v0.5.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B74",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "285A.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E74",
+   "kind": "value",
+   "symbol": "285A.T",
+   "anchor": 7307
+  },
+  {
+   "sheet": "Val",
+   "cell": "A82",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MU"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "000660.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "005930.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNDK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D39",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MU"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D40",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "000660.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D41",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "005930.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D42",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNDK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D43",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "WDC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E52",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "MU",
+   "anchor": 594.51001
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "000660.KS",
+   "anchor": 1113000.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "005930.KS",
+   "anchor": 183100.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "SNDK",
+   "anchor": 79.24
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "note",
+   "symbol": "MU",
+   "anchor": 594.51001
+  },
+  {
+   "sheet": "Val",
+   "cell": "E40",
+   "kind": "note",
+   "symbol": "000660.KS",
+   "anchor": 1113000.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E41",
+   "kind": "note",
+   "symbol": "005930.KS",
+   "anchor": 183100.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "note",
+   "symbol": "SNDK",
+   "anchor": 79.24
+  },
+  {
+   "sheet": "Val",
+   "cell": "E43",
+   "kind": "note",
+   "symbol": "WDC",
+   "anchor": 261.109985
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MU",
+     "text": "594.51",
+     "anchor": 594.51
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "000660.KS",
+     "text": "1113000",
+     "anchor": 1113000.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "005930.KS",
+     "text": "183100",
+     "anchor": 183100.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SNDK",
+     "text": "79.24",
+     "anchor": 79.24
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C39",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MU",
+     "text": "594.51",
+     "anchor": 594.51
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C40",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "000660.KS",
+     "text": "1113000",
+     "anchor": 1113000.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C41",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "005930.KS",
+     "text": "183100",
+     "anchor": 183100.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C42",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SNDK",
+     "text": "79.24",
+     "anchor": 79.24
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C43",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "WDC",
+     "text": "261.11",
+     "anchor": 261.11
+    }
+   ]
+  }
+ ]
+}

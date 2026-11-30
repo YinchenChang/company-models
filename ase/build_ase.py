@@ -1006,6 +1006,7 @@ _SRCFX = "Yahoo Finance 日線收盤 2026-11-20：USD/TWD %s（TWD=X）、USD/CN
 print(P1120.apply(wb, _HERE, dict(ver="v0.2.9", old_ver="v0.2.8", tk="3711.TW", note=_N1120 + " ",
     in_rows=[("usi_px", P1120.px("601231.SS"), "2026-11-13 收盤", "2026-11-20 收盤", _SRC),
              ("fx_cnytwd", "=%s/%s" % (P1120.fmt(P1120.px("TWD=X")), P1120.fmt(P1120.px("CNY=X"))), "2026-11-13", "2026-11-20", _SRCFX)])))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ase")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ASE_ROWMAP"):
     import json

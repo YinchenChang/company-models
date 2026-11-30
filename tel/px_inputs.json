@@ -1,0 +1,159 @@
+{
+ "folder": "tel",
+ "own_symbol": "8035.T",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261117_東京威力科創個股模型_v0.1.0.xlsx → 20261121_東京威力科創個股模型_v0.1.1.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B169",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8035.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "B170",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8035.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H169",
+   "kind": "note",
+   "symbol": "8035.T",
+   "anchor": 8309.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E170",
+   "kind": "scale",
+   "symbol": "8035.T",
+   "anchor": 22.15,
+   "anchor_close": 8309.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E169",
+   "kind": "value",
+   "symbol": "8035.T",
+   "anchor": 8309
+  },
+  {
+   "sheet": "Sources",
+   "cell": "A11",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A54",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMAT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LRCX"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KLAC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ASML"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D33",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6920.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D34",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "AMAT",
+   "anchor": 302.630005
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "AMAT",
+   "anchor": 17.17,
+   "anchor_close": 302.630005
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "LRCX",
+   "anchor": 17.83,
+   "anchor_close": 183.270004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "KLAC",
+   "anchor": 23.22,
+   "anchor_close": 126.870003
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "ASML",
+   "anchor": 19.93,
+   "anchor_close": 1266.219971
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "scale",
+   "symbol": "6146.T",
+   "anchor": 21.83,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C33",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.05,
+   "anchor_close": 30250.0
+  }
+ ]
+}

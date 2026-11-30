@@ -1,0 +1,151 @@
+{
+ "folder": "klac",
+ "own_symbol": "KLAC",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_科磊個股模型_v0.4.6.xlsx → 20261121_科磊個股模型_v0.4.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B55",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KLAC"
+  },
+  {
+   "sheet": "In",
+   "cell": "I55",
+   "kind": "note",
+   "symbol": "KLAC",
+   "anchor": 126.870003
+  },
+  {
+   "sheet": "In",
+   "cell": "E55",
+   "kind": "value",
+   "symbol": "KLAC",
+   "anchor": 126.87
+  },
+  {
+   "sheet": "Val",
+   "cell": "A86",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D118",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMAT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D119",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "LRCX"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D120",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ASML"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D121",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8035.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D122",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6920.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E132",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E118",
+   "kind": "note",
+   "symbol": "AMAT",
+   "anchor": 302.630005
+  },
+  {
+   "sheet": "Val",
+   "cell": "E119",
+   "kind": "note",
+   "symbol": "LRCX",
+   "anchor": 183.270004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E120",
+   "kind": "note",
+   "symbol": "ASML",
+   "anchor": 1266.219971
+  },
+  {
+   "sheet": "Val",
+   "cell": "E121",
+   "kind": "note",
+   "symbol": "8035.T",
+   "anchor": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E122",
+   "kind": "note",
+   "symbol": "6920.T",
+   "anchor": 30250.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C118",
+   "kind": "scale",
+   "symbol": "AMAT",
+   "anchor": 17.17,
+   "anchor_close": 302.630005
+  },
+  {
+   "sheet": "Val",
+   "cell": "C119",
+   "kind": "scale",
+   "symbol": "LRCX",
+   "anchor": 17.83,
+   "anchor_close": 183.270004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C120",
+   "kind": "scale",
+   "symbol": "ASML",
+   "anchor": 19.93,
+   "anchor_close": 1266.219971
+  },
+  {
+   "sheet": "Val",
+   "cell": "C121",
+   "kind": "scale",
+   "symbol": "8035.T",
+   "anchor": 22.15,
+   "anchor_close": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C122",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.05,
+   "anchor_close": 30250.0
+  }
+ ]
+}

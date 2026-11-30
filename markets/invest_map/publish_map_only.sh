@@ -2,7 +2,7 @@
 # 只發布 AI 算力地圖（index.html 與 models/）到 gh-pages：在現有 gh-pages 上「追加一個 commit」，不 force、不動 wattonomics/、siliconomics/。
 # 先檢查 data.json 列出的每一份模型 HTML／xlsx 都存在，缺任何一份就停止（2026-11-04：v0.6.22 發布時 Anthropic 檔已被新版取代，複製中斷仍推送，已回復）。
 # 用法（在 main 的工作目錄）：bash markets/invest_map/publish_map_only.sh
-# 需要 Andy 在對話中明確說「發布」（Project Instructions 第 6 條）。
+# 需要 Andy 在對話中明確說「發布」（Project Instructions 第 6 條）；例外：每週換價（.github/workflows/weekly-px.yml）有 Andy 2026-11-30 常設授權。
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
 SHA=$(git -C "$ROOT" rev-parse --short HEAD)
