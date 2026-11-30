@@ -1,0 +1,37 @@
+{
+ "company": "Ouster",
+ "ticker": "OUST",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "產品（Product）",
+   "label": "產品營收",
+   "period": "FY2025",
+   "value": 146.578,
+   "unit": "USD m",
+   "source": "公司 2025 年第四季及全年業績新聞稿（2026-03-02，Business Wire）https://www.businesswire.com/news/home/20260302613164/en/Ouster-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025"
+  },
+  {
+   "name": "權利金（Royalties）",
+   "label": "權利金營收",
+   "period": "FY2025",
+   "value": 22.806,
+   "unit": "USD m",
+   "source": "公司 2025 年第四季及全年業績新聞稿（2026-03-02，Business Wire）https://www.businesswire.com/news/home/20260302613164/en/Ouster-Announces-Results-for-Fourth-Quarter-and-Full-Year-2025"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "產品（Product）",
+   "labels": [
+    "產品：LiDAR 與解決方案（命題子列）",
+    "產品：相機（StereoLabs 子列）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：子列合計 − 產品營收（應為 0）"
+ ],
+ "note": "公司為單一營運分部，營收分類為產品與權利金（季度與年度新聞稿）；PL 頁營收列直接用這兩類，Hist 頁（FY2023–FY2025）與 Q 頁另有分部合計核對。產品營收之下的 LiDAR 與相機子列公司未揭露：相機為假設、LiDAR 為殘差（FY2026），FY2027 起各自推導"
+}

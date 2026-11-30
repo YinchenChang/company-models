@@ -204,7 +204,7 @@ drivers = {"id": "drivers", "title": "驅動因子：汽車與工業循環＋人
               (("g_anc", "p0"), ("g27_B", "p1"), ("g28_B", "p1"), ("gm_B", "p1"), ("glt_B", "p1"))]},
     {"type": "h3", "text": "二、人形機器人致動器（命題子列）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("shr_B", "p1"), ("rp27", "p0"), ("fx", "n3"))]},
+     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("shr_B", "p1"), ("rp_fy27", "p0"), ("fx", "n3"))]},
     {"type": "h3", "text": "三、損益結構與全公司（現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in

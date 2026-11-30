@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) 公司只在年報揭露分產品營收，FY2026 四個分部為假設，機械轉向為餘額（含 2026 年 6 月併入的豫北轉向，其營收與獲利未找到）；(2) 線控制動 WCBS 與 EMB 的銷量、營收、市占未揭露，既有智能電控以分部年增假設建模，沒有量 × 價；(3) FY2023 分產品與費用明細未取得，PL 該欄標「未取得」，FY2023 稅前、稅後淨利由利潤率推得；(4) 同業 6 家分兩群，其中 4 家分母為本專案模型 FY2027 EPS、2 家為資料商 NTM 共識，口徑不一；制動直接同業（亞太股份等）不在收盤檔；(5) 資料商共識營收與 EPS 頁面日期為 2026-09-30（財報前，且為轉增前股本），未用；(6) 獨立核對尚未做。
 
-- 成品：`dist/20261129_伯特利個股模型_v0.1.xlsx`（build_id `v0.1+dac94dd8`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_伯特利個股模型_v0.1.html`
+- 成品：`dist/20261129_伯特利個股模型_v0.1.xlsx`（build_id `v0.1+890ed077`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_伯特利個股模型_v0.1.html`
 - 建置：`python3 physical_ai/bethel/build_bethel.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/bethel/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/bethel`，再跑 `tools/company_html/check_company_html.py physical_ai/bethel` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-29（三季報 2026-10-30、券商點評 2026-11-11～12、資料商 statistics 頁 2026-11-27）｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 17.66 元，已是 2026-11-10 每 10 股轉增 4.2 股除權後）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。上海主板。股數一律用轉增後總股本 1,273.09 百萬股，歷史 EPS 以同一股本回溯。

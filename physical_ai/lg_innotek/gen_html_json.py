@@ -39,10 +39,10 @@ B = PR["B"]
 YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
-VT = dict(dcfr="DCF 情境價值推到", cu="Comparable（未調整）", ca="Comparable（相對倍數調整後", tps="各情境目標價", tp="加權目標價（韓元）", dcf="DCF 目標價（情境加權）",
-          cmp="Comparable 目標價（情境加權；相對倍數調整後", cmpu="Comparable 目標價（情境加權；未調整", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
+VT = dict(dcfr="DCF 情境價值推到", cu="Comparable（未調整）", ca="Comparable（× 相對倍數係數，進加權", tps="各情境目標價", tp="加權目標價（韓元）", dcf="DCF 目標價（情境加權）",
+          cmp="Comparable 目標價（情境加權；× 相對倍數係數", cmpu="Comparable 目標價（情境加權；未調整", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
           gate="收支關卡：", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",
-          a3="上檔三段歸因：相對倍數調整貢獻", na="相對倍數係數＝1（不調整）時的加權目標價", nau="相對倍數係數＝1 時的上檔空間", nar="相對倍數係數＝1 時的估值評等", flip="移除相對倍數調整是否翻轉評等",
+          a3="上檔三段歸因：相對倍數調整貢獻", na="自身歷史口徑（相對倍數係數＝", nau="自身歷史口徑時的上檔空間", nar="自身歷史口徑時的估值評等", flip="改用自身歷史口徑是否翻轉評等",
           pd2="期間：持有", wk="WACC／ke／g／RONIC", pe="隱含前瞻 P/E", pe1="現價 ÷ 情境 B FY2027 EPS", pe0="現價 ÷ 情境 B FY2026 EPS", pe2="現行前瞻 P/E（資料商 NTM", mul="進加權的 Comparable 倍數",
           hum="實體 AI：機器人與 Robotaxi 相機模組子列占 FY2030 合併營收", humop="實體 AI：子列占 FY2030 營業利益", mbs="移動解決方案（車用通訊", ops="光學解決方案占 FY2026 合併營收",
           pks="封裝解決方案占 FY2027 營業利益", nps="光學＋移動解決方案占 FY2027 營業利益", ban="橫幅：評等邊界與相對倍數說明")
@@ -114,7 +114,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n0"), " 韓元（DCF ", vv("dcf", "B", "n0"), "、Comparable ", vv("cmp", "B", "n0"), "），對現價 ", iv("px", "n0"), " 韓元上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；賣方財報後三家平均目標價 ", iv("cons_tp", "n0"), " 韓元（只作對照）。"],
-        ["倍數是最大的分歧：直接套用同業倍數時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；現價為模型下一年度每股盈餘的 ", vv("pe1", "B", "x1"), "。"],
+        ["倍數是最大的分歧：改用公司自身五年倍數（口徑不對稱，敏感度低案）時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；現價為模型下一年度每股盈餘的 ", vv("pe1", "B", "x1"), "。"],
         ["獲利結構：前三季合併營業利益率 ", f"@Q!H{QM}|p1", "，其中封裝 ", f"@Q!H{QPM}|p1", "、光學與移動合計 ", f"@Q!H{QNM}|p1", "；最近一季合併營業利益率只有 ", f"@Q!G{QM}|p1", "（韓元急升）。"],
         ["實體 AI：情境 B FY2030 機器人與 Robotaxi 相機模組子列只占合併營收 ", vv("hum", "B", "p2"), "；移動解決方案（車用全部）占營收 ", vv("mbs", "B", "p1"), "。結論不靠實體 AI。"],
         "@README!A6"]},
@@ -131,7 +131,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("cmpu", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""),
                                                   ("na", "n0"), ("nau", "sp1"), ("nar", ""), ("flip", ""))]},
-    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。DCF 以新投資報酬率等於資金成本計，與低於同業的本益比方向一致；賣方目標價隱含的倍數高於公司自身歷史。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 韓元。"]},
+    {"type": "note", "parts": ["估值邊界：", "@README!A5", "。DCF 以新投資報酬率等於資金成本計；本益比法直接套用同業倍數（與同專案其他模型一致），公司自身歷史倍數只作敏感度低案；賣方目標價隱含的倍數高於公司自身歷史。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 韓元。"]},
     {"type": "table", "caption": "情境目標價（韓元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
     {"type": "h3", "text": "DCF 折現率"},
@@ -207,7 +207,7 @@ drivers = {"id": "drivers", "title": "驅動因子：三分部成長、分部利
     prm([("shr_B", "p1"), ("ramp_fy27", "p0"), ("fx_usd", "n2")]),
     {"type": "h3", "text": "四、全公司（現金流、折現、倍數）"},
     prm([("da_fy26", "n0"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("cx_near", "p1"), ("cx_long", "p1"), ("fc_wc", "p0"), ("payout", "p0"), ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"),
-         ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"), ("pe_hist", "n2"), ("rel_k", "n3")]),
+         ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"), ("rel_k", "n3")]),
     {"type": "table", "collapse": True, "summary": "展開：前三季實績、基期與固定輸入", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ([f"act_9m_{k}" for k, _ in SEGS] + [f"q4b_{k}" for k, _ in SEGS] +
               ["act_9m_opi", "act_9m_gp", "act_9m_pbt", "act_9m_ni", "act_9m_pkop", "opex_q4", "cash_v", "debt_v", "lease_v", "sh_out", "rf", "kd"])]

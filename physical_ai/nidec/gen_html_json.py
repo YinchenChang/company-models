@@ -112,7 +112,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：核心營收年增（情境 B：FY2027 ", iv("g27_B", "p0"), "、FY2028 ", iv("g28_B", "p0"), "）、FY2030 起毛利率（", iv("gmlt_B", "p1"),
-         "）、FY2027 營業費用率（", iv("opx27", "p1"), "）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
+         "）、FY2027 營業費用率（", iv("opx_fy27", "p1"), "）、同業前瞻本益比中位數（", iv("pe_med", "n1"), " 倍）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
@@ -202,11 +202,11 @@ drivers = {"id": "drivers", "title": "驅動因子：核心成長與分部傾斜
               (("g_anc", "p0"), ("g27_B", "p0"), ("g28_B", "p0"), ("gm_B", "p1"), ("glt_B", "p0"), ("tl_mo", "p0"), ("tl_au", "p0"))]},
     {"type": "h3", "text": "二、人形機器人用無框馬達（命題子列）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("shr_B", "p1"), ("rp27", "p0"), ("fx", "n2"))]},
+     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("shr_B", "p1"), ("rp_fy27", "p0"), ("fx", "n2"))]},
     {"type": "h3", "text": "三、損益結構與全公司（現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("gm27_B", "p1"), ("gmlt_B", "p1"), ("opx27", "p1"), ("opxadj_B", "p1"), ("opx_step", "p1"), ("nonop", "n1"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("payout", "p0"),
+              (("gm27_B", "p1"), ("gmlt_B", "p1"), ("opx_fy27", "p1"), ("opxadj_B", "p1"), ("opx_step", "p1"), ("nonop", "n1"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("payout", "p0"),
                ("inv_k", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：分部營收與 FY2027 公司預想（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ([f"a25_{k}" for k, _ in REG] + [f"a9_{k}" for k, _ in REG] + ["g27_rev", "g27_op", "g27_pbt", "g27_ni", "cs27_rev", "cs27_op", "cs27_ni", "eq_26"])]}]}

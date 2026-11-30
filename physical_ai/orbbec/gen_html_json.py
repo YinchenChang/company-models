@@ -207,12 +207,12 @@ drivers = {"id": "drivers", "title": "驅動因子：線模型需求 × 份額 �
     {"type": "h3", "text": "二、消費級應用設備、工業級及其他"},
     ptab("有敏感度區間的參數", (("sh_c26", "p0"),)),
     {"type": "h3", "text": "三、全公司（損益下半段、現金流、折現）"},
-    ptab("有敏感度區間的參數", (("opex26", "p1"), ("opex30", "p1"), ("oi_r", "p1"), ("imp_r", "p1"), ("inv_y", "p1"), ("tax_r", "p1"), ("cx26", "n0"), ("cx_r", "p0"),
+    ptab("有敏感度區間的參數", (("opex26", "p1"), ("opex30", "p1"), ("oi_r", "p1"), ("imp_r", "p1"), ("inv_y", "p1"), ("tax_r", "p1"), ("cx_fy26", "n0"), ("cx_r", "p0"),
                               ("nwc_r", "p0"), ("h_iss", "p0"), ("inv_k", "p0"), ("erp", "p1"), ("beta", "n2"), ("wacc_adj", "p1"), ("g_tv", "p1"), ("ronic_sp", "p1"), ("tv_alt", "n0"),
                               ("pe_peer", "n1"), ("rel_k", "n2"), ("w_dcf", "p0"))),
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（實績錨、換算值、市場資料）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, f), f"@In!G{IN[k]}|tag"] for k, f in (("r9m26", "n0"), ("g9m26", "p1"), ("gm26", "p1"), ("asp25", "n0"), ("ts_r", "p2"),
-                                                                ("nci_r", "p1"), ("payout", "p0"), ("da26", "p1"), ("da_ss", "n2"), ("h_disc", "p0"), ("rf", "p2"), ("crp", "p2"), ("b_own", "n2"),
+     "rows": [[il(k), iv(k, f), f"@In!G{IN[k]}|tag"] for k, f in (("rev9m_fy26", "n0"), ("g9m26", "p1"), ("gm_fy26", "p1"), ("asp_fy25", "n0"), ("ts_r", "p2"),
+                                                                ("nci_r", "p1"), ("payout", "p0"), ("da_fy26", "p1"), ("da_ss", "n2"), ("h_disc", "p0"), ("rf", "p2"), ("crp", "p2"), ("b_own", "n2"),
                                                                 ("b_peer", "n2"), ("kd", "p2"), ("g_cap", "p1"), ("debt_v", "n2"), ("nci_v", "n2"), ("fx", "n4"))]}]}
 
 RE = wb["對帳"]

@@ -531,7 +531,7 @@ def make(over=None, sens=None):
         R["tvs"] = r; DC.cell(r, 1, "終值占 EV"); DC[f"B{r}"] = f"=IF(B{R['ev']}>0,B{R['tvpv']}/B{R['ev']},\"N/M\")"; DC[f"B{r}"].number_format = "0.0%"; r += 1
         R["tvw"] = r; DC.cell(r, 1, "檢查：終值占 EV 是否超過 80%"); DC[f"B{r}"] = f"=IF(AND(B{R['ev']}>0,B{R['tvs']}<=0.8),\"未超過\",\"超過或 N/M（報告標示）\")"; r += 1
         R["stub"] = r; DC.cell(r, 1, "＋Stub 期 FCFF（FY2026 FCFF × stub_frac）"); DC[f"B{r}"] = f"=PL!F{PR[s]['fcff']}*stub_frac"; r += 1
-        R["hcash"] = r; DC.cell(r, 1, "＋可轉債轉股調整（cb_conv＝1 時負債成分轉入股權；基準 0）"); DC[f"B{r}"] = "=cb_conv*cb_book"; r += 1
+        R["hcash"] = r; DC.cell(r, 1, "＋可轉債轉股調整（cb_conv＝1 時負債成分轉入股權；基準 1＝全數轉股，敏感度低 0＝視為負債）"); DC[f"B{r}"] = "=cb_conv*cb_book"; r += 1
         R["nc"] = r; DC.cell(r, 1, "淨現金滾到評價日（現金與金融資產＋長期投資 − 有息負債 − 少數股東權益 ＋ Stub FCFF ＋ 可轉債轉股調整）")
         DC[f"B{r}"] = f"=cash_v+ltinv_v*inv_k-debt_v-nci_v+B{R['stub']}+B{R['hcash']}"; r += 1
         R["eq"] = r; DC.cell(r, 1, "股權價值"); DC[f"B{r}"] = f"=B{R['ev']}+B{R['nc']}"; r += 1
