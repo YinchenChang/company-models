@@ -8,6 +8,7 @@
 用法（在 software_ai/ 下）：python3 tools/peer_ps_current.py
 口徑：P/S＝市值÷TTM 營收（Derived）；同業少於 MIN_PEERS(2) 家有值記 N/M；
 價格日不是 2026-11-13 者仍納入，但在 JSON 內列 n_stale 與清單；缺口（無價格）不納入。
+2026-11-30 起（--date --company）：同代號多列取價格日最新者；同一價格日資料夾內其他公司檔有同代號且價格日較新者，改取該列並在 JSON 記 taken_from_other_file。
 """
 import csv, importlib.util, json, os, statistics as st
 
@@ -46,16 +47,32 @@ def db_last_median(name):
     return res
 
 
+def read_latest(path):
+    """讀一個同業現價檔；同代號多列時取價格日最新者（同日取後列）。2026-11-30 起。"""
+    D = {}
+    for r in csv.DictReader(open(path, encoding="utf-8-sig")):
+        ps = r["P/S"].strip()
+        x = dict(ps=float(ps) if ps else None, date=r["價格日"], cur=r["幣別"], flag=r["標記"])
+        t = r["代號"]
+        if t not in D or x["date"] >= D[t]["date"]:
+            D[t] = x
+    return D
+
+
 def main_company(date, name):
     """第二批起（工作單 G11）：單一公司、指定價格日。
     讀 data/relmult_hist/peer_ps.d/<date>/<name>.csv（欄位同 peer_ps_20261113.csv），
     寫 out/peer_ps_<date>_<name>.json（結構同 peer_ps_20261113.json，只含這一家）。一家一檔，平行建置互不覆寫。"""
     target = f"{date[:4]}-{date[4:6]}-{date[6:]}"
     src = os.path.join(DATA, "peer_ps.d", date, name + ".csv")
-    D = {}
-    for r in csv.DictReader(open(src, encoding="utf-8-sig")):
-        ps = r["P/S"].strip()
-        D[r["代號"]] = dict(ps=float(ps) if ps else None, date=r["價格日"], cur=r["幣別"], flag=r["標記"])
+    D = read_latest(src)
+    # 2026-11-30：同一價格日資料夾內，同代號在其他公司檔有較新價格日者，取最新（同日以本公司檔為準）；記 from_file
+    for p in sorted(os.listdir(os.path.dirname(src))):
+        if not p.endswith(".csv") or p == name + ".csv":
+            continue
+        for t, x in read_latest(os.path.join(os.path.dirname(src), p)).items():
+            if t in D and x["ps"] is not None and x["date"] > D[t]["date"]:
+                D[t] = dict(x, from_file=p)
     tk, groups = RH.COMPANIES[name]
     db = db_last_median(name)
     co = dict(ticker=tk, own_ps=D.get(tk, {}).get("ps"), groups={})
@@ -68,6 +85,8 @@ def main_company(date, name):
         dbm = db.get(g)
         co["groups"][g] = dict(peer_median_ps=m, n_peers=len(vals), n_listed=len(plist), missing=miss,
                                n_stale=len(stale), stale=stale, peers={t: x["ps"] for t, x in used},
+                               **({"taken_from_other_file": {t: f"{x['from_file']}（{x['date']}）" for t, x in used if x.get("from_file")}}
+                                  if any(x.get("from_file") for _, x in used) else {}),
                                db_last_quarter=dbm, change_vs_db=(m / dbm["median"] - 1) if (m and dbm) else None,
                                note="N/M（有值同業 < %d）" % MIN_PEERS if m is None else "")
     out = dict(as_of=target, source=f"data/relmult_hist/peer_ps.d/{date}/{name}.csv（Derived）", min_peers=MIN_PEERS,

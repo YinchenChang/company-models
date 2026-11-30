@@ -95,7 +95,7 @@ S.append({"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "items": ["@README!A2"]}]})
 # ───────── 2. 估值 ─────────
 rf_f = {str(VR[k]): {c: f for c in "BCD"} for k, f in (("up", "sp1"), ("upc", "sp1"), ("updcf", "sp1"), ("tvsh2", "p1"), ("san_dcf", "n2"), ("san_g", "p1"), ("san_m27", "sp1"), ("bdist", "n1"),
-                                                      ("gap", "n2"), ("gap_sbc", "n2"), ("ab_ps0", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"), ("gap_time", "n2"), ("gap_lev", "n2"), ("gap_mult", "n2"), ("pe_hubs_now", "n1"), ("gatev", "n0"),
+                                                      ("gap", "n2"), ("gap_sbc", "n2"), ("ab_ps0", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"), ("gap_time", "n2"), ("gap_lev", "n2"), ("gap_rer", "n2"), ("gap_mult", "n2"), ("gap_chk", "n2"), ("scen", "n2"), ("pe_hubs_now", "n1"), ("gatev", "n0"),
                                                       ("gate_all", "n0"), ("per", "n2"), ("perel", "n2"), ("uattr", "sp1"), ("dep", "n2"), ("san_ev", "n0"), ("tpdcf", "n2"), ("tpcomp", "n2"), ("tp", "n2"),
                                                       ("px", "n2"), ("cons", "n2"))}
 for k in ("tier", "rec_val", "rec", "san_rec", "san_diag"):

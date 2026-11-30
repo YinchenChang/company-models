@@ -12,12 +12,11 @@
      "n_peers": 6,
      "n_listed": 6,
      "missing": [],
-     "n_stale": 4,
+     "n_stale": 3,
      "stale": [
       "NAVER(2026-11-13)",
       "LYCORP(2026-10-23)",
-      "PINS(2026-10-26)",
-      "CYBERAGENT(2026-10-22)"
+      "PINS(2026-10-26)"
      ],
      "peers": {
       "NAVER": 1.94,
@@ -25,7 +24,10 @@
       "GOOGL": 7.17,
       "META": 6.67,
       "PINS": 2.6,
-      "CYBERAGENT": 0.69
+      "CYBERAGENT": 0.71
+     },
+     "taken_from_other_file": {
+      "CYBERAGENT": "cyberagent.csv（2026-11-27）"
      },
      "db_last_quarter": {
       "q": "2026-06-30",

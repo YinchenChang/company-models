@@ -8,7 +8,9 @@ WD="${WD:-/home/claude/scratch/samsungsds/wd}"; mkdir -p "$WD/out" software_ai/s
 N=software_ai/samsungsds; S=$N/data/sens_v01_20261129.json; K=$N/data/kreq_v01.json
 OUT=$N/dist/20261129_SamsungSDS個股模型_v0.1.xlsx
 python3 $N/facts_samsungsds.py
-python3 tools/tokenomics/import_tokenomics.py --check $N/data/tokenomics_snapshot_v22.0.json
+TK="${TOKENOMICS_DIR:-/home/claude/tokenomics}"   # Tokenomics clone；找不到就失敗，不得略過 --check
+[ -d "$TK" ] || { echo "找不到 Tokenomics clone：$TK（設 TOKENOMICS_DIR 或 clone 到該路徑）" >&2; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check $N/data/tokenomics_snapshot_v22.0.json --tokenomics "$TK"
 python3 $N/build_samsungsds.py "$WD/raw0.xlsx"
 if [ "${SENS:-0}" = "1" ]; then
   python3 $N/sens_samsungsds.py "$WD/raw0.xlsx" "$ROWMAP" "$S" "${JOBS:-2}"

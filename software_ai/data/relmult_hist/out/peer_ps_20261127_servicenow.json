@@ -8,32 +8,36 @@
    "own_ps": 6.24,
    "groups": {
     "all": {
-     "peer_median_ps": 3.52,
+     "peer_median_ps": 3.69,
      "n_peers": 7,
      "n_listed": 7,
      "missing": [],
-     "n_stale": 4,
+     "n_stale": 3,
      "stale": [
-      "CRM(2026-11-20)",
-      "WDAY(2026-11-20)",
-      "TEAM(2026-11-13)",
+      "CRM(2026-11-25)",
+      "TEAM(2026-11-20)",
       "HUBS(2026-11-13)"
      ],
      "peers": {
-      "CRM": 3.38,
-      "WDAY": 4.14,
+      "CRM": 3.69,
+      "WDAY": 4.32,
       "ADBE": 3.52,
       "INTU": 3.27,
       "SAP": 5.59,
-      "TEAM": 5.47,
+      "TEAM": 4.93,
       "HUBS": 2.96
+     },
+     "taken_from_other_file": {
+      "CRM": "adobe.csv（2026-11-25）",
+      "WDAY": "adobe.csv（2026-11-27）",
+      "TEAM": "adobe.csv（2026-11-20）"
      },
      "db_last_quarter": {
       "q": "2026-09-30",
       "median": 5.44,
       "n_peers": 3
      },
-     "change_vs_db": -0.3529411764705883,
+     "change_vs_db": -0.3216911764705883,
      "note": ""
     }
    }

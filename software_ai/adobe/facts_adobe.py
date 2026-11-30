@@ -24,7 +24,8 @@ SRC = {
     "NASD": ("https://www.nasdaq.com/articles/adobe-q3-earnings-call-highlights", "Nasdaq：Adobe Q3 FY2026 法說摘要（第二來源，轉述法說）", I, "AI-first ARR、免費增值、調價遞延"),
     "SECAPI": ("https://sec-api.io/insights/adobe-adbe-q3-fy2026-earnings-analysis-arr-buybacks-ceo-transition-valuation-against-peers-and-scenarios-to-fy2029", "sec-api.io：Adobe Q3 FY2026 分析（2026-10-10；第二來源）", I, "多空論點、領導層異動"),
     "TE": ("https://tradingeconomics.com/adbe:us", "Trading Economics ADBE 頁（WebFetch，2026-11-29 讀取）", A, "現價敘述句、同業價格"),
-    "FOX": ("https://www.foxbusiness.com/quote?stockTicker=ADBE", "Fox Business ADBE 報價頁（頁面標示 2026-11-27）", A, "盤中價、β"),
+    "FOX": ("https://www.foxbusiness.com/quote?stockTicker=ADBE", "Fox Business ADBE 報價頁（頁面標示 Nov 27, 2026, 1:00 PM EDT，Closed Market）", A, "收盤價、β"),
+    "SAQ": ("https://stockanalysis.com/stocks/adbe/", "StockAnalysis ADBE 報價頁（At close: Nov 27, 2026；2026-11-30 讀取）", A, "收盤價第二來源（同值 234.79；前一收盤 232.83；β 1.38）"),
     "YF": ("https://finance.yahoo.com/quote/ADBE/key-statistics/", "Yahoo Finance ADBE 統計頁（無日期）", A, "β（5 年月報酬）"),
     "SAF": ("https://stockanalysis.com/stocks/adbe/forecast/", "StockAnalysis ADBE forecast（S&P Global；頁面 2026-10-13）", I, "賣方共識與目標價"),
     "FRED": ("https://fred.stlouisfed.org/series/DGS10", "FRED DGS10（美國 10 年期公債；批次統一值 software_ai/data/batch2_market_params.json，2026-11-25）", V, "rf"),
@@ -107,13 +108,14 @@ f("賣方平均目標價", 272.31, "US$", "2026-10-13", "39 位；低 195、高 
 f("賣方共識 FY2026 營收", 26610, "US$M", "FY2026", "Q3 後", "SAF", "Forecast", I, INC_SELL)
 f("賣方共識 FY2027 營收", 29040, "US$M", "FY2027", "摘要框；明細表鎖住", "SAF", "Forecast", I, INC_SELL)
 f("賣方共識 FY2027 非 GAAP EPS", 27.51, "US$", "FY2027", "摘要框", "SAF", "Forecast", I, INC_SELL)
-f("ADBE 收盤價", 234.14, "US$", "2026-11-27", "Trading Economics 敘述句；頁首另顯示 233.43；Fox Business 盤中 234.79；前一交易日（11-25）收盤 232.83", "TE", "敘述句", D, INC_MKT)
+f("ADBE 收盤價", 234.79, "US$", "2026-11-27", "Fox Business（Nov 27, 2026, 1:00 PM EDT，Closed Market）與 StockAnalysis（At close: Nov 27, 2026）兩處同值；前一收盤 232.83；對照 Trading Economics 敘述句 234.14（差 0.28%）", "FOX", "Quote", D, INC_MKT)
+f("ADBE 收盤價（第二來源）", 234.79, "US$", "2026-11-27", "StockAnalysis（At close: Nov 27, 2026）；前一收盤 232.83", "SAQ", "Quote", D, INC_MKT)
 f("ADBE β（5 年月報酬）", 1.41, "x", "無日期", "Yahoo Finance", "YF", "Key statistics", A, INC_MKT)
 f("ADBE β", 1.37, "x", "2026-11-27", "Fox Business（Schwab 同日 1.38，可能同源）", "FOX", "Quote", A, INC_MKT)
 f("美國 10 年期公債殖利率", 0.0485, "比率", "2026-11-25", "批次統一值（FRED DGS10 與財政部兩來源一致）", "FRED", "DGS10", V)
-f("相對倍數 geo_base", 0.8575485943063849, "x", "窗口 2021-12-31 至 2026-09-30", "P/S 讀數 1.0918 與 PSG 讀數 0.6735 幾何平均", "RM", "geo_base", D)
+f("相對倍數 geo_base", AI.RMJ["geo_base"], "x", "窗口 2021-12-31 至 2026-09-30", f"方法 v2：P/S 讀數 {AI.RMJ['ps_reading']:.4f} 與 PSG 讀數 {AI.RMJ['psg_reading']:.4f} 幾何平均（舊 v1 基準 0.8575）", "RM", "geo_base", D)
 f("同業中位 P/S（2026-11-27）", 4.46, "x", "2026-11-27", "7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）；4 家資料日早於 11-27", "PSD", "peer_median_ps", D)
-f("ADBE 現行 P/S", 3.51, "x", "2026-11-27", "市值 91,127÷TTM 營收 25,970", "PSD", "own_ps", D)
+f("ADBE 現行 P/S", 3.51, "x", "2026-11-27", "市值 91,127（以 234.14 計）÷TTM 營收 25,970；以 234.79 計為 3.52（模型 rel_ps_now 以現價重算）", "PSD", "own_ps", D)
 
 NOT_FOUND = [
     "席位數與每席位年費（Adobe 不揭露；以席位指數×單價指數拆分，無法由公開資料單獨驗證；待 unit_economics 擴充）",
@@ -123,7 +125,7 @@ NOT_FOUND = [
     "選擇權餘額與履約價（10-Q 摘錄未見選擇權表；基準以 0 計）",
     "完整營運資金變動分項（取得的現金流量表摘錄只含遞延營收變動；其他營運資產負債變動 9M26 約 −345 未入模型）",
     "融資租賃負債（未找到；視為 0）",
-    "ADBE 2026-11-27 的官方收盤價（只取得單一資料商敘述句 234.14，與頁首 233.43 差 0.3%；Fox 盤中 234.79）",
+    "ADBE 2026-11-27 的交易所官方收盤價（取兩個資料商同值 234.79；Trading Economics 敘述句 234.14 作對照）",
     "非 GAAP 稅率（公司未在取得的文件中直接列示；以 Q3 非 GAAP EPS 反推）",
     "Q4 FY2025 與 Q1 FY2026 新聞稿的網址（數字已以 10-K 與 10-Q 相減核對一致，但來源網址未保存）",
     "MNDY（monday.com）2026-11-27 前後的價格（只有 10-26／10-27 的舊值，因此排除於同業之外）",

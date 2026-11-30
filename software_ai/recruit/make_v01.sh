@@ -9,7 +9,7 @@ VDATE="${VDATE:-20261129}"; VER="${VER:-0.1}"
 OUTNAME="${VDATE}_Recruit個股模型_v${VER}.xlsx"
 SJ="software_ai/recruit/data/sens_v${VER//./}_${VDATE}.json"
 python3 software_ai/recruit/facts_recruit.py > /dev/null
-python3 tools/tokenomics/import_tokenomics.py --check software_ai/recruit/data/tokenomics_snapshot_v22.0.json
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/recruit/data/tokenomics_snapshot_v22.0.json --tokenomics "${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 if [ "${SENS:-0}" = "1" ]; then python3 software_ai/recruit/sens_recruit.py "$WD/sens" "$SJ" "${JOBS:-2}"; fi
 ROWMAP="$WD/rowmap.json" python3 software_ai/recruit/build_recruit.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" software_ai/recruit/dist
@@ -23,5 +23,5 @@ python3 tools/segment_check/check_segments.py software_ai/recruit
 python3 software_ai/recruit/gen_html_json.py "software_ai/recruit/dist/$OUTNAME" "$WD/rowmap.json" software_ai/recruit/html.json
 python3 tools/company_html/build_company_html.py software_ai/recruit
 python3 tools/company_html/check_company_html.py software_ai/recruit
-python3 tools/company_html/check_layout_v13.py "software_ai/recruit/dist/${OUTNAME%.xlsx}.html"
+python3 tools/company_html/check_layout_v13.py "software_ai/recruit/dist/${OUTNAME%.xlsx}.html" --xlsx "software_ai/recruit/dist/$OUTNAME"
 python3 tools/model_governance/check_governance.py "software_ai/recruit/dist/$OUTNAME" --html "software_ai/recruit/dist/${OUTNAME%.xlsx}.html"

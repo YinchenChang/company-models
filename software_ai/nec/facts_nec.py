@@ -28,6 +28,8 @@ SRC = {
  "IRB0": "https://irbank.net/E01765｜IRBANK NEC 決算概要（員工數 連結 101,800 人；日期未標）",
  "TRD": "https://www.traders.co.jp/stocks/61_6701/historical｜Traders Web 6701 日足（2026-11-27 收盤 4,659；15 分鐘延遲標示頁）",
  "SAS": "https://stockanalysis.com/quote/tyo/6701/statistics/｜StockAnalysis NEC 統計頁（價 2026-11-13、β 0.32、分析師目標價 6,307.69；頁面更新 2026-11-15）",
+ "YH": "Yahoo 統計頁（NEC，5Y 月 β 0.34；獨立核對轉達，URL 與頁面日期未提供）",
+ "FJB": "富士通（6702）5Y β 0.74（獨立核對轉達，資料商、URL 與頁面日期未提供）",
  "MOF": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv｜財務省 JGB 利率 CSV（10 年期 2026-11-26 2.704%；software_ai/data/batch2_market_params.json）",
 }
 CHK = ("同一數字互證：FY2026 營收 3,582,733 見 TS26 與 FAR26 與 SA_IS；FY2026 營業利益 359,913 見 TS26 與 SA_IS；1H FY2027 營收 1,753,857 見 QT 與 P2（1,753.9）；"
@@ -93,7 +95,7 @@ BRIDGE = {  # 非 GAAP 營業利益 → IFRS 營業利益調節（十億日圓�
 }
 BS27 = {"cash": 435790, "debt": 774723, "ta": 4638930, "eqo": 2253990, "teq": 2334200, "mi": 80200, "lease_jun26": 189405, "iss": 1364.249315, "tre": 37.905298}
 OTHER = {
- "px": 4659.0, "rf": 0.02704, "beta_raw": 0.32, "emp": 101800, "psu": 2.214215, "rsu": 0.413129, "sbc_fy26": 3127,
+ "px": 4659.0, "rf": 0.02704, "beta_raw": 0.32, "beta_raw2": 0.34, "beta_peer": 0.74, "emp": 101800, "psu": 2.214215, "rsu": 0.413129, "sbc_fy26": 3127,
  "tp_cons_avg": 6307.69, "tp_cons_n": 13,
  "guid_rev27": 3740000, "guid_ngop27": 460000, "guid_ngnp27": 310000, "guid_dps27": 40, "guid_fcf27": -90000,
  "guid_its27": (2795.0, 406.0), "guid_si27": (810.0, 104.0), "guid_oth27": (135.0, 4.0), "guid_adj27": -54.0,
@@ -114,11 +116,11 @@ def rows():
         for y, v, s in zip(YRS, vals, srcs.split(",")):
             if v is None and k in ("sh_iss", "sh_tre"): continue
             tag = "Verified"
-            if s.startswith("SA_") and k in ("cogs", "eqo"): tag = "Derived"
-            elif k == "ngop": tag = "Interested-party"
+            if s.startswith("SA_"): tag = "Derived"   # 資料商（S&P Global 經 StockAnalysis）第二來源，未對法定申報逐項核對：非 Verified
+            if k == "ngop": tag = "Interested-party"
             if v is None: tag = "Derived"
             inc = "公司定義的非 GAAP 口徑（排除 M&A 無形資產攤銷、收購費用、結構改革、減損、股票薪酬等）：管理層呈現獲利的誘因" if k == "ngop" else ""
-            a(nm, v, unit, f"{y}（{int(y[2:])-1}-04～{y[2:]}-03）", "IFRS 合併" + ("；每股為分割後口徑" if unit == "日圓" else ""), s, tag, inc)
+            a(nm, v, unit, f"{y}（{int(y[2:])-1}-04～{y[2:]}-03）", "IFRS 合併" + ("；每股為分割後口徑" if unit == "日圓" else "") + ("；資料商第二來源，未對法定申報核對" if s.startswith("SA_") else ""), s, tag, inc)
     inc_ng = "公司定義的非 GAAP 營業利益：管理層呈現獲利的誘因，口徑由公司定義，未經查核"
     for nm, d in SEG.items():
         for per, (rv, op) in d.items():
@@ -172,7 +174,9 @@ def rows():
     a("現價（2026-11-27 收盤）", OTHER["px"], "日圓", "2026-11-27", "TSE 收盤（Traders Web；單一來源，StockAnalysis 歷史頁停在 2026-10-20、統計頁停在 2026-11-13＝4,315）", "TRD", "Verified")
     a("現價（2026-11-13 收盤；對照）", 4315, "日圓", "2026-11-13", "StockAnalysis 統計頁與 Traders Web 日足互證", "SAS", "Verified")
     a("10 年期日本公債殖利率", OTHER["rf"], "比率", "2026-11-26", "財務省 CSV（官方）；全批統一值", "MOF", "Verified")
-    a("Beta（5Y，資料商）", OTHER["beta_raw"], "倍", "2026-11-15", "StockAnalysis；單一來源", "SAS", "Verified")
+    a("Beta（5Y，資料商）", OTHER["beta_raw"], "倍", "2026-11-15", "StockAnalysis 統計頁（來源 1）", "SAS", "Verified")
+    a("Beta（5Y 月 β，Yahoo）", OTHER["beta_raw2"], "倍", "頁面日期不明", "Yahoo 統計頁（來源 2；獨立核對提供，本版未自行重取）", "YH", "Verified")
+    a("Beta（富士通 6702，5Y；同業參照）", OTHER["beta_peer"], "倍", "頁面日期不明", "獨立核對提供，資料商未標；只作 Sens 高案參照", "FJB", "Analogy")
     a("賣方目標價平均（13 家）", OTHER["tp_cons_avg"], "日圓", "頁面更新 2026-11-15（含財報後，但現價大跌前後的更新日未標）", "StockAnalysis 統計頁（S&P Global）：共識 Strong Buy", "SAS", "Interested-party", "賣方分析師：評等與交易業務誘因，目標價傾向跟隨股價")
     a("前瞻 P/E（資料商）", 17.20, "倍", "頁面更新 2026-11-15", "StockAnalysis 統計頁（含賣方預估）；只作對照", "SAS", "Interested-party", "資料商前瞻倍數含賣方預估")
     a("股票分割", "1 拆 5", "—", "2025-04-01 生效（除權基準 2025-03-28 至 03-31）", "公司原始每股數字由資料商與 EDINET DB 對照（FY2024 EPS 561.25＝112.25×5）", "SA_IS", "Verified")

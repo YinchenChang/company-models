@@ -1,9 +1,9 @@
-# Samsung SDS（KRX 018260）研究包 v0.1（僅研究包；模型未建置）
+# Samsung SDS（KRX 018260）研究包 v0.1（模型 v0.1 已建置於 samsungsds/dist；本檔為研究包原稿，數字以 facts 總帳與模型為準）
 
 資料截止 2026-11-27（收盤價 201,500 韓元，eToday／ETFshopping；AlphaSquare 另列 201,000，疑為盤後）；擷取日 2026-11-29；金額百萬韓元（KRW M）除另註。逐列出處、口徑、標記見 `facts_samsungsds.csv`（188 列）。DART、KIND、公司 IR 頁、Naver Finance、FnGuide 本輪皆無法由 WebFetch 讀取，數字取自公司新聞稿（新聞稿原頁可讀者）、韓國財經媒體與 StockAnalysis（S&P Global 轉載）；DART 未交叉核對。
 
 ## 1. 公司一句話
-三星集團的 IT 服務與物流公司（K-IFRS，曆年制）：SI／ITO 按人力與專案計價，雲端（Samsung Cloud Platform、MSP）與生成式 AI（FabriX、Brity）按用量，物流（Cello Square）為貨代營收。三星關係人營收占比約 81.6%（Interested-party，見 §7）；2026-06-30 淨現金龐大（現金 1.557 兆＋短期金融資產 6.079 兆）。
+三星集團的 IT 服務與物流公司（K-IFRS，曆年制）：SI／ITO 按人力與專案計價，雲端（Samsung Cloud Platform、MSP）與生成式 AI（FabriX、Brity）按用量，物流（Cello Square）為貨代營收。三星關係人營收占比約 81.6%（媒體轉引 DART，第二來源，見 §7）；2026-06-30 淨現金龐大（現金 1.557 兆＋短期金融資產 6.079 兆）。
 
 ## 2. 分部與產品線
 | 分部 | FY2025 營收 | 說明 |

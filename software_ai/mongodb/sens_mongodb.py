@@ -103,13 +103,20 @@ ol, sl = qv("opxltm"), qv("sbcltm")
 cases.append(("opx_v", "低", {"opx_a": 0.0, "opx_v": ol}, f"opx_a＝0、opx_v＝LTM 營業費用率 {ol:.3f}（全期持平）", "營業費用占營收全期持平於 LTM（Sens 下緣；無規模經濟）"))
 cases.append(("sbc_v", "低", {"sbc_a": 0.0, "sbc_v_A": sl, "sbc_v_B": sl, "sbc_v_C": sl}, f"sbc_a＝0、sbc_v 三情境＝LTM 股票薪酬率 {sl:.3f}（全期持平）", "股票薪酬占營收全期持平於 LTM（Sens 下緣；無規模經濟）"))
 cases.append(("opx_a", "低", {"opx_a": 0.0, "opx_v": ol, "sbc_a": 0.0, "sbc_v_A": sl, "sbc_v_B": sl, "sbc_v_C": sl}, "營業費用率與股票薪酬率同時全期持平於 LTM", "兩者同時全期持平（工作單原 G2 第 3 條口徑；Sens 下緣）"))
-cases.append(("opx_v", "高", {"opx_a": qv("opxa6"), "opx_v": qv("opxv6"), "sbc_a": qv("sbca6"), "sbc_v_B": qv("sbcv6")}, "六點全樣本斜率（FY2022–LTM）取代最近三點", "全樣本規模經濟（營業費用與股票薪酬皆用六點迴歸；情境 A、C 變動部分不變）"))
+cases.append(("opx_v", "低", {"opx_a": qv("opxa"), "opx_v": qv("opxv")}, f"opx_a＝{qv('opxa'):.1f}、opx_v＝{qv('opxv'):.4f}（最近三點迴歸；基準為六點全樣本）", "營業費用用最近三點迴歸（FY2025、FY2026、LTM；LTM 與 FY2026 重疊下半年，截距偏大、斜率偏小）取代六點全樣本"))
+cases.append(("sbc_v", "高", {"sbc_a": qv("sbca6"), "sbc_v_B": qv("sbcv6")}, f"sbc_a＝{qv('sbca6'):.1f}、sbc_v_B＝{qv('sbcv6'):.4f}（六點全樣本；基準為最近三點）", "股票薪酬用六點全樣本迴歸（較弱的規模經濟；情境 A、C 變動部分不變）"))
+# 營運資金：剔除 FY2025 離群值（單年 0.619）後，FY2023、FY2024、FY2026 合計 ÷ 營收增量
+_wc_ex = (74.470 + 148.976 + 0.747) / ((1284.040 - 873.782) + (1683.011 - 1284.040) + (2463.797 - 2006.443))
+cases.append(("fc_wc", "低", {"fc_wc": _wc_ex}, f"fc_wc＝{_wc_ex:.3f}（剔除 FY2025 離群值 0.619 後的三年合計比率；基準 {val('fc_wc'):.3f}）", "營運資金比率剔除 FY2025 離群值（基準含 FY2025；剔除使營運資金流出減少、DCF 上升）"))
 Vv = wbv["Val"]; RMr = rm["RM"]
 for k_, nm_ in (("ps", "ps_only：只用 PS 讀數"), ("psg", "psg_only：只用 PSG 讀數")):
     v_ = Vv.cell(RMr[k_], 2).value
     cases.append(("rel_mult", "高" if v_ > val("rel_mult") else "低", {"rel_mult": v_}, f"rel_mult＝{v_:.3f}（共用庫 {nm_}；基準 {val('rel_mult'):.3f}）", f"相對倍數 {nm_}（共用庫 relmult_hist）"))
 v_db = Vv.cell(rm["VR"]["cu_db"], 2).value
-cases.append(("peer_ps", "高", {"peer_ps": v_db}, f"peer_ps＝{v_db:.3f}（資料庫最近一季中位；基準 {val('peer_ps'):.3f}）", "同業 P/S＝資料庫最近一季中位（對照）"))
+cases.append(("peer_ps", "高", {"peer_ps": v_db}, f"peer_ps＝{v_db:.3f}（資料庫最近一季中位；基準 {val('peer_ps'):.3f}）", "同業 P/S＝資料庫最近一季中位（對照；同業組不變，故 rel_mult 不變；若同業組成改變須與 rel_mult 一起重算）"))
+# 同業剔除 NET：中位數與 rel_mult 必須一起換（rel_mult 為共用庫對該同業組重算的 geo_base；數值為獨立核對者量得，本代理未重現）
+_med_xnet = 10.08; _rel_xnet = 1.029
+cases.append(("rel_mult", "低", {"peer_ps": _med_xnet, "rel_mult": _rel_xnet}, f"peer_ps＝{_med_xnet}、rel_mult＝{_rel_xnet}（同業剔除 NET，中位數與 rel_mult 一起重算；基準 {val('peer_ps'):.2f}／{val('rel_mult'):.3f}）", "同業剔除 NET（SNOW、DDOG、DT、ESTC 四家）：中位數與 rel_mult 同步重算（核對者量得）"))
 groups = defaultdict(list)
 for i in range(len(cases)): groups[i % JOBS].append(i)
 res = {}

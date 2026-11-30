@@ -2,13 +2,14 @@
  "company": "capcom",
  "ticker": "CAPCOM",
  "currency": "JPY",
- "generated": "2026-11-17",
+ "generated": "2026-11-30",
  "method": "PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
  "align": "財季末對齊到最近的日曆季末（例：1/31→前一年 12/31、7/31→6/30、4/30→3/31、2/28→3/31、11/30→12/31）；各公司取最近 20 個財季",
  "gaps": [
   "CAPCOM 2025-03-31：隱含 TTM 營收單季變動 +26%（重編／併購／資料錯誤，使用前核對）",
   "同業 NINTENDO 2025-06-30：隱含 TTM 營收單季變動 +28%（重編／併購／資料錯誤，使用前核對）"
  ],
+ "method_version": "v2（2026-11-30；規格第 4 節：A 年增以報表幣別計、B 成長比門檻 max(3,⌈n/2⌉)）",
  "ttm_growth_method": "TTM 營收由 市值÷PS 反推，年增＝本季 TTM ÷ 4 季前 TTM − 1；最早 4 季無基期，故 PSG 最多 16 點",
  "groups": {
   "all": {
@@ -359,28 +360,40 @@
     "max": 3.1969961096678903
    },
    "growth_ratio": {
-    "value": 0.8760629529908681,
+    "value": 1.2268677885560715,
     "basis": "TTM（NTM 未取得）",
-    "quarter": "2026-09-30",
-    "company_g": 0.2102640557407427,
-    "peer_median_g": 0.24001021276256895,
-    "n_peers": 3
+    "quarter": "2026-06-30",
+    "company_g": 0.18700404957478534,
+    "peer_median_g": 0.1524239623202388,
+    "n_peers": 6,
+    "n_peers_listed": 7,
+    "threshold": 4,
+    "quarter_rule": "達門檻的最近季（同業有值 ≥ 4＝max(3, ⌈7/2⌉)）",
+    "peers_used": [
+     "BANDAINAMCO",
+     "KOEITECMO",
+     "KONAMI",
+     "NEXON",
+     "NINTENDO",
+     "TTWO"
+    ],
+    "method": "v2"
    },
    "ps_reading": 1.6309108104175758,
-   "psg_reading": 0.4948848186353942,
-   "geo_base": 0.8983946797616322,
+   "psg_reading": 0.6930532114802342,
+   "geo_base": 1.063159430564265,
    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
    "sens": {
-    "low": 0.4784401998436383,
-    "high": 2.5899654758619057,
+    "low": 0.5661856886327244,
+    "high": 3.064962741352206,
     "ps_only": 1.6309108104175758,
-    "psg_only": 0.4948848186353942,
+    "psg_only": 0.6930532114802342,
     "ps_low": 1.2400793650793651,
     "ps_high": 2.395027624309392,
-    "psg_low": 0.18458901202002553,
-    "psg_high": 2.800769852535969
+    "psg_low": 0.25850461110768996,
+    "psg_high": 3.9222915470906083
    },
-   "divergence": 0.696559238264731,
+   "divergence": 0.5750514331910118,
    "divergence_gt_30pct": true,
    "valid_points": {
     "ps": 20,
@@ -739,26 +752,38 @@
   "max": 3.1969961096678903
  },
  "growth_ratio": {
-  "value": 0.8760629529908681,
+  "value": 1.2268677885560715,
   "basis": "TTM（NTM 未取得）",
-  "quarter": "2026-09-30",
-  "company_g": 0.2102640557407427,
-  "peer_median_g": 0.24001021276256895,
-  "n_peers": 3
+  "quarter": "2026-06-30",
+  "company_g": 0.18700404957478534,
+  "peer_median_g": 0.1524239623202388,
+  "n_peers": 6,
+  "n_peers_listed": 7,
+  "threshold": 4,
+  "quarter_rule": "達門檻的最近季（同業有值 ≥ 4＝max(3, ⌈7/2⌉)）",
+  "peers_used": [
+   "BANDAINAMCO",
+   "KOEITECMO",
+   "KONAMI",
+   "NEXON",
+   "NINTENDO",
+   "TTWO"
+  ],
+  "method": "v2"
  },
  "ps_reading": 1.6309108104175758,
- "psg_reading": 0.4948848186353942,
- "geo_base": 0.8983946797616322,
+ "psg_reading": 0.6930532114802342,
+ "geo_base": 1.063159430564265,
  "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
  "sens": {
-  "low": 0.4784401998436383,
-  "high": 2.5899654758619057,
+  "low": 0.5661856886327244,
+  "high": 3.064962741352206,
   "ps_only": 1.6309108104175758,
-  "psg_only": 0.4948848186353942,
+  "psg_only": 0.6930532114802342,
   "ps_low": 1.2400793650793651,
   "ps_high": 2.395027624309392,
-  "psg_low": 0.18458901202002553,
-  "psg_high": 2.800769852535969
+  "psg_low": 0.25850461110768996,
+  "psg_high": 3.9222915470906083
  },
  "valid_points": {
   "ps": 20,
@@ -767,7 +792,7 @@
   "min_required": 12,
   "meets_12": true
  },
- "divergence": 0.696559238264731,
+ "divergence": 0.5750514331910118,
  "divergence_gt_30pct": true,
  "window": {
   "first": "2021-12-31",

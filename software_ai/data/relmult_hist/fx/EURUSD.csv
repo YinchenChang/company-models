@@ -1,0 +1,25 @@
+日期,匯率,來源網址,擷取日
+# EURUSD：USD per EUR；FRED DEXUSEU（H.10 紐約中午買入匯率）季頻 eop＝季內最後一個有值交易日；WebFetch 摘要器轉錄；2026-12-31 季末尚未發生,,,
+2021-03-31,1.1743,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2021-06-30,1.1848,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2021-09-30,1.1577,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2021-12-31,1.1318,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2022-03-31,1.1093,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2022-06-30,1.0469,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2022-09-30,0.9783,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2022-12-31,1.0698,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2023-03-31,1.0872,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2023-06-30,1.092,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2023-09-30,1.0584,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2023-12-31,1.1062,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2024-03-31,1.0791,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2024-06-30,1.0711,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2024-09-30,1.1145,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2024-12-31,1.0351,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2025-03-31,1.0796,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2025-06-30,1.177,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2025-09-30,1.1735,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2025-12-31,1.1736,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2026-03-31,1.1518,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2026-06-30,1.1417,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30
+2026-09-30,1.1345,https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=2021-03-20&coed=2026-11-30&fq=Quarterly&fam=eop,2026-11-30

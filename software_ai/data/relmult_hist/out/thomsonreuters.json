@@ -2,7 +2,7 @@
  "company": "thomsonreuters",
  "ticker": "TRI",
  "currency": "USD",
- "generated": "2026-11-17",
+ "generated": "2026-11-30",
  "method": "PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
  "align": "財季末對齊到最近的日曆季末（例：1/31→前一年 12/31、7/31→6/30、4/30→3/31、2/28→3/31、11/30→12/31）；各公司取最近 20 個財季",
  "gaps": [
@@ -19,6 +19,7 @@
   "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
   "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
  ],
+ "method_version": "v2（2026-11-30；規格第 4 節：A 年增以報表幣別計、B 成長比門檻 max(3,⌈n/2⌉)）",
  "ttm_growth_method": "TTM 營收由 市值÷PS 反推，年增＝本季 TTM ÷ 4 季前 TTM − 1；最早 4 季無基期，故 PSG 最多 16 點",
  "groups": {
   "all": {
@@ -373,7 +374,16 @@
     "quarter": "2026-06-30",
     "company_g": 0.07101118193061096,
     "peer_median_g": 0.11603366635312207,
-    "n_peers": 3
+    "n_peers": 3,
+    "n_peers_listed": 6,
+    "threshold": 3,
+    "quarter_rule": "達門檻的最近季（同業有值 ≥ 3＝max(3, ⌈6/2⌉)）",
+    "peers_used": [
+     "FDS",
+     "MCO",
+     "VRSK"
+    ],
+    "method": "v2"
    },
    "ps_reading": 0.9570277529095792,
    "psg_reading": 1.560053368666873,
@@ -755,7 +765,16 @@
   "quarter": "2026-06-30",
   "company_g": 0.07101118193061096,
   "peer_median_g": 0.11603366635312207,
-  "n_peers": 3
+  "n_peers": 3,
+  "n_peers_listed": 6,
+  "threshold": 3,
+  "quarter_rule": "達門檻的最近季（同業有值 ≥ 3＝max(3, ⌈6/2⌉)）",
+  "peers_used": [
+   "FDS",
+   "MCO",
+   "VRSK"
+  ],
+  "method": "v2"
  },
  "ps_reading": 0.9570277529095792,
  "psg_reading": 1.560053368666873,
@@ -779,5 +798,8 @@
  "window": {
   "first": "2021-09-30",
   "last": "2026-06-30"
+ },
+ "fx_conversion": {
+  "RELX": "序列 USD → 報表 GBP（季末匯率，fx/）"
  }
 }

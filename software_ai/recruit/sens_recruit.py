@@ -49,6 +49,13 @@ def run(case):
 bx = recalc(base_raw, "base")
 base = read(bx)
 wbk = openpyxl.load_workbook(bx, data_only=True)
+# 守門：build_recruit.py 的 CO_W（全公司歷史中位的權重）須與基準活頁簿 Val 頁情境 B 目標時點分部營收一致（誤差 1%）
+_cow = json.load(open(rm_path, encoding="utf-8")).get("CO_W")
+if _cow:
+    for _k, _lab in (("hrt", "pm_hrt"), ("stf", "pm_stf"), ("mmt", "pm_mmt")):
+        _v = wbk["Val"].cell(VR[_lab], 3).value
+        if abs(_v / _cow[_k] - 1) > 0.01:
+            raise SystemExit(f"CO_W[{_k}]={_cow[_k]} 與基準 Val 頁 {_v:.1f} 相差 > 1%：請更新 build_recruit.py 的 CO_W 並重建")
 fp = wbk["Sens"].cell(rm["SE_FP"], 4).value
 cases = [(k, s, v) for k, s, v in rm["SENS_DEF"]]
 res = {}

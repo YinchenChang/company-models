@@ -1,7 +1,7 @@
 {
  "as_of": "2026-11-27",
- "source": "software_ai/data/relmult_hist/out/peer_ps_20261127_kakao.json（data/relmult_hist/peer_ps.d/20261127/kakao.csv；StockAnalysis 與 Kakao IR，Derived）",
- "retrieved": "2026-11-29",
+ "source": "software_ai/data/relmult_hist/out/peer_ps_20261127_kakao.json（2026-11-30 重產：CYBERAGENT 改取 11-27 價；data/relmult_hist/peer_ps.d/20261127/kakao.csv；StockAnalysis 與 Kakao IR，Derived）",
+ "retrieved": "2026-11-30",
  "own_ps": 1.68,
  "peer_median_ps": 2.27,
  "db_last_quarter": {
@@ -32,8 +32,8 @@
    "d": "2026-10-26"
   },
   "CYBERAGENT": {
-   "ps": 0.69,
-   "d": "2026-10-22"
+   "ps": 0.71,
+   "d": "2026-11-27"
   }
  }
 }

@@ -9,6 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = dt.datetime
 SEC = "#"
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+RMJ = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "adobe.json"), encoding="utf-8"))["groups"]["all"]   # 方法 v2（2026-11-30）
+GR = RMJ["growth_ratio"]
 TKS = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0 快照；工作單 G2.1／G11.6：無 token 揭露時以快照為 Analogy）"
 
 
@@ -43,12 +45,12 @@ MKT = "資料商頁面，單一來源或日期口徑未核"
 INP = [
     (SEC, "A. 日期、現價、股數與資產負債（評價日 2026-08-28＝Q3 FY2026 資產負債表日；US$M；股數百萬股）"),
     ("data_date", "資料截止日（本版最晚一筆輸入）", "日期", None, D(2026, 11, 27), None, "Derived", "現價日 2026-11-27", "README 首列與 HTML 表頭分列資料截止日、成品日、股價基準日", None),
-    ("px_date", "股價基準日（現價日；美國感恩節次日，半日交易）", "日期", None, D(2026, 11, 27), None, "Verified", "2026-11-27 為美國市場交易日（11-26 休市）", "收盤價精確值只取得單一資料商敘述句，見 px 列", None),
+    ("px_date", "股價基準日（現價日；美國感恩節次日，半日交易）", "日期", None, D(2026, 11, 27), None, "Verified", "2026-11-27 為美國市場交易日（11-26 休市）", "收盤價取兩個資料商同值 234.79，見 px 列", None),
     ("val_date", "評價日（最近一季資產負債表日）", "日期", None, D(2026, 8, 28), None, "Verified", Q3Q + " 資產負債表日", "Q4 FY2026 於 2026-11-27 結束、尚未公布（預計 2026-12-09，Trading Economics 行事曆）", None),
     ("fy_end", "FY2026 結束日（Q4 結束日）", "日期", None, D(2026, 11, 27), None, "Verified", "公司會計年度：11 月最後一個週五；Q3 10-Q 與 Q4 FY2026 目標", "DCF 第一期＝評價日至本日（約 91 天）", None),
     ("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條", "持有期間＝現價日起 12 個月；折現期間＝評價日起", None),
-    ("px", "現價（2026-11-27 收盤）", "US$", None, 234.14, None, "Derived", TEQ.format("adbe") + "：敘述句「traded at $234.14 this Friday November 27th」", "單一資料商且頁首另顯示 233.43；Fox Business 同日 12:59 盤中 234.79、前一交易日（11-25）收盤 232.83；三者落在 233.4–234.8，差 ≤0.6%，不影響評等（Sens 不另列）；官方收盤價未取得（未找到）", None),
-    ("sh_basic", "流通股數（10-Q 封面，2026-09-18）", "百萬股", None, 389.2, None, "Verified", Q3Q + " 封面", "法定申報封面為主來源（工作單 G2.4）；之後的回購未計（下次財報更新）", None),
+    ("px", "現價（2026-11-27 收盤）", "US$", None, 234.79, None, "Derived", "兩個資料商同值：Fox Business https://www.foxbusiness.com/quote?stockTicker=ADBE（頁面標示 Nov 27, 2026, 1:00 PM EDT，Closed Market）與 StockAnalysis https://stockanalysis.com/stocks/adbe/（At close: Nov 27, 2026；前一收盤 232.83）；2026-11-30 讀取", "對照：Trading Economics 敘述句 234.14（差 0.28%，原 v0.1 首版值）；官方（交易所）收盤價未取得；同業 P/S 檔 adobe.csv（共用資料夾，本次未改）仍以 234.14 計 ADBE 自身 P/S 3.51，現行相對值改在本頁以現價重算（rel_ps_now）", None),
+    ("sh_basic", "流通股數（10-Q 封面，2026-09-18）", "百萬股", None, 389.2, None, "Verified", Q3Q + " 封面", "法定申報封面為主來源（工作單 G2.4）；之後的回購未計（下次財報更新）。期間不一致：股數為 2026-09-18（封面），現金與債務為 2026-08-28（資產負債表日），間隔 21 天；以 Q4 回購假設 bb_q4 基準 2,200 的 21÷91、現價 234.79 估，期間內回購約 2.2 百萬股（約 0.55%）——股數已含、現金未扣，DCF 每股價值約高估 0.5%（Derived 估算，不調整）", None),
     ("rsu_dil", "RSU＋PSU 流通在外（2026-08-28；RSU 12.8＋PSU 0.6）", "百萬股", None, 13.4, None, "Verified", Q3Q + " Note 9：RSU 12.8M、PSU 0.6M", "全額計入（DCF 標準規格第 3 節）", None),
     ("forfeit", "RSU／PSU 預期沒收率（1 −（預期歸屬 11.7＋0.5）÷ 流通在外 13.4）", "%", 0.0, 0.0896, 0.15, "Derived", Q3Q + " Note 9：RSU 預期歸屬 11.7M、PSU 0.5M", "由 10-Q 預期歸屬數字相除；高案 15%", None),
     ("opt_dil", "選擇權庫藏股法淨增股數", "百萬股", None, 0.0, 1.0, "Assumed", Q3Q + " Note 9 摘錄未見選擇權表（未找到）", "未找到選擇權餘額與履約價；基準 0，高案 1.0 百萬股（上界試算）", None),
@@ -60,8 +62,8 @@ INP = [
     (SEC, "B. 折現率、估值與目標價設定"),
     ("rf", "無風險利率（美國 10 年期公債，2026-11-25）", "%", None, 0.0485, None, "Verified", "software_ai/data/batch2_market_params.json：US 4.85%（FRED DGS10 與 U.S. Treasury 日收益率曲線兩來源一致；2026-11-26 休市，取 11-25）", "全批統一（工作單 G11.5）；與現價日相差 1 個交易日（11-27 的值未取）", None),
     ("rf_date", "rf 資料日", "日期", None, D(2026, 11, 25), None, "Verified", "同上", "供逾期核對（Recon）", None),
-    ("beta_y", "原始 β：Yahoo Finance（5 年月報酬）", "x", None, 1.41, None, "Analogy", "https://finance.yahoo.com/quote/ADBE/key-statistics/（WebFetch；頁面載流通股 389.2M，即 2026-09 後；無日期標示）", "無資料日", None),
-    ("beta_fx", "原始 β：Fox Business（2026-11-27）", "x", None, 1.37, None, "Analogy", "https://www.foxbusiness.com/quote?stockTicker=ADBE（頁面標示 2026-11-27 13:00）", "Schwab 研究頁同日載 1.38（可能同一資料商），不當獨立來源", None),
+    ("beta_y", "原始 β：Yahoo Finance（5 年月報酬）", "x", 0.96, 1.41, 1.86, "Analogy", "https://finance.yahoo.com/quote/ADBE/key-statistics/（WebFetch；頁面載流通股 389.2M，即 2026-09 後；無日期標示）", "無資料日；區間＝基準 ∓ 0.45（原始 β 動 0.45 使 Blume 調整後採用 β 動 0.30，DCF 規格第 4 節與 docs/plan/自算產業β_20261105.md 的 ∓0.3 規則，Analogy；兩來源各一案，兩來源同時動另列一案）", None),
+    ("beta_fx", "原始 β：Fox Business（2026-11-27）", "x", 0.92, 1.37, 1.82, "Analogy", "https://www.foxbusiness.com/quote?stockTicker=ADBE（頁面標示 2026-11-27 13:00）", "Schwab 研究頁與 StockAnalysis 同日載 1.38（皆可能同一資料商），不當獨立來源；故只有 Yahoo 與 Fox 兩個來源（工作單 G12.2：至少兩來源，已滿足；區間∓0.45 同上）", None),
     ("blume_a", "Blume 調整權重", "x", None, 0.67, None, "Assumed", "Blume (1971) 慣例 β_adj＝0.67×β＋0.33", None, None),
     ("beta", "β（Blume 調整後兩來源平均）", "x", None, "=AVERAGE(blume_a*beta_y+1-blume_a,blume_a*beta_fx+1-blume_a)", None, "Derived", "兩來源 Blume 調整後平均", None, None),
     ("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）", None, None),
@@ -80,14 +82,11 @@ INP = [
     ("wacc_adj", "WACC 調整（只用於敏感度；基準 0）", "%", -0.01, 0.0, 0.01, "Assumed", "個股 DCF 標準規格第 4 節：WACC ±1pt", None, None),
     ("tv_alt", "終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）", "0／1", 0, 0, 1, "Assumed", "個股 DCF 標準規格第 4 節", "只用於敏感度", None),
     ("sbc_ab", "DCF 是否加回股票薪酬（0＝不加回；1＝加回）", "0／1", 0, 0, 1, "Assumed", "個股 DCF 標準規格第 1 節：預設不加回", "只用於敏感度", None),
-    ("ps_peer", "同業中位 P/S（價格日以 2026-11-27 為目標；7 家）", "x", None, 4.46, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261127_adobe.json：groups.all.peer_median_ps（市值÷最新 TTM 營收，StockAnalysis 與 Trading Economics；工作單 G11.7）", "Comparable 主腿；7 家中 4 家非 11-27 資料（ADSK、CRM 為 11-25；TEAM 為 11-20；DOCU 為 11-12），Recon 第 4 節標逾期；INTU、WDAY、ADSK 於 11 月公布新季，TTM 營收仍為上一季（未取得），P/S 偏高估", None),
+    ("ev_floor", "情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）", "0／1", 0, 1, None, "Assumed", "工作單 G9 第 1 條（原則第 56 條）：企業價值為負的情境不以負的每股價值加權；預設、可撤回", "三情境 EV 皆為正時下限不啟動（Val 頁 DCF 目標價列說明欄顯示）", None),
+    ("ps_peer", "同業中位 P/S（價格日以 2026-11-27 為目標；7 家）", "x", None, 4.46, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261127_adobe.json：groups.all.peer_median_ps（市值÷最新 TTM 營收，StockAnalysis 與 Trading Economics；工作單 G11.7）", "Comparable 主腿；7 家中 4 家非 11-27 資料（ADSK、CRM 為 11-25；TEAM 為 11-20；DOCU 為 11-12），Recon 第 4 節標逾期；INTU、WDAY、ADSK 於 11 月公布新季，TTM 營收仍為上一季（未取得），P/S 偏高估。同業中位恰為 DOCU（4.46，資料日 11-12，距現價日 11 個工作日）：其餘同業不動時，DOCU 若降到 WDAY 的 4.32 以下，中位降至 4.32（−3.1%）；升到 TEAM 的 4.93 以上，中位升至 4.93（+10.5%）。下修最多 −3.1%（Comparable 主腿同比例；對加權目標價的影響見 README）", None),
     ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, D(2026, 11, 12), None, "Verified", "同上（stale 清單：DOCU）", "供逾期核對（Recon）", None),
     ("ps_peer_db", "同業中位 P/S：資料庫最近一季（2026-09-30；只供 Sens 對照案）", "x", None, 7.775, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261127_adobe.json：db_last_quarter.median", "僅 2 家同業在該季有值（日曆季對齊），與現價 7 家不可比；只供 Sens 對照案，不進主模型", None),
-    ("rel_ps_now", "ADBE 現行 P/S 相對值（2026-11-27：ADBE 3.51 ÷ 同業中位 4.46）", "x", None, 3.51 / 4.46, None, "Derived", "peer_ps_20261127_adobe.json：own_ps ÷ peer_median_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
-    ("rel_mult", "相對倍數係數（ADBE 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", 0.5473147722544289, 0.8575485943063849, 1.4149141136373864, "Derived", "software_ai/data/relmult_hist/out/adobe.json：geo_base（base_source：P/S 與 PSG 兩讀數幾何平均，Derived）；低／高＝sens.low／sens.high；窗口 2021-12-31 至 2026-09-30，同業 7 家", "P/S 相對值與 PSG 相對值（PSG＝P/S÷TTM 營收年增）的歷史中位數；P/S 讀數 1.092、PSG 讀數 0.674 相差 38%（超過 30%）：PSG 讀數已乘現行成長比 0.50（ADBE TTM 營收年增 12.1% ÷ 同業中位 24.1%；同業成長比只有 2 家同業有值），即 ADBE 成長遠低於同業，成長調整後倍數應折價；兩讀數分歧是本模型 Comparable 最大不確定性（承重）", None),
-    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, 1.091817459915184, None, "Derived", "software_ai/data/relmult_hist/out/adobe.json：ps_only", "只供 Sens 案例；不進主模型", None),
-    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數 × 現行成長比）", "x", None, 0.6735462827769617, None, "Derived", "software_ai/data/relmult_hist/out/adobe.json：psg_only", "只供 Sens 案例；不進主模型", None),
-    (SEC, "C. 命題驅動（原型 S：按席位計價）：核心訂閱＝席位指數 × 每席位單價指數（席位被生成式工具取代＝侵蝕）；AI-first 營收按生成請求計價（增量）；推論成本讀 Tokenomics 快照；v0.2 改讀 unit_economics"),
+    ("rel_ps_now", "ADBE 現行 P/S 相對值（現價 × 流通股 ÷ 近四季營收 ÷ 同業中位 P/S）", "x", None, "=px*sh_basic/(h_rev_q425+h_rev_9m26)/ps_peer", None, "Derived", "公式：現價 234.79 × 流通股 389.2 ÷（Q4 FY2025＋9M26 營收 25,970）÷ 同業中位 P/S（peer_ps_20261127_adobe.json：own_ps 3.51 為 234.14 計，改以現價重算）", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),    ("rel_mult", "相對倍數係數（ADBE 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", RMJ["sens"]["low"], RMJ["geo_base"], RMJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/adobe.json：geo_base（方法 v2，2026-11-30；base_source：P/S 與 PSG 兩讀數幾何平均，Derived）；低／高＝sens.low／sens.high；窗口 2021-12-31 至 2026-09-30，同業 7 家", f"方法 v2（歷史相對倍數規格第 4 節 B：成長比取同業有值 ≥ max(3, ⌈n/2⌉)＝{GR['threshold']} 家的最近季，{GR['quarter']} 季 {GR['n_peers']} 家；舊 v1 只用 2 家同業）：成長比 {GR['value']:.3f}＝ADBE TTM 營收年增 {GR['company_g']:.1%} ÷ 同業中位 {GR['peer_median_g']:.1%}（v1：0.502＝12.1% ÷ 24.1%）；P/S 讀數 {RMJ['ps_reading']:.3f}、PSG 讀數 {RMJ['psg_reading']:.3f}，分歧 {RMJ['divergence']:.1%}（未超過 30%）；舊值（v1，v0.1 首版）：基準 0.858、低／高 0.547／1.415、PSG 讀數 0.674、分歧 38.3%。兩讀數相近，但基準仍是歷史中位數的函數，屬 Derived（非 Assumed），Comparable 仍是高度承重項", None),    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, RMJ["ps_reading"], None, "Derived", "software_ai/data/relmult_hist/out/adobe.json：ps_only", "只供 Sens 案例；不進主模型", None),    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數 × 現行成長比）", "x", None, RMJ["psg_reading"], None, "Derived", "software_ai/data/relmult_hist/out/adobe.json：psg_only（方法 v2）", "只供 Sens 案例；不進主模型", None),    (SEC, "C. 命題驅動（原型 S：按席位計價）：核心訂閱＝席位指數 × 每席位單價指數（席位被生成式工具取代＝侵蝕）；AI-first 營收按生成請求計價（增量）；推論成本讀 Tokenomics 快照；v0.2 改讀 unit_economics"),
     ("q4g_c", "Q4 FY2026 創意與行銷專業人士（CMP）訂閱營收年增（對 Q4 FY2025 4,245）", "%", 0.095, 0.11, 0.125, "Assumed", "Q1／Q2／Q3 年增 12%／13%／13%（公司揭露，含 Semrush：Q2 約 40 百萬、Q3 全季）；基準取低於 Q3 的 13%：公司指引中點隱含全公司營收年增 10.2%，歷史上實績高於指引約 1%（Q4 FY2025 指引 6,075–6,100 對實績 6,194，Derived 未入帳）；低案約等於指引隱含", "承重 Assumed 之一（Q4 為第一期現金流）", None),
     ("q4g_b", "Q4 FY2026 商務專業人士與消費者（BP&C）訂閱營收年增（對 Q4 FY2025 1,718）", "%", 0.125, 0.14, 0.155, "Assumed", "Q1／Q2／Q3 年增 16%／16%／16%（公司揭露）；基準略降；低案約等於指引隱含", None, None),
     ("g_osub", "其他訂閱營收年增（Publishing & Advertising 訂閱；FY2023–FY2025：115、110、106）", "%", -0.08, -0.04, 0.0, "Assumed", "FY2023→FY2025 年均 −4%（10-K）", "占營收 0.4%，不承重", None),

@@ -73,13 +73,13 @@ Q4'25 為 FY2025 減 9M25（Derived）；Q1'26 與 10-Q 9M26 減 Q2 減 Q3 一�
 | FY2026 營收共識 | 26,610 | 2026-10-13 | 同上 |
 | FY2027 營收共識 | 29,040 | 2026-10-13 | 同上（摘要框） |
 | FY2027 非 GAAP EPS 共識 | 27.51 | 2026-10-13 | 同上 |
-現價 234.14（2026-11-27，Trading Economics 敘述句；頁首 233.43；Fox Business 盤中 234.79）；共識資料日距現價日 31 日，逾期。
+現價 234.79（2026-11-27，Fox Business 與 StockAnalysis 兩處同值；對照 Trading Economics 敘述句 234.14）；共識資料日距現價日 31 日，逾期。
 
 ## (8) 多空各 3 點（含出處）
 **多方**
 - AI-first ARR 超過 650 百萬美元、年增超過 150%，Firefly 應用 ARR 季增約 40%（Q3 FY2026 法說，Nasdaq 轉述；Interested-party）；免費增值使用者超過 1 億。
 - Total Adobe ARR 27.5B（年增 11.2%）、RPO 22.16B（Q3 10-Q；Verified）；非 GAAP 營業利益率約 45%、9M26 回購 6.82B（10-Q；Verified）。
-- P/S 3.51 低於同業中位 4.46（市值 ÷ TTM 營收；Derived，software_ai/data/relmult_hist）；賣方平均目標價 272.31 高於現價（StockAnalysis，2026-10-13；Interested-party）。
+- P/S 3.52（現價 234.79 計；同業 P/S 檔以 234.14 計為 3.51）低於同業中位 4.46（市值 ÷ TTM 營收；Derived，software_ai/data/relmult_hist）；賣方平均目標價 272.31 高於現價（StockAnalysis，2026-10-13；Interested-party）。
 **空方**
 - Q3 訂閱成本年增 24%、託管與資料中心貢獻 22 個百分點；非 GAAP 營業利益率年減 2.3 個百分點（Q3 10-Q；Verified）——AI 推論與 Semrush 稀釋利潤率。
 - FY2026 Total ARR 年增目標 10.2%（公司指引；Interested-party）低於近年；公司為促進採用遞延 Creative Cloud 調價（法說；Interested-party）；生成式工具取代創意席位的風險公司不量化（未找到）。
@@ -93,7 +93,7 @@ Q4'25 為 FY2025 減 9M25（Derived）；Q1'26 與 10-Q 9M26 減 Q2 減 Q3 一�
 - 選擇權餘額與履約價（10-Q 摘錄未見選擇權表；基準以 0 計）
 - 完整營運資金變動分項（取得的現金流量表摘錄只含遞延營收變動；其他營運資產負債變動 9M26 約 −345 未入模型）
 - 融資租賃負債（未找到；視為 0）
-- ADBE 2026-11-27 的官方收盤價（只取得單一資料商敘述句 234.14，與頁首 233.43 差 0.3%；Fox 盤中 234.79）
+- ADBE 2026-11-27 的交易所官方收盤價（取兩個資料商同值 234.79；Trading Economics 敘述句 234.14 作對照）
 - 非 GAAP 稅率（公司未在取得的文件中直接列示；以 Q3 非 GAAP EPS 反推）
 - Q4 FY2025 與 Q1 FY2026 新聞稿的網址（數字已以 10-K 與 10-Q 相減核對一致，但來源網址未保存）
 - MNDY（monday.com）2026-11-27 前後的價格（只有 10-26／10-27 的舊值，因此排除於同業之外）

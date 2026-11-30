@@ -26,7 +26,7 @@ COMBO = [("tk_pscale,link_pass", "高", {"tk_pscale": "F", "link_pass": "F"}, "�
          ("ps_peer", "資料庫", {"ps_peer": ("in", "ps_peer_db")}, "同業 P／S＝資料庫最近一季中位（對照；2026-09-30，僅 2 家）"),
          ("cm_adj", "PS", {"cm_adj": ("in", "rel_ps")}, "相對倍數僅 PS 讀數（ps_only）"),
          ("cm_adj", "PSG", {"cm_adj": ("in", "rel_psg")}, "相對倍數僅 PSG 讀數（psg_only）"),
-         ("cm_adj", "PSG歐元", {"cm_adj": ("in", "rel_eur")}, "相對倍數：PSG 成長改用歐元帳面（幾何平均）"),
+         ("cm_adj", "方法v1", {"cm_adj": ("in", "rel_v1")}, "相對倍數：方法 v1 對照（舊值 0.410；成長比取 2 家同業、美元年增）"),
          ("opx_eta", "持平費用率", {"opx_eta": ("val", 1.0)}, "營業費用與營收同比例成長（費用率持平；η＝1.0）")]
 WD = tempfile.mkdtemp(prefix="sapsens_")  # 外部稽核優化 W3-9（2026-11-23）：寫死的容器路徑改為系統暫存資料夾（換機器也能跑）
 

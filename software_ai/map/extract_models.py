@@ -32,6 +32,12 @@ MODELS = [
     ("salesforce", "CRM"), ("hubspot", "HUBS"),
     ("accenture", "ACN"), ("fujitsu", "6702"), ("nri", "4307"),
     ("applovin", "APP"), ("naver", "035420"), ("lycorp", "4689"),
+    # 第二批（2026-11-29；工作單 20261129_第二批_個股模型.md）
+    ("zscaler", "ZS"), ("fortinet", "FTNT"), ("cloudflare", "NET"), ("mongodb", "MDB"),
+    ("kakao", "035720"), ("cyberagent", "4751"), ("kuaishou", "1024.HK"),
+    ("nec", "6701"), ("samsungsds", "018260"), ("cognizant", "CTSH"),
+    ("adobe", "ADBE"), ("servicenow", "NOW"), ("sap", "SAP"), ("recruit", "6098"),
+    ("capcom", "9697"), ("thomsonreuters", "TRI"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")

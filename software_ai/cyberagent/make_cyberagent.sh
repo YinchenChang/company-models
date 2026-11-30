@@ -8,7 +8,9 @@ WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
 VDATE="${VDATE:-20261129}"; VER="${VER:-0.1}"
 OUTNAME="${VDATE}_CyberAgent個股模型_v${VER}.xlsx"
 SJ="software_ai/cyberagent/data/sens_v${VER//./}_${VDATE}.json"
-python3 tools/tokenomics/import_tokenomics.py --check software_ai/cyberagent/data/tokenomics_snapshot_v22.0.json
+TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
+[ -d "$TKD/model" ] || { echo "找不到 Tokenomics clone：$TKD（Tokenomics 快照核對不得略過）" >&2; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/cyberagent/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKD"
 if [ "${SENS:-0}" = "1" ]; then python3 software_ai/cyberagent/sens_cyberagent.py "$WD/sens" "$SJ" "${JOBS:-2}"; fi
 ROWMAP="$WD/rowmap.json" python3 software_ai/cyberagent/build_cyberagent.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" software_ai/cyberagent/dist
@@ -22,5 +24,5 @@ python3 tools/segment_check/check_segments.py software_ai/cyberagent
 python3 software_ai/cyberagent/gen_html_json.py "software_ai/cyberagent/dist/$OUTNAME" "$WD/rowmap.json" software_ai/cyberagent/html.json
 python3 tools/company_html/build_company_html.py software_ai/cyberagent
 python3 tools/company_html/check_company_html.py software_ai/cyberagent
-python3 tools/company_html/check_layout_v13.py "software_ai/cyberagent/dist/${OUTNAME%.xlsx}.html"
+python3 tools/company_html/check_layout_v13.py "software_ai/cyberagent/dist/${OUTNAME%.xlsx}.html" --xlsx "software_ai/cyberagent/dist/$OUTNAME"
 python3 tools/model_governance/check_governance.py "software_ai/cyberagent/dist/$OUTNAME" --html "software_ai/cyberagent/dist/${OUTNAME%.xlsx}.html"

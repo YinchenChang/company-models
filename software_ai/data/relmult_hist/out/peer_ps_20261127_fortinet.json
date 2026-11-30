@@ -8,29 +8,26 @@
    "own_ps": 13.0,
    "groups": {
     "all": {
-     "peer_median_ps": 16.0,
+     "peer_median_ps": 17.465,
      "n_peers": 4,
      "n_listed": 4,
      "missing": [],
-     "n_stale": 4,
+     "n_stale": 1,
      "stale": [
-      "PANW(2026-11-20)",
-      "CHKP(2026-11-16)",
-      "ZS(2026-11-13)",
-      "CRWD(2026-11-25)"
+      "PANW(2026-11-24)"
      ],
      "peers": {
-      "PANW": 22.64,
-      "CHKP": 5.47,
-      "ZS": 9.36,
-      "CRWD": 37.51
+      "PANW": 23.28,
+      "CHKP": 6.23,
+      "ZS": 11.65,
+      "CRWD": 38.93
      },
      "db_last_quarter": {
       "q": "2026-06-30",
       "median": 15.424999999999999,
       "n_peers": 4
      },
-     "change_vs_db": 0.037277147487844386,
+     "change_vs_db": 0.1322528363047002,
      "note": ""
     }
    }

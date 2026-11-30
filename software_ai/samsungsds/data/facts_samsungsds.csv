@@ -136,7 +136,7 @@
 半期合併／分部 log,3697700,百萬韓元,1H26（2026-01～06）,1Q26＋2Q26 相加,https://www.samsungsds.com/us/news/1295231_5933.html｜Samsung SDS 2Q26 Financial Results 新聞稿（2026-07-30）,2026-11-29,Derived,
 3Q26 分部：SI,203500,百萬韓元,3Q26,公司資料（ZDNet 引用，億韓元換算）,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,公司自揭分部細項：媒體轉述，未取得公司原表
 3Q26 分部：ITO,681400,百萬韓元,3Q26,同上,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
-3Q26 雲端：MSP,368200,百萬韓元,3Q26,同上（雲端 796.1 ＞ CSP＋MSP 690.8，餘 105.3 未說明）,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
+3Q26 雲端：MSP,368200,百萬韓元,3Q26,同上（雲端 796.1 ＞ CSP＋MSP 690.8，差 105.3 分不出來；推測為 SaaS／生成式 AI，未證實；CSP、MSP 金額為 ZDNet 轉引 LS 證券）,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
 3Q26 雲端：CSP,322600,百萬韓元,3Q26,同上,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
 3Q26 分部營業利益：IT 服務,201400,百萬韓元,3Q26,營業利益率 12.0%（公司資料經 ZDNet）,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
 3Q26 分部營業利益：物流,39600,百萬韓元,3Q26,營業利益率 1.9%,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上
@@ -179,7 +179,7 @@ FY2027 淨利預估：Hana／iM／AlphaDistill,"854,000／865,000／790,000",百
 AI 基礎設施容量,110,MW,2026-07,公司：現 110MW → 2029 年 230MW → 2031 年 800MW 以上（含 DBO）,https://news.mtn.co.kr/news-detail/2026073016232699172｜머니투데이방송 2026-07-30 2Q26 報導,2026-11-29,Interested-party,管理層目標：展示 AI 投資進度的誘因
 DBO 累計容量目標,500,MW,2031,公司：2031 年累計 500MW，達成後年營收 1 兆韓元以上,https://news.mtn.co.kr/article/2026102915414270230｜머니투데이방송 2026-10-29 3Q26 法說會報導,2026-11-29,Interested-party,管理層目標
 AI 中長期投資計畫（至 2031）,10000000,百萬韓元,2026–2031,10 兆韓元：AI 基礎設施 5 兆（含直接資本支出、股權投資、DBO）、AI 服務與平台 1 兆、新成長引擎與策略併購 4 兆,https://www.samsungsds.com/us/news/fq-260427.html｜Samsung SDS 1Q26 Financial Results 新聞稿（2026-04-27）,2026-11-29,Interested-party,管理層計畫：口徑含股權投資與併購，不等於資本支出
-關係人營收占合併營收（FY2025）,0.816,比率,FY2025,11.3712 兆 ÷ 13.9299 兆（DART，經媒體引用）；FY2024 為 80.3%,https://v.daum.net/v/20260417084926562｜Daum（Samsung SDS Paradox）2026-04-17（引 DART 關係人營收）,2026-11-29,Derived,
+關係人營收占合併營收（FY2025）,0.816,比率,FY2025,11.3712 兆 ÷ 13.9299 兆（媒體轉引 DART，第二來源；FY2024 為 80.3%）,https://v.daum.net/v/20260417084926562｜Daum（Samsung SDS Paradox）2026-04-17（引 DART 關係人營收）,2026-11-29,Derived,媒體轉引 DART，第二來源；DART 原文未讀取
 內部交易占個別報表營收（FY2025）,0.8417,比率,FY2025,個別報表口徑 84.17%；三星電子單一客戶占 42.8%（2.3368 兆 ÷ 5.4646 兆）,https://ceoscoredaily.com/page/view/2026062316245296286｜CEO스코어데일리 2026-06-23（內部交易比重，個別報表口徑）,2026-11-29,Derived,
 每股股利（FY2025；FY2024）,3190；2900,韓元,FY2025；FY2024,董事會通過 +10%；三年 30% 配息政策（2024 公告）,https://www.samsungsds.com/en/news/financial-260126.html｜Samsung SDS 2025 Financial Results 新聞稿（2026-01）,2026-11-29,Verified,
 ROE：現況與公司目標,3.7%（1Q26）；2028 年 10%、2030 年 12%,比率,2026,法說會口頭,https://www.inews24.com/view/1962934｜inews24 2026-04 1Q26 法說會報導,2026-11-29,Interested-party,管理層目標

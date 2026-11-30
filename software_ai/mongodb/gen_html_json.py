@@ -44,7 +44,7 @@ cfg = {
     {"type": "note", "parts": [f"@Val!A{VR['intro']}"]}, {"type": "note", "parts": [f"@Val!A{VR['hint']}"]},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("ke", "p2"), ("kdat", "p2"), ("wacc", "p2"), ("ronic", "p2"), ("g", "p2"))]},
     {"type": "table", "caption": "結論（情境加權）", "head": ["項目", "數值", "對照"], "rowgen": {"sheet": "Val", "rows": f"{VR['dcf_tp']}-{VR['up']},{VR['val_rec']},{VR['gate_use']}-{VR['rec']}", "cols": ["A", "B"], "fmts": ["", "n2"], "row_fmt": {str(VR['up']): {"B": "sp1"}, str(VR['val_rec']): {"B": ""}, str(VR['gate_use']): {"B": "n0"}, str(VR['gate_res']): {"B": ""}, str(VR['rec']): {"B": ""}}}},
-    {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|n2"] for k in ("dec_gap", "dec_sbc", "dec_res", "rerate")]},
+    {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|n2"] for k in ("dec_gap", "dec_sbc", "dec_nc", "dec_rr", "dec_res", "rerate")]},
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['tvsh']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['tvsh']): {c: "p1" for c in "CDE"}, str(VR['vps0']): {c: "n2" for c in "CDE"}, str(VR['dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "table", "caption": "Comparable（同業現價 P/S 中位數 × rel_mult × 目標時點 TTM 營收）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['ntm']}-{VR['comp12']},{VR['wb']}-{VR['wc']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['mult']): {c: "x1" for c in "CDE"}, str(VR['comp12']): {c: "n2" for c in "CDE"}, str(VR['wb']): {c: "n2" for c in "CDE"}, str(VR['wc']): {c: "sp1" for c in "CDE"}}}},
     {"type": "table", "collapse": True, "summary": "展開：淨現金與評價股數", "head": ["項目", "數值"], "rowgen": {"sheet": "Val", "rows": f"{VR['cashx']}-{VR['sh']}", "cols": ["A", "B"], "fmts": ["", "n2"]}},
@@ -98,7 +98,7 @@ cfg = {
      "rowgen": {"sheet": "In", "rows": f"4-{rm['LAST_PARAM_ROW']}", "cols": ["B", "D", "E", "F", "G"], "fmts": ["", "g", "g", "g", ""]}}]},
   {"id": "recon", "title": "對帳：公司指引與共識", "blocks": [
     {"type": "note", "parts": ["@Recon!A1"]},
-    {"type": "table", "caption": "指引與共識對照", "head": ["項目", "本模型", "指引低", "指引高", "共識", "說明"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['h1']+1}-{RCR['q3']}" + (f",{RCR['kreq']}-{RCR['kreq2']}" if 'kreq2' in RCR else ""), "cols": list("ABCDEF"), "fmts": ["", "g", "g", "g", "g", ""]}},
+    {"type": "table", "caption": "指引與共識對照", "head": ["項目", "本模型", "指引低", "指引高", "共識", "說明"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['h1']+1}-{RCR['q3']}" + (f",{RCR['kreq']}-{RCR['kreq2']}" if 'kreq2' in RCR else ""), "cols": list("ABCDEF"), "fmts": ["", "g", "g", "g", "g", ""], "row_fmt": {str(RCR["omgap"]): {"B": "sp1"}, str(RCR["prodgap"]): {"B": "sp1"}, str(RCR["oigap"]): {"B": "sp1"}, str(RCR["omdiff"]): {"B": "n1"}, str(RCR["h2opx"]): {c: "n1" for c in "BCD"}, str(RCR["h2opxg"]): {c: "sp1" for c in "BCD"}}}},
     {"type": "table", "caption": "口徑與未找到", "head": ["項目"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['q3']+(2 if 'kreq' not in RCR else 4)}-{wb['Recon'].max_row}", "cols": ["A"], "fmts": [""]}}]},
   {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期", "@README!A1"], ["build_id", "@Sens!D3"], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"], ["Tokenomics 快照", "@Sources!B3"]]},

@@ -2,8 +2,8 @@
 """歷史相對倍數庫（PS 與 PSG）— 規格：software_ai/docs/plan/歷史相對倍數_PS與PSG.md（2026-11-17）
 
 用法（在 software_ai/ 下）：
-    python3 tools/relmult_hist.py            # raw -> CSV -> out/<公司>.json + summary.md
-    python3 tools/relmult_hist.py --company snowflake
+    python3 data/tools/relmult_hist.py            # raw -> CSV -> out/<公司>.json + summary.md
+    python3 data/tools/relmult_hist.py --company snowflake
 
 資料流：
   data/relmult_hist/raw/<代號>.txt   WebFetch 取得的 StockAnalysis 季度比率頁（季末日,市值,PS；# 開頭為檔頭）
@@ -19,6 +19,15 @@
   PSG 讀數＝相對 PSG 歷史中位數 × 現行（本公司 ÷ 同業中位）TTM 營收成長比（NTM 未取得，退 TTM）
   基準＝兩讀數幾何平均；Sens 低高＝兩條序列各取最低／最高再幾何平均；另列只用 PS、只用 PSG
   差異旗標：|PSG 讀數 ÷ PS 讀數 − 1| > 30%
+
+方法版本（規格第 4 節，2026-11-30）：
+  v1＝第一批 14 家（下方 COMPANIES 表內者）沿用 2026-11-17 口徑，輸出位元不變；12 月初全批更新時改 v2。
+  v2＝第二批起（companies.d/ 載入者）：
+    A 幣別：序列幣別 ≠ 報表幣別的代號（FX_CONV），TTM 營收以季末匯率（fx/<幣對>.csv，FRED）換回報表幣別後再算年增；
+      PS 不變；匯率缺的季，年增記 N/M。
+    B 成長比：取「同業有年增者 ≥ max(3, ⌈同業家數/2⌉)」的最近日曆季；無任何季達標時退到同業有值家數最多的最近季（≥2 家），
+      輸出 n_peers、threshold、quarter_rule。每季相對 PS／PSG 的同業中位維持 ≥2 家（量測理由見規格第 4 節）。
+  --method v1|v2 可覆寫（12 月初全批更新用）。
 """
 import argparse, csv, datetime as dt, json, math, os, statistics as st, sys
 
@@ -53,6 +62,7 @@ COMPANIES = {
     "paloalto":   ("PANW",      {"all": ["FTNT", "ZS", "CHKP"]}),
     "trendmicro": ("TRENDMICRO", {"all": ["CHKP", "GEN", "QLYS", "FTNT"]}),
 }
+FIRST_BATCH = frozenset(COMPANIES)      # 第一批 14 家：方法 v1（規格第 4 節）
 CUR = {t: "JPY" for t in ["FUJITSU", "NRI", "TIS", "TRENDMICRO", "LYCORP", "BIPROGY", "NSSOL", "OBIC", "NEC", "RECRUIT",
                           "CYBERAGENT", "RAKUTEN", "ZOZO", "MERCARI", "MONOTARO", "HITACHI"]}
 CUR.update({"NAVER": "KRW", "KAKAO": "KRW"})
@@ -66,6 +76,54 @@ for _p in sorted(_glob.glob(os.path.join(DATA, "companies.d", "*.json"))):
     COMPANIES.setdefault(_J["name"], (_J["ticker"], _J["groups"]))
     for _t, _c in (_J.get("currency") or {}).items():
         CUR.setdefault(_t, _c)
+
+
+# 缺陷 A（2026-11-30）：序列幣別 → 報表幣別。逐代號確認：raw 檔頭幣別＋以季末匯率換回後與公司原報年度營收比對（差 ≤0.2%）。
+# 序列幣別＝報表幣別者（不需換）：INFY（20-F 以 USD 報）、WB（以 USD 報）、日股（JPY）、韓股（KRW）、RANDSTAD／WKL（EUR）、SEEK（AUD）、NAUKRI（INR）。
+FX_CONV = {
+    "SAP":      ("USD", "EUR"),
+    "GIB":      ("USD", "CAD"),
+    "WIT":      ("USD", "INR"),
+    "RELX":     ("USD", "GBP"),
+    "BIDU":     ("USD", "CNY"),
+    "BZ":       ("USD", "CNY"),
+    "KUAISHOU": ("HKD", "CNY"),
+    "TENCENT":  ("HKD", "CNY"),
+}
+FX_DIR = os.path.join(DATA, "fx")
+# 每單位（序列幣別）可換多少報表幣別：(幣對檔, 乘或除)；RMB←HKD 用兩檔交叉
+_FX_RULE = {
+    ("USD", "EUR"): [("EURUSD", "div")], ("USD", "CAD"): [("USDCAD", "mul")], ("USD", "INR"): [("USDINR", "mul")],
+    ("USD", "GBP"): [("GBPUSD", "div")], ("USD", "CNY"): [("USDCNY", "mul")],
+    ("HKD", "CNY"): [("USDHKD", "div"), ("USDCNY", "mul")],
+}
+_FX = {}
+
+
+def fx_table(pair):
+    if pair not in _FX:
+        T = {}
+        p = os.path.join(FX_DIR, pair + ".csv")
+        if os.path.exists(p):
+            for r in csv.reader(open(p, encoding="utf-8")):
+                if not r or r[0].startswith("#") or r[0] == "日期" or not r[1]:
+                    continue
+                T[dt.date.fromisoformat(r[0])] = float(r[1])
+        _FX[pair] = T
+    return _FX[pair]
+
+
+def fx_factor(tk, qe):
+    """序列幣別 1 單位 → 報表幣別的季末換算係數；不需換回傳 1.0；匯率缺回傳 None。"""
+    if tk not in FX_CONV:
+        return 1.0
+    f = 1.0
+    for pair, op in _FX_RULE[FX_CONV[tk]]:
+        x = fx_table(pair).get(qe)
+        if x is None:
+            return None
+        f = f * x if op == "mul" else f / x
+    return f
 
 
 def q_end(d):
@@ -102,24 +160,43 @@ def read_raw(tk):
     return dict(tk=tk, head=head, rows=rows, src=src, fetched=fetched)
 
 
-def build_points(tk):
-    """由 raw 算每季點：市值、TTM 營收、年增、PS、PSG、標記。"""
+_BP = {}
+
+
+def build_points(tk, v2=False):
+    if (tk, v2) not in _BP:
+        _BP[(tk, v2)] = _build_points(tk, v2)
+    return _BP[(tk, v2)]
+
+
+def _build_points(tk, v2=False):
+    """由 raw 算每季點：市值、TTM 營收、年增、PS、PSG、標記。
+    v2：序列幣別 ≠ 報表幣別者，年增與單季跳動以報表幣別 TTM 營收（季末匯率換回）計；PS 不變。"""
     R = read_raw(tk)
     if R is None:
         return None
     rows = R["rows"][-WINDOW:]
+    conv = v2 and tk in FX_CONV
     pts = []
     for i, (d, mc, ps) in enumerate(rows):
         rev = mc / ps if (mc and ps) else None
-        pts.append(dict(qe=q_end(d), actual=d, mcap=mc, rev=rev, ps=ps, g=None, psg=None, flags=[]))
+        P = dict(qe=q_end(d), actual=d, mcap=mc, rev=rev, ps=ps, g=None, psg=None, flags=[])
+        if conv:
+            fxf = fx_factor(tk, P["qe"])
+            P["fx"] = fxf
+            P["rev_rep"] = rev * fxf if (rev is not None and fxf is not None) else None
+            if fxf is None:
+                P["flags"].append(f"季末匯率缺（{FX_CONV[tk][0]}→{FX_CONV[tk][1]}），年增記 N/M")
+        pts.append(P)
+    rk = "rev_rep" if conv else "rev"
     for i, p in enumerate(pts):
         if p["ps"] is None:
             p["flags"].append("PS 缺（資料商未提供）")
         if i >= 4:
             q = pts[i - 4]
             ok_gap = abs((p["actual"] - q["actual"]).days - 365) <= 20
-            if p["rev"] and q["rev"] and ok_gap:
-                p["g"] = p["rev"] / q["rev"] - 1
+            if p[rk] and q[rk] and ok_gap:
+                p["g"] = p[rk] / q[rk] - 1
             elif not ok_gap:
                 p["flags"].append("年增：前 4 季日期不連續")
             else:
@@ -131,25 +208,36 @@ def build_points(tk):
                 p["flags"].append("PSG N/M（TTM 年增 <2% 或為負）")
             else:
                 p["psg"] = p["ps"] / (p["g"] * 100)
-        if i >= 1 and p["rev"] and pts[i - 1]["rev"]:
-            j = p["rev"] / pts[i - 1]["rev"] - 1
+        if i >= 1 and p[rk] and pts[i - 1][rk]:
+            j = p[rk] / pts[i - 1][rk] - 1
             if abs(j) > JUMP:
                 p["flags"].append(f"隱含 TTM 營收單季變動 {j:+.0%}（重編／併購／資料錯誤，使用前核對）")
     cur = CUR.get(tk, "USD")
-    R["pts"], R["cur"] = pts, cur
+    R["pts"], R["cur"], R["conv"] = pts, cur, (FX_CONV[tk] if conv else None)
     return R
 
 
 def write_csv(R):
+    """不需換匯的代號：欄位與 2026-11-17 版相同。需換匯的代號（FX_CONV）以 v2 寫：年增、PSG 為報表幣別口徑，另加兩欄。"""
+    if R["tk"] in FX_CONV and not R.get("conv"):
+        R = build_points(R["tk"], v2=True)
+    conv = R.get("conv")
     path = os.path.join(DATA, R["tk"] + ".csv")
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["季末日（對齊日曆季末）", "財季實際期末日", "市值（百萬）", "TTM 營收（百萬；市值÷PS 反推）", "TTM 營收年增", "PS", "PSG",
-                    "幣別", "來源", "擷取日", "標記"])
+        hdr = ["季末日（對齊日曆季末）", "財季實際期末日", "市值（百萬）", "TTM 營收（百萬；市值÷PS 反推）", "TTM 營收年增", "PS", "PSG",
+               "幣別", "來源", "擷取日", "標記"]
+        if conv:
+            hdr[4] = f"TTM 營收年增（{conv[1]} 報表幣別；方法 v2）"
+            hdr += [f"季末匯率（1 {conv[0]}＝? {conv[1]}；fx/）", f"TTM 營收（百萬 {conv[1]}；季末匯率換回）"]
+        w.writerow(hdr)
         for p in R["pts"]:
             f_ = lambda x, n: "" if x is None else round(x, n)
-            w.writerow([p["qe"], p["actual"], f_(p["mcap"], 0), f_(p["rev"], 1), f_(p["g"], 4), f_(p["ps"], 2), f_(p["psg"], 4),
-                        R["cur"], R["src"] + "（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）", R["fetched"], "；".join(p["flags"])])
+            row = [p["qe"], p["actual"], f_(p["mcap"], 0), f_(p["rev"], 1), f_(p["g"], 4), f_(p["ps"], 2), f_(p["psg"], 4),
+                   R["cur"], R["src"] + "（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）", R["fetched"], "；".join(p["flags"])]
+            if conv:
+                row += [f_(p.get("fx"), 6), f_(p.get("rev_rep"), 1)]
+            w.writerow(row)
     return path
 
 
@@ -194,15 +282,53 @@ def growth_ratio(co, peers):
     return None
 
 
-def analyse(name, tk, groups):
-    co = build_points(tk)
-    res = dict(company=name, ticker=tk, currency=CUR.get(tk, "USD"), generated=str(dt.date(2026, 11, 17)),
+def peer_need(n_peers):
+    """v2 成長比門檻：同業中至少半數且 ≥3 家。"""
+    return max(3, math.ceil(n_peers / 2))
+
+
+def growth_ratio_v2(co, peers):
+    """v2：取同業有年增家數 ≥ peer_need 的最近日曆季（本公司該季須有年增）；無則退到家數最多的最近季（≥2 家）。"""
+    pg = {tk: {p["qe"]: p["g"] for p in P["pts"] if p["g"] is not None and p["g"] >= NM_G} for tk, P in peers.items()}
+    need = peer_need(len(peers))
+    cands = []
+    for p in reversed(co["pts"]):
+        if p["g"] is None or p["g"] < NM_G:
+            continue
+        used = {tk: pg[tk][p["qe"]] for tk in pg if p["qe"] in pg[tk]}
+        cands.append((p, used))
+    pick, rule = None, None
+    for p, used in cands:
+        if len(used) >= need:
+            pick, rule = (p, used), f"達門檻的最近季（同業有值 ≥ {need}＝max(3, ⌈{len(peers)}/2⌉)）"
+            break
+    if pick is None:
+        ok = [c for c in cands if len(c[1]) >= MIN_PEERS]
+        if ok:
+            mx = max(len(c[1]) for c in ok)
+            pick = next(c for c in ok if len(c[1]) == mx)
+            rule = f"無任何季達門檻 {need}，退到同業有值家數最多（{mx}）的最近季"
+    if pick is None:
+        return None
+    p, used = pick
+    m = med(list(used.values()))
+    return dict(value=p["g"] / m, basis="TTM（NTM 未取得）", quarter=str(p["qe"]), company_g=p["g"], peer_median_g=m,
+                n_peers=len(used), n_peers_listed=len(peers), threshold=need, quarter_rule=rule, peers_used=sorted(used),
+                method="v2")
+
+
+def analyse(name, tk, groups, method=None):
+    v2 = (method or ("v1" if name in FIRST_BATCH else "v2")) == "v2"
+    co = build_points(tk, v2)
+    res = dict(company=name, ticker=tk, currency=CUR.get(tk, "USD"), generated=str(dt.date(2026, 11, 30) if v2 else dt.date(2026, 11, 17)),
                method="PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
                align="財季末對齊到最近的日曆季末（例：1/31→前一年 12/31、7/31→6/30、4/30→3/31、2/28→3/31、11/30→12/31）；各公司取最近 20 個財季",
                gaps=[])
     if co is None:
         res["gaps"].append(f"{tk}：本公司資料未取得")
         return res, None
+    if v2:
+        res["method_version"] = "v2（2026-11-30；規格第 4 節：A 年增以報表幣別計、B 成長比門檻 max(3,⌈n/2⌉)）"
     write_csv(co)
     for p in co["pts"]:
         for fl in p["flags"]:
@@ -213,7 +339,7 @@ def analyse(name, tk, groups):
     for gname, plist in groups.items():
         peers, miss = {}, []
         for t in plist:
-            P = build_points(t)
+            P = build_points(t, v2)
             if P is None:
                 miss.append(t); continue
             peers[t] = P
@@ -226,7 +352,7 @@ def analyse(name, tk, groups):
             res["gaps"].append(f"同業群組 {gname}：缺 {','.join(miss)}")
         ps_s, psg_s = relative(co, peers, "ps"), relative(co, peers, "psg")
         sp, sg = stats(ps_s), stats(psg_s)
-        gr = growth_ratio(co, peers)
+        gr = growth_ratio_v2(co, peers) if v2 else growth_ratio(co, peers)
         G = dict(peers=list(peers), peers_missing=miss, ps_series=ps_s, ps_stats=sp, psg_series=psg_s, psg_stats=sg, growth_ratio=gr)
         ps_read = sp["median"]
         psg_read = sg["median"] * gr["value"] if (sg["median"] and gr) else None
@@ -271,6 +397,11 @@ def analyse(name, tk, groups):
     res.update({k: top[k] for k in ("peers", "peers_missing", "ps_series", "ps_stats", "psg_series", "psg_stats", "growth_ratio", "ps_reading",
                                       "psg_reading", "geo_base", "base_source", "sens", "valid_points", "divergence", "divergence_gt_30pct")})
     res["window"] = dict(first=str(co["pts"][0]["qe"]), last=str(co["pts"][-1]["qe"]))
+    if v2:
+        used = [tk] + sorted({t for G in res["groups"].values() for t in G["peers"]})
+        fxu = {t: f"序列 {FX_CONV[t][0]} → 報表 {FX_CONV[t][1]}（季末匯率，fx/）" for t in used if t in FX_CONV}
+        if fxu:
+            res["fx_conversion"] = fxu
     res["gaps"] = sorted(set(res["gaps"] + sum([g.get("gaps", []) for g in res["groups"].values()], [])))
     return res, co
 
@@ -280,13 +411,15 @@ def fmt(x, n=2):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--company"); A = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--company")
+    ap.add_argument("--method", choices=["v1", "v2"], help="覆寫方法版本（預設：第一批 v1、第二批起 v2）")
+    A = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     rows = []
     for name, (tk, groups) in COMPANIES.items():
         if A.company and A.company != name:
             continue
-        res, co = analyse(name, tk, groups)
+        res, co = analyse(name, tk, groups, A.method)
         json.dump(res, open(os.path.join(OUT, name + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
         rows.append(res)
     # 同業只作同業、不是 14 家之一者也輸出 CSV

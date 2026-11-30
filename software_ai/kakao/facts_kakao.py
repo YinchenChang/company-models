@@ -84,6 +84,7 @@ YDATA = {
 }
 YSRC = {"y_rev": PRES + "（p.12）", "y_oi": "FY2022：" + KC + "9887；FY2023：smarttoday.co.kr/ko-kr/articles/43715（媒體，第二來源）；FY2024：" + PR["FY24"] + "；FY2025：" + PR["4Q25"]}
 
+_RM = _j.load(open(os.path.join(HERE, "data", "relmult_kakao.json"), encoding="utf-8"))
 _PS = _j.load(open(os.path.join(HERE, "data", "peer_ps_kakao.json"), encoding="utf-8"))
 SINGLE = {
   "px": ("股價（收盤）", 31050, "韓元", "2026-11-27", "KRX 日收盤（regular session）；同日 19:59 夜間盤現價 31,300（alphasquare、Daum 金融頁），不採", STOCKINFO + "（Kakao IR 股價資訊頁，日收盤表 26-11-27 列；2026-11-29 擷取）", "Verified", ""),
@@ -92,17 +93,17 @@ SINGLE = {
   "cash": ("現金及約當現金", 8187.031, "十億韓元", "2026-09-30", "合併；含 Kakao Pay、Kakao Mobility 等子公司現金（非控制權益部分由 NCI 扣除）；Fact Sheet 現金定義（2Q26 為 8,662.6，StockAnalysis 同日為 8,178.1，口徑略異）", FS, "Verified", ""),
   "std": ("短期借款", 957.049, "十億韓元", "2026-09-30", "合併", FS, "Verified", ""),
   "ltd": ("長期借款", 409.005, "十億韓元", "2026-09-30", "合併", FS, "Verified", ""),
-  "lease_cur": ("租賃負債：流動部分", 334.755, "十億韓元", "2026-06-30", "第二來源（StockAnalysis）；3Q26 未取得", SA + "financials/balance-sheet/?p=quarterly", "Derived", ""),
-  "lease_lt": ("租賃負債：非流動部分", 1478.760, "十億韓元", "2026-06-30", "第二來源（StockAnalysis）；3Q26 未取得", SA + "financials/balance-sheet/?p=quarterly", "Derived", ""),
+  "lease_cur": ("租賃負債：流動部分", 328.755, "十億韓元", "2026-09-30", "合併；Fact Sheet 3Q26 財務狀況表 328,755 百萬韓元（取代 2Q26 第二來源 334.755）", FS, "Verified", ""),
+  "lease_lt": ("租賃負債：非流動部分", 1443.678, "十億韓元", "2026-09-30", "合併；Fact Sheet 3Q26 財務狀況表 1,443,678 百萬韓元；流動＋非流動＝1,772.4", FS, "Verified", ""),
   "nci": ("非控制權益（合併財務狀況表帳面值）", 3180.230, "十億韓元", "2026-09-30", "合併；主要為 Kakao Pay、Kakao Mobility、SM Entertainment 等子公司之少數股權（組成未逐項取得）；帳面值非市值", FS, "Verified", ""),
   "equity": ("權益合計（含非控制權益）", 14997.539, "十億韓元", "2026-09-30", "合併", FS, "Verified", ""),
   "dps": ("每股股利（FY2025）", 75, "韓元", "FY2025", "StockAnalysis 年度每股股利；公司股利公告未取得（第二來源）", SA + "statistics/", "Derived", ""),
   "capex_ttm": ("資本支出 TTM（4Q25–3Q26）", 681.0, "十億韓元", "4Q25–3Q26", "有形 157＋92＋161＋140 加無形 36＋26＋23＋46 的簡報讀數：193＋118＋184＋186", PRES + "（p.23）", "Derived", ""),
   "sbc_q": ("股票薪酬（五季平均：1Q25、2Q25、3Q25、1Q26、2Q26 現金流量表）", 10.075, "十億韓元/季", "1Q25–2Q26", "StockAnalysis 現金流量表 10.029、14.610、6.670、11.029、8.067（百萬韓元÷1000）；4Q25 欄缺；第二來源", SA + "financials/cash-flow-statement/?p=quarterly", "Derived", ""),
-  "lease_cash_pct": ("租賃現金支出占營收（代理：租賃負債流動部分 ÷ TTM 營收）", 0.0410, "比例", "2026-06-30", "334.755 ÷ 8,169.2；以租賃負債流動部分近似年度本金償還（利息未計）", SA + "financials/balance-sheet/?p=quarterly", "Derived", ""),
+  "lease_cash_pct": ("租賃現金支出占營收（代理：租賃負債流動部分 ÷ TTM 營收）", 328.755 / 8169.19, "比例", "2026-09-30", "328.755 ÷ 8,169.2（TTM 4Q25–3Q26）＝4.02%；以租賃負債流動部分近似年度本金償還（利息未計）；舊版 4.10%（2Q26 流動部分 334.755）", FS, "Derived", ""),
   "beta_ss": ("β（StockAnalysis，5 年月）", 1.14, "倍", "2026-09-09", "頁面日期 2026-09-09（快取）；第二來源未取得（Yahoo 頁面達上限未取）", SA + "statistics/", "Verified", ""),
   "rf": ("無風險利率（韓國 10 年期國債）", 0.0378, "比例", "2026-11-26", "全批統一取 data/batch2_market_params.json；Trading Economics「Previous」欄，頁面未標日期，假定為 11-26 收盤", "software_ai/data/batch2_market_params.json（KR；https://tradingeconomics.com/south-korea/government-bond-yield）", "Interested-party", "資料商頁面欄位，非官方收盤"),
-  "rm_geo": ("歷史相對倍數基準（只用 PS 讀數：PSG 有效點不足 12）", 0.9645042839657283, "倍", "2021-09 至 2026-06", "本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；規格 docs/plan/歷史相對倍數_PS與PSG.md", "software_ai/data/relmult_hist/out/kakao.json（geo_base；base_source＝只有 PS）", "Derived", ""),
+  "rm_geo": ("歷史相對倍數基準（只用 PS 讀數：PSG 有效點 10 個，不足 12）", _RM["groups"]["all"]["geo_base"], "倍", "2021-09 至 2026-06", "本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；規格 docs/plan/歷史相對倍數_PS與PSG.md", "software_ai/data/relmult_hist/out/kakao.json（geo_base；base_source＝只有 PS）", "Derived", ""),
   "ks_mau": ("KakaoTalk 韓國月活（3Q26）", 49.677, "百萬人", "3Q26", "月平均", PRES + "（p.25）", "Interested-party", "公司自揭 KPI"),
   "opens": ("KakaoTalk 每人每日開啟次數（逾）", 50, "次/日", "3Q26", "公司稱「平均每日開啟 50 次以上」，為下限", PRES + "（p.6）", "Interested-party", "管理層向市場說明黏著度"),
   "ai_mau_tgt": ("AI 服務月活目標（2026 年底）", 10, "百萬人", "2026", "公司預期，非實績", PR["3Q26"], "Interested-party", "管理層預期"),
@@ -123,9 +124,9 @@ SINGLE = {
 }
 NOTFOUND = ["年度 Platform／Content 分部營收 FY2021–FY2024（DART 事業報告書未查；4Q24 原報 Platform 1,049.1、Content 910.1 見研究包）", "FY2021 營業利益", "1Q25–2Q25 與 4Q24 的 Talk Biz 廣告／商務拆分（只有 3Q25 起的簡報圖表讀值）",
             "廣告曝光量、每次曝光營收、Talk DA 與 Business Message 各自金額（只有成長率）", "Mobility、Pay 各自營收（Platform Others 合計以外）", "AI 服務月活實績與每次互動 token 量（公司只給 2026 年底 1,000 萬目標）",
-            "法定申報封面股數與庫藏股股數（DART 未查）；RSU、選擇權明細", "3Q26 租賃負債（取 2Q26 第二來源）", "非控制權益組成（Kakao Pay、Kakao Mobility、SM Entertainment 各自帳面）", "權益法投資帳面價值（Kakao Bank 等）",
+            "法定申報封面股數與庫藏股股數（DART 未查）；RSU、選擇權明細", "非控制權益組成（Kakao Pay、Kakao Mobility、SM Entertainment 各自帳面）", "權益法投資帳面價值（Kakao Bank 等）",
             "分部（Platform、Content）營業利益", "第二來源 β（Yahoo）", "FY2026／FY2027 營業利益與 EPS（GAAP）共識", "營運資金歷史比率（只有 StockAnalysis 6 季，含金融子公司）", "3Q26 財報後共識與目標價（只取得財報前）",
-            "FY2026 指引的基準年口徑", "現金中屬 Kakao Pay 客戶資金或受限者的比例"]
+            "FY2026 指引的基準年口徑", "現金組成（待查）：Kakao Pay 證券客戶資金、受限現金與可上繳比例，缺哪個數字：合併現金 8,187 中客戶資金與受限金額"]
 
 
 def facts_rows():

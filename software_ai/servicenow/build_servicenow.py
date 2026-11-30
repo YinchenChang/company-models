@@ -102,11 +102,11 @@ def parse_ov(argv):
 EXTRA_CASES = [   # (標籤, 設定文字, 方向, [(鍵, 值)...], 鍵欄文字)
     ("token 價格與任務售價聯動（價格 2 倍）", "tk_pscale＝2；link_pass＝1（成本與售價同步）", "高", [("tk_pscale", 2.0), ("link_pass", 1.0)], "tk_pscale+link_pass"),
     ("token 價格與任務售價聯動（價格 0.5 倍）", "tk_pscale＝0.5；link_pass＝1（成本與售價同步）", "低", [("tk_pscale", 0.5), ("link_pass", 1.0)], "tk_pscale+link_pass"),
-    ("同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）", "ps_peer＝5.44（僅 3 家同業有該季資料；基準 3.52）", "高", [("ps_peer", 5.44)], "ps_peer+db"),
-    ("相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）", "rel_mult＝ps_only 1.652（基準 1.922）", "低", [("rel_mult", 1.6519572424345461)], "rel_mult+ps_only"),
+    ("同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）", "ps_peer＝5.44（僅 3 家同業有該季資料；基準 3.69）", "高", [("ps_peer", 5.44)], "ps_peer+db"),
+    ("相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）", "rel_mult＝ps_only 1.652（基準 1.759）", "低", [("rel_mult", 1.6519572424345461)], "rel_mult+ps_only"),
     ("購入無形資產攤銷年別分配：FY2031／FY2032 均分（合計 533 不變）", "am_31＝266.5、am_32＝266.5（基準 350／183）", "低", [("am_31", 266.5), ("am_32", 266.5)], "am_31+am_32+even"),
     ("購入無形資產攤銷年別分配：全放 FY2031（合計 533 不變）", "am_31＝533、am_32＝0（基準 350／183）", "高", [("am_31", 533.0), ("am_32", 0.0)], "am_31+am_32+front"),
-    ("相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）", "rel_mult＝psg_only 2.235（基準 1.922）", "高", [("rel_mult", 2.2350605718226206)], "rel_mult+psg_only"),
+    ("相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）", "rel_mult＝psg_only 1.874（基準 1.759）", "高", [("rel_mult", 1.8738133556640868)], "rel_mult+psg_only"),
 ]
 SIDE_NOTE = {"rel_mult": "（歷史低／高）", "tk_pscale": "（上界：只動成本一邊，售價不連動；聯動案另列）", "route": "（路由到便宜模型：全部走 Luna）", "link_pass": "（價格傳導到售價）"}
 
@@ -956,10 +956,10 @@ def recon(wb, RC, VR, kreq, keyrow):
     f_(RC, f"A{r}", "β 兩來源（StockAnalysis 2026-11-27 頁、Yahoo 無日期）日期未對齊，標未核；賣方目標價頁面檢查日 2026-11-28，各家更新日不一。")
     r += 2
     sec("5. 同業可比性（工作單 G2.6；倍數分母期間、會計準則、租賃處理）", ["同業", "P/S（倍）", "會計準則／租賃處理", "備註"])
-    ps_rows = [("Salesforce", "psp_crm", "美國 GAAP；營業租賃入資產負債表", "價格日 2026-11-20"), ("Workday", "psp_wday", "美國 GAAP", "價格日 2026-11-20"),
+    ps_rows = [("Salesforce", "psp_crm", "美國 GAAP；營業租賃入資產負債表", "價格日 2026-11-25"), ("Workday", "psp_wday", "美國 GAAP", "價格日 2026-11-27"),
                ("Adobe", "psp_adbe", "美國 GAAP", "價格日 2026-11-27"), ("Intuit", "psp_intu", "美國 GAAP", "價格日 2026-11-27"),
                ("SAP（美元 ADR）", "psp_sap", "IFRS；營收以美元列示，股數為 ADR 等值反推", "價格日 2026-11-27；會計準則與其他同業不同"),
-               ("Atlassian", "psp_team", "美國 GAAP", "價格日 2026-11-13，逾期（見第 4 節）"), ("HubSpot", "psp_hubs", "美國 GAAP", "價格日 2026-11-13，逾期（見第 4 節）")]
+               ("Atlassian", "psp_team", "美國 GAAP", "價格日 2026-11-20，逾期（見第 4 節）"), ("HubSpot", "psp_hubs", "美國 GAAP", "價格日 2026-11-13，逾期（見第 4 節）")]
     A["peer0"] = r
     for n, k, note, note2 in ps_rows:
         f_(RC, f"A{r}", n)
@@ -969,7 +969,7 @@ def recon(wb, RC, VR, kreq, keyrow):
         r += 1
     A["peer_end"] = r - 1
     row("pe_med", "同業中位 P/S（7 家）", ["=ps_peer"], ["0.00"], "股權倍數：乘 NOW 目標時點 TTM 營收再除以稀釋股數（股權口徑，無少數股權）")
-    row("ps_med", "同業中位 P/S（主腿；B＝現價日中位，C＝資料庫最近一季中位，僅 3 家同業有該季）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], "7 家中 4 家資料日早於 2026-11-27，見第 4 節；C 為 Sens 對照案")
+    row("ps_med", "同業中位 P/S（主腿；B＝現價日中位，C＝資料庫最近一季中位，僅 3 家同業有該季）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], "7 家中 3 家資料日早於 2026-11-27，見第 4 節；C 為 Sens 對照案")
     row("ps_rel", "NOW 現行 P/S 相對值（現價日）／模型相對倍數係數", ["=rel_ps_now", "=rel_mult"], ["0.00", "0.00"], "係數取 P/S 讀數 1.65 與 PSG 讀數 2.24 的幾何平均；現行相對值 1.77 低於係數，Comparable 主腿隱含相對同業再升")
     r += 1
     sec("6. AI 淨效果（情境 A／B／C，FY2032E，US$M）", ["項目", "情境 A", "情境 B", "情境 C"])
@@ -1078,7 +1078,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A53", "v0.2 待辦：改讀 software_ai/unit_economics 的 S 原型；補 AI 產品 ACV 實績；FY2021–FY2022 欄位。")
     f_(RD, "A54", "工作單 G2 十條落實：見 data/research_servicenow.md 末節與 README.md。")
     f_(RD, "A55", "本次產業的單位經濟原型（G11 第 10 條）：席位＋用量混合（原型 S）；單位＝每任務與每席位；詳見 README.md 同名小節。")
-    f_(RD, "A57", tf("相對倍數與口徑（G5.1、G6）：係數 ", ("rel_mult", "0.00"), "（幾何平均基準；P/S 單讀數 ", ("rm_ps", "0.00"), "、PSG 單讀數 ", ("rm_psg", "0.00"), "，兩讀數相差 35%，超過 30%）。分歧原因：NOW 近四季營收成長 21.8%，高於同業中位 12.1%（成長比 1.80 以最近一季僅 3 家同業計；NOW 近四季成長含 Moveworks、Veza、Armis 併購貢獻，營收貢獻未揭露），PSG 讀數把歷史 P/S 相對值乘上現行成長比，故高於 P/S 讀數；兩者哪個對，現有證據分不出來，故取幾何平均並在 Sens 列兩單讀數。Comparable 主腿 P/S：同業中位 P/S ", ("ps_peer", "0.00"), "（7 家；最舊資料日 ", ("ps_peer_date", "yyyy-mm-dd"), "，標逾期）× 係數 × 目標時點 TTM 營收 ÷ 稀釋股數（股權口徑）。NOW 現價日 P/S 相對值 ", (f"Val!B{VR['perel']}", "0.00"), "。"))
+    f_(RD, "A57", tf("相對倍數與口徑（G5.1、G6）：係數 ", ("rel_mult", "0.00"), "（幾何平均基準；P/S 單讀數 ", ("rm_ps", "0.00"), "、PSG 單讀數 ", ("rm_psg", "0.00"), "，兩讀數相差 13.4%，未超過 30%，旗標不成立）。方法 v2：成長比取同業有值 ≥ 4 家的最近日曆季（2026-06-30，7 家）：NOW 營收成長 22.2%、同業中位 13.3%、成長比 1.67；PSG 讀數把歷史 PSG 相對值乘上此成長比，仍高於 P/S 讀數；NOW 成長含 Moveworks、Veza、Armis 併購貢獻（營收貢獻未揭露），成長比可能偏高；兩者哪個對，現有證據分不出來，故取幾何平均並在 Sens 列兩單讀數。Comparable 主腿 P/S：同業中位 P/S ", ("ps_peer", "0.00"), "（7 家；最舊資料日 ", ("ps_peer_date", "yyyy-mm-dd"), "，標逾期）× 係數 × 目標時點 TTM 營收 ÷ 稀釋股數（股權口徑）。NOW 現價日 P/S 相對值 ", (f"Val!B{VR['perel']}", "0.00"), "。"))
     f_(RD, "A58", tf("股票薪酬加回對照（G5.3）：DCF（加回）每股價值 US$", (f"Val!B{VR['ab_ps0']}", "0.00"), "（評價日）、目標價 US$", (f"Val!B{VR['ab_tp']}", "0.00"), "，相對現價 ", (f"Val!B{VR['ab_up']}", "+0.0%;-0.0%"), "；只作對照，不進加權目標價。"))
     f_(RD, "A56", tf("席位被 AI 取代的侵蝕與按任務計價增量並存；加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "，現價 US$", ("px", "0.00"), "，評等", (f"Val!B{VR['rec']}", "@"), "；DCF 受股票薪酬費用化影響。"))
     RD.column_dimensions["A"].width = 120

@@ -111,7 +111,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "同業逐家：P/S 主腿（現價日口徑，資料日與逾期旗標）", "head": ["同業", "P/S（TTM）", "P/S 資料日", "與現價日相差（交易日）", "P/S 逾期", "說明"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['peh'] + 1}-{VR['peer_end']}", "cols": list("ABCDEF"), "fmts": ["", "n2", "date", "n0", "", ""]}},
     {"type": "table", "caption": "本公司現行倍數與 DCF／Comparable 落差分解（情境 B）", "head": ["項目", "數值"],
-     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("own_pe", "n1"), ("own_ps", "n2"), ("own_ratio", "n2"), ("own_rerate", "sp1"), ("rm_geo", "n2"), ("rm_ps", "n2"), ("rm_psg", "n2"), ("rm_g", "n2"), ("rm_cg", "p1"), ("rm_pg", "p1"), ("rm_div", "p0"), ("gp_gap", "n0"), ("gp_sbc", "n0"), ("gp_lev", "n0"), ("gp_time", "n0"), ("gp_mult", "n0"), ("gp_chk", "n0"), ("gp_dcfmult", "n1"))]},
+     "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("own_pe", "n1"), ("own_ps", "n2"), ("own_ratio", "n2"), ("own_rerate", "sp1"), ("rm_geo", "n2"), ("rm_ps", "n2"), ("rm_psg", "n2"), ("rm_g", "n2"), ("rm_cg", "p1"), ("rm_pg", "p1"), ("rm_div", "p0"), ("gp_gap", "n0"), ("gp_sbc", "n0"), ("gp_lev", "n0"), ("gp_remult", "n0"), ("gp_res", "n0"), ("gp_chk", "n0"), ("gp_dcfmult", "n1"), ("gp_nonop", "n0"), ("gp_nonop_nci", "n0"))]},
     {"type": "table", "caption": "情境目標價與收支關卡", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("t_A", "n0"), ("t_B", "n0"), ("t_C", "n0"), ("wsum", "p0"), ("per", "n1"), ("gate_A", "n0"), ("gate_B", "n0"), ("gate_C", "n0"))]}]}
 _main = [b for b in sens_blocks if not b.get("collapse") and b["type"] == "tornado"]
@@ -160,7 +160,7 @@ recon = {"id": "recon", "title": "對帳：公司指引、市場共識與反解"
     {"type": "table", "caption": "共識（財報前，Interested-party）vs 模型情境 B", "head": ["項目", "年度", "模型情境 B", "共識", "差距", "說明"],
      "rowgen": {"sheet": "Recon", "rows": f"{RCR['rev26']}-{RCR['eps27']}", "cols": list("ABCDEF"), "fmts": ["", "", "n1", "n1", "sp1", ""]}},
     {"type": "table", "caption": "公司指引對照（Interested-party）", "head": ["項目", "", "模型", "指引", "差距", "說明"],
-     "rowgen": {"sheet": "Recon", "rows": f"{RCR['gd'] + 1}-{RCR['gd_opm']}", "cols": list("ABCDEF"), "fmts": ["", "", "p1", "p1", "p1", ""]}},
+     "rowgen": {"sheet": "Recon", "rows": f"{RCR['gd'] + 1}-{RCR['gd_opm']}", "cols": list("ABCDEF"), "fmts": ["", "", "p1", "p1", "", ""]}},
     {"type": "table", "caption": "九個月實績與券商目標價（財報前）", "head": ["項目", "數值", "對照", "差距", "說明"],
      "rows": [[f"@Recon!A{RCR['h1v']}", f"@Recon!C{RCR['h1v']}|n1", "", "", f"@Recon!F{RCR['h1v']}"], [f"@Recon!A{RCR['h1v'] + 1}", f"@Recon!C{RCR['h1v'] + 1}|p1", "", "", f"@Recon!F{RCR['h1v'] + 1}"]]
      + [[f"@Recon!A{RCR['tpc'] + i}", f"@Recon!C{RCR['tpc'] + i}|n0", f"@Recon!D{RCR['tpc'] + i}|n0", f"@Recon!E{RCR['tpc'] + i}|sp1", f"@Recon!F{RCR['tpc'] + i}"] for i in range(1, 3)]},

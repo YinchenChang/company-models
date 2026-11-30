@@ -8,32 +8,34 @@
    "own_ps": 11.65,
    "groups": {
     "all": {
-     "peer_median_ps": 11.61,
+     "peer_median_ps": 13.0,
      "n_peers": 7,
      "n_listed": 7,
      "missing": [],
-     "n_stale": 4,
+     "n_stale": 3,
      "stale": [
       "PANW(2026-11-24)",
-      "FTNT(2026-11-20)",
       "OKTA(2026-11-25)",
       "S(2026-11-06)"
      ],
      "peers": {
       "PANW": 23.28,
       "CRWD": 38.93,
-      "FTNT": 11.61,
+      "FTNT": 13.0,
       "CHKP": 6.23,
       "NET": 38.92,
       "OKTA": 11.48,
       "S": 6.9
+     },
+     "taken_from_other_file": {
+      "FTNT": "cloudflare.csv（2026-11-27）"
      },
      "db_last_quarter": {
       "q": "2026-06-30",
       "median": 14.95,
       "n_peers": 7
      },
-     "change_vs_db": -0.22341137123745824,
+     "change_vs_db": -0.13043478260869557,
      "note": ""
     }
    }
