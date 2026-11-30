@@ -132,7 +132,7 @@
 ## 驗證
 - LibreOffice 重算後錯誤值 0 格；Sens 模型狀態 CURRENT。
 - 具名儲存格掃描（`^[A-Za-z]{1,3}[0-9]+$` 與 `^[RrCc][0-9]`）：200 個名稱，不合規 0 個。跨頁範圍公式掃描（`:(PL|DCF|Val|In|Hist|Sens|Recon|Thesis)\$?\d+\b`）：0 筆。
-- HTML 目標價數字掃描（加權、DCF、Comparable、各情境目標價，一位與兩位小數格式）：命中 ['25.4', '29.7']。
+- HTML 目標價數字掃描（加權、DCF、Comparable、各情境目標價，一位與兩位小數格式）：可見文字 0 筆；與目標價巧合同值、但指向非目標價儲存格的數字：25.4＝PL!C60（25.4）、29.7%＝Sens!I78（html.json 不引用任何目標價儲存格，由 gen_html_json.py 檢查）。
 - 核對程式（建置結尾自動執行）：
   - `check_in_layout.py`：通過｜In 頁版面核對通過（情境專屬 51 列皆已列入對照）
   - `check_sens_coverage.py`：通過｜敏感度覆蓋核對通過（35 個有低／高區間的鍵皆有案例或豁免；豁免 0）

@@ -90,6 +90,8 @@ sens_blocks.append({"type": "table", "collapse": True, "summary": "展開：全�
                     "rowgen": {"sheet": "Sens", "rows": f"{SH + 1}-{s_end}", "cols": ["A", "B", "D", "E", "F", "G", "H"], "fmts": ["", "", "n0", "sp1", "n0", "sp1", ""]}})
 sens = {"id": "sens", "title": "敏感度", "blocks": sens_blocks}
 
+MUT = "三星 SDI 與 LG Energy Solution 互為同業、共用同一組倍數證據，兩家評等不算兩條獨立證據。"
+SW9 = find(SE, "WACC 改為 9%")
 hero = {"rec": vv("rec"),
         "tiles": [[va("tp"), vv("tp", "B", "n0"), ["上檔空間 ", vv("up", "B", "sp1")]],
                   [va("dcf"), vv("dcf", "B", "n0"), ""],
@@ -111,13 +113,13 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：不含補助的營業利益率（情境 B 長期 ", iv("xm_long_B", "p1"), "）、ESS 營收成長（情境 B FY2027 ", iv("g_ess_nx_B", "sp0"), "）、Comparable 採用的倍數（",
-         vv("mul", "B", "x1"), " 倍；公司自身過去四年中位數 ", iv("ev_hist", "x1"), " 倍）。"]]},
+         vv("mul", "B", "x1"), " 倍；公司自身過去四年中位數 ", iv("ev_hist", "x1"), " 倍）。", MUT]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n0"), " 韓元（DCF ", vv("dcf", "B", "n0"), "、Comparable ", vv("cmp", "B", "n0"), "），對現價 ", iv("px", "n0"), " 韓元上檔 ", vv("up", "B", "sp1"),
          "，投資建議", vv("rec"), "；賣方平均目標價 ", iv("cons_tp", "n0"), " 韓元（只作對照）。"],
-        ["倍數是最大的分歧：改用公司自身過去四年的倍數時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；現價隱含的企業價值是情境 B 下一年度 EBITDA 的 ", vv("iev", "B", "x1"), " 倍。"],
+        ["倍數是最大的分歧：改用公司自身過去四年的倍數時加權目標價 ", vv("na", "B", "n0"), " 韓元（", vv("nar"), "）；現價隱含的企業價值是情境 B 下一年度 EBITDA 的 ", vv("iev", "B", "x1"), " 倍，同業中位數為 ", iv("ev_med", "x1"), "。", f"@Sens!A{SW9}", " 時加權目標價 ", f"@Sens!D{SW9}|n0", " 韓元（", f"@Sens!H{SW9}", "）。"],
         ["獲利靠補助：北美生產補助占情境 B FY2027 營業利益 ", vv("incs", "B", "p0"), "；補助依法自 FY2030 起遞減、FY2033 歸零，終值只剩不含補助的利益率。"],
         ["實體 AI：情境 B FY2030 人形機器人電池子列只占合併營收 ", vv("hum", "B", "p2"), "；營收主體是電動車與小型電池（FY2026 約 ", vv("evs", "B", "p0"), "）與 ESS（約 ", vv("ess", "B", "p0"), "）。結論不靠實體 AI。"],
         "@README!A6"]},
@@ -134,6 +136,9 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("dcf", "n0"), ("cmp", "n0"), ("cmpu", "n0"), ("tp", "n0"), ("cons", "n0"), ("px", "n0"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("dist", "n1"), ("bnd", ""),
                                                   ("cmph", "n0"), ("na", "n0"), ("nau", "sp1"), ("nar", ""), ("flip", ""))]},
+    {"type": "table", "caption": "WACC 敏感度案例：目標價與評等（整本重算；兩家電池模型統一列出）", "head": [f"@Sens!{c}6" for c in "ADEH"],
+     "rows": [[f"@Sens!A{SW9}", f"@Sens!D{SW9}|n0", f"@Sens!E{SW9}|sp1", f"@Sens!H{SW9}"]]},
+    {"type": "note", "parts": ["同業口徑：", MUT, "同業為寧德時代、Panasonic（整家公司口徑；電池分部倍數未取得）與 Samsung SDI，樣本三家、其中一家互為同業；倍數一律為股價基準日收盤企業價值 ÷ FY2027 前瞻 EBITDA。"]},
     {"type": "note", "parts": ["估值邊界：", "@README!A5", "。只看保守情境時情境目標價為 ", vv("tps", "D", "n0"), " 韓元，只看樂觀情境為 ", vv("tps", "B", "n0"), " 韓元。"]},
     {"type": "table", "caption": "情境目標價（韓元）", "head": ["@Val!A3", "@Val!B3", "@Val!C3", "@Val!D3", "@Val!E3"],
      "rowgen": {"sheet": "Val", "rows": f"{VR['dcfr']}-{VR['tps']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n0", "n0", "n0", "n0"]}},
@@ -153,7 +158,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
     {"type": "table", "collapse": True, "summary": "展開：同業 EV/EBITDA、自身歷史倍數與相對倍數係數", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evm_cat", "evm_sdi", "evm_pan", "ev_med", "ev_hist", "rel_k", "ev_self", "pe_peer")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n3"), ("nci_k", "n2"), ("t_tgt", "n2"), ("payout", "p0"))]}]}
+     "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_dcf", "p0"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n3"), ("t_tgt", "n2"), ("payout", "p0"))]}]}
 
 RV0 = find(RC, "反解目標")
 revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼（整本重算反解）", "blocks": [
@@ -216,7 +221,7 @@ drivers = {"id": "drivers", "title": "驅動因子：ESS、電動車與小型電
     {"type": "h3", "text": "五、利益率與損益結構"},
     prm([("q4op_B", "n0"), ("xm_near_B", "p1"), ("xm_long_B", "p1"), ("xm_add", "p1"), ("nonop_q4", "n0"), ("nonop_run", "n0"), ("tax_w", "p1"), ("nci_r", "p0")]),
     {"type": "h3", "text": "六、全公司（現金流、折現、倍數）"},
-    prm([("da_q4", "n0"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("cx_near", "p1"), ("cx_long", "p1"), ("fc_wc", "p0"), ("nci_k", "n2"), ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"),
+    prm([("da_q4", "n0"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("cx_near", "p1"), ("cx_long", "p1"), ("fc_wc", "p0"), ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"),
          ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("ev_med", "n2"), ("rel_k", "n3")]),
     {"type": "table", "collapse": True, "summary": "展開：前三季實績、基期與固定輸入", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n1"), f"@In!G{inr(k)}|tag"] for k in ("act_9m_rev", "q3_rev", "act_9m_inc", "act_9m_opi", "act_9m_gp", "act_9m_pbt", "act_9m_tax", "act_9m_nci", "act_9m_da", "h1_rev",

@@ -42,6 +42,8 @@ KTB = "Trading Economics 南韓 10 年期公債殖利率頁（2026-11-23 新聞�
 PCAT = "stockanalysis.com 寧德時代統計頁（頁面日期 2026-10-23，價 237.60 人民幣）https://stockanalysis.com/quote/she/300750/statistics/"
 PSDI = "stockanalysis.com Samsung SDI 統計頁（頁面日期 2026-10-01，價 517,000 韓元）https://stockanalysis.com/quote/krx/006400/statistics/"
 PPAN = "stockanalysis.com Panasonic Holdings 統計頁（頁面日期 2026-10-15，價 3,963 日圓）https://stockanalysis.com/quote/tyo/6752/statistics/"
+MSC = "MarketScreener 寧德時代估值頁（資料商彙整賣方預估；頁面報價 2026-10-26，表內參考價 237.60 人民幣；FY2027 EBITDA 152,480 百萬人民幣）https://www.marketscreener.com/quote/stock/CATL-CONTEMPORARY-AMPEREX-44486738/valuation/"
+MSP = "MarketScreener Panasonic Holdings 估值頁（資料商彙整賣方預估；3 月決算；頁面報價 2026-10-16 3,957 日圓；EBITDA FY2027／3 1,068,086、FY2028／3 1,225,415 百萬日圓）https://www.marketscreener.com/quote/stock/PANASONIC-HOLDINGS-CORPOR-6492473/valuation/"
 CO = "發行公司（立場：自家業績與前景）"
 DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方）"
 L4 = "physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx"
@@ -143,8 +145,7 @@ inp("sh_v", "評價日股數", "百萬股", None, "=sh_out", None, "Derived", "�
 inp("cash_v", "現金及約當現金＋短期金融商品（2026-09-30）", "十億韓元", None, "=4262.381+0.375", None, "Verified", SAB, "")
 inp("debt_v", "借款與公司債（短期 3,054.2＋一年內到期 3,656.1＋長期 16,342.7；2026-09-30）", "十億韓元", None, "=3054.175+3656.080+16342.674", None, "Verified", SAB, "")
 inp("lease_v", "租賃負債（流動 204.5＋非流動 2,338.4）", "十億韓元", None, "=204.487+2338.352", None, "Verified", SAB, "")
-inp("nci_v", "非控制權益帳面值（2026-09-30）", "十億韓元", None, 7121.054, None, "Verified", SAB, "合資公司少數股東權益；DCF 與 Comparable 都從企業價值扣除")
-inp("nci_k", "非控制權益評價係數（× 帳面值）", "x", 0.7, 1.0, 1.5, "Assumed", "1.00＝帳面值（缺合資公司別獲利，無法另行評價）", "")
+inp("nci_v", "非控制權益帳面值（2026-09-30）", "十億韓元", None, 7121.054, None, "Verified", SAB, "合資公司少數股東權益；DCF 與 Comparable 都以帳面值從企業價值扣除（兩家電池模型統一口徑）")
 inp("stub_frac", "Stub 期（2026-09-30 → 評價日 2026-12-31）", "年", None, "=(DATE(2026,12,31)-DATE(2026,9,30))/365", None, "Derived", "", "Stub FCFF＝FY2026 FCFF × stub_frac")
 inp("rf", "無風險利率（南韓 10 年期公債）", "%", None, 0.0383, None, "Verified", KTB, "2026-11-23 值，距股價日 1 個交易日")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
@@ -160,28 +161,62 @@ inp("w_dcf", "DCF 權重（其餘為 Comparable：同業 EV/EBITDA × 相對倍�
 for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
     inp(f"w_{s}", f"情境權重 {s}", "x", None, v, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "")
 
-sec("I. 同業 EV/EBITDA（資料商近四季口徑，換算到同一估值日 2026-11-20；本專案沒有這三家的個股模型）")
-PEER = {"cat": ("寧德時代 300750.SZ", 900.61, 1110.0, 227.779999, 237.60, 7.35, PCAT, "中國企業會計準則；市值頁面只給 1.11 兆（四捨五入）"),
-        "sdi": ("Samsung SDI 006400.KS", 53.45, 40.24, 402500.0, 517000.0, 23.90, PSDI, "K-IFRS；同頁另列近四季 EBITDA 1.14 兆韓元，與倍數 23.90 反推的 2.24 兆不一致（未釐清，採頁面倍數）"),
-        "pan": ("Panasonic Holdings 6752.T", 9.86, 9.25, 2687.0, 3963.0, 11.35, PPAN, "IFRS；綜合電機，電池只是其中一個事業")}
-def peer_mult(k):
-    _, ev, mc, p1, p0, m, _, _ = PEER[k]
-    return (ev - mc * (1 - p1 / p0)) * m / ev
-for k, (nm, ev, mc, p1, p0, m, src, note) in PEER.items():
-    inp(f"evm_{k}", f"EV/EBITDA：{nm}（近四季；換算至 2026-11-20 收盤）", "x", None, f"=({ev}-{mc}*(1-{p1}/{p0}))*{m}/{ev}", None, "Derived",
-        f"{src}：企業價值 {ev}、市值 {mc}、EV/EBITDA {m}；{YCL}：{p1:,.2f}", "企業價值以市值變動調整、近四季 EBITDA 不變；" + note + "。前瞻 EV/EBITDA 未找到（資料商付費欄）", DV)
-EVM = {k: peer_mult(k) for k in PEER}
+
+
+# ---------------- 同業：對方模型（只讀其 dist 成品的 In 頁與情境 B FY2027 EBITDA；兩家互為同業，共用同一組倍數證據） ----------------
+def _peer_model(folder):
+    """讀 physical_ai/<folder>/dist/ 唯一 xlsx 的 In 頁基準值（E 欄）與情境 B FY2027 EBITDA（Val 頁具名 ebitda27_b；舊版以 PL 標籤回推）。"""
+    import glob as _g
+    fs = sorted(_g.glob(os.path.join(ROOT, "physical_ai", folder, "dist", "*.xlsx")))
+    assert len(fs) == 1, fs
+    wb_ = openpyxl.load_workbook(fs[0], data_only=True)
+    inv_ = {r[0]: r[4] for r in wb_["In"].iter_rows(values_only=True) if isinstance(r[0], str)}
+    eb = None
+    P_ = wb_["PL"]; hb = op = da = ebr = rvr = epr = None
+    for r in range(1, P_.max_row + 1):
+        v = P_.cell(r, 1).value
+        if v == "情境 B（基準）": hb = r; continue
+        if hb and v == "情境 C（保守）": break
+        if hb and isinstance(v, str):
+            if v.startswith("EBITDA"): ebr = r
+            if v == "營業利益": op = r
+            if v == "折舊攤銷": da = r
+            if v.startswith("營收（合併") and rvr is None: rvr = r
+            if v.startswith("EPS") and v != "EPS 年增率": epr = r
+    if "ebitda27_b" in wb_.defined_names:
+        sh_, ref = list(wb_.defined_names["ebitda27_b"].destinations)[0]
+        eb = wb_[sh_][ref.replace("$", "")].value
+    if eb is None:
+        eb = P_.cell(ebr, 7).value if ebr else P_.cell(op, 7).value + P_.cell(da, 7).value
+    return dict(file=os.path.relpath(fs[0], ROOT), ebitda=float(eb), rev26=float(P_.cell(rvr, 6).value), eps27=float(P_.cell(epr, 7).value), **inv_)
+
+PM = _peer_model("samsung_sdi")     # Samsung SDI 模型（physical_ai/samsung_sdi/）
+SDI_EV = PM["px"] * PM["sh_v"] / 1000 - PM["cash_v"] + PM["debt_v"] + PM["lease_v"] + PM["nci_v"] - PM["sdc_sh"] * PM["sdc_px"] / 1000 * (1 - PM["sdc_disc"])
+EVM = {"cat": (900.61 - 1110 * (1 - 227.779999 / 237.60)) / 152.48,
+       "pan": (9860 - 9250 * (1 - 2687 / 3963)) / (0.25 * 1068.086 + 0.75 * 1225.415),
+       "sdi": SDI_EV / PM["ebitda"]}
 EV_MED = statistics.median(EVM.values()); EV_HIST = statistics.median([36.02, 25.65, 29.84, 23.94])
-inp("ev_med", "同業 EV/EBITDA 中位數（寧德時代、Samsung SDI、Panasonic 3 家）", "x", "=evm_cat", "=MEDIAN(evm_cat,evm_sdi,evm_pan)", "=evm_sdi", "Derived",
-    "3 家中位數；同業數少、不做迴歸（少於約 8 家）", "口徑：同業為近四季實績倍數，套用到本模型 FY2027 EBITDA（同業前瞻倍數未找到，口徑不對稱）。SK On（未上市）、億緯鋰能、國軒高科收盤檔沒有：報價日未找到")
+sec("I. 同業 EV/EBITDA（兩家電池模型統一口徑：分子＝2026-11-20 收盤的企業價值，分母＝同業 FY2027 前瞻 EBITDA；同業組與 samsung_sdi 模型相同，對方以對方模型 In 頁數字計）")
+inp("evm_cat", "EV/EBITDA：寧德時代 300750.SZ（2026-11-20 企業價值 ÷ FY2027 前瞻 EBITDA）", "x", None, "=(900.61-1110*(1-227.779999/237.60))/152.48", None, "Derived",
+    PCAT + "：企業價值 900.61、市值 1,110（十億人民幣，頁面價 237.60）；" + YCL + "：227.78；" + MSC,
+    "企業價值以市值變動調整到 2026-11-20、淨現金沿用頁面最近一期；分母為資料商彙整的 FY2027 EBITDA 預估（頁面 2026-10-26，未隨股價更新）；中國會計準則；少數股東權益是否計入企業價值未載明", DV)
+inp("evm_pan", "EV/EBITDA：Panasonic Holdings 6752.T（2026-11-20 企業價值 ÷ 曆年 2027 前瞻 EBITDA）", "x", None, "=(9860-9250*(1-2687/3963))/(0.25*1068.086+0.75*1225.415)", None, "Derived",
+    PPAN + "：企業價值 9.86 兆、市值 9.25 兆日圓（頁面價 3,963）；" + YCL + "：2,687；" + MSP,
+    "整家公司口徑（綜合電機，電池只是其中一個事業；Panasonic Energy 分部的倍數未取得）。3 月決算，以 FY2027／3 × 0.25＋FY2028／3 × 0.75 換算為曆年 2027。預估頁面早於 10-16 之後 32% 的股價下跌，EBITDA 預估可能已下修（倍數偏低的風險）", DV)
+inp("evm_sdi", "EV/EBITDA：Samsung SDI 006400.KS（samsung_sdi 模型 In 頁同一組數字 ÷ 其情境 B FY2027 EBITDA）", "x", None,
+    f"=({PM['px']:.0f}*{PM['sh_v']:.4f}/1000-{PM['cash_v']:.3f}+{PM['debt_v']:.3f}+{PM['lease_v']:.3f}+{PM['nci_v']:.3f}-{PM['sdc_sh']:.6f}*{PM['sdc_px']:.0f}/1000*(1-{PM['sdc_disc']:.4f}))/{PM['ebitda']:.3f}", None, "Derived",
+    f"{PM['file']}：In 頁 px {PM['px']:,.0f}、sh_v {PM['sh_v']:,.2f}、cash_v {PM['cash_v']:,.1f}、debt_v {PM['debt_v']:,.1f}、lease_v {PM['lease_v']:,.1f}、nci_v {PM['nci_v']:,.1f}、三星顯示持股（sdc_sh × sdc_px × (1 − sdc_disc)）；Val 頁情境 B FY2027 EBITDA {PM['ebitda']:,.1f}",
+    "企業價值＝市值＋借款與公司債＋租賃 − 現金＋非控制權益帳面 − 三星顯示持股（非營業資產，EBITDA 不含其權益法損益）；分母為對方模型的情境 B 預估（不是資料商共識），不另取資料商值。兩家互為同業、共用同一組倍數證據，兩家評等不算兩條獨立證據")
+inp("ev_med", "同業 EV/EBITDA 中位數（寧德時代、Panasonic、Samsung SDI 3 家；樣本 3 家、其中 1 家互為同業）", "x", "=MIN(evm_cat,evm_pan,evm_sdi)", "=MEDIAN(evm_cat,evm_pan,evm_sdi)", "=MAX(evm_cat,evm_pan,evm_sdi)", "Derived",
+    "3 家中位數；同業數少、不做迴歸（少於約 8 家）", "低＝寧德時代、高＝Samsung SDI（互為同業）；中位數落在 Panasonic 整家公司口徑。SK On（未上市）、億緯鋰能、國軒高科收盤檔沒有：報價日未找到")
 inp("ev_hist", "LG Energy Solution 自身年底 EV/EBITDA：FY2022–FY2025 中位數（36.02、25.65、29.84、23.94）", "x", None, "=MEDIAN(36.02,25.65,29.84,23.94)", None, "Derived",
     SAS + "：EV/EBITDA FY2022 36.02、FY2023 25.65、FY2024 29.84、FY2025 23.94；2026-11-27 頁面 21.37", "上市僅四個年度；流通在外比例約兩成（母公司持股近八成）。只進 Val 頁替代倍數顯示列與相對倍數係數的高案", DV)
-inp("rel_k", "相對倍數調整係數", "x", None, 1.0, "=ev_hist/ev_med", "Assumed", "1.00（未調整：缺同業歷年 EV/EBITDA，無法計算 LG Energy Solution 對同業的歷史相對倍數）",
+inp("rel_k", "相對倍數調整係數", "x", None, 1.0, "=ev_hist/ev_med", "Assumed", "1.00（兩家電池模型統一不調整；缺同業歷年 EV/EBITDA，無法計算 LG Energy Solution 對同業的歷史相對倍數）",
     "高＝自身四年中位數 ÷ 同業現行中位數（口徑不對稱）。列為承重輸入（第 10 節第 18、47 條）")
 inp("ev_self", "LG Energy Solution 現行 EV/EBITDA（資料商近四季，換算至 2026-11-20）", "x", None, "=(102.52-74.06*(1-299500/316500))*21.47/102.52", None, "Derived",
     SAS + "：企業價值 102.52 兆、市值 74.06 兆、EV/EBITDA 21.47（頁面價 316,500）", "只作對照，不進模型", DV)
-inp("pe_peer", "同業前瞻 P/E 中位數（寧德時代 10.19、Samsung SDI 38.26、Panasonic 19.17，各換算至 2026-11-20）", "x", None, "=MEDIAN(10.19*227.779999/237.6,38.26*402500/517000,19.17*2687/3963)", None, "Derived",
-    f"{PCAT}；{PSDI}；{PPAN}", "只作對照，不進模型（本模型 Comparable 用 EV/EBITDA：FY2027 EPS 受非控制權益與利息影響大，本益比不穩定）", DV)
+inp("pe_peer", "同業前瞻 P/E 中位數（寧德時代 10.19、Panasonic 19.17 各換算至 2026-11-20；Samsung SDI＝samsung_sdi 模型現價 ÷ 其情境 B FY2027 EPS）", "x", None, f"=MEDIAN(10.19*227.779999/237.6,{PM['px']:.0f}/{PM['eps27']:.2f},19.17*2687/3963)", None, "Derived",
+    f"{PCAT}；{PM['file']}；{PPAN}", "只作對照，不進模型（本模型 Comparable 用 EV/EBITDA：FY2027 EPS 受非控制權益與利息影響大，本益比不穩定）", DV)
 inp("cons_tp", "賣方平均目標價（30 位；資料商頁面 2026-11-27，第三季財報後）", "韓元", None, 480556.67, None, "Interested-party", SAS, "只作對照，不進模型", DV)
 inp("cons_rev27", "資料商共識：FY2027 營收（頁面 2026-09-23；財報前，只作歷史對照）", "十億韓元", None, 40230.0, None, "Interested-party", SAF, "只作對照，不進模型", DV)
 inp("cons_eps27", "資料商共識：FY2027 EPS（頁面 2026-09-23；財報前，只作歷史對照）", "韓元", None, 7850.0, None, "Interested-party", SAF, "只作對照，不進模型", DV)
@@ -422,7 +457,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
                  ("企業價值 EV", f"=B{t}+B{t+3}"),
                  ("＋淨現金（2026-09-30；負值＝淨負債）", "=dcf_nc"),
                  ("＋Stub 期 FCFF（FY2026 FCFF × stub_frac）", f"=PL!F{R['fcff']}*stub_frac"),
-                 ("− 類債項目：非控制權益（帳面值 × 評價係數）", "=nci_v*nci_k"),
+                 ("− 類債項目：非控制權益（帳面值）", "=nci_v"),
                  ("股權價值", f"=B{t+4}+B{t+5}+B{t+6}-B{t+7}"),
                  ("每股價值（評價日，韓元；股權價值為負時以 0 計）", f"=MAX(0,B{t+8})/sh_v*1000"),
                  ("DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", f"=B{t+9}*(1+ke)^t_tgt-payout*MAX(0,PL!F{R['eps']})"),
@@ -450,11 +485,11 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         for j, f in enumerate(fs): V.cell(vr, 2 + j, f)
         V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
-    CMP = lambda s, m: f"=MAX(0,{m}*PL!G{PR[s]['ebitda']}+dcf_nc-nci_v*nci_k)/sh_v*1000"
+    CMP = lambda s, m: f"=MAX(0,{m}*PL!G{PR[s]['ebitda']}+dcf_nc-nci_v)/sh_v*1000"
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁；股權價值為負時以 0 計")
     r_cu = vrow("Comparable（未調整）：（同業 EV/EBITDA 中位數 × 情境 FY2027 EBITDA − 淨負債 − 非控制權益）÷ 股數", [CMP(s, "ev_med") for s in SC],
-                "取用年度 FY2027（第四批補充預設）；分母：模型各情境 FY2027 EBITDA（含北美生產補助）；同業為近四季倍數，見 In 頁 I 節")
-    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [CMP(s, "ev_med*rel_k") for s in SC], "rel_k＝1.00（未調整：缺同業歷年倍數）")
+                "取用年度 FY2027（第四批補充預設）；分母：模型各情境 FY2027 EBITDA（含北美生產補助）；同業倍數＝2026-11-20 企業價值 ÷ FY2027 前瞻 EBITDA，見 In 頁 I 節")
+    r_ca = vrow("Comparable（相對倍數調整後，進加權）", [CMP(s, "ev_med*rel_k") for s in SC], "rel_k＝1.00（兩家電池模型統一不調整）")
     r_ch = vrow("Comparable（改用自身 FY2022–25 年底 EV/EBITDA 中位數；不進加權）", [CMP(s, "ev_hist") for s in SC], "顯示用：市場過去四年給的倍數")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ Comparable 權重 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
@@ -495,10 +530,11 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
     r_mul = one("進加權的 Comparable 倍數（同業中位數 × 相對倍數係數）", "=ev_med*rel_k")
-    r_iev = one("現價隱含企業價值（市值＋淨負債＋非控制權益）÷ 情境 B FY2027 EBITDA", f"=(px*sh_v/1000-dcf_nc+nci_v*nci_k)/PL!G{PR['B']['ebitda']}", "分母：模型情境 B FY2027 EBITDA（含北美生產補助）")
-    r_tev = one("加權目標價隱含企業價值 ÷ 情境 B FY2027 EBITDA", f"=(B{r_tp}*sh_v/1000-dcf_nc+nci_v*nci_k)/PL!G{PR['B']['ebitda']}", "分母同上")
+    r_eb = one("情境 B FY2027 EBITDA（十億韓元）", f"=PL!G{PR['B']['ebitda']}", "samsung_sdi 模型以本列計 LG Energy Solution 的同業倍數"); dn("ebitda27_b", f"Val!$B${r_eb}"); V[f"B{r_eb}"].number_format = "#,##0"
+    r_iev = one("現價隱含企業價值（市值＋淨負債＋非控制權益）÷ 情境 B FY2027 EBITDA", f"=(px*sh_v/1000-dcf_nc+nci_v)/PL!G{PR['B']['ebitda']}", "分母：模型情境 B FY2027 EBITDA（含北美生產補助）；samsung_sdi 模型列入的 LG Energy Solution 倍數即本列")
+    r_tev = one("加權目標價隱含企業價值 ÷ 情境 B FY2027 EBITDA", f"=(B{r_tp}*sh_v/1000-dcf_nc+nci_v)/PL!G{PR['B']['ebitda']}", "分母同上")
     r_pe1 = one("現價 ÷ 情境 B FY2027 EPS", f"=IF(PL!G{PR['B']['eps']}>0,px/PL!G{PR['B']['eps']},\"N/M（EPS 為負）\")", "分母：模型情境 B FY2027 歸屬母公司 EPS")
-    r_pe2 = one("現行 EV/EBITDA（資料商近四季，換算至 2026-11-20）÷ 同業中位數", "=ev_self/ev_med", "只作對照")
+    r_pe2 = one("現行 EV/EBITDA（資料商近四季，換算至 2026-11-20）÷ 同業中位數（前瞻）", "=ev_self/ev_med", "只作對照；分子為近四季、分母為前瞻，口徑不同")
     r_hum = one("實體 AI：人形機器人電池子列占 FY2030 合併營收（情境 B）", f"=PL!J{PR['B']['hum']}/PL!J{PR['B']['rev']}")
     r_humop = one("實體 AI：子列占 FY2030 營業利益（情境 B；以不含補助利益率計，作為占估值比重的代理）", f"=PL!J{PR['B']['hum']}*(xm_long_B+xm_add)/PL!J{PR['B']['op']}")
     r_ess = one("ESS 電池占 FY2026 合併營收（情境 B）", f"=PL!F{PR['B']['c_ess']}/PL!F{PR['B']['rev']}", "推導值：公司只揭露上半年「20% 後半」")
@@ -606,6 +642,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     for i, s_ in enumerate([SAI, SAB, SAC, SAF, SAS, PR25, PRQ2, PRQ3, KT, INW, ZDN, HRD, DDQ2, SMM, TF, CRS, YCL, KTB, PCAT, PSDI, PPAN, L4 + "（下游取數）", L6 + "（說明、下游取數、份額頁）", L1 + "（下游取數）",
                             "physical_ai/map/profiles/373220.md（公司檔案；背景）"], 1):
         SO.cell(i, 1, s_)
+    SO.cell(i + 1, 1, MSC); SO.cell(i + 2, 1, MSP); SO.cell(i + 3, 1, "physical_ai/samsung_sdi/（Samsung SDI 個股模型；同業倍數只讀其 In 頁與情境 B FY2027 EBITDA、EPS）")
 
     # ---------------- README（工作表；文字由公式組字） ----------------
     RD["A1"] = f"LG Energy Solution（373220.KS）個股模型 {VER}｜build_id {bid}"
@@ -644,7 +681,7 @@ def recalc_many(srcs, outdir):
 
 def read_vals(path, VR, DR=None):
     wb = openpyxl.load_workbook(path, data_only=True); V = wb["Val"]
-    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value)
+    d = dict(tp=V[f"B{VR['tp']}"].value, dcf=V[f"B{VR['dcf']}"].value, cmp=V[f"B{VR['cmp']}"].value, up=V[f"B{VR['up']}"].value, rt=V[f"B{VR['rt']}"].value, wacc=wb["DCF"]["B7"].value)
     if DR:
         I = wb["In"]; w = {}; wd = None
         for row in I.iter_rows(values_only=True):
@@ -682,8 +719,8 @@ def rating(u):
 
 BETA_B = statistics.median([0.67 * 0.98 + 0.33, 0.67 * statistics.median([0.47, 1.75, 0.87]) + 0.33])
 FXB = {"beta": BETA_B, "ev_med": EV_MED, "rel_k": 1.0}
-FXLO = {"beta": BETA_B - 0.3, "ev_med": EVM["cat"]}
-FXHI = {"beta": BETA_B + 0.3, "ev_med": EVM["sdi"], "rel_k": EV_HIST / EV_MED}
+FXLO = {"beta": BETA_B - 0.3, "ev_med": min(EVM.values())}
+FXHI = {"beta": BETA_B + 0.3, "ev_med": max(EVM.values()), "rel_k": EV_HIST / EV_MED}
 CASES = [("ess_h1_shr", "ESS 占 2026 年上半年營收"), ("ess_q3g", "ESS 營收 2026 年第三季季增"),
          ("ess_q4g_B", "ESS 營收 2026 年第四季季增（B）"), ("g_ess_nx_B", "ESS 營收年增 FY2027（B）"), ("g_ess_lt_B", "ESS 營收年增 FY2028–32（B）"),
          ("gq4_B", "合併營收 2026 年第四季季增（B）"), ("g_ev_nx_B", "電動車與小型電池營收年增 FY2027（B）"), ("g_ev_lt_B", "電動車與小型電池營收年增 FY2028–32（B）"),
@@ -694,7 +731,7 @@ CASES = [("ess_h1_shr", "ESS 占 2026 年上半年營收"), ("ess_q3g", "ESS 營
          ("xm_add", "不含補助的營業利益率加減（三情境同時）"),
          ("nonop_q4", "2026 年第四季業外收支"), ("nonop_run", "業外收支淨額 FY2027 起"), ("tax_w", "有效稅率"), ("nci_r", "歸屬非控制權益淨利 ÷ 北美生產補助"),
          ("da_q4", "折舊攤銷 2026 年第四季"), ("capex_fy26", "資本支出 FY2026"), ("fc_da", "折舊 ÷ 營收"), ("cx_near", "資本支出 ÷ 營收 FY2027–28"), ("cx_long", "資本支出 ÷ 營收 FY2029 起"),
-         ("fc_wc", "營運資金 ÷ 營收增量"), ("nci_k", "非控制權益評價係數"),
+         ("fc_wc", "營運資金 ÷ 營收增量"),
          ("crp", "國家風險溢酬"), ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"),
          ("ev_med", "同業 EV/EBITDA 中位數"), ("rel_k", "相對倍數係數")]
 
@@ -743,6 +780,9 @@ def main():
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     up_ = base["alt_tp"] / px0 - 1
     cases.append(dict(drv="終值替代法（DCF 終值＝不含補助的 FCFF(FY2032)×(1＋g)÷(WACC − g)）", set="DCF 頁替代法列", key="tv_alt", tp=base["alt_tp"], dcf=base["alt_dcf"], cmp=base["cmp"], up=up_, rt=rating(up_)))
+    w9 = run_cases([("wacc9", {"wacc_adj": 0.09 - base["wacc"]})])["wacc9"]
+    assert abs(w9["wacc"] - 0.09) < 1e-9, w9
+    cases.append(dict(drv="WACC 改為 9%", set=f"wacc_adj＝{0.09 - base['wacc']:+.4f}（WACC {base['wacc']*100:.2f}% → 9.00%）", key="wacc_adj", **{k: w9[k] for k in ("tp", "dcf", "cmp", "up", "rt")}))
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
     upper = min([t for t in tiers if t > up0], default=None); lower = max([t for t in tiers if t <= up0], default=None)
@@ -841,7 +881,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
     scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f0(g(chr(66+i)+str(VR['dcfr'])))} | {f0(D['B'+str(DR[s]['raw'])].value)} | {f0(g(chr(66+i)+str(VR['ca'])))} | {f0(g(chr(66+i)+str(VR['ch'])))} | {f0(g(chr(66+i)+str(VR['tps'])))} | {g(chr(66+i)+str(VR['gate'])):,.0f} | {g(chr(66+i)+str(VR['gint'])):,.0f} |" for i, s in enumerate(SC))
     rts = sorted(set(c['rt'] for c in sens['cases']))
     case = lambda key, suf: next(c for c in sens['cases'] if c['key'] == key and (suf is None or c['drv'].endswith(suf)))
-    cC = case("w_C", None); cA = case("w_A", None); cK = case("rel_k", "（高）"); cN = case("xm_add", "（低）"); cNh = case("xm_add", "（高）"); cE = case("ev_med", "（高）"); cEl = case("ev_med", "（低）")
+    cC = case("w_C", None); cA = case("w_A", None); cK = case("rel_k", "（高）"); cN = case("xm_add", "（低）"); cNh = case("xm_add", "（高）"); cE = case("ev_med", "（高）"); cEl = case("ev_med", "（低）"); cW9 = next(c for c in sens['cases'] if c['drv'] == 'WACC 改為 9%'); w0 = D["B7"].value
     tvs = D[f"B{DR['B']['tvs']}"].value
     tvs_t = f"{tvs*100:.0f}%" if isinstance(tvs, (int, float)) else str(tvs)
     YS = range(2023, 2033)
@@ -855,7 +895,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 
 **多角化公司：** {RD['A9'].value.replace('實體 AI 比重（多角化公司）：', '')}
 
-**本版沒有做的部分（證據到哪裡判斷到哪裡）：** 歷史財務來自資料商轉載的法定財報（營收與營業利益與公司新聞稿一致），DART 事業報告書原文未逐項核對；ESS、電動車、小型電池的產品別營收金額公司未揭露，FY2026 的拆分由法說文字（上半年 ESS 占「20% 後半」、各季出貨季增指引）推導，FY2023–25 標「未揭露」；適用北美生產補助的出貨量、補助與客戶的分享比例、合資公司別損益公司未揭露，用區間；第三季的一次性客戶補償金金額未揭露；沒有出貨量與均價拆分、沒有逐季匯率模型、沒有逐筆債務到期模型；同業只有 3 家且為近四季 EV/EBITDA（前瞻倍數未找到），套用到本模型 FY2027 EBITDA，口徑不對稱；同業歷年倍數未找到，相對倍數係數以 1.00 計；人形機器人電池的營收金額、客戶與份額未揭露，用區間。
+**本版沒有做的部分（證據到哪裡判斷到哪裡）：** 歷史財務來自資料商轉載的法定財報（營收與營業利益與公司新聞稿一致），DART 事業報告書原文未逐項核對；ESS、電動車、小型電池的產品別營收金額公司未揭露，FY2026 的拆分由法說文字（上半年 ESS 占「20% 後半」、各季出貨季增指引）推導，FY2023–25 標「未揭露」；適用北美生產補助的出貨量、補助與客戶的分享比例、合資公司別損益公司未揭露，用區間；第三季的一次性客戶補償金金額未揭露；沒有出貨量與均價拆分、沒有逐季匯率模型、沒有逐筆債務到期模型；同業 EV/EBITDA 樣本 3 家、其中 1 家互為同業（Samsung SDI），寧德時代與 Panasonic 的 FY2027 EBITDA 為資料商彙整預估（頁面 2026-10，未隨其後股價變動更新），Panasonic 為整家公司口徑（Panasonic Energy 分部倍數未取得）；同業歷年倍數未找到，相對倍數係數以 1.00 計；人形機器人電池的營收金額、客戶與份額未揭露，用區間。
 
 ## 命題
 {RD['A3'].value}
@@ -866,9 +906,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 
 {RD['A8'].value}
 
-**讀法：** 現價 {f0(px)} 韓元隱含的企業價值（市值＋淨負債＋非控制權益）為模型情境 B FY2027 EBITDA 的 {g(f"B{VR['iev']}"):.1f} 倍；同業 3 家近四季 EV/EBITDA 中位數 {inv('ev_med'):.1f} 倍（寧德時代 {inv('evm_cat'):.1f}、Panasonic {inv('evm_pan'):.1f}、Samsung SDI {inv('evm_sdi'):.1f}），公司自身 FY2022–25 年底中位數 {inv('ev_hist'):.1f} 倍、現行 {inv('ev_self'):.1f} 倍。DCF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）單獨為 {f0(dcf)} 韓元（{pc(dcf/px-1)}）：淨負債 {-D['B10'].value:,.0f} 與非控制權益 {inv('nci_v'):,.0f}（十億韓元）合計約為情境 B 企業價值的大半，且 2033 年起補助歸零。結論主要建立在 Assumed 的不含補助營業利益率、ESS 成長、適用補助出貨量，以及 Derived 的同業倍數（3 家、近四季口徑）上；人形機器人電池子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.2f}%）不是承重項。
+**讀法：** 現價 {f0(px)} 韓元隱含的企業價值（市值＋淨負債＋非控制權益）為模型情境 B FY2027 EBITDA 的 {g(f"B{VR['iev']}"):.1f} 倍；同業 3 家 EV/EBITDA（2026-11-20 企業價值 ÷ FY2027 前瞻 EBITDA）中位數 {inv('ev_med'):.1f} 倍（寧德時代 {inv('evm_cat'):.1f}、Panasonic {inv('evm_pan'):.1f}、Samsung SDI {inv('evm_sdi'):.1f}），公司自身 FY2022–25 年底中位數 {inv('ev_hist'):.1f} 倍、現行 {inv('ev_self'):.1f} 倍。DCF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）單獨為 {f0(dcf)} 韓元（{pc(dcf/px-1)}）：淨負債 {-D['B10'].value:,.0f} 與非控制權益 {inv('nci_v'):,.0f}（十億韓元）合計約為情境 B 企業價值的大半，且 2033 年起補助歸零。結論主要建立在 Assumed 的不含補助營業利益率、ESS 成長、適用補助出貨量，以及 Derived 的同業倍數（3 家、其中 1 家互為同業）上。**三星 SDI 與 LG Energy Solution 互為同業、共用同一組倍數證據，兩家評等不算兩條獨立證據。**人形機器人電池子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.2f}%）不是承重項。
 
-**證據邊界：** (1) 倍數：改用公司自身四年 EV/EBITDA 中位數時 Comparable 為 {f0(g(f"B{VR['cmph']}"))} 韓元、加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}，{g(f"B{VR['nar']}")}）——{g(f"B{VR['flip']}")}；同業中位數取低（寧德時代）／高（Samsung SDI）時加權目標價 {f0(cEl['tp'])}（{cEl['rt']}）／{f0(cE['tp'])}（{cE['rt']}）；賣方 30 位平均目標價 {f0(inv('cons_tp'))} 韓元。市場給這家公司的倍數長期高於同業（流通在外比例約兩成、北美在地產能稀缺），這個溢價會不會維持，現有證據分不出來（不是沒找到，是資料的性質）。(2) 不含補助的營業利益率（三情境同時）：−2pt／+5pt 時加權目標價 {f0(cN['tp'])}（{cN['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(3) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(4) 情境 B 終值占 EV {tvs_t}。基準評等在倍數選擇的區間端點會翻轉，屬「不穩健」：以同業倍數與折現現金流看，現價偏高；以公司自身歷史倍數看則否。
+**證據邊界：** (1) 倍數：改用公司自身四年 EV/EBITDA 中位數時 Comparable 為 {f0(g(f"B{VR['cmph']}"))} 韓元、加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}，{g(f"B{VR['nar']}")}）——{g(f"B{VR['flip']}")}；同業中位數取低（寧德時代）／高（Samsung SDI）時加權目標價 {f0(cEl['tp'])}（{cEl['rt']}）／{f0(cE['tp'])}（{cE['rt']}）；賣方 30 位平均目標價 {f0(inv('cons_tp'))} 韓元。市場給這家公司的倍數長期高於同業（流通在外比例約兩成、北美在地產能稀缺），這個溢價會不會維持，現有證據分不出來（不是沒找到，是資料的性質）。(2) 不含補助的營業利益率（三情境同時）：−2pt／+5pt 時加權目標價 {f0(cN['tp'])}（{cN['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(3) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(4) 情境 B 終值占 EV {tvs_t}。(5) WACC 改為 9% 時（敏感度案例，整本重算）：加權目標價 {f0(cW9['tp'])} 韓元（{pc(cW9['tp']/px-1)}），評等 {cW9['rt']}。基準評等在倍數選擇的區間端點會翻轉，屬「不穩健」：以同業倍數與折現現金流看，現價偏高；以公司自身歷史倍數看則否。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；韓元）
 | 情境 | DCF（推到 12 個月後；負值以 0 計） | DCF 未設下限的每股股權價值（評價日） | Comparable（同業倍數，進加權） | Comparable（自身歷史倍數，不進加權） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，十億韓元） | 再扣稅後業外（十億韓元） |
@@ -876,8 +916,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 {scn}
 
 - 加權目標價 **{f0(tp)} 韓元**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(px)}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{g(f"B{VR['rt']}")}**；收支關卡 {g(f"B{VR['gj']}")} → 投資建議 **{g(f"B{VR['rec']}")}**。
-- 方法：DCF 標準版 FCFF 50%＋Comparable 50%。Comparable＝（同業 3 家近四季 EV/EBITDA 中位數 {inv('ev_med'):.2f} 倍 × 相對倍數係數 {inv('rel_k'):.2f}（未調整：缺同業歷年倍數）× 各情境 FY2027 EBITDA − 淨負債 − 非控制權益）÷ 股數。**Comparable 取用年度：FY2027**（第四批補充預設）。不用前瞻本益比的理由：FY2027 EPS 受利息與非控制權益影響大、接近損益兩平，本益比不穩定；本益比交叉檢查列在 Recon（同業前瞻 P/E 中位數 {inv('pe_peer'):.1f} 倍 × 情境 B FY2027 EPS ＝ {f0(rcv(9,'B'))} 韓元，只作對照）。
-- 同業倍數口徑：本專案沒有這三家的個股模型（Samsung SDI 模型同時建置中，未讀取），全部用資料商數字：寧德時代（頁面 2026-10-23）、Samsung SDI（2026-10-01）、Panasonic（2026-10-15），以 2026-11-20 收盤調整市值後重算；近四季 EBITDA 不變。Samsung SDI 頁面的近四季 EBITDA 與倍數互相不一致（未釐清，採頁面倍數）。
+- WACC 改為 9% 時的目標價與評等（Sens 頁敏感度案例「WACC 改為 9%」，整本重算）：加權目標價 **{f0(cW9['tp'])} 韓元**（DCF {f0(cW9['dcf'])}），上檔 {pc(cW9['tp']/px-1)}，估值評等 **{cW9['rt']}**（基準 WACC {w0*100:.2f}%）。
+- 方法：DCF 標準版 FCFF 50%＋Comparable 50%。Comparable＝（同業 3 家 EV/EBITDA 中位數 {inv('ev_med'):.2f} 倍 × 相對倍數係數 {inv('rel_k'):.2f}（兩家電池模型統一不調整）× 各情境 FY2027 EBITDA − 淨負債 − 非控制權益帳面 {inv('nci_v'):,.0f}）÷ 股數；DCF 與 Comparable 都以帳面值扣除非控制權益。**Comparable 取用年度：FY2027**（第四批補充預設）。不用前瞻本益比的理由：FY2027 EPS 受利息與非控制權益影響大、接近損益兩平，本益比不穩定；本益比交叉檢查列在 Recon（同業前瞻 P/E 中位數 {inv('pe_peer'):.1f} 倍 × 情境 B FY2027 EPS ＝ {f0(rcv(9,'B'))} 韓元，只作對照）。
+- 同業倍數口徑（與 samsung_sdi 模型統一）：同一種倍數（EV/EBITDA）、同一年度（分子 2026-11-20 收盤的企業價值，分母 FY2027 前瞻 EBITDA）、同一組同業（寧德時代、Panasonic、對方公司）。寧德時代與 Panasonic 的企業價值以資料商頁面按 2026-11-20 收盤調整市值，FY2027 EBITDA 取資料商彙整預估（MarketScreener，頁面 2026-10；Panasonic 3 月決算，以 FY2027／3 × 0.25＋FY2028／3 × 0.75 換算為曆年）；Samsung SDI 一律用 samsung_sdi 模型 In 頁的同一組數字（市值、借款、租賃、現金、非控制權益帳面，扣除三星顯示持股）÷ 其情境 B FY2027 EBITDA，不另取資料商值。樣本 3 家、其中 1 家互為同業。**三星 SDI 與 LG Energy Solution 互為同業、共用同一組倍數證據，兩家評等不算兩條獨立證據。** Panasonic 為整家公司口徑：Panasonic Energy 分部倍數未取得，保留整家公司並註明；其預估頁面早於 10 月中之後約 32% 的股價下跌，EBITDA 預估可能已下修。
 - 加權目標價隱含企業價值 ÷ 情境 B FY2027 EBITDA＝{g(f"B{VR['tev']}"):.1f} 倍。DCF 以 RONIC＝WACC（新投資無超額報酬）、終值不含補助。情境的 DCF 股權價值為負時以 0 計（第二欄列出未設下限的值）。
 - 收支關卡依規格以 FCFF（不含利息）計；有息負債約 {(inv('debt_v')+inv('lease_v'))/1000:.1f} 兆韓元，另列「再扣稅後業外」供參考。
 
@@ -917,7 +958,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 | 不含補助的營業利益率（xm_near、xm_long） | 每季營業利益 − 北美生產補助（公司新聞稿兩項都揭露）；2026 年第四季業績（約 2027-01 下旬） |
 | ESS 營收成長（g_ess_nx、g_ess_lt） | ESS 占營收比重（法說）、ESS 受注殘高、北美 ESS 產能（2026 年底 50GWh、2027 年底 70GWh） |
 | 適用補助的北美出貨量（gwh_fy27、gwh_g）與每 kWh 補助 | 每季北美生產補助金額 ÷ 匯率 ÷ 45 美元；美國稅法與財政部指引 |
-| 同業倍數與相對倍數係數（ev_med、rel_k） | 公司 EV/EBITDA 相對寧德時代、Samsung SDI 的比值；母公司持股處分進度 |
+| 同業倍數與相對倍數係數（ev_med、rel_k） | 寧德時代、Panasonic 的 FY2027 EBITDA 預估修正；Samsung SDI 模型的 FY2027 EBITDA；Panasonic Energy 分部倍數能否取得；母公司持股處分進度 |
 | 歸屬非控制權益比例（nci_r） | 每季歸屬非控制權益淨利 ÷ 北美生產補助 |
 | 人形機器人電池份額（shr） | 公司是否揭露機器人電池營收；人形客戶量產公告 |
 
@@ -950,7 +991,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 - 與線模型不一致或自設：(1) 線 2b 的電池容量是全尺寸口徑，本模型套到含小型機的全球出貨，子列為上緣讀法；(2) 線 2b 只給 2026 年每 kWh 價格，本模型各年沿用；(3) 份額線模型未找到，自設 5%–30%；(4) 線 6（共用零組件）不含電池、線 1b（智慧車）沒有電池用量或電動車銷量變數，電動車與小型電池營收以公司實績與成長區間自設；(5) ESS 與北美生產補助不屬於任何實體 AI 線，自設。
 
 ## 限制與未找到資料
-- 未找到：產品別（ESS、電動車、小型）營收金額、ESS 每 kWh 售價、適用補助的出貨 GWh、補助與客戶分享比例、合資公司別損益、第三季一次性補償金金額、第一季北美生產補助的公司原文數字（以公司營收 − 資料商不含補助營收推得 319.8）、第三季現金流量表、同業前瞻 EV/EBITDA 與歷年倍數、人形機器人電池營收與客戶名稱、潛在稀釋、公司 2026 年資本支出金額（只有「減少四成以上」）、第三季財報後的賣方 FY2027 預估（資料商預估頁仍為 2026-09-23 版，屬財報前，只作歷史對照）。
+- 未找到：產品別（ESS、電動車、小型）營收金額、ESS 每 kWh 售價、適用補助的出貨 GWh、補助與客戶分享比例、合資公司別損益、第三季一次性補償金金額、第一季北美生產補助的公司原文數字（以公司營收 − 資料商不含補助營收推得 319.8）、第三季現金流量表、同業歷年 EV/EBITDA、Panasonic Energy 分部 EBITDA 與倍數、寧德時代與 Panasonic 在 10 月中之後更新的 FY2027 EBITDA 預估、人形機器人電池營收與客戶名稱、潛在稀釋、公司 2026 年資本支出金額（只有「減少四成以上」）、第三季財報後的賣方 FY2027 預估（資料商預估頁仍為 2026-09-23 版，屬財報前，只作歷史對照）。
 - 北美生產補助的模組 10 美元（法條 45X(b)(1)(L)）本輪未回原文核對；美國國會研究處文件只核到電池芯 35 美元與遞減時程。
 - 產品營收成長率為韓元口徑，匯率影響併入成長區間（韓元 2026 年下半年明顯升值，對 2027 年換算為逆風）。
 - rf 為 2026-11-23 值；CRP 未回 Damodaran 原文核對（Assumed，給區間）。DCF 為本模型自寫，公式與 `docs/plan/個股DCF標準規格.md` 相同；NOPAT 以單一稅率計（補助在美國免稅，實際稅負可能較低）。
@@ -967,7 +1008,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-11-29）：初版；現價 {f0(px)} 韓元（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.1（2026-11-29；2026-11-30 發布前修正，版本號不變）：與 samsung_sdi 模型統一同業口徑（EV/EBITDA 由近四季倍數 × FY2027 EBITDA 改為同業 2026-11-20 企業價值 ÷ FY2027 前瞻 EBITDA；同業＝寧德時代、Panasonic、Samsung SDI；對方以對方模型 In 頁數字計；相對倍數係數 1.00；非控制權益以帳面值扣除、移除評價係數；新增 WACC 9% 案例）。修正前：加權目標價 109,259 韓元、上檔 −63.5%、強力放空（同業近四季中位數 7.92 倍）。現價 {f0(px)} 韓元（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {g(f"B{VR['rt']}")}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
