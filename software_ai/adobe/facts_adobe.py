@@ -102,7 +102,7 @@ f("指引：Q4 FY2026 非 GAAP 營業利益率", 0.44, "比率", "Q4 FY2026", "�
 f("指引：FY2026 營收", "26,576–26,626", "US$M", "FY2026", "公司指引", "PR_Q3", "Targets", I)
 f("指引：FY2026 非 GAAP EPS", "24.45–24.50", "US$", "FY2026", "公司指引", "PR_Q3", "Targets", I)
 f("指引：FY2026 非 GAAP 營業利益率", 0.45, "比率", "FY2026", "公司指引（約）", "PR_Q3", "Targets", I)
-f("領導層異動：執行長", "Shantanu Narayen 卸任執行長、轉任執行董事長；Anil Chakravarthy 2026-12-01 接任", "文字", "2026-12-01", "公司公告", "SECAPI", "CEO transition", I)
+f("領導層異動：執行長", "Shantanu Narayen 卸任執行長、轉任董事會執行主席（Executive Chair）；Anil Chakravarthy 2026-12-01 接任", "文字", "2026-12-01", "公司公告", "SECAPI", "CEO transition", I)
 f("領導層異動：財務長", "Dan Durn 2026-06-15 離職；Steve Day 代理財務長", "文字", "2026-06-15", "公司公告", "SECAPI", "CFO", I)
 f("賣方平均目標價", 272.31, "US$", "2026-10-13", "39 位；低 195、高 373；中位 260.50；評等 Hold", "SAF", "Price targets", I, INC_SELL)
 f("賣方共識 FY2026 營收", 26610, "US$M", "FY2026", "Q3 後", "SAF", "Forecast", I, INC_SELL)

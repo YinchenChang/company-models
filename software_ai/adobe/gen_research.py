@@ -70,7 +70,7 @@ for t in [
     a("- " + t)
 a("")
 a("## (5a) 財報後事件與領導層（2026-11-29 查證）")
-a("- 執行長 Shantanu Narayen 卸任、轉任執行董事長；Anil Chakravarthy 2026-12-01 接任（公司公告，第二來源轉述；Interested-party）。財務長 Dan Durn 2026-06-15 離職，Steve Day 代理。")
+a("- 執行長 Shantanu Narayen 卸任、轉任董事會執行主席（Executive Chair）；Anil Chakravarthy 2026-12-01 接任（公司公告，第二來源轉述；Interested-party）。財務長 Dan Durn 2026-06-15 離職，Steve Day 代理。")
 a("- FTC／DOJ ROSCA 案 2026-03 和解，金額未揭露（Verified，10-Q 或有事項）。")
 a("- 「分不出來」：領導層更換是否改變 FY2027 以後的成本率、定價或產品路線，現有證據分不出來；不入模型，不改預測值。")
 a("")

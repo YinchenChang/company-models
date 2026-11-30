@@ -35,7 +35,7 @@ RECON1B_FMT.update({str(RR["o4"]): {c: "p1" for c in "BCD"}, str(RR["o5"]): {c: 
 RECON1C_FMT = {str(RR["c_prod"]): {c: "p1" for c in "BCD"}, str(RR["c_svc"]): {c: "p1" for c in "BCD"}, str(RR["c_nm"]): {c: "p1" for c in "BCD"}, str(RR["c_sbc"]): {c: "p1" for c in "BCD"},
                str(RR["c_am"]): {c: "n1" for c in "BCD"}, str(RR["c_bill"]): {c: "n0" for c in "BCD"}, str(RR["c_fcf"]): {c: "p1" for c in "BCD"}}
 REVDCF_FMT = {str(RF[k]): {"B": f} for k, f in (("shv", "n1"), ("evt", "n0"), ("evb", "n0"), ("d1", "n0"), ("d2", "n0"), ("m0", "p1"), ("m1", "p1"), ("pvx", "n0"), ("tvn", "n0"), ("tvm", "n0"), ("qq", "n2"), ("rq", "p1"), ("m1x", "p1"), ("evs", "n1"), ("evs2", "n1"), ("tvsh", "p1"), ("sbc", "p1"))}
-P = {k: find("PL", t) for k, t in dict(prod="Product", svc="Service", rev="合併營收", chk1="檢查：Product＋", chk3="檢查：Security subscription＋", n="受保護代理身分數", rho="每單位營收", incr="AI 營收增量（代理", eros="定價侵蝕（相對", inf="推論成本增量（市場價", net="AI 營收口徑淨效果", cpt="每次成功分析", fcff="FCFF（無槓桿", is0="標準損益表年度", io="營收", yoy_n="淨利年增率", isnote="標準損益表說明", ck1="檢查：標準損益表", opm="營業利益率").items()}
+P = {k: find("PL", t) for k, t in dict(prod="Product", svc="Service", rev="合併營收", chk1="檢查：Product＋", chk3="檢查：Security subscription＋", n="受保護代理身分數", rho="每單位營收", incr="AI 營收增量（代理", eros="定價侵蝕（相對", inf="推論成本增量（市場價", net="AI 淨效果（增量", cpt="每次成功分析", fcff="FCFF（無槓桿", is0="標準損益表年度", io="營收", yoy_n="淨利年增率", isnote="標準損益表說明", ck1="檢查：標準損益表", opm="營業利益率").items()}
 IS0 = find("PL", "營收", start=P["is0"] + 1, exact=True)
 IS_END = find("PL", "EPS（完全稀釋", start=IS0)
 NYOY = find("PL", "淨利年增率", start=IS_END)
@@ -121,7 +121,7 @@ cfg = {
      "rowgen": {"sheet": "PL", "rows": f"{P['prod']}-{P['chk1']+2}", "cols": ["A"] + list(YC), "fmts": [""] + ["n0"] * 9}}]},
   {"id": "drivers", "title": "驅動因子：受保護單位、代理身分與推論成本", "blocks": [
     {"type": "note", "parts": ["@README!A17"]},
-    {"type": "theme", "title": "AI 營收口徑淨效果的三個分項（情境 B；十億美元）", "x": "@PL!F3:K3", "fmt": "n1", "stack": False, "pad": 1.2,
+    {"type": "theme", "title": "AI 淨效果（營收口徑）的三個分項（情境 B；十億美元）", "x": "@PL!F3:K3", "fmt": "n1", "stack": False, "pad": 1.2,
      "bars": [{"name": [f"@PL!A{P[k]}"], "y": f"@PL!F{P[k]}:K{P[k]}", "color": c} for k, c in (("incr", "#0b7a80"), ("eros", "#c29a2b"), ("inf", "#b4472f"))],
      "lines": [{"name": [f"@PL!A{P['net']}"], "y": f"@PL!F{P['net']}:K{P['net']}", "color": "#3b3838", "labels": True}],
      "caption": "長條＝AI 營收增量、定價侵蝕、推論成本增量（皆相對 FY2026，百萬美元，軸以十億計）；折線＝AI 營收口徑淨效果（不等於對目標價的影響）。推論成本取 Tokenomics 市場價。"},

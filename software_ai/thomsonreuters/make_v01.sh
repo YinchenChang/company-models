@@ -4,6 +4,10 @@
 #   SENS=1 bash software_ai/thomsonreuters/make_v01.sh     # 改了輸入或公式後重跑敏感度（約 80 案）與反解（約 25 次重算）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
+# Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
+TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
+[ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/thomsonreuters/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKDIR"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" software_ai/thomsonreuters/dist
 S=software_ai/thomsonreuters/data/sens_v01_20261129.json; K=software_ai/thomsonreuters/data/kreq_v01.json
 OUT=software_ai/thomsonreuters/dist/20261129_ThomsonReuters個股模型_v0.1.xlsx

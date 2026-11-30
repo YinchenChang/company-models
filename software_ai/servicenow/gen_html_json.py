@@ -99,7 +99,7 @@ rf_f = {str(VR[k]): {c: f for c in "BCD"} for k, f in (("up", "sp1"), ("upc", "s
                                                       ("gap", "n2"), ("gap_sbc", "n2"), ("ab_ps0", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"), ("gap_time", "n2"), ("gap_lev", "n2"), ("gap_mult", "n2"), ("pe_now", "n1"), ("gatev", "n0"),
                                                       ("gate_all", "n0"), ("per", "n2"), ("perel", "n2"), ("uattr", "sp1"), ("dep", "n2"), ("san_ev", "n0"), ("tpdcf", "n2"), ("tpcomp", "n2"), ("tp", "n2"),
                                                       ("px", "n2"), ("cons", "n2"))}
-for k in ("tier", "rec_val", "rec", "san_rec", "san_diag"):
+for k in ("tier", "rec_val", "gatechk", "rec", "san_rec", "san_diag"):
     rf_f[str(VR[k])] = {c: "" for c in "BCD"}
 rf_f[str(VR["ab_up"])] = {"B": "sp1", "C": "", "D": ""}
 rf_f[str(VR["ab_ps0"])] = {"B": "n2", "C": "", "D": ""}

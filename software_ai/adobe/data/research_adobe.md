@@ -48,7 +48,7 @@ Q4'25 為 FY2025 減 9M25（Derived）；Q1'26 與 10-Q 9M26 減 Q2 減 Q3 一�
 - **未找到**：生成請求量、圖像與影片生成的 token 量、推論成本占營收比、席位被取代的量化證據。推論成本以 Tokenomics v22.0 文字任務工作負載為 Analogy（待 AI供應鏈 登錄生成式媒體推論成本）。
 
 ## (5a) 財報後事件與領導層（2026-11-29 查證）
-- 執行長 Shantanu Narayen 卸任、轉任執行董事長；Anil Chakravarthy 2026-12-01 接任（公司公告，第二來源轉述；Interested-party）。財務長 Dan Durn 2026-06-15 離職，Steve Day 代理。
+- 執行長 Shantanu Narayen 卸任、轉任董事會執行主席（Executive Chair）；Anil Chakravarthy 2026-12-01 接任（公司公告，第二來源轉述；Interested-party）。財務長 Dan Durn 2026-06-15 離職，Steve Day 代理。
 - FTC／DOJ ROSCA 案 2026-03 和解，金額未揭露（Verified，10-Q 或有事項）。
 - 「分不出來」：領導層更換是否改變 FY2027 以後的成本率、定價或產品路線，現有證據分不出來；不入模型，不改預測值。
 

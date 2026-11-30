@@ -42,7 +42,7 @@ cfg = {
      "ref": {"label": f"@Val!A{VR['px']}", "value": f"@Val!B{VR['px']}"}},
     {"type": "note", "parts": [f"@Val!A{VR['intro']}"]}, {"type": "note", "parts": [f"@Val!A{VR['hint']}"]},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("ke", "p2"), ("kdat", "p2"), ("wacc", "p2"), ("ronic", "p2"), ("g", "p2"))]},
-    {"type": "table", "caption": "結論（情境加權）", "head": ["項目", "數值", "對照"], "rowgen": {"sheet": "Val", "rows": f"{VR['dcf_tp']}-{VR['rec']}", "cols": ["A", "B"], "fmts": ["", "n2"], "row_fmt": {str(VR['up']): {"B": "sp1"}, str(VR['rec']): {"B": ""}}}},
+    {"type": "table", "caption": "結論（情境加權）", "head": ["項目", "數值", "對照"], "rowgen": {"sheet": "Val", "rows": f"{VR['dcf_tp']}-{VR['rec']}", "cols": ["A", "B"], "fmts": ["", "n2"], "row_fmt": {str(VR['up']): {"B": "sp1"}, str(VR['gate_chk']): {"B": ""}, str(VR['rec']): {"B": ""}}}},
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['tvsh']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['tvsh']): {c: "p1" for c in "CDE"}, str(VR['vps0']): {c: "n2" for c in "CDE"}, str(VR['dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "table", "caption": "DCF（股票薪酬加回）讀數（只作對照，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['sb_pvx']}-{VR['sb_dcf12']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['sb_vps0']): {c: "n2" for c in "CDE"}, str(VR['sb_dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "kv", "items": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}"] for k, f in (("sb_tp", "n2"), ("sb_up", "sp1"), ("sb_tpw", "n2"))]},

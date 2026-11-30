@@ -4,6 +4,10 @@
 #   SENS=1 bash software_ai/servicenow/make_v01.sh     # 改了輸入或公式後重跑敏感度與反解（約 75 次整本重算，JOBS 控制並行）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
+# Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
+TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
+[ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/servicenow/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKDIR"
 F=software_ai/servicenow
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
 OUT=$F/dist/20261129_ServiceNow個股模型_v0.1.xlsx

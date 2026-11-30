@@ -479,7 +479,7 @@ RCR_REV26, RCR_OM26 = 5, 6   # Recon 列號（h1=3、g26=4、rev26=5、om26=6；
 # ---------------- Val 頁
 V = SH["Val"]
 VR = {}
-vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
+vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "gate_chk", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
          "sp2", "ndh", "cashx", "ndebt", "nciv", "ltinv", "divq4", "finl", "netcash", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "g3_cons", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "gap_rr", "gap_sum", "ownh", "own_ev", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps5", "ps6", "ps_med", "ps_n", "stale_rf", "ps_note",
@@ -507,6 +507,7 @@ vrow("up", "上檔空間（相對現價）", f"=B{VR['tp']}/B{VR['px']}-1")
 tier = lambda u: f'IF({u}>0.5,"強力買進",IF({u}>0.25,"買進",IF({u}>=-0.25,"中立",IF({u}>=-0.5,"放空","強力放空"))))'
 vrow("valr", "估值評等（DCF 與 Comparable 加權，只看上檔空間）", "=" + tier(f"B{VR['up']}"))
 vrow("gate", "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）", f"=DCF!C{GATE}")
+vrow("gate_chk", "收支關卡判定", f'=IF(B{VR["gate"]}>=0,"通過（FY2027–FY2031 自由現金流扣股利合計為正）","不通過（資金缺口，不得買進）")')
 vrow("rec", "投資建議", f'=IF(AND(B{VR["gate"]}<0,OR(B{VR["valr"]}="買進",B{VR["valr"]}="強力買進")),"收支不足",B{VR["valr"]})')
 vrow("tp_ref", "只看 Comparable 的目標價（上檔空間見右）", f"=B{VR['comp_tp']}", f"=B{VR['comp_tp']}/B{VR['px']}-1")
 V.cell(VR["wh"], 1, "折現率（DCF）").font = BOLD
@@ -608,7 +609,7 @@ vrow("sbc_vps", "每股價值（股票薪酬加回；評價日；US$）")
 vrow("sbc_dcf12", "DCF（股票薪酬加回）情境目標價（US$；12 個月後）", f"={wr('A')}*C{VR['sbc_dcf12']}+{wr('B')}*D{VR['sbc_dcf12']}+{wr('C')}*E{VR['sbc_dcf12']}")
 vrow("sbc_cmp", "對照：DCF（股票薪酬加回；情境加權）相對標準 DCF 目標價的差距", f"=B{VR['sbc_dcf12']}/B{VR['dcf_tp']}-1")
 vrow("sbc_w", "對照：若 DCF 改用加回讀數，加權目標價（US$）與上檔空間", f"={I('w_dcf')}*B{VR['sbc_dcf12']}+(1-{I('w_dcf')})*B{VR['comp_tp']}", f"=B{VR['sbc_w']}/B{VR['px']}-1")
-V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）、評價股數已含 RSU／PSU 淨沒收；加回讀數同時未計入加回後的稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。")
+V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）、評價股數已含 RSU 淨沒收（PSU 基準為 0，只在 Sens）；加回讀數同時未計入加回後的稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。")
 
 for s in "ABC":
     for y in FCY:
@@ -723,7 +724,7 @@ if sens:
         Se.cell(rr, 1, case["label"]); Se.cell(rr, 2, case["setting"]); Se.cell(rr, 3, case["side"])
         Se.cell(rr, 4, case["tp"]); Se.cell(rr, 5, f"=D{rr}/$D$5-1"); Se.cell(rr, 6, case["key"]); Se.cell(rr, 7, case["dcf"]); Se.cell(rr, 8, f"=G{rr}-Val!$B${VR['dcf_tp']}"); Se.cell(rr, 9, case["rec"])
         SE_ROWS.append(rr); rr += 1
-    Se.cell(rr + 1, 1, "註：tp_w（情境權重）與 scn_*（情境驅動）不列：三情境並列已涵蓋；he_*（Tokenomics 持有成本）不適用：Cognizant 不持有算力。PSG 讀數（0.97）只作參考案列出（有效點 10 < 12，不進基準）。")
+    Se.cell(rr + 1, 1, "註：tp_w（情境權重）與 scn_*（情境驅動）不列：三情境並列已涵蓋；he_*（Tokenomics 持有成本）不適用：Cognizant 不持有算力。PSG 讀數（%.2f）只作參考案列出（有效點 %d < 12，不進基準）。" % (RM["psg_reading_ref_only"], RM["psg_stats"]["n"]))
 SE_END = hdr_r + len(SE_ROWS)
 
 # ---------------- Sources 頁

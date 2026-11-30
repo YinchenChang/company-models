@@ -5,6 +5,10 @@
 #   RELMULT=1 bash software_ai/nec/make_v01.sh  # 在暫存副本重跑相對倍數與同業 P/S（不改共用 CSV），只把 NEC 的兩個 json 拷回 data/relmult_hist/out/
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
+# Tokenomics 重現檢查：找不到 clone 就失敗，不得靜默略過
+TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
+[ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check software_ai/nec/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKDIR"
 WD="${WD:-${TMPDIR:-/tmp}/scratch/nec/wd}"; mkdir -p "$WD/out" software_ai/nec/dist; export ROWMAP="$WD/rowmap.json"
 N=software_ai/nec; S=$N/data/sens_v01_20261129.json; K=$N/data/kreq_v01.json
 OUT=$N/dist/20261129_NEC個股模型_v0.1.xlsx

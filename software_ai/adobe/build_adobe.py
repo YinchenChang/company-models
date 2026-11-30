@@ -592,7 +592,7 @@ def build(out, ov=None, sens=None, kreq=None):
             f_(P, f"{c}{S0[k]}", f"={c}{rb[src]}", nf)
     # ───────── Val ─────────
     V = W["Val"]
-    VKEYS = ["tpdcf", "tpcomp", "tp", "px", "cons", "up", "upc", "updcf", "tier", "rec_val", "gatev", "rec", "per", "gate_all", "tvsh2", "bdist", "uattr", "dep", "scen", "perel",
+    VKEYS = ["tpdcf", "tpcomp", "tp", "px", "cons", "up", "upc", "updcf", "tier", "rec_val", "gatev", "gatechk", "rec", "per", "gate_all", "tvsh2", "bdist", "uattr", "dep", "scen", "perel",
              "gap", "gap_sbc", "gap_time", "gap_lev", "gap_rer", "gap_mult", "gap_chk", "ab_ps0", "ab_tp", "ab_up", "pe_hubs_now", "san_dcf", "san_ev", "san_rec", "san_g", "san_m27", "san_diag"]
     VR = {k: 6 + i for i, k in enumerate(VKEYS)}
     vw0 = VR["san_diag"] + 3
@@ -640,6 +640,7 @@ def build(out, ov=None, sens=None, kreq=None):
     vr("tier", "上檔空間級距", "=" + tier_f(f"B{VR['up']}"))
     vr("rec_val", "估值評等（依加權目標價上檔空間；五級）", "=" + tier_f(f"B{VR['up']}"), fe="五級固定規則（原則第 24 條）：> +25% 買進、> +50% 強力買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空")
     vr("gatev", "入不敷出判定用：收支關卡（情境 B；FY2026–FY2030 自由現金流減股利合計，US$M）", f"=CF!C{CB['B']['gate']}", "#,##0", fe="＝CF 頁收支關卡（情境 B）；負值＝入不敷出")
+    vr("gatechk", "收支關卡判定", f'=IF(B{VR["gatev"]}>=0,"通過（FY2026–FY2030 自由現金流減股利合計為正）","不通過（資金缺口，不得買進）")', fe="先看收支再看估值（原則第 63 條）；合計 ≥ 0 為通過")
     vr("rec", "投資建議", f'=IF(AND(B{VR["gatev"]}<0,OR(B{VR["rec_val"]}="買進",B{VR["rec_val"]}="強力買進")),"收支不足",B{VR["rec_val"]})', fe="收支關卡未過時不得為買進（原則第 63 條）")
     vr("per", "期間：折現期間（評價日起）／持有期間（股價基準日起）（年）", "=t_tgt", "0.00", "=t_hold", fe=tf("評價日 ", ("val_date", "yyyy-mm-dd"), " → 目標時點 ", ("tp_date", "yyyy-mm-dd"), "；上檔空間不是年化報酬"))
     vr("gate_all", "收支關卡：FY2026–FY2030 自由現金流減股利合計（US$M；情境 A／B／C）", f"=CF!C{CB['A']['gate']}", "#,##0", f"=CF!C{CB['B']['gate']}", f"=CF!C{CB['C']['gate']}")
@@ -759,7 +760,7 @@ def build(out, ov=None, sens=None, kreq=None):
     f_(V, f"B{VR['peer_med']}", f"=MEDIAN(B{VR['peer0']}:B{VR['peer_med'] - 1})", "0.00")
     f_(V, f"C{VR['peer_med']}", f'=IF(ABS(B{VR["peer_med"]}-ps_peer)<0.005,"與 In 頁 ps_peer 一致","與 In 頁 ps_peer 不一致")')
     f_(V, f"A{VR['peer_med'] + 1}", "ADBE 現行 P/S（價格日 2026-11-27）")
-    f_(V, f"B{VR['peer_med'] + 1}", float(own["P/S"]), "0.00", blue=True)
+    f_(V, f"B{VR['peer_med'] + 1}", "=px*sh_basic/(h_rev_q425+h_rev_9m26)", "0.00")
     VR["peer_hubs"] = VR["peer_med"] + 1
     V.column_dimensions["A"].width = 76
     V.column_dimensions["E"].width = 90
@@ -1083,7 +1084,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A26", f'="build_id "&Sens!D{SENS["bid"]}&"；模型狀態 "&Sens!D{SENS["status"]}&"（Sens 與 Recon 反解為建置快照：只在 Excel 改 In 頁而未重跑 make_v01.sh 時顯示 STALE）"')
     f_(RD, "A28", "市場資料日期、失效條件與可證偽指標", bold=True)
     f_(RD, "A29", tf("市場資料日期：現價 ", ("px_date", "yyyy-mm-dd"), "（Fox Business 與 StockAnalysis 兩處同值 234.79；Trading Economics 敘述句 234.14 作對照，差 0.28%）；rf ", ("rf_date", "yyyy-mm-dd"), "（FRED DGS10；現價日前 1 個交易日）；同業 P/S 最舊 ", ("ps_peer_date", "yyyy-mm-dd"), "；賣方共識 ", ("c_date", "yyyy-mm-dd"), "；公司指引 2026-09-10（Q3 FY2026）；逾期核對見 Recon 第 4 節。"))
-    f_(RD, "A30", "下一個事件：Q4 FY2026 財報預計 2026-12-09（含 FY2027 指引）；Anil Chakravarthy 2026-12-01 接任執行長（Narayen 轉任執行董事長）；財務長由代理財務長 Steve Day 代理。共識與指引屆時更新。")
+    f_(RD, "A30", "下一個事件：Q4 FY2026 財報預計 2026-12-09（含 FY2027 指引）；Anil Chakravarthy 2026-12-01 接任執行長（Narayen 轉任董事會執行主席（Executive Chair））；財務長由代理財務長 Steve Day 代理。共識與指引屆時更新。")
     f_(RD, "A31", tf("承重 Assumed 1（增量非 GAAP 營業利益率 inc_m，取 9M26 對 9M25 斜率；Q3 單季斜率為低案，全期持平為高案；反解值見 Recon 第 3 節）。可證偽指標：FY2027 各季非 GAAP 營業利益率；模型 FY2027 ", (f"PL!G{PBB['ngopm']}", "0.0%"), "，FY2032 ", (f"PL!L{PBB['ngopm']}", "0.0%"), "。"))
     f_(RD, "A32", tf("承重 Assumed 2（席位取代：repl_*、exp_c、exp_b；席位數公司未揭露）。可證偽指標：Total Adobe ARR 年增（Q3 11.2%，含 Semrush 約 2 個百分點）、創意訂閱續約率與每席位單價；模型 FY2027 CMP 席位指數 ", (f"Thesis!G{TBB['Sc']}", "0.000"), "（FY2026＝1）。"))
     f_(RD, "A33", tf("承重 Assumed 3（AI-first ARR 路徑 g_ai27_*、g_ai32_*）。可證偽指標：公司揭露的 AI-first ARR（Q3 超過 650 百萬美元）與 Firefly 點數用量；模型 FY2027 年底 AI-first ARR US$M ", (f"Thesis!G{TBB['arr']}", "#,##0"), "。"))

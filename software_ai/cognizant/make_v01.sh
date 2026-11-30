@@ -8,6 +8,10 @@ F=software_ai/cognizant
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $F/dist
 S=$F/data/sens_v01_20261129.json; RV=$F/data/rev_solve_v01.json
 OUT=$F/dist/20261129_Cognizant個股模型_v0.1.xlsx
+# Tokenomics 重現檢查：找不到目錄就失敗，不得靜默略過
+TKDIR="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
+[ -d "$TKDIR" ] || { echo "找不到 Tokenomics clone：$TKDIR（設 TOKENOMICS_DIR）；--check 不得略過"; exit 1; }
+python3 tools/tokenomics/import_tokenomics.py --check $F/data/tokenomics_snapshot_v22.0.json --tokenomics "$TKDIR"
 python3 $F/build_cognizant.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then python3 $F/sens_cognizant.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "$RV" "${JOBS:-2}"; fi
 python3 $F/build_cognizant.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S" --rev "$RV"
