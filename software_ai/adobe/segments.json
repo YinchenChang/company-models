@@ -1,0 +1,67 @@
+{
+ "company": "Adobe",
+ "ticker": "ADBE",
+ "model_sheet": "PL",
+ "note": "官方報告分部：FY2026 起單一應報導分部（10-K FY2025 Item 1；10-Q Q3 FY2026 Note 15）。FY2023–FY2025 舊分部為 Digital Media、Digital Experience、Publishing and Advertising（只在 Hist 頁對照並核對至營收）。官方營收線與客群：訂閱營收（創意與行銷專業人士 CMP、商務專業人士與消費者 BP&C、其他訂閱）、產品、服務與其他。命題模組（原型 S）：核心訂閱＝席位指數×單價指數（扣生成式工具取代席位的侵蝕）＋AI-first 營收（按生成請求計價）。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "Adobe 單一分部（合併營收）",
+   "label": "營收",
+   "period": "FY2025",
+   "value": 23769,
+   "unit": "US$M",
+   "source": "Adobe 10-K FY2025 與 10-Q Q3 FY2026；data/facts_adobe.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm",
+   "operatingIncome": 8706,
+   "ttm2026q3": 25970,
+   "ttmOperatingIncome": 9271
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 23769,
+  "operatingIncome": 8706,
+  "ttm2026q3Revenue": 25970,
+  "ttm2026q3OperatingIncome": 9271,
+  "check": "單一分部＝合併；CMP＋BP&C＋其他訂閱－訂閱合計、訂閱＋產品＋服務－營收合計：FY2025 與近四季（Q4 FY2025＋9M FY2026）差 0；舊分部（Digital Media 17,649＋Digital Experience 5,864＋Publishing and Advertising 256）＝23,769（US$M）"
+ },
+ "sublines": [
+  {
+   "parent": "營收",
+   "labels": [
+    "創意與行銷專業人士（CMP）訂閱",
+    "商務專業人士與消費者（BP&C）訂閱",
+    "其他訂閱",
+    "產品",
+    "服務與其他"
+   ],
+   "values": {
+    "FY2025": {
+     "創意與行銷專業人士（CMP）訂閱": 16303,
+     "商務專業人士與消費者（BP&C）訂閱": 6495,
+     "其他訂閱": 106,
+     "產品": 325,
+     "服務與其他": 540
+    },
+    "TTM2026Q3": {
+     "創意與行銷專業人士（CMP）訂閱": 17822,
+     "商務專業人士與消費者（BP&C）訂閱": 7258,
+     "其他訂閱": 105,
+     "產品": 320,
+     "服務與其他": 465
+    }
+   },
+   "drivers": {
+    "創意與行銷專業人士（CMP）訂閱": "基期 × 席位指數（淨成長 − 生成式工具取代率 × 可被取代占比）× 單價指數（＋Semrush 年化增量）＋AI-first 營收 × 占比",
+    "商務專業人士與消費者（BP&C）訂閱": "基期 × 席位指數 × 單價指數＋AI-first 營收 ×（1 − CMP 占比）",
+    "其他訂閱": "上年 ×（1＋年增）",
+    "產品": "上年 ×（1＋年增）",
+    "服務與其他": "上年 ×（1＋年增）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：CMP＋BP&C＋其他訂閱 − 訂閱合計",
+  "檢查：訂閱＋產品＋服務 − 營收合計"
+ ]
+}

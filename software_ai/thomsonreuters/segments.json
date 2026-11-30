@@ -1,0 +1,67 @@
+{
+ "company": "Thomson Reuters",
+ "ticker": "TRI",
+ "fiscal_year_end": "12 月 31 日（曆年制；FY2026＝2026-01-01～2026-12-31）",
+ "model_sheet": "PL",
+ "note": "官方報告分部五個（Q1 2026 起重編後）：Legal Professionals、Corporates、Tax, Audit & Accounting Professionals（三者合稱 Big 3）、Reuters、Global Print。Global Print 自 2026-10-01 起（51% 出售給 KKR）於 Q3 2026 列終止營業單位，持續經營營收不含 Print；模型預測四分部＋分部間沖銷，Print 只在 PL 分部營收段列 FY2024–FY2025 對照（519、490）。FY2025 分部營收為 2026-01-01 客戶重新歸屬後的重編值（Legal 2,843；Corporates 2,023；Tax 1,291；Reuters 853；Print 490；沖銷 −24；含 Print 合計 7,476；持續經營 6,986）。金額 US$M。命題子列為模型自建（待 unit_economics 擴充），不是公司揭露。",
+ "official_segments": [
+  {
+   "name": "Legal Professionals",
+   "label": "Legal Professionals",
+   "period": "FY2025",
+   "value": 2843,
+   "unit": "US$M",
+   "source": "Q1 2026 新聞稿（6-K，2026-05-05）附錄 A 重編後；Q3 2026 MD&A",
+   "date": "2026-05-05"
+  },
+  {
+   "name": "Corporates",
+   "label": "Corporates",
+   "period": "FY2025",
+   "value": 2023,
+   "unit": "US$M",
+   "source": "Q1 2026 新聞稿附錄 A 重編後",
+   "date": "2026-05-05"
+  },
+  {
+   "name": "Tax, Audit & Accounting Professionals",
+   "label": "Tax, Audit & Accounting Professionals",
+   "period": "FY2025",
+   "value": 1291,
+   "unit": "US$M",
+   "source": "Q1 2026 新聞稿附錄 A 重編後",
+   "date": "2026-05-05"
+  },
+  {
+   "name": "Reuters",
+   "label": "Reuters",
+   "period": "FY2025",
+   "value": 853,
+   "unit": "US$M",
+   "source": "Q1 2026 新聞稿附錄 A；Q4 2025 新聞稿（SEC 0001193125-26-038480）",
+   "date": "2026-05-05"
+  },
+  {
+   "name": "Global Print",
+   "label": "Global Print",
+   "period": "FY2025",
+   "value": 490,
+   "unit": "US$M",
+   "source": "Q1 2026 新聞稿附錄 A；Q3 2026 MD&A（Global Print 自 Q3 2026 起為終止營業單位）",
+   "date": "2026-11-02"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 6986,
+  "unit": "US$M",
+  "source": "Q3 2026 MD&A（持續經營，扣 Global Print；含 Print 為 7,476）"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：Big 3＋Reuters＋沖銷 − 合併營收（三情境）",
+  "檢查：分部合計 − 公司揭露持續經營營收（FY2024–FY2025）",
+  "檢查：Q 頁單季與年度分部合計 − 合併"
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/samsungsds.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "samsungsds": {
+   "ticker": "SAMSUNGSDS",
+   "own_ps": 1.08,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.76,
+     "n_peers": 8,
+     "n_listed": 8,
+     "missing": [],
+     "n_stale": 8,
+     "stale": [
+      "NRI(2026-11-09)",
+      "FUJITSU(2026-10-23)",
+      "NEC(2026-11-13)",
+      "TIS(2026-11-16)",
+      "BIPROGY(2026-10-30)",
+      "ACN(2026-11-13)",
+      "CTSH(2026-10-27)",
+      "INFY(2026-10-26)"
+     ],
+     "peers": {
+      "NRI": 3.97,
+      "FUJITSU": 2.18,
+      "NEC": 1.52,
+      "TIS": 1.49,
+      "BIPROGY": 1.11,
+      "ACN": 2.0,
+      "CTSH": 1.38,
+      "INFY": 2.47
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.49,
+      "n_peers": 8
+     },
+     "change_vs_db": 0.18120805369127524,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-12-31,2021-12-31,52447.0,9989.9,,5.25,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,42642.0,10425.9,,4.09,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,28788.0,10430.4,,2.76,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,26512.0,10479.1,,2.53,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-12-31,2022-12-31,25987.0,10650.4,0.0661,2.44,0.369,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,24365.0,11024.9,0.0575,2.21,0.3847,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,25980.0,11198.3,0.0736,2.32,0.3152,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-09-30,2023-09-30,25491.0,11035.1,0.0531,2.31,0.4354,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-12-31,2023-12-31,29563.0,10908.9,0.0243,2.71,1.1168,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-03-31,2024-03-31,30067.0,10776.7,-0.0225,2.79,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-06-30,2024-06-30,32268.0,10649.5,-0.049,3.03,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-09-30,2024-09-30,33762.0,10583.7,-0.0409,3.19,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-12-31,2024-12-31,36903.0,10366.0,-0.0498,3.56,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-03-31,2025-03-31,32086.0,10417.5,-0.0333,3.08,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-06-30,2025-06-30,32518.0,10389.1,-0.0244,3.13,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-09-30,2025-09-30,28197.0,10106.5,-0.0451,2.79,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-12-31,2025-12-31,30705.0,10100.3,-0.0256,3.04,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-03-31,2026-03-31,20955.0,9884.4,-0.0512,2.12,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-06-30,2026-06-30,17827.0,10015.2,-0.036,1.78,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-09-30,2026-09-30,16342.0,10087.7,-0.0019,1.62,,USD,https://stockanalysis.com/stocks/wit/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）

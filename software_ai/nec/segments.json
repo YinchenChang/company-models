@@ -1,0 +1,72 @@
+{
+ "company": "NEC",
+ "ticker": "6701",
+ "fiscal_year_end": "3 月 31 日（FY2027＝2026-04-01～2027-03-31）",
+ "model_sheet": "PL",
+ "note": "官方報告分部（IFRS 8）：2026-04 起為 IT Services（Domestic、International）、Social Infrastructure（Aerospace／National Security、Submarine Systems、Network Infrastructure）、Others，另有 Adjustments（只有利益，無營收）。FY2025、FY2026 與半期以新口徑重編；FY2024 新口徑未找到，模型 FY2024A 分部欄留白。公司以 0.1 十億日圓精度揭露，分部合計與合併營收的差（FY2026 +0.033 十億日圓）以「四捨五入差」列顯示。分部利益為公司定義的非 GAAP 營業利益，經調節表回到 IFRS 營業利益；調節檢查列對 Hist 公司值。金額百萬日圓（模型為十億日圓）。",
+ "official_segments": [
+  {
+   "name": "IT Services",
+   "label": "IT Services",
+   "period": "FY2026",
+   "value": 2736100,
+   "unit": "¥M",
+   "source": "NEC 2026-10-28 中間期決算說明資料 p.8–11、報告分部變更公告（2026-07-10）；FY2026 以新口徑重編（外部客戶營收，0.1B 精度）",
+   "date": "2026-10-28"
+  },
+  {
+   "name": "Social Infrastructure",
+   "label": "Social Infrastructure",
+   "period": "FY2026",
+   "value": 708400,
+   "unit": "¥M",
+   "source": "NEC 2026-10-28 中間期決算說明資料 p.8–11、報告分部變更公告（2026-07-10）；FY2026 以新口徑重編（外部客戶營收，0.1B 精度）",
+   "date": "2026-10-28"
+  },
+  {
+   "name": "Others",
+   "label": "Others",
+   "period": "FY2026",
+   "value": 138300,
+   "unit": "¥M",
+   "source": "NEC 2026-10-28 中間期決算說明資料 p.8–11、報告分部變更公告（2026-07-10）；FY2026 以新口徑重編（外部客戶營收，0.1B 精度）",
+   "date": "2026-10-28"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "value": 3582733,
+  "unit": "¥M",
+  "source": "NEC 2026年3月期 決算短信〔IFRS〕（2026-04-28）"
+ },
+ "sublines": [
+  {
+   "parent": "IT Services",
+   "labels": [
+    "Domestic",
+    "International"
+   ],
+   "kind": "公司報告分部下的子分部（新口徑）"
+  },
+  {
+   "parent": "Social Infrastructure",
+   "labels": [
+    "Aerospace／National Security",
+    "Submarine Systems",
+    "Network Infrastructure"
+   ],
+   "kind": "公司報告分部下的子分部（新口徑）"
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（情境 A）",
+  "檢查：分部合計 − 合併營收（情境 B）",
+  "檢查：分部合計 − 合併營收（情境 C）",
+  "檢查：產品線合計 − 分部（情境 A）",
+  "檢查：產品線合計 − 分部（情境 B）",
+  "檢查：產品線合計 − 分部（情境 C）",
+  "檢查：分部營業利益合計 − 合併營業利益（情境 A；歷史對 Hist 公司值）",
+  "檢查：分部營業利益合計 − 合併營業利益（情境 B；歷史對 Hist 公司值）",
+  "檢查：分部營業利益合計 − 合併營業利益（情境 C；歷史對 Hist 公司值）"
+ ]
+}

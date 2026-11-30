@@ -1,0 +1,39 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/fortinet.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "fortinet": {
+   "ticker": "FTNT",
+   "own_ps": 13.0,
+   "groups": {
+    "all": {
+     "peer_median_ps": 16.0,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "PANW(2026-11-20)",
+      "CHKP(2026-11-16)",
+      "ZS(2026-11-13)",
+      "CRWD(2026-11-25)"
+     ],
+     "peers": {
+      "PANW": 22.64,
+      "CHKP": 5.47,
+      "ZS": 9.36,
+      "CRWD": 37.51
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 15.424999999999999,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.037277147487844386,
+     "note": ""
+    }
+   }
+  }
+ }
+}

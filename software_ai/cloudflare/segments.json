@@ -1,0 +1,48 @@
+{
+ "company": "Cloudflare",
+ "ticker": "NET",
+ "model_sheet": "PL",
+ "note": "Cloudflare 只有一個應報導分部（10-K FY2025：一個 operating and reportable segment，以合併損益衡量）。官方營收揭露只有合併營收，另按地區別（美國、EMEA、APAC、其他）；公司不拆分訂閱與用量營收，也不單獨揭露 Workers 營收（逐字稿稱 Cloudflare doesn't break out Workers revenue，二手）。因此「官方分部」列採合併營收（單一應報導分部），其下「防護範圍訂閱型營收」（命題模組 P，按防護範圍計價）與「用量型營收」（命題模組 U，開發者平台與代理流量）為模型子列，比例（用量占 FY2026E 合併營收 8%–30%，基準 15%）是 Assumed，分不出來（資料性質），不是沒找到。金額 US$M，會計年度＝曆年。",
+ "single_reportable_segment": true,
+ "official_segments": [
+  {
+   "name": "合併營收（單一應報導分部）",
+   "label": "合併營收（單一應報導分部）",
+   "period": "FY2025",
+   "value": 2167.937,
+   "unit": "US$M",
+   "source": "Cloudflare 8-K 附件 99.1 Q4 與 FY2025 新聞稿（2026-02-10）損益表；10-K FY2025",
+   "url": "https://cloudflare.net/files/doc_financials/2025/q4/Q4-25-Exhibit-99-1_FINAL.pdf",
+   "ttm2026q3": 2732.836,
+   "nine_months_2026": 2118.329
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 2167.937,
+  "check": "營收 − 營業成本 − 營業費用 − GAAP 營業損益：FY2021–FY2025 各年與 2025、2026 前九個月差額皆為 0（Hist 頁檢查列）；FY2025 地區別（美國 1,073.0、EMEA 598.6、APAC 329.8、其他 166.6）加總與合併營收差 0.06（四捨五入）；2026 Q1＋Q2＋Q3 與前九個月營收差 0",
+  "latest_quarter": {
+   "period": "Q3 2026（2026-07-01 至 2026-09-30）",
+   "revenue": 782.513,
+   "ttm_revenue": 2732.836,
+   "source": "Cloudflare 8-K 附件 99.1 Q3 2026 新聞稿（2026-11-05）與 10-Q；TTM＝FY2025 − 九個月 2025 ＋ 九個月 2026（Derived）"
+  }
+ },
+ "sublines": [
+  {
+   "parent": "合併營收（單一應報導分部）",
+   "labels": [
+    "防護範圍訂閱型營收（模型子列；P）",
+    "用量型營收（模型子列；開發者平台與代理流量；U）"
+   ],
+   "values": {},
+   "drivers": {
+    "防護範圍訂閱型營收（模型子列；P）": "受保護單位 × 每單位營收（命題模組 P；單位經濟變數名稱與 software_ai/unit_economics 一致）；FY2026E＝合併營收 ×（1 − 用量占比）",
+    "用量型營收（模型子列；開發者平台與代理流量；U）": "核心用量基礎 ×（1 ＋ 代理乘數 − 被替代 ＋ 推論轉售）（命題模組 U）；FY2026E＝合併營收 × 用量占比"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：防護範圍訂閱型＋用量型營收－合併營收"
+ ]
+}

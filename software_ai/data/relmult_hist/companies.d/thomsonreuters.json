@@ -1,0 +1,17 @@
+{
+ "name": "thomsonreuters",
+ "ticker": "TRI",
+ "groups": {
+  "all": [
+   "RELX",
+   "WKL",
+   "VRSK",
+   "FDS",
+   "SPGI",
+   "MCO"
+  ]
+ },
+ "currency": {
+  "WKL": "EUR"
+ }
+}

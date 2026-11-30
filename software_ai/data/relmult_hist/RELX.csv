@@ -1,0 +1,11 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-12-31,2021-12-31,62729.0,9801.4,,6.4,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,51863.0,9498.7,,5.46,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：視窗起點前 4 季，無基期
+2022-12-31,2022-12-31,52642.0,10301.8,,5.11,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：視窗起點前 4 季，無基期
+2023-06-30,2023-06-30,62932.0,11547.2,,5.45,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：視窗起點前 4 季，無基期
+2023-12-31,2023-12-31,74534.0,11664.2,,6.39,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續
+2024-06-30,2024-06-30,85665.0,11751.0,,7.29,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續
+2024-12-31,2024-12-31,84320.0,11809.5,,7.14,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續
+2025-06-30,2025-06-30,98786.0,13066.9,,7.56,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續
+2025-12-31,2025-12-31,73938.0,12903.7,,5.73,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續
+2026-06-30,2026-06-30,54945.0,12897.9,,4.26,,USD,)（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29 ; 'Current' 2026-11-18 snapshot excluded,年增：前 4 季日期不連續

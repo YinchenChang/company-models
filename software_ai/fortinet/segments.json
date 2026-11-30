@@ -1,0 +1,70 @@
+{
+ "company": "Fortinet",
+ "ticker": "FTNT",
+ "model_sheet": "PL",
+ "note": "Fortinet 只有一個應報導分部（10-K FY2025：一個 operating and reportable segment，CODM 為董事長暨執行長，以合併損益衡量）。因此「官方分部」列採公司在損益表與 10-K Item 7 固定揭露的兩條營收線：Product（硬體與授權）與 Service，其下 Security subscription、Technical support and other 為 10-K 固定揭露的 Service 子列。命題模組（原型 P，按防護範圍計價）驅動 Service（受保護單位 × 每單位營收）；Product 以成長路徑驅動（Analogy／Assumed），硬體與服務營收並存。子列在預測期依 FY2026 前九個月占比拆分，只作 10-K 子列展示，不驅動。金額 US$M，會計年度＝曆年（12 月 31 日止）；FY2026 為前九個月實績加第四季預測。",
+ "single_reportable_segment": true,
+ "official_segments": [
+  {
+   "name": "Product",
+   "label": "Product",
+   "period": "FY2025",
+   "value": 2218.4,
+   "unit": "US$M",
+   "source": "Fortinet 10-K FY2025（2026-02-25 提交）損益表與 Item 7；8-K 附件 99.1 FY2025 Q4 新聞稿（2026-02-05）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm",
+   "ttm2026q3": 2874.2,
+   "q3_2026": 765.0
+  },
+  {
+   "name": "Service",
+   "label": "Service",
+   "period": "FY2025",
+   "value": 4581.2,
+   "unit": "US$M",
+   "source": "同上；10-K FY2025 Item 7（Security subscription 2,633.2、Technical support and other 1,948.0）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm",
+   "ttm2026q3": 5006.7,
+   "q3_2026": 1313.4
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 6799.6,
+  "check": "Product＋Service－合併營收：FY2021–FY2025 各年、FY2025 Q1–Q4、2026 Q1–Q3 與 9M 2026 差額皆為 0（四捨五入至 0.1 百萬；Hist、Q 與 PL 頁核對列）",
+  "latest_quarter": {
+   "period": "2026 Q3（2026-07-01 至 2026-09-30）",
+   "revenue": 2078.4,
+   "ttm_revenue": 7880.9,
+   "source": "Fortinet 8-K 附件 99.1 2026 Q3 新聞稿（2026-10-28）與 10-Q；Product 765.0＋Service 1,313.4＝2,078.4；TTM＝FY2025 − 9M 2025 ＋ 9M 2026（Derived）"
+  }
+ },
+ "sublines": [
+  {
+   "parent": "Service",
+   "labels": [
+    "Security subscription",
+    "Technical support and other"
+   ],
+   "values": {
+    "FY2025": {
+     "Security subscription": 2633.2,
+     "Technical support and other": 1948.0
+    },
+    "ttm2026q3": {
+     "Security subscription": 2871.0,
+     "Technical support and other": 2135.7
+    }
+   },
+   "drivers": {
+    "Service": "受保護單位 × 每單位營收（命題模組 P：單位經濟變數名稱與 software_ai/unit_economics 一致）；FY2026＝前九個月實績＋第四季（單位數年增 gu_26）",
+    "Security subscription": "只作 10-K 固定揭露的子列，預測期依 FY2026 前九個月占比拆分（展示用，不驅動）",
+    "Technical support and other": "同上"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：Product＋Service－合併營收",
+  "檢查：Security subscription＋Technical support and other－Service"
+ ]
+}

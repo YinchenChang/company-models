@@ -1,0 +1,54 @@
+{
+ "company": "ServiceNow",
+ "ticker": "NOW",
+ "model_sheet": "PL",
+ "note": "官方報告分部：單一應報導分部（10-K FY2025 附註：公司只有一個營運分部，主要營運決策者為執行長）。官方營收線＝Subscription（訂閱）與 Professional services and other（專業服務與其他）；地理（Americas／Europe／APAC）為揭露備註，不是分部，本模型不建模。命題模組（原型 S 席位＋用量混合）：訂閱營收＝核心訂閱營收（含席位被 AI 取代的侵蝕）＋AI 用量營收（按任務計價：計價任務數 × 每任務單價）。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "ServiceNow 單一分部（合併營收）",
+   "label": "營收",
+   "period": "FY2025",
+   "value": 13278,
+   "unit": "US$M",
+   "source": "ServiceNow 10-K FY2025 附註（單一應報導分部）與 Q3 2026 新聞稿；data/facts_servicenow.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+   "operatingIncome": 1824,
+   "ttm2026q3": 15431,
+   "ttmOperatingIncome": 1493
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 13278,
+  "operatingIncome": 1824,
+  "ttm2026q3Revenue": 15431,
+  "ttm2026q3OperatingIncome": 1493,
+  "check": "單一分部＝合併；訂閱＋專業服務與其他－營收合計：FY2025 差 0；近四季（Q4 2025＋9M 2026）差 0（US$M）"
+ },
+ "sublines": [
+  {
+   "parent": "營收",
+   "labels": [
+    "訂閱",
+    "專業服務與其他"
+   ],
+   "values": {
+    "FY2025": {
+     "訂閱": 12883,
+     "專業服務與其他": 395
+    },
+    "TTM2026Q3": {
+     "訂閱": 15002,
+     "專業服務與其他": 429
+    }
+   },
+   "drivers": {
+    "訂閱": "核心訂閱營收（無侵蝕路徑年增 g_up 減席位取代侵蝕 repl×seat_sh）＋AI 用量營收（計價任務數 × 每任務單價）",
+    "專業服務與其他": "訂閱營收 × 近四季持平比率（約 2.9%）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：訂閱＋專業服務 − 營收合計"
+ ]
+}

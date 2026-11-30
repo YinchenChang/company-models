@@ -1,0 +1,70 @@
+{
+ "company": "Capcom（卡普空）",
+ "ticker": "9697",
+ "fiscal_year_end": "3 月 31 日（FY2026＝2025-04-01～2026-03-31；本模型以結束年標示）",
+ "model_sheet": "PL",
+ "note": "官方報告分部＝Digital Contents、Arcade Operations、Amusement Equipments、Other（決算短信 FY3/2026 分部資訊；分部營業利益另有調整額 −12.203 ¥B）。命題子列＝Digital Contents 之下的新作、舊作目錄（兩者為隱含拆分，公司未揭露各自營收）與手遊及其他（公司揭露）；子列合計＝分部。單位 ¥B。FY2026 分部合計與合併差 −0.001（公司揭露值四捨五入）。",
+ "official_segments": [
+  {
+   "name": "Digital Contents",
+   "label": "Digital Contents",
+   "period": "FY2026",
+   "value": 144.277,
+   "unit": "¥B",
+   "source": "決算短信 FY3/2026（2026-05-13）；software_ai/capcom/data/facts_capcom.csv",
+   "date": "2026-05",
+   "operatingIncome": 70.618
+  },
+  {
+   "name": "Arcade Operations",
+   "label": "Arcade Operations",
+   "period": "FY2026",
+   "value": 25.656,
+   "unit": "¥B",
+   "source": "決算短信 FY3/2026（2026-05-13）；software_ai/capcom/data/facts_capcom.csv",
+   "date": "2026-05",
+   "operatingIncome": 3.201
+  },
+  {
+   "name": "Amusement Equipments",
+   "label": "Amusement Equipments",
+   "period": "FY2026",
+   "value": 17.78,
+   "unit": "¥B",
+   "source": "決算短信 FY3/2026（2026-05-13）；software_ai/capcom/data/facts_capcom.csv",
+   "date": "2026-05",
+   "operatingIncome": 10.033
+  },
+  {
+   "name": "Other",
+   "label": "Other",
+   "period": "FY2026",
+   "value": 7.65,
+   "unit": "¥B",
+   "source": "決算短信 FY3/2026（2026-05-13）；software_ai/capcom/data/facts_capcom.csv",
+   "date": "2026-05",
+   "operatingIncome": 3.645
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "value": 195.365,
+  "unit": "¥B",
+  "source": "決算短信 FY3/2026；software_ai/capcom/data/facts_capcom.csv"
+ },
+ "sublines": [
+  {
+   "parent": "Digital Contents",
+   "labels": [
+    "新作（命題子列；隱含拆分）｜Digital Contents",
+    "舊作目錄（命題子列；隱含拆分）｜Digital Contents",
+    "手遊與其他（命題子列）｜Digital Contents"
+   ],
+   "kind": "命題子列（銷售本數×平均售價；新作與目錄為隱含拆分，手遊為揭露值）"
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：命題子列合計 − 分部"
+ ]
+}

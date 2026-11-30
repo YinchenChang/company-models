@@ -1,0 +1,10 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-12-31,2021-12-31,11570.0,951.5,,12.16,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,7438.0,1116.8,,6.66,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-12-31,2022-12-31,7403.0,1225.7,,6.04,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2023-06-30,2023-06-30,7694.0,1157.0,,6.65,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2023-12-31,2023-12-31,9469.0,1089.6,,8.69,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：前 4 季日期不連續
+2024-06-30,2024-06-30,7609.0,1083.9,,7.02,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：前 4 季日期不連續
+2024-12-31,2024-12-31,8027.0,1061.8,,7.56,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：前 4 季日期不連續
+2025-06-30,2025-06-30,8571.0,1097.4,,7.81,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：前 4 季日期不連續
+2025-12-31,2025-12-31,8243.0,1206.9,,6.83,,AUD,https://stockanalysis.com/quote/asx/SEK/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：前 4 季日期不連續
