@@ -1,0 +1,64 @@
+{
+ "company": "Cognizant",
+ "ticker": "CTSH",
+ "fiscal_year_end": "12 月 31 日（FY2026＝2026-01-01～2026-12-31，曆年制）",
+ "model_sheet": "PL",
+ "note": "官方報告分部四個產業別：Health Sciences、Financial Services、Products and Resources、Communications, Media and Technology（10-K FY2025 Item 1 與 Note 17 Segment Information）。2026 Q1 起分部營業利益口徑改為含原未分攤公司成本與收購無形資產攤銷（2025 年各季已重編）；本檔 operatingIncome 為 10-K FY2025 舊口徑（FY2025），模型預測期採新口徑（分部營業利益合計＝調整後營業利益，一次性項目列未分攤）。分部營收合計等於合併營收（FY2025 差 0）。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "Health Sciences",
+   "label": "Health Sciences",
+   "period": "FY2025",
+   "value": 6347,
+   "unit": "US$M",
+   "operatingIncome": 1233,
+   "source": "10-K FY2025（SEC 0001058290-26-000008，申報 2026-02-12）Note 17 Segment Information",
+   "date": "2026-02-12"
+  },
+  {
+   "name": "Financial Services",
+   "label": "Financial Services",
+   "period": "FY2025",
+   "value": 6173,
+   "unit": "US$M",
+   "operatingIncome": 1029,
+   "source": "10-K FY2025（SEC 0001058290-26-000008，申報 2026-02-12）Note 17 Segment Information",
+   "date": "2026-02-12"
+  },
+  {
+   "name": "Products and Resources",
+   "label": "Products and Resources",
+   "period": "FY2025",
+   "value": 5285,
+   "unit": "US$M",
+   "operatingIncome": 787,
+   "source": "10-K FY2025（SEC 0001058290-26-000008，申報 2026-02-12）Note 17 Segment Information",
+   "date": "2026-02-12"
+  },
+  {
+   "name": "Communications, Media and Technology",
+   "label": "Communications, Media and Technology",
+   "period": "FY2025",
+   "value": 3303,
+   "unit": "US$M",
+   "operatingIncome": 436,
+   "source": "10-K FY2025（SEC 0001058290-26-000008，申報 2026-02-12）Note 17 Segment Information",
+   "date": "2026-02-12"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 21108,
+  "unit": "US$M",
+  "operatingIncome": 3389,
+  "source": "10-K FY2025 損益表",
+  "check": "四分部營收合計 21,108＝合併營收；舊口徑分部營業利益合計 3,485−未分攤 96＝營業利益 3,389"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部營收合計 − 合併營收",
+  "檢查：分部營業利益合計＋未分攤與一次性 − 合併營業利益（預測期）",
+  "檢查：分部營收合計 − 公司揭露合併營收（歷史年度）",
+  "檢查：三情境分部營收合計 − 合併營收"
+ ]
+}

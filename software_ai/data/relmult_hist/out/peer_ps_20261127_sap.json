@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/sap.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "sap": {
+   "ticker": "SAP",
+   "own_ps": 5.66,
+   "groups": {
+    "all": {
+     "peer_median_ps": 3.69,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 1,
+     "stale": [
+      "CRM(2026-11-25)"
+     ],
+     "peers": {
+      "CRM": 3.69,
+      "NOW": 6.24,
+      "WDAY": 4.32,
+      "ADBE": 3.51,
+      "INTU": 3.4
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 6.720000000000001,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.4508928571428572,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/thomsonreuters.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "thomsonreuters": {
+   "ticker": "TRI",
+   "own_ps": 6.44,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.845000000000001,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 3,
+     "stale": [
+      "RELX(2026-10-23)",
+      "WKL(2026-10-23)",
+      "FDS(2026-11-20)"
+     ],
+     "peers": {
+      "RELX": 5.48,
+      "WKL": 3.22,
+      "VRSK": 8.23,
+      "FDS": 4.44,
+      "SPGI": 8.21,
+      "MCO": 10.29
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.26,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.6068075117370895,
+     "note": ""
+    }
+   }
+  }
+ }
+}

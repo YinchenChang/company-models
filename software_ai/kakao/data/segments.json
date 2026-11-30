@@ -1,0 +1,88 @@
+{
+ "company": "Kakao",
+ "ticker": "035720",
+ "model_sheet": "PL",
+ "note": "官方報告分部（K-IFRS）：Platform（Talk Biz［廣告與訂閱 Ads & Subscription、商務 Commerce］、Platform Others）與 Content（Music、Story、Media）。公司不揭露分部營業利益（未找到）；內部分部（Kakao 單體、子公司、AI）僅作參考。口徑為持續營業重編：Kakao Games（2026-06-19 起不再合併）與 Kakao Healthcare 改列停業單位，FY2025 取 1Q25–4Q25 重編季度加總，與原報 FY2025 營收 8,099 不同（原報口徑只用於 Hist 頁與 FY2023A–FY2024A）。Talk Biz 的廣告與商務拆分只有 3Q25 起（簡報圖表讀值，Derived），故 FY2025 子線列空白。命題模組：Talk Biz 廣告與訂閱中 AI 暴露部分＝KakaoTalk 開啟次數 x（1−外部分流）x 每次開啟營收 x（1＋AI 回答占比 x（R−1）），含 AI 增量、外部 AI 侵蝕與自用推論成本。金額十億韓元。",
+ "official_segments": [
+  {
+   "name": "Platform",
+   "label": "Platform",
+   "period": "FY2025",
+   "value": 4307.5,
+   "unit": "十億韓元",
+   "source": "Kakao IR Fact Sheet 3Q26（持續營業重編口徑，1Q25–4Q25 季度加總，Derived）；data/facts_kakao.csv",
+   "url": "https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6115.pdf"
+  },
+  {
+   "name": "Content",
+   "label": "Content",
+   "period": "FY2025",
+   "value": 3362.0,
+   "unit": "十億韓元",
+   "source": "Kakao IR Fact Sheet 3Q26（持續營業重編口徑，1Q25–4Q25 季度加總，Derived）；data/facts_kakao.csv",
+   "url": "https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6115.pdf"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 7669.5,
+  "operatingIncome": 771.1,
+  "check": "Platform＋Content－合併營收：FY2025 差 0.0（季度加總 4,307.5＋3,362.0＝7,669.5；各季單季差 0.0）。十億韓元；持續營業重編口徑"
+ },
+ "sublines": [
+  {
+   "parent": "Platform",
+   "labels": [
+    "Talk Biz",
+    "Platform Others"
+   ],
+   "values": {
+    "FY2025": {
+     "Talk Biz": 2370.6,
+     "Platform Others": 1937.0
+    }
+   },
+   "drivers": {
+    "Talk Biz": "廣告與訂閱＋商務；見下一組子線",
+    "Platform Others": "成長率由 3Q26 年增 20.9% 線性收斂（Mobility、Pay 等，各自金額未找到）"
+   }
+  },
+  {
+   "parent": "Talk Biz",
+   "labels": [
+    "廣告與訂閱（Ads & Subscription）",
+    "商務（Commerce）"
+   ],
+   "values": {
+    "FY2025": {}
+   },
+   "drivers": {
+    "廣告與訂閱（Ads & Subscription）": "命題模組（原型 A）：AI 暴露廣告＝開啟次數 x（1−外部分流）x 每次開啟營收 x（1＋AI 回答占比 x（R−1））；其餘為其他廣告與訂閱",
+    "商務（Commerce）": "3Q26 年增 15.7% 線性收斂，三情境加減商務成長（+2／0／−3 個百分點）"
+   }
+  },
+  {
+   "parent": "Content",
+   "labels": [
+    "Music",
+    "Story",
+    "Media"
+   ],
+   "values": {
+    "FY2025": {
+     "Music": 2047.8,
+     "Story": 953.3,
+     "Media": 360.9
+    }
+   },
+   "drivers": {
+    "Music": "成長率收斂至 3%",
+    "Story": "降幅收斂至持平",
+    "Media": "3Q26 起墊高後成長收斂"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收"
+ ]
+}

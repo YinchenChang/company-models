@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-09-30,2021-09-30,11058.0,6009.8,,1.84,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2021-12-31,2021-12-31,12208.0,6459.3,,1.89,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,12438.0,6871.8,,1.81,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,8145.0,7144.7,,1.14,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,8248.0,7299.1,0.2145,1.13,0.0527,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2022-12-31,2022-12-31,7881.0,7230.3,0.1194,1.09,0.0913,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,8536.0,7113.3,0.0351,1.2,0.3414,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,7974.0,6933.9,-0.0295,1.15,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-09-30,2023-09-30,7718.0,6653.4,-0.0885,1.16,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-12-31,2023-12-31,9156.0,6402.8,-0.1144,1.43,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-03-31,2024-03-31,8202.0,6166.9,-0.133,1.33,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-06-30,2024-06-30,6601.0,6000.9,-0.1346,1.1,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-09-30,2024-09-30,6896.0,5894.0,-0.1141,1.17,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-12-31,2024-12-31,7151.0,5813.8,-0.092,1.23,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-03-31,2025-03-31,5479.0,5648.5,-0.0841,0.97,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-06-30,2025-06-30,4122.0,5570.3,-0.0718,0.74,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-09-30,2025-09-30,3397.0,5479.0,-0.0704,0.62,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-12-31,2025-12-31,2700.0,5400.0,-0.0712,0.5,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-03-31,2026-03-31,2524.0,5370.2,-0.0493,0.47,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-06-30,2026-06-30,3086.0,5320.7,-0.0448,0.58,,USD,https://stockanalysis.com/stocks/rhi/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）

@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-09-30,2021-09-30,826585.0,12734.3,,64.91,,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2021-12-31,2021-12-31,716736.0,14148.0,,50.66,,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,579570.0,15891.7,,36.47,,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,483094.0,18093.4,,26.7,,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,496880.0,20489.9,0.609,24.25,0.3982,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2022-12-31,2022-12-31,506076.0,22196.3,0.5689,22.8,0.4008,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,479241.0,23457.7,0.4761,20.43,0.4291,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,577070.0,24246.6,0.3401,23.8,0.6998,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-09-30,2023-09-30,537375.0,24459.5,0.1937,21.97,1.134,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-12-31,2023-12-31,663143.0,24836.8,0.119,26.7,2.2444,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-03-31,2024-03-31,721437.0,25367.0,0.0814,28.44,3.4942,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-06-30,2024-06-30,875458.0,25870.5,0.067,33.84,5.0528,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-09-30,2024-09-30,1046019.0,26623.0,0.0885,39.29,4.4418,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-12-31,2024-12-31,1120467.0,27570.5,0.1101,40.64,3.6923,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-03-31,2025-03-31,927313.0,28497.6,0.1234,32.54,2.6366,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-06-30,2025-06-30,960899.0,29639.1,0.1457,32.42,2.2256,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-09-30,2025-09-30,847996.0,30680.0,0.1524,27.64,1.8138,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-12-31,2025-12-31,863734.0,31650.2,0.148,27.29,1.8443,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-03-31,2026-03-31,626752.0,32848.6,0.1527,19.08,1.2497,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-06-30,2026-06-30,633423.0,33746.6,0.1386,18.77,1.3544,INR,https://stockanalysis.com/quote/nse/NAUKRI/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,

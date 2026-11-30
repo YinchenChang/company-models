@@ -1,0 +1,1341 @@
+{
+ "company": "Zscaler",
+ "ticker": "ZS",
+ "thesis": "@README!A6",
+ "question": "AI 進入零信任與資安後，代理流量與模組加購的增量，能否抵過價格侵蝕與推論成本，並撐起現價（現價已含 CrowdStrike 併購預期）",
+ "scenarios": [
+  {
+   "key": "A",
+   "name": "情境 A（代理單位多、加購高、侵蝕低）"
+  },
+  {
+   "key": "B",
+   "name": "情境 B（基準）"
+  },
+  {
+   "key": "C",
+   "name": "情境 C（代理單位少、加購低、侵蝕高）"
+  }
+ ],
+ "wide_text": true,
+ "layout": "v1.3",
+ "hero": {
+  "rec": "@Val!B28",
+  "tiles": [
+   [
+    "@Val!A16",
+    "@Val!B16|n2",
+    [
+     "上檔空間 ",
+     "@Val!B20|sp1"
+    ]
+   ],
+   [
+    "@Val!A18",
+    "@Val!B18|n2",
+    [
+     "上檔空間 ",
+     "@Val!B22|sp1"
+    ]
+   ],
+   [
+    "@Val!A15",
+    "@Val!B15|n2",
+    ""
+   ]
+  ],
+  "note": [
+   "@README!A5",
+   "@README!A21"
+  ]
+ },
+ "sections": [
+  {
+   "id": "thesis",
+   "title": "命題與核心問題",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@README!A6"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "營收（十億美元）：FY2024A–FY2032E（情境 B）",
+     "x": "@PL!C3:K3",
+     "fmt": "n0",
+     "stack": false,
+     "pad": 1.15,
+     "bars": [
+      {
+       "name": [
+        "@PL!A10"
+       ],
+       "y": "@PL!C10:K10",
+       "color": "#0b7a80"
+      }
+     ],
+     "caption": "單一應報導分部、單一營收線（合併營收）；百萬美元，圖軸以十億計；FY2027E 起為情境 B；FY2026 含 Red Canary 併購貢獻；不含 CrowdStrike 併購。"
+    },
+    {
+     "type": "h3",
+     "text": "重點觀察"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "@README!A12",
+      "@README!A13",
+      "@README!A14",
+      "@README!A15",
+      "@README!A16"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "命題回覆（依模型計算）"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A9",
+      "@README!A10",
+      "@README!A11"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "本版要點"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A8",
+      "@README!A18",
+      "@README!A20",
+      "@README!A22",
+      "@README!A19"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valuation",
+   "title": "估值",
+   "blocks": [
+    {
+     "type": "bars",
+     "title": "目標價與現價（美元；豎線＝現價）",
+     "fmt": "n2",
+     "items": [
+      {
+       "label": "@Val!A17",
+       "value": "@Val!B17",
+       "series": 1
+      },
+      {
+       "label": "@Val!A18",
+       "value": "@Val!B18",
+       "series": 2
+      },
+      {
+       "label": "@Val!A16",
+       "value": "@Val!B16",
+       "series": 0
+      }
+     ],
+     "ref": {
+      "label": "@Val!A15",
+      "value": "@Val!B15"
+     }
+    },
+    {
+     "type": "kv",
+     "items": [
+      [
+       "@Val!A7",
+       "@Val!B7|p2"
+      ],
+      [
+       "@Val!A8",
+       "@Val!B8|p2"
+      ],
+      [
+       "@Val!A11",
+       "@Val!B11|p2"
+      ],
+      [
+       "@Val!A13",
+       "@Val!B13|p2"
+      ],
+      [
+       "@Val!A12",
+       "@Val!B12|p2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "結論（三情境加權）",
+     "head": [
+      "項目",
+      "值／情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "15-31,35",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "20": {
+        "B": "sp1"
+       },
+       "21": {
+        "B": "sp1"
+       },
+       "22": {
+        "B": "sp1"
+       },
+       "23": {
+        "B": ""
+       },
+       "24": {
+        "B": ""
+       },
+       "25": {
+        "B": ""
+       },
+       "26": {
+        "B": "n0",
+        "C": "n0",
+        "D": "n0"
+       },
+       "28": {
+        "B": ""
+       },
+       "19": {
+        "C": ""
+       },
+       "35": {
+        "B": "p0",
+        "C": "p0",
+        "D": "p0"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "caption": "DCF（股票薪酬加回）對照：只作對照，不進加權目標價",
+     "head": [
+      "項目",
+      "值／情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "32-34",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "DCF 彙總（三情境；百萬美元，股數為百萬股，每股為美元）",
+     "head": [
+      "項目",
+      "情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "37-47",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n1",
+       "n1",
+       "n1"
+      ],
+      "row_fmt": {
+       "45": {
+        "B": "p1",
+        "C": "p1",
+        "D": "p1"
+       },
+       "46": {
+        "B": "n0",
+        "C": "n0",
+        "D": "n0"
+       },
+       "47": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       },
+       "44": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       },
+       "43": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       },
+       "42": {
+        "B": "n0",
+        "C": "n0",
+        "D": "n0"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "caption": "Comparable（同業 P/S × 歷史相對倍數 × 目標時點 TTM 營收；盈餘型倍數僅對照）",
+     "head": [
+      "項目",
+      "值／情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "49-70",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "57": {
+        "C": ""
+       },
+       "70": {
+        "C": ""
+       },
+       "68": {
+        "B": "n2"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：歷史相對倍數逐季（共用庫讀值；PS 與 PSG）",
+     "head": [
+      "財季末",
+      "實際財季末",
+      "ZS 市銷率",
+      "同業中位市銷率",
+      "同業家數",
+      "PS 相對值",
+      "PSG 相對值"
+     ],
+     "rowgen": {
+      "sheet": "RelHist",
+      "rows": "7-26",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "",
+       "n2",
+       "n2",
+       "n0",
+       "n2",
+       "n2"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：歷史相對倍數讀數、Sens 區間與現行比值",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rowgen": {
+      "sheet": "RelHist",
+      "rows": "28-47",
+      "cols": [
+       "A",
+       "B"
+      ],
+      "fmts": [
+       "",
+       "n2"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：折現率組成與期間、評等邊界",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "4-6,9-10,75-81",
+      "cols": [
+       "A",
+       "B"
+      ],
+      "fmts": [
+       "",
+       "n4"
+      ],
+      "row_fmt": {
+       "80": {
+        "B": "p1"
+       },
+       "81": {
+        "B": "p1"
+       },
+       "79": {
+        "B": ""
+       },
+       "78": {
+        "B": ""
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "title": "敏感度",
+   "blocks": [
+    {
+     "type": "tornado",
+     "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）",
+     "sheet": "Sens",
+     "rows": "66,68,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,87,88,89,90,98,99,100,101,104,105,106,108,109,112",
+     "label_col": "A",
+     "value_col": "B",
+     "fmt": "sp1"
+    },
+    {
+     "type": "tornado",
+     "title": "加權目標價相對基準：輸入取高值（一次改一個，整本重算）",
+     "sheet": "Sens",
+     "rows": "64,66,68,69,70,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,98,99,100,101,104,105,107,110,111,112",
+     "label_col": "A",
+     "value_col": "C",
+     "fmt": "sp1"
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Sens!A2"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Sens!A9"
+     ]
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：全部案例（加權、DCF、Comparable 目標價）",
+     "head": [
+      "案例",
+      "設定",
+      "鍵",
+      "低案加權",
+      "高案加權",
+      "低案 DCF",
+      "高案 DCF",
+      "低案 Comparable",
+      "高案 Comparable"
+     ],
+     "rowgen": {
+      "sheet": "Sens",
+      "rows": "12-60",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I"
+      ],
+      "fmts": [
+       "",
+       "",
+       "",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2"
+      ]
+     }
+    },
+    {
+     "type": "kv",
+     "items": [
+      [
+       "build_id",
+       "@Sens!D3"
+      ],
+      [
+       "模型狀態",
+       "@Sens!D4"
+      ],
+      [
+       "@Sens!A5",
+       "@Sens!D5|n2"
+      ],
+      [
+       "@Sens!A6",
+       "@Sens!D6|n2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "revdcf",
+   "title": "反向 DCF：現價隱含什麼",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@RevDCF!A1"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@RevDCF!A2"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "現價隱含值與模型基準（情境 B；DCF 單法）",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rowgen": {
+      "sheet": "RevDCF",
+      "rows": "4-22",
+      "cols": [
+       "A",
+       "B"
+      ],
+      "fmts": [
+       "",
+       "n2"
+      ],
+      "row_fmt": {
+       "6": {
+        "B": "n1"
+       },
+       "7": {
+        "B": "n0"
+       },
+       "8": {
+        "B": "n0"
+       },
+       "9": {
+        "B": "n0"
+       },
+       "10": {
+        "B": "n0"
+       },
+       "11": {
+        "B": "p1"
+       },
+       "12": {
+        "B": "p1"
+       },
+       "13": {
+        "B": "n0"
+       },
+       "14": {
+        "B": "n0"
+       },
+       "15": {
+        "B": "n0"
+       },
+       "16": {
+        "B": "n2"
+       },
+       "17": {
+        "B": "p1"
+       },
+       "18": {
+        "B": "sp1"
+       },
+       "19": {
+        "B": "x1"
+       },
+       "20": {
+        "B": "x1"
+       },
+       "21": {
+        "B": "p1"
+       },
+       "22": {
+        "B": "p1"
+       }
+      }
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@RevDCF!B23"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl",
+   "title": "損益（標準損益表）",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A1"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A2"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "營收（十億美元）與營業利益率：FY2024A–FY2032E（情境 B）",
+     "x": "@PL!C3:K3",
+     "fmt": "n0",
+     "fmt_r": "p0",
+     "stack": false,
+     "pad": 1.3,
+     "bars": [
+      {
+       "name": [
+        "@PL!A107"
+       ],
+       "y": "@PL!C107:K107",
+       "color": "#6fa8dc"
+      }
+     ],
+     "lines": [
+      {
+       "name": [
+        "@PL!A114"
+       ],
+       "y": "@PL!C114:K114",
+       "axis": "r",
+       "color": "#3b3838",
+       "labels": true
+      }
+     ],
+     "caption": "長條＝營收（百萬美元，軸以十億計）；折線＝GAAP 營業利益率（右軸）；GAAP 口徑含股票薪酬與收購無形資產攤銷。FY2027E 起為情境 B。"
+    },
+    {
+     "type": "table",
+     "caption": "標準損益表（GAAP；百萬美元，EPS 為美元）：FY2024A–FY2026A 實績、FY2027E–FY2032E 情境 B",
+     "head": [
+      "項目",
+      "@PL!C3",
+      "@PL!D3",
+      "@PL!E3",
+      "@PL!F3",
+      "@PL!G3",
+      "@PL!H3",
+      "@PL!I3",
+      "@PL!J3",
+      "@PL!K3"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "107-120,126",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K"
+      ],
+      "fmts": [
+       "",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0"
+      ],
+      "row_fmt": {
+       "108": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1",
+        "K": "p1"
+       },
+       "111": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1",
+        "K": "p1"
+       },
+       "114": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1",
+        "K": "p1"
+       },
+       "119": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1",
+        "K": "p1"
+       },
+       "126": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1",
+        "K": "p1"
+       },
+       "120": {
+        "C": "n2",
+        "D": "n2",
+        "E": "n2",
+        "F": "n2",
+        "G": "n2",
+        "H": "n2",
+        "I": "n2",
+        "J": "n2",
+        "K": "n2"
+       }
+      }
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A128"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "FCFF：情境 A／B／C（十億美元）",
+     "x": "@PL!F3:K3",
+     "fmt": "n0",
+     "stack": false,
+     "pad": 1.2,
+     "bars": [
+      {
+       "name": [
+        "情境 ",
+        "A",
+        "：FCFF"
+       ],
+       "y": "@PL_A!F72:K72",
+       "color": "#7fb8bb"
+      },
+      {
+       "name": [
+        "情境 ",
+        "B",
+        "：FCFF"
+       ],
+       "y": "@PL!F72:K72",
+       "color": "#3b3838"
+      },
+      {
+       "name": [
+        "情境 ",
+        "C",
+        "：FCFF"
+       ],
+       "y": "@PL_C!F72:K72",
+       "color": "#d9a08f"
+      }
+     ],
+     "caption": "三情境的無槓桿自由現金流（百萬美元，軸以十億計）；標準 FCFF 以 GAAP EBIT 計稅後利益，股票薪酬不加回。"
+    },
+    {
+     "type": "table",
+     "caption": "營收（情境 B；單一營收線與核對列）",
+     "head": [
+      "項目",
+      "@PL!C3",
+      "@PL!D3",
+      "@PL!E3",
+      "@PL!F3",
+      "@PL!G3",
+      "@PL!H3",
+      "@PL!I3",
+      "@PL!J3",
+      "@PL!K3"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "10-12",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K"
+      ],
+      "fmts": [
+       "",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "title": "驅動因子：受保護單位、代理流量與推論成本",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@README!A17"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "AI 淨效果的三個分項（情境 B；十億美元）",
+     "x": "@PL!F3:K3",
+     "fmt": "n1",
+     "stack": false,
+     "pad": 1.2,
+     "bars": [
+      {
+       "name": [
+        "@PL!A30"
+       ],
+       "y": "@PL!F30:K30",
+       "color": "#0b7a80"
+      },
+      {
+       "name": [
+        "@PL!A31"
+       ],
+       "y": "@PL!F31:K31",
+       "color": "#c29a2b"
+      },
+      {
+       "name": [
+        "@PL!A32"
+       ],
+       "y": "@PL!F32:K32",
+       "color": "#b4472f"
+      }
+     ],
+     "lines": [
+      {
+       "name": [
+        "@PL!A33"
+       ],
+       "y": "@PL!F33:K33",
+       "color": "#3b3838",
+       "labels": true
+      }
+     ],
+     "caption": "長條＝AI 營收增量、定價侵蝕、推論成本增量（皆相對 FY2026，百萬美元，軸以十億計）；折線＝AI 淨效果。推論成本取 Tokenomics 市場價。"
+    },
+    {
+     "type": "table",
+     "caption": "命題模組推導（情境 B；單位依列）",
+     "head": [
+      "項目",
+      "@PL!E3",
+      "@PL!F3",
+      "@PL!G3",
+      "@PL!H3",
+      "@PL!I3",
+      "@PL!J3",
+      "@PL!K3"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "15-36",
+      "cols": [
+       "A",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "情境驅動（三情境並排，進加權目標價；In 頁情境驅動對照）",
+     "head": [
+      "@In!B160",
+      "@In!D160",
+      "@In!E160",
+      "@In!F160"
+     ],
+     "rowgen": {
+      "sheet": "In",
+      "rows": "161-165",
+      "cols": [
+       "B",
+       "D",
+       "E",
+       "F"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "165": {
+        "D": "p0",
+        "E": "p0",
+        "F": "p0"
+       },
+       "162": {
+        "D": "p0",
+        "E": "p0",
+        "F": "p0"
+       },
+       "163": {
+        "D": "p0",
+        "E": "p0",
+        "F": "p0"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：單一參數區間（基準進主模型，敏感度低／高只用於敏感度頁）",
+     "head": [
+      "@In!B3",
+      "@In!D3",
+      "@In!E3",
+      "@In!F3",
+      "@In!G3"
+     ],
+     "rowgen": {
+      "sheet": "In",
+      "rows": "8-41,54-157",
+      "cols": [
+       "B",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n3",
+       "n3",
+       "n3",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "recon",
+   "title": "對帳：公司指引與共識",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@Recon!A1"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "指引與共識對照（FY2027）",
+     "head": [
+      "項目",
+      "本模型",
+      "指引低",
+      "指引高",
+      "共識",
+      "判定",
+      "說明"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "5-11",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n3",
+       "n3",
+       "n3",
+       "n3",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "@Recon!A13",
+     "head": [
+      "@Recon!A14",
+      "@Recon!B14",
+      "@Recon!C14",
+      "@Recon!D14",
+      "@Recon!E14",
+      "@Recon!F14",
+      "@Recon!G14"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "15-19",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "n0",
+       "sp1"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "@Recon!A21",
+     "head": [
+      "@Recon!A22",
+      "@Recon!B22",
+      "@Recon!C22",
+      "@Recon!D22",
+      "@Recon!E22",
+      "@Recon!F22",
+      "@Recon!G22"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "23-26",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n3",
+       "n3",
+       "n3",
+       "",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：逐分部、有機成長、同業可比性與 Tokenomics 讀值",
+     "head": [
+      "項目",
+      "欄一",
+      "欄二",
+      "欄三",
+      "欄四",
+      "欄五",
+      "欄六"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "30-80",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n3",
+       "n3",
+       "n3",
+       "n3",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "風險登錄",
+     "head": [
+      "風險",
+      "是否建模",
+      "理由",
+      "觀察指標"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "84-89",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "",
+       "",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "title": "資料狀態",
+   "blocks": [
+    {
+     "type": "kv",
+     "items": [
+      [
+       "模型版本",
+       [
+        "$version",
+        "（",
+        "$date",
+        "）"
+       ]
+      ],
+      [
+       "版本與日期",
+       "@README!A1"
+      ],
+      [
+       "build_id",
+       "@Sens!D3"
+      ],
+      [
+       "來源 xlsx",
+       "$xlsx"
+      ],
+      [
+       "來源 xlsx 的雜湊指紋",
+       "$sha"
+      ],
+      [
+       "Tokenomics 快照",
+       [
+        "@Recon!B56",
+        "；",
+        "@Recon!C56"
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "市場資料日期與失效條件"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A2",
+      "@README!A32",
+      "@README!A33",
+      "@README!A34"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "不適用與未做項目"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A25",
+      "@README!A26",
+      "@README!A27",
+      "@README!A28",
+      "@README!A29",
+      "@README!A30",
+      "@README!A31"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "「未找到」清單"
+    },
+    {
+     "type": "scan",
+     "needle": "未找到",
+     "collapse": true,
+     "summary": "展開：標為「未找到」的項目",
+     "sheets": {
+      "Recon": [
+       "A",
+       "F"
+      ],
+      "In": [
+       "B"
+      ],
+      "Q": [
+       "A"
+      ]
+     },
+     "empty": "沒有標為未找到的項目。"
+    }
+   ]
+  }
+ ]
+}

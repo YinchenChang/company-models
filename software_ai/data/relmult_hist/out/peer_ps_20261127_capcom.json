@@ -1,0 +1,43 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/capcom.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "capcom": {
+   "ticker": "CAPCOM",
+   "own_ps": 7.69,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.8,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 5,
+     "stale": [
+      "NINTENDO(2026-10-23)",
+      "SQUAREENIX(2026-11-05)",
+      "BANDAINAMCO(2026-10-29)",
+      "KOEITECMO(2026-09-29)",
+      "NEXON(2026-11-25)"
+     ],
+     "peers": {
+      "NINTENDO": 4.35,
+      "KONAMI": 7.16,
+      "SQUAREENIX": 3.53,
+      "BANDAINAMCO": 2.89,
+      "KOEITECMO": 6.01,
+      "NEXON": 4.8,
+      "TTWO": 6.72
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.03,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.045725646123260466,
+     "note": ""
+    }
+   }
+  }
+ }
+}

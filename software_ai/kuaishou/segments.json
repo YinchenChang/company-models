@@ -1,0 +1,63 @@
+{
+ "company": "快手",
+ "ticker": "1024",
+ "model_sheet": "PL",
+ "note": "營收分類（公司損益表按服務類型分列）：線上營銷服務、直播、其他服務（含電商、遊戲與可靈 AI）。IFRS 8 營運分部為國內／海外（FY2025 國內營收 137,702、海外 5,074 百萬人民幣；Q 頁有季度值），營收類型不是營運分部，故本檔『official_segments』填營收類型，並在此說明。命題模組：線上營銷服務＝用戶日 x（1−分流）x 每用戶日營收 x（1＋AI 帶動占比 x（R−1））（原型 A，按廣告計價）；可靈 AI 為其他服務中獨立的 AI 增量項，公司只揭露下限或單季值（Interested-party），模型子線『其他服務（不含可靈 AI）』與『可靈 AI（AI 增量項）』為模型分類，非官方揭露子線。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "線上營銷服務",
+   "label": "線上營銷服務",
+   "period": "FY2025",
+   "value": 81462,
+   "unit": "百萬人民幣",
+   "source": "快手 4Q25 業績公告（FY2025 年度損益；2025 年報 p.8 五年摘要）；data/facts_kuaishou.csv",
+   "url": "https://ir.kuaishou.com/system/files-encrypted/nasdaq_kms/assets/2026/03/25/4-55-51/HKEX-EPS_20260325_12066247_0.pdf"
+  },
+  {
+   "name": "直播",
+   "label": "直播",
+   "period": "FY2025",
+   "value": 39087,
+   "unit": "百萬人民幣",
+   "source": "快手 4Q25 業績公告（FY2025 年度損益；2025 年報 p.8 五年摘要）；data/facts_kuaishou.csv",
+   "url": "https://ir.kuaishou.com/system/files-encrypted/nasdaq_kms/assets/2026/03/25/4-55-51/HKEX-EPS_20260325_12066247_0.pdf"
+  },
+  {
+   "name": "其他服務",
+   "label": "其他服務",
+   "period": "FY2025",
+   "value": 22227,
+   "unit": "百萬人民幣",
+   "source": "快手 4Q25 業績公告（FY2025 年度損益；2025 年報 p.8 五年摘要）；data/facts_kuaishou.csv",
+   "url": "https://ir.kuaishou.com/system/files-encrypted/nasdaq_kms/assets/2026/03/25/4-55-51/HKEX-EPS_20260325_12066247_0.pdf"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 142776,
+  "operatingIncome": 20637,
+  "check": "線上營銷服務＋直播＋其他服務－合併營收：FY2025 差 0（81,462＋39,087＋22,227＝142,776，公司揭露 142,776）；FY2024 72,419＋37,061＋17,418＝126,898，差 0。百萬人民幣"
+ },
+ "sublines": [
+  {
+   "parent": "其他服務",
+   "labels": [
+    "其他服務（不含可靈 AI）",
+    "可靈 AI（AI 增量項）"
+   ],
+   "values": {
+    "FY2025": {
+     "其他服務（不含可靈 AI）": 21127,
+     "可靈 AI（AI 增量項）": 1100
+    }
+   },
+   "drivers": {
+    "其他服務（不含可靈 AI）": "FY2027 以 3Q26 水準持平反推；FY2028 起年增 Assumed 區間線性收斂",
+    "可靈 AI（AI 增量項）": "FY2025 為北京可靈備考營收約 11 億（Interested-party，媒體轉述）；FY2026E 起按情境成長，推論成本以營收比 Assumed"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收"
+ ]
+}

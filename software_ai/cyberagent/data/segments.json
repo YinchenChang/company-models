@@ -1,0 +1,19 @@
+{
+ "company": "CyberAgent",
+ "ticker": "4751",
+ "model_sheet": "PL",
+ "note": "官方報告分部：Media&IP、インターネット広告、ゲーム、投資育成（四報告分部；另有セグメント間取引消除與全社費用等調整）。FY2025 數字取自有價證券報告書 FY2025 p.95（含分部間營收，公司 FY2025 重編後口徑）；FY2026 取自決算短信後的二次來源報導（億圓精度，三處一致），投資育成為九個月累計年化估計。金額十億日圓。",
+ "official_segments": [
+  {"name": "Media&IP", "label": "Media&IP", "period": "FY2025", "value": 231.543, "unit": "十億日圓", "source": "有價證券報告書 FY2025 p.95；data/facts_cyberagent.csv", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf"},
+  {"name": "インターネット広告", "label": "インターネット広告", "period": "FY2025", "value": 461.22, "unit": "十億日圓", "source": "同上", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf"},
+  {"name": "ゲーム", "label": "ゲーム", "period": "FY2025", "value": 216.71, "unit": "十億日圓", "source": "同上", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf"},
+  {"name": "投資育成", "label": "投資育成", "period": "FY2025", "value": 1.663, "unit": "十億日圓", "source": "同上", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf"},
+  {"name": "セグメント間取引", "label": "セグメント間取引", "period": "FY2025", "value": -37.107, "unit": "十億日圓", "source": "同上（分部間消除）", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100XCU9.pdf"}
+ ],
+ "consolidated": {
+  "period": "FY2025", "revenue": 874.03, "operatingIncome": 71.702,
+  "check": "Media&IP＋インターネット広告＋ゲーム＋投資育成＋セグメント間取引－合併營收：FY2025 公司原表差 0.002（四捨五入）；模型以合併營收減四分部反推分部間消除，三年皆差 0。十億日圓"
+ },
+ "sublines": [],
+ "check_labels": ["檢查：分部合計 − 合併營收"]
+}

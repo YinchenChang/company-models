@@ -1,0 +1,7 @@
+IF_PriceRef_Luna
+IF_PriceRef_Sol
+IF_PriceRef_Astra
+IF_FullCost_Luna
+IF_FullCost_Sol
+IF_FullCostDefault_Luna
+IF_TaskTokMult

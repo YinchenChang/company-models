@@ -3,7 +3,7 @@
 # 不 force、不動站根與 wattonomics/、siliconomics/、physical_ai/。比照 markets/invest_map/publish_map_only.sh。
 # 先檢查：dist/index.html 存在、每個有連結的模型 HTML 來源檔都在，缺任何一份就停止。
 # 用法（在 main 的工作目錄）：bash software_ai/map/publish_software_map.sh
-# 需要 Andy 在對話中明確說「發布」；本檔只是腳本，建置者不得執行。
+# 需要 專案負責人 在對話中明確說「發布」；本檔只是腳本，建置者不得執行。
 set -euo pipefail
 ROOT=$(git rev-parse --show-toplevel)
 SHA=$(git -C "$ROOT" rev-parse --short HEAD)

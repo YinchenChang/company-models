@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-09-30,2021-09-30,10688.0,23751.1,,0.45,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2021-12-31,2021-12-31,11045.0,24544.4,,0.45,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,10002.0,25646.2,,0.39,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,8447.0,26396.9,,0.32,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,8151.0,27170.0,0.1439,0.3,0.0208,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2022-12-31,2022-12-31,10416.0,27410.5,0.1168,0.38,0.0325,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,9973.0,27702.8,0.0802,0.36,0.0449,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,8841.0,26790.9,0.0149,0.33,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-09-30,2023-09-30,9444.0,26233.3,-0.0345,0.36,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-12-31,2023-12-31,10227.0,25567.5,-0.0672,0.4,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-03-31,2024-03-31,8709.0,24882.9,-0.1018,0.35,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-06-30,2024-06-30,7504.0,24206.5,-0.0965,0.31,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-09-30,2024-09-30,7827.0,24459.4,-0.0676,0.32,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-12-31,2024-12-31,7130.0,23766.7,-0.0704,0.3,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-03-31,2025-03-31,6690.0,23892.9,-0.0398,0.28,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-06-30,2025-06-30,6869.0,23686.2,-0.0215,0.29,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-09-30,2025-09-30,6338.0,23474.1,-0.0403,0.27,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-12-31,2025-12-31,5672.0,22688.0,-0.0454,0.25,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-03-31,2026-03-31,3909.0,22994.1,-0.0376,0.17,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-06-30,2026-06-30,4423.0,23278.9,-0.0172,0.19,,EUR,https://stockanalysis.com/quote/ams/RAND/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）

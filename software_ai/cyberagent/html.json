@@ -1,0 +1,1842 @@
+{
+ "company": "CyberAgent",
+ "ticker": "4751",
+ "layout": "v1.3",
+ "wide_text": true,
+ "thesis": "@README!A3",
+ "question": "FY2033E 的 AI 淨效果（營業利益）在三情境是否為正；對廣告代理（毛額認列、利益率低）與遊戲分部，AI 是否足以改變利益結構",
+ "scenarios": [
+  {
+   "key": "A",
+   "name": "情境 A（分流小、回收與預算增幅大）"
+  },
+  {
+   "key": "B",
+   "name": "情境 B（基準）"
+  },
+  {
+   "key": "C",
+   "name": "情境 C（聊天介面大量接走查詢）"
+  }
+ ],
+ "hero": {
+  "rec": "@Val!B17",
+  "tiles": [
+   [
+    "@Val!A8",
+    "@Val!B8|n2",
+    [
+     "上檔空間 ",
+     "@Val!B11|sp1"
+    ]
+   ],
+   [
+    "@Val!A7",
+    "@Val!B7|n2",
+    [
+     "上檔空間 ",
+     "@Val!B12|sp1"
+    ]
+   ],
+   [
+    "@Val!A9",
+    "@Val!B9|n2",
+    ""
+   ]
+  ],
+  "note": [
+   "@README!A11"
+  ]
+ },
+ "sections": [
+  {
+   "id": "thesis",
+   "title": "命題與核心問題",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@README!A5"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "營收（十億日圓，依分部堆疊）與營業利益率：FY2024A–FY2033E（情境 B）",
+     "x": "@PL!C4:L4",
+     "fmt": "n0",
+     "fmt_r": "p0",
+     "stack": true,
+     "pad": 1.3,
+     "total": "@PL!C52:L52",
+     "bars": [
+      {
+       "name": [
+        "@PL!A43"
+       ],
+       "y": "@PL!C43:L43",
+       "color": "#6fa8dc"
+      },
+      {
+       "name": [
+        "@PL!A48"
+       ],
+       "y": "@PL!C48:L48",
+       "color": "#0b7a80"
+      },
+      {
+       "name": [
+        "@PL!A49"
+       ],
+       "y": "@PL!C49:L49",
+       "color": "#c29a2b"
+      }
+     ],
+     "lines": [
+      {
+       "name": [
+        "@PL!A73"
+       ],
+       "y": "@PL!C73:L73",
+       "axis": "r",
+       "color": "#3b3838",
+       "labels": true
+      }
+     ],
+     "caption": "堆疊＝三個主要官方分部（投資育成金額極小未畫出；分部間消除為負值，未畫出，合計以標準損益表為準）；折線＝合併營業利益率（右軸）。FY2027E 起為情境 B。"
+    },
+    {
+     "type": "h3",
+     "text": "命題與核心問題"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A3",
+      "@README!A4"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "重點觀察"
+    },
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "@README!A6",
+      "@README!A7",
+      "@README!A8",
+      "@README!A9",
+      "@README!A10"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "情境分化依據"
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@README!A13"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valuation",
+   "title": "估值",
+   "blocks": [
+    {
+     "type": "bars",
+     "title": "四個目標價與現價（日圓；豎線＝現價）",
+     "fmt": "n0",
+     "items": [
+      {
+       "label": "@Val!A6",
+       "value": "@Val!B6",
+       "series": 1
+      },
+      {
+       "label": "@Val!A7",
+       "value": "@Val!B7",
+       "series": 2
+      },
+      {
+       "label": "@Val!A8",
+       "value": "@Val!B8",
+       "series": 0
+      },
+      {
+       "label": "@Val!A10",
+       "value": "@Val!B10",
+       "series": 1
+      }
+     ],
+     "ref": {
+      "label": "@Val!A9",
+      "value": "@Val!B9"
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Val!A2"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "結論",
+     "head": [
+      "項目",
+      "數值",
+      "說明"
+     ],
+     "rows": [
+      [
+       "@Val!A6",
+       "@Val!B6|n2",
+       "@Val!E6"
+      ],
+      [
+       "@Val!A7",
+       "@Val!B7|n2",
+       "@Val!E7"
+      ],
+      [
+       "@Val!A8",
+       "@Val!B8|n2",
+       "@Val!E8"
+      ],
+      [
+       "@Val!A9",
+       "@Val!B9|n2",
+       "@Val!E9"
+      ],
+      [
+       "@Val!A10",
+       "@Val!B10|n0",
+       "@Val!E10"
+      ],
+      [
+       "@Val!A11",
+       "@Val!B11|sp1",
+       ""
+      ],
+      [
+       "@Val!A12",
+       "@Val!B12|sp1",
+       ""
+      ],
+      [
+       "@Val!A13",
+       "@Val!B13",
+       "@Val!E13"
+      ],
+      [
+       "@Val!A14",
+       "@Val!B14",
+       "@Val!E14"
+      ],
+      [
+       "@Val!A15",
+       "@Val!B15",
+       "@Val!E15"
+      ],
+      [
+       "@Val!A16",
+       "@Val!B16|n1",
+       "@Val!E16"
+      ],
+      [
+       "@Val!A17",
+       "@Val!B17",
+       "@Val!E17"
+      ],
+      [
+       "@Val!A18",
+       "@Val!B18",
+       "@Val!E18"
+      ]
+     ]
+    },
+    {
+     "type": "kv",
+     "items": [
+      [
+       "@Val!A21",
+       "@Val!B21|p2"
+      ],
+      [
+       "@Val!A22",
+       "@Val!B22|n2"
+      ],
+      [
+       "@Val!A23",
+       "@Val!B23|p1"
+      ],
+      [
+       "@Val!A24",
+       "@Val!B24|p2"
+      ],
+      [
+       "@Val!A26",
+       "@Val!B26|p2"
+      ],
+      [
+       "@Val!A30",
+       "@Val!B30|p2"
+      ],
+      [
+       "@Val!A31",
+       "@Val!B31|p2"
+      ],
+      [
+       "@Val!A32",
+       "@Val!B32|p1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "DCF 彙總（三情境；十億日圓，每股為日圓）",
+     "head": [
+      "項目",
+      "情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "36-47",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n1",
+       "n1",
+       "n1"
+      ],
+      "row_fmt": {
+       "41": {
+        "B": "p1",
+        "C": "p1",
+        "D": "p1"
+       },
+       "46": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       },
+       "47": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "caption": "Comparable 主腿：P/S 加總（同業中位 P/S × rel_mult × 目標時點 TTM 營收；十億日圓）",
+     "head": [
+      "分部",
+      "情境 A",
+      "情境 B",
+      "情境 C",
+      "P/S × rel_mult",
+      "rel_mult"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "51-61",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "fmts": [
+       "",
+       "n1",
+       "n1",
+       "n1",
+       "n3",
+       "n3"
+      ],
+      "row_fmt": {
+       "61": {
+        "B": "n2",
+        "C": "n2",
+        "D": "n2"
+       }
+      }
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@README!A44"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@README!A46"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "同業現價 P/S（Analogy；逾期＝價格日與現價基準日相差超過兩個交易日）",
+     "head": [
+      "公司",
+      "代號",
+      "P/S",
+      "價格日",
+      "逾期"
+     ],
+     "rowgen": {
+      "sheet": "Peers",
+      "rows": "4-9",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "fmts": [
+       "",
+       "",
+       "n2",
+       "",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "DCF 與 Comparable 落差分解（情境 B，每股日圓）",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rows": [
+      [
+       "@Val!A76",
+       "@Val!B76|n2"
+      ],
+      [
+       "@Val!A77",
+       "@Val!B77|n2"
+      ],
+      [
+       "@Val!A78",
+       "@Val!B78|n2"
+      ],
+      [
+       "@Val!A79",
+       "@Val!B79|n2"
+      ],
+      [
+       "@Val!A80",
+       "@Val!B80"
+      ],
+      [
+       "@Val!A81",
+       "@Val!B81|n2"
+      ],
+      [
+       "@Val!A82",
+       "@Val!B82|n0"
+      ],
+      [
+       "@Val!A83",
+       "@Val!B83|n1"
+      ],
+      [
+       "@Val!A84",
+       "@Val!B84|n1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "本公司現行倍數與同業中位數（隱含重估）",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rows": [
+      [
+       "@Val!A87",
+       "@Val!B87|n2"
+      ],
+      [
+       "@Val!A88",
+       "@Val!B88|n2"
+      ],
+      [
+       "@Val!A89",
+       "@Val!B89|n2"
+      ],
+      [
+       "@Val!A90",
+       "@Val!B90|n3"
+      ],
+      [
+       "@Val!A91",
+       "@Val!B91|sp1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "歷史相對倍數 rel_mult：P/S 與 PSG 兩條序列讀數（relmult_hist 分組讀數；Derived）",
+     "head": [
+      "群組",
+      "P/S 讀數",
+      "PSG 讀數",
+      "幾何平均（基準）",
+      "兩讀數差異",
+      "差異大於三成",
+      "只用 P/S",
+      "只用 PSG",
+      "下界",
+      "上界"
+     ],
+     "rowgen": {
+      "sheet": "Peers",
+      "rows": "18-18",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "J",
+       "K",
+       "L",
+       "M"
+      ],
+      "fmts": [
+       "",
+       "n3",
+       "n3",
+       "n3",
+       "p0",
+       "",
+       "n3",
+       "n3",
+       "n3",
+       "n3"
+      ]
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@README!A43"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "DCF（股票薪酬加回）對照讀數：只作對照，不進加權目標價",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rows": [
+      [
+       "@Val!A106",
+       "@Val!B106|n2"
+      ],
+      [
+       "@Val!A107",
+       "@Val!B107|n2"
+      ],
+      [
+       "@Val!A108",
+       "@Val!B108|n2"
+      ],
+      [
+       "@Recon!A14",
+       "@Recon!E14|sp2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "合理性關卡（發布前必查）",
+     "head": [
+      "項目",
+      "數值",
+      "狀態"
+     ],
+     "rows": [
+      [
+       "@Val!A94",
+       "@Val!B94|n2",
+       "@Val!C94"
+      ],
+      [
+       "@Val!A95",
+       "@Val!B95|n0",
+       "@Val!C95"
+      ],
+      [
+       "@Val!A96",
+       "@Val!B96",
+       "@Val!C96"
+      ],
+      [
+       "@Val!A97",
+       "@Val!B97|sp1",
+       "@Val!C97"
+      ],
+      [
+       "@Val!A98",
+       "@Val!B98|sp1",
+       "@Val!C98"
+      ],
+      [
+       "@Val!A99",
+       "@Val!B99",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "逾期核對",
+     "head": [
+      "項目",
+      "資料日",
+      "狀態"
+     ],
+     "rows": [
+      [
+       "@Val!A111",
+       "@Val!B111",
+       "@Val!C111"
+      ],
+      [
+       "@Val!A112",
+       "@Val!B112",
+       "@Val!C112"
+      ],
+      [
+       "@Val!A113",
+       "@Val!B113",
+       "@Val!C113"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "情境目標價與收支關卡",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rows": [
+      [
+       "@Val!A64",
+       "@Val!B64|n2"
+      ],
+      [
+       "@Val!A65",
+       "@Val!B65|n2"
+      ],
+      [
+       "@Val!A66",
+       "@Val!B66|n2"
+      ],
+      [
+       "@Val!A67",
+       "@Val!B67|p0"
+      ],
+      [
+       "@Val!A68",
+       "@Val!B68|n1"
+      ],
+      [
+       "@Val!A70",
+       "@Val!B70|n0"
+      ],
+      [
+       "@Val!A69",
+       "@Val!B69|n0"
+      ],
+      [
+       "@Val!A71",
+       "@Val!B71|n0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "title": "敏感度",
+   "blocks": [
+    {
+     "type": "tornado",
+     "sheet": "Sens",
+     "label_col": "A",
+     "value_col": "E",
+     "fmt": "sp1",
+     "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
+     "rows": "20,47,51,74,76,86"
+    },
+    {
+     "type": "tornado",
+     "sheet": "Sens",
+     "label_col": "A",
+     "value_col": "E",
+     "fmt": "sp1",
+     "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
+     "rows": "21,46,48,52,75,83,87"
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Sens!A2"
+     ]
+    },
+    {
+     "type": "tornado",
+     "sheet": "Sens",
+     "label_col": "A",
+     "value_col": "E",
+     "fmt": "sp1",
+     "title": "加權目標價相對基準：輸入取低值，其餘案例",
+     "rows": "4,6,8,10,12,14,16,18,22,43,45,49,53,55,61,65,67,69,78,80,82,84",
+     "collapse": true,
+     "summary": "展開：輸入取低值，變動未達兩位數百分比的案例"
+    },
+    {
+     "type": "tornado",
+     "sheet": "Sens",
+     "label_col": "A",
+     "value_col": "E",
+     "fmt": "sp1",
+     "title": "加權目標價相對基準：輸入取高值，其餘案例",
+     "rows": "7,9,11,13,15,17,19,23,25,27,29,33,44,50,54,56,62,66,68,70,77,79,81,85",
+     "collapse": true,
+     "summary": "展開：輸入取高值，變動未達兩位數百分比的案例"
+    },
+    {
+     "type": "tornado",
+     "title": "加權目標價相對基準：價格與成本聯動、模型路由組合案例",
+     "sheet": "Sens",
+     "rows": "88,89,90,91,92,93",
+     "label_col": "A",
+     "value_col": "E",
+     "fmt": "sp1",
+     "collapse": true,
+     "summary": "展開：價格與成本聯動、模型路由組合案例"
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：全部案例（含收支關卡 B、DCF 目標價與投資建議）",
+     "head": [
+      "驅動",
+      "設定",
+      "方向",
+      "加權目標價",
+      "相對基準",
+      "收支關卡 B",
+      "DCF 目標價",
+      "投資建議"
+     ],
+     "rowgen": {
+      "sheet": "Sens",
+      "rows": "4-93",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "H",
+       "I",
+       "J"
+      ],
+      "fmts": [
+       "",
+       "",
+       "",
+       "n2",
+       "sp1",
+       "n1",
+       "n2",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "kv",
+     "items": [
+      [
+       "@Sens!A95",
+       "@Sens!D95|n2"
+      ],
+      [
+       "模型狀態",
+       "@Sens!D99"
+      ],
+      [
+       "build_id",
+       "@Sens!D100"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "revdcf",
+   "title": "反向 DCF：現價隱含什麼",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@RevDCF!A2"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@RevDCF!A17"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "現金流折現法（情境 B 營收路徑）：現價隱含值與模型",
+     "head": [
+      "項目",
+      "現價隱含",
+      "模型情境 B"
+     ],
+     "rows": [
+      [
+       "@RevDCF!A9",
+       "@RevDCF!B9|p1",
+       "@RevDCF!B10|p1"
+      ],
+      [
+       "@RevDCF!A6",
+       "@RevDCF!B6|n0",
+       "—"
+      ],
+      [
+       "@RevDCF!A14",
+       "—",
+       "@RevDCF!B14|n0"
+      ],
+      [
+       "@RevDCF!A15",
+       "—",
+       "@RevDCF!B15|p2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "分部加總法：現價隱含的倍數與模型",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rows": [
+      [
+       "@RevDCF!A12",
+       "@RevDCF!B12|n1"
+      ],
+      [
+       "@RevDCF!A13",
+       "@RevDCF!B13|n1"
+      ],
+      [
+       "@RevDCF!A11",
+       "@RevDCF!B11|n2"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pl",
+   "title": "損益（標準損益表）",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "損益表採日本會計準則（J-GAAP）口徑（GAAP 口徑，非 Non-GAAP 調整後數字）。",
+      "@PL!A130"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "營收（十億日圓）與毛利率、營業利益率、淨利率：FY2024A–FY2033E（情境 B）",
+     "x": "@PL!C109:L109",
+     "fmt": "n0",
+     "fmt_r": "p0",
+     "stack": true,
+     "pad": 1.6,
+     "bars": [
+      {
+       "name": [
+        "@PL!A110"
+       ],
+       "y": "@PL!C110:L110",
+       "color": "#6fc7cb"
+      }
+     ],
+     "lines": [
+      {
+       "name": [
+        "@PL!A114"
+       ],
+       "y": "@PL!C114:L114",
+       "axis": "r",
+       "color": "#0b7a80",
+       "labels": true
+      },
+      {
+       "name": [
+        "@PL!A117"
+       ],
+       "y": "@PL!C117:L117",
+       "axis": "r",
+       "color": "#c29a2b"
+      },
+      {
+       "name": [
+        "@PL!A122"
+       ],
+       "y": "@PL!C122:L122",
+       "axis": "r",
+       "color": "#6f6bae",
+       "dash": true
+      }
+     ],
+     "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸，J-GAAP）。FY2027E 起為情境 B；預測期營業費用為殘差，毛利率為成本率假設的結果。"
+    },
+    {
+     "type": "table",
+     "caption": "標準損益表（J-GAAP；十億日圓，EPS 為日圓）：FY2024A–FY2026A 實績、FY2027E–FY2033E 情境 B",
+     "head": [
+      "@PL!A109",
+      "@PL!C109",
+      "@PL!D109",
+      "@PL!E109",
+      "@PL!F109",
+      "@PL!G109",
+      "@PL!H109",
+      "@PL!I109",
+      "@PL!J109",
+      "@PL!K109",
+      "@PL!L109"
+     ],
+     "rows": [
+      [
+       "@PL!A110",
+       "@PL!C110|n1",
+       "@PL!D110|n1",
+       "@PL!E110|n1",
+       "@PL!F110|n1",
+       "@PL!G110|n1",
+       "@PL!H110|n1",
+       "@PL!I110|n1",
+       "@PL!J110|n1",
+       "@PL!K110|n1",
+       "@PL!L110|n1"
+      ],
+      [
+       "@PL!A111",
+       "@PL!C111|p1",
+       "@PL!D111|p1",
+       "@PL!E111|p1",
+       "@PL!F111|p1",
+       "@PL!G111|p1",
+       "@PL!H111|p1",
+       "@PL!I111|p1",
+       "@PL!J111|p1",
+       "@PL!K111|p1",
+       "@PL!L111|p1"
+      ],
+      [
+       "@PL!A112",
+       "@PL!C112|n1",
+       "@PL!D112|n1",
+       "@PL!E112|n1",
+       "@PL!F112|n1",
+       "@PL!G112|n1",
+       "@PL!H112|n1",
+       "@PL!I112|n1",
+       "@PL!J112|n1",
+       "@PL!K112|n1",
+       "@PL!L112|n1"
+      ],
+      [
+       "@PL!A113",
+       "@PL!C113|n1",
+       "@PL!D113|n1",
+       "@PL!E113|n1",
+       "@PL!F113|n1",
+       "@PL!G113|n1",
+       "@PL!H113|n1",
+       "@PL!I113|n1",
+       "@PL!J113|n1",
+       "@PL!K113|n1",
+       "@PL!L113|n1"
+      ],
+      [
+       "@PL!A114",
+       "@PL!C114|p1",
+       "@PL!D114|p1",
+       "@PL!E114|p1",
+       "@PL!F114|p1",
+       "@PL!G114|p1",
+       "@PL!H114|p1",
+       "@PL!I114|p1",
+       "@PL!J114|p1",
+       "@PL!K114|p1",
+       "@PL!L114|p1"
+      ],
+      [
+       "@PL!A115",
+       "@PL!C115|n1",
+       "@PL!D115|n1",
+       "@PL!E115|n1",
+       "@PL!F115|n1",
+       "@PL!G115|n1",
+       "@PL!H115|n1",
+       "@PL!I115|n1",
+       "@PL!J115|n1",
+       "@PL!K115|n1",
+       "@PL!L115|n1"
+      ],
+      [
+       "@PL!A116",
+       "@PL!C116|n1",
+       "@PL!D116|n1",
+       "@PL!E116|n1",
+       "@PL!F116|n1",
+       "@PL!G116|n1",
+       "@PL!H116|n1",
+       "@PL!I116|n1",
+       "@PL!J116|n1",
+       "@PL!K116|n1",
+       "@PL!L116|n1"
+      ],
+      [
+       "@PL!A117",
+       "@PL!C117|p1",
+       "@PL!D117|p1",
+       "@PL!E117|p1",
+       "@PL!F117|p1",
+       "@PL!G117|p1",
+       "@PL!H117|p1",
+       "@PL!I117|p1",
+       "@PL!J117|p1",
+       "@PL!K117|p1",
+       "@PL!L117|p1"
+      ],
+      [
+       "@PL!A118",
+       "@PL!C118|n1",
+       "@PL!D118|n1",
+       "@PL!E118|n1",
+       "@PL!F118|n1",
+       "@PL!G118|n1",
+       "@PL!H118|n1",
+       "@PL!I118|n1",
+       "@PL!J118|n1",
+       "@PL!K118|n1",
+       "@PL!L118|n1"
+      ],
+      [
+       "@PL!A119",
+       "@PL!C119|n1",
+       "@PL!D119|n1",
+       "@PL!E119|n1",
+       "@PL!F119|n1",
+       "@PL!G119|n1",
+       "@PL!H119|n1",
+       "@PL!I119|n1",
+       "@PL!J119|n1",
+       "@PL!K119|n1",
+       "@PL!L119|n1"
+      ],
+      [
+       "@PL!A120",
+       "@PL!C120|n1",
+       "@PL!D120|n1",
+       "@PL!E120|n1",
+       "@PL!F120|n1",
+       "@PL!G120|n1",
+       "@PL!H120|n1",
+       "@PL!I120|n1",
+       "@PL!J120|n1",
+       "@PL!K120|n1",
+       "@PL!L120|n1"
+      ],
+      [
+       "@PL!A121",
+       "@PL!C121|n1",
+       "@PL!D121|n1",
+       "@PL!E121|n1",
+       "@PL!F121|n1",
+       "@PL!G121|n1",
+       "@PL!H121|n1",
+       "@PL!I121|n1",
+       "@PL!J121|n1",
+       "@PL!K121|n1",
+       "@PL!L121|n1"
+      ],
+      [
+       "@PL!A122",
+       "@PL!C122|p1",
+       "@PL!D122|p1",
+       "@PL!E122|p1",
+       "@PL!F122|p1",
+       "@PL!G122|p1",
+       "@PL!H122|p1",
+       "@PL!I122|p1",
+       "@PL!J122|p1",
+       "@PL!K122|p1",
+       "@PL!L122|p1"
+      ],
+      [
+       "@PL!A123",
+       "@PL!C123|n2",
+       "@PL!D123|n2",
+       "@PL!E123|n2",
+       "@PL!F123|n2",
+       "@PL!G123|n2",
+       "@PL!H123|n2",
+       "@PL!I123|n2",
+       "@PL!J123|n2",
+       "@PL!K123|n2",
+       "@PL!L123|n2"
+      ],
+      {
+       "sub": "@PL!A124"
+      },
+      [
+       "@PL!A125",
+       "@PL!C125|p1",
+       "@PL!D125|p1",
+       "@PL!E125|p1",
+       "@PL!F125|p1",
+       "@PL!G125|p1",
+       "@PL!H125|p1",
+       "@PL!I125|p1",
+       "@PL!J125|p1",
+       "@PL!K125|p1",
+       "@PL!L125|p1"
+      ],
+      [
+       "@PL!A126",
+       "@PL!C126|p1",
+       "@PL!D126|p1",
+       "@PL!E126|p1",
+       "@PL!F126|p1",
+       "@PL!G126|p1",
+       "@PL!H126|p1",
+       "@PL!I126|p1",
+       "@PL!J126|p1",
+       "@PL!K126|p1",
+       "@PL!L126|p1"
+      ],
+      [
+       "@PL!A127",
+       "@PL!C127|p1",
+       "@PL!D127|p1",
+       "@PL!E127|p1",
+       "@PL!F127|p1",
+       "@PL!G127|p1",
+       "@PL!H127|p1",
+       "@PL!I127|p1",
+       "@PL!J127|p1",
+       "@PL!K127|p1",
+       "@PL!L127|p1"
+      ],
+      [
+       "@PL!A128",
+       "@PL!C128|p1",
+       "@PL!D128|p1",
+       "@PL!E128|p1",
+       "@PL!F128|p1",
+       "@PL!G128|p1",
+       "@PL!H128|p1",
+       "@PL!I128|p1",
+       "@PL!J128|p1",
+       "@PL!K128|p1",
+       "@PL!L128|p1"
+      ],
+      [
+       "@PL!A129",
+       "@PL!C129|p1",
+       "@PL!D129|p1",
+       "@PL!E129|p1",
+       "@PL!F129|p1",
+       "@PL!G129|p1",
+       "@PL!H129|p1",
+       "@PL!I129|p1",
+       "@PL!J129|p1",
+       "@PL!K129|p1",
+       "@PL!L129|p1"
+      ]
+     ]
+    },
+    {
+     "type": "pl",
+     "collapse": true,
+     "summary": "展開：三情境損益（A／B／C 並列，含折線）",
+     "years": "@PL!F4:L4",
+     "metrics": [
+      {
+       "name": "合併營收（十億日圓）",
+       "fmt": "n0",
+       "rows": {
+        "A": "@PL!F19:L19",
+        "B": "@PL!F52:L52",
+        "C": "@PL!F85:L85"
+       },
+       "chart": true
+      },
+      {
+       "name": "營業利益（十億日圓）",
+       "fmt": "n0",
+       "rows": {
+        "A": "@PL!F29:L29",
+        "B": "@PL!F62:L62",
+        "C": "@PL!F95:L95"
+       },
+       "chart": true
+      },
+      {
+       "name": "營業利益率",
+       "fmt": "p1",
+       "rows": {
+        "A": "@PL!F40:L40",
+        "B": "@PL!F73:L73",
+        "C": "@PL!F106:L106"
+       }
+      },
+      {
+       "name": "EPS（日圓）",
+       "fmt": "n2",
+       "rows": {
+        "A": "@PL!F39:L39",
+        "B": "@PL!F72:L72",
+        "C": "@PL!F105:L105"
+       },
+       "chart": true
+      },
+      {
+       "name": "AI 淨效果：營業利益（十億日圓）",
+       "fmt": "n1",
+       "rows": {
+        "A": "@PL!F27:L27",
+        "B": "@PL!F60:L60",
+        "C": "@PL!F93:L93"
+       },
+       "chart": true
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "分部對帳（差額應為零）",
+     "head": [
+      "項目",
+      "最大絕對差（十億日圓）"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "133-138",
+      "cols": [
+       "A",
+       "C"
+      ],
+      "fmts": [
+       "",
+       "n3"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "title": "驅動因子：分部營收推導",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A2"
+     ]
+    },
+    {
+     "type": "theme",
+     "title": "インターネット広告營收（長條）× 情境 A／B／C（十億日圓）",
+     "x": "@PL!F4:L4",
+     "fmt": "n0",
+     "stack": false,
+     "pad": 1.2,
+     "bars": [
+      {
+       "name": [
+        "情境 ",
+        "A",
+        "：広告"
+       ],
+       "y": "@PL!F15:L15",
+       "color": "#7fb8bb"
+      },
+      {
+       "name": [
+        "情境 ",
+        "B",
+        "：広告"
+       ],
+       "y": "@PL!F48:L48",
+       "color": "#3b3838"
+      },
+      {
+       "name": [
+        "情境 ",
+        "C",
+        "：広告"
+       ],
+       "y": "@PL!F81:L81",
+       "color": "#d9a08f"
+      }
+     ],
+     "caption": "廣告營收＝基礎營收 − 搜尋分流損失 ＋ 聊天介面廣告回收 ＋ 優化帶動預算增幅；三情境只改這三個 AI 驅動，基礎成長相同。"
+    },
+    {
+     "type": "table",
+     "caption": "分部營收推導（情境 B；十億日圓）：分部加總＝合併營收",
+     "head": [
+      "項目",
+      "@PL!C4",
+      "@PL!D4",
+      "@PL!E4",
+      "@PL!F4",
+      "@PL!G4",
+      "@PL!H4",
+      "@PL!I4",
+      "@PL!J4",
+      "@PL!K4",
+      "@PL!L4"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "43-53",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J",
+       "K",
+       "L"
+      ],
+      "fmts": [
+       "",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1",
+       "n1"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "AI 淨效果與其組成（三情境 FY2033E；十億日圓）",
+     "head": [
+      "項目",
+      "情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rows": [
+      [
+       "@PL!A55",
+       "@PL!L22|n1",
+       "@PL!L55|n1",
+       "@PL!L88|n1"
+      ],
+      [
+       "@PL!A56",
+       "@PL!L23|n1",
+       "@PL!L56|n1",
+       "@PL!L89|n1"
+      ],
+      [
+       "@PL!A57",
+       "@PL!L24|n1",
+       "@PL!L57|n1",
+       "@PL!L90|n1"
+      ],
+      [
+       "@PL!A58",
+       "@PL!L25|n1",
+       "@PL!L58|n1",
+       "@PL!L91|n1"
+      ],
+      [
+       "@PL!A59",
+       "@PL!L26|n1",
+       "@PL!L59|n1",
+       "@PL!L92|n1"
+      ],
+      [
+       "@PL!A60",
+       "@PL!L27|n1",
+       "@PL!L60|n1",
+       "@PL!L93|n1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "三情境驅動（AI 驅動並排，進加權目標價；In 頁情境驅動對照）",
+     "head": [
+      "項目",
+      "情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rows": [
+      [
+       "@In!B99",
+       "@In!D99|p1",
+       "@In!E99|p1",
+       "@In!F99|p1"
+      ],
+      [
+       "@In!B100",
+       "@In!D100|p1",
+       "@In!E100|p1",
+       "@In!F100|p1"
+      ],
+      [
+       "@In!B101",
+       "@In!D101|p1",
+       "@In!E101|p1",
+       "@In!F101|p1"
+      ],
+      [
+       "@In!B102",
+       "@In!D102|p1",
+       "@In!E102|p1",
+       "@In!F102|p1"
+      ],
+      [
+       "@In!B103",
+       "@In!D103|p1",
+       "@In!E103|p1",
+       "@In!F103|p1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "單一參數區間（基準進主模型；敏感度低／高只用於敏感度頁）",
+     "head": [
+      "@In!B3",
+      "@In!D3",
+      "@In!E3",
+      "@In!F3",
+      "@In!G3"
+     ],
+     "rows": [
+      [
+       "@In!B30",
+       "@In!D30|p1",
+       "@In!E30|p1",
+       "@In!F30|p1",
+       "@In!G30|tag"
+      ],
+      [
+       "@In!B31",
+       "@In!D31|p1",
+       "@In!E31|p1",
+       "@In!F31|p1",
+       "@In!G31|tag"
+      ],
+      [
+       "@In!B32",
+       "@In!D32|p0",
+       "@In!E32|p0",
+       "@In!F32|p0",
+       "@In!G32|tag"
+      ],
+      [
+       "@In!B43",
+       "@In!D43|p1",
+       "@In!E43|p1",
+       "@In!F43|p1",
+       "@In!G43|tag"
+      ],
+      [
+       "@In!B45",
+       "@In!D45|p1",
+       "@In!E45|p1",
+       "@In!F45|p1",
+       "@In!G45|tag"
+      ],
+      [
+       "@In!B54",
+       "@In!D54|n0",
+       "@In!E54|n0",
+       "@In!F54|n0",
+       "@In!G54|tag"
+      ],
+      [
+       "@In!B64",
+       "@In!D64|n0",
+       "@In!E64|n0",
+       "@In!F64|n0",
+       "@In!G64|tag"
+      ],
+      [
+       "@In!B66",
+       "@In!D66|p1",
+       "@In!E66|p1",
+       "@In!F66|p1",
+       "@In!G66|tag"
+      ],
+      [
+       "@In!B67",
+       "@In!D67|p1",
+       "@In!E67|p1",
+       "@In!F67|p1",
+       "@In!G67|tag"
+      ],
+      [
+       "@In!B68",
+       "@In!D68|p1",
+       "@In!E68|p1",
+       "@In!F68|p1",
+       "@In!G68|tag"
+      ],
+      [
+       "@In!B71",
+       "@In!D71|p0",
+       "@In!E71|p0",
+       "@In!F71|p0",
+       "@In!G71|tag"
+      ],
+      [
+       "@In!B72",
+       "@In!D72|p0",
+       "@In!E72|p0",
+       "@In!F72|p0",
+       "@In!G72|tag"
+      ],
+      [
+       "@In!B85",
+       "@In!D85|n2",
+       "@In!E85|n2",
+       "@In!F85|n2",
+       "@In!G85|tag"
+      ],
+      [
+       "@In!B86",
+       "@In!D86|p1",
+       "@In!E86|p1",
+       "@In!F86|p1",
+       "@In!G86|tag"
+      ],
+      [
+       "@In!B88",
+       "@In!D88|p1",
+       "@In!E88|p1",
+       "@In!F88|p1",
+       "@In!G88|tag"
+      ],
+      [
+       "@In!B26",
+       "@In!D26|n1",
+       "@In!E26|n1",
+       "@In!F26|n1",
+       "@In!G26|tag"
+      ],
+      [
+       "@In!B28",
+       "@In!D28|p0",
+       "@In!E28|p0",
+       "@In!F28|p0",
+       "@In!G28|tag"
+      ],
+      [
+       "@In!B91",
+       "@In!D91|p0",
+       "@In!E91|p0",
+       "@In!F91|p0",
+       "@In!G91|tag"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "recon",
+   "title": "對帳：公司指引與市場共識",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@Recon!A2"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "公司指引 vs 模型情境 B（公司指引＝Interested-party）",
+     "head": [
+      "項目",
+      "年度",
+      "模型情境 B",
+      "公司指引",
+      "差距",
+      "說明"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "5-8",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F"
+      ],
+      "fmts": [
+       "",
+       "",
+       "n1",
+       "n1",
+       "sp1",
+       ""
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "caption": "反解：整本重算，使加權目標價等於現價所需的主導變數",
+     "head": [
+      "項目",
+      "數值",
+      "對照",
+      "差距",
+      "說明"
+     ],
+     "rows": [
+      [
+       "@Recon!A18",
+       "@Recon!C18|p2",
+       "",
+       "",
+       "@Recon!F18"
+      ],
+      [
+       "@Recon!A19",
+       "@Recon!C19|p2",
+       "",
+       "",
+       "@Recon!F19"
+      ],
+      [
+       "@Recon!A20",
+       "@Recon!C20|n2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "@Recon!A21",
+       "@Recon!C21|n2",
+       "@Recon!D21|n2",
+       "@Recon!E21|sp2",
+       "@Recon!F21"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "共識",
+     "head": [
+      "項目",
+      "數值",
+      "對照",
+      "差距",
+      "說明"
+     ],
+     "rows": [
+      [
+       "@Recon!A11",
+       "@Recon!C11|n2",
+       "@Recon!D11|n0",
+       "@Recon!E11|sp1",
+       "@Recon!F11"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "title": "資料狀態",
+   "blocks": [
+    {
+     "type": "kv",
+     "items": [
+      [
+       "模型版本",
+       [
+        "$version",
+        "（",
+        "$date",
+        "）"
+       ]
+      ],
+      [
+       "版本與日期",
+       "@README!A1"
+      ],
+      [
+       "build_id",
+       "@Sens!D100"
+      ],
+      [
+       "來源 xlsx",
+       "$xlsx"
+      ],
+      [
+       "來源 xlsx 的雜湊指紋",
+       "$sha"
+      ]
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "本版要點與限制"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A2",
+      "@README!A14",
+      "@README!A15",
+      "@README!A16",
+      "@README!A17",
+      "@README!A41",
+      "@README!A42",
+      "@README!A43",
+      "@README!A44",
+      "@README!A45"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "市場資料日期與失效條件"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A29",
+      "@README!A31"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "風險登錄",
+     "head": [
+      "風險",
+      "是否建模",
+      "理由",
+      "觀察指標"
+     ],
+     "rowgen": {
+      "sheet": "README",
+      "rows": "34-38",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：驅動 → 推導對照表",
+     "head": [
+      "頁",
+      "輸入",
+      "推導量",
+      "因果方向"
+     ],
+     "rowgen": {
+      "sheet": "README",
+      "rows": "20-26",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ]
+     }
+    },
+    {
+     "type": "h3",
+     "text": "「未找到」清單"
+    },
+    {
+     "type": "scan",
+     "needle": "未找到",
+     "collapse": true,
+     "summary": "展開：標為「未找到」的項目",
+     "sheets": {
+      "Recon": [
+       "A",
+       "F"
+      ],
+      "In": [
+       "B",
+       "H",
+       "I"
+      ]
+     },
+     "empty": "沒有標為未找到的項目。"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "company": "SAP",
+ "ticker": "SAP",
+ "fiscal_year_end": "12 月 31 日（曆年；FY2025＝2025-01-01～2025-12-31；FY2026E＝9M26 實績加 Q4 預估）",
+ "model_sheet": "PL",
+ "note": "官方報告分部兩個（FY2025 Form 20-F 附註 C.1，FY2025 重編後）：Applications, Technology & Support（ATS，FY2025 營收 32,847）與 Core Services（3,953），合計 36,800 百萬歐元＝損益表營收（FY2024 附註與損益表有公司自述 1 百萬歐元四捨五入差，Q 頁以「附註四捨五入差」列顯示）。ATS 含 ATS 分部內服務營收 309。分部層級公司只揭露營收與分部營業利益（附註 C.1），本模型不預測分部利潤。營收類別為公司法定附註的營收分類：Cloud（Cloud ERP Suite、Extension Suite、IaaS）、Software licenses、Software support、Services。命題子列：代理取用費增量歸 Cloud，為本模型拆分（Assumed），不是公司揭露。金額 EUR M。",
+ "official_segments": [
+  {"name": "Applications, Technology & Support（ATS）", "label": "Applications, Technology & Support（ATS）", "period": "FY2025", "value": 32847, "unit": "EUR M",
+   "source": "SAP Form 20-F FY2025（SEC 0001104659-26-020058）附註 C.1 F-35/36", "date": "2026-02"},
+  {"name": "Core Services", "label": "Core Services", "period": "FY2025", "value": 3953, "unit": "EUR M",
+   "source": "SAP Form 20-F FY2025 附註 C.1", "date": "2026-02"}
+ ],
+ "consolidated": {"period": "FY2025", "value": 36800, "unit": "EUR M", "source": "SAP Form 20-F FY2025 F-5 損益表；附註 C.2 調節"},
+ "sublines": [
+  {"parent": "營收合計（兩個營運分部合計）", "labels": ["Cloud", "Software licenses", "Software support", "Services"], "kind": "營收類別（公司法定附註）"},
+  {"parent": "Cloud", "labels": ["Cloud ERP Suite", "Extension Suite", "IaaS", "代理取用費增量（命題子列；歸 Cloud）"], "kind": "產品線（公司揭露）＋命題子列（本模型拆分）"}
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（含附註四捨五入差；三情境）",
+  "檢查：Cloud 三產品線＋代理取用費 − Cloud（三情境）",
+  "檢查：營收類別（Cloud、授權、支援、服務）合計 − 合併營收（三情境）",
+  "檢查：營收類別合計 − 公司揭露合併營收（歷史年度；實績期）"
+ ]
+}

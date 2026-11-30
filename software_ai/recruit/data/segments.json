@@ -1,0 +1,76 @@
+{
+ "company": "Recruit Holdings",
+ "ticker": "6098",
+ "model_sheet": "PL",
+ "note": "官方報告分部（IFRS 8）：HR Technology（Indeed、Glassdoor 與 HR Solutions）、Staffing、Marketing Matching Technologies（MMT）；另有 Adjustments（分部間消除與公司費用）。2025-04-01 起 HR Solutions 由 Matching & Solutions 移入 HR Technology，Matching & Solutions 更名 MMT；FY2024 與 FY2025 為公司重編值（FY2025 Q4 決算說明），FY2023 為舊口徑（HR Technology 1,011.820、MMT 807.842，HR Solutions 仍在 MMT 內，公司未重編）。分部營收含分部間；分部利益＝EBITDA+S。金額十億日圓，HR Technology 之下子列為美元計區域營收（百萬美元）。Staffing 與 MMT 之下公司固定揭露的產品線（Staffing：Japan 846.8、Europe/US/Australia 856.5；MMT：Lifestyle 293.8、Housing & Real Estate 156.9、Others 113.8；十億日圓一位小數）只在 Q 頁與 FY2025 子線對帳列檢查，不單獨建模。",
+ "official_segments": [
+  {
+   "name": "HR Technology",
+   "label": "HR Technology",
+   "period": "FY2025",
+   "value": 1458.419,
+   "unit": "十億日圓",
+   "source": "Recruit Holdings 決算說明 FY2025 Q4（2026-05-15）分部資訊 p.25；FY2026 Q2（2026-11-11）p.15；data/facts_recruit.csv",
+   "url": "https://recruit-holdings.com/en/ir/library/upload/Recruit_202603Q4_earnings_en.html"
+  },
+  {
+   "name": "Staffing",
+   "label": "Staffing",
+   "period": "FY2025",
+   "value": 1703.436,
+   "unit": "十億日圓",
+   "source": "Recruit Holdings 決算說明 FY2025 Q4（2026-05-15）分部資訊 p.25；FY2026 Q2（2026-11-11）p.15；data/facts_recruit.csv",
+   "url": "https://recruit-holdings.com/en/ir/library/upload/Recruit_202603Q4_earnings_en.html"
+  },
+  {
+   "name": "Marketing Matching Technologies",
+   "label": "Marketing Matching Technologies（MMT）",
+   "period": "FY2025",
+   "value": 564.662,
+   "unit": "十億日圓",
+   "source": "Recruit Holdings 決算說明 FY2025 Q4（2026-05-15）分部資訊 p.25；FY2026 Q2（2026-11-11）p.15；data/facts_recruit.csv",
+   "url": "https://recruit-holdings.com/en/ir/library/upload/Recruit_202603Q4_earnings_en.html"
+  },
+  {
+   "name": "Adjustments",
+   "label": "Adjustments（分部間消除）",
+   "period": "FY2025",
+   "value": -29.166,
+   "unit": "十億日圓",
+   "source": "Recruit Holdings 決算說明 FY2025 Q4（2026-05-15）分部資訊 p.25；FY2026 Q2（2026-11-11）p.15；data/facts_recruit.csv",
+   "url": "https://recruit-holdings.com/en/ir/library/upload/Recruit_202603Q4_earnings_en.html"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 3697.351,
+  "operatingIncome": 630.567,
+  "check": "HR Technology＋Staffing＋MMT＋Adjustments－合併營收：FY2023 差 0、FY2024 差 −0.001、FY2025 差 0（來源百萬日圓，四捨五入）。十億日圓。FY2025 子線合計－分部：HR Technology −0.119、Staffing −0.136、MMT −0.162（公司以十億日圓一位小數揭露）。"
+ },
+ "sublines": [
+  {
+   "parent": "HR Technology",
+   "labels": [
+    "美國營收基準＝FY2025 × 職缺指數 × ARPJ 指數（無 AI 影響）",
+    "歐洲及其他營收基準",
+    "日本營收基準"
+   ],
+   "values": {
+    "FY2025": {
+     "美國營收基準＝FY2025 × 職缺指數 × ARPJ 指數（無 AI 影響）": 5314,
+     "歐洲及其他營收基準": 2045,
+     "日本營收基準": 2314
+    }
+   },
+   "unit": "百萬美元",
+   "drivers": {
+    "美國營收基準＝FY2025 × 職缺指數 × ARPJ 指數（無 AI 影響）": "命題模組（原型 A 變形）：日均付費職缺數指數 × 每職缺營收 ARPJ 指數；AI 效果＝ARPJ 增量 − 人力替代率造成的招聘量流失",
+    "歐洲及其他營收基準": "成長率路徑",
+    "日本營收基準": "成長率路徑"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收"
+ ]
+}

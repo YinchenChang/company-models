@@ -1,0 +1,8 @@
+﻿代號,幣別,價格日,收盤價,股數（百萬）,市值（百萬，幣別同左）,最新 TTM 營收（百萬）,P/S,價格來源,TTM 營收季末,TTM 營收來源,擷取日,標記
+TRI,USD,2026-11-27,111.72,433.5,48431,7524,6.44,https://www.quiverquant.com/stock/TRI/historical-prices/（收盤價 2026-11-27；單一來源）；股數 433.5M＝公司 Q3 2026 新聞稿（2026-10-30）,2026-09-30,"公司 Q3 2026 MD&A 附錄 C：Q4 2025 1,873＋Q1 2026 1,975＋Q2 2026 1,843＋Q3 2026 1,833（持續經營、已扣 Global Print）",2026-11-29,Derived（市值＝收盤×股數；P/S＝市值÷TTM 營收）；本公司（TTM 營收為持續經營，與資料商含 Global Print 之口徑不同）
+RELX,USD,2026-10-23,40.54,1750,70720,12900,5.48,https://stockanalysis.com/stocks/relx/statistics/（WebFetch；頁面價格日 2026-10-23，美國 ADR，USD）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived；價格日 2026-10-23 ≠ 11-27（頁面快取，逾期）
+WKL,EUR,2026-10-23,88.18,222.9,19660,6110,3.22,https://stockanalysis.com/quote/ams/WKL/statistics/（WebFetch；頁面價格日 2026-10-23，EUR）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived；價格日 2026-10-23 ≠ 11-27（頁面快取，逾期）；IFRS
+VRSK,USD,2026-11-27,203.76,128.29,26140,3180,8.23,https://stockanalysis.com/stocks/vrsk/statistics/（WebFetch；收盤價 2026-11-27 1:00 PM EST）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived
+FDS,USD,2026-11-20,311.93,35.25,11000,2480,4.44,https://stockanalysis.com/stocks/fds/statistics/（WebFetch；頁面價格日 2026-11-20）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived；價格日 2026-11-20 ≠ 11-27（逾期）；會計年度 8 月
+SPGI,USD,2026-11-27,461.24,289.9,133710,16290,8.21,https://stockanalysis.com/stocks/spgi/statistics/（WebFetch；收盤價 2026-11-27 1:00 PM EST）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived
+MCO,USD,2026-11-27,487.94,172.42,84130,8180,10.29,https://stockanalysis.com/stocks/mco/statistics/（WebFetch；收盤價 2026-11-27 1:00 PM EST）,未載明,資料商 statistics 頁（TTM；季末未載明）,2026-11-29,Derived

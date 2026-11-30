@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-12-31,2021-12-31,1994121.0,258305.8,,7.72,,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,2607039.0,273848.6,,9.52,,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,2459586.0,301789.7,,8.15,,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,2209707.0,323529.6,,6.83,,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-12-31,2022-12-31,2558406.0,350466.6,0.3568,7.3,0.2046,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,2698808.0,386648.7,0.4119,6.98,0.1695,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,2343432.0,397191.9,0.3161,5.9,0.1866,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-09-30,2023-09-30,2283452.0,419752.2,0.2974,5.44,0.1829,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-12-31,2023-12-31,2187677.0,423148.4,0.2074,5.17,0.2493,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-03-31,2024-03-31,2106629.0,407471.8,0.0539,5.17,0.96,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-06-30,2024-06-30,2487573.0,435652.0,0.0968,5.71,0.5897,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-09-30,2024-09-30,2347732.0,450620.3,0.0735,5.21,0.7085,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2024-12-31,2024-12-31,1966510.0,445920.6,0.0538,4.41,0.8195,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-03-31,2025-03-31,1666966.0,451752.3,0.1087,3.69,0.3396,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-06-30,2025-06-30,2322235.0,448307.9,0.0291,5.18,1.7831,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-09-30,2025-09-30,2591082.0,431128.5,-0.0433,6.01,,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2025-12-31,2025-12-31,3036219.0,475151.6,0.0656,6.39,0.9748,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-03-31,2026-03-31,2317150.0,513780.5,0.1373,4.51,0.3285,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-06-30,2026-06-30,1693111.0,516192.4,0.1514,3.28,0.2166,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-09-30,2026-09-30,2031494.0,534603.7,0.24,3.8,0.1583,JPY,https://stockanalysis.com/quote/tyo/3659/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,

@@ -1,0 +1,48 @@
+{
+ "company": "Samsung SDS",
+ "ticker": "018260",
+ "fiscal_year_end": "12 月 31 日（曆年制）",
+ "model_sheet": "PL",
+ "note": "官方報告分部（K-IFRS 8）：IT Services（SI、ITO、雲端 MSP／CSP、FabriX／Brity）與 Logistics（物流，Cello Square）；兩者合計等於合併營收（差 ≤ 0.05 十億為新聞稿四捨五入）。Cloud 為 IT Services 內公司固定揭露的次產品線，另列用量驅動；SI＋ITO＝IT Services − Cloud（Derived）。分部營業利益只有物流為公司揭露（IT Services 為合併減物流）。金額百萬韓元（模型為十億韓元）。模型 PL 頁（情境 B 區塊）有各分部與子列，核對列為各情境「檢查：分部合計 − 合併營收」。",
+ "official_segments": [
+  {
+   "name": "IT Services",
+   "label": "IT Services",
+   "period": "FY2025",
+   "value": 6543500,
+   "unit": "KRW M",
+   "source": "Samsung SDS 2025 Financial Results 新聞稿（2026-01；PRFY25）；見 data/facts_samsungsds.csv",
+   "date": "2026-01-26"
+  },
+  {
+   "name": "Logistics",
+   "label": "Logistics",
+   "period": "FY2025",
+   "value": 7386400,
+   "unit": "KRW M",
+   "source": "Samsung SDS 2025 Financial Results 新聞稿（2026-01；PRFY25）；見 data/facts_samsungsds.csv",
+   "date": "2026-01-26"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 13929868,
+  "unit": "KRW M",
+  "source": "SAIS（S&P Global 轉載）；與新聞稿分部合計 13,929,900 差 32（新聞稿取到 0.1 十億）"
+ },
+ "sublines": [
+  {
+   "parent": "IT Services",
+   "labels": [
+    "SI＋ITO",
+    "Cloud（Samsung Cloud Platform＋MSP）"
+   ],
+   "kind": "公司揭露的次產品線（Cloud 為 IT Services 內）"
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（情境 A）",
+  "檢查：分部合計 − 合併營收（情境 B）",
+  "檢查：分部合計 − 合併營收（情境 C）"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "as_of": "2026-11-27",
+ "source": "data/relmult_hist/peer_ps.d/20261127/recruit.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "recruit": {
+   "ticker": "RECRUIT",
+   "own_ps": 5.72,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.08,
+     "n_peers": 13,
+     "n_listed": 13,
+     "missing": [],
+     "n_stale": 12,
+     "stale": [
+      "SEEK(2026-09-24)",
+      "ZIP(2026-11-25)",
+      "BZ(2026-11-20)",
+      "NAUKRI(2026-10-13)",
+      "PERSOL(2026-10-30)",
+      "RANDSTAD(2026-10-07)",
+      "MAN(2026-11-25)",
+      "RHI(2026-08-31)",
+      "LYCORP(2026-10-23)",
+      "ZOZO(2026-11-13)",
+      "MERCARI(2026-10-16)",
+      "RAKUTEN(2026-10-13)"
+     ],
+     "peers": {
+      "SEEK": 3.08,
+      "ZIP": 1.08,
+      "BZ": 4.49,
+      "NAUKRI": 23.47,
+      "PERSOL": 0.4,
+      "RANDSTAD": 0.27,
+      "MAN": 0.12,
+      "RHI": 0.86,
+      "CYBERAGENT": 0.71,
+      "LYCORP": 1.7,
+      "ZOZO": 4.37,
+      "MERCARI": 2.6,
+      "RAKUTEN": 0.52
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.7,
+      "n_peers": 12
+     },
+     "change_vs_db": 0.5428571428571431,
+     "note": ""
+    },
+    "HR Technology": {
+     "peer_median_ps": 3.785,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "SEEK(2026-09-24)",
+      "ZIP(2026-11-25)",
+      "BZ(2026-11-20)",
+      "NAUKRI(2026-10-13)"
+     ],
+     "peers": {
+      "SEEK": 3.08,
+      "ZIP": 1.08,
+      "BZ": 4.49,
+      "NAUKRI": 23.47
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.49,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.15701559020044542,
+     "note": ""
+    },
+    "Staffing": {
+     "peer_median_ps": 0.335,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "PERSOL(2026-10-30)",
+      "RANDSTAD(2026-10-07)",
+      "MAN(2026-11-25)",
+      "RHI(2026-08-31)"
+     ],
+     "peers": {
+      "PERSOL": 0.4,
+      "RANDSTAD": 0.27,
+      "MAN": 0.12,
+      "RHI": 0.86
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.265,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.26415094339622636,
+     "note": ""
+    },
+    "MMT": {
+     "peer_median_ps": 1.7,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 4,
+     "stale": [
+      "LYCORP(2026-10-23)",
+      "ZOZO(2026-11-13)",
+      "MERCARI(2026-10-16)",
+      "RAKUTEN(2026-10-13)"
+     ],
+     "peers": {
+      "CYBERAGENT": 0.71,
+      "LYCORP": 1.7,
+      "ZOZO": 4.37,
+      "MERCARI": 2.6,
+      "RAKUTEN": 0.52
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.42,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.19718309859154926,
+     "note": ""
+    }
+   }
+  }
+ }
+}

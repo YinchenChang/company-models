@@ -1,0 +1,21 @@
+# TRI USD millions; FY Dec; source https://stockanalysis.com/stocks/tri/financials/ratios/?p=quarterly ; fetched 2026-11-29 ; note: 2022-03-31/06-30/09-30 PS set to '-' because implied TTM revenue (market cap / PS) is 4.7-4.9B vs about 6.5B reported (data vendor basis change), Dec 2021 PS missing at source; Sep-2026 quarter-end row not shown by source (only a 'Current' 2026-10-19 snapshot, excluded)
+2026-06-30,35582,4.54
+2026-03-31,39925,5.21
+2025-12-31,59005,7.89
+2025-09-30,69921,9.48
+2025-06-30,90448,12.36
+2025-03-31,77763,10.69
+2024-12-31,72176,9.94
+2024-09-30,76799,10.72
+2024-06-30,75758,10.77
+2024-03-31,70273,10.12
+2023-12-31,66818,9.84
+2023-09-30,55930,8.29
+2023-06-30,59115,8.79
+2023-03-31,61612,9.21
+2022-12-31,54882,8.28
+2022-09-30,49937,-
+2022-06-30,50607,-
+2022-03-31,52868,-
+2021-12-31,58230,-
+2021-09-30,54923,8.78

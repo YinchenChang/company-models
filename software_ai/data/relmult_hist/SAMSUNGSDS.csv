@@ -1,0 +1,21 @@
+﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
+2021-09-30,2021-09-30,12414705.0,12798664.9,,0.97,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2021-12-31,2021-12-31,12105304.0,13601465.2,,0.89,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-03-31,2022-03-31,10713001.0,14675343.8,,0.73,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-06-30,2022-06-30,10055524.0,16218587.1,,0.62,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
+2022-09-30,2022-09-30,8895271.0,16783530.2,0.3114,0.53,0.017,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2022-12-31,2022-12-31,9514073.0,17298314.5,0.2718,0.55,0.0202,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-03-31,2023-03-31,8972622.0,16313858.2,0.1117,0.55,0.0493,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2023-06-30,2023-06-30,9506338.0,15089425.4,-0.0696,0.63,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-09-30,2023-09-30,10457745.0,14132087.8,-0.158,0.74,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2023-12-31,2023-12-31,13149532.0,13282355.6,-0.2322,0.99,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-03-31,2024-03-31,12646755.0,13173703.1,-0.1925,0.96,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-06-30,2024-06-30,11486503.0,13202877.0,-0.125,0.87,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-09-30,2024-09-30,11966074.0,13597811.4,-0.0378,0.88,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2024-12-31,2024-12-31,9885354.0,13729658.3,0.0337,0.72,0.2138,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-03-31,2025-03-31,8988092.0,14043893.8,0.0661,0.64,0.0969,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-06-30,2025-06-30,13118592.0,14259339.1,0.08,0.92,0.115,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-09-30,2025-09-30,12700901.0,13957034.1,0.0264,0.91,0.3445,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2025-12-31,2025-12-31,13265557.0,13963744.2,0.017,0.95,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-03-31,2026-03-31,11610263.0,13821741.7,-0.0158,0.84,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）
+2026-06-30,2026-06-30,14758415.0,14055633.3,-0.0143,1.05,,KRW,https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,PSG N/M（TTM 年增 <2% 或為負）

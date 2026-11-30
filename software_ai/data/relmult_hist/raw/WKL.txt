@@ -1,0 +1,11 @@
+# WKL EUR millions; FY Dec; semiannual data only; source https://stockanalysis.com/quote/ams/WKL/financials/ratios/?p=quarterly ; fetched 2026-11-29 ; 'Current' 2026-10-19 snapshot excluded
+2026-06-30,12598,2.06
+2025-12-31,19959,3.26
+2025-06-30,32807,5.40
+2024-12-31,38029,6.43
+2024-06-30,36677,6.38
+2023-12-31,30960,5.54
+2023-06-30,28475,5.11
+2022-12-31,24328,4.46
+2022-06-30,23592,4.63
+2021-12-31,26801,5.62
