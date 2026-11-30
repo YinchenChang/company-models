@@ -24,8 +24,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 
 # v0.6.19：頁首日期改在此集中維護（原本寫死在 data 組裝處，換版時漏改）
 BUILT = "2026-11-21"
-PRICE_NOTE = ("上市公司一律用 2026-11-20 收盤（Yahoo Finance；ASML、BESI、SanDisk 的日線尚無 11-20 一列，取報價資料的最近成交價）；v0.6.57 起各個股模型的現價、同業報價與目標價也已改以 2026-11-20 收盤重算（工作單 px1120），模型價與收盤同日；Anthropic 2026-11-19 掛牌，改用收盤；SanDisk 11-20 起 8:1 分割，模型已改分割後口徑（上檔空間＝模型目標價 ÷ 最新收盤 − 1）")
-LAST_CLOSE = "2026-11-20"
+PRICE_NOTE = ("上市公司一律用 2026-11-27 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：SNDK（2026-11-19） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤")
+LAST_CLOSE = "2026-11-27"
 # 模型狀態註記（data/model_status.csv：代號, 狀態）——偏離旗標旁顯示：最近／下次財報與模型更新計畫
 STATUS = {}
 _sf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "model_status.csv")
