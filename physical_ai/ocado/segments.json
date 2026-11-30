@@ -1,0 +1,37 @@
+{
+ "company": "ocado",
+ "ticker": "OCDO.L",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Technology Solutions",
+   "label": "營收：技術解決方案（報告分部）",
+   "period": "FY2025（截至 2025-11-30）",
+   "value": 561.2,
+   "unit": "£m",
+   "source": "公司 Full Year Results 2025（2026-02-26）https://www.ocadogroup.com/investors/results-and-presentations/ocado-group-full-year-results-2025"
+  },
+  {
+   "name": "Ocado Logistics",
+   "label": "營收：物流（報告分部）",
+   "period": "FY2025（截至 2025-11-30）",
+   "value": 800.3,
+   "unit": "£m",
+   "source": "公司 Full Year Results 2025（2026-02-26）https://www.ocadogroup.com/investors/results-and-presentations/ocado-group-full-year-results-2025"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Technology Solutions",
+   "labels": [
+    "技術解決方案：經常性營收（命題模組）",
+    "技術解決方案：關閉補償營收（一次性）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：技術解決方案子列合計 − 分部（應為 0）"
+ ],
+ "note": "官方報告分部兩個（Technology Solutions、Ocado Logistics）；Ocado Retail 自 2025-04-07 起為關聯企業（權益法），不是營收分部。FY2025 分部值為公司 pro forma 列示，合計 1,361.5＝公司口徑合併營收（資料商法定口徑 1,382，差額未查核）。FY2023 分部未取得。"
+}

@@ -1,0 +1,52 @@
+{
+ "company": "mirle",
+ "ticker": "2464.TW",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "半導體設備系統",
+   "label": "營收：半導體設備系統",
+   "period": "FY2025（營收 × 公司法說會占比）",
+   "value": 3808.2,
+   "unit": "百萬元",
+   "source": "vocus 2026-11-12「盟立（2464）：AI 先進封裝帶動自動化設備需求」（個人整理，引 2025 年法說會資料）https://vocus.cc/article/6af403e4fd89780001d6a137；富果「盟立法說會重點內容備忘錄」2025-12-22（第三方整理）https://blog.fugle.tw/post/earnings-call-2464-2025-12-22"
+  },
+  {
+   "name": "智慧自動化系統",
+   "label": "營收：智慧自動化系統（智慧物流；線 3）",
+   "period": "FY2025（營收 × 公司法說會占比）",
+   "value": 1069.0,
+   "unit": "百萬元",
+   "source": "vocus 2026-11-12「盟立（2464）：AI 先進封裝帶動自動化設備需求」（個人整理，引 2025 年法說會資料）https://vocus.cc/article/6af403e4fd89780001d6a137；富果「盟立法說會重點內容備忘錄」2025-12-22（第三方整理）https://blog.fugle.tw/post/earnings-call-2464-2025-12-22"
+  },
+  {
+   "name": "光電面板自動化系統",
+   "label": "營收：光電面板自動化系統",
+   "period": "FY2025（營收 × 公司法說會占比）",
+   "value": 734.9,
+   "unit": "百萬元",
+   "source": "vocus 2026-11-12「盟立（2464）：AI 先進封裝帶動自動化設備需求」（個人整理，引 2025 年法說會資料）https://vocus.cc/article/6af403e4fd89780001d6a137；富果「盟立法說會重點內容備忘錄」2025-12-22（第三方整理）https://blog.fugle.tw/post/earnings-call-2464-2025-12-22"
+  },
+  {
+   "name": "其他自動化產品",
+   "label": "營收：其他自動化產品",
+   "period": "FY2025（營收 × 公司法說會占比）",
+   "value": 734.9,
+   "unit": "百萬元",
+   "source": "vocus 2026-11-12「盟立（2464）：AI 先進封裝帶動自動化設備需求」（個人整理，引 2025 年法說會資料）https://vocus.cc/article/6af403e4fd89780001d6a137；富果「盟立法說會重點內容備忘錄」2025-12-22（第三方整理）https://blog.fugle.tw/post/earnings-call-2464-2025-12-22"
+  },
+  {
+   "name": "數位科技",
+   "label": "營收：數位科技",
+   "period": "FY2025（營收 × 公司法說會占比）",
+   "value": 334.1,
+   "unit": "百萬元",
+   "source": "vocus 2026-11-12「盟立（2464）：AI 先進封裝帶動自動化設備需求」（個人整理，引 2025 年法說會資料）https://vocus.cc/article/6af403e4fd89780001d6a137；富果「盟立法說會重點內容備忘錄」2025-12-22（第三方整理）https://blog.fugle.tw/post/earnings-call-2464-2025-12-22"
+  }
+ ],
+ "sublines": [],
+ "check_labels": [
+  "檢查：產品別合計 − 營收（應為 0）"
+ ],
+ "note": "法定財報的應報導部門資訊本輪未讀到；本檔以公司法說會固定揭露的產品別營收占比（半導體設備系統、智慧自動化系統、光電面板自動化系統、其他自動化產品、數位科技）當營收分部，金額＝FY2025 合併營收 × 占比（Derived，占比取整）。PL 頁有「檢查：產品別合計 − 營收」。"
+}

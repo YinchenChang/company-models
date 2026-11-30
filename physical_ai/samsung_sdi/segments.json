@@ -1,0 +1,37 @@
+{
+ "company": "samsung_sdi",
+ "ticker": "006400.KS",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Battery",
+   "label": "電池營收",
+   "period": "2026 年前三季",
+   "value": 11283.3,
+   "unit": "十億韓元",
+   "source": "公司各季業績公告：公司新聞稿〔2026-04-28〕2026 年第一季業績 https://news.samsungsdi.com/global/press/view?seq=409；公司新聞稿〔2026-07-30〕2026 年第二季業績 https://samsungsdi.com/sdi-now/sdi-news/4942.html；Money Today〔2026-10-29〕2026 年第三季業績（轉述公司公告）https://www.mt.co.kr/en/industry/2026/10/29/2026102909003267061"
+  },
+  {
+   "name": "Electronic Materials",
+   "label": "電子材料營收",
+   "period": "2026 年前三季",
+   "value": 747.5,
+   "unit": "十億韓元",
+   "source": "公司各季業績公告：公司新聞稿〔2026-04-28〕2026 年第一季業績 https://news.samsungsdi.com/global/press/view?seq=409；公司新聞稿〔2026-07-30〕2026 年第二季業績 https://samsungsdi.com/sdi-now/sdi-news/4942.html；Money Today〔2026-10-29〕2026 年第三季業績（轉述公司公告）https://www.mt.co.kr/en/industry/2026/10/29/2026102909003267061"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Battery",
+   "labels": [
+    "電池：既有產品（電動車、儲能、小型電池）",
+    "電池：人形機器人電池（命題子列；線 4 出貨 × 每台容量 × 每 kWh 價格 × 份額）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：電池兩子列合計 − 電池營收（應為 0）",
+  "檢查：分部合計 − 合併營收，四捨五入到十億韓元（應為 0）"
+ ],
+ "note": "官方報告分部為電池（Energy Solution）與電子材料兩類。PL 營收列直接用兩分部；電池之下分「既有產品」與「人形機器人電池」命題子列（線 4 出貨 × 每台容量 × 每 kWh 價格 × 份額，FY2026 以前為 0），子列合計等於電池營收。電動車、儲能、小型電池各自的營收公司未揭露。FY2023、FY2024 全年分部值本輪未取得（該兩年核對列以 0 表示無法核對）；分部值以億韓元揭露，分部合計與合併營收的差在四捨五入範圍內（Q 頁列出未四捨五入差額）。"
+}

@@ -1,0 +1,69 @@
+{
+ "company": "khi",
+ "ticker": "7012.T",
+ "model_sheet": "Q",
+ "official_segments": [
+  {
+   "name": "航空宇宙システム",
+   "label": "航空宇宙システム 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 613.691,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  },
+  {
+   "name": "車両",
+   "label": "車両 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 236.203,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  },
+  {
+   "name": "エネルギーソリューション＆マリン",
+   "label": "エネルギーソリューション＆マリン 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 433.574,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  },
+  {
+   "name": "精密機械・ロボット",
+   "label": "精密機械・ロボット 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 259.146,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  },
+  {
+   "name": "パワースポーツ＆エンジン",
+   "label": "パワースポーツ＆エンジン 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 682.812,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  },
+  {
+   "name": "その他",
+   "label": "その他 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 85.839,
+   "unit": "¥B",
+   "source": "公司 2026年3月期 決算短信〔IFRS〕（連結）（2026-05-12）https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20260512/20260511523885.pdf"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "精密機械・ロボット",
+   "labels": [
+    "子列：油圧機器",
+    "子列：ロボット（機器人）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：精密機械・ロボット子列合計 − 分部（應為 0）"
+ ],
+ "note": "官方報告分部六個（航空宇宙システム、車両、エネルギーソリューション＆マリン、精密機械・ロボット、パワースポーツ＆エンジン、その他）；精密機械・ロボット之下的油圧機器與ロボット為公司決算説明資料固定揭露的子列，機器人（命題模組）是其中一條。Q 頁列 FY2025 實績、上期與 FY2026 公司計畫；PL 頁三情境另有兩條核對列。FY2023 機器人子列未找到。"
+}
