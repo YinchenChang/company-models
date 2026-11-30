@@ -34,6 +34,11 @@ jobs:
           # 排程在週五 22:17 UTC 執行：迄日＝當天（美股已收盤）；手動觸發未填時由程式取昨天（避免盤中價）
           if [ -z "$END" ] && [ "${{ github.event_name }}" = "schedule" ]; then END=$(date -u +%F); fi
           python3 -u tools/weekly_px/fetch_latest.py "$END"
+          # 收盤篩檢：可疑或缺值的代號只隔離那一檔（沿用上週收盤），其餘照常；隔離超過一成才整週停下
+          python3 tools/weekly_px/screen.py | tee /tmp/screen.txt
+          if [ "$(tail -n +2 markets/prices/quarantine.csv | wc -l)" -gt 0 ]; then
+            echo "::warning::本週隔離 $(tail -n +2 markets/prices/quarantine.csv | cut -d, -f1 | tr '\n' ' ')（沿用上週收盤，詳見 markets/prices/quarantine.csv）"
+          fi
           if [ -s markets/prices/closes_latest.missing.txt ]; then
             echo "::warning::收盤缺值（沿用上週）：$(tr '\n' ' ' < markets/prices/closes_latest.missing.txt)"
           fi
@@ -116,7 +121,7 @@ jobs:
           python3 markets/invest_map/build_html.py
       - name: 獨立核對
         run: |
-          python3 tools/weekly_px/verify.py || { echo "::error::核對未過，本週不推 main、不發布（單週變動超過 ±40% 者請人工確認收盤後，把「代號,收盤日」加進 markets/prices/px_move_ok.csv 再手動觸發）"; exit 1; }
+          python3 tools/weekly_px/verify.py || { echo "::error::核對未過，本週不推 main、不發布（屬模型或流程錯誤，需人工處理）"; exit 1; }
           python3 tools/model_governance/check_zero_rows.py */dist/*.xlsx
           python3 tools/company_html/check_company_html.py $(ls */html.json | xargs -n1 dirname | grep -v -E '^(software_ai|physical_ai)')
       - name: 推分支與 main
