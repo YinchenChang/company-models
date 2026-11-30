@@ -28,14 +28,16 @@
 - 66 家硬體供應鏈模型清單：自身代號 66／66 對到、無歧義、無位移項。
 
 ## 股票分割
-`fetch_latest.py` 把錨點日後的分割寫進 `markets/prices/splits_since_anchor.csv`；用到該代號的模型（含當同業者）建置會停下，該週不發布。處理：
-1. 受影響模型照舊例人工改分割後口徑（股數、每股數字），建置程式裡該代號的錨點價改分割後；
-2. 把該代號在 `anchor_20261120.csv` 的收盤改為分割調整後的值，重跑 `make_manifest.py`（或直接改 px_inputs.json 的 anchor／anchor_close）；
+`fetch_latest.py` 把錨點日後、尚未處理的分割寫進 `markets/prices/splits_since_anchor.csv`。只要有一筆，用到該代號的建置（含它當同業的模型）在正式建置時報錯，**整個當週流程停下、所有模型與地圖都不發布**（不會發布錯數字）。處理：
+1. 受影響模型照舊例人工改分割後口徑（股數、每股數字）；
+2. 直接改各 `px_inputs.json` 裡該代號的 `anchor`／`anchor_close`（與 sub 的 `text`）為分割調整後的值，並同步改建置程式裡的錨點價（make_manifest.py 是比對 px1120 前後成品，改錨點後重跑會對不上，不要用它）；
 3. 在 `markets/prices/splits_handled.csv`（symbol,date）加一列；之後 `fetch_latest.py` 不再列這次分割。
+單週變動檢查只擋 ±40% 以上；3:2、5:4 這類比例較小又沒被 yfinance 標記的分割擋不到，靠 Gemini 每日稽核與次週查核。
 
 ## 已知限制（2026-11-30 獨立核對）
-- 每週流程從開始到推 main 約 2–3 小時；期間 main 若合併了改同一批成品的 PR，rebase 會衝突，該週不發布（job 失敗、看得到），下週再跑。
-- 敏感度程式重跑時，README 裡「目標價變動拆解」等沿革列會以當週價格重算（px1113、px1120 時也是如此），屬既有做法。
+- 每週流程從開始到推 main 通常 2–3 小時（逾時上限約 7 小時）；期間 main 若合併了改同一批成品的 PR，rebase 會衝突，該週不發布（job 失敗、看得到），下週再跑。
+- 敏感度程式重跑時，README 裡「v0.x 目標價變動拆解」沿革列會以當週價格重算（px1113、px1120 時也是如此），讀者可能誤以為是當時紀錄。**待 M 線處理**：改為凍結歷史值或在列內註明「以最新收盤重算」。
+- 核對不看 note 與自由文字；寫死數字的說明格靠 make_manifest 與 manual_items.json 補列（2026-11-30 已補 delta、ajinomoto）。
 - 模型改版若新增價格格（新同業、新子公司），要重跑 `make_manifest.py` 或補 `manual_items.json`，否則該格不會換價。
 - 快照分片在 cascade 之前跑：下游模型讀上游成品的鍵（顆數、售價等）不含價格，實測不受影響。
 

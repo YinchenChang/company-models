@@ -37,6 +37,14 @@
   },
   {
    "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "2802.T",
+   "anchor": 3819,
+   "anchor_close": 3819
+  },
+  {
+   "sheet": "In",
    "cell": "I104",
    "kind": "note",
    "symbol": "2802.T",

@@ -7,7 +7,7 @@
   B. 成品沒有 STALE、沒有錯誤格（Sens／Coord 快照已重跑）。
   D. 公式換價（sub）：公式裡的錨點數字已換成新收盤；日期標籤與 DATE() 已換成新收盤日。
   E. 收盤合理性：與上週收盤（closes_prev.csv）比，單週變動超過 ±40% 的代號一律停下（可能是錯價或未標記的分割），
-     需人工確認後把代號加進 markets/prices/px_move_ok.csv 再重跑；收盤日期比最新日期早 7 天以上的代號列出警告。
+     需人工確認後把「代號,收盤日」加進 markets/prices/px_move_ok.csv 再重跑（只對該日有效）；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
@@ -37,11 +37,12 @@ def main():
     # E. 收盤合理性
     prevp = os.path.join(ROOT, "markets/prices/closes_prev.csv")
     okp = os.path.join(ROOT, "markets/prices/px_move_ok.csv")
-    ok = {r["symbol"] for r in csv.DictReader(open(okp, encoding="utf-8"))} if os.path.exists(okp) else set()
+    # 人工放行只對指定的收盤日有效（symbol,date）：下一週不再豁免
+    ok = {(r["symbol"], r.get("date", "")) for r in csv.DictReader(open(okp, encoding="utf-8"))} if os.path.exists(okp) else set()
     if os.path.exists(prevp):
         for r in csv.DictReader(open(prevp, encoding="utf-8")):
             s = r["symbol"]
-            if s in px and float(r["close"]) and abs(px[s] / float(r["close"]) - 1) > 0.40 and s not in ok:
+            if s in px and float(r["close"]) and abs(px[s] / float(r["close"]) - 1) > 0.40 and (s, latest[s]["date"]) not in ok:
                 bad.append(f"收盤 {s} 單週變動 {px[s] / float(r['close']) - 1:+.1%}（{r['close']} → {px[s]}），需人工確認")
     last = max(r["date"] for r in latest.values())
     import datetime as _dt
