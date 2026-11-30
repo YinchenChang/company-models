@@ -56,6 +56,7 @@ python3 markets/invest_map/build_html.py
 - **Andy 2026-11-30 13:56 定：** 收盤價（地圖與個股模型的現價、上檔空間、評等）每週更新一次，更新完自動發布（常設授權，限價格與近期重點）。
 - 由 `.github/workflows/weekly-px.yml` 每週六 06:17（台北）執行：`tools/weekly_px/`（程式重算，不用 API 額度）→ 本地圖 `update_map.py` 換 `data/prices.csv`、小版號 +1 → 重抽 → 核對全過才發布。細節與做法見 `tools/weekly_px/README.md`。
 - 近期重點每週一次：Gemini 起草、Claude 查出處寫入 `profiles/`。
+- **一檔有問題只隔離那一檔**（Andy 2026-11-30 19:41）：可疑或缺值的收盤沿用上週確認值並在頁面價格說明列出，其餘照常更新發布；整週停下只限系統性問題。
 
 ## 跨圖標註：另見實體 AI 地圖（v0.6.52 起）
 

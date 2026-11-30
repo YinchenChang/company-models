@@ -6,8 +6,8 @@
      ＝錨點 × 新收盤 ÷ 錨點收盤（逐格重算，容差 1e-9）。
   B. 成品沒有 STALE、沒有錯誤格（Sens／Coord 快照已重跑）。
   D. 公式換價（sub）：公式裡的錨點數字已換成新收盤；日期標籤與 DATE() 已換成新收盤日。
-  E. 收盤合理性：與上週收盤（closes_prev.csv）比，單週變動超過 ±40% 的代號一律停下（可能是錯價或未標記的分割），
-     需人工確認後把「代號,收盤日」加進 markets/prices/px_move_ok.csv 再重跑（只對該日有效）；收盤日期比最新日期早 7 天以上的代號列出警告。
+  E. 收盤隔離：screen.py 隔離的代號（單週變動超過 ±40% 未放行、或缺值）必須沿用上週收盤；只列出、不擋發布
+     （Andy 2026-11-30：一檔有問題只隔離那一檔，整週停下只限系統性問題）；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
@@ -34,16 +34,13 @@ def main():
     import hook as H
     latest = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
     bad, n = [], 0
-    # E. 收盤合理性
-    prevp = os.path.join(ROOT, "markets/prices/closes_prev.csv")
-    okp = os.path.join(ROOT, "markets/prices/px_move_ok.csv")
-    # 人工放行只對指定的收盤日有效（symbol,date）：下一週不再豁免
-    ok = {(r["symbol"], r.get("date", "")) for r in csv.DictReader(open(okp, encoding="utf-8"))} if os.path.exists(okp) else set()
-    if os.path.exists(prevp):
-        for r in csv.DictReader(open(prevp, encoding="utf-8")):
-            s = r["symbol"]
-            if s in px and float(r["close"]) and abs(px[s] / float(r["close"]) - 1) > 0.40 and (s, latest[s]["date"]) not in ok:
-                bad.append(f"收盤 {s} 單週變動 {px[s] / float(r['close']) - 1:+.1%}（{r['close']} → {px[s]}），需人工確認")
+    # E. 收盤隔離（screen.py）：被隔離的代號必須沿用上週確認過的收盤；只列出、不擋（Andy 2026-11-30：一檔有問題只隔離那一檔）
+    qp = os.path.join(ROOT, "markets/prices/quarantine.csv")
+    for r in (csv.DictReader(open(qp, encoding="utf-8")) if os.path.exists(qp) else []):
+        s = r["symbol"]
+        if s in latest and not (H.same(float(latest[s]["close"]), float(r["kept_close"])) and latest[s]["date"] == r["kept_date"]):
+            bad.append(f"隔離代號 {s} 未沿用上週收盤（應為 {r['kept_date']} {r['kept_close']}）")
+        print(f"隔離中：{s} 沿用 {r['kept_date']} 收盤 {r['kept_close']}（{r['reason']}）")
     last = max(r["date"] for r in latest.values())
     import datetime as _dt
     stale = [s for s, r in latest.items() if (_dt.date.fromisoformat(last) - _dt.date.fromisoformat(r["date"])).days >= 7]

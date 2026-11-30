@@ -5,6 +5,7 @@
 - **更新完自動發布**（Andy 常設授權，限「價格與近期重點」；其他改版仍需 Andy 在對話中說「發布」）。
 - 換價不得用 AI 代理逐家改（px1120 一次約 US$41）；改由程式重算，在 GitHub Actions 標準 runner 執行（公開 repo 免費）。
 - 三張地圖的「近期重點」每週一次：Gemini 起草、Claude 查出處後寫入（不在本工具範圍）。
+- **一檔有問題只隔離那一檔，不擋整週發布**（Andy 2026-11-30 19:41）：可疑收盤（單週變動超過 ±40% 未放行）或缺值的代號，由 `screen.py` 改沿用上週確認過的收盤並記入 `markets/prices/quarantine.csv`，其他個股照常換價發布；地圖說明列出被隔離者。整週停下只限系統性問題：隔離＋缺值超過一成、建置或快照失敗、核對發現公式或數值錯誤。
 
 ## 做法
 1. **錨點**：2026-11-20 收盤（`markets/prices/anchor_20261120.csv`）。各公司建置程式裡寫的價格就是錨點，**之後不再逐週改寫建置程式**。
@@ -20,7 +21,7 @@
    錨點對不上（模型改版移動了儲存格）或錨點日後有股票分割時直接報錯，不猜。
 4. **每週流程** `run.sh`：快照重跑（`sens_<公司>.py`、`tools/coord/alt_run.py`）→ `siliconomics/tools/cascade.sh` 三輪（第 1 輪後以 `gov_refresh.py` 更新治理快照） → HTML → `markets/overview/extract.py`。
    地圖：`update_map.py`（prices.csv、版號、說明文字）→ `extract_models.py` → `build_xlsx.py` → `build_html.py`。
-5. **核對** `verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；無 STALE 與錯誤格；收盤與上週比單週變動超過 ±40% 一律停下（錯價或未標記分割；人工確認後把代號加進 `markets/prices/px_move_ok.csv`）；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
+5. **篩檢與核對**：抓價後 `screen.py` 隔離可疑或缺值的代號（見固定規格；確認屬實後把「代號,收盤日」加進 `markets/prices/px_move_ok.csv`，下週即用新價）。`verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；被隔離者確實沿用上週收盤；無 STALE 與錯誤格；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
 6. **排程**：`.github/workflows/weekly-px.yml`，每週六 06:17（台北）。也可手動觸發（可設 `publish=no` 只跑不發布）。
 
 ## 驗證紀錄（2026-11-30 建置時；獨立核對後修正版）
@@ -32,7 +33,7 @@
 1. 受影響模型照舊例人工改分割後口徑（股數、每股數字）；
 2. 直接改各 `px_inputs.json` 裡該代號的 `anchor`／`anchor_close`（與 sub 的 `text`）為分割調整後的值，並同步改建置程式裡的錨點價（make_manifest.py 是比對 px1120 前後成品，改錨點後重跑會對不上，不要用它）；
 3. 在 `markets/prices/splits_handled.csv`（symbol,date）加一列；之後 `fetch_latest.py` 不再列這次分割。
-單週變動檢查只擋 ±40% 以上；3:2、5:4 這類比例較小又沒被 yfinance 標記的分割擋不到，靠 Gemini 每日稽核與次週查核。
+單週變動篩檢只隔離 ±40% 以上；3:2、5:4 這類比例較小又沒被 yfinance 標記的分割擋不到，靠 Gemini 每日稽核與次週查核。
 
 ## 已知限制（2026-11-30 獨立核對）
 - 每週流程從開始到推 main 通常 2–3 小時（逾時上限約 7 小時）；期間 main 若合併了改同一批成品的 PR，rebase 會衝突，該週不發布（job 失敗、看得到），下週再跑。
