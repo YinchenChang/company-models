@@ -1006,6 +1006,7 @@ import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(_HERE, "px1120_readme.txt")) else "v0.2.8（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, _HERE, dict(ver="v0.2.8", old_ver="v0.2.7", tk="6223.TWO", old_date="2026-11-13", note=_N1120 + " ",
                                   extra_subs=(("v0.2.7 起為 2026-11-13（4,670）", "v0.2.7 起為 2026-11-13（4,670）；v0.2.8 起為 2026-11-20（%s）" % format(P1120.px("6223.TWO"), ",.10g")),))))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mpi")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("MPI_ROWMAP"):
     import json

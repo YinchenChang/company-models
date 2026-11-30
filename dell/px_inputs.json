@@ -1,0 +1,192 @@
+{
+ "folder": "dell",
+ "own_symbol": "DELL",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_戴爾個股模型_v0.2.7.xlsx → 20261121_戴爾個股模型_v0.2.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B66",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DELL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H66",
+   "kind": "note",
+   "symbol": "DELL",
+   "anchor": 278.019989,
+   "anchor_close": 278.019989
+  },
+  {
+   "sheet": "In",
+   "cell": "E66",
+   "kind": "value",
+   "symbol": "DELL",
+   "anchor": 278.02,
+   "anchor_close": 278.019989
+  },
+  {
+   "sheet": "README",
+   "cell": "A5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DELL",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A163",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A55",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HPE"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SMCI"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0992.HK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "HPQ"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NTAP"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "HPE",
+   "anchor": 40.91,
+   "anchor_close": 40.91
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "SMCI",
+   "anchor": 21.65,
+   "anchor_close": 21.65
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "0992.HK",
+   "anchor": 16.35,
+   "anchor_close": 16.35
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "HPQ",
+   "anchor": 27.959999,
+   "anchor_close": 27.959999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "NTAP",
+   "anchor": 157.649994,
+   "anchor_close": 157.649994
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HPE",
+     "text": "40.91",
+     "anchor_close": 40.91
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SMCI",
+     "text": "21.65",
+     "anchor_close": 21.65
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0992.HK",
+     "text": "16.35",
+     "anchor_close": 16.35
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HPQ",
+     "text": "27.96",
+     "anchor_close": 27.959999
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NTAP",
+     "text": "157.65",
+     "anchor_close": 157.649994
+    }
+   ]
+  }
+ ]
+}

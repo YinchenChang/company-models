@@ -664,6 +664,7 @@ print(px1113_post.apply(wb))
 import px1120_post  # noqa: E402   v0.1.5：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
 print(px1120_post.apply(wb))
 out = sys.argv[1]
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cbrs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 
 # ---------------- html.json ----------------

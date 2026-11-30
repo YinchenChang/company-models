@@ -1008,6 +1008,7 @@ px1113_post.apply(wb, dict(ver="v0.5.7", prev="v0.5.6", px="4062.T", fpe="pe_fwd
 # v0.5.8（2026-11-21）：現價與同業報價改 2026-11-20 收盤（px1120_post.py；工作單 px1120；只換價格，公式與架構不改）
 import px1120_post  # noqa: E402
 px1120_post.apply(wb, dict(ver="v0.5.8", prev="v0.5.7", px="4062.T", fpe="pe_fwd_sa", d0="2026-11-13"))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ibiden")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("IBIDEN_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

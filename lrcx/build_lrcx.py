@@ -1296,6 +1296,7 @@ print(px1113_post.apply(wb))
 # ---------------- v0.3.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（lrcx/px1120_post.py；接在 px1113 之後；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lrcx")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LRCX_ROWS"):
     print("IN", {k: INROW[k] for k in ("h1s", "drift", "cn_sh", "cutC", "g_cs27", "gm_b", "tax", "bb", "px", "pk_A", "dramA_26", "tp_wA")})

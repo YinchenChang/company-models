@@ -1,0 +1,118 @@
+{
+ "folder": "emc",
+ "own_symbol": "2383.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_台光電個股模型_v0.5.5.xlsx → 20261121_台光電個股模型_v0.5.6.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B95",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2383.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "I95",
+   "kind": "note",
+   "symbol": "2383.TW",
+   "anchor": 2810.0,
+   "anchor_close": 2810.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E95",
+   "kind": "value",
+   "symbol": "2383.TW",
+   "anchor": 2810,
+   "anchor_close": 2810.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D109",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6274.TWO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D110",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6213.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2368.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E121",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E37",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E109",
+   "kind": "note",
+   "symbol": "6274.TWO",
+   "anchor": 623.0,
+   "anchor_close": 623.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E110",
+   "kind": "note",
+   "symbol": "6213.TW",
+   "anchor": 355.5,
+   "anchor_close": 355.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E111",
+   "kind": "note",
+   "symbol": "2368.TW",
+   "anchor": 711.0,
+   "anchor_close": 711.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C109",
+   "kind": "scale",
+   "symbol": "6274.TWO",
+   "anchor": 11.57,
+   "anchor_close": 623.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C110",
+   "kind": "scale",
+   "symbol": "6213.TW",
+   "anchor": 12.57,
+   "anchor_close": 355.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "C111",
+   "kind": "scale",
+   "symbol": "2368.TW",
+   "anchor": 12.48,
+   "anchor_close": 711.0
+  }
+ ]
+}

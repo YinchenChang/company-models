@@ -1148,6 +1148,7 @@ if _CR:
         print(px1113_post.apply(wb))
         import px1120_post  # noqa: E402   v0.3.8：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
         print(px1120_post.apply(wb))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass
 if os.environ.get("CRDO_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

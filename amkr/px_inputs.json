@@ -1,0 +1,163 @@
+{
+ "folder": "amkr",
+ "own_symbol": "AMKR",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_艾克爾個股模型_v0.4.5.xlsx → 20261121_艾克爾個股模型_v0.4.6.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMKR"
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "AMKR",
+   "anchor": 30.24,
+   "anchor_close": 30.24
+  },
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "value",
+   "symbol": "AMKR",
+   "anchor": 30.24,
+   "anchor_close": 30.24
+  },
+  {
+   "sheet": "Val",
+   "cell": "A162",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3711.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6239.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2449.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6257.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "3711.TW",
+   "anchor": 457.0,
+   "anchor_close": 457.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "6239.TW",
+   "anchor": 181.5,
+   "anchor_close": 181.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "2449.TW",
+   "anchor": 157.5,
+   "anchor_close": 157.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "6257.TW",
+   "anchor": 128.0,
+   "anchor_close": 128.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3711.TW",
+     "text": "457",
+     "anchor_close": 457.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6239.TW",
+     "text": "181.5",
+     "anchor_close": 181.5
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2449.TW",
+     "text": "157.5",
+     "anchor_close": 157.5
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6257.TW",
+     "text": "128",
+     "anchor_close": 128.0
+    }
+   ]
+  }
+ ]
+}

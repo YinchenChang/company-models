@@ -1,0 +1,180 @@
+{
+ "folder": "advantest",
+ "own_symbol": "6857.T",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Advantest個股模型_v0.7.6.xlsx → 20261121_Advantest個股模型_v0.7.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B137",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "I137",
+   "kind": "note",
+   "symbol": "6857.T",
+   "anchor": 24255.0,
+   "anchor_close": 24255.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E137",
+   "kind": "value",
+   "symbol": "6857.T",
+   "anchor": 24255,
+   "anchor_close": 24255.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A76",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A80",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A92",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D135",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TER"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D136",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8035.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D137",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6920.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D138",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D139",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KLAC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E103",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E149",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E135",
+   "kind": "note",
+   "symbol": "TER",
+   "anchor": 204.779999,
+   "anchor_close": 204.779999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E136",
+   "kind": "note",
+   "symbol": "8035.T",
+   "anchor": 8309.0,
+   "anchor_close": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E137",
+   "kind": "note",
+   "symbol": "6920.T",
+   "anchor": 30250.0,
+   "anchor_close": 30250.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E138",
+   "kind": "note",
+   "symbol": "6146.T",
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E139",
+   "kind": "note",
+   "symbol": "KLAC",
+   "anchor": 126.870003,
+   "anchor_close": 126.870003
+  },
+  {
+   "sheet": "Val",
+   "cell": "C135",
+   "kind": "scale",
+   "symbol": "TER",
+   "anchor": 21.57,
+   "anchor_close": 204.779999
+  },
+  {
+   "sheet": "Val",
+   "cell": "C136",
+   "kind": "scale",
+   "symbol": "8035.T",
+   "anchor": 22.15,
+   "anchor_close": 8309.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C137",
+   "kind": "scale",
+   "symbol": "6920.T",
+   "anchor": 27.05,
+   "anchor_close": 30250.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C138",
+   "kind": "scale",
+   "symbol": "6146.T",
+   "anchor": 21.83,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C139",
+   "kind": "scale",
+   "symbol": "KLAC",
+   "anchor": 23.22,
+   "anchor_close": 126.870003
+  }
+ ]
+}

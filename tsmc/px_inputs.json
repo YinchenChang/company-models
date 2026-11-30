@@ -1,0 +1,252 @@
+{
+ "folder": "tsmc",
+ "own_symbol": "2330.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_台積電個股模型_v0.5.6.xlsx → 20261121_台積電個股模型_v0.5.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "DCF",
+   "cell": "A2",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "B166",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2330.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B234",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3443.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B238",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6789.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H212",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H166",
+   "kind": "note",
+   "symbol": "2330.TW",
+   "anchor": 2000.0,
+   "anchor_close": 2000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H234",
+   "kind": "note",
+   "symbol": "3443.TW",
+   "anchor": 5400.0,
+   "anchor_close": 5400.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H238",
+   "kind": "note",
+   "symbol": "6789.TW",
+   "anchor": 290.0,
+   "anchor_close": 290.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E166",
+   "kind": "value",
+   "symbol": "2330.TW",
+   "anchor": 2000,
+   "anchor_close": 2000.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E234",
+   "kind": "value",
+   "symbol": "3443.TW",
+   "anchor": 5400,
+   "anchor_close": 5400.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E238",
+   "kind": "value",
+   "symbol": "6789.TW",
+   "anchor": 290,
+   "anchor_close": 290.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A21",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2330.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A39",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2330.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "B103",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D83",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2303.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D84",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GFS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D85",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "INTC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D86",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0981.HK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "005930.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E97",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E83",
+   "kind": "note",
+   "symbol": "2303.TW",
+   "anchor": 80.300003,
+   "anchor_close": 80.300003
+  },
+  {
+   "sheet": "Val",
+   "cell": "E84",
+   "kind": "note",
+   "symbol": "GFS",
+   "anchor": 35.560001,
+   "anchor_close": 35.560001
+  },
+  {
+   "sheet": "Val",
+   "cell": "E85",
+   "kind": "note",
+   "symbol": "INTC",
+   "anchor": 51.279999,
+   "anchor_close": 51.279999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E86",
+   "kind": "note",
+   "symbol": "0981.HK",
+   "anchor": 49.119999,
+   "anchor_close": 49.119999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E87",
+   "kind": "note",
+   "symbol": "005930.KS",
+   "anchor": 183100.0,
+   "anchor_close": 183100.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C83",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2303.TW",
+     "text": "80.300003",
+     "anchor_close": 80.300003
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C84",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "GFS",
+     "text": "35.560001",
+     "anchor_close": 35.560001
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C85",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "INTC",
+     "text": "51.279999",
+     "anchor_close": 51.279999
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C86",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0981.HK",
+     "text": "49.119999",
+     "anchor_close": 49.119999
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C87",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "005930.KS",
+     "text": "183100",
+     "anchor_close": 183100.0
+    }
+   ]
+  }
+ ]
+}

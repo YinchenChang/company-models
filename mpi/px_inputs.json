@@ -1,0 +1,159 @@
+{
+ "folder": "mpi",
+ "own_symbol": "6223.TWO",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_旺矽個股模型_v0.2.7.xlsx → 20261121_旺矽個股模型_v0.2.8.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B88",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6223.TWO"
+  },
+  {
+   "sheet": "In",
+   "cell": "H88",
+   "kind": "note",
+   "symbol": "6223.TWO",
+   "anchor": 3560.0,
+   "anchor_close": 3560.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E88",
+   "kind": "value",
+   "symbol": "6223.TWO",
+   "anchor": 3560,
+   "anchor_close": 3560.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6223.TWO",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "FORM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6857.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TER"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2449.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "FORM",
+   "anchor": 73.019997,
+   "anchor_close": 73.019997
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "6857.T",
+   "anchor": 24255.0,
+   "anchor_close": 24255.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "TER",
+   "anchor": 204.779999,
+   "anchor_close": 204.779999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "2449.TW",
+   "anchor": 157.5,
+   "anchor_close": 157.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "FORM",
+     "text": "73.019997",
+     "anchor_close": 73.019997
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6857.T",
+     "text": "24255",
+     "anchor_close": 24255.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TER",
+     "text": "204.779999",
+     "anchor_close": 204.779999
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2449.TW",
+     "text": "157.5",
+     "anchor_close": 157.5
+    }
+   ]
+  }
+ ]
+}

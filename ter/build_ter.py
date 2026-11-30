@@ -1324,4 +1324,5 @@ def _w3_scen_note(wb):
     RD.cell(n_, 1).value = (f'=IF(Val!D{r_}>Val!C{r_},"情境倒掛說明：DCF 情境價值（推到 12 個月後）情境 C（保守）"&TEXT(Val!D{r_},"#,##0.0")&" 高於情境 B（基準）"&TEXT(Val!C{r_},"#,##0.0")&"。"&'
                             + RMX._xl_text(why + "。") + ',"情境倒掛說明：目前情境 C 的 DCF 情境價值不高於情境 B，無倒掛。")')
 _w3_scen_note(wb)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ter")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

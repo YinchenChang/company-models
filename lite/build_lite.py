@@ -1169,6 +1169,7 @@ if _CR and not OVR:
     _vr = [r for r in range(1, _RD.max_row + 1) if str(_RD.cell(r, 1).value or "").startswith("v0.5.6（2026-11-15）：MRVL 模型加權目標價對照值")]
     assert len(_vr) == 1, _vr
     _RD.cell(_vr[0], 1).value = _V57 + _RD.cell(_vr[0], 1).value
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lite")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LITE_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

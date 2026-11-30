@@ -1,0 +1,158 @@
+{
+ "folder": "mrvl",
+ "own_symbol": "MRVL",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_邁威爾個股模型_v0.3.6.xlsx → 20261121_邁威爾個股模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B150",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL"
+  },
+  {
+   "sheet": "In",
+   "cell": "I167",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E150",
+   "kind": "value",
+   "symbol": "MRVL",
+   "anchor": 122.28,
+   "anchor_close": 122.279999
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MRVL",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A68",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D27",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NVDA"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMD"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ALAB"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRDO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E27",
+   "kind": "note",
+   "symbol": "AVGO",
+   "anchor": 304.410004,
+   "anchor_close": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "NVDA",
+   "anchor": 125.529999,
+   "anchor_close": 125.529999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "AMD",
+   "anchor": 424.390015,
+   "anchor_close": 424.390015
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "ALAB",
+   "anchor": 180.350006,
+   "anchor_close": 180.350006
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "CRDO",
+   "anchor": 99.860001,
+   "anchor_close": 99.860001
+  },
+  {
+   "sheet": "Val",
+   "cell": "C27",
+   "kind": "scale",
+   "symbol": "AVGO",
+   "anchor": 17.5,
+   "anchor_close": 304.410004
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "NVDA",
+   "anchor": 10.38,
+   "anchor_close": 125.529999
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "AMD",
+   "anchor": 37.9,
+   "anchor_close": 424.390015
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "ALAB",
+   "anchor": 32.11,
+   "anchor_close": 180.350006
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "CRDO",
+   "anchor": 13.69,
+   "anchor_close": 99.860001
+  }
+ ]
+}

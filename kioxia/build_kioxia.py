@@ -949,6 +949,7 @@ if _CR:
         assert "v0.5.6" in _h7[0]
         _RD6["A1"] = _h7[0].replace("v0.5.6", "v0.5.7", 1) + "；" + _h7[1] + "；v0.5.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）"
         _RD6.cell(_vr, 1).value = PX1120_ROW + "上一版：" + _RD6.cell(_vr, 1).value
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "kioxia")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]
 RC_FMT = {}

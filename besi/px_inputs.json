@@ -1,0 +1,192 @@
+{
+ "folder": "besi",
+ "own_symbol": "BESI.AS",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_BESI模型_v0.2.5.xlsx → 20261121_BESI模型_v0.2.6.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B117",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "BESI.AS"
+  },
+  {
+   "sheet": "In",
+   "cell": "I140",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "BESI.AS",
+   "anchor": 142.7,
+   "anchor_close": 142.7
+  },
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "value",
+   "symbol": "BESI.AS",
+   "anchor": 142.7,
+   "anchor_close": 142.7
+  },
+  {
+   "sheet": "README",
+   "cell": "A19",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "BESI.AS",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A68",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D101",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ASM.AS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D102",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0522.HK"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D103",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KLIC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D104",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6146.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D105",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "042700.KS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E115",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E101",
+   "kind": "note",
+   "symbol": "ASM.AS",
+   "anchor": 639.6,
+   "anchor_close": 639.6
+  },
+  {
+   "sheet": "Val",
+   "cell": "E102",
+   "kind": "note",
+   "symbol": "0522.HK",
+   "anchor": 81.849998,
+   "anchor_close": 81.849998
+  },
+  {
+   "sheet": "Val",
+   "cell": "E103",
+   "kind": "note",
+   "symbol": "KLIC",
+   "anchor": 54.709999,
+   "anchor_close": 54.709999
+  },
+  {
+   "sheet": "Val",
+   "cell": "E104",
+   "kind": "note",
+   "symbol": "6146.T",
+   "anchor": 41350.0,
+   "anchor_close": 41350.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E105",
+   "kind": "note",
+   "symbol": "042700.KS",
+   "anchor": 153800.0,
+   "anchor_close": 153800.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C101",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ASM.AS",
+     "text": "639.6",
+     "anchor_close": 639.6
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C102",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "0522.HK",
+     "text": "81.849998",
+     "anchor_close": 81.849998
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C103",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KLIC",
+     "text": "54.709999",
+     "anchor_close": 54.709999
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C104",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6146.T",
+     "text": "41350",
+     "anchor_close": 41350.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C105",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "042700.KS",
+     "text": "153800",
+     "anchor_close": 153800.0
+    }
+   ]
+  }
+ ]
+}

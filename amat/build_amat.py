@@ -1307,5 +1307,6 @@ print(px1113_post.apply(wb))
 # ---------------- v0.4.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（amat/px1120_post.py；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amat")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: (PB[s]["ss"], PB[s]["rev"], PB[s]["eps"], PB[s]["idx"]) for s in SC}, "SUMR", SUMR[("A", "rev")], SUMR[("C", "eps")], "VAL", VAL, "FR", FR, "SENS_LAST", SENS_LAST, "RECON_LAST", RECON_LAST)

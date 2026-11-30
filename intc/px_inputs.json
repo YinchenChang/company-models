@@ -1,0 +1,198 @@
+{
+ "folder": "intc",
+ "own_symbol": "INTC",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261117_英特爾個股模型_v0.1.0.xlsx → 20261121_英特爾個股模型_v0.1.1.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B130",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "INTC"
+  },
+  {
+   "sheet": "In",
+   "cell": "I149",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H130",
+   "kind": "note",
+   "symbol": "INTC",
+   "anchor": 51.279999,
+   "anchor_close": 51.279999
+  },
+  {
+   "sheet": "In",
+   "cell": "E130",
+   "kind": "value",
+   "symbol": "INTC",
+   "anchor": 51.28,
+   "anchor_close": 51.279999
+  },
+  {
+   "sheet": "README",
+   "cell": "A24",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "INTC",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "B48",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TSM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMD"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "UMC"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GFS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TSEM"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "TSM",
+   "anchor": 318.709991,
+   "anchor_close": 318.709991
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "AMD",
+   "anchor": 424.390015,
+   "anchor_close": 424.390015
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "UMC",
+   "anchor": 12.04,
+   "anchor_close": 12.04
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "GFS",
+   "anchor": 35.560001,
+   "anchor_close": 35.560001
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "TSEM",
+   "anchor": 115.559998,
+   "anchor_close": 115.559998
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TSM",
+     "text": "318.71",
+     "anchor_close": 318.709991
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AMD",
+     "text": "424.39",
+     "anchor_close": 424.390015
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "UMC",
+     "text": "12.04",
+     "anchor_close": 12.04
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "GFS",
+     "text": "35.56",
+     "anchor_close": 35.560001
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TSEM",
+     "text": "115.56",
+     "anchor_close": 115.559998
+    }
+   ]
+  }
+ ]
+}

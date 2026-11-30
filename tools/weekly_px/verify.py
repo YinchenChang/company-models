@@ -1,0 +1,119 @@
+"""每週換價的獨立核對（不讀換價程式的輸出紀錄，只讀成品與收盤檔重算）。
+
+用法：python3 tools/weekly_px/verify.py
+檢查：
+  A. 有 px_inputs.json 的模型：成品 xlsx 自身現價格＝closes_latest.csv 收盤（同代號）；同業價格與換算格的值
+     ＝錨點 × 新收盤 ÷ 錨點收盤（逐格重算，容差 1e-9）。
+  B. 成品沒有 STALE、沒有錯誤格（Sens／Coord 快照已重跑）。
+  D. 公式換價（sub）：公式裡的錨點數字已換成新收盤；日期標籤與 DATE() 已換成新收盤日。
+  E. 收盤合理性：與上週收盤（closes_prev.csv）比，單週變動超過 ±40% 的代號一律停下（可能是錯價或未標記的分割），
+     需人工確認後把「代號,收盤日」加進 markets/prices/px_move_ok.csv 再重跑（只對該日有效）；收盤日期比最新日期早 7 天以上的代號列出警告。
+  C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
+任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
+"""
+import csv
+import glob
+import json
+import os
+import sys
+
+import openpyxl
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ERR = ("#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "#NULL!", "Err:502", "STALE")
+
+
+def tier(u):
+    return "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
+
+
+def main():
+    px = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
+    import hook as H
+    latest = {r["symbol"]: r for r in csv.DictReader(open(os.path.join(ROOT, "markets/prices/closes_latest.csv"), encoding="utf-8"))}
+    bad, n = [], 0
+    # E. 收盤合理性
+    prevp = os.path.join(ROOT, "markets/prices/closes_prev.csv")
+    okp = os.path.join(ROOT, "markets/prices/px_move_ok.csv")
+    # 人工放行只對指定的收盤日有效（symbol,date）：下一週不再豁免
+    ok = {(r["symbol"], r.get("date", "")) for r in csv.DictReader(open(okp, encoding="utf-8"))} if os.path.exists(okp) else set()
+    if os.path.exists(prevp):
+        for r in csv.DictReader(open(prevp, encoding="utf-8")):
+            s = r["symbol"]
+            if s in px and float(r["close"]) and abs(px[s] / float(r["close"]) - 1) > 0.40 and (s, latest[s]["date"]) not in ok:
+                bad.append(f"收盤 {s} 單週變動 {px[s] / float(r['close']) - 1:+.1%}（{r['close']} → {px[s]}），需人工確認")
+    last = max(r["date"] for r in latest.values())
+    import datetime as _dt
+    stale = [s for s, r in latest.items() if (_dt.date.fromisoformat(last) - _dt.date.fromisoformat(r["date"])).days >= 7]
+    if stale:
+        print(f"警告：收盤日期早於 {last} 7 天以上（沿用舊收盤）：{', '.join(stale)}")
+    for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json"))):
+        m = json.load(open(man, encoding="utf-8"))
+        f = m["folder"]
+        xs = glob.glob(os.path.join(ROOT, f, "dist", "*.xlsx"))
+        if len(xs) != 1:
+            bad.append(f"{f}：dist 應有一個 xlsx"); continue
+        wb = openpyxl.load_workbook(xs[0], data_only=True)
+        wf = openpyxl.load_workbook(xs[0])
+        for it in m["items"]:
+            if it["kind"] == "sub":
+                v = wf[it["sheet"]][it["cell"]].value
+                for sb in it["subs"]:
+                    s = sb["symbol"]
+                    if s in px and not H.same(px[s], sb["anchor_close"]):
+                        n += 1
+                        if not (isinstance(v, str) and any(H._near(t, px[s] * sb.get("unit", 1)) for t in H._TOK.findall(v))):
+                            bad.append(f"{f} {it['sheet']}!{it['cell']}（{s}）公式未換成新收盤 {px[s]}")
+                continue
+            if it["kind"] in ("date", "datefn"):
+                s = it.get("symbol") or m.get("own_symbol")
+                if s in latest and latest[s]["date"] != "2026-11-20":
+                    d = latest[s]["date"]
+                    v = wf[it["sheet"]][it["cell"]].value
+                    want = (f"DATE({int(d[:4])},{int(d[5:7])},{int(d[8:])})" if it["kind"] == "datefn" else (d if len(it["anchor"]) == 10 else d[5:]))
+                    if not (isinstance(v, str) and want.replace(" ", "") in v.replace(" ", "")):
+                        bad.append(f"{f} {it['sheet']}!{it['cell']} 日期未換成 {d}")
+                continue
+            if it["kind"] not in ("value", "scale"):
+                continue
+            s = it["symbol"]
+            if s not in px:
+                continue
+            v = wb[it["sheet"]][it["cell"]].value
+            if H.same(px[s], it["anchor_close"]):
+                exp = it["anchor"]
+            else:
+                exp = px[s] if it["kind"] == "value" else it["anchor"] * px[s] / it["anchor_close"]
+            n += 1
+            if not isinstance(v, (int, float)) or abs(v - exp) > 1e-9 * max(1, abs(exp)):
+                bad.append(f"{f} {it['sheet']}!{it['cell']}（{s}）＝{v}，應為 {exp}")
+        for ws in wb.worksheets:
+            for row in ws.iter_rows():
+                for c in row:
+                    if isinstance(c.value, str) and c.value.strip() in ERR:
+                        bad.append(f"{f} {ws.title}!{c.coordinate}＝{c.value}")
+    # 地圖
+    d = json.load(open(os.path.join(ROOT, "markets/invest_map/dist/data.json"), encoding="utf-8"))
+    prices = {r["ticker"]: float(r["close"]) for r in csv.DictReader(open(os.path.join(ROOT, "markets/invest_map/data/prices.csv"), encoding="utf-8"))}
+    k = 0
+    for v in d["valuation"]:
+        if v["tk"] not in prices or v.get("center") in (None, "") or not v.get("price"):
+            continue
+        k += 1
+        if abs(v["price"] - prices[v["tk"]]) > 1e-9:
+            bad.append(f"地圖 {v['tk']} 現價 {v['price']} ≠ prices.csv {prices[v['tk']]}")
+        u = v["center"] / v["price"] - 1
+        if abs(u - v["cu"]) > 1e-9:
+            bad.append(f"地圖 {v['tk']} 上檔空間 {v['cu']} ≠ {u}")
+        if v["vtier"] != tier(u):
+            bad.append(f"地圖 {v['tk']} 估值分級 {v['vtier']} ≠ {tier(u)}")
+    print(f"模型輸入格 {n} 格、地圖 {k} 家已核對；不符 {len(bad)} 項")
+    for b in bad[:60]:
+        print("  ", b)
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

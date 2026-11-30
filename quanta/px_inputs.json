@@ -1,0 +1,263 @@
+{
+ "folder": "quanta",
+ "own_symbol": "2382.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_廣達個股模型_v0.4.10.xlsx → 20261121_廣達個股模型_v0.4.11.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "A138",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "B141",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6188.TWO"
+  },
+  {
+   "sheet": "In",
+   "cell": "B146",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4585.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B87",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H141",
+   "kind": "note",
+   "symbol": "6188.TWO",
+   "anchor": 39.450001,
+   "anchor_close": 39.450001
+  },
+  {
+   "sheet": "In",
+   "cell": "H146",
+   "kind": "note",
+   "symbol": "4585.TW",
+   "anchor": 171.0,
+   "anchor_close": 171.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "2382.TW",
+   "anchor": 252.0,
+   "anchor_close": 252.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E141",
+   "kind": "value",
+   "symbol": "6188.TWO",
+   "anchor": 39.45,
+   "anchor_close": 39.450001
+  },
+  {
+   "sheet": "In",
+   "cell": "E146",
+   "kind": "value",
+   "symbol": "4585.TW",
+   "anchor": 171,
+   "anchor_close": 171.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E87",
+   "kind": "value",
+   "symbol": "2382.TW",
+   "anchor": 252,
+   "anchor_close": 252.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A165",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D109",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4585.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D110",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6669.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D112",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2356.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D113",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SMCI"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E123",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E43",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E109",
+   "kind": "note",
+   "symbol": "4585.TW",
+   "anchor": 171.0,
+   "anchor_close": 171.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E110",
+   "kind": "note",
+   "symbol": "6669.TW",
+   "anchor": 1325.0,
+   "anchor_close": 1325.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E111",
+   "kind": "note",
+   "symbol": "2317.TW",
+   "anchor": 210.0,
+   "anchor_close": 210.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E112",
+   "kind": "note",
+   "symbol": "2356.TW",
+   "anchor": 39.25,
+   "anchor_close": 39.25
+  },
+  {
+   "sheet": "Val",
+   "cell": "E113",
+   "kind": "note",
+   "symbol": "SMCI",
+   "anchor": 21.65,
+   "anchor_close": 21.65
+  },
+  {
+   "sheet": "Val",
+   "cell": "C109",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "4585.TW",
+     "text": "171",
+     "anchor_close": 171.0
+    },
+    {
+     "symbol": "3231.TW",
+     "text": "147",
+     "anchor_close": 147.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C110",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6669.TW",
+     "text": "1325",
+     "anchor_close": 1325.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C111",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2317.TW",
+     "text": "210",
+     "anchor_close": 210.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C112",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2356.TW",
+     "text": "39.25",
+     "anchor_close": 39.25
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C113",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SMCI",
+     "text": "21.65",
+     "anchor_close": 21.65
+    }
+   ]
+  }
+ ]
+}

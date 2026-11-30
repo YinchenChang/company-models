@@ -1,0 +1,140 @@
+# 每週換價（Andy 2026-11-30：收盤價每週更新一次、更新完自動發布；常設授權限「價格與近期重點」）。
+# 每週六 06:17（台北；美股週五收盤約 1 小時後；個人網站 10:53 排程前完成）執行；也可手動觸發。全部在 GitHub Actions 標準 runner（公開 repo 免費），不用 API 額度。
+# 流程：抓收盤 → 各模型依 tools/weekly_px/hook.py 以新收盤重建（快照、cascade 兩輪、HTML）→ 地圖換價重抽 →
+#       獨立核對（tools/weekly_px/verify.py＋既有檢查）→ 全過才推 main、發布地圖（markets/invest_map/publish_map_only.sh）。
+# 任何一步失敗：不推 main、不發布；結果放在分支 weekly-px/<日期> 與 workflow 紀錄，由 Claude 次日查核處理。
+name: weekly-px
+on:
+  schedule:
+    - cron: '17 22 * * 5'
+  workflow_dispatch:
+    inputs:
+      end:
+        description: '收盤迄日（YYYY-MM-DD，空白＝今天）'
+        required: false
+      publish:
+        description: '核對通過後推 main 並發布（yes／no）'
+        required: false
+        default: 'yes'
+permissions:
+  contents: write
+concurrency:
+  group: weekly-px
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q yfinance
+      - name: 抓收盤
+        run: |
+          END="${{ github.event.inputs.end }}"
+          # 排程在週五 22:17 UTC 執行：迄日＝當天（美股已收盤）；手動觸發未填時由程式取昨天（避免盤中價）
+          if [ -z "$END" ] && [ "${{ github.event_name }}" = "schedule" ]; then END=$(date -u +%F); fi
+          python3 -u tools/weekly_px/fetch_latest.py "$END"
+          if [ -s markets/prices/closes_latest.missing.txt ]; then
+            echo "::warning::收盤缺值（沿用上週）：$(tr '\n' ' ' < markets/prices/closes_latest.missing.txt)"
+          fi
+          if [ "$(tail -n +2 markets/prices/splits_since_anchor.csv | wc -l)" -gt 0 ]; then
+            echo "::warning::錨點後有股票分割：$(tail -n +2 markets/prices/splits_since_anchor.csv | tr '\n' ' ')（相關模型會停下，需人工處理）"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prices
+          path: markets/prices/
+  snap:
+    needs: prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: markets/prices/
+      - name: 安裝
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+      - name: 快照重跑（分片 ${{ matrix.shard }}/8）
+        run: |
+          bash tools/weekly_px/run.sh /tmp/wpx 4 snap ${{ matrix.shard }}/8 | tee /tmp/snap.txt
+          ! grep -E 'FAIL' /tmp/snap.txt
+          mkdir -p /tmp/snapout
+          # 快照程式改過的檔（sens.json、coord_alt.json、sens_snapshot.json 等）原樣帶到下一個 job
+          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snap-${{ matrix.shard }}
+          path: /tmp/snapout/
+  weekly:
+    needs: snap
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: markets/prices/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: snap-*
+          merge-multiple: true
+          path: .
+      - name: 安裝
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+      - name: 模型重建
+        run: |
+          bash tools/weekly_px/run.sh /tmp/wpx 4 build | tee /tmp/wpx_run.txt
+          ! grep -E 'FAIL' /tmp/wpx_run.txt
+          # 第二輪 cascade 必須全部 SAME（順序依賴已收斂）
+          test "$(grep -c '^CHANGED' /tmp/wpx/cascade2.txt)" -eq 0
+      - name: 地圖換價重抽
+        run: |
+          set +e
+          python3 tools/weekly_px/update_map.py; rc=$?
+          set -e
+          if [ "$rc" -eq 3 ]; then echo "收盤沒變"; exit 0; fi
+          test "$rc" -eq 0
+          python3 markets/invest_map/extract_models.py
+          python3 markets/invest_map/build_xlsx.py
+          python3 markets/invest_map/build_html.py
+      - name: 獨立核對
+        run: |
+          python3 tools/weekly_px/verify.py
+          python3 tools/model_governance/check_zero_rows.py */dist/*.xlsx
+          python3 tools/company_html/check_company_html.py $(ls */html.json | xargs -n1 dirname | grep -v -E '^(software_ai|physical_ai)')
+      - name: 推分支與 main
+        run: |
+          d=$(date -u +%Y%m%d)-${{ github.run_id }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "weekly-px/$d"
+          git add -A -- . ':!build'
+          git commit -m "每週換價 ${d%%-*}：收盤 $(tail -n +2 markets/prices/closes_latest.csv | cut -d, -f3 | sort | tail -1)（tools/weekly_px）" || { echo "無變動"; exit 0; }
+          git push origin "weekly-px/$d"
+          if [ "${{ github.event.inputs.publish || 'yes' }}" = "yes" ]; then
+            git fetch origin main --depth=1
+            git rebase origin/main
+            git push origin "HEAD:main"
+          fi
+      - name: 發布地圖
+        if: ${{ github.event.inputs.publish != 'no' }}
+        run: |
+          git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages --depth=1
+          bash markets/invest_map/publish_map_only.sh

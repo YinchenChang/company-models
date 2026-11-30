@@ -1,0 +1,367 @@
+{
+ "folder": "foxconn",
+ "own_symbol": "2317.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_鴻海個股模型_v0.4.8.xlsx → 20261121_鴻海個股模型_v0.4.9.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B146",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "601138.SS"
+  },
+  {
+   "sheet": "In",
+   "cell": "B147",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TWD=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "B150",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TWD=X"
+  },
+  {
+   "sheet": "In",
+   "cell": "B155",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6088.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "B159",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2038.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "B163",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6414.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B92",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H146",
+   "kind": "note",
+   "symbol": "601138.SS",
+   "anchor": 37.169998,
+   "anchor_close": 37.169998
+  },
+  {
+   "sheet": "In",
+   "cell": "H147",
+   "kind": "note",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
+  },
+  {
+   "sheet": "In",
+   "cell": "H150",
+   "kind": "note",
+   "symbol": "TWD=X",
+   "anchor": 33.026299,
+   "anchor_close": 33.026299
+  },
+  {
+   "sheet": "In",
+   "cell": "H155",
+   "kind": "note",
+   "symbol": "6088.HK",
+   "anchor": 2.165,
+   "anchor_close": 2.165
+  },
+  {
+   "sheet": "In",
+   "cell": "H159",
+   "kind": "note",
+   "symbol": "2038.HK",
+   "anchor": 12.59,
+   "anchor_close": 12.59
+  },
+  {
+   "sheet": "In",
+   "cell": "H163",
+   "kind": "note",
+   "symbol": "6414.TW",
+   "anchor": 287.5,
+   "anchor_close": 287.5
+  },
+  {
+   "sheet": "In",
+   "cell": "H92",
+   "kind": "note",
+   "symbol": "2317.TW",
+   "anchor": 210.0,
+   "anchor_close": 210.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E147",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TWD=X",
+     "text": "33.0263",
+     "anchor_close": 33.026299
+    },
+    {
+     "symbol": "CNY=X",
+     "text": "6.6665",
+     "anchor_close": 6.6665
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E150",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "TWD=X",
+     "text": "33.0263",
+     "anchor_close": 33.026299
+    },
+    {
+     "symbol": "HKD=X",
+     "text": "7.8426",
+     "anchor_close": 7.8426
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "E146",
+   "kind": "value",
+   "symbol": "601138.SS",
+   "anchor": 37.17,
+   "anchor_close": 37.169998
+  },
+  {
+   "sheet": "In",
+   "cell": "E155",
+   "kind": "value",
+   "symbol": "6088.HK",
+   "anchor": 2.165,
+   "anchor_close": 2.165
+  },
+  {
+   "sheet": "In",
+   "cell": "E159",
+   "kind": "value",
+   "symbol": "2038.HK",
+   "anchor": 12.59,
+   "anchor_close": 12.59
+  },
+  {
+   "sheet": "In",
+   "cell": "E163",
+   "kind": "value",
+   "symbol": "6414.TW",
+   "anchor": 287.5,
+   "anchor_close": 287.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "value",
+   "symbol": "2317.TW",
+   "anchor": 210,
+   "anchor_close": 210.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2317.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A165",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D109",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2382.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D110",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4585.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4938.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D112",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "JBL"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D113",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "FLEX"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E123",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E109",
+   "kind": "note",
+   "symbol": "2382.TW",
+   "anchor": 252.0,
+   "anchor_close": 252.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E110",
+   "kind": "note",
+   "symbol": "4585.TW",
+   "anchor": 171.0,
+   "anchor_close": 171.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E111",
+   "kind": "note",
+   "symbol": "4938.TW",
+   "anchor": 78.099998,
+   "anchor_close": 78.099998
+  },
+  {
+   "sheet": "Val",
+   "cell": "E112",
+   "kind": "note",
+   "symbol": "JBL",
+   "anchor": 225.770004,
+   "anchor_close": 225.770004
+  },
+  {
+   "sheet": "Val",
+   "cell": "E113",
+   "kind": "note",
+   "symbol": "FLEX",
+   "anchor": 66.239998,
+   "anchor_close": 66.239998
+  },
+  {
+   "sheet": "Val",
+   "cell": "C109",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2382.TW",
+     "text": "252",
+     "anchor_close": 252.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C110",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "4585.TW",
+     "text": "171",
+     "anchor_close": 171.0
+    },
+    {
+     "symbol": "3231.TW",
+     "text": "147",
+     "anchor_close": 147.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C111",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "4938.TW",
+     "text": "78.1",
+     "anchor_close": 78.099998
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C112",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "JBL",
+     "text": "225.77",
+     "anchor_close": 225.770004
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C113",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "FLEX",
+     "text": "66.24",
+     "anchor_close": 66.239998
+    }
+   ]
+  }
+ ]
+}

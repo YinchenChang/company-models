@@ -1256,6 +1256,7 @@ print(P1120.apply(wb, os.path.dirname(os.path.abspath(__file__)), dict(
     extra_subs=(), fx_ads=33.026299,   # 日月光 ADS 換算的 USD/TWD 32.939 → 33.026299（TWD=X 2026-11-20 收盤）
 )))
 
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "kyec")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("KYEC_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

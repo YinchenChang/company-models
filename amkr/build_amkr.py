@@ -983,6 +983,7 @@ import px1120_post as P1120  # noqa: E402
 _P1120F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "px1120_readme.txt")
 _N1120 = open(_P1120F, encoding="utf-8").read().strip() if os.path.exists(_P1120F) else "v0.4.6（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, os.path.dirname(os.path.abspath(__file__)), dict(ver="v0.4.6", old_ver="v0.4.5", tk="AMKR", note=_N1120 + " ")))
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amkr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMKR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
     import json

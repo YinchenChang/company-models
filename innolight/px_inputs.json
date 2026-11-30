@@ -1,0 +1,194 @@
+{
+ "folder": "innolight",
+ "own_symbol": "300308.SZ",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_中際旭創個股模型_v0.4.6.xlsx → 20261121_中際旭創個股模型_v0.4.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B82",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300308.SZ"
+  },
+  {
+   "sheet": "In",
+   "cell": "H82",
+   "kind": "note",
+   "symbol": "300308.SZ",
+   "anchor": 393.200012,
+   "anchor_close": 393.200012
+  },
+  {
+   "sheet": "In",
+   "cell": "E82",
+   "kind": "value",
+   "symbol": "300308.SZ",
+   "anchor": 393.2,
+   "anchor_close": 393.200012
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300308.SZ",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A63",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300308.SZ",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300502.SZ"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "300394.SZ"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "002281.SZ"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "000988.SZ"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "603083.SS"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E134",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "300502.SZ",
+   "anchor": 165.0,
+   "anchor_close": 165.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "300394.SZ",
+   "anchor": 102.18,
+   "anchor_close": 102.18
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "002281.SZ",
+   "anchor": 79.919998,
+   "anchor_close": 79.919998
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "000988.SZ",
+   "anchor": 58.5,
+   "anchor_close": 58.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "603083.SS",
+   "anchor": 94.029999,
+   "anchor_close": 94.029999
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "300502.SZ",
+     "text": "165",
+     "anchor_close": 165.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "300394.SZ",
+     "text": "102.18",
+     "anchor_close": 102.18
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "002281.SZ",
+     "text": "79.92",
+     "anchor_close": 79.919998
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "000988.SZ",
+     "text": "58.5",
+     "anchor_close": 58.5
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "603083.SS",
+     "text": "94.03",
+     "anchor_close": 94.029999
+    }
+   ]
+  }
+ ]
+}

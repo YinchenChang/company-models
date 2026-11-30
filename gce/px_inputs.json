@@ -1,0 +1,187 @@
+{
+ "folder": "gce",
+ "own_symbol": "2368.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_金像電個股模型_v0.3.6.xlsx → 20261121_金像電個股模型_v0.3.7.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B116",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2368.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B118",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2368.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "B119",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "I116",
+   "kind": "note",
+   "symbol": "2368.TW",
+   "anchor": 711.0,
+   "anchor_close": 711.0
+  },
+  {
+   "sheet": "In",
+   "cell": "I118",
+   "kind": "note",
+   "symbol": "2368.TW",
+   "anchor": 711.0,
+   "anchor_close": 711.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E118",
+   "kind": "scale",
+   "symbol": "2368.TW",
+   "anchor": 12.48,
+   "anchor_close": 711.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E116",
+   "kind": "value",
+   "symbol": "2368.TW",
+   "anchor": 711,
+   "anchor_close": 711.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "A53",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D28",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3044.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D29",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2313.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "4958.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8155.TWO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TTMI"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E43",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E28",
+   "kind": "note",
+   "symbol": "3044.TW",
+   "anchor": 402.5,
+   "anchor_close": 402.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E29",
+   "kind": "note",
+   "symbol": "2313.TW",
+   "anchor": 152.5,
+   "anchor_close": 152.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "E30",
+   "kind": "note",
+   "symbol": "4958.TW",
+   "anchor": 310.0,
+   "anchor_close": 310.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E31",
+   "kind": "note",
+   "symbol": "8155.TWO",
+   "anchor": 180.0,
+   "anchor_close": 180.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "TTMI",
+   "anchor": 58.849998,
+   "anchor_close": 58.849998
+  },
+  {
+   "sheet": "Val",
+   "cell": "C28",
+   "kind": "scale",
+   "symbol": "3044.TW",
+   "anchor": 11.17,
+   "anchor_close": 402.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "C29",
+   "kind": "scale",
+   "symbol": "2313.TW",
+   "anchor": 14.56,
+   "anchor_close": 152.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "C30",
+   "kind": "scale",
+   "symbol": "4958.TW",
+   "anchor": 15.58,
+   "anchor_close": 310.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C31",
+   "kind": "scale",
+   "symbol": "8155.TWO",
+   "anchor": 10.38,
+   "anchor_close": 180.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "scale",
+   "symbol": "TTMI",
+   "anchor": 7.56,
+   "anchor_close": 58.849998
+  }
+ ]
+}
