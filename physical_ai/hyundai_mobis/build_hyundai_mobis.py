@@ -204,12 +204,12 @@ inp("pe_tuo", "前瞻 P/E：拓普集團 601689.SS（底盤、人形致動器；
     TUO + "：情境 B FY2027 EPS 1.84 元；" + YCL + "（601689.SS 48.11）", "中國企業會計準則", OWN)
 inp("pe_den", "前瞻 P/E：電裝 6902.T（日系 Tier 1；資料商 NTM）", "x", None, "=11.58*1900/1872", None, "Derived",
     NXB + " In 頁 pe_denso 列（資料商頁面 2026-10-20：前瞻 11.58、頁面價 1,872 日圓）；" + YCL + "：6902.T 1,900", "本專案無電裝模型，沿用耐世特模型所引資料商值並換算到 2026-11-20（EPS 未更新）；日本 IFRS", DV)
-inp("pe_med", "同業前瞻 P/E 中位數（耐世特、伯特利、拓普、電裝 4 家）", "x", "=MIN(pe_nxt,pe_den)", "=MEDIAN(pe_nxt,pe_bth,pe_tuo,pe_den)", "=pe_bth", "Derived",
-    "4 家中位數；同業數少、不做迴歸（少於約 8 家）", "口徑混合：耐世特、伯特利、拓普為本專案模型 FY2027 EPS，電裝為資料商 NTM。HL Mando、現代威亞、Aisin、Magna、Aptiv 不在收盤檔：報價日未取得，不納入。低＝4 家最低、高＝伯特利（A 股倍數）")
+inp("pe_med", "同業前瞻 P/E 中位數（耐世特、伯特利、拓普、電裝 4 家）", "x", "=MIN(pe_nxt,pe_bth,pe_tuo,pe_den)", "=MEDIAN(pe_nxt,pe_bth,pe_tuo,pe_den)", "=MAX(pe_nxt,pe_bth,pe_tuo,pe_den)", "Derived",
+    "4 家中位數；同業數少、不做迴歸（少於約 8 家）", "口徑混合：耐世特、伯特利、拓普為本專案模型 FY2027 EPS，電裝為資料商 NTM。HL Mando、現代威亞、Aisin、Magna、Aptiv 不在收盤檔：報價日未取得，不納入。低＝4 家最低（耐世特）、高＝4 家最高（拓普）")
 inp("pe_hist", "現代摩比斯自身前瞻 P/E：FY2021–FY2025 各年底中位數（7.37、5.75、5.46、4.92、7.84）", "x", 4.92, "=MEDIAN(7.37,5.75,5.46,4.92,7.84)", 7.84, "Derived",
     SAR + "：Forward PE 欄 FY2021 7.37、FY2022 5.75、FY2023 5.46、FY2024 4.92、FY2025 7.84；現行（2026-10-12）6.81", "低＝五年最低；高＝五年最高", DV)
-inp("rel_k", "相對倍數調整係數（＝自身五年前瞻 P/E 中位數 ÷ 同業現行中位數）", "x", "=4.92/pe_med", "=pe_hist/pe_med", 1.0, "Derived",
-    "＝pe_hist ÷ pe_med。同業的歷史倍數未取得，故分母用同業現行中位數（口徑不完全對稱）", "集團內供應為主、循環持股的韓國零件廠長期以低於海外同業的倍數交易；高＝1.00（不調整）。列為承重輸入（個股模型原則第 10 節第 18 條）")
+inp("rel_k", "相對倍數調整係數（本專案統一口徑 1.00＝不調整；低案＝自身歷史倍數法：自身五年前瞻 P/E 中位數 ÷ 同業現行中位數）", "x", "=pe_hist/pe_med", 1.0, None, "Assumed",
+    "本專案統一口徑：缺同期的自身與同業歷史相對倍數時取 1.00（獨立核對 2026-11-30：原 0.44＝自身 FY2021–25 中位數 ÷ 同業 2026-11-20 現行，分子分母不同期）", "低案＝自身歷史倍數法（pe_hist ÷ pe_med），只作敏感度；集團內供應為主、循環持股的韓國零件廠長期以低於海外同業的倍數交易，是此法的理由。列為承重輸入（個股模型原則第 10 節第 18 條）")
 inp("pe_self", "現代摩比斯現行前瞻 P/E（資料商 NTM，換算至 2026-11-20）", "x", None, "=6.81*323000/348500", None, "Derived",
     SAR + "：現行欄（2026-10-12）前瞻 6.81、收盤 348,500 韓元", "只作對照，不進模型；第三季財報（2026-10-30）前的頁面，逾期", DV)
 inp("cons_tp", "賣方平均目標價（FnGuide 彙整；2026-10-10；第三季財報前，只作歷史對照）", "韓元", None, 706667.0, None, "Interested-party",
@@ -520,7 +520,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_dcf = vrow("DCF 情境價值推到 12 個月後", [f"=dcf_{s}" for s in SC], "DCF 頁；含現代汽車持股（市值打折後）")
     r_cu = vrow("Comparable（未調整）：同業前瞻 P/E 中位數 × 情境 FY2027 EPS", [f"=pe_med*PL!G{PR[s]['eps']}" for s in SC],
                 "取用年度 FY2027（第四批補充預設）；分母：模型各情境 FY2027 EPS（含權益法損益）；同業分母見 In 頁 G 節")
-    r_ca = vrow("Comparable（相對倍數調整後，進加權；等同自身歷年前瞻 P/E 中位數 × FY2027 EPS）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝自身歷年前瞻 P/E 中位數 ÷ 同業現行中位數")
+    r_ca = vrow("Comparable（相對倍數調整後，進加權；統一口徑係數 1.00）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "rel_k＝1.00（本專案統一口徑）；自身歷史倍數法見下方對照列與 Sens 頁")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ Comparable 權重 × Comparable）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
     vr += 1
     def one(lab, f, note=""):
@@ -549,10 +549,11 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_a2 = one("上檔三段歸因：未調整 Comparable 貢獻", f"=(1-w_dcf)*(E{r_cu}/px-1)")
     r_a3 = one("上檔三段歸因：相對倍數調整貢獻", f"=(1-w_dcf)*(E{r_ca}-E{r_cu})/px")
     one("檢查：三段合計 − 上檔空間（應為 0）", f"=ROUND(B{r_a1}+B{r_a2}+B{r_a3}-B{r_up},9)")
-    r_na = one("相對倍數係數＝1（不調整）時的加權目標價（韓元）", f"=w_dcf*B{r_dcft}+(1-w_dcf)*B{r_cmpu}")
-    r_nau = one("相對倍數係數＝1 時的上檔空間", f"=B{r_na}/px-1")
-    r_nar = one("相對倍數係數＝1 時的估值評等", "=" + RT(f"B{r_nau}"))
-    r_flip = one("移除相對倍數調整是否翻轉評等", f'=IF(B{r_nar}=B{r_rt},"不翻轉","翻轉：由"&B{r_rt}&"變為"&B{r_nar})')
+    r_shk = one("自身歷史倍數法的相對倍數係數（自身五年前瞻 P/E 中位數 ÷ 同業現行中位數）", "=pe_hist/pe_med", "分子為 FY2021–25 歷史、分母為 2026-11-20 現行，不同期；只作敏感度")
+    r_na = one("自身歷史倍數法時的加權目標價（韓元）", f"=w_dcf*B{r_dcft}+(1-w_dcf)*B{r_cmpu}*B{r_shk}")
+    r_nau = one("自身歷史倍數法時的上檔空間", f"=B{r_na}/px-1")
+    r_nar = one("自身歷史倍數法時的估值評等", "=" + RT(f"B{r_nau}"))
+    r_flip = one("改用自身歷史倍數法是否翻轉評等", f'=IF(B{r_nar}=B{r_rt},"不翻轉","翻轉：由"&B{r_rt}&"變為"&B{r_nar})')
     r_pd1 = one("期間：模型折現（評價日 2026-12-31 → 2027-12-31，年）", "=t_tgt")
     r_pd2 = one("期間：持有（股價日 → 目標價時點，年）", "=(tp_date-px_date)/365", "上檔空間不是年化報酬")
     r_wk = one("WACC／ke／g／RONIC", '=TEXT(wacc,"0.00%")&"／"&TEXT(ke,"0.00%")&"／"&TEXT(g_tv,"0.00%")&"／"&TEXT(ronic,"0.00%")')
@@ -571,16 +572,17 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_ass = one("A/S 占 FY2026 合併營收（情境 B）", f"=PL!F{PR['B']['c_as']}/PL!F{PR['B']['rev']}")
     r_aso = one("A/S 占 FY2027 營業利益（情境 B）", f"=PL!G{PR['B']['op_as']}/PL!G{PR['B']['op']}")
     r_mdo = one("模組及核心零件占 FY2027 營業利益（情境 B）", f"=PL!G{PR['B']['op_md']}/PL!G{PR['B']['op']}")
-    r_ban = one("橫幅：評等邊界與相對倍數說明", f'="只看折現現金流為 "&TEXT(B{r_dcft},"#,##0")&" 韓元（含現代汽車持股打折後每股 "&TEXT(B{r_hps},"#,##0")&"）；本益比法按公司自身歷年倍數計為 "&TEXT(B{r_cmpt},"#,##0")&" 韓元，若直接套用同業倍數則加權目標價 "&TEXT(B{r_na},"#,##0")&" 韓元（"&B{r_nar}&"）。距最近評等邊界 "&TEXT(B{r_dist},"0.0")&" 個百分點。"')
+    r_ban = one("橫幅：評等邊界與相對倍數說明", f'="只看折現現金流為 "&TEXT(B{r_dcft},"#,##0")&" 韓元（含現代汽車持股打折後每股 "&TEXT(B{r_hps},"#,##0")&"）；本益比法直接套用同業倍數（統一口徑）計為 "&TEXT(B{r_cmpt},"#,##0")&" 韓元；若改用自身歷史倍數法，加權目標價 "&TEXT(B{r_na},"#,##0")&" 韓元，評等為"&B{r_nar}&"。距最近評等邊界 "&TEXT(B{r_dist},"0.0")&" 個百分點。"')
     for rr_ in (r_up, r_a1, r_a2, r_a3, r_hum, r_humop, r_pms, r_ass, r_aso, r_mdo, r_nau, r_hsh, r_eqs): V[f"B{rr_}"].number_format = "0.0%"
     V[f"B{r_hum}"].number_format = "0.00%"; V[f"B{r_humop}"].number_format = "0.00%"
     for rr_ in (r_dcf, r_cu, r_ca, r_tps):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0"
     for rr_ in (r_tp, r_dcft, r_cmpt, r_cmpu, r_cons, r_px, r_na, r_hps, r_nps): V[f"B{rr_}"].number_format = "#,##0"
+    V[f"B{r_shk}"].number_format = "0.000"
     V.column_dimensions["A"].width = 70; V.column_dimensions["F"].width = 60
     VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, cmpu=r_cmpu, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, vg=r_vg, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd2=r_pd2, pe=r_pe, pe1=r_pe1, pe0=r_pe0, pe2=r_pe2, gj=r_gj, cons=r_cons, wk=r_wk, hum=r_hum, humop=r_humop,
-              pms=r_pms, ass=r_ass, aso=r_aso, mdo=r_mdo, na=r_na, nau=r_nau, nar=r_nar, flip=r_flip, mul=r_mul, ban=r_ban, hps=r_hps, hsh=r_hsh, nps=r_nps, eqs=r_eqs)
+              pms=r_pms, ass=r_ass, aso=r_aso, mdo=r_mdo, na=r_na, shk=r_shk, nau=r_nau, nar=r_nar, flip=r_flip, mul=r_mul, ban=r_ban, hps=r_hps, hsh=r_hsh, nps=r_nps, eqs=r_eqs)
 
     # ---------------- Recon ----------------
     RC = wb.create_sheet("Recon")
@@ -665,7 +667,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A2"] = '="' + ASOF + '；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 韓元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = "命題：現代摩比斯的股價由三件事決定——A/S（售後零件）這個占營業利益絕大部分的高毛利業務能否維持利益率、模組及核心零件（電動化、零件製造、模組組裝）能否由接近損益兩平轉為穩定獲利、以及市場對現代汽車持股與集團內供應結構給多少折價；線控底盤與人形機器人致動器（Boston Dynamics Atlas）目前規模小，是選擇權而非承重項"
     RD["A4"] = (f'="在 A/S 營業利益率 "&TEXT(asm_B,"0.0%")&"、模組及核心零件營業利益率 "&TEXT(mdm_B,"0.0%")&"、權益法損益每年 "&TEXT(eqi_B,"#,##0")&" 十億韓元、現代汽車持股折價 "&TEXT(hold_disc,"0%")&"、Comparable 倍數 "&TEXT(Val!B{r_mul},"0.0")&" 倍（同業中位數 "&TEXT(pe_med,"0.0")&" 倍 × 相對倍數係數 "&TEXT(rel_k,"0.00")&"）的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 韓元（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 十億韓元）；投資建議 "&Val!B{r_rec}')
-    RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 韓元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。相對倍數係數＝1（不調整）時加權目標價 "&TEXT(Val!B{r_na},"#,##0")&" 韓元（"&TEXT(Val!B{r_nau},"+0.0%;-0.0%")&"，"&Val!B{r_nar}&"）：移除調整"&Val!B{r_flip}'
+    RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 韓元。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"。改用自身歷史倍數法（係數 "&TEXT(Val!B{r_shk},"0.00")&"）時加權目標價 "&TEXT(Val!B{r_na},"#,##0")&" 韓元（"&TEXT(Val!B{r_nau},"+0.0%;-0.0%")&"），評等為"&Val!B{r_nar}&"："&Val!B{r_flip}'
     RD["A6"] = FAIL
     RD["A7"] = "範圍：讀線 4（人形出貨、每台 BOM、致動器占比）；線 1b（中國線控轉向與 L3 滲透率）與線 6（人形每台零組件內容）只列對照、不進公式；不讀 Siliconomics／Tokenomics／Wattonomics（算力線）。實體 AI 相關營收占比低（多角化公司），照建整家模型。HTML 展示層見 dist/ 同名 .html"
     RD["A8"] = (f'="命題回覆：問：A/S 的高利益率與現代汽車持股能否支持高於現價的目標價？答：情境 B FY2027 EPS "&TEXT(PL!G{B_["eps"]},"#,##0")&" 韓元，現價為其 "&TEXT(px/PL!G{B_["eps"]},"0.0")&" 倍，公司自身歷年前瞻本益比中位數 "&TEXT(pe_hist,"0.0")&" 倍、同業中位數 "&TEXT(pe_med,"0.0")&" 倍；淨現金每股 "&TEXT(Val!B{r_nps},"#,##0")&" 韓元、現代汽車持股打折後每股 "&TEXT(Val!B{r_hps},"#,##0")&" 韓元；加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 韓元，"&Val!B{r_rt}&"。問：實體 AI 有多重要？答：情境 B FY2030 人形致動器子列只占合併營收 "&TEXT(Val!B{r_hum},"0.00%")&"；電動化＋零件製造全部（寬口徑上限，粗估）占 FY2025 營收約 "&TEXT(Val!B{r_pms},"0%")&"，結論不靠實體 AI（模型輸出，非獨立證據）。"')
@@ -776,9 +778,9 @@ BETA_B = statistics.median([0.67 * 1.36 + 0.33, 0.67 * statistics.median([0.61, 
 PE_NXT = 4.18 / 7.8426 / 0.0576; PE_BTH = 14.4; PE_TUO = 48.11 / 1.84; PE_DEN = 11.58 * 1900 / 1872
 PE_MED = statistics.median([PE_NXT, PE_BTH, PE_TUO, PE_DEN])
 PE_HIST = statistics.median([7.37, 5.75, 5.46, 4.92, 7.84]); PE_HIST_LO = 4.92     # 與 In 頁 pe_hist 一致
-FXB = {"beta": BETA_B, "pe_med": PE_MED, "pe_hist": PE_HIST, "rel_k": PE_HIST / PE_MED}
-FXLO = {"beta": BETA_B - 0.3, "pe_med": min(PE_NXT, PE_DEN), "rel_k": PE_HIST_LO / PE_MED}
-FXHI = {"beta": BETA_B + 0.3, "pe_med": PE_BTH}
+FXB = {"beta": BETA_B, "pe_med": PE_MED, "pe_hist": PE_HIST, "rel_k": 1.0}
+FXLO = {"beta": BETA_B - 0.3, "pe_med": min(PE_NXT, PE_BTH, PE_TUO, PE_DEN), "rel_k": PE_HIST / PE_MED}
+FXHI = {"beta": BETA_B + 0.3, "pe_med": max(PE_NXT, PE_BTH, PE_TUO, PE_DEN)}
 CASES = ([(f"{fam}_{k}_B", f"{SEGN[k]}營收年增 {yl}（B）") for fam, yl in (("gq4", "2026 年第四季"), ("gnx", "FY2027"), ("glt", "FY2028–32")) for k, _ in SEGS] +
          [("q4op_B", "2026 年第四季營業利益（B）"), ("tail_hmg", "尾端事件：現代、起亞產量或採購變動（模組及核心零件既有營收）"),
           ("shr_B", "人形致動器供應占全球人形出貨比例（B）"), ("ramp_fy28", "子列爬坡 FY2028"), ("act_sh", "致動器占人形 BOM（線 4）"), ("fx_usd", "韓元兌美元（子列換算）"),
@@ -787,7 +789,7 @@ CASES = ([(f"{fam}_{k}_B", f"{SEGN[k]}營收年增 {yl}（B）") for fam, yl in 
           ("da_fy26", "折舊攤銷 FY2026"), ("capex_fy26", "資本支出 FY2026"), ("fc_da", "折舊 ÷ 營收"), ("cx_near", "資本支出 ÷ 營收 FY2027–28"), ("cx_long", "資本支出 ÷ 營收 FY2029 起"),
           ("fc_wc", "營運資金 ÷ 營收增量"), ("payout", "現金股利支付率"), ("hold_disc", "現代汽車持股折價"),
           ("crp", "國家風險溢酬"), ("beta", "β"), ("erp", "股權風險溢酬"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"), ("wacc_adj", "WACC ±1pt"), ("w_dcf", "DCF 權重"),
-          ("pe_med", "同業前瞻 P/E 中位數"), ("pe_hist", "自身歷年前瞻 P/E 中位數"), ("rel_k", "相對倍數係數")])
+          ("pe_med", "同業前瞻 P/E 中位數"), ("pe_hist", "自身歷史倍數法：自身前瞻 P/E 取五年最低／最高"), ("rel_k", "自身歷史倍數法（相對倍數係數＝自身五年中位數 ÷ 同業中位數）")])
 
 
 def num(k, side):
@@ -827,7 +829,7 @@ def main():
             if isinstance(b_, (int, float)) and abs(v - b_) < 1e-12: continue
             ov = {k: v}
             if k == "pe_med": ov["rel_k"] = FXB["rel_k"]          # 只動同業中位數，相對倍數係數維持基準值
-            if k == "pe_hist": ov = {"pe_hist": v}                 # 自身歷史倍數變動 → 相對倍數係數隨公式變動
+            if k == "pe_hist": ov = {"pe_hist": v, "rel_k": v / PE_MED}   # 自身歷史倍數法：係數＝自身歷史 P/E ÷ 同業中位數
             tag = f"{k}_{side}"; jobs.append((tag, ov)); meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}", k))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
@@ -926,6 +928,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
     g = lambda c: V[c].value
     f0 = lambda x: f"{x:,.0f}"; pc = lambda x: f"{x*100:+.1f}%"
     inv = lambda k: I['E' + str([r for r in range(1, I.max_row + 1) if I['A' + str(r)].value == k][0])].value
+    _pr = [r for r in range(1, I.max_row + 1) if I['A' + str(r)].value == 'pe_med'][0]; D_lo, D_hi = I[f'D{_pr}'].value, I[f'F{_pr}'].value
     tp, dcf, cmp_, up = g(f"B{VR['tp']}"), g(f"B{VR['dcf']}"), g(f"B{VR['cmp']}"), g(f"B{VR['up']}")
     px = inv("px")
     big = sorted(sens["cases"], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:10]
@@ -942,7 +945,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
     diff = [c for c in sens["cases"] if c["rt"] != base_rt]
     difft = "；".join(f"{c['drv']}（{c['rt']}，{f0(c['tp'])}）" for c in diff) if diff else "無"
     case = lambda key, suf: next(c for c in sens['cases'] if c['key'] == key and (suf is None or c['drv'].endswith(suf)))
-    cC = case("w_C", None); cA = case("w_A", None); cAl = case("asm_B", "（低）"); cAh = case("asm_B", "（高）"); cHl = case("hold_disc", "（低）"); cHh = case("hold_disc", "（高）")
+    cC = case("w_C", None); cA = case("w_A", None); cAl = case("asm_B", "（低）"); cAh = case("asm_B", "（高）"); cHl = case("hold_disc", "（低）"); cHh = case("hold_disc", "（高）"); cPl = case("pe_hist", "（低）"); cPh = case("pe_hist", "（高）")
     tvs = D[f"B{DR['B']['tvs']}"].value
     YS = range(2023, 2033)
     chk = "\n".join(f"- `{n}`：{m}" for n, m in results)
@@ -966,9 +969,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 
 {RD['A8'].value}
 
-**讀法：** 現價 {f0(px)} 韓元為模型情境 B FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍；公司自身歷年前瞻 P/E 中位數 {inv('pe_hist'):.1f} 倍，同業 4 家中位數 {inv('pe_med'):.1f} 倍。DCF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）單獨為 {f0(dcf)} 韓元（{pc(dcf/px-1)}），其中淨現金每股 {f0(g(f"B{VR['nps']}"))} 韓元、現代汽車持股打折後每股 {f0(g(f"B{VR['hps']}"))} 韓元（占加權目標價 {g(f"B{VR['hsh']}")*100:.0f}%，只計 DCF 腿）；權益法損益占情境 B FY2027 稅前利益 {g(f"B{VR['eqs']}")*100:.0f}%，所以 Comparable 腿同樣依賴現代汽車的獲利。結論主要建立在 Assumed 的分部利益率、權益法損益水準與持股折價，以及 Derived 的相對倍數係數（自身歷史 ÷ 同業現行，口徑不完全對稱）上；人形機器人致動器子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.2f}%）不是承重項。
+**讀法：** 現價 {f0(px)} 韓元為模型情境 B FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍；公司自身歷年前瞻 P/E 中位數 {inv('pe_hist'):.1f} 倍，同業 4 家中位數 {inv('pe_med'):.1f} 倍。DCF（WACC／ke／g／RONIC＝{g(f"B{VR['wk']}")}）單獨為 {f0(dcf)} 韓元（{pc(dcf/px-1)}），其中淨現金每股 {f0(g(f"B{VR['nps']}"))} 韓元、現代汽車持股打折後每股 {f0(g(f"B{VR['hps']}"))} 韓元（占加權目標價 {g(f"B{VR['hsh']}")*100:.0f}%，只計 DCF 腿）；權益法損益占情境 B FY2027 稅前利益 {g(f"B{VR['eqs']}")*100:.0f}%，所以 Comparable 腿同樣依賴現代汽車的獲利。結論主要建立在 Assumed 的分部利益率、權益法損益水準與持股折價，以及同業倍數（相對倍數係數依本專案統一口徑取 1.00）上；人形機器人致動器子列（情境 B FY2030 占營收 {g(f"B{VR['hum']}")*100:.2f}%）不是承重項。
 
-**證據邊界：** (1) 相對倍數：直接套用同業中位數（係數＝1）時加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}，{g(f"B{VR['nar']}")}）——{g(f"B{VR['flip']}")}。(2) A/S 營業利益率 {inv('asm_B')*100:.1f}% 取 {inv('asm_C')*100:.1f}%／{inv('asm_A')*100:.1f}% 時加權目標價 {f0(cAl['tp'])}（{cAl['rt']}）／{f0(cAh['tp'])}（{cAh['rt']}）。(3) 現代汽車持股折價 {inv('hold_disc')*100:.0f}% 取 0%／50% 時 {f0(cHl['tp'])}（{cHl['rt']}）／{f0(cHh['tp'])}（{cHh['rt']}）。(4) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(5) 情境 B 終值占本業 EV {tvs*100:.0f}%。全部 {len(sens['cases'])} 個敏感度案例中，評等與基準（{base_rt}）不同者 {len(diff)} 個：{difft}。
+**證據邊界：** (1) 相對倍數：基準依本專案統一口徑直接套用同業中位數（係數 1.00）；改用自身歷史倍數法（係數 {g(f"B{VR['shk']}"):.2f}＝自身五年中位數 {inv('pe_hist'):.2f} 倍 ÷ 同業中位數，分子分母不同期）時加權目標價 {f0(g(f"B{VR['na']}"))} 韓元（{pc(g(f"B{VR['nau']}"))}），評等為{g(f"B{VR['nar']}")}（{g(f"B{VR['flip']}")}）；自身歷史本益比取五年最低 {in_val('pe_hist','lo'):.2f}／最高 {in_val('pe_hist','hi'):.2f} 倍時 {f0(cPl['tp'])}（{cPl['rt']}）／{f0(cPh['tp'])}（{cPh['rt']}）。(2) A/S 營業利益率 {inv('asm_B')*100:.1f}% 取 {inv('asm_C')*100:.1f}%／{inv('asm_A')*100:.1f}% 時加權目標價 {f0(cAl['tp'])}（{cAl['rt']}）／{f0(cAh['tp'])}（{cAh['rt']}）。(3) 現代汽車持股折價 {inv('hold_disc')*100:.0f}% 取 0%／50% 時 {f0(cHl['tp'])}（{cHl['rt']}）／{f0(cHh['tp'])}（{cHh['rt']}）。(4) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(5) 情境 B 終值占本業 EV {tvs*100:.0f}%。全部 {len(sens['cases'])} 個敏感度案例中，評等與基準（{base_rt}）不同者 {len(diff)} 個：{difft}。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；韓元）
 | 情境 | DCF（推到 12 個月後） | Comparable 未調整（同業 P/E × FY2027 EPS） | Comparable 調整後（進加權） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，十億韓元） |
@@ -977,7 +980,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 
 - 加權目標價 **{f0(tp)} 韓元**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {f0(px)}（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{base_rt}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {g(f"B{VR['vg']}"):,.0f} 十億韓元）→ 投資建議 **{g(f"B{VR['rec']}")}**。
 - 方法：DCF 標準版 FCFF 50%＋Comparable 50%。DCF 的股權價值＝本業 EV＋淨現金＋Stub 期現金流＋現代汽車持股（{inv('hmc_sh'):.3f} 百萬股 × {f0(inv('hmc_px'))} 韓元 ×（1 − 折價 {inv('hold_disc')*100:.0f}%））− 非控制權益。其他上市與未上市持股（Hyundai AutoEver、Hyundai E&C、HMG Global／Boston Dynamics 等）未計入：持股數與報價未取得。
-- Comparable＝同業 4 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍 × 相對倍數係數 {inv('rel_k'):.3f}（＝自身歷年前瞻 P/E 中位數 {inv('pe_hist'):.2f} ÷ 同業中位數；實際等同以 {g(f"B{VR['mul']}"):.2f} 倍計）× 各情境 FY2027 EPS（含權益法損益）。**Comparable 取用年度：FY2027**（第四批補充預設）。
+- Comparable＝同業 4 家前瞻 P/E 中位數 {inv('pe_med'):.2f} 倍（區間 {D_lo:.1f}–{D_hi:.1f} 倍：低＝耐世特、高＝拓普）× 相對倍數係數 {inv('rel_k'):.2f}（本專案統一口徑；實際以 {g(f"B{VR['mul']}"):.2f} 倍計）× 各情境 FY2027 EPS（含權益法損益）。原做法（係數＝自身 FY2021–25 前瞻 P/E 中位數 {inv('pe_hist'):.2f} ÷ 同業 2026-11-20 現行中位數＝{g(f"B{VR['shk']}"):.2f}）分子分母不同期，改名「自身歷史倍數法」，只作敏感度。**Comparable 取用年度：FY2027**（第四批補充預設）。
 - 同業倍數口徑：耐世特 {inv('pe_nxt'):.1f} 倍（現價 4.18 港元 ÷ 耐世特模型 `physical_ai/nexteer/README.md` 情境 B FY2027 EPS 0.0576 美元）；伯特利 {inv('pe_bth'):.1f} 倍（`physical_ai/bethel/README.md` 所列現價 ÷ 情境 B FY2027 EPS）；拓普 {inv('pe_tuo'):.1f} 倍（現價 48.11 元 ÷ 拓普模型 `physical_ai/tuopu/README.md` 情境 B FY2027 EPS 1.84 元）；電裝 {inv('pe_den'):.1f} 倍為資料商 NTM（沿用耐世特模型 In 頁所引 2026-10-20 頁面值，換算到 2026-11-20 收盤）。HL Mando、現代威亞、Aisin、Magna、Aptiv 不在收盤檔（報價日未取得），不納入。
 - 隱含前瞻 P/E（加權目標價 ÷ 情境 B FY2027 EPS）{g(f"B{VR['pe']}"):.1f} 倍。
 
@@ -1016,7 +1019,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 | 模組及核心零件營業利益率（mdm） | 每季模組及核心零件營業利益（已連續兩季獲利）；電動化營收與現代、起亞電動車產量 |
 | 權益法損益（eqi） | 現代汽車每季歸屬母公司淨利 × 持股比例；季報權益法損益 |
 | 現代汽車持股折價（hold_disc） | 集團治理結構改組公告、持股處分或交換；現價相對（本業價值＋淨現金）的隱含折價 |
-| 相對倍數係數（rel_k，Derived） | 現代摩比斯前瞻 P/E 相對同業的比值 |
+| 相對倍數係數（rel_k，統一口徑 1.00；自身歷史倍數法為敏感度） | 現代摩比斯前瞻 P/E 相對同業的比值 |
 | 人形致動器供應占比（shr） | 公司是否揭露機器人零件營收；Atlas 量產與部署台數公告 |
 
 {RD['A6'].value}。重判觸發：2026 年第四季業績（約 2027-01 下旬）、2026 年事業報告書（分部損益、主要客戶占比、持股明細）、集團治理結構改組、同業倍數明顯變動。

@@ -10,7 +10,7 @@
 
 **未完成項目：** (1) 2026 年三季報原文未直接讀取，前三季費用、所得稅、少數股東損益明細未取得（以上半年與全年比例推算）；(2) 機器人力感測單價與營收未找到；(3) 2023 年分產品營收、2024 年其他物理量合計未取得；(4) 其他非流動金融資產（馳誠股份等）2026-09-30 值未取得，用 2025 年底值；(5) 未行權股權激勵數量未取得；(6) 2025 年報只讀取前半部（財務報表附註未讀）；(7) 獨立核對尚待主流程安排。
 
-- 成品：`dist/20261129_柯力傳感個股模型_v0.1.xlsx`（build_id `v0.1+d9ef3d5e`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_柯力傳感個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261129_柯力傳感個股模型_v0.1.xlsx`（build_id `v0.1+0a476486`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_柯力傳感個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/keli/build_keli.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/keli/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/keli`，再跑 `tools/company_html/check_company_html.py physical_ai/keli` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-29｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 43.81 元，A 股）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則（法定財報口徑，GAAP）。上海證券交易所主板。
@@ -77,7 +77,7 @@
 | 六維力需求量相對線 6 的倍數（全部情境）（敏感度高） | `hu_k` | 40.1 | +13.3% | 50.8 | 中立 |
 | 機器人力感測營收為零（三情境；實體 AI 分部占估值比重用） | `rob_units fshare_A fshare_B fshare_C` | 30.9 | -12.7% | 33.4 | 放空 |
 
-完整案例見 xlsx Sens 頁（每個 In 頁有低／高區間的鍵都有案例；另有情境 B 改 A／C 值、六維力需求 5 倍、機器人營收為零、情境權重案例）。全部案例出現的評等：中立、放空、買進。**翻轉評等所需的變動**：升一級需加權目標價達 54.8 元（現價 43.81）；見 Recon 反解與相對倍數係數。
+完整案例見 xlsx Sens 頁（每個 In 頁有低／高區間的鍵都有案例；另有情境 B 改 A／C 值、六維力需求 5 倍、機器人營收為零、情境權重案例）。全部案例出現的評等：中立、放空、買進。**翻轉評等所需的變動**：升一級（買進）需加權目標價達 54.8 元（距目前加權目標價 +54.6%）；降一級（放空）門檻 32.86 元（距目前加權目標價 -7.3%，加權目標價低於此價即降一級）；現價 43.81；見 Recon 反解與相對倍數係數。
 
 ## 反解（Recon 頁）
 

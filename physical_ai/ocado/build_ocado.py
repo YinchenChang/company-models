@@ -142,7 +142,7 @@ inp("asc_fy26", "FY2026 關聯企業損益（Ocado Retail 50%）", "£m", 0.0, 1
 inp("asc_lt", "FY2027 起關聯企業損益（每年）", "£m", 0.0, 20.0, 40.0, "Assumed", "Ocado Retail H1 調整後稅前 £12m、EBITDA £73m（" + H126 + "）", "非現金（假設不配息）；只影響 EPS")
 inp("tax_fy26", "FY2026 所得稅費用", "£m", None, "=hy_tax", 70.0, "Derived", "基準＝H1 實績 49.8（H2 假設 0）", "高案 70")
 inp("tax_eff", "FY2027 起有效稅率（對正的稅前利益與正的 EBIT）", "%", 0.0, 0.05, 0.25, "Assumed", "英國累積稅損大（金額未取得）；英國法定 25%", "高案 25%＝不計稅損")
-inp("lease_pay", "租賃本金支付（每年；只進收支關卡）", "£m", 30.0, 40.0, 60.0, "Assumed", "租賃負債 2025-11-30 £302.2m（" + AR25 + "）；支付金額未取得", "IFRS 16 下 EBITDA 不含租賃費用；DCF 以租賃負債扣在權益橋")
+inp("lease_pay", "租賃本金支付（每年；只進參考列「扣利息與租賃本金後」與 Comparable 年底淨負債）", "£m", 30.0, 40.0, 60.0, "Assumed", "租賃負債 2025-11-30 £302.2m（" + AR25 + "）；支付金額未取得", "IFRS 16 下 EBITDA 不含租賃費用；DCF 以租賃負債扣在權益橋")
 inp("fc_wc", "營運資金增加 ÷ 營收增量（不含關閉補償）", "%", -0.10, 0.0, 0.10, "Assumed", "未取得：營運資金明細（年報附註未取得）", "物流成本加成、技術費月結；基準 0")
 inp("pay_r", "配息率", "%", None, 0.0, None, "Verified", AR25 + "：FY25 未宣告股利（FY24 亦無）", "公司未上市以來未配息")
 
@@ -160,8 +160,8 @@ inp("inv_k", "Ocado Retail 持股價值計入比例", "x", 0.6, 1.0, 1.4, "Assum
 inp("rf", "無風險利率（英國 10 年期公債）", "%", None, 0.0535, None, "Verified", GILT, "與股價基準日相差 4 個交易日（逾期）")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）", "")
 inp("crp", "國家風險溢酬（英國）", "%", None, 0.0, None, "Assumed", "已開發市場，未加（Damodaran 英國值未查核）", "")
-inp("beta", "β（Ocado、AutoStore、KION 5 年 β，Blume 調整後中位數）", "x", "=E{r}-0.3", "=MEDIAN(0.67*2.34+0.33,0.67*1.98+0.33,0.67*2.05+0.33)", "=E{r}+0.3", "Derived",
-    SAS + "：Ocado 5 年 β 2.34；AutoStore 1.98、KION 2.05（physical_ai/autostore、kion 模型 In!beta 說明）", "Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）")
+inp("beta", "β（兩個來源 Blume 調整後取中位數：本公司 β、同業 β 中位數）", "x", "=E{r}-0.3", "=MEDIAN(0.67*2.34+0.33,MEDIAN(0.67*1.98+0.33,0.67*2.05+0.33))", "=E{r}+0.3", "Derived",
+    SAS + "：來源 1 本公司 Ocado 5 年 β 2.34（Blume 後 1.898）；來源 2 同業 AutoStore 1.98、KION 2.05 的 Blume 後中位數 1.680（physical_ai/autostore、kion 模型 In!beta 說明）", "依 docs/plan/個股DCF標準規格.md：兩個來源 Blume 調整（0.67β＋0.33）後取中位數；敏感度 ±0.3（Assumed）")
 inp("kd_sp", "稅前負債成本相對無風險利率的利差", "pt", 0.02, 0.04, 0.06, "Assumed", "2025 年新發 £400m 優先票據票息 11%（2030 年到期；" + AR25 + "）；可轉債票息低", "kd＝rf ＋ 利差")
 inp("g_cap", "永續成長率上限", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)", "")
 inp("ronic_sp", "RONIC − WACC", "pt", None, 0.0, 0.05, "Assumed", "預設 RONIC＝WACC（新投資價值中性）；高案 +5pt", "")
@@ -239,10 +239,10 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Hist ----------------
     H = wb.create_sheet("Hist")
-    H["A1"] = "Hist — 歷史財務（年度；£m；IFRS；FY2023＝截至 2023-12-03、FY2024＝截至 2024-12-01、FY2025＝截至 2025-11-30）。FY2024–25 為公司口徑（FY2025 為公司 pro forma 列示）；FY2023 只取得資料商口徑營收與 EBITDA。公式只引用本頁（定義名稱 h_*）"
+    H["A1"] = "Hist — 歷史財務（年度；£m；IFRS；FY2023＝截至 2023-12-03、FY2024＝截至 2024-12-01、FY2025＝截至 2025-11-30）。FY2024–25 為公司口徑（FY2025 欄為公司備考口徑，pro forma；法定口徑見本頁下方參考列）；FY2023 只取得資料商口徑營收與 EBITDA。公式只引用本頁（定義名稱 h_*）"
     hdr(H, 2, ["項目", "FY2023", "FY2024", "FY2025", "標記", "來源"])
     NA = "未取得"
-    HR = [("h_rev", "合併營收", 1122.0, 1214.5, 1361.5, "Verified", FY25 + "（FY2024、FY2025；FY2025 為 pro forma，資料商法定口徑 1,382）；FY2023 " + SAI),
+    HR = [("h_rev", "合併營收（FY2025 備考口徑）", 1122.0, 1214.5, 1361.5, "Verified", FY25 + "（FY2024、FY2025；FY2025 為備考口徑（pro forma），法定口徑見下方參考列）；FY2023 " + SAI),
           ("h_ts", "技術解決方案 營收", NA, 496.5, 561.2, "Verified", FY25),
           ("h_log", "物流 營收", NA, 718.0, 800.3, "Verified", FY25),
           ("h_ebitda", "調整後 EBITDA", 62.1, 111.7, 178.0, "Verified", FY25 + "；FY2023 為資料商 EBITDA（" + SAI + "）"),
@@ -252,7 +252,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
           ("h_fin", "淨財務費用（財務收入 − 財務費用 ＋ 其他財務損益）", NA, "=49.6-98.6+10.0", "=45.7-146.7-5.2", "Derived", AR25 + "（各項 Verified，相加 Derived）"),
           ("h_asc", "合資與關聯企業損益（Ocado Retail）", NA, -24.0, -13.5, "Verified", AR25),
           ("h_adj", "調整項目（FY2025 含 Ocado Retail 公允價值利益 782.6）", NA, 12.4, 756.0, "Verified", AR25),
-          ("h_pbt", "稅前利益（法定）", NA, -352.8, 402.9, "Verified", AR25 + "；FY2023 資料商值與公司口徑不一致，未取得"),
+          ("h_pbt", "稅前利益（FY2025 備考口徑）", NA, -352.8, 402.9, "Verified", AR25 + "；FY2023 資料商值與公司口徑不一致，未取得"),
           ("h_tax", "所得稅費用（正＝費用）", NA, -0.2, 14.5, "Verified", AR25 + "（FY2024 為稅收入 0.2）"),
           ("h_ni", "稅後淨利", NA, -352.6, 388.4, "Verified", AR25),
           ("h_eps", "基本 EPS（便士）", NA, -42.3, 47.3, "Verified", AR25),
@@ -268,6 +268,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     H.cell(hx, 1, "核對：FY2025 調整後稅前（EBITDA − 折舊 ＋ 合資 ＋ 淨財務）− 公司揭露 −353.1（應為 0）"); H.cell(hx, 4, "=ROUND(h_ebitda_25-h_da_25+h_asc_25+h_fin_25-(-353.1),3)"); hx += 1
     H.cell(hx, 1, "核對：FY2024 調整後稅前 − 公司揭露 −365.2（應為 0）"); H.cell(hx, 3, "=ROUND(h_ebitda_24-h_da_24+h_asc_24+h_fin_24-(-365.2),3)"); hx += 1
     H.cell(hx, 1, "核對：FY2025 分部 EBITDA 合計 − 合併（應為 0）"); H.cell(hx, 4, "=ROUND(h_tse_25+h_loge_25-h_ebitda_25,3)"); hx += 1
+    H.cell(hx, 1, "參考：FY2025 法定口徑營收（£m）"); H.cell(hx, 4, 1382.0).font = BLUE; H.cell(hx, 5, "Verified"); H.cell(hx, 6, nu("法定損益表（" + AR25 + "）；資料商同值 1,382；獨立核對者 2026-11-30 確認")); dn("h_rev_stat_25", f"Hist!$D${hx}"); hx += 1
+    H.cell(hx, 1, "參考：FY2025 法定口徑稅前虧損（£m；負＝虧損）"); H.cell(hx, 4, -377.6).font = BLUE; H.cell(hx, 5, "Verified"); H.cell(hx, 6, nu("法定損益表（" + AR25 + "）；獨立核對者 2026-11-30 確認；上方各列 FY2025 為備考口徑，不進模型推估")); dn("h_pbt_stat_25", f"Hist!$D${hx}"); hx += 1
     H.cell(hx, 1, "FY2025 underlying cash flow（公司口徑）−213.1；含 Kroger 信用狀提領 113.4 後 −99.7（" + FY25 + "）"); hx += 1
     H.cell(hx, 1, "FY2023 細項（分部、稅前以下）未取得；FY2023 營收、EBITDA、折舊為資料商口徑，與公司調整後口徑可能不同（Interested-party）"); hx += 1
     H.column_dimensions["A"].width = 52
@@ -279,7 +281,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     rr = 3
     KEYS = ["mod", "modg", "mktg", "fee", "ts_rec", "ts_cls", "seg_ts", "seg_log", "rev", "chk1", "chk2", "gr",
             "cogs", "gp", "gm", "opex", "op", "opm", "eb_ts", "eb_log", "tsm", "fin", "asc", "adj", "oth", "pbt", "tax", "ni", "nim",
-            "sh", "eps", "nig", "da", "cx", "ncrev", "dwc", "rest", "nopat", "fcff", "gate", "tsshr", "tsebshr"]
+            "sh", "eps", "nig", "da", "cx", "ncrev", "dwc", "rest", "nopat", "fcff", "gate", "gate2", "tsshr", "tsebshr"]
     LAB = ["平均在線模組數（個）", "模組數年增", "參考：線 3 AS/RS 市場年增（本情境）", "每模組技術營收（£m／模組）",
            "技術解決方案：經常性營收（命題模組）", "技術解決方案：關閉補償營收（一次性）", "營收：技術解決方案（報告分部）", "營收：物流（報告分部）",
            "營收（合併）", "檢查：分部合計 − 合併營收（應為 0）", "檢查：技術解決方案子列合計 − 分部（應為 0）", "營收年增率",
@@ -289,7 +291,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
            "業外：淨財務費用", "業外：關聯企業損益（Ocado Retail 50%）", "業外：調整項目（重組、減損、公允價值）", "其他收入淨額（業外合計）",
            "稅前利益", "所得稅", "稅後淨利", "淨利率", "平均股數（百萬股）", "EPS（基本，便士）", "淨利年增率",
            "折舊攤銷", "資本支出", "非現金營收（遞延收入轉列、補償營收中非現金部分）", "營運資金增加（含非現金營收）", "重組現金支出", "NOPAT",
-           "FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加 ＋ 重組現金）", "自由現金流扣利息、租賃本金與股利（收支關卡用）",
+           "FCFF（NOPAT＋折舊 − 資本支出 − 營運資金增加 ＋ 重組現金）", "自由現金流扣股利（收支關卡用；Ocado 不配息）", "參考：自由現金流扣淨財務費用、租賃本金與股利（不進判定）",
            "參考：技術解決方案占合併營收", "參考：技術解決方案占分部 EBITDA"]
     for s in SC:
         P.cell(rr, 1, f"情境 {s}（{SCN[s]}）").font = BOLD
@@ -365,7 +367,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             w("nig", f"=IF({prev('ni')}>0,{cell('ni')}/{prev('ni')}-1,\"N/M（前一年為虧損）\")")
             w("dwc", f"=fc_wc*(({cell('rev')}-{cell('ts_cls')})-({prev('rev')}-{prev('ts_cls')}))+{cell('ncrev')}")
             w("fcff", f"={cell('nopat')}+{cell('da')}-{cell('cx')}-{cell('dwc')}+{cell('rest')}")
-            w("gate", f"={cell('fcff')}+{cell('fin')}-lease_pay-pay_r*MAX(0,{cell('ni')})")
+            w("gate", f"={cell('fcff')}-pay_r*MAX(0,{cell('ni')})")
+            w("gate2", f"={cell('fcff')}+{cell('fin')}-lease_pay-pay_r*MAX(0,{cell('ni')})")
             w("tsshr", f"={cell('seg_ts')}/{cell('rev')}")
             w("tsebshr", f"={cell('eb_ts')}/({cell('eb_ts')}+{cell('eb_log')})")
         P.cell(R["mod"], 2, "FY2026＝H1 平均；FY2027 情境年增；FY2028 起＝線 3 AS/RS 市場年增＋份額差")
@@ -377,13 +380,14 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         P.cell(R["cx"], 2, "FY2026＝公司指引；FY2027 起＝基本 ＋ 每增加模組 × 增加數")
         P.cell(R["tax"], 2, "FY2026＝H1 實績；FY2027 起＝MAX(0, 稅前) × 有效稅率（稅損抵減）")
         P.cell(R["nopat"], 2, "FY2026＝EBIT − 實際稅；其後＝EBIT − MAX(0,EBIT) × 有效稅率；股份獎酬不加回")
-        P.cell(R["gate"], 2, "＝FCFF ＋ 淨財務費用（負）− 租賃本金 − 股利；不含借款增減")
+        P.cell(R["gate"], 2, "＝FCFF − 股利（同專案統一口徑）；不含借款增減")
+        P.cell(R["gate2"], 2, "＝FCFF ＋ 淨財務費用（負）− 租賃本金 − 股利；較嚴口徑，只作參考，不進判定")
         for k in ("modg", "mktg", "gr", "gm", "opm", "tsm", "nim", "nig", "tsshr", "tsebshr"):
             for y in YRS: P[f"{COL[y]}{R[k]}"].number_format = "0.0%"
         PR[s] = R; rr = b + len(LAB) + 2
     P.column_dimensions["A"].width = 56; P.column_dimensions["B"].width = 30
     for s in SC:
-        for k in ("rev", "op", "ni", "eps", "fcff", "gate", "ts_rec"):
+        for k in ("rev", "op", "ni", "eps", "fcff", "gate", "gate2", "ts_rec"):
             dn(f"pl_{k}_{s}", f"PL!$C${PR[s][k]}:$L${PR[s][k]}")
 
     # ---------------- DCF ----------------
@@ -453,7 +457,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_evts = vrow("Comparable 組成：技術解決方案 EV（FY2027 經常性營收 × 同業 EV ÷ 營收中位數，£m）", [f"={G(s,'ts_rec')}*ev_med" for s in SC], "同業倍數為近四季營收口徑，以 FY2027 代目標時點的近四季")
     r_evlg = vrow("Comparable 組成：物流 EV（FY2027 EBITDA × EV ÷ EBITDA，£m）", [f"={G(s,'eb_log')}*evm_log" for s in SC])
     r_ocr = vrow("Comparable 組成：Ocado Retail 持股（£m）", ["=inv_k*ocr_v"] * 3)
-    r_nd = vrow("Comparable 組成：FY2026 年底淨負債（2025-11-30 淨負債 ＋ FY2026 收支關卡現金流，£m；負＝負債）", [f"=cash_v-debt_v-lease_v+{F_(s,'gate')}" for s in SC])
+    r_nd = vrow("Comparable 組成：FY2026 年底淨負債（2025-11-30 淨負債 ＋ FY2026 扣利息與租賃本金後現金流，£m；負＝負債）", [f"=cash_v-debt_v-lease_v+{F_(s,'gate2')}" for s in SC])
     r_cu = vrow("Comparable（未調整）：分部 EV 加總 ÷ 股數（便士）", [f"=MAX(0,{L}{r_evts}+{L}{r_evlg}+{L}{r_ocr}+{L}{r_nd})/sh_v*100" for L in "BCD"], "取用年度 FY2027（約 2026-12～2027-11，年底與目標時點幾乎重合）")
     r_ca = vrow("Comparable（相對倍數調整後，進加權）", [f"={L}{r_cu}*rel_k" for L in "BCD"], "相對倍數係數 1.00（未調整：缺歷史相對倍數）")
     r_tps = vrow("各情境目標價（DCF 權重 × DCF ＋ 其餘權重 × Comparable，便士）", [f"=w_dcf*{L}{r_dcf}+(1-w_dcf)*{L}{r_ca}" for L in "BCD"])
@@ -468,9 +472,13 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     r_px = one("現價（In 頁 px，便士）", "=px")
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
-    r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣利息、租賃本金與股利合計（£m；情境 A／B／C）")
+    r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（£m；情境 A／B／C）")
     for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['gate']}:J{PR[s]['gate']})")
-    V.cell(vr, 6, "Ocado 不配息；以扣淨財務費用與租賃本金後的現金流判定（比只扣股利嚴格）")
+    V.cell(vr, 6, "同專案統一口徑：FCFF 扣股利（Ocado 不配息，等於 FCFF 合計）")
+    vr += 1
+    r_gate2 = vr; V.cell(vr, 1, "參考：扣利息與租賃本金後（FY2026–FY2030 FCFF ＋ 淨財務費用 − 租賃本金 − 股利合計，£m；情境 A／B／C；不進判定）")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['gate2']}:J{PR[s]['gate2']})")
+    V.cell(vr, 6, "較嚴口徑，只作參考：Ocado 淨負債大、利息與租賃支出重，此列為負表示 FCFF 不足以支付利息與租賃本金，須靠再融資")
     vr += 1
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
@@ -504,7 +512,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         for L in "BCDE": V[f"{L}{rr_}"].number_format = "#,##0"
     for rr_ in (r_tp, r_dcft, r_cmpt, r_mcap, r_evnow, r_ocrs): V[f"B{rr_}"].number_format = "#,##0"
     V.column_dimensions["A"].width = 72; V.column_dimensions["F"].width = 60
-    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
+    VR = dict(tp=r_tp, dcf=r_dcft, cmp=r_cmpt, up=r_up, rt=r_rt, rec=r_rec, gate=r_gate, gate2=r_gate2, dist=r_dist, bnd=r_bnd, a1=r_a1, a2=r_a2, a3=r_a3,
               tps=r_tps, dcfr=r_dcf, cu=r_cu, ca=r_ca, pd2=r_pd2, gj=r_gj, cons=r_cons, wk=r_wk, evts=r_evts, evlg=r_evlg, ocr=r_ocr, nd=r_nd,
               mcap=r_mcap, evnow=r_evnow, impl=r_impl, evm=r_evm, rel=r_rel, g1=r_g1, g2=r_g2, tvb=r_tvb, ts1=r_ts1, ts2=r_ts2, ts3=r_ts3, ts4=r_ts4, ocrs=r_ocrs)
 
@@ -518,7 +526,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
           ("FY2026 物流營收", f"=PL!F{B_['seg_log']}", "=h_log_25*(1+gd_logg)", "公司指引 high mid-single-digit（取 6%）"),
           ("FY2026 資本支出", f"=PL!F{B_['cx']}", "=gd_cx", "公司指引約 £250m"),
           ("FY2026 合併營收（含補償）vs H1 實績 × 2 的粗估", f"=PL!F{B_['rev']}", "=hy_rev+hy_rev_ex", "粗估＝H1 含補償 ＋ H2 約等於 H1 不含補償（只看量級）"),
-          ("FY2027 收支關卡現金流（情境 B）vs 公司「FY27 全年現金流轉正」", f"=PL!G{B_['gate']}", 0, "公司說法為方向（≥0），不是金額；模型為負時表示基準假設比公司說法保守"),
+          ("FY2027 扣利息與租賃本金後現金流（情境 B）vs 公司「FY27 全年現金流轉正」", f"=PL!G{B_['gate2']}", 0, "公司說法為方向（≥0），不是金額；公司口徑含利息，故與參考列（扣利息與租賃本金）比；模型為負時表示基準假設比公司說法保守"),
           ("FY2027 EPS（模型 B，便士）vs 賣方共識", f"=PL!G{B_['eps']}", "未找到", "賣方逐年共識 EPS 未找到"),
           ("加權目標價 vs 賣方平均目標價（便士）", "=tp", "=cons_tp", "賣方 12 位平均（MarketScreener 2026-11-20；Interested-party）"),
           ("2026-05-31 淨負債：FY2025 淨負債 − H1 淨現金流入 vs 公司揭露", "=-(cash_v-debt_v-lease_v)-hy_ncf", "=nd_hy", "H1 淨負債 970 取自 Quartr 摘要（二手）；差額＝租賃與非現金變動（未查核）")]
@@ -549,8 +557,8 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
             SE.cell(sr, 6, cs["dcf"]); SE.cell(sr, 7, (cs["dcf"] / sens["base"]["dcf"] - 1) if sens["base"]["dcf"] else 0); SE.cell(sr, 8, cs["rt"])
             SE[f"E{sr}"].number_format = "0.0%"; SE[f"G{sr}"].number_format = "0.0%"; SE[f"D{sr}"].number_format = "#,##0"; SE[f"F{sr}"].number_format = "#,##0"
             sr += 1
-    SE.cell(sr + 1, 1, "說明：相對倍數係數基準即為 1.00（未調整）。線 3 AS/RS 市場的情境 B 列不另設區間（線模型低／高已作情境 C／A）。租賃本金只進收支關卡與 Comparable 的 FY2026 年底淨負債。DCF 每股價值以零為下限；建置時三情境股權價值皆為正，夾值未觸及，故不另列不夾值案例（DCF 頁有對照列）。")
-    SE.cell(sr + 2, 1, "adj_fy26、fin_lt、asc_fy26、asc_lt 不列：這四個鍵只進損益表的業外與每股盈餘（fin_lt 另進收支關卡），不進 FCFF 與 Comparable，對加權目標價結構上恆為 0（建置時整本重算變動為 0）。")
+    SE.cell(sr + 1, 1, "說明：相對倍數係數基準即為 1.00（未調整）。線 3 AS/RS 市場的情境 B 列不另設區間（線模型低／高已作情境 C／A）。租賃本金只進參考列（扣利息與租賃本金後，不進收支判定）與 Comparable 的 FY2026 年底淨負債。DCF 每股價值以零為下限；建置時三情境股權價值皆為正，夾值未觸及，故不另列不夾值案例（DCF 頁有對照列）。")
+    SE.cell(sr + 2, 1, "adj_fy26、fin_lt、asc_fy26、asc_lt 不列：這四個鍵只進損益表的業外與每股盈餘（fin_lt 另進「扣利息與租賃本金後」參考列，不進收支判定），不進 FCFF 與 Comparable，對加權目標價結構上恆為 0（建置時整本重算變動為 0）。")
     SE.column_dimensions["A"].width = 46; SE.column_dimensions["B"].width = 34
 
     # ---------------- 對帳（線層級變數） ----------------
@@ -609,11 +617,11 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A1"] = f"Ocado Group（OCDO.L）個股模型 {VER}｜build_id {bid}"
     RD["A2"] = '="資料截止日 2026-11-30（最新財報 H1 FY26，2026-07-16；年報 FY2025，2026-03-05）；成品日 2026-11-29；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0.0")&" 便士）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")&"；價格單位：便士（GBp）"'
     RD["A3"] = "命題：Ocado 的股價由技術解決方案（把機器人倉庫 CFC 與電商軟體授權給各國雜貨零售商、按在線模組收費）能否在北美夥伴關站後重新成長、並在 £150m 成本節省後把 EBITDA 率拉高到足以支付資本支出與利息決定；物流（服務 Ocado Retail）利潤薄，Ocado Retail 50% 持股以價值另加"
-    RD["A4"] = (f'="在 FY2027 模組數情境 B 年增 "&TEXT(mg_fy27_B,"0%")&"、其後落後線 3 AS/RS 市場 "&TEXT(-rel_B*100,"0")&" 個百分點、FY2027 技術解決方案 EBITDA 率 "&TEXT(tsm_fy27_B,"0%")&"、同業 EV ÷ 營收中位數 "&TEXT(ev_med,"0.00")&" 倍、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 便士（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 現金流扣利息與租賃 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬英鎊）；投資建議 "&Val!B{r_rec}')
+    RD["A4"] = (f'="在 FY2027 模組數情境 B 年增 "&TEXT(mg_fy27_B,"0%")&"、其後落後線 3 AS/RS 市場 "&TEXT(-rel_B*100,"0")&" 個百分點、FY2027 技術解決方案 EBITDA 率 "&TEXT(tsm_fy27_B,"0%")&"、同業 EV ÷ 營收中位數 "&TEXT(ev_med,"0.00")&" 倍、WACC "&TEXT(wacc,"0.0%")&" 的基準假設下：加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 便士（DCF "&TEXT(Val!B{r_dcft},"#,##0")&"、Comparable "&TEXT(Val!B{r_cmpt},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 自由現金流扣股利 "&TEXT(Val!C{r_gate},"#,##0")&" 百萬英鎊；參考：再扣利息與租賃本金後 "&TEXT(Val!C{r_gate2},"#,##0")&"，不進判定）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 便士。上檔三段歸因：DCF "&TEXT(Val!B{r_a1},"+0.0%;-0.0%")&"、未調整 Comparable "&TEXT(Val!B{r_a2},"+0.0%;-0.0%")&"、相對倍數調整 "&TEXT(Val!B{r_a3},"+0.0%;-0.0%")&"；現價隱含技術解決方案 EV ÷ 營收 "&TEXT(Val!B{r_impl},"0.0")&" 倍、同業中位數 "&TEXT(Val!B{r_evm},"0.0")&" 倍（相對 "&TEXT(Val!B{r_rel},"0.0")&"）"'
     RD["A6"] = "失效條件（可觀察）：FY2027 平均在線模組數年增超過 10%（新夥伴上線快於基準）；技術解決方案半年 EBITDA 率超過 50%；新簽北美或亞洲大型夥伴；同業（AutoStore、Symbotic）EV ÷ 營收維持 7 倍以上且市場以同一倍數評價 Ocado"
     RD["A7"] = (f'="多角化與合資：實體 AI 分部（技術解決方案）占 FY2025 合併營收 "&TEXT(Val!B{r_ts1},"0.0%")&"、占情境 B FY2027 營收 "&TEXT(Val!B{r_ts2},"0.0%")&"、占估值約 "&TEXT(Val!B{r_ts3},"0%")&"（Comparable 資產價值口徑）、占 FY2027 分部 EBITDA "&TEXT(Val!B{r_ts4},"0%")&"；物流（服務 Ocado Retail）利潤率約 5%；Ocado Retail 50% 持股為關聯企業（權益法），不併入營收，估值以持股價值每股約 "&TEXT(Val!B{r_ocrs},"0")&" 便士另加。評等主要由技術解決方案決定。範圍：全公司兩個報告分部；Comparable 用分部 EV 加總（FY2027 仍虧損，P/E 不適用）；不讀算力線模型。HTML 展示層見 dist/ 同名 .html"')
-    RD["A8"] = (f'="命題回覆：問：技術解決方案能否在關站後恢復成長並支撐現價？答：情境 B 平均在線模組數由 FY2026 "&TEXT(PL!F{B_["mod"]},"0")&" 個到 FY2032 "&TEXT(PL!L{B_["mod"]},"0")&" 個，技術解決方案經常性營收 FY2032 "&TEXT(PL!L{B_["ts_rec"]},"#,##0")&" 百萬英鎊；現價隱含技術解決方案 EV ÷ 營收 "&TEXT(Val!B{r_impl},"0.0")&" 倍，高於同業中位數 "&TEXT(ev_med,"0.0")&" 倍（模型輸出，非獨立證據）。問：現金流何時轉正？答：情境 B 收支關卡現金流 FY2027 "&TEXT(PL!G{B_["gate"]},"#,##0")&"、FY2028 "&TEXT(PL!H{B_["gate"]},"#,##0")&" 百萬英鎊（公司稱 FY2027 全年轉正）。"')
+    RD["A8"] = (f'="命題回覆：問：技術解決方案能否在關站後恢復成長並支撐現價？答：情境 B 平均在線模組數由 FY2026 "&TEXT(PL!F{B_["mod"]},"0")&" 個到 FY2032 "&TEXT(PL!L{B_["mod"]},"0")&" 個，技術解決方案經常性營收 FY2032 "&TEXT(PL!L{B_["ts_rec"]},"#,##0")&" 百萬英鎊；現價隱含技術解決方案 EV ÷ 營收 "&TEXT(Val!B{r_impl},"0.0")&" 倍，高於同業中位數 "&TEXT(ev_med,"0.0")&" 倍（模型輸出，非獨立證據）。問：現金流何時轉正？答：情境 B 扣利息與租賃本金後現金流 FY2027 "&TEXT(PL!G{B_["gate2"]},"#,##0")&"、FY2028 "&TEXT(PL!H{B_["gate2"]},"#,##0")&" 百萬英鎊（公司稱 FY2027 全年轉正）；收支關卡口徑（FCFF 扣股利）FY2027 "&TEXT(PL!G{B_["gate"]},"#,##0")&"、FY2028 "&TEXT(PL!H{B_["gate"]},"#,##0")&" 百萬英鎊。"')
     wb.save(path)
     return VR, PR, DR
 
@@ -680,7 +688,7 @@ CASES = [  # (鍵, 驅動白話)
     ("rest_cash", "FY2026 重組現金"), ("fin_fy26", "FY2026 淨財務費用"), ("tax_fy26", "FY2026 所得稅"), ("tax_eff", "有效稅率"), ("lease_pay", "租賃本金支付"), ("fc_wc", "營運資金 ÷ 營收增量"),
     ("inv_k", "Ocado Retail 持股計入比例"), ("beta", "β"), ("erp", "股權風險溢酬"), ("kd_sp", "負債成本利差"), ("g_cap", "永續成長率上限"), ("ronic_sp", "RONIC − WACC"),
     ("wacc_adj", "WACC 調整"), ("w_dcf", "DCF 權重"), ("ev_med", "同業 EV ÷ 營收中位數（子群）"), ("evm_log", "物流 EV ÷ EBITDA")]
-BETA_B = statistics.median([0.67 * 2.34 + 0.33, 0.67 * 1.98 + 0.33, 0.67 * 2.05 + 0.33])
+BETA_B = statistics.median([0.67 * 2.34 + 0.33, statistics.median([0.67 * 1.98 + 0.33, 0.67 * 2.05 + 0.33])])
 FXD = {"ev_med": (EV_LO, EV_MED, EV_HI), "beta": (BETA_B - 0.3, BETA_B, BETA_B + 0.3), "adj_fy26": (-90.0, -52.9, None), "tax_fy26": (None, 49.8, 70.0),
        "fin_fy26": (-130.0, 2 * (70 - (432.0 - 308.7 + 5.9)), -105.0)}
 
@@ -791,6 +799,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
     g = lambda c: V[c].value
     f0 = lambda x: f"{x:,.0f}"; pc = lambda x: f"{x*100:+.1f}%"
     inv = lambda k: I['E' + str([r for r in range(1, I.max_row + 1) if I['A' + str(r)].value == k][0])].value
+    HS_ = wb["Hist"]; hv = lambda lab: HS_['D' + str([r for r in range(1, HS_.max_row + 1) if HS_['A' + str(r)].value == lab][0])].value
+    rev_st, pbt_st = hv("參考：FY2025 法定口徑營收（£m）"), hv("參考：FY2025 法定口徑稅前虧損（£m；負＝虧損）")
     tp, dcf, cmp_, up = g(f"B{VR['tp']}"), g(f"B{VR['dcf']}"), g(f"B{VR['cmp']}"), g(f"B{VR['up']}")
     big = sorted(sens["cases"], key=lambda c: -abs(c["tp"] / sens["base"]["tp"] - 1))[:8]
     rv = "\n".join(f"| {r['label']} | `{r['key']}` | {r['val'] if isinstance(r['val'], str) else format(r['val'], '.4f')} | {r['base']:.4g} | {r['note']} |" for r in revs)
@@ -800,7 +810,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
             v = P[f"{COL[y]}{PR[s][k]}"].value
             out.append(fmt.format(v) if isinstance(v, (int, float)) else "—")
         return " | ".join(out)
-    scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f0(g(chr(66+i)+str(VR['dcfr'])))} | {f0(g(chr(66+i)+str(VR['cu'])))} | {f0(g(chr(66+i)+str(VR['tps'])))} | {g(chr(66+i)+str(VR['gate'])):,.0f} |" for i, s in enumerate(SC))
+    scn = "\n".join(f"| 情境 {s}（{SCN[s]}） | {f0(g(chr(66+i)+str(VR['dcfr'])))} | {f0(g(chr(66+i)+str(VR['cu'])))} | {f0(g(chr(66+i)+str(VR['tps'])))} | {g(chr(66+i)+str(VR['gate'])):,.1f} | {g(chr(66+i)+str(VR['gate2'])):,.1f} |" for i, s in enumerate(SC))
     rts = sorted(set(c['rt'] for c in sens['cases']))
     rt0 = g(f"B{VR['rt']}")
     flips = [c for c in sens['cases'] if c['rt'] != rt0]
@@ -826,6 +836,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 
 ## 本版沒有做的部分與未取得資料（先讀）
 - **未取得**：H1 FY26 完整資產負債表與現金流量表（只取得現金 765、借款 1,438、淨負債 970，後兩者為二手摘要）、FY2024–25 資本支出實績、可轉債與各檔票據的金額與轉換價、遞延收入轉列金額、Ocado Retail 年底帳面值與 M&S 或有對價爭議結果、每模組資本支出、FY2023 公司口徑細項、賣方逐年共識 EPS（未找到）。
+- Hist 頁 FY2025 欄為公司備考口徑（pro forma；列名已標明）；法定口徑營收 {rev_st/100:.1f} 億英鎊、稅前虧損 {-pbt_st/100:.3f} 億英鎊（Hist 頁參考列，不進模型推估）。
 - 評價日用 2025-11-30（最近一份完整年報），FY2026 全年（含 2026-01～02 收到的關閉補償 279 百萬英鎊現金）放在明確期第一年。
 - 損益表口徑：Ocado 管理口徑不列毛利；標準損益表的「毛利」列放調整後 EBITDA、「營業費用」列放折舊攤銷減損，「營業成本」＝營收 − 調整後 EBITDA（公司 Group operating costs，FY2025 1,183.5 相符）。
 - 股數 832.86 百萬股取自資料商（2026-10-23）；股份獎酬稀釋與可轉債轉股未計。
@@ -846,11 +857,12 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 **讀法：** 現價 {inv('px'):.1f} 便士、市值約 {g(f"B{VR['mcap']}"):,.0f} 百萬英鎊；扣掉物流與 Ocado Retail 持股後，現價隱含技術解決方案 EV 約為 FY2026 指引營收的 {g(f"B{VR['impl']}"):.1f} 倍，{pos}高倍數同業（Symbotic、AutoStore 中位數 {g(f"B{VR['g1']}"):.1f} 倍）與系統整合與硬體同業（{g(f"B{VR['g2']}"):.1f} 倍）{pos2}。**結論主要建立在 Assumed 與 Derived 輸入上**：模組數成長（FY2027 與相對市場的差）、FY2027 技術解決方案 EBITDA 率、資本支出結構與同業倍數；公司指引（Interested-party）只錨定 FY2026。
 
 ## 估值（評價日 2025-11-30；目標時點 2027-11-20；便士）
-| 情境 | DCF（推到目標時點） | Comparable（分部 EV 加總） | 情境目標價 | 收支關卡（FY2026–30 現金流扣利息與租賃，£m） |
-|---|---|---|---|---|
+| 情境 | DCF（推到目標時點） | Comparable（分部 EV 加總） | 情境目標價 | 收支關卡（FY2026–30 FCFF 扣股利，£m） | 參考：再扣利息與租賃本金後（£m，不進判定） |
+|---|---|---|---|---|---|
 {scn}
 
-- 加權目標價 **{tp:,.0f} 便士**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f} 便士（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{rt0}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B {g(f"C{VR['gate']}"):,.0f} 百萬英鎊）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 加權目標價 **{tp:,.0f} 便士**（DCF {f0(dcf)}、Comparable {f0(cmp_)}），現價 {inv('px'):,.1f} 便士（2026-11-20 收盤），上檔 {pc(up)}，估值評等 **{rt0}**；收支關卡 {g(f"B{VR['gj']}")}（情境 B FCFF 扣股利 {g(f"C{VR['gate']}"):,.1f} 百萬英鎊）→ 投資建議 **{g(f"B{VR['rec']}")}**。
+- 收支關卡口徑：與同專案其他模型相同，用 FY2026–30 FCFF 扣股利（Ocado 不配息，等於 FCFF 合計）；情境 A／B／C {g(f"B{VR['gate']}"):,.1f}／{g(f"C{VR['gate']}"):,.1f}／{g(f"D{VR['gate']}"):,.1f} 百萬英鎊，判定 {g(f"B{VR['gj']}")}。較嚴口徑「再扣淨財務費用與租賃本金」保留在 Val 頁參考列（情境 A／B／C {g(f"B{VR['gate2']}"):,.1f}／{g(f"C{VR['gate2']}"):,.1f}／{g(f"D{VR['gate2']}"):,.1f}），不進判定；兩者差額（情境 B {g(f"C{VR['gate']}")-g(f"C{VR['gate2']}"):,.1f}）是五年淨利息與租賃本金，參考列為負表示營運現金流足以支付資本支出，但支付利息與租賃本金仍須靠既有現金或再融資。
 - 方法：DCF 標準版 FCFF（{g(f"B{VR['wk']}")}，為 WACC／ke／g／RONIC）50%＋Comparable 50%（技術解決方案 FY2027 經常性營收 × 同業 EV ÷ 營收中位數 {inv('ev_med'):.2f} 倍 ＋ 物流 FY2027 EBITDA × {inv('evm_log'):.0f} 倍 ＋ Ocado Retail 持股 − FY2026 年底淨負債）。相對倍數係數 1.00（未調整）。
 - 賣方平均目標價 {inv('cons_tp'):.1f} 便士（12 位，MarketScreener 2026-11-20；只作對照）。DCF 終值占企業價值（情境 B）{g(f"B{VR['tvb']}")*100:.0f}%。
 
@@ -867,7 +879,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names):
 | 營業利益（調整後 EBIT） | {yr('B','op')} |
 | 稅後淨利 | {yr('B','ni')} |
 | EPS（便士） | {yr('B','eps','{:,.1f}')} |
-| 收支關卡現金流 | {yr('B','gate')} |
+| 收支關卡現金流（FCFF 扣股利） | {yr('B','gate')} |
+| 參考：扣利息與租賃本金後 | {yr('B','gate2')} |
 
 - FY2023 只取得資料商口徑營收、EBITDA 與折舊（列為「—」者未取得）；FY2025 淨利含 Ocado Retail 公允價值利益 782.6。
 

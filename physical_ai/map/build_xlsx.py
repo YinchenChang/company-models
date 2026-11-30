@@ -12,8 +12,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "v0.5"
-DATE = "20261124"
+VERSION = "v0.6"
+DATE = "20261130"
 OUT = os.path.join(HERE, "dist", f"{DATE}_實體AI地圖_資料_{VERSION}.xlsx")
 YEL = PatternFill("solid", fgColor="FFF2CC")
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -124,7 +124,9 @@ OWN = {"TSLA": ("tesla", "*Tesla個股模型_v*.xlsx"), "6324": ("harmonic_drive
        # 第二批（2026-11-23）
        "MBLY": ("mobileye", "*.xlsx"), "9660": ("horizon", "*.xlsx"), "PONY": ("pony", "*.xlsx"), "9880": ("ubtech", "*.xlsx"), "UNITREE": ("unitree", "*.xlsx"), "2590": ("geekplus", "*.xlsx"), "SYM": ("symbotic", "*.xlsx"), "1316": ("nexteer", "*.xlsx"), "6481": ("thk", "*.xlsx"), "688017": ("leaderdrive", "*.xlsx"), "6273": ("smc", "*.xlsx"), "6861": ("keyence", "*.xlsx"),
        # 第三批（2026-11-24）
-       "6383": ("daifuku", "*.xlsx"), "003021": ("zhaowei", "*.xlsx"), "WRD": ("weride", "*.xlsx"), "6471": ("nsk", "*.xlsx"), "NOVT": ("novanta", "*.xlsx"), "AUTO": ("autostore", "*.xlsx"), "KGX": ("kion", "*.xlsx"), "300124": ("inovance", "*.xlsx"), "601100": ("hengli", "*.xlsx"), "RRX": ("regal_rexnord", "*.xlsx"), "603501": ("omnivision", "*.xlsx"), "2382.HK": ("sunny", "*.xlsx"), "603667": ("wuzhou", "*.xlsx"), "603728": ("moons", "*.xlsx"), "002050": ("sanhua", "*.xlsx"), "601689": ("tuopu", "*.xlsx"), "002747": ("estun", "*.xlsx"), "2498": ("robosense", "*.xlsx"), "HSAI": ("hesai", "*.xlsx")}
+       "6383": ("daifuku", "*.xlsx"), "003021": ("zhaowei", "*.xlsx"), "WRD": ("weride", "*.xlsx"), "6471": ("nsk", "*.xlsx"), "NOVT": ("novanta", "*.xlsx"), "AUTO": ("autostore", "*.xlsx"), "KGX": ("kion", "*.xlsx"), "300124": ("inovance", "*.xlsx"), "601100": ("hengli", "*.xlsx"), "RRX": ("regal_rexnord", "*.xlsx"), "603501": ("omnivision", "*.xlsx"), "2382.HK": ("sunny", "*.xlsx"), "603667": ("wuzhou", "*.xlsx"), "603728": ("moons", "*.xlsx"), "002050": ("sanhua", "*.xlsx"), "601689": ("tuopu", "*.xlsx"), "002747": ("estun", "*.xlsx"), "2498": ("robosense", "*.xlsx"), "HSAI": ("hesai", "*.xlsx"),
+       # 第四批（2026-11-29）
+       "SHA0": ("schaeffler", "*.xlsx"), "6594": ("nidec", "*.xlsx"), "688322": ("orbbec", "*.xlsx"), "002472": ("shuanghuan", "*.xlsx"), "9868": ("xpeng", "*.xlsx"), "2015": ("li_auto", "*.xlsx"), "011070": ("lg_innotek", "*.xlsx"), "277810": ("rainbow_robotics", "*.xlsx"), "3665": ("bizlink", "*.xlsx"), "603596": ("bethel", "*.xlsx"), "603662": ("keli", "*.xlsx"), "6474": ("nachi", "*.xlsx"), "4585": ("techman", "*.xlsx"), "454910": ("doosan_robotics", "*.xlsx"), "2432": ("dobot", "*.xlsx"), "2464": ("mirle", "*.xlsx"), "4576": ("hiwin_mikro", "*.xlsx"), "1504": ("teco", "*.xlsx"), "012330": ("hyundai_mobis", "*.xlsx"), "7012": ("khi", "*.xlsx"), "006400": ("samsung_sdi", "*.xlsx"), "373220": ("lges", "*.xlsx"), "OCDO": ("ocado", "*.xlsx"), "OUST": ("ouster", "*.xlsx"), "3008": ("largan", "*.xlsx"), "3406": ("gseo", "*.xlsx"), "1536": ("hota", "*.xlsx"), "1597": ("chieftek", "*.xlsx"), "002896": ("zhongda", "*.xlsx"), "603009": ("beite", "*.xlsx"), "300580": ("bester", "*.xlsx"), "300007": ("hanwei", "*.xlsx")}
 SEGM = {"WAYMO": ("waymo", "*.xlsx"), "TSLA-RT": ("tesla_robotaxi", "*.xlsx")}
 # 跨圖：產業地位代號 → 算力地圖代號
 CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
@@ -132,7 +134,8 @@ TP_PATS = [r"^目標價（DCF 與", r"^加權目標價"]
 GATE_PATS = [r"^入不敷出判定用"]
 CCY = {"TSLA": "USD", "6324": "JPY", "6268": "JPY", "2049": "TWD", "6954": "JPY", "6506": "JPY",
        "MBLY": "USD", "9660": "HKD", "PONY": "USD", "9880": "HKD", "UNITREE": "CNY", "2590": "HKD", "SYM": "USD", "1316": "HKD", "6481": "JPY", "688017": "CNY", "6273": "JPY", "6861": "JPY",
-       "6383": "JPY", "003021": "CNY", "WRD": "USD", "6471": "JPY", "NOVT": "USD", "AUTO": "NOK", "KGX": "EUR", "300124": "CNY", "601100": "CNY", "RRX": "USD", "603501": "CNY", "2382.HK": "HKD", "603667": "CNY", "603728": "CNY", "002050": "CNY", "601689": "CNY", "002747": "CNY", "2498": "HKD", "HSAI": "USD"}
+       "6383": "JPY", "003021": "CNY", "WRD": "USD", "6471": "JPY", "NOVT": "USD", "AUTO": "NOK", "KGX": "EUR", "300124": "CNY", "601100": "CNY", "RRX": "USD", "603501": "CNY", "2382.HK": "HKD", "603667": "CNY", "603728": "CNY", "002050": "CNY", "601689": "CNY", "002747": "CNY", "2498": "HKD", "HSAI": "USD",
+       "SHA0": "EUR", "6594": "JPY", "688322": "CNY", "002472": "CNY", "9868": "HKD", "2015": "HKD", "011070": "KRW", "277810": "KRW", "3665": "TWD", "603596": "CNY", "603662": "CNY", "6474": "JPY", "4585": "TWD", "454910": "KRW", "2432": "HKD", "2464": "TWD", "4576": "TWD", "1504": "TWD", "012330": "KRW", "7012": "JPY", "006400": "KRW", "373220": "KRW", "OCDO": "GBp", "OUST": "USD", "3008": "TWD", "3406": "TWD", "1536": "TWD", "1597": "TWD", "002896": "CNY", "603009": "CNY", "300580": "CNY", "300007": "CNY"}
 
 
 def own_models():

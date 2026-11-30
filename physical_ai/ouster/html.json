@@ -282,6 +282,12 @@
     {
      "type": "note",
      "parts": [
+      "@README!A12"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
       "@README!A10"
      ]
     },
@@ -775,6 +781,12 @@
      ]
     },
     {
+     "type": "note",
+     "parts": [
+      "@README!A12"
+     ]
+    },
+    {
      "type": "kv",
      "items": [
       [
@@ -793,8 +805,8 @@
      "label_col": "A",
      "value_col": "F",
      "fmt": "sp1",
-     "title": "加權目標價相對基準：只看單一情境、終值替代法",
-     "rows": "69,70,71,72"
+     "title": "加權目標價相對基準：只看單一情境、終值替代法、翻轉條件案例",
+     "rows": "69,70,71,72,73,74"
     },
     {
      "type": "tornado",
@@ -835,7 +847,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "8-72",
+      "rows": "8-74",
       "cols": [
        "A",
        "B",

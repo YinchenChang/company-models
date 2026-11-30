@@ -5,7 +5,7 @@
 # 線層級變數：physical_ai/lines/components（線 6）的「下游取數」（LiDAR 需求量與市場規模 2030），另讀同檔「輸入」頁 LiDAR 單價年降幅與「計算」頁逐年需求（不在下游取數，於對帳頁註明）。
 # 不讀 Siliconomics／Tokenomics／Wattonomics。DCF 為本檔自寫，公式同 docs/plan/個股DCF標準規格.md。適用 docs/plan/高不確定性預估工作原則.md。
 # 範本：physical_ai/xpeng（虧損公司、EV ÷ 營收、具名儲存格合規、跨頁範圍寫法合規）。
-import sys, os, json, subprocess, shutil, hashlib, tempfile, re, csv
+import sys, os, json, subprocess, shutil, hashlib, tempfile, re, csv, statistics
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
@@ -632,6 +632,13 @@ def build(path, ov=None, sens=None, rev=None):
     RD["A10"] = (f'="相對公司說法：公司長期框架為營收年增 30–50%、GAAP 毛利率 35–40%、營業費用年增 5–8%；模型情境 B FY2027 營收年增 "&TEXT(PL!G{Bp["gr"]},"0%")&"（"&IF(PL!G{Bp["gr"]}<0.3,"低於","在")&"框架下緣）；賣方平均目標價 "&TEXT(tp_cons,"0.00")&" 美元，加權目標價"&IF(Val!B{r_tp}<tp_cons,"低於","高於")&"它 "&TEXT(ABS(Val!B{r_tp}/tp_cons-1),"0%")')
     s_last = 7 + len(sens["cases"]) if sens else 8
     RD["A11"] = (f'="收支關卡的穩健性：情境 B 合計 "&TEXT(Val!C{r_gate},"#,##0.0")&" 百萬美元，相當於 FY2026–30 累計營收的 "&TEXT(Val!C{r_gate}/SUM(PL!F{Bp["rev"]}:J{Bp["rev"]}),"+0.0%;-0.0%")&"；敏感度 "&COUNTA(Sens!K8:K{s_last})&" 案中有 "&COUNTIF(Sens!I8:I{s_last},"強力放空")&" 案的估值評等為強力放空、"&COUNTIF(Sens!I8:I{s_last},"放空")&" 案為放空"')
+    if sens:
+        fr = {c["drv"].split("（")[0]: 8 + i for i, c in enumerate(sens["cases"])}
+        kr = {(c["key"] + ("_lo" if c["drv"].endswith("（低）") else "_hi" if c["drv"].endswith("（高）") else "")): 8 + i for i, c in enumerate(sens["cases"])}
+        rw, rt2 = fr[FLIP_WACC], fr[FLIP_TOP2]
+        ends = [kr[k] for k in ("ev_med_hi", "rel_k_hi", "w_C", "w_A") if k in kr] + [rw, rt2]
+        anyflip = "OR(" + ",".join(f"Sens!I{r}<>Val!B{r_rt}" for r in ends) + ")"
+        RD["A12"] = (f'="評等穩健性："&IF({anyflip},"不穩健（基準估值評等"&Val!B{r_rt}&"只在點值成立）","穩健")&"。翻轉條件：WACC 由 "&TEXT(wacc-wacc_adj,"0.00%")&" 降到 9% 時加權目標價 "&TEXT(Sens!E{rw},"0.00")&" 美元（上檔 "&TEXT(Sens!E{rw}/px-1,"+0.0%;-0.0%")&"），估值評等為"&Sens!I{rw}&"；同業倍數改取最高兩家的中位數（"&TEXT(Sens!D{rt2},"0.00")&" 倍，基準 "&TEXT(ev_med,"0.00")&" 倍）時 "&TEXT(Sens!E{rt2},"0.00")&" 美元（上檔 "&TEXT(Sens!E{rt2}/px-1,"+0.0%;-0.0%")&"），估值評等為"&Sens!I{rt2}&"。"')
     wb.save(path)
     return VR, PR, DR, NAMES
 
@@ -753,7 +760,11 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
 
 {RD['A10'].value}。
 
-**結論的證據邊界：** DCF 三情境為 {f2(g('B'+str(VR['dcfr'])))}／{f2(g('C'+str(VR['dcfr'])))}／{f2(g('D'+str(VR['dcfr'])))} 美元（股權價值為負的情境依有限責任取 0），情境加權 {f2(dcf)} 美元（{pc(dcf/IV['px']-1)}）；只看 Comparable 為 {f2(cmp_)} 美元（{pc(cmp_/IV['px']-1)}）；只看情境 B：{sc('w_B')}；只看情境 A：{sc('w_A')}；只看情境 C：{sc('w_C')}。Comparable 用同業 EV ÷ 營收中位數 {tpl('evm'):.2f} 倍（Analogy；Mobileye／Ambarella／禾賽／速騰為 {IV['ev_mbly']:.2f}／{IV['ev_amba']:.2f}／{IV['ev_hsai']:.2f}／{IV['ev_rs']:.2f} 倍），Ouster 現行 {tpl('evs'):.2f} 倍（相對 {tpl('rel'):.2f}）。同業倍數取最高的 Ambarella：{sc('ev_med_hi')}；維持現行相對溢價（係數 {sens['rel_now']:.2f}）：{sc('rel_k_hi')}。{robust}結論主要建立在 Analogy（同業倍數）與 Assumed（出貨年增、產品毛利率、營業費用增速）輸入上；Verified 的實績錨定 FY2023–FY2025 與 2026 前三季，Interested-party 的第四季指引錨定 FY2026。
+**結論的證據邊界：** DCF 三情境為 {f2(g('B'+str(VR['dcfr'])))}／{f2(g('C'+str(VR['dcfr'])))}／{f2(g('D'+str(VR['dcfr'])))} 美元（股權價值為負的情境依有限責任取 0），情境加權 {f2(dcf)} 美元（{pc(dcf/IV['px']-1)}）；只看 Comparable 為 {f2(cmp_)} 美元（{pc(cmp_/IV['px']-1)}）；只看情境 B：{sc('w_B')}；只看情境 A：{sc('w_A')}；只看情境 C：{sc('w_C')}。Comparable 用同業 EV ÷ 營收中位數 {tpl('evm'):.2f} 倍（Analogy；Mobileye／Ambarella／禾賽／速騰為 {IV['ev_mbly']:.2f}／{IV['ev_amba']:.2f}／{IV['ev_hsai']:.2f}／{IV['ev_rs']:.2f} 倍），Ouster 現行 {tpl('evs'):.2f} 倍（相對 {tpl('rel'):.2f}）。同業倍數取最高的 Ambarella：{sc('ev_med_hi')}；維持現行相對溢價（係數 {sens['rel_now']:.2f}）：{sc('rel_k_hi')}。{robust}
+
+**{RD['A12'].value}**
+
+結論主要建立在 Analogy（同業倍數）與 Assumed（出貨年增、產品毛利率、營業費用增速）輸入上；Verified 的實績錨定 FY2023–FY2025 與 2026 前三季，Interested-party 的第四季指引錨定 FY2026。
 
 ## 估值（評價日 2026-12-31；目標時點約 12 個月；美元）
 | 情境 | DCF（推到 12 個月後） | Comparable（EV ÷ 營收 × FY2027 營收） | 情境目標價 | 收支關卡（FY2026–30 FCF 扣股利，百萬美元） |
@@ -850,10 +861,15 @@ def write_readme(path, VR, PR, DR, sens, revs, scan, checks=None):
     open(os.path.join(HERE, "README.md"), "w", encoding="utf-8").write(txt)
 
 
+FLIP_WACC = "翻轉條件：WACC 降到 9%"
+FLIP_TOP2 = "翻轉條件：同業倍數取最高兩家的中位數"
+
+
 def main():
     tmpd = tempfile.mkdtemp(prefix="ou0_"); p0 = os.path.join(tmpd, "b.xlsx"); VR0, _, _, _ = build(p0); o0 = recalc_many([p0], os.path.join(tmpd, "o"))[0]
     wv = openpyxl.load_workbook(o0, data_only=True); rel_now = wv["Val"][f"B{VR0['rel']}"].value
     evmed = wv["Val"][f"B{VR0['evm']}"].value
+    wacc0 = wv["DCF"]["B7"].value
     shutil.rmtree(tmpd, ignore_errors=True)
     for i, row in enumerate(ROWS):
         if row[0] == "rel_k": ROWS[i] = row[:5] + (round(rel_now, 4),) + row[6:]
@@ -876,6 +892,12 @@ def main():
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC}))
         meta[tag] = dict(drv=f"只看情境 {s}", set=f"w_{s}＝1，其餘 0", key=f"w_{s}", val=None)
+    # 翻轉條件案例（獨立核對 2026-11-30）：WACC 9%；同業倍數取最高兩家的中位數
+    v = 0.09 - (wacc0 - INV["wacc_adj"][4]); jobs.append(("flip_wacc9", {"wacc_adj": v}))
+    meta["flip_wacc9"] = dict(drv=FLIP_WACC, set=f"wacc_adj＝{v:.4f}（WACC＝9.00%）", key="wacc_adj", val=v)
+    top2 = sorted(((INV[k][4], lab.split("（")[0].split(" ")[0]) for k, lab, *_ in PEERS), reverse=True)[:2]
+    v = statistics.median([x for x, _ in top2]); jobs.append(("flip_top2", {"ev_med": v}))
+    meta["flip_top2"] = dict(drv=FLIP_TOP2 + "（" + "、".join(n for _, n in top2) + "）", set=f"ev_med＝{v:.4g}", key="ev_med", val=v)
     res = run_cases(jobs)
     cases = []
     for tag, _ in jobs:

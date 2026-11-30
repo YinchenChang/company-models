@@ -79,9 +79,10 @@ def main_tor(side, rs):
     return dict(TOR, title=f"加權目標價相對基準：輸入取{side}值（沒有變動達兩位數百分比的案例；列出影響最大者）", rows=",".join(map(str, sorted(rs, key=lambda r: -abs(SE.cell(r, 6).value))[:1])))
 sens_blocks = [main_tor("低", lo), main_tor("高", hi), {"type": "note", "parts": ["@Sens!A1"]},
                {"type": "note", "parts": ["@README!A11"]},
+               {"type": "note", "parts": ["@README!A12"]},
                {"type": "kv", "items": [["建置快照代號", "@Sens!D2"], ["@Sens!A3", "@Sens!D3"]]}]
 if oth:
-    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法", rows=",".join(map(str, oth))))
+    sens_blocks.append(dict(TOR, title="加權目標價相對基準：只看單一情境、終值替代法、翻轉條件案例", rows=",".join(map(str, oth))))
 for side, rs in (("低", lo), ("高", hi)):
     shown = set(map(int, main_tor(side, rs)["rows"].split(",")))
     rest = [r for r in small(rs) if r not in shown]
@@ -132,6 +133,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "ref": {"label": il("px"), "value": iv("px")}},
     {"type": "note", "parts": ["@Val!A1"]},
     {"type": "note", "parts": ["@README!A5"]},
+    {"type": "note", "parts": ["@README!A12"]},
     {"type": "note", "parts": ["@README!A10"]},
     {"type": "table", "caption": "結論", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("dcf", "n2"), ("cmp", "n2"), ("cmpu", "n2"), ("tp", "n2"), ("cons", "n2"), ("px", "n2"), ("up", "sp1"), ("rt", ""), ("gj", ""), ("rec", ""), ("lq", "n1"), ("lqc", "n1"), ("dist", "n1"), ("bnd", ""))]},

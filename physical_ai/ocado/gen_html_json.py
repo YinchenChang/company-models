@@ -31,7 +31,7 @@ PREF = dict(mod="平均在線模組數", modg="模組數年增", mktg="參考：
             gr="營收年增率", cogs="營業成本（", gp="毛利（", gm="毛利率（", opex="營業費用（", op="營業利益（", opm="營業利益率", eb_ts="分部調整後 EBITDA：技術解決方案",
             eb_log="分部調整後 EBITDA：物流", tsm="技術解決方案 EBITDA 率", fin="業外：淨財務費用", asc="業外：關聯企業損益", adj="業外：調整項目", oth="其他收入淨額",
             pbt="稅前利益", tax="所得稅", ni="稅後淨利", nim="淨利率", sh="平均股數", eps="EPS（基本", nig="淨利年增率", da="折舊攤銷", cx="資本支出", ncrev="非現金營收",
-            dwc="營運資金增加", rest="重組現金支出", nopat="NOPAT", fcff="FCFF（", gate="自由現金流扣利息", tsshr="參考：技術解決方案占合併營收", tsebshr="參考：技術解決方案占分部 EBITDA")
+            dwc="營運資金增加", rest="重組現金支出", nopat="NOPAT", fcff="FCFF（", gate="自由現金流扣股利", gate2="參考：自由現金流扣淨財務費用", tsshr="參考：技術解決方案占合併營收", tsebshr="參考：技術解決方案占分部 EBITDA")
 EXACT = {"rev", "gr", "opm", "pbt", "tax", "ni", "nim", "nig", "da", "cx", "nopat"}
 PR = {}
 for s, nm in (("A", "情境 A（樂觀）"), ("B", "情境 B（基準）"), ("C", "情境 C（保守）")):
@@ -45,7 +45,7 @@ VR = {k: find(V, t, exact=False) for k, t in dict(
     dcfr="DCF 情境價值推到目標時點", evts="Comparable 組成：技術解決方案 EV", evlg="Comparable 組成：物流 EV", ocr="Comparable 組成：Ocado Retail", nd="Comparable 組成：FY2026 年底淨負債",
     cu="Comparable（未調整）", ca="Comparable（相對倍數調整後，進加權）", tps="各情境目標價", tp="加權目標價（便士）",
     dcf="DCF 目標價（情境加權）", cmp="Comparable 目標價（分部 EV 加總", cons="市場共識目標價", px="現價（In 頁 px", up="上檔空間", rt="估值評等（只看上檔空間）",
-    gate="收支關卡：", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",
+    gate="收支關卡：", gate2="參考：扣利息與租賃本金後", gj="入不敷出判定", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", a1="上檔三段歸因：DCF 貢獻", a2="上檔三段歸因：未調整 Comparable 貢獻",
     a3="上檔三段歸因：相對倍數調整貢獻", pd2="期間：持有", wk="WACC／ke／g／RONIC", mcap="市值（現價", evnow="現行 EV", impl="現價隱含技術解決方案", evm="同業 EV ÷ 營收中位數",
     rel="現價隱含倍數 ÷ 同業中位數", g1="同業子群中位數（純展示）：高倍數", g2="同業子群中位數（純展示）：系統整合", tvb="DCF 終值占 EV（情境 B）",
     ts1="實體 AI 分部（技術解決方案）占 FY2025", ts2="實體 AI 分部（技術解決方案）占 FY2027", ts3="實體 AI 分部（技術解決方案）占估值", ts4="技術解決方案占情境 B FY2027 分部 EBITDA",
@@ -114,7 +114,9 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          " 倍；高倍數子群 ", vv("g1", "B", "n1"), " 倍、系統整合與硬體子群 ", vv("g2", "B", "n1"), " 倍。"],
         ["多角化與合資：技術解決方案占 FY2025 營收 ", vv("ts1", "B", "p0"), "、占情境 B 次年度分部 EBITDA ", vv("ts4", "B", "p0"), "；Ocado Retail 為關聯企業，不併入營收，持股價值約每股 ",
          vv("ocrs", "B", "n0"), " 便士。"],
-        ["現金流：情境 B 收支關卡五年合計 ", vv("gate", "C", "n0"), " 百萬英鎊（扣利息與租賃）；FY2027 單年 ", f"@PL!G{B['gate']}|n0", "，公司稱該年全年轉正。"],
+        ["現金流：收支關卡採同專案統一口徑（自由現金流扣股利；本公司不配息），情境 B 五年合計 ", vv("gate", "C", "n1"), " 百萬英鎊，判定", vv("gj"),
+         "。較嚴口徑（再扣淨財務費用與租賃本金）只作參考、不進判定：情境 B 五年合計 ", vv("gate2", "C", "n1"), " 百萬英鎊，FY2027 單年 ", f"@PL!G{B['gate2']}|n0",
+         "，公司稱該年全年轉正；兩者差額是利息與租賃本金，表示營運現金流足以支付資本支出，但利息與租賃本金仍靠既有現金或再融資。"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍、多角化與合資說明"},
     {"type": "note", "parts": ["@README!A7"]}]}
@@ -169,9 +171,10 @@ pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
      "metrics": [{"name": "合併營收（百萬英鎊）", "fmt": "n0", "chart": True, "rows": {s: pl("rev", s, "F") for s in "ABC"}},
                  {"name": "營業利益（調整後，百萬英鎊）", "fmt": "n0", "chart": True, "rows": {s: pl("op", s, "F") for s in "ABC"}},
                  {"name": "EPS（便士）", "fmt": "n1", "chart": True, "rows": {s: pl("eps", s, "F") for s in "ABC"}},
-                 {"name": "收支關卡現金流（百萬英鎊）", "fmt": "n0", "rows": {s: pl("gate", s, "F") for s in "ABC"}}]},
+                 {"name": "收支關卡現金流（自由現金流扣股利，百萬英鎊）", "fmt": "n0", "rows": {s: pl("gate", s, "F") for s in "ABC"}},
+                 {"name": "參考：扣利息與租賃本金後（百萬英鎊，不進判定）", "fmt": "n0", "rows": {s: pl("gate2", s, "F") for s in "ABC"}}]},
     {"type": "table", "collapse": True, "summary": "展開：情境 B 現金流（百萬英鎊）", "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD[3:]],
-     "rowgen": {"sheet": "PL", "rows": f"{B['da']}-{B['gate']}", "cols": ["A"] + STD[3:], "fmts": [""] + ["n1"] * len(STD[3:])}}]}
+     "rowgen": {"sheet": "PL", "rows": f"{B['da']}-{B['gate2']}", "cols": ["A"] + STD[3:], "fmts": [""] + ["n1"] * len(STD[3:])}}]}
 
 SCN_FAM = [("mg_fy27", "p1"), ("mkt_y2028", "n2"), ("mkt_y2030", "n2"), ("mkt_y2032", "n2"), ("rel", "p1"), ("feeg", "p1"), ("tsm_fy27", "p1"), ("tsst", "p1"), ("logg", "p1")]
 def rng_tab(cap, keys):
@@ -208,7 +211,7 @@ thesis["blocks"].insert(0, dict(pl_sec["blocks"][0]))
 RE = wb["對帳"]
 MD = find(RE, "多角化與合資說明", exact=False)
 RE_END = MD - 2
-HS, HE = find(H, "合併營收"), find(H, "平均在線模組數（個）")
+HS, HE = find(H, "合併營收（FY2025 備考口徑）"), find(H, "平均在線模組數（個）")
 recon = {"id": "recon", "title": "對帳：公司指引、共識、歷史與線層級變數", "blocks": [
     {"type": "table", "caption": "@Recon!A1", "head": [f"@Recon!{c}2" for c in "ABCDE"],
      "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, '2026-05-31 淨負債', exact=False)}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
