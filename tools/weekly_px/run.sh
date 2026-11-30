@@ -5,7 +5,7 @@
 # 步驟：
 #   1. 各模型快照重跑（有 sens_<資料夾>.py → 敏感度快照；有 coord_alt.json → tools/coord/alt_run.py）
 #   2. siliconomics/tools/cascade.sh 兩輪（與 CI ai-semis-build 同順序：建檔 → LibreOffice 重算 → 有差異就覆寫 dist）
-#   3. 有變動的模型重產 html.json（gen_html_json.py）與 HTML（tools/company_html/build_company_html.py）
+#   3. 有變動的模型重產 HTML（tools/company_html/build_company_html.py；html.json 沿用已提交版本）
 #   4. markets/overview/extract.py
 # 建置程式在存檔前呼叫 tools/weekly_px/hook.py 換價，所以這裡不直接改任何儲存格。
 # 不需要 AI、不需要 API 額度；在 GitHub Actions（公開 repo 免費）或本機都可跑。
@@ -50,14 +50,11 @@ for r in 1 2; do
 done
 grep 'FAIL' "$W/cascade1.txt" "$W/cascade2.txt"
 
-# 3. HTML（第一輪有變動的模型）
-for f in $(grep '^CHANGED' "$W/cascade1.txt" | awk '{print $2}'); do
+# 3. HTML（全部目標都重產：下游 HTML 會帶上游的 build_id，例 AMD、Broadcom 帶 NVIDIA；每家約 0.4 秒）
+for f in $(cat "$W/targets.txt"); do
   [ -f "$f/html.json" ] || continue
-  x=$(ls "$f"/dist/*.xlsx)
-  if [ -f "$f/gen_html_json.py" ]; then
-    if grep -q 'sys.argv\[1\]' "$f/gen_html_json.py"; then python3 "$f/gen_html_json.py" "$x" > /dev/null 2>&1 || echo "HTMLJSON_FAIL $f"
-    else python3 "$f/gen_html_json.py" > /dev/null 2>&1 || echo "HTMLJSON_FAIL $f"; fi
-  fi
+  # html.json 沿用已提交版本（各公司的 gen_html_json.py 綁定特定版號，不在每週流程重跑）；
+  # 頁面數字一律由 build_company_html.py 從新 xlsx 抽出，是否一致由 check_company_html.py 把關
   python3 tools/company_html/build_company_html.py "$f" > /dev/null 2>&1 || echo "HTML_FAIL $f"
 done
 
