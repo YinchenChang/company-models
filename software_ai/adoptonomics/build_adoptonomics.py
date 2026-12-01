@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter as CL
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v0.1"
+VERSION = "v0.1.1"
 DATE = "20261201"
 OUT = HERE / "dist" / f"{DATE}_Adoptonomics_{VERSION}.xlsx"
 
@@ -121,6 +121,10 @@ def val(iid, col="G"):
 ind = read_csv("indicators.csv")
 bri = read_csv("bridge_inputs.csv")
 ts = read_csv("timeseries.csv")
+vel = read_csv("velocity.csv")
+WT_DIR = HERE.parent.parent / "wattonomics" / "data"
+wt = json.load(open(WT_DIR / (WT_DIR / "CURRENT_SNAPSHOT").read_text().strip(), encoding="utf-8"))
+WTV = f'{wt["source"]["file"]}（{wt["source"]["version"]}）'
 tk = json.load(open(HERE / "data" / "tk_snapshot.json", encoding="utf-8"))
 TKI = tk["items"]
 TKV = f'{tk["source"]["file"]}（{tk["source"]["version"]}，commit {tk["source"]["commit"][:7]}，擷取 {tk["source"]["extractedAt"]}）'
@@ -136,6 +140,7 @@ s.table("這份檔案回答什麼", ["項目", "內容"], [
     ["與上下游的關係", "上游（token 量、價格、模型公司數字）權威在 AI供應鏈，本檔只讀 Tokenomics 快照；下游是 AI 軟體地圖與個股模型（營收單位五原型）。滲透率不進帳：上游用量對帳、下游用金額對帳，滲透率負責解釋金額為什麼動。"],
     ["token 的品質校準", "不同層級模型的 token 品質與價格不同，不可直接相加或相比。凡用到 token 量，先換算成 Sol 當量（見 TokCal 頁）；未校準的數字一律標示「未校準」。"],
     ["Tokenomics 快照", TKV],
+    ["Wattonomics 快照", WTV + "；只讀全市場年平均上線 GW 與證據比例，用於 Velocity 頁"],
 ])
 s.table("工作表", ["工作表", "內容"], [
     ["Ladder", "階梯總表：兩端 × 四層的主指標、對照與判讀（公式讀 In）"],
@@ -143,6 +148,7 @@ s.table("工作表", ["工作表", "內容"], [
     ["In", "指標登錄與最新讀數（輸入；衍生值以公式讀 Bridge）"],
     ["Bridge", "對帳橋的原始輸入與席位橋、金額橋"],
     ["Closure", "閉環檢驗：能力與採用的落差、回報倍數與成立條件、可驗證領域對照"],
+    ["Velocity", "速度：需求端各指標的年化倍數與加速度，對供給端上線 GW 的擴張倍數（錯配比）"],
     ["TokCal", "token 層級校準（Sol 當量）與 token 橋試算（只量測，不進帳）"],
     ["Axis", "分類軸：營收單位五原型與對應的滲透指標"],
     ["TS", "時間序列"],
@@ -259,6 +265,8 @@ s.table("現況判讀（2026-12-01 寫定；讀數更新時須重寫）", ["問�
      "兩者的關係。期間與範圍都不同（全球 token 對美國工時）；可能的解釋至少有代理人自動執行、嵌入式與免費使用、每任務推理 token 增加、社會吸收較慢，目前分不出來。單季下降也可能在抽樣誤差內。"],
     ["花的錢拿得回來嗎", "節省工時以平均薪資評價後，要蓋過全部企業 AI 部署支出，實現率門檻見 Closure 頁。若間接投入為直接支出的 2 倍（假設，無實證），即使實現率 100% 也無法打平；間接投入倍數的打平門檻見 Closure 頁。McKinsey 2026 調查（利害方、自陳）：八成稱個人生產力提升，三成七稱 AI 對公司 EBIT 有貢獻，後者與一年前大致相同。",
      "回報倍數的基準值。實現率與間接投入都沒有實證依據，合理範圍內結論會翻。個人層與公司層是同一調查的不同問題，不能直接比水準。"],
+    ["速度跟得上供給嗎", "供給端 2026 年上線 GW 約為前一年的 1.8 倍（年底口徑）至 2.2 倍（年平均口徑）。以人數、企業家數、工時計的指標（起點在 2024 年底以後者），在各自期間內的年化倍數都低於同期供給；兩個金額與席位指標高於同期供給，但各只有一個利害方來源。照現在的人數與工時速度，缺口要靠每單位變現補，所需倍數見 Velocity 頁。",
+     "缺口多久收斂。那需要起點覆蓋率（Tokenomics 回本口徑）與 token 單價路徑，權威在 AI供應鏈。金額層沒有季頻序列，按季的錯配目前量不到。需求是否在減速也不能說：有前一段可比的指標太少，且其中有基期與比率型的問題。"],
 ])
 
 # ---------------------------------------------------------------- Closure
@@ -341,6 +349,108 @@ s.table("D. 企業層的回報調查（全部有利害關係，只作對照）",
     ["每投入 1 美元回收（早期採用者、有量化者）", f"={val('R3_OMDIA')}", "美元", None, "Interested-party", "樣本偏向成功者，屬高端"],
 ], fmts=[None, "0.00", None, "0.00", None, None])
 
+# ---------------------------------------------------------------- Velocity
+s = Sheet("Velocity", [36, 7, 9, 7, 11, 7, 5, 11, 7, 5, 11, 12, 9, 11, 7, 5, 12, 8, 70])
+s.title("Velocity｜速度", f"問題：滲透的速度夠不夠快，跟不跟得上供給端的擴張（收支錯配）。供給端唯讀自 Wattonomics：{WTV}。只量測，不進帳。")
+WN = wt["names"]
+yrs = [2024, 2025, 2026, 2027, 2028]
+rows = []
+base = s.r + 2
+for i, y in enumerate(yrs):
+    r = base + i
+    ev = WN.get(f"WIF_Evidence_{y}")
+    rows.append([y, WN.get(f"WIF_MktGW_YE_{y}"), (f"=B{r}/B{r - 1}" if i else None), WN.get(f"WIF_MktGW_Avg_{y}"), (f"=D{r}/D{r - 1}" if i else None), ev,
+                 "基準＝公告時程＋已確認延遲" + ("；證據比例低於 0.6，屬邊界外，只作量級" if isinstance(ev, (int, float)) and ev < 0.6 else "")])
+r1, r2 = s.table("A. 供給端的擴張速度（全市場上線 IT GW；權威在 AI供應鏈）", ["年", "年底上線 GW", "年底口徑倍數", "年平均上線 GW", "年平均口徑倍數", "證據比例 WIF_Evidence", "說明"], rows,
+                 fonts=[f_txt, f_link, None, f_link, None, f_link, None], fmts=["0", "0.0", '0.00"x"', "0.0", '0.00"x"', "0.00", None], key_rows=(2,))
+assert r1 == base
+VS = base                      # 2024 列；年 y 的年底值在第 VS + (y - 2024) 列
+R26 = VS + 2                   # 2026 列
+s.note("讀法：下游付費對持有成本的覆蓋率要不惡化，付費金額至少要長得和上線 GW 一樣快。這不是回本條件：還要看起點的覆蓋率（Tokenomics 的回本口徑）；每 GW 持有成本是否固定本檔沒有證據；GW 也含訓練與公司自用，對應的營收不在本頁的需求端數字裡。")
+s.note("同期供給倍數的算法：以年底值在年內做等比內插，取該列自己的起訖年月，換成年化倍數。年內路徑是假設（Derived）；年平均口徑與年底口徑的差距見上表，2026 年相差約 1.25 倍。起點早於 2024 年底的列不計：2023 年底的供給基期有兩種反推法、相差數倍（分不出來）。季頻資料一律以季末月計；年度資料以年中計（假設）。")
+s.r += 1
+
+
+def vref(spec):
+    """IN＝In 最新值；INP＝In 前值；BR＝Bridge 名稱；TS＝TS 頁（以 SUMIFS 連結）；NUM＝直接數字。"""
+    if not spec:
+        return None
+    kind, _, rest = spec.partition(":")
+    if kind == "IN":
+        return f"={val(rest)}"
+    if kind == "INP":
+        return f"={val(rest, 'K')}"
+    if kind == "BR":
+        return f"={rest}"
+    if kind == "TS":
+        iid, p2 = rest.split(":")
+        tsv(iid, p2)            # 不存在時在建置期就報錯
+        return f'=SUMIFS(TS!$D:$D,TS!$A:$A,"{iid}",TS!$C:$C,"{p2}")'
+    return float(rest)
+
+
+def gw(ycol, mcol, r):
+    """年底值等比內插：GW(y, m) ＝ YE(y−1) ×（YE(y) ÷ YE(y−1)）^(m ÷ 12)。"""
+    ye = lambda off: f"INDEX($B${VS}:$B${VS + len(yrs) - 1},{ycol}{r}-2024+{off})"
+    return f"{ye(0)}*({ye(1)}/{ye(0)})^({mcol}{r}/12)"
+
+
+rows = []
+base = s.r + 2
+for i, v in enumerate(vel):
+    r = base + i
+    y1, m1 = map(int, v["本期年月"].split("-"))
+    y0, m0 = map(int, v["前期年月"].split("-"))
+    p2 = vref(v["再前期"])
+    if p2 is not None:
+        y2, m2 = map(int, v["再前年月"].split("-"))
+        seg2 = [p2, y2, m2, f"=(H{r}/N{r})^(12/((I{r}-O{r})*12+(J{r}-P{r})))", f'=IF(K{r}>Q{r},"加速","減速")']
+    else:
+        seg2 = [None, None, None, "—", "—"]
+    n = f"((F{r}-I{r})*12+(G{r}-J{r}))"
+    if v["計量"] == "占比" or (y0, m0) < (2024, 12):
+        sup, mism = "不適用", "不適用"
+    else:
+        sup, mism = f"=(({gw('F', 'G', r)})/({gw('I', 'J', r)}))^(12/{n})", f"=K{r}/L{r}"
+    rows.append([v["指標"], v["層"], v["計量"], v["型態"], vref(v["本期"]), y1, m1, vref(v["前期"]), y0, m0,
+                 f"=(E{r}/H{r})^(12/{n})", sup, mism] + seg2 + [v["標記"] + "｜" + v["備註"] if v["備註"] else v["標記"]])
+hdr = ["指標", "層", "計量", "型態", "本期", "年", "月", "前期", "年", "月", "年化倍數", "同期供給年化倍數", "錯配比", "再前期", "年", "月", "前一段年化倍數", "加速度", "標記｜備註"]
+r1, r2 = s.table("B. 需求端的速度 對 同期供給（年化倍數＝（本期 ÷ 前期）^（12 ÷ 間隔月）；錯配比＝需求年化倍數 ÷ 同期供給年化倍數）", hdr, rows,
+                 fonts=[None, None, None, None, None, f_in, f_in, None, f_in, f_in, None, None, None, None, f_in, f_in, None, None, None],
+                 fmts=[None, None, None, None, "#,##0.00", "0", "0", "#,##0.00", "0", "0", '0.00"x"', '0.00"x"', "0.00", "#,##0.00", "0", "0", '0.00"x"', None, None])
+assert r1 == base
+VB = (r1, r2)
+s.note("錯配比大於 1 表示該指標在自己的期間內長得比供給端快；小於 1 表示較慢。比率型指標（使用率、占比）在母體大致不變時，倍數近似人數或家數的倍數，但接近上限時自然下降，不能直接解讀為需求減速。")
+s.r += 1
+rng = lambda col: f"{col}{VB[0]}:{col}{VB[1]}"
+nonm = f'(({rng("C")}="人數")+({rng("C")}="企業家數")+({rng("C")}="工時"))'
+mon = f'(({rng("C")}="金額")+({rng("C")}="席位"))'
+numq = f'ISNUMBER({rng("M")})'
+r1, _ = s.table("C. 彙總", ["項目", "值", "", "", "說明"], [
+    ["非金額計量（人數、企業家數、工時）：有錯配比的指標個數", f"=SUMPRODUCT({nonm}*{numq})", None, None, "起點早於 2024 年底的兩列不計"],
+    ["其中錯配比大於 1 的個數", f'=SUMPRODUCT({nonm}*IF({numq},{rng("M")}>1,0))', None, None, "長得比同期供給快"],
+    ["非金額計量：年化倍數中位數（全部列）", f"=MEDIAN(IF({nonm}=1,{rng('K')}))", None, None, ""],
+    ["非金額計量：錯配比中位數", f"=MEDIAN(IF({nonm}*{numq}=1,{rng('M')}))", None, None, ""],
+    ["非金額計量：錯配比最高值", f"=MAX(IF({nonm}*{numq}=1,{rng('M')}))", None, None, "小於 1 表示全部落後同期供給"],
+    ["金額與席位計量：錯配比最低值", f"=MIN(IF({mon}=1,{rng('M')}))", None, None, "兩個指標各只有一個利害方來源；獨立路徑數 0"],
+    ["追上同期供給所需的每單位付費倍數（中位數列）", f"=1/B{{med}}", None, None, "1 ÷ 錯配比中位數：人數或工時照現在的速度長，每個單位的付費金額每年要再長這麼多倍，覆蓋率才不惡化"],
+    ["同上，最接近供給的一列", f"=1/B{{mx}}", None, None, "1 ÷ 錯配比最高值（所需倍數的低端）"],
+    ["有前一段可比的指標：減速個數 ÷ 個數", f'=COUNTIF({rng("R")},"減速")&" ÷ "&(COUNTIF({rng("R")},"加速")+COUNTIF({rng("R")},"減速"))', None, None, "其中 token 由極低基期回落、歐盟為比率型；樣本太少，不據此下結論"],
+], fmts=[None, "0.00", None, None, None], key_rows=(4, 5, 6))
+VC = r1
+from openpyxl.worksheet.formula import ArrayFormula
+for k in (1, 2, 3, 4, 5):
+    c = s.ws.cell(VC + k, 2)
+    c.value = ArrayFormula(c.coordinate, c.value)
+for k in (6, 7):
+    c = s.ws.cell(VC + k, 2)
+    c.value = c.value.replace("{med}", str(VC + 3)).replace("{mx}", str(VC + 4))
+    c.number_format = '0.00"x"'
+for k in (0, 1):
+    s.ws.cell(VC + k, 2).number_format = "0"
+s.note("判讀（2026-12-01 寫定）：以人數、企業家數、工時計的指標，在各自期間內都長得比供給端慢；兩個金額與席位指標長得比供給端快，但各只有一個利害方來源，且金額序列只有年頻、前後期口徑是否一致分不出來。能說的是方向：照現在的人數與工時速度，缺口要靠每單位變現（用量 × 單價）補，所需倍數見上表（各指標混合了人數、企業家數、工時，「每單位」只是量級）。缺口多久收斂要另有起點覆蓋率，本頁不回答。")
+s.note("限制：錯配按季發生，金額層沒有季頻序列。補法依證據強度對成本排序：首選 AI 營收籃子擴到 10–15 家加模型公司營收做季頻（若籃子含雲端大廠，與供給端是同一批公司，不算獨立路徑）；次佳 Ramp 每員工 AI 支出（月頻、單一利害方）；第三 OpenRouter 每週 token 乘單價（單一平台）。")
+
 # ---------------------------------------------------------------- TokCal
 s = Sheet("TokCal", [40, 14, 14, 14, 14, 14, 50])
 s.title("TokCal｜token 層級校準與 token 橋試算", f"只量測，不進帳。層級與任務參數唯讀自 Tokenomics：{TKV}。")
@@ -420,7 +530,7 @@ s.table("附加軸與量測欄", ["編號", "軸", "分級", "判斷依據", "�
 # ---------------------------------------------------------------- TS
 s = Sheet("TS", [18, 40, 16, 12, 16, 16, 50])
 s.title("TS｜時間序列", "長表；一列一個觀測值。")
-s.table("觀測值", ["ID", "序列", "期間", "值", "單位", "標記", "來源"], [[t["id"], t["序列"], t["期間"], num(t["值"]), t["單位"], t["標記"], t["來源"]] for t in ts],
+TSR = s.table("觀測值", ["ID", "序列", "期間", "值", "單位", "標記", "來源"], [[t["id"], t["序列"], t["期間"], num(t["值"]), t["單位"], t["標記"], t["來源"]] for t in ts],
         fmts=[None, None, None, "#,##0.00", None, None, None])
 
 # ---------------------------------------------------------------- Gaps
@@ -444,6 +554,7 @@ s.table("重判條件（出現時回來改本檔）", ["編號", "條件", "現�
     ["4", "兩家以上大型軟體公司揭露席位數淨減少", "未發生", "席位流失由觀察清單升為正式指標", None],
     ["5", "工時滲透率連兩季不升而 token 仍倍增", "已出現一季下降（2026Q3 5.31，前一季 6.27）；2026Q4 仍低於 6.27 即觸發", "觸發時提高用量原型權重；成因仍須代理人部署量佐證", None],
     ["6", "打平實現率（S2 口徑）降到 50% 以下，或企業層 EBIT 貢獻占比明顯上升", "打平實現率見 Closure；EBIT 貢獻占比持平", "「未閉環」的判讀要改", None],
+    ["7", "季頻金額速度（年化）連兩季低於同期供給年化倍數（Velocity 頁 B 段的算法：年底值內插、同起訖月）", "尚無季頻金額序列（v0.2 建籃子後開始判定）；目前只有年頻與利害方讀數", "覆蓋率惡化的訊號，是否構成錯配要再看起點覆蓋率；送 AI供應鏈", None],
 ])
 s.table("停損點", ["題目", "決定", "", "", ""], [
     ["觸及層再找更多來源", "停。口徑差約 3 倍已知，新來源改變結論的機率低；研究時間放在金額層籃子、回報層與替代面。整體使用率若連兩季下降則重開", None, None, None],
@@ -464,6 +575,7 @@ s.table("定義與追蹤", ["編號", "題目", "決定", "理由"], [
 s.table("本版另外做的事（建置者決定，可撤回）", ["編號", "項目", "內容", "理由"], [
     ["a", "新增「回報」層與 Closure 頁", "節省工時、企業層回報調查、回報倍數的成立條件", "三層只量採用與投入，量不到回報；要檢驗閉環必須有這一層"],
     ["b", "token 層級校準採價格比", "以 Tokenomics IF_PriceRef 對 Sol 的比當品質權重；成功率比並列", "價格比可直接由快照計算；是否改用其他基礎待專案負責人決定"],
+    ["d", "新增 Velocity 頁（v0.1.1）", "需求端年化倍數與加速度，對 Wattonomics 的供給端上線 GW 倍數；專案負責人 2026-12-01 18:35 同意", "滲透的速度決定收支錯配能否收斂；新雲逐家的合約與債務帳仍在 AI供應鏈"],
     ["c", "不另開 repo", "放在 company-models 的 software_ai/adoptonomics/；網頁發布到站上 software_ai/adoptonomics/", "沿用路徑歸屬、CI、Tokenomics 取數工具與既有發布流程"],
 ])
 
@@ -486,6 +598,11 @@ chk = [
     ["K10", "Bridge：原始輸入都是數字", f"=COUNT(Bridge!C{b1}:C{b2})", f"=ROWS(Bridge!C{b1}:C{b2})", ""],
     ["K11", "Closure：回報倍數格為正數", f"=COUNTIF(Closure!B{GRID[0]}:D{GRID[1]},\">0\")", 12, "4 × 3"],
     ["K12", "Closure：打平實現率與倍數互為倒數（S2、ρ＝100%）", f"=ROUND(Closure!B{BE + 1}*Closure!C{GRID[1]},6)", 1, "防空轉"],
+    ["K13", "Velocity：年化倍數都是正數", f"=COUNTIF(Velocity!K{VB[0]}:K{VB[1]},\">0\")", f"=ROWS(Velocity!K{VB[0]}:K{VB[1]})", ""],
+    ["K14", "Velocity：每列間隔月為正（本期晚於前期）", f"=SUMPRODUCT(--(((Velocity!F{VB[0]}:F{VB[1]}-Velocity!I{VB[0]}:I{VB[1]})*12+Velocity!G{VB[0]}:G{VB[1]}-Velocity!J{VB[0]}:J{VB[1]})>0))", f"=ROWS(Velocity!K{VB[0]}:K{VB[1]})", "只抓順序顛倒；年月填錯但順序正確抓不到"],
+    ["K15", "Velocity：Copilot 列（2025-12 至 2026-06）的同期供給倍數等於 2026 年底口徑倍數", f"=ROUND(Velocity!L{VB[0] + [v["id"] for v in vel].index("V_SEATS")}-Velocity!C{R26},9)", 0, "檢查內插沒有錯年"],
+    ["K16", "Velocity：本期、前期、再前期都取到值（非 0）", f"=COUNTIF(Velocity!E{VB[0]}:E{VB[1]},\">0\")+COUNTIF(Velocity!H{VB[0]}:H{VB[1]},\">0\")+COUNTIF(Velocity!N{VB[0]}:N{VB[1]},0)", f"=2*ROWS(Velocity!K{VB[0]}:K{VB[1]})", "再前期不得為 0"],
+    ["K17", "TS：同一 ID 與期間不重複（SUMIFS 不會重複加總）", f"=SUMPRODUCT(--(COUNTIFS(TS!A{TSR[0]}:A{TSR[1]},TS!A{TSR[0]}:A{TSR[1]},TS!C{TSR[0]}:C{TSR[1]},TS!C{TSR[0]}:C{TSR[1]})=1))", f"=ROWS(TS!A{TSR[0]}:A{TSR[1]})", ""],
 ]
 rows = [c[:4] + [f'=IF(C{s.r + 2 + i}=D{s.r + 2 + i},"OK","NG")'] + [c[4]] for i, c in enumerate(chk)]
 r1, r2 = s.table("核對項", ["編號", "項目", "實際", "應為", "結果", "說明"], rows, fmts=[None, None, "0.######", "0.######", None, None])
@@ -510,6 +627,16 @@ define("OUT_CMvsAllQ2", f"Closure!$D${CV + 1}")
 define("OUT_CMvsAllQ3", f"Closure!$E${CV + 1}")
 define("OUT_MGvsAllQ3", f"Closure!$E${CV + 2}")
 define("OUT_BreakevenK", f"Closure!$B${BE + 3}")
+define("OUT_SupplyYE2026", f"Velocity!$C${R26}")
+define("OUT_SupplyAvg2026", f"Velocity!$E${R26}")
+define("OUT_VelN", f"Velocity!$B${VC}")
+define("OUT_VelAbove", f"Velocity!$B${VC + 1}")
+define("OUT_VelMedian", f"Velocity!$B${VC + 2}")
+define("OUT_VelMismMedian", f"Velocity!$B${VC + 3}")
+define("OUT_VelNonMoneyMax", f"Velocity!$B${VC + 4}")
+define("OUT_VelMoneyMin", f"Velocity!$B${VC + 5}")
+define("OUT_VelMonet", f"Velocity!$B${VC + 6}")
+define("OUT_VelMonetLo", f"Velocity!$B${VC + 7}")
 define("OUT_TokMin", f"TokCal!$B${T5}")
 define("OUT_TokMax", f"TokCal!$B${T5 + 1}")
 define("OUT_TokSpread", f"TokCal!$B${T5 + 2}")
@@ -525,7 +652,7 @@ for row in LAYOUT:
     ws.append(list(row))
 ws.sheet_state = "hidden"
 
-order = ["README", "Ladder", "Defs", "In", "Bridge", "Closure", "TokCal", "Axis", "TS", "Gaps", "Decisions", "Checks", "_layout"]
+order = ["README", "Ladder", "Defs", "In", "Bridge", "Closure", "Velocity", "TokCal", "Axis", "TS", "Gaps", "Decisions", "Checks", "_layout"]
 wb._sheets = [wb[n] for n in order]
 OUT.parent.mkdir(exist_ok=True)
 for old in OUT.parent.glob("*.xlsx"):

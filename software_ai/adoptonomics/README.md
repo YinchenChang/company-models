@@ -7,11 +7,12 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `dist/<日期>_Adoptonomics_<版本>.xlsx` | **唯一事實基礎。** 全部計算以 Excel 公式寫入並經 LibreOffice 重算。工作表：README、Ladder、Defs、In、Bridge、Closure、TokCal、Axis、TS、Gaps、Decisions、Checks。 |
+| `dist/<日期>_Adoptonomics_<版本>.xlsx` | **唯一事實基礎。** 全部計算以 Excel 公式寫入並經 LibreOffice 重算。工作表：README、Ladder、Defs、In、Bridge、Closure、Velocity、TokCal、Axis、TS、Gaps、Decisions、Checks。 |
 | `dist/<同名>.html` | 展示頁。只呈現 xlsx 重算後的值，不做任何計算。發布為站上 `software_ai/adoptonomics/index.html`。 |
 | `data/indicators.csv` | 指標登錄與最新讀數（一列一個資料源；可用 Excel 開啟編輯）。 |
 | `data/bridge_inputs.csv` | 對帳橋與閉環檢驗的原始輸入。 |
 | `data/timeseries.csv` | 時間序列（長表）。 |
+| `data/velocity.csv` | 速度頁的指標清單：本期、前期、再前期的取值位置（`IN:`＝In 最新值、`INP:`＝In 前值、`BR:`＝Bridge 名稱、`TS:`＝時間序列、`NUM:`＝數字）與起訖年月（季頻以季末月、年度資料以年中計）。 |
 | `data/tk_names.txt`、`data/tk_snapshot.json` | 取用的 Tokenomics 契約名稱與唯讀快照（`tools/tokenomics/import_tokenomics.py` 產生）。 |
 | `build_adoptonomics.py` | 讀 `data/` 產生 xlsx、重算、跑核對。 |
 | `build_html.py` | 讀 xlsx 產生展示頁。 |
@@ -42,14 +43,16 @@ bash software_ai/adoptonomics/publish_adoptonomics.sh --push
 5. **token 一律先校準層級。** 不同層級模型的 token 品質與價格不同。凡用到 token 量，先以 Tokenomics 的 `IF_PriceRef_*` 對 Sol 的價格比換成 Sol 當量（TokCal 頁第 1 段），並列成功率比作另一種基礎；未校準的數字一律標示「未校準」。層級組合套到 OpenAI 以外的供應商屬 Analogy。
 6. **上游只讀。** token 價格、任務 token 數、成功率、層級組合只讀 Tokenomics 快照（只取 `IF_`／`IFC_`，註明版本與 commit），不自行重估。本檔引用的公開 token 量（例如 Google 每月 token）只作試算輸入，權威在 AI供應鏈。
 7. **閉環檢驗不給基準倍數。** 回報倍數取決於實現率（節省的工時轉成產出或成本下降的比例）與間接投入倍數，兩者都沒有實證依據；只給敏感度表與成立條件（打平實現率）。
-8. **公開檔。** 不寫人名（決策者寫「專案負責人」）、不寫個人情境；`check_adoptonomics.py` 檢查。
+8. **速度對供給端比（v0.1.1）。** Velocity 頁把需求端各指標換成年化倍數與加速度，對 Wattonomics 的全市場年平均上線 GW 倍數（只讀 `wattonomics/data/CURRENT_SNAPSHOT` 指向的快照的 `WIF_MktGW_YE_*`、`WIF_MktGW_Avg_*`、`WIF_Evidence_*`；同期供給倍數以年底值在年內等比內插、取各列自己的起訖月；起點早於 2024 年底的列不計）。只回答方向（誰長得快）；缺口多久收斂需要水準差與 token 單價路徑，權威在 AI供應鏈。新雲逐家的合約與債務帳不在本檔。比率型指標接近上限時倍數自然下降，不解讀為需求減速。
+9. **公開檔。** 不寫人名（決策者寫「專案負責人」）、不寫個人情境；`check_adoptonomics.py` 檢查。
 
 ## 分類軸
 
 主軸是 `software_ai/unit_economics/` 的營收單位五原型（S 席位、L 人力、A 廣告、U 用量、P 防護）；每個原型對應的滲透指標見 Axis 頁。次產業保留為標籤。替代風險軸與兩個量測欄（AI 營收滲透階段、推論成本吸收能力）排入 v0.2，與 AI 軟體地圖並列一版。
 
-## 已知限制（v0.1）
+## 已知限制（v0.1.1）
 
+- 速度頁：金額層沒有季頻的獨立序列，按季的錯配量不到；金額與席位的速度全部來自利害方。
 - 金額層的「AI 營收滲透率籃子」只有 2 家（ServiceNow、Salesforce），且 Salesforce 的值已過期一年。
 - 乾淨程度不是「高」的來源（公司自報、二手報導）多數未回原文查證；查證狀態逐列寫在 In 頁。
 - 亞太只有日本、中國、台灣的年度值；韓國、印度未取。
