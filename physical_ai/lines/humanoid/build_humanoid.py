@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""線 2b 人形機器人單位經濟 v0.1 產生器。
+"""線 2b 人形機器人單位經濟 v0.2 產生器。
 
-python3 build_humanoid.py  ->  dist/20261116_人形機器人單位經濟_v0.1.xlsx
+python3 build_humanoid.py  ->  dist/20261202_人形機器人單位經濟_v0.2.xlsx
 所有計算都寫成 Excel 公式（可追溯）；本程式只放輸入值、出處與版面。
 """
 import os
@@ -10,8 +10,8 @@ from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
-VERSION = "v0.1"
-DATE = "20261116"
+VERSION = "v0.2"
+DATE = "20261202"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist",
                    f"{DATE}_人形機器人單位經濟_{VERSION}.xlsx")
 
@@ -467,11 +467,17 @@ widths(wsN, [40] + [12] * 12 + [40])
 wsN["A1"] = "情境｜2026–2035 全球出貨 × 學習曲線 → BOM、售價、回本期、關鍵零組件需求"
 wsN["A1"].font = TITLE
 wsN["A2"] = ("學習曲線：BOM(t)＝BOM₂₀₂₆ ×（累積中點(t) ÷ 累積中點(2026)）^log₂(1 − 學習率)；轉換成本與零組件單價同比例下降。"
-             "出貨錨點年 2026／2030／2035 為輸入，中間年幾何內插。全球平均每台用量＝全尺寸用量 × 採用比例（小型機多用行星減速、不用絲杠）。")
+             "出貨錨點年 2026／2030／2035 為輸入，中間年幾何內插。全球平均每台用量＝全尺寸用量 × 採用比例（小型機多用行星減速、不用絲杠）。v0.2：絲杠採用比例逐年＝龍頭占比＋（1 − 龍頭占比）× 其餘採用比例。")
 wsN["A2"].alignment = WRAP
 wsN.merge_cells("A2:N2")
 wsN.row_dimensions[2].height = 45
 YEARS = list(range(2026, 2036))
+# v0.2（Andy 2026-12-02 決定）：絲杠採用比例隨整機廠組成變動。
+# LEAD＝全程採用絲杠的整機廠（Optimus 類）占全球出貨，各年、低／基準／高。[Assumed]
+# 初值＝Tesla 個股模型 v0.3.1 Optimus 頁「對外交付量」情境 C／B／A ÷ 本線 v0.1 出貨（低／基準／高），無條件進位到萬分位。
+LEAD = {0: [0.0, 0.0084, 0.056, 0.1496, 0.25, 0.3171, 0.3612, 0.3808, 0.3622, 0.325],
+        1: [0.0, 0.021, 0.1207, 0.2779, 0.4, 0.4892, 0.5372, 0.5461, 0.5009, 0.4334],
+        2: [0.0, 0.023, 0.1239, 0.267, 0.3596, 0.4228, 0.4464, 0.4363, 0.3847, 0.32]}
 YC = {y: CL(2 + i) for i, y in enumerate(YEARS)}  # B..K
 
 nr = 4
@@ -488,7 +494,7 @@ SC_IN = [
     ("lr", "學習率（每倍增累積產量降幅）", 0.10, 0.15, 0.20, "[Analogy]", "工業機器人與車用電池成本曲線", "0%"),
     ("p30", "相對人工生產力 2030（2026→2030 線性，之後持平）", 0.35, 0.60, 0.90, "[Assumed]", "無公開實測", "0.00"),
     ("hsh", "全球旋轉關節採用諧波減速機比例", 0.30, 0.50, 0.70, "[Assumed]", "宇樹等小型機多用行星減速；Tesla、Figure 用諧波", "0%"),
-    ("ssh", "全球出貨採用滾柱絲杠線性關節比例", 0.15, 0.30, 0.50, "[Assumed]", "只有混合架構（Optimus 類）用絲杠；中國小型機多為全旋轉", "0%"),
+    ("ssh", "其餘整機廠出貨採用滾柱絲杠線性關節比例", 0.15, 0.30, 0.50, "[Assumed]", "v0.2：只套用在「全程採用絲杠的整機廠」以外的出貨；中國小型機多為全旋轉", "0%"),
 ]
 for k, lab, lo, b, hi, tag, src, fmt in SC_IN:
     SIN[k] = nr
@@ -564,7 +570,14 @@ for s in range(3):
     srow("cph", "每有效工時成本", lambda y: f"=({R('capex', y)}*{C('crf')}+{R('opex', y)})/{R('heff', y)}", "USD/小時", "0.00")
     srow("flag", "跨門檻年（輔助：未跨＝9999）", lambda y: f"=IF({R('payback', y)}<={U('thr')},{YH(y)},9999)", "年", "0")
     srow("harm_pr", "全球平均每台諧波減速機用量", lambda y: f"={U('n_rot')}*{SI('hsh', s)}", "顆", "0.0")
-    srow("scr_pr", "全球平均每台滾柱絲杠用量", lambda y: f"={U('n_lin')}*{SI('ssh', s)}", "支", "0.0")
+    srow("lead", "全程採用絲杠的整機廠（Optimus 類）占全球出貨 [Assumed]", lambda y: LEAD[s][YEARS.index(y)], "%", "0.0%")
+    for y in YEARS:
+        _c = wsN.cell(SCN[(s, "lead")], 2 + YEARS.index(y))
+        _c.font = BLUE
+        _c.fill = YEL
+    srow("scr_ad", "全球絲杠採用比例（＝龍頭占比＋其餘 × 其餘採用比例）",
+         lambda y: f"={R('lead', y)}+(1-{R('lead', y)})*{SI('ssh', s)}", "%", "0.0%")
+    srow("scr_pr", "全球平均每台滾柱絲杠用量", lambda y: f"={U('n_lin')}*{R('scr_ad', y)}", "支", "0.0")
     srow("harm_u", "人形用諧波減速機需求", lambda y: f"={R('ship', y)}*{R('harm_pr', y)}", "顆")
     srow("scr_u", "人形用滾柱絲杠需求", lambda y: f"={R('ship', y)}*{R('scr_pr', y)}", "支")
     srow("harm_p", "諧波減速機單價（學習曲線）", lambda y: f"={U('p_harm')}*{R('lf', y)}", "USD")
@@ -831,7 +844,13 @@ for y in YEARS:
     ds(f"SHIP_{y}", f"全球人形出貨 {y}", *[f"='情境'!{YC[y]}{SCN[(s, 'ship')]}" for s in range(3)], "台/年", "全球、含小型機", "情境頁")
 dsec("4. 人形用諧波減速機與滾柱絲杠需求（全球）")
 ds("Q_HARMONIC_AVG", "全球平均每台諧波減速機用量", *[f"='情境'!B{SCN[(s, 'harm_pr')]}" for s in range(3)], "顆/台", "全尺寸用量 × 採用比例", "情境頁", "0.0")
-ds("Q_SCREW_AVG", "全球平均每台滾柱絲杠用量", *[f"='情境'!B{SCN[(s, 'scr_pr')]}" for s in range(3)], "支/台", "全尺寸用量 × 採用比例", "情境頁", "0.0")
+ds("Q_SCREW_AVG", "全球平均每台滾柱絲杠用量", *[f"='情境'!B{SCN[(s, 'scr_pr')]}" for s in range(3)], "支/台", "只代表 2026 年；v0.2 起逐年不同，請改讀 Q_SCREW_AVG_<年>", "情境頁", "0.0")
+for y in YEARS:
+    ds(f"SCREW_ADOPT_{y}", f"全球絲杠採用比例 {y}", *[f"='情境'!{YC[y]}{SCN[(s, 'scr_ad')]}" for s in range(3)], "%", "v0.2 新增；龍頭占比＋其餘 × 其餘採用比例", "情境頁", "0.0%")
+for y in YEARS:
+    ds(f"LEAD_SHARE_{y}", f"全程採用絲杠的整機廠占全球出貨 {y}", *[f"='情境'!{YC[y]}{SCN[(s, 'lead')]}" for s in range(3)], "%", "v0.2 新增；[Assumed]；整機廠個股的絲杠機型占比不得超過此值", "情境頁", "0.0%")
+for y in YEARS:
+    ds(f"Q_SCREW_AVG_{y}", f"全球平均每台滾柱絲杠用量 {y}", *[f"='情境'!{YC[y]}{SCN[(s, 'scr_pr')]}" for s in range(3)], "支/台", "v0.2 新增；逐年", "情境頁", "0.0")
 for y in YEARS:
     ds(f"HARM_UNITS_{y}", f"人形用諧波減速機需求 {y}", *[f"='情境'!{YC[y]}{SCN[(s, 'harm_u')]}" for s in range(3)], "顆/年", "全球人形", "情境頁")
 for y in YEARS:
