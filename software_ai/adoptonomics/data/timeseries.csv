@@ -1,0 +1,55 @@
+id,序列,期間,值,單位,標記,來源
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q3,5.73,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2025Q4,5.59,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q1,5.97,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q2,6.27,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS,AI 輔助工時占比（全體就業者）,2026Q3,5.31,%,Verified,FRED RPSGENAIASSISTWRKHRSALL
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2024Q4,9.15,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q1,9.61,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q2,11.92,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q3,10.44,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2025Q4,9.67,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q1,11.81,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+E3_RPS_HRS_CM,AI 輔助工時占比（電腦與數學職業）,2026Q2,15.14,%,Verified,FRED RPSGENAIWORKHOURSASSIAUMZ（2026-08-04 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2025Q3,1.76,%,Verified,FRED RPSGENAITSALL（2026-10-20 版）
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q1,2.07,%,Verified,FRED RPSGENAITSALL
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q2,2.17,%,Verified,FRED RPSGENAITSALL
+R1_RPS_TS,AI 節省工時占比（全體就業者）,2026Q3,2.08,%,Verified,FRED RPSGENAITSALL
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2024Q4,2.64,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q1,3.47,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q2,3.80,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q3,3.48,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2025Q4,4.32,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q1,3.81,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q2,4.83,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_CM,AI 節省工時占比（電腦與數學職業）,2026Q3,3.64,%,Verified,FRED RPSGENAITSOCC3（2026-10-20 版）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q2,2.61,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q3,3.18,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2025Q4,3.26,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q1,3.52,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q2,3.73,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_MG,AI 節省工時占比（管理職業）,2026Q3,5.22,%,Verified,FRED RPSGENAITSOCC1（2026-10-20 版；獨立核對補入）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q2,1.78,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q3,2.53,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2025Q4,3.23,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q1,3.20,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q2,2.89,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對更正）
+R1_RPS_TS_BF,AI 節省工時占比（商業與財務職業）,2026Q3,2.74,%,Verified,FRED RPSGENAITSOCC2（2026-10-20 版；獨立核對補入）
+E1_EU,歐盟企業 AI 使用率,2021,7.65,%,Verified,歐盟統計局
+E1_EU,歐盟企業 AI 使用率,2023,8.06,%,Verified,歐盟統計局
+E1_EU,歐盟企業 AI 使用率,2024,13.48,%,Verified,歐盟統計局
+E1_EU,歐盟企業 AI 使用率,2025,19.95,%,Verified,歐盟統計局
+C1_PEW,美國成人使用 AI 聊天機器人,2024,33,%,Verified,Pew
+C1_PEW,美國成人使用 AI 聊天機器人,2026,49,%,Verified,Pew
+E4_SEATS,Copilot 付費席位（百萬）,2025-12 季,15,百萬席,Interested-party,微軟法說（二手報導）
+E4_SEATS,Copilot 付費席位（百萬）,2026-03 季,20,百萬席,Interested-party,微軟法說（二手報導）
+E4_SEATS,Copilot 付費席位（百萬）,2026-06 季,30,百萬席,Interested-party,微軟法說（二手報導）
+C2_CHATGPT,ChatGPT 週活躍用戶（億）,2025-02,4,億人,Interested-party,媒體報導（約值）
+C2_CHATGPT,ChatGPT 週活躍用戶（億）,2025-10,8,億人,Interested-party,媒體報導
+C2_CHATGPT,ChatGPT 週活躍用戶（億）,2026-02,9,億人,Interested-party,媒體報導
+C3_MSFT,微軟 AI 擴散（全球 15–64 歲）,2025 下半年,16.3,%,Interested-party,微軟（原文口徑為占世界人口，與後兩期是否相同分不出來）
+C3_MSFT,微軟 AI 擴散（全球 15–64 歲）,2026Q1,17.8,%,Interested-party,微軟
+C3_MSFT,微軟 AI 擴散（全球 15–64 歲）,2026Q2,18.8,%,Interested-party,微軟
+UP_GOOGLE_TOK,Google 全產品每月 token（兆；未校準）,2024-05,9.7,兆 token／月,Interested-party,Google I/O（媒體報導）；權威在 AI供應鏈
+UP_GOOGLE_TOK,Google 全產品每月 token（兆；未校準）,2025-05,480,兆 token／月,Interested-party,Google I/O（媒體報導）；權威在 AI供應鏈
+UP_GOOGLE_TOK,Google 全產品每月 token（兆；未校準）,2026-05,3200,兆 token／月,Interested-party,Google I/O（媒體報導）；權威在 AI供應鏈

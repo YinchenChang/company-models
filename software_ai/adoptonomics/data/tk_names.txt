@@ -1,0 +1,24 @@
+# Adoptonomics v0.1 取用的 Tokenomics 契約名稱（只取 IF_／IFC_；token 層級校準與 token 橋試算用）
+IF_PriceRef_Luna
+IF_PriceRef_Terra
+IF_PriceRef_Sol
+IF_PriceRef_Astra
+IF_MixPaid_Luna
+IF_MixPaid_Terra
+IF_MixPaid_Sol
+IF_MixPaid_Astra
+IF_MixFree_Luna
+IF_MixFree_Terra
+IF_MixFree_Sol
+IF_MixFree_Astra
+IF_FreeShare
+IF_TaskLen
+IF_TaskTokFresh
+IF_TaskTokCached
+IF_TaskTokDec
+IF_TaskSucc_Luna
+IF_TaskSucc_Terra
+IF_TaskSucc_Sol
+IF_TaskSucc_Astra
+IFC_Use
+IFC_Conf
