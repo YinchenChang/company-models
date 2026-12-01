@@ -44,7 +44,7 @@ def name(n):
 
 
 # (3)
-ok(name("CHK_NG") == 0 and name("CHK_Total") >= 12, f"Checks 頁：{name('CHK_Total')} 項，NG {name('CHK_NG')}")
+ok(name("CHK_NG") == 0 and name("CHK_Total") >= 17, f"Checks 頁：{name('CHK_Total')} 項，NG {name('CHK_NG')}")
 
 # (4) 獨立重算
 def rd(f):
@@ -101,6 +101,61 @@ for iid, exp in (("E4_COPILOT", B["BR_CopilotSeats"] / B["BR_M365Seats"] * 100),
                  ("E5_CRM", B["BR_CrmAI"] / B["BR_CrmRev"] * 100), ("C10_META", B["BR_MetaAdv"] / B["BR_MetaAds"] * 100),
                  ("C4_PAID", B["BR_GptPaid"] / B["BR_GptWAU"] * 100)):
     close(got[iid], exp, f"In {iid}")
+
+# (4b) Velocity：由 velocity.csv、Wattonomics 快照獨立重算
+wd = HERE.parent.parent / "wattonomics" / "data"
+wt = json.load(open(wd / (wd / "CURRENT_SNAPSHOT").read_text().strip(), encoding="utf-8"))["names"]
+YE = {y: wt[f"WIF_MktGW_YE_{y}"] for y in range(2024, 2029)}
+close(name("OUT_SupplyYE2026"), YE[2026] / YE[2025], "2026 供給倍數（年底口徑）")
+close(name("OUT_SupplyAvg2026"), wt["WIF_MktGW_Avg_2026"] / wt["WIF_MktGW_Avg_2025"], "2026 供給倍數（年平均口徑）")
+PREV = {r["id"]: r["前值"] for r in rd("indicators.csv")}
+
+
+def ref(spec):
+    k, _, rest = spec.partition(":")
+    if k == "BR":
+        return B[rest]
+    if k == "TS":
+        i, p = rest.split(":")
+        return tv(i, p)
+    if k == "NUM":
+        return float(rest)
+    v = I[rest]["值"] if k == "IN" else PREV[rest]
+    return eval(v[1:], {}, dict(B)) if v.startswith("=") else float(v)
+
+
+def gwat(ym):
+    y, m = map(int, ym.split("-"))
+    return YE[y - 1] * (YE[y] / YE[y - 1]) ** (m / 12)
+
+
+def months(a, b):
+    (y1, m1), (y0, m0) = (map(int, a.split("-")), map(int, b.split("-")))
+    return (y1 - y0) * 12 + (m1 - m0)
+
+
+import statistics
+gro, mis, mon = [], [], []
+for r in rd("velocity.csv"):
+    n = months(r["本期年月"], r["前期年月"])
+    ok(n > 0, f"velocity {r['id']}：間隔 {n} 個月")
+    x = (ref(r["本期"]) / ref(r["前期"])) ** (12 / n)
+    early = tuple(map(int, r["前期年月"].split("-"))) < (2024, 12)
+    q = None if (early or r["計量"] == "占比") else x / (gwat(r["本期年月"]) / gwat(r["前期年月"])) ** (12 / n)
+    if r["計量"] in ("人數", "企業家數", "工時"):
+        gro.append(x)
+        if q is not None:
+            mis.append(q)
+    elif r["計量"] in ("金額", "席位"):
+        mon.append(q)
+close(name("OUT_VelN"), len(mis), "非金額指標（有錯配比）個數")
+close(name("OUT_VelAbove"), sum(1 for q in mis if q > 1), "非金額指標錯配比大於 1 的個數")
+close(name("OUT_VelMedian"), statistics.median(gro), "非金額指標年化倍數中位數")
+close(name("OUT_VelMismMedian"), statistics.median(mis), "非金額指標錯配比中位數")
+close(name("OUT_VelNonMoneyMax"), max(mis), "非金額指標錯配比最高值")
+close(name("OUT_VelMoneyMin"), min(mon), "金額與席位指標錯配比最低值")
+close(name("OUT_VelMonet"), 1 / statistics.median(mis), "所需每單位付費倍數（中位數列）")
+close(name("OUT_VelMonetLo"), 1 / max(mis), "所需每單位付費倍數（低端）")
 
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]

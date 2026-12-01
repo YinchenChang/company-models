@@ -1,0 +1,13 @@
+id,指標,層,計量,型態,本期,本期年月,前期,前期年月,再前期,再前年月,標記,備註
+V_TOK,Google 全產品每月 token（未校準）,用量,token,水準,BR:BR_GoogleTok,2026-05,BR:BR_GoogleTokPrev,2025-05,TS:UP_GOOGLE_TOK:2024-05,2024-05,Interested-party,未分層級；token 不等於金額，單價路徑待 AI供應鏈 登錄。前一段由極低基期起算
+V_MENLO,企業 AI 部署支出（Menlo）,金額,金額,水準,BR:BR_Menlo,2026-09,BR:BR_MenloPrev,2025-06,,,Interested-party,前期是「2025 年」全年回溯值，以年中計（假設）；若以 2025-09 計年化倍數約 5.4。美國或全球口徑、前後期口徑是否一致分不出來
+V_SEATS,Copilot 付費席位,金額,席位,水準,BR:BR_CopilotSeats,2026-06,TS:E4_SEATS:2025-12 季,2025-12,,,Interested-party,用兩季（2025-12 季對 2026-06 季）年化，避免單季放大；最近一季季增 50%，前一季 33%
+V_WAU,ChatGPT 週活躍用戶,觸及,人數,水準,BR:BR_GptWAU,2026-02,BR:BR_GptWAUPrev,2025-10,TS:C2_CHATGPT:2025-02,2025-02,Interested-party,公司自選揭露時點；8 億的揭露日期未核對，間隔若為 4.7 個月則年化約 1.35
+V_GEMINI,Gemini 應用程式月活躍用戶,觸及,人數,水準,BR:BR_GeminiMAU,2026-09,BR:BR_GeminiMAUPrev,2025-09,,,Interested-party,
+V_NW,美國工作以外使用率,觸及,人數,比率,IN:C1_RPS_NW,2026-09,INP:C1_RPS_NW,2025-09,,,Verified,
+V_PEW,美國成人使用 AI 聊天機器人（Pew）,觸及,人數,比率,IN:C1_PEW,2026-02,INP:C1_PEW,2024-08,,,Verified,前後問法不同；調查期間 2024-08 與 2026-02（獨立核對更正：間隔 18 個月）；起點早於 2024 年底，供給基期不確定，不計錯配比
+V_EU,歐盟企業 AI 使用率,觸及,企業家數,比率,IN:E1_EU,2025-06,INP:E1_EU,2024-06,TS:E1_EU:2023,2023-06,Verified,年度調查，月份以年中計（假設）；起點早於 2024 年底，供給基期不確定，不計錯配比
+V_RAMP,Ramp 企業付費率,觸及,企業家數,比率,IN:E2_RAMP,2026-10,INP:E2_RAMP,2025-10,,,Interested-party,2026-06 改版
+V_HRS,美國 AI 輔助工時占比,強度,工時,比率,IN:E3_RPS_HRS,2026-09,TS:E3_RPS_HRS:2025Q3,2025-09,,,Verified,抽樣誤差未取得
+V_TS,美國 AI 節省工時占比,回報,工時,比率,IN:R1_RPS_TS,2026-09,TS:R1_RPS_TS:2025Q3,2025-09,,,Verified,自陳
+V_AGENT,OpenRouter 代理人 token 占比,強度,占比,比率,IN:E8_OR_AGENT,2026-10,INP:E8_OR_AGENT,2025-10,,,Interested-party,占比的倍數不等於 token 量的倍數，且離上限只剩約 1.3 倍，不計錯配比；單一平台

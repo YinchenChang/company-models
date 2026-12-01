@@ -147,6 +147,7 @@ def pct(v, d=0):
 
 cards = [
     ("用量成長 ÷ 工時滲透成長", f"{name('OUT_GapTokVsHours'):.1f}x", f"一年內公開 token 量為 {name('OUT_TokGrowth'):.1f} 倍（未校準），人的 AI 輔助工時占比沒有上升。全球 token 對美國工時，範圍不同；兩者的關係分不出來。"),
+    ("長得比同期供給快的非金額指標", f"{name('OUT_VelAbove'):.0f} ／ {name('OUT_VelN'):.0f}", f"人數、企業家數、工時指標的錯配比中位數 {name('OUT_VelMismMedian'):.2f}、最高 {name('OUT_VelNonMoneyMax'):.2f}，都低於 1。照這個速度，每單位付費每年要再長約 {name('OUT_VelMonetLo'):.1f} 至 {name('OUT_VelMonet'):.1f} 倍，覆蓋率才不惡化。金額與席位指標的錯配比最低 {name('OUT_VelMoneyMin'):.1f}，但都來自利害方。"),
     ("打平實現率（全部企業 AI 支出口徑）", pct(name("OUT_BreakevenS2")), f"節省的工時至少要有這個比例真正轉成產出或成本下降，回報才蓋得過直接支出；間接投入倍數超過 {name('OUT_BreakevenK'):.1f} 倍時，實現率 100% 也打不平。"),
     ("電腦與數學職業對全體（節省工時，2026Q3）", f"{name('OUT_CMvsAllQ3'):.2f}x", f"前一季為 {name('OUT_CMvsAllQ2'):.2f} 倍；同季管理職業為 {name('OUT_MGvsAllQ3'):.2f} 倍。職業別單季波動大，自陳的節省工時並不只集中在可驗證領域。"),
     ("層級未校準時 token 可差", f"{name('OUT_TierSpread'):.1f}x", f"同一筆 token 量，依付費或免費層級組合換成 Sol 當量相差這麼多；token 換等效工時的讀數由 {pct(name('OUT_TokMin'), 1)} 到 {pct(name('OUT_TokMax'), 1)}。"),
@@ -164,8 +165,9 @@ overview = f"""
 """
 
 PAGES = [
-    ("overview", "總覽", "兩端 × 四層的現況，以及閉環檢驗的四個讀數。", overview),
+    ("overview", "總覽", "兩端 × 四層的現況，以及閉環與速度檢驗的幾個讀數。", overview),
     ("closure", "閉環檢驗", subtitle("Closure"), sheet_html("Closure")),
+    ("velocity", "速度", subtitle("Velocity"), sheet_html("Velocity")),
     ("tokcal", "Token 校準", subtitle("TokCal"), sheet_html("TokCal")),
     ("defs", "定義", subtitle("Defs"), sheet_html("Defs")),
     ("in", "指標", subtitle("In"), sheet_html("In")),
@@ -190,13 +192,13 @@ nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-wei
 .page{max-width:1240px;margin:0 auto;padding:22px 20px 60px}h2{font-size:22px;margin:.2em 0 .1em}.sub{color:var(--mut);margin:.2em 0 1.2em;max-width:90ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:8px 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:14px 16px;border-radius:4px}.card .k{font-size:13px;color:var(--mut)}
-.card .v{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin:.1em 0}.card p{margin:0;font-size:13px;color:var(--mut)}
+.card .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2;margin:.1em 0}.card p{margin:0;font-size:13px;color:var(--mut)}
 .blk{margin:0 0 26px}h3{font-size:16px;margin:0 0 8px;padding-left:10px;border-left:4px solid var(--acc)}h4{margin:0 0 4px;font-size:15px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.two>div{background:var(--card);border:1px solid var(--line);padding:14px 16px;border-radius:4px}.two p{margin:0}
 .tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:4px}table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:#ece8df;font-weight:600;position:sticky;top:0;white-space:nowrap}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.key td{background:var(--key);font-weight:600}tbody tr:last-child td{border-bottom:0}
-td{max-width:44ch}.note{color:var(--mut);font-size:13.5px;margin:-14px 0 22px;max-width:100ch}
+td{max-width:44ch}td:last-child{min-width:24ch}.note{color:var(--mut);font-size:13.5px;margin:-14px 0 22px;max-width:100ch}
 .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;white-space:nowrap;border:1px solid}.tag.v{color:#0b5d5a;border-color:#0b5d5a;background:#e3f1ef}
 .tag.i{color:#8a3d0f;border-color:#c98a5e;background:#fbeee3}.tag.d{color:#3c4a5c;border-color:#9aa5b4;background:#eef1f5}.tag.a{color:#7a1f2b;border-color:#c98890;background:#fbe9eb}
 .dir{font-weight:700}.dir.up{color:#0b5d5a}.dir.dn{color:#a3301f}.dir.fl{color:var(--mut)}a{color:var(--acc)}
