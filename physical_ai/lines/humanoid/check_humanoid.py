@@ -53,6 +53,14 @@ def main():
     for f in fails:
         print("  FAIL", f)
     d = wb["下游取數"]
+    # v0.2：龍頭占比與絲杠採用比例必須介於 0–1（跨模型恆等式「整機廠台數 × 每台支數 ≤ 本線需求」由 Robonomics 檢查程式負責）
+    for r in range(5, d.max_row + 1):
+        code = d.cell(r, 1).value
+        if code and str(code).startswith(("LEAD_SHARE_", "SCREW_ADOPT_")):
+            for j in (3, 4, 5):
+                v = d.cell(r, j).value
+                if not isinstance(v, (int, float)) or v < 0 or v > 1:
+                    fails.append((code, j, v))
     print("\n下游取數（代號｜低｜基準｜高｜單位）")
     for r in range(5, d.max_row + 1):
         if d.cell(r, 1).value and d.cell(r, 4).value is not None:
