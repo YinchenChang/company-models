@@ -27,7 +27,8 @@ WT=$(mktemp -d)
 git -C "$ROOT" fetch -q --depth=1 origin +gh-pages:refs/remotes/origin/gh-pages
 git -C "$ROOT" worktree add -q --detach "$WT" origin/gh-pages
 trap 'git -C "$ROOT" worktree remove --force "$WT" >/dev/null 2>&1 || true' EXIT
-rm -rf "$WT/software_ai"
+# 只清地圖自己的檔案；保留站上 software_ai/ 底下其他成品（例如 adoptonomics/，由 software_ai/adoptonomics/publish_adoptonomics.sh 發布）
+rm -rf "$WT/software_ai/index.html" "$WT/software_ai/models"
 mkdir -p "$WT/software_ai/models"
 cp "$M/dist/index.html" "$WT/software_ai/index.html"
 python3 - "$ROOT" "$WT" <<'PY'

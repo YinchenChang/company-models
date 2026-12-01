@@ -1,0 +1,57 @@
+# Adoptonomics｜AI 滲透與閉環帳
+
+**命題：** AI 的能力與算力供給成長很快；使用者（企業與個人）用了多少、用得多深、花了多少錢、拿回多少回報。前三項是「滲透」，第四項是「閉環」。
+**位置：** AI 軟體應用 專案的需求層模型，介於上游（Tokenomics：token 量與價格）與下游（AI 軟體地圖、個股模型）之間。
+
+## 檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `dist/<日期>_Adoptonomics_<版本>.xlsx` | **唯一事實基礎。** 全部計算以 Excel 公式寫入並經 LibreOffice 重算。工作表：README、Ladder、Defs、In、Bridge、Closure、TokCal、Axis、TS、Gaps、Decisions、Checks。 |
+| `dist/<同名>.html` | 展示頁。只呈現 xlsx 重算後的值，不做任何計算。發布為站上 `software_ai/adoptonomics/index.html`。 |
+| `data/indicators.csv` | 指標登錄與最新讀數（一列一個資料源；可用 Excel 開啟編輯）。 |
+| `data/bridge_inputs.csv` | 對帳橋與閉環檢驗的原始輸入。 |
+| `data/timeseries.csv` | 時間序列（長表）。 |
+| `data/tk_names.txt`、`data/tk_snapshot.json` | 取用的 Tokenomics 契約名稱與唯讀快照（`tools/tokenomics/import_tokenomics.py` 產生）。 |
+| `build_adoptonomics.py` | 讀 `data/` 產生 xlsx、重算、跑核對。 |
+| `build_html.py` | 讀 xlsx 產生展示頁。 |
+| `check_adoptonomics.py` | 核對：錯誤值、防空轉、Checks 頁、由輸入檔獨立重算關鍵輸出、公開檔字樣。CI 以 `python3 check_adoptonomics.py <xlsx>` 執行。 |
+| `publish_adoptonomics.sh` | 發布到 gh-pages `software_ai/adoptonomics/`（預設 dry run；`--push` 才發布；需專案負責人明確指示）。 |
+
+## 更新流程（每次有新讀數）
+
+```
+# 1. 改 data/*.csv（新讀數放「值」，原值移到「前值」；timeseries.csv 加一列）
+# 2. Tokenomics 升版時重取快照
+python3 tools/tokenomics/import_tokenomics.py --tokenomics <Tokenomics clone> --names software_ai/adoptonomics/data/tk_names.txt --out software_ai/adoptonomics/data/tk_snapshot.json
+# 3. 重建（會自動重算並跑核對；未通過時結束代碼非 0）
+python3 software_ai/adoptonomics/build_adoptonomics.py
+python3 software_ai/adoptonomics/build_html.py
+# 4. 發布（需指示）
+bash software_ai/adoptonomics/publish_adoptonomics.sh --push
+```
+
+升版時改 `build_adoptonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx 與一份 html。Ladder 頁的「現況判讀」與 Closure 頁各段的判讀文字是寫定的，讀數更新後要重寫。
+
+## 固定規格
+
+1. **四層 × 兩端。** 觸及、強度、金額、回報；企業端與消費端按「誰付錢」切。AI 的範圍只算生成式 AI 與代理人；平台廣告的 AI 產品另列。替代面只列觀察清單。
+2. **不給單一滲透率。** 滲透率是比率，且 AI 有免費使用、嵌入既有產品、一人用多家三個性質；這是題目本身的性質（分不出來）。
+3. **讀法規則。** 只在主指標與對照方向一致時下結論；方向相反只報告分歧，不取平均。來源有利害關係的數字只當對照或上限，不當基準。標 Analogy 或 Assumed 的輸入不得作主指標、不得當點值（Checks K3）。
+4. **滲透率不進帳。** 上游用量（token、GW）對帳、下游用金額（營收、成本）對帳，滲透率負責解釋金額為什麼動。金額橋目前只有一條獨立路徑（需求側估計部分取自供應商營收，兩邊相符是恆等式，不是驗證）。
+5. **token 一律先校準層級。** 不同層級模型的 token 品質與價格不同。凡用到 token 量，先以 Tokenomics 的 `IF_PriceRef_*` 對 Sol 的價格比換成 Sol 當量（TokCal 頁第 1 段），並列成功率比作另一種基礎；未校準的數字一律標示「未校準」。層級組合套到 OpenAI 以外的供應商屬 Analogy。
+6. **上游只讀。** token 價格、任務 token 數、成功率、層級組合只讀 Tokenomics 快照（只取 `IF_`／`IFC_`，註明版本與 commit），不自行重估。本檔引用的公開 token 量（例如 Google 每月 token）只作試算輸入，權威在 AI供應鏈。
+7. **閉環檢驗不給基準倍數。** 回報倍數取決於實現率（節省的工時轉成產出或成本下降的比例）與間接投入倍數，兩者都沒有實證依據；只給敏感度表與成立條件（打平實現率）。
+8. **公開檔。** 不寫人名（決策者寫「專案負責人」）、不寫個人情境；`check_adoptonomics.py` 檢查。
+
+## 分類軸
+
+主軸是 `software_ai/unit_economics/` 的營收單位五原型（S 席位、L 人力、A 廣告、U 用量、P 防護）；每個原型對應的滲透指標見 Axis 頁。次產業保留為標籤。替代風險軸與兩個量測欄（AI 營收滲透階段、推論成本吸收能力）排入 v0.2，與 AI 軟體地圖並列一版。
+
+## 已知限制（v0.1）
+
+- 金額層的「AI 營收滲透率籃子」只有 2 家（ServiceNow、Salesforce），且 Salesforce 的值已過期一年。
+- 乾淨程度不是「高」的來源（公司自報、二手報導）多數未回原文查證；查證狀態逐列寫在 In 頁。
+- 亞太只有日本、中國、台灣的年度值；韓國、印度未取。
+- 回報層只有美國。企業層回報調查全部有利害關係。
+- 抽樣誤差未取得；最新一季的下降可能在誤差內。

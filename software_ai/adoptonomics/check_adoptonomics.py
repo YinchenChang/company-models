@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Adoptonomics 核對程式：python3 check_adoptonomics.py <xlsx>（讀已重算的快取值；CI 不需 LibreOffice）。
+
+檢查：(1) 沒有錯誤值格；(2) 公式格都有快取值（防空轉）；(3) Checks 頁全部 OK；
+(4) 由 data/*.csv 與 Tokenomics 快照獨立重算關鍵輸出，與活頁簿相符；(5) 公開檔不含人名與個人情境字樣。
+"""
+import csv, json, sys
+from pathlib import Path
+from openpyxl import load_workbook
+
+HERE = Path(__file__).resolve().parent
+xlsx = Path(sys.argv[1]) if len(sys.argv) > 1 else sorted((HERE / "dist").glob("*.xlsx"))[-1]
+wf = load_workbook(xlsx)                    # 公式
+wv = load_workbook(xlsx, data_only=True)    # 快取值
+bad = []
+
+
+def ok(cond, msg):
+    print(("OK  " if cond else "NG  ") + msg)
+    if not cond:
+        bad.append(msg)
+
+
+# (1)(2)
+err, empty, nform = [], [], 0
+for ws in wf:
+    for row in ws.iter_rows():
+        for c in row:
+            v = wv[ws.title][c.coordinate].value
+            if isinstance(v, str) and v in ("#N/A", "#REF!", "#VALUE!", "#DIV/0!", "#NAME?", "#NUM!", "#NULL!") or (isinstance(v, str) and v.startswith("Err:")):
+                err.append(f"{ws.title}!{c.coordinate}")
+            if isinstance(c.value, str) and c.value.startswith("="):
+                nform += 1
+                if v is None:
+                    empty.append(f"{ws.title}!{c.coordinate}")
+ok(not err, f"錯誤值格 0（實際 {len(err)}：{err[:5]}）")
+ok(not empty and nform > 100, f"公式格 {nform} 個皆有快取值（缺 {len(empty)}：{empty[:5]}）")
+
+
+def name(n):
+    dn = wv.defined_names[n]
+    sh, ref = dn.attr_text.split("!")
+    return wv[sh.strip("'")][ref.replace("$", "")].value
+
+
+# (3)
+ok(name("CHK_NG") == 0 and name("CHK_Total") >= 12, f"Checks 頁：{name('CHK_Total')} 項，NG {name('CHK_NG')}")
+
+# (4) 獨立重算
+def rd(f):
+    return list(csv.DictReader(open(HERE / "data" / f, encoding="utf-8")))
+
+
+B = {r["name"]: float(r["值"]) for r in rd("bridge_inputs.csv")}
+I = {r["id"]: r for r in rd("indicators.csv")}
+tk = json.load(open(HERE / "data" / "tk_snapshot.json", encoding="utf-8"))["items"]
+
+
+def close(a, b, what, tol=1e-9):
+    ok(isinstance(a, (int, float)) and abs(a - b) <= tol * max(1, abs(b)), f"{what}：活頁簿 {a!r}，獨立重算 {b!r}")
+
+
+s = float(I["R1_RPS_TS"]["值"]) / 100
+V = s * B["BR_Wage"]
+close(name("OUT_SavedValue"), V, "節省工時的薪資價值")
+close(name("OUT_BreakevenS1"), B["BR_MenloApp"] / V, "打平實現率 S1")
+close(name("OUT_BreakevenS2"), B["BR_Menlo"] / V, "打平實現率 S2")
+close(name("OUT_BreakevenS3"), B["BR_Menlo"] * B["BR_IndirectK"] / V, "打平實現率 S3")
+gt = B["BR_GoogleTok"] / B["BR_GoogleTokPrev"]
+close(name("OUT_GapTokVsUsers"), gt / (B["BR_GeminiMAU"] / B["BR_GeminiMAUPrev"]), "token 成長 ÷ 人頭成長")
+close(name("OUT_GapTokVsHours"), gt / (float(I["E3_RPS_HRS"]["值"]) / 5.73), "token 成長 ÷ 工時占比成長", 1e-9)
+tiers = ["Luna", "Terra", "Sol", "Astra"]
+pr = {t: tk[f"IF_PriceRef_{t}"]["values"] / tk["IF_PriceRef_Sol"]["values"] for t in tiers}
+paid = sum(tk[f"IF_MixPaid_{t}"]["values"] * pr[t] for t in tiers)
+free = sum(tk[f"IF_MixFree_{t}"]["values"] * pr[t] for t in tiers)
+fs = tk["IF_FreeShare"]["values"]
+close(name("OUT_SolEqPaid"), paid, "Sol 當量係數（付費組合）")
+close(name("OUT_SolEqFree"), free, "Sol 當量係數（免費組合）")
+close(name("OUT_SolEqMix"), paid * (1 - fs) + free * fs, "Sol 當量係數（加權組合）")
+close(name("OUT_TierSpread"), paid / free, "層級校準倍數")
+per_hr = [(tk["IF_TaskTokFresh"]["values"][i] + tk["IF_TaskTokCached"]["values"][i] + tk["IF_TaskTokDec"]["values"][i])
+          / tk["IF_TaskSucc_Sol"]["values"][i] / tk["IF_TaskLen"]["values"][i] for i in range(5)]
+grid = [B["BR_GoogleTok"] * 1000 * k / p / B["BR_KWHours"] for p in per_hr for k in (1, paid, paid * (1 - fs) + free * fs, free)]
+lo, hi = min(grid) * B["BR_KWHours"] / B["BR_KWHoursHi"], max(grid) * B["BR_KWHours"] / B["BR_KWHoursLo"]
+close(name("OUT_TokMin"), lo, "token 橋試算最低讀數（含工時區間）")
+close(name("OUT_TokMax"), hi, "token 橋試算最高讀數（含工時區間）")
+close(name("OUT_TokSpread"), hi / lo, "token 橋試算區間寬度")
+close(name("OUT_BreakevenK"), V / B["BR_Menlo"], "間接投入倍數打平門檻")
+T = rd("timeseries.csv")
+tv = lambda i, p: next(float(r["值"]) for r in T if r["id"] == i and r["期間"] == p)
+close(name("OUT_CMvsAllQ3"), tv("R1_RPS_TS_CM", "2026Q3") / tv("R1_RPS_TS", "2026Q3"), "電腦與數學 ÷ 全體（2026Q3）")
+close(name("OUT_MGvsAllQ3"), tv("R1_RPS_TS_MG", "2026Q3") / tv("R1_RPS_TS", "2026Q3"), "管理 ÷ 全體（2026Q3）")
+ok(tv("R1_RPS_TS", "2026Q3") == float(I["R1_RPS_TS"]["值"]) and tv("E3_RPS_HRS", "2026Q3") == float(I["E3_RPS_HRS"]["值"]), "TS 最新一季與 In 最新值一致")
+ws = wv["In"]
+got = {}
+for row in ws.iter_rows(min_row=1, values_only=True):
+    if row[0] in I:
+        got[row[0]] = row[6]
+ok(len(got) == len(I), f"In 頁列數與 indicators.csv 相同（{len(got)}／{len(I)}）")
+for iid, exp in (("E4_COPILOT", B["BR_CopilotSeats"] / B["BR_M365Seats"] * 100), ("E5_NOW", B["BR_NowAI"] / B["BR_NowSubs"] * 100),
+                 ("E5_CRM", B["BR_CrmAI"] / B["BR_CrmRev"] * 100), ("C10_META", B["BR_MetaAdv"] / B["BR_MetaAds"] * 100),
+                 ("C4_PAID", B["BR_GptPaid"] / B["BR_GptWAU"] * 100)):
+    close(got[iid], exp, f"In {iid}")
+
+# (5) 公開檔字樣
+ban = ["Andy", "玉山", "E.SUN"]
+hits = []
+for ws in wv:
+    for row in ws.iter_rows(values_only=True):
+        for v in row:
+            if isinstance(v, str) and any(b in v for b in ban):
+                hits.append(f"{ws.title}：{v[:30]}")
+for f in list((HERE / "data").glob("*.csv")) + [HERE / "README.md"] + list((HERE / "dist").glob("*.html")):
+    if f.exists() and any(b in f.read_text(encoding="utf-8") for b in ban):
+        hits.append(f.name)
+ok(not hits, f"公開檔不含人名與個人情境字樣（{hits[:3]}）")
+
+print("全部通過" if not bad else f"未通過 {len(bad)} 項")
+sys.exit(1 if bad else 0)

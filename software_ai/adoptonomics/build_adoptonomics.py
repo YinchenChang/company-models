@@ -1,0 +1,547 @@
+#!/usr/bin/env python3
+"""Adoptonomics（AI 滲透與閉環帳）建置程式。
+
+用法（repo 根目錄）：python3 software_ai/adoptonomics/build_adoptonomics.py
+產出：software_ai/adoptonomics/dist/<日期>_Adoptonomics_<版本>.xlsx（唯一事實基礎；全部計算以 Excel 公式寫入）。
+輸入：data/indicators.csv、data/bridge_inputs.csv、data/timeseries.csv（可用 Excel 開啟編輯）、data/tk_snapshot.json（Tokenomics 唯讀快照）。
+建完後以 LibreOffice 重算並存回快取值，再跑 check_adoptonomics.py。
+"""
+import csv, json, os, shutil, subprocess, sys, tempfile
+from pathlib import Path
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils import get_column_letter as CL
+from openpyxl.workbook.defined_name import DefinedName
+
+HERE = Path(__file__).resolve().parent
+VERSION = "v0.1"
+DATE = "20261201"
+OUT = HERE / "dist" / f"{DATE}_Adoptonomics_{VERSION}.xlsx"
+
+F = "Arial"
+f_title = Font(name=F, size=14, bold=True)
+f_h = Font(name=F, size=10, bold=True, color="FFFFFF")
+f_sec = Font(name=F, size=11, bold=True, color="1F3864")
+f_txt = Font(name=F, size=10)
+f_in = Font(name=F, size=10, color="0000FF")      # 輸入（藍）
+f_link = Font(name=F, size=10, color="008000")    # 跨頁連結（綠）
+f_calc = Font(name=F, size=10, color="000000")    # 公式（黑）
+f_note = Font(name=F, size=9, italic=True, color="595959")
+fill_h = PatternFill("solid", fgColor="1F3864")
+fill_sec = PatternFill("solid", fgColor="DDEBF7")
+fill_key = PatternFill("solid", fgColor="FFF2CC")
+wrap = Alignment(wrap_text=True, vertical="top")
+thin = Side(style="thin", color="BFBFBF")
+box = Border(top=thin, bottom=thin, left=thin, right=thin)
+
+wb = Workbook()
+wb.remove(wb.active)
+LAYOUT = []          # (sheet, kind, r1, r2, ncols, title)
+
+
+def read_csv(name):
+    with open(HERE / "data" / name, encoding="utf-8") as fh:
+        return list(csv.DictReader(fh))
+
+
+def num(s):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return s
+
+
+class Sheet:
+    def __init__(self, name, widths):
+        self.ws = wb.create_sheet(name)
+        self.name = name
+        self.r = 1
+        for i, w in enumerate(widths, 1):
+            self.ws.column_dimensions[CL(i)].width = w
+        self.ws.sheet_view.showGridLines = False
+
+    def title(self, text, sub=None):
+        self.ws.cell(self.r, 1, text).font = f_title
+        LAYOUT.append((self.name, "title", self.r, self.r, 1, text))
+        self.r += 1
+        if sub:
+            self.note(sub)
+        self.r += 1
+
+    def note(self, text):
+        c = self.ws.cell(self.r, 1, text)
+        c.font = f_note
+        c.alignment = Alignment(wrap_text=False, vertical="top")
+        LAYOUT.append((self.name, "note", self.r, self.r, 1, text))
+        self.r += 1
+
+    def table(self, title, header, rows, fonts=None, fmts=None, key_rows=()):
+        """rows：值或以 = 開頭的公式；fonts：每欄字體（預設文字）；fmts：每欄數字格式。回傳 (第一列, 最後一列)。"""
+        ws = self.ws
+        c = ws.cell(self.r, 1, title)
+        c.font = f_sec
+        for j in range(1, len(header) + 1):
+            ws.cell(self.r, j).fill = fill_sec
+        self.r += 1
+        for j, h in enumerate(header, 1):
+            c = ws.cell(self.r, j, h)
+            c.font, c.fill, c.alignment, c.border = f_h, fill_h, wrap, box
+        hr = self.r
+        self.r += 1
+        r1 = self.r
+        for i, row in enumerate(rows):
+            for j, v in enumerate(row, 1):
+                c = ws.cell(self.r, j, v)
+                is_f = isinstance(v, str) and v.startswith("=")
+                fnt = (fonts[j - 1] if fonts and fonts[j - 1] else None)
+                if fnt is None:
+                    fnt = (f_link if is_f and ("!" in v or "BR_" in v) else f_calc if is_f else f_in if isinstance(v, (int, float)) else f_txt)
+                elif is_f and fnt is f_in:
+                    fnt = f_link if "!" in v or "BR_" in v or "TK_" in v else f_calc
+                c.font, c.alignment, c.border = fnt, wrap, box
+                if fmts and fmts[j - 1] and (isinstance(v, (int, float)) or is_f):
+                    c.number_format = fmts[j - 1]
+                if i in key_rows:
+                    c.fill = fill_key
+            self.r += 1
+        r2 = self.r - 1
+        LAYOUT.append((self.name, "table", hr, r2, len(header), title))
+        self.r += 1
+        return r1, r2
+
+
+def define(name, ref):
+    wb.defined_names[name] = DefinedName(name, attr_text=ref)
+
+
+def val(iid, col="G"):
+    return f'INDEX(In!${col}:${col},MATCH("{iid}",In!$A:$A,0))'
+
+
+ind = read_csv("indicators.csv")
+bri = read_csv("bridge_inputs.csv")
+ts = read_csv("timeseries.csv")
+tk = json.load(open(HERE / "data" / "tk_snapshot.json", encoding="utf-8"))
+TKI = tk["items"]
+TKV = f'{tk["source"]["file"]}（{tk["source"]["version"]}，commit {tk["source"]["commit"][:7]}，擷取 {tk["source"]["extractedAt"]}）'
+
+# ---------------------------------------------------------------- README
+s = Sheet("README", [26, 110])
+s.title("Adoptonomics｜AI 滲透與閉環帳", f"版本 {VERSION}｜建置 2026-12-01｜本活頁簿是唯一事實基礎；展示用 HTML 只呈現本檔重算後的值，不做任何計算。")
+s.table("這份檔案回答什麼", ["項目", "內容"], [
+    ["命題", "AI 的能力與算力供給成長很快；使用者（企業與個人）用了多少、用得多深、花了多少錢、拿回多少回報。前三項是「滲透」，第四項是「閉環」。"],
+    ["為什麼不是單一數字", "滲透率是比率，分子分母都要定義；AI 有大量免費使用、嵌在既有產品裡、同一人用多家三個性質，單一比率不成立。這是題目本身的性質（分不出來），不是資料沒找到。"],
+    ["四層", "觸及（多少單位在用）、強度（用得多深）、金額（花了多少錢）、回報（拿回多少）；企業端與消費端分開，按「誰付錢」切。"],
+    ["讀法規則", "只在主指標與對照方向一致時下結論；方向相反時只報告分歧，不取平均。來源有利害關係的數字只當對照或上限，不當基準。"],
+    ["與上下游的關係", "上游（token 量、價格、模型公司數字）權威在 AI供應鏈，本檔只讀 Tokenomics 快照；下游是 AI 軟體地圖與個股模型（營收單位五原型）。滲透率不進帳：上游用量對帳、下游用金額對帳，滲透率負責解釋金額為什麼動。"],
+    ["token 的品質校準", "不同層級模型的 token 品質與價格不同，不可直接相加或相比。凡用到 token 量，先換算成 Sol 當量（見 TokCal 頁）；未校準的數字一律標示「未校準」。"],
+    ["Tokenomics 快照", TKV],
+])
+s.table("工作表", ["工作表", "內容"], [
+    ["Ladder", "階梯總表：兩端 × 四層的主指標、對照與判讀（公式讀 In）"],
+    ["Defs", "定義：每一層的分子、分母與狀態"],
+    ["In", "指標登錄與最新讀數（輸入；衍生值以公式讀 Bridge）"],
+    ["Bridge", "對帳橋的原始輸入與席位橋、金額橋"],
+    ["Closure", "閉環檢驗：能力與採用的落差、回報倍數與成立條件、可驗證領域對照"],
+    ["TokCal", "token 層級校準（Sol 當量）與 token 橋試算（只量測，不進帳）"],
+    ["Axis", "分類軸：營收單位五原型與對應的滲透指標"],
+    ["TS", "時間序列"],
+    ["Gaps", "缺口、沒查的題目、重判條件"],
+    ["Decisions", "決策紀錄"],
+    ["Checks", "核對"],
+])
+s.table("標記與顏色", ["標記", "意思"], [
+    ["Verified", "官方統計或可公開查核"],
+    ["Interested-party", "來源有利害關係；只當對照或上限"],
+    ["Derived", "由其他數字換算；強度不高於換算所用的輸入"],
+    ["Analogy／Assumed", "由可比對象估計／無實證依據；只給區間，不當點值，不得作主指標"],
+    ["藍字／黑字／綠字", "輸入／同頁公式／跨頁或快照連結"],
+])
+
+# ---------------------------------------------------------------- Bridge（先建，In 會引用其名稱）
+s = Sheet("Bridge", [22, 44, 14, 16, 26, 16, 46, 60])
+s.title("Bridge｜對帳橋", "上半是原始輸入（藍字）；下半是席位橋與金額橋（公式）。In 頁的衍生指標由這裡的名稱計算。")
+rows = [[b["name"], b["說明"], num(b["值"]), b["單位"], b["期間"], b["標記"], b["備註"], b["網址"]] for b in bri]
+r1, r2 = s.table("原始輸入", ["名稱", "說明", "值", "單位", "期間", "標記", "備註", "網址"], rows, fmts=[None, None, "#,##0.###", None, None, None, None, None])
+BR_ROWS = (r1, r2)
+for i, b in enumerate(bri):
+    define(b["name"], f"Bridge!$C${r1 + i}")
+s.table("席位橋（逐家做；此處以 Copilot 示範）", ["項目", "算式", "值", "單位", "標記", "讀法"], [
+    ["席位附加率", "付費席位 ÷ 商用席位", "=BR_CopilotSeats/BR_M365Seats", "%", "Derived", "分母為 2026-01 揭露值，期間與分子不同"],
+    ["營收上限", "席位 × 牌價 × 12", "=BR_CopilotSeats*BR_CopilotPx*12/1000", "十億美元", "Derived", "上限：實收因折扣與組合方案較低；牌價未查證"],
+    ["席位季增", "本季 ÷ 前一季 − 1", "=BR_CopilotSeats/BR_CopilotSeatsPrev-1", "%", "Derived", ""],
+], fmts=[None, None, "0.0%;-0.0%", None, None, None])
+ws = s.ws
+ws.cell(s.r - 3, 3).number_format = "0.0"
+s.table("金額橋（需求側支出 對 供給側營收）", ["項目", "算式", "值", "單位", "標記", "讀法"], [
+    ["需求側：企業 AI 支出", "Menlo 年化", "=BR_Menlo", "十億美元", "Interested-party", "原文為問卷加由下而上模型（輸入含公開財報與第三方報告）；若輸入含供應商營收，與供給側「相符」就不是獨立驗證"],
+    ["其中應用層占比", "應用層 ÷ 全部", "=BR_MenloApp/BR_Menlo", "%", "Derived", ""],
+    ["年增倍數", "本年 ÷ 前一年", "=BR_Menlo/BR_MenloPrev", "倍", "Derived", "前一年為回溯值"],
+    ["獨立路徑數", "", 1, "條", "", "要成為驗證，需求側須改用獨立來源（例如每員工支出 × 企業數與員工數）；目前沒有"],
+], fmts=[None, None, "#,##0.0", None, None, None])
+ws.cell(s.r - 4, 3).number_format = "0.0%"
+ws.cell(s.r - 2, 3).number_format = "0"
+
+# ---------------------------------------------------------------- In
+s = Sheet("In", [16, 8, 7, 44, 22, 34, 11, 9, 10, 20, 11, 20, 10, 8, 16, 14, 40, 12, 12, 46, 60])
+s.title("In｜指標登錄與最新讀數", "一列一個資料源。值為藍字者是輸入；黑／綠字是公式（由 Bridge 的原始輸入換算）。區間型讀數在「區間上緣」欄填上緣。")
+hdr = ["ID", "層", "端", "定義（分子 ÷ 分母）", "角色", "資料源", "最新值", "區間上緣", "單位", "期間", "前值", "前值期間", "變動", "方向", "標記", "乾淨程度", "查證狀態（2026-12-01）", "頻率", "起始", "口徑風險", "網址"]
+rows = []
+base = s.r + 2
+for i, d in enumerate(ind):
+    r = base + i
+    v = d["值"] if d["值"].startswith("=") else num(d["值"])
+    p = d["前值"] if d["前值"].startswith("=") else (num(d["前值"]) if d["前值"] != "" else None)
+    hi = num(d["區間上緣"]) if d["區間上緣"] != "" else None
+    rows.append([d["id"], d["層"], d["端"], d["定義"], d["角色"], d["資料源"], v, hi, d["單位"], d["期間"], p, d["前值期間"],
+                 f'=IF(K{r}="","—",G{r}-K{r})', f'=IF(K{r}="","—",IF(G{r}>K{r},"升",IF(G{r}<K{r},"降","平")))',
+                 d["標記"], d["乾淨程度"], d["查證"], d["頻率"], d["起始"], d["口徑風險"], d["網址"]])
+fm = [None] * 21
+fm[6] = fm[7] = fm[10] = "#,##0.00"
+fm[12] = "+#,##0.00;-#,##0.00;0.00"
+r1, r2 = s.table("指標", hdr, rows, fmts=fm)
+assert r1 == base
+IN_ROWS = (r1, r2)
+s.ws.freeze_panes = s.ws.cell(r1, 2)
+
+# ---------------------------------------------------------------- Defs
+s = Sheet("Defs", [8, 8, 30, 40, 40, 34, 46])
+s.title("Defs｜定義", "企業端與消費端按「誰付錢」切；AI 的範圍只算生成式 AI 與代理人，平台廣告的 AI 產品另列。")
+s.table("四層 × 兩端", ["層", "端", "名稱", "分子", "分母", "狀態", "說明"], [
+    ["觸及", "企業", "企業使用率", "期間內使用 AI 的企業數", "全體企業", "追蹤（主指標 BTOS）", "最乾淨但最不敏感：用過一次就算"],
+    ["觸及", "消費", "個人使用率", "期間內使用生成式 AI 的人", "成人或工作年齡人口", "追蹤（主指標 Pew 年度、聯準季度）", "活躍用戶數（公司自報）只當上限"],
+    ["強度", "企業", "工時滲透率", "有生成式 AI 輔助的工時", "就業者總工時", "追蹤（主指標 聯準工時）", "「輔助」不等於「完成」"],
+    ["強度", "消費", "付費轉換率", "付費訂閱數", "活躍用戶數", "追蹤（公司自報，量級）", "使用時間份額因需付費面板，暫不追蹤"],
+    ["金額", "企業", "AI 營收滲透率（供給側籃子）", "軟體公司 AI 產品年化營收或合約值", "該公司年化營收", "追蹤（逐家取財報；v0.1 只有 2 家）", "定義由揭露方決定，須維護口徑變動紀錄"],
+    ["金額", "消費", "平台 AI 廣告產品占比", "AI 全自動廣告產品營收", "平台廣告營收", "追蹤（Meta）", "AI 搜尋占查詢比因分母不揭露，暫不追蹤"],
+    ["回報", "企業", "節省工時占比", "受訪者自陳因 AI 節省的工時", "就業者總工時", "追蹤（主指標 聯準節省工時）", "2026-12-01 新增此層，用來檢驗閉環；可撤回"],
+    ["回報", "消費", "（無可追蹤指標）", "", "", "缺口", "消費者剩餘沒有公開的定期量測；以付費轉換與續訂間接觀察"],
+    ["替代", "企業", "席位流失", "既有軟體減少的席位數", "期初席位數", "觀察清單", "多數公司不揭露席位數（分不出來）；先補淨留存率與外包公司人數"],
+])
+s.table("乾淨程度判準（先寫定）", ["等級", "判準"], [
+    ["高", "官方或學術機構、抽樣有代表性、問法穩定四期以上"],
+    ["中", "真實交易或公司財報揭露，但樣本有偏或定義由揭露方決定"],
+    ["低", "口徑近期變動、單一利害方自報且無法查核、或樣本自選"],
+])
+
+# ---------------------------------------------------------------- Ladder
+s = Sheet("Ladder", [8, 8, 30, 12, 8, 30, 12, 8, 30, 12, 8, 34])
+s.title("Ladder｜階梯總表", "值與方向由 In 頁讀入。判讀規則：主指標與對照一方向一致才下結論；方向不同只報告分歧；主指標或對照缺可比前值時不下結論。")
+LAD = [
+    ("企業", "觸及", "E1_BTOS", "E1_EU", "E2_RAMP"),
+    ("企業", "強度", "E3_RPS_HRS", "E8_OR_AGENT", "E3_RPS_HRS_CM"),
+    ("企業", "金額", "E5_NOW", "E4_COPILOT", "E6_MENLO"),
+    ("企業", "回報", "R1_RPS_TS", "R2_MCK_EBIT", "R1_RPS_TS_CM"),
+    ("消費", "觸及", "C1_RPS_NW", "C1_PEW", "C2_CHATGPT"),
+    ("消費", "強度", "C4_PAID", "C4_TW", None),
+    ("消費", "金額", "C10_META", None, None),
+]
+rows = []
+base = s.r + 2
+for i, (end, layer, m, a, b) in enumerate(LAD):
+    r = base + i
+
+    def trio(iid):
+        if not iid:
+            return ["—", None, "—"]
+        return [f'={val(iid, "F")}&"（"&{val(iid, "J")}&"）"', f"={val(iid)}", f'={val(iid, "N")}']
+    judge = (f'=IF(E{r}="—","主指標缺可比前值，不下結論（對照方向："&H{r}&"、"&K{r}&"，僅供參考）",'
+             f'IF(H{r}="—","對照缺可比前值，不下結論",IF(E{r}=H{r},"一致："&E{r},"分歧：主指標"&E{r}&"、對照"&H{r}&"；只報告，不下結論")))')
+    rows.append([end, layer] + trio(m) + trio(a) + trio(b) + [judge])
+f9 = [None, None, None, "#,##0.00", None, None, "#,##0.00", None, None, "#,##0.00", None, None]
+r1, r2 = s.table("兩端 × 四層", ["端", "層", "主指標（期間）", "值", "方向", "對照一（期間）", "值", "方向", "對照二或同源分項（期間）", "值", "方向", "判讀"], rows, fmts=f9)
+LAD_ROWS = (r1, r2)
+s.note("單位見 In 頁；百分比型指標的值以「%」為單位（例如 5.31 表示 5.31%）。BTOS 為區間 17–20，表內顯示下緣。")
+s.note("方向是各指標自己最近一次可比變動（比較期間見 In 頁「前值期間」），同一列的指標比較期間不一定相同。第三組若與主指標出自同一調查（例如職業別分項），不是獨立路徑。")
+s.r += 1
+s.table("現況判讀（2026-12-01 寫定；讀數更新時須重寫）", ["問題", "能說的", "不能說的"], [
+    ["使用者跟得上嗎", "消費端：美國工作以外使用率年增（2025Q3 41.6 → 2026Q3 49.5）；含工作用途的整體使用率最新一季下降約 1 個百分點；Pew 前後問法不同，不完全可比。企業端：美國 AI 輔助工時占比 2026Q3 為 5.31，季比與年比都下降；公開 token 量（Google，2026-05 年比）與單一平台的代理人 token 占比（OpenRouter，2026-10 年比）大幅上升。token 成長遠快於美國工時占比。",
+     "兩者的關係。期間與範圍都不同（全球 token 對美國工時）；可能的解釋至少有代理人自動執行、嵌入式與免費使用、每任務推理 token 增加、社會吸收較慢，目前分不出來。單季下降也可能在抽樣誤差內。"],
+    ["花的錢拿得回來嗎", "節省工時以平均薪資評價後，要蓋過全部企業 AI 部署支出，實現率門檻見 Closure 頁。若間接投入為直接支出的 2 倍（假設，無實證），即使實現率 100% 也無法打平；間接投入倍數的打平門檻見 Closure 頁。McKinsey 2026 調查（利害方、自陳）：八成稱個人生產力提升，三成七稱 AI 對公司 EBIT 有貢獻，後者與一年前大致相同。",
+     "回報倍數的基準值。實現率與間接投入都沒有實證依據，合理範圍內結論會翻。個人層與公司層是同一調查的不同問題，不能直接比水準。"],
+])
+
+# ---------------------------------------------------------------- Closure
+s = Sheet("Closure", [44, 16, 16, 16, 16, 60])
+s.title("Closure｜閉環檢驗", "問題一：AI 越來越強，使用者跟得上嗎（能力與採用的落差）。問題二：花錢用 AI 拿得回值得的回報嗎（回報倍數與成立條件）。")
+r1, _ = s.table("A. 能力與採用的落差（同一年內的成長倍數）", ["項目", "本期", "一年前", "倍數", "標記", "讀法"], [
+    ["供給與用量：Google 全產品每月 token（未校準）", "=BR_GoogleTok", "=BR_GoogleTokPrev", "=B{r}/C{r}", "Interested-party→Derived", "未分層級、含免費與嵌入式使用；只看方向與量級"],
+    ["人頭：Gemini 應用程式月活躍用戶", "=BR_GeminiMAU", "=BR_GeminiMAUPrev", "=B{r}/C{r}", "Interested-party→Derived", "期間與 token 錯開約四個月"],
+    ["深度：美國 AI 輔助工時占比", f"={val('E3_RPS_HRS')}", 5.73, "=B{r}/C{r}", "Verified→Derived", "一年前為 2025Q3；最新一季較前一季下降"],
+    ["回報：美國 AI 節省工時占比", f"={val('R1_RPS_TS')}", 1.76, "=B{r}/C{r}", "Verified→Derived", "一年前為 2025Q3（FRED 2026-10-20 版 1.7559）"],
+], fmts=[None, "#,##0.00", "#,##0.00", '0.00"x"', None, None])
+A1 = r1
+for k in range(4):
+    for col in (2, 3, 4):
+        c = s.ws.cell(r1 + k, col)
+        if isinstance(c.value, str):
+            c.value = c.value.replace("{r}", str(r1 + k))
+r1, _ = s.table("落差倍數", ["項目", "值", "", "", "標記", "讀法"], [
+    ["token 成長 ÷ 人頭成長", f"=D{A1}/D{A1 + 1}", None, None, "Derived", "token 成長遠快於人頭成長；來源（代理人、嵌入式、推理 token 增加）分不出來"],
+    ["token 成長 ÷ 工時占比成長", f"=D{A1}/D{A1 + 2}", None, None, "Derived", "全球 token 對美國工時，範圍不同，只看量級"],
+], fmts=[None, '0.0"x"', None, None, None, None], key_rows=(1,))
+GAPR = r1
+s.note("判讀：公開 token 量一年數倍，美國人的 AI 輔助工時占比年比下降。至少有以下解釋，目前分不出來：代理人自動執行、嵌入式與免費使用（例如搜尋摘要）、每任務推理 token 增加、全球對美國的範圍差、社會吸收較慢。")
+s.r += 1
+
+r1, _ = s.table("B. 回報倍數：先看敏感度（美國；節省工時的價值 ÷ AI 投入）", ["輸入", "值", "單位", "", "標記", "說明"], [
+    ["節省工時占比 s", f"={val('R1_RPS_TS')}/100", "占總工時", None, "Verified（自陳）", "受訪者自陳，不是實測產出"],
+    ["美國薪資總額 W", "=BR_Wage", "十億美元／年", None, "Verified", "以薪資評價節省的工時"],
+    ["節省工時的薪資價值 V = s × W", "=B{a}*B{b}", "十億美元／年", None, "Derived", "以平均薪資評價、只含工時的毛額；不含非工時回報，不是上限"],
+    ["直接 AI 支出：只算應用層 S1", "=BR_MenloApp", "十億美元／年", None, "Interested-party", ""],
+    ["直接 AI 支出：全部企業 AI 部署 S2", "=BR_Menlo", "十億美元／年", None, "Interested-party", "含模型與基礎設施"],
+    ["含間接投入 S3 = S2 × k", "=BR_Menlo*BR_IndirectK", "十億美元／年", None, "Assumed", "k 為整合、驗證、人工複核等間接投入倍數；無實證依據"],
+], fmts=[None, "#,##0.0000", None, None, None, None])
+B1 = r1
+s.ws.cell(B1 + 2, 2).value = f"=B{B1}*B{B1 + 1}"
+for k in range(1, 6):
+    s.ws.cell(B1 + k, 2).number_format = "#,##0.0"
+rhos = [0.25, 0.5, 0.75, 1.0]
+rows = [[rho, f"=$A{{r}}*$B${B1 + 2}/$B${B1 + 3}", f"=$A{{r}}*$B${B1 + 2}/$B${B1 + 4}", f"=$A{{r}}*$B${B1 + 2}/$B${B1 + 5}", "Assumed（實現率）", "實現率＝節省的工時真正轉成產出或成本下降的比例；沒有公開量測，只給區間"] for rho in rhos]
+r1, r2 = s.table("回報倍數（列：實現率 ρ；欄：投入口徑）", ["實現率 ρ", "÷ S1 應用層", "÷ S2 全部", "÷ S3 含間接", "標記", "說明"], rows,
+                 fmts=["0%", '0.00"x"', '0.00"x"', '0.00"x"', None, None])
+for k in range(4):
+    for col in (2, 3, 4):
+        c = s.ws.cell(r1 + k, col)
+        c.value = c.value.replace("{r}", str(r1 + k))
+        c.font = f_calc
+GRID = (r1, r2)
+r1, _ = s.table("成立條件：回報 ≥ 投入時，實現率至少要多少", ["投入口徑", "打平實現率 ρ*", "", "", "標記", "讀法"], [
+    ["S1 應用層", f"=B{B1 + 3}/B{B1 + 2}", None, None, "Derived", ""],
+    ["S2 全部企業 AI 部署", f"=B{B1 + 4}/B{B1 + 2}", None, None, "Derived", "基準讀法"],
+    ["S3 含間接投入", f"=B{B1 + 5}/B{B1 + 2}", None, None, "Derived（含 Assumed）", "大於 100% 表示在此假設下單靠節省工時無法打平"],
+    ["間接投入倍數 k 的打平門檻（實現率 100%）", f"=B{B1 + 2}/B{B1 + 4}", None, None, "Derived", "k 低於此值時，實現率 100% 仍可打平；k 沒有實證依據"],
+], fmts=[None, "0%", None, None, None, None], key_rows=(1,))
+BE = r1
+s.ws.cell(BE + 3, 2).number_format = '0.00"x"'
+s.note("這張表不給基準倍數：實現率與間接投入都沒有實證依據，合理範圍內倍數由遠低於 1 到高於 1，結論會翻。能說的只有成立條件。")
+s.note("不含：營收增加、品質提升等非工時回報（會使回報被低估）；免費與個人自費工具（會使投入被低估）。Menlo 的市場規模是美國或全球，原文未寫（分不出來）；若為全球，美國薪資對全球支出會使倍數被低估。")
+s.r += 1
+
+def tsv(iid, per):
+    return next(float(t["值"]) for t in ts if t["id"] == iid and t["期間"] == per)
+
+
+occ = [("全體就業者", "R1_RPS_TS", "E3_RPS_HRS"), ("電腦與數學職業（可驗證領域）", "R1_RPS_TS_CM", "E3_RPS_HRS_CM"), ("管理職業", "R1_RPS_TS_MG", None), ("商業與財務職業", "R1_RPS_TS_BF", None)]
+rows = [[lab, tsv(a, "2026Q2"), tsv(a, "2026Q3"), "=B{r}/B{a}", "=C{r}/C{a}", tsv(h, "2026Q2") if h else None] for lab, a, h in occ]
+r1, _ = s.table("C. 可驗證領域對照（同一調查的職業別分項；值取自 TS 頁）", ["職業群", "節省工時 2026Q2", "節省工時 2026Q3", "對全體倍數 Q2", "對全體倍數 Q3", "輔助工時 2026Q2"], rows,
+                fmts=[None, "0.00", "0.00", '0.00"x"', '0.00"x"', "0.00"])
+for k in range(4):
+    for col in (4, 5):
+        c = s.ws.cell(r1 + k, col)
+        c.value = c.value.replace("{r}", str(r1 + k)).replace("{a}", str(r1))
+CV = r1
+s.note("判讀：電腦與數學職業對全體的倍數 2026Q2 與 2026Q3 不同，管理職業 2026Q3 反而最高；職業別樣本小、單季波動大。能說的是自陳的節省工時並不只集中在可驗證領域；自陳節省不等於可稽核的損益。")
+s.r += 1
+
+s.table("D. 企業層的回報調查（全部有利害關係，只作對照）", ["指標", "值", "單位", "前值", "標記", "讀法"], [
+    ["回答「AI 對公司 EBIT 有貢獻」", f"={val('R2_MCK_EBIT')}", "%", f"={val('R2_MCK_EBIT', 'K')}", "Interested-party", "原文：與一年前大致相同（前值由此推得，非原文數字）"],
+    ["AI 高績效者（EBIT 至少 5% 來自 AI）", f"={val('R2_MCK_HP')}", "%", f"={val('R2_MCK_HP', 'K')}", "Interested-party", "持平"],
+    ["回答「AI 提升了我個人生產力」", f"={val('R2_MCK_IND')}", "%", None, "Interested-party", "與上一列是同一調查的不同問題，不能直接比水準"],
+    ["每投入 1 美元回收（早期採用者、有量化者）", f"={val('R3_OMDIA')}", "美元", None, "Interested-party", "樣本偏向成功者，屬高端"],
+], fmts=[None, "0.00", None, "0.00", None, None])
+
+# ---------------------------------------------------------------- TokCal
+s = Sheet("TokCal", [40, 14, 14, 14, 14, 14, 50])
+s.title("TokCal｜token 層級校準與 token 橋試算", f"只量測，不進帳。層級與任務參數唯讀自 Tokenomics：{TKV}。")
+tiers = ["Luna", "Terra", "Sol", "Astra"]
+rows = []
+base = s.r + 2
+for i, t in enumerate(tiers):
+    r = base + i
+    rows.append([t, TKI[f"IF_PriceRef_{t}"]["values"], f"=B{r}/$B${base + 2}", TKI[f"IF_MixPaid_{t}"]["values"], TKI[f"IF_MixFree_{t}"]["values"],
+                 f"=D{r}*(1-$B${base + 5})+E{r}*$B${base + 5}", "參考請求混合有效單價；IFC_Conf＝B（情境、相對比較）"])
+rows.append(["合計／加權 Sol 當量係數", None, None, f"=SUMPRODUCT(D{base}:D{base + 3},$C{base}:$C{base + 3})", f"=SUMPRODUCT(E{base}:E{base + 3},$C{base}:$C{base + 3})",
+             f"=SUMPRODUCT(F{base}:F{base + 3},$C{base}:$C{base + 3})", "1 個混合 token 相當於幾個 Sol token（以價格比為品質權重）"])
+rows.append(["免費占服務 IF_FreeShare", TKI["IF_FreeShare"]["values"], None, None, None, None, "第 0 層參考值；IFC_Conf＝B"])
+r1, r2 = s.table("1. 層級校準：以 Sol 為基準的當量係數（價格比）", ["層級", "IF_PriceRef（$/M）", "對 Sol 的價格比", "付費組合 IF_MixPaid", "免費組合 IF_MixFree", "加權組合", "說明"], rows,
+                 fonts=[None, f_link, None, f_link, f_link, None, None], fmts=[None, "0.0000", "0.000", "0.00", "0.00", "0.000", None], key_rows=(4,))
+assert r1 == base
+T1 = base
+s.note("校準基礎採價格比（市場對品質的定價）。另一種基礎是任務成功率比（見第 3 段的列），兩者差距本身就是不確定性。組合比例是 OpenAI 口徑，套到其他供應商屬 Analogy。")
+s.r += 1
+
+tasks = ["一般聊天", "推理聊天", "單代理（工具迴圈）", "多代理研究", "Coding agent（長程）"]
+fr, ca, de, ln = (TKI[k]["values"] for k in ("IF_TaskTokFresh", "IF_TaskTokCached", "IF_TaskTokDec", "IF_TaskLen"))
+su = {t: TKI[f"IF_TaskSucc_{t}"]["values"] for t in tiers}
+rows = []
+base = s.r + 2
+for i, t in enumerate(tasks):
+    r = base + i
+    rows.append([t, f"={fr[i]}+{ca[i]}+{de[i]}", ln[i], su["Sol"][i], f"=B{r}/D{r}/C{r}", su["Luna"][i] / su["Sol"][i], "每次嘗試 token＝新鮮輸入＋快取輸入＋decode；任務 token 數 IFC_Conf＝B"])
+r1, r2 = s.table("2. 任務參數：每個「人類等效工時」要多少 Sol token", ["任務型態", "每次嘗試 token", "人類完成時間（小時）", "Sol 成功率", "每成功等效工時的 token", "Luna 對 Sol 成功率比", "說明"], rows,
+                 fonts=[None, f_link, f_link, f_link, None, f_link, None], fmts=[None, "#,##0", "0.00", "0.000", "#,##0", "0.00", None])
+T2 = base
+s.note("第 6 欄是另一種品質校準基礎（成功率比）：一般聊天時 Luna 接近 Sol，長程任務時不到一半；價格比則固定約 0.05。任務越長，兩種基礎差越多。")
+s.r += 1
+
+r1, _ = s.table("3. token 橋試算：某一筆公開 token 量相當於多少知識工作工時", ["輸入", "值", "單位", "", "", "標記", "說明"], [
+    ["公開 token 量（Google 全產品，每月）", "=BR_GoogleTok", "兆 token／月", None, None, "Interested-party", "未校準、未分層級；含搜尋摘要等嵌入式與免費使用"],
+    ["知識工作總工時（全球，每月）基準", "=BR_KWHours", "十億小時／月", None, None, "Assumed", "區間 96–192"],
+], fmts=[None, "#,##0", None, None, None, None, None])
+T3 = r1
+mixes = [("未校準（全部當 Sol）", "1"), ("付費組合", f"$D${T1 + 4}"), ("加權組合", f"$F${T1 + 4}"), ("免費組合", f"$E${T1 + 4}")]
+rows = []
+base = s.r + 2
+for i, t in enumerate(tasks):
+    r = base + i
+    rows.append([t] + [f"=$B${T3}*1000*{k}/$E${T2 + i}/$B${T3 + 1}" for _, k in mixes] + [None, "token（兆→十億）× Sol 當量係數 ÷ 每等效工時 token ÷ 總工時"])
+r1, r2 = s.table("AI 等效工時 ÷ 知識工作總工時（列：假設全部是該任務型態；欄：層級組合）", ["任務型態"] + [m for m, _ in mixes] + ["", "算式"], rows,
+                 fmts=[None, "0.0%", "0.0%", "0.0%", "0.0%", None, None])
+T4 = (r1, r2)
+r1, _ = s.table("試算結論", ["項目", "值", "", "", "", "標記", "讀法"], [
+    ["最低讀數（含工時假設高端）", f"=MIN(B{T4[0]}:E{T4[1]})*BR_KWHours/BR_KWHoursHi", None, None, None, "Derived（含 Assumed）", "上表最低值，再換用工時區間高端"],
+    ["最高讀數（含工時假設低端）", f"=MAX(B{T4[0]}:E{T4[1]})*BR_KWHours/BR_KWHoursLo", None, None, None, "Derived（含 Assumed）", "上表最高值，再換用工時區間低端；超過 100% 表示該組合不可能成立"],
+    ["最高 ÷ 最低", f"=B{{r}}/B{{q}}", None, None, None, "Derived", "區間寬度（層級、任務型態、工時假設三者合計）"],
+    ["其中單是層級校準造成的倍數", f"=$D${T1 + 4}/$E${T1 + 4}", None, None, None, "Derived", "付費組合係數 ÷ 免費組合係數：不校準層級，token 量可差這麼多倍"],
+], fmts=[None, "0.0%", None, None, None, None, None], key_rows=(2, 3))
+s.ws.cell(r1 + 2, 2).value = f"=B{r1 + 1}/B{r1}"
+s.ws.cell(r1 + 2, 2).number_format = '#,##0"x"'
+s.ws.cell(r1 + 3, 2).number_format = '0.0"x"'
+T5 = r1
+s.note("結論：最高與最低讀數相差近百倍（見上表；只含層級與任務型態時約 48 倍），token 換等效工時目前不能當上游對帳點。要可用，必須先有三個輸入：該筆 token 的層級組合、任務型態組合、免費與嵌入式占比。這三項權威在 AI供應鏈。")
+
+# ---------------------------------------------------------------- Axis
+s = Sheet("Axis", [10, 22, 34, 44, 40, 40])
+s.title("Axis｜分類軸", "主軸是營收單位五原型（repo software_ai/unit_economics/）；次產業保留為標籤。每個原型對應一個要看的滲透指標。")
+s.table("五原型 × 滲透指標", ["原型", "營收單位", "滲透率上升時營收怎麼動", "對應的滲透指標", "本檔現有資料", "缺的輸入"], [
+    ["S", "按席位", "人頭被替代則席位下降；AI 附加則單價上升", "該職能的 AI 工時占比 → 席位附加率、席位流失", "E3（全體與電腦數學職業）、E4 Copilot 附加率", "各職能工時占比（聯準有職業別序列，尚未全取）；公司層級席位數"],
+    ["L", "按人力（IT 服務、外包）", "交付工時被自動化，價格保留率決定營收", "企業端強度（輔助工時、節省工時）", "E3、R1", "外包公司人數與每人營收"],
+    ["A", "按廣告", "AI 提升轉換則受益；查詢被 AI 分流則受損", "平台 AI 廣告產品占比（暫代）", "C10 Meta", "AI 回答占搜尋查詢比（Google 不揭露；第三方點擊流未查）"],
+    ["U", "按用量", "代理人工作負載使用量上升", "代理人 token 占比、Sol 當量 token 量", "E8 OpenRouter（單一平台）", "各公司揭露的 token 或用量（送 AI供應鏈 登錄）"],
+    ["P", "按防護範圍", "代理身分數增加則防護面積擴大", "待定", "無", "AI 代理數量或攻擊面的公開計數（分不出來）"],
+])
+s.table("附加軸與量測欄", ["編號", "軸", "分級", "判斷依據", "用途", "狀態"], [
+    ["附一", "被直接替代風險", "高／中／低", "是否掌握紀錄與流程；所服務的工作是否容易被模型直接完成", "與原型並列，回答「會不會被模型取代」", "v0.2 併入 AI 軟體地圖並列版"],
+    ["量一", "AI 營收滲透階段", "<1%／1–5%／5–15%／>15%", "公司揭露（金額層籃子）", "量測結果，隨財報移動", "v0.1 只有 2 家"],
+    ["量二", "推論成本吸收能力", "毛利率、推論成本占營收成本比", "財報；多數公司不揭露", "量測結果", "缺口"],
+])
+
+# ---------------------------------------------------------------- TS
+s = Sheet("TS", [18, 40, 16, 12, 16, 16, 50])
+s.title("TS｜時間序列", "長表；一列一個觀測值。")
+s.table("觀測值", ["ID", "序列", "期間", "值", "單位", "標記", "來源"], [[t["id"], t["序列"], t["期間"], num(t["值"]), t["單位"], t["標記"], t["來源"]] for t in ts],
+        fmts=[None, None, None, "#,##0.00", None, None, None])
+
+# ---------------------------------------------------------------- Gaps
+s = Sheet("Gaps", [34, 50, 22, 12, 50])
+s.title("Gaps｜缺口、沒查的題目、重判條件")
+s.table("優先補的缺口", ["缺口", "缺的輸入", "性質", "優先", "下一步"], [
+    ["職能別工時與節省工時", "聯準即時人口調查的職業別序列（已取 3 個職業群，其餘未取）", "沒找到（資料存在，未全取）", "一", "取全部職業群，對應到 S、L 原型"],
+    ["替代面的間接量", "軟體公司淨留存率；上市 IT 外包公司人數與每人營收", "沒找到", "一", "由個股模型的財報資料彙整"],
+    ["韓國、印度官方使用率", "兩國最新年度個人與企業 AI 使用率", "沒找到", "一", "亞太基金需要；多為免費官方資料"],
+    ["企業金額的獨立路徑", "不靠供應商自報的企業 AI 支出；軟體與 IT 支出分母", "沒找到", "二", "Ramp 每員工支出 × 企業數與員工數"],
+    ["應用公司的推論成本", "逐家推論成本占營收成本比", "分不出來（多數不揭露）", "二", "只能由單位經濟模型反推區間"],
+    ["實現率", "節省的工時轉成產出或成本下降的比例", "分不出來（無公開量測）", "二", "以產業別生產力與節省工時的相關（聯準文章有做）作間接證據"],
+    ["AI 回答占搜尋查詢比", "第三方點擊流或瀏覽面板", "沒找到（Google 自身資料分不出來）", "三", "廣告原型暫用 Meta 占比"],
+    ["代理人部署量", "具代表性的代理人數或執行次數", "分不出來", "三", "只有單一平台的 token 占比"],
+    ["抽樣誤差", "聯準調查與 BTOS 的標準誤", "沒找到", "三", "判斷最新一季下降是否為雜訊"],
+])
+s.table("重判條件（出現時回來改本檔）", ["編號", "條件", "現況", "影響", ""], [
+    ["1", "歐盟 2026 年企業 AI 使用率年增低於 3 個百分點", "待發布（預定 2026-12）", "「企業觸及仍快速上升」要改寫", None],
+    ["2", "BTOS 再改問法，或微軟擴散報告改口徑後美國數字跳升超過 5 個百分點", "未發生", "觸及層主指標重選", None],
+    ["3", "微軟停止揭露 Copilot 席位，或組合方案占席位過半", "未發生", "席位附加率作廢，改用營收", None],
+    ["4", "兩家以上大型軟體公司揭露席位數淨減少", "未發生", "席位流失由觀察清單升為正式指標", None],
+    ["5", "工時滲透率連兩季不升而 token 仍倍增", "已出現一季下降（2026Q3 5.31，前一季 6.27）；2026Q4 仍低於 6.27 即觸發", "觸發時提高用量原型權重；成因仍須代理人部署量佐證", None],
+    ["6", "打平實現率（S2 口徑）降到 50% 以下，或企業層 EBIT 貢獻占比明顯上升", "打平實現率見 Closure；EBIT 貢獻占比持平", "「未閉環」的判讀要改", None],
+])
+s.table("停損點", ["題目", "決定", "", "", ""], [
+    ["觸及層再找更多來源", "停。口徑差約 3 倍已知，新來源改變結論的機率低；研究時間放在金額層籃子、回報層與替代面。整體使用率若連兩季下降則重開", None, None, None],
+])
+
+# ---------------------------------------------------------------- Decisions
+s = Sheet("Decisions", [6, 30, 54, 50])
+s.title("Decisions｜決策紀錄", "決策者：專案負責人，2026-12-01。七題皆採建議預設；依據為兩版定義的匿名比對。")
+s.table("定義與追蹤", ["編號", "題目", "決定", "理由"], [
+    [1, "定義架構", "三層（觸及、強度、金額），企業與消費各一組；替代只列觀察清單", "三層是兩版共識；替代層沒有可追蹤資料"],
+    [2, "企業端與消費端怎麼切", "按誰付錢", "直接對到軟體公司營收"],
+    [3, "Ramp 與 Anthropic 指數的地位", "Ramp 當第二路徑；Anthropic 指數當背景參考", "都是單一利害方資料"],
+    [4, "消費端觸及的主指標", "官方調查為主（Pew 年度、聯準季度）；公司自報的活躍用戶只當上限", "活躍用戶由公司自選時點揭露"],
+    [5, "上下游怎麼對帳", "金額橋與席位橋；滲透率不進帳。token 換等效工時先做只量測的試算", "token 成長遠快於人頭成長，來源分不出來；試算見 TokCal"],
+    [6, "分類軸", "五原型為主軸，加替代風險軸與兩個量測欄；次產業留作標籤；先並列一版", "五原型已在 repo"],
+    [7, "優先補的缺口", "職能別工時、替代面間接量、韓國與印度官方使用率", "見 Gaps"],
+])
+s.table("本版另外做的事（建置者決定，可撤回）", ["編號", "項目", "內容", "理由"], [
+    ["a", "新增「回報」層與 Closure 頁", "節省工時、企業層回報調查、回報倍數的成立條件", "三層只量採用與投入，量不到回報；要檢驗閉環必須有這一層"],
+    ["b", "token 層級校準採價格比", "以 Tokenomics IF_PriceRef 對 Sol 的比當品質權重；成功率比並列", "價格比可直接由快照計算；是否改用其他基礎待專案負責人決定"],
+    ["c", "不另開 repo", "放在 company-models 的 software_ai/adoptonomics/；網頁發布到站上 software_ai/adoptonomics/", "沿用路徑歸屬、CI、Tokenomics 取數工具與既有發布流程"],
+])
+
+# ---------------------------------------------------------------- Checks
+s = Sheet("Checks", [8, 60, 16, 12, 50])
+s.title("Checks｜核對", "全部以公式計算；結果欄為 OK 或 NG。")
+i1, i2 = IN_ROWS
+b1, b2 = BR_ROWS
+tags = '{"Verified","Interested-party","Derived","Analogy","Assumed"}'
+chk = [
+    ["K1", "In：每列都有標記，且是五種之一", f"=SUMPRODUCT(--ISNUMBER(MATCH(In!O{i1}:O{i2},{tags},0)))", f"=ROWS(In!O{i1}:O{i2})", "標記數＝列數"],
+    ["K2", "In：每列都有網址", f'=COUNTIF(In!U{i1}:U{i2},"http*")', f"=ROWS(In!U{i1}:U{i2})", ""],
+    ["K3", "In：Analogy 或 Assumed 不得作主指標", f'=SUMPRODUCT((LEFT(In!E{i1}:E{i2},3)="主指標")*((In!O{i1}:O{i2}="Assumed")+(In!O{i1}:O{i2}="Analogy")))', 0, ""],
+    ["K4", "In：最新值都是數字", f"=COUNT(In!G{i1}:G{i2})", f"=ROWS(In!G{i1}:G{i2})", ""],
+    ["K5", "In：ID 不重複", f"=SUMPRODUCT(1/COUNTIF(In!A{i1}:A{i2},In!A{i1}:A{i2}))", f"=ROWS(In!A{i1}:A{i2})", ""],
+    ["K6", "Ladder：值欄沒有錯誤", f"=SUMPRODUCT(--ISERROR(Ladder!D{LAD_ROWS[0]}:K{LAD_ROWS[1]}))", 0, ""],
+    ["K7", "TokCal：付費組合合計 1", f"=ROUND(SUM(TokCal!D{T1}:D{T1 + 3}),6)", 1, "四層級合計"],
+    ["K8", "TokCal：免費組合合計 1", f"=ROUND(SUM(TokCal!E{T1}:E{T1 + 3}),6)", 1, ""],
+    ["K9", "TokCal：Sol 對 Sol 的價格比為 1", f"=TokCal!C{T1 + 2}", 1, ""],
+    ["K10", "Bridge：原始輸入都是數字", f"=COUNT(Bridge!C{b1}:C{b2})", f"=ROWS(Bridge!C{b1}:C{b2})", ""],
+    ["K11", "Closure：回報倍數格為正數", f"=COUNTIF(Closure!B{GRID[0]}:D{GRID[1]},\">0\")", 12, "4 × 3"],
+    ["K12", "Closure：打平實現率與倍數互為倒數（S2、ρ＝100%）", f"=ROUND(Closure!B{BE + 1}*Closure!C{GRID[1]},6)", 1, "防空轉"],
+]
+rows = [c[:4] + [f'=IF(C{s.r + 2 + i}=D{s.r + 2 + i},"OK","NG")'] + [c[4]] for i, c in enumerate(chk)]
+r1, r2 = s.table("核對項", ["編號", "項目", "實際", "應為", "結果", "說明"], rows, fmts=[None, None, "0.######", "0.######", None, None])
+s.ws.column_dimensions["F"].width = 30
+s.r += 0
+s.table("彙總", ["項目", "值", "", "", ""], [
+    ["核對項數", f"=ROWS(E{r1}:E{r2})", None, None, None],
+    ["NG 數", f'=COUNTIF(E{r1}:E{r2},"NG")', None, None, None],
+])
+define("CHK_Total", f"Checks!$B${s.r - 3}")
+define("CHK_NG", f"Checks!$B${s.r - 2}")
+
+# ---------------------------------------------------------------- 具名範圍（HTML 與核對程式取用）
+define("OUT_TokGrowth", f"Closure!$D${A1}")
+define("OUT_GapTokVsHours", f"Closure!$B${GAPR + 1}")
+define("OUT_GapTokVsUsers", f"Closure!$B${GAPR}")
+define("OUT_SavedValue", f"Closure!$B${B1 + 2}")
+define("OUT_BreakevenS1", f"Closure!$B${BE}")
+define("OUT_BreakevenS2", f"Closure!$B${BE + 1}")
+define("OUT_BreakevenS3", f"Closure!$B${BE + 2}")
+define("OUT_CMvsAllQ2", f"Closure!$D${CV + 1}")
+define("OUT_CMvsAllQ3", f"Closure!$E${CV + 1}")
+define("OUT_MGvsAllQ3", f"Closure!$E${CV + 2}")
+define("OUT_BreakevenK", f"Closure!$B${BE + 3}")
+define("OUT_TokMin", f"TokCal!$B${T5}")
+define("OUT_TokMax", f"TokCal!$B${T5 + 1}")
+define("OUT_TokSpread", f"TokCal!$B${T5 + 2}")
+define("OUT_TierSpread", f"TokCal!$B${T5 + 3}")
+define("OUT_SolEqPaid", f"TokCal!$D${T1 + 4}")
+define("OUT_SolEqFree", f"TokCal!$E${T1 + 4}")
+define("OUT_SolEqMix", f"TokCal!$F${T1 + 4}")
+
+# ---------------------------------------------------------------- _layout（供 HTML 讀；隱藏）
+ws = wb.create_sheet("_layout")
+ws.append(["sheet", "kind", "r1", "r2", "ncols", "title"])
+for row in LAYOUT:
+    ws.append(list(row))
+ws.sheet_state = "hidden"
+
+order = ["README", "Ladder", "Defs", "In", "Bridge", "Closure", "TokCal", "Axis", "TS", "Gaps", "Decisions", "Checks", "_layout"]
+wb._sheets = [wb[n] for n in order]
+OUT.parent.mkdir(exist_ok=True)
+for old in OUT.parent.glob("*.xlsx"):
+    old.unlink()
+wb.save(OUT)
+
+# ---------------------------------------------------------------- LibreOffice 重算並存回
+soffice = shutil.which("soffice") or shutil.which("libreoffice")
+if not soffice:
+    sys.exit("找不到 soffice：無法重算。請安裝 LibreOffice 後重跑。")
+tmp = tempfile.mkdtemp()
+subprocess.run([soffice, "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", tmp, str(OUT)],
+               check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180,
+               env={**os.environ, "HOME": tmp})
+shutil.move(os.path.join(tmp, OUT.name), OUT)
+shutil.rmtree(tmp, ignore_errors=True)
+print("已建置並重算：", OUT.relative_to(HERE.parent.parent))
+rc = subprocess.run([sys.executable, str(HERE / "check_adoptonomics.py"), str(OUT)]).returncode
+sys.exit(rc)
