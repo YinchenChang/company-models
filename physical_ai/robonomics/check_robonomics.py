@@ -57,6 +57,11 @@ def main():
            "RB_B_ScrewRatio_2032": t32 * d["Q_PRS_SCN"] / d["SCREW_UNITS_2032"],
            "RB_C_ScrewRatio_2030": float(tc[hdr.index("FY2030")]) * dl["Q_PRS_SCN"] / dl["SCREW_UNITS_2030"],
            "RB_B_HarmRatio_2032": t32 * d["Q_ROTARY"] / d["HARM_UNITS_2032"]}
+    l6 = load_workbook(last("lines/components"), data_only=True)["情境"]
+    l2a = {r[0]: r[4] for r in load_workbook(last("lines/industrial_robot"), data_only=True)["下游取數"].iter_rows(values_only=True) if isinstance(r[0], str)}
+    exp["RB_B_HarmHumShare_2030"] = d["HARM_UNITS_2030"] / (d["HARM_UNITS_2030"] + l2a["IR.red.hd.units.2030.base"])
+    prs = [r for r in l6.iter_rows(values_only=True) if r[0] == "PRS" and r[2] == "基準"][1]  # 第二個＝需求量（萬根）
+    exp["RB_B_L6vsL2b_2030"] = prs[7] * 1e4 / d["SCREW_UNITS_2030"]
     for k, v in exp.items():
         got = name(wb, k)
         if not isinstance(got, (int, float)) or abs(got - v) > 1e-9 * max(1, abs(v)):

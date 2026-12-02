@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
-"""線 6 共用零組件單位經濟 v0.1 — build script.
+"""線 6 共用零組件單位經濟 v0.2 — build script.
 
 核心等式：零組件需求量(c, y) = Σ_line 出貨量(line, y) × 每台用量(c, line)
           市場規模(c, y)   = Σ_line 出貨量 × 用量 × 價格乘數(c, line) × 單價(c, y)
           單價(c, y)       = 2026 單價 × (1 − 年降幅)^(y − 2026)
           稼動(c, y)       = 需求量 ÷ 產能（只對有產能資料的零組件）
 
-輸出：dist/20261116_共用零組件單位經濟_v0.1.xlsx（全部公式，LibreOffice 重算後 0 錯誤）
+v0.2：人形（出貨、絲杠與諧波需求）改讀線 2b；工業機器人（裝機、RV 與諧波需求）改讀線 2a；Robotaxi 美國新增車輛改讀線 1a。
+輸出：dist/20261202_共用零組件單位經濟_v0.2.xlsx（全部公式，LibreOffice 重算後 0 錯誤）
 用法：python3 build_components.py [--recalc]
 """
-import os, sys, subprocess, shutil
+import glob, os, sys, subprocess, shutil
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "dist", "20261116_共用零組件單位經濟_v0.1.xlsx")
+VERSION = "v0.2"
+DATE = "20261202"
+OUT = os.path.join(HERE, "dist", f"{DATE}_共用零組件單位經濟_{VERSION}.xlsx")
+LINES_DIR = os.path.dirname(HERE)  # physical_ai/lines
 
 BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
@@ -26,6 +30,69 @@ WRAP = Alignment(wrap_text=True, vertical="top")
 YEARS = list(range(2026, 2033))
 SC = ["低", "基準", "高"]
 FW = "線框架"  # 出處前綴
+
+# ---------------------------------------------------------------- 讀其他線的現行成品（v0.2）
+def _last(d):
+    fs = sorted(glob.glob(os.path.join(LINES_DIR, d, "dist", "*.xlsx")))
+    if not fs:
+        raise FileNotFoundError(d)
+    return fs[-1]
+
+
+def read_lines():
+    """回傳 (X, FILES)。X[key][(s, y)]：s＝0 低、1 基準、2 高；y＝2026..2032。台數與顆數都換成「萬」。"""
+    yrs = list(range(2026, 2033))
+    X, F = {}, {}
+    # 線 2b 人形
+    f = _last("humanoid"); F["2b"] = os.path.basename(f)
+    ds = {r[0]: (r[2], r[3], r[4]) for r in openpyxl.load_workbook(f, data_only=True)["下游取數"].iter_rows(values_only=True)
+          if isinstance(r[0], str) and isinstance(r[3], (int, float))}
+    if "Q_PRS_SCN" not in ds:
+        sys.exit("停止：線 2b 成品不是 v0.4 以後的版本（缺 Q_PRS_SCN）")
+    for key, code in (("HUM_SHIP", "SHIP"), ("HUM_PRS", "SCREW_UNITS"), ("HUM_HR", "HARM_UNITS")):
+        X[key] = {(s_, y): ds[f"{code}_{y}"][s_] / 1e4 for s_ in range(3) for y in yrs}
+    # 線 2a 工業機器人（下游取數以 ID 取數）
+    f = _last("industrial_robot"); F["2a"] = os.path.basename(f)
+    ids = {r[0]: r[4] for r in openpyxl.load_workbook(f, data_only=True)["下游取數"].iter_rows(values_only=True)
+           if isinstance(r[0], str) and r[0].startswith("IR.") and isinstance(r[4], (int, float))}
+    for key, code, div in (("IND_TRAD", "IR.inst.trad", 1e4), ("COB", "IR.inst.cobot", 1e4), ("IND_RV", "IR.red.rv.units", 1e4),
+                           ("HD_ALL", "IR.red.hd.units", 1e4), ("HD_COB", "IR.red.hd.cobot_units", 1e4),
+                           ("RV_MKT_2A", "IR.red.rv.mkt", 1), ("HD_MKT_2A", "IR.red.hd.mkt", 1)):
+        X[key] = {(s_, y): ids[f"{code}.{y}.{('lo', 'base', 'hi')[s_]}"] / div for s_ in range(3) for y in yrs}
+    # 線 1a Robotaxi：情境頁「年新增車輛需求（擴車＋汰換）」，三個區塊依序為低、基準、高；2026 年線 1a 未提供
+    f = _last("robotaxi"); F["1a"] = os.path.basename(f)
+    wb1 = openpyxl.load_workbook(f, data_only=True)
+    ws = wb1["情境"]
+    hdr1 = [c for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+    rows = [r for r in ws.iter_rows(values_only=True) if r[0] == "年新增車輛需求（擴車＋汰換）"]
+    if len(rows) != 3:
+        sys.exit("停止：線 1a 情境頁找不到三個情境的年新增車輛需求")
+    X["RT_US"] = {(s_, y): rows[s_][hdr1.index(y)] / 1e4 for s_ in range(3) for y in yrs if y >= 2027}
+    d1 = {r[0]: (r[2], r[3], r[4]) for r in wb1["下游取數"].iter_rows(values_only=True) if isinstance(r[0], str)}
+    for y in (2027, 2030):  # 以下游取數頁核對區塊順序
+        for s_ in range(3):
+            if abs(X["RT_US"][(s_, y)] * 1e4 - d1[f"RT_VEH_ADDS_{y}"][s_]) > 1e-6:
+                sys.exit("停止：線 1a 情境頁的區塊順序與下游取數 RT_VEH_ADDS 不符")
+    return X, F
+
+
+X, XF = read_lines()
+# 讀入表：鍵, 名稱, 單位, 來源線, 來源位置
+XROWS = [
+    ("HUM_SHIP", "全球人形出貨", "萬台", "2b", "下游取數 SHIP_<年>"),
+    ("HUM_PRS", "人形用行星滾柱絲杠需求", "萬根", "2b", "下游取數 SCREW_UNITS_<年>"),
+    ("HUM_HR", "人形用諧波減速機需求", "萬顆", "2b", "下游取數 HARM_UNITS_<年>"),
+    ("IND_TRAD", "全球非協作工業機器人裝機", "萬台", "2a", "下游取數 IR.inst.trad"),
+    ("COB", "全球協作機器人裝機", "萬台", "2a", "下游取數 IR.inst.cobot"),
+    ("IND_RV", "工業機器人 RV 減速機需求（含替換係數）", "萬顆", "2a", "下游取數 IR.red.rv.units"),
+    ("HD_ALL", "工業機器人諧波減速機需求（含協作、含替換係數）", "萬顆", "2a", "下游取數 IR.red.hd.units"),
+    ("HD_COB", "其中協作拉動的諧波需求", "萬顆", "2a", "下游取數 IR.red.hd.cobot_units"),
+    ("RV_MKT_2A", "對照：工業 RV 市場（線 2a 均價口徑）", "百萬美元", "2a", "下游取數 IR.red.rv.mkt"),
+    ("HD_MKT_2A", "對照：工業諧波市場（線 2a 均價口徑）", "百萬美元", "2a", "下游取數 IR.red.hd.mkt"),
+    ("RT_US", "美國 Robotaxi 年新增車輛（2026 年線 1a 未提供）", "萬台", "1a", "情境頁「年新增車輛需求（擴車＋汰換）」"),
+]
+# 改讀線的（零組件, 線）：用量矩陣該格歸零，需求量直接取讀入值
+OVR_KEYS = [("PRS", "HUM"), ("HR", "HUM"), ("HR", "IND"), ("HR", "COB"), ("RV", "IND")]
 
 # ---------------------------------------------------------------- lines
 LINES = [  # key, 名稱, 所屬線
@@ -44,14 +111,12 @@ LK = [l[0] for l in LINES]
 # ---------------------------------------------------------------- drivers (anchors 2026 / 2030 / 2032, each low/base/high)
 # key, 名稱, 單位, kind(g=幾何插值, l=線性), [26L,26B,26H], [30L,30B,30H], [32L,32B,32H], 標記, 出處
 DRV = [
-    ("IND", "全球工業機器人裝機（含協作）", "萬台", "g", [62, 65.5, 68], [72, 83, 95], [75, 90, 110],
-     "2026 基準 [Interested-party] IFR 預測；2030/2032 [Assumed]",
-     "線2a 框架 §1：IFR 預測 2026 年 65.5 萬、2029 年 80.6 萬；2025 實績 60.3 萬 [Verified]。2030 基準 83 萬＝2029 值外推約 3%/年 [Assumed]"),
-    ("COBSH", "協作占工業機器人比重", "%", "l", [0.11, 0.11, 0.12], [0.11, 0.15, 0.20], [0.12, 0.17, 0.24],
-     "2026 [Verified] 2025 值延用；之後 [Assumed]", "線2a 框架 §3：IFR 2025 協作 6.6 萬台，占 11%"),
-    ("HUM", "全球人形機器人出貨", "萬台", "g", [3, 5, 7], [15, 50, 120], [30, 150, 350],
-     "2026 [Interested-party] TrendForce；2030/2032 [Assumed]",
-     "線2b 框架 §7-9：TrendForce 2026 全球 >5 萬台；2025 IDC 約 1.8 萬台。高情境參考 Schaeffler 假設 2030 年前全球年產 ≥100 萬台 [Interested-party]、Tesla Fremont 設計產能 100 萬台/年 [Interested-party]"),
+    ("IND", "全球工業機器人裝機（含協作）", "萬台", "x", None, None, None,
+     "[Derived] 讀線 2a（標記見線 2a）", "v0.2：逐年讀線 2a（非協作＋協作），見輸入 H 表；v0.1 自設 65.5／83／90 萬台"),
+    ("COBSH", "協作占工業機器人比重", "%", "x", None, None, None,
+     "[Derived] 讀線 2a", "v0.2：＝線 2a 協作裝機 ÷（非協作＋協作），見輸入 H 表"),
+    ("HUM", "全球人形機器人出貨", "萬台", "x", None, None, None,
+     "[Derived] 讀線 2b（標記見線 2b）", "v0.2：逐年讀線 2b SHIP_<年>，見輸入 H 表；v0.1 自設 5／50／150 萬台"),
     ("AMR", "運輸物流機器人年銷量", "萬台", "g", [13, 14, 15], [20, 28, 38], [24, 38, 55],
      "2026 [Derived] 2025×(1+21%)；之後 [Assumed]",
      "線3 框架 §3：IFR 2025 運輸物流機器人 11.75 萬台，+21%（樣本 238 家，非全產業）"),
@@ -65,9 +130,12 @@ DRV = [
      "線1b 框架 §3：中國 EMB 滲透率 2026 約 5%、2030 約 40% [Interested-party 產業媒體]；全球值＝中國 ×（中國占全球銷量約 1/3）＋海外少量 [Assumed]"),
     ("SPEN", "SBW 搭載率（全球）", "%", "l", [0.003, 0.005, 0.01], [0.02, 0.05, 0.10], [0.03, 0.08, 0.15],
      "[Assumed]", "線1b 框架 §4：中國 SBW 國標 2026-07 取消機械連接強制；SBW 滲透率未取得"),
-    ("RT", "Robotaxi 年新增車輛（全球）", "萬台", "g", [0.6, 1.0, 1.5], [2, 8, 25], [4, 20, 60],
-     "[Derived] 2026 由車隊目標推；之後 [Assumed]",
-     "線1a 框架 §2：Waymo 約 4,000 台、小馬目標 2026 年底 3,000+、文遠 1,800+、Tesla 稱 300+ Cybercab；百度未取得。2026 年新增約 0.6–1.5 萬台"),
+    ("RTX", "Robotaxi 年新增車輛：美國以外（線 1a 尚無中國與海外市場層）", "萬台", "g", [0.3, 0.5, 0.75], [1.2, 4.9, 19.1], [3.0, 14.9, 50.0],
+     "[Assumed]（覆蓋缺口的暫用值）",
+     "v0.2：線 1a 只有美國。2030、2032 初值＝v0.1 的全球值（2／8／25 萬、4／20／60 萬）減線 1a 美國值後取到小數一位，讓全球合計在這兩年重現 v0.1；2026 取 v0.1 全球值的一半。線 1a 補上中國市場層後改讀"),
+    ("RT", "Robotaxi 年新增車輛（全球＝美國〔讀線 1a〕＋美國以外）", "萬台", "x", [0.6, 1.0, 1.5], None, None,
+     "2026 [Derived] 由車隊目標推（線 1a 未提供 2026 年新增）；2027 年起＝線 1a 美國 [Derived]＋美國以外 [Assumed]",
+     "2026：線1a 框架 §2：Waymo 約 4,000 台、小馬目標 2026 年底 3,000+、文遠 1,800+、Tesla 稱 300+ Cybercab；百度未取得，全球新增約 0.6–1.5 萬台。2027 年起見輸入 H 表與上一列"),
 ]
 DK = [d[0] for d in DRV]
 
@@ -98,10 +166,10 @@ CK = [c[0] for c in COMP]
 
 # usage[c] = {line: (low, base, high)} ; missing = 0
 U = {
-    "HR": {"IND": (1.5, 2, 3), "COB": (6, 6, 7), "HUM": (6, 10, 16)},
-    "RV": {"IND": (3, 3.5, 4)},
+    "HR": {},  # v0.2：工業、協作讀線 2a，人形讀線 2b（v0.1：IND 1.5／2／3、COB 6／6／7、HUM 6／10／16）
+    "RV": {},  # v0.2：讀線 2a（v0.1：IND 3／3.5／4）
     "PL": {"IND": (0, 0.5, 1), "HUM": (2, 8, 14), "AMR": (2, 2, 4)},
-    "PRS": {"HUM": (4, 8, 14)},
+    "PRS": {},  # v0.2：讀線 2b（v0.1：HUM 4／8／14）
     "BS": {"IND": (0.2, 0.3, 0.5), "HUM": (0, 0, 6), "AMR": (0, 0.5, 1), "EMB": (4, 4, 4), "SBW": (1, 1, 1)},
     "LG": {"IND": (0.1, 0.3, 0.5)},
     "SM": {"IND": (6, 6, 6), "AMR": (2, 2, 4)},
@@ -119,10 +187,10 @@ U = {
     "CAMV": {"CAR": (2, 3, 5)},
 }
 U_SRC = {
-    "HR": ("[Analogy]／[Interested-party]", "傳統 6 軸：腕部 2–3 顆諧波（線2a §3 物理註記）；以 2024 全球工業用諧波消費 121.87 萬台 [Interested-party 中國報告網] 校準為 2 顆；協作 6–7 顆（線2a）；人形：Optimus 類全尺寸 14–16 顆（線2b §3.2）；出貨組合平均取 10（6–16），因中國中小型機多用行星減速 [Analogy，待核]"),
-    "RV": ("[Analogy]", "傳統 6 軸底座與大臂用 RV，3–4 顆（線2a §3 物理註記）"),
+    "HR": ("[Derived] 讀線 2a、線 2b", "v0.2：需求量不再用「出貨 × 每台用量」，工業與協作直接讀線 2a 的諧波需求（含替換係數），人形讀線 2b 的諧波需求（採用比例逐年變動），見輸入 H 表；本列各格為 0。v0.1 的寫法：傳統 6 軸：腕部 2–3 顆諧波（線2a §3 物理註記）；以 2024 全球工業用諧波消費 121.87 萬台 [Interested-party 中國報告網] 校準為 2 顆；協作 6–7 顆（線2a）；人形：Optimus 類全尺寸 14–16 顆（線2b §3.2）；出貨組合平均取 10（6–16），因中國中小型機多用行星減速 [Analogy，待核]"),
+    "RV": ("[Derived] 讀線 2a", "v0.2：直接讀線 2a 的 RV 需求（含替換係數），見輸入 H 表；本列各格為 0。v0.1：傳統 6 軸底座與大臂用 RV，3–4 顆"),
     "PL": ("[Assumed]", "人形以行星替代部分諧波：出貨組合平均 8（2–14）（線2b §3.2 替代路線；中國中小型機為主）；AMR 驅動輪每輪 1 顆"),
-    "PRS": ("[Interested-party]", "Optimus 類全尺寸 12–14 根（線2b §3.2，MS 二手轉述；36Kr 經 humanoid.guide 約 14 根）；出貨組合平均取 8（4–14）：中國中小型機多為旋轉關節、不用或少用滾柱絲杠 [Analogy，待核]；高值 14＝全部出貨為 Optimus 類"),
+    "PRS": ("[Derived] 讀線 2b", "v0.2：直接讀線 2b 的絲杠需求（每台支數 × 採用比例逐年變動；低情境每台 10 支），見輸入 H 表；本列各格為 0。v0.1 的寫法：Optimus 類全尺寸 12–14 根（線2b §3.2，MS 二手轉述；36Kr 經 humanoid.guide 約 14 根）；出貨組合平均取 8（4–14）：中國中小型機多為旋轉關節、不用或少用滾柱絲杠 [Analogy，待核]；高值 14＝全部出貨為 Optimus 類"),
     "BS": ("[Analogy]", "EMB 每輪 1 根（4 根/車）、SBW 齒條致動器 1 根 [Analogy：線控致動器結構]；SCARA 滾珠花鍵；人形高值 6 根＝以滾珠絲杠替代滾柱絲杠的設計"),
     "LG": ("[Assumed]", "工業機器人第七軸／龍門應用平均；線性導軌主需求在工具機與半導體設備，不在本模型五線"),
     "SM": ("[Analogy]", "傳統 6 軸每軸 1 顆；AMR 每驅動輪 1 顆"),
@@ -182,6 +250,11 @@ SUP = {
             "禾賽 2026 產能擴至 >400 萬顆（公司，經 laserfair）；速騰、華為、圖達通等未取得 → 全球合計 [Assumed]"),
 }
 
+SUP_WARN = {
+    "HR": "【未對帳，旗標不能解讀為缺貨】v0.2 的工業諧波需求改讀線 2a（2026 年約 250 萬顆），但本頁產能（2026 年 250 萬顆）仍是以「2024 年全球工業用諧波消費 121.87 萬台」的兩倍設的，兩個出處差約 1.9 倍。對帳後 2030 年基準稼動約在 100%–170% 之間（工業量減半約 166%；產能改為線 2a 量的兩倍約 102%）。2026→2030 年稼動上升來自人形諧波需求成長對上假設的 15% 產能年增率，與出處差異無關。",
+    "RV": "【未對帳，旗標不能解讀為過剩】產能（2026 年 230 萬顆）是 v0.1 需求約 204 萬顆時設的假設；v0.2 改讀線 2a 後需求約減半（98 萬顆），產能沒有重新校準。",
+}
+
 # PRS price口徑 table
 PRS_PTS = [
     ("MS 推算（中值）", 2000, "[Interested-party] Morgan Stanley（二手轉述，線2b §3.2）：1,350–2,700 美元/根"),
@@ -231,6 +304,31 @@ def build():
         wi.cell(r, 1, n); c = wi.cell(r, 2, v); inp(c, True); wi.cell(r, 3, u); wi.cell(r, 4, t); wi.cell(r, 5, s)
         R[k] = addr(wi, r, 2); r += 1
     r += 1
+    # ---- H 讀自其他線（v0.2）
+    wi.cell(r, 1, "H. 讀自其他線的現行成品（藍字＝建置時讀入的值，本檔不持有；要改請回來源線改，再重建本檔）").font = BOLD; r += 1
+    hdr(wi, r, ["鍵", "變數", "情境"] + YEARS + ["單位", "來源線與檔案", "取數位置"]); r += 1
+    R["X"] = {}
+    for key, name, unit, ln, where in XROWS:
+        for s_ in range(3):
+            wi.cell(r, 1, key); wi.cell(r, 2, name); wi.cell(r, 3, SC[s_])
+            for j, y in enumerate(YEARS):
+                v = X[key].get((s_, y))
+                if v is not None:
+                    c = wi.cell(r, 4 + j, v); inp(c); c.number_format = "#,##0.00"
+                    R["X"][(key, s_, y)] = addr(wi, r, 4 + j)
+            wi.cell(r, 4 + len(YEARS), unit); wi.cell(r, 5 + len(YEARS), f"線 {ln}：{XF[ln]}"); wi.cell(r, 6 + len(YEARS), where)
+            r += 1
+    r += 1
+    XA = lambda key, s_, y: R["X"][(key, s_, y)]
+    # 改讀線的需求量（萬顆／萬根），不含等號
+    OVR = {
+        ("PRS", "HUM"): lambda s_, y: XA("HUM_PRS", s_, y),
+        ("HR", "HUM"): lambda s_, y: XA("HUM_HR", s_, y),
+        ("HR", "IND"): lambda s_, y: f"({XA('HD_ALL', s_, y)}-{XA('HD_COB', s_, y)})",
+        ("HR", "COB"): lambda s_, y: XA("HD_COB", s_, y),
+        ("RV", "IND"): lambda s_, y: XA("IND_RV", s_, y),
+    }
+    assert set(OVR) == set(OVR_KEYS)
     # ---- B drivers
     wi.cell(r, 1, "B. 各線出貨量錨點（2026／2030／2032；其間插值：台數幾何、比率線性）— 對帳頁列出處").font = BOLD; r += 1
     hdr(wi, r, ["鍵", "變數", "單位", "插值", "2026 低", "2026 基準", "2026 高", "2030 低", "2030 基準", "2030 高",
@@ -238,11 +336,26 @@ def build():
     R["DRV"] = {}
     for d in DRV:
         k, n, u, kind, a26, a30, a32, tag, src = d
-        wi.cell(r, 1, k); wi.cell(r, 2, n); wi.cell(r, 3, u); wi.cell(r, 4, "幾何" if kind == "g" else "線性")
-        vals = a26 + a30 + a32
+        wi.cell(r, 1, k); wi.cell(r, 2, n); wi.cell(r, 3, u); wi.cell(r, 4, {"g": "幾何", "l": "線性", "x": "逐年讀線"}[kind])
+        if kind == "x":  # v0.2：讀線；錨點格是指向 H 表的公式（供敏感度引用）
+            vals = []
+            for y in (2026, 2030, 2032):
+                for s_ in range(3):
+                    if k == "IND":
+                        vals.append(f"={XA('IND_TRAD', s_, y)}+{XA('COB', s_, y)}")
+                    elif k == "COBSH":
+                        vals.append(f"={XA('COB', s_, y)}/({XA('IND_TRAD', s_, y)}+{XA('COB', s_, y)})")
+                    elif k == "HUM":
+                        vals.append(f"={XA('HUM_SHIP', s_, y)}")
+                    elif k == "RT":
+                        vals.append(a26[s_] if y == 2026 else f"={XA('RT_US', s_, y)}+{R['DRV']['RTX'][(y, s_)]}")
+        else:
+            vals = a26 + a30 + a32
         for j, v in enumerate(vals):
-            c = wi.cell(r, 5 + j, v); inp(c, True)
-            if u == "%": c.number_format = "0.0%"
+            c = wi.cell(r, 5 + j, v)
+            if not (isinstance(v, str) and v.startswith("=")):
+                inp(c, True)
+            c.number_format = "0.0%" if u == "%" else "#,##0.00"
         wi.cell(r, 14, tag); wi.cell(r, 15, src).alignment = WRAP
         R["DRV"][k] = {(yr, s): addr(wi, r, 5 + yi * 3 + s) for yi, yr in enumerate((2026, 2030, 2032)) for s in range(3)}
         R["DRV"][k]["kind"] = kind
@@ -365,7 +478,16 @@ def build():
             k = d[0]; a = R["DRV"][k]
             wc.cell(r, 1, k); wc.cell(r, 2, d[1])
             for j, y in enumerate(YEARS):
-                if y in (2026, 2030, 2032):
+                if d[3] == "x":
+                    if k == "IND":
+                        f = f"={XA('IND_TRAD', s, y)}+{XA('COB', s, y)}"
+                    elif k == "COBSH":
+                        f = f"={XA('COB', s, y)}/({XA('IND_TRAD', s, y)}+{XA('COB', s, y)})"
+                    elif k == "HUM":
+                        f = f"={XA('HUM_SHIP', s, y)}"
+                    else:  # RT：2026 用自有錨點；2027 年起＝線 1a 美國＋美國以外
+                        f = f"={a[(2026, s)]}" if y == 2026 else f"={XA('RT_US', s, y)}+{C['drv'][('RTX', s, y)]}"
+                elif y in (2026, 2030, 2032):
                     f = f"={a[(y, s)]}"
                 elif d[3] == "g":
                     if y < 2030:
@@ -399,14 +521,15 @@ def build():
             r += 1
         r += 1
         # units
-        wc.cell(r, 1, f"4.{s+1} 零組件需求量（萬顆／萬根；PNE、FAS 為萬美元）— {SC[s]}情境").font = BOLD; r += 1
+        wc.cell(r, 1, f"4.{s+1} 零組件需求量（萬顆／萬根；PNE、FAS 為萬美元）— {SC[s]}情境。＝Σ 線出貨 × 每台用量＋改讀線的需求量（人形絲杠與諧波讀線 2b；工業 RV 與諧波讀線 2a）").font = BOLD; r += 1
         hdr(wc, r, ["鍵", "零組件"] + YEARS); r += 1
         for c in COMP:
             ck = c[0]; ur = R["U"][(ck, s)]
             urng = f"'輸入'!${CL(ur[1])}${ur[0]}:${CL(ur[2])}${ur[0]}"
             wc.cell(r, 1, ck); wc.cell(r, 2, c[1])
             for j, y in enumerate(YEARS):
-                wc.cell(r, 3 + j, f"=SUMPRODUCT({urng},{C['vol'][(s, y)]})").number_format = "#,##0.0"
+                ov = "".join("+" + fn(s, y) for (c_, l_), fn in OVR.items() if c_ == ck)
+                wc.cell(r, 3 + j, f"=SUMPRODUCT({urng},{C['vol'][(s, y)]}){ov}").number_format = "#,##0.0"
                 C["units"][(s, ck, y)] = addr(wc, r, 3 + j)
             r += 1
         r += 1
@@ -421,7 +544,8 @@ def build():
             wc.cell(r, 1, ck); wc.cell(r, 2, c[1])
             for j, y in enumerate(YEARS):
                 # 萬顆 × 美元 / 100 = 百萬美元
-                wc.cell(r, 3 + j, f"=SUMPRODUCT({urng},{mrng},{C['vol'][(s, y)]})*{C['price'][(ck, y)]}/100").number_format = "#,##0"
+                ov = "".join("+" + fn(s, y) for (c_, l_), fn in OVR.items() if c_ == ck)
+                wc.cell(r, 3 + j, f"=(SUMPRODUCT({urng},{mrng},{C['vol'][(s, y)]}){ov})*{C['price'][(ck, y)]}/100").number_format = "#,##0"
                 C["mkt"][(s, ck, y)] = addr(wc, r, 3 + j)
             r += 1
         last = r - 1
@@ -442,7 +566,10 @@ def build():
         wc.cell(r, 1, ck); wc.cell(r, 2, c[1])
         for j, lk in enumerate(LK):
             u_ = addr(wi, ur[0], ur[1] + j); m_ = addr(wi, mr[0], mr[1] + j)
-            wc.cell(r, 3 + j, f"={u_}*{m_}*{C['vol'][(1, Y, lk)]}*{C['price'][(ck, Y)]}/100").number_format = "#,##0"
+            if (ck, lk) in OVR:
+                wc.cell(r, 3 + j, f"={OVR[(ck, lk)](1, Y)}*{C['price'][(ck, Y)]}/100").number_format = "#,##0"
+            else:
+                wc.cell(r, 3 + j, f"={u_}*{m_}*{C['vol'][(1, Y, lk)]}*{C['price'][(ck, Y)]}/100").number_format = "#,##0"
             C["bl"][(ck, lk)] = addr(wc, r, 3 + j)
         tc = 3 + len(LK)
         wc.cell(r, tc, f"=SUM({CL(3)}{r}:{CL(tc-1)}{r})").number_format = "#,##0"
@@ -474,14 +601,17 @@ def build():
         terms = []
         for c in COMP:
             ck = c[0]; ur = R["U"][(ck, 1)]; mr = R["M"][ck]
-            terms.append(f"{R['P'][ck]['nd']}*{addr(wi, ur[0], ur[1]+hcol)}*{addr(wi, mr[0], mr[1]+hcol)}*{C['price'][(ck, y)]}")
+            if (ck, "HUM") in OVR:
+                terms.append(f"{R['P'][ck]['nd']}*({OVR[(ck, 'HUM')](1, y)}/{C['vol'][(1, y, 'HUM')]})*{C['price'][(ck, y)]}")
+            else:
+                terms.append(f"{R['P'][ck]['nd']}*{addr(wi, ur[0], ur[1]+hcol)}*{addr(wi, mr[0], mr[1]+hcol)}*{C['price'][(ck, y)]}")
         wc.cell(r, 3 + j, "=" + "+".join(terms)).number_format = "#,##0"
         C["humc"][y] = addr(wc, r, 3 + j)
     r += 1
     wc.cell(r, 2, "其中：行星滾柱絲杠")
     for j, y in enumerate(YEARS):
         ur = R["U"][("PRS", 1)]
-        wc.cell(r, 3 + j, f"={addr(wi, ur[0], ur[1]+hcol)}*{C['price'][('PRS', y)]}").number_format = "#,##0"
+        wc.cell(r, 3 + j, f"=({OVR[('PRS', 'HUM')](1, y)}/{C['vol'][(1, y, 'HUM')]})*{C['price'][('PRS', y)]}").number_format = "#,##0"
         C.setdefault("humprs", {})[y] = addr(wc, r, 3 + j)
     r += 1
     wc.cell(r, 2, "絲杠占每台零組件內容")
@@ -495,6 +625,8 @@ def build():
     # ================================================================ 敏感度
     T = C["nd"][(1, Y)]
     def uaddr(ck, lk, s):
+        if (ck, lk) in OVR:  # 改讀線：每台用量＝該情境的需求量 ÷ 該情境的出貨量
+            return f"({OVR[(ck, lk)](s, Y)}/{C['vol'][(s, Y, lk)]})"
         ur = R["U"][(ck, s)]; return addr(wi, ur[0], ur[1] + LK.index(lk))
     def drv(k, s): return R["DRV"][k][(Y, s)]
     def colsum(lks): return "(" + "+".join(C["bl"][("ND", lk)] for lk in lks) + ")"
@@ -502,13 +634,13 @@ def build():
         return f"((1-{R['P'][ck]['d'][s]})/(1-{R['P'][ck]['d'][1]}))^4"
     SENS_TOTAL = [
         # name, low label expr, high label expr, affected base value, ratio_low, ratio_high, tag
-        ("人形 2030 出貨量（萬台）", drv("HUM", 0), drv("HUM", 2), colsum(["HUM"]), f"{drv('HUM',0)}/{drv('HUM',1)}", f"{drv('HUM',2)}/{drv('HUM',1)}", "[Assumed]"),
+        ("人形 2030 出貨量（萬台）", drv("HUM", 0), drv("HUM", 2), colsum(["HUM"]), f"{drv('HUM',0)}/{drv('HUM',1)}", f"{drv('HUM',2)}/{drv('HUM',1)}", "讀線 2b（來源線標 [Assumed]）"),
         ("行星滾柱絲杠 2026 單價口徑（中國量產 ↔ MS）", R["P"]["PRS"]["p0"][0], R["P"]["PRS"]["p0"][2], C["bl"][("PRS", "TOT")],
          f"{R['P']['PRS']['p0'][0]}/{R['P']['PRS']['p0'][1]}", f"{R['P']['PRS']['p0'][2]}/{R['P']['PRS']['p0'][1]}", "[Interested-party] 三口徑矛盾"),
         ("行星滾柱絲杠年降幅（快 ↔ 慢）", R["P"]["PRS"]["d"][2], R["P"]["PRS"]["d"][0], C["bl"][("PRS", "TOT")], ratio_pd("PRS", 2), ratio_pd("PRS", 0), "[Assumed]"),
         ("人形每台滾柱絲杠根數", uaddr("PRS", "HUM", 0), uaddr("PRS", "HUM", 2), C["bl"][("PRS", "HUM")],
          f"{uaddr('PRS','HUM',0)}/{uaddr('PRS','HUM',1)}", f"{uaddr('PRS','HUM',2)}/{uaddr('PRS','HUM',1)}", "[Interested-party]"),
-        ("工業機器人 2030 裝機（萬台）", drv("IND", 0), drv("IND", 2), colsum(["IND", "COB"]), f"{drv('IND',0)}/{drv('IND',1)}", f"{drv('IND',2)}/{drv('IND',1)}", "[Assumed]"),
+        ("工業機器人 2030 裝機（萬台）", drv("IND", 0), drv("IND", 2), colsum(["IND", "COB"]), f"{drv('IND',0)}/{drv('IND',1)}", f"{drv('IND',2)}/{drv('IND',1)}", "讀線 2a（來源線標 [Assumed]）"),
         ("車用 LiDAR 2030 搭載率", drv("LPEN", 0), drv("LPEN", 2), colsum(["CLD"]), f"{drv('LPEN',0)}/{drv('LPEN',1)}", f"{drv('LPEN',2)}/{drv('LPEN',1)}", "[Assumed]"),
         ("LiDAR 年降幅（快 ↔ 慢）", R["P"]["LDR"]["d"][2], R["P"]["LDR"]["d"][0], C["bl"][("LDR", "TOT")], ratio_pd("LDR", 2), ratio_pd("LDR", 0), "[Assumed]"),
         ("Robotaxi 2030 新增車輛（萬台）", drv("RT", 0), drv("RT", 2), colsum(["RT"]), f"{drv('RT',0)}/{drv('RT',1)}", f"{drv('RT',2)}/{drv('RT',1)}", "[Assumed]"),
@@ -632,7 +764,7 @@ def build():
 
     # ================================================================ 供需
     r = 1
-    wsd.cell(r, 1, "供需：需求（三情境）對照產能（基準）；稼動＝需求 ÷ 產能。>100% 缺口、85–100% 偏緊、<60% 過剩風險。只對有產能錨點的零組件。需求為五線歸因，未含工具機、半導體設備、割草機等其他需求，實際稼動更高").font = BOLD
+    wsd.cell(r, 1, "供需：需求（三情境）對照產能（基準）；稼動＝需求 ÷ 產能。>100% 缺口、85–100% 偏緊、<60% 過剩風險。只對有產能錨點的零組件。需求為五線歸因，未含工具機、半導體設備、割草機等其他需求，實際稼動更高。v0.2 注意：諧波與 RV 的需求已改讀線 2a、線 2b，但產能仍是 v0.1 的假設，兩者尚未對帳，這兩個區塊的稼動與旗標見各區塊的說明").font = BOLD
     wsd.cell(r, 1).alignment = WRAP; r += 2
     C["sup"] = {}
     for ck in SUP:
@@ -668,7 +800,12 @@ def build():
             C["sup"][(ck, "gap", y)] = addr(wsd, r, 2 + j)
         r += 1
         wsd.cell(r, 1, "產能出處：" + SUP[ck][3]).alignment = WRAP
-        r += 2
+        r += 1
+        if ck in SUP_WARN:
+            c = wsd.cell(r, 1, SUP_WARN[ck]); c.alignment = WRAP; c.font = BOLD; c.fill = YEL
+            wsd.merge_cells(start_row=r, start_column=1, end_row=r, end_column=8); wsd.row_dimensions[r].height = 62
+            r += 1
+        r += 1
     wsd.column_dimensions["A"].width = 34
 
     # ================================================================ 份額
@@ -743,6 +880,19 @@ def build():
     dl("人形每台零組件內容 2026（基準）", None, C["humc"][2026], None, "美元/台", "不含運算、電池、結構、組裝；對照線2b BOM", "Tesla、人形整機")
     dl("人形每台零組件內容 2030（基準）", None, C["humc"][2030], None, "美元/台", "同上", "Tesla、人形整機")
     dl("人形占 2030 不重複合計比重（基準）", None, f"{C['bl'][('ND','HUM')]}/{C['bl'][('ND','TOT')]}", None, "%", "基準", "總覽", "0%")
+    # v0.2 新增（既有名稱與順序不變）
+    for y in (2026, 2030, 2032):
+        dl(f"人形出貨 {y}（讀線 2b）", XA("HUM_SHIP", 0, y), XA("HUM_SHIP", 1, y), XA("HUM_SHIP", 2, y), "萬台", "線 2b SHIP_<年>", "總覽", "#,##0.0")
+    for y in (2026, 2030, 2032):
+        dl(f"諧波需求量 {y}：工業含協作（讀線 2a）", XA("HD_ALL", 0, y), XA("HD_ALL", 1, y), XA("HD_ALL", 2, y), "萬顆", "線 2a；含替換係數；不含半導體設備", "哈默納科、綠的諧波", "#,##0.0")
+        dl(f"諧波需求量 {y}：人形（讀線 2b）", XA("HUM_HR", 0, y), XA("HUM_HR", 1, y), XA("HUM_HR", 2, y), "萬顆", "線 2b HARM_UNITS_<年>；未換成基準規格當量", "哈默納科、綠的諧波", "#,##0.0")
+        dl(f"RV 減速機需求量 {y}（讀線 2a）", XA("IND_RV", 0, y), XA("IND_RV", 1, y), XA("IND_RV", 2, y), "萬顆", "線 2a；含替換係數；人形不用 RV", "Nabtesco、雙環傳動", "#,##0.0")
+    dl("對照：工業 RV 市場 2030（線 2a 均價口徑）", XA("RV_MKT_2A", 0, Y), XA("RV_MKT_2A", 1, Y), XA("RV_MKT_2A", 2, Y), "百萬美元", "線 2a 的需求 × 線 2a 的全球混合均價；與上方本線單價口徑的 RV 市場並列，兩者只差單價", "Nabtesco")
+    dl("對照：工業諧波市場 2030（線 2a 均價口徑）", XA("HD_MKT_2A", 0, Y), XA("HD_MKT_2A", 1, Y), XA("HD_MKT_2A", 2, Y), "百萬美元", "同上；不含人形", "哈默納科、綠的諧波")
+    dl("諧波 2030 稼動（工業＋人形需求 ÷ 基準產能）", C["sup"][("HR", 0, Y)], C["sup"][("HR", 1, Y)], C["sup"][("HR", 2, Y)], "%", "產能為 [Assumed]，尚未依線 2a 的需求水準重新校準，見已知限制", "哈默納科、綠的諧波", "0%")
+    dl("RV 2030 稼動", C["sup"][("RV", 0, Y)], C["sup"][("RV", 1, Y)], C["sup"][("RV", 2, Y)], "%", "產能為 [Assumed]", "Nabtesco", "0%")
+    dl("Robotaxi 年新增車輛 2030（全球）", C["drv"][("RT", 0, Y)], C["drv"][("RT", 1, Y)], C["drv"][("RT", 2, Y)], "萬台", "＝美國（線 1a）＋美國以外 [Assumed]", "禾賽、速騰", "#,##0.00")
+    dl("其中美國（讀線 1a）2030", XA("RT_US", 0, Y), XA("RT_US", 1, Y), XA("RT_US", 2, Y), "萬台", "線 1a 年新增車輛需求（擴車＋汰換）", "禾賽、速騰", "#,##0.00")
     r += 1
     wdl.cell(r, 1, "主要廠份額（取自份額頁；未取得者不列）").font = BOLD; r += 1
     hdr(wdl, r, ["零組件", "公司", "份額", "口徑", "標記"]); r += 1
@@ -760,33 +910,31 @@ def build():
     # ================================================================ 對帳
     REC = [
         ("工業機器人 2025 全球裝機", "2a", "60.3 萬台", "線2a 框架 §3（IFR [Verified]）", "校準基準"),
-        ("工業機器人 2026 裝機（基準錨）", "2a", "65.5 萬台", "線2a 框架 §1（IFR 預測）", "輸入 B：IND"),
-        ("工業機器人 2029 裝機", "2a", "80.6 萬台 → 本模型 2030 基準 83 萬", "線2a 框架 §1（IFR 預測）", "輸入 B：IND 2030 為外推 [Assumed]"),
-        ("協作占比", "2a", "11%（2025）", "線2a 框架 §3（IFR）", "輸入 B：COBSH"),
-        ("傳統 6 軸：RV 底座大臂、諧波腕部；協作全諧波", "2a", "RV 3.5、諧波 2；協作諧波 6", "線2a 框架 §3 物理註記（顆數為本模型 [Analogy]）", "輸入 C 用量"),
+        ("工業機器人裝機（非協作、協作）2026–2032", "2a", "逐年讀線 2a", f"線 2a 成品 {XF['2a']} 下游取數 IR.inst.trad、IR.inst.cobot", "v0.2 已改讀（輸入 H）；v0.1 自設 65.5／83／90 萬台"),
+        ("工業 RV、諧波需求量", "2a", "逐年讀線 2a（含替換係數）", f"線 2a 成品 {XF['2a']} 下游取數 IR.red.rv.units、IR.red.hd.units", "v0.2 已改讀（輸入 H）；v0.1 以每台 RV 3.5、諧波 2、協作諧波 6 自算。2026 年基準諧波由約 159 萬顆變為約 250 萬顆，差在線 2a 的每台顆數較高並含替換係數；RV 由約 204 萬變為約 98 萬顆，因為線 2a 每台非協作機器人只算 1.70 顆（多關節占比 0.71 × 採 RV 底座占比 0.65 × 3.5 顆 × 替換係數 1.05）"),
+        ("工業減速機單價", "2a／6", "本線單價（諧波 350、RV 900 美元）與線 2a 全球混合均價並列", "輸入 E；線 2a ASP_HD、ASP_RV", "未統一：均價權威在線 2a 的決定排在人形出貨與 RV 市場對帳那一步執行；本版下游取數另列線 2a 均價口徑的市場作對照"),
         ("人形 2025 出貨", "2b", "約 1.8 萬台（IDC）", "線2b 框架 Sources", "校準基準"),
-        ("人形 2026 出貨（基準錨）", "2b", "5 萬台（3–7 萬）", "線2b 框架 §7-9：TrendForce >5 萬；MS 中國 2.8 萬；H1 追蹤 1.9–2.5 萬", "輸入 B：HUM；**口徑衝突待主代理對帳**"),
-        ("人形 2030／2032 出貨", "2b", "50 萬（15–120 萬）／150 萬（30–350 萬）", "本模型 [Assumed]；線2b 框架未給 2030 量", "**待線2b 模型完成後替換**"),
-        ("人形每台諧波", "2b", "出貨組合平均 10（6–16）；Optimus 類 14–16", "線2b 框架 §3.2（14–16 為全尺寸）", "輸入 C；**組合平均待線2b 對帳**"),
-        ("人形每台滾柱絲杠", "2b", "出貨組合平均 8（4–14）；Optimus 類 12–14", "線2b 框架 §3.2（12–14 為全尺寸）", "輸入 C；**組合平均待線2b 對帳**"),
+        ("人形出貨 2026–2032", "2b", "逐年讀線 2b", f"線 2b 成品 {XF['2b']} 下游取數 SHIP_<年>", "v0.2 已改讀（輸入 H）；v0.1 自設 5／50／150 萬台（基準），線 2b 基準為 5.5／50／約 102 萬台"),
+        ("人形諧波、滾柱絲杠需求量", "2b", "逐年讀線 2b（每台用量 × 採用比例逐年變動）", f"線 2b 成品 {XF['2b']} 下游取數 HARM_UNITS_<年>、SCREW_UNITS_<年>", "v0.2 已改讀（輸入 H）；v0.1 自設出貨組合平均諧波 10、絲杠 8"),
         ("人形每台無框馬達／驅動", "2b", "28（28–30）", "線2b 框架 §3.2", "輸入 C"),
         ("人形每台編碼器", "2b", "56（28–60）", "線2b 框架 §3.2（每關節 2）", "輸入 C"),
         ("人形每台六維力", "2b", "2（2–4）", "線2b 框架 §3.2", "輸入 C"),
         ("人形每台靈巧手", "2b", "2", "線2b 框架 §3.2", "輸入 C"),
         ("人形 BOM（對照）", "2b", "5–6 萬美元（MS）；3.5 萬 → 1.3–1.7 萬（BofA）", "線2b 框架 §3.2", "計算 7：每台零組件內容應低於 BOM"),
         ("滾柱絲杠單價矛盾", "2b", "MS 1,350–2,700 vs 覓途占 19%", "線2b 框架 §3.2 交叉檢核 2", "輸入 D；情境 C；敏感度 S2"),
-        ("運輸物流機器人 2025", "3", "11.75 萬台，+21%", "線3 框架 §3（IFR 樣本）", "輸入 B：AMR 2026 = ×1.21"),
+        ("運輸物流機器人 2025", "3", "11.75 萬台，+21%", "線3 框架 §3（IFR 樣本）", "輸入 B：AMR 2026 = ×1.21；**尚未改讀線 3**"),
         ("AMR 單價", "3", "未取得", "線3 框架 §3", "本模型不需要整機單價"),
         ("中國城市 NOA 滲透率", "1b", "18.8%（2026H1）；2030 62%", "線1b 框架 §3", "LiDAR 搭載率上界參考"),
-        ("中國 EMB 滲透率", "1b", "2026 約 5%、2030 約 40%", "線1b 框架 §3（產業媒體）", "輸入 B：EPEN（全球化換算）"),
+        ("中國 EMB 滲透率", "1b", "2026 約 5%、2030 約 40%", "線1b 框架 §3（產業媒體）", "輸入 B：EPEN（全球化換算）；**尚未改讀線 1b**"),
         ("全球輕型車銷量", "1b", "9,000 萬輛（8,800–9,200 萬）", "**五份框架皆未給**；[Assumed]", "**待線1b 模型提供**"),
-        ("SBW 滲透率", "1b", "未取得", "線1b 框架 §7", "輸入 B：SPEN [Assumed]"),
+        ("SBW 滲透率", "1b", "未取得", "線1b 框架 §7", "輸入 B：SPEN [Assumed]；**尚未改讀線 1b**"),
         ("Robotaxi 車隊", "1a", "Waymo 約 4,000；小馬 1,400+（目標 3,000+）；文遠 1,800+；Tesla 稱 300+", "線1a 框架 §2", "輸入 B：RT 2026 新增 1 萬（0.6–1.5 萬）"),
-        ("Robotaxi 2030 新增車輛", "1a", "8 萬（2–25 萬）", "本模型 [Assumed]", "**待線1a 模型提供**"),
+        ("Robotaxi 年新增車輛：美國 2027–2032", "1a", "逐年讀線 1a", f"線 1a 成品 {XF['1a']} 情境頁「年新增車輛需求（擴車＋汰換）」", "v0.2 已改讀（輸入 H）；2030 年基準 3.07 萬台"),
+        ("Robotaxi 年新增車輛：美國以外", "1a", "2030 年 4.9 萬（1.2–19.1 萬）", "本模型 [Assumed]；初值讓全球合計在 2030、2032 年重現 v0.1 的 8 萬、20 萬", "**覆蓋缺口：待線1a 補中國市場層後改讀**"),
         ("Robotaxi 每車 LiDAR／相機", "1a", "4／11（Waymo 4／13；Tesla 0／約 8）", "線1a 框架 §7 指定 LiDAR 單價歸共用層", "輸入 C"),
     ]
     r = 1
-    wr.cell(r, 1, "對帳：本模型引用的各線出貨量與每台用量（其他五線模型完成後由主代理逐列對帳；粗體＝待替換）").font = BOLD; r += 2
+    wr.cell(r, 1, "對帳：本模型引用的各線出貨量與每台用量，以及是否已改讀該線的成品（粗體＝尚未改讀）").font = BOLD; r += 2
     hdr(wr, r, ["變數", "所屬線", "使用值", "出處", "本模型位置"]); r += 1
     for row in REC:
         for j, v in enumerate(row):
@@ -827,8 +975,10 @@ def build():
 
     # ================================================================ 說明
     txt = [
-        ("線 6 共用零組件單位經濟 v0.1", True),
-        ("產生：2026-11-16｜框架：線6_共用零組件_框架_v0.1.md｜公開 repo，不含個人情境", False),
+        (f"線 6 共用零組件單位經濟 {VERSION}", True),
+        ("產生：2026-12-02（v0.1 為 2026-11-16）｜框架：線6_共用零組件_框架_v0.1.md｜公開 repo，不含個人情境", False),
+        (f"v0.2 變動（專案負責人 2026-12-02 決定：權威在應用線，本線改讀）：人形出貨、人形絲杠與諧波需求讀線 2b（{XF['2b']}）；工業機器人裝機、工業 RV 與諧波需求讀線 2a（{XF['2a']}）；"
+         f"Robotaxi 美國年新增車輛讀線 1a（{XF['1a']}），美國以外暫用假設值。讀入值集中在輸入頁 H 表。單價、其餘每台用量、產能仍是本線自己的輸入。", False),
         ("", False),
         ("核心等式", True),
         ("需求量(c, y) ＝ Σ_line 出貨量(line, y) × 每台用量(c, line)", False),
@@ -850,7 +1000,14 @@ def build():
         ("藍字＝輸入；黃底＝判斷（Assumed／Analogy），可改；黑字＝公式。標記：[Verified]／[Interested-party]／[Analogy]／[Assumed]／[Derived]；Analogy、Assumed 一律給低／基準／高三值。", False),
         ("", False),
         ("已知限制", True),
-        ("各線出貨量為暫用值（五線模型同時建，完成版讀不到）；人形 2030 量、全球輕型車銷量、Robotaxi 2030 新增車輛皆為本模型 [Assumed]，對帳頁粗體列待替換。", False),
+        ("已改讀線：人形（2b）、工業機器人（2a）、Robotaxi 美國（1a）。仍是本模型 [Assumed]：全球輕型車銷量與 LiDAR、EMB、SBW 搭載率（線 1b 尚未改讀）、AMR 銷量（線 3 尚未改讀）、Robotaxi 美國以外的新增車輛（線 1a 沒有中國與海外市場層）。", False),
+        ("讀線之後，人形的其他零組件（無框馬達、編碼器、空心杯、六維力、相機等）仍是「線 2b 出貨 × 本線自設的每台用量」，每台用量沒有隨整機廠組成逐年變動。", False),
+        ("諧波（供需頁）：【未對帳，旗標不能解讀為缺貨】v0.2 的工業諧波需求改讀線 2a（2026 年約 250 萬顆），但本頁產能（2026 年 250 萬顆）仍是以「2024 年全球工業用諧波消費 121.87 萬台」的兩倍設的，兩個出處差約 1.9 倍。對帳後 2030 年基準稼動約在 100%–170% 之間（工業量減半約 166%；產能改為線 2a 量的兩倍約 102%）。2026→2030 年稼動上升來自人形諧波需求成長對上假設的 15% 產能年增率，與出處差異無關。", False),
+        ("同一個 121.87 萬台也是本線諧波單價上界（約 480 美元）的依據；若線 2a 的量才對，同樣算法約 234–255 美元，低於本線基準 350 美元。所以這個對帳也會影響諧波市場規模，不只影響稼動。", False),
+        ("RV（供需頁）：【未對帳，旗標不能解讀為過剩】產能（2026 年 230 萬顆）是 v0.1 需求約 204 萬顆時設的假設；v0.2 改讀線 2a 後需求約減半（98 萬顆），產能沒有重新校準。", False),
+        ("人形的行星減速機（每台 2／8／14 顆）與滾珠絲杠（高情境每台 6 支）仍是固定的每台用量，沒有隨線 2b 的採用比例變動：2030 年基準每台諧波 11.2＋行星 8＝19.2 個，高於線 2b 的 16 個旋轉關節；影響 2030 年基準合計約 0.7%、高情境約 2.3%。下一版改為由線 2b 推出。", False),
+        ("工業減速機單價未統一：本線用自己的單價路徑，線 2a 用全球混合均價；下游取數頁並列兩種口徑。", False),
+        ("支數與顆數都還沒換成基準規格當量（見 physical_ai/robonomics/）。", False),
         ("諧波、RV、滾柱絲杠產能為 [Assumed]（公司未揭露產能）；供需稼動只能看方向。", False),
         ("RV、滾珠絲杠、線性導軌、伺服、編碼器、觸覺、相機單價皆未取得，為 [Assumed]。", False),
     ]
