@@ -42,7 +42,7 @@ def main():
     if nform < 100 or empty:
         bad.append(f"防空轉：公式 {nform} 個，未重算 {len(empty)} 個 {empty[:5]}")
 
-    # 由來源模型獨立重算三個關鍵輸出（不經本活頁簿的公式）
+    # 由來源模型獨立重算四個關鍵輸出（不經本活頁簿的公式）
     d = {r[0]: r[3] for r in load_workbook(last("lines/humanoid"), data_only=True)["下游取數"].iter_rows(values_only=True)
          if isinstance(r[0], str) and isinstance(r[3], (int, float))}
     tes = [r for r in load_workbook(last("tesla"), data_only=True)["Optimus"].iter_rows(values_only=True)]

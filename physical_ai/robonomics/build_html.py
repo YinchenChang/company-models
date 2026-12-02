@@ -143,7 +143,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px 40px;color:var(--mut);fo
 page = f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robonomics｜實體 AI 三層對帳 {VER}</title><style>{CSS}</style></head><body>
 <header><h1>Robonomics｜實體 AI 三層對帳</h1>
-<div class="meta">{VER}｜{DATE[:4]}-{DATE[4:6]}-{DATE[6:]}｜來源 commit {e(SHA)}｜本頁只呈現 <a href="{e(xlsx.name)}">{e(xlsx.name)}</a> 重算後的值，不做任何計算。<span class="in">藍字</span>＝從模型讀出的原值，其餘為公式。</div>
+<div class="meta">{VER}｜{DATE[:4]}-{DATE[4:6]}-{DATE[6:]}｜建置時的 commit {e(SHA)}（本頁所在 commit 的前一個）｜本頁只呈現 <a href="{e(xlsx.name)}">{e(xlsx.name)}</a> 重算後的值，不做任何計算。<span class="in">藍字</span>＝從模型讀出的原值，其餘為公式。</div>
 <div class="cards">{card_html}</div><nav>{nav}</nav></header>
 <main>{secs}</main>
 <footer>所有比值都是由假設推得的 [Derived] 值；「未超過」只表示假設之間不矛盾，不表示假設正確。支數與顆數未換成基準規格當量。</footer>

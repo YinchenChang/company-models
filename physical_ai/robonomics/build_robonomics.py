@@ -115,15 +115,15 @@ def inval(d, key):
 
 # （零組件, 分母口徑, 資料夾, In 頁鍵, 公司）。分母口徑不同者不相加。
 SH = [
-    ("行星滾柱絲杠", "線 2b 需求量（支數）", "wuzhou", "sh30_B", "五洲新春"),
-    ("行星滾柱絲杠", "線 2b 需求量（支數）", "beite", "sh30_B", "北特科技"),
-    ("行星滾柱絲杠", "線 2b 需求量（支數）", "bester", "sh30_B", "貝斯特"),
-    ("行星滾柱絲杠", "線 2b 需求量（支數）", "hengli", "hs30_B", "恆立"),
+    ("行星滾柱絲杠", "線 2b 需求量（支數；個股仍讀 v0.1）", "wuzhou", "sh30_B", "五洲新春"),
+    ("行星滾柱絲杠", "線 2b 需求量（支數；個股仍讀 v0.1）", "beite", "sh30_B", "北特科技"),
+    ("行星滾柱絲杠", "線 2b 需求量（支數；個股仍讀 v0.1）", "bester", "sh30_B", "貝斯特"),
+    ("行星滾柱絲杠", "線 2b 需求量（支數；個股仍讀 v0.1）", "hengli", "hs30_B", "恆立"),
     ("行星滾柱絲杠", "線 6 市場金額", "schaeffler", "shr_B", "Schaeffler"),
     ("行星滾柱絲杠", "線 6 市場金額", "thk", "shr_B", "THK"),
     ("行星滾柱絲杠", "線 6 市場金額", "nsk", "shr_B", "NSK"),
     ("諧波減速機", "自設人形出貨 × 自設每台用量", "harmonic_drive", "shr_hum_B", "哈默納科"),
-    ("諧波減速機", "線 6 人形用量", "leaderdrive", "hs30_B", "綠的諧波"),
+    ("諧波減速機", "線 2b 出貨 × 線 6 每台用量", "leaderdrive", "hs30_B", "綠的諧波"),
     ("諧波減速機", "全諧波市場（含工業）", "hota", "rshr_B", "和大"),
     ("致動器", "價值", "sanhua", "hs30_B", "三花"),
     ("致動器", "價值", "tuopu", "hs30_B", "拓普"),
@@ -163,11 +163,13 @@ for code, d in LINES:
 READS = []
 for d in sorted(os.listdir(PA)):
     bs = glob.glob(os.path.join(PA, d, "build_*.py"))
+    if bs:
+        bs = glob.glob(os.path.join(PA, d, "*.py"))  # 含被建置程式載入的資料檔
     if not bs or d in ("lines", "map", "robonomics"):
         continue
     src = "".join(open(b, encoding="utf-8").read() for b in bs)
     src_nospace = src.replace('", "', "/").replace("', '", "/")
-    READS.append((d, [("讀" if (LINE_KEY[c][0] in src_nospace or LINE_KEY[c][1] in src) else "") for c, _ in LINES]))
+    READS.append((d, [("引用" if (LINE_KEY[c][0] in src_nospace or LINE_KEY[c][1] in src) else "") for c, _ in LINES]))
 
 # 線 2b 單價（基準規格頁用）
 _h_in = wbv("lines/humanoid")["輸入"]
@@ -265,7 +267,7 @@ for t in [
     "本版完成量測：人形（各家加總、單一整機廠用量、零組件份額）、Robotaxi 美國營運商份額。只盤點未量測：Robotaxi 中國與海外、FSD 與同類功能、零組件層的工業需求。",
     "限制：(1) 只涵蓋已建模型的公司，Figure、智元、Agility、Boston Dynamics 等沒有模型，「各家加總」是下限；(2) Tesla 是對外交付量，不含自用；線是全球出貨（含小型機）；"
     "(3) 「單一整機廠用量」假設 Optimus 量產版每台 14 支行星滾柱絲杠、16 個旋轉關節全用諧波（線 2b 的全尺寸規格），Tesla 模型本身沒有每台用量；"
-    "(4) 下游個股模型目前仍讀線 2b v0.1，本檔讀的是線 2b v0.2，個股改讀後數字會變。",
+    "(4) 下游個股模型目前仍讀線 2b v0.1，本檔讀的是線 2b v0.2，個股改讀後數字會變；(5) 達明的模型也有人形台數（2030 年基準約 250 台），量太小未列入各家加總。",
 ]:
     s.note(t)
 s.widths([160])
@@ -307,7 +309,7 @@ r_hh = s.row(["諧波減速機", "線 2b 高", (P_HARM[2], "in", "#,##0"), "[Int
 r_h_ratio = s.row(["諧波減速機", "高 ÷ 低（倍）", (f"=C{r_hh}/C{r0}", "f", "0.0"), "[Derived]"])
 rs0 = s.r
 for no, lab, usd in CASES:
-    s.row(["行星滾柱絲杠", f"情形 {no}：{lab}", (usd, "in", "#,##0"), "[Interested-party]"])
+    s.row(["行星滾柱絲杠", f"情形 {no}：{lab}", (usd, "in", "#,##0"), "[Interested-party]" if no >= 4 else "[Derived] 原幣為 Interested-party，以假設匯率換算"])
 rs1 = s.r - 1
 r_s_ratio = s.row(["行星滾柱絲杠", "最高 ÷ 最低（倍）", (f"=MAX(C{rs0}:C{rs1})/MIN(C{rs0}:C{rs1})", "f", "0.0"), "[Derived]"])
 s.end()
@@ -431,13 +433,13 @@ s.widths([24, 40, 11, 11, 11, 11, 11, 11, 11])
 # ---------------------------------------------------------------- 誰讀線
 s = Sh("誰讀線")
 s.title("個股模型讀了哪幾條線")
-s.note("判定方式：個股模型的建置程式是否引用該線的成品檔。「讀」只表示有開那條線的檔，不表示每個相關數字都取自線；沒有「讀」的模型是自設或不需要。")
+s.note("判定方式：個股模型資料夾內的程式是否出現該線成品檔的路徑或檔名。「引用」不等於實際開檔取數：獨立核對估計約三分之一只是把路徑寫成出處文字、數值手抄，另有少數程式寫明未使用該線卻仍被列入。逐格判定「實際開檔取數」排入下一版；空白＝沒有引用（自設或不需要）。")
 s.head(["模型（資料夾）"] + [f"線 {c}" for c, _ in LINES])
 w0 = s.r
 for d, flags in READS:
     s.row([d] + flags)
 w1 = s.r - 1
-s.row([("讀線的模型數", "b", None)] + [(f'=COUNTIF({L(2 + j)}{w0}:{L(2 + j)}{w1},"讀")', "b", "0") for j in range(len(LINES))])
+s.row([("引用該線的模型數", "b", None)] + [(f'=COUNTIF({L(2 + j)}{w0}:{L(2 + j)}{w1},"引用")', "b", "0") for j in range(len(LINES))])
 s.end()
 s.h("已知自設、未讀線的關鍵變數")
 s.head(["模型", "變數", "現況", "應讀"])
