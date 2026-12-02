@@ -1,17 +1,17 @@
 #!/bin/bash
-# Snowflake 個股模型 v0.2.3：建置 → LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
-#   bash software_ai/snowflake/make_v023.sh            # 沿用已存的敏感度與反解 data/sens_v022_20261117.json、data/kreq_v022.json
-#   SENS=1 bash software_ai/snowflake/make_v023.sh     # 改了輸入或公式後重跑敏感度與反解（約 90 案＋14 次反解，約 4 分鐘）
+# Snowflake 個股模型 v0.2.4：建置 → LibreOffice 重算 → 核對。需要 python3＋openpyxl、LibreOffice。
+#   bash software_ai/snowflake/make_v024.sh            # 沿用已存的敏感度與反解 data/sens_v024_20261202.json、data/kreq_v024.json
+#   SENS=1 bash software_ai/snowflake/make_v024.sh     # 改了輸入或公式後重跑敏感度與反解（約 105 案＋28 次反解；JOBS=2 並行數，預設 2；WD=工作資料夾（LibreOffice 用 $WD/lo 獨立設定檔））
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 D=software_ai/snowflake
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD/out" $D/dist "${TMPDIR:-/tmp}/scratch/snowflake"
-S=$D/data/sens_v022_20261117.json
-K=$D/data/kreq_v022.json
-OUT=$D/dist/20261124_Snowflake個股模型_v0.2.3.xlsx
+S=$D/data/sens_v024_20261202.json
+K=$D/data/kreq_v024.json
+OUT=$D/dist/20261202_Snowflake個股模型_v0.2.4.xlsx
 python3 $D/build_snowflake.py "$WD/raw0.xlsx" --rowmap "$WD/rowmap.json"
 if [ "${SENS:-0}" = "1" ]; then
-  python3 $D/sens_snowflake.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" 4
+  python3 $D/sens_snowflake.py "$WD/raw0.xlsx" "$WD/rowmap.json" "$S" "${JOBS:-2}"
   python3 $D/sens_snowflake.py --kreq "$WD/raw0.xlsx" "$WD/rowmap.json" "$K"
 fi
 python3 $D/build_snowflake.py "$WD/raw.xlsx" --rowmap "$WD/rowmap.json" --sens "$S"

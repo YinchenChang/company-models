@@ -6,6 +6,7 @@ rm = json.load(open(RM, encoding="utf-8"))
 wb = openpyxl.load_workbook(X, data_only=True)
 IR, SR, PR, STR, SPR, VR, DR, RV, RCR = (rm[k] for k in ("IR", "SR", "PR", "STR", "SPR", "VR", "DR", "RV", "RCR"))
 SB = SR["B"]; PHDR = 5
+EXCOLS = [rm["EXC"][str(y)] for y in range(2027, 2038)]
 def yrs(sh, r, c1="C", c2="K"): return f"@{sh}!{c1}{r}:{c2}{r}"
 def find(sh, text, col=1):
     ws = wb[sh]
@@ -36,7 +37,7 @@ cfg = {
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in range(6, 11)]},
     {"type": "h3", "text": "本版要點"},
-    {"type": "list", "items": [f"@README!A{r}" for r in range(15, 19)]}]},
+    {"type": "list", "items": [f"@README!A{r}" for r in range(15, 20)]}]},
   {"id": "valuation", "title": "估值", "blocks": [
     {"type": "bars", "title": "目標價與現價（美元；豎線＝現價）", "fmt": "n2",
      "items": [{"label": f"@Val!A{VR[k]}", "value": f"@Val!B{VR[k]}", "series": sr} for k, sr in (("dcf_tp", 1), ("comp_tp", 2), ("tp", 0))] + [{"label": "賣方平均目標價（共識）", "value": f"@Recon!E{RCR['tp']}", "series": 3}],
@@ -52,8 +53,11 @@ cfg = {
     {"type": "table", "collapse": True, "summary": "展開：對照列（前瞻 P/S 口徑，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['fwd_ntm']}-{VR['fwd_cmp']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：rel_mult（共用庫 JSON 讀數）", "head": ["項目", "數值"], "rowgen": {"sheet": "Val", "rows": f"{rm['RM']['first']}-{rm['RM']['last']}", "cols": ["A", "B"], "fmts": ["", "n3"]}},
     {"type": "table", "caption": "DCF（股票薪酬加回）對照讀數（只作對照，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['sb_v0']}-{RCR['sb_v12']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"]}},
-    {"type": "kv", "items": [[f"@Recon!A{RCR['sb_w']}", f"@Recon!B{RCR['sb_w']}|n2"], [f"@Recon!A{RCR['sb_d']}", f"@Recon!B{RCR['sb_d']}|n2"]]},
-    {"type": "note", "parts": ["@README!A40", "@README!A41", "@README!A42"]}]},
+    {"type": "table", "collapse": True, "summary": "展開：延伸期明細（情境 B；DCF 頁延伸期區塊）", "head": ["項目"] + [f"@DCF!{c}{rm['EXR']['B']['yr']}" for c in EXCOLS],
+     "rowgen": {"sheet": "DCF", "rows": f"{rm['EXR']['B']['gr']}-{rm['EXR']['B']['pvab']}", "cols": ["A"] + EXCOLS, "fmts": [""] + ["n1"] * 11,
+                "row_fmt": {**{str(rm['EXR']['B'][k]): {c: "p1" for c in EXCOLS} for k in ("gr", "sbcp", "ebitm", "tax")}, str(rm['EXR']['B']['t']): {c: "n2" for c in EXCOLS}, str(rm['EXR']['B']['df']): {c: "n3" for c in EXCOLS}}}},
+    {"type": "kv", "items": [[f"@Recon!A{RCR['sb_w']}", f"@Recon!B{RCR['sb_w']}|n2"], [f"@Recon!A{RCR['sb_d']}", f"@Recon!B{RCR['sb_d']}|n2"], [f"@Recon!A{RCR['sb_tp']}", f"@Recon!B{RCR['sb_tp']}|n2"], [f"@Recon!A{RCR['sb_rec']}", f"@Recon!B{RCR['sb_rec']}"]]},
+    {"type": "note", "parts": ["@README!A40", "@README!A41", "@README!A42", "@README!A43"]}]},
   {"id": "sens", "title": "敏感度", "blocks": [
     {"type": "tornado", "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornL)), "label_col": "A", "value_col": "E", "fmt": "sp1"},
     {"type": "tornado", "title": "加權目標價相對基準：輸入取高值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornH)), "label_col": "A", "value_col": "E", "fmt": "sp1"},

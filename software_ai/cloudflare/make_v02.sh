@@ -1,14 +1,21 @@
 #!/bin/bash
-# Cloudflare 個股模型 v0.1：建置（含敏感度整本重算）→ LibreOffice 重算 → 錯誤值掃描 → html.json → HTML → 全部核對。
-#   bash software_ai/cloudflare/make_v01.sh            # 沿用已提交的 data/sens_v01.json
-#   SENS=1 JOBS=2 bash software_ai/cloudflare/make_v01.sh   # 改了輸入或公式後重跑敏感度（整本重算，JOBS 控制並行）
+# Cloudflare 個股模型 v0.2：建置（含敏感度整本重算）→ LibreOffice 重算 → 錯誤值掃描 → html.json → HTML → 全部核對。
+#   bash software_ai/cloudflare/make_v02.sh            # 沿用已提交的 data/sens_v02.json
+#   SENS=1 JOBS=2 bash software_ai/cloudflare/make_v02.sh   # 改了輸入或公式後重跑敏感度（整本重算，JOBS 控制並行）
 # 需要 python3＋openpyxl、LibreOffice（soffice）；WD 指定暫存資料夾。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 P=software_ai/cloudflare
 export WD="${WD:-$(mktemp -d)}"
 python3 $P/build_cloudflare.py
-OUT="$P/dist/20261129_Cloudflare個股模型_v0.1.xlsx"
+# 舊版移到 dist/_待刪除/：必須是 git 上的原始檔（不是重建的複本），且不留新版號的複本
+mkdir -p $P/dist/_待刪除
+for f in 20261129_Cloudflare個股模型_v0.1.xlsx 20261129_Cloudflare個股模型_v0.1.html; do
+  git show "origin/main:$P/dist/$f" > "$P/dist/_待刪除/$f" 2>/dev/null || git show "HEAD:$P/dist/$f" > "$P/dist/_待刪除/$f"
+  rm -f "$P/dist/$f"
+done
+rm -f $P/dist/_待刪除/*v0.2.*
+OUT="$P/dist/20261202_Cloudflare個股模型_v0.2.xlsx"
 python3 - "$OUT" <<'PY'
 import sys, openpyxl
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True)
