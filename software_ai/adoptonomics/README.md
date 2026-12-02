@@ -56,8 +56,8 @@ bash software_ai/adoptonomics/publish_adoptonomics.sh --push
 
 ## 已知限制（v0.2）
 
-- 季頻籃子每個日曆季只有一到三個序列，重判條件第 7 項多數季判不了；來源全部是公司自報，多為下限值，研究代理經網頁摘要讀取、未逐字比對（逐列見 Basket 頁「查證」欄）。
-- 揭露在退場：Microsoft 停止更新 Copilot 席位、Accenture 自 FY26Q2 起停止單獨揭露 AI、Datadog 自 2025Q4 起不給占比；ServiceNow、Salesforce、Adobe、Workday 的 AI 指標逐季改名或擴大範圍。
+- 季頻籃子每個日曆季只有一到三個序列，重判條件第 7 項多數季判不了；來源全部是公司自報，多為下限值，兩輪獨立核對：算式全部重算、來源約 70 個數字逐列對原文（工作單核對紀錄）。
+- 揭露在退場：Microsoft 2026-09 季未更新 Copilot 席位（CFO：本季不揭露）、Accenture 於 FY26Q1 法說宣布該季為最後一次單獨揭露 AI、Datadog 2025Q4 未揭露占比；ServiceNow、Salesforce、Adobe、Workday 的 AI 指標逐季改名或擴大範圍。
 - 替代面只有 Accenture、Cognizant 有可比年度的人數與每人營收；淨留存率多數大型軟體公司不揭露。替代風險軸逐家分級尚未做。
 - 韓國企業只有數位產業口徑。印度不在範圍內（專案決定，2026-11-16 起暫不考慮）。
 - 回報層只有美國；企業層回報調查全部有利害關係；抽樣誤差未取得。

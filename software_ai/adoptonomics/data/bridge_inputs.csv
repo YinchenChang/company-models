@@ -11,8 +11,8 @@ BR_CrmAIPrev,同上，FY26Q3,0.5,十億美元,2025-10 季,Interested-party,原�
 BR_CrmRevPrev,同上，FY26Q3 年化訂閱與支援營收,38.8,十億美元,2025-10 季,Derived,當季 × 4,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
 BR_WdayAI,Workday AI ARR,0.75,十億美元,2026-10 季（FY27Q3）,Interested-party,原文「超過 7.5 億」（下限）；稱呼為 AI SKUs,https://s21.q4cdn.com/950027458/files/doc_earnings/2027/q3/generic/Q3-FY27-Earnings-Prepared-Remarks.pdf
 BR_WdayRev,Workday 年化訂閱營收,10.128,十億美元,同期,Derived,當季訂閱營收 × 4,https://s21.q4cdn.com/950027458/files/doc_earnings/2027/q3/generic/Q3-FY27-Earnings-Prepared-Remarks.pdf
-BR_WdayAIPrev,同上，FY26Q4,0.4,十億美元,2026-01 季,Interested-party,原文「超過 4 億」（下限）；稱呼為 these solutions,https://s21.q4cdn.com/950027458/files/doc_earnings/2026/q4/generic/Q4-FY26-Earnings-Prepared-Remarks.pdf
-BR_WdayRevPrev,同上，FY26Q4 年化訂閱營收,9.44,十億美元,2026-01 季,Derived,當季 × 4,https://s21.q4cdn.com/950027458/files/doc_earnings/2026/q4/generic/Q4-FY26-Earnings-Prepared-Remarks.pdf
+BR_WdayAIPrev,同上，FY27Q1,0.5,十億美元,2026-04 季,Interested-party,原文 approaching $500 million（略低於，非下限）；FY27Q1 起公司逐季給環比，FY26Q4 未給，故前值取 FY27Q1,https://s21.q4cdn.com/950027458/files/doc_earnings/2027/q1/generic/Q1-FY27-Earnings-Prepared-Remarks.pdf
+BR_WdayRevPrev,同上，FY27Q1 年化訂閱營收,9.416,十億美元,2026-04 季,Derived,當季 × 4,https://s21.q4cdn.com/950027458/files/doc_earnings/2027/q1/generic/Q1-FY27-Earnings-Prepared-Remarks.pdf
 BR_MetaAdv,Meta Advantage+ 年化營收,75,十億美元,2026Q2,Interested-party,原文「超過 750 億」,https://www.nasdaq.com/articles/meta-platforms-q2-earnings-call-highlights
 BR_MetaAdvPrev,同上，前值,60,十億美元,2025Q3,Interested-party,原文「超過 600 億」；2025-10-29 法說,https://www.marketingdive.com/news/meta-ai-bets-supercharge-marketing-efficiency-costs/804238/
 BR_MetaAds,Meta 年化廣告營收,237.6,十億美元,2026Q2（約值）,Derived,季廣告營收年化,https://247wallst.com/investing/2026/08/31/metas-60-billion-ai-machine-could-dethrone-google-search-by-year-end/
