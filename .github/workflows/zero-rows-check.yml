@@ -11,6 +11,7 @@ on:
       - "*/model/*.xlsx"
       - "tools/model_governance/check_zero_rows.py"
       - "tools/model_governance/check_cached_values.py"
+      - "tools/model_governance/excel_names.py"
       - "tools/model_governance/zero_rows_baseline.json"
       - ".github/workflows/zero-rows-check.yml"
   push:
@@ -20,6 +21,7 @@ on:
       - "*/model/*.xlsx"
       - "tools/model_governance/check_zero_rows.py"
       - "tools/model_governance/check_cached_values.py"
+      - "tools/model_governance/excel_names.py"
       - "tools/model_governance/zero_rows_baseline.json"
       - ".github/workflows/zero-rows-check.yml"
 jobs:
@@ -36,3 +38,6 @@ jobs:
       # W2-6（2026-11-20）：公式格都要有快取值（openpyxl 直接寫出、未經重算的成品會被擋下；刻意回傳空字串的格不算）
       - name: 公式格快取值檢查
         run: python3 tools/model_governance/check_cached_values.py --all
+      # 2026-12-03（Gemini G-T07、G-A01 第 06–10 批）：具名範圍不得像 Excel 儲存格位址（vr26、nim10、r32_A…）；修正用 --fix
+      - name: Excel 具名範圍相容檢查
+        run: python3 tools/model_governance/excel_names.py --check --all

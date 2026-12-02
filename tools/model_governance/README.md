@@ -73,3 +73,12 @@
 | Sens 鍵 | 估值參數表的鍵附到 B 欄（設定）文字後；`sens_keys` 補整本重算快照等案例列的鍵；`exempt` 寫豁免句（理由由各家負責人提供） |
 
 只新增列、欄與文字，不動既有數值格。已套用：Coherent、旺矽（試作）。盤點與逐家狀況見 `docs/reports/20261123_W3-6_治理項目盤點.md`；盤點腳本 `tools/audit_w3_agent/inventory.py`。
+
+## Excel 具名範圍相容（2026-12-03；Gemini G-T07、G-A01 第 06–10 批）
+
+Microsoft Excel 把「像儲存格位址」的名稱當成位址：A1 形（`vr26`、`nim10`、`pub27`，1–3 個字母接數字）重算歸零；R1C1 形（`r32_A`、`c26_tel`，R 或 C 緊接數字）開檔觸發修復、公式被改成固定值。LibreOffice 不會報錯，所以建置時看不到。
+
+- 檢查：`python3 tools/model_governance/excel_names.py --check --all`（CI `zero-rows-check` 同一步驟；本專案全部現行 dist 與 `*/model/`，不含 `software_ai/`、`physical_ai/`）。
+- 修正：`python3 tools/model_governance/excel_names.py --fix <成品.xlsx>`：名稱前加底線（`vr26` → `_vr26`，與 LibreOffice 26.2 自動改名一致），公式同步改；只改 XML，快取值一字不動。
+- `siliconomics/tools/cascade.sh`（含每週換價）在 LibreOffice 重算後自動 `--fix`。**不經 cascade 建置的模型（雲端大廠、模型商、手動建置）存進 dist 前要跑 `--fix`。** 建置腳本裡的舊名稱可以不改；新寫的名稱請避開上述兩種形狀（例如用 `vr_26`）。
+- 首次全庫修正：58 檔（含 Siliconomics v0.22、NVIDIA v0.3.16、NAND 與設備市場模型）。驗證：修正前後逐格快取值差異 0；修正後以 LibreOffice 重算再比對原檔，差異 0（名稱全數解析）；Siliconomics 快照與狀態檔 sha256 重匯；個股 HTML 只有雜湊指紋改變。
