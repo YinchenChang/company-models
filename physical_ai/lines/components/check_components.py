@@ -58,6 +58,15 @@ def main():
         elif isinstance(r[0], str) and r[0].startswith("4."):
             s_ = None
 
+    # 輸入頁 H 表（讀入值）與計算頁的「美國以外」路徑
+    hx = {}
+    for r in wb["輸入"].iter_rows(values_only=True):
+        if r[0] == "RT_US" and r[2] in SC:
+            hx[("RT_US", SC.index(r[2]))] = dict(zip(YEARS, r[3:10]))
+    rtx = [dict(zip(YEARS, r[2:9])) for r in wb["計算"].iter_rows(values_only=True) if r[0] == "RTX"]
+    if len(rtx) != 3:
+        bad.append("計算頁找不到三個情境的 RTX 列")
+
     # 來源線
     d2b = {r[0]: (r[2], r[3], r[4]) for r in load_workbook(last("humanoid"), data_only=True)["下游取數"].iter_rows(values_only=True)
            if isinstance(r[0], str) and isinstance(r[3], (int, float))}
@@ -85,11 +94,10 @@ def main():
             cmp(f"RV 需求 {SC[s]} {y}", units[("RV", s)][y], d2a[f"IR.red.rv.units.{y}.{sfx[s]}"] / 1e4)
             cmp(f"非協作裝機 {SC[s]} {y}", v["工業機器人（傳統）"], d2a[f"IR.inst.trad.{y}.{sfx[s]}"] / 1e4)
             cmp(f"協作裝機 {SC[s]} {y}", v["協作機器人"], d2a[f"IR.inst.cobot.{y}.{sfx[s]}"] / 1e4)
-            if y >= 2027:  # Robotaxi 全球 ≥ 美國（線 1a）
-                n += 1
+            if y >= 2027:  # Robotaxi：H 表美國值＝線 1a；全球＝美國＋美國以外
                 us = rt[s][h1.index(y)] / 1e4
-                if v["Robotaxi 新增車輛"] < us - TOL:
-                    bad.append(f"Robotaxi 全球 < 美國 {SC[s]} {y}：{v['Robotaxi 新增車輛']} < {us}")
+                cmp(f"Robotaxi 美國 {SC[s]} {y}", hx.get(("RT_US", s), {}).get(y), us)
+                cmp(f"Robotaxi 全球＝美國＋美國以外 {SC[s]} {y}", v["Robotaxi 新增車輛"], us + rtx[s][y])
 
     print(f"檔案：{src}")
     print(f"公式數：{nform}；錯誤值：{len(errs)}；讀線比對 {n} 項；不符 {len(bad)} 項")
