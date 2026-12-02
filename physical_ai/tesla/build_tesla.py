@@ -27,7 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VER = "v0.4"
 DATE_TAG = "20261202"
 OUT_NAME = f"{DATE_TAG}_Tesla個股模型_{VER}.xlsx"
-BASE = "/mnt/user-data/uploads/03-AI實體應用/20261028_TeslaTSLA.US_post_3Q26.xlsx"
+BASE = "/mnt/user-data/uploads/03-AI實體應用/個股模型/_原始資料/20261028_TeslaTSLA.US_post_3Q26.xlsx"
 args = sys.argv[1:]
 if "--base" in args:
     BASE = args[args.index("--base") + 1]
@@ -187,7 +187,7 @@ row("sbc_r", "股票薪酬 ÷ 營收（只用於收支關卡的自由現金流�
     "XBRL：9M26 股票薪酬 3,346 ÷ 9M26 營收 78,669＝4.25%", "DCF 以 NOPAT 扣股票薪酬，不加回（規格第 1 節）", None)
 
 sec("D. Optimus（v0.4：對外交付量＝全球人形出貨（讀線 2b v0.4）× Tesla 份額；Tesla 未揭露任何 Optimus 數字）")
-# v0.3.1 的量路徑（建置程式自設，不是原檔內容：原檔沒有 Optimus 台數）。v0.4 只用來推份額初值，讓基準數值重現前版。
+# v0.3.1 的量路徑（建置程式自設，不是原檔內容：原檔沒有逐年 Optimus 台數，只有法說的產線設計 100 萬台/年與獎酬里程碑文字）。v0.4 只用來推份額初值，讓基準數值重現前版。
 OPT_PRIOR_B = {2027: 2000, 2028: 20000, 2029: 80000, 2030: 200000, 2031: 350000, 2032: 550000, 2033: 800000, 2034: 1050000, 2035: 1300000}
 OPT_PRIOR_K = {"A": 1.6, "B": 1.0, "C": 0.25}      # v0.3.1 的情境量倍數（opt_k_A/B/C）
 L2B_NAME = {"A": "高", "B": "基準", "C": "低"}
@@ -857,7 +857,7 @@ def build(path_out):
     hdr(RB, r, ["項目", "口徑", "FY2026", "FY2027", "FY2028", "FY2030", "FY2032", "說明"]); r += 1
     FY_ = [2026, 2027, 2028, 2030, 2032]
     ra = r
-    RB.cell(r, 1, "本模型 FSD 活躍數（百萬，年末）"); RB.cell(r, 2, "原檔第 93 列年度欄（年末值；累積交車 × 滲透率）")
+    RB.cell(r, 1, "本模型 FSD 活躍數（百萬，年末）"); RB.cell(r, 2, "本模型引擎第 93 列年度欄（原檔公式，含 Cybertruck 停產修正；年末值＝累積交車 × 滲透率）")
     for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"={NG}{ENG[y]}93/1000000").number_format = "0.00"
     r += 1
     for k, nm in enumerate(("低", "基準", "高")):
@@ -868,9 +868,9 @@ def build(path_out):
     RB.cell(r, 1, "本模型 ÷ 線 1b 基準 − 1（活躍數）"); RB.cell(r, 2, "正＝本模型較高")
     for j in range(5):
         cl = openpyxl.utils.get_column_letter(3 + j); RB.cell(r, 3 + j, f"={cl}{ra}/{cl}{ra + 2}-1").number_format = "0.0%"
-    RB.cell(r, 8, "活躍數兩邊接近：本模型落在線 1b 低–高區間內"); r += 1
+    RB.cell(r, 8, "FY2027 起本模型落在線 1b 低–高區間內；FY2026 本模型 1.87，低於線的低值 1.92"); r += 1
     rr = r
-    RB.cell(r, 1, "本模型 FSD 營收（百萬美元，會計年度）"); RB.cell(r, 2, "原檔第 129 列年度欄 × fsd_k（FY2027 起）")
+    RB.cell(r, 1, "本模型 FSD 營收（百萬美元，會計年度）"); RB.cell(r, 2, "本模型引擎第 129 列年度欄（原檔公式，含 Cybertruck 停產修正）× fsd_k（FY2027 起）")
     for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"={NG}{ENG[y]}129" + ("*fsd_k" if y >= 2027 else "")).number_format = "#,##0"
     r += 1
     for k, nm in enumerate(("低", "基準", "高")):
@@ -886,7 +886,7 @@ def build(path_out):
     for j, y in enumerate(FY_):
         cl = openpyxl.utils.get_column_letter(3 + j)
         RB.cell(r, 3 + j, f'=IF(ISNUMBER({cl}{rr + 2}),{cl}{rr}/{cl}{rr + 2}-1,"—")').number_format = "0.0%"
-    RB.cell(r, 8, "FY2030 本模型的全年營收反而高於線的年末年化：差在單價（原檔季 ASP 自 FY2028 起每年 +5%；線 1b 混合月費 2030 年 80 美元，含區域折價）"); r += 1
+    RB.cell(r, 8, "FY2030 本模型的全年營收反而高於線的年末年化約 19%：主因是單價（本模型約 114.6 美元／月，原檔季 ASP 自 FY2028 起每年 +5%；線 1b 混合月費 80 美元，含區域折價；+43%），被付費戶較少（−17%）抵掉一部分。付費戶的差含三項：年末活躍數 −6%、全年平均對年末 −8%、買斷戶扣法不同 −5%（本模型固定扣 87 萬戶；線 1b 扣 80 萬戶並逐年遞減）"); r += 1
     RB.cell(r, 1, "讀法：線 1b v0.1 只到 2032 年、只輸出部分年份、沒有會計年度營收，也沒有讀本模型的交付與車隊；本模型要改讀線 1b，線 1b 須先升版（逐年到 2035、輸出會計年度營收、交付與車隊改讀本模型）。在那之前兩條路徑並列，差異列在本表。"); r += 1
     setw(RB, {"A": 30, "B": 10, "C": 46, "D": 10, "E": 20, "F": 60, "G": 15, "H": 44})
 
@@ -992,7 +992,7 @@ def sens_cases(meta, basewb_vals):
         lo, base, hi = kv[k]
         if k in opt_keys:
             cases.append(("Optimus 份額路徑（整組 ×0.25／×2，上限 100%）", "opt_sh_<年>_<情境> 共 27 格同時改", "、".join(opt_keys),
-                          {kk: (kv[kk][0], kv[kk][2]) for kk in opt_keys}, "三情境的 Tesla 份額同時改，線 2b 的全球出貨不動；高值在情境 B 的 FY2032–FY2034 被 100% 上限截斷"))
+                          {kk: (kv[kk][0], kv[kk][2]) for kk in opt_keys}, "三情境的 Tesla 份額同時改，線 2b 的全球出貨不動；高值在情境 B 的 FY2032–FY2034 被 100% 上限截斷。截斷使 FY2034 台數略降、FY2035 年增率上升，分部加總的市銷率變高，所以高值的加權目標價略高於前版的量路徑案例；DCF 腿是下降的"))
             done.update(opt_keys); continue
         if not isinstance(lo, (int, float)) and not isinstance(hi, (int, float)): continue
         if (lo is None or lo == base) and (hi is None or hi == base): continue
