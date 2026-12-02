@@ -1,11 +1,11 @@
 #!/bin/bash
-# CrowdStrike 個股模型 v0.2.2：建置（含敏感度整本重算）→ 反解 → 建置 → HTML → 全部核對。需要 python3＋openpyxl、LibreOffice。
+# CrowdStrike 個股模型 v0.2.3：建置（含敏感度整本重算）→ 反解 → 建置 → HTML → 全部核對。需要 python3＋openpyxl、LibreOffice。
 #   bash software_ai/crowdstrike/make_crowdstrike.sh            # 沿用已存的敏感度與反解（--quick）
 #   SENS=1 bash software_ai/crowdstrike/make_crowdstrike.sh     # 改了輸入或公式後重跑敏感度與反解
 # 注意：建置會把 dist/ 內既有成品（含同版號）搬進 dist/_待刪除/；重跑後須刪掉 _待刪除/ 內多出的同版複本。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
-N=software_ai/crowdstrike; SCR=/home/claude/scratch/crowdstrike; mkdir -p $SCR
+N=software_ai/crowdstrike; SCR="${TMPDIR:-/tmp}/scratch/crowdstrike"; mkdir -p $SCR
 if [ "${SENS:-0}" = "1" ]; then
   python3 $N/build_crowdstrike.py > /dev/null
   python3 $N/build_crowdstrike.py --reverse > /dev/null
@@ -13,7 +13,7 @@ if [ "${SENS:-0}" = "1" ]; then
 else
   python3 $N/build_crowdstrike.py --quick
 fi
-OUT=$(ls $N/dist/*_CrowdStrike個股模型_v0.2.2.xlsx)
+OUT=$(ls $N/dist/*_CrowdStrike個股模型_v0.2.3.xlsx)
 rm -f "$N/dist/_待刪除/$(basename "$OUT")" "$N/dist/_待刪除/$(basename "${OUT%.xlsx}.html")"
 python3 $N/gen_html_json.py "$OUT" $SCR/layout.json $N/html.json
 python3 tools/company_html/build_company_html.py $N

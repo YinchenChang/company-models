@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-02",
  "models": {
   "SNOW": {
    "folder": "snowflake",
@@ -499,81 +499,81 @@
    "ticker": "CRWD",
    "status": "ok",
    "html": {
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.html",
-    "name": "20261124_CrowdStrike個股模型_v0.2.2.html",
-    "date": "20261124",
-    "version": "v0.2.2",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.html",
+    "name": "20261202_CrowdStrike個股模型_v0.2.3.html",
+    "date": "20261202",
+    "version": "v0.2.3",
     "title": "CrowdStrike個股模型"
    },
-   "xlsx": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
-   "date": "2026-11-24",
-   "version": "v0.2.2",
+   "xlsx": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
+   "date": "2026-12-02",
+   "version": "v0.2.3",
    "title": "CrowdStrike個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 226.61,
     "cell": "Val!B9",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "現價（拆股後）",
     "date": "2026-11-13"
    },
    "dcf": {
-    "value": 5.30126759290159,
+    "value": 14.8480194225623,
     "cell": "Val!B6",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 117.609197869714,
     "cell": "Val!B7",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 股權口徑；單一分部）"
    },
    "tp": {
-    "value": 61.4552327313079,
+    "value": 66.2286086461382,
     "cell": "Val!B8",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.728806174787927,
+    "value": -0.707741897329605,
     "cell": "Val!B11",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B25",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B14",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
      "value": 10416.3878745828,
      "cell": "Val!B26",
-     "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+     "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
      "label": "入不敷出判定用（收支關卡：三情境最小值，同 B16，US$M）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+     "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
      "label": "入不敷出判定"
     }
    },
    "scen": null,
    "sbc_dcf": {
-    "value": 25.9602998146609,
+    "value": 32.6060071975629,
     "cell": "Recon!B39",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "DCF 目標價（目標時點，三情境加權），股票薪酬加回"
    },
    "sbc_abc": null,
@@ -589,13 +589,13 @@
      "Thesis!K62",
      "Thesis!K94"
     ],
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "AI 淨效果（US$M）＝AI 增量營收 + 定價侵蝕 − 增量推論成本｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A17",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "zero": false,
     "basis": "sbc_nc（Derived）：SBC 中屬非現金部分的比率（SBC ÷ SBC 加雇主薪資稅）｜%｜Derived｜FY2026：現金流量表 SBC 1,096.7 ÷ 調節表 SBC 與雇主薪資稅 1,130.6｜用於 FCF（現金口徑）與 SBC 加回案"
    },

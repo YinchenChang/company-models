@@ -428,7 +428,7 @@
      "type": "tornado",
      "title": "加權目標價相對基準：輸入取高值與聯動案例（一次改一個，整本重算）",
      "sheet": "Sens",
-     "rows": "14,19,22,80,81",
+     "rows": "14,19,22,84,85",
      "label_col": "A",
      "value_col": "E",
      "fmt": "sp1"
@@ -456,7 +456,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "4-81",
+      "rows": "4-85",
       "cols": [
        "A",
        "B",
@@ -486,11 +486,11 @@
      "items": [
       [
        "build_id",
-       "@Sens!D83"
+       "@Sens!D87"
       ],
       [
        "模型狀態",
-       "@Sens!D84"
+       "@Sens!D88"
       ]
      ]
     }
@@ -883,7 +883,7 @@
     {
      "type": "theme",
      "title": "FCFF：情境 A／B／C（十億美元，FY2026A–FY2037E）",
-     "x": "@CF!E39:P39",
+     "x": "@CF!E40:P40",
      "fmt": "n0",
      "stack": false,
      "pad": 1.2,
@@ -903,7 +903,7 @@
         "B",
         "：FCFF"
        ],
-       "y": "@CF!E49:P49",
+       "y": "@CF!E50:P50",
        "color": "#3b3838"
       },
       {
@@ -912,7 +912,7 @@
         "C",
         "：FCFF"
        ],
-       "y": "@CF!E83:P83",
+       "y": "@CF!E85:P85",
        "color": "#d9a08f"
       }
      ],
@@ -1246,7 +1246,7 @@
       ],
       [
        "build_id",
-       "@Sens!D83"
+       "@Sens!D87"
       ],
       [
        "來源 xlsx",

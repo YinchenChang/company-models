@@ -157,7 +157,7 @@ def main():
     ok(not re.search(r"<(script|link|img|iframe)[^>]+(src|href)=[\\]?[\"']?(https?:|//)", full_html, re.I), "無外部載入資源（含公司檔案）")
     hrefs = re.findall(r'href="([^"]+)"', html) + re.findall(r"href=\\\"([^\\\"]+)\\\"", html)
     hrefs = [h for h in hrefs if not h.startswith("${")]          # 模板運算式（值由 data.json 的 link 帶入，另於下一項檢查）
-    ok(all(h.startswith(("models/", "../")) for h in hrefs), f"連結皆為站內相對路徑（{len(hrefs)} 個 href 於模板，含站際切換）")
+    ok(all(h.startswith(("models/", "../", "adoptonomics/")) for h in hrefs), f"連結皆為站內相對路徑（{len(hrefs)} 個 href 於模板，含站際切換）")
     ok(all(not (mm.get("link") and not mm["link"].startswith("models/")) for mm in data["models"].values()), "模型連結皆為 models/<公司>.html")
     ok(not re.search(r"#(DIV/0!|N/A|REF!|VALUE!|NAME\?|NUM!|NULL!)|Err:\d{3}|\bNaN\b|undefined", html), "網頁無 # 錯誤值、NaN、undefined 字樣")
     # ---- (4) 個人情境與骨架 ----
