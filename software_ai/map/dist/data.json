@@ -9,7 +9,7 @@
   "models_note": "30／30 家有現行成品（版本 v0.1、v0.2.1、v0.2.2、v0.2.3）",
   "price_dates": "2026-11-13、2026-11-16、2026-11-23、2026-11-27",
   "relmult_date": "2026-11-17",
-  "extract_date": "2026-11-30"
+  "extract_date": "2026-12-02"
  },
  "kpis": [
   {
@@ -5322,51 +5322,51 @@
    "price": {
     "value": 226.61,
     "cell": "Val!B9",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "現價（拆股後）",
     "date": "2026-11-13"
    },
    "dcf": {
-    "value": 5.30126759290159,
+    "value": 14.8480194225623,
     "cell": "Val!B6",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
     "value": 117.609197869714,
     "cell": "Val!B7",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 股權口徑；單一分部）"
    },
    "tp": {
-    "value": 61.4552327313079,
+    "value": 66.2286086461382,
     "cell": "Val!B8",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.728806174787927,
+    "value": -0.707741897329605,
     "cell": "Val!B11",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B25",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B14",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "投資建議"
    },
    "scen": null,
    "sbc_dcf": {
-    "value": 25.9602998146609,
+    "value": 32.6060071975629,
     "cell": "Recon!B39",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "DCF 目標價（目標時點，三情境加權），股票薪酬加回"
    },
    "sbc_abc": null,
@@ -5381,19 +5381,19 @@
      "Thesis!K62",
      "Thesis!K94"
     ],
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "label": "AI 淨效果（US$M）＝AI 增量營收 + 定價侵蝕 − 增量推論成本｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A17",
-    "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+    "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
     "zero": false,
     "basis": "sbc_nc（Derived）：SBC 中屬非現金部分的比率（SBC ÷ SBC 加雇主薪資稅）｜%｜Derived｜FY2026：現金流量表 SBC 1,096.7 ÷ 調節表 SBC 與雇主薪資稅 1,130.6｜用於 FCF（現金口徑）與 SBC 加回案"
    },
-   "version": "v0.2.2",
-   "date": "2026-11-24",
-   "xlsx": "20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+   "version": "v0.2.3",
+   "date": "2026-12-02",
+   "xlsx": "20261202_CrowdStrike個股模型_v0.2.3.xlsx",
    "sbc_note": null,
    "missing": [
     "scen"
@@ -5402,14 +5402,14 @@
     "basis": {
      "value": 10416.3878745828,
      "cell": "Val!B26",
-     "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+     "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
      "label": "入不敷出判定用（收支關卡：三情境最小值，同 B16，US$M）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/crowdstrike/dist/20261124_CrowdStrike個股模型_v0.2.2.xlsx",
+     "file": "software_ai/crowdstrike/dist/20261202_CrowdStrike個股模型_v0.2.3.xlsx",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -13079,7 +13079,7 @@
   "公司名單、重要性與市場位置是判斷，市場份額未逐家查證；上市狀態有疑者在活頁簿標「待核」。已下市公司仍列為競爭參照。",
   "地位分數衡量今天的市場地位，不衡量 AI 讓它變好或變壞；AI 方向欄為判斷，不進分數。",
   "Palantir（PLTR，v0.2.3）未找到：情境 A／B／C 目標價",
-  "CrowdStrike（CRWD，v0.2.2）未找到：情境 A／B／C 目標價",
+  "CrowdStrike（CRWD，v0.2.3）未找到：情境 A／B／C 目標價",
   "HubSpot（HUBS，v0.2.2）未找到：情境 A／B／C 目標價",
   "Fujitsu 富士通（6702，v0.2.3）未找到：股票薪酬加回 DCF、股票薪酬加回 DCF：模型標「未找到」",
   "Fujitsu 富士通（6702）相對倍數庫註記：FUJITSU 2025-03-31：PS 缺（資料商未提供）；FUJITSU 2026-03-31：隱含 TTM 營收單季變動 +43%（重編／併購／資料錯誤，使用前核對）；PSG 有效點 6 < 12",
@@ -13108,7 +13108,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261124_Snowflake個股模型_v0.2.3.xlsx；Datadog 20261117_Datadog個股模型_v0.2.2.xlsx；Palantir 20261117_Palantir個股模型_v0.2.3.xlsx；CrowdStrike 20261124_CrowdStrike個股模型_v0.2.2.xlsx；Palo Alto Networks 20261124_Palo Alto Networks個股模型_v0.2.2.xlsx；Trend Micro 趨勢科技 20261117_趨勢科技個股模型_v0.2.1.xlsx；Salesforce 20261117_Salesforce個股模型_v0.2.3.xlsx；HubSpot 20261124_HubSpot個股模型_v0.2.2.xlsx；Accenture 20261117_Accenture個股模型_v0.2.3.xlsx；Fujitsu 富士通 20261117_Fujitsu個股模型_v0.2.3.xlsx；野村總研 NRI 20261124_野村總研個股模型_v0.2.3.xlsx；AppLovin 20261117_AppLovin個股模型_v0.2.3.xlsx；Naver 20261117_Naver個股模型_v0.2.3.xlsx；LY Corp 20261124_LY個股模型_v0.2.3.xlsx；Zscaler 20261129_Zscaler個股模型_v0.1.xlsx；Fortinet 20261129_Fortinet個股模型_v0.1.xlsx；Cloudflare 20261129_Cloudflare個股模型_v0.1.xlsx；MongoDB 20261129_MongoDB個股模型_v0.1.xlsx；Kakao 20261129_Kakao個股模型_v0.1.xlsx；CyberAgent 20261129_CyberAgent個股模型_v0.1.xlsx；快手 20261129_快手個股模型_v0.1.xlsx；NEC 20261129_NEC個股模型_v0.1.xlsx；Samsung SDS 20261129_SamsungSDS個股模型_v0.1.xlsx；Cognizant 20261129_Cognizant個股模型_v0.1.xlsx；Adobe 20261129_Adobe個股模型_v0.1.xlsx；ServiceNow 20261129_ServiceNow個股模型_v0.1.xlsx；SAP 20261129_SAP個股模型_v0.1.xlsx；Recruit 瑞可利 20261129_Recruit個股模型_v0.1.xlsx；Capcom 20261129_Capcom個股模型_v0.1.xlsx；Thomson Reuters 20261129_ThomsonReuters個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261124_Snowflake個股模型_v0.2.3.xlsx；Datadog 20261117_Datadog個股模型_v0.2.2.xlsx；Palantir 20261117_Palantir個股模型_v0.2.3.xlsx；CrowdStrike 20261202_CrowdStrike個股模型_v0.2.3.xlsx；Palo Alto Networks 20261124_Palo Alto Networks個股模型_v0.2.2.xlsx；Trend Micro 趨勢科技 20261117_趨勢科技個股模型_v0.2.1.xlsx；Salesforce 20261117_Salesforce個股模型_v0.2.3.xlsx；HubSpot 20261124_HubSpot個股模型_v0.2.2.xlsx；Accenture 20261117_Accenture個股模型_v0.2.3.xlsx；Fujitsu 富士通 20261117_Fujitsu個股模型_v0.2.3.xlsx；野村總研 NRI 20261124_野村總研個股模型_v0.2.3.xlsx；AppLovin 20261117_AppLovin個股模型_v0.2.3.xlsx；Naver 20261117_Naver個股模型_v0.2.3.xlsx；LY Corp 20261124_LY個股模型_v0.2.3.xlsx；Zscaler 20261129_Zscaler個股模型_v0.1.xlsx；Fortinet 20261129_Fortinet個股模型_v0.1.xlsx；Cloudflare 20261129_Cloudflare個股模型_v0.1.xlsx；MongoDB 20261129_MongoDB個股模型_v0.1.xlsx；Kakao 20261129_Kakao個股模型_v0.1.xlsx；CyberAgent 20261129_CyberAgent個股模型_v0.1.xlsx；快手 20261129_快手個股模型_v0.1.xlsx；NEC 20261129_NEC個股模型_v0.1.xlsx；Samsung SDS 20261129_SamsungSDS個股模型_v0.1.xlsx；Cognizant 20261129_Cognizant個股模型_v0.1.xlsx；Adobe 20261129_Adobe個股模型_v0.1.xlsx；ServiceNow 20261129_ServiceNow個股模型_v0.1.xlsx；SAP 20261129_SAP個股模型_v0.1.xlsx；Recruit 瑞可利 20261129_Recruit個股模型_v0.1.xlsx；Capcom 20261129_Capcom個股模型_v0.1.xlsx；Thomson Reuters 20261129_ThomsonReuters個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -13116,7 +13116,7 @@
   },
   {
    "k": "抽數",
-   "v": "software_ai/map/extract_models.py（2026-11-30）；每個數字在 data/models_extract.json 記檔名與儲存格"
+   "v": "software_ai/map/extract_models.py（2026-12-02）；每個數字在 data/models_extract.json 記檔名與儲存格"
   },
   {
    "k": "公司檔案",
