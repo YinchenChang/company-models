@@ -1117,6 +1117,13 @@ def main():
     base_calc = recalc(stage1, od, "base")
     base_vals = read_vals(base_calc, meta)
     kv = read_in_values(base_calc, meta)
+    # 防護（v0.5）：線 1b 的基準路徑選「Tesla 模型路徑」時，fsd_rev_<年> 必須等於本次重算後的引擎第 129 列；不一致＝線 1b 沒有跟著引擎重建
+    if L1B["sel"] == 1:
+        _ngv = openpyxl.load_workbook(base_calc, data_only=True)["Non-GAAP"]
+        _bad = [(y, kv[f"fsd_rev_{y}"][1], _ngv[f"{ENG[y]}129"].value) for y in range(2027, 2036)
+                if abs(kv[f"fsd_rev_{y}"][1] - _ngv[f"{ENG[y]}129"].value) > 0.5]
+        if _bad:
+            raise SystemExit(f"停止：線 1b 基準路徑與本模型引擎第 129 列不一致 {_bad[:3]}；請先重建線 1b（build_smart_car.py）再重建本模型")
     print("基準：", base_vals)
     # 指紋（以重算後 In D:F 數值）
     fp = openpyxl.load_workbook(base_calc, data_only=True)["Sens"]["L2"].value

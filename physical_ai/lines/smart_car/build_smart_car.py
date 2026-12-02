@@ -116,7 +116,7 @@ doc = [
  "標記：[Verified] 可公開驗證附出處；[Interested-party] 寫明利害方；[Analogy] 寫明類比；[Assumed] 判斷（一律給三值）；[Derived] 由其他數推算。類別：[P] 物理／[A] 會計恆等式／[I] 誘因資訊。",
  "情境：計算頁三個區塊（低／基準／高）用同一組公式，只換讀輸入頁的欄；情境頁彙整 2026–2032。內插：2026→2030 線性、2030→2032 線性。",
  "敏感度：以 build 腳本的 Python 鏡像（與計算頁同一組等式）逐一把單一輸入換成低情境／高情境值、其餘維持基準，量測 2030 年輸出變動；敏感度頁上方為承重變數排序，下方才是基準結果與一致性核對（Python 基準＝Excel 計算頁，差額應為 0）。",
- "下游取數：給個股模型（Tesla、耐世特、地平線、Mobileye 等）讀的輸出，全部以公式連到計算頁。",
+ "下游取數：給個股模型（Tesla、耐世特、地平線、Mobileye 等）讀的輸出，全部是公式：既有各列連到計算頁，v0.2 新增的 FSD_ 各列連到 FSD_逐年頁。",
  "已知限制：(1) 情境內各變數同向（低＝全部偏保守），未建變數間相關（例如 SBW 降價會提高滲透率）；(2) Tesla 交付與車隊應以 Tesla 個股模型為準，本模型暫放區間並列入對帳；(3) 運算內容為暫定區間，待接 AI供應鏈；(4) FSD 邊際成本與買斷戶拆分 Tesla 未揭露；(5) 中國城市 NOA 兩個口徑差約 5 個百分點；(6) 不含海外（歐美日）非 Tesla ADAS 內容，Mobileye 只列追蹤。",
  "建置：python3 physical_ai/lines/smart_car/build_smart_car.py；LibreOffice headless 重算後檢查 0 錯誤值。",
 ]
@@ -405,6 +405,13 @@ SR.column_dimensions["B"].width = 160
 # Tesla 模型路徑：讀 Tesla 個股模型成品的引擎年度欄（Non-GAAP 頁；這三列不受 Tesla 模型 In 頁影響，所以沒有循環）。
 TS_PATH = sorted(glob.glob(os.path.join(HERE, "..", "..", "tesla", "dist", "*Tesla個股模型_v*.xlsx")))[-1]
 _ng = openpyxl.load_workbook(TS_PATH, data_only=True)["Non-GAAP"]
+# 防護：底稿欄位或列位移時中止，不靜默讀錯年份
+for _r, _lab in ((91, "總汽車銷量"), (93, "FSD活躍訂閱數"), (129, "FSD營收")):
+    if not str(_ng.cell(_r, 1).value or "").startswith(_lab):
+        raise SystemExit(f"{os.path.basename(TS_PATH)} Non-GAAP 第 {_r} 列標籤不是「{_lab}」：{_ng.cell(_r, 1).value}")
+for _y in range(2026, 2036):
+    if str(_ng.cell(1, 87 + (_y - 2025)).value) != f"FY{_y - 2000}":
+        raise SystemExit(f"{os.path.basename(TS_PATH)} Non-GAAP 年度欄表頭不是 FY{_y - 2000}：{_ng.cell(1, 87 + (_y - 2025)).value}")
 FY = list(range(2026, 2036))
 TS = {}
 for _y in FY:
@@ -491,7 +498,7 @@ for y in FY: FS.column_dimensions[FC[y]].width = 11
 # 下游取數：逐年代號（v0.2 新增；既有各列不動）
 row = DS.max_row + 2
 DS.cell(row, 1, "v0.2 新增（FSD_逐年頁）：名稱固定，Tesla 個股模型依名稱與年份取數").font = BOLD; row += 1
-for nm, key, unit, scope, fmt in (("FSD_ACT 基準路徑：FSD 活躍數（年末）", "act", "百萬", "基準＝FSD_逐年!B3 選擇的路徑（預設 Tesla 模型路徑）；低／高＝基準 × 線自估的情境比例", "0.00"),
+for nm, key, unit, scope, fmt in (("FSD_ACT 基準路徑：FSD 活躍數（年末）", "act", "百萬", "基準＝FSD_逐年!B3 選擇的路徑（預設 Tesla 模型路徑）；低／高＝基準 × 線自估的情境比例，是兩組假設相乘、沒有獨立依據，只供看區間形狀", "0.00"),
                                   ("FSD_REV_FY 基準路徑：FSD 營收（會計年度）", "rev", "百萬美元", "同上；2026 只有基準", "#,##0")):
     for y in FY:
         DS.cell(row, 1, nm); DS.cell(row, 2, y)
