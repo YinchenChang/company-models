@@ -8,8 +8,10 @@ BR_NowSubs,ServiceNow 年化訂閱營收,16,十億美元,2026（約值）,Derive
 BR_CrmAI,Salesforce Agentforce 年化經常性營收,0.5,十億美元,截至 2025-10 的一季,Interested-party,原文「超過 5 億」；已過期一年,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
 BR_CrmRev,Salesforce 年化營收,41,十億美元,同期（約值）,Derived,約值,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
 BR_MetaAdv,Meta Advantage+ 年化營收,75,十億美元,2026Q2,Interested-party,原文「超過 750 億」,https://www.nasdaq.com/articles/meta-platforms-q2-earnings-call-highlights
+BR_MetaAdvPrev,同上，前值,60,十億美元,2025Q3,Interested-party,原文「超過 600 億」；2025-10-29 法說,https://www.marketingdive.com/news/meta-ai-bets-supercharge-marketing-efficiency-costs/804238/
 BR_MetaAds,Meta 年化廣告營收,237.6,十億美元,2026Q2（約值）,Derived,季廣告營收年化,https://247wallst.com/investing/2026/08/31/metas-60-billion-ai-machine-could-dethrone-google-search-by-year-end/
-BR_GptPaid,ChatGPT 付費訂閱,0.5,億人,2026-02,Interested-party,,https://9to5mac.com/2026/02/27/chatgpt-approaching-1-billion-weekly-active-users/
+BR_GptPaid,ChatGPT 付費訂閱,0.5,億人,2026-02,Interested-party,"OpenAI 官方 2026-02-27：「超過 5,000 萬消費者訂閱」；另有超過 900 萬付費商務使用者不在此數",https://9to5mac.com/2026/02/27/chatgpt-approaching-1-billion-weekly-active-users/
+BR_GptPaidPrev,同上，前值,0.35,億人,2025-07,Interested-party,The Information 引述知情人士（Reuters 2025-11-26 轉述，未能查證）；只含 Plus 與 Pro,https://tech.yahoo.com/ai/chatgpt/articles/openai-projected-least-220-million-012027742.html
 BR_GptWAU,ChatGPT 週活躍用戶,9,億人,2026-02,Interested-party,,https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users
 BR_GptWAUPrev,同上，前值,8,億人,2025-10,Interested-party,,https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users
 BR_GeminiMAU,Gemini 應用程式月活躍用戶,10,億人,2026Q3,Interested-party,原文「10 億以上」,https://ppc.land/gemini-app-gains-350m-users-in-a-year-to-pass-1bn-alphabet-says/

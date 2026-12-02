@@ -135,27 +135,36 @@ def months(a, b):
 
 
 import statistics
-gro, mis, mon = [], [], []
+gro, mis, cell, kx = [], [], {}, {}
 for r in rd("velocity.csv"):
     n = months(r["本期年月"], r["前期年月"])
     ok(n > 0, f"velocity {r['id']}：間隔 {n} 個月")
     x = (ref(r["本期"]) / ref(r["前期"])) ** (12 / n)
+    kx[r["id"]] = x
     early = tuple(map(int, r["前期年月"].split("-"))) < (2024, 12)
     q = None if (early or r["計量"] == "占比") else x / (gwat(r["本期年月"]) / gwat(r["前期年月"])) ** (12 / n)
-    if r["計量"] in ("人數", "企業家數", "工時"):
+    g = "非" if r["計量"] in ("人數", "企業家數", "工時") else "金" if r["計量"] in ("金額", "席位", "付費訂閱") else None
+    if g == "非":
         gro.append(x)
         if q is not None:
             mis.append(q)
-    elif r["計量"] in ("金額", "席位"):
-        mon.append(q)
+    if g and q is not None:
+        cell.setdefault((r["端"], g), []).append(q)
 close(name("OUT_VelN"), len(mis), "非金額指標（有錯配比）個數")
 close(name("OUT_VelAbove"), sum(1 for q in mis if q > 1), "非金額指標錯配比大於 1 的個數")
 close(name("OUT_VelMedian"), statistics.median(gro), "非金額指標年化倍數中位數")
 close(name("OUT_VelMismMedian"), statistics.median(mis), "非金額指標錯配比中位數")
 close(name("OUT_VelNonMoneyMax"), max(mis), "非金額指標錯配比最高值")
-close(name("OUT_VelMoneyMin"), min(mon), "金額與席位指標錯配比最低值")
 close(name("OUT_VelMonet"), 1 / statistics.median(mis), "所需每單位付費倍數（中位數列）")
 close(name("OUT_VelMonetLo"), 1 / max(mis), "所需每單位付費倍數（低端）")
+close(name("OUT_EntNonMax"), max(cell[("企業", "非")]), "企業 × 非金額：錯配比最高")
+close(name("OUT_EntMoneyMin"), min(cell[("企業", "金")]), "企業 × 金額：錯配比最低")
+close(name("OUT_EntMoneyN"), len(cell[("企業", "金")]), "企業 × 金額：指標數")
+close(name("OUT_ConNonMax"), max(cell[("消費", "非")]), "消費 × 非金額：錯配比最高")
+close(name("OUT_ConMoneyMax"), max(cell[("消費", "金")]), "消費 × 金額：錯配比最高")
+close(name("OUT_ConMoneyN"), len(cell[("消費", "金")]), "消費 × 金額：指標數")
+close(name("OUT_PerFirm"), kx["V_MENLO"] / kx["V_RAMP"], "每家付費企業支出年化倍數")
+ok(name("OUT_EntMoneyMinAlt") <= name("OUT_EntMoneyMin") and name("OUT_TokMism") > 0, "敏感度列與 token 列有值")
 
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]

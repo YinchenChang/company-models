@@ -14,8 +14,8 @@ from openpyxl.utils import get_column_letter as CL
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v0.1.1"
-DATE = "20261201"
+VERSION = "v0.1.2"
+DATE = "20261202"
 OUT = HERE / "dist" / f"{DATE}_Adoptonomics_{VERSION}.xlsx"
 
 F = "Arial"
@@ -220,7 +220,7 @@ s.table("四層 × 兩端", ["層", "端", "名稱", "分子", "分母", "狀態
     ["強度", "消費", "付費轉換率", "付費訂閱數", "活躍用戶數", "追蹤（公司自報，量級）", "使用時間份額因需付費面板，暫不追蹤"],
     ["金額", "企業", "AI 營收滲透率（供給側籃子）", "軟體公司 AI 產品年化營收或合約值", "該公司年化營收", "追蹤（逐家取財報；v0.1 只有 2 家）", "定義由揭露方決定，須維護口徑變動紀錄"],
     ["金額", "消費", "平台 AI 廣告產品占比", "AI 全自動廣告產品營收", "平台廣告營收", "追蹤（Meta）", "AI 搜尋占查詢比因分母不揭露，暫不追蹤"],
-    ["回報", "企業", "節省工時占比", "受訪者自陳因 AI 節省的工時", "就業者總工時", "追蹤（主指標 聯準節省工時）", "2026-12-01 新增此層，用來檢驗閉環；可撤回"],
+    ["回報", "企業", "節省工時占比", "受訪者自陳因 AI 節省的工時", "就業者總工時", "追蹤（主指標 聯準節省工時）", "2026-12-01 新增此層，用來檢驗閉環；2026-12-02 確認保留"],
     ["回報", "消費", "（無可追蹤指標）", "", "", "缺口", "消費者剩餘沒有公開的定期量測；以付費轉換與續訂間接觀察"],
     ["替代", "企業", "席位流失", "既有軟體減少的席位數", "期初席位數", "觀察清單", "多數公司不揭露席位數（分不出來）；先補淨留存率與外包公司人數"],
 ])
@@ -265,8 +265,8 @@ s.table("現況判讀（2026-12-01 寫定；讀數更新時須重寫）", ["問�
      "兩者的關係。期間與範圍都不同（全球 token 對美國工時）；可能的解釋至少有代理人自動執行、嵌入式與免費使用、每任務推理 token 增加、社會吸收較慢，目前分不出來。單季下降也可能在抽樣誤差內。"],
     ["花的錢拿得回來嗎", "節省工時以平均薪資評價後，要蓋過全部企業 AI 部署支出，實現率門檻見 Closure 頁。若間接投入為直接支出的 2 倍（假設，無實證），即使實現率 100% 也無法打平；間接投入倍數的打平門檻見 Closure 頁。McKinsey 2026 調查（利害方、自陳）：八成稱個人生產力提升，三成七稱 AI 對公司 EBIT 有貢獻，後者與一年前大致相同。",
      "回報倍數的基準值。實現率與間接投入都沒有實證依據，合理範圍內結論會翻。個人層與公司層是同一調查的不同問題，不能直接比水準。"],
-    ["速度跟得上供給嗎", "供給端 2026 年上線 GW 約為前一年的 1.8 倍（年底口徑）至 2.2 倍（年平均口徑）。以人數、企業家數、工時計的指標（起點在 2024 年底以後者），在各自期間內的年化倍數都低於同期供給；兩個金額與席位指標高於同期供給，但各只有一個利害方來源。照現在的人數與工時速度，缺口要靠每單位變現補，所需倍數見 Velocity 頁。",
-     "缺口多久收斂。那需要起點覆蓋率（Tokenomics 回本口徑）與 token 單價路徑，權威在 AI供應鏈。金額層沒有季頻序列，按季的錯配目前量不到。需求是否在減速也不能說：有前一段可比的指標太少，且其中有基期與比率型的問題。"],
+    ["速度跟得上供給嗎", "供給端 2026 年上線 GW 約為前一年的 1.8 倍（年底口徑）至 2.2 倍（年平均口徑）。在分得出端的指標裡，錯配比大於 1 的只有企業端的金額與席位兩個（各只有一個利害方來源）；未分端的 Google token 也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱，在各自期間內都長得比同期供給慢。",
+     "缺口多久收斂（需要起點覆蓋率與 token 單價路徑，權威在 AI供應鏈）。消費端落後是否為結構性：每格只有二到三個指標，供給端沒有拆企業與消費，Meta 的產品由廣告主付費、歸哪一端有爭議。金額層沒有季頻序列，按季的錯配目前量不到。"],
 ])
 
 # ---------------------------------------------------------------- Closure
@@ -350,7 +350,7 @@ s.table("D. 企業層的回報調查（全部有利害關係，只作對照）",
 ], fmts=[None, "0.00", None, "0.00", None, None])
 
 # ---------------------------------------------------------------- Velocity
-s = Sheet("Velocity", [36, 7, 9, 7, 11, 7, 5, 11, 7, 5, 11, 12, 9, 11, 7, 5, 12, 8, 70])
+s = Sheet("Velocity", [36, 7, 10, 7, 11, 7, 5, 11, 7, 5, 11, 12, 9, 11, 7, 5, 12, 8, 70])
 s.title("Velocity｜速度", f"問題：滲透的速度夠不夠快，跟不跟得上供給端的擴張（收支錯配）。供給端唯讀自 Wattonomics：{WTV}。只量測，不進帳。")
 WN = wt["names"]
 yrs = [2024, 2025, 2026, 2027, 2028]
@@ -412,9 +412,9 @@ for i, v in enumerate(vel):
         sup, mism = "不適用", "不適用"
     else:
         sup, mism = f"=(({gw('F', 'G', r)})/({gw('I', 'J', r)}))^(12/{n})", f"=K{r}/L{r}"
-    rows.append([v["指標"], v["層"], v["計量"], v["型態"], vref(v["本期"]), y1, m1, vref(v["前期"]), y0, m0,
-                 f"=(E{r}/H{r})^(12/{n})", sup, mism] + seg2 + [v["標記"] + "｜" + v["備註"] if v["備註"] else v["標記"]])
-hdr = ["指標", "層", "計量", "型態", "本期", "年", "月", "前期", "年", "月", "年化倍數", "同期供給年化倍數", "錯配比", "再前期", "年", "月", "前一段年化倍數", "加速度", "標記｜備註"]
+    rows.append([v["指標"], v["端"], v["計量"], v["層"], vref(v["本期"]), y1, m1, vref(v["前期"]), y0, m0,
+                 f"=(E{r}/H{r})^(12/{n})", sup, mism] + seg2 + [v["標記"] + "｜" + v["型態"] + "型" + ("｜" + v["備註"] if v["備註"] else "")])
+hdr = ["指標", "端", "計量", "層", "本期", "年", "月", "前期", "年", "月", "年化倍數", "同期供給年化倍數", "錯配比", "再前期", "年", "月", "前一段年化倍數", "加速度", "標記｜型態｜備註"]
 r1, r2 = s.table("B. 需求端的速度 對 同期供給（年化倍數＝（本期 ÷ 前期）^（12 ÷ 間隔月）；錯配比＝需求年化倍數 ÷ 同期供給年化倍數）", hdr, rows,
                  fonts=[None, None, None, None, None, f_in, f_in, None, f_in, f_in, None, None, None, None, f_in, f_in, None, None, None],
                  fmts=[None, None, None, None, "#,##0.00", "0", "0", "#,##0.00", "0", "0", '0.00"x"', '0.00"x"', "0.00", "#,##0.00", "0", "0", '0.00"x"', None, None])
@@ -424,31 +424,52 @@ s.note("錯配比大於 1 表示該指標在自己的期間內長得比供給端
 s.r += 1
 rng = lambda col: f"{col}{VB[0]}:{col}{VB[1]}"
 nonm = f'(({rng("C")}="人數")+({rng("C")}="企業家數")+({rng("C")}="工時"))'
-mon = f'(({rng("C")}="金額")+({rng("C")}="席位"))'
+mon = f'(({rng("C")}="金額")+({rng("C")}="席位")+({rng("C")}="付費訂閱"))'
 numq = f'ISNUMBER({rng("M")})'
-r1, _ = s.table("C. 彙總", ["項目", "值", "", "", "說明"], [
-    ["非金額計量（人數、企業家數、工時）：有錯配比的指標個數", f"=SUMPRODUCT({nonm}*{numq})", None, None, "起點早於 2024 年底的兩列不計"],
+cells = [("企業", "人數、家數、工時", nonm), ("企業", "金額、席位、付費訂閱", mon), ("消費", "人數、家數、工時", nonm), ("消費", "金額、席位、付費訂閱", mon)]
+rows = []
+for e_, g_, grp in cells:
+    cond = f'({rng("B")}="{e_}")*{grp}*{numq}'
+    rows.append([e_, g_, f"=SUMPRODUCT({cond})", f"=MIN(IF({cond}=1,{rng('M')}))", f"=MEDIAN(IF({cond}=1,{rng('M')}))", f"=MAX(IF({cond}=1,{rng('M')}))",
+                 f'=SUMPRODUCT({cond}*IF({numq},{rng("M")}>1,0))'])
+r1, r2 = s.table("C. 錯配比依「端 × 計量」分格", ["端", "計量", "指標數", "錯配比最低", "中位數", "最高", "大於 1 的個數"], rows,
+                 fmts=[None, None, "0", "0.00", "0.00", "0.00", "0"], key_rows=(1,))
+VQ = r1
+from openpyxl.worksheet.formula import ArrayFormula
+for k in range(4):
+    for col in (4, 5, 6):
+        c = s.ws.cell(VQ + k, col)
+        c.value = ArrayFormula(c.coordinate, c.value)
+s.note("讀法：大於 1 的集中在哪一格。token（端為混合）與不計錯配比的列不在本表。供給端沒有拆企業與消費，每格都是對同一個總供給比。")
+s.r += 1
+vrow = lambda vid: VB[0] + [v["id"] for v in vel].index(vid)
+r1, _ = s.table("D. 彙總", ["項目", "值", "", "", "說明"], [
+    ["非金額計量（兩端合計）：有錯配比的指標個數", f"=SUMPRODUCT({nonm}*{numq})", None, None, "起點早於 2024 年底的兩列不計"],
     ["其中錯配比大於 1 的個數", f'=SUMPRODUCT({nonm}*IF({numq},{rng("M")}>1,0))', None, None, "長得比同期供給快"],
     ["非金額計量：年化倍數中位數（全部列）", f"=MEDIAN(IF({nonm}=1,{rng('K')}))", None, None, ""],
     ["非金額計量：錯配比中位數", f"=MEDIAN(IF({nonm}*{numq}=1,{rng('M')}))", None, None, ""],
     ["非金額計量：錯配比最高值", f"=MAX(IF({nonm}*{numq}=1,{rng('M')}))", None, None, "小於 1 表示全部落後同期供給"],
-    ["金額與席位計量：錯配比最低值", f"=MIN(IF({mon}=1,{rng('M')}))", None, None, "兩個指標各只有一個利害方來源；獨立路徑數 0"],
     ["追上同期供給所需的每單位付費倍數（中位數列）", f"=1/B{{med}}", None, None, "1 ÷ 錯配比中位數：人數或工時照現在的速度長，每個單位的付費金額每年要再長這麼多倍，覆蓋率才不惡化"],
     ["同上，最接近供給的一列", f"=1/B{{mx}}", None, None, "1 ÷ 錯配比最高值（所需倍數的低端）"],
+    ["每家付費企業支出的年化倍數（量級）", f"=K{vrow('V_MENLO')}/K{vrow('V_RAMP')}", None, None, "企業 AI 支出年化倍數 ÷ 企業付費率年化倍數；兩個來源範圍與期間不同，只是量級"],
+    ["敏感度：Meta Advantage+ 改歸企業端時，企業金額格的最低錯配比", f"=MIN(D{VQ + 1},M{vrow('V_METAADV')})", None, None, "付錢的是廣告主；改歸後企業端金額不再一律大於 1，但大於 1 的仍都在企業端"],
+    ["未分端的 token 列錯配比", f"=M{vrow('V_TOK')}", None, None, "Google 全產品 token（未校準）；企業與消費混合，不在 C 段四格內"],
     ["有前一段可比的指標：減速個數 ÷ 個數", f'=COUNTIF({rng("R")},"減速")&" ÷ "&(COUNTIF({rng("R")},"加速")+COUNTIF({rng("R")},"減速"))', None, None, "其中 token 由極低基期回落、歐盟為比率型；樣本太少，不據此下結論"],
-], fmts=[None, "0.00", None, None, None], key_rows=(4, 5, 6))
+], fmts=[None, "0.00", None, None, None], key_rows=(3, 5))
 VC = r1
-from openpyxl.worksheet.formula import ArrayFormula
-for k in (1, 2, 3, 4, 5):
+for k in (1, 2, 3, 4):
     c = s.ws.cell(VC + k, 2)
     c.value = ArrayFormula(c.coordinate, c.value)
-for k in (6, 7):
+for k in (5, 6):
     c = s.ws.cell(VC + k, 2)
     c.value = c.value.replace("{med}", str(VC + 3)).replace("{mx}", str(VC + 4))
     c.number_format = '0.00"x"'
+s.ws.cell(VC + 7, 2).number_format = '0.00"x"'
+for k in (8, 9):
+    s.ws.cell(VC + k, 2).number_format = '0.00'
 for k in (0, 1):
     s.ws.cell(VC + k, 2).number_format = "0"
-s.note("判讀（2026-12-01 寫定）：以人數、企業家數、工時計的指標，在各自期間內都長得比供給端慢；兩個金額與席位指標長得比供給端快，但各只有一個利害方來源，且金額序列只有年頻、前後期口徑是否一致分不出來。能說的是方向：照現在的人數與工時速度，缺口要靠每單位變現（用量 × 單價）補，所需倍數見上表（各指標混合了人數、企業家數、工時，「每單位」只是量級）。缺口多久收斂要另有起點覆蓋率，本頁不回答。")
+s.note("判讀（2026-12-02 寫定）：在分得出端的指標裡，錯配比大於 1 的只有企業端的金額與席位兩個（各只有一個利害方來源；企業 AI 支出前後期口徑是否一致分不出來）；未分端的 Google token 也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱都低於 1。兩點保留：Meta Advantage+ 由廣告主付費，改歸企業端後企業金額不再一律大於 1（見 D 段）；ChatGPT 付費訂閱兩期口徑可能不同。每格只有二到三個指標，供給端也沒有拆兩端，不能說消費端落後是結構性的。缺口多久收斂要另有起點覆蓋率，本頁不回答。")
 s.note("限制：錯配按季發生，金額層沒有季頻序列。補法依證據強度對成本排序：首選 AI 營收籃子擴到 10–15 家加模型公司營收做季頻（若籃子含雲端大廠，與供給端是同一批公司，不算獨立路徑）；次佳 Ramp 每員工 AI 支出（月頻、單一利害方）；第三 OpenRouter 每週 token 乘單價（單一平台）。")
 
 # ---------------------------------------------------------------- TokCal
@@ -572,9 +593,10 @@ s.table("定義與追蹤", ["編號", "題目", "決定", "理由"], [
     [6, "分類軸", "五原型為主軸，加替代風險軸與兩個量測欄；次產業留作標籤；先並列一版", "五原型已在 repo"],
     [7, "優先補的缺口", "職能別工時、替代面間接量、韓國與印度官方使用率", "見 Gaps"],
 ])
-s.table("本版另外做的事（建置者決定，可撤回）", ["編號", "項目", "內容", "理由"], [
+s.table("建置者提出、專案負責人 2026-12-02 07:54 確認照預設的事項", ["編號", "項目", "內容", "理由"], [
     ["a", "新增「回報」層與 Closure 頁", "節省工時、企業層回報調查、回報倍數的成立條件", "三層只量採用與投入，量不到回報；要檢驗閉環必須有這一層"],
-    ["b", "token 層級校準採價格比", "以 Tokenomics IF_PriceRef 對 Sol 的比當品質權重；成功率比並列", "價格比可直接由快照計算；是否改用其他基礎待專案負責人決定"],
+    ["b", "token 層級校準採價格比", "以 Tokenomics IF_PriceRef 對 Sol 的比當品質權重；成功率比並列", "價格比可直接由快照計算；已確認以價格比為主、成功率比並列"],
+    ["e", "Velocity 加「端」欄與消費端金額兩列（v0.1.2）", "ChatGPT 付費訂閱、Meta Advantage+ 年化營收；C 段改為「端 × 計量」分格。專案負責人 2026-12-02 觀察到大於 1 的都與企業相關，08:04 指示加入", "原表沒有消費端金額指標，「企業」與「金額」兩個解釋分不開"],
     ["d", "新增 Velocity 頁（v0.1.1）", "需求端年化倍數與加速度，對 Wattonomics 的供給端上線 GW 倍數；專案負責人 2026-12-01 18:35 同意", "滲透的速度決定收支錯配能否收斂；新雲逐家的合約與債務帳仍在 AI供應鏈"],
     ["c", "不另開 repo", "放在 company-models 的 software_ai/adoptonomics/；網頁發布到站上 software_ai/adoptonomics/", "沿用路徑歸屬、CI、Tokenomics 取數工具與既有發布流程"],
 ])
@@ -634,9 +656,17 @@ define("OUT_VelAbove", f"Velocity!$B${VC + 1}")
 define("OUT_VelMedian", f"Velocity!$B${VC + 2}")
 define("OUT_VelMismMedian", f"Velocity!$B${VC + 3}")
 define("OUT_VelNonMoneyMax", f"Velocity!$B${VC + 4}")
-define("OUT_VelMoneyMin", f"Velocity!$B${VC + 5}")
-define("OUT_VelMonet", f"Velocity!$B${VC + 6}")
-define("OUT_VelMonetLo", f"Velocity!$B${VC + 7}")
+define("OUT_EntNonMax", f"Velocity!$F${VQ}")
+define("OUT_EntMoneyMin", f"Velocity!$D${VQ + 1}")
+define("OUT_EntMoneyN", f"Velocity!$C${VQ + 1}")
+define("OUT_ConNonMax", f"Velocity!$F${VQ + 2}")
+define("OUT_ConMoneyMax", f"Velocity!$F${VQ + 3}")
+define("OUT_ConMoneyN", f"Velocity!$C${VQ + 3}")
+define("OUT_PerFirm", f"Velocity!$B${VC + 7}")
+define("OUT_EntMoneyMinAlt", f"Velocity!$B${VC + 8}")
+define("OUT_TokMism", f"Velocity!$B${VC + 9}")
+define("OUT_VelMonet", f"Velocity!$B${VC + 5}")
+define("OUT_VelMonetLo", f"Velocity!$B${VC + 6}")
 define("OUT_TokMin", f"TokCal!$B${T5}")
 define("OUT_TokMax", f"TokCal!$B${T5 + 1}")
 define("OUT_TokSpread", f"TokCal!$B${T5 + 2}")
