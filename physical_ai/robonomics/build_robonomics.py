@@ -382,8 +382,8 @@ for si, (sc, lname, li) in enumerate(SCN):
     r_j6 = s.row(["線 6 與線 2b 的絲杠需求是否一致（±5%）", ""] + [(f'=IF(ABS({c}{r_26}-1)<=0.05,"一致","不一致")', "f", None) for c in cs])
     s.end(f"情境 {sc}")
     USE[sc] = dict(r1=r_r1, rh=r_rh, r26=r_26, js=r_js, jh=r_jh, ad=r_ad, sd=r_sd)
-    CHK.append((f"人形 Tesla 絲杠用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_js}:H{r_js},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.2 已處理"))
-    CHK.append((f"人形 Tesla 諧波用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jh}:H{r_jh},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.3 已處理"))
+    CHK.append((f"人形 Tesla 絲杠用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_js}:H{r_js},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.2 已處理；龍頭占比初值取自 Tesla 路徑，本項在對應情境必然成立，不是獨立驗證"))
+    CHK.append((f"人形 Tesla 諧波用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jh}:H{r_jh},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.3 已處理；龍頭占比初值取自 Tesla 路徑，本項在對應情境必然成立，不是獨立驗證"))
     CHK.append((f"線 6 與線 2b 的絲杠需求一致（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_j6}:H{r_j6},\"不一致\")=0,\"OK\",\"FAIL\")", "2027–2032 各年；線 6 尚未改讀線 2b"))
 s.widths([36, 34, 13, 13, 13, 13, 13, 13])
 
