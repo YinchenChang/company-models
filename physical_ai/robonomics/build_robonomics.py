@@ -19,7 +19,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
 
-VERSION = "v0.1"
+VERSION = "v0.1.1"
 DATE = "20261202"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PA = os.path.dirname(HERE)  # physical_ai/
@@ -60,8 +60,8 @@ def ds_table(d):
 
 H2B = ds_table("lines/humanoid")
 H2B_FILE = base("lines/humanoid")
-if "SCREW_ADOPT_2030" not in H2B:
-    sys.exit("停止：線 2b 成品不是 v0.2 以後的版本（缺 SCREW_ADOPT_<年>）")
+if "HARM_ADOPT_2030" not in H2B:
+    sys.exit("停止：線 2b 成品不是 v0.3 以後的版本（缺 HARM_ADOPT_<年>）")
 
 # 線 6：行星滾柱絲杠需求（萬根），情境頁
 L6_FILE = base("lines/components")
@@ -267,7 +267,7 @@ for t in [
     "本版完成量測：人形（各家加總、單一整機廠用量、零組件份額）、Robotaxi 美國營運商份額。只盤點未量測：Robotaxi 中國與海外、FSD 與同類功能、零組件層的工業需求。",
     "限制：(1) 只涵蓋已建模型的公司，Figure、智元、Agility、Boston Dynamics 等沒有模型，「各家加總」是下限；(2) Tesla 是對外交付量，不含自用；線是全球出貨（含小型機）；"
     "(3) 「單一整機廠用量」假設 Optimus 量產版每台 14 支行星滾柱絲杠、16 個旋轉關節全用諧波（線 2b 的全尺寸規格），Tesla 模型本身沒有每台用量；"
-    "(4) 下游個股模型目前仍讀線 2b v0.1，本檔讀的是線 2b v0.2，個股改讀後數字會變；(5) 達明的模型也有人形台數（2030 年基準約 250 台），量太小未列入各家加總。",
+    "(4) 下游個股模型目前仍讀線 2b v0.1，本檔讀的是線 2b v0.3，個股改讀後數字會變；(5) 達明的模型也有人形台數（2030 年基準約 250 台），量太小未列入各家加總。",
 ]:
     s.note(t)
 s.widths([160])
@@ -368,6 +368,7 @@ for si, (sc, lname, li) in enumerate(SCN):
     r_t = s.row(["Tesla Optimus 對外交付（台）", base("tesla")] + [(tes[j], "in", "#,##0") for j in range(6)])
     r_ad = s.row(["線 2b 絲杠採用比例", "下游取數 SCREW_ADOPT_<年>"] + [(float(H2B[f"SCREW_ADOPT_{y}"][li]), "in", "0.0%") for y in YEARS])
     r_sd = s.row(["線 2b 全球絲杠需求（支）", "下游取數 SCREW_UNITS_<年>"] + [(float(H2B[f"SCREW_UNITS_{y}"][li]), "in", "#,##0") for y in YEARS])
+    r_had = s.row(["線 2b 諧波採用比例", "下游取數 HARM_ADOPT_<年>"] + [(float(H2B[f"HARM_ADOPT_{y}"][li]), "in", "0.0%") for y in YEARS])
     r_hd = s.row(["線 2b 全球諧波需求（顆）", "下游取數 HARM_UNITS_<年>"] + [(float(H2B[f"HARM_UNITS_{y}"][li]), "in", "#,##0") for y in YEARS])
     r_l6 = s.row(["線 6 人形絲杠需求（支）", f"{L6_FILE} 情境頁"] + [(float(L6_SCREW[lname][y]), "in", "#,##0") for y in YEARS])
     r_ts = s.row(["Tesla 隱含絲杠用量（支）", "＝台數 × 每台支數"] + [(f"={c}{r_t}*$B${r_q14}", "f", "#,##0") for c in cs])
@@ -381,8 +382,8 @@ for si, (sc, lname, li) in enumerate(SCN):
     r_j6 = s.row(["線 6 與線 2b 的絲杠需求是否一致（±5%）", ""] + [(f'=IF(ABS({c}{r_26}-1)<=0.05,"一致","不一致")', "f", None) for c in cs])
     s.end(f"情境 {sc}")
     USE[sc] = dict(r1=r_r1, rh=r_rh, r26=r_26, js=r_js, jh=r_jh, ad=r_ad, sd=r_sd)
-    CHK.append((f"人形 Tesla 絲杠用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_js}:H{r_js},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.2 已處理"))
-    CHK.append((f"人形 Tesla 諧波用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jh}:H{r_jh},\"超過\")=0,\"OK\",\"FAIL\")", "諧波採用比例仍各年固定；待決"))
+    CHK.append((f"人形 Tesla 絲杠用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_js}:H{r_js},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.2 已處理；龍頭占比初值取自 Tesla 路徑，本項在對應情境必然成立，不是獨立驗證"))
+    CHK.append((f"人形 Tesla 諧波用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jh}:H{r_jh},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.3 已處理；龍頭占比初值取自 Tesla 路徑，本項在對應情境必然成立，不是獨立驗證"))
     CHK.append((f"線 6 與線 2b 的絲杠需求一致（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_j6}:H{r_j6},\"不一致\")=0,\"OK\",\"FAIL\")", "2027–2032 各年；線 6 尚未改讀線 2b"))
 s.widths([36, 34, 13, 13, 13, 13, 13, 13])
 
@@ -476,7 +477,7 @@ s = Sh("決定與待決")
 s.title("決定與待決")
 s.head(["項目", "狀態", "內容"])
 for r in [
-    ("絲杠不一致的解法", "已決定（2026-12-02）", "線 2b 的絲杠採用比例改為隨整機廠組成變動；已在線 2b v0.2 完成"),
+    ("絲杠不一致的解法", "已決定（2026-12-02）", "線 2b 的絲杠採用比例改為隨整機廠組成變動；已在線 2b v0.2 完成（現行 v0.3）"),
     ("Tesla 的 Optimus 量", "已決定，未執行", "改為線出貨 × Tesla 份額，份額留在個股模型，初值重現現行路徑"),
     ("線 6 的人形絲杠需求", "已決定，未執行", "改讀線 2b（權威在應用線）"),
     ("哈默納科人形諧波單價等五題（人形出貨與 RV 市場對帳）", "已決定，未執行", "照各題預設：情境對應採用、單價讀線、上銀可及市場取非中國部分、Nabtesco 讀顆數成長、工業減速機均價權威在線 2a"),
@@ -484,8 +485,8 @@ for r in [
     ("FSD 同類功能範圍", "已決定，未執行", "先量測中國城市 NOA；海外列覆蓋缺口並盤點，不排除"),
     ("工業機器人", "已決定，未執行", "只納入零組件層的工業需求；整機層暫緩"),
     ("基準規格", "待確認", "絲杠與諧波各定一個基準規格，其他規格換成當量才相加；提議見「基準規格」頁 C 表"),
-    ("諧波是否比照絲杠處理", "待決", "Tesla 台數 × 16 顆在部分年份超過線 2b 的諧波需求；見「人形_單一廠用量」頁"),
-    ("龍頭占比的初值", "待決", "線 2b v0.2 的龍頭占比重現現行 Tesla 路徑，高情境的占比低於基準"),
+    ("諧波是否比照絲杠處理", "已決定（2026-12-02）", "比照絲杠，採用比例隨整機廠組成變動；已在線 2b v0.3 完成"),
+    ("龍頭占比的初值", "已決定，未執行", "先維持重現現行 Tesla 路徑的初值（高情境的占比低於基準）；把份額搬進 Tesla 模型時一併檢視"),
 ]:
     s.row(list(r))
 s.end()

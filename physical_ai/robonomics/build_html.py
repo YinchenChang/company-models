@@ -116,8 +116,8 @@ nchk = int(name("RB_CheckCount"))
 cards = [
     ("恆等式檢查", f"{nchk - fails}／{nchk} 通過", f"{fails} 項不能同時成立，見「恆等式檢查」", "bad" if fails else "ok"),
     ("人形：五家整機廠占全球出貨（基準，2030）", pct(name("RB_B_Sum5_2030")), f"其中 Tesla 一家 {pct(name('RB_B_Tesla_2030'))}；未超過全球", "ok"),
-    ("人形：Tesla 絲杠用量 ÷ 線需求（基準）", f"{name('RB_B_ScrewRatio_2030'):.2f}／{name('RB_B_ScrewRatio_2032'):.2f} 倍", "2030／2032 年；線 2b v0.2 採用比例改為隨整機廠組成變動後，不再超過", "ok"),
-    ("人形：Tesla 諧波用量 ÷ 線需求（基準，2032）", f"{name('RB_B_HarmRatio_2032'):.2f} 倍", "超過 1；諧波採用比例仍各年固定，待決", "bad" if name("RB_B_HarmRatio_2032") > 1 else "ok"),
+    ("人形：Tesla 絲杠用量 ÷ 線需求（基準）", f"{name('RB_B_ScrewRatio_2030'):.2f}／{name('RB_B_ScrewRatio_2032'):.2f} 倍", "2030／2032 年；採用比例改為隨整機廠組成變動後不再超過。占比初值取自 Tesla 路徑，屬必然成立，不是獨立驗證", "ok"),
+    ("人形：Tesla 諧波用量 ÷ 線需求（基準，2032）", f"{name('RB_B_HarmRatio_2032'):.2f} 倍", "超過 1，兩個模型不能同時成立" if name("RB_B_HarmRatio_2032") > 1 else "諧波比照絲杠處理後不再超過；同樣屬必然成立。假設龍頭 16 個旋轉關節全用諧波", "bad" if name("RB_B_HarmRatio_2032") > 1 else "ok"),
     ("基準規格", "未校準", f"同一零組件的單價出處相差：絲杠 {name('RB_ScrewPriceSpread'):.0f} 倍、諧波 {name('RB_HarmPriceSpread'):.1f} 倍；支數與顆數尚未換成基準規格當量", "warn"),
     ("Robotaxi：美國兩家營運商份額合計（基準，2030）", pct(name("RB_RT_Sum_2030"), 0), "未超過 100%；中國與海外沒有市場層，未量測", "ok"),
 ]
