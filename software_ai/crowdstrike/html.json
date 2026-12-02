@@ -428,7 +428,7 @@
      "type": "tornado",
      "title": "加權目標價相對基準：輸入取高值與聯動案例（一次改一個，整本重算）",
      "sheet": "Sens",
-     "rows": "14,19,22,83,84",
+     "rows": "14,19,22,84,85",
      "label_col": "A",
      "value_col": "E",
      "fmt": "sp1"
@@ -456,7 +456,7 @@
      ],
      "rowgen": {
       "sheet": "Sens",
-      "rows": "4-84",
+      "rows": "4-85",
       "cols": [
        "A",
        "B",
@@ -486,11 +486,11 @@
      "items": [
       [
        "build_id",
-       "@Sens!D86"
+       "@Sens!D87"
       ],
       [
        "模型狀態",
-       "@Sens!D87"
+       "@Sens!D88"
       ]
      ]
     }
@@ -1246,7 +1246,7 @@
       ],
       [
        "build_id",
-       "@Sens!D86"
+       "@Sens!D87"
       ],
       [
        "來源 xlsx",
