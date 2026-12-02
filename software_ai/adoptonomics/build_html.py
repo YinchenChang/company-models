@@ -154,10 +154,12 @@ def pct(v, d=0):
     return f"{v * 100:.{d}f}%"
 
 
+import csv as _csv
+_SR = list(_csv.DictReader(open(HERE / "data" / "subst_risk.csv", encoding="utf-8")))
 cards = [
     ("用量成長 ÷ 工時滲透成長", f"{name('OUT_GapTokVsHours'):.1f}x", f"一年內公開 token 量為 {name('OUT_TokGrowth'):.1f} 倍（未校準），人的 AI 輔助工時占比沒有上升。全球 token 對美國工時，範圍不同；兩者的關係分不出來。"),
     ("企業端金額與席位的錯配比（最低）", f"{name('OUT_EntMoneyMin'):.2f}", f"企業端金額格 {name('OUT_EntMoneyN'):.0f} 個指標（企業 AI 支出、Copilot 席位、三家軟體公司 AI ARR）全部大於 1，全部來自利害方、多為下限值；未分端的 token 為 {name('OUT_TokMism'):.2f}。企業端家數與工時最高 {name('OUT_EntNonMax'):.2f}、消費端人數最高 {name('OUT_ConNonMax'):.2f}、消費端金額與付費訂閱最高 {name('OUT_ConMoneyMax'):.2f}。"),
-    ("被模型直接替代的風險（30 家）", f"高 {name('OUT_RiskHigh'):.0f}／中 {name('OUT_RiskMid'):.0f}／低 {name('OUT_RiskLow'):.0f}", "建置者預設規則（可撤回）：工作可被模型直接完成＋按人頭計價－掌握記錄或流程。高的是按人力計價的 IT 服務（Accenture、Cognizant、富士通、NEC）與 Adobe；逐家依據與翻轉條件見 Axis 頁附一。這是替代暴露，不是 AI 淨效果。"),
+    ("被模型直接替代的暴露（30 家）", f"高 {name('OUT_RiskHigh'):.0f}／中 {name('OUT_RiskMid'):.0f}／低 {name('OUT_RiskLow'):.0f}", "三個是非題：主要產品或交付被模型繞過＋按人頭計價－掌握記錄或流程（規則經專案負責人確認）。高：" + "、".join(d["公司"] for d in _SR if d["等級"] == "高") + f"。{sum('［邊界］' in d['備註'] for d in _SR)} 家至少一項依據屬邊界判斷，翻轉條件逐家見 Axis 頁附一。這是替代暴露，不是 AI 淨效果。"),
     ("軟體公司 AI 營收占比（中位數）", f"{name('OUT_BasketShareMed'):.1f}%", f"{name('OUT_BasketN'):.0f} 家軟體與 IT 服務公司各取最新一次揭露（不含雲端大廠）；各家口徑不同，只看量級。季頻籃子最近一季（{name('OUT_BasketLastQ')}）錯配比中位數 {name('OUT_BasketLastQMism'):.2f}，但只有 {name('OUT_BasketLastQN'):.0f} 個序列；重判條件第 7 項：{name('OUT_BasketCond7')}。"),
     ("打平實現率（全部企業 AI 支出口徑）", pct(name("OUT_BreakevenS2")), f"節省的工時至少要有這個比例真正轉成產出或成本下降，回報才蓋得過直接支出；間接投入倍數超過 {name('OUT_BreakevenK'):.1f} 倍時，實現率 100% 也打不平。"),
     ("電腦與數學職業對全體（節省工時，2026Q3）", f"{name('OUT_CMvsAllQ3'):.2f}x", f"前一季為 {name('OUT_CMvsAllQ2'):.2f} 倍；同季管理職業為 {name('OUT_MGvsAllQ3'):.2f} 倍。職業別單季波動大，自陳的節省工時並不只集中在可驗證領域。"),
