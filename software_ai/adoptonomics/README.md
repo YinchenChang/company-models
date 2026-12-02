@@ -15,6 +15,7 @@
 | `data/velocity.csv` | 速度頁的指標清單：本期、前期、再前期的取值位置（`IN:`＝In 最新值、`INP:`＝In 前值、`BR:`＝Bridge 名稱、`TS:`＝時間序列、`NUM:`＝數字）與起訖年月（季頻以季末月、年度資料以年中計）。 |
 | `data/ai_rev_basket.csv` | 季頻 AI 營收籃子（v0.2）：一列一個公司揭露（序列 ID、季末、值、分母、是否納入彙總、是否供給端同源、口徑備註、網址）。口徑改變就換序列 ID。 |
 | `data/subst_it.csv`、`data/subst_nrr.csv` | 替代面間接量（v0.2）：IT 服務公司人數與營收、軟體公司淨留存率；取自 `software_ai/<公司>/data/facts_*.csv`。 |
+| `data/subst_risk.csv` | 替代風險軸（v0.3）：30 家逐家 R1–R3、分數、等級、依據（引用 repo 檔案）。 |
 | `data/occupations.csv` | 22 個職業與 FRED 代號對照（節省工時、輔助工時）；值在 `timeseries.csv` 的 `OCC_TS_xx`、`OCC_AS_xx`。 |
 | `data/tk_names.txt`、`data/tk_snapshot.json` | 取用的 Tokenomics 契約名稱與唯讀快照（`tools/tokenomics/import_tokenomics.py` 產生）。 |
 | `build_adoptonomics.py` | 讀 `data/` 產生 xlsx、重算、跑核對。 |
@@ -52,12 +53,12 @@ bash software_ai/adoptonomics/publish_adoptonomics.sh --push
 
 ## 分類軸
 
-主軸是 `software_ai/unit_economics/` 的營收單位五原型（S 席位、L 人力、A 廣告、U 用量、P 防護）；每個原型對應的滲透指標見 Axis 頁。次產業保留為標籤。量測欄「AI 營收滲透階段」v0.2 起由 Basket 頁 D 段產出；Axis 頁另列 22 個職業的節省與輔助工時，對應到原型（建置者預設）。替代風險軸逐家分級與「推論成本吸收能力」尚未做，排入下一版與 AI 軟體地圖並列。地圖頁首已連到本頁。
+主軸是 `software_ai/unit_economics/` 的營收單位五原型（S 席位、L 人力、A 廣告、U 用量、P 防護）；每個原型對應的滲透指標見 Axis 頁。次產業保留為標籤。量測欄「AI 營收滲透階段」v0.2 起由 Basket 頁 D 段產出；Axis 頁另列 22 個職業的節省與輔助工時，對應到原型（建置者預設）。v0.3 起 Axis 頁「附一」逐家列出被模型直接替代的風險（30 家；規則見 Decisions n，建置者預設可撤回）。「推論成本吸收能力」多數公司不揭露，尚未做。地圖頁首已連到本頁。
 
-## 已知限制（v0.2）
+## 已知限制（v0.3）
 
 - 季頻籃子每個日曆季只有一到三個序列，重判條件第 7 項多數季判不了；來源全部是公司自報，多為下限值，兩輪獨立核對：算式全部重算、來源約 70 個數字逐列對原文（工作單核對紀錄）。
 - 揭露在退場：Microsoft 2026-09 季未更新 Copilot 席位（CFO：本季不揭露）、Accenture 於 FY26Q1 法說宣布該季為最後一次單獨揭露 AI、Datadog 2025Q4 未揭露占比；ServiceNow、Salesforce、Adobe、Workday 的 AI 指標逐季改名或擴大範圍。
-- 替代面只有 Accenture、Cognizant 有可比年度的人數與每人營收；淨留存率多數大型軟體公司不揭露。替代風險軸逐家分級尚未做。
+- 替代面只有 Accenture、Cognizant 有可比年度的人數與每人營收；淨留存率多數大型軟體公司不揭露。替代風險軸為規則分級（v0.3），依據只引用 repo 內檔案，邊界家數多（見 Axis 頁附一備註）。
 - 韓國企業只有數位產業口徑。印度不在範圍內（專案決定，2026-11-16 起暫不考慮）。
 - 回報層只有美國；企業層回報調查全部有利害關係；抽樣誤差未取得。

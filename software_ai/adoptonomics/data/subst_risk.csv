@@ -1,0 +1,31 @@
+代號,公司,資料夾,主要原型,R1,R1依據,R2,R2依據,R3,R3依據,分數,等級,地位表AI方向,備註
+SNOW,Snowflake,snowflake,U,0,賣用量非人力工作；snowflake/data/research_snowflake.md 第1節,0,客戶不買席位；snowflake/data/research_snowflake.md 第1節,1,企業資料集中於其倉儲；snowflake/data/research_snowflake.md 第5節,-1,低,受益,README 另列『模型直接讀資料對核心消耗的替代』為風險；無量化
+DDOG,Datadog,datadog,U,0,監控平台非代工；datadog/data/research_datadog.md 第1節,0,按主機、日誌量計價；map/profiles/DDOG.md 一句話,1,蒐集客戶系統運作資料；datadog/data/research_datadog.md 第1節,-1,低,受益,R3 依據是通用描述，非專有性證據
+PLTR,Palantir,palantir,U,0,資料整合平台；palantir/data/research_palantir.md 第2節,0,訂閱/用量/部署計價；palantir/README.md 命題,1,Ontology 串客戶資料；map/profiles/PLTR.md 公司在做什麼,-1,低,受益,Ontology 一句屬[外部・未檢核]；導入偏人力的說法同為外部標記
+CRWD,CrowdStrike,crowdstrike,P,0,資安平台非代工；crowdstrike/data/research_crowdstrike.md (1),0,按端點/身分/模組計費；crowdstrike/data/research_crowdstrike.md (1)(4),0,無依據（repo 未載專有資料或網路效果）,0,低,受益,
+PANW,Palo Alto Networks,paloalto,P,0,資安平台非代工；paloalto/data/research_paloalto.md §1,0,按防護範圍×模組；paloalto/data/research_paloalto.md §1,0,無依據,0,低,受益,
+4704,Trend Micro 趨勢科技,trendmicro,P,0,資安訂閱；trendmicro/data/research_trendmicro.md 第1節,0,受保護範圍計價；trendmicro/data/research_trendmicro.md 第1節,0,無依據,0,低,分歧,個人業務(TrendLife)約兩成，repo 無該塊被替代證據
+CRM,Salesforce,salesforce,S,1,主力為業務/客服席位，代理直接做；map/profiles/CRM.md 競爭態勢,1,原按席位計價；salesforce/README.md 命題,1,客戶與銷售過程記錄系統；map/profiles/CRM.md 公司在做什麼,1,中,侵蝕,R1 屬邊界判斷（軟體商而非代工）；若 R1=0 則為低。席位數不揭露
+HUBS,HubSpot,hubspot,S,1,客服/銷售代理按結果收費取代席位；hubspot/data/research_hubspot.md (5),1,按層級與客戶規模訂閱；hubspot/data/research_hubspot.md (1),1,共用客戶資料庫 Smart CRM；hubspot/data/research_hubspot.md (2),1,中,侵蝕,R1 邊界判斷同 CRM；各 Hub 營收占比公司未揭露
+ACN,Accenture,accenture,L,1,Managed Services 50.3% 為維運託管；accenture/data/research_accenture.md 3c,1,收入按人力投入；accenture/README.md 命題,0,無依據（repo 未載專有資料）,2,高,侵蝕,
+6702,Fujitsu 富士通,fujitsu,L,1,最大分部 Service Solutions 65.4% SI/維運；fujitsu/data/research_fujitsu.md (3a),1,按人力與專案計價；fujitsu/README.md 命題,0,無依據（政府客戶系統是否為記錄系統 repo 未載）,2,高,分歧,次要：Hardware 28.2% 不屬 L
+4307,野村總研 NRI,nri,L,1,Financial IT 55.9% 系統開發與營運；nri/data/research_nri.md 第2節,1,人數×利用率×工時×單價；nri/data/research_nri.md 第1節,1,共同利用型平台(STAR)多家金融共用；nri/data/research_nri.md 第1節,1,中,分歧,共同利用型占營收比 repo 未量化，R3 為定性；若 R3=0 則為高
+APP,AppLovin,applovin,A,0,AXON 為競價系統非 LLM；applovin/data/research_applovin.md 第5節,0,按廣告費抽成；applovin/data/research_applovin.md 第1節,1,廣告撮合雙邊市場與競價資料；applovin/data/research_applovin.md 第1節,-1,低,受益,R3 依據為結構推論，repo 無直接『專有資料』字句
+035420,Naver,naver,A,1,Naver Platform 57.9% 搜尋與商務廣告；naver/data/research_naver.md 3.2,0,按點擊計價；naver/README.md 命題,1,入口＋Pay＋商務網路效應；naver/data/research_naver.md 第1節,0,低,分歧,R1 邊界：搜尋答案被聊天分流，廣告營收仍為成長；次要：Fintech、內容
+4689,LY Corp,lycorp,A,0,最大分部 Commerce 42.1%；lycorp/data/research_lycorp.md 第3節,0,廣告/電商按交易曝光；lycorp/README.md 命題,1,LINE 月活占人口81%＋PayPay；lycorp/data/research_lycorp.md 第4節,-1,低,分歧,搜尋廣告 FY2025 -10.4% 屬分流證據，但僅屬 Media 一部分；次要：U/交易
+ZS,Zscaler,zscaler,P,0,資安平台；zscaler/data/research_zscaler.md (1),0,按受保護使用者與模組；zscaler/data/research_zscaler.md (1),0,無依據,0,低,受益,公司稱非席位計量產品占新增約30%（(5)），無關席位綁定
+FTNT,Fortinet,fortinet,P,0,硬體+訂閱；fortinet/data/research_fortinet.md (1),0,設備+訂閱支援；fortinet/data/research_fortinet.md (2),0,無依據,0,低,受益,次要：硬體 Product 32.6%
+NET,Cloudflare,cloudflare,P,0,網路與安全；cloudflare/data/research_cloudflare.md (1),0,防護範圍訂閱＋用量；cloudflare/data/research_cloudflare.md (2),0,無依據（網路流量是否構成專有資料 repo 未論）,0,低,受益,次要：U（開發者平台）；用量占比 8–30% 為 Assumed
+MDB,MongoDB,mongodb,U,0,資料庫消耗計價；mongodb/data/research_mongodb.md (1)(2),0,Atlas 73.4% 按消耗；mongodb/data/research_mongodb.md (3.1),1,資料庫即客戶資料記錄系統；mongodb/data/research_mongodb.md (1),-1,低,受益,次要：EA 授權 23.5%
+035720,Kakao,kakao,A,0,最大塊 Talk Biz 30.3% 廣告與商務；kakao/data/research_kakao.md (3),0,廣告計價；kakao/README.md 原型A,1,KakaoTalk 韓國月活49.7M；kakao/data/research_kakao.md (1)(4),-1,低,分歧,內容(Music/Story/Media)約41%次要；內容年減已見(8)，但 repo 未歸因 AI
+4751,CyberAgent,cyberagent,A,1,廣告代理50.2%：運用型廣告與創意製作；cyberagent/data/research_cyberagent.md (2)(3),0,毛額認列廣告費，非席位/人力；cyberagent/data/research_cyberagent.md (4),0,無依據,1,中,分歧,R1 邊界：repo 只說自建 AI 代理與預算繞過代理風險；次要：遊戲 28.6%（利益最大）
+1024.HK,快手 Kuaishou,kuaishou,A,0,營銷57.1%+直播27.4% 平台變現；kuaishou/data/research_kuaishou.md (3.1),0,廣告與打賞；kuaishou/README.md 原型A,1,短影音日活417.3M網路效應；kuaishou/data/research_kuaishou.md (1)(4),-1,低,受益,3Q26 營收年減11.1%（3.2），AI 方向寫受益；可靈 AI 為自家生成產品
+6701,NEC,nec,L,1,IT Services 76.4% SI/維運；nec/data/research_nec.md (2),1,IT Services 按人力計價；nec/data/research_nec.md 一句話,0,無依據,2,高,分歧,次要：Social Infrastructure 19.8% 不屬 L；README 稱 L 恆等式對其為近似
+018260,Samsung SDS,samsungsds,L,0,最大分部 Logistics 53.0% 非模型工作；samsungsds/data/research_samsungsds.md (2),0,最大分部按貨量運價；IT Services 才按人力；samsungsds/data/research_samsungsds.md (1)(4),0,無依據（集團內需客戶集中不符 R3 定義）,0,低,分歧,若只看 IT Services(47%) 則 R1=R2=1 為高；物流 53% 拉低；L 僅驅動 SI＋ITO
+CTSH,Cognizant,cognizant,L,1,應用開發維運、BPO 為主；cognizant/data/research_cognizant.md (2),1,主要按人力與工時；cognizant/data/research_cognizant.md 一句話,0,無依據,2,高,侵蝕,合約型態占比 repo 未找到(9)
+ADBE,Adobe,adobe,S,1,CMP 創意訂閱68.6%，生成式工具直取創意；adobe/data/research_adobe.md (3),1,按席位訂閱；adobe/README.md 標題與命題,0,無依據,2,高,侵蝕,Acrobat 文件流(BP&C 27.3%)是否為記錄/流程 repo 未論；AI-first ARR >US$650M(5)
+NOW,ServiceNow,servicenow,S,0,工作流引擎，非直接交付工作；servicenow/data/research_servicenow.md (1)(2),1,核心訂閱按席位；servicenow/README.md 命題,1,ITSM/企業流程引擎；servicenow/data/research_servicenow.md (1)(2),0,低,分歧,最沒把握之一：R1 若為1(IT服務台代理化)則分數1；README 稱 S＋用量混合
+SAP,SAP,sap,S,0,ERP 非代工；sap/data/research_sap.md (1)(2),1,按使用者與模組計價基礎；map/profiles/SAP.md 一句話,1,ERP 記錄系統；map/profiles/SAP.md 一句話,0,低,分歧,README 標『記錄系統×代理取用費』；Cloud 57.1% 另有 AI Units 計價
+6098,Recruit 瑞可利,recruit,A,0,最大分部 Staffing 46.1% 派遣；非模型工作；recruit/data/research_recruit.md (3),1,最大分部 Staffing 按人力計價；recruit/data/research_recruit.md (2),1,Indeed 求職雙邊市場；recruit/data/research_recruit.md (2)(4),0,低,侵蝕,最沒把握之一：HR Tech 39.4%(A變形，利益最大)；AI 代理繞過付費職缺是主要風險(一句話)，方向寫侵蝕
+9697,Capcom,capcom,其他(未歸五原型),0,自有IP遊戲開發發行；capcom/data/research_capcom.md (1),0,按銷售本數；capcom/data/research_capcom.md (4),0,無依據（IP 非規則所列專有資料）,0,低,受益,README 『遊戲』自訂原型，不在五原型；風險為外部 AI 內容稀釋供給(5)
+TRI,Thomson Reuters,thomsonreuters,S,1,法律檢索與起草：Legal 38%最大；thomsonreuters/data/research_thomsonreuters.md (3)(8),0,IR：企業授權非席位；thomsonreuters/data/research_thomsonreuters.md (5),1,Westlaw 專有內容；map/profiles/TRI.md 一句話,0,低,分歧,最沒把握之一：README 以S為底(席位指數)，但IR稱非席位，R2 取0；若R2=1 則為中。Harvey/Anthropic 外掛挑戰檢索起草見研究檔空方
