@@ -21,3 +21,6 @@ R1 讀作「產品或交付被模型繞過」；R2 看實際計價單位；R3 �
 
 ### 第二輪獨立核對（同一核對者）
 機械面全對。4 家未一致套用新規則（ServiceNow、NEC、Thomson Reuters、Naver）；4 處依據引了出處中找不到的句子（地圖公司檔案轉述）。核對者提出地圖公司檔案的採信規則（句子須在所標出處找得到才算）。→ 依必修清單修正：ServiceNow 高→中、NEC 中→高、Thomson Reuters 中→低、Naver 低→中；Adobe、Salesforce、富士通、NRI 改引原始出處；規則說明補四項（R1 不要求量化、地圖檔採信規則、服務公司依工作類別一致判定、期間取最新完整拆分）；卡片改為「至少一項依據屬邊界判斷」。結果仍為高 6／中 4／低 20。
+
+### 第三輪獨立核對（機械比對）
+csv＝xlsx 30 列 × 16 欄 0 差異；必修 1–7 全部落實、新引文原文支持；卡片名單一致。結論：可合併。兩處文字小修（NRI 翻轉條件、NEC 依據）已改。最終：高 6（Accenture、富士通、NRI、NEC、Cognizant、Adobe）／中 4（Salesforce、ServiceNow、Zscaler、Naver）／低 20。
