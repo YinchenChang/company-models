@@ -11,7 +11,8 @@
 | `build_html.py`、`template.html` | 重算地位活頁簿＋抽數檔 → `dist/index.html`（單一自足 HTML）、`dist/data.json`；並把各模型最新 HTML 複製到 `dist/models/<公司>.html`（本機預覽，不進版控） |
 | `profiles/<代號>.md` | 公司檔案，每家已建模公司一份。格式照 `markets/invest_map/profiles/00_格式規格.md`；解析程式引用 `markets/invest_map/profiles_md.py`（不複製）。數字只取本專案檔案並標出處；管理層、主要客戶、前十大股東、近期事件為外部資料並標記；不寫目標價與評等 |
 | `check_map.py` | 交付前核對：(1) 評等、投資建議、加權目標價等於模型成品值（重讀儲存格；確認引用 dist/ 最新成品）；(2) 次產業、公司數、地位分數等於活頁簿，單位經濟數字等於重算後成品；(3) 無外部網址、無錯誤值字樣；(4) 無個人情境字樣、頁面骨架 |
-| `publish_software_map.sh` | 在 gh-pages 追加一個 commit，只動站上 `software_ai/`（`index.html`＋`models/<公司>.html`）。**需專案負責人點名「發布」才可執行** |
+| `publish_software_map.sh` | 在 gh-pages 追加一個 commit，只動站上 `software_ai/`（`index.html`＋`models/<公司>.html`）。**需專案負責人點名「發布」才可執行**；例外：每週近期重點以 `SOFTWARE_MAP_SCOPE=events` 執行，先過 `check_publish_scope.py`（見下方「每週近期重點」） |
+| `check_publish_scope.py` | 每週自動發布的範圍關卡：去掉各公司檔案「近期重大事件」後，即將發布的資料須與站上完全相同（不比 meta.built、meta.extract_date）；否則結束碼 3、不發布 |
 
 ## 重建
 
@@ -43,3 +44,9 @@ python3 software_ai/map/check_map.py          # 全部通過結束碼 0
 - v0.2（2026-11-30 重建，版面不變）：加入第二批 16 家個股模型與公司檔案（共 30 家）；擷取名單見 `extract_models.py` MODELS。工作單 `software_ai/docs/workorders/20261129_第二批_個股模型.md`。
 - v0.2（2026-11-23）：分頁名稱對齊 AI 算力地圖；估值與評等改為可投資性（加散布圖與分級篩選）；我們的模型改為公司檔案（14 家）；點個股開公司檔案抽屜，個股模型移入其分頁。工作單 `software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md`。
 - v0.1（2026-11-17）：首版。
+
+## 每週近期重點（固定規格，專案負責人 2026-12-02）
+- AI供應鏈 每週六依 Gemini 草稿查證出處後，寫入 `profiles/<代號>.md` 的「## 近期重大事件」一節（只新增條目、保留舊條目，格式照 `markets/invest_map/profiles/00_格式規格.md`，每條附出處標記），其他節與檔頭不動；PR 標題加「[跨專案]」。
+- 同週本專案也改同一份公司檔案時，以本專案版本為底合併。
+- 發布一律 `SOFTWARE_MAP_SCOPE=events bash software_ai/map/publish_software_map.sh`。站上與 main 除近期重大事件外有差異（例如尚未點名的改版）時自動略過該週發布；改由專案負責人點名後以一般方式發布。
+- 本專案地圖收盤與個股模型現價尚未接入 `tools/weekly_px/`，維持本專案流程；預定 12 月全批更新後接入。
