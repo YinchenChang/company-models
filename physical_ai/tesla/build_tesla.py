@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Tesla（TSLA）個股模型 v0.4 建置腳本（AI實體應用；physical_ai/tesla/）
+"""Tesla（TSLA）個股模型 v0.5 建置腳本（AI實體應用；physical_ai/tesla/）
+v0.5：FY2027 起 FSD 營收改讀線 1b v0.2「FSD_REV_FY 基準路徑」× fsd_k。線 1b 的基準路徑預設選「Tesla 模型路徑」（原檔假設），所以數值不變；
+      線 1b 改選「線自估」時本模型的 FSD 營收與目標價才會變。對帳頁 B 表改為會計年度同口徑、逐年到 FY2035。
 v0.4：Optimus 對外交付量改為「全球人形出貨（讀線 2b v0.4 SHIP_<年>）× Tesla 份額（本模型輸入）」；份額初值重現 v0.3.1 路徑，
       基準數值不變（Robonomics 上下游對帳：個股讀線）。對帳頁新增 FSD 路徑對線 1b v0.1 的量測（只量測，不改值）。
 v0.3.1：現價換 2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；其他假設不變。
@@ -24,7 +26,7 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.comments import Comment
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.4"
+VER = "v0.5"
 DATE_TAG = "20261202"
 OUT_NAME = f"{DATE_TAG}_Tesla個股模型_{VER}.xlsx"
 BASE = "/mnt/user-data/uploads/03-AI實體應用/個股模型/_原始資料/20261028_TeslaTSLA.US_post_3Q26.xlsx"
@@ -83,20 +85,27 @@ def load_l2b():
 
 L2B = load_l2b()
 
-# ------------------------------------------------------------------ 讀線 1b 智慧車 v0.1 成品（只供對帳頁量測，不進任何計算）
-L1B_GLOB = os.path.join(HERE, "..", "lines", "smart_car", "dist", "*智慧車單位經濟_v0.1.xlsx")
+# ------------------------------------------------------------------ 讀線 1b 智慧車 v0.2 成品（FSD_REV_FY 基準路徑進 PL；線自估供對帳頁）
+L1B_GLOB = os.path.join(HERE, "..", "lines", "smart_car", "dist", "*智慧車單位經濟_v0.2.xlsx")
 
 
 def load_l1b():
     path = sorted(glob.glob(L1B_GLOB))[-1]
-    ws = openpyxl.load_workbook(path, data_only=True)["下游取數"]
-    out = {"file": os.path.basename(path), "act": {}, "rev": {}}
+    wbl = openpyxl.load_workbook(path, data_only=True)
+    ws = wbl["下游取數"]
+    out = {"file": os.path.basename(path), "sel": wbl["FSD_逐年"]["B3"].value, "cell": {}}
+    keys = {"FSD_ACT ": "act", "FSD_REV_FY ": "rev", "FSD_OWN_ACT ": "own_act", "FSD_OWN_REV_FY ": "own_rev"}
+    for k in keys.values(): out[k] = {}
     for r in range(1, ws.max_row + 1):
         nm, y = ws.cell(r, 1).value, ws.cell(r, 2).value
         if not isinstance(nm, str) or not isinstance(y, (int, float)): continue
-        key = "act" if nm.startswith("FSD 活躍數") else ("rev" if nm.startswith("FSD 年末年化營收") else None)
-        if key:
-            out[key][int(y)] = tuple(ws.cell(r, c).value for c in (3, 4, 5))
+        for pre, k in keys.items():
+            if nm.startswith(pre):
+                out[k][int(y)] = tuple(ws.cell(r, c).value for c in (3, 4, 5))
+                out["cell"][(k, int(y))] = f"下游取數!D{r}"
+    for y in range(2027, 2036):
+        if not isinstance(out["rev"].get(y, (None, None))[1], (int, float)):
+            raise SystemExit(f"{out['file']} 的 FSD_REV_FY {y} 沒有快取值：請先重建線 1b")
     return out
 
 
@@ -176,9 +185,13 @@ row("tax_t", "預估期稅率（FY2027 起）", "%", 0.20, 0.25, 0.25, "Assumed"
 row("auto_gm_adj", "非 FSD 汽車毛利率調整（pt，加在原檔路徑上，FY2027 起）", "pt", -0.03, 0, 0.03, "Assumed",
     "原檔路徑：3Q26 經常性 16.5% 起每季 +0.1pt（原檔待決定第 1 項，預設依 3Q26 實際校準）",
     "區間：原檔前版起點 20.4% 與 3Q26 實際之差約 3–4pt", INC_ORIG)
-row("fsd_k", "FSD 營收倍數（相對原檔路徑，FY2027 起）", "x", 0.6, 1.0, 1.4, "Assumed",
+row("fsd_k", "FSD 營收倍數（乘在線 1b 基準路徑 fsd_rev_<年> 上，FY2027 起）", "x", 0.6, 1.0, 1.4, "Assumed",
     "原檔路徑：活躍數＝累積交車×滲透率（FY27 20% → FY35 60%）；買斷存量 87 萬不付月費",
     "低：EU 未過、滲透停滯；高：EU 通過且無監督 FSD 2027Q2 上路（法說）", INC_ORIG)
+for _y in range(2027, 2036):
+    row(f"fsd_rev_{_y}", f"FSD 營收 FY{_y}（線 1b v0.2 基準路徑）", "US$M", None, L1B["rev"][_y][1], None, "Derived",
+        f"{L1B['file']}｜{L1B['cell'][('rev', _y)]}（名稱 FSD_REV_FY，{_y}，基準欄；建置時讀值）",
+        "線 1b 的基準路徑目前選「Tesla 模型路徑」（＝本模型引擎第 129 列，原檔假設）；線 1b 改選線自估時本值會變。三情境相同；敏感度由 fsd_k 承擔", INC_ORIG)
 row("fsd_gm", "FSD 毛利率（調整額用）", "%", None, 0.80, None, "Assumed", "原檔 Non-GAAP 第 169 列 FSD 毛利率約 80%", "只用於 fsd_k、rt_k 與分部 v0.3 營收相對原檔路徑之差的毛利調整額", INC_ORIG)
 row("rt_gm", "Robotaxi 毛利率（調整額用）", "%", None, 0.55, None, "Assumed", "原檔 Non-GAAP 第 170 列 Robotaxi 毛利率約 55%", "同上", INC_ORIG)
 row("rt_k", "Robotaxi 營收倍數（DCF 腿；只在 Sens 動，基準 1.0；乘在分部 v0.3 的 RT_REV 上）", "x", 0.5, 1.0, 1.5, "Assumed",
@@ -529,7 +542,7 @@ def build(path_out):
     for s in SCN:
         P.cell(r, 1, f"情境 {s}").font = BOLD; P.cell(r, 1).fill = SEC; r += 1
         L = [("seg_auto", "汽車分部營收（官方分部）", "＝以下六列"), ("veh", "  車輛銷售（非 FSD／Robotaxi）", "原檔第 119–127 列"),
-             ("fsd", "  FSD", "原檔第 129 列 × fsd_k"), ("rt", "  Robotaxi", f"FY2027 起讀分部 v0.3 RT_REV_{s}_<年> × rt_k；FY2026 以前原檔第 131 列"), ("crd", "  碳權", "原檔第 133 列"),
+             ("fsd", "  FSD", "FY2027 起讀線 1b v0.2 FSD_REV_FY（In fsd_rev_<年>）× fsd_k；FY2026 以前原檔第 129 列"), ("rt", "  Robotaxi", f"FY2027 起讀分部 v0.3 RT_REV_{s}_<年> × rt_k；FY2026 以前原檔第 131 列"), ("crd", "  碳權", "原檔第 133 列"),
              ("lease", "  汽車租賃", "原檔第 135 列"), ("svc", "  服務及其他", "原檔第 44 列"), ("seg_en", "能源分部營收（官方分部）", "原檔第 42 列"),
              ("seg_opt", "Optimus（尚未列報；模型新增）", "Optimus 頁"), ("rev", "合併營收", "原檔第 46 列＋調整＋Optimus"),
              ("chk", "檢查：分部合計 − 合併營收", "應為 0"), ("gp", "毛利", "原檔第 62 列＋調整＋Optimus 毛利"), ("gm", "毛利率", ""),
@@ -547,7 +560,7 @@ def build(path_out):
         for y in YEARS:
             c = PLC[y]; e = ENG[y]; adj = y >= 2027
             P[f"{c}{R['veh']}"] = f"={NG}{e}119+{NG}{e}121+{NG}{e}123+{NG}{e}125+{NG}{e}127"
-            P[f"{c}{R['fsd']}"] = f"={NG}{e}129*fsd_k" if adj else f"={NG}{e}129"
+            P[f"{c}{R['fsd']}"] = f"=fsd_rev_{y}*fsd_k" if adj else f"={NG}{e}129"
             P[f"{c}{R['rt']}"] = (f"=rt_rev_{y}_{s}*rt_k" if adj else f"=N({NG}{e}131)")
             P[f"{c}{R['crd']}"] = f"={NG}{e}133"
             P[f"{c}{R['lease']}"] = f"={NG}{e}135"
@@ -853,41 +866,43 @@ def build(path_out):
         RB.cell(r, 12, f'=IF(SUMPRODUCT(--(C{r1}:K{r1}>C{r}:K{r}+0.0000001))=0,"OK","超過")')
         r += 1
     r += 1
-    RB.cell(r, 1, "B. FSD 路徑量測：本模型（沿用原檔引擎，即原檔作者的先驗）對線 1b v0.1。只量測，不改值；本模型的 FSD 營收仍＝原檔第 129 列 × fsd_k").font = BOLD; r += 1
-    hdr(RB, r, ["項目", "口徑", "FY2026", "FY2027", "FY2028", "FY2030", "FY2032", "說明"]); r += 1
-    FY_ = [2026, 2027, 2028, 2030, 2032]
-    ra = r
-    RB.cell(r, 1, "本模型 FSD 活躍數（百萬，年末）"); RB.cell(r, 2, "本模型引擎第 93 列年度欄（原檔公式，含 Cybertruck 停產修正；年末值＝累積交車 × 滲透率）")
+    RB.cell(r, 1, "B. FSD：本模型讀線 1b v0.2 的基準路徑；線 1b 的基準路徑目前選「Tesla 模型路徑」（原檔假設，即原檔作者的先驗），線自估（式 B）並列。會計年度同口徑").font = BOLD; r += 1
+    FY_ = list(range(2027, 2036))
+    hdr(RB, r, ["項目", "口徑"] + [f"FY{y}" for y in FY_] + ["說明"]); r += 1
+    cl = lambda j: openpyxl.utils.get_column_letter(3 + j)
+    r_use = r
+    RB.cell(r, 1, "本模型 FSD 營收（百萬美元；PL 情境 B）"); RB.cell(r, 2, "In fsd_rev_<年> × fsd_k")
+    for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"=fsd_rev_{y}*fsd_k").number_format = "#,##0"
+    r += 1
+    r_eng = r
+    RB.cell(r, 1, "本模型引擎 FSD 營收（原檔公式；百萬美元）"); RB.cell(r, 2, "Non-GAAP 第 129 列年度欄（含 Cybertruck 停產修正）")
+    for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"={NG}{ENG[y]}129").number_format = "#,##0"
+    r += 1
+    RB.cell(r, 1, "檢查：線 1b 基準路徑 − 引擎"); RB.cell(r, 2, "線 1b 選「Tesla 模型路徑」時應為 0；不為 0 表示線 1b 已改選或兩邊版本不同步")
+    for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"=fsd_rev_{y}-{cl(j)}{r_eng}").number_format = "#,##0.0"
+    RB.cell(r, 12, f'=IF(SUMPRODUCT(ABS(C{r}:K{r}))<0.5,"一致","不一致（線 1b 基準路徑已不是引擎值）")'); r += 1
+    r_own = r + 1
+    for k, nm in enumerate(("低", "基準", "高")):
+        RB.cell(r, 1, f"線 1b 自估 FSD 營收（百萬美元）— {nm}"); RB.cell(r, 2, f"{L1B['file']}｜下游取數 FSD_OWN_REV_FY（建置時讀值）")
+        for j, y in enumerate(FY_):
+            c = RB.cell(r, 3 + j, L1B["own_rev"][y][k]); c.number_format = "#,##0"; c.font = BLUE
+        r += 1
+    RB.cell(r, 1, "本模型 ÷ 線 1b 自估基準 − 1（營收）"); RB.cell(r, 2, "正＝本模型較高")
+    for j in range(9): RB.cell(r, 3 + j, f"={cl(j)}{r_use}/{cl(j)}{r_own}-1").number_format = "0.0%"
+    RB.cell(r, 12, "差距逐年擴大：原檔路徑的滲透率每年 +5pt 到 60%、季單價自 FY2028 起每年 +5%；線自估的混合月費 FY2030 起持平在 80 美元、買斷戶逐年遞減"); r += 1
+    r_a = r
+    RB.cell(r, 1, "本模型引擎 FSD 活躍數（百萬，年末）"); RB.cell(r, 2, "Non-GAAP 第 93 列年度欄（累積交車 × 滲透率）")
     for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"={NG}{ENG[y]}93/1000000").number_format = "0.00"
     r += 1
     for k, nm in enumerate(("低", "基準", "高")):
-        RB.cell(r, 1, f"線 1b FSD 活躍數（百萬，年末）— {nm}"); RB.cell(r, 2, f"{L1B['file']}｜下游取數（建置時讀值）")
+        RB.cell(r, 1, f"線 1b 自估 FSD 活躍數（百萬，年末）— {nm}"); RB.cell(r, 2, f"{L1B['file']}｜下游取數 FSD_OWN_ACT")
         for j, y in enumerate(FY_):
-            c = RB.cell(r, 3 + j, L1B["act"][y][k]); c.number_format = "0.00"; c.font = BLUE
+            c = RB.cell(r, 3 + j, L1B["own_act"][y][k]); c.number_format = "0.00"; c.font = BLUE
         r += 1
-    RB.cell(r, 1, "本模型 ÷ 線 1b 基準 − 1（活躍數）"); RB.cell(r, 2, "正＝本模型較高")
-    for j in range(5):
-        cl = openpyxl.utils.get_column_letter(3 + j); RB.cell(r, 3 + j, f"={cl}{ra}/{cl}{ra + 2}-1").number_format = "0.0%"
-    RB.cell(r, 8, "FY2027 起本模型落在線 1b 低–高區間內；FY2026 本模型 1.87，低於線的低值 1.92"); r += 1
-    rr = r
-    RB.cell(r, 1, "本模型 FSD 營收（百萬美元，會計年度）"); RB.cell(r, 2, "本模型引擎第 129 列年度欄（原檔公式，含 Cybertruck 停產修正）× fsd_k（FY2027 起）")
-    for j, y in enumerate(FY_): RB.cell(r, 3 + j, f"={NG}{ENG[y]}129" + ("*fsd_k" if y >= 2027 else "")).number_format = "#,##0"
+    RB.cell(r, 1, "本模型 ÷ 線 1b 自估基準 − 1（活躍數）"); RB.cell(r, 2, "正＝本模型較高")
+    for j in range(9): RB.cell(r, 3 + j, f"={cl(j)}{r_a}/{cl(j)}{r_a + 2}-1").number_format = "0.0%"
     r += 1
-    for k, nm in enumerate(("低", "基準", "高")):
-        RB.cell(r, 1, f"線 1b FSD 年末年化營收（百萬美元）— {nm}"); RB.cell(r, 2, "年末活躍數（扣買斷戶）× 混合月費 × 12；不是會計年度營收")
-        for j, y in enumerate(FY_):
-            v = L1B["rev"].get(y)
-            if v:
-                c = RB.cell(r, 3 + j, v[k] * 1000); c.number_format = "#,##0"; c.font = BLUE
-            else:
-                RB.cell(r, 3 + j, "線未輸出")
-        r += 1
-    RB.cell(r, 1, "本模型 ÷ 線 1b 基準 − 1（營收；口徑不同，只看量級）"); RB.cell(r, 2, "本模型是全年營收，線是年末年化；成長期全年值應低於年末年化")
-    for j, y in enumerate(FY_):
-        cl = openpyxl.utils.get_column_letter(3 + j)
-        RB.cell(r, 3 + j, f'=IF(ISNUMBER({cl}{rr + 2}),{cl}{rr}/{cl}{rr + 2}-1,"—")').number_format = "0.0%"
-    RB.cell(r, 8, "FY2030 本模型的全年營收反而高於線的年末年化約 19%：主因是單價（本模型約 114.6 美元／月，原檔季 ASP 自 FY2028 起每年 +5%；線 1b 混合月費 80 美元，含區域折價；+43%），被付費戶較少（−17%）抵掉一部分。付費戶的差含三項：年末活躍數 −6%、全年平均對年末 −8%、買斷戶扣法不同 −5%（本模型固定扣 87 萬戶；線 1b 扣 80 萬戶並逐年遞減）"); r += 1
-    RB.cell(r, 1, "讀法：線 1b v0.1 只到 2032 年、只輸出部分年份、沒有會計年度營收，也沒有讀本模型的交付與車隊；本模型要改讀線 1b，線 1b 須先升版（逐年到 2035、輸出會計年度營收、交付與車隊改讀本模型）。在那之前兩條路徑並列，差異列在本表。"); r += 1
+    RB.cell(r, 1, "讀法：兩條路徑的輸入都以假設為主，線自估沒有比原檔路徑更強的證據，所以基準沿用原檔路徑。線自估 FY2033–FY2035 只是把 2032 年的參數延伸。線 1b 的 Tesla 交付仍是自設，沒有讀本模型。"); r += 1
     setw(RB, {"A": 30, "B": 10, "C": 46, "D": 10, "E": 20, "F": 60, "G": 15, "H": 44})
 
     # ---------------- 風險登錄
@@ -910,13 +925,15 @@ def build(path_out):
     setw(RK, {"A": 50, "B": 28, "C": 40, "D": 60})
 
     # ---------------- 改版紀錄
-    CH = wb.create_sheet("改版紀錄_v0.4", 10)
-    CH["A1"] = "改版紀錄（v0.3.1 → v0.4：2026-12-02；v0.3 → v0.3.1：2026-11-23；v0.2 → v0.3：2026-11-17；v0.1 → v0.2：2026-11-16）；v0.1 列為相對原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 的變更；v0.3 個人字樣改動儲存格：" + ("、".join(SCRUBBED) or "無")
+    CH = wb.create_sheet("改版紀錄_v0.5", 10)
+    CH["A1"] = "改版紀錄（v0.4 → v0.5：2026-12-02；v0.3.1 → v0.4：2026-12-02；v0.3 → v0.3.1：2026-11-23；v0.2 → v0.3：2026-11-17；v0.1 → v0.2：2026-11-16）；v0.1 列為相對原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 的變更；v0.3 個人字樣改動儲存格：" + ("、".join(SCRUBBED) or "無")
     hdr(CH, 3, ["#", "變更", "位置", "原值", "新值／說明"])
     r = 4
-    items = [("v0.4 改", "Optimus 對外交付量改為「全球人形出貨（讀線 2b v0.4 SHIP_<年>；個股 A／B／C 對線高／基準／低）× Tesla 份額（本模型輸入 opt_sh_<年>_<情境>）」；份額初值＝v0.3.1 量路徑 ÷ 線 2b 出貨，基準數值重現前版", "In 第 D 節、Optimus 頁、情境驅動對照", "opt_u_<年>（基準 FY27 2,000 → FY35 130 萬台）× opt_k_A/B/C（1.6／1.0／0.25）", "hum_ship_*（Derived）× opt_sh_*（Assumed）；opt_u_*、opt_k_* 移除"),
+    items = [("v0.5 改", "FY2027 起 FSD 營收改讀線 1b v0.2 的 FSD_REV_FY 基準路徑（In fsd_rev_<年>）× fsd_k；線 1b 的基準路徑選「Tesla 模型路徑」，數值與前版相同", "In 第 C 節、PL FSD 列", "原檔第 129 列 × fsd_k", "fsd_rev_<年>（Derived）× fsd_k"),
+             ("v0.5 改", "對帳頁 B 表改為會計年度同口徑、逐年 FY2027–FY2035，新增「線 1b 基準路徑 − 引擎」檢查", "對帳", "v0.4：五個年份、線為年末年化", "見對帳頁"),
+             ("v0.4 改", "Optimus 對外交付量改為「全球人形出貨（讀線 2b v0.4 SHIP_<年>；個股 A／B／C 對線高／基準／低）× Tesla 份額（本模型輸入 opt_sh_<年>_<情境>）」；份額初值＝v0.3.1 量路徑 ÷ 線 2b 出貨，基準數值重現前版", "In 第 D 節、Optimus 頁、情境驅動對照", "opt_u_<年>（基準 FY27 2,000 → FY35 130 萬台）× opt_k_A/B/C（1.6／1.0／0.25）", "hum_ship_*（Derived）× opt_sh_*（Assumed）；opt_u_*、opt_k_* 移除"),
              ("v0.4 改", "Sens「Optimus 量路徑（整組 ×0.25／×2）」改為「Optimus 份額路徑」：27 格份額同時 ×0.25／×2，高值以 100% 為上限（前版 ×2 在情境 B 的 FY2032–FY2034 會超過線 2b 的全球出貨）", "In opt_sh_* 低／高欄、Sens", "×0.25／×2（無上限）", "×0.25／min(100%, ×2)"),
-             ("v0.4 新增", "對帳頁：A. 本模型份額對線 2b 龍頭占比的檢查；B. FSD 路徑對線 1b v0.1 的量測（只量測，不改值）", "對帳", "—", "見對帳頁"),
+             ("v0.4 新增", "對帳頁：A. 本模型份額對線 2b 龍頭占比的檢查；B. FSD 路徑對線 1b v0.1 的量測（v0.5 已改寫）", "對帳", "—", "見對帳頁"),
              ("v0.3.1 改", "現價換 2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；股價日改 2026-11-20；其他假設不變；共識目標價、forward P/E 等對照值未更新", "In px、px_date；README", "390.22（2026-11-13）", "345.82（2026-11-20）"),
              ("v0.3 改", "Robotaxi 分部價值 rt_val_A/B/C 與 Robotaxi 營收 rt_rev_* 改讀分部 v0.3（對帳 2：市場、滲透、份額讀線 1a，與 Waymo 共用；每趟英里收斂；誘發相對 2026）", "In rt_val_*、rt_rev_*、SOTP、PL", "分部 v0.2：133.2／−1.0／−12.0", f"{SEG['val']['A']:.1f}／{SEG['val']['B']:.1f}／{SEG['val']['C']:.1f}（US$B）"),
              ("v0.3 改", "公開前清除個人字樣：原檔「修改紀錄_3Q26」頁 A53 等含人名的儲存格改為中性用語；原檔判斷的標記改為「原檔假設（非外部來源）」", "修改紀錄_3Q26、In、對帳", "含人名的舊標記", "原檔待決定事項／原檔假設"),
@@ -1070,11 +1087,11 @@ def finalize(stage1, meta, base_vals, fp_base, cases, res, build_id, out):
         ("投資建議", f"=Val!C{vr['sent']}"),
         ("估值評等／收支", f'="估值評等 "&Val!C{vr["rate"]}&"；距最近級距邊界 "&TEXT(Val!C{vr["dist"]},"0.0%")&"（目標價達 "&TEXT(Val!C{vr["up1"]},"0.00")&" 即升一級）；收支關卡（FY2026–FY2030 自由現金流，情境 B）"&TEXT(Val!C{vr["gate_b"]},"#,##0")&" 百萬美元 "&Val!D{vr["gate_b"]}&"；投資建議 "&Val!C{vr["rec"]}'),
         ("分部", "官方報告分部：汽車（含 FSD、Robotaxi、碳權、租賃、服務及其他）、能源發電與儲存；Optimus 尚未列報，模型另列一列（歷史為 0）。命題子列 FSD、Robotaxi 在汽車分部之下，合計＝汽車分部。"),
-        ("方法", "以原檔 Non-GAAP 季度引擎為底（量價、毛利、費用、FSD、Robotaxi 路徑全部保留）；FY2027 起在 PL 頁加調整與情境係數；DCF＝標準 FCFF 至 FY2035；FY2027 起 Robotaxi 營收讀 tesla_robotaxi 分部 v0.3（RT_REV_<情境>_<年>），其餘維持原檔；分部加總＝原檔 2035 年倍數法（折現 15%、10 年），Robotaxi 價值讀分部 v0.3（RT_VAL_A/B/C）、新增 Optimus。v0.4：Optimus 對外交付量＝線 2b v0.4 全球人形出貨 × 本模型的 Tesla 份額（份額初值重現前版路徑）。"),
+        ("方法", "以原檔 Non-GAAP 季度引擎為底（量價、毛利、費用路徑保留；FSD、Robotaxi 的 FY2027 起營收改讀線與分部）；FY2027 起在 PL 頁加調整與情境係數；DCF＝標準 FCFF 至 FY2035；FY2027 起 Robotaxi 營收讀 tesla_robotaxi 分部 v0.3（RT_REV_<情境>_<年>），其餘維持原檔；分部加總＝原檔 2035 年倍數法（折現 15%、10 年），Robotaxi 價值讀分部 v0.3（RT_VAL_A/B/C）、新增 Optimus。v0.4：Optimus 對外交付量＝線 2b v0.4 全球人形出貨 × 本模型的 Tesla 份額（份額初值重現前版路徑）。v0.5：FY2027 起 FSD 營收讀線 1b v0.2 的基準路徑（目前＝原檔路徑）。"),
         ("主要失效條件", "(1) 2027 年 Tesla 揭露每車每日付費英里 > 100 且無安全員城市 ≥ 10（線的成本錨點應下修）；(2) Optimus 2027 年底未開始對外交付；(3) 非 FSD 汽車毛利率連兩季低於 15%；(4) 2027 資本支出指引高於 350 億美元。"),
         ("可證偽指標（承重 Assumed）", "rt_val／rt_rev：德州與加州車籍、Robotaxi 每週付費趟數、每車每日付費英里、價格減全成本（tesla_robotaxi 分部 v0.3、線 1a）；opt_sh（Tesla 占全球人形出貨）：Tesla 法說對外交付台數、全球人形出貨統計；opt_bom0／opt_lr：Tesla 對 Optimus 成本說法與供應商報價；cx_r27：2026Q4 法說 2027 資本支出指引；fsd_k：EU 12 月表決、FSD 活躍數季增。"),
         ("判斷題", "DCF 明確期到 FY2035（原檔引擎期間），FY2035 時 Robotaxi 營收年增仍約 30%，終值以 g 3%、RONIC＝WACC 計，等於假設 2035 年後新投資不創造價值；分部加總則以 2035 年成長率給 P/S（原檔 PEG 法）。兩法對 2035 年後成長的隱含假設相反，加權目標價接近強力放空／放空邊界，權重 w_dcf 是最大的方法判斷（Sens：0.3／0.7）。"),
-        ("限制", "未做同業倍數（原則 7）、HTML 一頁摘要、自算產業 β；Robotaxi 的 DCF 腿毛利（rt_gm 55%，套在分部營收與原檔路徑之差）與分部 v0.3 的每英里經濟不同，屬待對帳項；Optimus 全部為假設（公司未揭露），份額初值是重現前版自設量路徑的結果、不是獨立估計；FSD 路徑仍沿用原檔，尚未讀線 1b（對帳頁 B 表為量測）；SOTP 沿用原檔「不加淨現金」口徑；訓練算力資本支出未取得（AI供應鏈只讀）。"),
+        ("限制", "未做同業倍數（原則 7）、HTML 一頁摘要、自算產業 β；Robotaxi 的 DCF 腿毛利（rt_gm 55%，套在分部營收與原檔路徑之差）與分部 v0.3 的每英里經濟不同，屬待對帳項；Optimus 全部為假設（公司未揭露），份額初值是重現前版自設量路徑的結果、不是獨立估計；FSD 營收讀線 1b 的基準路徑，而該路徑目前選的就是原檔假設，所以「讀線」沒有帶來新的證據（線自估與差距見對帳頁 B 表）；SOTP 沿用原檔「不加淨現金」口徑；訓練算力資本支出未取得（AI供應鏈只讀）。"),
         ("模型狀態", f'="build_id "&Sens!D{SE_BID}&"；模型狀態 "&Sens!D{SE_STAT}'),
     ]
     r = 3
@@ -1100,6 +1117,13 @@ def main():
     base_calc = recalc(stage1, od, "base")
     base_vals = read_vals(base_calc, meta)
     kv = read_in_values(base_calc, meta)
+    # 防護（v0.5）：線 1b 的基準路徑選「Tesla 模型路徑」時，fsd_rev_<年> 必須等於本次重算後的引擎第 129 列；不一致＝線 1b 沒有跟著引擎重建
+    if L1B["sel"] == 1:
+        _ngv = openpyxl.load_workbook(base_calc, data_only=True)["Non-GAAP"]
+        _bad = [(y, kv[f"fsd_rev_{y}"][1], _ngv[f"{ENG[y]}129"].value) for y in range(2027, 2036)
+                if abs(kv[f"fsd_rev_{y}"][1] - _ngv[f"{ENG[y]}129"].value) > 0.5]
+        if _bad:
+            raise SystemExit(f"停止：線 1b 基準路徑與本模型引擎第 129 列不一致 {_bad[:3]}；請先重建線 1b（build_smart_car.py）再重建本模型")
     print("基準：", base_vals)
     # 指紋（以重算後 In D:F 數值）
     fp = openpyxl.load_workbook(base_calc, data_only=True)["Sens"]["L2"].value
