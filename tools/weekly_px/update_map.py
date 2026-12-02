@@ -3,7 +3,7 @@
 用法：python3 tools/weekly_px/update_map.py
   1. markets/invest_map/data/prices.csv：每列依出處欄的 Yahoo 代號換成 markets/prices/closes_latest.csv 的收盤與日期
   2. markets/invest_map/build_xlsx.py：VERSION 小版號 +1、DATE＝今天（台北）
-  3. markets/invest_map/build_html.py：LAST_CLOSE、PRICE_NOTE 改為本週收盤日
+  3. markets/invest_map/build_html.py：LAST_CLOSE、PRICE_NOTE 改為本週收盤日，BUILT 改為今天
   4. markets/invest_map/README.md「版本」節最上方加一列
 之後照 README「重建」節跑 extract_models.py → build_xlsx.py → build_html.py。
 收盤檔沒有的代號維持原值並印出（不臆造）。收盤日都沒變時不做任何事、結束碼 3。
@@ -64,6 +64,8 @@ def main():
     bh = os.path.join(M, "build_html.py")
     s = open(bh, encoding="utf-8").read()
     s = re.sub(r'^LAST_CLOSE = "[^"]*"', f'LAST_CLOSE = "{last}"', s, count=1, flags=re.M)
+    # 頁首「資料建置」日期（Gemini S01-729-02，2026-12-03）
+    s = re.sub(r'^BUILT = "[^"]*"', f'BUILT = "{today[:4]}-{today[4:6]}-{today[6:]}"', s, count=1, flags=re.M)
     note = (f"上市公司一律用 {last} 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價"
             f"同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）"
             + (f"；例外：{'、'.join(stale)} 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤" if stale else ""))

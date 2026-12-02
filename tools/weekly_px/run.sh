@@ -47,7 +47,7 @@ fi
 for r in 1 2 3; do
   WEEKLY_PX_STRICT=1 bash siliconomics/tools/cascade.sh "$W/c$r" > "$W/cascade$r.txt" 2>&1
   echo "cascade 第 $r 輪：$(grep -c '^CHANGED' "$W/cascade$r.txt") 家變動；$(grep -c 'FAIL' "$W/cascade$r.txt") 家失敗"
-  [ "$r" = 1 ] && python3 tools/weekly_px/gov_refresh.py
+  if [ "$r" = 1 ]; then python3 tools/weekly_px/gov_refresh.py || echo "GOV_REFRESH FAIL"; fi   # 失敗要讓 workflow 的 FAIL 檢查攔到（S01-729-03）
 done
 grep 'FAIL' "$W/cascade1.txt" "$W/cascade2.txt" "$W/cascade3.txt"
 
