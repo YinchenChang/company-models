@@ -2,6 +2,9 @@ id,指標,端,層,計量,型態,本期,本期年月,前期,前期年月,再前�
 V_TOK,Google 全產品每月 token（未校準）,混合,用量,token,水準,BR:BR_GoogleTok,2026-05,BR:BR_GoogleTokPrev,2025-05,TS:UP_GOOGLE_TOK:2024-05,2024-05,Interested-party,未分層級；token 不等於金額，單價路徑待 AI供應鏈 登錄。前一段由極低基期起算
 V_MENLO,企業 AI 部署支出（Menlo）,企業,金額,金額,水準,BR:BR_Menlo,2026-09,BR:BR_MenloPrev,2025-06,,,Interested-party,前期是「2025 年」全年回溯值，以年中計（假設）；若以 2025-09 計年化倍數約 5.4。美國或全球口徑、前後期口徑是否一致分不出來
 V_SEATS,Copilot 付費席位,企業,金額,席位,水準,BR:BR_CopilotSeats,2026-06,TS:E4_SEATS:2025-12 季,2025-12,,,Interested-party,用兩季（2025-12 季對 2026-06 季）年化，避免單季放大；最近一季季增 50%，前一季 33%
+V_BAS_CRM,Salesforce Agentforce ARR（籃子）,企業,金額,金額,水準,BAS:B_CRM_AF:2026-04,2026-04,BAS:B_CRM_AF:2025-10,2025-10,,,Interested-party,前期為下限值（超過 5 億）；FY27Q2 起口徑擴大，不用
+V_BAS_ADBE,Adobe AI-first ARR（籃子）,企業,金額,金額,水準,BAS:B_ADBE_AIF:2026-08,2026-08,BAS:B_ADBE_AIF:2025-08,2025-08,,,Interested-party,兩期都是下限值；AI-first 產品範圍逐年不同
+V_BAS_WDAY,Workday AI ARR（籃子）,企業,金額,金額,水準,BAS:B_WDAY_AI:2026-10,2026-10,BAS:B_WDAY_AI:2026-04,2026-04,,,Interested-party,本期下限、前期略低於；FY27Q1 起公司逐季給環比；FY26Q4 未給環比，不用
 V_GPTPAID,ChatGPT 消費者付費訂閱,消費,金額,付費訂閱,水準,BR:BR_GptPaid,2026-02,BR:BR_GptPaidPrev,2025-07,,,Interested-party,"前期：媒體引述知情人士（未經查證），限 Plus、Pro；本期：OpenAI 官方 2026-02-27「超過 5,000 萬消費者訂閱」。兩期口徑是否相同分不出來，本期可能較寬"
 V_METAADV,Meta Advantage+ 年化營收,消費,金額,金額,水準,BR:BR_MetaAdv,2026-06,BR:BR_MetaAdvPrev,2025-09,,,Interested-party,廣告主付費，依本檔定義歸消費端（改歸企業端的影響見 D 段）；是既有廣告營收內的產品移轉，不全是新增的 AI 付費；兩期都是「超過」的下限值；本期讀二手報導
 V_WAU,ChatGPT 週活躍用戶,消費,觸及,人數,水準,BR:BR_GptWAU,2026-02,BR:BR_GptWAUPrev,2025-10,TS:C2_CHATGPT:2025-02,2025-02,Interested-party,公司自選揭露時點；8 億的揭露日期未核對，間隔若為 4.7 個月則年化約 1.35
