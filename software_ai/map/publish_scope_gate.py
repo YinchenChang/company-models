@@ -9,7 +9,7 @@
 有任何其他差異（新公司、版本號、目標價、評等、公司檔案其他節、版面資料……）＝實質改版，需專案負責人點名「發布」，本關卡擋下。
 
 用法：
-  python3 software_ai/map/check_publish_scope.py <站上 index.html> [<dist/data.json>]
+  python3 software_ai/map/publish_scope_gate.py <站上 index.html> [<dist/data.json>]
 結束碼：0＝只差近期重大事件，可發布；3＝有其他差異，不得以每週授權發布；1＝讀不到資料。
 只用 Python 標準函式庫。
 """
