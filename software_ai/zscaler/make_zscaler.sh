@@ -1,5 +1,5 @@
 #!/bin/bash
-# Zscaler 個股模型 v0.1：建置（含敏感度整本重算）→ LibreOffice 重算 → 錯誤值與 Excel 相容掃描 → html.json → HTML → 全部核對。整支可一次跑完。
+# Zscaler 個股模型 v0.2：建置（含敏感度整本重算）→ LibreOffice 重算 → 錯誤值與 Excel 相容掃描 → html.json → HTML → 全部核對。整支可一次跑完。
 #   bash software_ai/zscaler/make_zscaler.sh      # 需要 python3＋openpyxl、LibreOffice（soffice）
 #   SENS=0 bash ...  只重建不跑敏感度（除錯用；成品的 Sens 頁會是空的，不可交付）
 #   ZS_SCRATCH=<資料夾>  建置暫存位置（預設 /home/claude/scratch/zscaler）
@@ -11,7 +11,7 @@ TKD="${TOKENOMICS_DIR:-/home/claude/tokenomics}"
 [ -d "$TKD" ] || { echo "找不到 Tokenomics clone：$TKD（設定 TOKENOMICS_DIR）"; exit 1; }
 SCR="${ZS_SCRATCH:-/home/claude/scratch/zscaler}"
 if [ "${SENS:-1}" = "0" ]; then python3 $P/build_zscaler.py --no-sens; else python3 $P/build_zscaler.py; fi
-OUT="$P/dist/20261129_Zscaler個股模型_v0.1.xlsx"
+OUT="$P/dist/20261202_Zscaler個股模型_v0.2.xlsx"
 # LibreOffice 重算後錯誤值掃描（build 已以 LibreOffice 重算成品）＋ G11 第 8 條 Excel 相容掃描（建置原檔與成品各一次）
 python3 - "$OUT" <<'PY'
 import sys, openpyxl

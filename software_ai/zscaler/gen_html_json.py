@@ -37,6 +37,8 @@ EV = find("README", "CrowdStrike 全股票併購事件")
 BN = find("README", "併購進行中")
 DQ = find("README", "併購錨定價格量化")
 RD = find("README", "不適用與未做項目")
+G13 = find("README", "G13b 延伸期與股票薪酬收斂")
+X = {k: find("PL", t) for k, t in dict(yoy="年增率（營收）", rev="合併營收", sbcp="股票薪酬（含雇主薪資稅）占營收", sbcx="股票薪酬（SBC", ebitg="GAAP EBIT（", ebitgm="GAAP EBIT 利益率", nopat="NOPAT（GAAP EBIT", dax="折舊與攤銷", cxx="資本支出（含資本化內部使用軟體）", nwc="營運資金淨流入", fcff="FCFF（無槓桿", dfm="期中折現因子", pv="FCFF 現值", fcffs="FCFF（股票薪酬加回", pvs="FCFF 現值（股票薪酬加回").items()}
 def yrs(sh, r, c1="C", c2="K"): return f"@{sh}!{c1}{r}:{c2}{r}"
 rec = V["rec"]
 def _side(col): return ",".join(str(r) for r in rel_rows if isinstance(wb["Sens"].cell(r, col).value, (int, float)) and abs(wb["Sens"].cell(r, col).value) >= 0.0005)
@@ -60,7 +62,7 @@ cfg = {
     {"type": "h3", "text": "命題回覆（依模型計算）"},
     {"type": "list", "items": [f"@README!A{r}" for r in (9, 10, 11)]},
     {"type": "h3", "text": "本版要點"},
-    {"type": "list", "items": ["@README!A8", "@README!A18", f"@README!A{EV}", f"@README!A{DQ}", f"@README!A{DX}"]}]},
+    {"type": "list", "items": ["@README!A8", "@README!A18", f"@README!A{G13}", f"@README!A{EV}", f"@README!A{DQ}", f"@README!A{DX}"]}]},
   {"id": "valuation", "title": "估值", "blocks": [
     {"type": "bars", "title": "目標價與現價（美元；豎線＝現價）", "fmt": "n2",
      "items": [{"label": f"@Val!A{V[k]}", "value": f"@Val!B{V[k]}", "series": sr} for k, sr in (("dcf", 1), ("cmp", 2), ("tp", 0))],
@@ -82,14 +84,14 @@ cfg = {
     {"type": "tornado", "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）", "sheet": "Sens", "rows": tornLo, "label_col": "A", "value_col": "B", "fmt": "sp1"},
     {"type": "tornado", "title": "加權目標價相對基準：輸入取高值（一次改一個，整本重算）", "sheet": "Sens", "rows": tornHi, "label_col": "A", "value_col": "C", "fmt": "sp1"},
     {"type": "note", "parts": ["@Sens!A2"]}, {"type": "note", "parts": ["@Sens!A9"]},
-    {"type": "table", "collapse": True, "summary": "展開：全部案例（加權、DCF、Comparable 目標價）", "head": ["案例", "設定", "鍵", "低案加權", "高案加權", "低案 DCF", "高案 DCF", "低案 Comparable", "高案 Comparable"],
-     "rowgen": {"sheet": "Sens", "rows": f"{case_first}-{case_last}", "cols": list("ABCDEFGHI"), "fmts": ["", "", "", "n2", "n2", "n2", "n2", "n2", "n2"]}},
+    {"type": "table", "collapse": True, "summary": "展開：全部案例（加權、DCF、Comparable 目標價）", "head": ["案例", "設定", "鍵", "低案加權", "高案加權", "低案 DCF", "高案 DCF", "低案 Comparable", "高案 Comparable", "低案評等", "高案評等"],
+     "rowgen": {"sheet": "Sens", "rows": f"{case_first}-{case_last}", "cols": list("ABCDEFGHIJK"), "fmts": ["", "", "", "n2", "n2", "n2", "n2", "n2", "n2", "", ""]}},
     {"type": "kv", "items": [["build_id", "@Sens!D3"], ["模型狀態", "@Sens!D4"], ["@Sens!A5", "@Sens!D5|n2"], ["@Sens!A6", "@Sens!D6|n2"]]}]},
   {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},
     {"type": "table", "caption": "現價隱含值與模型基準（情境 B；DCF 單法）", "head": ["項目", "數值"],
      "rowgen": {"sheet": "RevDCF", "rows": f"{R['px']}-{R['interp']-1}", "cols": ["A", "B"], "fmts": ["", "n2"],
-                "row_fmt": {str(R["px"] + k): {"B": f} for k, f in {2: "n1", 3: "n0", 4: "n0", 5: "n0", 6: "n0", 7: "p1", 8: "p1", 9: "n0", 10: "n0", 11: "n0", 12: "n2", 13: "p1", 14: "sp1", 15: "x1", 16: "x1", 17: "p1", 18: "p1"}.items()}}},
+                "row_fmt": {str(R["px"] + k): {"B": f} for k, f in {2: "n1", 3: "n0", 4: "n0", 5: "n0", 6: "n0", 7: "p1", 8: "p1", 9: "n0", 10: "n0", 11: "n0", 12: "n2", 13: "p1", 14: "sp1", 15: "x1", 16: "x1", 17: "p1", 18: "p1", 19: "n0", 20: "n0", 21: "p1", 22: "p1", 23: "n0", 24: "n1"}.items()}}},
     {"type": "note", "parts": [f"@RevDCF!B{R['interp']}"]}]},
   {"id": "pl", "title": "損益（標準損益表）", "blocks": [
     {"type": "note", "parts": ["@PL!A1"]}, {"type": "note", "parts": ["@PL!A2"]},
@@ -104,6 +106,9 @@ cfg = {
     {"type": "theme", "title": "FCFF：情境 A／B／C（十億美元）", "x": "@PL!F3:K3", "fmt": "n0", "stack": False, "pad": 1.2,
      "bars": [{"name": ["情境 ", s, "：FCFF"], "y": f"@{sh}!F{P['fcff']}:K{P['fcff']}", "color": c} for s, sh, c in (("A", "PL_A", "#7fb8bb"), ("B", "PL", "#3b3838"), ("C", "PL_C", "#d9a08f"))],
      "caption": "三情境的無槓桿自由現金流（百萬美元，軸以十億計）；標準 FCFF 以 GAAP EBIT 計稅後利益，股票薪酬不加回。"},
+    {"type": "table", "caption": "延伸期（情境 B；左欄為明確期最後一年對照；百萬美元）：營收年增降到永續成長率、股票薪酬占營收向終點占比收斂", "head": ["項目", "@PL!K3"] + [f"@PL!{c}3" for c in "LMNOP"],
+     "rowgen": {"sheet": "PL", "rows": ",".join(str(X[k]) for k in ("yoy", "sbcp", "rev", "sbcx", "ebitg", "ebitgm", "nopat", "dax", "cxx", "nwc", "fcff", "dfm", "pv", "fcffs", "pvs")), "cols": ["A", "K", "L", "M", "N", "O", "P"], "fmts": [""] + ["n0"] * 6,
+                "row_fmt": {**{str(X[k]): {c: "p1" for c in "KLMNOP"} for k in ("yoy", "sbcp", "ebitgm")}, str(X["dfm"]): {c: "n3" for c in "KLMNOP"}}}},
     {"type": "table", "caption": "營收（情境 B；單一營收線與核對列）", "head": ["項目"] + [f"@PL!{c}3" for c in YC],
      "rowgen": {"sheet": "PL", "rows": f"{P['rev']}-{P['chk2']}", "cols": ["A"] + list(YC), "fmts": [""] + ["n0"] * 9}}]},
   {"id": "drivers", "title": "驅動因子：受保護單位、代理流量與推論成本", "blocks": [
