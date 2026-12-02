@@ -29,7 +29,7 @@ IN_A0 = find("In", "tp_date", exact=True, col=1)
 IN_E = find("In", "cons_tp", exact=True, col=1)
 YC = "CDEFGHIJK"
 XK = find("PL", "延伸期第 k 年")          # 延伸期區塊（G13b）：欄 C..G＝FY2033E..FY2037E
-XFMT = ["n0", "p1", "n0", "p1", "n0", "n0", "p1", "p1", "p1", "n0", "n0", "n0", "p1", "n0", "n0", "n2", "n3", "n0", "n0", "n0", "n2"]
+XFMT = ["n0", "p1", "n0", "p1", "n0", "n0", "p1", "p1", "p1", "n0", "n0", "n0", "p1", "n0", "n0", "n2", "n3", "n0", "n0", "n0", "n2", "p1", "n3"]
 SX = find("Sens", "延伸期拆解")
 RH_END = find("RelHist", "PS 讀數（歷史中位）") - 2
 DX = find("README", "合理性關卡診斷")
@@ -88,7 +88,7 @@ cfg = {
     {"type": "table", "collapse": True, "summary": "展開：全部案例（加權、DCF、Comparable 目標價）", "head": ["案例", "設定", "鍵", "低案加權", "高案加權", "低案 DCF", "高案 DCF", "低案 Comparable", "高案 Comparable", "低案評等", "高案評等"],
      "rowgen": {"sheet": "Sens", "rows": f"{case_first}-{case_last}", "cols": list("ABCDEFGHIJK"), "fmts": ["", "", "", "n2", "n2", "n2", "n2", "n2", "n2", "", ""]}},
     {"type": "table", "caption": "@Sens!A%d" % SX, "head": [f"@Sens!{c}{SX+1}" for c in "ABCDEFGH"],
-     "rowgen": {"sheet": "Sens", "rows": f"{SX+2}-{SX+9}", "cols": list("ABCDEFGH"), "fmts": ["", "", "n0", "n0", "n0", "n2", "n2", ""]}},
+     "rowgen": {"sheet": "Sens", "rows": f"{SX+2}-{SX+10}", "cols": list("ABCDEFGH"), "fmts": ["", "", "n0", "n0", "n0", "n2", "n2", ""]}},
     {"type": "kv", "items": [["build_id", "@Sens!D3"], ["模型狀態", "@Sens!D4"], ["@Sens!A5", "@Sens!D5|n2"], ["@Sens!A6", "@Sens!D6|n2"]]}]},
   {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},
@@ -110,7 +110,7 @@ cfg = {
      "bars": [{"name": ["情境 ", s, "：FCFF"], "y": f"@{sh}!F{P['fcff']}:K{P['fcff']}", "color": c} for s, sh, c in (("A", "PL_A", "#7fb8bb"), ("B", "PL", "#3b3838"), ("C", "PL_C", "#d9a08f"))],
      "caption": "三情境的無槓桿自由現金流（百萬美元，軸以十億計）；標準 FCFF 以 GAAP EBIT 計稅後利益，股票薪酬不加回。"},
     {"type": "table", "caption": f"@PL!A{XK-2}", "head": ["項目"] + [f"@PL!{c}{XK-1}" for c in "CDEFG"],
-     "rowgen": {"sheet": "PL", "rows": f"{XK}-{XK+20}", "cols": ["A"] + list("CDEFG"), "fmts": [""] + ["n0"] * 5, "row_fmt": {str(XK + i): {c: f for c in "CDEFG"} for i, f in enumerate(XFMT)}}},
+     "rowgen": {"sheet": "PL", "rows": f"{XK}-{XK+22}", "cols": ["A"] + list("CDEFG"), "fmts": [""] + ["n0"] * 5, "row_fmt": {str(XK + i): {c: f for c in "CDEFG"} for i, f in enumerate(XFMT)}}},
     {"type": "table", "caption": "營收（情境 B；官方只有單一應報導分部，下兩列為模型子列）", "head": ["項目"] + [f"@PL!{c}3" for c in YC],
      "rowgen": {"sheet": "PL", "rows": f"{P['rev']}-{P['chk1']}", "cols": ["A"] + list(YC), "fmts": [""] + ["n0"] * 9}}]},
   {"id": "drivers", "title": "驅動因子：受保護單位、代理身分與推論成本", "blocks": [

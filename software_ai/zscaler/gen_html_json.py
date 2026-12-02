@@ -38,6 +38,9 @@ BN = find("README", "併購進行中")
 DQ = find("README", "併購錨定價格量化")
 RD = find("README", "不適用與未做項目")
 G13 = find("README", "G13b 延伸期與股票薪酬收斂")
+G13B = find("README", "資本支出（工程決定")
+RK0 = find("README", "評等穩健度：")
+RK = find("README", "評等穩健度細節")
 X = {k: find("PL", t) for k, t in dict(yoy="年增率（營收）", rev="合併營收", sbcp="股票薪酬（含雇主薪資稅）占營收", sbcx="股票薪酬（SBC", ebitg="GAAP EBIT（", ebitgm="GAAP EBIT 利益率", nopat="NOPAT（GAAP EBIT", dax="折舊與攤銷", cxx="資本支出（含資本化內部使用軟體）", nwc="營運資金淨流入", fcff="FCFF（無槓桿", dfm="期中折現因子", pv="FCFF 現值", fcffs="FCFF（股票薪酬加回", pvs="FCFF 現值（股票薪酬加回").items()}
 def yrs(sh, r, c1="C", c2="K"): return f"@{sh}!{c1}{r}:{c2}{r}"
 rec = V["rec"]
@@ -50,7 +53,7 @@ cfg = {
  "scenarios": [{"key": "A", "name": "情境 A（代理單位多、加購高、侵蝕低）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（代理單位少、加購低、侵蝕高）"}],
  "wide_text": True, "layout": "v1.3",
  "hero": {"rec": f"@Val!B{rec}", "tiles": [[f"@Val!A{V['tp']}", f"@Val!B{V['tp']}|n2", ["上檔空間 ", f"@Val!B{V['up']}|sp1"]], [f"@Val!A{V['cmp']}", f"@Val!B{V['cmp']}|n2", ["上檔空間 ", f"@Val!B{V['cmp']+4}|sp1"]], [f"@Val!A{V['px']}", f"@Val!B{V['px']}|n2", ""]],
-          "note": ["@README!A5", f"@README!A{BN}"]},
+          "note": [f"@README!A{RK0}", f"@README!A{BN}"]},
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A6"]},
@@ -62,11 +65,12 @@ cfg = {
     {"type": "h3", "text": "命題回覆（依模型計算）"},
     {"type": "list", "items": [f"@README!A{r}" for r in (9, 10, 11)]},
     {"type": "h3", "text": "本版要點"},
-    {"type": "list", "items": ["@README!A8", "@README!A18", f"@README!A{G13}", f"@README!A{EV}", f"@README!A{DQ}", f"@README!A{DX}"]}]},
+    {"type": "list", "items": ["@README!A8", "@README!A18", f"@README!A{RK}", f"@README!A{G13}", f"@README!A{G13B}", f"@README!A{EV}", f"@README!A{DQ}", f"@README!A{DX}"]}]},
   {"id": "valuation", "title": "估值", "blocks": [
     {"type": "bars", "title": "目標價與現價（美元；豎線＝現價）", "fmt": "n2",
      "items": [{"label": f"@Val!A{V[k]}", "value": f"@Val!B{V[k]}", "series": sr} for k, sr in (("dcf", 1), ("cmp", 2), ("tp", 0))],
      "ref": {"label": f"@Val!A{V['px']}", "value": f"@Val!B{V['px']}"}},
+    {"type": "note", "parts": ["@README!A5"]},
     {"type": "kv", "items": [[f"@Val!A{V[k]}", f"@Val!B{V[k]}|p2"] for k in ("ke", "kd", "wacc", "ronic", "g")]},
     {"type": "table", "caption": "結論（三情境加權）", "head": ["項目", "值／情境 A", "情境 B", "情境 C"],
      "rowgen": {"sheet": "Val", "rows": f"{V['px']}-{V['scncmp']},{V['wts']}", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"],
@@ -91,7 +95,7 @@ cfg = {
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},
     {"type": "table", "caption": "現價隱含值與模型基準（情境 B；DCF 單法）", "head": ["項目", "數值"],
      "rowgen": {"sheet": "RevDCF", "rows": f"{R['px']}-{R['interp']-1}", "cols": ["A", "B"], "fmts": ["", "n2"],
-                "row_fmt": {str(R["px"] + k): {"B": f} for k, f in {2: "n1", 3: "n0", 4: "n0", 5: "n0", 6: "n0", 7: "p1", 8: "p1", 9: "n0", 10: "n0", 11: "n0", 12: "n2", 13: "p1", 14: "sp1", 15: "x1", 16: "x1", 17: "p1", 18: "p1", 19: "n0", 20: "n0", 21: "p1", 22: "p1", 23: "n0", 24: "n1"}.items()}}},
+                "row_fmt": {str(R["px"] + k): {"B": f} for k, f in {2: "n1", 3: "n0", 4: "n0", 5: "n0", 6: "n0", 7: "p1", 8: "p1", 9: "n0", 10: "n0", 11: "n0", 12: "n2", 13: "p1", 14: "sp1", 15: "x1", 16: "x1", 17: "p1", 18: "p1", 19: "n0", 20: "n0", 21: "p1", 22: "p1", 23: "n0", 24: "n1", 25: "p1", 26: "p1", 27: "", 28: "p1", 29: "n2", 30: "p1", 31: "n2", 32: "n2"}.items()}}},
     {"type": "note", "parts": [f"@RevDCF!B{R['interp']}"]}]},
   {"id": "pl", "title": "損益（標準損益表）", "blocks": [
     {"type": "note", "parts": ["@PL!A1"]}, {"type": "note", "parts": ["@PL!A2"]},

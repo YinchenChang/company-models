@@ -62,11 +62,13 @@ add("rel_mult", "相對倍數 rel_mult（本公司 P/S 相對同業中位數；�
 add("opx_a", "非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）", "US$M", 500, "=Q!$B$@@OPXA@@", 1000, DE, "Q 頁迴歸（FY2022–FY2027 實績）：最近三點（FY2025、FY2026、LTM 至 Q2 FY27）的截距，原則 G3 第 1 條；「全期持平」（固定 0、變動＝最近四季營業費用率）為 Sens 下緣案例")
 add("opx_v", "非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）", "比例", 0.40, "=Q!$B$@@OPXV@@", 0.5705, DE, "Q 頁迴歸：最近三點斜率；低案 0.40 較強規模經濟（假設）；高案 0.5705＝六點全樣本斜率（較弱的規模經濟）")
 add("sbc_a", "股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）", "US$M", 800, "=Q!$B$@@SBCA@@", 1500, DE, "Q 頁迴歸：最近三點截距；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例")
-add("ext_on", "是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032 年底，即 v0.2.3 口徑）", "0／1", 0, 1, None, AS, "G13b（專案負責人 2026-12-02 決定，G13 第 4 條）：明確期到 FY2032 時情境 B 營收年增仍約 13%，終值直接接在高成長期之後，不符個股 DCF 標準規格的延伸期理由；故加 5 年延伸期：營收年增由 FY2032 線性收斂到永續成長率 g_tv，non-GAAP 營業利益率鎖在 FY2032 水準（Assumed），折舊、資本支出、營運資金沿用 FY2032 比率規則；終值改接 FY2037 年底。只影響 FY2033 起的現金流與終值；明確期（FY2027–FY2032）所有列不變；改 0 即回到 v0.2.3 讀數")
+add("ext_on", "是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值接 FY2032 年底，即 v0.2.3 口徑）", "0／1", 0, 1, None, AS, "G13b（專案負責人 2026-12-02 決定，G13 第 4 條）：明確期到 FY2032 時情境 B 營收年增仍約 13%，終值直接接在高成長期之後，不符個股 DCF 標準規格的延伸期理由；故加 5 年延伸期：營收年增由 FY2032 線性收斂到永續成長率 g_tv，non-GAAP 營業利益率鎖在 FY2032 水準（Assumed），折舊、營運資金沿用 FY2032 比率規則，資本支出見 ext_cx；終值改接 FY2037 年底。只影響 FY2033 起的現金流與終值；明確期（FY2027–FY2032）所有列不變；改 0 即回到 v0.2.3 讀數")
 add("sbc_term", "延伸期終點（FY2037）與終值期股票薪酬（含雇主薪資稅）占營收", "比例", 0.08, 0.115, 0.15, AN, "G13（專案負責人 2026-12-02）：區間 8%–15% 由專案負責人指定。類比依據只有 2 家（本 repo 模型 Hist 頁，現金流量表口徑、不含雇主薪資稅，比本項口徑低約 0.2–0.5 個百分點）：Adobe FY2023–FY2025 為 8.9%、8.5%、8.2%，近四季 8.0%；HubSpot FY2023–FY2025 為 19.9%、19.2%、16.9%，近四季 14.0%（三年降約 6 個百分點，支持「占比隨成熟下降」，但 FY2025 仍高於區間上緣 15%）。基準取區間中點 11.5%（區間類比，不是點估計；低／高＝8%／15% 見 Sens）。本公司自身（本檔 Q 頁，現金流量表口徑）：FY2022–FY2026 占營收 49.6%、41.7%、41.6%、40.8%、34.2%，近四季 30.2%，逐年下降；明確期模型已依固定＋變動迴歸把它外推到 FY2032 約 16%（情境 B），延伸期再降到本項是在同業類比上的進一步外推，沒有公司自身證據支持 FY2032 以後的路徑。FY2033–FY2037 由 FY2032 占比線性收斂到本值，終值期沿用。理由：營收年增降到永續成長率的成熟公司仍發放占營收一成五以上的股票薪酬、GAAP 營業利益近零，不是自洽的終值狀態。口徑提醒：本模型股票薪酬取現金流量表口徑（不含雇主薪資稅），本項區間含雇主薪資稅，兩者差約 0.2–0.5 個百分點，不另調整。另一項假設（Assumed）：占比降下來的部分全數變成 GAAP 營業利益，即 non-GAAP 營業利益率鎖在 FY2032 水準、沒有改發現金薪酬；改發現金的比例見 sbc_cash（Sens 有 50% 案）")
 add("sbc_conv", "延伸期股票薪酬占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比）", "0／1", 0, 1, None, AS, "G13（專案負責人 2026-12-02）：預設收斂、可撤回；只在 ext_on＝1 時有作用。只影響 FY2033 起的 EBIT 與終值；明確期不變")
 add("sbc_cash", "延伸期股票薪酬占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，利益率不變）", "比例", 0, 0, 0.5, AS, "G13 獨立核對補充（2026-12-02）：基準 0 沒有證據；高值 0.5 只作敏感度。可證偽指標：non-GAAP 營業利益率是否隨股票薪酬占比下降而下降")
-add("ext_cx", "延伸期資本支出占營收是否收斂到折舊占營收（1＝收斂；0＝維持 FY2032 比率）", "0／1", 0, 1, None, AS, "G13b 補充（2026-12-02）：永續價值用 NOPAT×(1−g÷RONIC)，已內含成長所需的再投資；延伸期營收年增降到 g 而資本支出維持高成長期占比，等於再投資重複扣一次。延伸期第 k 年資本支出占營收＝c32−ext_cx×MAX(0,c32−d32)×k÷5（c32＝FY2032 資本支出占營收含 fc_cx_d，d32＝FY2032 折舊攤銷占營收，不含收購無形資產攤銷），FY2037 兩者相等；FY2032 資本支出占比不高於折舊者不動。本公司 c32 僅略高於 d32，影響小")
+add("ext_cx", "延伸期資本支出占營收是否由 FY2032 比率走向維持再投資的目標比率 c37（1＝照規則；0＝維持 FY2032 比率）", "0／1", 0, 1, None, AS, "G13b 定稿規則（2026-12-02）：延伸期第 k 年資本支出占營收＝c32＋ext_cx×(c37−c32)×k÷5，可升可降；c32＝FY2032 資本支出占營收（原規則下的明細列，含 fc_cx_d）；c37＝d32＋w37＋(g÷RONIC)×MAX(0,NOPAT37)÷營收37（d32＝FY2032 折舊攤銷占營收，不含收購無形資產攤銷；w37＝FY2037 營運資金淨流入÷營收37）。結果 FY2037 FCFF＝NOPAT×(1−g÷RONIC)（NOPAT 為正時），與終值公式隱含的再投資率一致，FY2037 到終值年沒有斷點。理由不是「重複扣再投資」（延伸期資本支出支應的是 FY2033–FY2037 的成長），而是前後自洽。本公司 c37 高於 c32，資本支出占營收在延伸期上升；ext_cx＝0 維持 FY2032 比率（Sens 並列）")
+add("sbc_reg", "延伸期股票薪酬沿公司自身迴歸延伸、不向 sbc_term 收斂（1＝延伸期股票薪酬＝FY2032 金額＋該情境 sbc_v×營收增量；0＝向 sbc_term 收斂，基準）", "0／1", None, 0, 1, AS, "G13b 核對後補充（2026-12-02）：並列「只用公司自身證據」的讀數；本公司 FY2022–FY2026 占營收逐年下降，迴歸延伸到 FY2037 時情境 A／B／C 的占比約為 9.2%／14.2%／21.6%（隨營收規模，非收斂）；只在 ext_on＝1 時有作用，＝1 時 sbc_conv、sbc_term 不作用")
+add("sbc_sp", "延伸期收斂目標分情境（1＝情境 A／B／C 分別收斂到 sbc_term 的低／基準／高；0＝三情境共用基準，基準）", "0／1", None, 0, 1, AS, "G13b 核對後補充（2026-12-02）：共用目標會壓縮情境差異（三情境 FY2032 占比 12.6%／16.3%／20.9% 都收斂到同一 11.5%）；分情境讀數作為 Sens 並列；情境 A 取低（8%）、情境 C 取高（15%）符合「股票薪酬較重者收斂較慢」的方向，但沒有各情境自身的證據")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
 # ---- FY2027 錨點（H1 實績＋下半年假設）
 add("q1p", "產品營收 Q1 FY27（實績）", "US$M", None, 1334.329, None, D0, "Q1 FY27 財報新聞稿 " + U + "000164014726000027/fy2027q1earnings.htm")
@@ -118,7 +120,7 @@ SC = {
 }
 
 ws = SH["In"]
-ws["A1"] = "Snowflake 個股模型 v0.1 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度 2 月制（FY2027＝2026-02-01～2027-01-31）。"
+ws["A1"] = f"Snowflake 個股模型 v{VER} 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度 2 月制（FY2027＝2026-02-01～2027-01-31）。"
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 A／B／C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
@@ -534,16 +536,16 @@ for s in "ABC":
 FDR_REV0 = {p["name"]: p["rev0"] for p in DPATHS}
 # ---- 延伸期區塊（G13b；FY2033–FY2037；讀上方明細既有列，不改 tools/fcff_dcf.py；ext_on 在此切換）
 EXC = {y: get_column_letter(3 + i) for i, y in enumerate(range(2027, 2038))}   # C..M；H＝FY2032
-EXL = [("yr", "年度"), ("gr", "營收年增率（FY2033 起由 FY2032 線性收斂到永續成長率 g）"), ("rev", "營收"), ("sbcp", "股票薪酬占營收（FY2033 起向 In 頁 sbc_term 線性收斂；sbc_conv＝0 則維持 FY2032 占比）"),
+EXL = [("yr", "年度"), ("gr", "營收年增率（FY2033 起由 FY2032 線性收斂到永續成長率 g）"), ("rev", "營收"), ("sbcp", "股票薪酬占營收（FY2033 起向 In 頁 sbc_term 線性收斂；sbc_conv＝0 維持 FY2032 占比；sbc_reg＝1 沿公司自身迴歸延伸；sbc_sp＝1 分情境目標）"),
        ("sbc", "股票薪酬金額"), ("ebit", "EBIT＝非 GAAP 營業利益 − 股票薪酬（延伸期：〔FY2032 EBIT 率＋(1−sbc_cash)×(FY2032 占比 − 當年占比)〕× 營收）"), ("ebitm", "EBIT 利益率（＝GAAP 營業利益率的模型口徑；未再扣 gaap_adj）"),
-       ("tax", "稅率"), ("nopat", "NOPAT＝EBIT ×（1 − 稅率）"), ("da", "＋折舊攤銷（占營收比率＝FY2032）"), ("cx", "− 資本支出（占營收比率由 FY2032 線性收斂到折舊占營收，ext_cx＝0 則維持 FY2032 比率；含 fc_cx_d）"),
+       ("tax", "稅率"), ("nopat", "NOPAT＝EBIT ×（1 − 稅率）"), ("da", "＋折舊攤銷（占營收比率＝FY2032）"), ("cx", "− 資本支出＝營收 × 資本支出占營收（含 fc_cx_d）"), ("cxp", "資本支出占營收（FY2033–FY2037 由 FY2032 比率線性走到 c37；ext_cx＝0 則維持 FY2032 比率）"), ("dap", "折舊攤銷占營收（延伸期＝FY2032）"),
        ("dwc", "− 營運資金增加（fc_wc × 營收增量；負值＝流入）"), ("fcff", "FCFF"), ("t", "折現年數（期中，距評價日；延伸期＝FY2032 ＋ k）"), ("df", "折現因子"),
        ("pv", "現值（FCFF × 評價日後比例 × 折現因子；延伸期比例＝1）"), ("fab", "對照：FCFF（股票薪酬加回）＝FCFF ＋（1 − 稅率）× 股票薪酬"), ("pvab", "對照：加回 FCFF 現值")]
 EXR = {}
 r_x = FDR["end"] + 1
 Dp.cell(r_x, 1, "延伸期 FY2033–FY2037（G13b；ext_on＝1 時進 EV；ext_on＝0 時本區塊只作展示、終值接 FY2032 年底，數字同 v0.2.3）").font = BOLD
 r_x += 1
-Dp.cell(r_x, 1, "營收年增率線性收斂到永續成長率 g；股票薪酬占營收向 sbc_term 線性收斂（sbc_conv）；non-GAAP 營業利益率鎖在 FY2032 水準（Assumed）；折舊、營運資金沿用 FY2032 比率規則，資本支出占營收由 FY2032 比率線性收斂到折舊占營收（In 頁 ext_cx；＝0 維持 FY2032 比率）；稅率與正負號規則同明確期（NOPAT＝EBIT×(1−稅率)）；終值公式同明確期（FY2037 NOPAT×(1+g)×(1−g÷RONIC)÷(WACC−g)），折現年數＝原終值折現年數＋5。")
+Dp.cell(r_x, 1, "營收年增率線性收斂到永續成長率 g；股票薪酬占營收向 sbc_term 線性收斂（sbc_conv）；non-GAAP 營業利益率鎖在 FY2032 水準（Assumed）；折舊、營運資金沿用 FY2032 比率規則，資本支出占營收由 FY2032 比率線性走到 c37（維持再投資的目標比率；可升可降；In 頁 ext_cx，＝0 維持 FY2032 比率）；稅率沿用模型原有的線性稅規則（NOPAT＝EBIT×(1−稅率)，EBIT 為負也計稅盾，不是工作單括號寫的「EBIT 為負不計稅盾」；情境 C FY2033–FY2034 EBIT 為負，稅盾現值見各情境區塊）；終值公式同明確期（FY2037 NOPAT×(1+g)×(1−g÷RONIC)÷(WACC−g)），折現年數＝原終值折現年數＋5。")
 r_x += 2
 for s_ in "ABC":
     pr = PR[s_]; D_ = FDR["paths"][s_]; X = {}
@@ -560,7 +562,10 @@ for s_ in "ABC":
                      ("s_mult", "採用：隱含終值 EV／EBITDA"), ("s_ck", "檢查：採用 EV − 對應口徑 EV（ext_on＝0 對原明細 EV、＝1 對延伸期口徑 EV；應為 0）"),
                      ("ab_pv_x", "股票薪酬加回（對照）：明確期股票薪酬現值（稅前；× 評價日後比例 × 折現因子）"), ("ab_pv_e", "股票薪酬加回（對照）：延伸期股票薪酬現值（稅前）"),
                      ("ab_tv_x", "股票薪酬加回（對照）：終值期股票薪酬現值（接 FY2032；ext_on＝0 用）"), ("ab_tv_e", "股票薪酬加回（對照）：終值期股票薪酬現值（接 FY2037，用收斂後占比；ext_on＝1 用）"),
-                     ("ab_s", "採用：股票薪酬加回合計（稅前；Recon 第 7 節與 Val 落差分解用）")):
+                     ("ab_s", "採用：股票薪酬加回合計（稅前；Recon 第 7 節與 Val 落差分解用）"),
+                     ("c37", "c37＝FY2037 資本支出目標占營收＝d32＋w37＋(g÷RONIC)×MAX(0,NOPAT37)÷營收37"), ("w37", "w37＝FY2037 營運資金淨流入 ÷ 營收37"), ("fn37", "FY2037 FCFF ÷ NOPAT"),
+                     ("tvck", "終值一致性：FY2037 FCFF ÷ NOPAT − (1 − g ÷ RONIC)（ext_cx＝1 且 NOPAT 為正時應為 0；ext_cx＝0 照實顯示斷點）"), ("s_ssck", "採用：終值前一年資本支出 ≥ 折舊 ×（1＋g）？（ext_on＝1 看 FY2037，＝0 看 FY2032）"),
+                     ("shield", "延伸期負 EBIT 年度的稅盾現值（US$M；模型原有線性稅規則，EBIT 為負也計稅盾；已含在延伸期 FCFF 現值內）")):
         SC_[k_] = r_x; Dp.cell(r_x, 1, lab_); r_x += 1
     X.update(SC_)
     EXR[s_] = X
@@ -578,17 +583,19 @@ for s_ in "ABC":
             w("sbcp", f"={c}{X['sbc']}/{c}{X['rev']}", "0.0%")
             w("sbc", f"=PL!{ycol}{pr['sbc']}")
             w("ebit", f"={c}{D_['ebit']}"); w("tax", f"={c}{D_['tax']}", "0.0%"); w("nopat", f"={c}{D_['nopat']}")
-            w("da", f"={c}{D_['da']}"); w("cx", f"={c}{D_['cx']}"); w("dwc", f"={c}{D_['dwc']}"); w("fcff", f"={c}{D_['fcff']}")
+            w("da", f"={c}{D_['da']}"); w("cx", f"={c}{D_['cx']}"); w("cxp", f"={c}{X['cx']}/{c}{X['rev']}", "0.00%"); w("dap", f"={c}{X['da']}/{c}{X['rev']}", "0.00%"); w("dwc", f"={c}{D_['dwc']}"); w("fcff", f"={c}{D_['fcff']}")
             w("t", f"={c}{FDR['t']}", "0.000"); w("df", f"={c}{D_['df']}", "0.0000"); w("pv", f"={c}{D_['pv']}")
             w("pvab", f"={c}{X['fab']}*{c}{FDR['frac']}*{c}{X['df']}")
         else:
             w("gr", f"=${cH}{X['gr']}+(g_tv-${cH}{X['gr']})*{k}/5", "0.0%")
             w("rev", f"={pc}{X['rev']}*(1+{c}{X['gr']})")
-            w("sbcp", f"=${cH}{X['sbcp']}-{I('sbc_conv')}*(${cH}{X['sbcp']}-{I('sbc_term')})*{k}/5", "0.0%")
+            _tr = IR["sbc_term"]; _term = {"A": f"IF({I('sbc_sp')}=1,In!$D${_tr},In!$E${_tr})", "B": f"In!$E${_tr}", "C": f"IF({I('sbc_sp')}=1,In!$F${_tr},In!$E${_tr})"}[s_]
+            w("sbcp", f"=IF({I('sbc_reg')}=1,(${cH}{X['sbc']}+{I('sbc_v_' + s_)}*({c}{X['rev']}-${cH}{X['rev']}))/{c}{X['rev']},${cH}{X['sbcp']}-{I('sbc_conv')}*(${cH}{X['sbcp']}-{_term})*{k}/5)", "0.0%")
             w("sbc", f"={c}{X['sbcp']}*{c}{X['rev']}")
             w("ebit", f"=(${cH}{X['ebit']}/${cH}{X['rev']}+(1-{I('sbc_cash')})*(${cH}{X['sbcp']}-{c}{X['sbcp']}))*{c}{X['rev']}")
             w("tax", "=tax_w", "0.0%"); w("nopat", f"={c}{X['ebit']}*(1-{c}{X['tax']})")
-            w("da", f"={c}{X['rev']}*${cH}{D_['dar']}"); w("cx", f"={c}{X['rev']}*(${cH}{D_['cxr']}-{I('ext_cx')}*MAX(0,${cH}{D_['cxr']}-${cH}{D_['dar']})*{k}/5)"); w("dwc", f"=fc_wc*({c}{X['rev']}-{pc}{X['rev']})")
+            w("dap", f"=${cH}{X['dap']}", "0.00%"); w("da", f"={c}{X['rev']}*{c}{X['dap']}")
+            w("cxp", f"=${cH}{X['cxp']}+{I('ext_cx')}*($C{X['c37']}-${cH}{X['cxp']})*{k}/5", "0.00%"); w("cx", f"={c}{X['rev']}*{c}{X['cxp']}"); w("dwc", f"=fc_wc*({c}{X['rev']}-{pc}{X['rev']})")
             w("fcff", f"={c}{X['nopat']}+{c}{X['da']}-{c}{X['cx']}-{c}{X['dwc']}")
             w("t", f"=${cH}{FDR['t']}+{k}", "0.000"); w("df", f"=1/(1+wacc)^{c}{X['t']}", "0.0000"); w("pv", f"={c}{X['fcff']}*{c}{X['df']}")
             w("pvab", f"={c}{X['fab']}*{c}{X['df']}")
@@ -614,6 +621,12 @@ for s_ in "ABC":
     S1("ab_tv_x", f"={cH}{X['sbc']}*(1+g_tv)*(1-g_tv/ronic)/(wacc-g_tv)/(1+wacc)^{FDR['tvt']}")
     S1("ab_tv_e", f"={cM}{X['sbc']}*(1+g_tv)*(1-g_tv/ronic)/(wacc-g_tv)/(1+wacc)^({FDR['tvt']}+5)")
     S1("ab_s", f"=IF({I('ext_on')}=1,C{X['ab_pv_x']}+C{X['ab_pv_e']}+C{X['ab_tv_e']},C{X['ab_pv_x']}+C{X['ab_tv_x']})")
+    S1("w37", f"=-{cM}{X['dwc']}/{cM}{X['rev']}", "0.00%")
+    S1("c37", f"=${cH}{X['dap']}+C{X['w37']}+(g_tv/ronic)*MAX(0,{cM}{X['nopat']})/{cM}{X['rev']}", "0.00%")
+    S1("fn37", f"=IF({cM}{X['nopat']}>0,{cM}{X['fcff']}/{cM}{X['nopat']},\"n/m\")", "0.000")
+    S1("tvck", f"=IF({cM}{X['nopat']}>0,C{X['fn37']}-(1-g_tv/ronic),\"n/m\")", "0.000000")
+    S1("s_ssck", f'=IF({I("ext_on")}=1,IF({cM}{X["cx"]}>={cM}{X["da"]}*(1+g_tv),"通過","未通過"),C{D_["ssck"]})', "@")
+    S1("shield", f"=SUMPRODUCT(({cI}{X['ebit']}:{cM}{X['ebit']}<0)*{cI}{X['ebit']}:{cM}{X['ebit']}*{cI}{X['df']}:{cM}{X['df']})*(-tax_w)")
     # N/M 覆寫同明確期口徑
 for s_ in "ABC":
     for cc in "BCDEFGHIJKLM": Dp.column_dimensions[cc].width = 14
@@ -731,6 +744,16 @@ RELM_ROW = RMX["geo"]
 FS0 = RMR + 3
 FDR_SEL = dict(FDR); FDR_SEL["paths"] = {s_: {k_: EXR[s_]["s_" + k_] for k_ in ("ev", "val", "v12", "tvsh", "mult")} | {"pvx": FDR["paths"][s_]["pvx"], "pvtv": EXR[s_]["s_pvtv"]} for s_ in "ABC"}
 FS = FD.write_summary(wb, V, FS0, FDR_SEL, ["A", "B", "C"], ["tp_wA", "tp_wB", "tp_wC"], px="px", beta_note="Blume 調整；單一來源")
+_r1, _r2 = FS["pvtv"], FS["dcf"]
+V.move_range(f"A{_r1}:F{_r2}", rows=1, translate=True)
+for _k in list(FS):
+    if isinstance(FS[_k], int) and FS[_k] >= _r1: FS[_k] += 1
+FS["pvext"] = _r1
+wb.defined_names["dcf_nc"] = DefinedName("dcf_nc", attr_text=f"Val!$B${FS['nc']}")
+V.cell(_r1, 1, "延伸期 FCFF 現值（FY2033–FY2037；In 頁 ext_on＝0 時為 0）")
+for _j, _s in enumerate("ABC"):
+    V.cell(_r1, 2 + _j, f"=DCF!$C${EXR[_s]['s_pvext']}").number_format = "#,##0.00"
+V.cell(_r1, 5, "延伸期各年 FCFF 現值（DCF 頁延伸期區塊）；EV＝明確期＋延伸期＋終值現值")
 V.cell(FS["pvx"], 5, "FY2027–FY2032 明確期 FCFF 現值（DCF 頁）；延伸期 FY2033–FY2037 現值另列於上方 DCF 彙總「延伸期 FCFF 現值」（ext_on＝1）")
 V.cell(FS["pvtv"], 5, "終值現值：ext_on＝1 為 FY2037 年底終值（NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g））折到評價日；ext_on＝0 為 FY2032 年底終值")
 V.cell(FS["ev"], 5, "EV＝明確期＋延伸期（ext_on＝1）＋終值現值")
@@ -763,7 +786,7 @@ for _row in SH['In'].iter_rows():
 # ---------------------------------------------------------------- RevDCF 頁
 RD = SH["RevDCF"]
 RV = {}
-RD["A1"] = "反向 DCF：現價隱含什麼。以情境 B 路徑為底，兩個封閉解（DCF 對 EBIT 率與營收規模都是線性）；ext_on＝1 時延伸期各年也吃到 EBIT 率平移與營收規模變動，終值年份與折現年數（＋5 年）跟著換，與 Val 頁切換後的結構一致；隱含 WACC 需整本重算，本版未做（Sens 頁有 WACC 相關案例）。"
+RD["A1"] = "反向 DCF：現價隱含什麼。以情境 B 路徑為底，兩個封閉解（DCF 對 EBIT 率與營收規模都是線性）；ext_on＝1 時延伸期各年也吃到 EBIT 率平移與營收規模變動，終值年份與折現年數（＋5 年）跟著換，與 Val 頁切換後的結構一致（延伸期資本支出目標 c37 含 NOPAT37，EBIT 率平移也會改延伸期資本支出，已計入）；隱含 WACC 需整本重算，本版未做（Sens 頁有 WACC 相關案例）。"
 RD["A2"] = "讀法：隱含值是「DCF 每股價值（評價日）＝現價」的點，不是評等門檻。EBIT 率是扣除股票薪酬後的口徑。"
 rv_rows = [("lab", "項目"), ("v0", "情境 B 每股價值（評價日；US$）"), ("px", "現價（US$）"), ("gap", "現價與 DCF 每股價值之差（股權價值；US$M）"),
            ("k_m", "EBIT 率全期平移 1 個百分點對股權價值的影響（US$M）"), ("d_m", "現價隱含的 EBIT 率平移（百分點）"), ("m_fy32", "情境 B FY2032E EBIT 率（非 GAAP 營業利益率−SBC 占營收）"), ("m_imp", "現價隱含的 FY2032 EBIT 率"),
@@ -777,8 +800,9 @@ RD[f"B{RV['gap']}"] = f"=(B{RV['px']}-B{RV['v0']})*Val!B{VR['sh']}"
 terms = "+".join(f"PL!{YC['FY'+str(y)]}{b_['rev']}*DCF!{DCOL[y]}${FDR['frac']}*DCF!{DCOL[y]}{FDR['paths']['B']['df']}" for y in DYR)
 _XB = EXR["B"]
 _g_, _ro_, _wa_ = f"Val!B{VR['g']}", f"Val!B{VR['ronic']}", f"Val!B{VR['wacc']}"
+_terms_k = "+".join(f"DCF!{EXC[y]}{_XB['rev']}*DCF!{EXC[y]}{_XB['df']}*{y - 2032}/5" for y in range(2033, 2038))
 _terms_e = "+".join(f"DCF!{EXC[y]}{_XB['rev']}*DCF!{EXC[y]}{_XB['df']}" for y in range(2033, 2038))
-RD[f"B{RV['k_m']}"] = (f"=0.01*(1-tax_w)*IF({I('ext_on')}=1,({terms})+({_terms_e})+DCF!{EXC[2037]}{_XB['rev']}*(1+{_g_})*(1-{_g_}/{_ro_})/({_wa_}-{_g_})/(1+{_wa_})^({FDR['tvt']}+5),"
+RD[f"B{RV['k_m']}"] = (f"=0.01*(1-tax_w)*IF({I('ext_on')}=1,({terms})+({_terms_e})-{I('ext_cx')}*({_g_}/{_ro_})*({_terms_k})+DCF!{EXC[2037]}{_XB['rev']}*(1+{_g_})*(1-{_g_}/{_ro_})/({_wa_}-{_g_})/(1+{_wa_})^({FDR['tvt']}+5),"
                        f"({terms})+PL!K{b_['rev']}*(1+{_g_})*(1-{_g_}/{_ro_})/({_wa_}-{_g_})/(1+{_wa_})^{FDR['tvt']})")
 RD[f"B{RV['d_m']}"] = f"=B{RV['gap']}/B{RV['k_m']}"
 RD[f"B{RV['m_fy32']}"] = f"=PL!K{b_['ebit']}/PL!K{b_['rev']}"
@@ -856,6 +880,11 @@ for si_, s_ in enumerate("ABC"):
     Rc[f"{col_}{rb+2}"] = f"={col_}{rb+1}*(1+ke)^t_tgt-dps_tgt"
 Rc[f"B{rb+3}"] = f"={I('tp_wA')}*B{rb+2}+{I('tp_wB')}*C{rb+2}+{I('tp_wC')}*D{rb+2}"
 Rc[f"B{rb+4}"] = f"=B{rb+3}-Val!B{VR['dcf_tp']}"
+RCR["sb_tp"], RCR["sb_rec"] = rb + 5, rb + 6
+Rc.cell(rb + 5, 1, "加權目標價（股票薪酬加回對照；＝DCF 權重 × 加回 DCF 目標價 ＋（1 − DCF 權重）× Comparable 目標價；US$）")
+Rc[f"B{rb+5}"] = f"={I('w_dcf')}*B{rb+3}+(1-{I('w_dcf')})*Val!B{VR['comp_tp']}"
+Rc.cell(rb + 6, 1, "估值評等（股票薪酬加回對照；只看上檔空間；不進投資建議）")
+Rc[f"B{rb+6}"] = f'=IF(B{rb+5}/Val!B{VR["px"]}-1>0.5,"強力買進",IF(B{rb+5}/Val!B{VR["px"]}-1>0.25,"買進",IF(B{rb+5}/Val!B{VR["px"]}-1>=-0.25,"中立",IF(B{rb+5}/Val!B{VR["px"]}-1>=-0.5,"放空","強力放空"))))'
 Rc.cell(rb + 1, 6, "每股價值＝標準 DCF 每股價值＋(1−稅率)×(SBC 現值＋SBC 永續價值現值)÷股數；ext_on＝1 時延伸期與終值期用收斂後的 SBC 占營收（與費用口徑一致；明細見 DCF 頁延伸期區塊）；SBC 費用化是標準規格，加回讀數等於假設 SBC 無經濟成本（上界）")
 for j_, h_ in enumerate(["情境 A", "情境 B", "情境 C"], 2): Rc.cell(rb, j_, h_).font = BOLD
 
@@ -881,7 +910,9 @@ if sens:
     for case in sens["cases"]:
         Se.cell(rr, 1, case["label"]); Se.cell(rr, 2, case["setting"]); Se.cell(rr, 3, case["side"])
         Se.cell(rr, 4, case["tp"]); Se.cell(rr, 5, f"=D{rr}/$D$5-1"); Se.cell(rr, 6, case["key"]); Se.cell(rr, 7, case["dcf"]); Se.cell(rr, 8, f"=G{rr}-Val!$B${VR['dcf_tp']}"); Se.cell(rr, 9, case["rec"])
-        SE_ROWS.append(rr); SENS_R.setdefault((case["key"], case["side"]), rr); rr += 1
+        SE_ROWS.append(rr); SENS_R.setdefault((case["key"], case["side"]) if (case["key"], case["side"]) not in SENS_R else (case["key"] + "|2", case["side"]), rr); rr += 1
+    Se.cell(rr, 1, "股票薪酬加回（對照；公式讀 Recon 第 7 節，非整本重算；不進加權目標價）"); Se.cell(rr, 2, "EBIT 不扣股票薪酬（延伸期與終值期用收斂後占比）"); Se.cell(rr, 3, "對照")
+    Se.cell(rr, 4, f"=Recon!B{RCR['sb_tp']}"); Se.cell(rr, 5, f"=D{rr}/$D$5-1"); Se.cell(rr, 6, "sbc_ab"); Se.cell(rr, 7, f"=Recon!B{RCR['sb_w']}"); Se.cell(rr, 8, f"=G{rr}-Val!$B${VR['dcf_tp']}"); Se.cell(rr, 9, f"=Recon!B{RCR['sb_rec']}")
     Se.cell(rr + 1, 1, "註：tp_w（情境權重）與 scn_*（情境驅動）不列：三情境並列已涵蓋；IF_HoldEcon（Tokenomics 持有成本）不適用。")
 SE_END = hdr_r + len(SE_ROWS)
 
@@ -953,20 +984,30 @@ def tf(*parts):
 SR_ = lambda key, side, col: (f"Sens!{col}{SENS_R[(key, side)]}" if (key, side) in SENS_R else "0")
 XB_ = EXR["B"]
 DX = lambda key, y: f"DCF!{EXC[y]}{XB_[key]}"
+XA_, XC_ = EXR["A"], EXR["C"]
+DXs = lambda sc, key, y: f"DCF!{EXC[y]}{EXR[sc][key]}"
+CX_ = lambda key: f"DCF!$C${XB_[key]}"
 Rm["A19"] = tf("G13b 延伸期與股票薪酬收斂（v0.2.4；專案負責人 2026-12-02 決定，工作單 G13、G13b）：DCF 在 FY2032 後加 5 年延伸期（FY2033–FY2037），營收年增線性收斂到永續成長率，終值改接 FY2037 年底；FY2033 起股票薪酬占營收向成熟同業區間 8%–15% 的中點 ",
                (I("sbc_term"), "0.0%"), " 線性收斂（Analogy；區間類比不是點估計），股票薪酬維持費用化。情境 B：FY2032 營收年增 ", (DX("gr", 2032), "0.0%"), "、股票薪酬占營收 ", (DX("sbcp", 2032), "0.0%"), "、EBIT（GAAP 營業利益的模型口徑）率 ", (DX("ebitm", 2032), "0.0%"),
                "；FY2037 為 ", (DX("gr", 2037), "0.0%"), "、", (DX("sbcp", 2037), "0.0%"), "、", (DX("ebitm", 2037), "0.0%"), "；永續價值占 EV ", (f"Val!D{VR['tvsh']}", "0%"),
-               "。DCF 目標價（加權目標價）拆解，美元：前一版（ext_on＝0）", (SR_("ext_on", "低", "G"), "0.00"), "（", (SR_("ext_on", "低", "D"), "0.00"), "）→只加延伸期（sbc_conv＝0）", (SR_("sbc_conv", "低", "G"), "0.00"), "（", (SR_("sbc_conv", "低", "D"), "0.00"),
+               "。資本支出：延伸期占營收由 FY2032 的 ", (DX("cxp", 2032), "0.00%"), " 線性走到 FY2037 的 ", (DX("cxp", 2037), "0.00%"), "（c37＝折舊占營收＋營運資金淨流入占營收＋(g÷RONIC)×NOPAT÷營收，可升可降），使 FY2037 FCFF ÷ NOPAT＝", (CX_("fn37"), "0.000"), "（＝1−g÷RONIC，與終值公式隱含的再投資率一致，終值前後無斷點）；資本支出維持 FY2032 比率（ext_cx＝0）時 DCF 目標價 ", (SR_("ext_cx", "低", "G"), "0.00"),
+               "。DCF 目標價（加權目標價）拆解，美元：前一版（ext_on＝0）", (SR_("ext_on", "低", "G"), "0.00"), "（", (SR_("ext_on", "低", "D"), "0.00"), "）→只加延伸期（sbc_conv＝0、ext_cx＝0）", (SR_("sbc_conv|2", "低", "G"), "0.00"), "（", (SR_("sbc_conv|2", "低", "D"), "0.00"), "）→加資本支出規則（sbc_conv＝0、ext_cx＝1）", (SR_("sbc_conv", "低", "G"), "0.00"), "（", (SR_("sbc_conv", "低", "D"), "0.00"),
                "）→基準（收斂到 ", (I("sbc_term"), "0.0%"), "）", (f"Val!B{VR['dcf_tp']}", "0.00"), "（", (f"Val!B{VR['tp']}", "0.00"), "）；sbc_term 取 15%／8% 時 DCF 目標價 ", (SR_("sbc_term", "高", "G"), "0.00"), "／", (SR_("sbc_term", "低", "G"), "0.00"),
                "；占比下降部分一半改發現金薪酬（sbc_cash＝0.5）", (SR_("sbc_cash", "高", "G"), "0.00"),
-               "。邊界：收斂的類比只有 2 家（Adobe、HubSpot）；本公司自身股票薪酬占營收 FY2022–FY2026 逐年下降（49.6%、41.7%、41.6%、40.8%、34.2%，近四季 30.2%），明確期已依迴歸外推，FY2033 起再降到同業區間是外推、沒有公司自身證據；延伸期 non-GAAP 營業利益率持平於 FY2032 水準是 Assumed。延伸期資本支出占營收收斂到折舊占營收（ext_cx；＝0 時 DCF 目標價 ", (SR_("ext_cx", "低", "G"), "0.00"), "）。撤回方法：In 頁 ext_on＝0（回到 v0.2.3）或 sbc_conv＝0（只加延伸期）。")
-Rm["A39"] = Rm["A39"].value + "；v0.2.4（2026-12-02）依工作單 G13、G13b：DCF 在 FY2032 後加延伸期 FY2033–FY2037（新增 In 頁 ext_on、sbc_term、sbc_conv、sbc_cash、ext_cx；DCF 頁新增延伸期區塊；Val 頁新增「延伸期 FCFF 現值」列；股票薪酬加回對照與落差分解、反向 DCF 同步切換）；股價基準日、同業 P/S、相對倍數與所有既有輸入的基準值未更新，ext_on＝0 時各讀數與 v0.2.3 逐格相同"
+               "；公司自身迴歸延伸、不向同業收斂（sbc_reg＝1）DCF ", (SR_("sbc_reg", "高", "G"), "0.00"), "（加權 ", (SR_("sbc_reg", "高", "D"), "0.00"), "）；三情境分別收斂到 8%／11.5%／15%（sbc_sp＝1）DCF ", (SR_("sbc_sp", "高", "G"), "0.00"), "（加權 ", (SR_("sbc_sp", "高", "D"), "0.00"),
+               "）。邊界：收斂的類比只有 2 家（Adobe、HubSpot）；本公司自身股票薪酬占營收 FY2022–FY2026 逐年下降（49.6%、41.7%、41.6%、40.8%、34.2%，近四季 30.2%），明確期已依迴歸外推，FY2033 起再降到同業區間是外推、沒有公司自身證據；三情境共用同一收斂目標會壓縮情境差異（見 sbc_sp 讀數）；延伸期 non-GAAP 營業利益率持平於 FY2032 水準是 Assumed。",
+               "基準下股票薪酬金額在延伸期絕對下降：情境 C 由 FY2032 ", (DXs("C", "sbc", 2032), "#,##0"), " 降到 FY2037 ", (DXs("C", "sbc", 2037), "#,##0"), " 百萬美元（同期營收增 ", (f'DCF!{EXC[2037]}{XC_["rev"]}/DCF!{EXC[2032]}{XC_["rev"]}-1', "0%"), "），情境 B 峰值 ", (f'MAX(DCF!{EXC[2032]}{XB_["sbc"]}:{EXC[2037]}{XB_["sbc"]})', "#,##0"), " 後降到 ", (DX("sbc", 2037), "#,##0"),
+               "；前提是 sbc_cash＝0（員工人數增加卻少發股票、也沒改發現金，沒有證據）。撤回方法：In 頁 ext_on＝0（回到 v0.2.3）、sbc_conv＝0（只加延伸期）、ext_cx＝0（資本支出維持 FY2032 比率）。")
+Rm["A43"] = tf("已知限制與揭露（G13b 核對後）：(1) 延伸期稅率沿用模型原有的線性稅規則（NOPAT＝EBIT×(1−稅率)，EBIT 為負也計稅盾），不是工作單括號寫的「EBIT 為負不計稅盾」；情境 C 的 FY2033、FY2034 EBIT 為 ", (DXs("C", "ebit", 2033), "#,##0"), "、", (DXs("C", "ebit", 2034), "#,##0"),
+               " 百萬美元（負），稅盾現值 ", (f"DCF!$C${XC_['shield']}", "0.0"), " 百萬美元，約使情境 C DCF 目標價多 ", (f'DCF!$C${XC_["shield"]}/sh_v*(1+ke)^t_tgt', "0.00"), " 美元（加權 DCF 目標價多其四分之一）；若改為不計稅盾，需經共用規格。(2) 終值前一年（ext_on＝1 為 FY2037）資本支出 ≥ 折舊×(1+g)：情境 A／B／C ",
+               ("raw", f'DCF!$C${XA_["s_ssck"]}&"／"&DCF!$C${XB_["s_ssck"]}&"／"&DCF!$C${XC_["s_ssck"]}'), "（DCF 頁延伸期區塊列出）；FY2037 FCFF÷NOPAT 與 1−g÷RONIC 的差（終值一致性）：", (CX_("tvck"), "0.000000"), "。(3) 股票薪酬口徑：本模型取現金流量表口徑（不含雇主薪資稅），而非 GAAP 營業利益已排除該稅，全期 EBIT 少扣約 0.2–0.5 個百分點營收，方向偏樂觀；非本版引入，留 12 月全批更新處理。(4) 股價基準日、同業 P/S、相對倍數未更新。")
+Rm["A39"] = Rm["A39"].value + "；v0.2.4（2026-12-02）依工作單 G13、G13b：DCF 在 FY2032 後加延伸期 FY2033–FY2037（新增 In 頁 ext_on、sbc_term、sbc_conv、sbc_cash、ext_cx、sbc_reg、sbc_sp；DCF 頁新增延伸期區塊；Val 頁新增「延伸期 FCFF 現值」列；股票薪酬加回對照與落差分解、反向 DCF 同步切換）；股價基準日、同業 P/S、相對倍數與所有既有輸入的基準值未更新，ext_on＝0 時各讀數與 v0.2.3 逐格相同"
 Rm["A42"] = tf("診斷：這不是計算錯誤。FCFF 營運資金符號（遞延收入增加為流入）、股數（RSU、選擇權、可轉債）、折舊攤銷（排除已被非 GAAP 排除的無形資產攤銷）、WACC 與終值公式已逐項核對；低 DCF 的來源是輸入：營業費用與股票薪酬的規模經濟只取自實績迴歸（不預設槓桿）、AI 推論使毛利率下降，明確期 FY2032 情境 B EBIT（扣股票薪酬）率僅 ",
-               (DX("ebitm", 2032), "0.0%"), "，且營收年增仍約 ", (DX("gr", 2032), "0%"), "，v0.2.3 以前終值直接接在高成長期之後。v0.2.4（G13b）加延伸期並讓股票薪酬占營收收斂後，情境 B FY2037 EBIT 率 ", (DX("ebitm", 2037), "0.0%"),
-               "（", ("raw", f'IF({DX("ebitm", 2037)}>0,"為正","非正")'), "），三情境 EV（US$M）A／B／C 為 ", (f"Val!C{VR['ev']}", "#,##0"), "／", (f"Val!D{VR['ev']}", "#,##0"), "／", (f"Val!E{VR['ev']}", "#,##0"), "，",
+               (DX("ebitm", 2032), "0.0%"), "，且營收年增仍約 ", (DX("gr", 2032), "0%"), "。",
+               ("raw", f'IF({I("ext_on")}=1,"目前 ext_on＝1：v0.2.4（G13b）加延伸期並讓股票薪酬占營收收斂後，情境 B FY2037 EBIT 率 "&TEXT({DX("ebitm", 2037)},"0.0%")&"（"&IF({DX("ebitm", 2037)}>0,"為正","非正")&"），","目前 ext_on＝0：延伸期撤回，終值直接接 FY2032 年底（v0.2.3 口徑），")'),
+               "三情境 EV（US$M）A／B／C 為 ", (f"Val!C{VR['ev']}", "#,##0"), "／", (f"Val!D{VR['ev']}", "#,##0"), "／", (f"Val!E{VR['ev']}", "#,##0"), "，",
                ("raw", f'IF(AND(Val!C{VR["ev"]}>=Val!D{VR["ev"]},Val!D{VR["ev"]}>=Val!E{VR["ev"]}),"排序與情境好壞一致（A 不小於 B 不小於 C）","排序與情境好壞不一致（照實列出）")'),
-               "；DCF 目標價 ", (f"Val!B{VR['dcf_tp']}", "0.00"), " 美元仍遠低於現價，現價由 P/S 倍數承擔；DCF 對股票薪酬與規模經濟的路徑高度敏感，Comparable 則由同業倍數與 rel_mult 決定，兩者落差分解見 Val。")
-
+               "；DCF 目標價 ", (f"Val!B{VR['dcf_tp']}", "0.00"), " 美元", ("raw", f'IF(Val!B{VR["dcf_tp"]}<Val!B{VR["px"]},"仍低於現價，現價由 P/S 倍數承擔","")'), "；DCF 對股票薪酬與規模經濟的路徑高度敏感，Comparable 則由同業倍數與 rel_mult 決定，兩者落差分解見 Val。")
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14

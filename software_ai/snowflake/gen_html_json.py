@@ -56,8 +56,8 @@ cfg = {
     {"type": "table", "collapse": True, "summary": "展開：延伸期明細（情境 B；DCF 頁延伸期區塊）", "head": ["項目"] + [f"@DCF!{c}{rm['EXR']['B']['yr']}" for c in EXCOLS],
      "rowgen": {"sheet": "DCF", "rows": f"{rm['EXR']['B']['gr']}-{rm['EXR']['B']['pvab']}", "cols": ["A"] + EXCOLS, "fmts": [""] + ["n1"] * 11,
                 "row_fmt": {**{str(rm['EXR']['B'][k]): {c: "p1" for c in EXCOLS} for k in ("gr", "sbcp", "ebitm", "tax")}, str(rm['EXR']['B']['t']): {c: "n2" for c in EXCOLS}, str(rm['EXR']['B']['df']): {c: "n3" for c in EXCOLS}}}},
-    {"type": "kv", "items": [[f"@Recon!A{RCR['sb_w']}", f"@Recon!B{RCR['sb_w']}|n2"], [f"@Recon!A{RCR['sb_d']}", f"@Recon!B{RCR['sb_d']}|n2"]]},
-    {"type": "note", "parts": ["@README!A40", "@README!A41", "@README!A42"]}]},
+    {"type": "kv", "items": [[f"@Recon!A{RCR['sb_w']}", f"@Recon!B{RCR['sb_w']}|n2"], [f"@Recon!A{RCR['sb_d']}", f"@Recon!B{RCR['sb_d']}|n2"], [f"@Recon!A{RCR['sb_tp']}", f"@Recon!B{RCR['sb_tp']}|n2"], [f"@Recon!A{RCR['sb_rec']}", f"@Recon!B{RCR['sb_rec']}"]]},
+    {"type": "note", "parts": ["@README!A40", "@README!A41", "@README!A42", "@README!A43"]}]},
   {"id": "sens", "title": "敏感度", "blocks": [
     {"type": "tornado", "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornL)), "label_col": "A", "value_col": "E", "fmt": "sp1"},
     {"type": "tornado", "title": "加權目標價相對基準：輸入取高值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornH)), "label_col": "A", "value_col": "E", "fmt": "sp1"},
