@@ -99,7 +99,7 @@ for row in ws.iter_rows(min_row=1, values_only=True):
 ok(len(got) == len(I), f"In 頁列數與 indicators.csv 相同（{len(got)}／{len(I)}）")
 for iid, exp in (("E4_COPILOT", B["BR_CopilotSeats"] / B["BR_M365Seats"] * 100), ("E5_NOW", B["BR_NowAI"] / B["BR_NowSubs"] * 100),
                  ("E5_CRM", B["BR_CrmAI"] / B["BR_CrmRev"] * 100), ("C10_META", B["BR_MetaAdv"] / B["BR_MetaAds"] * 100),
-                 ("C4_PAID", B["BR_GptPaid"] / B["BR_GptWAU"] * 100)):
+                 ("C4_PAID", B["BR_GptPaid"] / B["BR_GptWAU"] * 100), ("E5_WDAY", B["BR_WdayAI"] / B["BR_WdayRev"] * 100)):
     close(got[iid], exp, f"In {iid}")
 
 # (4b) Velocity：由 velocity.csv、Wattonomics 快照獨立重算
@@ -184,6 +184,9 @@ for i, b in enumerate(BAS):
     q = x / (gwat(b["季末"]) / gwat(p["季末"])) ** (12 / n)
     y, m = map(int, b["季末"].split("-"))
     byq.setdefault(f"{y}Q{(m + 2) // 3}", []).append(q)
+from collections import Counter
+dup = [k for k, v in Counter((b["company"], b["季末"]) for b in BAS if b["納入彙總"] == "是" and b["同源"] != "是").items() if v > 1]
+ok(not dup, f"Basket：同公司同季納入彙總至多一個序列（重複 {dup[:3]}）")
 lq = max(byq)
 close(name("OUT_BasketLastQMism"), statistics.median(byq[lq]), f"Basket 最近一季（{lq}）錯配比中位數")
 close(name("OUT_BasketLastQN"), len(byq[lq]), "Basket 最近一季序列數")
@@ -195,6 +198,12 @@ for b in BAS:
             lat[b["company"]] = (b["季末"], sh)
 close(name("OUT_BasketShareMed"), statistics.median(v for _, v in lat.values()), "Basket 最新占比中位數（每家一個）")
 close(name("OUT_BasketN"), len(lat), "Basket 有分母的公司數")
+
+html = sorted((HERE / "dist").glob("*.html"))
+if html:
+    h = html[-1].read_text(encoding="utf-8")
+    miss = [b["id"] + " " + b["季末"] for b in BAS if f'{float(b["值"]):g}' not in h]
+    ok(not miss, f"展示頁含 Basket 每一列的值（未見 {miss[:3]}）")
 
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]

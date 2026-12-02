@@ -30,8 +30,11 @@ def fmt(c):
         return ""
     if isinstance(v, bool) or not isinstance(v, (int, float)):
         return str(v)
-    m = re.search(r"0(?:\.(0+))?", f)
-    dec = len(m.group(1)) if m and m.group(1) else 0
+    m = re.search(r"0(?:\.([0#]+))?", f)
+    frac = m.group(1) if m and m.group(1) else ""
+    dec, opt = len(frac), frac.count("#")      # 0＝固定小數位；#＝可省略的小數位
+    if f == "0":
+        return f"{v:.0f}"                       # 年份等整數欄不加千分位
     if "%" in f:
         return f"{v * 100:,.{dec}f}%"
     if 'x"' in f:
@@ -39,6 +42,12 @@ def fmt(c):
     if f == "General":
         return f"{v:,.4g}" if abs(v) < 1000 and v != int(v) else f"{v:,.0f}"
     s = f"{v:,.{dec}f}"
+    if opt and "." in s:
+        keep = dec - opt
+        whole, fr = s.split(".")
+        fr = fr.rstrip("0")
+        fr = fr + "0" * max(0, keep - len(fr))
+        s = whole + ("." + fr if fr else "")
     if f.startswith("+") and v > 0:
         s = "+" + s
     return s
