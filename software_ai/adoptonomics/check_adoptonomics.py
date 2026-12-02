@@ -205,6 +205,22 @@ if html:
     miss = [b["id"] + " " + b["季末"] for b in BAS if f'{float(b["值"]):g}' not in h]
     ok(not miss, f"展示頁含 Basket 每一列的值（未見 {miss[:3]}）")
 
+# (4d) 替代風險軸：分數與等級照規則
+SRK = rd("subst_risk.csv")
+for d in SRK:
+    sc = int(d["R1"]) + int(d["R2"]) - int(d["R3"])
+    lv = "高" if sc >= 2 else ("中" if sc == 1 else "低")
+    ok(all(d[k] in ("0", "1") for k in ("R1", "R2", "R3")), f"替代風險 {d['代號']}：R1–R3 只能是 0 或 1")
+    ok(d["等級"] == lv and int(d["分數"]) == sc, f"替代風險 {d['代號']}：分數與等級照規則（{sc}、{lv}）")
+close(name("OUT_RiskHigh") + name("OUT_RiskMid") + name("OUT_RiskLow"), len(SRK), "替代風險：三級家數合計")
+import re
+SWA = HERE.parent
+for d in SRK:
+    for k in ("R1依據", "R2依據", "R3依據"):
+        for path in re.findall(r"[A-Za-z0-9_./-]+\.(?:md|csv|xlsx)", d[k]):
+            cand = [SWA / path, SWA / d["資料夾"] / path, SWA.parent / path]
+            ok(any(c.exists() for c in cand), f"替代風險 {d['代號']} {k}：引用檔案存在（{path}）")
+
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]
 hits = []
