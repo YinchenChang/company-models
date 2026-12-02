@@ -147,7 +147,7 @@ def pct(v, d=0):
 
 cards = [
     ("用量成長 ÷ 工時滲透成長", f"{name('OUT_GapTokVsHours'):.1f}x", f"一年內公開 token 量為 {name('OUT_TokGrowth'):.1f} 倍（未校準），人的 AI 輔助工時占比沒有上升。全球 token 對美國工時，範圍不同；兩者的關係分不出來。"),
-    ("長得比同期供給快的非金額指標", f"{name('OUT_VelAbove'):.0f} ／ {name('OUT_VelN'):.0f}", f"人數、企業家數、工時指標的錯配比中位數 {name('OUT_VelMismMedian'):.2f}、最高 {name('OUT_VelNonMoneyMax'):.2f}，都低於 1。照這個速度，每單位付費每年要再長約 {name('OUT_VelMonetLo'):.1f} 至 {name('OUT_VelMonet'):.1f} 倍，覆蓋率才不惡化。金額與席位指標的錯配比最低 {name('OUT_VelMoneyMin'):.1f}，但都來自利害方。"),
+    ("企業端金額與席位的錯配比（最低）", f"{name('OUT_EntMoneyMin'):.2f}", f"分得出端的指標裡，大於 1 的只有這一格的 {name('OUT_EntMoneyN'):.0f} 個（各只有一個利害方來源）；未分端的 token 為 {name('OUT_TokMism'):.2f}。企業端家數與工時最高 {name('OUT_EntNonMax'):.2f}、消費端人數最高 {name('OUT_ConNonMax'):.2f}、消費端金額與付費訂閱最高 {name('OUT_ConMoneyMax'):.2f}。Meta 的廣告產品若改歸企業端，這一格最低降為 {name('OUT_EntMoneyMinAlt'):.2f}。"),
     ("打平實現率（全部企業 AI 支出口徑）", pct(name("OUT_BreakevenS2")), f"節省的工時至少要有這個比例真正轉成產出或成本下降，回報才蓋得過直接支出；間接投入倍數超過 {name('OUT_BreakevenK'):.1f} 倍時，實現率 100% 也打不平。"),
     ("電腦與數學職業對全體（節省工時，2026Q3）", f"{name('OUT_CMvsAllQ3'):.2f}x", f"前一季為 {name('OUT_CMvsAllQ2'):.2f} 倍；同季管理職業為 {name('OUT_MGvsAllQ3'):.2f} 倍。職業別單季波動大，自陳的節省工時並不只集中在可驗證領域。"),
     ("層級未校準時 token 可差", f"{name('OUT_TierSpread'):.1f}x", f"同一筆 token 量，依付費或免費層級組合換成 Sol 當量相差這麼多；token 換等效工時的讀數由 {pct(name('OUT_TokMin'), 1)} 到 {pct(name('OUT_TokMax'), 1)}。"),
