@@ -1,15 +1,16 @@
-# 線 1b 智慧車（四輪機器人）單位經濟模型 v0.1
+# 線 1b 智慧車（四輪機器人）單位經濟模型 v0.2
+# v0.2（2026-12-02）：新增「FSD_逐年」頁（2026–2035 逐年；Tesla 模型路徑與線自估並列；會計年度營收）與對應的下游取數列；其餘各頁與 v0.1 相同。
 # 用法：python3 physical_ai/lines/smart_car/build_smart_car.py ；再以 LibreOffice headless 重算
 # 依據：線1b_智慧車_框架_v0.1.md（2026-11-16）第 3 節式 A／式 B；第 5 節追蹤指標
 # 頁面：說明｜輸入｜計算｜情境｜敏感度｜下游取數｜追蹤指標｜來源
 # 金額：美元（USD）為主，線控底盤以人民幣（RMB）輸入再換算；車數：中國以萬台、Tesla 以百萬台
-import os, copy
+import os, copy, glob, shutil, subprocess, tempfile
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "dist", "20261116_智慧車單位經濟_v0.1.xlsx")
+OUT = os.path.join(HERE, "dist", "20261202_智慧車單位經濟_v0.2.xlsx")
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); JUDG = PatternFill("solid", fgColor="FFF2CC")
 YEARS = list(range(2026, 2033))
@@ -107,7 +108,7 @@ def hdr(ws, row, labels):
 # ---------------- 說明 ----------------
 DOC = wb.active; DOC.title = "說明"
 doc = [
- "線 1b 智慧車（四輪機器人）單位經濟模型 v0.1｜2026-11-16",
+ "線 1b 智慧車（四輪機器人）單位經濟模型 v0.2｜2026-12-02（v0.1：2026-11-16；v0.2 新增「FSD_逐年」頁，其餘各頁數值與 v0.1 相同）",
  "依據：" + S["frame"] + "。範圍：自駕相關每車內容（感測、運算、線控底盤、方案授權）與 Tesla FSD 軟體收入；乘用車銷量只作分母。運算晶片只讀 AI供應鏈（本模型放暫定區間待接）；訓練算力不做；Robotaxi 在線 1a。",
  "式 A（每車智能內容，中國新車平均）＝ 城市NOA滲透率×城市NOA內容 ＋ 高速NOA滲透率×高速NOA內容 ＋ L3滲透率×L3冗餘增量 ＋ (SBW滲透率×SBW價值 ＋ EMB滲透率×EMB價值)÷匯率",
  "式 B（FSD）：活躍數(t) ＝ 活躍數(t−1)×(1−流失) ＋ 交付(t)×可售比重(t)×搭配率(t) ＋ (車隊(t−1)−活躍數(t−1))×可售比重(t)×轉換率；年末年化營收＝(活躍數−買斷戶)×月費×12；每車年毛利＝月費×12−邊際成本",
@@ -115,7 +116,7 @@ doc = [
  "標記：[Verified] 可公開驗證附出處；[Interested-party] 寫明利害方；[Analogy] 寫明類比；[Assumed] 判斷（一律給三值）；[Derived] 由其他數推算。類別：[P] 物理／[A] 會計恆等式／[I] 誘因資訊。",
  "情境：計算頁三個區塊（低／基準／高）用同一組公式，只換讀輸入頁的欄；情境頁彙整 2026–2032。內插：2026→2030 線性、2030→2032 線性。",
  "敏感度：以 build 腳本的 Python 鏡像（與計算頁同一組等式）逐一把單一輸入換成低情境／高情境值、其餘維持基準，量測 2030 年輸出變動；敏感度頁上方為承重變數排序，下方才是基準結果與一致性核對（Python 基準＝Excel 計算頁，差額應為 0）。",
- "下游取數：給個股模型（Tesla、耐世特、地平線、Mobileye 等）讀的輸出，全部以公式連到計算頁。",
+ "下游取數：給個股模型（Tesla、耐世特、地平線、Mobileye 等）讀的輸出，全部是公式：既有各列連到計算頁，v0.2 新增的 FSD_ 各列連到 FSD_逐年頁。",
  "已知限制：(1) 情境內各變數同向（低＝全部偏保守），未建變數間相關（例如 SBW 降價會提高滲透率）；(2) Tesla 交付與車隊應以 Tesla 個股模型為準，本模型暫放區間並列入對帳；(3) 運算內容為暫定區間，待接 AI供應鏈；(4) FSD 邊際成本與買斷戶拆分 Tesla 未揭露；(5) 中國城市 NOA 兩個口徑差約 5 個百分點；(6) 不含海外（歐美日）非 Tesla ADAS 內容，Mobileye 只列追蹤。",
  "建置：python3 physical_ai/lines/smart_car/build_smart_car.py；LibreOffice headless 重算後檢查 0 錯誤值。",
 ]
@@ -399,8 +400,125 @@ for i, (k, v) in enumerate(S.items(), 2):
     SR.cell(i, 1, k); SR.cell(i, 2, v)
 SR.column_dimensions["B"].width = 160
 
+
+# ---------------- FSD_逐年（v0.2） ----------------
+# Tesla 模型路徑：讀 Tesla 個股模型成品的引擎年度欄（Non-GAAP 頁；這三列不受 Tesla 模型 In 頁影響，所以沒有循環）。
+TS_PATH = sorted(glob.glob(os.path.join(HERE, "..", "..", "tesla", "dist", "*Tesla個股模型_v*.xlsx")))[-1]
+_ng = openpyxl.load_workbook(TS_PATH, data_only=True)["Non-GAAP"]
+# 防護：底稿欄位或列位移時中止，不靜默讀錯年份
+for _r, _lab in ((91, "總汽車銷量"), (93, "FSD活躍訂閱數"), (129, "FSD營收")):
+    if not str(_ng.cell(_r, 1).value or "").startswith(_lab):
+        raise SystemExit(f"{os.path.basename(TS_PATH)} Non-GAAP 第 {_r} 列標籤不是「{_lab}」：{_ng.cell(_r, 1).value}")
+for _y in range(2026, 2036):
+    if str(_ng.cell(1, 87 + (_y - 2025)).value) != f"FY{_y - 2000}":
+        raise SystemExit(f"{os.path.basename(TS_PATH)} Non-GAAP 年度欄表頭不是 FY{_y - 2000}：{_ng.cell(1, 87 + (_y - 2025)).value}")
+FY = list(range(2026, 2036))
+TS = {}
+for _y in FY:
+    _c = 87 + (_y - 2025)  # CI＝FY2025
+    _v = [_ng.cell(_r, _c).value for _r in (91, 93, 129)]
+    if not all(isinstance(x, (int, float)) for x in _v):
+        raise SystemExit(f"{os.path.basename(TS_PATH)} Non-GAAP 第 91／93／129 列 FY{_y} 沒有快取值")
+    TS[_y] = _v
+FS = wb.create_sheet("FSD_逐年")
+FS["A1"] = "FSD 逐年（2026–2035）：Tesla 模型路徑與線自估並列。基準路徑由 B3 選擇；Tesla 個股模型讀本頁的「基準路徑」。金額：百萬美元；戶數、車數：百萬。"
+FS["A3"] = "基準路徑選擇（1＝Tesla 模型路徑；2＝線自估）"; FS["B3"] = 1; FS["B3"].font = BLUE; FS["B3"].fill = JUDG
+FS["C3"] = "[Assumed] 預設 1：兩條路徑的輸入都以假設為主，線自估沒有比 Tesla 模型路徑更強的證據；改成 2 時 Tesla 個股模型的 FSD 營收與目標價會跟著變。"
+FC = {y: CL(3 + i) for i, y in enumerate(FY)}
+r = 5
+FS.cell(r, 1, f"A. Tesla 模型路徑（{os.path.basename(TS_PATH)} Non-GAAP 頁年度欄；建置時讀值；[Derived]，其滲透率與單價是原檔假設）").font = BOLD; r += 1
+hdr(FS, r, ["項目", "單位"] + FY); r += 1
+TR_ = {}
+for key, lab, unit, idx, div, fmt in (("del", "Tesla 交付（第 91 列）", "百萬", 0, 1e6, "0.000"), ("act", "FSD 活躍數（年末；第 93 列＝累積交車 × 滲透率）", "百萬", 1, 1e6, "0.00"),
+                                      ("rev", "FSD 營收（會計年度；第 129 列）", "百萬美元", 2, 1, "#,##0")):
+    FS.cell(r, 1, lab); FS.cell(r, 2, unit)
+    for y in FY:
+        c = FS[f"{FC[y]}{r}"]; c.value = TS[y][idx] / div; c.font = BLUE; c.number_format = fmt
+    TR_[key] = r; r += 1
+r += 1
+OWN = {}
+FL = [("del", "Tesla 交付", "百萬", "0.000"), ("fleet", "Tesla 在用車隊（年末）", "百萬", "0.00"), ("cov", "FSD 可售市場比重", "%", "0.0%"), ("att", "可售市場新車搭配率", "%", "0.0%"),
+      ("act", "FSD 活躍數（年末）", "百萬", "0.00"), ("leg", "早期買斷戶", "百萬", "0.00"), ("pay", "付費訂閱戶", "百萬", "0.00"), ("arpu", "混合月費", "USD/月", "0.0"),
+      ("rev_ye", "FSD 年末年化營收", "百萬美元", "#,##0"), ("rev_fy", "FSD 會計年度營收（期初期末平均付費戶 × 平均月費 × 12）", "百萬美元", "#,##0"),
+      ("chk", "核對：活躍數 − 計算頁（2026–2032 應為 0）", "百萬", "0.000000")]
+for sc, col in SC:
+    FS.cell(r, 1, f"B. 線自估（式 B）— 情境：{sc}（讀輸入頁 {col} 欄；2033–2035 參數沿用 2032 值）").font = BOLD; r += 1
+    hdr(FS, r, ["項目", "單位"] + FY); yr = r; r += 1
+    R = {}
+    for code, name, unit, fmt in FL:
+        R[code] = r; FS.cell(r, 1, name); FS.cell(r, 2, unit); r += 1
+    g = lambda k: I(k, col)
+    for i, y in enumerate(FY):
+        c = FC[y]; p = CL(2 + i); Y = f"{c}${yr}"; first = (y == 2026)
+        ref = lambda cd: f"{c}{R[cd]}"; pref = lambda cd: f"{p}{R[cd]}"
+        f = {"del": f"{g('d_ytd')}+{g('d_q4')}" if first else f"{pref('del')}*(1+{g('d_g')})",
+             "fleet": g("fleet26") if first else f"{pref('fleet')}*(1-{g('scrap')})+{ref('del')}",
+             "cov": f"MIN(0.95,{g('cov26')}+IF({Y}>={g('eu_yr')},{g('eu_sh')},0)+IF({Y}>={g('cn_yr')},{g('cn_sh')},0))",
+             "att": f"IF({Y}<=2030,{g('att26')}+({g('att30')}-{g('att26')})*({Y}-2026)/4,{g('att30')})",
+             "act": f"{g('act_q3')}+{g('q4_add')}" if first else f"{pref('act')}*(1-{g('churn')})+{ref('del')}*{ref('cov')}*{ref('att')}+({pref('fleet')}-{pref('act')})*{ref('cov')}*{g('conv')}",
+             "leg": f"{g('legacy')}*(1-{g('scrap')})^({Y}-2026)",
+             "pay": f"MAX(0,{ref('act')}-{ref('leg')})",
+             "arpu": f"IF({Y}<=2030,{g('arpu26')}+({g('arpu30')}-{g('arpu26')})*({Y}-2026)/4,{g('arpu30')})",
+             "rev_ye": f"{ref('pay')}*{ref('arpu')}*12",
+             "rev_fy": '"—"' if first else f"({pref('pay')}+{ref('pay')})/2*({pref('arpu')}+{ref('arpu')})/2*12",
+             "chk": (f"{ref('act')}-{CELL[(sc, 'act', y)]}" if y <= 2032 else '"—"')}
+        for code, name, unit, fmt in FL:
+            cell = FS[f"{c}{R[code]}"]; cell.value = "=" + f[code]; cell.number_format = fmt
+    OWN[sc] = R; r += 1
+FS.cell(r, 1, "C. 基準路徑（下游讀這裡）：基準＝依 B3 選擇；低／高＝基準 × 線自估的低／高對線自估基準的比例").font = BOLD; r += 1
+hdr(FS, r, ["項目", "單位"] + FY); r += 1
+SEL = {}
+for key, lab, unit, own, fmt in (("act", "FSD 活躍數（年末）", "百萬", "act", "0.00"), ("rev", "FSD 營收（會計年度）", "百萬美元", "rev_fy", "#,##0")):
+    for sc, _ in SC:
+        FS.cell(r, 1, f"{lab}— {sc}"); FS.cell(r, 2, unit)
+        for y in FY:
+            c = FC[y]
+            if key == "rev" and y == 2026:
+                FS[f"{c}{r}"] = f"={c}{TR_['rev']}" if sc == "基準" else '="—"'
+            else:
+                b = f"IF($B$3=1,{c}{TR_[key]},{c}{OWN['基準'][own]})"
+                FS[f"{c}{r}"] = "=" + (b if sc == "基準" else f"{b}*{c}{OWN[sc][own]}/{c}{OWN['基準'][own]}")
+            FS[f"{c}{r}"].number_format = fmt
+        SEL[(key, sc)] = r; r += 1
+r += 1
+FS.cell(r, 1, "D. Tesla 模型路徑 ÷ 線自估基準 − 1").font = BOLD; r += 1
+hdr(FS, r, ["項目", "單位"] + FY); r += 1
+for key, lab, own in (("del", "Tesla 交付", "del"), ("act", "FSD 活躍數（年末）", "act"), ("rev", "FSD 營收（會計年度）", "rev_fy")):
+    FS.cell(r, 1, lab); FS.cell(r, 2, "%")
+    for y in FY:
+        c = FC[y]
+        FS[f"{c}{r}"] = '="—"' if (key == "rev" and y == 2026) else f"={c}{TR_[key]}/{c}{OWN['基準'][own]}-1"
+        FS[f"{c}{r}"].number_format = "0.0%"
+    r += 1
+r += 1
+FS.cell(r, 1, "讀法：(1) Tesla 模型路徑是原檔的假設（累積交車 × 滲透率 18% → 60%；季單價自 FY2028 起每年 +5%；固定扣 87 萬買斷戶），線自估是式 B（流量與存量轉換；混合月費 2030 年 80 美元後持平）。兩者都以假設為主。"
+              "(2) 線自估的 Tesla 交付仍是自設（年增率 d_g），沒有讀 Tesla 模型；D 表第一列是兩邊交付的差。(3) 2033–2035 的線自估只是把 2032 的參數延伸，沒有新的證據。")
+FS.column_dimensions["A"].width = 58; FS.column_dimensions["B"].width = 10
+for y in FY: FS.column_dimensions[FC[y]].width = 11
+# 下游取數：逐年代號（v0.2 新增；既有各列不動）
+row = DS.max_row + 2
+DS.cell(row, 1, "v0.2 新增（FSD_逐年頁）：名稱固定，Tesla 個股模型依名稱與年份取數").font = BOLD; row += 1
+for nm, key, unit, scope, fmt in (("FSD_ACT 基準路徑：FSD 活躍數（年末）", "act", "百萬", "基準＝FSD_逐年!B3 選擇的路徑（預設 Tesla 模型路徑）；低／高＝基準 × 線自估的情境比例，是兩組假設相乘、沒有獨立依據，只供看區間形狀", "0.00"),
+                                  ("FSD_REV_FY 基準路徑：FSD 營收（會計年度）", "rev", "百萬美元", "同上；2026 只有基準", "#,##0")):
+    for y in FY:
+        DS.cell(row, 1, nm); DS.cell(row, 2, y)
+        for j, (sc, _) in enumerate(SC):
+            c = DS.cell(row, 3 + j, f"=FSD_逐年!{FC[y]}{SEL[(key, sc)]}"); c.number_format = fmt
+        DS.cell(row, 6, unit); DS.cell(row, 7, scope); DS.cell(row, 8, "Tesla"); row += 1
+for nm, own, unit, fmt in (("FSD_OWN_ACT 線自估：FSD 活躍數（年末）", "act", "百萬", "0.00"), ("FSD_OWN_REV_FY 線自估：FSD 營收（會計年度）", "rev_fy", "百萬美元", "#,##0")):
+    for y in FY:
+        if own == "rev_fy" and y == 2026: continue
+        DS.cell(row, 1, nm); DS.cell(row, 2, y)
+        for j, (sc, _) in enumerate(SC):
+            c = DS.cell(row, 3 + j, f"=FSD_逐年!{FC[y]}{OWN[sc][own]}"); c.number_format = fmt
+        DS.cell(row, 6, unit); DS.cell(row, 7, "式 B；2033–2035 參數沿用 2032 值"); DS.cell(row, 8, "Tesla（對照）"); row += 1
+
 wb.move_sheet("情境", offset=-1)
 wb.save(OUT)
+if "--no-recalc" not in os.sys.argv:
+    _tmp = tempfile.mkdtemp(); _src = os.path.join(_tmp, "in.xlsx"); shutil.copy(OUT, _src); _od = os.path.join(_tmp, "out"); os.makedirs(_od)
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{_tmp}/prof", "--headless", "--calc", "--convert-to", "xlsx", "--outdir", _od, _src], check=True, capture_output=True, timeout=300)
+    shutil.copy(os.path.join(_od, "in.xlsx"), OUT)
 print("saved", OUT)
 for code, _ in OUTS:
     print(code, "base2030", round(base_o[2030][code], 3), "top3", [(k, round(sw, 3)) for sw, k, _, _ in SENS_TOP[code]])

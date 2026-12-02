@@ -19,7 +19,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
 
-VERSION = "v0.2"
+VERSION = "v0.2.2"
 DATE = "20261202"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PA = os.path.dirname(HERE)  # physical_ai/
@@ -125,8 +125,9 @@ def path(d, sheet, label):
     return [[float(r[hdr.index(f"FY{y}")]) for y in YEARS] for r in rows[:3]]  # A、B、C
 
 
+TES_SH = path("tesla", "Optimus", "Tesla 占全球人形出貨")  # A、B、C；Tesla v0.4 起
 MAKERS = [
-    ("Tesla（Optimus 對外交付）", "tesla", path("tesla", "Optimus", "對外交付量"), "Optimus 頁「對外交付量」；自設路徑，不讀線"),
+    ("Tesla（Optimus 對外交付）", "tesla", path("tesla", "Optimus", "對外交付量"), "Optimus 頁「對外交付量」；＝線 2b 出貨 × 個股份額（Tesla v0.4 起；份額初值重現前版自設路徑）"),
     ("宇樹 Unitree", "unitree", path("unitree", "PL", "人形機器人出貨（台）"), "PL 頁；＝線出貨 × 自設份額"),
     ("優必選 UBTech（全尺寸）", "ubtech", path("ubtech", "PL", "全尺寸人形：銷量"), "PL 頁；＝線出貨 × 自設占比"),
     ("小鵬 IRON", "xpeng", path("xpeng", "PL", "人形機器人 IRON 出貨"), "PL 頁；＝線出貨 × 自設份額 × 爬坡"),
@@ -413,6 +414,9 @@ for si, (sc, lname, li) in enumerate(SCN):
     r_had = s.row(["線 2b 諧波採用比例", "下游取數 HARM_ADOPT_<年>"] + [(float(H2B[f"HARM_ADOPT_{y}"][li]), "in", "0.0%") for y in YEARS])
     r_hd = s.row(["線 2b 全球諧波需求（顆）", "下游取數 HARM_UNITS_<年>"] + [(float(H2B[f"HARM_UNITS_{y}"][li]), "in", "#,##0") for y in YEARS])
     r_l6 = s.row(["線 6 人形絲杠需求（支）", f"{L6_FILE} 情境頁"] + [(float(L6_SCREW[lname][y]), "in", "#,##0") for y in YEARS])
+    r_tsh = s.row(["Tesla 占全球人形出貨（個股模型的輸入）", "Tesla Optimus 頁「Tesla 占全球人形出貨」"] + [(TES_SH[si][j], "in", "0.00%") for j in range(6)])
+    r_lsh = s.row(["線 2b 龍頭占比", "下游取數 LEAD_SHARE_<年>"] + [(float(H2B[f"LEAD_SHARE_{y}"][li]), "in", "0.00%") for y in YEARS])
+    r_jsh = s.row(["份額：個股是否高於線 2b 龍頭占比", "線的絲杠與諧波採用比例用線自己的龍頭占比"] + [(f'=IF({c}{r_tsh}>{c}{r_lsh}+0.0000001,"超過","未超過")', "f", None) for c in cs])
     r_ts = s.row(["Tesla 隱含絲杠用量（支）", "＝台數 × 每台支數"] + [(f"={c}{r_t}*$B${R_Q[lname]}", "f", "#,##0") for c in cs])
     r_r1 = s.row([("Tesla 絲杠 ÷ 線 2b 絲杠需求", "b", None), ""] + [(f"={c}{r_ts}/{c}{r_sd}", "b", "0.00") for c in cs])
     r_r6 = s.row(["Tesla 絲杠 ÷ 線 6 絲杠需求", ""] + [(f"={c}{r_ts}/{c}{r_l6}", "f", "0.00") for c in cs])
@@ -428,8 +432,27 @@ for si, (sc, lname, li) in enumerate(SCN):
     USE[sc] = dict(r1=r_r1, rh=r_rh, r26=r_26, js=r_js, jh=r_jh, ad=r_ad, sd=r_sd)
     CHK.append((f"人形 Tesla 絲杠用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_js}:H{r_js},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.2 已處理；龍頭占比初值取自 Tesla 路徑，兩邊又用同一個每台支數，本項在對應情境必然成立，不是獨立驗證"))
     CHK.append((f"人形 Tesla 諧波用量 ≤ 線 2b 需求（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jh}:H{r_jh},\"超過\")=0,\"OK\",\"FAIL\")", "線 2b v0.3 已處理；龍頭占比初值取自 Tesla 路徑，本項在對應情境必然成立，不是獨立驗證"))
+    CHK.append((f"人形 Tesla 份額（個股）≤ 線 2b 龍頭占比（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_jsh}:H{r_jsh},\"超過\")=0,\"OK\",\"FAIL\")", "Tesla v0.4 起份額是個股模型的輸入；線 2b 的龍頭占比是線內寫死的輸入，初值由同一條 Tesla 路徑進位得出，現在必然成立；任一邊改值後才有檢查力。本頁只查 2027–2032 年，Tesla 模型對帳頁查到 2035 年"))
     CHK.append((f"線 6 與線 2b 的絲杠需求一致（情境 {sc}）", f"=IF(COUNTIF('人形_單一廠用量'!C{r_j6}:H{r_j6},\"不一致\")=0,\"OK\",\"FAIL\")", "2027–2032 各年；線 6 v0.2 已改讀線 2b，改讀後必然成立，檢查的是有沒有讀錯"))
 s.widths([36, 34, 13, 13, 13, 13, 13, 13])
+
+# ---------------------------------------------------------------- FSD_讀線
+s = Sh("FSD_讀線")
+s.title("FSD：Tesla 模型的 FSD 營收 對 線 1b")
+s.note("恆等式：整機廠模型＝線（Tesla 是線 1b 的 FSD 唯一對象）。Tesla v0.5 起 FY2027 以後的 FSD 營收讀線 1b v0.2 的基準路徑；線 1b 的基準路徑目前選「Tesla 模型路徑」（原檔假設），線自估（式 B）並列。所以「Tesla＝線基準路徑」必然成立，有資訊的是基準路徑與線自估的差。會計年度、百萬美元。")
+_l1 = {(r[0].split(" ")[0], int(r[1])): r[3] for r in wbv("lines/smart_car")["下游取數"].iter_rows(values_only=True)
+       if isinstance(r[0], str) and r[0].startswith("FSD_") and isinstance(r[1], (int, float)) and isinstance(r[3], (int, float))}
+_tf = path("tesla", "PL", "  FSD")[1]  # 情境 B（三情境相同）
+s.head(["項目", "來源"] + [str(y) for y in YEARS])
+cs = ycols(3)
+r_tf = s.row(["Tesla 模型 FSD 營收（情境 B）", base("tesla") + " PL 頁"] + [(_tf[j], "in", "#,##0") for j in range(6)])
+r_lb = s.row(["線 1b 基準路徑", base("lines/smart_car") + " 下游取數 FSD_REV_FY"] + [(float(_l1[("FSD_REV_FY", y)]), "in", "#,##0") for y in YEARS])
+r_lo = s.row(["線 1b 自估（基準情境）", "下游取數 FSD_OWN_REV_FY"] + [(float(_l1[("FSD_OWN_REV_FY", y)]), "in", "#,##0") for y in YEARS])
+r_d1 = s.row([("Tesla ÷ 線 1b 基準路徑 − 1", "b", None), "應為 0"] + [(f"={c}{r_tf}/{c}{r_lb}-1", "b", "0.0%") for c in cs])
+r_d2 = s.row([("線 1b 基準路徑 ÷ 線自估 − 1", "b", None), "正＝基準路徑（原檔假設）較高"] + [(f"={c}{r_lb}/{c}{r_lo}-1", "b", "0.0%") for c in cs])
+s.end("FSD 營收")
+CHK.append(("FSD Tesla 模型營收＝線 1b 基準路徑（2027–2032）", f"=IF(SUMPRODUCT(--(ABS('FSD_讀線'!C{r_d1}:H{r_d1})>0.000001))=0,\"OK\",\"FAIL\")", "Tesla v0.5 讀線 1b v0.2；線 1b 的基準路徑選的是 Tesla 模型自己的原檔路徑，本項必然成立，檢查的是有沒有讀錯；只查到 2032 年，Tesla 模型對帳頁查到 2035 年。線自估與基準路徑的差見 FSD_讀線頁"))
+s.widths([34, 44, 13, 13, 13, 13, 13, 13])
 
 # ---------------------------------------------------------------- 零組件_分母
 s = Sh("零組件_分母")
@@ -523,8 +546,9 @@ s.row([("引用該線的模型數", "b", None)] + [(f'=COUNTIF({L(2 + j)}{w0}:{L
 s.end()
 s.h("已知自設、未讀線的關鍵變數")
 s.head(["模型", "變數", "現況", "應讀"])
-for r in [("tesla", "Optimus 對外交付量", "建置程式自設路徑", "線 2b 出貨 × 份額（份額留在個股）"),
-          ("tesla", "FSD 採用率", "沿用原檔假設", "線 1b"),
+for r in [("tesla", "Optimus 對外交付量", "Tesla v0.4 已改讀：線 2b 出貨 × 個股份額。份額初值是前版自設路徑 ÷ 線出貨，不是獨立估計", "已完成；份額的值待專案負責人判斷"),
+          ("tesla", "FSD 營收", "Tesla v0.5 已改讀線 1b v0.2 的基準路徑；該路徑目前選 Tesla 模型自己的原檔假設，數值沒有變", "已完成；基準路徑選哪一條待專案負責人判斷"),
+          ("lines/smart_car（線 1b）", "Tesla 交付與在用車隊（線自估用）", "自設（年增率）；與 Tesla 模型的交付差 −1% 到 +7%", "Tesla 模型（線自估改讀後才是同一個分母）"),
           ("harmonic_drive", "全球人形出貨、每台諧波用量", "自設（每台 12 顆）", "線 2b（每台 8 顆，出貨平均）"),
           ("hiwin", "全球人形出貨", "自設", "線 2b"),
           ("lines/components（線 6）", "全球輕型車、LiDAR／EMB／SBW 搭載率、AMR 銷量；Robotaxi 美國以外", "自設（人形、工業、Robotaxi 美國已在 v0.2 改讀）", "線 1b、線 3；線 1a 的中國層"),
@@ -543,7 +567,7 @@ for r in [
     ("Robotaxi", "中國與海外", "線 1a 有中國成本、價格、稼動率，沒有中國滲透率與市場量；小馬、文遠的模型自己標「線未提供」", "覆蓋缺口：各模型各自設市場量", "線 1a 補中國的車隊與趟數層；海外列覆蓋缺口"),
     ("Robotaxi", "車隊 → 零組件", "線 6 v0.2：全球年新增＝線 1a 美國（2030 年基準約 3.07 萬台）＋美國以外的假設值（約 4.9 萬台）", "美國以外沒有市場層，是暫用值", "線 1a 補中國層後改讀"),
     ("Robotaxi", "實績檢驗", "監理季報可推每週付費趟數與車隊", "還沒有固定的「實績對線」檢查", "每季公布後對線的當年值"),
-    ("FSD", "Tesla FSD 活躍數", "線 1b 有活躍數路徑；Tesla 模型沿用原檔自設的採用率路徑", "Tesla 模型沒有讀線", "Tesla 模型改讀線 1b，或線 1b 改讀 Tesla 的交付與車隊"),
+    ("FSD", "Tesla FSD 營收與活躍數", "Tesla v0.5 讀線 1b v0.2 的基準路徑（＝原檔假設）；線自估並列。會計年度營收：基準路徑對線自估 2027 年 −19%、2030 年 +30%、2032 年 +70%、2035 年 +148%；年末活躍數 2027 年 −19%、2030 年 −6%、2032 年 +9%、2035 年 +36%", "2034 年起兩條路徑差一倍以上；2027–2028 年的差來自付費戶較少，2029 年起主因是單價（原檔季單價每年 +5%；線自估月費 2030 年起持平）與滲透率（原檔每年 +5 個百分點到 60%）", "FSD 活躍數與月費的季度實績；EU、中國核准時點；線自估的交付改讀 Tesla 模型"),
     ("FSD 同類功能", "中國城市 NOA", "線 1b 有新車數路徑；小鵬、理想、地平線、Mobileye 都讀線", "未檢查 Σ 各車廠新車 ≤ 線；方案商份額未加總", "各車廠城市 NOA 交付量（多數未單獨揭露）"),
     ("FSD 同類功能", "海外非 Tesla", "線 1b 不含", "覆蓋缺口", "先盤點有哪些功能與車廠，不排除"),
     ("FSD 同類功能", "線控底盤（SBW、EMB）", "多個模型讀線 1b 的滲透率", "未以供應商實績檢驗", "供應商的 SBW／EMB 出貨實績"),
@@ -558,7 +582,7 @@ s.title("決定與待決")
 s.head(["項目", "狀態", "內容"])
 for r in [
     ("絲杠不一致的解法", "已決定（2026-12-02）", "線 2b 的絲杠採用比例改為隨整機廠組成變動；已在線 2b v0.2 完成（現行 v0.4）"),
-    ("Tesla 的 Optimus 量", "已決定，未執行", "改為線出貨 × Tesla 份額，份額留在個股模型，初值重現現行路徑"),
+    ("Tesla 的 Optimus 量", "已決定（2026-12-02）", "改為線出貨 × Tesla 份額，份額留在個股模型，初值重現前版路徑；已在 Tesla v0.4 完成，目標價與各頁數值不變"),
     ("線 6 改讀應用線", "已決定（2026-12-02）", "人形讀線 2b、工業 RV 與諧波讀線 2a、Robotaxi 美國讀線 1a；已在線 6 v0.2 完成。輕型車、AMR、Robotaxi 美國以外尚未改讀"),
     ("哈默納科人形諧波單價等五題（人形出貨與 RV 市場對帳）", "已決定，未執行", "照各題預設：情境對應採用、單價讀線、上銀可及市場取非中國部分、Nabtesco 讀顆數成長、工業減速機均價權威在線 2a"),
     ("Robotaxi 中國與海外", "已決定，未執行", "補中國市場層；海外列覆蓋缺口"),
@@ -569,7 +593,9 @@ for r in [
     ("基準規格", "已決定，未執行", "絲杠以 3,900 N 級、諧波以 110 N·m 級為基準，其他規格換成當量才相加；當量係數的輸入未取得，數字仍標未校準"),
     ("諧波是否比照絲杠處理", "已決定（2026-12-02）", "比照絲杠，採用比例隨整機廠組成變動；已在線 2b v0.3 完成"),
     ("每台絲杠支數與旋轉關節數", "已決定（2026-12-02）", "絲杠基準維持 14 支、10 支列低情境；旋轉關節基準維持 16 個、14 個列敏感度；已在線 2b v0.4 完成。110 N·m 級用途維持推定"),
-    ("龍頭占比的初值", "已決定，未執行", "先維持重現現行 Tesla 路徑的初值（高情境的占比低於基準）；把份額搬進 Tesla 模型時一併檢視"),
+    ("Tesla 份額的值（原「龍頭占比的初值」）", "待決", "份額已搬進 Tesla v0.4，初值仍是重現前版路徑的商。檢視結果：(1) 基準情境 2032–2034 年 Tesla 占全球人形出貨超過 50%（2033 年 54.6%），全球出貨含中國小型機；(2) 2029–2035 年基準情境的份額高於高情境（2030 年 40.0% 對 36.0%）；(3) 三個情境都在 2032–2033 年見頂後下降。三點都來自「兩條各自設定的路徑相除」，沒有獨立證據支持這個形狀。預設維持現值；改值會同時動到 Tesla 目標價與線 2b 的絲杠、諧波需求"),
+    ("FSD 路徑改讀線 1b", "已決定（2026-12-02）", "線 1b v0.2 新增逐年到 2035 的 FSD 頁（基準路徑＋線自估），Tesla v0.5 讀基準路徑；專案負責人指示照預設，基準路徑先選原檔路徑，目標價不變"),
+    ("FSD 基準路徑選哪一條", "待決", "原檔路徑的 FSD 營收 2035 年約 298 億美元，線自估約 120 億（低 24 億、高 290 億）。量測（把 Tesla 模型的 FSD 營收換成線自估後整本重算）：加權目標價 83.45 → 線自估低 49.06／基準 56.87／高 73.54，評等都不變。兩條路徑都以假設為主；可觀察的是 FSD 活躍數季增與實際月費"),
 ]:
     s.row(list(r))
 s.end()

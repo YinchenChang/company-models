@@ -53,7 +53,7 @@ PLH = find("PL", "項目")
 PLC = "CDEFGHIJKLM"      # FY2025–FY2035
 FC = "EFGHIJKLM"         # FY2027–FY2035
 
-OPK = [("u", "對外交付量"), ("cum", "累積產量"), ("bom", "每台 BOM（學習曲線）"), ("cost", "每台製造成本"), ("rev", "Optimus 營收"), ("gp", "Optimus 毛利"),
+OPK = [("ship", "全球人形出貨（線 2b v0.4）"), ("sh", "Tesla 占全球人形出貨"), ("u", "對外交付量"), ("cum", "累積產量"), ("bom", "每台 BOM（學習曲線）"), ("cost", "每台製造成本"), ("rev", "Optimus 營收"), ("gp", "Optimus 毛利"),
        ("gm", "毛利率"), ("sga", "Optimus 銷售與服務費用"), ("op", "Optimus 營業利益（不含研發）"), ("cx", "Optimus 產能資本支出")]
 OR = {}
 for s in "ABC":
@@ -320,7 +320,7 @@ pl = {"id": "pl", "title": "損益（情境 B）", "blocks": [
 drivers = {"id": "drivers", "title": "驅動因子：分部營收推導", "blocks": [
     {"type": "theme", "title": "合併營收 × 情境 A／B／C（百萬美元）：FY2027–FY2035", "x": YEARS_F, "fmt": "n0", "stack": False, "pad": 1.15,
      "bars": [{"name": ["情境 ", s, "：合併營收"], "y": f"@PL!E{PR[s]['rev']}:M{PR[s]['rev']}", "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#3b3838"), ("C", "#d9a08f"))],
-     "caption": "三情境只在 Robotaxi 營收（讀 Robotaxi 分部模型）與 Optimus 量倍數上分化；車輛、FSD、能源、服務三情境相同。"},
+     "caption": "三情境只在 Robotaxi 營收（讀 Robotaxi 分部模型）與 Optimus 對外交付量（人形線的全球出貨 × Tesla 份額）上分化；車輛、FSD、能源、服務三情境相同。"},
     {"type": "note", "parts": [f"@README!B{RD['分部']}"]},
     {"type": "table", "caption": "分部營收推導（情境 B；百萬美元）：汽車分部子列＋能源分部＋Optimus＝合併營收", "head": [f"@PL!A{PLH}", f"@PL!B{PLH}", YEARS],
      "rows": [[f"@PL!A{B[k]}", f"@PL!B{B[k]}"] + [f"@PL!{c}{B[k]}|{'n1' if k == 'chk' else 'n0'}" for c in PLC] for k in
@@ -330,7 +330,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部營收推導", "block
               (None, "seg_auto", "veh", "fsd", "rt", "crd", "lease", "svc", "seg_en", "seg_opt", "rev")]},
     {"type": "table", "caption": "三情境驅動（In 頁情境驅動對照）", "head": [f"@In!B{Z0 + 1}", f"@In!C{Z0 + 1}", f"@In!D{Z0 + 1}", f"@In!E{Z0 + 1}", f"@In!F{Z0 + 1}"],
      "rows": [[f"@In!B{INZ[k]}", f"@In!C{INZ[k]}"] + [f"@In!{c}{INZ[k]}|{UF.get(lab(wb['In'], INZ[k], 3), '')}" for c in "DEF"]
-              for k in ["opt_k"] + [f"rt_rev_{y}" for y in range(2027, 2036)] + ["rt_val", "scn_w"]]},
+              for k in [f"hum_ship_{y}" for y in range(2027, 2036)] + [f"opt_sh_{y}" for y in range(2027, 2036)] + [f"rt_rev_{y}" for y in range(2027, 2036)] + ["rt_val", "scn_w"]]},
     {"type": "table", "collapse": True, "summary": "展開：歷史分部營收對帳（季度與年度；百萬美元）", "head": [f"@Hist!{c}{HI_SEG}" for c in "ABCDEFGJ"],
      "rowgen": {"sheet": "Hist", "rows": f"{HI_SEG + 1}-{HI_END}", "cols": list("ABCDEFGJ"), "fmts": ["", "n0", "n0", "n0", "n0", "n0", "n1", "n1"]}}]
     + param_blocks("一、汽車與 FSD", ["auto_gm_adj", "fsd_k", "fsd_gm", "tax_t"])
@@ -363,18 +363,18 @@ optimus = {"id": "optimus", "title": "Optimus 分部（人形機器人單位經�
     {"type": "note", "parts": ["@Optimus!A1"]},
     {"type": "table", "caption": "Optimus 單位經濟（情境 B）", "head": [f"@Optimus!A3", f"@Optimus!B3", YEARS_F],
      "rows": [[f"@Optimus!A{O_ASP}", f"@Optimus!B{O_ASP}"] + [f"@Optimus!{c}{O_ASP}|n1" for c in FC]]
-             + [[f"@Optimus!A{OB[k]}", f"@Optimus!B{OB[k]}"] + [f"@Optimus!{c}{OB[k]}|{'p1' if k == 'gm' else ('n1' if k in ('bom', 'cost') else 'n0')}" for c in FC] for k, _ in OPK]},
+             + [[f"@Optimus!A{OB[k]}", f"@Optimus!B{OB[k]}"] + [f"@Optimus!{c}{OB[k]}|{'p1' if k in ('gm', 'sh') else ('n1' if k in ('bom', 'cost') else 'n0')}" for c in FC] for k, _ in OPK]},
     {"type": "table", "collapse": True, "summary": "展開：情境 A、C 的 Optimus 單位經濟", "head": [f"@Optimus!A3", f"@Optimus!B3", YEARS_F],
      "rows": [{"sub": f"@Optimus!A{find('Optimus', '情境 ' + s)}"} if k is None else
-              [f"@Optimus!A{OR[s][k]}", f"@Optimus!B{OR[s][k]}"] + [f"@Optimus!{c}{OR[s][k]}|{'p1' if k == 'gm' else ('n1' if k in ('bom', 'cost') else 'n0')}" for c in FC]
+              [f"@Optimus!A{OR[s][k]}", f"@Optimus!B{OR[s][k]}"] + [f"@Optimus!{c}{OR[s][k]}|{'p1' if k in ('gm', 'sh') else ('n1' if k in ('bom', 'cost') else 'n0')}" for c in FC]
               for s in "AC" for k in [None] + [kk for kk, _ in OPK]]},
     {"type": "table", "caption": "對人工的 TCO 與回本期（展示，不進目標價；情境 B）", "head": [f"@Optimus!A3", f"@Optimus!B3", YEARS_F],
      "rows": [[f"@Optimus!A{r}", f"@Optimus!B{r}"] + [f"@Optimus!{c}{r}|n2" for c in FC] for r in range(O_TCO + 1, O_TCO + 4)]},
     {"type": "note", "parts": [f"@Optimus!A{O_TCO + 5}"]},
     {"type": "table", "caption": "分部加總中的 Optimus 與校準", "head": ["項目", "本模型", "對照值"],
      "rows": [[f"@Recon!A{r}", f"@Recon!B{r}|{f}", f"@Recon!C{r}|n1"] for r, f in ((RC['opt_v'], "n2"), (RC['opt_v'] + 1, "p1"), (RC['opt_v'] + 2, "p1"), (RC['opt_bom'], "n1"))]}]
-    + param_blocks("Optimus 參數", ["opt_asp27", "opt_asp35", "opt_bom0", "opt_q0", "opt_lr", "opt_oh", "opt_sga", "opt_cx", "opt_k_A", "opt_k_B", "opt_k_C", "opt_wage", "opt_prod"]
-                   + [f"opt_u_{y}" for y in range(2027, 2036)])}
+    + param_blocks("Optimus 參數", ["opt_asp27", "opt_asp35", "opt_bom0", "opt_q0", "opt_lr", "opt_oh", "opt_sga", "opt_cx", "opt_wage", "opt_prod"]
+                   + [f"opt_sh_{y}_{sc}" for y in range(2027, 2036) for sc in "ABC"] + [f"hum_ship_{y}_{sc}" for y in range(2027, 2036) for sc in "ABC"])}
 
 # ---------------------------------------------------------------- 8 對帳
 recon = {"id": "recon", "title": "對帳：原檔、共識與線層級變數", "blocks": [
