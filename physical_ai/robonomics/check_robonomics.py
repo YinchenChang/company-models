@@ -43,15 +43,19 @@ def main():
         bad.append(f"防空轉：公式 {nform} 個，未重算 {len(empty)} 個 {empty[:5]}")
 
     # 由來源模型獨立重算四個關鍵輸出（不經本活頁簿的公式）
+    dl = {r[0]: r[2] for r in load_workbook(last("lines/humanoid"), data_only=True)["下游取數"].iter_rows(values_only=True)
+          if isinstance(r[0], str) and isinstance(r[2], (int, float))}
     d = {r[0]: r[3] for r in load_workbook(last("lines/humanoid"), data_only=True)["下游取數"].iter_rows(values_only=True)
          if isinstance(r[0], str) and isinstance(r[3], (int, float))}
     tes = [r for r in load_workbook(last("tesla"), data_only=True)["Optimus"].iter_rows(values_only=True)]
     hdr = [str(h)[:6] for h in next(r for r in tes if r[0] == "項目")]
     tb = [r for r in tes if r[0] == "對外交付量"][1]  # 情境 B
     t30, t32 = float(tb[hdr.index("FY2030")]), float(tb[hdr.index("FY2032")])
+    tc = [r for r in tes if r[0] == "對外交付量"][2]  # 情境 C（對線「低」）
     exp = {"RB_B_Tesla_2030": t30 / d["SHIP_2030"],
-           "RB_B_ScrewRatio_2030": t30 * d["Q_ROLLER_SCREW"] / d["SCREW_UNITS_2030"],
-           "RB_B_ScrewRatio_2032": t32 * d["Q_ROLLER_SCREW"] / d["SCREW_UNITS_2032"],
+           "RB_B_ScrewRatio_2030": t30 * d["Q_PRS_SCN"] / d["SCREW_UNITS_2030"],
+           "RB_B_ScrewRatio_2032": t32 * d["Q_PRS_SCN"] / d["SCREW_UNITS_2032"],
+           "RB_C_ScrewRatio_2030": float(tc[hdr.index("FY2030")]) * dl["Q_PRS_SCN"] / dl["SCREW_UNITS_2030"],
            "RB_B_HarmRatio_2032": t32 * d["Q_ROTARY"] / d["HARM_UNITS_2032"]}
     for k, v in exp.items():
         got = name(wb, k)
