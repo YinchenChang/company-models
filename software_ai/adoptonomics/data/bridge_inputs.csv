@@ -3,10 +3,12 @@ BR_CopilotSeats,Microsoft 365 Copilot 付費席位,30,百萬席,2026-06 季,Inte
 BR_CopilotSeatsPrev,同上，前一季,20,百萬席,2026-03 季,Interested-party,,https://www.nojitter.com/digital-workplace/microsoft-365-copilot-adoption-jumps-50-percent-over-prior-quarter
 BR_M365Seats,Microsoft 365 商用席位,450,百萬席,2026-01 揭露,Interested-party,分母與分子期間不同,https://www.directionsonmicrosoft.com/microsoft-claims-15-million-paid-m365-copilot-seats/
 BR_CopilotPx,Copilot 牌價,30,美元／席／月,牌價,Interested-party,未查證；實收因折扣與組合方案較低，折扣率未揭露,
-BR_NowAI,ServiceNow AI 合約值目標,1.7,十億美元,2026 年底目標（至少）,Interested-party,,https://www.tradingkey.com/news/transcripts/262249602-tradingkey
-BR_NowSubs,ServiceNow 年化訂閱營收,16,十億美元,2026（約值）,Derived,約值，由季訂閱營收年化,https://www.tradingkey.com/news/transcripts/262249602-tradingkey
-BR_CrmAI,Salesforce Agentforce 年化經常性營收,0.5,十億美元,截至 2025-10 的一季,Interested-party,原文「超過 5 億」；已過期一年,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
-BR_CrmRev,Salesforce 年化營收,41,十億美元,同期（約值）,Derived,約值,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
+BR_NowAI,ServiceNow AI ACV（實績）,1.0,十億美元,2026-06 季,Interested-party,原文 crossed $1B（下限）；由 Now Assist ACV 改稱 AI ACV，與 2025-12 的 Now Assist ACV 0.6 不相接；v0.1.2 原用 2026 年底目標 1.7，改為實績,https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Reports-Second-Quarter-2026-Financial-Results
+BR_NowSubs,ServiceNow 年化訂閱營收,15.508,十億美元,2026-06 季,Derived,當季訂閱營收 × 4（Derived）,https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-Reports-Second-Quarter-2026-Financial-Results
+BR_CrmAI,Salesforce Agentforce 年化經常性營收,1.2,十億美元,2026-04 季（FY27Q1）,Interested-party,FY27Q2 起口徑擴大（1.5 以上，見 Basket 頁），為保持可比，主讀數取 FY27Q1,https://www.salesforce.com/news/press-releases/2026/05/27/fy27-q1-earnings/
+BR_CrmRev,Salesforce 年化訂閱與支援營收,42.4,十億美元,同期,Derived,當季訂閱與支援營收 × 4（Derived）,https://www.salesforce.com/news/press-releases/2026/05/27/fy27-q1-earnings/
+BR_CrmAIPrev,同上，FY26Q3,0.5,十億美元,2025-10 季,Interested-party,原文「超過 5 億」（下限）,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
+BR_CrmRevPrev,同上，FY26Q3 年化訂閱與支援營收,38.8,十億美元,2025-10 季,Derived,當季 × 4,https://www.salesforce.com/news/press-releases/2025/12/03/fy26-q3-earnings/
 BR_MetaAdv,Meta Advantage+ 年化營收,75,十億美元,2026Q2,Interested-party,原文「超過 750 億」,https://www.nasdaq.com/articles/meta-platforms-q2-earnings-call-highlights
 BR_MetaAdvPrev,同上，前值,60,十億美元,2025Q3,Interested-party,原文「超過 600 億」；2025-10-29 法說,https://www.marketingdive.com/news/meta-ai-bets-supercharge-marketing-efficiency-costs/804238/
 BR_MetaAds,Meta 年化廣告營收,237.6,十億美元,2026Q2（約值）,Derived,季廣告營收年化,https://247wallst.com/investing/2026/08/31/metas-60-billion-ai-machine-could-dethrone-google-search-by-year-end/

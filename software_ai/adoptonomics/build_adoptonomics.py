@@ -14,7 +14,7 @@ from openpyxl.utils import get_column_letter as CL
 from openpyxl.workbook.defined_name import DefinedName
 
 HERE = Path(__file__).resolve().parent
-VERSION = "v0.1.2"
+VERSION = "v0.2"
 DATE = "20261202"
 OUT = HERE / "dist" / f"{DATE}_Adoptonomics_{VERSION}.xlsx"
 
@@ -122,6 +122,7 @@ ind = read_csv("indicators.csv")
 bri = read_csv("bridge_inputs.csv")
 ts = read_csv("timeseries.csv")
 vel = read_csv("velocity.csv")
+bas = sorted(read_csv("ai_rev_basket.csv"), key=lambda b: (b["id"], b["季末"]))
 WT_DIR = HERE.parent.parent / "wattonomics" / "data"
 wt = json.load(open(WT_DIR / (WT_DIR / "CURRENT_SNAPSHOT").read_text().strip(), encoding="utf-8"))
 WTV = f'{wt["source"]["file"]}（{wt["source"]["version"]}）'
@@ -131,7 +132,7 @@ TKV = f'{tk["source"]["file"]}（{tk["source"]["version"]}，commit {tk["source"
 
 # ---------------------------------------------------------------- README
 s = Sheet("README", [26, 110])
-s.title("Adoptonomics｜AI 滲透與閉環帳", f"版本 {VERSION}｜建置 2026-12-01｜本活頁簿是唯一事實基礎；展示用 HTML 只呈現本檔重算後的值，不做任何計算。")
+s.title("Adoptonomics｜AI 滲透與閉環帳", f"版本 {VERSION}｜建置 2026-12-02｜本活頁簿是唯一事實基礎；展示用 HTML 只呈現本檔重算後的值，不做任何計算。")
 s.table("這份檔案回答什麼", ["項目", "內容"], [
     ["命題", "AI 的能力與算力供給成長很快；使用者（企業與個人）用了多少、用得多深、花了多少錢、拿回多少回報。前三項是「滲透」，第四項是「閉環」。"],
     ["為什麼不是單一數字", "滲透率是比率，分子分母都要定義；AI 有大量免費使用、嵌在既有產品裡、同一人用多家三個性質，單一比率不成立。這是題目本身的性質（分不出來），不是資料沒找到。"],
@@ -149,8 +150,10 @@ s.table("工作表", ["工作表", "內容"], [
     ["Bridge", "對帳橋的原始輸入與席位橋、金額橋"],
     ["Closure", "閉環檢驗：能力與採用的落差、回報倍數與成立條件、可驗證領域對照"],
     ["Velocity", "速度：需求端各指標的年化倍數與加速度，對供給端上線 GW 的擴張倍數（錯配比）"],
+    ["Basket", "季頻 AI 營收籃子（v0.2）：逐家逐季的 AI 營收揭露、相鄰兩次的速度對同期供給、AI 營收滲透階段、重判條件第 7 項"],
+    ["Subst", "替代面的間接量（v0.2）：IT 服務公司人數與每人營收、軟體公司淨留存率"],
     ["TokCal", "token 層級校準（Sol 當量）與 token 橋試算（只量測，不進帳）"],
-    ["Axis", "分類軸：營收單位五原型與對應的滲透指標"],
+    ["Axis", "分類軸：營收單位五原型與對應的滲透指標；22 個職業的節省與輔助工時（v0.2）"],
     ["TS", "時間序列"],
     ["Gaps", "缺口、沒查的題目、重判條件"],
     ["Decisions", "決策紀錄"],
@@ -236,7 +239,7 @@ s.title("Ladder｜階梯總表", "值與方向由 In 頁讀入。判讀規則：
 LAD = [
     ("企業", "觸及", "E1_BTOS", "E1_EU", "E2_RAMP"),
     ("企業", "強度", "E3_RPS_HRS", "E8_OR_AGENT", "E3_RPS_HRS_CM"),
-    ("企業", "金額", "E5_NOW", "E4_COPILOT", "E6_MENLO"),
+    ("企業", "金額", "E5_CRM", "E4_COPILOT", "E5_BASKET"),
     ("企業", "回報", "R1_RPS_TS", "R2_MCK_EBIT", "R1_RPS_TS_CM"),
     ("消費", "觸及", "C1_RPS_NW", "C1_PEW", "C2_CHATGPT"),
     ("消費", "強度", "C4_PAID", "C4_TW", None),
@@ -265,8 +268,8 @@ s.table("現況判讀（2026-12-01 寫定；讀數更新時須重寫）", ["問�
      "兩者的關係。期間與範圍都不同（全球 token 對美國工時）；可能的解釋至少有代理人自動執行、嵌入式與免費使用、每任務推理 token 增加、社會吸收較慢，目前分不出來。單季下降也可能在抽樣誤差內。"],
     ["花的錢拿得回來嗎", "節省工時以平均薪資評價後，要蓋過全部企業 AI 部署支出，實現率門檻見 Closure 頁。若間接投入為直接支出的 2 倍（假設，無實證），即使實現率 100% 也無法打平；間接投入倍數的打平門檻見 Closure 頁。McKinsey 2026 調查（利害方、自陳）：八成稱個人生產力提升，三成七稱 AI 對公司 EBIT 有貢獻，後者與一年前大致相同。",
      "回報倍數的基準值。實現率與間接投入都沒有實證依據，合理範圍內結論會翻。個人層與公司層是同一調查的不同問題，不能直接比水準。"],
-    ["速度跟得上供給嗎", "供給端 2026 年上線 GW 約為前一年的 1.8 倍（年底口徑）至 2.2 倍（年平均口徑）。在分得出端的指標裡，錯配比大於 1 的只有企業端的金額與席位兩個（各只有一個利害方來源）；未分端的 Google token 也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱，在各自期間內都長得比同期供給慢。",
-     "缺口多久收斂（需要起點覆蓋率與 token 單價路徑，權威在 AI供應鏈）。消費端落後是否為結構性：每格只有二到三個指標，供給端沒有拆企業與消費，Meta 的產品由廣告主付費、歸哪一端有爭議。金額層沒有季頻序列，按季的錯配目前量不到。"],
+    ["速度跟得上供給嗎", "供給端 2026 年上線 GW 約為前一年的 1.8 倍（年底口徑）至 2.2 倍（年平均口徑）。v0.2 把三家軟體公司的 AI ARR（Salesforce、Adobe、Workday）加進企業端金額格後，這一格的錯配比全部大於 1；季頻籃子在 2026 年各季的錯配比中位數也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱，在各自期間內都長得比同期供給慢。",
+     "企業端金額長得比供給快，不等於覆蓋率夠：AI ARR 起點只占各家營收的低個位數百分比（Basket 頁 D 段），起點覆蓋率與 token 單價路徑權威在 AI供應鏈。來源全部是公司自報，多為「超過 X」的下限值，口徑逐季改名；企業端金額與 Copilot 席位都來自利害方。季頻籃子每季只有一到三個序列，重判條件第 7 項仍判不了。"],
 ])
 
 # ---------------------------------------------------------------- Closure
@@ -386,6 +389,10 @@ def vref(spec):
         iid, p2 = rest.split(":")
         tsv(iid, p2)            # 不存在時在建置期就報錯
         return f'=SUMIFS(TS!$D:$D,TS!$A:$A,"{iid}",TS!$C:$C,"{p2}")'
+    if kind == "BAS":           # Basket 頁：序列 ID 與季末（YYYY-MM）
+        sid, p2 = rest.split(":")
+        assert any(b["id"] == sid and b["季末"] == p2 for b in bas), f"Basket 找不到 {sid} {p2}"
+        return f'=SUMIFS(Basket!$H:$H,Basket!$A:$A,"{sid}",Basket!$E:$E,"{p2}")'
     return float(rest)
 
 
@@ -469,8 +476,160 @@ for k in (8, 9):
     s.ws.cell(VC + k, 2).number_format = '0.00'
 for k in (0, 1):
     s.ws.cell(VC + k, 2).number_format = "0"
-s.note("判讀（2026-12-02 寫定）：在分得出端的指標裡，錯配比大於 1 的只有企業端的金額與席位兩個（各只有一個利害方來源；企業 AI 支出前後期口徑是否一致分不出來）；未分端的 Google token 也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱都低於 1。兩點保留：Meta Advantage+ 由廣告主付費，改歸企業端後企業金額不再一律大於 1（見 D 段）；ChatGPT 付費訂閱兩期口徑可能不同。每格只有二到三個指標，供給端也沒有拆兩端，不能說消費端落後是結構性的。缺口多久收斂要另有起點覆蓋率，本頁不回答。")
-s.note("限制：錯配按季發生，金額層沒有季頻序列。補法依證據強度對成本排序：首選 AI 營收籃子擴到 10–15 家加模型公司營收做季頻（若籃子含雲端大廠，與供給端是同一批公司，不算獨立路徑）；次佳 Ramp 每員工 AI 支出（月頻、單一利害方）；第三 OpenRouter 每週 token 乘單價（單一平台）。")
+s.note("判讀（v0.2，2026-12-02 寫定）：企業端金額格（Menlo、Copilot 席位、三家軟體公司 AI ARR）的錯配比全部大於 1，大於 1 的仍都與企業端金額有關；未分端的 Google token 也大於 1。企業端的家數與工時、消費端的人數、消費端的金額與付費訂閱都低於 1。保留：企業端金額全部來自利害方、多為下限值；AI ARR 是由低基期起算的新產品，年化倍數高部分來自基期小；Meta Advantage+ 改歸企業端時，企業金額格的最低值見 D 段。供給端沒有拆兩端，不能說消費端落後是結構性的。缺口多久收斂要另有起點覆蓋率，本頁不回答。")
+s.note("限制：季頻的金額速度見 Basket 頁；目前每個日曆季只有一到三個序列，重判條件第 7 項的判定門檻（每季至少 3 個序列）多數季達不到。下一步依證據強度對成本排序：首選把籃子擴到更多已揭露 AI ARR 的公司並維持口徑變動紀錄；次佳 Ramp 每員工 AI 支出（月頻、單一利害方）；第三 OpenRouter 每週 token 乘單價（單一平台）。")
+
+# ---------------------------------------------------------------- Basket（v0.2：季頻 AI 營收籃子）
+s = Sheet("Basket", [16, 14, 34, 10, 9, 6, 4, 10, 10, 11, 8, 6, 10, 10, 8, 9, 8, 6, 14, 18, 50, 50, 26, 8])
+s.title("Basket｜季頻 AI 營收籃子（金額層，企業端）",
+        "一列一個公司揭露（季末＝公司會計季度結束月）。速度只在同一序列的相鄰兩次揭露之間計算；同期供給倍數的算法同 Velocity 頁 B 段。來源全部是公司自報（Interested-party）。")
+
+
+def gwq(ycol, mcol, r):
+    ye = lambda off: f"INDEX(Velocity!$B${VS}:$B${VS + len(yrs) - 1},{ycol}{r}-2024+{off})"
+    return f"{ye(0)}*({ye(1)}/{ye(0)})^({mcol}{r}/12)"
+
+
+MONEY = {"ARR", "年化營收", "合約值ACV", "新簽約", "季營收", "累計值"}
+rows = []
+base = s.r + 2
+for i, b in enumerate(bas):
+    r = base + i
+    y, m = map(int, b["季末"].split("-"))
+    prev = bas[i - 1] if i and bas[i - 1]["id"] == b["id"] else None
+    den = num(b["分母值"]) if b["分母值"] not in ("", None) else None
+    share = f"=H{r}" if b["計量類型"] == "營收占比" else f"=IF(ISNUMBER(J{r}),H{r}/J{r}*100,\"—\")"
+    kind = "金額" if b["計量類型"] in MONEY else ("席位" if b["計量類型"] == "席位" else "不計")
+    if b["計量類型"] == "累計值":
+        kind = "不計"            # 累計值的相鄰比不是成長率
+    if prev and kind != "不計" and prev["單位"] == b["單位"]:
+        n = f"((F{r}-F{r - 1})*12+(G{r}-G{r - 1}))"
+        gap, mult = f"={n}", f"=(H{r}/H{r - 1})^(12/L{r})"
+        py, pm = map(int, prev["季末"].split("-"))
+        if (py, pm) >= (2024, 12):
+            sup = f"=(({gwq('F', 'G', r)})/({gwq('F', 'G', r - 1)}))^(12/L{r})"
+            mis = f"=M{r}/N{r}"
+        else:
+            sup = mis = "不適用"
+    else:
+        gap = mult = sup = mis = "—"
+    rows.append([b["id"], b["company"], b["指標"], b["計量類型"], b["季末"], y, m, num(b["值"]), b["單位"], den, share, gap, mult, sup, mis,
+                 f"{y}Q{(m + 2) // 3}", kind, b["同源"], b["標記"], b["查證"], b["口徑備註"], b["網址"], b["分母名稱"], b["納入彙總"]])
+hdr = ["序列 ID", "公司", "指標", "計量類型", "季末", "年", "月", "值", "單位", "分母值（同單位）", "占比 %", "間隔月", "年化倍數", "同期供給年化倍數", "錯配比", "日曆季", "速度計量", "供給端同源", "標記", "查證", "口徑備註", "網址", "分母名稱", "納入彙總"]
+r1, r2 = s.table("A. 逐家逐季揭露與相鄰兩次的速度", hdr, rows,
+                 fonts=[None] * 5 + [f_in, f_in, f_in, None, f_in] + [None] * 14,
+                 fmts=[None, None, None, None, None, "0", "0", "#,##0.###", None, "#,##0.###", "0.0", "0", '0.00"x"', '0.00"x"', "0.00"] + [None] * 9)
+assert r1 == base
+BA = (r1, r2)
+s.ws.freeze_panes = s.ws.cell(r1, 3)
+s.note("速度只在同一序列、同一單位的相鄰兩次揭露之間計算；前一次早於 2024 年底的不計錯配比（同 Velocity 頁）。累計值（例如累計簽約）的相鄰比不是成長率，不計。原文為「超過 X」的下限值照 X 登錄，見口徑備註。")
+s.note("供給端同源＝是：該公司本身是自建算力的雲端大廠，其 AI 營收與供給端是同一批公司的帳，不算需求端的獨立路徑；列出但不進 B 段彙總。")
+s.r += 1
+
+br = lambda col: f"Basket!${col}${BA[0]}:${col}${BA[1]}"
+lr = lambda col: f"${col}${BA[0]}:${col}${BA[1]}"
+qs = sorted({row[15] for row in rows if isinstance(row[14], str) and row[14].startswith("=") and row[17] != "是" and row[16] == "金額" and row[23] == "是"})
+grp = lambda q: f'({lr("P")}="{q}")*({lr("Q")}="金額")*({lr("R")}<>"是")*({lr("X")}="是")*ISNUMBER({lr("O")})'
+rows = []
+base = s.r + 2
+for i, q in enumerate(qs):
+    rows.append([q, f"=SUMPRODUCT({grp(q)})", f"=IF(B{base + i}=0,\"—\",MEDIAN(IF({grp(q)}=1,{lr('M')})))",
+                 f"=IF(B{base + i}=0,\"—\",MEDIAN(IF({grp(q)}=1,{lr('N')})))", f"=IF(B{base + i}=0,\"—\",MEDIAN(IF({grp(q)}=1,{lr('O')})))",
+                 f"=IF(B{base + i}=0,\"—\",SUMPRODUCT({grp(q)}*IF(ISNUMBER({lr('O')}),{lr('O')}>1,0)))"])
+if not rows:
+    rows = [["（無）", 0, "—", "—", "—", "—"]]
+r1, r2 = s.table("B. 籃子彙總（依揭露季所在日曆季；只含金額計量、非同源、納入彙總＝是：每家公司每季只取一個序列）", ["日曆季", "序列數", "年化倍數中位數", "同期供給年化倍數中位數", "錯配比中位數", "錯配比大於 1 的個數"], rows,
+                 fmts=[None, "0", '0.00"x"', '0.00"x"', "0.00", "0"])
+BQ = (r1, r2)
+from openpyxl.worksheet.formula import ArrayFormula
+for k in range(r2 - r1 + 1):
+    for col in (3, 4, 5, 6):
+        c = s.ws.cell(r1 + k, col)
+        if isinstance(c.value, str) and "IF(" in c.value:
+            c.value = ArrayFormula(c.coordinate, c.value)
+s.note("日曆季：公司會計季度的結束月對應到所在的日曆季（例如 10 月結束的季度歸 Q4）。各公司揭露時點不同，同一日曆季的列不一定同月。")
+s.r += 1
+QL, QP = BQ[1], BQ[1] - 1
+if QP >= BQ[0]:
+    judge7 = (f'=IF(OR(B{QL}<3,B{QP}<3),"樣本不足（每季至少 3 個序列）",IF(AND(E{QL}<1,E{QP}<1),"觸發","未觸發"))')
+    prevq = f"=A{QP}"
+else:
+    judge7, prevq = "樣本不足（只有一季）", "—"
+r1, _ = s.table("C. 重判條件第 7 項（季頻金額速度連兩季低於同期供給）", ["項目", "值", "", "", "", "說明"], [
+    ["最近一季（日曆季）", f"=A{QL}", None, None, None, ""],
+    ["前一季（日曆季）", prevq, None, None, None, ""],
+    ["判定", judge7, None, None, None,
+     "觸發＝連兩季的錯配比中位數都小於 1。門檻每季 3 個序列是建置者預設（可撤回）；觸發表示覆蓋率惡化的訊號，是否構成錯配要再看起點覆蓋率（權威在 AI供應鏈）"],
+], key_rows=(2,))
+BC = r1
+s.r += 1
+
+latest = {}
+for i, b in enumerate(bas):
+    latest[b["id"]] = BA[0] + i
+yago = {}
+for i, b in enumerate(bas):
+    y, m = map(int, b["季末"].split("-"))
+    for j, c in enumerate(bas):
+        if c["id"] == b["id"] and c["季末"] == f"{y - 1}-{m:02d}" and c["分母值"] and b["分母值"] and c["分母名稱"] == b["分母名稱"]:
+            if latest[b["id"]] == BA[0] + i:
+                yago[b["id"]] = BA[0] + j
+rows = []
+base = s.r + 2
+cand = [sid for sid in dict.fromkeys(b["id"] for b in bas) if bas[latest[sid] - BA[0]]["計量類型"] in MONEY | {"營收占比"} and (bas[latest[sid] - BA[0]]["分母值"] or bas[latest[sid] - BA[0]]["計量類型"] == "營收占比") and bas[latest[sid] - BA[0]]["納入彙總"] == "是"]
+best = {}
+for sid in cand:                 # 每家公司只取最新一次揭露所在的序列（口徑改變後舊序列退場）
+    b = bas[latest[sid] - BA[0]]
+    if b["company"] not in best or b["季末"] > bas[latest[best[b["company"]]] - BA[0]]["季末"]:
+        best[b["company"]] = sid
+sids = [sid for sid in cand if sid in best.values()]
+for i, sid in enumerate(sids):
+    r, b = latest[sid], bas[latest[sid] - BA[0]]
+    yr = yago.get(sid)
+    rows.append([sid, b["company"], f"=E{r}", f"=K{r}", f"=IF(K{r}<1,\"<1%\",IF(K{r}<5,\"1–5%\",IF(K{r}<15,\"5–15%\",\">15%\")))",
+                 (f"=K{yr}" if yr else "—"), b["同源"], b["指標"]])
+if not rows:
+    rows = [["（無）", "", "", "—", "—", "—", "", ""]]
+r1, r2 = s.table("D. AI 營收滲透階段（Axis 頁量一；每家公司取最新一次揭露所在的序列）", ["序列 ID", "公司", "最新季末", "占比 %", "階段", "一年前占比 %", "供給端同源", "指標"], rows,
+                 fmts=[None, None, None, "0.0", None, "0.0", None, None])
+BD = (r1, r2)
+s.note("占比的分子分母都由公司定義（AI 年化營收、合約值或 AI 影響營收對總營收），各家口徑不同，只能比階段、不能比水準；AI「影響」營收（例如含 AI 功能的整包產品）不是 AI 直接營收，會使占比偏高，見口徑備註。")
+r1, _ = s.table("E. 籃子摘要", ["項目", "值", "", "", "", "說明"], [
+    ["有占比的公司數（非同源，每家一個序列）", f'=COUNTIFS(G{BD[0]}:G{BD[1]},"<>是",D{BD[0]}:D{BD[1]},">=0")', None, None, None, ""],
+    ["最新占比中位數（非同源）", f'=MEDIAN(IF((G{BD[0]}:G{BD[1]}<>"是")*ISNUMBER(D{BD[0]}:D{BD[1]}),D{BD[0]}:D{BD[1]}))', None, None, None, "各家口徑不同，只看量級"],
+    ["同一批序列一年前占比中位數", f'=IF(COUNT(F{BD[0]}:F{BD[1]})=0,"—",MEDIAN(IF((G{BD[0]}:G{BD[1]}<>"是")*ISNUMBER(F{BD[0]}:F{BD[1]})*ISNUMBER(D{BD[0]}:D{BD[1]}),D{BD[0]}:D{BD[1]})))', None, None, None, "只含一年前也有占比的序列；為可比，此列取它們的最新占比"],
+    ["上列這批序列一年前的中位數", f'=IF(COUNT(F{BD[0]}:F{BD[1]})=0,"—",MEDIAN(IF((G{BD[0]}:G{BD[1]}<>"是")*ISNUMBER(F{BD[0]}:F{BD[1]}),F{BD[0]}:F{BD[1]})))', None, None, None, ""],
+], fmts=[None, "0.0", None, None, None, None])
+BE_ = r1
+s.ws.cell(BE_, 2).number_format = "0"
+for k in (1, 2, 3):
+    c = s.ws.cell(BE_ + k, 2)
+    c.value = ArrayFormula(c.coordinate, c.value)
+s.r += 1
+
+# ---------------------------------------------------------------- Subst（v0.2：替代面間接量）
+sit = read_csv("subst_it.csv")
+snr = read_csv("subst_nrr.csv")
+s = Sheet("Subst", [14, 10, 10, 12, 8, 14, 10, 12, 10, 10, 12, 8, 40, 50, 50])
+s.title("Subst｜替代面的間接量（觀察清單）", "AI 若替代人力，IT 服務公司應出現「營收成長、人數不長」，軟體公司的淨留存率應下降。數字取自 repo software_ai/ 個股模型的事實檔（facts_*.csv），本頁只換算不重估。")
+rows = []
+base = s.r + 2
+for i, d in enumerate(sit):
+    r = base + i
+    prev = i and sit[i - 1]["公司"] == d["公司"] and d["可比前期"] == "是"
+    rows.append([d["公司"], d["期間"], d["期末日"], num(d["員工數"]), d["員工單位"], num(d["營收"]), d["營收單位"], f"=F{r}/D{r}",
+                 (f"=D{r}/D{r - 1}-1" if prev else "—"), (f"=F{r}/F{r - 1}-1" if prev else "—"), (f"=H{r}/H{r - 1}-1" if prev else "—"),
+                 d["可比前期"], d["口徑"], d["出處員工"], d["出處營收"]])
+r1, r2 = s.table("A. IT 服務與外包：人數、營收、每人營收（年度）", ["公司", "期間", "期末", "員工數", "單位", "營收", "單位", "每人營收（營收單位 ÷ 員工單位）", "人數年增", "營收年增", "每人營收年增", "與前一列可比", "口徑", "出處（員工）", "出處（營收）"], rows,
+                 fmts=[None, None, None, "#,##0.0", None, "#,##0", None, "#,##0.000", "+0.0%;-0.0%", "+0.0%;-0.0%", "+0.0%;-0.0%", None, None, None, None])
+SA = (r1, r2)
+s.note("讀法：每人營收年增為正且人數年增低於營收年增，與「AI 提高交付效率」相容，但也與價格、匯率、產品組合、併購相容，分不出來。Fujitsu 出售子公司前後不可比；NRI 員工數只有一個時點。")
+s.r += 1
+rows = [[d["公司"], d["期間"], d["期末日"], num(d["淨留存率"]), d["口徑"], d["標記"], d["出處"]] for d in snr]
+r1, r2 = s.table("B. 軟體公司淨留存率（%；公司定義）", ["公司", "期間", "期末", "淨留存率 %", "口徑", "標記", "出處"], rows, fmts=[None, None, None, "0.0", None, None, None])
+SB = (r1, r2)
+s.note("讀法：淨留存率是既有客戶的金額留存，低於 100% 表示既有客戶付得比去年少（席位流失或降價）。各家定義不同，只看各自的方向。資料庫裡有淨留存率的公司不多，Salesforce、ServiceNow、Adobe、SAP 等未揭露。")
+s.r += 1
 
 # ---------------------------------------------------------------- TokCal
 s = Sheet("TokCal", [40, 14, 14, 14, 14, 14, 50])
@@ -536,17 +695,33 @@ s.note("結論：最高與最低讀數相差近百倍（見上表；只含層級
 s = Sheet("Axis", [10, 22, 34, 44, 40, 40])
 s.title("Axis｜分類軸", "主軸是營收單位五原型（repo software_ai/unit_economics/）；次產業保留為標籤。每個原型對應一個要看的滲透指標。")
 s.table("五原型 × 滲透指標", ["原型", "營收單位", "滲透率上升時營收怎麼動", "對應的滲透指標", "本檔現有資料", "缺的輸入"], [
-    ["S", "按席位", "人頭被替代則席位下降；AI 附加則單價上升", "該職能的 AI 工時占比 → 席位附加率、席位流失", "E3（全體與電腦數學職業）、E4 Copilot 附加率", "各職能工時占比（聯準有職業別序列，尚未全取）；公司層級席位數"],
-    ["L", "按人力（IT 服務、外包）", "交付工時被自動化，價格保留率決定營收", "企業端強度（輔助工時、節省工時）", "E3、R1", "外包公司人數與每人營收"],
+    ["S", "按席位", "人頭被替代則席位下降；AI 附加則單價上升", "該職能的 AI 工時占比 → 席位附加率、席位流失", "E3（全體與 22 個職業，見下表）、E4 Copilot 附加率、Basket 頁 AI ARR", "公司層級席位數（多數不揭露）"],
+    ["L", "按人力（IT 服務、外包）", "交付工時被自動化，價格保留率決定營收", "企業端強度（輔助工時、節省工時）", "E3、R1；Subst 頁 IT 服務人數與每人營收", "價格保留率（不揭露）"],
     ["A", "按廣告", "AI 提升轉換則受益；查詢被 AI 分流則受損", "平台 AI 廣告產品占比（暫代）", "C10 Meta", "AI 回答占搜尋查詢比（Google 不揭露；第三方點擊流未查）"],
     ["U", "按用量", "代理人工作負載使用量上升", "代理人 token 占比、Sol 當量 token 量", "E8 OpenRouter（單一平台）", "各公司揭露的 token 或用量（送 AI供應鏈 登錄）"],
     ["P", "按防護範圍", "代理身分數增加則防護面積擴大", "待定", "無", "AI 代理數量或攻擊面的公開計數（分不出來）"],
 ])
 s.table("附加軸與量測欄", ["編號", "軸", "分級", "判斷依據", "用途", "狀態"], [
-    ["附一", "被直接替代風險", "高／中／低", "是否掌握紀錄與流程；所服務的工作是否容易被模型直接完成", "與原型並列，回答「會不會被模型取代」", "v0.2 併入 AI 軟體地圖並列版"],
-    ["量一", "AI 營收滲透階段", "<1%／1–5%／5–15%／>15%", "公司揭露（金額層籃子）", "量測結果，隨財報移動", "v0.1 只有 2 家"],
+    ["附一", "被直接替代風險", "高／中／低", "是否掌握紀錄與流程；所服務的工作是否容易被模型直接完成", "與原型並列，回答「會不會被模型取代」", "尚未做：逐家分級屬判斷題，排入下一版與 AI 軟體地圖並列；地圖頁首已連到本頁"],
+    ["量一", "AI 營收滲透階段", "<1%／1–5%／5–15%／>15%", "公司揭露（金額層籃子）", "量測結果，隨財報移動", "v0.2：Basket 頁 D 段，7 家（含 1 家供給端同源）"],
     ["量二", "推論成本吸收能力", "毛利率、推論成本占營收成本比", "財報；多數公司不揭露", "量測結果", "缺口"],
 ])
+
+OCC = read_csv("occupations.csv")
+ARCH = {1: "S", 2: "S、L", 3: "S、L", 4: "S", 5: "S", 7: "S", 9: "S、A", 16: "S", 17: "S、L"}
+tsl = lambda iid, p: f'SUMIFS(TS!$D:$D,TS!$A:$A,"{iid}",TS!$C:$C,"{p}")'
+rows = []
+base = s.r + 2
+for i, o in enumerate(OCC):
+    r = base + i
+    n = int(o["n"])
+    a = f"OCC_AS_{n:02d}" if o["輔助工時代號"] else None
+    rows.append([o["職業"], f"={tsl(f'OCC_TS_{n:02d}', '2025Q3')}", f"={tsl(f'OCC_TS_{n:02d}', '2026Q3')}", f"=C{r}-B{r}",
+                 (f"={tsl(a, '2026Q3')}" if a else "—"), f"=C{r}/{tsl('R1_RPS_TS', '2026Q3')}", ARCH.get(n, "—"), o["節省工時代號"] + ("、" + o["輔助工時代號"] if a else "")])
+r1, r2 = s.table("職能別：22 個職業的節省工時與輔助工時（%；聯準即時人口調查，FRED 2026-10-20 版本）", ["職業", "節省工時 2025Q3", "節省工時 2026Q3", "年變動（百分點）", "輔助工時 2026Q3", "節省工時對全體倍數 2026Q3", "對應原型（建置者預設，可撤回）", "FRED 代號"], rows,
+                 fmts=[None, "0.00", "0.00", "+0.00;-0.00", "0.00", '0.00"x"', None, None])
+OCCR = (r1, r2)
+s.note("對應原型：S＝該職業以桌面軟體與席位為主；L＝IT 服務與外包交付的主要職能；A＝內容與媒體。對應是建置者預設（可撤回），只用來指出哪些職業的變化與哪個原型有關。管理職業沒有輔助工時序列（FRED 清單未見）。職業別樣本小、單季波動大，年變動只看方向。")
 
 # ---------------------------------------------------------------- TS
 s = Sheet("TS", [18, 40, 16, 12, 16, 16, 50])
@@ -557,17 +732,20 @@ TSR = s.table("觀測值", ["ID", "序列", "期間", "值", "單位", "標記",
 # ---------------------------------------------------------------- Gaps
 s = Sheet("Gaps", [34, 50, 22, 12, 50])
 s.title("Gaps｜缺口、沒查的題目、重判條件")
-s.table("優先補的缺口", ["缺口", "缺的輸入", "性質", "優先", "下一步"], [
-    ["職能別工時與節省工時", "聯準即時人口調查的職業別序列（已取 3 個職業群，其餘未取）", "沒找到（資料存在，未全取）", "一", "取全部職業群，對應到 S、L 原型"],
-    ["替代面的間接量", "軟體公司淨留存率；上市 IT 外包公司人數與每人營收", "沒找到", "一", "由個股模型的財報資料彙整"],
-    ["韓國、印度官方使用率", "兩國最新年度個人與企業 AI 使用率", "沒找到", "一", "亞太基金需要；多為免費官方資料"],
+s.table("優先補的缺口（v0.2 更新）", ["缺口", "缺的輸入", "性質", "優先", "下一步"], [
+    ["季頻 AI 營收籃子的覆蓋", "每季有可比序列的公司只有一到三家；Microsoft 停止更新 Copilot 席位、Accenture 自 FY26Q2 起停止單獨揭露、Datadog 自 2025Q4 起不再給占比；Atlassian、HubSpot、Intuit 只揭露客戶或用戶數，SAP 只揭露含 AI 的訂單占比", "部分沒找到、部分分不出來（公司不揭露）", "一", "每季財報後補新一季；把已揭露 AI ARR 的公司加進來；Salesforce FY27Q3（2026-12-02 發布）與 Adobe FY26Q4（12 月中）待補"],
+    ["籃子來源未回原文", "研究代理經網頁摘要讀取；多數列標「已開原文」但未逐字比對，Workday 2026-07、Snowflake 為二手", "沒查（查證程度）", "一", "獨立核對時逐列對原文"],
     ["企業金額的獨立路徑", "不靠供應商自報的企業 AI 支出；軟體與 IT 支出分母", "沒找到", "二", "Ramp 每員工支出 × 企業數與員工數"],
+    ["替代面：淨留存率覆蓋", "Salesforce、ServiceNow、Adobe、SAP 等不揭露淨留存率；IT 服務公司只有 Accenture、Cognizant 有可比年度", "分不出來（不揭露）", "二", "改看續約率、席位數揭露與 IT 服務每人營收；替代風險軸逐家分級排入下一版"],
+    ["印度官方使用率", "MoSPI、MeitY 未見生成式 AI 使用率", "沒找到（未逐份開啟報告全文，不能說不存在）", "二", "下次查 MoSPI 綜合模組調查全文；目前只有微軟遙測（利害方）"],
+    ["韓國全產業企業使用率", "統計廳全產業口徑未見；只有數位產業調查", "沒找到", "三", ""],
     ["應用公司的推論成本", "逐家推論成本占營收成本比", "分不出來（多數不揭露）", "二", "只能由單位經濟模型反推區間"],
-    ["實現率", "節省的工時轉成產出或成本下降的比例", "分不出來（無公開量測）", "二", "以產業別生產力與節省工時的相關（聯準文章有做）作間接證據"],
+    ["實現率", "節省的工時轉成產出或成本下降的比例", "分不出來（無公開量測）", "二", "以產業別生產力與節省工時的相關作間接證據"],
     ["AI 回答占搜尋查詢比", "第三方點擊流或瀏覽面板", "沒找到（Google 自身資料分不出來）", "三", "廣告原型暫用 Meta 占比"],
     ["代理人部署量", "具代表性的代理人數或執行次數", "分不出來", "三", "只有單一平台的 token 占比"],
     ["抽樣誤差", "聯準調查與 BTOS 的標準誤", "沒找到", "三", "判斷最新一季下降是否為雜訊"],
 ])
+
 s.table("重判條件（出現時回來改本檔）", ["編號", "條件", "現況", "影響", ""], [
     ["1", "歐盟 2026 年企業 AI 使用率年增低於 3 個百分點", "待發布（預定 2026-12）", "「企業觸及仍快速上升」要改寫", None],
     ["2", "BTOS 再改問法，或微軟擴散報告改口徑後美國數字跳升超過 5 個百分點", "未發生", "觸及層主指標重選", None],
@@ -575,7 +753,7 @@ s.table("重判條件（出現時回來改本檔）", ["編號", "條件", "現�
     ["4", "兩家以上大型軟體公司揭露席位數淨減少", "未發生", "席位流失由觀察清單升為正式指標", None],
     ["5", "工時滲透率連兩季不升而 token 仍倍增", "已出現一季下降（2026Q3 5.31，前一季 6.27）；2026Q4 仍低於 6.27 即觸發", "觸發時提高用量原型權重；成因仍須代理人部署量佐證", None],
     ["6", "打平實現率（S2 口徑）降到 50% 以下，或企業層 EBIT 貢獻占比明顯上升", "打平實現率見 Closure；EBIT 貢獻占比持平", "「未閉環」的判讀要改", None],
-    ["7", "季頻金額速度（年化）連兩季低於同期供給年化倍數（Velocity 頁 B 段的算法：年底值內插、同起訖月）", "尚無季頻金額序列（v0.2 建籃子後開始判定）；目前只有年頻與利害方讀數", "覆蓋率惡化的訊號，是否構成錯配要再看起點覆蓋率；送 AI供應鏈", None],
+    ["7", "季頻金額速度（年化）連兩季低於同期供給年化倍數（Velocity 頁 B 段的算法：年底值內插、同起訖月）", "v0.2 起由 Basket 頁 C 段判定；2026 年各季錯配比中位數大於 1，但每季序列數多數不足 3，判定為樣本不足", "覆蓋率惡化的訊號，是否構成錯配要再看起點覆蓋率；送 AI供應鏈", None],
 ])
 s.table("停損點", ["題目", "決定", "", "", ""], [
     ["觸及層再找更多來源", "停。口徑差約 3 倍已知，新來源改變結論的機率低；研究時間放在金額層籃子、回報層與替代面。整體使用率若連兩季下降則重開", None, None, None],
@@ -599,6 +777,16 @@ s.table("建置者提出、專案負責人 2026-12-02 07:54 確認照預設的�
     ["e", "Velocity 加「端」欄與消費端金額兩列（v0.1.2）", "ChatGPT 付費訂閱、Meta Advantage+ 年化營收；C 段改為「端 × 計量」分格。專案負責人 2026-12-02 觀察到大於 1 的都與企業相關，08:04 指示加入", "原表沒有消費端金額指標，「企業」與「金額」兩個解釋分不開"],
     ["d", "新增 Velocity 頁（v0.1.1）", "需求端年化倍數與加速度，對 Wattonomics 的供給端上線 GW 倍數；專案負責人 2026-12-01 18:35 同意", "滲透的速度決定收支錯配能否收斂；新雲逐家的合約與債務帳仍在 AI供應鏈"],
     ["c", "不另開 repo", "放在 company-models 的 software_ai/adoptonomics/；網頁發布到站上 software_ai/adoptonomics/", "沿用路徑歸屬、CI、Tokenomics 取數工具與既有發布流程"],
+])
+s.table("v0.2 建置者預設（可撤回；專案負責人未另指示即照此）", ["編號", "項目", "內容", "理由"], [
+    ["f", "籃子只登錄公司揭露的實績", "目標值、指引不入表；未揭露的季度不補估；原文為「超過 X」者照 X 登錄並標下限", "證據到哪裡就判斷到哪裡"],
+    ["g", "口徑改變就切新序列", "改名或擴大範圍（ServiceNow、Salesforce、Accenture、Datadog）後另起序列 ID，速度只在同一序列內計算", "跨口徑相比會把範圍擴大算成成長"],
+    ["h", "每家每季只進一個序列", "同一公司多個 AI 指標時，以「納入彙總」欄選一個；重疊者（Salesforce 含 Data 360、Workday 新增 ACV、Accenture 新簽約）不進彙總", "避免同一公司重複計數"],
+    ["i", "雲端大廠列為供給端同源", "Microsoft 的 AI 業務與 Copilot 列出但不進籃子彙總", "與供給端是同一批公司的帳，不是需求端的獨立路徑"],
+    ["j", "重判條件第 7 項的門檻", "每個日曆季至少 3 個序列才判定", "一兩家公司的季變動雜訊太大"],
+    ["k", "AI 營收滲透階段取每家最新一次揭露所在的序列", "Datadog 的 AI 原生客戶占比不是 AI 產品營收，不進中位數", "階段是量測結果，不能把不同概念放在一起"],
+    ["l", "職業對應原型", "22 個職業對到 S／L／A 原型（Axis 頁）", "只用來指出哪些職業與哪個原型有關，不進計算"],
+    ["m", "Ladder 企業金額主指標改為 Salesforce", "ServiceNow 2026 年改口徑後沒有可比前值；Salesforce Agentforce ARR 有同口徑的兩期", "主指標要有可比前值才能判方向"],
 ])
 
 # ---------------------------------------------------------------- Checks
@@ -625,6 +813,9 @@ chk = [
     ["K15", "Velocity：Copilot 列（2025-12 至 2026-06）的同期供給倍數等於 2026 年底口徑倍數", f"=ROUND(Velocity!L{VB[0] + [v["id"] for v in vel].index("V_SEATS")}-Velocity!C{R26},9)", 0, "檢查內插沒有錯年"],
     ["K16", "Velocity：本期、前期、再前期都取到值（非 0）", f"=COUNTIF(Velocity!E{VB[0]}:E{VB[1]},\">0\")+COUNTIF(Velocity!H{VB[0]}:H{VB[1]},\">0\")+COUNTIF(Velocity!N{VB[0]}:N{VB[1]},0)", f"=2*ROWS(Velocity!K{VB[0]}:K{VB[1]})", "再前期不得為 0"],
     ["K17", "TS：同一 ID 與期間不重複（SUMIFS 不會重複加總）", f"=SUMPRODUCT(--(COUNTIFS(TS!A{TSR[0]}:A{TSR[1]},TS!A{TSR[0]}:A{TSR[1]},TS!C{TSR[0]}:C{TSR[1]},TS!C{TSR[0]}:C{TSR[1]})=1))", f"=ROWS(TS!A{TSR[0]}:A{TSR[1]})", ""],
+    ["K18", "Basket：有速度的列年化倍數為正", f'=COUNTIF(Basket!M{BA[0]}:M{BA[1]},">0")', f'=COUNT(Basket!L{BA[0]}:L{BA[1]})', "有間隔月的列數"],
+    ["K19", "Basket：間隔月皆為正（同序列依季末排序）", f'=COUNTIF(Basket!L{BA[0]}:L{BA[1]},">0")', f'=COUNT(Basket!L{BA[0]}:L{BA[1]})', ""],
+    ["K20", "Basket：序列 ID＋季末不重複", f"=SUMPRODUCT(--(COUNTIFS(Basket!A{BA[0]}:A{BA[1]},Basket!A{BA[0]}:A{BA[1]},Basket!E{BA[0]}:E{BA[1]},Basket!E{BA[0]}:E{BA[1]})=1))", f"=ROWS(Basket!A{BA[0]}:A{BA[1]})", "Velocity 以 SUMIFS 取值，重複會加總"],
 ]
 rows = [c[:4] + [f'=IF(C{s.r + 2 + i}=D{s.r + 2 + i},"OK","NG")'] + [c[4]] for i, c in enumerate(chk)]
 r1, r2 = s.table("核對項", ["編號", "項目", "實際", "應為", "結果", "說明"], rows, fmts=[None, None, "0.######", "0.######", None, None])
@@ -682,7 +873,16 @@ for row in LAYOUT:
     ws.append(list(row))
 ws.sheet_state = "hidden"
 
-order = ["README", "Ladder", "Defs", "In", "Bridge", "Closure", "Velocity", "TokCal", "Axis", "TS", "Gaps", "Decisions", "Checks", "_layout"]
+define("OUT_BasketN", f"Basket!$B${BE_}")
+define("OUT_BasketShareMed", f"Basket!$B${BE_ + 1}")
+define("OUT_BasketShareMedSame", f"Basket!$B${BE_ + 2}")
+define("OUT_BasketShareMedYago", f"Basket!$B${BE_ + 3}")
+define("OUT_BasketCond7", f"Basket!$B${BC + 2}")
+define("OUT_BasketLastQ", f"Basket!$A${BQ[1]}")
+define("OUT_BasketLastQN", f"Basket!$B${BQ[1]}")
+define("OUT_BasketLastQMism", f"Basket!$E${BQ[1]}")
+
+order = ["README", "Ladder", "Defs", "In", "Bridge", "Closure", "Velocity", "Basket", "Subst", "TokCal", "Axis", "TS", "Gaps", "Decisions", "Checks", "_layout"]
 wb._sheets = [wb[n] for n in order]
 OUT.parent.mkdir(exist_ok=True)
 for old in OUT.parent.glob("*.xlsx"):

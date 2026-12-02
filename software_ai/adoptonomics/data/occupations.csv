@@ -1,0 +1,23 @@
+n,職業,FRED 標題,節省工時代號,輔助工時代號
+1,管理,Management Occupations,RPSGENAITSOCC1,
+2,商業與財務營運,Business and Financial Operations Occupations,RPSGENAITSOCC2,RPSGENAIWORKHOURSASSI0PRG
+3,電腦與數學,Computer and Mathematical Occupations,RPSGENAITSOCC3,RPSGENAIWORKHOURSASSIAUMZ
+4,建築與工程,Architecture and Engineering Occupations,RPSGENAITSOCC4,RPSGENAIWORKHOURSASSI8M6D
+5,生命、物理與社會科學,"Life, Physical, and Social Science Occupations",RPSGENAITSOCC5,RPSGENAIWORKHOURSASSIKHJL
+6,社區與社會服務,Community and Social Service Occupations,RPSGENAITSOCC6,RPSGENAIWORKHOURSASSIKMAU
+7,法律,Legal Occupations,RPSGENAITSOCC7,RPSGENAIWORKHOURSASSI4FMQ
+8,教育與圖書館,Educational Instruction and Library Occupations,RPSGENAITSOCC8,RPSGENAIWORKHOURSASSITJ7A
+9,藝術、設計、娛樂、體育與媒體,"Arts, Design, Entertainment, Sports, and Media Occupations",RPSGENAITSOCC9,RPSGENAIWORKHOURSASSICFZR
+10,醫療專業與技術,Healthcare Practitioners and Technical Occupations,RPSGENAITSOCC10,RPSGENAIWORKHOURSASSI8T60
+11,醫療支援,Healthcare Support Occupations,RPSGENAITSOCC11,RPSGENAIWORKHOURSASSI0H33
+12,保安服務,Protective Service Occupations,RPSGENAITSOCC12,RPSGENAIWORKHOURSASSIQ8Z0
+13,餐飲,Food Preparation and Serving Related Occupations,RPSGENAITSOCC13,RPSGENAIWORKHOURSASSI0IX8
+14,建物清潔與維護,Building and Grounds Cleaning and Maintenance Occupations,RPSGENAITSOCC14,RPSGENAIWORKHOURSASSI3OSJ
+15,個人照護與服務,Personal Care and Service Occupations,RPSGENAITSOCC15,RPSGENAIWORKHOURSASSIKV9V
+16,銷售,Sales and Related Occupations,RPSGENAITSOCC16,RPSGENAIWORKHOURSASSIS78B
+17,辦公與行政支援,Office and Administrative Support Occupations,RPSGENAITSOCC17,RPSGENAIWORKHOURSASSIGBH8
+18,農林漁,"Farming, Fishing, and Forestry Occupations",RPSGENAITSOCC18,RPSGENAIWORKHOURSASSIKVLE
+19,營建與採礦,Construction and Extraction Occupations,RPSGENAITSOCC19,RPSGENAIWORKHOURSASSIM78R
+20,安裝維修,"Installation, Maintenance, and Repair Occupations",RPSGENAITSOCC20,RPSGENAIWORKHOURSASSI0Q6O
+21,生產,Production Occupations,RPSGENAITSOCC21,RPSGENAIWORKHOURSASSILCIA
+22,運輸與物料搬運,Transportation and Material Moving Occupations,RPSGENAITSOCC22,RPSGENAIWORKHOURSASSILTUI

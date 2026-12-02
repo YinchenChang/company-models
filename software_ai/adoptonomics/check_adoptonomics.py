@@ -44,7 +44,7 @@ def name(n):
 
 
 # (3)
-ok(name("CHK_NG") == 0 and name("CHK_Total") >= 17, f"Checks 頁：{name('CHK_Total')} 項，NG {name('CHK_NG')}")
+ok(name("CHK_NG") == 0 and name("CHK_Total") >= 20, f"Checks 頁：{name('CHK_Total')} 項，NG {name('CHK_NG')}")
 
 # (4) 獨立重算
 def rd(f):
@@ -120,6 +120,9 @@ def ref(spec):
         return tv(i, p)
     if k == "NUM":
         return float(rest)
+    if k == "BAS":
+        i, p = rest.split(":")
+        return next(float(b["值"]) for b in rd("ai_rev_basket.csv") if b["id"] == i and b["季末"] == p)
     v = I[rest]["值"] if k == "IN" else PREV[rest]
     return eval(v[1:], {}, dict(B)) if v.startswith("=") else float(v)
 
@@ -165,6 +168,33 @@ close(name("OUT_ConMoneyMax"), max(cell[("消費", "金")]), "消費 × 金額�
 close(name("OUT_ConMoneyN"), len(cell[("消費", "金")]), "消費 × 金額：指標數")
 close(name("OUT_PerFirm"), kx["V_MENLO"] / kx["V_RAMP"], "每家付費企業支出年化倍數")
 ok(name("OUT_EntMoneyMinAlt") <= name("OUT_EntMoneyMin") and name("OUT_TokMism") > 0, "敏感度列與 token 列有值")
+
+# (4c) Basket：由 ai_rev_basket.csv 獨立重算
+BAS = sorted(rd("ai_rev_basket.csv"), key=lambda b: (b["id"], b["季末"]))
+MONEY = {"ARR", "年化營收", "合約值ACV", "新簽約", "季營收"}
+byq = {}
+for i, b in enumerate(BAS):
+    p = BAS[i - 1] if i and BAS[i - 1]["id"] == b["id"] else None
+    if not p or b["計量類型"] not in MONEY or p["單位"] != b["單位"] or tuple(map(int, p["季末"].split("-"))) < (2024, 12):
+        continue
+    if b["同源"] == "是" or b["納入彙總"] != "是":
+        continue
+    n = months(b["季末"], p["季末"])
+    x = (float(b["值"]) / float(p["值"])) ** (12 / n)
+    q = x / (gwat(b["季末"]) / gwat(p["季末"])) ** (12 / n)
+    y, m = map(int, b["季末"].split("-"))
+    byq.setdefault(f"{y}Q{(m + 2) // 3}", []).append(q)
+lq = max(byq)
+close(name("OUT_BasketLastQMism"), statistics.median(byq[lq]), f"Basket 最近一季（{lq}）錯配比中位數")
+close(name("OUT_BasketLastQN"), len(byq[lq]), "Basket 最近一季序列數")
+lat = {}
+for b in BAS:
+    if b["納入彙總"] == "是" and b["同源"] != "是" and (b["計量類型"] in MONEY | {"營收占比"}) and (b["分母值"] or b["計量類型"] == "營收占比"):
+        sh = float(b["值"]) if b["計量類型"] == "營收占比" else float(b["值"]) / float(b["分母值"]) * 100
+        if b["company"] not in lat or b["季末"] > lat[b["company"]][0]:
+            lat[b["company"]] = (b["季末"], sh)
+close(name("OUT_BasketShareMed"), statistics.median(v for _, v in lat.values()), "Basket 最新占比中位數（每家一個）")
+close(name("OUT_BasketN"), len(lat), "Basket 有分母的公司數")
 
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]
