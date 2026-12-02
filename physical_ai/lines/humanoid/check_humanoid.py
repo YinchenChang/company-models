@@ -61,6 +61,18 @@ def main():
                 v = d.cell(r, j).value
                 if not isinstance(v, (int, float)) or v < 0 or v > 1:
                     fails.append((code, j, v))
+    # v0.4：絲杠需求＝出貨 × 每台支數（情境）× 採用比例；旋轉關節 14 個的敏感度＝諧波需求 × 14 ÷ 16
+    dv = {d.cell(r, 1).value: [d.cell(r, j).value for j in (3, 4, 5)] for r in range(5, d.max_row + 1) if d.cell(r, 1).value}
+    for y in range(2026, 2036):
+        for j in range(3):
+            exp = dv[f"SHIP_{y}"][j] * dv["Q_PRS_SCN"][j] * dv[f"SCREW_ADOPT_{y}"][j]
+            if abs(dv[f"SCREW_UNITS_{y}"][j] - exp) > 1e-6 * max(1, exp):
+                fails.append((f"SCREW_UNITS_{y}", j, dv[f"SCREW_UNITS_{y}"][j], exp))
+            exp = dv[f"HARM_UNITS_{y}"][j] * dv["Q_ROTARY"][0] / dv["Q_ROTARY"][1]
+            if abs(dv[f"HARM_UNITS_ROT14_{y}"][j] - exp) > 1e-6 * max(1, exp):
+                fails.append((f"HARM_UNITS_ROT14_{y}", j, dv[f"HARM_UNITS_ROT14_{y}"][j], exp))
+    if dv["Q_PRS_SCN"] != [10, 14, 14]:
+        fails.append(("Q_PRS_SCN", dv["Q_PRS_SCN"]))
     print("\n下游取數（代號｜低｜基準｜高｜單位）")
     for r in range(5, d.max_row + 1):
         if d.cell(r, 1).value and d.cell(r, 4).value is not None:
