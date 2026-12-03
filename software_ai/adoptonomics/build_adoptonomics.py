@@ -752,7 +752,7 @@ TSR = s.table("觀測值", ["ID", "序列", "期間", "值", "單位", "標記",
 s = Sheet("Gaps", [34, 50, 22, 12, 50])
 s.title("Gaps｜缺口、沒查的題目、重判條件")
 s.table("優先補的缺口（v0.2 更新）", ["缺口", "缺的輸入", "性質", "優先", "下一步"], [
-    ["季頻 AI 營收籃子的覆蓋", "每季有可比序列的公司只有一到三家；Microsoft 2026-09 季未更新 Copilot 席位（CFO：本季不揭露）、Accenture 於 FY26Q1 法說宣布該季為最後一次單獨揭露、Datadog 2025Q4 未揭露占比（公司未宣布停止）；HubSpot、Intuit 只揭露客戶數（已入表，不計金額速度），Atlassian 只揭露用戶數（未入表），SAP 只揭露含 AI 的訂單占比", "部分沒找到、部分分不出來（公司不揭露）", "一", "每季財報後補新一季；把已揭露 AI ARR 的公司加進來；Salesforce FY27Q3（2026-12-02 發布）與 Adobe FY26Q4（12 月中）待補"],
+    ["季頻 AI 營收籃子的覆蓋", "每季有可比序列的公司只有一到三家；Microsoft 2026-09 季未更新 Copilot 席位（CFO：本季不揭露）、Salesforce FY27Q3（2026-10 季）新聞稿與法說都未揭露 Agentforce ARR 與 Agentforce＋Data 360 ARR（改報 Agentic Work Units 7.2 billion〔口徑擴大、前兩季重述〕與 AI 產品 bookings 年增 180%）、Accenture 於 FY26Q1 法說宣布該季為最後一次單獨揭露、Datadog 2025Q4 未揭露占比（公司未宣布停止）；HubSpot、Intuit 只揭露客戶數（已入表，不計金額速度），Atlassian 只揭露用戶數（未入表），SAP 只揭露含 AI 的訂單占比", "部分沒找到、部分分不出來（公司不揭露）", "一", "每季財報後補新一季；把已揭露 AI ARR 的公司加進來；Salesforce FY27Q3（2026-12-02 發布）與 Adobe FY26Q4（12 月中）待補"],
     ["籃子來源的殘餘查證", "第二輪逐列對原文約 70 個數字相符；未查：Accenture 2025-02 AI 營收、HubSpot 其餘列、Intuit 2025-10；Workday FY27Q2 只有第三方逐字稿", "沒查（都不進彙總）", "三", "下次財報季補"],
     ["企業金額的獨立路徑", "不靠供應商自報的企業 AI 支出；軟體與 IT 支出分母", "沒找到", "二", "Ramp 每員工支出 × 企業數與員工數"],
     ["替代面：淨留存率覆蓋", "Salesforce、ServiceNow、Adobe、SAP 等不揭露淨留存率；IT 服務公司只有 Accenture、Cognizant 有可比年度", "分不出來（不揭露）", "二", "改看續約率、席位數揭露與 IT 服務每人營收；替代風險軸已於 v0.3 逐家分級（Axis 頁附一）"],
