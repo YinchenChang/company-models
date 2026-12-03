@@ -112,7 +112,7 @@ jobs:
       - name: 重建 ${{ matrix.slug }}
         env:
           TOKENOMICS_DIR: /tmp/tokenomics
-          JOBS: '2'
+          JOBS: '1'   # 部分建置腳本在指定 LibreOffice 設定檔時只允許並行 1
         run: |
           S=${{ matrix.slug }}; mkdir -p /tmp/out
           git -c core.quotepath=false ls-files "software_ai/$S/dist/*.xlsx" | grep -v '_待刪除' | head -1 > /tmp/out/xlsx_path.txt

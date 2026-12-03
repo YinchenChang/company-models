@@ -14,6 +14,7 @@ python3 $P/build_cloudflare.py
 # 舊版移到 dist/_待刪除/：必須是 git 上的原始檔（不是重建的複本），且不留新版號的複本；既有的（v0.1）不動
 mkdir -p $P/dist/_待刪除
 for f in 20261202_Cloudflare個股模型_v0.2.xlsx 20261202_Cloudflare個股模型_v0.2.html; do
+  [ -e "$P/dist/$f" ] || continue          # 已在 _待刪除/（v0.3 合併後即是如此；每週換價重建時不需再搬）
   git show "origin/main:$P/dist/$f" > "$P/dist/_待刪除/$f" 2>/dev/null || git show "HEAD:$P/dist/$f" > "$P/dist/_待刪除/$f"
   rm -f "$P/dist/$f"
 done
