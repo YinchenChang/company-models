@@ -28,7 +28,7 @@ def write_trend_xlsx(path: str, layer: str, base_file: str, charts: list[dict], 
         ("規格", "repo YinchenChang/company-models docs/plan/nomics趨勢圖規格.md"),
         ("讀法", "Trend_Charts＝每張圖一列（標題、讀數、圖說）；Trend＝圖上每一點一列（值、性質、標記、來源）。網頁只讀這兩張表，不做計算。"),
         ("性質", "實績＝已公布（實線）；自揭＝公司自揭、無第二來源（空心點）；基準＝本庫基準（虛線）；區間低／區間高＝輸入區間（色帶）；參照＝第三方（灰線）。"),
-        ("限制", "本檔不含公式，不是基準；基準值以基準活頁簿為準。基準列由 build_trend 從基準活頁簿抄出，check_trend --verify 逐點對回。"),
+        ("限制", "本檔不含公式，不是基準；基準值以基準活頁簿為準。基準列由本層 build_trend.py 從基準活頁簿抄出，build_trend.py --verify 逐點對回。"),
     ]
     for n in notes or []:
         rows.append(("說明", n))
