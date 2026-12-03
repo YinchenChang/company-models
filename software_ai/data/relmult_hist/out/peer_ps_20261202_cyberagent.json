@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-02",
+ "source": "data/relmult_hist/peer_ps.d/20261202/cyberagent.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "cyberagent": {
+   "ticker": "CYBERAGENT",
+   "own_ps": 0.6962,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.0929,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "LYCORP": 1.677,
+      "NAVER": 1.8731,
+      "KAKAO": 1.6376,
+      "META": 6.8513,
+      "PINS": 2.6249,
+      "TTD": 2.3127
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 4.79,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.5630688935281837,
+     "note": ""
+    }
+   }
+  }
+ }
+}

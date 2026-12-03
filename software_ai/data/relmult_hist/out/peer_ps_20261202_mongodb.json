@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-02",
+ "source": "data/relmult_hist/peer_ps.d/20261202/mongodb.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "mongodb": {
+   "ticker": "MDB",
+   "own_ps": 7.8415,
+   "groups": {
+    "all": {
+     "peer_median_ps": 15.8691,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SNOW": 19.3752,
+      "DDOG": 15.8691,
+      "NET": 43.2717,
+      "DT": 6.5167,
+      "ESTC": 4.5485
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 18.7,
+      "n_peers": 5
+     },
+     "change_vs_db": -0.15138502673796794,
+     "note": ""
+    }
+   }
+  }
+ }
+}
