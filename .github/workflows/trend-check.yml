@@ -1,0 +1,46 @@
+name: trend-check
+
+# nomics 網頁開頭趨勢圖（docs/plan/nomics趨勢圖規格.md）：共用程式自我測試；各層趨勢活頁簿 check_trend 0 ERROR；
+# 各層 build_trend.py --verify 把趨勢活頁簿逐點對回基準活頁簿與來源模型檔（基準升版而趨勢活頁簿沒重產時會失敗）。
+on:
+  pull_request:
+    paths:
+      - "tools/trend_charts/**"
+      - "wattonomics/trend/**"
+      - "wattonomics/model/**"
+      - "wattonomics/explorer/**"
+      - "siliconomics/trend/**"
+      - "siliconomics/model/**"
+      - "siliconomics/tools/build_html.py"
+      - ".github/workflows/trend-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl
+      - name: 共用程式自我測試
+        run: python3 tools/trend_charts/test_trend.py
+      - name: check_trend 與 --verify（Wattonomics、Siliconomics）
+        run: |
+          set -e
+          for L in wattonomics siliconomics; do
+            X="$L/trend/$(head -1 $L/trend/CURRENT)"
+            python3 tools/trend_charts/check_trend.py "$X"
+            python3 $L/trend/build_trend.py --verify
+          done
+      - name: 兩頁可建置且含趨勢帶
+        run: |
+          set -e
+          python3 siliconomics/tools/build_html.py /tmp/sil.html
+          WV=$(head -1 wattonomics/model/CURRENT | sed -nE 's/.*_v([0-9.]+)\.xlsx$/\1/p')
+          python3 wattonomics/explorer/build_page.py "wattonomics/data/explorer_v$WV.json" /tmp/wat.html
+          grep -q 'id=.trend-band.' /tmp/sil.html
+          grep -q 'id=.trend-band.' /tmp/wat.html
