@@ -16,6 +16,8 @@ ROWMAP="$WD/rowmap.json" python3 $D/build_datadog.py "$WD/raw.xlsx" --sens "$SJ"
 mkdir -p "$WD/out" $D/dist
 LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$WD/lo --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "$D/dist/$OUTNAME"
+# Excel 具名範圍相容（Gemini S01-747-01、G-T07）：像儲存格位址的名稱前加底線；只改名稱與公式文字，數值不變
+python3 tools/model_governance/excel_names.py --fix "$D/dist/$OUTNAME"
 python3 $D/check_datadog.py "$D/dist/$OUTNAME"
 python3 tools/in_layout/check_in_layout.py "$D/dist/$OUTNAME"
 python3 tools/sens_coverage/check_sens_coverage.py "$D/dist/$OUTNAME" --require-keycol

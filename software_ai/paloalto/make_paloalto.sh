@@ -6,6 +6,8 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; cd "$ROOT"
 P=software_ai/paloalto
 python3 $P/build_paloalto.py
 OUT="$P/dist/20261124_Palo Alto Networks個股模型_v0.2.2.xlsx"
+# Excel 具名範圍相容（Gemini S01-747-01、G-T07）：像儲存格位址的名稱前加底線；只改名稱與公式文字，數值不變
+python3 tools/model_governance/excel_names.py --fix "$OUT"
 python3 $P/gen_html_json.py "$OUT" $P/html.json
 python3 tools/segment_check/check_segments.py $P
 python3 tools/in_layout/check_in_layout.py "$OUT"
