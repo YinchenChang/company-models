@@ -90,7 +90,7 @@
    "code": "RECRUIT"
   },
   "salesforce": {
-   "make": "make_v03.sh",
+   "make": "make_v04.sh",
    "code": "CRM"
   },
   "samsungsds": {
