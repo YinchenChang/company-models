@@ -1,9 +1,9 @@
 {
  "version": "v22.0",
  "excel": "20261105_Tokenomics_v22.0.xlsx",
- "date": "2026-11-06",
- "head": "4a13ba4",
- "master": "4a13ba4",
+ "date": "2026-12-03",
+ "head": "3aa3782",
+ "master": "3aa3782",
  "on_master": true,
  "pages": [
   {
@@ -61,5 +61,6 @@
    "title": "治理：來源、L1 與檢查",
    "file": "governance.html"
   }
- ]
+ ],
+ "trend": "20261203_Tokenomics_Trend_v22.0-t1.xlsx"
 }
