@@ -127,7 +127,7 @@ jobs:
           set -e
           cp "/tmp/swai_wpx/$S/build.log" /tmp/out/build.log || true
           if [ "$rc" -ne 0 ]; then echo FAIL > /tmp/out/status.txt; else echo OK > /tmp/out/status.txt; fi
-          if [ "$rc" -eq 0 ]; then python3 software_ai/data/tools/weekly/px_diff.py /tmp/old.xlsx "$X" --json /tmp/out/px_diff.json | tee /tmp/out/px_diff.txt; fi
+          if [ "$rc" -eq 0 ]; then HL=$(python3 -c "import json,sys;ms=json.load(open('software_ai/map/data/models_extract.json',encoding='utf-8'))['models'];ms=ms.values() if isinstance(ms,dict) else ms;m=[x for x in ms if x['folder']==sys.argv[1]][0];print(','.join(str((m.get(k) or {}).get('value')) for k in ('price','dcf','comp','tp','upside')))" "$S"); python3 software_ai/data/tools/weekly/px_diff.py /tmp/old.xlsx "$X" --headline "$HL" --json /tmp/out/px_diff.json | tee /tmp/out/px_diff.txt; fi
           git ls-files -m -o --exclude-standard -z -- "software_ai/$S" | tar czf /tmp/out/files.tgz --null -T -
           # 這一家（與它的上游）以外不應有任何變動（資料檔除外）
           git status --porcelain -- . ":!software_ai/$S" ':!software_ai/data' | tee /tmp/out/outside.txt

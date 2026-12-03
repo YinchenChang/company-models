@@ -10,7 +10,7 @@ N=software_ai/crowdstrike; SCR="${TMPDIR:-/tmp}/scratch/crowdstrike"; mkdir -p $
 if [ "${SENS:-0}" = "1" ]; then
   python3 $N/build_crowdstrike.py > /dev/null
   python3 $N/build_crowdstrike.py --reverse > /dev/null
-  python3 $N/impact_v03.py > /dev/null      # 影響拆解（讀 dist/_待刪除/ 內的前一版成品；第一次建置已把它搬進去），寫 data/impact_v03.json
+  [ "${WEEKLY_PX:-0}" = 1 ] || python3 $N/impact_v03.py > /dev/null      # 影響拆解（讀 dist/_待刪除/ 內的前一版成品；第一次建置已把它搬進去），寫 data/impact_v03.json
   python3 $N/build_crowdstrike.py
 else
   python3 $N/build_crowdstrike.py --quick

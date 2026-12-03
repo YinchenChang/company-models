@@ -207,7 +207,7 @@ _spec = importlib.util.spec_from_file_location("swai_px", os.path.join(_HERE, ".
 PX = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(PX)
 _c = PX.close("PLTR"); _rf = PX.rf("US")
 PX_DATE = _c["date"]; PX_FILE = os.path.basename(PX.CLOSES_FILE); RF_FILE = os.path.basename(PX.PARAMS_FILE)
-assert _c["currency"] == "USD" and _rf["date"] == PX_DATE, (_c, _rf)
+assert _c["currency"] == "USD", _c          # rf 日期可早於現價日（每週換價只換價格；成品 Recon 會標逾期）
 f("mkt.px", "PLTR 收盤價", _c["close"], "US$", PX_DATE, "普通股收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/{PX_FILE}｜{_c['source']}", "Verified", d="2026-12-03")
 f("mkt.beta.y", "原始 β：Yahoo Finance「Beta (5Y Monthly)」", 1.60, "x", "頁面當日（日期未載）", "資料商計算", "https://finance.yahoo.com/quote/PLTR/key-statistics｜Yahoo Finance 關鍵統計頁", "Interested-party", "資料商計算值，無交易誘因；基準指數與日期未載")
 f("mkt.beta.s", "原始 β：StockAnalysis「Beta (5Y)」", 1.61, "x", "2026-11-13 收盤", "資料商計算", "https://stockanalysis.com/stocks/pltr/statistics/｜StockAnalysis 統計頁（更新 2026-11-14）", "Interested-party", "資料商計算值，無交易誘因")
@@ -245,10 +245,10 @@ for tk, nm, grp, evs, g3, dt, url in PEERS:
     PSL[tk] = (_rows[-1][0], float(_rows[-1][5]), _rows[-1][1])
     f(f"peer.{tk}.ps", f"{nm}（{tk}）P/S（市值÷TTM 營收；共用庫最近一季）", PSL[tk][1], "x", f"季末 {PSL[tk][0]}（財季實際期末 {PSL[tk][2]}）", "software_ai/data/relmult_hist/%s.csv 最近一季；Derived：市值÷TTM 營收（StockAnalysis 季度比率頁）" % tk, f"software_ai/data/relmult_hist/{tk}.csv", "Derived")
 PS13 = {}   # 同業現價 P/S（G14：2026-12-02 現價日；變數名沿用，成品文字寫檔名與日期）
-PSF = "peer_ps_20261202_palantir.json"
+PSF = f"peer_ps_{PX.DATE}_palantir.json"   # 最新一份資料檔（每週換價時自動跟到）
 _pj = json.load(open(os.path.join(_HERE, "..", "..", "data", "relmult_hist", "out", PSF), encoding="utf-8"))
 _allg = _pj["companies"]["palantir"]["groups"]["all"]
-_pcsv = {r["代號"]: r for r in csv.DictReader(open(os.path.join(_HERE, "..", "..", "data", "relmult_hist", "peer_ps.d", "20261202", "palantir.csv"), encoding="utf-8-sig"))}
+_pcsv = {r["代號"]: r for r in csv.DictReader(open(os.path.join(_HERE, "..", "..", "data", "relmult_hist", "peer_ps.d", PX.DATE, "palantir.csv"), encoding="utf-8-sig"))}
 PS_TTMQ = {}
 for tk, nm, grp, evs, g3, dt, url in PEERS:
     PS13[tk] = (_pcsv[tk]["價格日"], float(_allg["peers"][tk])); PS_TTMQ[tk] = _pcsv[tk]["TTM 營收季末"][:10]

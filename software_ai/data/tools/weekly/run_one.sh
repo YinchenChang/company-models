@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"; cd "$ROOT"
 S=${1:?需要公司資料夾}; BASE=${2:-/tmp/swai_wpx}; W="$BASE/$S"
 MK=$(python3 -c "import json,sys;print(json.load(open('software_ai/data/tools/weekly/targets.json',encoding='utf-8'))['targets'][sys.argv[1]]['make'])" "$S") || exit 2
 rm -rf "$W"; mkdir -p "$W/wd" "$W/tmp" "$W/lo"
-export PYTHONDONTWRITEBYTECODE=1 SENS=1 KREQ=1 REV=1 DECOMP=0 JOBS=${JOBS:-1}
+export PYTHONDONTWRITEBYTECODE=1 SENS=1 KREQ=1 REV=1 DECOMP=0 WEEKLY_PX=1 JOBS=${JOBS:-1}
 export WD="$W/wd" TMPDIR="$W/tmp" LO_PROFILE="$W/lo" LO="$W/lo" LOPROF="$W/lo" SWAI_LO_PROFILE="$W/lo" ZS_SCRATCH="$W/zs"
 [ -n "${TOKENOMICS_DIR:-}" ] && export TOKENOMICS="$TOKENOMICS_DIR"
 bash "software_ai/$S/$MK" > "$W/build.log" 2>&1; rc=$?

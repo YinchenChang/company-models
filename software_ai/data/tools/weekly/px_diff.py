@@ -39,7 +39,7 @@ def fmts(v):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("old"); ap.add_argument("new"); ap.add_argument("--json"); ap.add_argument("--max", type=int, default=40)
+    ap = argparse.ArgumentParser(); ap.add_argument("old"); ap.add_argument("new"); ap.add_argument("--json"); ap.add_argument("--max", type=int, default=40); ap.add_argument("--headline", help="只用這些舊的頭條數字比對（逗號分隔：現價、DCF、Comparable、加權目標價、上檔空間）")
     A = ap.parse_args()
     O, N = load(A.old), load(A.new)
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
@@ -52,9 +52,15 @@ def main():
     str_same = {k: O[k] for k in O if k in N and isinstance(O[k], str) and O[k] == N[k] and len(O[k]) >= 8}
     # 舊數字 → 寫法；排除新舊寫法相同者（四捨五入後看不出差別）
     tokens = {}
-    for k, (o, n) in changed.items():
-        for t in fmts(o) - fmts(n):
-            tokens.setdefault(t, []).append(k)
+    if A.headline:
+        for x in A.headline.split(","):
+            if x.strip() not in ("", "None"):
+                for t in fmts(float(x)):
+                    tokens.setdefault(t, []).append(("headline", x))
+    else:
+        for k, (o, n) in changed.items():
+            for t in fmts(o) - fmts(n):
+                tokens.setdefault(t, []).append(k)
     cands = []
     for k, txt in str_same.items():
         hit = sorted({t for t in tokens if re.search(r"(?<![0-9.,])" + re.escape(t) + r"(?![0-9])", txt)}, key=len, reverse=True)
