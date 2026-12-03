@@ -153,7 +153,7 @@ def rows():
     a("FY2027 資本支出指引（不含使用權資產）", 49500, "百萬日圓", "FY2027", "公司指引", "H1P", "Interested-party", "管理層指引", "p.41")
     a("FY2027 折舊攤銷指引（不含使用權資產）", 40600, "百萬日圓", "FY2027", "公司指引", "H1P", "Interested-party", "管理層指引", "p.41")
     a("現價（%s 收盤；v0.3 基準）" % _PXC["date"], _PXC["close"], "日圓", _PXC["date"], "software_ai/data/px/closes_%s.csv 代號 NRI（Yahoo Finance 4307.T 日線收盤；單一來源）" % PX.DATE, "PXF", "Verified")
-    a("美元兌日圓（%s 收盤；v0.3 取代公司 1H27 平均匯率）" % _FXC["date"], _FXC["rate"], "日圓／美元", _FXC["date"], "software_ai/data/px/closes_%s.csv 代號 FX_USDJPY" % PX.DATE, "PXF", "Verified")
+    a("美元兌日圓（%s 收盤；只作對照，不進模型）" % _FXC["date"], _FXC["rate"], "日圓／美元", _FXC["date"], "software_ai/data/px/closes_%s.csv 代號 FX_USDJPY" % PX.DATE, "PXF", "Verified")
     a("現價（2026-11-13 收盤；v0.2 基準，對照）", 6012, "日圓", "2026-11-13", "TSE 收盤；第二來源（Traders Web）；11-09 收盤 6,056 兩來源互證", "TRD", "Verified")
     a("現價（2026-11-09 收盤；v0.1 基準，對照）", 6056, "日圓", "2026-11-09", "TSE 收盤（StockAnalysis；與 Traders Web 互證）", "SA", "Verified")
     a("評價日收盤（2026-09-30）", 4952, "日圓", "2026-09-30", "TSE 收盤", "YH", "Verified")

@@ -56,6 +56,7 @@ PR4 = "Q4 FY26 財報新聞稿（8-K 2026-03-02）" + U + "000162828026013199/md
 PR24 = "Q4 FY24 財報新聞稿（8-K 2024-03-07）" + U + "000144181624000045/mdb-13124xex991xrelease.htm"
 PR23 = "Q4 FY23 財報新聞稿（8-K 2023-03-08）" + U + "000144181623000023/mdb-013123xex991xrelease.htm"
 IDAY = "Investor Day 簡報（8-K 2026-09-29）" + U + "000162828026063850/publishablecopy-mongodbi.htm"
+BS_DATE = "2026-10-31"   # 資產負債表日（Q3 FY27 10-Q／新聞稿；與 In 頁現金、債務、股數來源同一份）
 PXSRC = "software_ai/data/px/closes_" + PX.DATE + ".csv（MDB；" + PXC["source"] + "）"
 SAS = "StockAnalysis MDB statistics 頁（頁面日 2026-11-06 快取；非交易所資料）https://stockanalysis.com/stocks/mdb/statistics/"
 YHB = "Yahoo Finance MDB 報價頁（5Y Monthly beta 1.75；頁面約 2026-10-29；非交易所資料）https://finance.yahoo.com/quote/MDB/key-statistics/"
@@ -643,7 +644,7 @@ vrow("ewt", "股權權重", "=w_e")
 vrow("wacc", "WACC", "=wacc")
 vrow("ronic", "RONIC（＝WACC＋利差）", "=ronic")
 vrow("g", "永續成長率", "=g_tv")
-V.cell(VR["ndh"], 1, "淨現金（2026-07-31；US$M）").font = BOLD
+V.cell(VR["ndh"], 1, f"淨現金（{BS_DATE}；US$M）").font = BOLD
 vrow("cashx", "現金、約當現金與投資", "=cash_v")
 vrow("ndebt", "債務（無）＋融資租賃負債", "=debt_v+lease_v")
 vrow("netcash", "淨現金（負值＝淨債務）", "=dcf_nc")
@@ -653,7 +654,7 @@ V.cell(VR["sumh"], 1, "DCF 彙總（三情境）").font = BOLD
 for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['sumh']}"] = lab
 vrow("pvx", "明確期 FCFF 現值（US$M）"); vrow("tvpv", "永續價值現值（US$M）"); vrow("ev", "企業價值 EV（US$M）"); vrow("eq", "股權價值（EV＋淨現金；US$M）")
 vrow("vps0", "每股價值（評價日；US$）"); vrow("dcf12", "DCF 情境目標價（12 個月後＝每股價值×(1+ke)−股利；US$）"); vrow("tvsh", "永續價值占 EV 比例")
-V.cell(VR["ch"], 1, "Comparable（同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 稀釋股數；P/S 為股權口徑，不加淨現金；MongoDB 無非控制權益（10-Q 2026-07-31 資產負債表無此列），故不扣；原則 G6、G7、G8）").font = BOLD
+V.cell(VR["ch"], 1, "Comparable（同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 稀釋股數；P/S 為股權口徑，不加淨現金；MongoDB 無非控制權益（10-Q " + BS_DATE + " 資產負債表無此列），故不扣；原則 G6、G7、G8）").font = BOLD
 vrow("ntm", "目標時點 TTM 營收（FY2027 與 FY2028 依日數加權；US$M）"); vrow("mult", "套用 P/S（同業現價中位×rel_mult）"); vrow("eqc", "Comparable 股權價值（US$M）"); vrow("comp12", "Comparable 情境目標價（US$；P/S 已是股權口徑，不加淨現金）")
 V.cell(VR["scenh"], 1, "情境權重與加權").font = BOLD
 vrow("wa", "情境權重 A／B／C", None, f"={wr('A')}", f"={wr('B')}", f"={wr('C')}")

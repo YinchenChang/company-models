@@ -635,7 +635,7 @@ def build(out, ov=None, sens=None, kreq=None):
     vr("tpcomp", "Comparable 目標價（同業 P/S 中位數法；情境加權）", "=" + "+".join(f"tp_w{s}*{c}{cmpr['cmpps']}" for s, c in zip(SC, "BCD")), "0.00")
     vr("tp", "目標價（DCF 與 Comparable 加權）", f"=w_dcf*B{VR['tpdcf']}+(1-w_dcf)*B{VR['tpcomp']}", "0.00", fe=tf("DCF 權重 ", ("w_dcf", "0%"), "、Comparable ", ("1-w_dcf", "0%")))
     vr("px", "現價", "=px", "0.00", fe=tf("股價基準日 ", ("px_date", "yyyy-mm-dd"), " 收盤價：全批統一收盤檔（ADBE；Yahoo Finance 日線，未還原股利；檔名見 In 頁 px 列）；v0.1 為 234.79（2026-11-27，Fox Business 與 StockAnalysis 兩處同值）；交易所官方收盤價未取得"))
-    vr("cons", "賣方平均目標價（只作對照）", "=c_tp", "0.00", fe="TickFlow 2026-11-16，49 位；只作對照")
+    vr("cons", "賣方平均目標價（只作對照）", "=c_tp", "0.00", fe="StockAnalysis（S&P Global）2026-10-13，39 位（同 In 頁 c_tp 來源）；只作對照，資料日已逾期")
     vr("up", "上檔空間：加權目標價", f"=B{VR['tp']}/px-1", "+0.0%;-0.0%")
     vr("upc", "上檔空間：Comparable 目標價", f"=B{VR['tpcomp']}/px-1", "+0.0%;-0.0%")
     vr("updcf", "上檔空間：DCF 目標價", f"=B{VR['tpdcf']}/px-1", "+0.0%;-0.0%")

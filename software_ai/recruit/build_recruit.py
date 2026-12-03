@@ -291,7 +291,7 @@ BETA_BLUME = 0.67 * float(fv("beta_sa")) + 0.33   # 單一來源：此式為 β 
 inp("beta", "β（Blume 調整：0.67 × 原始 β ＋ 0.33；原始 β 為資料商單一來源 5 年）", "倍", 0.8, BETA_BLUME, 1.2, "Interested-party", f"原始 β {float(fv('beta_sa')):.2f}（stockanalysis.com 統計頁 2026-10-23，口徑未揭露；第二來源未取得）× 0.67 ＋ 0.33 ＝ {BETA_BLUME:.3f}；Blume 係數為 DCF 規格慣例（單一來源，記於本列與 README）", "單一來源（未取得第二來源），區間 0.8–1.2 為 Assumed；原始 β 0.99 與調整後 0.993 差異極小", "0.000")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%（敏感度 4–6%）", "", "0.0%")
 inp("kd", "稅前負債成本", "%", 0.005, 0.012, 0.025, "Assumed", "有息負債僅租賃負債與微量借款（占資本約 0.7%），權重近零；未逐筆查證利率", "", "0.0%")
-inp("g_tv", "永續成長率", "%", 0.01, 0.02, 0.03, "Assumed", "標準規格預設 3%；日本名目成長與 JGB 10 年 2.70% 下改用 2%（偏離標準，見 README）；公司約 4 成營收為美元計價", "", "0.0%")
+inp("g_tv", "永續成長率", "%", 0.01, 0.02, 0.03, "Assumed", f"標準規格預設 3%；日本名目成長與 JGB 10 年 {RFC['value'] * 100:.2f}% 下改用 2%（偏離標準，見 README）；公司約 4 成營收為美元計價", "", "0.0%")
 RB_ = lambda k_: f"software_ai/data/relmult_hist/out/recruit.json groups.{GN[k_]}（base_source：{RMSEG[k_]['base_source']}；有效點 P/S {RMSEG[k_]['valid_points']['ps']}、PSG {RMSEG[k_]['valid_points']['psg']}）"
 _REL_NOTE = "三分部同取 1.00（G3 第 4 條退路；README 複製規則 (4)「分部間不同質者該分部 rel_mult 取 1.00」）。JSON 為「Recruit 全公司」對各分部同業的歷史相對值：全公司含低利潤 Staffing（HR Technology 占約七成 EBITDA+S），套到高利潤的 HR Technology 等於把 Staffing 的稀釋重複扣一次，套到 Staffing 則重複計入 HR Technology 溢價；分部層級的歷史相對倍數無資料。區間 0.7–1.5 為 Assumed，Sens 另列『全公司對分部加權同業的歷史中位 %.3f 乘在加總上』與『各分部取工具輸出讀數』兩個對照案"
 inp("rel_hrt", "HR Technology 相對倍數 rel_mult（取 1.00）", "倍", 0.7, 1.0, 1.5, "Assumed", f"工具輸出讀數（對照，不採用）：P/S 讀數 {RMSEG['hrt']['ps_reading']:.3f}，見 Peers 頁", _REL_NOTE % CO_MED, "0.000")

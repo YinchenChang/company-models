@@ -27,10 +27,8 @@ PXC = PX.close("SNOW"); PXRF = PX.rf("US")
 PS_DATE = "20261202" if F_MKT else "20261113"
 _pp = "peer_ps_20261202_snowflake.json" if F_MKT else "peer_ps_20261113.json"
 PPJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", _pp), encoding="utf-8"))
-if STEP == "new": shutil.copy(os.path.join(HERE, "../data/relmult_hist/out", _pp), os.path.join(HERE, "data", _pp))
 PPS = PPJ["companies"]["snowflake"]; PPG = PPS["groups"]["all"]
 RMJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out/snowflake.json"), encoding="utf-8"))
-if STEP == "new": shutil.copy(os.path.join(HERE, "../data/relmult_hist/out/snowflake.json"), os.path.join(HERE, "data/relmult_snowflake.json"))
 RMG = RMJ["groups"]["all"]
 TK = json.load(open(os.path.join(HERE, "data/tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
 TKI = TK["items"]
@@ -103,7 +101,7 @@ else:
         add(f"cv{_t}_cap", f"可轉債 {_t} 組 capped call 上限價（無此組）", "US$/股", None, 820.30, None, D0, Q2Q)
 _NP = len(PPG["peers"])
 add("peer_ps", "同業中位 P/S（主腿；現價日市值÷TTM 營收；Val 頁表）", "倍", None, "=Val!$B$@@PSMED@@", None, DE, "讀 software_ai/data/relmult_hist/out/" + _pp + "（價格日 " + PPJ["as_of"] + "；Derived）：" + str(_NP) + " 家同業" + ("（CRWD 缺值已排除）" if PPG.get("missing") else "全部有值") + "；逾期者：" + ("、".join(PPG["stale"]) if PPG["stale"] else "無") + "；Sens 對照案＝資料庫最近一季（" + PPG["db_last_quarter"]["q"] + "）中位 " + str(PPG["db_last_quarter"]["median"]))
-add("rel_mult", "相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PSG 兩讀數幾何平均）", "倍", "=Val!$B$@@RELLO@@", "=Val!$B$@@RELM@@", "=Val!$B$@@RELHI@@", DE, "讀 software_ai/data/relmult_hist/out/snowflake.json（" + RMJ["generated"] + " 產生，" + RMJ["method_version"][:2] + "；副本 data/relmult_snowflake.json）：base_source＝" + RMJ["base_source"] + "；低／高＝sens.low／sens.high（近 20 個財季 PS 與 PSG 相對值的區間）；Comparable 倍數為前瞻 P/S，與庫內 TTM P/S 相對值同為 P/S 口徑，直接套用")
+add("rel_mult", "相對倍數 rel_mult（本公司 P/S 相對同業中位數；共用庫 geo_base：PS 與 PSG 兩讀數幾何平均）", "倍", "=Val!$B$@@RELLO@@", "=Val!$B$@@RELM@@", "=Val!$B$@@RELHI@@", DE, "讀 software_ai/data/relmult_hist/out/snowflake.json（" + RMJ["generated"] + " 產生，" + RMJ["method_version"][:2] + "）：base_source＝" + RMJ["base_source"] + "；低／高＝sens.low／sens.high（近 20 個財季 PS 與 PSG 相對值的區間）；Comparable 倍數為前瞻 P/S，與庫內 TTM P/S 相對值同為 P/S 口徑，直接套用")
 add("opx_a", "非 GAAP 營業費用：固定部分（US$M；營業費用＝固定＋變動×營收）", "US$M", 500, "=Q!$B$@@OPXA@@", 1000, DE, "Q 頁迴歸（FY2022–FY2027 實績）：最近三點（FY2025、FY2026、LTM 至 " + ("Q3" if F_PL else "Q2") + " FY27）的截距，原則 G3 第 1 條；「全期持平」（固定 0、變動＝最近四季營業費用率）為 Sens 下緣案例")
 add("opx_v", "非 GAAP 營業費用：變動部分（每增加 1 美元營收增加的營業費用）", "比例", 0.40, "=Q!$B$@@OPXV@@", "=Q!$B$@@OPXV6@@", DE, "Q 頁迴歸：最近三點斜率；低案 0.40 較強規模經濟（假設）；高案＝六點全樣本斜率（Q 頁 opxv6；較弱的規模經濟）")
 add("sbc_a", "股票薪酬：固定部分（US$M；股票薪酬＝固定＋變動×營收）", "US$M", 800, "=Q!$B$@@SBCA@@", 1500, DE, "Q 頁迴歸：最近三點截距；「全期持平」（占營收比固定為最近四季）為 Sens 下緣案例")

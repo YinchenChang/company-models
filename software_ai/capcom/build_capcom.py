@@ -198,7 +198,7 @@ inp("rm_gr", "成長比（本公司年增 ÷ 同業中位年增）", "倍", None
 inp("rm_div", "兩讀數分歧度（|PS 讀數 − PSG 讀數| ÷ PS 讀數；divergence_gt_30pct＝" + str(RM["divergence_gt_30pct"]) + "）", "比率", None, RM["divergence"], None, "Derived", RMSRC, "超過 30% 要在 README 與 HTML 寫原因")
 inp("sbc_ab", "SBC 加回對照：股票薪酬占營收（未找到；取員工股份給付權利攤提的上界近似 0.1%）", "比率", 0.0, 0.001, 0.003, "Assumed", "股票薪酬未單獨揭露；員工股份給付權利餘額 0.388 十億日圓（約 FY2026 營收 0.2%，為餘額非年費用）；低＝無（公司稱不重大者）；高＝0.3%（同 sbc_r 高案）", "只用於 Val 的對照列與落差分解；不進加權目標價；區間影響見 Recon 第 5 節")
 PPSRC = f"software_ai/data/relmult_hist/out/{PPF}（companies.capcom；Derived：{PXDS} 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_{PX.DATE}.csv）"
-TTMQ = {"NINTENDO": "TTM 營收季末 2026-09-30", "KONAMI": "TTM 營收 576,810 百萬日圓疑偏高（比 6-30 季表 TTM 526,237 高 9.6%，共用檔標「輸入值疑誤」；照實使用，P/S 可能高估）", "SQUAREENIX": "TTM 營收季末 2026-06-30（9-30 季未收錄）",
+TTMQ = {"NINTENDO": "TTM 營收季末 2026-09-30", "KONAMI": "TTM 營收 576,810 百萬日圓疑偏高（比 6-30 季表 TTM 526,237 高 9.6%，共用檔標「輸入值疑誤」；照實使用，P/S 可能低估）", "SQUAREENIX": "TTM 營收季末 2026-06-30（9-30 季未收錄）",
         "BANDAINAMCO": "TTM 營收季末 2026-06-30（9-30 季未收錄）", "KOEITECMO": "TTM 營收季末 2026-06-30（9-30 季未收錄）", "NEXON": "TTM 營收季末 2026-06-30 附近（共用檔：股數為推定、沿用）", "TTWO": "TTM 營收口徑與季表加總不一致（共用檔備註，原因未查明；沿用概覽頁）"}
 for key, nm, tk in (("nint", "任天堂", "NINTENDO"), ("kona", "Konami", "KONAMI"), ("sqex", "Square Enix", "SQUAREENIX"), ("bnam", "Bandai Namco", "BANDAINAMCO"),
                     ("koei", "Koei Tecmo", "KOEITECMO"), ("nexo", "Nexon", "NEXON"), ("ttwo", "Take-Two", "TTWO")):
@@ -431,7 +431,7 @@ vr("tvsh", "終值占 EV", *v3(lambda s: f'=IF({CC(s)}{VR["ev"]}>0,{CC(s)}{VR["p
 vr("eq", "股權價值＝EV（下限 0）＋現金＋投資有價證券 − 租賃 − 借款 − 非控制權益 − 未付中間股利", *v3(lambda s: f"={CC(s)}{VR['evu']}+cash_0+sec_0-fin_lease-debt_0-mi_0-div_pay"), fmt="#,##0.0")
 vr("ps0", "DCF 每股價值（評價日；÷現流通股）", *v3(lambda s: f"={CC(s)}{VR['eq']}*1000/sh_now"), fmt="#,##0")
 vr("dcf", "DCF 目標價（推到目標時點、扣期間內除息股利）", *v3(lambda s: f"=MAX(0,{CC(s)}{VR['ps0']}*(1+{KE})^{YT}-(PL!{ref(s, 'dps', 2027)}-div_int)-PL!{ref(s, 'dps', 2028)}/2)"), fmt="#,##0", note="期間內除息：FY2027 期末股利（全年減中間 23）、FY2028 中間股利（以全年一半估）")
-vr("pm", "Comparable 倍數：同業 P/S 中位數（七家；TTM；任天堂、Square Enix、Bandai Namco、Koei Tecmo 價格日逾期）×相對倍數 rel_mult（cm_adj）", "=ps_med*cm_adj", fmt="0.00", note="P/S 為股權口徑（不加淨現金、不扣債務；非控制權益 0.014 只扣一次）；與 PS／PSG 相對值同口徑（G6）")
+vr("pm", "Comparable 倍數：同業 P/S 中位數（七家；TTM；價格日皆 " + PXDS + "，逾期 " + str(PPG["n_stale"]) + " 家）×相對倍數 rel_mult（cm_adj）", "=ps_med*cm_adj", fmt="0.00", note="P/S 為股權口徑（不加淨現金、不扣債務；非控制權益 0.014 只扣一次）；與 PS／PSG 相對值同口徑（G6）")
 vr("f_ttm", "TTM 權重 f（目標時點 TTM 中 FY2028 的占比＝(目標時點−2027-03-31)÷365）", "=(tp_date-DATE(2027,3,31))/365", fmt="0.000")
 vr("ttm", "目標時點 TTM 營收（FY2027E 與 FY2028E 依日數加權；目標時點＝tp_date）", *v3(lambda s: f"=(1-$B${VR['f_ttm']})*PL!{ref(s, 'rev', 2027)}+$B${VR['f_ttm']}*PL!{ref(s, 'rev', 2028)}"), fmt="#,##0.0", note="¥B；相鄰會計年度依日數加權（G7 第 4 條）")
 vr("evc", "Comparable 股權價值＝P/S 倍數×目標時點 TTM 營收 − 非控制權益（只扣一次）", *v3(lambda s: f"=$B${VR['pm']}*{CC(s)}{VR['ttm']}-mi_0"), fmt="#,##0.0")
@@ -452,7 +452,14 @@ vr("vrate", "估值評等（只看上檔空間；> +50%、> +25%、≥ −25%、
 vr("gate", "入不敷出判定用（基準情境 B；FY2027–FY2031 自由現金流扣股利合計，¥B）", "=CF!C%d" % GATE, fmt="#,##0.0")
 vr("gatej", "入不敷出判定", '=IF(B%d<0,"不通過","通過")' % VR["gate"], fmt="@")
 vr("rec", "投資建議（收支不足＝入不敷出且估值評等為買進以上）", '=IF(AND(B%d<0,OR(B%d="買進",B%d="強力買進")),"收支不足",B%d)' % (VR["gate"], VR["vrate"], VR["vrate"], VR["vrate"]), fmt="@")
-vr("dist", "距最近評等邊界（百分點；<5 要揭露）", "=MIN(ABS(B%d-0.5),ABS(B%d-0.25),ABS(B%d+0.25),ABS(B%d+0.5))*100" % ((VR["up"],) * 4), fmt="0.0")
+_SJ = json.load(open(A.sens, encoding="utf-8")) if A.sens and os.path.exists(A.sens) else {}
+def _cond():
+    k = _SJ.get("kreq", {}); ps = _SJ.get("rel_ps_only|高", {}).get("tp"); pg = _SJ.get("rel_psg_only|低", {}).get("tp")
+    if not (k and ps and pg): return ""
+    d = lambda v, f: ("—" if v is None else f % v)
+    return ("成立條件（Sens 反解）：翻為中立需舊作目錄年增 gc_28 ≥ " + (f"{k['gc_28']['down']*100:.1f}%" if k['gc_28'].get('down') is not None else "—") + "（基準 10%）、IP 定價權 pi ≥ " + (f"{k['pi']['down']*100:+.1f}%" if k['pi'].get('down') is not None else "—") + "／年（基準 0%）或日圓兌美元 fx ≥ " + (f"{k['fx']['down']:.1f}" if k['fx'].get('down') is not None else "—") + "（基準 157）；相對倍數只用 PS 讀數加權 " + f"{ps:,.0f}" + "（中立）、只用 PSG 讀數 " + f"{pg:,.0f}" + "（放空），兩讀數落在評等兩側，維持 geo_base；重判觸發＝加權目標價達 −25% 邊界（現價×0.75）。")
+COND = _cond()
+vr("dist", "距最近評等邊界（百分點；<5 要揭露）", "=MIN(ABS(B%d-0.5),ABS(B%d-0.25),ABS(B%d+0.25),ABS(B%d+0.5))*100" % ((VR["up"],) * 4), fmt="0.0", note=COND)
 def pvab(sc):
     t = [f"sbc_ab*PL!{ref(sc, 'h2rev', 2027)}/(1+{W_})^({ST}/2)"]
     for y in range(2028, 2033): t.append(f"sbc_ab*PL!{ref(sc, 'rev', y)}/(1+{W_})^({ST}+{y - 2028}+0.5)")
@@ -655,7 +662,7 @@ rd("o4", f'"4. 收支：FY2027–FY2031 自由現金流扣股利合計 "&{T(VB("
 rd("o5", f'"5. 成本側：開發投資額 FY2026A "&{T(PBR("rd", 2026), "#,##0.0")}&" → FY2030E "&{T(PBR("rd", 2030), "#,##0.0")}&" 十億日圓（情境 B）；開發人員 FY2026 末 3,011 人。公司稱 AI 效率『需時間量化』，節省幅度為 Assumed。"')
 rd("hero", f'"加權目標價 "&{T(VB("tp"))}&" 日圓，上檔空間 "&{T(VB("up"), "+0.0%;-0.0%")}&"（現價 "&{T(VB("px"))}&"，"&TEXT(px_date,"yyyy-mm-dd")&" 收盤）；DCF "&{T(VB("tpdcf"))}&"、Comparable "&{T(VB("tpcomp"))}&"。上半期實績強（營收 +49%、營業利益 +55%），但模型不向指引或上半期外推；結論依賴舊作目錄成長與單價無趨勢。"')
 rd("diag", f'"發布前合理性診斷（G3）：DCF 目標價 ÷ 現價 "&{T(VB("tpdcf")+"/"+VB("px"), "0.00")}&" 倍（"&IF(AND({VB("tpdcf")}/{VB("px")}>=0.25,{VB("tpdcf")}/{VB("px")}<=4),"在 0.25–4 倍內","超出 0.25–4 倍，須診斷")&"）；EV "&IF(Val!C{VR["ev"]}>0,"為正","為負")&"；評等 "&{VB("vrate")}&IF(OR({VB("vrate")}="強力買進",{VB("vrate")}="強力放空"),"，須診斷","，非強力評等")&"；FY2027E 營收較公司指引 "&TEXT({PBR("rev", 2027)}/{fv("guid.rev27") / 1000}-1,"+0.0%;-0.0%")&"、營業利益較指引 "&TEXT({PBR("oi", 2027)}/{fv("guid.oi27") / 1000}-1,"+0.0%;-0.0%")&"（門檻 10%："&IF(OR(ABS({PBR("rev", 2027)}/{fv("guid.rev27") / 1000}-1)>0.1,ABS({PBR("oi", 2027)}/{fv("guid.oi27") / 1000}-1)>0.1),"超出，須診斷","未超出")&"）。診斷結論：Comparable（P/S 主腿）"&{T(VB("tpcomp"))}&" 日圓，DCF "&{T(VB("tpdcf"))}&" 日圓，落差 "&{T(VB("gap"))}&" 日圓；Comparable P/S "&{T(VB("pm"), "0.00")}&" 倍（同業中位 "&TEXT(ps_med,"0.00")&" × rel_mult "&TEXT(cm_adj,"0.00")&"）、DCF 隱含 P/S "&{T(VB("mdcf"), "0.00")}&" 倍，WACC "&TEXT({VB("wacc")},"0.0%")&"（日圓名目 rf "&TEXT(rf,"0.00%")&" 加低 Beta "&TEXT(beta,"0.00")&"）；兩法落差主要來自倍數與折現率口徑，屬估值方法間的經濟判斷，非建模錯誤。"')
-rd("dist", f'IF({VB("dist")}<5,"評等距最近邊界僅 "&{T(VB("dist"), "0.0")}&" 個百分點，目標價小幅變動即翻轉評等。","評等距最近邊界 "&{T(VB("dist"), "0.0")}&" 個百分點。")')
+rd("dist", f'IF({VB("dist")}<5,"評等距最近邊界僅 "&{T(VB("dist"), "0.0")}&" 個百分點（加權目標價再 "&TEXT(IF({VB("up")}<0,0.75*{VB("px")},1.25*{VB("px")})-{VB("tp")},"+#,##0;-#,##0")&" 日圓即翻轉評等）。{COND}","評等距最近邊界 "&{T(VB("dist"), "0.0")}&" 個百分點。")')
 rd("drv", f'"驅動：Digital Contents 營收＝(數位本數×數位單價＋實體本數×實體單價)＋手遊；本數＝新作＋舊作目錄，單價隨匯率傳導、IP 定價權與 AI 單價侵蝕；其他三分部＝上半期實績＋下半期估，之後年增；合計＝合併營收（核對列歷史差 1–2 百萬日圓為公司揭露值四捨五入）。成本＝開發人員×每人成本×AI 節省轉入（扣仕掛品增加）＋其他營業成本率×營收＋銷管費率×營收。"')
 rd("ver", f'"{VER}（{VDATE}，G14 12 月全批更新）：(1) 現價、rf 改讀 data/tools/px.py（現價 {PXDS} 收盤 "&TEXT(px,"#,##0")&" 日圓，v0.1 為 2026-11-27 的 4,321；rf 日本 10 年期 "&TEXT(rf,"0.000%")&"，v0.1 為 2.704%）；(2) 同業 P/S 改讀 peer_ps_{PX.DATE}_capcom.json（七家皆 {PXDS} 價格日，中位 "&TEXT(ps_med,"0.00")&"，v0.1 為 4.80）；(3) 相對倍數沿用方法 v2（geo_base "&TEXT(cm_adj,"0.00")&"，與 v0.1 同）；(4) 終值折現年數已量測：與評價日到 FY2032 年底的年數相同（Val 頁 pvtv 列為評價日後第一欄長度＋5 年），不修改；(5) 截至 {PXDS} 無新季度實績（最近實績季仍為 FY2027 上半期＝2026-09-30；第 3 季要到 2026-12-31 才結束）；(6) 匯率 fx／fx_26 是公司半期平均假設，維持原定義不隨即期匯率更換。承前：評價日 2026-09-30、Beta 本公司兩來源 Blume 調整後取中位、DCF 評價日後第一欄用下半期模型損益、Comparable 非控制權益只扣一次、情境 EV 下限 0（G9）、DCF 股票薪酬加回對照列不進加權目標價。本版未做先驗；未做 Meta 的算力、自用 AI 讀法 2、Wattonomics、三層協調（不適用：非算力公司、非 Siliconomics 覆蓋）。"')
 rd("rm1", f'"相對倍數與 Comparable 口徑（G6）：rel_mult＝"&TEXT(cm_adj,"0.00")&"（PS 與 PSG 兩讀數幾何平均，來源 relmult_hist/out/capcom.json，Derived）。Comparable 主腿：同業 P/S 中位 "&TEXT(ps_med,"0.00")&"（七家，"&TEXT(px_date,"yyyy-mm-dd")&" 價格日；對照案資料庫季末中位 "&TEXT(ps_db,"0.00")&"）× rel_mult "&TEXT(cm_adj,"0.00")&" ＝ "&TEXT({VB("pm")},"0.00")&" 倍，乘目標時點 TTM 營收（FY2027E 與 FY2028E 依日數加權）、扣非控制權益後 ÷ 評價日稀釋股數。本公司現行 P/S "&TEXT(ps_cp,"0.00")&"，為同業中位的 "&TEXT(ps_cp/ps_med,"0.00")&" 倍。Sens 另列同業 P/S＝資料庫最近一季中位案、ps_only "&TEXT(rm_ps,"0.00")&"、psg_only "&TEXT(rm_psg,"0.00")&"、sens.low、sens.high。盈餘型倍數（P/E、EV/EBIT）同業資料未取得，未作對照列。"')

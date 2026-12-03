@@ -697,7 +697,7 @@ for nm, key, tk in PSPEERS:
 vrow("ps_med", f"同業中位 P/S（價格日 {PS_ASOF}；{len(PS_ROWS)} 家；非該日者標逾期）", [f"=IF(ps_ovr>0,ps_ovr,MEDIAN(" + ",".join(f"B{x}" for x in PS_ROWS) + "))"], "0.00", "G14：市值÷最新 TTM 營收；ps_ovr＝0 時為六家中位；Sens 對照案改為資料庫最近一季中位")
 vrow("ps_q", "同業 P/S 價格日", [dt.datetime.strptime(PS_ASOF, "%Y-%m-%d")], "yyyy-mm-dd")
 vrow("ps_db", "對照：資料庫最近一季同業中位 P/S（季末值）", ["=ps_med_db"], "0.00", f"季末 {DB_LQ['q']}；v0.2／v0.2.1 採用過；本版只作 Sens 對照")
-vrow("ps_app", "APP 自身 P/S（同一季末；只作對照）", ["=ps_app"], "0.00")
+vrow("ps_app", f"APP 自身 P/S（{PXC['date']} 現價；只作對照）", ["=ps_app"], "0.00")
 vrow("ps_ratio", "本公司現行 P/S ÷ 同業中位 P/S", ["=B{0}/B{1}".format(VR["ps_app"], VR["ps_med"])], "0.00", "與採用的相對倍數（geo_base）並看；PS 讀數取近 20 季中位")
 vrow("ps_rerate", "隱含重估：若 APP P/S 回到同業中位數的價格變動", ["=B{0}/B{1}-1".format(VR["ps_med"], VR["ps_app"])], "+0.0%;-0.0%;0.0%", "只作展示；不進目標價")
 _vr[0] += 1

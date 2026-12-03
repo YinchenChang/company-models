@@ -94,7 +94,7 @@ add("rg", "AI 前每工時價格與組合成長", "比例/年", 0.010, 0.025, 0.
 add("a26", "AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）", "比例", 0.0, 0.02, 0.05, AS, "公司稱 AI 驅動交付 H1 效益約 70 億日圓、H2 預期為 2–3 倍（Q&A 口述，Interested-party）；約占 Service 營業成本 0.1%，故起點取 2%（假設）")
 add("n26", "AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）", "比例", 0.0, 0.015, 0.04, AS, "Uvance 營收 FY2025 709.3B（Interested-party）為公司定義的服務組合、含舊工作轉型，不得當作 AI 增量；起點假設")
 add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.0 IF_TaskLen 第 5 項（8 小時；長程 Coding agent）；快照 data/tokenomics_snapshot_v22.0.json")
-add("fx", "匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）", "¥/US$", 140, FXC["rate"], 165, D0, "software_ai/data/px/%s 代號 FX_USDJPY（%s；Yahoo Finance JPY=X 日線收盤；不影響營收，只影響推論成本換算，且推論成本占營收極小）" % (PXF, FXC["date"]))
+add("fx", "匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）", "¥/US$", 140, 150, 165, AS, "未找到來源（不影響營收；只影響推論成本換算，且推論成本占營收極小）；假設，G14 不改。對照：%s 即期 %.2f（software_ai/data/px/%s 代號 FX_USDJPY），只作說明、不進模型" % (FXC["date"], FXC["rate"], PXF))
 add("cps", "每成功任務推論成本（US$；Sol 層級市場價；Terra 為低、Astra 為高）", "US$/件", CPS_USD["Terra"], CPS_USD["Sol"], CPS_USD["Astra"], AN,
     "Tokenomics v22.0：任務 5 每次嘗試 token（新鮮 200,400／快取 1,263,600／decode 30,000；IF_TaskTok*）× 層級有效牌價（IF_PriceFresh／Cached／Out）÷ 成功率（IF_TaskSucc）；公司未揭露 token 量與代理任務量；選哪一層屬類比。高端＝只動成本一邊的上界")
 add("px_dec", "每件推論成本逐年變動（FY2027 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")

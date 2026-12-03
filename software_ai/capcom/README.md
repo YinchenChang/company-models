@@ -4,7 +4,7 @@
 - 官方報告分部＝Digital Contents、Arcade Operations、Amusement Equipments、Other；新作、舊作目錄、手遊為 Digital Contents 之下的命題子列（新作與舊作目錄為隱含拆分，公司未揭露各自營收）。
 - 本版未做先驗。不適用：Meta 的算力、自用 AI 讀法 2、Wattonomics、三層協調（Capcom 不自建 AI 算力，非 Siliconomics 覆蓋）。
 - 建置：`bash software_ai/capcom/make_v02.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；多代理同機時設 `WD`、`LO_PROFILE`，並 `JOBS=1`）；研究包 `data/research_capcom.md`、事實總帳 `data/facts_capcom.csv`；Tokenomics 快照 `data/tokenomics_snapshot_v22.0.json`（v22.0，只讀 IF_ 名稱）；相對倍數 `software_ai/data/relmult_hist/companies.d/capcom.json`（讀 `out/capcom.json`，方法 v2）、同業 P/S `out/peer_ps_20261202_capcom.json`（由 `peer_ps.d/20261202/capcom.csv` 產生）；現價、rf 讀 `software_ai/data/tools/px.py`（`data/px/closes_20261202.csv`、`data/market_params_20261202.json`）。
-- 成品：`dist/20261203_Capcom個股模型_v0.2.xlsx`、`.html`；舊版（v0.1、sens_v01.json）在 `dist/_待刪除/`（git 原始檔）。
+- 成品：`dist/20261203_Capcom個股模型_v0.2.xlsx`、`.html`；舊版 v0.1 在 `dist/_待刪除/`、舊 `sens_v01.json` 在 `data/_待刪除/`（皆 git 原始檔）。
 
 ## 版本表
 <!-- version-table: dist/_待刪除/20261129_Capcom個股模型_v0.1.xlsx｜dist/20261203_Capcom個股模型_v0.2.xlsx -->
