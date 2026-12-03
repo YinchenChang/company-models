@@ -107,7 +107,7 @@ jobs:
       - name: 安裝
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
           git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
       - name: 重建 ${{ matrix.slug }}
         env:
@@ -150,7 +150,7 @@ jobs:
       - name: 安裝
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
       - name: 套用各家成品（失敗者沿用上週）
         run: |
           cp software_ai/map/data/models_extract.json /tmp/old_extract.json
