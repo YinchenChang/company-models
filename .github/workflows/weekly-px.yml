@@ -119,6 +119,7 @@ jobs:
           python3 markets/invest_map/extract_models.py
           python3 markets/invest_map/build_xlsx.py
           python3 markets/invest_map/build_html.py
+          python3 tools/weekly_px/prune_map_dist.py   # dist 只留現行版（S01-729-01）
       - name: 獨立核對
         run: |
           python3 tools/weekly_px/verify.py || { echo "::error::核對未過，本週不推 main、不發布（屬模型或流程錯誤，需人工處理）"; exit 1; }
@@ -134,7 +135,8 @@ jobs:
           git commit -m "每週換價 ${d%%-*}：收盤 $(tail -n +2 markets/prices/closes_latest.csv | cut -d, -f3 | sort | tail -1)（tools/weekly_px）" || { echo "無變動"; exit 0; }
           git push origin "weekly-px/$d"
           if [ "${{ github.event.inputs.publish || 'yes' }}" = "yes" ]; then
-            git fetch origin main --depth=1
+            # 兩邊都是淺層歷史時 rebase 找不到共同祖先；加深到 50 層讓本次 checkout 的提交出現在 main 歷史中（S01-729-03）
+            git fetch origin main --depth=50
             git rebase origin/main
             git push origin "HEAD:main"
           fi
