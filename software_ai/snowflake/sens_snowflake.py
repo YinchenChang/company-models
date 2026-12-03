@@ -18,6 +18,7 @@ WD = tempfile.mkdtemp(prefix="snsens_", dir=os.path.join(tempfile.gettempdir(), 
 
 
 def recalc(path, prof):
+    prof = os.environ.get("LO_PROFILE") or prof   # 環境變數 LO_PROFILE：整支腳本共用一個 LibreOffice 設定檔（多個代理同時建置時避免共用；並行數須為 1）
     out = os.path.join(os.path.dirname(path), "out")
     os.makedirs(out, exist_ok=True)
     subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", out, path],
@@ -38,7 +39,7 @@ def run_case(i, sets, prof):
 # In 頁 D／E／F 有公式（標準版 DCF 列、迴歸導出列）：以整本重算後的數值為準
 b0 = os.path.join(WD, "base"); os.makedirs(b0, exist_ok=True)
 shutil.copy(RAW, os.path.join(b0, "case.xlsx"))
-subprocess.run(["soffice", f"-env:UserInstallation=file://{os.path.join(WD, 'lo0')}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", os.path.join(b0, "out"), os.path.join(b0, "case.xlsx")],
+subprocess.run(["soffice", f"-env:UserInstallation=file://{os.environ.get('LO_PROFILE') or os.path.join(WD, 'lo0')}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", os.path.join(b0, "out"), os.path.join(b0, "case.xlsx")],
                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
 wbv = openpyxl.load_workbook(os.path.join(b0, "out", "case.xlsx"), data_only=True)
 ws = wbv["In"]; QV = wbv["Q"]; RS = rm["RS"]
@@ -83,7 +84,8 @@ if KREQ:
 cases = []  # (key, side, sets, setting, label)
 NOTE = {("g_px", "高"): "｜上界：只動成本端價格，售價不聯動", ("g_px", "低"): "｜只動成本端價格，售價不聯動", ("U_tier", "低"): "｜路由到較便宜模型",
         ("U_tier", "高"): "｜路由到較貴模型", ("ext_on", "低"): "｜撤回延伸期＝v0.2.3 口徑（終值接 FY2032 年底）", ("sbc_conv", "低"): "｜只加延伸期、股票薪酬占營收不收斂（維持 FY2032 占比）",
-        ("sbc_term", "低"): "｜終值期股票薪酬占營收收斂到區間下緣", ("sbc_term", "高"): "｜終值期股票薪酬占營收收斂到區間上緣", ("ext_cx", "低"): "｜延伸期資本支出占營收維持 FY2032 比率、不走向 c37", ("sbc_reg", "高"): "｜延伸期股票薪酬沿公司自身迴歸延伸、不向同業收斂", ("sbc_sp", "高"): "｜收斂目標分情境：A 8%、B 11.5%、C 15%", ("sbc_cash", "高"): "｜占比下降部分一半改發現金薪酬（non-GAAP 利益率隨之下降）"}
+        ("sbc_term", "低"): "｜終值期股票薪酬占營收收斂到區間下緣", ("sbc_term", "高"): "｜終值期股票薪酬占營收收斂到區間上緣", ("ext_cx", "低"): "｜延伸期資本支出占營收維持 FY2032 比率、不走向 c37", ("sbc_reg", "高"): "｜延伸期股票薪酬沿公司自身迴歸延伸、不向同業收斂", ("sbc_sp", "高"): "｜收斂目標分情境：A 8%、B 11.5%、C 15%", ("sbc_cash", "高"): "｜占比下降部分一半改發現金薪酬（non-GAAP 利益率隨之下降）",
+        ("ptx_on", "低"): "｜不扣雇主薪資稅＝v0.2.4 以前的股票薪酬口徑（EBIT 漏掉這筆現金稅）", ("ptx", "低"): "｜雇主薪資稅占營收取低值", ("ptx", "高"): "｜雇主薪資稅占營收取高值（非 GAAP 調節表與現金流量表 SBC 之差，上界讀數）"}
 for k, r in IR.items():
     if k in ("px_date",): continue
     e, d, f = ws.cell(r, 5).value, ws.cell(r, 4).value, ws.cell(r, 6).value

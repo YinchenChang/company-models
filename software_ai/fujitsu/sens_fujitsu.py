@@ -23,7 +23,7 @@ for k, r in IR.items():
             lab = ws.cell(r, 2).value + ("（上界：只動成本一邊）" if k == "cps" and side == "高" else "")
             cases.append(dict(key=k, side=side, label=lab, setting=f"{k}＝{v:g}（基準 {e:g}）", sets=[(k, v)]))
 # G5 第 1 條：歷史相對倍數 ps_only／psg_only（psg_only 缺：PSG 有效點不足；sens.low／high 已是 cm_adj 的低高端）
-_rm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relmult_hist_fujitsu.json"), encoding="utf-8"))
+_rm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "relmult_hist", "out", "fujitsu.json"), encoding="utf-8"))
 for _k, _lab in (("ps_only", "只用 PS 讀數"), ("psg_only", "只用 PSG 讀數")):
     if _rm["sens"].get(_k) is not None:
         cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}（Comparable 倍數調整係數 cm_adj）", setting=f"cm_adj＝{_rm['sens'][_k]:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _rm["sens"][_k])]))
@@ -37,8 +37,10 @@ if "cps" in IR:
                       sets=[("cps", cps_hi), ("a26", base["a26"] * 0.5)] + [(k, base[k] * 0.5) for k in a_keys]))
     cases.append(dict(key="joint:route_terra", side="模型組合", label="模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）", setting=f"cps＝{cps_lo:g}；a26、a32_A/B/C 各乘 1.25",
                       sets=[("cps", cps_lo), ("a26", base["a26"] * 1.25)] + [(k, base[k] * 1.25) for k in a_keys]))
-os.makedirs(os.path.join(tempfile.gettempdir(), "scratch", SLUG), exist_ok=True)
-WD = tempfile.mkdtemp(prefix=f"{SLUG}sens_", dir=os.path.join(tempfile.gettempdir(), "scratch", SLUG))
+# 暫存與 LibreOffice 設定檔位置：環境變數 SENS_WD 指定（多個建置同時進行時不共用設定檔）；未指定時用系統暫存目錄
+_base = os.environ.get("SENS_WD") or os.path.join(tempfile.gettempdir(), "scratch", SLUG)
+os.makedirs(_base, exist_ok=True)
+WD = tempfile.mkdtemp(prefix=f"{SLUG}sens_", dir=_base)
 
 
 def recalc(path, prof):

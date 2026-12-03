@@ -10,6 +10,7 @@ rm = json.load(open(RM, encoding="utf-8")); IR, VR = rm["IR"], rm["VR"]
 os.makedirs(os.path.join(tempfile.gettempdir(), "scratch", "nec"), exist_ok=True)
 WD = tempfile.mkdtemp(prefix="sens_", dir=os.path.join(tempfile.gettempdir(), "scratch", "nec"))
 def recalc(path, prof):
+    prof = os.environ.get("LO_PROFILE") or prof   # G14：多代理同時建置時指定專屬設定檔（JOBS=1 時單一設定檔）
     out = os.path.join(os.path.dirname(path), "out"); os.makedirs(out, exist_ok=True)
     subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", out, path],
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
@@ -39,7 +40,9 @@ cases.append(([("tk_tier", 3), ("inf_mult", 50)] + [("ret_" + x, min(1.0, rets[x
 cases.append(([("tk_tier", 1), ("inf_mult", 1)] + [("ret_" + x, rets[x] - 0.05) for x in "ABC"], "低", "tk_tier,inf_mult,ret_A,ret_B,ret_C", "模型組合路由到便宜模型：推論成本取低端（最低層級、額外倍數 1），客戶同步要求分享（價格保留率各情境 −5 個百分點）", "聯動低"))
 _HD = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "relmult_hist", "out")
 _g = json.load(open(os.path.join(_HD, "nec.json"), encoding="utf-8"))["sens"]
-_pj = json.load(open(os.path.join(_HD, "peer_ps_20261127_nec.json"), encoding="utf-8"))["companies"]["nec"]
+import importlib.util
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(_HD, "..", "..", "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+_pj = json.load(open(os.path.join(_HD, "peer_ps_%s_nec.json" % PX.DATE), encoding="utf-8"))["companies"]["nec"]
 _pdb = _pj["groups"]["all"]["db_last_quarter"]["median"]
 _cur = _pj["own_ps"] / _pj["groups"]["all"]["peer_median_ps"]
 cases.append(([("ps_med", _pdb)], "基準", "ps_med", "同業 P/S＝資料庫最近一季中位（對照）", f"ps_med＝{_pdb:.4g}（資料庫 2026-06-30）"))

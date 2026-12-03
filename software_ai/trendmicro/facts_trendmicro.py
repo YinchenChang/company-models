@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """趨勢科技（4704）事實總帳：產生 data/facts_trendmicro.csv 與 data/facts_trendmicro.json（建置腳本讀 json）。
 每列：id、指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因。標記只用 Verified／Interested-party／Analogy／Assumed／Derived。
-金額單位：百萬日圓（除非另註）。擷取日一律 2026-11-16（本代理讀取日）。
+金額單位：百萬日圓（除非另註）。擷取日預設 2026-11-16（v0.1–v0.2.1 讀取日）；v0.3（2026-12-03）新增或更新的列自帶擷取日 2026-12-03。
+現價、匯率、rf 不再讀本檔（v0.3 起讀 software_ai/data/tools/px.py 的 closes／market_params 檔）。
 用法：python3 software_ai/trendmicro/facts_trendmicro.py
 """
 import csv, json, os
@@ -15,6 +16,7 @@ AR23 = U + "annual-report-fiscal-year-2023.pdf"
 R_Q4 = "https://newsroom.trendmicro.com/2026-02-18-Trend-Micro-Reports-Earnings-Results-for-Q4-2025-and-FY-2025"
 R_Q1 = "https://newsroom.trendmicro.com/2026-05-14-Trend-Micro-Reports-Earnings-Results-for-Q1-2026"
 R_Q2 = "https://newsroom.trendmicro.com/2026-08-13-Trend-Micro-Reports-Earnings-Results-for-Q2-2026"
+TD_Q3 = "https://www2.jpx.co.jp/disc/47040/140120261110571239.pdf"  # 2026年12月期 第3四半期決算短信〔日本基準〕(連結)，2026-11-12 提出（TDnet）
 R_Q3 = "https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html"
 CALL3 = "https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947"
 SA_IS = "https://stockanalysis.com/quote/tyo/4704/financials/income-statement/"
@@ -32,8 +34,8 @@ IV = "公司自揭 KPI／管理層說法：有為自身辯護、呈現成長的�
 IV_SV = "賣方預估：賣方有維持客戶關係與評等立場的誘因；資料商轉載"
 
 F = []
-def f(i, metric, val, unit, period, basis, src, tag, inc=""):
-    F.append(dict(id=i, metric=metric, value=val, unit=unit, period=period, basis=basis, source=src, date=D, tag=tag, incentive=inc))
+def f(i, metric, val, unit, period, basis, src, tag, inc="", d=None):
+    F.append(dict(id=i, metric=metric, value=val, unit=unit, period=period, basis=basis, source=src, date=d or D, tag=tag, incentive=inc))
 
 # ---- 合併損益（日本會計準則；12 月制）----
 for fy, rev, ar in ((2021, 190359, SA_IS + "（與 " + ENV_O + " 二源一致；法定申報原文未讀）"), (2022, 223795, AR25 + " p.4 事業成績表"), (2023, 248691, AR25 + " p.4"),
@@ -75,7 +77,7 @@ for rn, v, yy in (("Japan", 44184, 0.007), ("Americas", 29059, 0.075), ("Europe"
     f(f"seg.{rn}.h1fy2026", f"分部營收：{rn}", v, "百萬日圓", "2026H1（1–6 月累計）", f"所在地別報告分部；年增 {yy:.1%}", GYO + "（資料商轉載短信；法定申報原文未讀）", "Verified")
 
 # ---- 季度合併 ----
-for q, rev, oi, ni, src in (("2025Q4", 73230, 13303, 7580, R_Q4), ("2026Q1", 73856, 15558, 11775, R_Q1), ("2026Q2", 74739, 6233, 3455, R_Q2), ("2026Q3", 75300, 13200, 8600, R_Q3 + "（新聞稿以十億日圓一位小數表達：75.3／13.2／8.6）")):
+for q, rev, oi, ni, src in (("2025Q4", 73230, 13303, 7580, R_Q4), ("2026Q1", 73856, 15558, 11775, R_Q1), ("2026Q2", 74739, 6233, 3455, R_Q2), ("2026Q3", 75317, 13231, 8609, TD_Q3 + "（決算短信 3Q 累計 223,913／35,023／23,839 減 H1 累計 148,596／21,792／15,230；Derived；v0.2.1 為新聞稿四捨五入值 75.3／13.2／8.6）")):
     f(f"rev.{q}", "合併營收", rev, "百萬日圓", q, "J-GAAP 合併；季度", src, "Verified")
     f(f"oi.{q}", "營業利益", oi, "百萬日圓", q, "J-GAAP 合併；季度", src, "Verified")
     f(f"ni.{q}", "歸屬母公司淨利", ni, "百萬日圓", q, "J-GAAP 合併；季度", src, "Verified")
@@ -126,6 +128,14 @@ f("sev.q4", "離職相關費用（預計）", 4000, "百萬日圓", "2026Q4", "�
 f("aws.credit.q3", "AWS 抵減（Q3 雲端費用）", 11, "US$M", "2026Q3", "法說（譯稿換算日圓 1.1／1.7／1.8 十億並見，口徑未解）", CALL3, "Interested-party", IV)
 f("cash.fy25", "現金及存款", 220092, "百萬日圓", "2025-12-31", "合併資產負債表", AR25 + " p.19", "Verified")
 f("cashsec.fy25", "現金及存款＋有價證券", 231030, "百萬日圓", "2025-12-31", "資料商", SA_BS, "Verified")
+f("cash.q3", "現金及存款", 204301, "百萬日圓", "2026-09-30", "第3四半期決算短信 連結貸借対照表「現金及び預金」", TD_Q3, "Verified", d="2026-12-03")
+f("sec.q3", "有價證券（流動）", 15492, "百萬日圓", "2026-09-30", "第3四半期決算短信 連結貸借対照表「有価証券」", TD_Q3, "Verified", d="2026-12-03")
+f("cashsec.q3", "現金及存款＋有價證券", 219793, "百萬日圓", "2026-09-30", "204,301＋15,492；與 FY2025 年底同口徑（220,092＋10,938＝231,030，與短信前期欄一致）", TD_Q3, "Derived", d="2026-12-03")
+f("nci.q3", "非控制權益", 1191, "百萬日圓", "2026-09-30", "第3四半期決算短信 連結貸借対照表「非支配株主持分」（FY2025 年底 498）", TD_Q3, "Verified", d="2026-12-03")
+f("sh.out.q3", "流通股數", 129.933107, "百萬股", "2026-09-30", "期末發行 140,901,604 股減期末自己株式 10,968,497 股", TD_Q3, "Verified", d="2026-12-03")
+f("rev.9m", "合併營收（前三季累計）", 223913, "百萬日圓", "2026Q1–Q3", "J-GAAP；年增 10.4%", TD_Q3, "Verified", d="2026-12-03")
+f("oi.9m", "營業利益（前三季累計）", 35023, "百萬日圓", "2026Q1–Q3", "J-GAAP；年增 −21.2%", TD_Q3, "Verified", d="2026-12-03")
+f("ni.9m", "歸屬母公司淨利（前三季累計）", 23839, "百萬日圓", "2026Q1–Q3", "J-GAAP；年增 −11.5%", TD_Q3, "Verified", d="2026-12-03")
 f("cash.q2", "現金及存款", 219902, "百萬日圓", "2026-06-30", "短信；資料商轉載", GYO + "；" + SA_BS, "Verified")
 f("cashsec.q2", "現金及存款＋短期投資", 231363, "百萬日圓", "2026-06-30", "資料商（現金 219,902＋短期投資 11,461）", SA_BS, "Verified")
 f("defrev.fy25", "合約負債（遞延收入，流動）", 236085, "百萬日圓", "2025-12-31", "資料商", SA_BS, "Verified")
@@ -136,7 +146,7 @@ f("lease", "租賃負債", "未找到", "百萬日圓", "2026-06-30", "資料商
 f("sh.issued", "已發行股數", 140901604, "股", "2025-12-31", "", AR25 + " p.35", "Verified")
 f("sh.treasury", "庫藏股", 10221368, "股", "2025-12-31", "", AR25 + " p.35", "Verified")
 f("sh.out.fy25", "流通股數", 130680236, "股", "2025-12-31", "", AR25 + " p.6", "Verified")
-f("sh.out.now", "流通股數", 129.93, "百萬股", "2026-11-13", "資料商", SA_Q, "Verified")
+f("sh.out.now", "流通股數", 129.933107, "百萬股", "2026-09-30", "期末發行 140,901,604 股減期末自己株式 10,968,497 股（v0.2.1 為資料商 129.93，2026-11-13；兩者一致）", TD_Q3, "Verified", d="2026-12-03")
 f("div.fy25", "每股股利（FY2025 年度）", 185, "日圓", "FY2025", "股利總額 24,175 百萬；除息日 2025-12-29", AR25 + " p.35；" + SA_Q, "Verified")
 f("div.fy24", "每股股利（FY2024 年度）", 184, "日圓", "FY2024", "股利總額 24,158 百萬", AR25 + " p.35", "Verified")
 for fy, cfo, cx, da, bb in ((2021, 55267, 2156, 20894, 0), (2022, 56903, 1402, 25185, 7035), (2023, 57227, 2178, 28315, 24999), (2024, 46781, 1220, 28927, 40000)):
@@ -149,11 +159,11 @@ f("sbc", "股票薪酬費用", "未找到", "—", "FY2025", "法定申報僅見
 
 # ---- 市場資料 ----
 f("sbc.dir.fy25", "董事股票選擇權報酬（認列費用；4 名內部董事；僅董事，非合併股票薪酬）", 132, "百萬日圓", "FY2025", "事業報告董事報酬表（Stock Options 欄），註記為認列於當期費用的公允價值；合併股票薪酬仍未找到，故只作 SBC 加回的下限", AR25 + " p.11", "Verified")
-f("px", "收盤價", 7214, "日圓", "2026-11-13", "東證；Q3 財報（11-12 盤後）後 +8.32%（前日收盤 6,660）", SA_Q, "Verified")
+f("px", "收盤價（v0.2.1 舊值；v0.3 不讀此列，改讀 px.py）", 7214, "日圓", "2026-11-13", "東證；Q3 財報（11-12 盤後）後 +8.32%（前日收盤 6,660）", SA_Q, "Verified")
 f("px.prev", "收盤價", 6660, "日圓", "2026-11-12", "財報當日", CALL3 + "（譯稿標題誤標為美元）；與 11-13 +554 日圓相符", "Verified")
 f("mcap", "市值", 937340, "百萬日圓", "2026-11-13", "資料商", SA_Q, "Verified")
 f("beta.sa", "Beta（5 年）", 0.43, "—", "2026-11-13", "資料商 stockanalysis", SA_Q, "Verified")
-f("rf", "日本 10 年期公債殖利率", 0.0277, "比率", "2026-11-11", "Trading Economics", TE, "Verified")
+f("rf", "日本 10 年期公債殖利率（v0.2.1 舊值；v0.3 不讀此列，改讀 px.py）", 0.0277, "比率", "2026-11-11", "Trading Economics", TE, "Verified")
 f("cons.tp", "賣方平均目標價", 6433, "日圓", "2026-09-30 價格日（資料更新 2026-09-11）", "S&P Global 彙整 9 家；中位數 6,400、低 5,000、高 9,000；評等 2 強買、0 買、5 持有、1 賣、1 強賣；財報前，只作歷史對照", SA_F, "Interested-party", IV_SV)
 f("cons.rev26", "賣方共識營收", 298960, "百萬日圓", "FY2026", "S&P Global 彙整（家數未載；範圍 282.0–303.6 十億日圓）；財報前", SA_F, "Interested-party", IV_SV)
 f("cons.rev27", "賣方共識營收", 316690, "百萬日圓", "FY2027", "S&P Global 彙整；財報前", SA_F, "Interested-party", IV_SV)

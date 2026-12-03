@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit 個股模型 v0.1 專屬核對：無 # 錯誤、分部對帳為零、EBITDA+S 橋接為零、三情境 AI 淨效果分化、權重合計 1、Tokenomics 快照版本一致、
+"""Recruit 個股模型 v0.2 專屬核對：無 # 錯誤、分部對帳為零、EBITDA+S 橋接為零、三情境 AI 淨效果分化、權重合計 1、Tokenomics 快照版本一致、
 Excel 相容（具名範圍不像儲存格位址；公式內字串常值 ≤ 255 字元）、股數與淨現金口徑自洽。"""
 import json, os, re, sys
 import openpyxl

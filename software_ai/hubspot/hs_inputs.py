@@ -10,6 +10,30 @@ SEC = "#"
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
 TKS = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0 快照，commit 79f6b30；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
 
+# ───────── 市場輸入（工作單 G14）：一律讀資料檔，不寫死；換價時只換資料檔 ─────────
+import importlib.util
+
+_SA = os.path.dirname(HERE)                                   # software_ai/
+_sp = importlib.util.spec_from_file_location("swai_px", os.path.join(_SA, "data", "tools", "px.py"))
+PX = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(PX)
+PXD = PX.DATE                                                 # 例 20261202
+PXC = PX.close("HUBS")
+PXR = PX.rf("US")
+PPF = f"peer_ps_{PXD}_hubspot.json"
+_PPJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", PPF), encoding="utf-8"))
+PPD = _PPJ["as_of"]
+PP = _PPJ["companies"]["hubspot"]["groups"]["all"]
+PP_OWN = _PPJ["companies"]["hubspot"]["own_ps"]
+_RMJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", "hubspot.json"), encoding="utf-8"))
+RM = _RMJ["groups"]["all"]
+RM_GEN, RM_METHOD = _RMJ["generated"], _RMJ["method_version"]
+PXDATE = dt.datetime.fromisoformat(PXC["date"])
+RFDATE = dt.datetime.fromisoformat(PXR["date"])
+assert PXC["date"] == PPD, (PXC["date"], PPD)
+PP_STALE = "、".join(PP["stale"]) if PP["stale"] else "無"
+PP_N = PP["n_peers"]
+
 
 def _tk(name):
     """取 Tokenomics 快照值（陣列取任務 1＝0.1 小時任務；價格為純量或三級）"""
@@ -41,11 +65,11 @@ NOTM = "只作對照，不進模型"
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 說明, 來源誘因)
 INP = [
     (SEC, "A. 日期、現價、股數與資產負債（評價日 2026-09-30；US$M；股數百萬股）"),
-    ("data_date", "資料截止日（本版最晚一筆輸入）", "日期", None, D(2026, 11, 16), None, "Derived", "TickFlow 賣方目標價頁標示日 2026-11-16", "README 首列與 HTML 表頭分列資料截止日、成品日、股價基準日", None),
-    ("px_date", "股價基準日（現價日）", "日期", None, D(2026, 11, 13), None, "Verified", "QuiverQuant 歷史收盤價：2026-11-13（ChartRow 同值）", "2026-11-13 為最近完整交易日（11-16 為週一、收盤未取）", None),
+    ("data_date", "資料截止日（本版最晚一筆市場輸入；公司財報實績仍為 2026-11-04 公布的 Q3 2026）", "日期", None, PXDATE, None, "Derived", f"software_ai/data/px/closes_{PXD}.csv 價格日；賣方共識與同業前瞻 P/E 仍為 2026-11-13／16 舊值（只作對照）", "README 首列與 HTML 表頭分列資料截止日、成品日、股價基準日", None),
+    ("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"software_ai/data/px/closes_{PXD}.csv（代號 HUBS）價格日", "全批統一現價日（工作單 G14）；v0.2.2 為 2026-11-13", None),
     ("val_date", "評價日（最近一季資產負債表日）", "日期", None, D(2026, 9, 30), None, "Verified", Q3Q + " 資產負債表日", "Q4 2026 財報預計 2027-02", None),
     ("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條", "持有期間＝現價日起 12 個月；折現期間＝評價日起", None),
-    ("px", "現價（2026-11-13 收盤）", "US$", None, 217.25, None, "Verified", "QuiverQuant 與 ChartRow 兩處同值 217.25", "2026-11-04 法說日 216.64、11-05 204.96、11-12 215.84；52 週區間 170.28–405.83", None),
+    ("px", "現價（" + PXC["date"] + " 收盤）", "US$", None, PXC["close"], None, "Verified", f"software_ai/data/px/closes_{PXD}.csv（代號 HUBS），經 software_ai/data/tools/px.py 讀取；{PXC['source']}", "v0.2.2 現價 217.25（2026-11-13）；2026-11-04 法說日 216.64、11-05 204.96", None),
     ("sh_basic", "流通股數（10-Q 封面，2026-10-30）", "百萬股", None, 48.836461, None, "Verified", Q3Q + " 封面", "法定申報封面為主來源（工作單 G2.4）", None),
     ("rsu_dil", "RSU 與 PSU 潛在股數（Q3 反稀釋排除之 3 個月加權；2026-09-30 期末餘額未找到）", "百萬股", 1.471, 2.525, None, "Derived", Q3Q + " 每股盈餘附註；低＝2025 年底未歸屬 1.471（10-K）", "期末未歸屬餘額為未找到，以此代理；全數視為稀釋（庫藏股法所需之未攤銷費用未取）", None),
     ("forfeit", "RSU 預期沒收率", "%", 0.0, 0.0, 0.15, "Assumed", "10-K 附註未取得沒收率；工作單 G2.4 要求扣除預期沒收", "基準 0 為保守（未找到）；高案 15% 為敏感度", None),
@@ -55,8 +79,8 @@ INP = [
     ("sh_eps0", "Q4 2026 稀釋股數（EPS 用）", "百萬股", None, 48.9, None, "Interested-party", Q3PR + " Business Outlook：Q4 非 GAAP EPS 以 48.9 百萬稀釋股計", "EPS 用庫藏股法口徑；DCF 每股價值另以含全數 RSU 的評價股數（見 Val）", CO),
     ("bb_q4", "Q4 2026 回購金額", "US$M", 0, 200, 400, "Assumed", "Q3 回購 230.8；2026 年授權 10 億美元已用約 936（剩餘 964.1 為 Q3 後；法說）", "Q1–Q3 回購 206.7／536.2／230.8", None),
     (SEC, "B. 折現率、估值與目標價設定"),
-    ("rf", "無風險利率（美國 10 年期公債，2026-11-12）", "%", None, 0.0510, None, "Verified", "FRED DGS10（2026-11-12 收盤 5.10%；現價日前 1 個交易日；工作單 G5.2 統一值）", "v0.1 曾用 Trading Economics 2026-11-13 的 5.15%；v0.2 依 G5.2 統一改 5.10%", None),
-    ("rf_date", "rf 資料日", "日期", None, D(2026, 11, 12), None, "Verified", "FRED DGS10", "供逾期核對（Recon）", None),
+    ("rf", "無風險利率（美國 10 年期公債，" + PXR["date"] + "）", "%", None, PXR["value"], None, PXR["tag"], f"software_ai/data/market_params_{PXD}.json rf.US（經 px.py 讀取）：{PXR['source']}", "v0.2.2 為 5.10%（FRED DGS10，2026-11-12）；本版隨全批統一值；FRED 公布 12-02 值後應複核", None),
+    ("rf_date", "rf 資料日", "日期", None, RFDATE, None, "Verified", f"market_params_{PXD}.json rf.US.date", "供逾期核對（Recon）", None),
     ("beta_sa", "原始 β：StockAnalysis（5 年）", "x", None, 1.24, None, "Analogy", "https://stockanalysis.com/stocks/hubs/statistics/（2026-10-26）", "未載報酬頻率", None),
     ("beta_mb", "原始 β：MarketBeat", "x", None, 1.19, None, "Analogy", "https://www.marketbeat.com/instant-alerts/hubspot-nysehubs-releases-quarterly-earnings-results-beats-estimates-by-024-eps-2026-08-05/（Q2 後，無日期）", "無資料日", None),
     ("blume_a", "Blume 調整權重", "x", None, 0.67, None, "Assumed", "Blume (1971) 慣例 β_adj＝0.67×β＋0.33", None, None),
@@ -88,13 +112,13 @@ INP = [
     ("pe_ddog", "同業前瞻 P/E：Datadog（美國 GAAP）", "x", None, 57.9, None, "Analogy", CR.format("ddog"), "同上；成長 35% 遠高於 HubSpot，倍數不可比（中位數不受影響）", None),
     ("pe_date", "同業倍數資料日", "日期", None, D(2026, 11, 13), None, "Verified", "同上", "供逾期核對", None),
     ("pe_med", "同業前瞻 P/E 中位數", "x", None, "=MEDIAN(pe_crm,pe_now,pe_wday,pe_adbe,pe_intu,pe_team,pe_mndy,pe_docu,pe_twlo,pe_zm,pe_ddog)", None, "Derived", "11 家中位數；少於約 8 家才不做迴歸，此處 11 家但分母口徑未核，不做迴歸", "股權倍數（有槓桿）配本公司非 GAAP EPS（有槓桿）；本益比法只作對照列（工作單 G6）", None),
-    ("ps_peer", "同業中位 P/S（價格日 2026-11-13；11 家）", "x", None, 4.95, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261113.json：hubspot.groups.all.peer_median_ps（市值÷最新 TTM 營收，StockAnalysis；工作單 G7）", "Comparable 主腿；11 家中 5 家非 2026-11-13 資料（WDAY、TEAM、MNDY、DOCU 為 2026-10-26，TWLO 為 2026-11-06），標逾期（Recon 第 4 節）；v0.2 曾用資料庫最近一季（2026-06-30）中位 4.03", None),
-    ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, D(2026, 10, 26), None, "Verified", "同上（stale 清單）", "供逾期核對（Recon）；其餘同業為 2026-11-13", None),
-    ("ps_peer_db", "同業中位 P/S：資料庫最近一季（2026-06-30；v0.2 的值，只供 Sens 對照案）", "x", None, 4.03, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261113.json：hubspot.groups.all.db_last_quarter.median", "只供 Sens 對照案；不進主模型", None),
-    ("rel_ps_now", "HUBS 現行 P/S 相對值（2026-11-13：HUBS 3.82 ÷ 同業中位 4.95）", "x", None, 3.82/4.95, None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261113.json：own_ps ÷ peer_median_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
-    ("rel_mult", "相對倍數係數（HUBS 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", 0.6465043833518652, 1.2714865566748963, 1.579667603932714, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：geo_base（base_source：P/S 與 PSG 兩讀數幾何平均，Derived）；低／高＝sens.low／sens.high；窗口 2021-09-30 至 2026-06-30，同業 11 家", "P/S 相對值與 PSG 相對值（PSG＝P/S÷TTM 營收年增）的歷史中位數；本模型 Comparable 主腿為 P/S 口徑（工作單 G6），與 P/S／PSG 相對值同口徑；P/E 只作對照列；P/S 與 PSG 兩讀數相差 2.0%（未超過 30%）；HUBS 成長／同業成長比 1.52（TTM）；現行前瞻 P/E 相對值見 Recon", None),
-    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, 1.2591749963481562, None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：ps_only", "只供 Sens 案例；不進主模型", None),
-    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數）", "x", None, 1.283918493055893, None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：psg_only", "只供 Sens 案例；不進主模型", None),
+    ("ps_peer", "同業中位 P/S（價格日 " + PPD + "；" + str(PP_N) + " 家）", "x", None, PP["peer_median_ps"], None, "Derived", f"software_ai/data/relmult_hist/out/{PPF}：hubspot.groups.all.peer_median_ps（價格日 {PPD}；市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_{PXD}.csv）", f"Comparable 主腿；{PP_N} 家同業中位；逾期同業 {PP['n_stale']} 家（{PP_STALE}）；v0.2.2 為 4.95（2026-11-13）；已知限制：部分同業 TTM 營收落後一季（資料商頁面快照早於最近財報），P/S 因此略偏高（見 peer_fundamentals 備註）", None),
+    ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, dt.datetime.fromisoformat(PPD), None, "Verified", f"同上（as_of {PPD}；stale 清單：{PP_STALE}）", "供逾期核對（Recon）", None),
+    ("ps_peer_db", "同業中位 P/S：資料庫最近一季（" + PP["db_last_quarter"]["q"] + "；v0.2 的值，只供 Sens 對照案）", "x", None, PP["db_last_quarter"]["median"], None, "Derived", f"software_ai/data/relmult_hist/out/{PPF}：hubspot.groups.all.db_last_quarter.median", "只供 Sens 對照案；不進主模型", None),
+    ("rel_ps_now", "HUBS 現行 P/S 相對值（" + PPD + "：HUBS " + f"{PP_OWN:.2f}" + " ÷ 同業中位 " + f"{PP['peer_median_ps']:.2f}" + "）", "x", None, PP_OWN / PP["peer_median_ps"], None, "Derived", f"{PPF}：own_ps ÷ peer_median_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
+    ("rel_mult", "相對倍數係數（HUBS 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], "Derived", f"software_ai/data/relmult_hist/out/hubspot.json（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base（base_source：{RM['base_source']}）；低／高＝sens.low／sens.high；窗口 2021-09-30 至 2026-06-30，同業 {len(RM['peers'])} 家", f"P/S 相對值與 PSG 相對值（PSG＝P/S÷TTM 營收年增）的歷史中位數；本模型 Comparable 主腿為 P/S 口徑（工作單 G6），與 P/S／PSG 相對值同口徑；P/E 只作對照列；P/S 與 PSG 兩讀數相差 {RM['divergence']:.1%}（{'超過' if RM['divergence_gt_30pct'] else '未超過'} 30%）；HUBS 成長／同業成長比 {RM['growth_ratio']['value']:.2f}（TTM）；方法 v1→v2 對 HubSpot 數值無變（工作單 G14 第 1 節）；現行前瞻 P/E 相對值見 Recon", None),
+    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, RM["sens"]["ps_only"], None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：sens.ps_only", "只供 Sens 案例；不進主模型", None),
+    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數）", "x", None, RM["sens"]["psg_only"], None, "Derived", "software_ai/data/relmult_hist/out/hubspot.json：sens.psg_only", "只供 Sens 案例；不進主模型", None),
     (SEC, "C. 命題驅動：客戶數 × 每客戶訂閱營收；AI 代理按任務計價（增量）與席位被代理取代（侵蝕）；v0.2 改讀 unit_economics"),
     ("na_q4", "Q4 2026 客戶淨增", "戶", 2000, 4000, 5000, "Assumed", PPC + "：Q4 淨增「低於 5,000」（管理層說法）", "Q3 實績 5,258；Q2 6,988", None),
     ("q4_asrpc", "Q4 2026 ASRPC 季增（相對 Q3 12,038 美元）", "%", -0.02, -0.01, 0.0, "Assumed", "指引中點隱含約 −1.8%（只在 Recon 對照）；基準取持平與指引之間", "Q4 指引營收 945–947 低於 Q3 947.6", None),

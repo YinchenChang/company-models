@@ -148,7 +148,7 @@ recon = {"id": "recon", "title": "對帳：公司指引、共識、校準與合�
     {"type": "table", "caption": "每任務 token 校準（公司揭露 vs 聊天基數類推）", "head": ["項目", "單位", "數值"],
      "rowgen": {"sheet": "Recon", "rows": f"{RCR['tk_d']}-{RCR['tk_rev']}", "cols": ["A", "B", "C"], "fmts": ["", "", "n3"]}},
     {"type": "table", "caption": "反解：主導變數整本重算", "head": ["項目", "單位", "數值", "對照"],
-     "rowgen": {"sheet": "Recon", "rows": f"{RCR['sv_var']}-{RCR['sv_sbcfloor']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "", "p2", "n2"], "row_fmt": {str(RCR["sv_tp"]): {"C": "n2", "D": "n2"}}}},
+     "rowgen": {"sheet": "Recon", "rows": f"{RCR['sv_var']}-{RCR['sv_sbcfloor']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "", "n2", "n2"], "row_fmt": {str(RCR["sv_tp"]): {"C": "n2", "D": "n2"}}}},
     {"type": "table", "caption": "合理性關卡（發布前必查）", "head": ["項目", "判定值", "門檻", "是否觸發"],
      "rowgen": {"sheet": "Recon", "rows": f"{RCR['gt1']}-{RCR['gt_n']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "", ""],
                 "row_fmt": {str(RCR["gt2"]): {"B": "n0"}, str(RCR["gt4"]): {"B": "sp1"}, str(RCR["gt5"]): {"B": "sp1"}, str(RCR["gt6"]): {"B": "n1"}, str(RCR["gt_n"]): {"B": "n0"}, str(RCR["gt3"]): {"B": ""}}}},

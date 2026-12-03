@@ -98,8 +98,8 @@ cfg = {
      "rowgen": {"sheet": "In", "rows": f"4-{rm['LAST_PARAM_ROW']}", "cols": ["B", "D", "E", "F", "G"], "fmts": ["", "g", "g", "g", ""]}}]},
   {"id": "recon", "title": "對帳：公司指引與共識", "blocks": [
     {"type": "note", "parts": ["@Recon!A1"]},
-    {"type": "table", "caption": "指引與共識對照", "head": ["項目", "本模型", "指引低", "指引高", "共識", "說明"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['h1']+1}-{RCR['q3']}" + (f",{RCR['kreq']}-{RCR['kreq2']}" if 'kreq2' in RCR else ""), "cols": list("ABCDEF"), "fmts": ["", "g", "g", "g", "g", ""], "row_fmt": {str(RCR["omgap"]): {"B": "sp1"}, str(RCR["prodgap"]): {"B": "sp1"}, str(RCR["oigap"]): {"B": "sp1"}, str(RCR["omdiff"]): {"B": "n1"}, str(RCR["h2opx"]): {c: "n1" for c in "BCD"}, str(RCR["h2opxg"]): {c: "sp1" for c in "BCD"}}}},
-    {"type": "table", "caption": "口徑與未找到", "head": ["項目"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['q3']+(2 if 'kreq' not in RCR else 4)}-{wb['Recon'].max_row}", "cols": ["A"], "fmts": [""]}}]},
+    {"type": "table", "caption": "指引與共識對照", "head": ["項目", "本模型", "指引低", "指引高", "共識", "說明"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['h1']+1}-{RCR['q4']}" + (f",{RCR['kreq']}-{RCR['kreq2']}" if 'kreq2' in RCR else ""), "cols": list("ABCDEF"), "fmts": ["", "g", "g", "g", "g", ""], "row_fmt": {str(RCR["omgap"]): {"B": "sp1"}, str(RCR["prodgap"]): {"B": "sp1"}, str(RCR["oigap"]): {"B": "sp1"}, str(RCR["omdiff"]): {"B": "n1"}, str(RCR["h2opx"]): {c: "n1" for c in "BCD"}, str(RCR["h2opxg"]): {c: "sp1" for c in "BCD"}}}},
+    {"type": "table", "caption": "口徑與未找到", "head": ["項目"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['q4']+(2 if 'kreq' not in RCR else 4)}-{wb['Recon'].max_row}", "cols": ["A"], "fmts": [""]}}]},
   {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期", "@README!A1"], ["build_id", "@Sens!D3"], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"], ["Tokenomics 快照", "@Sources!B3"]]},
     {"type": "h3", "text": "市場資料日期與失效條件"},

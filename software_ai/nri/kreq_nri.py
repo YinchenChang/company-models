@@ -7,7 +7,7 @@ RAW, RM, OUT = sys.argv[1:4]
 rm = json.load(open(RM, encoding="utf-8")); IR, VR = rm["IR"], rm["VR"]
 os.makedirs(os.path.join(tempfile.gettempdir(), "scratch", "nri"), exist_ok=True)
 WD = tempfile.mkdtemp(prefix="kreq_", dir=os.path.join(tempfile.gettempdir(), "scratch", "nri"))
-subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", WD + "/b", RAW], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
+subprocess.run(["soffice", f"-env:UserInstallation=file://{os.environ.get('LO_PROFILE') or WD + '/lo'}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", WD + "/b", RAW], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
 base = openpyxl.load_workbook(WD + "/b/" + os.path.basename(RAW), data_only=True)["In"]
 g = lambda k: base.cell(IR[k], 5).value
 px = g("px"); n = [0]
@@ -16,7 +16,7 @@ def tp_of(edits):
     wb = openpyxl.load_workbook(RAW)
     for k, v in edits.items(): wb["In"].cell(IR[k], 5).value = v
     p = os.path.join(d, "c.xlsx"); wb.save(p)
-    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", d + "/o", p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{os.environ.get('LO_PROFILE') or WD + '/lo'}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", d + "/o", p], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"), check=True)
     return openpyxl.load_workbook(d + "/o/c.xlsx", data_only=True)["Val"].cell(VR["tp"], 2).value
 def solve(mk, x0, x1, lo, hi):
     f = lambda x: tp_of(mk(x)) - px

@@ -4,10 +4,30 @@
 EPS 與股價韓元，股數百萬股。擷取日 2026-11-29。標記只用 Verified／Interested-party／Analogy／Assumed／Derived。
 Fact Sheet 原值單位為百萬韓元，本檔除以 1000 轉十億韓元。
 """
-import csv, os, json as _j
+import csv, datetime, importlib.util, os, json as _j
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RET = "2026-11-29"
+RET_MKT = "2026-12-03"   # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）的讀取日
+# 全批統一市場輸入（工作單 G14）：現價、匯率、rf 讀 data/px、data/market_params；同業 P/S 與相對倍數讀 data/relmult_hist/out。不寫死。
+_DATA = os.path.join(HERE, "..", "data")
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tools", "px.py"))
+PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+PXC = PX.close("KAKAO")
+PXFX = PX.fx("USDKRW")
+PXRF = PX.rf("KR")
+PXDATE = datetime.date.fromisoformat(PXC["date"])
+_OUT = os.path.join(_DATA, "relmult_hist", "out")
+_RMJ = _j.load(open(os.path.join(_OUT, "kakao.json"), encoding="utf-8"))
+RMG = dict(_RMJ["groups"]["all"], window=_RMJ["window"], method_version=_RMJ["method_version"])
+RM_FILE = "software_ai/data/relmult_hist/out/kakao.json"
+_PSF = f"peer_ps_{PX.DATE}_kakao.json"
+_PSJ = _j.load(open(os.path.join(_OUT, _PSF), encoding="utf-8"))
+_PG = _PSJ["companies"]["kakao"]["groups"]["all"]
+assert _PSJ["as_of"] == PXC["date"], "同業 P/S 資料日與現價日不一致"
+PSP = {"as_of": _PSJ["as_of"], "source": f"software_ai/data/relmult_hist/out/{_PSF}（{_PSJ['source']}）", "own_ps": _PSJ["companies"]["kakao"]["own_ps"],
+       "peer_median_ps": _PG["peer_median_ps"], "db_last_quarter": _PG["db_last_quarter"], "n_stale": _PG["n_stale"], "stale": _PG["stale"],
+       "peers": {k: {"ps": v, "d": _PSJ["as_of"]} for k, v in _PG["peers"].items()}}
 CDN = "https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/"
 FS = CDN + "6115.pdf"          # Fact Sheet 3Q26（PDF；2025.03.31 起各季，持續營業口徑）
 PRES = CDN + "6132.pdf"        # IR Presentation 3Q26
@@ -84,10 +104,11 @@ YDATA = {
 }
 YSRC = {"y_rev": PRES + "（p.12）", "y_oi": "FY2022：" + KC + "9887；FY2023：smarttoday.co.kr/ko-kr/articles/43715（媒體，第二來源）；FY2024：" + PR["FY24"] + "；FY2025：" + PR["4Q25"]}
 
-_RM = _j.load(open(os.path.join(HERE, "data", "relmult_kakao.json"), encoding="utf-8"))
-_PS = _j.load(open(os.path.join(HERE, "data", "peer_ps_kakao.json"), encoding="utf-8"))
+_PS = PSP
+_gr = RMG["growth_ratio"]
 SINGLE = {
-  "px": ("股價（收盤）", 31050, "韓元", "2026-11-27", "KRX 日收盤（regular session）；同日 19:59 夜間盤現價 31,300（alphasquare、Daum 金融頁），不採", STOCKINFO + "（Kakao IR 股價資訊頁，日收盤表 26-11-27 列；2026-11-29 擷取）", "Verified", ""),
+  "px": ("股價（收盤）", PXC["close"], "韓元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXC['source']}）", "Verified", ""),
+  "fx": ("韓元兌美元", PXFX["rate"], "韓元/US$", PXFX["date"], "收盤（Yahoo Finance 日線）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXFX['source']}）", "Verified", ""),
   "sh_listed": ("上市股數", 443.000510, "百萬股", "2026-11-29", "含庫藏股；Kakao IR 股價資訊頁", STOCKINFO, "Verified", ""),
   "sh": ("流通股數（扣庫藏）", 442.45, "百萬股", "2026-06-30", "第二來源（StockAnalysis 資產負債表）；法定申報封面股數未取得（DART 未查）", SA + "financials/balance-sheet/?p=quarterly", "Derived", ""),
   "cash": ("現金及約當現金", 8187.031, "十億韓元", "2026-09-30", "合併；含 Kakao Pay、Kakao Mobility 等子公司現金（非控制權益部分由 NCI 扣除）；Fact Sheet 現金定義（2Q26 為 8,662.6，StockAnalysis 同日為 8,178.1，口徑略異）", FS, "Verified", ""),
@@ -102,8 +123,8 @@ SINGLE = {
   "sbc_q": ("股票薪酬（五季平均：1Q25、2Q25、3Q25、1Q26、2Q26 現金流量表）", 10.075, "十億韓元/季", "1Q25–2Q26", "StockAnalysis 現金流量表 10.029、14.610、6.670、11.029、8.067（百萬韓元÷1000）；4Q25 欄缺；第二來源", SA + "financials/cash-flow-statement/?p=quarterly", "Derived", ""),
   "lease_cash_pct": ("租賃現金支出占營收（代理：租賃負債流動部分 ÷ TTM 營收）", 328.755 / 8169.19, "比例", "2026-09-30", "328.755 ÷ 8,169.2（TTM 4Q25–3Q26）＝4.02%；以租賃負債流動部分近似年度本金償還（利息未計）；舊版 4.10%（2Q26 流動部分 334.755）", FS, "Derived", ""),
   "beta_ss": ("β（StockAnalysis，5 年月）", 1.14, "倍", "2026-09-09", "頁面日期 2026-09-09（快取）；第二來源未取得（Yahoo 頁面達上限未取）", SA + "statistics/", "Verified", ""),
-  "rf": ("無風險利率（韓國 10 年期國債）", 0.0378, "比例", "2026-11-26", "全批統一取 data/batch2_market_params.json；Trading Economics「Previous」欄，頁面未標日期，假定為 11-26 收盤", "software_ai/data/batch2_market_params.json（KR；https://tradingeconomics.com/south-korea/government-bond-yield）", "Interested-party", "資料商頁面欄位，非官方收盤"),
-  "rm_geo": ("歷史相對倍數基準（只用 PS 讀數：PSG 有效點 10 個，不足 12）", _RM["groups"]["all"]["geo_base"], "倍", "2021-09 至 2026-06", "本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；規格 docs/plan/歷史相對倍數_PS與PSG.md", "software_ai/data/relmult_hist/out/kakao.json（geo_base；base_source＝只有 PS）", "Derived", ""),
+  "rf": ("無風險利率（韓國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], ""),
+  "rm_geo": ("歷史相對倍數基準（只用 PS 讀數：PSG 有效點 10 個，不足 12）", RMG["geo_base"], "倍", f"{RMG['window']['first'][:7]} 至 {RMG['window']['last'][:7]}", "本公司 ÷ 同業中位（NAVER、LYCORP、GOOGL、META、PINS、CYBERAGENT）；方法 v2；規格 docs/plan/歷史相對倍數_PS與PSG.md", RM_FILE + "（geo_base；base_source＝只有 PS）", "Derived", ""),
   "ks_mau": ("KakaoTalk 韓國月活（3Q26）", 49.677, "百萬人", "3Q26", "月平均", PRES + "（p.25）", "Interested-party", "公司自揭 KPI"),
   "opens": ("KakaoTalk 每人每日開啟次數（逾）", 50, "次/日", "3Q26", "公司稱「平均每日開啟 50 次以上」，為下限", PRES + "（p.6）", "Interested-party", "管理層向市場說明黏著度"),
   "ai_mau_tgt": ("AI 服務月活目標（2026 年底）", 10, "百萬人", "2026", "公司預期，非實績", PR["3Q26"], "Interested-party", "管理層預期"),
@@ -119,8 +140,8 @@ SINGLE = {
   "buyback": ("庫藏股買回並註銷", 150.0, "十億韓元", "2026-11-05", "董事會決議，2026-11-06 起於 KOSPI 買進，股數與期限未定；資金來自 Kakao Investment 現金股利", BUYBACK, "Verified", ""),
   "split_ratio": ("人的分割比例（Kakao X : Kakao AI，淨資產帳面）", 0.611, "比例", "2026-11-05", "原 0.635 : 0.364，調整後約 0.611 : 0.388；臨時股東會 2027-01-15、分割基準日 2027-02-01、變更上市 2027-02-25（日期可能調整）；尚未交割，未入模型", BUYBACK, "Verified", ""),
   "kgames": ("Kakao Games 持股", 0.1468, "比例", "2026-06-19", "由 37.93% 降至 14.68%，2026-06-19 完成最大股東變更，自 2026 年第 2 季起列停業單位", "https://www.mt.co.kr/tech/2026/08/06/2026080611005238450", "Verified", ""),
-  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], "2026-11-27 現價口徑；資料日不是 11-27 者於 Val 標逾期；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS["peers"].items()},
-  "ps_own": ("本公司現行 P/S（11-27 收盤 × 流通股 ÷ TTM 營收，持續營業口徑）", _PS["own_ps"], "倍", "2026-11-27", "TTM 營收 8,169.2 十億韓元（重編）", _PS["source"], "Derived", ""),
+  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], f"{PSP['as_of']} 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS["peers"].items()},
+  "ps_own": (f"本公司現行 P/S（{PXC['date']} 收盤 × 流通股 ÷ TTM 營收，持續營業口徑）", _PS["own_ps"], "倍", PXC["date"], "TTM 營收 8,169.2 十億韓元（重編）", _PS["source"], "Derived", ""),
 }
 NOTFOUND = ["年度 Platform／Content 分部營收 FY2021–FY2024（DART 事業報告書未查；4Q24 原報 Platform 1,049.1、Content 910.1 見研究包）", "FY2021 營業利益", "1Q25–2Q25 與 4Q24 的 Talk Biz 廣告／商務拆分（只有 3Q25 起的簡報圖表讀值）",
             "廣告曝光量、每次曝光營收、Talk DA 與 Business Message 各自金額（只有成長率）", "Mobility、Pay 各自營收（Platform Others 合計以外）", "AI 服務月活實績與每次互動 token 量（公司只給 2026 年底 1,000 萬目標）",
@@ -131,8 +152,8 @@ NOTFOUND = ["年度 Platform／Content 分部營收 FY2021–FY2024（DART 事�
 
 def facts_rows():
     rows = []
-    def add(metric, val, unit, period, basis, src, tag, inc=""):
-        rows.append([metric, val, unit, period, basis, src, RET, tag, inc])
+    def add(metric, val, unit, period, basis, src, tag, inc="", ret=None):
+        rows.append([metric, val, unit, period, basis, src, ret or RET, tag, inc])
     for k, vals in QDATA.items():
         for q, v in zip(QS, vals):
             if v is None: continue
@@ -141,8 +162,9 @@ def facts_rows():
         for y, v in zip(YYR, vals):
             if v is None: continue
             add(lab, v, "十億韓元", y, "原報／IR 彙編口徑，與持續營業口徑不連續", YSRC[k], ("Derived" if (k == "y_oi" and y == "FY2023") else "Verified"), "")
+    MKT = {"px", "fx", "rf", "rm_geo", "ps_own"} | {k for k in SINGLE if k.startswith("ps_")}
     for k, (mt, v, u, p, b, s, t, i) in SINGLE.items():
-        add(mt, v, u, p, b, s, t, i)
+        add(mt, v, u, p, b, s, t, i, RET_MKT if k in MKT else None)
     for nf in NOTFOUND:
         add(nf, "未找到", "—", "—", "不估計；模型以 Assumed 輸入並標明", "—", "Assumed", "")
     return rows

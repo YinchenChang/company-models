@@ -8,12 +8,22 @@ import sys, os, json, argparse, re, hashlib, datetime
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
-_R0 = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relmult_datadog.json"), encoding="utf-8"))
-RELP = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "relmult_peers.json"), encoding="utf-8"))
-RELN = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "peer_ps_20261113.json"), encoding="utf-8"))
-RELJ = {"geo_base": _R0["geo_base"], "base_source": _R0["base_source"], "sens": _R0["sens"], "div30": _R0["divergence_gt_30pct"]}
-
+import importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
+SWAI = os.path.normpath(os.path.join(HERE, ".."))                      # software_ai/
+# G14：市場輸入一律讀全批共用檔（現價、rf、同業現價 P/S、歷史相對倍數），程式不寫死數值
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(SWAI, "data", "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+_RELF = os.path.join(SWAI, "data", "relmult_hist", "out", "datadog.json")
+_PSF = os.path.join(SWAI, "data", "relmult_hist", "out", f"peer_ps_{PX.DATE}_datadog.json")
+_R0 = _json.load(open(_RELF, encoding="utf-8"))
+RELP = _json.load(open(os.path.join(HERE, "data", "relmult_peers.json"), encoding="utf-8"))
+_PSJ = _json.load(open(_PSF, encoding="utf-8")); _PG = _PSJ["companies"]["datadog"]["groups"]["all"]
+assert _PSJ["as_of"] == PX.close("DDOG")["date"] and _PG["n_stale"] == 0 and not _PG["missing"], "同業 P/S 價格日與現價日不一致或有逾期／缺值"
+RELN = {"as_of": _PSJ["as_of"], "source": "software_ai/data/relmult_hist/out/" + os.path.basename(_PSF) + "（由 peer_ps.d/" + PX.DATE + "/datadog.csv 產生；Derived）", "median": _PG["peer_median_ps"], "own_ps": _PSJ["companies"]["datadog"]["own_ps"],
+        "n_peers": _PG["n_peers"], "n_stale": _PG["n_stale"], "peers": {k_.lower(): {"ps": v_, "date": _PSJ["as_of"]} for k_, v_ in _PG["peers"].items()}}
+RELJ = {"geo_base": _R0["geo_base"], "base_source": _R0["base_source"], "sens": _R0["sens"], "div30": _R0["divergence_gt_30pct"]}
+_PXD = PX.close("DDOG"); _RF = PX.rf("US")
+PXDATE = datetime.date.fromisoformat(_PXD["date"]); RFDATE = datetime.date.fromisoformat(_RF["date"])
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("--sens"); ap.add_argument("--kreq")
@@ -25,20 +35,22 @@ for s_ in A.set:
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC"); SUB = PatternFill("solid", fgColor="E2EFDA")
 wb = openpyxl.Workbook()
-VER = "v0.2.2"; VDATE = "2026-11-17"
+VER = "v0.3"; VDATE = "2026-12-03"
 
 
 def _build_id():
     h = hashlib.sha256()
     for fn in sorted(["build_datadog.py", "build_datadog_p2.py", "build_datadog_p3.py", "build_datadog_p4.py"] + [os.path.join("data", f) for f in os.listdir(os.path.join(HERE, "data")) if f.endswith(".json") and not f.startswith(("sens_", "kreq_"))]):
         h.update(fn.encode()); h.update(open(os.path.join(HERE, fn), "rb").read())
+    for fp_ in (_RELF, _PSF, PX.CLOSES_FILE, PX.PARAMS_FILE):
+        h.update(os.path.basename(fp_).encode()); h.update(open(fp_, "rb").read())
     return f"datadog-{VER}-{h.hexdigest()[:10]}"
 
 
 BUILD_ID = _build_id()
 FD = json.load(open(os.path.join(HERE, "data", "datadog_facts.json"), encoding="utf-8"))
 F = {it["id"]: it for it in FD["items"]}
-TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
+TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8")); TK_EXTRACT = TK["source"]["extractedAt"]
 SENS = json.load(open(A.sens, encoding="utf-8")) if A.sens and os.path.exists(A.sens) else {}
 KREQ = json.load(open(A.kreq, encoding="utf-8")) if A.kreq and os.path.exists(A.kreq) else {}
 def fv(i): return F[i]["value"]
@@ -174,7 +186,7 @@ widths(QQ, a=62, b=9, mid=11, note=30); QQ.column_dimensions["L"].width = 60
 
 # ====================================================================================================== In
 IN["A1"] = "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁、不進目標價；情境 A／B／C 的驅動見本頁最後一節「情境驅動對照」）。金額 US$M；股數百萬股"
-IN["A2"] = ('="事實總帳 data/facts_datadog.csv（345 列，facts_datadog.py）；Tokenomics v22.0 快照 data/tokenomics_snapshot_v22.0.json；評價日 "&TEXT(val_date,"yyyy-mm-dd")&"；現價日 "&TEXT(px_date,"yyyy-mm-dd")&"；目標時點 "&TEXT(tp_date,"yyyy-mm-dd")')
+IN["A2"] = ('="事實總帳 data/facts_datadog.csv（345 列，facts_datadog.py）；Tokenomics v22.0 快照 data/tokenomics_snapshot_v22.0.json；市場輸入（現價、rf、同業 P/S、相對倍數）讀 software_ai/data 共用檔；評價日 "&TEXT(val_date,"yyyy-mm-dd")&"；現價日 "&TEXT(px_date,"yyyy-mm-dd")&"；目標時點 "&TEXT(tp_date,"yyyy-mm-dd")')
 hdr(IN, 3, ["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列；混合來源列寫其他欄位）"])
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
@@ -188,11 +200,11 @@ def ttm(k): return fv(f"is.{k}.4q25") + fv(f"is.{k}.9m26")
 
 
 sec("A. 日期、現價、股數與資產負債（評價日 2026-09-30）")
-inp("data_date", "資料截止日（本版最晚一筆輸入：Tokenomics v22.0 快照擷取日）", "日期", None, datetime.date(2026, 11, 16), None, "Derived", "data/tokenomics_snapshot_v22.0.json source.extractedAt", "原則第 10 節第 41 條")
-inp("px_date", "股價基準日（現價日）", "日期", None, datetime.date(2026, 11, 13), None, "Verified", fs("mkt.px.20261113"), "原則第 26 條：目標時點＝本值＋12 個月")
+inp("data_date", "資料截止日（本版最晚一筆輸入：2026-12-02 市場輸入；財報實績仍為 2026Q3）", "日期", None, PXDATE, None, "Derived", f"共用市場輸入 closes_{PX.DATE}.csv；Tokenomics 快照 v22.0 擷取日 {TK_EXTRACT}", "原則第 10 節第 41 條")
+inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"software_ai/data/px/closes_{PX.DATE}.csv（{_PXD['source'][:60]}）", "G14 第 1 節：全批統一現價日；原則第 26 條：目標時點＝本值＋12 個月")
 inp("val_date", "評價日（最近一季資產負債表日）", "日期", None, datetime.date(2026, 9, 30), None, "Verified", fs("bs.cash.20260930"))
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條")
-inp("px", "現價（2026-11-13 收盤）", "US$", None, fv("mkt.px.20261113"), None, "Verified", fs("mkt.px.20261113") + "；" + fs("mkt.px.20261112"), "兩來源前收價相符（11-12 收盤 184.46）；財報後（11-04 單日 −13%～−14%）")
+inp("px", f"現價（{_PXD['date']} 收盤）", "US$", None, _PXD["close"], None, "Verified", f"software_ai/data/px/closes_{PX.DATE}.csv 代號 DDOG（Yahoo Finance 日線收盤，未還原股利）", "G14：讀共用收盤價檔，不寫死；財報後（11-04 單日 −13%～−14%）")
 inp("sh_out", "流通股數（10-Q 封面 2026-10-28，Class A＋B）", "百萬股", None, fv("sh.out.20261028"), None, "Verified", fs("sh.out.20261028"), "法定申報封面為主來源（G2 第 4 條）；stockanalysis 361.04 相符")
 inp("rsu_unv", "未歸屬 RSU／PSU（2026-09-30）", "百萬股", None, fv("rsu.20260930"), None, "Verified", fs("rsu.20260930"), "DCF 規格第 3 節：全額計入，扣預期沒收")
 inp("rsu_fo", "RSU 預期沒收率（10-Q 未揭露；未找到）", "%", None, 0.0, 0.10, "Assumed", "未找到：10-Q 未載沒收率；Sens 高＝10%", "G2 第 4 條；基準 0＝不扣（保守地多計股數）", judg=True)
@@ -265,8 +277,8 @@ inp("da_r", "折舊攤銷占營收", "%", 0.015, 0.017, 0.020, "Derived", "9M26 
 inp("cx_r", "資本支出＋資本化軟體占營收", "%", 0.03, 0.035, 0.04, "Interested-party", fs("guid.cx"), "9M26 實績 3.67%（（32.119＋89.897）÷ 3,324.970）", inc=INC_CO, judg=True)
 inp("wc_k", "營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、9M26 −1.5%，三期平均）", "%", -0.15, -0.103, 0.0, "Derived", "Hist 頁「營運資金與其他變動」÷ 營收增量，三期平均；遞延收入增加為現金流入（G3 第 2 條）", "原則第 23 條", judg=True)
 sec("E. 折現率與目標價規則")
-inp("rf", "無風險利率（10 年期美國公債，FRED DGS10，2026-11-12）", "%", 0.0460, fv("mkt.rf.20261112") / 100, 0.0560, "Verified", fs("mkt.rf.20261112"), "統一規則（G5 第 2 條）：美國 10 年期取現價日前 1 個交易日 FRED DGS10", judg=True)
-inp("rf_date", "無風險利率基準日", "日期", None, datetime.date(2026, 11, 12), None, "Verified", fs("mkt.rf.20261112"), "現價日（2026-11-13）前 1 個交易日")
+inp("rf", f"無風險利率（10 年期美國公債，{_RF['date']}）", "%", round(_RF["value"] - 0.005, 6), _RF["value"], round(_RF["value"] + 0.005, 6), _RF["tag"], f"software_ai/data/market_params_{PX.DATE}.json rf.US：" + _RF["source"], "G14 第 1 節：全批統一；Sens 低／高＝±50bp（前一版為 4.60%／5.60% 圍繞 5.10%）", judg=True)
+inp("rf_date", "無風險利率基準日", "日期", None, RFDATE, None, _RF["tag"], f"software_ai/data/market_params_{PX.DATE}.json rf.US.date", "與現價日同日")
 inp("beta_si", "β 來源一：stockanalysis（5Y 月）", "x", None, fv("mkt.beta.si"), None, "Interested-party", fs("mkt.beta.si"), "", inc=INC_DATA)
 inp("beta_yh", "β 來源二：Yahoo Finance（5Y 月）", "x", None, fv("mkt.beta.yh"), None, "Interested-party", fs("mkt.beta.yh"), "兩來源相同、可能同源", inc=INC_DATA)
 inp("blume_a", "Blume 調整權重", "x", None, 0.67, None, "Assumed", "DCF 規格第 2 節（0.67×原始＋0.33×1）")
@@ -277,18 +289,18 @@ inp("g_tv", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 規格第 
 inp("ronic_sp", "RONIC − WACC（基準 0＝新投資價值中性）", "%", None, 0.0, 0.05, "Assumed", "DCF 規格第 3 節預設 RONIC＝WACC", "高＝+5 百分點", judg=True)
 inp("sbc_add", "DCF 加回股票薪酬（稅後；0＝不加回，預設）", "x", None, 0, 1, "Assumed", "DCF 規格第 1 節預設不加回", "加回只作敏感度", judg=True)
 inp("w_dcf", "DCF 權重（Comparable＝1−本值）", "%", 0.3, 0.5, 0.7, "Assumed", "原則第 4 節預設各半", "", judg=True)
-inp("ps_db", "同業 P/S 取值開關（0＝2026-11-13 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）", "0/1", None, 0, 1, "Assumed", "G7：主腿預設用現價日同業 P/S", "Sens 高案＝資料庫最近一季中位（v0.2 的值）")
-inp("rel_m", "Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平均）", "x", RELJ["sens"]["low"], RELJ["geo_base"], RELJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/datadog.json（本檔 data/relmult_datadog.json）：geo_base；base_source＝" + RELJ["base_source"], "低／高＝該檔 sens.low／sens.high；Sens 另有 ps_only（PS 讀數）與 psg_only（PSG 讀數）兩案；divergence_gt_30pct 為否，PS 與 PSG 兩讀數相近；近似說明：本模型 Comparable 為 P/S 與 P/E 兩腿，以 PS／PSG 相對值近似套用於 P/E 腿", judg=True)
-sec("F. 同業倍數（stockanalysis 統計頁；Forward 分母口徑未載明；日期不一→逾期標示見 Recon）")
-PEER = [("snow", "Snowflake（SNOW）", "2026-11-13"), ("net", "Cloudflare（NET）", "2026-11-13"), ("mdb", "MongoDB（MDB）", "2026-11-06"), ("dt", "Dynatrace（DT）", "2026-11-06"), ("estc", "Elastic（ESTC）", "2026-11-06")]
+inp("ps_db", "同業 P/S 取值開關（0＝2026-12-02 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）", "0/1", None, 0, 1, "Assumed", "G7：主腿預設用現價日同業 P/S", "Sens 高案＝資料庫最近一季中位（v0.2 的值）")
+inp("rel_m", "Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平均）", "x", RELJ["sens"]["low"], RELJ["geo_base"], RELJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/datadog.json（方法 v2，建置時直接讀共用檔）：geo_base；base_source＝" + RELJ["base_source"], "低／高＝該檔 sens.low／sens.high；Sens 另有 ps_only（PS 讀數）與 psg_only（PSG 讀數）兩案；divergence_gt_30pct 為否，PS 與 PSG 兩讀數相近；近似說明：本模型 Comparable 為 P/S 與 P/E 兩腿，以 PS／PSG 相對值近似套用於 P/E 腿", judg=True)
+sec("F. 同業倍數（P/S 主腿讀共用檔 2026-12-02；Forward P/E 對照列為 stockanalysis 2026-11-06／11-13，逾期；逾期標示見 Val 0.6）")
+PEER = [("snow", "Snowflake（SNOW）", "2026-11-13"), ("net", "Cloudflare（NET）", "2026-11-13"), ("mdb", "MongoDB（MDB）", "2026-11-06"), ("dt", "Dynatrace（DT）", "2026-11-06"), ("estc", "Elastic（ESTC）", "2026-11-06")]  # 第三欄＝Forward P/E（對照列）的資料日，P/S 主腿價格日讀共用檔
 for k, nm, dt in PEER:
-    inp(f"pm_ps_{k}", f"{nm} P/S（2026-11-13 現價；Comparable 主腿）", "x", None, RELN["peers"][k]["ps"], None, "Interested-party", RELN["source"] + f"；價格日 {RELN['peers'][k]['date']}", "股權口徑：市值÷最新 TTM 營收（G7）；價格日非 2026-11-13 者於 Val 0.6 標逾期", inc=INC_DATA)
+    inp(f"pm_ps_{k}", f"{nm} P/S（{RELN['as_of']} 現價；Comparable 主腿）", "x", None, RELN["peers"][k]["ps"], None, "Interested-party", RELN["source"] + f"；價格日 {RELN['peers'][k]['date']}", "股權口徑：市值÷最新 TTM 營收（G7）；價格日與現價日相差超過 2 個交易日者於 Val 0.6 標逾期（本版五家皆同日，TTM 營收期間見共用檔 peer_fundamentals）", inc=INC_DATA)
     inp(f"pm_dp_{k}", f"{nm} P/S 價格日", "日期", None, datetime.date.fromisoformat(RELN["peers"][k]["date"]), None, "Derived", RELN["source"])
     inp(f"pm_psq_{k}", f"{nm} P/S（資料庫最近一季，對照案用）", "x", None, RELP[k]["ps"], None, "Interested-party", RELP[k]["src"], "只供 Sens「同業 P/S＝資料庫最近一季中位」案（ps_db）", inc=INC_DATA)
     inp(f"pm_pe_{k}", f"{nm} Forward P/E（對照列用；{dt}）", "x", None, fv(f"peer.fpe.{k}"), None, "Interested-party", fs(f"peer.fpe.{k}"), "分母＝Forward 非 GAAP EPS（口徑未載明）", inc=INC_DATA)
     inp(f"pm_dt_{k}", f"{nm} 倍數日期", "日期", None, datetime.date.fromisoformat(dt), None, "Verified", fs(f"peer.fps.{k}"))
-inp("pm_ps_ddog", "Datadog 現行 Forward P/S（資料商，2026-11-13）", "x", None, fv("peer.fps.ddog"), None, "Interested-party", fs("peer.fps.ddog"), "只作對照", inc=INC_DATA)
-inp("pm_pe_ddog", "Datadog 現行 Forward P/E（資料商，2026-11-13）", "x", None, fv("peer.fpe.ddog"), None, "Interested-party", fs("peer.fpe.ddog"), "只作對照", inc=INC_DATA)
+inp("pm_ps_ddog", f"Datadog 現行 P/S（市值÷最新 TTM 營收，{RELN['as_of']}；與同業 P/S 同口徑）", "x", None, RELN["own_ps"], None, "Derived", RELN["source"] + "（own_ps）", "只作對照；v0.2.2 為資料商 Forward P/S 12.73（2026-11-13），G14 起改讀共用檔本公司 P/S，與同業中位同口徑同日", inc=INC_DATA)
+inp("pm_pe_ddog", "Datadog 現行 Forward P/E（資料商，2026-11-13；逾期，G14 未更新）", "x", None, fv("peer.fpe.ddog"), None, "Interested-party", fs("peer.fpe.ddog"), "只作對照", inc=INC_DATA)
 sec("G. 市場共識與情境權重")
 inp("cons_tp", "賣方平均目標價（TipRanks，2026-11-12；家數頁面未載；低 171、高 335）", "US$", 171.0, fv("cons.tp.tipranks"), 335.0, "Interested-party", fs("cons.tp.tipranks"), "只作對照，不進模型", inc=INC_SELL + "；只作對照，不進模型")
 inp("cons_date", "共識目標價基準日", "日期", None, datetime.date(2026, 11, 12), None, "Verified", fs("cons.tp.tipranks"), "只作對照，不進模型")

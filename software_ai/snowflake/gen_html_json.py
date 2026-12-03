@@ -25,7 +25,7 @@ cfg = {
  "scenarios": [{"key": "A", "name": "情境 A（AI 工作負載高、被替代低、轉售加成高）"}, {"key": "B", "name": "情境 B（基準）"}, {"key": "C", "name": "情境 C（AI 工作負載低、被替代高、轉售加成低）"}],
  "wide_text": True, "layout": "v1.3",
  "hero": {"rec": f"@Val!B{rec_r}", "tiles": [[f"@Val!A{VR['tp']}", f"@Val!B{VR['tp']}|n2", ["上檔空間 ", f"@Val!B{VR['up']}|sp1"]], [f"@Val!A{VR['tp_ref']}", f"@Val!B{VR['tp_ref']}|n2", ["上檔空間 ", f"@Val!C{VR['tp_ref']}|sp1"]], [f"@Val!A{VR['px']}", f"@Val!B{VR['px']}|n2", ""]],
-          "note": ["@README!A13"]},
+          "note": ["@README!A13", "@README!A45"]},
  "sections": [
   {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A5"]},
@@ -37,7 +37,7 @@ cfg = {
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [f"@README!A{r}" for r in range(6, 11)]},
     {"type": "h3", "text": "本版要點"},
-    {"type": "list", "items": [f"@README!A{r}" for r in range(15, 20)]}]},
+    {"type": "list", "items": [f"@README!A{r}" for r in range(15, 20)] + ["@README!A44", "@README!A46"]}]},
   {"id": "valuation", "title": "估值", "blocks": [
     {"type": "bars", "title": "目標價與現價（美元；豎線＝現價）", "fmt": "n2",
      "items": [{"label": f"@Val!A{VR[k]}", "value": f"@Val!B{VR[k]}", "series": sr} for k, sr in (("dcf_tp", 1), ("comp_tp", 2), ("tp", 0))] + [{"label": "賣方平均目標價（共識）", "value": f"@Recon!E{RCR['tp']}", "series": 3}],
@@ -49,7 +49,7 @@ cfg = {
     {"type": "table", "caption": "DCF 彙總（三情境）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['pvx']}-{VR['tvsh']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['tvsh']): {c: "p1" for c in "CDE"}, str(VR['vps0']): {c: "n2" for c in "CDE"}, str(VR['dcf12']): {c: "n2" for c in "CDE"}}}},
     {"type": "table", "caption": "Comparable（同業前瞻 P/S 中位數 × 目標時點 NTM 營收）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['ntm']}-{VR['comp12']},{VR['wb']}-{VR['wc']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {str(VR['mult']): {c: "x1" for c in "CDE"}, str(VR['comp12']): {c: "n2" for c in "CDE"}, str(VR['wb']): {c: "n2" for c in "CDE"}, str(VR['wc']): {c: "sp1" for c in "CDE"}}}},
     {"type": "table", "collapse": True, "summary": "展開：同業倍數與淨現金", "head": ["項目", "前瞻 P/S（或數值）", "前瞻 P/E", "市值（十億美元）"], "rowgen": {"sheet": "Val", "rows": f"{VR['cashx']}-{VR['sh']},{VR['pe1']}-{VR['pe_own']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n1", "n1"]}},
-    {"type": "table", "collapse": True, "summary": "展開：主腿同業 P/S（現價日；七家）", "head": ["項目", "數值", "備註"], "rowgen": {"sheet": "Val", "rows": f"{VR['cu_h']+1}-{VR['cu_pe']}", "cols": ["A", "B", "C"], "fmts": ["", "n2", ""]}},
+    {"type": "table", "collapse": True, "summary": "展開：主腿同業 P/S（現價日；各家）", "head": ["項目", "數值", "備註"], "rowgen": {"sheet": "Val", "rows": f"{VR['cu_h']+1}-{VR['cu_pe']}", "cols": ["A", "B", "C"], "fmts": ["", "n2", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：對照列（前瞻 P/S 口徑，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": f"{VR['fwd_ntm']}-{VR['fwd_cmp']}", "cols": ["A", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：rel_mult（共用庫 JSON 讀數）", "head": ["項目", "數值"], "rowgen": {"sheet": "Val", "rows": f"{rm['RM']['first']}-{rm['RM']['last']}", "cols": ["A", "B"], "fmts": ["", "n3"]}},
     {"type": "table", "caption": "DCF（股票薪酬加回）對照讀數（只作對照，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Recon", "rows": f"{RCR['sb_v0']}-{RCR['sb_v12']}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"]}},

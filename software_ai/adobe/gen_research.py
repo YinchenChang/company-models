@@ -91,13 +91,25 @@ a("| 平均目標價 | 272.31（39 位；低 195／高 373；中位 260.50；Hol
 a("| FY2026 營收共識 | 26,610 | 2026-10-13 | 同上 |")
 a("| FY2027 營收共識 | 29,040 | 2026-10-13 | 同上（摘要框） |")
 a("| FY2027 非 GAAP EPS 共識 | 27.51 | 2026-10-13 | 同上 |")
-a("現價 234.79（2026-11-27，Fox Business 與 StockAnalysis 兩處同值；對照 Trading Economics 敘述句 234.14）；共識資料日距現價日 31 日，逾期。")
+a("研究包擷取時（2026-11-27）現價 234.79（Fox Business 與 StockAnalysis 兩處同值；對照 Trading Economics 敘述句 234.14）；模型 v0.2 改讀共用收盤檔，見 (7a)。賣方共識資料日 2026-10-13，距現價日 2026-12-02 逾期。")
+a("")
+a("## (7a) 市場輸入更新（2026-12-03，工作單 G14）")
+a("模型 v0.2 的現價、rf、同業 P/S、相對倍數改讀 `software_ai/data` 的共用資料檔（上述 2026-11-27 的市場數字為前版擷取值，保留作紀錄；賣方共識本版未換，只作對照）。")
+a("")
+a("| 項目 | 前版（v0.1） | 本版（v0.2） | 來源檔 |")
+a("|---|---|---|---|")
+a(f"| 現價 | 234.79（2026-11-27） | {AI.PXC['close']:.2f}（{AI.PXC['date']}） | data/px/closes_{AI.PXD}.csv |")
+a(f"| 無風險利率 | 4.85%（FRED DGS10，2026-11-25） | {AI.PXR['value']:.2%}（^TNX 收盤，{AI.PXR['date']}） | data/market_params_{AI.PXD}.json |")
+a(f"| 同業中位 P/S（7 家） | 4.46（2026-11-27 目標；4 家非當日資料） | {AI.PP['peer_median_ps']:.2f}（{AI.PPD}；逾期 {AI.PP['n_stale']} 家） | data/relmult_hist/out/{AI.PPF} |")
+a(f"| 相對倍數 geo_base | {AI.RMJ['geo_base']:.4f} | {AI.RMJ['geo_base']:.4f}（方法 v2，數值不變） | data/relmult_hist/out/adobe.json |")
+a("")
+a("季度實績：截至 2026-12-02 無新季度實績（EDGAR 申報清單：最近 10-Q 為 2026-09-22 申報，期末 2026-08-28；Q4 FY2026 於 2026-11-27 結束，預計約 2026-12-09 公布）。")
 a("")
 a("## (8) 多空各 3 點（含出處）")
 a("**多方**")
 for t in ["AI-first ARR 超過 650 百萬美元、年增超過 150%，Firefly 應用 ARR 季增約 40%（Q3 FY2026 法說，Nasdaq 轉述；Interested-party）；免費增值使用者超過 1 億。",
           "Total Adobe ARR 27.5B（年增 11.2%）、RPO 22.16B（Q3 10-Q；Verified）；非 GAAP 營業利益率約 45%、9M26 回購 6.82B（10-Q；Verified）。",
-          "P/S 3.52（現價 234.79 計；同業 P/S 檔以 234.14 計為 3.51）低於同業中位 4.46（市值 ÷ TTM 營收；Derived，software_ai/data/relmult_hist）；賣方平均目標價 272.31 高於現價（StockAnalysis，2026-10-13；Interested-party）。"]:
+          f"P/S {AI.PP_OWN:.2f}（現價 {AI.PXC['close']:.2f}，{AI.PXC['date']} 計）低於同業中位 {AI.PP['peer_median_ps']:.2f}（市值 ÷ TTM 營收；Derived，software_ai/data/relmult_hist）；賣方平均目標價 272.31 高於現價（StockAnalysis，2026-10-13；Interested-party）。"]:
     a("- " + t)
 a("**空方**")
 for t in ["Q3 訂閱成本年增 24%、託管與資料中心貢獻 22 個百分點；非 GAAP 營業利益率年減 2.3 個百分點（Q3 10-Q；Verified）——AI 推論與 Semrush 稀釋利潤率。",

@@ -1,6 +1,6 @@
 # HubSpot（HUBS）事實總帳：每個數字一列（指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因）。
 # 本檔是 data/facts_hubspot.csv、data/research_hubspot.md 與 xlsx Hist 頁的單一來源（改數字只改這裡）。
-# 金額單位：百萬美元（US$M）；10-K／10-Q／新聞稿原表為千美元，除以 1,000。擷取日 2026-11-16。
+# 金額單位：百萬美元（US$M）；10-K／10-Q／新聞稿原表為千美元，除以 1,000。擷取日 2026-11-16（G14 市場輸入列為 2026-12-03）。
 # 用法：python3 software_ai/hubspot/facts_hubspot.py   → 寫 data/facts_hubspot.csv
 import csv
 import os
@@ -219,6 +219,14 @@ f("HUBS 收盤價", 215.84, "US$", "2026-11-12", "收盤", "QQ", "歷史收盤�
 f("HUBS 收盤價", 216.64, "US$", "2026-11-04", "法說當日收盤", "QQ", "歷史收盤價表", V)
 f("HUBS 收盤價", 204.96, "US$", "2026-11-05", "財報後首日收盤", "QQ", "歷史收盤價表", V)
 f("美國 10 年期公債殖利率", 0.0510, "比率", "2026-11-12", "工作單 G5.2 統一值（FRED DGS10；現價日前 1 個交易日）；v0.1 曾用 Trading Economics 2026-11-13 約 5.15%", "FRED", "DGS10 2026-11-12", V)
+# ---------------- 市場輸入更新（工作單 G14，2026-12-03）：讀 software_ai/data 的共用資料檔，不再逐家抓取 ----------------
+G14 = "2026-12-03"
+F.append(["HUBS 收盤價（G14 現價）", 201.779999, "US$", "2026-12-02", "收盤（Yahoo Finance 日線，未還原股利）", "software_ai/data/px/closes_20261202.csv｜代號 HUBS｜經 software_ai/data/tools/px.py 讀取", G14, V, ""])
+F.append(["美國 10 年期公債殖利率（G14）", 0.0508, "比率", "2026-12-02", "CBOE ^TNX 收盤 5.076（現價日同日）；FRED 至 2026-11-30 為 4.93（12-01、12-02 擷取時尚未公布），公布後應複核", "software_ai/data/market_params_20261202.json｜rf.US", G14, V, ""])
+F.append(["同業中位 P/S（G14；11 家）", 4.5174, "倍", "2026-12-02", "市值（收盤×股數）÷最新 TTM 營收；11 家皆為 12-02 價格日，逾期 0 家；部分同業 TTM 營收落後一季（資料商快照早於最近財報），P/S 略偏高", "software_ai/data/relmult_hist/out/peer_ps_20261202_hubspot.json｜hubspot.groups.all.peer_median_ps；股數與 TTM 營收 data/px/peer_fundamentals_20261202.csv", G14, D, ""])
+F.append(["HUBS 現行 P/S（G14）", 2.7472, "倍", "2026-12-02", "市值 9,854.2 百萬美元（201.78×48.836461）÷TTM 營收 3,587.047（Q3 2026）", "同上｜hubspot.own_ps", G14, D, ""])
+F.append(["相對倍數 geo_base（方法 v2）", 1.2714865566748963, "倍", "窗口 2021-09-30 至 2026-06-30", "方法 v2（2026-11-30）；HubSpot 數值與方法 v1 相同；低／高 0.6465／1.5797", "software_ai/data/relmult_hist/out/hubspot.json｜groups.all.geo_base", G14, D, ""])
+F.append(["季度實績查核（G14）", "截至 2026-12-02 無新季度實績", "文字", "Q3 2026 為最近實績季", "最近實績季 Q3 2026（期末 2026-09-30；新聞稿 2026-11-04）；Q4 2026 期末 2026-12-31 晚於 2026-12-02，不可能已公布；公司未揭露 Q4 公布日（新聞稿只給 Q4 與全年指引），預計 2027-02", "https://www.sec.gov/Archives/edgar/data/1404655/000119312526447249/hubs-ex99_1.htm｜8-K 附件 99.1（WebFetch 讀原文）；EDGAR 申報清單頁因 robots 限制讀不到，未逐筆核對 12-02 前有無其他 8-K", G14, V, ""])
 f("HUBS β（5 年）", 1.24, "無單位", "2026-10-26", "StockAnalysis；未載報酬頻率", "SA", "Beta (5Y)", A, INC_MKT)
 f("HUBS β", 1.19, "無單位", "Q2 後（無日期）", "MarketBeat", "MB", "Beta", A, INC_MKT)
 f("同業前瞻 P/E：Salesforce", 13.6, "倍", "2026-11-13", "ChartRow Forward P/E（口徑與日期以頁面為準，疑為非 GAAP 一年期前瞻；未核）", "CR", "https://chartrow.com/quote/crm", A, INC_MKT)

@@ -527,7 +527,7 @@
     {
      "type": "note",
      "parts": [
-      "@Recon!A54"
+      "@Recon!A56"
      ]
     },
     {
@@ -1994,7 +1994,7 @@
     },
     {
      "type": "table",
-     "caption": "@Recon!A56",
+     "caption": "@Recon!A58",
      "head": [
       "項目",
       "數值",
@@ -2002,48 +2002,38 @@
      ],
      "rows": [
       [
-       "@Recon!A58",
-       "@Recon!B58|n3",
-       "@Recon!C58"
-      ],
-      [
-       "@Recon!A59",
-       "@Recon!B59|n3",
-       "@Recon!C59"
-      ],
-      [
        "@Recon!A60",
        "@Recon!B60|n3",
        "@Recon!C60"
       ],
       [
        "@Recon!A61",
-       "@Recon!B61|n2",
+       "@Recon!B61|n3",
        "@Recon!C61"
       ],
       [
        "@Recon!A62",
-       "@Recon!B62|p1",
+       "@Recon!B62|n3",
        "@Recon!C62"
       ],
       [
        "@Recon!A63",
-       "@Recon!B63|p1",
+       "@Recon!B63|n2",
        "@Recon!C63"
       ],
       [
        "@Recon!A64",
-       "@Recon!B64|n2",
+       "@Recon!B64|p1",
        "@Recon!C64"
       ],
       [
        "@Recon!A65",
-       "@Recon!B65|n3",
+       "@Recon!B65|p1",
        "@Recon!C65"
       ],
       [
        "@Recon!A66",
-       "@Recon!B66|n3",
+       "@Recon!B66|n2",
        "@Recon!C66"
       ],
       [
@@ -2055,25 +2045,35 @@
        "@Recon!A68",
        "@Recon!B68|n3",
        "@Recon!C68"
+      ],
+      [
+       "@Recon!A69",
+       "@Recon!B69|n3",
+       "@Recon!C69"
+      ],
+      [
+       "@Recon!A70",
+       "@Recon!B70|n3",
+       "@Recon!C70"
       ]
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Recon!A70"
+      "@Recon!A72"
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@README!A86"
+      "@README!A91"
      ]
     },
     {
      "type": "note",
      "parts": [
-      "@Recon!A93"
+      "@Recon!A95"
      ]
     },
     {
@@ -2199,16 +2199,16 @@
     {
      "type": "list",
      "items": [
-      "@README!A72",
-      "@README!A73",
-      "@README!A74",
-      "@README!A75",
-      "@README!A76",
       "@README!A77",
       "@README!A78",
       "@README!A79",
       "@README!A80",
-      "@README!A81"
+      "@README!A81",
+      "@README!A82",
+      "@README!A83",
+      "@README!A84",
+      "@README!A85",
+      "@README!A86"
      ]
     },
     {

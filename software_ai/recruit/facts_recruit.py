@@ -21,10 +21,7 @@ SRC = {
     "E25Q3": "決算說明 FY2025 Q3 recruit_202603Q3_earnings_en（2026-02）" + U + "recruit_202603Q3_earnings_en/",
     "E24Q4": "決算說明 FY2024 Q4（年度）Recruit_202503Q4_earnings_en.html（2025-05）" + U + "Recruit_202503Q4_earnings_en.html",
     "SHASHI": "第二來源：the-shashi.com/tse/6098/segment/（有價證券報告書整理頁）",
-    "PX1": "traders.co.jp/stocks/61_6098（2026-11-27 15:30，15 分鐘延遲）https://www.traders.co.jp/stocks/61_6098",
-    "PX2": "minkabu.jp/stock/6098（11/27 最新價、11/26 前日終値）https://minkabu.jp/stock/6098",
     "SA": "stockanalysis.com/quote/tyo/6098/statistics/（頁面價格日 2026-10-23）",
-    "MOF": "財務省 国債金利 jgbcme.csv 10 年（2026-11-26）；software_ai/data/batch2_market_params.json",
 }
 IP_CO = "公司管理層：向市場說明業績與策略的誘因"
 IP_ST = "賣方：目標價與評等受業務關係與預期影響"
@@ -160,11 +157,7 @@ f("div_h1_26", "中期股利", 13.0, "日圓/股", "FY2026 H1", "FY2026 全年�
 f("div_fy25", "FY2025 股利合計", 25.0, "日圓/股", "FY2025", "", "E26Q2", "Verified")
 f("emp_FY2025", "員工數（合併，期末）", 45586, "人", "FY2025（2026-03）", "有價證券報告書；分部：Staffing 13,354、HR Technology 18,005、MMT 14,096", "SHASHI", "Verified")
 
-# ---------------- 價格、利率 ----------------
-f("px_1127", "收盤價（東證 6098）", 16700, "日圓", "2026-11-27", "東證收盤，15:30", "PX1", "Verified")
-f("px_1127_2", "收盤價第二來源", 16700, "日圓", "2026-11-27", "minkabu 最新價 11/27（頁面無時間戳）", "PX2", "Verified")
-f("px_1126", "收盤價（前一交易日）", 17245, "日圓", "2026-11-26", "兩源一致", "PX1", "Verified")
-f("rf_jp", "日本 10 年期國債殖利率", 0.02704, "比率", "2026-11-26", "MOF jgbcme.csv 10 年欄", "MOF", "Verified")
+# 現價、匯率、rf：G14 起改讀 software_ai/data/px/closes_<日期>.csv 與 market_params_<日期>.json（見 build_recruit.py MKT 區塊），本檔不放市場輸入
 
 # ---------------- KPI（公司自揭；Interested-party） ----------------
 f("kpi_us_rev_FY2025", "Indeed 美國營收（US$bn）", 5.31, "十億美元", "FY2025", "法說會：+8.8% YoY", "C25Q4", "Interested-party", IP_CO)

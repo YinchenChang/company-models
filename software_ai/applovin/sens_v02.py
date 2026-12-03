@@ -1,6 +1,6 @@
 # AppLovin 敏感度（v0.1）：一次改一個（或聯動改數個）In 頁輸入，整本以 LibreOffice 重算，讀 Val 頁加權目標價、DCF 目標價、投資建議、CF 收支關卡 B、FY2027 營收 B 與輸入指紋，
 # 寫成 JSON 供 build_applovin.py --sens 使用（鍵＝案例 id）。案例清單來自 build_applovin.py --cases（同一份定義，不手寫）。
-# 用法：python3 software_ai/applovin/sens_v02.py <工作資料夾> <輸出 sens.json>（環境變數 JOBS＝平行數，預設 2）
+# 用法：python3 software_ai/applovin/sens_v02.py <工作資料夾> <輸出 sens.json>（環境變數 JOBS＝平行數，預設 1；LO_PROFILE＝LibreOffice 設定檔資料夾）
 import json, os, subprocess, sys, shutil, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import openpyxl
@@ -20,13 +20,14 @@ def build(name, sets):
 
 def recalc(raw):
     out = os.path.join(WD, "out"); os.makedirs(out, exist_ok=True)
-    prof = tempfile.mkdtemp(prefix="lo_app_")
+    shared = os.environ.get("LO_PROFILE")   # G14：多代理同時建置時各用各的 LibreOffice 設定檔
+    prof = shared or tempfile.mkdtemp(prefix="lo_app_")
     for _try in range(4):   # soffice 偶發失敗（平行啟動）：重試
         rc = subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", out, raw],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, "LC_ALL": "C.UTF-8"}, timeout=900).returncode
         if rc == 0 and os.path.exists(os.path.join(out, os.path.basename(raw))): break
     else: raise SystemExit("soffice 重算失敗：" + raw)
-    shutil.rmtree(prof, ignore_errors=True)
+    if not shared: shutil.rmtree(prof, ignore_errors=True)
     return os.path.join(out, os.path.basename(raw))
 
 
@@ -47,7 +48,7 @@ cases = json.loads(subprocess.check_output([sys.executable, BUILD, "--cases"]))
 jobs = {"base|base": []}
 for cs in cases: jobs[cs["id"]] = cs["sets"]
 res = {}
-with ThreadPoolExecutor(max_workers=int(os.environ.get("JOBS", "2"))) as ex:
+with ThreadPoolExecutor(max_workers=int(os.environ.get("JOBS", "1"))) as ex:
     futs = {k: ex.submit(run, f"c{i:02d}", sets) for i, (k, sets) in enumerate(jobs.items())}
     for k, f in futs.items():
         o = f.result(); res[k] = {**o, "set": jobs[k]}

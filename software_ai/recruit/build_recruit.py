@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recruit Holdings（6098）個股模型 v0.1：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
+"""Recruit Holdings（6098）個股模型 v0.2：命題（人力替代率 × 招聘量）＋官方營收分部 → 損益 → DCF／分部 P/S 加總 → 目標價。
 
 用法：
   python3 software_ai/recruit/build_recruit.py <raw.xlsx> [--sens sens.json] [--set key=value ...]
@@ -7,7 +7,7 @@
 本版未做先驗。金額＝十億日圓，除非另註。FY 依公司命名：FY2025＝2025-04～2026-03（4 月制，以起始年命名）。
 歷史數字取自 facts_recruit.py（單一來源；Q 頁複寫，data/facts_recruit.csv 同源），來源與標記逐列寫在 Q 頁。
 """
-import datetime, hashlib, json, os, re, statistics, sys
+import datetime, hashlib, importlib.util, json, os, re, statistics, sys
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter as L
@@ -16,12 +16,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import facts_recruit as FR
 
-VER = "0.1"
-PXDATE = datetime.date(2026, 11, 27)
-VALDATE = datetime.date(2026, 11, 27)
-DATADATE = datetime.date(2026, 11, 11)      # 最新財報 FY2026 Q2 發布日
-BUILDDATE = datetime.date(2026, 11, 29)
+VER = "0.2"
+BUILDDATE = datetime.date(2026, 12, 3)
 FYE = datetime.date(2027, 3, 31)
+
+# G14：市場輸入一律在建置時讀共用資料檔（不寫死、不留副本）：現價、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。
+# 下列「MKT」區塊是建置程式唯一讀市場輸入之處；匯率 fx（In 頁）為 H1 FY2026 期間平均（公司揭露），不是現價日即期，維持原定義，不讀 FX_USDJPY。
+DATA = os.path.join(HERE, "..", "data")
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+# ---- MKT 區塊開始 ----
+PXC, RFC, FXC = PX.close("RECRUIT"), PX.rf("JP"), PX.fx("USDJPY")
+PXDATE = datetime.date.fromisoformat(PXC["date"])
+RFDATE = datetime.date.fromisoformat(RFC["date"])
+PPF = os.environ.get("RC_PEER_PS_FILE") or ("peer_ps_%s_recruit.json" % PX.DATE)     # 影響拆解用：環境變數指向較舊的同業現價檔
+# ---- MKT 區塊結束 ----
+PXF = "closes_%s.csv" % PX.DATE
+VALDATE = PXDATE
+DATADATE = datetime.date(2026, 11, 11)      # 最新財報 FY2026 Q2 發布日；2026-12-02 前無新季度實績（見 README）
 
 args = sys.argv[1:]
 OUT = args[0]
@@ -30,7 +41,9 @@ OVR = {}
 for i, a in enumerate(args):
     if a == "--set":
         k, v = args[i + 1].split("=", 1)
-        OVR[k] = float(v)
+        OVR[k] = datetime.date.fromisoformat(v) if k.endswith("_date") else float(v)
+if "px_date" in OVR:        # 影響拆解（舊現價日）：評價日跟著現價日走
+    PXDATE = VALDATE = OVR["px_date"]
 
 BLUE = Font(color="0000FF")
 BOLD = Font(bold=True)
@@ -44,12 +57,15 @@ tk_astra = SNAP["items"]["IF_PriceRef_Astra"]["values"]
 tk_fc_luna = SNAP["items"]["IF_FullCost_Luna"]["values"]["VR200 NVL72"]["基準"]
 tk_taskmult = SNAP["items"]["IF_TaskTokMult"]["values"]
 
-RMJ = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "recruit.json"), encoding="utf-8"))
+RMJ = json.load(open(os.path.join(DATA, "relmult_hist", "out", "recruit.json"), encoding="utf-8"))
+RM_METHOD = RMJ["method_version"].split("（")[0]
 RMG = RMJ["groups"]
 GN = {"hrt": "HR Technology", "stf": "Staffing", "mmt": "MMT"}
 SEGS = ["hrt", "stf", "mmt"]
 RMSEG = {k: RMG[GN[k]] for k in SEGS}
-PSJ = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "peer_ps_20261127_recruit.json"), encoding="utf-8"))["companies"]["recruit"]["groups"]
+PSJF = json.load(open(os.path.join(DATA, "relmult_hist", "out", PPF), encoding="utf-8"))
+PSJ = PSJF["companies"]["recruit"]["groups"]
+PS_ASOF = datetime.date.fromisoformat(PSJF["as_of"])
 PSNAMES = {"hrt": [("SEEK", "SEEK"), ("ZIP", "ZipRecruiter"), ("BZ", "Kanzhun（BOSS 直聘）"), ("NAUKRI", "Info Edge（Naukri）")],
            "stf": [("PERSOL", "Persol Holdings"), ("RANDSTAD", "Randstad"), ("MAN", "ManpowerGroup"), ("RHI", "Robert Half")],
            "mmt": [("CYBERAGENT", "CyberAgent"), ("LYCORP", "LY Corporation"), ("ZOZO", "ZOZO"), ("MERCARI", "Mercari"), ("RAKUTEN", "Rakuten Group")]}
@@ -60,11 +76,13 @@ for k_, lst_ in PSNAMES.items():
     g_ = GN[k_]
     _stale = {x.split("(")[0]: datetime.date.fromisoformat(x.split("(")[1].rstrip(")")) for x in PSJ[g_]["stale"]}
     for tk_, nm_ in lst_:
-        PSROWS.append((k_, tk_, nm_, float(PSJ[g_]["peers"][tk_]), _stale.get(tk_, PXDATE), _cur[tk_]))
+        PSROWS.append((k_, tk_, nm_, float(PSJ[g_]["peers"][tk_]), _stale.get(tk_, PS_ASOF), _cur[tk_]))
+PSROWS_D = {x[1]: x[3] for x in PSROWS}
+PSROWS_N = {k_: [x for x in PSROWS if x[0] == k_] for k_ in SEGS}
 PSDB = {k_: PSJ[GN[k_]]["db_last_quarter"]["median"] for k_ in SEGS}
 # 全公司對「分部加權同業 P/S」的歷史中位（Sens 對照案）：逐季 Recruit 全公司 P/S ÷ Σ（權重 × 分部同業中位 P/S）；
 # 權重＝情境 B 目標時點 TTM 分部營收（十億日圓，Val 頁 C 欄）；sens_recruit.py 會比對基準活頁簿的實際值（相差 > 1% 即失敗）
-CO_W = {"hrt": 2126.5, "stf": 1877.1, "mmt": 603.7}
+CO_W = {"hrt": 2128.5, "stf": 1877.6, "mmt": 603.9}
 _ser = {k_: {r_["q"]: r_ for r_ in RMG[GN[k_]]["ps_series"]} for k_ in SEGS}
 _co = []
 for _q_ in _ser["mmt"]:
@@ -167,14 +185,13 @@ PSTAT = "Interested-party"
 
 sec("A. 日期、現價、股數與資產負債")
 inp("data_date", "資料截止日（最新財報＝FY2026 Q2，2026-11-11 發布）", "日期", None, DATADATE, None, "Derived", "公司決算說明發布日")
-inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", "東證 2026-11-27 收盤（traders.co.jp 15:30、minkabu.jp 兩源）")
-inp("rf_date", "無風險利率基準日", "日期", None, datetime.date(2026, 11, 26), None, "Verified", "software_ai/data/batch2_market_params.json（日本財務省 jgbcme.csv）")
+inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"software_ai/data/px/{PXF}（東證 6098 收盤，Yahoo Finance 日線）")
+inp("rf_date", "無風險利率基準日", "日期", None, RFDATE, None, "Verified", f"software_ai/data/market_params_{PX.DATE}.json（JP；日本財務省 jgbcme.csv）")
 inp("cons_date", "共識目標價基準日", "日期", None, datetime.date(2026, 10, 23), None, "Verified", "stockanalysis.com 統計頁頁面日期（逾期）")
 inp("val_date", "評價日", "日期", None, VALDATE, None, "Derived", "同股價基準日（資產負債表為 2026-09-30，見下）")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(E6,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("fye", "FY2026 會計年度結束日（公司以起始年命名：FY2026＝2026-04～2027-03）", "日期", None, FYE, None, "Verified", "公司 3 月制")
-inp("px", "現價（2026-11-27 收盤）", "日圓", None, float(fv("px_1127")), None, "Verified", "traders.co.jp/stocks/61_6098（2026-11-27 15:30，15 分鐘延遲）", "第二來源見 px2；前一交易日 11-26 為 17,245，單日 −3.2%")
-inp("px2", "現價第二來源（2026-11-27）", "日圓", None, float(fv("px_1127_2")), None, "Verified", "minkabu.jp/stock/6098（11/27 最新價；頁面無時間戳）", "兩源一致；Verified")
+inp("px", f"現價（{PXDATE.isoformat()} 收盤）", "日圓", None, PXC["close"], None, "Verified", f"software_ai/data/px/{PXF}（RECRUIT／6098.T）：{PXC['source']}", "同批統一現價檔；不另存副本")
 inp("sh_out", "發行股數（含庫藏，2026-09-30）", "百萬股", None, SH_IN, None, "Verified", E26 + " p.2", "封面／股本資訊；與 stockanalysis 比對未做")
 inp("sh_tsy", "庫藏股合計（2026-09-30；含信託持股）", "百萬股", None, SH_TS, None, "Verified", E26 + " p.2：直接持有 44,468,480 ＋ 信託 41,857,551", "")
 inp("sh_trust", "其中：BIP／ESOP 股票交付信託持股（視同待交付的 RSU 類）", "百萬股", None, SH_TR, None, "Verified", E26 + " p.2", "")
@@ -191,7 +208,7 @@ inp("nci_mult", "非控制權益估值倍數（帳面＝1）", "倍", 1.0, 1.0, 
 inp("bb_rem", "庫藏股授權餘額（上限 3,500 億日圓 − 累計買回 1,781.35 億；期限至 2027-03-31）", "十億日圓", None, (fv("bb_prog") - fv("bb_cum_1031")) / 1000, None, "Derived", E26 + "：2026-10-14 變更計畫；累計至 2026-10-31", "資訊列，不進公式：DCF 視買回為價值中性（以公平價買回不改每股價值）；已買回部分已反映在庫藏股（上列）與現金（2026-09-30）；10 月買回 4.65 億日圓（28,200 股）未調整", "#,##0.000")
 
 sec("B. 營收：HR Technology（命題模組：職缺 × 每職缺營收 ARPJ）")
-inp("fx", "日圓兌美元（FY2026 起；HR Technology 以美元計價後換算）", "日圓/US$", 140, fv("fx_h1_26"), 170, "Assumed", "H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；Verified）凍結；未取得 2026-11-27 現匯；證據邊界內不預測匯率，區間取 ±", "同時影響美元收入換算與推論成本", "0.0")
+inp("fx", "日圓兌美元（FY2026 起；HR Technology 以美元計價後換算）", "日圓/US$", 140, fv("fx_h1_26"), 170, "Assumed", f"H1 FY2026 平均 159.2（Q1 159.38、Q2 159.19；Verified）凍結：這是公司揭露的期間平均匯率，不是現價日即期，維持原定義不隨現價日更新（G14 補充）；{FXC['date']} 即期 USDJPY {FXC['rate']:.2f}（software_ai/data/px/{PXF} FX_USDJPY）僅供對照，Sens 高案 170 涵蓋；證據邊界內不預測匯率，區間取 ±", "同時影響美元收入換算與推論成本", "0.0")
 inp("post26", "美國職缺數（日均付費職缺）年增：FY2026", "%", -0.05, -0.02, 0.01, "Assumed", "公司口徑：FY2025 −7%、H1 FY2026 −3%（Q2 −2%）（Interested-party）；公司 FY2026 預期 −1%（Interested-party，不作基準）", "", "0.0%")
 inp("post27", "美國職缺數年增：FY2027", "%", -0.08, -0.01, 0.04, "Assumed", "無證據：趨穩假設；區間含再降與回升", "", "0.0%")
 inp("post32", "美國職缺數年增：FY2032（FY2027→FY2032 線性）", "%", -0.02, 0.02, 0.05, "Assumed", "無證據：收斂到名目成長附近", "", "0.0%")
@@ -269,7 +286,7 @@ inp("h1_oi", "H1 FY2026 營業利益（2026-04～09，IFRS）", "十億日圓", 
 inp("h1_rev", "H1 FY2026 營收", "十億日圓", None, fv("rev_H1FY2026") / 1000, None, "Verified", E26 + " p.9", "同上", "#,##0.000")
 
 sec("F. 折現率與估值規則")
-inp("rf", "無風險利率（日本 10 年期國債，2026-11-26 收盤）", "%", None, float(fv("rf_jp")), None, "Verified", "財務省 jgbcme.csv 10 年（2.704%）；software_ai/data/batch2_market_params.json（全批統一值）", "距現價基準日 1 個交易日；Trading Economics 同日盤中值低 5–7bp（不同基準），以官方值為準", "0.000%")
+inp("rf", f"無風險利率（日本 10 年期國債，{RFDATE.isoformat()}；同批統一值）", "%", None, RFC["value"], None, RFC["tag"], f"software_ai/data/market_params_{PX.DATE}.json（JP）：{RFC['source']}", RFC["note"], "0.000%")
 BETA_BLUME = 0.67 * float(fv("beta_sa")) + 0.33   # 單一來源：此式為 β 的唯一計算處（In 頁 beta 列、README 引用同值）
 inp("beta", "β（Blume 調整：0.67 × 原始 β ＋ 0.33；原始 β 為資料商單一來源 5 年）", "倍", 0.8, BETA_BLUME, 1.2, "Interested-party", f"原始 β {float(fv('beta_sa')):.2f}（stockanalysis.com 統計頁 2026-10-23，口徑未揭露；第二來源未取得）× 0.67 ＋ 0.33 ＝ {BETA_BLUME:.3f}；Blume 係數為 DCF 規格慣例（單一來源，記於本列與 README）", "單一來源（未取得第二來源），區間 0.8–1.2 為 Assumed；原始 β 0.99 與調整後 0.993 差異極小", "0.000")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "DCF 標準規格預設 5%（敏感度 4–6%）", "", "0.0%")
@@ -280,14 +297,15 @@ _REL_NOTE = "三分部同取 1.00（G3 第 4 條退路；README 複製規則 (4)
 inp("rel_hrt", "HR Technology 相對倍數 rel_mult（取 1.00）", "倍", 0.7, 1.0, 1.5, "Assumed", f"工具輸出讀數（對照，不採用）：P/S 讀數 {RMSEG['hrt']['ps_reading']:.3f}，見 Peers 頁", _REL_NOTE % CO_MED, "0.000")
 inp("rel_stf", "Staffing 相對倍數 rel_mult（取 1.00）", "倍", 0.7, 1.0, 1.5, "Assumed", f"工具輸出讀數（對照，不採用）：P/S 讀數 {RMSEG['stf']['ps_reading']:.2f}，見 Peers 頁", _REL_NOTE % CO_MED, "0.000")
 inp("rel_mmt", "MMT 相對倍數 rel_mult（取 1.00）", "倍", 0.7, 1.0, 1.5, "Assumed", f"工具輸出讀數（對照，不採用）：P/S 讀數 {RMSEG['mmt']['ps_reading']:.3f}，見 Peers 頁", _REL_NOTE % CO_MED, "0.000")
-inp("psm_hrt", "HR Technology 同業中位 P/S（2026-11-27 目標；Comparable 主腿）", "倍", PSQ["hrt"][0], f"=Peers!$C${PSMED['hrt']}", PSQ["hrt"][2], "Analogy", "software_ai/data/relmult_hist/out/peer_ps_20261127_recruit.json（市值÷TTM 營收；非 11-27 者逐家標逾期，見 Peers 頁）；低／高＝同業第 1／第 3 四分位", "P/S＝市值÷TTM 營收；4 家含 Info Edge（P/S 23.5，含投資組合，拉高中位）", "0.00")
-inp("psm_stf", "Staffing 同業中位 P/S（2026-11-27 目標）", "倍", PSQ["stf"][0], f"=Peers!$C${PSMED['stf']}", PSQ["stf"][2], "Analogy", "同上", "4 家；價格日最舊 2026-08-31（Robert Half）", "0.00")
-inp("psm_mmt", "MMT 同業中位 P/S（2026-11-27 目標）", "倍", PSQ["mmt"][0], f"=Peers!$C${PSMED['mmt']}", PSQ["mmt"][2], "Analogy", "同上", "5 家（日本平台）；ZOZO、Mercari、Rakuten、LY 價格日非 11-27", "0.00")
+_PSSRC = f"software_ai/data/relmult_hist/out/{PPF}（市值÷TTM 營收；價格日 {PS_ASOF.isoformat()}，非該日者逐家標逾期，見 Peers 頁）"
+inp("psm_hrt", f"HR Technology 同業中位 P/S（{PS_ASOF.isoformat()} 現價；Comparable 主腿）", "倍", PSQ["hrt"][0], f"=Peers!$C${PSMED['hrt']}", PSQ["hrt"][2], "Analogy", _PSSRC + "；低／高＝同業第 1／第 3 四分位", f"P/S＝市值÷TTM 營收；4 家含 Info Edge（P/S {PSROWS_D['NAUKRI']:.1f}，含投資組合，拉高中位）", "0.00")
+inp("psm_stf", f"Staffing 同業中位 P/S（{PS_ASOF.isoformat()} 現價）", "倍", PSQ["stf"][0], f"=Peers!$C${PSMED['stf']}", PSQ["stf"][2], "Analogy", "同上", f"{len(PSROWS_N['stf'])} 家；價格日最舊 {min(x[4] for x in PSROWS_N['stf']).isoformat()}", "0.00")
+inp("psm_mmt", f"MMT 同業中位 P/S（{PS_ASOF.isoformat()} 現價）", "倍", PSQ["mmt"][0], f"=Peers!$C${PSMED['mmt']}", PSQ["mmt"][2], "Analogy", "同上", f"{len(PSROWS_N['mmt'])} 家（日本平台）；價格日最舊 {min(x[4] for x in PSROWS_N['mmt']).isoformat()}", "0.00")
 inp("w_dcf", "加權目標價：DCF 權重", "%", 0.3, 0.5, 0.7, "Assumed", "預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）", "", "0%")
 inp("tpw_A", "情境權重 A（樂觀）", "%", None, 0.25, None, "Assumed", "DCF 標準規格第 3 節預設 25／50／25", "", "0%")
 inp("tpw_B", "情境權重 B（基準）", "%", None, 0.50, None, "Assumed", "同上", "", "0%")
 inp("tpw_C", "情境權重 C（保守）", "%", None, 0.25, None, "Assumed", "同上", "", "0%")
-inp("cons_tp", "賣方平均目標價（日圓；16 家，2026-10-23）", "日圓", None, float(fv("cons_tp")), None, PSTAT, "stockanalysis.com 統計頁（頁面日期 2026-10-23，早於 11-27 現價日，逾期）", "來源誘因：賣方預估；只作對照", "#,##0")
+inp("cons_tp", "賣方平均目標價（日圓；16 家，2026-10-23）", "日圓", None, float(fv("cons_tp")), None, PSTAT, "stockanalysis.com 統計頁（頁面日期 2026-10-23，早於現價日，逾期）", "來源誘因：賣方預估；只作對照", "#,##0")
 inp("g_rev26", "公司指引：FY2026 營收（十億日圓；2026-08-07 上修，11-11 維持）", "十億日圓", None, fv("g_rev_FY2026"), None, PSTAT, E26, "來源誘因：管理層指引；只作 Recon 對照，不進模型", "#,##0.0")
 inp("g_ebs26", "公司指引：FY2026 EBITDA+S（十億日圓）", "十億日圓", None, fv("g_ebs_FY2026"), None, PSTAT, E26, "同上", "#,##0.0")
 inp("g_oi26", "公司指引：FY2026 營業利益（十億日圓）", "十億日圓", None, fv("g_oi_FY2026"), None, PSTAT, E26, "同上", "#,##0.0")
@@ -741,6 +759,11 @@ for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033
                ("eqv", "股權價值"), ("shv", "每股價值（日圓，評價日）"), ("dcf12", "DCF 情境價值推到 12 個月後（× (1+ke) − 股利）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
+put(V, f"A{r}", "0.1a 終值折現年數核對（G14 第 3 條：永續價值視為最後一個預測年度年底的價值）", BOLD); r += 1
+for k, lab in (("tvyr_m", "終值折現年數（模型）＝FY2032 期中折現年數 ＋ 0.5"), ("tvyr_c", "評價日到 FY2032 年度年底（EDATE(FY2026 年底, 72)）的年數（日曆日 ÷ 365）"),
+               ("tvyr_d", "差（年）：模型 − 日曆（只因 2028、2032 兩個閏日；模型用 stub 加整年的 365 日慣例，與 tools/fcff_dcf.py 同；未修改）")):
+    VR[k] = r; put(V, f"A{r}", lab); r += 1
+r += 1
 put(V, f"A{r}", "0.0 Comparable 主腿（G6）：分部 P/S 加總＝Σ（同業中位 P/S × rel_mult × 目標時點 TTM 分部營收）− 非控制權益（P/S 為股權口徑，不再扣淨債務，淨現金已含在市值內），÷ 稀釋股數", BOLD); r += 1
 VR["pm_h"] = r
 for j_, h_ in enumerate(["分部", "情境 A", "情境 B", "情境 C", "同業中位 P/S × rel_mult", "rel_mult"]):
@@ -799,6 +822,9 @@ put(V, f"B{VR['dmkt']}", f"={I('debt0')}", None, None, "#,##0")
 put(V, f"B{VR['we']}", f"=B{VR['emkt']}/(B{VR['emkt']}+B{VR['dmkt']})", None, None, "0.0%")
 put(V, f"B{VR['wacc']}", f"=B{VR['we']}*B{VR['ke']}+(1-B{VR['we']})*B{VR['kdat']}", None, None, "0.00%")
 put(V, f"B{VR['ronic']}", f"=B{VR['wacc']}", None, None, "0.00%")
+put(V, f"B{VR['tvyr_m']}", f"=DCF!{CL[9]}6+0.5", None, None, "0.0000")
+put(V, f"B{VR['tvyr_c']}", f"=(EDATE({I('fye')},72)-{I('val_date')})/365", None, None, "0.0000")
+put(V, f"B{VR['tvyr_d']}", f"=B{VR['tvyr_m']}-B{VR['tvyr_c']}", None, None, "0.0000")
 put(V, f"B{VR['g']}", f"={I('g_tv')}", None, None, "0.0%")
 for j in range(3, 10):
     DC[f"{CL[j]}7"].value = DC[f"{CL[j]}7"].value.replace("WACCROW", str(VR["wacc"]))
@@ -869,9 +895,9 @@ for k, dref in (("o_rf", I('rf_date')), ("o_cons", I('cons_date'))):
 put(V, f"B{VR['o_peer']}", f"=MIN(Peers!$D${PS0}:$D${PS0 + len(PSROWS) - 1})", None, None, "yyyy-mm-dd")
 put(V, f"C{VR['o_peer']}", f'=COUNTIF(Peers!$E${PS0}:$E${PS0 + len(PSROWS) - 1},"逾期")&" 列逾期（共 {len(PSROWS)} 列）；最舊價格日見 B"')
 for k, lab, note in (("tpdcf", "DCF 目標價（情境加權）", "三情境 DCF 推到 12 個月後（扣期間股利）依權重 25／50／25 加權"),
-                     ("tpcomp", "Comparable 目標價（P/S 主腿，情境加權）", "同業中位 P/S（2026-11-27 目標，Analogy）× rel_mult（三分部皆取 1.00，Assumed）× 目標時點 TTM 分部營收，只扣非控制權益"),
+                     ("tpcomp", "Comparable 目標價（P/S 主腿，情境加權）", f"同業中位 P/S（{PS_ASOF.isoformat()}，Analogy）× rel_mult（三分部皆取 1.00，Assumed）× 目標時點 TTM 分部營收，只扣非控制權益"),
                      ("tp", "目標價（DCF 與 Comparable 加權）", "DCF 與 Comparable 依 In 頁權重加權"),
-                     ("px", "現價（2026-11-27 收盤）", "traders.co.jp 與 minkabu.jp 兩源一致"),
+                     ("px", f"現價（{PXDATE.isoformat()} 收盤）", f"software_ai/data/px/{PXF}（單一來源，同批統一現價檔）"),
                      ("cons", "市場共識目標價", "stockanalysis.com 16 家，2026-10-23（早於現價日，逾期）；只作對照"),
                      ("up", "上檔空間：加權目標價", ""), ("upc", "上檔空間：Comparable 目標價", ""),
                      ("tier", "上檔空間級距", "五級固定規則；> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空"),
@@ -889,7 +915,7 @@ V.column_dimensions["A"].width = 64; V.column_dimensions["E"].width = 70
 # =====================================================================================
 PE = S["Peers"]
 put(PE, "A1", "Peers — 歷史相對倍數（relmult_hist JSON 讀數）與同業現價 P/S（Comparable 主腿；標記 Analogy）", BOLD)
-put(PE, "A2", "同業 P/S＝市值÷TTM 營收（stockanalysis.com 季度比率頁 Current 欄與統計頁；MMT 組沿用他代理已寫的 2026-11-27 列與 peer_ps_20261113.csv），價格日目標 2026-11-27，非該日者逐家標逾期（逾期＝與現價基準日相差超過 2 個交易日）。同業會計準則與租賃處理多數頁面未載，未調整。EV／EBITDA 同業倍數未取（未做對照列）。", None)
+put(PE, "A2", f"同業 P/S＝市值÷TTM 營收（價格日 {PS_ASOF.isoformat()}；股數與 TTM 營收見 software_ai/data/px/peer_fundamentals_{PX.DATE}.csv；來源 software_ai/data/relmult_hist/out/{PPF}），非該日者逐家標逾期（逾期＝與現價基準日相差超過 2 個交易日）。同業會計準則與租賃處理多數頁面未載，未調整。EV／EBITDA 同業倍數未取（未做對照列）。", None)
 put(PE, "A4", "歷史相對倍數 rel_mult（G5 第 1 條）：讀 software_ai/data/relmult_hist/out/recruit.json 的分組讀數（P/S 與 PSG 兩條序列；標 Derived）。JSON 的本公司序列為 Recruit 全公司，同業分組＝該分部的同業；因此各分部讀數只作對照，模型三分部 rel_mult 皆取 1.00（Assumed，見 In 頁）。", BOLD)
 RMH = ["分部", "P/S 讀數", "PSG 讀數", "幾何平均（基準）", "PSG／P/S 差異", "差異大於 30%", "成長比（本公司 ÷ 同業 TTM 營收成長）", "本公司 TTM 營收成長", "同業 TTM 營收成長中位", "只用 P/S", "只用 PSG", "sens.low", "sens.high", "有效點 P/S", "有效點 PSG", "基準來源", "本模型採用 rel_mult"]
 for j, h in enumerate(RMH):
@@ -904,8 +930,8 @@ for k_ in SEGS:
     fm_ = [None, "0.000", "0.000", "0.000", "0.0%", None, "0.000", "0.0%", "0.0%", "0.000", "0.000", "0.000", "0.000", "0", "0", None, "0.000"]
     for j, (v_, f_) in enumerate(zip(vals_, fm_)):
         put(PE, f"{L(j+1)}{rr_}", v_, BLUE if 0 < j < 15 and not isinstance(v_, str) else None, None, f_)
-put(PE, "A9", "讀數說明：PSG 有效點不足 12 季（SEEK 半年報、各同業 TTM 成長低於 2% 者記 N/M），三組 base 只含 P/S 讀數，psg_only 不可算。三分部的 JSON 讀數（HR Technology 0.32、Staffing 7.75、MMT 1.71）皆為「Recruit 全公司」序列對各分部同業的相對值，分部間不同質，全部不採用，模型三分部 rel_mult 取 1.00（In 頁）；Sens 以「各分部取工具輸出讀數」「全公司對分部加權同業的歷史中位 0.640 乘在加總上」兩案對照。", None)
-put(PE, "A11", "Comparable 主腿：同業 P/S（G7：peer_ps_20261127_recruit.json，市值 ÷ 最新 TTM 營收，價格日目標 2026-11-27；標 Analogy）", BOLD)
+put(PE, "A9", f"讀數說明：PSG 有效點不足 12 季（SEEK 半年報、各同業 TTM 成長低於 2% 者記 N/M），三組 base 只含 P/S 讀數，psg_only 不可算。三分部的 JSON 讀數（HR Technology {RMSEG['hrt']['geo_base']:.2f}、Staffing {RMSEG['stf']['geo_base']:.2f}、MMT {RMSEG['mmt']['geo_base']:.2f}）皆為「Recruit 全公司」序列對各分部同業的相對值，分部間不同質，全部不採用，模型三分部 rel_mult 取 1.00（In 頁）；Sens 以「各分部取工具輸出讀數」「全公司對分部加權同業的歷史中位 {CO_MED:.3f} 乘在加總上」兩案對照。", None)
+put(PE, "A11", f"Comparable 主腿：同業 P/S（G7：{PPF}，市值 ÷ 最新 TTM 營收，價格日 {PS_ASOF.isoformat()}；標 Analogy）", BOLD)
 for j, h in enumerate(["公司", "分部", "P/S", "價格日", "逾期", "幣別", "代號"]):
     put(PE, f"{L(j+1)}13", h, BOLD, HDR)
 for i_, (k_, tk_, nm_, ps_, dt_, cu_) in enumerate(PSROWS):
@@ -918,7 +944,8 @@ for k_, nm_ in (("hrt", "HR Technology"), ("stf", "Staffing"), ("mmt", "MMT")):
     n_ = len(PSNAMES[k_]); rr_ = PSMED[k_]
     put(PE, f"A{rr_}", f"{nm_} 中位 P/S"); put(PE, f"C{rr_}", f"=MEDIAN(C{_a}:C{_a + n_ - 1})", None, None, "0.00")
     _a += n_
-put(PE, "A33", "本公司現行 P/S（同表算法）：現價 × 流通股數 ÷ 最近四季營收，見 Val 頁 0.5；同業 4 家 HR 科技中 Info Edge（含大量投資組合價值）P/S 23.5 拉高中位，去掉後中位 3.08。", None)
+_hr_ex = sorted(x[3] for x in PSROWS if x[0] == "hrt" and x[1] != "NAUKRI")
+put(PE, "A33", f"本公司現行 P/S（同表算法）：現價 × 流通股數 ÷ 最近四季營收，見 Val 頁 0.5；同業 4 家 HR 科技中 Info Edge（含大量投資組合價值）P/S {PSROWS_D['NAUKRI']:.1f} 拉高中位，去掉後中位 {_hr_ex[len(_hr_ex) // 2]:.2f}。", None)
 PE.column_dimensions["A"].width = 24; PE.column_dimensions["D"].width = 18; PE.column_dimensions["P"].width = 40
 
 # =====================================================================================
@@ -1144,20 +1171,28 @@ SE.column_dimensions["A"].width = 60
 # README（含 hero 與重點觀察：公式組字）
 # =====================================================================================
 from proto_recruit import PROTO, TITLE as PROTO_TITLE
-try:
-    from diag_recruit import DIAG
-except Exception:
-    DIAG = "（診斷文字待結果出爐後補寫）"
+import diag_recruit
 RD = S["README"]
 T = lambda ref, f: f'TEXT({ref},"{f}")'
 Vb = lambda k, col="B": f"Val!{col}{VR[k]}"
+_sjc = (SENS or {}).get("cases", {})
+_pxv = OVR.get("px", PXC["close"])
+def _sc2(key):
+    if key == "@base":
+        return None if not SENS else (SENS["base_tp"], SENS["base_tp"] / _pxv - 1, "")
+    c_ = _sjc.get(key)
+    return None if not c_ else (c_["tp"], c_["tp"] / _pxv - 1, c_["rec"])
+DIAG_PARTS = diag_recruit.parts(dict(E=E, T=T, Vb=Vb, I=I, sc=_sc2, px=_pxv, co_med=CO_MED, reverse=(SENS or {}).get("reverse"), RVR=RVR, PS0=PS0, PSN=len(PSROWS)))
 put(RD, "A1", FM("Recruit Holdings（6098）個股模型 v", VER, "｜build_id ", E(f"Sens!D{SE_BID}"), "｜資料截止日 ", E(T(I("data_date"), "yyyy-mm-dd")), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", E(T(I("px_date"), "yyyy-mm-dd")),
                  "｜評價日 ", E(T(I("val_date"), "yyyy-mm-dd")), "｜目標時點 ", E(T(I("tp_date"), "yyyy-mm-dd")), f"（本版未做先驗；Tokenomics 快照 {TKV}；單位經濟模組在 In 頁自建，待 unit_economics 擴充）"))
-put(RD, "A2", "v0.1 要點（G11，2026-11-29）：第二批新次產業樣板（人資）。命題＝人力替代率 × 招聘量：HR Technology 以美國日均職缺 × ARPJ（原型 A 變形）驅動，AI 配對提高每職缺營收為增量、企業少招人與 AI 代理繞過為侵蝕；Staffing 為原型 L；MMT 簡化。分部依最新口徑（HR Technology、Staffing、MMT；2025-04-01 起 HR Solutions 移入 HR Technology、Matching & Solutions 更名 MMT，FY2024、FY2025 為公司重編值，FY2023 為舊口徑）。Comparable 主腿＝分部同業 P/S × rel_mult（三分部皆取 1.00，理由見 In 頁）；DCF 與 Comparable 各 50%，三情境只在 AI 驅動分化。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用）、三層協調（不適用）、EV／EBITDA 同業對照列（未取同業 EBITDA）。")
+put(RD, "A2", FM("v0.2 要點（G14，2026-12-03）：(1) 市場輸入全批統一改讀共用資料檔，建置程式不寫死：現價 data/px/", PXF, "、rf data/market_params_", PX.DATE, ".json（日本 10 年期，", RFDATE.isoformat(), "）、同業現價 P/S relmult_hist/out/", PPF, "、歷史相對倍數 relmult_hist/out/recruit.json（方法 ", RM_METHOD, "）；現價日 ", PXDATE.isoformat(), "（v0.1 為 2026-11-27）。",
+                 "匯率 fx 為 H1 FY2026 期間平均 159.2（公司揭露，定義不動，不隨現價日更新）。(2) 終值折現年數已量測：模型 ", E(T(Vb("tvyr_m"), "0.0000")), " 年，評價日到 FY2032 年度年底 ", E(T(Vb("tvyr_c"), "0.0000")), " 年，差只因兩個閏日，未修改（Val 頁 0.1a）。(3) 財報實績：截至 2026-12-02 無新季度實績（最新為 FY2026 第 2 季決算 2026-11-11；第 3 季 2026-12-31 才結束），未滾入。",
+                 "(4) rel_mult 三分部維持 1.00（Assumed），分部相對倍數 v2 讀數只列 Peers 與 Sens 對照；ERP 低／高案例仍在 Sens。(5) 影響拆解見資料夾 README。前版要點：v0.1（G11，2026-11-29）第二批新次產業樣板（人資）。命題＝人力替代率 × 招聘量：HR Technology 以美國日均職缺 × ARPJ（原型 A 變形）驅動，AI 配對提高每職缺營收為增量、企業少招人與 AI 代理繞過為侵蝕；Staffing 為原型 L；MMT 簡化。",
+                 "分部依最新口徑（HR Technology、Staffing、MMT；2025-04-01 起 HR Solutions 移入 HR Technology、Matching & Solutions 更名 MMT，FY2024、FY2025 為公司重編值，FY2023 為舊口徑）。Comparable 主腿＝分部同業 P/S × rel_mult（三分部皆取 1.00，理由見 In 頁）；DCF 與 Comparable 各 50%，三情境只在 AI 驅動分化。未做項目：先驗、Tokenomics 自用 AI 讀法與 Wattonomics 對照（不適用）、三層協調（不適用）、EV／EBITDA 同業對照列（未取同業 EBITDA）。"))
 put(RD, "A3", "命題：AI 進入招聘與人力服務後，每單位營收的變化＝AI 帶來的營收增量（AI 配對提高每職缺營收 ARPJ）減去營收侵蝕（企業少招人、AI 代理繞過付費曝光、派遣與安置時數被取代、MMT 流量被分流）減去向模型商購買的推論成本；本模型以三情境檢驗淨效果的正負與大小。人力替代率與招聘量是承重變數。")
 put(RD, "A4", FM("核心問題：FY2032E 的 AI 淨效果（營業利益）在情境 A／B／C 分別為 ", E(T(Vb("ai_B", "B"), "#,##0.0")), "／", E(T(Vb("ai_B", "C"), "#,##0.0")), "／", E(T(Vb("ai_B", "D"), "#,##0.0")), " 十億日圓；基準下 AI 配對的價格增量是否足以抵銷招聘量流失。"))
 put(RD, "A5", FM("投資建議：", E(Vb("rec")), "——在三情境權重 ", E(T(I("tpw_A"), "0%")), "／", E(T(I("tpw_B"), "0%")), "／", E(T(I("tpw_C"), "0%")), "、同業中位 P/S × rel_mult（Comparable 主腿）的基準假設下；加權目標價 ", E(T(Vb("tp"), "#,##0")),
-                 " 日圓，上檔空間 ", E(T(Vb("up"), "+0.0%;-0.0%")), "（現價 ", E(T(I("px"), "#,##0")), "，", E(T(I("px_date"), "yyyy-mm-dd")), " 收盤，兩個來源一致）；收支關卡：", E(Vb("gate_chk")), "。"))
+                 " 日圓，上檔空間 ", E(T(Vb("up"), "+0.0%;-0.0%")), "（現價 ", E(T(I("px"), "#,##0")), "，", E(T(I("px_date"), "yyyy-mm-dd")), " 收盤，單一來源）；收支關卡：", E(Vb("gate_chk")), "。"))
 put(RD, "A6", FM("重點觀察 1：加權目標價 ", E(T(Vb("tp"), "#,##0")), "＝DCF ", E(T(Vb("tpdcf"), "#,##0")), " × ", E(T(I("w_dcf"), "0%")), "＋Comparable（P/S 主腿）", E(T(Vb("tpcomp"), "#,##0")), " × ", E(T("1-" + I("w_dcf"), "0%")),
                  "；情境 A／B／C 為 ", E(T(Vb("t_A"), "#,##0")), "／", E(T(Vb("t_B"), "#,##0")), "／", E(T(Vb("t_C"), "#,##0")), "。同業 P/S 為 Analogy，rel_mult 三分部皆取 1.00（Assumed），β 為單一來源（Blume 調整）。"))
 put(RD, "A7", FM("重點觀察 2：現價隱含 FY2028–FY2032 營業利益率 ", E(T(f"RevDCF!B{RVR['m1']}", "0.0%")), "，模型情境 B 為 ", E(T(f"RevDCF!B{RVR['m0']}", "0.0%")), "；DCF 的永續價值占 EV ", E(T(Vb("tvsh", "C"), "0%")), "；本公司現行 P/S ", E(T(Vb("c_ps"), "0.00")), " 倍對同業原始加權中位 ", E(T(Vb("c_psp"), "0.00")), " 倍。"))
@@ -1193,7 +1228,7 @@ for i_, rowv in enumerate(MAP):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{20+i_}", v)
 put(RD, "A29", "市場資料日期、失效條件與風險登錄", BOLD)
-put(RD, "A30", FM("市場資料日期：現價 ", E(T(I("px_date"), "yyyy-mm-dd")), " 收盤（traders.co.jp 與 minkabu.jp 兩源一致）；JGB 10 年 ", E(T(I("rf"), "0.000%")), "（財務省，", E(T(I("rf_date"), "yyyy-mm-dd")), "，", E(Vb("o_rf", "C")), "）；賣方平均目標價 ", E(T(I("cons_date"), "yyyy-mm-dd")), "（", E(Vb("o_cons", "C")),
+put(RD, "A30", FM("市場資料日期：現價 ", E(T(I("px_date"), "yyyy-mm-dd")), f" 收盤（software_ai/data/px/{PXF}，Yahoo Finance 日線，單一來源）；JGB 10 年 ", E(T(I("rf"), "0.000%")), "（財務省，", E(T(I("rf_date"), "yyyy-mm-dd")), "，", E(Vb("o_rf", "C")), "）；賣方平均目標價 ", E(T(I("cons_date"), "yyyy-mm-dd")), "（", E(Vb("o_cons", "C")),
                   "）；同業 P/S 價格日最舊 ", E(T(Vb("o_peer"), "yyyy-mm-dd")), "（", E(Vb("o_peer", "C")), "）。"))
 put(RD, "A31", "主要失效條件", BOLD)
 put(RD, "A32", FM("(1) 美國日均職缺年增低於 −10% 且 ARPJ 年增降到 +10% 以下（H1 FY2026 為 −3%／+37%）：情境 C 的替代率假設需上調。(2) Career Scout、Talent Scout 絕對使用數與 AI 營收揭露後，與 Assumed 區間（求職者代理 ", E(T(f"In!D{INR['js_u0']}", "0.0")), "–", E(T(f"In!F{INR['js_u0']}", "0.0")),
@@ -1211,14 +1246,14 @@ for i_, rowv in enumerate(RISKS):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{35+i_}", v)
 put(RD, "A42", FM("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ÷ 現價 ", E(T(Vb("z_dcf"), "0.00")), "、三情境最小 EV ", E(T(Vb("z_ev"), "#,##0")), " 十億日圓、投資建議 ", E(Vb("rec")), "、FY2026E 營收／EBITDA+S／營業利益對指引差距 ", E(T(Vb("z_rev"), "+0.0%;-0.0%")), "／", E(T(Vb("z_ebt"), "+0.0%;-0.0%")), "／", E(T(Vb("z_oi"), "+0.0%;-0.0%")),
-                  "；關卡狀態：", E(Vb("z_any")), "。", DIAG))
+                  "；關卡狀態：", E(Vb("z_any")), "。", *DIAG_PARTS))
 put(RD, "A43", FM("相對倍數（G5 第 1 條）：三分部 rel_mult 皆取 1.00（HR Technology ", E(T(I("rel_hrt"), "0.00")), "、Staffing ", E(T(I("rel_stf"), "0.00")), "、MMT ", E(T(I("rel_mmt"), "0.00")), "；Assumed，區間 0.7–1.5）。工具輸出讀數僅供對照：HR Technology ", E(T("Peers!B6", "0.00")), "、Staffing ", E(T("Peers!B7", "0.00")), "、MMT ", E(T("Peers!B8", "0.00")), "。",
                   "原因：JSON 的本公司序列為 Recruit 全公司（被低利潤 Staffing 稀釋），對各分部同業的歷史相對值套到高利潤分部等於重複扣除，分部間不同質（README 複製規則 (4)）。對照：全公司對『分部加權同業 P/S』的歷史中位 ", f"{CO_MED:.3f}", " 乘在加總上（見 Sens 頁 @rel_co_med）；現行同業中位 ", E(T(I("psm_hrt"), "0.00")), " 倍（HR Technology）對本公司 ", E(T(Vb("c_ps"), "0.00")), " 倍。"))
 put(RD, "A44", FM("Comparable 口徑（G6）：主腿 P/S 以市值為分子，結果已是股權價值（含淨現金），只扣非控制權益，不再扣淨債務、不另加現金；DCF 由 EV 加回淨現金 ", E(T(f"-{I('nd0')}", "#,##0")), " 十億日圓。同業 P/S 價格日最舊 ", E(T(f"MIN(Peers!$D${PS0}:$D${PS0 + len(PSROWS) - 1})", "yyyy-mm-dd")), "，逾期 ", E(f'COUNTIF(Peers!$E${PS0}:$E${PS0 + len(PSROWS) - 1},"逾期")'),
                   " 列（共 ", str(len(PSROWS)), " 列）。分部營收只含 HR Technology、Staffing、MMT，Adjustments 淨額（分部間消除，約 −29 十億日圓）未計。"))
 put(RD, "A41", FM("DCF 與 Comparable 落差歸因（情境 B）：Comparable（P/S 主腿）", E(T(Vb("pm_ps", "C"), "#,##0")), " − DCF ", E(T(Vb("dcf12", "C"), "#,##0")), " ＝ ", E(T(Vb("g_tot"), "+#,##0;-#,##0")), " 日圓／股：倍數 ", E(T(Vb("g_mult"), "+#,##0;-#,##0")), "、槓桿（淨現金 DCF 加回而 P/S 不加）", E(T(Vb("g_lev"), "+#,##0;-#,##0")), "、時點 ", E(T(Vb("g_time"), "+#,##0;-#,##0")),
                   "、股票薪酬 ", E(T(Vb("g_sbc"), "+#,##0;-#,##0")), "。P/S 主腿使用加權 P/S ", E(T(Vb("g_sum"), "0.00")), " 倍（含 rel_mult），DCF 隱含 ", E(T(Vb("g_imp"), "0.00")), " 倍；本公司現行 P/S ", E(T(Vb("c_ps"), "0.00")), " 倍；主腿採用 P/S 對現行的隱含重估 ", E(T(Vb("c_rr"), "+0%;-0%")), "。"))
-put(RD, "A40", "工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/20261129_Recruit個股模型_v0.1.xlsx 與 .html。")
+put(RD, "A40", f"工作表：README／In／Q／PL／DCF／Val／Peers／RevDCF／Recon／Sens／Sources。成品 dist/{BUILDDATE.strftime('%Y%m%d')}_Recruit個股模型_v{VER}.xlsx 與 .html。")
 put(RD, "A45", "股數與庫藏股處理：發行 1,472.504 百萬股、庫藏 86.326 百萬股（含 BIP／ESOP 信託 41.858 百萬股），流通股 1,386.178 百萬股；稀釋股數＝流通股 ＋ 信託股 ×（1 − 不稀釋比例）（公司 H1 FY2026 稀釋與基本加權平均股數差 14.0 百萬，作為不稀釋比例的證據）。累計買回 1,781.35 億日圓（至 2026-10-31，16.38 百萬股），授權上限 3,500 億日圓、期限至 2027-03-31：已買回部分已在庫藏股與 2026-09-30 現金中反映；未買回餘額 1,718.65 億日圓視為價值中性（以公平價買回，每股價值不變），不調整股數也不計入 FCFF；10 月買回 4.65 億日圓（28,200 股）未調整。EPS 以評價日股數計，未模擬未來買回（公司 EPS 指引含買回，故模型 EPS 對指引偏低）。")
 for rr_ in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 30, 32, 41, 42, 43, 44, 45):
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
@@ -1233,8 +1268,8 @@ RD.column_dimensions["B"].width = 36; RD.column_dimensions["C"].width = 36; RD.c
 SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
 for i_, (a, b_) in enumerate([("事實總帳", "data/facts_recruit.csv、data/research_recruit.md（facts_recruit.py 為單一來源）"), ("Tokenomics 快照", f"data/tokenomics_snapshot_v22.0.json（{TKV}；import_tokenomics.py --check 通過）"),
-                              ("官方報告", "Recruit Holdings 決算說明、決算短信、簡報、法說會逐字稿（FY2025 Q4 至 FY2026 Q2）；URL 見 facts_recruit.csv 出處欄"), ("現價與利率", "traders.co.jp、minkabu.jp（現價兩源）；財務省 jgbcme.csv（software_ai/data/batch2_market_params.json）"),
-                              ("同業 P/S", "stockanalysis.com 各公司季度比率頁與統計頁；software_ai/data/relmult_hist/peer_ps.d/20261127/recruit.csv（Peers 頁逐列價格日）"), ("共識與 β", "stockanalysis.com 統計頁（2026-10-23，過期）")]):
+                              ("官方報告", "Recruit Holdings 決算說明、決算短信、簡報、法說會逐字稿（FY2025 Q4 至 FY2026 Q2）；URL 見 facts_recruit.csv 出處欄"), ("現價與利率", f"software_ai/data/px/{PXF}（Yahoo Finance 日線收盤）；software_ai/data/market_params_{PX.DATE}.json（財務省 jgbcme.csv）"),
+                              ("同業 P/S", f"software_ai/data/relmult_hist/out/{PPF}（由 peer_ps.d/{PX.DATE}/recruit.csv 產生；Peers 頁逐列價格日）；歷史相對倍數 software_ai/data/relmult_hist/out/recruit.json（方法 {RM_METHOD}）"), ("共識與 β", "stockanalysis.com 統計頁（2026-10-23，過期）")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)
 
 ROWMAP = {"CO_W": CO_W, "IN": INR, "PR": PR, "IX": IX, "RID": RID, "VR": VR, "RVR": RVR, "RCR": RCR, "DR": DR, "SE_ROWS": SE_ROWS, "SE_BASE": SE_BASE, "SE_STALE": SE_STALE, "SE_STATUS": SE_STATUS,

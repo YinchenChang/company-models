@@ -2,10 +2,30 @@
 """Naver（035420）事實總帳：build_naver.py 匯入本檔的 Q 序列與 FACTS；單獨執行時寫出 data/facts_naver.csv。
 金額十億韓元（K-IFRS，會計年度＝曆年），EPS 與股價韓元，股數百萬股。擷取日 2026-11-16。標記只用 Verified／Interested-party／Analogy／Assumed／Derived。
 """
-import csv, os, sys
+import csv, datetime, importlib.util, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RET = "2026-11-16"
+RET_MKT = "2026-12-03"   # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）的讀取日
+# 全批統一市場輸入（工作單 G14）：現價、匯率、rf 讀 data/px、data/market_params；同業 P/S 與相對倍數讀 data/relmult_hist/out。不寫死。
+_DATA = os.path.join(HERE, "..", "data")
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tools", "px.py"))
+PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+PXC = PX.close("NAVER")
+PXFX = PX.fx("USDKRW")
+PXRF = PX.rf("KR")
+PXDATE = datetime.date.fromisoformat(PXC["date"])
+_OUT = os.path.join(_DATA, "relmult_hist", "out")
+_RMJ = json.load(open(os.path.join(_OUT, "naver.json"), encoding="utf-8"))
+RMG = dict(_RMJ["groups"]["all"], window=_RMJ["window"], method_version=_RMJ["method_version"])
+RM_FILE = "software_ai/data/relmult_hist/out/naver.json"
+_PSF = f"peer_ps_{PX.DATE}_naver.json"
+_PSJ = json.load(open(os.path.join(_OUT, _PSF), encoding="utf-8"))
+_PG = _PSJ["companies"]["naver"]["groups"]["all"]
+assert _PSJ["as_of"] == PXC["date"], "同業 P/S 資料日與現價日不一致"
+PSP = {"as_of": _PSJ["as_of"], "source": f"software_ai/data/relmult_hist/out/{_PSF}（{_PSJ['source']}）", "own_ps": _PSJ["companies"]["naver"]["own_ps"],
+       "peer_median_ps": _PG["peer_median_ps"], "db_last_quarter": _PG["db_last_quarter"], "n_stale": _PG["n_stale"], "stale": _PG["stale"],
+       "peers": {k: {"ps": v, "d": _PSJ["as_of"]} for k, v in _PG["peers"].items()}}
 DL = "https://www.navercorp.com/api/article/download/"
 DECK = {"3Q26": DL + "0cdefb0e-a7c5-4a8b-b785-9e026da9c305", "2Q26": DL + "07b3b329-bbbe-481c-ac47-b3d0d7fea855", "1Q26": DL + "896dc2b0-33ea-4dbf-a354-c9608c6d989b",
         "4Q25": DL + "197f039a-83a5-4cdd-be24-02f61a5c003c", "4Q24": DL + "8c766af7-6185-4eb1-aab6-373f659d0948", "4Q23": DL + "966e8489-dc3b-4724-9fd5-39524bdcfe7d",
@@ -73,10 +93,11 @@ ADJ_EBITDA = {"FY2021": 1914.6, "FY2022": 1802.8, "FY2023": 2133.8, "FY2024": 26
 COMM_ADS_Q = [308.3, 335.6, 366.3, 390.3]   # 1Q25–4Q25 商務廣告（舊分類）
 
 # 單點事實：key -> (指標, 數值, 單位, 期間, 口徑, 出處, 標記, 誘因)
-import json as _j, os as _o
-_PS = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "data", "peer_ps_naver.json"), encoding="utf-8"))
+_PS = PSP
+_gr = RMG["growth_ratio"]
 SINGLE = {
-  "px": ("股價（收盤）", 172500, "韓元", "2026-11-13", "KRX 收盤（11-13 為最近交易日）", "韓國投資證券個股頁（KIS，當日 −5.12%）；與教保證券報告 73.9% 上檔空間隱含價一致", "Verified", ""),
+  "px": ("股價（收盤）", PXC["close"], "韓元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXC['source']}）", "Verified", ""),
+  "fx": ("韓元兌美元", PXFX["rate"], "韓元/US$", PXFX["date"], "收盤（Yahoo Finance 日線）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXFX['source']}）", "Verified", ""),
   "sh": ("流通股數（扣庫藏）", 149.86, "百萬股", "2026-10", "第二來源（StockAnalysis）；法定申報封面股數未取得（未找到）", "https://stockanalysis.com/quote/krx/035420/statistics/", "Derived", ""),
   "nv_sh": ("NVIDIA 新發行股數（暫定）", 7.241564, "百萬股", "2026-11", "每股 204,500 韓元，共約 1 兆韓元；繳款日 2026-11-06、上市日 2026-11-27", BRK + "（Naver 新聞稿）；3Q26 簡報", "Verified", ""),
   "nv_px": ("NVIDIA 認購價", 204500, "韓元", "2026-11", "每股發行價（事件價）", BRK, "Verified", ""),
@@ -91,11 +112,11 @@ SINGLE = {
   "capex25": ("資本支出（第二來源）", 1235, "十億韓元", "FY2025", "MarketScreener；公司未於簡報揭露年度資本支出（未找到）", "https://www.marketscreener.com/quote/stock/NAVER-CORPORATION-6491497/finances/", "Derived", ""),
   "beta_ss": ("β（StockAnalysis）", 1.19, "倍", "2026-11", "5 年月", "https://stockanalysis.com/quote/krx/035420/statistics/", "Verified", ""),
   "beta_yh": ("β（Yahoo Finance）", 1.20, "倍", "2026-11", "5 年月", "https://finance.yahoo.com/quote/035420.KS/", "Verified", ""),
-  "rf": ("無風險利率（韓國 10 年期國債）", 0.0399, "比例", "2026-11-13", "殖利率收盤；Trading Economics 頁載 2026-11-16 為 3.986%、單日變動 −0.001，11-13 約 3.987%（頁面無 11-12、11-13 逐日值）", "https://tradingeconomics.com/south-korea/government-bond-yield", "Verified", ""),
-  "rm_geo": ("歷史相對倍數基準（PS 與 PSG 兩讀數幾何平均）", 0.5617479268406912, "倍", "2021-09 至 2026-06", "本公司 ÷ 同業中位（GOOGL、META、PINS、Kakao、LY）；規格 docs/plan/歷史相對倍數_PS與PSG.md", "software_ai/data/relmult_hist/out/naver.json（geo_base；base_source＝PS 與 PSG 兩讀數幾何平均）", "Derived", ""),
-  "rm_ps": ("歷史相對倍數：PS 讀數（歷史相對中位）", 0.6807807444453408, "倍", "2021-09 至 2026-06", "20 季；最低 0.36、最高 1.17", "同上（ps_reading）", "Derived", ""),
-  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], "2026-11-13 現價口徑；資料日不是 11-13 者於 Val 標逾期（G7）；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS["peers"].items()},
-  "rm_psg": ("歷史相對倍數：PSG 讀數（歷史相對中位 x 成長比）", 0.4635277009294886, "倍", "2021-09 至 2026-06", "16 季；成長比 0.722（TTM，本公司 14.6%、同業中位 20.2%）", "同上（psg_reading）", "Derived", ""),
+  "rf": ("無風險利率（韓國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], ""),
+  "rm_geo": ("歷史相對倍數基準（PS 與 PSG 兩讀數幾何平均）", RMG["geo_base"], "倍", f"{RMG['window']['first'][:7]} 至 {RMG['window']['last'][:7]}", "本公司 ÷ 同業中位（GOOGL、META、PINS、Kakao、LY）；方法 v2；規格 docs/plan/歷史相對倍數_PS與PSG.md", RM_FILE + "（geo_base；base_source＝PS 與 PSG 兩讀數幾何平均）", "Derived", ""),
+  "rm_ps": ("歷史相對倍數：PS 讀數（歷史相對中位）", RMG["ps_reading"], "倍", f"{RMG['window']['first'][:7]} 至 {RMG['window']['last'][:7]}", f"{RMG['valid_points']['ps']} 季；最低 {RMG['ps_stats']['min']:.2f}、最高 {RMG['ps_stats']['max']:.2f}", "同上（ps_reading）", "Derived", ""),
+  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], f"{PSP['as_of']} 現價口徑；資料日早於現價日者於 Val 標逾期（G7）；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS["peers"].items()},
+  "rm_psg": ("歷史相對倍數：PSG 讀數（歷史相對中位 x 成長比）", RMG["psg_reading"], "倍", f"{RMG['window']['first'][:7]} 至 {RMG['window']['last'][:7]}", f"{RMG['valid_points']['psg']} 季；成長比 {_gr['value']:.3f}（{_gr['basis']}，本公司 {_gr['company_g']:.1%}、同業中位 {_gr['peer_median_g']:.1%}）", "同上（psg_reading）", "Derived", ""),
   "ai_ads_1q": ("AI 對 1Q26 廣告成長的貢獻（公司稱）", 0.5, "占比（超過）", "1Q26", "公司稱 AI 貢獻廣告成長逾 50%", DECK["1Q26"], "Interested-party", "管理層向市場說明 AI 成效"),
   "ai_ads_2q": ("AI 對 2Q26 廣告成長的貢獻（公司稱）", 0.6, "占比（超過）", "2Q26", "公司稱 AI 貢獻廣告成長逾 60%", DECK["2Q26"], "Interested-party", "管理層向市場說明 AI 成效"),
   "ai_ctr": ("AI Briefing 廣告點擊率提升（公司稱）", 0.30, "比例", "2026-07-21 起", "AI Briefing 廣告上線後公司稱 CTR +30%、轉換 3 倍（非隨機對照）", DECK["2Q26"], "Interested-party", "管理層向市場說明 AI 成效"),
@@ -138,8 +159,8 @@ NOTFOUND = ["搜尋查詢量（年）", "AI Briefing 占查詢比例與每次回
 
 def facts_rows():
     rows = []
-    def add(metric, val, unit, period, basis, src, tag, inc=""):
-        rows.append([metric, val, unit, period, basis, src, RET, tag, inc])
+    def add(metric, val, unit, period, basis, src, tag, inc="", ret=None):
+        rows.append([metric, val, unit, period, basis, src, ret or RET, tag, inc])
     for k, vals in QDATA.items():
         for q, v in zip(QS, vals):
             if v is None: continue
@@ -155,8 +176,9 @@ def facts_rows():
         add("調整後 EBITDA（公司定義，不含 SBC）", v, "十億韓元", y, "非 K-IFRS；公司自訂", "Naver 財報簡報 4Q22／4Q23／4Q24", "Interested-party", "管理層自訂口徑")
     for q, v in zip(["1Q25", "2Q25", "3Q25", "4Q25"], COMM_ADS_Q):
         add("商務廣告（舊分類）", v, "十億韓元", q, "舊五分部口徑，Commerce 內之廣告", DECK["4Q25"], "Verified")
+    MKT = {"px", "fx", "rf", "rm_geo", "rm_ps", "rm_psg"} | {k for k in SINGLE if k.startswith("ps_")}
     for k, (m, v, u, p, b, s, t, i) in SINGLE.items():
-        add(m, v, u, p, b, s, t, i)
+        add(m, v, u, p, b, s, t, i, RET_MKT if k in MKT else None)
     for nf in NOTFOUND:
         add(nf, "未找到", "—", "—", "不估計；模型以 Assumed 輸入並標明", "—", "Assumed", "")
     return rows

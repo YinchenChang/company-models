@@ -29,6 +29,53 @@
      },
      "change_vs_db": -0.5630688935281837,
      "note": ""
+    },
+    "Media": {
+     "peer_median_ps": 2.0929,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "LYCORP": 1.677,
+      "NAVER": 1.8731,
+      "KAKAO": 1.6376,
+      "META": 6.8513,
+      "PINS": 2.6249,
+      "TTD": 2.3127
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 4.79,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.5630688935281837,
+     "note": ""
+    },
+    "Game": {
+     "peer_median_ps": 4.8029,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CAPCOM": 7.7596,
+      "KONAMI": 7.2385,
+      "NEXON": 4.8029,
+      "SQUAREENIX": 4.1122,
+      "BANDAINAMCO": 3.4162,
+      "KOEITECMO": 7.2081,
+      "NINTENDO": 4.5715
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.03,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.04514910536779326,
+     "note": ""
     }
    }
   }

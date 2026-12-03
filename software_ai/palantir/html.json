@@ -20,14 +20,14 @@
   }
  ],
  "hero": {
-  "rec": "@Val!B20",
+  "rec": "@Val!B21",
   "tiles": [
    [
     "@Val!A10",
     "@Val!B10|n2",
     [
      "上檔空間 ",
-     "@Val!B12|sp1"
+     "@Val!B13|sp1"
     ]
    ],
    [
@@ -35,7 +35,7 @@
     "@Val!B8|n2",
     [
      "上檔空間 ",
-     "@Val!B13|sp1"
+     "@Val!B14|sp1"
     ]
    ],
    [
@@ -43,7 +43,7 @@
     "@Val!B9|n2",
     [
      "上檔空間 ",
-     "@Val!B14|sp1"
+     "@Val!B15|sp1"
     ]
    ]
   ],
@@ -122,9 +122,9 @@
     {
      "type": "list",
      "items": [
-      "@README!A27",
       "@README!A28",
-      "@README!A29"
+      "@README!A29",
+      "@README!A30"
      ]
     }
    ]
@@ -154,8 +154,8 @@
        "series": 0
       },
       {
-       "label": "@Val!A11",
-       "value": "@Val!B11",
+       "label": "@Val!A12",
+       "value": "@Val!B12",
        "series": 1
       }
      ],
@@ -173,13 +173,7 @@
     {
      "type": "note",
      "parts": [
-      "@README!A38"
-     ]
-    },
-    {
-     "type": "note",
-     "parts": [
-      "@README!A23"
+      "@README!A39"
      ]
     },
     {
@@ -191,7 +185,13 @@
     {
      "type": "note",
      "parts": [
-      "@README!A39"
+      "@README!A25"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@README!A40"
      ]
     },
     {
@@ -229,34 +229,34 @@
        ""
       ],
       [
-       "@Val!A12",
-       "@Val!B12|sp1",
-       "",
-       ""
-      ],
-      [
-       "@Val!A18",
-       "@Val!B18|",
+       "@Val!A13",
+       "@Val!B13|sp1",
        "",
        ""
       ],
       [
        "@Val!A19",
-       "@Val!B19|n1",
+       "@Val!B19|",
        "",
        ""
       ],
       [
        "@Val!A20",
-       "@Val!B20|",
+       "@Val!B20|n1",
        "",
        ""
       ],
       [
        "@Val!A21",
-       "@Val!B21|n1",
-       "@Val!C21|n2",
-       "@Val!D21|n2"
+       "@Val!B21|",
+       "",
+       ""
+      ],
+      [
+       "@Val!A22",
+       "@Val!B22|n1",
+       "@Val!C22|n2",
+       "@Val!D22|n2"
       ]
      ]
     },
@@ -269,16 +269,16 @@
      ],
      "rows": [
       [
-       "@Val!A22",
-       "@Val!B22|sp1"
-      ],
-      [
        "@Val!A23",
        "@Val!B23|sp1"
       ],
       [
        "@Val!A24",
        "@Val!B24|sp1"
+      ],
+      [
+       "@Val!A25",
+       "@Val!B25|sp1"
       ]
      ]
     },
@@ -286,16 +286,12 @@
      "type": "kv",
      "items": [
       [
-       "@Val!A37",
-       "@Val!B37|p2"
+       "@Val!A38",
+       "@Val!B38|p2"
       ],
       [
-       "@Val!A39",
-       "@Val!B39|p2"
-      ],
-      [
-       "@Val!A43",
-       "@Val!B43|p2"
+       "@Val!A40",
+       "@Val!B40|p2"
       ],
       [
        "@Val!A44",
@@ -304,6 +300,10 @@
       [
        "@Val!A45",
        "@Val!B45|p2"
+      ],
+      [
+       "@Val!A46",
+       "@Val!B46|p2"
       ]
      ]
     },
@@ -317,12 +317,6 @@
       "情境 C"
      ],
      "rows": [
-      [
-       "@Val!A49",
-       "@Val!B49|n2",
-       "@Val!C49|n2",
-       "@Val!D49|n2"
-      ],
       [
        "@Val!A50",
        "@Val!B50|n2",
@@ -342,10 +336,10 @@
        "@Val!D52|n2"
       ],
       [
-       "@Val!A54",
-       "@Val!B54|n2",
-       "@Val!C54|n2",
-       "@Val!D54|n2"
+       "@Val!A53",
+       "@Val!B53|n2",
+       "@Val!C53|n2",
+       "@Val!D53|n2"
       ],
       [
        "@Val!A55",
@@ -361,9 +355,15 @@
       ],
       [
        "@Val!A57",
-       "@Val!B57|p1",
-       "@Val!C57|p1",
-       "@Val!D57|p1"
+       "@Val!B57|n2",
+       "@Val!C57|n2",
+       "@Val!D57|n2"
+      ],
+      [
+       "@Val!A58",
+       "@Val!B58|p1",
+       "@Val!C58|p1",
+       "@Val!D58|p1"
       ]
      ]
     },
@@ -378,26 +378,26 @@
      ],
      "rows": [
       [
-       "@Val!A56",
-       "@Val!B56|n2",
-       "@Val!C56|n2",
-       "@Val!D56|n2"
+       "@Val!A57",
+       "@Val!B57|n2",
+       "@Val!C57|n2",
+       "@Val!D57|n2"
       ],
       [
-       "@Val!A58",
-       "@Val!B58|n2",
-       "@Val!C58|n2",
-       "@Val!D58|n2"
+       "@Val!A59",
+       "@Val!B59|n2",
+       "@Val!C59|n2",
+       "@Val!D59|n2"
       ],
       [
-       "@Val!A15",
-       "@Val!B15|n2",
+       "@Val!A16",
+       "@Val!B16|n2",
        "",
        ""
       ],
       [
-       "@Val!A16",
-       "@Val!B16|sp1",
+       "@Val!A17",
+       "@Val!B17|sp1",
        "",
        ""
       ]
@@ -414,20 +414,14 @@
      ],
      "rows": [
       [
-       "@Val!A60",
-       "@Val!B60|n2",
-       "",
-       ""
-      ],
-      [
        "@Val!A61",
        "@Val!B61|n2",
        "",
        ""
       ],
       [
-       "@Val!A64",
-       "@Val!B64|p1",
+       "@Val!A62",
+       "@Val!B62|n2",
        "",
        ""
       ],
@@ -440,8 +434,8 @@
       [
        "@Val!A66",
        "@Val!B66|p1",
-       "@Val!C66|p1",
-       "@Val!D66|p1"
+       "",
+       ""
       ],
       [
        "@Val!A67",
@@ -450,10 +444,10 @@
        "@Val!D67|p1"
       ],
       [
-       "@Val!A62",
-       "@Val!B62|n2",
-       "@Val!C62|n2",
-       "@Val!D62|n2"
+       "@Val!A68",
+       "@Val!B68|p1",
+       "@Val!C68|p1",
+       "@Val!D68|p1"
       ],
       [
        "@Val!A63",
@@ -462,10 +456,10 @@
        "@Val!D63|n2"
       ],
       [
-       "@Val!A68",
-       "@Val!B68|n2",
-       "@Val!C68|n2",
-       "@Val!D68|n2"
+       "@Val!A64",
+       "@Val!B64|n2",
+       "@Val!C64|n2",
+       "@Val!D64|n2"
       ],
       [
        "@Val!A69",
@@ -498,10 +492,10 @@
        "@Val!D73|n2"
       ],
       [
-       "@Val!A75",
-       "@Val!B75|n0",
-       "@Val!C75|n0",
-       "@Val!D75|n0"
+       "@Val!A74",
+       "@Val!B74|n2",
+       "@Val!C74|n2",
+       "@Val!D74|n2"
       ],
       [
        "@Val!A76",
@@ -510,10 +504,10 @@
        "@Val!D76|n0"
       ],
       [
-       "@Val!A79",
-       "@Val!B79|n0",
-       "@Val!C79|n0",
-       "@Val!D79|n0"
+       "@Val!A77",
+       "@Val!B77|n0",
+       "@Val!C77|n0",
+       "@Val!D77|n0"
       ],
       [
        "@Val!A80",
@@ -522,10 +516,10 @@
        "@Val!D80|n0"
       ],
       [
-       "@Val!A82",
-       "@Val!B82|n2",
-       "@Val!C82|n2",
-       "@Val!D82|n2"
+       "@Val!A81",
+       "@Val!B81|n0",
+       "@Val!C81|n0",
+       "@Val!D81|n0"
       ],
       [
        "@Val!A83",
@@ -541,9 +535,15 @@
       ],
       [
        "@Val!A85",
-       "@Val!B85|",
-       "@Val!C85|",
-       "@Val!D85|"
+       "@Val!B85|n2",
+       "@Val!C85|n2",
+       "@Val!D85|n2"
+      ],
+      [
+       "@Val!A86",
+       "@Val!B86|",
+       "@Val!C86|",
+       "@Val!D86|"
       ]
      ]
     },
@@ -556,10 +556,6 @@
       "數值"
      ],
      "rows": [
-      [
-       "@Val!A26",
-       "@Val!B26|n1"
-      ],
       [
        "@Val!A27",
        "@Val!B27|n1"
@@ -581,24 +577,28 @@
        "@Val!B31|n1"
       ],
       [
-       "@Val!A34",
-       "@Val!B34|p2"
+       "@Val!A32",
+       "@Val!B32|n1"
       ],
       [
        "@Val!A35",
-       "@Val!B35|n3"
+       "@Val!B35|p2"
       ],
       [
        "@Val!A36",
-       "@Val!B36|p2"
+       "@Val!B36|n3"
       ],
       [
-       "@Val!A40",
-       "@Val!B40|n0"
+       "@Val!A37",
+       "@Val!B37|p2"
       ],
       [
-       "@Val!A42",
-       "@Val!B42|p1"
+       "@Val!A41",
+       "@Val!B41|n0"
+      ],
+      [
+       "@Val!A43",
+       "@Val!B43|p1"
       ]
      ]
     }
@@ -1793,7 +1793,7 @@
      ],
      "rowgen": {
       "sheet": "Recon",
-      "rows": "37-47",
+      "rows": "37-48",
       "cols": [
        "A",
        "B",
@@ -1812,16 +1812,16 @@
     },
     {
      "type": "table",
-     "caption": "@Recon!A48",
+     "caption": "@Recon!A49",
      "head": [
-      "@Recon!A49",
-      "@Recon!B49",
-      "@Recon!C49",
-      "@Recon!D49"
+      "@Recon!A50",
+      "@Recon!B50",
+      "@Recon!C50",
+      "@Recon!D50"
      ],
      "rowgen": {
       "sheet": "Recon",
-      "rows": "50-53",
+      "rows": "51-54",
       "cols": [
        "A",
        "B",
@@ -1835,10 +1835,10 @@
        ""
       ],
       "row_fmt": {
-       "52": {
+       "53": {
         "B": "n1"
        },
-       "53": {
+       "54": {
         "B": "p2"
        }
       }
@@ -1899,7 +1899,7 @@
      "items": [
       "@In!A2",
       "@Sens!A2",
-      "@README!A55"
+      "@README!A59"
      ]
     },
     {
@@ -1909,13 +1909,13 @@
     {
      "type": "list",
      "items": [
-      "@README!A42",
-      "@README!A43",
-      "@README!A44",
-      "@README!A58",
-      "@README!A59",
-      "@README!A60",
-      "@README!A63"
+      "@README!A46",
+      "@README!A47",
+      "@README!A48",
+      "@README!A62",
+      "@README!A63",
+      "@README!A64",
+      "@README!A67"
      ]
     },
     {
@@ -1929,7 +1929,7 @@
      ],
      "rowgen": {
       "sheet": "README",
-      "rows": "48-52",
+      "rows": "52-56",
       "cols": [
        "A",
        "B",

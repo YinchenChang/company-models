@@ -1,6 +1,6 @@
-# NEC（6701）個股模型 v0.1（原型 L 按人力計價，套用於 IT Services；Social Infrastructure 另列驅動；命題＋官方營收分部 → 損益表）。金額十億日圓（¥B）；每股日圓；股數百萬股；會計年度 4 月制（FY2027＝2026-04～2027-03）。
-# 用法：python3 build_nec.py raw.xlsx [--sens sens.json] [--kreq kreq.json] [--set 鍵=值 ...]；再以 LibreOffice 重算（make_v01.sh）。本版未做先驗。
-import sys, os, json, argparse, hashlib, datetime, statistics
+# NEC（6701）個股模型 v0.2（原型 L 按人力計價，套用於 IT Services；Social Infrastructure 另列驅動；命題＋官方營收分部 → 損益表）。金額十億日圓（¥B）；每股日圓；股數百萬股；會計年度 4 月制（FY2027＝2026-04～2027-03）。
+# 用法：python3 build_nec.py raw.xlsx [--sens sens.json] [--kreq kreq.json] [--set 鍵=值 ...]；再以 LibreOffice 重算（make_v02.sh）。本版未做先驗。
+import sys, os, json, argparse, hashlib, datetime, statistics, importlib.util
 import openpyxl
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
@@ -9,7 +9,13 @@ import facts_nec as FN
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sens"); ap.add_argument("--kreq"); ap.add_argument("--set", action="append", default=[])
 A = ap.parse_args(); OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
-VER = "v0.1"; VDATE = "2026-11-29"
+VER = "v0.2"; VDATE = "2026-12-03"
+# G14：市場輸入一律在建置時讀共用資料檔（不寫死）：現價、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）。匯率 fx 為公司 1H27 平均匯率（期間平均，維持原定義）。
+DATA = os.path.join(HERE, "..", "data")
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+PXC, RFC = PX.close("NEC"), PX.rf("JP")
+PXD = datetime.date.fromisoformat(PXC["date"]); RFD = datetime.date.fromisoformat(RFC["date"]); PXS = PXD.isoformat()
+PXF = "closes_%s.csv" % PX.DATE; PPF = "peer_ps_%s_nec.json" % PX.DATE; MPF = "market_params_%s.json" % PX.DATE
 def _bid():
     h = hashlib.sha256()
     for fn in ["build_nec.py", "facts_nec.py", os.path.join("data", "tokenomics_snapshot_v22.0.json")]: h.update(fn.encode()); h.update(open(os.path.join(HERE, fn), "rb").read())
@@ -120,22 +126,22 @@ ROWS = []
 def sec(t): ROWS.append(("sec", t))
 def inp(key, item, unit, lo, base, hi, tag, src, note="", judg=False): ROWS.append((key, item, unit, lo, base, hi, tag, src, note, judg))
 P = FN.OTHER
-_RM = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "nec.json"), encoding="utf-8")); _G = _RM["sens"]
-_PJ = json.load(open(os.path.join(HERE, "..", "data", "relmult_hist", "out", "peer_ps_20261127_nec.json"), encoding="utf-8"))
+_RM = json.load(open(os.path.join(DATA, "relmult_hist", "out", "nec.json"), encoding="utf-8")); _G = _RM["sens"]; RM_METHOD = _RM["method_version"].split("（")[0]
+_PJ = json.load(open(os.path.join(DATA, "relmult_hist", "out", PPF), encoding="utf-8"))
 _PN = _PJ["companies"]["nec"]["groups"]["all"]; _PSQ = _PJ["as_of"]; PSPEERS = []
 _stale = {x.split("(")[0]: x.split("(")[1].rstrip(")") for x in _PN["stale"]}
-for _k, _v in _PN["peers"].items(): PSPEERS.append((_k, _stale.get(_k, _PSQ), float(_v), "peer_ps_20261127_nec.json"))
+for _k, _v in _PN["peers"].items(): PSPEERS.append((_k, _stale.get(_k, _PSQ), float(_v), PPF))
 assert len(PSPEERS) == 6 and abs(statistics.median([x[2] for x in PSPEERS]) - _PN["peer_median_ps"]) < 1e-9
 PS_DB = _PN["db_last_quarter"]["median"]; PS_OWN = _PJ["companies"]["nec"]["own_ps"]
 sec("A. 日期、現價、股數與資產負債")
-inp("data_date", "資料截止日（最晚輸入：現價 2026-11-27 收盤）", "日期", None, datetime.date(2026, 11, 27), None, "Derived", "facts_nec.csv 最晚資料日（現價 2026-11-27）")
-inp("px_date", "股價基準日（現價日）", "日期", None, datetime.date(2026, 11, 27), None, "Verified", "Traders Web 6701 日足（2026-11-27 收盤 4,659；單一來源，頁標 15 分鐘延遲）", "StockAnalysis 歷史頁停在 2026-10-20、統計頁停在 2026-11-13（4,315），未能互證 11-27 收盤")
+inp("data_date", "資料截止日（最晚輸入：現價 %s 收盤）" % PXS, "日期", None, PXD, None, "Derived", "software_ai/data/px/%s（現價 %s 收盤）；財報實績最新為 2026-10-28 決算說明資料（2Q FY2027）" % (PXF, PXS))
+inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", "software_ai/data/px/%s 代號 NEC（Yahoo Finance 6701.T 日線收盤；全批統一，G14）" % PXF, "距工作日 2026-12-03 為 1 個交易日，未逾期（G2 第 10 條）")
 inp("val_date", "評價日（最近一季資產負債表日）", "日期", None, datetime.date(2026, 9, 30), None, "Verified", "2026-10-28 決算說明資料 p.27")
-inp("work_date", "工作日（本版製作日；逾期判斷基準）", "日期", None, datetime.date(2026, 11, 29), None, "Derived", "工作單日期（第二批）")
-inp("rf_date", "無風險利率資料日（財務省 10 年期國債）", "日期", None, datetime.date(2026, 11, 26), None, "Verified", "software_ai/data/batch2_market_params.json（財務省 CSV 2026-11-26；現價日前 1 個交易日）")
+inp("work_date", "工作日（本版製作日；逾期判斷基準）", "日期", None, datetime.date(2026, 12, 3), None, "Derived", "工作單日期（G14，v0.2）")
+inp("rf_date", "無風險利率資料日（財務省 10 年期國債）", "日期", None, RFD, None, "Verified", "software_ai/data/%s px.rf(\"JP\")：日本財務省 JGB 利率 CSV 10 年欄（%s；早現價日 1 個交易日；全批統一，G14）" % (MPF, RFD.isoformat()))
 inp("sbc_r", "股票薪酬占營收（非 GAAP 調節表 1H27 股票薪酬 ÷ 1H27 營收；DCF 加回對照用）", "%", None, f"={H_('br_4','I')}/{H_('rev','I')}", None, "Derived", "決算說明資料 p.25；FAR 附註 30（FY2026 PSU＋RSU 費用 3.127 十億日圓）", "只作對照，不進模型；EBIT（IFRS）已扣股票薪酬")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條")
-inp("px", "現價（2026-11-27 收盤，日圓）", "日圓", None, P["px"], None, "Verified", "Traders Web 6701 日足（2026-11-27 收盤 4,659；2026-11-13 收盤 4,315 與 StockAnalysis 互證）", "單一來源（11-27）；現價日距 2026-10-20（5,327）已下跌，原因未查（未找到）")
+inp("px", "現價（%s 收盤，日圓）" % PXS, "日圓", None, P["px"], None, "Verified", "software_ai/data/px/%s 代號 NEC（Yahoo Finance 6701.T 日線收盤，未還原股利；單一來源）" % PXF, "v0.1 現價 4,659（2026-11-27，Traders Web）；本版改讀全批統一資料檔")
 inp("sh_out", "流通股數（發行股數 − 庫藏股，2026-03-31 封面；2026-09-30 封面值未找到）", "百萬股", None, f"={H_('b_iss','I')}-{H_('b_tre','I')}", None, "Derived", "決算短信 p.1（發行 1,364.249315、庫藏 37.905298）", "1H FY2027 現金流無庫藏股取得、庫藏股帳面僅差 0.006 十億日圓（2026-06-30 對 03-31，員工持股）；ASR、可轉債無")
 inp("dil_sh", "稀釋證券：RSU 未行使權利（基準只計 RSU；PSU 不進基準，只放 Sens 高案；G12-1）", "百萬股", f"={H_('b_rsu','I')}", f"={H_('b_rsu','I')}", f"={H_('b_psu','I')}+{H_('b_rsu','I')}", "Derived", "FAR 附註 30（2026-03-31 RSU 413,129；PSU 2,214,215 為績效型、現金與股票混合給付，無達標機率證據）", "G2-4：選擇權無（附註未見）；高＝PSU 2.214215＋RSU 0.413129 全額（PSU 全數以股票交付且全數達標的上界，偏保守）")
 inp("cash_0", "現金及約當現金（2026-09-30）", "¥B", None, f"={H_('b_cash','I')}", None, "Verified", "2Q FY3/27 決算說明資料 p.27")
@@ -198,11 +204,11 @@ inp("capex_r", "資本支出（現金，有形＋無形）÷ 營收（FY2022–F
 inp("da_r", "折舊攤銷（不含使用權資產）÷ 營收（FY2026：(154.502 − 59.407) ÷ 營收）", "%", 0.022, f"=({H_('da','G')}-{H_('rou','G')})/{H_('rev','G')}", 0.030, "Derived", "TS26 現金流；FAR 附註 32（使用權資產折舊 59.407）", "使用權資產折舊視為營業費用（租賃作營業成本口徑），與淨債務不含租賃一致；低高＝Assumed")
 inp("wc_k", "營運資金增加 ÷ 營收增量（FY2023–FY2026 營運資金變動合計 ÷ FY2022→FY2026 營收增量）", "比例", 0.20, f"=(170.385+54.717+33.242-21.24)/({H_('rev','G')}-{H_('rev','C')})", 0.60, "Derived", "S&P 現金流（營運資金變動：FY2023 −170.4、FY2024 −54.7、FY2025 −33.2、FY2026 +21.2；二手來源，現金流量表明細未取得）", "規格要求歷史比率；FY2026 為淨釋放，區間涵蓋", judg=True)
 sec("F. 折現率與目標價規則")
-inp("rf", "無風險利率（日本 10 年期國債，全批統一值，2026-11-26）", "%", 0.01704, P["rf"], 0.03704, "Verified", "財務省 JGB 利率 CSV 10 年期 2026-11-26＝2.704%（software_ai/data/batch2_market_params.json）", "低高＝±1pt（Assumed）")
+inp("rf", "無風險利率（日本 10 年期國債，%s）" % RFD.isoformat(), "%", RFC["value"] - 0.01, P["rf"], RFC["value"] + 0.01, RFC["tag"], "software_ai/data/%s px.rf(\"JP\")：%s" % (MPF, RFC["source"].split(" https")[0]), "低高＝±1pt（Assumed）；v0.1 為 2.704%（財務省，2026-11-26）")
 inp("beta_raw", "NEC 原始 β（5 年，StockAnalysis 統計頁；來源 1）", "倍", None, P["beta_raw"], None, "Verified", "StockAnalysis 統計頁 2026-11-15（0.32）", "非自算產業 β（自算產業β文件無資訊服務組）")
 inp("beta_raw2", "NEC 原始 β（5 年月 β，Yahoo；來源 2；頁面日期不明，照寫）", "倍", None, P["beta_raw2"], None, "Verified", "Yahoo 統計頁 5Y 月 β 0.34（獨立核對提供；頁面日期不明）", "兩來源皆為資料商迴歸值（兩條路徑，彼此獨立性未驗：同為 5 年報酬迴歸，基準指數可能不同）")
 inp("beta_peer", "同業參照：富士通（6702）原始 β（5 年）", "倍", None, P["beta_peer"], None, "Analogy", "獨立核對提供的富士通 β 0.74（資料商與頁面日期未標；本版未自行重取）", "只作 β 高案參照，不進基準；NEC 本身的兩個來源為 0.32、0.34")
-inp("beta", "β（兩來源各自 Blume 調整〔0.67×原始＋0.33〕後取中位；兩來源時＝平均）", "倍", "=MEDIAN(0.67*beta_raw+0.33,0.67*beta_raw2+0.33)-0.3", "=MEDIAN(0.67*beta_raw+0.33,0.67*beta_raw2+0.33)", "=0.67*beta_peer+0.33", "Derived", "docs/plan/自算產業β_20261105.md 的 Blume 規則；低＝基準 −0.3（Analogy）；高＝富士通原始 0.74 經 Blume 調整（0.826；同業參照）。區間涵蓋原始 β 0.32–0.74", "β 偏低使 ke、WACC 偏低；DCF 對此敏感（Sens）；原始 β 約 0.88 以上時評等翻放空（見 Recon 第 11 節反解）")
+inp("beta", "β（兩來源各自 Blume 調整〔0.67×原始＋0.33〕後取中位；兩來源時＝平均）", "倍", "=MEDIAN(0.67*beta_raw+0.33,0.67*beta_raw2+0.33)-0.3", "=MEDIAN(0.67*beta_raw+0.33,0.67*beta_raw2+0.33)", "=0.67*beta_peer+0.33", "Derived", "docs/plan/自算產業β_20261105.md 的 Blume 規則；低＝基準 −0.3（Analogy）；高＝富士通原始 0.74 經 Blume 調整（0.826；同業參照）。區間涵蓋原始 β 0.32–0.74", "β 偏低使 ke、WACC 偏低；DCF 對此敏感（Sens）；原始 β 高於 Recon 第 11 節反解值時評等翻放空（門檻值見該節）")
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", "個股 DCF 標準規格第 2 節預設")
 inp("kd", "稅前負債成本（FY2026 財務費用 ÷ 平均有利子負債）", "%", 0.015, f"={H_('fin_c','G')}/AVERAGE({H_('debt','F')},{H_('debt','G')})", 0.04, "Derived", "FAR 損益表、資產負債表；含租賃利息 4.3", "低高＝Assumed")
 inp("g_tv", "永續成長率上限（實際取 MIN(本值, 10 年期國債殖利率)）", "%", 0.02, 0.03, 0.04, "Assumed", "個股 DCF 標準規格 第 3 節")
@@ -212,12 +218,12 @@ inp("w_dcf", "目標價中 DCF 權重（其餘為 Comparable）", "比例", 0.3,
 inp("tp_wA", "情境權重 A", "比例", None, 0.25, None, "Assumed", "預設 25／50／25（X4）", judg=True)
 inp("tp_wB", "情境權重 B", "比例", None, 0.50, None, "Assumed", "同上", judg=True)
 inp("tp_wC", "情境權重 C", "比例", None, 0.25, None, "Assumed", "同上", judg=True)
-inp("ps_med", "同業中位 P/S（6 家；peer_ps_20261127_nec.json，市值÷最新 TTM 營收，價格日以 2026-11-27 為目標）", "倍", None, "=MEDIAN(Val!$C$1:$C$2)", None, "Derived", "software_ai/data/relmult_hist/out/peer_ps_20261127_nec.json（Traders Web 收盤價、StockAnalysis 統計頁股數與 TTM；Derived）；非 11-27 者逐家列於 Val 並標逾期", "Comparable 主腿（G6）：P/S 口徑與 PS／PSG 相對值同口徑")
-inp("ps_q", "同業 P/S 目標價格日", "日期", None, datetime.date.fromisoformat(_PSQ), None, "Verified", "peer_ps_20261127_nec.json as_of", "非此日者逐家標逾期（Val 與 README）")
-inp("ps_db", "同業 P/S 資料庫最近一季中位（2026-06-30）", "倍", None, PS_DB, None, "Derived", "nec.json／peer_ps_20261127_nec.json db_last_quarter", "只作對照，不進模型")
-inp("ps_own", "NEC 現行 P/S（2026-11-27 市值 ÷ TTM 營收；peer_ps_20261127_nec.json own_ps）", "倍", None, PS_OWN, None, "Derived", "同上", "只作對照：本公司現行相對值＝本值 ÷ 同業中位 P/S")
+inp("ps_med", "同業中位 P/S（6 家；%s，市值÷最新 TTM 營收，價格日 %s）" % (PPF, _PSQ), "倍", None, "=MEDIAN(Val!$C$1:$C$2)", None, "Derived", "software_ai/data/relmult_hist/out/%s（價格＝%s；股數與 TTM 營收見 data/px/peer_fundamentals_%s.csv；Derived）；非價格日者逐家列於 Val 並標逾期" % (PPF, PXF, PX.DATE), "Comparable 主腿（G6）：P/S 口徑與 PS／PSG 相對值同口徑")
+inp("ps_q", "同業 P/S 目標價格日", "日期", None, datetime.date.fromisoformat(_PSQ), None, "Verified", PPF + " as_of", "非此日者逐家標逾期（Val 與 README）")
+inp("ps_db", "同業 P/S 資料庫最近一季中位（2026-06-30）", "倍", None, PS_DB, None, "Derived", "nec.json／" + PPF + " db_last_quarter", "只作對照，不進模型")
+inp("ps_own", "NEC 現行 P/S（%s 市值 ÷ TTM 營收；%s own_ps）" % (PXS, PPF), "倍", None, PS_OWN, None, "Derived", "同上", "只作對照：本公司現行相對值＝本值 ÷ 同業中位 P/S")
 inp("rm_ps", "歷史相對倍數 PS 讀數（本公司÷同業中位的近 20 季中位）", "倍", None, _RM["ps_reading"], None, "Derived", "nec.json ps_reading", "只作對照；PSG 有效點 11 少於 12，PSG 讀數 " + f"{_RM['psg_reading']:.2f}" + " 只作參考、不進基準")
-inp("rm_adj", "相對倍數調整係數（歷史相對倍數基準；承重輸入）", "倍", _G["low"], _RM["geo_base"], _G["high"], "Derived", "software_ai/data/relmult_hist/out/nec.json 的 geo_base（" + _RM["base_source"] + "）；低高＝sens.low／sens.high", "以 PS 相對值（本公司÷同業中位，近 20 個財季）套用於同口徑的 P/S 主腿；有效點數 PS " + str(_RM["valid_points"]["ps"]) + "／PSG " + str(_RM["valid_points"]["psg"]) + "；NEC 近 5 年 P/S 由 0.4 倍升至 1.6 倍，歷史中位數低於現行相對值（見 README 合理性關卡診斷）", judg=True)
+inp("rm_adj", "相對倍數調整係數（歷史相對倍數基準；承重輸入）", "倍", _G["low"], _RM["geo_base"], _G["high"], "Derived", "software_ai/data/relmult_hist/out/nec.json（產生日 " + _RM["generated"] + "；方法 " + RM_METHOD + "）的 geo_base（" + _RM["base_source"] + "）；低高＝sens.low／sens.high", "以 PS 相對值（本公司÷同業中位，近 20 個財季）套用於同口徑的 P/S 主腿；有效點數 PS " + str(_RM["valid_points"]["ps"]) + "／PSG " + str(_RM["valid_points"]["psg"]) + "；NEC 近 5 年 P/S 由 %.2f 倍（%s）升至 %.2f 倍（%s；現行 %.2f 倍），歷史中位數低於現行相對值（歷史相對倍數有結構斷點；見 README 合理性關卡診斷）" % (min(x["company"] for x in _RM["ps_series"]), _RM["ps_series"][0]["q"], _RM["ps_series"][-1]["company"], _RM["ps_series"][-1]["q"], PS_OWN), judg=True)
 _rr = [x["rel"] for x in _RM["ps_series"]]; RM_8Q = statistics.median(_rr[-8:])
 inp("rm_8q", "歷史相對倍數：最近 8 季中位（本公司÷同業中位；對照，不進基準）", "倍", None, RM_8Q, None, "Derived", "nec.json ps_series 最近 8 季（" + _RM["ps_series"][-8]["q"] + "～" + _RM["ps_series"][-1]["q"] + "）的 rel 中位", "只作對照讀數；20 季中位 rm_adj 為基準（凍結的規格）；最近 8 季較高反映 NEC 相對倍數近年上移")
 inp("dps_int", "FY2027 中間股利（已宣告；2026-09-29 除權，現價已不含）", "日圓", None, P["dps_int"], None, "Verified", "株探（2026-10-28 中間期決算：中間股利 20 日圓）", "除權日未逐項核對，依慣例 9 月底")
@@ -492,7 +498,7 @@ for j, X in enumerate("ABC"): CF.cell(r, 2 + j, f"=MIN(H{CR[X]['cend']}:L{CR[X][
 GATE_MIN = r; r += 1
 CF.cell(r, 1, "檢查：資本支出 ≥ 折舊 ×(1＋g)（稅後永續年）"); CF.cell(r, 2, '=IF(capex_r>=da_r*(1+MIN(g_tv,rf)),"通過","不通過")'); CHK_CX = r
 # ===================================== Val
-V["A1"] = "Val — 估值：DCF（FCFF，明確期到 FY2032，期中折現，評價日 2026-09-30）與 Comparable（同業中位 P/S × 相對倍數 × 目標時點 TTM 營收）各半；情境權重 25／50／25（In 頁）。目標價為股價基準日起 12 個月。"
+V["A1"] = "Val — 估值：DCF（FCFF，明確期到 FY2032，各年期中折現、永續價值折現到 FY2032 年底，評價日 2026-09-30）與 Comparable（同業中位 P/S × 相對倍數 × 目標時點 TTM 營收）各半；情境權重 25／50／25（In 頁）。目標價為股價基準日起 12 個月。"
 V["A2"] = "Comparable 不做分部加總：NEC 的分部只揭露非 GAAP 營業利益，無分部 EBITDA 或可比的分部倍數（原則第 4 節，README 寫明）；以整家公司 P/S 為主腿，股權口徑（不加淨現金、不扣淨債務，只扣非控制權益一次）。"
 VR = {}; r = 4
 def vrow(k, label, b=None, c=None, d=None, fmt="#,##0.00", note=None, bold=False):
@@ -549,7 +555,7 @@ V.cell(VR["px"], 5, '="現價日 "&TEXT(px_date,"yyyy-mm-dd")&"（逾期標示�
 vrow("tpdcf", "DCF 目標價（情境加權）", f"=tp_wA*B{FC_['A']['vt']}+tp_wB*B{FC_['B']['vt']}+tp_wC*B{FC_['C']['vt']}", f"=B{FC_['A']['vt']}", f"=B{FC_['C']['vt']}", fmt="#,##0", note="情境 A（C 欄）、情境 C（D 欄）；情境 B 見上方")
 vrow("f_ttm", "TTM 營收權重 f（目標時點 TTM 中 FY2028 的占比：目標時點 − 2027-03-31）", "=(tp_date-DATE(2027,3,31))/365", fmt="0.000")
 for X in "ABC": vrow("ttm" + X, f"目標時點 TTM 營收（十億日圓；情境 {X}）", f"=(1-$B${VR['f_ttm']})*PL!H{PR[X]['rev']}+$B${VR['f_ttm']}*PL!I{PR[X]['rev']}", fmt="#,##0.0", note="FY2027E 與 FY2028E 依月數加權")
-vrow("comp_raw", "Comparable 目標價（主腿：同業中位 P/S × 本公司目標時點 TTM 營收，扣非控制權益，÷ 評價日稀釋股數，rel_mult＝1.00 未調整，情境加權）", f"=(ps_med*(tp_wA*B{VR['ttmA']}+tp_wB*B{VR['ttmB']}+tp_wC*B{VR['ttmC']})-mi_0)*1000/B{VR['sh_t']}", fmt="#,##0", note="P/S 口徑與 PS／PSG 相對值同口徑（G6）；同業 P/S 取 peer_ps_20261127_nec.json（價格日見 In 頁 ps_q）；股權口徑，不加淨現金、不扣淨債務，只扣非控制權益")
+vrow("comp_raw", "Comparable 目標價（主腿：同業中位 P/S × 本公司目標時點 TTM 營收，扣非控制權益，÷ 評價日稀釋股數，rel_mult＝1.00 未調整，情境加權）", f"=(ps_med*(tp_wA*B{VR['ttmA']}+tp_wB*B{VR['ttmB']}+tp_wC*B{VR['ttmC']})-mi_0)*1000/B{VR['sh_t']}", fmt="#,##0", note="P/S 口徑與 PS／PSG 相對值同口徑（G6）；同業 P/S 取 " + PPF + "（價格日見 In 頁 ps_q）；股權口徑，不加淨現金、不扣淨債務，只扣非控制權益")
 vrow("tpcomp", "Comparable 目標價（相對倍數調整後）", f"=(ps_med*rm_adj*(tp_wA*B{VR['ttmA']}+tp_wB*B{VR['ttmB']}+tp_wC*B{VR['ttmC']})-mi_0)*1000/B{VR['sh_t']}", fmt="#,##0", note="係數取歷史相對倍數 geo_base（In 頁 rm_adj，Derived；本公司只有 PS 讀數）；非控制權益只扣一次、不乘倍數（G8 第 1 條）")
 vrow("tp", "目標價（DCF 與 Comparable 加權）", f"=w_dcf*B{VR['tpdcf']}+(1-w_dcf)*B{VR['tpcomp']}", fmt="#,##0", bold=True)
 vrow("up", "上檔空間：加權目標價", f"=B{VR['tp']}/px-1", fmt="+0.0%;-0.0%", note="目標價為股價基準日起 12 個月；折現期間自評價日起（見上方），上檔空間不是年化報酬")
@@ -598,7 +604,7 @@ RV["A21"] = f'="現金流折現法：支持現價需要 FY2032E 營業利益 ¥"
 RV.column_dimensions["A"].width = 80
 # ===================================== Val：同業（P/S；G2-6）
 r = VAL_END + 1
-V.cell(r, 1, "同業 P/S（Comparable 主腿；peer_ps_20261127_nec.json，市值÷最新 TTM 營收；價格日以 2026-11-27 為目標，非此日者標逾期；同業 6 家，不做迴歸）").font = BOLD; r += 1
+V.cell(r, 1, "同業 P/S（Comparable 主腿；" + PPF + "，市值÷最新 TTM 營收；價格日 " + _PSQ + "，非此日者標逾期；同業 6 家，不做迴歸）").font = BOLD; r += 1
 hdr(V, r, ["同業", "價格日", "P/S", "來源", "價格日（日期）", "逾期"]); r += 1
 PS_A = r
 for nm_, fq_, ps_, src_ in PSPEERS:
@@ -608,7 +614,7 @@ PS_B = r - 1; VR["ps_a"], VR["ps_b"] = PS_A, PS_B
 IN[f"E{IN_ROW['ps_med']}"] = OVR["ps_med"] if "ps_med" in OVR else f"=MEDIAN(Val!C{PS_A}:C{PS_B})"
 V.cell(r, 1, "同業 P/S 中位數"); V.cell(r, 3, f"=MEDIAN(C{PS_A}:C{PS_B})").number_format = "0.00"; VR["ps_medrow"] = r; r += 1
 V.cell(r, 1, "同業 P/S 資料庫最近一季中位數（2026-06-30；對照）"); V.cell(r, 3, "=ps_db").number_format = "0.00"; VR["ps_dbrow"] = r; r += 1
-V.cell(r, 1, "NEC 現行 P/S（2026-11-27 市值 ÷ TTM 營收）"); V.cell(r, 3, "=ps_own").number_format = "0.00"; VR["ps_ownrow"] = r; r += 1
+V.cell(r, 1, "NEC 現行 P/S（" + PXS + " 市值 ÷ TTM 營收）"); V.cell(r, 3, "=ps_own").number_format = "0.00"; VR["ps_ownrow"] = r; r += 1
 V.cell(r, 1, "同業會計準則：Fujitsu、Hitachi、NRI、BIPROGY、TIS 為 IFRS；NS Solutions 為 J-GAAP；P/S 對租賃處理不敏感（營收不受租賃資本化影響）"); r += 1
 # ===================================== Recon
 RC["A1"] = "Recon — 對帳：本模型 vs 公司指引與市場共識（指引與共識為 Interested-party；找不到者寫「未找到」；口徑不同者不判定差異；¥B）。"
@@ -652,7 +658,7 @@ rch("h2", "2. 共識與目標價")
 rcrow("c1", "賣方平均目標價與家數（日圓）", [f"=Val!B{VR['tp']}", None, P["tp_cons_avg"], "13 家平均（StockAnalysis，頁面日 2026-11-15；Interested-party：賣方）", "只作對照，不作為模型輸入；財報後共識的 EPS 與營收未找到"])
 rcrow("c2", "FY2028 營收與利潤共識", [f"=PL!I{Bm['rev']}", None, "未找到", "—", "FY2028 共識未找到（StockAnalysis 預測頁未能取得）"])
 rch("h3", "3. 同業與日期（G2-6、G2-10）")
-rcrow("p1", "（對照列）同業中位 P/S／現行 NEC ÷ 中位", [f"=Val!C{VR['ps_medrow']}", None, f"=Val!B{VR['ps_now']}", "P/S（市值 ÷ TTM 營收）", "同業 6 家（資料庫最近一季中位 1.58）；價格日與股價基準日不一致者標逾期（Val 頁）；不做迴歸；以歷史相對倍數 rm_adj（Derived）調整"])
+rcrow("p1", "（對照列）同業中位 P/S／現行 NEC ÷ 中位", [f"=Val!C{VR['ps_medrow']}", None, f"=Val!B{VR['ps_now']}", "P/S（市值 ÷ TTM 營收）", "同業 6 家（資料庫最近一季中位 %.2f）；" % PS_DB + "價格日與股價基準日不一致者標逾期（Val 頁）；不做迴歸；以歷史相對倍數 rm_adj（Derived）調整"])
 RC.cell(r + 1, 1, '="同業逾期 "&COUNTIF(Val!F%d:F%d,"逾期")&" 家（日期相差超過 2 個交易日）；10 年期公債殖利率資料日 "&TEXT(rf_date,"yyyy-mm-dd")&"；現價日 "&TEXT(px_date,"yyyy-mm-dd")&"。"' % (PS_A, PS_B))
 RC.cell(r + 2, 1, "4. 口徑（G6）：Comparable 主腿為 P/S＝同業中位 P/S（relmult_hist，市值÷TTM 營收）× rel_mult × 本公司目標時點 TTM 營收，扣非控制權益後 ÷ 評價日稀釋股數，與 PS／PSG 相對值同口徑。PSG 有效點 11 少於 12，PSG 讀數只作參考，不進基準（未找到可用 PSG）。")
 RC.cell(r + 3, 1, "5. 會計準則：NEC 為 IFRS；同業 6 家含 IFRS 5 家、J-GAAP 1 家（NS Solutions）；P/S 對租賃處理不敏感，本模型未用 EV／EBITDA 與 P/E（前瞻 EPS 共識未取得）。")
@@ -716,8 +722,8 @@ SO["A1"] = "來源與版本"; SO.cell(2, 1, "項目"); SO.cell(2, 2, "內容")
 for i, (a, b2) in enumerate([("Tokenomics 快照", f"{TK_VER}（data/tokenomics_snapshot_v22.0.json）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_Price{{Fresh,Cached,Out}}_{{Terra,Sol,Astra}}、IF_TaskSucc_{{Terra,Sol,Astra}}"),
                               ("研究包", "software_ai/nec/data/research_nec.md、facts_nec.csv、segments.json"),
                               ("公司申報", "NEC 決算短信（FY3/26，2026-04-28）、有價證券報告書附註、2026-10-28 中間期決算說明資料與 Q&A、報告分部變更公告（2026-07-10）；WebFetch 摘要模型轉錄（非逐字人工核對）；2026-10-28 中間期決算短信本體未能取得"),
-                              ("市場資料", "Traders Web（NEC 與同業收盤價）、StockAnalysis（統計頁與季度財報）、IRBANK、株探；無風險利率取財務省 10 年期（batch2_market_params.json）"),
-                              ("同業倍數", "software_ai/data/relmult_hist/out/nec.json、peer_ps_20261127_nec.json；同業：Fujitsu、Hitachi、NRI、BIPROGY、NS Solutions、TIS"),
+                              ("市場資料", "software_ai/data/px/" + PXF + "（NEC 收盤 " + PXS + "）；software_ai/data/" + MPF + "（日本 10 年期 rf " + RFD.isoformat() + "）；公司 1H27 平均匯率（決算說明資料 p.6，期間平均，維持原定義）；β：StockAnalysis 2026-11-15、Yahoo；StockAnalysis（統計頁與季度財報）、IRBANK、株探"),
+                              ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/" + PPF + "（價格日 " + _PSQ + "）；歷史相對倍數：software_ai/data/relmult_hist/out/nec.json（方法 " + RM_METHOD + "）；同業：Fujitsu、Hitachi、NRI、BIPROGY、NS Solutions、TIS"),
                               ("本版先驗", "未做")], 3):
     SO.cell(i, 1, a); SO.cell(i, 2, b2)
 # ===================================== README
@@ -743,7 +749,7 @@ RD["A17"] = "推論成本只讀 Tokenomics v22.0 快照；NEC 無 token 或代�
 RD["A18"] = "未做事項：先驗；三層基準協調、Wattonomics 對照不適用；FY2024A 新口徑分部、財報後共識、1H27 稅額、數值利用率、2026-09-30 股數與租賃負債：未找到。"
 RD["A19"] = (f'="DCF（股票薪酬加回）對照：目標價 "&TEXT(Recon!E{RCR["sbc_a"]+3},"0.00")&" 日圓（主 DCF "&TEXT(Recon!E{RCR["sbc_a"]+4},"0.00")&" 日圓，差額 "&TEXT(Recon!E{RCR["sbc_a"]+3}-Recon!E{RCR["sbc_a"]+4},"0.00")&" 日圓）；股票薪酬占營收 "&TEXT(sbc_r,"0.00%")&"（1H27 調節表），只作對照，不進加權目標價。"')
 RD["A20"] = "市場資料日期"
-RD["A21"] = (f'="現價 "&TEXT(px_date,"yyyy-mm-dd")&" 收盤"&IF(NETWORKDAYS(px_date,work_date)-1>2,"（距工作日 "&TEXT(work_date,"yyyy-mm-dd")&" 逾 2 個交易日：逾期）","")&"；無風險利率資料日 "&TEXT(rf_date,"yyyy-mm-dd")&IF(ABS(NETWORKDAYS(rf_date,px_date))-1>2,"（逾期）","（與現價日相差不逾 2 個交易日）")&"；同業 P/S 價格日目標 "&TEXT(ps_q,"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!F{PS_A}:F{PS_B},"逾期")&" 家（BIPROGY 2026-11-04、NS Solutions 2026-11-20）；股數取 2026-03-31 決算短信封面，資產負債表取 2026-09-30。"')
+RD["A21"] = (f'="現價 "&TEXT(px_date,"yyyy-mm-dd")&" 收盤"&IF(NETWORKDAYS(px_date,work_date)-1>2,"（距工作日 "&TEXT(work_date,"yyyy-mm-dd")&" 逾 2 個交易日：逾期）","")&"；無風險利率資料日 "&TEXT(rf_date,"yyyy-mm-dd")&IF(ABS(NETWORKDAYS(rf_date,px_date))-1>2,"（逾期）","（與現價日相差不逾 2 個交易日）")&"；同業 P/S 價格日目標 "&TEXT(ps_q,"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!F{PS_A}:F{PS_B},"逾期")&" 家；股數取 2026-03-31 決算短信封面，資產負債表取 2026-09-30。"')
 RD["A22"] = (f'="主要失效條件（可觀察）：Domestic 非 GAAP 營業利益率跌破 "&TEXT(Thesis!D{MR["dom"]}-0.02,"0.0%")&"（1H27 為 "&TEXT(Thesis!D{MR["dom"]},"0.0%")&"）；價格保留率實際低於損益兩平 "&TEXT(Thesis!M{EB["be"]},"0%")&"；AI 新專案占營收低於情境 C 的 "&TEXT(proj_C,"0.0%")&"；BluStellar 營收占比停滯。"')
 RD["A23"] = "風險登錄"
 for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"], 1): RD.cell(24, j, h)
@@ -757,7 +763,7 @@ for i, rk in enumerate([("Thesis", "util、hrs_y、rate0、c_head、sav_r、auto
                         ("Val", "rf、beta_raw、erp、g_tv、w_dcf、ps_med、rm_adj", "WACC、DCF、Comparable、加權目標價、評等", "FCFF 折現＋同業中位 P/S × 相對倍數 × TTM 營收 → 加權"),
                         ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")], 34):
     for j, v in enumerate(rk, 1): RD.cell(i, j, v)
-RD["A39"] = "版本沿革：v0.1（2026-11-29）首版；依第二批個股模型工作單（G11）建置；未做先驗。"
+RD["A39"] = "版本沿革：v0.1（2026-11-29）首版；依第二批個股模型工作單（G11）建置；未做先驗。v0.2（2026-12-03）G14 全批更新：現價日、rf、同業 P/S 換到 2026-12-02 並改讀共用資料檔；終值折現年數量測＝已是 FY2032 年底，未改；截至 2026-12-02 無新季度實績，財報未滾入。"
 _kb = RCR["kreq_a"] + 2
 _rD = SE_BY.get(("dom_2h_dn", "高")); _rL = SE_BY.get(("dom_2h_dn", "低"))
 _dom = ('&"Domestic 2H27 基期下移（Sens；下移延續到其後各年）：取指引隱含值 加權目標價 "&TEXT(Sens!D%d,"0")&"（"&TEXT(Sens!E%d,"+0.0%%;-0.0%%")&"）、DCF "&TEXT(Sens!G%d,"0")&"、建議 "&Sens!I%d&"；2H27 扣 100 十億日圓 加權目標價 "&TEXT(Sens!D%d,"0")&"（"&TEXT(Sens!E%d,"+0.0%%;-0.0%%")&"）、DCF "&TEXT(Sens!G%d,"0")&"、建議 "&Sens!I%d&"。基準不改。"' % (_rD, _rD, _rD, _rD, _rL, _rL, _rL, _rL)) if _rD and _rL else ""

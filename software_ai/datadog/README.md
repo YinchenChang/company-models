@@ -1,6 +1,6 @@
-# Datadog（DDOG）個股模型 v0.2
+# Datadog（DDOG）個股模型 v0.3
 
-資料截止日 2026-11-16（Q3 2026 財報後；會計年度＝日曆年）。**本版沒有預設任何投資觀點**，結論全由 Assumed 輸入與公開資料推出。
+財報實績截至 2026Q3（2026-11-04 公布；會計年度＝日曆年）；市場輸入（現價、無風險利率、同業現價 P/S、歷史相對倍數）為 2026-12-02。**本版沒有預設任何投資觀點**，結論全由 Assumed 輸入與公開資料推出。
 
 ## 命題
 原型 U（按用量計價）單位經濟：營收＝客戶用量 × 單價。平台營收拆成三條命題子列（非官方分部；官方只有單一應報導部門「Datadog 平台」）：非 AI 原生客戶用量、AI 原生客戶用量（含單價讓利與最大客戶事件型尾端）、AI 產品 credits。AI 淨效果＝AI 營收增量 − AI 原生客戶價格讓利 − 推論成本（Tokenomics 快照 v22.0，價格只讀不估）。單位成本隨用量，價格讓利直接壓低毛利率。
@@ -9,7 +9,7 @@
 A／B／C 只在四個 AI 驅動分化：非 AI 客戶 FY2027 用量成長（27%／24%／18%，依近五季非 AI 成長 high 20s 的延續或減速）、AI 原生客戶用量成長（45%／30%／5%，依代理工作負載放大 vs 最大客戶停留最低承諾）、AI 原生客戶單價變動（−5%／−10%／−15%，依提前續約讓利）、AI credits FY2027 營收（180／110／60 百萬美元，公司未揭露，Assumed）。權重 25／50／25。
 
 ## 估值
-DCF 為標準 FCFF 到 FY2032（股票薪酬視為費用、期中折現、RONIC＝WACC），Comparable 為同業 Forward P/S 與 P/E 中位數（Analogy）× 目標時點 NTM；兩法各 50%。結果數字見下方版本表與 xlsx／HTML。**DCF 與 Comparable 落差極大**（落差分解在 Val 頁 0.4：股票薪酬與倍數成長殘差），評等對 DCF 口徑高度敏感；發布前合理性關卡（工作單 G3）的診斷結論寫在 xlsx README 頁與 Recon 第 7 節。
+DCF 為標準 FCFF 到 FY2032（股票薪酬視為費用、期中折現、RONIC＝WACC），Comparable 主腿為同業現價 P/S 中位數（Analogy）× 相對倍數 × 目標時點 TTM 營收（Forward P/E 只作對照）；兩法各 50%。結果數字見下方版本表與 xlsx／HTML。**DCF 與 Comparable 落差極大**（落差分解在 Val 頁 0.4：股票薪酬與倍數成長殘差），評等對 DCF 口徑高度敏感；發布前合理性關卡（工作單 G3）的診斷結論寫在 xlsx README 頁與 Recon 第 7 節。
 
 ## 共通必修 G2／G3 落實狀況
 1. 每任務 token 由公司揭露校準（credits 價格 × 耗用 credits × 成本占比 ÷ 校準價格）；聊天基數 × IF_TaskTokMult 只列 Recon 第 5 節對照；token 價格層級標 Analogy。
@@ -17,34 +17,52 @@ DCF 為標準 FCFF 到 FY2032（股票薪酬視為費用、期中折現、RONIC�
 3. 比率基準持平於近四季；歷史有證據者（股票薪酬占營收：FY2023 22.7% → 近四季 20.1%）依斜率延伸並設下限，Sens 低案為全期持平。non-GAAP 費用率三項合計歷史無一致下降（56.9%／58.6%／56.2%），故持平。
 4. 股數取 10-Q 封面；含 RSU 與選擇權庫藏股法；2029 可轉換票據預設視為債務（現價低於轉換價），if-converted 為 Sens。
 5. 淨債務只計票據本金與融資租賃；營業租賃不計。
-6. Comparable 倍數標分母期間（資料商未載明）與會計準則（US GAAP；租賃處理未找到）；揭露本公司現行倍數 ÷ 同業中位數與隱含重估。相對倍數 rel_m 改讀 software_ai/data/relmult_hist/out/datadog.json 的 geo_base（近 20 財季 PS 與 PSG 相對值幾何平均，Derived；base_source 見 In 頁）；G6：Comparable 主腿為同業 P/S（peer_ps_20261113，2026-11-13 現價）× rel_m × 目標時點 TTM 營收 ÷ 稀釋股數，與 PS／PSG 相對值同口徑；Forward P/E 腿改為對照列（rel_m＝1.00 與本公司現行相對值兩讀數），不進加權目標價，故不需把 PS／PSG 相對值套到盈餘型倍數；divergence_gt_30pct 為否（PS 與 PSG 兩讀數相近），無需另述成長比原因。Sens 另有 ps_only、psg_only、sens.low、sens.high 四案。
+6. Comparable 倍數標分母期間（資料商未載明）與會計準則（US GAAP；租賃處理未找到）；揭露本公司現行倍數 ÷ 同業中位數與隱含重估。相對倍數 rel_m 讀 software_ai/data/relmult_hist/out/datadog.json（方法 v2）的 geo_base（近 20 財季 PS 與 PSG 相對值幾何平均，Derived；base_source 見 In 頁）；G6：Comparable 主腿為同業 P/S（peer_ps_20261202_datadog，2026-12-02 現價）× rel_m × 目標時點 TTM 營收 ÷ 稀釋股數，與 PS／PSG 相對值同口徑；Forward P/E 腿改為對照列（rel_m＝1.00 與本公司現行相對值兩讀數），不進加權目標價，故不需把 PS／PSG 相對值套到盈餘型倍數；divergence_gt_30pct 為否（PS 與 PSG 兩讀數相近），無需另述成長比原因。Sens 另有 ps_only、psg_only、sens.low、sens.high 四案。
 7. Val 頁有「估值評等」「入不敷出判定用」「投資建議」三列；`check_rating_gate.py --strict` 已跑。
 8. README 頁文字數字由公式組字；DCF 與 Comparable 落差以公式分解。
 9. 主導變數整本重算反解寫在 Recon 第 6 節（rel_m：Comparable 需要的相對倍數；DCF 一腿無單一營運變數可支持現價）。
-10. rf、同業倍數與共識日期逾期標示在 Val 0.6（MDB、DT、ESTC 倍數為 2026-11-06，逾期）。
+10. rf、同業倍數與共識日期逾期標示在 Val 0.6：P/S 五家與 rf 同為 2026-12-02、無逾期；對照用的 Forward P/E（2026-11-06／11-13）與賣方共識目標價（2026-11-12）對現價日逾期，只作對照、不進加權。
 G3：營運資金比率取歷史三期平均（遞延收入為現金流入）；合理性關卡七項判定在 Recon 第 7 節；DCF 與公司自由現金流對帳在 Recon 7b。
 
 ## 不適用項目
 - 不適用：Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照——Datadog 不自建 GPU 算力，只向模型商購買推論。
 - 不適用：三層協調（Coord 頁、C0、兩讀數、Siliconomics）——非 Siliconomics 覆蓋；對帳中兩讀數目標價亦不適用。
 
+## G14 全批更新（v0.3，2026-12-03）
+
+**市場輸入改讀全批共用檔，程式不寫死：** 現價與匯率讀 `software_ai/data/px/closes_20261202.csv`（DDOG 188.00，Yahoo Finance 日線收盤，未還原股利）；無風險利率讀 `software_ai/data/market_params_20261202.json`（美 5.08%，^TNX，Verified）；同業現價 P/S 讀 `data/relmult_hist/out/peer_ps_20261202_datadog.json`（SNOW 19.38、NET 43.27、MDB 7.84、DT 6.52、ESTC 4.55，中位數 7.84＝MDB；五家、逾期 0 家，股權口徑＝市值÷最新 TTM 營收）；歷史相對倍數讀 `data/relmult_hist/out/datadog.json`（方法 v2；PS 讀數 1.444、PSG 讀數 1.457、基準 geo_base 1.4505，與前一版相同，Datadog 不在「數值有變」的 4 家內）。SNOW、MDB 的 TTM 營收可能落後一季（共用檔註記：兩家 12-01／12-02 財報尚未納入），其 P/S 略偏高；中位數為 MDB，因此對 Comparable 略偏高估。本公司 P/S 對照（Val 0.5）改用共用檔的本公司 P/S（15.87，市值÷TTM 營收），與同業同口徑同日；前一版為資料商 Forward P/S 12.73（11-13），兩者不同口徑，v0.3 起不再混用。對照用的 Forward P/E（同業與本公司）與賣方共識目標價未更新（共用檔不含），逾期且標示。rf 敏感度改為基準 ±50bp（4.58%／5.58%）。
+
+**終值折現年數量測（工作單第 2 節第 3 點）：** 現行公式 `=終值/(1+WACC)^t_tv`，`t_tv`＝t_stub＋6＝92/365＋6＝6.2521 年；評價日（2026-09-30）到最後預測年度（FY2032）年底（2032-12-31）以同一日數慣例（stub 日數 ÷ 365 加整年）為 6.2521 年（實際日曆 2,284 日 ÷ 365＝6.2575，差 0.005 年來自兩個閏日，與全模型 stub 慣例一致、不處理）。FY2032 期中折現年數為 t_stub＋5.5＝5.7521。**結論：終值已是最後一年年底折現，與 `tools/fcff_dcf.py` 一致，不修改，也不加「前一版慣例」對照案。**
+
+**財報實績（G10）：** 現行版最近實績季為 2026Q3（10-Q 與 8-K 皆於 2026-11-04 提交）。以 SEC `data.sec.gov/submissions/CIK0001561550.json` 查證：最近一筆 10-Q 為 2026-11-04（報告期 2026-09-30），之後無 10-Q 或 Item 2.02 的 8-K；下一次季報（2026Q4）要到 2027 年 2 月。**截至 2026-12-02 無新季度實績**，Hist、Q、資產負債表、Recon 指引維持 2026Q3。（法定申報原文頁面 EDGAR 瀏覽頁被 robots 擋、公司 IR 頁無法讀取，改用 SEC submissions JSON；10-Q 本文未重讀，沿用前一版對原文的核對。）
+
+**影響拆解（整本重算）：** 前一版 v0.2.2 成品 DCF 21.27、Comparable 186.27、加權 103.77（−43.7%，放空，現價 184.16）。終值折現慣例不改（0 變動）；相對倍數 v2 對 Datadog 無變動；改 rf（5.10%→5.08%）加權 103.78；再換同業 P/S（中位 9.05→7.84）後 Comparable 161.40、加權 91.34（−50.4%，跨入強力放空）；再換現價（184.16→188.00）與現價日（目標時點順延 19 天）後 DCF 21.40、Comparable 162.91、加權 92.16（−51.0%，強力放空）；財報實績無新季度＝新版。上述各步以前一版程式在 `/tmp` 複本加覆寫逐步重算，前一版成品在未動輸入時重算值與成品一致（103.77、21.27、186.27）。
+
+**評等跨級：** 放空→強力放空；造成的步驟是同業現價 P/S 中位數下降；新版加權目標價 92.16，距 −50% 邊界（目標價 94.00）約 1.0 個百分點。邊界附近的點值：Sens 75 案中 66 案為強力放空、其餘 9 案中 8 案為放空（dil_inc 低、pn_g 高、uc_g 高、opx_st 高、sbc_st 高、sbc_add 高、w_dcf 低、ps_db 高），1 案為中立（rel_m 高）；ERP、rf 兩端皆為強力放空。放空與強力放空同屬空方，方向未翻轉；唯 rel_m 高案（歷史相對倍數近 20 財季最大值 2.40）翻到中立，Comparable 一腿的相對倍數是評等最敏感的輸入。
+
+**G3 合理性關卡：** 觸發兩項（DCF 目標價 ÷ 現價 0.114 < 0.25；估值評等為強力放空）；診斷結論見 `data/diagnosis.txt` 與 xlsx README 頁、Recon 第 7 節：不是現金流算錯（Recon 7b 對帳為零），DCF 一腿低是股票薪酬視為費用、WACC 約 11.7%、終值占 EV 約 73%。
+
+**ERP 敏感度：** In 頁 erp 4%／6% 兩案仍在（Sens：92.73／91.72，皆強力放空）。**股票薪酬占營收（情境 B 明確期最後一年 FY2032E）：** 13.9%（1,476 ÷ 10,595），低於 15%，不適用 G13 提示。
+
+**既有問題（只列、本版僅更正標示）：** v0.2.2 的 Recon 第 6 節把反解主導變數標為 sbc_st，但 `sens_datadog.py` 實際反解的是 rel_m（相對倍數），顯示值（2.70）按百分比格式呈現為 270%；v0.3 更正標示為 rel_m、格式改倍數，並新增「所需 rel_m ÷ 歷史最大值」對照（1.32，超出歷史範圍）。反解值 3.157 倍使加權目標價＝現價。
+
 ## 版本註記
-v0.2.2（2026-11-17，G8：Comparable P/S 主腿分母股數由目標時點 TTM 稀釋加權股數改為評價日稀釋股數（Val 評價股數），並於分子扣非控制權益（10-Q 無非控制權益，nci＝0，In 頁新輸入）；其餘同 v0.2.1）；v0.2.1（2026-11-17，G5＋G6＋G7；同業 P/S 改讀 peer_ps_20261113 現價日中位，MDB、DT、ESTC 價格日 2026-11-06 標逾期；Sens 加 ps_db 對照案＝資料庫最近一季中位）；v0.2（G5）：相對倍數讀歷史相對倍數 geo_base；無風險利率統一為美國 10 年期 5.10%（FRED DGS10，2026-11-12）；Val 與 Recon 並列 DCF（股票薪酬加回）每股價值與目標價，只作對照；合理性關卡重跑並更新診斷。單位經濟改讀 unit_economics 模型輸出仍待後續版次。
+v0.3（2026-12-03，G14：市場輸入讀共用檔並換到 2026-12-02、終值折現年數量測不修改、無新季度實績、本公司 P/S 對照改同口徑、Recon 第 6 節標示更正；其餘同 v0.2.2）；v0.2.2（2026-11-17，G8：Comparable P/S 主腿分母股數由目標時點 TTM 稀釋加權股數改為評價日稀釋股數（Val 評價股數），並於分子扣非控制權益（10-Q 無非控制權益，nci＝0，In 頁新輸入）；其餘同 v0.2.1）；v0.2.1（2026-11-17，G5＋G6＋G7；同業 P/S 改讀 peer_ps_20261113 現價日中位，MDB、DT、ESTC 價格日 2026-11-06 標逾期；Sens 加 ps_db 對照案＝資料庫最近一季中位）；v0.2（G5）：相對倍數讀歷史相對倍數 geo_base；無風險利率統一為美國 10 年期 5.10%（FRED DGS10，2026-11-12）；Val 與 Recon 並列 DCF（股票薪酬加回）每股價值與目標價，只作對照；合理性關卡重跑並更新診斷。單位經濟改讀 unit_economics 模型輸出仍待後續版次。
 
 ## 目錄與建置
 - `build_datadog.py`（＋`build_datadog_p2/p3/p4.py` 為同一建置的分段）建模型；`facts_datadog.py` 事實總帳；`sens_datadog.py` 逐案重算敏感度與反解；`gen_html_json.py` 產 html.json；`check_datadog.py` 專屬核對；`segments.json`、`display_check.json` 設定。
 - `data/`：研究包（research_datadog.md、facts_datadog.csv、segments.json 於上層）、Tokenomics 快照、敏感度結果、診斷結論。
-- 建置：`SENS=1 bash software_ai/datadog/make_datadog.sh`（不加 SENS=1 沿用既有敏感度 JSON）。成品在 `dist/`（xlsx 與 html）。公開 repo，不含個人情境。
+- 建置：`SENS=1 bash software_ai/datadog/make_datadog.sh`（不加 SENS=1 沿用 `data/sens_v03_20261203.json`；舊的 `sens_v02*.json` 保留）。環境變數 `LOPROF` 可指定 LibreOffice 設定檔目錄、`WD` 指定暫存、`JOBS` 為敏感度並行數。`data/relmult_datadog.json`、`data/peer_ps_20261113.json` 為 v0.2.x 的舊讀數，v0.3 不再讀取（改讀共用檔）。成品在 `dist/`（xlsx 與 html）。公開 repo，不含個人情境。
 - 研究包的 `segments.json` 位於本資料夾（與 `data/` 並列）。
 
 ## 版本表（由成品產生，不手寫）
-<!-- version-table: dist/_待刪除/20261117_Datadog個股模型_v0.2.1.xlsx｜dist/20261117_Datadog個股模型_v0.2.2.xlsx -->
-| 項目 | v0.2.1 | v0.2.2 |
+<!-- version-table: dist/_待刪除/20261117_Datadog個股模型_v0.2.2.xlsx｜dist/20261203_Datadog個股模型_v0.3.xlsx -->
+| 項目 | v0.2.2 | v0.3 |
 |---|---|---|
-| 現價 | 184.16 | 184.16 |
-| DCF 目標價 | 21.27 | 21.27 |
-| Comparable 目標價 | 185.14 | 186.27 |
-| 加權目標價（上檔空間） | 103.20（-44.0%） | 103.77（-43.7%） |
-| 投資建議 | 放空 | 放空 |
+| 現價 | 184.16 | 188.00 |
+| DCF 目標價 | 21.27 | 21.40 |
+| Comparable 目標價 | 186.27 | 162.91 |
+| 加權目標價（上檔空間） | 103.77（-43.7%） | 92.16（-51.0%） |
+| 投資建議 | 放空 | 強力放空 |
 | 收支關卡 A／B／C（FY2026–FY2030，US$M） | 8,349.3／7,657.4／6,726.2 | 8,349.3／7,657.4／6,726.2 |
 <!-- /version-table -->
