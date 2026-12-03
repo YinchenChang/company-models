@@ -220,4 +220,4 @@ GATE_MINC = r; r += 1
 CF.cell(r, 1, "融資可行性檢查：淨債務 ÷ 調整後 EBITDA（負＝淨現金）；利息保障倍數")
 CF.cell(r, 2, "不適用：淨現金，無新債缺口（原則第 10 節第 9 條僅適用以新債補缺口者）"); r += 1
 widths(CF)
-exec(open(os.path.join(HERE, "build_datadog_p3.py"), encoding="utf-8").read())
+exec(open(os.path.join(HERE, "build_datadog_p3.py"), encoding="utf-8").read().replace("2026-12-02", _PXD["date"]))   # p3 內的「2026-12-02」都是指現價日：隨資料檔日期走（每週換價）
