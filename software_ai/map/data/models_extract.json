@@ -1008,126 +1008,126 @@
    "ticker": "CRM",
    "status": "ok",
    "html": {
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.html",
-    "name": "20261203_Salesforce個股模型_v0.3.html",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.html",
+    "name": "20261203_Salesforce個股模型_v0.4.html",
     "date": "20261203",
-    "version": "v0.3",
+    "version": "v0.4",
     "title": "Salesforce個股模型"
    },
-   "xlsx": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+   "xlsx": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
    "date": "2026-12-03",
-   "version": "v0.3",
+   "version": "v0.4",
    "title": "Salesforce個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 192.369995,
     "cell": "Val!B5",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-02"
    },
    "dcf": {
-    "value": 128.359965805752,
+    "value": 135.413027819265,
     "cell": "Val!B8",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 147.016662213509,
+    "value": 153.710608497608,
     "cell": "Val!B9",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 137.688314009631,
+    "value": 144.561818158436,
     "cell": "Val!B10",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.284252650681669,
+    "value": -0.248522004908113,
     "cell": "Val!B11",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
-    "value": "放空",
+    "value": "中立",
     "cell": "Val!B12",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "估值評等（依上檔空間五級；未套收支關卡）"
    },
    "rec": {
-    "value": "放空",
+    "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 52330.3995261667,
+     "value": 55763.9170036541,
      "cell": "Val!B14",
-     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（情境 B 收支合計；US$M）"
     },
     "abc": {
      "values": [
-      55652.0012037312,
-      52330.3995261667,
-      48997.7638660646
+      59185.9477131227,
+      55763.9170036541,
+      52321.6871270681
      ],
      "cells": [
       "Val!C13",
       "Val!D13",
       "Val!E13"
      ],
-     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
      "label": "收支關卡（FY2027–FY2031 自由現金流扣股利合計；US$M；情境 A／B／C）"
     },
     "verdict": null
    },
    "scen": {
     "values": [
-     145.324836255876,
-     137.649172066724,
-     130.130075649198
+     152.838141361812,
+     144.51438139093,
+     136.380368490072
     ],
     "cells": [
      "Val!C58",
      "Val!D58",
      "Val!E58"
     ],
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 195.224269693587,
+    "value": 206.123889355347,
     "cell": "Val!B97",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
    },
    "sbc_abc": null,
    "sbc_note": null,
    "ai_net": {
     "values": [
-     8309.93436233996,
-     -219.580635984445,
-     -7025.30989030429
+     8283.15178995584,
+     -284.615301218479,
+     -7149.2202420893
     ],
     "cells": [
      "Seg!K20",
      "Seg!K42",
      "Seg!K64"
     ],
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A68",
-    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.3.xlsx",
+    "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "zero": false,
-    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）｜比例｜Derived｜Q2 FY27 904÷11,345＝8.0%、FY2026 8.4%（Derived）"
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）｜比例｜Derived｜現金流量表口徑：前三季 2,753÷34,108＝8.07%（Q3 單季 990÷11,630＝8.5%）；FY2026 8.4%（Derived）。費用別附註口徑另有數字：non-GAAP 調節（不含重組）Q3"
    },
    "missing": [],
    "relmult": {

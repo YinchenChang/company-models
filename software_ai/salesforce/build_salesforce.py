@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Salesforce 個股模型 v0.3（原型 S：按席位計價；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
+"""Salesforce 個股模型 v0.4（原型 S：按席位計價；命題＋營收分部 → 損益表 → FCFF DCF＋Comparable）。
 用法：python3 build_salesforce.py <raw.xlsx> [--sens data/sens_v01.json] [--rowmap rowmap.json]
 所有計算為活公式；輸入在 In 頁（藍字）。LibreOffice 重算後才有快取值。
 """
@@ -12,7 +12,15 @@ OUT = sys.argv[1]
 SENS = sys.argv[sys.argv.index("--sens") + 1] if "--sens" in sys.argv else None
 KREQ = sys.argv[sys.argv.index("--kreq") + 1] if "--kreq" in sys.argv else None
 ROWMAP = sys.argv[sys.argv.index("--rowmap") + 1] if "--rowmap" in sys.argv else None
-VER, VDATE = "0.3", "20261203"
+VER, VDATE = "0.4", "20261203"
+# 工作單 G15：財報滾入分組開關（影響拆解與回復用）。預設全開＝v0.4；G15_STEPS="" 以 v0.3 的輸入與營收公式重建（回復方式，可重現 v0.3 數字）。
+#   rev＝營收（前三季實績＋Q4 季節性；關閉＝上半年實績＋下半年假設）；cost＝費用率基準期（前三季；關閉＝上半年）；bs＝資產負債表（2026-10-31；關閉＝2026-07-31）；
+#   sh＝股數（ASR 已結算 -30M；關閉＝ASR 未結算且區間 -40M～0）；acq＝併購假設（Q4 併購增量 0；關閉＝acq27 全年 200M）；oth＝其他（股利、股票薪酬占比、業外淨額、EPS 股數、cRPO 指引、指引對照列等）
+STEPS = {x for x in os.environ.get("G15_STEPS", "rev,cost,bs,sh,oth,acq").split(",") if x}
+assert STEPS <= {"rev", "cost", "bs", "sh", "oth", "acq"}, STEPS
+FULL = STEPS == {"rev", "cost", "bs", "sh", "oth", "acq"}
+_IMPP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "impact_v04.json")   # 影響拆解（impact_v04.py 產生；文字引用其數字）
+IMP = json.load(open(_IMPP, encoding="utf-8"))["rows"] if os.path.exists(_IMPP) else None
 _HERE = os.path.dirname(os.path.abspath(__file__)); _SA = os.path.dirname(_HERE)   # 外部稽核優化 W3-9（2026-11-23）：輸入檔路徑由寫死的容器路徑改為相對於本腳本位置
 # 市場輸入（工作單 G14）：一律讀資料檔，不寫死（現價、rf：data/tools/px.py；同業 P/S：peer_ps_<日期>_salesforce.json；相對倍數：relmult_hist/out/salesforce.json）
 import importlib.util
@@ -38,6 +46,16 @@ SH["README"].title = "README"
 # ---------------------------------------------------------------- In 頁
 D0 = "Verified"; IP = "Interested-party"; AN = "Analogy"; AS = "Assumed"; DE = "Derived"
 Q2PR = "Q2 FY27 財報新聞稿（8-K 2026-08-26 附件 99.1）https://s205.q4cdn.com/626266368/files/doc_financials/2027/q2/CRM-Q2-FY27-Earnings-Press-Release.pdf"
+Q3PR = "Q3 FY27 財報新聞稿（8-K 2026-12-02 附件 99.1）https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字取自工作單 G15 第 2、8 節，由專案主串讀原文列出；本建置者未自行開原文）"
+# Q3→Q4 歷史季節性（工作單 G15 第 8 節 (d)；各年 Q3、Q4 財報新聞稿，SEC 原文；US$M）。FY2026 Q4 含 Informatica 併入，列出但不進基準
+SEAS = {"sub": {"FY2024": (8141, 8748), "FY2025": (8879, 9451), "FY2026": (9726, 10675)},
+        "ps": {"FY2024": (579, 539), "FY2025": (565, 542), "FY2026": (533, 526)}}
+_gq = lambda k, ys: [SEAS[k][y][1] / SEAS[k][y][0] - 1 for y in ys]
+SEAS_BASE_YEARS = ("FY2024", "FY2025")
+SUB_G = _gq("sub", SEAS_BASE_YEARS); PS_G = _gq("ps", SEAS_BASE_YEARS)
+SUB_LOW, SUB_BASE, SUB_HIGH = round(min(SUB_G), 4), round(sum(SUB_G) / 2, 4), round(max(SUB_G), 4)   # 0.0644／0.0695／0.0746
+PS_LOW, PS_BASE, PS_HIGH = round(min(PS_G), 4), round(sum(PS_G) / 2, 4), round(max(PS_G), 4)         # -0.0691／-0.0549／-0.0407
+SEAS_TXT = "；".join("%s 訂閱與支援 %d→%d（%+.2f%%）、專業服務 %d→%d（%+.2f%%）%s" % (y, *SEAS["sub"][y], (SEAS["sub"][y][1] / SEAS["sub"][y][0] - 1) * 100, *SEAS["ps"][y], (SEAS["ps"][y][1] / SEAS["ps"][y][0] - 1) * 100, "" if y in SEAS_BASE_YEARS else "（Q4 含 Informatica 併入，不進基準）") for y in SEAS["sub"])
 INP = []  # (key,label,unit,lo,base,hi,tag,source,incentive)
 
 
@@ -47,29 +65,39 @@ def add(key, label, unit, lo, base, hi, tag, src, inc=""):
 
 add("px_date", "股價基準日（收盤）", "日期", None, PXDATE, None, D0, f"software_ai/data/px/closes_{PXD}.csv（代號 CRM；{PXC['source']}）")
 add("px", "現價（%s 收盤）" % PXC["date"], "US$/股", None, PXC["close"], None, D0, f"software_ai/data/px/closes_{PXD}.csv（代號 CRM），經 software_ai/data/tools/px.py 讀取")
-add("sh_out", "流通股數（10-Q 封面）", "M股", 800, 819.0, 845, D0, "Q1 FY27 10-Q 封面：約 819M 股（2026-05-21；SEC 0001108524-26-000127，經 boardroomalpha 鏡像讀取）；Q2 FY27 10-Q 封面股數本次未取得（未找到）；StockAnalysis 2026-11-15 顯示 823.0M 僅作第二來源對照")
-add("rsu_vest", "限制性股票：預計歸屬（扣預期沒收；Q2 FY27 流通 39M）", "M股", 33, 33, 39, D0, "Q2 FY27 10-Q 股權報酬附註（獨立核對者引述：未歸屬 39M、預計歸屬 33M；本代理未直接讀到 Q2 原檔，Q1 10-Q：流通 40M、預計歸屬 34M）；高端＝全額計入")
-add("opt_n", "選擇權流通數", "M股", None, 7, None, D0, "Q2 FY27 10-Q（獨立核對者引述 7M；Q1 10-Q 為 7M，加權履約價 203.99）")
-add("opt_k", "選擇權加權平均履約價", "US$/股", None, 205.71, None, D0, "Q2 FY27 10-Q（獨立核對者引述）；庫藏股法：淨股數＝數量×max(0,1−履約價÷現價)")
-add("asr_sh", "ASR 最終交割再交付股數（負值＝再減少；封面股數未含）", "M股", -40, 0, 0, AS, "$25B ASR 預計 2026-10 結算、至少回購 14% 流通股、迄今均價約 176 美元（財務長法說）；Q1 已交付約 103M 股（Guggenheim 轉述）；最終再交付股數未揭露，低端 -40M 為假設")
-add("cash", "現金及約當現金（2026-07-31）", "US$M", None, 8310, None, D0, Q2PR + " 資產負債表")
-add("msec", "有價證券（2026-07-31）", "US$M", None, 3093, None, D0, Q2PR + " 資產負債表")
-add("strat", "策略投資（2026-07-31）", "US$M", None, 11324, None, D0, Q2PR + " 資產負債表")
+add("sh_out", "流通股數（10-Q 封面）", "M股", 819.0 if "sh" in STEPS else 800, 819.0, 827.0 if "sh" in STEPS else 845, D0, "Q1 FY27 10-Q 封面：約 819M 股（2026-05-21；SEC 0001108524-26-000127，經 boardroomalpha 鏡像讀取；已含 ASR 初次交付約 103M 股）；Q2、Q3 FY27 10-Q 封面股數未取得（Q3 10-Q 截至 2026-12-03 未找到），故維持 Q1 封面值；StockAnalysis 2026-11-15 顯示 823.0M 僅作第二來源對照"
+    + ("；敏感度區間：低 819（Q1 封面，Verified）、高 827（＝公司 Q4 基本股數指引 797M＋已另列的 ASR 再交付 30M，封面口徑；Interested-party，只作敏感度、不採為基準）" if "sh" in STEPS else "")
+    + ("；三讀數交叉檢查（ASR 結算後）：819.0＋(-30)＝789.0M（本模型）；公司 Q4 FY27 基本股數指引 797M（加權、不含 Q4 可能的買回）；Q3 加權基本股數 813M（ASR 於 10 月結算、權重小）。本模型比 Q4 指引低 8.0M（1.0%），可能原因：5 月下旬至 10 月底員工股權報酬的淨發行未計入、指引為加權平均而本欄為時點；未硬湊（見 Recon）" if "sh" in STEPS else ""))
+add("rsu_vest", "限制性股票：預計歸屬（扣預期沒收；Q2 FY27 流通 39M；沿用 Q2 值，Q3 10-Q 未取得）", "M股", 33, 33, 39, D0, "沿用 Q2 FY27 值（Q3 FY27 10-Q 截至 2026-12-03 未找到）。Q2 FY27 10-Q 股權報酬附註（獨立核對者引述：未歸屬 39M、預計歸屬 33M；本代理未直接讀到 Q2 原檔，Q1 10-Q：流通 40M、預計歸屬 34M）；高端＝全額計入")
+add("opt_n", "選擇權流通數（沿用 Q2 值）", "M股", None, 7, None, D0, "沿用 Q2 FY27 值（Q3 10-Q 未取得）；Q2 FY27 10-Q（獨立核對者引述 7M；Q1 10-Q 為 7M，加權履約價 203.99）")
+add("opt_k", "選擇權加權平均履約價（沿用 Q2 值）", "US$/股", None, 205.71, None, D0, "沿用 Q2 FY27 值（Q3 10-Q 未取得）；Q2 FY27 10-Q（獨立核對者引述）；庫藏股法：淨股數＝數量×max(0,1−履約價÷現價)")
+if "sh" in STEPS:
+    add("asr_sh", "ASR 最終再交付股數（已結算；負值＝再減少；封面股數未含）", "M股", None, -30, None, DE, "公司原文兩端相減：$25.0B ASR 於 2026-03 簽訂，初次交付約 103M 股、均價 198.34、約為預期總股數的 80%（Q1 FY27 10-Q SEC 0001108524-26-000127、Q2 FY27 10-Q 0001108524-26-000190）；Q3 FY27 新聞稿（2026-12-02）：最終結算後合計 133M 股 → 最終再交付 133－103＝30M 股（已結算的事實，不設區間；數字取自工作單 G15 第 8 節 (c)）")
+else:
+    add("asr_sh", "ASR 最終交割再交付股數（負值＝再減少；封面股數未含）", "M股", -40, 0, 0, AS, "$25B ASR 預計 2026-10 結算、至少回購 14% 流通股、迄今均價約 176 美元（財務長法說）；Q1 已交付約 103M 股（Guggenheim 轉述）；最終再交付股數未揭露，低端 -40M 為假設")
+_BS = "bs" in STEPS; _BSD = "2026-10-31" if _BS else "2026-07-31"; _BSP = (Q3PR if _BS else Q2PR) + " 資產負債表"
+add("cash", f"現金及約當現金（{_BSD}）", "US$M", None, 6624 if _BS else 8310, None, D0, _BSP + ("（2026-01-31：7,327）" if _BS else ""))
+add("msec", f"有價證券（{_BSD}）", "US$M", None, 702 if _BS else 3093, None, D0, _BSP + ("（2026-01-31：2,238）" if _BS else ""))
+add("strat", f"策略投資（{_BSD}）", "US$M", None, 12226 if _BS else 11324, None, D0, _BSP + ("（2026-01-31：7,591）" if _BS else ""))
 add("strat_hc", "策略投資計入淨現金的比例", "比例", 0.5, 1.0, 1.0, AS, "預設全額計入（帳面）；低端打五折反映流動性與評價風險；判斷題")
-add("debt", "債務（2026-07-31，非流動；流動為 0）", "US$M", None, 39288, None, D0, Q2PR + " 資產負債表")
-add("lease", "融資租賃負債（營業租賃不計）", "US$M", None, 633, None, D0, "Q2 FY27 10-Q 租賃附註（獨立核對者引述 633；Q1 10-Q 為 664）；營業租賃 2,455（Q2 10-Q，含流動 531）不計入淨債務（口徑）；本代理未直接讀到融資租賃餘額")
-add("dps", "每股股利（年）", "US$/股", None, 1.77, None, DE, "Q2 FY27 股利支出 364M × 4 ÷ 稀釋股數 821.9M（淨利 3,526 ÷ 稀釋 EPS 4.29）")
+add("debt", f"債務（{_BSD}，非流動；流動為 0）", "US$M", None, 39295 if _BS else 39288, None, D0, _BSP + ("；流動債務 0（2026-01-31：4,000）、非流動 39,295（2026-01-31：10,439）" if _BS else ""))
+add("lease", "融資租賃負債（營業租賃不計；沿用 Q2 FY27 值，Q3 10-Q 未取得）", "US$M", None, 633, None, D0, "沿用 Q2 FY27 值（Q3 FY27 10-Q 截至 2026-12-03 未找到；Q3 新聞稿營業租賃負債 537＋1,871＝2,408，不計入淨債務）。Q2 FY27 10-Q 租賃附註（獨立核對者引述 633；Q1 10-Q 為 664）；營業租賃 2,455（Q2 10-Q，含流動 531）不計入淨債務（口徑）；本代理未直接讀到融資租賃餘額")
+_O = "oth" in STEPS
+add("dps", "每股股利（年）", "US$/股", None, 1.78 if _O else 1.77, None, DE, ("Q3 FY27 股利支出 366M × 4 ÷ 稀釋加權股數 823M＝1.779（新聞稿未寫每股股利）；" + Q3PR) if _O else "Q2 FY27 股利支出 364M × 4 ÷ 稀釋股數 821.9M（淨利 3,526 ÷ 稀釋 EPS 4.29）")
 add("rf", "無風險利率（10 年美債）", "比例", 0.045, PXR["value"], 0.055, PXR["tag"], f"software_ai/data/market_params_{PXD}.json rf.US（經 px.py 讀取）：{PXR['source']}；敏感度低／高為固定區間 4.5%／5.5%")
 add("rf_date", "無風險利率資料日期", "日期", None, RFDATE, None, D0, f"market_params_{PXD}.json rf.US.date")
-add("data_date", "資料截止日", "日期", None, datetime.date(2026, 12, 3), None, D0, "G14 全批更新：市場輸入 2026-12-02 收盤；財報實績截至 Q2 FY27（Q3 FY27 於 2026-12-02 公布，本版未能讀到原文，未滾入）")
-add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 3), None, D0, "本版建置日（工作單 G14）")
-add("crpo_g", "Q3 FY27 cRPO 年增指引（固定匯率；不含 Contentful 與 Fin）", "比例", None, 0.14, None, IP, "Q2 FY27 新聞稿 Q3 指引", "公司指引")
+add("data_date", "資料截止日", "日期", None, datetime.date(2026, 12, 3), None, D0, "G15：市場輸入維持 2026-12-02 收盤（財報公布前；不含市場對財報的反應）；財報實績滾入 Q3 FY27（截至 2026-10-31，2026-12-02 公布）")
+add("build_date", "成品日", "日期", None, datetime.date(2026, 12, 3), None, D0, "本版建置日（工作單 G15）")
+if _O:
+    add("crpo_g", "Q4 FY27 cRPO 年增指引（固定匯率約 10%；名目約 9%，匯率影響 −300M）", "比例", None, 0.10, None, IP, Q3PR + "。Q3 FY27 實績 cRPO 33.6B，年增 14%（固定匯率 15%），高於 Q2 新聞稿的 Q3 指引 14%：失效條件未觸發；本列改記 Q4 指引", "公司指引")
+else:
+    add("crpo_g", "Q3 FY27 cRPO 年增指引（固定匯率；不含 Contentful 與 Fin）", "比例", None, 0.14, None, IP, "Q2 FY27 新聞稿 Q3 指引", "公司指引")
 add("beta_raw", "Beta（5 年，單一來源）", "—", 1.0, 1.23, 1.4, D0, "StockAnalysis CRM statistics 2026-11-15；規格要兩來源取 Blume 中位數，本次只取得一個（未找到第二來源）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
 add("kd_sp", "稅前負債信用利差（相對 rf）", "比例", 0.0, 0.012, 0.02, AS, "未找到公司債有效利率；對照：獨立核對者稱有效利率約 4.8%（低於 rf＋利差＝6.2%，Recon 對照）；負債權重約 19%，影響小")
 add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格預設 3%（2–4%）")
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC（新投資價值中性）")
-add("tax", "稅率（用於 NOPAT）", "比例", 0.18, 0.21, 0.25, IP, "公司 FY2027 non-GAAP 稅率 20.5%（Q2 FY27 新聞稿）；GAAP 有效稅率 FY2026＝2,063÷9,520＝21.7%（Derived）", "公司自訂 non-GAAP 稅率")
+add("tax", "稅率（用於 NOPAT）", "比例", 0.18, 0.21, 0.25, IP, "公司 FY2027 non-GAAP 稅率 20.5%（Q2、Q3 FY27 新聞稿，未變）；GAAP 有效稅率 FY2026＝2,063÷9,520＝21.7%（Derived）；Q3 FY27 前三季實際 GAAP 有效稅率 2,323÷9,990＝23.3%、公司指引 GAAP 稅率 Q4 約 21.3%、FY27 約 23.0%（含策略投資利得的稅）；基準 21% 不變，區間 18%–25% 已涵蓋 GAAP 讀數" if _O else "公司 FY2027 non-GAAP 稅率 20.5%（Q2 FY27 新聞稿）；GAAP 有效稅率 FY2026＝2,063÷9,520＝21.7%（Derived）", "公司自訂 non-GAAP 稅率")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
 add("cm_adj", "相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）", "倍", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], DE, "讀 software_ai/data/relmult_hist/out/salesforce.json（方法 v2，生成日 " + RM_GEN + "）：geo_base＝" + RM["base_source"] + "；PS 讀數 %.3f、PSG 讀數 %.3f；低／高取 sens.low／sens.high；窗口 %s 至 %s（%d 季）；Comparable 主腿為 P／S，與 PS／PSG 相對值同口徑（G6）" % (RM["ps_reading"], RM["psg_reading"], "2021-09-30", "2026-06-30", RM["valid_points"]["window_quarters"]))
 PSS = RM["ps_series"][-1]
@@ -81,21 +109,45 @@ add("rel_psg", "相對倍數：僅 PSG 讀數（psg_only；Sens 用）", "倍", 
 add("rel_div", "相對倍數：PS 與 PSG 兩讀數分歧度（divergence）", "比例", None, RM["divergence"], None, DE, "relmult_hist JSON divergence；divergence_gt_30pct＝" + str(RM["divergence_gt_30pct"]))
 add("rel_gr", "相對倍數：成長比（本公司 TTM 營收年增 ÷ 同業中位；TTM，NTM 未取得）", "比例", None, RM["growth_ratio"]["value"], None, DE, "relmult_hist JSON growth_ratio（本公司 %.1f%%、同業中位 %.1f%%，%s 季末）" % (RM["growth_ratio"]["company_g"]*100, RM["growth_ratio"]["peer_median_g"]*100, RM["growth_ratio"]["quarter"]))
 # 營收基期（Verified：公司揭露）
-add("apps_h1", "Agentforce Apps 營收：FY2027 上半年", "US$M", None, 14102, None, D0, Q2PR + " Revenue by Service Offering 六個月欄")
-add("apps_q2", "Agentforce Apps 營收：Q2 FY27", "US$M", None, 7193, None, D0, Q2PR)
-add("data_h1", "Data 360, Headless Platform, and Other 營收：FY2027 上半年", "US$M", None, 7299, None, D0, Q2PR)
-add("data_q2", "Data 360, Headless Platform, and Other 營收：Q2 FY27", "US$M", None, 3618, None, D0, Q2PR)
-add("hedge27", "Hedging gains（上半年；下半年假設 0）", "US$M", None, 12, None, D0, Q2PR)
-add("ps_h1", "專業服務與其他營收：FY2027 上半年（540＋525）", "US$M", None, 1065, None, DE, "Q1 FY27 新聞稿 540 ＋ Q2 FY27 新聞稿 525，相加")
-add("ps_q2", "專業服務與其他營收：Q2 FY27", "US$M", None, 525, None, D0, Q2PR)
-add("cogs_h1", "營業成本：FY2027 上半年", "US$M", None, 5219, None, D0, Q2PR + " 六個月欄")
-add("rev_h1", "合併營收：FY2027 上半年", "US$M", None, 22478, None, D0, Q2PR + " 六個月欄")
-add("ebit_h1", "營業利益：FY2027 上半年（2,347＋2,331）", "US$M", None, 4678, None, DE, "Q1 FY27 新聞稿 2,347 ＋ Q2 FY27 新聞稿 2,331，相加")
-# 下半年與 FY2027 假設
-add("h_apps", "Agentforce Apps 下半年平均季度相對 Q2 的增幅", "比例", 0.0, 0.035, 0.06, AS, "Q1→Q2 季增 4.1%（6,910→7,193，Derived）；下半年兩季平均高於 Q2 約 3.5% 為假設")
-add("h_data", "Data 360 等 下半年平均季度相對 Q2 的增幅", "比例", 0.0, 0.03, 0.06, AS, "Q1→Q2 季減 1.8%（3,683→3,618，Derived）；下半年假設平均高於 Q2 3%，含 Informatica 與資料需求；判斷題")
-add("acq27", "Contentful 與 Fin 併入 FY2027 的營收（歸 Data 360 等）", "US$M", 0, 200, 200, IP, "財務長法說：指引含約 200M 來自預期交割（Q2 FY27 逐字稿）；歸類到 Data 360 等 為假設", "公司指引，交割未完成")
-add("ps_h2g", "專業服務下半年平均季度相對 Q2 的增幅", "比例", -0.05, -0.02, 0.0, AS, "Q2 年減 3.8%（Derived）；假設延續微幅下滑")
+_R = "rev" in STEPS; _C = "cost" in STEPS
+if _R:
+    add("apps_9m", "Agentforce Apps 營收：FY2027 前三季", "US$M", None, 21499, None, D0, Q3PR + " Revenue by Service Offering 九個月欄（＝上半年 14,102＋Q3 7,397）")
+    add("apps_q3", "Agentforce Apps 營收：Q3 FY27", "US$M", None, 7397, None, D0, Q3PR)
+    add("data_9m", "Data 360, Headless Platform, and Other 營收：FY2027 前三季", "US$M", None, 10994, None, D0, Q3PR + "（＝上半年 7,299＋Q3 3,695）")
+    add("data_q3", "Data 360, Headless Platform, and Other 營收：Q3 FY27", "US$M", None, 3695, None, D0, Q3PR + "；Informatica 貢獻 Q3 訂閱與支援 454、合併 470")
+    add("hedge27", "Hedging gains（前三季實績；Q4 假設 0）", "US$M", None, 20, None, D0, Q3PR + "（Q3 為 8；Q2 為 9；Q1 為 3）")
+    add("ps_9m", "專業服務與其他營收：FY2027 前三季", "US$M", None, 1595, None, D0, Q3PR + "（＝上半年 1,065＋Q3 530）")
+    add("ps_q3", "專業服務與其他營收：Q3 FY27", "US$M", None, 530, None, D0, Q3PR)
+else:
+    add("apps_h1", "Agentforce Apps 營收：FY2027 上半年", "US$M", None, 14102, None, D0, Q2PR + " Revenue by Service Offering 六個月欄")
+    add("apps_q2", "Agentforce Apps 營收：Q2 FY27", "US$M", None, 7193, None, D0, Q2PR)
+    add("data_h1", "Data 360, Headless Platform, and Other 營收：FY2027 上半年", "US$M", None, 7299, None, D0, Q2PR)
+    add("data_q2", "Data 360, Headless Platform, and Other 營收：Q2 FY27", "US$M", None, 3618, None, D0, Q2PR)
+    add("hedge27", "Hedging gains（上半年；下半年假設 0）", "US$M", None, 12, None, D0, Q2PR)
+    add("ps_h1", "專業服務與其他營收：FY2027 上半年（540＋525）", "US$M", None, 1065, None, DE, "Q1 FY27 新聞稿 540 ＋ Q2 FY27 新聞稿 525，相加")
+    add("ps_q2", "專業服務與其他營收：Q2 FY27", "US$M", None, 525, None, D0, Q2PR)
+# 費用率基準期（鍵名沿用 *_9m；cost 步驟關閉時值為上半年，僅用於影響拆解）
+if _C:
+    add("cogs_9m", "營業成本：FY2027 前三季", "US$M", None, 7800, None, D0, Q3PR + " 九個月欄（＝上半年 5,219＋Q3 2,581）")
+    add("rev_9m", "合併營收：FY2027 前三季", "US$M", None, 34108, None, D0, Q3PR + " 九個月欄（＝上半年 22,478＋Q3 11,630）")
+    add("ebit_9m", "營業利益：FY2027 前三季（2,347＋2,331＋2,657）", "US$M", None, 7335, None, D0, Q3PR + " 九個月欄直接揭露 7,335（＝Q1 2,347＋Q2 2,331＋Q3 2,657）")
+else:
+    add("cogs_9m", "營業成本：FY2027 上半年（影響拆解用：費用率基準期維持上半年）", "US$M", None, 5219, None, D0, Q2PR + " 六個月欄")
+    add("rev_9m", "合併營收：FY2027 上半年（影響拆解用：費用率基準期維持上半年）", "US$M", None, 22478, None, D0, Q2PR + " 六個月欄")
+    add("ebit_9m", "營業利益：FY2027 上半年（2,347＋2,331；影響拆解用）", "US$M", None, 4678, None, DE, "Q1 FY27 新聞稿 2,347 ＋ Q2 FY27 新聞稿 2,331，相加")
+# 第四季（或下半年）假設
+if _R:
+    add("q4g_apps", "Agentforce Apps Q4 相對 Q3 的季增（公司歷史 Q3→Q4 季節性；套用訂閱與支援整體讀數）", "比例", SUB_LOW, SUB_BASE, SUB_HIGH, AN, "公司自己的歷史季節性（工作單 G15 第 8 節 (d)；各年 Q3、Q4 財報新聞稿 SEC 原文）：" + SEAS_TXT + "。基準＝FY2024、FY2025 平均 %+.2f%%，低／高＝兩年最小／最大（僅 2 個獨立樣本，故標 Analogy）。新二分類 Apps 沒有 Q4 的歷史值，套用訂閱與支援整體的季節性（類比）。不向公司指引收斂；Sens 另列「以公司 Q4 指引中值隱含的季增」對照案" % (SUB_BASE * 100))
+    add("q4g_data", "Data 360 等 Q4 相對 Q3 的季增（同上，套用訂閱與支援整體讀數）", "比例", SUB_LOW, SUB_BASE, SUB_HIGH, AN, "同 q4g_apps：新二分類 Data 360 等沒有 Q4 的歷史值，套用訂閱與支援整體季節性（類比）；Informatica 已於 FY2026 Q4 併入、Q3 FY27 已含完整季，故 Q4 無該項增量")
+    add("q4g_ps", "專業服務 Q4 相對 Q3 的季增（公司歷史 Q3→Q4）", "比例", PS_LOW, PS_BASE, PS_HIGH, AN, "公司自己的歷史季節性（同上）：" + SEAS_TXT + "；基準＝FY2024、FY2025 平均 %+.2f%%，低／高＝兩年最小／最大（僅 2 個樣本）" % (PS_BASE * 100))
+else:
+    add("h_apps", "Agentforce Apps 下半年平均季度相對 Q2 的增幅", "比例", 0.0, 0.035, 0.06, AS, "Q1→Q2 季增 4.1%（6,910→7,193，Derived）；下半年兩季平均高於 Q2 約 3.5% 為假設")
+    add("h_data", "Data 360 等 下半年平均季度相對 Q2 的增幅", "比例", 0.0, 0.03, 0.06, AS, "Q1→Q2 季減 1.8%（3,683→3,618，Derived）；下半年假設平均高於 Q2 3%，含 Informatica 與資料需求；判斷題")
+    add("ps_h2g", "專業服務下半年平均季度相對 Q2 的增幅", "比例", -0.05, -0.02, 0.0, AS, "Q2 年減 3.8%（Derived）；假設延續微幅下滑")
+if "acq" in STEPS:
+    add("acq_q4", "Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Data 360 等）", "US$M", 0, 0, 100, AS, "Q3 現金流量表併購支出 4,719（前三季 6,223），表示有交易已於 Q3 交割、部分營收已在 Q3 實績內；新聞稿只提 Informatica 貢獻（Q3 訂閱與支援 454），Fin、Qualified 只在 AWU 口徑說明中出現，Contentful、Braze 完全沒有出現，各交易交割日與營收貢獻不可分（要等 10-Q 企業合併附註，截至 2026-12-03 未找到）。故原 acq27（FY2027 全年 200M）不再整筆加入；基準 0、低 0、高 100M（原 200M 的一半，表示 Q3 只認列很少、Q4 才是第一個完整季；Assumed）。缺的數字：Q3 交割交易於 Q3 已認列的營收與其年化營收。Braze（2026-10-20 簽約）未見交割，不計入")
+else:
+    add("acq27", "Contentful 與 Fin 併入 FY2027 的營收（歸 Data 360 等）", "US$M", 0, 200, 200, IP, "財務長法說：指引含約 200M 來自預期交割（Q2 FY27 逐字稿）；歸類到 Data 360 等 為假設", "公司指引，交割未完成")
 # 命題模組（原型 S）
 add("agent27", "Agentforce 代理營收：FY2027（歸 Agentforce Apps）", "US$M", 1200, 1500, 1800, IP, "Futurum Q2 FY27 摘要：on track for roughly $1.5B revenue this year；Q2 Agentforce ARR 逾 1.5B（公司自揭，且自 Q2 起納入 Slackbot 與 Headless 360）；歸入 Apps 為假設", "公司自揭 KPI；ARR 口徑 Q2 擴大")
 add("p0", "每任務實現單價（FY2027）", "US$/任務", 0.05, 0.10, 0.15, AS, "list price 為每動作 $0.10（20 Flex Credits；2025-05-15 新聞稿）；實際混合 Flex Credits、每席位無限量與 AELA，實現單價未揭露")
@@ -109,16 +161,30 @@ add("gd0", "Data 360 等 FY2028 年增", "比例", 0.08, 0.12, 0.16, AS, "Q2 FY2
 add("gd_term", "Data 360 等 FY2032 年增", "比例", 0.04, 0.06, 0.08, AS, "線性收斂；判斷題")
 add("ps_g", "專業服務與其他逐年成長（FY2028 起）", "比例/年", -0.06, -0.03, 0.0, AS, "FY2023–FY2026 專業服務由 2,331 降到 2,137（Derived）")
 # 成本與現金流
-add("cogs_dr", "營業成本率（不含代理推論）逐年下降（基準持平）", "百分點/年", -0.005, 0.0, 0.005, AS, "基準＝上半年營業成本率扣 FY2027 推論成本後全期持平（原則第 35 條）；FY2024–FY2026 毛利率 75.5%→77.7%（Derived）")
-add("opx_dr", "營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）", "百分點/年", -0.005, 0.0, 0.013, AS, "基準＝上半年營業費用率 56.0% 全期持平（原則第 35 條）；FY2026 57.6%、上半年 56.0%（Derived）；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化")
+add("cogs_dr", "營業成本率（不含代理推論）逐年下降（基準持平）", "百分點/年", -0.005, 0.0, 0.005, AS, ("基準＝前三季營業成本率 22.87%（Q3 單季 22.19%）扣 FY2027 推論成本後全期持平（原則第 35 條）" if _C else "基準＝上半年營業成本率扣 FY2027 推論成本後全期持平（原則第 35 條）") + "；FY2024–FY2026 毛利率 75.5%→77.7%（Derived）")
+add("opx_dr", "營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）", "百分點/年", -0.005, 0.0, 0.013, AS, ("基準＝前三季營業費用率 55.6%（Q3 單季 55.0%）全期持平（原則第 35 條）；FY2026 57.6%、上半年 56.0%、前三季 55.6%（Derived）" if _C else "基準＝上半年營業費用率 56.0% 全期持平（原則第 35 條）；FY2026 57.6%、上半年 56.0%（Derived）") + "；高端 1.3 點/年為假設收斂，低端 −0.5 點為惡化。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 持平於前三季，故 FY2027 營業利益率高於公司指引（見 Recon），不調整")
 add("da_pct", "折舊與攤銷占營收", "比例", 0.075, 0.085, 0.095, AS, "FY2026 3,631÷41,525＝8.7%、FY2025 9.2%（Derived）；Informatica 無形資產攤銷使其上升或持平")
-add("capex_pct", "資本支出占營收", "比例", 0.012, 0.015, 0.02, IP, "公司 FY2027 指引約 1.5%（Q2 FY27 新聞稿）；FY2026 594÷41,525＝1.4%", "公司指引")
+add("capex_pct", "資本支出占營收", "比例", 0.012, 0.015, 0.02, IP, ("公司 FY2027 指引約 1.5%（Q3 FY27 新聞稿，未變）；前三季實際 484÷34,108＝1.4%；FY2026 594÷41,525＝1.4%" if _O else "公司 FY2027 指引約 1.5%（Q2 FY27 新聞稿）；FY2026 594÷41,525＝1.4%"), "公司指引")
 add("wc_k", "營運資金流入（負營運資金）占營收增量比例", "比例", 0.05, 0.10, 0.15, AS, "獨立核對者由 10-K 現金流量表推得歷史比率：FY2025 約 8%、FY2026 約 11%（本代理未重算）；取約 10%")
-add("sbc_pct", "股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）", "比例", 0.07, 0.08, 0.09, DE, "Q2 FY27 904÷11,345＝8.0%、FY2026 8.4%（Derived）")
-add("oth27", "FY2027 業外淨額（含 Q2 策略投資利得 2,613 減利息）", "US$M", 0, 700, 2000, AS, "Q2 利得 2,613（Verified）、利息費用 Q2 473（Verified）；全年合計為假設")
-add("oth_run", "FY2028 起每年業外淨額（利息費用淨額）", "US$M", -1800, -1200, -600, AS, "Q2 FY27 利息費用 473／季（Verified）；利息收入與策略投資損益未預測；假設淨約 −1,200")
-add("sh27", "FY2027 加權稀釋股數（僅用於 EPS 顯示）", "M股", 850, 880, 900, AS, "Q2 FY27 稀釋股數約 822（Derived）；上半年較高；僅影響 EPS 顯示")
+add("sbc_pct", "股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）", "比例", 0.07, 0.0807 if _O else 0.08, 0.09, DE, "現金流量表口徑：前三季 2,753÷34,108＝8.07%（Q3 單季 990÷11,630＝8.5%）；FY2026 8.4%（Derived）。費用別附註口徑另有數字：non-GAAP 調節（不含重組）Q3 993、前三季 2,767，損益表附註重組相關 2、14；新聞稿未解釋與現金流量表 990、2,753 的差異；模型沿用現金流量表口徑（數字取自工作單 G15 第 8 節 (f)）" if _O else "Q2 FY27 904÷11,345＝8.0%、FY2026 8.4%（Derived）")
+if _O:
+    # 前三季實績業外淨額＝稅前 9,990－營業利益 7,335＝2,655（利息 -1,257、策略投資利益 +3,653、其他收入 +259；Verified）；Q4 假設只計利息 -467（Q3 水準），不預測策略投資損益
+    add("oth27", "FY2027 業外淨額（前三季實績 2,655＋Q4 假設 −467；僅影響 EPS 顯示與收支關卡）", "US$M", 1900, 2188, 2655, AS, Q3PR + "：前三季稅前淨利 9,990－營業利益 7,335＝2,655（利息費用 -1,257、策略投資利益 +3,653、其他收入 +259；Verified）；Q4 假設＝Q3 利息費用 -467、策略投資損益與其他收入為 0（Assumed）；低端＝Q4 另有 -288 的策略投資損失；高端＝Q4 淨額為 0。原區間 0–2,000 已低於前三季實績，故一併更新（不進目標價，只影響 EPS 顯示與收支關卡）")
+else:
+    add("oth27", "FY2027 業外淨額（含 Q2 策略投資利得 2,613 減利息）", "US$M", 0, 700, 2000, AS, "Q2 利得 2,613（Verified）、利息費用 Q2 473（Verified）；全年合計為假設")
+add("oth_run", "FY2028 起每年業外淨額（利息費用淨額）", "US$M", -1800, -1200, -600, AS, ("Q3 FY27 利息費用 467／季、前三季 1,257（Verified，Q3 新聞稿；Q2 為 473）" if _O else "Q2 FY27 利息費用 473／季（Verified）") + "；利息收入與策略投資損益未預測；假設淨約 −1,200（值未變；Q3 利息費用年化 1,868，高於此假設的部分未建模，低端 −1,800 已涵蓋）")
+if _O:
+    add("sh27", "FY2027 加權稀釋股數（僅用於 EPS 顯示）", "M股", 825, 830, 840, IP, "前三季加權稀釋股數 838M（Verified）與公司 Q4 稀釋股數指引 807M（不含 Q4 可能的買回，Interested-party）：(838×3＋807)÷4＝830.25，公司 FY27 稀釋股數指引 830M；僅影響 EPS 顯示", "公司指引")
+else:
+    add("sh27", "FY2027 加權稀釋股數（僅用於 EPS 顯示）", "M股", 850, 880, 900, AS, "Q2 FY27 稀釋股數約 822（Derived）；上半年較高；僅影響 EPS 顯示")
 add("bb", "FY2028 起每年股數淨減少（僅 EPS 顯示）", "比例/年", 0.0, 0.02, 0.04, AS, "$50B 授權（Q4 FY26 新聞稿）；僅影響 EPS 顯示")
+# 公司指引（Interested-party；只作對照，不進模型：僅供 Recon 與 README 引用，不得作為基準或反推參數）
+if "oth" in STEPS:
+    add("guid_fy_lo", "公司指引：FY2027 營收下緣（對照；只作對照，不進模型）", "US$M", None, 46250, None, IP, Q3PR + "：FY27 營收 46.25–46.40B；只作對照，不進模型", "公司指引")
+    add("guid_fy_hi", "公司指引：FY2027 營收上緣（對照；只作對照，不進模型）", "US$M", None, 46400, None, IP, Q3PR + "；只作對照，不進模型", "公司指引")
+    add("guid_q4_lo", "公司指引：Q4 FY27 營收下緣（對照；只作對照，不進模型）", "US$M", None, 12140, None, IP, Q3PR + "：Q4 營收 12.14–12.29B（年增 8%–10%；固定匯率 9%–10%，匯率影響 −50M）；只作對照，不進模型", "公司指引")
+    add("guid_q4_hi", "公司指引：Q4 FY27 營收上緣（對照；只作對照，不進模型）", "US$M", None, 12290, None, IP, Q3PR + "；只作對照，不進模型", "公司指引")
+    add("guid_om", "公司指引：FY2027 GAAP 營業利益率（對照；只作對照，不進模型）", "比例", None, 0.20, None, IP, Q3PR + "：GAAP 20.0%、non-GAAP 34.3%（GAAP 加攤銷 4.4%、股票薪酬 9.0%、重組與併購相關 0.9%＝non-GAAP）；只作對照，不進模型", "公司指引")
 SC = {  # 情境專屬列（A 樂觀／B 基準／C 保守）：key 前綴 → (標籤, 單位, A, B, C, 標記, 來源, 誘因)
  "rho": ("客戶人力替代造成的席位年縮減率（FY2028 起）", "比例/年", 0.01, 0.025, 0.05, AS, "無揭露；Q2 FY27 法說稱席位仍年增（口述，Interested-party）；三情境以替代率分化", ""),
  "gt0": ("每任務動作量 FY2028 年增", "比例", 1.0, 0.7, 0.4, AS, "公司稱 Agentforce ARR 年增逾 240%（Q2 FY27，Interested-party）；FY2027 為推得值；逐年以 gt_dec 衰減；三情境分化為假設", ""),
@@ -127,7 +193,7 @@ SC = {  # 情境專屬列（A 樂觀／B 基準／C 保守）：key 前綴 → (
 }
 
 ws = SH["In"]
-ws["A1"] = "Salesforce 個股模型 v0.1 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度 2 月制（FY2027＝2026-02-01～2027-01-31）。"
+ws["A1"] = "Salesforce 個股模型 v0.4 輸入頁（藍字＝輸入；黑字＝公式）。金額 US$M，會計年度 2 月制（FY2027＝2026-02-01～2027-01-31）。"
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 A／B／C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
@@ -226,6 +292,58 @@ for j, col in zip((2, 3, 4), "BCD"):
     Q.cell(rr, j, f"={col}{QR['rev']}-{col}{QR['cogs']}-{col}{QR['gp']}")
 
 
+# Q3 FY27 實績與前三季（Verified；8-K 附件 99.1，2026-12-02；數字取自工作單 G15）
+rr += 3
+Q.cell(rr, 1, "Q3 FY27 實績與前三季（US$M 除另註；截至 2026-10-31；8-K 附件 99.1，2026-12-02）").font = BOLD
+rr += 1
+for j, h in enumerate(["指標（單位）", "Q3 FY27", "前三季 FY27", "Q3 FY26", "前三季 FY26", "來源", "標記", "來源誘因"], 1): Q.cell(rr, j, h).font = BOLD
+Q3SRC = "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm（數字經專案主串讀原文列於工作單 G15，建置者未自行開原文）；擷取日 2026-12-03"
+q3rows = [("sub", "訂閱與支援營收", (11100, 32513, 9726, 28713)), ("ps", "專業服務與其他營收", (530, 1595, 533, 1611)), ("rev", "合併營收", (11630, 34108, 10259, 30324)),
+          ("cogs", "營業成本", (2581, 7800, 2255, 6762)), ("gp", "毛利", (9049, 26308, 8004, 23562)),
+          ("rd", "研發", (1704, 5018, 1433, 4374)), ("sm", "銷售與行銷", (3865, 11493, 3456, 10328)), ("ga", "一般管理", (752, 2217, 667, 2098)), ("rs", "重組", (71, 245, 260, 300)),
+          ("opex", "營業費用合計", (6392, 18973, 5816, 17100)), ("ebit", "營業利益", (2657, 7335, 2188, 6462)),
+          ("int", "利息費用", (-467, -1257, -67, -202)), ("strat", "策略投資利益", (482, 3653, 263, 206)), ("oth", "其他收入", (45, 259, 128, 426)),
+          ("ebt", "稅前淨利", (2717, 9990, 2512, 6892)), ("tax", "所得稅", (-683, -2323, -426, -1378)), ("ni", "淨利", (2034, 7667, 2086, 5514)),
+          ("eps", "稀釋 EPS（US$）", (2.47, 9.15, 2.19, 5.73)), ("shb", "加權股數：基本（M）", (813, 834, 948, 955)), ("shd", "加權股數：稀釋（M）", (823, 838, 952, 962)),
+          ("apps", "Agentforce Apps（訂閱與支援）", (7397, 21499, 6778, 19805)), ("data", "Data 360, Headless Platform, and Other", (3695, 10994, 2948, 8908)), ("hedge", "Hedging gains", (8, 20, 0, 0)),
+          ("ocf", "營業現金流", (1634, 9604, 2316, 9532)), ("capex", "資本支出", (-168, -484, -139, -453)), ("sbc", "股票薪酬（現金流量表口徑；模型沿用）", (990, 2753, 819, 2426)),
+          ("da", "折舊與攤銷", (925, 2876, 851, 2511)), ("acq", "企業併購（扣取得現金）", (-4719, -6223, -978, -1032)), ("bb", "買回庫藏股", (-2, -27334, -3801, -8659)), ("div", "股利", (-366, -1095, -395, -1196))]
+Q3R = {}
+for k, lab, vals in q3rows:
+    rr += 1; Q3R[k] = rr
+    Q.cell(rr, 1, lab if k in ("eps", "shb", "shd") else lab + "（US$M）")
+    for j, v in enumerate(vals, 2): Q.cell(rr, j, v).font = BLUE
+    Q.cell(rr, 6, Q3SRC); Q.cell(rr, 7, D0)
+rr += 1; Q.cell(rr, 1, "股票薪酬（non-GAAP 調節附註，不含重組）／重組相關（損益表附註）（US$M）"); Q.cell(rr, 2, "993／2"); Q.cell(rr, 3, "2,767／14"); Q.cell(rr, 6, Q3SRC + "；新聞稿未解釋與現金流量表 990、2,753 的差異（工作單 G15 第 8 節 (f)）"); Q.cell(rr, 7, D0)
+for lab, f in (("核對：訂閱與支援＋專業服務－合併營收（應為 0）", lambda c: f"={c}{Q3R['sub']}+{c}{Q3R['ps']}-{c}{Q3R['rev']}"),
+               ("核對：營收－營業成本－毛利（應為 0）", lambda c: f"={c}{Q3R['rev']}-{c}{Q3R['cogs']}-{c}{Q3R['gp']}"),
+               ("核對：研發＋銷售行銷＋管理＋重組－營業費用合計（應為 0）", lambda c: f"={c}{Q3R['rd']}+{c}{Q3R['sm']}+{c}{Q3R['ga']}+{c}{Q3R['rs']}-{c}{Q3R['opex']}"),
+               ("核對：毛利－營業費用－營業利益（應為 0）", lambda c: f"={c}{Q3R['gp']}-{c}{Q3R['opex']}-{c}{Q3R['ebit']}"),
+               ("核對：營業利益＋利息＋策略投資＋其他收入－稅前淨利（應為 0）", lambda c: f"={c}{Q3R['ebit']}+{c}{Q3R['int']}+{c}{Q3R['strat']}+{c}{Q3R['oth']}-{c}{Q3R['ebt']}"),
+               ("核對：稅前淨利＋所得稅－淨利（應為 0）", lambda c: f"={c}{Q3R['ebt']}+{c}{Q3R['tax']}-{c}{Q3R['ni']}"),
+               ("核對：Apps＋Data 360 等＋Hedging－訂閱與支援（應為 0）", lambda c: f"={c}{Q3R['apps']}+{c}{Q3R['data']}+{c}{Q3R['hedge']}-{c}{Q3R['sub']}")):
+    rr += 1; Q.cell(rr, 1, lab)
+    for j, c in zip((2, 3, 4, 5), "BCDE"): Q.cell(rr, j, f(c))
+rr += 1; Q.cell(rr, 1, "核對：前三季＝上半年（模型舊輸入）＋Q3：營收 22,478＋Q3－前三季（應為 0）"); Q.cell(rr, 3, f"=22478+B{Q3R['rev']}-C{Q3R['rev']}")
+rr += 1; Q.cell(rr, 1, "核對：前三季營業利益 4,678＋Q3－前三季（應為 0）"); Q.cell(rr, 3, f"=4678+B{Q3R['ebit']}-C{Q3R['ebit']}")
+# 第四季季節性（FY2024、FY2025 為基準；FY2026 Q4 含 Informatica 併入，列出但不進基準）
+rr += 3
+Q.cell(rr, 1, "Q3→Q4 歷史季節性（US$M；工作單 G15 第 8 節 (d)；各年 Q3、Q4 財報新聞稿 SEC 原文，標記 Verified）").font = BOLD
+rr += 1
+for j, h in enumerate(["年度／項目（US$M）", "Q3", "Q4", "Q4 相對 Q3 季增", "進基準？", "來源", "標記", "來源誘因"], 1): Q.cell(rr, j, h).font = BOLD
+SEAS_ROWS = {}
+for k, lab in (("sub", "訂閱與支援"), ("ps", "專業服務與其他")):
+    for y in ("FY2024", "FY2025", "FY2026"):
+        rr += 1; SEAS_ROWS[(k, y)] = rr
+        Q.cell(rr, 1, f"{y} {lab}")
+        Q.cell(rr, 2, SEAS[k][y][0]).font = BLUE; Q.cell(rr, 3, SEAS[k][y][1]).font = BLUE
+        Q.cell(rr, 4, f"=C{rr}/B{rr}-1"); Q.cell(rr, 5, "是" if y in SEAS_BASE_YEARS else "否（Q4 含 Informatica 併入）")
+        Q.cell(rr, 6, "Q3 FY25／Q4 FY25 財報新聞稿（SEC 0001108524-24-000033、0001108524-25-000002）；FY2026 見 facts_salesforce.csv" if y != "FY2026" else "Q3 FY26、Q4 FY26 財報新聞稿（facts_salesforce.csv）"); Q.cell(rr, 7, D0)
+    rr += 1; Q.cell(rr, 1, f"基準（FY2024、FY2025 平均）／低／高：{lab}")
+    Q.cell(rr, 2, f"=AVERAGE(D{SEAS_ROWS[(k, 'FY2024')]}:D{SEAS_ROWS[(k, 'FY2025')]})"); Q.cell(rr, 3, f"=MIN(D{SEAS_ROWS[(k, 'FY2024')]}:D{SEAS_ROWS[(k, 'FY2025')]})"); Q.cell(rr, 4, f"=MAX(D{SEAS_ROWS[(k, 'FY2024')]}:D{SEAS_ROWS[(k, 'FY2025')]})")
+    Q.cell(rr, 5, "僅 2 個樣本"); Q.cell(rr, 6, "進 In 頁 q4g_* 為四捨五入到 0.01 個百分點（B 欄＝基準、C 欄＝低、D 欄＝高）"); Q.cell(rr, 7, DE); SEAS_ROWS[(k, "base")] = rr
+
+
 def QH(key, y):  # 歷史值引用
     return f"Q!${'BCD'[HIST.index(y)]}${QR[key]}"
 
@@ -233,7 +351,17 @@ def QH(key, y):  # 歷史值引用
 # ---------------------------------------------------------------- Seg 頁（命題模組＋營收分部）
 S = SH["Seg"]
 S["A1"] = "命題模組（原型 S：按席位計價）：Agentforce Apps ＝ 席位型營收（席位 × 每席位年費，扣客戶人力替代）＋ 代理營收（任務數 × 每任務單價）；推論成本＝任務數 × 每任務 token × 向模型商購買的市場價（Tokenomics v22.0 快照，不自行重估）。AI 淨效果＝代理營收增量 − 席位侵蝕 − 推論成本。"
-S["A2"] = "FY2027 為上半年實績加下半年假設，三情境相同；情境分化自 FY2028 起（席位替代率、任務量成長、每任務單價）。變數名稱與 software_ai/unit_economics 一致；該模型 v0.1 完成前在本頁自建（v0.2 改讀 unit_economics）。"
+S["A2"] = "FY2027 為前三季實績加 Q4 假設（Q4 相對 Q3 的季增取公司自己的 FY2024、FY2025 歷史 Q3→Q4 季節性，不向公司指引收斂），三情境相同；情境分化自 FY2028 起（席位替代率、任務量成長、每任務單價）。變數名稱與 software_ai/unit_economics 一致；該模型 v0.1 完成前在本頁自建（v0.2 改讀 unit_economics）。"
+# FY2027 營收公式（前三季實績＋Q4 假設；rev 步驟關閉時為上半年實績＋下半年假設，僅影響拆解與回復用）
+_ACQ = I("acq_q4") if "acq" in STEPS else I("acq27")
+if "rev" in STEPS:
+    APPS27 = f"={I('apps_9m')}+{I('apps_q3')}*(1+{I('q4g_apps')})"
+    DATA27 = f"={I('data_9m')}+{I('data_q3')}*(1+{I('q4g_data')})+{_ACQ}"
+    PS27 = f"={I('ps_9m')}+{I('ps_q3')}*(1+{I('q4g_ps')})"
+else:
+    APPS27 = f"={I('apps_h1')}+2*{I('apps_q2')}*(1+{I('h_apps')})"
+    DATA27 = f"={I('data_h1')}+2*{I('data_q2')}*(1+{I('h_data')})+{_ACQ}"
+    PS27 = f"={I('ps_h1')}+2*{I('ps_q2')}*(1+{I('ps_h2g')})"
 SEGLAB = ["tasks", "price", "agent", "seat", "seat_cf", "apps", "data", "hedge", "sub", "ps", "rev", "eros", "incr", "inf", "net", "inf_full", "chk1", "chk2"]
 LABS = {"tasks": "代理任務數（十億次）", "price": "每任務實現單價（US$）", "agent": "Agentforce 代理營收（命題子列；歸 Agentforce Apps）", "seat": "席位型營收（命題子列；歸 Agentforce Apps）",
         "seat_cf": "席位型營收：無 AI 替代的對照路徑（rho＝0）", "apps": "Agentforce Apps", "data": "Data 360, Headless Platform, and Other", "hedge": "Hedging gains",
@@ -265,12 +393,12 @@ for si, s in enumerate("ABC"):
             S[R("price")] = f"={I('p0')}"
             S[R("agent")] = f"={I('agent27')}"
             S[R("tasks")] = f"={R('agent')}/({R('price')}*1000)"
-            S[R("apps")] = f"={I('apps_h1')}+2*{I('apps_q2')}*(1+{I('h_apps')})"
+            S[R("apps")] = APPS27
             S[R("seat")] = f"={R('apps')}-{R('agent')}"
             S[R("seat_cf")] = f"={R('seat')}"
-            S[R("data")] = f"={I('data_h1')}+2*{I('data_q2')}*(1+{I('h_data')})+{I('acq27')}"
+            S[R("data")] = DATA27
             S[R("hedge")] = f"={I('hedge27')}"
-            S[R("ps")] = f"={I('ps_h1')}+2*{I('ps_q2')}*(1+{I('ps_h2g')})"
+            S[R("ps")] = PS27
         else:
             n = YEARS.index(y) - YEARS.index("FY2028")
             S[R("price")] = f"={P('price')}*(1+{I('dp_'+s)})"
@@ -284,7 +412,7 @@ for si, s in enumerate("ABC"):
             S[R("ps")] = f"={P('ps')}*(1+{I('ps_g')})"
         if y == "FY2027":
             S[R("apps")] = f"={R('seat')}+{R('agent')}"
-            S[R("seat")] = f"={I('apps_h1')}+2*{I('apps_q2')}*(1+{I('h_apps')})-{R('agent')}"
+            S[R("seat")] = APPS27 + f"-{R('agent')}"
         S[R("sub")] = f"={R('apps')}+{R('data')}+{R('hedge')}"
         S[R("rev")] = f"={R('sub')}+{R('ps')}"
         yrs = YEARS.index(y) - YEARS.index("FY2027")
@@ -301,7 +429,7 @@ S.cell(SEG_END, 1, "註：Tokenomics 價格兩欄：(1) 軟體公司向模型商
 # ---------------------------------------------------------------- PL 頁
 P = SH["PL"]
 P["A1"] = "損益表：單一官方營運分部（10-K：one operating segment），營收列＝公司揭露的營收型態與兩項固定產品線（Agentforce Apps；Data 360, Headless Platform, and Other）；命題子列為席位型與代理營收。GAAP 口徑，US$M。"
-P["A2"] = "FY2024A–FY2026A 取自 Q 頁；FY2027E 為上半年實績加下半年假設；FY2028E–FY2032E 為情境預測。Non-GAAP 營業利益率為公司定義，本模型不預測，只在 Recon 對照。"
+P["A2"] = "FY2024A–FY2026A 取自 Q 頁；FY2027E 為前三季實績加 Q4 假設；FY2028E–FY2032E 為情境預測。Non-GAAP 營業利益率為公司定義，本模型不預測，只在 Recon 對照。"
 PLB = ["rev", "cogs_x", "inf", "cogs", "gp", "opex", "ebit", "da", "capex", "nopat", "dwc", "fcff", "sbc", "fcf_u", "oth", "fcf_cf", "fcfl", "ebt", "taxx", "ni", "shs", "eps"]
 PLL = {"rev": "營收", "cogs_x": "營業成本（不含代理推論）", "inf": "代理推論成本", "cogs": "營業成本", "gp": "毛利", "opex": "營業費用", "ebit": "營業利益", "da": "折舊與攤銷",
        "capex": "資本支出", "nopat": "NOPAT（營業利益×(1−稅率)；股票薪酬不加回）", "dwc": "營運資金增加（負值＝流入）", "fcff": "無槓桿自由現金流 FCFF", "sbc": "股票薪酬（Comparable 現金流口徑用）",
@@ -337,9 +465,9 @@ for si, s in enumerate("ABC"):
         P[R("rev")] = f"=Seg!{c}{sr['rev']}"
         P[R("inf")] = f"=Seg!{c}{sr['inf']}"
         if y == "FY2027":
-            # 上半年營業成本率（含推論）扣掉 FY2027 推論占比＝不含推論成本率
-            P[R("cogs_x")] = f"={R('rev')}*({I('cogs_h1')}/{I('rev_h1')})-{R('inf')}"
-            P[R("opex")] = f"={R('rev')}*(({I('rev_h1')}-{I('cogs_h1')}-{I('ebit_h1')})/{I('rev_h1')})"
+            # 前三季營業成本率（含推論）扣掉 FY2027 推論占比＝不含推論成本率（cost 步驟關閉時為上半年）
+            P[R("cogs_x")] = f"={R('rev')}*({I('cogs_9m')}/{I('rev_9m')})-{R('inf')}"
+            P[R("opex")] = f"={R('rev')}*(({I('rev_9m')}-{I('cogs_9m')}-{I('ebit_9m')})/{I('rev_9m')})"
         else:
             P[R("cogs_x")] = f"={R('rev')}*({Pv('cogs_x')}/{Pv('rev')}-{I('cogs_dr')})"
             P[R("opex")] = f"={R('rev')}*({Pv('opex')}/{Pv('rev')}-{I('opx_dr')})"
@@ -355,7 +483,7 @@ for si, s in enumerate("ABC"):
         P[R("fcf_u")] = f"={R('fcff')}+{R('sbc')}"
         P[R("oth")] = f"={I('oth27')}" if y == "FY2027" else f"={I('oth_run')}"
         P[R("fcf_cf")] = f"={R('fcf_u')}+{R('oth')}*(1-{I('tax')})"
-        P[R("fcfl")] = f"={R('fcff')}+{R('oth')}*(1-{I('tax')})-{I('dps')}*{I('sh_out')}"
+        P[R("fcfl")] = f"={R('fcff')}+{R('oth')}*(1-{I('tax')})-{I('dps')}*({I('sh_out')}+{I('asr_sh')})"   # 股利以扣除 ASR 再交付後的基本股數計（G15 核對修正）
         P[R("ebt")] = f"={R('ebit')}+{R('oth')}"
         P[R("taxx")] = f"={R('ebt')}*{I('tax')}"
         P[R("ni")] = f"={R('ebt')}-{R('taxx')}"
@@ -390,7 +518,7 @@ for y, c in YC.items():
     P[f"{c}{STR['淨利率']}"] = f'=IF(ISNUMBER({c}{STR["稅後淨利"]}),{c}{STR["稅後淨利"]}/{c}{STR["營收"]},"未找到")'
     P[f"{c}{STR['EPS（GAAP 稀釋，美元）']}"] = f"={ref('eps')}"
     P[f"{c}{STR['淨利年增率']}"] = f'=IF(AND(ISNUMBER({c}{STR["稅後淨利"]}),ISNUMBER({p}{STR["稅後淨利"]})),{c}{STR["稅後淨利"]}/{p}{STR["稅後淨利"]}-1,"未找到")' if y != "FY2024" else "未找到"
-P.cell(STR["淨利年增率"] + 1, 1, "GAAP 稅後淨利 FY2027E 含 Q2 策略投資利得；FY2028E 起不預測策略投資損益。Non-GAAP 營業利益率（公司定義）：FY2026 34.1%、FY2027 指引 34.3%，見 Recon。")
+P.cell(STR["淨利年增率"] + 1, 1, "GAAP 稅後淨利 FY2027E 含前三季策略投資利益 3,653（Verified；Q4 不預測）；FY2028E 起不預測策略投資損益。Non-GAAP 營業利益率（公司定義）：FY2026 34.1%、FY2027 指引 34.3%，見 Recon。")
 # 分部營收段（情境 B；官方營收型態與固定產品線）
 P.cell(23, 1, "分部營收（情境 B；單一營運分部下的營收型態與固定產品線）").font = BOLD
 SEGP = {"營收合計（單一營運分部）": "rev", "訂閱與支援": "sub", "專業服務與其他": "ps", "Agentforce Apps": "apps", "Data 360, Headless Platform, and Other": "data", "Hedging gains": "hedge",
@@ -486,7 +614,7 @@ vrow("ewt", "股權權重", f"=B{VR['emkt']}/(B{VR['emkt']}+B{VR['dmkt']})")
 vrow("wacc", "WACC", f"=B{VR['ewt']}*B{VR['ke']}+(1-B{VR['ewt']})*B{VR['kdat']}")
 vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
-V.cell(VR["ndh"], 1, "淨現金（2026-07-31 資產負債表；US$M）").font = BOLD
+V.cell(VR["ndh"], 1, "淨現金（%s 資產負債表；US$M）" % _BSD).font = BOLD
 vrow("cashx", "現金＋有價證券＋策略投資×計入比例", f"={I('cash')}+{I('msec')}+{I('strat')}*{I('strat_hc')}")
 vrow("ndebt", "債務本金＋融資租賃（營業租賃不計）", f"={I('debt')}+{I('lease')}")
 vrow("netcash", "淨現金（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}")
@@ -638,16 +766,27 @@ RD.cell(RV["ps"], 2, "—")
 Rc = SH["Recon"]
 Rc["A1"] = "對帳：本模型 vs 公司指引與市場共識（共識與指引為 Interested-party；找不到者寫「未找到」）。口徑不同者不判定差異。"
 RCR = {}
+NEWG = "oth" in STEPS
+if "rev" in STEPS:
+    SUB9 = f"({I('apps_9m')}+{I('data_9m')}+{I('hedge27')})"; REV9 = f"({SUB9}+{I('ps_9m')})"
+    Q4REV = f"(PL!F{STR['營收']}-{REV9})"; Q4SUB = f"(Seg!F{SR['B']['sub']}-{SUB9})"; Q4PSM = f"(Seg!F{SR['B']['ps']}-{I('ps_9m')})"
+    Q3EX = f"({I('apps_q3')}+{I('data_q3')})"; Q4EX = f"(Seg!F{SR['B']['apps']}+Seg!F{SR['B']['data']}-{I('apps_9m')}-{I('data_9m')})"
 rec_rows = [
  ("h1", "1. 合併層：FY2027（情境 B）", None),
- ("rev27", "營收（US$M）", ("=PL!F%d" % STR["營收"], 46100, 46400, 46110, "公司指引 46.1–46.4B（Q2 FY27 新聞稿）；共識 46.11B 為財報前（Futurum 轉述），Interested-party")),
- ("om27", "GAAP 營業利益率", ("=PL!F%d" % STR["營業利益率"], 0.201, 0.201, "未找到", "公司指引 GAAP 20.1%（Q2 FY27 新聞稿）；本模型 FY2027 以上半年費用率外推，高於指引的差額來自下半年重組與費用假設")),
- ("eps27", "GAAP 稀釋 EPS（US$）", ("=PL!F%d" % STR["EPS（GAAP 稀釋，美元）"], 10.21, 10.25, "未找到", "公司 GAAP EPS 指引 10.21–10.25；本模型業外淨額與股數為假設（Assumed），差異主要來自股數與策略投資利得")),
- ("capex27", "資本支出占營收", ("=In!E%d" % IR["capex_pct"], 0.015, 0.015, "未找到", "公司指引約 1.5%，本模型直接採用（Interested-party）")),
+ ("rev27", "營收（US$M）", ("=PL!F%d" % STR["營收"], f"={I('guid_fy_lo')}", f"={I('guid_fy_hi')}", "未找到", "公司指引 46.25–46.40B（Q3 FY27 新聞稿，2026-12-02；舊指引 Q2 新聞稿 46.1–46.4B）；財報後共識未取得（財報前共識 46.11B 已過期，不採用），Interested-party") if NEWG else ("=PL!F%d" % STR["營收"], 46100, 46400, 46110, "公司指引 46.1–46.4B（Q2 FY27 新聞稿）；共識 46.11B 為財報前（Futurum 轉述），Interested-party")),
+ ("q4rev", "Q4 營收（模型＝FY2027E 減前三季實績；US$M）", (f"={Q4REV}", f"={I('guid_q4_lo')}", f"={I('guid_q4_hi')}", "—",
+    f'="與公司指引並列，不向指引收斂：模型 Q4 營收比指引下緣 "&TEXT(B{{r}}-C{{r}},"+#,##0;-#,##0")&"、中值 "&TEXT(B{{r}}-(C{{r}}+D{{r}})/2,"+#,##0;-#,##0")&"、上緣 "&TEXT(B{{r}}-D{{r}},"+#,##0;-#,##0")&" 百萬美元；模型 Q4 年增 "&TEXT(B{{r}}/11201-1,"0.0%")&"（公司指引 8%–10%）；模型 FY2027 營收比指引區間 "&TEXT(PL!F{STR["營收"]}-{I("guid_fy_hi")},"+#,##0;-#,##0")&"（相對上緣）、"&TEXT(PL!F{STR["營收"]}-{I("guid_fy_lo")},"+#,##0;-#,##0")&"（相對下緣）百萬美元"') ) if "rev" in STEPS and NEWG else ("q4rev", "Q4 營收（本步驟不適用）", ("—", None, None, None, "營收步驟關閉（影響拆解用）")),
+ ("q4sub", "Q4 差在哪一項：訂閱與支援（模型；US$M）", (f"={Q4SUB}", None, None, "—",
+    f'="模型 Q4 訂閱與支援（Apps＋Data 360 等，不含 Hedging）季增 "&TEXT({Q4EX}/{Q3EX}-1,"0.00%")&"（取公司 FY2024、FY2025 歷史 Q3→Q4 季節性 {SUB_BASE*100:.2f}%，區間 {SUB_LOW*100:.2f}%–{SUB_HIGH*100:.2f}%）；模型 Q4 專業服務 "&TEXT({Q4PSM},"#,##0")&"（季增 "&TEXT({Q4PSM}/{I("ps_q3")}-1,"0.0%")&"）。若專業服務同模型，公司 Q4 指引中值 "&TEXT(({I("guid_q4_lo")}+{I("guid_q4_hi")})/2,"#,##0")&" 隱含訂閱與支援季增 "&TEXT((({I("guid_q4_lo")}+{I("guid_q4_hi")})/2-{Q4PSM})/{Q3EX}-1,"0.00%")&"：模型與指引的差距全部在訂閱與支援的季增（模型專業服務假設與指引隱含無法分開，指引未拆項）。公司 Q4 實績與其指引的歷史差距未驗證（本版未做）"') ) if "rev" in STEPS and NEWG else ("q4sub", "Q4 訂閱與支援（本步驟不適用）", ("—", None, None, None, "營收步驟關閉（影響拆解用）")),
+ ("om27", "GAAP 營業利益率", ("=PL!F%d" % STR["營業利益率"], f"={I('guid_om')}", f"={I('guid_om')}", "未找到", "公司 FY2027 GAAP 營業利益率指引 20.0%（Q3 FY27 新聞稿；舊指引 20.1%）。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 費用率持平於前三季實績（前三季營業利益率 21.5%），故 FY2027 營業利益率高於指引；只影響 FY2027 剩餘一季的現金流，FY2028 起費用率基準（前三季實績）不受影響；差距不調整") if NEWG else ("=PL!F%d" % STR["營業利益率"], 0.201, 0.201, "未找到", "公司指引 GAAP 20.1%（Q2 FY27 新聞稿）；本模型 FY2027 以上半年費用率外推，高於指引的差額來自下半年重組與費用假設")),
+ ("q4ebit", "Q4 營業利益（模型＝FY2027E 減前三季實績；指引欄＝GAAP 營業利益率指引 × FY 營收指引 − 前三季實績，隱含值；US$M）", (f"=PL!F{STR['營業利益']}-{I('ebit_9m')}", f"={I('guid_om')}*{I('guid_fy_lo')}-{I('ebit_9m')}", f"={I('guid_om')}*{I('guid_fy_hi')}-{I('ebit_9m')}", "—",
+    f'="模型 Q4 營業利益率 "&TEXT(B{{r}}/{Q4REV},"0.0%")&"（持平於前三季實績 "&TEXT({I("ebit_9m")}/{I("rev_9m")},"0.0%")&"），指引隱含 Q4 營業利益率約 "&TEXT(C{{r}}/{I("guid_q4_lo")},"0.0%")&"；Q4 營業利益模型比指引隱含值高 "&TEXT(B{{r}}-(C{{r}}+D{{r}})/2,"#,##0")&" 百萬美元（中值）。已知限制：公司 Q4 費用率歷來高於前三季，模型依原則第 35 條持平，不調整；只影響 FY2027 剩餘一季的現金流"') ) if "rev" in STEPS and NEWG and "cost" in STEPS else ("q4ebit", "Q4 營業利益（本步驟不適用）", ("—", None, None, None, "步驟關閉（影響拆解用）")),
+ ("eps27", "GAAP 稀釋 EPS（US$）", ("=PL!F%d" % STR["EPS（GAAP 稀釋，美元）"], "未找到", "未找到", "未找到", "前三季實績 GAAP 稀釋 EPS 9.15（Verified）；FY2027 GAAP EPS 新指引工作單未列（舊指引 Q2 新聞稿 10.21–10.25 已過期，不採用）；本模型業外淨額（前三季實績＋Q4 利息假設）、稅率 21%（前三季實際 GAAP 稅率 23.3%）與股數 830M 為輸入假設，EPS 僅作顯示") if NEWG else ("=PL!F%d" % STR["EPS（GAAP 稀釋，美元）"], 10.21, 10.25, "未找到", "公司 GAAP EPS 指引 10.21–10.25；本模型業外淨額與股數為假設（Assumed），差異主要來自股數與策略投資利得")),
+ ("capex27", "資本支出占營收", ("=In!E%d" % IR["capex_pct"], 0.015, 0.015, "未找到", "公司指引約 1.5%（Q3 FY27 新聞稿，未變），本模型直接採用（Interested-party）；前三季實際 1.4%") if NEWG else ("=In!E%d" % IR["capex_pct"], 0.015, 0.015, "未找到", "公司指引約 1.5%，本模型直接採用（Interested-party）")),
  ("h2", "2. 共識（EPS 口徑不同，不判定）", None),
- ("c1", "FY2027 EPS 共識 16.7553；FY2028 EPS 共識 16.0067（247wallst 2026-09-29；口徑未載明，與 non-GAAP 指引 16.67–16.71 一致，含策略投資利得）", ("—", None, None, None, "本模型為 GAAP，不與 non-GAAP 共識直接比較；non-GAAP 預測本版未建")),
+ ("c1", "FY2027 EPS 共識 16.7553；FY2028 EPS 共識 16.0067（247wallst 2026-09-29；口徑未載明，與 non-GAAP 指引 16.67–16.71 一致，含策略投資利得）", ("—", None, None, None, "本模型為 GAAP，不與 non-GAAP 共識直接比較；non-GAAP 預測本版未建；上列為財報前共識，已過期，本版未更新")),
  ("c2", "FY2028 營收共識", ("=PL!G%d" % STR["營收"], None, None, "未找到", "FY2028 營收共識未找到（stockanalysis 頁面為 2025-04 舊資料，不採用）")),
- ("c3", "賣方平均目標價與家數", ("=Val!B%d" % VR["tp"], None, None, "未找到", "同日期可引用的平均目標價與家數未找到；247wallst 2026-09-29：56 則評等，40 買進、14 持有、2 強力賣出；TIKR 引 Guggenheim 2026-07-01 稱 Street 平均約 246 美元（單點）")),
+ ("c3", "賣方平均目標價與家數", ("=Val!B%d" % VR["tp"], None, None, "未找到", "同日期可引用的平均目標價與家數未找到；247wallst 2026-09-29：56 則評等，40 買進、14 持有、2 強力賣出；TIKR 引 Guggenheim 2026-07-01 稱 Street 平均約 246 美元（單點）；均為財報前，已過期")),
 ]
 r = 3
 for k, lab, spec in rec_rows:
@@ -658,16 +797,17 @@ for k, lab, spec in rec_rows:
         for j, h in enumerate(["本模型", "指引低", "指引高", "共識", "說明"], 2): Rc.cell(r, j, h).font = BOLD
     else:
         for j, v in enumerate(spec, 2):
+            if isinstance(v, str) and "{r}" in v: v = v.replace("{r}", str(r))
             if v is not None: Rc.cell(r, j, v)
     r += 1
 Rc.cell(r + 1, 1, "3. 同業日期與口徑").font = BOLD
 Rc.cell(r + 2, 1, "同業 EV／FCF（P／FCF 對照列，不進加權）取自 StockAnalysis 的日期為 2026-10-26 至 2026-11-13，本版未換到現價日 " + PPD + "（資料庫無同業 FCF 現價檔），相對現價日全部逾期；家數 6，少於 8 不做迴歸；EV／FCF 的 FCF 口徑加回股票薪酬，本模型以 FCFF 加股票薪酬對應。未取得 NTM 口徑倍數（原則第 10 節第 7 條），以 TTM 倍數代理。")
-Rc.cell(r + 3, 1, "4. Q3 FY27 實績（截至 2026-10-31）公司已於 2026-12-02 公布，但本版建置者未能讀取新聞稿或 10-Q 原文（網頁讀取未獲授權，未以搜尋摘要代替），故未滾入；Hist、TTM、資產負債表（現金、債務、股數）、公司指引仍為 Q2 FY27（2026-07-31）。據專案另一工作線查證（本版未對原文核對）：新聞稿與法說未再揭露 Agentforce ARR 與 Agentforce and Data 360 ARR，改報 Agentic Work Units 與 AI 產品 bookings 年增；本模型 agent27 以 Q2 ARR 逾 1.5B 為起點，無新讀數，不更新。")
-Rc.cell(r + 4, 1, "5. 新二分類 Agentforce Apps／Data 360 等 於 FY2026 全年與 Q3、Q4 FY26 未回溯：未找到，FY2027 以後才有可比基期。")
+Rc.cell(r + 3, 1, "4. Q3 FY27 實績（截至 2026-10-31，2026-12-02 公布）已滾入：Hist 與費用率基準改為前三季實績、資產負債表（現金、有價證券、策略投資、債務）改 2026-10-31、股數依 ASR 最終結算（再交付 30M 股）更新；數字取自工作單 G15（專案主串讀 8-K 附件 99.1 原文），本建置者未自行開原文。Q3 FY27 10-Q 截至 2026-12-03 未找到：封面股數維持 Q1 FY27 10-Q（819.0M，2026-05-21）、RSU、選擇權、融資租賃沿用 Q2 FY27 值；Q3 交割併購的營收貢獻與 Q4 併購增量缺 10-Q 企業合併附註，故 Q4 併購增量以 0（區間 0–100M）假設，缺的數字是 Q3 交割交易於 Q3 已認列的營收與其年化營收。新聞稿未揭露 Agentforce ARR、AI bookings、token 量；agent27 無新讀數，不更新。Agentic Work Units（AWU）新口徑：Q1 1.8、Q2 4.0、Q3 7.2 十億次，累計 15.2 十億次（Q1、Q2 重述，納入併購而來的活動）；舊口徑累計 Q4 FY26 2.4、Q1 3.8、Q2 7.0 十億次（單季 Q2 3.2）；新數列三季相加 1.8＋4.0＋7.2＝13.0，與公布累計 15.2 差 2.2（新聞稿未逐季列出差額來源，未硬湊）；兩口徑不可比，tok_task（累計 token ÷ 累計 AWU，舊口徑 Q1 FY27 28.6 兆 ÷ 3.8B）不得用舊口徑 token 對新 AWU，待 AI供應鏈 登錄；失效條件改觀察 AWU 與 cRPO。") if NEWG else Rc.cell(r + 3, 1, "4. 本步驟關閉（影響拆解用）。")
+Rc.cell(r + 4, 1, "5. 新二分類 Agentforce Apps／Data 360 等 於 FY2026 全年與 Q3、Q4 FY26 未回溯：未找到，FY2027 以後才有可比基期；Q4 季節性因此套用訂閱與支援整體的歷史讀數（類比）。")
 Rc.cell(r + 6, 1, "7. 其他對照與註記").font = BOLD
-Rc.cell(r + 7, 1, "負債成本對照：本模型稅前 kd＝rf＋利差；獨立核對者稱公司有效利率約 4.8%（本代理未讀到原檔，未找到一手來源）；負債權重約 19%，兩者差距對 WACC 影響小。")
-Rc.cell(r + 8, 1, "Hedging gains：Q2 FY27 新聞稿列 9；Q1 FY27 新聞稿我讀到的新二分類合計等於訂閱與支援 10,593、未單列 Hedging；獨立核對者稱 Q1 有 3 且 Apps／Data 與公布值有 1–2 的差異，本代理未能核對（Q1 10-Q 原檔頁碼待查），模型只用 Q2 與 FY2027 上半年欄。")
-Rc.cell(r + 9, 1, "FY2028 起每年的 FCFF 逐年不連續：FY2027E 為上半年實績外推、FY2028 起為情境路徑，營運資金流入與業外淨額採新基準（Assumed）。")
+Rc.cell(r + 7, 1, "負債成本對照：本模型稅前 kd＝rf＋利差；獨立核對者稱公司有效利率約 4.8%（本代理未讀到原檔，未找到一手來源）；負債權重約 19%，兩者差距對 WACC 影響小。Q3 利息費用 467（前三季 1,257）顯示債務增加後利息成本大幅上升，oth_run 假設 −1,200 低於 Q3 年化 1,868，低端 −1,800 已涵蓋（未調整基準）。")
+Rc.cell(r + 8, 1, "公司指引新舊並列（US$M；舊＝Q2 FY27 新聞稿 2026-08-26，新＝Q3 FY27 新聞稿 2026-12-02）：FY2027 營收 46,100–46,400 → 46,250–46,400；GAAP 營業利益率 20.1% → 20.0%（non-GAAP 34.3%）；Q4 營收（新增）12,140–12,290；cRPO 年增（固定匯率）Q3 指引 14% → Q4 指引約 10%（名目約 9%）；資本支出約營收 1.5%（未變）；non-GAAP 稅率 20.5%（未變）；GAAP 稅率 Q4 約 21.3%、FY27 約 23.0%；稀釋股數 Q4 807M、FY27 830M（不含 Q4 可能的買回；基本股數 Q4 797M、FY27 825M）；FY27 營業現金流與自由現金流年增約 4%–5%；GAAP EPS 舊 10.21–10.25，新值工作單未列。" if NEWG else "Hedging gains：Q2 FY27 新聞稿列 9。")
+Rc.cell(r + 9, 1, "FY2028 起每年的 FCFF 逐年不連續：FY2027E 為前三季實績加 Q4 假設外推、FY2028 起為情境路徑，營運資金流入與業外淨額採新基準（Assumed）。股票薪酬口徑：現金流量表 Q3 990、前三季 2,753；non-GAAP 調節附註（不含重組）Q3 993、前三季 2,767；損益表附註另列重組相關 2、14；新聞稿未解釋差異，模型沿用現金流量表口徑（sbc_pct＝前三季 8.07%）。股數三讀數：模型 819.0＋(−30)＝789.0M，公司 Q4 基本股數指引 797M（差 8.0M、1.0%）、Q3 加權基本股數 813M；評價股數（含預計歸屬 RSU 33M）822.0M，對公司 Q4 稀釋股數指引 807M 高 15M（1.9%），因本模型 RSU 全額計入而公司用庫藏股法；三者對不上之處照實列出，未硬湊。")
 RCR["dom_h"] = r + 11
 Rc.cell(r + 11, 1, "8. 主導變數反解：使加權目標價＝現價所需的值（整本重算割線法；原則第 4 條；不是評等門檻）").font = BOLD
 for j, h in enumerate(["基準值", "反解值", "單位", "說明"], 2): Rc.cell(r + 12, j, h).font = BOLD
@@ -679,7 +819,7 @@ if kq: Rc.cell(r + 13 + len(kq["rows"]), 1, "反解結果對應輸入指紋 " + 
 Rc.cell(r + 13 + len(kq["rows"] if kq else []) + 2, 1, "9. DCF 股票薪酬加回對照（不進加權目標價）").font = BOLD
 Rc.cell(r + 13 + len(kq["rows"] if kq else []) + 3, 1, f'="DCF（股票薪酬加回）每股價值（評價日）：情境 A／B／C＝"&TEXT(Val!C{VR["sb_vps0"]},"0.00")&"／"&TEXT(Val!D{VR["sb_vps0"]},"0.00")&"／"&TEXT(Val!E{VR["sb_vps0"]},"0.00")&" 美元；不加回＝"&TEXT(Val!C{VR["vps0"]},"0.00")&"／"&TEXT(Val!D{VR["vps0"]},"0.00")&"／"&TEXT(Val!E{VR["vps0"]},"0.00")&" 美元"')
 Rc.cell(r + 13 + len(kq["rows"] if kq else []) + 4, 1, f'="DCF（股票薪酬加回）目標價（情境加權）"&TEXT(Val!B{VR["sb_tp"]},"0.00")&" 美元，相對現價 "&TEXT(Val!B{VR["sb_up"]},"0.0%")&"；不加回 DCF 目標價 "&TEXT(Val!B{VR["dcf_tp"]},"0.00")&" 美元；差額主要來自股票薪酬占營收約 8%（加回後 DCF 與 Comparable 的現金流口徑一致）。"')
-Rc.cell(r + 5, 1, "6. 未找到清單：見 research_salesforce.md 第 9 節；另 Blume β 只有單一來源、公司債有效利率未找到、流通股數淨額於 ASR 結算後的股數未找到。")
+Rc.cell(r + 5, 1, "6. 未找到清單：見 research_salesforce.md 第 9 節；另 Blume β 只有單一來源、公司債有效利率未找到、Q3 FY27 10-Q（封面股數、融資租賃、RSU、選擇權、企業合併附註）未找到、財報後共識與賣方目標價未找到。")
 
 # ---------------------------------------------------------------- Sens 頁
 Se = SH["Sens"]
@@ -712,18 +852,19 @@ So = SH["Sources"]
 So["A1"] = "來源與版本"
 src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskTokMult、IF_PriceRef_Luna／Sol／Astra、IF_FullCostDefault_Sol／Luna、IF_FullCost_Sol（data/tokenomics_snapshot_v22.0.json）"),
             ("研究包", "software_ai/salesforce/data/research_salesforce.md、facts_salesforce.csv"),
-            ("公司申報", "Salesforce 8-K 附件 99.1（2026-08-26 Q2 FY27；2026-05 Q1 FY27；2026-02-25 Q4 FY26；2025-12-03 Q3 FY26）；10-K FY2026（2026-03-02）；10-K FY2025"),
+            ("公司申報", "Salesforce 8-K 附件 99.1（2026-12-02 Q3 FY27，https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm；2026-08-26 Q2 FY27；2026-05 Q1 FY27；2026-02-25 Q4 FY26；2025-12-03 Q3 FY26）；10-K FY2026（2026-03-02）；10-K FY2025"),
             ("同業倍數", "StockAnalysis statistics 頁（NOW、ADBE、WDAY、INTU、HUBS、SAP、CRM）"),
             ("本版事前驗證", "未做（專案負責人 2026-11-16 23:27）"),
             ("市場輸入（G14）", f"現價 software_ai/data/px/closes_{PXD}.csv（CRM）；rf software_ai/data/market_params_{PXD}.json（US）；同業 P／S software_ai/data/relmult_hist/out/{PPF}；相對倍數 software_ai/data/relmult_hist/out/salesforce.json（{RM_METHOD}）"),
-            ("財報實績（G14）", "Q3 FY27（截至 2026-10-31，2026-12-02 公布）：本版未能讀取新聞稿或 10-Q 原文，未滾入；模型內最新實績季仍為 Q2 FY27")]
+            ("財報實績（G15）", "Q3 FY27（截至 2026-10-31，2026-12-02 公布）已滾入：數字取自工作單 G15 第 2、8 節（專案主串讀 8-K 附件 99.1 原文列出），本建置者未自行開原文；Q3 FY27 10-Q 截至 2026-12-03 未找到。Q3→Q4 歷史季節性：Q3 FY25 與 Q3 FY24 欄 https://www.sec.gov/Archives/edgar/data/1108524/000110852424000033/crm-q3fy25xexhibit991.htm；Q4 FY25 與 Q4 FY24 欄 https://www.sec.gov/Archives/edgar/data/0001108524/000110852425000002/crm-q4fy25xexhibit991.htm；FY2026 兩季見 facts_salesforce.csv。ASR：Q1 FY27 10-Q SEC 0001108524-26-000127、Q2 FY27 10-Q 0001108524-26-000190"),
+            ("市場輸入與財報的時點差", "市場輸入（現價、rf、同業 P／S、相對倍數）維持 2026-12-02 資料檔，為財報公布前收盤，不含市場對財報的反應；下次換價後上檔空間會變")]
 for i, (a, b2) in enumerate(src_rows, 3):
     So.cell(i, 1, a); So.cell(i, 2, b2)
 So.cell(2, 1, "項目"); So.cell(2, 2, "內容")
 
 # ---------------------------------------------------------------- README 頁
 Rm = SH["README"]
-Rm["A1"] = (f'="Salesforce 個股模型 v{VER}｜資料截止 "&TEXT({I("data_date")},"yyyy-mm-dd")&"（模型內最新實績季 Q2 FY27，截至 2026-07-31；Q3 FY27 已公布未滾入）｜成品日 "&TEXT({I("build_date")},"yyyy-mm-dd")&"｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜build_id {BUILD_ID}｜本版未做事前驗證"')
+Rm["A1"] = (f'="Salesforce 個股模型 v{VER}｜資料截止 "&TEXT({I("data_date")},"yyyy-mm-dd")&"（模型內最新實績季 Q3 FY27，截至 2026-10-31；市場輸入為 2026-12-02 財報公布前收盤）｜成品日 "&TEXT({I("build_date")},"yyyy-mm-dd")&"｜股價基準日 "&TEXT({I("px_date")},"yyyy-mm-dd")&"｜build_id {BUILD_ID}｜本版未做事前驗證"')
 Rm["A2"] = "命題、結論與重點觀察的數字由公式自本檔其他頁組字（不手寫）。"
 VB = lambda k, col="B": f"Val!{col}{VR[k]}"
 Rm["A3"] = ('="命題：AI 進入席位型軟體後，每單位營收＝AI 帶來的代理營收增量 − 席位被替代的侵蝕 − 推論成本；本模型以 Salesforce 的席位型營收（席位 × 每席位年費，扣替代）加上代理任務數 × 每任務單價推導 Agentforce Apps，其餘沿用公司揭露口徑。情境 B 在 FY"'
@@ -731,25 +872,69 @@ Rm["A3"] = ('="命題：AI 進入席位型軟體後，每單位營收＝AI 帶�
 Rm["A4"] = "命題的可證偽指標：每任務推論成本占實現單價的比例、席位年增、Agentforce 營收占比；任何一項偏離基準區間即須重估。"
 Rm["A5"] = (f'="投資建議（在席位替代率落在情境 A 到 C 區間、推論成本取每任務 token 公司揭露推得值與 Tokenomics 市場價且不降價的基準假設下）："&{VB("rec")}&"；估值評等 "&{VB("val_rec")}&"；加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元，上檔空間 "&TEXT({VB("up")},"0.0%")&"（現價 "&TEXT({VB("px")},"0.00")&" 美元，"&TEXT({VB("px_date")},"yyyy-mm-dd")&"）；收支關卡（FY2027–FY2031 自由現金流扣股利合計，情境 B）"&TEXT({VB("gate_b")}/1000,"0.0")&" 十億美元"')
 Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 美元；情境 B 落差 "&TEXT({VB("d_tot","D") if False else VB("d_tot")},"0.0")&" 美元＝股票薪酬 "&TEXT({VB("d_sbc")},"0.0")&"、槓桿 "&TEXT({VB("d_lev")},"0.0")&"、時點 "&TEXT({VB("d_time")},"0.0")&"、倍數殘差 "&TEXT({VB("d_mult")},"0.0")&"。"')
-Rm["A7"] = (f'="二、情境 B FY2027 營收 "&TEXT(PL!F{STR["營收"]}/1000,"0.0")&" 十億美元，公司指引 "&TEXT(Recon!C{RCR["rev27"]}/1000,"0.0")&" 至 "&TEXT(Recon!D{RCR["rev27"]}/1000,"0.0")&" 十億美元（Recon）；其中 Agentforce 代理營收約 "&TEXT(Seg!F{SR["B"]["agent"]}/1000,"0.0")&" 十億美元（公司自揭 ARR，Interested-party）。"')
+Rm["A7"] = (f'="二、情境 B FY2027 營收 "&TEXT(PL!F{STR["營收"]}/1000,"0.0")&" 十億美元，公司指引 "&TEXT(Recon!C{RCR["rev27"]}/1000,"0.00")&" 至 "&TEXT(Recon!D{RCR["rev27"]}/1000,"0.00")&" 十億美元（Recon；本模型不向指引收斂，差距見 Recon）；其中 Agentforce 代理營收約 "&TEXT(Seg!F{SR["B"]["agent"]}/1000,"0.0")&" 十億美元（公司自揭 ARR，Interested-party）。"')
 Rm["A8"] = (f'="三、每任務推論成本（公司揭露的 token 數 × Tokenomics 市場價）占實現單價 "&TEXT(Seg!G{SR["B"]["inf"]}/Seg!G{SR["B"]["agent"]},"0%")&"；以模型商全成本計僅約 "&TEXT(Seg!G{SR["B"]["inf_full"]}/Seg!G{SR["B"]["agent"]},"0%")&"（只作下限對照）。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"。"')
 Rm["A10"] = (f'="五、上檔空間 "&TEXT({VB("u_tot")},"0.0%")&"＝DCF 貢獻 "&TEXT({VB("u_dcf")},"0.0%")&"＋未調整 Comparable 貢獻 "&TEXT({VB("u_comp")},"0.0%")&"＋相對倍數調整貢獻 "&TEXT({VB("u_adj")},"0.0%")&"；相對倍數 rel_mult＝"&TEXT({I("cm_adj")},"0.00")&"（PS 與 PSG 歷史相對值幾何平均，Derived；PS 單用 "&TEXT({I("rel_ps")},"0.00")&"、PSG 單用 "&TEXT({I("rel_psg")},"0.00")&"），套在同業中位 P／S 上（口徑一致，G6）；兩讀數分歧 "&TEXT({I("rel_div")},"0%")&IF({I("rel_div")}>0.3,"，超過 30%：原因為成長比 "&TEXT({I("rel_gr")},"0.00")&"（本公司營收年增低於同業）","，未超過 30%")&"；本公司現行 P／FCF 為同業中位數的 "&TEXT({VB("pe_ratio")},"0.00")&" 倍。"')
 Rm["A12"] = "v1.3 展示層"
-Rm["A13"] = (f'="Salesforce："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"）；本版未做事前驗證。"')
+_px_pre = "現價為財報公布前收盤（%s），不含市場對財報的反應；下次換價後上檔空間會變。" % PXC["date"]
+FLIP_TXT = ""; GUID_TXT = ""
+_iv = {x[0]: x[4] for x in INP}
+G_Q4 = ((_iv["guid_q4_lo"] + _iv["guid_q4_hi"]) / 2 - _iv["ps_q3"] * (1 + _iv["q4g_ps"])) / (_iv["apps_q3"] + _iv["data_q3"]) - 1 if "guid_q4_lo" in _iv and "q4g_ps" in _iv else 0
+if IMP and FULL:
+    _r = IMP; _d = lambda a, b: _r[b]["tp"] - _r[a]["tp"]; _cross = _r[0]["rec"] != _r[-1]["rec"]
+    _bound = _r[-1]["px"] * 0.75; _dist = (_r[-1]["up"] + 0.25) * 100
+    _stepnames = ["營收", "費用率", "資產負債表", "股數（ASR 結算）", "併購假設", "其他"]
+    _contrib = "、".join("%s %+.2f" % (_stepnames[i - 1], round(_d(i - 1, i), 2) + 0.0) for i in range(1, 7))
+    _q4eff = max([abs(c["tp"] - sens["base_tp"]) for c in (sens["cases"] if sens else []) if c["key"].startswith("q4g_") and c["side"] in ("低", "高")] or [0])
+    # Sens 單項區間：與基準評等不同者（只算有 low／high 的單項案，不含對照案）
+    _single = [c for c in (sens["cases"] if sens else []) if c["side"] in ("低", "高")]
+    _flip = [c for c in _single if c["rec"] != _r[-1]["rec"]]
+    _cnt = {t_: sum(1 for c in _single if c["rec"] == t_) for t_ in ("放空", "中立", "買進")}
+    FLIP_TXT = ("Sens %d 個單項案加 %d 個價格與成本聯動組合案（低／高端各算一案）的評等：放空 %d、中立 %d、買進 %d，兩端不同向者多（評等不穩健）；基準以外另有對照案（現價 ×0.90、Q4 季增取指引隱含讀數等）見 Sens 頁。" % (len(_single) - 2, 2, _cnt["放空"], _cnt["中立"], _cnt["買進"])) if sens else ""
+    _shc = next((c for c in sens["cases"] if c["key"] == "sh_out" and c["side"] == "高"), None) if sens else None
+    _q4c = next((c for c in sens["cases"] if c["key"] == "q4g_apps,q4g_data"), None) if sens else None
+    GUID_TXT = ""
+    if _shc and _q4c:
+        GUID_TXT = (f"兩個公司指引讀數都落在放空側：公司 Q4 基本股數指引 797M 比模型的 789M 多 8M，照此讀法（封面口徑 827M）評價股數約 {_r[-1]['sh'] + _iv['sh_out'] * 0 + 8:.0f}M，加權目標價約 {_shc['tp']:.1f}、上檔約 {_shc['up'] * 100:.1f}%，評等{_shc['rec']}；"
+                    f"Q4 季增改取公司指引中值隱含的 {G_Q4 * 100:+.2f}% 時加權 {_q4c['tp']:.2f}、上檔 {_q4c['up'] * 100:.2f}%，評等{_q4c['rec']}；兩者都是利害關係方讀數（公司指引），本模型不採為基準。")
+    if _cross:
+        _cross_at = next(i for i in range(1, 7) if _r[i]["rec"] != _r[0]["rec"])
+        _sh_flip = _r[-1]["sh"] * (_r[-1]["tp"] / _bound)
+        CROSS_TXT = (f"評等由{_r[0]['rec']}跨級為{_r[-1]['rec']}，距邊界僅 {_dist:.2f} 個百分點（加權目標價 {_r[-1]['tp']:.2f}，邊界 {_bound:.2f}，差 {_r[-1]['tp'] - _bound:.2f} 美元）。"
+                     f"唯一原因：本版財報滾入（市場輸入未動），跨級發生在「{_stepnames[_cross_at - 1]}」一步；各步對加權目標價的貢獻（美元，依序累加，貢獻隨加入順序而異）：{_contrib}。"
+                     f"依據等級：股數為公司原文兩端相減（ASR 合計 133M－初次交付 103M＝30M，Derived）；營收取公司自己 2 年歷史季節性（Analogy，只有 2 個樣本）；費用率持平於前三季實績（原則第 35 條）；資產負債表 Verified。"
+                     f"成立條件：評價股數 {_r[-1]['sh']:.1f}M 不再增加（約多 {_sh_flip - _r[-1]['sh']:.1f}M 股、{(_sh_flip / _r[-1]['sh'] - 1) * 100:.1f}% 即回到放空），且同業 P／S、相對倍數維持 2026-12-02 資料檔。{GUID_TXT}"
+                     f"{FLIP_TXT}差距遠小於多數單項區間的影響，但大於 Q4 季節性區間本身的影響（單項最大 {_q4eff:.2f} 美元）：換言之 Q4 季節性假設單獨翻不了評等，跨級來自股數結算；放空與中立在現有證據上分不出來（不是沒找到）：這是在證據邊界外做的讀法，不應當作評等變動訊號。"
+                     "重判觸發點：Q3 FY27 10-Q 封面股數與企業合併附註取得時；Q4 FY27 實績（約 2027-02）；下次換價（財報後現價）。")
+        CROSS_SHORT = f"評等由{_r[0]['rec']}跨級，唯一原因為財報滾入；邊界上分不出來，兩個公司指引讀數都落在放空側。"
+    else:
+        CROSS_TXT = "評等未跨級（%s），距 −25%% 邊界 %.2f 個百分點。%s" % (_r[-1]["rec"], _dist, FLIP_TXT)
+        CROSS_SHORT = "評等未跨級。"
+    Rm["A5"] = Rm["A5"].value + '&"。' + CROSS_TXT + '"'
+else:
+    CROSS_TXT = ""; CROSS_SHORT = ""
+Rm["A13"] = (f'="Salesforce："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 美元（上檔 "&TEXT({VB("up")},"0.0%")&"；距 −25% 邊界 "&TEXT(({VB("up")}+0.25)*100,"0.00")&" 個百分點）；{CROSS_SHORT}{_px_pre}本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
-Rm["A15"] = "單一營運分部（10-K）；營收分部取公司自 FY2027 Q1 起揭露的新二分類（Agentforce Apps、Data 360 等）與營收型態；舊五分類只有歷史。"
-Rm["A16"] = "命題子列（席位型、代理營收）合計等於 Agentforce Apps；子列為本模型拆分（Assumed），不是公司揭露。"
-Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；每任務 token 取公司揭露的累計 token÷累計 AWU（Derived／Interested-party），ptok 為 Analogy，待 AI供應鏈 登錄。"
+Rm["A15"] = ("本版（v0.4，工作單 G15）只滾入 Q3 FY27 財報實績（8-K 附件 99.1，2026-12-02）；市場輸入（現價、rf、同業 P／S、相對倍數）維持 2026-12-02 資料檔，" + _px_pre + "單一營運分部（10-K）；營收分部取公司新二分類；命題子列（席位型、代理營收）為本模型拆分（Assumed）；推論成本只讀 Tokenomics v22.0 快照，不自行估 token 價格；每任務 token 為舊口徑 AWU 推得值（AWU 口徑已重述，不可比，待 AI供應鏈 登錄），ptok 為 Analogy。")
+if IMP and FULL:
+    Rm["A16"] = ("影響拆解（整本重算；加權目標價，美元）：v0.3 %.2f（上檔 %.1f%%，%s）→ ＋營收（前三季實績與 Q4 季節性）%.2f → ＋費用率（前三季基準）%.2f → ＋資產負債表 %.2f → ＋股數（ASR 結算）%.2f → ＋併購假設 %.2f → ＋其他＝v0.4 %.2f（上檔 %.1f%%，%s）；以 v0.3 的輸入餵本程式（分組開關全關）可重現 v0.3 數字（%.2f），為回復方式；細表見資料夾 README.md。"
+                 % (IMP[0]["tp"], IMP[0]["up"] * 100, IMP[0]["rec"], IMP[1]["tp"], IMP[2]["tp"], IMP[3]["tp"], IMP[4]["tp"], IMP[5]["tp"], IMP[6]["tp"], IMP[6]["up"] * 100, IMP[6]["rec"], IMP[0]["tp"]))
+else:
+    Rm["A16"] = "影響拆解：見資料夾 README.md（本檔為非全開分組建置，僅供影響拆解用）。"
+if "rev" in STEPS and NEWG:
+    Rm["A17"] = (f'="Q4 假設（公司自己的歷史 Q3→Q4 季節性，不向指引收斂）：訂閱與支援季增 {SUB_BASE*100:.2f}%（區間 {SUB_LOW*100:.2f}%–{SUB_HIGH*100:.2f}%，FY2024、FY2025；FY2026 因 Informatica 併入不進基準）、專業服務 {PS_BASE*100:.2f}%（{PS_LOW*100:.2f}%–{PS_HIGH*100:.2f}%），皆 Analogy（僅 2 個樣本）；模型 Q4 營收 "&TEXT(Recon!B{RCR["q4rev"]},"#,##0")&"，公司 Q4 指引 "&TEXT(Recon!C{RCR["q4rev"]},"#,##0")&"–"&TEXT(Recon!D{RCR["q4rev"]},"#,##0")&"（百萬美元）；FY2027 營收 "&TEXT(PL!F{STR["營收"]},"#,##0")&" 對指引 "&TEXT({I("guid_fy_lo")},"#,##0")&"–"&TEXT({I("guid_fy_hi")},"#,##0")&"；差距全在訂閱與支援的季增，見 Recon。已知限制：公司 Q4 費用率歷來高於前三季，模型 Q4 持平於前三季，FY2027 GAAP 營業利益率 "&TEXT(PL!F{STR["營業利益率"]},"0.0%")&" 高於指引 "&TEXT({I("guid_om")},"0.0%")&"，差距不調整。"')
+else:
+    Rm["A17"] = "Q4 假設：見 Recon（本檔為非全開分組建置）。"
+Rm["A18"] = "未做事項與缺口：事前驗證（專案負責人 指示本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照不適用：Salesforce 不自建算力；Q3 FY27 10-Q 未找到（封面股數、融資租賃、RSU、選擇權沿用舊值並標期別；Q3 交割併購的營收貢獻與 Q4 增量以 0（區間 0–100M）假設，缺的數字是 Q3 交割交易於 Q3 已認列的營收與其年化營收）；Braze（2026-10-20 簽約）未見交割，不計入；Agentforce ARR、AI bookings、token 量新聞稿未揭露，agent27 不動；Contentful 與 Fin 的交割日未查到；非 GAAP 預測、新二分類 FY2026 回溯值：未找到。"
 Rm["A19"] = (f'="DCF（股票薪酬加回）每股價值（情境 B，評價日）"&TEXT({VB("sb_vps0","D")},"0.00")&" 美元、目標價（情境加權）"&TEXT({VB("sb_tp")},"0.00")&" 美元（相對現價 "&TEXT({VB("sb_up")},"0.0%")&"），不加回的 DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&" 美元；僅作對照，不進加權目標價。"')
-Rm["A18"] = "未做事項：事前驗證（專案負責人 指示本版跳過）；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照不適用：Salesforce 不自建算力；非 GAAP 預測、新二分類 FY2026 回溯值：未找到。"
 Rm["A20"] = "市場資料日期"
-Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率日期 "&TEXT({I("rf_date")},"yyyy-mm-dd")&IF(NETWORKDAYS({I("rf_date")},{I("px_date")})-1>2,"（逾期）","")&"；P／FCF 對照列同業倍數日期 "&TEXT(MIN(Val!F{VR["pe1"]}:F{VR["pe6"]}),"yyyy-mm-dd")&" 至 "&TEXT(MAX(Val!F{VR["pe1"]}:F{VR["pe6"]}),"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!I{VR["pe1"]}:I{VR["pe6"]},"逾期")&" 家；同業 P／S 價格日 "&TEXT({I("ps_peer_date")},"yyyy-mm-dd")&"（逾期 {PP["n_stale"]} 家：{PP_STALE}）；財報實績仍為 Q2 FY27，Q3 FY27（2026-12-02 公布）未滾入；股數取 10-Q 封面（Q1 FY27，2026-05-21）。"')
-Rm["A22"] = (f'="主要失效條件（可觀察）：Q3 FY27 實績（2026-12-02 公布，本版未讀原文）的 cRPO 年增（固定匯率）低於 Q2 新聞稿指引 "&TEXT({I("crpo_g")},"0%")&"；Agentforce ARR（Q2 FY27 逾 1.5 十億美元）據另一工作線查證已不再揭露，改觀察 Agentic Work Units 與 AI 產品 bookings 年增；席位年增轉為負；每任務推論成本占單價超過本頁基準 "&TEXT(Seg!G{SR["B"]["inf"]}/Seg!G{SR["B"]["agent"]},"0%")&"。"')
+Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率日期 "&TEXT({I("rf_date")},"yyyy-mm-dd")&IF(NETWORKDAYS({I("rf_date")},{I("px_date")})-1>2,"（逾期）","")&"；P／FCF 對照列同業倍數日期 "&TEXT(MIN(Val!F{VR["pe1"]}:F{VR["pe6"]}),"yyyy-mm-dd")&" 至 "&TEXT(MAX(Val!F{VR["pe1"]}:F{VR["pe6"]}),"yyyy-mm-dd")&"，逾期 "&COUNTIF(Val!I{VR["pe1"]}:I{VR["pe6"]},"逾期")&" 家；同業 P／S 價格日 "&TEXT({I("ps_peer_date")},"yyyy-mm-dd")&"（逾期 {PP["n_stale"]} 家：{PP_STALE}）；財報實績為 Q3 FY27（截至 2026-10-31，2026-12-02 公布），現價為財報公布前收盤，不含市場對財報的反應，下次換價後上檔空間會變；股數取 10-Q 封面（Q1 FY27，2026-05-21；Q3 FY27 10-Q 未取得）並計入 ASR 最終再交付 −30M 股。"')
+Rm["A22"] = (f'="主要失效條件（可觀察）：Q4 FY27 實績（約 2027-02 公布）的 cRPO 年增（固定匯率）低於 Q3 新聞稿指引約 "&TEXT({I("crpo_g")},"0%")&"（上期條件：Q3 實績 cRPO 年增 14%、固定匯率 15%，高於 Q2 指引 14%，未觸發）；Agentforce ARR（Q2 FY27 逾 1.5 十億美元）新聞稿已不再揭露，改觀察 Agentic Work Units（新口徑 Q3 7.2 十億次，與舊口徑不可比）與 cRPO；席位年增轉為負；每任務推論成本占單價超過本頁基準 "&TEXT(Seg!G{SR["B"]["inf"]}/Seg!G{SR["B"]["agent"]},"0%")&"。"')
 Rm["A23"] = "風險登錄"
 Rm["A24"] = "風險"; Rm["B24"] = "是否建模"; Rm["C24"] = "理由"; Rm["D24"] = "觀察指標"
 risks = [("席位壓縮", "是", "rho 三情境", "席位年增、cRPO"), ("推論成本侵蝕毛利", "是", "Tokenomics 市場價與 token 數", "毛利率、每任務成本"), ("定價模式轉變（AELA、Flex Credits）", "部分", "以每任務單價與其年變動代理", "高階版採用率、Flex Credits 續購占比"),
-         ("Informatica 與 Contentful、Fin 整合", "部分", "併入 Data 360 等 成長假設", "Data 360 等 年增（固定匯率）"), ("槓桿與回購", "否", "只影響淨債務與股數", "非流動債務、ASR 結算股數")]
+         ("Informatica 與 Contentful、Fin 整合；Braze 未交割", "部分", "Informatica 已含於前三季實績；Q3 交割交易的 Q4 增量為 0–100M 假設（Assumed）；Braze 簽約未見交割，不計入", "Data 360 等 年增（固定匯率）、10-Q 企業合併附註"), ("槓桿與回購", "部分", "ASR 已結算（再交付 30M 股）；非流動債務 39.3B 的利息以 oth_run 假設", "非流動債務、利息費用、股數")]
 for i, rk in enumerate(risks, 25):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
 Rm.cell(31, 1, "工作表：README、In、Q、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
@@ -760,7 +945,7 @@ mp = [("Seg", "gs、pu、rho_A／B／C、gt0_A／B／C、dp_A／B／C、agent27�
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1（2026-11-16）首版；未做事前驗證；v0.2.3（2026-11-17）依工作單 G8 只改文字；v0.3（2026-12-03）工作單 G14：市場輸入改讀資料檔並換到 " + PXC["date"] + "（現價、rf、同業 P／S）、相對倍數 rel_mult 由方法 v1 改 v2（0.725→" + "%.3f" % RM["geo_base"] + "）、終值折現年數量測後不改（本來就是最後一個預測年度年底）；Q3 FY27 實績未滾入（讀不到原文）。拆解見資料夾 README.md。"
+Rm["A39"] = "版本沿革：v0.4（2026-12-03）工作單 G15：滾入 Q3 FY27 財報實績（前三季實績加 Q4 季節性假設、費用率基準前三季、資產負債表 2026-10-31、ASR 最終結算股數、併購假設改為 Q4 增量），市場輸入維持 2026-12-02 財報公布前資料檔，拆解見資料夾 README.md；v0.1（2026-11-16）首版；未做事前驗證；v0.2.3（2026-11-17）依工作單 G8 只改文字；v0.3（2026-12-03）工作單 G14：市場輸入改讀資料檔並換到 " + PXC["date"] + "（現價、rf、同業 P／S）、相對倍數 rel_mult 由方法 v1 改 v2（0.725→" + "%.3f" % RM["geo_base"] + "）、終值折現年數量測後不改（本來就是最後一個預測年度年底）；Q3 FY27 實績當時未滾入（讀不到原文），本版（v0.4）補做。"
 
 # ---------------------------------------------------------------- 樣式與輸出
 for ws_ in wb.worksheets:
@@ -769,6 +954,23 @@ for ws_ in wb.worksheets:
 wb["In"].column_dimensions["B"].width = 60; wb["In"].column_dimensions["H"].width = 70
 for name, rng in (("PL_hdr", "PL!$C$5:$K$5"),):
     wb.defined_names[name] = DefinedName(name, attr_text=rng)
+# 公式內字串常值不得超過 255 字元（G11-8）：超過 200 字元者切成以 & 串接的片段
+import re
+_LIT = re.compile(r'"((?:[^"]|"")*)"')
+def _split_lit(m):
+    t = m.group(1)
+    if len(t) <= 200: return m.group(0)
+    parts = []
+    while t:
+        cut = min(len(t), 180)
+        while cut < len(t) and t[cut - 1] == '"' : cut += 1   # 不切在跳脫的雙引號中間
+        parts.append(t[:cut]); t = t[cut:]
+    return "&".join('"' + x + '"' for x in parts)
+for ws_ in wb.worksheets:
+    for row_ in ws_.iter_rows():
+        for c_ in row_:
+            if isinstance(c_.value, str) and c_.value.startswith("=") and len(c_.value) > 200:
+                c_.value = _LIT.sub(_split_lit, c_.value)
 wb.save(OUT)
 rowmap = {"IR": IR, "SR": SR, "PR": PR, "STR": STR, "SPR": SPR, "VR": VR, "DR": DR, "RV": RV, "RCR": RCR, "CK": CK, "QR": QR, "SE_ROWS": SE_ROWS, "SE_END": SE_END, "SCN_H": SCN_H, "SCN_ROWS": SCN_ROWS,
           "BUILD_ID": BUILD_ID, "FP": fp, "HDR_R": hdr_r}
