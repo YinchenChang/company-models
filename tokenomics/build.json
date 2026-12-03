@@ -1,9 +1,9 @@
 {
- "version": "v22.0",
- "excel": "20261105_Tokenomics_v22.0.xlsx",
+ "version": "v22.1",
+ "excel": "20261203_Tokenomics_v22.1.xlsx",
  "date": "2026-12-03",
- "head": "3aa3782",
- "master": "3aa3782",
+ "head": "72b6f00",
+ "master": "72b6f00",
  "on_master": true,
  "pages": [
   {
@@ -62,5 +62,5 @@
    "file": "governance.html"
   }
  ],
- "trend": "20261203_Tokenomics_Trend_v22.0-t1.xlsx"
+ "trend": "20261203_Tokenomics_Trend_v22.1-t1.xlsx"
 }
