@@ -289,9 +289,9 @@ inp("g_tv", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 規格第 
 inp("ronic_sp", "RONIC − WACC（基準 0＝新投資價值中性）", "%", None, 0.0, 0.05, "Assumed", "DCF 規格第 3 節預設 RONIC＝WACC", "高＝+5 百分點", judg=True)
 inp("sbc_add", "DCF 加回股票薪酬（稅後；0＝不加回，預設）", "x", None, 0, 1, "Assumed", "DCF 規格第 1 節預設不加回", "加回只作敏感度", judg=True)
 inp("w_dcf", "DCF 權重（Comparable＝1−本值）", "%", 0.3, 0.5, 0.7, "Assumed", "原則第 4 節預設各半", "", judg=True)
-inp("ps_db", "同業 P/S 取值開關（0＝2026-12-02 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）", "0/1", None, 0, 1, "Assumed", "G7：主腿預設用現價日同業 P/S", "Sens 高案＝資料庫最近一季中位（v0.2 的值）")
+inp("ps_db", "同業 P/S 取值開關（0＝" + _PXD["date"] + " 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）", "0/1", None, 0, 1, "Assumed", "G7：主腿預設用現價日同業 P/S", "Sens 高案＝資料庫最近一季中位（v0.2 的值）")
 inp("rel_m", "Comparable 相對倍數（本公司 ÷ 同業中位；近 20 財季 PS 與 PSG 相對值幾何平均）", "x", RELJ["sens"]["low"], RELJ["geo_base"], RELJ["sens"]["high"], "Derived", "software_ai/data/relmult_hist/out/datadog.json（方法 v2，建置時直接讀共用檔）：geo_base；base_source＝" + RELJ["base_source"], "低／高＝該檔 sens.low／sens.high；Sens 另有 ps_only（PS 讀數）與 psg_only（PSG 讀數）兩案；divergence_gt_30pct 為否，PS 與 PSG 兩讀數相近；近似說明：本模型 Comparable 為 P/S 與 P/E 兩腿，以 PS／PSG 相對值近似套用於 P/E 腿", judg=True)
-sec("F. 同業倍數（P/S 主腿讀共用檔 2026-12-02；Forward P/E 對照列為 stockanalysis 2026-11-06／11-13，逾期；逾期標示見 Val 0.6）")
+sec("F. 同業倍數（P/S 主腿讀共用檔 " + _PXD["date"] + "；Forward P/E 對照列為 stockanalysis 2026-11-06／11-13，逾期；逾期標示見 Val 0.6）")
 PEER = [("snow", "Snowflake（SNOW）", "2026-11-13"), ("net", "Cloudflare（NET）", "2026-11-13"), ("mdb", "MongoDB（MDB）", "2026-11-06"), ("dt", "Dynatrace（DT）", "2026-11-06"), ("estc", "Elastic（ESTC）", "2026-11-06")]  # 第三欄＝Forward P/E（對照列）的資料日，P/S 主腿價格日讀共用檔
 for k, nm, dt in PEER:
     inp(f"pm_ps_{k}", f"{nm} P/S（{RELN['as_of']} 現價；Comparable 主腿）", "x", None, RELN["peers"][k]["ps"], None, "Interested-party", RELN["source"] + f"；價格日 {RELN['peers'][k]['date']}", "股權口徑：市值÷最新 TTM 營收（G7）；價格日與現價日相差超過 2 個交易日者於 Val 0.6 標逾期（本版五家皆同日，TTM 營收期間見共用檔 peer_fundamentals）", inc=INC_DATA)

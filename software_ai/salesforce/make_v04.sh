@@ -11,7 +11,8 @@ export LO_PROFILE="${LO_PROFILE:-$WD/lo}"   # LibreOffice 設定檔路徑（多�
 S=software_ai/salesforce/data/sens_v04_20261203.json; K=software_ai/salesforce/data/kreq_v04.json; IMP=software_ai/salesforce/data/impact_v04.json
 OUT=software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx
 V03=software_ai/salesforce/dist/_待刪除/20261203_Salesforce個股模型_v0.3.xlsx
-python3 software_ai/salesforce/impact_v04.py "$WD/impact" "$IMP" "$V03"
+# 每週換價（WEEKLY_PX=1）時不重跑：影響拆解是 v0.4 建置當時（2026-12-02 市場輸入）的紀錄，沿用已提交的 json
+[ "${WEEKLY_PX:-0}" = 1 ] || python3 software_ai/salesforce/impact_v04.py "$WD/impact" "$IMP" "$V03"
 python3 - "$IMP" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1], encoding="utf-8"))

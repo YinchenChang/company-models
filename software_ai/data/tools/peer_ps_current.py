@@ -74,13 +74,17 @@ def main_company(date, name):
             if t in D and x["ps"] is not None and x["date"] > D[t]["date"]:
                 D[t] = dict(x, from_file=p)
     tk, groups = RH.COMPANIES[name]
+    # 2026-12-03（每週換價）：基準日取本公司自己的價格日。各市場休市日不同時，同一份收盤檔內各代號的價格日可能差一天；
+    # 以本公司價格日為準，只有價格日「早於」基準日的同業才算逾期（較新的不算）。各代號價格日相同時與原做法結果相同。
+    if tk in D and D[tk].get("date"):
+        target = D[tk]["date"]
     db = db_last_median(name)
     co = dict(ticker=tk, own_ps=D.get(tk, {}).get("ps"), groups={})
     for g, plist in groups.items():
         used = [(t, D[t]) for t in plist if t in D and D[t]["ps"] is not None]
         miss = [t for t in plist if t not in D or D[t]["ps"] is None]
         vals = [x["ps"] for _, x in used]
-        stale = [f"{t}({x['date']})" for t, x in used if x["date"] != target]
+        stale = [f"{t}({x['date']})" for t, x in used if x["date"] < target]
         m = st.median(vals) if len(vals) >= MIN_PEERS else None
         dbm = db.get(g)
         co["groups"][g] = dict(peer_median_ps=m, n_peers=len(vals), n_listed=len(plist), missing=miss,

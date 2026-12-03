@@ -24,8 +24,8 @@ import importlib.util
 _px_p = os.path.join(HERE, "..", "data", "tools", "px.py")
 _px_s = importlib.util.spec_from_file_location("swai_px", _px_p); PX = importlib.util.module_from_spec(_px_s); _px_s.loader.exec_module(PX)
 PXC = PX.close("SNOW"); PXRF = PX.rf("US")
-PS_DATE = "20261202" if F_MKT else "20261113"
-_pp = "peer_ps_20261202_snowflake.json" if F_MKT else "peer_ps_20261113.json"
+PS_DATE = PX.DATE if F_MKT else "20261113"            # 現行＝最新一份資料檔（每週換價時自動跟到）
+_pp = f"peer_ps_{PX.DATE}_snowflake.json" if F_MKT else "peer_ps_20261113.json"
 PPJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out", _pp), encoding="utf-8"))
 PPS = PPJ["companies"]["snowflake"]; PPG = PPS["groups"]["all"]
 RMJ = json.load(open(os.path.join(HERE, "../data/relmult_hist/out/snowflake.json"), encoding="utf-8"))

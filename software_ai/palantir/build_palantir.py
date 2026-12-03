@@ -23,7 +23,7 @@ VER = "v0.3"; VDATE = "2026-12-03"
 PXD = datetime.datetime.strptime(PX_DATE, "%Y-%m-%d")      # 現價日＝closes 檔價格日（G14：讀 software_ai/data/px/）
 def _build_id():
     h = hashlib.sha256()
-    for fn in ["build_palantir.py", "data/facts_palantir.py", f"../data/relmult_hist/out/{PSF}", "../data/relmult_hist/peer_ps.d/20261202/palantir.csv", f"../data/px/{PX_FILE}", f"../data/{RF_FILE}", "../data/tools/px.py", "data/tokenomics_snapshot_v22.0.json", "../data/relmult_hist/out/palantir.json"] + [f"../data/relmult_hist/{_t}.csv" for _t in PSL]:
+    for fn in ["build_palantir.py", "data/facts_palantir.py", f"../data/relmult_hist/out/{PSF}", f"../data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv", f"../data/px/{PX_FILE}", f"../data/{RF_FILE}", "../data/tools/px.py", "data/tokenomics_snapshot_v22.0.json", "../data/relmult_hist/out/palantir.json"] + [f"../data/relmult_hist/{_t}.csv" for _t in PSL]:
         h.update(fn.encode()); h.update(open(os.path.join(HERE, fn), "rb").read())
     return f"palantir-{VER}-{h.hexdigest()[:10]}"
 BUILD_ID = _build_id()
@@ -85,7 +85,7 @@ def inp(key, label, unit, lo, base, hi, tag, src, note="", inc="", fmt=None):
 def qv(i): return V(i)
 pct = "0.0%"
 sec(f"A. 日期、現價、股數與資產負債（評價日 2026-09-30；現價日 {PX_DATE}）")
-inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, datetime.datetime(2026, 12, 3), None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/20261202/palantir.csv 擷取日 2026-12-03；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
+inp("data_date", "資料截止日（本版最晚一筆輸入：同業現價 P/S 與收盤檔的擷取日）", "日期", None, datetime.datetime(2026, 12, 3), None, "Derived", f"software_ai/data/relmult_hist/peer_ps.d/{PX.DATE}/palantir.csv（v0.3 建置時為 20261202，擷取日 2026-12-03）；palantir.json（方法 v2）generated 2026-11-30；財報原文截至 2026-11-03 的 10-Q（截至 2026-12-02 無更新的季度實績）", "原則第 41 條：README 首列分列資料截止日、成品日、股價基準日", fmt="yyyy-mm-dd")
 inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", f"同 px 列來源（{PX_DATE} 收盤；讀 {PX_FILE}）", "原則第 26 條：目標時點＝本值＋12 個月；成品日 2026-12-03 比現價日晚 1 天，未逾 2 個交易日門檻", fmt="yyyy-mm-dd")
 inp("val_date", "評價日（最近一季資產負債表日）", "日期", None, datetime.datetime(2026, 9, 30), None, "Verified", "Palantir 2026Q3 10-Q 資產負債表日", "評價日早於現價日本身不改；DCF 折現期間自評價日起、持有期間自現價日起（Val 頁並列）", fmt="yyyy-mm-dd")
 INS.append(("tpdate",))
@@ -175,7 +175,7 @@ inp("rel_g_ref", "對照：政府分組 geo_base（不進模型）", "x", None, 
 inp("gcap", "成長比值上限（分部成長 ÷ 同業成長 超過者夾到此值）", "x", 2, 3, 99, "Assumed", "判斷：避免與低成長同業比時倍數失控；原則第 38 條：觸及夾值時 Val 揭露原始值與夾值，Sens 高值 99＝不夾值", fmt="0.0")
 cm_peers = [p for p in PEERS if p[2] == "商業"]; gv_peers = [p for p in PEERS if p[2] == "政府"]
 for p in cm_peers + gv_peers:
-    inp(f"pm_{p[0].lower()}", f"{p[1]}（{p[0]}）P/S（市值÷TTM 營收；{p[2]}同業；{PSF}，價格日 {PS13[p[0]][0]}，TTM 營收季末 {PS_TTMQ[p[0]]}）", "x", None, V(f"peer.{p[0]}.ps13"), None, "Derived", f"software_ai/data/relmult_hist/out/{PSF} groups.all.peers.{p[0]}（價格日 {PS13[p[0]][0]}，基準日 2026-12-02；來源檔 peer_ps.d/20261202/palantir.csv）", f"G7／G14：同業 P/S 取現價日（{PX_DATE}）口徑；價格日非現價日者於 Recon 第 5 節標逾期；資料庫最近一季值列 Sens 案", fmt="0.00")
+    inp(f"pm_{p[0].lower()}", f"{p[1]}（{p[0]}）P/S（市值÷TTM 營收；{p[2]}同業；{PSF}，價格日 {PS13[p[0]][0]}，TTM 營收季末 {PS_TTMQ[p[0]]}）", "x", None, V(f"peer.{p[0]}.ps13"), None, "Derived", f"software_ai/data/relmult_hist/out/{PSF} groups.all.peers.{p[0]}（價格日 {PS13[p[0]][0]}，基準日 {PX_DATE}；來源檔 peer_ps.d/{PX.DATE}/palantir.csv）", f"G7／G14：同業 P/S 取現價日（{PX_DATE}）口徑；價格日非現價日者於 Recon 第 5 節標逾期；資料庫最近一季值列 Sens 案", fmt="0.00")
 for p in cm_peers + gv_peers:
     inp(f"pg_{p[0].lower()}", f"{p[1]}（{p[0]}）賣方 3 年營收成長預測", "%", None, round(p[4] / 100, 4), None, "Interested-party", f"{p[6]}（頁面更新 {p[5]}）", "賣方預測", "賣方預測；投行業務關係", fmt=pct)
 sec("H. 市場共識與同業對照（只作對照；不進模型）")

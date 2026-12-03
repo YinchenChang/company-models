@@ -1,0 +1,218 @@
+# AI軟體應用（software_ai/）每週換價：30 家個股模型依最新收盤重建。
+# 與 weekly-px（硬體供應鏈）分開：software_ai 的模型在建置時讀 software_ai/data/ 下最新一份資料檔（工作單 G14），
+# 所以這裡只要「產生新一份資料檔 → 各家照自己的 make 腳本重建 → 地圖重抽 → 獨立核對」，不用換價清單與掛鉤。
+# 說明：software_ai/data/tools/weekly/README.md。全部在 GitHub Actions 標準 runner，不用 AI、不用 API 額度。
+# 一家建置或核對不過只隔離那一家（沿用上週成品）；隔離超過一成才整週停下。
+# 觸發：
+#   schedule            每週六 08:47（台北）；模式 fetch
+#   workflow_dispatch   手動；可指定迄日、是否推 main
+#   push 到 claude/swai-weekly-px*（且 dryrun.txt 有變動） 試跑：模式寫在 software_ai/data/tools/weekly/dryrun.txt，絕不推 main
+name: swai-weekly-px
+on:
+  schedule:
+    - cron: '47 0 * * 6'
+  workflow_dispatch:
+    inputs:
+      end:
+        description: '收盤迄日（YYYY-MM-DD，空白＝昨天）'
+        required: false
+      publish:
+        description: '核對通過後推 main（yes／no）'
+        required: false
+        default: 'yes'
+  push:
+    branches: ['claude/swai-weekly-px*']
+    paths: ['software_ai/data/tools/weekly/dryrun.txt']
+permissions:
+  contents: write
+concurrency:
+  group: swai-weekly-px-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      slugs: ${{ steps.t.outputs.slugs }}
+      mode: ${{ steps.m.outputs.mode }}
+      go: ${{ steps.p.outputs.go }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        name: 模式
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            read -r MODE A1 A2 REST < software_ai/data/tools/weekly/dryrun.txt || true   # 第 4 欄起是備註
+          else
+            MODE=fetch; A1="${{ github.event.inputs.end }}"; A2=""
+            if [ -z "$A1" ] && [ "${{ github.event_name }}" = "schedule" ]; then A1=$(date -u -d yesterday +%F); fi
+          fi
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "a1=$A1" >> "$GITHUB_OUTPUT"; echo "a2=$A2" >> "$GITHUB_OUTPUT"
+          echo "模式 $MODE $A1 $A2"
+      - id: t
+        name: 建置目標
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          T = json.load(open("software_ai/data/tools/weekly/targets.json", encoding="utf-8"))["targets"]
+          print("slugs=" + json.dumps(sorted(T)))
+          PY
+      - id: p
+        name: 產生新一份市場輸入
+        run: |
+          set +e
+          case "${{ steps.m.outputs.mode }}" in
+            identity) echo "沿用現有資料檔（重現性試跑）"; rc=0 ;;
+            synthetic) python3 software_ai/data/tools/weekly/new_px_date.py --synthetic "${{ steps.m.outputs.a1 }}" --date "${{ steps.m.outputs.a2 }}"; rc=$? ;;
+            fetch) pip install -q yfinance
+                   python3 -u software_ai/data/tools/weekly/new_px_date.py --fetch ${{ steps.m.outputs.a1 && format('--end {0}', steps.m.outputs.a1) || '' }} --run "${{ github.run_id }}"; rc=$? ;;
+            *) echo "未知模式"; rc=2 ;;
+          esac
+          set -e
+          if [ "$rc" -eq 3 ]; then echo "go=no" >> "$GITHUB_OUTPUT"; echo "::notice::收盤沒有比前一份新，本次不重建"; exit 0; fi
+          test "$rc" -eq 0
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+          q=$(ls software_ai/data/px/weekly_quarantine_*.csv 2>/dev/null | sort | tail -1)
+          if [ -n "$q" ] && [ "$(tail -n +2 "$q" | wc -l)" -gt 0 ]; then echo "::warning::本週隔離代號：$(tail -n +2 "$q" | cut -d, -f1 | tr '\n' ' ')"; fi
+          mkdir -p /tmp/out
+          { git ls-files -m -d -o --exclude-standard -z -- software_ai/data; } > /tmp/out/list0
+          git ls-files -d -z -- software_ai/data | tr '\0' '\n' > /tmp/out/deleted.txt
+          git ls-files -m -o --exclude-standard -z -- software_ai/data | tar czf /tmp/out/data.tgz --null -T -
+      - uses: actions/upload-artifact@v4
+        if: steps.p.outputs.go == 'yes'
+        with:
+          name: prices
+          path: /tmp/out/
+  build:
+    needs: prices
+    if: needs.prices.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJson(needs.prices.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: /tmp/prices
+      - name: 套用新資料檔
+        run: |
+          tar xzf /tmp/prices/data.tgz
+          while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < /tmp/prices/deleted.txt
+      - name: 安裝
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
+          git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
+      - name: 重建 ${{ matrix.slug }}
+        env:
+          TOKENOMICS_DIR: /tmp/tokenomics
+          JOBS: '1'   # 部分建置腳本在指定 LibreOffice 設定檔時只允許並行 1
+        run: |
+          S=${{ matrix.slug }}; mkdir -p /tmp/out
+          git -c core.quotepath=false ls-files "software_ai/$S/dist/*.xlsx" | grep -v '_待刪除' | head -1 > /tmp/out/xlsx_path.txt
+          X=$(cat /tmp/out/xlsx_path.txt); git show "HEAD:$X" > /tmp/old.xlsx
+          set +e
+          rc=0
+          # 上游公司先以同一份資料檔重建（只為了讓本家讀到換價後的上游成品；上游自己的成品由它自己的 job 交付）
+          for U in $(python3 -c "import json,sys;print(' '.join(json.load(open('software_ai/data/tools/weekly/targets.json',encoding='utf-8'))['targets'][sys.argv[1]].get('pre',[])))" "$S"); do
+            bash software_ai/data/tools/weekly/run_one.sh "$U" /tmp/swai_wpx | tee -a /tmp/out/run.txt; [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+          done
+          if [ "$rc" -eq 0 ]; then bash software_ai/data/tools/weekly/run_one.sh "$S" /tmp/swai_wpx | tee -a /tmp/out/run.txt; rc=${PIPESTATUS[0]}; fi
+          set -e
+          cp "/tmp/swai_wpx/$S/build.log" /tmp/out/build.log || true
+          if [ "$rc" -ne 0 ]; then echo FAIL > /tmp/out/status.txt; else echo OK > /tmp/out/status.txt; fi
+          if [ "$rc" -eq 0 ]; then HL=$(python3 -c "import json,sys;ms=json.load(open('software_ai/map/data/models_extract.json',encoding='utf-8'))['models'];ms=ms.values() if isinstance(ms,dict) else ms;m=[x for x in ms if x['folder']==sys.argv[1]][0];print(','.join(str((m.get(k) or {}).get('value')) for k in ('price','dcf','comp','tp','upside')))" "$S"); python3 software_ai/data/tools/weekly/px_diff.py /tmp/old.xlsx "$X" --headline "$HL" --json /tmp/out/px_diff.json | tee /tmp/out/px_diff.txt; fi
+          git ls-files -m -o --exclude-standard -z -- "software_ai/$S" | tar czf /tmp/out/files.tgz --null -T -
+          # 這一家（與它的上游）以外不應有任何變動（資料檔除外）
+          git status --porcelain -- . ":!software_ai/$S" ':!software_ai/data' | tee /tmp/out/outside.txt
+          test "$rc" -eq 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: slug-${{ matrix.slug }}
+          path: /tmp/out/
+  collect:
+    needs: [prices, build]
+    if: always() && needs.prices.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/art
+      - name: 安裝
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
+      - name: 套用各家成品（失敗者沿用上週）
+        run: |
+          cp software_ai/map/data/models_extract.json /tmp/old_extract.json
+          tar xzf /tmp/art/prices/data.tgz
+          while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < /tmp/art/prices/deleted.txt
+          : > /tmp/failed.txt
+          for S in $(python3 -c "import json;print(' '.join(sorted(json.load(open('software_ai/data/tools/weekly/targets.json',encoding='utf-8'))['targets'])))"); do
+            if [ "$(cat /tmp/art/slug-$S/status.txt 2>/dev/null)" = OK ]; then tar xzf "/tmp/art/slug-$S/files.tgz"; else echo "$S" >> /tmp/failed.txt; echo "::warning::$S 建置未過，沿用上週成品"; fi
+          done
+          echo "建置未過：$(tr '\n' ' ' < /tmp/failed.txt)"
+      - name: 地圖重抽與獨立核對
+        run: |
+          mapbuild() { python3 software_ai/map/build_position.py && python3 software_ai/map/extract_models.py && python3 software_ai/map/build_html.py && python3 software_ai/map/check_map.py; }
+          mapbuild
+          SKIP=$(paste -sd, /tmp/failed.txt)
+          set +e
+          python3 software_ai/data/tools/weekly/verify.py --old /tmp/old_extract.json --json /tmp/verify.json ${SKIP:+--skip $SKIP} > /tmp/verify1.md; rc=$?
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            # 核對未過的家：還原成上週成品，重抽地圖，再核對其餘各家（必須全過）
+            python3 -c "import json;print('\n'.join(k for k,v in json.load(open('/tmp/verify.json'))['results'].items() if not v['ok']))" > /tmp/vfail.txt
+            cat /tmp/verify1.md
+            while IFS= read -r S; do [ -n "$S" ] || continue; echo "::warning::$S 核對未過，沿用上週成品"; git checkout -q -- "software_ai/$S"; git clean -fdq -- "software_ai/$S"; echo "$S" >> /tmp/failed.txt; done < /tmp/vfail.txt
+            mapbuild
+            SKIP=$(paste -sd, /tmp/failed.txt)
+            python3 software_ai/data/tools/weekly/verify.py --old /tmp/old_extract.json --json /tmp/verify.json --skip "$SKIP" > /tmp/verify1.md
+          fi
+          D=$(ls software_ai/data/px/closes_*.csv | sort | tail -1 | sed -E 's/.*closes_([0-9]{8}).csv/\1/')
+          R=software_ai/data/px/weekly_report_$D.md
+          { cat /tmp/verify1.md; echo; echo "## 沿用上週成品（建置或核對未過）"; echo; if [ -s /tmp/failed.txt ]; then sed 's/^/- /' /tmp/failed.txt; else echo "無"; fi
+            echo; echo "## 隔離的代號（沿用前一份收盤）"; echo; q=software_ai/data/px/weekly_quarantine_$D.csv; if [ -f "$q" ] && [ "$(tail -n +2 "$q" | wc -l)" -gt 0 ]; then tail -n +2 "$q" | sed 's/^/- /'; else echo "無"; fi
+            echo; echo "## 換價後仍含舊數字的文字格（候選；多為版本沿革）"; echo
+            for d in /tmp/art/slug-*; do S=${d##*/slug-}; [ -f "$d/px_diff.json" ] && python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(f'- {sys.argv[2]}：數值有變 {r[\"numeric_changed\"]} 格、候選 {len(r[\"stale_text_candidates\"])} 格')" "$d/px_diff.json" "$S"; done; } > "$R"
+          cat "$R" >> "$GITHUB_STEP_SUMMARY"
+          n=$(wc -l < /tmp/failed.txt); echo "沿用上週 $n 家"
+          # 超過一成（3 家以上）沿用上週：屬系統性問題，本週不推 main
+          if [ "$n" -gt 3 ]; then echo "systemic=yes" >> "$GITHUB_ENV"; echo "::error::沿用上週成品 $n 家，超過一成，本週不推 main"; fi
+          git status --porcelain | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result
+          path: |
+            /tmp/verify.json
+            /tmp/verify1.md
+            /tmp/failed.txt
+            software_ai/data/px/weekly_report_*.md
+            software_ai/map/data/models_extract.json
+      - name: 推分支與 main
+        if: needs.prices.outputs.mode == 'fetch' && github.event_name != 'push'
+        run: |
+          d=$(date -u +%Y%m%d)-${{ github.run_id }}
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "weekly-px-swai/$d"
+          git add -A -- software_ai
+          git commit -m "software_ai 每週換價 ${d%%-*}：收盤檔 $(ls software_ai/data/px/closes_*.csv | sort | tail -1 | sed -E 's/.*closes_([0-9]{8}).csv/\1/')（software_ai/data/tools/weekly）" || { echo "無變動"; exit 0; }
+          git push origin "weekly-px-swai/$d"
+          if [ "${{ github.event.inputs.publish || 'yes' }}" = "yes" ] && [ "${systemic:-no}" != "yes" ]; then
+            git fetch origin main --depth=50
+            git rebase origin/main
+            git push origin "HEAD:main"
+          fi
+          # AI 軟體地圖的對外發布不在這裡做：30 家版尚未首次發布（需專案負責人點名）；首次發布後再接上自動發布。
+          test "${systemic:-no}" != "yes"

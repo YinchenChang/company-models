@@ -1,0 +1,128 @@
+{
+ "說明": "每週換價的建置目標。make＝該公司資料夾內的建置腳本；code＝data/px/closes_<日期>.csv 的代號；pre＝建置前要先以同一份資料檔重建的上游公司（Zscaler 讀 CrowdStrike 現行成品的目標價）。模型改版換腳本名稱時改這裡。",
+ "targets": {
+  "accenture": {
+   "make": "make_v03.sh",
+   "code": "ACN"
+  },
+  "adobe": {
+   "make": "make_v02.sh",
+   "code": "ADBE"
+  },
+  "applovin": {
+   "make": "make_v03.sh",
+   "code": "APP"
+  },
+  "capcom": {
+   "make": "make_v02.sh",
+   "code": "CAPCOM"
+  },
+  "cloudflare": {
+   "make": "make_v03.sh",
+   "code": "NET"
+  },
+  "cognizant": {
+   "make": "make_v02.sh",
+   "code": "CTSH"
+  },
+  "crowdstrike": {
+   "make": "make_crowdstrike.sh",
+   "code": "CRWD"
+  },
+  "cyberagent": {
+   "make": "make_cyberagent.sh",
+   "code": "CYBERAGENT"
+  },
+  "datadog": {
+   "make": "make_datadog.sh",
+   "code": "DDOG"
+  },
+  "fortinet": {
+   "make": "make_fortinet.sh",
+   "code": "FTNT"
+  },
+  "fujitsu": {
+   "make": "make_v03.sh",
+   "code": "FUJITSU"
+  },
+  "hubspot": {
+   "make": "make_v03.sh",
+   "code": "HUBS"
+  },
+  "kakao": {
+   "make": "make_kakao.sh",
+   "code": "KAKAO"
+  },
+  "kuaishou": {
+   "make": "make_v02.sh",
+   "code": "KUAISHOU"
+  },
+  "lycorp": {
+   "make": "make_lycorp.sh",
+   "code": "LYCORP"
+  },
+  "mongodb": {
+   "make": "make_v02.sh",
+   "code": "MDB"
+  },
+  "naver": {
+   "make": "make_naver.sh",
+   "code": "NAVER"
+  },
+  "nec": {
+   "make": "make_v02.sh",
+   "code": "NEC"
+  },
+  "nri": {
+   "make": "make_nri.sh",
+   "code": "NRI"
+  },
+  "palantir": {
+   "make": "make_v03.sh",
+   "code": "PLTR"
+  },
+  "paloalto": {
+   "make": "make_paloalto.sh",
+   "code": "PANW"
+  },
+  "recruit": {
+   "make": "make_recruit.sh",
+   "code": "RECRUIT"
+  },
+  "salesforce": {
+   "make": "make_v04.sh",
+   "code": "CRM"
+  },
+  "samsungsds": {
+   "make": "make_v02.sh",
+   "code": "SAMSUNGSDS"
+  },
+  "sap": {
+   "make": "make_v02.sh",
+   "code": "SAP"
+  },
+  "servicenow": {
+   "make": "make_v02.sh",
+   "code": "NOW"
+  },
+  "snowflake": {
+   "make": "make_v03.sh",
+   "code": "SNOW"
+  },
+  "thomsonreuters": {
+   "make": "make_v02.sh",
+   "code": "TRI"
+  },
+  "trendmicro": {
+   "make": "make_v03.sh",
+   "code": "TRENDMICRO"
+  },
+  "zscaler": {
+   "make": "make_zscaler.sh",
+   "code": "ZS",
+   "pre": [
+    "crowdstrike"
+   ]
+  }
+ }
+}
