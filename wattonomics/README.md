@@ -55,9 +55,10 @@ Gap 頁敏感度（lag_bldg、ai_sh 低／高；只在暫存目錄改輸入格�
 - **固定做法**：
   - 圖上每一點只有三種來路：直接抄一個基準儲存格；直接抄或加總種子檔登錄的公司模型儲存格；為與季度實績同軸，把基準曆年值加總後 ÷ 4（標 Derived，備註以「算式：」開頭）。不另算成長率或比值；圖卡讀數是 Trend 表某一點的值。
   - 來源欄可機器讀回：`檔名｜名稱 WIF_…｜工作表!儲存格` 或 `檔名｜工作表!儲存格`，多格以「；」分隔。
-  - 性質：活頁簿 Deploy、Gap、Spend 頁整列為基準，圖上一律畫基準（虛線、淡色虛框），2024–2025 也不當實績（市場 GW 來自站點觀測與第三方推估，不是公司公布值）。W3 的季度財報值與 W4 的已結束期間籌資比為實績。本輪不畫第三方參照。
+  - 性質：活頁簿 Deploy、Gap、Spend 頁整列為基準，圖上一律畫基準（虛線、淡色虛框），2024–2025 也不當實績（市場 GW 來自站點觀測與第三方推估，不是公司公布值）。W3 的季度財報與法說值為實績（合計點的標記取成分中最弱者）。W4 逐點回 FundRaw 查分子各採用列的標記：全為 Verified → 實績／Verified；只含 Verified 與由財報換算的 Derived → 實績／Derived；含 Interested-party 或媒體報導列 → 自揭／Interested-party（空心點），備註列出分子組成、F# 編號與標記。本輪不畫第三方參照。
+  - 輸出層無區間（規格第 3 節）：活頁簿沒有市場 GW、Gap、Spend 輸出層的低／高值，不在活頁簿外重算；不畫色帶，圖說寫明承重輸入是假設、未畫區間，各點備註列承重輸入與標記。
   - `WIF_Evidence_<yyyy>`（低／基準／高；2026–2030）是「該年新增 GW 有證據支撐的比例」，分母含主路徑年新增、覆蓋缺口與 W2，不是 GW 的區間，所以不畫成色帶；只寫進 W1 圖說與年新增各點的備註。圖說的定性描述由 `build_trend.py` 對基準值斷言，不符即停。
-  - W3 各家口徑與 CapexGW 曆年路徑相同（Microsoft 公司口徑含融資租賃、Alphabet 購置不動產與設備、Amazon 現金淨額、Meta 含融資租賃本金）；Oracle（財年季與曆季差一個月）、CoreWeave 與 Nebius（歷史頁只有 2026 年季度）未納入。
+  - W3 實績口徑：Microsoft 公司口徑含融資租賃、Alphabet 購置不動產與設備、Amazon 現金淨額、Meta 含融資租賃本金。與 CapexGW 曆年路徑相比，Alphabet、Amazon、Meta 各年同口徑；Microsoft 只有 2026 年起同口徑，路徑的 FY2024、FY2025 取 In Y2（現金 PP&E；CapexGW 第 14 列「Y2（代入）」），所以 2025 年以前兩線的差距是 Microsoft 口徑差。W2 的「當年尚需新融資」＝需要 − 營業現金流 − 推得融資租賃（`WIF_Gap_FinLeaseSrc_*`，圖上未畫）。W5 的自建發電不在 Tokenomics 內，用 Wattonomics 自有參數（self_sh、self_gw、self_px）。Oracle（財年季與曆季差一個月）、CoreWeave 與 Nebius（歷史頁只有 2026 年季度）未納入。
 - **更新流程**（基準升版、或每個財報季公司模型滾入新一季後）：
 ```bash
 python3 wattonomics/trend/build_trend.py --reseed     # 公司模型升版或新增一季時：由各公司模型 dist 內現行 xlsx 重抄種子檔（列位與標籤不符即停；新增一季要先在 build_trend.py 的 QUARTERS、SEED_MAP 加欄）
