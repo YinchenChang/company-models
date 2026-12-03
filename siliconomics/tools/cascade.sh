@@ -14,6 +14,7 @@ while IFS='|' read -r name cmd dist; do
   [ "$name" = siliconomics ] && continue
   $cmd "$B/raw/$name.xlsx" > /dev/null 2>"$B/$name.err" || { echo "BUILD_FAIL $name"; continue; }
   soffice ${LO_PROFILE:+-env:UserInstallation=$LO_PROFILE} --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$B/out" "$B/raw/$name.xlsx" >/dev/null 2>&1 || { echo "CALC_FAIL $name"; continue; }
+  python3 tools/model_governance/excel_names.py --fix "$B/out/$name.xlsx" > /dev/null || { echo "NAMES_FAIL $name"; continue; }   # Excel 不接受像儲存格位址的名稱（2026-12-03）
   ref=$(ls $dist/*.xlsx)
   if python3 tools/xlsx_diff.py "$B/out/$name.xlsx" "$ref" --tol 1e-9 --limit 400 > "$B/diff/$name.txt" 2>&1; then echo "SAME $name"
   else echo "CHANGED $name $(grep -m1 '差異' "$B/diff/$name.txt")"; cp "$B/out/$name.xlsx" "$ref"; fi
