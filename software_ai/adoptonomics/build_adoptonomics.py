@@ -444,7 +444,7 @@ r1, r2 = s.table("C. 錯配比依「端 × 計量」分格", ["端", "計量", "
 VQ = r1
 from openpyxl.worksheet.formula import ArrayFormula
 for k in range(4):
-    for col in (4, 5, 6):
+    for col in (4, 5, 6, 7):          # 第 7 欄 SUMPRODUCT 內含 IF(範圍)，Excel 須為陣列公式（Gemini G-S01 744-01）
         c = s.ws.cell(VQ + k, col)
         c.value = ArrayFormula(c.coordinate, c.value)
 s.note("讀法：大於 1 的集中在哪一格。token（端為混合）與不計錯配比的列不在本表。供給端沒有拆企業與消費，每格都是對同一個總供給比。")

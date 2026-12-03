@@ -221,6 +221,18 @@ for d in SRK:
             cand = [SWA / path, SWA / d["資料夾"] / path, SWA.parent / path]
             ok(any(c.exists() for c in cand), f"替代風險 {d['代號']} {k}：引用檔案存在（{path}）")
 
+# (4e) Excel 相容：IF 套用在範圍上的公式必須是陣列公式（否則 Excel 只取單格，結果與 LibreOffice 不同）
+import re as _re
+_wbf = wf
+_bad = []
+for _ws in _wbf:
+    for _row in _ws.iter_rows():
+        for _c in _row:
+            _v = _c.value
+            if isinstance(_v, str) and _v.startswith("=") and _re.search(r"(?<![A-Z])IF\((?:[^()]|\([^()]*\))*\$?[A-Z]{1,3}\$?\d+:\$?[A-Z]{1,3}\$?\d+", _v):
+                _bad.append(f"{_ws.title}!{_c.coordinate}")
+ok(not _bad, f"Excel 相容：IF 套用在範圍上的公式皆為陣列公式（違反 {_bad[:5]}）")
+
 # (5) 公開檔字樣
 ban = ["Andy", "玉山", "E.SUN"]
 hits = []
