@@ -92,3 +92,40 @@ Interface E 節有五組部署 GW 欄位。**每一組只有一種語義**；寫
 - 產生：`python3 siliconomics/tools/build_html.py <輸出.html>`（讀 `model/CURRENT`）；`markets/invest_map/publish_pages.sh` 發布時自動產生，不在 repo 另存 HTML。數字全部取自重算後的 xlsx，程式不做計算；每格 title 標註來源儲存格。
 - Siliconomics 升版合併後，重跑 `publish_pages.sh` 即更新線上版。
 
+## 趨勢帶（網頁開頭的 5 張趨勢圖）
+
+規格：`docs/plan/nomics趨勢圖規格.md`（共用畫圖、寫檔、檢查程式在 `tools/trend_charts/`）；同時適用 `docs/plan/高不確定性預估工作原則.md`：實績與本庫基準分開畫，找不到「這一期是實績」的依據就標基準。
+
+| 檔 | 用途 |
+|---|---|
+| `trend/build_trend.py` | 從現行基準活頁簿（`model/CURRENT`）與 `trend/seed_actuals.csv` 產生趨勢活頁簿，並寫 `trend/CURRENT`；`--verify` 逐點對回來源儲存格 |
+| `trend/seed_actuals.csv` | 實績點與出處（每列必有 repo 內的來源檔、工作表、儲存格；值與該儲存格不符即中止）。現有 7 列：NVIDIA 資料中心營收 FY26 Q1～FY27 Q3，取自 NVIDIA 個股模型 Q 頁第 5 列 |
+| `trend/<日期>_Siliconomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿（`Trend_Charts` 每張圖一列、`Trend` 每一點一列）；不含公式、不是基準，基準版號不因它而變 |
+| `trend/CURRENT` | 現行趨勢活頁簿檔名；`tools/build_html.py` 預設讀它 |
+
+五張圖：S1 加速器顆數與 GPU／ASIC 組成（P）｜S2 CoWoS、HBM 需求 ÷ 供給（P）｜S3 一般 DRAM、NAND 合約價指數（I）｜S4 NVIDIA 季度資料中心營收實績對層級隱含全年值 ÷ 4（A）｜S5 市場金額（A）。
+
+固定做法：
+
+- 圖上每一點只來自基準活頁簿的儲存格，或種子檔指向的 repo 內模型檔儲存格。「來源」欄是可重算的式子：`工作表!儲存格`、`工作表!儲存格 ÷ 4`（年度值平均分成四季）、`（儲存格＋…）× 儲存格`（平台顆數加總 × 基準係數）；後兩種標 Derived、備註寫算式。
+- `build_trend.py` 不放手打數字：讀數與圖說裡的數值都由儲存格值格式化而來。
+- 由公式推得的輸出標 Derived，承重輸入的標記與低／高區間寫在各點備註。基準活頁簿只有輸入層的低／高（In 頁 D、F 欄），沒有輸出層的低／高值，所以除了直接等於輸入的點（S5 的 2025 年 HBM 市場）以外沒有色帶。
+- S3 整條標基準：活頁簿沒有標示哪幾季是實績，而且指數是逐季連乘。日後 In 頁若加「實績截至」欄，再改 `build_trend.py` 依該欄切分。
+- S5 的 2025 年 HBM 市場是市場規模估計（Micron、Yole），標基準並畫 In 頁的低／高，不當實績；實績只收公司財報等已公布的數字。
+- 輸出層沒有低／高值時不在活頁簿外重算區間（規格第 3 節）：圖說寫明承重輸入是假設、未畫區間；讀數取自狀態未定的年份時，讀數說明標示該年狀態。
+- 讀數與圖說的數字一律用 `trend_svg.fmt` 格式化（四位有效數字）。
+- 圖卡的「內頁錨點」寫工作表名（例如 `#Units`），`build_html.py` 轉成對應分頁。
+
+更新流程：
+
+```bash
+# 基準升版（model/CURRENT 改指向新檔）時同一輪重產；NVIDIA 等公司公布新一季實績時，先在 seed_actuals.csv 加一列（指向已合併的模型檔儲存格）再重產
+python3 siliconomics/trend/build_trend.py --seq <序號>          # 檔名日期預設今天；同一基準版號下每重產一次序號加 1
+python3 tools/trend_charts/check_trend.py siliconomics/trend/<新檔>.xlsx   # 須 0 ERROR
+python3 siliconomics/trend/build_trend.py --verify              # 逐點對回基準活頁簿與其他模型檔；須「不符 0」
+python3 siliconomics/tools/build_html.py <輸出.html>            # 目視：五張圖卡在第一屏、文字不重疊、深色模式可讀
+```
+
+舊的趨勢活頁簿移到 `trend/_待刪除/`。發布前由未參與製作的代理逐點核對圖上數字與來源（規格第 5 節）。
+
+`tools/build_html.py` 的行為：預設讀 `trend/CURRENT`，檔不存在就不插入趨勢帶、不報錯；趨勢活頁簿有檢查 ERROR，或它記錄的基準活頁簿檔名不是本次建頁的 xlsx（基準已升版而趨勢活頁簿還沒重產），也不插入，並在 stderr 提示。`--trend <檔>` 指定趨勢活頁簿，`--no-trend` 不插入；不插入時輸出與加入趨勢帶之前逐位元組相同。

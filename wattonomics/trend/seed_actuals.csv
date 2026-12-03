@@ -1,0 +1,33 @@
+圖號,成分,期間,x,值,單位,性質,標記,檔案,工作表,儲存格,列標籤,欄標題,原標記,備註
+W3,Microsoft,2024Q4,2025.0,22.6,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,B43,資本支出（公司口徑：含融資租賃，法說值）,FY25Q2（～2024-12）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2025Q1,2025.25,21.4,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,C43,資本支出（公司口徑：含融資租賃，法說值）,FY25Q3（～2025-03）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2025Q2,2025.5,24.2,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,D43,資本支出（公司口徑：含融資租賃，法說值）,FY25Q4（～06）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2025Q3,2025.75,34.9,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,E43,資本支出（公司口徑：含融資租賃，法說值）,FY26Q1（～2025-09）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2025Q4,2026.0,37.5,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,F43,資本支出（公司口徑：含融資租賃，法說值）,FY26Q2（～12）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2026Q1,2026.25,31.9,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,G43,資本支出（公司口徑：含融資租賃，法說值）,FY26Q3（～2026-03）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2026Q2,2026.5,41,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,H43,資本支出（公司口徑：含融資租賃，法說值）,FY26Q4（～06）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Microsoft,2026Q3,2026.75,45.2,US$B,實績,Interested-party,microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx,Q,I43,資本支出（公司口徑：含融資租賃，法說值）,FY27Q1（～2026-09）,Interested-party,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2024Q4,2025.0,14.276,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,B46,資本支出（購置不動產與設備）,2024Q4,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2025Q1,2025.25,17.197,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,C46,資本支出（購置不動產與設備）,2025Q1,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2025Q2,2025.5,22.446,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,D46,資本支出（購置不動產與設備）,2025Q2,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2025Q3,2025.75,23.953,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,E46,資本支出（購置不動產與設備）,2025Q3,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2025Q4,2026.0,27.851,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,F46,資本支出（購置不動產與設備）,2025Q4,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2026Q1,2026.25,35.674,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,G46,資本支出（購置不動產與設備）,2026Q1,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2026Q2,2026.5,44.924,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,H46,資本支出（購置不動產與設備）,2026Q2,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Alphabet,2026Q3,2026.75,51.355,US$B,實績,Interested-party,alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx,Q,I46,資本支出（購置不動產與設備）,2026Q3,Verified（年）／Interested-party（季）,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2024Q4,2025.0,26.052,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,F48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2024Q4,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2025Q1,2025.25,24.255,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,G48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2025Q1,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2025Q2,2025.5,31.368,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,H48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2025Q2,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2025Q3,2025.75,34.228,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,I48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2025Q3,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2025Q4,2026.0,38.469,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,J48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2025Q4,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2026Q1,2026.25,43.234,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,K48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2026Q1,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2026Q2,2026.5,53.076,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,L48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2026Q2,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Amazon,2026Q3,2026.75,75.878,US$B,實績,Derived,amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx,Q,M48,資本支出（現金，淨額＝購置 − 出售及獎勵）,2026Q3,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2024Q4,2025.0,14.836,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,B40,資本支出（含融資租賃本金；公司口徑）,2024Q4,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2025Q1,2025.25,13.692,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,C40,資本支出（含融資租賃本金；公司口徑）,2025Q1,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2025Q2,2025.5,17.012,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,D40,資本支出（含融資租賃本金；公司口徑）,2025Q2,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2025Q3,2025.75,19.374,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,E40,資本支出（含融資租賃本金；公司口徑）,2025Q3,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2025Q4,2026.0,22.137,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,F40,資本支出（含融資租賃本金；公司口徑）,2025Q4,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2026Q1,2026.25,19.84,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,G40,資本支出（含融資租賃本金；公司口徑）,2026Q1,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2026Q2,2026.5,31.078,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,H40,資本支出（含融資租賃本金；公司口徑）,2026Q2,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出
+W3,Meta,2026Q3,2026.75,34.906,US$B,實績,Derived,meta/dist/20261121_Meta個股模型_v0.2.3.xlsx,Q,I40,資本支出（含融資租賃本金；公司口徑）,2026Q3,Derived,公司模型歷史頁（Q 頁）季度實績；值由 --reseed 從該儲存格抄出

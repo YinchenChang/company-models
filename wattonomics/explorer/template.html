@@ -87,6 +87,10 @@ th{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;c
 .gtip{position:fixed;pointer-events:none;z-index:20;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;font-size:.78rem;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;min-width:220px}
 .gtip .r{display:flex;justify-content:space-between;gap:14px}
 details.more{font-size:.85rem} details.more td:first-child{min-width:10em} details.more summary{cursor:pointer;color:var(--muted);font-weight:500}
+/* 趨勢帶：比 .wrap 寬（最多 1400px）以容納五張圖卡；底色跟頁面主題（--panel），不另用 prefers-color-scheme */
+#trend-band{min-width:0;max-width:none;margin:0 calc((100% - min(1400px,100vw - 32px))/2);padding:0;--tb-line:var(--rule);--tb-mut:var(--muted)}
+#trend-band h2{font-family:var(--f-display);font-size:1.55rem}
+#trend-band h3{font-family:var(--f-body);font-weight:700;letter-spacing:0}
 footer{display:grid;gap:6px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
 @media (prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
 </style>
@@ -98,6 +102,9 @@ footer{display:grid;gap:6px;font-size:.78rem;color:var(--muted);border-top:1px s
     <div class="eyebrow" id="verline" style="text-transform:none"></div>
     <p class="lede">誰在蓋多少 AI 算力、何時上線、花了多少錢、錢從哪裡來、最後流到哪些零件與機組。資料來自 Wattonomics Excel 的匯出檔；每個數字都可在 Excel 追到輸入與來源標記。本頁只列<b>基準</b>（一條路徑，不做情境）：上線時點＝公司公告時程＋已確認延遲；情境分析留給下游個股模型。</p>
   </header>
+
+  <!-- 趨勢帶（W1–W5）：build_page.py 以 tools/trend_charts/trend_svg.render_band 產生，資料只取自 wattonomics/trend/CURRENT 指向的趨勢活頁簿 -->
+  __TREND__
 
   <div class="bar" role="toolbar" aria-label="年份">
     <span class="chip ok">基準：公告時程＋已確認延遲</span>
