@@ -1,0 +1,8 @@
+圖號,序列,期間,x,值,單位,性質,標記,來源檔,工作表,儲存格,備註
+S4,NVIDIA 資料中心營收（公司季度實績）,FY26Q1,2025.3333,39.1,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,B5,2025-02～04；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY26Q2,2025.5833,41.1,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,C5,2025-05～07；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY26Q3,2025.8333,51.2,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,D5,2025-08～10；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY26Q4,2026.0833,62.3,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,E5,2025-11～2026-01；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY27Q1,2026.3333,75.2,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,G5,2026-02～04；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY27Q2,2026.5833,89,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,H5,2026-05～07；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5
+S4,NVIDIA 資料中心營收（公司季度實績）,FY27Q3,2026.8333,107.6,US$B／季,實績,Verified,nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx,Q,I5,2026-08～10；NVIDIA 8-K 新聞稿的 Data Center 營收（公司揭露，四捨五入到 0.1）；標記取該列 Q!L5，出處見 Q!M5、Q!N5

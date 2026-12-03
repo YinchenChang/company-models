@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Siliconomics 趨勢活頁簿產生器（網頁開頭趨勢帶的唯一資料來源）。
+
+規格：docs/plan/nomics趨勢圖規格.md；同時適用 docs/plan/高不確定性預估工作原則.md（實績與本庫基準分開畫）。
+
+用法：
+    python3 siliconomics/trend/build_trend.py                 # 產生趨勢活頁簿並更新 trend/CURRENT
+    python3 siliconomics/trend/build_trend.py --verify [檔]   # 逐點對回來源儲存格；不同即結束碼 1
+    選項：--date YYYYMMDD（檔名日期，預設今天）、--seq N（-t 序號，預設 1）、--out <路徑>
+
+資料規則（本程式強制）：
+  - 基準點只抄現行基準活頁簿（siliconomics/model/CURRENT）的重算值；「來源」欄寫成可重算的式子：
+        工作表!儲存格                                   直接抄
+        工作表!儲存格 ÷ 4                               年度值平均分成四季（標 Derived，備註寫算式）
+        （工作表!儲存格＋…）× 工作表!儲存格             儲存格加總後乘係數（標 Derived，備註寫算式）
+    --verify 以同一份式子從基準活頁簿重算，與趨勢活頁簿的值逐點比對。
+  - 實績點寫在 seed_actuals.csv，每列必有「來源檔＋工作表＋儲存格」（repo 內已登錄的模型檔）；
+    產生時與 --verify 時都對回該儲存格。趨勢活頁簿的「來源」欄寫成「檔案路徑｜工作表!儲存格」。
+  - 本程式不放任何手打數字：圖說與讀數裡的數值一律由儲存格值格式化而來。
+  - 性質：某期間標「實績」必須有依據（活頁簿標記為 Verified 的歷史值，或種子檔指向的公司財報列）；
+    找不到依據一律標「基準」。
+  - 標記：由公式推得的輸出標 Derived，承重輸入的標記與區間寫在備註（活頁簿只有輸入層的低／高，
+    沒有輸出層的低／高，所以本版沒有畫色帶）。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import os
+import re
+import sys
+
+import openpyxl
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+MODEL = os.path.join(ROOT, "siliconomics", "model")
+SEED = os.path.join(HERE, "seed_actuals.csv")
+sys.path.insert(0, os.path.join(ROOT, "tools", "trend_charts"))
+from trend_svg import fmt, load_trend  # noqa: E402
+from trend_xlsx import write_trend_xlsx  # noqa: E402
+
+REF = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)!([A-Z]{1,3}[0-9]+)")
+EXPR_OK = re.compile(r"^[0-9A-Za-z_!＋×÷（） .]+$")
+YEARS = [2026, 2027, 2028, 2029]
+
+
+class Book:
+    """基準活頁簿（重算值）。"""
+
+    def __init__(self, path):
+        self.path = path
+        self.name = os.path.basename(path)
+        self.wb = openpyxl.load_workbook(path, data_only=True)
+        ws = self.wb["In"]
+        self.in_row = {}
+        for r in range(1, ws.max_row + 1):
+            k = ws.cell(r, 1).value
+            if isinstance(k, str) and re.fullmatch(r"[A-Za-z0-9_]+", k):
+                self.in_row[k] = r
+
+    def v(self, ref):
+        s, c = ref.split("!")
+        return self.wb[s][c].value
+
+    def num(self, ref):
+        x = self.v(ref)
+        if not isinstance(x, (int, float)) or isinstance(x, bool):
+            raise SystemExit(f"基準活頁簿 {ref} 不是數字：{x!r}")
+        return float(x)
+
+    def in_tag(self, key):
+        """In 頁某輸入鍵的（儲存格, 標記, 低, 高）。"""
+        r = self.in_row[key]
+        ws = self.wb["In"]
+        return f"In!E{r}", str(ws.cell(r, 7).value or "").strip(), ws.cell(r, 4).value, ws.cell(r, 6).value
+
+    def in_note(self, key):
+        ref, tag, lo, hi = self.in_tag(key)
+        rng = f"，輸入區間 {lo:g}～{hi:g}" if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else ""
+        return f"{key}（{ref}；{tag}{rng}）"
+
+
+def evaluate(expr: str, book: Book) -> float:
+    """重算「來源」欄的式子（只允許儲存格參照、＋、×、÷、括號與數字）。"""
+    if not EXPR_OK.match(expr):
+        raise ValueError(f"來源式子含不允許的字元：{expr!r}")
+    py = REF.sub(lambda m: repr(book.num(m.group(0))), expr)
+    py = py.replace("＋", "+").replace("×", "*").replace("÷", "/").replace("（", "(").replace("）", ")")
+    if not re.fullmatch(r"[0-9eE+\-*/(). ]+", py):
+        raise ValueError(f"來源式子無法解析：{expr!r}")
+    return float(eval(py, {"__builtins__": {}}, {}))  # 只剩數字與四則運算
+
+
+def col(base_col: str, i: int) -> str:
+    return openpyxl.utils.get_column_letter(openpyxl.utils.column_index_from_string(base_col) + i)
+
+
+# ── 五張圖 ─────────────────────────────────────────────────
+
+def build(book: Book):
+    P, C = [], []
+
+    def add(cid, series, period, x, expr, unit, kind, tag, note=""):
+        P.append(dict(圖號=cid, 序列=series, 期間=period, x=x, 值=evaluate(expr, book), 單位=unit, 性質=kind, 標記=tag,
+                      來源=expr, 備註=note))
+
+    def val(cid, series, period):
+        for p in P:
+            if (p["圖號"], p["序列"], p["期間"]) == (cid, series, period):
+                return p["值"]
+        raise KeyError((cid, series, period))
+
+    ver = re.search(r"v\d+(\.\d+)*", book.name).group(0)
+    asof = "-".join(re.match(r"(\d{4})(\d{2})", book.name).groups())  # 基準活頁簿檔名日期 → YYYY-MM
+
+    # S1 加速器顆數與 GPU／ASIC 組成（P，最重要）
+    u = "百萬顆（封裝）"
+    s_base, s_sup, s_gpu, s_asic = "本庫基準：合計", "供給側讀數：合計（原始顆數）", "本庫基準：GPU（NVIDIA＋AMD）", "本庫基準：ASIC"
+    plat = [("bw", 4), ("rb", 5), ("ru", 6), ("hp", 7), ("amd", 8), ("tpu", 9), ("trn", 10), ("oth", 11)]
+    for i, y in enumerate(YEARS):
+        c = col("C", i)
+        k = book.num(f"Coord!{c}38")
+        lab = str(book.v(f"Coord!{c}37") or "")
+        tags = []
+        for key, _ in plat:
+            kk = f"u_{key}_{y % 100}" if y <= 2028 else f"g29_{key}"
+            t = book.in_tag(kk)[1]
+            if t not in tags:
+                tags.append(t)
+        inp = ("輸入＝In 頁 M2 平台顆數" if y <= 2028 else "輸入＝2028 顆數 ×（1＋In 頁 M5 平台別成長）") + f"，標記：{'、'.join(tags)}"
+        # 供給側讀數先畫、本庫基準後畫：2026–27 兩者同值，讓本庫基準的線在上層
+        add("S1", s_sup, str(y), y, f"Units!{c}12", u, "基準", "Derived",
+            f"八個平台原始顆數加總，不乘係數；不是本庫基準，只作對照（Coord 頁 A 節供給側讀數的顆數口徑）。{inp}")
+        add("S1", s_base, str(y), y, f"Units!{c}13", u, "基準", "Derived",
+            f"＝原始顆數合計 × 基準係數 {k:.4g}（Coord!{c}38）；該年標示：{lab}。{inp}")
+        gsum = "＋".join(f"Units!{c}{r}" for _, r in plat[:5])
+        asum = "＋".join(f"Units!{c}{r}" for _, r in plat[5:])
+        add("S1", s_gpu, str(y), y, f"（{gsum}）× Coord!{c}38", u, "基準", "Derived",
+            "build_trend 換算：NVIDIA 四平台＋AMD 的原始顆數加總 × 該年基準係數（各平台同比例，Coord!G38）。" + inp)
+        add("S1", s_asic, str(y), y, f"（{asum}）× Coord!{c}38", u, "基準", "Derived",
+            "build_trend 換算：Google TPU＋AWS Trainium＋其他 ASIC 的原始顆數加總 × 該年基準係數（各平台同比例，Coord!G38）。" + inp)
+        # GPU＋ASIC 必須等於活頁簿的基準合計（各平台同比例的換算沒有偏離活頁簿）
+        if abs(P[-1]["值"] + P[-2]["值"] - val("S1", s_base, str(y))) > 1e-9:
+            raise SystemExit(f"S1 {y}：GPU＋ASIC 與 Units!{c}13 不符")
+    C.append(dict(
+        圖號="S1", 標題="加速器一年出多少顆？GPU 和 ASIC 各占多少？", 原理類別="P", 屬性="最重要", 圖型="line", 單位=u,
+        讀數=f"{fmt(val('S1', s_base, '2028'))} 百萬顆", 讀數說明=f"2028 年本庫基準合計；供給側讀數 {fmt(val('S1', s_sup, '2028'))}",
+        資料至=asof,
+        圖說=(f"四條線都是估計，沒有實績點；{book.v('Coord!D36')}。2028–29 年本庫基準＝原始顆數 × 基準係數"
+              f"（{book.num('Coord!E38'):.2f}／{book.num('Coord!F38'):.2f}），與供給側讀數的差距仍在三層對帳中；活頁簿沒有合計的低／高值，未畫區間。"),
+        內頁錨點="#Units"))
+
+    # S2 瓶頸使用率（P，最需追蹤）
+    u = "需求 ÷ 供給（1＝滿載）"
+    s_cw, s_hbm = "CoWoS 需求 ÷ 產能", "HBM 需求 ÷ 供給"
+    for i, y in enumerate(YEARS):
+        c = col("C", i)
+        yy = y % 100
+        add("S2", s_cw, str(y), y, f"Cap!{c}16", u, "基準", "Derived",
+            f"＝Cap!{c}14 ÷ Cap!{c}15；產能＝前後兩年年底月產能平均 × 12 ×（1＋委外）。承重輸入："
+            f"{book.in_note(f'cw_capend{yy - 1}')}、{book.in_note(f'cw_capend{yy}')}、{book.in_note('cw_osat')}")
+        if y == 2026:
+            hn = f"{book.in_note('hbm_sup26')}；{book.v('Cap!G27')}：供給取本庫自己的需求，所以這一點等於 1 是設定使然，不是量到的結果"
+        else:
+            hn = "承重輸入：" + book.in_note(f"hbm_sup{yy}") + "（供給成長）"
+        add("S2", s_hbm, str(y), y, f"Cap!{c}21", u, "基準", "Derived", f"＝Cap!{c}19 ÷ Cap!{c}20；{hn}")
+    C.append(dict(
+        圖號="S2", 標題="哪裡會卡住？CoWoS 和 HBM 用到幾成？", 原理類別="P", 屬性="最需追蹤", 圖型="line", 單位=u,
+        讀數=fmt(val("S2", s_hbm, "2027")), 讀數說明=f"2027 年 HBM 需求 ÷ 供給；CoWoS {fmt(val('S2', s_cw, '2027'))}",
+        資料至=asof,
+        圖說=("超過 1 才是瓶頸，本庫基準下兩項都沒超過。2026 年 HBM 等於 1 是設定使然（供給由廠商出貨推估、取本庫需求，不是獨立的產能數據）；"
+              "2028–29 的產能與供給成長是假設，未畫區間。"),
+        內頁錨點="#Cap"))
+
+    # S3 記憶體價格（I，最需追蹤）
+    u = "指數（2025Q1＝1）"
+    hdr = [str(book.v(f"Path!{col('C', i)}3")) for i in range(20)]
+    for series, row, pre in (("一般 DRAM 合約價", 4, "cq"), ("NAND 合約價", 6, "nq")):
+        for i, per in enumerate(hdr):
+            c = col("C", i)
+            m = re.fullmatch(r"(\d{4})Q([1-4])", per)
+            x = int(m.group(1)) + int(m.group(2)) / 4
+            if i == 0:
+                note = "基期＝1"
+            else:
+                key = f"{pre}_{i}" if f"{pre}_{i}" in book.in_row else f"{pre}B_{i}"
+                note = f"＝前一季 ×（1＋季增）；本季季增輸入：{book.in_note(key)}"
+            # 活頁簿沒有「哪幾季是實績」的欄位，而且指數是逐季連乘（任何一季不是實績，其後各點就不是）→ 一律標基準
+            add("S3", series, per, x, f"Path!{c}{row}", u, "基準", "Derived", note)
+    last = "2026Q3"
+    C.append(dict(
+        圖號="S3", 標題="記憶體價格漲到哪裡了？之後怎麼走？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u,
+        讀數=f"{fmt(val('S3', '一般 DRAM 合約價', last))} 倍", 讀數說明=f"{last} 一般 DRAM 指數；NAND {fmt(val('S3', 'NAND 合約價', last))}",
+        資料至=asof,
+        圖說=("活頁簿未標示實績與預估的分界，所以整條畫成本庫基準：2026 年以前的季增主要取自 TrendForce 合約價（利害關係方），"
+              "2027–28 是本庫依券商看法拆出的路徑，2029 是假設。HBM 單價另計（$/GB）："
+              + "、".join(f"{2025 + i} 年 {fmt(book.num(f'Mkt!{col(chr(67), i)}22'))}" for i in range(5)) + "。"),
+        內頁錨點="#Path"))
+
+    # S4 NVIDIA 季度實績對層級隱含值（A，最需追蹤）
+    u = "US$B／季"
+    s_act, s_lay = "NVIDIA 資料中心營收（公司季度實績）", "層級隱含全年值 ÷ 4"
+    seeds = read_seed()
+    for s in seeds:
+        P.append(dict(圖號=s["圖號"], 序列=s["序列"], 期間=s["期間"], x=s["x"], 值=s["值"], 單位=s["單位"], 性質=s["性質"], 標記=s["標記"],
+                      來源=f"{s['來源檔']}｜{s['工作表']}!{s['儲存格']}", 備註=s["備註"]))
+    fyq = [("FY27", 2026, "D"), ("FY28", 2027, "E")]
+    for fy, cy, c in fyq:
+        # FY28 只放 Q1–Q3：四季同值，少放一點不少資訊；放滿 12 個期間時共用畫圖程式會把最後兩個橫軸標籤疊在一起（見 README「趨勢帶」）
+        for q in range(1, 5 if fy == "FY27" else 4):
+            x = round(cy + (3 * q + 1) / 12, 4)  # 會計季末：Q1＝4 月底、Q2＝7 月底、Q3＝10 月底、Q4＝次年 1 月底
+            add("S4", s_lay, f"{fy}Q{q}", x, f"Recon!{c}88 ÷ 4", u, "基準", "Derived",
+                f"build_trend 換算：Recon!{c}88（{cy} 日曆年層級隱含 NVIDIA 資料中心營收；R4 橋接 n3＝出貨年 NVIDIA 成本等值 GW × 每 GW 內容）"
+                f"÷ 4，平均分攤、不含季節性。日曆年 {cy} 對 {fy} 四季，同 Recon F 節做法（Recon!D90 把 FY27 Q1＋Q2 當 2026 年的 6 個月）。"
+                + ("2027 年 NVIDIA 顆數為自建估計（Coord!D36）。" if cy == 2027 else ""))
+    acts = [p for p in P if p["圖號"] == "S4" and p["序列"] == s_act]
+    la = max(acts, key=lambda p: p["x"])
+    C.append(dict(
+        圖號="S4", 標題="NVIDIA 實際營收跟得上本庫算出來的量嗎？", 原理類別="A", 屬性="最需追蹤", 圖型="line", 單位=u,
+        讀數=f"{fmt(la['值'])} $B", 讀數說明=f"{la['期間']} 公司實績；層級隱含全年值 ÷ 4 為 {fmt(val('S4', s_lay, la['期間']))}",
+        資料至="2026-11",
+        圖說=(f"實線是公司每季公布的資料中心營收，虛線是本庫隱含的全年值平均分成四季（不含季節性，成長年的前幾季會偏高）。"
+              f"本庫的判定只算到 FY27 Q2（{book.v('Recon!D95')}）；FY27 Q3 取自 NVIDIA 個股模型，尚未滾入本庫。"),
+        內頁錨點="#Recon"))
+
+    # S5 市場金額（A，最重要）
+    u = "US$B"
+    hbm_ref, hbm_tag, _, _ = book.in_tag("hbm_mkt25")
+    for i, y in enumerate([2025] + YEARS):
+        c = col("C", i)
+        if y == 2025:  # 2025 年 HBM 市場是 In 頁輸入；活頁簿標 Verified 才畫成實績
+            kind = "實績" if hbm_tag == "Verified" else "基準"
+            add("S5", "HBM 市場", str(y), y, f"Mkt!{c}23", u, kind, hbm_tag if kind == "實績" else "Derived",
+                f"＝{book.in_note('hbm_mkt25')}；已過去的年度且活頁簿標 Verified（兩個市場規模估計，不是財報加總）")
+        else:
+            add("S5", "HBM 市場", str(y), y, f"Mkt!{c}23", u, "基準", "Derived",
+                f"＝出貨位元（Mkt!{c}20）× 單價（Mkt!{c}22）；單價輸入：" + book.in_note(
+                    {2026: "hbm_p26", 2027: "hbm_p27", 2028: "hbm_p28_B", 2029: "hbm_p29_B"}[y]))
+        if y == 2025:
+            add("S5", "晶圓前段設備（SEMI WFE）", str(y), y, f"Equip!{c}8", u, "基準", "Derived",
+                f"由 2026 年新聞稿值與年增回推（Equip!A1）：{book.in_note('eq_s_wfe_26')}、{book.in_note('eq_g_wfe_26')}；活頁簿未標示為實績")
+        elif y == 2026:
+            add("S5", "晶圓前段設備（SEMI WFE）", str(y), y, f"Equip!{c}8", u, "基準", book.in_tag("eq_s_wfe_26")[1],
+                f"{book.in_note('eq_s_wfe_26')}；SEMI 為設備商協會的預測")
+        elif y <= 2028:
+            add("S5", "晶圓前段設備（SEMI WFE）", str(y), y, f"Equip!{c}8", u, "基準", book.in_tag(f"eq_g_wfe_{y % 100}")[1],
+                f"前一年 ×（1＋SEMI 年增）：{book.in_note(f'eq_g_wfe_{y % 100}')}")
+        else:
+            add("S5", "晶圓前段設備（SEMI WFE）", str(y), y, f"Equip!{c}8", u, "基準", "Derived",
+                f"SEMI 沒有 2029 年預測，本庫外推：2028 ×（1＋{book.in_note('eq_g29')}）")
+    for i, y in enumerate(YEARS):
+        add("S5", "AI IT 資本支出", str(y), y, f"Deploy!{col('C', i)}5", u, "基準", "Derived",
+            f"＝Σ 平台顆數 × 每顆 IT 資本支出（In 頁 M9；NVIDIA 世代取自 Tokenomics，其餘 Assumed）× 基準係數（Coord!{col('C', i)}38）")
+        add("S5", "GPU／ASIC 晶片金額", str(y), y, f"Recon!{col('D', i)}41", u, "基準", "Derived",
+            f"＝Σ 平台基準顆數 × 每顆金額（Recon D1 節；Recon!{col('D', i)}33:{col('D', i)}40）")
+    C.append(dict(
+        圖號="S5", 標題="這些量換成錢有多大？", 原理類別="A", 屬性="最重要", 圖型="line", 單位=u,
+        讀數=f"{fmt(val('S5', 'AI IT 資本支出', '2026'))} $B", 讀數說明="2026 年 AI IT 資本支出（本庫基準）",
+        資料至=asof,
+        圖說=("年度金額＝顆數 × 單價或每顆內容；只有 2025 年 HBM 市場是已過去的年度，晶圓前段設備是 SEMI（設備商協會）的預測、不只 AI。"
+              f"每 GW IT 資本支出 {fmt(book.num('Deploy!C6'))}→{fmt(book.num('Deploy!F6'))} $B（2026→2029）；組裝、電源、液冷、PCB 市場見各分頁。"),
+        內頁錨點="#Deploy"))
+    return ver, C, P
+
+
+# ── 實績種子檔 ───────────────────────────────────────────────
+
+SEED_COLS = ["圖號", "序列", "期間", "x", "值", "單位", "性質", "標記", "來源檔", "工作表", "儲存格", "備註"]
+_ext = {}
+
+
+def ext_value(relpath, sheet, cell):
+    """repo 內其他模型檔的重算值。"""
+    if relpath not in _ext:
+        p = os.path.join(ROOT, relpath)
+        if not os.path.isfile(p):
+            raise SystemExit(f"來源檔不存在：{relpath}")
+        _ext[relpath] = openpyxl.load_workbook(p, data_only=True)
+    return _ext[relpath][sheet][cell].value
+
+
+def read_seed():
+    rows = []
+    with open(SEED, encoding="utf-8-sig", newline="") as f:
+        for n, r in enumerate(csv.DictReader(f), 2):
+            for k in SEED_COLS:
+                if k != "備註" and not (r.get(k) or "").strip():
+                    raise SystemExit(f"seed_actuals.csv 第 {n} 列缺「{k}」（每列必有來源檔、工作表、儲存格）")
+            r["x"], r["值"] = float(r["x"]), float(r["值"])
+            src = ext_value(r["來源檔"], r["工作表"], r["儲存格"])
+            if not isinstance(src, (int, float)) or abs(src - r["值"]) > 1e-9:
+                raise SystemExit(f"seed_actuals.csv 第 {n} 列：值 {r['值']} 與 {r['來源檔']} {r['工作表']}!{r['儲存格']}＝{src!r} 不符")
+            rows.append(r)
+    return rows
+
+
+# ── 逐點對回 ─────────────────────────────────────────────────
+
+def verify(path: str) -> int:
+    t = load_trend(path)
+    base = str(t["meta"].get("基準活頁簿") or "")
+    cur = open(os.path.join(MODEL, "CURRENT"), encoding="utf-8").read().strip()
+    bad, n_base, n_ext = [], 0, 0
+    if base != cur:
+        bad.append(f"趨勢活頁簿的基準活頁簿是 {base}，現行基準是 {cur}：基準已升版，須重產")
+    bp = os.path.join(MODEL, base)
+    if not os.path.isfile(bp):
+        print(f"ERROR 找不到基準活頁簿 {base}")
+        return 1
+    book = Book(bp)
+    for c in t["charts"]:
+        for p in c["points"]:
+            tagp = f"{c['圖號']}／{p['序列']}／{p['期間']}"
+            src = str(p["來源"] or "")
+            try:
+                if "｜" in src:
+                    rel, ref = src.split("｜", 1)
+                    sheet, cell = ref.split("!")
+                    want = ext_value(rel, sheet, cell)
+                    n_ext += 1
+                else:
+                    want = evaluate(src, book)
+                    n_base += 1
+            except SystemExit as ex:
+                bad.append(f"{tagp}：{ex}")
+                continue
+            except Exception as ex:
+                bad.append(f"{tagp}：來源 {src!r} 無法對回（{ex}）")
+                continue
+            if not isinstance(want, (int, float)) or not isinstance(p["值"], (int, float)) or abs(want - p["值"]) > 1e-9 * max(1.0, abs(want)):
+                bad.append(f"{tagp}：趨勢活頁簿 {p['值']!r} ≠ 來源 {src}＝{want!r}")
+    for b in bad:
+        print("ERROR", b)
+    print(f"build_trend --verify：{os.path.basename(path)}｜對回基準活頁簿 {n_base} 點（{base}）｜對回其他模型檔 {n_ext} 點｜不符 {len(bad)}")
+    return 1 if bad else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Siliconomics 趨勢活頁簿")
+    ap.add_argument("--verify", nargs="?", const="", default=None, metavar="趨勢活頁簿")
+    ap.add_argument("--date", default=dt.date.today().strftime("%Y%m%d"))
+    ap.add_argument("--seq", type=int, default=1)
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    if a.verify is not None:
+        path = a.verify or os.path.join(HERE, open(os.path.join(HERE, "CURRENT"), encoding="utf-8").read().strip())
+        sys.exit(verify(path))
+    cur = open(os.path.join(MODEL, "CURRENT"), encoding="utf-8").read().strip()
+    book = Book(os.path.join(MODEL, cur))
+    ver, charts, points = build(book)
+    out = a.out or os.path.join(HERE, f"{a.date}_Siliconomics_Trend_{ver}-t{a.seq}.xlsx")
+    write_trend_xlsx(out, "Siliconomics", cur, charts, points, notes=[
+        "來源欄寫成可重算的式子（工作表!儲存格；÷ 4＝年度值平均分成四季；（…＋…）× 係數＝加總後乘基準係數），指基準活頁簿；"
+        "「檔案路徑｜工作表!儲存格」＝repo 內其他模型檔。siliconomics/trend/build_trend.py --verify 逐點對回。",
+        "本版沒有色帶：基準活頁簿的低／高區間只在輸入層（In 頁 D、F 欄），沒有輸出層的低／高值；承重輸入的標記與區間寫在各點備註。",
+        "S3 整條標基準：活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。",
+    ])
+    if not a.out:
+        open(os.path.join(HERE, "CURRENT"), "w", encoding="utf-8").write(os.path.basename(out) + "\n")
+    by = {}
+    for p in points:
+        by.setdefault((p["圖號"], p["序列"], p["性質"]), 0)
+        by[(p["圖號"], p["序列"], p["性質"])] += 1
+    for (cid, s, k), n in by.items():
+        print(f"  {cid}｜{s}｜{k} {n} 點")
+    print(f"{out}（{len(charts)} 張圖、{len(points)} 點；基準 {cur}）")
+
+
+if __name__ == "__main__":
+    main()

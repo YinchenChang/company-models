@@ -1,19 +1,23 @@
 """Siliconomics 展示層：把重算後的 xlsx（siliconomics/model/CURRENT）轉成單頁自含 HTML。
 
-用法：python3 siliconomics/tools/build_html.py [xlsx] <輸出.html>
+用法：python3 siliconomics/tools/build_html.py [xlsx] <輸出.html> [--trend <趨勢活頁簿.xlsx>] [--no-trend]
   xlsx 省略時讀 siliconomics/model/CURRENT 指向的檔案。
+  趨勢帶：標題下方、分頁列之前插入 5 張趨勢圖（規格 docs/plan/nomics趨勢圖規格.md）。預設讀 siliconomics/trend/CURRENT 指向的
+  趨勢活頁簿；檔不存在就不插入、不報錯。趨勢活頁簿有檢查 ERROR，或它對應的基準活頁簿不是本次建頁的 xlsx，也不插入（stderr 提示）。
 規則：
   - 數字一律取 xlsx 的重算值（data_only），格式依儲存格 number_format；本程式不做任何計算。
   - 每個工作表一個分頁，保留列順序；藍字（輸入）、淡黃底（關鍵輸出）、亮黃底（待決定）沿用 xlsx 顏色語意。
   - 每格以 title 標註來源儲存格（例如 Rack!C6），方便回 Excel 核對。
+  - 趨勢帶的每一點與讀數文字都取自趨勢活頁簿（Trend、Trend_Charts 兩張表），本程式同樣不做計算。
   - 發布：markets/invest_map/publish_pages.sh 在發布時呼叫本程式，輸出到 GitHub Pages 的 siliconomics/index.html。
 """
-import html, os, re, sys
+import datetime, html, json, os, re, sys
 import openpyxl
 from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODEL = os.path.join(ROOT, "siliconomics", "model")
+TREND = os.path.join(ROOT, "siliconomics", "trend")
 
 # 分頁順序與中文說明（未列出的工作表接在最後）
 TABS = [
@@ -157,8 +161,53 @@ def sheet_html(ws):
     return "\n".join(out)
 
 
+def trend_band(src, names, path=None):
+    """趨勢帶 HTML（含點圖卡標題切到對應分頁的小段 script）；不該插入時回傳空字串。"""
+    if path is None:
+        cur = os.path.join(TREND, "CURRENT")
+        if not os.path.isfile(cur):
+            return ""
+        path = os.path.join(TREND, open(cur, encoding="utf-8").read().strip())
+    if not os.path.isfile(path):
+        return ""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "trend_charts"))
+    try:
+        from check_trend import check
+        from trend_svg import load_trend, render_band
+    except ImportError as ex:
+        print(f"趨勢帶未插入：讀不到 tools/trend_charts（{ex}）", file=sys.stderr)
+        return ""
+    r = check(path, datetime.date.today())
+    if r["errors"]:
+        print(f"趨勢帶未插入：{os.path.basename(path)} 有 {len(r['errors'])} 個檢查 ERROR（先跑 tools/trend_charts/check_trend.py）", file=sys.stderr)
+        return ""
+    t = load_trend(path)
+    base = str(t["meta"].get("基準活頁簿") or "")
+    if base != os.path.basename(src):
+        print(f"趨勢帶未插入：趨勢活頁簿對應 {base}，本次建頁的是 {os.path.basename(src)}（基準升版後須重產趨勢活頁簿）", file=sys.stderr)
+        return ""
+    # 圖卡的「內頁錨點」寫工作表名（例如 #Units）；本頁分頁的 id 是 p<序號>，由下面的對照表轉換
+    tabmap = {n: f"p{i}" for i, n in enumerate(names)}
+    band = render_band(t, heading="最重要與最需追蹤的趨勢", stale_note=r["stale"], dark_auto=True, bg="var(--card)")
+    js = ("<script>(function(){const m=" + json.dumps(tabmap, ensure_ascii=False) + ";"
+          "document.querySelectorAll('#trend-band a[href^=\"#\"]').forEach(a=>a.addEventListener('click',e=>{"
+          "const id=m[decodeURIComponent(a.getAttribute('href').slice(1))];if(!id||typeof show!=='function')return;"
+          "e.preventDefault();show(id);document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}))})();</script>")
+    return band, js
+
+
 def main():
     args = sys.argv[1:]
+    trend_path, no_trend = None, False
+    if "--no-trend" in args:
+        args.remove("--no-trend")
+        no_trend = True
+    if "--trend" in args:
+        i = args.index("--trend")
+        if i + 1 >= len(args):
+            sys.exit(__doc__)
+        trend_path = args[i + 1]
+        del args[i:i + 2]
     if len(args) == 1:
         cur = open(os.path.join(MODEL, "CURRENT"), encoding="utf-8").read().strip()
         src, dst = os.path.join(MODEL, cur), args[0]
@@ -179,13 +228,16 @@ def main():
         hint = "（本頁列數多，可用上方搜尋）" if n in BIG else ""
         panes.append(f"<section id='p{i}' class='pane{' on' if i == 0 else ''}'><h2>{html.escape(zh)} <span>{html.escape(n)}</span></h2>"
                      f"<p class='desc'>{html.escape(desc)}{hint}</p>{sheet_html(wb[n])}</section>")
-    page = TEMPLATE.replace("{{TITLE}}", html.escape(f"Siliconomics {ver}")) \
+    tb = "" if no_trend else trend_band(src, names, trend_path)
+    band, band_js = tb if tb else ("", "")
+    page = TEMPLATE.replace("{{TREND}}", band).replace("{{TRENDJS}}", band_js) \
+        .replace("{{TITLE}}", html.escape(f"Siliconomics {ver}")) \
         .replace("{{HEAD}}", html.escape(title_line)) \
         .replace("{{SRC}}", html.escape("siliconomics/model/" + os.path.basename(src))) \
         .replace("{{NAV}}", "\n".join(nav)).replace("{{PANES}}", "\n".join(panes))
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(page)
-    print(f"{dst}（{len(page):,} bytes，{len(names)} 頁）")
+    print(f"{dst}（{len(page):,} bytes，{len(names)} 頁{'，含趨勢帶' if band else ''}）")
 
 
 TEMPLATE = """<!doctype html>
@@ -230,7 +282,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-
 <p>AI 半導體各子產業的行業變數基準庫（唯一事實來源）。本頁為 Excel 的展示層，所有數字取自重算後的活頁簿，滑鼠停在數字上可看到對應儲存格。</p>
 <p>來源檔：{{SRC}}（repo YinchenChang/company-models）。研究整理，非投資建議。</p>
 <div class="legend"><span><i style="background:transparent;border-color:var(--in)"></i><b style="color:var(--in)">藍字</b>＝輸入</span><span><b style="color:var(--ln)">綠字</b>＝跨頁或外部連結</span><span><i style="background:var(--key)"></i>關鍵輸出</span><span><i style="background:var(--hot)"></i>待決定</span></div>
-</header>
+</header>{{TREND}}
 <div class="bar"><div class="in"><nav>{{NAV}}</nav><input id="q" type="search" placeholder="搜尋本頁（例如：HBM、ABF、SIF_、Ibiden）"></div></div>
 <main>{{PANES}}</main>
 <footer>標記：Verified 已驗證／Interested-party 利害關係方／Analogy 類比／Assumed 假設／Derived 推得。Analogy 與 Assumed 一律給區間。</footer>
@@ -241,7 +293,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.t)));
 function filt(){const s=q.value.trim().toLowerCase(),p=document.querySelector('.pane.on');if(!p)return;p.querySelectorAll('tr').forEach(tr=>{tr.classList.toggle('hide',!!s&&!tr.textContent.toLowerCase().includes(s))})}
 q.addEventListener('input',filt);
 if(location.hash&&document.getElementById(location.hash.slice(1)))show(location.hash.slice(1));
-</script></body></html>
+</script>{{TRENDJS}}</body></html>
 """
 
 if __name__ == "__main__":
