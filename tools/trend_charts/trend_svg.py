@@ -175,8 +175,10 @@ def _chart_svg(c: dict) -> tuple[str, str]:
     if lo < 0 < hi and not logy:
         g.append(f"<line class='tb-zero' x1='{ML}' x2='{W - MR}' y1='{fy(0):.1f}' y2='{fy(0):.1f}'/>")
     every = max(1, math.ceil(len(xs) / 7))
+    last_i = len(xs) - 1
     for i, x in enumerate(xs):
-        if i % every == 0 or i == len(xs) - 1 and (len(xs) - 1) % every >= every / 2:
+        # 每 every 個標一次；最後一個期間只在離前一個標籤夠遠時才補標，避免疊字
+        if i % every == 0 or (i == last_i and every > 1 and last_i % every >= every * 0.75):
             g.append(f"<text class='tb-ax' x='{fx(x):.1f}' y='{H - 8}' text-anchor='middle'>{_e(xlab[x])}</text>")
     # 實績與預估的分界
     act = [p["x"] for p in pts if p["性質"] in ("實績", "自揭")]
@@ -299,13 +301,13 @@ CSS = """
 """
 
 
-def render_band(trend: dict, heading: str = "最需追蹤的趨勢", stale_note: dict | None = None, dark_auto: bool = True,
+def render_band(trend: dict, heading: str = "最重要與最需追蹤的趨勢", stale_note: dict | None = None, dark_auto: bool = True,
                 bg: str | None = None) -> str:
     """產生整條趨勢帶（<style> + <section>）。stale_note：{圖號: 文字}，由 check_trend 的結果傳入，本函式不判斷日期。"""
     cards = []
     for c in trend["charts"]:
         svg, leg = _chart_svg(c)
-        srcs, tags = [], []
+        tags = []
         for p in c["points"]:
             if p.get("標記") and p["標記"] not in tags:
                 tags.append(p["標記"])
