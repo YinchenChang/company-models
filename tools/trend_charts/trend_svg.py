@@ -68,22 +68,15 @@ def _num(v):
 
 
 def fmt(v) -> str:
-    """顯示用：依量級取有效位數（只影響顯示，不改值）。"""
+    """顯示用：千以上取整數加千分位，其餘取四位有效數字並去掉尾端的 0（只影響顯示，不改值）。"""
     v = _num(v)
     if v is None:
         return ""
-    a = abs(v)
-    if a == 0:
+    if v == 0:
         return "0"
-    if a >= 1000:
+    if abs(v) >= 1000:
         return f"{v:,.0f}"
-    if a >= 100:
-        return f"{v:.0f}"
-    if a >= 10:
-        return f"{v:.1f}"
-    if a >= 1:
-        return f"{v:.2f}"
-    return f"{v:.3g}"
+    return f"{float(f'{v:.4g}'):g}"
 
 
 def _ticks(lo, hi, n=4):
