@@ -5,7 +5,8 @@ name: software-ai-build
 #   1. 全部 .py 可編譯；
 #   2. 每個公司資料夾有 dist/ 且其中至少一個 .xlsx；
 #   3. 各公司的 check_*.py 對 dist/ 內已提交的（已重算）xlsx 執行；
-#   4. HTML 展示層檢核（tools/company_html/check_company_html.py）：先以警告呈現，不讓 CI 失敗（見該步驟說明）。
+#   4. Excel 具名範圍相容檢查（tools/model_governance/excel_names.py；software_ai 全部現行 xlsx）；
+#   5. HTML 展示層檢核（tools/company_html/check_company_html.py）：先以警告呈現，不讓 CI 失敗（見該步驟說明）。
 on:
   push:
     paths:
@@ -63,6 +64,12 @@ jobs:
             fi
           done
           exit $failed
+
+      # 2026-12-03（Gemini S01-747-01、G-T07）：具名範圍不得像 Excel 儲存格位址（r32_A、gai28、acq27…）；
+      # Microsoft Excel 會把它當位址（重算歸零）或開檔修復時把公式改成固定值。修正：tools/model_governance/excel_names.py --fix <成品.xlsx>
+      - name: Excel 具名範圍相容檢查（software_ai 全部現行 xlsx）
+        run: |
+          find software_ai -name '*.xlsx' -not -path '*/_待刪除/*' -print0 | sort -z | xargs -0 python3 tools/model_governance/excel_names.py --check
 
       - name: 各公司 check_*.py（對 dist/ 內已提交的 xlsx）
         run: |

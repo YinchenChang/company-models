@@ -9,7 +9,7 @@
   "models_note": "30／30 家有現行成品（版本 v0.1、v0.2、v0.2.1、v0.2.2、v0.2.3、v0.2.4）",
   "price_dates": "2026-11-13、2026-11-16、2026-11-23、2026-11-27",
   "relmult_date": "2026-11-17",
-  "extract_date": "2026-12-02"
+  "extract_date": "2026-12-03"
  },
  "kpis": [
   {
@@ -13116,7 +13116,7 @@
   },
   {
    "k": "抽數",
-   "v": "software_ai/map/extract_models.py（2026-12-02）；每個數字在 data/models_extract.json 記檔名與儲存格"
+   "v": "software_ai/map/extract_models.py（2026-12-03）；每個數字在 data/models_extract.json 記檔名與儲存格"
   },
   {
    "k": "公司檔案",

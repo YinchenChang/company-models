@@ -13,6 +13,8 @@ if [ "${SENS:-0}" = "1" ]; then JOBS="${JOBS:-4}" python3 $T/sens_trendmicro.py 
 ROWMAP="$WD/rowmap.json" python3 $T/build_trendmicro.py "$WD/raw.xlsx" --sens $T/data/sens_v02.json
 rm -rf "$WD/out"; LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$WD/lo --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" >/dev/null 2>&1
 cp "$WD/out/raw.xlsx" "$T/dist/$OUT"
+# Excel 具名範圍相容（Gemini S01-747-01、G-T07）：像儲存格位址的名稱前加底線；只改名稱與公式文字，數值不變
+python3 tools/model_governance/excel_names.py --fix "$T/dist/$OUT"
 python3 - "$T/dist/$OUT" <<'PY'
 import sys, openpyxl
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True); bad = []

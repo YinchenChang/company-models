@@ -14,6 +14,8 @@ else
   python3 $N/build_crowdstrike.py --quick
 fi
 OUT=$(ls $N/dist/*_CrowdStrike個股模型_v0.2.3.xlsx)
+# Excel 具名範圍相容（Gemini S01-747-01、G-T07）：像儲存格位址的名稱前加底線；只改名稱與公式文字，數值不變
+python3 tools/model_governance/excel_names.py --fix "$OUT"
 rm -f "$N/dist/_待刪除/$(basename "$OUT")" "$N/dist/_待刪除/$(basename "${OUT%.xlsx}.html")"
 python3 $N/gen_html_json.py "$OUT" $SCR/layout.json $N/html.json
 python3 tools/company_html/build_company_html.py $N
