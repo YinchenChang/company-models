@@ -114,6 +114,7 @@ def main():
         print("ERROR", e)
     print(f"check_trend：{os.path.basename(a.xlsx)}｜ERROR {len(r['errors'])}｜WARN {len(r['warns'])}")
     if a.json:
+        os.makedirs(os.path.dirname(os.path.abspath(a.json)), exist_ok=True)
         json.dump(r, open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     sys.exit(1 if r["errors"] else 0)
 
