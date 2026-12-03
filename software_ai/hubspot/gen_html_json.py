@@ -98,7 +98,7 @@ S.append({"id": "thesis", "title": "命題與核心問題", "blocks": [
 rf_f = {str(VR[k]): {c: f for c in "BCD"} for k, f in (("up", "sp1"), ("upc", "sp1"), ("updcf", "sp1"), ("tvsh2", "p1"), ("san_dcf", "n2"), ("san_g", "p1"), ("san_m27", "sp1"), ("bdist", "n1"),
                                                       ("gap", "n2"), ("gap_sbc", "n2"), ("ab_ps0", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"), ("gap_time", "n2"), ("gap_lev", "n2"), ("gap_mult", "n2"), ("pe_hubs_now", "n1"), ("gatev", "n0"),
                                                       ("gate_all", "n0"), ("per", "n2"), ("perel", "n2"), ("uattr", "sp1"), ("dep", "n2"), ("san_ev", "n0"), ("tpdcf", "n2"), ("tpcomp", "n2"), ("tp", "n2"),
-                                                      ("px", "n2"), ("cons", "n2"))}
+                                                      ("px", "n2"), ("cons", "n2"), ("scen_tp", "n2"))}
 for k in ("tier", "rec_val", "rec", "san_rec", "san_diag"):
     rf_f[str(VR[k])] = {c: "" for c in "BCD"}
 rf_f[str(VR["ab_up"])] = {"B": "sp1", "C": "", "D": ""}
@@ -121,7 +121,7 @@ S.append({"id": "valuation", "title": "估值", "blocks": [
      "ref": {"label": f"@Val!A{VR['px']}", "value": f"@Val!B{VR['px']}"}},
     {"type": "note", "parts": ["@Val!A1"]}, {"type": "note", "parts": ["@Val!A2"]}, {"type": "note", "parts": ["@Val!A3"]},
     {"type": "table", "caption": "@Val!A4", "head": ["項目", "數值", "對照", "對照", "說明"],
-     "rowgen": {"sheet": "Val", "rows": f"{VR['tpdcf']}-{VR['san_diag']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", ""], "row_fmt": rf_f}},
+     "rowgen": {"sheet": "Val", "rows": f"{VR['tpdcf']}-{VR['scen_tp']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n2", "n2", "n2", ""], "row_fmt": rf_f}},
     {"type": "note", "parts": [f"@Recon!A{RCA['ab_txt']}"]},
     {"type": "table", "caption": "DCF 讀數並列：股票薪酬費用化（進加權目標價）與加回（只作對照）", "head": ["項目", "費用化（基準）", "加回（對照）", "差額"],
      "rows": [[f"@Recon!A{RCA[k]}", f"@Recon!B{RCA[k]}|{f}", f"@Recon!C{RCA[k]}|{f}", f"@Recon!D{RCA[k]}|{f}"] for k, f in (("ab_ps", "n2"), ("ab_tp", "n2"), ("ab_up", "sp1"))]},

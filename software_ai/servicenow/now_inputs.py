@@ -12,6 +12,33 @@ TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json")
 TKS = "data/tokenomics_snapshot_v22.0.json（Tokenomics v22.0 快照，commit 79f6b30；工作單 G2.1：無 token 揭露時以快照為 Analogy）"
 
 
+# ───────── 市場輸入（工作單 G14）：一律讀資料檔，不寫死；換價時只換資料檔 ─────────
+import importlib.util
+
+_SA = os.path.dirname(HERE)                                   # software_ai/
+_sp = importlib.util.spec_from_file_location("swai_px", os.path.join(_SA, "data", "tools", "px.py"))
+PX = importlib.util.module_from_spec(_sp)
+_sp.loader.exec_module(PX)
+PXD = PX.DATE                                                 # 例 20261202
+PXC = PX.close("NOW")
+PXR = PX.rf("US")
+PPF = f"peer_ps_{PXD}_servicenow.json"
+_PPJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", PPF), encoding="utf-8"))
+PPD = _PPJ["as_of"]
+PP = _PPJ["companies"]["servicenow"]["groups"]["all"]
+PP_OWN = _PPJ["companies"]["servicenow"]["own_ps"]
+_RMJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", "servicenow.json"), encoding="utf-8"))
+RM = _RMJ["groups"]["all"]
+RM_GEN, RM_METHOD = _RMJ["generated"], _RMJ["method_version"]
+PXDATE = dt.datetime.fromisoformat(PXC["date"])
+RFDATE = dt.datetime.fromisoformat(PXR["date"])
+assert PXC["date"] == PPD, (PXC["date"], PPD)
+PP_STALE = "、".join(PP["stale"]) if PP["stale"] else "無"
+PP_N = PP["n_peers"]
+PEER = PP["peers"]
+GR = RM["growth_ratio"]
+
+
 def _tk(name):
     d = TK.get("items", TK)
     v = d[name]
@@ -38,16 +65,16 @@ CO = "公司自訂指標或管理層說法，傾向呈現成長與獲利改善�
 SELL = "賣方預估；賣方有評等與投行業務關係"
 NOTM = "只作對照，不進模型"
 RELJ = "software_ai/data/relmult_hist/out/servicenow.json"
-PSJ = "software_ai/data/relmult_hist/out/peer_ps_20261127_servicenow.json"
+PSJ = f"software_ai/data/relmult_hist/out/{PPF}"
 
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源, 說明, 來源誘因)
 INP = [
     (SEC, "A. 日期、現價、股數與資產負債（評價日 2026-09-30；US$M；股數百萬股）"),
-    ("data_date", "資料截止日（本版最晚一筆輸入）", "日期", None, D(2026, 11, 28), None, "Derived", "StockAnalysis NOW statistics 頁檢查日 2026-11-28", "README 首列與 HTML 表頭分列資料截止日、成品日、股價基準日", None),
-    ("px_date", "股價基準日（現價日）", "日期", None, D(2026, 11, 27), None, "Verified", SAH, "2026-11-26 美股休市（感恩節），11-27 為提早收盤日（13:00 收盤）；現價取 11-27 收盤", None),
+    ("data_date", "資料截止日（本版最晚一筆市場輸入；公司財報實績仍為 2026-10-28 公布的 Q3 2026）", "日期", None, PXDATE, None, "Derived", f"software_ai/data/px/closes_{PXD}.csv 價格日；賣方共識與 β 為 2026-11-27／28 舊值（只作對照或承重區間）", "README 首列與 HTML 表頭分列資料截止日、成品日、股價基準日", None),
+    ("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"software_ai/data/px/closes_{PXD}.csv（代號 NOW）價格日", "全批統一現價日（工作單 G14）；v0.1 為 2026-11-27", None),
     ("val_date", "評價日（最近一季資產負債表日）", "日期", None, D(2026, 9, 30), None, "Verified", Q3Q + " 資產負債表日", "Q4 2026 財報預計 2027-01 下旬", None),
     ("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條", "持有期間＝現價日起 12 個月；折現期間＝評價日起", None),
-    ("px", "現價（2026-11-27 收盤）", "US$", None, 92.80, None, "Verified", SAH + "：收盤 92.80（11-25 為 92.16、11-17 為 92.90、11-13 為 102.25）", "第二來源：StockAnalysis statistics 頁同值 92.80；2026-10-28 財報後盤後約 −17%（124.45，媒體）", None),
+    ("px", "現價（" + PXC["date"] + " 收盤）", "US$", None, PXC["close"], None, "Verified", f"software_ai/data/px/closes_{PXD}.csv（代號 NOW），經 software_ai/data/tools/px.py 讀取；{PXC['source']}", "v0.1 現價 92.80（2026-11-27）；2026-10-28 財報後盤後約 −17%（124.45，媒體）", None),
     ("sh_basic", "流通股數（10-Q 資產負債表，2026-09-30）", "百萬股", None, 1037.917, None, "Verified", Q3Q + " 資產負債表（1,037,917 千股）", "10-Q 封面日期股數未取得（未找到）；以資產負債表日股數代，與封面差異預期小（2026 Q3 無回購）", None),
     ("rsu_dil", "未歸屬 RSU（2026-09-30；不含績效型 PRSU 2.5 百萬）", "百萬股", None, 39.308, None, "Verified", Q3Q + " 股票薪酬附註：RSU 41.808 百萬，其中績效條件 PRSU 2.5 百萬（支付 0–250%），41.808 − 2.5 ＝ 39.308（Derived）", "時間型 RSU 全數計入評價股數（DCF 標準規格第 3 節；扣預期沒收見 forfeit）；含 Armis 承接之 RSU 5.9 百萬；PRSU 見 prsu（工作單 G12 第 1 條）", None),
     ("prsu", "績效型 PRSU（2026-09-30 目標數 2.5 百萬）：不進基準股數，只放 Sens 一案", "百萬股", None, 0.0, 2.5, "Assumed", Q3Q + " 股票薪酬附註：PRSU 2.5 百萬，支付 0–250%；達標機率與支付率無證據（未找到）", "基準 0（工作單 G12 第 1 條：無達標機率證據不進基準股數）；高案＝目標數 100% 全數計入 2.5；支付上限 250%（6.25 百萬）未另列", None),
@@ -62,8 +89,8 @@ INP = [
     ("sh_eps0", "Q4 2026 稀釋加權股數（EPS 用）", "百萬股", None, 1043.0, None, "Verified", Q3PR + "：Q3 2026 稀釋加權 1,043 百萬（公司 Q4 指引 1.05B 只作對照，Interested-party）", "沿用 Q3 實績；Q4 無回購假設下稀釋略升", None),
     ("bb_q4", "Q4 2026 回購金額", "US$M", 0, 250, 1000, "Assumed", Q3Q + "：Q3 2026 無公開市場回購；9M 回購 2,225（含 20 億 ASR）；授權餘額約 42 億", "Q3 為零與 CP 融資併購後去槓桿並存；無證據支持恢復節奏", None),
     (SEC, "B. 折現率、估值與目標價設定"),
-    ("rf", "無風險利率（美國 10 年期公債，2026-11-25）", "%", None, 0.0485, None, "Verified", "software_ai/data/batch2_market_params.json：US 4.85%（FRED DGS10 與 US Treasury Daily Par Yield Curve 兩來源同值，2026-11-25；11-26 休市）", "全批統一值；現價日前 1 個交易日（11-26 休市）", None),
-    ("rf_date", "rf 資料日", "日期", None, D(2026, 11, 25), None, "Verified", "同上", "供逾期核對（Recon）", None),
+    ("rf", "無風險利率（美國 10 年期公債，" + PXR["date"] + "）", "%", None, PXR["value"], None, PXR["tag"], f"software_ai/data/market_params_{PXD}.json rf.US（經 px.py 讀取）：{PXR['source']}", "v0.1 為 4.85%（FRED DGS10，2026-11-25）；本版隨全批統一值；FRED 公布 12-02 值後應複核", None),
+    ("rf_date", "rf 資料日", "日期", None, RFDATE, None, "Verified", f"market_params_{PXD}.json rf.US.date", "供逾期核對（Recon）", None),
     ("beta_sa", "原始 β：StockAnalysis（5 年）", "x", None, 0.98, None, "Analogy", SAS, "未載報酬頻率", None),
     ("beta_yh", "原始 β：Yahoo Finance（5 年月報酬）", "x", None, 0.99, None, "Analogy", "https://finance.yahoo.com/quote/NOW/key-statistics（頁面無日期，其 P/S 9.96 顯示為股價大跌前快取）", "無資料日，標未核", None),
     ("blume_a", "Blume 調整權重", "x", None, 0.67, None, "Assumed", "Blume (1971) 慣例 β_adj＝0.67×β＋0.33", None, None),
@@ -82,23 +109,23 @@ INP = [
     ("wacc_adj", "WACC 調整（只用於敏感度；基準 0）", "%", -0.01, 0.0, 0.01, "Assumed", "個股 DCF 標準規格第 4 節：WACC ±1pt", None, None),
     ("tv_alt", "終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）", "0／1", 0, 0, 1, "Assumed", "個股 DCF 標準規格第 4 節", "只用於敏感度", None),
     ("sbc_ab", "DCF 是否加回股票薪酬（0＝不加回；1＝加回）", "0／1", 0, 0, 1, "Assumed", "個股 DCF 標準規格第 1 節：預設不加回", "只用於敏感度", None),
-    ("psp_crm", "同業 P/S：Salesforce（價格日 2026-11-25；美國 GAAP）", "x", None, 3.69, None, "Derived", PSJ + "：peers.CRM（市值÷最新 TTM 營收，StockAnalysis；價格日非 11-27；取自 adobe.csv 較新列，taken_from_other_file）", "分母＝最新 TTM 營收；租賃處理未核", None),
-    ("psp_wday", "同業 P/S：Workday（價格日 2026-11-27；美國 GAAP）", "x", None, 4.32, None, "Derived", PSJ + "：peers.WDAY（取自 adobe.csv 較新列，taken_from_other_file）", "同上", None),
-    ("psp_adbe", "同業 P/S：Adobe（價格日 2026-11-27；美國 GAAP）", "x", None, 3.52, None, "Derived", PSJ + "：peers.ADBE", "同上", None),
-    ("psp_intu", "同業 P/S：Intuit（價格日 2026-11-27；美國 GAAP）", "x", None, 3.27, None, "Derived", PSJ + "：peers.INTU", "同上", None),
-    ("psp_sap", "同業 P/S：SAP（美元 ADR，價格日 2026-11-27；IFRS）", "x", None, 5.59, None, "Derived", PSJ + "：peers.SAP（股數為 ADR 等值反推；營收以美元列示）", "IFRS，與美國 GAAP 的租賃與開發成本資本化處理不同，未調整", None),
-    ("psp_team", "同業 P/S：Atlassian（價格日 2026-11-20；美國 GAAP）", "x", None, 4.93, None, "Derived", PSJ + "：peers.TEAM（取自 adobe.csv 較新列，taken_from_other_file）", "同上；價格日較舊", None),
-    ("psp_hubs", "同業 P/S：HubSpot（價格日 2026-11-13；美國 GAAP）", "x", None, 2.96, None, "Derived", PSJ + "：peers.HUBS", "同上；價格日較舊", None),
-    ("ps_peer", "同業中位 P/S（7 家；價格日 2026-11-27 為目標）", "x", None, "=MEDIAN(psp_crm,psp_wday,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)", None, "Derived", PSJ + "：groups.all.peer_median_ps＝3.69（n_peers 7；n_stale 3）", "Comparable 主腿；7 家中 3 家非 2026-11-27 資料（CRM 為 11-25；TEAM 為 11-20；HUBS 為 11-13），標逾期（Recon 第 4 節）；7 家少於約 8 家，不做迴歸", None),
-    ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, D(2026, 11, 13), None, "Verified", PSJ + "（stale 清單）", "供逾期核對（Recon）；其餘同業為 11-20、11-25 或 11-27", None),
-    ("ps_peer_db", "同業中位 P/S：資料庫最近一季（2026-09-30；僅 3 家同業有該季資料，Sens 對照案）", "x", None, 5.44, None, "Derived", PSJ + "：groups.all.db_last_quarter.median（n_peers 3）", "只供 Sens 對照案；不進主模型；僅 3 家同業有 9 月季底資料（財年錯開）", None),
-    ("now_ps_now", "NOW 現價日 P/S（市值÷近四季營收；2026-11-27）", "x", None, 6.24, None, "Derived", PSJ + "：own_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
+    ("psp_crm", "同業 P/S：Salesforce（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["CRM"], None, "Derived", PSJ + "：peers.CRM（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("psp_wday", "同業 P/S：Workday（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["WDAY"], None, "Derived", PSJ + "：peers.WDAY（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("psp_adbe", "同業 P/S：Adobe（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["ADBE"], None, "Derived", PSJ + "：peers.ADBE（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("psp_intu", "同業 P/S：Intuit（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["INTU"], None, "Derived", PSJ + "：peers.INTU（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("psp_sap", "同業 P/S：SAP（美元 ADR；IFRS）（價格日 " + PPD + "）", "x", None, PEER["SAP"], None, "Derived", PSJ + "：peers.SAP（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "IFRS，與美國 GAAP 的租賃與開發成本資本化處理不同，未調整；股數為 ADR 等值反推，營收以美元列示", None),
+    ("psp_team", "同業 P/S：Atlassian（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["TEAM"], None, "Derived", PSJ + "：peers.TEAM（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("psp_hubs", "同業 P/S：HubSpot（美國 GAAP）（價格日 " + PPD + "）", "x", None, PEER["HUBS"], None, "Derived", PSJ + "：peers.HUBS（市值＝收盤×股數，÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_" + PXD + ".csv）", "分母＝最新 TTM 營收；租賃處理未核", None),
+    ("ps_peer", "同業中位 P/S（" + str(PP_N) + " 家；價格日 " + PPD + "）", "x", None, "=MEDIAN(psp_crm,psp_wday,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)", None, "Derived", PSJ + f"：groups.all.peer_median_ps＝{PP['peer_median_ps']:.4f}（n_peers {PP_N}；n_stale {PP['n_stale']}）", f"Comparable 主腿；{PP_N} 家同業中位；逾期同業 {PP['n_stale']} 家（{PP_STALE}）；v0.1 為 3.69（2026-11-13 至 11-27 混合價格日，3 家逾期）；{PP_N} 家少於約 8 家，不做迴歸；已知限制：部分同業 TTM 營收落後一季（資料商快照早於最近財報），P/S 略偏高（見 peer_fundamentals 備註）", None),
+    ("ps_peer_date", "同業 P/S 最舊資料日", "日期", None, dt.datetime.fromisoformat(PPD), None, "Verified", PSJ + f"（as_of {PPD}；stale 清單：{PP_STALE}）", "供逾期核對（Recon）", None),
+    ("ps_peer_db", "同業中位 P/S：資料庫最近一季（" + PP["db_last_quarter"]["q"] + f"；僅 {PP['db_last_quarter']['n_peers']} 家同業有該季資料，Sens 對照案）", "x", None, PP["db_last_quarter"]["median"], None, "Derived", PSJ + f"：groups.all.db_last_quarter.median（n_peers {PP['db_last_quarter']['n_peers']}）", "只供 Sens 對照案；不進主模型；僅 3 家同業有 9 月季底資料（財年錯開）", None),
+    ("now_ps_now", "NOW 現價日 P/S（市值÷近四季營收；" + PPD + "）", "x", None, PP_OWN, None, "Derived", PSJ + "：own_ps", "只供對照（Val 與 Recon 的現行相對值）；不進主模型", None),
     ("rel_ps_now", "NOW 現行 P/S 相對值（現價日 NOW ÷ 同業中位）", "x", None, "=now_ps_now/ps_peer", None, "Derived", "now_ps_now ÷ ps_peer", "只供對照；不進主模型", None),
-    ("rel_mult", "相對倍數係數（NOW 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", 1.4600780194139695, 1.7593918107857238, 2.2431421119104518, "Derived",
-     RELJ + "：geo_base（base_source：P/S 與 PSG 兩讀數幾何平均，Derived）；低／高＝sens.low／sens.high；窗口 2021-12-31 至 2026-09-30，同業 7 家",
-     "P/S 讀數 1.652、PSG 讀數 1.874，相差 13.4%（未超過 30%，旗標不成立；方法 v2：成長比取同業有值 ≥ 4 家的最近日曆季 2026-06-30，NOW TTM 營收成長 22.2% 對同業中位 13.3%，成長比 1.668，PSG 讀數乘上該成長比；見 README）；Comparable 主腿為 P/S 口徑（工作單 G6）；窗口最後一季（2026-09-30）只有 3 家同業有資料", None),
-    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, 1.6519572424345461, None, "Derived", RELJ + "：sens.ps_only", "只供 Sens 案例；不進主模型", None),
-    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數 × 現行成長比）", "x", None, 1.8738133556640868, None, "Derived", RELJ + "：sens.psg_only", "只供 Sens 案例；不進主模型", None),
+    ("rel_mult", "相對倍數係數（NOW 對同業中位數；取相對倍數歷史讀數的幾何平均基準）", "x", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], "Derived",
+     RELJ + f"（方法 {RM_METHOD}，生成日 {RM_GEN}）：geo_base（base_source：{RM['base_source']}）；低／高＝sens.low／sens.high；窗口 2021-12-31 至 2026-09-30，同業 {len(RM['peers'])} 家",
+     f"P/S 讀數 {RM['ps_reading']:.3f}、PSG 讀數 {RM['psg_reading']:.3f}，相差 {RM['divergence']:.1%}（{'超過' if RM['divergence_gt_30pct'] else '未超過'} 30%，旗標{'成立' if RM['divergence_gt_30pct'] else '不成立'}；方法 v2：成長比取同業有值 ≥ {GR['threshold']} 家的最近日曆季 {GR['quarter']}，NOW TTM 營收成長 {GR['company_g']:.1%} 對同業中位 {GR['peer_median_g']:.1%}，成長比 {GR['value']:.3f}，PSG 讀數乘上該成長比；見 README）；方法 v1→v2 對 NOW 數值無變（工作單 G14 第 1 節）；Comparable 主腿為 P/S 口徑（工作單 G6）；窗口最後一季（2026-09-30）只有 3 家同業有資料", None),
+    ("rm_ps", "relmult_hist：ps_only 讀數（P/S 相對值歷史中位數）", "x", None, RM["sens"]["ps_only"], None, "Derived", RELJ + "：sens.ps_only", "只供 Sens 案例；不進主模型", None),
+    ("rm_psg", "relmult_hist：psg_only 讀數（PSG 相對值歷史中位數 × 現行成長比）", "x", None, RM["sens"]["psg_only"], None, "Derived", RELJ + "：sens.psg_only", "只供 Sens 案例；不進主模型", None),
     (SEC, "C. 命題驅動：核心訂閱（席位計價）年增與 AI 取代席位的侵蝕；AI 按任務／用量計價（增量，Assist pack 與代理用量）；v0.2 改讀 unit_economics（S 原型：席位＋用量混合）"),
     ("q4_yoy", "Q4 2026 訂閱營收年增（相對 Q4 2025 的 3,466）", "%", 0.195, 0.209, 0.2275, "Assumed", "基準＝Q3 2026 實績年增 20.9%（3,988÷3,299 − 1，Derived）；低＝cRPO 年增 20.5%（Q3，Verified）再降 1 個百分點的減速；高＝公司指引中點 22.75%（Interested-party，只放高案、不作基準）", "公司 Q4 訂閱營收指引 4,245–4,255（含 Armis 整季與匯率順風）只在 Recon 對照；Armis 營收貢獻未揭露（未找到）", None),
     ("g_up_27", "FY2027 核心訂閱營收年增（不含席位侵蝕與按任務計價；含 Armis 於 2027 年初的未滿年效應）", "%", 0.15, 0.18, 0.205, "Assumed", "cRPO 年增 20.5%（2026-09-30，Verified；含 Armis，其貢獻未揭露）與 Q4 指引 18.5%（Interested-party，只作對照）；FY2026 訂閱成長 Q3 20.9%；未計 Armis 於 2026-04-20 前的基期缺口（未找到）", "承重 Assumed 之一；線性收斂到 FY2032 值；高案＝cRPO 年增（未減速）", None),

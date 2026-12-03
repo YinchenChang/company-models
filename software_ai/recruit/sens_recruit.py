@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Recruit 個股模型 v0.1 敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價。
+"""Recruit 個股模型 v0.2 敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價。
 用法：python3 software_ai/recruit/sens_recruit.py <工作目錄> <輸出 sens.json> [JOBS]
+LibreOffice 設定檔根目錄讀 LO_PROFILE（預設 <工作目錄>/lo；各案例在其後加 _<tag><次數>，不與其他代理共用）。
 """
 import json, os, subprocess, sys, tempfile, concurrent.futures as cf
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 WD, OUT = sys.argv[1], sys.argv[2]
-JOBS = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+JOBS = int(sys.argv[3]) if len(sys.argv) > 3 else 1
 os.makedirs(WD, exist_ok=True)
+LOP = os.environ.get("LO_PROFILE") or os.path.join(WD, "lo")
 rm_path = os.path.join(WD, "rowmap_base.json")
 base_raw = os.path.join(WD, "base_raw.xlsx")
 env = dict(os.environ, ROWMAP=rm_path)
@@ -21,7 +23,7 @@ def recalc(raw, tag):
     od = os.path.join(WD, "o_" + tag)
     os.makedirs(od, exist_ok=True)
     for _try in range(3):
-        rc = subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag}{_try}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
+        rc = subprocess.run(["soffice", f"-env:UserInstallation=file://{LOP}_{tag}{_try}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8")).returncode
         if rc == 0 and os.path.exists(os.path.join(od, os.path.basename(raw))): break
     else:

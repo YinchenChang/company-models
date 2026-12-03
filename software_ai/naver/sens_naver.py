@@ -20,7 +20,7 @@ NONOP = {"beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "pe_inv", "dil", "f
 def recalc(raw, tag):
     od = os.path.join(WD, "o_" + tag)
     os.makedirs(od, exist_ok=True)
-    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag if JOBS > 1 else 'one'}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"))
     return os.path.join(od, os.path.basename(raw))
 

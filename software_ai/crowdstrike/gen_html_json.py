@@ -7,6 +7,8 @@ wb = openpyxl.load_workbook(X, data_only=True)
 TB, PB, CB = L["TB"], L["PB"], L["CB"]
 tb, pb, cb = TB["B"], PB["B"], CB["B"]
 bid = L["reg"]["Sens_bid"]
+SCN = L["reg"]["In_scn"]
+IMPR, IMPS = L["reg"]["Recon_imp"], L["reg"]["Recon_imp_sub"]
 YC = list("CDEFGHIJK")
 sens = wb["Sens"]
 case_rows = [r for r in range(4, bid - 1) if sens.cell(r, 6).value and isinstance(sens.cell(r, 5).value, (int, float))]
@@ -51,6 +53,7 @@ cfg = {
     {"type": "table", "caption": "Comparable 主腿（P/S 股權口徑；EV／營收口徑為對照列，不進加權目標價）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": "60-65", "cols": ["A", "B", "C", "D"], "fmts": ["", "n1", "n1", "n1"], "row_fmt": {"64": {c: "n2" for c in "BCD"}, "65": {c: "n2" for c in "BCD"}}}},
     {"type": "table", "caption": "DCF 讀數並列：股票薪酬加回（只作對照，不進加權目標價）", "head": ["項目", "US$"], "rowgen": {"sheet": "Recon", "rows": "38-40", "cols": ["A", "B"], "fmts": ["", "n2"]}},
     {"type": "note", "parts": ["@Recon!A41"]},
+    {"type": "table", "caption": "各情境加權目標價（DCF 與 Comparable 各依權重；情境 A／B／C）", "head": ["項目", "情境 A", "情境 B", "情境 C"], "rowgen": {"sheet": "Val", "rows": "67-67", "cols": ["A", "B", "C", "D"], "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "collapse": True, "summary": "展開：折現率組成與資本結構", "head": ["項目", "數值"], "rowgen": {"sheet": "Val", "rows": "30-41", "cols": ["A", "B"], "fmts": ["", "n3"]}}]},
   {"id": "sens", "title": "敏感度", "blocks": [
     {"type": "tornado", "title": "加權目標價相對基準：輸入取低值（一次改一個，整本重算）", "sheet": "Sens", "rows": ",".join(map(str, tornL)), "label_col": "A", "value_col": "E", "fmt": "sp1"},
@@ -75,7 +78,7 @@ cfg = {
      "rowgen": {"sheet": "PL", "rows": f"{pb['sub']}-{pb['nig']}", "cols": ["A"] + YC, "fmts": [""] + ["n0"] * 9,
                 "row_fmt": {**{str(pb[n]): {c: "p1" for c in YC} for n in ("g", "m", "gm", "ebitm", "nim")}, str(pb["m"]): {c: "n2" for c in YC}, str(pb["p"]): {c: "n2" for c in YC}, str(pb["eps"]): {c: "n2" for c in YC}, str(pb["chk"]): {c: "n3" for c in YC}, str(pb["chk2"]): {c: "n3" for c in YC}}}},
     {"type": "table", "collapse": True, "summary": "展開：Non-GAAP（公司自訂口徑）與增量推論成本", "head": ["項目"] + [f"@PL!{c}{pb['yr']}" for c in YC],
-     "rowgen": {"sheet": "PL", "rows": f"{pb['sh']}-{pb['inf']}", "cols": ["A"] + YC, "fmts": [""] + ["n0"] * 9, "row_fmt": {str(pb["nggm"]): {c: "p1" for c in YC}, str(pb["ngopm"]): {c: "p1" for c in YC}, str(pb["ngeps"]): {c: "n2" for c in YC}}}},
+     "rowgen": {"sheet": "PL", "rows": f"{pb['sh']}-{pb['ptx']}", "cols": ["A"] + YC, "fmts": [""] + ["n0"] * 9, "row_fmt": {str(pb["nggm"]): {c: "p1" for c in YC}, str(pb["ngopm"]): {c: "p1" for c in YC}, str(pb["ngeps"]): {c: "n2" for c in YC}}}},
     {"type": "theme", "title": "FCFF：情境 A／B／C（十億美元，FY2026A–FY2037E）", "x": yrs("CF", CB["B"]["yr"], "E", "P"), "fmt": "n0", "stack": False, "pad": 1.2,
      "bars": [{"name": ["情境 ", s, "：FCFF"], "y": yrs("CF", CB[s]["fcff"], "E", "P"), "color": c} for s, c in (("A", "#7fb8bb"), ("B", "#3b3838"), ("C", "#d9a08f"))],
      "caption": "三情境的無槓桿自由現金流（百萬美元，軸以十億計；股票薪酬已費用化、不加回）；情境差異來自 AI 代理防護放量、每模組價格與推論成本。"}]},
@@ -89,19 +92,21 @@ cfg = {
      "rowgen": {"sheet": "Thesis", "rows": f"{tb['gu']}-{tb['chk']}", "cols": ["A"] + list("EFGHIJK"), "fmts": [""] + ["n1"] * 7,
                 "row_fmt": {**{str(tb[k]): {c: "p1" for c in "EFGHIJK"} for k in ("gu", "dm", "r", "arrg", "ero", "share")}, str(tb["P"]): {c: "n2" for c in "EFGHIJK"}, str(tb["M"]): {c: "n2" for c in "EFGHIJK"}}}},
     {"type": "table", "caption": "情境驅動（三情境並排，進加權目標價；In 頁情境驅動對照）", "head": ["項目", "單位", "情境 A", "情境 B", "情境 C"],
-     "rowgen": {"sheet": "In", "rows": "109-113", "cols": ["B", "C", "D", "E", "F"], "fmts": ["", "", "n2", "n2", "n2"], "row_fmt": {"109": {c: "p1" for c in "DEF"}, "113": {c: "p0" for c in "DEF"}}}}]},
+     "rowgen": {"sheet": "In", "rows": f"{SCN[0]}-{SCN[1]}", "cols": ["B", "C", "D", "E", "F"], "fmts": ["", "", "n2", "n2", "n2"], "row_fmt": {str(SCN[0]): {c: "p1" for c in "DEF"}, str(SCN[1]): {c: "p0" for c in "DEF"}}}}]},
   {"id": "recon", "title": "對帳：公司指引與共識", "blocks": [
     {"type": "note", "parts": ["@Recon!A1"]},
-    {"type": "table", "caption": "指引與共識對照", "head": ["項目", "本模型", "指引或共識", "差距", "說明", "來源"], "rowgen": {"sheet": "Recon", "rows": "5-12", "cols": list("ABCDEF"), "fmts": ["", "n2", "n2", "p1", "", ""]}},
+    {"type": "table", "caption": "指引與共識對照（公司指引新舊並列；後兩欄為前一版指引中點與新舊差）", "head": ["項目", "本模型", "指引或共識", "差距", "說明", "來源", "前一版指引中點", "新指引相對前一版"], "rowgen": {"sheet": "Recon", "rows": "5-12", "cols": list("ABCDEFGH"), "fmts": ["", "n2", "n2", "p1", "", "", "n2", "p1"]}},
+    {"type": "table", "caption": "影響拆解（逐步整本重算）", "head": ["步驟", "DCF 目標價", "Comparable 目標價", "加權目標價", "上檔空間", "評等"], "rowgen": {"sheet": "Recon", "rows": f"{IMPR[0]}-{IMPR[1]}", "cols": list("ABCDEF"), "fmts": ["", "n2", "n2", "n2", "sp1", ""]}},
+    {"type": "table", "caption": "影響拆解對照：兩項『以最近實績為起點』更新各占多少", "head": ["對照", "DCF 目標價", "Comparable 目標價", "加權目標價", "上檔空間", "評等"], "rowgen": {"sheet": "Recon", "rows": f"{IMPS[0]}-{IMPS[1]}", "cols": list("ABCDEF"), "fmts": ["", "n2", "n2", "n2", "sp1", ""]}},
     {"type": "table", "collapse": True, "summary": "展開：指引差距分解與 AI 淨效果對照", "head": ["項目", "A", "B", "C"], "rowgen": {"sheet": "Recon", "rows": "15-25", "cols": list("ABCD"), "fmts": ["", "n2", "n2", "n2"]}},
     {"type": "table", "caption": "口徑與未找到", "head": ["項目", "說明"], "rowgen": {"sheet": "Recon", "rows": "29-34", "cols": ["A", "C"], "fmts": ["", ""]}}]},
   {"id": "status", "title": "資料狀態", "blocks": [
     {"type": "kv", "items": [["模型版本", ["$version", "（", "$date", "）"]], ["版本與日期", "@README!A1"], ["build_id", f"@Sens!D{bid}"], ["來源 xlsx", "$xlsx"], ["來源 xlsx 的雜湊指紋", "$sha"], ["Tokenomics 快照", f"@Sources!B{L['reg']['Sources_tk']}"]]},
     {"type": "h3", "text": "合理性關卡診斷"},
-    {"type": "list", "items": [f"@README!A{r}" for r in (56, 57, 58, 59, 60)]},
+    {"type": "list", "items": [f"@README!A{r}" for r in (56, 57, 58, 59, 60, 61, 62, 63)]},
     {"type": "h3", "text": "市場資料日期與失效條件"},
     {"type": "list", "items": [f"@README!A{r}" for r in (26, 27, 32)]},
-    {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": "37-41", "cols": list("ABCD")}},
+    {"type": "table", "caption": "風險登錄", "head": ["風險", "是否建模", "理由", "觀察指標"], "rowgen": {"sheet": "README", "rows": "37-42", "cols": list("ABCD")}},
     {"type": "table", "collapse": True, "summary": "展開：每頁的輸入、推導量與因果方向", "head": ["頁", "輸入", "推導量", "因果方向"], "rowgen": {"sheet": "README", "rows": "12-17", "cols": list("ABCD")}},
     {"type": "h3", "text": "「未找到」清單"},
     {"type": "scan", "needle": "未找到", "collapse": True, "summary": "展開：標為「未找到」的項目", "sheets": {"Recon": ["A", "C"], "In": ["B", "H"], "Q": ["A"]}, "empty": "沒有標為未找到的項目。"}]}

@@ -1,7 +1,7 @@
 # ServiceNow（NOW）事實總帳：每個數字一列（指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因）。
 # 本檔由 now_inputs.py（In 頁輸入與 Hist 頁歷史）自動展開成列，再加 KPI、併購、股票分割與賣方對照列；
 # 本檔是 data/facts_servicenow.csv、data/research_servicenow.md 的單一來源（改數字只改 now_inputs.py）。
-# 金額：百萬美元（US$M）；股數百萬股；每股 US$（均已依 2025-12-17 的 5 對 1 股票分割重編）。擷取日 2026-11-28。
+# 金額：百萬美元（US$M）；股數百萬股；每股 US$（均已依 2025-12-17 的 5 對 1 股票分割重編）。擷取日 2026-11-28（G14 市場輸入列為 2026-12-03）。
 # 用法：python3 software_ai/servicenow/facts_servicenow.py   → 寫 data/facts_servicenow.csv
 import csv
 import datetime as dt
@@ -19,12 +19,10 @@ SRC = {
     "Q3PR": (E + "000137371526000092/erq3fy26.htm", "8-K 附件 Q3 2026 新聞稿（2026-10-28）"),
     "Q2PR": (E + "000137371526000072/erq2fy26.htm", "8-K 附件 Q2 2026 新聞稿（2026-07-22）"),
     "Q4PR": (HI.Q4PR.split("（")[0], "Q4／FY2025 新聞稿（2026-01-28）"),
-    "SAH": ("https://stockanalysis.com/stocks/now/history/", "StockAnalysis NOW 歷史收盤價（2026-11-27 收盤）"),
     "SAS": ("https://stockanalysis.com/stocks/now/statistics/", "StockAnalysis NOW statistics（檢查日 2026-11-28；β、賣方目標價）"),
     "RELJ": (HI.RELJ, "相對倍數歷史工具輸出（software_ai/data/tools/relmult_hist.py）"),
     "PSJ": (HI.PSJ, "同業 P/S 工具輸出（software_ai/data/tools/peer_ps_current.py）"),
     "TKS": ("software_ai/servicenow/data/tokenomics_snapshot_v22.0.json", "Tokenomics v22.0 快照（AI供應鏈）"),
-    "MKT": ("software_ai/data/batch2_market_params.json", "第二批市場參數（rf：FRED DGS10 與 US Treasury）"),
 }
 V, I, A, AS, D = "Verified", "Interested-party", "Analogy", "Assumed", "Derived"
 INC_CO = "公司自訂指標／非 GAAP 口徑或管理層說法，傾向呈現成長與獲利改善；定義可變更"
@@ -54,6 +52,8 @@ for key, lab, vals, tag in HI.HIST:
           f"{HI.K25 if suf in ('23', '24', '25') else HI.Q3PR}｜{per_src}", tag if tag != I else I)
 
 # ---------------- In 頁輸入（每鍵一列；基準值） ----------------
+G14_KEYS = {"data_date", "px_date", "px", "rf", "rf_date", "psp_crm", "psp_wday", "psp_adbe", "psp_intu", "psp_sap", "psp_team", "psp_hubs", "ps_peer", "ps_peer_date",
+            "ps_peer_db", "now_ps_now", "rel_mult", "rm_ps", "rm_psg"}
 for it in HI.INP:
     if it[0] == HI.SEC:
         continue
@@ -65,7 +65,8 @@ for it in HI.INP:
     else:
         val = base
     rng = "" if (lo is None and hi is None) else f"；區間 {lo}～{hi}"
-    f(f"In：{lab}（{key}）", val, unit, "見項目", f"{(note or '')[:200]}{rng}", src_of(src), tag, inc or "")
+    f(f"In：{lab}（{key}）", val, unit, "見項目", f"{(note or '')[:200]}{rng}", src_of(src), tag, inc or "",
+      asof="2026-12-03" if key in G14_KEYS else ASOF)
 
 # ---------------- KPI 與事件（文字列） ----------------
 f("客戶數（約）", 8700, "戶", "FY2025 年底", "10-K Item 1：約 8,700 家客戶", f"{HI.K25}｜Item 1", I)
@@ -83,8 +84,9 @@ f("未交割併購", "未找到", "文字", "2026-11-28", "10-Q 與新聞稿未�
 f("債務本金（票據 5,500＋商業本票 2,100）", 7600, "US$M", "2026-09-30", "循環信貸 30 億美元未動用", f"{HI.Q3Q}｜債務附註", V)
 f("營業租賃負債", 891, "US$M", "2026-09-30", "未計入債務（租金費用已在營業費用內）", f"{HI.Q3Q}｜租賃附註", V)
 f("買回授權餘額", 4200, "US$M", "2026-09-30", "約 42 億美元", f"{HI.Q3Q}｜權益附註", V)
-f("同業 P/S（中位）", 3.69, "倍", "2026-11-13 至 2026-11-27", "7 家；市值÷最新 TTM 營收", f"{SRC['PSJ'][0]}｜peers", A, INC_MKT)
-f("相對倍數 geo_base／ps_only／psg_only", "1.7594／1.6520／1.8738", "x", "2021-12-31 至 2026-09-30", "P/S 與 PSG 兩讀數相差 13.4%（未達 30% 旗標；方法 v2）", f"{SRC['RELJ'][0]}｜sens", D)
+f("同業 P/S（中位；G14）", HI.PP["peer_median_ps"], "倍", HI.PPD, f"{HI.PP_N} 家；市值（收盤×股數）÷最新 TTM 營收；逾期 {HI.PP['n_stale']} 家；v0.1 為 3.69（2026-11-13 至 11-27 混合價格日）；部分同業 TTM 營收落後一季，P/S 略偏高", f"{SRC['PSJ'][0]}｜groups.all.peer_median_ps；股數與 TTM 營收 software_ai/data/px/peer_fundamentals_{HI.PXD}.csv", D, asof="2026-12-03")
+f("季度實績查核（G14）", "截至 2026-12-02 無新季度實績", "文字", "Q3 2026 為最近實績季", "最近實績季 Q3 2026（期末 2026-09-30；10-Q 與 8-K 新聞稿 2026-10-28）；EDGAR 申報清單（data.sec.gov submissions，WebFetch 讀取）於 2026-10-28 後只有 Form 4、Form 144；Q4 2026 期末 2026-12-31 晚於 2026-12-02，不可能已公布", "https://data.sec.gov/submissions/CIK0001373715.json｜filings.recent", V, asof="2026-12-03")
+f("相對倍數 geo_base／ps_only／psg_only", f"{HI.RM['geo_base']:.4f}／{HI.RM['sens']['ps_only']:.4f}／{HI.RM['sens']['psg_only']:.4f}", "x", "2021-12-31 至 2026-09-30", f"P/S 與 PSG 兩讀數相差 {HI.RM['divergence']:.1%}（未達 30% 旗標；方法 {HI.RM_METHOD[:2]}，生成日 {HI.RM_GEN}；NOW 數值與 v0.1 相同）", f"{SRC['RELJ'][0]}｜sens", D)
 f("賣方平均目標價（對照）", 154.88, "US$", "2026-11-28 查閱", "49 位；只作對照", f"{SRC['SAS'][0]}｜analyst price targets", I, INC_SELL)
 
 NOT_FOUND = [

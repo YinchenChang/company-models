@@ -8,7 +8,7 @@ import os
 import ad_inputs as AI
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASOF = "2026-11-29"
+ASOF = "2026-11-29"   # 研究包資料的擷取日（G14 的市場輸入列另標 2026-12-03）
 V, I, A, AS, D = "Verified", "Interested-party", "Analogy", "Assumed", "Derived"
 INC_CO = "公司自訂指標或管理層說法，傾向呈現成長與獲利改善；定義可變更"
 INC_SELL = "賣方預估與目標價；賣方有評等與投行業務關係"
@@ -30,7 +30,11 @@ SRC = {
     "SAF": ("https://stockanalysis.com/stocks/adbe/forecast/", "StockAnalysis ADBE forecast（S&P Global；頁面 2026-10-13）", I, "賣方共識與目標價"),
     "FRED": ("https://fred.stlouisfed.org/series/DGS10", "FRED DGS10（美國 10 年期公債；批次統一值 software_ai/data/batch2_market_params.json，2026-11-25）", V, "rf"),
     "RM": ("software_ai/data/relmult_hist/out/adobe.json", "相對倍數歷史工具輸出（relmult_hist.py；窗口 2021-12-31 至 2026-09-30）", D, "rel_mult 與兩讀數"),
-    "PSD": ("software_ai/data/relmult_hist/peer_ps.d/20261127/adobe.csv", "同業現價 P/S 檔（市值÷最新 TTM 營收；Trading Economics 價格、資料庫與 StockAnalysis TTM）", D, "ps_peer"),
+    "PSD": ("software_ai/data/relmult_hist/peer_ps.d/20261127/adobe.csv", "同業現價 P/S 檔（v0.1 用；價格日 2026-11-27；Trading Economics 價格、資料庫與 StockAnalysis TTM）", D, "v0.1 ps_peer"),
+    "PX14": (f"software_ai/data/px/closes_{AI.PXD}.csv", "全批統一收盤價檔（Yahoo Finance 日線，未還原股利；經 software_ai/data/tools/px.py 讀取；工作單 G14）", V, "px"),
+    "RF14": (f"software_ai/data/market_params_{AI.PXD}.json", "全批統一無風險利率檔（rf.US；工作單 G14）", V, "rf"),
+    "PS14": (f"software_ai/data/relmult_hist/out/{AI.PPF}", "同業現價 P/S 檔（價格日 2026-12-02；股數與 TTM 營收見 data/px/peer_fundamentals_20261202.csv；工作單 G14）", D, "ps_peer"),
+    "EDG": ("https://data.sec.gov/submissions/CIK0000796343.json", "SEC EDGAR 申報清單（Adobe；2026-12-03 讀取）", V, "季度實績查核（G14）：最近 10-Q 為 2026-09-22 申報（期末 2026-08-28），之後無新季報／財報 8-K"),
     "SA_ADSK": ("https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly", "StockAnalysis ADSK ratios（季；寫入 raw/ADSK.txt）", A, "ADSK P/S 歷史"),
 }
 F = []   # 事實列
@@ -108,14 +112,22 @@ f("賣方平均目標價", 272.31, "US$", "2026-10-13", "39 位；低 195、高 
 f("賣方共識 FY2026 營收", 26610, "US$M", "FY2026", "Q3 後", "SAF", "Forecast", I, INC_SELL)
 f("賣方共識 FY2027 營收", 29040, "US$M", "FY2027", "摘要框；明細表鎖住", "SAF", "Forecast", I, INC_SELL)
 f("賣方共識 FY2027 非 GAAP EPS", 27.51, "US$", "FY2027", "摘要框", "SAF", "Forecast", I, INC_SELL)
-f("ADBE 收盤價", 234.79, "US$", "2026-11-27", "Fox Business（Nov 27, 2026, 1:00 PM EDT，Closed Market）與 StockAnalysis（At close: Nov 27, 2026）兩處同值；前一收盤 232.83；對照 Trading Economics 敘述句 234.14（差 0.28%）", "FOX", "Quote", D, INC_MKT)
-f("ADBE 收盤價（第二來源）", 234.79, "US$", "2026-11-27", "StockAnalysis（At close: Nov 27, 2026）；前一收盤 232.83", "SAQ", "Quote", D, INC_MKT)
+f("ADBE 收盤價（v0.1）", 234.79, "US$", "2026-11-27", "Fox Business（Nov 27, 2026, 1:00 PM EDT，Closed Market）與 StockAnalysis（At close: Nov 27, 2026）兩處同值；前一收盤 232.83；對照 Trading Economics 敘述句 234.14（差 0.28%）", "FOX", "Quote", D, INC_MKT)
+f("ADBE 收盤價（第二來源；v0.1）", 234.79, "US$", "2026-11-27", "StockAnalysis（At close: Nov 27, 2026）；前一收盤 232.83", "SAQ", "Quote", D, INC_MKT)
 f("ADBE β（5 年月報酬）", 1.41, "x", "無日期", "Yahoo Finance", "YF", "Key statistics", A, INC_MKT)
 f("ADBE β", 1.37, "x", "2026-11-27", "Fox Business（Schwab 同日 1.38，可能同源）", "FOX", "Quote", A, INC_MKT)
-f("美國 10 年期公債殖利率", 0.0485, "比率", "2026-11-25", "批次統一值（FRED DGS10 與財政部兩來源一致）", "FRED", "DGS10", V)
+f("美國 10 年期公債殖利率（v0.1）", 0.0485, "比率", "2026-11-25", "前一版批次統一值（FRED DGS10 與財政部兩來源一致）；v0.2 改讀 market_params_20261202.json", "FRED", "DGS10", V)
 f("相對倍數 geo_base", AI.RMJ["geo_base"], "x", "窗口 2021-12-31 至 2026-09-30", f"方法 v2：P/S 讀數 {AI.RMJ['ps_reading']:.4f} 與 PSG 讀數 {AI.RMJ['psg_reading']:.4f} 幾何平均（舊 v1 基準 0.8575）", "RM", "geo_base", D)
-f("同業中位 P/S（2026-11-27）", 4.46, "x", "2026-11-27", "7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）；4 家資料日早於 11-27", "PSD", "peer_median_ps", D)
-f("ADBE 現行 P/S", 3.51, "x", "2026-11-27", "市值 91,127（以 234.14 計）÷TTM 營收 25,970；以 234.79 計為 3.52（模型 rel_ps_now 以現價重算）", "PSD", "own_ps", D)
+f("同業中位 P/S（v0.1，2026-11-27）", 4.46, "x", "2026-11-27", "7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）；4 家資料日早於 11-27", "PSD", "peer_median_ps", D)
+f("ADBE 現行 P/S（v0.1）", 3.51, "x", "2026-11-27", "市值 91,127（以 234.14 計）÷TTM 營收 25,970；以 234.79 計為 3.52（模型 rel_ps_now 以現價重算）", "PSD", "own_ps", D)
+
+# ---------------- 市場輸入更新（工作單 G14，2026-12-03）：讀 software_ai/data 的共用資料檔 ----------------
+f("ADBE 收盤價（G14 現價）", AI.PXC["close"], "US$", AI.PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", "PX14", "代號 ADBE", V, asof="2026-12-03")
+f("美國 10 年期公債殖利率（G14）", AI.PXR["value"], "比率", AI.PXR["date"], "CBOE ^TNX 收盤 5.076（現價日同日）；FRED 至 2026-11-30 為 4.93（12-01、12-02 擷取時尚未公布），公布後應複核", "RF14", "rf.US", V, asof="2026-12-03")
+f("同業中位 P/S（G14；7 家）", AI.PP["peer_median_ps"], "x", AI.PPD, f"7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）皆為 12-02 價格日，逾期 {AI.PP['n_stale']} 家；中位為 {AI.PP_MED_NAME}；部分同業 TTM 營收落後一季（資料商快照早於最近財報），P/S 略偏高", "PS14", "adobe.groups.all.peer_median_ps", D, asof="2026-12-03")
+f("ADBE 現行 P/S（G14）", AI.PP_OWN, "x", AI.PPD, f"市值 {AI.PXC['close'] * 389.2:,.1f}（{AI.PXC['close']:.2f}×389.2）÷TTM 營收 25,970（Q3 FY2026）", "PS14", "adobe.own_ps", D, asof="2026-12-03")
+f("相對倍數 geo_base（G14）", AI.RMJ["geo_base"], "x", "窗口 2021-12-31 至 2026-09-30", "方法 v2（2026-11-30）；歷史序列本版未加新季，數值與 v0.1 相同；低／高 0.7010／1.8123", "RM", "geo_base", D, asof="2026-12-03")
+f("季度實績查核（G14）", "截至 2026-12-02 無新季度實績", "文字", "Q3 FY2026（期末 2026-08-28）為最近實績季", "EDGAR 申報清單：最近 10-Q 2026-09-22；之後只有 Form 4 與 8-K/A（2026-12-01，Item 5.02 領導層）；Q4 FY2026 於 2026-11-27 結束，預計約 2026-12-09 公布", "EDG", "submissions", V, asof="2026-12-03")
 
 NOT_FOUND = [
     "席位數與每席位年費（Adobe 不揭露；以席位指數×單價指數拆分，無法由公開資料單獨驗證；待 unit_economics 擴充）",
@@ -125,13 +137,13 @@ NOT_FOUND = [
     "選擇權餘額與履約價（10-Q 摘錄未見選擇權表；基準以 0 計）",
     "完整營運資金變動分項（取得的現金流量表摘錄只含遞延營收變動；其他營運資產負債變動 9M26 約 −345 未入模型）",
     "融資租賃負債（未找到；視為 0）",
-    "ADBE 2026-11-27 的交易所官方收盤價（取兩個資料商同值 234.79；Trading Economics 敘述句 234.14 作對照）",
+    "ADBE 的交易所官方收盤價（v0.1 取兩個資料商同值 234.79；v0.2 取 Yahoo Finance 日線 222.81，皆非交易所官方值）",
     "非 GAAP 稅率（公司未在取得的文件中直接列示；以 Q3 非 GAAP EPS 反推）",
     "Q4 FY2025 與 Q1 FY2026 新聞稿的網址（數字已以 10-K 與 10-Q 相減核對一致，但來源網址未保存）",
     "MNDY（monday.com）2026-11-27 前後的價格（只有 10-26／10-27 的舊值，因此排除於同業之外）",
     "Semrush 歸屬客群（假設全屬 CMP；公司未明說）",
     "FTC／DOJ ROSCA 和解金額（公司未揭露）",
-    "同業 INTU、WDAY、ADSK 於 11 月公布新季後的最新 TTM 營收（取不到；P/S 偏高估，不影響方向判讀）",
+    "同業 ADSK、CRM、DOCU 的最新季 TTM 營收（資料商頁面快照早於其最近財報；P/S 偏高估，不影響方向判讀）",
     "Topaz Labs 併購完成後的營收貢獻（未交割，不入模型）",
 ]
 

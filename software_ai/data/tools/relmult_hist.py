@@ -62,7 +62,7 @@ COMPANIES = {
     "paloalto":   ("PANW",      {"all": ["FTNT", "ZS", "CHKP"]}),
     "trendmicro": ("TRENDMICRO", {"all": ["CHKP", "GEN", "QLYS", "FTNT"]}),
 }
-FIRST_BATCH = frozenset(COMPANIES)      # 第一批 14 家：方法 v1（規格第 4 節）
+FIRST_BATCH = frozenset(COMPANIES)      # 第一批 14 家：2026-12-03 前為方法 v1；全批更新（G14）起改 v2（規格第 4 節）
 CUR = {t: "JPY" for t in ["FUJITSU", "NRI", "TIS", "TRENDMICRO", "LYCORP", "BIPROGY", "NSSOL", "OBIC", "NEC", "RECRUIT",
                           "CYBERAGENT", "RAKUTEN", "ZOZO", "MERCARI", "MONOTARO", "HITACHI"]}
 CUR.update({"NAVER": "KRW", "KAKAO": "KRW"})
@@ -318,7 +318,7 @@ def growth_ratio_v2(co, peers):
 
 
 def analyse(name, tk, groups, method=None):
-    v2 = (method or ("v1" if name in FIRST_BATCH else "v2")) == "v2"
+    v2 = (method or "v2") == "v2"      # 2026-12-03 全批更新（工作單 G14）起：第一批也採 v2；v1 只在 --method v1 時重現舊值
     co = build_points(tk, v2)
     res = dict(company=name, ticker=tk, currency=CUR.get(tk, "USD"), generated=str(dt.date(2026, 11, 30) if v2 else dt.date(2026, 11, 17)),
                method="PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
@@ -412,7 +412,7 @@ def fmt(x, n=2):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--company")
-    ap.add_argument("--method", choices=["v1", "v2"], help="覆寫方法版本（預設：第一批 v1、第二批起 v2）")
+    ap.add_argument("--method", choices=["v1", "v2"], help="覆寫方法版本（預設 v2；2026-12-03 全批更新起第一批也採 v2）")
     A = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
     rows = []

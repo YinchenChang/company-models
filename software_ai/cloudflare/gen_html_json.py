@@ -31,6 +31,9 @@ YC = "CDEFGHIJK"
 XK = find("PL", "延伸期第 k 年")          # 延伸期區塊（G13b）：欄 C..G＝FY2033E..FY2037E
 XFMT = ["n0", "p1", "n0", "p1", "n0", "n0", "p1", "p1", "p1", "n0", "n0", "n0", "p1", "n0", "n0", "n2", "n3", "n0", "n0", "n0", "n2", "p1", "n3"]
 SX = find("Sens", "延伸期拆解")
+SX_END = SX + 1
+while wb["Sens"].cell(SX_END + 1, 1).value: SX_END += 1          # 延伸期拆解表的最後一列（空列前）
+G14R = find("Sens", "G14 影響拆解")
 RH_END = find("RelHist", "PS 讀數（歷史中位）") - 2
 DX = find("README", "合理性關卡診斷")
 EV = find("README", "2026 Q3 事件")
@@ -88,7 +91,9 @@ cfg = {
     {"type": "table", "collapse": True, "summary": "展開：全部案例（加權、DCF、Comparable 目標價）", "head": ["案例", "設定", "鍵", "低案加權", "高案加權", "低案 DCF", "高案 DCF", "低案 Comparable", "高案 Comparable", "低案評等", "高案評等"],
      "rowgen": {"sheet": "Sens", "rows": f"{case_first}-{case_last}", "cols": list("ABCDEFGHIJK"), "fmts": ["", "", "", "n2", "n2", "n2", "n2", "n2", "n2", "", ""]}},
     {"type": "table", "caption": "@Sens!A%d" % SX, "head": [f"@Sens!{c}{SX+1}" for c in "ABCDEFGH"],
-     "rowgen": {"sheet": "Sens", "rows": f"{SX+2}-{SX+10}", "cols": list("ABCDEFGH"), "fmts": ["", "", "n0", "n0", "n0", "n2", "n2", ""]}},
+     "rowgen": {"sheet": "Sens", "rows": f"{SX+2}-{SX_END}", "cols": list("ABCDEFGH"), "fmts": ["", "", "n0", "n0", "n0", "n2", "n2", ""]}},
+    {"type": "table", "caption": "@Sens!A%d" % G14R, "head": [f"@Sens!{c}{G14R+1}" for c in "ACDEFGHIJ"],
+     "rowgen": {"sheet": "Sens", "rows": f"{G14R+2}-{G14R+6}", "cols": list("ACDEFGHIJ"), "fmts": ["", "n2", "n2", "n2", "sp1", "", "n0", "n0", "n0"]}},
     {"type": "kv", "items": [["build_id", "@Sens!D3"], ["模型狀態", "@Sens!D4"], ["@Sens!A5", "@Sens!D5|n2"], ["@Sens!A6", "@Sens!D6|n2"]]}]},
   {"id": "revdcf", "title": "反向 DCF：現價隱含什麼", "blocks": [
     {"type": "note", "parts": ["@RevDCF!A1"]}, {"type": "note", "parts": ["@RevDCF!A2"]},

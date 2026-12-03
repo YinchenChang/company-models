@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-02",
+ "source": "data/relmult_hist/peer_ps.d/20261202/crowdstrike.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "crowdstrike": {
+   "ticker": "CRWD",
+   "own_ps": 42.8819,
+   "groups": {
+    "all": {
+     "peer_median_ps": 12.42765,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PANW": 26.6774,
+      "FTNT": 13.7826,
+      "ZS": 12.8854,
+      "OKTA": 11.9699,
+      "S": 8.1243,
+      "CHKP": 6.017
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 7.66,
+      "n_peers": 6
+     },
+     "change_vs_db": 0.6224086161879896,
+     "note": ""
+    }
+   }
+  }
+ }
+}

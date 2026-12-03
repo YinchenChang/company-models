@@ -6,11 +6,13 @@ import csv, datetime, os, sys
 D = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(D))
 import build_fortinet as B
-TODAY = "2026-11-29"
+TODAY = "2026-11-29"      # 研究包原擷取日（v0.1）；v0.2 的市場輸入列（現價、rf、同業 P/S）改標 NEWDAY
+NEWDAY = "2026-12-03"
+MKT = {"px", "px_date", "rf", "rf_date", "data_date", "ps_date", "psd_pa", "psd_c", "psd_z", "psd_cr", "ps_pa", "ps_c", "ps_z", "ps_cr", "tv_end"}
 ROWS = []
-def add(metric, val, unit, period, basis, src, tag="Verified", inc=""):
+def add(metric, val, unit, period, basis, src, tag="Verified", inc="", day=None):
     if isinstance(val, (datetime.date, datetime.datetime)): val = val.strftime("%Y-%m-%d")
-    ROWS.append([metric, val, unit, period, basis, B.SRC.get(src, src), TODAY, tag, inc])
+    ROWS.append([metric, val, unit, period, basis, B.SRC.get(src, src), day or TODAY, tag, inc])
 FYBASIS = "GAAP"
 for k, item, unit, vals, tag, src, inc in B.HIST + B.EXTRA_HIST:
     for y, v in vals.items():
@@ -39,14 +41,14 @@ for it in B.IN:
     if it[0] == "sec": continue
     k, item, unit, lo, base, hi, tag, src, note, inc, fmt = it
     if isinstance(base, str) and base.startswith("="):
-        add(item, "公式 " + base, unit, "—", "In 頁基準欄", src, "Derived" if tag in ("Derived", "Verified") else tag, inc)
+        add(item, "公式 " + base, unit, "—", "In 頁基準欄", src, "Derived" if tag in ("Derived", "Verified") else tag, inc, NEWDAY if k in MKT else None)
     elif base is not None:
         rng = f"；敏感度區間 {lo}／{hi}" if lo is not None and hi is not None else ""
-        add(item + f"（鍵 {k}）", base, unit, "—", "In 頁基準欄" + rng, src, tag, inc)
+        add(item + f"（鍵 {k}）", base, unit, "—", "In 頁基準欄" + rng, src, tag, inc, NEWDAY if k in MKT else None)
 # 同業 P/S 與歷史相對倍數（共用庫）
 for tk, v in B.PSG["peers"].items():
-    add(f"同業 P/S {tk}", v, "x", "價格日見 In 頁", "市值÷TTM 營收（股權口徑）", "PS", "Derived")
-add("同業中位 P/S", B.PSG["peer_median_ps"], "x", "2026-11-27 基準日（各家價格日較舊）", "中位數（4 家）", "PS", "Derived")
+    add(f"同業 P/S {tk}", v, "x", "價格日見 In 頁", "市值÷TTM 營收（股權口徑）", "PS", "Derived", "", NEWDAY)
+add("同業中位 P/S", B.PSG["peer_median_ps"], "x", B.PXD + " 基準日（四家同日）", "中位數（4 家）", "PS", "Derived", "", NEWDAY)
 add("共用庫 PS 讀數", B.RELG["ps_reading"], "x", "歷史", "RelHist", "software_ai/data/relmult_hist/out/fortinet.json", "Derived")
 add("共用庫 PSG 讀數", B.RELG["psg_reading"], "x", "歷史", "RelHist", "software_ai/data/relmult_hist/out/fortinet.json", "Derived")
 add("共用庫 geo_base", B.RELG["geo_base"], "x", "歷史", "兩讀數幾何平均", "software_ai/data/relmult_hist/out/fortinet.json", "Derived")

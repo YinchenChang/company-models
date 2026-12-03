@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kakao 個股模型 v0.1 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
+"""Kakao 個股模型 v0.2 敏感度：In 頁每個有低／高區間的鍵（含聯動與組合案）一次改，整本以 LibreOffice 重算；並對敏感度最大的營運輸入做整本重算反解（G2 第 9 條）。
 用法：python3 software_ai/kakao/sens_kakao.py <工作目錄> <輸出 sens.json> [JOBS]
 """
 import json, os, subprocess, sys, concurrent.futures as cf
@@ -20,7 +20,7 @@ NONOP = {"beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "pe_inv", "dil", "f
 def recalc(raw, tag):
     od = os.path.join(WD, "o_" + tag)
     os.makedirs(od, exist_ok=True)
-    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag if JOBS > 1 else 'one'}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"))
     return os.path.join(od, os.path.basename(raw))
 

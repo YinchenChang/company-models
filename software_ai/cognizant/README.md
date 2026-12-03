@@ -1,29 +1,29 @@
-# software_ai/cognizant/ — Cognizant（CTSH）個股模型 v0.1（原型 L：按人力計價）
+# software_ai/cognizant/ — Cognizant（CTSH）個股模型 v0.2（原型 L：按人力計價）
 
-**本版未做事前驗證**（工作單 G11）。工作單：`software_ai/docs/workorders/20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共通規則、研究包格式、G、G2–G10）。樣板：`software_ai/accenture/`（v0.2.3）。
+**本版未做事前驗證**（工作單 G11）。工作單：`software_ai/docs/workorders/20261203_G14_12月全批更新.md`（G14，本版）、`20261129_第二批_個股模型.md`（G11）與 `20261116_第一批_研究包與單位經濟.md`（共通規則、研究包格式、G、G2–G10）。樣板：`software_ai/accenture/`（v0.3）。
 
-**建置：** `bash software_ai/cognizant/make_v01.sh`（`SENS=1 JOBS=2` 重跑敏感度與反解）。成品 `dist/20261129_Cognizant個股模型_v0.1.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/cognizant/make_v02.sh`（`SENS=1 JOBS=1` 重跑敏感度與反解；`WD=`、`TMPDIR=` 指定暫存與 LibreOffice 設定檔位置）。成品 `dist/20261203_Cognizant個股模型_v0.2.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/20261129_Cognizant個股模型_v0.1.xlsx -->
-| 項目 | v0.1 |
-|---|---|
-| 現價 | 63.42 |
-| DCF 目標價 | 78.84 |
-| Comparable（P/S 主腿）目標價 | 51.41 |
-| 加權目標價（上檔空間） | 65.13（+2.7%） |
-| 投資建議 | 中立 |
-| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 9,600.0／8,822.0／7,034.3 |
+<!-- version-table: dist/_待刪除/20261129_Cognizant個股模型_v0.1.xlsx｜dist/20261203_Cognizant個股模型_v0.2.xlsx -->
+| 項目 | v0.1 | v0.2 |
+|---|---|---|
+| 現價 | 63.42 | 63.88 |
+| DCF 目標價 | 78.84 | 76.99 |
+| Comparable（P/S 主腿）目標價 | 51.41 | 51.28 |
+| 加權目標價（上檔空間） | 65.13（+2.7%） | 64.13（+0.4%） |
+| 投資建議 | 中立 | 中立 |
+| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 9,600.0／8,822.0／7,034.3 | 9,600.0／8,822.0／7,034.3 |
 <!-- /version-table -->
 
-**命題：** AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。AI 前營收 R0＝交付人力 × 利用率 × 可用工時 × 時薪；AI 後營收＝R0 −（被自動化工時 × 時薪 ×（1−價格保留率））＋ R0 × 新專案占比；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`，任務 5）。變數名稱沿用 `software_ai/unit_economics`（L_util、L_hrs、L_rate、a、r、n），該模型 v0.1 完成前在本模型 In 頁自建（v0.2 改讀 unit_economics）。
+**命題：** AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。AI 前營收 R0＝交付人力 × 利用率 × 可用工時 × 時薪；AI 後營收＝R0 −（被自動化工時 × 時薪 ×（1−價格保留率））＋ R0 × 新專案占比；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`，任務 5）。變數名稱沿用 `software_ai/unit_economics`（L_util、L_hrs、L_rate、a、r、n），該模型完成前在本模型 In 頁自建（待其完成後改讀；本版未改）。
 
 **結構：** README、In、Q（10-K 與 10-Q 歷史）、Seg（命題與四分部營收）、PL（標準損益表、分部營收與營業利益、三情境）、DCF（含收支關卡）、Val、RevDCF、Recon（含整本重算反解）、Sens、Sources。官方報告分部四個（Health Sciences、Financial Services、Products and Resources、Communications, Media and Technology；10-K FY2025 Note 17）；分部營收與營業利益合計與合併值差 0。
 
 **情境：** A 樂觀／B 基準／C 保守，在 AI 淨效果上分化（自動化比例 `a32`、價格保留率 `r`、新專案占比 `n32`），依據與標記見 In 頁。
 
-**檔案：** `build_cognizant.py`、`sens_cognizant.py`（敏感度與反解，整本重算）、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v01.sh`、`data/`（研究包 `research_cognizant.md`、事實總帳 `facts_cognizant.csv`、Tokenomics 快照、同業 P/S 與歷史相對倍數副本、敏感度與反解結果）、`dist/`。
+**檔案：** `build_cognizant.py`、`sens_cognizant.py`（敏感度與反解，整本重算）、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v02.sh`、`data/`（研究包 `research_cognizant.md`、事實總帳 `facts_cognizant.csv`、Tokenomics 快照、`sens_v02_20261203.json`、`rev_solve_v02.json`；v0.1 的敏感度與反解、同業 P/S 與歷史相對倍數副本在 `data/_待刪除/`，本版不再留副本）、`dist/`。
 
 ## 曆年制與 FY2026 欄
 - 會計年度＝曆年；最新一季 2026 Q3（截至 2026-09-30）。FY2026E 欄＝9M 2026 實績＋Q4E（Q4 2025 營收 × (1＋Q3 年增 4.6%)，不取指引）。DCF 第一期只計 Q4 剩餘天數（計入比例＝(年底−資產負債表日)÷全年天數）。
@@ -35,7 +35,7 @@
 ## 未找到／未查（高不確定性原則：「未找到」與「無法分開」分列）
 - 未找到：利用率、計費工時與時薪、價量拆分、AI 專屬營收與訂單、token 量與代理任務量（公司均未揭露）；新口徑 FY2025 全年分部營業利益；公司債有效利率；融資租賃餘額（10-Q 只列 Term Loan 與融資租賃合併還款 9M 34；基準 0、方向為減項、量級至多約 −0.2 美元／股，Sens 高案 100 百萬美元）；2026-09-30 的未歸屬 RSU／PSU 數（沿用 2025-12-31）；FY2027–FY2028 共識範圍與分析師數；按合約類型（固定價格／時間與材料）的營收占比（摘要工具欄位錯置，捨棄）。
 - 已取得但為 Interested-party（誘因已標）：公司指引、管理層 AI 口述（逾 50% 開發已 AI 輔助、AI 順風服務線約 40%）、員工數與離職率 KPI、Project Leap 成本預估、賣方共識與目標價。
-- 同業 P/S：INFY、GLOB、WIT（2026-10-23 至 10-26）與 EPAM（11-20）、ACN／GIB（11-25）價格日早於 2026-11-27，逐家標「逾期」；PSG 歷史相對倍數有效點 10 < 12，只作參考，rel_mult 取 PS 讀數。
+- 同業 P/S：讀 `software_ai/data/relmult_hist/out/peer_ps_20261202_cognizant.json`（價格日 2026-12-02，6 家，逾期 0 家）；PSG 歷史相對倍數有效點 10 < 12，只作參考，rel_mult 取 PS 讀數（方法 v2）。
 
 ## 不適用與未做
 - Meta 的算力、Tokenomics 自用 AI 讀法 2、Wattonomics 對照：不適用：Cognizant 不自建算力，推論成本為向模型商購買。
@@ -43,7 +43,7 @@
 - 事前驗證：未做。
 - EV／EBIT 對照列：未做（同業 EV 與營業利益未取；不進目標價）。
 - 未入模型：DyFlex 收購（約 210，預計 2027 Q1 交割；僅在 FY2027 併購現金假設內）、India 上市評估、2026-12-08 開庭的訴訟（未列應計）。
-- 無風險利率：美國 10 年期 4.85%（FRED DGS10，2026-11-25；與同批統一，來自 `software_ai/data/batch2_market_params.json`）。
+- 無風險利率：美國 10 年期 5.08%（`px.rf("US")`，^TNX 收盤，2026-12-02；標 Verified；FRED 12-02 值公布後應複核；來自 `software_ai/data/market_params_20261202.json`）。
 
 ## 合理性關卡（G3 第 3 條）診斷
 見成品 README 頁 A19（公式組字）：DCF 目標價÷現價、EV 最小值、評等、FY2026E 營收與調整後營業利益率對指引差距；指引與共識只作對照（Interested-party），不作基準。
@@ -54,9 +54,19 @@
 - 歷史財報數字經 WebFetch 摘要轉錄，已以恆等式（分部和、損益表、季合計）核對；非原始 PDF 逐行比對。
 - 展示層與治理檢查見 make 腳本末段。
 
-## 獨立核對必修項修正（2026-11-29；同版 v0.1 重建）
+## v0.1 獨立核對必修項修正（2026-11-29；歷史紀錄，下列數字為 v0.1 當時值，v0.2 的數字見成品）
 - 落差分解（Val 落差分解區，公式組成，合計＝總落差，有檢查列）：股票薪酬項＝加回版 DCF − 標準 DCF（情境 B 約 +6.2 美元）；槓桿項＝淨現金÷評價股數×(1+ke)，約 −0.1 美元（P/S 主腿為股權口徑，不扣股票薪酬、不加淨現金）；倍數項為餘項，其中約 14.4 美元是相對倍數由現行 0.771 回到 5 年中位 0.602 所隱含的 −22% 重估，用現行相對值時 Comparable 約 65.8 美元（診斷，不進基準）。
 - PSU 1.6M（最高績效）移出基準股數（評價股數 451.0→449.5 百萬股）；Sens 高案計入全額，影響加權目標價 −0.34%（約 −0.22 美元）、DCF −0.27 美元。
 - β：StockAnalysis 0.83、Yahoo 5 年月 0.85（主串提供，本環境連不上 Yahoo，未重抓），基準取平均 0.84，區間 0.70–1.00（Assumed）；Sens 的 β 案使 DCF ±約 4 美元、加權目標價約 ±3%。
 - 淨現金：納入長期投資 +107（10-Q 資產負債表）與 Q4 股利 −147.5（每股 0.33 × 447.03M；2026-11-25 已付）；融資租賃餘額未找到。三項 Sens 皆有案。
-- 同業 INFY、GLOB、WIT（價格日 2026-10-23 至 10-26）與 EPAM 仍標逾期，未更新。
+- v0.1 當時同業 INFY、GLOB、WIT 與 EPAM 標逾期；v0.2 已全數換到 2026-12-02。
+
+## v0.2 改版（G14，2026-12-03）
+- **市場輸入改讀共用檔、不留副本：** 現價（CTSH 63.88，2026-12-02）與 rf（5.08%）經 `software_ai/data/tools/px.py` 讀；同業現價 P/S 讀 `relmult_hist/out/peer_ps_20261202_cognizant.json`；歷史相對倍數讀 `relmult_hist/out/cognizant.json`（方法 v2，產生日 2026-11-30）。`data/` 內不再有同業 P/S 與相對倍數副本（v0.1 的副本移 `data/_待刪除/`），`sens_cognizant.py` 也直接讀共用檔。前一版驗收提到的「相對倍數副本」問題至此消除。
+- **終值折現（量測，未修改）：** 現行永續價值折現年數＝`DCF!L12`＝（FY2032 年底 2032-12-31 − 股價基準日 2026-12-02）÷ 365＝6.085 年；「評價日到最後一個預測年度年底」同為 6.085 年（FY2032 期中為 5.585 年，不是終值用的年數）。兩者相同，故不改、Sens 不加「終值以期中折現」對照案。
+- **歷史相對倍數：** v1 改 v2 對本公司數值不變（PS 讀數 0.6020、基準＝只有 PS；PSG 讀數 0.7990 因有效點 10 < 12 只作參考；讀共用檔與 v0.1 副本逐位相同）。
+- **財報實績：** 截至 2026-12-02 無新季度實績。SEC EDGAR 申報清單（`data.sec.gov/submissions/CIK0001058290.json`）在 2026-10-29 的 10-Q（Q3 2026，0001058290-26-000041）與 8-K 之後只有 2026-11-10 的 Form 4 與 Schedule 13G/A；最新一季仍為 2026 Q3，未滾入任何財報數字。
+- **重現前一版：** 以新程式餵 v0.1 的輸入（現價 63.42、rf 4.85%、2026-11-27 同業 P/S），整本重算後 2,665 個數值格與 v0.1 成品逐格相同（差 0）。
+- **影響拆解（整本重算）：** 見成品 README 頁與回報；終值折現慣例與相對倍數兩列無變動；市場輸入合計使 DCF 78.84→76.99、Comparable 51.41→51.28、加權 65.13→64.13；評等維持中立（上檔 +0.4%，距 ±25% 邊界各約 25 個百分點）。
+- **股票薪酬：** 本模型股票薪酬占營收約 0.9%（現金流量表口徑），遠低於 G13 區間，G13 不適用；加回版 DCF 讀數只作對照（見成品 Val）。
+- **版本表：** 見本檔上方（由成品產生）。

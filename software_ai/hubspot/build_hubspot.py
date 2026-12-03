@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""HubSpot（HUBS）個股模型 v0.2.2 建置腳本（AI 軟體應用 Project；原型 S：按席位計價，AI 代理按任務計價）。
+"""HubSpot（HUBS）個股模型 v0.3 建置腳本（AI 軟體應用 Project；原型 S：按席位計價，AI 代理按任務計價）。
 
-用法（由 make_v01.sh 呼叫；敏感度與反解由 敏感度程式 呼叫本檔）：
+用法（由 make_v03.sh 呼叫；敏感度與反解由 敏感度程式 呼叫本檔）：
   python3 build_hubspot.py <輸出 raw.xlsx> [--sens data/sens_v01.json] [--kreq data/kreq_v01.json] [--set 鍵=值 ...]
 公開 repo：只含公司與市場事實，不含任何個人情境。本版未做先驗。
 """
@@ -21,9 +21,9 @@ from hs_inputs import D, HCOLS, HIST, HLAB, HSUF, INP, SCN_ROWS, SEC
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
-VERSION = "v0.2.2"
-BUILD_DATE = "2026-11-24"
-FILE_DATE = "20261124"
+VERSION = "v0.3"
+BUILD_DATE = "2026-12-03"
+FILE_DATE = "20261203"
 YEARS = list(range(2023, 2033))
 YC = {y: L_(3 + i) for i, y in enumerate(YEARS)}          # C..L；FY2026E＝F
 FC = list(range(2027, 2033))
@@ -81,7 +81,7 @@ def tf(*parts):
             for i in range(0, len(p), 200):
                 out.append('"' + p[i:i + 200].replace('"', '""') + '"')
         else:
-            out.append(f'TEXT({p[0]},"{p[1]}")')
+            out.append(f'({p[0]})' if p[1] == "@" else f'TEXT({p[0]},"{p[1]}")')   # 文字式不經 TEXT：LibreOffice 會把「4.3%」之類的字串轉回數字
     return "=" + "&".join(out)
 
 
@@ -94,16 +94,19 @@ def parse_ov(argv):
     for i, a in enumerate(argv):
         if a == "--set":
             k, v = argv[i + 1].split("=", 1)
-            ov[k] = float(v)
+            try:
+                ov[k] = float(v)
+            except ValueError:
+                ov[k] = dt.datetime.fromisoformat(v)      # 日期（還原舊輸入的核對用）
     return ov
 
 
 EXTRA_CASES = [   # (標籤, 設定文字, 方向, [(鍵, 值)...], 鍵欄文字)
     ("token 價格與任務售價聯動（價格 2 倍）", "tk_pscale＝2；link_pass＝1（成本與售價同步）", "高", [("tk_pscale", 2.0), ("link_pass", 1.0)], "tk_pscale+link_pass"),
     ("token 價格與任務售價聯動（價格 0.5 倍）", "tk_pscale＝0.5；link_pass＝1（成本與售價同步）", "低", [("tk_pscale", 0.5), ("link_pass", 1.0)], "tk_pscale+link_pass"),
-    ("同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）", "ps_peer＝4.03（v0.2 的值；基準 4.95）", "低", [("ps_peer", 4.03)], "ps_peer+db"),
-    ("相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）", "rel_mult＝ps_only 1.259（基準 1.271）", "低", [("rel_mult", 1.2591749963481562)], "rel_mult+ps_only"),
-    ("相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）", "rel_mult＝psg_only 1.284（基準 1.271）", "高", [("rel_mult", 1.283918493055893)], "rel_mult+psg_only"),
+    ("同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）", f"ps_peer＝{HI.PP['db_last_quarter']['median']:.2f}（v0.2 的值；基準 {HI.PP['peer_median_ps']:.2f}）", "低", [("ps_peer", HI.PP["db_last_quarter"]["median"])], "ps_peer+db"),
+    ("相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）", f"rel_mult＝ps_only {HI.RM['sens']['ps_only']:.3f}（基準 {HI.RM['geo_base']:.3f}）", "低", [("rel_mult", HI.RM["sens"]["ps_only"])], "rel_mult+ps_only"),
+    ("相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）", f"rel_mult＝psg_only {HI.RM['sens']['psg_only']:.3f}（基準 {HI.RM['geo_base']:.3f}）", "高", [("rel_mult", HI.RM["sens"]["psg_only"])], "rel_mult+psg_only"),
 ]
 SIDE_NOTE = {"rel_mult": "（歷史低／高）", "tk_pscale": "（上界：只動成本一邊，售價不連動；聯動案另列）", "route": "（路由到便宜模型：全部走 Luna）", "link_pass": "（價格傳導到售價）"}
 
@@ -572,9 +575,9 @@ def build(out, ov=None, sens=None, kreq=None):
     # ───────── Val ─────────
     V = W["Val"]
     VKEYS = ["tpdcf", "tpcomp", "tp", "px", "cons", "up", "upc", "updcf", "tier", "rec_val", "gatev", "rec", "per", "gate_all", "tvsh2", "bdist", "uattr", "dep", "perel",
-             "gap", "gap_sbc", "gap_time", "gap_lev", "gap_mult", "ab_ps0", "ab_tp", "ab_up", "pe_hubs_now", "san_dcf", "san_ev", "san_rec", "san_g", "san_m27", "san_diag"]
+             "gap", "gap_sbc", "gap_time", "gap_lev", "gap_mult", "ab_ps0", "ab_tp", "ab_up", "pe_hubs_now", "san_dcf", "san_ev", "san_rec", "san_g", "san_m27", "san_diag", "scen_tp"]
     VR = {k: 6 + i for i, k in enumerate(VKEYS)}
-    vw0 = VR["san_diag"] + 3
+    vw0 = VR["scen_tp"] + 3
     vw = {k: vw0 + 1 + i for i, k in enumerate(["rf", "beta", "erp", "ke", "kd", "tax", "mc", "wd", "wacc", "g", "ronic", "sh_basic", "rsu", "opt", "sh_val"])}
     VR["wacc_hdr"] = vw0
     d0 = vw["sh_val"] + 3
@@ -589,8 +592,8 @@ def build(out, ov=None, sens=None, kreq=None):
     VR["peer_hdr"] = p0
     VR["peer0"] = p0 + 2
     f_(V, "A1", tf("Val — 目標價（股價基準日＋12 個月＝", ("tp_date", "yyyy-mm-dd"), "）＝DCF ", ("w_dcf", "0%"), "＋Comparable ", ("1-w_dcf", "0%"), "（情境 A／B／C 依權重加權）"))
-    f_(V, "A2", "DCF：FCFF（NOPAT＋折舊攤銷 − 資本支出＋營運資金流入；股票薪酬不加回）以 WACC 折現到評價日（期中慣例），終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC)÷(WACC − g)，再以 ke 推到目標時點。")
-    f_(V, "A3", tf("Comparable 主腿：同業中位 P/S（價格日 2026-11-13，11 家；最舊同業資料日 ", ("ps_peer_date", "yyyy-mm-dd"), "，逾期者見 Recon 第 4 節）× 相對倍數係數 × HUBS 目標時點 TTM 營收 ÷ 稀釋股數。改用 P/S 是為了與 P/S／PSG 相對值同口徑（相對值已內含利潤率差，不能直接套在本益比上，工作單 G6）；前瞻 P/E 法只作對照列，不進加權目標價；單一分部，不做分部加總。"))
+    f_(V, "A2", "DCF：FCFF（NOPAT＋折舊攤銷 − 資本支出＋營運資金流入；股票薪酬不加回）以 WACC 折現到評價日（期中慣例），終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC)÷(WACC − g)，視為 FY2032 年底的價值（折現年數＝評價日到 FY2032 年底；明確期各年期中折現），再以 ke 推到目標時點。")
+    f_(V, "A3", tf(f"Comparable 主腿：同業中位 P/S（價格日 {HI.PPD}，{HI.PP_N} 家；最舊同業資料日 ", ("ps_peer_date", "yyyy-mm-dd"), f"，逾期 {HI.PP['n_stale']} 家，見 Recon 第 4 節）× 相對倍數係數 × HUBS 目標時點 TTM 營收 ÷ 稀釋股數。改用 P/S 是為了與 P/S／PSG 相對值同口徑（相對值已內含利潤率差，不能直接套在本益比上，工作單 G6）；前瞻 P/E 法只作對照列，不進加權目標價；單一分部，不做分部加總。"))
     f_(V, "A4", "結論", bold=True)
     for j, h in enumerate(["項目", "數值", "對照", "對照", "說明"], 1):
         f_(V, f"{L_(j)}5", h, bold=True, fill=HDR)
@@ -610,7 +613,7 @@ def build(out, ov=None, sens=None, kreq=None):
     vr("tpdcf", "DCF 目標價（情境加權）", "=" + "+".join(f"tp_w{s}*CF!C{CB[s]['ps1']}" for s in SC), "0.00", fe="情境權重 25／50／25")
     vr("tpcomp", "Comparable 目標價（同業 P/S 中位數法；情境加權）", "=" + "+".join(f"tp_w{s}*{c}{cmpr['cmpps']}" for s, c in zip(SC, "BCD")), "0.00")
     vr("tp", "目標價（DCF 與 Comparable 加權）", f"=w_dcf*B{VR['tpdcf']}+(1-w_dcf)*B{VR['tpcomp']}", "0.00", fe=tf("DCF 權重 ", ("w_dcf", "0%"), "、Comparable ", ("1-w_dcf", "0%")))
-    vr("px", "現價", "=px", "0.00", fe=tf("股價基準日 ", ("px_date", "yyyy-mm-dd"), "（QuiverQuant 與 ChartRow 兩處同值）"))
+    vr("px", "現價", "=px", "0.00", fe=tf("股價基準日 ", ("px_date", "yyyy-mm-dd"), "（共用現價檔，來源見 In 頁）"))
     vr("cons", "賣方平均目標價（只作對照）", "=c_tp", "0.00", fe="TickFlow 2026-11-16，49 位；只作對照")
     vr("up", "上檔空間：加權目標價", f"=B{VR['tp']}/px-1", "+0.0%;-0.0%")
     vr("upc", "上檔空間：Comparable 目標價", f"=B{VR['tpcomp']}/px-1", "+0.0%;-0.0%")
@@ -652,6 +655,10 @@ def build(out, ov=None, sens=None, kreq=None):
     vr("san_g", "合理性關卡 4：FY2026 營收與非 GAAP 營業利益率對公司指引的最大差距（>10% 須診斷）", f"=MAX(ABS(PL!F{PB['B']['rev']}/g_rev26-1),ABS(PL!F{PB['B']['ngopm']}/(g_ngoi26/g_rev26)-1))", "0.0%", f'=IF(B{VR["san_g"]}>0.1,"觸發","通過")')
     vr("san_m27", "對照：FY2027 非 GAAP 營業利益率（模型）對管理層目標中點的差距（目標非指引，不入關卡）", f"=PL!G{PB['B']['ngopm']}/g_m27-1", "+0.0%;-0.0%")
     vr("san_diag", "診斷結論", f'=IF(COUNTIF(C{VR["san_dcf"]}:C{VR["san_rec"]},"觸發")+IF(C{VR["san_g"]}="觸發",1,0)=0,"四項關卡皆通過：DCF 目標價為現價的 "&TEXT(B{VR["san_dcf"]},"0%")&"，EV 為正，評等 "&B{VR["rec_val"]}&"，FY2026 對指引最大差距 "&TEXT(B{VR["san_g"]},"0.0%")&"；DCF 低於現價主因為股票薪酬費用化（SBC 稅後現值每股 US$"&TEXT(B{VR["gap_sbc"]},"0")&"）與 WACC 對高成長終值的折現，屬經濟判斷而非建模錯誤；股票薪酬加回的 DCF 目標價 US$"&TEXT(B{VR["ab_tp"]},"0")&"（相對現價 "&TEXT(B{VR["ab_up"]},"+0%;-0%")&"）只作對照；Comparable 因相對倍數係數 "&TEXT(rel_mult,"0.00")&" 高於 DCF，兩法差距大，加權目標價距評等界線 "&TEXT(B{VR["bdist"]},"0")&" 個百分點","有關卡觸發：須先診斷輸入或口徑再發布（見 README）")')
+    vr("scen_tp", "情境加權目標價（各情境 A／B／C；DCF 與 Comparable 依權重加權，US$；不是情境機率加權）",
+       "=" + f"w_dcf*CF!C{CB['A']['ps1']}+(1-w_dcf)*B{cmpr['cmpps']}", "0.00",
+       "=" + f"w_dcf*CF!C{CB['B']['ps1']}+(1-w_dcf)*C{cmpr['cmpps']}", "=" + f"w_dcf*CF!C{CB['C']['ps1']}+(1-w_dcf)*D{cmpr['cmpps']}",
+       fe=tf("B／C／D＝情境 A／B／C；以情境權重 ", ("tp_wA", "0%"), "／", ("tp_wB", "0%"), "／", ("tp_wC", "0%"), " 加權＝", ("tp_wA*B" + str(VR["scen_tp"]) + "+tp_wB*C" + str(VR["scen_tp"]) + "+tp_wC*D" + str(VR["scen_tp"]), "0.00"), "，與加權目標價相同；供地圖擷取（工作單 G14 第 6 節）"))
     # WACC 區
     f_(V, f"A{vw0}", "折現率與資本結構（個股 DCF 標準規格第 2 節）", bold=True)
     rows_w = [("rf", "無風險利率 rf", "=rf", "0.00%"), ("beta", "β（Blume 調整後兩來源平均）", "=beta", "0.000"), ("erp", "股權風險溢酬 ERP", "=erp", "0.00%"),
@@ -716,7 +723,7 @@ def build(out, ov=None, sens=None, kreq=None):
         f_(V, f"{c}{cmpr['pe2']}", "=c_pe_hubs", "0.0")
         f_(V, f"{c}{cmpr['cmppe2']}", f"={c}{cmpr['pe2']}*{c}{cmpr['ntm']}", "0.00")
     # 同業表
-    f_(V, f"A{p0}", "同業前瞻 P/E（ChartRow，2026-11-13；分母口徑與租賃處理未核；皆為美國 GAAP 申報人）", bold=True)
+    f_(V, f"A{p0}", "同業前瞻 P/E（ChartRow，2026-11-13；本版未換價（資料庫無同業前瞻 P/E 現價檔），相對現價日逾期，只作對照；分母口徑與租賃處理未核；皆為美國 GAAP 申報人）", bold=True)
     for j, h in enumerate(["同業", "前瞻 P/E（倍）"], 1):
         f_(V, f"{L_(j)}{p0 + 1}", h, bold=True, fill=HDR)
     peers = [it for it in INP if it[0].startswith("pe_") and it[0] not in ("pe_med", "pe_date")]
@@ -976,8 +983,8 @@ def recon(wb, RC, VR, kreq, keyrow):
     row("pe_med", "同業中位數（11 家）", ["=pe_med"], ["0.0"], "股權倍數（有槓桿）配本公司非 GAAP EPS（有槓桿）；乘目標時點 NTM EPS（FY2027、FY2028 依日期加權）")
     row("pe_hubs", "HUBS 現行前瞻 P/E（ChartRow）", ["=c_pe_hubs"], ["0.0"], "")
     row("pe_ratio", "現行倍數 ÷ 同業中位數", [f"=B{A['pe_hubs']}/B{A['pe_med']}"], ["0.00"], "")
-    row("pe_rr", "隱含重估：若 HUBS 回到同業中位數的倍數，相對現行倍數的變動", [f"=1/B{A['pe_ratio']}-1"], ["+0.0%;-0.0%"], "模型相對倍數係數 1.27（幾何平均基準）高於 HUBS 現行前瞻 P/E 相對值：即假設 HUBS 倍數相對同業回到 P/S／PSG 歷史水準")
-    row("ps_med", "同業中位 P/S（主腿；價格日 2026-11-13）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], "B＝現價日中位（v0.2.1）；C＝資料庫最近一季中位（v0.2；Sens 對照案）；11 家中 5 家資料日早於 2026-11-13，見第 4 節；市值÷TTM 營收（StockAnalysis）")
+    row("pe_rr", "隱含重估：若 HUBS 回到同業中位數的倍數，相對現行倍數的變動", [f"=1/B{A['pe_ratio']}-1"], ["+0.0%;-0.0%"], "模型相對倍數係數（幾何平均基準，見 In 頁）高於 HUBS 現行前瞻 P/E 相對值：即假設 HUBS 倍數相對同業回到 P/S／PSG 歷史水準")
+    row("ps_med", f"同業中位 P/S（主腿；價格日 {HI.PPD}）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], f"B＝現價日中位（共用同業現價 P/S 檔，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）；C＝資料庫最近一季中位（v0.2 的值；Sens 對照案）；市值÷TTM 營收；部分同業 TTM 營收落後一季（資料商快照早於最近財報），P/S 略偏高")
     row("ps_rel", "HUBS 現行 P/S 相對值（現價日）／模型相對倍數係數", ["=rel_ps_now", "=rel_mult"], ["0.00", "0.00"], "係數取歷史 P/S 與 PSG 相對值幾何平均；現行相對值低於係數，Comparable 主腿因此隱含倍數相對同業回升")
     r += 1
     sec("6. AI 淨效果（情境 A／B／C，FY2032E，US$M）", ["項目", "情境 A", "情境 B", "情境 C"])
@@ -1013,7 +1020,7 @@ def recon(wb, RC, VR, kreq, keyrow):
 def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     TBB, PBB = TB["B"], PB["B"]
     f_(RD, "A1", tf(f"HubSpot（HUBS）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜本版未做先驗"))
-    f_(RD, "A2", tf(f"{VERSION} 要點（工作單 G10：文字修正與財報後事件查證；本版預測值與 v0.2.1 相同，現價日維持 2026-11-13）：2026-10-06 重組已依 8-K（Item 2.05，Verified）以一次性 GAAP 費用 US$M ", ("restr_q4", "0"), "（區間 65–75 的中點）入 Q4 2026，不改經常性費用率；2026-11-12 執行長（創辦人 Halligan 復任）與財務長（2027-02-11 起由 Burgess 接任）異動查證於研究包 (5a)，不入模型。前版（工作單 G5）要點：（1）相對倍數係數由 1.00 改讀 相對倍數歷史讀數的幾何平均基準 ", ("rel_mult", "0.00"), "（Derived，P/S 與 PSG 相對值幾何平均；Comparable 為前瞻 P/E，以 P/S／PSG 相對值近似套用）；（2）無風險利率統一為美國 10 年期 ", ("rf", "0.00%"), "（FRED DGS10，", ("rf_date", "yyyy-mm-dd"), "）；（3）新增 DCF（股票薪酬加回）每股價值與目標價對照，不進加權目標價；（4）合理性關卡重跑。v0.1 為加權目標價 185.58、DCF 90.42、Comparable 280.74、評等中立（舊成品在 dist/_待刪除/）。"))
+    f_(RD, "A2", tf(f"{VERSION} 要點（工作單 G14 全批更新；預測驅動與公式不變，只換市場輸入與口徑量測）：（1）現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "；v0.2.2 為 217.25，2026-11-13）、rf ", ("rf", "0.00%"), "（v0.2.2 為 5.10%）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家；v0.2.2 為 4.95）一律讀共用資料檔（來源見 In 頁與 Sources 頁）；相對倍數係數 ", ("rel_mult", "0.00"), f"（方法 {HI.RM_METHOD[:2]}；HubSpot 數值與 v0.2.2 相同）。（2）終值折現年數量測：", ("((DATE(2026,12,31)-val_date)/365+6)", "0.000"), " 年＝評價日到最後一個預測年度（FY2032）年底，與共用 DCF 工具同慣例（永續價值為最後一年年底價值、明確期各年期中折現），故不修改。（3）財報實績：截至 2026-12-02 無新季度實績（最近實績季為 Q3 2026，2026-09-30；Q4 2026 預計 2027-02 公布），Hist、TTM、資產負債表、公司指引不變。（4）2026-10-06 重組費用 US$M ", ("restr_q4", "0"), "（8-K，Verified）、2026-11-12 執行長與財務長異動的處理沿用 v0.2.2。（5）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "（v0.2.2 為 289.86）、DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "（v0.2.2 為 90.69）、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "（v0.2.2 為 489.03）；拆解與評等邊界見資料夾 README.md 與 Val 頁。"))
     f_(RD, "A3", tf("命題：AI 進入 CRM 後，HubSpot 的價值被重新分配：按任務計價的 AI 代理（Customer Agent 每次解決 0.50 美元）是增量，但席位被取代是侵蝕。情境 B 下 FY2032 AI 淨效果 US$M ", (f"Thesis!L{TB['B']['net']}", "#,##0"),
                     "（按任務營收 ", (f"Thesis!L{TB['B']['aiRev']}", "#,##0"), " − 席位取代損失 ", (f"Thesis!L{TB['B']['loss']}", "#,##0"), " − 增量推論成本 ", (f"Thesis!L{TB['B']['inc']}", "#,##0"), "）。"))
     f_(RD, "A4", tf("核心問題：FY2032 的 AI 淨效果在情境 A／B／C 各為 US$M ", (f"Thesis!L{TB['A']['net']}", "#,##0"), "／", (f"Thesis!L{TB['B']['net']}", "#,##0"), "／", (f"Thesis!L{TB['C']['net']}", "#,##0"),
@@ -1021,9 +1028,9 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A5", tf("投資建議：", (f"Val!B{VR['rec']}", "@"), "——在『客戶數與每客戶營收依情境路徑、AI 取代席位的侵蝕依情境、非 GAAP 成本率持平於近四季、股票薪酬依規格費用化（不加回）』的基準假設下；加權目標價 US$",
                     (f"Val!B{VR['tp']}", "0.00"), "（DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "），上檔空間 ", (f"Val!B{VR['up']}", "+0.0%;-0.0%"),
                     "（現價 US$", ("px", "0.00"), "，", ("px_date", "yyyy-mm-dd"), "）。"))
-    f_(RD, "A6", tf("重點觀察 1：DCF 與 Comparable 差 US$", (f"ABS(Val!B{VR['gap']})", "0.00"), "；股票薪酬費用化占 US$", (f"Val!B{VR['gap_sbc']}", "0.00"), "，其餘為同業倍數與成長差。現行 HUBS 前瞻 P/E 為同業中位數的 ",
-                    (f"Val!B{VR['perel']}", "0.00"), " 倍（相對倍數係數基準 ", ("rel_mult", "0.00"), "，相對倍數歷史讀數幾何平均基準，Derived；以 P/S／PSG 相對值近似套用於前瞻 P/E）。"))
-    f_(RD, "A7", tf("重點觀察 2：距評等界線 ", (f"Val!B{VR['bdist']}", "0.0"), " 個百分點（最近界線 ", (f"Val!C{VR['bdist']}", "@"), "）；", (f"Val!E{VR['bdist']}", "@"), "。"))
+    f_(RD, "A6", tf("重點觀察 1：DCF 與 Comparable 差 US$", (f"ABS(Val!B{VR['gap']})", "0.00"), "；股票薪酬費用化占 US$", (f"Val!B{VR['gap_sbc']}", "0.00"), "，其餘為同業倍數與成長差。現行 HUBS P/S 為同業中位數的 ",
+                    (f"Val!B{VR['perel']}", "0.00"), " 倍（相對倍數係數基準 ", ("rel_mult", "0.00"), "，P/S 與 PSG 歷史相對值的幾何平均，Derived；Comparable 主腿為 P/S 口徑，與之同口徑）。"))
+    f_(RD, "A7", f'="重點觀察 2：距評等界線 "&TEXT(Val!B{VR["bdist"]},"0.0")&" 個百分點（最近界線 "&Val!C{VR["bdist"]}&"）；"&Val!E{VR["bdist"]}&"。"')
     f_(RD, "A8", tf("重點觀察 3：收支關卡（FY2026–FY2030 自由現金流減股利，情境 B）US$M ", (f"Val!B{VR['gatev']}", "#,##0"), "，", (f"IF(Val!B{VR['gatev']}<0,\"未通過\",\"通過\")", "@"),
                     "；DCF 終值占 EV（情境 B）", (f"Val!C{VR['tvsh2']}", "0%"), "；現價要成立，FY2028 起現金流須為模型基準的 ", (f"RevDCF!B{RVA['evx']}", "0.0"), " 倍。"))
     f_(RD, "A9", tf("指引對照：Q4 2026 營收模型 US$M ", (f"Recon!B{RCA['q4rev']}", "#,##0"), " 對指引中點 ", (f"Recon!C{RCA['q4rev']}", "#,##0"), "（", (f"Recon!D{RCA['q4rev']}", "+0.0%;-0.0%"), "）；"
@@ -1042,14 +1049,14 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
         for j, v in enumerate(rw):
             f_(RD, f"{L_(j + 1)}{12 + i}", v)
     f_(RD, "A20", "版本要點", bold=True)
-    f_(RD, "A21", "v0.1 → v0.2：rel_mult 1.00 → geo_base（見 In 頁）；rf 5.15% → 5.10%；新增股票薪酬加回對照；其餘輸入與公式不變；數值皆為本版輸入的函數。")
+    f_(RD, "A21", "版本沿革：v0.1 → v0.2：rel_mult 1.00 → geo_base；rf 5.15% → 5.10%；新增股票薪酬加回對照。v0.2.1：同業 P/S 改現價日。v0.2.2：文字與財報後事件查證。v0.3（本版，工作單 G14）：市場輸入換到 " + HI.PXC["date"] + "（現價、rf、同業 P/S 改讀資料檔）、終值折現年數量測（不改）、Val 頁新增各情境加權目標價列；數值皆為本版輸入的函數。")
     f_(RD, "A22", "官方分部：單一應報導分部；營收線訂閱、專業服務與其他；對帳核對列為 0（PL 頁各情境區塊、Hist 頁）。")
     f_(RD, "A23", "推論成本讀 Tokenomics v22.0 快照（data/tokenomics_snapshot_v22.0.json）；不自行估 token 價格；價格年降標「待 AI供應鏈 登錄」。")
     f_(RD, "A24", "研究包：data/research_hubspot.md、facts_hubspot.csv、segments.json。")
     f_(RD, "A25", "模型狀態（README、Sens、HTML 三處 build_id 相同；Sens 頁比對輸入指紋）", bold=True)
-    f_(RD, "A26", f'="build_id "&Sens!D{SENS["bid"]}&"；模型狀態 "&Sens!D{SENS["status"]}&"（Sens 與 Recon 反解為建置快照：只在 Excel 改 In 頁而未重跑 make_v01.sh 時顯示 STALE）"')
+    f_(RD, "A26", f'="build_id "&Sens!D{SENS["bid"]}&"；模型狀態 "&Sens!D{SENS["status"]}&"（Sens 與 Recon 反解為建置快照：只在 Excel 改 In 頁而未重跑 make_v03.sh 時顯示 STALE）"')
     f_(RD, "A28", "市場資料日期、失效條件與可證偽指標", bold=True)
-    f_(RD, "A29", tf("市場資料日期：現價 ", ("px_date", "yyyy-mm-dd"), "（兩處同值）；rf ", ("rf_date", "yyyy-mm-dd"), "（FRED DGS10；現價日前 1 個交易日）；同業倍數 ", ("pe_date", "yyyy-mm-dd"), "；賣方共識 ", ("c_date", "yyyy-mm-dd"), "；公司指引 2026-11-04（Q3 2026）；逾期核對見 Recon 第 4 節。"))
+    f_(RD, "A29", tf("市場資料日期：現價 ", ("px_date", "yyyy-mm-dd"), "（共用現價檔，Yahoo Finance 日線收盤）；rf ", ("rf_date", "yyyy-mm-dd"), "（CBOE ^TNX 收盤，與現價日同日；FRED 公布 12-02 值後應複核）；同業 P/S 價格日 ", ("ps_peer_date", "yyyy-mm-dd"), "；同業前瞻 P/E（對照列，本版未換價）", ("pe_date", "yyyy-mm-dd"), "；賣方共識（對照）", ("c_date", "yyyy-mm-dd"), "；公司指引 2026-11-04（Q3 2026）；逾期核對見 Recon 第 4 節。"))
     f_(RD, "A30", "下一個事件：Q4 2026 財報預計 2027-02 公布（含 FY2027 指引與 seats-and-credits EMEA 試點結果）；共識與指引屆時更新。")
     f_(RD, "A31", tf("承重 Assumed 1（增量非 GAAP 營業利益率 inc_m，歷史斜率延伸；全期持平為 Sens 下緣，反解值見 Recon 第 3 節）。可證偽指標：FY2027 各季非 GAAP 營業利益率對管理層 2027 目標 23–24%；模型 FY2027 ", (f"PL!G{PBB['ngopm']}", "0.0%"), "，FY2032 ", (f"PL!L{PBB['ngopm']}", "0.0%"), "。"))
     f_(RD, "A32", tf("承重 Assumed 2（席位取代：repl_*、seat_sh）。可證偽指標：淨營收留存率（FY2026 預期較 FY2025 降約 2 個百分點；Q3 為 101%）、ASRPC 軌跡（Q3 12,038）；模型 FY2027 每客戶訂閱營收年增 ", (f"Thesis!G{TBB['arpc']}/Thesis!F{TBB['arpc']}-1", "0.0%"), "。"))
@@ -1075,9 +1082,9 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A50", "不適用：算力 MW、Tokenomics 自用 AI 讀法 2、Wattonomics（HubSpot 不自建算力，推論成本向模型商購買）。")
     f_(RD, "A51", "不適用：三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋。")
     f_(RD, "A52", "未做：現金稅率橋（原則第 10 節第 40 條）；事件型尾端 Sens；選擇權庫藏股法（履約價未找到）與期末未歸屬 RSU（用 Q3 反稀釋加權代理）；每任務 token 公司揭露（未找到，以 Tokenomics 類比）。")
-    f_(RD, "A53", "v0.3 待辦：改讀 software_ai/unit_economics 的 S 原型；補 seats-and-credits 揭露；以 10-K 核對 FY2021–FY2022 欄位。")
+    f_(RD, "A53", "後續待辦：改讀 software_ai/unit_economics 的 S 原型；補 seats-and-credits 揭露；以 10-K 核對 FY2021–FY2022 欄位；Q4 2026 財報（預計 2027-02）滾入。")
     f_(RD, "A54", "工作單 G2 十條落實：見 data/research_hubspot.md 末節與 README.md。")
-    f_(RD, "A57", tf("相對倍數與口徑（G5.1、G6）：係數 ", ("rel_mult", "0.00"), "（幾何平均基準；P/S 單讀數 ", ("rm_ps", "0.00"), "、PSG 單讀數 ", ("rm_psg", "0.00"), "，兩讀數相差 2.0%，未超過 30%，不需寫分歧原因；HUBS 成長對同業成長比 1.52）。Comparable 主腿改為 P/S 口徑：同業中位 P/S ", ("ps_peer", "0.00"), "（價格日 2026-11-13；5 家同業資料較舊，最舊 ", ("ps_peer_date", "yyyy-mm-dd"), "，標逾期）× 係數 × 目標時點 TTM 營收 ÷ 稀釋股數，與 P/S／PSG 相對值同口徑；前瞻 P/E 法只作對照列（係數 1.00 與現行相對值兩讀數），不進加權目標價。HUBS 現價日 P/S 相對值 ", (f"Val!B{VR['perel']}", "0.00"), "，低於係數：主腿隱含倍數相對同業回升；Sens 另有同業 P/S 取資料庫最近一季中位（v0.2 的值）對照案，以及 P/S 單讀數、PSG 單讀數、歷史低、歷史高四案。"))
+    f_(RD, "A57", tf("相對倍數與口徑（G5.1、G6）：係數 ", ("rel_mult", "0.00"), "（幾何平均基準；P/S 單讀數 ", ("rm_ps", "0.00"), "、PSG 單讀數 ", ("rm_psg", "0.00"), f"，兩讀數相差 {HI.RM['divergence']:.1%}，{'超過' if HI.RM['divergence_gt_30pct'] else '未超過'} 30%，不需寫分歧原因；HUBS 成長對同業成長比 {HI.RM['growth_ratio']['value']:.2f}）。Comparable 主腿改為 P/S 口徑：同業中位 P/S ", ("ps_peer", "0.00"), f"（價格日 {HI.PPD}；逾期 {HI.PP['n_stale']} 家，最舊 ", ("ps_peer_date", "yyyy-mm-dd"), "）× 係數 × 目標時點 TTM 營收 ÷ 稀釋股數，與 P/S／PSG 相對值同口徑；前瞻 P/E 法只作對照列（係數 1.00 與現行相對值兩讀數），不進加權目標價。HUBS 現價日 P/S 相對值 ", (f"Val!B{VR['perel']}", "0.00"), "，低於係數：主腿隱含倍數相對同業回升；Sens 另有同業 P/S 取資料庫最近一季中位（v0.2 的值）對照案，以及 P/S 單讀數、PSG 單讀數、歷史低、歷史高四案。"))
     f_(RD, "A58", tf("股票薪酬加回對照（G5.3）：DCF（加回）每股價值 US$", (f"Val!B{VR['ab_ps0']}", "0.00"), "（評價日）、目標價 US$", (f"Val!B{VR['ab_tp']}", "0.00"), "，相對現價 ", (f"Val!B{VR['ab_up']}", "+0.0%;-0.0%"), "；只作對照，不進加權目標價。"))
     f_(RD, "A56", tf("席位被 AI 取代的侵蝕大於按任務計價的增量；加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "，現價 US$", ("px", "0.00"), "，評等", (f"Val!B{VR['rec']}", "@"), "；DCF 受股票薪酬費用化拖累。"))
     RD.column_dimensions["A"].width = 120
@@ -1165,6 +1172,13 @@ def sources(SR):
     f_(SR, f"D{n}", "tools/tokenomics/import_tokenomics.py 匯出；--check 通過")
     f_(SR, f"E{n}", "Derived")
     f_(SR, f"F{n}", "每任務 token、token 市場價、成功率（Analogy）")
+    for k_, (doc_, dt_, ref_, use_) in enumerate([
+            (f"現價與匯率：software_ai/data/px/closes_{HI.PXD}.csv（HUBS）", HI.PXC["date"], "software_ai/data/tools/px.py 讀取；Yahoo Finance 日線收盤（未還原股利）", "現價（In 頁 px）"),
+            (f"無風險利率：software_ai/data/market_params_{HI.PXD}.json（rf.US）", HI.PXR["date"], HI.PXR["source"][:120], "rf（In 頁 rf）"),
+            (f"同業現價 P/S：software_ai/data/relmult_hist/out/{HI.PPF}", HI.PPD, f"股數與 TTM 營收：data/px/peer_fundamentals_{HI.PXD}.csv", "Comparable 主腿同業中位 P/S（In 頁 ps_peer）"),
+            ("歷史相對倍數：software_ai/data/relmult_hist/out/hubspot.json", HI.RM_GEN, f"方法 {HI.RM_METHOD[:2]}", "rel_mult 與 Sens 對照讀數")], 1):
+        for j_, v_ in enumerate([f"S{len(FH.SRC) + 1 + k_:02d}", doc_, dt_, ref_, "Derived", use_]):
+            f_(SR, f"{L_(j_ + 1)}{n + k_}", v_)
     SR.column_dimensions["B"].width = 60
     SR.column_dimensions["D"].width = 90
 

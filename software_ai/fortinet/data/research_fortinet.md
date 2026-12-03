@@ -2,6 +2,8 @@
 
 資料截止：2026-11-27（現價日；現價為當日收盤）；成品日 2026-11-29。會計年度＝曆年（FY2026＝2026-01-01 至 2026-12-31；最近一期法定資產負債表 2026-09-30）。逐列紀錄見 `facts_fortinet.csv`（欄位：指標、數值、單位、期間、口徑、出處、擷取日、標記、來源誘因；與建置腳本共用同一份資料，由 `make_research.py` 產生）。標記：Verified（法定申報或可核對的行情）、Interested-party（公司自訂指標、公司指引、賣方與資料商共識，只作對照）、Analogy、Assumed、Derived。依 `docs/plan/高不確定性預估工作原則.md`：證據到哪裡判斷到哪裡；指引、賣方與研究報告只作 Interested-party 參照，不作基準值、也不用來反推參數；「沒找到」與「分不出來」分開寫。
 
+**v0.2 更新（2026-12-03）：** 本研究包的市場輸入（現價、無風險利率、同業 P/S、價格日與其逾期說明；第 80、83、91 行）為 v0.1（2026-11-27 價）的紀錄，v0.2 已改讀 `software_ai/data/` 的 2026-12-02 共用資料檔（現價 147.84、rf 5.08%、同業四家同日 P/S）；財報與其他事實不變（截至 2026-12-02 無新季度實績）。逐列見 `facts_fortinet.csv`。
+
 ## 1. 公司一句話
 網路安全設備與服務廠商：以 FortiGate 防火牆與 FortiOS 為核心的 Security Fabric，硬體（Product）與訂閱及支援（Service）並存；Service 含 Security subscription（FortiGuard 等安全訂閱）與 Technical support and other。公司描述取自公開資料概述，未逐頁查證 10-K Item 1 文字（不影響任何模型輸入）。
 

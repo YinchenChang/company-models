@@ -41,7 +41,7 @@ G13 = find("README", "G13b 延伸期與股票薪酬收斂")
 G13B = find("README", "資本支出（工程決定")
 RK0 = find("README", "評等穩健度：")
 RK = find("README", "評等穩健度細節")
-X = {k: find("PL", t) for k, t in dict(yoy="年增率（營收）", rev="合併營收", sbcp="股票薪酬（含雇主薪資稅）占營收", sbcx="股票薪酬（SBC", ebitg="GAAP EBIT（", ebitgm="GAAP EBIT 利益率", nopat="NOPAT（GAAP EBIT", dax="折舊與攤銷", cxx="資本支出（含資本化內部使用軟體）", nwc="營運資金淨流入", fcff="FCFF（無槓桿", dfm="期中折現因子", pv="FCFF 現值", fcffs="FCFF（股票薪酬加回", pvs="FCFF 現值（股票薪酬加回").items()}
+X = {k: find("PL", t) for k, t in dict(yoy="年增率（營收）", rev="合併營收", sbcp="股票薪酬（現金流量表口徑）占營收", sbcx="股票薪酬（SBC", ebitg="GAAP EBIT（", ebitgm="GAAP EBIT 利益率", nopat="NOPAT（GAAP EBIT", dax="折舊與攤銷", cxx="資本支出（含資本化內部使用軟體）", nwc="營運資金淨流入", fcff="FCFF（無槓桿", dfm="期中折現因子", pv="FCFF 現值", fcffs="FCFF（股票薪酬加回", pvs="FCFF 現值（股票薪酬加回").items()}
 def yrs(sh, r, c1="C", c2="K"): return f"@{sh}!{c1}{r}:{c2}{r}"
 rec = V["rec"]
 def _side(col): return ",".join(str(r) for r in rel_rows if isinstance(wb["Sens"].cell(r, col).value, (int, float)) and abs(wb["Sens"].cell(r, col).value) >= 0.0005)

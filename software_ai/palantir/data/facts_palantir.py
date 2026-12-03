@@ -4,7 +4,7 @@ import json
 #   - build_palantir.py 的 Q／Hist／In 頁輸入由本檔取值（import FACTS）
 # 單位：金額除另註外為 US$ 百萬；股數為百萬股。擷取日 2026-11-16。
 # 標記：Verified／Interested-party／Analogy／Assumed／Derived（五選一）。
-import csv, os
+import csv, os, importlib.util
 
 D = "2026-11-16"
 U_Q3PR = "https://www.sec.gov/Archives/edgar/data/0001321655/000132165526000045/a2026q3ex991pressrelease.htm｜8-K 附件 99.1（2026Q3 財報新聞稿）"
@@ -24,8 +24,8 @@ GAAP = "GAAP"
 NG = "non-GAAP（公司定義）"
 
 FACTS = []   # (id, 指標, 數值, 單位, 期間, 口徑, 出處, 標記, 來源誘因)
-def f(i, name, v, unit, per, basis, src, tag, inc=""):
-    FACTS.append(dict(id=i, 指標=name, 數值=v, 單位=unit, 期間=per, 口徑=basis, 出處=src, 擷取日=D, 標記=tag, 來源誘因=inc))
+def f(i, name, v, unit, per, basis, src, tag, inc="", d=None):
+    FACTS.append(dict(id=i, 指標=name, 數值=v, 單位=unit, 期間=per, 口徑=basis, 出處=src, 擷取日=d or D, 標記=tag, 來源誘因=inc))
 
 # ---- 分部營收：年度 FY2021–FY2025 ----
 GOV = {2021: 897.356, 2022: 1071.776, 2023: 1222.215, 2024: 1569.605, 2025: 2402.287}
@@ -201,13 +201,17 @@ f("gd.fy.adjoi.hi", "FY2026 調整後營業利益指引上限", 5249, "US$M", "F
 f("gd.fy.fcf.lo", "FY2026 調整後自由現金流指引下限", 4800, "US$M", "FY2026", NG + "；公司指引", U_Q3PR, "Interested-party", "同上")
 f("gd.fy.fcf.hi", "FY2026 調整後自由現金流指引上限", 5000, "US$M", "FY2026", NG + "；公司指引", U_Q3PR, "Interested-party", "同上")
 # ---- 市場與共識 ----
-f("mkt.px.1113", "PLTR 收盤價", 167.99, "US$", "2026-11-13", "普通股收盤", U_SA + "；表列 Nov 13, 2026", "Verified")
-f("mkt.px.1109", "PLTR 收盤價", 169.20, "US$", "2026-11-09", "普通股收盤（與 heygotrade 11-09 報導相符）", U_SA, "Verified")
+# 現價與 rf：G14 起一律讀 software_ai/data/px/closes_<日期>.csv 與 market_params_<日期>.json（tools/px.py），不寫死
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_spec = importlib.util.spec_from_file_location("swai_px", os.path.join(_HERE, "..", "..", "data", "tools", "px.py"))
+PX = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(PX)
+_c = PX.close("PLTR"); _rf = PX.rf("US")
+PX_DATE = _c["date"]; PX_FILE = os.path.basename(PX.CLOSES_FILE); RF_FILE = os.path.basename(PX.PARAMS_FILE)
+assert _c["currency"] == "USD" and _rf["date"] == PX_DATE, (_c, _rf)
+f("mkt.px", "PLTR 收盤價", _c["close"], "US$", PX_DATE, "普通股收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/{PX_FILE}｜{_c['source']}", "Verified", d="2026-12-03")
 f("mkt.beta.y", "原始 β：Yahoo Finance「Beta (5Y Monthly)」", 1.60, "x", "頁面當日（日期未載）", "資料商計算", "https://finance.yahoo.com/quote/PLTR/key-statistics｜Yahoo Finance 關鍵統計頁", "Interested-party", "資料商計算值，無交易誘因；基準指數與日期未載")
 f("mkt.beta.s", "原始 β：StockAnalysis「Beta (5Y)」", 1.61, "x", "2026-11-13 收盤", "資料商計算", "https://stockanalysis.com/stocks/pltr/statistics/｜StockAnalysis 統計頁（更新 2026-11-14）", "Interested-party", "資料商計算值，無交易誘因")
-f("mkt.rf", "無風險利率（10 年美債）", 0.0510, "比率", "2026-11-12", "FRED DGS10 收盤（現價日 2026-11-13 前 1 個交易日）", "https://fred.stlouisfed.org/series/DGS10（工作單 G5 第 2 條指定美國 10 年期 5.10%）", "Verified")
-f("mkt.mcap", "市值", 404770, "US$M", "2026-11-13", "資料商", "https://stockanalysis.com/stocks/pltr/statistics/", "Verified")
-f("mkt.evs", "EV／營收（TTM）", 54.12, "x", "2026-11-13", "資料商", "https://stockanalysis.com/stocks/pltr/statistics/", "Verified")
+f("mkt.rf", "無風險利率（10 年美債）", _rf["value"], "比率", _rf["date"], "CBOE ^TNX 收盤（Yahoo Finance）", f"software_ai/data/{RF_FILE}｜{_rf['source']}；第二來源：{_rf['second_source']}", _rf["tag"], d="2026-12-03")
 f("cons.rev26", "賣方共識營收 FY2026（平均；29 家）", 8220, "US$M", "FY2026", "共識；2026-10-23 收盤，財報前", "https://finance.yahoo.com/quote/PLTR/analysis/｜Yahoo Finance 分析頁", "Interested-party", "賣方預估；投行業務關係；財報前，只作歷史對照")
 f("cons.rev27", "賣方共識營收 FY2027（平均；28 家；高 14,620／低 11,000）", 12360, "US$M", "FY2027", "共識；2026-10-23，財報前", "同上", "Interested-party", "賣方預估；財報前，只作歷史對照")
 f("cons.eps26", "賣方共識 EPS FY2026（平均；29 家）", 1.62, "US$", "FY2026", "共識（多為 non-GAAP）；2026-10-23，財報前", "同上", "Interested-party", "賣方預估；口徑與 GAAP 不同")
@@ -240,15 +244,19 @@ for tk, nm, grp, evs, g3, dt, url in PEERS:
     _rows = [r for r in _rows if r[5].strip()]
     PSL[tk] = (_rows[-1][0], float(_rows[-1][5]), _rows[-1][1])
     f(f"peer.{tk}.ps", f"{nm}（{tk}）P/S（市值÷TTM 營收；共用庫最近一季）", PSL[tk][1], "x", f"季末 {PSL[tk][0]}（財季實際期末 {PSL[tk][2]}）", "software_ai/data/relmult_hist/%s.csv 最近一季；Derived：市值÷TTM 營收（StockAnalysis 季度比率頁）" % tk, f"software_ai/data/relmult_hist/{tk}.csv", "Derived")
-PS13 = {}
-_pj = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "relmult_hist", "out", "peer_ps_20261113.json"), encoding="utf-8"))
+PS13 = {}   # 同業現價 P/S（G14：2026-12-02 現價日；變數名沿用，成品文字寫檔名與日期）
+PSF = "peer_ps_20261202_palantir.json"
+_pj = json.load(open(os.path.join(_HERE, "..", "..", "data", "relmult_hist", "out", PSF), encoding="utf-8"))
 _allg = _pj["companies"]["palantir"]["groups"]["all"]
-_pd = {r["代號"]: r["價格日"] for r in csv.DictReader(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "relmult_hist", "peer_ps_20261113.csv"), encoding="utf-8-sig"))}
+_pcsv = {r["代號"]: r for r in csv.DictReader(open(os.path.join(_HERE, "..", "..", "data", "relmult_hist", "peer_ps.d", "20261202", "palantir.csv"), encoding="utf-8-sig"))}
+PS_TTMQ = {}
 for tk, nm, grp, evs, g3, dt, url in PEERS:
-    PS13[tk] = (_pd[tk], float(_allg["peers"][tk]))
-    f(f"peer.{tk}.ps13", f"{nm}（{tk}）P/S（現價日口徑；peer_ps_20261113.json all 群組）", PS13[tk][1], "x", f"價格日 {PS13[tk][0]}（基準日 {_pj['as_of']}）", "市值（收盤×股數）÷最新 TTM 營收", "software_ai/data/relmult_hist/out/peer_ps_20261113.json", "Derived")
+    PS13[tk] = (_pcsv[tk]["價格日"], float(_allg["peers"][tk])); PS_TTMQ[tk] = _pcsv[tk]["TTM 營收季末"][:10]
+    f(f"peer.{tk}.ps13", f"{nm}（{tk}）P/S（現價日口徑；{PSF} all 群組）", PS13[tk][1], "x", f"價格日 {PS13[tk][0]}（基準日 {_pj['as_of']}；TTM 營收季末 {PS_TTMQ[tk]}）", "市值（收盤×股數）÷最新 TTM 營收", f"software_ai/data/relmult_hist/out/{PSF}", "Derived", d="2026-12-03")
 PS13_MED = float(_allg["peer_median_ps"])
-f("peer.all.ps13_med", "8 家同業 P/S 中位數（peer_ps_20261113.json all 群組）", PS13_MED, "x", f"基準日 {_pj['as_of']}", "8 家合併中位", "software_ai/data/relmult_hist/out/peer_ps_20261113.json", "Derived")
+f("peer.all.ps13_med", f"8 家同業 P/S 中位數（{PSF} all 群組）", PS13_MED, "x", f"基準日 {_pj['as_of']}", "8 家合併中位", f"software_ai/data/relmult_hist/out/{PSF}", "Derived", d="2026-12-03")
+PS_OWN = float(_pj["companies"]["palantir"]["own_ps"])
+PS_STALE = list(_allg.get("stale", []))
 FACT_BY_ID = {x["id"]: x for x in FACTS}
 def V(i): return FACT_BY_ID[i]["數值"]
 FIELDS = ["指標", "數值", "單位", "期間", "口徑", "出處", "擷取日", "標記", "來源誘因"]

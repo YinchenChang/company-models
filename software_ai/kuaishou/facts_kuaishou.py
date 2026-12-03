@@ -3,10 +3,36 @@
 金額百萬人民幣（IFRS，會計年度＝曆年），每股單位人民幣（股價與股利另註港元），股數百萬股，使用者數百萬。擷取日 2026-11-29。
 標記只用 Verified／Interested-party／Analogy／Assumed／Derived。
 """
-import csv, json as _j, os
+import csv, datetime, importlib.util, json as _j, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RET = "2026-11-29"
+RET_MKT = "2026-12-03"   # 市場輸入（現價、匯率、rf、同業 P/S、相對倍數）的讀取日
+# 全批統一市場輸入（工作單 G14）：現價、匯率、rf 讀 data/px、data/market_params；同業 P/S 與相對倍數讀 data/relmult_hist/out。不寫死。
+_DATA = os.path.join(HERE, "..", "data")
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tools", "px.py"))
+PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+PXC = PX.close("KUAISHOU")
+PXUSDHKD = PX.fx("USDHKD")
+PXUSDCNY = PX.fx("USDCNY")
+PXRF = PX.rf("CN")
+PXDATE = datetime.date.fromisoformat(PXC["date"])
+FXH = PXUSDHKD["rate"] / PXUSDCNY["rate"]      # 1 人民幣折合港元（兩個美元匯率交叉）
+_OUT = os.path.join(_DATA, "relmult_hist", "out")
+_RMJ = _j.load(open(os.path.join(_OUT, "kuaishou.json"), encoding="utf-8"))
+RMG = dict(_RMJ["groups"]["all"], window=_RMJ.get("window"), method_version=_RMJ["method_version"])
+RM_FILE = "software_ai/data/relmult_hist/out/kuaishou.json"
+_PSF = f"peer_ps_{PX.DATE}_kuaishou.json"
+_PSJ = _j.load(open(os.path.join(_OUT, _PSF), encoding="utf-8"))
+_PG = _PSJ["companies"]["kuaishou"]["groups"]["all"]
+assert _PSJ["as_of"] == PXC["date"], "同業 P/S 資料日與現價日不一致"
+_NAMES = {"META": ("Meta（META）", "US GAAP（美元，TTM 營收）", "社群與廣告"), "PINS": ("Pinterest（PINS）", "US GAAP（美元，TTM 營收）", "社群與廣告"),
+          "RDDT": ("Reddit（RDDT）", "US GAAP（美元，TTM 營收）", "社群與廣告"), "TENCENT": ("騰訊（0700）", "IFRS（港元計價，營收人民幣；P/S 取資料商市值÷TTM 營收）", "中國網路平台"),
+          "BIDU": ("百度（BIDU）", "US GAAP／IFRS（ADS 美元計價；P/S 取資料商市值÷TTM 營收）", "中國網路平台"), "WB": ("微博（WB）", "US GAAP（ADS 美元計價；P/S 取資料商市值÷TTM 營收）", "中國網路平台")}
+_ROWS = {r["代號"]: r for r in __import__("csv").DictReader(open(os.path.join(_DATA, "relmult_hist", "peer_ps.d", PX.DATE, "kuaishou.csv"), encoding="utf-8-sig"))}
+PSP = {"as_of": _PSJ["as_of"], "source": f"software_ai/data/relmult_hist/out/{_PSF}（{_PSJ['source']}）", "own_ps": _PSJ["companies"]["kuaishou"]["own_ps"],
+       "peer_median_ps": _PG["peer_median_ps"], "db_last_quarter": _PG["db_last_quarter"], "n_stale": _PG["n_stale"], "stale": _PG["stale"],
+       "peers": {k: {"ps": v, "d": _PSJ["as_of"], "name": _NAMES[k][0], "acct": _NAMES[k][1], "grp": _NAMES[k][2], "q": _ROWS[k]["TTM 營收季末"].split("（")[0]} for k, v in _PG["peers"].items()}}
 IRB = "https://ir.kuaishou.com/"
 DECK = {
     "3Q26": IRB + "static-files/e82439cf-ae56-4261-bf0d-23ac328b71ae",
@@ -99,12 +125,12 @@ YOPX = {   # FY2024、FY2025 費用與損益（4Q25 業績公告）
     "y_opcf": ("營業活動現金流量", {"FY2024": 29787, "FY2025": 26716}),
 }
 
-_PSP = os.path.join(HERE, "data", "peer_ps_kuaishou.json")
-_PS = _j.load(open(_PSP, encoding="utf-8")) if os.path.exists(_PSP) else {"source": "未產生", "peers": {}}
-ETN = "https://www.etnet.com.hk/mobile/tc/stocks/quote_chart.php?code=1024"
+_PS = PSP
 SINGLE_BASE = {
   # key: (指標, 數值, 單位, 期間, 口徑, 出處, 標記, 誘因)
-  "px": ("股價（收盤，港元）", 20.96, "港元", "2026-11-27", "港交所 1024 收盤；etnet 行情頁（頁面時間戳 2026-11-27 17:59；較前收 19.62 上漲 1.34、+6.83%）；單一來源未二次核對", ETN, "Verified", ""),
+  "px": ("股價（收盤，港元）", PXC["close"], "港元", PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXC['source']}）", "Verified", ""),
+  "fxh": ("港元兌人民幣（1 人民幣折合港元）", FXH, "港元/人民幣", PXUSDHKD["date"], f"美元兌港元 {PXUSDHKD['rate']:.5f} ÷ 美元兌人民幣 {PXUSDCNY['rate']:.4f}（兩者同日 Yahoo Finance 收盤交叉）", f"software_ai/data/px/closes_{PX.DATE}.csv（FX_USDHKD、FX_USDCNY）", "Derived", ""),
+  "fxu": ("人民幣兌美元（1 美元折合人民幣）", PXUSDCNY["rate"], "人民幣/US$", PXUSDCNY["date"], "收盤（Yahoo Finance 日線）", f"software_ai/data/px/closes_{PX.DATE}.csv（{PXUSDCNY['source']}）", "Verified", ""),
   "sh_issued": ("已發行股份總數（A 類 665,116,298＋B 類 3,661,791,356）", 4326.907654, "百萬股", "2026-06-30", "2026 中期報告 p.34、p.37（法定申報）", DECK["IR26"], "Verified", ""),
   "bb_q3": ("2026Q3 回購股數（B 類）", 39.1322, "百萬股", "2026Q3", "7 月 12,297,200；8 月 18,466,000；9 月 8,369,000；總價約 1,408.4 百萬港元；3Q26 業績公告原文：公司已註銷全部回購股份、未持有庫藏股（cancelled all the Shares Repurchased and did not hold any treasury shares）", DECK["3Q26"], "Verified", ""),
   "dil_h1": ("2026H1 稀釋調整股數（購股權與 RSU，公司庫藏股法）", 89.0, "百萬股", "2026H1", "H1 加權基本 4,308、稀釋 4,397；2Q26 單季調整 61、1Q26 97", DECK["2Q26"], "Verified", ""),
@@ -141,23 +167,23 @@ SINGLE_BASE = {
   "kl_val": ("北京可靈增資投前估值", 15000, "百萬美元", "2026-07", "投前約 15 十億美元（公告稱商業上可支持）；外部投資人約 16.2% 至 16.7% 股權；贖回條件：2031-10-30 前未上市，可按原價加 8% 單利要求回購", "https://fourweekmba.com/ai-kling-ai-closes-2-9b-round-as-two-investors-miss-payment/", "Interested-party", "交易文件，媒體轉述；估值為談判價"),
   "tencent": ("騰訊減持（B 類股）", 272.9477, "百萬股", "2026-07-06", "場外大宗交易；持股由約 15.68% 降至 9.37%；同公告：2024-05 起回購計畫累計 174.84 百萬股、總價 8.35 十億港元（計畫上限 16 十億港元）", HKEX0706, "Verified", ""),
   "beta_ss": ("β（StockAnalysis，5 年月）", 1.27, "倍", "2026-10-15", "頁面資料日 2026-10-15", "https://stockanalysis.com/quote/hkg/1024/statistics/", "Verified", ""),
-  "rf": ("無風險利率（中國 10 年期國債）", 0.0161, "比例", "2026-11-26", "software_ai/data/batch2_market_params.json：Trading Economics 頁面 2026-11-27 為 1.6056%，單日 −0.003，回推 11-26 約 1.61%；官方（中債）收盤值未取得", "https://tradingeconomics.com/china/government-bond-yield", "Interested-party", "第二來源與推算值；非官方收盤"),
+  "rf": ("無風險利率（中國 10 年期國債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], PXRF.get("note") or ""),
   "cons_tp": ("共識平均目標價（財報前）", 47.82, "港元", "2026-10-15", "StockAnalysis 32 位分析師，頁面資料日 2026-10-15（Q3 財報 2026-11-19 之前，只作歷史對照）", "https://stockanalysis.com/quote/hkg/1024/statistics/", "Interested-party", "賣方預估"),
   "guide_q4": ("公司展望（4Q26）", 0, "—", "4Q26", "「營收與獲利可能持續承壓」；無數值指引；稱將加強核心業務成本控制並持續股東回報", DECK["3Q26"], "Interested-party", "管理層說法"),
-  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], "現價日 2026-11-27 口徑；資料日不是 11-27 者於 Val 標逾期；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS.get("peers", {}).items()},
+  **{f"ps_{k.lower()}": (f"同業 P/S（TTM 營收口徑）：{k}", v["ps"], "倍", v["d"], f"{PSP['as_of']} 現價口徑；資料日早於現價日者於 Val 標逾期；Comparable 主腿", _PS["source"], "Derived", "") for k, v in _PS.get("peers", {}).items()},
 }
 SINGLE = SINGLE_BASE
 NOTFOUND = ["可靈 AI 3Q26 營收（公司只稱貢獻其他服務成長）與 1Q25、2Q25 單季值", "AI 推論成本金額、GPU 數量與影片生成每秒算力成本（Tokenomics v22.0 無影片生成名稱，待 AI供應鏈 登錄）",
             "AIGC 營銷消耗之每期值（只有 4Q25 約 40 億元）與其增量毛利", "年度折舊年限（伺服器與 GPU）", "歸屬母公司淨利 3Q25 與 4Q 單季（FY 值已取得）",
-            "FY2021–FY2022 分部（線上營銷／直播／其他）年度營收與營業利益（FY2023 已由 FY2024 業績公告比較欄取得）", "第二個股價來源與 2026-11-27 以前逐日收盤（etnet 單一來源）", "財報後（2026-11-19 後）賣方共識與目標價",
-            "選擇權加權履約價", "北京可靈增資公告原文（媒體轉述，未回原文核對）", "中國 10 年期國債官方收盤值", "同業 P/S 資料日不是 2026-11-27 者之當日收盤價"]
+            "FY2021–FY2022 分部（線上營銷／直播／其他）年度營收與營業利益（FY2023 已由 FY2024 業績公告比較欄取得）", "第二個股價來源（現價為 Yahoo Finance 單一來源）", "財報後（2026-11-19 後）賣方共識與目標價",
+            "選擇權加權履約價", "北京可靈增資公告原文（媒體轉述，未回原文核對）", "中國 10 年期國債官方收盤值", "同業 P/S 的逐家收盤價與股數（資料庫以資料商市值 ÷ TTM 營收取得）"]
 
 
 def facts_rows():
     rows = []
 
-    def add(metric, val, unit, period, basis, src, tag, inc=""):
-        rows.append([metric, val, unit, period, basis, src, RET, tag, inc])
+    def add(metric, val, unit, period, basis, src, tag, inc="", ret=None):
+        rows.append([metric, val, unit, period, basis, src, ret or RET, tag, inc])
     for k, vals in QDATA.items():
         for q, v in zip(QS, vals):
             if v is None:
@@ -173,8 +199,9 @@ def facts_rows():
     for k, (lab, d) in YOPX.items():
         for y, v in d.items():
             add(lab, v, "百萬人民幣", y, "IFRS 合併", "快手 4Q25 業績公告（" + DECK["4Q25"] + "）；頁：年度損益／非 IFRS 調節／現金流量表（頁碼未逐頁記錄）", "Verified")
+    MKT = {"px", "fxh", "fxu", "rf"} | {k for k in SINGLE if k.startswith("ps_")}
     for k, (m, v, u, p, b, s, t, i) in SINGLE.items():
-        add(m, v, u, p, b, s, t, i)
+        add(m, v, u, p, b, s, t, i, RET_MKT if k in MKT else None)
     for nf in NOTFOUND:
         add(nf, "未找到", "—", "—", "不估計；模型以 Assumed 輸入並標明，或不入模型", "—", "Assumed", "")
     return rows

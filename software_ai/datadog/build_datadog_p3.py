@@ -42,7 +42,7 @@ widths(DC)
 # ====================================================================================================== Val
 V["A1"] = '="Val — 目標價（股價基準日＋12 個月＝"&TEXT(tp_date,"yyyy-mm-dd")&"）＝DCF "&TEXT(w_dcf,"0%")&"＋Comparable "&TEXT(1-w_dcf,"0%")&"；情境權重 A "&TEXT(tp_wA,"0%")&"／B "&TEXT(tp_wB,"0%")&"／C "&TEXT(tp_wC,"0%")&"。金額 US$M，每股美元"'
 V["A2"] = ("DCF：FCFF（股票薪酬視為費用、不加回）以 WACC 折現到評價日（期中），每股價值以 ke 推到目標時點；評價股數含未歸屬 RSU（扣預期沒收）與選擇權庫藏股法，2029 票據預設視為債務。"
-           "Comparable（G6）：主腿為 P/S——同業中位 P/S（peer_ps_20261113，2026-11-13 現價，市值÷最新 TTM 營收）× rel_m × (本模型目標時點 TTM 營收，扣非控制權益) ÷ 評價日稀釋股數，與 PS／PSG 相對值同口徑；盈餘型倍數（Forward P/E）只列對照，不進加權目標價；相對倍數 rel_m 取近 20 財季本公司 ÷ 同業中位的 PS 與 PSG 相對值幾何平均（Derived）。"
+           "Comparable（G6）：主腿為 P/S——同業中位 P/S（peer_ps_20261202_datadog，2026-12-02 現價，市值÷最新 TTM 營收）× rel_m × (本模型目標時點 TTM 營收，扣非控制權益) ÷ 評價日稀釋股數，與 PS／PSG 相對值同口徑；盈餘型倍數（Forward P/E）只列對照，不進加權目標價；相對倍數 rel_m 取近 20 財季本公司 ÷ 同業中位的 PS 與 PSG 相對值幾何平均（Derived）。"
            "五級評等：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空；先看收支關卡。")
 VR = {}
 r = 4
@@ -68,7 +68,7 @@ r += 1
 V.cell(r, 1, "0.0 Comparable（同業 Forward 倍數 × 目標時點 NTM；每股，目標時點）").font = BOLD; r += 1
 VR["ch"] = r; hdr(V, r, ["項目", "情境 A", "情境 B", "情境 C", "說明"]); r += 1
 for k, lab in (("fmix", "權重：目標年度（FY2027）剩餘比例＝(該年 12-31 − 目標時點) ÷ 365"), ("ttm_rev", "目標時點 TTM 營收（US$M）＝FY2026 與 FY2027 加權（主腿分母）"), ("ttm_sh", "目標時點 TTM 稀釋加權股數（百萬股；G8 起僅供參考，P/S 主腿不用）"), ("ntm_rev", "目標時點 NTM 營收（US$M）＝FY2027 與 FY2028 加權"), ("ntm_eps", "目標時點 NTM non-GAAP EPS（美元）"),
-               ("ntm_sh", "目標時點 NTM 稀釋加權股數（百萬股）"), ("m_ps", "同業 P/S 中位數（五家；2026-11-13 現價，市值÷最新 TTM 營收；股權口徑）"), ("m_pe", "對照：同業 Forward P/E 中位數（五家；分母期間未載明）"),
+               ("ntm_sh", "目標時點 NTM 稀釋加權股數（百萬股）"), ("m_ps", "同業 P/S 中位數（五家；2026-12-02 現價，市值÷最新 TTM 營收；股權口徑）"), ("m_pe", "對照：同業 Forward P/E 中位數（五家；分母期間未載明）"),
                ("px_ps", "P/S 腿每股＝(同業 P/S 中位 × TTM 營收 − 非控制權益) ÷ 評價日稀釋股數（未乘相對倍數）"), ("comp", "Comparable 每股（主腿）＝rel_m × P/S 腿"), ("px_pe", "對照列：P/E 腿每股（rel_m＝1.00；同業 Forward P/E 中位 × NTM non-GAAP EPS；不進加權）"), ("px_pe_c", "對照列：P/E 腿每股 × 本公司現行 Forward P/E ÷ 同業中位（本公司現行相對值；不進加權）")):
     VR[k] = r; V.cell(r, 1, lab); r += 1
 r += 1
@@ -84,15 +84,15 @@ for k, lab in (("g_tot", "落差＝Comparable − DCF"), ("g_sbc", "其中：股
     VR[k] = r; V.cell(r, 1, lab); r += 1
 r += 1
 V.cell(r, 1, "0.5 本公司現行倍數 ÷ 同業中位數與隱含重估（原則第 47 條）").font = BOLD; r += 1
-for k, lab in (("c_ps", "本公司現行 Forward P/S（資料商同日同口徑）／同業中位數／比值／隱含重估（同業中位數 ÷ 現行 − 1）"), ("c_pe", "本公司現行 Forward P/E／同業中位數／比值／隱含重估"),
-               ("c_den", "資料商 Forward P/S 隱含營收分母（US$M）＝(現價 × 流通股) ÷ 本公司 Forward P/S；對照模型 FY2026E／FY2027E／FY2028E 營收")):
+for k, lab in (("c_ps", "本公司現行 P/S（市值÷最新 TTM 營收，2026-12-02，與同業同口徑同日）／同業中位數／比值／隱含重估（同業中位數 ÷ 現行 − 1）"), ("c_pe", "本公司現行 Forward P/E（資料商 2026-11-13，逾期，只作對照）／同業中位數／比值／隱含重估"),
+               ("c_den", "P/S 隱含營收分母（US$M）＝(現價 × 流通股) ÷ 本公司 P/S（約等於最新 TTM 營收）；對照模型 FY2026E／FY2027E／FY2028E 營收")):
     VR[k] = r; V.cell(r, 1, lab); r += 1
 r += 1
 V.cell(r, 1, "0.6 同業倍數逐家與逾期核對（原則第 15 條；與現價基準日相差超過 2 個交易日標逾期；皆為美國會計準則 US GAAP，租賃處理資料商未載明＝未找到）").font = BOLD; r += 1
 VR["ph"] = r; hdr(V, r, ["項目", "P/S（主腿；現價日）", "Forward P/E（對照）", "P/S 價格日", "狀態／說明"]); r += 1
 for k, nm, dt in PEER:
     VR["p_" + k] = r; V.cell(r, 1, nm + "（US GAAP；租賃處理未找到）"); r += 1
-VR["p_ddog"] = r; V.cell(r, 1, "Datadog 現行（資料商，只作對照；US GAAP）"); r += 1
+VR["p_ddog"] = r; V.cell(r, 1, "Datadog 現行（P/S 為共用檔 2026-12-02；Forward P/E 為資料商 2026-11-13；只作對照；US GAAP）"); r += 1
 VR["o_rf"] = r; V.cell(r, 1, "無風險利率基準日"); r += 1
 VR["o_cons"] = r; V.cell(r, 1, "共識目標價基準日"); r += 1
 
@@ -171,18 +171,18 @@ vset(f"B{VR['c_den']}", f"=px*sh_out/pm_ps_ddog", "#,##0"); vset(f"C{VR['c_den']
 for k, nm, dt in PEER:
     rr = VR["p_" + k]
     vset(f"B{rr}", f"=pm_ps_{k}", "0.00"); vset(f"C{rr}", f"=pm_pe_{k}", "0.00"); vset(f"D{rr}", f"=pm_dp_{k}", "yyyy-mm-dd")
-    V[f"E{rr}"] = f'=IF(NETWORKDAYS(D{rr},px_date)-1>2,"逾期","正常")'
-rr = VR["p_ddog"]; vset(f"B{rr}", "=pm_ps_ddog", "0.00"); vset(f"C{rr}", "=pm_pe_ddog", "0.00"); vset(f"D{rr}", "=px_date", "yyyy-mm-dd"); V[f"E{rr}"] = "同日（2026-11-13）"
+    V[f"E{rr}"] = f'="P/S："&IF(NETWORKDAYS(D{rr},px_date)-1>2,"逾期","正常")&"；Forward P/E（"&TEXT(pm_dt_{k},"yyyy-mm-dd")&"，對照）："&IF(NETWORKDAYS(pm_dt_{k},px_date)-1>2,"逾期","正常")'
+rr = VR["p_ddog"]; vset(f"B{rr}", "=pm_ps_ddog", "0.00"); vset(f"C{rr}", "=pm_pe_ddog", "0.00"); vset(f"D{rr}", "=px_date", "yyyy-mm-dd"); V[f"E{rr}"] = '="P/S 同日；Forward P/E（資料商 2026-11-13，對照）："&IF(NETWORKDAYS(DATE(2026,11,13),px_date)-1>2,"逾期","正常")'
 vset(f"B{VR['o_rf']}", "=rf_date", "yyyy-mm-dd"); V[f"C{VR['o_rf']}"] = f'=IF(NETWORKDAYS(B{VR["o_rf"]},px_date)-1>2,"逾期","正常")'
 vset(f"B{VR['o_cons']}", "=cons_date", "yyyy-mm-dd"); V[f"C{VR['o_cons']}"] = f'=IF(NETWORKDAYS(B{VR["o_cons"]},px_date)-1>2,"逾期","正常")'
 # 標籤與說明
 NOTES = {"psv_s": ("DCF（股票薪酬加回）每股價值（情境加權，評價日；只作對照）", "FCFF 與終值 NOPAT 加回全額股票薪酬；不進加權目標價（工作單 G5 第 3 條）"),
          "tpdcf_s": ("DCF（股票薪酬加回）目標價（情境加權；只作對照）", "每股價值以 ke 推到目標時點；不進加權目標價、不影響評等"),
          "tpdcf": ("DCF 目標價（情境加權）", "三情境 DCF 每股價值推到目標時點，依情境權重加權；股票薪酬視為費用"),
-         "tpcomp": ("Comparable 目標價（P/S 主腿，情境加權）", "同業 P/S 中位（2026-11-13 現價）× rel_m × (本模型目標時點 TTM 營收，扣非控制權益) ÷ 評價日稀釋股數；與 PS／PSG 相對值同口徑，盈餘型倍數只作對照"),
+         "tpcomp": ("Comparable 目標價（P/S 主腿，情境加權）", "同業 P/S 中位（2026-12-02 現價）× rel_m × (本模型目標時點 TTM 營收，扣非控制權益) ÷ 評價日稀釋股數；與 PS／PSG 相對值同口徑，盈餘型倍數只作對照"),
          "tp": ("加權目標價（DCF 與 Comparable 加權）", "DCF 與 Comparable 依 w_dcf 加權；投資建議依此判定"),
-         "px": ("現價（2026-11-13 收盤）", "兩來源前收價相符；財報後（2026-11-04）單日大跌"),
-         "cons": ("市場共識目標價（賣方平均）", "TipRanks 2026-11-12，高 335、低 171；只作對照，不進模型"),
+         "px": ("現價（2026-12-02 收盤）", "共用收盤價檔（Yahoo Finance 日線）；財報後（2026-11-04）單日大跌"),
+         "cons": ("市場共識目標價（賣方平均）", "TipRanks 2026-11-12（逾期），高 335、低 171；只作對照，不進模型"),
          "up": ("上檔空間：加權目標價", ""), "upc": ("上檔空間：Comparable 目標價", ""),
          "tier": ("上檔空間級距", "五級固定規則：> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空"),
          "valrate": ("估值評等（依加權目標價上檔空間，不含收支關卡）", "五級之一"),
@@ -205,13 +205,13 @@ V.column_dimensions["E"].width = 70
 # ====================================================================================================== RevDCF（封閉解：FY2028–FY2032 統一 GAAP 營業利益率 m*；情境 B 營收路徑）
 RV["A1"] = "RevDCF — 現價隱含什麼（情境 B 營收路徑；以封閉解反解 FY2028–FY2032 統一 GAAP 營業利益率，其餘輸入不變）"
 RV["A2"] = ("FCFF 對 FY2028–FY2032 營業利益率為線性，故以 m＝0 與 m＝1 兩個端點求 EV，線性內插到現價所需 EV；終值亦隨 FY2032 營業利益率線性變動。"
-            "現價視為評價日價值（兩者相差約六週，不另折現）；同時列本公司現行 Forward 倍數相對同業中位數的隱含重估。")
+            "現價視為評價日價值（兩者相差約六週，不另折現）；同時列本公司現行倍數相對同業中位數的隱含重估。")
 RVR = {}
 r = 4
 for k, lab in (("px", "現價（美元）"), ("eqt", "現價隱含股權價值（US$M；現價 × 評價股數）"), ("evr", "現價隱含企業價值 EV（US$M；扣淨現金）"), ("ev0", "EV(m＝0)"), ("ev1", "EV(m＝1)"),
                ("m1", "現價隱含 FY2028–FY2032 GAAP 營業利益率"), ("m0", "模型情境 B FY2028–FY2032 平均 GAAP 營業利益率"), ("m0n", "參考：模型情境 B FY2032 non-GAAP 營業利益率"),
                ("rv0", "模型情境 B FY2028 營收（US$M）"), ("w0", "模型 WACC"), ("sps", "Comparable 目標價 ÷ 現價（情境 B；現價高於 Comparable 的程度）"),
-               ("mps", "現行 Forward P/S ÷ 同業中位數"), ("mpe", "現行 Forward P/E ÷ 同業中位數"), ("rrps", "隱含重估（同業中位數 ÷ 現行 − 1）：P/S"), ("rrpe", "隱含重估：P/E")):
+               ("mps", "現行 P/S（TTM，2026-12-02）÷ 同業中位數"), ("mpe", "現行 Forward P/E（資料商 2026-11-13，逾期）÷ 同業中位數"), ("rrps", "隱含重估（同業中位數 ÷ 現行 − 1）：P/S"), ("rrpe", "隱含重估：P/E")):
     RVR[k] = r; RV.cell(r, 1, lab); r += 1
 RB = P_["B"]; DB = DR_["B"]
 yrs_c = ["J", "K", "L", "M", "N"]
@@ -239,6 +239,6 @@ RVR["sum"] = r
 RV[f"A{r}"] = (f'=IF(B{RVR["m1"]}>1,"現價隱含的 FY2028–FY2032 GAAP 營業利益率超過 100%（"&TEXT(B{RVR["m1"]},"0%")&"），代表在模型營收路徑與 WACC 下，無論利潤率多高都無法由現金流折現支持現價；模型情境 B 平均 "&TEXT(B{RVR["m0"]},"0.0%")&"（FY2032 non-GAAP 營業利益率 "&TEXT(B{RVR["m0n"]},"0.0%")&"）；現價隱含 EV "&TEXT(B{RVR["evr"]},"#,##0")&" 百萬美元。","現價隱含 FY2028–FY2032 GAAP 營業利益率約 "&TEXT(B{RVR["m1"]},"0.0%")&"，模型情境 B 平均 "&TEXT(B{RVR["m0"]},"0.0%")&"；現價隱含 EV "&TEXT(B{RVR["evr"]},"#,##0")&" 百萬美元。")')
 r += 1
 RVR["sum2"] = r
-RV[f"A{r}"] = (f'="現行 Forward P/S 為同業中位數的 "&TEXT(B{RVR["mps"]},"0.00")&" 倍、Forward P/E 為 "&TEXT(B{RVR["mpe"]},"0.00")&" 倍；若回到同業中位數，隱含重估 "&TEXT(B{RVR["rrps"]},"+0.0%;-0.0%")&"（P/S）與 "&TEXT(B{RVR["rrpe"]},"+0.0%;-0.0%")&"（P/E）。"')
+RV[f"A{r}"] = (f'="現行 P/S 為同業中位數的 "&TEXT(B{RVR["mps"]},"0.00")&" 倍、Forward P/E（資料商 2026-11-13，逾期）為 "&TEXT(B{RVR["mpe"]},"0.00")&" 倍；若回到同業中位數，隱含重估 "&TEXT(B{RVR["rrps"]},"+0.0%;-0.0%")&"（P/S）與 "&TEXT(B{RVR["rrpe"]},"+0.0%;-0.0%")&"（P/E）。"')
 RV.column_dimensions["A"].width = 90
 exec(open(os.path.join(HERE, "build_datadog_p4.py"), encoding="utf-8").read())

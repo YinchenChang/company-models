@@ -38,7 +38,8 @@ SRC = {
  "ALPHAD": "https://alphadistill.com/report/4059｜알파증류소 AI 分析師報告 2026-10-29（非券商；AI 產生）",
  "DAUM": "https://v.daum.net/v/20260417084926562｜Daum（Samsung SDS Paradox）2026-04-17（引 DART 關係人營收）",
  "CEOS": "https://ceoscoredaily.com/page/view/2026062316245296286｜CEO스코어데일리 2026-06-23（內部交易比重，個別報表口徑）",
- "BM": "batch2_market_params.json｜software_ai/data/batch2_market_params.json（rf 全批統一值）",
+ "BM": "market_params_20261202.json｜software_ai/data/market_params_20261202.json（rf 全批統一值）",
+ "PXF": "closes_20261202.csv｜software_ai/data/px/closes_20261202.csv（現價與匯率全批統一值）",
 }
 CHK = ("同一數字互證：FY2025 營收 13,929,868 見 PRFY25 與 SAIS；FY2024 13,828,232 見 PRFY24 與 SAIS；FY2023 13,276,844 見 PRFY23 與 SAIS；"
        "FY2022 17,234,750 見 PRFY22 與 SAIS；FY2021 13,630,002 見 PRFY21 與 SAIS；2Q26 營收 3,717,774 見 PR2Q 與 SAQ／ALPHA；3Q26 營收 3,772,513 見 PR3Q 與 ALPHA；"
@@ -149,9 +150,12 @@ def rows():
     a("可轉換債券（KKR）面額", CB["face"], "百萬韓元", "發行 2026-04（到期 2032-04-30）", "第 24 回無記名無擔保私募可轉債，票面與到期利率各 2.5%；無重設（refixing）、六年鎖定", "KKR", "Verified", "媒體引公司公告：條件以公司公告為準，未取得公告原文")
     a("可轉換債券轉換價", CB["conv_px"], "韓元", "2026-04", "基準股價的 118.265%", "KKR", "Verified")
     a("可轉換債券轉換股數", 6.777777, "百萬股", "2026-04", "占發行前已發行股數 8.76%", "KKR", "Verified")
-    a("現價（KRX 收盤 2026-11-27）", OTHER["px"], "韓元", "2026-11-27", "eToday（장종료）與 ETF쇼핑同為 201,500；AlphaSquare 顯示 201,000（19:59 擷取，疑含盤後交易）", "ETODAY", "Verified")
-    a("現價（AlphaSquare 2026-11-27，對照）", OTHER["px_alt"], "韓元", "2026-11-27", "含盤後或另一交易所價格，不採用", "ALPHA", "Verified")
-    a("10 年期韓國國債殖利率（全批統一值）", OTHER["rf"], "比率", "2026-11-26", "Trading Economics「Previous」欄，日期未標示（batch2_market_params.json）", "BM", "Interested-party", "單一來源，無官方收盤值可核：日期標示不明")
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("swai_px", os.path.join(HERE, "..", "data", "tools", "px.py")); _PX = _iu.module_from_spec(_sp); _sp.loader.exec_module(_PX)
+    _c, _r, _f = _PX.close("SAMSUNGSDS"), _PX.rf("KR"), _PX.fx("USDKRW")
+    a("現價（KRX 收盤 %s）" % _c["date"], _c["close"], "韓元", _c["date"], "software_ai/data/px/closes_%s.csv（Yahoo Finance 018260.KS 日線收盤，未還原股利）" % _PX.DATE, "PXF", "Verified")
+    a("美元兌韓元（%s）" % _f["date"], _f["rate"], "韓元", _f["date"], "software_ai/data/px/closes_%s.csv FX_USDKRW" % _PX.DATE, "PXF", "Verified")
+    a("10 年期韓國國債殖利率（全批統一值）", _r["value"], "比率", _r["date"], "software_ai/data/market_params_%s.json（Trading Economics，非官方收盤）" % _PX.DATE, "BM", "Interested-party", "單一來源，無官方收盤值可核")
     a("Beta（5Y，資料商）", OTHER["beta_raw"], "倍", "2026-09-18", "StockAnalysis", "SAST", "Verified")
     a("賣方目標價：大和（Daol）", OTHER["tp_daol"], "韓元", "2026-10-29", "ZDNet 報導；單家", "ZD3Q", "Interested-party", "賣方分析師：評等與交易業務誘因")
     a("賣方目標價：iM 證券", OTHER["tp_im"], "韓元", "2026-10-29", "ZDNet 報導；單家", "ZD3Q", "Interested-party", "同上")

@@ -1,0 +1,107 @@
+{
+ "as_of": "2026-12-02",
+ "source": "data/relmult_hist/peer_ps.d/20261202/recruit.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "recruit": {
+   "ticker": "RECRUIT",
+   "own_ps": 6.1223,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.1092,
+     "n_peers": 13,
+     "n_listed": 13,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SEEK": 3.6365,
+      "ZIP": 1.1092,
+      "BZ": 4.702,
+      "NAUKRI": 22.8309,
+      "PERSOL": 0.3791,
+      "RANDSTAD": 0.3121,
+      "MAN": 0.1111,
+      "RHI": 0.707,
+      "CYBERAGENT": 0.6962,
+      "LYCORP": 1.677,
+      "ZOZO": 4.3814,
+      "MERCARI": 2.3296,
+      "RAKUTEN": 0.4386
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.7,
+      "n_peers": 12
+     },
+     "change_vs_db": 0.5845714285714285,
+     "note": ""
+    },
+    "HR Technology": {
+     "peer_median_ps": 4.16925,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SEEK": 3.6365,
+      "ZIP": 1.1092,
+      "BZ": 4.702,
+      "NAUKRI": 22.8309
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.49,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.07143652561247227,
+     "note": ""
+    },
+    "Staffing": {
+     "peer_median_ps": 0.3456,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PERSOL": 0.3791,
+      "RANDSTAD": 0.3121,
+      "MAN": 0.1111,
+      "RHI": 0.707
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.265,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.3041509433962264,
+     "note": ""
+    },
+    "MMT": {
+     "peer_median_ps": 1.677,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CYBERAGENT": 0.6962,
+      "LYCORP": 1.677,
+      "ZOZO": 4.3814,
+      "MERCARI": 2.3296,
+      "RAKUTEN": 0.4386
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.42,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.18098591549295784,
+     "note": ""
+    }
+   }
+  }
+ }
+}

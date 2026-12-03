@@ -48,20 +48,20 @@ def run(i):
         for kk, col in cmap.items():
             wb["In"].cell(IR[kk], 5).value = wb["In"].cell(IR[col[1]], 5).value if isinstance(col, tuple) else wb["In"].cell(IR[kk], 4 if col == "D" else 6).value
         p = os.path.join(d, "case.xlsx"); wb.save(p)
-        tp, dcf, rec = recalc(p, os.path.join(WD, f"lo{i % JOBS}"))
+        tp, dcf, rec = recalc(p, os.environ.get("LO_PROFILE") or os.path.join(WD, f"lo{i % JOBS}"))
         return {"key": k, "side": side, "label": lab, "setting": lab, "tp": tp, "dcf": dcf, "rec": rec}
     k, side, v, e, lab = cases[i]
     d = os.path.join(WD, f"c{i}"); os.makedirs(d)
     wb = openpyxl.load_workbook(RAW)
     wb["In"].cell(IR[k], 5).value = v
     p = os.path.join(d, "case.xlsx"); wb.save(p)
-    tp, dcf, rec = recalc(p, os.path.join(WD, f"lo{i % JOBS}"))
+    tp, dcf, rec = recalc(p, os.environ.get("LO_PROFILE") or os.path.join(WD, f"lo{i % JOBS}"))
     return {"key": k, "side": side, "label": lab, "setting": f"{k}＝{v:g}（基準 {e:g}）", "tp": tp, "dcf": dcf, "rec": rec}
 
 
 b = os.path.join(WD, "base"); os.makedirs(b)
 shutil.copy(RAW, os.path.join(b, "case.xlsx"))
-base_tp, base_dcf, base_rec = recalc(os.path.join(b, "case.xlsx"), os.path.join(WD, "lo0"))
+base_tp, base_dcf, base_rec = recalc(os.path.join(b, "case.xlsx"), os.environ.get("LO_PROFILE") or os.path.join(WD, "lo0"))
 # 以 JOBS 個 profile 平行（同一 profile 不可同時跑）
 from collections import defaultdict
 groups = defaultdict(list)

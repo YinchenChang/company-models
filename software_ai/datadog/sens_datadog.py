@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Datadog 個股模型 v0.1 敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價；另做主導變數（rel_m）反解。
+"""Datadog 個股模型（v0.3）敏感度：In 頁每個有低／高區間的鍵一次改一個，整本以 LibreOffice 重算，記錄加權目標價；另做主導變數（rel_m）反解。
 用法：python3 software_ai/datadog/sens_datadog.py <工作目錄> <輸出 sens.json> [JOBS]"""
 import json, os, subprocess, sys, concurrent.futures as cf
 import openpyxl
@@ -15,7 +15,7 @@ rm = json.load(open(rm_path, encoding="utf-8")); VR = rm["VR"]
 
 def recalc(raw, tag):
     od = os.path.join(WD, "o_" + tag); os.makedirs(od, exist_ok=True)
-    subprocess.run(["soffice", f"-env:UserInstallation=file://{WD}/lo_{tag}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{os.environ.get('LOPROF') or (WD + '/lo_' + tag)}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", od, raw],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=dict(os.environ, LC_ALL="C.UTF-8"))
     return os.path.join(od, os.path.basename(raw))
 

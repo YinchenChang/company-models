@@ -72,7 +72,8 @@ cfg = {
              "note": ["@README!A11"]},
     "sections": [],
 }
-thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
+_dir = [{"type": "note", "parts": ["@README!A51"]}] if wb["README"]["A51"].value else []   # 方向未定：兩讀數評等不同級距時，並列與成立條件置頂（G14 第 7 節）
+thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": _dir + [
     {"type": "note", "parts": ["@README!A5"]},
     {"type": "theme", "title": "營收（百萬人民幣，依服務類型堆疊）與營業利益率：FY2025A–FY2032E（情境 B）", "x": f"@PL!E{HR}:L{HR}", "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3,
      "total": f"@PL!E{PB['rev']}:L{PB['rev']}",

@@ -3,8 +3,11 @@
 # 會計年度 3 月制；FY2026＝2025-04-01～2026-03-31（公司英文稱 FY3/2026；本檔以結束年命名）。2025-04-01 起 1 拆 5 股票分割，本檔每股數字一律為分割後口徑。
 # 報告分部（2026-04 起新口徑，Q1 FY2027 起適用）：IT Services（Domestic、International）、Social Infrastructure（Aerospace/National Security、Submarine Systems、Network Infrastructure）、Others；分部利益為非 GAAP 營業利益。
 # 用法：python3 software_ai/nec/facts_nec.py  → 寫 software_ai/nec/data/facts_nec.csv
-import csv, os
+import csv, os, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__))
+# G14：現價、rf 讀全批統一資料檔（software_ai/data/tools/px.py），不寫死；匯率仍為公司 1H27 平均匯率（期間平均，維持原定義）
+_s = importlib.util.spec_from_file_location("swai_px", os.path.join(HERE, "..", "data", "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
+_PXC, _RFC = PX.close("NEC"), PX.rf("JP")
 EXT = "2026-11-29"
 SRC = {
  "TS26": "https://group.nec/assets/global/en/about/ir/library/pdf/260428/2804-01-01.pdf｜NEC 2026年3月期 決算短信〔IFRS〕(連結)（2026-04-28）",
@@ -30,7 +33,9 @@ SRC = {
  "SAS": "https://stockanalysis.com/quote/tyo/6701/statistics/｜StockAnalysis NEC 統計頁（價 2026-11-13、β 0.32、分析師目標價 6,307.69；頁面更新 2026-11-15）",
  "YH": "Yahoo 統計頁（NEC，5Y 月 β 0.34；獨立核對轉達，URL 與頁面日期未提供）",
  "FJB": "富士通（6702）5Y β 0.74（獨立核對轉達，資料商、URL 與頁面日期未提供）",
- "MOF": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv｜財務省 JGB 利率 CSV（10 年期 2026-11-26 2.704%；software_ai/data/batch2_market_params.json）",
+ "MOF": "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv｜財務省 JGB 利率 CSV（10 年期 2026-11-26 2.704%；v0.1 統一值）",
+ "PXF": "https://github.com/YinchenChang/company-models/blob/main/software_ai/data/px/closes_%s.csv｜全批統一收盤價資料檔（Yahoo Finance 日線）" % PX.DATE,
+ "MPF": "https://github.com/YinchenChang/company-models/blob/main/software_ai/data/market_params_%s.json｜全批統一無風險利率資料檔（日本財務省）" % PX.DATE,
 }
 CHK = ("同一數字互證：FY2026 營收 3,582,733 見 TS26 與 FAR26 與 SA_IS；FY2026 營業利益 359,913 見 TS26 與 SA_IS；1H FY2027 營收 1,753,857 見 QT 與 P2（1,753.9）；"
        "1H FY2027 營業利益 146,154＝SA_QIS 兩季相加 58,770＋87,384，對 P2 146.2；1H 非 GAAP 營業利益 188.3 見 P2 與 QT；FY2026 分部營收 2,736.1＋708.4＋138.3 見 SEGCH 與 P1")
@@ -95,7 +100,7 @@ BRIDGE = {  # 非 GAAP 營業利益 → IFRS 營業利益調節（十億日圓�
 }
 BS27 = {"cash": 435790, "debt": 774723, "ta": 4638930, "eqo": 2253990, "teq": 2334200, "mi": 80200, "lease_jun26": 189405, "iss": 1364.249315, "tre": 37.905298}
 OTHER = {
- "px": 4659.0, "rf": 0.02704, "beta_raw": 0.32, "beta_raw2": 0.34, "beta_peer": 0.74, "emp": 101800, "psu": 2.214215, "rsu": 0.413129, "sbc_fy26": 3127,
+ "px": _PXC["close"], "rf": _RFC["value"], "beta_raw": 0.32, "beta_raw2": 0.34, "beta_peer": 0.74, "emp": 101800, "psu": 2.214215, "rsu": 0.413129, "sbc_fy26": 3127,
  "tp_cons_avg": 6307.69, "tp_cons_n": 13,
  "guid_rev27": 3740000, "guid_ngop27": 460000, "guid_ngnp27": 310000, "guid_dps27": 40, "guid_fcf27": -90000,
  "guid_its27": (2795.0, 406.0), "guid_si27": (810.0, 104.0), "guid_oth27": (135.0, 4.0), "guid_adj27": -54.0,
@@ -171,9 +176,11 @@ def rows():
         a(f"FY2027 指引：{nm}", rv * 1000, "百萬日圓", "FY2027（2026-10-28）", f"非 GAAP 營業利益 {op} 十億日圓", "P2", "Interested-party", "管理層指引", "p.15-16")
     a("FY2027 指引：Others／調整額", OTHER["guid_oth27"][0] * 1000, "百萬日圓", "FY2027（2026-10-28）", f"Others 非 GAAP 營業利益 {OTHER['guid_oth27'][1]}；調整額 {OTHER['guid_adj27']}（含約 30,000 備抵；公司說明）", "P2", "Interested-party", "管理層指引", "p.14")
     a("中期目標（FY2031）", "非 GAAP 營業利益率 ≥15%、營業利益為 FY2026 的 2 倍、非 GAAP EPS 年複合 ≥15%", "—", "FY2031", "公司目標（Quartr 摘要；有價證券報告書 FY2030 寫法不一致，未核對原文）", "QT", "Interested-party", "管理層目標", "")
-    a("現價（2026-11-27 收盤）", OTHER["px"], "日圓", "2026-11-27", "TSE 收盤（Traders Web；單一來源，StockAnalysis 歷史頁停在 2026-10-20、統計頁停在 2026-11-13＝4,315）", "TRD", "Verified")
+    a("現價（%s 收盤；v0.2 基準）" % _PXC["date"], OTHER["px"], "日圓", _PXC["date"], "software_ai/data/px/closes_%s.csv 代號 NEC（Yahoo Finance 6701.T 日線收盤；單一來源）" % PX.DATE, "PXF", "Verified")
+    a("現價（2026-11-27 收盤；v0.1 基準，對照）", 4659, "日圓", "2026-11-27", "TSE 收盤（Traders Web；單一來源，StockAnalysis 歷史頁停在 2026-10-20、統計頁停在 2026-11-13＝4,315）", "TRD", "Verified")
     a("現價（2026-11-13 收盤；對照）", 4315, "日圓", "2026-11-13", "StockAnalysis 統計頁與 Traders Web 日足互證", "SAS", "Verified")
-    a("10 年期日本公債殖利率", OTHER["rf"], "比率", "2026-11-26", "財務省 CSV（官方）；全批統一值", "MOF", "Verified")
+    a("10 年期日本公債殖利率（v0.2 統一值）", OTHER["rf"], "比率", _RFC["date"], "財務省 JGB 利率 CSV 10 年欄（software_ai/data/market_params_%s.json）" % PX.DATE, "MPF", "Verified")
+    a("10 年期日本公債殖利率（v0.1 統一值，對照）", 0.02704, "比率", "2026-11-26", "財務省 CSV（官方）", "MOF", "Verified")
     a("Beta（5Y，資料商）", OTHER["beta_raw"], "倍", "2026-11-15", "StockAnalysis 統計頁（來源 1）", "SAS", "Verified")
     a("Beta（5Y 月 β，Yahoo）", OTHER["beta_raw2"], "倍", "頁面日期不明", "Yahoo 統計頁（來源 2；獨立核對提供，本版未自行重取）", "YH", "Verified")
     a("Beta（富士通 6702，5Y；同業參照）", OTHER["beta_peer"], "倍", "頁面日期不明", "獨立核對提供，資料商未標；只作 Sens 高案參照", "FJB", "Analogy")

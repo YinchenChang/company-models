@@ -294,3 +294,38 @@ Natoma 併購對價,128.3,US$M,2026-06-03 完成,GAAP 初步購買對價,https:/
 今年低點股價,118.3,US$,2026-04-10,普通股,https://www.tikr.com/blog/snowflake-trades-above-its-average-target-and-below-a-500-call-is-it-too-late-to-buy,2026-11-16,Verified,
 Investor Day 供應商自述：成本每次提示 CoCo/CoWork + Cortex Sense,0.59,US$／prompt,2026-06-02 Investor Day；樣本評測集,公司自述評測（對照：前沿編碼代理＋SQL MCP 1.76、CoCo/CoWork 無語意模型 0.49）,https://s26.q4cdn.com/463892824/files/doc_presentations/2026/Jun/02/Snowflake-Investor_Day_2026_vF.pdf（WebFetch 摘要）,2026-11-16,Interested-party,公司行銷評測，樣本集未公開
 TAM（公司估）：FY2026→FY2031,225→460,US$B,Investor Day,公司估計,https://s26.q4cdn.com/463892824/files/doc_presentations/2026/Jun/02/Snowflake-Investor_Day_2026_vF.pdf（WebFetch 摘要）,2026-11-16,Interested-party,公司自估
+產品營收 Product revenue,1681.723,US$M,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿損益表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+專業服務及其他營收,53.652,US$M,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+合併營收 Revenue,1735.375,US$M,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿損益表（年增 43%）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+產品營業成本 Cost of product revenue,517.16,US$M,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿 GAAP 到非 GAAP 調節表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+營業損益 Operating loss,-224.513,US$M,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿損益表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+"股票薪酬（現金流量表口徑；Q3＝九個月 1,265.280 減 Q1 402.470 減 Q2 423.582）",439.228,US$M,FY2027 Q3（2026-08-01～2026-10-31）,現金流量表 SBC（扣資本化）；Q3 由九個月減前兩季推得,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Derived,
+九個月股票薪酬（現金流量表，扣資本化）,1265.28,US$M,FY2027 前九個月（2026-02-01～2026-10-31）,現金流量表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+非 GAAP 產品毛利 Non-GAAP product gross profit,1221.6,US$M,FY2027 Q3（2026-08-01～2026-10-31）,"公司 non-GAAP；互核：GAAP 產品毛利 1,164.563＋SBC 相關 31.076＋無形資產攤銷 25.961＝1,221.600",https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP；排除 SBC
+非 GAAP 產品毛利率,72.6,%,FY2027 Q3（2026-08-01～2026-10-31）,"公司 non-GAAP；由原文相除（1,221.600÷1,681.723）",https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+非 GAAP 營業利益,288.207,US$M,FY2027 Q3（2026-08-01～2026-10-31）,公司 non-GAAP；互核：−224.513＋470.867＋42.290−0.437＝288.207,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP；排除 SBC
+非 GAAP 營業利益率,16.6,%,FY2027 Q3（2026-08-01～2026-10-31）,公司 non-GAAP；由原文相除,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+股票薪酬相關費用（含雇主薪資稅；營業損益調節表）,470.867,US$M,FY2027 Q3（2026-08-01～2026-10-31）,公司 non-GAAP 調節項,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+其中雇主薪資稅相關費用（新聞稿約數）,23.7,US$M,FY2027 Q3（2026-08-01～2026-10-31）,約數；Q3 FY26 約 19.6,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+無形資產攤銷（營業損益調節表）,42.29,US$M,FY2027 Q3（2026-08-01～2026-10-31）,公司 non-GAAP 調節項,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+剩餘履約義務 RPO,9570,US$M,FY2027 Q3（2026-08-01～2026-10-31） 期末,公司定義；新聞稿 9.57B，年增 21%,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司定義
+淨營收留存率,129,%,FY2027 Q3（2026-08-01～2026-10-31） 期末,公司定義；前一季 126%,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司定義
+過去12個月產品營收逾 US$1M 客戶數,906,家,FY2027 Q3（2026-08-01～2026-10-31） 期末,公司定義；年增 32%，本季新增 78,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司定義
+Forbes Global 2000 客戶數,841,家,FY2027 Q3（2026-08-01～2026-10-31） 期末,公司定義；本季淨增 8,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司定義
+現金及約當現金,4850.102,US$M,2026-10-31,GAAP；新聞稿資產負債表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+短期投資,542.41,US$M,2026-10-31,GAAP；新聞稿資產負債表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+長期投資,2168.843,US$M,2026-10-31,GAAP；新聞稿資產負債表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+可轉換優先票據（淨額）流動／非流動,884.756／5386.516,US$M,2026-10-31,"GAAP；新聞稿資產負債表（合計 6,271.272）",https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+"可轉債發行總額（2029-B 年票據 2,300＋2031 年票據 2,000）",4300.0,US$M,FY2027 Q3（2026-08-01～2026-10-31）,現金流量表；發行費 55.2、capped call 439.6、購回 2027 年票據付現 548.359（本金 261.8）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+可轉債轉換價（2029-B／2031）,500.38／483.98,US$/股,2026-09-28 定價,"轉換率 1.9985／2.0662 股每千美元；capped call 上限價 820.30；定價時為本金 2,000／1,750（上調增額選擇權後 2,300／2,000，增額票據條件同為 Assumed）",https://www.sec.gov/Archives/edgar/data/1640147/000164014726000043/exhibit992-pricingpressrel.htm,2026-12-03,Verified,
+九個月折舊與攤銷,202.187,US$M,FY2027 前九個月,現金流量表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+九個月資本支出（購置不動產與設備）,22.306,US$M,FY2027 前九個月,現金流量表,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+九個月現金支付的員工股票交易薪資稅淨額,57.28,US$M,FY2027 前九個月,自由現金流調節表（調整後自由現金流 539.608 減自由現金流 482.328）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+基本加權平均股數,353.467,M股,FY2027 Q3（2026-08-01～2026-10-31）,GAAP；新聞稿損益表（期間平均）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Verified,
+非 GAAP 稀釋加權股數,387.442,M股,FY2027 Q3（2026-08-01～2026-10-31）,公司 non-GAAP；可轉債 if-converted 加 16.8、capped call 減 2.6,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司自訂 non-GAAP
+公司指引：Q4 FY27 產品營收,1719–1724,US$M,FY2027 Q4,公司指引（年增 40–41%）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引
+公司指引：Q4 FY27 非 GAAP 營業利益率,15.5,%,FY2027 Q4,公司指引；Q4 稀釋股數 391M,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引
+公司指引：FY2027 產品營收,6232,US$M,FY2027,"公司指引（年增 39%；前一次 6,070）",https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引
+公司指引：FY2027 非 GAAP 營業利益率,15.0,%,FY2027,公司指引（前一次 14.5%）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引
+公司指引：FY2027 非 GAAP 產品毛利率,73.5,%,FY2027,公司指引（前一次 74.0%）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引
+公司指引：FY2027 調整後自由現金流率,23.0,%,FY2027,公司指引（前一次 23%）；稀釋股數 383M（前一次 380M）,https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm,2026-12-03,Interested-party,公司指引

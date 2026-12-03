@@ -15,10 +15,10 @@ def run(key, v):
     N[0] += 1
     raw = os.path.join(WD, f"k{N[0]}.xlsx"); rmf = raw + ".rowmap.json"
     subprocess.run([sys.executable, os.path.join(HERE, "build_applovin.py"), raw, "--set", f"{key}={v}"], check=True, stdout=subprocess.DEVNULL, env={**os.environ, "ROWMAP": rmf})
-    out = os.path.join(WD, "out"); prof = tempfile.mkdtemp(prefix="lo_kr_", dir=WD)
+    out = os.path.join(WD, "out"); shared = os.environ.get("LO_PROFILE"); prof = shared or tempfile.mkdtemp(prefix="lo_kr_", dir=WD)
     subprocess.run(["soffice", f"-env:UserInstallation=file://{prof}", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML", "--outdir", out, raw],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env={**os.environ, "LC_ALL": "C.UTF-8"}, timeout=900)
-    shutil.rmtree(prof, ignore_errors=True)
+    if not shared: shutil.rmtree(prof, ignore_errors=True)
     rm = json.load(open(rmf, encoding="utf-8")); V = openpyxl.load_workbook(os.path.join(out, os.path.basename(raw)), data_only=True)["Val"]
     CACHE[ck] = (V.cell(rm["VR"]["tp"], 2).value, V.cell(rm["VR"]["px"], 2).value)
     return CACHE[ck]

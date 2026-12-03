@@ -51,9 +51,9 @@ A("- 時點：2026-10-01 至 %s（%d 天）的 FCFF 在明確期與淨現金（9
 A("")
 A("無須阻擋發布。")
 txt = "\n".join(lines)
-kq = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kreq_v01.json"), encoding="utf-8"))
+kq = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "kreq_v02.json"), encoding="utf-8"))
 rm_row = [r for r in kq["rows"] if r["label"].startswith("相對倍數")][0]
-txt += "\n\n- 反解（`kreq_v01.json`）：加權目標價＝現價需 `rel_mult`＝%.2f（基準 %.3f）；`tok_k`、`ptok`、`rho` 在區間內無解（替代率降到 0 仍低於現價）。" % (rm_row["solved"], rm_row["base"])
+txt += "\n\n- 反解（`kreq_v02.json`）：加權目標價＝現價需 `rel_mult`＝%.2f（基準 %.3f）；`tok_k`、`ptok`、`rho` 在區間內無解（替代率降到 0 仍低於現價）。" % (rm_row["solved"], rm_row["base"])
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "README.md")
 s = open(p, encoding="utf-8").read()
 a, b = "<!-- g3-diag:start -->", "<!-- g3-diag:end -->"
