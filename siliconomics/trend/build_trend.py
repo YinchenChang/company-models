@@ -20,7 +20,7 @@
   - 性質：某期間標「實績」必須有依據（活頁簿標記為 Verified 的歷史值，或種子檔指向的公司財報列）；
     找不到依據一律標「基準」。
   - 標記：由公式推得的輸出標 Derived，承重輸入的標記與區間寫在備註（活頁簿只有輸入層的低／高，
-    沒有輸出層的低／高，所以本版沒有畫色帶）。
+    沒有輸出層的低／高，不在活頁簿外重算區間；只有直接等於輸入的點才畫 In 頁的低／高）。
 """
 from __future__ import annotations
 
@@ -78,7 +78,7 @@ class Book:
 
     def in_note(self, key):
         ref, tag, lo, hi = self.in_tag(key)
-        rng = f"，輸入區間 {lo:g}～{hi:g}" if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else ""
+        rng = f"，輸入區間 {fmt(lo)}～{fmt(hi)}" if isinstance(lo, (int, float)) and isinstance(hi, (int, float)) else ""
         return f"{key}（{ref}；{tag}{rng}）"
 
 
@@ -134,7 +134,7 @@ def build(book: Book):
         add("S1", s_sup, str(y), y, f"Units!{c}12", u, "基準", "Derived",
             f"八個平台原始顆數加總，不乘係數；不是本庫基準，只作對照（Coord 頁 A 節供給側讀數的顆數口徑）。{inp}")
         add("S1", s_base, str(y), y, f"Units!{c}13", u, "基準", "Derived",
-            f"＝原始顆數合計 × 基準係數 {k:.4g}（Coord!{c}38）；該年標示：{lab}。{inp}")
+            f"＝原始顆數合計 × 基準係數 {fmt(k)}（Coord!{c}38）；該年標示：{lab}。{inp}")
         gsum = "＋".join(f"Units!{c}{r}" for _, r in plat[:5])
         asum = "＋".join(f"Units!{c}{r}" for _, r in plat[5:])
         add("S1", s_gpu, str(y), y, f"（{gsum}）× Coord!{c}38", u, "基準", "Derived",
@@ -146,15 +146,16 @@ def build(book: Book):
             raise SystemExit(f"S1 {y}：GPU＋ASIC 與 Units!{c}13 不符")
     C.append(dict(
         圖號="S1", 標題="加速器一年出多少顆？GPU 和 ASIC 各占多少？", 原理類別="P", 屬性="最重要", 圖型="line", 單位=u,
-        讀數=f"{fmt(val('S1', s_base, '2028'))} 百萬顆", 讀數說明=f"2028 年本庫基準合計；供給側讀數 {fmt(val('S1', s_sup, '2028'))}",
+        讀數=f"{fmt(val('S1', s_base, '2028'))} 百萬顆", 讀數說明=f"2028 年本庫基準合計（2028 年狀態：{book.v('Coord!E37')}）；供給側讀數 {fmt(val('S1', s_sup, '2028'))}",
         資料至=asof,
-        圖說=(f"四條線都是估計，沒有實績點；{book.v('Coord!D36')}。2028–29 年本庫基準＝原始顆數 × 基準係數"
-              f"（{book.num('Coord!E38'):.2f}／{book.num('Coord!F38'):.2f}），與供給側讀數的差距仍在三層對帳中；活頁簿沒有合計的低／高值，未畫區間。"),
+        圖說=(f"四條線都是估計，沒有實績點；{book.v('Coord!D36')}。供給側讀數不是本庫基準，只作對照：2028–29 年本庫基準＝原始顆數 × 基準係數"
+              f"（{fmt(book.num('Coord!E38'))}／{fmt(book.num('Coord!F38'))}），兩者的差距仍在三層對帳中。顆數輸入多為券商說法或假設，活頁簿沒有合計的低／高值，未畫區間。"),
         內頁錨點="#Units"))
 
     # S2 瓶頸使用率（P，最需追蹤）
     u = "需求 ÷ 供給（1＝滿載）"
     s_cw, s_hbm = "CoWoS 需求 ÷ 產能", "HBM 需求 ÷ 供給"
+    sup27 = book.in_tag("hbm_sup27")
     for i, y in enumerate(YEARS):
         c = col("C", i)
         yy = y % 100
@@ -162,7 +163,8 @@ def build(book: Book):
             f"＝Cap!{c}14 ÷ Cap!{c}15；產能＝前後兩年年底月產能平均 × 12 ×（1＋委外）。承重輸入："
             f"{book.in_note(f'cw_capend{yy - 1}')}、{book.in_note(f'cw_capend{yy}')}、{book.in_note('cw_osat')}")
         if y == 2026:
-            hn = f"{book.in_note('hbm_sup26')}；{book.v('Cap!G27')}：供給取本庫自己的需求，所以這一點等於 1 是設定使然，不是量到的結果"
+            hn = (f"{book.in_note('hbm_sup26')}；2026 年供給取本庫自己的需求（In 第 {book.in_row['hbm_sup26']} 列，v0.17 起），所以等於 1 是設定，不是量到的結果。"
+                  f"Cap!G27 原文：{book.v('Cap!G27')}")
         else:
             hn = "承重輸入：" + book.in_note(f"hbm_sup{yy}") + "（供給成長）"
         add("S2", s_hbm, str(y), y, f"Cap!{c}21", u, "基準", "Derived", f"＝Cap!{c}19 ÷ Cap!{c}20；{hn}")
@@ -170,8 +172,11 @@ def build(book: Book):
         圖號="S2", 標題="哪裡會卡住？CoWoS 和 HBM 用到幾成？", 原理類別="P", 屬性="最需追蹤", 圖型="line", 單位=u,
         讀數=fmt(val("S2", s_hbm, "2027")), 讀數說明=f"2027 年 HBM 需求 ÷ 供給；CoWoS {fmt(val('S2', s_cw, '2027'))}",
         資料至=asof,
-        圖說=("超過 1 才是瓶頸，本庫基準下兩項都沒超過。2026 年 HBM 等於 1 是設定使然（供給由廠商出貨推估、取本庫需求，不是獨立的產能數據）；"
-              "2028–29 的產能與供給成長是假設，未畫區間。"),
+        圖說=(f"超過 1 才是瓶頸；但本庫的 HBM 出貨已取 MIN(需求, 供給)、顆數另有 HBM 截頂機制，比值本來就不易超過 1。"
+              f"2026 年供給取本庫自己的需求（In 第 {book.in_row['hbm_sup26']} 列，v0.17 起），所以等於 1 是設定。"
+              f"2027 年 HBM 供給成長的輸入區間很寬（{fmt(sup27[2])}～{fmt(sup27[3])}，基準 {fmt(book.num(sup27[0]))}；這是輸入的區間，不是比值的區間），"
+              "點值低於 1 不代表區間內都低於 1。CoWoS 2028 年底產能是券商數字（利害關係方），2029 年底產能與 HBM 2028–29 供給成長是假設；"
+              "活頁簿沒有比值的低／高值，未畫區間。"),
         內頁錨點="#Cap"))
 
     # S3 記憶體價格（I，最需追蹤）
@@ -187,6 +192,10 @@ def build(book: Book):
             else:
                 key = f"{pre}_{i}" if f"{pre}_{i}" in book.in_row else f"{pre}B_{i}"
                 note = f"＝前一季 ×（1＋季增）；本季季增輸入：{book.in_note(key)}"
+                if pre == "nq" and per in ("2025Q2", "2025Q3", "2025Q4"):
+                    note += f"。標記欄 Interested-party，來源說明為 Assumed（In!H{book.in_row['nq_1']} 原文：「2025Q2–Q4 為 Assumed」）；兩者矛盾，照實列出"
+                if per == "2026Q4":
+                    note += "。2026Q4 尚未結束，不是實際值"
             # 活頁簿沒有「哪幾季是實績」的欄位，而且指數是逐季連乘（任何一季不是實績，其後各點就不是）→ 一律標基準
             add("S3", series, per, x, f"Path!{c}{row}", u, "基準", "Derived", note)
     last = "2026Q3"
@@ -194,8 +203,9 @@ def build(book: Book):
         圖號="S3", 標題="記憶體價格漲到哪裡了？之後怎麼走？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u,
         讀數=f"{fmt(val('S3', '一般 DRAM 合約價', last))} 倍", 讀數說明=f"{last} 一般 DRAM 指數；NAND {fmt(val('S3', 'NAND 合約價', last))}",
         資料至=asof,
-        圖說=("活頁簿未標示實績與預估的分界，所以整條畫成本庫基準：2026 年以前的季增主要取自 TrendForce 合約價（利害關係方），"
-              "2027–28 是本庫依券商看法拆出的路徑，2029 是假設。HBM 單價另計（$/GB）："
+        圖說=("活頁簿未標示實績與預估的分界，所以整條畫成本庫基準。DRAM 只有 In 頁來源說明明寫「實際」的季是實際值，其餘季是 TrendForce 的區間；"
+              "NAND 2025Q2–Q4 的來源說明寫 Assumed（標記欄卻是 Interested-party）；2026Q4 尚未結束；2027–28 是本庫依券商看法拆出的路徑，"
+              "2029 是假設，未畫區間。HBM 單價另計（$/GB）："
               + "、".join(f"{2025 + i} 年 {fmt(book.num(f'Mkt!{col(chr(67), i)}22'))}" for i in range(5)) + "。"),
         內頁錨點="#Path"))
 
@@ -208,8 +218,7 @@ def build(book: Book):
                       來源=f"{s['來源檔']}｜{s['工作表']}!{s['儲存格']}", 備註=s["備註"]))
     fyq = [("FY27", 2026, "D"), ("FY28", 2027, "E")]
     for fy, cy, c in fyq:
-        # FY28 只放 Q1–Q3：四季同值，少放一點不少資訊；放滿 12 個期間時共用畫圖程式會把最後兩個橫軸標籤疊在一起（見 README「趨勢帶」）
-        for q in range(1, 5 if fy == "FY27" else 4):
+        for q in range(1, 5):
             x = round(cy + (3 * q + 1) / 12, 4)  # 會計季末：Q1＝4 月底、Q2＝7 月底、Q3＝10 月底、Q4＝次年 1 月底
             add("S4", s_lay, f"{fy}Q{q}", x, f"Recon!{c}88 ÷ 4", u, "基準", "Derived",
                 f"build_trend 換算：Recon!{c}88（{cy} 日曆年層級隱含 NVIDIA 資料中心營收；R4 橋接 n3＝出貨年 NVIDIA 成本等值 GW × 每 GW 內容）"
@@ -219,25 +228,30 @@ def build(book: Book):
     la = max(acts, key=lambda p: p["x"])
     C.append(dict(
         圖號="S4", 標題="NVIDIA 實際營收跟得上本庫算出來的量嗎？", 原理類別="A", 屬性="最需追蹤", 圖型="line", 單位=u,
-        讀數=f"{fmt(la['值'])} $B", 讀數說明=f"{la['期間']} 公司實績；層級隱含全年值 ÷ 4 為 {fmt(val('S4', s_lay, la['期間']))}",
+        讀數=f"{fmt(la['值'])} $B／季", 讀數說明=f"{la['期間']} 公司實績；層級隱含全年值 ÷ 4 為 {fmt(val('S4', s_lay, la['期間']))}",
         資料至="2026-11",
         圖說=(f"實線是公司每季公布的資料中心營收，虛線是本庫隱含的全年值平均分成四季（不含季節性，成長年的前幾季會偏高）。"
-              f"本庫的判定只算到 FY27 Q2（{book.v('Recon!D95')}）；FY27 Q3 取自 NVIDIA 個股模型，尚未滾入本庫。"),
+              f"虛線在分界線左側的 FY27 Q1–Q3 也是層級值，不是實績。本庫的判定只算到 FY27 Q2（{book.v('Recon!D95')}）；FY27 Q3 取自 NVIDIA 個股模型，尚未滾入本庫。"),
         內頁錨點="#Recon"))
 
     # S5 市場金額（A，最重要）
     u = "US$B"
-    hbm_ref, hbm_tag, _, _ = book.in_tag("hbm_mkt25")
+    hbm_ref, hbm_tag, hbm_lo, hbm_hi = book.in_tag("hbm_mkt25")
+    hbm_row = book.in_row["hbm_mkt25"]
     for i, y in enumerate([2025] + YEARS):
         c = col("C", i)
-        if y == 2025:  # 2025 年 HBM 市場是 In 頁輸入；活頁簿標 Verified 才畫成實績
-            kind = "實績" if hbm_tag == "Verified" else "基準"
-            add("S5", "HBM 市場", str(y), y, f"Mkt!{c}23", u, kind, hbm_tag if kind == "實績" else "Derived",
-                f"＝{book.in_note('hbm_mkt25')}；已過去的年度且活頁簿標 Verified（兩個市場規模估計，不是財報加總）")
+        if y == 2025:  # 2025 年 HBM 市場是 In 頁輸入：市場規模估計，不是已公布實績 → 基準；In 頁有低／高就畫區間
+            hn = (f"＝{book.in_note('hbm_mkt25')}。市場規模估計（Micron、Yole），非財報加總；標記照 In 頁標記欄抄，"
+                  "但來源含賣方（Micron 為 HBM 供應商）")
+            add("S5", "HBM 市場", str(y), y, f"Mkt!{c}23", u, "基準", hbm_tag, hn)
+            if isinstance(hbm_lo, (int, float)) and isinstance(hbm_hi, (int, float)):
+                add("S5", "HBM 市場", str(y), y, f"In!D{hbm_row}", u, "區間低", hbm_tag, "In 頁該列的低值；" + hn)
+                add("S5", "HBM 市場", str(y), y, f"In!F{hbm_row}", u, "區間高", hbm_tag, "In 頁該列的高值；" + hn)
         else:
+            pk = {2026: "hbm_p26", 2027: "hbm_p27", 2028: "hbm_p28_B", 2029: "hbm_p29_B"}[y]
+            what = "單價輸入（$/GB）" if y == 2026 else "單價輸入是對前一年的年變動率（不是 $/GB；括號內的值與輸入區間都是年變動率）"
             add("S5", "HBM 市場", str(y), y, f"Mkt!{c}23", u, "基準", "Derived",
-                f"＝出貨位元（Mkt!{c}20）× 單價（Mkt!{c}22）；單價輸入：" + book.in_note(
-                    {2026: "hbm_p26", 2027: "hbm_p27", 2028: "hbm_p28_B", 2029: "hbm_p29_B"}[y]))
+                f"＝出貨位元（Mkt!{c}20）× 單價（Mkt!{c}22）；{what}：" + book.in_note(pk))
         if y == 2025:
             add("S5", "晶圓前段設備（SEMI WFE）", str(y), y, f"Equip!{c}8", u, "基準", "Derived",
                 f"由 2026 年新聞稿值與年增回推（Equip!A1）：{book.in_note('eq_s_wfe_26')}、{book.in_note('eq_g_wfe_26')}；活頁簿未標示為實績")
@@ -259,7 +273,8 @@ def build(book: Book):
         圖號="S5", 標題="這些量換成錢有多大？", 原理類別="A", 屬性="最重要", 圖型="line", 單位=u,
         讀數=f"{fmt(val('S5', 'AI IT 資本支出', '2026'))} $B", 讀數說明="2026 年 AI IT 資本支出（本庫基準）",
         資料至=asof,
-        圖說=("年度金額＝顆數 × 單價或每顆內容；只有 2025 年 HBM 市場是已過去的年度，晶圓前段設備是 SEMI（設備商協會）的預測、不只 AI。"
+        圖說=("本圖全部是估計或預測，沒有實績點：年度金額＝顆數 × 單價或每顆內容，2025 年 HBM 市場是市場規模估計；"
+              "晶圓前段設備是 SEMI（設備商協會）的預測、不只 AI，2025 年由 2026 年預測回推、2029 年為本庫外推。單價與每顆內容多為假設，未畫區間。"
               f"每 GW IT 資本支出 {fmt(book.num('Deploy!C6'))}→{fmt(book.num('Deploy!F6'))} $B（2026→2029）；組裝、電源、液冷、PCB 市場見各分頁。"),
         內頁錨點="#Deploy"))
     return ver, C, P
@@ -354,8 +369,9 @@ def main():
     write_trend_xlsx(out, "Siliconomics", cur, charts, points, notes=[
         "來源欄寫成可重算的式子（工作表!儲存格；÷ 4＝年度值平均分成四季；（…＋…）× 係數＝加總後乘基準係數），指基準活頁簿；"
         "「檔案路徑｜工作表!儲存格」＝repo 內其他模型檔。siliconomics/trend/build_trend.py --verify 逐點對回。",
-        "本版沒有色帶：基準活頁簿的低／高區間只在輸入層（In 頁 D、F 欄），沒有輸出層的低／高值；承重輸入的標記與區間寫在各點備註。",
-        "S3 整條標基準：活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。",
+        "色帶只有 S5 的 2025 年 HBM 市場（直接等於 In 頁輸入）：基準活頁簿的低／高區間只在輸入層（In 頁 D、F 欄），沒有輸出層的低／高值；承重輸入的標記與區間寫在各點備註。",
+        "S3 整條標基準：活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。"
+        "S5 的 2025 年 HBM 市場是市場規模估計（標基準並畫 In 頁的低／高），不是實績。",
     ])
     if not a.out:
         open(os.path.join(HERE, "CURRENT"), "w", encoding="utf-8").write(os.path.basename(out) + "\n")
