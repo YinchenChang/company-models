@@ -82,6 +82,8 @@ def main():
     ok = {(r["代號"], r["價格日"]) for r in read(okp)} if os.path.exists(okp) else set()
     new, quar = [], []
     if A.synthetic:
+        if not re.fullmatch(r"\d{8}", A.date or ""):
+            sys.exit("--date 需為 YYYYMMDD")
         iso = f"{A.date[:4]}-{A.date[4:6]}-{A.date[6:]}"
         for r in prev:
             n = dict(r); n["收盤價"] = repr(round(float(r["收盤價"]) * A.synthetic, 6)); n["價格日"] = iso

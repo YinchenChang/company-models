@@ -44,7 +44,7 @@ jobs:
         name: 模式
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
-            read -r MODE A1 A2 < software_ai/data/tools/weekly/dryrun.txt || true
+            read -r MODE A1 A2 REST < software_ai/data/tools/weekly/dryrun.txt || true   # 第 4 欄起是備註
           else
             MODE=fetch; A1="${{ github.event.inputs.end }}"; A2=""
             if [ -z "$A1" ] && [ "${{ github.event_name }}" = "schedule" ]; then A1=$(date -u -d yesterday +%F); fi
