@@ -11,8 +11,8 @@ from openpyxl.utils import get_column_letter
 from trend_svg import CHART_COLS, POINT_COLS
 
 HDR_FILL = PatternFill("solid", fgColor="E3F0F0")
-WIDTHS_C = [7, 34, 9, 10, 9, 14, 22, 30, 11, 60, 16]
-WIDTHS_P = [7, 30, 11, 9, 13, 14, 9, 17, 58, 40]
+WIDTHS_C = [7, 34, 9, 10, 9, 14, 12, 22, 30, 60, 11, 80, 16]
+WIDTHS_P = [7, 30, 11, 9, 13, 14, 9, 17, 6, 8, 6, 58, 40]
 
 
 def write_trend_xlsx(path: str, layer: str, base_file: str, charts: list[dict], points: list[dict], notes: list[str] | None = None):
@@ -51,6 +51,6 @@ def write_trend_xlsx(path: str, layer: str, base_file: str, charts: list[dict], 
         s.auto_filter.ref = s.dimensions
         for row in s.iter_rows(min_row=2):
             for c in row:
-                c.alignment = Alignment(vertical="top", wrap_text=c.column_letter in ("J", "I") and name == "Trend_Charts")
+                c.alignment = Alignment(vertical="top", wrap_text=c.column_letter in ("J", "L") and name == "Trend_Charts")
     wb.save(path)
     return path

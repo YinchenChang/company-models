@@ -12,6 +12,7 @@
  [5] 實績、自揭的期間不得晚於今天（x 以年為單位的小數；例如 2026.75＝2026Q3 季末）。
  [6] 每張圖的「資料至」為 YYYY-MM；距今超過 --stale-months（預設 4）→ WARN 並列入 stale。
  [7] 每張圖至少 2 個可畫的點；讀數、標題、圖說非空。
+ [8] 摘要必填且不超過 120 字（圖卡上最多三行；詳細說明放圖說，網頁折疊顯示）。
 各層 build_trend 另以 --verify 把基準列逐點對回基準活頁簿（層級專屬，不在本程式）。
 """
 from __future__ import annotations
@@ -40,8 +41,8 @@ def check(path: str, today: dt.date, stale_months: int = 4) -> dict:
     if len(set(ids)) != len(ids):
         E.append("[1] 圖號重複")
     import openpyxl
-    from trend_svg import POINT_COLS, _rows
-    allp = _rows(openpyxl.load_workbook(path, data_only=True)["Trend"], POINT_COLS)
+    from trend_svg import POINT_COLS, POINT_OPT, _rows
+    allp = _rows(openpyxl.load_workbook(path, data_only=True)["Trend"], POINT_COLS, POINT_OPT)
     for p in allp:
         if p["圖號"] not in ids:
             E.append(f"[1] Trend 有圖號 {p['圖號']} 不在 Trend_Charts")
@@ -58,6 +59,11 @@ def check(path: str, today: dt.date, stale_months: int = 4) -> dict:
         for f in ("標題", "讀數", "圖說", "單位", "屬性"):
             if not str(c.get(f) or "").strip():
                 E.append(f"[7] {cid} 缺「{f}」")
+        summ = str(c.get("摘要") or "").strip()
+        if not summ:
+            E.append(f"[8] {cid} 缺「摘要」（圖卡上最多三行的白話說明；詳細限制放「圖說」，網頁上折疊）")
+        elif len(summ) > 120:
+            E.append(f"[8] {cid} 摘要 {len(summ)} 字，上限 120（約三行）")
         ok = 0
         by = {}
         for i, p in enumerate(c["points"], 1):
@@ -69,6 +75,8 @@ def check(path: str, today: dt.date, stale_months: int = 4) -> dict:
                 E.append(f"[3] {tagp} 值或 x 不是數字")
                 continue
             ok += 1
+            if str(p.get("畫法") or "").strip() not in ("", "線", "柱", "堆疊柱") or str(p.get("軸") or "").strip() not in ("", "左", "右"):
+                E.append(f"[2] {tagp} 畫法或軸的值不在允許範圍（畫法：線／柱／堆疊柱；軸：左／右）")
             if p["性質"] not in KINDS:
                 E.append(f"[2] {tagp} 性質 {p['性質']} 不在 {KINDS}")
             if p["標記"] not in TAGS:

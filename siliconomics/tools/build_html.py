@@ -2,7 +2,8 @@
 
 用法：python3 siliconomics/tools/build_html.py [xlsx] <輸出.html> [--trend <趨勢活頁簿.xlsx>] [--no-trend]
   xlsx 省略時讀 siliconomics/model/CURRENT 指向的檔案。
-  趨勢帶：標題下方、分頁列之前插入 5 張趨勢圖（規格 docs/plan/nomics趨勢圖規格.md）。預設讀 siliconomics/trend/CURRENT 指向的
+  趨勢帶：標題下方、分頁列之前插入趨勢圖（規格 docs/plan/nomics趨勢圖規格.md v1.1：一張圖一列、與頁面內容欄同寬，
+  每張有最多三行的摘要，詳細說明與限制預設折疊）。預設讀 siliconomics/trend/CURRENT 指向的
   趨勢活頁簿；檔不存在就不插入、不報錯。趨勢活頁簿有檢查 ERROR，或它對應的基準活頁簿不是本次建頁的 xlsx，也不插入（stderr 提示）。
 規則：
   - 數字一律取 xlsx 的重算值（data_only），格式依儲存格 number_format；本程式不做任何計算。

@@ -106,9 +106,18 @@ jobs:
           while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < /tmp/prices/deleted.txt
       - name: 安裝
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
-          git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
+          # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
+          # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
+          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
+          if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
+            echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
+            sudo sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt || true
+            sudo timeout 180 apt-get update || true
+            sudo timeout 1500 apt-get install -y --no-install-recommends --download-only $PK
+          fi
+          sudo apt-get install -y --no-install-recommends $PK
+          timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics || { rm -rf /tmp/tokenomics; timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics; }
       - name: 重建 ${{ matrix.slug }}
         env:
           TOKENOMICS_DIR: /tmp/tokenomics
@@ -149,8 +158,17 @@ jobs:
           path: /tmp/art
       - name: 安裝
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
+          # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
+          # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
+          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
+          if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
+            echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
+            sudo sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt || true
+            sudo timeout 180 apt-get update || true
+            sudo timeout 1500 apt-get install -y --no-install-recommends --download-only $PK
+          fi
+          sudo apt-get install -y --no-install-recommends $PK
       - name: 套用各家成品（失敗者沿用上週）
         run: |
           cp software_ai/map/data/models_extract.json /tmp/old_extract.json
@@ -185,6 +203,7 @@ jobs:
             echo; echo "## 換價後仍含舊數字的文字格（候選；多為版本沿革）"; echo
             for d in /tmp/art/slug-*; do S=${d##*/slug-}; [ -f "$d/px_diff.json" ] && python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(f'- {sys.argv[2]}：數值有變 {r[\"numeric_changed\"]} 格、候選 {len(r[\"stale_text_candidates\"])} 格')" "$d/px_diff.json" "$S"; done; } > "$R"
           cat "$R" >> "$GITHUB_STEP_SUMMARY"
+          echo "::group::weekly_report"; cat "$R"; echo "::endgroup::"   # 報告也印到紀錄：試跑不推分支，artifacts 在雲端工作環境下載不了
           n=$(wc -l < /tmp/failed.txt); echo "沿用上週 $n 家"
           # 超過一成（3 家以上）沿用上週：屬系統性問題，本週不推 main
           if [ "$n" -gt 3 ]; then echo "systemic=yes" >> "$GITHUB_ENV"; echo "::error::沿用上週成品 $n 家，超過一成，本週不推 main"; fi
