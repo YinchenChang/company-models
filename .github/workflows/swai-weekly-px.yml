@@ -106,9 +106,18 @@ jobs:
           while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < /tmp/prices/deleted.txt
       - name: 安裝
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
-          git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
+          # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
+          # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
+          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
+          if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
+            echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
+            sudo sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt || true
+            sudo timeout 180 apt-get update || true
+            sudo timeout 1500 apt-get install -y --no-install-recommends --download-only $PK
+          fi
+          sudo apt-get install -y --no-install-recommends $PK
+          timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics || timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
       - name: 重建 ${{ matrix.slug }}
         env:
           TOKENOMICS_DIR: /tmp/tokenomics
@@ -149,8 +158,17 @@ jobs:
           path: /tmp/art
       - name: 安裝
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy python3-bs4 libreoffice-calc
+          # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
+          # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
+          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
+          if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
+            echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
+            sudo sed -i 's#azure\.archive\.ubuntu\.com#archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt || true
+            sudo timeout 180 apt-get update || true
+            sudo timeout 1500 apt-get install -y --no-install-recommends --download-only $PK
+          fi
+          sudo apt-get install -y --no-install-recommends $PK
       - name: 套用各家成品（失敗者沿用上週）
         run: |
           cp software_ai/map/data/models_extract.json /tmp/old_extract.json
