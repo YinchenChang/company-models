@@ -7,7 +7,6 @@
     python3 siliconomics/trend/build_trend.py                 # 產生趨勢活頁簿並更新 trend/CURRENT
     python3 siliconomics/trend/build_trend.py --verify [檔]   # 逐點對回來源儲存格；不同即結束碼 1
     選項：--date YYYYMMDD（檔名日期，預設今天）、--seq N（-t 序號，預設 1）、--out <路徑>
-          --s3-tf-lines（S3 把 TrendForce 月均固定交易價畫成右軸參照線；授權不明，預設不畫，見 trend/data/README.md）
 
 資料規則（本程式強制）：
   - 基準點只抄現行基準活頁簿（siliconomics/model/CURRENT）的重算值；「來源」欄寫成可重算的式子：
@@ -18,7 +17,8 @@
   - 實績點寫在 seed_actuals.csv，每列必有「來源檔＋工作表＋儲存格」（repo 內已登錄的模型檔）；
     產生時與 --verify 時都對回該儲存格。趨勢活頁簿的「來源」欄寫成「檔案路徑｜工作表!儲存格」。
   - 外部月資料（S3）寫在 trend/data/*.csv，每列必有出處網址；趨勢活頁簿的「來源」欄寫成
-    「siliconomics/trend/data/<檔>.csv｜<序列鍵>｜<期間>」，--verify 逐點對回該列。缺月留空，不內插。
+    「siliconomics/trend/data/<檔>.csv｜<序列鍵>｜<期間>｜÷2025Q1平均」（S3 換算成倍數：當月原值 ÷ 同序列 2025 年 1–3 月平均），
+    --verify 逐點由資料檔重算。缺月留空，不內插。
   - 本程式不放任何手打數字：摘要、圖說與讀數裡的數值一律由儲存格值或資料檔的值格式化而來（trend_svg.fmt）。
   - 摘要（圖卡上最多三行）不超過 120 字，不放儲存格位址；口徑、來源、限制放圖說（網頁上折疊）。
   - 性質：某期間標「實績」必須有依據（活頁簿標記為 Verified 的歷史值，或種子檔指向的公司財報列）；
@@ -106,7 +106,7 @@ def col(base_col: str, i: int) -> str:
 
 # ── 五張圖 ─────────────────────────────────────────────────
 
-def build(book: Book, s3_tf_lines: bool = False):
+def build(book: Book):
     P, C = [], []
 
     def add(cid, series, period, x, expr, unit, kind, tag, note="", axis="", draw="", label=False):
@@ -193,95 +193,100 @@ def build(book: Book, s3_tf_lines: bool = False):
               "活頁簿沒有比值的低／高值，未畫區間。"),
         內頁錨點="#Cap"))
 
-    # S3 記憶體價格（I，最需追蹤）：月頻。主序列＝韓國銀行月指數（官方統計）；本庫 Path 頁季度路徑放右軸對照
-    u, ur = "指數（2020＝100）", "指數（2025Q1＝1）"
+    # S3 記憶體價格（I，最需追蹤）：月頻。Andy 2026-12-04 14:18「兩條都畫」：韓國銀行月指數（官方統計）與 TrendForce 月合約價（媒體轉述）同圖。
+    # 三種單位（指數 2020＝100、美元、本庫路徑 2025Q1＝1）只有兩個軸，而且雙軸不能比水準（獨立核對意見）→ 月序列一律換算成
+    # 「2025Q1 三個月平均＝1 的倍數」，與本庫季度路徑（本來就是 2025Q1＝1）同軸。換算只有除法，標 Derived，備註寫算式與原值。
+    u = "倍（2025Q1＝1）"
     mdata = read_monthly()
-    bok = mdata["BOK_XPI_IC"]
-    s_bok = "韓國積體電路出口物價（韓國銀行月指數，2020＝100）"
+    BASE_M = ("2025-01", "2025-02", "2025-03")
 
     def mx(per):  # 月資料放月底：2025-03 與 2025Q1 同在 2025.25
         yy, mm = per.split("-")
         return round(int(yy) + int(mm) / 12, 4)
 
-    for i, r in enumerate(bok):
-        P.append(dict(圖號="S3", 序列=s_bok, 期間=r["期間"][2:], x=mx(r["期間"]), 值=r["值"], 單位=u, 性質="實績", 標記="Verified",
-                      軸="左", 畫法="線", 標籤="是" if i == len(bok) - 1 else "", 來源=f"{DATA_REL}/{BOK_CSV}｜{r['序列鍵']}｜{r['期間']}",
-                      備註=f"韓國銀行 ECOS：{r['統計表']}／{r['項目']}／{r['口徑']}；含記憶體與系統晶片，不是純記憶體報價；近月可能為暫定值。"
-                           f"出處 {r['出處網址']}（取得日 {r['取得日']}）。{r['備註']}"))
-    b0, b1 = bok[0], bok[-1]
-    tf = {k: [r for r in mdata[k] if r["值"] is not None] for k in ("TF_DDR4_8Gb", "TF_NAND_128Gb_MLC")}
-    tf_gap = {k: [r["期間"] for r in mdata[k] if r["值"] is None] for k in tf}
-    tf_name = {"TF_DDR4_8Gb": "DDR4 8Gb 固定交易價（TrendForce，經媒體報導）", "TF_NAND_128Gb_MLC": "NAND 128Gb MLC 固定交易價（TrendForce，經媒體報導）"}
-    if s3_tf_lines:
-        ur = "US$"
-        for k, rows in tf.items():
-            for i, r in enumerate(rows):
-                P.append(dict(圖號="S3", 序列=tf_name[k], 期間=r["期間"][2:], x=mx(r["期間"]), 值=r["值"], 單位=ur, 性質="參照", 標記="Interested-party",
-                              軸="右", 畫法="線", 標籤="是" if i == len(rows) - 1 else "", 來源=f"{DATA_REL}/{TF_CSV}｜{r['序列鍵']}｜{r['期間']}",
-                              備註=f"{r['產品']}。{r['備註']}。出處 {r['出處網址']}"))
-    else:
-        hdr = [str(book.v(f"Path!{col('C', i)}3")) for i in range(20)]
-        for series, row, pre in (("本庫季度路徑：一般 DRAM 合約價（2025Q1＝1）", 4, "cq"), ("本庫季度路徑：NAND 合約價（2025Q1＝1）", 6, "nq")):
-            peak = max(range(20), key=lambda i: book.num(f"Path!{col('C', i)}{row}"))  # 只標最高的一季
-            for i, per in enumerate(hdr):
-                c = col("C", i)
-                m = re.fullmatch(r"(\d{4})Q([1-4])", per)
-                x = int(m.group(1)) + int(m.group(2)) / 4
-                if i == 0:
-                    note = "基期＝1"
-                else:
-                    key = f"{pre}_{i}" if f"{pre}_{i}" in book.in_row else f"{pre}B_{i}"
-                    note = f"＝前一季 ×（1＋季增）；本季季增輸入：{book.in_note(key)}"
-                    if pre == "nq" and per in ("2025Q2", "2025Q3", "2025Q4"):
-                        note += f"。標記欄 Interested-party，來源說明為 Assumed（In!H{book.in_row['nq_1']} 原文：「2025Q2–Q4 為 Assumed」）；兩者矛盾，照實列出"
-                    if per == "2026Q4":
-                        note += "。2026Q4 尚未結束，不是實際值"
-                # 活頁簿沒有「哪幾季是實績」的欄位，而且指數是逐季連乘（任何一季不是實績，其後各點就不是）→ 一律標基準
-                add("S3", series, per, x, f"Path!{c}{row}", ur, "基準", "Derived", note, axis="右", draw="線", label=i == peak)
+    MSER = [("BOK_XPI_IC", BOK_CSV, "韓國積體電路出口物價指數（韓國銀行；含系統晶片）", "實績", "Verified"),
+            ("TF_DDR4_8Gb", TF_CSV, "DDR4 8Gb 月合約價（TrendForce，經媒體報導）", "參照", "Interested-party"),
+            ("TF_NAND_128Gb_MLC", TF_CSV, "NAND 128Gb MLC 月合約價（TrendForce，經媒體報導）", "參照", "Interested-party")]
+    mrows, mbase, mgap, mname = {}, {}, {}, {}
+    for key, fn, name, kind, tag in MSER:
+        rows = [r for r in mdata[key] if r["值"] is not None]
+        mgap[key] = [r["期間"] for r in mdata[key] if r["值"] is None]
+        mrows[key], mname[key] = rows, name
+        mbase[key] = month_base(key, fn)
+        for i, r in enumerate(rows):
+            raw_u = "（2020＝100）" if key == "BOK_XPI_IC" else " US$"
+            if key == "BOK_XPI_IC":
+                note = (f"原值 {fmt(r['值'])}{raw_u}；韓國銀行 ECOS：{r['統計表']}／{r['項目']}／{r['口徑']}；含記憶體與系統晶片，不是純記憶體報價；近月可能為暫定值。"
+                        f"出處 {r['出處網址']}（取得日 {r['取得日']}）。{r['備註']}")
+            else:
+                note = f"原值 {fmt(r['值'])}{raw_u}；{r['產品']}。{r['備註']}。出處 {r['出處網址']}"
+            P.append(dict(圖號="S3", 序列=name, 期間=r["期間"][2:], x=mx(r["期間"]), 值=r["值"] / mbase[key], 單位=u, 性質=kind, 標記="Derived",
+                          軸="左", 畫法="線", 標籤="是" if i == len(rows) - 1 else "",
+                          來源=f"{DATA_REL}/{fn}｜{key}｜{r['期間']}｜÷2025Q1平均",
+                          備註=f"算式：當月原值 ÷ 2025 年 1–3 月三個月原值的平均（{fmt(mbase[key])}）；換算只為了同軸比較，所以標 Derived；原值的標記是 {tag}。" + note))
+    hdr = [str(book.v(f"Path!{col('C', i)}3")) for i in range(20)]
+    if hdr[0] != "2025Q1" or book.num("Path!C4") != 1 or book.num("Path!C6") != 1:
+        raise SystemExit("Path 頁的基期已不是 2025Q1＝1，請重看 S3 的同軸換算")
+    s_pd, s_pn = "本庫季度路徑：一般 DRAM 合約價", "本庫季度路徑：NAND 合約價"
+    for series, row, pre in ((s_pd, 4, "cq"), (s_pn, 6, "nq")):
+        peak = max(range(20), key=lambda i: book.num(f"Path!{col('C', i)}{row}"))  # 只標最高的一季
+        for i, per in enumerate(hdr):
+            c = col("C", i)
+            m = re.fullmatch(r"(\d{4})Q([1-4])", per)
+            x = int(m.group(1)) + int(m.group(2)) / 4
+            if i == 0:
+                note = "基期＝1"
+            else:
+                key = f"{pre}_{i}" if f"{pre}_{i}" in book.in_row else f"{pre}B_{i}"
+                note = f"＝前一季 ×（1＋季增）；本季季增輸入：{book.in_note(key)}"
+                if pre == "nq" and per in ("2025Q2", "2025Q3", "2025Q4"):
+                    note += f"。標記欄 Interested-party，來源說明為 Assumed（In!H{book.in_row['nq_1']} 原文：「2025Q2–Q4 為 Assumed」）；兩者矛盾，照實列出"
+                if per == "2026Q4":
+                    note += "。2026Q4 尚未結束，不是實際值"
+            # 活頁簿沒有「哪幾季是實績」的欄位，而且指數是逐季連乘（任何一季不是實績，其後各點就不是）→ 一律標基準
+            add("S3", series, per, x, f"Path!{c}{row}", u, "基準", "Derived", note, axis="左", draw="線", label=(i == peak and row == 4))
 
-    def tf_read(k):
-        rows = tf[k]
-        a_, z_ = rows[0], rows[-1]
-        gap = f"；缺 {'、'.join(tf_gap[k])}" if tf_gap[k] else ""
-        return (f"{a_['產品']}：{a_['期間']} {fmt(a_['值'])} → {z_['期間']} {fmt(z_['值'])} US$"
-                f"（最新一筆經〈{z_['報導媒體']}〉{z_['報導日']} 報導{gap}）")
-
-    tf_txt = ("記憶體報價的第三方讀數（TrendForce／DRAMeXchange 月均固定交易價，全部是媒體報導轉述的二手數字；逐月數值與出處見 "
-              f"{DATA_REL}/{TF_CSV}）：" + "；".join(tf_read(k) for k in tf) + "。")
-    path_txt = ("活頁簿未標示實績與預估的分界，所以季度路徑整條畫成本庫基準。DRAM 只有 In 頁來源說明明寫「實際」的季是實際值，其餘季是 TrendForce 的區間；"
-                "NAND 2025Q2–Q4 的來源說明寫 Assumed（標記欄卻是 Interested-party）；2026Q4 尚未結束；2027–28 是本庫依券商看法拆出的路徑，"
-                "2029 是假設，未畫區間。")
-    hbm_txt = ("HBM 單價另計（$/GB）：" + "、".join(f"{2025 + i} 年 {fmt(book.num(f'Mkt!{col(chr(67), i)}22'))}" for i in range(5)) + "。")
-    mult = b1["值"] / b0["值"]  # 月指數最新一個月 ÷ 第一個月（兩個 Trend 點相除）
+    bok, ddr, nand = mrows["BOK_XPI_IC"], mrows["TF_DDR4_8Gb"], mrows["TF_NAND_128Gb_MLC"]
+    b1, d1, n1 = bok[-1], ddr[-1], nand[-1]
+    mb, md, mn = (r["值"] / mbase[k] for r, k in ((b1, "BOK_XPI_IC"), (d1, "TF_DDR4_8Gb"), (n1, "TF_NAND_128Gb_MLC")))
+    q3d, q3n = book.num("Path!I4"), book.num("Path!I6")
+    if str(book.v("Path!I3")) != "2026Q3":
+        raise SystemExit("Path!I3 不是 2026Q3")
+    if not (md > mn > q3d > mb > 1 and q3d > q3n):
+        raise SystemExit("S3 各序列倍數的大小順序已變（原：DDR4 > NAND > 本庫 DRAM 路徑 2026Q3 > 韓國銀行指數），請更新摘要與圖說")
     mom = [(bok[i]["期間"], bok[i]["值"] / bok[i - 1]["值"] - 1) for i in range(1, len(bok))]
     big = [m_ for m_ in mom if m_[1] > 0.10]
     top = max(mom, key=lambda m_: m_[1])
     down = [m_[0] for m_ in mom if m_[1] < 0]
-    q3d, q3n = book.num("Path!I4"), book.num("Path!I6")
-    if str(book.v("Path!I3")) != "2026Q3":
-        raise SystemExit("Path!I3 不是 2026Q3")
-    mult_txt = (f"先看倍數，不要比兩軸的線高：月指數 {b1['期間']} 是 {b0['期間']} 的 {fmt(mult)} 倍（＝{fmt(b1['值'])} ÷ {fmt(b0['值'])}，Trend 表兩點相除）；"
-                f"本庫季度路徑以 2025Q1＝1，指數值就是倍數，2026Q3 一般 DRAM {fmt(q3d)} 倍、NAND {fmt(q3n)} 倍。左右軸各自定刻度，兩條線看起來漲幅相近只是刻度造成的。")
-    bok_txt = (mult_txt + f"實線是韓國銀行每月公布的積體電路出口物價指數（契約通貨基準，2020＝100；ECOS 統計表 402Y014、項目 309112AA，出處韓國銀行），"
-               f"涵蓋記憶體與系統晶片，不是純記憶體報價；近月可能是暫定值，日後會修正。資料讀到 {b1['期間']}；照原始月值畫，沒有做平滑："
-               f"這段期間指數幾乎單向上漲（{len(mom)} 個月增率中只有 {'、'.join(down) if down else '0 個月'} 下跌），其中 {len(big)} 個月單月漲幅超過一成"
-               f"（{'、'.join(m_[0] for m_ in big)}；最大是 {top[0]} 的 +{fmt(top[1] * 100)}%；月增率＝當月 ÷ 前月 − 1，由 Trend 表相鄰兩點算出），"
-               "三個月移動平均會壓低最新讀數、讓轉折延後出現。")
-    if s3_tf_lines:
-        summ = (f"實線是韓國銀行積體電路出口物價月指數（含系統晶片）：{b1['期間']} 是 {b0['期間']} 的 {fmt(mult)} 倍。"
-                "另兩條是媒體報導的 TrendForce 月合約價（右軸，美元，二手數字）。兩軸刻度不同，不能比水準。")
-        cap = (bok_txt + "灰線（右軸，US$）是 " + tf_txt + "本庫 Path 頁的季度價格路徑（一般 DRAM、NAND 合約價，2025Q1＝1）這個畫法下不放進圖，"
-               f"{last_q(book)}。" + path_txt + hbm_txt)
-    else:
-        summ = (f"實線是韓國銀行積體電路出口物價月指數（含系統晶片，不是純記憶體報價）：{b1['期間']} 是 {b0['期間']} 的 {fmt(mult)} 倍。"
-                f"虛線是本庫季度路徑（右軸）：2026Q3 一般 DRAM 是 2025Q1 的 {fmt(q3d)} 倍。兩軸刻度不同，不能比水準。")
-        cap = (bok_txt + "虛線（右軸）是本庫 Path 頁的季度價格路徑（一般 DRAM、NAND 合約價，2025Q1＝1），與月指數的基期和口徑都不同，"
-               "所以分左右兩軸：只能比走勢，不能比水準。橫軸的月份寫成 YY-MM（25-01＝2025 年 1 月），月資料放在月底、季資料放在季底；虛線只標最高一季的數字。" + path_txt
-               + tf_txt + "這組數字授權不明，依規格不畫線。" + hbm_txt)
+
+    def raw_read(k):
+        rows = mrows[k]
+        a_, z_ = rows[0], rows[-1]
+        gap = f"；缺 {'、'.join(mgap[k])}，留空不內插" if mgap[k] else ""
+        return (f"{a_['產品']}：{a_['期間']} {fmt(a_['值'])} → {z_['期間']} {fmt(z_['值'])} US$"
+                f"（最新一筆經〈{z_['報導媒體']}〉{z_['報導日']} 報導{gap}）")
+
+    summ = (f"都換成 2025Q1＝1 的倍數。韓國官方晶片出口物價（含系統晶片）{b1['期間'][2:]} 是 {fmt(mb)} 倍；媒體報導的合約價 {d1['期間'][2:]} DDR4 {fmt(md)}、"
+            f"NAND {fmt(mn)} 倍。虛線是本庫路徑，26Q3 DRAM {fmt(q3d)} 倍。口徑不同。")
+    cap = ("四種序列同一個軸，單位都是「2025Q1＝1 的倍數」：月資料＝當月原值 ÷ 2025 年 1–3 月平均（換算只有這一步除法，標 Derived；各點備註有原值），"
+           "本庫 Path 頁的季度路徑本來就以 2025Q1＝1。所以可以直接比「漲了幾倍」，但四條線的口徑不同，不是同一件東西的四個量測："
+           f"(1) 藍色實線＝韓國銀行每月公布的積體電路出口物價指數（契約通貨基準，2020＝100；ECOS 統計表 402Y014、項目 309112AA，出處韓國銀行），"
+           f"涵蓋記憶體與系統晶片，不是純記憶體報價；原值 {bok[0]['期間']} {fmt(bok[0]['值'])} → {b1['期間']} {fmt(b1['值'])}；近月可能是暫定值，日後會修正。"
+           f"這段期間指數幾乎單向上漲（{len(mom)} 個月增率中只有 {'、'.join(down) if down else '0 個月'} 下跌），其中 {len(big)} 個月單月漲幅超過一成"
+           f"（{'、'.join(m_[0] for m_ in big)}；最大是 {top[0]} 的 +{fmt(top[1] * 100)}%；月增率＝當月 ÷ 前月 − 1）；照原始月值畫，沒有做平滑。"
+           "(2) 兩條第三方參照線＝TrendForce（DRAMeXchange）月均固定交易價，單一規格（DDR4 8Gb 是舊世代產品，漲幅不代表整體 DRAM），"
+           f"全部是媒體報導轉述的二手數字，逐月數值、報導媒體與網址見 {DATA_REL}/{TF_CSV}：" + "；".join(raw_read(k) for k in ("TF_DDR4_8Gb", "TF_NAND_128Gb_MLC")) + "。"
+           "(3) 兩條虛線＝本庫季度價格路徑（一般 DRAM、NAND 合約價的綜合指數），是本庫基準、不是實績："
+           "活頁簿未標示實績與預估的分界，所以整條畫成基準。DRAM 只有 In 頁來源說明明寫「實際」的季是實際值，其餘季是 TrendForce 的區間；"
+           "NAND 2025Q2–Q4 的來源說明寫 Assumed（標記欄卻是 Interested-party）；2026Q4 尚未結束；2027–28 是本庫依券商看法拆出的路徑，2029 是假設，未畫區間。只有一般 DRAM 那條標最高一季的數字（NAND 的最高季很接近，標了會重疊）。"
+           "橫軸的月份寫成 YY-MM（25-01＝2025 年 1 月），月資料放在月底、季資料放在季底。"
+           "授權限制：韓國銀行著作權方針只允許「依公共資料法公布的提供對象公共資料」自由利用（須標出處），本統計是否在該清單內未能確認；"
+           "TrendForce 是付費資料庫，數字只從公開媒體報導取得、授權不明。兩者都只畫換算後的倍數並逐筆標出處（Andy 2026-12-04 決定兩條都畫）。"
+           + "HBM 單價另計（$/GB）：" + "、".join(f"{2025 + i} 年 {fmt(book.num(f'Mkt!{col(chr(67), i)}22'))}" for i in range(5)) + "。")
     C.append(dict(
-        圖號="S3", 標題="韓國晶片出口價格漲到哪裡了？本庫的記憶體價格路徑怎麼走？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u, 右軸單位=ur,
-        讀數=f"{fmt(b1['值'])}（2020＝100）", 讀數說明=f"{b1['期間']} 韓國積體電路出口物價指數（不是純記憶體報價）；{b0['期間']} 為 {fmt(b0['值'])}",
-        摘要=summ, 資料至=b1["期間"], 圖說=cap, 內頁錨點="#Path"))
+        圖號="S3", 標題="記憶體價格漲了幾倍？本庫的路徑跟得上嗎？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u, 右軸單位="",
+        讀數=f"{fmt(md)} 倍", 讀數說明=f"{d1['期間']} DDR4 8Gb 月合約價（媒體報導）；韓國官方晶片出口物價指數 {b1['期間']} 為 {fmt(mb)} 倍",
+        摘要=summ, 資料至=d1["期間"], 圖說=cap, 內頁錨點="#Path"))
 
     # S4 NVIDIA 季度實績對層級隱含值（A，最需追蹤）
     u = "US$B／季"
@@ -381,9 +386,12 @@ S5_L = dict(axis="左", draw="柱")   # 年度金額是流量：AI IT 資本支�
 S5_R = dict(axis="右", draw="線")   # HBM、WFE 量級小很多，放右軸
 
 
-def last_q(book):
-    """--s3-tf-lines 時，圖說裡交代本庫季度路徑最新已結束一季的讀數。"""
-    return f"2026Q3 一般 DRAM 指數 {fmt(book.num('Path!I4'))}、NAND {fmt(book.num('Path!I6'))}"
+def month_base(key, fn):
+    """月序列的換算基期：2025 年 1–3 月三個月原值的平均（與本庫 Path 頁的 2025Q1＝1 對齊）；缺任何一個月即停。"""
+    vals = [data_value(f"{DATA_REL}/{fn}", key, m) for m in ("2025-01", "2025-02", "2025-03")]
+    if any(v is None for v in vals):
+        raise SystemExit(f"{key}：2025 年 1–3 月有缺值，無法換算成 2025Q1＝1")
+    return sum(vals) / 3
 
 
 # ── 外部月資料（trend/data/*.csv）────────────────────────────────
@@ -474,10 +482,12 @@ def verify(path: str) -> int:
             src = str(p["來源"] or "")
             try:
                 if src.split("｜")[0].endswith(".csv"):
-                    rel, key, per = src.split("｜")
+                    rel, key, per, op = src.split("｜")
                     if per[2:] != str(p["期間"]):  # 圖上月份寫成 YY-MM
                         raise ValueError(f"來源期間 {per} 與該點期間 {p['期間']} 不同")
-                    want = data_value(rel, key, per)
+                    if op != "÷2025Q1平均":
+                        raise ValueError(f"不認得的換算 {op}")
+                    want = data_value(rel, key, per) / month_base(key, os.path.basename(rel))
                     n_data += 1
                 elif "｜" in src:
                     rel, ref = src.split("｜", 1)
@@ -507,22 +517,22 @@ def main():
     ap.add_argument("--date", default=dt.date.today().strftime("%Y%m%d"))
     ap.add_argument("--seq", type=int, default=1)
     ap.add_argument("--out")
-    ap.add_argument("--s3-tf-lines", action="store_true")
     a = ap.parse_args()
     if a.verify is not None:
         path = a.verify or os.path.join(HERE, open(os.path.join(HERE, "CURRENT"), encoding="utf-8").read().strip())
         sys.exit(verify(path))
     cur = open(os.path.join(MODEL, "CURRENT"), encoding="utf-8").read().strip()
     book = Book(os.path.join(MODEL, cur))
-    ver, charts, points = build(book, a.s3_tf_lines)
+    ver, charts, points = build(book)
     out = a.out or os.path.join(HERE, f"{a.date}_Siliconomics_Trend_{ver}-t{a.seq}.xlsx")
     write_trend_xlsx(out, "Siliconomics", cur, charts, points, notes=[
         "來源欄寫成可重算的式子（工作表!儲存格；÷ 4＝年度值平均分成四季；（…＋…）× 係數＝加總後乘基準係數），指基準活頁簿；"
         "「檔案路徑｜工作表!儲存格」＝repo 內其他模型檔；「siliconomics/trend/data/<檔>.csv｜序列鍵｜期間」＝外部月資料（該列有出處網址）。"
         "siliconomics/trend/build_trend.py --verify 逐點對回。",
         "色帶只有 S5 的 2025 年 HBM 市場（直接等於 In 頁輸入）：基準活頁簿的低／高區間只在輸入層（In 頁 D、F 欄），沒有輸出層的低／高值；承重輸入的標記與區間寫在各點備註。",
-        "S3 的月序列是韓國銀行積體電路出口物價指數（官方統計，標實績／Verified；含系統晶片，不是純記憶體報價）；本庫季度路徑放右軸、整條標基準："
-        "活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。TrendForce 月均固定交易價（媒體轉述）授權不明，只在圖說列讀數。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。"
+        "S3 四種序列同軸，單位＝2025Q1＝1 的倍數：韓國銀行積體電路出口物價指數（官方統計，性質實績；含系統晶片）與 TrendForce 月均固定交易價（媒體轉述，性質參照）"
+        "＝當月原值 ÷ 2025 年 1–3 月平均（換算後標 Derived；原值的標記——韓國銀行 Verified、TrendForce Interested-party——與算式、原值寫在各點備註）；本庫季度路徑整條標基準："
+        "活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。"
         "S5 的 2025 年 HBM 市場是市場規模估計（標基準並畫 In 頁的低／高），不是實績。",
     ])
     if not a.out:
