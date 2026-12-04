@@ -347,7 +347,9 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
         raise SystemExit("停止：ai_sh／ai_amzn 的標記已變，請更新 W2 備註與圖說")
     ai_txt = (f"AI 占比：Microsoft、Alphabet、Meta、CoreWeave、Nebius 用 ai_sh〔{par['ai_sh'][0]} {fmt(par['ai_sh'][1])}／{fmt(par['ai_sh'][2])}／{fmt(par['ai_sh'][3])}〕，"
               f"Amazon 用 ai_amzn〔{par['ai_amzn'][0]} {fmt(par['ai_amzn'][1])}／{fmt(par['ai_amzn'][2])}／{fmt(par['ai_amzn'][3])}〕，"
-              "Oracle 用個股模型的 AI ÷ 資本支出合計（CapexGW 第 147 列）")
+              "Oracle FY2027 起用個股模型的 AI ÷ 資本支出合計，FY2026 沒有模型 AI 值、代入 ai_sh（CapexGW 第 147 列）")
+    if is_num(B.cell("In", "K191")) or not is_num(B.cell("In", "L191")) or B.cell("In", "A191") != "gcapai_orcl":
+        raise SystemExit("停止：Oracle AI 資本支出（In 第 191 列）有值的財年已變，請更新 W2 的 AI 占比說明")
     # 模型公司：OpenAI、Anthropic 的資本支出兩段皆 0（擁有者口徑），但營業現金流計入 11 家合計
     mco = {}
     for key in ("oai", "ant"):
@@ -594,18 +596,20 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
         raise SystemExit("停止：W1 主路徑年底上線已非逐年增加，請更新摘要")
     s_w1 = (f"柱是每年新增的 AI 算力，線是年底累計上線。主路徑 2026 年底 {v('W1', '年底上線（主路徑）', 2026)}、2030 年底 {v('W1', '年底上線（主路徑）', 2030)} GW；"
             f"只算站點證據，2030 年底是 {v('W1', '年底上線（只計站點證據）', 2030)} GW。都是推算，不是實績。")
-    s_w2 = ("柱是 11 家資本支出；橘線現金流含 OpenAI、Anthropic，缺口含模型公司虧損。"
-            f"當年尚需新融資 2026–2028 為正、2029 起轉負；累計扣期初現金 {fmt(opencash)}，2026 為負、2028 最高 {v('W2', '累計尚未安排', 2028)} US$B。")
+    if not all(mco["oai", y] + mco["ant", y] < 0 for y in range(2026, 2031)):
+        raise SystemExit("停止：OpenAI＋Anthropic 營業現金流合計已非各年淨流出，請更新 W2 摘要")
+    s_w2 = ("柱是 11 家資本支出；橘線現金流含 OpenAI、Anthropic，缺口含兩家淨流出。"
+            f"模型推算：當年尚需新融資 2026–2028 為正、2029 起轉負；累計扣期初現金 {fmt(opencash)}，2026 為負、2028 最高 {v('W2', '累計尚未安排', 2028)}。")
     act = [p for p in pts if p["圖號"] == "W3" and p["性質"] == "實績"]
     if not (act[0]["期間"] == "24Q4" and act[1]["值"] < act[0]["值"] and all(a_["值"] < b_["值"] for a_, b_ in zip(act[1:], act[2:]))
             and act[-1]["期間"] == "26Q3" and act[-1] is w3_read):
         raise SystemExit("停止：W3 實績已非「2025Q1 低於 2024Q4、2025Q2 起逐季增加」、或最新一季不是 2026Q3，請更新摘要")
-    s_w3 = ("柱是四家大廠每季資本支出實績，2025Q2 起逐季上升；虛線是模型路徑。實績高於路徑＝模型低估支出與資金需求，無關好壞。"
-            "2026Q3 以前兩者同源，不算驗證。")
+    s_w3 = ("柱是四家大廠每季資本支出實績，2025Q2 起逐季上升；虛線是模型年度路徑平分四季，不含季節性，單季高低不等於模型偏差。"
+            "2026Q3 以前兩者同源，不算驗證；看 2026Q4 起落在哪一側。")
     r4 = {c: (pt("W4", c, 2025)["值"], pt("W4", c, 2026)["值"]) for c in ("Microsoft", "Alphabet", "Amazon", "Meta", "CoreWeave")}
     if not (all(r4[c][1] > r4[c][0] for c in ("Alphabet", "Amazon", "CoreWeave")) and all(r4[c][1] < r4[c][0] for c in ("Microsoft", "Meta"))):
         raise SystemExit("停止：W4 各家 2025 → 2026 的升降方向已變，請更新摘要")
-    s_w4 = ("各家對外籌的錢除以同期資本支出。2026 年 Alphabet、Amazon、CoreWeave 升高，Microsoft、Meta 下降。"
+    s_w4 = ("各家對外籌的錢除以同期資本支出。2026 年（部分期間）Alphabet、Amazon、CoreWeave 升高，Microsoft、Meta 下降。"
             "各家期間不一；空心點含未核實來源。")
     if "g_lt 收斂假設" not in str(B.cell("Deploy", "N25")) or "不是證據" not in str(B.cell("Deploy", "N25")):
         raise SystemExit("停止：Deploy!N25 已沒有「g_lt 收斂假設……不是證據」的註記，請更新 W5 圖說")
@@ -616,14 +620,14 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
             and all(it[y] > pt("W5", "廠房", y)["值"] > pt("W5", "自建發電", y)["值"] for y in range(2024, 2033))):
         raise SystemExit("停止：W5 的走勢（升到 2028 年、2028–2030 相差 2% 以內、2031 年起下降；IT 設備最大）已變，請更新摘要")
     s_w5 = (f"每根柱是全市場一年蓋 AI 資料中心的金額，IT 設備最大，2026 年 {v('W5', 'IT 設備', 2026)} US$B。"
-            "合計 2028–2030 年大致持平，2031 年起下降。全是模型推算，2024–2025 也不是實績。")
+            "合計 2028–2030 年大致持平；2031 年起下降是成長率收斂假設造成，不是證據。全是模型推算，2024–2025 也不是實績。")
 
     charts = [
         {"圖號": "W1", "標題": "全市場上線了多少 AI 算力？", "原理類別": "P", "屬性": "最重要", "圖型": "line", "單位": "IT GW／年", "右軸單位": "IT GW",
          "讀數": f"{fmt(w1_read['值'])} IT GW", "讀數說明": "2026 年底上線（主路徑基準）", "摘要": s_w1, "資料至": asof_base,
          "圖說": "柱（左軸）＝主路徑年新增 IT GW（毛額）；兩條線（右軸）＝年底累計上線。"
                 "兩條年底線的差距：2026–2029 年是由資本支出推得、還沒有站點證據的量；2030–2032 年來自成長率收斂假設 g_lt（Assumed）。"
-                "證據比例 2026 年高於 50% 門檻、2027–2028 年區間跨門檻；2029 年以後約兩成、2031 年後未量測，虛線是外推，承重輸入為假設、未畫區間。"
+                "證據比例 2026 年高於 50% 門檻、2027–2028 年區間跨門檻；2029 年以後約兩成、2031 年起未量測，虛線是外推，承重輸入為假設、未畫區間。"
                 "2024–2025 也不是公司公布的實績。"
                 f"2024、2025 年年底線的增量大於柱：差額是「新納入存量」（Deploy 第 6 列；2024 年 {fmt(newin[2024])}、2025 年 {fmt(newin[2025])} IT GW，其餘年份為 0），"
                 "是既有但當年才納入統計的容量，計入年底線、不計入年新增。",
