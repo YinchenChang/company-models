@@ -28,7 +28,8 @@ python3 software_ai/salesforce/build_salesforce.py "$WD/raw.xlsx" --rowmap "$WD/
 LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$LO_PROFILE --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" >/dev/null 2>&1
 cp "$WD/out/raw.xlsx" "$OUT"
 python3 tools/model_governance/excel_names.py --fix "$OUT"   # G11-8：最後一次重算存檔後修具名範圍
-python3 - "$OUT" "$IMP" "$WD/rowmap.json" <<'PY'
+# 每週換價（WEEKLY_PX=1）時略過：影響拆解停在 v0.4 建置當時的市場輸入，換價後成品的數字本來就不會等於它的最後一步
+[ "${WEEKLY_PX:-0}" = 1 ] || python3 - "$OUT" "$IMP" "$WD/rowmap.json" <<'PY'
 import json, sys, openpyxl
 out, imp, rm = sys.argv[1:4]
 VR = json.load(open(rm, encoding="utf-8"))["VR"]; V = openpyxl.load_workbook(out, data_only=True)["Val"]
