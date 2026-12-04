@@ -117,7 +117,7 @@ jobs:
             sudo timeout 1500 apt-get install -y --no-install-recommends --download-only $PK
           fi
           sudo apt-get install -y --no-install-recommends $PK
-          timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics || timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics
+          timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics || { rm -rf /tmp/tokenomics; timeout 300 git clone -q --depth 1 https://github.com/YinchenChang/Tokenomics /tmp/tokenomics; }
       - name: 重建 ${{ matrix.slug }}
         env:
           TOKENOMICS_DIR: /tmp/tokenomics
