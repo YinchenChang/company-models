@@ -185,6 +185,7 @@ jobs:
             echo; echo "## 換價後仍含舊數字的文字格（候選；多為版本沿革）"; echo
             for d in /tmp/art/slug-*; do S=${d##*/slug-}; [ -f "$d/px_diff.json" ] && python3 -c "import json,sys;r=json.load(open(sys.argv[1]));print(f'- {sys.argv[2]}：數值有變 {r[\"numeric_changed\"]} 格、候選 {len(r[\"stale_text_candidates\"])} 格')" "$d/px_diff.json" "$S"; done; } > "$R"
           cat "$R" >> "$GITHUB_STEP_SUMMARY"
+          echo "::group::weekly_report"; cat "$R"; echo "::endgroup::"   # 報告也印到紀錄：試跑不推分支，artifacts 在雲端工作環境下載不了
           n=$(wc -l < /tmp/failed.txt); echo "沿用上週 $n 家"
           # 超過一成（3 家以上）沿用上週：屬系統性問題，本週不推 main
           if [ "$n" -gt 3 ]; then echo "systemic=yes" >> "$GITHUB_ENV"; echo "::error::沿用上週成品 $n 家，超過一成，本週不推 main"; fi
