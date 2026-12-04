@@ -134,10 +134,10 @@
 "position": "見頂年 → 25 分位",
 "multiple": 1.3,
 "basis_label": "FY2027 年底每股淨值（A）",
-"basis": 221.63,
-"implied_px": 288.1,
-"vs_px": -0.515,
-"px_multiple": 2.68
+"basis": 226.17,
+"implied_px": 294.0,
+"vs_px": -0.505,
+"px_multiple": 2.63
 },
 {
 "company": "美光",
@@ -154,10 +154,10 @@
 "position": "中段 → 中位數",
 "multiple": 1.75,
 "basis_label": "FY2027 年底每股淨值（A）",
-"basis": 221.63,
-"implied_px": 387.9,
-"vs_px": -0.348,
-"px_multiple": 2.68
+"basis": 226.17,
+"implied_px": 395.8,
+"vs_px": -0.334,
+"px_multiple": 2.63
 },
 {
 "company": "美光",
@@ -174,10 +174,10 @@
 "position": "谷底 → 75 分位",
 "multiple": 1.82,
 "basis_label": "FY2028 年底每股淨值（C）",
-"basis": 300.4,
-"implied_px": 546.7,
-"vs_px": -0.08,
-"px_multiple": 1.98
+"basis": 307.13,
+"implied_px": 559.0,
+"vs_px": -0.06,
+"px_multiple": 1.94
 },
 {
 "company": "台積電",
@@ -254,10 +254,10 @@
 "position": "見頂年 → 25 分位",
 "multiple": 6.88,
 "basis_label": "FY2027 EPS（A）",
-"basis": 202.6,
-"implied_px": 1393.9,
-"vs_px": 1.345,
-"px_multiple": 2.93
+"basis": 206.74,
+"implied_px": 1422.4,
+"vs_px": 1.393,
+"px_multiple": 2.88
 },
 {
 "company": "美光（P/E）",
@@ -274,10 +274,10 @@
 "position": "中段 → 中位數",
 "multiple": 10.64,
 "basis_label": "FY2027 EPS（A）",
-"basis": 202.6,
-"implied_px": 2155.7,
-"vs_px": 2.626,
-"px_multiple": 2.93
+"basis": 206.74,
+"implied_px": 2199.7,
+"vs_px": 2.7,
+"px_multiple": 2.88
 },
 {
 "company": "美光（P/E）",
@@ -294,10 +294,10 @@
 "position": "谷底 → 75 分位",
 "multiple": 16.31,
 "basis_label": "FY2028 EPS（C）",
-"basis": 111.77,
-"implied_px": 1823.0,
-"vs_px": 2.066,
-"px_multiple": 5.32
+"basis": 114.28,
+"implied_px": 1863.9,
+"vs_px": 2.135,
+"px_multiple": 5.2
 },
 {
 "company": "美光（買回加回 P/B）",
@@ -314,10 +314,10 @@
 "position": "見頂年 → 25 分位",
 "multiple": 1.2,
 "basis_label": "FY2027 年底調整每股淨值（A）",
-"basis": 355.92,
-"implied_px": 427.1,
-"vs_px": -0.282,
-"px_multiple": 1.67
+"basis": 363.21,
+"implied_px": 435.9,
+"vs_px": -0.267,
+"px_multiple": 1.64
 },
 {
 "company": "美光（買回加回 P/B）",
@@ -334,10 +334,10 @@
 "position": "中段 → 中位數",
 "multiple": 1.56,
 "basis_label": "FY2027 年底調整每股淨值（A）",
-"basis": 355.92,
-"implied_px": 555.2,
-"vs_px": -0.066,
-"px_multiple": 1.67
+"basis": 363.21,
+"implied_px": 566.6,
+"vs_px": -0.047,
+"px_multiple": 1.64
 },
 {
 "company": "美光（買回加回 P/B）",
@@ -354,10 +354,10 @@
 "position": "谷底 → 75 分位",
 "multiple": 1.77,
 "basis_label": "FY2028 年底調整每股淨值（C）",
-"basis": 502.03,
-"implied_px": 888.6,
-"vs_px": 0.495,
-"px_multiple": 1.18
+"basis": 513.31,
+"implied_px": 908.6,
+"vs_px": 0.528,
+"px_multiple": 1.16
 },
 {
 "company": "SK 海力士（P/E）",

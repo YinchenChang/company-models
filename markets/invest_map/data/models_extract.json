@@ -1797,17 +1797,17 @@
   "model": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx",
   "v2": true,
   "tp": {
-   "value": 483.422822425189,
+   "value": 489.856824869006,
    "cell": "Val!B208",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "tp_dcf": {
-   "value": 496.247329852879,
+   "value": 497.547938273783,
    "cell": "Val!B193",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "tp_comp": {
-   "value": 361.009911088358,
+   "value": 369.88360365566,
    "cell": "Val!B209",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
@@ -1817,22 +1817,22 @@
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "up": {
-   "value": -0.186855019385396,
+   "value": -0.176032657366561,
    "cell": "Val!B211",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "up_comp": {
-   "value": -0.392760574105805,
+   "value": -0.377834513034835,
    "cell": "Val!B212",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "tp_comp_adj": {
-   "value": 470.598314997498,
+   "value": 482.165711464229,
    "cell": "Val!B251",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "old_rule": {
-   "value": 373.723410273325,
+   "value": 381.37919638258,
    "cell": "Val!B223",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
@@ -1847,12 +1847,12 @@
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "dcf_A": {
-   "value": 772.835764443338,
+   "value": 774.860375623756,
    "cell": "Val!B190",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
   "dcf_C": {
-   "value": 283.734979360424,
+   "value": 284.479312351306,
    "cell": "Val!D190",
    "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
   },
@@ -1874,12 +1874,12 @@
     "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
    },
    "tp_cur": {
-    "value": 483.422822425189,
+    "value": 489.856824869006,
     "cell": "Coord!B11",
     "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
    },
    "tp_alt": {
-    "value": 476.456601542665,
+    "value": 482.779572670615,
     "cell": "Coord!C11",
     "file": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
    },
@@ -11372,12 +11372,12 @@
   "model": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx",
   "v2": true,
   "tp": {
-   "value": 25.6353681497769,
+   "value": 25.7520910500113,
    "cell": "Val!B39",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "tp_dcf": {
-   "value": 15.3316660797745,
+   "value": 15.5651118802432,
    "cell": "Val!B24",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -11392,7 +11392,7 @@
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "up": {
-   "value": -0.279095383864541,
+   "value": -0.275812962598108,
    "cell": "Val!B42",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -11417,12 +11417,12 @@
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "dcf_A": {
-   "value": 25.6214360113167,
+   "value": 25.8548818117854,
    "cell": "Val!B21",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "dcf_C": {
-   "value": 3.80911079921085,
+   "value": 4.04255659967954,
    "cell": "Val!D21",
    "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
   },
@@ -11444,12 +11444,12 @@
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },
    "tp_cur": {
-    "value": 25.6353681497769,
+    "value": 25.7520910500113,
     "cell": "Coord!B11",
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },
    "tp_alt": {
-    "value": 24.8809593337913,
+    "value": 24.9976822340256,
     "cell": "Coord!C11",
     "file": "gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx"
    },

@@ -16,7 +16,7 @@ on:
       - "tools/model_governance/check_upstream_snapshot.py"
       - "tools/model_governance/upstream_snapshot_baseline.json"
       - "wattonomics/data/CURRENT_SNAPSHOT"
-      - "**/build_*.py"
+      - "**/*.py"
       - ".github/workflows/zero-rows-check.yml"
   push:
     branches: [main]
@@ -30,7 +30,7 @@ on:
       - "tools/model_governance/check_upstream_snapshot.py"
       - "tools/model_governance/upstream_snapshot_baseline.json"
       - "wattonomics/data/CURRENT_SNAPSHOT"
-      - "**/build_*.py"
+      - "**/*.py"
       - ".github/workflows/zero-rows-check.yml"
 jobs:
   check:

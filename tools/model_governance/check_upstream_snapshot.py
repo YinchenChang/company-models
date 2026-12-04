@@ -10,7 +10,13 @@ v0.3.7–v0.3.9 三次升版時 Vertiv、ABB 沒有跟著重建，成品停在 v
     清單內的檔案已跟上現行版時也失敗一次，提醒把它從清單刪掉（清單只減不增）。
 
 用法：python3 tools/model_governance/check_upstream_snapshot.py [--list]
-範圍：本專案（不含 software_ai/、physical_ai/、legacy*、docs/、wattonomics/ 本身）。只讀檔案文字，不需要 LibreOffice。
+範圍：本專案（不含 software_ai/、physical_ai/、legacy*、docs/、wattonomics/ 本身，以及共用區 tools/、markets/）。只讀檔案文字，不需要 LibreOffice。
+
+已知限制（2026-12-04 獨立核對指出）：
+  - 只認 .py 裡寫出的字面檔名（wattonomics_snapshot_v*.json、wattonomics_c0_v*.json）；以變數組出檔名的程式抓不到。
+  - 只查建置程式文字，不查 dist 成品是否已用新快照重建（那由 ai-semis-build 的重建比對把關）。
+  - 只管 Wattonomics；Tokenomics、Siliconomics 快照未納入。
+  - 「清單只減不增」靠審查，程式不強制。
 """
 import glob
 import json
@@ -20,7 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "upstream_snapshot_baseline.json")
-PAT = re.compile(r"wattonomics_snapshot_(v[0-9.]+?)\.json")
+PAT = re.compile(r"wattonomics_(?:snapshot|c0)_(v[0-9.]+?)\.json")   # c0＝各公司由快照摘錄的 C0 對照檔，版號同快照
 SKIP = ("software_ai/", "physical_ai/", "docs/", "wattonomics/", "tools/", "markets/")
 
 

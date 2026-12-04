@@ -221,7 +221,7 @@ for _row in FD.in_rows(dict(
         kd=("=rf+0.01", "Assumed", "rf ＋ 1.0pt（借款已全數清償；只剩租賃）", "負債占資本 < 0.2%，對 WACC 影響可忽略"),
         tax_w=("=tax", "Derived", "＝In 頁 tax（公司指引 non-GAAP 15%；NOPAT 與淨利同一稅率）", "只用於債務稅盾"),
         debt=(0.0, "Verified", Q1_27 + "：2026-10-02 資產負債表無借款", "FY2026 年底已全數清償（" + Q4 + "）"),
-        lease=(0.201, "Verified", _SA + "：FY2026 Total Debt 201＝租賃負債（長期 177＋流動 24）", "2026-10-02 租賃負債未揭露（新聞稿），沿用最近揭露的 FY2026 年底值"),
+        lease=(0.201, "Verified", "SanDisk FQ1 FY27 10-Q（2026-10-02）租賃附註：租賃負債 流動 23＋非流動 178＝201（百萬美元）", "與 FY2026 年底值 201（長期 177＋流動 24）相同；v0.5.7 註記為新聞稿未列、沿用年底值"),
         cash=(5.206, "Verified", Q1_27 + "：2026-10-02 現金及約當現金 5,136；SanDisk FQ1 FY27 10-Q（2026-10-02；2026-10-30 申報） 公允價值附註：短期投資（原始到期日超過 90 天的定存，列於其他流動資產）70（百萬美元）", "v0.5.7 為 5.136（未計短期定存 70）；v0.5.1 為 FY2026 年底 4.762（In 頁 nc0，只用於 PL 推估）；FQ1 買回 50 億美元已反映在本值與股數 sh0（2026-10-25）"),
         inv=(2.289, "Verified", Q1_27 + "：2026-10-02 有價權益證券（非流動）2,289（百萬美元）", "公開權益證券為公允價值；Sens「淨現金不含權益投資」測不計。Flash Ventures 合資投資帳面未計入"),
         stub=dict(bs_date="2026-10-02", val_date="2026-12-31", bs_src=Q1_27 + "（FQ1 FY27 季末）",
@@ -502,7 +502,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{SCN[s_]}）", rev={y: _rv(s_, y) 
                da={y: f"PL!{FYC[y]}{PB[s_]['da']}" for y in (2027, 2028, 2029)}, cx={y: f"PL!{FYC[y]}{PB[s_]['cap']}" for y in (2027, 2028, 2029)}) for s_ in SC]
 # v0.5.2：折舊、資本支出改用模組 v2 的 da／cx（PL 頁逐年列；FY2030 起由 FY2029 比例線性收斂到穩態，且資本支出 ≥ 折舊 ×（1＋g）），取代 v0.5 的覆寫迴圈；stub 期淨現金滾到評價日
 RDCF = FD.write_detail(DCFW, 4, DPATHS, FY6, 0.5, title="三情境 FCFF 明細（$B；FY2027＝2026-07～2027-06；評價日 2026-12-31 後只計半年）", stub=True)
-RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="5.206+2.289-0.201", nc_note="2026-10-02 資產負債表（$B；FQ1 FY27 新聞稿與 10-Q）：現金 5.136＋短期定存 0.070＋有價權益證券 2.289 − 租賃負債 0.201（FY2026 年底值；借款 0）") + 1
+RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="5.206+2.289-0.201", nc_note="2026-10-02 資產負債表（$B；FQ1 FY27 新聞稿與 10-Q）：現金 5.136＋短期定存 0.070＋有價權益證券 2.289 − 租賃負債 0.201（2026-10-02，10-Q；借款 0）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 44
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 assert FD.summary_rows(stub=True) <= 20   # 摘要寫在第 5–24 列，0.2 節第 26 列不動
@@ -602,7 +602,7 @@ hq = T["band"] + 1
 tset(hq, "pr", "歷史倍數檢查：現價隱含 P/B 的十年分位（A／B／C）",
      [f"=IF(px/PL!F{SUMR[(s, 'bv')]}>=MAX({PB10}),1,IF(px/PL!F{SUMR[(s, 'bv')]}<=MIN({PB10}),0,PERCENTRANK({PB10},px/PL!F{SUMR[(s, 'bv')]})))" for s in SC], "0%",
      "現價 ÷ 各情境 FY2028 年底每股淨值，在 2016–2025 年底 P/B（第 6 節，美光 Analogy）分布的分位（高於最大值記 100%、低於最小值記 0%）；只作檢查，不進目標價（記憶體主估值為 P/B，故以 P/B 代 P/E）")
-V.cell(T["meth"], 2, "DCF：標準版 FCFF（稅後營業利益＋折舊－資本支出－營運資金增加，明確期到 FY2032；以 WACC 折現，永續價值＝NOPAT ×（1 − g ÷ RONIC）÷（WACC − g）；折現率、永續成長率與資本參數見 In 頁 F 節與 DCF 頁；v0.5.2 起，取代 v0.4 的股東現金流法）。"
+V.cell(T["meth"], 2, "DCF：標準版 FCFF（稅後營業利益＋折舊－資本支出－營運資金增加，明確期到 FY2032；以 WACC 折現，永續價值＝MAX(0, FY2032 NOPAT) ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）；折現率、永續成長率與資本參數見 In 頁折現率參數節與 DCF 頁；v0.5 起，取代 v0.4 的股東現金流法）。"
                        "Comparable：美光、SK 海力士、三星、Kioxia 前瞻 P/B 中位數 × 約 2028 年底每股淨值（情境加權）；P/E 並列參考不進目標價。"
                        "偏誤：FY2027–FY2029 為高峰期盈餘、收斂期淨利率以美光十年平均代替（SanDisk 無自身歷史）；大量買回壓低帳面淨值，P/B 法偏低估。")
 # 舊法

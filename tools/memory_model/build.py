@@ -85,7 +85,9 @@ _FDP.update(
     cash=DC["fd"]["cash"] if "cash" in DC["fd"] else (f"=Y!C{YR0['nc']}+debt_v" + ("+lease_v" if DC.get("nc_incl_lease") else ""), "Derived",
           f"{FYL.format(BASE)} 年底現金推估（評價日 {DC['fd']['date'][:10]} 沿用）＝Y 頁 C{YR0['nc']} 基準年末淨現金（含基準年剩餘季度的淨利、折舊、資本支出、股利與買回）＋債務本金 debt_v" + ("＋租賃 lease_v（公司淨現金已扣租賃）" if DC.get("nc_incl_lease") else ""),
           "淨現金與投資＝本值 − 債務 − 租賃 − 少數股權＝Y 頁淨現金" + ("" if DC.get("nc_incl_lease") else " − 租賃") + " − 少數股權"),
-    sh=(f"=Y!C{YR0['sh']}/{SS}", "Derived", f"Y 頁 C{YR0['sh']} 基準年末流通股數（百萬股；含基準年剩餘買回註銷）÷ {SS:,}", "評價用；未來買回由 FCFF 支應，不另推股數"),
+    sh=((f"=(Y!C{YR0['sh']}+{DC['sh_rsu'][0]})/{SS}", "Derived", f"（Y 頁 C{YR0['sh']} 基準年末流通股數＋未歸屬限制型股票 {DC['sh_rsu'][0]}；百萬股）÷ {SS:,}。{DC['sh_rsu'][1]}", "評價用；未來買回由 FCFF 支應，不另推股數")
+        if DC.get("sh_rsu") else
+        (f"=Y!C{YR0['sh']}/{SS}", "Derived", f"Y 頁 C{YR0['sh']} 基準年末流通股數（百萬股；含基準年剩餘買回註銷）÷ {SS:,}", "評價用；未來買回由 FCFF 支應，不另推股數")),
     beta_fixed=(DC["beta_lo"] or "=2*beta-beta_hi", "=beta_u*(1+(1-tax_w)*beta_de)", DC["beta_hi"] or "=2*beta-beta_lo", "Derived",
                 DC.get("beta_src", "Damodaran 產業無槓桿 β") + " 以本公司市值 D/E 與稅率重新加槓桿（Hamada：βL＝βU ×（1＋(1 − tax_w) × D/E）；Andy 2026-11-05 21:21 確認）", DC["beta_lohi_note"]),
 )
