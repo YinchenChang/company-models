@@ -194,9 +194,9 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
         if lo < 0 < hi and not logy and sd == main:
             g.append(f"<line class='tb-zero' x1='{ML}' x2='{W - MR}' y1='{f(0):.1f}' y2='{f(0):.1f}'/>")
     if "L" in scale:
-        g.append(f"<text class='tb-axu' x='{ML - 6}' y='{MT - 9}' text-anchor='end'>{_e(c.get('單位') or '')}</text>")
+        g.append(f"<text class='tb-axu' x='2' y='{MT - 9}' text-anchor='start'>{_e(c.get('單位') or '')}</text>")
     if "R" in scale:
-        g.append(f"<text class='tb-axu' x='{W - MR + 6}' y='{MT - 9}' text-anchor='start'>{_e(c.get('右軸單位') or '')}</text>")
+        g.append(f"<text class='tb-axu' x='{W - 2}' y='{MT - 9}' text-anchor='end'>{_e(c.get('右軸單位') or '')}</text>")
     maxlab = max(2, int(pw / (fs * 5.2)))
     every = max(1, math.ceil(len(xs) / maxlab))
     last_i = len(xs) - 1
@@ -224,6 +224,7 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
         return ""
 
     slotw = (pw - 2 * inset) * gap / span
+    _totals = []  # 堆疊柱頂端的合計（兩段以上且有標籤時才標；值＝各段相加，僅供顯示）
     for sd in ("L", "R"):
         if sd not in scale:
             continue
@@ -233,6 +234,10 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
         ngrp = len(grouped) + (1 if stacked else 0)
         bw = slotw * 0.74 / max(1, ngrp)
         accp, accn, top = {}, {}, {}
+        nseg = {}
+        for p in pts:
+            if p["序列"] in stacked and p["性質"] in ("實績", "自揭", "基準"):
+                nseg[p["x"]] = nseg.get(p["x"], 0) + 1
         for s in stacked + grouped:
             gi = 0 if s in stacked else grouped.index(s) + (1 if stacked else 0)
             for p in pts:
@@ -252,10 +257,17 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
                 g.append(f"<rect class='{cls}' x='{x_ + 0.5:.1f}' y='{min(y0, y1):.1f}' width='{max(bw - 1, 1):.1f}' height='{hgt:.1f}' "
                          f"fill='{color[s]}' stroke='{color[s]}'>{tip(p)}</rect>")
                 if s in stacked:
+                    if str(p.get("標籤") or "").strip() == "是" and v >= 0:
+                        top[p["x"]] = (x_ + bw / 2, accp.get(p["x"], 0))
                     if hgt >= fs + 3:
                         g.append(lab(p, x_ + bw / 2, (y0 + y1) / 2 + fs * 0.35).replace("tb-val", "tb-val tb-in"))
                 else:
                     g.append(lab(p, x_ + bw / 2, (min(y0, y1) - 4) if v >= 0 else (max(y0, y1) + fs + 1)))
+        for x_k, (cx_, _) in top.items():
+            if nseg.get(x_k, 0) >= 2:
+                _totals.append((cx_, accp[x_k], fy))
+    for (tx, tot, f_) in _totals:
+        g.append(f"<text class='tb-val tb-tot' x='{tx:.1f}' y='{f_(tot) - 5:.1f}' text-anchor='middle'>{fmt(tot)}</text>")
     for s in series:
         fy = scale[side[s]][3]
         sp = sorted((p for p in pts if p["序列"] == s), key=lambda p: p["x"])
@@ -328,13 +340,13 @@ CSS = """
 .tb-read{font-size:20px;font-weight:700;margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tb-read small{font-size:12.5px;font-weight:400;color:var(--tb-mut);margin-left:8px;white-space:normal}
 .tb-sum{margin:6px 0 2px;font-size:14px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
-.tb-card svg{display:block;width:100%;height:auto;margin:6px 0 2px}
+.tb-card svg{display:block;width:100%;height:auto;margin:6px 0 2px;overflow:visible}
 .tb-narrow{display:none}
-@media (max-width:720px){.tb-wide{display:none}.tb-narrow{display:block}.tb-read{white-space:normal}}
+@media (max-width:720px){.tb-wide{display:none}.tb-narrow{display:block}.tb-read{white-space:normal}.tb-sum{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:13.5px}}
 .tb-grid{stroke:var(--tb-line);stroke-width:1}.tb-zero{stroke:currentColor;stroke-width:1;opacity:.55}
 .tb-ax{font-size:1em;fill:var(--tb-mut)}.tb-axu{font-size:.92em;fill:var(--tb-mut)}
 .tb-val{font-size:1em;fill:currentColor;font-weight:600;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--tb-bg);stroke-width:3px}
-.tb-val.tb-in{fill:#fff;stroke:none;font-weight:600}
+.tb-val.tb-in{font-weight:500;stroke-width:2.5px}.tb-val.tb-tot{font-weight:700}
 .tb-act{fill:none;stroke-width:2.6;stroke-linejoin:round}.tb-base{fill:none;stroke-width:2.2;stroke-dasharray:6 5}
 .tb-ref{fill:none;stroke-width:1.4}
 .tb-hit{fill:transparent;stroke:none;pointer-events:all}
