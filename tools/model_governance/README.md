@@ -82,3 +82,10 @@ Microsoft Excel 把「像儲存格位址」的名稱當成位址：A1 形（`vr2
 - 修正：`python3 tools/model_governance/excel_names.py --fix <成品.xlsx>`：名稱前加底線（`vr26` → `_vr26`，與 LibreOffice 26.2 自動改名一致），公式同步改；只改 XML，快取值一字不動。
 - `siliconomics/tools/cascade.sh`（含每週換價）在 LibreOffice 重算後自動 `--fix`。**不經 cascade 建置的模型（雲端大廠、模型商、手動建置）存進 dist 前要跑 `--fix`。** 建置腳本裡的舊名稱可以不改；新寫的名稱請避開上述兩種形狀（例如用 `vr_26`）。
 - 首次全庫修正：58 檔（含 Siliconomics v0.22、NVIDIA v0.3.16、NAND 與設備市場模型）。驗證：修正前後逐格快取值差異 0；修正後以 LibreOffice 重算再比對原檔，差異 0（名稱全數解析）；Siliconomics 快照與狀態檔 sha256 重匯；個股 HTML 只有雜湊指紋改變。
+
+## 上游快照版本檢查（2026-12-04）
+- `python3 tools/model_governance/check_upstream_snapshot.py`（CI `zero-rows-check` 的一個步驟）：建置程式裡寫的 `wattonomics_snapshot_v<版>.json` 必須等於 `wattonomics/data/CURRENT_SNAPSHOT`。
+- 起因：Wattonomics v0.3.7–v0.3.9 升版時 Vertiv、ABB 沒有同輪重建，成品停在 v0.3.6（Gemini G-A01 第 11、12 批）。
+- 已知落後、待 S1／L2 線下次改版處理的 10 個檔案列在 `upstream_snapshot_baseline.json`（只減不增）。`--list` 列出全部讀快照的程式與狀態。
+- Wattonomics 升版的 PR 會改 `CURRENT_SNAPSHOT`，本檢查隨即失敗，直到 Vertiv、ABB 等直接讀快照進模型的建置程式改讀新版並重建。
+- 範圍不含 `software_ai/`、`physical_ai/`；Tokenomics 快照（各公司 `data/tokenomics_snapshot_*.json`、智譜 `TK_Link`）尚未納入。

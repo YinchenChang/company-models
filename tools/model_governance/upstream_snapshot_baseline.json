@@ -1,0 +1,17 @@
+{
+ "note": "2026-12-04 建立：已知讀舊版 Wattonomics 快照、待 S1／L2 線下次改版改讀現行版的建置程式。只減不增；新增落後一律修掉，不加進本清單。",
+ "created": "2026-12-04",
+ "current_at_creation": "v0.3.9",
+ "files": {
+  "alphabet/build_alphabet.py": "v0.3.2；Coord 頁 C0 對照（不進模型）",
+  "amazon/extract_wattonomics_c0.py": "v0.3.2；C0 對照摘錄",
+  "microsoft/extract_wattonomics_c0.py": "v0.3.2；C0 對照摘錄",
+  "oracle/scripts/extract_wattonomics_c0.py": "v0.3.2；C0 對照摘錄",
+  "anthropic/builder/a13.py": "v0.3.5",
+  "coreweave/build_coreweave.py": "v0.3、v0.3.5；wat26 對照與 Coord",
+  "nebius/build_nebius.py": "v0.3.5；wat26 對照",
+  "whitefiber/build_whitefiber.py": "v0.3.5",
+  "meta/build_meta.py": "v0.3；自用在役容量讀 Wattonomics 上線時程（原則 54），會進模型數值，S1 下次改版優先",
+  "siliconomics/tools/gap_diag.py": "v0.3；診斷工具，非成品"
+ }
+}

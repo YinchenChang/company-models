@@ -386,13 +386,13 @@ nr = vr + 2
 if "sec" in RULE:
     nr, SECW = VR.add_sec_table(V, nr, "5. 美光歷史財務（SEC 10-K XBRL；P/B 為 macrotrends 會計年度底）",
         ["會計年度", "P/B", "權益 $B", "庫藏股（成本）$B", "歸屬淨利 $B"], [(str(y), *v) for y, *v in RULE["sec"]],
-        "P/E ＝ P/B × 權益 ÷ 淨利（虧損年不計）；買回加回 P/B ＝ P/B × 權益 ÷（權益＋庫藏股）。庫藏股為成本；FY2026 年底尚未公布，調整每股淨值用 FY2025 值（偏低）")
+        "P/E ＝ P/B × 權益 ÷ 淨利（虧損年不計）；買回加回 P/B ＝ P/B × 權益 ÷（權益＋庫藏股）。庫藏股為成本；" + (f"調整每股淨值用最近年底庫藏股 {RULE['tsy_cur']}（FY2026 10-K）" if RULE.get("tsy_cur") else "FY2026 年底尚未公布，調整每股淨值用 FY2025 值（偏低）"))
     sr = [SECW[str(y)] for y, *_ in RULE["sec"]]
     pe_src = [{"label": "SEC 10-K 換算", "tag": "Verified／Derived", "note": "虧損年不計",
                "vals": [f'=IF(E{r_}>0,B{r_}*C{r_}/E{r_},"")' for r_ in sr]}]
     pba_src = [{"label": "SEC 10-K 換算", "tag": "Verified／Derived",
                 "vals": [f"=B{r_}*C{r_}/(C{r_}+D{r_})" for r_ in sr]}]
-    t_last = f"$D${SECW['2025']}"
+    t_last = str(RULE["tsy_cur"]) if RULE.get("tsy_cur") else f"$D${SECW['2025']}"
     adj27 = f"=(Y!{FC[('A', 1)]}{R['eq']}+{t_last}+Y!{FC[('A', 1)]}{R['bb']})/Y!{FC[('A', 1)]}{R['sh']}*1000"
     adj28 = f"=(Y!{FC[('C', 2)]}{R['eq']}+{t_last}+Y!{FC[('C', 1)]}{R['bb']}+Y!{FC[('C', 2)]}{R['bb']})/Y!{FC[('C', 2)]}{R['sh']}*1000"
 vseries.append({"id": "P/E", "name": "P/E（對照）", "sources": pe_src,

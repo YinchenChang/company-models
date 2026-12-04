@@ -35,7 +35,7 @@ asof: 2026-10-25
 
 ## 市場定位與產業位置
 - 本專案推算 CY2027 Broadcom 占 ASIC 金額 59.5%、顆數 55% [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!D61、Units!D62]；外部：Counterpoint 約 60%（口徑未說明）、JPMorgan 高階 ASIC 80–85% [本專案：先驗比對_AVGO_20261023.md 資料表]。
-- ASIC 整體在 CY2027 加速器金額中占 19.9%（Broadcom 模型）[本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!D59]；NVIDIA 模型對應約 20%，先驗比對推導 14–19%，三者並列 [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
+- ASIC 整體在 CY2027 加速器金額中占 19.9%（Broadcom 模型）[本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!D59]；NVIDIA 模型對應約 20%，先驗比對推導 14–19%，三者並列 [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D34:D36；先驗比對_AVGO_20261023.md B6a]。
 - 客戶集中：6 家 XPU 客戶合計占 AI 營收 73%；Anthropic 預計 2027 年成為最大 XPU 客戶 [本專案：先驗比對_AVGO_20261023.md 資料表]。
 
 ## 管理層與經營風格
@@ -50,10 +50,10 @@ asof: 2026-10-25
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 72.8%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Recon!C24；20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D32] |
+| NVIDIA | AI 加速器、網通 | CY2027 加速器金額份額 72.8%（Broadcom 模型與 NVIDIA 模型一致） | [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Recon!C24；20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32] |
 | Marvell | 客製 ASIC | 2027 約 8%（Counterpoint）／10–12%（JPMorgan） | [本專案：先驗比對_AVGO_20261023.md 資料表] |
 | 聯發科（MediaTek） | Google TPU 部分版本 | 本專案未建立 | — |
-| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.3% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D35] |
+| AWS Trainium（非 Broadcom） | 自研 AI 晶片 | CY2027 加速器金額份額 3.3% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D35] |
 
 - 模型假設 Broadcom 在 Google TPU 的份額由 90%（2026）降到 75%（2028）[本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!C5:E5]。
 

@@ -1,7 +1,7 @@
-# Vertiv（VRT）個股模型 v0.1.1（2026-11-21；AI 供應鏈：電源與散熱，美國機房設施端）
+# Vertiv（VRT）個股模型 v0.1.2（2026-12-04；AI 供應鏈：電源與散熱，美國機房設施端）
 # 用法：python3 vrt/build_vrt.py raw.xlsx ；再以 LibreOffice headless 重算（LO_PROFILE=/tmp/lo_n5_vrt）
 # 會計年度＝日曆年，FY(t)＝CY(t)。金額：十億美元（US$B）；EPS：美元；股數：十億股。口徑：GAAP（歸屬普通股淨利＝公司淨利）。
-# 產業變數：機房設施市場讀 Wattonomics v0.3.6 快照（WIF_Spend_fac_dist／ups／cool；不讀 Siliconomics 的電源與散熱）。
+# 產業變數：機房設施市場讀 Wattonomics v0.3.9 快照（WIF_Spend_fac_dist／ups／cool；不讀 Siliconomics 的電源與散熱）。
 # 環境變數：VRT_OVERRIDE="鍵=@lo;鍵=@hi;鍵=數值"（敏感度整本重算用）；VRT_ROWMAP=路徑（輸出列位置供 gen_html_json.py）；VRT_SENS_RUN=1（略過業務主因表）。
 import sys, os, json, glob, csv, hashlib
 import openpyxl
@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD
 import relative_multiple as RMX
 
-VER, BUILT = "0.1.1", "2026-11-21"
+VER, BUILT = "0.1.2", "2026-12-04"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -27,11 +27,11 @@ OVR = {}
 for part in filter(None, os.environ.get("VRT_OVERRIDE", "").split(";")):
     k, v = part.split("=", 1); OVR[k] = v
 
-# ---------------- 外部資料（唯讀）：Wattonomics 快照 v0.3.6；價格檔 ----------------
-WF = os.path.join(ROOT, "wattonomics", "data", "wattonomics_snapshot_v0.3.6.json")
+# ---------------- 外部資料（唯讀）：Wattonomics 快照 v0.3.9；價格檔 ----------------
+WF = os.path.join(ROOT, "wattonomics", "data", "wattonomics_snapshot_v0.3.9.json")
 WS = json.load(open(WF, encoding="utf-8"))
 WN = WS["names"]; WSHA = WS["source"]["sha256"]
-assert WS["source"]["version"] == "v0.3.6", WS["source"]
+assert WS["source"]["version"] == "v0.3.9", WS["source"]
 def px_of(tk):
     out = None
     for f in ("markets/invest_map/data/closes_20261109_20261120.csv",):
@@ -61,11 +61,11 @@ Q3PR = "Vertiv 3Q26 新聞稿（SEC 8-K 附件 99.1，2026-10-28；https://www.s
 Q310 = "Vertiv 3Q26 10-Q（2026-09-30；https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm）"
 Q2PR = "Vertiv 2Q26 新聞稿（SEC 8-K 附件 99.1，2026-07-29；https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm）"
 FYPR = "Vertiv 4Q25／FY2025 新聞稿（https://s205.q4cdn.com/554782763/files/doc_financials/2025/q4/Vertiv_Fourth-Quarter-2025-Earnings-Release.pdf）"
-WATT = f"Wattonomics 快照 v0.3.6（wattonomics/data/wattonomics_snapshot_v0.3.6.json，sha256 {WSHA[:12]}…）"
+WATT = f"Wattonomics 快照 v0.3.9（wattonomics/data/wattonomics_snapshot_v0.3.9.json，sha256 {WSHA[:12]}…）"
 INC_SELL = "賣方與資料商報價；與公司或承銷無直接關係，但賣方有評等與覆蓋誘因"
 INC_MGMT = "公司管理層指引：有行銷與維持股價的誘因，且指引偏保守的慣例使其不等於實際"
 
-sec("A. 機房設施市場（讀 Wattonomics v0.3.6；單位 US$B；Vertiv 可及市場＝配電＋UPS＋冷卻，不含發電機組）")
+sec("A. 機房設施市場（讀 Wattonomics v0.3.9；單位 US$B；Vertiv 可及市場＝配電＋UPS＋冷卻，不含發電機組）")
 for y in (2025, 2026, 2027, 2028, 2029):
     for nm, lab in (("dist", "配電（開關櫃、PDU、母線等；機櫃外）"), ("ups", "UPS（機櫃外）"), ("cool", "冷卻（CDU、冰水機、CRAH 等；機櫃外）"), ("gen", "發電機組（Vertiv 不計入可及市場，只作對照）")):
         inp(f"mk_{nm}_{y % 100}", f"機房設施支出：{lab} {y}", "US$B", None, WN[f"WIF_Spend_fac_{nm}_{y}"], None, "Derived",
@@ -125,8 +125,8 @@ for _row in FD.in_rows(dict(
         beta_lohi=(1.45, 2.05, "Analogy：同業（Eaton、Schneider）β 約 1.0–1.3，與 Vertiv 自身 Blume 調整後 1.74 之間取低 1.45；高取 2.05（Assumed）"),
         kd=(KD, "Derived", Q310 + "：票面加權（優先擔保票 2028 4.125% 850、2036 4.85% 600、2046 5.65% 500、2056 5.80% 500、2066 5.95% 500；合計 2,950）", "循環額度 2,500 未提款；舊定期貸款已於 2026-03 清償"),
         tax_w=(0.21, "Assumed", "美國聯邦法定稅率 21%（債務稅盾）", "NOPAT 用 tax_f（有效稅率）"),
-        debt=(2.9285, "Verified", Q3PR + "：總債務 2,928.5（流動 3.4＋長期 2,925.1；百萬美元）", "2025-12-31：2,913.0（公司）"),
-        lease=(0.3397, "Verified", Q3PR + "：長期租賃負債 339.7（百萬美元）", "流動部分未揭露：未找到（低估債務約 0.1）；2025-12-31：245.2（公司）"),
+        debt=(2.9552, "Verified", Q310 + " Note 債務：帳面 2,928.5（流動 3.4＋長期 2,925.1）＋未攤銷折價與發行成本 26.7＝本金 2,955.2（百萬美元）", "v0.1.1 用帳面 2,928.5；DCF 規格第 3 節：淨現金扣債務本金。2025-12-31 帳面 2,913.0（公司）"),
+        lease=(0.4284, "Verified", Q310 + "：營業租賃負債＝長期 339.7（資產負債表）＋流動 88.7（應計費用及其他負債明細；百萬美元）", "v0.1.1 只計長期 339.7（新聞稿未列流動部分）；2025-12-31：長期 245.2＋流動 69.7"),
         cash=("=3.5129+0.1988", "Verified", Q3PR + "：現金 3,512.9＋短期投資 198.8（百萬美元）", "2025-12-31：1,728.4＋99.5（公司）"),
         inv=(0.0, "Verified", Q310 + "：無權益證券等非營業投資", "—"),
         mi=(0.0, "Verified", Q310 + "：資產負債表無非控制權益", "—"),
@@ -235,7 +235,7 @@ HS.cell(19, 1, "Yahoo 交叉核對（Yahoo quoteSummary 2026-11-17）：營業�
 HS.column_dimensions["A"].width = 40; HS.column_dimensions["F"].width = 90
 # ---------------- Units：設施市場與份額 ----------------
 UN = wb.create_sheet("Units")
-UN["A1"] = "Units — 機房設施市場（Wattonomics v0.3.6，US$B）、Vertiv 可及市場與 Vertiv 份額（本專案推導；份額＝Vertiv 資料中心設施產品營收 ÷ 可及市場，Derived）"
+UN["A1"] = "Units — 機房設施市場（Wattonomics v0.3.9，US$B）、Vertiv 可及市場與 Vertiv 份額（本專案推導；份額＝Vertiv 資料中心設施產品營收 ÷ 可及市場，Derived）"
 UN["A2"] = ("邊界：機櫃內（PSU、電源櫃、冷板、機櫃內歧管、BBU）屬 IT 端（台達電），不計入；機櫃外（UPS、配電、CDU、冰水機、CRAH）屬設施端。Vertiv 可及市場＝配電＋UPS＋冷卻，發電機組不計（Vertiv 非主要供應商）。"
             "Wattonomics 2030–2032 的新增容量下降（市場金額 2030 起轉降），本模型 FY2030 起不讀市場而用收斂法（見 PL 說明）。")
 hdr(UN, 3, ["項目", "單位", "2025", "2026", "2027", "2028", "2029", "說明"])

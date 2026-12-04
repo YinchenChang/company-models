@@ -11,8 +11,8 @@ DP = [dict(name=s, label={"A": "情境 A（樂觀）", "B": "情境 B（基準�
            rev={y: f"PL!{FC[y]}{PB[s]['rev']}" for y in FY_X}, rev0=f"PL!{FC[2026]}{PB[s]['rev']}",
            ebit={y: f"PL!{FC[y]}{PB[s]['oi']}" for y in FY_X}, tax={y: "tax_f" for y in FY_X}, ebit_note="PL 頁營業利益（GAAP）", stub_fcff=STUB_Q4) for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DP, FY_X, 1.0, conv_from=2029, title="三情境 FCFF 明細（US$B；會計年度＝日曆年，FY2027 起整年）", fmt="#,##0.000", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.5129+0.1988-2.9285-0.3397",
-                             nc_note="2026-09-30 資產負債表（US$B）：現金 3.5129＋短期投資 0.1988 − 債務 2.9285 − 長期租賃 0.3397 − 少數股權 0（Q3 新聞稿與 10-Q）")
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.5129+0.1988-2.9552-0.4284",
+                             nc_note="2026-09-30 資產負債表（US$B）：現金 3.5129＋短期投資 0.1988 − 債務本金 2.9552 − 租賃 0.4284（長期 0.3397＋流動 0.0887）− 少數股權 0（3Q26 10-Q）")
 DCFW.column_dimensions["A"].width = 60; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 
@@ -179,16 +179,16 @@ for c in "CDEFGIJ": SE.column_dimensions[c].width = 16
 
 # ---------------- Coord：三層協調（Vertiv 讀 Wattonomics 層） ----------------
 CO = wb.create_sheet("Coord")
-CO["A1"] = "Coord — 三層協調：Vertiv 的機房設施市場讀 Wattonomics v0.3.6（不讀 Siliconomics 的電源與散熱）；公司實績對層級隱含值並列。"
+CO["A1"] = "Coord — 三層協調：Vertiv 的機房設施市場讀 Wattonomics v0.3.9（不讀 Siliconomics 的電源與散熱）；公司實績對層級隱含值並列。"
 CO["A2"] = ("對帳狀態：本模型讀 Wattonomics 層，未發現 Wattonomics 快照有「對帳中」旗標（names 內只有 NV 對帳項 WIF_Recon_NV_*，不含設施層），故不建 co_flag；"
             "另一側讀數：不適用（電力與機房範圍定案 2026-11-17）：機房設施供應商只讀 Wattonomics 廠房拆分，該數字只有 Wattonomics 一個權威層、沒有 Siliconomics 側的另一讀數，三層協調 C4 兩讀數不適用；與 Wattonomics 的差異走對帳單。")
 hdr(CO, 4, ["讀取的層級與用途", "層級", "版本", "用在哪裡"])
-CO["A5"] = "機房設施支出（配電、UPS、冷卻）"; CO["B5"] = "Wattonomics"; CO["C5"] = "v0.3.6"; CO["D5"] = "Units 頁可及市場 → PL 頁資料中心設施產品營收（FY2027–FY2029）"
-CO["A6"] = "快照檔"; CO["B6"] = "wattonomics/data/wattonomics_snapshot_v0.3.6.json"; CO["C6"] = WSHA; CO["D6"] = "names.WIF_Spend_fac_<dist|ups|cool|gen|sum>_<年>"
+CO["A5"] = "機房設施支出（配電、UPS、冷卻）"; CO["B5"] = "Wattonomics"; CO["C5"] = "v0.3.9"; CO["D5"] = "Units 頁可及市場 → PL 頁資料中心設施產品營收（FY2027–FY2029）"
+CO["A6"] = "快照檔"; CO["B6"] = "wattonomics/data/wattonomics_snapshot_v0.3.9.json"; CO["C6"] = WSHA; CO["D6"] = "names.WIF_Spend_fac_<dist|ups|cool|gen|sum>_<年>"
 CO["A7"] = "Siliconomics"; CO["B7"] = "不讀"; CO["C7"] = "v0.20（RECO_FLAG 0/1/1/1，2026–2029）"; CO["D7"] = "Siliconomics 的電源與散熱變數為機櫃內（台達電）口徑，不含 Vertiv 的機櫃外設施內容"
 hdr(CO, 10, ["公司實績對層級隱含值", "FY2025", "FY2026", "說明", "", "單位／口徑", "來源與等級"])
 CO["A11"] = "Vertiv 資料中心設施產品營收（推導）"; CO["B11"] = "=Units!C11"; CO["C11"] = "=Units!D11"; CO["F11"] = "US$B；營收 × 資料中心設施產品占比（Assumed）"; CO["G11"] = "Q 頁營收（Verified）× In 頁 dcp（Assumed）"
-CO["A12"] = "Wattonomics 可及市場（配電＋UPS＋冷卻）"; CO["B12"] = "=Units!C8"; CO["C12"] = "=Units!D8"; CO["F12"] = "US$B；機櫃外設施支出"; CO["G12"] = "Wattonomics v0.3.6（Derived）"
+CO["A12"] = "Wattonomics 可及市場（配電＋UPS＋冷卻）"; CO["B12"] = "=Units!C8"; CO["C12"] = "=Units!D8"; CO["F12"] = "US$B；機櫃外設施支出"; CO["G12"] = "Wattonomics v0.3.9（Derived）"
 CO["A13"] = "Vertiv 份額（÷ 可及市場）"; CO["B13"] = "=B11/B12"; CO["C13"] = "=C11/C12"; CO["F13"] = "%"; CO["G13"] = "Derived"
 CO["A14"] = "份額變動（FY2026 ÷ FY2025 − 1）"; CO["C14"] = "=C13/B13-1"; CO["F14"] = "%"; CO["G14"] = "Derived"
 CO["A15"] = "Vertiv 營收年增"; CO["C15"] = "=a26_rev/a25_rev-1"; CO["F15"] = "%"; CO["G15"] = "Verified／Interested-party（4Q26 指引）"
@@ -262,7 +262,7 @@ for i, (a, b) in enumerate((
         ("[Verified] Vertiv 2Q26 新聞稿（8-K 附件 99.1，2026-07-29）：2Q26 與 6M26 損益、調整後營業利益、分部營收", "https://www.sec.gov/Archives/edgar/data/0001674101/000162828026050323/q22026exhibit991vrt07292026.htm"),
         ("[Verified] Vertiv 4Q25／FY2025 新聞稿：FY2025 與 FY2024 損益、分部營收、backlog 150 億美元、book-to-bill 約 2.9、現金流量", "https://s205.q4cdn.com/554782763/files/doc_financials/2025/q4/Vertiv_Fourth-Quarter-2025-Earnings-Release.pdf"),
         ("[Verified] Vertiv 4Q23 新聞稿（8-K 附件 99.1，2024-02-21）：FY2023 與 FY2022 損益", "https://www.sec.gov/Archives/edgar/data/1674101/000162828024005765/exhibit991vrt02212024.htm"),
-        ("[Derived] Wattonomics v0.3.6 快照：機房設施支出（配電、UPS、冷卻、發電）", "wattonomics/data/wattonomics_snapshot_v0.3.6.json（sha256 " + WSHA + "）"),
+        ("[Derived] Wattonomics v0.3.9 快照：機房設施支出（配電、UPS、冷卻、發電）", "wattonomics/data/wattonomics_snapshot_v0.3.9.json（sha256 " + WSHA + "）"),
         ("[Interested-party] Yahoo quoteSummary 2026-11-17（市值、Beta、共識 EPS 與營收、目標價）；只作交叉核對", "docs/workorders/20261117_新增五家_INTC_GFS_VRT_ABB_TEL_Yahoo基本面快照.md"),
         ("[Verified] 價格：2026-11-20 收盤（Yahoo Finance 日線；工作單 px1120）", "markets/invest_map/data/closes_20261109_20261120.csv"),
         ("[Interested-party] 同業前瞻 EPS（Eaton、Schneider、台達電）：stockanalysis，同 delta 模型 Val 頁同業表", "delta/dist（Val 頁 0.2 同業表）"),

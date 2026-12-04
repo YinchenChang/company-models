@@ -51,7 +51,7 @@ asof: 2026-11-08
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 72.8% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D32] |
+| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 72.8% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32] |
 | AMD | AI GPU | CY2027 加速器金額份額 6.7% | [本專案：20261121_AMD模型_v0.4.9.xlsx Recon!C27] |
 | Broadcom、Marvell | 客製 ASIC | 本專案 Comparable 同業 | [本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!A28:A31] |
 | CoreWeave、Nebius | 推論／訓練算力出租 | 本專案另有模型 | [本專案：coreweave、nebius 模型] |

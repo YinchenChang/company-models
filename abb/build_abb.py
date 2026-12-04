@@ -1,8 +1,8 @@
-# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.1（v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
+# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.2（v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
 # 用法：python3 abb/build_abb.py raw.xlsx ；再以 LibreOffice headless 重算。金額：十億美元（US$B）；股數：十億股；EPS：美元；股價：瑞士法郎（CHF）。
 # 結構：README、In、Hist、Q、Wat、PL、DCF、Val、RevDCF、Sens、Recon、Coord、Sources。
 # 資料口徑：公司原文＝ABB Q4 2025 financial information、Q3 2026 新聞稿（2026-10-20；Nasdaq／EQS 附件）；Yahoo 只作交叉核對，差異列 Recon。
-# AI 資料中心變數讀 Wattonomics（設施電力＝機櫃外配電與 UPS；機櫃內屬 IT）快照 wattonomics/data/wattonomics_snapshot_v0.3.6.json（名稱，見 Wat 頁）。
+# AI 資料中心變數讀 Wattonomics（設施電力＝機櫃外配電與 UPS；機櫃內屬 IT）快照 wattonomics/data/wattonomics_snapshot_v0.3.9.json（名稱，見 Wat 頁）。
 # 環境變數：ABB_OVERRIDE＝"鍵=@lo;鍵=@hi;鍵=數值"（敏感度快照用；@lo／@hi＝In 頁敏感度低／高欄）；ABB_SNAP＝1（不讀 sens.json）。
 import csv, hashlib, json, os, sys
 import openpyxl
@@ -15,7 +15,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD  # noqa: E402
 
-VER, BUILD_DATE, PX_DATE = "v0.1.1", "2026-11-21", "2026-11-20"
+VER, BUILD_DATE, PX_DATE = "v0.1.2", "2026-12-04", "2026-11-20"
 FX_DATE, PEER_QDATE = "2026-11-13", "2026-11-17"   # 匯率固定（預測用，不換）；同業前瞻 P/E 的報價日
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 SUB = PatternFill("solid", fgColor="EDEDED")
@@ -46,7 +46,7 @@ assert (PX_CHF, FX) == (65.34, 0.83593), (PX_CHF, FX)
 PX_OLD = 69.96   # v0.1.0（2026-11-13 收盤）
 
 # ---------------- Wattonomics 快照（唯讀） ----------------
-WAT_F = "wattonomics/data/wattonomics_snapshot_v0.3.6.json"
+WAT_F = "wattonomics/data/wattonomics_snapshot_v0.3.9.json"
 WAT = json.load(open(os.path.join(ROOT, WAT_F), encoding="utf-8"))
 WN = WAT["names"]; WSHA = WAT["source"]["sha256"][:8]
 def wv(nm, y): return WN[f"{nm}_{y}"]
@@ -101,7 +101,7 @@ inrow("tp_w_dcf", "目標價中 DCF 的權重；其餘為 Comparable", "權重",
 inrow("pe_adj", "同業前瞻 P/E 中位數的調整（Sens 用；基準 0）", "x", -2.0, 0.0, 2.0, "Assumed", "Sens：同業中位數 −2／＋2 倍", note="同業只有 4 檔且來源單一（Yahoo），中位數不穩，故留 ±2 倍")
 # --- C. Wattonomics 與 AI 資料中心 ---
 sec("C. AI 資料中心暴露（Wattonomics 設施電力；ABB 資料中心營收未揭露，拆分為本模型假設）")
-inrow("wif_k", "Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）", "x", 0.8, 1.0, 1.2, "Assumed", "Wattonomics v0.3.6 快照（sha " + WSHA + "）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁", note="快照無區間；係數只用來測 ABB 對 Wattonomics 的敏感度，不是改 Wattonomics")
+inrow("wif_k", "Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）", "x", 0.8, 1.0, 1.2, "Assumed", "Wattonomics v0.3.9 快照（sha " + WSHA + "）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁", note="快照無區間；係數只用來測 ABB 對 Wattonomics 的敏感度，不是改 Wattonomics")
 inrow("dc25_pct", "FY2025 資料中心占 Electrification 營收（ABB 不揭露；本模型假設）", "%", 0.10, 0.14, 0.18, "Assumed", "ABB 只說資料中心訂單（Q3 2026 起「三位數增長」），不揭露營收；比例為本模型假設", note="校準點；用 Wattonomics 同年設施支出換算 ABB 份額（Wat 頁、PL 頁）")
 inrow("dc26_pct", "FY2026E 資料中心占 Electrification 營收（本模型假設）", "%", 0.17, 0.22, 0.27, "Assumed", "同上；Electrification 9M 2026 營收 +20%、訂單 +60%（Q3 2026 新聞稿）", note="FY2026 資料中心營收＝本比例 × Electrification 營收")
 inrow("shr27", "ABB 占 Wattonomics 配電＋UPS 設施支出的份額：FY2027", "%", 0.060, 0.075, 0.090, "Assumed", "FY2025 隱含份額約 8%、FY2026E 約 7%（PL 頁：資料中心營收 ÷ Wattonomics 配電＋UPS 支出，Derived）", note="FY2027→FY2032 線性移動；情境 A／C 另加減下列差距")
@@ -170,10 +170,10 @@ P = dict(date="2026-12-31", ccy="US$", amt="US$B", shu="十億股",
          kd=(0.059, "Assumed", "美元 10 年期 5.10% ＋ 約 0.8pt 利差（A 級工業債）", "負債僅占資本約 5%，影響極小"),
          tax_w=("=tax_f", "Derived", "同預測有效稅率 tax_f", "—"),
          debt=(7.620, "Verified", "ABB Q3 2026 新聞稿：總債務 7,620 百萬美元（2026-09-30；短期 1,157＋長期 6,463）", "—"),
-         lease=(0.786, "Verified", "ABB Q4 2025 financial information：營業租賃負債 786 百萬美元（2025-12-31；Q3 2026 未揭露，沿用）", "—"),
+         lease=(0.850, "Verified", "ABB Q3 2026 Financial Information（合併資產負債表，2026-09-30，p.10；library.e.abb.com 9AKK108473A4463）：營業租賃負債＝流動 258＋非流動 592＝850 百萬美元", "v0.1.1 沿用 2025-12-31 的 786（當時只讀新聞稿，誤記為 Q3 未揭露）"),
          cash=(6.288, "Verified", "ABB Q3 2026 新聞稿：現金 3,810＋短期投資與有價證券 2,478＝6,288 百萬美元（2026-09-30）", "—"),
          inv=(5.0, "Assumed", "Robotics 出售（SoftBank，企業價值約 54 億美元）：2026-11-05 報導中國外資安全審查禁止 SoftBank 收購其中國業務，交易未完成、雙方仍在協商（Robotics247、Supply Chain Digital；Interested-party）。價值仍以 50 億美元計：交割則收稅後淨款，不交割則保留事業，其價值約當出價（Assumed）；Sens 低 35 億（交易失敗且保留事業價值打折）／高 54。FCFF 不含 Robotics", "價款稅負與分離成本為假設；交割與否、時點與保留價值皆列 README 待判斷"),
-         mi=(0.559, "Verified", "ABB Q4 2025 financial information：非控制權益 559 百萬美元（2025-12-31，帳面）；Yahoo 2026-09 為 483；ABB India 上市市值未用 CSV 定價", "帳面值；ABB India 市價可能較高（Sens 高＝3.0 十億美元，Assumed；外部事實未檢核），影響約 −2%（README 待判斷）"),
+         mi=(0.483, "Verified", "ABB Q3 2026 Financial Information（合併資產負債表，2026-09-30，p.10；library.e.abb.com 9AKK108473A4463）：非控制權益 483 百萬美元（帳面；2025-12-31 為 559）；ABB India 上市市值未用 CSV 定價", "帳面值；ABB India 市價可能較高（Sens 高＝3.0 十億美元，Assumed；外部事實未檢核），影響約 −2%（README 待判斷）"),
          sh=("=sh_q+0.006", "Derived", "Q3 2026 期末流通股 1,808 百萬＋稀釋約 6 百萬（Yahoo Q3 2026 稀釋加權 1,814）", "—"),
          fc_da=(None, 0.024, None, "Assumed", "Q3 2026 折舊攤銷 229 百萬 ÷ 營收 9,701＝2.4%（公司原文換算）", "—"),
          fc_da_ss=(0.025, "Assumed", "穩態略高於近期（資本支出增加）", "—"),
@@ -185,7 +185,7 @@ P = dict(date="2026-12-31", ccy="US$", amt="US$B", shu="十億股",
                    div=(0.0, "Assumed", "Q4 無已宣告股利；買回以每股價值中性處理，不調整現金與股數", "—")),
          dps=(0.0, "Assumed", "ABB 年度股利 2026-03 已付；評價日（2026-12-31）到 2027-12-31 的股利（約 0.9 瑞士法郎）未扣除，列 README 待判斷", "—"))
 dcf_rows = FD.in_rows(P)
-LOHI = {"inv_v": (3.5, 5.4), "mi_v": (0.483, 3.0)}   # Robotics 價值 35／54 億美元（35＝交易失敗且保留事業價值打折）；非控制權益：Yahoo 2026-09 帳面 0.483／ABB India 市價假設 3.0（Assumed）
+LOHI = {"inv_v": (3.5, 5.4), "mi_v": (0.483, 3.0)}   # v0.1.2 起基準＝0.483（公司 2026-09-30），低值同基準   # Robotics 價值 35／54 億美元（35＝交易失敗且保留事業價值打折）；非控制權益：Yahoo 2026-09 帳面 0.483／ABB India 市價假設 3.0（Assumed）
 sec("G. 折現率與無槓桿自由現金流（標準版 DCF；tools/fcff_dcf.py；評價日 2026-12-31）")
 inrow("beta_de", "債務與租賃 ÷ 權益市值（β 重新加槓桿用；＝(債務＋租賃) ÷ (現價 × 股數)）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "In 頁債務、租賃、現價與股數")
 inrow("beta_du", "β_u 敏感度幅度（± ）", "x", None, 0.3, None, "Assumed", "規格預設 ±0.3")
@@ -274,9 +274,9 @@ brow("cash", "現金及約當現金", 4640, 3810, SRC25 + "；" + SRCQ3)
 brow("sti", "短期投資與有價證券", 1981, 2478, SRC25 + "；" + SRCQ3)
 brow("std", "短期債務與一年內到期長期債務", 475, 1157, SRC25 + "；" + SRCQ3)
 brow("ltd", "長期債務", 7829, 6463, SRC25 + "；" + SRCQ3)
-brow("lease", "營業租賃負債", 786, None, SRC25, yh=(None, None), note="Q3 2026 未揭露")
-brow("nci_b", "非控制權益（帳面）", 559, None, SRC25, yh=(559, 483), note="Yahoo 2026-09：483")
-brow("eq", "歸屬 ABB 股東權益", 16087, None, SRC25, yh=(16087, 16588))
+brow("lease", "營業租賃負債", 786, 850, SRC25 + "；ABB Q3 2026 Financial Information（合併資產負債表，2026-09-30，p.10；library.e.abb.com 9AKK108473A4463）", yh=(None, None), note="2026-09-30：流動 258＋非流動 592")
+brow("nci_b", "非控制權益（帳面）", 559, 483, SRC25 + "；ABB Q3 2026 Financial Information（合併資產負債表，2026-09-30，p.10；library.e.abb.com 9AKK108473A4463）", yh=(559, 483), note="公司 2026-09-30：483，與 Yahoo 相同")
+brow("eq", "歸屬 ABB 股東權益", 16087, 16588, SRC25 + "；ABB Q3 2026 Financial Information（合併資產負債表，2026-09-30，p.10；library.e.abb.com 9AKK108473A4463）", yh=(16087, 16588))
 brow("pen", "淨退休金（資產）／負債（不計入淨負債）", -511, -619, SRC25 + "；" + SRCQ3, note="淨資產；DCF 保守不計入")
 brow("nd", "淨負債（總債務 − 現金 − 短期投資；公司定義）", "=B{}+B{}-B{}-B{}".format(HR["std"], HR["ltd"], HR["cash"], HR["sti"]), "=C{}+C{}-C{}-C{}".format(HR["std"], HR["ltd"], HR["cash"], HR["sti"]), "＝總債務 − 現金 − 短期投資（公司 2025-12：1,683；2026-09：1,332）")
 H.column_dimensions["A"].width = 52
@@ -332,7 +332,7 @@ for r in range(5, 25):
 
 # =============================================================== Wat（Wattonomics 讀數）
 W = wb.create_sheet("Wat")
-W["A1"] = ("Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 " + WAT_F + "（v0.3.6；sha256 前 8 碼 " + WSHA + "）。")
+W["A1"] = ("Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 " + WAT_F + "（v0.3.9；sha256 前 8 碼 " + WSHA + "）。")
 W["A2"] = "ABB 資料中心營收＝ABB 份額 × (Wattonomics 配電＋UPS 設施支出) × 係數 wif_k。冷卻與發電機（WIF_Spend_fac_cool、WIF_Spend_fac_gen）不在 ABB 資料中心營收的本模型定義內。"
 hdr(W, 4, ["名稱（快照）", "單位"] + [f"FY{y}" for y in YEARS] + ["標記", "來源"])
 WR = {}
@@ -342,7 +342,7 @@ def wrow(key, nm, unit, r):
         k = f"{nm}_{y}"
         if k in WN and WN[k] is not None:
             c = W[f"{YC[y]}{r}"]; c.value = WN[k]; c.number_format = "#,##0.00"; c.font = BLUE
-    W.cell(r, 13, "Derived"); W.cell(r, 14, f"{WAT_F}（Wattonomics v0.3.6）names[{nm}_<yyyy>]；下游只讀快照")
+    W.cell(r, 13, "Derived"); W.cell(r, 14, f"{WAT_F}（Wattonomics v0.3.9）names[{nm}_<yyyy>]；下游只讀快照")
 wrow("dist", "WIF_Spend_fac_dist", "US$B", 5); wrow("ups", "WIF_Spend_fac_ups", "US$B", 6)
 W.cell(7, 1, "配電＋UPS 設施支出（本模型採用）"); W.cell(7, 2, "US$B"); WR["sum"] = 7
 for y in YEARS:
@@ -495,8 +495,8 @@ paths = [dict(name=s, label=f"情境 {s}（{SCN[s]}）", rev={y: f"PL!{YC[y]}{PB
               ebit={y: f"PL!{YC[y]}{PB[s]['ebit']}" for y in FY_X}, tax={y: "tax_f" for y in FY_X}, stub_fcff=f"Q!$E${QR['fcff4']}") for s in SC]
 DW.cell(4, 1, "（資料中心營收的 Wattonomics 讀數見 Wat 頁；情境推導見 PL 頁）").font = Font(italic=True)
 R = FD.write_detail(DW, 5, paths, FY_X, 1.0, fmt="#,##0.000", stub=True, title="三情境 FCFF 明細（US$B；期中慣例）")
-nc_bs = f"(Hist!$C${HR['cash']}+Hist!$C${HR['sti']})/1000+inv_k*inv_v-(Hist!$C${HR['std']}+Hist!$C${HR['ltd']})/1000-Hist!$B${HR['lease']}/1000-Hist!$B${HR['nci_b']}/1000"
-R["end"] = FD.write_checks(DW, R["end"], nc_bs=nc_bs, nc_note="資產負債表（Hist 頁，2026-09-30；租賃與非控制權益為 2025-12-31 帳面）") + 1
+nc_bs = f"(Hist!$C${HR['cash']}+Hist!$C${HR['sti']})/1000+inv_k*inv_v-(Hist!$C${HR['std']}+Hist!$C${HR['ltd']})/1000-Hist!$C${HR['lease']}/1000-Hist!$C${HR['nci_b']}/1000"
+R["end"] = FD.write_checks(DW, R["end"], nc_bs=nc_bs, nc_note="資產負債表（Hist 頁，2026-09-30；v0.1.2 起租賃與非控制權益也取 2026-09-30，公司 Q3 2026 Financial Information）") + 1
 DW.column_dimensions["A"].width = 62; DW.column_dimensions["B"].width = 34
 for c in "CDEFGH": DW.column_dimensions[c].width = 12
 
@@ -686,7 +686,7 @@ rec("FY2025 歸屬淨利", h("ni", "C"), h("ni", "J"), "一致（含停業單位
 rec("FY2025 稀釋股數（百萬）", h("shd", "C"), h("shd", "J"), "一致")
 rec("FY2025 資本支出", h("capex", "C"), h("capex", "J"), "一致")
 rec("FY2023 營收：Yahoo 未重編（含 Robotics）", None, h("rev", "H"), "公司原文只取得 FY2024 與 FY2025 的重編數，FY2023 重編數未取得；PL 頁 FY2023A 僅供參考", "Interested-party")
-rec("非控制權益（帳面）：2025-12 公司 559 對 2026-09 Yahoo 483", h("nci_b", "B"), h("nci_b", "I"), "日期不同（Q3 2026 新聞稿未揭露）；ABB India 上市市值未用 CSV 定價，用帳面值；ABB India 市價高於帳面時影響約 −2%（Sens 案例）")
+rec("非控制權益（帳面）：2025-12 公司 559 對 2026-09 Yahoo 483", h("nci_b", "B"), h("nci_b", "I"), "日期不同；公司 Q3 2026 Financial Information 為 483，基準已採用；ABB India 上市市值未用 CSV 定價，用帳面值；ABB India 市價高於帳面時影響約 −2%（Sens 案例）")
 rec("Q3 2026 營業利益：公司 1,846 對 Yahoo 1,856", 1846, 1856, "Yahoo 季營業利益不含其他收入（淨額），同 FY2025 差異原因", "Interested-party")
 rec("FY2026 營收：本模型對共識（US$B）", "=cons_rev26", f"=PL!{YC[2026]}{PB['B']['rev']}", "本模型＝9M 實績 27.910＋Q4 模型；共識 38.24（Yahoo；疑為美元，與 9M 實績加 Q4 指引相符）", "Interested-party", "#,##0.00")
 rec("FY2026 EPS：本模型對共識（美元）", "=cons_eps26", f"=PL!{YC[2026]}{PB['B']['eps']}", "共識 3.244 − 9M 實績 2.06＝隱含 Q4 EPS 1.18，高於本模型 Q4（含房產收益）；差異可能來自 Robotics 出售收益或共識為調整後口徑，口徑待核", "Interested-party", "0.000")
@@ -706,7 +706,7 @@ CO["A2"] = "狀態：另一側讀數不適用（電力與機房範圍定案 2026
 hdr(CO, 4, ["讀取項目（Wattonomics 快照名稱）", "版本", "sha256 前 8 碼", "用在哪裡", "FY2025", "FY2026", "FY2027", "FY2030", "單位", "標記"])
 for i, (nm, use) in enumerate((("WIF_Spend_fac_dist（配電）", "Wat 頁第 5 列 → PL 頁資料中心營收"), ("WIF_Spend_fac_ups（UPS）", "Wat 頁第 6 列 → PL 頁資料中心營收"),
                                ("配電＋UPS（本模型採用）", "Wat 頁第 7 列；ABB 份額分母"), ("WIF_MktGW_Add（全市場新增 IT GW）", "對照（Wat 頁第 10 列）"))):
-    r_ = 5 + i; CO.cell(r_, 1, nm); CO.cell(r_, 2, "Wattonomics v0.3.6"); CO.cell(r_, 3, WSHA); CO.cell(r_, 4, use)
+    r_ = 5 + i; CO.cell(r_, 1, nm); CO.cell(r_, 2, "Wattonomics v0.3.9"); CO.cell(r_, 3, WSHA); CO.cell(r_, 4, use)
     wr = [5, 6, 7, 10][i]
     for j, y in enumerate((2025, 2026, 2027, 2030)):
         CO.cell(r_, 5 + j, f"=Wat!{YC[y]}{wr}").number_format = "#,##0.00"
@@ -723,7 +723,7 @@ hdr(SO, 3, ["來源", "內容", "等級", "日期", "網址或檔案"])
 for i, row_ in enumerate([
     ("ABB Q4 2025 financial information", "FY2025／FY2024 損益表（持續營運重編）、分部、現金流、資產負債表；Robotics 停業單位", "Verified（公司原文）", "2026-02", "library.e.abb.com/public/efa424a5e55545ef99275bfafc6ff638/ABB-Q4-2025-financial-information.pdf"),
     ("ABB Q3 2026 results（新聞稿與財務附件）", "Q3／9M 2026：分部、集團、資產負債表、淨負債、股數、買回、指引（Q4、FY2026）、三菱電機 JV、Rotork、資料中心", "Verified（公司原文）", "2026-10-20", "abb.com/global/en/news/139696/q3-2026-results；附件 mb.cision.com/Main/417/4411979/4326359.pdf（瑞典語譯本）"),
-    ("Wattonomics 快照 v0.3.6", "WIF_Spend_fac_dist、WIF_Spend_fac_ups、WIF_Facility_*、WIF_MktGW_Add", "Derived（本專案上游層）", "2026-11-16", WAT_F),
+    ("Wattonomics 快照 v0.3.9", "WIF_Spend_fac_dist、WIF_Spend_fac_ups、WIF_Facility_*、WIF_MktGW_Add", "Derived（本專案上游層）", "2026-11-16", WAT_F),
     ("markets/invest_map/data 收盤價 CSV", "ABBN.SW 65.34 CHF（2026-11-20 收盤；v0.1.0 為 2026-11-13 的 69.96）；CHF=X 0.83593（2026-11-13，預測匯率不換）；同業倍數依 11-20 ÷ 11-17 收盤換算", "Verified", "2026-11-20", "closes_20261109_20261120.csv、closes_extra_20261113.csv（工作單 px1120）"),
     ("Yahoo quoteSummary 快照", "共識 EPS／營收／目標價、β 1.05、同業前瞻 P/E；年度與季度基本面（交叉核對）", "Interested-party（資料商）", "2026-11-17", "docs/workorders/20261117_新增五家_Yahoo基本面快照.md"),
     ("FRED DGS10", "美國 10 年期公債殖利率 5.10%", "Verified", "2026-11-12", "fred.stlouisfed.org/series/DGS10"),

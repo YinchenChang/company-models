@@ -1,4 +1,4 @@
-# vrt — Vertiv（VRT）個股模型 v0.1.1（2026-11-21）
+# vrt — Vertiv（VRT）個股模型 v0.1.2（2026-12-04）
 
 AI 供應鏈：電源與散熱（機房設施端）。命題＝Vertiv 資料中心設施營收＝Wattonomics 機房設施市場（機櫃外配電、UPS、冷卻）× Vertiv 份額。單位：十億美元、EPS 美元（GAAP 稀釋）；會計年度＝日曆年。
 
@@ -7,7 +7,7 @@ AI 供應鏈：電源與散熱（機房設施端）。命題＝Vertiv 資料中�
 - `sens_vrt.py`、`sens.json`：業務主因敏感度快照（整本重建；In 頁改動後重跑，否則 Sens 頁模型狀態為 STALE）。
 - `rowmap.json`、`gen_html_json.py`、`html.json`：HTML 設定（html.json 由產生器寫，勿手改）。
 - `segments.json`：分部宣告（官方分部＝地區；產品線拆分為本模型推導子列）。
-- `dist/`：xlsx（LibreOffice 重算）與 html，各一個（檔名日期 20261121）。
+- `dist/`：xlsx（LibreOffice 重算）與 html，各一個（檔名日期 20261204）。
 
 ## 產業變數
 機房設施市場讀 Wattonomics v0.3.6 快照（`wattonomics/data/wattonomics_snapshot_v0.3.6.json`，names `WIF_Spend_fac_dist／ups／cool／gen／sum_<年>`，sha256 acb92d6f…）。邊界：機櫃內（PSU、電源櫃、冷板、機櫃內歧管、BBU）屬 IT 端（台達電），不計入；機櫃外（UPS、配電、CDU、冷水機、CRAH、發電機組）屬設施端。Vertiv 可及市場＝配電＋UPS＋冷卻（CDU 歸冷卻；發電機組不計）。Vertiv 份額為 Derived（資料中心設施產品營收 ÷ 可及市場），區間進 Sens。不讀 Siliconomics（其電源與散熱為機櫃內口徑）。
@@ -43,6 +43,13 @@ Wattonomics：設施市場官方上下情境；2030–2032 設施端更換與服
 ## 主串處理（2026-11-17）
 - Coord／alt 讀數：不適用（電力與機房範圍定案 2026-11-17）：機房設施供應商只讀 Wattonomics 廠房拆分，該數字只有 Wattonomics 一個權威層、沒有 Siliconomics 側的另一讀數，三層協調 C4 兩讀數不適用；與 Wattonomics 的差異走對帳單。 CI 建檔目標已由主串加入（2026-11-17）。
 - 相對倍數調整以 `RMX.add_block` 直接接入（own＝VRT、同業 ETN／SU.PA／2308.TW）；universe.csv 補齊後可改用 `RMX.apply`。
+
+## v0.1.2（2026-12-04）：改讀 Wattonomics v0.3.9、租賃補流動部分、債務改本金
+- 來源：Gemini 個股滾動稽核 G-A01；AI供應鏈 12-03 以公司原文重做成立；Andy 2026-12-04 確認取數口徑，見 `docs/plan/個股DCF標準規格.md` 第 3a 節（第 11 批 A01-vrt-01、02）。
+- Wattonomics 快照 v0.3.6 → v0.3.9：可及市場（配電＋UPS＋冷卻）2025 年 47.06 → 49.66、2027 年 132.60 → 133.52、2028 年 152.42 → 153.25（十億美元）；2026、2029 年不變。v0.3.7–v0.3.9 升版時本模型沒有同輪重建，CI 已加 `check_upstream_snapshot.py` 防再發。
+- 租賃負債 0.3397 → 0.4284：補計流動部分 88.7 百萬美元（3Q26 10-Q 應計費用及其他負債明細；新聞稿未列）。
+- 債務 2.9285 → 2.9552：帳面改本金（加回未攤銷折價與發行成本 26.7 百萬美元）。
+- 結果：加權目標價 120.21 → 120.40 美元（DCF 81.34 → 80.94），現價 166.24（2026-11-20 收盤），上檔空間 −27.7% → −27.6%，放空不變。Sens 快照已重跑（CURRENT）。
 
 ## 檢查結果（2026-11-21，v0.1.1）
 check_company_html、check_layout_v13 --xlsx、check_sens_coverage --require-keycol、check_governance --html、baseline_coordination（0 項不符）、check_segments、check_cached_values 皆通過；xlsx 無錯誤值。

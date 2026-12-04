@@ -455,7 +455,7 @@ def coord_c0(wb, SIL, T_):
     u_v = src_in("u_tpu_26")
     rows = [
         ("產業顆數：Google TPU、其他 ASIC 2026–2028（u_tpu_*、u_oth_*；2029 成長 g29_*）", "Siliconomics 轉自市場層 markets/memory", vtxt, "XPU 顆數 × Broadcom 份額 → XPU 營收", "見 In 頁 A 節；Siliconomics SIF_UnitsPlat_tpu／_oth"),
-        ("基準顆數係數 CY2028 ×0.80、CY2029 ×0.710（um28_B、um29_B；情境 B）", "Siliconomics", vtxt, "情境 B 顆數＝原始顆數 × 係數（SIF_UnitsCoef_Base）", "0.80／0.710"),
+        ("基準顆數係數 CY2028、CY2029（um28_B、um29_B；情境 B；現值見右欄）", "Siliconomics", vtxt, "情境 B 顆數＝原始顆數 × 係數（SIF_UnitsCoef_Base）", '=TEXT(um28_B,"0.000")&"／"&TEXT(um29_B,"0.000")'),
         ("Broadcom 份額、核心售價、HBM 代購比例（sh_*、core_*、f_hbm）", "Siliconomics", vtxt, "XPU 營收的份額、單價輸入（本專案為權威，規則第 13 條）", "In 頁 B 節"),
         ("對帳中旗標與另一側讀數比值（SIF_RecoFlag、SIF_DeployGW_AltRatio_<年>）", "Siliconomics", vtxt, "Coord 頁 A–E 節：兩讀數目標價（tools/coord）", "CY2027–CY2029＝對帳中"),
         ("AI 網通營收（net_26–net_29；Broadcom 歸屬）", "市場層 markets/network", net_v, "AI 網通營收（再以 k_n 校準到 FY2026 推估）", "In 頁 D 節"),

@@ -15,23 +15,23 @@ AI 加速器（GPU）與整櫃系統的最大供應商，靠「加速器顆數 �
 
 ## 公司在做什麼
 - 賣 AI 運算晶片（GPU，圖形處理器，現在主要用來訓練與執行 AI 模型）與整櫃伺服器系統，客戶是雲端業者、AI 實驗室與企業 [外部・未經本專案檢核]。
-- 產品世代：Blackwell（B200／B300）、Rubin、Rubin Ultra；本專案以各世代顆數建模 [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!A6:A9]。
+- 產品世代：Blackwell（B200／B300）、Rubin、Rubin Ultra；本專案以各世代顆數建模 [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!A6:A9]。
 - 網通（把成千上萬顆 GPU 連起來的交換器、網卡、NVLink）約占資料中心營收兩成：FY2027 Q1 運算 US$60.4B、網通 US$14.8B [本專案：先驗比對_NVDA_20261023.md 資料表、N3]。
-- 公司自 FY2027 Q1 起只揭露 Data Center 與 Edge Computing 兩個平台 [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Q!M6]。
+- 公司自 FY2027 Q1 起只揭露 Data Center 與 Edge Computing 兩個平台 [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!M6]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| Data Center | GPU、整櫃系統、網通 | 89.7%（US$193.7B ÷ 215.9B） | FY2026 | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Q!F5、Q!F4，占比為換算] |
-| Edge Computing | 舊 Gaming＋ProViz＋Auto＋OEM 合計 | 10.3%（US$22.2B） | FY2026 | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Q!F6] |
+| Data Center | GPU、整櫃系統、網通 | 89.7%（US$193.7B ÷ 215.9B） | FY2026 | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!F5、Q!F4，占比為換算] |
+| Edge Computing | 舊 Gaming＋ProViz＋Auto＋OEM 合計 | 10.3%（US$22.2B） | FY2026 | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!F6] |
 | 合計 | — | 100% | FY2026 | — |
 
-- FY2027 Q2 單季 Data Center 占比升到 92.5%（89.0 ÷ 96.2）[本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Q!H5、Q!H4，換算]。
+- FY2027 Q2 單季 Data Center 占比升到 92.5%（89.0 ÷ 96.2）[本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!H5、Q!H4，換算]。
 - 毛利率：FY2026 71.1%；FY2027 錨點 73.9% [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!F9、Q!K9]。
 - 資料中心內運算與網通的全年拆分：本專案未建立（README 記為未找到）。
 
 ## 市場定位與產業位置
-- 本專案推算 CY2027 加速器**金額份額** NVIDIA 72.8%，但**顆數份額**只有 30.5%：ASIC 每顆便宜很多 [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D32、Units!D26]。
+- 本專案推算 CY2027 加速器**金額份額** NVIDIA 72.8%，但**顆數份額**只有 30.5%：ASIC 每顆便宜很多 [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32、Units!D26]。
 - 同一題 Broadcom 模型現算出 75.1%，與本模型一致 [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Recon!C24]；先驗比對推導區間 75–82% [本專案：先驗比對_NVDA_20261023.md N5a]。
 - 上游依賴：台積電（晶圓、CoWoS 封裝）與 HBM（高頻寬記憶體）；本專案台積電模型判斷 2027 年 HBM 比 CoWoS 先卡 [本專案：tsmc/README.md 主要結果]。
 - 中國：公司 FY2027 Q3 指引假設中國資料中心運算營收為 0 [本專案：nvidia/README.md 驅動因子]。
@@ -48,10 +48,10 @@ AI 加速器（GPU）與整櫃系統的最大供應商，靠「加速器顆數 �
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| Google TPU（Broadcom 設計） | 自研 AI 晶片 | CY2027 金額份額 10.8% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D34] |
-| AMD Instinct | GPU | CY2027 金額份額 7.3% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D33] |
-| AWS Trainium | 自研 AI 晶片 | CY2027 金額份額 3.3% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D35] |
-| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 5.9% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D36] |
+| Google TPU（Broadcom 設計） | 自研 AI 晶片 | CY2027 金額份額 10.8% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D34] |
+| AMD Instinct | GPU | CY2027 金額份額 7.3% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D33] |
+| AWS Trainium | 自研 AI 晶片 | CY2027 金額份額 3.3% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D35] |
+| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 5.9% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D36] |
 
 - ASIC 顆數 2027 年已過半（JPMorgan 54%），但金額只占約 14–19% [本專案：先驗比對_NVDA_20261023.md N5b]。
 - 本專案市場層 NVIDIA 顆數 CY2027 到 CY2028 持平（9.7M→9.5M）[本專案：先驗比對_NVDA_20261023.md 資料表]。
