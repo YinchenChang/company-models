@@ -89,10 +89,6 @@ th{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;c
 details.more{font-size:.85rem} details.more td:first-child{min-width:10em} details.more summary{cursor:pointer;color:var(--muted);font-weight:500}
 /* 趨勢帶（v1.1）：一張圖一列，與 .wrap 內容欄同寬（.wrap 的格線子項，不另設寬度）；底色跟頁面主題（--panel），不另用 prefers-color-scheme */
 #trend-band{min-width:0;max-width:none;margin:0;padding:0;--tb-line:var(--rule);--tb-mut:var(--muted)}
-/* 軸單位文字靠外對齊，超出 viewBox 的部分要看得到；堆疊柱內的數字改用頁面文字色加底色描邊（基準柱是淡色，白字看不清） */
-#trend-band svg{overflow:visible}
-#trend-band .tb-val.tb-in{fill:var(--ink);stroke:var(--panel);stroke-width:3px}
-@media (max-width:720px){#trend-band .tb-sum{font-size:13px}}
 #trend-band h2{font-family:var(--f-display);font-size:1.55rem}
 #trend-band h3{font-family:var(--f-body);font-weight:700;letter-spacing:0}
 footer{display:grid;gap:6px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}

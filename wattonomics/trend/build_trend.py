@@ -221,6 +221,7 @@ W3_PATH_LAB = {"25Q1", "26Q4", "27Q4"}      # W3 模型路徑：同年四季同�
 SUMMARY_MAX = 120
 # 摘要裡不是 Trend 點值的數字，逐一列出依據（build 內另有斷言）
 SUMMARY_OTHER = {"W2": {"11": "家數；Gap!A659「11 家代表玩家」"}}
+SUMMARY_BASE_NAMES = {"W2": ["WIF_Gap_OpenCash"]}  # 摘要引用的基準具名範圍（顯示值）
 
 
 def build() -> tuple[dict, list[dict], list[dict], list[str]]:
@@ -303,13 +304,68 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
                      f"分母含主路徑年新增與覆蓋缺口，門檻 50%）。")
         elif y > 2030:
             extra = "該年沒有證據比例（WIF_Evidence 只量到 2030），屬外推。"
-        add_name("W1", "年新增（主路徑，毛額）", y, f"WIF_MktGW_Add_{y}", "IT GW", note=extra + "毛額，未扣汰換。" + n_w1,
+        add_name("W1", "年新增（主路徑，毛額）", y, f"WIF_MktGW_Add_{y}", "IT GW／年", note=extra + "毛額，未扣汰換；不含新納入存量。" + n_w1,
                  axis="左", draw="柱", lab="是")
+    # 新納入存量（Deploy 第 6 列）：進年底線、不進年新增，所以該年年底線的增量大於柱。圖說列出有值的年份，對基準斷言
+    if str(B.cell("Deploy", "A6")).strip() != "新納入存量" or [B.cell("Deploy", f"{c}3") for c in "EFGHIJKLM"] != [str(y) for y in range(2024, 2033)]:
+        raise SystemExit("停止：Deploy 第 6 列已不是「新納入存量」或年份欄位移動，請更新 W1 圖說")
+    newin = {y: B.cell("Deploy", f"{c}6") for y, c in zip(range(2024, 2033), "EFGHIJKLM")}
+    if not (newin[2024] > 0 and newin[2025] > 0 and all(newin[y] == 0 for y in range(2026, 2033))):
+        raise SystemExit("停止：Deploy 新納入存量有值的年份已非 2024、2025，請更新 W1 圖說")
+    ye_, ad_ = (lambda y: next(p["值"] for p in pts if p["圖號"] == "W1" and p["序列"] == "年底上線（主路徑）" and p["期間"] == str(y))), \
+               (lambda y: next(p["值"] for p in pts if p["圖號"] == "W1" and p["序列"] == "年新增（主路徑，毛額）" and p["期間"] == str(y)))
+    if not same(ye_(2025) - ye_(2024), ad_(2025) + newin[2025]):
+        raise SystemExit("停止：2025 年底線增量 ≠ 年新增 ＋ 新納入存量，請更新 W1 圖說")
     w1_read = next(p for p in pts if p["圖號"] == "W1" and p["序列"] == "年底上線（主路徑）" and p["期間"] == "2026")
 
     # ── W2 資金缺口（A）──────────────────────────────────
-    n_w2 = ("11 家代表玩家（不含中國）；公式推得。承重輸入：每 GW 建置成本（Tokenomics）、廠房提前入帳 lag_bldg〔Assumed 12／18／24 月〕、"
-            "AI 占比 ai_sh〔Assumed〕、各家個股模型基準情境的營業現金流〔Derived〕。活頁簿沒有這幾列輸出層的低／高值（敏感度另由 tools/gap_sensitivity.py 重算），未畫區間。")
+    # 承重輸入（核對後改準）：現行主讀法下，七家的需要合計＝CapexGW 曆年資本支出（採用來源 2026–2030 皆 Y9＝個股模型基準），
+    # AI 段＝CapexGW 曆年 AI 資本支出（＝資本支出 × AI 占比），非 AI 段＝兩者相減；不是 GW × 每 GW 成本。以下逐家斷言。
+    SEVEN = [("Microsoft", "msft", 80, 76, 18), ("Alphabet", "googl", 135, 131, 50), ("Amazon", "amzn", 190, 186, 82), ("Meta", "meta", 245, 241, 114),
+             ("Oracle", "orcl", 305, 301, 146), ("CoreWeave", "crwv", 366, 362, 178), ("Nebius", "nbis", 426, 422, 210)]
+    for comp, key, r_need, r_ai, r_cy in SEVEN:
+        if (B.cell("Gap", f"B{r_need}"), B.cell("Gap", f"B{r_ai}"), B.cell("CapexGW", f"B{r_cy}"), B.cell("CapexGW", f"B{r_cy + 3}"),
+                B.cell("CapexGW", f"B{r_cy - 4}")) != (f"{key}_need", f"{key}_ai", f"{key}_cy", f"{key}_ai", f"{key}_insrc"):
+            raise SystemExit(f"停止：{comp} 在 Gap／CapexGW 的列位已變，請重看 W2 承重輸入")
+        for c in "GHIJK":  # 2026–2030
+            if B.cell("CapexGW", f"{c}{r_cy - 4}") != "Y9" or not same(B.cell("Gap", f"{c}{r_need}"), B.cell("CapexGW", f"{c}{r_cy}")) \
+                    or not same(B.cell("Gap", f"{c}{r_ai}"), B.cell("CapexGW", f"{c}{r_cy + 3}")):
+                raise SystemExit(f"停止：{comp} 2026–2030 的需要合計已不等於 CapexGW 曆年資本支出（或採用來源非 Y9），請更新 W2 備註與圖說")
+    # AI 占比：五家用 ai_sh、Amazon 用 ai_amzn、Oracle 用個股模型 AI ÷ 資本支出合計（CapexGW <玩家>_aish 列的公式）
+    BF = openpyxl.load_workbook(os.path.join(ROOT, brel)).__getitem__("CapexGW")
+    for comp, key, _, _, r_cy in SEVEN:
+        fml = str(BF[f"H{r_cy + 1}"].value)
+        want = "=ai_amzn" if key == "amzn" else ("=ai_sh" if key != "orcl" else None)
+        if B.cell("CapexGW", f"B{r_cy + 1}") != f"{key}_aish" or (want and fml != want) or (key == "orcl" and "In!L191/In!L193" not in fml):
+            raise SystemExit(f"停止：{comp} 的 AI 占比來源（CapexGW!H{r_cy + 1}＝{fml}）已變，請更新 W2 備註與圖說")
+    par = {}
+    for k_, r_ in (("ai_sh", 13), ("ai_amzn", 14)):
+        if B.cell("In", f"A{r_}") != k_:
+            raise SystemExit(f"停止：In 第 {r_} 列已不是 {k_}")
+        par[k_] = (B.cell("In", f"E{r_}"), B.cell("In", f"H{r_}"), B.cell("In", f"I{r_}"), B.cell("In", f"J{r_}"))
+    if par["ai_sh"][0] != "Assumed" or par["ai_amzn"][0] != "Derived":
+        raise SystemExit("停止：ai_sh／ai_amzn 的標記已變，請更新 W2 備註與圖說")
+    ai_txt = (f"AI 占比：Microsoft、Alphabet、Meta、CoreWeave、Nebius 用 ai_sh〔{par['ai_sh'][0]} {fmt(par['ai_sh'][1])}／{fmt(par['ai_sh'][2])}／{fmt(par['ai_sh'][3])}〕，"
+              f"Amazon 用 ai_amzn〔{par['ai_amzn'][0]} {fmt(par['ai_amzn'][1])}／{fmt(par['ai_amzn'][2])}／{fmt(par['ai_amzn'][3])}〕，"
+              "Oracle 用個股模型的 AI ÷ 資本支出合計（CapexGW 第 147 列）")
+    # 模型公司：OpenAI、Anthropic 的資本支出兩段皆 0（擁有者口徑），但營業現金流計入 11 家合計
+    mco = {}
+    for key in ("oai", "ant"):
+        for y in range(2026, 2031):
+            if nm(f"WIF_Gap_Player_{key}_{y}_CapexAI")[0] != 0 or nm(f"WIF_Gap_Player_{key}_{y}_CapexNonAI")[0] != 0:
+                raise SystemExit(f"停止：{key} {y} 年的資本支出已非 0，請更新 W2 摘要、備註與圖說")
+            mco[key, y] = nm(f"WIF_Gap_Player_{key}_{y}_OCF")[0]
+            if not is_num(mco[key, y]):
+                raise SystemExit(f"停止：{key} {y} 年沒有營業現金流模型值")
+    if not all(mco["oai", y] < 0 for y in range(2026, 2031)):
+        raise SystemExit("停止：OpenAI 2026–2030 營業現金流已非各年為負，請更新 W2 摘要")
+    def mco_line(y):
+        return (f"其中模型公司的營業現金流：OpenAI {fmt(mco['oai', y])}（WIF_Gap_Player_oai_{y}_OCF）、Anthropic {fmt(mco['ant', y])}（WIF_Gap_Player_ant_{y}_OCF）；"
+                "兩家在「需要的錢」兩段都是 0（資料中心記在擁有者帳上）。")
+    n_w2 = ("11 家代表玩家（不含中國）；公式推得。承重輸入：Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius 七家的需要合計＝CapexGW 曆年資本支出"
+            "（採用來源 2026–2030 皆 Y9＝各家個股模型基準：公司指引加模型假設）；SpaceX／xAI＝個股模型的 AI 與非 AI 資本支出；WhiteFiber 只有 AI；OpenAI、Anthropic 為 0。"
+            "各家營業現金流取個股模型基準情境〔Derived〕。" + ai_txt + "；AI 占比只決定 AI／非 AI 兩段怎麼分，不改變合計。"
+            "活頁簿沒有這幾列輸出層的低／高值（敏感度另由 tools/gap_sensitivity.py 重算），未畫區間。")
     w2v = {}
     # 「需要的錢」拆成 AI 與非 AI 兩段堆疊柱（Andy 2026-12-04）。活頁簿 Gap 第 709 列：需要合計＝需要①（第 708 列，11 家 AI 資料中心
     # 資本支出）＋需要②（第 703 列＝第 671 列，11 家非 AI 資本支出）。兩段同為 11 家、同為曆年、同一張表的恆等式，所以可以堆疊。
@@ -325,8 +381,7 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
     for y in range(2026, 2031):
         if nm(f"WIF_Gap_NonAIZeroCells_{y}")[0] != 3 or nm(f"WIF_Gap_NonAIFallbackCells_{y}")[0] != 0:
             raise SystemExit("停止：非 AI 以 0 計或以占比替代的格數已變，請更新 W2 備註與圖說")
-    n_split = ("非 AI 的口徑：Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius 七家＝全公司曆年資本支出 − AI（AI 占比 ai_sh〔Assumed〕決定兩段怎麼分，"
-               "不影響合計）；SpaceX／xAI 取個股模型值；WhiteFiber、OpenAI、Anthropic 無模型值、以 0 計。")
+    n_split = "非 AI 的口徑：七家＝CapexGW 曆年資本支出 − AI；SpaceX／xAI 取個股模型值；WhiteFiber、OpenAI、Anthropic 無模型值、以 0 計。"
     for y in range(2026, 2031):
         w2v["need", y], _ = nm(f"WIF_Gap_Need_A_D0_{y}")
         w2v["own", y], _ = nm(f"WIF_Gap_NeedOwn_A_D0_{y}")
@@ -340,17 +395,18 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
         add_name("W2", "需要的錢：AI 資料中心", y, f"WIF_Gap_NeedOwn_A_D0_{y}", "US$B", note=split_line(y) + n_split + n_w2,
                  axis="左", draw="堆疊柱", lab="是")
     for y in range(2026, 2031):
-        w2v["ocf", y] = add_name("W2", "營業現金流", y, f"WIF_Gap_OCF_{y}", "US$B", note="不扣股票買回與股利。" + n_w2, axis="左", draw="線")
+        w2v["ocf", y] = add_name("W2", "營業現金流", y, f"WIF_Gap_OCF_{y}", "US$B", note="11 家全公司合計，不扣股票買回與股利。" + mco_line(y) + n_w2, axis="左", draw="線")
     for y in range(2026, 2031):
         fl = nm(f"WIF_Gap_FinLeaseSrc_{y}")[0]
         w2v["short", y] = add_name("W2", "當年尚需新融資", y, f"WIF_Gap_Short_A_D0_{y}", "US$B",
-                                   note=f"＝需要的錢 − 營業現金流 − 推得融資租賃（WIF_Gap_FinLeaseSrc_{y}＝{fmt(fl)}，圖上未畫）；負值＝當年營業現金流有餘。" + n_w2,
+                                   note=f"＝需要的錢 − 營業現金流 − 推得融資租賃（WIF_Gap_FinLeaseSrc_{y}＝{fmt(fl)}，圖上未畫）；負值＝當年營業現金流有餘。" + mco_line(y) + n_w2,
                                    axis="右", draw="線", lab=("是" if y == W2_LINE_LAB_YEAR["當年尚需新融資"] else ""))
         if not same(w2v["short", y], w2v["need", y] - w2v["ocf", y] - fl):  # 圖說寫的恆等式須成立
             raise SystemExit(f"停止：{y} 年 尚需新融資 ≠ 需要 − 營業現金流 − 推得融資租賃，請更新 W2 圖說")
+    opencash = nm("WIF_Gap_OpenCash")[0]
     for y in range(2026, 2031):
-        add_name("W2", "累計尚未安排", y, f"WIF_Gap_CumUnarranged_A_D0_{y}", "US$B",
-                 note="＝2026 起累計尚需新融資 − 期初現金（WIF_Gap_OpenCash）；已簽未起租租賃與表外合資承諾不作來源。" + n_w2,
+        w2v["cum", y] = add_name("W2", "累計尚未安排", y, f"WIF_Gap_CumUnarranged_A_D0_{y}", "US$B",
+                 note=f"＝2026 起累計尚需新融資 − 期初現金（WIF_Gap_OpenCash＝{fmt(opencash)}）；已簽未起租租賃與表外合資承諾不作來源。" + n_w2,
                  axis="右", draw="線", lab=("是" if y == W2_LINE_LAB_YEAR["累計尚未安排"] else ""))
     for y in range(2026, 2031):  # 排在最後：前四個序列的顏色與 v1.0 相同（藍、橘、綠、紫），堆疊順序仍是 AI 在下、非 AI 在上
         add_name("W2", "需要的錢：非 AI 資本支出", y, f"WIF_Gap_NonAI_{y}", "US$B", note=split_line(y) + n_split + n_w2,
@@ -363,6 +419,8 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
     if not (all(w2v["short", y] > 0 and w2v["need", y] > w2v["ocf", y] for y in (2026, 2027, 2028))
             and all(w2v["short", y] < 0 and w2v["need", y] < w2v["ocf", y] for y in (2029, 2030))):
         raise SystemExit("停止：W2 摘要的走勢描述（2026–2028 不足、2029 起有餘）與基準不符，請更新摘要")
+    if not (w2v["cum", 2026] < 0 and same(w2v["cum", 2026], w2v["short", 2026] - opencash)):
+        raise SystemExit("停止：2026 年累計尚未安排已非負值、或 ≠ 當年尚需新融資 − 期初現金，請更新 W2 摘要")
     for y in (2024, 2025):  # 圖說寫「2024–2025 有 7、5 家沒有營業現金流模型值」，須與基準相符
         if nm(f"WIF_Gap_OCFMissing_{y}")[0] != {2024: 7, 2025: 5}[y]:
             raise SystemExit("停止：WIF_Gap_OCFMissing 與 W2 圖說不符，請更新圖說")
@@ -503,7 +561,7 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
                 kind, tag = "實績", "Derived"
                 why = "分子各列為公司財報值（Verified）與由同一份財報換算的值（Derived）。"
             w4kind[(comp, y)] = (kind, tag)
-            add("W4", comp, y, y, v, "比", kind, tag, src, axis="左", draw="線", note=
+            add("W4", comp, y, y, v, "倍", kind, tag, src, axis="左", draw="線", note=
                 f"期間＝{plabel}（Funding!D{fr}）。【總額】外部資金 {fmt(total)}（Funding!AL{fr}）÷ 同期資本支出，可大於 1。{why}"
                 "分子組成（FundRaw 採用列）：" + "；".join(parts) + "。" + den_txt + "。")
     for comp, _ in PLAYERS_W4:  # 每家只標最新一點
@@ -534,27 +592,31 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
     ye = {y: pt("W1", "年底上線（主路徑）", y)["值"] for y in range(2024, 2033)}
     if not all(ye[y] < ye[y + 1] for y in range(2024, 2032)):
         raise SystemExit("停止：W1 主路徑年底上線已非逐年增加，請更新摘要")
-    s_w1 = (f"柱是每年新增的 AI 算力，線是年底累計上線。主路徑 2026 年底 {v('W1', '年底上線（主路徑）', 2026)}、2030 年 {v('W1', '年底上線（主路徑）', 2030)} GW；"
-            f"只算站點證據是 {v('W1', '年底上線（只計站點證據）', 2030)} GW。都是推算，不是實績。")
-    s_w2 = (f"柱是 11 家業者每年要花的錢，橘線是營業現金流。2026–2028 年錢不夠，累計缺口 2028 年最高 {v('W2', '累計尚未安排', 2028)} US$B，"
-            "之後現金流超過支出。全是模型推算。")
+    s_w1 = (f"柱是每年新增的 AI 算力，線是年底累計上線。主路徑 2026 年底 {v('W1', '年底上線（主路徑）', 2026)}、2030 年底 {v('W1', '年底上線（主路徑）', 2030)} GW；"
+            f"只算站點證據，2030 年底是 {v('W1', '年底上線（只計站點證據）', 2030)} GW。都是推算，不是實績。")
+    s_w2 = ("柱是 11 家業者的資本支出；橘線是營業現金流，含 OpenAI、Anthropic（OpenAI 各年為負）。"
+            f"當年尚需新融資 2026–2028 年為正、2029 年起轉負；累計已扣期初現金 {fmt(opencash)}，2026 年為負、2028 年最高 {v('W2', '累計尚未安排', 2028)} US$B。全為模型推算。")
     act = [p for p in pts if p["圖號"] == "W3" and p["性質"] == "實績"]
-    if not (all(a_["值"] < b_["值"] for a_, b_ in zip(act[1:], act[2:])) and act[-1]["期間"] == "26Q3" and act[-1] is w3_read):
-        raise SystemExit("停止：W3 實績已非自 2025Q1 起逐季增加、或最新一季不是 2026Q3，請更新摘要")
-    s_w3 = ("柱是四家大廠每季資本支出實績，2025 年起逐季上升；虛線是模型路徑。實績高於路徑＝模型低估支出與資金需求，無關好壞。"
+    if not (act[0]["期間"] == "24Q4" and act[1]["值"] < act[0]["值"] and all(a_["值"] < b_["值"] for a_, b_ in zip(act[1:], act[2:]))
+            and act[-1]["期間"] == "26Q3" and act[-1] is w3_read):
+        raise SystemExit("停止：W3 實績已非「2025Q1 低於 2024Q4、2025Q2 起逐季增加」、或最新一季不是 2026Q3，請更新摘要")
+    s_w3 = ("柱是四家大廠每季資本支出實績，2025Q2 起逐季上升；虛線是模型路徑。實績高於路徑＝模型低估支出與資金需求，無關好壞。"
             "2026Q3 以前兩者同源，不算驗證。")
     r4 = {c: (pt("W4", c, 2025)["值"], pt("W4", c, 2026)["值"]) for c in ("Microsoft", "Alphabet", "Amazon", "Meta", "CoreWeave")}
     if not (all(r4[c][1] > r4[c][0] for c in ("Alphabet", "Amazon", "CoreWeave")) and all(r4[c][1] < r4[c][0] for c in ("Microsoft", "Meta"))):
         raise SystemExit("停止：W4 各家 2025 → 2026 的升降方向已變，請更新摘要")
     s_w4 = ("各家對外籌的錢除以同期資本支出。2026 年 Alphabet、Amazon、CoreWeave 升高，Microsoft、Meta 下降。"
             "各家期間不一；空心點含未核實來源。")
+    if "g_lt 收斂假設" not in str(B.cell("Deploy", "N25")) or "不是證據" not in str(B.cell("Deploy", "N25")):
+        raise SystemExit("停止：Deploy!N25 已沒有「g_lt 收斂假設……不是證據」的註記，請更新 W5 圖說")
     it = {y: pt("W5", "IT 設備", y)["值"] for y in range(2024, 2033)}
     tot5 = {y: sum(pt("W5", s_, y)["值"] for s_ in ("IT 設備", "廠房", "自建發電")) for y in range(2024, 2033)}
-    if not (all(tot5[y] < tot5[y + 1] for y in range(2024, 2030)) and tot5[2030] > tot5[2031] > tot5[2032]
+    if not (all(tot5[y] < tot5[y + 1] for y in range(2024, 2028)) and max(tot5[y] for y in (2028, 2029, 2030)) < 1.02 * min(tot5[y] for y in (2028, 2029, 2030))
+            and min(tot5[y] for y in (2028, 2029, 2030)) > tot5[2031] > tot5[2032]
             and all(it[y] > pt("W5", "廠房", y)["值"] > pt("W5", "自建發電", y)["值"] for y in range(2024, 2033))):
-        raise SystemExit("停止：W5 的走勢（升到 2030 年後下降；IT 設備最大）已變，請更新摘要")
+        raise SystemExit("停止：W5 的走勢（升到 2028 年、2028–2030 相差 2% 以內、2031 年起下降；IT 設備最大）已變，請更新摘要")
     s_w5 = (f"每根柱是全市場一年蓋 AI 資料中心的金額，IT 設備最大，2026 年 {v('W5', 'IT 設備', 2026)} US$B。"
-            "合計升到 2030 年後下降。全是模型推算，2024–2025 也不是實績。")
+            "合計 2028–2030 年大致持平，2031 年起下降。全是模型推算，2024–2025 也不是實績。")
 
     charts = [
         {"圖號": "W1", "標題": "全市場上線了多少 AI 算力？", "原理類別": "P", "屬性": "最重要", "圖型": "line", "單位": "IT GW／年", "右軸單位": "IT GW",
@@ -562,33 +624,43 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
          "圖說": "柱（左軸）＝主路徑年新增 IT GW（毛額）；兩條線（右軸）＝年底累計上線。"
                 "兩條年底線的差距：2026–2029 年是由資本支出推得、還沒有站點證據的量；2030–2032 年來自成長率收斂假設 g_lt（Assumed）。"
                 "證據比例 2026 年高於 50% 門檻、2027–2028 年區間跨門檻；2029 年以後約兩成、2031 年後未量測，虛線是外推，承重輸入為假設、未畫區間。"
-                "2024–2025 也不是公司公布的實績。",
+                "2024–2025 也不是公司公布的實績。"
+                f"2024、2025 年年底線的增量大於柱：差額是「新納入存量」（Deploy 第 6 列；2024 年 {fmt(newin[2024])}、2025 年 {fmt(newin[2025])} IT GW，其餘年份為 0），"
+                "是既有但當年才納入統計的容量，計入年底線、不計入年新增。",
          "內頁錨點": "#h1s"},
         {"圖號": "W2", "標題": "蓋資料中心的錢夠不夠？", "原理類別": "A", "屬性": "最重要", "圖型": "line", "單位": "US$B", "右軸單位": "US$B",
          "讀數": f"{fmt(w2_read['值'])} US$B", "讀數說明": "2028 年底累計尚未安排（最高點；該年狀態未定）", "摘要": s_w2, "資料至": asof_base,
-         "圖說": "11 家代表玩家當一間公司。堆疊柱（左軸）＝需要的錢，下段是 AI 資料中心資本支出、上段是非 AI 資本支出，兩段相加＝需要合計（滑鼠停在柱上可看合計與來源）；"
-                "非 AI 一段：七家＝全公司資本支出 − AI（AI 占比是假設，只影響兩段怎麼分），SpaceX／xAI 取個股模型值，WhiteFiber、OpenAI、Anthropic 無模型值、以 0 計。"
-                "橘線（左軸）＝營業現金流。綠線、紫線用右軸：當年尚需新融資＝需要的錢 − 營業現金流 − 推得融資租賃（圖上未畫，所以柱頂減橘線會略大於它）；"
-                "累計線已扣期初現金，轉負表示現金流補得回來。左右軸刻度不同，右軸的 0 不在圖底。全為模型推得，承重輸入是假設、未畫區間；"
+         "圖說": "11 家代表玩家當一間公司。堆疊柱（左軸）＝需要的錢（資本支出），下段是 AI 資料中心、上段是非 AI，柱頂數字是兩段合計。"
+                "七家（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius）的合計取自各家個股模型的資本支出路徑（公司指引加模型假設），不是 GW × 每 GW 成本；"
+                + ai_txt + "。兩段怎麼分依賴這些 AI 占比（方括號內是輸入的低／基準／高，是輸入的區間、不是兩段金額的區間），合計不受影響。"
+                "SpaceX／xAI 取個股模型值；WhiteFiber 的非 AI 為 0；OpenAI、Anthropic 兩段都是 0（資料中心記在擁有者帳上）。"
+                "橘線（左軸）＝11 家營業現金流，含 OpenAI、Anthropic：所以柱與橘線的差距不只是蓋資料中心的錢超過現金流，也含模型公司的營運現金流。"
+                "兩家 2026–2030 年營業現金流（US$B；WIF_Gap_Player_oai_<年>_OCF、WIF_Gap_Player_ant_<年>_OCF）：OpenAI "
+                + "、".join(fmt(mco["oai", y]) for y in range(2026, 2031)) + "；Anthropic " + "、".join(fmt(mco["ant", y]) for y in range(2026, 2031)) + "。"
+                "綠線、紫線用右軸。綠線＝當年尚需新融資＝需要的錢 − 營業現金流 − 推得融資租賃（圖上未畫，所以柱頂減橘線會略大於它）：2026–2028 年為正、2029–2030 年為負（資料只到 2030 年）。"
+                f"紫線＝累計尚未安排＝2026 年起累計的當年尚需新融資 − 期初現金 {fmt(opencash)}（WIF_Gap_OpenCash）：所以 2026 年為負、2028 年最高，之後回落。"
+                "左右軸刻度不同，右軸的 0 不在圖底。全為模型推得，承重輸入是指引與假設、未畫區間；"
                 "2024–2025 年分別有 7、5 家沒有營業現金流模型值，不放進本圖（見內頁）。",
          "內頁錨點": "#gapSec"},
         {"圖號": "W3", "標題": "大廠每季實際資本支出，和模型路徑差多少？", "原理類別": "A", "屬性": "最需追蹤", "圖型": "line", "單位": U3, "右軸單位": "",
          "讀數": f"{fmt(w3_read['值'])} {U3}", "讀數說明": "2026Q3 四家合計實績", "摘要": s_w3, "資料至": "2026-09",
          "圖說": "柱＝Microsoft、Alphabet、Amazon、Meta 單季資本支出合計（全公司，不只 AI）；虛線＝Wattonomics 曆年路徑平均分到四季（每年只標一個數字），只能比水準、不能比季節。"
                 "實際高於路徑，代表模型低估了支出與隨之而來的資金需求；低於路徑則相反。兩種情況都只是模型要不要修正的訊號，不代表好或壞。"
-                "2025 年以前兩者的差距來自 Microsoft 口徑差（實績含融資租賃，路徑的 2024、2025 財年值是現金口徑），不是資本支出超出路徑；其餘三家 2025 年實績與路徑同值，相符不算驗證。"
+                "單季的差距主要來自「年度值 ÷ 4」不含季節性：路徑同年四季同值，實績則逐季走高。"
+                "2025 全年合計，實績高於路徑的部分來自 Microsoft 口徑差（實績含融資租賃，路徑的 2024、2025 財年值是現金口徑），不是資本支出超出路徑；其餘三家 2025 年全年實績與路徑同值，相符不算驗證。"
                 "要追蹤的是 2026Q4 起實績落在虛線哪一側。Oracle、CoreWeave、Nebius 未納入。",
          "內頁錨點": "#h2s"},
-        {"圖號": "W4", "標題": "花的錢有多少是向外面借來或募來的？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "line", "單位": "倍", "右軸單位": "",
+        {"圖號": "W4", "標題": "花的錢有多少是向外面借來或募來的？", "原理類別": "I", "屬性": "最需追蹤", "圖型": "line", "單位": "倍（外部資金 ÷ 資本支出）", "右軸單位": "",
          "讀數": f"Amazon {fmt(w4_a['值'])} → {fmt(w4_b['值'])}", "讀數說明": "2025 → 2026 前九個月（皆空心點：分子含未經財報核實的列）", "摘要": s_w4, "資料至": "2026-09",
-         "圖說": "縱軸＝外部資金總額 ÷ 同期資本支出（倍）。1＝當期對外籌的錢等於當期資本支出，可大於 1。分子含表外合資債，部分來自媒體報導（空心點）。期間不一致：Microsoft、Oracle 為財年，"
+         "圖說": "縱軸＝外部資金總額 ÷ 同期資本支出（倍）。每家只標最新一點的數字。1＝當期對外籌的錢等於當期資本支出，可大於 1。分子含表外合資債，部分來自媒體報導（空心點）。期間不一致：Microsoft、Oracle 為財年，"
                 "Alphabet、Amazon、Meta 的 2026 為前九個月，CoreWeave 的 2026 為上半年；活頁簿未彙整的期間不畫。xAI、Nebius 等見內頁。",
          "內頁錨點": "#h2s"},
         {"圖號": "W5", "標題": "這些錢最後流到哪裡？", "原理類別": "A", "屬性": "最重要", "圖型": "stack", "單位": "US$B", "右軸單位": "",
          "讀數": f"IT 設備 {fmt(r5['IT 設備']['值'])} US$B", "讀數說明": f"2026 年；廠房 {fmt(r5['廠房']['值'])}、自建發電 {fmt(r5['自建發電']['值'])}", "摘要": s_w5, "資料至": asof_base,
          "圖說": "全市場 AI 資料中心每年的建置金額＝年新增 GW × 每 GW 成本，是供應商營收的上限來源。IT 設備與廠房的每 GW 成本取自 Tokenomics；"
                 "自建發電不在 Tokenomics 內，用 Wattonomics 自有參數（自建比例、容量、單價，Assumed／Analogy）。全為模型推得（淡色虛框），承重輸入含假設、未畫區間。"
-                "自建發電一段太矮，圖上不標數字（滑鼠停在柱上可看）。",
+                "2031–2032 年的下降來自年新增 GW 的成長率收斂假設 g_lt（Assumed；Deploy 頁註明這是假設造成、不是證據）。"
+                "柱頂數字是三段合計；太矮的段（自建發電各年、2024 年的 IT 設備與廠房）圖上不標數字，滑鼠停在柱上可看。",
          "內頁錨點": "#h3s"},
     ]
     for c in charts:
@@ -611,6 +683,9 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
 def summary_bad_numbers(cid: str, text: str, points: list[dict]) -> list[str]:
     """摘要裡的數字（年份與季別如 2026、2026Q3 不算）須是該圖 Trend 表某一點的顯示值，或列在 SUMMARY_OTHER。"""
     shown = {fmt(p["值"]) for p in points if p["圖號"] == cid} | set(SUMMARY_OTHER.get(cid, {}))
+    bk = Book.get(base_rel())
+    for n in SUMMARY_BASE_NAMES.get(cid, []):
+        shown.add(fmt(bk.cell(*bk.name_dest(n))))
     rest = re.sub(r"20\d\d(Q[1-4])?", " ", str(text))
     return [t for t in re.findall(r"-?\d[\d,]*\.?\d*", rest) if t not in shown]
 
