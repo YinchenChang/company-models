@@ -135,9 +135,11 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
             series.append(p["序列"])
     color = {s: PALETTE[i % len(PALETTE)] for i, s in enumerate(series)}
     draw, side = {}, {}
+    allref = [s for s in series if all(p["性質"] == "參照" for p in pts if p["序列"] == s)]
+    ref_main = len(allref) >= 2  # 兩條以上參照序列：各自上色、線加粗，否則分不出來；只有一條時維持灰色細線
     for s in series:
         sp = [p for p in pts if p["序列"] == s]
-        if all(p["性質"] == "參照" for p in sp):
+        if s in allref and not ref_main:
             color[s] = "#8c8c8c"
         d = next((str(p.get("畫法") or "").strip() for p in sp if str(p.get("畫法") or "").strip()), "") or default_draw
         if all(p["性質"] == "參照" for p in sp) and not any(str(p.get("畫法") or "").strip() for p in sp):
@@ -287,7 +289,7 @@ def _chart_svg(c: dict, W: int = 1000, H: int = 330, fs: float = 12.0) -> tuple[
         ref = [p for p in sp if p["性質"] == "參照"]
         if ref and not is_bar:
             if len(ref) > 1:
-                g.append(f"<polyline class='tb-ref' stroke='{col}' points='{' '.join(f'{fx(p['x']):.1f},{fy(p['值']):.1f}' for p in ref)}'/>")
+                g.append(f"<polyline class='tb-ref{' tb-refm' if ref_main else ''}' stroke='{col}' points='{' '.join(f'{fx(p['x']):.1f},{fy(p['值']):.1f}' for p in ref)}'/>")
             for p in ref:
                 g.append(f"<circle cx='{fx(p['x']):.1f}' cy='{fy(p['值']):.1f}' r='2.6' fill='{col}'/>"
                          f"<circle class='tb-hit' cx='{fx(p['x']):.1f}' cy='{fy(p['值']):.1f}' r='9'>{tip(p)}</circle>"
@@ -348,7 +350,7 @@ CSS = """
 .tb-val{font-size:1em;fill:currentColor;font-weight:600;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--tb-bg);stroke-width:3px}
 .tb-val.tb-in{font-weight:500;stroke-width:2.5px}.tb-val.tb-tot{font-weight:700}
 .tb-act{fill:none;stroke-width:2.6;stroke-linejoin:round}.tb-base{fill:none;stroke-width:2.2;stroke-dasharray:6 5}
-.tb-ref{fill:none;stroke-width:1.4}
+.tb-ref{fill:none;stroke-width:1.4}.tb-ref.tb-refm{stroke-width:2.4}
 .tb-hit{fill:transparent;stroke:none;pointer-events:all}
 .tb-bar{stroke-width:0}.tb-bar.tb-fc{fill-opacity:.42;stroke-width:1;stroke-dasharray:3 2}
 .tb-err{stroke-width:5;opacity:.3}
