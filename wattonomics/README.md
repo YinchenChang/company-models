@@ -46,12 +46,26 @@ python3 wattonomics/tools/check.py wattonomics/model/<檔名>.xlsx wattonomics/d
 
 Gap 頁敏感度（lag_bldg、ai_sh 低／高；只在暫存目錄改輸入格並以 LibreOffice 重算）：`python3 wattonomics/tools/gap_sensitivity.py wattonomics/model/<檔名>.xlsx`
 
-## 趨勢帶（網頁開頭五張趨勢圖；2026-12-03 增訂）
+## 趨勢帶（網頁開頭五張趨勢圖；2026-12-03 增訂，2026-12-04 改 v1.1 版面）
 
-- **規格**：`docs/plan/nomics趨勢圖規格.md`（Andy 2026-12-03 指示與核可）；同時適用 `docs/plan/高不確定性預估工作原則.md`（實績與本庫基準分開畫；證據到哪，實線畫到哪）。共用程式 `tools/trend_charts/`（三層共用，本層不改）。
+- **規格**：`docs/plan/nomics趨勢圖規格.md` v1.1（Andy 2026-12-03 指示與核可；2026-12-04 看過實物後改版：易讀第一、一張圖一列、摘要三行、詳細說明折疊、雙軸與柱上數字）；同時適用 `docs/plan/高不確定性預估工作原則.md`（實績與本庫基準分開畫；證據到哪，實線畫到哪）。共用程式 `tools/trend_charts/`（三層共用，本層不改）。
 - **檔案**（都在 `wattonomics/trend/`）：`build_trend.py`（產生與核對）、`seed_actuals.csv`（公司模型歷史頁的季度資本支出實績，逐格登錄檔名、工作表、儲存格）、`<日期>_Wattonomics_Trend_v<基準版號>-t<序號>.xlsx`（趨勢活頁簿：`Trend_Charts`、`Trend` 兩張表）、`CURRENT`（指向現行趨勢活頁簿）。
 - **資料權威**：基準活頁簿（`model/CURRENT` 指向的 xlsx）；具名範圍另與 `data/CURRENT_SNAPSHOT` 快照的 names 交叉比對，不同即停。趨勢活頁簿不是基準：不含公式、不新增具名範圍，基準版號不因趨勢圖而變動。
-- **五張圖**：W1 市場上線 IT GW（P；`WIF_MktGW_YE_*`、`WIF_MktGW_YE_A_D0_SiteOnly_*`、`WIF_MktGW_Add_*`，2024–2032）｜W2 資金缺口（A；`WIF_Gap_Need_A_D0_*`、`WIF_Gap_OCF_*`、`WIF_Gap_Short_A_D0_*`、`WIF_Gap_CumUnarranged_A_D0_*`，2026–2030）｜W3 季度資本支出實績對模型路徑（A；Microsoft、Alphabet、Amazon、Meta 四家 Q 頁單季實績合計，對 CapexGW「曆年資本支出」四家合計 ÷ 4）｜W4 資金來源結構（I；`WIF_Funding_<玩家>_<yyyy>_gross_ext_pct`，Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave）｜W5 錢花到哪裡（A；`WIF_Spend_it_sum_*`、`WIF_Spend_fac_sum_*`、`WIF_Spend_self_gen_*`，2024–2032）。
+- **五張圖**：W1 市場上線 IT GW（P；`WIF_MktGW_YE_*`、`WIF_MktGW_YE_A_D0_SiteOnly_*`、`WIF_MktGW_Add_*`，2024–2032）｜W2 資金缺口（A；`WIF_Gap_NeedOwn_A_D0_*`、`WIF_Gap_NonAI_*`〔兩段相加＝`WIF_Gap_Need_A_D0_*`〕、`WIF_Gap_OCF_*`、`WIF_Gap_Short_A_D0_*`、`WIF_Gap_CumUnarranged_A_D0_*`，2026–2030）｜W3 季度資本支出實績對模型路徑（A；Microsoft、Alphabet、Amazon、Meta 四家 Q 頁單季實績合計，對 CapexGW「曆年資本支出」四家合計 ÷ 4）｜W4 資金來源結構（I；`WIF_Funding_<玩家>_<yyyy>_gross_ext_pct`，Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave）｜W5 錢花到哪裡（A；`WIF_Spend_it_sum_*`、`WIF_Spend_fac_sum_*`、`WIF_Spend_self_gen_*`，2024–2032）。
+- **v1.1 版面與畫法**（Andy 2026-12-04；數值、來源、性質、標記沿用 v1.0，只有 W2 的「需要的錢」改成兩段）：
+  - 一張圖一列，寬度同頁面內容欄（`.wrap`）；每張圖有「摘要」（≤120 字，實際寫在 80 字上下，寬 390px 的手機上三行內放得完）與折疊的「詳細說明與限制」（＝趨勢活頁簿的「圖說」）。標題用中性問句（W3 改為「大廠每季實際資本支出，和模型路徑差多少？」；實績高於路徑＝模型低估支出與資金需求，無關好壞）。
+  - 摘要裡的數字只能是該圖 Trend 表某一點的顯示值（`trend_svg.fmt`）；例外逐一列在 `build_trend.py` 的 `SUMMARY_OTHER`（目前只有 W2 的「11」家）。走勢描述（哪幾年不足、哪幾家升降、何時見頂）在 `build()` 內對基準值斷言，不符即停；`--verify` 另查摘要數字與字數。
+  - 各圖畫法：
+
+    | 圖 | 左軸 | 右軸 | 圖上標數字 |
+    |---|---|---|---|
+    | W1 | 年新增＝柱（IT GW／年） | 年底上線兩條線（IT GW） | 柱每根；主路徑年底線 2025 年起每點（2024 年與柱上數字重疊，不標）；只計站點證據的線不標 |
+    | W2 | 需要的錢＝堆疊柱（下段 AI 資料中心、上段非 AI）；營業現金流＝線 | 當年尚需新融資、累計尚未安排＝線 | 柱的兩段；右軸兩條線只標各自最高的一年；營業現金流不標 |
+    | W3 | 四家季度實績＝柱；模型路徑＝線 | — | 柱每根；路徑每年一點（25Q1、26Q4、27Q4） |
+    | W4 | 六家各一條線（倍） | — | 每家最新一點 |
+    | W5 | IT 設備、廠房、自建發電＝堆疊柱 | — | 每段（自建發電一段太矮，共用程式自動略過） |
+  - W2 的 AI／非 AI：活頁簿 Gap 頁本來就有兩個數——第 708 列「需要①：11 家 AI 資料中心資本支出」（`WIF_Gap_NeedOwn_A_D0_*`）與第 703 列「需要②：11 家非 AI 資本支出」（＝第 671 列，`WIF_Gap_NonAI_*`），第 709 列需要合計＝①＋②（`WIF_Gap_Need_A_D0_*`）。兩段同為 11 家、同為曆年，所以直接畫成堆疊柱，不另計算；`build()` 斷言 ①＋②＝合計。每點備註第一行寫「合計＝AI＋非 AI」與三個名稱。非 AI 的口徑：七家＝全公司曆年資本支出 − AI（AI 占比 ai_sh 是假設，只影響兩段怎麼分），SpaceX／xAI 取個股模型值，WhiteFiber、OpenAI、Anthropic 無模型值、以 0 計（`WIF_Gap_NonAIZeroCells_*`＝3，斷言）。序列順序把「非 AI」排在最後，讓前四個序列的顏色與 v1.0 相同（橘＝營業現金流、綠＝當年尚需新融資、紫＝累計尚未安排）。
+  - 頁面端（`explorer/template.html`）對共用樣式的三個覆寫：SVG `overflow:visible`（軸單位文字靠外對齊，否則被裁）；堆疊柱內數字改用頁面文字色加底色描邊（基準柱是淡色，共用樣式的白字看不清）；寬 720px 以下摘要字級 13px。
 - **固定做法**：
   - 圖上每一點只有三種來路：直接抄一個基準儲存格；直接抄或加總種子檔登錄的公司模型儲存格；為與季度實績同軸，把基準曆年值加總後 ÷ 4（標 Derived，備註以「算式：」開頭）。不另算成長率或比值；圖卡讀數是 Trend 表某一點的值。
   - 來源欄可機器讀回：`檔名｜名稱 WIF_…｜工作表!儲存格` 或 `檔名｜工作表!儲存格`，多格以「；」分隔。
@@ -62,11 +76,12 @@ Gap 頁敏感度（lag_bldg、ai_sh 低／高；只在暫存目錄改輸入格�
 - **更新流程**（基準升版、或每個財報季公司模型滾入新一季後）：
 ```bash
 python3 wattonomics/trend/build_trend.py --reseed     # 公司模型升版或新增一季時：由各公司模型 dist 內現行 xlsx 重抄種子檔（列位與標籤不符即停；新增一季要先在 build_trend.py 的 QUARTERS、SEED_MAP 加欄）
-python3 wattonomics/trend/build_trend.py              # 重產趨勢活頁簿並寫 CURRENT（改檔名日期與序號：build_trend.py 的 TREND_DATE、TREND_SEQ；舊檔移 _待刪除）
+python3 wattonomics/trend/build_trend.py              # 重產趨勢活頁簿並寫 CURRENT（改檔名日期與序號：build_trend.py 的 TREND_DATE、TREND_SEQ；repo 內只留現行檔，舊檔 `git rm`）
 python3 tools/trend_charts/check_trend.py wattonomics/trend/$(cat wattonomics/trend/CURRENT) --json build/wattonomics_trend_check.json   # 須 0 ERROR
 python3 wattonomics/trend/build_trend.py --verify     # 逐點對回基準與公司模型檔，並重產比對；不同即結束碼 1
 python3 wattonomics/explorer/build_page.py wattonomics/data/explorer_vX.Y.json <out.html>   # 預設讀 trend/CURRENT；第三個參數可指定趨勢活頁簿
 ```
+- 改版面後要截圖看：寬 1400 與寬 420 各一張，確認一張一列、柱上數字不重疊、左右軸刻度與單位都在、摘要三行內沒有被截斷（`.tb-sum` 的 scrollHeight 不大於 clientHeight）、詳細說明預設折疊。
 - 發布前由未參與製作的代理逐點核對圖上數字與來源（規格第 5 節）。`資料至`超過 4 個月，圖卡自動顯示「已 N 個月未更新」。
 
 ## Excel 相容（2026-11-25 增訂；Andy 以 Excel 開檔發現）
