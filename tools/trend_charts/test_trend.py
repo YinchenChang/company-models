@@ -8,17 +8,18 @@ from trend_xlsx import write_trend_xlsx
 
 def fixture():
     ch = [
-        dict(圖號="X1", 標題="線圖：實績接基準、帶區間？", 原理類別="P", 屬性="最重要", 圖型="line", 單位="GW", 讀數="45", 讀數說明="2026 年底", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點="#a"),
-        dict(圖號="X2", 標題="堆疊圖：含負值？", 原理類別="A", 屬性="最重要", 圖型="stack", 單位="$B", 讀數="185", 讀數說明="2026 缺口", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點=""),
-        dict(圖號="X3", 標題="對數線圖：自揭與參照？", 原理類別="I", 屬性="最需追蹤", 圖型="line-log", 單位="$/M", 讀數="1.96", 讀數說明="2026-09", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點=""),
-        dict(圖號="X4", 標題="柱狀圖：兩序列並排？", 原理類別="A", 屬性="最需追蹤", 圖型="bar", 單位="$B", 讀數="50", 讀數說明="2026Q3", 資料至="2026-10", 圖說="測試用假資料。", 內頁錨點=""),
+        dict(圖號="X1", 標題="線圖：實績接基準、帶區間？", 原理類別="P", 屬性="最重要", 圖型="line", 單位="GW", 讀數="45", 讀數說明="2026 年底", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點="#a", 摘要="年底存量逐年上升；虛線是基準。", 右軸單位="GW／年"),
+        dict(圖號="X2", 標題="堆疊圖：含負值？", 原理類別="A", 屬性="最重要", 圖型="stack", 單位="$B", 讀數="185", 讀數說明="2026 缺口", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點="", 摘要="測試用摘要。"),
+        dict(圖號="X3", 標題="對數線圖：自揭與參照？", 原理類別="I", 屬性="最需追蹤", 圖型="line-log", 單位="$/M", 讀數="1.96", 讀數說明="2026-09", 資料至="2026-11", 圖說="測試用假資料。", 內頁錨點="", 摘要="測試用摘要。"),
+        dict(圖號="X4", 標題="柱狀圖：兩序列並排？", 原理類別="A", 屬性="最需追蹤", 圖型="bar", 單位="$B", 讀數="50", 讀數說明="2026Q3", 資料至="2026-10", 圖說="測試用假資料。", 內頁錨點="", 摘要="測試用摘要。"),
     ]
     P = []
-    def add(c, s, per, x, v, u, k, tag, src="測試"):
-        P.append(dict(圖號=c, 序列=s, 期間=per, x=x, 值=v, 單位=u, 性質=k, 標記=tag, 來源=src, 備註=""))
+    def add(c, s, per, x, v, u, k, tag, src="測試", axis="", draw="", lab=""):
+        P.append(dict(圖號=c, 序列=s, 期間=per, x=x, 值=v, 單位=u, 性質=k, 標記=tag, 來源=src, 備註="", 軸=axis, 畫法=draw, 標籤=lab))
     for y, v in ((2024, 6.5), (2025, 25.6)): add("X1", "年底存量", str(y), y, v, "GW", "實績", "Verified")
     for y, v in ((2026, 45), (2027, 70), (2028, 100)):
         add("X1", "年底存量", str(y), y, v, "GW", "基準", "Assumed")
+        add("X1", "年新增", str(y), y, v * .4, "GW／年", "基準", "Derived", axis="右", draw="柱", lab="是")
         add("X1", "年底存量", str(y), y, v * .8, "GW", "區間低", "Assumed"); add("X1", "年底存量", str(y), y, v * 1.15, "GW", "區間高", "Assumed")
     for y, a, b in ((2025, 300, -90), (2026, 500, 185), (2027, 700, 395)):
         add("X2", "自有資金", str(y), y, a, "$B", "實績" if y == 2025 else "基準", "Verified" if y == 2025 else "Derived")
@@ -43,7 +44,7 @@ def main():
     r2 = check(write_trend_xlsx(os.path.join(out, "bad_Trend.xlsx"), "測試層", "（無）", ch, P2), dt.date(2026, 12, 3))
     assert any(e.startswith("[5]") for e in r2["errors"]) and any(e.startswith("[4]") for e in r2["errors"]), r2
     h = render_band(load_trend(x), stale_note=r["stale"])
-    assert h.count("<svg viewBox") == 4 and "NaN" not in h and "nan" not in h
+    assert h.count("<svg viewBox") == 8 and h.count("<details") == 4 and "NaN" not in h and "nan" not in h
     open(os.path.join(out, "fixture.html"), "w", encoding="utf-8").write("<!doctype html><meta charset='utf-8'><body style='margin:0;background:#fbfaf7'>" + h)
     print("test_trend OK →", out)
 

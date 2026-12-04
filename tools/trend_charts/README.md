@@ -1,6 +1,6 @@
 # tools/trend_charts — nomics 網頁開頭趨勢圖（共用）
 
-規格：`docs/plan/nomics趨勢圖規格.md`（Andy 2026-12-03 指示與核可）。
+規格：`docs/plan/nomics趨勢圖規格.md` v1.1（Andy 2026-12-03 指示；12-04 改版：一張圖一列、摘要三行＋詳細說明折疊、雙軸、柱上標數字、寬窄兩版 SVG）。
 
 | 檔 | 用途 |
 |---|---|
