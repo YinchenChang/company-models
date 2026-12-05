@@ -5,7 +5,7 @@
   "tk_file": "20261105_Tokenomics_v22.0.xlsx",
   "tk_version": "v22.0",
   "tk_commit": "79f6b30",
-  "cm_commit": "b202afd",
+  "cm_commit": "400775c",
   "built": "2026-12-05",
   "price_date": "上市公司一律用 2026-12-04 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-11-20）、2383（2026-11-20）、3037（2026-11-20）、ASML（2026-12-03）、Anthropic（2026-11-20）、BESI（2026-12-03）、WYFI（2026-11-20） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-04",
@@ -4777,33 +4777,33 @@
    "last": 579,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": -0.5727512004383231,
+   "mup": -0.5758151214202867,
    "mtier": "強力放空",
-   "center": 247.377054946211,
+   "center": 245.603044697654,
    "bear": 0,
-   "cu": -0.572751200438323,
+   "cu": -0.575815121420287,
    "bu": -1,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "ase",
-   "mfile": "20261121_日月光投控個股模型_v0.2.9.html",
+   "mfile": "20261205_日月光投控個股模型_v0.2.10.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
    "gsum": 2477.9501263526,
    "gmin": 79.8722572706168,
-   "gsrc": "[Derived] ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx PL!D15…PL!J47",
+   "gsrc": "[Derived] ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx PL!D15…PL!J47",
    "alt": null,
    "altlbl": "",
    "pe28": "16.0 ／ 24.9 ／ 32.2",
-   "note": "DCF 目標價 73.3（Val!B24）；Comparable 目標價（未調整，不進加權）376.9（Val!B40）、相對倍數調整後（進加權）421.5（Val!B152）；市場共識目標價 900.0（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 0.0～240.0",
-   "c1src": "ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx Val!B39",
+   "note": "DCF 目標價 69.7（Val!B24）；Comparable 目標價（未調整，不進加權）376.9（Val!B40）、相對倍數調整後（進加權）421.5（Val!B152）；市場共識目標價 900.0（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 0.0～231.7",
+   "c1src": "ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx Val!B39",
    "c2src": "",
-   "b1src": "ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx Val!D21",
+   "b1src": "ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx Val!D21",
    "b2src": "",
    "tier6": "小於 −50%",
-   "recsrc": "上檔空間＝模型加權目標價 ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -57.3%（ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx Val!B42）、模型日投資建議 強力放空（ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx Val!B50）"
+   "recsrc": "上檔空間＝模型加權目標價 ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -57.6%（ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx Val!B42）、模型日投資建議 強力放空（ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx Val!B50）"
   },
   {
    "tk": "2303",
@@ -4823,33 +4823,33 @@
    "last": 91.5,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": -0.2815577200218591,
+   "mup": -0.28568243899908197,
    "mtier": "放空",
-   "center": 65.7374686179999,
-   "bear": 27.0987734921746,
-   "cu": -0.281557720021859,
-   "bu": -0.70383854106913,
+   "center": 65.360056831584,
+   "bear": 26.6303336741064,
+   "cu": -0.285682438999082,
+   "bu": -0.708958101922334,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "umc",
-   "mfile": "20261121_聯電個股模型_v0.2.6.html",
+   "mfile": "20261205_聯電個股模型_v0.2.7.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
    "gsum": 1522.58744611226,
    "gmin": 25.0388738642401,
-   "gsrc": "[Derived] umc/dist/20261121_聯電個股模型_v0.2.6.xlsx PL!D14…PL!J44",
+   "gsrc": "[Derived] umc/dist/20261205_聯電個股模型_v0.2.7.xlsx PL!D14…PL!J44",
    "alt": null,
    "altlbl": "",
    "pe28": "10.4 ／ 15.8 ／ 42.3",
-   "note": "DCF 目標價 76.6（Val!B24）；Comparable 目標價（未調整，不進加權）109.8（Val!B40）、相對倍數調整後（進加權）54.9（Val!B155）；市場共識目標價 140.7（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 27.1～119.5",
-   "c1src": "umc/dist/20261121_聯電個股模型_v0.2.6.xlsx Val!B39",
+   "note": "DCF 目標價 75.8（Val!B24）；Comparable 目標價（未調整，不進加權）109.8（Val!B40）、相對倍數調整後（進加權）54.9（Val!B155）；市場共識目標價 140.7（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 26.6～118.5",
+   "c1src": "umc/dist/20261205_聯電個股模型_v0.2.7.xlsx Val!B39",
    "c2src": "",
-   "b1src": "umc/dist/20261121_聯電個股模型_v0.2.6.xlsx Val!D21",
+   "b1src": "umc/dist/20261205_聯電個股模型_v0.2.7.xlsx Val!D21",
    "b2src": "",
    "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 umc/dist/20261121_聯電個股模型_v0.2.6.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -28.2%（umc/dist/20261121_聯電個股模型_v0.2.6.xlsx Val!B42）、模型日投資建議 放空（umc/dist/20261121_聯電個股模型_v0.2.6.xlsx Val!B135）"
+   "recsrc": "上檔空間＝模型加權目標價 umc/dist/20261205_聯電個股模型_v0.2.7.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -28.6%（umc/dist/20261205_聯電個股模型_v0.2.7.xlsx Val!B42）、模型日投資建議 放空（umc/dist/20261205_聯電個股模型_v0.2.7.xlsx Val!B135）"
   },
   {
    "tk": "5347",
@@ -4869,33 +4869,33 @@
    "last": 123.5,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": -0.5767940800322964,
+   "mup": -0.566650515194651,
    "mtier": "強力放空",
-   "center": 52.2659311160114,
-   "bear": -15.447047232365,
-   "cu": -0.576794080032296,
-   "bu": -1.12507730552522,
+   "center": 53.5186613734606,
+   "bear": -13.8986253780004,
+   "cu": -0.566650515194651,
+   "bu": -1.11253947674494,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "vis",
-   "mfile": "20261121_世界先進個股模型_v0.3.3.html",
+   "mfile": "20261205_世界先進個股模型_v0.3.4.html",
    "gate": "不通過",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部含負值",
    "gsum": 65.7490537478342,
    "gmin": -7.69662197240997,
-   "gsrc": "[Derived] vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx PL!D14…PL!J44",
+   "gsrc": "[Derived] vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx PL!D14…PL!J44",
    "alt": null,
    "altlbl": "",
-   "pe28": "23.0 ／ 50.4 ／ -57.4",
-   "note": "DCF 目標價 41.6（Val!B24）；Comparable 目標價（未調整，不進加權）63.0（Val!B40）、相對倍數調整後（進加權）63.0（Val!B154）；市場共識目標價 183.2（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF -15.4～79.4",
-   "c1src": "vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx Val!B39",
+   "pe28": "22.6 ／ 49.6 ／ -56.6",
+   "note": "DCF 目標價 43.1（Val!B24）；Comparable 目標價（未調整，不進加權）63.9（Val!B40）、相對倍數調整後（進加權）63.9（Val!B154）；市場共識目標價 183.2（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF -13.9～81.0",
+   "c1src": "vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx Val!B39",
    "c2src": "",
-   "b1src": "vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx Val!D21",
+   "b1src": "vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx Val!D21",
    "b2src": "",
    "tier6": "小於 −50%",
-   "recsrc": "上檔空間＝模型加權目標價 vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -57.7%（vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx Val!B42）、模型日投資建議 強力放空（vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx Val!B135）"
+   "recsrc": "上檔空間＝模型加權目標價 vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -56.7%（vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx Val!B42）、模型日投資建議 強力放空（vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx Val!B135）"
   },
   {
    "tk": "6274",
@@ -6827,16 +6827,16 @@
    },
    "oneliner": "成熟製程（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 模型命題\">22</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 模型命題\">28</span> 奈米以上）晶圓代工廠：替 IC 設計公司代工驅動 IC、電源管理、Wi-Fi、車用等晶片，獲利由稼動率與售價循環決定；AI 相關（先進封裝矽中介層、矽光子）與 Intel <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 模型命題\">12</span> 奈米合作是增量。",
    "sections": {
-    "公司在做什麼": "<ul><li>晶圓代工：只替客戶製造晶片，不賣自有品牌；聯電不做最先進製程，主力是 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">22</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">28</span> 奈米以上的成熟製程。</li><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C37:F37、I37\">22</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C37:F37、I37\">28</span> 奈米是營收最大的製程，近四季占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C37:F37、I37\">34%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C37:F37、I37\">37%</span>。</li><li>AI 相關業務：先進封裝用的矽中介層（把 GPU 與記憶體並排連接的矽片）與矽光子（用光傳輸資料的晶片），2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E41、In!E84\">3 億</span>美元，公司目標 2029 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E41、In!E84\">10 億</span>美元。</li><li>與 Intel 合作 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H49\">12</span> 奈米製程，處於驗證階段，2027 年試產；營收分配方式本專案未找到。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>晶圓代工（單一主要部門）</td><td>成熟製程晶圓代工</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G36\">100%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G36\">265.8B</span>）</td><td>4Q25–3Q26 四季</td></tr><tr><td>22／28 奈米</td><td>OLED 驅動 IC、Wi-Fi 7、車用雷達等</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G37；Derived\">36%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G37；Derived\">94.4B</span>）</td><td>同上</td></tr><tr><td>其他製程（14 奈米與 40 奈米以上）</td><td>各類成熟製程</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G38；Derived\">64%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G38；Derived\">171.4B</span>）</td><td>同上</td></tr><tr><td>其中：AI 相關</td><td>先進封裝矽中介層、矽光子</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx PL!D8、PL!D5；Derived\">3.4%</span></td><td>FY2026（錨點）</td></tr></tbody></table></div><ul><li>應用別、地區別營收：本專案未建立。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!B10、Q!E10、Q!G10\">29.0%</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!B10、Q!E10、Q!G10\">34.0%</span>；FY2026（含 4Q26 指引）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!B10、Q!E10、Q!G10\">32.6%</span>。</li><li>3Q26 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C6:E6\">92%</span>（1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C6:E6\">79%</span>、2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C6:E6\">85%</span>）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>晶圓代工市占：本專案未建立。</li><li>本專案的同業前瞻 P/E 表：台積電、格芯、中芯（港股）、高塔、世界先進，中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!A28:C32、Val!B33\">16.4 倍</span>。</li><li>聯電 10 年 Bloomberg 前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B148、Val!B150\">15.2 倍</span>，長期低於台積電與中芯（兩者中位數的中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B148、Val!B150\">32.3 倍</span>）。</li><li>中國成熟製程擴產是本專案情境 C 的主因之一（稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 情境對照表\">76%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 情境對照表\">82%</span>、售價下跌）。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>洪嘉聰</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總經理</td><td>王石</td><td>本專案未建立</td><td>3Q26 法說代表公司說明營運<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總經理</td><td>簡山傑</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>資深副總經理暨財務長</td><td>劉啟東</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H14、Sources!A3\">20 億</span>美元；董事會核准新加坡 P4 與台南新廠擴產預算約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H14、Sources!A3\">1,487 億</span>元與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H14、Sources!A3\">1,028 億</span>元。</li><li>海外可轉債約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!I67\">18 億</span>美元，轉換稀釋本專案未建模。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>台積電（2330）</td><td>28 奈米以上成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C28\">14.1 倍</span></td></tr><tr><td>格芯（GFS）</td><td>成熟製程、特殊製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C29\">16.4 倍</span></td></tr><tr><td>中芯國際（0981.HK）</td><td>中國成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C30\">34.8 倍</span></td></tr><tr><td>世界先進（5347）</td><td>8 吋成熟製程、驅動 IC、電源管理</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C32\">15.8 倍</span></td></tr></tbody></table></div><ul><li>本專案假設 2027 年平均售價：情境 A +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E30:E32\">10%</span>（公司說法）、B +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E30:E32\">5%</span>、C 持平。</li><li>中國業者擴產的規模與價格：本專案未建立。</li></ul>",
+    "公司在做什麼": "<ul><li>晶圓代工：只替客戶製造晶片，不賣自有品牌；聯電不做最先進製程，主力是 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">22</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">28</span> 奈米以上的成熟製程。</li><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C37:F37、I37\">22</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C37:F37、I37\">28</span> 奈米是營收最大的製程，近四季占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C37:F37、I37\">34%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C37:F37、I37\">37%</span>。</li><li>AI 相關業務：先進封裝用的矽中介層（把 GPU 與記憶體並排連接的矽片）與矽光子（用光傳輸資料的晶片），2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E41、In!E84\">3 億</span>美元，公司目標 2029 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E41、In!E84\">10 億</span>美元。</li><li>與 Intel 合作 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H49\">12</span> 奈米製程，處於驗證階段，2027 年試產；營收分配方式本專案未找到。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>晶圓代工（單一主要部門）</td><td>成熟製程晶圓代工</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G36\">100%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G36\">265.8B</span>）</td><td>4Q25–3Q26 四季</td></tr><tr><td>22／28 奈米</td><td>OLED 驅動 IC、Wi-Fi 7、車用雷達等</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G37；Derived\">36%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G37；Derived\">94.4B</span>）</td><td>同上</td></tr><tr><td>其他製程（14 奈米與 40 奈米以上）</td><td>各類成熟製程</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G38；Derived\">64%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G38；Derived\">171.4B</span>）</td><td>同上</td></tr><tr><td>其中：AI 相關</td><td>先進封裝矽中介層、矽光子</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx PL!D8、PL!D5；Derived\">3.4%</span></td><td>FY2026（錨點）</td></tr></tbody></table></div><ul><li>應用別、地區別營收：本專案未建立。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!B10、Q!E10、Q!G10\">29.0%</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!B10、Q!E10、Q!G10\">34.0%</span>；FY2026（含 4Q26 指引）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!B10、Q!E10、Q!G10\">32.6%</span>。</li><li>3Q26 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C6:E6\">92%</span>（1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C6:E6\">79%</span>、2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C6:E6\">85%</span>）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>晶圓代工市占：本專案未建立。</li><li>本專案的同業前瞻 P/E 表：台積電、格芯、中芯（港股）、高塔、世界先進，中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!A28:C32、Val!B33\">16.4 倍</span>。</li><li>聯電 10 年 Bloomberg 前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B148、Val!B150\">15.2 倍</span>，長期低於台積電與中芯（兩者中位數的中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B148、Val!B150\">32.3 倍</span>）。</li><li>中國成熟製程擴產是本專案情境 C 的主因之一（稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 情境對照表\">76%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 情境對照表\">82%</span>、售價下跌）。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>洪嘉聰</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總經理</td><td>王石</td><td>本專案未建立</td><td>3Q26 法說代表公司說明營運<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總經理</td><td>簡山傑</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>資深副總經理暨財務長</td><td>劉啟東</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H14、Sources!A3\">20 億</span>美元；董事會核准新加坡 P4 與台南新廠擴產預算約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H14、Sources!A3\">1,487 億</span>元與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H14、Sources!A3\">1,028 億</span>元。</li><li>海外可轉債約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!I67\">18 億</span>美元，轉換稀釋本專案未建模。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>台積電（2330）</td><td>28 奈米以上成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C28\">14.1 倍</span></td></tr><tr><td>格芯（GFS）</td><td>成熟製程、特殊製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C29\">16.4 倍</span></td></tr><tr><td>中芯國際（0981.HK）</td><td>中國成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C30\">34.8 倍</span></td></tr><tr><td>世界先進（5347）</td><td>8 吋成熟製程、驅動 IC、電源管理</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C32\">15.8 倍</span></td></tr></tbody></table></div><ul><li>本專案假設 2027 年平均售價：情境 A +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E30:E32\">10%</span>（公司說法）、B +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E30:E32\">5%</span>、C 持平。</li><li>中國業者擴產的規模與價格：本專案未建立。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（本次查過公司 6-K 季報新聞稿與法說轉述，未見客戶集中度）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司 6-K，2026-10-28\" aria-label=\"出處\">ⓘ</sup></li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Intel</td><td>12 奈米製程合作夥伴（驗證中）</td><td>法人與媒體轉述<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：旺得富，2026-10-17\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到</td><td>—<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本次未取得年報股東名冊或持股資料庫，2026-10-31\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：未找到（查過：媒體搜尋「聯電 前十大股東」，無可用結果）。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-13｜公告 2026-01-27 至 2026-11-13 向 Lam Research International Sdn. Bhd. 取得機器設備，累計交易金額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">75.15 億</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">7,515,463,105</span>）｜反映成熟製程資本支出的實際執行</li><li>2026-11-05｜10 月營收淨額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">251.98 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">18.33%</span>）；<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">1</span>–10 月累計 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">2,292.07 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">16.33%</span>）｜4Q26 第一個月的稼動與營收讀數</li><li>2026-10-28｜3Q26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">742.4 億</span>元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">34.0%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">1.32</span>；4Q26 指引出貨低個位數成長、售價持穩、毛利率與上季相當、稼動率低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">90%</span> 區間</li><li>2026-10-28｜董事會核准約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A2\">1,028 億</span>元資本預算（新加坡、台南擴產）</li><li>2026-10-17｜發行海外可轉債約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：旺得富\">18 億</span>美元後股價回落</li><li>2026-10-06｜摩根士丹利上調目標價至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A9\">188 元</span>，稱 AI 相關 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A9\">3 億</span>美元、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A9\">10 億</span>美元</li><li>2026-07-29｜2Q26 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!D21、Q!J13、Sources!A3\">3.39 元</span>，含投資與股利收益約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!D21、Q!J13、Sources!A3\">302 億</span>元；2026 年資本支出上調為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!D21、Q!J13、Sources!A3\">20 億</span>美元</li></ul>",
-    "需要觀察的事項": "<ul><li>2027 年平均售價｜售價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">3%</span> 使加權目標價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">10.2%</span>，是公司變數中最敏感的一項｜4Q26 法說（約 2027-01 下旬）</li><li>稼動率｜情境 A／B／C 的 FY2028 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E21:E23\">94%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E21:E23\">87%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E21:E23\">76%</span>｜每月營收、每季法說</li><li>折舊與擴產｜折舊年增 ±5pt 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">8.4%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">7.8%</span>｜P4、台南新廠時程</li><li>相對倍數調整｜係數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B154、README!A24\">0.5</span> 使 Comparable 減半；不調整時加權上檔空間約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B154、README!A24\">9%</span>｜Bloomberg 前瞻倍數更新</li><li>AI 相關與 Intel <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx PL!G71、umc/README.md 核心問題\">12</span> 奈米｜合計 FY2029 情境 A 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_聯電個股模型_v0.2.6.xlsx PL!G71、umc/README.md 核心問題\">15 億</span>美元，不到營收一成｜2027 年 Intel 12 奈米試產</li></ul>",
-    "來源": "<ol><li>本專案：`umc/README.md`（v0.1，2026-10-31）；`umc/dist/20261121_聯電個股模型_v0.2.6.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001033767/000119312526434992/umc-ex99.htm\" target=\"_blank\" rel=\"noopener\">聯電 6-K 3Q26 財報</a>（2026-10-28）</li><li><a href=\"https://wantrich.chinatimes.com/news/20261017900003-420101\" target=\"_blank\" rel=\"noopener\">旺得富：聯電法人目標價與可轉債</a>（2026-10-17）</li><li><a href=\"https://uanalyze.com.tw/articles/9109557881\" target=\"_blank\" rel=\"noopener\">優分析：聯電 3Q26 法說</a>（2026-10-28）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1033767/000119312526464702/umc-ex99.htm\" target=\"_blank\" rel=\"noopener\">UMC 取得機器設備公告（SEC 6-K Exhibit 99.1）</a>（2026-11-17）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1033767/000119312526448404/umc-ex99_1.htm\" target=\"_blank\" rel=\"noopener\">UMC October 2026 Sales（SEC 6-K Exhibit 99.1）</a>（2026-11-05）</li></ol>"
+    "近期重大事件": "<ul><li>2026-11-13｜公告 2026-01-27 至 2026-11-13 向 Lam Research International Sdn. Bhd. 取得機器設備，累計交易金額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">75.15 億</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">7,515,463,105</span>）｜反映成熟製程資本支出的實際執行</li><li>2026-11-05｜10 月營收淨額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">251.98 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">18.33%</span>）；<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">1</span>–10 月累計 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">2,292.07 億</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">16.33%</span>）｜4Q26 第一個月的稼動與營收讀數</li><li>2026-10-28｜3Q26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">742.4 億</span>元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">34.0%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">1.32</span>；4Q26 指引出貨低個位數成長、售價持穩、毛利率與上季相當、稼動率低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73\">90%</span> 區間</li><li>2026-10-28｜董事會核准約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A2\">1,028 億</span>元資本預算（新加坡、台南擴產）</li><li>2026-10-17｜發行海外可轉債約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：旺得富\">18 億</span>美元後股價回落</li><li>2026-10-06｜摩根士丹利上調目標價至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A9\">188 元</span>，稱 AI 相關 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A9\">3 億</span>美元、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A9\">10 億</span>美元</li><li>2026-07-29｜2Q26 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!D21、Q!J13、Sources!A3\">3.39 元</span>，含投資與股利收益約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!D21、Q!J13、Sources!A3\">302 億</span>元；2026 年資本支出上調為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!D21、Q!J13、Sources!A3\">20 億</span>美元</li></ul>",
+    "需要觀察的事項": "<ul><li>2027 年平均售價｜售價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">3%</span> 使加權目標價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">10.2%</span>，是公司變數中最敏感的一項｜4Q26 法說（約 2027-01 下旬）</li><li>稼動率｜情境 A／B／C 的 FY2028 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E21:E23\">94%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E21:E23\">87%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E21:E23\">76%</span>｜每月營收、每季法說</li><li>折舊與擴產｜折舊年增 ±5pt 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">8.4%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：umc/README.md 最敏感的變數\">7.8%</span>｜P4、台南新廠時程</li><li>相對倍數調整｜係數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B154、README!A24\">0.5</span> 使 Comparable 減半；不調整時加權上檔空間約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B154、README!A24\">9%</span>｜Bloomberg 前瞻倍數更新</li><li>AI 相關與 Intel <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx PL!G71、umc/README.md 核心問題\">12</span> 奈米｜合計 FY2029 情境 A 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_聯電個股模型_v0.2.7.xlsx PL!G71、umc/README.md 核心問題\">15 億</span>美元，不到營收一成｜2027 年 Intel 12 奈米試產</li></ul>",
+    "來源": "<ol><li>本專案：`umc/README.md`（v0.1，2026-10-31）；`umc/dist/20261205_聯電個股模型_v0.2.7.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001033767/000119312526434992/umc-ex99.htm\" target=\"_blank\" rel=\"noopener\">聯電 6-K 3Q26 財報</a>（2026-10-28）</li><li><a href=\"https://wantrich.chinatimes.com/news/20261017900003-420101\" target=\"_blank\" rel=\"noopener\">旺得富：聯電法人目標價與可轉債</a>（2026-10-17）</li><li><a href=\"https://uanalyze.com.tw/articles/9109557881\" target=\"_blank\" rel=\"noopener\">優分析：聯電 3Q26 法說</a>（2026-10-28）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1033767/000119312526464702/umc-ex99.htm\" target=\"_blank\" rel=\"noopener\">UMC 取得機器設備公告（SEC 6-K Exhibit 99.1）</a>（2026-11-17）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1033767/000119312526448404/umc-ex99_1.htm\" target=\"_blank\" rel=\"noopener\">UMC October 2026 Sales（SEC 6-K Exhibit 99.1）</a>（2026-11-05）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -6845,34 +6845,34 @@
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C37:F37、I37",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E41、In!E84",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H49"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C37:F37、I37",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E41、In!E84",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H49"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G36",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G37；Derived",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!G38；Derived",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx PL!D8、PL!D5；Derived",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!B10、Q!E10、Q!G10",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!C6:E6"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G36",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G37；Derived",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!G38；Derived",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx PL!D8、PL!D5；Derived",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!B10、Q!E10、Q!G10",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!C6:E6"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!A28:C32、Val!B33",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B148、Val!B150",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!A28:C32、Val!B33",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B148、Val!B150",
      "本專案：umc/README.md 情境對照表"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!H14、Sources!A3",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!I67"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!H14、Sources!A3",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!I67"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C28",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C29",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C30",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!C32",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E30:E32"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C28",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C29",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C30",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!C32",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E30:E32"
     ],
     "主要客戶": [
      "外部・未經本專案檢核：公司 6-K，2026-10-28",
@@ -6883,17 +6883,17 @@
     ],
     "近期重大事件": [
      "外部新聞：公司公告（SEC 6-K）",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A2",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!E4、Q!E10、Q!E21、In!H70:H73",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A2",
      "外部新聞：旺得富",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Sources!A9",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Q!D21、Q!J13、Sources!A3"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Sources!A9",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Q!D21、Q!J13、Sources!A3"
     ],
     "需要觀察的事項": [
      "本專案：umc/README.md 最敏感的變數",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx In!E21:E23",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx Val!B154、README!A24",
-     "本專案：20261121_聯電個股模型_v0.2.6.xlsx PL!G71、umc/README.md 核心問題"
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx In!E21:E23",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx Val!B154、README!A24",
+     "本專案：20261205_聯電個股模型_v0.2.7.xlsx PL!G71、umc/README.md 核心問題"
     ]
    },
    "missing": []
@@ -8708,16 +8708,16 @@
    },
    "oneliner": "全球最大的封測代工廠（OSAT）：替晶片設計公司與晶圓廠封裝、測試晶片，另有電子代工（EMS，環旭電子）；AI 方面承接 LEAP 先進封裝（2.5D 的基板上封裝與測試、CoWoS 全流程、CPO），公司稱 2026 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 開頭\">4B</span>、2027 年翻倍。",
    "sections": {
-    "公司在做什麼": "<ul><li>封測（ATM）：封裝把晶粒裝上基板、接線、包覆；測試確認每顆晶片功能正常，兩者是晶片出貨前的最後兩道工序<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>LEAP 先進封裝：把 GPU 或 ASIC 與 HBM 並排放在中介層上的 2.5D 封裝與測試；本專案把這部分算成「AI 加速器顆數 × 委外與份額相對值 × 每顆內容＋全流程＋CPO」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：ase/README.md 模型命題\" aria-label=\"出處\">ⓘ</sup>。</li><li>全流程（full process）：連前段的晶片堆疊（CoW）一起做，公司稱 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E38、H39\">0.3B</span>、2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E38、H39\">1B</span>。</li><li>EMS（環旭電子）：系統級封裝與電子組裝，以通訊、消費為主，HPC 新案在 2026 年下半年放量<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H58\" aria-label=\"出處\">ⓘ</sup>。</li><li>資本密集：2026 年資本支出 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E71、Q!G28\">11.5B</span>，約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E71、Q!G28\">42%</span>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>封測（ATM）</td><td>封裝、測試、材料</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B5、B4；Derived\">60.3%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B5、B4；Derived\">389.2B</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B5、B4；Derived\">645.4B</span>）</td><td>FY2025</td></tr><tr><td>其中：LEAP 先進封裝</td><td>2.5D、全流程、CPO</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B6、In!E33；Derived\">7.7%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B6、In!E33；Derived\">49.6B</span>；公司稱 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B6、In!E33；Derived\">1.6B</span>）</td><td>FY2025</td></tr><tr><td>EMS（環旭）</td><td>電子代工</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B8；Derived\">40.1%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B8；Derived\">259.1B</span>）</td><td>FY2025</td></tr><tr><td>沖銷及其他</td><td>部門間交易</td><td>−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B9；Derived\">0.5%</span></td><td>FY2025</td></tr><tr><td>合計</td><td>營收 NT$645.4B</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B4\">100%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>2026 年第三季：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8\">244.2B</span>，封測 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8\">151.5B</span>（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8\">30.6%</span>）、EMS NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8\">93.5B</span>（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8\">8.3%</span>）。</li><li>FY2026 錨點（含第四季依公司指引）：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!G4、Q!G29\">871.2B</span>，LEAP 占封測營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!G4、Q!G29\">22.8%</span>。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B15、G15、B11、G11\">17.7%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B15、G15、B11、G11\">21.9%</span>；封測 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B15、G15、B11、G11\">23.5%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B15、G15、B11、G11\">29.4%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>OSAT 排名：2024 年前十大 OSAT 營收中日月光約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AMKR.md 市場定位，引用先驗比對_日月光_20261024.md\">45%</span> 居首、Amkor 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AMKR.md 市場定位，引用先驗比對_日月光_20261024.md\">15%</span> 第二（TrendForce）。</li><li>台積電 CoWoS 產能吃緊，委外給 OSAT 的後段與全流程擴大；本專案以「委外與份額相對值」表示，情境 B 為 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E47、E49、H44\">1.05</span>、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E47、E49、H44\">1.10</span>。</li><li>直接專案：除台積電委外外，也承接晶片公司的直接專案（券商舉 AMD Venice）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H44\" aria-label=\"出處\">ⓘ</sup>。</li><li>定價：公司稱 LEAP 與一般市場都處於有利於漲價的環境；主流封測 2026 年成長逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H55、Q!B34\">20%</span>（公司）。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼執行長</td><td>張虔生</td><td>本專案未建立</td><td>日月光創辦人之一<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>營運長</td><td>吳田玉</td><td>本專案未建立</td><td>法說會主講人之一<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>董宏思（Joseph Tung）</td><td>本專案未建立</td><td>法說會主講人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出三度上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H71、H72、H79\">11.5B</span>，2027 年「更大」，公司預期 2027 年現金流為負、以多種來源（含客戶的貿易融資）支應；淨負債 ÷ 權益 2026 年第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H71、H72、H79\">66%</span>。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Amkor（艾克爾）</td><td>封裝、測試、2.5D 後段</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!A28、C28\">10.8x</span>（2026-11-20）</td></tr><tr><td>京元電（2449）</td><td>AI 晶片測試</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!A30、C30\">13.8x</span>（2026-11-20）</td></tr><tr><td>力成、矽格、南茂</td><td>封裝、測試</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!C29、C31、C32\">12.1x</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!C29、C31、C32\">11.6x</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!C29、C31、C32\">10.5x</span></td></tr><tr><td>台積電</td><td>CoWoS 自製（前段與部分後段）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：ase/README.md 驅動因子\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!B33、B145、B147\">11.6x</span>；日月光十年前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!B33、B145、B147\">12.58x</span>，略高於台美封測同業的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!B33、B145、B147\">11.25x</span>（Bloomberg）。</li><li>情境 C 假設台積電自製與 Amkor 分食，委外與份額相對值 2029 年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E52、I44\">0.92</span>。</li></ul>",
+    "公司在做什麼": "<ul><li>封測（ATM）：封裝把晶粒裝上基板、接線、包覆；測試確認每顆晶片功能正常，兩者是晶片出貨前的最後兩道工序<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>LEAP 先進封裝：把 GPU 或 ASIC 與 HBM 並排放在中介層上的 2.5D 封裝與測試；本專案把這部分算成「AI 加速器顆數 × 委外與份額相對值 × 每顆內容＋全流程＋CPO」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：ase/README.md 模型命題\" aria-label=\"出處\">ⓘ</sup>。</li><li>全流程（full process）：連前段的晶片堆疊（CoW）一起做，公司稱 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E38、H39\">0.3B</span>、2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E38、H39\">1B</span>。</li><li>EMS（環旭電子）：系統級封裝與電子組裝，以通訊、消費為主，HPC 新案在 2026 年下半年放量<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H58\" aria-label=\"出處\">ⓘ</sup>。</li><li>資本密集：2026 年資本支出 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E71、Q!G28\">11.5B</span>，約占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E71、Q!G28\">42%</span>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>封測（ATM）</td><td>封裝、測試、材料</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B5、B4；Derived\">60.3%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B5、B4；Derived\">389.2B</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B5、B4；Derived\">645.4B</span>）</td><td>FY2025</td></tr><tr><td>其中：LEAP 先進封裝</td><td>2.5D、全流程、CPO</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B6、In!E33；Derived\">7.7%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B6、In!E33；Derived\">49.6B</span>；公司稱 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B6、In!E33；Derived\">1.6B</span>）</td><td>FY2025</td></tr><tr><td>EMS（環旭）</td><td>電子代工</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B8；Derived\">40.1%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B8；Derived\">259.1B</span>）</td><td>FY2025</td></tr><tr><td>沖銷及其他</td><td>部門間交易</td><td>−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B9；Derived\">0.5%</span></td><td>FY2025</td></tr><tr><td>合計</td><td>營收 NT$645.4B</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B4\">100%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>2026 年第三季：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8\">244.2B</span>，封測 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8\">151.5B</span>（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8\">30.6%</span>）、EMS NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8\">93.5B</span>（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8\">8.3%</span>）。</li><li>FY2026 錨點（含第四季依公司指引）：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!G4、Q!G29\">871.2B</span>，LEAP 占封測營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!G4、Q!G29\">22.8%</span>。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B15、G15、B11、G11\">17.7%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B15、G15、B11、G11\">21.9%</span>；封測 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B15、G15、B11、G11\">23.5%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B15、G15、B11、G11\">29.4%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>OSAT 排名：2024 年前十大 OSAT 營收中日月光約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AMKR.md 市場定位，引用先驗比對_日月光_20261024.md\">45%</span> 居首、Amkor 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：AMKR.md 市場定位，引用先驗比對_日月光_20261024.md\">15%</span> 第二（TrendForce）。</li><li>台積電 CoWoS 產能吃緊，委外給 OSAT 的後段與全流程擴大；本專案以「委外與份額相對值」表示，情境 B 為 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E47、E49、H44\">1.05</span>、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E47、E49、H44\">1.10</span>。</li><li>直接專案：除台積電委外外，也承接晶片公司的直接專案（券商舉 AMD Venice）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H44\" aria-label=\"出處\">ⓘ</sup>。</li><li>定價：公司稱 LEAP 與一般市場都處於有利於漲價的環境；主流封測 2026 年成長逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H55、Q!B34\">20%</span>（公司）。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼執行長</td><td>張虔生</td><td>本專案未建立</td><td>日月光創辦人之一<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>營運長</td><td>吳田玉</td><td>本專案未建立</td><td>法說會主講人之一<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>董宏思（Joseph Tung）</td><td>本專案未建立</td><td>法說會主講人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出三度上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H71、H72、H79\">11.5B</span>，2027 年「更大」，公司預期 2027 年現金流為負、以多種來源（含客戶的貿易融資）支應；淨負債 ÷ 權益 2026 年第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H71、H72、H79\">66%</span>。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Amkor（艾克爾）</td><td>封裝、測試、2.5D 後段</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!A28、C28\">10.8x</span>（2026-11-20）</td></tr><tr><td>京元電（2449）</td><td>AI 晶片測試</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!A30、C30\">13.8x</span>（2026-11-20）</td></tr><tr><td>力成、矽格、南茂</td><td>封裝、測試</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!C29、C31、C32\">12.1x</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!C29、C31、C32\">11.6x</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!C29、C31、C32\">10.5x</span></td></tr><tr><td>台積電</td><td>CoWoS 自製（前段與部分後段）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：ase/README.md 驅動因子\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!B33、B145、B147\">11.6x</span>；日月光十年前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!B33、B145、B147\">12.58x</span>，略高於台美封測同業的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!B33、B145、B147\">11.25x</span>（Bloomberg）。</li><li>情境 C 假設台積電自製與 Amkor 分食，委外與份額相對值 2029 年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E52、I44\">0.92</span>。</li></ul>",
     "主要客戶": "<ul><li>年報「占營收 10% 以上客戶」：未找到（年報未取得）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知的客戶：台積電（CoWoS 後段與全流程委外）、AMD（Venice CPU 直接專案；券商說法，二手）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：BofA 報告摘要，科技新報 2026-10-14\" aria-label=\"出處\">ⓘ</sup></li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到</td><td>—<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：查過網路搜尋「年報前十大股東」、Yahoo 奇摩股市公司資料頁，2026-10-31\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：年報前十名股東名冊未取得。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-11-10｜10 月合併營收淨額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">886.15 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">0.6%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">47.1%</span>）；其中 ATM（封裝、測試與材料）營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">568.40 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">7.9%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">57.7%</span>）｜ATM 月營收加速，可對照 4Q26 季增指引</li><li>2026-10-29｜第三季財報：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">244.2B</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">22.1%</span>、淨利 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">27.0B</span>、基本 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">6.13</span>；第四季指引合併營收季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">6</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">8%</span>、封測季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">11</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">13%</span>、封測毛利率 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84\">1</span>–2pt</li><li>2026-10-29｜LEAP 2026 年上調到逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H35、H39、H43、H71\">4B</span>、2027 年翻倍；全流程 2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H35、H39、H43、H71\">1B</span>；CPO 2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H35、H39、H43、H71\">0.5B</span>；資本支出上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H35、H39、H43、H71\">11.5B</span></li><li>2026-10-14｜BofA 目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H108\">800</span> → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H108\">900</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H108\">20 倍</span>目標 P/E）</li><li>2026-07-30｜第二季財報；資本支出二度上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：科技新報\">10.5B</span>，買下友達與乖乖廠房擴產</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-10｜10 月合併營收淨額 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">886.15 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">0.6%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">47.1%</span>）；其中 ATM（封裝、測試與材料）營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">568.40 億</span>（月增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">7.9%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\">57.7%</span>）｜ATM 月營收加速，可對照 4Q26 季增指引</li><li>2026-10-29｜第三季財報：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">244.2B</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">22.1%</span>、淨利 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">27.0B</span>、基本 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">6.13</span>；第四季指引合併營收季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">6</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">8%</span>、封測季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">11</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">13%</span>、封測毛利率 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84\">1</span>–2pt</li><li>2026-10-29｜LEAP 2026 年上調到逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H35、H39、H43、H71\">4B</span>、2027 年翻倍；全流程 2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H35、H39、H43、H71\">1B</span>；CPO 2027 年逾 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H35、H39、H43、H71\">0.5B</span>；資本支出上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H35、H39、H43、H71\">11.5B</span></li><li>2026-10-14｜BofA 目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H108\">800</span> → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H108\">900</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H108\">20 倍</span>目標 P/E）</li><li>2026-07-30｜第二季財報；資本支出二度上調到 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：科技新報\">10.5B</span>，買下友達與乖乖廠房擴產</li></ul>",
     "需要觀察的事項": "<ul><li>封測現金流通率｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">40%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">60%</span> 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">12%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">12%</span>，是最敏感的公司變數｜每季封測毛利率</li><li>資本支出與折舊｜折舊 FY2028 比 FY2026 高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">71%</span>，營業利益增量 ÷ 累計資本支出 FY2028 情境 B 只有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">8.4%</span>｜2027 年資本支出指引</li><li>主流封測成長｜FY2027 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">5%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">22%</span> 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">11%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 最敏感\">8%</span>｜每月營收</li><li>LEAP 占封測營收｜FY2027 情境 B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">33.9%</span>，倍數是否停在 2026 窗口 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">24.1x</span>｜4Q26 財報（2027-02 上旬）</li><li>上檔空間 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">24.6%</span> 距放空門檻 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：ase/README.md 重點觀察\">0.4</span> 個百分點｜下次重算</li></ul>",
-    "來源": "<ol><li>本專案：`ase/README.md`（v0.1，2026-10-31）；`ase/dist/20261121_日月光投控個股模型_v0.2.9.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001122411/000095010326016323/dp255782_6k.htm\" target=\"_blank\" rel=\"noopener\">日月光投控 3Q26 新聞稿與簡報（SEC 6-K）</a>（2026-10-29）</li><li><a href=\"https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/\" target=\"_blank\" rel=\"noopener\">日月光投控 3Q26 法說逐字稿（Motley Fool）</a>（2026-10-29）</li><li><a href=\"https://finance.technews.tw/2026/07/31/ase-buy-new-plants/\" target=\"_blank\" rel=\"noopener\">科技新報：日月光擴產買下友達與乖乖廠房</a>（2026-07-31）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1122411/000095010326017186/dp256592_6k.htm\" target=\"_blank\" rel=\"noopener\">ASE Technology October 2026 Net Revenues（SEC 6-K）</a>（2026-11-10）</li></ol>"
+    "來源": "<ol><li>本專案：`ase/README.md`（v0.1，2026-10-31）；`ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001122411/000095010326016323/dp255782_6k.htm\" target=\"_blank\" rel=\"noopener\">日月光投控 3Q26 新聞稿與簡報（SEC 6-K）</a>（2026-10-29）</li><li><a href=\"https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/\" target=\"_blank\" rel=\"noopener\">日月光投控 3Q26 法說逐字稿（Motley Fool）</a>（2026-10-29）</li><li><a href=\"https://finance.technews.tw/2026/07/31/ase-buy-new-plants/\" target=\"_blank\" rel=\"noopener\">科技新報：日月光擴產買下友達與乖乖廠房</a>（2026-07-31）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1122411/000095010326017186/dp256592_6k.htm\" target=\"_blank\" rel=\"noopener\">ASE Technology October 2026 Net Revenues（SEC 6-K）</a>（2026-11-10）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -8727,37 +8727,37 @@
     "公司在做什麼": [
      "外部・未經本專案檢核",
      "本專案：ase/README.md 模型命題",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E38、H39",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H58",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E71、Q!G28"
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E38、H39",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H58",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E71、Q!G28"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B5、B4；Derived",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B6、In!E33；Derived",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B8；Derived",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B9；Derived",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B4",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E5、E11、E8",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!G4、Q!G29",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!B15、G15、B11、G11"
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B5、B4；Derived",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B6、In!E33；Derived",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B8；Derived",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B9；Derived",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B4",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E5、E11、E8",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!G4、Q!G29",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!B15、G15、B11、G11"
     ],
     "市場定位與產業位置": [
      "本專案：AMKR.md 市場定位，引用先驗比對_日月光_20261024.md",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E47、E49、H44",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H44",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H55、Q!B34"
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E47、E49、H44",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H44",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H55、Q!B34"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H71、H72、H79"
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H71、H72、H79"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!A28、C28",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!A30、C30",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!C29、C31、C32",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!A28、C28",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!A30、C30",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!C29、C31、C32",
      "本專案：ase/README.md 驅動因子",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Val!B33、B145、B147",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!E52、I44"
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Val!B33、B145、B147",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!E52、I44"
     ],
     "主要客戶": [
      "外部・未經本專案檢核",
@@ -8769,9 +8769,9 @@
     ],
     "近期重大事件": [
      "外部新聞：公司公告（SEC 6-K）",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx Q!E4、E15、E22、E25、In!H84",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H35、H39、H43、H71",
-     "本專案：20261121_日月光投控個股模型_v0.2.9.xlsx In!H108",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx Q!E4、E15、E22、E25、In!H84",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H35、H39、H43、H71",
+     "本專案：20261205_日月光投控個股模型_v0.2.10.xlsx In!H108",
      "外部新聞：科技新報"
     ],
     "需要觀察的事項": [
@@ -8885,16 +8885,16 @@
    },
    "oneliner": "<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 模型命題\">8</span> 吋成熟與特殊製程晶圓代工廠：主力是電源管理 IC 與面板驅動 IC，AI 伺服器電源帶動稼動率回升；新加坡 VSMC <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 模型命題\">12</span> 吋廠（與 NXP 合資）2027 年第一季量產。",
    "sections": {
-    "公司在做什麼": "<ul><li>晶圓代工：替 IC 設計公司與整合元件廠製造晶片，以 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">8</span> 吋晶圓、成熟製程為主。</li><li>電源管理 IC（控制電壓與電流的晶片）是最大產品，2Q26 占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F37、I37\">77%</span>；AI 伺服器電源需要更多電源管理 IC 與分離式元件。</li><li>2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G7、In!H7\">8</span> 吋產能約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G7、In!H7\">330.6 萬</span>片，粗線寬淘汰並升級為細線寬，產能年減約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G7、In!H7\">4%</span>。</li><li>VSMC：新加坡 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!H52、In!H37\">12</span> 吋廠，世界先進持股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!H52、In!H37\">60%</span>、NXP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!H52、In!H37\">40%</span>，2029 年滿載月產能約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!H52、In!H37\">4.4 萬</span>片。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>晶圓代工（單一營運部門）</td><td>8 吋成熟與特殊製程</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F36\">100%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F36\">14.2B</span>）</td><td>2Q26</td></tr><tr><td>電源管理 IC</td><td>電源轉換、AI 伺服器電源</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F37、I37\">77%</span></td><td>2Q26</td></tr><tr><td>大尺寸面板驅動 IC</td><td>電視、顯示器面板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F38、I38\">12%</span></td><td>2Q26</td></tr><tr><td>中小尺寸面板驅動 IC</td><td>手機、筆電面板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F39、I39\">7%</span></td><td>2Q26</td></tr><tr><td>其他（含分離式元件）</td><td>分離式元件等</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F40；Derived\">4%</span></td><td>2Q26</td></tr></tbody></table></div><ul><li>2Q26 以外各季的產品別比重：本專案未建立。</li><li>AI 相關占營收：上半年個位數、下半年雙位數，模型 FY2026 取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E70、H70\">10%</span>。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!B10、Q!D10、Q!G10\">28.1%</span>、2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!B10、Q!D10、Q!G10\">32.3%</span>；FY2026（含 3Q26 實績與 4Q26 指引中點）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!B10、Q!D10、Q!G10\">32.8%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>晶圓代工市占：本專案未建立。</li><li>本專案的同業前瞻 P/E 表：聯電、格芯、中芯（港股）、高塔，中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!A28:C31、Val!B33\">19.4 倍</span>。</li><li>世界先進本身的 Bloomberg 前瞻倍數本專案尚未取得，相對倍數調整係數取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B153\">1.0</span>。</li><li>中國成熟製程擴產是本專案情境 C 的主因之一（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">8</span> 吋稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">74%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">80%</span>、售價下跌）。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>方略</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理</td><td>尉濟時</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A6、vis/README.md 估值\">600</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A6、vis/README.md 估值\">700 億</span>元，約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A6、vis/README.md 估值\">85%</span> 用於 VSMC。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>聯電（2303）</td><td>成熟製程、驅動 IC</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C28\">12.9 倍</span></td></tr><tr><td>格芯（GFS）</td><td>特殊製程、電源</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C29\">16.4 倍</span></td></tr><tr><td>中芯國際（0981.HK）</td><td>中國成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C30\">34.8 倍</span></td></tr><tr><td>高塔半導體（TSEM）</td><td>類比、電源、特殊製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C31\">22.4 倍</span></td></tr></tbody></table></div><ul><li>本專案假設 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E24:E26\">8</span> 吋售價：情境 A +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E24:E26\">6%</span>、B +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E24:E26\">3%</span>、C −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E24:E26\">3%</span>。</li><li>中國業者擴產的規模與價格：本專案未建立。</li></ul>",
+    "公司在做什麼": "<ul><li>晶圓代工：替 IC 設計公司與整合元件廠製造晶片，以 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">8</span> 吋晶圓、成熟製程為主。</li><li>電源管理 IC（控制電壓與電流的晶片）是最大產品，2Q26 占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F37、I37\">77%</span>；AI 伺服器電源需要更多電源管理 IC 與分離式元件。</li><li>2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G7、In!H7\">8</span> 吋產能約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G7、In!H7\">330.6 萬</span>片，粗線寬淘汰並升級為細線寬，產能年減約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G7、In!H7\">4%</span>。</li><li>VSMC：新加坡 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!H52、In!H37\">12</span> 吋廠，世界先進持股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!H52、In!H37\">60%</span>、NXP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!H52、In!H37\">40%</span>，2029 年滿載月產能約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!H52、In!H37\">4.4 萬</span>片。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>晶圓代工（單一營運部門）</td><td>8 吋成熟與特殊製程</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F36\">100%</span>（NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F36\">14.2B</span>）</td><td>2Q26</td></tr><tr><td>電源管理 IC</td><td>電源轉換、AI 伺服器電源</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F37、I37\">77%</span></td><td>2Q26</td></tr><tr><td>大尺寸面板驅動 IC</td><td>電視、顯示器面板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F38、I38\">12%</span></td><td>2Q26</td></tr><tr><td>中小尺寸面板驅動 IC</td><td>手機、筆電面板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F39、I39\">7%</span></td><td>2Q26</td></tr><tr><td>其他（含分離式元件）</td><td>分離式元件等</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F40；Derived\">4%</span></td><td>2Q26</td></tr></tbody></table></div><ul><li>2Q26 以外各季的產品別比重：本專案未建立。</li><li>AI 相關占營收：上半年個位數、下半年雙位數，模型 FY2026 取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E70、H70\">10%</span>。</li><li>毛利率：FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!B10、Q!D10、Q!G10\">28.1%</span>、2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!B10、Q!D10、Q!G10\">32.3%</span>；FY2026（含 3Q26 實績與 4Q26 指引中點）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!B10、Q!D10、Q!G10\">32.8%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>晶圓代工市占：本專案未建立。</li><li>本專案的同業前瞻 P/E 表：聯電、格芯、中芯（港股）、高塔，中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!A28:C31、Val!B33\">19.4 倍</span>。</li><li>世界先進本身的 Bloomberg 前瞻倍數本專案尚未取得，相對倍數調整係數取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B153\">1.0</span>。</li><li>中國成熟製程擴產是本專案情境 C 的主因之一（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">8</span> 吋稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">74%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 情境對照表\">80%</span>、售價下跌）。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>方略</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理</td><td>尉濟時</td><td>本專案未建立</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：2026 年資本支出約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A6、vis/README.md 估值\">600</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A6、vis/README.md 估值\">700 億</span>元，約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A6、vis/README.md 估值\">85%</span> 用於 VSMC。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>聯電（2303）</td><td>成熟製程、驅動 IC</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C28\">12.9 倍</span></td></tr><tr><td>格芯（GFS）</td><td>特殊製程、電源</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C29\">16.4 倍</span></td></tr><tr><td>中芯國際（0981.HK）</td><td>中國成熟製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C30\">34.8 倍</span></td></tr><tr><td>高塔半導體（TSEM）</td><td>類比、電源、特殊製程</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C31\">22.4 倍</span></td></tr></tbody></table></div><ul><li>本專案假設 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E24:E26\">8</span> 吋售價：情境 A +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E24:E26\">6%</span>、B +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E24:E26\">3%</span>、C −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E24:E26\">3%</span>。</li><li>中國業者擴產的規模與價格：本專案未建立。</li></ul>",
     "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（本次查過法說轉述與媒體報導，未見客戶集中度）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：優分析，2026-08-04\" aria-label=\"出處\">ⓘ</sup></li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>NXP</td><td>VSMC 合資夥伴（持股 40%）</td><td>公司公告（媒體轉述）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：科技新報，2026-05-05\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>台積電</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：自由時報，2026-05（公告日依同期報導推定）\">19%</span>（出售約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：自由時報，2026-05（公告日依同期報導推定）\">8.1%</span> 後）</td></tr></tbody></table></div><ul><li>口徑：媒體報導的大股東持股；其餘前十大股東未找到（本次未取得年報股東名冊）。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-05（預定）｜3Q26 財報與法說；3Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!E4、Q!B25\">157.0 億</span>元、季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!E4、Q!B25\">10.2%</span>（月營收）</li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A7\">59.04 億</span>元、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A7\">424.79 億</span>元</li><li>2026-08-06｜多家法人上調目標價，最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E108:E109、Sources!A8\">220 元</span>；研究機構估 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E108:E109、Sources!A8\">12</span> 吋占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E108:E109、Sources!A8\">12%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E108:E109、Sources!A8\">35%</span></li><li>2026-08-04｜2Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">142.5 億</span>元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">32.3%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">1.56</span>；3Q26 指引毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">32.5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">34.5%</span>、稼動率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">90%</span></li></ul>",
-    "需要觀察的事項": "<ul><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">8</span> 吋售價｜售價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">3%</span> 使加權目標價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">11.9%</span>，是公司變數中最敏感的一項｜2026-11-05 法說</li><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E15:E17\">8</span> 吋稼動率｜情境 A／B／C 的 FY2028 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E15:E17\">94%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E15:E17\">86%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E15:E17\">74%</span>｜每月營收、每季法說</li><li>VSMC 量產與毛利率｜FY2027 情境 B VSMC 毛利率原假設 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E44、E68、PL!E76\">5%</span>（v0.2.2 起現金毛利率＝原假設加約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E44、E68、PL!E76\">15.4</span> 個百分點），<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E44、E68、PL!E76\">12</span> 吋占營收約一成（情境 A <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E44、E68、PL!E76\">9.8%</span>）｜2027 年第一季量產</li><li>估值方法｜DCF <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B24、Val!B35、Val!B39；README!A24\">41.8</span> 與 Comparable <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B24、Val!B35、Val!B39；README!A24\">56.0</span> 差距大，DCF 權重 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B24、Val!B35、Val!B39；README!A24\">50%</span>，加權目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B24、Val!B35、Val!B39；README!A24\">48.9</span>｜Bloomberg 前瞻倍數取得後</li><li>3Q26 實績取代指引｜FY2026 錨點 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G20、In!E90\">6.26</span> 含 3Q26 財報實績（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G20、In!E90\">33.6%</span>）與 4Q26 指引假設｜2026-11-05</li></ul>",
-    "來源": "<ol><li>本專案：`vis/README.md`（v0.1，2026-10-31）；`vis/dist/20261121_世界先進個股模型_v0.3.3.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://uanalyze.com.tw/articles/8378052767\" target=\"_blank\" rel=\"noopener\">優分析：世界先進 2Q26 法說</a>（2026-08-04）</li><li><a href=\"https://finance.technews.tw/2026/05/05/vis-2026-q1-financial-report/\" target=\"_blank\" rel=\"noopener\">科技新報：世界先進 1Q26 財報</a>（2026-05-05）</li><li><a href=\"https://www.ctee.com.tw/news/20260806700216-430201\" target=\"_blank\" rel=\"noopener\">工商時報：世界先進法人目標價</a>（2026-08-06）</li><li><a href=\"https://ec.ltn.com.tw/article/breakingnews/5438074\" target=\"_blank\" rel=\"noopener\">自由時報：台積電出售世界先進持股</a>（2026-05）</li></ol>"
+    "近期重大事件": "<ul><li>2026-11-05（預定）｜3Q26 財報與法說；3Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!E4、Q!B25\">157.0 億</span>元、季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!E4、Q!B25\">10.2%</span>（月營收）</li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A7\">59.04 億</span>元、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A7\">424.79 億</span>元</li><li>2026-08-06｜多家法人上調目標價，最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E108:E109、Sources!A8\">220 元</span>；研究機構估 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E108:E109、Sources!A8\">12</span> 吋占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E108:E109、Sources!A8\">12%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E108:E109、Sources!A8\">35%</span></li><li>2026-08-04｜2Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">142.5 億</span>元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">32.3%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">1.56</span>；3Q26 指引毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">32.5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">34.5%</span>、稼動率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12\">90%</span></li></ul>",
+    "需要觀察的事項": "<ul><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">8</span> 吋售價｜售價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">3%</span> 使加權目標價 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：vis/README.md 最敏感的變數\">11.9%</span>，是公司變數中最敏感的一項｜2026-11-05 法說</li><li><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E15:E17\">8</span> 吋稼動率｜情境 A／B／C 的 FY2028 稼動率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E15:E17\">94%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E15:E17\">86%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E15:E17\">74%</span>｜每月營收、每季法說</li><li>VSMC 量產與毛利率｜FY2027 情境 B VSMC 毛利率原假設 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E44、E68、PL!E76\">5%</span>（v0.2.2 起現金毛利率＝原假設加約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E44、E68、PL!E76\">15.4</span> 個百分點），<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E44、E68、PL!E76\">12</span> 吋占營收約一成（情境 A <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E44、E68、PL!E76\">9.8%</span>）｜2027 年第一季量產</li><li>估值方法｜DCF <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B24、Val!B35、Val!B39；README!A24\">43.1</span> 與 Comparable <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B24、Val!B35、Val!B39；README!A24\">63.9</span> 差距大，DCF 權重 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B24、Val!B35、Val!B39；README!A24\">50%</span>，加權目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B24、Val!B35、Val!B39；README!A24\">53.5</span>｜Bloomberg 前瞻倍數取得後</li><li>3Q26 實績取代指引｜FY2026 錨點 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G20、In!E90\">6.26</span> 含 3Q26 財報實績（毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G20、In!E90\">33.6%</span>）與 4Q26 指引假設｜2026-11-05</li></ul>",
+    "來源": "<ol><li>本專案：`vis/README.md`（v0.1，2026-10-31）；`vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx`（In、Q、PL、Val、Sources 頁）</li><li><a href=\"https://uanalyze.com.tw/articles/8378052767\" target=\"_blank\" rel=\"noopener\">優分析：世界先進 2Q26 法說</a>（2026-08-04）</li><li><a href=\"https://finance.technews.tw/2026/05/05/vis-2026-q1-financial-report/\" target=\"_blank\" rel=\"noopener\">科技新報：世界先進 1Q26 財報</a>（2026-05-05）</li><li><a href=\"https://www.ctee.com.tw/news/20260806700216-430201\" target=\"_blank\" rel=\"noopener\">工商時報：世界先進法人目標價</a>（2026-08-06）</li><li><a href=\"https://ec.ltn.com.tw/article/breakingnews/5438074\" target=\"_blank\" rel=\"noopener\">自由時報：台積電出售世界先進持股</a>（2026-05）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -8903,34 +8903,34 @@
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F37、I37",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G7、In!H7",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!H52、In!H37"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F37、I37",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G7、In!H7",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!H52、In!H37"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F36",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F37、I37",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F38、I38",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F39、I39",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!F40；Derived",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E70、H70",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!B10、Q!D10、Q!G10"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F36",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F37、I37",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F38、I38",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F39、I39",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!F40；Derived",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E70、H70",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!B10、Q!D10、Q!G10"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!A28:C31、Val!B33",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B153",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!A28:C31、Val!B33",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B153",
      "本專案：vis/README.md 情境對照表"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A6、vis/README.md 估值"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A6、vis/README.md 估值"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C28",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C29",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C30",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!C31",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E24:E26"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C28",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C29",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C30",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!C31",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E24:E26"
     ],
     "主要客戶": [
      "外部・未經本專案檢核：優分析，2026-08-04",
@@ -8940,17 +8940,17 @@
      "外部・未經本專案檢核：自由時報，2026-05（公告日依同期報導推定）"
     ],
     "近期重大事件": [
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!E4、Q!B25",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Sources!A7",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E108:E109、Sources!A8",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!E4、Q!B25",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Sources!A7",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E108:E109、Sources!A8",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!D4、Q!D10、Q!D21、In!I90、H12"
     ],
     "需要觀察的事項": [
      "本專案：vis/README.md 最敏感的變數",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E15:E17",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx In!E44、E68、PL!E76",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Val!B24、Val!B35、Val!B39；README!A24",
-     "本專案：20261121_世界先進個股模型_v0.3.3.xlsx Q!G20、In!E90"
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E15:E17",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx In!E44、E68、PL!E76",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Val!B24、Val!B35、Val!B39；README!A24",
+     "本專案：20261205_世界先進個股模型_v0.3.4.xlsx Q!G20、In!E90"
     ]
    },
    "missing": []
@@ -13917,27 +13917,27 @@
   },
   "3711": {
    "folder": "ase",
-   "file": "20261121_日月光投控個股模型_v0.2.9.html",
+   "file": "20261205_日月光投控個股模型_v0.2.10.html",
    "title": "日月光投控個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.2.9",
-   "xlsx": "20261121_日月光投控個股模型_v0.2.9.xlsx"
+   "date": "2026-12-05",
+   "ver": "v0.2.10",
+   "xlsx": "20261205_日月光投控個股模型_v0.2.10.xlsx"
   },
   "2303": {
    "folder": "umc",
-   "file": "20261121_聯電個股模型_v0.2.6.html",
+   "file": "20261205_聯電個股模型_v0.2.7.html",
    "title": "聯電個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.2.6",
-   "xlsx": "20261121_聯電個股模型_v0.2.6.xlsx"
+   "date": "2026-12-05",
+   "ver": "v0.2.7",
+   "xlsx": "20261205_聯電個股模型_v0.2.7.xlsx"
   },
   "5347": {
    "folder": "vis",
-   "file": "20261121_世界先進個股模型_v0.3.3.html",
+   "file": "20261205_世界先進個股模型_v0.3.4.html",
    "title": "世界先進個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.3.3",
-   "xlsx": "20261121_世界先進個股模型_v0.3.3.xlsx"
+   "date": "2026-12-05",
+   "ver": "v0.3.4",
+   "xlsx": "20261205_世界先進個股模型_v0.3.4.xlsx"
   },
   "6274": {
    "folder": "tuc",
