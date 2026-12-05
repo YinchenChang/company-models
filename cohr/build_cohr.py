@@ -222,7 +222,7 @@ for _row in FD.in_rows(dict(
                     "低／高＝β_u ∓ beta_du（0.3），各自同式重新加槓桿（Analogy；工作單第二輪修正，Andy 2026-11-05 23:16 定案；tools/fcff_dcf.py v2 write_sens）；個股迴歸 β 未取得"),
         kd=("=46.33*4/((3222.2+4000.6)/2)", "Derived", Q10 + "：FY2027 Q1 利息費用 46.33 百萬美元 × 4 ÷ 平均借款（3,222.2 與 4,000.6 的平均），約 5.1%", "借款以定期貸款與循環額度為主"),
         tax_w=("=tx", "Interested-party", "＝In 頁 tx（non-GAAP 稅率，公司指引 18%–20%）", "GAAP 稅前近三年有虧損年度（FY2024 −147.6），有效稅率不具代表性；NOPAT 亦用 tx"),
-        debt=("=4.0006", "Verified", Q10 + "：長期借款帳面 4,000.6（一年內到期 19.9＋非流動 3,980.7；US$M）", "FY2026 年底 3,222.2；Q1 動用循環額度 773"),
+        debt=("=4.0334", "Verified", Q10 + " 債務附註：本金合計 4,033.4（Term A 1,140.6＋Term B 1,080.0＋其他信用額度 802.8＋當地額度 6.7＋德國廠房貸款 13.2＋5.00% 優先票據 990.0；US$M）；帳面 4,000.6（扣發行成本與折價 32.8）", "v0.4.8 用帳面 4.0006；FY2026 年底帳面 3,222.2；Q1 動用循環額度 773"),
         lease=("=0.0683+0.2781+0.0142", "Verified", Q10 + "：營業租賃負債 68.3＋278.1；融資租賃 14.2（FY2026 年底；US$M）", "—"),
         cash=("=1.5529+0.2", "Verified", Q10 + "：現金及約當現金 1,552.9＋短期投資 200.0（US$M）", "受限現金（流動 44.6、非流動 538.8）不計入"),
         inv=(0.0, "Verified", Q10 + "：無重大權益法或權益證券投資科目", "—"),
@@ -467,7 +467,7 @@ for j, s in enumerate(SC):
 V.cell(22, 1, "現價 ÷ 共識未來 12 月 EPS（9/12 × FY2027＋3/12 × FY2028）"); V["B22"] = "=px/(cons_eps27*9/12+cons_eps28*3/12)"; V["B22"].number_format = "0.0"
 V.cell(23, 1, "現價 ÷ 52 週高點 − 1"); V["B23"] = "=px/px_hi-1"; V["B23"].number_format = "0%"
 V.cell(24, 1, "現價 ÷ FY2027 Q1 EPS 實績年化"); V["B24"] = "=px/(q1_eps*4)"; V["B24"].number_format = "0.0"
-V["E19"] = "FY2027 三情境只差在網通 CPO 情境（顆數係數從 CY2028 開始）"; V["E24"] = "1.95 × 4"
+V["E19"] = "FY2027 三情境只差在網通 CPO 情境（顆數係數從 CY2028 開始）"; V["E24"] = '="FY2027 Q1 實績 "&TEXT(q1_eps,"0.00")&" × 4（原指引中點 1.95）"'
 V.cell(26, 1, "2. 循環位置（本模型營收最高的會計年度）").font = BOLD
 hdr(V, 27, ["情境", "營收最高年（FY2026–FY2029）", "FY2027 判定", "規則倍數（P/E）", "見頂年是否未知", "說明"])
 for i, s in enumerate(SC, 28):
@@ -840,8 +840,8 @@ def _ebit(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tx" for y in FY_X}, ebit_note="non-GAAP 營業利益 − fc_sbc × 營收；FY2030 起營業利益＝（淨利 − nci）÷（1 − tx）＋ int_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.5, title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日後只計 2027-01～06）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.5529+0.2+0-4.0006-(0.0683+0.2781+0.0142)-0.3317",
-                             nc_note="2026-09-30 資產負債表（US$B）：現金 1.5529＋短期投資 0.2 − 借款 4.0006 − 租賃（0.0683＋0.2781＋0.0142）− 非控制權益 0.3317") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.5529+0.2+0-4.0334-(0.0683+0.2781+0.0142)-0.3317",
+                             nc_note="2026-09-30 資產負債表（US$B）：現金 1.5529＋短期投資 0.2 − 借款本金 4.0334 − 租賃（0.0683＋0.2781＋0.0142）− 非控制權益 0.3317") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = 5, max(TPT["dcftp"], 5 + FD.summary_rows(stub=True) - 1)   # 第二輪修正：stub 多兩列（用原空白列）
@@ -1143,7 +1143,7 @@ if _CR and not OVR:
 _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.4\.[456]", _h)
-wb["README"]["A1"] = _re.sub(r"v0\.4\.[4567]", "v0.4.8", _h, count=1) + "；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；v0.4.8（2026-11-24）：全年利息與其他淨支出假設改為 FY2027 Q1 實績 × 4（外部稽核優化 W3；會改值，現價與同業報價不變）；" + _t
+wb["README"]["A1"] = _re.sub(r"v0\.4\.[4567]", "v0.4.9", _h, count=1) + "；v0.4.9（2026-12-05）：借款由帳面 4.0006 改本金 4.0334（Gemini G-A01 第 14 批）；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；v0.4.8（2026-11-24）：全年利息與其他淨支出假設改為 FY2027 Q1 實績 × 4（外部稽核優化 W3；會改值，現價與同業報價不變）；" + _t
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cohr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("COHR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

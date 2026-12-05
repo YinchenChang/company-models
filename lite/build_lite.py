@@ -191,9 +191,17 @@ MRVPR = "https://www.sec.gov/Archives/edgar/data/0001835632/000119312526442714/d
 inp("px", "股價（2026-11-20 收盤）", "US$", None, 460.54, None, "Interested-party", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（LITE；`closes_20261109_20261120.csv`）", "v0.5.7 為 2026-11-13 收盤 596.62；v0.5.6 為 2026-11-05 收盤 509.70；v0.5.3 為 2026-11-04 收盤 626.75；原 v0.5.2：756.17（2026-10-23）")
 inp("mrg_x", "併購換股比例（每股 LITE 換 MRVL 普通股）", "股", None, 4.5, None, "Verified", "Marvell 8-K（2026-11-02 申報；" + MRV8K + "）：每股 Lumentum 普通股轉換為 4.500 股 Marvell 普通股（全股票；零股付現）", "Lumentum 8-K（" + MRG + "）；公司公告隱含約 1,132 美元／股（2026-10-28 收盤）；外部日 2027-11-01（可延至 2028-08-01），預計 2028 上半年完成")
 inp("mrvl_px", "MRVL 股價（2026-11-20 收盤；換股價值用）", "US$", None, 122.28, None, "Interested-party", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（MRVL；`closes_20261109_20261120.csv`）", "v0.5.7 為 2026-11-13 收盤 156.76；v0.5.6 為 2026-11-05 收盤 133.55；v0.5.3 為 2026-11-04 收盤 159.80")
-inp("mrvl_tp", "MRVL 模型加權目標價（mrvl/ v0.3.6）", "US$", None, 72.87, None, "Derived", "mrvl/dist/20261116_邁威爾個股模型_v0.3.6.xlsx Val 頁「目標價（DCF 與 Comparable 加權）」72.87（B40；MRVL 現價 2026-11-13 收盤；v0.3.5 為 64.73〔現價 133.55，2026-11-05〕；v0.3.4 建置時為 67.36，Siliconomics v0.19 下游重建後 64.73）；v0.5.3 為 v0.3.3 的 72.35（現價 159.80，2026-11-04）", "MRVL 模型本版未做合併後 pro forma（列為下一版）；本列只作對照，不進 LITE 加權目標價")
+# v0.5.9：改為建置時讀 mrvl/dist 現行成品（原寫死 v0.3.6 的 72.87；每週換價後 MRVL 目標價每週變動）。lite 在 cascade 排在 mrvl 之前，第二輪收斂
+import glob as _g_m, openpyxl as _ox_m
+_MRVL_F = sorted(f for f in _g_m.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mrvl", "dist", "*.xlsx")))
+assert len(_MRVL_F) == 1, _MRVL_F
+_mv = _ox_m.load_workbook(_MRVL_F[0], data_only=True)["Val"]
+_MRVL_TP = [_mv.cell(c.row, 2).value for c in _mv["A"] if c.value == "目標價（DCF 與 Comparable 加權）"]
+assert len(_MRVL_TP) == 1 and isinstance(_MRVL_TP[0], (int, float)), _MRVL_TP
+_MRVL_N = os.path.basename(_MRVL_F[0])
+inp("mrvl_tp", "MRVL 模型加權目標價（mrvl/ 現行成品，建置時讀取）", "US$", None, round(_MRVL_TP[0], 2), None, "Derived", "mrvl/dist/" + _MRVL_N + " Val 頁「目標價（DCF 與 Comparable 加權）」（建置時讀取快取值，四捨五入到 0.01）；v0.5.8 以前寫死 MRVL v0.3.6 的 72.87", "MRVL 模型未做合併後 pro forma；本列只作對照，不進 LITE 加權目標價")
 inp("px_hi", "2026 年內高點", "US$", None, 1143, None, "Interested-party", IVS + "：2026 年內低點 317.61、高點 1,143", "52 週高點：未找到（以年內高點代用）")
-inp("sh_basic", "普通股股數（2026-08-14）", "百萬股", None, 89.7, None, "Verified", K10 + "：8,970 萬股", "—")
+inp("sh_basic", "普通股股數（2026-10-30）", "百萬股", None, 90.7, None, "Verified", "Lumentum FY2027 第一季 10-Q（2026-11-03 申報）封面：2026-10-30 流通 90.7 百萬股", "v0.5.8 為 2026-08-14 的 89.7（10-K 封面）")
 for s, w in (("A", 0.3), ("B", 0.5), ("C", 0.2)):
     inp(f"tp_w{s}", f"目標價情境權重 {s}", "%", None, w, None, "Assumed", "Andy 可改（工作單 2026-10-25 預設 A 0.3／B 0.5／C 0.2）", "三者合計應為 100%（Val 頁第 0 節列示）")
 
@@ -218,10 +226,10 @@ for _row in FD.in_rows(dict(
         beta_fixed=("=(beta_u-beta_du)*(1+(1-tax_w)*beta_de)", "=beta_u*(1+(1-tax_w)*beta_de)", "=(beta_u+beta_du)*(1+(1-tax_w)*beta_de)", "Derived",
                     "自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；以本公司市值 D/E 與稅率重新加槓桿（Hamada：βL＝βU ×（1＋(1 − tax_w) × D/E）；Andy 2026-11-05 21:21）",
                     "低／高＝β_u ∓ beta_du（0.3），各自同式重新加槓桿（Analogy；工作單第二輪修正，Andy 2026-11-05 23:16 定案；tools/fcff_dcf.py v2 write_sens）；個股迴歸 β 未取得"),
-        kd=("=rf+0.01", "Assumed", "可轉債以轉換股數計入稀釋股數、不列負債（見 debt_v）；kd 只用於租賃", "負債占資本 < 0.1%，對 WACC 影響可忽略"),
+        kd=("=rf+0.01", "Assumed", "稅前負債成本假設＝無風險利率＋1pt；可轉債票面 0.375%–1.50% 不代表資金成本（選擇權價值另計），未用", "v0.5.9 起債務列本金 1.4083（見 debt_v），負債權重不再可忽略"),
         tax_w=("=tx", "Interested-party", "＝In 頁 tx（non-GAAP 稅率，公司指引 16.5%）", "GAAP 稅額近兩年為負（遞延稅資產迴轉），不具代表性；NOPAT 亦用 tx"),
-        debt=(0.0, "Derived", Q10 + "：可轉債帳面 1,399.6（一年內到期 1,360.3＋非流動 39.3；面額 1,317.5，US$M）深度價內；公司 non-GAAP 稀釋股數 101.0 百萬股已含轉換股數，故不再列為負債（避免重複）",
-              "若改以現金償還本金、只計超額股數，淨現金少 1.40、股數也要相應減少（未做此敏感度）"),
+        debt=(1.4083, "Verified", Q10 + " 附註 9：可轉債本金 1,317.5（2026、2028、2029、2032 年到期者 4.2＋21.1＋27.2＋1,265.0）＋日本定期貸款 90.8＝1,408.3（US$M；帳面合計 1,399.6）。各期可轉債轉換時本金須以現金支付，只有超過本金的轉換價值可用股票（附註 3、附註 9）",
+              "v0.5.8 為 0，理由是稀釋股數已含轉換股數；但 10-Q 附註 3 的稀釋股數只含超過本金部分的 6.5 百萬股，本金沒有被股數涵蓋，屬漏計。2026-10-30 前已收到 779.9 的提前轉換請求，本金將以現金交割（現金與債務同減，淨額不變）"),
         lease=("=0.0138+0.0168", "Verified", Q10 + "：營業租賃負債 13.8＋16.8（US$M）", "—"),
         cash=("=1.2722+0.7074", "Verified", Q10 + "：現金及約當現金 1,272.2＋短期投資 707.4（US$M）", "FY2026 年底 2,043.5＋694.9"),
         inv=(0.0, "Verified", Q10 + "：無重大權益證券投資科目", "—"),
@@ -229,7 +237,7 @@ for _row in FD.in_rows(dict(
         stub=dict(bs_date="2026-09-26", val_date="2026-12-31", bs_src=Q10,
                   div=(0, "Verified", "Lumentum 不配息；10-Q：該段無已宣告買回金額", "—")),
         dps=(0, "Verified", "Lumentum 不配息", "—"),
-        sh=("=sh_q1/1000", "Verified", "FY2027 第一季 non-GAAP 稀釋股數 101.0 百萬股（In 頁 sh_q1；含可轉債與特別股轉換）÷ 1,000＝十億股", "Marvell 合併協議（全股票）未反映"),
+        sh=("=sh_q1/1000", "Verified", "FY2027 第一季 non-GAAP 稀釋股數 101.0 百萬股（In 頁 sh_q1；含特別股轉換，以及可轉債轉換價值超過本金部分的股數；本金部分列在 debt_v）÷ 1,000＝十億股", "Marvell 合併協議（全股票）未反映"),
         fc_da=(None, "=(110.6/1359.2+104.3/1645+128.8/3014)/3", None, "Derived",
                K10X + "：折舊（不含無形資產攤銷）÷ 營收，FY2024 110.6 ÷ 1,359.2＝8.14%、FY2025 104.3 ÷ 1,645.0＝6.34%、FY2026 128.8 ÷ 3,014.0＝4.27%，平均",
                "本模型 EBIT 為 non-GAAP（已排除收購無形資產攤銷），故只加回折舊"),
@@ -858,8 +866,8 @@ def _ebit(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tx" for y in FY_X}, ebit_note="non-GAAP 營業利益 − fc_sbc × 營收；FY2030 起營業利益＝淨利 ÷（1 − tx）− oi_oth") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.5, title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日後只計 2027-01～06）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.2722+0.7074+0-0-(0.0138+0.0168)-0",
-                             nc_note="2026-09-26 資產負債表（US$B）：現金 1.2722＋短期投資 0.7074 − 租賃（0.0138＋0.0168）；可轉債 1.3996 以轉換股數計入稀釋股數，不列負債") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="1.2722+0.7074+0-1.4083-(0.0138+0.0168)-0",
+                             nc_note="2026-09-26 資產負債表（US$B）：現金 1.2722＋短期投資 0.7074 − 債務本金 1.4083（可轉債 1.3175＋日本定期貸款 0.0908）− 租賃（0.0138＋0.0168）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = 5, max(TPT["dcftp"], 5 + FD.summary_rows(stub=True) - 1)   # 第二輪修正：stub 多兩列（用原空白列）
@@ -992,7 +1000,7 @@ V.cell(MRG_R["xv"], 3, f"=B{MRG_R['xv']}/px-1").number_format = "+0.0%;-0.0%"
 V.cell(MRG_R["xv"], 5, "Marvell 8-K（2026-11-02）：每股換 4.500 股 MRVL；MRVL 2026-11-20 收盤（In 頁 mrvl_px）")
 V.cell(MRG_R["xt"], 1, "換股比例 × MRVL 模型加權目標價"); V.cell(MRG_R["xt"], 2, "=mrg_x*mrvl_tp").number_format = "#,##0.00"
 V.cell(MRG_R["xt"], 3, f"=B{MRG_R['xt']}/px-1").number_format = "+0.0%;-0.0%"
-V.cell(MRG_R["xt"], 5, "MRVL 模型 v0.3.6 加權目標價（In 頁 mrvl_tp；未做合併後 pro forma）")
+V.cell(MRG_R["xt"], 5, "MRVL 模型現行成品加權目標價（In 頁 mrvl_tp，建置時讀取；未做合併後 pro forma）")
 V.cell(MRG_R["tp"], 1, "對照：LITE 獨立估值加權目標價（基準）"); V.cell(MRG_R["tp"], 2, f"=B{TPT['tpw']}").number_format = "#,##0.00"
 V.cell(MRG_R["tp"], 3, f"=B{MRG_R['tp']}/px-1").number_format = "+0.0%;-0.0%"
 V.cell(MRG_R["note"], 1, f'="併購協議（Marvell 8-K 2026-11-02）：每股 LITE 換 "&TEXT(mrg_x,"0.0")&" 股 MRVL（全股票），預計 2028 上半年完成；協議下 LITE 股價主要跟隨換股價值 "&TEXT(B{MRG_R["xv"]},"0.00")&" 美元（以 MRVL 模型加權目標價換算 "&TEXT(B{MRG_R["xt"]},"0.00")&"）；投資建議仍依獨立估值規則判定"')
@@ -1169,6 +1177,10 @@ if _CR and not OVR:
     _vr = [r for r in range(1, _RD.max_row + 1) if str(_RD.cell(r, 1).value or "").startswith("v0.5.6（2026-11-15）：MRVL 模型加權目標價對照值")]
     assert len(_vr) == 1, _vr
     _RD.cell(_vr[0], 1).value = _V57 + _RD.cell(_vr[0], 1).value
+    # v0.5.9（2026-12-05，Gemini G-A01 第 14 批 A01-lite-01、02）：README A1 版號
+    _a1 = _RD["A1"].value; _h, _t = _a1.split("；", 1)
+    assert "v0.5.8" in _h, _h
+    _RD["A1"].value = _h.replace("v0.5.8", "v0.5.9", 1) + "；v0.5.9（2026-12-05）：債務改列本金 1.4083（原 0）、MRVL 對照值改建置時讀取、普通股股數改 10-Q 封面；" + _t
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lite")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LITE_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
