@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/adobe.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "adobe": {
+   "ticker": "ADBE",
+   "own_ps": 3.2761,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.9173,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "ADSK": 6.489,
+      "INTU": 3.3252,
+      "CRM": 3.3758,
+      "NOW": 5.6814,
+      "WDAY": 3.9595,
+      "TEAM": 4.9747,
+      "DOCU": 4.9173
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 7.775,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.36754983922829587,
+     "note": ""
+    }
+   }
+  }
+ }
+}

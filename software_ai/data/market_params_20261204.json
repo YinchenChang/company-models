@@ -1,0 +1,53 @@
+{
+ "as_of_target": "2026-12-02",
+ "rf": {
+  "US": {
+   "value": 0.0508,
+   "date": "2026-12-02",
+   "source": "CBOE 10 年期殖利率指數 ^TNX 收盤 5.076（Yahoo Finance，GitHub Actions run 47047016225）",
+   "second_source": "FRED DGS10 https://fred.stlouisfed.org/data/DGS10.txt 至 2026-11-30＝4.93（12-01、12-02 擷取時尚未公布）；重疊日 ^TNX 11-27 4.936 對 FRED 4.94、11-30 4.923 對 4.93，差不到 1bp",
+   "tag": "Verified",
+   "note": "11-30 至 12-02 上升約 15bp（^TNX 12-01 5.054、12-02 5.076）。FRED 公布 12-02 值後應複核。"
+  },
+  "JP": {
+   "value": 0.02724,
+   "date": "2026-12-01",
+   "source": "日本財務省 JGB 利率 CSV（jgbcme.csv）10 年欄 https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv",
+   "second_source": null,
+   "tag": "Verified",
+   "note": "擷取時（2026-12-03）財務省最新一筆為 12-01＝2.724；12-02 尚未公布，早現價日 1 個交易日。"
+  },
+  "KR": {
+   "value": 0.0394,
+   "date": "2026-12-02",
+   "source": "Trading Economics 南韓 10 年期公債頁（3.9350，敘述句 3.94% on December 2, 2026；前值 3.85）https://tradingeconomics.com/south-korea/government-bond-yield",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤（未取得韓國銀行 ECOS 或 KOFIA）；單一來源。"
+  },
+  "DE": {
+   "value": 0.0331,
+   "date": "2026-12-02",
+   "source": "Trading Economics 德國 10 年期公債頁（3.3098；前值 3.33）https://tradingeconomics.com/germany/government-bond-yield",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤；單一來源。"
+  },
+  "HK": {
+   "value": 0.04,
+   "date": "2026-12-02",
+   "source": "Trading Economics 香港 10 年期公債頁（3.9960；前值 3.92）https://tradingeconomics.com/hong-kong/government-bond-yield",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤；單一來源。本批沒有模型取用。"
+  },
+  "CN": {
+   "value": 0.0156,
+   "date": "2026-12-02",
+   "source": "Trading Economics 中國 10 年期公債頁（1.5624；前值 1.58）https://tradingeconomics.com/china/government-bond-yield",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤；單一來源。"
+  }
+ }
+}

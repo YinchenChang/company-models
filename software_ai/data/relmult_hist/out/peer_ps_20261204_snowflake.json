@@ -1,0 +1,38 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/snowflake.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "snowflake": {
+   "ticker": "SNOW",
+   "own_ps": 19.0146,
+   "groups": {
+    "all": {
+     "peer_median_ps": 15.09385,
+     "n_peers": 8,
+     "n_listed": 8,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "DDOG": 15.7459,
+      "MDB": 7.5292,
+      "NET": 50.3569,
+      "CRWD": 47.9112,
+      "NOW": 5.6814,
+      "PLTR": 58.8166,
+      "ESTC": 4.5253,
+      "ZS": 14.4418
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 16.555,
+      "n_peers": 8
+     },
+     "change_vs_db": -0.08826034430685592,
+     "note": ""
+    }
+   }
+  }
+ }
+}

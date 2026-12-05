@@ -1,0 +1,33 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/accenture.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "accenture": {
+   "ticker": "ACN",
+   "own_ps": 2.0436,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.4994,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CTSH": 1.3482,
+      "INFY": 2.5728,
+      "GIB": 1.4994
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.62,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.07444444444444442,
+     "note": ""
+    }
+   }
+  }
+ }
+}

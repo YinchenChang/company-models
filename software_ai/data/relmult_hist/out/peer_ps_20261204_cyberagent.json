@@ -1,0 +1,83 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/cyberagent.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "cyberagent": {
+   "ticker": "CYBERAGENT",
+   "own_ps": 0.6928,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.10125,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "LYCORP": 1.6433,
+      "NAVER": 1.828,
+      "KAKAO": 1.5906,
+      "META": 6.6329,
+      "PINS": 2.5538,
+      "TTD": 2.3745
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 4.79,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.5613256784968685,
+     "note": ""
+    },
+    "Media": {
+     "peer_median_ps": 2.10125,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "LYCORP": 1.6433,
+      "NAVER": 1.828,
+      "KAKAO": 1.5906,
+      "META": 6.6329,
+      "PINS": 2.5538,
+      "TTD": 2.3745
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 4.79,
+      "n_peers": 2
+     },
+     "change_vs_db": -0.5613256784968685,
+     "note": ""
+    },
+    "Game": {
+     "peer_median_ps": 4.7457,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CAPCOM": 7.7561,
+      "KONAMI": 7.262,
+      "NEXON": 4.7457,
+      "SQUAREENIX": 4.0837,
+      "BANDAINAMCO": 3.3199,
+      "KOEITECMO": 7.1806,
+      "NINTENDO": 4.5593
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 5.03,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.056520874751491035,
+     "note": ""
+    }
+   }
+  }
+ }
+}

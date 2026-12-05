@@ -1,0 +1,102 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/lycorp.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "lycorp": {
+   "ticker": "LYCORP",
+   "own_ps": 1.6433,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.0442,
+     "n_peers": 10,
+     "n_listed": 10,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CYBERAGENT": 0.6928,
+      "RECRUIT": 5.8206,
+      "NAVER": 1.828,
+      "META": 6.6329,
+      "RAKUTEN": 0.4279,
+      "ZOZO": 4.3201,
+      "MERCARI": 2.2604,
+      "MONOTARO": 3.2775,
+      "PYPL": 1.3926,
+      "XYZ": 1.8103
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 2.395,
+      "n_peers": 10
+     },
+     "change_vs_db": -0.1464718162839248,
+     "note": ""
+    },
+    "Media": {
+     "peer_median_ps": 3.8243,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CYBERAGENT": 0.6928,
+      "RECRUIT": 5.8206,
+      "NAVER": 1.828,
+      "META": 6.6329
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 3.185,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.2007221350078492,
+     "note": ""
+    },
+    "Commerce": {
+     "peer_median_ps": 2.7689500000000002,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "RAKUTEN": 0.4279,
+      "ZOZO": 4.3201,
+      "MERCARI": 2.2604,
+      "MONOTARO": 3.2775
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 2.72,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.01799632352941183,
+     "note": ""
+    },
+    "Strategic": {
+     "peer_median_ps": 1.3926,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "RAKUTEN": 0.4279,
+      "PYPL": 1.3926,
+      "XYZ": 1.8103
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.12,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.2433928571428572,
+     "note": ""
+    }
+   }
+  }
+ }
+}

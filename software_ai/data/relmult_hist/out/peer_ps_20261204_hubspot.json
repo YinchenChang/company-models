@@ -1,0 +1,41 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/hubspot.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "hubspot": {
+   "ticker": "HUBS",
+   "own_ps": 2.5948,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.9173,
+     "n_peers": 11,
+     "n_listed": 11,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CRM": 3.3758,
+      "NOW": 5.6814,
+      "WDAY": 3.9595,
+      "ADBE": 3.2761,
+      "INTU": 3.3252,
+      "TEAM": 4.9747,
+      "MNDY": 2.1422,
+      "DOCU": 4.9173,
+      "TWLO": 5.0072,
+      "ZM": 5.2662,
+      "DDOG": 15.7459
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.03,
+      "n_peers": 11
+     },
+     "change_vs_db": 0.2201736972704713,
+     "note": ""
+    }
+   }
+  }
+ }
+}

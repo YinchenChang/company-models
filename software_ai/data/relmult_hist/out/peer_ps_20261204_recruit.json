@@ -1,0 +1,111 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/recruit.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "recruit": {
+   "ticker": "RECRUIT",
+   "own_ps": 5.8206,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.1948,
+     "n_peers": 13,
+     "n_listed": 13,
+     "missing": [],
+     "n_stale": 1,
+     "stale": [
+      "RANDSTAD(2026-12-03)"
+     ],
+     "peers": {
+      "SEEK": 3.6476,
+      "ZIP": 1.1948,
+      "BZ": 4.6387,
+      "NAUKRI": 23.1745,
+      "PERSOL": 0.3717,
+      "RANDSTAD": 0.3143,
+      "MAN": 0.1133,
+      "RHI": 0.7078,
+      "CYBERAGENT": 0.6928,
+      "LYCORP": 1.6433,
+      "ZOZO": 4.3201,
+      "MERCARI": 2.2604,
+      "RAKUTEN": 0.4279
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.7,
+      "n_peers": 12
+     },
+     "change_vs_db": 0.7068571428571431,
+     "note": ""
+    },
+    "HR Technology": {
+     "peer_median_ps": 4.14315,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SEEK": 3.6476,
+      "ZIP": 1.1948,
+      "BZ": 4.6387,
+      "NAUKRI": 23.1745
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.49,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.0772494432071269,
+     "note": ""
+    },
+    "Staffing": {
+     "peer_median_ps": 0.34299999999999997,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 1,
+     "stale": [
+      "RANDSTAD(2026-12-03)"
+     ],
+     "peers": {
+      "PERSOL": 0.3717,
+      "RANDSTAD": 0.3143,
+      "MAN": 0.1133,
+      "RHI": 0.7078
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.265,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.29433962264150937,
+     "note": ""
+    },
+    "MMT": {
+     "peer_median_ps": 1.6433,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CYBERAGENT": 0.6928,
+      "LYCORP": 1.6433,
+      "ZOZO": 4.3201,
+      "MERCARI": 2.2604,
+      "RAKUTEN": 0.4279
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.42,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.15725352112676072,
+     "note": ""
+    }
+   }
+  }
+ }
+}

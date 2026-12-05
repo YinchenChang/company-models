@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/kakao.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "kakao": {
+   "ticker": "KAKAO",
+   "own_ps": 1.5906,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.1909,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "NAVER": 1.828,
+      "LYCORP": 1.6433,
+      "GOOGL": 7.4424,
+      "META": 6.6329,
+      "PINS": 2.5538,
+      "CYBERAGENT": 0.6928
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 2.445,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.10392638036809809,
+     "note": ""
+    }
+   }
+  }
+ }
+}

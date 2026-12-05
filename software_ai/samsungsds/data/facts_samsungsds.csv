@@ -160,9 +160,9 @@
 可轉換債券（KKR）面額,1220000,百萬韓元,發行 2026-04（到期 2032-04-30）,第 24 回無記名無擔保私募可轉債，票面與到期利率各 2.5%；無重設（refixing）、六年鎖定,https://www.smarttoday.co.kr/ko-kr/articles/106509｜스마트투데이 2026-04（KKR 可轉換債條件）,2026-11-29,Verified,媒體引公司公告：條件以公司公告為準，未取得公告原文
 可轉換債券轉換價,180000,韓元,2026-04,基準股價的 118.265%,https://www.smarttoday.co.kr/ko-kr/articles/106509｜스마트투데이 2026-04（KKR 可轉換債條件）,2026-11-29,Verified,
 可轉換債券轉換股數,6.777777,百萬股,2026-04,占發行前已發行股數 8.76%,https://www.smarttoday.co.kr/ko-kr/articles/106509｜스마트투데이 2026-04（KKR 可轉換債條件）,2026-11-29,Verified,
-現價（KRX 收盤 2026-12-02）,216000.0,韓元,2026-12-02,software_ai/data/px/closes_20261202.csv（Yahoo Finance 018260.KS 日線收盤，未還原股利）,closes_20261202.csv｜software_ai/data/px/closes_20261202.csv（現價與匯率全批統一值）,2026-11-29,Verified,
-美元兌韓元（2026-12-02）,1327.47998,韓元,2026-12-02,software_ai/data/px/closes_20261202.csv FX_USDKRW,closes_20261202.csv｜software_ai/data/px/closes_20261202.csv（現價與匯率全批統一值）,2026-11-29,Verified,
-10 年期韓國國債殖利率（全批統一值）,0.0394,比率,2026-12-02,software_ai/data/market_params_20261202.json（Trading Economics，非官方收盤）,market_params_20261202.json｜software_ai/data/market_params_20261202.json（rf 全批統一值）,2026-11-29,Interested-party,單一來源，無官方收盤值可核
+現價（KRX 收盤 2026-12-04）,238000.0,韓元,2026-12-04,software_ai/data/px/closes_20261204.csv（Yahoo Finance 018260.KS 日線收盤，未還原股利）,closes_20261202.csv｜software_ai/data/px/closes_20261202.csv（現價與匯率全批統一值）,2026-11-29,Verified,
+美元兌韓元（2026-12-04）,1316.390015,韓元,2026-12-04,software_ai/data/px/closes_20261204.csv FX_USDKRW,closes_20261202.csv｜software_ai/data/px/closes_20261202.csv（現價與匯率全批統一值）,2026-11-29,Verified,
+10 年期韓國國債殖利率（全批統一值）,0.0394,比率,2026-12-02,software_ai/data/market_params_20261204.json（Trading Economics，非官方收盤）,market_params_20261202.json｜software_ai/data/market_params_20261202.json（rf 全批統一值）,2026-11-29,Interested-party,單一來源，無官方收盤值可核
 Beta（5Y，資料商）,1.28,倍,2026-09-18,StockAnalysis,https://stockanalysis.com/quote/krx/018260/statistics/｜StockAnalysis 統計頁（價格日 2026-09-18）,2026-11-29,Verified,
 賣方目標價：大和（Daol）,270000,韓元,2026-10-29,ZDNet 報導；單家,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,賣方分析師：評等與交易業務誘因
 賣方目標價：iM 證券,270000,韓元,2026-10-29,ZDNet 報導；單家,https://zdnet.co.kr/view?no=20261029104542｜ZDNet Korea 2026-10-29 3Q26 業績報導（引公司資料與 LS 證券）,2026-11-29,Interested-party,同上

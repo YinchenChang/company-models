@@ -1,0 +1,34 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/fujitsu.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "fujitsu": {
+   "ticker": "FUJITSU",
+   "own_ps": 1.912,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.0299,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "HITACHI": 2.2362,
+      "NEC": 1.8236,
+      "NRI": 4.7332,
+      "BIPROGY": 1.1594
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 1.615,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.25690402476780183,
+     "note": ""
+    }
+   }
+  }
+ }
+}

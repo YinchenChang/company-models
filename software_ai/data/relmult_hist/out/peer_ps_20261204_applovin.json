@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/applovin.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "applovin": {
+   "ticker": "APP",
+   "own_ps": 16.8681,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.35975,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PINS": 2.5538,
+      "TTD": 2.3745,
+      "RDDT": 6.0866,
+      "U": 10.0941,
+      "META": 6.6329,
+      "GOOGL": 7.4424
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 8.26,
+      "n_peers": 5
+     },
+     "change_vs_db": -0.23005447941888613,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/cognizant.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "cognizant": {
+   "ticker": "CTSH",
+   "own_ps": 1.3482,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.7715,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "ACN": 2.0436,
+      "INFY": 2.5728,
+      "GIB": 1.4994,
+      "EPAM": 1.4947,
+      "GLOB": 0.8358,
+      "WIT": 2.15
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.62,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.09351851851851856,
+     "note": ""
+    }
+   }
+  }
+ }
+}
