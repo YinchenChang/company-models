@@ -11,6 +11,7 @@ name: swai-weekly-px
 on:
   schedule:
     - cron: '47 0 * * 6'
+    - cron: '17 4 * * 6'   # 備援（台北週六 12:17）：2026-12-05 第一次排程被 GitHub 延後約 7.7 小時。前一個時點已跑完時，本次抓到的收盤不比前一份新，會自動略過不重建
   workflow_dispatch:
     inputs:
       end:
