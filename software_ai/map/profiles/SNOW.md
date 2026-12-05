@@ -89,6 +89,8 @@ asof: 2026-11-23
 - 口徑：資料庫彙整的機構與內部人持股，頁面未標明資料日期，已偏舊；2026 年委託書的受益所有權表本次未能取得，故不是最新申報值 [外部・未經本專案檢核：Simply Wall St 持股頁，2026-11 讀取]。
 
 ## 近期重大事件
+- 2026-12-02｜3Q FY27 財報：營收 US$17.4 億（年增 43%）、產品營收 US$16.8 億（年增 45%，連續四季加速）、NRR 129%、RPO US$95.7 億（年增 21%），CoWork 逾 8,500 個客戶帳戶；4Q 產品營收指引 US$17.19–17.24 億（年增 40–41%），FY27 產品營收指引由 US$60.70 億上調至 US$62.32 億（年增 39%）｜AI 資料層消費加速 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-02｜任命 2017 年起任職的 Brad Floering 為財務長（12-01 生效），接替因個人因素離職的 Brian Robins｜內部晉升，財務紀律延續 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-03｜Expedition 2026 大會發表 CoCo Cloud Agents 與 CoCo Automations：AI 代理自動處理資料管線的例行修復，工程師審核後上線｜是 AI 功能擴大變現的產品路線 [外部新聞：Snowflake 新聞稿]
 - 2026-11-02｜公司宣布 FY2027 Q3 財報定於 2026-12-02 美股收盤後｜研究包寫發布日未找到，此為新資訊 [外部新聞：Snowflake 新聞稿]
 - 2026-09-03｜FY2027 Q2 財報（2026-09-02 發布）：營收 US$1,546.8M、產品營收年增 37%，FY2027 產品營收指引上修到 US$6.07B，非 GAAP 產品毛利率指引由 75.0% 降到 74.0%；股價盤中一度大漲逾兩成｜成長加速，但 AI 稀釋毛利 [本專案：research_snowflake.md 第 3.2 節、第 7 節；外部新聞：The Motley Fool，2026-09-03]
@@ -110,3 +112,5 @@ asof: 2026-11-23
 6. [Snowflake to Announce Financial Results for the Third Quarter of Fiscal 2027 on December 2, 2026](https://www.snowflake.com/en/news/press-releases/fy27-q3-earnings-date-announcement/)（2026-11-02）
 7. [Snowflake Expedition 2026：autonomous data engineering](https://www.snowflake.com/en/news/press-releases/expedition-2026-autonomous-data-engineering/)（2026-11-03）
 8. [Why Snowflake Stock Rocketed Higher Today](https://www.fool.com/investing/2026/09/03/why-snowflake-stock-rocketed-higher-today/)（2026-09-03）
+9. [Snowflake Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1640147/000164014726000046/fy2027q3earnings.htm)（2026-12-02）
+10. [Snowflake CFO appointment（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1640147/000162828026076732/exhibit991-prfinal.htm)（2026-12-02）

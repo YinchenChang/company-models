@@ -80,6 +80,7 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 17.25%、機構 73.36%（占流通 88.65%）、機構家數 3,171。13F 表不含個人／家族信託的大股東。對照 2026 proxy（受益所有權，資料日 2026/4/2，流通股 1,259,169,438）：The Bechtolsheim Family Trust 183,799,896 股（14.6%）、BlackRock 73,684,608 股（5.9%）、Jayshree Ullal 29,300,817 股（2.3%）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-03｜3Q26 財報：營收約 US$36.6 億（年增 58.5%、季增 20.5%，高於原指引 US$33 億）、non-GAAP 營益率 49.1%、non-GAAP EPS US$1.20；4Q26 指引營收 US$39–40 億、non-GAAP 營益率 48–49%、non-GAAP EPS US$1.26–1.30｜AI 乙太網交換器需求與高營益率 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-22｜股價單日大跌；媒體歸因於前波漲多獲利了結、執行長與財務長依預定計畫賣股、多家目標價下修 [外部新聞：TradingKey]
 - 2026-10-21｜TD Cowen 目標價由 250 下修到 205 美元 [本專案：先驗比對_Arista_20261024.md 資料表]
 - 2026-10-09～16｜股價自歷史高點連跌一週；Reuters 指市場擔心舉債建 AI 基礎設施的業者能否回本，非公司本身利空 [外部新聞：TIKR 引 Reuters]
@@ -99,3 +100,4 @@ asof: 2026-10-25
 2. [Arista Networks Inc Stock (ANET) Moved Down by 7.22% on Oct 22](https://www.tradingkey.com/news/market-movers/262232985-market-movers-anet-20261022)（2026-10-22）
 3. [Arista Networks Stock Fell 18% From Its Record in One Week](https://www.tikr.com/blog/arista-networks-stock-fell-18-from-its-record-in-one-week-heres-what-the-selloff-missed-and-where-the-stock-could-go-by-2030)（2026-10）
 4. [Arista Networks management (Simply Wall St)](https://simplywall.st/stocks/de/tech/etr-1170/arista-networks-shares/management)（2026-10）
+5. [Arista Networks Q3 2026 Earnings Release（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1596532/000159653226000252/ex991q326-earningsrelease.htm)（2026-11-03）

@@ -85,6 +85,7 @@ asof: 2026-10-25
 - 註：Yahoo 13F（2026-06-30）前五為 BlackRock 5.25%（11.53M）、Goldman 4.47%（9.8M）、Invesco 3.16%、Orbis Allan Gray 2.96%、Bank of America 2.80%；與 Simply Wall St 的比例因分母與更新日不同而有差異。 [外部・未經本專案檢核：Yahoo Finance NBIS holders，資料日 2026-06-30] Nvidia 的預付認股權證不在 13F 中。已發行股數約 271.9M（2026-06-30）。 [外部・未經本專案檢核：sec-api：Nebius financial analysis（FY2025 分部彙整，20-F 2026-04-3，日期未載]
 
 ## 近期重大事件
+- 2026-11-12｜3Q26 財報：營收 US$9.808 億（年增 571%）、調整後 EBITDA US$4.658 億（去年同期 −US$0.052 億）、調整後淨利 US$0.909 億；前三季營收 US$19.621 億（年增 549%）｜AI 雲端營收爆發、單季調整後轉盈 [外部新聞：公司公告（SEC 6-K）]
 - 2026-10-22｜取得 Citi 3.5bn 美元 364 天期擔保信用額度（SOFR＋2.75%，最高 3.50%）；營運長稱約 40bn 長約可作擔保、後續仍需更多融資；股價盤中跌 6.8% [外部新聞：Invezz；TheStreet]
 - 2026-10-21｜開始公開 GPU 現貨價格；營收長稱算力價格上漲快於預期。Piper Sandler 目標價降 22% 至 $185 [外部新聞：TheStreet；Invezz]
 - 2026-10-16｜受 CoreWeave 債務疑慮與通膨數據拖累，單日跌 12.18%、收 $165.47；未見公司本身利空 [外部新聞：Foreign Policy Journal]
@@ -107,3 +108,4 @@ asof: 2026-10-25
 4. [Nebius Group Drops 12% On CoreWeave Debt Contagion](https://www.foreignpolicyjournal.com/2026/10/18/nebius-group-nasdaq-nbis-drops-12-on-coreweave-debt-contagion-but-balance-sheets-tell-different-stories-for-now/)（Foreign Policy Journal，2026-10-18）
 5. [Nebius secures up to $27bn AI infrastructure contract from Meta](https://www.datacenterdynamics.com/en/news/nebius-secures-up-to-27bn-ai-infrastructure-contract-from-meta/)（DCD，2026-03-16）
 6. [Nebius Group Q4 Earnings Call Highlights](https://www.marketbeat.com/instant-alerts/nebius-group-q4-earnings-call-highlights-2026-02-12/)（MarketBeat，2026-02-12；管理層姓名）
+7. [Nebius Q3 2026 Results（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1513845/000110465926126008/tm2629571d1_ex99-1.htm)（2026-11-12）

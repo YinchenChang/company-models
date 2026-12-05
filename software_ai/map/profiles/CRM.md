@@ -92,6 +92,7 @@ asof: 2026-11-23
 - 補充：執行長 Benioff 個人持股約 2.3%（同一來源，不在上表）。2026-03 起的 US$25B 加速回購會降低流通股數，上表比例未反映 [本專案：salesforce/data/research_salesforce.md (6)]。
 
 ## 近期重大事件
+- 2026-12-02｜3Q FY27 財報：營收 US$116 億（年增 13%，含 Informatica US$4.7 億）、cRPO US$336 億（年增 14%）、non-GAAP 營益率 36.4%、non-GAAP EPS US$4.14（年增 27%）；FY27 營收指引中點上修 US$7,500 萬（固定匯率 US$1.75 億）；US$250 億加速買回最終結算，累計 1.33 億股、流通股減少 14%｜有機訂閱成長與 AI 變現、大幅減資對 EPS 的影響 [外部新聞：公司公告（SEC 8-K）]
 - 2026-09-15 至 09-17｜Dreamforce 年度大會：推出 Agentforce Coworker、可進 Slack 與 Claude 的 AI 同事功能，以及第一個 CRM 專用推理模型 Koa（建在 NVIDIA Nemotron 上，試行中）。重要性：公司把產品重心推向代理，是 AI 變現故事的主要舞台 [外部新聞：Salesforce 官方部落格，2026-09-28]。
 - 2026-09-10｜完成收購 Fin（原 Intercom），這是一家客服 AI 代理公司。重要性：直接補強客服代理，價格未公布 [外部新聞：Salesforce 投資人關係新聞稿]。
 - 2026-08-26｜Q2 FY27 財報：營收 US$11,345M，Agentforce ARR 逾 US$1.5B（自本季起口徑納入 Slackbot 與 Headless 360），cRPO US$33.5B；全年營收指引上調到 US$46.1–46.4B。重要性：有機成長扣掉併購後約 6%，AI 營收仍小 [本專案：salesforce/data/research_salesforce.md (3c)(4)(5)]。
@@ -117,3 +118,4 @@ asof: 2026-11-23
 9. [Salesforce news August 7 2026: leadership shuffle](https://salesforcedictionary.com/news/salesforce-news-august-7-2026-leadership-shuffle-engineering-chief)（2026-08-07，二手）
 10. [Who owns Salesforce in 2026?](https://www.aol.com/finance/owns-salesforce-2026-look-largest-114900771.html)（資料日 2025-12-31）
 11. [Alexa Vignone 簡介](https://www.salesforce.com/company/alexa-vignone-bio/)（2026-11-23 讀取）
+12. [Salesforce Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm)（2026-12-02）

@@ -84,6 +84,7 @@ asof: 2026-10-25
 - proxy 5% 持有人（來源 3）：BlackRock 3,852,554 股 10.75%（13G/A，2026-07-28）、Vanguard Portfolio Management 2,166,241 股 6.05%（13G，2026-04-28）、T. Rowe Price Associates 1,941,001 股 5.42%（13G/A，2026-07-08）、Vanguard Capital Management 1,881,214 股 5.25%、FMR LLC 1,841,854 股 5.14%。BlackRock 的 13F（4.82M）與 13G（3.85M）差異原因未查明。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-02｜1Q FY27 財報：營收 US$14.745 億（年增約 51%）、non-GAAP EPS US$4.34（高於指引區間）；2Q 指引營收 US$16–16.5 億、non-GAAP EPS US$4.77–4.92；買回授權增加 US$1.03 億至共 US$6.373 億｜光模組代工營收錨點 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-20｜連跌 9 個交易日，累計約 −29%；媒體未指出公司特定原因 [外部新聞：Trefis]
 - 2026-08-18｜財報後股價下跌：毛利率年減、擴產使自由現金流轉負、第一季 EPS 指引季減，另有泰國補充稅不確定性 [外部新聞：Yahoo Finance]
 - 2026-08-17｜FY2026 財報：營收 US$4.64B、non-GAAP EPS 14.09；改為三類揭露營收；第一季營收指引中點 1.40B、EPS 4.10–4.25 [本專案：20261121_Fabrinet個股模型_v0.3.7.xlsx Q!C4、Q!C19、In!I61、In!I62；外部新聞：MarketBeat]
@@ -100,3 +101,4 @@ asof: 2026-10-25
 2. [A 9-Day Losing Streak Has Fabrinet Stock Down 29%（Trefis）](https://www.trefis.com/stock/fn/articles/619603/a-9-day-losing-streak-has-fabrinet-stock-down-29/2026-10-21)（2026-10-21）
 3. [Fabrinet Shares Slide Despite Earnings Beat（Yahoo Finance）](https://finance.yahoo.com/markets/stocks/articles/fabrinet-shares-slide-despite-earnings-102815774.html)（2026-08-18）
 4. [Fabrinet Q4 Earnings Call Highlights（MarketBeat）](https://www.marketbeat.com/instant-alerts/fabrinet-q4-earnings-call-highlights-2026-08-17/)（2026-08-17）
+5. [Fabrinet Q1 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm)（2026-11-02）

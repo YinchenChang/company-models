@@ -82,6 +82,8 @@ asof: 2026-11-17
 - 口徑：13F 機構持股彙總（二手）；頁面未標個別資料日。
 
 ## 近期重大事件
+- 2026-11-20｜董事會授予執行長 Cristiano Amon 目標價值 US$5,000 萬、財務長兼營運長 Akash Palkhiwala US$1,500 萬的五年期績效型限制股（Value Creation Awards）（11-24 申報）｜綁定核心管理層推動車用與邊緣 AI 轉型，股權激勵費用增加 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-12｜發行五檔優先無擔保公司債共 US$40 億：2028 年到期 US$7.5 億（5.000%）、2029 年 US$7.5 億（5.150%）、2031 年 US$10 億（5.350%）、2033 年 US$7.5 億（5.600%）、2036 年 US$7.5 億（5.800%）（承銷協議 11-09 簽訂）｜債務本金與平均債務成本 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-04｜FY2026 Q4 車用營收約 20 億美元，年增 89%；手機晶片年減 26%｜車用成為成長主力，抵銷部分手機下滑 [外部新聞：Zacks；xenospectrum]
 - 2026-11-04｜IoT 中的工業、網通與機器人產品年增 20%｜機器人運算開始出現在財報口徑 [外部新聞：Zacks]
 - 2026-11-04｜重申資料中心營收目標，與 Amazon 合作｜運算業務多角化 [外部新聞：xenospectrum]
@@ -99,3 +101,5 @@ asof: 2026-11-17
 3. [Qualcomm FY2026 10-K analysis（sec-api）](https://sec-api.io/insights/qualcomm-qcom-fy2026-and-q4-fy2026-earnings-sec-filing-analysis-apple-modem-exit-and-data-center-ramp)（2026-11-05）
 4. [Simply Wall St：Qualcomm ownership](https://simplywall.st/stocks/us/semiconductors/nasdaq-qcom/qualcomm/ownership)（頁面 2026-09-08）
 5. 本專案：`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
+6. [Qualcomm Form 8-K（Value Creation Awards）](https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm)（2026-11-24）
+7. [Qualcomm Form 8-K（優先債發行）](https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm)（2026-11-13）

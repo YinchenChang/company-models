@@ -74,6 +74,7 @@ asof: 2026-11-30
 - 口徑：無資料，不推估。
 
 ## 近期重大事件
+- 2026-12-01｜3Q FY27 財報：營收 US$7.817 億（年增 24%；Atlas 年增 29%、EA 及其他年增 10%）、non-GAAP 毛利率 75%、non-GAAP 營業利益 US$1.61 億、non-GAAP EPS US$1.68、RPO US$15.394 億（年增 55%）、自由現金流 US$1.69 億；上調 FY27 財測｜Atlas 動能與 RPO 擴張 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-17｜公告收購 Firebolt（價格未揭露，未交割，不入模型）[本專案：data/research_mongodb.md (5)]
 - 2026-09-29｜Investor Day：發布 MongoDB 9.0 與 Atlas Infinite；中期營收與 Atlas 年增目標調為 20% 以上，非 GAAP 營業利益率每年 +100–200 bps [本專案：data/research_mongodb.md (4)(5)]
 - 2026-09-28｜執行長 Chirantan Desai 辭任，Dev Ittycheria 任臨時總裁兼執行長；公司同日重申 Q3 與全年指引；股價當日跌約 15%（媒體摘要）[本專案：data/research_mongodb.md (7)；8-K Item 5.02 accession 0001628280-26-063657]
@@ -93,3 +94,4 @@ asof: 2026-11-30
 3. [MongoDB Form 10-Q（2026-07-31）](https://www.sec.gov/Archives/edgar/data/1441816/000162828026059830/mdb-20260731.htm)（2026-09）
 4. [MongoDB FY2027 Q2 財報新聞稿](https://investors.mongodb.com/news-releases/news-release-details/mongodb-inc-announces-second-quarter-fiscal-2027-financial)（2026-09-01）
 5. [MongoDB Investor Day 簡報（8-K）](https://www.sec.gov/Archives/edgar/data/1441816/000162828026063850/publishablecopy-mongodbi.htm)（2026-09-29）
+6. [MongoDB Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm)（2026-12-01）

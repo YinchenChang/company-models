@@ -89,6 +89,7 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 - 註：Amazon 累計金額各來源不一（80 億 vs 約 130 億），未能調和。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-20｜完成 Nasdaq IPO（代號 ANT，11-19 掛牌）：每股 US$83.00 發行 11.27 億股 Class A（含超額配售全額行使），募資約 US$935 億（公司取得約 US$916 億）；同步向 AMD、Broadcom、Google、Micron、Microsoft、NVIDIA、TSMC Partners 私募 313,253,007 股 Class N，約 US$260 億；合計約 US$1,195 億｜資金到位支撐長期算力承諾 [外部新聞：公司公告]
 - 2026-11-02｜公開 S-1/A（第 1 號修訂）：Q3 營收 16.956bn、營業損失 0.567bn、調整後營業利益率 15%；首次揭露算力承諾總額約 895.4bn 與付款表；發行價區間仍留白，路演最早 11-10 之後 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E492、E494、E498、E499]；[本專案：anthropic/docs/reports/20261103_S1A原文摘錄.md]
 - 2026-10-26｜向 SEC 公開提交 S-1：2026 上半年營收 16.286bn、Q2 首度 GAAP 營業獲利 0.974bn、6-30 現金與短期投資 131.65bn；承諾總額留白 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E418、E445、E448、D453]；[本專案：anthropic/docs/reports/20261102_S1原文核對.md]
 - 2026-10-20｜WSJ 轉述草擬 S-1：上半年營收 16.3bn、淨損 80.7bn（約 72bn 非現金）、已鎖定算力承諾 >600bn、談判中再約 150bn；兩家客戶占上半年營收約兩成 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E384、E395–E396、E406–E407、E409]；[外部新聞：investingLive 引 WSJ]
@@ -96,7 +97,6 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 - 2026-10-07｜推出 Haiku 5.5（0.1／0.5 美元），Sonnet 5.5 快取讀取價減半 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E119–E120、E132]
 - 2026-10-01｜Bloomberg：最快 11 月中上市，11-09 當週起路演，感恩節（11-26）前掛牌 [外部新聞：Bloomberg Law]
 - 2026-09-29｜外流招股書草稿：2025 營收 4.6bn、淨損 42bn、算力承諾約 518bn（公開 S-1 的 2025 營收為 4.585bn）[本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E5、E284、E249、E416]
-- 2026-09-22｜Opus 5.5 上市，牌價降 20% [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx SRC_ANT!E162]
 
 ## 需要觀察的事項
 - 收支結果｜本專案模型自由現金流 2026–2030：+10.3、−37.4、−42.2、+4.6、+56.3bn，2029 年起持續轉正 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx Funding!E14–I14、D254]；計入已到位 110.4bn 股權與 IPO 加同步私募淨額 80.8bn（基準；累計股權流入 191.2bn）後累計外部資金需求為 0，現金谷底 142.2bn（2028 年底，當年最低現金 10.3bn）；若不計任何融資、只靠營運現金流則需 79.6bn [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx Funding!E26、E30、E36、I43、D54、G38、I127]；每 VR 等值 GW 差額 2026–2030 為 −11.00、−7.71、−5.54、−0.35、+5.07bn，2030 年才持續轉正 [本專案：20261121_Anthropic收支模型_v0_2_4.xlsx Cost!E115–I115、D412]｜S-1/A 第 2 號修訂（價格區間）、IPO 後首份季報
@@ -114,3 +114,4 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 6. [Anthropic revenue jumps to $16.8 billion in third quarter, FT reports](https://www.thestar.com.my/tech/tech-news/2026/10/15/anthropic-revenue-jumps-to-168-billion-in-third-quarter-ft-reports)（The Star 轉 Reuters，2026-10-15）
 7. [Anthropic Targets Mega-IPO Before Thanksgiving Holiday](https://news.bgov.com/banking-law/anthropic-said-to-target-mega-ipo-before-thanksgiving-holiday)（Bloomberg Law，2026-10-01）
 8. [Factbox-Anthropic IPO prospectus shows key executives and board](https://www.thestar.com.my/tech/tech-news/2026/09/29/factbox-anthropic-ipo-prospectus-shows-key-executives-and-board)（The Star 轉 Reuters，2026-09-29；管理層）
+9. [Anthropic IPO close](https://www.anthropic.com/news/ipo-close)（2026-11-20）

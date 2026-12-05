@@ -82,6 +82,7 @@ asof: 2026-10-25
 - 說明：排名 1–3 為 proxy 的 A／B／C 合計經濟權益；排名 4 起為 13F 的 Class C 持股。Michael Dell 對全體投票權的占比 proxy 未在上述表格直接列示，需以 proxy 另表核對；Morgan Stanley（7,074,450）與 FMR（5,654,576）為其後兩名。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-24｜3Q FY27 財報：營收 US$549 億（年增 103%）、non-GAAP EPS US$9.45（年增 265%）；單季接單 US$602 億，AI 在手訂單創新高 US$1,323 億；FY27 營收指引上修至 US$2,020 億（年增 78%）、non-GAAP EPS 指引 US$29.68｜AI 伺服器訂單與全年指引再上修 [外部新聞：公司公告（SEC 8-K）]
 - 2026-09-01｜2Q FY27 財報：FY27 營收指引上修至 US$192B、AI 伺服器指引上修至約 US$74B、non-GAAP EPS 指引 US$25.50；AI 訂單 US$60.9B、在手訂單 US$95B [本專案：20261121_戴爾個股模型_v0.2.8.xlsx In!H30、H31、H32、H23，來源 SEC 8-K]
 - 2026-09-01｜2Q FY27 傳統伺服器年增 122%（記憶體漲價轉嫁與換機潮）、儲存年增 26%、CSG 年增 20% [本專案：20261121_戴爾個股模型_v0.2.8.xlsx In!H45、H51、H35]
 - 2026-09-03｜儲存全年約 US$200 億（媒體轉述）[本專案：20261121_戴爾個股模型_v0.2.8.xlsx In!H34，來源 StorageNewsletter]
@@ -101,3 +102,4 @@ asof: 2026-10-25
 4. [Dell FY2026 10-K（主管名單）](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000008/dell-20260130.htm)（查閱 2026-10-25）
 5. [Business Wire：Dell CFO Transition](https://www.businesswire.com/news/home/20250908467929/en/Dell-Technologies-Announces-CFO-Transition)（2025-09-08）
 6. [世界日報：鴻海再奪 AI 大單 代工 SpaceX 伺服器](https://www.worldjournal.com/wj/amp/story/121347/9638434)（2026-07-20）
+7. [Dell Technologies Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm)（2026-11-24）

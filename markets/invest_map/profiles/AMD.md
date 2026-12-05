@@ -88,6 +88,7 @@ AI 加速器（GPU）市場中 NVIDIA 以外的第二大 GPU 供應商，同時�
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 0.42%、機構 75.32%、機構家數 5,139。對照 2026 proxy（受益所有權，資料日 2026/3/19，流通股 1,630,338,779）：Vanguard Group 142,442,745 股（8.8%）、BlackRock 124,945,206 股（7.7%，依 2024/2/1 的 13G/A）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-03｜3Q26 財報：營收 US$133.77 億（年增 45%、季增 16%）、資料中心營收 US$85 億（年增 97%）、non-GAAP 毛利率 56%、non-GAAP EPS US$2.09（年增 74%）；4Q26 營收指引約 US$170 億 ±3%（中點年增約 66%、季增約 27%）、non-GAAP 毛利率約 55%｜驗證 Instinct GPU 與 EPYC 放量速度 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-07｜MI455 加速器與 Helios 整櫃（使用 HBM4）開始出貨｜MI450 世代的售價是模型最敏感的變數之一 [外部新聞：Cryptopolitan]
 - 2026-09-28｜宣布以全股票約 US$8.2B 收購 AI 研究實驗室 World Labs（李飛飛共同創辦），預計 2026 年底前完成｜股數稀釋，模型未納入 [外部新聞：Northeast Times]
 - 2026-09-28｜Advancing AI 2026 大會展示 Helios 整櫃 [外部新聞：Stocktwits]
@@ -107,3 +108,4 @@ AI 加速器（GPU）市場中 NVIDIA 以外的第二大 GPU 供應商，同時�
 4. [AMD Helios in production（igor'sLAB 轉述 Reuters）](https://www.igorslab.de/en/amd-helios-in-production-mi455x-epyc-venice-openai-challenge-nvidia-ai-racks/)（日期未標示）
 5. [AMD Reports Second Quarter 2026 Financial Results（8-K）](https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000121/q22026991.htm)（2026-08）
 6. [AMD CFO Jean Hu（247wallst）](https://247wallst.com/investing/2026/09/09/amd-rises-3-as-cfo-lifts-ai-chip-market-forecast-toward-3-trillion-intel-ticks-up/)（2026-09-09）
+7. [AMD Reports Third Quarter 2026 Financial Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm)（2026-11-03）

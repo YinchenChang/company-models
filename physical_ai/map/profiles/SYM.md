@@ -83,6 +83,7 @@ asof: 2026-11-17
 - 口徑：委託書「受益所有權」表，比例為 A 類、V-1 類、V-3 類普通股合計；表中只列 5% 以上股東共 9 列，未列第 10 名。創辦人家族信託的受託人與受益人重複計入同一批股份，各列不可相加。Walmart 持 A 類 12.2%、V-1 類 84.1%；軟銀持 A 類 36.8% [外部・未經本專案檢核：同上]。
 
 ## 近期重大事件
+- 2026-11-23｜4Q FY26 與全年財報：4Q 營收 US$7.78 億（年增 26%）、淨利 US$5,500 萬、調整後 EBITDA US$1.14 億；FY26 營收 US$28 億（年增 25%），首度全年 GAAP 獲利（淨利 US$1.33 億），調整後 EBITDA US$3.54 億，期末現金 US$20 億；1Q FY27 指引營收 US$8.05–8.25 億、調整後 EBITDA US$1.10–1.20 億｜倉儲自動化商業化規模效應 [外部新聞：公司公告（SEC 8-K）]
 - 2026-08-06｜2026 財年第 3 季營收 7.21 億美元（年增 22%），調整後 EBITDA 9,500 萬美元；backlog 225 億美元略降；第 4 季營收指引 7.6–7.8 億美元｜營收與獲利改善，但股價單日跌約 15% [外部新聞：MarketBeat、Simply Wall St]
 - 2026-08-06｜管理層表示門市後場系統（SymMicro）大規模推出可能延至 2028 年，原期待 2026–2027｜Walmart 後場訂單是 backlog 之外的成長來源，時程後延 [外部新聞：Simply Wall St、MarketBeat]
 - 2026-08-06｜收購 Fox Robotics（碼頭卸貨自動化）與 ARMS Innovations（倉儲營運軟體）｜產品線往碼頭與軟體延伸 [外部新聞：MarketBeat]
@@ -104,3 +105,4 @@ asof: 2026-11-17
 6. [MarketBeat：Symbotic Q3 earnings call highlights](https://www.marketbeat.com/instant-alerts/symbotic-q3-earnings-call-highlights-2026-08-06/)（2026-08-06）
 7. [Simply Wall St：Symbotic stock sinks as profit engine gains traction](https://simplywall.st/stocks/us/capital-goods/nasdaq-sym/symbotic/news/symbotic-sym-stock-sinks-as-profit-engine-gains-traction)（2026-08-07）
 8. [AAII：Symbotic Q4 earnings](https://www.aaii.com/investingideas/article/528043-what-you-need-to-know-about-symbotic-incs-q4-earnings)（查閱 2026-11-17）
+9. [Symbotic Q4 FY2026 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1837240/000183724026000047/q4268-k_ex991.htm)（2026-11-23）

@@ -84,6 +84,8 @@ asof: 2026-11-17
 - 口徑：實質持有人彙總（13F、內部人申報等二手整理）；頁面未標個別資料日，取頁面分析更新日，資料偏舊。
 
 ## 近期重大事件
+- 2026-11-23｜港股（2525）獲納入恒生科技指數，12-04 收盤後實施、12-07 生效｜流動性與機構持股覆蓋提升，基本面影響待觀察 [外部新聞：公司公告（SEC 6-K）]
+- 2026-11-18｜董事會核准 12 個月內上限 US$1 億的 B 類普通股及／或 ADS 買回計畫，預期註銷買回股份｜現金與股數變動 [外部新聞：公司公告（SEC 6-K）]
 - 2026-11-10｜Q3 出貨約 73.0 萬顆，低於公司 80–85 萬顆指引；未再重申全年 300–350 萬顆目標｜車用量能與價格曲線的關鍵讀數 [外部新聞：Earnings Whispers 經 Finviz]
 - 2026-11-10｜Q3 營收 10.68 億人民幣，年增 34.3%；機器人致動模組單季交付 2.34 萬套｜新業務開始放量 [外部新聞：Business News Today]
 - 2026-10｜全球發表空間智慧平台 Kosmo｜由 LiDAR 延伸到機器人資料與平台 [外部新聞：Business News Today]
@@ -102,3 +104,5 @@ asof: 2026-11-17
 3. [Hesai Group 2025 年 20-F](https://investor.hesaitech.com/static-files/b758475b-c739-4f9c-ad06-a763623b413b)（2026-03）
 4. [Simply Wall St：Hesai Group ownership](https://simplywall.st/stocks/us/automobiles/nasdaq-hsai/hesai-group/ownership)（頁面 2025-10-08）
 5. 本專案：`physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
+6. [Hesai inclusion in Hang Seng TECH Index（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1861737/000110465926130777/tm2630456d1_ex99-1.htm)（2026-11-23）
+7. [Hesai share repurchase program（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1861737/000110465926129356/tm2630150d1_ex99-1.htm)（2026-11-18）
