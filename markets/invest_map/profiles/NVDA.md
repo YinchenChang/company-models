@@ -92,6 +92,7 @@ AI 加速器（GPU）與整櫃系統的最大供應商，靠「加速器顆數 �
 - 口徑：13F 機構持股（資料日期 2026/6/30，Yahoo Finance 整理，% Out = 占流通在外股數）。同一集團下 Vanguard 分為兩個申報主體，已照原表列示。Yahoo 另列：內部人持股 4.01%、機構持股 71.41%、機構家數 7,703。創辦人 Jensen Huang 為內部人，未列在該 13F 表，最新 proxy beneficial ownership 比例本次未查。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-23｜董事會一致表決，即日恢復黃仁勳總裁、執行長與董事職務；Colette Kress 卸下代理執行長，續任財務長｜11-11 執行長異動的不確定性解除 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-17｜FY2027 Q3 財報：營收 US$115.8B、Data Center 107.6B，高於公司原指引 108B；Q4 指引 130B（含多一週）｜FY2027 錨點改為前三季實績＋第四季指引 [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Q!I4、Q!I5、Q!J4]
 - 2026-11-11｜董事會接受創辦人黃仁勳辭去總裁、執行長與董事，即日生效（11-12 公告）；財務長 Colette Kress 兼任代理執行長，董事會開始遴選正式執行長；Harvey C. Jones 出任公司首位董事會主席｜模型基準不因此改變，只列敏感度與風險登錄（溢價保留、情境權重、WACC 加點三組案例，參數無實證）[Verified：NVIDIA 8-K（事件日 2026-11-11）與公司新聞稿 2026-11-12；模型處理見本專案 20261125_NVIDIA個股模型_v0.3.16.xlsx Sens 頁「執行長異動敏感度」]
 - 2026-10-19｜在德國投資高峰會與德國政府簽署「實體 AI」合作備忘錄，並宣布在歐洲投資新創與研究機構｜歐洲主權 AI 需求 [外部新聞：The Next Web]
@@ -115,3 +116,4 @@ AI 加速器（GPU）與整櫃系統的最大供應商，靠「加速器顆數 �
 5. [Nvidia ships first H200 chips to China, but forecasts no data-centre computing revenue](https://www.scmp.com/tech/big-tech/article/3365383/nvidia-ships-first-h200s-china-forecasts-no-data-centre-computing-revenue)（2026-08-27）
 6. [NVIDIA fiscal 2Q27 financial results](https://www.storagenewsletter.com/2026/08/27/nvidia-fiscal-2q27-financial-results/)（2026-08-27）
 7. [Nvidia Earnings Date: Q3 FY2027](https://www.cmelitegroup.com/knowledge-hub/nvidia-earnings-date/)（2026-10-21，日期未確認）
+8. [NVIDIA reinstates Jensen Huang（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000090/nov23pressrelease.htm)（2026-11-23）

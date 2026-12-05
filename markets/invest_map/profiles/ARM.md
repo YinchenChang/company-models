@@ -74,6 +74,7 @@ CPU 架構的「設計圖」供應商：把指令集與處理器核心授權給�
 - 口徑：20-F 控股股東說明；其餘機構持股（13F）未取得。
 
 ## 近期重大事件
+- 2026-11-23｜執行長 Rene Haas 以延至 2033 年的新協議確認長期留任，並自 2026-12-01 起兼任 SoftBank Group 副董事長｜高層延續性與母集團策略連動 [外部新聞：公司公告（SEC 6-K）]
 - 2026-11-04｜2Q27 財報：營收 14.43 億美元（授權及其他 7.73 億、年增 50%；權利金 6.70 億、年增 8%）、non-GAAP EPS 0.52；3Q27 指引營收 15.4 億 ± 0.5 億、non-GAAP EPS 0.56 ± 0.04｜權利金成長低於原指引 low-teens，授權高於原指引 mid-30% [本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7]
 - 2026-10-13｜Qualcomm 訴訟：陪審團判 Arm 違反架構授權並干擾 Qualcomm 與 Meta 的關係；法官審理部分待判 [本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H33]；[外部新聞：Paul Weiss]
 - 2026-07-29｜1Q27 財報：營收 12.89 億美元（+22%）、權利金 7.15 億、授權 5.74 億；AGI CPU 客戶需求逾 20 億美元 [本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18]
@@ -93,3 +94,4 @@ CPU 架構的「設計圖」供應商：把指令集與處理器核心授權給�
 3. [Arm 20-F（FY2026）](https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm)
 4. [Paul Weiss：Qualcomm 對 Arm 陪審團判決](https://www.paulweiss.com/insights/client-news/qualcomm-wins-jury-verdict-in-breach-of-contract-and-interference-trial-against-arm)（2026-10-13）
 5. [Arm 2Q27 財報日公告](https://newsroom.arm.com/news/arm-announces-earnings-release-date-for-second-quarter-fiscal-year-ending-2027)
+6. [Arm CEO Rene Haas long-term commitment（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1973239/000197323926000155/ex991pressrelease.htm)（2026-11-23）

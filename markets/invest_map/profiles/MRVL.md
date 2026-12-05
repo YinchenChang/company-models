@@ -85,6 +85,9 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 0.50%、機構 81.73%、機構家數 2,969。對照 2026 proxy（受益所有權，資料日 2026/1/31）：FMR LLC 126,698,928 股（14.95%）、The Vanguard Group 79,610,185 股（9.40%）、BlackRock 60,534,116 股（7.14%）。proxy 的 FMR 比例較 Yahoo 13F 高（Yahoo 僅計 FMR, LLC 6.49%），因申報主體與日期不同，請以口徑為準。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-01｜3Q FY27 財報：淨營收 US$31.55 億（年增 52%，資料中心年增 75%）、non-GAAP 毛利率 58.4%、non-GAAP EPS US$1.11；4Q 指引營收 US$39.00 億 ±5%、non-GAAP EPS US$1.47 ±0.09，並再上調 FY28 營收展望；同日申報收購 Lumentum 的 Form S-4，目標 CY2027 年底前交割，提出 FY31 合併後 non-GAAP EPS 逾 US$35 的目標｜短期營收軌道上修，併購進入 S-4 審查 [外部新聞：公司公告（SEC 8-K、S-4）]
+- 2026-11-12｜任命 Donna C. Morris、Douglas R. Bettinger（Lam Research 財務長）、Sasan K. Goodarzi 為獨立董事，董事會由 7 席擴為 10 席｜因應併購與規模擴張的治理調整 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-02｜宣布以全股票收購 Lumentum（協議日 11-01；每股 LITE 換 4.500 股 MRVL，隱含企業價值 US$1,150 億，預期年化成本綜效逾 US$10 億）｜納入光元件與雷射，合併後股本與營收規模大幅改變 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-06｜投資人日把 FY2028 營收展望上修到 US$20B、資料中心 18B；FY2029 客製逾 12B [本專案：20261121_邁威爾個股模型_v0.3.7.xlsx Recon!B6、Recon!B7、Recon!B9]；公司展望一年內由 13B 上修五次 [本專案：20261121_邁威爾個股模型_v0.3.7.xlsx Recon!J6]｜投資人日目標高於市場預期 [外部新聞：KSL]
 - 2026-08-27｜FY2027 Q2 財報：營收 US$2.74B、資料中心 2.17B；Q3 指引 3.15B、毛利率 58% [本專案：20261121_邁威爾個股模型_v0.3.7.xlsx Q!D4、Q!D5、Q!E4、Q!E16]
 - 2026-08-18｜授予 Google 認股權證：最多 5,897 萬股、行使價 US$206.58，多數依每 US$5 億客製營收分批歸屬，至 FY2033；涵蓋 TPU 相關客製晶片 [外部新聞：Verdict]｜模型暫以 CY2028 TPU 份額 5% 反映 [本專案：mrvl/README.md 最大限制]
@@ -103,3 +106,7 @@ asof: 2026-10-25
 3. [Marvell gives Google right to buy shares](https://www.verdict.co.uk/marvell-google-to-buy-shares/)（2026-08-20）
 4. [Marvell FY2027 Q2 8-K](https://www.sec.gov/Archives/edgar/data/0001835632/000183563226000022/q227_8kx812026ex-991.htm)（2026-08-27）
 5. [Marvell Announces CFO Transition](https://investor.marvell.com/news-events/press-releases/detail/1025/marvell-announces-cfo-transition)（2026-06-11）
+6. [Marvell Q3 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/tm2630963d1_ex99-1.htm)（2026-12-01）
+7. [Marvell Form S-4（Lumentum 合併）](https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/tm2630233-1_s4.htm)（2026-12-01）
+8. [Marvell appoints three independent directors（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1835632/000183563226000026/a20261112pressrelease.htm)（2026-11-12）
+9. [Marvell Form 8-K（Lumentum 合併協議）](https://www.sec.gov/Archives/edgar/data/1835632/000119312526442717/d352474d8k.htm)（2026-11-02）

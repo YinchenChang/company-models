@@ -80,6 +80,7 @@ asof: 2026-11-30
 - 口徑：第 1 名僅為一般公開知識，未取得本期比例；其餘無資料，不推估。研究包提到 2023–2024 TRI 市值含 LSEG 持股（屬 TRI 持有他人股份，非股東）[本專案：data/research_thomsonreuters.md (9)]。
 
 ## 近期重大事件
+- 2026-11-11｜宣布上限 US$5 億普通股買回；經多倫多證交所核准的 NCIB 於 2026-11-13 至 2027-11-12 最多買回 700 萬股（約占流通股 1.6%）｜自由現金流配置與股數 [外部新聞：公司公告（SEC 6-K）]
 - 2026-11-03｜Q3 2026 財報：Q3 營收 US$1,833M，有機成長 10%；2026 指引總營收成長約 9.5%、有機 8.5%–9.0%、調整後 EBITDA 利益率約 39%、自由現金流約 US$2,100M [本專案：data/research_thomsonreuters.md (3)(4)(7)]
 - 2026-10-01｜出售 Global Print 51% 給 KKR（研究包記「總收入約 500」，口徑未載明；FY2025 Global Print 營收 US$490M；出售價格本專案未建立）；自 Q3 2026 起列終止營業單位，保留 49% 股權與權利金價值未估 [本專案：data/research_thomsonreuters.md (1)(2)(9)]
 - 2026 Q3｜資遣 US$22M（拖累利益率約 120bp）[本專案：data/research_thomsonreuters.md (8)]
@@ -96,3 +97,4 @@ asof: 2026-11-30
 ## 來源
 1. 本專案：`software_ai/thomsonreuters/data/research_thomsonreuters.md`；`data/facts_thomsonreuters.csv`；`README.md`；`software_ai/map/dist/data.json`
 2. 公司申報文件（Q3 2026 新聞稿與 MD&A、Q1 2026 新聞稿 6-K 附錄 A）：本專案研究包只記載文件名稱與日期，未保存網址，本檔不列連結。
+3. [Thomson Reuters NCIB（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1075124/000119312526456883/d129320dex991.htm)（2026-11-12）

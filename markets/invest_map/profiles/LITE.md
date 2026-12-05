@@ -84,6 +84,8 @@ asof: 2026-10-25
 - 口徑：13F 機構持股，資料日 2026-06-30（Q2 2026），來自 insiderset 彙整頁（依申報價值排序）；比例為本檔以 10-K 封面流通股數 89.7 百萬股（2026/8/14，已四捨五入）換算，僅供參考。Vanguard 13F 拆成兩實體，合計約 9.17M 股（約 10.2%）。proxy（來源 3）5% 以上持有人：Vanguard Capital Management 5,252,142 股 5.8%（13G/A，2026-04-30）、BlackRock 5,240,774 股 5.8%。（proxy 的 BlackRock 股數低於 13F 的 9.18M，因兩者統計口徑與日期不同，原樣保留。） [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-02｜宣布與 Marvell 簽署最終合併協議（協議日 11-01）：全股票交易，每股 LITE 換 4.500 股 MRVL，隱含企業價值 US$1,150 億、約每股 US$1,132；當時預計 CY2028 上半年完成（Marvell 12-01 改稱目標 CY2027 年底前）｜股價定價錨點改為跟隨換股價值 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-02｜1Q FY27 財報：淨營收 US$12.6 億、non-GAAP 毛利率 53.2%、non-GAAP 營益率 42.3%；取得第二筆重大 NPO／CPO 訂單（採購承諾逾 US$50 億）；2Q 指引營收 US$15.75–16.25 億、non-GAAP EPS US$5.90–6.20｜CPO 採購承諾規模與獲利能力 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-22｜光通訊股隨晶片股重挫，Lumentum 單日跌約 9%；媒體提到執行長稱資料中心光元件多年售罄，但仍未擋住賣壓 [外部新聞：24/7 Wall St.]
 - 2026-10-12｜單日跌 9.8%：Broadcom 執行長陳福陽週末談話質疑 AI 投資預期過高；此前公司稱 2029 年產能幾乎售罄、股價剛創新高 [外部新聞：The Motley Fool]
 - 2026-08-11｜FY2026 財報：第四季營收 US$1,006M、全年 3.01B（+83%）；第一季指引營收 1,250M、營業利益率 40%、EPS 4.20；2H CY2026 OCS 約 4 億美元 [本專案：20261121_Lumentum個股模型_v0.5.8.xlsx In!E66、Q!C4、Q!B23、Q!F32、Q!F39、Q!F44、In!E55]
@@ -102,3 +104,5 @@ asof: 2026-10-25
 3. [Why Lumentum Sank Today（The Motley Fool）](https://www.fool.com/investing/2026/10/12/why-lumentum-sank-today/)（2026-10-12）
 4. [NVIDIA Announces Strategic Partnership With Lumentum](https://investor.lumentum.com/financial-news-releases/news-details/2026/NVIDIA-Announces-Strategic-Partnership-With-Lumentum-to-Develop-State-of-the-Art-Optics-Technology/default.aspx)（2026-03）
 5. [Lumentum management（Simply Wall St）](https://simplywall.st/stocks/th/tech/set-lite01/lumentum-holdings-shares/management)（2026-10）
+6. [Marvell to Acquire Lumentum（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169dex991.htm)（2026-11-02）
+7. [Lumentum Q1 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm)（2026-11-02）

@@ -77,6 +77,7 @@ asof: 2026-11-17
 - 口徑：13F 申報，各家申報日不同；不是完整前十大，排名不可比。舊資料 Simply Wall St（2024-12-31）列 Vanguard 11%、BlackRock 8.7%，已過時，僅供參考。
 
 ## 近期重大事件
+- 2026-11-24｜3Q FY27 財報：營收 US$1.152 億（年增 6.2%）、non-GAAP 毛利率 59.5%、non-GAAP EPS US$0.28；4Q 指引營收 US$7,000–7,500 萬；執行長稱記憶體漲價與缺貨加劇，使許多客戶下修展望｜記憶體成本與供應衝擊邊緣 AI 晶片拉貨 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-05｜宣布 2026-11-24 舉行 Q3 FY2027 法說｜下一個業績讀數 [外部新聞：公司新聞稿]
 - 2026-09-15｜推出第一顆獨立 AI 加速器 X7，並與 Ultralytics、ZEDEDA 合作｜由 SoC 延伸到外掛式物理 AI 運算 [外部新聞：公司新聞稿]
 - 2026-09-03｜Q2 FY2027 營收 108.1 百萬美元，年增 13.2%；Q3 指引 115–124 百萬美元；5 奈米 CV75、CV72 成長強｜邊緣 AI 營收創新高 [外部新聞：公司新聞稿（SEC 8-K）]
@@ -95,3 +96,4 @@ asof: 2026-11-17
 4. [MarketBeat：AMBA institutional ownership](https://www.marketbeat.com/stocks/NASDAQ/AMBA/institutional-ownership/)（2026-11 擷取）
 5. [Simply Wall St：With 81% institutional ownership, Ambarella…](https://simplywall.st/stocks/us/semiconductors/nasdaq-amba/ambarella/news/with-81-institutional-ownership-ambarella-inc-nasdaqamba-is)（2024-12-31）
 6. 本專案：`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`
+7. [Ambarella Q3 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1280263/000119312526475716/d912526dex991.htm)（2026-11-24）

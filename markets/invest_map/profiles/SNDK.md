@@ -81,6 +81,7 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 1.09%、機構 82.69%、機構家數 2,346。對照 2026 proxy（受益所有權，約 2026 年 8–10 月，proxy 2026/10/6 提交）：Vanguard Capital Management 11,000,476 股（7.6%）、BlackRock 8,825,007 股（6.1%）、FMR LLC 7,861,064 股（5.4%）、Jane Street Group 7,409,437 股（5.1%）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-10-29｜1Q FY27 財報：營收 US$110 億（季增 23%）、GAAP 淨利 US$81 億、non-GAAP EPS US$49.51（拆股前）；單季以 US$50 億買回約 320 萬股；宣布 1 拆 8 股票分割（2026-11-19 生效）；2Q 指引營收 US$122–126 億、拆股前 non-GAAP EPS US$55.00–57.00｜NAND 漲價週期的獲利彈性與股數基準 [外部新聞：公司公告（SEC 8-K）]
 - 2026-09-29｜公告 FQ1 FY27 財報日為 2026-10-29 [本專案：20261204_SanDisk個股模型_v0.5.8.xlsx Sources!A4]
 - 2026-09-21｜媒體報導將納入 S&P 100 指數 [外部新聞：TipRanks]
 - 2026-08-24｜以色列研發據點裁員數十人 [外部新聞：Latestly]
@@ -101,3 +102,4 @@ asof: 2026-10-25
 4. [Kioxia and Sandisk Begin Production of 10th-Generation 3D Flash Memory at Kitakami Fab2](https://www.sandisk.com/en-ca/company/newsroom/press-releases/2026/2026-07-02-kioxia-sandisk-begin-production-10th-gen-3d-flash-memory-kitakami)（2026-07-02）
 5. S&P 100 納入、以色列裁員：經 [autobound 新聞彙整](https://www.autobound.ai/companies/sandisk/news) 取得（TipRanks 2026-09-21；Latestly 2026-08-24，僅標題）
 6. [Simply Wall St：SanDisk 管理層](https://simplywall.st/stocks/us/tech/nasdaq-sndk/sandisk/management)（2026-10 查詢）
+7. [Sandisk Q1 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/2023554/000162828026068243/sndkq1-27ex991xpressrelease.htm)（2026-10-29）

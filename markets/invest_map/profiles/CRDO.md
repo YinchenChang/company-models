@@ -82,6 +82,7 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 9.15%、機構 73.81%、機構家數 1,318。對照 2026 proxy（受益所有權，流通股 187,869,136）：BlackRock 14,401,548 股（7.7%，依 2026/7/27 的 13G/A）；Pantas Sutardja 5,890,494 股（3.14%）、Lawrence Cheng 5,861,028 股（3.12%）、Job Lam 2,922,110 股（1.56%）；全體董事與 NEO 17,014,593 股（9.06%）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-01｜2Q FY27 財報：營收 US$5.402 億（季增 12.8%、年增 101.5%）、non-GAAP 毛利率 67.6%、non-GAAP 淨利 US$2.711 億、non-GAAP EPS US$1.36、現金與短期投資 US$8.726 億；3Q 指引營收 US$6.45–6.55 億、non-GAAP 毛利率 65–67%、non-GAAP 營業費用 US$1.00–1.05 億｜3Q 指引明顯拉高單季軌道 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-23｜單日跌約 9%：MaxLinear 法說稱要搶 1.6T AEC 市場；執行長、技術長依預定計畫賣股；第三方研究稱部分雲端業者高速電纜部署可能延後 [外部新聞：TradingKey；Stocktwits]
 - 2026-10-12｜發表 1.6T 主動光纜（最長 50 公尺），2027 年才商業出貨；次日股價跌約 5% [外部新聞：GuruFocus]
 - 2026-09-02｜1Q27 財報：營收 US$479M（年增約 115%）、non-GAAP EPS 1.20；2Q27 指引 525–535M；全年「年增逾 85%」[本專案：20261121_Credo個股模型_v0.3.8.xlsx In!H44、In!E50、In!D51、In!F51、In!H54；外部新聞：Pulse 2.0]
@@ -101,3 +102,4 @@ asof: 2026-10-25
 4. [Credo Stocks Fall 5.1% as AI Cable's 2027 Timeline Takes Focus（GuruFocus）](https://www.gurufocus.com/news/9121299/credo-stocks-fall-51-as-ai-cables-2027-timeline-takes-focus)（2026-10-13）
 5. [Credo Reports Q1 Fiscal 2027 Revenue Of $479 Million（Pulse 2.0）](https://pulse2.com/credo-reports-q1-fiscal-2027-revenue-of-479-million-up-115-year-over-year/)（2026-09-02）
 6. [Credo management（Simply Wall St）](https://simplywall.st/stocks/us/semiconductors/nasdaq-crdo/credo-technology-group-holding/management)（2026-10）
+7. [Credo Q2 FY2027 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1807794/000162828026076473/credoq22027ex-991.htm)（2026-12-01）

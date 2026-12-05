@@ -103,6 +103,7 @@ asof: 2026-11-04
 - 對照：Alphabet 10-Q 列其 SpaceX 持股 9-30 公允價值 752 億美元 [本專案：alphabet_facts_2026q3.json eqsec.spacex.2026q3]。第 11、12 名為 D1 Capital（0.93%）、GPU Ventures（0.90%）。 [外部・未經本專案檢核：Simply Wall St SPCX ownership，頁面 2026-10-28]
 
 ## 近期重大事件
+- 2026-11-04｜Class B 董事 Donald Harrison 辭任，即時生效；公司說明非因意見分歧（11-06 申報）｜董事會人事異動 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-29｜Bloomberg 報導 Customer B 為 Anthropic｜最大客戶占營收逾三分之一，且合約可提前終止 [外部新聞：Bloomberg（經 The Next Web 轉述）]
 - 2026-10-22｜10-Q：Backlog 629.59 億美元，約 67% 一年內認列 [本專案：spacex_facts_2026q3.json backlog.total.20260930、backlog.pct1y]｜營收能見度只約一年
 - 2026-10-20｜Q3 財報：營收 145.75 億美元（年增 161%），SI 分部營業利益轉正 [本專案：20261121_SpaceX個股模型_v0.2.11.xlsx Q!F17、Q!C17、Q!F23；Derived]；指引 Q4 資本支出 350–400 億、年底名目算力 2.5–3 GW、2027Q1 營收 330–370 億美元 [本專案：spacex_facts_v02.json guide.capex.2026q4.lo、guide.capex.2026q4.hi、guide.gw.ye2026.lo、guide.gw.ye2026.hi、guide.rev.2027q1.lo、guide.rev.2027q1.hi]｜擴產與營收指引都高於本模型
@@ -131,3 +132,4 @@ asof: 2026-11-04
 9. [Musk and insiders to retain voting control of SpaceX after IPO（Reuters via Yahoo Finance）](https://finance.yahoo.com/markets/stocks/articles/exclusive-musk-insiders-retain-voting-065827904.html)（2026-04-20）
 10. [SpaceX ownership（Simply Wall St）](https://www.simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/ownership)（擷取 2026-11-04；頁面 2026-10-28）
 11. [SpaceX management（Simply Wall St）](https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/management)（擷取 2026-11-04）
+12. [SpaceX Form 8-K（董事辭任）](https://www.sec.gov/Archives/edgar/data/1181412/000162828026071689/spcx-20261104.htm)（2026-11-06）

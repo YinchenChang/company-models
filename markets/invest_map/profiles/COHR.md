@@ -83,6 +83,7 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（insiderset 彙整頁，頁面導言稱 2026-06-30（Q2 2026），但標題／FAQ 另有 Q3 2026 字樣，資料日不完全確定）；比例為本檔以 proxy 所載流通股數 196,934,659（2026/8/31）換算，僅供參考。Vanguard 13F 拆成兩實體。第 6 名 NVIDIA Corp 為 2026/3 私募投資（與上述策略協議一併）。proxy（來源 3）5% 以上持有人：Vanguard Capital Management 13,968,914 股 7.1%、BlackRock 12,978,940 股 6.6%、FMR LLC 11,006,110 股 5.6%（13G 申報）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-18｜董事會核准普通股買回計畫，上限 US$20 億（不含手續費等費用，無到期日）｜影響淨現金配置與股數假設 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-04｜FY2027 第一季財報：營收 US$2.37B（年增 49.9%）、non-GAAP 毛利率 40.6%、non-GAAP EPS 2.09，皆高於原指引；第二季營收指引 2.55–2.75B [本專案：20261121_Coherent個股模型_v0.4.7.xlsx In!E53、In!E54、In!E56、In!H38]
 - 2026-10-22｜光通訊股隨晶片股重挫，Coherent 單日跌約 12%；媒體歸因於科技股賣壓與財報前觀望，非公司本身利空 [外部新聞：24/7 Wall St.]
 - 2026-10-14｜公布 FY2027 第一季財報日為 2026-11-04 盤後 [外部新聞：Earnings Whispers]
@@ -104,3 +105,4 @@ asof: 2026-10-25
 3. [Coherent news（Earnings Whispers）](https://www.earningswhispers.com/news/COHR)（2026-10）
 4. [Coherent news（Autobound）](https://www.autobound.ai/companies/coherent/news)（2026-07～09）
 5. [Coherent 高管（同花順 F10）](https://basic.10jqka.com.cn/COHR/manager.html)（2026-10）
+6. [Coherent share repurchase program（SEC 8-K）](https://www.sec.gov/Archives/edgar/data/820318/000119312526467737/d867801d8k.htm)（2026-11-19）

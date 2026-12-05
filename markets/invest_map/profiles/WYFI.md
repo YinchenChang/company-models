@@ -82,13 +82,14 @@ asof: 2026-10-25
 - 註：資料較舊（約 7 個月前）。Yahoo Finance 的 WYFI holders 頁於本次抓取時出錯，未取得；Bit Digital 最新持股建議再對 10-Q／13D 核對。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-11-09｜子公司與 Morgan Stanley Senior Funding（代理行）等簽署 US$3 億定期貸款（初始 US$2 億＋延遲提款 US$1 億），用於北卡 NC-1 資料中心第一期 40 MW｜資料中心建置融資到位 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-03｜以現金 US$6,000 萬完成收購北卡 Yadkin County 兩處工業地產（NC-2、NC-3），初始合計至少 60 MW，七年內可擴至約 200 MW｜擴大可供電資料中心儲備 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-14｜股價跌 6.95% 至 $13.53，查無公司公告；同日 CoreWeave 因債券殖利率飆升跌 13%，AI 基礎設施股同步下挫，美國 9 月 CPI 高於預期 [外部新聞：Kalkine]
 - 2026-10-08｜股價跌 8.2%，10 月以來隨 neocloud 類股走弱 [外部新聞：MarketBeat]
 - 2026-09-10｜B. Riley 稱 NC-1 專案融資進入正式文件階段、預期「數週內」完成；並將 Q3 調整後 EBITDA 預估由 10.3m 降至 8m（雲端合約銜接期）[外部新聞：Yahoo Finance]；截至 2026-10-25 未查到完成公告
 - 2026-08｜2032 可轉債（轉換價約 33.84）交割；2031／2032 可轉債轉換價皆遠高於現價 [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx README!A23；Debt!A2]
 - 2026-08｜簽 NC-2／NC-3 用地買賣協議；10-Q 期後事項顯示收購已完成、付現 60m [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx In!E191、H191；Sites!A13]
 - 2026-08-12｜Q2 財報：營收 28.839m（含終止費 12.3m）、淨損 14.976m [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx Q!C4、C8、J7]
-- 2026-08-01｜財務長由 Erke Huang 交棒 Justin Zhu [外部新聞：Panabee 轉述 8-K]
 
 ## 需要觀察的事項
 - 融資上限｜模型以借款 ÷ 調整後 EBITDA 4.5 倍為上限，超過再走新股與高息債 [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx In!E127；README!A35]；情境 B 淨負債 ÷ EBITDA 最差 6.34 倍、利息保障最差 1.65 倍 [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx README!A7]；NC-1 信用協議 300m 於 2026-11-09 簽約、未動用 [本專案：20261121_WhiteFiber個股模型_v0.4.4.xlsx Debt!A1]｜NC-1 信用協議動用
@@ -103,3 +104,5 @@ asof: 2026-10-25
 3. [WhiteFiber Stock Price Down 8.2%](https://www.marketbeat.com/instant-alerts/price-whitefiber-nasdaq-wyfi-stock-price-down-82-heres-what-happened-2026-10-08/)（MarketBeat，2026-10-08）
 4. [B. Riley keeps WhiteFiber at Buy, $38 target as North Carolina financing nears](https://finance.yahoo.com/markets/stocks/articles/b-riley-keeps-whitefiber-buy-221508312.html)（Yahoo Finance，2026-09-10）
 5. [WhiteFiber Reshuffles Leadership: CFO Succession and Board Realignment](https://www.panabee.com/news/whitefiber-reshuffles-leadership-cfo-succession-and-board-realignment)（Panabee，2026-08-03）
+6. [WhiteFiber term loan（SEC 8-K）](https://www.sec.gov/Archives/edgar/data/2042022/000121390026117723/ea0311622-8k_whitefiber.htm)（2026-11-10）
+7. [WhiteFiber acquires NC-2 and NC-3（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/2042022/000121390026115575/ea031063901ex99-1.htm)（2026-11-03）

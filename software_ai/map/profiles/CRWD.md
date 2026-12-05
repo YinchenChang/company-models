@@ -90,6 +90,8 @@ asof: 2026-11-23
 - 創辦人 Kurtz 持 2,384,082 股，低於 1%；全體董事與高階主管 11 人合計 1.67% [外部・未經本專案檢核：CrowdStrike 2026 DEF 14A，資料日期 2026-04-03]。
 
 ## 近期重大事件
+- 2026-11-23｜宣布以全股票收購 Zscaler：每股 Zscaler 換 1.135 股 CrowdStrike，企業價值約 US$439 億；合併後初始 ARR 逾 US$100 億｜切入網路安全與零信任，重塑 ARR、股本與交叉銷售 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-23｜3Q FY27 財報：淨新增 ARR US$4.19 億（年增 58%，歷史新高）、期末 ARR US$62.6 億（年增 27%）、自由現金流 US$4.74 億；FY27 淨新增 ARR 成長指引中點上調 1,060 個基點至年增 45%；Falcon Guardian（AI 代理防護）ARR 於季末後破 US$1 億｜ARR 連續五季加速 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-03｜宣布收購 Dreadnode（AI 資安自動化測試）與 Fiddler AI（AI 代理可觀測性），以現金加股票支付，預計 FY2027 第 4 季交割；同日推出 AI Kill Switch、Falcon Guardian 對接 Claude Cowork、AWS 原生 AI 安全功能。重要性：持續補 AI 代理防護的產品線 [外部新聞：RTTNews；CrowdStrike 新聞稿（IR）]
 - 2026-11-02｜與 CoreWeave 合作保護 AI 工作負載；10-21 與 NVIDIA 擴大 AI 代理安全合作。重要性：綁定 AI 基礎設施通路 [外部新聞：CrowdStrike 新聞稿（IR）]
 - 2026-09-29｜Falcon 上架 OpenAI Marketplace，OpenAI 企業客戶可用既有額度購買。重要性：模型商成為通路 [外部新聞：CrowdStrike 新聞稿]
@@ -118,3 +120,5 @@ asof: 2026-11-23
 9. [CrowdStrike to Buy Dreadnode, Fiddler AI（RTTNews）](https://www.rttnews.com/3707615/crowdstrike-to-buy-dreadnode-fiddler-ai-to-boost-ai-trust.aspx?type=bn)（2026-11-03）
 10. [CrowdStrike's 4-for-1 stock split is coming July 2（Motley Fool）](https://www.fool.com/investing/2026/06/17/crowdstrikes-4-for-1-stock-split-is-coming-july-2/)（2026-06-17）
 11. [CrowdStrike Brings the Falcon Platform to the OpenAI Marketplace](https://www.crowdstrike.com/en-us/press-releases/crowdstrike-brings-the-falcon-platform-to-the-openai-marketplace/)（2026-09-29）
+12. [CrowdStrike to Acquire Zscaler（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1535527/000110465926130785/tm2630454d1_ex99-1.htm)（2026-11-23）
+13. [CrowdStrike Q3 FY27 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1535527/000153552726000035/crwd-20261123xex991.htm)（2026-11-23）
