@@ -22,9 +22,17 @@ SRC_H = (f"FY2027 Q1：{K27Q1}（Table 5 分部營收，Coord 頁 C0 用）；FY
          f"FY2026：{K26Q4}（FY2026 Q4 新聞稿；本模型 In 頁 G 節與 Q 頁）。百萬美元換算十億美元")
 
 
-def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
-    t = t.replace('"', '""')
-    return "&".join('"' + t[i:i + 200] + '"' for i in range(0, len(t), 200)) or '""'
+def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接；不在 ISO 日期中間切（每週換價程式以字面日期找錨點，2026-12-05）
+    import re as _re
+    out, i = [], 0
+    while i < len(t):
+        j = min(i + 200, len(t))
+        if j < len(t):
+            cut = [x for x in _re.finditer(r"\d{4}-\d{2}-\d{2}", t) if x.start() < j < x.end()]
+            if cut:
+                j = cut[0].start() if cut[0].start() > i else cut[0].end()
+        out.append('"' + t[i:j] + '"'); i = j
+    return "&".join(out) or '""'
 
 
 def lab(ws, prefix, start=1, col=1, exact=False):

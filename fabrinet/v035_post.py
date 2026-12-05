@@ -15,9 +15,17 @@ K25Q4 = "https://www.sec.gov/Archives/edgar/data/1408710/000140871025000036/fn-2
 SRC_H = (f"FY2024：{K25Q4}（FY2025 Q4 新聞稿）；FY2025、FY2026：{K26Q4}（FY2026 Q4 新聞稿；營收、毛利、營業利益、淨利與 Q 頁一致，連到 Q 頁）。千美元換算十億美元。"
          "non-GAAP 業外淨收益與所得稅公司未分列：所得稅取 GAAP 所得稅（排除項目無稅效果時兩者相同，與本模型 Q 頁 FY2025、FY2026 做法一致），業外淨收益＝淨利＋所得稅 − 營業利益（Derived）")
 
-def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
-    t = t.replace('"', '""')
-    return "&".join('"' + t[i:i + 200] + '"' for i in range(0, len(t), 200)) or '""'
+def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接；不在 ISO 日期中間切（每週換價程式以字面日期找錨點，2026-12-05）
+    import re as _re
+    out, i = [], 0
+    while i < len(t):
+        j = min(i + 200, len(t))
+        if j < len(t):
+            cut = [x for x in _re.finditer(r"\d{4}-\d{2}-\d{2}", t) if x.start() < j < x.end()]
+            if cut:
+                j = cut[0].start() if cut[0].start() > i else cut[0].end()
+        out.append('"' + t[i:j] + '"'); i = j
+    return "&".join(out) or '""'
 
 
 def lab(ws, prefix, start=1, col=1, exact=False):
