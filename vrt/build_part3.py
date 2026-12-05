@@ -14,7 +14,7 @@ put("head", f"個股模型 v{VER}（{BUILT}）　Vertiv（VRT）　AI 供應鏈�
 put("scope", "範圍：Vertiv 的機房電力（UPS、配電）、熱管理（含液冷 CDU）與服務。命題＝Vertiv 的資料中心設施營收是 Wattonomics 機房設施市場（機櫃外）乘以 Vertiv 份額；份額由訂單與出貨校準。")
 put("basis", "會計年度＝日曆年（FY(t)＝CY(t)）；金額十億美元（US$B）；EPS 美元（GAAP 稀釋）；歸屬普通股淨利。FY2026＝1Q–3Q 實績＋4Q 假設（公司 4Q 指引中位）。FY2030 起為收斂法。")
 put("tags", "標記：Verified（公司原文）、Interested-party（賣方、管理層指引、資料商；另寫來源誘因）、Analogy、Assumed、Derived。公司原文＝Vertiv 新聞稿與 10-Q；Yahoo 只作交叉核對（差異見 Recon）。")
-put("mkt", "產業變數：機房設施市場讀 Wattonomics v0.3.6（WIF 配電、UPS、冷卻；機櫃內屬 IT 端，由台達電模型負責，不計入）。不讀 Siliconomics 的電源與散熱。Vertiv 份額為 Derived，區間進 Sens。")
+put("mkt", "產業變數：機房設施市場讀 Wattonomics v0.3.9（WIF 配電、UPS、冷卻；機櫃內屬 IT 端，由台達電模型負責，不計入）。不讀 Siliconomics 的電源與散熱。Vertiv 份額為 Derived，區間進 Sens。")
 put("sp1", "")
 put("h_thesis", "命題", True)
 put("p1", "命題一：Vertiv 的資料中心設施營收等於機櫃外設施市場（配電、UPS、冷卻）乘以 Vertiv 份額；市場來自 Wattonomics，份額由 backlog 與出貨校準。")
@@ -39,7 +39,7 @@ put("valn", "估值：加權目標價＝標準版 DCF 與 Comparable（機房電
 put("sp3", "")
 put("h_lim", "已知限制", True)
 put("lim", "限制：公司未揭露產品線營收與資料中心占比（dcp 為 Assumed）；backlog 與 book-to-bill 只取得 FY2025 底（150 億美元、約 2.9），3Q26 的 backlog 未找到；Wattonomics 市場為裝機年度支出，與 Vertiv 認列時點有落差；FY2030–FY2032 為收斂法。")
-put("ver", f"版本：v{VER}（{BUILT}）現價與同業報價改 2026-11-20 收盤（工作單 px1120；VRT 202.07 → 166.24，同業 Eaton、Schneider、台達電前瞻 P/E 隨收盤重算，共識與假設不變）。v0.1.0（2026-11-17）新建：Vertiv 個股模型初版（機房設施市場讀 Wattonomics v0.3.6；滾入 3Q26 實績與 4Q26 指引；DCF、Comparable、Sens、Coord、RevDCF、Recon；HTML 與地圖檔 profiles/VRT.md）。2026-11-17 獨立核對後修正：profile 出處儲存格錯位更正；反向 DCF 文字改為差距來自 WACC、終值 EV／EBITDA 與 FY2028 後成長（不再推論現價預期高於 Wattonomics 的市場或份額）；份額加註「實際流失份額」解釋並新增 Sens 組合案例。")
+put("ver", f"版本：v{VER}（{BUILT}）機房設施市場改讀 Wattonomics v0.3.9（v0.1.1 讀 v0.3.6；可及市場 2025 年 47.06 → 49.66、2027 年 132.60 → 133.52、2028 年 152.42 → 153.25，2026、2029 年不變）；租賃負債補計流動部分（0.3397 → 0.4284）；債務由帳面改本金（2.9285 → 2.9552）；出處皆為 3Q26 10-Q。v0.1.1（2026-11-21）現價與同業報價改 2026-11-20 收盤（工作單 px1120；VRT 202.07 → 166.24，同業 Eaton、Schneider、台達電前瞻 P/E 隨收盤重算，共識與假設不變）。v0.1.0（2026-11-17）新建：Vertiv 個股模型初版（機房設施市場讀 Wattonomics v0.3.6；滾入 3Q26 實績與 4Q26 指引；DCF、Comparable、Sens、Coord、RevDCF、Recon；HTML 與地圖檔 profiles/VRT.md）。2026-11-17 獨立核對後修正：profile 出處儲存格錯位更正；反向 DCF 文字改為差距來自 WACC、終值 EV／EBITDA 與 FY2028 後成長（不再推論現價預期高於 Wattonomics 的市場或份額）；份額加註「實際流失份額」解釋並新增 Sens 組合案例。")
 put("sp4", "")
 put("h_todo", "待判斷（判斷題；已先決定並標範圍，Andy 可改 In 頁黃底或藍字輸入）", True)
 TODO = ["資料中心設施產品占營收比例 dcp：FY2026 取 0.72（範圍 0.65–0.80；公司未揭露，由 10-Q 產品占 83% 推估）；範圍進 Sens。",

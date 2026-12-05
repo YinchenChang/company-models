@@ -116,7 +116,7 @@ inp("a25_ni", "FY2025 GAAP 淨利", U, None, -1.641, None, "Verified", Q4 + "（
 inp("a25_eps", "FY2025 GAAP 稀釋 EPS（分割後；v0.5.6 為分割前 −11.32）", PXU, None, -11.32/8, None, "Verified", Q4, "")
 inp("g_rev", "FQ1 FY27（2026-07～09）營收實績", U, None, 11.031, None, "Verified", "SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：$11.031B（資料中心 4.802、邊緣 5.832、消費 0.397）", "v0.3 前為公司指引 $10.3–10.8B；市場層 markets/nand 以此推 SanDisk 2026Q3 份額")
 inp("g_gm", "FQ1 FY27 GAAP 毛利率實績（校準單位成本）", "%", 0.845, 0.8503, 0.855, "Verified", "SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：GAAP 毛利 $9.38B ÷ 營收 11.031＝85.0%（non-GAAP 85.1%）", "低／高 ±0.5pt 只供 Sens；FQ2 FY27 指引 GAAP 84.4–85.4%")
-inp("g_ox", "FQ1 FY27 GAAP 營業費用（推估；校準固定費用）", U, 0.57, 0.582, 0.60, "Derived", "non-GAAP 營業費用＝（毛利率 85.1% − 營業利益率 80.4%）× 11.031＝0.518；加股份報酬約 0.064（FQ1 指引附註 54–74M 中點）", "公司 GAAP 營業費用原文未取得（新聞稿頁面未能開啟）")
+inp("g_ox", "FQ1 FY27 GAAP 營業費用（實績；校準固定費用）", U, 0.58, 0.598, 0.615, "Verified", "SanDisk FQ1 FY27 10-Q（2026-10-02；2026-10-30 申報） 合併損益表：Total operating expenses 598（百萬美元）", "v0.5.7 為推估 0.582（non-GAAP 0.518＋股份報酬約 0.064）；低／高＝實績 ±3%，只作固定費用敏感度")
 inp("g_eps", "FQ1 FY27 non-GAAP 稀釋 EPS 實績（分割後；v0.5.6 為分割前 49.51）", PXU, None, 49.51/8, None, "Verified", "SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：non-GAAP 49.51、GAAP 52.60", "FQ2 FY27 指引 non-GAAP 55–57（分割前）＝6.875–7.125（分割後）；公司原揭露為分割前，本欄為 ÷8")
 inp("g_sh", "稀釋股數（FQ2 FY27 指引，分割後；v0.5.6 為分割前 151）", "百萬股", None, 151*8, None, "Interested-party", "SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：FQ2 FY27 指引假設完全稀釋 151 百萬股", "FQ1 FY27 回購約 3.2 百萬股（$5.0B）")
 
@@ -221,8 +221,8 @@ for _row in FD.in_rows(dict(
         kd=("=rf+0.01", "Assumed", "rf ＋ 1.0pt（借款已全數清償；只剩租賃）", "負債占資本 < 0.2%，對 WACC 影響可忽略"),
         tax_w=("=tax", "Derived", "＝In 頁 tax（公司指引 non-GAAP 15%；NOPAT 與淨利同一稅率）", "只用於債務稅盾"),
         debt=(0.0, "Verified", Q1_27 + "：2026-10-02 資產負債表無借款", "FY2026 年底已全數清償（" + Q4 + "）"),
-        lease=(0.201, "Verified", _SA + "：FY2026 Total Debt 201＝租賃負債（長期 177＋流動 24）", "2026-10-02 租賃負債未揭露（新聞稿），沿用最近揭露的 FY2026 年底值"),
-        cash=(5.136, "Verified", Q1_27 + "：2026-10-02 現金及約當現金 5,136（百萬美元）", "v0.5.1 為 FY2026 年底 4.762（In 頁 nc0，只用於 PL 推估）；FQ1 買回 50 億美元已反映在本值與股數 sh0（2026-10-25）"),
+        lease=(0.201, "Verified", "SanDisk FQ1 FY27 10-Q（2026-10-02）租賃附註：租賃負債 流動 23＋非流動 178＝201（百萬美元）", "與 FY2026 年底值 201（長期 177＋流動 24）相同；v0.5.7 註記為新聞稿未列、沿用年底值"),
+        cash=(5.206, "Verified", Q1_27 + "：2026-10-02 現金及約當現金 5,136；SanDisk FQ1 FY27 10-Q（2026-10-02；2026-10-30 申報） 公允價值附註：短期投資（原始到期日超過 90 天的定存，列於其他流動資產）70（百萬美元）", "v0.5.7 為 5.136（未計短期定存 70）；v0.5.1 為 FY2026 年底 4.762（In 頁 nc0，只用於 PL 推估）；FQ1 買回 50 億美元已反映在本值與股數 sh0（2026-10-25）"),
         inv=(2.289, "Verified", Q1_27 + "：2026-10-02 有價權益證券（非流動）2,289（百萬美元）", "公開權益證券為公允價值；Sens「淨現金不含權益投資」測不計。Flash Ventures 合資投資帳面未計入"),
         stub=dict(bs_date="2026-10-02", val_date="2026-12-31", bs_src=Q1_27 + "（FQ1 FY27 季末）",
                   div=(0, "Verified", "未配息；FQ1 後無已宣告買回金額（新聞稿未揭露授權額度）", "只扣已宣告者")),
@@ -502,7 +502,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{SCN[s_]}）", rev={y: _rv(s_, y) 
                da={y: f"PL!{FYC[y]}{PB[s_]['da']}" for y in (2027, 2028, 2029)}, cx={y: f"PL!{FYC[y]}{PB[s_]['cap']}" for y in (2027, 2028, 2029)}) for s_ in SC]
 # v0.5.2：折舊、資本支出改用模組 v2 的 da／cx（PL 頁逐年列；FY2030 起由 FY2029 比例線性收斂到穩態，且資本支出 ≥ 折舊 ×（1＋g）），取代 v0.5 的覆寫迴圈；stub 期淨現金滾到評價日
 RDCF = FD.write_detail(DCFW, 4, DPATHS, FY6, 0.5, title="三情境 FCFF 明細（$B；FY2027＝2026-07～2027-06；評價日 2026-12-31 後只計半年）", stub=True)
-RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="5.136+2.289-0.201", nc_note="2026-10-02 資產負債表（$B；FQ1 FY27 新聞稿）：現金 5.136＋有價權益證券 2.289 − 租賃負債 0.201（FY2026 年底值；借款 0）") + 1
+RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="5.206+2.289-0.201", nc_note="2026-10-02 資產負債表（$B；FQ1 FY27 新聞稿與 10-Q）：現金 5.136＋短期定存 0.070＋有價權益證券 2.289 − 租賃負債 0.201（2026-10-02，10-Q；借款 0）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 44
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 assert FD.summary_rows(stub=True) <= 20   # 摘要寫在第 5–24 列，0.2 節第 26 列不動
@@ -562,8 +562,8 @@ tset(q + 5, "tier", "上檔空間級距", [f'=IF({x}>0.5,"大於 50%",IF({x}>0.2
 tset(q + 6, "rec", "投資建議", [f'=IF({x}>0.5,"強力買進",IF({x}>0.25,"買進",IF({x}>=-0.25,"中立",IF({x}>=-0.5,"放空","強力放空"))))', None, None], "@", "依上檔空間固定規則（Andy 2026-10-25 14:17）：>+50% 強力買進、+25～+50% 買進、−25～+25% 中立、−50～−25% 放空、<−50% 強力放空")
 tset(q + 7, "dcfpx", "DCF ÷ 現價", [f"={c}{T['dcf12']}/px" for c in "BCD"], '0.00"x"', "各情境 DCF 價值（推到 12 個月後）÷ 現價（A／B／C）")
 tset(q + 8, "gbv", "與市場共識目標價的差距：EPS 因素（記憶體以每股淨值計）", [f"=B{T['fbv']}/((cons_bv28+cons_bv29)/2)-1", None, None], "0.0%",
-     "本模型約 2028 年底每股淨值（情境加權）÷ 共識（FY2028、FY2029 年底平均 601.9）− 1（Comparable 用 P/B，故以每股淨值代 EPS）")
-tset(q + 9, "geps", "  對照：前瞻 EPS ÷ 共識前瞻 EPS − 1", [f"=B{T['feps']}/(8/12*cons_eps28+4/12*cons_eps29)-1", None, None], "0.0%", "共識前瞻 EPS＝8／12 × FY2028 267.6＋4／12 × FY2029 281.7（MarketScreener）")
+     "本模型約 2028 年底每股淨值（情境加權）÷ 共識（FY2028、FY2029 年底平均 75.23；8:1 分割前為 601.9）− 1（Comparable 用 P/B，故以每股淨值代 EPS）")
+tset(q + 9, "geps", "  對照：前瞻 EPS ÷ 共識前瞻 EPS − 1", [f"=B{T['feps']}/(8/12*cons_eps28+4/12*cons_eps29)-1", None, None], "0.0%", "共識前瞻 EPS＝8／12 × FY2028 33.45＋4／12 × FY2029 35.21（MarketScreener；8:1 分割前為 267.6、281.7）")
 tset(q + 10, "gmul", "與市場共識目標價的差距：倍數因素", [f"=(cons_tp/((cons_bv28+cons_bv29)/2))/B{T['pmed']}-1", None, None], "0.0%")
 V[f"E{q + 10}"] = f'="共識目標價隱含 P/B "&TEXT(cons_tp/((cons_bv28+cons_bv29)/2),"0.00")&"x（÷ 共識約 2028 年底每股淨值），同業中位數 "&TEXT(B{T["pmed"]},"0.00")&"x"'
 tset(q + 11, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{T["dcf12"]},"#,##0")&"～"&TEXT(B{T["dcf12"]},"#,##0")', None, None], "@", "C 情境價值～A 情境價值（推到 12 個月後）")
@@ -602,7 +602,7 @@ hq = T["band"] + 1
 tset(hq, "pr", "歷史倍數檢查：現價隱含 P/B 的十年分位（A／B／C）",
      [f"=IF(px/PL!F{SUMR[(s, 'bv')]}>=MAX({PB10}),1,IF(px/PL!F{SUMR[(s, 'bv')]}<=MIN({PB10}),0,PERCENTRANK({PB10},px/PL!F{SUMR[(s, 'bv')]})))" for s in SC], "0%",
      "現價 ÷ 各情境 FY2028 年底每股淨值，在 2016–2025 年底 P/B（第 6 節，美光 Analogy）分布的分位（高於最大值記 100%、低於最小值記 0%）；只作檢查，不進目標價（記憶體主估值為 P/B，故以 P/B 代 P/E）")
-V.cell(T["meth"], 2, "DCF：股東現金流 FY2027–FY2029 用每股（淨利＋折舊－資本支出；資本支出含合資群分攤，約營收 6%），FY2030–FY2032 收斂期用 EPS ×（1 − g／ROE），r 10%、g 4%、ROE 為 FY2025–FY2026 平均；明確期＋永續，基準日 2026 年底。"
+V.cell(T["meth"], 2, "DCF：標準版 FCFF（稅後營業利益＋折舊－資本支出－營運資金增加，明確期到 FY2032；以 WACC 折現，永續價值＝MAX(0, FY2032 NOPAT) ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）；折現率、永續成長率與資本參數見 In 頁折現率參數節與 DCF 頁；v0.5 起，取代 v0.4 的股東現金流法）。"
                        "Comparable：美光、SK 海力士、三星、Kioxia 前瞻 P/B 中位數 × 約 2028 年底每股淨值（情境加權）；P/E 並列參考不進目標價。"
                        "偏誤：FY2027–FY2029 為高峰期盈餘、收斂期淨利率以美光十年平均代替（SanDisk 無自身歷史）；大量買回壓低帳面淨值，P/B 法偏低估。")
 # 舊法
@@ -944,6 +944,12 @@ if _CR:
         _RD6["A1"] = _h7[0].replace("v0.5.6", "v0.5.7", 1) + "；" + _h7[1] + "；v0.5.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；改 8:1 分割後口徑"
         assert str(_RD6.cell(_vr, 1).value).startswith("v0.5.6（")
         _RD6.cell(_vr, 1).value = PX1120_ROW + "上一版：" + _RD6.cell(_vr, 1).value
+        # v0.5.8（2026-12-04，Gemini G-A01 第 13 批 A01-sndk-01～03）：FQ1 FY27 10-Q 實績與說明文字更正
+        _h8 = _RD6["A1"].value.split("；", 1)
+        assert "v0.5.7" in _h8[0]
+        _RD6["A1"] = _h8[0].replace("v0.5.7", "v0.5.8", 1) + "；" + _h8[1] + "；v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用改 10-Q 實績、現金加計短期定存、Val 頁方法與共識說明更正"
+        _RD6.cell(_vr, 1).value = ("v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用由推估 0.582 改 10-Q 實績 0.598（固定費用校準隨之上調）；現金加計短期定存 0.070（5.136 → 5.206）；"
+                                   "Val 頁「目標價方法」改寫為現行標準版 FCFF（原文字仍是 v0.4 股東現金流法）；共識每股淨值與 EPS 說明改列 8:1 分割後數字。上一版：" + _RD6.cell(_vr, 1).value)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "sndk")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]

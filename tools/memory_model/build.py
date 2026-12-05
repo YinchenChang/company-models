@@ -85,7 +85,9 @@ _FDP.update(
     cash=DC["fd"]["cash"] if "cash" in DC["fd"] else (f"=Y!C{YR0['nc']}+debt_v" + ("+lease_v" if DC.get("nc_incl_lease") else ""), "Derived",
           f"{FYL.format(BASE)} 年底現金推估（評價日 {DC['fd']['date'][:10]} 沿用）＝Y 頁 C{YR0['nc']} 基準年末淨現金（含基準年剩餘季度的淨利、折舊、資本支出、股利與買回）＋債務本金 debt_v" + ("＋租賃 lease_v（公司淨現金已扣租賃）" if DC.get("nc_incl_lease") else ""),
           "淨現金與投資＝本值 − 債務 − 租賃 − 少數股權＝Y 頁淨現金" + ("" if DC.get("nc_incl_lease") else " − 租賃") + " − 少數股權"),
-    sh=(f"=Y!C{YR0['sh']}/{SS}", "Derived", f"Y 頁 C{YR0['sh']} 基準年末流通股數（百萬股；含基準年剩餘買回註銷）÷ {SS:,}", "評價用；未來買回由 FCFF 支應，不另推股數"),
+    sh=((f"=(Y!C{YR0['sh']}+{DC['sh_rsu'][0]})/{SS}", "Derived", f"（Y 頁 C{YR0['sh']} 基準年末流通股數＋未歸屬限制型股票 {DC['sh_rsu'][0]}；百萬股）÷ {SS:,}。{DC['sh_rsu'][1]}", "評價用；未來買回由 FCFF 支應，不另推股數")
+        if DC.get("sh_rsu") else
+        (f"=Y!C{YR0['sh']}/{SS}", "Derived", f"Y 頁 C{YR0['sh']} 基準年末流通股數（百萬股；含基準年剩餘買回註銷）÷ {SS:,}", "評價用；未來買回由 FCFF 支應，不另推股數")),
     beta_fixed=(DC["beta_lo"] or "=2*beta-beta_hi", "=beta_u*(1+(1-tax_w)*beta_de)", DC["beta_hi"] or "=2*beta-beta_lo", "Derived",
                 DC.get("beta_src", "Damodaran 產業無槓桿 β") + " 以本公司市值 D/E 與稅率重新加槓桿（Hamada：βL＝βU ×（1＋(1 − tax_w) × D/E）；Andy 2026-11-05 21:21 確認）", DC["beta_lohi_note"]),
 )
@@ -386,13 +388,13 @@ nr = vr + 2
 if "sec" in RULE:
     nr, SECW = VR.add_sec_table(V, nr, "5. 美光歷史財務（SEC 10-K XBRL；P/B 為 macrotrends 會計年度底）",
         ["會計年度", "P/B", "權益 $B", "庫藏股（成本）$B", "歸屬淨利 $B"], [(str(y), *v) for y, *v in RULE["sec"]],
-        "P/E ＝ P/B × 權益 ÷ 淨利（虧損年不計）；買回加回 P/B ＝ P/B × 權益 ÷（權益＋庫藏股）。庫藏股為成本；FY2026 年底尚未公布，調整每股淨值用 FY2025 值（偏低）")
+        "P/E ＝ P/B × 權益 ÷ 淨利（虧損年不計）；買回加回 P/B ＝ P/B × 權益 ÷（權益＋庫藏股）。庫藏股為成本；" + (f"調整每股淨值用最近年底庫藏股 {RULE['tsy_cur']}（FY2026 10-K）" if RULE.get("tsy_cur") else "FY2026 年底尚未公布，調整每股淨值用 FY2025 值（偏低）"))
     sr = [SECW[str(y)] for y, *_ in RULE["sec"]]
     pe_src = [{"label": "SEC 10-K 換算", "tag": "Verified／Derived", "note": "虧損年不計",
                "vals": [f'=IF(E{r_}>0,B{r_}*C{r_}/E{r_},"")' for r_ in sr]}]
     pba_src = [{"label": "SEC 10-K 換算", "tag": "Verified／Derived",
                 "vals": [f"=B{r_}*C{r_}/(C{r_}+D{r_})" for r_ in sr]}]
-    t_last = f"$D${SECW['2025']}"
+    t_last = str(RULE["tsy_cur"]) if RULE.get("tsy_cur") else f"$D${SECW['2025']}"
     adj27 = f"=(Y!{FC[('A', 1)]}{R['eq']}+{t_last}+Y!{FC[('A', 1)]}{R['bb']})/Y!{FC[('A', 1)]}{R['sh']}*1000"
     adj28 = f"=(Y!{FC[('C', 2)]}{R['eq']}+{t_last}+Y!{FC[('C', 1)]}{R['bb']}+Y!{FC[('C', 2)]}{R['bb']})/Y!{FC[('C', 2)]}{R['sh']}*1000"
 vseries.append({"id": "P/E", "name": "P/E（對照）", "sources": pe_src,

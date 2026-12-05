@@ -13,6 +13,10 @@ on:
       - "tools/model_governance/check_cached_values.py"
       - "tools/model_governance/excel_names.py"
       - "tools/model_governance/zero_rows_baseline.json"
+      - "tools/model_governance/check_upstream_snapshot.py"
+      - "tools/model_governance/upstream_snapshot_baseline.json"
+      - "wattonomics/data/CURRENT_SNAPSHOT"
+      - "**/*.py"
       - ".github/workflows/zero-rows-check.yml"
   push:
     branches: [main]
@@ -23,6 +27,10 @@ on:
       - "tools/model_governance/check_cached_values.py"
       - "tools/model_governance/excel_names.py"
       - "tools/model_governance/zero_rows_baseline.json"
+      - "tools/model_governance/check_upstream_snapshot.py"
+      - "tools/model_governance/upstream_snapshot_baseline.json"
+      - "wattonomics/data/CURRENT_SNAPSHOT"
+      - "**/*.py"
       - ".github/workflows/zero-rows-check.yml"
 jobs:
   check:
@@ -41,3 +49,6 @@ jobs:
       # 2026-12-03（Gemini G-T07、G-A01 第 06–10 批）：具名範圍不得像 Excel 儲存格位址（vr26、nim10、r32_A…）；修正用 --fix
       - name: Excel 具名範圍相容檢查
         run: python3 tools/model_governance/excel_names.py --check --all
+      # 2026-12-04（Gemini G-A01 第 11、12 批）：讀 Wattonomics 快照的建置程式要跟上現行版；已知落後者列在基準清單（只減不增）
+      - name: 上游快照版本檢查
+        run: python3 tools/model_governance/check_upstream_snapshot.py

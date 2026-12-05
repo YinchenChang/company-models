@@ -448,7 +448,7 @@ def coord(wb, SIL):
     rows = [
         ("加速器顆數：各平台 2026–2028（u_*）與 2029 成長（g29_*）；AMD Instinct 為 u_amd_*", "Siliconomics（經市場層 markets/memory UNITS 與台積電成品轉入）", vtxt,
          "Units 頁：加速器市場金額與 AMD 金額份額 → 資料中心 GPU 營收", "In 頁 A 節；Siliconomics SIF_u_amd_26 等"),
-        ("情境顆數係數 um28／um29（情境 B 0.80／0.710）", "Siliconomics（經台積電成品）", vtxt, "情境 B、C 顆數＝原始顆數 × 係數", "In 頁 A 節"),
+        ("情境顆數係數 um28／um29（情境 B＝Siliconomics 基準係數，現值見 In 頁 A 節）", "Siliconomics（經台積電成品）", vtxt, "情境 B、C 顆數＝原始顆數 × 係數", "In 頁 A 節"),
         ("各平台每顆售價 pm_*、pa_*（AMD Instinct pa_amd）", "Siliconomics 行業變數（經 NVIDIA 成品 In 頁）", src_in("pa_amd").split("｜")[0], "Units 頁金額份額；k_rec 校準分母", "In 頁 B 節"),
         ("HBM 混合單價路徑 hbm_<情境>_<年>", "市場層（經 NVIDIA 成品）", src_in("hbm_B_27").split("｜")[0], "HBM 漲價轉嫁與 GPU 成本", "In 頁 C 節"),
         ("對帳中旗標與另一側讀數比值（SIF_RecoFlag、SIF_DeployGW_AltRatio_<年>）", "Siliconomics", vtxt, "Coord 頁 A–E 節：兩讀數目標價（tools/coord）", "CY2027–CY2029＝對帳中"),

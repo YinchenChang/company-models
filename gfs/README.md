@@ -1,4 +1,4 @@
-# gfs/：格芯（GlobalFoundries，NASDAQ: GFS）個股模型 v0.1.1
+# gfs/：格芯（GlobalFoundries，NASDAQ: GFS）個股模型 v0.1.2
 
 AI 半導體 Project 代工層：成熟與特殊製程晶圓代工（美國、新加坡、德國廠）。樣板 `umc/`（成熟製程代工，量 × 價 × 稼動率）與 `vis/`。美元報表、美元股價，匯率恆為 1；單位 US$B，晶圓 kWSE（千片，300 mm 約當）。會計準則 IFRS（公司 20-F）。
 
@@ -8,7 +8,7 @@ AI 半導體 Project 代工層：成熟與特殊製程晶圓代工（美國、�
 | `gfs_post.py` | 後處理（只新增頁與列）：Hist 頁、PL 頁末標準損益表與分部營收推導、RevDCF 頁、Val 0.7 並列四個目標價、Sens 頁末加權目標價相對基準、Coord 頁 C0（公司實績）、README v1.3 白話列、Sources 新增來源 |
 | `coord_alt.json` | 另一側讀數整本重建快照（Siliconomics v0.20；Wattonomics v0.3.6） |
 | `gen_html_json.py` → `html_src.json`／`segments.json` → `html.json` | HTML 設定、分部宣告、轉換結果（勿手改 `html.json`） |
-| `dist/20261121_格芯個股模型_v0.1.1.xlsx`、`.html` | 成品（LibreOffice 重算，錯誤格 0） |
+| `dist/20261204_格芯個股模型_v0.1.2.xlsx`、`.html` | 成品（LibreOffice 重算，錯誤格 0） |
 
 工作表：README、In、Q、Units、PL、Val、DCF、RevDCF、Recon、Sens、Sources、Coord、Hist。Sens 頁是頁內逐案整本重算（與 `umc/` 同做法），所以沒有另外的 `sens_gfs.py` 快照腳本。
 
@@ -85,3 +85,11 @@ AI 半導體 Project 代工層：成熟與特殊製程晶圓代工（美國、�
 - `tools/target_summary/universe.csv`／`peers.csv` 尚無 gfs：建置腳本在記憶體內補入（`RMX._universe`／`RMX._peers`），未改 tools。
 - Coord：2026-11-17 主串已把 gfs 加入 Siliconomics coord_meta（hardware_companies）與 CI 建檔目標；`coord_alt.json` 改由 `python3 tools/coord/alt_run.py gfs` 產生（暫代腳本已刪）。
 - 地圖抽取程式、`prices.csv`、`model_status.csv` 未改（主串整合）。
+
+## v0.1.2（2026-12-04）：Hist 營業利益改公司原文、租賃補流動部分、未上市權益投資計入
+- 來源：Gemini 個股滾動稽核 G-A01；AI供應鏈 12-03 以公司原文重做成立；Andy 2026-12-04 確認取數口徑，見 `docs/plan/個股DCF標準規格.md` 第 3a 節（第 11 批 A01-gfs-01、02）。
+- Hist 頁營業利益 FY2022 1.261 → 1.167、FY2023 1.200 → 1.129、FY2024 0.728 → −0.214（十億美元）：改用公司 IFRS 原文（FY2023–FY2025 取 FY2025 Form 20-F；FY2022 取 4Q22 6-K 新聞稿）。原值是資料商把重組費用（94、71、7 百萬美元）與減損（FY2024 935 百萬美元）移到業外後的數字，卻標成 20-F 口徑。只影響歷史欄與由它推得的營業費用、業外兩列，不進預測。
+- 租賃負債 0.524 → 0.580：補計流動部分 56 百萬美元（3Q26 6-K 簡明合併財報；新聞稿未單列）。
+- 非營業投資 0 → 0.124：未上市權益投資 124 百萬美元（6-K「應收款、預付款及其他資產」附註；公允價值第三級）。資產負債表另列的其他非流動金融資產 142 百萬美元不屬權益投資，不計。
+- 結果：加權目標價 25.68 → 25.75 美元，上檔空間 −27.8% → −27.6%，放空不變。另一側讀數快照已重跑（CURRENT）。
+- 未處理（獨立核對指出）：債務 1.136 是帳面值（6-K 未列本金）；評價用股數用公司指引 6.00 億股；Hist 頁股數列的來源文字是台股樣板殘留。下次改版處理。

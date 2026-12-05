@@ -51,10 +51,10 @@ AI 加速器（GPU）市場中 NVIDIA 以外的第二大 GPU 供應商，同時�
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 72.8% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D32] |
-| Google TPU（Broadcom、聯發科設計） | 自研 AI 晶片 | CY2027 金額份額 10.8% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D34] |
-| AWS Trainium（世芯、Marvell 設計） | 自研 AI 晶片 | CY2027 金額份額 3.3% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D35] |
-| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 5.9% | [本專案：20261121_NVIDIA個股模型_v0.3.14.xlsx Units!D36] |
+| NVIDIA | AI GPU、整櫃系統 | CY2027 加速器金額份額 72.8% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32] |
+| Google TPU（Broadcom、聯發科設計） | 自研 AI 晶片 | CY2027 金額份額 10.8% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D34] |
+| AWS Trainium（世芯、Marvell 設計） | 自研 AI 晶片 | CY2027 金額份額 3.3% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D35] |
+| 其他 ASIC（MTIA、Maia、昇騰等） | 自研 AI 晶片 | CY2027 金額份額 5.9% | [本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D36] |
 
 - AMD 與 NVIDIA 模型用同一份顆數與每顆價，所以份額可互相加總 [本專案：20261121_AMD模型_v0.4.9.xlsx Recon!J29]。
 - 伺服器 CPU（與 Intel、Arm 架構自研 CPU 競爭）的份額：本專案未建立。
