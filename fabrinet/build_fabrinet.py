@@ -240,7 +240,7 @@ for _row in FD.in_rows(dict(
         debt=("=0.0112+0.0635", "Verified", Q10 + "：長期借款一年內到期 11.2＋非流動 63.5（US$M）", "FY2026 年底 0"),
         lease=("=0.0009+0.0027", "Verified", Q10 + "：營業租賃負債 0.9＋2.7（US$M）", "—"),
         cash=("=0.3923+0.3634", "Verified", Q10 + "：現金及約當現金 392.3＋短期投資 363.4（US$M）", "FY2026 年底 346.7＋528.3"),
-        inv=(0.0, "Verified", Q10 + "：無重大權益證券投資科目（非上市股權重估由 non-GAAP 排除）", "—"),
+        inv=(0.067647, "Verified", Q10 + " 資產負債表與附註 6：非上市權益證券 67,647 千美元（2026-06-26 為 89,103；FY2027 第一季認列未實現損失 21,456）", "v0.3.7 為 0；帳面不等於可變現價值，單季已減記 24%"),
         mi=(0.0, "Verified", Q10 + "：無少數股權", "—"),
         stub=dict(bs_date="2026-09-25", val_date="2026-12-31", bs_src=Q10,
                   div=(0, "Verified", "Fabrinet 不配息；10-Q：該段無已宣告買回金額（買回授權餘額非已宣告金額）", "—")),
@@ -505,8 +505,8 @@ for j, s in enumerate(SC):
         V[f"{c}{rr_}"] = f"=px/PL!{FC[y]}{SUMR[(s, 'eps')]}"; V[f"{c}{rr_}"].number_format = "0.0"
 V.cell(22, 1, "現價 ÷ 共識未來 12 月 EPS（9/12 × FY2027＋3/12 × FY2028）"); V["B22"] = "=px/(cons_eps27*9/12+cons_eps28*3/12)"; V["B22"].number_format = "0.0"
 V.cell(23, 1, "現價 ÷ 52 週高點 − 1"); V["B23"] = "=px/px_hi-1"; V["B23"].number_format = "0%"
-V.cell(24, 1, "現價 ÷ FY2027 Q1 EPS 指引中點年化"); V["B24"] = "=px/(q1_eps*4)"; V["B24"].number_format = "0.0"
-V["E19"] = "FY2027 三情境差異來自公司特有變數與網通 CPO 情境（顆數係數從 CY2028 開始）"; V["E24"] = "4.175 × 4"
+V.cell(24, 1, "現價 ÷ FY2027 Q1 non-GAAP EPS 實績年化"); V["B24"] = "=px/(q1_eps*4)"; V["B24"].number_format = "0.0"
+V["E19"] = "FY2027 三情境差異來自公司特有變數與網通 CPO 情境（顆數係數從 CY2028 開始）"; V["E24"] = '="FY2027 Q1 實績 "&TEXT(q1_eps,"0.00")&" × 4（原指引中點 4.175）"'
 V.cell(26, 1, "2. 循環位置（本模型營收最高的會計年度）").font = BOLD
 hdr(V, 27, ["情境", "營收最高年（FY2026–FY2029）", "FY2027 判定", "規則倍數（P/E）", "見頂年是否未知", "說明"])
 for i, s in enumerate(SC, 28):
@@ -880,8 +880,8 @@ def _ebit(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tax_w" for y in FY_X}, ebit_note="non-GAAP 營業利益 − fc_sbc × 營收；FY2030 起營業利益＝淨利 ÷（1 − tx）− int_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.5, title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日後只計 2027-01～06）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="0.3923+0.3634+0-(0.0112+0.0635)-(0.0009+0.0027)-0",
-                             nc_note="2026-09-25 資產負債表（US$B）：現金 0.3923＋短期投資 0.3634 − 借款（0.0112＋0.0635）− 租賃（0.0009＋0.0027）") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="0.3923+0.3634+0.067647-(0.0112+0.0635)-(0.0009+0.0027)-0",
+                             nc_note="2026-09-25 資產負債表（US$B）：現金 0.3923＋短期投資 0.3634＋非上市權益證券 0.0676 − 借款（0.0112＋0.0635）− 租賃（0.0009＋0.0027）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = 5, max(TPT["dcftp"], 5 + FD.summary_rows(stub=True) - 1)   # 第二輪修正：stub 多兩列（用原空白列）
@@ -1139,7 +1139,7 @@ if _CR and not OVR:
 _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.3\.[45]", _h)
-wb["README"]["A1"] = (_re.sub(r"v0\.3\.[45]", "v0.3.7", _h, count=1) + "；v0.3.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）"
+wb["README"]["A1"] = (_re.sub(r"v0\.3\.[45]", "v0.3.8", _h, count=1) + "；v0.3.8（2026-12-05）：非上市權益證券 0.0676 十億美元計入非營業投資（原 0；Gemini G-A01 第 14 批）；Val 頁一處標籤改為實績年化；v0.3.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）"
                       + "；v0.3.6（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；只換價格，共識 EPS 與模型假設不變）；" + _t)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "fabrinet")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

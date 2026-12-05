@@ -452,7 +452,7 @@ def coord(wb, SIL):
         ("AI 銅纜市場 mcu_*、其中 scale-out 銅纜 mso_*（CY2026–2029）", "市場層 markets/network（加速器顆數讀 Siliconomics）", src_in("mcu_26").split("｜")[0],
          "AEC 營收＝銅纜市場（FY 加權）× Credo 有效份額", "In 頁 A 節"),
         ("AI 可插拔光模組市場 mpl_*（三情境）", "市場層 markets/network", src_in("mpl_26").split("｜")[0], "光學營收＝光模組市場 × Credo 有效份額", "In 頁 A 節、網通 CPO 三情境節"),
-        ("情境顆數係數 um28／um29（情境 B 0.80／0.710）", "Siliconomics（經台積電成品）", src_in("um28_B").split("｜")[0], "情境 B、C 的市場量", "In 頁 A 節"),
+        ("情境顆數係數 um28／um29（情境 B＝Siliconomics 基準係數，現值見 In 頁 A 節）", "Siliconomics（經台積電成品）", src_in("um28_B").split("｜")[0], "情境 B、C 的市場量", "In 頁 A 節"),
         ("對帳中旗標與另一側讀數比值（SIF_RecoFlag、SIF_DeployGW_AltRatio_<年>）", "Siliconomics", vtxt, "Coord 頁 A–E 節：兩讀數目標價（tools/coord）", "CY2027–CY2029＝對帳中"),
         ("Wattonomics 錨定係數 wta_27–wta_29（舊敏感度案例；SIF_WTAnchor_Base）", "Wattonomics（經 Siliconomics 轉入）", vtxt, "Sens 頁「Wattonomics 錨定」案例", "舊口徑，保留供對照；另一側讀數取代其角色"),
     ]
