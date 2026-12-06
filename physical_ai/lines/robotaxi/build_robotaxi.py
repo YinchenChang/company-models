@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """線 1a Robotaxi 單位經濟模型產生器（v0.2：以 v0.1 為底改版）。
 
-python3 build_robotaxi.py  ->  dist/20261116_Robotaxi單位經濟_v0.2.xlsx
+python3 build_robotaxi.py  ->  dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx
 之後以 LibreOffice 重算，再跑 check_robotaxi.py。
 所有輸入集中在 INPUTS；計算頁、情境頁、敏感度頁、下游取數頁全部是公式。
 """
@@ -11,8 +11,8 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "dist", "20261116_Robotaxi單位經濟_v0.2.xlsx")
-VERSION = "v0.2"
+OUT = os.path.join(HERE, "dist", "20261206_Robotaxi單位經濟_v0.2.1.xlsx")
+VERSION = "v0.2.1"
 YEARS = list(range(2026, 2036))  # 2026..2035
 
 BLUE = Font(color="0000FF")
@@ -36,7 +36,7 @@ S = {
     "ELEC": "Electrek 2026-07-08 https://electrek.co/2026/07/08/waymo-driverless-las-vegas-four-new-cities/",
     "GOOG": "Alphabet Q3 2026 CEO 談話 https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
     "YIPIT": "YipitData（Business Insider 轉述，2026-06 訂單金額份額）https://letsdatascience.com/news/waymo-reaches-mid-teen-rideshare-share-but-driver-impact-rem-ae4d57e9",
-    "OBI": "Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing",
+    "OBI": "Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf",
     "GS": "Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence",
     "MS32": "Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032",
     "MS30": "Morgan Stanley（NewsBytes 2026-05-02 轉述）https://www.newsbytesapp.com/news/auto/us-robotaxis-set-to-expand-morgan-stanley-forecasts-750-million-rides/tldr",
@@ -109,7 +109,7 @@ INPUTS = [
     ("S_PLAT_2030", "經平台占比 2030", "%", 0.20, 0.30, 0.40, "[Assumed]", "依情境", S["MS32"], "—", "MS：Uber／Lyft 約拿 30% AV 趟數；本欄低／高為數值區間，不代表滲透方向"),
 
     ("SEC", "D. 每英里實收價格與價格錨（核心指標）"),
-    ("P_PREM_2026", "Robotaxi 相對人類叫車價格溢價 2026（Waymo vs Uber）", "%", None, 0.127, None, "[Verified]", "共用", S["OBI"], "2025-11～2026-01", "中程段 Waymo 每英里只貴約 2%（媒體寫「4.3–9.3 公里、每公里」；v0.2 判定 Obi 原始單位為英里，見 X_WAYMO_SF_MI 與 README 更正紀錄）；Obi 原文未給 Uber 每英里絕對值"),
+    ("P_PREM_2026", "Robotaxi 相對人類叫車價格溢價 2026（Waymo vs Uber）", "%", None, 0.127, None, "[Verified]", "共用", S["OBI"], "2025-11～2026-01", "4.3–9.3 公里的中程段 Waymo 每公里只貴約 2%（Obi 原文單位是公里；v0.2 曾誤判為英里，v0.2.1 改回，見 X_WAYMO_SF_KM 與 README 更正紀錄）；Obi 原文未給 Uber 的單位價絕對值"),
     ("P_REL_2030", "Robotaxi 每英里價格 ÷ 人類叫車每英里價格 2030", "倍", 1.00, 0.85, 0.65, "[Assumed]", "依情境", S["TFARE"], "—", "Tesla 奧斯汀牌價 起跳 3.00＋每英里 1.40（2026-03-12 起；公司定價，補貼檢驗見「每英里價格」與「Tesla成本落差診斷」頁）"),
     ("P_REL_2035", "Robotaxi 每英里價格 ÷ 人類叫車每英里價格 2035", "倍", 0.90, 0.60, 0.35, "[Assumed]", "依情境", "—", "—", "2026→2030→2035 線性內插"),
     ("P_OWN_AVG", "自有新車每英里全成本（AAA 平均）", "US$/英里", None, 0.7718, None, "[Verified]", "共用", S["AAA"], "2025-09", "US$11,577/年 ÷ 15,000 英里（AAA 口徑，5 年持有、含折舊與融資）"),
@@ -131,9 +131,9 @@ INPUTS = [
     ("X_TSLA_COST", "Tesla 每英里營運成本目標", "US$/英里", None, 0.30, None, "[Interested-party]", "參考", S["TSLAQ3"], "2026-10", "口徑未明"),
     ("X_TSLA_PRICE", "Tesla 奧斯汀每英里牌價（2026-03-12 起）", "US$/英里", None, 1.40, None, "[Interested-party]", "參考", S["TFARE"], "2026-03", "另加起跳 3.00；之前 1.00＋3.25"),
     ("X_TSLA_BASE", "Tesla 奧斯汀起跳價（2026-03-12 起）", "US$/趟", None, 3.00, None, "[Interested-party]", "參考", S["TFARE"], "2026-03", ""),
-    ("X_WAYMO_SF_MI", "Waymo 灣區平均每英里價格（v0.1 誤植為每公里，v0.2 更正）", "US$/英里", None, 5.72, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", "19.69÷5.72＝3.44 英里/趟，對應 CPUC 每趟約 3.4–3.7 付費英里；若為每公里則每趟僅 2.1 英里，與 CPUC 不符。Tesla 1.99 同理為每英里（8.17÷1.99＝4.1 英里）"),
+    ("X_WAYMO_SF_KM", "Waymo 灣區平均每公里價格（Obi 原文單位；v0.2 誤改為每英里，v0.2.1 改回）", "US$/公里", None, 5.72, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", "Obi 報告原文寫 Price Per Kilometer：Waymo 5.72、Tesla 1.99 美元／公里。Obi 沒有說明這個平均的算法；報告顯示短程的每公里價較高，所以它不一定等於總車資÷總里程，也不能拿「每趟÷每公里價」去對 CPUC 的每趟里程來推翻單位"),
     ("X_WAYMO_SF_TRIP", "Waymo 灣區平均每趟價格", "US$/趟", None, 19.69, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", "Uber 17.47、Lyft 15.47"),
-    ("X_TSLA_SF_MI", "Tesla 灣區平均每英里價格（有安全員）", "US$/英里", None, 1.99, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", "每趟 8.17"),
+    ("X_TSLA_SF_KM", "Tesla 灣區平均每公里價格（有安全員；Obi 原文單位）", "US$/公里", None, 1.99, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", "每趟 8.17"),
     ("X_TSLA_SF_TRIP", "Tesla 灣區平均每趟價格", "US$/趟", None, 8.17, None, "[Verified]", "參考", S["OBI"], "2025-11～2026-01", ""),
     ("X_GS_INS", "GS 估 Robotaxi 保險每英里（2025）", "US$/英里", None, 0.50, None, "[Interested-party]", "參考", S["GS"], "2025-07", "對照本模型「預期理賠＋保費下限」口徑"),
     ("X_MS_COST", "MS 估 Waymo 每英里成本 2028", "US$/英里", None, 0.99, None, "[Interested-party]", "參考", S["MS32"], "2025-12", "由 1.43 降至 0.99"),
@@ -240,7 +240,7 @@ COST = [
     ("W", "RND", (3000, 4000, 5500), (3500, 5000, 7000), None, A_, S["OTHERBETS"], "2026 Q3", "Other Bets 季虧 20.5 億（年化約 80 億，含營運與車輛折舊）；研發與地圖分攤數為假設"),
     ("W", "PLAT_SH", (0.05, 0.10, 0.15), (0.20, 0.30, 0.40), None, A_, S["UBER"] + "；" + S["MS32"], "—", "同輸入頁 R_PLAT_2026／S_PLAT_2030"),
     ("W", "TAKE", (0.20, 0.2244, 0.25), None, None, AN, S["GRID"], "2026 Q3", "類比人類司機抽成；Waymo 與 Uber 實際分潤未揭露"),
-    ("W", "PRICE", (3.8, 4.3, 5.7), (2.0, 3.0, 4.0), (1.5, 2.6, 3.6), A_, S["OBI"], "2025-11～2026-01", "2026 高欄＝灣區 Obi 5.72/英里；基準＝人類叫車每英里×1.127（計算頁）"),
+    ("W", "PRICE", (3.8, 4.3, 5.7), (2.0, 3.0, 4.0), (1.5, 2.6, 3.6), A_, S["OBI"], "2025-11～2026-01", "2026 高欄 5.7 原取自 v0.2 誤記為每英里的 Obi 5.72（實為每公里）；數值未改，現在的依據是假設：Obi 每趟 19.69 ÷ CPUC 每趟付費英里約 5.3，量級相近；Obi 每公里平均換算約 9.2 未採用。是否改值待專案負責人決定。基準＝人類叫車每英里×1.127（計算頁）"),
     # ---------------- Tesla Model Y
     ("TY", "VEH", (38000, 42000, 48000), (35000, 40000, 46000), None, A_, "—", "—", "Model Y 製造成本＋Robotaxi 改裝；純視覺、無光達"),
     ("TY", "LIFE", (400000, 300000, 250000), None, None, A_, "—", "—", ""),
@@ -925,13 +925,13 @@ hdr(wsP, pr, ["項目", "值", "單位", "城市", "日期", "", "", "", "標記
 pr += 1
 PX = {}
 OBS = [
-    ("w_sf_mi", "Waymo 每英里（Obi）", f"={I('X_WAYMO_SF_MI')}", "US$/英里", "舊金山灣區", "2025-11～2026-01", "[Verified]", "v0.1 誤植為每公里；v0.2 更正"),
+    ("w_sf_km", "Waymo 每公里（Obi 原文單位）", f"={I('X_WAYMO_SF_KM')}", "US$/公里", "舊金山灣區", "2025-11～2026-01", "[Verified]", "v0.2 誤記為每英里；v0.2.1 改回每公里（Obi 報告原文）"),
     ("w_sf_trip", "Waymo 每趟（Obi）", f"={I('X_WAYMO_SF_TRIP')}", "US$/趟", "舊金山灣區", "2025-11～2026-01", "[Verified]", ""),
-    ("w_sf_len", "隱含每趟英里＝每趟÷每英里", "=B6/B5", "英里", "舊金山灣區", "—", "[Derived]", "若單位為公里則每趟僅約 2.1 英里，與 CPUC 不符"),
-    ("cpuc_len", "CPUC 每趟付費英里＝Q2 總英里÷趟數×付費占比", f"={CPUC_Q2MI}/{CPUC_Q2}*{P('W','PAID',2026,'B')}", "英里", "加州", "2026 Q2", "[Derived]", "交叉驗證：與 Obi 隱含 3.44 同量級 → 5.72 為每英里"),
-    ("w_old_km", "v0.1 錯誤換算（5.72 美元/公里 × 1.609）", f"={I('X_WAYMO_SF_MI')}*1.609", "US$/英里", "—", "—", "[Derived]", "已作廢，僅留作更正紀錄（框架 v0.1 第 60 列「≈9.2」）"),
-    ("t_sf_mi", "Tesla 每英里（Obi，有安全員）", f"={I('X_TSLA_SF_MI')}", "US$/英里", "舊金山灣區", "2025-11～2026-01", "[Verified]", ""),
-    ("t_sf_len", "Tesla 隱含每趟英里", f"={I('X_TSLA_SF_TRIP')}/{I('X_TSLA_SF_MI')}", "英里", "舊金山灣區", "—", "[Derived]", ""),
+    ("w_sf_mi", "Waymo 每英里＝Obi 每公里 × 1.609344", "=B5*1.609344", "US$/英里", "舊金山灣區", "2025-11～2026-01", "[Derived]", "Obi 沒有說明平均的算法；短程每公里較貴，這個數不一定等於總車資÷總里程"),
+    ("cpuc_len", "CPUC 每趟付費英里＝Q2 總英里÷趟數×付費占比", f"={CPUC_Q2MI}/{CPUC_Q2}*{P('W','PAID',2026,'B')}", "英里", "加州", "2026 Q2", "[Derived]", "供下一列換算；加州全體，不是灣區"),
+    ("w_fare_mi", "Waymo 每趟車資 ÷ CPUC 每趟付費英里", "=B6/B8", "US$/英里", "灣區車資÷加州里程", "—", "[Derived]", "另一種每英里讀法；車資是灣區報價、里程是加州申報，口徑混合，只看量級"),
+    ("t_sf_km", "Tesla 每公里（Obi 原文單位，有安全員）", f"={I('X_TSLA_SF_KM')}", "US$/公里", "舊金山灣區", "2025-11～2026-01", "[Verified]", "每趟 8.17"),
+    ("t_sf_mi", "Tesla 每英里＝Obi 每公里 × 1.609344", "=B10*1.609344", "US$/英里", "舊金山灣區", "2025-11～2026-01", "[Derived]", "同 Waymo：不一定等於總車資÷總里程"),
     ("prem", "Waymo 對 Uber 溢價（2025-11～2026-01）", f"={I('P_PREM_2026')}", "%", "舊金山灣區", "2026-01", "[Verified]", "2025-06 Obi 研究為 30–40%：溢價半年內收斂"),
     ("human", "人類叫車每付費英里（全美推估）", f"={C('p_human')}", "US$/英里", "全美", "2026 Q3", "[Derived]", "計算頁價格錨 1"),
     ("cn_wuhan", "Apollo Go 武漢約 5 公里 7.5 元（換算每英里，匯率 7.2）", "=7.5/(5/1.609)/7.2", "US$/英里", "武漢", "2024-07", "[Derived]", S["CNCRT6"] + "；有補貼"),
@@ -943,7 +943,7 @@ for k, nm, f, u, city, dt, tag, note in OBS:
     wsP.cell(row=pr, column=2).number_format = "0.0%" if u == "%" else "0.00"
     PX[k] = f"'每英里價格'!$B${pr}"
     pr += 1
-assert PX["w_sf_trip"].endswith("$6") and PX["w_sf_mi"].endswith("$5"), (PX["w_sf_mi"], PX["w_sf_trip"])
+assert PX["w_sf_km"].endswith("$5") and PX["w_sf_trip"].endswith("$6") and PX["cpuc_len"].endswith("$8") and PX["t_sf_km"].endswith("$10"), PX
 pr += 1
 c = wsP.cell(row=pr, column=1, value="B. Tesla 奧斯汀票價：每英里實收價格隨行程長度變化"); c.font = BOLD
 for j in range(1, 11):
@@ -1582,7 +1582,7 @@ TRACK = [
     ("Uber 全球趟數", "40.61 億（年增 16%）", "2026 Q3", "季", S["UBER"], "[Verified]", "叫車池（含外送）"),
     ("Lyft 趟數", "2.735 億（年增 10%）", "2026 Q3", "季", S["LYFT8K"], "[Verified]", "叫車池基期"),
     ("人類叫車車資與抽成", "Uber 24.30／Lyft 19.76 美元；抽成 22.44%；司機 2.65 美元/英里", "2026 Q3", "季", S["GRID"], "[Verified]（司機樣本）", "價格錨 1"),
-    ("灣區叫車價格比較", "Waymo 19.69、Uber 17.47、Lyft 15.47 美元/趟；Waymo 5.72 美元/英里（v0.1 誤植每公里）；Tesla 1.99 美元/英里（有安全員）", "2025-11～2026-01", "半年", S["OBI"], "[Verified]（模擬叫車）", "每英里實收價格（核心指標）"),
+    ("灣區叫車價格比較", "Waymo 19.69、Uber 17.47、Lyft 15.47 美元/趟；Waymo 5.72 美元/公里（約 9.2 美元/英里）；Tesla 1.99 美元/公里（約 3.2 美元/英里，有安全員）；Obi 原文單位是公里", "2025-11～2026-01", "半年", S["OBI"], "[Verified]（模擬叫車）", "每英里實收價格（核心指標）"),
     ("自有車每英里成本", "0.77（平均）、0.56（小轎車）美元", "2025-09", "年", S["AAA"], "[Verified]", "價格錨 2：打開自有車池"),
     ("Apollo Go（百度）", "28 城；全無人累計 2.4 億公里+", "2026 Q2", "季", "https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results", "[Interested-party]", "中國滲透（本版未建模）"),
     ("小馬智行車隊", "1,975 台（目標年底 3,500+）；廣州、深圳全城 UE 平衡", "2026-06-30", "半年", "https://www.sec.gov/Archives/edgar/data/0001969302/000110465926109772/tm2625374d1_ex99-1.pdf", "[Interested-party]", "中國滲透；亞太掛牌"),
@@ -1599,7 +1599,7 @@ TRACK = [
     ("【v0.2】Tesla 無監督車數（社群）", "2026-04：25 台（奧斯汀 19）；2026-08：奧斯汀追蹤 54 台、德州兩城約 30 台", "2026-08", "週", S["AW25"] + "；" + S["TNW8"], "[Interested-party]（社群）", "車隊規模→稼動率與場站規模"),
     ("【v0.2】每車每日付費英里", "Waymo 約 95（每車日 25.5 趟×CPUC 每趟 3.7 付費英里，推估）；Tesla 未揭露（推估每車日 38–115 車英里）", "2026 Q2／2026-10", "季", S["CPUC"] + "；" + S["TSAFE"], "[Derived]", "稼動率（承重變數）"),
     ("【v0.2】空駛比", "Waymo 加州 43–45%；Tesla 未揭露", "2025 H2", "季", S["FIND"], "[Verified]", "付費占比"),
-    ("【v0.2】每英里價格（依城市、行程長度）", "Tesla 奧斯汀 3.00＋1.40/英里（5 英里≈2.00/英里，10 英里≈1.70）；Waymo 灣區 5.72/英里；Cybercab 同路線較 Model Y 低約 35%；武漢 Apollo 約 0.34 美元/英里（2024，有補貼）", "2026", "月", S["TFARE"] + "；" + S["OBI"] + "；" + S["TCC"], "[Interested-party]／[Verified]", "價格路徑與補貼檢驗（每英里價格頁）"),
+    ("【v0.2】每英里價格（依城市、行程長度）", "Tesla 奧斯汀 3.00＋1.40/英里（5 英里≈2.00/英里，10 英里≈1.70）；Waymo 灣區 Obi 5.72/公里（約 9.2/英里）；Cybercab 同路線較 Model Y 低約 35%；武漢 Apollo 約 0.34 美元/英里（2024，有補貼）", "2026", "月", S["TFARE"] + "；" + S["OBI"] + "；" + S["TCC"], "[Interested-party]／[Verified]", "價格路徑與補貼檢驗（每英里價格頁）"),
     ("【v0.2】中國單車成本", "百度 RT6 204,600 元；小馬 2027 車型 <23 萬元、七代套件 BOM −70%；北京遠端 1:3 標準", "2026-05", "半年", S["GASGOO"] + "；" + S["SSENI"], "[Interested-party]", "中國每英里成本"),
     ("社群追蹤（robotaxitracker.com）", "車輛目擊、等候時間、價格、政府資料彙整", "每日", "日", "https://robotaxitracker.com/?city=all", "[Interested-party]（社群提交，方法未完整公開）", "最即時的早期訊號；數字須以 CPUC、TxDMV、公司揭露核對"),
     ("NHTSA 召回與事故", "Waymo 校車事件升級召回調查（2,895 台）", "2026-11", "即時", "https://driveteslacanada.ca/news/nhtsa-waymo-rq26006-school-bus-recall-query/", "[Verified]", "停駛風險"),
@@ -1623,7 +1623,7 @@ for j, (a, b) in enumerate(SRCR, 1):
 
 # ---------------------------------------------------------------- 說明
 lines = [
-    ("線 1a Robotaxi 單位經濟模型 " + VERSION + "（2026-11-16）", True),
+    ("線 1a Robotaxi 單位經濟模型 " + VERSION + "（2026-12-06；v0.2 為 2026-11-16）", True),
     ("核心問題：美國 Robotaxi 在叫車市場的滲透狀況（城市、車隊、每週付費趟數、份額）與每英里實收價格路徑；價格降到哪個錨會打開哪個市場池（傑文斯檢驗）。收支平衡只作輔助。", False),
     ("範圍：滲透與傑文斯為美國口徑；v0.2 起每英里成本堆疊另含中國（百度／小馬平均，美元計）。框架：線1a_Robotaxi_框架_v0.1.md。", False),
     ("v0.2（專案規格 2026-11-16）：比照 Tokenomics「每 GW 成本與營收」，算每英里成本與每英里價格；預估 2030–2032 每英里成本能否降到約 1 美元（才能滲透自有車市場）；診斷 Tesla 號稱低成本但目前不是的原因；把接管／遠端介入轉成成本；追蹤每英里價格。", False),
