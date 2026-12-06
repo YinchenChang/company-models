@@ -182,6 +182,18 @@
    "symbol": "ATS.VI",
    "anchor": 10.46,
    "anchor_close": 97.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E192",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6491.TW",
+     "text": "343.5",
+     "anchor_close": 343.5
+    }
+   ]
   }
  ]
 }

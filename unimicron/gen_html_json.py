@@ -38,7 +38,7 @@ IN_GROUPS = lambda K: [
   [B_CO, [
     ["資本支出與折舊", ["cx27_A", "cx28_A", "cx29_A", "cx27_B", "cx28_B", "cx29_B", "cx27_C", "cx28_C", "cx29_C", "capex26", "da26", "life"]],
     ["營業費用、業外、稅與股數", ["phi", "nonop27", "nonop28", "nonop29", "tax", "sh_g"]],
-    ["FY2026 錨點（季報實績與第四季假設）", ["q3_rev", "q3_gm", "q3_opx", "q3_ni", "q4_g", "q4_gm", "q4_opx", "q_nonop", "q_sh"]],
+    ["FY2026 錨點（季報實績與第四季假設）", ["q3_rev", "q3_gm", "q3_opx", "q3_ni", "q3_nonop", "q3_sh", "q4_g", "q4_gm", "q4_opx", "q_nonop", "q_sh"]],
     ["共識與券商（只作對照）", ["cons_eps26", "cons_eps27", "cons_eps28", "cons_rev27", "cons_rev28", "bk_eps27", "bk_eps28", "cons_feps", "cons_tp"]],
     ["股價、市場倍數與匯率", ["px", "fpe", "pe_ttm", "fx", "nim5"]],
     ["折現率（標準版 DCF：無風險利率、β、股權風險溢酬、WACC、永續成長率、RONIC）", FCFF_KEYS["rate"]],
@@ -275,7 +275,7 @@ def _v13(cfg):
     fnd = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip().startswith(p))
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.6"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.7"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "元": "n2", "十億股": "n3", "x": "n3", "百萬顆": "n2"}.get(str(u).strip(), "n1")
     # ---- 橫幅：≤200 字白話＋對帳中揭露句；評等規則與相對倍數說明移到估值章 ----

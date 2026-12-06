@@ -85,5 +85,19 @@
    "anchor": 900,
    "anchor_close": 900
   }
+ ],
+ "kinsus": [
+  {
+   "sheet": "In",
+   "cell": "E192",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6491.TW",
+     "text": "343.5",
+     "anchor_close": 343.5
+    }
+   ]
+  }
  ]
 }
