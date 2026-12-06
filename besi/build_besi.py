@@ -588,15 +588,15 @@ CFG_V2.update(
         crp=(0.0, "Interested-party", "Damodaran Country Default Spreads and Risk Premiums（2026-01-05 更新）：Netherlands Moody's Aaa、國家風險溢酬 0.00%（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html；2026-11-05 讀取）", "—"),
         kd=(0.045, "Verified", "€350M 4.5% 票據票面利率（In 頁 fin 說明）", "債務占資本約 3%"),
         tax_w=("=tax", "Derived", "＝In 頁 tax（有效稅率 13.5%；荷蘭創新盒）", "NOPAT 用同一稅率"),
-        debt=(345.29, "Derived", _Q3N + "：淨現金 246.6（€M，2026-09-30）＝現金與存款 591.89 − 債務，故債務（不含租賃）＝345.29", _SAQ3 + "：Total Debt 355.33（含租賃）；€350M 票據等"),
+        debt=(350.0, "Verified", "BESI 4.5% Senior Notes 2031 本金 €350M（BESI 2024-07 定價公告 https://www.besi.com/events/events-shows/details/be-semiconductor-industries-nv-announces-pricing-of-eur350-million-bond-offering/ ；2029 可轉債已於 2Q26 全數轉股）；規格 3a 債務用本金", "帳面 345.298（Q3-26 新聞稿長期負債；" + _Q3N + "）；v0.2.6 以前用帳面 345.29（Gemini G-A01 第 17 批 A01-besi-03）"),
         lease=(10.04, "Derived", _SAQ3 + "：Total Debt 355.33 − 債務 345.29＝10.04（€M；非流動租賃 10.03，流動欄空白）", "2026-06-30 為 12.93"),
         cash=(591.89, "Verified", _SAQ3 + "：現金及約當現金 371.89＋短期存款 220（€M）", "2026-06-30 為 509.09"),
         inv=(0, "Verified", _SAQ3 + "：長期投資未列", "—"),
         mi=(0, "Verified", _SAQ3 + "：非控制權益未列", "—"),
-        dps=("=172.81/80.82", "Assumed", _SACF + "：FY2025 發放股利 172.81（€M）÷ 80.82 百萬股 ≈ 每股 2.14 歐元", "評價日到 2027-12-31 之間假設一次、金額相同（Assumed）"),
+        dps=("=125.368/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：FY2025 股利每股 €1.58（2026-04-23 股東會通過、2026-05-04 起付），BESI Q3-2026 新聞稿現金流量表 2026 年前三季已付股利 €125.368M；v0.2.6 以前用 2025 年付出的 FY2024 股利 172.81（Gemini G-A01 第 17 批 A01-besi-01）", "評價日到 2027-12-31 之間假設一次、金額相同（Assumed）"),
         sh=("=shares", "Derived", "＝In 頁 shares（Q3-26 淨利 ÷ EPS）", "—"),
-        fc_da=(None, "=AVERAGE(11.79/579,13.37/607.6,14.53/591.3)", None, "Derived", _SACF + "：折舊攤銷 FY2023 11.79、FY2024 13.37、FY2025 14.53（€M）；" + _REV3 + "；比例 2.0%、2.2%、2.5%，平均 2.2%", "設備股輕資產"),
-        fc_cx=(None, "=AVERAGE(6.59/579,11.95/607.6,15.46/591.3)", None, "Derived", _SACF + "：資本支出 FY2023 6.59、FY2024 11.95、FY2025 15.46（€M）；比例 1.1%、2.0%、2.6%，平均 1.9%", "Sens 用 fc_cx_d ±1pt"),
+        fc_da=(None, "=AVERAGE(25.732/578.862,28.601/607.473,33.723/591.331)", None, "Derived", "BESI 年度財報新聞稿現金流量表（Q4-24、Q4-25）：折舊攤銷 FY2023 25.732、FY2024 28.601、FY2025 33.723（€M；FY2025 科目含減損）÷ 營收 578.862／607.473／591.331；含資本化開發支出的攤銷（IFRS IAS 38）。v0.2.6 以前用 StockAnalysis 只含不動產廠房設備的 11.79／13.37／14.53（Gemini G-A01 第 17 批 A01-besi-02）", "設備股輕資產"),
+        fc_cx=(None, "=AVERAGE((6.899+21.121)/578.862,(12.039+19.437)/607.473,(15.795+25.994)/591.331)", None, "Derived", "BESI 年度財報新聞稿現金流量表（Q4-24、Q4-25）：不動產廠房設備資本支出 FY2023 6.899、FY2024 12.039、FY2025 15.795＋資本化開發支出 21.121、19.437、25.994（€M）÷ 營收；FY2025 另購投資性不動產 5.164 未計。v0.2.6 以前只含不動產廠房設備（StockAnalysis 6.59／11.95／15.46；Gemini G-A01 第 17 批 A01-besi-02）", "Sens 用 fc_cx_d ±1pt"),
         fc_cx_ss=("=MAX(fc_da_ss*(1+g_tv),(fc_cx+fc_da_ss*(1+g_tv))/2)", "Assumed", "FY2029 起線性收斂，FY2032 達到：近期比例與維持水準（折舊 ×（1＋g））的中點，下限為維持水準", "Andy 可改"),
         fc_wc=(0.20, "=AVERAGE((143.71+92.51-46.89)/579,(183.8+103.29-52.63)/607.6,(180.56+104.07-56.52)/591.3)", 0.45, "Derived",
                "近三年年底營運資金 ÷ 營收平均：營運資金＝應收帳款＋存貨 − 應付帳款（stockanalysis 年度資產負債表；FY2023 143.71＋92.51 − 46.89、FY2024 183.80＋103.29 − 52.63、FY2025 180.56＋104.07 − 56.52，€M）；" + _REV3,
@@ -607,7 +607,7 @@ CFG_V2.update(
                 "自算產業 β：EU 半導體設備 同業 3 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 荷蘭 AEX ^AEX 迴歸，Hamada 去槓桿、現金修正）", "只用於計算 beta_u；第二輪修正起 β 敏感度改 β_u ± beta_du（原為中位數 × 0.8 再 Blume／中位數未調整）"),
                ("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代原低＝中位數 × 0.8 再 Blume、高＝中位數未調整"),
                ("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)", "與 WACC 權重同一口徑")],
-    dcf_ncbs=("371.89+220-355.33", "2026-09-30 資產負債表（€M；stockanalysis 轉載）：現金 371.89＋短期存款 220 − 總債務（含租賃）355.33"),
+    dcf_ncbs=("371.89+220-350-10.04", "2026-09-30 資產負債表（€M）：現金 371.89＋短期存款 220 − 票據本金 350（帳面 345.30）− 租賃 10.04"),
     dcf_a2=("EBIT：FY2027–FY2029 取 PL 頁摘要「營業利益」；FY2030–FY2032（延伸區塊只有淨利）＝淨利 ÷（1 − tax）＋ fin（PL 推導：淨利＝（營業利益 − 財務費用）×（1 − 稅率））。"
             "折舊、資本支出、營運資金：FY2023–25 占營收平均（模型本身無折舊與資本支出推導），資本支出 FY2029 起收斂。財務費用不進 NOPAT，淨現金另在評價時加入（資產負債表日 2026-09-30，以 stub 期滾到評價日）。"),
     ebit_x="{ni}/(1-tax)+fin", nopat_tax="tax")
@@ -1031,6 +1031,9 @@ print(P1113.apply(wb, _HERE, dict(ver="v0.2.5", old_ver="v0.2.4", tk="BESI.AS", 
 import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme_note.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(_HERE, "px1120_readme_note.txt")) else "v0.2.6（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, _HERE, dict(ver="v0.2.6", old_ver="v0.2.5", tk="BESI.AS", note=_N1120 + " ")))
+# v0.2.7（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.2.6', ver='v0.2.7', built="2026-12-06", note='更正（Gemini G-A01 第 17 批 A01-besi-01、02、03）——(1) 12 個月內股利改 FY2025 股利（2026 年已付 125.368 百萬歐元，每股 1.58；原用 FY2024 的 172.81）；(2) 長期折舊與資本支出率改含資本化開發支出及其攤銷（年度財報現金流量表）；(3) 債務改票據本金 350（原帳面 345.29）。以 12 月 3 日收盤 146.65 計加權目標價 144.49 → 144.36，中立不變', short='股利、折舊與資本支出率、債務本金更正（Gemini G-A01 第 17 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "besi")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: PB[s] for s in SC}); print("SUMR", SUMR); print("VAL", VAL, "PXROW", PXROW, "fwd rows to", fr, "SENS_LAST", SENS_LAST, "Recon last", rr_)

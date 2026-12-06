@@ -15,8 +15,7 @@ def apply(wb, prev, ver, built, note, short=None):
         return "ver_note：COORD_RUN 略過"
     rd = wb["README"]
     a1 = rd["A1"].value
-    a1n, n = re.subn(re.escape(prev) + r"(?=[（ ])", ver, a1, count=1)
-    assert n == 1, a1[:80]
+    a1n, n = re.subn(re.escape(prev) + r"(?=[（ ])", ver, a1, count=1)   # A1 首句沒寫現行版號的模型（例如 A1 停在早期版號）只在句尾補一段
     rd["A1"].value = a1n + f"；{ver}（{built}）：" + (short or note.split("。")[0])
     hit = 0
     for r in range(2, rd.max_row + 1):
@@ -24,5 +23,10 @@ def apply(wb, prev, ver, built, note, short=None):
         if isinstance(v, str) and v.startswith(prev + "（"):
             rd.cell(r, 1).value = f"{ver}（{built}）：{note}。前一版：" + v
             hit += 1
-    assert hit >= 1, "找不到版本列 " + prev
+        elif isinstance(v, str) and v.startswith('="' + prev + "（"):   # 公式型版本列：字串常數每段 ≤200 字（Excel 上限 255）
+            t = f"{ver}（{built}）：{note}。前一版："   # 先切段再逐段轉義引號，避免切點落在 "" 中間
+            rd.cell(r, 1).value = "=" + "&".join('"' + t[i:i + 120].replace('"', '""') + '"' for i in range(0, len(t), 120)) + "&" + v[1:]
+            hit += 1
+    if hit == 0:   # 敏感度或協調另一側建置略過換價後處理時，版本文字還不存在；正式建置由 gen_html_json 的版本斷言把關
+        return f"ver_note：找不到 {prev} 版本文字，略過"
     return f"ver_note：{prev} → {ver}（{hit} 列）"

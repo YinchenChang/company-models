@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.68",
-  "book": "20261205_AI算力地圖_資料_v0.6.68.xlsx",
+  "version": "v0.6.69",
+  "book": "20261205_AI算力地圖_資料_v0.6.69.xlsx",
   "tk_file": "20261105_Tokenomics_v22.0.xlsx",
   "tk_version": "v22.0",
   "tk_commit": "79f6b30",
-  "cm_commit": "b5d8c61",
+  "cm_commit": "b0c33c6",
   "built": "2026-12-05",
   "price_date": "上市公司一律用 2026-12-04 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-11-20）、2383（2026-11-20）、3037（2026-11-20）、ASML（2026-12-03）、Anthropic（2026-11-20）、BESI（2026-12-03）、WYFI（2026-11-20） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-04",
@@ -1695,33 +1695,33 @@
    "last": 105.360001,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": -0.15290778404075,
+   "mup": -0.12434239904569089,
    "mtier": "中立",
-   "center": 89.2496367205588,
+   "center": 92.2592857122036,
    "bear": 0,
-   "cu": -0.15290778404075,
+   "cu": -0.124342399045691,
    "bu": -1,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "cbrs",
-   "mfile": "20261121_Cerebras個股模型_v0.1.5.html",
+   "mfile": "20261206_Cerebras個股模型_v0.1.6.html",
    "gate": "不通過",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部含負值",
    "gsum": 14.6624446888825,
    "gmin": -1.00526995230894,
-   "gsrc": "[Derived] cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx PL!D28…PL!J96",
+   "gsrc": "[Derived] cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx PL!D28…PL!J96",
    "alt": null,
    "altlbl": "",
    "pe28": "",
-   "note": "DCF 目標價 32.7（Val!B23）；Comparable 目標價（未調整，不進加權）145.8（Val!B42）、相對倍數調整後（進加權）145.8（Val!B66）；市場共識目標價 282.6（Val!B43，外部、僅供對照）；價格帶 C～A 情境 DCF 0.0～74.6",
-   "c1src": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx Val!B41",
+   "note": "DCF 目標價 32.7（Val!B23）；Comparable 目標價（未調整，不進加權）151.8（Val!B42）、相對倍數調整後（進加權）151.8（Val!B66）；市場共識目標價 282.6（Val!B43，外部、僅供對照）；價格帶 C～A 情境 DCF 0.0～76.0",
+   "c1src": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx Val!B41",
    "c2src": "",
-   "b1src": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx Val!D20",
+   "b1src": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx Val!D20",
    "b2src": "",
    "tier6": "0%～−25%",
-   "recsrc": "上檔空間＝模型加權目標價 cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx Val!B41 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -15.3%（cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx Val!B44）、模型日投資建議 中立（cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx Val!B53）"
+   "recsrc": "上檔空間＝模型加權目標價 cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx Val!B41 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -12.4%（cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx Val!B44）、模型日投資建議 中立（cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx Val!B53）"
   },
   {
    "tk": "000660",
@@ -3903,33 +3903,33 @@
    "last": 1263.800049,
    "last_date": "2026-12-03",
    "status": "",
-   "mup": 0.022865112890591677,
+   "mup": 0.023636355665903386,
    "mtier": "中立",
-   "center": 1292.69697979152,
-   "bear": 349.183796819492,
-   "cu": 0.0228651128905917,
-   "bu": -0.723703289063971,
+   "center": 1293.67167644875,
+   "bear": 350.931651976456,
+   "cu": 0.0236363556659034,
+   "bu": -0.72232027348461,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "asml",
-   "mfile": "20261121_ASML個股模型_v0.3.7.html",
+   "mfile": "20261206_ASML個股模型_v0.3.8.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
    "gsum": 194.989623702529,
    "gmin": 15.0254810768311,
-   "gsrc": "[Derived] asml/dist/20261121_ASML個股模型_v0.3.7.xlsx PL!D12…PL!G34",
+   "gsrc": "[Derived] asml/dist/20261206_ASML個股模型_v0.3.8.xlsx PL!D12…PL!G34",
    "alt": 0.41033316058262,
    "altlbl": "舊法：規則值情境加權價（參考，Val!B6）",
    "pe28": "19.9 ／ 23.4 ／ 31.4",
-   "note": "DCF 目標價 531.5（Val!B100）；Comparable 目標價（未調整，不進加權）1,218.8（Val!B116）、相對倍數調整後（進加權）2,053.9（Val!B146）；市場共識目標價 2,108.0（Val!B117，外部、僅供對照）；價格帶 C～A 情境 DCF 349.2～736.2",
-   "c1src": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx Val!B115",
+   "note": "DCF 目標價 533.5（Val!B100）；Comparable 目標價（未調整，不進加權）1,218.8（Val!B116）、相對倍數調整後（進加權）2,053.9（Val!B146）；市場共識目標價 2,108.0（Val!B117，外部、僅供對照）；價格帶 C～A 情境 DCF 350.9～738.4",
+   "c1src": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx Val!B115",
    "c2src": "",
-   "b1src": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx Val!D97",
+   "b1src": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx Val!D97",
    "b2src": "",
    "tier6": "0%–25%",
-   "recsrc": "上檔空間＝模型加權目標價 asml/dist/20261121_ASML個股模型_v0.3.7.xlsx Val!B115 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +2.3%（asml/dist/20261121_ASML個股模型_v0.3.7.xlsx Val!B118）、模型日投資建議 中立（asml/dist/20261121_ASML個股模型_v0.3.7.xlsx Val!B126）"
+   "recsrc": "上檔空間＝模型加權目標價 asml/dist/20261206_ASML個股模型_v0.3.8.xlsx Val!B115 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +2.4%（asml/dist/20261206_ASML個股模型_v0.3.8.xlsx Val!B118）、模型日投資建議 中立（asml/dist/20261206_ASML個股模型_v0.3.8.xlsx Val!B126）"
   },
   {
    "tk": "AMAT",
@@ -4179,33 +4179,33 @@
    "last": 146.649994,
    "last_date": "2026-12-03",
    "status": "",
-   "mup": -0.014734007655397563,
+   "mup": -0.015598685186451355,
    "mtier": "中立",
-   "center": 144.48925186574,
-   "bear": 37.7506679049301,
-   "cu": -0.0147340076553976,
-   "bu": -0.742579819642338,
+   "center": 144.362446910999,
+   "bear": 37.7638202621913,
+   "cu": -0.0155986851864514,
+   "bu": -0.742490134284006,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "besi",
-   "mfile": "20261121_BESI模型_v0.2.6.html",
+   "mfile": "20261206_BESI模型_v0.2.7.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
    "gsum": 5227.04213985414,
    "gmin": 280.226333232566,
-   "gsrc": "[Derived] besi/dist/20261121_BESI模型_v0.2.6.xlsx PL!D11…PL!G31",
+   "gsrc": "[Derived] besi/dist/20261206_BESI模型_v0.2.7.xlsx PL!D11…PL!G31",
    "alt": 0.481366010387897,
    "altlbl": "舊法：規則值情境加權價（參考，Val!B6）",
    "pe28": "13.2 ／ 25.5 ／ 42.2",
-   "note": "DCF 目標價 75.1（Val!B97）；Comparable 目標價（未調整，不進加權）163.4（Val!B113）、相對倍數調整後（進加權）213.9（Val!B144）；市場共識目標價 270.6（Val!B114，外部、僅供對照）；價格帶 C～A 情境 DCF 37.8～124.2",
-   "c1src": "besi/dist/20261121_BESI模型_v0.2.6.xlsx Val!B112",
+   "note": "DCF 目標價 74.8（Val!B97）；Comparable 目標價（未調整，不進加權）163.4（Val!B113）、相對倍數調整後（進加權）213.9（Val!B144）；市場共識目標價 270.6（Val!B114，外部、僅供對照）；價格帶 C～A 情境 DCF 37.8～123.6",
+   "c1src": "besi/dist/20261206_BESI模型_v0.2.7.xlsx Val!B112",
    "c2src": "",
-   "b1src": "besi/dist/20261121_BESI模型_v0.2.6.xlsx Val!D94",
+   "b1src": "besi/dist/20261206_BESI模型_v0.2.7.xlsx Val!D94",
    "b2src": "",
    "tier6": "0%～−25%",
-   "recsrc": "上檔空間＝模型加權目標價 besi/dist/20261121_BESI模型_v0.2.6.xlsx Val!B112 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -1.5%（besi/dist/20261121_BESI模型_v0.2.6.xlsx Val!B115）、模型日投資建議 中立（besi/dist/20261121_BESI模型_v0.2.6.xlsx Val!B124）"
+   "recsrc": "上檔空間＝模型加權目標價 besi/dist/20261206_BESI模型_v0.2.7.xlsx Val!B112 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -1.6%（besi/dist/20261206_BESI模型_v0.2.7.xlsx Val!B115）、模型日投資建議 中立（besi/dist/20261206_BESI模型_v0.2.7.xlsx Val!B124）"
   },
   {
    "tk": "6315",
@@ -4731,33 +4731,33 @@
    "last": 161.389999,
    "last_date": "2026-12-04",
    "status": "FQ2 財報（11-04）已滾入（v0.2）；模型現價為 11-20 收盤（px1120）",
-   "mup": -0.7572193362602363,
+   "mup": -0.7574108713746408,
    "mtier": "強力放空",
-   "center": 39.1823710781798,
-   "bear": 8.84558225001297,
-   "cu": -0.757219336260236,
-   "bu": -0.945191261510492,
+   "center": 39.1514592262576,
+   "bear": 8.78339700296966,
+   "cu": -0.757410871374641,
+   "bu": -0.945576571922715,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "arm",
-   "mfile": "20261121_Arm個股模型_v0.3.7.html",
+   "mfile": "20261206_Arm個股模型_v0.3.8.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "7 個情境年度淨利（不含實績），全部為正",
    "gsum": 20.8938764869971,
    "gmin": 2.3509246325,
-   "gsrc": "[Derived] arm/dist/20261121_Arm個股模型_v0.3.7.xlsx PL!E13…PL!G39",
+   "gsrc": "[Derived] arm/dist/20261206_Arm個股模型_v0.3.8.xlsx PL!E13…PL!G39",
    "alt": null,
    "altlbl": "",
    "pe28": "59.0 ／ 63.5 ／ 68.6",
-   "note": "DCF 目標價 14.5（Val!B24）；Comparable 目標價（未調整，不進加權）63.8（Val!B45）、相對倍數調整後（進加權）63.8（Val!B94）；市場共識目標價 273.4（Val!B46，外部、僅供對照）；價格帶 C～A 情境 DCF 8.8～20.7",
-   "c1src": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Val!B44",
+   "note": "DCF 目標價 14.5（Val!B24）；Comparable 目標價（未調整，不進加權）63.8（Val!B45）、相對倍數調整後（進加權）63.8（Val!B94）；市場共識目標價 273.4（Val!B46，外部、僅供對照）；價格帶 C～A 情境 DCF 8.8～20.6",
+   "c1src": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Val!B44",
    "c2src": "",
-   "b1src": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Val!D21",
+   "b1src": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Val!D21",
    "b2src": "",
    "tier6": "小於 −50%",
-   "recsrc": "上檔空間＝模型加權目標價 arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Val!B44 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -75.7%（arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Val!B47）、模型日投資建議 強力放空（arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Val!B50）"
+   "recsrc": "上檔空間＝模型加權目標價 arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Val!B44 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -75.7%（arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Val!B47）、模型日投資建議 強力放空（arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Val!B50）"
   },
   {
    "tk": "3711",
@@ -10402,16 +10402,16 @@
    },
    "oneliner": "CPU 架構的「設計圖」供應商：把指令集與處理器核心授權給晶片公司，再對每顆出貨的晶片收權利金；資料中心（Neoverse）與自研 AGI CPU 晶片是新的成長來源<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：arm/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>Arm 不自己大量生產晶片，而是賣「架構」與「核心設計」（IP，矽智財）：客戶先付授權費取得設計，晶片出貨後再按顆付權利金<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>官方營收分兩類：授權及其他、權利金；FY2026 分別 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C4、C5\">23.07</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C4、C5\">26.13 億</span>美元。</li><li>新世代架構（v9）與 CSS（Compute Subsystems，整套預先驗證的運算子系統）讓每顆晶片的權利金率提高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H30，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026 年 3 月推出自研的 Arm AGI CPU 晶片，公司稱 FY2027–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H18，Interested-party\">28</span> 客戶需求逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H18，Interested-party\">20 億</span>美元，首批商業出貨在 4Q27。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>權利金</td><td>每顆 Arm 架構晶片出貨收的費用</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C5、C6，Derived\">53%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C5、C6，Derived\">26.13</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C5、C6，Derived\">49.20 億</span>美元）</td><td>FY2026</td></tr><tr><td>其中智慧型手機</td><td>手機應用處理器</td><td>權利金的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E20、H20，Verified\">43%</span></td><td>FY2026</td></tr><tr><td>其中資料中心</td><td>Neoverse 伺服器 CPU（Grace、Vera、Graviton、Axion、Cobalt 等）</td><td>權利金的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E21、H21，Interested-party\">14%</span>（模型假設）</td><td>FY2026</td></tr><tr><td>授權及其他</td><td>授權費、SoftBank 協議、自研晶片（暫列）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C4、C6，Derived\">47%</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>non-GAAP EPS FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C16、C17\">1.77</span>；GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C16、C17\">0.85</span>（差額主要是股票薪酬）。</li><li>1Q27 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">12.89 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">0.45</span>；2Q27 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">14.43 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">0.52</span>；3Q27 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">15.4 億</span>美元（± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">0.5 億</span>）、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7\">0.56</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>手機應用處理器幾乎都用 Arm 架構；資料中心是成長最快的權利金來源，1Q27 資料中心權利金年增逾一倍、2Q27 年增一倍<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H25，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案推估資料中心占權利金由 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!C15、F15，Derived\">14%</span> 升到 FY2029 情境 B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!C15、F15，Derived\">24.7%</span>；NVIDIA Grace／Vera 的顆數讀 Siliconomics 加速器顆數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!A4\" aria-label=\"出處\">ⓘ</sup>。</li><li>上下游依賴：Arm China 與 SoftBank 為關係人客戶；自研晶片委外製造，產能是限制<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Sources!A8、In!I66，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Rene Haas</td><td>2022</td><td>2026-04 起兼任 SoftBank Group International 執行長（20-F）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Jason Child</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>董事長</td><td>孫正義（Masayoshi Son）</td><td>本專案未建立</td><td>SoftBank 集團創辦人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的事實：SoftBank 持股約九成，流通股約一成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E85、H85，Interested-party\" aria-label=\"出處\">ⓘ</sup>；稀釋股數 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C14、D14\">10.68 億</span>股、1Q27 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C14、D14\">10.78 億</span>股。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>高通</td><td>手機與 PC 晶片客戶；自研 Oryon 核心（架構授權）</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C28，Interested-party\">16.2x</span></td></tr><tr><td>博通、邁威爾</td><td>客製 ASIC 與資料中心晶片</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C29、C30\">17.5x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C29、C30\">21.7x</span></td></tr><tr><td>Rambus、新思、益華</td><td>半導體 IP 與 EDA</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C31:C33\">17.8x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C31:C33\">22.4x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C31:C33\">29.9x</span></td></tr><tr><td>RISC-V 陣營</td><td>開放指令集</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!B34、B71\">19.7x</span>，Arm 現價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!B34、B71\">59.1 倍</span>共識前瞻 EPS。</li><li>自研 AGI CPU 使 Arm 與部分授權客戶在資料中心 CPU 上直接競爭<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "公司在做什麼": "<ul><li>Arm 不自己大量生產晶片，而是賣「架構」與「核心設計」（IP，矽智財）：客戶先付授權費取得設計，晶片出貨後再按顆付權利金<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>官方營收分兩類：授權及其他、權利金；FY2026 分別 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C4、C5\">23.07</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C4、C5\">26.13 億</span>美元。</li><li>新世代架構（v9）與 CSS（Compute Subsystems，整套預先驗證的運算子系統）讓每顆晶片的權利金率提高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H30，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026 年 3 月推出自研的 Arm AGI CPU 晶片，公司稱 FY2027–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H18，Interested-party\">28</span> 客戶需求逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H18，Interested-party\">20 億</span>美元，首批商業出貨在 4Q27。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>權利金</td><td>每顆 Arm 架構晶片出貨收的費用</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C5、C6，Derived\">53%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C5、C6，Derived\">26.13</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C5、C6，Derived\">49.20 億</span>美元）</td><td>FY2026</td></tr><tr><td>其中智慧型手機</td><td>手機應用處理器</td><td>權利金的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E20、H20，Verified\">43%</span></td><td>FY2026</td></tr><tr><td>其中資料中心</td><td>Neoverse 伺服器 CPU（Grace、Vera、Graviton、Axion、Cobalt 等）</td><td>權利金的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E21、H21，Interested-party\">14%</span>（模型假設）</td><td>FY2026</td></tr><tr><td>授權及其他</td><td>授權費、SoftBank 協議、自研晶片（暫列）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C4、C6，Derived\">47%</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>non-GAAP EPS FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C16、C17\">1.77</span>；GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C16、C17\">0.85</span>（差額主要是股票薪酬）。</li><li>1Q27 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">12.89 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">0.45</span>；2Q27 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">14.43 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">0.52</span>；3Q27 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">15.4 億</span>美元（± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">0.5 億</span>）、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7\">0.56</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>手機應用處理器幾乎都用 Arm 架構；資料中心是成長最快的權利金來源，1Q27 資料中心權利金年增逾一倍、2Q27 年增一倍<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H25，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案推估資料中心占權利金由 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!C15、F15，Derived\">14%</span> 升到 FY2029 情境 B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!C15、F15，Derived\">24.7%</span>；NVIDIA Grace／Vera 的顆數讀 Siliconomics 加速器顆數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!A4\" aria-label=\"出處\">ⓘ</sup>。</li><li>上下游依賴：Arm China 與 SoftBank 為關係人客戶；自研晶片委外製造，產能是限制<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Sources!A8、In!I66，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Rene Haas</td><td>2022</td><td>2026-04 起兼任 SoftBank Group International 執行長（20-F）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Jason Child</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>董事長</td><td>孫正義（Masayoshi Son）</td><td>本專案未建立</td><td>SoftBank 集團創辦人<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的事實：SoftBank 持股約九成，流通股約一成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E85、H85，Interested-party\" aria-label=\"出處\">ⓘ</sup>；稀釋股數 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C14、D14\">10.68 億</span>股、1Q27 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C14、D14\">10.78 億</span>股。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>高通</td><td>手機與 PC 晶片客戶；自研 Oryon 核心（架構授權）</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C28，Interested-party\">16.2x</span></td></tr><tr><td>博通、邁威爾</td><td>客製 ASIC 與資料中心晶片</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C29、C30\">17.5x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C29、C30\">21.7x</span></td></tr><tr><td>Rambus、新思、益華</td><td>半導體 IP 與 EDA</td><td>前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C31:C33\">17.8x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C31:C33\">22.4x</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C31:C33\">29.9x</span></td></tr><tr><td>RISC-V 陣營</td><td>開放指令集</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!B34、B71\">19.7x</span>，Arm 現價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!B34、B71\">59.1 倍</span>共識前瞻 EPS。</li><li>自研 AGI CPU 使 Arm 與部分授權客戶在資料中心 CPU 上直接競爭<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>財報揭露：前五大客戶（含 Arm China 與 SoftBank 集團）占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F，FY2026\">57%</span>（FY2026）、<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F，FY2026\">56%</span>（FY2025）；Arm China 約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F，FY2026\">16%</span>；中國營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F，FY2026\">18%</span>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Arm China</td><td>中國市場授權與權利金的經銷關係人</td><td>20-F<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F，FY2026\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>SoftBank 集團</td><td>控股股東；授權協議</td><td>20-F；3Q26 法說<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 20-F、3Q26 法說逐字稿\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Meta</td><td>AGI CPU 共同開發夥伴</td><td>4Q26 股東信<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 4Q26 股東信，2026-05-06\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Microsoft、NVIDIA</td><td>Cobalt 200、RTX Spark 採用 Neoverse／CSS</td><td>1Q27 新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Arm 新聞室，2026-07-29\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>SoftBank 集團</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：20-F 稱控股股東；比例取自 whoistheownerof，查閱 2026-10-31\">90%</span></td></tr><tr><td>2–10</td><td>未找到</td><td>—<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：查過 20-F 摘錄、stockanalysis，2026-10-31\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：20-F 控股股東說明；其餘機構持股（13F）未取得。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-23｜執行長 Rene Haas 以延至 2033 年的新協議確認長期留任，並自 2026-12-01 起兼任 SoftBank Group 副董事長｜高層延續性與母集團策略連動<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-04｜2Q27 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">14.43 億</span>美元（授權及其他 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">7.73 億</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">50%</span>；權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">6.70 億</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">8%</span>）、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.52</span>；3Q27 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">15.4 億</span> ± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.5 億</span>、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.56</span> ± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.04</span>｜權利金成長低於原指引 low-teens，授權高於原指引 mid-30%</li><li>2026-10-13｜Qualcomm 訴訟：陪審團判 Arm 違反架構授權並干擾 Qualcomm 與 Meta 的關係；法官審理部分待判<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H33；外部新聞：Paul Weiss\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-29｜1Q27 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18\">12.89 億</span>美元（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18\">22%</span>）、權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18\">7.15 億</span>、授權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18\">5.74 億</span>；AGI CPU 客戶需求逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18\">20 億</span>美元</li><li>2026-05-06｜4Q26 財報：FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C6、C16\">49.20 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C6、C16\">1.77</span></li><li>2026-04｜執行長 Rene Haas 兼任 SoftBank Group International 執行長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Arm 20-F\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "需要觀察的事項": "<ul><li>3Q27 財報｜FY2027 錨點已用 1Q27、2Q27 實績與 3Q27 指引中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!A2、In!E7、E9、E10\">15.4 億</span>美元；4Q27 授權年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!A2、In!E7、E9、E10\">20%</span>、權利金年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!A2、In!E7、E9、E10\">15%</span> 為假設｜2027 年 2 月（日期本專案未確認）</li><li>授權成長與營業費用｜授權成長 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">2%</span> 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">10.3%</span>、營業費用年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">18%</span> −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">7.7%</span>｜每季 ACV 與營業費用指引</li><li>AGI CPU 晶片營收｜情境 A／B／C FY2028 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E66:E68\">14</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E66:E68\">10</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E66:E68\">5 億</span>美元｜產能取得與客戶公告</li><li>資料中心權利金｜FY2029 情境 B 占權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!F15\">24.7%</span>｜雲端自研 CPU 與 NVIDIA Vera 出貨</li><li>Qualcomm 判決｜情境 C 手機費率年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E32、D33\">7%</span>、qc_adj 下緣 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E32、D33\">6%</span>｜法官判決與上訴</li></ul>",
-    "來源": "<ol><li>本專案：`arm/README.md`（v0.2，2026-11-05）；`arm/dist/20261121_Arm個股模型_v0.3.7.xlsx`（In、Q、Units、Val 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000113/exhibit992fye27q130-junx26.htm\" target=\"_blank\" rel=\"noopener\">Arm 1Q27 股東信（SEC 6-K）</a>（2026-07-29）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm\" target=\"_blank\" rel=\"noopener\">Arm 20-F（FY2026）</a></li><li><a href=\"https://www.paulweiss.com/insights/client-news/qualcomm-wins-jury-verdict-in-breach-of-contract-and-interference-trial-against-arm\" target=\"_blank\" rel=\"noopener\">Paul Weiss：Qualcomm 對 Arm 陪審團判決</a>（2026-10-13）</li><li><a href=\"https://newsroom.arm.com/news/arm-announces-earnings-release-date-for-second-quarter-fiscal-year-ending-2027\" target=\"_blank\" rel=\"noopener\">Arm 2Q27 財報日公告</a></li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1973239/000197323926000155/ex991pressrelease.htm\" target=\"_blank\" rel=\"noopener\">Arm CEO Rene Haas long-term commitment（SEC 6-K Exhibit 99.1）</a>（2026-11-23）</li></ol>"
+    "近期重大事件": "<ul><li>2026-11-23｜執行長 Rene Haas 以延至 2033 年的新協議確認長期留任，並自 2026-12-01 起兼任 SoftBank Group 副董事長｜高層延續性與母集團策略連動<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 6-K）\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-04｜2Q27 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">14.43 億</span>美元（授權及其他 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">7.73 億</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">50%</span>；權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">6.70 億</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">8%</span>）、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.52</span>；3Q27 指引營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">15.4 億</span> ± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.5 億</span>、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.56</span> ± <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7\">0.04</span>｜權利金成長低於原指引 low-teens，授權高於原指引 mid-30%</li><li>2026-10-13｜Qualcomm 訴訟：陪審團判 Arm 違反架構授權並干擾 Qualcomm 與 Meta 的關係；法官審理部分待判<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H33；外部新聞：Paul Weiss\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-29｜1Q27 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18\">12.89 億</span>美元（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18\">22%</span>）、權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18\">7.15 億</span>、授權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18\">5.74 億</span>；AGI CPU 客戶需求逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18\">20 億</span>美元</li><li>2026-05-06｜4Q26 財報：FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C6、C16\">49.20 億</span>美元、non-GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C6、C16\">1.77</span></li><li>2026-04｜執行長 Rene Haas 兼任 SoftBank Group International 執行長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Arm 20-F\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>3Q27 財報｜FY2027 錨點已用 1Q27、2Q27 實績與 3Q27 指引中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!A2、In!E7、E9、E10\">15.4 億</span>美元；4Q27 授權年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!A2、In!E7、E9、E10\">20%</span>、權利金年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!A2、In!E7、E9、E10\">15%</span> 為假設｜2027 年 2 月（日期本專案未確認）</li><li>授權成長與營業費用｜授權成長 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">2%</span> 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">10.3%</span>、營業費用年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">18%</span> −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：arm/README.md 重點觀察 2\">7.7%</span>｜每季 ACV 與營業費用指引</li><li>AGI CPU 晶片營收｜情境 A／B／C FY2028 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E66:E68\">14</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E66:E68\">10</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E66:E68\">5 億</span>美元｜產能取得與客戶公告</li><li>資料中心權利金｜FY2029 情境 B 占權利金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!F15\">24.7%</span>｜雲端自研 CPU 與 NVIDIA Vera 出貨</li><li>Qualcomm 判決｜情境 C 手機費率年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E32、D33\">7%</span>、qc_adj 下緣 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E32、D33\">6%</span>｜法官判決與上訴</li></ul>",
+    "來源": "<ol><li>本專案：`arm/README.md`（v0.2，2026-11-05）；`arm/dist/20261206_Arm個股模型_v0.3.8.xlsx`（In、Q、Units、Val 頁）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000113/exhibit992fye27q130-junx26.htm\" target=\"_blank\" rel=\"noopener\">Arm 1Q27 股東信（SEC 6-K）</a>（2026-07-29）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0001973239/000197323926000097/arm-20260331.htm\" target=\"_blank\" rel=\"noopener\">Arm 20-F（FY2026）</a></li><li><a href=\"https://www.paulweiss.com/insights/client-news/qualcomm-wins-jury-verdict-in-breach-of-contract-and-interference-trial-against-arm\" target=\"_blank\" rel=\"noopener\">Paul Weiss：Qualcomm 對 Arm 陪審團判決</a>（2026-10-13）</li><li><a href=\"https://newsroom.arm.com/news/arm-announces-earnings-release-date-for-second-quarter-fiscal-year-ending-2027\" target=\"_blank\" rel=\"noopener\">Arm 2Q27 財報日公告</a></li><li><a href=\"https://www.sec.gov/Archives/edgar/data/1973239/000197323926000155/ex991pressrelease.htm\" target=\"_blank\" rel=\"noopener\">Arm CEO Rene Haas long-term commitment（SEC 6-K Exhibit 99.1）</a>（2026-11-23）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -10420,35 +10420,35 @@
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C4、C5",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H30，Interested-party",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H18，Interested-party"
+     "本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C4、C5",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H30，Interested-party",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H18，Interested-party"
     ],
     "主要產品與營收占比": [
-     "本專案：arm/dist/20261121_Arm個股模型_v0.3.7.xlsx Q!C5、C6，Derived",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E20、H20，Verified",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E21、H21，Interested-party",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C4、C6，Derived",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C16、C17",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D6、D16、E6、E16、In!H7"
+     "本專案：arm/dist/20261206_Arm個股模型_v0.3.8.xlsx Q!C5、C6，Derived",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E20、H20，Verified",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E21、H21，Interested-party",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C4、C6，Derived",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C16、C17",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D6、D16、E6、E16、In!H7"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H25，Interested-party",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!C15、F15，Derived",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!A4",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Sources!A8、In!I66，Interested-party"
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H25，Interested-party",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!C15、F15，Derived",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!A4",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Sources!A8、In!I66，Interested-party"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E85、H85，Interested-party",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C14、D14"
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E85、H85，Interested-party",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C14、D14"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C28，Interested-party",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C29、C30",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!C31:C33",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C28，Interested-party",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C29、C30",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!C31:C33",
      "外部・未經本專案檢核",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Val!B34、B71"
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Val!B34、B71"
     ],
     "主要客戶": [
      "外部・未經本專案檢核：Arm 20-F，FY2026",
@@ -10462,18 +10462,18 @@
     ],
     "近期重大事件": [
      "外部新聞：公司公告（SEC 6-K）",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!H33；外部新聞：Paul Weiss",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!D4、D5、D6、In!H18",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!C6、C16",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!E4、E5、E6、E16、In!H5、I5、H6、I6、H7",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!H33；外部新聞：Paul Weiss",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!D4、D5、D6、In!H18",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!C6、C16",
      "外部新聞：Arm 20-F"
     ],
     "需要觀察的事項": [
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Q!A2、In!E7、E9、E10",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Q!A2、In!E7、E9、E10",
      "本專案：arm/README.md 重點觀察 2",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E66:E68",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx Units!F15",
-     "本專案：20261121_Arm個股模型_v0.3.7.xlsx In!E32、D33"
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E66:E68",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx Units!F15",
+     "本專案：20261206_Arm個股模型_v0.3.8.xlsx In!E32、D33"
     ]
    },
    "missing": []
@@ -10492,16 +10492,16 @@
    },
    "oneliner": "晶片製造「微影」（把電路圖案投影到晶圓上）設備的龍頭，也是 EUV（極紫外光微影機）唯一供應者：靠賣微影機和替已裝機台做服務與升級賺錢，營收跟著晶圓廠的設備支出走<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：asml/README.md 開頭；universe_ai_semis_v0.2.2.csv ASML 列\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>微影機是晶圓廠裡把電路圖「印」上晶圓的機器；製程愈先進、需要用 EUV 曝光的層數愈多<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H109\" aria-label=\"出處\">ⓘ</sup>。</li><li>產品分兩大類：EUV（最先進，含新一代 High-NA EUV）與 DUV（深紫外光，較成熟，含浸潤式），另有量測檢測設備<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!M23、N24\" aria-label=\"出處\">ⓘ</sup>。</li><li>第二條收入是「裝機基礎管理」（IBM）：替客戶已裝的機台做服務、零件與生產力升級，隨裝機量成長<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H116\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 的關係：2026 年 AI 帶動記憶體（含 HBM）與先進邏輯擴產，公司指引 2026 年記憶體系統營收約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E98:E99\">75%</span>、邏輯約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E98:E99\">10%</span>。</li><li>客戶是晶圓代工與記憶體廠；台積電 2030 年、三星 2028 年才把 High-NA EUV 用於量產<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H130\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>EUV 系統</td><td>極紫外光微影機（含 High-NA）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B23、F6；占比為 Derived\">35.5%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B23、F6；占比為 Derived\">11.6B</span> ÷ €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B23、F6；占比為 Derived\">32.7B</span>）</td><td>FY2025</td></tr><tr><td>非 EUV 系統</td><td>DUV 微影機（公司稱 €12.0B）與量測檢測（€825M）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B24、N24；占比為 Derived\">39.4%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B24、N24；占比為 Derived\">12.87B</span>）</td><td>FY2025</td></tr><tr><td>裝機基礎管理（IBM）</td><td>服務、零件、升級</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F5、F6；占比為 Derived\">25.1%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F5、F6；占比為 Derived\">8.19B</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td></td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F6\">100%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F6\">32.67B</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>FY2026 錨點（前三季實績＋第四季指引中點）：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived\">44.46B</span>，系統 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived\">72.5%</span>、IBM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived\">27.5%</span>；EUV 系統約 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived\">16.8B</span>，占系統營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived\">52.2%</span>。</li><li>用途別：邏輯占系統營收 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B26:E26\">65.8%</span>，2026 年單季降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B26:E26\">49%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B26:E26\">51%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B26:E26\">54%</span>（記憶體拉貨）。公司不揭露「AI 營收占比」：本專案未建立。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果\">52.8%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果\">55.7%</span>（第三季單季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果\">57.5%</span>）；營業利益率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果\">34.6%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果\">41.8%</span>。</li><li>中國占總營收 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E107、E106\">33%</span>，公司稱 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E107、E106\">20%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>EUV 唯一供應者，屬瓶頸型地位<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：universe_ai_semis_v0.2.2.csv ASML 列，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>規模：ASML 系統營收換成美元後，占 SEMI 2025 年晶圓前段設備（WFE）實績約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Recon!B20\">23.7%</span>。</li><li>全球設備商排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_TEL_20261023.md 第 1 節，Interested-party\">1</span>（TechInsights 2025 前五名列為 ASML、AMAT、Lam、TEL、KLA，全文付費、排序未明示）。</li><li>產能是供給面限制：公司稱 2027 年產能約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135\">30%</span>、Low-NA EUV「至少 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135\">80</span> 台」，2028 年在研究再 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135\">30%</span>（本專案 2028 產能成長基準 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135\">15%</span>，+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135\">30%</span> 為高端）；本專案基準下 FY2027 需求 ÷ 產能為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 4\">91%</span>，上限未生效。</li><li>定價：公司表示關鍵產品漲價自 2027 年生效、2028 年全年生效<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H109\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>總裁兼執行長（CEO）</td><td>Christophe Fouquet</td><td>2024-04 任 CEO；2018 年起任管理委員會成員</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼財務長（CFO）</td><td>Roger Dassen</td><td>2018 年起任管理委員會成員</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼營運長（COO）</td><td>Frédéric Schneider-Maunoury</td><td>2010 年起任管理委員會成員</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼技術長（CTO）</td><td>Marco Pieters</td><td>2026 年起任管理委員會成員</td><td>新任技術長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：公司有 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H125、H101\">12B</span> 買回計畫，2026–2028 年執行；2026 年第三季單季買回約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H125、H101\">2.8M</span> 股。</li><li>2026 年起不再公布訂單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：asml/README.md 資料狀態\" aria-label=\"出處\">ⓘ</sup>。</li><li>投資 Mistral AI：2026 年第三季認列評價益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I13\">509.7M</span>（一次性）。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
+    "公司在做什麼": "<ul><li>微影機是晶圓廠裡把電路圖「印」上晶圓的機器；製程愈先進、需要用 EUV 曝光的層數愈多<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H109\" aria-label=\"出處\">ⓘ</sup>。</li><li>產品分兩大類：EUV（最先進，含新一代 High-NA EUV）與 DUV（深紫外光，較成熟，含浸潤式），另有量測檢測設備<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!M23、N24\" aria-label=\"出處\">ⓘ</sup>。</li><li>第二條收入是「裝機基礎管理」（IBM）：替客戶已裝的機台做服務、零件與生產力升級，隨裝機量成長<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H116\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 的關係：2026 年 AI 帶動記憶體（含 HBM）與先進邏輯擴產，公司指引 2026 年記憶體系統營收約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E98:E99\">75%</span>、邏輯約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E98:E99\">10%</span>。</li><li>客戶是晶圓代工與記憶體廠；台積電 2030 年、三星 2028 年才把 High-NA EUV 用於量產<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H130\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>EUV 系統</td><td>極紫外光微影機（含 High-NA）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B23、F6；占比為 Derived\">35.5%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B23、F6；占比為 Derived\">11.6B</span> ÷ €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B23、F6；占比為 Derived\">32.7B</span>）</td><td>FY2025</td></tr><tr><td>非 EUV 系統</td><td>DUV 微影機（公司稱 €12.0B）與量測檢測（€825M）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B24、N24；占比為 Derived\">39.4%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B24、N24；占比為 Derived\">12.87B</span>）</td><td>FY2025</td></tr><tr><td>裝機基礎管理（IBM）</td><td>服務、零件、升級</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F5、F6；占比為 Derived\">25.1%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F5、F6；占比為 Derived\">8.19B</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td></td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F6\">100%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F6\">32.67B</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>FY2026 錨點（前三季實績＋第四季指引中點）：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived\">44.46B</span>，系統 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived\">72.5%</span>、IBM <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived\">27.5%</span>；EUV 系統約 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived\">16.8B</span>，占系統營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived\">52.2%</span>。</li><li>用途別：邏輯占系統營收 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B26:E26\">65.8%</span>，2026 年單季降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B26:E26\">49%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B26:E26\">51%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B26:E26\">54%</span>（記憶體拉貨）。公司不揭露「AI 營收占比」：本專案未建立。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果\">52.8%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果\">55.7%</span>（第三季單季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果\">57.5%</span>）；營業利益率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果\">34.6%</span>、FY2026 錨點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果\">41.8%</span>。</li><li>中國占總營收 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E107、E106\">33%</span>，公司稱 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E107、E106\">20%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>EUV 唯一供應者，屬瓶頸型地位<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：universe_ai_semis_v0.2.2.csv ASML 列，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>規模：ASML 系統營收換成美元後，占 SEMI 2025 年晶圓前段設備（WFE）實績約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Recon!B20\">23.7%</span>。</li><li>全球設備商排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_TEL_20261023.md 第 1 節，Interested-party\">1</span>（TechInsights 2025 前五名列為 ASML、AMAT、Lam、TEL、KLA，全文付費、排序未明示）。</li><li>產能是供給面限制：公司稱 2027 年產能約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135\">30%</span>、Low-NA EUV「至少 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135\">80</span> 台」，2028 年在研究再 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135\">30%</span>（本專案 2028 產能成長基準 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135\">15%</span>，+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135\">30%</span> 為高端）；本專案基準下 FY2027 需求 ÷ 產能為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 4\">91%</span>，上限未生效。</li><li>定價：公司表示關鍵產品漲價自 2027 年生效、2028 年全年生效<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H109\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>總裁兼執行長（CEO）</td><td>Christophe Fouquet</td><td>2024-04 任 CEO；2018 年起任管理委員會成員</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼財務長（CFO）</td><td>Roger Dassen</td><td>2018 年起任管理委員會成員</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼營運長（COO）</td><td>Frédéric Schneider-Maunoury</td><td>2010 年起任管理委員會成員</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總兼技術長（CTO）</td><td>Marco Pieters</td><td>2026 年起任管理委員會成員</td><td>新任技術長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：公司有 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H125、H101\">12B</span> 買回計畫，2026–2028 年執行；2026 年第三季單季買回約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H125、H101\">2.8M</span> 股。</li><li>2026 年起不再公布訂單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：asml/README.md 資料狀態\" aria-label=\"出處\">ⓘ</sup>。</li><li>投資 Mistral AI：2026 年第三季認列評價益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I13\">509.7M</span>（一次性）。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
     "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Canon、Nikon</td><td>DUV 微影機</td><td>本專案未建立</td></tr><tr><td>應用材料、科林研發、東京威力科創、科磊</td><td>同屬晶圓前段設備（不同製程步驟，非直接競爭微影）</td><td>同業排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_TEL_20261023.md 第 1 節\">2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_TEL_20261023.md 第 1 節\">5</span> 名</td></tr><tr><td>中國本土微影設備廠</td><td>成熟製程微影</td><td>本專案未建立</td></tr></tbody></table></div><ul><li>EUV 沒有競爭者；本專案判讀的主要變數不是份額，而是設備支出循環與中國占比下降<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：asml/README.md 開頭、驅動因子 3\" aria-label=\"出處\">ⓘ</sup>。</li><li>中國：本專案基準 A 情境中國系統營收持平，占系統營收由 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 3\">20%</span> 降到 FY2029 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 3\">13.4%</span>；C 情境每年 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 3\">25%</span>。</li></ul>",
     "主要客戶": "<ul><li>年報前五大客戶占比：未找到（20-F 客戶集中度表未能擷取）。ASML 慣例不具名揭露各客戶占比。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知客戶（具名）：</li><li>TSMC：High-NA 預計 2030 年量產導入（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">4</span>）</li><li>Samsung：High-NA 預計 2028 年量產導入（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">4</span>）</li><li>Intel：High-NA 已曝光逾 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">100 萬</span>片晶圓（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">4</span>）</li><li>南韓客戶（來源未具名）：Q1 2026 南韓占銷售 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">45%</span>，反映記憶體客戶擴產（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">6</span>）</li><li>無各客戶營收占比。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：ASML Share information（investor.asml.com），資料日期 2026-02-18\">6.83%</span></td></tr><tr><td>2</td><td>Capital Research and Management Company</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：ASML Share information（investor.asml.com），資料日期 2026-02-18\">5.09%</span></td></tr><tr><td>3–10</td><td>未達 3% 申報門檻，未找到</td><td>— —<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：ASML 官網投資人頁彙整 SEC／AFM 申報（&gt;3%）的主要股東，資料日期 2026-02-18，百分比以 2025-12-31 在外流通股 385,417,665 股計算（AFM 申報以含庫藏股的總發行股數計，可能略有差異）。公開僅有兩家持股逾 3%，無完整前十名。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>董事會與監事會成員（8 人）合計持股 0.01%（來源 7）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-10-14｜第三季財報：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">11,662M</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">57.5%</span>、淨利 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">4,960M</span>（含 Mistral AI 評價益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">509.7M</span>）；第四季營收指引 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">14.2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">15.2B</span>，全年指引 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">44</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">45B</span>｜全年指引下緣由 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">43B</span> 上調到 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">44B</span></li><li>2026-10-14｜中國占系統出貨由第二季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!D27:E27，aiweekly；In!H106\">14%</span> 升到第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!D27:E27，aiweekly；In!H106\">23%</span>（記憶體廠備貨）｜與公司「全年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!D27:E27，aiweekly；In!H106\">20%</span>」並列</li><li>2026-07-18｜媒體報導美國商務部自 4 月起詢問 ASML 是否有 EUV 系統違規流入中國；ASML 否認，尚無處分｜出口管制風險<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Börse Express\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-15｜第二季法說：全年營收指引上調為 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H94、H110\">43</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H94、H110\">45B</span>，2027 年產能約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H94、H110\">30%</span></li></ul>",
-    "需要觀察的事項": "<ul><li>設備市場情境（WFE 2028 年的路徑）｜最敏感變數：情境 C 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">36.5%</span>、B −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">14.8%</span>｜各大晶圓廠 2027 年資本支出指引</li><li>微影強度與價格（g_int，基準每年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109\">3%</span>）｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109\">0%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109\">6%</span> 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109\">5.0%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109\">5.2%</span>；漲價 2027 年生效｜2027-01 第四季財報（含 2027 年毛利率指引）</li><li>中國營收下降速度｜每年 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">10%</span> 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">2.8%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">3.1%</span>；美國出口審查是否升級｜每季法說</li><li>產能擴充與 High-NA 台數｜2028 年再 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 4\">30%</span> 尚未確定，本專案只取一半｜2027-06-10 投資人日（更新 2030 目標）</li><li>模型 vs 共識｜FY2027 營收比共識低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 對帳\">7.1%</span>、FY2028 EPS 比 eulerpool 隱含值低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 對帳\">13.2%</span>｜2027-01 下旬第四季財報</li></ul>",
-    "來源": "<ol><li>本專案：`asml/README.md`（v0.2，2026-10-25）；`asml/dist/20261121_ASML個股模型_v0.3.7.xlsx`（In、Q、Recon 頁）</li><li>本專案：`先驗與比對/先驗比對_TEL_20261023.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`</li><li><a href=\"https://www.asml.com/en/company/governance/board-of-management\" target=\"_blank\" rel=\"noopener\">ASML Board of Management</a>（查閱 2026-10-25）</li><li><a href=\"https://www.boerse-express.com/news/articles/asml-rekordausblick-trifft-exportverdacht-929561\" target=\"_blank\" rel=\"noopener\">Börse Express：ASML: Rekordausblick trifft Exportverdacht</a>（2026-07-18）</li><li><a href=\"https://aiweekly.co/alerts/asml-q3-china-equipment-sales-soar-109-qoq-to-23-of-system-shipments-as-memory\" target=\"_blank\" rel=\"noopener\">aiweekly：ASML Q3 China Equipment Sales 23% of System Shipments</a>（2026-10-15）</li></ol>"
+    "近期重大事件": "<ul><li>2026-10-14｜第三季財報：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">11,662M</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">57.5%</span>、淨利 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">4,960M</span>（含 Mistral AI 評價益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">509.7M</span>）；第四季營收指引 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">14.2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">15.2B</span>，全年指引 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">44</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">45B</span>｜全年指引下緣由 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">43B</span> 上調到 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94\">44B</span></li><li>2026-10-14｜中國占系統出貨由第二季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!D27:E27，aiweekly；In!H106\">14%</span> 升到第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!D27:E27，aiweekly；In!H106\">23%</span>（記憶體廠備貨）｜與公司「全年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!D27:E27，aiweekly；In!H106\">20%</span>」並列</li><li>2026-07-18｜媒體報導美國商務部自 4 月起詢問 ASML 是否有 EUV 系統違規流入中國；ASML 否認，尚無處分｜出口管制風險<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Börse Express\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-15｜第二季法說：全年營收指引上調為 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H94、H110\">43</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H94、H110\">45B</span>，2027 年產能約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H94、H110\">30%</span></li></ul>",
+    "需要觀察的事項": "<ul><li>設備市場情境（WFE 2028 年的路徑）｜最敏感變數：情境 C 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">36.5%</span>、B −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">14.8%</span>｜各大晶圓廠 2027 年資本支出指引</li><li>微影強度與價格（g_int，基準每年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109\">3%</span>）｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109\">0%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109\">6%</span> 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109\">5.0%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109\">5.2%</span>；漲價 2027 年生效｜2027-01 第四季財報（含 2027 年毛利率指引）</li><li>中國營收下降速度｜每年 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">10%</span> 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">2.8%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 敏感度\">3.1%</span>；美國出口審查是否升級｜每季法說</li><li>產能擴充與 High-NA 台數｜2028 年再 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 驅動因子 4\">30%</span> 尚未確定，本專案只取一半｜2027-06-10 投資人日（更新 2030 目標）</li><li>模型 vs 共識｜FY2027 營收比共識低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 對帳\">7.1%</span>、FY2028 EPS 比 eulerpool 隱含值低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：asml/README.md 對帳\">13.2%</span>｜2027-01 下旬第四季財報</li></ul>",
+    "來源": "<ol><li>本專案：`asml/README.md`（v0.2，2026-10-25）；`asml/dist/20261206_ASML個股模型_v0.3.8.xlsx`（In、Q、Recon 頁）</li><li>本專案：`先驗與比對/先驗比對_TEL_20261023.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`</li><li><a href=\"https://www.asml.com/en/company/governance/board-of-management\" target=\"_blank\" rel=\"noopener\">ASML Board of Management</a>（查閱 2026-10-25）</li><li><a href=\"https://www.boerse-express.com/news/articles/asml-rekordausblick-trifft-exportverdacht-929561\" target=\"_blank\" rel=\"noopener\">Börse Express：ASML: Rekordausblick trifft Exportverdacht</a>（2026-07-18）</li><li><a href=\"https://aiweekly.co/alerts/asml-q3-china-equipment-sales-soar-109-qoq-to-23-of-system-shipments-as-memory\" target=\"_blank\" rel=\"noopener\">aiweekly：ASML Q3 China Equipment Sales 23% of System Shipments</a>（2026-10-15）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -10509,35 +10509,35 @@
      "本專案：asml/README.md 開頭；universe_ai_semis_v0.2.2.csv ASML 列"
     ],
     "公司在做什麼": [
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H109",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!M23、N24",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H116",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E98:E99",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H130"
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H109",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!M23、N24",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H116",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E98:E99",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H130"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B23、F6；占比為 Derived",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B24、N24；占比為 Derived",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F5、F6；占比為 Derived",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F6",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!K4:K6、G23、G25；占比為 Derived",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!B26:E26",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!F8、K8、I8；asml/README.md 結果",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E107、E106"
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B23、F6；占比為 Derived",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B24、N24；占比為 Derived",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F5、F6；占比為 Derived",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F6",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!K4:K6、G23、G25；占比為 Derived",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!B26:E26",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!F8、K8、I8；asml/README.md 結果",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E107、E106"
     ],
     "市場定位與產業位置": [
      "本專案：universe_ai_semis_v0.2.2.csv ASML 列，Verified",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Recon!B20",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Recon!B20",
      "本專案：先驗比對_TEL_20261023.md 第 1 節，Interested-party",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!E110、E111:F111、E135",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!E110、E111:F111、E135",
      "本專案：asml/README.md 驅動因子 4",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H109"
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H109"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H125、H101",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H125、H101",
      "本專案：asml/README.md 資料狀態",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I13"
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I13"
     ],
     "同業與競爭態勢": [
      "本專案：先驗比對_TEL_20261023.md 第 1 節",
@@ -10552,14 +10552,14 @@
      "外部・未經本專案檢核"
     ],
     "近期重大事件": [
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx Q!D27:E27，aiweekly；In!H106",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!I6、I8、I14、I13；In!D89:F89、H94",
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx Q!D27:E27，aiweekly；In!H106",
      "外部新聞：Börse Express",
-     "本專案：20261121_ASML個股模型_v0.3.7.xlsx In!H94、H110"
+     "本專案：20261206_ASML個股模型_v0.3.8.xlsx In!H94、H110"
     ],
     "需要觀察的事項": [
      "本專案：asml/README.md 敏感度",
-     "本專案：asml/README.md 敏感度；20261121_ASML個股模型_v0.3.7.xlsx In!E109",
+     "本專案：asml/README.md 敏感度；20261206_ASML個股模型_v0.3.8.xlsx In!E109",
      "本專案：asml/README.md 驅動因子 4",
      "本專案：asml/README.md 對帳"
     ]
@@ -10813,16 +10813,16 @@
    },
    "oneliner": "「混合鍵合機」的領先廠：先進封裝把晶片直接以銅面對銅面接合時用它，BESI 靠賣混合鍵合機與傳統貼合、封裝設備賺錢，盈餘的成長部分取決於 AI 邏輯晶片與未來 HBM 採用混合鍵合的速度<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>混合鍵合（hybrid bonding）：不用凸塊，把兩片晶片的銅接點直接接合，間距更細、訊號更快；台積電 SoIC 類的 3D 堆疊需要它<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。</li><li>邏輯段：需求由 AI 先進封裝晶圓量 × 混合鍵合導入比例推得，本專案用台積電 CoWoS 需求代表 AI 邏輯先進封裝的規模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 驅動因子 2、最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>HBM 段：HBM4E／HBM5 若改用混合鍵合，每顆 DRAM 晶粒要用混合鍵合機接合；目前記憶體短缺使 HBM 混合鍵合導入延後<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I35、E92\" aria-label=\"出處\">ⓘ</sup>。</li><li>主流業務：傳統晶粒貼合機、封裝、電鍍與 TC 鍵合設備，隨整體設備市場循環<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司只給下一季指引，不揭露混合鍵合營收、產品別營收與機台單價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!A2\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>混合鍵合</td><td>邏輯（SoIC 類）為主，HBM 尚在試產</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E90、Q!G4；Derived\">20%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E90、Q!G4；Derived\">120M</span> ÷ €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E90、Q!G4；Derived\">591.3M</span>；€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E90、Q!G4；Derived\">120M</span> 為本專案假設）</td><td>FY2025</td></tr><tr><td>主流業務</td><td>晶粒貼合、封裝、電鍍、TC 鍵合</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx PL!C7；Derived\">80%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx PL!C7；Derived\">471.3M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>營收 €591.3M</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!G4\">100%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>公司不揭露產品別營收；表中混合鍵合金額是本專案依 FT（2023 年 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H90\">36M</span>）與 Morningstar（「三倍」）推估的假設。</li><li>FY2026 錨點營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E84、E91、PL!D6\">1,001.6M</span>，其中混合鍵合假設占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E84、E91、PL!D6\">25%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E84、E91、PL!D6\">250.4M</span>）；公司稱 AI 相關約占 2026 上半年系統訂單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H91，Interested-party\">60%</span>。</li><li>利潤率：FY2025 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!G6、G8、J6\">63.3%</span>、營業利益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!G6、G8、J6\">173.1M</span>；2026 年第三季毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!G6、G8、J6\">65.2%</span>；有效稅率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H111\">13%</span>（荷蘭創新盒）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>混合鍵合客戶數：2025 年底 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E129:E130、H129:H130\">18</span> 家、2026 年第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E129:E130、H129:H130\">23</span> 家；累計訂單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E129:E130、H129:H130\">150</span>＋台 → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E129:E130、H129:H130\">215</span>＋台。</li><li>本專案候選母體把 BESI 定為「混合鍵合領先者」，HBM 混合鍵合主流化時點約 2029–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：universe_ai_semis_v0.2.2.csv BESI 列\">30</span>；BESI 目標 2027 年底量產 HBM 用機台<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：先驗比對_HBM_20261008.md H4–H5\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司長期目標：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E127:E128、H127，Interested-party\">1.7</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E127:E128、H127，Interested-party\">2.2B</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E127:E128、H127，Interested-party\">45</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E127:E128、H127，Interested-party\">55%</span>（目標年度未載明）。</li><li>份額：本專案假設 BESI 占 HBM 混合鍵合機採購 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!E74\">50%</span>（基準），量化資料本專案未建立。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長（Management Board 主席）</td><td>Richard Blickman</td><td>1995-11</td><td>自公司成立起擔任<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務資深副總</td><td>Andrea Kopp-Battaglia</td><td>約 2023 年起</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：每年 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I112、I83\">100M</span> 股票回購（2026-10-27 起的年度計畫）；可轉債 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I112、I83\">175M</span> 已轉換；2031 年到期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I112、I83\">4.5%</span> 優先票據 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I112、I83\">350M</span>。</li><li>2026-10 第三季財報時宣布正進行 16 週策略檢討，可能包含與應用材料（Applied Materials）的合作，預計 2027-01 初有結論<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H82、besi/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>ASMPT</td><td>混合鍵合、TC 鍵合</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H73、H76\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>韓美（042700）</td><td>HBM TC 鍵合；2027 年建混合鍵合工廠</td><td>見韓美檔案<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H73\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>韓華 Semitech、SEMES</td><td>HBM 鍵合（SEMES 為三星子公司）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H73\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Kulicke &amp; Soffa</td><td>邏輯鍵合</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H76\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>混合鍵合占比對 BESI 與韓美方向相反：導入快對 BESI 有利、對韓美不利；兩家模型用同一組占比假設（取自 Disco 模型）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!I35\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司稱 ASML 不是競爭者<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!H76，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>HBM4 世代 SK 海力士用 MR-MUF、三星與美光用 TC-NCF；三星只在 HBM4 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_HBM_20261008.md H4–H5\">16</span> 層試產混合鍵合。</li></ul>",
+    "公司在做什麼": "<ul><li>混合鍵合（hybrid bonding）：不用凸塊，把兩片晶片的銅接點直接接合，間距更細、訊號更快；台積電 SoIC 類的 3D 堆疊需要它<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。</li><li>邏輯段：需求由 AI 先進封裝晶圓量 × 混合鍵合導入比例推得，本專案用台積電 CoWoS 需求代表 AI 邏輯先進封裝的規模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 驅動因子 2、最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>HBM 段：HBM4E／HBM5 若改用混合鍵合，每顆 DRAM 晶粒要用混合鍵合機接合；目前記憶體短缺使 HBM 混合鍵合導入延後<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I35、E92\" aria-label=\"出處\">ⓘ</sup>。</li><li>主流業務：傳統晶粒貼合機、封裝、電鍍與 TC 鍵合設備，隨整體設備市場循環<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 開頭\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司只給下一季指引，不揭露混合鍵合營收、產品別營收與機台單價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!A2\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>混合鍵合</td><td>邏輯（SoIC 類）為主，HBM 尚在試產</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E90、Q!G4；Derived\">20%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E90、Q!G4；Derived\">120M</span> ÷ €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E90、Q!G4；Derived\">591.3M</span>；€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E90、Q!G4；Derived\">120M</span> 為本專案假設）</td><td>FY2025</td></tr><tr><td>主流業務</td><td>晶粒貼合、封裝、電鍍、TC 鍵合</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx PL!C7；Derived\">80%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx PL!C7；Derived\">471.3M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>營收 €591.3M</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!G4\">100%</span></td><td>FY2025</td></tr></tbody></table></div><ul><li>公司不揭露產品別營收；表中混合鍵合金額是本專案依 FT（2023 年 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H90\">36M</span>）與 Morningstar（「三倍」）推估的假設。</li><li>FY2026 錨點營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E84、E91、PL!D6\">1,001.6M</span>，其中混合鍵合假設占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E84、E91、PL!D6\">25%</span>（€<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E84、E91、PL!D6\">250.4M</span>）；公司稱 AI 相關約占 2026 上半年系統訂單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H91，Interested-party\">60%</span>。</li><li>利潤率：FY2025 毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!G6、G8、J6\">63.3%</span>、營業利益 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!G6、G8、J6\">173.1M</span>；2026 年第三季毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!G6、G8、J6\">65.2%</span>；有效稅率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H111\">13%</span>（荷蘭創新盒）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>混合鍵合客戶數：2025 年底 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E129:E130、H129:H130\">18</span> 家、2026 年第三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E129:E130、H129:H130\">23</span> 家；累計訂單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E129:E130、H129:H130\">150</span>＋台 → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E129:E130、H129:H130\">215</span>＋台。</li><li>本專案候選母體把 BESI 定為「混合鍵合領先者」，HBM 混合鍵合主流化時點約 2029–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：universe_ai_semis_v0.2.2.csv BESI 列\">30</span>；BESI 目標 2027 年底量產 HBM 用機台<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：先驗比對_HBM_20261008.md H4–H5\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司長期目標：營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E127:E128、H127，Interested-party\">1.7</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E127:E128、H127，Interested-party\">2.2B</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E127:E128、H127，Interested-party\">45</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E127:E128、H127，Interested-party\">55%</span>（目標年度未載明）。</li><li>份額：本專案假設 BESI 占 HBM 混合鍵合機採購 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!E74\">50%</span>（基準），量化資料本專案未建立。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長（Management Board 主席）</td><td>Richard Blickman</td><td>1995-11</td><td>自公司成立起擔任<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務資深副總</td><td>Andrea Kopp-Battaglia</td><td>約 2023 年起</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：每年 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I112、I83\">100M</span> 股票回購（2026-10-27 起的年度計畫）；可轉債 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I112、I83\">175M</span> 已轉換；2031 年到期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I112、I83\">4.5%</span> 優先票據 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I112、I83\">350M</span>。</li><li>2026-10 第三季財報時宣布正進行 16 週策略檢討，可能包含與應用材料（Applied Materials）的合作，預計 2027-01 初有結論<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H82、besi/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>其他經營風格與治理：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>ASMPT</td><td>混合鍵合、TC 鍵合</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H73、H76\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>韓美（042700）</td><td>HBM TC 鍵合；2027 年建混合鍵合工廠</td><td>見韓美檔案<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H73\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>韓華 Semitech、SEMES</td><td>HBM 鍵合（SEMES 為三星子公司）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H73\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Kulicke &amp; Soffa</td><td>邏輯鍵合</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H76\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>混合鍵合占比對 BESI 與韓美方向相反：導入快對 BESI 有利、對韓美不利；兩家模型用同一組占比假設（取自 Disco 模型）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!I35\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司稱 ASML 不是競爭者<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!H76，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>HBM4 世代 SK 海力士用 MR-MUF、三星與美光用 TC-NCF；三星只在 HBM4 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_HBM_20261008.md H4–H5\">16</span> 層試產混合鍵合。</li></ul>",
     "主要客戶": "<ul><li>年報前五大客戶占比：未找到（Besi 年報通常不具名；本次未取得全文）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知客戶／關係：</li><li>Applied Materials：<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">9%</span> 股東兼混合鍵合策略夥伴；一家領先邏輯客戶有 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">6</span> 條整合混合鍵合產線、<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">30</span> 台 Besi 設備與 AMAT 合作（客戶未具名）（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">1,</span> <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">4</span>）</li><li>亞洲封測代工（Asian subcontractors）：AI 2.5D 與光電訂單主力，未具名（來源 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">1</span>）</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Applied Materials, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 2025-04-14（AFM 交易日）；AFM 登記：Applied Materials－BE Semiconductor Industries，交易日 2025-04-14\">9.00%</span>（AFM）／<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 2025-04-14（AFM 交易日）；AFM 登記：Applied Materials－BE Semiconductor Industries，交易日 2025-04-14\">9.04%</span>（彙整）,<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St：BESI Ownership，2026-10-25 更新\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>2</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 彙整，約 2026-10；Simply Wall St：BESI Ownership，2026-10-25 更新\">8.18%</span></td></tr><tr><td>3</td><td>FMR LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">4.77%</span></td></tr><tr><td>4</td><td>Vanguard Capital Management, LLC</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">3.45%</span></td></tr><tr><td>5</td><td>Fidelity International Ltd</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">3.26%</span></td></tr><tr><td>6</td><td>Amundi Asset Management SAS</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">3.15%</span></td></tr><tr><td>7</td><td>Sylebra Capital Limited</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">2.98%</span></td></tr><tr><td>8</td><td>T. Rowe Price Group, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">2.96%</span></td></tr><tr><td>9</td><td>Richard Blickman（CEO）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">1.90%</span></td></tr><tr><td>10</td><td>Norges Bank Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：資料日 同上；Simply Wall St：BESI Ownership，2026-10-25 更新\">1.62%</span></td></tr></tbody></table></div><ul><li>口徑：歐洲公司；AFM 大股東申報（&gt;3%）僅 Applied Materials 為本次直接查到的申報（9.00%，交易日 2025-04-14）。其餘為 Simply Wall St 彙整（持股日期未逐一標示，價格日 2026-10-23），非 AFM 申報，僅供參考。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-10-22｜第三季營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">283.4M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">113.6%</span>＝÷ 2025 年第三季 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">132.7M</span>，Derived）、淨利 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">107.2M</span>、EPS €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">1.33</span>、訂單 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">342.6M</span>；第四季營收指引持平 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">5%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">63</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81\">65%</span></li><li>2026-10-22｜法說：記憶體嚴重短缺使 HBM 混合鍵合導入放慢，現階段以較低堆疊層數生產較久；與三家記憶體廠持續開發<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：GuruFocus\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10-22｜宣布 16 週策略檢討（含與應用材料的合作機會），第四季營業費用因顧問費增加 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!B82、H82\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx In!B82、H82\">10%</span></li><li>2026-07-23｜第二季營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!I4、I6\">249.9M</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Q!I4、I6\">65.7%</span></li></ul>",
-    "需要觀察的事項": "<ul><li>邏輯混合鍵合導入比例的斜率（2028 年起）｜×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E7:E8\">0.7</span>／×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E7:E8\">1.3</span> 使 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E7:E8\">22.4%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E7:E8\">22.4%</span>，是最敏感的公司變數｜台積電 SoIC 擴產消息</li><li>上游情境（CoWoS 片數、HBM 位元、設備市場）｜情境 B／C 的 FY2027 EPS 比 A 低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E32:E33\">33.2%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E32:E33\">50.5%</span>｜台積電、記憶體廠財報</li><li>主流業務對設備市場的彈性｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E23:E24\">0.5</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E23:E24\">1.5</span> 使 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E23:E24\">5.7%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E23:E24\">5.7%</span>｜每季訂單</li><li>HBM 混合鍵合導入時點｜改用 Disco 基準／低值時 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E5:E6\">6.5%</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E5:E6\">9.7%</span>；HBM 段在 FY2027–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E5:E6\">28</span> 權重仍小｜HBM4E／HBM5 製程決定</li><li>策略檢討結論｜可能改變與應用材料的合作方式，模型未建模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>｜2027-01 初；第四季與全年實績 2027-02-25</li></ul>",
-    "來源": "<ol><li>本專案：`besi/README.md`（v0.1.3，2026-10-31）；`besi/dist/20261121_BESI模型_v0.2.6.xlsx`（In、Q、PL、Sens 頁）</li><li>本專案：`先驗與比對/先驗比對_HBM_20261008.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`</li><li><a href=\"https://www.gurufocus.com/news/9137691/be-semiconductor-industries-nv-besiy-q3-2026-earnings-call-highlights-revenue-more-than-doubles-a\" target=\"_blank\" rel=\"noopener\">GuruFocus：BESI Q3 2026 法說重點</a>（2026-10-22）</li><li><a href=\"https://simplywall.st/stocks/nl/semiconductors/ams-besi/be-semiconductor-industries-shares/management\" target=\"_blank\" rel=\"noopener\">Simply Wall St：BESI management</a>（查閱 2026-10-25）</li></ol>"
+    "近期重大事件": "<ul><li>2026-10-22｜第三季營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">283.4M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">113.6%</span>＝÷ 2025 年第三季 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">132.7M</span>，Derived）、淨利 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">107.2M</span>、EPS €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">1.33</span>、訂單 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">342.6M</span>；第四季營收指引持平 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">5%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">63</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81\">65%</span></li><li>2026-10-22｜法說：記憶體嚴重短缺使 HBM 混合鍵合導入放慢，現階段以較低堆疊層數生產較久；與三家記憶體廠持續開發<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：GuruFocus\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10-22｜宣布 16 週策略檢討（含與應用材料的合作機會），第四季營業費用因顧問費增加 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!B82、H82\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx In!B82、H82\">10%</span></li><li>2026-07-23｜第二季營收 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!I4、I6\">249.9M</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Q!I4、I6\">65.7%</span></li></ul>",
+    "需要觀察的事項": "<ul><li>邏輯混合鍵合導入比例的斜率（2028 年起）｜×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E7:E8\">0.7</span>／×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E7:E8\">1.3</span> 使 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E7:E8\">22.4%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E7:E8\">22.4%</span>，是最敏感的公司變數｜台積電 SoIC 擴產消息</li><li>上游情境（CoWoS 片數、HBM 位元、設備市場）｜情境 B／C 的 FY2027 EPS 比 A 低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E32:E33\">33.2%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E32:E33\">50.5%</span>｜台積電、記憶體廠財報</li><li>主流業務對設備市場的彈性｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E23:E24\">0.5</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E23:E24\">1.5</span> 使 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E23:E24\">5.7%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E23:E24\">5.7%</span>｜每季訂單</li><li>HBM 混合鍵合導入時點｜改用 Disco 基準／低值時 FY2027 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E5:E6\">6.5%</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E5:E6\">9.7%</span>；HBM 段在 FY2027–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E5:E6\">28</span> 權重仍小｜HBM4E／HBM5 製程決定</li><li>策略檢討結論｜可能改變與應用材料的合作方式，模型未建模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：besi/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>｜2027-01 初；第四季與全年實績 2027-02-25</li></ul>",
+    "來源": "<ol><li>本專案：`besi/README.md`（v0.1.3，2026-10-31）；`besi/dist/20261206_BESI模型_v0.2.7.xlsx`（In、Q、PL、Sens 頁）</li><li>本專案：`先驗與比對/先驗比對_HBM_20261008.md`；`markets/invest_map/data/universe_ai_semis_v0.2.2.csv`</li><li><a href=\"https://www.gurufocus.com/news/9137691/be-semiconductor-industries-nv-besiy-q3-2026-earnings-call-highlights-revenue-more-than-doubles-a\" target=\"_blank\" rel=\"noopener\">GuruFocus：BESI Q3 2026 法說重點</a>（2026-10-22）</li><li><a href=\"https://simplywall.st/stocks/nl/semiconductors/ams-besi/be-semiconductor-industries-shares/management\" target=\"_blank\" rel=\"noopener\">Simply Wall St：BESI management</a>（查閱 2026-10-25）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -10832,37 +10832,37 @@
     "公司在做什麼": [
      "本專案：besi/README.md 開頭",
      "本專案：besi/README.md 驅動因子 2、最大限制",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!I35、E92",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!A2"
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!I35、E92",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!A2"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!E90、Q!G4；Derived",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx PL!C7；Derived",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Q!G4",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H90",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!E84、E91、PL!D6",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H91，Interested-party",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Q!G6、G8、J6",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H111"
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!E90、Q!G4；Derived",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx PL!C7；Derived",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Q!G4",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H90",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!E84、E91、PL!D6",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H91，Interested-party",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Q!G6、G8、J6",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H111"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!E129:E130、H129:H130",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!E129:E130、H129:H130",
      "本專案：universe_ai_semis_v0.2.2.csv BESI 列",
      "本專案：先驗比對_HBM_20261008.md H4–H5",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!E127:E128、H127，Interested-party",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!E74"
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!E127:E128、H127，Interested-party",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!E74"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!I112、I83",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H82、besi/README.md 最大限制"
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!I112、I83",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H82、besi/README.md 最大限制"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H73、H76",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H73",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H76",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!I35",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!H76，Interested-party",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H73、H76",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H73",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H76",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!I35",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!H76，Interested-party",
      "本專案：先驗比對_HBM_20261008.md H4–H5"
     ],
     "主要客戶": [
@@ -10876,16 +10876,16 @@
      "外部・未經本專案檢核"
     ],
     "近期重大事件": [
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Q!J4、E4、J10:J12、In!H80:H81",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Q!J4、E4、J10:J12、In!H80:H81",
      "外部新聞：GuruFocus",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx In!B82、H82",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Q!I4、I6"
+     "本專案：20261206_BESI模型_v0.2.7.xlsx In!B82、H82",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Q!I4、I6"
     ],
     "需要觀察的事項": [
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E7:E8",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E32:E33",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E23:E24",
-     "本專案：20261121_BESI模型_v0.2.6.xlsx Sens!E5:E6",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E7:E8",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E32:E33",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E23:E24",
+     "本專案：20261206_BESI模型_v0.2.7.xlsx Sens!E5:E6",
      "本專案：besi/README.md 最大限制"
     ]
    },
@@ -10903,60 +10903,60 @@
     "fiscal_year_end": "12 月 31 日（FY＝日曆年）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：cbrs/README.md\" aria-label=\"出處\">ⓘ</sup>",
     "asof": "2026-11-08"
    },
-   "oneliner": "自製「晶圓級」AI 晶片的推論算力供應商：大部分營收來自出租推論算力（雲端），其餘賣整台系統；營收＝平均計費 MW × 每 MW 年營收＋系統銷售<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx README!A3\" aria-label=\"出處\">ⓘ</sup>。",
+   "oneliner": "自製「晶圓級」AI 晶片的推論算力供應商：大部分營收來自出租推論算力（雲端），其餘賣整台系統；營收＝平均計費 MW × 每 MW 年營收＋系統銷售<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx README!A3\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>自行設計 WSE-3 晶片：用接近一整片 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">300</span> 毫米晶圓做成一顆晶片（一般 GPU 是從一片晶圓切出幾十顆），晶片內記憶體大，適合低延遲的推論（執行已訓練好的模型、即時回答）。</li><li>推論雲端：在租來的資料中心放自家系統，按用量或長約出租算力給模型公司與企業，OpenAI 是最大的長約客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!B5、Q!A19\" aria-label=\"出處\">ⓘ</sup>。</li><li>系統銷售：把 CS-3 系統直接賣給客戶，主要是阿聯的 MBZUAI 與 G42<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!A50、Q!A51\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司表示，到 2027 年底已簽約交付的資料中心容量約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E81\">700 MW</span>（gross）。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>雲端與其他服務</td><td>出租推論算力、支援服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E6、Q!E7，占比為換算\">70.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E6、Q!E7，占比為換算\">0.126B</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E6、Q!E7，占比為換算\">0.180B</span>，GAAP）</td><td>2Q26</td></tr><tr><td>硬體</td><td>CS-3 系統銷售</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E5，換算\">30.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E5，換算\">0.054B</span>）</td><td>2Q26</td></tr><tr><td>合計</td><td>—</td><td>100%</td><td>2Q26</td></tr></tbody></table></div><ul><li>全年營收：FY2025 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C7、In!E45\">0.51B</span>；FY2026 公司指引中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C7、In!E45\">0.95B</span>（核心口徑；11 月上修）。</li><li>季度組合變動大：1Q26 硬體占比較高（核心硬體 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!D18、Q!D19、Q!E18、Q!E19\">0.112B</span>、雲端 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!D18、Q!D19、Q!E18、Q!E19\">0.080B</span>），2Q26 雲端超過硬體。</li><li>核心毛利率 FY2026 指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E46、In!E47\">42%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E46、In!E47\">44%</span>，核心營業利益率 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E46、In!E47\">10%</span>～−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E46、In!E47\">8%</span>（仍虧損）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>在 AI 運算晶片中屬小型挑戰者：本專案未推導其加速器金額份額；FY2026 營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx PL!D44\">0.95B</span>，與 NVIDIA、AMD 差距數量級。</li><li>主打推論速度；與 GPU 不同，主要以自營雲端出售算力，因此同時有晶片公司與算力出租商（neocloud）的特性<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>剩餘履約義務（已簽約未認列營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E78、In!E79\">26.1B</span>（2026-09-30），<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E78、In!E79\">33%</span> 預計在 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E78、In!E79\">24</span> 個月內認列。</li><li>上游依賴台積電製造晶圓；擴建算力需大量資本支出，本專案推估每 MW 約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!B32、Recon!A16\">9M</span>（Tokenomics 隱含值較高）。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、執行長兼總裁</td><td>Andrew Feldman</td><td>2016-04</td><td>前 SeaMicro 執行長（2012 年售予 AMD）、前 AMD 副總裁<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Robert Komin</td><td>2024-03</td><td>前 Sunrun 財務長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、技術長</td><td>Sean Lie</td><td>2016</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>營運長</td><td>Dhiraj Mallick</td><td>—</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>治理：招股說明書揭露執行長過去的法律程序（2007 年涉會計控制案）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1「Involvement in Certain Legal Proceedings」經二手轉述\" aria-label=\"出處\">ⓘ</sup>。</li><li>資本配置事實：IPO 於 2026-05 募得約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E35、Q!E36\">5.55B</span>；2026-06-30 現金與短期投資約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E35、Q!E36\">7.9B</span>。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>NVIDIA</td><td>AI GPU、整櫃系統</td><td>CY2027 加速器金額份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32\">72.8%</span></td></tr><tr><td>AMD</td><td>AI GPU</td><td>CY2027 加速器金額份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_AMD模型_v0.4.9.xlsx Recon!C27\">6.7%</span></td></tr><tr><td>Broadcom、Marvell</td><td>客製 ASIC</td><td>本專案 Comparable 同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!A28:A31\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>CoreWeave、Nebius</td><td>推論／訓練算力出租</td><td>本專案另有模型<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：coreweave、nebius 模型\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>推論晶片新進者還有 Groq、SambaNova 等（未上市）；各雲端自研 ASIC（TPU、Trainium）也搶推論需求<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案估值用晶片同業前瞻 P/S（中位數約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!E32\">8.0 倍</span>），但 Cerebras 七成營收是雲端服務，與 neocloud（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!E32\">1</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!E32\">5 倍</span>）的比較另列在模型說明。</li></ul>",
-    "主要客戶": "<ul><li>財報客戶集中度：FY2025 MBZUAI <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">62%</span>、G42 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">24%</span>；2Q26 MBZUAI <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">34%</span>、G42 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">9%</span>；2Q26 OpenAI 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">0.057B</span>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>OpenAI</td><td>主合作協議 750 MW、逾 US$20B，另有 1.25 GW 選擇權；Cerebras 對 OpenAI 發行認股權證、OpenAI 提供營運資金貸款</td><td>S-1、10-Q<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1 經 Futurum、sec-api.io 轉述，2026-04～08\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>MBZUAI（G42 關係人）</td><td>系統採購</td><td>10-Q<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io，2026-08\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>G42</td><td>系統採購；2026-03 CFIUS 審查後持股改為無投票權</td><td>媒體<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：aifundingtracker，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AWS</td><td>Bedrock 上架 Cerebras 推論</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：8-K，2026-08-12\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "公司在做什麼": "<ul><li>自行設計 WSE-3 晶片：用接近一整片 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\">300</span> 毫米晶圓做成一顆晶片（一般 GPU 是從一片晶圓切出幾十顆），晶片內記憶體大，適合低延遲的推論（執行已訓練好的模型、即時回答）。</li><li>推論雲端：在租來的資料中心放自家系統，按用量或長約出租算力給模型公司與企業，OpenAI 是最大的長約客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!B5、Q!A19\" aria-label=\"出處\">ⓘ</sup>。</li><li>系統銷售：把 CS-3 系統直接賣給客戶，主要是阿聯的 MBZUAI 與 G42<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!A50、Q!A51\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司表示，到 2027 年底已簽約交付的資料中心容量約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E81\">700 MW</span>（gross）。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>雲端與其他服務</td><td>出租推論算力、支援服務</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E6、Q!E7，占比為換算\">70.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E6、Q!E7，占比為換算\">0.126B</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E6、Q!E7，占比為換算\">0.180B</span>，GAAP）</td><td>2Q26</td></tr><tr><td>硬體</td><td>CS-3 系統銷售</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E5，換算\">30.0%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E5，換算\">0.054B</span>）</td><td>2Q26</td></tr><tr><td>合計</td><td>—</td><td>100%</td><td>2Q26</td></tr></tbody></table></div><ul><li>全年營收：FY2025 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C7、In!E45\">0.51B</span>；FY2026 公司指引中點 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C7、In!E45\">0.95B</span>（核心口徑；11 月上修）。</li><li>季度組合變動大：1Q26 硬體占比較高（核心硬體 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!D18、Q!D19、Q!E18、Q!E19\">0.112B</span>、雲端 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!D18、Q!D19、Q!E18、Q!E19\">0.080B</span>），2Q26 雲端超過硬體。</li><li>核心毛利率 FY2026 指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E46、In!E47\">42%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E46、In!E47\">44%</span>，核心營業利益率 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E46、In!E47\">10%</span>～−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E46、In!E47\">8%</span>（仍虧損）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在 AI 運算晶片中屬小型挑戰者：本專案未推導其加速器金額份額；FY2026 營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx PL!D44\">0.95B</span>，與 NVIDIA、AMD 差距數量級。</li><li>主打推論速度；與 GPU 不同，主要以自營雲端出售算力，因此同時有晶片公司與算力出租商（neocloud）的特性<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>剩餘履約義務（已簽約未認列營收）US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E78、In!E79\">26.1B</span>（2026-09-30），<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E78、In!E79\">33%</span> 預計在 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E78、In!E79\">24</span> 個月內認列。</li><li>上游依賴台積電製造晶圓；擴建算力需大量資本支出，本專案推估每 MW 約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!B32、Recon!A16\">9M</span>（Tokenomics 隱含值較高）。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>共同創辦人、執行長兼總裁</td><td>Andrew Feldman</td><td>2016-04</td><td>前 SeaMicro 執行長（2012 年售予 AMD）、前 AMD 副總裁<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Robert Komin</td><td>2024-03</td><td>前 Sunrun 財務長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、技術長</td><td>Sean Lie</td><td>2016</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>營運長</td><td>Dhiraj Mallick</td><td>—</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1/A，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>治理：招股說明書揭露執行長過去的法律程序（2007 年涉會計控制案）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1「Involvement in Certain Legal Proceedings」經二手轉述\" aria-label=\"出處\">ⓘ</sup>。</li><li>資本配置事實：IPO 於 2026-05 募得約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E35、Q!E36\">5.55B</span>；2026-06-30 現金與短期投資約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E35、Q!E36\">7.9B</span>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>NVIDIA</td><td>AI GPU、整櫃系統</td><td>CY2027 加速器金額份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32\">72.8%</span></td></tr><tr><td>AMD</td><td>AI GPU</td><td>CY2027 加速器金額份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_AMD模型_v0.4.9.xlsx Recon!C27\">6.7%</span></td></tr><tr><td>Broadcom、Marvell</td><td>客製 ASIC</td><td>本專案 Comparable 同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!A28:A31\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>CoreWeave、Nebius</td><td>推論／訓練算力出租</td><td>本專案另有模型<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：coreweave、nebius 模型\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>推論晶片新進者還有 Groq、SambaNova 等（未上市）；各雲端自研 ASIC（TPU、Trainium）也搶推論需求<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案估值用晶片同業前瞻 P/S（中位數約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!E32\">8.0 倍</span>），但 Cerebras 七成營收是雲端服務，與 neocloud（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!E32\">1</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!E32\">5 倍</span>）的比較另列在模型說明。</li></ul>",
+    "主要客戶": "<ul><li>財報客戶集中度：FY2025 MBZUAI <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">62%</span>、G42 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">24%</span>；2Q26 MBZUAI <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">34%</span>、G42 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">9%</span>；2Q26 OpenAI 營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52\">0.057B</span>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>OpenAI</td><td>主合作協議 750 MW、逾 US$20B，另有 1.25 GW 選擇權；Cerebras 對 OpenAI 發行認股權證、OpenAI 提供營運資金貸款</td><td>S-1、10-Q<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1 經 Futurum、sec-api.io 轉述，2026-04～08\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>MBZUAI（G42 關係人）</td><td>系統採購</td><td>10-Q<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io，2026-08\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>G42</td><td>系統採購；2026-03 CFIUS 審查後持股改為無投票權</td><td>媒體<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：aifundingtracker，2026-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AWS</td><td>Bedrock 上架 Cerebras 推論</td><td>公司新聞稿<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：8-K，2026-08-12\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Fidelity</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：S-1（2026-03-31 基準）經 aifundingtracker、pipelineroad 轉述\">11.3%</span>（B 類）</td></tr><tr><td>2</td><td>Benchmark</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上；Bloomberg 2026-05-14\">9.5%</span>（B 類）；IPO 後約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上；Bloomberg 2026-05-14\">8.1%</span></td></tr><tr><td>3</td><td>Foundation Capital</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\">8.3%</span>（B 類）；IPO 後約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\">7%</span></td></tr><tr><td>4</td><td>Eclipse</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\">7.3%</span>（B 類）；IPO 後約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\">6.2%</span></td></tr><tr><td>5</td><td>Alpha Wave</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\">6.5%</span>（B 類）</td></tr></tbody></table></div><ul><li>口徑：招股說明書揭露的 5% 以上股東（IPO 前、B 類普通股），只有五家；13F 前十大股東本專案未建立。</li></ul>",
-    "近期重大事件": "<ul><li>2026-11-12｜公布 3Q26 財報（4Q26 核心營收指引 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E42\">0.31</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E42\">0.33B</span>）｜檢驗 4Q26 與 2027「營收三倍」說法</li><li>2026-11-09｜IPO 鎖定期最後解禁｜早期股東可出售，股價 11 月初自約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：equibles、stockanalysis，2026-11\">110</span> 跌至約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：equibles、stockanalysis，2026-11\">82</span></li><li>2026-08-12｜2Q26 財報：FY2026 營收指引上修至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">0.880</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">0.890B</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">25.4B</span>；AWS Bedrock 合作</li><li>2026-05-14｜Nasdaq 上市，發行價 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">185</span>、募資約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">5.55B</span>，首日收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">311.07</span></li><li>2026-01｜OpenAI 合作擴大並提供營運資金貸款（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io 轉述 10-Q\">1.0B</span>，年利率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io 轉述 10-Q\">6%</span>）</li></ul>",
-    "需要觀察的事項": "<ul><li>平均計費 MW 上線速度｜模型最敏感變數之一（MW ×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Sens!J5\">0.8</span> 時情境 B 加權價值約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Sens!J5\">20%</span>）｜2026-11-12 財報、每季</li><li>每 MW 年營收（OpenAI 合約單價與期間）｜以五年計時情境 B 加權價值約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Sens!J7\">38%</span>｜合約條款原文待複核</li><li>每 MW 資本支出與現金消耗｜DCF 只有約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!B23\">33 美元</span>，主因擴建期自由現金流為負｜每季資本支出與租約揭露</li><li>客戶集中（OpenAI、UAE 客戶）｜任一客戶延後即影響 2027 營收｜每季 10-Q 客戶占比</li><li>與 Tokenomics 的持有成本差距｜合約單價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Recon!A15\">7.6</span> 低於 Tokenomics 隱含持有成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Recon!A15\">12.2</span>，已送算力收支｜Tokenomics 下一版</li></ul>",
-    "來源": "<ol><li>本專案：`cbrs/README.md`；`cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261121_NVIDIA個股模型_v0.3.14.xlsx`（Units）；`amd/dist/20261121_AMD模型_v0.4.9.xlsx`（Recon）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm\" target=\"_blank\" rel=\"noopener\">Cerebras 2Q26 財報新聞稿（8-K）</a>（2026-08-12）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026029503/cerebras-sx1amay2026.htm\" target=\"_blank\" rel=\"noopener\">Cerebras S-1/A（管理層）</a>（2026-05）</li><li><a href=\"https://sec-api.io/insights/cerebras-cbrs-first-public-quarters\" target=\"_blank\" rel=\"noopener\">sec-api.io：Cerebras 上市後首兩季 10-Q 摘錄</a>（2026-08）</li><li><a href=\"https://futurumgroup.com/insights/cerebras-s-1-teardown-is-the-23b-wafer-scale-ipo-the-end-of-gpu-homogeneity/\" target=\"_blank\" rel=\"noopener\">Futurum：Cerebras S-1 拆解</a>（2026-04-22）</li><li><a href=\"https://www.bloomberg.com/news/articles/2026-05-14/benchmark-eclipse-reap-billions-in-returns-from-cerebras-ipo\" target=\"_blank\" rel=\"noopener\">Bloomberg：Benchmark、Eclipse 自 Cerebras IPO 獲利</a>（2026-05-14）</li><li><a href=\"https://aifundingtracker.com/who-owns-cerebras/\" target=\"_blank\" rel=\"noopener\">aifundingtracker：Who Owns Cerebras</a>（2026-05）</li><li><a href=\"https://siliconangle.com/?p=754850\" target=\"_blank\" rel=\"noopener\">SiliconANGLE：Cerebras IPO 定價 185 美元</a>（2026-05-13）</li></ol>"
+    "近期重大事件": "<ul><li>2026-11-12｜公布 3Q26 財報（4Q26 核心營收指引 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E42\">0.31</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E42\">0.33B</span>）｜檢驗 4Q26 與 2027「營收三倍」說法</li><li>2026-11-09｜IPO 鎖定期最後解禁｜早期股東可出售，股價 11 月初自約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：equibles、stockanalysis，2026-11\">110</span> 跌至約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：equibles、stockanalysis，2026-11\">82</span></li><li>2026-08-12｜2Q26 財報：FY2026 營收指引上修至 US$<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">0.880</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">0.890B</span>；RPO US$<span class=\"sv\" tabindex=\"0\" data-src=\"Verified：8-K\">25.4B</span>；AWS Bedrock 合作</li><li>2026-05-14｜Nasdaq 上市，發行價 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">185</span>、募資約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">5.55B</span>，首日收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：媒體，2026-05-14\">311.07</span></li><li>2026-01｜OpenAI 合作擴大並提供營運資金貸款（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io 轉述 10-Q\">1.0B</span>，年利率 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api.io 轉述 10-Q\">6%</span>）</li></ul>",
+    "需要觀察的事項": "<ul><li>平均計費 MW 上線速度｜模型最敏感變數之一（MW ×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Sens!J5\">0.8</span> 時情境 B 加權價值約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Sens!J5\">20%</span>）｜2026-11-12 財報、每季</li><li>每 MW 年營收（OpenAI 合約單價與期間）｜以五年計時情境 B 加權價值約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Sens!J7\">36%</span>｜合約條款原文待複核</li><li>每 MW 資本支出與現金消耗｜DCF 只有約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!B23\">33 美元</span>，主因擴建期自由現金流為負｜每季資本支出與租約揭露</li><li>客戶集中（OpenAI、UAE 客戶）｜任一客戶延後即影響 2027 營收｜每季 10-Q 客戶占比</li><li>與 Tokenomics 的持有成本差距｜合約單價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Recon!A15\">7.6</span> 低於 Tokenomics 隱含持有成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Recon!A15\">12.2</span>，已送算力收支｜Tokenomics 下一版</li></ul>",
+    "來源": "<ol><li>本專案：`cbrs/README.md`；`cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261121_NVIDIA個股模型_v0.3.14.xlsx`（Units）；`amd/dist/20261121_AMD模型_v0.4.9.xlsx`（Recon）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm\" target=\"_blank\" rel=\"noopener\">Cerebras 2Q26 財報新聞稿（8-K）</a>（2026-08-12）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/0002021728/000162828026029503/cerebras-sx1amay2026.htm\" target=\"_blank\" rel=\"noopener\">Cerebras S-1/A（管理層）</a>（2026-05）</li><li><a href=\"https://sec-api.io/insights/cerebras-cbrs-first-public-quarters\" target=\"_blank\" rel=\"noopener\">sec-api.io：Cerebras 上市後首兩季 10-Q 摘錄</a>（2026-08）</li><li><a href=\"https://futurumgroup.com/insights/cerebras-s-1-teardown-is-the-23b-wafer-scale-ipo-the-end-of-gpu-homogeneity/\" target=\"_blank\" rel=\"noopener\">Futurum：Cerebras S-1 拆解</a>（2026-04-22）</li><li><a href=\"https://www.bloomberg.com/news/articles/2026-05-14/benchmark-eclipse-reap-billions-in-returns-from-cerebras-ipo\" target=\"_blank\" rel=\"noopener\">Bloomberg：Benchmark、Eclipse 自 Cerebras IPO 獲利</a>（2026-05-14）</li><li><a href=\"https://aifundingtracker.com/who-owns-cerebras/\" target=\"_blank\" rel=\"noopener\">aifundingtracker：Who Owns Cerebras</a>（2026-05）</li><li><a href=\"https://siliconangle.com/?p=754850\" target=\"_blank\" rel=\"noopener\">SiliconANGLE：Cerebras IPO 定價 185 美元</a>（2026-05-13）</li></ol>"
    },
    "notes": {
     "基本資料": [
      "外部・未經本專案檢核",
      "外部・未經本專案檢核：S-1",
      "本專案：cbrs/README.md",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx README!A3"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx README!A3"
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!B5、Q!A19",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!A50、Q!A51",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E81"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!B5、Q!A19",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!A50、Q!A51",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E81"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E6、Q!E7，占比為換算",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E5，換算",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C7、In!E45",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!D18、Q!D19、Q!E18、Q!E19",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E46、In!E47"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E6、Q!E7，占比為換算",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E5，換算",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C7、In!E45",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!D18、Q!D19、Q!E18、Q!E19",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E46、In!E47"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx PL!D44",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx PL!D44",
      "外部・未經本專案檢核",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E78、In!E79",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!B32、Recon!A16"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E78、In!E79",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!B32、Recon!A16"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核：S-1/A，2026-05",
      "外部・未經本專案檢核：S-1「Involvement in Certain Legal Proceedings」經二手轉述",
-     "外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!E35、Q!E36"
+     "外部・未經本專案檢核：媒體報導 2026-05-14；本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!E35、Q!E36"
     ],
     "同業與競爭態勢": [
      "本專案：20261125_NVIDIA個股模型_v0.3.16.xlsx Units!D32",
      "本專案：20261121_AMD模型_v0.4.9.xlsx Recon!C27",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!A28:A31",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!A28:A31",
      "本專案：coreweave、nebius 模型",
      "外部・未經本專案檢核",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!E32"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!E32"
     ],
     "主要客戶": [
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Q!C50、Q!C51、Q!E50、Q!E51、Q!E52",
      "外部・未經本專案檢核：S-1 經 Futurum、sec-api.io 轉述，2026-04～08",
      "外部・未經本專案檢核：sec-api.io，2026-08",
      "外部・未經本專案檢核：aifundingtracker，2026-05",
@@ -10968,17 +10968,17 @@
      "外部・未經本專案檢核：同上"
     ],
     "近期重大事件": [
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx In!E42",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx In!E42",
      "外部・未經本專案檢核：equibles、stockanalysis，2026-11",
      "Verified：8-K",
      "外部・未經本專案檢核：媒體，2026-05-14",
      "外部・未經本專案檢核：sec-api.io 轉述 10-Q"
     ],
     "需要觀察的事項": [
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Sens!J5",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Sens!J7",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Val!B23",
-     "本專案：20261121_Cerebras個股模型_v0.1.5.xlsx Recon!A15"
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Sens!J5",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Sens!J7",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Val!B23",
+     "本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Recon!A15"
     ]
    },
    "missing": []
@@ -13381,11 +13381,11 @@
   },
   "CBRS": {
    "folder": "cbrs",
-   "file": "20261121_Cerebras個股模型_v0.1.5.html",
+   "file": "20261206_Cerebras個股模型_v0.1.6.html",
    "title": "Cerebras個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.1.5",
-   "xlsx": "20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.1.6",
+   "xlsx": "20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "000660": {
    "folder": "skhynix",
@@ -13765,11 +13765,11 @@
   },
   "ASML": {
    "folder": "asml",
-   "file": "20261121_ASML個股模型_v0.3.7.html",
+   "file": "20261206_ASML個股模型_v0.3.8.html",
    "title": "ASML個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.3.7",
-   "xlsx": "20261121_ASML個股模型_v0.3.7.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.3.8",
+   "xlsx": "20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "AMAT": {
    "folder": "amat",
@@ -13813,11 +13813,11 @@
   },
   "BESI": {
    "folder": "besi",
-   "file": "20261121_BESI模型_v0.2.6.html",
+   "file": "20261206_BESI模型_v0.2.7.html",
    "title": "BESI模型",
-   "date": "2026-11-21",
-   "ver": "v0.2.6",
-   "xlsx": "20261121_BESI模型_v0.2.6.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.2.7",
+   "xlsx": "20261206_BESI模型_v0.2.7.xlsx"
   },
   "6315": {
    "folder": "towa",
@@ -13909,11 +13909,11 @@
   },
   "ARM": {
    "folder": "arm",
-   "file": "20261121_Arm個股模型_v0.3.7.html",
+   "file": "20261206_Arm個股模型_v0.3.8.html",
    "title": "Arm個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.3.7",
-   "xlsx": "20261121_Arm個股模型_v0.3.7.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.3.8",
+   "xlsx": "20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "3711": {
    "folder": "ase",
