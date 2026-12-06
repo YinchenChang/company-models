@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.64",
-  "book": "20261205_AI算力地圖_資料_v0.6.64.xlsx",
+  "version": "v0.6.65",
+  "book": "20261205_AI算力地圖_資料_v0.6.65.xlsx",
   "tk_file": "20261105_Tokenomics_v22.0.xlsx",
   "tk_version": "v22.0",
   "tk_commit": "79f6b30",
-  "cm_commit": "ed941ea",
+  "cm_commit": "ad1f2a3",
   "built": "2026-12-05",
   "price_date": "上市公司一律用 2026-12-04 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-11-20）、2383（2026-11-20）、3037（2026-11-20）、ASML（2026-12-03）、Anthropic（2026-11-20）、BESI（2026-12-03）、WYFI（2026-11-20） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-04",
@@ -3627,33 +3627,33 @@
    "last": 537,
    "last_date": "2026-11-20",
    "status": "3Q26 已滾入；模型現價為 11-20 收盤（px1120）",
-   "mup": -0.30129738260487704,
+   "mup": -0.31214785047174676,
    "mtier": "放空",
-   "center": 375.203305541181,
-   "bear": 181.010916645914,
-   "cu": -0.301297382604877,
-   "bu": -0.662921942931259,
+   "center": 369.376604296672,
+   "bear": 175.627790972546,
+   "cu": -0.312147850471747,
+   "bu": -0.672946385525985,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "unimicron",
-   "mfile": "20261121_欣興個股模型_v0.4.6.html",
+   "mfile": "20261206_欣興個股模型_v0.4.7.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 671.194185388667,
-   "gmin": 27.5740014573779,
-   "gsrc": "[Derived] unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx PL!D13…PL!J41",
+   "gsum": 665.481061800345,
+   "gmin": 27.2654644232832,
+   "gsrc": "[Derived] unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx PL!D13…PL!J41",
    "alt": null,
    "altlbl": "",
-   "pe28": "17.3 ／ 27.4 ／ 31.9",
-   "note": "DCF 目標價 221.2（Val!B24）；Comparable 目標價（未調整，不進加權）596.5（Val!B40）、相對倍數調整後（進加權）529.2（Val!B154）；市場共識目標價 1,317.4（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 181.0～340.3",
-   "c1src": "unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx Val!B39",
+   "pe28": "17.4 ／ 27.8 ／ 32.4",
+   "note": "DCF 目標價 215.2（Val!B24）；Comparable 目標價（未調整，不進加權）590.0（Val!B40）、相對倍數調整後（進加權）523.5（Val!B154）；市場共識目標價 1,317.4（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 175.6～333.2",
+   "c1src": "unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx Val!B39",
    "c2src": "",
-   "b1src": "unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx Val!D21",
+   "b1src": "unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx Val!D21",
    "b2src": "",
    "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -30.1%（unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx Val!B42）、模型日投資建議 放空（unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx Val!B134）"
+   "recsrc": "上檔空間＝模型加權目標價 unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -31.2%（unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx Val!B42）、模型日投資建議 放空（unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx Val!B134）"
   },
   {
    "tk": "8046",
@@ -3673,33 +3673,33 @@
    "last": 750,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": -0.00606172285759865,
+   "mup": -0.004803099447873271,
    "mtier": "中立",
-   "center": 745.453707856801,
-   "bear": 178.586534824851,
-   "cu": -0.00606172285759865,
-   "bu": -0.761884620233532,
+   "center": 746.397675414095,
+   "bear": 180.474469939439,
+   "cu": -0.00480309944787327,
+   "bu": -0.759367373414081,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "nanya_pcb",
-   "mfile": "20261121_南電個股模型_v0.3.7.html",
+   "mfile": "20261206_南電個股模型_v0.3.8.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
    "gsum": 344.038934721849,
    "gmin": 11.1101650330555,
-   "gsrc": "[Derived] nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx PL!D13…PL!J41",
+   "gsrc": "[Derived] nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx PL!D13…PL!J41",
    "alt": null,
    "altlbl": "",
    "pe28": "21.4 ／ 28.3 ／ 33.1",
-   "note": "DCF 目標價 252.8（Val!B24）；Comparable 目標價（未調整，不進加權）747.3（Val!B40）、相對倍數調整後（進加權）1,238.1（Val!B154）；市場共識目標價 1,651.3（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 178.6～371.7",
-   "c1src": "nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx Val!B39",
+   "note": "DCF 目標價 254.7（Val!B24）；Comparable 目標價（未調整，不進加權）747.3（Val!B40）、相對倍數調整後（進加權）1,238.1（Val!B154）；市場共識目標價 1,651.3（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 180.5～373.6",
+   "c1src": "nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx Val!B39",
    "c2src": "",
-   "b1src": "nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx Val!D21",
+   "b1src": "nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx Val!D21",
    "b2src": "",
    "tier6": "0%～−25%",
-   "recsrc": "上檔空間＝模型加權目標價 nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -0.6%（nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx Val!B42）、模型日投資建議 中立（nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx Val!B134）"
+   "recsrc": "上檔空間＝模型加權目標價 nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -0.5%（nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx Val!B42）、模型日投資建議 中立（nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx Val!B134）"
   },
   {
    "tk": "2368",
@@ -3719,33 +3719,33 @@
    "last": 868,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": 0.3690111798446314,
+   "mup": 0.3666157659711522,
    "mtier": "買進",
-   "center": 1188.30170410514,
-   "bear": 365.278827145005,
-   "cu": 0.369011179844631,
-   "bu": -0.579171858127874,
+   "center": 1186.22248486296,
+   "bear": 361.120510734591,
+   "cu": 0.366615765971152,
+   "bu": -0.583962545236646,
    "tier": "買進",
    "vtier": "買進",
    "mfolder": "gce",
-   "mfile": "20261121_金像電個股模型_v0.3.7.html",
+   "mfile": "20261206_金像電個股模型_v0.3.8.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
    "gsum": 744.531978154666,
    "gmin": 20.5576615587638,
-   "gsrc": "[Derived] gce/dist/20261121_金像電個股模型_v0.3.7.xlsx PL!D12…PL!J38",
+   "gsrc": "[Derived] gce/dist/20261206_金像電個股模型_v0.3.8.xlsx PL!D12…PL!J38",
    "alt": null,
    "altlbl": "",
    "pe28": "9.7 ／ 11.9 ／ 18.9",
-   "note": "DCF 目標價 682.6（Val!B24）；Comparable 目標價（未調整，不進加權）1,004.6（Val!B41）、相對倍數調整後（進加權）1,694.0（Val!B139）；市場共識目標價 1,554.0（Val!B42，外部、僅供對照）；價格帶 C～A 情境 DCF 365.3～1,095.6；兩讀數評等不同（對帳中，三層基準協調規則 C4；模型日價）：現行基準讀數 買進（目標價 1,188.3）、另一側讀數 中立（目標價 1,069.9，Coord!C11）",
-   "c1src": "gce/dist/20261121_金像電個股模型_v0.3.7.xlsx Val!B40",
+   "note": "DCF 目標價 678.4（Val!B24）；Comparable 目標價（未調整，不進加權）1,004.6（Val!B41）、相對倍數調整後（進加權）1,694.0（Val!B139）；市場共識目標價 1,554.0（Val!B42，外部、僅供對照）；價格帶 C～A 情境 DCF 361.1～1,091.5；兩讀數評等不同（對帳中，三層基準協調規則 C4；模型日價）：現行基準讀數 買進（目標價 1,186.2）、另一側讀數 中立（目標價 1,067.8，Coord!C11）",
+   "c1src": "gce/dist/20261206_金像電個股模型_v0.3.8.xlsx Val!B40",
    "c2src": "",
-   "b1src": "gce/dist/20261121_金像電個股模型_v0.3.7.xlsx Val!D21",
+   "b1src": "gce/dist/20261206_金像電個股模型_v0.3.8.xlsx Val!D21",
    "b2src": "",
    "tier6": "25%–50%",
-   "recsrc": "上檔空間＝模型加權目標價 gce/dist/20261121_金像電個股模型_v0.3.7.xlsx Val!B40 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +36.9%（gce/dist/20261121_金像電個股模型_v0.3.7.xlsx Val!B43）、模型日投資建議 買進（gce/dist/20261121_金像電個股模型_v0.3.7.xlsx Val!B119）"
+   "recsrc": "上檔空間＝模型加權目標價 gce/dist/20261206_金像電個股模型_v0.3.8.xlsx Val!B40 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +36.7%（gce/dist/20261206_金像電個股模型_v0.3.8.xlsx Val!B43）、模型日投資建議 買進（gce/dist/20261206_金像電個股模型_v0.3.8.xlsx Val!B119）"
   },
   {
    "tk": "3189",
@@ -3765,33 +3765,33 @@
    "last": 577,
    "last_date": "2026-12-04",
    "status": "",
-   "mup": 0.004059085048343292,
+   "mup": -0.02447309708146106,
    "mtier": "中立",
-   "center": 579.342092072894,
-   "bear": 229.585403568452,
-   "cu": 0.00405908504834329,
-   "bu": -0.602105019812042,
+   "center": 562.879022983997,
+   "bear": 210.345918769159,
+   "cu": -0.0244730970814611,
+   "bu": -0.635449014264889,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "kinsus",
-   "mfile": "20261121_景碩個股模型_v0.4.6.html",
+   "mfile": "20261206_景碩個股模型_v0.4.7.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
    "gsum": 324.290445443047,
    "gmin": 7.08158217050778,
-   "gsrc": "[Derived] kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx PL!D13…PL!J41",
+   "gsrc": "[Derived] kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx PL!D13…PL!J41",
    "alt": null,
    "altlbl": "",
-   "pe28": "16.5 ／ 18.6 ／ 21.2",
-   "note": "DCF 目標價 323.8（Val!B24）；Comparable 目標價（未調整，不進加權）740.8（Val!B40）、相對倍數調整後（進加權）834.9（Val!B154）；市場共識目標價 1,092.2（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 229.6～441.5",
-   "c1src": "kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx Val!B39",
+   "pe28": "16.7 ／ 18.9 ／ 21.5",
+   "note": "DCF 目標價 303.3（Val!B24）；Comparable 目標價（未調整，不進加權）729.8（Val!B40）、相對倍數調整後（進加權）822.4（Val!B154）；市場共識目標價 1,092.2（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 210.3～419.5",
+   "c1src": "kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx Val!B39",
    "c2src": "",
-   "b1src": "kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx Val!D21",
+   "b1src": "kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx Val!D21",
    "b2src": "",
-   "tier6": "0%–25%",
-   "recsrc": "上檔空間＝模型加權目標價 kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +0.4%（kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx Val!B42）、模型日投資建議 中立（kinsus/dist/20261121_景碩個股模型_v0.4.6.xlsx Val!B49）"
+   "tier6": "0%～−25%",
+   "recsrc": "上檔空間＝模型加權目標價 kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -2.4%（kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx Val!B42）、模型日投資建議 中立（kinsus/dist/20261206_景碩個股模型_v0.4.7.xlsx Val!B49）"
   },
   {
    "tk": "2802",
@@ -7274,55 +7274,55 @@
     "fiscal_year_end": "12 月底",
     "asof": "2026-10-25"
    },
-   "oneliner": "雲端伺服器 PCB 主要廠：做 ASIC 伺服器主板（Trainium、TPU）與 800G 交換器板，AI 營收受自己的擴產速度限制，2026–29 年在台灣、中國、泰國同步蓋廠<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：gce/README.md 開頭、核心問題；20261121_金像電個股模型_v0.3.7.xlsx In!H34\" aria-label=\"出處\">ⓘ</sup>。",
+   "oneliner": "雲端伺服器 PCB 主要廠：做 ASIC 伺服器主板（Trainium、TPU）與 800G 交換器板，AI 營收受自己的擴產速度限制，2026–29 年在台灣、中國、泰國同步蓋廠<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：gce/README.md 開頭、核心問題；20261206_金像電個股模型_v0.3.8.xlsx In!H34\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>主力是高層數 PCB（印刷電路板）：把晶片、記憶體、連接器連起來的多層線路板；AI 伺服器主板、加速器板與交換器板層數多、材料等級高，單價比一般伺服器板高<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶組合偏雲端業者自研 ASIC 與交換器，而不是 NVIDIA GPU 的中板、背板；本模型只算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E34、H34\">50%</span> 參與 NVIDIA 中板／背板（Assumed）。</li><li>每 GW 可參與的 AI 高速 PCB 金額沿用勝宏模型的口徑：2026 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C9、D9；gce/README.md 開頭\">425M</span>、2027 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C9、D9；gce/README.md 開頭\">632M</span>。</li><li>非 AI：一般伺服器、網通、筆電、其他<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!I18\" aria-label=\"出處\">ⓘ</sup>。</li><li>生產基地：台灣（含中壢新廠）、蘇州、常熟、泰國；蘇州二廠、泰國二廠 2027 年下半年量產<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43、I43，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>伺服器（一般＋AI）</td><td>伺服器主板、加速器板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I47\">80%</span></td><td>3Q25（公司法說）</td></tr><tr><td>網通</td><td>交換器板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I47\">10%</span></td><td>3Q25</td></tr><tr><td>筆電</td><td>筆電板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I47\">7%</span></td><td>3Q25</td></tr><tr><td>其他</td><td>—</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I47\">3%</span></td><td>3Q25</td></tr><tr><td>AI 相關（跨部門）</td><td>AI 伺服器 GPU／ASIC 主板、800G 交換器</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E47、Q!B25，Interested-party／Derived\">30%</span>（FY2025，媒體轉述）→ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E47、Q!B25，Interested-party／Derived\">52%</span>（FY2026，模型反推）</td><td>FY2025／FY2026</td></tr></tbody></table></div><ul><li>分產品營收與毛利率公司未揭露，本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：gce/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>分析師稱 2Q26 伺服器約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I48，Interested-party\">78%</span>、AI 相關約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I48，Interested-party\">40</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I48，Interested-party\">50%</span>。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!B6、C6、B9、C9\">32.8%</span> → 1H26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!B6、C6、B9、C9\">34.7%</span>；營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!B6、C6、B9、C9\">23.4%</span> → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!B6、C6、B9、C9\">26.6%</span>。</li></ul>",
-    "市場定位與產業位置": "<ul><li>本專案以 FY2026 AI 相關營收校準出金像電在「可參與 AI 高速 PCB 市場」的有效份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C13、In!E114，Derived\">17.2%</span>（勝宏同口徑為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C13、In!E114，Derived\">23.2%</span>）。</li><li>本專案推算：每部署 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C16、E16\">1 GW</span>，金像電 AI 營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C16、E16\">73M</span>、2028 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C16、E16\">103M</span>（情境 B）。</li><li>產能是瓶頸：模型 2027 年需求面為產能上限的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!D19、D17:F17\">1.24 倍</span>；產值產能指數 2027／2028／2029 ＝ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!D19、D17:F17\">1.45</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!D19、D17:F17\">1.90</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!D19、D17:F17\">2.30</span>（Assumed）。</li><li>擴產投資：2026 年資本支出約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party\">190 億</span>（2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party\">50</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party\">60 億</span>）；台灣下半年產能較去年增約五成、泰國產能年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party\">6 倍</span>。</li><li>設計變更風險：ASIC 主板由高層數板改為 HDI＋HLC 混壓（Trainium4、TPU 新世代），公司以 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H36，Interested-party\">3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H36，Interested-party\">4</span> 階 HDI 混壓因應。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼總經理</td><td>楊承澤</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>發言人</td><td>楊承蓉</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的資本配置事實：2025 年發行逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I85、H87、H81\">90 億</span>元無擔保可轉債（轉換價未找到）；2026-09 Amazon 私募入股（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I85、H87、H81\">185.6 萬</span>股）。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>勝宏科技</td><td>AI 高速 PCB</td><td>有效份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E114\">23.2%</span>（勝宏模型 2026）</td></tr><tr><td>健鼎</td><td>伺服器 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>TTM</td><td>伺服器、網通 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>沪电股份</td><td>AI 伺服器、交換器 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>華通</td><td>PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>其他廠商合計占可參與市場 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C20，Derived\">8.2B</span>（市場 − 金像電，模型殘差）。</li><li>本專案情境 B 假設份額相對 2026 年在 2028、2029 年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261121_金像電個股模型_v0.3.7.xlsx In!E37、E38、D37、D38\">0.95</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261121_金像電個股模型_v0.3.7.xlsx In!E37、E38、D37、D38\">0.90</span>；情境 C 低到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261121_金像電個股模型_v0.3.7.xlsx In!E37、E38、D37、D38\">0.75</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261121_金像電個股模型_v0.3.7.xlsx In!E37、E38、D37、D38\">0.70</span>。</li><li>每 GW PCB 金額的口徑在勝宏、台光電兩模型間不一致，詳見勝宏檔案<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：victory_giant/README.md 結果\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "公司在做什麼": "<ul><li>主力是高層數 PCB（印刷電路板）：把晶片、記憶體、連接器連起來的多層線路板；AI 伺服器主板、加速器板與交換器板層數多、材料等級高，單價比一般伺服器板高<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶組合偏雲端業者自研 ASIC 與交換器，而不是 NVIDIA GPU 的中板、背板；本模型只算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E34、H34\">50%</span> 參與 NVIDIA 中板／背板（Assumed）。</li><li>每 GW 可參與的 AI 高速 PCB 金額沿用勝宏模型的口徑：2026 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C9、D9；gce/README.md 開頭\">425M</span>、2027 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C9、D9；gce/README.md 開頭\">632M</span>。</li><li>非 AI：一般伺服器、網通、筆電、其他<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!I18\" aria-label=\"出處\">ⓘ</sup>。</li><li>生產基地：台灣（含中壢新廠）、蘇州、常熟、泰國；蘇州二廠、泰國二廠 2027 年下半年量產<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43、I43，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>伺服器（一般＋AI）</td><td>伺服器主板、加速器板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I47\">80%</span></td><td>3Q25（公司法說）</td></tr><tr><td>網通</td><td>交換器板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I47\">10%</span></td><td>3Q25</td></tr><tr><td>筆電</td><td>筆電板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I47\">7%</span></td><td>3Q25</td></tr><tr><td>其他</td><td>—</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I47\">3%</span></td><td>3Q25</td></tr><tr><td>AI 相關（跨部門）</td><td>AI 伺服器 GPU／ASIC 主板、800G 交換器</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E47、Q!B25，Interested-party／Derived\">30%</span>（FY2025，媒體轉述）→ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E47、Q!B25，Interested-party／Derived\">52%</span>（FY2026，模型反推）</td><td>FY2025／FY2026</td></tr></tbody></table></div><ul><li>分產品營收與毛利率公司未揭露，本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：gce/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>分析師稱 2Q26 伺服器約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I48，Interested-party\">78%</span>、AI 相關約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I48，Interested-party\">40</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I48，Interested-party\">50%</span>。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!B6、C6、B9、C9\">32.8%</span> → 1H26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!B6、C6、B9、C9\">34.7%</span>；營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!B6、C6、B9、C9\">23.4%</span> → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!B6、C6、B9、C9\">26.6%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案以 FY2026 AI 相關營收校準出金像電在「可參與 AI 高速 PCB 市場」的有效份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C13、In!E114，Derived\">17.2%</span>（勝宏同口徑為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C13、In!E114，Derived\">23.2%</span>）。</li><li>本專案推算：每部署 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C16、E16\">1 GW</span>，金像電 AI 營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C16、E16\">73M</span>、2028 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C16、E16\">103M</span>（情境 B）。</li><li>產能是瓶頸：模型 2027 年需求面為產能上限的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!D19、D17:F17\">1.24 倍</span>；產值產能指數 2027／2028／2029 ＝ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!D19、D17:F17\">1.45</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!D19、D17:F17\">1.90</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!D19、D17:F17\">2.30</span>（Assumed）。</li><li>擴產投資：2026 年資本支出約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party\">190 億</span>（2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party\">50</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party\">60 億</span>）；台灣下半年產能較去年增約五成、泰國產能年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party\">5</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party\">6 倍</span>。</li><li>設計變更風險：ASIC 主板由高層數板改為 HDI＋HLC 混壓（Trainium4、TPU 新世代），公司以 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H36，Interested-party\">3</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H36，Interested-party\">4</span> 階 HDI 混壓因應。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼總經理</td><td>楊承澤</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>發言人</td><td>楊承蓉</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的資本配置事實：2025 年發行國內第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">3</span> 次無擔保可轉債 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">90 億</span>元（轉換價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">446.7 元</span>），已於 2026-08-20 前全數轉換或贖回；董事會 2026-08-27 決議發行第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">4</span> 次可轉債 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">60 億</span>元（時程未定）；2026-09 Amazon 私募入股（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81\">185.6 萬</span>股）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>勝宏科技</td><td>AI 高速 PCB</td><td>有效份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E114\">23.2%</span>（勝宏模型 2026）</td></tr><tr><td>健鼎</td><td>伺服器 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>TTM</td><td>伺服器、網通 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>沪电股份</td><td>AI 伺服器、交換器 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>華通</td><td>PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!A20\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>其他廠商合計占可參與市場 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C20，Derived\">8.2B</span>（市場 − 金像電，模型殘差）。</li><li>本專案情境 B 假設份額相對 2026 年在 2028、2029 年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261206_金像電個股模型_v0.3.8.xlsx In!E37、E38、D37、D38\">0.95</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261206_金像電個股模型_v0.3.8.xlsx In!E37、E38、D37、D38\">0.90</span>；情境 C 低到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261206_金像電個股模型_v0.3.8.xlsx In!E37、E38、D37、D38\">0.75</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 情境對照表；20261206_金像電個股模型_v0.3.8.xlsx In!E37、E38、D37、D38\">0.70</span>。</li><li>每 GW PCB 金額的口徑在勝宏、台光電兩模型間不一致，詳見勝宏檔案<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：victory_giant/README.md 結果\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "主要客戶": "<ul><li>年報「占營收 10% 以上客戶」：未找到。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知客戶：具名客戶未找到。僅知取得一家未具名北美大型 CSP 的多項專案訂單<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：MoneyWeekly 金像電，2026-08\" aria-label=\"出處\">ⓘ</sup>；其他搜尋（GB200、Google TPU、AWS、Cisco）未取得直接佐證。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Chang-Chih Yang（楊長志）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">24.3%</span></td></tr><tr><td>2</td><td>勞退新制</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">7.38%</span></td></tr><tr><td>3</td><td>JP Morgan Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">3.98%</span></td></tr><tr><td>4</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">3.78%</span></td></tr><tr><td>5</td><td>Chen-Tse Yang</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">3.5%</span></td></tr><tr><td>6</td><td>Vanguard Capital Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">2.83%</span></td></tr><tr><td>7</td><td>統一投信</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">2.77%</span></td></tr><tr><td>8</td><td>勞動基金</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">2.23%</span></td></tr><tr><td>9</td><td>嘉暉投資（Jiahui Investment）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">2.15%</span></td></tr><tr><td>10</td><td>中華郵政</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 2368 Ownership，約 2026/08/22\">2.08%</span></td></tr></tbody></table></div><ul><li>口徑：Simply Wall St，更新 2026/08/22；非年報原表。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-10-25｜估值頁參考價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H90\">1,115 元</span>（marketscreener 擷取）</li><li>2026-10-14｜3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I63、I76\">7</span>–9 月月營收合計約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I63、I76\">297.19 億</span>（後續財報單季為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I63、I76\">295.67 億</span>）；2Q26 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I63、I76\">26.43%</span></li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Coord!G75、G77；外部新聞：TechNews\">93.20 億</span>（月減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Coord!G75、G77；外部新聞：TechNews\">10.2%</span>）、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Coord!G75、G77；外部新聞：TechNews\">733.79 億</span></li><li>2026-09-29｜董事會確認 Amazon 私募入股（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、H81、I43；外部新聞：TechNews\">185.6 萬</span>股）；另通過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、H81、I43；外部新聞：TechNews\">79 億</span>元土地與資本支出</li><li>2026-09-04｜董事會通過中壢新廠投資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I43\">138 億</span>元</li><li>2026-08-11｜1H26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!C4、Q!I6、Q!C16、In!I79\">435.92 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!C4、Q!I6、Q!C16、In!I79\">34.72%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!C4、Q!I6、Q!C16、In!I79\">16.14</span>（另一來源寫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!C4、Q!I6、Q!C16、In!I79\">16.17</span>，差異未說明）</li></ul>",
-    "需要觀察的事項": "<ul><li>3Q26 財報與法說｜模型只納入 3Q 營收，毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 驅動因子；20261121_金像電個股模型_v0.3.7.xlsx In!E75、E74\">35%</span>、4Q 季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 驅動因子；20261121_金像電個股模型_v0.3.7.xlsx In!E75、E74\">8%</span> 為假設｜2026-11 上旬（stockanalysis 估 11-11）</li><li>擴產進度｜擴產延遲使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果、最大限制\">18.3%</span>，是最敏感變數；產值產能指數為 Assumed（公司未揭露產能）｜蘇州二廠、泰國二廠 2027 下半年量產</li><li>ASIC 主板設計變更與份額｜份額流失 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">10.7%</span>｜Trainium4、新世代 TPU 主板供應商名單</li><li>PCB 價格｜價格回落快 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">13.5%</span>、延續 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">13.8%</span>｜新廠 2027 下半年開出後報價</li><li>資本支出、折舊與可轉債稀釋｜模型未建資本支出與折舊，擴產期現金流偏高估；稀釋以股數年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 最大限制\">1%</span> 近似｜10 月營收（約 11-10）與 3Q 現金流量表</li></ul>",
-    "來源": "<ol><li>本專案：`gce/README.md`（v0.1，2026-10-25）；`gce/dist/20261121_金像電個股模型_v0.3.7.xlsx`（In、Q、Units 頁）</li><li>本專案：`victory_giant/README.md`（每 GW PCB 金額口徑）</li><li><a href=\"https://tw.stock.yahoo.com/quote/2368/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：金像電基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://finance.technews.tw/2026/09/29/golden-image-private-equity-funds-invest-nt1-589-billion-in-amazon/\" target=\"_blank\" rel=\"noopener\">TechNews：金像電 Amazon 私募</a>（2026-09-29）</li><li><a href=\"https://finance.technews.tw/2026/10/08/gce-2368-202609-financial-report/\" target=\"_blank\" rel=\"noopener\">TechNews：金像電 9 月營收 93.20 億</a>（2026-10-08）</li></ol>"
+    "近期重大事件": "<ul><li>2026-10-25｜估值頁參考價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H90\">1,115 元</span>（marketscreener 擷取）</li><li>2026-10-14｜3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I63、I76\">7</span>–9 月月營收合計約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I63、I76\">297.19 億</span>（後續財報單季為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I63、I76\">295.67 億</span>）；2Q26 營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I63、I76\">26.43%</span></li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Coord!G75、G77；外部新聞：TechNews\">93.20 億</span>（月減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Coord!G75、G77；外部新聞：TechNews\">10.2%</span>）、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Coord!G75、G77；外部新聞：TechNews\">733.79 億</span></li><li>2026-09-29｜董事會確認 Amazon 私募入股（約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、H81、I43；外部新聞：TechNews\">185.6 萬</span>股）；另通過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、H81、I43；外部新聞：TechNews\">79 億</span>元土地與資本支出</li><li>2026-09-04｜董事會通過中壢新廠投資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I43\">138 億</span>元</li><li>2026-08-11｜1H26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!C4、Q!I6、Q!C16、In!I79\">435.92 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!C4、Q!I6、Q!C16、In!I79\">34.72%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!C4、Q!I6、Q!C16、In!I79\">16.14</span>（另一來源寫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!C4、Q!I6、Q!C16、In!I79\">16.17</span>，差異未說明）</li></ul>",
+    "需要觀察的事項": "<ul><li>3Q26 財報與法說｜模型只納入 3Q 營收，毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 驅動因子；20261206_金像電個股模型_v0.3.8.xlsx In!E75、E74\">35%</span>、4Q 季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 驅動因子；20261206_金像電個股模型_v0.3.8.xlsx In!E75、E74\">8%</span> 為假設｜2026-11 上旬（stockanalysis 估 11-11）</li><li>擴產進度｜擴產延遲使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果、最大限制\">18.3%</span>，是最敏感變數；產值產能指數為 Assumed（公司未揭露產能）｜蘇州二廠、泰國二廠 2027 下半年量產</li><li>ASIC 主板設計變更與份額｜份額流失 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">10.7%</span>｜Trainium4、新世代 TPU 主板供應商名單</li><li>PCB 價格｜價格回落快 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">13.5%</span>、延續 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 結果\">13.8%</span>｜新廠 2027 下半年開出後報價</li><li>資本支出、折舊與可轉債稀釋｜模型未建資本支出與折舊，擴產期現金流偏高估；稀釋以股數年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：gce/README.md 最大限制\">1%</span> 近似｜10 月營收（約 11-10）與 3Q 現金流量表</li></ul>",
+    "來源": "<ol><li>本專案：`gce/README.md`（v0.1，2026-10-25）；`gce/dist/20261206_金像電個股模型_v0.3.8.xlsx`（In、Q、Units 頁）</li><li>本專案：`victory_giant/README.md`（每 GW PCB 金額口徑）</li><li><a href=\"https://tw.stock.yahoo.com/quote/2368/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：金像電基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://finance.technews.tw/2026/09/29/golden-image-private-equity-funds-invest-nt1-589-billion-in-amazon/\" target=\"_blank\" rel=\"noopener\">TechNews：金像電 Amazon 私募</a>（2026-09-29）</li><li><a href=\"https://finance.technews.tw/2026/10/08/gce-2368-202609-financial-report/\" target=\"_blank\" rel=\"noopener\">TechNews：金像電 9 月營收 93.20 億</a>（2026-10-08）</li></ol>"
    },
    "notes": {
     "基本資料": [
      "外部・未經本專案檢核",
-     "本專案：gce/README.md 開頭、核心問題；20261121_金像電個股模型_v0.3.7.xlsx In!H34"
+     "本專案：gce/README.md 開頭、核心問題；20261206_金像電個股模型_v0.3.8.xlsx In!H34"
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E34、H34",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C9、D9；gce/README.md 開頭",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!I18",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43、I43，Interested-party"
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E34、H34",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C9、D9；gce/README.md 開頭",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!I18",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43、I43，Interested-party"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I47",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E47、Q!B25，Interested-party／Derived",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I47",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E47、Q!B25，Interested-party／Derived",
      "本專案：gce/README.md 最大限制",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I48，Interested-party",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!B6、C6、B9、C9"
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I48，Interested-party",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!B6、C6、B9、C9"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C13、In!E114，Derived",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C16、E16",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!D19、D17:F17",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H43，Interested-party",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H36，Interested-party"
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C13、In!E114，Derived",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C16、E16",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!D19、D17:F17",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H43，Interested-party",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H36，Interested-party"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I85、H87、H81"
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I85、H87、H81"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!E114",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、Units!A20",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!A20",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Units!C20，Derived",
-     "本專案：gce/README.md 情境對照表；20261121_金像電個股模型_v0.3.7.xlsx In!E37、E38、D37、D38",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!E114",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、Units!A20",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!A20",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Units!C20，Derived",
+     "本專案：gce/README.md 情境對照表；20261206_金像電個股模型_v0.3.8.xlsx In!E37、E38、D37、D38",
      "本專案：victory_giant/README.md 結果"
     ],
     "主要客戶": [
@@ -7334,15 +7334,15 @@
      "外部・未經本專案檢核"
     ],
     "近期重大事件": [
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!H90",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I63、I76",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Coord!G75、G77；外部新聞：TechNews",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I36、H81、I43；外部新聞：TechNews",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx In!I43",
-     "本專案：20261121_金像電個股模型_v0.3.7.xlsx Q!C4、Q!I6、Q!C16、In!I79"
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!H90",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I63、I76",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Coord!G75、G77；外部新聞：TechNews",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I36、H81、I43；外部新聞：TechNews",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx In!I43",
+     "本專案：20261206_金像電個股模型_v0.3.8.xlsx Q!C4、Q!I6、Q!C16、In!I79"
     ],
     "需要觀察的事項": [
-     "本專案：gce/README.md 驅動因子；20261121_金像電個股模型_v0.3.7.xlsx In!E75、E74",
+     "本專案：gce/README.md 驅動因子；20261206_金像電個股模型_v0.3.8.xlsx In!E75、E74",
      "本專案：gce/README.md 結果、最大限制",
      "本專案：gce/README.md 結果",
      "本專案：gce/README.md 最大限制"
@@ -8169,63 +8169,63 @@
     "fiscal_year_end": "12 月底",
     "asof": "2026-10-25"
    },
-   "oneliner": "ABF 載板營收最大的廠商、NVIDIA 加速器載板的第二供應商（第一是 Ibiden）；另做 HDI、PCB、BT 載板，AI 資料中心占營收約六成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭；20261121_欣興個股模型_v0.4.6.xlsx Units!A19\" aria-label=\"出處\">ⓘ</sup>。",
+   "oneliner": "ABF 載板營收最大的廠商、NVIDIA 加速器載板的第二供應商（第一是 Ibiden）；另做 HDI、PCB、BT 載板，AI 資料中心占營收約六成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭；20261206_欣興個股模型_v0.4.7.xlsx Units!A19\" aria-label=\"出處\">ⓘ</sup>。",
    "sections": {
-    "公司在做什麼": "<ul><li>ABF 載板：晶片封裝最底下的多層線路板，把晶片上極細的接點轉接到主機板；AI 加速器、交換器晶片、伺服器 CPU 都要用<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。欣興的 AI 載板中，加速器載板約占三成，其餘是交換器、伺服器 CPU 與網通 ASIC 載板（公司未揭露，模型以殘差估）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!A19\" aria-label=\"出處\">ⓘ</sup>。</li><li>BT 載板：多用於記憶體與手機<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I71\" aria-label=\"出處\">ⓘ</sup>。</li><li>HDI 與 PCB：高密度電路板與一般電路板，AI 伺服器加速器板、交換器板占比上升<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H72、B82\" aria-label=\"出處\">ⓘ</sup>。</li><li>另有軟板<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!B86\" aria-label=\"出處\">ⓘ</sup>。</li><li>擴產：光復一廠三期 2026 下半年、光復二廠 2027、楊梅二廠 2028、楊梅三廠 2029；光復二廠、楊梅二廠由客戶全額預付<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H76、I60，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>ABF 載板</td><td>AI 加速器、交換器、CPU、PC 用高階載板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H68，Interested-party\">52%</span></td><td>2Q26</td></tr><tr><td>HDI</td><td>高密度電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H70\">22%</span></td><td>2Q26</td></tr><tr><td>BT 載板</td><td>記憶體、手機用載板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H69\">9%</span></td><td>2Q26</td></tr><tr><td>PCB</td><td>一般電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H70\">9%</span></td><td>2Q26</td></tr><tr><td>軟板</td><td>可彎折電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭\">2%</span></td><td>2Q26</td></tr><tr><td>合計</td><td></td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Derived＝上列各項合計\">94%</span>（其餘本專案未建立）</td><td>2Q26</td></tr></tbody></table></div><ul><li>模型 FY2026 全年組合：ABF <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">53%</span>、BT <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">9%</span>、HDI＋PCB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">31%</span>、軟板與其他 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">7%</span>。</li><li>AI 資料中心占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭\">61%</span>（2Q26）；載板 AI 占比上半年逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72\">60%</span>、下半年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72\">70%</span>，PCB 上半年逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72\">60%</span>、下半年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72\">65</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72\">70%</span>（公司說法）。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!B6、C6、D6\">13.9%</span> → 1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!B6、C6、D6\">18.0%</span> → 2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!B6、C6、D6\">24.8%</span>。2Q26 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D9、J9\">8.45</span> 含業外收入約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D9、J9\">89 億</span>（一次性項目淨額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D9、J9\">84 億</span>，主要為金融資產評價利益）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>NVIDIA 加速器載板份額：市場分析稱欣興約占 Blackwell 載板 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>、2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span> 顆數；本模型 2026 年取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">25%</span>（Assumed，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">20</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>），2029 年升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>。Ibiden 比對檔同樣記為欣興約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_Ibiden_20261024.md I6a\">30%</span>。</li><li>非 NVIDIA（TPU、Trainium 等）加速器載板份額，本模型取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E63、H63\">30%</span>（Assumed，量化來源未找到）。</li><li>本專案推算：每顆 NVIDIA 加速器的欣興載板營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C13、C17，Derived\">54</span>；每 GW 欣興 AI 載板營收約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C13、C17，Derived\">112M</span>。</li><li>產能吃緊：ABF 稼動率逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I76、H76，Interested-party\">90%</span>；ABF 產能 2026 年增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I76、H76，Interested-party\">40%</span>、2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I76、H76，Interested-party\">30</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I76、H76，Interested-party\">40%</span>（本土法人）。</li><li>資本密集：2026 年資本支出預算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E99、H99、E100，Interested-party\">537 億</span>（由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E99、H99、E100，Interested-party\">340 億</span>上修）、2026 年折舊約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E99、H99、E100，Interested-party\">208 億</span>。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>簡山傑</td><td>2026（2026-02-24 公告接替退休的曾子章；生效日本專案未建立）</td><td>聯電共同總經理<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理</td><td>馬光華、蘭庭</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>發言人</td><td>鍾明峰</td><td>本專案未建立</td><td>財務處資深副總經理<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的資本配置事實：2026-07 發行 GDR <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I116、I103、H107、E116\">5,000 萬</span>單位（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I116、I103、H107、E116\">14 億</span>）；有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I116、I103、H107、E116\">40 億</span>元可轉債（轉換價未找到）；3Q26 起股數約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I116、I103、H107、E116\">16.4 億</span>股。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Ibiden</td><td>NVIDIA 加速器 ABF 載板</td><td>NVIDIA 份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C8、F8\">70%</span>（模型 FY2026），之後逐年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C8、F8\">59.5%</span>（2029）</td></tr><tr><td>三星電機</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>景碩</td><td>ABF 載板</td><td>3 年資本支出 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Ibiden個股模型_v0.5.8.xlsx In!H52\">235 億</span></td></tr><tr><td>南電</td><td>ABF 載板（交換器為主）</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C7\">2%</span>（模型 2026）</td></tr><tr><td>AT&amp;S</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>份額合計檢查：Ibiden＋欣興占 NVIDIA 加速器載板 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C9、F9\">95%</span>、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C9、F9\">89.5%</span>。</li><li>ABF 供需缺口有兩組數字並列：永豐轉述外資 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H131、I131，Interested-party\">8%</span>、2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H131、I131，Interested-party\">27%</span>、2028 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H131、I131，Interested-party\">35%</span>；Tom's Hardware（經 Ibiden 模型）2027 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H131、I131，Interested-party\">21%</span>。</li><li>上游材料：T-glass 缺料推升 ABF 漲價；媒體稱 2026 年 ABF 漲價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A8、In!I80，Interested-party\">15</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A8、In!I80，Interested-party\">20%</span>、外資估最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A8、In!I80，Interested-party\">30%</span>。</li></ul>",
+    "公司在做什麼": "<ul><li>ABF 載板：晶片封裝最底下的多層線路板，把晶片上極細的接點轉接到主機板；AI 加速器、交換器晶片、伺服器 CPU 都要用<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。欣興的 AI 載板中，加速器載板約占三成，其餘是交換器、伺服器 CPU 與網通 ASIC 載板（公司未揭露，模型以殘差估）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!A19\" aria-label=\"出處\">ⓘ</sup>。</li><li>BT 載板：多用於記憶體與手機<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I71\" aria-label=\"出處\">ⓘ</sup>。</li><li>HDI 與 PCB：高密度電路板與一般電路板，AI 伺服器加速器板、交換器板占比上升<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H72、B82\" aria-label=\"出處\">ⓘ</sup>。</li><li>另有軟板<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!B86\" aria-label=\"出處\">ⓘ</sup>。</li><li>擴產：光復一廠三期 2026 下半年、光復二廠 2027、楊梅二廠 2028、楊梅三廠 2029；光復二廠、楊梅二廠由客戶全額預付<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H76、I60，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>ABF 載板</td><td>AI 加速器、交換器、CPU、PC 用高階載板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H68，Interested-party\">52%</span></td><td>2Q26</td></tr><tr><td>HDI</td><td>高密度電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H70\">22%</span></td><td>2Q26</td></tr><tr><td>BT 載板</td><td>記憶體、手機用載板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H69\">9%</span></td><td>2Q26</td></tr><tr><td>PCB</td><td>一般電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H70\">9%</span></td><td>2Q26</td></tr><tr><td>軟板</td><td>可彎折電路板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭\">2%</span></td><td>2Q26</td></tr><tr><td>合計</td><td></td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：Derived＝上列各項合計\">94%</span>（其餘本專案未建立）</td><td>2Q26</td></tr></tbody></table></div><ul><li>模型 FY2026 全年組合：ABF <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">53%</span>、BT <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">9%</span>、HDI＋PCB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">31%</span>、軟板與其他 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived\">7%</span>。</li><li>AI 資料中心占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 開頭\">61%</span>（2Q26）；載板 AI 占比上半年逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72\">60%</span>、下半年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72\">70%</span>，PCB 上半年逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72\">60%</span>、下半年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72\">65</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72\">70%</span>（公司說法）。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!B6、C6、D6\">13.9%</span> → 1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!B6、C6、D6\">18.0%</span> → 2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!B6、C6、D6\">24.8%</span>。2Q26 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D9、J9\">8.45</span> 含業外收入約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D9、J9\">89 億</span>（一次性項目淨額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D9、J9\">84 億</span>，主要為金融資產評價利益）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>NVIDIA 加速器載板份額：市場分析稱欣興約占 Blackwell 載板 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>、2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span> 顆數；本模型 2026 年取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">25%</span>（Assumed，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">20</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>），2029 年升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62\">30%</span>。Ibiden 比對檔同樣記為欣興約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：先驗比對_Ibiden_20261024.md I6a\">30%</span>。</li><li>非 NVIDIA（TPU、Trainium 等）加速器載板份額，本模型取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E63、H63\">30%</span>（Assumed，量化來源未找到）。</li><li>本專案推算：每顆 NVIDIA 加速器的欣興載板營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C13、C17，Derived\">54</span>；每 GW 欣興 AI 載板營收約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C13、C17，Derived\">112M</span>。</li><li>產能吃緊：ABF 稼動率逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I76、H76，Interested-party\">90%</span>；ABF 產能 2026 年增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I76、H76，Interested-party\">40%</span>、2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I76、H76，Interested-party\">30</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I76、H76，Interested-party\">40%</span>（本土法人）。</li><li>資本密集：2026 年資本支出預算 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E99、H99、E100，Interested-party\">537 億</span>（由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E99、H99、E100，Interested-party\">340 億</span>上修）、2026 年折舊約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E99、H99、E100，Interested-party\">208 億</span>。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>簡山傑</td><td>2026（2026-02-24 公告接替退休的曾子章；生效日本專案未建立）</td><td>聯電共同總經理<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理</td><td>馬光華、蘭庭</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>發言人</td><td>鍾明峰</td><td>本專案未建立</td><td>財務處資深副總經理<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案模型可見的資本配置事實：2026-07 發行 GDR <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">5,000 萬</span>單位（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">14 億</span>）；國內第一次可轉債原發行 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">40 億</span>元，2026-09-30 餘額面額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">9.173 億</span>元、轉換價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">163.8 元</span>；2026-09-30 流通在外股數約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116\">16.43 億</span>股。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Ibiden</td><td>NVIDIA 加速器 ABF 載板</td><td>NVIDIA 份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C8、F8\">70%</span>（模型 FY2026），之後逐年降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C8、F8\">59.5%</span>（2029）</td></tr><tr><td>三星電機</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>景碩</td><td>ABF 載板</td><td>3 年資本支出 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_Ibiden個股模型_v0.5.8.xlsx In!H52\">235 億</span></td></tr><tr><td>南電</td><td>ABF 載板（交換器為主）</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C7\">2%</span>（模型 2026）</td></tr><tr><td>AT&amp;S</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>份額合計檢查：Ibiden＋欣興占 NVIDIA 加速器載板 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C9、F9\">95%</span>、2029 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C9、F9\">89.5%</span>。</li><li>ABF 供需缺口有兩組數字並列：永豐轉述外資 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H131、I131，Interested-party\">8%</span>、2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H131、I131，Interested-party\">27%</span>、2028 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H131、I131，Interested-party\">35%</span>；Tom's Hardware（經 Ibiden 模型）2027 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H131、I131，Interested-party\">21%</span>。</li><li>上游材料：T-glass 缺料推升 ABF 漲價；媒體稱 2026 年 ABF 漲價約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A8、In!I80，Interested-party\">15</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A8、In!I80，Interested-party\">20%</span>、外資估最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A8、In!I80，Interested-party\">30%</span>。</li></ul>",
     "主要客戶": "<ul><li>年報「占營收 10% 以上客戶」：未找到。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知客戶：</li><li>NVIDIA：Blackwell 平台 ABF 載板市占 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 欣興 AI 雙引擎，2025-12\">30%</span> 以上；為 GB300 Compute Tray HDI 兩大供應商之一。</li><li>美系 AI ASIC 客戶（未具名）：ABF 載板市占 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 欣興 AI 雙引擎，2025-12\">70%</span> 以上。</li><li>AMD：列為 AMD EFB 2.5D 封裝生態系夥伴（與南電、景碩）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：工商時報 載板族群／AMD EFB，2026-08-05\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>聯華電子（UMC）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">12.5%</span></td></tr><tr><td>2</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">3.77%</span></td></tr><tr><td>3</td><td>Vanguard Capital Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">3.43%</span></td></tr><tr><td>4</td><td>元大投信</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">2.65%</span></td></tr><tr><td>5</td><td>統一投信</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">2.36%</span></td></tr><tr><td>6</td><td>彥圓投資（Yann Yuan）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">1.45%</span></td></tr><tr><td>7</td><td>Norges Bank</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">1.27%</span></td></tr><tr><td>8</td><td>Schroder Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">1.26%</span></td></tr><tr><td>9</td><td>Allianz Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">1.02%</span></td></tr><tr><td>10</td><td>Dimensional Fund Advisors</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 3037 Ownership，約 2026/09/30\">1%</span></td></tr></tbody></table></div><ul><li>口徑：Simply Wall St，更新 2026/09/30；非年報原表。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-10-19｜本土法人：3Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I109、H112，Interested-party\">526.5 億</span>（季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I109、H112，Interested-party\">22.8%</span>）、4Q26 估 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I109、H112，Interested-party\">579.2 億</span>｜模型錨點已納入 3Q 營收</li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H109、Sources!A11\">186.51 億</span>、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H109、Sources!A11\">1,329.86 億</span></li><li>2026-08-28～<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">31</span>｜桃園地檢署搜索合江一廠與龜山廠，涉嫌產品產地標示（妨害農工商罪），<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">2</span> 名副總等人被帶回；公司稱營運正常；08-31 股價跌停收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">999 元</span>，外資券商稱涉及 PCB／HDI 產地標示、非 ABF｜</li><li>2026-07-29｜2Q26 財報與法說：EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D6、In!H99、I76\">8.45</span>（含一次性業外）、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D6、In!H99、I76\">24.8%</span>、資本支出第三度上修至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D6、In!H99、I76\">537 億</span>、ABF 稼動率逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D6、In!H99、I76\">90%</span></li><li>2026-07｜GDR <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A10、In!I116\">5,000 萬</span>單位定價，每單位 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A10、In!I116\">26.96</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A10、In!I116\">27.76</span></li></ul>",
+    "近期重大事件": "<ul><li>2026-10-19｜本土法人：3Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I109、H112，Interested-party\">526.5 億</span>（季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I109、H112，Interested-party\">22.8%</span>）、4Q26 估 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I109、H112，Interested-party\">579.2 億</span>｜模型錨點已納入 3Q 營收</li><li>2026-10-08｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H109、Sources!A11\">186.51 億</span>、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H109、Sources!A11\">1,329.86 億</span></li><li>2026-08-28～<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">31</span>｜桃園地檢署搜索合江一廠與龜山廠，涉嫌產品產地標示（妨害農工商罪），<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">2</span> 名副總等人被帶回；公司稱營運正常；08-31 股價跌停收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：聯合報；財報狗\">999 元</span>，外資券商稱涉及 PCB／HDI 產地標示、非 ABF｜</li><li>2026-07-29｜2Q26 財報與法說：EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D6、In!H99、I76\">8.45</span>（含一次性業外）、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D6、In!H99、I76\">24.8%</span>、資本支出第三度上修至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D6、In!H99、I76\">537 億</span>、ABF 稼動率逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D6、In!H99、I76\">90%</span></li><li>2026-07｜GDR <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A10、In!I116\">5,000 萬</span>單位定價，每單位 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A10、In!I116\">26.96</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A10、In!I116\">27.76</span></li></ul>",
     "需要觀察的事項": "<ul><li>3Q26 財報與法說｜以實績取代 Q 頁 3Q 欄，更新 4Q26 與資本支出<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>｜約 2026-10-29</li><li>ABF 價格溢價｜沿用 Ibiden 模型 2027 持平、2028–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">29</span> 回落到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">0.95</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">0.90</span>；取高值時 FY2028 EPS +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">24%</span>、低值 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">24%</span>｜ABF 報價、味之素 ABF 膜與 T-glass 供給</li><li>擴產折舊與毛利率｜折舊每年增加 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">30</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">40 億</span>；ABF 現金毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">40%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">60%</span> 使 FY2028 EPS ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 與共識的差距、最敏感\">12%</span>｜光復二廠 2027 年量產進度</li><li>AI 部署與顆數情境｜部署 ×<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 最敏感\">0.8</span> 使 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 最敏感\">22%</span>；顆數情境 B／C −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 最敏感\">24%</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：unimicron/README.md 最敏感\">47%</span>｜雲端業者 2027 年資本支出指引</li><li>檢調案｜目前對出貨的影響本專案未建模｜檢方偵查進度</li></ul>",
-    "來源": "<ol><li>本專案：`unimicron/README.md`（v0.1，2026-10-25）；`unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx`（In、Q、Units、Sources 頁）</li><li>本專案：`ibiden/dist/20261121_Ibiden個股模型_v0.5.8.xlsx`（In 頁）；`nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx`（Units 頁）；`先驗與比對/先驗比對_Ibiden_20261024.md`</li><li><a href=\"https://tw.stock.yahoo.com/quote/3037/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：欣興基本資料</a>（查閱 2026-10-25）；<a href=\"https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3037\" target=\"_blank\" rel=\"noopener\">MoneyLink：欣興基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://www.cna.com.tw/news/afe/202602240371.aspx\" target=\"_blank\" rel=\"noopener\">中央社：欣興董事長曾子章退休 簡山傑接任</a>（2026-02-24）</li><li><a href=\"https://udn.com/news/story/7321/9720241\" target=\"_blank\" rel=\"noopener\">聯合報：欣興遭搜索</a>（2026-08-28）</li><li><a href=\"https://statementdog.com/news/17547\" target=\"_blank\" rel=\"noopener\">財報狗：欣興捲入洗產地風暴 股價跌停</a>（2026-08-31）</li></ol>"
+    "來源": "<ol><li>本專案：`unimicron/README.md`（v0.1，2026-10-25）；`unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx`（In、Q、Units、Sources 頁）</li><li>本專案：`ibiden/dist/20261121_Ibiden個股模型_v0.5.8.xlsx`（In 頁）；`nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx`（Units 頁）；`先驗與比對/先驗比對_Ibiden_20261024.md`</li><li><a href=\"https://tw.stock.yahoo.com/quote/3037/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：欣興基本資料</a>（查閱 2026-10-25）；<a href=\"https://ww2.money-link.com.tw/TWStock/StockBasic.aspx?SymId=3037\" target=\"_blank\" rel=\"noopener\">MoneyLink：欣興基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://www.cna.com.tw/news/afe/202602240371.aspx\" target=\"_blank\" rel=\"noopener\">中央社：欣興董事長曾子章退休 簡山傑接任</a>（2026-02-24）</li><li><a href=\"https://udn.com/news/story/7321/9720241\" target=\"_blank\" rel=\"noopener\">聯合報：欣興遭搜索</a>（2026-08-28）</li><li><a href=\"https://statementdog.com/news/17547\" target=\"_blank\" rel=\"noopener\">財報狗：欣興捲入洗產地風暴 股價跌停</a>（2026-08-31）</li></ol>"
    },
    "notes": {
     "基本資料": [
      "外部・未經本專案檢核",
-     "本專案：unimicron/README.md 開頭；20261121_欣興個股模型_v0.4.6.xlsx Units!A19"
+     "本專案：unimicron/README.md 開頭；20261206_欣興個股模型_v0.4.7.xlsx Units!A19"
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!A19",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I71",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H72、B82",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!B86",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H76、I60，Interested-party"
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!A19",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I71",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H72、B82",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!B86",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H76、I60，Interested-party"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H68，Interested-party",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H70",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H69",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H68，Interested-party",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H70",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H69",
      "本專案：unimicron/README.md 開頭",
      "本專案：Derived＝上列各項合計",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H71、H72",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!B6、C6、D6",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D9、J9"
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E68:E70；Q!G19:G22 ÷ Q!G4，Derived",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H71、H72",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!B6、C6、D6",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D9、J9"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E59、D59、F59、H59、I59、E62",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E59、D59、F59、H59、I59、E62",
      "本專案：先驗比對_Ibiden_20261024.md I6a",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E63、H63",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C13、C17，Derived",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I76、H76，Interested-party",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!E99、H99、E100，Interested-party"
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E63、H63",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C13、C17，Derived",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I76、H76，Interested-party",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!E99、H99、E100，Interested-party"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I116、I103、H107、E116"
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I116、I103、H107、E116"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C8、F8",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!A1",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C8、F8",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!A1",
      "本專案：20261121_Ibiden個股模型_v0.5.8.xlsx In!H52",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C7",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Units!C9、F9",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H131、I131，Interested-party",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A8、In!I80，Interested-party"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C7",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Units!C9、F9",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H131、I131，Interested-party",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A8、In!I80，Interested-party"
     ],
     "主要客戶": [
      "外部・未經本專案檢核",
@@ -8237,11 +8237,11 @@
      "外部・未經本專案檢核"
     ],
     "近期重大事件": [
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!I109、H112，Interested-party",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx In!H109、Sources!A11",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!I109、H112，Interested-party",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx In!H109、Sources!A11",
      "外部新聞：聯合報；財報狗",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Q!D14、D6、In!H99、I76",
-     "本專案：20261121_欣興個股模型_v0.4.6.xlsx Sources!A10、In!I116"
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Q!D14、D6、In!H99、I76",
+     "本專案：20261206_欣興個股模型_v0.4.7.xlsx Sources!A10、In!I116"
     ],
     "需要觀察的事項": [
      "本專案：unimicron/README.md 最大限制",
@@ -9664,16 +9664,16 @@
    },
    "oneliner": "台灣第三大 ABF 載板廠，AI 載板以網通交換器晶片（800G／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭\">1.6T</span>）用的載板為主，GPU 加速器載板份額小；另有 BT 載板，2026 年獲利主要來自漲價與交換器需求。",
    "sections": {
-    "公司在做什麼": "<ul><li>ABF 載板：晶片封裝最底下的多層線路板，把晶片接點轉接到主機板；交換器晶片、GPU、伺服器 CPU 都要用<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。南電的 AI 載板以 800G／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I41、Units!A21\">1.6T</span> 交換晶片為主。</li><li>BT 載板：多用於記憶體與消費性產品；2026 年起以漲價為主要成長來源<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!H91\" aria-label=\"出處\">ⓘ</sup>。</li><li>一般 PCB：以消費型為主且虧損，公司計畫把產能轉向 BT<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H100，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>廠區：錦興、樹林、昆山；錦興與樹林滿載，昆山稼動率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H86、I86，Interested-party\">50%</span>，2026–28 年靠去瓶頸，新產能約 2029 年。</li><li>產品朝 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H89，Interested-party\">140</span> mm 以上大尺寸、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H89，Interested-party\">30</span> 層以上發展（2028 年後）。</li></ul>",
-    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>ABF 載板</td><td>交換器、GPU、CPU、PC 用高階載板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H80，Interested-party\">55</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H80，Interested-party\">60%</span></td><td>1Q26（券商）</td></tr><tr><td>BT 載板</td><td>記憶體、消費性載板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">30</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">35%</span></td><td>1Q26（券商）</td></tr><tr><td>PCB</td><td>一般電路板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭\">10%</span></td><td>2026（券商與法說摘要）</td></tr><tr><td>ABF／BT／PCB（模型基準）</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E80、E81；Q!G19:G21\">58%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E80、E81；Q!G19:G21\">32%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E80、E81；Q!G19:G21\">10%</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>應用別（1Q26，全公司）：網通 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85\">49%</span>、電腦 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85\">17%</span>、AI 與 HPC <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85\">16%</span>、消費 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85\">12%</span>、車用 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85\">6%</span>。</li><li>AI 占比有兩種讀法並列：券商稱 AI 與資料中心（800G 交換器）約占 ABF 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">60%</span>，模型取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">65%</span>，換算 FY2026 AI 載板約占全公司營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">38%</span>；媒體另有不同說法，見「近期重大事件」<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B6、C6、D6、J5\">9.1%</span> → 1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B6、C6、D6、J5\">15.8%</span> → 2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B6、C6、D6、J5\">24.8%</span>（1Q26 另一來源寫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B6、C6、D6、J5\">16.8%</span>，模型不採用）。</li></ul>",
-    "市場定位與產業位置": "<ul><li>交換器載板：研究報告稱南電占高階 800G／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I84，Interested-party\">1.6T</span> 交換晶片 ABF 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I84，Interested-party\">70%</span>。</li><li>GPU 與 ASIC 加速器載板份額小：模型 NVIDIA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C7、C11；In!H71\">2%</span>、非 NVIDIA（金額）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C7、C11；In!H71\">5%</span>（2026，Assumed），客戶含博通、輝達、超微、蘋果（份額未揭露）。</li><li>本專案推算：每 GW 南電 AI 載板營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C19；20261121_欣興個股模型_v0.4.6.xlsx Units!C17，Derived\">33.5M</span>，約為欣興（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C19；20261121_欣興個股模型_v0.4.6.xlsx Units!C17，Derived\">112M</span>）的三成。</li><li>資本支出低：2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E107、E108、H104，Interested-party\">40 億</span>、折舊約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E107、E108、H104，Interested-party\">71 億</span>；券商估 2025–28 年合計約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E107、E108、H104，Interested-party\">12.8 億</span>，七家載板廠第六。</li><li>定價：漲價年度化是主要假設（4Q26 年化營收 ÷ FY2026 營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B29、In!E90\">1.22</span>）。</li><li>客戶集中度：本專案未建立。</li></ul>",
-    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>鄒明仁</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理暨發言人</td><td>呂連瑞</td><td>本專案未建立（2026-06 媒體稱代理總經理）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>母公司為南亞塑膠，董事長稱新產線將運用南亞集團資源與既有廠房<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案模型可見的事實：股數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E124、I115\">6.4617 億</span>股、無可轉債資訊。</li></ul>",
-    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Ibiden</td><td>ABF 載板</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C8\">70%</span>（模型 2026）</td></tr><tr><td>欣興</td><td>ABF 載板</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C9\">25%</span>（模型 2026）</td></tr><tr><td>景碩</td><td>ABF、BT 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>三星電機</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AT&amp;S</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>份額合計檢查：Ibiden＋欣興＋南電占 NVIDIA 加速器載板 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C10、C14\">97%</span>、非 NVIDIA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C10、C14\">85%</span>。</li><li>台、韓部分廠商縮減 BT 產能，支撐 BT 漲價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I91，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>研究報告稱 ABF 每平方呎單價 2026 年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">35%</span>、2027 年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">57%</span>；本模型沿用 Ibiden 模型的溢價路徑（2027 持平、2028–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">29</span> 回落）。</li></ul>",
+    "公司在做什麼": "<ul><li>ABF 載板：晶片封裝最底下的多層線路板，把晶片接點轉接到主機板；交換器晶片、GPU、伺服器 CPU 都要用<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。南電的 AI 載板以 800G／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I41、Units!A21\">1.6T</span> 交換晶片為主。</li><li>BT 載板：多用於記憶體與消費性產品；2026 年起以漲價為主要成長來源<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!H91\" aria-label=\"出處\">ⓘ</sup>。</li><li>一般 PCB：以消費型為主且虧損，公司計畫把產能轉向 BT<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H100，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>廠區：錦興、樹林、昆山；錦興與樹林滿載，昆山稼動率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H86、I86，Interested-party\">50%</span>，2026–28 年靠去瓶頸，新產能約 2029 年。</li><li>產品朝 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H89，Interested-party\">140</span> mm 以上大尺寸、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H89，Interested-party\">30</span> 層以上發展（2028 年後）。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>ABF 載板</td><td>交換器、GPU、CPU、PC 用高階載板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H80，Interested-party\">55</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H80，Interested-party\">60%</span></td><td>1Q26（券商）</td></tr><tr><td>BT 載板</td><td>記憶體、消費性載板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">30</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">35%</span></td><td>1Q26（券商）</td></tr><tr><td>PCB</td><td>一般電路板</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭\">10%</span></td><td>2026（券商與法說摘要）</td></tr><tr><td>ABF／BT／PCB（模型基準）</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E80、E81；Q!G19:G21\">58%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E80、E81；Q!G19:G21\">32%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E80、E81；Q!G19:G21\">10%</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>應用別（1Q26，全公司）：網通 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85\">49%</span>、電腦 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85\">17%</span>、AI 與 HPC <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85\">16%</span>、消費 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85\">12%</span>、車用 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85\">6%</span>。</li><li>AI 占比有兩種讀法並列：券商稱 AI 與資料中心（800G 交換器）約占 ABF 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">60%</span>，模型取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">65%</span>，換算 FY2026 AI 載板約占全公司營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived\">38%</span>；媒體另有不同說法，見「近期重大事件」<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B6、C6、D6、J5\">9.1%</span> → 1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B6、C6、D6、J5\">15.8%</span> → 2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B6、C6、D6、J5\">24.8%</span>（1Q26 另一來源寫 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B6、C6、D6、J5\">16.8%</span>，模型不採用）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>交換器載板：研究報告稱南電占高階 800G／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I84，Interested-party\">1.6T</span> 交換晶片 ABF 逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I84，Interested-party\">70%</span>。</li><li>GPU 與 ASIC 加速器載板份額小：模型 NVIDIA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C7、C11；In!H71\">2%</span>、非 NVIDIA（金額）<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C7、C11；In!H71\">5%</span>（2026，Assumed），客戶含博通、輝達、超微、蘋果（份額未揭露）。</li><li>本專案推算：每 GW 南電 AI 載板營收 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C19；20261206_欣興個股模型_v0.4.7.xlsx Units!C17，Derived\">33.5M</span>，約為欣興（約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C19；20261206_欣興個股模型_v0.4.7.xlsx Units!C17，Derived\">112M</span>）的三成。</li><li>資本支出低：2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E107、E108、H104，Interested-party\">40 億</span>、折舊約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E107、E108、H104，Interested-party\">71 億</span>；券商估 2025–28 年合計約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E107、E108、H104，Interested-party\">12.8 億</span>，七家載板廠第六。</li><li>定價：漲價年度化是主要假設（4Q26 年化營收 ÷ FY2026 營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B29、In!E90\">1.22</span>）。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>鄒明仁</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理暨發言人</td><td>呂連瑞</td><td>本專案未建立（2026-06 媒體稱代理總經理）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>母公司為南亞塑膠，董事長稱新產線將運用南亞集團資源與既有廠房<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案模型可見的事實：股數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E124、I115\">6.4617 億</span>股、無可轉換公司債（115 年第三季合併財務報告）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Ibiden</td><td>ABF 載板</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C8\">70%</span>（模型 2026）</td></tr><tr><td>欣興</td><td>ABF 載板</td><td>NVIDIA 加速器份額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C9\">25%</span>（模型 2026）</td></tr><tr><td>景碩</td><td>ABF、BT 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!A1\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>三星電機</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>AT&amp;S</td><td>ABF 載板</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>份額合計檢查：Ibiden＋欣興＋南電占 NVIDIA 加速器載板 2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C10、C14\">97%</span>、非 NVIDIA <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C10、C14\">85%</span>。</li><li>台、韓部分廠商縮減 BT 產能，支撐 BT 漲價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I91，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li><li>研究報告稱 ABF 每平方呎單價 2026 年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">35%</span>、2027 年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">57%</span>；本模型沿用 Ibiden 模型的溢價路徑（2027 持平、2028–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I90；nanya_pcb/README.md 與共識的差距\">29</span> 回落）。</li></ul>",
     "主要客戶": "<ul><li>年報「占營收 10% 以上客戶」：未找到。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>公開已知客戶：具名客戶未找到。BT 載板主要客戶為韓、美、日系廠商；ABF 由美系客戶拉動昆山廠滿載（皆未具名）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：經濟日報 毛利率趨勢向上 法人調升南電獲利預估，2026\" aria-label=\"出處\">ⓘ</sup>。列為 AMD EFB 封裝生態系夥伴（與欣興、景碩）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：工商時報 載板族群／AMD EFB，2026-08-05\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
     "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>南亞塑膠（Nan Ya Plastics）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">61.4%</span></td></tr><tr><td>2</td><td>The Goldman Sachs Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">2.09%</span></td></tr><tr><td>3</td><td>Vanguard Capital Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">1.35%</span></td></tr><tr><td>4</td><td>Morgan Stanley</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">1.34%</span></td></tr><tr><td>5</td><td>台灣人壽</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">1.15%</span></td></tr><tr><td>6</td><td>富華投信</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">1.05%</span></td></tr><tr><td>7</td><td>UBS Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">1.03%</span></td></tr><tr><td>8</td><td>Norges Bank</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">0.97%</span></td></tr><tr><td>9</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">0.73%</span></td></tr><tr><td>10</td><td>統一投信</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St 8046 Ownership，約 2026/10/10\">0.71%</span></td></tr></tbody></table></div><ul><li>口徑：Simply Wall St，更新約 2026/10/10；非年報原表。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
-    "近期重大事件": "<ul><li>2026-10-21｜媒體稱南電 AI 載板已超過營收五成，高於模型換算的約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C17 ÷ Q!G4，Derived；外部新聞：優分析\">38%</span></li><li>2026-10-21｜媒體：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制；外部新聞：優分析\">1.6T</span> 交換器載板 3Q 起放量；已取得 AMD 伺服器 CPU 載板新訂單、樹林廠認證中；BT 4Q 傳調漲個位數｜AMD 新業務模型未建入</li><li>2026-10-05｜大和：4Q26 營收估 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I120，Interested-party\">184.1 億</span></li><li>2026-10-03｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I117；Coord!H111\">55.86 億</span>、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!I117；Coord!H111\">411.31 億</span></li><li>2026-10-02｜美銀：4Q26 營收季增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H120、H121、H91，Interested-party\">10%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H120、H121、H91，Interested-party\">32</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H120、H121、H91，Interested-party\">33%</span>；BT 1Q27 再漲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!H120、H121、H91，Interested-party\">20%</span> 以上</li><li>2026-08-07｜2Q26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!D4、D6、D14\">135.75 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!D4、D6、D14\">24.8%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx Q!D4、D6、D14\">3.50</span>；董事會通過新增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E104:E106；外部新聞：工商時報\">468 億</span>元資本支出興建高階載板智慧工廠，公司歷來最大投資｜模型資本支出仍為 2027–29 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E104:E106；外部新聞：工商時報\">140</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E104:E106；外部新聞：工商時報\">180</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261121_南電個股模型_v0.3.7.xlsx In!E104:E106；外部新聞：工商時報\">120 億</span></li></ul>",
-    "需要觀察的事項": "<ul><li>3Q26 財報與法說｜以實績取代 Q 頁 3Q 欄，更新 4Q26 假設與新廠資本支出<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>｜約 10 月底（stockanalysis 估 2026-11-03）</li><li>新廠資本支出｜模型寫「待董事會決議」，DCF 現金流可能偏高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>；董事會 8 月決議見「近期重大事件」｜法說中的新廠時程與分年金額</li><li>ABF 價格溢價與漲價年度化｜溢價取 Ibiden 高值 FY2028 EPS +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">18%</span>、低值 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">17%</span>；漲價年度化 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">10%</span>｜ABF、BT 報價</li><li>ABF 產能｜產能低值 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感；20261121_南電個股模型_v0.3.7.xlsx In!I86\">11%</span>；昆山去瓶頸進度｜每季稼動率</li><li>AMD 伺服器 CPU 載板｜模型未建入，是上檔風險；認證成功時 2027 年可逾營收兩成（美銀）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 與共識的差距、最大限制\" aria-label=\"出處\">ⓘ</sup>｜認證結果</li></ul>",
-    "來源": "<ol><li>本專案：`nanya_pcb/README.md`（v0.2.1，2026-10-30）；`nanya_pcb/dist/20261121_南電個股模型_v0.3.7.xlsx`（In、Q、Units 頁）</li><li>本專案：`unimicron/dist/20261121_欣興個股模型_v0.4.6.xlsx`（Units 頁）</li><li><a href=\"https://tw.stock.yahoo.com/quote/8046/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：南電基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://www.ctee.com.tw/news/20260807700222-439901\" target=\"_blank\" rel=\"noopener\">工商時報：南電 468 億資本支出</a>（2026-08-07）</li><li><a href=\"https://www.ctee.com.tw/news/20260604700695-430201\" target=\"_blank\" rel=\"noopener\">工商時報：南電股東會</a>（2026-06-04）</li><li><a href=\"https://uanalyze.com.tw/articles/2037657495\" target=\"_blank\" rel=\"noopener\">優分析：南電獲利回升與新廠</a>（2026-10-21）</li></ol>"
+    "近期重大事件": "<ul><li>2026-10-21｜媒體稱南電 AI 載板已超過營收五成，高於模型換算的約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C17 ÷ Q!G4，Derived；外部新聞：優分析\">38%</span></li><li>2026-10-21｜媒體：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制；外部新聞：優分析\">1.6T</span> 交換器載板 3Q 起放量；已取得 AMD 伺服器 CPU 載板新訂單、樹林廠認證中；BT 4Q 傳調漲個位數｜AMD 新業務模型未建入</li><li>2026-10-05｜大和：4Q26 營收估 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I120，Interested-party\">184.1 億</span></li><li>2026-10-03｜9 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I117；Coord!H111\">55.86 億</span>、前 9 月 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!I117；Coord!H111\">411.31 億</span></li><li>2026-10-02｜美銀：4Q26 營收季增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H120、H121、H91，Interested-party\">10%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H120、H121、H91，Interested-party\">32</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H120、H121、H91，Interested-party\">33%</span>；BT 1Q27 再漲 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!H120、H121、H91，Interested-party\">20%</span> 以上</li><li>2026-08-07｜2Q26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!D4、D6、D14\">135.75 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!D4、D6、D14\">24.8%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx Q!D4、D6、D14\">3.50</span>；董事會通過新增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E104:E106；外部新聞：工商時報\">468 億</span>元資本支出興建高階載板智慧工廠，公司歷來最大投資｜模型資本支出仍為 2027–29 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E104:E106；外部新聞：工商時報\">140</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E104:E106；外部新聞：工商時報\">180</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261206_南電個股模型_v0.3.8.xlsx In!E104:E106；外部新聞：工商時報\">120 億</span></li></ul>",
+    "需要觀察的事項": "<ul><li>3Q26 財報與法說｜以實績取代 Q 頁 3Q 欄，更新 4Q26 假設與新廠資本支出<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>｜約 10 月底（stockanalysis 估 2026-11-03）</li><li>新廠資本支出｜模型寫「待董事會決議」，DCF 現金流可能偏高<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最大限制\" aria-label=\"出處\">ⓘ</sup>；董事會 8 月決議見「近期重大事件」｜法說中的新廠時程與分年金額</li><li>ABF 價格溢價與漲價年度化｜溢價取 Ibiden 高值 FY2028 EPS +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">18%</span>、低值 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">17%</span>；漲價年度化 ±<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感\">10%</span>｜ABF、BT 報價</li><li>ABF 產能｜產能低值 FY2028 EPS −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 最敏感；20261206_南電個股模型_v0.3.8.xlsx In!I86\">11%</span>；昆山去瓶頸進度｜每季稼動率</li><li>AMD 伺服器 CPU 載板｜模型未建入，是上檔風險；認證成功時 2027 年可逾營收兩成（美銀）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：nanya_pcb/README.md 與共識的差距、最大限制\" aria-label=\"出處\">ⓘ</sup>｜認證結果</li></ul>",
+    "來源": "<ol><li>本專案：`nanya_pcb/README.md`（v0.2.1，2026-10-30）；`nanya_pcb/dist/20261206_南電個股模型_v0.3.8.xlsx`（In、Q、Units 頁）</li><li>本專案：`unimicron/dist/20261206_欣興個股模型_v0.4.7.xlsx`（Units 頁）</li><li><a href=\"https://tw.stock.yahoo.com/quote/8046/profile\" target=\"_blank\" rel=\"noopener\">Yahoo 股市：南電基本資料</a>（查閱 2026-10-25）</li><li><a href=\"https://www.ctee.com.tw/news/20260807700222-439901\" target=\"_blank\" rel=\"noopener\">工商時報：南電 468 億資本支出</a>（2026-08-07）</li><li><a href=\"https://www.ctee.com.tw/news/20260604700695-430201\" target=\"_blank\" rel=\"noopener\">工商時報：南電股東會</a>（2026-06-04）</li><li><a href=\"https://uanalyze.com.tw/articles/2037657495\" target=\"_blank\" rel=\"noopener\">優分析：南電獲利回升與新廠</a>（2026-10-21）</li></ol>"
    },
    "notes": {
     "基本資料": [
@@ -9682,41 +9682,41 @@
     ],
     "公司在做什麼": [
      "外部・未經本專案檢核",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I41、Units!A21",
-     "本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!H91",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H100，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H86、I86，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H89，Interested-party"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I41、Units!A21",
+     "本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!H91",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H100，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H86、I86，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H89，Interested-party"
     ],
     "主要產品與營收占比": [
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H80，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H80，Interested-party",
      "本專案：同上",
      "本專案：nanya_pcb/README.md 開頭",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!E80、E81；Q!G19:G21",
-     "本專案：nanya_pcb/README.md 開頭；20261121_南電個股模型_v0.3.7.xlsx In!I82、H85",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!E80、E81；Q!G19:G21",
+     "本專案：nanya_pcb/README.md 開頭；20261206_南電個股模型_v0.3.8.xlsx In!I82、H85",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H82、E82；Units!C17 ÷ Q!G4，Derived",
      "外部・未經本專案檢核",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B6、C6、D6、J5"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B6、C6、D6、J5"
     ],
     "市場定位與產業位置": [
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I84，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C7、C11；In!H71",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C19；20261121_欣興個股模型_v0.4.6.xlsx Units!C17，Derived",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!E107、E108、H104，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Q!B29、In!E90"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I84，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C7、C11；In!H71",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C19；20261206_欣興個股模型_v0.4.7.xlsx Units!C17，Derived",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!E107、E108、H104，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Q!B29、In!E90"
     ],
     "管理層與經營風格": [
      "外部・未經本專案檢核",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!E124、I115"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!E124、I115"
     ],
     "同業與競爭態勢": [
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C8",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C9",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!A1",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C8",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C9",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!A1",
      "本專案：同上",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C10、C14",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I91，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I90；nanya_pcb/README.md 與共識的差距"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C10、C14",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I91，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I90；nanya_pcb/README.md 與共識的差距"
     ],
     "主要客戶": [
      "外部・未經本專案檢核",
@@ -9728,18 +9728,18 @@
      "外部・未經本專案檢核"
     ],
     "近期重大事件": [
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Units!C17 ÷ Q!G4，Derived；外部新聞：優分析",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Units!C17 ÷ Q!G4，Derived；外部新聞：優分析",
      "本專案：nanya_pcb/README.md 最大限制；外部新聞：優分析",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I120，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!I117；Coord!H111",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!H120、H121、H91，Interested-party",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx Q!D4、D6、D14",
-     "本專案：20261121_南電個股模型_v0.3.7.xlsx In!E104:E106；外部新聞：工商時報"
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I120，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!I117；Coord!H111",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!H120、H121、H91，Interested-party",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx Q!D4、D6、D14",
+     "本專案：20261206_南電個股模型_v0.3.8.xlsx In!E104:E106；外部新聞：工商時報"
     ],
     "需要觀察的事項": [
      "本專案：nanya_pcb/README.md 最大限制",
      "本專案：nanya_pcb/README.md 最敏感",
-     "本專案：nanya_pcb/README.md 最敏感；20261121_南電個股模型_v0.3.7.xlsx In!I86",
+     "本專案：nanya_pcb/README.md 最敏感；20261206_南電個股模型_v0.3.8.xlsx In!I86",
      "本專案：nanya_pcb/README.md 與共識的差距、最大限制"
     ]
    },
@@ -13717,35 +13717,35 @@
   },
   "3037": {
    "folder": "unimicron",
-   "file": "20261121_欣興個股模型_v0.4.6.html",
+   "file": "20261206_欣興個股模型_v0.4.7.html",
    "title": "欣興個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.4.6",
-   "xlsx": "20261121_欣興個股模型_v0.4.6.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.4.7",
+   "xlsx": "20261206_欣興個股模型_v0.4.7.xlsx"
   },
   "8046": {
    "folder": "nanya_pcb",
-   "file": "20261121_南電個股模型_v0.3.7.html",
+   "file": "20261206_南電個股模型_v0.3.8.html",
    "title": "南電個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.3.7",
-   "xlsx": "20261121_南電個股模型_v0.3.7.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.3.8",
+   "xlsx": "20261206_南電個股模型_v0.3.8.xlsx"
   },
   "2368": {
    "folder": "gce",
-   "file": "20261121_金像電個股模型_v0.3.7.html",
+   "file": "20261206_金像電個股模型_v0.3.8.html",
    "title": "金像電個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.3.7",
-   "xlsx": "20261121_金像電個股模型_v0.3.7.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.3.8",
+   "xlsx": "20261206_金像電個股模型_v0.3.8.xlsx"
   },
   "3189": {
    "folder": "kinsus",
-   "file": "20261121_景碩個股模型_v0.4.6.html",
+   "file": "20261206_景碩個股模型_v0.4.7.html",
    "title": "景碩個股模型",
-   "date": "2026-11-21",
-   "ver": "v0.4.6",
-   "xlsx": "20261121_景碩個股模型_v0.4.6.xlsx"
+   "date": "2026-12-06",
+   "ver": "v0.4.7",
+   "xlsx": "20261206_景碩個股模型_v0.4.7.xlsx"
   },
   "2802": {
    "folder": "ajinomoto",
