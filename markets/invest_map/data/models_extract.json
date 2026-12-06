@@ -9304,94 +9304,94 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "3017": {
-  "model": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx",
+  "model": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx",
   "v2": true,
   "tp": {
-   "value": 2356.57587532231,
+   "value": 2369.33240542495,
    "cell": "Val!B119",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tp_dcf": {
-   "value": 2353.12648710478,
+   "value": 2378.63954731005,
    "cell": "Val!B105",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tp_comp": {
    "value": 3982.67698873621,
    "cell": "Val!B120",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tp_cons": {
    "value": 4130,
    "cell": "Val!B121",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "up": {
-   "value": -0.174579378170818,
+   "value": -0.170111241532417,
    "cell": "Val!B122",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "up_comp": {
    "value": 0.394983183445257,
    "cell": "Val!B123",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tp_comp_adj": {
    "value": 2360.02526353985,
    "cell": "Val!B154",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "old_rule": {
    "value": 1689.08914776228,
    "cell": "Val!B75",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B134",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B135",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "dcf_A": {
-   "value": 3471.17292322384,
+   "value": 3496.68598342911,
    "cell": "Val!B102",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "dcf_C": {
-   "value": 1638.8962513297,
+   "value": 1664.40931153496,
    "cell": "Val!D102",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "model_px": {
    "value": 2855,
    "cell": "Val!B6",
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx",
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    "tp_cur": {
-    "value": 2356.57587532231,
+    "value": 2369.33240542495,
     "cell": "Coord!B11",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    "tp_alt": {
-    "value": 2145.10488137065,
+    "value": 2157.86141147329,
     "cell": "Coord!C11",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    "differ": false
   },
@@ -9399,17 +9399,17 @@
    {
     "value": 12.6501263477654,
     "cell": "Val!B9",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    {
     "value": 17.8452448881739,
     "cell": "Val!C9",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    },
    {
     "value": 21.5187721070145,
     "cell": "Val!D9",
-    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
    }
   ],
   "cash": {
@@ -9467,7 +9467,7 @@
      "PL!G42"
     ]
    ],
-   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9680,89 +9680,89 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "3324": {
-  "model": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx",
+  "model": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx",
   "v2": true,
   "tp": {
-   "value": 1581.72945099671,
+   "value": 1586.78970427285,
    "cell": "Val!B39",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tp_dcf": {
-   "value": 1282.90608675869,
+   "value": 1293.02659331097,
    "cell": "Val!B24",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tp_comp": {
    "value": 2572.34374569483,
    "cell": "Val!B40",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tp_cons": {
    "value": 1523,
    "cell": "Val!B41",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "up": {
-   "value": 0.719271142387726,
+   "value": 0.724771417687879,
    "cell": "Val!B42",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "up_comp": {
    "value": 1.79602581053786,
    "cell": "Val!B43",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tp_comp_adj": {
    "value": 1880.55281523473,
    "cell": "Val!B149",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tier6": {
    "value": "大於 50%",
    "cell": "Val!B129",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "rec": {
    "value": "強力買進",
    "cell": "Val!B130",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "dcf_A": {
-   "value": 2508.97444557844,
+   "value": 2519.09495213072,
    "cell": "Val!B21",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "dcf_C": {
-   "value": 500.69111604831,
+   "value": 510.811622600591,
    "cell": "Val!D21",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "model_px": {
    "value": 920,
    "cell": "Val!B62",
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx",
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "強力買進",
     "cell": "Coord!B15",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    "rec_alt": {
     "value": "強力買進",
     "cell": "Coord!C15",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    "tp_cur": {
-    "value": 1581.72945099671,
+    "value": 1586.78970427285,
     "cell": "Coord!B11",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    "tp_alt": {
-    "value": 1424.07501267089,
+    "value": 1429.13526594703,
     "cell": "Coord!C11",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    "differ": false
   },
@@ -9770,17 +9770,17 @@
    {
     "value": 5.10672203603711,
     "cell": "Val!B65",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    {
     "value": 9.46576938930084,
     "cell": "Val!C65",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    },
    {
     "value": 15.0440174264595,
     "cell": "Val!D65",
-    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
    }
   ],
   "cash": {
@@ -9838,7 +9838,7 @@
      "PL!G42"
     ]
    ],
-   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
