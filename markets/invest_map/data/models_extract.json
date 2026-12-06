@@ -12423,73 +12423,73 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "META": {
-  "model": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx",
+  "model": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 697.932609404739,
+   "value": 709.961759054374,
    "cell": "Val!B8",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tp_dcf": {
-   "value": 694.406633562202,
+   "value": 707.41268449906,
    "cell": "Val!B6",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tp_comp": {
-   "value": 701.458585247276,
+   "value": 712.510833609688,
    "cell": "Val!B7",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tp_cons": {
    "value": 833.12,
    "cell": "Val!B10",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "up": {
-   "value": 0.244441568726801,
+   "value": 0.265890020423605,
    "cell": "Val!B11",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "up_comp": {
-   "value": 0.250728523727402,
+   "value": 0.270435121620584,
    "cell": "Val!B12",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tier6": {
-   "value": "0%–25%",
+   "value": "25%–50%",
    "cell": "Val!B13",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "rec": {
-   "value": "中立",
+   "value": "買進",
    "cell": "Val!B14",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "dcf_A": {
-   "value": 809.548279371078,
+   "value": 822.357919030376,
    "cell": "Val!B131",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "dcf_C": {
-   "value": 579.279583016599,
+   "value": 592.482018214277,
    "cell": "Val!D131",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx"
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "model_px": {
    "value": 560.84,
    "cell": "Val!B9",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx",
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "meta/dist/20261121_Meta個股模型_v0.2.3.xlsx",
-   "label": "自由現金流扣股利五年合計（基準情境 B；A 8.2、C 73.3）",
+   "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx",
+   "label": "自由現金流扣股利五年合計（基準情境 B；A 8.6、C 73.6）",
    "values": [
     [
      "情境 B 五年合計",
-     41.0393176434499,
+     41.3949372308969,
      "CF!C6"
     ]
    ]
