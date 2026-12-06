@@ -1,0 +1,13 @@
+序列鍵,期間,欄位,值,單位,出處網址,文件,取得日,備註
+UNITREE_HUM_ASP,2023,asp,59.34,萬元人民幣／台,https://news.qq.com/rain/a/20260531A01QQH00,宇樹科技招股書（經騰訊新聞 2026-05-31 轉述）,2026-12-06,2023 年只賣 5 台
+UNITREE_HUM_ASP,2024,asp,26.07,萬元人民幣／台,https://news.qq.com/rain/a/20260531A01QQH00,宇樹科技招股書（經騰訊新聞 2026-05-31 轉述）,2026-12-06,第二來源 鉅亨網 2026-06-05（https://news.cnyes.com/news/id/6484457）同數；搜狐 2026-05 另一篇寫 26.04，應為較新版招股書口徑，未採用
+UNITREE_HUM_ASP,2025,asp,16.76,萬元人民幣／台,https://news.qq.com/rain/a/20260531A01QQH00,宇樹科技招股書（經騰訊新聞 2026-05-31 轉述）,2026-12-06,2025 年前三季（不是全年）；搜狐另一篇寫 2025 全年 16.64，未採用。招股書說明下降同時來自產品結構（低價機型 G1 占比提高）與主動調價
+HESAI,2022,revenue,1202670,千元人民幣,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf,禾賽 2025 年年報財務摘要（港交所）,2026-12-06,總營收，含非光達產品與服務
+HESAI,2023,revenue,1876989,千元人民幣,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf,禾賽 2025 年年報財務摘要（港交所）,2026-12-06,總營收
+HESAI,2024,revenue,2077157,千元人民幣,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf,禾賽 2025 年年報財務摘要（港交所）,2026-12-06,總營收
+HESAI,2025,revenue,3027573,千元人民幣,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402278.pdf,禾賽 2025 年年報財務摘要（港交所）,2026-12-06,總營收
+HESAI,2022,shipments,80462,顆,https://hesai.gcs-web.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2023-unaudited,禾賽 2023 年第四季與全年財報新聞稿,2026-12-06,光達總出貨
+HESAI,2023,shipments,222116,顆,https://hesai.gcs-web.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2023-unaudited,禾賽 2023 年第四季與全年財報新聞稿,2026-12-06,光達總出貨
+HESAI,2024,shipments,501889,顆,https://hesai.gcs-web.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2025-unaudited,禾賽 2025 年第四季與全年財報新聞稿,2026-12-06,光達總出貨
+HESAI,2025,shipments,1620406,顆,https://hesai.gcs-web.com/news-releases/news-release-details/hesai-group-reports-fourth-quarter-and-full-year-2025-unaudited,禾賽 2025 年第四季與全年財報新聞稿,2026-12-06,光達總出貨
+UNITREE_HUM_UNITS,2025,units_over,5500,台,https://finance.technews.tw/2026/08/10/unitree-robotics-launches-ipo-subscription-a-share-market-welcomes-first-humanoid-robot-stock/,宇樹科技公開說明書（經科技新報 2026-08-10 轉述）,2026-12-06,公司寫法是「超過 5,500 台」（純人形，不含輪式雙臂）；只在圖卡文字引用，不畫點

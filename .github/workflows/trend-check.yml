@@ -12,6 +12,8 @@ on:
       - "siliconomics/trend/**"
       - "siliconomics/model/**"
       - "siliconomics/tools/build_html.py"
+      - "physical_ai/robonomics/**"
+      - "physical_ai/lines/**/dist/**"
       - ".github/workflows/trend-check.yml"
 
 permissions:
@@ -36,6 +38,13 @@ jobs:
             python3 tools/trend_charts/check_trend.py "$X"
             python3 $L/trend/build_trend.py --verify
           done
+      - name: check_trend 與 --verify（Robonomics；基準抄自 physical_ai/lines 各線成品）
+        run: |
+          set -e
+          X="physical_ai/robonomics/trend/$(head -1 physical_ai/robonomics/trend/CURRENT)"
+          python3 tools/trend_charts/check_trend.py "$X"
+          python3 physical_ai/robonomics/trend/build_trend.py --verify
+          grep -q "id='trend-band'" physical_ai/robonomics/dist/*_Robonomics_*.html
       - name: 兩頁可建置且含趨勢帶
         run: |
           set -e

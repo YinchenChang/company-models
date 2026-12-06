@@ -4,14 +4,27 @@
 用法（repo 根目錄）：python3 physical_ai/robonomics/build_html.py
 產出：dist/<同名>.html；發布時複製為站上 physical_ai/robonomics/index.html。
 """
+import datetime
 import html
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
+# 頁面開頭的趨勢帶（規格：docs/plan/nomics趨勢圖規格.md v1.1）：只取自 trend/CURRENT 指向的趨勢活頁簿，本頁不做任何計算。
+# 先跑共用檢查，有 ERROR 即停。趨勢活頁簿由 trend/build_trend.py 產生與逐點對回。
+sys.path.insert(0, str(HERE.parents[1] / "tools" / "trend_charts"))
+from check_trend import check as _check_trend  # noqa: E402
+from trend_svg import load_trend, render_band  # noqa: E402
+
+trend_path = HERE / "trend" / (HERE / "trend" / "CURRENT").read_text(encoding="utf-8").split()[0]
+_chk = _check_trend(str(trend_path), datetime.date.today())
+if _chk["errors"]:
+    raise SystemExit("趨勢活頁簿檢查未通過：" + "；".join(_chk["errors"][:5]))
+BAND = render_band(load_trend(str(trend_path)), stale_note=_chk["stale"], dark_auto=True, bg="var(--bg)")
 xlsx = sorted((HERE / "dist").glob("*_Robonomics_*.xlsx"))[-1]
 wb = load_workbook(xlsx, data_only=True)
 wf = load_workbook(xlsx)  # 讀字色（藍字＝輸入）
@@ -144,7 +157,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 20px 40px;color:var(--mut);fo
 page = f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robonomics｜實體 AI 三層對帳 {VER}</title><style>{CSS}</style></head><body>
 <header><h1>Robonomics｜實體 AI 三層對帳</h1>
-<div class="meta">{VER}｜{DATE[:4]}-{DATE[4:6]}-{DATE[6:]}｜建置時的 commit {e(SHA)}（本頁所在 commit 的前一個）｜本頁只呈現 <a href="{e(xlsx.name)}">{e(xlsx.name)}</a> 重算後的值，不做任何計算。<span class="in">藍字</span>＝從模型讀出的原值，其餘為公式。</div>
+<div class="meta">{VER}｜{DATE[:4]}-{DATE[4:6]}-{DATE[6:]}｜建置時的 commit {e(SHA)}（本頁所在 commit 的前一個）｜本頁只呈現 <a href="{e(xlsx.name)}">{e(xlsx.name)}</a> 重算後的值，不做任何計算。<span class="in">藍字</span>＝從模型讀出的原值，其餘為公式。開頭的趨勢圖取自 <a href="{e(trend_path.name)}">{e(trend_path.name)}</a>。</div>
+{BAND}
 <div class="cards">{card_html}</div><nav>{nav}</nav></header>
 <main>{secs}</main>
 <footer>所有比值都是由假設推得的 [Derived] 值；「未超過」只表示假設之間不矛盾，不表示假設正確。支數與顆數未換成基準規格當量。</footer>

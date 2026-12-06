@@ -25,6 +25,13 @@ rm -rf "$WT/physical_ai/robonomics"
 mkdir -p "$WT/physical_ai/robonomics"
 cp "${HS[0]}" "$WT/physical_ai/robonomics/index.html"
 cp "${XS[0]}" "$WT/physical_ai/robonomics/"
+# 趨勢活頁簿（頁面開頭趨勢圖的唯一資料來源）一併發布
+TR="$A/trend/$(head -1 "$A/trend/CURRENT")"
+[ -f "$TR" ] || { echo "停止：trend/CURRENT 指向的趨勢活頁簿不存在" >&2; exit 1; }
+python3 "$ROOT/tools/trend_charts/check_trend.py" "$TR" >/dev/null || { echo "停止：check_trend.py 未通過" >&2; exit 1; }
+python3 "$A/trend/build_trend.py" --verify >/dev/null || { echo "停止：build_trend.py --verify 未通過" >&2; exit 1; }
+grep -q "id='trend-band'" "${HS[0]}" || { echo "停止：展示頁沒有趨勢帶，先跑 build_html.py" >&2; exit 1; }
+cp "$TR" "$WT/physical_ai/robonomics/"
 cd "$WT"
 git add -A
 echo "gh-pages 上會變動的檔案："; git status --short
