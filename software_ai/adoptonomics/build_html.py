@@ -231,6 +231,48 @@ function show(k){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===k)
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
 const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.p===h))show(h);
 """
+
+
+# ---------- 網頁開頭趨勢帶（規格：docs/plan/nomics趨勢圖規格.md v1.1；共用程式 tools/trend_charts/）
+# 預設讀 trend/CURRENT 指向的趨勢活頁簿；檔不存在、有檢查 ERROR、或它記錄的基準活頁簿不是本次建頁的 xlsx 時不插入（stderr 提示）。
+# 參數 --no-trend：不插入。本程式不做任何計算，圖上每一點與文字都取自趨勢活頁簿。
+def trend_band():
+    if "--no-trend" in sys.argv[1:]:
+        return ""
+    cur = HERE / "trend" / "CURRENT"
+    if not cur.exists():
+        return ""
+    path = HERE / "trend" / cur.read_text(encoding="utf-8").split()[0]
+    sys.path.insert(0, str(HERE.parent.parent / "tools" / "trend_charts"))
+    try:
+        import datetime
+        from check_trend import check
+        from trend_svg import load_trend, render_band
+    except ImportError as ex:
+        print(f"趨勢帶未插入：讀不到 tools/trend_charts（{ex}）", file=sys.stderr)
+        return ""
+    if not path.exists():
+        print(f"趨勢帶未插入：找不到 {path.name}", file=sys.stderr)
+        return ""
+    r = check(str(path), datetime.date.today())
+    if r["errors"]:
+        print(f"趨勢帶未插入：{path.name} 有 {len(r['errors'])} 個檢查 ERROR（先跑 tools/trend_charts/check_trend.py）", file=sys.stderr)
+        return ""
+    t = load_trend(str(path))
+    if str(t["meta"].get("基準活頁簿") or "") != xlsx.name:
+        print(f"趨勢帶未插入：趨勢活頁簿對應 {t['meta'].get('基準活頁簿')}，本次建頁的是 {xlsx.name}（基準升版後須重產趨勢活頁簿）", file=sys.stderr)
+        return ""
+    band = render_band(t, heading="最重要與最需追蹤的趨勢", stale_note=r["stale"], dark_auto=False, bg="var(--card)")
+    # 圖卡標題連到內頁分頁（#basket 等）：改用本頁的 show()
+    js = ("<script>document.querySelectorAll('#trend-band a[href^=\"#\"]').forEach(a=>a.addEventListener('click',ev=>{"
+          "const k=a.getAttribute('href').slice(1);if(typeof show!=='function')return;ev.preventDefault();show(k);"
+          "document.querySelector('nav').scrollIntoView()}))</script>")
+    return f'<div class="in" style="padding-top:18px;padding-bottom:6px">{band}</div>', js
+
+
+_tb = trend_band()
+BAND, BAND_JS = _tb if _tb else ("", "")
+
 page = f"""<!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adoptonomics｜AI 滲透與閉環帳</title><style>{CSS}</style></head><body>
@@ -239,10 +281,10 @@ page = f"""<!DOCTYPE html>
 <p>AI 用了多少、用得多深、花了多少錢、拿回多少回報。本頁只呈現 Excel 重算後存下的值，不做任何計算、不可調整。<a href="../" style="color:inherit;text-decoration:underline">回 AI 軟體地圖</a></p>
 <dl class="meta"><div><dt>版本</dt><dd>{e(VER)}</dd></div><div><dt>Excel</dt><dd>{e(xlsx.name)}</dd></div><div><dt>commit</dt><dd>{e(SHA)}</dd></div><div><dt>核對</dt><dd>{name("CHK_Total")} 項，未通過 {name("CHK_NG")}</dd></div></dl>
 </div></header>
-<nav><div class="in" role="tablist">{nav}</div></nav>
+{BAND}<nav><div class="in" role="tablist">{nav}</div></nav>
 {body}
 <footer><div class="in">研究整理，非投資建議。數字全部取自 {e(xlsx.name)}（LibreOffice 重算後存下的值）。來源有利害關係的數字只作對照或上限；標 Assumed 的輸入沒有實證依據，只作敏感度。改值一律改輸入檔、重建 Excel 並升版。</div></footer>
-<script>{JS}</script></body></html>"""
+<script>{JS}</script>{BAND_JS}</body></html>"""
 out = xlsx.with_suffix(".html")
 for old in out.parent.glob("*.html"):
     old.unlink()

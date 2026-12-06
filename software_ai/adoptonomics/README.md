@@ -23,6 +23,49 @@
 | `check_adoptonomics.py` | 核對：錯誤值、防空轉、Checks 頁、由輸入檔獨立重算關鍵輸出、公開檔字樣。CI 以 `python3 check_adoptonomics.py <xlsx>` 執行。 |
 | `publish_adoptonomics.sh` | 發布到 gh-pages `software_ai/adoptonomics/`（預設 dry run；`--push` 才發布；需專案負責人明確指示）。 |
 
+## 趨勢帶（網頁開頭的 5 張趨勢圖；2026-12-06 起）
+
+規格：`docs/plan/nomics趨勢圖規格.md` v1.1；共用畫圖、寫檔、檢查程式在 `tools/trend_charts/`（只呼叫，不複製改寫；要改經交流訊息向 AI供應鏈 提出）。同時適用 `docs/plan/高不確定性預估工作原則.md`：實績、公司自揭、本庫基準分開畫。
+
+| 檔 | 用途 |
+|---|---|
+| `trend/build_trend.py` | 從現行基準活頁簿（`dist/` 內唯一的 Adoptonomics xlsx）產生趨勢活頁簿並寫 `trend/CURRENT`；`--verify` 逐點對回基準儲存格，並重產比對全部圖卡與點 |
+| `trend/<日期>_Adoptonomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿（`Trend_Charts` 每張圖一列、`Trend` 每一點一列）；不含公式、不是基準，基準版號不因它而變。`trend/` 只留現行一份 |
+| `trend/CURRENT` | 現行趨勢活頁簿檔名；`build_html.py` 預設讀它 |
+
+沒有 `trend/seed_actuals.csv` 與 `trend/data/`：五張圖的每一點都已在基準活頁簿（TS、Basket、Subst、Velocity 頁）裡，不需要另外的實績種子檔或外部資料檔。日後要畫基準活頁簿沒有的外部序列時，原始資料放 `trend/data/` 並附 README（來源、授權、取得日）。
+
+| 圖 | 內容 | 畫法 |
+|---|---|---|
+| A1（P｜最重要） | 美國就業者的 AI 輔助工時、節省工時占總工時比（全體、電腦與數學職業） | 四條線（實績；TS 頁），各標最新一季 |
+| A2（A｜最重要） | 公司自揭的 AI 營收 ÷ 同口徑營收（Salesforce、Workday、Accenture） | 空心點連線（Basket 頁 K 欄）；口徑改變處換序列、線斷開；各標第一點與最後一點（推算值不標） |
+| A3（A｜最需追蹤） | AI 營收與全市場上線 IT GW，各換成自己第一點＝1 的倍數 | 需求：Salesforce、Adobe、Workday 的 AI 年化經常性營收（Basket 頁 H 欄相除）；供給：Velocity 頁抄自 Wattonomics 快照的年底值（2025 年底＝1，虛線） |
+| A4（I｜最需追蹤） | 軟體公司淨留存率（Snowflake、HubSpot 新舊口徑、CrowdStrike、Datadog） | 空心點連線（Subst 頁 B 段） |
+| A5（A｜最需追蹤） | Accenture、Cognizant 的營收與員工數，各換成 FY2022＝1 的倍數 | 四條線（Subst 頁 A 段 F、D 欄相除）；營收為實績、員工數為公司自揭（空心點） |
+
+固定做法：
+
+- 圖上每一點只來自基準活頁簿的一個儲存格，或同一欄兩個儲存格相除（換成同一序列基期的倍數，標 Derived，備註寫算式與原值）。「來源」欄＝`檔案路徑｜式子`，`--verify` 以同一份式子重算。儲存格依序列 ID 或公司名掃描定位，不寫死列號；表頭變動即停。
+- `build_trend.py` 不放手打數字：摘要、讀數、圖說裡的數值都由點值格式化（`trend_svg.fmt`，四位有效數字）。摘要對走勢的描述（例如「沒有高於一年前」「逐期上升」）逐句對點值斷言，新資料使描述不成立時程式停下，要求重寫。
+- 摘要上限 120 字（`build_trend.py` 與 `check_trend.py` [8] 都會擋），寫「看什麼、走勢如何、最重要的一個限制」，不放儲存格位址；公司自揭數字的限定詞（超過、接近）放圖說與各點備註。
+- 供給端（全市場上線 IT GW）權威在 AI供應鏈：A3 只讀 Velocity 頁的值並與 `wattonomics/data/` 現行快照的 `WIF_MktGW_YE_*` 交叉比對，註明 Wattonomics 版本，不另估。只畫 2025 年底到 2026 年底；2024 年底到 2025 年底含涵蓋範圍擴大（新納入存量），不畫。
+- A3 各線起點不同，只能比斜率，摘要第一句寫明；圖說列出相反的證據（人數與工時類指標比供給慢）。
+- A4、A5 的橫軸為了不讓標籤重疊：年度值放在會計年度結束所在的年底（或會計年度）那一格，實際期末月寫在各點備註與圖說。
+- 沒有畫 Google 每月 token（權威在 AI供應鏈，Tokenomics 首頁 T5 已畫）、Copilot 席位（供給端同源、公司已停止更新）、Ramp 企業付費率（第三方、授權不明，照規格不畫線）。
+- 公開檔不寫人名；`check_adoptonomics.py` 的公開檔字樣檢查涵蓋展示頁。
+
+改圖或基準升版後的流程：
+
+```
+python3 software_ai/adoptonomics/trend/build_trend.py            # 重產趨勢活頁簿（基準升版時 -t 序號從 1 起）
+python3 software_ai/adoptonomics/trend/build_trend.py --verify   # 逐點對回
+python3 tools/trend_charts/check_trend.py software_ai/adoptonomics/trend/$(cat software_ai/adoptonomics/trend/CURRENT)   # 0 ERROR
+python3 software_ai/adoptonomics/build_html.py                   # 趨勢帶插在標題下方、分頁列之前
+# 發布前：未參與製作的代理逐點核對圖上數字與文字
+```
+
+`build_html.py` 的行為：預設讀 `trend/CURRENT`；檔不存在就不插入趨勢帶、不報錯；趨勢活頁簿有檢查 ERROR，或它記錄的基準活頁簿不是本次建頁的 xlsx（基準已升版而趨勢活頁簿還沒重產），也不插入，並在 stderr 提示。`--no-trend` 不插入（輸出與加入趨勢帶之前相同）。
+
 ## 更新流程（每次有新讀數）
 
 ```
