@@ -183,7 +183,7 @@ SPEC = {
     ["自用 AI 讀法", ["internal_ai_reading", "k_ai"]]]],
   ["全公司：資產負債、折現率、目標價規則、稅與現金流", [
     ["日期（資料截止、股價基準、評價、目標時點）", ["data_date", "px_date", "val_date", "tp_date"]],
-    ["股價、股數與資產負債（評價日）", ["px", "px_val", "sh_out", "sh_dil_q3", "sh_basic_q3", "rsu_unv", "opt_n", "opt_k", "dil_inc", "dil_base", "cash_0", "cash_ye25", "debt_0", "debt_ye25", "fin_lease", "legal_oth", "ag_acc_x", "esc_in"]],
+    ["股價、股數與資產負債（評價日）", ["px", "px_val", "sh_out", "sh_dil_q3", "sh_basic_q3", "rsu_unv", "opt_n", "opt_k", "dil_inc", "dil_base", "cash_0", "cash_ye25", "debt_0", "debt_ye25", "fin_lease", "inv_nm", "legal_oth", "ag_acc_x", "esc_in"]],
     ["特別股與遠期出售", ["mcps", "conv_sh", "pref_2H", "pref_27", "pref_28", "pref_29", "fwd_on", "fwd_sh", "fwd_cash"]],
     ["折現率", ["rf", "beta_cr", "beta_cd", "blume_a", "beta", "erp", "kd_sp", "kd", "wacc_adj", "g_tv", "ronic_sp"]],
     ["目標價規則", ["mid", "t_val", "t_q4", "tp_wA", "tp_wB", "tp_wC", "w_dcf", "t_tgt", "t_hold", "w_ntm27", "cons_tp", "dps_tgt", "sbc_add", "tv_alt"]],
@@ -245,7 +245,7 @@ def _v13():
     PLW = wb["PL"]
     r13 = find("README", "v1.3 展示層")
     RM_ = {k: r13 + 1 + i for i, k in enumerate(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"])}
-    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.2.3"), wb["README"][f"A{RM_['ver']}"].value
+    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.2.4"), wb["README"][f"A{RM_['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = cfg["hero"]["note"]
     cfg["hero"]["note"] = [f"@README!A{RM_['hero']}"]
