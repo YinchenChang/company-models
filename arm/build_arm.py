@@ -478,8 +478,8 @@ def _ebit(s_, y):
 DPATHS = [dict(name=s_, label=f"情境 {s_}（{SCN_NAME[s_]}）", rev={y: f"PL!{XC[y]}{XR[s_]['rev']}" for y in YRS6}, rev0=f"PL!{XC[2026]}{XR[s_]['rev']}",
                ebit={y: _ebit(s_, y) for y in YRS6}, tax={y: "tx_f" for y in YRS6}, ebit_note="non-GAAP 營業利益 − sbc_rev × 營收；FY2030 起由淨利還原") for s_ in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, list(YRS6), 0.25, conv_from=2029, title="三情境 FCFF 明細（US$B；會計年度 3 月底；評價日後 FY2027 只計 0.25 年）", fmt="#,##0.000", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="h_cash_q2+h_sti_q2+h_inv_q2-h_lsc_q2-h_lsn_q2",
-                             nc_note="2026-09-30 資產負債表（US$B；6-K 2026-11-04）：現金 3.251＋短期投資 0.370＋權益投資 0.599 − 營業租賃 0.045 − 0.435") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="h_cash_q2+h_sti_q2+h_inv_q2-h_lsc_q2-h_lsn_q2-0.059",
+                             nc_note="2026-09-30 資產負債表（US$B；6-K 2026-11-04）：現金 3.251＋短期投資 0.370＋權益投資 0.599 − 營業租賃 0.045 − 0.435 − 融資租賃 0.059（20-F，2026-03-31）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 SDCF = FD.write_summary(wb, V, t0 + 1, RD_, list(SC), ["tp_wA", "tp_wB", "tp_wC"], fmt=PXF, title="0.1 DCF（標準版：無槓桿自由現金流 FCFF＋WACC；明細見 DCF 頁）", beta_note="自算產業 β，Blume 調整，重新加槓桿")

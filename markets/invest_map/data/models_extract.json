@@ -885,89 +885,89 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "CBRS": {
-  "model": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx",
+  "model": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx",
   "v2": true,
   "tp": {
-   "value": 89.2496367205588,
+   "value": 92.2592857122036,
    "cell": "Val!B41",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tp_dcf": {
-   "value": 32.6678306347137,
+   "value": 32.677727148673,
    "cell": "Val!B23",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tp_comp": {
-   "value": 145.831442806404,
+   "value": 151.840844275734,
    "cell": "Val!B42",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tp_cons": {
    "value": 282.55,
    "cell": "Val!B43",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "up": {
-   "value": -0.15290778404075,
+   "value": -0.124342399045691,
    "cell": "Val!B44",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "up_comp": {
-   "value": 0.384125298237269,
+   "value": 0.441162137761695,
    "cell": "Val!B45",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tp_comp_adj": {
-   "value": 145.831442806404,
+   "value": 151.840844275734,
    "cell": "Val!B66",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B52",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B53",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "dcf_A": {
-   "value": 74.5618267062411,
+   "value": 75.9764779049955,
    "cell": "Val!B20",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!D20",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "model_px": {
    "value": 105.360001,
    "cell": "Val!B57",
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx",
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B16",
-    "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+    "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C16",
-    "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+    "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
    },
    "tp_cur": {
-    "value": 89.2496367205588,
+    "value": 92.2592857122036,
     "cell": "Coord!B12",
-    "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+    "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
    },
    "tp_alt": {
-    "value": 89.2496367205588,
+    "value": 92.2592857122036,
     "cell": "Coord!C12",
-    "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+    "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
    },
    "differ": false
   },
@@ -1071,7 +1071,7 @@
      "PL!J96"
     ]
    ],
-   "file": "cbrs/dist/20261121_Cerebras個股模型_v0.1.5.xlsx"
+   "file": "cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -6264,94 +6264,94 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "ASML": {
-  "model": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx",
+  "model": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx",
   "v2": true,
   "tp": {
-   "value": 1292.69697979152,
+   "value": 1293.67167644875,
    "cell": "Val!B115",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tp_dcf": {
-   "value": 531.510487504775,
+   "value": 533.459880819235,
    "cell": "Val!B100",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tp_comp": {
    "value": 1218.76004342849,
    "cell": "Val!B116",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tp_cons": {
    "value": 2108,
    "cell": "Val!B117",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "up": {
-   "value": 0.0228651128905921,
+   "value": 0.0236363556659038,
    "cell": "Val!B118",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "up_comp": {
    "value": -0.0356385534303084,
    "cell": "Val!B119",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tp_comp_adj": {
    "value": 2053.88347207827,
    "cell": "Val!B146",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "old_rule": {
    "value": 1782.37911745064,
    "cell": "Val!B6",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tier6": {
    "value": "0%–25%",
    "cell": "Val!B125",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B126",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "dcf_A": {
-   "value": 736.22227442468,
+   "value": 738.367159179927,
    "cell": "Val!B97",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "dcf_C": {
-   "value": 349.183796819492,
+   "value": 350.931651976456,
    "cell": "Val!D97",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "model_px": {
    "value": 1263.800049,
    "cell": "Val!B16",
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx",
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx",
    "date": "2026-12-03"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    "tp_cur": {
-    "value": 1292.69697979152,
+    "value": 1293.67167644875,
     "cell": "Coord!B11",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    "tp_alt": {
-    "value": 1186.86093076017,
+    "value": 1187.80224132245,
     "cell": "Coord!C11",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    "differ": false
   },
@@ -6359,17 +6359,17 @@
    {
     "value": 19.9462059286465,
     "cell": "Val!B19",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    {
     "value": 23.4381528581682,
     "cell": "Val!C19",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    },
    {
     "value": 31.4495846006656,
     "cell": "Val!D19",
-    "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+    "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
    }
   ],
   "cash": {
@@ -6427,7 +6427,7 @@
      "PL!G34"
     ]
    ],
-   "file": "asml/dist/20261121_ASML個股模型_v0.3.7.xlsx"
+   "file": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -7544,94 +7544,94 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "BESI": {
-  "model": "besi/dist/20261121_BESI模型_v0.2.6.xlsx",
+  "model": "besi/dist/20261206_BESI模型_v0.2.7.xlsx",
   "v2": true,
   "tp": {
-   "value": 144.48925186574,
+   "value": 144.362446910999,
    "cell": "Val!B112",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tp_dcf": {
-   "value": 75.0742393160819,
+   "value": 74.8206294066006,
    "cell": "Val!B97",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tp_comp": {
    "value": 163.38996296882,
    "cell": "Val!B113",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tp_cons": {
    "value": 270.57,
    "cell": "Val!B114",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "up": {
-   "value": -0.0147340076553978,
+   "value": -0.0155986851864492,
    "cell": "Val!B115",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "up_comp": {
    "value": 0.114149128221719,
    "cell": "Val!B116",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tp_comp_adj": {
    "value": 213.904264415398,
    "cell": "Val!B144",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "old_rule": {
    "value": 217.242316535189,
    "cell": "Val!B6",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B123",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B124",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "dcf_A": {
-   "value": 124.178422095271,
+   "value": 123.596801660771,
    "cell": "Val!B94",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "dcf_C": {
-   "value": 37.7506679049301,
+   "value": 37.7638202621913,
    "cell": "Val!D94",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "model_px": {
    "value": 146.649994,
    "cell": "Val!B68",
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx",
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx",
    "date": "2026-12-03"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    "tp_cur": {
-    "value": 144.48925186574,
+    "value": 144.362446910999,
     "cell": "Coord!B11",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    "tp_alt": {
-    "value": 138.643996194703,
+    "value": 138.529902535495,
     "cell": "Coord!C11",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    "differ": false
   },
@@ -7639,17 +7639,17 @@
    {
     "value": 13.206133898838,
     "cell": "Val!B71",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    {
     "value": 25.5386881085396,
     "cell": "Val!C71",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    },
    {
     "value": 42.1809396224619,
     "cell": "Val!D71",
-    "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+    "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
    }
   ],
   "cash": {
@@ -7707,7 +7707,7 @@
      "PL!G31"
     ]
    ],
-   "file": "besi/dist/20261121_BESI模型_v0.2.6.xlsx"
+   "file": "besi/dist/20261206_BESI模型_v0.2.7.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10051,89 +10051,89 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "ARM": {
-  "model": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx",
+  "model": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx",
   "v2": true,
   "tp": {
-   "value": 39.1823710781798,
+   "value": 39.1514592262576,
    "cell": "Val!B44",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tp_dcf": {
-   "value": 14.5462125094214,
+   "value": 14.4843888055769,
    "cell": "Val!B24",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tp_comp": {
    "value": 63.8185296469382,
    "cell": "Val!B45",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tp_cons": {
    "value": 273.4,
    "cell": "Val!B46",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "up": {
-   "value": -0.757219336260236,
+   "value": -0.757410871374641,
    "cell": "Val!B47",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "up_comp": {
    "value": -0.604569489792622,
    "cell": "Val!B48",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tp_comp_adj": {
    "value": 63.8185296469382,
    "cell": "Val!B94",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tier6": {
    "value": "小於 −50%",
    "cell": "Val!B49",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "rec": {
    "value": "強力放空",
    "cell": "Val!B50",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "dcf_A": {
-   "value": 20.7018788193733,
+   "value": 20.6404461224247,
    "cell": "Val!B21",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "dcf_C": {
-   "value": 8.84558225001297,
+   "value": 8.78339700296966,
    "cell": "Val!D21",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "model_px": {
    "value": 161.389999,
    "cell": "Val!B64",
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx",
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "強力放空",
     "cell": "Coord!B15",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    "rec_alt": {
     "value": "強力放空",
     "cell": "Coord!C15",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    "tp_cur": {
-    "value": 39.1823710781798,
+    "value": 39.1514592262576,
     "cell": "Coord!B11",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    "tp_alt": {
-    "value": 37.9291056345057,
+    "value": 37.8981786231885,
     "cell": "Coord!C11",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    "differ": false
   },
@@ -10141,17 +10141,17 @@
    {
     "value": 58.9998215546163,
     "cell": "Val!B67",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    {
     "value": 63.4641300088712,
     "cell": "Val!C67",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    },
    {
     "value": 68.5692236902605,
     "cell": "Val!D67",
-    "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+    "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
    }
   ],
   "cash": {
@@ -10194,7 +10194,7 @@
      "PL!G39"
     ]
    ],
-   "file": "arm/dist/20261121_Arm個股模型_v0.3.7.xlsx"
+   "file": "arm/dist/20261206_Arm個股模型_v0.3.8.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },

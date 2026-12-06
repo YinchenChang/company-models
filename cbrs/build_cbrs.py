@@ -467,7 +467,7 @@ dn("tp_comp_adj", f"Val!$B${T['compadj']}")
 import relative_multiple as _RM_W3  # noqa: E402
 _RM_W3.mark_unadjusted(V, "#,##0.00", upto=T["rmk"])
 r += 1
-r = FD.write_checks(V, r, nc_bs="Q!F35+Q!F36+inv_k*Q!F37-Q!F42-Q!F43", nc_note="現金＋短期投資＋受限現金 − OpenAI 貸款 − 租賃（Q 頁 2026-09-30）")
+r = FD.write_checks(V, r, nc_bs="Q!F35+Q!F36-Q!F42-Q!F43", nc_note="現金＋短期投資 − OpenAI 貸款 − 租賃（Q 頁 2026-09-30；受限現金 Q!F37 不計，規格 3a）")
 for c, w in zip("ABCDEF", (60, 14, 14, 14, 90, 30)): V.column_dimensions[c].width = w
 
 # ---------------- Recon ----------------
