@@ -176,9 +176,13 @@ jobs:
           tar xzf /tmp/art/prices/data.tgz
           while IFS= read -r f; do [ -n "$f" ] && rm -f -- "$f"; done < /tmp/art/prices/deleted.txt
           : > /tmp/failed.txt
-          for S in $(python3 -c "import json;print(' '.join(sorted(json.load(open('software_ai/data/tools/weekly/targets.json',encoding='utf-8'))['targets'])))"); do
-            if [ "$(cat /tmp/art/slug-$S/status.txt 2>/dev/null)" = OK ]; then tar xzf "/tmp/art/slug-$S/files.tgz"; else echo "$S" >> /tmp/failed.txt; echo "::warning::$S 建置未過，沿用上週成品"; fi
+          ALL=$(python3 -c "import json;print(' '.join(sorted(json.load(open('software_ai/data/tools/weekly/targets.json',encoding='utf-8'))['targets'])))")
+          for S in $ALL; do
+            if [ "$(cat /tmp/art/slug-$S/status.txt 2>/dev/null)" != OK ]; then echo "$S" >> /tmp/failed.txt; echo "::warning::$S 建置未過，沿用上週成品"; fi
           done
+          # 上游沿用上週時，讀它目標價的下游也沿用上週（targets.json 的 pre；Gemini G-S01 2026-12-04 第三類）
+          for S in $(python3 software_ai/data/tools/weekly/deps.py /tmp/failed.txt); do echo "$S" >> /tmp/failed.txt; echo "::warning::$S 的上游沿用上週，本家也沿用上週成品"; done
+          for S in $ALL; do grep -qx "$S" /tmp/failed.txt || tar xzf "/tmp/art/slug-$S/files.tgz"; done
           echo "建置未過：$(tr '\n' ' ' < /tmp/failed.txt)"
       - name: 地圖重抽與獨立核對
         run: |
@@ -193,6 +197,7 @@ jobs:
             python3 -c "import json;print('\n'.join(k for k,v in json.load(open('/tmp/verify.json'))['results'].items() if not v['ok']))" > /tmp/vfail.txt
             cat /tmp/verify1.md
             while IFS= read -r S; do [ -n "$S" ] || continue; echo "::warning::$S 核對未過，沿用上週成品"; git checkout -q -- "software_ai/$S"; git clean -fdq -- "software_ai/$S"; echo "$S" >> /tmp/failed.txt; done < /tmp/vfail.txt
+            for S in $(python3 software_ai/data/tools/weekly/deps.py /tmp/failed.txt); do echo "::warning::$S 的上游沿用上週，本家也沿用上週成品"; git checkout -q -- "software_ai/$S"; git clean -fdq -- "software_ai/$S"; echo "$S" >> /tmp/failed.txt; done
             mapbuild
             SKIP=$(paste -sd, /tmp/failed.txt)
             python3 software_ai/data/tools/weekly/verify.py --old /tmp/old_extract.json --json /tmp/verify.json --skip "$SKIP" > /tmp/verify1.md

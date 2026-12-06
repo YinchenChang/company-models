@@ -69,7 +69,8 @@ def latest(folder, ext):
 
 
 def rel(p):
-    return os.path.relpath(p, ROOT)
+    # 一律用正斜線：Windows 上 relpath 回傳反斜線，會與 Linux 產生的 models_extract.json 比對不符（Gemini G-S01 2026-12-04 第三類）
+    return os.path.relpath(p, ROOT).replace(os.sep, "/")
 
 
 def recalc(path, tmp):

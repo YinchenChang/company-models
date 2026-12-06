@@ -30,7 +30,7 @@ software_ai 的模型自工作單 G14 起**在建置時讀 `software_ai/data/` �
 
 ## 排程
 `.github/workflows/swai-weekly-px.yml`：抓價 → 30 家並行重建（每家一個 job）→ 彙整（地圖重抽、核對、報告 `data/px/weekly_report_<日期>.md`）→ 推分支 `weekly-px-swai/<日期>-<run>`，核對全過且沿用上週者不超過 3 家才推 main。
-- 一家建置或核對不過：只有那一家沿用上週成品，報告列出。
+- 一家建置或核對不過：那一家沿用上週成品，報告列出；讀它目標價的下游（`targets.json` 的 `pre`，現為 Zscaler 讀 CrowdStrike）也一併沿用上週（`deps.py`），避免下游引用沒有交付的上游新值。沿用家數的上限（3 家）把這些下游也算進去。
 - AI 軟體地圖的對外發布不在排程內（30 家版首次發布需專案負責人點名）。
 
 ## 試跑（不推 main）
