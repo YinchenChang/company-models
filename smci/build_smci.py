@@ -196,10 +196,10 @@ _FD = FD.in_rows(dict(
     kd=("=0.19457/((5.059+9.26)/2)", "Derived", SA_IS + "：FY2026 利息費用 194.57 ÷ 平均總債務（FY2025 5,059、FY2026 9,260；" + SA_BY + "）", "可轉債票息低；含租賃"),
     tax_w=("=(0.0521+0.1301+0.1996)/3", "Derived", SA_IS + "：有效稅率 FY2024 5.21%、FY2025 13.01%、FY2026 19.96%（所得稅 63.29／156.85／556.33 ÷ 稅前 1,216／1,206／2,787）",
            "FY2026、1Q FY27 指引約 20%，近三年平均偏低（NOPAT 偏高）；美國法定 21%"),
-    debt=("=1.963+6.683", "Verified", SA_BS + "：短期借款 1,963＋長期債務 6,683（含可轉債；總債務 9,234 含租賃 588）", NO2),
-    lease=(0.58805, "Verified", SA_BS + "：長期租賃負債 588.05", NO2),
+    debt=("=1.963+6.683", "Verified", SA_BS + "：短期借款 1,963＋長期債務 6,683（含可轉債；stockanalysis 總債務 9,234 含其租賃口徑 588，本模型租賃另見 lease_v）", NO2),
+    lease=("=(42.971+489.562)/1000", "Verified", "Super Micro 10-Q（1Q FY27，季度結束 2026-09-30） Note 10 Leases：營業租賃負債 流動 42,971（列 Accrued liabilities）＋非流動 489,562（列 Other long-term liabilities）＝532,533 千美元（規格 3a 租賃全額列債務）。v0.3.9 以前 0.58805 誤用資產負債表 Other long-term liabilities 合計 588,045（含租賃以外項目）（Gemini G-A01 第 16 批 A01-smci-02）", NO2),
     cash=(6.897, "Verified", SA_BS + "：現金及約當現金 6,897（含 2026-06 增資與特別股募資）", NO2),
-    inv=(0.0, "Verified", SA_BS + "：未列長期投資", NO2),
+    inv=("=(15.099+144.23)/1000", "Verified", "Super Micro 10-Q（1Q FY27，季度結束 2026-09-30）：上市權益證券 15,099 千（Note 3 公允價值 Level 1，列預付費用及其他流動資產）＋非上市權益證券帳面 144,230 千（Note 4 measurement alternative，列其他資產；含 Vernon 機房轉授權人投資 92.5 百萬美元）＝159,329 千美元，帳面計入（規格 3a）。v0.3.9 以前為 0（Gemini G-A01 第 16 批 A01-smci-01）", "權益法投資（儲能公司；FY2026 投資 11.0 百萬美元、董事席次約 33%，本季認列損失 979 千）原文未揭露期末帳面餘額，不計入（金額小）；Sens「淨現金不含權益投資」測不計"),
     mi=("=0.00016+pref_div*29/12", "Derived", SA_BS + "：非控制權益 0.16；另加強制可轉換特別股在 2029-06 轉換前應付的股利（pref_div × 29 個月，未折現；特別股本身以轉換股數計入 sh_v）", "In 頁 pref_div、conv_sh（公司 2026-06-11 定價公告）"),
     stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=SA_BS + "（最新一季 1Q FY27，已公布）",
               div=("=0.875*86.25/1000", "Verified", "強制可轉換特別股已宣告股利：每股特別股 17.50 美元＝每存託股 0.875 美元，登記日 2026-11-15、發放日 2026-12-01（公司 8-K 2026-11-03，https://www.sec.gov/Archives/edgar/data/0001375365/000137536526000026/smci-20261103.htm）× 8,625 萬存託股（In 頁 pref_div 同口徑）＝0.0755（US$B），落在 2026-09-30～2026-12-31；普通股不配息",
@@ -584,8 +584,8 @@ DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C'
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tax_w" for y in FY_X}, ebit_note="FY2030 起＝淨利 ÷ nio_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.5, title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日後只計 2027-01～06）", stub=True,
                       note="淨現金滾到評價日（v0.3.2）：資產負債表日 2026-09-30 → 評價日 2026-12-31；stub FCFF＝各情境 FY2027（2026-07～2027-06，含 stub 期）FCFF × stub_frac（模組預設），再扣已宣告股利 stub_div")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="6.897+0-(1.963+6.683)-0.58805-mi_v",
-                             nc_note="1Q FY27 資產負債表（US$B）：現金 6.897 − 短期借款 1.963 − 長期債務 6.683 − 租賃 0.588 − 非控制權益與特別股轉換前股利（mi_v）") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="6.897+(15.099+144.23)/1000-(1.963+6.683)-(42.971+489.562)/1000-mi_v",
+                             nc_note="1Q FY27 資產負債表與 10-Q 附註（US$B）：現金 6.897＋權益證券 0.159（上市 0.015＋非上市 0.144）− 短期借款 1.963 − 長期債務 6.683 − 營業租賃 0.533（流動 0.043＋非流動 0.490）− 非控制權益與特別股轉換前股利（mi_v）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 assert FD.summary_rows(stub=True) <= 20   # 原 0.1 節列數；0.2 節起列號不變
@@ -629,7 +629,7 @@ V["B48"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋�
             "EV 減淨負債與特別股轉換前股利 ÷ 評價日股數（普通股＋未既得 RSU＋選擇權庫藏股法＋特別股轉換；v0.3.6），以股權成本推到 12 個月後（DCF 頁、tools/fcff_dcf.py）。β 為自算產業 β（美國伺服器／EMS 同業 8 家無槓桿 β 中位數，Blume 調整）依 Supermicro D/E 重新加槓桿；治理與會計風險不另加溢酬。營運資金約占營收三分之一，營收高成長年度 FCFF 為負。"
             "Comparable：Dell、HPE、緯穎、廣達、緯創前瞻 P/E 中位數（不含 A 股）；同業倍數未反映美超微的治理與會計折價（自身前瞻 P/E 約 7x），偏誤向上。"
             "EPS 為 GAAP 稀釋兩類法口徑（v0.3.6：分母加強制可轉換特別股參與股數、分子加回可轉債稅後利息）。FY2030 起為收斂法；FY2030 起參與股數改為轉換股數。治理風險不改折現率，以 Sens 案例呈現。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 ×0.8／0.85）、C＝不如預期（顆數 ×0.6）")
+            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 × In 頁 um28_B／um29_B＝" + f"{TS['um28_B'][0]:.3f}／{TS['um29_B'][0]:.3f}" + "，讀 tsmc 成品＝Siliconomics 基準係數）、C＝不如預期（顆數 ×" + f"{TS['um28_C'][0]:g}" + "）")   # Gemini G-A01 第 16 批 A01-dell-03／A01-smci-03：原寫死「×0.8／0.85」，改讀實際情境 B 係數（tsmc 成品 In 頁，與本模型 In 頁 um28_B、um29_B 同值）
 for r_ in (T["dcftp"], 35, 39):
     V[f"B{r_}"].fill = KEY
 V.column_dimensions["A"].width = 58
@@ -1074,6 +1074,10 @@ if _CR:   # v0.3.8（2026-11-16）：現價與同業報價改 2026-11-13 收盤�
     print(PX.apply(wb, POST))
     import px1120_post as PX2  # noqa: E402   v0.3.9（2026-11-21）：改 2026-11-20 收盤（工作單 px1120）
     print(PX2.apply(wb, POST))
+VER_NOTE_SMCI = '依 1Q FY27 10-Q 更正（Gemini G-A01 第 16 批 A01-smci-01、02、03）——(1) 非營業投資 0 → 0.159 十億美元（上市權益證券 15,099＋非上市權益證券 144,230 千美元；權益法投資帳面未揭露不計）；(2) 租賃負債 0.588 → 0.533（營業租賃負債流動 42,971＋非流動 489,562；原誤用資產負債表其他長期負債合計）；(3) Val 情境對應與 Coord 頁 tsmc、Wattonomics 版號改讀現行值。以 12 月 4 日收盤 24.53 計加權目標價 71.88 → 72.00，強力買進不變'
+# v0.3.10（2026-12-06，Gemini G-A01 第 16 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-06", note=VER_NOTE_SMCI, short='權益投資、租賃負債與情境 B 係數文字（Gemini G-A01 第 16 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "smci")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("R4_NOOP"): pass
