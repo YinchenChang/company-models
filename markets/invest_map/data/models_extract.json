@@ -12110,85 +12110,85 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "MSFT": {
-  "model": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx",
+  "model": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 357.017553661373,
-   "cell": "Val!B36",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": 359.103361757059,
+   "cell": "Val!B37",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "tp_dcf": {
-   "value": 324.903396707086,
-   "cell": "Val!B14",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": 327.382361318656,
+   "cell": "Val!B15",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "tp_comp": {
-   "value": 389.131710615659,
-   "cell": "Val!B31",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": 390.824362195463,
+   "cell": "Val!B32",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "tp_cons": {
    "value": 605.12,
-   "cell": "Val!B38",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "cell": "Val!B39",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "up": {
-   "value": -0.26315208110837,
-   "cell": "Val!B40",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": -0.258847185344136,
+   "cell": "Val!B41",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "up_comp": {
-   "value": -0.196871727450551,
-   "cell": "Val!B41",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": -0.193378266747579,
+   "cell": "Val!B42",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "tier6": {
    "value": "−50%～−25%",
-   "cell": "Val!B42",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "cell": "Val!B43",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "rec": {
    "value": "放空",
-   "cell": "Val!B43",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "cell": "Val!B44",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "dcf_A": {
-   "value": 364.801247464852,
-   "cell": "Val!B13",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": 367.350846991663,
+   "cell": "Val!B14",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "dcf_C": {
-   "value": 281.135502410061,
-   "cell": "Val!D13",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+   "value": 283.536980604562,
+   "cell": "Val!D14",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
   },
   "model_px": {
    "value": 484.52,
-   "cell": "Val!B39",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx",
+   "cell": "Val!B40",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx",
    "date": "2026-11-20"
   },
   "pe_fy28": [
    {
     "value": 19.5473307572488,
-    "cell": "Val!B52",
-    "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+    "cell": "Val!B53",
+    "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
    },
    {
     "value": 20.5772950569986,
-    "cell": "Val!C52",
-    "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+    "cell": "Val!C53",
+    "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
    },
    {
     "value": 21.9381142934771,
-    "cell": "Val!D52",
-    "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx"
+    "cell": "Val!D53",
+    "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
    }
   ],
   "cash": {
    "basis": "現金流",
-   "file": "microsoft/dist/20261124_Microsoft個股模型_v0.3.11.xlsx",
+   "file": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 363.3、C 137.9）",
    "values": [
     [
@@ -12201,68 +12201,68 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "AMZN": {
-  "model": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx",
+  "model": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 216.927163915949,
+   "value": 215.998405339016,
    "cell": "Val!B19",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "tp_dcf": {
-   "value": 147.333672641715,
+   "value": 144.941897739072,
    "cell": "Val!B17",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "tp_comp": {
-   "value": 286.520655190183,
+   "value": 287.05491293896,
    "cell": "Val!B18",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "tp_cons": {
    "value": 332.41,
    "cell": "Val!B25",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "up": {
-   "value": -0.121111887545786,
+   "value": -0.12487478592085,
    "cell": "Val!B21",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "up_comp": {
-   "value": 0.160848615145381,
+   "value": 0.163013179397778,
    "cell": "Val!B22",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B23",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B24",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "dcf_A": {
-   "value": 193.197057117685,
+   "value": 189.878371327047,
    "cell": "Val!B5",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "dcf_C": {
-   "value": 120.225579727422,
+   "value": 118.381666408963,
    "cell": "Val!D5",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx"
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
   },
   "model_px": {
    "value": 246.82,
    "cell": "Val!B20",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx",
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "amazon/dist/20261124_Amazon個股模型_v0.3.10.xlsx",
+   "file": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 258.3、C 37.7）",
    "values": [
     [
@@ -12275,73 +12275,73 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "GOOGL": {
-  "model": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx",
+  "model": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 233.917208090093,
+   "value": 234.533704525117,
    "cell": "Val!B8",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "tp_dcf": {
-   "value": 188.557617428299,
+   "value": 189.191587615958,
    "cell": "Val!B6",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "tp_comp": {
-   "value": 279.276798751886,
+   "value": 279.875821434276,
    "cell": "Val!B7",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "tp_cons": {
    "value": 429.12,
    "cell": "Val!B10",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "up": {
-   "value": -0.118258479060301,
+   "value": -0.11593462050919,
    "cell": "Val!B11",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "up_comp": {
-   "value": 0.0527226761351209,
+   "value": 0.0549806680774865,
    "cell": "Val!B12",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B13",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B14",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "dcf_A": {
-   "value": 218.27310494666,
+   "value": 218.907075134318,
    "cell": "Val!B109",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "dcf_C": {
-   "value": 148.786757625785,
+   "value": 149.420727813443,
    "cell": "Val!D109",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx"
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
   },
   "model_px": {
    "value": 265.29,
    "cell": "Val!B9",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx",
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "alphabet/dist/20261124_Alphabet個股模型_v0.3.12.xlsx",
-   "label": "自由現金流扣股利五年合計（基準情境 B；A 76.7、C -146.7）",
+   "file": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx",
+   "label": "自由現金流扣股利五年合計（基準情境 B；A 75.6、C -147.9）",
    "values": [
     [
      "情境 B 五年合計",
-     -1.57866839569394,
+     -2.81457216102747,
      "CF!C6"
     ]
    ]

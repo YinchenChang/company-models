@@ -22,21 +22,21 @@ asof: 2026-10-27
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| **Agents and Infra**（分部） | 雲端、AI 算力與商用軟體 | 80.8%（2,681.3 億美元）；FY26Q4 82.9% | FY2026（至 2026-06）；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M5、Q!H5；Derived＝÷Q!M18、Q!H18] |
-| 　Azure | 雲端與 AI 用量型服務、虛擬桌面 | 30.7%（1,019.4 億美元）；FY26Q4 32.7% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M6、Q!H6；Derived] |
-| 　Microsoft 365 cloud | Microsoft 365 雲端訂閱（含 Copilot 加購） | 30.2%（1,003.0 億美元）；FY26Q4 29.7% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M7、Q!H7；Derived] |
-| 　Productivity and server licensing | 非雲端的辦公軟體與伺服器授權 | 11.2%（372.9 億美元）；FY26Q4 12.3% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M8、Q!H8；Derived] |
-| 　Industry solutions | Dynamics、LinkedIn 人才與銷售方案、醫療雲 | 6.1%（203.5 億美元）；FY26Q4 5.9% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M9、Q!H9；microsoft_facts_20261008.json 產品別口徑說明；Derived] |
-| 　Frontier and support services | 企業支援與顧問服務 | 2.5%（82.6 億美元）；FY26Q4 2.3% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M10、Q!H10；Derived] |
-| **Devices and Consumer**（分部） | 消費端產品 | 19.2%（637.1 億美元）；FY26Q4 17.1% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M12、Q!H12；Derived] |
-| 　Search and advertising | Bing 搜尋廣告、LinkedIn 行銷與 Premium | 7.5%（248.4 億美元）；FY26Q4 7.1% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M13、Q!H13；Derived] |
-| 　XBOX | 遊戲內容、服務與主機 | 6.6%（217.9 億美元）；FY26Q4 5.5% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M14、Q!H14；Derived] |
-| 　Windows OEM and devices | 預載在新電腦的 Windows 授權、Surface 等裝置 | 5.1%（170.9 億美元）；FY26Q4 4.5% | FY2026；FY26Q4 | [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M15、Q!H15；Derived] |
+| **Agents and Infra**（分部） | 雲端、AI 算力與商用軟體 | 80.8%（2,681.3 億美元）；FY26Q4 82.9% | FY2026（至 2026-06）；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M5、Q!H5；Derived＝÷Q!M18、Q!H18] |
+| 　Azure | 雲端與 AI 用量型服務、虛擬桌面 | 30.7%（1,019.4 億美元）；FY26Q4 32.7% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M6、Q!H6；Derived] |
+| 　Microsoft 365 cloud | Microsoft 365 雲端訂閱（含 Copilot 加購） | 30.2%（1,003.0 億美元）；FY26Q4 29.7% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M7、Q!H7；Derived] |
+| 　Productivity and server licensing | 非雲端的辦公軟體與伺服器授權 | 11.2%（372.9 億美元）；FY26Q4 12.3% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M8、Q!H8；Derived] |
+| 　Industry solutions | Dynamics、LinkedIn 人才與銷售方案、醫療雲 | 6.1%（203.5 億美元）；FY26Q4 5.9% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M9、Q!H9；microsoft_facts_20261008.json 產品別口徑說明；Derived] |
+| 　Frontier and support services | 企業支援與顧問服務 | 2.5%（82.6 億美元）；FY26Q4 2.3% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M10、Q!H10；Derived] |
+| **Devices and Consumer**（分部） | 消費端產品 | 19.2%（637.1 億美元）；FY26Q4 17.1% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M12、Q!H12；Derived] |
+| 　Search and advertising | Bing 搜尋廣告、LinkedIn 行銷與 Premium | 7.5%（248.4 億美元）；FY26Q4 7.1% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M13、Q!H13；Derived] |
+| 　XBOX | 遊戲內容、服務與主機 | 6.6%（217.9 億美元）；FY26Q4 5.5% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M14、Q!H14；Derived] |
+| 　Windows OEM and devices | 預載在新電腦的 Windows 授權、Surface 等裝置 | 5.1%（170.9 億美元）；FY26Q4 4.5% | FY2026；FY26Q4 | [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M15、Q!H15；Derived] |
 
-- 口徑：FY2027 起的兩分部、八條產品線（2026-09-02 8-K 重編 FY2025–FY2026 各季）；兩分部合計 3,318.39 億美元＝全公司營收，FY26Q4 單季 900.07 億美元，核對列為 0 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M17、Q!M18、Q!H18、Q!M19]。
-- 舊三分部（FY2026 以前口徑）對照：生產力與商業流程 1,399.96 億、智慧雲 1,377.91 億、更多個人運算 540.52 億美元 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M47、Q!M48、Q!M49]。
-- 成長最快的是 Azure：FY26Q4 年增 42%（重編口徑）[本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!H51]；模型把 Azure 再拆成 Azure AI（FY2026 模型估計約 278 億美元）與其他，Microsoft 365 cloud 拆出 Copilot（約 52.5 億美元，估計），兩者公司皆未揭露 [本專案：microsoft/docs/reports/20261027_microsoft_v0.3_分部架構.md 3.1]。
-- 分部營業利益 FY2026：Agents and Infra 1,363.65 億、Devices and Consumer 188.72 億美元 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Q!M21、Q!M22]；對 OpenAI 的商業收入 241 億美元 [本專案：microsoft_facts_20261008.json oai.rev.fy2026]。
+- 口徑：FY2027 起的兩分部、八條產品線（2026-09-02 8-K 重編 FY2025–FY2026 各季）；兩分部合計 3,318.39 億美元＝全公司營收，FY26Q4 單季 900.07 億美元，核對列為 0 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M17、Q!M18、Q!H18、Q!M19]。
+- 舊三分部（FY2026 以前口徑）對照：生產力與商業流程 1,399.96 億、智慧雲 1,377.91 億、更多個人運算 540.52 億美元 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M47、Q!M48、Q!M49]。
+- 成長最快的是 Azure：FY26Q4 年增 42%（重編口徑）[本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!H51]；模型把 Azure 再拆成 Azure AI（FY2026 模型估計約 278 億美元）與其他，Microsoft 365 cloud 拆出 Copilot（約 52.5 億美元，估計），兩者公司皆未揭露 [本專案：microsoft/docs/reports/20261027_microsoft_v0.3_分部架構.md 3.1]。
+- 分部營業利益 FY2026：Agents and Infra 1,363.65 億、Devices and Consumer 188.72 億美元 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Q!M21、Q!M22]；對 OpenAI 的商業收入 241 億美元 [本專案：microsoft_facts_20261008.json oai.rev.fy2026]。
 
 ## 市場定位與產業位置
 - 雲端市占：本專案未建立。
@@ -95,7 +95,7 @@ asof: 2026-10-27
 
 ## 近期重大事件
 - 2026-10-28｜FY27Q1 財報：營收 922.79 億美元、稀釋 EPS 4.92 美元；Azure 營收 331.65 億（年增 48%）；Microsoft Cloud 營收 639 億、毛利率 66%；商用 RPO 6,770 億；資本支出（含融資租賃）452 億｜AI 雲成長延續，資本支出同步放大 [本專案：microsoft_facts_FY27Q1_20261029.json q.rev.fy27q1、q.epsDil.fy27q1、q.prod27.azure.fy27q1、q.azure27.growth.fy27q1、msCloud.rev.fy27q1、msCloud.gm.fy27q1、rpo.commercial.fy27q1、capexFL.fy27q1]
-- 2026-10-28｜FY27Q2 指引：營收 960–971 億美元、Azure 年增 49–50%（固定匯率）、資本支出至少 500 億；曆年 2026 資本支出約 1,700 億｜現行模型（v0.3.11）加權目標價 357.02 美元，評級為「放空」[本專案：microsoft_facts_FY27Q1_20261029.json guid.fy27q2.rev、guid.fy27q2.azure、guid.fy27q2.capex、guid.cy26.capex；20261124_Microsoft個股模型_v0.3.11.xlsx Val!B36、B43]
+- 2026-10-28｜FY27Q2 指引：營收 960–971 億美元、Azure 年增 49–50%（固定匯率）、資本支出至少 500 億；曆年 2026 資本支出約 1,700 億｜現行模型（v0.3.12）加權目標價 359.10 美元，評級為「放空」[本專案：microsoft_facts_FY27Q1_20261029.json guid.fy27q2.rev、guid.fy27q2.azure、guid.fy27q2.capex、guid.cy26.capex；20261206_Microsoft個股模型_v0.3.12.xlsx Val!B37、B44]
 - 2026-10-07｜公告 FY27Q1 財報於 2026-10-28 盤後發布｜下一個驗證點 [外部新聞：Finviz（PR Newswire）]
 - 2026-09-15｜季度股利調高至 0.98 美元（+8%）｜回饋政策延續 [本專案：microsoft_facts_20261008.json sh.dpsQ.fy27q1]
 - 2026-09-02｜8-K 改為兩分部並揭露 Azure 各季金額｜往後各季比較口徑改變 [本專案：microsoft_facts_20261008.json seg27.ai.rev.fy2026]
@@ -103,15 +103,15 @@ asof: 2026-10-27
 - 2026-07-29｜10-K：OpenAI 持股由約 27% 降至約 25%｜OpenAI 再融資稀釋 [本專案：microsoft_facts_20261008.json oai.stake.fy2026]
 
 ## 需要觀察的事項
-- 自用 AI 的讀法｜自有 AI 算力約四成自用（對外比例 60% 為模型假設，公司未揭露）。Andy 2026-10-27 定讀法 2（自用 AI 價值中性）為主值：加權目標價 357.02 美元；讀法 1（自用 AI 只計成本）為 283.68 美元，是敏感度最大的一項 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Val!B36、B47；Sens!C4]｜每次財報對 AI 算力自用與對外配置的說法
-- AI 增量 ROIC 對資金成本（核心問題）｜基準情境 FY2029：讀法 2 為 8.6%、讀法 1 為 1.0%，對外的 Azure AI 本身 13.1%，WACC 10.28% [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Thesis!H104、H103、H105；Val!B15]｜FY27Q2 財報（約 2027-01 下旬）的 Azure 成長與 Microsoft Cloud 毛利率
-- 每 MW 價格 k｜k 同乘 0.85／1.15 時加權目標價 328.51／385.45 美元，是命題變數中影響最大者之一 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Sens!C5、C6]｜Azure AI 長約與現貨價格
-- FY2027 資本支出與現金｜模型 FY2027 資本支出 2,042 億美元（公司口徑，含融資租賃），基準情境自由現金流 112.7 億美元，需舉債 81 億、回購兩年共少 443 億；五年（FY2027–FY2031）自由現金流扣股利合計 2,596.9 億美元 [本專案：20261124_Microsoft個股模型_v0.3.11.xlsx CF!C9、C7、C6、C5]｜FY27Q2 財報的資本支出（公司指引至少 500 億美元 [本專案：microsoft_facts_FY27Q1_20261029.json guid.fy27q2.capex]）
-- 模型與現價差距｜現價 484.52 美元（2026-11-20 收盤），加權目標價的上檔空間 −26.3%，模型評級「放空」；距「中立」門檻 −25% 約 1.3 個百分點（[Derived]）[本專案：20261124_Microsoft個股模型_v0.3.11.xlsx Val!B39、B40、B43]｜FY27Q2 財報後的模型滾動
+- 自用 AI 的讀法｜自有 AI 算力約四成自用（對外比例 60% 為模型假設，公司未揭露）。Andy 2026-10-27 定讀法 2（自用 AI 價值中性）為主值：加權目標價 359.10 美元；讀法 1（自用 AI 只計成本）為 285.70 美元，是敏感度最大的一項 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Val!B37、B48；Sens!C4]｜每次財報對 AI 算力自用與對外配置的說法
+- AI 增量 ROIC 對資金成本（核心問題）｜基準情境 FY2029：讀法 2 為 8.6%、讀法 1 為 1.0%，對外的 Azure AI 本身 13.1%，WACC 10.28% [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Thesis!H104、H103、H105；Val!B16]｜FY27Q2 財報（約 2027-01 下旬）的 Azure 成長與 Microsoft Cloud 毛利率
+- 每 MW 價格 k｜k 同乘 0.85／1.15 時加權目標價 330.57／387.56 美元，是命題變數中影響最大者之一 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Sens!C5、C6]｜Azure AI 長約與現貨價格
+- FY2027 資本支出與現金｜模型 FY2027 資本支出 2,042 億美元（公司口徑，含融資租賃），基準情境自由現金流 112.7 億美元，需舉債 81 億、回購兩年共少 443 億；五年（FY2027–FY2031）自由現金流扣股利合計 2,596.9 億美元 [本專案：20261206_Microsoft個股模型_v0.3.12.xlsx CF!C9、C7、C6、C5]｜FY27Q2 財報的資本支出（公司指引至少 500 億美元 [本專案：microsoft_facts_FY27Q1_20261029.json guid.fy27q2.capex]）
+- 模型與現價差距｜現價 484.52 美元（2026-11-20 收盤），加權目標價的上檔空間 −25.9%，模型評級「放空」；距「中立」門檻 −25% 約 0.9 個百分點（[Derived]）[本專案：20261206_Microsoft個股模型_v0.3.12.xlsx Val!B40、B41、B44]｜FY27Q2 財報後的模型滾動
 - OpenAI 集中度｜扣除 OpenAI 後商用 RPO 年增約 25% [本專案：microsoft_facts_20261008.json call.rpoExOAI.fy26q4]｜2026-10-28 財報的 RPO 拆分
 
 ## 來源
-1. 本專案：microsoft/dist/20261121_Microsoft個股模型_v0.3.10.xlsx（Q、Thesis、CF、Val、Sens）、microsoft/README.md、microsoft/docs/reports/20261027_microsoft_v0.3_分部架構.md（2026-10-27）
+1. 本專案：microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx（Q、Thesis、CF、Val、Sens）、microsoft/README.md、microsoft/docs/reports/20261027_microsoft_v0.3_分部架構.md（2026-10-27）
 2. 本專案：microsoft/data/microsoft_facts_20261008.json（2026-10-08）
 3. 本專案：amazon/data/amazon_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx（Val，CoreWeave 倍數）
 4. [Microsoft Form 10-K FY2026（管理層名單）](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323660/msft-20260630.htm)（2026-07-29）

@@ -8,7 +8,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-OUTNAME="20261124_Microsoft個股模型_v0.3.11.xlsx"
+OUTNAME="20261206_Microsoft個股模型_v0.3.12.xlsx"
 python3 microsoft/facts_fy27q1.py
 if [ "${SENS:-0}" = "1" ]; then
   python3 microsoft/attrib_v031.py --solve
@@ -18,6 +18,7 @@ ROWMAP="$WD/rowmap.json" python3 microsoft/build_microsoft.py "$WD/raw.xlsx"
 mkdir -p "$WD/out"
 LC_ALL=C.UTF-8 soffice -env:UserInstallation=file:///tmp/lo_microsoft --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "microsoft/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "microsoft/dist/$OUTNAME"   # Excel 不接受像儲存格位址的名稱（G-T07；2026-12-06 補進本腳本：v0.3.12 新增 wc27 觸發）
 python3 microsoft/check_v03.py "microsoft/dist/$OUTNAME"
 python3 mag/check_in_layout.py "microsoft/dist/$OUTNAME"
 python3 tools/sens_coverage/check_sens_coverage.py "microsoft/dist/$OUTNAME" --require-keycol   # v0.3.3：敏感度覆蓋（原則第 9 節）
@@ -26,4 +27,4 @@ python3 tools/company_html/relayout.py microsoft "microsoft/dist/$OUTNAME"   # v
 python3 microsoft/gen_html_v13.py "microsoft/dist/$OUTNAME" "$WD/rowmap.json" microsoft/html.json   # v0.3.8：html.json 轉 v1.3（讀 v038_post 的列號）
 python3 tools/company_html/build_company_html.py microsoft
 python3 tools/company_html/check_company_html.py microsoft
-python3 tools/company_html/check_layout_v13.py microsoft/dist/*v0.3.11.html --xlsx "microsoft/dist/$OUTNAME"
+python3 tools/company_html/check_layout_v13.py microsoft/dist/*v0.3.12.html --xlsx "microsoft/dist/$OUTNAME"

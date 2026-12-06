@@ -153,6 +153,7 @@ inp("beta", "β（Blume 調整後兩個獨立來源的中位數）", "x", 1.1407
 inp("erp", "股權風險溢酬", "%", 0.04, 0.05, 0.06, "Assumed", V22 + "（val.erp）")
 inp("kd_sp", "約 10 年期 AA 公司債利差（相對 10 年美債）", "%", 0.004, 0.006, 0.009, "Assumed", "判斷：Aa2／AA+（事實總帳 debt.rating）10 年期利差約 50–90bp；2066 長債發行利差 T＋130bp 為 40 年期，不採（修正一 F4）")
 inp("kd", "稅前債務成本（約 10 年期）＝rf＋利差", "%", None, "=rf+kd_sp", None, "Derived", "修正一 F4：kd＝約 10 年期公司債殖利率", "v0.3 修正前用 2066 票據 6.527%（" + fs("val.kd.2066") + "）")
+inp("eqm_oth", "權益法及其他投資（非上市證券中衡量替代以外部分，帳面）", "US$B", None, 7.061, None, "Verified", "Alphabet 10-Q（2026-09-30）附註 3：Non-marketable securities 135.230＝衡量替代 128.169＋Equity method investments and other 7.061", "規格 3a 非營業權益投資以帳面計入；衡量替代部分以 Anthropic 估值、SpaceX 另計。v0.3.12 以前未計（Gemini G-A01 第 18 批 A01-googl-01）")
 inp("fin_lease", "融資租賃負債（2026-09-30）", "US$B", None, fv("lease.finLiab.2026q3") / 1000, None, "Verified", fs("lease.finLiab.2026q3"),
     "計入 WACC 負債與 DCF、分部加總的淨負債（修正一 F6）；原（v0.3.3）：沿用 2026-06-30 2.59")
 inp("wacc_adj", "WACC 調整（Sens 格：±1pt）", "%", -0.01, 0.0, 0.01, "Assumed", "修正一 F4：WACC ±1 個百分點的目標價格")
@@ -341,9 +342,9 @@ inp("dps", "普通股每股年股利（2026 起 0.22／季）", "US$", None, 0.8
 inp("dps_g", "每股股利年成長", "%", None, 0.05, None, "Derived", "0.20（2024）→ 0.21（2025）→ 0.22（2026）（C19）")
 inp("bb_t", "回購目標（FY2027 起每年，現金足夠時）", "US$B", 0, 17.003, 45.709, "Derived", "2025Q3–2026Q2 實際 17.003（事實總帳 bb.paid.4q）；2026 年 9M 回購 0（暫停，C4）", "高＝2025 全年 45.709；現金不足時先減回購、再舉債")
 inp("min_cash", "最低現金", "US$B", None, 50, None, "Assumed", V22 + " defaults.minCash")
-for p, v in (("2H", 0.103), (27, 0.387), (28, 0.377), (29, 0.356), (30, 0.285), (31, 0.25), (32, 0.25)):
-    inp(f"lease_{p}", f"融資租賃本金 {YH[p]}", "US$B", None, v, None, "Interested-party" if p not in (31, 32) else "Assumed",
-        "10-Q 2026Q2 附註 4 到期表（" + V22 + " leases.financePayments；2H26 0.206 的一半）" if p == "2H" else ("FY2031 起 0.25／年" if p == 31 else ""))
+for p, v in (("2H", 0.771), (27, 0.499), (28, 0.487), (29, 0.466), (30, 0.395), (31, 0.25), (32, 0.25)):
+    inp(f"lease_{p}", f"融資租賃付款 {YH[p]}", "US$B", None, v, None, "Verified" if p not in (31, 32) else "Assumed",
+        "Alphabet 10-Q（2026-09-30）附註 4 融資租賃到期表：2026 年剩餘 0.771、2027 年 0.499、2028 年 0.487、2029 年 0.466、2030 年 0.395、之後 1.712（合計 4.330，含利息）；v0.3.12 以前沿用 2026Q2 表（Q4 26 取 2H26 0.206 的一半）" if p == "2H" else ("FY2031 起 0.25／年（之後合計 1.712 未分年）" if p == 31 else ""))
 for p, v in (("2H", 1.111), (27, 4.444), (28, 4.444), (29, 4.444), (30, 4.444), (31, 0.0), (32, 0.0)):
     inp(f"anth_{p}", f"Anthropic 條件式出資 {YH[p]}", "US$B", None, v, None, "Interested-party", "剩餘 20.0B 至 2030（" + V22 + " defaults.jvCommit）" if p == "2H" else "",
         "投資活動，不在自由現金流；換得持股（評價中性）" if p == "2H" else "")
@@ -1110,7 +1111,7 @@ vput("ev2", "企業價值 EV（讀法 2：自用 AI 價值中性）", S3(lambda 
 vput("ev", "企業價值 EV（主值，依 internal_ai_reading）", S3(lambda s: f"=IF(internal_ai_reading=2,{X3(s)}{VR_['ev2']},{X3(s)}{VR_['ev1']})"), bold=True)
 vput("tvsh", "  其中：終值占 EV（主值）", S3(lambda s: f"=({X3(s)}{VR_['pvtv']}+(internal_ai_reading=2)*{X3(s)}{VR_['pvstv']})/{X3(s)}{VR_['ev']}"), "0.0%")
 vput("nc0", "＋淨現金（評價日：現金 − 債務 − 融資租賃）", ["=cash_0-debt_0-fin_lease"] * 3)
-vput("hold", "＋持股（Anthropic × 比例 ×(1 − 折價)＋SpaceX＋其他上市權益證券）", ["=ant_val*ant_stake*(1-illiq)+spacex+oth_eq"] * 3)
+vput("hold", "＋持股（Anthropic × 比例 ×(1 − 折價)＋SpaceX＋其他上市權益證券＋權益法及其他投資〔帳面〕）", ["=ant_val*ant_stake*(1-illiq)+spacex+oth_eq+eqm_oth"] * 3)
 vput("dl", "− 類債（應計罰款）", ["=fines"] * 3, note="修正三：非控制權益（10-Q 2026Q3 6.9；主要為 Waymo 少數股東）不再扣除——Waymo 已以 Alphabet 持股 × 投後估值計（投後估值含 Waymo 自身現金）")
 vput("obv", "＋Other Bets（Waymo 估值 × 持股 ×(1 − 折價)）", ["=ob_val"] * 3, note="DCF 現金流排除全部 Other Bets；非 Waymo 的 Other Bets 以價值 0、虧損 0 計")
 _tt = DC["A"]["t"]
@@ -1199,7 +1200,7 @@ vput("sev", "分部加總 EV（主值）", S3(lambda s: f"=IF(internal_ai_readin
 vput("sebt", "  分部 NTM EBITDA 合計（含 Cloud AI；主值）", S3(lambda s: f"=SUM({X3(s)}{SOTP0}:{X3(s)}{SOTP1})+(internal_ai_reading=2)*{X3(s)}{VR_['s_sh']}"), "#,##0.0")
 vput("aicmp", "  對照：Cloud AI 以 mult_ai 倍數計的 EV（不進加總）", [f"=B{VR_['s_ai']}*mult_ai", f"=C{VR_['s_ai']}*mult_ai", f"=D{VR_['s_ai']}*mult_ai"], "#,##0.0",
      note='="AI 模組 DCF − 倍數版＝"&TEXT(F' + str(VR_["s_ai"]) + '-B' + str(r) + ',"0.0")')
-vput("snc", "＋淨現金（FY2027 年底，CF 頁；減融資租賃；加回 Q4 26–FY2027 Other Bets 現金流）", S3(lambda s: f"=CF!H{CR[s]['nc']}-fin_lease-(F{DC[s]['obf']}+H{DC[s]['obf']})"),
+vput("snc", "＋淨現金（FY2027 年底，CF 頁；減 FY2027 年底融資租賃餘額〔評價日餘額 − Q4 26 與 FY2027 已付本金〕；加回 Q4 26–FY2027 Other Bets 現金流）", S3(lambda s: f"=CF!H{CR[s]['nc']}-(fin_lease-lease_2H-lease_27)-(F{DC[s]['obf']}+H{DC[s]['obf']})"),
      note="修正三：Other Bets 以 Waymo 估值計，期間虧損不再從淨現金扣（與 DCF 一致）")
 vput("shold", "＋持股（同 DCF＋Q4 26–FY2027 已付 Anthropic 出資，按成本）", [f"=B{VR_['hold']}+anth_2H+anth_27"] * 3, note="修正一：出資已自淨現金扣除，持股價值同步增加")
 vput("sdl", "− 類債", [f"=B{VR_['dl']}"] * 3)
@@ -1527,7 +1528,7 @@ for col, w in zip("ABCDEF", [6, 80, 12, 70, 18, 60]): SO.column_dimensions[col].
 
 # =====================================================================================================
 # README
-RD["A1"] = "Alphabet（GOOGL）個股模型 v0.3.12（2026-11-24；v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics " + TKV + " 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表"
+RD["A1"] = "Alphabet（GOOGL）個股模型 v0.3.13（2026-12-06；v0.3.13 依 10-Q 更正淨現金橋：權益法及其他投資 7.061 計入、融資租賃到期表改 9 月底、分部加總不再重複扣除已付租賃本金〔Gemini G-A01 第 18 批〕；v0.3.12：v0.3.12 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.11 只換現價與同業報價為 2026-11-20 收盤 265.29〔工作單 px1120〕，其餘輸入不變；v0.3.10 只換現價為 2026-11-13 收盤 295.77〔工作單 px1113〕；v0.3.9 版面 v1.3＋RevDCF 頁＋Coord 頁〔三層協調〕，數值不變；v0.3.8 只換現價為 2026-11-05 收盤 282.57，目標價不變；v0.3.7 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；v0.3.6：2026Q3 季度滾動＋10-Q 補入＋Tokenomics v21.10；外部稽核優化 W3-5〔2026-11-23〕換 Tokenomics " + TKV + " 快照，基準數值不變）— 命題模組＋官方營收分部 → 損益表"
 RD["A3"] = "命題：AI 改變搜尋之後，Google Search 的變現能否守住，同時 Google Cloud（含 TPU）能否把翻倍的資本支出變成營收；資本支出與 2026 年股權發行後的每股價值是否高於現價。"
 RD["A4"] = "核心問題：Search & other 在 C 情境（AI 助理分流、每次查詢變現下降）下 FY2028 營收與利益率會掉多少，Cloud 的 AI 營收能否抵銷；加計 AI 折舊與股權發行後的每股價值。"
 VB = lambda k, c="B": f"Val!{c}{VR_[k]}"
