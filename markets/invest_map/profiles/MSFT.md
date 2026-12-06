@@ -62,7 +62,7 @@ asof: 2026-10-27
 | Amazon（AWS） | 公有雲、AI 算力出租 | 市占本專案未建立；AWS 2025 營收 1,287.3 億美元 | [本專案：amazon_facts_20261008.json is.AWS.rev.fy2025] |
 | Alphabet（Google Cloud） | 公有雲、自研 TPU | 市占本專案未建立；Google Cloud 2025 營收 587.1 億美元 | [本專案：alphabet_facts_20261008.json is.rev.cloud.fy2025] |
 | Oracle（OCI） | AI 機房出租（OpenAI 為大客戶） | 市占本專案未建立；OCI FY2026 營收 181.0 億美元 | [本專案：oracle_facts_20261007.json is.rev.iaas.fy2026] |
-| CoreWeave | GPU 雲（同時是 Microsoft 的供應商） | 企業價值 678.2 億美元、2027 前瞻 EV/EBITDA 4.07 倍（2026-11-20） | [本專案：20261124_Oracle個股模型_v0.5.5.xlsx Val!C35、Val!D35] |
+| CoreWeave | GPU 雲（同時是 Microsoft 的供應商） | 企業價值 678.2 億美元、2027 前瞻 EV/EBITDA 4.07 倍（2026-11-20） | [本專案：20261206_Oracle個股模型_v0.5.6.xlsx Val!C35、Val!D35] |
 
 - 三家雲端營收期間不同（Microsoft 為 FY2026 至 6 月，其他為曆年 2025），只能看量級，不能直接算市占 [判斷]。
 - OpenAI 不再獨家使用 Azure，可在其他雲端提供產品 [本專案：microsoft_facts_20261008.json oai.ip]。

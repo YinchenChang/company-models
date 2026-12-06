@@ -12349,68 +12349,68 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "ORCL": {
-  "model": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx",
+  "model": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 63.2847641638524,
+   "value": 63.9364012720377,
    "cell": "Val!C75",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "tp_dcf": {
-   "value": 39.07968797041,
+   "value": 39.7981381496101,
    "cell": "Val!C73",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "tp_comp": {
-   "value": 87.4898403572947,
+   "value": 88.0746643944652,
    "cell": "Val!C74",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "tp_cons": {
    "value": 237.36,
    "cell": "Val!C77",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "up": {
-   "value": -0.374594681649843,
+   "value": -0.368154943452538,
    "cell": "Val!C78",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "up_comp": {
-   "value": -0.135390450071206,
+   "value": -0.129610985329922,
    "cell": "Val!C79",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!C80",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!C81",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "dcf_A": {
-   "value": 53.6253655620893,
+   "value": 54.3438157412894,
    "cell": "Val!C30",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "dcf_C": {
-   "value": 16.2884865403736,
+   "value": 17.0069367195737,
    "cell": "Val!E30",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx"
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
   },
   "model_px": {
    "value": 101.19,
    "cell": "Val!C76",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx",
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "oracle/dist/20261124_Oracle個股模型_v0.5.5.xlsx",
+   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
    "label": "自由現金流扣股利五年合計（基準情境 B；A 97.1、C -1.7）",
    "values": [
     [
@@ -12571,73 +12571,73 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "CRWV": {
-  "model": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx",
+  "model": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 32.3263015069418,
+   "value": 34.0150112854157,
    "cell": "Val!C64",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "tp_dcf": {
    "value": 0,
    "cell": "Val!C61",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "tp_comp": {
-   "value": 64.6526030138835,
+   "value": 68.0300225708315,
    "cell": "Val!C63",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "tp_cons": {
    "value": 132,
    "cell": "Val!C102",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "up": {
-   "value": -0.181819754316837,
+   "value": -0.139078428615142,
    "cell": "Val!C66",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "up_comp": {
-   "value": 0.636360491366326,
+   "value": 0.721843142769715,
    "cell": "Val!C67",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "tp_comp_adj": {
-   "value": 64.6526030138835,
+   "value": 68.0300225708315,
    "cell": "Val!C62",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!C71",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "dcf_A": {
    "value": 0,
    "cell": "Val!C34",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!E34",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx"
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx"
   },
   "model_px": {
    "value": 39.51,
    "cell": "Val!C4",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx",
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "coreweave/dist/20261121_CoreWeave個股模型_v5.0.6.xlsx",
-   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -176.9、C -58.3）",
+   "file": "coreweave/dist/20261206_CoreWeave個股模型_v5.0.7.xlsx",
+   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -177.3、C -58.7）",
    "values": [
     [
      "情境 B 五年合計",
-     -97.0798909531664,
+     -97.458983850112,
      "Fund!D5"
     ]
    ]
@@ -12645,73 +12645,73 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "NBIS": {
-  "model": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx",
+  "model": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 11.8042433143417,
+   "value": 11.4437351760337,
    "cell": "Val!C64",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_dcf": {
    "value": 0,
    "cell": "Val!C61",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_comp": {
-   "value": 23.6084866286833,
+   "value": 22.8874703520674,
    "cell": "Val!C63",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_cons": {
    "value": 283.58,
    "cell": "Val!C102",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "up": {
-   "value": -0.854824212097631,
+   "value": -0.859257961185171,
    "cell": "Val!C66",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "up_comp": {
-   "value": -0.709648424195261,
+   "value": -0.718515922370343,
    "cell": "Val!C67",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_comp_adj": {
-   "value": 23.6084866286833,
+   "value": 22.8874703520674,
    "cell": "Val!C62",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "rec": {
    "value": "強力放空",
    "cell": "Val!C71",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "dcf_A": {
    "value": 0,
    "cell": "Val!C34",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!E34",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx"
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "model_px": {
    "value": 81.31,
    "cell": "Val!C4",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx",
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "nebius/dist/20261121_Nebius個股模型_v0.6.4.xlsx",
+   "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx",
    "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -147.1、C -72.2）",
    "values": [
     [
      "情境 B 五年合計",
-     -107.080152144621,
+     -107.122380320121,
      "Fund!D5"
     ]
    ]
@@ -12719,73 +12719,73 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "WYFI": {
-  "model": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx",
+  "model": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 10.3515289181899,
+   "value": 10.3727114664429,
    "cell": "Val!C82",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "tp_dcf": {
    "value": 0,
    "cell": "Val!C79",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "tp_comp": {
-   "value": 20.7030578363798,
+   "value": 20.7454229328858,
    "cell": "Val!C81",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "tp_cons": {
    "value": 40.45,
    "cell": "Val!C102",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "up": {
-   "value": 0.63016203436061,
+   "value": 0.633497868731167,
    "cell": "Val!C84",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "up_comp": {
-   "value": 2.26032406872122,
+   "value": 2.26699573746233,
    "cell": "Val!C85",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "tp_comp_adj": {
-   "value": 20.7030578363798,
+   "value": 20.7454229328858,
    "cell": "Val!C80",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "rec": {
    "value": "收支不足",
    "cell": "Val!C89",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "dcf_A": {
    "value": 0,
    "cell": "Val!C34",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "dcf_C": {
    "value": 0,
    "cell": "Val!E34",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx"
   },
   "model_px": {
    "value": 6.35,
    "cell": "Val!C4",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx",
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx",
    "date": "2026-11-20"
   },
   "cash": {
    "basis": "現金流",
-   "file": "whitefiber/dist/20261121_WhiteFiber個股模型_v0.4.4.xlsx",
-   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -2,145.3、C -763.4）",
+   "file": "whitefiber/dist/20261206_WhiteFiber個股模型_v0.4.5.xlsx",
+   "label": "自由現金流五年合計（收支關卡口徑）（基準情境 B；A -2,147.4、C -762.0）",
    "values": [
     [
      "情境 B 五年合計",
-     -1520.45888247129,
+     -1518.97377247129,
      "Fund!D5"
     ]
    ]

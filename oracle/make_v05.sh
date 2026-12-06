@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-OUTNAME="20261124_Oracle個股模型_v0.5.5.xlsx"
+OUTNAME="20261206_Oracle個股模型_v0.5.6.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 oracle/scripts/sens_v04.py --jobs "${JOBS:-4}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 oracle/scripts/reverse_v05.py --jobs "${JOBS:-4}"; fi
 if [ "${STRESS:-0}" = "1" ]; then python3 oracle/scripts/stress_v05.py --jobs "${JOBS:-4}"; fi
@@ -15,6 +15,7 @@ ORCL_ROWMAP="$WD/rowmap.json" python3 oracle/build_oracle.py "$WD/raw.xlsx"
 mkdir -p "$WD/out"
 soffice -env:UserInstallation=file://"$WD/lo" --headless --calc --convert-to xlsx --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "oracle/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "oracle/dist/$OUTNAME"   # Excel 不接受像儲存格位址的名稱（G-T07；2026-12-06 補進本腳本）
 python3 - "oracle/dist/$OUTNAME" <<'PY'
 # 公式錯誤 0、Sens 快照未過期
 import sys, openpyxl

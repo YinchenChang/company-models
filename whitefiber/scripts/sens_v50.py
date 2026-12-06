@@ -25,7 +25,7 @@ CASES = [
     one("q4cx_ovr", "Q4 資本支出改用其他值"), one("pp_q4", "Q4 額外客戶預付"),
     one("prepay_cov", "客戶預付覆蓋比"), one("nwc_r", "營運資金增加 ÷ 營收增量"), one("eq_cap", "每年新股上限占市值（原則 62）"),
     one("r_junk", "高息債利率"), one("lev_max", "投資級債上限（借款 ÷ EBITDA）"), one("kd", "稅前債務成本 kd（WACC 與新債利率）"),
-    one("tax_lt", "長期現金稅率"), one("nol0", "NOL 可用餘額"), one("rsu_net", "RSU＋選擇權淨股數"),
+    one("tax_lt", "長期現金稅率"), one("nol0", "NOL 可用餘額"), one("rsu_net", "RSU＋選擇權淨股數（低＝原值 0；v0.4.5）"),
     one("colo_core", "託管核心營收（NC-1＋MTL）"), one("mgd_27", "代管服務營收 FY2027"), one("mgd_28", "代管服務營收 FY2028 起"), one("colo_m", "託管與代管 EBITDA 率"), one("cxo_27", "託管資本支出 FY2027（含 NC-2／NC-3 初期工程）"),
     one("beta_u", "無槓桿 β（自算產業 β ±0.3）"), one("erp", "股權風險溢酬"), one("wacc_adj", "WACC ±1pt"), one("ronic_adj", "RONIC − WACC"), one("tp_g", "永續成長率 g"),
     one("w_dcf", "DCF 權重"), one("peer_nd_mode", "同業淨負債改用共識年底預估（替代口徑）"), one("mult_adj", "Comparable 倍數 ±20%"), one("colo_disc", "託管分部倍數折價（小型、單一主要承租人、非 REIT）"),

@@ -10,8 +10,8 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.4.4"
-BUILT = "2026-11-21"
+VER = "v0.4.5"
+BUILT = "2026-12-06"
 OVR = json.loads(os.environ.get("SENS_OVR", "{}"))
 TKV = os.environ.get("WYFI_TKV", "v22.0")
 TKS = json.load(open(os.path.join(HERE, "data", f"tokenomics_snapshot_{TKV}.json"), encoding="utf-8"))
@@ -94,11 +94,11 @@ sec("A. 股價、股數、日期")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 6.35, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：6.35", "v0.4.3 為 2026-11-13 收盤 9.43；v0.4.2 為 2026-11-10 收盤 " + str(fv("mkt.price.20261110")) + "；v0.2.1 現價 7.80（2026-10-06 前後）")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px", "README、Val 與 tp_date 以本列組字")
 inp("cutoff", "資料截止日（Q3 10-Q 與法說）", "日期", None, "=DATE(2026,11,10)", None, "Verified", PRQ3, "原則第 10 節第 41 條：三個日期分列")
-inp("built", "成品日", "日期", None, "=DATE(2026,11,16)", None, "Verified", "建置日", "—")
+inp("built", "成品日", "日期", None, "=DATE(2026,12,6)", None, "Verified", "建置日", "v0.4.5（Gemini A01-wyfi-03）：原 11-16 未隨換價更新")
 inp("sh_base", "普通股流通在外（2026-09-30）", "百萬股", None, fv("bs.sharesOut.2026Q3"), None, "Verified", PRQ3 + "（bs.sharesOut.2026Q3；封面 2026-11-06 為 45.288）", "零履約價買權 5.906 百萬股（2031 交割）未扣除，見風險登錄")
 inp("pfw", "其他視同已發行股數（無）", "百萬股", None, 0, None, "Verified", "10-Q 未見預付認股權證", "—")
 inp("sh_out", "評價股數基礎", "百萬股", None, "=sh_base+pfw", None, "Derived", "sh_base＋pfw", "可轉債列為負債（淨負債），不計轉股")
-inp("rsu_net", "RSU＋選擇權庫藏股法淨股數", "百萬股", None, 0, 2.0, "Assumed", "找不到：本輪未登錄 10-Q 的 RSU 與選擇權期末餘額", "暫以 0 並設 Sens 高 2.0（約 4%）")
+inp("rsu_net", "RSU＋選擇權庫藏股法淨股數（11-09 規則）", "百萬股", 0, 0.119576, None, "Verified", "WhiteFiber Q3 2026 10-Q（2026-11-10；ea0310427-10q_whitefiber.htm；Gemini G-A01 第 19 批原文留存，2026-12-06 全文核對）：the Company had 119,576 awarded and unvested RSUs（9-30）；選擇權與認股權證：全文未見（未揭露）", "v0.4.5：原以 0 並註「找不到」；低＝0 為原值")
 inp("val_date", "評價日（Q3 資產負債表日）", "日期", None, "=DATE(2026,9,30)", None, "Verified", PRQ3, "—")
 inp("tp_date", "目標價時點（現價日＋12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "公式", "—")
 inp("fy27_end", "Comparable 錨定日（FY2027 年底）", "日期", None, "=DATE(2027,12,31)", None, "Derived", "會計年度＝日曆年", "Comparable 以 FY2028 調整後 EBITDA 為前瞻值")
@@ -188,11 +188,11 @@ inp("def_open", "遞延收入（客戶預付）餘額（2026-09-30）", "US$M", 
 sec("F. 現金流、融資")
 inp("cash_q3", "現金與約當現金（2026-09-30）", "US$M", None, fv("bs.cash.2026Q3"), None, "Verified", PRQ3, "期後：DDTL 追加動用 70（10-27）、NC-2／NC-3 收購付現 60（10-28）、NC-1 信用協議 300 簽約未動用（11-09）")
 inp("rcash_q3", "受限現金（2026-09-30）", "US$M", None, fv("bs.restricted.2026Q3"), None, "Verified", PRQ3, "—")
-inp("debt_q3", "借款帳面值（含可轉債，2026-09-30）", "US$M", None, "=330.088+11.873+29.989+30.683", None, "Verified", PRQ3 + "：可轉債 330.088、短期第三方 11.873、關係人 DDTL 29.989、長期第三方 30.683", "期後借款不計入評價日淨負債")
-inp("finl_q3", "融資租賃負債（2026-09-30）", "US$M", None, 0, None, "Assumed", "找不到：本輪未登錄期末融資租賃餘額（9M 償還 12.598）", "—")
+inp("debt_q3", "借款本金（含可轉債，2026-09-30）", "US$M", None, "=31.85+310+30+17.75+25.947", None, "Verified", "WhiteFiber Q3 2026 10-Q（2026-11-10；ea0310427-10q_whitefiber.htm；Gemini G-A01 第 19 批原文留存，2026-12-06 全文核對） 附註 10：可轉債 2031 本金 31.85、2032 本金 310.0、Bit Digital DDTL 30.0、冰島貸款 17.75（流動 10.143＋非流動 7.607）、RBC 聯貸 25.947（1.730＋24.217）", "v0.4.5（Gemini A01-wyfi-02）：規格 3a 債務以本金計（原用帳面 402.633＝330.088＋11.873＋29.989＋30.683，含 DDTL 已累計 MOIC 0.6）；期後借款不計入評價日淨負債")
+inp("finl_q3", "融資租賃負債（2026-09-30）", "US$M", None, 0, None, "Verified", "WhiteFiber Q3 2026 10-Q（2026-11-10；ea0310427-10q_whitefiber.htm；Gemini G-A01 第 19 批原文留存，2026-12-06 全文核對） 附註 6：Finance lease liabilities –（2025-12-31 為 12.911）；Q2 購入 MTL-3（2026-05-08）時除列融資租賃負債 12.4", "v0.4.5（A01-wyfi-03）：原註「找不到」，經 10-Q 確認為 0")
 inp("opl_q3", "營業租賃負債（2026-09-30）", "US$M", None, fv("bs.opLeaseLiab.2026Q3"), None, "Verified", PRQ3, "—")
 inp("lease_nc", "未起租租約（加拿大託管 2.7 MW、60 個月）", "US$M", None, fv("lease.notCommenced.2026Q3"), None, "Verified", PRQ3, "—")
-inp("hold", "非上市權益投資（無）", "US$M", None, 0, None, "Verified", "10-Q 未見重大權益投資", "—")
+inp("hold", "非上市權益投資（Canopy Wave SAFE）", "US$M", None, 1.0, None, "Verified", "WhiteFiber Q3 2026 10-Q（2026-11-10；ea0310427-10q_whitefiber.htm；Gemini G-A01 第 19 批原文留存，2026-12-06 全文核對） 附註 8：investment of $1.0 million in a privately held company via a simple agreement for future equity", "v0.4.5：規格 3a 非營業投資以帳面計入；SAIHEAT PIPE 9-30 尚未認列")
 inp("r_old", "既有借款平均利率（Q3 利息費用 × 4 ÷ 借款）", "%", None, "=intx_q3*4/debt_q3", None, "Derived", PRQ3, "含 DDTL MOIC 攤提")
 inp("kd", "稅前債務成本（邊際純債）", "%", 0.079, 0.095, 0.106, "Analogy", "legacy_v02 事實總帳 val.kd.default：Bit Digital DDTL 票面 9.5%；區間＝冰島貸款票面 7.92%–有效 10.64%；NC-1 信用協議 SOFR＋6.00% 約 9.89%（期後）", "不用可轉債票面（含轉換選擇權價值）")
 inp("r_new", "瀑布新增投資級債利率", "%", None, "=kd", None, "Derived", "同 kd", "—")
@@ -223,15 +223,15 @@ for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)):
 PEER_D = "2026-11-20"
 MSS = SRCF["MS"]
 inp("pc_px", "CoreWeave 股價（2026-11-20 收盤）", "US$", None, 39.51, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：39.51", "v0.4.3 為 2026-11-13 收盤 53.13；更早：見 v0.4.3 沿革")
-inp("pc_sh", "CoreWeave 股數（Q3 基本加權）", "百萬股", None, 559, None, "Verified", SRCF["CRWV_PR"], "—")
-inp("pc_nd", "CoreWeave 淨負債：最新申報（2026-09-30）", "US$M", None, "=46873+649-4122", None, "Derived", SRCF["CRWV_PR"] + "：借款 46,873、融資租賃 649、現金 4,122", "—")
+inp("pc_sh", "CoreWeave 普通股流通在外（2026-10-30 10-Q 封面）", "百萬股", None, 556.125724, None, "Verified", "CoreWeave Q3 2026 10-Q 封面：465,847,732 A＋90,277,992 B", "v0.4.5：與 CoreWeave 個股模型 v5.0.7 同口徑")
+inp("pc_nd", "CoreWeave 淨負債：最新申報（2026-09-30；借款本金＋融資租賃 − 現金 − 非營業投資）", "US$M", None, "=47505+649-4122-744", None, "Derived", "CoreWeave Q3 2026 10-Q：借款本金 47,505、融資租賃 649、現金 4,122、非營業投資 744", "v0.4.5：與 CoreWeave 個股模型 v5.0.7 同口徑")
 inp("pc_ndf", "CoreWeave 淨負債：共識 FY2026 預估（財報前）", "US$M", None, 46442, None, "Interested-party", SRCF["CONS_CRWV"], "替代口徑", INC_SELL)
 inp("pc_eb", "CoreWeave NTM 共識 EBITDA", "US$M", None, "=7574*1.6/12+16656*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"] + "：FY26 7,574、FY27 16,656、FY28 28,857", "原則 49 月份加權", INC_SELL)
 inp("pc_rev", "CoreWeave NTM 共識營收", "US$M", None, "=12882*1.6/12+26376*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"], "—", INC_SELL)
 inp("pc_cx", "CoreWeave NTM 共識資本支出", "US$M", None, "=35953*1.6/12+46476*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"], "—", INC_SELL)
 inp("pn_px", "Nebius 股價（2026-11-20 收盤）", "US$", None, 81.31, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：81.31", "v0.4.3 為 2026-11-13 收盤 115.88；更早：見 v0.4.3 沿革")
-inp("pn_sh", "Nebius 普通股流通在外（2026-09-30）", "百萬股", None, 292.902405, None, "Verified", SRCF["NBIS_6K"], "—")
-inp("pn_nd", "Nebius 淨負債：最新申報（2026-09-30）", "US$M", None, "=14190.8-7425.6", None, "Derived", SRCF["NBIS_6K"] + "：借款 14,190.8 − 現金 7,425.6", "—")
+inp("pn_sh", "Nebius 普通股流通在外＋NVIDIA 預付認股權證（2026-09-30）", "百萬股", None, "=292.902405+21.065936", None, "Verified", SRCF["NBIS_6K"] + "；附件 99.2 附註 14：預付認股權證 21,065,936 股（履約價 0.0001）", "v0.4.5（Gemini A01-wyfi-04）：與 Nebius 個股模型 sh_out 同口徑")
+inp("pn_nd", "Nebius 淨負債：最新申報（2026-09-30）", "US$M", None, "=14334.3+177.1+25.5+1.0-7425.6", None, "Derived", "Nebius Q3 2026 6-K 附件 99.2：借款已累加本金 14,334.3（到期本金 16,478.0 − 未累加折價 2,143.7）＋SAFE 177.1＋Tavily 保留款 25.5＋非控制權益 1.0 − 現金 7,425.6", "v0.4.5：與 Nebius 個股模型 v0.6.5 同口徑（原用帳面 14,190.8）")
 inp("pn_ndf", "Nebius 淨負債：MarketScreener 2026 年預估", "US$M", None, 13659, None, "Interested-party", MSS, "替代口徑", INC_SELL)
 inp("pn_eb", "Nebius NTM 共識 EBITDA", "US$M", None, "=1348*1.6/12+6556*10.4/12", None, "Interested-party", MSS + "：2026 1,348、2027 6,556、2028 13,700", "原則 49 月份加權", INC_SELL)
 inp("pn_rev", "Nebius NTM 共識營收", "US$M", None, "=3379*1.6/12+11418*10.4/12", None, "Interested-party", "nebius/data/consensus_nbis_20261007.json（MarketScreener）", "—", INC_SELL)
@@ -319,10 +319,10 @@ r += 1
 IN.cell(r, 1, "L. 情境驅動對照（三情境並排，進主模型的加權目標價；本節只引用上方各列，修改請改上方藍字。上方「敏感度低／高」欄只用於 Sens 頁，不進目標價）").font = BOLD; r += 1
 hdr(IN, r, ["鍵", "項目", "單位", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "標記", "說明"]); r += 1
 for key, item, unit, ks, fmt, note in (
-        ("scn_mw27", "2027 年底在役 MW", "MW", ("mwA_27", "mwB_27", "mwC_27"), "#,##0", "A＝公司每年超過 1 GW 節奏"),
+        ("scn_mw27", "2027 年底在役 MW", "MW", ("mwA_27", "mwB_27", "mwC_27"), "#,##0", "引用 In 頁三情境路徑"),
         ("scn_mw28", "2028 年底在役 MW", "MW", ("mwA_28", "mwB_28", "mwC_28"), "#,##0", "—"),
         ("scn_mw29", "2029 年底在役 MW", "MW", ("mwA_29", "mwB_29", "mwC_29"), "#,##0", "—"),
-        ("scn_mw30", "2030 年底在役 MW", "MW", ("mwA_30", "mwB_30", "mwC_30"), "#,##0", "已簽約超過 4 GW（口徑未說明）"),
+        ("scn_mw30", "2030 年底在役 MW", "MW", ("mwA_30", "mwB_30", "mwC_30"), "#,##0", "引用 In 頁三情境路徑"),
         ("scn_post", "2031–2032 每年新增 MW", "MW／年", ("addA_post", "addB_post", "addC_post"), "#,##0", "—"),
         ("scn_w", "情境權重", "%", ("wA", "wB", "wC"), "0%", "[判斷] 黃底，Andy 可改")):
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
@@ -802,25 +802,30 @@ ST["capc"] = r
 SI.column_dimensions["A"].width = 50; SI.column_dimensions["B"].width = 34
 
 # =====================================================================================
-# Debt：逐檔與到期表（Q2 10-Q；待 Q3 10-Q）
+# Debt：逐檔與到期表（Q3 10-Q）
 # =====================================================================================
 DB = wb.create_sheet("Debt")
 DB["A1"] = "Debt — 債務逐檔（2026-09-30，10-Q；本金，非帳面值）；期後：DDTL 追加 70（2026-10-27）、NC-1 信用協議 300（2026-11-09 簽約、未動用）不計入評價日淨負債，由瀑布另計新債"
-DB["A2"] = "基準假設：到期借款以原利率展延；可轉債視為負債（2031 轉換價約 25.91、2032 約 33.84，皆遠高於現價）。逐檔本金合計與 Q3 帳面值 402.6 的差額為發行成本與折價"
+DB["A2"] = "基準假設：到期借款以原利率展延；可轉債視為負債（2031 轉換價約 25.91、2032 約 33.84，皆遠高於現價）。逐檔本金合計＝In 頁 debt_q3（v0.4.5 起以本金計）；帳面 402.6 的差額為發行成本、折價與 DDTL 已累計 MOIC"
 hdr(DB, 4, ["債務", "類別", "到期", "利率", "本金（US$M）", "說明"])
 INST = [("4.50% 可轉債 2031", "可轉債", "2031-02", 0.045, 31.85, "2026-08 誘導轉換後剩餘；2029-02 起可賣回"), ("5.00% 可轉債 2032", "可轉債", "2032-09", 0.05, 310.0, "2026-08 發行；2030-09 起可賣回"),
-        ("Bit Digital DDTL（關係人）", "擔保", "2027-01", 0.095, 30.0, "額度 100（可增至 150）；1.1× MOIC；期後再動用 70"), ("Landsbankinn 冰島擔保貸款", "擔保", "2028", 0.0815, 17.8, "SOFR＋4.25%；季攤還"),
-        ("RBC 聯貸（CAD 36.8）", "擔保", "2029", 0.0525, 26.2, "CORRA＋2.45%；15 年攤還")]
+        ("Bit Digital DDTL（關係人）", "擔保", "2027-01", 0.095, 30.0, "額度 100（可增至 150）；1.1× MOIC；期後再動用 70"), ("Landsbankinn 冰島擔保貸款", "擔保", "2028", 0.0815, 17.75, "SOFR＋4.25%；季攤還"),
+        ("RBC 聯貸（CAD 36.8）", "擔保", "2029", 0.0525, 25.947, "CORRA＋2.45%；15 年攤還")]
+for i, row in enumerate(INST):   # v0.4.5（Gemini A01-wyfi-01）：補上逐檔寫入（v0.4.4 漏寫，Debt 頁空白）
+    for j, v in enumerate(row):
+        c = DB.cell(5 + i, 1 + j, v)
+        if j == 3 and v is not None: c.number_format = "0.000%"
+        if j == 4: c.number_format = "#,##0.000"
 D_ = {"r0": 5}
 r = 5 + len(INST)
 DB.cell(r, 1, "逐檔合計（本金）"); DB.cell(r, 5, f"=SUM(E5:E{r - 1})").number_format = "#,##0.000"; D_["tot"] = r; r += 1
-DB.cell(r, 1, "Q3 資產負債表借款帳面值"); DB.cell(r, 5, "=debt_q3").number_format = "#,##0.000"; r += 1
-DB.cell(r, 1, "差額（發行成本與折價）"); DB.cell(r, 5, f"=E{r - 1}-E{r - 2}").number_format = "#,##0.000"; D_["diff"] = r; r += 2
-DB.cell(r, 1, "到期與攤還表（本金；US$B）").font = BOLD; r += 1
+DB.cell(r, 1, "In 頁 debt_q3（本金）"); DB.cell(r, 5, "=debt_q3").number_format = "#,##0.000"; r += 1
+DB.cell(r, 1, "差額（應為 0；帳面 402.633 只作對照）"); DB.cell(r, 5, f"=E{r - 1}-E{r - 2}").number_format = "#,##0.000"; D_["diff"] = r; r += 2
+DB.cell(r, 1, "到期與攤還表（本金；US$M）").font = BOLD; r += 1
 D_["hdr"] = r
 hdr(DB, r, ["項目", "", "", "2026 第四季", "2027", "2028", "2029", "2030", "2031 以後", "合計"]); r += 1
 DB.cell(r, 1, "既有借款到期／攤還（DDTL 2027-01、冰島與 RBC 以到期年粗列、可轉債 2031 以後）")
-for j, v in enumerate((0, 30.0, 17.8, 26.2, 0, 341.85)): DB.cell(r, 4 + j, v).font = BLUE
+for j, v in enumerate((0, 30.0, 17.75, 25.947, 0, 341.85)): DB.cell(r, 4 + j, v).font = BLUE
 DB.cell(r, 10, f"=SUM(D{r}:I{r})"); D_["old"] = r; r += 1
 DB.cell(r, 1, "累計到期（基準：以原利率展延，不另耗現金）")
 for j, c in enumerate("DEFGHI"): DB.cell(r, 4 + j, f"=SUM($D{D_['old']}:{c}{D_['old']})")
@@ -937,7 +942,7 @@ DC["v12"] = r; r += 2
 # Comparable
 V.cell(r, 1, "0.2 Comparable：雲端分部同業（新雲 NTM EV/EBITDA；同業估值日 2026-11-20＝現價日；四家皆為 11-20 收盤（IREN 11-13 收盤 18.17 → 11-20 收盤 11.82））").font = BOLD; r += 1
 PEERH = r
-hdr(V, r, ["同業", "代號", "EV（US$B）", "NTM EV/EBITDA", "估值日", "口徑與來源", "NTM EBITDA 率", "淨負債 ÷ NTM EBITDA", "資本支出 ÷ 營收", "營收成長（下一年）"]); r += 1
+hdr(V, r, ["同業", "代號", "EV（US$M）", "NTM EV/EBITDA", "估值日", "口徑與來源", "NTM EBITDA 率", "淨負債 ÷ NTM EBITDA", "資本支出 ÷ 營收", "營收成長（下一年）"]); r += 1
 P0 = r
 for nm, tk, ev, eb, src, mg, nd, cx_, gr in (
         ("CoreWeave", "CRWV", "pc_px*pc_sh+IF(peer_nd_mode=1,pc_ndf,pc_nd)", "pc_eb", "US GAAP；共識為 2026-09-25 MarketScreener（CoreWeave 財報前；財報後共識未取得）；淨負債 2026-09-30 申報（借款＋融資租賃 − 現金）", "=pc_eb/pc_rev", "=IF(peer_nd_mode=1,pc_ndf,pc_nd)/pc_eb", "=pc_cx/pc_rev", "=28.857/16.656-1"),
@@ -956,8 +961,8 @@ for nm, tk, ev, eb, src, mg, nd, cx_, gr in (
             if isinstance(v, str) and v.startswith("="): c_.number_format = "0.0%" if j != 1 else "0.00"
     r += 1
 P1 = r - 1
-V.cell(r, 1, "  估值日 2026-11-20（＝本模型現價日；四家皆為 11-20 收盤，IREN 原 11-13 收盤 18.17）；NTM 自 11-11 起依月份加權（原則 49）；淨負債主口徑＝最新申報（CoreWeave、Nebius、IREN 為 2026-09-30，受限現金不扣；Oracle 含 2026-11 增資 pro forma），替代口徑見下兩列；CoreWeave 共識為其財報前。同業 4 家，少於 8 家不做迴歸（原則 7）。託管同業（DLR、EQIX 約 20 倍）不納入：本模型以單一新雲倍數評整家公司（判斷題，見 README）").font = GREY; r += 1
-V.cell(r, 1, "  替代口徑：淨負債改用共識年底預估時的 NTM EV/EBITDA（CRWV／NBIS／ORCL／IREN；時點不一致：11-13 市值配年底預估淨負債，只作對照）")
+V.cell(r, 1, "  估值日 2026-11-20（＝本模型現價日；四家皆為 11-20 收盤，IREN 原 11-13 收盤 18.17）；NTM 自 11-11 起依月份加權（原則 49）；淨負債主口徑＝最新申報（CoreWeave、Nebius、IREN 為 2026-09-30，受限現金不扣；Oracle 含 2026-11 增資 pro forma），替代口徑見下兩列；CoreWeave 共識為其財報前。同業 4 家，少於 8 家不做迴歸（原則 7）。託管同業（DLR、EQIX）不納入本表：雲端分部用本表新雲倍數，託管分部另以 DLR、EQIX 倍數評價（0.2b 節，兩分部加總）").font = GREY; r += 1
+V.cell(r, 1, "  替代口徑：淨負債改用共識年底預估時的 NTM EV/EBITDA（CRWV／NBIS／ORCL／IREN；時點不一致：11-20 市值配年底預估淨負債，只作對照）")
 for j, (pxs, nds, ebs) in enumerate((("pc_px*pc_sh", "pc_ndf", "pc_eb"), ("pn_px*pn_sh", "pn_ndf", "pn_eb"), ("po_px*po_sh", "po_ndf", "po_eb"), ("ir_px*ir_sh", "ir_ndf", "ir_eb"))):
     V.cell(r, 3 + j, f"=({pxs}+{nds})/{ebs}").number_format = "0.00"
 VR["altm"] = r; r += 1
@@ -1594,6 +1599,10 @@ RD.cell(r, 1, "v0.4.1（2026-11-15）：Andy 2026-11-15 決定 Comparable 改為
 RD.cell(r, 1, "v0.4.2（2026-11-15）：Wattonomics 快照由 v0.3.2 改讀 v0.3.5（追公式改讀 whitefiber/data/wattonomics_trace_v0.3.5.json）。層級個股模型回寫資本支出 CapexAIModel 2026 由舊版 v0.2 的 0.473 重匯為本公司 v0.4.1 的 0.845（十億美元，同源，只列參考）；WhiteFiber 沒有付款年資本支出列，Gap 主讀法仍為 GW 推算，玩家 MW 路徑（mw_wyfi，舊版 v0.2）與 CapexAI 不變。Wattonomics 不進估值，基準輸入、目標價與評等不變。"); RL["v042"] = r; r += 1
 RD.cell(r, 1, "v0.4.3（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；Yahoo Finance 日線，markets/invest_map/data/closes_20261020_20261113.csv）。現價 9.21（2026-11-10）→ 9.43；雲端同業報價：CoreWeave 60.77 → 53.13、Nebius 154.69 → 115.88、Oracle 128.38 → 125.35（均 2026-11-11 → 11-13；EV＝市值＋淨負債，依公式重算）。IREN 20.84（2026-11-11）→ 18.17（2026-11-13 收盤；EV＝股價 × 股數＋淨負債，公式重算，EV 15,530 → 14,397）；託管同業依報價日收盤換 11-13（價格檔已補 9-28～10-19）：DLR 10-07 收盤 180.47 → 179.99（EV 86,198 → 85,969，倍數 20.42 → 20.36）、EQIX 10-02 收盤 1,025.72 → 1,053.79（EV 121,482 → 124,806，倍數 21.06 → 21.63）；模型無 DLR／EQIX 市值，採倍數 × 價格比近似（Derived），淨負債不隨股價變。價格檔補齊後原地修改，不升版號；無未換價同業。雲端同業前瞻 EV/EBITDA 中位數 6.74 → 6.08（IREN 5.62 → 5.21、CoreWeave 5.01 → 4.73、Nebius 8.88 → 6.94、Oracle 7.86 → 7.71）；託管同業中位數 20.74 → 21.00；Comparable 目標價 27.59 → 26.62；加權目標價 13.79 → 13.31；上檔空間 +49.8% → +41.1%；估值評等 買進 → 買進，投資建議 收支不足 → 收支不足。rf、共識目標價（2026-11-10 對照值）、共識 EBITDA、淨負債、股數、營運假設與情境權重不變。Sens、RevDCF 快照已重跑；拆解沿用。")
 r += 1
+RD.cell(r, 1, '="v0.4.5（2026-12-06）：Gemini G-A01 第 19 批，Q3 10-Q 全文核對後更新（會改值；現價不變 "&TEXT(px,"0.00")&"）。"'
+      '&"(1) 借款改本金 415.547 百萬（原帳面 402.633；A01-wyfi-02），Debt 頁補逐檔寫入、到期表單位改 US$M（A01-wyfi-01）。(2) RSU 0.12 百萬計入；非上市投資 1.0（Canopy Wave SAFE）計入。"'
+      '&"(3) 同業：Nebius 股數含預付權證 21.066 百萬、淨負債改已累加本金口徑；CoreWeave 股數改 10-Q 封面、淨負債改本金並扣投資（A01-wyfi-04）。"'
+      '&"(4) 顯示修正：同業表 EV 單位改 US$M、託管同業說明與 0.2b 一致、成品日、情境路徑說明、融資租賃 0 的出處（A01-wyfi-03）。加權目標價 10.35 → "&TEXT(' + VC("tp") + ',"0.00")&"；上檔空間 +63.0% → "&TEXT(' + VC("up") + ',"+0.0%;-0.0%")&"；投資建議 "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, "v0.4.4（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線，markets/invest_map/data/closes_20261109_20261120.csv）。現價 9.43 → 6.35；CoreWeave 53.13 → 39.51、Nebius 115.88 → 81.31、IREN 18.17 → 11.82、Oracle 125.35 → 101.19；DLR EV 85,969 → 依 10-07 收盤 180.47 與 11-20 收盤 162.46 重算、EQIX EV 依 10-02 收盤 1,025.72 與 11-20 收盤 968.22 重算（倍數 × 價格比近似，Derived）。rf、共識、淨負債、股數、營運假設與情境權重不變；無未換價同業。結果數字見 README v0.4.4。")
 RD.column_dimensions["A"].width = 180
 

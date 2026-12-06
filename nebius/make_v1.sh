@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d /tmp/nbis_mk.XXXX)}"; mkdir -p "$WD"
-OUTNAME="20261121_Nebius個股模型_v0.6.4.xlsx"
+OUTNAME="20261206_Nebius個股模型_v0.6.5.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 nebius/scripts/sens_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 nebius/scripts/reverse_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${DEC:-0}" = "1" ]; then python3 nebius/scripts/decomp_v50.py; fi
@@ -14,6 +14,7 @@ NBIS_ROWMAP="$WD/rowmap.json" python3 nebius/build_nebius.py "$WD/raw.xlsx"
 mkdir -p "$WD/out"
 soffice -env:UserInstallation=file:///tmp/lo_nebius --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "nebius/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "nebius/dist/$OUTNAME"   # Excel 不接受像儲存格位址的名稱（G-T07；2026-12-06 補進本腳本）
 python3 - "nebius/dist/$OUTNAME" <<'PY'
 import sys, openpyxl
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True)

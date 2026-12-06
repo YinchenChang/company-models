@@ -68,7 +68,7 @@ sec("A. 股價、股數")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 101.19, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）ORCL 101.19", "v0.5.3 為 2026-11-13 收盤 125.35（工作單 px1113）；v0.5.2 以前為 2026-11-05 收盤 115.16（Yahoo Finance；CNBC 11-05 盤勢「Oracle 跌近 7%」；StockAnalysis 115.19）；v0.4.6 由 2026-11-03 收盤 126.19（FinancialContent）更新（docs/reports/20261105_收盤價_個股換價來源.md）；現價經新股發行價（瀑布 eq／neweq）影響目標價")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px（Yahoo Finance 日線；v0.5.3 為 2026-11-13，v0.5.2 以前為 2026-11-05）", "README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）")
 inp("sh_out", "普通股流通在外（2026-09-07）", "十億股", None, 3.023736, None, "Interested-party", Q10 + " 封面（" + FACTS + " sh.out.20260907）", "Q1 FY27 已含 ATM 發行 1.41 億股；2026-11-04 交割的新股另列 ex_sh（I2 節）")
-inp("opt_dil", "稀釋股數加項（選擇權等）", "十億股", None, 0.034, None, "Derived", "Q1 FY27 稀釋加權 3.000 − 基本加權 2.966（" + FACTS + " sh.dilW／sh.basicW.fy27q1）", "各年沿用")
+inp("opt_dil", "稀釋股數加項（選擇權等）", "十億股", None, 0.034, 0.0836, "Derived", "Q1 FY27 稀釋加權 3.000 − 基本加權 2.966（" + FACTS + " sh.dilW／sh.basicW.fy27q1）", "各年沿用。v0.5.6 並列（規格 3a：兩法差距逾 1%，請 Andy 決定；主值暫不變）：11-09 規則＝未歸屬 RSU 81 百萬單位（FY2026 10-K 附註 11，2026-05-31 餘額；Q1 期末餘額 10-Q 未揭露，Q1 新發 2、沒收取消 4 含選擇權；服務／績效條件未分列）＋選擇權庫藏股法（已歸屬 5 百萬 @49.37 → 5 ×（1 − 49.37 ÷ 101.19）＝2.56；其餘 16 百萬隱含均價約 270 價外）＝0.0836，列為 Sens 高")
 inp("mcps_sh", "強制轉換特別股轉換股數（2029-01-15，FY2029 計入）", "十億股", None, 0.031238, None, "Derived", "Series D 50,000 股 × 轉換比率上限 624.7657（" + FACTS + " mcps.convShares）", "沿用 v0.3.1：一律轉股、取稀釋最大")
 
 sec("B. 命題：已連網 MW 路徑與延誤（沿用 v0.3.1 scenarios.mwPath／delayMonths）")
@@ -166,6 +166,8 @@ inp("r_junk", "高息債利率", "%", None, 0.12, None, "Assumed", "沿用 v0.3.
 inp("r_cash", "現金利息收益率", "%", None, "=ii_q1*4/cashonly_q1", None, "Derived", PR_Q1 + "：Q1 利息收入 0.306 ÷ 期末現金 36.369 × 4", "—")
 inp("cashonly_q1", "現金與約當現金（FY27Q1 末）", "US$B", None, 36.369, None, "Interested-party", Q10 + "（" + FACTS + " bs.cash.fy27q1）", "—")
 inp("mktsec_q1", "有價證券（FY27Q1 末）", "US$B", None, 0.708, None, "Interested-party", Q10 + "（" + FACTS + " bs.mktSec.fy27q1）", "—")
+inp("inv_nm", "非上市股權與債權投資（FY27Q1 末；多數為 TikTok USDS 合資 15%，權益法）", "US$B", None, 2.4, None, "Interested-party", Q10 + " 附註 1：non-marketable equity securities and debt investments totaled $2.4 billion（2026-05-31 為 2.3）", "v0.5.6（Gemini G-A01 A01-orcl-01）：規格 3a 非營業投資以帳面計入；TikTok 合資單獨金額未揭露")
+inp("nci_q1", "非控制權益（FY27Q1 末）", "US$B", None, 0.424, None, "Interested-party", Q10 + " 資產負債表：Noncontrolling interests 424（2026-05-31 為 548）", "v0.5.6（A01-orcl-01）：合併 EBITDA 含子公司全額，扣非控制權益")
 inp("cash_q1", "現金與有價證券（FY27Q1 末）", "US$B", None, "=cashonly_q1+mktsec_q1", None, "Interested-party", Q10 + "（" + FACTS + " bs.cash／bs.mktSec.fy27q1）", "—")
 inp("min_cash", "最低現金", "US$B", None, 10, None, "Assumed", "沿用 v0.3.1 defaults.minCash", "循環額度 10 不列入")
 inp("lev_max", "投資級上限：（借款＋租賃負債）÷（EBITDA＋租金）", "x", 4.0, 4.5, 5.0, "Assumed", "沿用 v0.3.1 defaults.debtEbitdaMax（租賃調整後）", "只限制新增投資級債；超過走股權再走高息債")
@@ -886,7 +888,7 @@ vrow(6, "稅後債務成本（約 10 年期）", "%", "=kd*(1-etr)", "0.00%")
 vrow(7, "股權市值（現價 ×（流通股＋2026-11 新股））", "US$B", "=px*(sh_out+ex_sh)", "#,##0.0")
 vrow(8, "負債（借款本金＋2026-11 新票據＋融資租賃）", "US$B", "=debt_q1+ex_nt_par+finlease_q1", "#,##0.0")
 vrow(9, "WACC（＋wacc_adj，敏感度用，基準 0）", "%", "=(C7*C5+C8*C6)/(C7+C8)+wacc_adj", "0.00%", "修正一（F4）：Blume β、約 10 年期 kd、負債含融資租賃（強制轉換特別股視為股權）")
-vrow(10, "淨借款（借款＋新票據＋融資租賃 − 現金 − 增資淨額；FY27Q1 末 pro forma）", "US$B", "=debt_q1+ex_nt_par+finlease_q1-cash_q1-ex_eq_net-ex_nt_net", "#,##0.0", "修正一：含融資租賃（F6）；v0.4.4：加 2026-11-04 增資（票據面額 10.0 − 票據淨額 10.0 − 新股淨額 9.9）")
+vrow(10, "淨借款（借款＋新票據＋融資租賃 − 現金 − 增資淨額 − 非上市投資＋非控制權益；FY27Q1 末 pro forma）", "US$B", "=debt_q1+ex_nt_par+finlease_q1-cash_q1-ex_eq_net-ex_nt_net-inv_nm+nci_q1", "#,##0.0", "v0.5.6：扣非上市投資 inv_nm、加非控制權益 nci_q1；修正一：含融資租賃（F6）；v0.4.4：加 2026-11-04 增資（票據面額 10.0 − 票據淨額 10.0 − 新股淨額 9.9）")
 vrow(11, "完全稀釋股數（流通＋2026-11 新股＋選擇權＋強制轉換特別股）", "十億股", "=sh_out+ex_sh+opt_dil+mcps_sh", "0.000")
 vrow(12, "折現期間：目標價時點距評價日", "年", "=(tp_date-val_date)/365.25", "0.000", "In 頁 val_date → tp_date（評價日＝最近一季資產負債表日）")
 vrow(15, "持有期間：目標價時點距現價日", "年", "=(tp_date-px_date)/365.25", "0.000", '="現價日 "&TEXT(px_date,"yyyy-mm-dd")&" → 目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")&"；上檔空間為此期間的報酬，非年化（原則第 10 節第 5 條）"')
@@ -1000,7 +1002,7 @@ vr("g_sh", "  其中成長型（SaaS＋OCI 非 AI）占比（依分部利潤貢�
 vr("ev_g", "成長型企業價值（× 軟體同業中位數 mult_sw）", "US$B", lambda s: f"={col(s)}{SO_['e_rest']}*{col(s)}{SO_['g_sh']}*mult_sw*mult_adj", "#,##0.0")
 vr("ev_l", "傳統業務企業價值（授權、支援、硬體、服務 × mult_leg）", "US$B", lambda s: f"={col(s)}{SO_['e_rest']}*(1-{col(s)}{SO_['g_sh']})*mult_leg*mult_adj", "#,##0.0", note="修正一：成熟軟體倍數（Salesforce、Adobe 中位數）")
 vr("ev", "企業價值（FY2028 年底）", "US$B", lambda s: f"={col(s)}{SO_['ev_oci']}+{col(s)}{SO_['ev_g']}+{col(s)}{SO_['ev_l']}", "#,##0.0")
-vr("nd", "淨借款（FY2028 年底：借款＋融資租賃 − 現金）", "US$B", lambda s: f"=CF!E{CR_[s]['debt']}+finlease_q1-CF!E{CR_[s]['cash1']}", "#,##0.0")
+vr("nd", "淨借款（FY2028 年底：借款＋融資租賃 − 現金 − 非上市投資＋非控制權益）", "US$B", lambda s: f"=CF!E{CR_[s]['debt']}+finlease_q1-CF!E{CR_[s]['cash1']}-inv_nm+nci_q1", "#,##0.0")
 vr("sh", "完全稀釋股數（FY2028 年底）", "十億股", lambda s: f"=CF!E{CR_[s]['sh1']}+opt_dil+mcps_sh", "0.000")
 vr("ps", "分部加總每股價值（FY2028 年底）", "US$", lambda s: f"=MAX(0,({col(s)}{SO_['ev']}-{col(s)}{SO_['nd']})/{col(s)}{SO_['sh']})")
 vr("v12", "分部加總每股價值（折回目標價時點，加回期間股利）", "US$", lambda s: f"=({col(s)}{SO_['ps']}+dps_q*4*t_28)/(1+ke)^t_28", note="FY2028 年底 → 目標價時點（Val 頁 t_28）")
@@ -1248,7 +1250,7 @@ lines += [
 # v0.5.2：README 第 1 列版本文字（只改版號與日期；其餘文字不動）
 _t0 = lines[0][0]
 assert "個股模型 v0.5.1（命題＋營收分部架構＋收支模組；" in _t0 and _t0.endswith("　2026-11-10"), _t0[-40:]
-lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.5.5（命題＋營收分部架構＋收支模組；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-11-21", lines[0][1])
+lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.5.6（命題＋營收分部架構＋收支模組；v0.5.6 Gemini G-A01 第 19 批：非上市投資 2.4 計入、非控制權益 0.424 扣除、稀釋股數兩法並列〔會改值〕；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-11-21", lines[0][1])
 for i, (t, b) in enumerate(lines, 1):
     RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170

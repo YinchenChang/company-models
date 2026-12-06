@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d /tmp/wyfi_mk.XXXX)}"; mkdir -p "$WD"
-OUTNAME="20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+OUTNAME="20261206_WhiteFiber個股模型_v0.4.5.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 whitefiber/scripts/sens_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 whitefiber/scripts/reverse_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${DEC:-0}" = "1" ]; then python3 whitefiber/scripts/decomp_v50.py; fi
@@ -14,6 +14,7 @@ WYFI_ROWMAP="$WD/rowmap.json" python3 whitefiber/build_whitefiber.py "$WD/raw.xl
 mkdir -p "$WD/out"
 soffice -env:UserInstallation=file:///tmp/lo_whitefiber --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "whitefiber/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "whitefiber/dist/$OUTNAME"   # Excel 不接受像儲存格位址的名稱（G-T07；2026-12-06 補進本腳本）
 python3 - "whitefiber/dist/$OUTNAME" <<'PY'
 import sys, openpyxl
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True)

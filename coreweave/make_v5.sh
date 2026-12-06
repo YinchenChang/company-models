@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-OUTNAME="20261121_CoreWeave個股模型_v5.0.6.xlsx"
+OUTNAME="20261206_CoreWeave個股模型_v5.0.7.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 coreweave/scripts/sens_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 coreweave/scripts/reverse_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${DEC:-0}" = "1" ]; then python3 coreweave/scripts/decomp_v50.py; fi
@@ -14,6 +14,7 @@ CRWV_ROWMAP="$WD/rowmap.json" python3 coreweave/build_coreweave.py "$WD/raw.xlsx
 mkdir -p "$WD/out"
 soffice -env:UserInstallation=file://"$WD/lo" --headless --calc --convert-to xlsx --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "coreweave/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "coreweave/dist/$OUTNAME"   # Excel 不接受像儲存格位址的名稱（G-T07；2026-12-06 補進本腳本）
 python3 - "coreweave/dist/$OUTNAME" <<'PY'
 import sys, openpyxl
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True)
