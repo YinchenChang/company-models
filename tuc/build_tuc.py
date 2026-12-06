@@ -179,7 +179,7 @@ for _row in FD.in_rows(dict(
         tax_w=("=1-nir_f", "Derived", "＝1 − In 頁 nir_f（稅後淨利 ÷ 稅前，與 PL 推導區塊同一口徑）", "https://stockanalysis.com/quote/tpex/6274/financials：FY2025 稅後淨利 3,409 ÷ 營業利益 4,344；營所稅 20%。NOPAT 各年同用本值"),
         debt=("=3.208+0.617+7.146", "Verified", FB3Q + "：2026-09-30 短期借款 3,208＋一年內到期長期負債 617＋銀行借款（非流動）7,146", "2026-06-30（v0.2）：6,546（stockanalysis）"),
         lease=(0.0, "Verified", FB3Q + "：2026-09-30 租賃負債 0", "—"),
-        cash=("=9.43+1.076", "Verified", FB3Q + "：2026-09-30 現金及約當現金 9,430＋按攤銷後成本衡量之金融資產（流動）1,076", "2026-06-30：5,513＋1,241；合約負債 9 月底 0"),
+        cash=("=9.43+1.076-0.017494", "Derived", FB3Q + "：2026-09-30 現金及約當現金 9,430＋按攤銷後成本衡量之金融資產（流動）1,076（三個月以上定存，未質押）− 存入保證金 17,494 千元（" + FR3 + "資產負債表；規格 3a 保證金列類債務）", "2026-06-30：5,513＋1,241；合約負債 9 月底 0"),
         inv=(0.0, "Verified", FB3Q + "：2026-09-30 非流動金融資產與權益法投資皆 0", "—"),
         mi=(0.0, "Verified", FB3Q + "：2026-09-30 非控制權益 0", "—"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=FB3Q,
@@ -554,7 +554,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{ {'A': '順利', 'B': '平平', '
               ebit={y: _ebit(s_, y) for y in FY_X}, tax={y: "1-nir_f" for y in FY_X}, ebit_note="FY2030 起由淨利還原（見 A2）",
               stub_fcff=f"stub_frac*(PL!${XC[2026]}${PB[s_]['oi']}*nir_f+PL!${XC[2026]}${XR[s_]['rev']}*(fc_da-fc_cx)-fc_wc*(PL!${XC[2026]}${XR[s_]['rev']}-PL!${XC[2025]}${XR[s_]['rev']}))") for s_ in SC]   # 第二輪修正：stub 期（2026-Q4）FCFF＝FY2026 FCFF × stub_frac
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, conv_from=2029, stub=True, title="三情境 FCFF 明細（NT$B；會計年度＝日曆年，評價日 2026-12-31）")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="9.43+1.076-(3.208+0.617+7.146)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 9.430＋攤銷後成本流動 1.076 −（短期借款 3.208＋一年內到期 0.617＋銀行借款 7.146）；無租賃、非控制權益") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="9.43+1.076-0.017494-(3.208+0.617+7.146)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 9.430＋攤銷後成本流動 1.076 − 存入保證金 0.017 −（短期借款 3.208＋一年內到期 0.617＋銀行借款 7.146）；無租賃、非控制權益") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGHI": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = t0 + 1, T["dcftp"]          # 舊 0.1 節（標題列～DCF 目標價列）整段改寫；列數不變，0.2、0.3 節位置不動
@@ -609,7 +609,7 @@ for k in SENS_KEYS:
         SE.cell(srow, 1, f"{LBL[k]}：{side}"); SE.cell(srow, 2, f"{base} → {val}"); SE.cell(srow, 3, side); SE.cell(srow, 6, k)
         if SJ and k in SJ:
             tp_, eps_ = SJ[k][side]
-            SE.cell(srow, 4, tp_).number_format = "#,##0"; SE.cell(srow, 5, f"=D{srow}/D$4-1").number_format = "0.0%"
+            SE.cell(srow, 4, tp_).number_format = "#,##0"; SE.cell(srow, 5, f"=ROUND(D{srow}/D$4-1,10)").number_format = "0.0%"   # 四捨五入：sens.json 存 15 位數，無影響案例才會是 0（v0.2.8）
             SE.cell(srow, 7, eps_).number_format = "0.00"; SE.cell(srow, 8, f"=G{srow}/G$4-1").number_format = "0.0%"
             SE.cell(srow, 9, "重算值（sens_tuc.py）")
         else:
@@ -840,7 +840,7 @@ import px1120_post  # noqa: E402
 px1120_post.apply(wb, dict(ver="v0.2.7", prev="v0.2.6", px="6274.TWO", fpe=None, d0="2026-11-13"))
 # v0.2.8（2026-12-06，Gemini G-A01 第 06 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
-print(_vn.apply(wb, prev='v0.2.7', ver='v0.2.8', built="2026-12-06", note='依 115 年第三季合併財務報告（勤業眾信 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 評價用股數 0.2994 → 0.3025 十億股：期末流通 299.497 百萬股（含預收股本 37 千股）＋員工認股權 3,784.75 千股以庫藏股法計（加權履約價 170.08 元）；(2) 12 個月內股利改 FY2025 現金股利 2,168,000 千元（原沿用前一年度 1,797 百萬元）；(3) Hist 頁 FY2025 稀釋 EPS 文字 11.61 → 12.02（114 年度財報）。以 12 月 4 日收盤 828 計加權目標價 1,032.20 → 1,027.04，中立不變', short='評價用股數計入員工認股權、股利改 FY2025 實績（Gemini G-A01 第 06 批）'))
+print(_vn.apply(wb, prev='v0.2.7', ver='v0.2.8', built="2026-12-06", note='依 115 年第三季合併財務報告（勤業眾信 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 評價用股數 0.2994 → 0.3025 十億股：期末流通 299.497 百萬股（含預收股本 37 千股）＋員工認股權 3,784.75 千股以庫藏股法計（加權履約價 170.08 元）；(2) 12 個月內股利改 FY2025 現金股利 2,168,000 千元（原沿用前一年度 1,797 百萬元）；(3) 現金扣存入保證金 0.017；(4) Hist 頁 FY2025 稀釋 EPS 文字 11.61 → 12.02（114 年度財報）。以 12 月 4 日收盤 828 計加權目標價 1,032.20 → 1,027.00，中立不變', short='評價用股數計入員工認股權、股利改 FY2025 實績（Gemini G-A01 第 06 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "tuc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TUC_ROWMAP"):

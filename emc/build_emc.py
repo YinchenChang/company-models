@@ -240,7 +240,7 @@ for _row in FD.in_rows(dict(
         tax_w=("=1-nir_f", "Derived", "＝1 − In 頁 nir_f（歸屬母公司淨利 ÷ 稅前；含所得稅與非控制權益，與 PL 推導區塊同一口徑）", "https://stockanalysis.com/quote/tpe/2383/financials：FY2023–25 稅前利益率 17.97%／18.85%／20.03%、淨利 ÷ 稅前約 74%／79%／78%；營所稅 20%。NOPAT 各年同用本值"),
         debt=("=18.25+3.587+22.447", "Verified", SD3Q + "：2026-09-30 短期借款 18,250＋一年內到期長期負債 3,587＋長期負債 22,447", "2026-06-30（v0.5）：27,866（stockanalysis）"),
         lease=("=0.056071+0.559756", "Verified", FR3 + "附註六(十一)：2026-09-30 租賃負債 流動 56,071＋非流動 559,756 千元", "v0.5.6 以前沿用 2026-06-30 的 0.62725（stockanalysis；Gemini G-A01 第 06 批 A01-emc-03）"),
-        cash=(29.679, "Verified", SD3Q + "：2026-09-30 現金及約當現金 29,679（短期投資 0）", "2026-06-30：22,568；09-24 已發放現金股利每股 25 元（約 89.6 億）"),
+        cash=("=29.678813-0.080658", "Derived", FR3 + "：2026-09-30 現金及約當現金 29,678,813（附註六(一)；短期投資 0）− 存入保證金 80,658 千元（附註六(十二)，列其他非流動負債；規格 3a 客戶預付款與保證金列類債務）", "2026-06-30：22,568；09-24 已發放現金股利每股 25 元（約 89.6 億）"),
         inv=(0.0, "Verified", SD3Q + "：長期投資 0", "—"),
         mi=(-0.024061, "Verified", FR3 + "資產負債表：2026-09-30 非控制權益 (24,061) 千元（負值，影響很小）", "v0.5.6 以前沿用 2026-06-30 的 −0.02336（stockanalysis）"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=SD3Q,
@@ -850,7 +850,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{ {'A': '順利', 'B': '平平', '
               ebit={y: _ebit(s_, y) for y in FY_X}, tax={y: "1-nir_f" for y in FY_X}, ebit_note="FY2030 起由淨利還原（見 A2）",
               stub_fcff=f"stub_frac*(PL!${XC[2026]}${PB[s_]['oi']}*nir_f+PL!${XC[2026]}${XR[s_]['rev']}*(fc_da-fc_cx)-fc_wc*(PL!${XC[2026]}${XR[s_]['rev']}-PL!${XC[2025]}${XR[s_]['rev']}))") for s_ in SC]   # 第二輪修正：stub 期（2026-Q4）FCFF＝FY2026 FCFF × stub_frac
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, conv_from=2029, stub=True, title="三情境 FCFF 明細（NT$B；會計年度＝日曆年，評價日 2026-12-31）")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="29.679-(18.25+3.587+22.447)-(0.056071+0.559756)-(-0.024061)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 29.679 −（短期借款 18.250＋一年內到期 3.587＋長期負債 22.447）− 租賃 0.616 − 非控制權益（−0.024）") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="29.678813-0.080658-(18.25+3.587+22.447)-(0.056071+0.559756)-(-0.024061)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 29.679 − 存入保證金 0.081 −（短期借款 18.250＋一年內到期 3.587＋長期負債 22.447）− 租賃 0.616 − 非控制權益（−0.024）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGHI": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = T0 + 1, T["dcftp"]          # 舊 0.1 節（標題列～DCF 目標價列）整段改寫；列數不變，0.2、0.3 節位置不動
@@ -1068,7 +1068,7 @@ import px1120_post  # noqa: E402
 px1120_post.apply(wb, dict(ver="v0.5.6", prev="v0.5.5", px="2383.TW", fpe=None, d0="2026-11-13"))
 # v0.5.7（2026-12-06，Gemini G-A01 第 06 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
-print(_vn.apply(wb, prev='v0.5.6', ver='v0.5.7', built="2026-12-06", note='依 115 年第三季合併財務報告（安侯建業 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 12 個月內股利 16.45 → 25.00 元（FY2025 現金股利 8,958,028 千元，原沿用前一年度）；(2) 租賃負債 0.627 → 0.616、非控制權益改 2026-09-30 數；(3) Q 頁 3Q26 稅前淨利與業外改財報實績（新增 In 頁 q3_pt），營業利益與淨利改財報千元數；(4) 股數改 2026-09-30 已發行 358.321 百萬股。以 12 月 4 日成品計（台光電收盤在可疑收盤隔離中，沿用 2,810）加權目標價 3,072.18 → 3,067.64，中立不變', short='淨現金橋、股利與 3Q26 稅前實績改財報（Gemini G-A01 第 06 批）'))
+print(_vn.apply(wb, prev='v0.5.6', ver='v0.5.7', built="2026-12-06", note='依 115 年第三季合併財務報告（安侯建業 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 12 個月內股利 16.45 → 25.00 元（FY2025 現金股利 8,958,028 千元，原沿用前一年度）；(2) 租賃負債 0.627 → 0.616、非控制權益改 2026-09-30 數；(3) Q 頁 3Q26 稅前淨利與業外改財報實績（新增 In 頁 q3_pt），營業利益與淨利改財報千元數；(4) 股數改 2026-09-30 已發行 358.321 百萬股；(5) 現金扣存入保證金 0.081。以 12 月 4 日成品計（台光電收盤在可疑收盤隔離中，沿用 2,810）加權目標價 3,072.18 → 3,067.51，中立不變', short='淨現金橋、股利與 3Q26 稅前實績改財報（Gemini G-A01 第 06 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "emc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("EMC_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
