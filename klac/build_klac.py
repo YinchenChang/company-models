@@ -117,18 +117,19 @@ for _row in FD.in_rows(dict(
         date="2026-12-31（v0.4.1 起；FY2027 只計評價日後 6 個月；淨現金為 Q1 FY2027 資產負債表 2026-09-30）", amt="US$M", shu="百萬股", ccy="US$",
         rf=(0.0500,) + UST10,
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=SAQ + "；KLA 10-Q（Q1 FY2027，最新已公布一季）",
-                  div=(0, "Verified", "KLA 新聞稿：最近一次宣告 2026-08-06（每股 0.23 美元，2026-09-01 發放，在資產負債表日之前）；2026-12 發放的下一次建置日 2026-11-05 尚未宣告（去年同期 2025-11-06 宣告），不扣（https://ir.kla.com/news-events/press-releases/detail/520/kla-declares-regular-cash-dividend）",
+                  div=("=0.23*sh_v", "Derived", "KLA 8-K Ex.99.1（2026 年 11 月 5 日，KLA Declares Regular Cash Dividend）：董事會 11 月 5 日宣告每股 0.23 美元季度股利，基準日 11 月 16 日、12 月 1 日發放（資產負債表日 2026-09-30 後、評價日 2026-12-31 前）；金額＝0.23 × 評價用股數 sh_v 1,311.1 百萬股＝約 301.55 百萬美元（與每股價值同一股數口徑；以 10-Q 封面 2026 年 10 月 26 日流通股數 1,302,962,435 股計為 299.68，差 1.9）。v0.4.7 以前為 0（Gemini G-A01 第 16 批 A01-klac-02）",
                        "買回：無已宣告的 stub 期金額，不扣（股數沿用評價用稀釋股數，與 FCFF 一致）")),
         beta_fixed=("=(beta_u-beta_du)*(1+(1-tax_w)*beta_de)", "=beta_u*(1+(1-tax_w)*beta_de)", "=(beta_u+beta_du)*(1+(1-tax_w)*beta_de)", "Derived") + DAM_US,
         crp=CRP_US,
         kd=("=rf+0.008", "Assumed", "rf ＋ 0.8 個百分點信用利差（科磊長期債評等 A 級）", "負債占資本約 3%，對 WACC 影響可忽略"),
         tax_w=("=tax", "Interested-party", "＝In 頁 tax（公司規劃稅率 14.5%）", "NOPAT 各年也用 tax（與 PL 淨利＝（營業利益＋營業外）×（1 − tax）同一稅率）"),
-        debt=(5723, "Verified", SAQ + "：長期債務 5,723（無一年內到期）", "KLA 10-Q（Q1 FY2027）"),
+        debt=(5950, "Verified", "KLA 10-Q（Q1 FY2027，季度結束 2026-09-30）NOTE 7 Debt：Senior Notes 本金合計 5,950,000 千美元（無一年內到期）；規格 3a 債務用本金。帳面 5,723,289 千＝本金 − 利率交換公允價值 165,645 − 未攤銷折價 21,507 − 未攤銷發行成本 39,559。v0.4.7 以前用 stockanalysis 帳面 5,723（Gemini G-A01 第 16 批 A01-klac-01）",
+             "利率交換（公允價值避險，名目本金 2.00 billion 的 2022 Senior Notes）對應的公允價值負債 165,644 千（10-Q NOTE 公允價值表：其他流動負債 3,443＋其他非流動負債 162,201）不另扣：債務已用本金，該負債只是把帳面差額移到另一科目，再扣會重複"),
         lease=("=54.01+215.34", "Verified", SAQ + "：租賃負債 流動 54.01＋非流動 215.34", "KLA 10-Q（Q1 FY2027）"),
         cash=("=1532+3209", "Verified", SAQ + "：現金及約當現金 1,532＋短期投資 3,209", "KLA 10-Q（Q1 FY2027）"),
         inv=(0, "Verified", SAQ + "：無長期投資列", "—"),
         mi=(0, "Verified", SAQ + "：無少數股權", "—"),
-        dps=("=1058/shares27", "Derived", SA + "：FY2026 已付股利 1,058 ÷ FY2027 稀釋股數 1,311.1M（每股約 0.81 美元）", "評價日到目標時點之間假設同此水準（Assumed；公司每年調升股利，偏低）"),
+        dps=("=1058/sh_v", "Derived", SA + "：FY2026 已付股利 1,058 ÷ 評價用股數 sh_v（＝FQ1-27 稀釋加權 1,311.1M；每股約 0.81 美元；規格 3a 最近一次已發放的年度現金股利總額 ÷ 評價用股數；v0.4.7 以前分母寫 shares27，同值）", "評價日到目標時點之間假設同此水準（Assumed；公司每年調升股利，偏低）"),
         sh=("=shares27", "Verified", "＝In 頁 shares27（FQ1-27 稀釋加權股數 1,311.1M，SEC 8-K）", "回購由 FCFF 支應，評價用最近一季稀釋股數，不另推未來股數"),
         fc_da=(None, "=(401.73/9812+394.09/a25_rev+393.98/a26_rev)/3", None, "Derived", SA + "：近三年折舊攤銷 ÷ 營收：FY2024 401.73／9,812、FY2025 394.09／FY2025 營收、FY2026 393.98／FY2026 營收（Q 頁）", "KLA 10-K 現金流量表"),
         fc_cx=(None, "=(277.38/9812+335.26/a25_rev+375.95/a26_rev)/3", None, "Derived", SA + "：近三年資本支出 ÷ 營收：FY2024 277.38、FY2025 335.26、FY2026 375.95（US$M）", "Sens 用 fc_cx_d ±1pt"),
@@ -814,8 +815,8 @@ V2T = dcf_v03(V2T, DPATHS, FY_X, 0.5, "v0.4",
               "DCF — 標準版（v0.4）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（v0.4.1 起；原 FY2026 年底 2026-06-30；期中慣例）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2027–FY2029 取 PL 推導區塊「營業利益」；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷（1 − tax）− oth_exp（與 PL 淨利＝（營業利益＋營業外）×（1 − tax）同式）。稅率：tax（14.5%）。"
               "營業外淨額不進 NOPAT，現金另在評價時加入。折舊、資本支出：近三年占營收比例（In 頁 fc_da、fc_cx），FY2028 起資本支出線性收斂到長期穩態 fc_cx_ss；營運資金：近三年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="1532+3209-5723-(54.01+215.34)",
-              nc_note="Q1 FY2027 資產負債表（US$M）：現金 1,532＋短期投資 3,209 − 長期債務 5,723 − 租賃（54.01＋215.34）",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="1532+3209-5950-(54.01+215.34)",
+              nc_note="Q1 FY2027 資產負債表（US$M）：現金 1,532＋短期投資 3,209 − Senior Notes 本金 5,950（10-Q NOTE 7；帳面 5,723）− 租賃（54.01＋215.34）",
               detail_title="三情境 FCFF 明細（US$M；FY2027＝2026-07～2027-06，評價日 2026-12-31 後只計 6 個月）")
 if os.environ.get("V2_ROWS"):
     print("V2", V2T, V2EXT)
@@ -1307,5 +1308,9 @@ print(px1113_post.apply(wb))
 # ---------------- v0.4.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（klac/px1120_post.py；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+VER_NOTE_KLAC = '依 10-Q 與 8-K 更正（Gemini G-A01 第 16 批 A01-klac-01、02）——(1) 債務 5,723 → 5,950 百萬美元（10-Q NOTE 7 Senior Notes 本金；原用帳面，差額為利率交換公允價值、未攤銷折價與發行成本；規格 3a）；(2) stub 期已宣告股利 0 → 301.55 百萬美元（11 月 5 日宣告每股 0.23、12 月 1 日發放 × 評價用股數 1,311.1 百萬股）；dps_tgt 分母改寫 sh_v（同值）。以 12 月 4 日收盤 145.65 計加權目標價 88.88 → 88.66，放空不變'
+# v0.4.8（2026-12-06，Gemini G-A01 第 16 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-06", note=VER_NOTE_KLAC, short='債務本金與已宣告股利（Gemini G-A01 第 16 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "klac")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
