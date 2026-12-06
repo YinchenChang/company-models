@@ -5,7 +5,7 @@ import os
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist", "20261116_Robotaxi單位經濟_v0.2.xlsx")
+P = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "dist", "20261206_Robotaxi單位經濟_v0.2.1.xlsx")
 wbv = openpyxl.load_workbook(P, data_only=True)
 wbf = openpyxl.load_workbook(P)
 fails = []
@@ -171,12 +171,21 @@ for r in range(1, wg.max_row + 1):
         ok(bool(wg.cell(r, 4).value), "診斷主因空白")
 wp = wbv["每英里價格"]
 pv = {wp.cell(r, 1).value: wp.cell(r, 2).value for r in range(1, 30)}
-obi_len = pv.get("隱含每趟英里＝每趟÷每英里")
+obi_km = pv.get("Waymo 每公里（Obi 原文單位）")
+obi_mi = pv.get("Waymo 每英里＝Obi 每公里 × 1.609344")
+fare_mi = pv.get("Waymo 每趟車資 ÷ CPUC 每趟付費英里")
 cpuc_len = pv.get("CPUC 每趟付費英里＝Q2 總英里÷趟數×付費占比")
-ok(obi_len and 3.0 < obi_len < 4.5, f"Obi 隱含每趟英里不合理 {obi_len}（5.72 應為每英里）")
+ok(obi_km and obi_mi and abs(obi_mi - obi_km * 1.609344) < 1e-9, f"Obi 每公里→每英里換算不符 {obi_km} {obi_mi}")
 ok(cpuc_len and 3.0 < cpuc_len < 4.5, f"CPUC 每趟付費英里不合理 {cpuc_len}")
-ok(any(wi.cell(r, 1).value == "X_WAYMO_SF_MI" and wi.cell(r, 3).value == "US$/英里" for r in range(2, wi.max_row + 1)), "缺 X_WAYMO_SF_MI（每英里）")
-ok(not any(wi.cell(r, 1).value == "X_WAYMO_SF_KM" for r in range(2, wi.max_row + 1)), "仍有 X_WAYMO_SF_KM")
+ok(fare_mi and 3.0 < fare_mi < 8.0, f"每趟車資÷CPUC 每趟付費英里不合理 {fare_mi}")
+w_trip = pv.get("Waymo 每趟（Obi）")
+ok(w_trip and cpuc_len and fare_mi and abs(fare_mi - w_trip / cpuc_len) < 1e-9, "每趟車資÷CPUC 每趟付費英里 不等於兩列相除")
+t_km, t_mi = pv.get("Tesla 每公里（Obi 原文單位，有安全員）"), pv.get("Tesla 每英里＝Obi 每公里 × 1.609344")
+ok(t_km and t_mi and abs(t_mi - t_km * 1.609344) < 1e-9, f"Tesla 每公里→每英里換算不符 {t_km} {t_mi}")
+ok(any(wi.cell(r, 1).value == "X_TSLA_SF_KM" and wi.cell(r, 3).value == "US$/公里" for r in range(2, wi.max_row + 1)), "缺 X_TSLA_SF_KM（每公里）")
+# v0.2.1：Obi 原文單位是每公里（v0.2 曾誤改為每英里）
+ok(any(wi.cell(r, 1).value == "X_WAYMO_SF_KM" and wi.cell(r, 3).value == "US$/公里" for r in range(2, wi.max_row + 1)), "缺 X_WAYMO_SF_KM（每公里）")
+ok(not any(wi.cell(r, 1).value in ("X_WAYMO_SF_MI", "X_TSLA_SF_MI") for r in range(2, wi.max_row + 1)), "仍有 X_WAYMO_SF_MI／X_TSLA_SF_MI")
 
 # 10. 公開 repo 用語：不得出現工作情境字樣
 for ws in wbv.worksheets:

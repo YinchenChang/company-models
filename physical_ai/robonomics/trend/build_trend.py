@@ -42,10 +42,10 @@ TREND_DATE = "20261206"
 TREND_SEQ = "t1"
 REL = "physical_ai/robonomics/trend"
 # 來源模型（升版時改這裡；檔不存在即停）
-M_RT = "physical_ai/lines/robotaxi/dist/20261116_Robotaxi單位經濟_v0.2.xlsx"
+M_RT = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
 M_HUM = "physical_ai/lines/humanoid/dist/20261202_人形機器人單位經濟_v0.4.xlsx"
 M_CAR = "physical_ai/lines/smart_car/dist/20261202_智慧車單位經濟_v0.2.xlsx"
-M_RB = "physical_ai/robonomics/dist/20261202_Robonomics_v0.2.2.xlsx"
+M_RB = "physical_ai/robonomics/dist/20261206_Robonomics_v0.2.3.xlsx"
 MODELS = (M_RT, M_HUM, M_CAR, M_RB)
 
 # ── 讀來源 ─────────────────────────────────────────────────
@@ -176,7 +176,7 @@ def build():
             add("R1", s_p, str(y), x, f"[{M_RT}｜每英里價格!C{r}]", u, "基準", "Assumed", nb, draw="線", label=y in (2026, 2032))
             add("R1", s_p, str(y), x, f"[{M_RT}｜每英里價格!B{r}]", u, "區間低", "Assumed", "價格低值（同表 B 欄）", draw="線")
             add("R1", s_p, str(y), x, f"[{M_RT}｜每英里價格!D{r}]", u, "區間高", "Assumed", "價格高值（同表 D 欄）"
-                + ("；Waymo 2026 年高值 5.7 取自一個單位有疑問的觀察值，見圖說" if (op, y) == ("Waymo", 2026) else ""), draw="線")
+                + ("；Waymo 2026 年高值 5.7 原取自誤記單位的觀察值，數值未改、依據是假設，見圖說" if (op, y) == ("Waymo", 2026) else ""), draw="線")
             if (op, y) == ("Tesla Cybercab", 2026):
                 continue  # 模型值 10.26（車隊很小、稼動低時的攤提），比其他點高一個數量級，畫進去會把縱軸多撐一個十倍；不畫，圖說寫明
             add("R1", s_c, str(y), x, f"[{M_RT}｜每英里價格!E{r}]", u, "基準", "Derived",
@@ -222,8 +222,8 @@ def build():
               "已經有車的人多開一趟只比油錢與保養這類邊際成本，門檻比這條線更低；本專案另以約 1 美元作為工作門檻。"
               "(4) 沒有畫的第三方讀數：Obi 的叫車報價調查（舊金山灣區）顯示 Waymo 每趟平均 20.43 美元（2025-03 至 04）→ 19.69 美元（2025-11 至 2026-01）；"
               "同期 Obi 原文的單位價是每公里 Waymo 5.72、Tesla 1.99 美元（乘 1.609 約為每英里 9.2 與 3.2 美元；Obi 沒有說明這個平均的算法，報告顯示短程的每公里價較高，所以它不一定等於總車資 ÷ 總里程）。"
-              "Obi 是第三方、授權未載明，照規格不畫線；AAA 也是第三方數字，門檻線是專案負責人 2026-12-06 決定要畫的。線模型現行版把這兩個數字記成每英里（輸入頁 X_WAYMO_SF_MI、X_TSLA_SF_MI），與 Obi 原文不符，待線模型下一版更正；"
-              "Waymo 2026 年價格高值 5.7 即取自該值。Waymo 的價格是動態報價，沒有公告票價表，所以沒有實線。"),
+              f"Obi 是第三方、授權未載明，照規格不畫線；AAA 也是第三方數字，門檻線是專案負責人 2026-12-06 決定要畫的。線模型 v0.2 曾把這兩個數字誤記成每英里，{rt_ver} 已改回每公里（輸入頁 X_WAYMO_SF_KM、X_TSLA_SF_KM）；"
+              "Waymo 2026 年價格高值 5.7 原取自誤記的值，數值未改、依據是假設（Obi 每趟車資 ÷ CPUC 每趟付費英里約 5.3，灣區車資對加州里程、口徑混合，只看量級），是否改值待決。Waymo 的價格是動態報價，沒有公告票價表，所以沒有實線。"),
         內頁錨點=""))
 
     # ── R2 Waymo 加州每月完成趟數（P，最需追蹤）──
