@@ -162,7 +162,7 @@ for _row in FD.in_rows(dict(
         kd=("=rf+0.01", "Assumed", "美國 10 年期公債＋信用利差 1%（Assumed；公司無金融借款）", '="負債只有租賃（"&TEXT(lease_v,"0.00")&" 十億美元），占資本不到 "&TEXT(lease_v/(lease_v+px*sh_v),"0.0%")&"，對 WACC 影響可忽略"'),
         tax_w=("=tx_f", "Derived", "＝In 頁 tx_f（non-GAAP 有效稅率；股東信調節表 1Q27、2Q27 約 15%）", "NOPAT 與稅盾用同一稅率。15% 是 non-GAAP 稅率，用於 NOPAT 是假設（DCF 標準規格只設一個稅率；GAAP 稅率受上市一次性股票薪酬扭曲）；Sens 以 tx_f 低／高 13%／18% 涵蓋（驗收 B5）"),
         debt=(0.0, "Verified", "Arm 6-K 2026-11-04（季度財報，季度結束 2026-09-30；https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm）資產負債表：無金融借款（2026-09-30）", "20-F 資產負債表（2026-03-31）同"),
-        lease=("=h_lsc_q2+h_lsn_q2", "Derived", "Arm 6-K 2026-11-04（季度財報，季度結束 2026-09-30；https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm）資產負債表：營業租賃負債流動 45＋非流動 435（2026-09-30，US$M）", "2026-03-31 為 432（20-F）；融資租賃（使用權資產 56）不計，同 v0.3 口徑"),
+        lease=("=h_lsc_q2+h_lsn_q2+0.059", "Derived", "Arm 6-K 2026-11-04（季度財報，季度結束 2026-09-30；https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm）資產負債表：營業租賃負債流動 45＋非流動 435（2026-09-30，US$M）", "2026-03-31 為 432（20-F）；融資租賃負債 0.059 另計：Arm 20-F（FY2026）附註 9，2026-03-31 流動 25＋非流動 34 百萬美元（最近揭露的合計；6-K 2026-09-30 只單列流動 20、非流動併入其他負債）；規格 3a 租賃全額列債務；v0.3.7 以前不計（Gemini G-A01 第 17 批 A01-arm-01）"),
         cash=("=h_cash_q2+h_sti_q2", "Derived", "Arm 6-K 2026-11-04（季度財報，季度結束 2026-09-30；https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm）資產負債表：現金及約當現金 3,251＋短期投資 370（2026-09-30，US$M）", "2026-03-31：2,751＋850（v0.3 用值，20-F）"),
         inv=("=h_inv_q2", "Verified", "Arm 6-K 2026-11-04（季度財報，季度結束 2026-09-30；https://www.sec.gov/Archives/edgar/data/1973239/000197323926000142/arm-20260930.htm）資產負債表：Equity investments 599（2026-09-30，US$M；含公允價值選擇權 157）", "2026-03-31 為 387；帳面計入；Sens 測不計"),
         mi=(0.0, "Verified", "無少數股權", "—"),
@@ -904,6 +904,9 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
     print(px1113_post.apply(wb))
     import px1120_post  # noqa: E402   v0.3.7：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
     print(px1120_post.apply(wb))
+# v0.3.8（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='租賃負債另計融資租賃 0.059（20-F 附註 9，2026-03-31 流動 25＋非流動 34 百萬美元；規格 3a 租賃全額列債務；Gemini G-A01 第 17 批 A01-arm-01）。以 12 月 4 日收盤 161.39 計加權目標價 39.18 → 39.15，強力放空不變', short='融資租賃負債補計（Gemini G-A01 第 17 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "arm")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ARM_ROWMAP"):
