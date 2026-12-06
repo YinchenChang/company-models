@@ -306,8 +306,8 @@ def build(book: Book):
         end = ends[next(n for n in ends if n.startswith(k))]
         if not same(mm[k][0], end["值"] ** (12 / spans[next(n for n in spans if n.startswith(k))])):
             stop(f"A3：Velocity 頁 {label} 的年化倍數與圖上首末點不是同一段期間，請重看圖說")
-    if not all(v[2] > 1 for v in mm.values()) or min(mm, key=lambda k: mm[k][2]) != "Adobe":
-        stop("A3：三家的錯配比已非全部大於 1，或最低者已不是 Adobe，請重寫摘要與圖說")
+    if not all(v[2] > 1 for v in mm.values()):
+        stop("A3：三家的錯配比已非全部大於 1，請重寫摘要與圖說")
     ev_lo, ev_hi = snap["names"]["WIF_Evidence_Lo_2026"], snap["names"]["WIF_Evidence_Hi_2026"]
     site = snap["names"]["WIF_MktGW_YE_A_D0_SiteOnly_2026"] / snap["names"]["WIF_MktGW_YE_A_D0_SiteOnly_2025"]  # 只寫在圖說的敏感度讀數
     if not (is_num(ev_lo) and is_num(ev_hi) and site < s26):
@@ -323,7 +323,7 @@ def build(book: Book):
                f"供給線只有兩點：2025 年底＝1、2026 年底＝{fmt(s26)}，中間的直線不是年內實際路徑；兩點都是 Wattonomics 的模型基準。"
                "2024 年底到 2025 年底那一段沒有畫：該年的年底值含新納入統計的既有存量（涵蓋範圍擴大），不是同一批資料中心的成長。"
                "圖上各線的時間長度不同（" + "、".join(f"{n.split('：')[0]} {spans[n]} 個月" for n in ends) + "；供給 12 個月），所以不能直接比線的終點高低。換成同一段期間的年化倍數（基準活頁簿「速度」頁）："
-               + "；".join(f"{k} 年化 {fmt(v[0])} 倍、同期供給 {fmt(v[1])} 倍、需求 ÷ 供給 {fmt(v[2])}" for k, v in mm.items()) + "。Adobe 的差距小，而且兩端都是下限值、產品範圍在 2026 年擴大，不足以判定比供給快。"
+               + "；".join(f"{k} 年化 {fmt(v[0])} 倍、同期供給 {fmt(v[1])} 倍、需求 ÷ 供給 {fmt(v[2])}" for k, v in mm.items()) + "。差距最小的兩家是 Workday 與 Adobe；Adobe 兩端都是下限值、產品範圍在 2026 年擴大，單看這一家不足以判定比供給快。同期供給倍數自基準 v0.4 起用同一涵蓋範圍計算（見「速度」頁 A 段；Salesforce、Adobe 兩列的期間跨 2025 年，若 2025 年才納入統計的既有存量當年沒有成長，同期供給倍數會更低、需求 ÷ 供給更高）。"
                f"供給線的不確定性：2026 年底是尚未發生的模型值，證據比例 {fmt(ev26)}（低 {fmt(ev_lo)}、高 {fmt(ev_hi)}）；上游沒有輸出層的低／高值，所以沒有畫色帶。只計站點證據的讀法是 {fmt(site)} 倍（敏感度，不是本圖的線）。"
                "需求線是公司自揭，限定詞會讓倍數偏向一邊：Salesforce 第一點是「超過 5 億美元」的下限，所以 2.4 倍偏高；Workday 第一點是「接近」、最新一點是「超過」，所以 1.5 倍偏低；Adobe 三期皆「超過」，方向不明，"
                "且 AI-first 涵蓋的產品在 2026 年比 2025 年多，倍數含範圍擴大。基期小的時候倍數本來就高。"
@@ -341,7 +341,7 @@ def build(book: Book):
     u4 = "%（淨留存率；100＝與一年前持平）"
 
     # x 的放法（為了看得清楚）：年度值放在「會計年度結束所在的年底」那一格（12 月底與次年 1 月底結束的年度畫在同一格），
-    # 最新一季放在該季所屬的日曆季（季末月 7–9 月＝Q3，與 Basket 頁的日曆季對應相同）。實際期末月寫在各點備註。
+    # 最新一季放在該季中間月份所屬的日曆季（8–10 月的季度與 7–9 月的季度都放 Q3），避免相隔一個月的兩點標籤重疊。實際期末月寫在各點備註。
     def bucket(r):
         per, text = str(book.v(f"Subst!C{r}")), str(book.v(f"Subst!B{r}"))
         y, m = int(per[:4]), int(per[5:])
@@ -349,8 +349,10 @@ def build(book: Book):
         if annual and m in (12, 1):
             yy = y if m == 12 else y - 1
             return f"{str(yy)[2:]} 年底", yy + 1.0, True
-        q = (m - 1) // 3 + 1
-        return f"{str(y)[2:]}Q{q}", y + q / 4, False
+        mid = m - 1 if m > 1 else 12            # 該季的中間月份（季末月的前一個月）
+        yq = y if m > 1 else y - 1
+        q = (mid - 1) // 3 + 1
+        return f"{str(yq)[2:]}Q{q}", yq + q / 4, False
 
     def nrr_rows(company, pred=lambda r: True):
         """該公司的年度列，加上晚於最後一個年度的最新一季（中間的季度值不畫，見圖說）。"""
@@ -388,10 +390,16 @@ def build(book: Book):
     sn = pts("A4", "Snowflake")
     hn = pts("A4", "HubSpot（新口徑）")
     mid = next((p for p in sn if p["期間"] == "23 年底"), None)
-    if mid is None or not (sn[0]["值"] - mid["值"] > 3 * abs(mid["值"] - sn[-1]["值"])):
+    low = min(sn, key=lambda p: p["值"])
+    if mid is None or not (sn[0]["值"] - mid["值"] > 3 * abs(mid["值"] - low["值"])):
         stop("A4：Snowflake 的下降已不是集中在 23 年底以前，請重寫摘要")
+    if not (low["期間"].endswith("年底") and sn[-1] is not low and sn[-1]["值"] > low["值"] and not sn[-1]["期間"].endswith("年底")):
+        stop("A4：Snowflake 已不是「年度低點之後最新一季回升」，請重寫摘要")
     if min(p["值"] for p in P if p["圖號"] == "A4") <= 100:
         stop("A4：已有序列不高於 100，請重寫摘要與圖說")
+    last_ann = max(mx(str(book.v(f"Subst!C{r}"))) for r in A4[0][1] if bucket(r)[2])
+    skipped = [r for r in nrr_all("Snowflake") if r not in A4[0][1] and not bucket(r)[2] and mx(str(book.v(f"Subst!C{r}"))) > last_ann]
+    skipped_txt = "、".join(f"{book.v(f'Subst!C{r}')} 為 {fmt(book.num(f'Subst!D{r}'))}" for r in skipped)
     pal = nrr_all("Palantir")
     if len(pal) != 2 or bucket(pal[0])[2] or bucket(pal[1])[2]:
         stop("A4：Palantir 的列數或期間已變，請重看是否納入")
@@ -403,18 +411,18 @@ def build(book: Book):
     card(圖號="A4", 標題="既有客戶續約時，是加碼還是縮減？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u4, 右軸單位="",
          讀數=f"{fmt(min(v for _, v in latest))}–{fmt(max(v for _, v in latest))}%",
          讀數說明=f"基準 {book.ver} 登錄的各家最新一期淨留存率（公司定義，不能跨公司比）：" + "、".join(f"{n} {fmt(v)}" for n, v in latest),
-         摘要=(f"淨留存率＝既有客戶現在付的錢 ÷ 一年前，過 100 是加碼。Snowflake 由{sn[0]['期間'].replace(' ', '')}的 {fmt(sn[0]['值'])} 降到 {sn[-1]['期間']} 的 {fmt(sn[-1]['值'])}（新一季未含），"
-               f"降幅多在{mid['期間'].replace(' ', '')}前；HubSpot 新口徑 {fmt(min(p['值'] for p in hn))}–{fmt(max(p['值'] for p in hn))}。圖上分不出原因，定義各家不同。"),
+         摘要=(f"淨留存率＝既有客戶現付 ÷ 一年前，過 100 是加碼。Snowflake 由{sn[0]['期間'].replace(' ', '')}的 {fmt(sn[0]['值'])} 降到{low['期間'].replace(' ', '')}的 {fmt(low['值'])}，{sn[-1]['期間']} 回升到 {fmt(sn[-1]['值'])}，"
+               f"降幅多在{mid['期間'].replace(' ', '')}前；HubSpot 新口徑 {fmt(min(p['值'] for p in hn))}–{fmt(max(p['值'] for p in hn))}。圖上分不出原因，定義各異。"),
          資料至=max(str(book.v(f"Subst!C{r}")) for _, rows in A4 for r in rows),
          圖說=("為什麼是價格訊號：AI 若讓客戶少買席位（按人頭計價被侵蝕），或讓客戶多買用量與 AI 附加產品，會反映在既有客戶續約與擴充的金額，也就是淨留存率。"
                "圖上各家都還高於 100（既有客戶整體仍在加碼），圖上沒有任何一家出現淨縮減。"
-               f"資料只到基準 {book.ver} 登錄的值：Snowflake 最新一點是截至 {sn_last} 的季度（圖上放在所屬日曆季）；公司已於 2026 年 12 月初公布下一季，尚未登錄，本圖不含，下一版基準登錄後重產。"
+               f"資料只到基準 {book.ver} 登錄的值：Snowflake 最新一點是截至 {sn_last} 的季度（圖上放在該季中間月份所屬的日曆季）。"
                "限制：一、淨留存率是公司自訂指標，分子分母、期間（過去 12 個月或兩年期群組）、是否含用量都不同，不能跨公司比水準，只能看各家自己的走勢。"
                "二、圖上的變化不能歸因給 AI，也不能排除 AI：Snowflake 的下降大半發生在 2024 年 1 月（圖上「23 年底」）以前；同期雲端用量最佳化、景氣、定價調整都會影響這個數字，這張圖無法分離。"
                "三、精確程度不一：HubSpot 在 2023 年改口徑，新舊各自成線、不相接，最新一點（2026-09）是法說內容經第二來源轉述；Datadog 2026-09 是法說口頭「low 120s」，取 121 為代表值；"
                "Snowflake 2022-01、2023-01 兩個年度是當年揭露值、未經公司後來的回溯調整，2024-01 起是回溯調整後的值（原揭值低 2 個百分點），季度值取自公司後來重述的數列。"
-               "畫法：年度值放在會計年度結束所在的年底那一格（Snowflake、CrowdStrike 的年度結束於次年 1 月底，與前一年 12 月底畫在同一格），最新一季放在所屬日曆季；"
-               "年度之間的季度值沒有畫（Snowflake 2025-10、2026-04 兩季為 125、126，與相鄰點幾乎相同），實際期末月見各點備註。CrowdStrike、Datadog 的點沒有標數字（最新值見讀數）。"
+               "畫法：年度值放在會計年度結束所在的年底那一格（Snowflake、CrowdStrike 的年度結束於次年 1 月底，與前一年 12 月底畫在同一格），最新一季放在該季中間月份所屬的日曆季；"
+               f"年度點與最新一季之間的季度值沒有畫（Snowflake：{skipped_txt}），實際期末月見各點備註。CrowdStrike、Datadog 的點沒有標數字（最新值見讀數）。"
                f"四、多數大型軟體公司不揭露淨留存率。沒有畫的：只有一期的 Cloudflare、Trend Micro；Palantir 只有相隔一季的兩期（{fmt(book.num(f'Subst!D{pal[0]}'))}、{fmt(book.num(f'Subst!D{pal[1]}'))}，上升），"
                "是基準裡唯一明顯上升的一家，因為沒有年度點、兩期太近而未成線。"),
          內頁錨點="#subst")

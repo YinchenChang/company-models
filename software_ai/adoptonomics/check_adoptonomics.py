@@ -127,9 +127,19 @@ def ref(spec):
     return eval(v[1:], {}, dict(B)) if v.startswith("=") else float(v)
 
 
+# v0.4：同一涵蓋範圍的鏈結指數（2024 年底＝1）；年倍數＝（前一年底＋當年新增毛額）÷ 前一年底
+IDX = {2024: 1.0}
+for _y in range(2025, 2029):
+    IDX[_y] = IDX[_y - 1] * (YE[_y - 1] + wt[f"WIF_MktGW_Add_{_y}"]) / YE[_y - 1]
+for _y in range(2026, 2029):
+    close((YE[_y - 1] + wt[f"WIF_MktGW_Add_{_y}"]) / YE[_y - 1], YE[_y] / YE[_y - 1], f"{_y} 年沒有新納入存量（同一涵蓋範圍倍數＝年底口徑倍數）", 1e-6)
+
+
 def gwat(ym):
     y, m = map(int, ym.split("-"))
-    return YE[y - 1] * (YE[y] / YE[y - 1]) ** (m / 12)
+    if m == 12:
+        return IDX[y]
+    return IDX[y - 1] * (IDX[y] / IDX[y - 1]) ** (m / 12)
 
 
 def months(a, b):

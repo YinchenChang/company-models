@@ -1,6 +1,6 @@
 # 歷史相對倍數彙總（PS 與 PSG；2026-11-17）
 
-口徑：規格 `docs/plan/歷史相對倍數_PS與PSG.md`。讀數＝本公司÷同業中位的歷史中位；PSG 讀數已乘現行 TTM 成長比（NTM 未取得）；基準＝兩讀數幾何平均（Derived）。差異＝|PSG 讀數÷PS 讀數−1|。資料為 WebFetch 取自 StockAnalysis 季度比率頁（摘要器轉錄，未逐點二次核對）。
+口徑：規格 `software_ai/docs/plan/歷史相對倍數_PS與PSG.md`。讀數＝本公司÷同業中位的歷史中位；PSG 讀數已乘現行 TTM 成長比（NTM 未取得）；基準＝兩讀數幾何平均（Derived）。差異＝|PSG 讀數÷PS 讀數−1|。資料為 WebFetch 取自 StockAnalysis 季度比率頁（摘要器轉錄，未逐點二次核對）。
 
 | 公司 | PS 讀數 | PSG 讀數 | 基準 | Sens 低–高 | 有效點數（PS／PSG） | 成長比（本÷同業，TTM） | 兩讀數差異 | 差異 > 30% |
 |---|---|---|---|---|---|---|---|---|
