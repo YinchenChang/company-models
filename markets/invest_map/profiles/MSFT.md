@@ -113,6 +113,6 @@ asof: 2026-10-27
 ## 來源
 1. 本專案：microsoft/dist/20261121_Microsoft個股模型_v0.3.10.xlsx（Q、Thesis、CF、Val、Sens）、microsoft/README.md、microsoft/docs/reports/20261027_microsoft_v0.3_分部架構.md（2026-10-27）
 2. 本專案：microsoft/data/microsoft_facts_20261008.json（2026-10-08）
-3. 本專案：amazon/data/amazon_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261121_Oracle個股模型_v0.5.4.xlsx（Val，CoreWeave 倍數）
+3. 本專案：amazon/data/amazon_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx（Val，CoreWeave 倍數）
 4. [Microsoft Form 10-K FY2026（管理層名單）](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323660/msft-20260630.htm)（2026-07-29）
 5. [Microsoft announces quarterly earnings release date（Finviz 轉載）](https://finviz.com/news/400058/microsoft-announces-quarterly-earnings-release-date)（2026-10-07）

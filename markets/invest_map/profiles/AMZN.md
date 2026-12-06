@@ -109,6 +109,6 @@ asof: 2026-10-27
 ## 來源
 1. 本專案：amazon/dist/20261121_Amazon個股模型_v0.3.9.xlsx（Q、Thesis、PL、CF、Val、Sens）、amazon/README.md、amazon/docs/reports/20261027_amazon_v0.3_分部架構.md（2026-10-27）
 2. 本專案：amazon/data/amazon_facts_20261008.json、amazon/company.json（2026-10-08）
-3. 本專案：microsoft/data/microsoft_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261121_Oracle個股模型_v0.5.4.xlsx（Val，CoreWeave 倍數）
+3. 本專案：microsoft/data/microsoft_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx（Val，CoreWeave 倍數）
 4. [Amazon Form 10-K FY2025（管理層名單）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)（2026-01）
 5. [Amazon will share its Q3 2026 earnings on October 29（About Amazon）](https://www.aboutamazon.com/md/news/company-news/amazon-earnings-q3-2026-report)（2026-10）
