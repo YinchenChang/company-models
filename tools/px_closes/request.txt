@@ -1,1 +1,1 @@
-2026-10-20 2026-11-20 markets/invest_map/data/closes_extra_20261120.csv --only PLTR CRWD NET SNOW DDOG
+2026-11-04 2026-12-05 markets/invest_map/data/closes_extra_6491.csv --only 6491.TW
