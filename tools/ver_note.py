@@ -24,8 +24,8 @@ def apply(wb, prev, ver, built, note, short=None):
             rd.cell(r, 1).value = f"{ver}（{built}）：{note}。前一版：" + v
             hit += 1
         elif isinstance(v, str) and v.startswith('="' + prev + "（"):   # 公式型版本列：字串常數每段 ≤200 字（Excel 上限 255）
-            t = f"{ver}（{built}）：{note}。前一版：".replace('"', '""')
-            rd.cell(r, 1).value = "=" + "&".join('"' + t[i:i + 200] + '"' for i in range(0, len(t), 200)) + "&" + v[1:]
+            t = f"{ver}（{built}）：{note}。前一版："   # 先切段再逐段轉義引號，避免切點落在 "" 中間
+            rd.cell(r, 1).value = "=" + "&".join('"' + t[i:i + 120].replace('"', '""') + '"' for i in range(0, len(t), 120)) + "&" + v[1:]
             hit += 1
     if hit == 0:   # 敏感度或協調另一側建置略過換價後處理時，版本文字還不存在；正式建置由 gen_html_json 的版本斷言把關
         return f"ver_note：找不到 {prev} 版本文字，略過"
