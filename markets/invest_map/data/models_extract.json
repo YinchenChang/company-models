@@ -12649,7 +12649,7 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 11.2606829455521,
+   "value": 11.2424151673441,
    "cell": "Val!C64",
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
@@ -12659,7 +12659,7 @@
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_comp": {
-   "value": 22.5213658911041,
+   "value": 22.4848303346883,
    "cell": "Val!C63",
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
@@ -12669,17 +12669,17 @@
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "up": {
-   "value": -0.861509249224547,
+   "value": -0.861733917508989,
    "cell": "Val!C66",
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "up_comp": {
-   "value": -0.723018498449095,
+   "value": -0.723467835017977,
    "cell": "Val!C67",
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
   "tp_comp_adj": {
-   "value": 22.5213658911041,
+   "value": 22.4848303346883,
    "cell": "Val!C62",
    "file": "nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx"
   },
@@ -12711,7 +12711,7 @@
    "values": [
     [
      "情境 B 五年合計",
-     -107.122380320121,
+     -107.126853269721,
      "Fund!D5"
     ]
    ]
