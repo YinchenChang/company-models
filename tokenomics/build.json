@@ -1,9 +1,9 @@
 {
- "version": "v22.4",
- "excel": "20261206_Tokenomics_v22.4.xlsx",
+ "version": "v22.5",
+ "excel": "20261206_Tokenomics_v22.5.xlsx",
  "date": "2026-12-06",
- "head": "fba89db",
- "master": "fba89db",
+ "head": "2750785",
+ "master": "2750785",
  "on_master": true,
  "pages": [
   {
@@ -62,5 +62,5 @@
    "file": "governance.html"
   }
  ],
- "trend": "20261206_Tokenomics_Trend_v22.4-t1.xlsx"
+ "trend": "20261206_Tokenomics_Trend_v22.5-t1.xlsx"
 }
