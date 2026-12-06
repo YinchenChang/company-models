@@ -37,7 +37,7 @@ SPEC = {
         [CO, [
             ["股價、股數與資產負債（評價日）",
              ["px", "sh_dil26", "sh_basic26", "dil_gap", "sh_out26", "cash_open", "debt_face", "sh_dil_q1", "sh_out_q1", "cash_q1", "debt_q1", "fl_liab_q1",
-              "sh_val", "shd_val", "cash_val", "debt_val", "fl_val", "debt_mat_27", "debt_mat_28", "debt_mat_29", "debt_mat_30", "debt_mat_31", "debt_mat_32",
+              "sh_val", "shd_val", "cash_val", "rst_sti", "debt_val", "fl_val", "inv_oth", "debt_mat_27", "debt_mat_28", "debt_mat_29", "debt_mat_30", "debt_mat_31", "debt_mat_32",
               "fl_liab", "fl_rate", "fl_pay_27", "fl_pay_28", "fl_pay_29", "fl_pay_30", "fl_pay_31", "fl_pay_32"]],
             ["資本配置：最低現金、回購、員工股票與股利",
              ["min_cash", "bb_target", "bb_g", "sh_iss", "dps_q0", "dps_q1", "dps_27", "div_rem27", "dps_g"]],

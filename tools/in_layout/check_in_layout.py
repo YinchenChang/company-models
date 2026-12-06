@@ -162,6 +162,7 @@ def check(path):
                     continue
                 if sh.title == "In" and c.row in sec_rows:
                     continue
+                f = re.sub(r'"[^"]*"', '""', f)   # 2026-12-06：字串常值內的說明文字（如引用其他活頁簿的 In!K181）不算引用
                 rows_ = [int(x) for x in re.findall(r"In!\$?[A-Z]{1,3}\$?(\d+)", f)]
                 if sh.title == "In":
                     rows_ += [int(x) for x in re.findall(r"(?<![A-Za-z!_$])\$?[A-Z]{1,3}\$?(\d+)(?![\d(])", f)]

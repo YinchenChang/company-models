@@ -152,7 +152,7 @@ SPEC = {
   [OB, [["營收、利益與資本支出", _sel("F", lambda k: k.startswith("ob_")) + ["cx_ob"]],
         ["估值", ["waymo_val", "waymo_stake", "ob_val"]]]],
   [CO, [["股價、股數與資產負債（評價日）", _keys["A"]],
-        ["持股", _keys["B"]],
+        ["持股", _keys["B"] + ["eqm_oth"]],
         ["折現率", ["rf", "beta_sa", "beta_gf", "blume_a", "beta", "erp", "kd_sp", "kd", "fin_lease", "wacc_adj", "tax_w", "g_tv", "ronic_sp"]],
         ["目標價規則", ["mid", "t_val", "t_q4", "tp_wA", "tp_wB", "tp_wC", "w_dcf", "t_tgt", "w_ntm27", "cons_tp", "dps_tgt", "t_px0", "sbc_add", "tv_alt"]],
         ["損益與現金流", _keys["G"]],
@@ -175,7 +175,7 @@ def _v13():
     PLW = wb["PL"]
     r13 = find("README", "v1.3 展示層")
     RM_ = {k: r13 + 1 + i for i, k in enumerate(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"])}
-    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.3.12"), wb["README"][f"A{RM_['ver']}"].value
+    assert str(wb["README"][f"A{RM_['ver']}"].value).startswith("v0.3.13"), wb["README"][f"A{RM_['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = cfg["hero"]["note"]
     cfg["hero"]["note"] = [f"@README!A{RM_['hero']}"]

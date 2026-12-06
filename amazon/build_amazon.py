@@ -20,7 +20,7 @@ from openpyxl.workbook.defined_name import DefinedName
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 AP = argparse.ArgumentParser()
-AP.add_argument("out", nargs="?", default=os.path.join(HERE, "dist", "20261124_Amazon個股模型_v0.3.10.xlsx"))
+AP.add_argument("out", nargs="?", default=os.path.join(HERE, "dist", "20261206_Amazon個股模型_v0.3.11.xlsx"))
 AP.add_argument("--set", action="append", default=[], help="覆寫 In 頁基準值：鍵=值（敏感度與拆解重算用；值可為數字或以 = 開頭的公式）")
 AP.add_argument("--sens", help="敏感度與拆解鏈的重算結果（amazon/sens_v031.py 產生）")
 AP.add_argument("--q3v03", action="append", default=[], help="變動拆解用：以 JSON 的事實值取代事實總帳（{\"facts\": {事實 id: 值}}；可重複；v0.3.3 拆解鏈以此把 10-Q 值改回 v0.3.2（＝v0.3.1）的推導或沿用值）")
@@ -290,6 +290,7 @@ inp("dps", "每股股利", "US$", None, 0, None, "Verified", S_PR26Q3, "Amazon �
 sec("G. 持股（分部加總與 DCF 都加；預測期業外評價損益設 0）")
 inp("ant_val", "Anthropic 投後估值（Series H）", "US$bn", None, fv("rel.ant.valSeriesH"), None, "Interested-party", S_ANT, "新創自報估值；2026Q3 其他業外 −0.7（無新評價利益）")
 inp("ant_sh", "Amazon 持有 Anthropic 比例", "%", 0.15, 0.18, 0.21, "Assumed", f"沿用 v0.2.2；{S_FORT}", "Fortune 15%–19%；10-Q 帳面（優先股 92.5＋票據公允價值 146.2＝238.7）÷ 投後 965＝24.7%；票據轉換受 12% 持股上限限制，但上限可由 Amazon 選擇放棄（10-Q 第 11 頁）")
+inp("inv_oth", "Anthropic、OpenAI 以外的非營業權益投資（帳面，2026-09-30）", "US$bn", None, 0.0 if os.environ.get("AMZN_OLDPEERS") else "=4.3+0.395+1.2", None, "Derived", "Amazon 10-Q（2026-09-30）附註 1 Non-Marketable Investments：認股權證公允價值 4.3＋權益法投資 0.395＋其他非上市股權約 1.2（＝非權益法私人股權 143.7 − Anthropic 無表決權優先股約 92.5 − OpenAI Series C 50.0，推算）", "規格 3a 非營業權益投資以帳面計入（上市權益證券已在現金與有價證券內）。v0.3.10 以前未計（Gemini G-A01 第 18 批 A01-amzn-01）")
 inp("oai_val", "OpenAI 投後估值（投前 730＋該輪 110）", "US$bn", None, 840, None, "Derived", S_OAI, "")
 inp("oai_sh", "Amazon 持有 OpenAI 比例（投入 50 ÷ 840）", "%", None, 0.0595, None, "Derived", "沿用 v0.2.2", "資本結構（PBC＋基金會）可能使比例不同")
 inp("liq_disc", "持股流動性折價", "%", 0.0, 0.2, 0.4, "Assumed", "工作單第 2 節（20%）", "")
@@ -953,10 +954,10 @@ def engine(eid, s, sheets, over=None, tag=""):
     V.row("ev", "企業價值（EV）", "US$bn", {"C": f"={v('spv', 'C')}+{v('pvtv', 'C')}"})
     V.row("tvsh", "永續價值占 EV", "%", {"C": f"={v('pvtv', 'C')}/{v('ev', 'C')}"}, "0.0%")
     V.row("nd26", "− 淨負債（2026 年底，含融資租賃與融資義務）", "US$bn", {"C": f"={k_('nd', 'G')}+fin_debt"})
-    V.row("hold", "＋持股：(Anthropic 估值 × 比例＋OpenAI 估值 × 比例) ×（1 − 流動性折價）", "US$bn",
-          {"C": f"=(ant_val*{P('ant_sh')}+oai_val*oai_sh)*(1-{P('liq_disc')})"})
+    V.row("hold", "＋持股：(Anthropic 估值 × 比例＋OpenAI 估值 × 比例) ×（1 − 流動性折價）＋其他非營業權益投資（帳面）", "US$bn",
+          {"C": f"=(ant_val*{P('ant_sh')}+oai_val*oai_sh)*(1-{P('liq_disc')})+inv_oth"})
     V.row("eq", "股權價值", "US$bn", {"C": f"={v('ev', 'C')}-{v('nd26', 'C')}+{v('hold', 'C')}"})
-    V.row("ps", "每股價值（2026-12-31；÷ 流通股數 sh_out：SBC 已視為現金成本，不另計稀釋）", "US$", {"C": f"={v('eq', 'C')}/sh_out"}, "0.00")
+    V.row("ps", "每股價值（2026-12-31；÷ 稀釋股數 sh_val＝流通股數＋未歸屬獎勵：未來 SBC 視為現金成本，既有未歸屬獎勵另計稀釋，規格 §3）", "US$", {"C": f"={v('eq', 'C')}/" + ("sh_out" if os.environ.get("AMZN_OLDPEERS") else "sh_val")}, "0.00")
     V.row("dcf12", "DCF 情境價值推到目標價時點（×（1＋ke）^tp_yf − 期間股利）", "US$", {"C": f"={v('ps', 'C')}*(1+ke)^tp_yf-dps*tp_yf"}, "0.00", bold=True)
     V.sec("分部加總（SOTP）：目標價時點的未來 12 個月 EBITDA（FY2027 權重 1 − tp_yf、FY2028 權重 tp_yf）× 同業 NTM EV/EBITDA 中位數；EBITDA 用 SBC 加回口徑（與同業倍數同口徑，SBC 按營收比例分攤）；AWS AI 用自身 DCF（F3）")
     sbcw = lambda num, c: f"{P('sbc_ab')}*{k_('sbc', c)}*{num}/{S.t('tot', c)}"
@@ -1328,7 +1329,7 @@ for k, lab, prv in CHAIN:
 s3 = SENS.get("chain|S3", {}).get("tp")
 sP = SENS.get("chain|P", {}).get("tp")
 CH_ROWS.append(rec("(d) 2026Q3 分部折舊：推導（Q2 × 現金流量表 D&A 季增比）→ 10-Q（北美 4.57、國際 1.35、AWS 9.23；只進 9M26 實績欄）", f"=IF({_ok},{sP}-{s3},\"快照過期\")" if (s3 and sP) else None, None, "重算快照 chain|P（本版輸入、同業倍數仍為 2026-10-07／10-08 原值）− chain|S3", fmt="0.00", gap=False))
-CH_ROWS.append(rec("(e) 同業倍數（非 AI 雲端、數位廣告、零售）由 2026-10-07／10-08 換到 2026-11-20 收盤（v0.3.8、v0.3.9 原地修改，工作單 px1113、px1120；倍數 × 收盤比，近似）", f"=Val!B19-{sP}" if sP else None, None, "活公式＝本版 − chain|P；(a)–(d) 以原同業倍數重算（AMZN_OLDPEERS=1）", fmt="0.00", gap=False))
+CH_ROWS.append(rec("(e) 同業倍數（非 AI 雲端、數位廣告、零售）由 2026-10-07／10-08 換到 2026-11-20 收盤（v0.3.8、v0.3.9 原地修改，工作單 px1113、px1120；倍數 × 收盤比，近似）；另含 v0.3.11 淨現金橋更正（其他非營業權益投資、DCF 每股分母；拆解鏈以 AMZN_OLDPEERS 一併還原）", f"=Val!B19-{sP}" if sP else None, None, "活公式＝本版 − chain|P；(a)–(d) 以原同業倍數重算（AMZN_OLDPEERS=1）", fmt="0.00", gap=False))
 RC_SUM = rec("拆解合計（(a)–(d)）", "=" + "+".join(f"B{x}" for x in CH_ROWS) if SENS else None, None, "", fmt="0.00", gap=False)
 RC_TOT = rec("總變動＝v0.3.3 − v0.3.2", f"=Val!B19-B{RC_B0}", None, "", fmt="0.00", gap=False)
 rec("檢查：拆解合計 − 總變動（應為 0）", f"=B{RC_SUM}-B{RC_TOT}" if SENS else 0, None, "", fmt="0.000000", gap=False, check=True)
@@ -1365,7 +1366,7 @@ SO.column_dimensions["A"].width = 8; SO.column_dimensions["B"].width = 90; SO.co
 RD = wb.create_sheet("README", 0)
 B_ = lambda blk, key, col: tk_("B", blk, key, col)
 lines = [
-    (f"Amazon（AMZN）個股模型 v0.3.10（命題模組＋官方營收分部 → 損益表；v0.3.10 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.9 現價與同業報價改 2026-11-20 收盤 246.82〔工作單 px1120〕，其餘輸入不變；v0.3.8 改 2026-11-13 收盤 266.66〔工作單 px1113〕；v0.3.7 只改展示層並新增頁〔HTML 版面規格 v1.3、Coord 三層協調〕，數值不變；v0.3.6 只換現價為 2026-11-05 收盤 260.21，目標價不變；v0.3.5 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；2026Q3 季度滾動、10-Q 補入、Tokenomics 快照 {TKV}）　2026-11-21", True),
+    (f"Amazon（AMZN）個股模型 v0.3.11（v0.3.11 依 10-Q 更正：其他非營業權益投資 5.895 計入、DCF 每股分母改含未歸屬獎勵〔Gemini G-A01 第 18 批〕；命題模組＋官方營收分部 → 損益表；v0.3.10 只換 Tokenomics 快照 v21.10 → v22.0〔外部稽核優化 W3-5〕：只有上限檢查用的每 GW 年營收改變，估值頁數值、目標價與評等不變；v0.3.9 現價與同業報價改 2026-11-20 收盤 246.82〔工作單 px1120〕，其餘輸入不變；v0.3.8 改 2026-11-13 收盤 266.66〔工作單 px1113〕；v0.3.7 只改展示層並新增頁〔HTML 版面規格 v1.3、Coord 三層協調〕，數值不變；v0.3.6 只換現價為 2026-11-05 收盤 260.21，目標價不變；v0.3.5 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；2026Q3 季度滾動、10-Q 補入、Tokenomics 快照 {TKV}）　2026-11-21", True),
     (f"版本：外部稽核優化 W3-5〔2026-11-23〕 Tokenomics 快照 v21.10 → {TKV}（只有上限檢查用的 L1_RevGW_PQ_VR200 改變，基準數值不變）；v0.3.4（Tokenomics 快照 v21.9 → v21.10，基準數值同 v0.3.3）；v0.3.3（2026Q3 10-Q 補入；v0.3.2 為 2026-11-04 Tokenomics 快照 v21.9〔基準同 v0.3.1〕，v0.3.1 為 2026-10-31，v0.3 為 2026-10-27）。資料截至 2026-09-30（2026Q3 新聞稿與 10-Q）；FY2026＝9M 實績＋Q4 模型；Tokenomics " + TKV + "（Trainium 改讀 IF_NonNV_Hold_Trn）。v0.3.3 只以 10-Q 取代 v0.3.2 沿用自 v0.3.1 的推導與沿用值（債務面額、融資租賃、融資義務〔改本金口徑〕、分部折舊；股數維持 9/30 資產負債表），評價日、現價、共識、Tokenomics、情境與權重不動。", False),
     ("命題：AWS 的 AI 容量（Trainium＋NVIDIA）能否以高於資金成本的報酬變現，零售與廣告的現金流能否支應資本支出。", True),
     ("核心問題：FY2028 AWS 營業利益率與自由現金流（扣股利後）是否轉正並維持。", True),
