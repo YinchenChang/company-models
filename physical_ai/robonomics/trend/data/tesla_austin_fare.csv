@@ -1,0 +1,6 @@
+票價鍵,生效月,生效日說明,固定票價,起跳,每英里,出處網址,報導媒體,報導日,取得日,備註
+F1,2025-06,2025-06-22 開辦,4.20,,,https://www.thestreet.com/latest-news/tesla-robotaxi-prices-just-jumped-here-is-what-riders-pay-now,TheStreet,2026-03-09,2026-12-06,固定每趟 4.20 美元、不分距離；第二來源 Not a Tesla App 2026-10-29（https://www.notateslaapp.com/news/4917/tesla-offers-free-robotaxi-rides-for-first-time-riders）
+F2,2025-07,2025-07 中旬（日期未取得）,6.90,,,https://www.notateslaapp.com/news/4917/tesla-offers-free-robotaxi-rides-for-first-time-riders,Not a Tesla App,2026-10-29,2026-12-06,固定每趟 6.90 美元；同月下旬即改為依距離計價，月底已不適用，趨勢圖不畫這一筆
+F3,2025-07,2025-07 下旬（App 25.7.10）,,1.00,1.00,https://www.thestreet.com/latest-news/tesla-robotaxi-prices-just-jumped-here-is-what-riders-pay-now,TheStreet,2026-03-09,2026-12-06,起跳 1.00＋每英里 1.00；TheStreet 稱 2026-03-07 的調整是「2025 年 10 月以來第一次變動」，2025 年 10 月改了什麼未取得；同文明載 2026-03-07 之前為起跳 1.00、每英里 1.00
+F4,2026-03,2026-03-07,,3.25,1.00,https://www.thestreet.com/latest-news/tesla-robotaxi-prices-just-jumped-here-is-what-riders-pay-now,TheStreet,2026-03-09,2026-12-06,起跳 3.25＋每英里 1.00；五天後再調整，月底已不適用，趨勢圖不畫這一筆
+F5,2026-03,2026-03-12,,3.00,1.40,https://www.notateslaapp.com/news/3779/tesla-raises-robotaxi-price-again-with-40-increase,Not a Tesla App,2026-03-12,2026-12-06,起跳 3.00＋每英里 1.40；Not a Tesla App 2026-10-29 的票價沿革仍以此為最後一次 Model Y 票價調整（最後確認月 2026-10）；同文稱 2026-09 起 Cybercab 同路線約便宜 35%，未列票價公式
