@@ -22,7 +22,7 @@ STAGE = os.environ.get("ALAB_STAGE", "0.3.7"); V37 = STAGE >= "0.3.7"
 # v0.3.7 的各項數值變更可分開開關（只供 sens_alab.py 做目標價變動拆解）：j1 情境份額路徑、tt 目標時點、sh 評價股數、bs 資產負債 10-Q、gaap GAAP 轉換
 V37P = set(os.environ.get("ALAB_V37_PARTS", "j1,tt,sh,bs,gaap").split(",")) if V37 else set()
 # 環境變數 ALAB_OVERRIDE="鍵=值;…"：只供 alab/sens_alab.py 的整本重算案例使用；CI 與正式建置不設。
-#   In 頁鍵＝值：覆寫基準欄；_relx／_relp＝名稱前綴（三情境共用該份額路徑）；_xk＝Scorpio X 份額相對值乘數；_cl＝1：三情境 PCIe 等相對值再乘（1 − cust_top × cl_loss）；_shorig＝1：評價股數改回公司稀釋股數指引
+#   In 頁鍵＝值：覆寫基準欄；_relx／_relp＝名稱前綴（三情境共用該份額路徑）；_xk＝Scorpio X 份額相對值乘數；_cl＝1：三情境 PCIe 等相對值再乘（1 − cust_top × cl_loss）；_shorig＝1：評價股數改回公司稀釋股數指引；_wrt26＝1：評價股數另加 2026 認股權證（未既得）庫藏股法股數
 OVR = {}
 for _kv in filter(None, os.environ.get("ALAB_OVERRIDE", "").split(";")):
     _k, _v = _kv.split("=")
@@ -1181,6 +1181,9 @@ if COORD.add_sheet(wb, os.path.dirname(os.path.abspath(__file__)), SIL):
         print(px1113_post.apply(wb))
         import px1120_post  # noqa: E402   v0.3.10：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
         print(px1120_post.apply(wb))
+# v0.3.11（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.10', ver='v0.3.11', built="2026-12-06", note='評價股數更正（Gemini G-A01 第 15 批 A01-alab-01、02）——(1) 選擇權改 10-Q 2026-09-30 附註 10：1.690 百萬股、加權履約價 0.89（原 3 月底 2.62 百萬／0.86）；(2) 已既得可履約的客戶認股權證 1,866,936 股（10-Q 附註 9；履約價 20.34，10-K 附註 10）以庫藏股法計入評價股數；2026 認股權證未既得 3.262 百萬股（履約價 142.82）只放 Sens 一案。以 12 月 4 日收盤 201.43 計加權目標價 101.75 → 101.66，放空不變', short='評價股數加計已既得客戶認股權證、選擇權改 9 月底（Gemini G-A01 第 15 批）'))
 # 外部稽核優化 W2-1（2026-11-20）：淨現金核對式改由 In 頁輸入的來源式產生，不再手寫資產負債表數字（數值不變）
 FD.sync_nc_check(wb, note="3Q26 資產負債表（US$B；公司 10-Q，Hist 頁）：現金 0.209396＋有價證券 1.168847 − 營業租賃負債 0.044993（流動 0.006984＋非流動 0.038009；無借款、無非控制權益）；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "alab")  # 每週換價（tools/weekly_px/README.md）

@@ -39,6 +39,9 @@ for r in tw["In"].iter_rows(min_row=4):
 PLATS = ("bw", "rb", "ru", "hp", "amd", "tpu", "trn", "oth")
 assert all(f"u_{p}_{y}" in TS for p in PLATS for y in (26, 27, 28)) and all(f"um{y}_{s}" in TS for y in (28, 29) for s in SC), TS.keys()
 UNITS = {y: sum(TS[f"u_{p}_{y}"][0] for p in PLATS) for y in (26, 27, 28)}
+# v0.4.7（Gemini G-A01 第 15 批 A01-amkr-02）：情境 B 顆數係數的說明文字改讀 um28_B／um29_B（tsmc 成品 In 頁＝Siliconomics SIF_UnitsCoef_Base；原寫死 ×0.8／0.85）
+UMB_T = f"CY2028 顆數 ×{TS['um28_B'][0]:.3f}、CY2029 ×{TS['um29_B'][0]:.3f}"
+UMC_T = f"顆數 ×{TS['um28_C'][0]:g}" if TS["um28_C"][0] == TS["um29_C"][0] else f"CY2028 顆數 ×{TS['um28_C'][0]:.3f}、CY2029 ×{TS['um29_C'][0]:.3f}"
 UNITS[29] = sum(TS[f"u_{p}_28"][0] * (1 + TS[f"g29_{p}"][0]) for p in PLATS)
 U_SRC = f"{rel(TSMC_F)}｜In!E{TS['u_bw_26'][1]}:E{TS['g29_oth'][1]}（八類加速器加總；2029＝2028 × (1＋各類 2029 成長)，與台積電模型 CoWoS 頁同口徑）"
 CW = {}
@@ -90,7 +93,7 @@ DCF_P = dict(
               div=(0, "Verified", PR3 + "：第三季股利每股 0.08352 美元已於 2026-09-22 發放（資產負債表日前）；第四季股利截至 2026-11-05 尚未宣告（往年 11 月宣告）", "未扣買回：第三季買回約 3,200 萬美元為已執行金額，第四季無已宣告金額")),
     kd=("=rf+0.01", "Assumed", "美國 10 年期公債＋信用利差 1%（Amkor 評等 BB 級；Assumed）", "債務占資本約 20%"),
     tax_w=("=tax", "Derived", "＝In 頁 tax（FY2027 起有效稅率 20%；公司規劃）", "NOPAT 用同一稅率"),
-    debt=(2466.96, "Verified", SABS + "：Total Debt 2,712.0 − 租賃負債 245.04（US$M）", "不含租賃"),
+    debt=(2495.821, "Verified", "Amkor 10-Q（2026-09-30）附註 11 Debt：債務本金合計 2,495.821（US$M；含 2031 年到期 0% 可轉債 1,150、Term A 貸款 490.625、子公司借款等；規格 3a 債務用本金）", "帳面 2,467.235＝本金 − 未攤銷折價與遞延發行成本 28.586；v0.4.6 以前用 stockanalysis Total Debt 2,712.0 − 租賃 245.04＝2,466.96（帳面口徑；Gemini G-A01 第 15 批 A01-amkr-01）。不含租賃"),
     lease=(245.04, "Verified", SABS + "：租賃負債流動 65.12＋非流動 179.92（US$M）", "—"),
     cash=(2376.18, "Verified", SABS + "：現金及約當現金 1,603＋短期投資 773.18（US$M）", "—"),
     inv=(0, "Verified", SABS + "：長期投資未列", "—"),
@@ -106,7 +109,7 @@ DCF_P = dict(
     fc_wc=(0.05, "=AVERAGE((1149+393.13-754.45)/6503,(1055+310.91-712.89)/6317.6,(1355+437.8-912.77)/6708)", 0.20, "Derived",
            "近三年年底營運資金 ÷ 營收平均：營運資金＝應收帳款＋存貨 − 應付帳款（stockanalysis 年度資產負債表；FY2023 1,149＋393.13 − 754.45、FY2024 1,055＋310.91 − 712.89、FY2025 1,355＋437.80 − 912.77，US$M）；" + REV3,
            "比例 12.1%、10.3%、13.1%；Sens 低／高 5%／20%（Assumed）"))
-DCF_NCBS = ("1603+773.18-2712-36.53", "2026-09-30 資產負債表（US$M；stockanalysis 轉載）：現金 1,603＋短期投資 773.18 − 總債務（含租賃）2,712.0 − 非控制權益 36.53")
+DCF_NCBS = ("1603+773.18-2495.821-245.04-36.53", "2026-09-30 資產負債表（US$M；stockanalysis 轉載，債務改 10-Q 附註 11 本金）：現金 1,603＋短期投資 773.18 − 債務本金 2,495.821 − 租賃 245.04 − 非控制權益 36.53")
 
 sec("A. AI 加速器顆數、封裝面積與部署規模（讀 tsmc、markets/network、markets/chip_bridge 成品；唯讀，不自行重估）")
 for y in (26, 27, 28, 29):
@@ -434,7 +437,7 @@ PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Amkor 損益（百萬美元；EPS 美元、稀釋；歸屬母公司）。FY2025A 實績、FY2026 錨點（1H26 實績＋3Q26 指引＋4Q26 假設；三情境相同），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要"
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A：顆數基準；通訊 FY2027 +3%、之後 +4%；亞利桑那 FY2028 營收 150、FY2029 500",
-         "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85；通訊 FY2027 0%、之後 +3%；亞利桑那 100／400",
+         "B": f"情境 B：{UMB_T}；通訊 FY2027 0%、之後 +3%；亞利桑那 100／400",
          "C": "情境 C：CY2028–29 顆數 ×0.6；通訊 FY2027 −6%、之後 0%（Apple 分散供應）；亞利桑那 50／250"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **_SENS_OV)
@@ -671,7 +674,7 @@ V["B48"] = ("DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋�
             "ke＝rf＋β × ERP 5%，β 為 自算封測產業無槓桿 β 依市值 D/E 重新加槓桿；EV 加淨現金（由 2026-09-30 以 stub 期滾到評價日）、減非控制權益 ÷ 稀釋股數，以 ke 推到 12 個月後並扣期間股利（DCF 頁、tools/fcff_dcf.py）。"
             "FY2027–29 資本支出與折舊取推導區塊（本業資本支出率 14%、亞利桑那第一期 FY2027 支出 az_sp27 為假設），FY2030 起收斂；亞利桑那第二期未建。"
             "Comparable：台美封測同業（日月光、力成、京元電、矽格、南茂）前瞻 P/E 中位數；不放 A 股（長電、通富約 35–50x，結構性溢價）。"
-            "情境對應：A＝樂觀（原始顆數）、B＝基準（顆數 ×0.8／0.85）、C＝保守（顆數 ×0.6、通訊下滑）")
+            f"情境對應：A＝樂觀（原始顆數）、B＝基準（{UMB_T}；Siliconomics SIF_UnitsCoef_Base，In 頁 um28_B、um29_B）、C＝保守（{UMC_T}、通訊下滑）")
 for r_ in (T["dcftp"], 35, 39):
     V[f"B{r_}"].fill = KEY
 V.column_dimensions["A"].width = 58
@@ -708,7 +711,7 @@ for nm, setting, ov in cases:
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
-put_case(nn, "情境 B", "CY2028 顆數 ×0.8、CY2029 ×0.85；通訊較弱", PB["B"], "PL!")
+put_case(nn, "情境 B", f"{UMB_T}；通訊較弱", PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；通訊 −6%", PB["C"], "PL!")
 SENS_LAST = nn + 1
 assert nn + 3 < 50
@@ -884,7 +887,7 @@ def wta_sens():
     SE.cell(t0, 1, "Wattonomics 錨定（三層校準原則）").font = BOLD
     for c in range(1, 10 + 1): SE.cell(t0 + 1, c, SE.cell(3, c).value).font = BOLD
     put_case(t0 + 2, "基準（情境 A；同第 4 列）", "PL 區塊 A", PB["A"], "PL!")
-    put_case(t0 + 3, "情境 B（本案例的底）", "CY2028 顆數 ×0.8、CY2029 ×0.85；通訊較弱", PB["B"], "PL!")
+    put_case(t0 + 3, "情境 B（本案例的底）", f"{UMB_T}；通訊較弱", PB["B"], "PL!")
     put_case(t0 + 4, "Wattonomics 錨定", "情境 B；FY2027 起 AI 加速器顆數 × wta_27／wta_28／wta_29（mf 年別 dict）", RW, "")
     SE.cell(t0 + 5, 1, "差異%：Wattonomics 錨定 ÷ 基準 − 1"); SE.cell(t0 + 6, 1, "差異%：Wattonomics 錨定 ÷ 情境 B − 1")
     for c in "CDEGHI":
@@ -983,6 +986,9 @@ import px1120_post as P1120  # noqa: E402
 _P1120F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "px1120_readme.txt")
 _N1120 = open(_P1120F, encoding="utf-8").read().strip() if os.path.exists(_P1120F) else "v0.4.6（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, os.path.dirname(os.path.abspath(__file__)), dict(ver="v0.4.6", old_ver="v0.4.5", tk="AMKR", note=_N1120 + " ")))
+# v0.4.7（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.6', ver='v0.4.7', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-amkr-01、02、03）——(1) 債務改本金 2,495.821 百萬美元（10-Q 附註 11；原帳面 2,466.96，差未攤銷折價與發行成本 28.586）；(2) 情境 B 顆數係數說明文字改讀 In 頁 um28_B、um29_B（原寫死 ×0.8／0.85）；(3) Coord 頁上游版號改讀現行台積電成品與 Wattonomics CURRENT（原寫死 v0.5.4、v0.3.2）。以 12 月 4 日收盤 33.31 計加權目標價 36.60 → 36.54，中立不變', short='債務改本金、情境係數與上游版號文字改讀現行值（Gemini G-A01 第 15 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amkr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMKR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

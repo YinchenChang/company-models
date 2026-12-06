@@ -140,11 +140,11 @@ for _row in FD.in_rows(dict(
         kd=("=rf+0.007", "Assumed", "rf ＋ 0.7 個百分點信用利差（科林研發長期債評等 A 級）", "負債占資本約 1%，對 WACC 影響可忽略"),
         tax_w=("=tax", "Interested-party", "＝In 頁 tax（非 GAAP 稅率 16.5%，公司指引）", "NOPAT 各年也用 tax（與 PL 淨利＝（營業利益＋業外）×（1 − tax）同一稅率）"),
         debt=("=(3.49+3732)/1000", "Verified", SAQ + "：一年內到期債務 3.49＋長期債務 3,732", "Lam 10-Q（Q1 FY2027）"),
-        lease=("=(94.34+305.16)/1000", "Verified", SA + "：FY2026 年底租賃負債 流動 94.34＋非流動 305.16（Q1 FY2027 季表未拆列）", "Lam 10-K（FY2026）"),
+        lease=("=387.002/1000", "Verified", "Lam 10-K（FY2026，2026-06-28）租賃附註：Total operating lease liabilities 387.002（流動 90.415＋非流動 296.587，US$M；Q1 FY2027 10-Q 未拆列）", "融資租賃已含在資產負債表「long-term debt and finance lease obligations」兩行（debt_v，10-Q 2026-09-27；10-K 稱融資租賃金額不重大），不另計以免重複；v0.3.7 以前用 stockanalysis 94.34＋305.16＝399.5（含融資租賃約 12.5，與債務重複；Gemini G-A01 第 15 批 A01-lrcx-01）"),
         cash=(7.437, "Verified", SAQ + "：現金及約當現金 7,437（無短期投資列）", "Lam 10-Q（Q1 FY2027）"),
         inv=(0, "Verified", SAQ + "：無長期投資列", "—"),
         mi=(0, "Verified", SAQ + "：無少數股權", "—"),
-        dps=("=1.271/sh_27", "Derived", SA + "：FY2026 已付股利 1,271 ÷ FY2027 稀釋股數 1.253B（每股約 1.01 美元）", "評價日到目標時點之間假設同此水準（Assumed）"),
+        dps=("=1.270635/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：FY2026（2026-06-28 止）已付股利 1,270.635（US$M；Lam 10-K FY2026 合併現金流量表 Dividends paid）÷ sh_v。v0.3.7 以前用 stockanalysis 1,271 ÷ sh_27（同一口徑，四捨五入；Gemini G-A01 第 15 批 A01-lrcx-02）", "評價日到目標時點之間假設同此水準（Assumed；2026-08 季股利調升 27% 至 0.33，偏低）"),
         sh=("=sh_27", "Interested-party", "＝In 頁 sh_27（公司 12 月季指引稀釋股數 1.253B）", "回購由 FCFF 支應，評價用最近指引稀釋股數，不另推未來股數"),
         fc_da=(None, "=(0.3597/14.905+0.38628/18.436+0.44153/a26_rev)/3", None, "Derived", SA + "：近三年折舊攤銷 ÷ 營收：FY2024 359.7／14,905、FY2025 386.28／18,436、FY2026 441.53／FY2026 營收（Q 頁 a26_rev）", "Lam 10-K 現金流量表"),
         fc_cx=(None, "=(0.39667/14.905+0.75919/18.436+0.96641/a26_rev)/3", None, "Derived", SA + "：近三年資本支出 ÷ 營收：FY2024 396.67、FY2025 759.19、FY2026 966.41（US$M）", "Sens 用 fc_cx_d ±1pt"),
@@ -855,8 +855,8 @@ V2T = dcf_v03(V2T, DPATHS, FY_X, 0.5, "v0.3",
               "DCF — 標準版（v0.3）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（v0.3.1 起；原 FY2026 年底 2026-06-28；期中慣例）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2027–FY2029 取 PL 推導區塊「營業利益」；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷（1 − tax）− oth_inc（與 PL 淨利＝（營業利益＋業外）×（1 − tax）同式）。稅率：tax（非 GAAP 16.5%）。"
               "業外收益不進 NOPAT，現金另在評價時加入。折舊、資本支出：近三年占營收比例（In 頁 fc_da、fc_cx），FY2028 起資本支出線性收斂到 FY2026 實績 fc_cx_ss；營運資金：近三年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7.437-(3.49+3732)/1000-(94.34+305.16)/1000",
-              nc_note="Q1 FY2027 資產負債表（US$B）：現金 7.437 − 債務（0.00349＋3.732）− 租賃（FY2026 年底 0.0943＋0.3052）",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7.437-(3.49+3732)/1000-387.002/1000",
+              nc_note="Q1 FY2027 資產負債表（US$B）：現金 7.437 − 債務與融資租賃（0.00349＋3.732）− 營業租賃（FY2026 年底 10-K 0.387002）",
               detail_title="三情境 FCFF 明細（US$B；FY2027＝2026-07～2027-06，評價日 2026-12-31 後只計 6 個月）")
 for _k, s_ in enumerate(SC):   # 第三輪修正：stub_fcff 引用的列號核對
     assert V2T["R"]["paths"][s_]["fcff"] == R3_FCFF0 + 28 * _k and V2T["R"]["paths"][s_]["drev"] == R3_INC0 + 28 * _k, (s_, V2T["R"]["paths"][s_])
@@ -1296,6 +1296,9 @@ print(px1113_post.apply(wb))
 # ---------------- v0.3.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（lrcx/px1120_post.py；接在 px1113 之後；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+# v0.3.8（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-lrcx-01、02）——(1) 租賃負債改只計營業租賃 387.002 百萬美元（10-K FY2026）；融資租賃已含在債務兩行，原 399.5 重複計入約 12.5；(2) 12 個月內股利改 10-K FY2026 已付 1,270.635 百萬美元 ÷ 評價用股數（每股 1.01，同一口徑）。以 12 月 4 日收盤 196.50 計加權目標價 145.60 → 145.61，放空不變', short='租賃不重複計融資租賃、股利改 10-K 原值（Gemini G-A01 第 15 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lrcx")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LRCX_ROWS"):

@@ -154,12 +154,12 @@ for _row in FD.in_rows(dict(
         kd=("=rf+0.007", "Assumed", "rf ＋ 0.7 個百分點信用利差（應用材料長期債評等 A 級）", "負債占資本約 2%，對 WACC 影響可忽略"),
         tax_w=("=(860/7716+976/8153+2273/9271)/3", "Derived", SA + "：近三年 GAAP 有效稅率 FY2023 11.1%、FY2024 12.0%、FY2025 24.5%（稅前淨利由稅前利益率推得，近似值）",
                "NOPAT 各年也用本稅率；FY2025 含一次性稅負，偏保守（non-GAAP 淨利 ÷ 營業利益 nioi 隱含稅率較低）"),
-        debt=("=1199+5245", "Verified", SAQ + "：一年內到期長期債務 1,199＋長期債務 5,245", "AMAT 10-Q（Q3 FY2026）"),
+        debt=("=100+1200+5300", "Verified", "AMAT 10-Q（Q3 FY2026，2026-07-26）附註 9 Borrowing Facilities and Debt：商業本票 100＋3.300% 2027 年到期票據本金 1,200（一年內到期）＋長期票據本金 5,300（US$M；規格 3a 債務用本金）", "資產負債表帳面：短期債務 1,299（含商業本票 100）＋長期債務 5,245（扣未攤銷折價 11、發行成本 29＋1、利率交換公允價值 15）；v0.4.7 以前用帳面 1,199＋5,245＝6,444、漏計商業本票（Gemini G-A01 第 15 批 A01-amat-01）"),
         lease=("=120+682", "Verified", SAQ + "：租賃負債 流動 120＋非流動 682", "AMAT 10-Q（Q3 FY2026）"),
         cash=("=7037+2196", "Verified", SAQ + "：現金及約當現金 7,037＋短期投資 2,196", "AMAT 10-Q（Q3 FY2026）"),
         inv=(5268, "Verified", SAQ + "：長期投資 5,268（長期債務證券與權益投資）", "帳面價值計入；Sens 測不計"),
         mi=(0, "Verified", SAQ + "：無少數股權", "—"),
-        dps=("=1384/808", "Derived", SA + "：FY2025 已付股利 1,384 ÷ FY2025 稀釋股數約 808 百萬股（每股約 1.71 美元）", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設同此水準（Assumed；公司近年每年調升股利，偏低）"),
+        dps=("=1571/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：FY2026（2026-10-25 止）已付股利 1,571（US$M；AMAT Q4 FY2026 新聞稿 8-K Ex.99.1，2026-11-12，合併現金流量表 Payments of dividends to stockholders 十二個月）÷ sh_v。v0.4.7 以前用 FY2025 已付 1,384 ÷ FY2025 稀釋股數 808（Gemini G-A01 第 15 批 A01-amat-02）", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設同此水準（Assumed；公司近年每年調升股利，偏低）；FY2026 10-K 發布後核對"),
         sh=("=sh_q4", "Derived", "＝In 頁 sh_q4（FY2026 第四季稀釋股數假設 796 百萬股；Q3 實際 800）", "回購由 FCFF 支應，評價用最近一季稀釋股數，不另推未來股數"),
         fc_da=(None, "=(515/26517+392/27176+435/28368)/3", None, "Derived", SA + "：近三年折舊攤銷 ÷ 營收：FY2023 515／26,517、FY2024 392／27,176、FY2025 435／28,368（平均 1.6%）", "公司 10-K 現金流量表（第二來源：未逐年核對）"),
         fc_cx=(None, "=(1106/26517+1190/27176+2260/28368)/3", None, "Derived", SA + "：近三年資本支出 ÷ 營收：FY2023 4.2%、FY2024 4.4%、FY2025 8.0%（EPIC 研發中心興建）", "Sens 用 fc_cx_d ±1pt"),
@@ -886,8 +886,8 @@ V2T = dcf_v03(V2T, DPATHS, FY_X, 10 / 12, "v0.4",
               "DCF — 標準版（v0.4）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（v0.4.1 起；原 FY2026 年底 2026-10-25；期中慣例）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2027–FY2029 取 PL 推導區塊「non-GAAP 營業利益」（公司 non-GAAP 不排除股票薪酬）；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷ nioi（與 FY2027–29 同一比例）。稅率：近三年 GAAP 有效稅率平均 tax_w。"
               "利息收益不進 NOPAT，現金與投資另在評價時加入。折舊、資本支出：近三年占營收比例（In 頁 fc_da、fc_cx），FY2028 起資本支出線性收斂到長期穩態 fc_cx_ss；營運資金：近三年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7037+2196+5268-(1199+5245)-(120+682)",
-              nc_note="Q3 FY2026 資產負債表（US$M）：現金 7,037＋短期投資 2,196＋長期投資 5,268 − 債務（1,199＋5,245）− 租賃（120＋682）",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7037+2196+5268-(100+1200+5300)-(120+682)",
+              nc_note="Q3 FY2026 資產負債表（US$M）：現金 7,037＋短期投資 2,196＋長期投資 5,268 − 債務本金（商業本票 100＋票據 1,200＋5,300；10-Q 附註 9）− 租賃（120＋682）",
               detail_title="三情境 FCFF 明細（US$M；FY2027＝2026-10～2027-10，評價日 2026-12-31 後只計 10 個月）")
 for _k, s_ in enumerate(SC):   # 第三輪修正：stub_fcff 引用的 FCFF 列號核對
     assert V2T["R"]["paths"][s_]["fcff"] == R3_FCFF0 + 28 * _k, (s_, V2T["R"]["paths"][s_])
@@ -1307,6 +1307,9 @@ print(px1113_post.apply(wb))
 # ---------------- v0.4.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（amat/px1120_post.py；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+# v0.4.8（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-amat-01、02）——(1) 債務改本金 6,600 百萬美元（商業本票 100＋票據 1,200＋5,300；10-Q 附註 9），原帳面 1,199＋5,245＝6,444 且漏計商業本票；(2) 12 個月內股利改 FY2026 已付 1,571 百萬美元 ÷ 評價用股數 796 百萬股（每股 1.97；Q4 FY2026 新聞稿現金流量表），原 FY2025 已付 1,384 ÷ 808。以 12 月 4 日收盤 321.60 計加權目標價 233.21 → 232.97，放空不變', short='債務改本金、股利改 FY2026 已付（Gemini G-A01 第 15 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amat")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: (PB[s]["ss"], PB[s]["rev"], PB[s]["eps"], PB[s]["idx"]) for s in SC}, "SUMR", SUMR[("A", "rev")], SUMR[("C", "eps")], "VAL", VAL, "FR", FR, "SENS_LAST", SENS_LAST, "RECON_LAST", RECON_LAST)
