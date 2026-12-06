@@ -125,7 +125,8 @@ inp("q4_gm", "4Q26 毛利率", "%", 0.34, 0.36, 0.38, "Assumed", "3Q26 36.93%（
 inp("q4_opx", "4Q26 營業費用 ÷ 營收", "%", 0.055, 0.06, 0.065, "Assumed", "3Q26 1.060 ÷ 17.949＝5.9%（財報）", "2Q26 6.2%、FY2025 8.4%")
 inp("q4_nop", "4Q26 業外收益", "NT$B", -0.1, 0.03, 0.15, "Assumed", "3Q26 0.026、2Q26 0.069（財報，稅前 − 營業利益）", "—")
 inp("q_nir", "4Q26 稅後淨利 ÷ 稅前", "%", 0.66, 0.69, 0.75, "Derived", "3Q26 3.857 ÷ 5.594＝0.689；2Q26 0.683（財報）", "FY2025 0.754（財報）")
-inp("q_sh", "股數（十億股；EPS 換算）", "十億股", None, "=3.856631/12.88", None, "Derived", "3Q26 稅後淨利 38.57 億 ÷ EPS 12.88（HiStock、nstock）", "stockanalysis：流通股數 288.78 百萬股；可轉債轉換使加權股數上升")
+FR3 = "台燿 115 年第三季合併財務報告（勤業眾信 2026-10-28 核閱；公開資訊觀測站）"
+inp("q_sh", "股數（十億股；2026-09-30 流通股數）", "十億股", None, "=(299.4601+0.037)/1000", None, "Verified", FR3 + "附註二十：已發行 299,460 千股（股本 2,994,601 千元）＋預收股本 37 千股（員工認股權已執行、未變更登記；370 千元）；無庫藏股；第 5 次可轉債 115 年 9 月前已全數轉換或贖回", "v0.2.7 以前為 3Q26 淨利 38.57 億 ÷ 基本 EPS 12.88＝299.4 百萬股（加權）；3Q26 稀釋加權 303,167 千股")
 
 sec("G. 營業費用、業外、稅與股數（FY2027 起）")
 inp("phi", "營業費用成長對營收成長的彈性", "x", 0.45, 0.6, 1.0, "Derived", "FY2026 錨點實測約 0.46（Q 頁 B26）", "與台光電模型同值")
@@ -178,13 +179,13 @@ for _row in FD.in_rows(dict(
         tax_w=("=1-nir_f", "Derived", "＝1 − In 頁 nir_f（稅後淨利 ÷ 稅前，與 PL 推導區塊同一口徑）", "https://stockanalysis.com/quote/tpex/6274/financials：FY2025 稅後淨利 3,409 ÷ 營業利益 4,344；營所稅 20%。NOPAT 各年同用本值"),
         debt=("=3.208+0.617+7.146", "Verified", FB3Q + "：2026-09-30 短期借款 3,208＋一年內到期長期負債 617＋銀行借款（非流動）7,146", "2026-06-30（v0.2）：6,546（stockanalysis）"),
         lease=(0.0, "Verified", FB3Q + "：2026-09-30 租賃負債 0", "—"),
-        cash=("=9.43+1.076", "Verified", FB3Q + "：2026-09-30 現金及約當現金 9,430＋按攤銷後成本衡量之金融資產（流動）1,076", "2026-06-30：5,513＋1,241；合約負債 9 月底 0"),
+        cash=("=9.43+1.076-0.017494", "Derived", FB3Q + "：2026-09-30 現金及約當現金 9,430＋按攤銷後成本衡量之金融資產（流動）1,076（三個月以上定存，未質押）− 存入保證金 17,494 千元（" + FR3 + "資產負債表；規格 3a 保證金列類債務）", "2026-06-30：5,513＋1,241；合約負債 9 月底 0"),
         inv=(0.0, "Verified", FB3Q + "：2026-09-30 非流動金融資產與權益法投資皆 0", "—"),
         mi=(0.0, "Verified", FB3Q + "：2026-09-30 非控制權益 0", "—"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=FB3Q,
                   div=(0, "Verified", "wantgoo 除權息表（https://www.wantgoo.com/stock/6274/dividend-policy/ex-dividend；2026-11-05 讀取）：2026 年現金股利 7.507 元，除息 2026-04-16、發放 2026-05-19（早於資產負債表日）", "2026-09-30～12-31 無已宣告股利或買回")),
-        dps=("=1.797/sh_v", "Derived", SA_CF + "：FY2025 普通股股利支付 1,797 ÷ 評價用股數 ≈ 每股 6.2 元", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設配發一年、金額與上次相同（Assumed）"),
-        sh=("=q_sh", "Derived", "＝In 頁 q_sh（3Q26 股數）", "stockanalysis 2026-06-30 流通股數 288.78M"),
+        dps=("=2.168/sh_v", "Derived", FR3 + "附註二十(三)：2026 年發放 FY2025 現金股利 2,168,000 千元（每股 7.5 元）÷ 評價用股數（v0.2.7 以前沿用前一年度 1,797，stockanalysis；Gemini G-A01 第 06 批 A01-tuc-01）", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設配發一年、金額與上次相同（Assumed）"),
+        sh=("=q_sh+0.00378475*MAX(0,1-170.08/px)", "Derived", "＝In 頁 q_sh（2026-09-30 流通 299.497 百萬股）＋員工認股權庫藏股法淨股數：" + FR3 + "附註二五：期末流通在外 3,784.75 千股、加權平均履約價 170.08 元（含未既得部分）；價格用現價 px", "附註各批履約價（76.2–77.2、143.8–145.8 元）與加權平均 170.08 對不上，取財報加權值（淨股數差約 0.2 百萬股，0.06%）；v0.2.7 以前未計（Gemini G-A01 第 06 批 A01-tuc-01）"),
         fc_da=(0.014, "=AVERAGE(0.45615/16.003,0.44754/23.07,0.44652/30.34)", 0.03, "Derived", SA_CF + "：折舊攤銷 456.15／447.54／446.52 ÷ 營收 16,003／23,070／30,340（FY2023–25）＝2.9%／1.9%／1.5%，平均 2.1%", "本模型 PL 沒有逐年資本支出／折舊列（只有產能排程），DCF 維持占營收比例（tools/fcff_dcf.py v2 未給 da／cx）"),
         fc_cx=(0.04, "=AVERAGE(0.63354/16.003,1.196/23.07,1.949/30.34)", 0.10, "Derived", SA_CF + "：資本支出 633.54／1,196／1,949 ÷ 營收（同上）＝4.0%／5.2%／6.4%，平均 5.2%", "泰國、常熟、中山擴產（2028–29 年 195 萬張）；Sens 高 10%"),
         fc_cx_ss=("=fc_da_ss*(1+g_tv)+0.005", "Assumed", "長期穩態（FY2032）：折舊 ×（1＋g）＋0.5pt（維持性投資略多於折舊）", "FY2029 起由近期比例線性收斂"),
@@ -553,7 +554,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{ {'A': '順利', 'B': '平平', '
               ebit={y: _ebit(s_, y) for y in FY_X}, tax={y: "1-nir_f" for y in FY_X}, ebit_note="FY2030 起由淨利還原（見 A2）",
               stub_fcff=f"stub_frac*(PL!${XC[2026]}${PB[s_]['oi']}*nir_f+PL!${XC[2026]}${XR[s_]['rev']}*(fc_da-fc_cx)-fc_wc*(PL!${XC[2026]}${XR[s_]['rev']}-PL!${XC[2025]}${XR[s_]['rev']}))") for s_ in SC]   # 第二輪修正：stub 期（2026-Q4）FCFF＝FY2026 FCFF × stub_frac
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, conv_from=2029, stub=True, title="三情境 FCFF 明細（NT$B；會計年度＝日曆年，評價日 2026-12-31）")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="9.43+1.076-(3.208+0.617+7.146)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 9.430＋攤銷後成本流動 1.076 −（短期借款 3.208＋一年內到期 0.617＋銀行借款 7.146）；無租賃、非控制權益") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="9.43+1.076-0.017494-(3.208+0.617+7.146)", nc_note="2026-09-30 資產負債表（NT$B；115 年第三季財報）：現金 9.430＋攤銷後成本流動 1.076 − 存入保證金 0.017 −（短期借款 3.208＋一年內到期 0.617＋銀行借款 7.146）；無租賃、非控制權益") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGHI": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = t0 + 1, T["dcftp"]          # 舊 0.1 節（標題列～DCF 目標價列）整段改寫；列數不變，0.2、0.3 節位置不動
@@ -608,7 +609,7 @@ for k in SENS_KEYS:
         SE.cell(srow, 1, f"{LBL[k]}：{side}"); SE.cell(srow, 2, f"{base} → {val}"); SE.cell(srow, 3, side); SE.cell(srow, 6, k)
         if SJ and k in SJ:
             tp_, eps_ = SJ[k][side]
-            SE.cell(srow, 4, tp_).number_format = "#,##0"; SE.cell(srow, 5, f"=D{srow}/D$4-1").number_format = "0.0%"
+            SE.cell(srow, 4, tp_).number_format = "#,##0"; SE.cell(srow, 5, f"=ROUND(D{srow}/D$4-1,10)").number_format = "0.0%"   # 四捨五入：sens.json 存 15 位數，無影響案例才會是 0（v0.2.8）
             SE.cell(srow, 7, eps_).number_format = "0.00"; SE.cell(srow, 8, f"=G{srow}/G$4-1").number_format = "0.0%"
             SE.cell(srow, 9, "重算值（sens_tuc.py）")
         else:
@@ -837,6 +838,9 @@ px1113_post.apply(wb, dict(ver="v0.2.6", prev="v0.2.5", px="6274.TWO", fpe=None,
 # v0.2.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（px1120_post.py；工作單 px1120；只換價格，公式與架構不改）
 import px1120_post  # noqa: E402
 px1120_post.apply(wb, dict(ver="v0.2.7", prev="v0.2.6", px="6274.TWO", fpe=None, d0="2026-11-13"))
+# v0.2.8（2026-12-06，Gemini G-A01 第 06 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.2.7', ver='v0.2.8', built="2026-12-06", note='依 115 年第三季合併財務報告（勤業眾信 2026-10-28 核閱）更正（Gemini G-A01 第 06 批）——(1) 評價用股數 0.2994 → 0.3025 十億股：期末流通 299.497 百萬股（含預收股本 37 千股）＋員工認股權 3,784.75 千股以庫藏股法計（加權履約價 170.08 元）；(2) 12 個月內股利改 FY2025 現金股利 2,168,000 千元（原沿用前一年度 1,797 百萬元）；(3) 現金扣存入保證金 0.017；(4) Hist 頁 FY2025 稀釋 EPS 文字 11.61 → 12.02（114 年度財報）。以 12 月 4 日收盤 828 計加權目標價 1,032.20 → 1,027.00，中立不變', short='評價用股數計入員工認股權、股利改 FY2025 實績（Gemini G-A01 第 06 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "tuc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TUC_ROWMAP"):

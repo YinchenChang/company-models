@@ -4888,112 +4888,112 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "2383": {
-  "model": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx",
+  "model": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx",
   "v2": true,
   "tp": {
-   "value": 3072.18412521991,
+   "value": 3067.51356525304,
    "cell": "Val!B118",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tp_dcf": {
-   "value": 2405.12490521419,
+   "value": 2396.12559535972,
    "cell": "Val!B105",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tp_comp": {
-   "value": 4027.99512886977,
+   "value": 4027.6269235386,
    "cell": "Val!B119",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tp_cons": {
    "value": 7803,
    "cell": "Val!B120",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "up": {
-   "value": 0.0933039591529929,
+   "value": 0.0916418381683415,
    "cell": "Val!B121",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "up_comp": {
-   "value": 0.433450223797072,
+   "value": 0.433319189871387,
    "cell": "Val!B122",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tp_comp_adj": {
-   "value": 3739.24334522563,
+   "value": 3738.90153514637,
    "cell": "Val!B150",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "old_rule": {
-   "value": 3029.57041789206,
+   "value": 3029.29245032861,
    "cell": "Val!B36",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tier6": {
    "value": "0%–25%",
    "cell": "Val!B131",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B132",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "dcf_A": {
-   "value": 3577.59064283617,
+   "value": 3568.47946072973,
    "cell": "Val!B102",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "dcf_C": {
-   "value": 1812.26158720388,
+   "value": 1803.31885028586,
    "cell": "Val!D102",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "model_px": {
    "value": 2810,
    "cell": "Val!B6",
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx",
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx",
    "date": "2026-11-20"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    "tp_cur": {
-    "value": 3072.18412521991,
+    "value": 3067.51356525304,
     "cell": "Coord!B11",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    "tp_alt": {
-    "value": 2743.56666476034,
+    "value": 2738.92613814262,
     "cell": "Coord!C11",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    "differ": false
   },
   "pe_fy28": [
    {
-    "value": 8.49231119003085,
+    "value": 8.49308393723266,
     "cell": "Val!B9",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    {
-    "value": 10.9540796726717,
+    "value": 10.955082056887,
     "cell": "Val!C9",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    },
    {
-    "value": 12.2155102989873,
+    "value": 12.2166313319157,
     "cell": "Val!D9",
-    "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+    "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
    }
   ],
   "cash": {
@@ -5002,46 +5002,46 @@
    "values": [
     [
      "FY2026（錨點）",
-     47.554139459375,
+     47.554959459375,
      "PL!D12"
     ],
     [
      "FY2027",
-     78.3163965327725,
+     78.3159523877487,
      "PL!E12"
     ],
     [
      "FY2028",
-     118.553749887244,
+     118.553168371026,
      "PL!F12"
     ],
     [
      "FY2029",
-     131.540474815525,
+     131.539831596409,
      "PL!G12"
     ],
     [
      "FY2028",
-     91.9105362451697,
+     91.9100381696382,
      "PL!F24"
     ],
     [
      "FY2029",
-     86.3967643540847,
+     86.3962641130325,
      "PL!G24"
     ],
     [
      "FY2028",
-     82.4194251525485,
+     82.41895680109,
      "PL!F36"
     ],
     [
      "FY2029",
-     85.6956647345669,
+     85.695167803634,
      "PL!G36"
     ]
    ],
-   "file": "emc/dist/20261121_台光電個股模型_v0.5.6.xlsx"
+   "file": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9304,94 +9304,94 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "3017": {
-  "model": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx",
+  "model": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx",
   "v2": true,
   "tp": {
-   "value": 2377.60659387869,
+   "value": 2356.57587532231,
    "cell": "Val!B119",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tp_dcf": {
-   "value": 2395.18792421754,
+   "value": 2353.12648710478,
    "cell": "Val!B105",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tp_comp": {
    "value": 3982.67698873621,
    "cell": "Val!B120",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tp_cons": {
    "value": 4130,
    "cell": "Val!B121",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "up": {
-   "value": -0.167213101968934,
+   "value": -0.174579378170818,
    "cell": "Val!B122",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "up_comp": {
    "value": 0.394983183445257,
    "cell": "Val!B123",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tp_comp_adj": {
    "value": 2360.02526353985,
    "cell": "Val!B154",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "old_rule": {
    "value": 1689.08914776228,
    "cell": "Val!B75",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B134",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B135",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "dcf_A": {
-   "value": 3528.17879620324,
+   "value": 3471.17292322384,
    "cell": "Val!B102",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "dcf_C": {
-   "value": 1671.41153291693,
+   "value": 1638.8962513297,
    "cell": "Val!D102",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "model_px": {
    "value": 2855,
    "cell": "Val!B6",
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx",
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    "tp_cur": {
-    "value": 2377.60659387869,
+    "value": 2356.57587532231,
     "cell": "Coord!B11",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    "tp_alt": {
-    "value": 2164.74351289766,
+    "value": 2145.10488137065,
     "cell": "Coord!C11",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    "differ": false
   },
@@ -9399,17 +9399,17 @@
    {
     "value": 12.6501263477654,
     "cell": "Val!B9",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    {
     "value": 17.8452448881739,
     "cell": "Val!C9",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    },
    {
     "value": 21.5187721070145,
     "cell": "Val!D9",
-    "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+    "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
    }
   ],
   "cash": {
@@ -9467,7 +9467,7 @@
      "PL!G42"
     ]
    ],
-   "file": "avc/dist/20261121_奇鋐個股模型_v0.3.8.xlsx"
+   "file": "avc/dist/20261206_奇鋐個股模型_v0.3.9.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -9680,89 +9680,89 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "3324": {
-  "model": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx",
+  "model": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx",
   "v2": true,
   "tp": {
-   "value": 1584.26954272701,
+   "value": 1581.72945099671,
    "cell": "Val!B39",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tp_dcf": {
-   "value": 1287.9862702193,
+   "value": 1282.90608675869,
    "cell": "Val!B24",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tp_comp": {
    "value": 2572.34374569483,
    "cell": "Val!B40",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tp_cons": {
    "value": 1523,
    "cell": "Val!B41",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "up": {
-   "value": 0.722032111659797,
+   "value": 0.719271142387726,
    "cell": "Val!B42",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "up_comp": {
    "value": 1.79602581053786,
    "cell": "Val!B43",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tp_comp_adj": {
    "value": 1880.55281523473,
    "cell": "Val!B149",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tier6": {
    "value": "大於 50%",
    "cell": "Val!B129",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "rec": {
    "value": "強力買進",
    "cell": "Val!B130",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "dcf_A": {
-   "value": 2512.77644035159,
+   "value": 2508.97444557844,
    "cell": "Val!B21",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "dcf_C": {
-   "value": 506.575714889075,
+   "value": 500.69111604831,
    "cell": "Val!D21",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "model_px": {
    "value": 920,
    "cell": "Val!B62",
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx",
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "強力買進",
     "cell": "Coord!B15",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    "rec_alt": {
     "value": "強力買進",
     "cell": "Coord!C15",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    "tp_cur": {
-    "value": 1584.26954272701,
+    "value": 1581.72945099671,
     "cell": "Coord!B11",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    "tp_alt": {
-    "value": 1426.66636313349,
+    "value": 1424.07501267089,
     "cell": "Coord!C11",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    "differ": false
   },
@@ -9770,17 +9770,17 @@
    {
     "value": 5.10672203603711,
     "cell": "Val!B65",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    {
     "value": 9.46576938930084,
     "cell": "Val!C65",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    },
    {
     "value": 15.0440174264595,
     "cell": "Val!D65",
-    "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+    "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
    }
   ],
   "cash": {
@@ -9838,7 +9838,7 @@
      "PL!G42"
     ]
    ],
-   "file": "auras/dist/20261121_雙鴻個股模型_v0.2.8.xlsx"
+   "file": "auras/dist/20261206_雙鴻個股模型_v0.2.9.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -10800,107 +10800,107 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "6274": {
-  "model": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx",
+  "model": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx",
   "v2": true,
   "tp": {
-   "value": 1032.19660343029,
+   "value": 1027.00307099839,
    "cell": "Val!B37",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tp_dcf": {
-   "value": 853.518710967006,
+   "value": 843.411533979695,
    "cell": "Val!B24",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tp_comp": {
-   "value": 1301.97149977106,
+   "value": 1301.6705552557,
    "cell": "Val!B38",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tp_cons": {
    "value": 2213,
    "cell": "Val!B39",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "up": {
-   "value": 0.246614255350597,
+   "value": 0.240341873186457,
    "cell": "Val!B40",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "up_comp": {
-   "value": 0.572429347549595,
+   "value": 0.572065887989971,
    "cell": "Val!B41",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tp_comp_adj": {
-   "value": 1210.87449589358,
+   "value": 1210.59460801708,
    "cell": "Val!B81",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tier6": {
    "value": "0%–25%",
    "cell": "Val!B42",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B43",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "dcf_A": {
-   "value": 1238.92737313426,
+   "value": 1224.82980532746,
    "cell": "Val!B21",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "dcf_C": {
-   "value": 652.521472906824,
+   "value": 644.494717933838,
    "cell": "Val!D21",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "model_px": {
    "value": 828,
    "cell": "Val!B57",
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx",
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx",
    "date": "2026-12-04"
   },
   "coord": {
    "rec_cur": {
     "value": "中立",
     "cell": "Coord!B15",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    "rec_alt": {
     "value": "中立",
     "cell": "Coord!C15",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    "tp_cur": {
-    "value": 1032.19660343029,
+    "value": 1027.00307099839,
     "cell": "Coord!B11",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    "tp_alt": {
-    "value": 932.359953370176,
+    "value": 927.557157091901,
     "cell": "Coord!C11",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    "differ": false
   },
   "pe_fy28": [
    {
-    "value": 7.90371083379493,
+    "value": 7.90553816131408,
     "cell": "Val!B60",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    {
-    "value": 9.87585234828273,
+    "value": 9.87813563231863,
     "cell": "Val!C60",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    },
    {
-    "value": 10.89530308674,
+    "value": 10.8978220664419,
     "cell": "Val!D60",
-    "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+    "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
    }
   ],
   "cash": {
@@ -10948,7 +10948,7 @@
      "PL!G36"
     ]
    ],
-   "file": "tuc/dist/20261121_台燿個股模型_v0.2.7.xlsx"
+   "file": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
