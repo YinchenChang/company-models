@@ -20,7 +20,7 @@ SPEC = {
     ["價格、股數與共識目標價", ["px", "px_val", "sh_out", "sh_awd", "sh_val", "cons_tp"]],
     ["折現率（CAPM）與目標價權重", ["rf", "beta_sa", "beta_gf", "beta", "erp", "kd_new", "kd_spr", "kd", "tax", "debt_q3", "fl_pv", "fin_obl", "fin_debt", "ke", "wacc_adj", "wacc", "tg", "ronic", "w_dcf", "w_A", "w_B", "w_C", "tp_yf"]],
     ["公司層與現金", ["sbc_r", "oth_r", "oth_q4", "lease_pr", "sh_g", "kd_book", "y_cash", "cash_q3", "min_cash", "inv_q4", "dps"]],
-    ["持股與分部加總設定", ["ant_val", "ant_sh", "oai_val", "oai_sh", "liq_disc", "sbc_ab", "m_x"]]]]],
+    ["持股與分部加總設定", ["ant_val", "ant_sh", "oai_val", "oai_sh", "liq_disc", "inv_oth", "sbc_ab", "m_x"]]]]],
  "blocks_to": {"驅動 → 推導量": "AWS AI（對外 AI 算力）"},
  "main": {"0. 目標價": ["DCF 情境價值推到 12 個月後", "Comparable（分部加總）情境價值", "情境目標價", "情境權重", "FY2028 AWS 營業利益率"],
           "sheet:Recon": ["FY2027 營收", "FY2028 營收", "FY2028 營業利益", "FY2027 資本支出", "FY2027 AWS", "FY2026 現金資本支出 vs 指引", "AWS 年增 FY2027"]},

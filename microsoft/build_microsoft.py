@@ -133,6 +133,8 @@ inp("sh_out_q1", "流通股數（2026-09-30）", "十億股", None, fb("sh.out.f
 inp("cash_q1", "現金與短期投資（2026-09-30）", "US$B", None, fb("bs.cashSti.fy27q1"), None, "Interested-party", FQ + "｜bs.cashSti.fy27q1（新聞稿與 IR 財務報表兩讀一致）", "DCF 權益橋（評價日）")
 inp("debt_q1", "債務面額（2026-09-30）", "US$B", None, fb("debt.face.fy27q1"), None, "Interested-party", FQ + "｜debt.face.fy27q1（10-Q 附註 9 到期表合計）", "帳面值 35.481；FY2026 面額 − 本季償還 4.850＝41.286（差 0.017 推定匯率）")
 inp("fl_liab_q1", "融資租賃負債（2026-09-30，在帳）", "US$B", None, fb("lease.finLiab.fy27q1"), None, "Interested-party", FQ + "｜lease.finLiab.fy27q1（10-Q 附註 12；付款 95.246 − 設算利息 24.273 核對）", "含本季新起租；DCF 權益橋（評價日）")
+inp("rst_sti", "受限短期投資（供應商協議，2026-09-30）", "US$B", None, 4.0 if Q1ON else 0.0, None, "Verified", "Microsoft 10-Q（FY27Q1）附註 1：供應商協議受限投資 12.6，其中 4.0 列短期投資、8.6 列 Equity and other investments", "規格 3a 受限現金與投資不計；自評價日現金與短期投資扣除。v0.3.11 以前未扣（Gemini G-A01 第 18 批 A01-msft-02）")
+inp("inv_oth", "OpenAI 以外的非營業投資（帳面，2026-09-30）", "US$B", None, "=2.665+1.62+12.4" if Q1ON else 0.0, None, "Verified", "Microsoft 10-Q（FY27Q1）附註 4：Equity and other investments 37.808 中 Level 1 權益證券 2.665＋Level 3 公司債 1.620＋無公開報價權益投資（衡量替代）12.4；權益法 12.4（含 OpenAI，另以 oai_v 估值）與受限公債 8.6 不計", "規格 3a 非營業權益投資以帳面計入；權益法中 OpenAI 以外的部分未揭露，未計。v0.3.11 以前未計（Gemini G-A01 第 18 批 A01-msft-02）")
 VAL = dict(sh="sh_out_q1", shd="sh_dil_q1", cash="cash_q1", debt="debt_q1", fl="fl_liab_q1") if Q1ON else dict(sh="sh_out26", shd="sh_dil26", cash="cash_open", debt="debt_face", fl="fl_liab")
 for k_, lab_, v_ in (("sh_val", "評價日流通股數（WACC）", VAL["sh"]), ("shd_val", "評價日稀釋股數（DCF 每股分母）", VAL["shd"]), ("cash_val", "評價日現金與短期投資", VAL["cash"]),
                      ("debt_val", "評價日債務面額", VAL["debt"]), ("fl_val", "評價日在帳融資租賃負債", VAL["fl"])):
@@ -183,7 +185,7 @@ inp("roll_d2", "目標價時點（今日 2026-10-29 後 12 個月）", "日期",
     "工作單字面「目標價日 +1 季」（2028-01-27）列 Sens 判斷替代與報告「需 Andy 決定」")
 inp("days_yr", "每年天數", "天", None, 365, None, "Assumed", "—", "—")
 inp("v_off", "評價日距 FY2026 年底（年）", "年", None, "=(roll_d1-val_d0)/days_yr", None, "Derived", "2026-06-30 → 評價日", "FY2027 只折現評價日後的剩餘期間；之後各年折現年數減 v_off")
-inp("t_roll", "評價日 → 目標價時點（年）", "年", None, "=(roll_d2-roll_d1)/days_yr", None, "Derived", "評價日 → 目標價時點", "DCF 每股以 WACC 推到目標價時點（已決定事項 12 沿用），並扣除期間股利（修正一 F6）")
+inp("t_roll", "評價日 → 目標價時點（年）", "年", None, "=(roll_d2-roll_d1)/days_yr", None, "Derived", "評價日 → 目標價時點", "DCF 每股以股東權益成本 ke 推到目標價時點（規格 §3；v0.3.11 以前用 WACC〔沿用 CoreWeave 已決定事項 12〕，Gemini G-A01 第 18 批 A01-msft-01），並扣除期間股利（修正一 F6）")
 inp("roll_div_q", "評價日到目標價時點之間、FY2028 已付的股利季數", "季", None, 1, None, "Derived", "FY2028 第一季股利約 2027-09 支付，早於目標價時點", "—")
 inp("q_per_yr", "每年季數", "季", None, 4, None, "Verified", "—", "—")
 inp("stub_d0", "SOTP 淨現金日（FY2027 年底 2027-06-30）", "日期", None, "=DATE(2027,6,30)", None, "Verified", "FY2027 年底", "—")
@@ -898,10 +900,10 @@ def engine(b, val=True, ops=True):
         b.row(v, "ev", "DCF 企業價值（評價日）", "US$B", lambda y: f"{R('sum_pv')}+{R('pvtv')}", scalar=True)
         b.row(v, "tvs", "永續價值占比", "%", lambda y: f"{R('pvtv')}/{R('ev')}", fmt="0.0%", scalar=True)
         b.row(v, "eq", "股東權益價值＝EV＋評價日淨現金 − 評價日在帳融資租賃負債＋OpenAI 持股", "US$B",
-              lambda y: f"{R('ev')}+cash_val-debt_val-fl_val+{V['oai']}", scalar=True)
+              lambda y: f"{R('ev')}+cash_val-rst_sti-debt_val-fl_val+{V['oai']}+inv_oth", scalar=True)
         b.row(v, "ps0", "DCF 每股價值（評價日）", "US$", lambda y: f"{R('eq')}/shd_val", fmt="#,##0.00", scalar=True)
         b.row(v, "divroll", "評價日到目標價時點已付的每股股利", "US$", lambda y: f"div_rem27+{R('dps', 2028)}*{V['rdq']}/q_per_yr", fmt="0.00", scalar=True)
-        b.row(v, "dcf12", "DCF 每股價值推到 12 個月後（×（1＋WACC）^t_roll − 期間股利）", "US$", lambda y: f"{R('ps0')}*(1+{W})^{V['t_roll']}-{R('divroll')}", fmt="#,##0.00", scalar=True)
+        b.row(v, "dcf12", "DCF 每股價值推到 12 個月後（×（1＋ke）^t_roll − 期間股利）", "US$", lambda y: f"{R('ps0')}*(1+{'ke' if Q1ON else W})^{V['t_roll']}-{R('divroll')}", fmt="#,##0.00", scalar=True)
         b.row(v, "dar", "非 AI 折舊 ÷（營收 − Azure AI）", "%", lambda y: f"{R('nada', y)}/({R('tot', y)}-{R('azai', y)})", fmt="0.0%", years=FCY)
         LINES = (("e_m365", "Microsoft 365 cloud", "m365", "al_m365"), ("e_lic", "Productivity and server licensing", "lic", "al_lic"), ("e_ind", "Industry solutions", "ind", "al_ind"),
                  ("e_fro", "Frontier and support services", "fro", "al_fro"), ("e_srch", "Search and advertising", "srch", "al_srch"))
@@ -939,7 +941,7 @@ def engine(b, val=True, ops=True):
         b.row(v, "stub", "加：FY2027 年底 → 目標價時點的非 AI 自由現金流（FY2028 評價用自由現金流 − AI 模組自由現金流）× t_stub", "US$B",
               lambda y: f"({R('fcf_val', 2028)}-{R('ai_fcf', 2028)})*{V['t_stub']}", scalar=True,
               note="修正三：非 AI 各線用目標價時點 NTM EBITDA，此段現金流不在 EV 也不在淨現金；AI 模組已含 FY2028 全年")
-        b.row(v, "sbr", "加：淨現金（FY2027 年底）＋OpenAI 持股 − 在帳融資租賃負債＋期間非 AI 自由現金流", "US$B", lambda y: f"{R('netcash', 2027)}+{V['oai']}-{R('fl_bal', 2027)}+{R('stub')}", scalar=True,
+        b.row(v, "sbr", "加：淨現金（FY2027 年底）＋OpenAI 持股 − 在帳融資租賃負債＋期間非 AI 自由現金流", "US$B", lambda y: f"{R('netcash', 2027)}-rst_sti+{V['oai']}+inv_oth-{R('fl_bal', 2027)}+{R('stub')}", scalar=True,
               note="同業 EV 含租賃；Microsoft EBITDA 已扣營業租金、未扣融資租賃折舊 → 減融資租賃負債")
         b.row(v, "sotp", "分部加總每股價值（目標價時點；FY2027 年底稀釋股數，扣 FY2028 第一季股利）", "US$",
               lambda y: f"({R('sev')}+{R('sbr')})/({R('sh_end', 2027)}+dil_gap)-{R('dps', 2028)}*{V['rdq']}/q_per_yr", fmt="#,##0.00", scalar=True,
@@ -1053,9 +1055,10 @@ vtitle("t01", "0.1 DCF（評價用自由現金流折現；WACC：Blume β、約 
 vhead("h01", ["項目", "情境 A（樂觀）", "情境 B（基準）", "情境 C（保守）", "說明"])
 vset("ev", "DCF 企業價值（評價日 2026-09-30）", sc3("ev"), "#,##0.0", "US$B；FY2027 只計第二至第四季")
 vset("tvs", "永續價值占比", sc3("tvs"), "0.0%", "永續價值現值 ÷ EV")
-vset("nc", "加：淨現金（評價日 2026-09-30）", ["=cash_val-debt_val"] * 3, "#,##0.0", "現金與短期投資 64.509 − 債務面額 41.269（10-Q）")
+vset("nc", "加：淨現金（評價日 2026-09-30）", ["=cash_val-rst_sti-debt_val"] * 3, "#,##0.0", "現金與短期投資 64.509 − 受限短期投資 4.0 − 債務面額 41.269（10-Q）")
 vset("flb", "減：在帳融資租賃負債（評價日 2026-09-30）", ["=fl_val"] * 3, "#,##0.0", "修正一 F6：融資租賃列入淨負債；10-Q 70.973（含本季新起租）")
 vset("oai", "加：OpenAI 持股（比例 × 估值 ×（1 − 流動性折價））", ["=oai_v"] * 3, "#,##0.0", "Anthropic 比例未揭露，不估值")
+vset("ioth", "加：OpenAI 以外的非營業投資（帳面）", ["=inv_oth"] * 3, "#,##0.0", "10-Q 附註 4：上市權益 2.665＋公司債 1.620＋衡量替代 12.4")
 vset("ps0", "DCF 每股價值（評價日）", sc3("ps0"), "#,##0.00", "÷ FY27Q1 稀釋加權股數")
 vset("dcf12", "DCF 情境價值推到 12 個月後（×（1＋WACC）^t − 期間股利）", sc3("dcf12"), "#,##0.00", "t＝2026-09-30 → 2027-10-29；扣 FY2027 第二至第四季與 FY2028 第一季股利")
 r_dcf12 = VR_["dcf12"]
@@ -1472,7 +1475,7 @@ SO.column_dimensions["B"].width = 90; SO.column_dimensions["C"].width = 22; SO.c
 # =====================================================================================
 RD = WS["README"]
 RB = BL["B"]
-RD["A1"] = "Microsoft（MSFT）個股模型 v0.3.11 — 命題＋官方營收分部 → 損益表（2026-11-24；v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點 2027-10-29）"
+RD["A1"] = "Microsoft（MSFT）個股模型 v0.3.12 — 命題＋官方營收分部 → 損益表（2026-12-06；v0.3.12 DCF 推移改 ke、非營業投資 16.685 計入、受限短期投資 4.0 扣除〔Gemini G-A01 第 18 批〕；v0.3.11：v0.3.11 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7；Microsoft 自身、ORCL、CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.3.10 只換現價為 2026-11-20 收盤 484.52〔工作單 px1120〕與同業倍數，其餘輸入不變；v0.3.9 只換現價為 2026-11-13 收盤 523.88〔工作單 px1113〕；v0.3.8 只改展示層並新增 RevDCF、Coord 頁與標準損益表〔個股 HTML 版面規格 v1.3；三層協調 C0 實績對帳〕，數值不變；v0.3.7 只換現價為 2026-11-05 收盤 535.93；v0.3.6 只改展示層〔README 展示列與命題回覆、HTML 新版面〕；數值同 v0.3.1〔2026-10-29 季度滾動〕；資料截至 FY27Q1〔2026-09-30〕；評價日 2026-09-30、目標價時點 2027-10-29）"
 RD["A2"] = "工作表：README → In → Q → Thesis → Seg → PL → CF → Val → Recon → Sens → Sources。金額十億美元；財年 6 月結束（FY2027＝2026-07～2027-06）"
 RD["A3"] = "命題：AI 能否同時在 Azure（算力）與 Microsoft 365（Copilot 應用）變現，撐住翻倍的資本支出。"
 RD["A4"] = "核心問題：FY2029 的 AI 增量營業利益能否覆蓋 AI 資本支出的資金成本（AI 增量 ROIC 對 WACC），且自由現金流不需停止回購。"
