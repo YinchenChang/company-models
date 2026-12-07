@@ -153,7 +153,7 @@ inp("q4_opx", "4Q26 營業費用（指引費用率 26% × 營收指引中點 2,1
 inp("q_nonop", "3Q、4Q26 營業外淨額（每季）", "NT$B", 3.5, 4.8, 5.5, "Assumed", "1Q26 4.13、2Q26 5.09（公司）", "US$5B 融資額度若動用，利息收入下降（Assumed）")
 inp("q_tax", "3Q、4Q26 有效稅率", "%", 0.10, 0.13, 0.16, "Assumed", "1Q26 9.8%、2Q26 12.0%、FY2025 15.0%（公司）", "—")
 inp("q_nci", "3Q、4Q26 非控制權益（每季）", "NT$B", None, 0.25, None, "Derived", "1Q26 0.222、2Q26 0.270（公司）", "—")
-inp("q_sh", "3Q、4Q26 加權股數", "十億股", None, "=24.335/15.28", None, "Derived", "2Q26 歸屬母公司淨利 ÷ EPS（公司）", "stockanalysis：流通股數 1.60B")
+inp("q_sh", "3Q、4Q26 加權股數", "十億股", None, "=27.882349/17.5", None, "Derived", "3Q26 歸屬母公司淨利 27,882,349 千元 ÷ 基本 EPS 17.50（聯發科 2026 年第三季合併財務報告 p.6）＝1.5933 十億股；v0.3.7 以前用 2Q26 24.335 ÷ 15.28＝1.5926（Gemini G-A01 第 01 批 A01-mediatek-01）", "3Q26 稀釋加權 1,596,282 千股（附註 6(32)，Gemini 讀值；本專案未逐字核對）與本值差 0.2%，在 1% 內")
 
 sec("F. FY2027 起：營業費用、營業外、稅、股數、匯率")
 inp("phi", "營業費用成長對營收成長的彈性", "x", 0.2, 0.3, 0.6, "Assumed", "ASIC 營收放量所需營業費用低（公司 4Q25 法說：營業利益率上升）；FY2025 營業費用 +11.6%、營收 +12.3%（公司）", "高盛 2027 營業利益率 22%、2028 33%（Interested-party，經濟日報）")
@@ -242,7 +242,7 @@ for _row in FD.in_rows(dict(
                        "評價日後的股利由 dps_tgt（2027 年 1 月、7 月各一次）扣除；買回無已宣告金額，不扣")),
         dps=("=29+24.50022", "Assumed", "近一年兩次發放：2026-01-30 每股 29.0 元、2026-07-31 每股 24.50022 元（" + SADV + "）",
              "評價日到 2027-12-31 之間假設 2027 年 1 月、7 月各一次，金額與 2026 年相同（Assumed）"),
-        sh=("=q_sh", "Derived", "＝In 頁 q_sh（2Q26 歸屬母公司淨利 ÷ EPS）", "2026-06-30 流通股數 1,596M（stockanalysis）"),
+        sh=("=q_sh", "Derived", "＝In 頁 q_sh（3Q26 歸屬母公司淨利 ÷ 基本 EPS；v0.3.7 以前為 2Q26）", "2026-06-30 流通股數 1,596M（stockanalysis）"),
         fc_da=(None, "=AVERAGE(17.823/433.446,20.502/530.586,22.464/595.966)", None, "Derived",
                SACF + "：折舊攤銷 FY2023 17,823、FY2024 20,502、FY2025 22,464（NT$M）；" + REV3 + "；比例 4.1%、3.9%、3.8%，平均 3.9%", "—"),
         fc_cx=(None, "=AVERAGE(9.325/433.446,13.787/530.586,15.059/595.966)", None, "Derived",
@@ -323,10 +323,10 @@ qrow(10, "毛利", {"B": 283.080, "C": 69.055, "D": 70.308, "E": "=E4*q3_gm", "F
 qrow(11, "毛利率", {c: f"={c}10/{c}4" for c in "BCDEFG"}, fmt="0.00%", ann="", tag="Derived", s1="—", s2="公司：FY2025 47.5%、1Q26 46.3%、2Q26 46.2%")
 qrow(12, "營業費用（推銷＋管理＋研發）", {"B": 179.610, "C": 46.165, "D": 47.440, "E": "=q3_opx", "F": "=q4_opx"}, tag="Verified／Interested-party／Assumed")
 qrow(13, "營業利益", {c: f"={c}10-{c}12" for c in "BCDEF"}, tag="Derived", s2="公司：FY2025 103.470、1Q26 22.891、2Q26 22.868（核對見下方）")
-qrow(14, "營業外淨額", {"B": 21.418, "C": 4.129, "D": 5.094, "E": "=q_nonop", "F": "=q_nonop"}, tag="Verified／Assumed")
+qrow(14, "營業外淨額", {"B": 21.418, "C": 4.129, "D": 5.094, "E": 6.470787, "F": "=q_nonop"}, tag="Verified／Assumed")
 qrow(15, "稅前利益", {c: f"={c}13+{c}14" for c in "BCDEF"}, tag="Derived", s1="—")
 qrow(16, "所得稅", {"B": 18.770, "C": 2.643, "D": 3.357, "E": "=E15-E17-E18", "F": "=F15*q_tax"}, tag="Verified／Assumed")
-qrow(17, "非控制權益", {"B": 0.798, "C": 0.222, "D": 0.270, "E": "=q_nci", "F": "=q_nci"}, tag="Verified／Derived")
+qrow(17, "非控制權益", {"B": 0.798, "C": 0.222, "D": 0.270, "E": 0.316433, "F": "=q_nci"}, tag="Verified／Derived")
 qrow(18, "歸屬母公司淨利", {**{c: f"={c}15-{c}16-{c}17" for c in "BCDF"}, "E": "=q3_ni"}, tag="Derived", s2="公司：FY2025 105.319、1Q26 24.154、2Q26 24.335")
 qrow(19, "  公司揭露歸屬母公司淨利", {"B": 105.319, "C": 24.154, "D": 24.335}, ann="", tag="Verified")
 qrow(20, "加權股數（十億股）", {"B": "=105.319/66.16", "C": "=24.154/15.17", "D": "=24.335/15.28", "E": "=q3_ni/q3_eps", "F": "=q_sh"}, fmt="0.0000", ann="=AVERAGE(C20:F20)", tag="Derived", s1="淨利 ÷ EPS（公司）")
@@ -879,7 +879,7 @@ RMX.apply(wb, "mediatek")
 _ri = IN.max_row + 2
 IN.cell(_ri, 1, "v0.2：3Q26 季報實績（2026-10-30 法說；Q 頁 3Q 欄）").font = BOLD; _ri += 1
 for _k, _lab, _u, _v, _tag, _src, _src2 in [
-        ("q3_ni", "3Q26 歸屬母公司淨利", "NT$B", 28.199, "Verified", "公司 3Q26 法說（科技新報 2026-10-30）：稅後淨利 281.99 億元", "Non-TIFRS 288.95 億、EPS 17.92"),
+        ("q3_ni", "3Q26 歸屬母公司淨利", "NT$B", 27.882349, "Verified", "聯發科 2026 年第三季合併財務報告（會計師核閱，核閱日 2026-10-30）p.6 綜合損益表（https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Financial%20Reports/2026/Q3%20Consolidated%20Report.pdf；2026-11-25 每日查核逐字讀取）：本期淨利 28,198,782 千元中歸屬母公司業主 27,882,349、非控制權益 316,433；v0.3.7 以前誤填合併淨利 28.199（法說「稅後淨利 281.99 億」；Gemini G-A01 第 01 批 A01-mediatek-01）", "同表：營業外 6,470,787、稅前 33,573,000、所得稅 5,374,218；Non-TIFRS 288.95 億、EPS 17.92"),
         ("q3_eps", "3Q26 EPS（公司）", "NT$", 17.5, "Verified", "同上：EPS 17.50 元", "Q 頁 3Q 股數＝淨利 ÷ EPS")]:
     IN.cell(_ri, 1, _k); IN.cell(_ri, 2, _lab); IN.cell(_ri, 3, _u)
     IN.cell(_ri, 5, _v).font = BLUE; IN.cell(_ri, 7, _tag); IN.cell(_ri, 8, _src); IN.cell(_ri, 10, _src2)
@@ -1190,6 +1190,16 @@ if COORD.add_sheet(wb, os.path.dirname(os.path.abspath(__file__)), SIL):
 if os.environ.get("MTK_SENS") != "1":
     import v034_post as V34
     print(V34.apply(wb, os.path.dirname(os.path.abspath(__file__)), SIL))
+# v0.3.8（2026-12-07，Gemini G-A01 第 01 批 A01-mediatek-01）：3Q26 歸屬母公司淨利、Q 頁 3Q 業外與非控制權益、加權股數改財報實績（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+VER_NOTE_MTK = ("依 2026 年第三季合併財務報告 p.6 更正（Gemini G-A01 第 01 批 A01-mediatek-01）——(1) 3Q26 歸屬母公司淨利 28.199（合併淨利）→ 27.882；"
+                "(2) Q 頁 3Q 欄營業外 4.8（假設）→ 6.471、非控制權益 0.25 → 0.316，所得稅殘差 3.453 → 5.374（財報 5.374）；(3) 加權股數 q_sh 改 3Q26 淨利 ÷ 基本 EPS 17.50＝1.5933 十億股（原 2Q26 1.5926）。"
+                "以 12 月 4 日收盤 3,850 計加權目標價 1,771.94 → 1,774.22（DCF 1,614.08 → 1,613.37），強力放空不變")
+if os.environ.get("COORD_RUN") != "1":
+    print(_vn.apply(wb, prev="v0.3.7", ver="v0.3.8", built="2026-12-07", note=VER_NOTE_MTK, short="3Q26 歸屬母公司淨利與股數改財報實績（Gemini G-A01 第 01 批）"))
+    _a2 = str(wb["README"]["A2"].value)
+    if _a2.startswith("版本：v0.3.7（"):
+        wb["README"]["A2"].value = _a2.replace("版本：v0.3.7（", "版本：v0.3.8（2026-12-07：3Q26 歸屬母公司淨利與股數改財報實績；前版 v0.3.7，2026-11-21）；v0.3.7（", 1)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mediatek")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("MTK_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
