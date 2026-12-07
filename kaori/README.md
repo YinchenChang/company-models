@@ -5,9 +5,9 @@ AI 供應鏈：電源與散熱（液冷）與現場發電（燃料電池熱組�
 價格錨點：2026-11-20 收盤 923 元（工作單；`markets/invest_map/data/closes_extra_20261207_new2.csv`）。2026-12-04 收盤 1,305 元（兩週 +41%）只作註記，不進估值；同一加權目標價對 1,305 元的上檔空間見 xlsx README 頁。同業收盤取自 `markets/prices/anchor_20261120.csv`（雙鴻 3324.TWO 794）與同一額外收盤檔。
 
 ## 檔案
-- `build_kaori.py`、`build_part2.py`、`build_part3.py`：建置（`WEEKLY_PX_FILE=markets/prices/anchor_20261120.csv python3 kaori/build_kaori.py <xlsx>`，再以 `tools/xlsx_recalc.py` 重算；part2／part3 由 build_kaori.py 載入）。**建置必須指定錨點收盤檔**，否則每週換價掛鉤會用最新收盤覆蓋同業報價。
+- `build_kaori.py`、`build_part2.py`、`build_part3.py`：建置（`python3 kaori/build_kaori.py <xlsx>`，再以 `tools/xlsx_recalc.py` 重算；part2／part3 由 build_kaori.py 載入）。8996.TW、BE、ALFA.ST 已列入 `markets/prices/closes_latest.csv`（2026-12-07，地圖 v0.6.75），一般建置用最新收盤；要重現 v0.1.0 首建（11-20 收盤）時才設 `WEEKLY_PX_FILE=markets/prices/anchor_20261120.csv`。
 - `sens_kaori.py`、`sens.json`：業務主因敏感度快照（整本重建；In 頁改動後重跑，否則 Sens 頁模型狀態為 STALE）。
-- `px_inputs.json`：每週換價清單（手寫；`8996.TW`、`BE`、`ALFA.ST` 不在 `markets/prices` 的收盤檔，換價時略過，見資料缺口 11）。
+- `px_inputs.json`：每週換價清單（手寫；`8996.TW`、`BE`、`ALFA.ST` 已於 2026-12-07 補進 `markets/prices` 的錨點檔與收盤檔，資料缺口 11 已解決）。
 - `rowmap.json`、`gen_html_json.py`、`html.json`：HTML 設定（html.json 由產生器寫，勿手改）。
 - `segments.json`：分部宣告。
 - `dist/`：xlsx（LibreOffice 重算）與 html 各一個（檔名日期 20261207）。
@@ -27,6 +27,7 @@ AI 供應鏈：電源與散熱（液冷）與現場發電（燃料電池熱組�
 - 份額寫回：不寫回上游。Siliconomics 市占表的殘差（餘額，已點名酷碼、富世達、Boyd、CoolIT、Vertiv）已含高力，機櫃內占比若寫回上游會雙重計算。
 
 ## 結果（情境 B 基準；價格 2026-11-20 收盤 923 元）
+每週換價後的現行數字見 dist（2026-12-07 起換至 12-04 收盤 1,305 元；本段為 v0.1.0 首建時的 11-20 數字）。
 - 加權目標價 563 元＝DCF 369（三情境 A 乘 0.3、B 0.5、C 0.2）與 Comparable 758（8 家同業前瞻 P/E 中位數 19.3 倍 × 12 個月後前瞻 EPS 39.3；相對倍數調整係數 1，因無高力 Bloomberg 歷史）各半。上檔空間 −39.0%，級距 −25%～−50%，投資建議放空。對 12-04 收盤 1,305 元為 −56.8%（落強力放空級距）；評等對價格錨點敏感，僅供註記。
 - 營收 FY2026 14.15（錨點）、FY2027 21.15、FY2028 25.48；EPS 21.45、33.57、41.58（FY2027 起股數以 2026-09-30 流通股數 0.09313 十億股為底）。FY2026 錨點對財報前共識（EPS 20.74、營收 13.5）高約 3% 與 5%；對單一投顧 12-01 預估（2027 EPS 35.14、2028 48.77）低 4% 與 15%（Recon）。
 - DCF 偏低的主因：終值隱含 EV／EBITDA 約 7.6 倍（WACC 8.8%、g 1.98%＝10 年期公債殖利率上限、RONIC＝WACC；終值再投資率 g ÷ RONIC 約 22%，延伸期終點年資本支出已由此推導，FCFF ÷ NOPAT＝1 − g ÷ RONIC）、終值占 EV 80%、擴產期資本支出（基準 13% 營收）使情境 B 的 FY2027 FCFF 為負、FY2028 約為零；現價隱含企業價值約為模型情境 B 的 2.6 倍。Comparable 以同業 P/E 19.3 倍計，仍低於現價 18%。兩者都低於現價是結果，不是調參的目標。
@@ -62,7 +63,7 @@ AI 供應鏈：電源與散熱（液冷）與現場發電（燃料電池熱組�
 8. 按攤銷後成本衡量之金融資產－流動 0.071 十億元是否質押：未找到，不計入現金。
 9. 11 月月營收與 4Q26 實績尚未公布。
 10. 同業前瞻 EPS 頁面日期與 11-20 收盤不一致（富世達、Bloom、Alfa Laval）。
-11. 價格檔缺 8996.TW、BE、ALFA.ST：每週換價不會更新這三個代號，需主串補價格檔。
+11. 價格檔缺 8996.TW、BE、ALFA.ST：每週換價不會更新這三個代號，需主串補價格檔。（2026-12-07 已補進錨點檔與收盤檔，地圖 v0.6.75。）
 
 ## 方法判斷題（待決策者；均不改基準）
 - A. FY2030–FY2032 不讀上游：Wattonomics 2032 ÷ 2029 約 −37%，本模型用收斂法而不跟隨；若改為跟隨 Wattonomics，加權目標價約 500–510（獨立核對者估算，未納入基準）。

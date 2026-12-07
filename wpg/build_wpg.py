@@ -689,8 +689,8 @@ RD_.column_dimensions["A"].width = 160
 # =============================================================== 治理（stamp_governance）與每週換價掛鉤
 sys.path.insert(0, os.path.join(ROOT, "tools", "model_governance"))
 import stamp_governance as SG  # noqa: E402
+import os as _o; sys.path.insert(0, _o.path.join(ROOT, "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wpg")  # 每週換價（tools/weekly_px/README.md）；須在治理戳記之前，輸入指紋才含換價後的 In 頁現價（2026-12-07，否則換價後 Sens 模型狀態為 STALE）
 print(SG.apply(wb, HERE, "wpg", VER, snapshot_tp=(SNAP["_base"]["tp"] if SNAP else None)))
-import os as _o; sys.path.insert(0, _o.path.join(ROOT, "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wpg")  # 每週換價（tools/weekly_px/README.md）
 if os.environ.get("WPG_ROWMAP"):
     json.dump({"T": T, "S": S, "q2": q2, "m0": m0, "PB": PB, "QR": QR, "HR": HR, "rv": rv, "first": first, "last": last, "nxt": nxt, "SJ_MAP": SJ_MAP, "SE_USD": SE_USD},
               open(os.environ["WPG_ROWMAP"], "w"), ensure_ascii=False, indent=1)

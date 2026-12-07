@@ -12113,17 +12113,17 @@
   "model": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 155.069501766497,
+   "value": 156.071374636052,
    "cell": "Val!B10",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "tp_dcf": {
-   "value": 223.170081477373,
+   "value": 220.188133298526,
    "cell": "Val!B8",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "tp_comp": {
-   "value": 86.9689220556217,
+   "value": 91.9546159735772,
    "cell": "Val!B9",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
@@ -12133,12 +12133,12 @@
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "up": {
-   "value": 1.00089679698706,
+   "value": 0.936369460406831,
    "cell": "Val!B12",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "up_comp": {
-   "value": 0.122179639427377,
+   "value": 0.140876157014014,
    "cell": "Val!B13",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
@@ -12153,34 +12153,34 @@
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "dcf_A": {
-   "value": 274.939368187112,
+   "value": 271.295964210978,
    "cell": "Val!B7",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "dcf_C": {
-   "value": 143.833125162739,
+   "value": 141.887911985556,
    "cell": "Val!D7",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
   },
   "model_px": {
-   "value": 77.5,
+   "value": 80.599998,
    "cell": "Val!B6",
    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-04"
   },
   "pe_fy28": [
    {
-    "value": 4.99330066878117,
+    "value": 5.19303256667305,
     "cell": "Val!B72",
     "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
    },
    {
-    "value": 6.13484668321051,
+    "value": 6.38024039222031,
     "cell": "Val!C72",
     "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
    },
    {
-    "value": 9.77660973162804,
+    "value": 10.1676738685936,
     "cell": "Val!D72",
     "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
    }
@@ -12293,17 +12293,17 @@
   "model": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 563.287911270695,
+   "value": 651.153945642149,
    "cell": "Val!B55",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "tp_dcf": {
-   "value": 368.722176037815,
+   "value": 366.445685205958,
    "cell": "Val!B33",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "tp_comp": {
-   "value": 757.853646503574,
+   "value": 935.862206078339,
    "cell": "Val!B54",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
@@ -12313,59 +12313,59 @@
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "up": {
-   "value": -0.389720572837817,
+   "value": -0.501031459278047,
    "cell": "Val!B58",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "up_comp": {
-   "value": -0.178923459909454,
+   "value": -0.282864209901656,
    "cell": "Val!B59",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "tp_comp_adj": {
-   "value": 757.853646503574,
+   "value": 935.862206078339,
    "cell": "Val!B85",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "tier6": {
-   "value": "−25%～−50%",
+   "value": "小於 −50%",
    "cell": "Val!B88",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "rec": {
-   "value": "放空",
+   "value": "強力放空",
    "cell": "Val!B89",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "dcf_A": {
-   "value": 518.853770242811,
+   "value": 515.663742282898,
    "cell": "Val!B30",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "dcf_C": {
-   "value": 127.001996884548,
+   "value": 126.189723660088,
    "cell": "Val!D30",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
   },
   "model_px": {
-   "value": 923,
+   "value": 1305,
    "cell": "Val!B6",
    "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-04"
   },
   "pe_fy28": [
    {
-    "value": 19.6357236484814,
+    "value": 27.7623178345268,
     "cell": "Val!B9",
     "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
    },
    {
-    "value": 22.1968438911154,
+    "value": 31.3834033346756,
     "cell": "Val!C9",
     "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
    },
    {
-    "value": 32.6391753943597,
+    "value": 46.1474798370958,
     "cell": "Val!D9",
     "file": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx"
    }
