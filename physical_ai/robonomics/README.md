@@ -36,7 +36,7 @@ bash physical_ai/robonomics/publish_robonomics.sh --push
 | 圖 | 類別／屬性 | 內容 | 實績來源 | 基準來源 |
 |---|---|---|---|---|
 | R1 | I／最重要 | Robotaxi 每英里價格對成本對自有車門檻（美國） | Tesla 奧斯汀公告票價（`trend/data/tesla_austin_fare.csv`） | 線 1a「每英里價格」頁營運商路徑 |
-| R2 | P／最需追蹤 | 德州無人 Robotaxi 車隊：Tesla、Waymo 的登記數，與看得到在跑的數量 | 德州監理機關名冊、社群追蹤、公司說法（`trend/data/texas_fleet.csv`） | 無 |
+| R2 | P／最需追蹤 | 德州無人 Robotaxi 車隊：Tesla、Waymo 的登記數，與社群累計辨識到的 Tesla 奧斯汀無人車數 | 德州監理機關名冊、社群追蹤、公司說法（`trend/data/texas_fleet.csv`） | 無 |
 | R3 | P／最需追蹤 | Waymo 加州每月完成趟數 | 線 1a「CPUC資料」頁；2026-09 見 `trend/data/cpuc_waymo_ca_monthly.csv` | 無 |
 | R4 | P／最重要 | 全球人形機器人年出貨 | 無（公司自揭數字只寫在圖說） | 線 2b 下游取數 SHIP_<年> |
 | R5 | A／最重要 | FSD 活躍數與營收的兩條路徑 | Tesla 股東信自揭（`trend/data/tesla_fsd_active.csv`） | 線 1b「FSD_逐年」頁 |
