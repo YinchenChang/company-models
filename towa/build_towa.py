@@ -16,6 +16,8 @@ import cycle_position as CP
 import fcff_dcf as FD   # v0.3（2026-11-05）：標準版 DCF（無槓桿自由現金流 FCFF＋WACC）共用模組（docs/plan/個股DCF標準規格.md）
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
+# v0.3.9（Gemini G-A01 第 08 批 OBS-B08-01）：情境 B 顆數係數說明文字改讀 um28_B／um29_B
+UMT = lambda t: '="' + t.replace('"', '""').replace("{28}", '"&TEXT(um28_B,"0.00")&"').replace("{29}", '"&TEXT(um29_B,"0.00")&"') + '"'
 KEY = PatternFill("solid", fgColor="FFF2CC"); FADE = PatternFill("solid", fgColor="E7E6E6")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -460,7 +462,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — TOWA 損益（¥B；FY2025 實績；FY2026 錨定公司全年指引；FY2027–FY2029 驅動推導；FY2030–FY2032 收斂法見底部）。頂端為摘要，下方為三情境各一個完整推導區塊"
 TITLES = {"A": "情境 A（順利）：上游 A（HBM 位元 A、顆數係數 A、設備市場 A）；AI 封膠市占不流失；增量營益率 +3pt",
-          "B": "情境 B（平平）：上游 B（2028 顆數 ×0.8、2029 ×0.85；設備市場 B 2028 見頂）；市占流失 3pt；增量營益率＝迴歸",
+          "B": UMT("情境 B（平平）：上游 B（2028 顆數 ×{28}、2029 ×{29}；設備市場 B 2028 見頂）；市占流失 3pt；增量營益率＝迴歸"),   # v0.3.9：係數改讀 um28_B／um29_B（原寫死 ×0.8／0.85）
           "C": "情境 C（不如預期）：上游 C（2028–29 顆數 ×0.6；設備市場 C 2027 見頂）；市占流失 8pt；增量營益率 −5pt"}
 PB = {}; r0 = 60
 for s in SC:
@@ -527,7 +529,7 @@ MF = "#,##0"; YRS6 = (2027, 2028, 2029, 2030, 2031, 2032)
 # 第 1–6 節先寫在第 60 列起（第 0 節要引用 P/E 範圍），第 0 節放最前面（第 4 列起）
 b1 = 60
 V.cell(b1, 1, "1. 10 年 P/E（年底）").font = BOLD
-hdr(V, b1 + 1, ["年底", "收盤價（分割調整後）", "來源2：株探 年足終值", "兩者差距", "當期 FY EPS（調整後）", "P/E 當期", "", "", "標記", "說明"])
+hdr(V, b1 + 1, ["年底", "收盤價（分割調整後）", "來源2：株探 年足終值", "兩者差距", "當期 FY EPS（調整後）", "P/E 當期", "P/E（去掉 2019；敏感度用）", "", "標記", "說明"])
 PX = {2016: (549.00, 548), 2017: (730.00, 729), 2018: (194.33, 194), 2019: (394.00, 393), 2020: (700.33, 700), 2021: (1081.67, 1081),
       2022: (563.33, 563), 2023: (2376.67, 2376), 2024: (1546.00, 1546), 2025: (2150.00, 2150)}
 p1 = b1 + 2
@@ -537,6 +539,8 @@ for i, y in enumerate(range(2016, 2026), p1):
     V.cell(i, 5, f"=Hist!J{i - p1 + 6}"); V.cell(i, 6, f"=B{i}/E{i}")
     for c, fm in (("B", "#,##0.00"), ("C", "#,##0"), ("D", "0.00%"), ("E", "#,##0.00"), ("F", "0.0")): V[f"{c}{i}"].number_format = fm
     V.cell(i, 9, "Verified")
+    if y != 2019:   # v0.3.9（A01-towa-01）：G 欄＝去掉 2019 年（極端值）的 P/E，供敏感度分位（取代聯集運算子）
+        V.cell(i, 7, f"=F{i}").number_format = "0.0"
     V.cell(i, 10, "來源1：Yahoo Finance 月線 12 月 Close（已依 2024 年分割調整）；來源2：株探 年足（取整）；EPS：Hist 頁" if y == 2016 else ("FY2019 EPS 僅 4.92（淨利 3.7 億），P/E 80 倍為極端值" if y == 2019 else ""))
 PE = f"F{p1}:F{p1 + 9}"
 q = p1 + 11
@@ -549,7 +553,7 @@ PCT_ROWS = (q + 1, q + 4)
 V.cell(q + 5, 1, "年數"); V[f"B{q + 5}"] = f"=COUNT({PE})"
 V.cell(q + 6, 1, "敏感度：去掉 2019 年（極端值）時 25／50／75 分位")
 for j, p in enumerate((0.25, 0.5, 0.75)):
-    V.cell(q + 6, 2 + j, f"=PERCENTILE(({'F%d:F%d' % (p1, p1 + 2)},{'F%d:F%d' % (p1 + 4, p1 + 9)}),{p})").number_format = "0.0"
+    V.cell(q + 6, 2 + j, f"=PERCENTILE(G{p1}:G{p1 + 9},{p})").number_format = "0.0"   # v0.3.9（A01-towa-01）：原聯集 (F..:F..,F..:F..) 經 LibreOffice 存成波浪號，Excel 無法開檔；改讀 G 欄輔助欄
 q += 8
 V.cell(q, 1, "3. FY2027 的循環位置（設備股共用規則；見頂年度讀設備市場模型，不在本模型另訂）").font = BOLD
 V.cell(q + 1, 1, CP.rule_text(PEAK)); CYCR = q + 1
@@ -1119,6 +1123,9 @@ import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme_note.txt"), encoding="utf-8").read().strip()
 print(P1120.apply(wb, _HERE, dict(ver="v0.3.8", old_ver="v0.3.7", tk="6315.T", old_date="2026-11-13", note=_N1120 + " ",
                                   sweep=(("2026-11-13 收盤", "2026-11-20 收盤"), ("日線收盤 2026-11-13", "日線收盤 2026-11-20")))))
+# v0.3.9（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-towa-01、OBS-B08-01、SUG-B08-02）——(1) Val 頁去掉 2019 年的 P/E 分位改讀 G 欄輔助欄，不再用聯集運算子（LibreOffice 存檔時改寫成波浪號，Microsoft Excel 無法開檔），數值不變；(2) PL 頁情境 B 標題的顆數係數改讀 um28_B／um29_B（原寫死 ×0.8／0.85）；(3) Sources 頁刪去過時的「第二季決算短信本輪未取得」。目標價與評等不變', short='Excel 開檔修正、情境 B 係數文字（Gemini G-A01 第 08 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "towa")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TOWA_ROWS"):
