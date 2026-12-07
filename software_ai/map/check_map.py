@@ -152,6 +152,22 @@ def main():
     html = html.replace(json.dumps(data, ensure_ascii=False), json.dumps({k: v for k, v in data.items() if k != "profiles"}, ensure_ascii=False))
     ok("profiles" not in json.loads(re.search(r"const D = (.*?);\nconst DASH", html, re.S).group(1)), "骨架檢查已排除公司檔案資料")
 
+    # ---- (2b) 頁面腳本語法（2026-12-07：模板曾把一行 CSS 誤放進 <script>，check_map 未擋、發布後頁面空白）----
+    node = shutil.which("node")
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", full_html, re.S)
+    if node:
+        bad_js = []
+        for i, js in enumerate(scripts):
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+                tf.write(js)
+            r = subprocess.run([node, "--check", tf.name], capture_output=True, text=True)
+            os.unlink(tf.name)
+            if r.returncode != 0:
+                bad_js.append((i, (r.stderr.strip().splitlines() or ["?"])[-1][:120]))
+        ok(not bad_js, f"頁面腳本語法正確（node --check，{len(scripts)} 段）" + (f"：{bad_js}" if bad_js else ""))
+    else:
+        ok(False, "頁面腳本語法檢查需要 node（找不到 node，不得略過）")
+
     # ---- (3) 外部網址與錯誤值 ----
     ok(not re.search(r"https?:|//[a-z0-9.-]+\.[a-z]{2,}", re.sub(r"<!--.*?-->", "", html), re.I), "網頁無外部網址（http／https／協定相對網址；公司檔案「來源」節除外）")
     ok(not re.search(r"<(script|link|img|iframe)[^>]+(src|href)=[\\]?[\"']?(https?:|//)", full_html, re.I), "無外部載入資源（含公司檔案）")
