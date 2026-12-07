@@ -145,7 +145,7 @@ for s, d in (("A", 0.02), ("B", 0.0), ("C", -0.02)):
     inp(f"fade_g{s}", f"情境 {s}：FY2032 營收年增", "%", None, f"=tp_g+({d})", None, "Derived", "＝tp_g＋情境差（A＋2pt、B 0、C −2pt）", "—")
 inp("opm_f", "營業利益率收斂係數（FY2032 目標＝FY2029 × 係數；C 取係數、B 取 (1＋係數) ÷ 2、A 不收斂）", "x", 0.75, 0.85, 0.95, "Assumed", "毛利率循環回落與同業競爭（Vertiv、台達電、Bloom 自製或第二供應商）", "—")
 for s, v in (("A", 0.30), ("B", 0.50), ("C", 0.20)):
-    inp(f"tp_w{s}", f"情境 {s} 權重", "%", None, v, None, "Assumed", "同 vrt、auras 慣例 0.3／0.5／0.2", "Andy 可改")
+    inp(f"tp_w{s}", f"情境 {s} 權重", "%", None, v, None, "Assumed", "同 vrt、auras 慣例 0.3／0.5／0.2", "可在 In 頁調整")
 inp("tp_w_dcf", "DCF 權重（Comparable 權重＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股 DCF 標準規格：DCF 與 Comparable 各半", "Sens：0.3／0.7")
 inp("fx", "匯率（新台幣 ÷ 美元；市場換算用；份額以同一匯率校準，匯率在營收預測上相互抵銷，故不列範圍）", "NT$/US$", None, 32, None, "Derived", "與奇鋐、雙鴻、台達電模型相同（avc／auras In 頁 fx）", "高力約 85% 外銷（MoneyDJ 百科 2025），2025 年新台幣升值壓抑毛利率（公司）")
 inp("px", "現價（2026-11-20 收盤）", "NT$", None, PX, None, "Verified", CLOSES, "12-04 收盤 1,305（較 11-20 +41.4%）；11-13 收盤 1,440；10 月盤中高點 1,800（理財周刊）")
