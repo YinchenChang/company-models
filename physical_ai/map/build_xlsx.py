@@ -12,7 +12,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "v0.7"
+VERSION = "v0.8"
 DATE = "20261207"
 OUT = os.path.join(HERE, "dist", f"{DATE}_實體AI地圖_資料_{VERSION}.xlsx")
 YEL = PatternFill("solid", fgColor="FFF2CC")
@@ -130,11 +130,13 @@ OWN = {"TSLA": ("tesla", "*Tesla個股模型_v*.xlsx"), "6324": ("harmonic_drive
 OWN.update({
     # 第五批（2026-12-07；大型集團以分部估值併回集團）
     "6758": ("sony", "*.xlsx"), "BIDU": ("baidu", "*.xlsx"), "1211": ("byd", "*.xlsx"), "005380": ("hyundai_motor", "*.xlsx"), "300750": ("catl", "*.xlsx"), "000333": ("midea", "*.xlsx"), "6902": ("denso", "*.xlsx"),
+    # 第六批（2026-12-07）
+    "1810": ("xiaomi", "*.xlsx"), "002475": ("luxshare", "*.xlsx"), "6752": ("panasonic", "*.xlsx"), "UBER": ("uber", "*.xlsx"),
 })
 SEGM = {"WAYMO": ("waymo", "*.xlsx"), "TSLA-RT": ("tesla_robotaxi", "*.xlsx")}
 # 跨圖：產業地位代號 → 算力地圖代號
 CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
-CCY_B5 = {"6758": "JPY", "BIDU": "USD", "1211": "HKD", "005380": "KRW", "300750": "CNY", "000333": "CNY", "6902": "JPY"}
+CCY_B5 = {"6758": "JPY", "BIDU": "USD", "1211": "HKD", "005380": "KRW", "300750": "CNY", "000333": "CNY", "6902": "JPY", "1810": "HKD", "002475": "CNY", "6752": "JPY", "UBER": "USD"}
 TP_PATS = [r"^目標價（DCF 與", r"^加權目標價"]
 GATE_PATS = [r"^入不敷出判定用"]
 CCY = {"TSLA": "USD", "6324": "JPY", "6268": "JPY", "2049": "TWD", "6954": "JPY", "6506": "JPY",

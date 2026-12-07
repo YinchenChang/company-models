@@ -1,0 +1,76 @@
+{
+ "company": "panasonic",
+ "ticker": "6752.T",
+ "model_sheet": "Q",
+ "official_segments": [
+  {
+   "name": "Smart Life",
+   "label": "Smart Life（生活家電） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1374.193,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "HVAC & CC",
+   "label": "HVAC & CC（空調與冷鏈） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1312.419,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "Electric Works",
+   "label": "Electric Works（電材與住宅設備） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1160.597,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "Connect",
+   "label": "Connect（航空、流程自動化與供應鏈軟體） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1380.312,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "Industry",
+   "label": "Industry（電子元件與 FA） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1167.268,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "Energy",
+   "label": "Energy（能源（電池）） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 984.245,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  },
+  {
+   "name": "Other",
+   "label": "Other（其他）營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1414.633,
+   "unit": "¥B",
+   "source": "公司 FY2026（本模型 FY2025）決算短信英文版（2026-05；FY2026 與 FY2025 損益、分部、現金流、2026-03-31 財務狀態表、股利）https://holdings.panasonic/content/dam/holdings/global/en/corporate/investors/pdf/2025_full/6752_2025_4q_news_release_e.pdf"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Energy",
+   "labels": [
+    "子列：實體 AI（車用電池）營收",
+    "子列：產業與民生電池（含資料中心儲能）營收"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）"
+ ],
+ "note": "官方報告分部六個（Smart Life、HVAC & CC、Electric Works、Connect、Industry、Energy）加 Other；Automotive 於 FY2024 底出售，FY2025 起不再是報告分部。Energy 之下的實體 AI 分部（車用電池）與產業與民生電池為命題拆分：產業與民生 FY2025 322、FY2026 預測 550 為公司說明資料數字（標籤「Data center (Industrial/Consumer)」），車用＝Energy − 產業與民生（Q 頁車用標「未揭露」）；PL 頁三情境另有「檢查：能源子列合計 − 能源分部」核對列。"
+}

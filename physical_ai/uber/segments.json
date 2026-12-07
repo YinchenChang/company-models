@@ -1,0 +1,45 @@
+{
+ "company": "uber",
+ "ticker": "UBER",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Mobility",
+   "label": "營收：Mobility（叫車）",
+   "period": "FY2025",
+   "value": 29670.0,
+   "unit": "$M",
+   "source": "公司 10-K FY2025（2026-02 提出；SEC EDGAR 0001543151-26-000015）https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm（分部資訊附註）"
+  },
+  {
+   "name": "Delivery",
+   "label": "營收：Delivery（外送）",
+   "period": "FY2025",
+   "value": 17248.0,
+   "unit": "$M",
+   "source": "公司 10-K FY2025（2026-02 提出；SEC EDGAR 0001543151-26-000015）https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm（分部資訊附註）"
+  },
+  {
+   "name": "Freight",
+   "label": "營收：Freight（貨運）",
+   "period": "FY2025",
+   "value": 5099.0,
+   "unit": "$M",
+   "source": "公司 10-K FY2025（2026-02 提出；SEC EDGAR 0001543151-26-000015）https://www.sec.gov/Archives/edgar/data/1543151/000154315126000015/uber-20251231.htm（分部資訊附註）"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Mobility",
+   "labels": [
+    "營收：Mobility 子列｜人類司機與其他（扣除被 Robotaxi 分走後）",
+    "營收：Mobility 子列｜經 Uber 平台的自駕趟次（命題模組）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：Mobility 子列合計 − Mobility"
+ ],
+ "note": "官方報告分部三個（Mobility、Delivery、Freight；10-K 分部資訊附註）；PL 頁三情境各有一組分部列與核對列。Mobility 之下兩個命題子列：人類司機與其他（扣除被 Robotaxi 分走後）、經 Uber 平台的自駕趟次（由線 1 Robotaxi 滲透率與平台占比推導）；歷史期子列未揭露。Q 頁另有歷史與前三季分部實績對帳。"
+}

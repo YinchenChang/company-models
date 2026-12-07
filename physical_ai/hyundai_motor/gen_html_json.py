@@ -98,7 +98,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
-        ["承重變數：車輛＋其他營業利益率（FY2028 起情境 B ", iv("indm28_B", "p1"), "）、本業同業倍數（", iv("pe_med", "n1"), " 倍，五家同業中位數）、車輛＋其他淨現金（", iv("nc_ind", "n0"),
+        ["承重變數：車輛＋其他營業利益率（FY2028 起情境 B ", iv("indm28_B", "p1"), "）、本業同業企業價值倍數（", iv("evx_med", "n1"), " 倍，兩家同業中位數，證據薄）、車輛＋其他淨現金（", iv("nc_ind", "n0"),
          " 十億韓元，公司揭露值未取得）、控股折價（", iv("hold_disc", "p0"), "）。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
@@ -129,7 +129,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[va(k), vv(k, "B", f)] for k, f in (("paips", "n0"), ("paish", "p1"), ("paiw", "p1"), ("pairng", "n0"), ("pairev", "p2"), ("indsh", "p1"), ("mul", "x1"), ("pe", "x1"), ("pe1", "x1"), ("pe0", "x1"), ("ncps", "n0"), ("pd2", "n2"), ("wk", ""))]},
     {"type": "table", "collapse": True, "summary": "展開：本業同業倍數、金融倍數與估值輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in
-              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("mot_own", "p0"),
+              (("pe_mob", "n2"), ("pe_den", "n2"), ("pe_toy", "n2"), ("pe_gm", "n2"), ("pe_ford", "n2"), ("pe_med", "n2"), ("ev_mob", "n2"), ("ev_den", "n2"), ("evx_med", "n2"), ("kia_px", "n0"), ("kia_sh", "n1"), ("kia_dps", "n0"), ("pefin_B", "n1"), ("rel_k", "n2"), ("nc_ind", "n0"), ("mi_v", "n0"), ("hold_disc", "p0"), ("bd_own", "p0"), ("mot_own", "p0"),
                ("sh_v", "n2"), ("sh_c", "n2"), ("pref_k", "n2"), ("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"))]}]}
 
 RV0 = find(RC, "反解目標")
@@ -202,7 +202,7 @@ drivers = {"id": "drivers", "title": "驅動因子：分部成長、分部利益
          ("mot_own", "p0"), ("pai_s2c", "n1"), ("pai_prem", "p1"), ("fx_usd", "n2"), ("pai_add", "n0")]),
     {"type": "h3", "text": "四、全公司（現金流、淨現金、折現、倍數）"},
     prm([("da_fy26", "n0"), ("capex_fy26", "n0"), ("fc_da", "p1"), ("cx_near", "p1"), ("cx_long", "p1"), ("fc_wc", "p0"), ("payout", "p1"), ("nc_ind", "n0"), ("hold_disc", "p0"), ("pref_k", "n2"),
-         ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("pe_med", "n2"), ("pefin_B", "n1")]),
+         ("crp", "p2"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("evx_med", "n2"), ("pefin_B", "n1")]),
     {"type": "table", "collapse": True, "summary": "展開：前三季實績、基期與固定輸入", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ("act_9m_rev", "act_9m_op", "act_9m_pbt", "act_9m_tax", "act_9m_nic", "act_9m_eqi", "q4b_rev", "q1_veh", "q1_fin", "q1_rev", "q1_finop",
                                                                      "eqi_q4", "mi_v", "sh_v", "sh_c", "rf", "dps_tgt")]

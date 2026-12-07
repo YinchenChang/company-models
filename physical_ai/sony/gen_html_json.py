@@ -47,9 +47,9 @@ YC = "CDEFGHIJKL"   # PL：C＝FY2023 … L＝FY2032
 def pl(k, s="B", c1="C", c2="L"): return f"@PL!{c1}{PR[s][k]}:{c2}{PR[s][k]}"
 
 VR = {k: find(V, t, exact=False) for k, t in dict(
-    m_gns="永續法 EV/NOPAT：遊戲", m_mus="永續法 EV/NOPAT：音樂", m_pic="永續法 EV/NOPAT：電影", m_ets="永續法 EV/NOPAT：娛樂科技", m_isso="同業前瞻 P/E（影像感測", m_oth="資本化倍數",
+    m_gns="永續法 EV/NOPAT：遊戲", m_mus="永續法 EV/NOPAT：音樂", m_pic="永續法 EV/NOPAT：電影", m_ets="永續法 EV/NOPAT：娛樂科技", m_isso="同業 EV/NOPAT（影像感測", m_oth="資本化倍數",
     v_gns="分部價值：Game", v_mus="分部價值：Music", v_pic="分部價值：Pictures", v_ets="分部價值：Entertainment", v_isso="分部價值：其他 I&SS", v_pai="分部價值：實體 AI 子列",
-    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋權益法投資", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
+    v_oth="分部價值：全部其他", sum="分部價值合計", disc="− 控股折價", nc="＋淨現金", inv="＋ SFG 16.40%", mi="− 非支配股東權益", eq="股權價值", tps="各情境目標價",
     tp="加權目標價（日圓）", pai_ps="實體 AI 子列每股價值", dcf="整家 DCF 每股價值", cons="市場共識目標價", px="現價（In 頁 px）", up="上檔空間", rt="估值評等（只看上檔空間）",
     gate="收支關卡：", rec="投資建議", dist="距最近級距邊界", bnd="翻轉目標價", pd2="期間：持有", wk="WACC／ke／g", pe="隱含前瞻 P/E", pe1="現價 ÷ 情境 B FY2027 EPS",
     pb="現價 ÷ 每股淨資產", pai1="實體 AI 子列占 FY2026", pai3="實體 AI 子列占 FY2030", pai2="實體 AI 子列占估值", paiw="實體 AI 子列價值由情境 C", tvb="實體 AI 子列 DCF 終值",
@@ -108,7 +108,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
         ["承重變數：遊戲、音樂等分部的永續法倍數（情境 B 遊戲 ", vv("m_gns", "C", "x1"), "、音樂 ", vv("m_mus", "C", "x1"), "）、控股折價（", iv("hold_disc", "p0"),
-         "）、其他影像感測業務的同業本益比中位數（", iv("pe_med", "x1"), "）與折現率（", f"@DCF!B{DK['wacc']}|p2", "）；實體 AI 子列不是承重項。"]]},
+         "）、其他影像感測業務的同業企業價值對稅後營業利益倍數中位數（", iv("evn_med", "x1"), "）與折現率（", f"@DCF!B{DK['wacc']}|p2", "）；實體 AI 子列不是承重項。"]]},
     {"type": "note", "collapse": True, "summary": "展開：命題回覆（依模型計算）", "parts": ["@README!A8", " ", "@README!A4"]},
     {"type": "h3", "text": "重點觀察"},
     {"type": "list", "ordered": True, "items": [
@@ -147,11 +147,11 @@ valuation = {"id": "valuation", "title": "估值（分部加總）", "blocks": [
      "rows": [[f"@DCF!A{find(D, DT[k], DPB, exact=False)}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("pvtv", "n1"), ("ev", "n1"), ("tgt", "n1"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：資產負債與股數輸入", "head": ["@In!B3", "@In!E3", "@In!G3"],
      "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n0"), ("cash_v", "n1"), ("debt_v", "n1"), ("lease_v", "n1"),
-                                                                ("inv_v", "n1"), ("sfg_v", "n1"), ("mi_v", "n1"), ("hold_disc", "p0"))]},
+                                                                ("sfg_v", "n1"), ("mi_v", "n1"), ("hold_disc", "p0"))]},
     {"type": "table", "caption": "倍數與多角化比重", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pb", "n2"), ("pai1", "p1"), ("pai3", "p1"), ("pai2", "p1"), ("paiw", "n0"), ("tvb", "p1"), ("wk", ""))]},
-    {"type": "table", "collapse": True, "summary": "展開：影像感測與相機同業前瞻本益比", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("pe_omni", "pe_sunny", "pe_largan", "pe_lgi", "pe_q1", "pe_med", "pe_q3", "pe_self")]},
+    {"type": "table", "collapse": True, "summary": "展開：影像感測與相機同業企業價值倍數與 Sony 現行本益比", "head": ["@In!B3", "@In!E3", "@In!G3", "@In!H3"],
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag", nourl("In", f"H{inr(k)}")] for k in ("evn_omni", "evn_sunny", "evn_largan", "evn_lgi", "evn_q1", "evn_med", "evn_q3", "pe_self")]},
     {"type": "table", "collapse": True, "summary": "展開：權重與目標價規則輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [[il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)}|{f}", f"@In!G{inr(k)}|tag"] for k, f in (("w_A", "p0"), ("w_B", "p0"), ("w_C", "p0"), ("rel_k", "n2"), ("t_tgt", "n2"))]}]}
 
@@ -212,7 +212,7 @@ drivers = {"id": "drivers", "title": "驅動因子：五個分部（實體 AI �
     {"type": "h3", "text": "三、音樂"},
     rng_tab("有敏感度區間的參數", (("musn_B", "p1"), ("musl_B", "p1"), ("mtgt_mus_B", "p1"), ("pg_mus_B", "p1"), ("ronic_mus", "p0"))),
     {"type": "h3", "text": "四、其他影像與感測（手機、相機用影像感測器）"},
-    rng_tab("有敏感度區間的參數", (("issn_B", "p1"), ("issl_B", "p1"), ("mtgt_iss_B", "p1"), ("pe_med", "n2"))),
+    rng_tab("有敏感度區間的參數", (("issn_B", "p1"), ("issl_B", "p1"), ("mtgt_iss_B", "p1"), ("evn_med", "n2"))),
     {"type": "h3", "text": "五、電影與娛樂科技"},
     rng_tab("有敏感度區間的參數", (("picn_B", "p1"), ("picl_B", "p1"), ("mtgt_pic_B", "p1"), ("pg_pic_B", "p1"), ("ronic_pic", "p0"), ("etsn_B", "p1"), ("etsl_B", "p1"), ("mtgt_ets_B", "p1"),
                                   ("pg_ets_B", "p1"), ("ronic_ets", "p0"))),

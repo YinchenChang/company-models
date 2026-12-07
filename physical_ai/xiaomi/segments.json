@@ -1,0 +1,48 @@
+{
+ "company": "小米集團 Xiaomi",
+ "ticker": "1810.HK",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Smartphone × AIoT（手機×AIoT）",
+   "label": "手機×AIoT 營收",
+   "period": "FY2025",
+   "value": 351217.2,
+   "unit": "RMB m",
+   "source": "公司公告：截至 2025 年 12 月 31 日止年度業績公告（港交所 2026-03-24）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400608.pdf"
+  },
+  {
+   "name": "Smart EV, AI and other new initiatives（智能電動汽車等創新業務）",
+   "label": "智能電動汽車等創新業務營收",
+   "period": "FY2025",
+   "value": 106069.5,
+   "unit": "RMB m",
+   "source": "公司公告：截至 2025 年 12 月 31 日止年度業績公告（港交所 2026-03-24）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0324/2026032400608.pdf"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Smartphone × AIoT（手機×AIoT）",
+   "labels": [
+    "手機營收",
+    "IoT 與生活消費產品營收",
+    "互聯網服務營收",
+    "其他相關業務營收"
+   ]
+  },
+  {
+   "parent": "Smart EV, AI and other new initiatives（智能電動汽車等創新業務）",
+   "labels": [
+    "智能電動汽車營收（命題模組 1）",
+    "AI 與其他新業務營收",
+    "人形機器人營收（命題模組 2）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：手機×AIoT 子列合計 − 手機×AIoT（應為 0）",
+  "檢查：創新業務子列合計 − 創新業務（應為 0）"
+ ],
+ "note": "手機×AIoT 四條子列為公司揭露口徑（歷史全有）。創新業務子列：汽車與新業務的拆分只有 Q2、Q3'26 揭露，FY2026 起依新業務比例推算；人形為命題子列（尚無營收）。"
+}
