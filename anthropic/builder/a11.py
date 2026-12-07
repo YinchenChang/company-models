@@ -125,11 +125,17 @@ def build(ctx):
         note="SRC_ANT_542、543")
     row("sh_rsu", "RSU（服務條件未滿 1,026.66M＋9-30 後新授 47.04M；全額）", "十億股", [f"=({S('pros_rsu_unvested')}+{S('pros_rsu_new')})/{m2b}"], fmt="0.0000", note="SRC_ANT_544、545")
     row("sh_vmo", "捐贈配對已歸屬義務 553.44M（val_vmo_switch；基準含）", "十億股", [f"={I('val_vmo_switch')}*{S('pros_vmo')}/{m2b}"], fmt="0.0000", note="SRC_ANT_546")
+    row("sh_roll", "Amazon 滾存可轉換票據 1,563.62M（val_roll_switch；基準含；深度價內視為已轉換，面額不列債務）", "十億股", [f"={I('val_roll_switch')}*{S('pros_rollover_shares')}/{m2b}"], fmt="0.0000",
+        note="SRC_ANT_637（S-1/A 第 25 頁 Rollover notes）；規格 3a 深度價內門檻見下列；帳面公允價值 110.873 只對照（SRC_ANT_638）")
+    row("sh_addl", "其他增發：收購增發 1.41M＋收購保留 1.59M＋9-30 後捐贈配對已發行 27.99M", "十億股", [f"=({S('pros_acq_issuances')}+{S('pros_acq_holdback')}+{S('pros_matching_issuance')})/{m2b}"], fmt="0.0000",
+        note="SRC_ANT_640–642（S-1/A 第 25 頁 Additional Adjustments）")
     row("sh_oa", "超額配售 123.75M（p_overallot_switch；基準 0）", "十億股", [f"={I('p_overallot_switch')}*{S('pros_overallot_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_524")
     row("shares", "評價股數合計", "十億股", [f"=SUM(C{P['sh_post']}:C{P['sh_oa']})"], fmt="0.0000", name="VAL_Shares", bold=True)
+    row("roll_itm", "對照：現價 ÷ Amazon 可轉債較高轉換價（≥ 3 倍＝深度價內）", "倍", [f"={c('px')}/{S('pros_amzn_conv_px_2024')}"], fmt="0.0",
+        note="SRC_ANT_639（2024 NPA 轉換價 5.0478；2023 NPA 為 2.0928）；只對照，不進股數合計")
     row("cash", "pro forma 現金與短投（9-30；依價格連動；已扣 RSU 代扣稅款）", "$B", [f"=FND_ProFormaCash"], note="Funding 第十六節 p_pfm；SRC_ANT_560")
     row("cash_oa", "＋超額配售淨額（p_overallot_switch；基準 0）", "$B", [f"={I('p_overallot_switch')}*Funding!$D${F.rows['p_oa']}"], note="Funding 第十六節 p_oa")
-    row("debt", "− 融資租賃負債（現值，表內；F-35）；循環額度已提領 0", "$B", [f"={S('pros_fin_lease_pv')}"], note="SRC_ANT_593（F-35 現值 1.674）；工作單 F4 的 1.95 為未折現額（SRC_ANT_566）")
+    row("debt", "− 融資租賃負債（現值，表內；F-35）；循環額度已提領 0；Amazon 滾存可轉換票據視為已轉換（股數已計），不列債務", "$B", [f"={S('pros_fin_lease_pv')}"], note="SRC_ANT_593（F-35 現值 1.674）；工作單 F4 的 1.95 為未折現額（SRC_ANT_566）")
     row("netcash", "淨現金＝現金 ＋ 超額配售 − 融資租賃", "$B", [f"={c('cash')}+{c('cash_oa')}-{c('debt')}"], name="VAL_NetCash", bold=True)
     sec("1b. WACC")
     row("emkt", "股權市值 E＝現價 × 評價股數", "$B", [f"={c('px')}*{c('shares')}"], fmt="#,##0.0")
