@@ -95,7 +95,7 @@ sec("A. 股價、股數、日期")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 81.31, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：81.31", "v0.6.3 為 2026-11-13 收盤 115.88；v0.6.2 為 2026-11-12 收盤 128.64（Q3 財報公布當日）；v0.5.3 現價 120.37")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px", "README、Val 與 tp_date 以本列組字（原則第 10 節第 26、41 條）")
 inp("cutoff", "資料截止日（Q3 6-K）", "日期", None, "=DATE(2026,11,12)", None, "Verified", PRQ3, "原則第 10 節第 41 條：三個日期分列")
-inp("built", "成品日", "日期", None, "=DATE(2026,12,6)", None, "Verified", "建置日", "—")
+inp("built", "成品日", "日期", None, "=DATE(2026,12,7)", None, "Verified", "建置日", "—")
 inp("sh_base", "普通股流通在外（2026-09-30；A 股＋B 股，不含庫藏）", "十億股", None, fv("q3.sh"), None, "Verified", PRQ3 + "：259,597,352＋33,305,053＝292,902,405 股（" + FACTS_F + " q3.sh）", "—")
 inp("pfw", "NVIDIA 預付認股權證股數（行使價 US$0.0001，視同已發行）", "十億股", None, 0.021065936, None, "Interested-party", Q2Q + "：21,065,936 股（2026-03-11 發行，總價款 2.0）；Q3 6-K 未見行使揭露", "公司基本 EPS 已計入；Q3 加權基本股數 298.0 百萬股 > 期末流通 292.9 百萬股即含此數")
 inp("sh_out", "評價股數基礎（流通＋預付認股權證）", "十億股", None, "=sh_base+pfw", None, "Derived", "sh_base＋pfw", "可轉債列為負債（淨負債），不計轉股；轉股風險見風險登錄")
@@ -920,7 +920,7 @@ PEERH = r
 hdr(V, r, ["同業", "代號", "EV（US$B）", "NTM EV/EBITDA", "估值日", "口徑與來源", "NTM EBITDA 率", "淨負債 ÷ NTM EBITDA", "資本支出 ÷ 營收", "營收成長（下一年）"]); r += 1
 P0 = r
 for nm, tk, ev, eb, src, mg, nd, cx_, gr in (
-        ("CoreWeave", "CRWV", "pc_px*pc_sh+IF(peer_nd_mode=1,pc_ndf,pc_nd)", "pc_eb", "US GAAP；共識為 2026-09-25 MarketScreener（CoreWeave 財報前；財報後共識未取得）；淨負債 2026-09-30 申報（借款＋融資租賃 − 現金）", "=pc_eb/pc_rev", "=IF(peer_nd_mode=1,pc_ndf,pc_nd)/pc_eb", "=pc_cx/pc_rev", "=28.857/16.656-1"),
+        ("CoreWeave", "CRWV", "pc_px*pc_sh+IF(peer_nd_mode=1,pc_ndf,pc_nd)", "pc_eb", "US GAAP；共識為 2026-09-25 MarketScreener（CoreWeave 財報前；財報後共識未取得）；淨負債 2026-09-30 申報（借款本金＋融資租賃 − 現金 − 非營業投資；v0.6.6）", "=pc_eb/pc_rev", "=IF(peer_nd_mode=1,pc_ndf,pc_nd)/pc_eb", "=pc_cx/pc_rev", "=28.857/16.656-1"),
         ("Oracle（混合業務）", "ORCL", "po_px*po_sh+IF(peer_nd_mode=1,po_ndf,po_nd)", "po_eb", "US GAAP；MarketScreener 共識（擷取 2026-11-13）；SaaS 與授權占多數", "=po_eb/po_rev", "=IF(peer_nd_mode=1,po_ndf,po_nd)/po_eb", "=po_cx/po_rev", "=74.148/52.09-1"),
         ("IREN", "IREN", "ir_px*ir_sh+IF(peer_nd_mode=1,ir_ndf,ir_nd)", "ir_eb", "US GAAP（10-K）；MarketScreener 共識（擷取 2026-11-13）；淨負債為 2026-09-30 申報口徑：借款含融資租賃 10.208 − 現金 3.522＝6.686（受限現金 2.256 不扣，與 CoreWeave 一致；公司自算 4.430 有扣受限現金）", None, "=IF(peer_nd_mode=1,ir_ndf,ir_nd)/ir_eb", "未取得", "=5.123/1.395-1")):
     V.cell(r, 1, nm); V.cell(r, 2, tk)

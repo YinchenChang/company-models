@@ -12575,7 +12575,7 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 35.3973369127594,
+   "value": 31.360595058859,
    "cell": "Val!C64",
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
@@ -12585,7 +12585,7 @@
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
   "tp_comp": {
-   "value": 70.7946738255188,
+   "value": 62.721190117718,
    "cell": "Val!C63",
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
@@ -12595,17 +12595,17 @@
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
   "up": {
-   "value": -0.10409170051229,
+   "value": -0.206261830957758,
    "cell": "Val!C66",
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
   "up_comp": {
-   "value": 0.79181659897542,
+   "value": 0.587476338084484,
    "cell": "Val!C67",
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
   "tp_comp_adj": {
-   "value": 70.7946738255188,
+   "value": 62.721190117718,
    "cell": "Val!C62",
    "file": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
   },
@@ -12723,7 +12723,7 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 10.3866910876657,
+   "value": 10.2458317552661,
    "cell": "Val!C82",
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
@@ -12733,7 +12733,7 @@
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
   "tp_comp": {
-   "value": 20.7733821753314,
+   "value": 20.4916635105323,
    "cell": "Val!C81",
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
@@ -12743,17 +12743,17 @@
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
   "up": {
-   "value": 0.635699383884358,
+   "value": 0.613516811852937,
    "cell": "Val!C84",
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
   "up_comp": {
-   "value": 2.27139876776872,
+   "value": 2.22703362370587,
    "cell": "Val!C85",
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
   "tp_comp_adj": {
-   "value": 20.7733821753314,
+   "value": 20.4916635105323,
    "cell": "Val!C80",
    "file": "whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx"
   },
