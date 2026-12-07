@@ -1,4 +1,10 @@
-# ajinomoto/ — 味之素（Ajinomoto，2802.T）收支與估值模型 v0.3.9
+# ajinomoto/ — 味之素（Ajinomoto，2802.T）收支與估值模型 v0.3.10
+
+## v0.3.10（2026-12-07）：上游 Ibiden v0.5.10 改值連動（只影響對照列；目標價不變）
+
+- **上游 Ibiden v0.5.10 改值連動：** Ibiden FY2026 電子事業營收預測 390 → 385 十億日圓（Andy 2026-12-07 14:19 核可；見 `ibiden/README.md` v0.5.10）。Units 頁 Ibiden 每顆 NVIDIA 加速器載板金額與 AI 載板營收參考列（Units!C16:F18；FY2026 223.92 → 221.05 美元）與 Recon 第 17 列隨之變動；這些列只作對照，不進目標價。本模型讀的 Ibiden `g_asp`、`pp_*` 與欣興 `v_ot` 不變（欣興成品同批改 v0.4.9，只有出處檔名改）。
+- **結果（2026-12-04 收盤 ¥4,344）：** 加權目標價 ¥3,301.53（不變；DCF ¥2,659.33、Comparable ¥3,340.15），上檔空間 −24.0%，投資建議 中立（不變）；另一側讀數 ¥3,196.78（放空，不變）。
+- 實作：`build_ajinomoto.py`（`tools/ver_note.py` 版本文字）、`gen_html_json.py` 版本斷言；`tools/coord/alt_run.py ajinomoto` 重跑（值不變）；無敏感度快照程式（目標價不變）。成品 `dist/20261207_味之素個股模型_v0.3.10.xlsx`／`.html`；v0.3.9 舊檔 `git rm`。
 
 ## v0.3.9（2026-12-07）：情境 B 係數文字改讀現行值；上游 Ibiden v0.5.9（Gemini G-A01 第 09 批）
 
