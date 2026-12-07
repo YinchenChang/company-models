@@ -1,0 +1,62 @@
+{
+ "model": "claude-sonnet-5-5",
+ "budget_usd": 4.0,
+ "companies": [
+  {
+   "folder": "sony",
+   "name": "Sony 索尼（6758.T）",
+   "yahoo": "6758.T",
+   "line": "線 6 共用零組件（lines/components），6B 影像感測",
+   "profile": "6758",
+   "method": "第 2 節：分部估值併回集團"
+  },
+  {
+   "folder": "baidu",
+   "name": "百度 Baidu（BIDU，NASDAQ ADR；港股 9888.HK）",
+   "yahoo": "BIDU",
+   "line": "線 1 Robotaxi（lines/robotaxi）",
+   "profile": "BIDU",
+   "method": "第 2 節：分部估值併回集團"
+  },
+  {
+   "folder": "byd",
+   "name": "比亞迪 BYD（1211.HK）",
+   "yahoo": "1211.HK",
+   "line": "線 2 智慧車（lines/smart_car）",
+   "profile": "1211",
+   "method": "第 3 節：整家公司"
+  },
+  {
+   "folder": "hyundai_motor",
+   "name": "現代汽車 Hyundai Motor（005380.KS）",
+   "yahoo": "005380.KS",
+   "line": "線 4 人形機器人（lines/humanoid）（Boston Dynamics）；Motional 另讀線 1 Robotaxi（lines/robotaxi）",
+   "profile": "005380",
+   "method": "第 2 節：分部估值併回集團"
+  },
+  {
+   "folder": "catl",
+   "name": "寧德時代 CATL（300750.SZ）",
+   "yahoo": "300750.SZ",
+   "line": "線 6 共用零組件（lines/components），電池",
+   "profile": "300750",
+   "method": "第 3 節：整家公司"
+  },
+  {
+   "folder": "midea",
+   "name": "美的集團 Midea（000333.SZ）",
+   "yahoo": "000333.SZ",
+   "line": "線 3 工業機器人（lines/industrial_robot）（KUKA）",
+   "profile": "000333",
+   "method": "第 2 節：分部估值併回集團"
+  },
+  {
+   "folder": "denso",
+   "name": "Denso 電裝（6902.T）",
+   "yahoo": "6902.T",
+   "line": "線 2 智慧車（lines/smart_car），ADAS Tier 1",
+   "profile": "6902",
+   "method": "第 3 節：整家公司"
+  }
+ ]
+}
