@@ -28,6 +28,8 @@ T = lambda s: ("t", s)
 def lab(ws, prefix, start=1, col=1, exact=False, end=None):
     for r in range(start, (end or ws.max_row) + 1):
         v = ws.cell(r, col).value
+        if isinstance(v, str) and v.startswith('="'):   # 文字公式標籤（v0.2.9／v0.4.8 起情境 B 說明讀 um28_B）：比對公式開頭的字串常數
+            v = v[2:]
         if isinstance(v, str) and ((v.strip() == prefix) if exact else v.strip().startswith(prefix)):
             return r
     raise KeyError((ws.title, prefix))
@@ -35,7 +37,7 @@ def lab(ws, prefix, start=1, col=1, exact=False, end=None):
 
 def blockB(P):
     """PL 頁情境 B 推導區塊的標題列（A 欄以「情境 B」開頭、下一列為「項目」）。"""
-    return next(r for r in range(1, P.max_row) if str(P.cell(r, 1).value or "").startswith("情境 B") and P.cell(r + 1, 1).value == "項目")
+    return next(r for r in range(1, P.max_row) if str(P.cell(r, 1).value or "").lstrip('="').startswith("情境 B") and P.cell(r + 1, 1).value == "項目")
 
 
 def dn(wb, name, ref):

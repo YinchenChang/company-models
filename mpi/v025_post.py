@@ -40,13 +40,14 @@ def hist_mpi(wb):
     for j, h in enumerate(["鍵", "項目", "FY2023", "FY2024", "FY2025", "標記", "來源"], 1):
         c = H.cell(3, j, h); c.font = BOLD; c.fill = HDR
     rows = [
-        ("rev", "營收", 8.147, 10.172, "=a25_rev", "Verified", "FY2023 8,147、FY2024 10,172（NT$M；stockanalysis）；FY2025＝Q 頁 13.377（公司，+31.5%；stockanalysis 13,371）"),
-        ("gp", "毛利", None, None, "=a25_gp", "Interested-party", "FY2025＝Q 頁營收 × 毛利率 57.4%（高盛，財訊 2026-10-12；公司全年毛利未取得）"),
-        ("pti", "稅前利益", "=8.147*0.1942", "=10.172*0.2747", "=13.371*0.2875", "Derived", "營收 × 稅前淨利率（stockanalysis：19.42%、27.47%、28.75%）"),
-        ("ni", "稅後淨利（歸屬母公司）", 1.312, 2.301, "=a25_ni", "Verified", "FY2023 1,312、FY2024 2,301（NT$M；stockanalysis）；FY2025＝Q 頁 3.18（富果法說摘要；stockanalysis 3,177）"),
-        ("tax", "所得稅（＝稅前 − 淨利；無非控制權益）", "=C{pti}-C{ni}", "=D{pti}-D{ni}", "=E{pti}-E{ni}", "Derived", "公司無非控制權益（stockanalysis 資產負債表）；所得稅直接數字未取得"),
+        ("rev", "營收", 8.147, 10.171861, "=a25_rev", "Verified", "FY2023 8,147（NT$M；stockanalysis）；FY2024 10,171,861、FY2025 13,371,181 千元（旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表；FY2025＝Q 頁）"),
+        ("gp", "毛利", None, 5.56097, "=a25_gp", "Verified", "FY2024 5,560,970、FY2025 7,427,809 千元（旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表；v0.2.9 起更正，原 FY2025 用高盛毛利率 57.4% 推估、FY2024 寫未取得；Gemini G-A01 第 07 批 A01-mpi-02）"),
+        ("pti", "稅前利益", "=8.147*0.1942", 2.794716, 3.844268, "Verified", "FY2023＝營收 × 稅前淨利率 19.42%（stockanalysis；Derived）；FY2024 2,794,716、FY2025 3,844,268 千元（旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表，繼續營業單位稅前淨利）"),
+        ("ni", "稅後淨利（歸屬母公司）", 1.312, 2.301359, "=a25_ni", "Verified", "FY2023 1,312（NT$M；stockanalysis）；FY2024 2,301,359、FY2025 3,176,648 千元（旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表；FY2025＝Q 頁）"),
+        ("tax", "所得稅（＝稅前 − 淨利；含停業單位損益與非控制權益）", "=C{pti}-C{ni}", "=D{pti}-D{ni}", "=E{pti}-E{ni}", "Derived", "旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表：所得稅費用 FY2024 490,471、FY2025 665,738 千元；另停業單位損益 −4,358／−3,138、非控制權益 −1,472／−1,256 千元併入本列（差 0.002 以內），使淨利核對成立"),
         ("sh", "EPS 換算股數（百萬股）", None, None, "=a25_sh", "Derived", "FY2025＝淨利 ÷ 公司揭露 EPS（Q 頁）"),
-        ("eps", "EPS（公司公告，NT$）", None, None, "=Q!B18", "Verified", "FY2025 33.49（Q 頁「公司揭露 EPS」，富果法說摘要）"),
+        ("eps", "EPS（公司公告，NT$）", None, 24.42, "=Q!B18", "Verified", "FY2024 24.42、FY2025 33.49（基本；旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表；稀釋 24.35／33.44）"),
+        ("oi", "營業利益", None, 2.482672, "=Q!B13", "Verified", "FY2024 2,482,672、FY2025 3,774,540 千元（旺矽 114 年度合併財務報告（日正，會計師查核）合併綜合損益表；FY2025＝Q 頁）"),
     ]
     R = {}
     r = 4
@@ -125,18 +126,19 @@ def pl_mpi(wb, CR):
     ext = lambda key: [f"=PL!H{B[key]}", f"=PL!I{B[key]}"]
     h3 = lambda k: [f"=h_is_{k}_23", f"=h_is_{k}_24", f"=h_is_{k}_25"]
     h1 = lambda k: [None, None, f"=h_is_{k}_25"]
+    h2 = lambda k: [None, f"=h_is_{k}_24", f"=h_is_{k}_25"]   # v0.2.9：FY2024 取 114 年度查核財報
     FC = "FGHIJK"
     row("rev", "營收", "NT$B", h3("rev") + eng("rev") + ext("rev"), M)
     row("yoy", "營收年增率（YoY）", "%", [None] + [f"={c}{L['rev']}/{p}{L['rev']}-1" for p, c in zip(COLS, COLS[1:])], PCT, "FY2023A 的基期 FY2022 未取得")
     r_c = r
     row("cogs", "營業成本（COGS）", "NT$B", [None, None] + [f"={c}{L['rev']}-{c}{r_c + 1}" for c in "EFGHI"] + [f"=J{L['rev']}*(1-$I{r_c + 2})", f"=K{L['rev']}*(1-$I{r_c + 2})"], M,
         "FY2025A–FY2029E＝營收 − 毛利；FY2030E–FY2031E＝營收 ×（1 − FY2029E 毛利率）")
-    row("gp", "毛利", "NT$B", h1("gp") + eng("gp") + [f"=J{L['rev']}-J{L['cogs']}", f"=K{L['rev']}-K{L['cogs']}"], M, "FY2025A 毛利率為券商數字（Interested-party），公司全年毛利未取得")
+    row("gp", "毛利", "NT$B", h2("gp") + eng("gp") + [f"=J{L['rev']}-J{L['cogs']}", f"=K{L['rev']}-K{L['cogs']}"], M, "FY2024A、FY2025A 取 114 年度查核財報")
     row("gm", "毛利率", "%", [None, None] + [f"={c}{L['gp']}/{c}{L['rev']}" for c in "EFGHIJK"], PCT, "FY2030E–FY2031E＝FY2029E（沿用）")
-    row("opx", "營業費用（研發＋銷管）", "NT$B", [None, None, None] + eng("opx") + [None] * 2, M,
-        "FY2025A 未取得；FY2030E–FY2031E＝毛利 − 營業利益（殘差，不是假設；隱含費用率見表末揭露列）")
-    row("oi", "營業利益", "NT$B", [None, None, None] + eng("oi") + [f"=DCF!F{d_ebit}", f"=DCF!G{d_ebit}"], M, "FY2025A 未取得；FY2030E–FY2031E 取 DCF 頁情境 B 的營業利益（由淨利 ÷ 淨利對營業利益比率還原；不改）")
-    row("opm", "營業利益率", "%", [None, None, None] + [f"={c}{L['oi']}/{c}{L['rev']}" for c in FC], PCT)
+    row("opx", "營業費用（研發＋銷管）", "NT$B", [None, "=h_is_gp_24-h_is_oi_24", "=h_is_gp_25-h_is_oi_25"] + eng("opx") + [None] * 2, M,
+        "FY2024A、FY2025A＝毛利 − 營業利益（查核財報）；FY2030E–FY2031E＝毛利 − 營業利益（殘差，不是假設；隱含費用率見表末揭露列）")
+    row("oi", "營業利益", "NT$B", h2("oi") + eng("oi") + [f"=DCF!F{d_ebit}", f"=DCF!G{d_ebit}"], M, "FY2024A、FY2025A 取查核財報；FY2030E–FY2031E 取 DCF 頁情境 B 的營業利益（由淨利 ÷ 淨利對營業利益比率還原；不改）")
+    row("opm", "營業利益率", "%", [None] + [f"={c}{L['oi']}/{c}{L['rev']}" for c in "DE" + FC], PCT)
     r_o = r
     row("oth", "其他收入（淨額，營業外收益）", "NT$B", [None, None, None] + [f"={c}{r_o + 1}-{c}{L['oi']}" for c in FC], M, "FY2026E 起＝稅前利益 − 營業利益（展示用還原）")
     row("pti", "稅前利益", "NT$B", h3("pti") + [f"={c}{r_o + 4}/(1-tax_w)" for c in FC], M, "歷史＝營收 × 稅前淨利率（資料商）；FY2026E 起＝稅後淨利 ÷（1 − 有效稅率）（展示用還原）")
@@ -146,7 +148,7 @@ def pl_mpi(wb, CR):
     assert L["ni"] == r_o + 4
     row("nm", "淨利率", "%", [f"={c}{L['ni']}/{c}{L['rev']}" for c in COLS], PCT)
     row("sh", "股數", "百萬股", h1("sh") + eng("sh") + ext("sh"), "#,##0.00")
-    row("eps", "EPS（基本，公司公告）", "NT$", h1("eps") + eng("eps") + ext("eps"), "0.00", C["eps_note"])
+    row("eps", "EPS（基本，公司公告）", "NT$", h2("eps") + eng("eps") + ext("eps"), "0.00", C["eps_note"])
     P.cell(r, 1, "比率").font = BOLD; r_ratio = r; r += 1
     row("r_yoy", "營收年增率", "%", [None] + [f"={c}{L['yoy']}" for c in COLS[1:]], PCT)
     row("r_gm", "毛利率", "%", [None, None] + [f"={c}{L['gm']}" for c in "EFGHIJK"], PCT)

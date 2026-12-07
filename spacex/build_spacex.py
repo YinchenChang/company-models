@@ -32,7 +32,7 @@ F.update({it["id"]: it for it in FD2["items"]})
 STAGE = int(os.environ.get("SPCX_STAGE", "99"))   # 歸因瀑布：1 讀法 2 加回小修、2 融資租賃重扣小修、3 G5 原文、4 G1 Q4 資本支出、5 G1 年底 GW、6 G3 pace（9M 占比）、7 pace 改用 Q4 拆法（二修）、8 v0.2.1 pace 季速改 ÷(1 − fin_sh)、9 v0.2.1 pace 分母改 FY2027 世代組合（預設全部）
 G2C = os.path.join(HERE, "data", "g2cal_v021_20261030.json")   # v0.2.1 重解（pace 改變 FY2027 營收）
 G2CAL = json.load(open(G2C, encoding="utf-8")) if (os.path.exists(G2C) and not os.environ.get("SPCX_NO_G2CAL")) else None   # G2 校準 k0（g2cal_v02.py 解出；只用於 Sens）
-VER = "v0.2.12"
+VER = "v0.2.13"
 # v0.2.6（驗收報告 2026-11-09 採用項）：build_id＝版本＋建置輸入雜湊（建置腳本與 data/ 下非敏感度 json），README、Sens、HTML 三處相同（A1）
 import hashlib
 def _build_id():
@@ -175,6 +175,9 @@ inp("slb_0", "其中：Valor 失敗售後租回債務（2026-09-30）", "US$B", 
     "10-Q 附註 9、附註 17：直接寫明為 Valor Transactions（失敗售後租回；審查第 1 條），流動 2.181、非流動 10.716（原文合計列，單一事實總帳值 debt.failedSLB.total.20260930）", "關係人（董事 Antonio Gracias）；利息 2026Q3 0.351")
 inp("fin_lease", "融資租賃負債（2026-09-30）", "US$B", None, fb("debt.finLease.principal.20260930"), None, "Verified", fs("debt.finLease.principal.20260930"), "計入 WACC 負債與淨負債")
 inp("btc", "數位資產（比特幣 18,712 枚，2026-09-30 帳面）", "US$B", None, fb("bs.digital.20260930"), None, "Verified", fs("bs.digital.20260930"), "評價時加入（類現金持有）")
+inp("inv_nop", "非營業投資（2026-09-30：長期債券 0.297＋未合併關聯企業權益法投資 0.653）", "US$B", None, fb("inv.nonOp.20260930"), None, "Verified",
+    "10-Q 附註 7（Other assets 內 Long-term government securities 283＋corporate debt securities 14，公允價值）、附註 8（equity method investments 653，含 The Boring Company 公允價值選擇權）；事實總帳 inv.nonOp.20260930",
+    "v0.2.13（Gemini G-A01 第 20 批 A01-spacex-01）：個股 DCF 標準規格 v1.1.3 第 3a 節非營業權益投資計入；權益法投資非上市，帳面不等於可變現價值；受限現金不計")
 inp("legal", "訴訟準備（類債）", "US$B", None, fb("legal.accrual"), None, "Verified", fs("legal.accrual"))
 
 sec("B. 折現率與目標價規則")
@@ -404,7 +407,10 @@ inp("tax", "有效稅率（明確期 Q4 26–FY2032）", "%", 0.05, 0.12, 0.21, 
 inp("tax_tv", "終值期稅率（FY2033 起）", "%", 0.12, 0.21, None, "Assumed", "10-30 chat 端定：淨營業虧損用完後回到美國聯邦法定 21%", "Sens 低＝12% 永續（舊口徑）", judg=True)
 inp("r_cash", "現金收益率", "%", None, round(fb("is.intInc.2026q3") * 4 / ((fb("bs.cash.20260630") + fb("bs.mktSec.20260630") + fb("bs.cash.20260930") + fb("bs.mktSec.20260930")) / 2), 4), None, "Derived",
     "2026Q3 利息收入 0.873 × 4 ÷ 平均現金與有價證券（6-30 100.0、9-30 89.9）")
-inp("r_debt", "債務利率（含失敗售後租回）", "%", None, round(-fb("is.intExp.2026q3") * 4 / fb("debt.totalDebt.principal.20260930"), 4), None, "Derived", "2026Q3 利息費用 0.675 × 4 ÷ 債務本金 38.0")
+inp("r_debt", "債務利率（含失敗售後租回；新債沿用）", "%", None, round(-fb("is.intExp.2026q3") * 4 / fb("debt.totalDebt.principal.20260930"), 4), 0.0828, "Derived",
+    "2026Q3 利息費用 0.675 × 4 ÷ 債務本金 38.0；高值 8.28%＝Apollo GPU 設備主融資租賃加權利率（8-K 2026-12-04，Item 2.03）",
+    "Apollo GPU 融資租賃：8-K 2026-10-26（10-24 簽約束性承諾書，本金合計約 40、租期 5–5.25 年、2027H1 起租）→ 8-K 2026-12-04（12-01 正式簽約：設備購價上限約 51.3、其中融資本金約 43.6、期初租金 15% 約 7.7、加權利率約 8.28%、租期約 5 年）。"
+    "本模型 SI 資本支出由 CF 頁現金與新債支應，未單獨建這筆租賃；基準新債利率維持實績 7.10%，Sens 高值改 8.28%（v0.2.13，Gemini G-A01 第 20 批 A01-spacex-02）")
 inp("dil", "股數年稀釋（股權報酬）", "%", 0.0, 0.01, 0.02, "Assumed", "同 Alphabet 模板每年 1%")
 inp("wc_k", "營運資金變動 ÷ 營收增量（流入）", "%", 0.0, round(sum(fv(f"cf.wc.{k}.9m2026") for k in ("ar", "inv", "prepaid", "ap", "dr", "oth")) / (fv("seg.total.rev.9m2026") - fv("seg.total.rev.9m2025")), 4), 0.1, "Derived",
     "9M26 營運資金六列合計 0.375 ÷ 營收增量 13.369（遞延收入 +4.9 被應收、存貨抵銷）")
@@ -1265,7 +1271,7 @@ vput("ev2", "企業價值 EV（讀法 2：自用 AI 價值中性）", S3(lambda 
 vput("ev", "企業價值 EV（主值，依 internal_ai_reading）", S3(lambda s: f"=IF(internal_ai_reading=2,{X3(s)}{VR_['ev2']},{X3(s)}{VR_['ev1']})"), bold=True)
 vput("tvsh", "  其中：終值占 EV（主值）", S3(lambda s: f"=({X3(s)}{VR_['pvtv']}+(internal_ai_reading=2)*{X3(s)}{VR_['pvstv']})/{X3(s)}{VR_['ev']}"), "0.0%")
 vput("nc0", "＋淨現金（評價日：現金＋有價證券 − 債務本金 − 融資租賃）", ["=cash_0-debt_0-fin_lease"] * 3)
-vput("hold", "＋數位資產（比特幣帳面）", ["=btc"] * 3)
+vput("hold", "＋數位資產（比特幣帳面）＋非營業投資（長期債券、權益法投資）", ["=btc+inv_nop"] * 3)
 vput("dl", "− 類債（訴訟準備）", ["=legal"] * 3, note="EchoStar 頻譜：未來付款與取得的頻譜按成本相抵（價值中性），DCF 兩邊都不計")
 vput("shv", "股數（評價日 A＋B＋RSU 與選擇權庫藏股法淨股數；dil_x＝1 時改為四項全額）", ["=sh_out+dil_inc*dil_base+dil_x*(dil_perf+dil_opt+dil_rsu+dil_echo-dil_inc*dil_base)"] * 3, "0.000")
 BR = lambda ev: (lambda s: "=MAX(0,({0}{1}+{0}{2}+{0}{3}-{0}{4})/{0}{5}*(1+ke)^t_tgt)".format(X3(s), VR_[ev], VR_["nc0"], VR_["hold"], VR_["dl"], VR_["shv"]))
@@ -1281,7 +1287,7 @@ V.cell(r, 1, "0.2 分部加總（SOTP；目標時點 NTM 分部調整後 EBITDA 
 hdr(V, r, ["同業組／倍數", "倍數", "家數", "", "說明"]); r += 1
 ck = [f"pm_conn_{p_['ticker'].lower()}" for p_ in PCN["peers"]]
 sk = [f"pm_si_{p_['ticker'].lower()}" for p_ in PSI["peers"]]
-vput("mult_conn", "Connectivity：衛星與電信同業 EV／NTM EBITDA 中位數（2026-11-20；分離淨負債換價） × mult_cn_adj × mult_cn_pm", ["=MEDIAN(" + ",".join(ck) + ")*mult_cn_adj*mult_cn_pm", len(ck)], ["0.00", "0"], note="data/peers_connectivity_20261113.json（2026-11-20 收盤，NTM；v0.2.10 為 20261113.json、v0.2.9 為 20261106.json）：" + "、".join(k.split("_")[-1].upper() for k in ck))
+vput("mult_conn", "Connectivity：衛星與電信同業 EV／NTM EBITDA 中位數（2026-11-20；分離淨負債換價） × mult_cn_adj × mult_cn_pm", ["=MEDIAN(" + ",".join(ck) + ")*mult_cn_adj*mult_cn_pm", len(ck)], ["0.00", "0"], note="data/peers_connectivity_20261120.json（2026-11-20 收盤，NTM；v0.2.10 為 20261113.json、v0.2.9 為 20261106.json）：" + "、".join(k.split("_")[-1].upper() for k in ck))
 dn("mult_conn", f"Val!$B${VR_['mult_conn']}")
 vput("mult_si", "讀法 1 自用 AI 營運成本扣除倍數：AI 基礎設施／雲同業中位數 × mult_si_adj", ["=MEDIAN(" + ",".join(sk) + ")*mult_si_adj", len(sk)], ["0.00", "0"],
      note="data/peers_si_20261120.json：CRWV、NBIS、ORCL 皆 EV／NTM EBITDA（2026-11-20；分離淨負債換價，W3-7；v0.2.7 統一口徑）")
@@ -1338,7 +1344,7 @@ if STAGE >= 2:   # v0.2 小修 (b)：Q4 26–FY2027 已付融資租賃本金已�
          note="v0.2 小修：v0.1 扣全額 fin_lease，與 CF 已付本金重複（約 0.37）")
 else:
     vput("snc", "＋淨現金（FY2027 年底，CF 頁；減融資租賃）", S3(lambda s: f"=CF!H{CR[s]['nc']}-fin_lease"))
-vput("shold", "＋數位資產＋EchoStar 頻譜（按 Q4 26–FY2027 已付成本）", ["=btc+spec_2h+spec_27"] * 3, note="頻譜付款已自淨現金扣除，資產按成本加回（價值中性）")
+vput("shold", "＋數位資產＋非營業投資＋EchoStar 頻譜（按 Q4 26–FY2027 已付成本）", ["=btc+inv_nop+spec_2h+spec_27"] * 3, note="頻譜付款已自淨現金扣除，資產按成本加回（價值中性）")
 vput("sdl", "− 類債", ["=legal"] * 3)
 vput("ssh", "股數（FY2027 年底＋RSU 與選擇權庫藏股法淨股數〔含收購授予部分〕；dil_x＝1 時改為四項全額）", S3(lambda s: f"=PL!H{PR_[s]['she']}+dil_inc*(dil_base+dil_cur_net)+dil_x*(dil_perf+dil_opt+dil_rsu+dil_echo-dil_inc*(dil_base+dil_cur_net))"), "0.000")
 SB2 = lambda ev: (lambda s: "=MAX(0,({0}{1}+{0}{2}+{0}{3}-{0}{4})/{0}{5})".format(X3(s), VR_[ev], VR_["snc"], VR_["shold"], VR_["sdl"], VR_["ssh"]))
@@ -1634,6 +1640,7 @@ SENS_CASES = [
     ("wc_k", "營運資金 ÷ 營收增量", "lo", "hi", "2.8% → 0／10%"),
     ("evs_space", "Space EV／營收", "lo", "hi", "3× → 2×／6×"),
     ("w_dcf", "DCF 權重", "lo", "hi", "50% → 30%／70%"),
+    ("r_debt", "新債利率改 Apollo GPU 融資租賃加權利率（8-K 2026-12-04）", None, "hi", "7.10% → 8.28%"),
     ("dil_x", "評價股數加入全部潛在稀釋（績效獎酬、選擇權、RSU、EchoStar 全額）", None, "hi", "13.58＋庫藏股法淨股數 → 15.82 十億股"),
     ("dil_inc", "評價股數不計 RSU 與選擇權（v0.2.6 口徑）", "lo", None, "13.58＋庫藏股法淨股數 → 13.58 十億股"),
     ("fin_constr", "融資受限：FY2027 起建置速度減半（pace × 0.5；驗收 B4）", None, "高", f"pace {pace0:.2f} → {pace0 * 0.5:.2f} GW／年；示意融資不可得時建置內生下降（不做完整內生化）"),
@@ -1727,7 +1734,7 @@ for col, w in zip("ABCDEF", [6, 80, 12, 70, 18, 60]): SO.column_dimensions[col].
 
 # =====================================================================================================
 # README
-RD["A1"] = f"SpaceX（Nasdaq: SPCX，含 xAI）個股模型 {VER}（2026-11-24；build_id {BUILD_ID}；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 " + TKV + "，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表"
+RD["A1"] = f"SpaceX（Nasdaq: SPCX，含 xAI）個股模型 {VER}（2026-12-07；build_id {BUILD_ID}；v0.2.13 Gemini G-A01 第 20 批〔會改值〕：淨現金橋加計非營業投資 0.950〔10-Q 附註 7、8〕、Apollo GPU 融資租賃 8-K 寫入 r_debt 說明並新增新債利率 8.28% 敏感度；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 " + TKV + "，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表"
 RD["A3"] = ("命題：SI 分部的算力投入（9M26 SI 資本支出約 400 億美元、名目算力 1.7 GW）能否由 SI 營收（對外算力出租＋Grok／Cursor／X）回本；"
             "Connectivity（Starlink）現金流與 IPO 資金能支撐多久；加計 AI 折舊與 Cursor 收購獎酬後的每股價值是否高於現價。")
 RD["A4"] = "核心問題：FY2028 SI 每 GW 年營收 ÷ Tokenomics 每 GW 年持有成本（與 OpenAI PxQ 頁同口徑）；收支關卡＝FY2026–FY2030 自由現金流合計（扣融資租賃本金與以融資取得 PP&E；Valor 失敗售後租回本金列融資，不扣）。"

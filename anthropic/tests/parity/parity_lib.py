@@ -12,6 +12,7 @@ from engine import resolve_key
 
 REL_TOL = 1e-9
 ABS_TOL = 1e-12
+ZERO_TOL = 1e-8   # 2026-12-07：兩邊皆近零（|值| ≤ 1e-8）者視為一致——「應為 0」核對列的二分法殘差會在 ±1e-10 之間換號，相對誤差無意義（v0.2.5 RevDCF!B107 情境 g_consumer_share_high）
 
 
 def set_inputs(src: Path, dst: Path, inputs: dict[str, object]) -> None:
@@ -55,7 +56,7 @@ def _is_num(x) -> bool:
 
 
 def compare(engine_vals: dict, excel_vals: dict) -> dict:
-    """比對；數值：相對誤差 ≤1e-9 或絕對誤差 ≤1e-12；其他型別必須完全相等。"""
+    """比對；數值：相對誤差 ≤1e-9 或絕對誤差 ≤1e-12，或兩邊皆 ≤1e-8（近零殘差）；其他型別必須完全相等。"""
     mismatches, max_rel, max_rel_all, max_abs, n_num, n_err = [], 0.0, 0.0, 0.0, 0, 0
     for key, e in engine_vals.items():
         x = excel_vals[key]
@@ -70,7 +71,7 @@ def compare(engine_vals: dict, excel_vals: dict) -> dict:
             if d > ABS_TOL:  # 絕對誤差已在容差內者不計入 max_rel_err
                 max_rel = max(max_rel, rel)
             max_abs = max(max_abs, d)
-            ok = d <= ABS_TOL or rel <= REL_TOL
+            ok = d <= ABS_TOL or rel <= REL_TOL or scale <= ZERO_TOL
         else:
             ok = type(e) is type(x) and e == x
         if not ok:

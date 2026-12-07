@@ -13942,6 +13942,64 @@
    "note": ""
   },
   {
+   "id": "inv.ltGov.20260930",
+   "item": "長期政府債券（Other assets；公允價值）",
+   "value": 283.0,
+   "unit": "USD M",
+   "period": "20260930",
+   "source": "mag/extract/docs/2026Q3/spacex_2026Q3_10-Q.pdf 第 19 頁 附註 7 Financial Instruments 公允價值表（第二讀：同列成本＋未實現利益＋未實現損失）",
+   "quote": "Long-term government securities II 286 — (3) 283",
+   "docDate": "2026-10-22",
+   "tag": "[Verified]",
+   "note": "",
+   "check": {
+    "value": 283.0,
+    "source": "同列 Cost＋Unrealized Gain＋Unrealized Loss",
+    "ok": true
+   }
+  },
+  {
+   "id": "inv.ltCorp.20260930",
+   "item": "長期公司債券（Other assets；公允價值）",
+   "value": 14.0,
+   "unit": "USD M",
+   "period": "20260930",
+   "source": "mag/extract/docs/2026Q3/spacex_2026Q3_10-Q.pdf 第 19 頁 附註 7 Financial Instruments 公允價值表（第二讀：同列成本＋未實現利益＋未實現損失）",
+   "quote": "Long-term corporate debt securities II 14 — — 14",
+   "docDate": "2026-10-22",
+   "tag": "[Verified]",
+   "note": "",
+   "check": {
+    "value": 14.0,
+    "source": "同列 Cost＋Unrealized Gain＋Unrealized Loss",
+    "ok": true
+   }
+  },
+  {
+   "id": "inv.eqMethod.20260930",
+   "item": "未合併關聯企業權益法投資（含 The Boring Company，公允價值選擇權）",
+   "value": 653.0,
+   "unit": "USD M",
+   "period": "20260930",
+   "source": "mag/extract/docs/2026Q3/spacex_2026Q3_10-Q.pdf 第 20 頁 附註 8 Investments in Unconsolidated Affiliates",
+   "quote": "As of September 30, 2026 and December 31, 2025, the Company held various equity method investments of $653 million and $101 million, respectively. For its equity m",
+   "docDate": "2026-10-22",
+   "tag": "[Verified]",
+   "note": "單一原文句（資產負債表併入 Other assets，未單列）；2026Q3 TBC 公允價值未實現利益 561 列 Other income（9M 現金流量表調整 532），不進 EBIT／FCFF"
+  },
+  {
+   "id": "inv.nonOp.20260930",
+   "item": "非營業投資合計（長期債券＋權益法投資）",
+   "value": 950.0,
+   "unit": "USD M",
+   "period": "20260930",
+   "source": "mag/extract/docs/2026Q3/spacex_2026Q3_10-Q.pdf 第 20 頁 附註 7、8 衍生",
+   "quote": "",
+   "docDate": "2026-10-22",
+   "tag": "[Derived]",
+   "note": "283＋14＋653；受限現金（Other assets 內 1,393＋144）不計"
+  },
+  {
    "id": "tesla.megapack.9m2026",
    "item": "向 Tesla 購買 Megapack（9M，關係人，列 PP&E）",
    "value": 480.0,
@@ -19578,6 +19636,20 @@
    "value": 47908,
    "second": 47908.0,
    "source": "商譽合計 − Connectivity 515",
+   "ok": true
+  },
+  {
+   "id": "inv.ltGov.20260930",
+   "value": 283.0,
+   "second": 283.0,
+   "source": "同列 Cost＋Unrealized Gain＋Unrealized Loss",
+   "ok": true
+  },
+  {
+   "id": "inv.ltCorp.20260930",
+   "value": 14.0,
+   "second": 14.0,
+   "source": "同列 Cost＋Unrealized Gain＋Unrealized Loss",
    "ok": true
   },
   {

@@ -162,3 +162,9 @@
 
 ## v0.2.4 現價與同業報價改 2026-11-20 收盤（2026-11-21；Excel `model/20261121_Anthropic_v0.2.4.xlsx`；v0.2.3 移 `model/archive/`）
 - 工作單 px1120。新增 Inputs `mkt_px`＝88.91（ANT 2026-11-20 收盤，Verified），Val 現價（VAL_Px）、上檔空間、評等、反向 DCF 讀它；`ipo_px` 還原為 74（區間 70–78），淨募資 80.8、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值回到 v0.2.3。五家同業倍數換到 11-20（新增 SRC_ANT_622–636）。加權目標價 82.71 → 83.84、上檔空間 +11.8% → −5.7%、評等中立不變。第三輪（同版補正）：現價與發行價分開。細節見 README。
+
+## v0.2.5 評價股數補計 Amazon 滾存可轉換票據（2026-12-07；Excel `model/20261207_Anthropic_v0.2.5.xlsx`；v0.2.4 移 `model/archive/`）
+- Gemini G-A01 第 20 批 A01-anthropic-01（高）：S-1/A 第 2 號修訂第 25 頁 Additional Adjustments 的 Rollover notes 1,563,617,444 股原未計入。依個股 DCF 標準規格 v1.1.3 第 3a 節（深度價內：現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍）視為已轉換，Val 新增 sh_roll（Inputs `val_roll_switch`＝1）、sh_addl（收購增發、收購保留、捐贈配對已發行合計 31.0M 股）、roll_itm 對照列；SRC_ANT_637–642（建置代理 2026-12-07 自 SEC EDGAR 直讀原文）。
+- 評價股數 16.418 → 18.013；DCF 54.36 → 49.55；調整後 Comparable 113.33 → 103.30；加權目標價 83.84 → 76.42；上檔空間 −5.7% → −14.0%；評等中立不變。Sens 新增 roll 案（不計：83.69）。
+- A01-anthropic-03（低）：`tools/build_html.py` ①之九標題改 v0.2.0、上檔空間標籤改對現價、歷史節 Tokenomics 版號（W5 v21.7、v0.1.5 v21.2、v0.1.4 v19.1）、標頭與資料節印 dist 檔名；Coord 標題版號；Inputs `pl_q4_oth_other` 說明更正。
+- 未改：TK_Link 仍為 Tokenomics v21.10（A01-anthropic-02 留待 Tokenomics 快照換版工作）；OAI_Link 仍為 OpenAI v0.6.4；正式招股書 424B4 未滾入。

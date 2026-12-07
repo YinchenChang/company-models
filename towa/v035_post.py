@@ -599,7 +599,7 @@ def apply(wb, here, SIL, CR, PB, EQ_F):
     RMA = readme13(wb, HR, PLA, RVA, SNS, CR, CO)
     SO = wb["Sources"]
     rr = SO.max_row + 1
-    for i, (t, u) in enumerate((("C0 實績（v0.3.5）：FY2026 Q1 營收、營業利益、淨利取自 2027年3月期 第1四半期 決算短信（2026-08-06，JPX iXBRL；In 頁 q1_*）；第二季決算短信本輪未取得", ""),
+    for i, (t, u) in enumerate((("C0 實績（v0.3.5）：FY2026 Q1 營收、營業利益、淨利取自 2027年3月期 第1四半期 決算短信（2026-08-06，JPX iXBRL；In 頁 q1_*）；v0.3.6 起另滾入第二季（中間期）決算短信（2026-11-06，見本頁第 4 列）", ""),
                                 ("HistIS（v0.3.5）：營收、營業利益、淨利、EPS 取既有 Hist 頁；毛利、銷管費只有 FY2025；FY2023–FY2024 毛利與各年稅前、所得稅未取得", ""),
                                 ("層級：Siliconomics v0.22 SIF_SEMI_Pkg（SEMI 組裝與封裝設備）、SIF_HBM_ShipEB_Base、M22 晶粒容量與層數", "siliconomics/data/" + SIL.FILE))):
         SO.cell(rr + i, 1, t); SO.cell(rr + i, 2, u)

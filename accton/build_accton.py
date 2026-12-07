@@ -206,8 +206,8 @@ for _row in FD.in_rows(dict(
         mi=(0.078576, "Verified", MOPS_BS + "：非控制權益 78,576 千元", "子公司未上市，用帳面；2026-06-30：84.8 百萬元"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=MOPS_BS + "（資產總額 228,712,646、負債總額 146,620,328、母公司權益 82,013,742 千元）",
                   div=(0, "Verified", "2026-07-30 除息現金股利每股 15 元（wantgoo 除權息表 https://www.wantgoo.com/stock/2345/dividend-policy/ex-dividend）已於 2026-09-30 前發放、反映在 9-30 現金，stub 期不再扣（v0.4.5 資產負債表日 06-30 時扣 8.38）", "2026-09-30～12-31 無其他已宣告股利或買回")),
-        dps=("=15*a26_ni/a25_ni", "Assumed", "2026-07-30 除息現金股利每股 15 元（FY2025 盈餘；wantgoo 除權息表 https://www.wantgoo.com/stock/2345/dividend-policy/ex-dividend）；年配一次",
-             "評價日 2026-12-31 到目標時點 2027-12-31 之間配一次（FY2026 盈餘，約 2027-07）；假設配發率不變：15 × FY2026 淨利 ÷ FY2025 淨利"),
+        dps=(15, "Derived", "v0.4.9 同版修正（規格 3a：最近一次已發放年度現金股利總額 ÷ 評價用股數）：115 年發放的 114 年度（FY2025 盈餘）現金股利每股 15 元（2026-07-30 除息，9-30 前已發放；年配一次）。原文（公開資訊觀測站股利分派公告、股東會年報盈餘分配表）本次未取得，沿用模型既有出處中最接近的已核實數：wantgoo 除權息表 https://www.wantgoo.com/stock/2345/dividend-policy/ex-dividend（stub 期註記同源）；總額＝15 元 × 除息基準日流通股數，基準日股數與評價用股數 q_sh（2026-09-30）差異未查，以每股 15 元計",
+             "原 15 × FY2026 淨利 ÷ FY2025 淨利（約 26.7 元）屬發放率法，規格 3a 不用；評價日 2026-12-31 到目標時點 2027-12-31 之間配一次（FY2026 盈餘，約 2027-07），假設同此水準（Assumed）"),
         sh=("=q_sh", "Derived", "＝In 頁 q_sh（2026-09-30 流通股數：股本 ÷ 面額 − 庫藏股；MOPS）", "2027 年現增 1.78%（sh_g27）的增資款與稀釋都不計入（兩者大致抵銷）"),
         fc_da=(None, "=(878.15/84188+1071/110425+1636/248320)/3", None, "Derived",
                SA + "：折舊攤銷 ÷ 營收，FY2023 878 ÷ 84,188＝1.04%、FY2024 1,071 ÷ 110,425＝0.97%、FY2025 1,636 ÷ 248,320＝0.66%，平均", "營收大增使比例下降；長期穩態同近期"),
@@ -926,6 +926,11 @@ if _CR: RD["A1"].value = _h.replace("v0.4.5", "v" + POST.NEWVER, 1) + "；v0.4.8
                                                                          "DCF 資產負債表日 2026-09-30（t164sb03：現金與金融資產、借款〔短借＋長借＋一年內到期長借〕、租賃、非控制權益、股數），已發放股利不再從 stub 期扣")
 # 外部稽核優化 W2-1（2026-11-20）：淨現金核對式改由 In 頁輸入的來源式產生，不再手寫資產負債表數字（數值不變）
 FD.sync_nc_check(wb, note="2026-09-30 資產負債表（NT$B；公開資訊觀測站 t164sb03，v0.4.6）：現金與流動金融資產 36.306＋非流動金融資產與權益法投資 2.571 − 借款（短借 11.298＋一年內到期 0.48＋長借 3.850）− 租賃 4.661 − 非控制權益 0.0786；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
+# v0.4.9（2026-12-07，Gemini G-A01 第 03 批 A01-accton-02）：敏感度標籤更正（tools/ver_note.py；數值不變）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev="v0.4.8", ver="v0.4.9", built="2026-12-07",
+                note="Sens 頁加權目標價相對基準表與 HTML 敏感度主圖的營運資金案例標籤「營運資金占營收 8%／18%」（自緯穎複製的舊字）改為本模型實際範圍「−5%／5%」（In 頁 fc_wc 低／高；Gemini G-A01 第 03 批 A01-accton-02）；數值不變；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由發放率法 15 × FY2026 淨利 ÷ FY2025 淨利（約 26.7 元）改為最近已發放年度（115 年發放的 114 年度）現金股利每股 15 元（原文未取得，沿用 wantgoo 除權息表）。同版修正後以 12 月 4 日收盤計加權目標價 2,112.61 → 2,118.46，買進不變",
+                short="敏感度標籤更正（Gemini G-A01 第 03 批）"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "accton")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ACCTON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

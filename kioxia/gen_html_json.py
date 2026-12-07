@@ -148,7 +148,7 @@ SPEC = {
  "in_skip": ["D", scn_tok],
  "in_groups": [
   [B_NAND, [
-    ["校準：FY2026 第一季實績、第二季實績與市場層口徑", ["q1_rev", "q1_gp", "q1_op", "q1_ni", "q1_eps", "g2_rev", "g2_op", "g2_ni", "kx_k"]],
+    ["校準：FY2026 第一季實績、第二季實績與市場層口徑", ["q1_rev", "q1_gp", "q1_op", "q1_ni", "q1_eps", "g2_rev", "g2_gp", "g2_op", "g2_ni", "kx_k"]],
     ["匯率", ["fx"]],
     ["終端市場分部占營收（FY2026–FY2029，假設）", ["sssh_26", "otsh_26", "sssh_27", "otsh_27", "sssh_28", "otsh_28", "sssh_29", "otsh_29"]],
     ["季度實績（FY2025）", [f"p{q}_{k}" for q in range(1, 5) for k in ("rev", "gp", "op", "ni")]],

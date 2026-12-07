@@ -95,7 +95,7 @@ asof: 2026-11-08
 - 與 Tokenomics 的持有成本差距｜合約單價 7.6 低於 Tokenomics 隱含持有成本 12.2，已送算力收支｜Tokenomics 下一版 [本專案：20261206_Cerebras個股模型_v0.1.6.xlsx Recon!A15]
 
 ## 來源
-1. 本專案：`cbrs/README.md`；`cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261121_NVIDIA個股模型_v0.3.14.xlsx`（Units）；`amd/dist/20261121_AMD模型_v0.4.9.xlsx`（Recon）
+1. 本專案：`cbrs/README.md`；`cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx`（README、In、Q、PL、Val、Recon、Sens）；`nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx`（Units）；`amd/dist/20261121_AMD模型_v0.4.9.xlsx`（Recon）
 2. [Cerebras 2Q26 財報新聞稿（8-K）](https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm)（2026-08-12）
 3. [Cerebras S-1/A（管理層）](https://www.sec.gov/Archives/edgar/data/0002021728/000162828026029503/cerebras-sx1amay2026.htm)（2026-05）
 4. [sec-api.io：Cerebras 上市後首兩季 10-Q 摘錄](https://sec-api.io/insights/cerebras-cbrs-first-public-quarters)（2026-08）

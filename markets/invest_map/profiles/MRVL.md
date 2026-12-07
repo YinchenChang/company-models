@@ -54,11 +54,11 @@ asof: 2026-10-25
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
 | Broadcom | 客製 ASIC、交換器 | 占 Google TPU 顆數 80%、其他 ASIC 55%（CY2027 假設） | [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!D5、Units!D11] |
-| 世芯-KY | Trainium 設計服務 | 占 Trainium 顆數 55%（CY2027，情境 A 假設） | [本專案：20261121_世芯-KY個股模型_v0.2.7.xlsx Units!D6] |
-| 聯發科 | Google TPU | 占 TPU 顆數 15%（CY2027 假設） | [本專案：20261121_聯發科個股模型_v0.3.7.xlsx Units!D6] |
+| 世芯-KY | Trainium 設計服務 | 占 Trainium 顆數 55%（CY2027，情境 A 假設） | [本專案：20261207_世芯-KY個股模型_v0.2.8.xlsx Units!D6] |
+| 聯發科 | Google TPU | 占 TPU 顆數 15%（CY2027 假設） | [本專案：20261207_聯發科個股模型_v0.3.8.xlsx Units!D6] |
 | 中際旭創等光模組廠 | 光互連（Marvell 為其晶片供應商） | 本專案未建立 | — |
 
-- 本專案以「份額加總不超過 100%」檢查各家：CY2028 Google TPU 為 Broadcom 75%＋Marvell 5%＋聯發科 18%＝98% [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!E5；20261121_聯發科個股模型_v0.3.7.xlsx Units!E13]。
+- 本專案以「份額加總不超過 100%」檢查各家：CY2028 Google TPU 為 Broadcom 75%＋Marvell 5%＋聯發科 18%＝98% [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!E5；20261207_聯發科個股模型_v0.3.8.xlsx Units!E13]。
 - 線性直驅（LPO，不用 DSP 的光模組）是光互連的替代技術；比例 +10pt 使 FY2028 EPS −6.4% [本專案：mrvl/README.md 敏感度]。
 
 ## 主要客戶
@@ -101,7 +101,7 @@ asof: 2026-10-25
 - 校準係數｜k_x 0.80、k_o 1.44 為顆數、份額、單價的合併係數，無法分開識別 [本專案：20261121_邁威爾個股模型_v0.3.7.xlsx Units!C30、Units!C31]｜下一版模型
 
 ## 來源
-1. 本專案：`mrvl/README.md`；`mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx`（In、Q、Units、PL、Recon）；`avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx`（Units）；`alchip/dist/20261121_世芯-KY個股模型_v0.2.7.xlsx`（Units）；`mediatek/dist/20261121_聯發科個股模型_v0.3.7.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`
+1. 本專案：`mrvl/README.md`；`mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx`（In、Q、Units、PL、Recon）；`avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx`（Units）；`alchip/dist/20261207_世芯-KY個股模型_v0.2.8.xlsx`（Units）；`mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`
 2. [Marvell raises 2028 revenue forecast on strong AI data center demand](https://www.ksl.com/article/51632987/marvell-raises-2028-revenue-forecast-on-strong-ai-data-center-demand)（2026-10）
 3. [Marvell gives Google right to buy shares](https://www.verdict.co.uk/marvell-google-to-buy-shares/)（2026-08-20）
 4. [Marvell FY2027 Q2 8-K](https://www.sec.gov/Archives/edgar/data/0001835632/000183563226000022/q227_8kx812026ex-991.htm)（2026-08-27）

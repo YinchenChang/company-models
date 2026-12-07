@@ -201,12 +201,12 @@ for _row in FD.in_rows(dict(
         tax_w=("=tx", "Assumed", "＝In 頁 tx（12%）", "NOPAT 亦用 tx"),
         debt=(0.0, "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 短期借款、長期借款皆未列示", "一年內到期的非流動負債 8.08（RMB M）為租賃，列入下一列"),
         lease=("=0.008081+0.030741", "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 一年內到期的非流動負債 8.08＋租賃負債 30.74（RMB M）", "2026-06-30 為 5.72＋18.11"),
-        cash=("=6.576626+0.272152", "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 貨幣資金 6,576.63＋交易性金融資產 272.15（RMB M）", "2026-06-30 貨幣資金 7,240；第三季付 FY2025 股利 995.9 已反映"),
-        inv=("=0.013766+0.028499", "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 長期股權投資 13.77＋其他非流動金融資產 28.50（RMB M；帳面）", "Sens 測不計"),
+        cash=("=6.526684+0.272152", "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 現金流量表期末現金及現金等價物 6,526.68＋交易性金融資產 272.15（RMB M）", "規格 3a 排除受限資金：貨幣資金 6,576.63 − 現金等價物 6,526.68＝49.94 不計（v0.4.8 起）；第三季付 FY2025 股利 995.9 已反映"),
+        inv=(0.028499, "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF） p.7：2026-09-30 其他非流動金融資產 28.50（RMB M；帳面）；長期股權投資期末餘額空白", "v0.4.8 前誤計長期股權投資 13.77（為期初 2025-12-31 餘額；Gemini G-A01 第 10 批 A01-eoptolink-01）；Sens 測不計"),
         mi=(0.225555, "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 少數股東權益 225.55（RMB M；帳面）", "子公司未上市，用帳面"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=Q3,
                   div=(0, "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：未宣告新的利潤分配或回購（第三季已付 FY2025 股利 995.9 RMB M，已反映在 9-30 現金）", "—")),
-        dps=("=0.714*a26_ni/a25_ni", "Assumed", "FY2025 每股股利 0.714 元（stockanalysis，轉增後口徑；2026 年發放）", "評價日到目標時點之間發 FY2026 股利一次；假設配發率不變：0.714 × FY2026 歸母淨利 ÷ FY2025"),
+        dps=("=0.995898/sh_v", "Derived", "最近一次已發放的年度現金股利（規格 3a）：新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF） 現金流量表 1–9 月「分配股利、利潤或償付利息支付的現金」995.90（RMB M；p.4 載明為發放 2025 年年度權益分派；含少量利息，未拆）÷ 評價用股數", "≈ 每股 0.714 元；v0.4.8 前為 0.714 × FY2026 ÷ FY2025 淨利（發放率推估，規格 3a 不採用）"),
         sh=(1.394737, "Verified", "新易盛 2026 年第三季度報告（2026-10-29 董事會；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225642947.PDF）：2026-09-30 股本 1,394,737,276 股（無庫存股）", "v0.4.2 前＝sh_post（13.94 億股）"),
         fc_da=(None, "=(129.5/3098+190.22/8647+369.09/24842)/3", None, "Interested-party",
                SAQ + "：折舊攤銷 ÷ 營收，FY2023 129.5 ÷ 3,098＝4.18%、FY2024 190.2 ÷ 8,647＝2.20%、FY2025 369.1 ÷ 24,842＝1.49%，平均", "—"),
@@ -805,7 +805,7 @@ TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2027, "2
     "同花順 90 天機構目標均價 460.89（15 家；In 頁 tp_avg90）；多數訂於 9 月前股價較高時",
     ("DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（EBIT＝稅前利益，中國會計準則，股份支付已列費用），以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 人民幣 10 年期國債)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋中國 CRP）；EV 加淨現金減少數股權 ÷ 股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁、tools/fcff_dcf.py）。"
      "Comparable：A 股光通訊同業（中際旭創、天孚通信、光迅科技、華工科技、劍橋科技）前瞻 P/E 中位數；同業規模較小、部分價格日期為 8–9 月，"
-     "而中際旭創只有約 14 倍，中位數偏高估。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期；FY2027 三情境 EPS 只差在網通 CPO 情境（A＝CPO 替代快），顆數差異從 CY2028 起。"),
+     "而中際旭創的前瞻倍數明顯低於其他同業（見上表），中位數偏高估。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期；FY2027 三情境 EPS 只差在網通 CPO 情境（A＝CPO 替代快），顆數差異從 CY2028 起。"),
     _rule_pe_range(V, 2), "#,##0.00",
     "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝In 頁 cons_feps（同花順 FY2027、FY2028 共識，與本模型同期間加權）")
 # ---------------- v0.4：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
@@ -823,7 +823,7 @@ STUB_Q4 = "((Q!$E$5-Q!$E$8-fc_nonop*Q!$E$4)*(1-tx)+Q!$E$4*(fc_da-fc_cx-fc_cx_d)-
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tx" for y in FY_X}, ebit_note="稅前利益 − fc_nonop × 營收（扣除投資收益、公允價值變動與財務費用）；FY2030 起稅前利益＝歸母淨利 ÷（（1 − tx）× attr）", stub_fcff=STUB_Q4) for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, title="三情境 FCFF 明細（RMB B；FY(t)＝CY(t)；評價日 2026-12-31，FY2027 全年在評價日後）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="6.576626+0.272152+0.013766+0.028499-0-(0.008081+0.030741)-0.225555",
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="6.526684+0.272152+0.028499-0-(0.008081+0.030741)-0.225555",
                              nc_note="2026-09-30 資產負債表（RMB B；第三季報）：貨幣資金 6.577＋交易性金融資產 0.272＋長期股權投資 0.014＋其他非流動金融資產 0.028 − 租賃（0.008＋0.031）− 少數股東權益 0.226") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
@@ -924,7 +924,7 @@ apply_in_layout.apply(wb, "v0.3", "2026-11-02")  # v0.2.4：In 頁版面（個�
 WTA_NOTE = "Wattonomics 錨定：以情境 B 為底，產業量 CY2027 起 × wta（Siliconomics SIF_WTAnchor_Base＝R4 比值）；FY2026 維持錨點。三層校準原則（Andy 2026-11-04）；個股基準暫不改，2027-01～02 雲端資本支出指引後再決定。"
 def _wta_in():
     r = IN.max_row + 2
-    IN.cell(r, 1, "Z. Wattonomics 錨定係數（敏感度用；Siliconomics v0.13）").font = BOLD; r += 1
+    IN.cell(r, 1, f"Z. Wattonomics 錨定係數（敏感度用；Siliconomics {SIL.VERSION}）").font = BOLD; r += 1
     def w(k, lab, unit, lo, b, hi, tag, s1, s2):
         nonlocal r
         for j, v in enumerate((k, lab, unit, lo, b, hi, tag, s1, s2), 1):
@@ -1041,6 +1041,9 @@ _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.4\.[45]", _h)
 wb["README"]["A1"] = _re.sub(r"v0\.4\.[45]", "v0.4.7", _h, count=1) + "；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；v0.4.6（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113）；" + _t
+# v0.4.8（2026-12-07，Gemini G-A01 第 10 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-07", note='依 2026 年第三季度報告原文更正（Gemini G-A01 第 10 批 eoptolink-01）——非營業投資 0.042 → 0.028（長期股權投資 13.77 為期初餘額，期末空白）；現金排除受限資金 0.050；12 個月內股利改最近一次已發放年度（第三季支付 FY2025 股利 995.9 ÷ 評價用股數，原以發放率推估）；上游中際旭創 v0.4.8；In 頁 Z 節上游版號與 Val 說明舊倍數文字改正', short='第三季報原文更正投資、受限現金與股利（Gemini G-A01 第 10 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "eoptolink")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("EOPTOLINK_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

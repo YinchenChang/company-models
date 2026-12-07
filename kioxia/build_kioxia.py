@@ -85,15 +85,17 @@ hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源
 rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
 ER = "Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf"
 SA = "stockanalysis 季度損益（TYO:285A；2026-10-25 讀取）"
+T2 = "Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30）"
+T1 = "Kioxia《2026年3月期 決算短信〔IFRS〕》（TDnet 140120260515537803，2026-05-15）"
 MS = "MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）"
 sec("A. 季度實績與公司指引（¥B；EPS 日圓，分割後）")
-QA25 = {1: (342.8, 71.2, 44.9, 18.3), 2: (448.3, 122.1, 85.9, 40.7), 3: (543.6, 176.6, 142.8, 87.8), 4: (1002.9, 642.9, 595.4, 407.7)}
+QA25 = {1: (342.8, 71.2, 44.9, 18.3), 2: (448.3, 122.1, 85.9, 40.7), 3: (543.6, 176.6, 142.8, 87.8), 4: (1002.9, 642.9, 596.8, 407.7)}
 for k, (rv, gp, op, ni) in QA25.items():
     tag = "Verified" if k == 1 else "Interested-party"
     src = (ER + "（前期欄：營收 342.8、營業利益 44.9、淨利 18.3）") if k == 1 else SA
     inp(f"p{k}_rev", f"FY2025 第{k}季營收", U, None, rv, None, tag, src, "四季合計 2,337.6＝公司 FY2025 營收（storagenewsletter 轉載決算；MarketScreener 2,337.6）")
     inp(f"p{k}_gp", f"FY2025 第{k}季毛利", U, None, gp, None, "Interested-party", SA, "")
-    inp(f"p{k}_op", f"FY2025 第{k}季營業利益", U, None, op, None, tag, src, "四季合計 869.0（公司 870.4，取整差）")
+    inp(f"p{k}_op", f"FY2025 第{k}季營業利益", U, None, op, None, "Verified" if k == 4 else tag, (T1 + " p.3 前四半期比較表：第四季營業利益 5,968 億円（v0.5.8 起；原 stockanalysis 595.4）") if k == 4 else src, "四季合計 870.4（公司 870.369，億円取整差）")
     inp(f"p{k}_ni", f"FY2025 第{k}季淨利", U, None, ni, None, tag, src, "四季合計 554.5（公司 554.5）")
 SEGQ = {1: (217.4, 79.0, "blocksandfiles 2025-08-11（轉載 FY2025 第一季決算；分部 46.3 為其他）", "Interested-party"),
         2: (246.6, 156.9, "longportapp（轉載 FY2025 第二季決算）：SSD 與儲存占 55%、智慧裝置占 35% × 營收 448.3（Derived）", "Derived"),
@@ -109,10 +111,10 @@ inp("q1_gp", "FY2026 第一季毛利", U, None, 1380.1, None, "Interested-party"
 inp("q1_op", "FY2026 第一季營業利益", U, None, 1270.0, None, "Verified", ER, "含訴訟損失準備 36.6、股份報酬 19.4（non-GAAP 加回）")
 inp("q1_ni", "FY2026 第一季淨利（歸屬母公司）", U, None, 842.2, None, "Verified", ER, "")
 inp("q1_eps", "FY2026 第一季基本 EPS（分割後）", PXU, None, "=1539.91/3", None, "Derived", ER + "：基本 EPS ¥1,539.91（分割前）÷ 3", "2026-10-01 一股分三股（2026-07-31 董事會）")
-inp("g2_rev", "FY2026 第二季（2026-07～09）營收實績", U, None, 2480.0, None, "Verified", "Kioxia FY2026 第二季財報（2026-10-30；404K Research 法說整理、PANews／TechFlow 轉載）：¥2,480.0B（指引 2,390.0；平均匯率 161）", "v0.3 前為公司指引")
-inp("g2_op", "FY2026 第二季營業利益實績", U, None, 1994.7, None, "Verified", "Kioxia FY2026 第二季財報（2026-10-30；404K Research 法說整理、PANews／TechFlow 轉載）：¥1,994.7B（non-GAAP 1,988.3；指引 1,890.0）", "")
-inp("g2_ni", "FY2026 第二季淨利實績", U, None, 1360.0, None, "Verified", "Kioxia FY2026 第二季財報（2026-10-30；404K Research 法說整理、PANews／TechFlow 轉載）：約 ¥1.36T（non-GAAP 1,348.6；指引 1,270.0）", "第二來源：TechFlow 2026-10-30（1.36 兆）")
-inp("g2_ox", "FY2026 第二季營業費用（推估；校準用）", U, 50, 59, 70, "Derived", "毛利率約 82.8%（404K Research 依損益表推算）× 2,480.0 − 營業利益 1,994.7 ≈ 59", "第二季營業成本＝營收 − 營業利益 − 本值；公司損益表原文未取得")
+inp("g2_rev", "FY2026 第二季（2026-07～09）營收實績", U, None, 2480.035, None, "Verified", T2 + " p.12 要約四半期連結損益計算書：売上収益 2,480,035 百萬日圓（平均匯率 161，p.3）", "v0.3 前為公司指引；v0.5.8 前為轉載值 2,480.0")
+inp("g2_op", "FY2026 第二季營業利益實績", U, None, 1994.71, None, "Verified", T2 + " p.12：営業利益 1,994,710 百萬日圓（non-GAAP 1兆9,883億円，p.3）", "v0.5.8 前為轉載值 1,994.7")
+inp("g2_ni", "FY2026 第二季淨利實績", U, None, 1355.706, None, "Verified", T2 + " p.12：親会社の所有者に帰属する四半期利益 1,355,706 百萬日圓", "v0.5.8 前為轉載整數 1,360（Gemini G-A01 第 09 批 A01-kioxia-03）")
+inp("g2_ox", "FY2026 第二季營業費用（毛利 − 營業利益；校準用）", U, 50, "=g2_gp-g2_op", 70, "Derived", T2 + " p.12：毛利 2,053.163 − 營業利益 1,994.710＝58.453（販管費 56.987＋其他費用 3.075 − 其他收益 1.609）", "第二季營業成本＝營收 − 營業利益 − 本值；v0.5.8 前為推估 59；低／高 50／70 仍為敏感度")
 inp("a25_rev", "FY2025 營收（2025-04～2026-03）", U, None, "=p1_rev+p2_rev+p3_rev+p4_rev", None, "Derived", "四季合計", "公司 2,337.6（storagenewsletter 轉載 FY25 決算，+37%）")
 inp("a25_ni", "FY2025 淨利", U, None, "=p1_ni+p2_ni+p3_ni+p4_ni", None, "Derived", "四季合計", "公司 554.0（storagenewsletter）、MarketScreener 554.5")
 inp("a25_eps", "FY2025 EPS（分割後）", PXU, None, 341.4, None, "Interested-party", MS + "：341.4", "≈ 554.5 ÷ 平均約 1,624 百萬股（分割後，Derived）")
@@ -137,7 +139,7 @@ inp("eq_j", "2026-06-30 股東權益（歸屬母公司）", U, None, 2404.3, Non
 inp("nc_j", "2026-06-30 淨現金（現金 − 公司債與借款；不含租賃負債）", U, None, "=791.0-634.6", None, "Derived", ER + "：現金 791.0、公司債與借款 634.6（另有租賃負債 203.3）", "")
 inp("eq25", "FY2025 年底（2026-03-31）股東權益", U, None, 1399.1, None, "Verified", ER, "")
 inp("sh0", "流通股數（分割後）", "百萬股", None, "=548.014638*3", None, "Derived", ER + "：2026-06-30 發行 548,015,088 股、庫藏 450 股；× 3（2026-10-01 分割）", "MarketScreener 1,644.0 百萬股")
-inp("dil", "稀釋股數 − 流通股數", "百萬股", None, "=sh0*(1539.91/1525.09-1)", None, "Derived", ER + "：基本 EPS 1,539.91 ÷ 稀釋 1,525.09", "各年固定")
+inp("dil", "稀釋股數 − 流通股數", "百萬股", None, "=(sh0-bb800_sh)*(838.31/832.31-1)", None, "Derived", T2 + " p.12：FY2026 第二季基本 EPS ¥838.31 ÷ 稀釋 ¥832.31（分割後）× 9-30 流通股數", "各年固定；v0.5.8 前用第一季比例 × 6-30 股數（15.98）")
 inp("da_y", "折舊攤銷（年）", U, 280, 320, 380, "Assumed", ER + "：第一季 76.1（× 4 ≈ 304）", "新廠（北上 K2）投產後增加")
 for y, v, lo, hi in ((2026, 450, 400, 500), (2027, 470, 400, 550), (2028, 470, 400, 550), (2029, 470, 350, 550)):
     inp(f"cap_{y}", f"資本支出 FY{y}", U, lo, v, hi, "Interested-party", "TrendForce 2026-06-03：FY2026 ¥450B、FY2026–28 年均 ¥470B（較 FY2025 ¥283.7B +66%）" if y == 2026 else ("同上" if y < 2029 else "Assumed：延續 FY2026–28 年均"), "含合資廠 Kioxia 分攤；SanDisk 分攤另計於 sndk/")
@@ -146,7 +148,7 @@ inp("px", "股價（2026-11-20 收盤）", PXU, None, 7307, None, "Verified", "�
 inp("bb_px", "未來買回均價", PXU, None, "=px", None, "Assumed", "＝現價", "")
 # v0.5.3（第三輪修正）：2026-08 已執行的 ¥800B 買回（7-31 決議、8-3 起、8-10 公告取得完畢）扣現金並減股數；放在 C 節最後（其後各列下移，名稱引用不受影響）
 inp("bb800", "已執行買回（2026-08；FY2026 第二季）", U, None, 800, None, "Verified", "公司 2026-07-31 決議（上限 3,000 萬股（分割前）／¥800B）、2026-08-10 公告取得完畢；SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取）：「8,000億円の自社株買い後もネット・キャッシュは8,127億円」", "PL 頁 FY2026 權益、淨現金扣除；DCF 淨現金改用 9-30 公司淨現金（已含本筆）")
-inp("bb800_sh", "已執行買回減少的股數（分割後）", "百萬股", None, "=sh0-47.9/90*1000*3", None, "Derived", "9-30 登記日流通股數（分割前）＝中間配當總額 ¥47.9B ÷ 每股 ¥90＝532.2 百萬股（SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取））；× 3 分割後＝1,596.7 百萬股；本值＝6-30 股數 sh0 − 1,596.7", "隱含買回均價約 ¥16,900（分割後；¥800B ÷ 本值）；個別取得股數公告未取得")
+inp("bb800_sh", "已執行買回減少的股數（分割後）", "百萬股", None, "=sh0-(1646.307702-48.402168)", None, "Derived", T2 + " p.1（3）：2026-09-30 期末發行股數 1,646,307,702 股、自己株式 48,402,168 股（已按 2026-10-01 一股分三股調整）→ 流通 1,597.906 百萬股；本值＝6-30 股數 sh0 − 1,597.906", "v0.5.8 前以中間配當總額 ¥47.9B ÷ ¥90 推 1,596.7（SBクリエイティブ 轉載）；自己株式的取得 ¥800.0B（p.14 持分變動表）")
 
 sec("D. 共識與對帳參考（只放 Recon，不作校準）")
 inp("cons_rev26", "共識營收 FY2026（2027-03）", U, 9100, 10071.4, 11400, "Interested-party", MS + "：10,071,396 百萬日圓", "stockanalysis（15 位）平均 10.1 兆、區間 9.1–11.4 兆")
@@ -219,8 +221,8 @@ _DIV2 = "PANews／Phemex「Kioxia Q2 operating profit hits ¥1.995 trillion」20
 for _row in FD.in_rows(dict(
         date="2026-12-31（統一評價日；FY2026 只計評價日後一季；v0.5.3 起資產負債表日 2026-09-30 的淨現金以 stub 期滾到評價日）", amt="¥B", ccy=PXU, shu="十億股",
         rf_us=(0.05, _US10[0], _US10[1]),
-        stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src="2026-09-30 公司淨現金 ¥812.7B（已扣 8 月 ¥800B 買回；SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取））；9-30 現金、借款、租賃分列未取得，借款與租賃沿用 6-30（" + ER + "）",
-                  div=(47.9, "Verified", "第二季財報（2026-10-30）宣告中間配當每股 ¥90（分割前）、總額 ¥47.9B、效力發生日 12-08（SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取））", "9-30 後支付，自 9-30 淨現金扣除；8 月 ¥800B 買回已在 9-30 淨現金內，不重複扣")),
+        stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=T2 + " p.8–9 要約中間連結財政狀態計算書（2026-09-30）；v0.5.8 起現金、借款、租賃、投資、少數股權改原文（Gemini G-A01 第 09 批 A01-kioxia-02）",
+                  div=("=(sh0-bb800_sh)/3*90/1000", "Verified", T2 + " p.1：2027年3月期 第２四半期末配当 ¥90.00（分割前）、配当支払開始 2026-12-08 × 9-30 流通股數 1,597.906 ÷ 3 百萬股（分割前）＝¥47.94B", "9-30 後支付，自 9-30 淨現金扣除；8 月 ¥800B 買回已在 9-30 淨現金內，不重複扣")),
         rf=(0.02817, "財務省 國債金利情報（https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv）：2026-11-02 10 年期 2.817%（本月檔最早一日；2026-11-04 為 2.855%）",
             "Trading Economics 2026-11-05 為 2.76%（https://tradingeconomics.com/japan/government-bond-yield）；10 月逐日值未取得，取 v0.5.2 現價日（10-23）之後最近可得值；第三輪修正現價改 2026-11-04（同日 2.855%），rf 未改（不在該輪範圍）", "無風險利率（日本 10 年期公債殖利率，2026-11-02）"),
         beta_fixed=("=(beta_u-beta_du)*(1+(1-tax_w)*beta_de)", "=beta_u*(1+(1-tax_w)*beta_de)", "=(beta_u+beta_du)*(1+(1-tax_w)*beta_de)", "Derived",
@@ -230,12 +232,12 @@ for _row in FD.in_rows(dict(
              "Andy 2026-11-05 20:45：非美國市場 ERP＝5%＋CRP，不設股權成本下限"),
         kd=("=rf+0.02", "Assumed", "rf ＋ 2.0pt 信用利差（BB 級附近；借款利率未逐筆查）", "負債占資本約 4%，對 WACC 影響小"),
         tax_w=("=tax", "Derived", "＝In 頁 tax（第一季 31.8%、第二季指引 32.1%；NOPAT 與淨利同一稅率）", "只用於債務稅盾"),
-        debt=(634.6, "Verified", ER + "：2026-06-30 公司債與借款 634.6（In 頁 nc_j 同一來源）", _SA + "：2026-06 Total Debt 837.8（含租賃）"),
-        lease=(203.3, "Verified", ER + "：2026-06-30 租賃負債 203.3", "nc_j 不含租賃，故評價時另扣"),
-        cash=("=812.7+634.6", "Derived", "2026-09-30 公司淨現金 812.7 ＋ 借款 634.6（6-30 值；9-30 分列未取得）：使「現金 − 借款」＝公司公布的 9-30 淨現金（SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取））", "6-30 為 791.0（" + ER + "）；本模型 6-30 口徑淨現金 156.4（現金 − 公司債與借款），公司定義差異未調整"),
-        inv=(0.0, "Assumed", "無重大非營業投資（合資廠為營運資產）", "—"),
-        mi=(0.158, "Verified", _SA + "：2026-06 Minority Interest 158", "—"),
-        sh=("=(sh0-bb800_sh+dil)/1000", "Derived", "＝(9-30 流通股數 sh0 − bb800_sh ＋ 稀釋 dil) ÷ 1000（分割後；已扣 8 月買回）", "未來買回由 FCFF 支應，不另推股數"),
+        debt=("=60.678+543.231", "Verified", T2 + " p.9：社債及び借入金 流動 60,678＋非流動 543,231 百萬日圓＝603.909（帳面值；面額附註未列於決算短信）", "v0.5.8 前沿用 6-30 的 634.6"),
+        lease=("=42.619+156.201", "Verified", T2 + " p.9：リース負債 流動 42,619＋非流動 156,201 百萬日圓＝198.820", "全額（規格 3a）；v0.5.8 前沿用 6-30 的 203.3"),
+        cash=(1397.333, "Verified", T2 + " p.8：現金及び現金同等物 1,397,333 百萬日圓（p.15 期末現金同等物同值）", "受限現金決算短信未單列；流動その他の金融資産 23.005 組成不明不計；v0.5.8 前以公司淨現金 812.7 ＋ 6-30 借款 634.6 反推 1,447.3"),
+        inv=("=78.208+8.18", "Verified", T1 + " p.14 重要な後発事象：2026-04-08 取得 Nanya Technology 股票，對價 NT$15,673M（¥78,208M）＋ " + T2 + " p.8：持分法で会計処理されている投資 8,180 百萬日圓", "南亞科為上市權益投資，9-30 公允價值未單列，以取得成本計（保守）；非流動「その他の金融資産」470.216（3-31 為 219.230；含南亞科，上半年 FVOCI 淨變動 +126.765）其餘組成決算短信未列，依規格 3a 不計；全額計入時 inv_v＝478.396（待 Andy）；流動その他の金融資産 23.005 組成不明亦不計"),
+        mi=(0.152, "Verified", T2 + " p.9：非支配持分 152 百萬日圓", "v0.5.8 前為 6-30 的 0.158"),
+        sh=("=(sh0-bb800_sh+dil)/1000", "Derived", "＝(9-30 流通股數 1,597.906（sh0 − bb800_sh）＋ 稀釋 dil) ÷ 1000（分割後；已扣 8 月買回）；" + T2 + " p.1、p.12", "期末流通＋稀釋增量（第二季基本 ÷ 稀釋 EPS）；第二季稀釋加權 1,628.9 百萬股含 8 月買回前期間，不採用（規格 3a 期中股數變動比照：用期末數）；未來買回由 FCFF 支應"),
         dps=(0, "Assumed", "FY2025 無股利；共識 FY2026 每股股利 ¥266（Interested-party）未採用，股東回饋以買回計", "—"),
         t_tgt=(1.0, "目標價為評價日後 12 個月（2027-12-31）"),
         fc_da=(None, "=(310.599/1706.46+311.519/2337.628)/2", None, "Derived",
@@ -258,6 +260,9 @@ inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "
 # v0.5.3（2026-11-06，第三輪修正第 39 項）：情境 B 循環中段係數補成輸入列（＝1；原 fade_mB 直接＝nim10，情境驅動對照 B 欄為佔位 0）。放在模型輸入最後，只有其後的情境驅動對照下移
 sec("E2. 目標價參數（續）：情境 B 循環中段係數（v0.5.3）")
 inp("cyc_mB", "循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均", "x", None, 1, None, "Assumed", "＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）", "v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改")
+# v0.5.8（2026-12-07，Gemini A01-kioxia-03）：第二季毛利原文補成輸入列；放在模型輸入最後，不位移上方各列（換價清單列號不動）
+sec("E3. FY2026 第二季毛利實績（v0.5.8）")
+inp("g2_gp", "FY2026 第二季毛利實績", U, None, 2053.163, None, "Verified", T2 + " p.12：売上総利益 2,053,163 百萬日圓（毛利率 82.8%）", "v0.5.8 新增（Gemini A01-kioxia-03）")
 flush()
 for col, w in zip("ABCDEFGHI", [12, 60, 10, 9, 11, 9, 18, 90, 70]): IN.column_dimensions[col].width = w
 IN.freeze_panes = "D4"
@@ -300,13 +305,13 @@ for i, (lab, key) in enumerate((("營收", "rev"), ("毛利", "gp"), ("營業利
     for k in range(1, 5): Q.cell(i, 1 + k, f"=p{k}_{key}").number_format = "#,##0.0"
     Q.cell(i, 6, f"=SUM(B{i}:E{i})").number_format = "#,##0.0"
     Q.cell(i, 7, f"=q1_{key}").number_format = "#,##0.0"
-    if key != "gp": Q.cell(i, 8, f"=g2_{key}").number_format = "#,##0.0"
-    Q.cell(i, 9, "Verified／Interested-party"); Q.cell(i, 10, "公司財報（第一季前期欄）；stockanalysis 季度表；第二季為公司指引")
-Q.cell(8, 1, "毛利率"); [Q.cell(8, j, f"={GL(j)}5/{GL(j)}4").__setattr__("number_format", "0.0%") for j in range(2, 8)]
+    Q.cell(i, 8, f"=g2_{key}").number_format = "#,##0.0"
+    Q.cell(i, 9, "Verified／Interested-party"); Q.cell(i, 10, "公司財報（第一季前期欄）；stockanalysis 季度表；第四季營業利益與 FY2026 第二季為決算短信原文")
+Q.cell(8, 1, "毛利率"); [Q.cell(8, j, f"={GL(j)}5/{GL(j)}4").__setattr__("number_format", "0.0%") for j in range(2, 9)]
 Q.cell(9, 1, "營業利益率"); [Q.cell(9, j, f"={GL(j)}6/{GL(j)}4").__setattr__("number_format", "0.0%") for j in range(2, 9)]
 Q.cell(10, 1, "季增：營收"); [Q.cell(10, j, f"={GL(j)}4/{GL(j - 1)}4-1").__setattr__("number_format", "0.0%") for j in (3, 4, 5)]
 Q["G10"] = "=G4/E4-1"; Q["H10"] = "=H4/G4-1"; Q["G10"].number_format = Q["H10"].number_format = "0.0%"
-Q.cell(12, 1, "v0.3（2026-10-31）：FY2026 第二季（2026-07～09）實績已滾入（2026-10-30：營收 2,480.0、營業利益 1,994.7、淨利 1,360；平均匯率 161）；第三季起＝市場層推導。第三季指引：營收 2,500.0、營業利益約 2,000（假設 157 日圓）")
+Q.cell(12, 1, "v0.3（2026-10-31）：FY2026 第二季（2026-07～09）實績已滾入（2026-10-30 決算短信 p.12：營收 2,480.035、毛利 2,053.163、營業利益 1,994.710、淨利 1,355.706；平均匯率 161；v0.5.8 起改原文值）；第三季起＝市場層推導。第三季指引：營收 2,500.0、營業利益約 2,000（假設 157 日圓）")
 Q.column_dimensions["A"].width = 30
 for c in "BCDEFGH": Q.column_dimensions[c].width = 14
 Q.column_dimensions["J"].width = 60
@@ -513,8 +518,8 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{SCN[s_]}）", rev={y: _rv(s_, y) 
                da={y: f"PL!{FYC[y]}{PB[s_]['da']}" for y in range(2026, 2030)}, cx={y: f"PL!{FYC[y]}{PB[s_]['cap']}" for y in range(2026, 2030)}) for s_ in SC]
 # v0.5.2：折舊、資本支出改用模組 v2 的 da／cx（PL 頁逐年列；FY2030 起收斂且資本支出 ≥ 折舊 ×（1＋g）），取代 v0.5 的覆寫迴圈；stub 期淨現金滾到評價日
 RDCF = FD.write_detail(DCFW, 4, DPATHS, FY7, 0.25, title="三情境 FCFF 明細（¥B；FY2026＝2026-04～2027-03，評價日 2026-12-31 後只計 2027-01 起一季）", stub=True)
-RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="812.7-203.3-0.158",
-                              nc_note="2026-09-30（¥B；v0.5.3 起以 stub 期滾到評價日 2026-12-31）：公司淨現金 812.7（已扣 8 月 ¥800B 買回）− 租賃 203.3 − 少數股權 0.158（後兩者為 6-30 值）") + 1
+RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="1397.333-603.909-198.82+86.388-0.152",
+                              nc_note="2026-09-30（¥B；以 stub 期滾到評價日 2026-12-31）：現金 1,397.333 − 社債及借入金 603.909 − 租賃 198.820 ＋ 南亞科取得成本 78.208 與持分法投資 8.180 − 非支配持分 0.152（決算短信 p.8–9；v0.5.8）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 44
 for _c in "CDEFGHI": DCFW.column_dimensions[_c].width = 13
 assert FD.summary_rows(stub=True) <= 20   # 摘要寫在第 5–24 列，0.2 節第 26 列不動
@@ -949,6 +954,9 @@ if _CR:
         assert "v0.5.6" in _h7[0]
         _RD6["A1"] = _h7[0].replace("v0.5.6", "v0.5.7", 1) + "；" + _h7[1] + "；v0.5.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）"
         _RD6.cell(_vr, 1).value = PX1120_ROW + "上一版：" + _RD6.cell(_vr, 1).value
+# v0.5.8（2026-12-07，Gemini G-A01 第 09 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.5.7', ver='v0.5.8', built="2026-12-07", note='依 2026 年 10 月 30 日第二季決算短信原文更正（Gemini G-A01 第 09 批 kioxia-02、03）——淨現金橋改 9 月 30 日原文：現金 1,447.3 → 1,397.333、社債及借款 634.6 → 603.909、租賃 203.3 → 198.820、非支配持分 0.158 → 0.152，非營業投資 0 → 86.388（南亞科取得成本 78.208＋持分法投資 8.180；非流動其他金融資產其餘組成未列不計）；評價用股數改 9 月 30 日期末流通 1,597.906 百萬股＋第二季稀釋增量；第二季營收、毛利、營業利益、淨利改原文（淨利 1,360 → 1,355.706，毛利 2,053.163 補列）；FY2025 第四季營業利益 595.4 → 596.8（年度決算短信）', short='第二季決算短信原文更正淨現金橋、股數與季度實績（Gemini G-A01 第 09 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "kioxia")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]

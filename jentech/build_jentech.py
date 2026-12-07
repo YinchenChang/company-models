@@ -22,6 +22,8 @@ import fcff_dcf as FD   # v0.2：標準版 DCF（無槓桿自由現金流＋WACC
 import market as MEM
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
+# v0.2.9（Gemini G-A01 第 07 批 A01-jentech-02）：情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）
+UMT = lambda t: '="' + t.replace('"', '""').replace("{28}", '"&TEXT(um28_B,"0.00")&"').replace("{29}", '"&TEXT(um29_B,"0.00")&"') + '"'
 KEY = PatternFill("solid", fgColor="FFF2CC")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -177,7 +179,7 @@ inp("q_nop", "4Q26 業外收益", "NT$B", -0.10, 0.08, 0.20, "Derived", "1Q26 +0
 inp("q_nir", "4Q26 歸屬母公司淨利 ÷ 稅前", "%", 0.78, 0.805, 0.82, "Derived", "1H26：歸母淨利 37.16 ÷ 稅前 46.16＝0.805（stockanalysis、HiStock）；3Q26 28.91 ÷ 35.94＝0.804（公開資訊觀測站）", "FY2025：52.77 ÷ 66.07＝0.799")
 inp("q_sh", "1H26 加權股數（十億股；EPS 換算）", "十億股", None, "=3.716/25.33", None, "Derived", "1H26 歸母淨利 37.16 億 ÷ EPS 25.33（HiStock）", SA + "：流通股數 146.73 百萬股")
 inp("sh_9m", "1–3Q26 加權股數（十億股）", "十億股", None, "=ytd_ni/ytd_eps", None, "Derived", "1–3Q26 淨利 66.07 億 ÷ 基本 EPS 45.03（公開資訊觀測站）", "3Q26 加權股數＝淨利 ÷ EPS 19.70（Q 頁）")
-inp("sh_bs", "4Q26 與評價用股數（十億股；2026-09-30 流通股數）", "十億股", None, "=(1472.039/10+0-0)/1000", None, "Derived", MOPS_BS + "：普通股股本 1,472,039 千元 ÷ 面額 10＝147.20 百萬股＋預收股本 0（114 年底 18,628 千元已轉入股本）− 庫藏股 0（摘要未列）", "核對：3Q26 加權股數＝2,890,702 ÷ 19.70＝146.74 百萬股；差 0.47 百萬股疑為未既得限制員工權利新股（未取得確認）；v0.2.5 評價用 146.70（1H26 淨利 ÷ EPS）")
+inp("sh_bs", "4Q26 與評價用股數（十億股；2026-09-30 流通股數）", "十億股", None, "=(1472.039/10+0-0)/1000", None, "Derived", MOPS_BS + "：普通股股本 1,472,039 千元 ÷ 面額 10＝147.20 百萬股＋預收股本 0（114 年底 18,628 千元已轉入股本）− 庫藏股 0（摘要未列）", "核對：3Q26 加權股數＝2,890,702 ÷ 19.70＝146.74 百萬股；差 0.47 百萬股為 2026-08-12 給與的限制員工權利新股 471 千股（健策 115 年第三季合併財務報告（資誠，會計師核閱）附註六(十二)，已含在發行股數內；P07-jentech-01）；v0.2.5 評價用 146.70（1H26 淨利 ÷ EPS）")
 
 sec("G. 營業費用、業外、稅與股數（FY2027 起）")
 inp("phi", "營業費用成長對營收成長的彈性", "x", 0.4, 0.6, 0.9, "Assumed", "FY2026 錨點實測約 0.8（Q 頁）", "營收倍增期費用率下降（Assumed）")
@@ -260,16 +262,16 @@ for _row in FD.in_rows(dict(
                     "Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。Sens 低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3），各自同式重新加槓桿（工作單第二輪修正，Andy 2026-11-05 23:16 定案；tools/fcff_dcf.py v2 write_sens）"),
         crp=(0.0078, "Verified", DAMO_C + "：Taiwan（Moody's Aa3）Country Risk Premium 0.78%", "Andy 2026-11-05 20:45：非美國市場 ERP＝5%＋國家風險溢酬、不設股權成本下限"),
         kd=("=rf+0.01", "Assumed", "台灣 10 年期公債＋1 個百分點（公司無借款，只有租賃）", "負債占資本約 0%，對 WACC 無實質影響"),
-        tax_w=("=1-(2.298/(12.063*0.2309)+3.428/(14.278*0.2973)+5.277/(20.276*0.3259))/3", "Derived",
-               SA_IS + "：近三年 1 −（淨利 ÷ 稅前）平均：稅前＝營收 × 稅前淨利率（FY2023 12,063 × 23.09%、FY2024 14,278 × 29.73%、FY2025 20,276 × 32.59%）、淨利 2,298／3,428／5,277（NT$M）",
-               "所得稅費用直接數字未取得；非控制權益小（2026-06-30 帳面 2.3 億元），以 1 − 淨利 ÷ 稅前近似有效稅率；NOPAT 各年亦用本稅率"),
+        tax_w=("=(0.533839/2.785545+0.830267/4.245429+1.296613/6.606955)/3", "Verified",
+               "健策 114 年度合併財務報告（資誠，會計師查核）合併綜合損益表：所得稅費用 ÷ 稅前淨利 FY2024 830,267 ÷ 4,245,429＝19.56%、FY2025 1,296,613 ÷ 6,606,955＝19.62%；FY2023 533,839 ÷ 2,785,545＝19.16%（Gemini G-A01 第 07 批轉述 FY2023 財報；FY2023 原文未在 Drive 留存，稅前與 stockanalysis 營收 × 稅前淨利率 12,063 × 23.09%＝2,785 一致）；三年平均 19.45%",
+               "v0.2.9 起（Gemini G-A01 第 07 批 A01-jentech-01）：原式 1 − 歸母淨利 ÷ 稅前（stockanalysis）把非控制權益損益（FY2024 −12,615、FY2025 33,177 千元）混入，得 18.96%；NOPAT 各年亦用本稅率"),
         debt=(0, "Verified", MOPS_BS + "：無借款（短期借款、應付短期票券、長期借款、應付公司債皆無；無長期借款，故無一年內到期部分）", "2026-06-30：0（stockanalysis）；2023-12-31 尚有 740.78 百萬元借款，已清償"),
         lease=("=0.033931+0.03163", "Verified", MOPS_BS + "：租賃負債 流動 33,931＋非流動 31,630", "2026-06-30：37.81＋37.70（NT$M，stockanalysis）"),
         cash=("=9.040793+0", "Verified", MOPS_BS + "：現金及約當現金 9,040,793＋FVTPL－流動 0（原口徑：現金及短期投資；06-30 至 09-30 間發放 FY2025 股利 31.9 億）", "2026-06-30：11,428（NT$M，stockanalysis）"),
         inv=("=0.007637+0.018141", "Verified", MOPS_BS + "：FVOCI－非流動 7,637＋採用權益法之投資 18,141（原口徑：長期投資）", "2026-06-30：25.72（NT$M）；帳面計入評價；Sens 測不計"),
         mi=(0.239124, "Verified", MOPS_BS + "：非控制權益 239,124", "2026-06-30：228.49（NT$M）"),
-        dps=("=a26_eps*22/36.14", "Derived", "評價日 2026-12-31 到目標時點 2027-12-31 之間發放 FY2026 盈餘的現金股利：假設發放率同 FY2025（每股 22.0 元 ÷ EPS 36.14 元＝60.9%）× FY2026 錨點 EPS",
-             SA_IS + "：每股股利 FY2023 10.0、FY2024 14.5、FY2025 22.0 元"),
+        dps=("=3.187141/sh_v", "Verified", "健策 115 年第三季合併財務報告（資誠，會計師核閱）附註六(十五)：114 年度（FY2025）盈餘分派現金股利總計 3,187,141 千元（原擬每股 22 元；可轉債轉換後實際每股 21.721 元）÷ 評價用股數 sh_v。規格 3a（Andy 2026-12-06 16:11 核可）：最近一次已發放年度現金股利總額 ÷ 評價用股數；v0.2.9 起取代原式（FY2025 發放率 22.0 ÷ 稀釋 EPS 36.14 × FY2026 錨點基本 EPS，口徑混用；Gemini G-A01 第 07 批 A01-jentech-01）",
+             SA_IS + "：每股股利 FY2023 10.0、FY2024 14.5、FY2025 22.0 元（113 年度 2,072,369 千元）"),
         sh=("=sh_bs", "Derived", "＝In 頁 sh_bs（2026-09-30 流通股數：股本 ÷ 面額＋預收股本約當 − 庫藏股）", "公開資訊觀測站 115/09/30；v0.2.5 為 q_sh（1H26 加權股數 146.70 百萬股）"),
         fc_da=(None, "=(0.53558/12.063+0.59692/14.278+0.64805/20.276)/3", None, "Derived", SA_CF + "：折舊攤銷 FY2023 535.58、FY2024 596.92、FY2025 648.05（NT$M）÷ 營收 12,063／14,278／20,276，近三年平均 3.94%",
                "近 12 月（2026-06）697.7"),
@@ -343,7 +345,7 @@ qrow(12, "歸屬母公司淨利", {"B": 5.277, "C": "=ytd_ni-D12", "D": "=q3_ni"
 qrow(13, "淨利 ÷ 稅前（含稅與非控制權益）", {c: f"={c}12/{c}11" for c in "BCDEF"}, fmt="0.0%", ann="", tag="Derived", s1="—", s2="—")
 qrow(14, "股數（十億股）", {"B": "=5.277/36.75", "C": "=q_sh", "D": "=q3_ni/D16", "E": "=sh_bs"}, ann="=(3*sh_9m+sh_bs)/4", tag="Derived", s2="歸母淨利 ÷ 公司 EPS；3Q26＝淨利 ÷ 公開資訊觀測站基本 EPS 19.70；4Q26＝2026-09-30 流通股數；FY2026＝（3 × 1–3Q 加權＋4Q）÷ 4")
 qrow(15, "EPS", {c: f"={c}12/{c}14" for c in "BCDE"}, fmt="0.00", ann="=F12/F14", tag="Derived", s1="淨利 ÷ 股數", s2="—")
-qrow(16, "  公司揭露 EPS", {"B": 36.75, "C": 25.33, "D": 19.70}, fmt="0.00", ann="", tag="Verified", s1=HISE, s2="FY2025 36.75（HiStock、Goodinfo、聚財網；stockanalysis 列 36.14，口徑未載明）；1Q26 9.53、2Q26 15.80；3Q26 19.70、1–3Q26 45.03（公開資訊觀測站 t164sb04）")
+qrow(16, "  公司揭露 EPS", {"B": 36.75, "C": 25.33, "D": 19.70}, fmt="0.00", ann="", tag="Verified", s1=HISE, s2="FY2025 基本 36.75（健策 114 年度合併財務報告（資誠，會計師查核）合併綜合損益表；stockanalysis 列的 36.14 是稀釋 EPS）；1Q26 9.53、2Q26 15.80；3Q26 19.70、1–3Q26 45.03（公開資訊觀測站 t164sb04）")
 SPL = [(17, "AI 加速器均熱片營收（＝營收 × AI 占比）", "=B4*ai_25", "=F4*ai_26"),
        (18, "其他散熱營收（＝營收 ×（散熱占比 − AI 占比））", "=B4*(th_25-ai_25)", "=F4*(th_26-ai_26)"),
        (19, "導線架、精密沖壓與其他（＝營收 ×（1 − 散熱占比））", "=B4*(1-th_25)", "=F4*(1-th_26)")]
@@ -465,7 +467,7 @@ PL["A1"] = "PL — 健策損益（十億新台幣；EPS 新台幣；歸屬母公
 PL["A2"] = "灰底＝FY2030–FY2032 收斂法（上游只到 2029）：營收年增線性收斂到 fade_g、淨利率線性收斂到 fade_m（In 頁 J 節），非驅動因子推導"
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A（樂觀）：顆數基準（tsmc 係數 A＝1.0）；奇鋐模型液冷市場 A；可拆式上蓋單價、份額、液冷份額取高值",
-         "B": "情境 B（基準）：tsmc 係數 B（CY2028 ×0.8、CY2029 ×0.85）；液冷市場 B；公司特有變數取基準",
+         "B": UMT("情境 B（基準）：tsmc 係數 B（CY2028 ×{28}、CY2029 ×{29}）；液冷市場 B；公司特有變數取基準"),
          "C": "情境 C（保守）：tsmc 係數 C（CY2028–29 ×0.6）；液冷市場 C；可拆式上蓋單價、份額、液冷份額取低值"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **SCN_P[s])
@@ -682,10 +684,18 @@ tset(49, "band", "價格帶（DCF 保守～樂觀）", [f'=TEXT(D{_D12},"#,##0")
 tset(50, "pr", "歷史倍數檢查：現價隱含 P/E 的十年分位（A／B／C）", [(lambda e: f"=IF(px/{e}<MIN({PE10}),0,IF(px/{e}>MAX({PE10}),1,PERCENTRANK({PE10},px/{e})))")(f"PL!{FC[2028]}{SUMR[(s, 'eps')]}") for s in SC], "0%",
      "現價 ÷ 各情境 FY2028 EPS 在 2016–2025 年底 P/E（第 6 節 Goodinfo）的分位；只作檢查，不進目標價")
 V.cell(51, 1, "目標價方法")
-V["B51"] = ("DCF（v0.2 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），"
+# v0.2.9：長說明改文字公式（每段字串 ≤120 字），情境 B 係數讀 um28_B／um29_B
+def _FT51(t):
+    out = []
+    for k, part in enumerate(t.split("{28}／{29}")):
+        if k:
+            out.append('TEXT(um28_B,"0.00")&"／"&TEXT(um29_B,"0.00")')
+        out += ['"' + part[a:a + 120].replace('"', '""') + '"' for a in range(0, len(part), 120)]
+    return "=" + "&".join(out)
+V["B51"] = _FT51("DCF（v0.2 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），"
             "g＝MIN(3%, 台灣 10 年期公債殖利率)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋台灣國家風險溢酬），β 為自算產業 β（TW 散熱／電源同業中位數，Blume 調整）依健策 D／E 重新加槓桿；資本支出、折舊與營運資金見 DCF 頁。"
             "Comparable：奇鋐、雙鴻、Vertiv、台達電前瞻 P/E 中位數（散熱與液冷主流比較組，不放 A 股）；健策現價前瞻 P/E 約 59x，遠高於同業（均熱片近乎寡占、毛利率約 47%），Comparable 未給寡占溢價，方向偏低。"
-            "情境對應：A＝樂觀（顆數基準、可拆式上蓋與份額高值）、B＝基準（顆數 ×0.8／0.85、基準）、C＝保守（顆數 ×0.6、低值）")
+            "情境對應：A＝樂觀（顆數基準、可拆式上蓋與份額高值）、B＝基準（顆數 ×{28}／{29}、基準）、C＝保守（顆數 ×0.6、低值）")
 for r_ in (_DTP, 36, 40):
     V[f"B{r_}"].fill = KEY
 V.cell(40, 1).font = BOLD
@@ -926,7 +936,7 @@ _I = lambda k: f"In!E{_row(IN, k, exact=True)}"
 _pa, _pb, _pc = (_row(PL, f"情境 {s}", exact=True) for s in ("A", "B", "C"))
 _PS = {"A": _pa, "B": _pb, "C": _pc}
 _P = lambda lab, c, s="A": f"PL!{c}{_row(PL, lab, _PS[s], exact=True)}"
-_BLK = {s: next(r_ for r_ in range(_PS["C"] + 1, PL.max_row + 1) if str(PL.cell(r_, 1).value or "").startswith(f"情境 {s}（")) for s in ("A", "B", "C")}   # 各情境推導區塊
+_BLK = {s: next(r_ for r_ in range(_PS["C"] + 1, PL.max_row + 1) if str(PL.cell(r_, 1).value or "").lstrip('="').startswith(f"情境 {s}（")) for s in ("A", "B", "C")}   # 各情境推導區塊
 _PD = lambda lab, c, s: f"PL!{c}{_row(PL, lab, _BLK[s])}"
 _U = lambda lab, c: f"Units!{c}{_row(UN, lab)}"
 _S = lambda lab, c: (f"Sens!A{_row(SE, lab, 4)}", f"Sens!{c}{_row(SE, lab, 4)}")
@@ -1048,6 +1058,9 @@ if _CR:
     import px1120_post as PX20
     print(PX.apply(wb, P13))
     print(PX20.apply(wb, P13))
+# v0.2.9（2026-12-07，Gemini G-A01 第 07 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.2.8', ver='v0.2.9', built="2026-12-07", note='依 114 年度合併財務報告（查核）與 115 年第三季合併財務報告（核閱）更正（Gemini G-A01 第 07 批 A01-jentech-01、02）——(1) WACC 與 NOPAT 稅率 18.96% → 19.45%：改用查核所得稅費用 ÷ 稅前（原 1 − 歸母淨利 ÷ 稅前混入非控制權益）；(2) 12 個月內股利改最近一次已發放年度：114 年度現金股利 3,187,141 千元 ÷ 評價用股數＝21.65 元（原 FY2025 發放率 × FY2026 錨點 EPS＝41.77 元，且分母用稀釋 EPS；規格 3a）；(3) 情境 B 顆數係數說明改讀 um28_B／um29_B；限制員工權利新股 471 千股、36.14 為稀釋 EPS 的說明改為已確認。以 12 月 4 日收盤 5,100 計加權目標價 4,004.82 → 4,006.95，中立不變', short='稅率改查核所得稅、股利改最近一次已發放年度（Gemini G-A01 第 07 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "jentech")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("JT_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

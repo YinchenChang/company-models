@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 import sys
 from pathlib import Path
 
@@ -29,6 +30,7 @@ CASES = [
     ("px", "IPO 發行價 70／78（淨募資、私募股數、選擇權庫藏股連動；現價維持 mkt_px）", {"ipo_px": 70}, {"ipo_px": 78}, "$70", "$78"),
     ("pbi", "首次公益發行 846.84M 股不計", None, {"val_pbi_switch": 0}, "基準（計入）", "不計"),
     ("vmo", "捐贈配對已歸屬義務 553.44M 股不計", None, {"val_vmo_switch": 0}, "基準（計入）", "不計"),
+    ("roll", "Amazon 滾存可轉換票據 1,563.62M 股不計（v0.2.4 以前口徑）", None, {"val_roll_switch": 0}, "基準（計入）", "不計"),
     ("nol", "2026Q4 以前 NOL 視為無限（明確期不繳稅）", None, {"val_nol_inf_switch": 1}, "基準", "NOL 無限"),
     ("wc", "營運資金 ±5% 營收增量", {"val_wc_rate": 0.05}, {"val_wc_rate": -0.05}, "＋5%（投入）", "−5%（釋出）"),
     ("comp", "Comparable 不調整（倍數不乘 FCF 利益率比例）", None, {"val_comp_adj_switch": 0}, "基準（調整）", "不調整"),
@@ -53,7 +55,7 @@ def main():
             jobs[f"{k}_lo"] = lo
         if hi:
             jobs[f"{k}_hi"] = hi
-    res = run_many(model, jobs, reader, workers=4)
+    res = run_many(model, jobs, reader, workers=int(os.environ.get("VAL_WORKERS", "4")))
     base = res["base"]["VAL_TP_W"]
     cases = []
     for k, name, lo, hi, ll, hl in CASES:

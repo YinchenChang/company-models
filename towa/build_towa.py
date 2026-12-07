@@ -16,6 +16,8 @@ import cycle_position as CP
 import fcff_dcf as FD   # v0.3（2026-11-05）：標準版 DCF（無槓桿自由現金流 FCFF＋WACC）共用模組（docs/plan/個股DCF標準規格.md）
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
+# v0.3.9（Gemini G-A01 第 08 批 OBS-B08-01）：情境 B 顆數係數說明文字改讀 um28_B／um29_B
+UMT = lambda t: '="' + t.replace('"', '""').replace("{28}", '"&TEXT(um28_B,"0.00")&"').replace("{29}", '"&TEXT(um29_B,"0.00")&"') + '"'
 KEY = PatternFill("solid", fgColor="FFF2CC"); FADE = PatternFill("solid", fgColor="E7E6E6")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -252,7 +254,7 @@ _m2 = list(FD.in_rows(dict(
         date="2026-12-31（統一評價日；FY2026 只計評價日後一季；資產負債表日 2026-09-30〔v0.3.6 起；v0.3.2–v0.3.5 為 06-30〕的淨現金與投資以 stub 期滾到評價日）", amt="¥B", shu="十億股", ccy="¥",
         rf_us=(0.05, _US10[0], _US10[1]),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=TQ2BS + "（v0.3.6 起；v0.3.2–v0.3.5 為 2026-06-30 stockanalysis）",
-                  div=(0, "Verified", "2026-09-30 → 2026-12-31 無已宣告股利（公司年度股利期末一括，無中間配當；FY2026 期末股利預想 ¥30 屬預想、於 2027-05 決議，列在 dps_tgt）；無已宣告買回", "只扣已宣告者")),
+                  div=(0, "Verified", "2026-09-30 → 2026-12-31 無已宣告股利（公司年度股利期末一括，無中間配當；FY2026 期末股利預想 ¥30 屬預想、於 2027-05 決議；dps_tgt 用最近已發放年度 FY2025 ¥20）；無已宣告買回", "只扣已宣告者")),
         rf=(0.02817, "財務省 國債金利情報（https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv）：2026-11-02 10 年期 2.817%（本月檔最早一日；2026-11-04 為 2.855%）",
             "Trading Economics 2026-11-05 為 2.76%（https://tradingeconomics.com/japan/government-bond-yield）；10 月逐日值未取得，取 v0.3.2 現價日（10-23）之後最近可得值；第三輪修正現價改 2026-11-04（同日 2.855%），rf 未改（不在該輪範圍）；同 Kioxia、味之素", "無風險利率（日本 10 年期公債殖利率，2026-11-02）"),
         beta_fixed=("=(beta_u-beta_du)*(1+(1-tax_w)*beta_de)", "=beta_u*(1+(1-tax_w)*beta_de)", "=(beta_u+beta_du)*(1+(1-tax_w)*beta_de)", "Derived",
@@ -266,10 +268,10 @@ _m2 = list(FD.in_rows(dict(
         debt=("=14+1.78+3.28", "Verified", TQ2BS + "：短期借入金 14,000,000＋1年内返済予定の長期借入金 1,780,000＋長期借入金 3,280,000＝19,060,000", "2026-03-31 借入金合計 17,620,000；v0.3.5 為 06-30 stockanalysis Total Debt 20.59 − 租賃 0.352＝20.238"),
         lease=(1.192, "Derived", TQ2BS + "：決算短信未單列リース債務（含負債「その他」），以資產側リース資産（純額）1,192,422 代理", "v0.3.5 與初版沿用 stockanalysis 2026-03-31 Long-Term Leases 0.352（Assumed）；改用資產側純額約每股低 ¥11"),
         cash=(32.148, "Verified", TQ2BS + "：現金及び預金 32,148,312", "2026-03-31：28,431,711；v0.3.5 為 06-30 stockanalysis 29.725"),
-        inv=(13.962, "Verified", TQ2BS + "：投資その他の資産「その他」13,961,711（含投資有価証券，未別掲；その他有価証券評価差額金 4,948,622 → 7,594,251）", "「その他」可能含繰延税金資産、保證金等非投資項目；若約 2B 為非投資項目，目標價約低 15 日圓、評等不變（獨立核對估算）。口徑：原模型為 stockanalysis Long-Term Investments（03-31 9.957，與同日 PDF「その他」9.726 相近），故改用此列；含少量非投資項目，略偏高。以帳面計入；Sens：不計"),
+        inv=(0, "Assumed", "v0.3.9 同版修正（獨立核對必修，規格 3a「組成不明的其他金融資產不計」）：比照 Disco、東京精密改取 2026 年 3 月期決算短信資產負債表「投資有価証券」帳面值——找不到：2026 年 3 月期決算短信原文未取得（Drive 原文留存只有中間短信與決算說明資料）；" + TQ2BS + " 的 2026-03-31 比較欄同樣只列投資その他の資産「その他」9,726,307 千円（未別掲投資有価証券），故設 0", "原值 13.962＝2026-09-30「その他」13,961,711 千円全額（含投資有価証券，另含繰延税金資産、保證金等，組成不明）；中間短信本文：「その他」所含投資有価証券上半增加 3,858 百萬円、その他有価証券評価差額金 4,948,622 → 7,594,251 千円（投資有価証券應為「その他」的大部分，設 0 偏保守）；取得 3 月期短信單列數後改回帳面值。Sens 原有「不計」案與本值同"),
         mi=(0.0, "Verified", SA_BS + "：未報少數股權", "—"),
         sh=("=shares/1000", "Derived", "＝In 頁 shares（第一季期中平均 75.03 百萬股，不含 J-ESOP 信託持股）÷ 1000", "與 EPS 同一股數口徑"),
-        dps=(30, "Interested-party", "公司 2026-11-06 修正期末股利預想 ¥24 → ¥30（" + MDJ + "；松井證券新聞 2026-11-06 同值）；FY2025 期末 ¥20（2026-06 支付）", "評價日到目標時點之間一次（FY2026 期末，2027-06 支付；以預想 ¥30 計；v0.3.5 為 ¥24）"),
+        dps=("=20*75.028019/shares", "Derived", "v0.3.9 同版修正（規格 3a：最近一次已發放年度現金股利總額 ÷ 評價用股數）：" + FR27Q2 + " p.1「2.配当の状況」2026年3月期 期末 20.00 円、年間合計 20.00 円（2026-06 支付；無中間配當）× p.2 2026年3月期 期末流通股數（發行 75,157,367 − 自己株式 129,348＝75,028,019 股）＝約 1,500.6 百萬円 ÷ shares（約每股 20 円）", "原 30 円＝公司 2027 年 3 月期期末配當予想（2026-11-06 由 24 円上修；屬預想，規格 3a 不用）；評價日到目標時點之間假設同此水準（Assumed）"),
         t_tgt=(1.0, "目標價為評價日後 12 個月（2027-12-31）"),
         fc_da=(None, "=(2.686/50.471+2.822/53.479+3.27/54.365)/3", None, "Derived",
                SA_CF + "：近三年（本模型 FY2023–FY2025）折舊攤銷 ÷ 營收平均＝5.3%／5.3%／6.0%（D&A 2,686／2,822／3,270；營收 50,471／53,479／54,365）", "各年同一比例（不收斂）"),
@@ -460,7 +462,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — TOWA 損益（¥B；FY2025 實績；FY2026 錨定公司全年指引；FY2027–FY2029 驅動推導；FY2030–FY2032 收斂法見底部）。頂端為摘要，下方為三情境各一個完整推導區塊"
 TITLES = {"A": "情境 A（順利）：上游 A（HBM 位元 A、顆數係數 A、設備市場 A）；AI 封膠市占不流失；增量營益率 +3pt",
-          "B": "情境 B（平平）：上游 B（2028 顆數 ×0.8、2029 ×0.85；設備市場 B 2028 見頂）；市占流失 3pt；增量營益率＝迴歸",
+          "B": UMT("情境 B（平平）：上游 B（2028 顆數 ×{28}、2029 ×{29}；設備市場 B 2028 見頂）；市占流失 3pt；增量營益率＝迴歸"),   # v0.3.9：係數改讀 um28_B／um29_B（原寫死 ×0.8／0.85）
           "C": "情境 C（不如預期）：上游 C（2028–29 顆數 ×0.6；設備市場 C 2027 見頂）；市占流失 8pt；增量營益率 −5pt"}
 PB = {}; r0 = 60
 for s in SC:
@@ -527,7 +529,7 @@ MF = "#,##0"; YRS6 = (2027, 2028, 2029, 2030, 2031, 2032)
 # 第 1–6 節先寫在第 60 列起（第 0 節要引用 P/E 範圍），第 0 節放最前面（第 4 列起）
 b1 = 60
 V.cell(b1, 1, "1. 10 年 P/E（年底）").font = BOLD
-hdr(V, b1 + 1, ["年底", "收盤價（分割調整後）", "來源2：株探 年足終值", "兩者差距", "當期 FY EPS（調整後）", "P/E 當期", "", "", "標記", "說明"])
+hdr(V, b1 + 1, ["年底", "收盤價（分割調整後）", "來源2：株探 年足終值", "兩者差距", "當期 FY EPS（調整後）", "P/E 當期", "P/E（去掉 2019；敏感度用）", "", "標記", "說明"])
 PX = {2016: (549.00, 548), 2017: (730.00, 729), 2018: (194.33, 194), 2019: (394.00, 393), 2020: (700.33, 700), 2021: (1081.67, 1081),
       2022: (563.33, 563), 2023: (2376.67, 2376), 2024: (1546.00, 1546), 2025: (2150.00, 2150)}
 p1 = b1 + 2
@@ -537,6 +539,8 @@ for i, y in enumerate(range(2016, 2026), p1):
     V.cell(i, 5, f"=Hist!J{i - p1 + 6}"); V.cell(i, 6, f"=B{i}/E{i}")
     for c, fm in (("B", "#,##0.00"), ("C", "#,##0"), ("D", "0.00%"), ("E", "#,##0.00"), ("F", "0.0")): V[f"{c}{i}"].number_format = fm
     V.cell(i, 9, "Verified")
+    if y != 2019:   # v0.3.9（A01-towa-01）：G 欄＝去掉 2019 年（極端值）的 P/E，供敏感度分位（取代聯集運算子）
+        V.cell(i, 7, f"=F{i}").number_format = "0.0"
     V.cell(i, 10, "來源1：Yahoo Finance 月線 12 月 Close（已依 2024 年分割調整）；來源2：株探 年足（取整）；EPS：Hist 頁" if y == 2016 else ("FY2019 EPS 僅 4.92（淨利 3.7 億），P/E 80 倍為極端值" if y == 2019 else ""))
 PE = f"F{p1}:F{p1 + 9}"
 q = p1 + 11
@@ -549,7 +553,7 @@ PCT_ROWS = (q + 1, q + 4)
 V.cell(q + 5, 1, "年數"); V[f"B{q + 5}"] = f"=COUNT({PE})"
 V.cell(q + 6, 1, "敏感度：去掉 2019 年（極端值）時 25／50／75 分位")
 for j, p in enumerate((0.25, 0.5, 0.75)):
-    V.cell(q + 6, 2 + j, f"=PERCENTILE(({'F%d:F%d' % (p1, p1 + 2)},{'F%d:F%d' % (p1 + 4, p1 + 9)}),{p})").number_format = "0.0"
+    V.cell(q + 6, 2 + j, f"=PERCENTILE(G{p1}:G{p1 + 9},{p})").number_format = "0.0"   # v0.3.9（A01-towa-01）：原聯集 (F..:F..,F..:F..) 經 LibreOffice 存成波浪號，Excel 無法開檔；改讀 G 欄輔助欄
 q += 8
 V.cell(q, 1, "3. FY2027 的循環位置（設備股共用規則；見頂年度讀設備市場模型，不在本模型另訂）").font = BOLD
 V.cell(q + 1, 1, CP.rule_text(PEAK)); CYCR = q + 1
@@ -618,8 +622,8 @@ _eb = lambda s_, y: f"PL!{FYC[y]}{PB[s_]['oi']}" if y <= 2029 else f"=PL!{EXTC[y
 DPATHS = [dict(name=s_, label=f"情境 {s_}（{SCN[s_]}）", rev={y: f"PL!{EXTC[y]}{EXT[s_]['rev']}" for y in FY_X}, rev0=f"PL!{EXTC[2025]}{EXT[s_]['rev']}",
                ebit={y: _eb(s_, y) for y in FY_X}, tax={y: "tax_w" for y in FY_X}, ebit_note="FY2030 起＝淨利 ÷ nioi") for s_ in SC]
 RDCF = FD.write_detail(DCFW, 4, DPATHS, FY_X, 0.25, title="三情境 FCFF 明細（¥B；FY2026＝2026-04～2027-03，評價日 2026-12-31 後只計一季）", stub=True)   # v0.3.2：stub 期淨現金滾到評價日（模型無資本支出／折舊列，維持占營收比例）
-RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="32.148+13.962-19.06-1.192",
-                              nc_note="2026-09-30 資產負債表（¥B；公司第 2 四半期決算短信 p.4–5；v0.3.6 起，以 stub 期滾到評價日 2026-12-31）：現金及び預金 32.148＋投資（投資その他の資產「その他」）13.962 − 借入金 19.06 − 租賃 1.192（リース資産純額代理）") + 1
+RDCF["end"] = FD.write_checks(DCFW, RDCF["end"], nc_bs="32.148+0-19.06-1.192",
+                              nc_note="2026-09-30 資產負債表（¥B；公司第 2 四半期決算短信 p.4–5；v0.3.6 起，以 stub 期滾到評價日 2026-12-31）：現金及び預金 32.148＋投資 0（v0.3.9 同版修正：投資有価証券未別掲、3 月期短信未取得，設 0；原「その他」13.962 不計）− 借入金 19.06 − 租賃 1.192（リース資産純額代理）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGHI": DCFW.column_dimensions[_c].width = 13
 assert FD.summary_rows(stub=True) <= 20   # 摘要寫在第 5–24 列，0.2 節第 26 列不動
@@ -1119,6 +1123,9 @@ import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme_note.txt"), encoding="utf-8").read().strip()
 print(P1120.apply(wb, _HERE, dict(ver="v0.3.8", old_ver="v0.3.7", tk="6315.T", old_date="2026-11-13", note=_N1120 + " ",
                                   sweep=(("2026-11-13 收盤", "2026-11-20 收盤"), ("日線收盤 2026-11-13", "日線收盤 2026-11-20")))))
+# v0.3.9（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-towa-01、OBS-B08-01、SUG-B08-02）——(1) Val 頁去掉 2019 年的 P/E 分位改讀 G 欄輔助欄，不再用聯集運算子（LibreOffice 存檔時改寫成波浪號，Microsoft Excel 無法開檔），數值不變；(2) PL 頁情境 B 標題的顆數係數改讀 um28_B／um29_B（原寫死 ×0.8／0.85）；(3) Sources 頁刪去過時的「第二季決算短信本輪未取得」。目標價與評等不變；同版修正（2026-12-07 獨立核對必修，規格 3a）：非營業投資 inv_v 13.962 → 0（原為「投資その他の資産・その他」全額、組成不明；3 月期決算短信未取得、中間短信未別掲投資有価証券）；期間股利 dps_tgt 30 円（FY2026 預想）→ 最近已發放年度 2026年3月期 20 円 × 75,028,019 股 ÷ 股數（約 20 円）。同版修正後以 12 月 4 日收盤計加權目標價 1,372.99 → 1,272.79，放空不變（本句之前「目標價與評等不變」指第 08 批更正本身）', short='Excel 開檔修正、情境 B 係數文字（Gemini G-A01 第 08 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "towa")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("TOWA_ROWS"):
