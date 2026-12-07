@@ -652,8 +652,8 @@ for i, (nm, tk, pe, dt) in enumerate(PEERS, 28):
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "ABF 載板同業：Ibiden、景碩、南電、三星電機、AT&S（無中國 A 股）；報價統一為 2026-11-04 收盤（第三輪修正）")
 EPSPL = lambda s_, y: f"PL!{FC[y]}{SUMR[(s_, 'eps')]}"   # v0.4：0.1 節改為 FCFF 摘要後，EPS 直接讀 PL 摘要
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(2/12*{EPSPL(s_, 2027)}+10/12*{EPSPL(s_, 2028)})" for s_ in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=(" + "+".join(f"tp_w{s_}*(2/12*{EPSPL(s_, 2027)}+10/12*{EPSPL(s_, 2028)})" for s_ in SC) + ")*a26_shend/sh_v", None, None], "0.00",
+     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）；v0.4.9 起依規格 3a 以評價用稀釋後股數計（Andy 2026-12-07 15:33 核可）：× a26_shend ÷ sh_v（PL 頁股數基礎 a26_shend 換成評價用股數 sh_v，含價內可轉債轉換股數；淨利不加回可轉債利息）")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -1087,7 +1087,7 @@ for _r7, _new7 in zip(_vr7, ["v0.4.7（2026-12-06）：依 115 年第三季合�
 # v0.4.8（2026-12-07，Gemini G-A01 ibiden-01 連動）：上游 Ibiden v0.5.9 FY2026 營收預測 550 → 565 十億日圓（每顆 NVIDIA 加速器載板金額讀 Ibiden Units 頁），本模型公式不改；版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev="v0.4.7", ver="v0.4.8", built="2026-12-07", note="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）：Ibiden FY2026 營收預測 550 → 565 十億日圓（公司中間期決算短信上修，預設全數歸電子事業），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 215.31 → 223.92 美元，加權目標價 369.38 → 372.93 元、評等放空不變；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）"))
-print(_vn.apply(wb, prev="v0.4.8", ver="v0.4.9", built="2026-12-07", note="上游 Ibiden v0.5.10 改值連動（FY2026 事業別營收歸屬修正，Andy 2026 年 12 月 7 日核可）：Ibiden FY2026 電子事業營收預測 390 → 385 十億日圓（上修額改依二手報導的事業別值，餘額分攤陶瓷與其他），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 223.92 → 221.05 美元；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.10 改值連動（事業別營收歸屬修正）"))
+print(_vn.apply(wb, prev="v0.4.8", ver="v0.4.9", built="2026-12-07", note="上游 Ibiden v0.5.10 改值連動（FY2026 事業別營收歸屬修正，Andy 2026 年 12 月 7 日核可）：Ibiden FY2026 電子事業營收預測 390 → 385 十億日圓（上修額改依二手報導的事業別值，餘額分攤陶瓷與其他），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 223.92 → 221.05 美元；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.10 改值連動（事業別營收歸屬修正）；Comparable 改用稀釋後股數（規格 3a，Andy 2026-12-07 15:33 核可）：前瞻 EPS 以評價用股數 sh_v（含價內可轉債轉換股數）計，淨利不加回可轉債利息；Comparable 改用稀釋後股數"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "unimicron")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("UNIMICRON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

@@ -624,8 +624,8 @@ for i, (nm, tk, pe, dt, src) in enumerate(PEERS, 28):
     V.cell(i, 4, dt); V.cell(i, 5, src); V.cell(i, 6, "Interested-party")
 PEER_LAST = 27 + len(PEERS)
 tset(33, "pmed", "同業前瞻 P/E 中位數", [f"=MEDIAN(C28:C{PEER_LAST})", None, None], "0.0", "雲端伺服器 ODM／EMS 同業：廣達、緯創、鴻海、Supermicro、Celestica（不含 A 股）")
-tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=" + "+".join(f"tp_w{s_}*(2/12*{_E(s_, 2027)}+10/12*{_E(s_, 2028)})" for s_ in SC), None, None], "0.00",
-     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）")
+tset(34, "feps", "12 個月後的前瞻 EPS（情境加權）", ["=(" + "+".join(f"tp_w{s_}*(2/12*{_E(s_, 2027)}+10/12*{_E(s_, 2028)})" for s_ in SC) + ")*q_sh/sh_v", None, None], "0.00",
+     "約 2027-10 時的未來 12 月 EPS ≈ 2／12 × FY2027＋10／12 × FY2028（會計年度＝日曆年）；v0.2.11 起依規格 3a 以評價用稀釋後股數計（Andy 2026-12-07 15:33 核可）：× q_sh ÷ sh_v（PL 頁股數基礎 q_sh 換成評價用股數 sh_v，含價內可轉債轉換股數；淨利不加回可轉債利息）")
 tset(35, "comptp", "Comparable 目標價", ["=B33*B34", None, None], "0.00", "同業中位數 × 前瞻 EPS")
 V.cell(37, 1, "0.3 結論").font = BOLD
 hdr(V, 38, ["項目", "數值", "", "", "說明"])
@@ -1012,7 +1012,7 @@ VER_NOTE_WIWYNN = ("依 115 年第三季合併財務報告更正（Gemini G-A01 
                    "以 12 月 4 日收盤 1,550 計加權目標價 2,971.71 → 2,977.70（DCF 3,115.57 → 3,127.55），強力買進不變；可轉債全數轉換的另一數見展示層重點 1")
 print(_vn.apply(wb, prev="v0.2.9", ver="v0.2.10", built="2026-12-07", note=VER_NOTE_WIWYNN, short="債務、現金與股利改 3Q26 財報附註（Gemini G-A01 第 03 批）"))
 # v0.2.11（2026-12-07）：規格 3a 可轉債價內即視為已轉換（Andy 2026-12-07 核可）；In 頁 cb_cv、Sens「可轉債處理」案例
-print(_vn.apply(wb, prev="v0.2.10", ver="v0.2.11", built="2026-12-07", short="規格 3a 可轉債價內即視為已轉換（Andy 2026-12-07 核可）", note="規格 3a 可轉債價內即視為已轉換（Andy 2026-12-07 核可；取代「現價為轉換價三倍以上」門檻）——海外第二次可轉債轉換價 1,396.46 元，12 月 4 日收盤 1,550（1.11 倍）價內：""債務不列可轉債面額 50.227（debt_v 184.044 → 133.817 十億元），評價用股數加面額 ÷ 轉換價 35.968 百萬股（584.337 → 620.305 百萬股）；處理由 In 頁 cb_cv 依現價是否高於轉換價自動切換，""Sens 新增「可轉債處理」案例（列債務面額 ～ 視為已轉換）。以 12 月 4 日收盤 1,550 計加權目標價 2,977.70 → 2,936.01（DCF 3,127.55 → 3,044.17），強力買進不變；Comparable 的 EPS 未隨可轉債稀釋"))
+print(_vn.apply(wb, prev="v0.2.10", ver="v0.2.11", built="2026-12-07", short="規格 3a 可轉債價內即視為已轉換（Andy 2026-12-07 核可）；Comparable 改用稀釋後股數", note="規格 3a 可轉債價內即視為已轉換（Andy 2026-12-07 核可；取代「現價為轉換價三倍以上」門檻）——海外第二次可轉債轉換價 1,396.46 元，12 月 4 日收盤 1,550（1.11 倍）價內：""債務不列可轉債面額 50.227（debt_v 184.044 → 133.817 十億元），評價用股數加面額 ÷ 轉換價 35.968 百萬股（584.337 → 620.305 百萬股）；處理由 In 頁 cb_cv 依現價是否高於轉換價自動切換，""Sens 新增「可轉債處理」案例（列債務面額 ～ 視為已轉換）。以 12 月 4 日收盤 1,550 計加權目標價 2,977.70 → 2,854.02（可轉債轉換 → 2,936.01，DCF 3,127.55 → 3,044.17；Comparable 改稀釋後股數 2,190.64 → 2,063.61 → 2,854.02），強力買進不變；Comparable 的 EPS 未隨可轉債稀釋；Comparable 改用稀釋後股數（規格 3a，Andy 2026-12-07 15:33 核可）：前瞻 EPS 以評價用股數 sh_v（含價內可轉債轉換股數）計，淨利不加回可轉債利息"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wiwynn")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("R4_NOOP"): pass
