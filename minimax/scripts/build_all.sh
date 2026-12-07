@@ -12,6 +12,7 @@ python3 build_xlsx.py "$X" >/dev/null
 python3 scripts/recalc.py "$X"
 python3 scripts/sensitivity.py "$X" >/dev/null
 python3 scripts/recalc.py "$X"
+python3 ../tools/model_governance/excel_names.py --fix "$X" >/dev/null   # v0.2.7：存檔前修具名範圍與 A1／RC 撞名（派工規則）
 python3 build_html.py "$X" out/sensitivity.json "$H"
 # 驗收：HTML 數字逐一對照 Excel、無外部引用（M3 起）；Checks 合計與錯誤值
 python3 scripts/check_html.py "$X" "$H"

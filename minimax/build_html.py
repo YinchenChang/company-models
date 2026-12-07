@@ -9,6 +9,9 @@ xl, out = sys.argv[1], sys.argv[-1]
 D = load(xl)
 import re as _re, openpyxl as _ox
 VER = _re.search(r'v\d+\.\d+\.\d+', _ox.load_workbook(xl, read_only=True)['README']['A1'].value).group(0)   # 版本取自 xlsx README A1
+import os as _os_b
+_bd = _re.search(r'(20\d\d)(\d\d)(\d\d)_', _os_b.path.basename(xl))
+BUILT = f"{_bd.group(1)}-{_bd.group(2)}-{_bd.group(3)}" if _bd else ''   # v0.2.7：頁首日期取自成品檔名（原寫死 2026-10-22；Gemini G-A01 第 10 批 A01-minimax-02）
 
 
 def N(key, y=None, fm='f1'):
@@ -142,7 +145,7 @@ ul{{margin:6px 0;padding-left:20px}}li{{margin:3px 0}}.muted{{color:var(--ink2);
 .mono{{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}}
 </style></head><body><main>
 <h1>MiniMax（00100.HK）收支模型 {VER}</h1>
-<p class="sub">上海稀宇科技｜比照 OpenAI 收支模型（MW 主軸、P×Q 回本比值、Tokenomics 官方快照）｜FY2025 實際、FY2026 上半年實際＋下半年推估、FY2027–2030 推估｜2026-10-22｜單位 US$M</p>
+<p class="sub">上海稀宇科技｜比照 OpenAI 收支模型（MW 主軸、P×Q 回本比值、Tokenomics 官方快照）｜FY2025 實際、FY2026 上半年實際＋下半年推估、FY2027–2030 推估｜{BUILT}｜單位 US$M</p>
 
 <div class="card ans"><b>命題：</b>MiniMax 每 MW 算力的營收，能否覆蓋每 MW 全成本？若不能，缺口何時出現、由誰補？<br>
 <b>答案（基準）：不能。</b>每 MW 營收由 FY2025 的 ${N('P21',2025,'f2')}M 升到 FY2030 的 ${N('P21',2030,'f2')}M，但每 MW 全成本仍約 ${N('P22',2030,'f1')}M，覆蓋率只從 {N('P23',2025,'f2')}x 升到 {N('P23',2030,'f2')}x。
@@ -176,7 +179,7 @@ ul{{margin:6px 0;padding-left:20px}}li{{margin:3px 0}}.muted{{color:var(--ink2);
 <p class="muted">每 MW 全成本中算力部分固定為合約價 ${N('I02',None,'f0')}M（雲端租用口徑），其餘為人事與其他費用。覆蓋率不受合約價影響：所有 MW 皆由支出 ÷ 合約價換算，合約價只改變 MW 規模與回本比值的水準。</p></div>
 
 <h2>現金路徑（新融資前）</h2>
-<div class="card">{c2}<p class="muted">2026 現金來源：期初 {N('S040',None,'f0')}、IPO 淨額 {N('F02',2026,'f0')}、配售 {N('F03',2026,'f0')}、可轉債 {N('F04',2026,'f0')}；可轉債轉換價 HK${N('S046',None,'f0')} 高於 10-21 推算收盤價 HK${N('V01',2026,'f1')}（已跌破 IPO 價 HK${N('S080',None,'f0')}），基準於 2027 年以現金贖回（流出 {N('F08',2027,'f0')}）。
+<div class="card">{c2}<p class="muted">2026 現金來源：期初 {N('S040',None,'f0')}、IPO 淨額 {N('F02',2026,'f0')}、配售 {N('F03',2026,'f0')}、可轉債 {N('F04',2026,'f0')}；可轉債轉換價 HK${N('S046',None,'f0')} 高於現價（S113 收盤）HK${N('V01',2026,'f1')}（已跌破 IPO 價 HK${N('S080',None,'f0')}），基準於 2027 年以現金贖回（流出 {N('F08',2027,'f0')}）。
 公告 FY2025 經營活動現金流 {N('S089',None,'f1')}，與模型經調整淨利的差額 {N('F21',2025,'f1')}（負＝實際流出較多；營運資金與其他）；1H26 現金流量表未取得。</p></div>
 
 <h2>逐年數字</h2>
@@ -208,7 +211,7 @@ ul{{margin:6px 0;padding-left:20px}}li{{margin:3px 0}}.muted{{color:var(--ink2);
 <div class="card"><ul>
 <li><b>模型：</b>{N('readme',None,'txt')}。Excel 為唯一計算引擎，本頁數字逐一對照 Excel（scripts/check_html.py，納入 CI）。</li>
 <li><b>Tokenomics 官方快照：</b><span class="mono">{N('tk',None,'txt')}</span></li>
-<li><b>市場資料（M2，擷取 2026-10-22；股價 2026-11-06 擷取）：</b>2026-11-20 收盤價 HK${N('S113',None,'f1')}（v0.2.5 換價；v0.2.4 為 11-13 收盤 152.4；v0.2.1–v0.2.3 為 2026-11-05 收盤 170.2；v0.2 為 10-21 推算 {N('S078',None,'f1')}）；市值 ${N('V02',2026,'f0')}M；M3.1 Flash 牌價 {N('S098',None,'f2')}／{N('S099',None,'f2')}（輸入／輸出 $/M）；合約負債 {N('S085',None,'f1')}（2026-06-30）。</li>
+<li><b>市場資料（M2，擷取 2026-10-22；股價見 S113）：</b>2026-11-20 收盤價 HK${N('S113',None,'f1')}（v0.2.5 換價；v0.2.4 為 11-13 收盤 152.4；v0.2.1–v0.2.3 為 2026-11-05 收盤 170.2；v0.2 為 10-21 推算 {N('S078',None,'f1')}）；市值 ${N('V02',2026,'f0')}M；M3.1 Flash 牌價 {N('S098',None,'f2')}／{N('S099',None,'f2')}（輸入／輸出 $/M）；合約負債 {N('S085',None,'f1')}（2026-06-30）。</li>
 <li><b>財務一手：</b>1H26 中期業績公告 2026-08-26（銷售成本 {N('S020',None,'f1')}、營收 {N('S004',None,'f1')}）；FY2025 年度業績公告 2026-03-02；FY2025 現金流量為經濟通轉載年報（二手）。</li>
 </ul></div>
 </main><div id="tip"></div>
