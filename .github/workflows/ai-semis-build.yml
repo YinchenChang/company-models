@@ -49,6 +49,8 @@ on:
       - 'gfs/**'
       - 'tel/**'
       - 'vrt/**'
+      - 'wpg/**'
+      - 'kaori/**'
       - 'abb/**'
       - 'asml/**'
       - 'accton/**'
@@ -136,6 +138,8 @@ on:
       - 'gfs/**'
       - 'tel/**'
       - 'vrt/**'
+      - 'wpg/**'
+      - 'kaori/**'
       - 'abb/**'
       - 'asml/**'
       - 'accton/**'
@@ -274,6 +278,8 @@ jobs:
             "gfs|python3 gfs/build_gfs.py|gfs/dist"
             "tel|python3 tel/build_tel.py|tel/dist"
             "vrt|python3 vrt/build_vrt.py|vrt/dist"
+            "wpg|python3 wpg/build_wpg.py|wpg/dist"
+            "kaori|python3 kaori/build_kaori.py|kaori/dist"
             "abb|python3 abb/build_abb.py|abb/dist"
           )
           failed=0
