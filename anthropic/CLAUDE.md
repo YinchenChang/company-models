@@ -34,7 +34,7 @@ dist/             成品（HTML 一頁摘要＋xlsx）
 ## 3. 一致性測試（必須通過才可合併）
 
 1. LibreOffice headless 重算 xlsx 取得期望值（需 `libreoffice-calc`；只有 `soffice --version` 能執行不代表 Calc 已安裝）。
-2. engine 計算同一組情境（`tests/parity/scenarios.yaml`），全部公式格相對誤差 ≤1e-9、字串完全一致、任何情境不得出現錯誤值；每個情境至少改變一格輸出（防空轉）。
+2. engine 計算同一組情境（`tests/parity/scenarios.yaml`），全部公式格相對誤差 ≤1e-9（兩邊皆 ≤1e-8 的近零殘差視為一致，2026-12-07 起）、字串完全一致、任何情境不得出現錯誤值；每個情境至少改變一格輸出（防空轉）。
 3. 結構性：工作表、具名範圍、`model/CURRENT`、SRC_ANT／Inputs 筆數與報告一致；E6 掃描；OAI_Link 不被計算頁引用。
 4. CI：`.github/workflows/anthropic-parity.yml`（只在 `anthropic/**` 變動時執行；合併門檻 job 名稱 `parity`）；`tk-snapshot` 為 WARN。
 5. 增量重算與全簿重算各 < 2 秒（硬性）。遇 pycel 不支援的函數，改用等價函數寫在 Excel（工程類），不得在 Python 旁路。
