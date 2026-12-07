@@ -93,7 +93,7 @@ asof: 2026-10-25
 - 模型狀態｜Broadcom 個股模型現行 v0.5.9（`avgo/dist/`）[本專案：20261121_Broadcom個股模型_v0.5.9.xlsx]｜下一版更新
 
 ## 來源
-1. 本專案：`avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx`（README、Q、Units、PL、Recon）；`nvidia/dist/20261121_NVIDIA個股模型_v0.3.14.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`、`先驗比對_Arista_20261024.md`；`markets/invest_map/data/models_extract.json`
+1. 本專案：`avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx`（README、Q、Units、PL、Recon）；`nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx`（Units）；AI半導體 `先驗比對_AVGO_20261023.md`、`先驗比對_Arista_20261024.md`；`markets/invest_map/data/models_extract.json`
 2. [Broadcom in Early Financing Talks for OpenAI Chips](https://www.bloomberg.com/news/videos/2026-10-08/broadcom-in-early-financing-talks-for-openai-chips-video)（2026-10-08）
 3. [Broadcom Starts Amassing Funds for Anthropic Chips](https://www.bloomberg.com/news/articles/2026-10-02/broadcom-starts-amassing-60-billion-to-fund-chips-for-anthropic)（2026-10-02，僅標題）
 4. [Broadcom to lend Anthropic up to $42 billion to lease chips](https://finance.yahoo.com/technology/article/broadcom-to-lend-anthropic-up-to-42-billion-to-lease-chips-in-latest-circular-investing-deal-121617505.html)（2026-10-01）

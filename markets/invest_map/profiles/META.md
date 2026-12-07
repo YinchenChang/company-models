@@ -112,7 +112,7 @@ asof: 2026-11-04
 - 每則廣告價格｜2026Q3 價格年增 14%、曝光年增 10%；長期價格年增取 1%／5% 時加權目標價 678.18／743.62 美元 [本專案：20261206_Meta個股模型_v0.2.4.xlsx Q!I48、I47；Sens!D10、D11]｜各季新聞稿的曝光與價格年增
 
 ## 來源
-1. 本專案：meta/dist/20261121_Meta個股模型_v0.2.3.xlsx（README、In、Q、Thesis、PL、CF、Val、Recon、Sens）、meta/README.md、meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md（2026-11-16）
+1. 本專案：meta/dist/20261206_Meta個股模型_v0.2.4.xlsx（README、In、Q、Thesis、PL、CF、Val、Recon、Sens）、meta/README.md、meta/docs/reports/20261111_meta_v0.2.0_驗收採用.md（2026-11-16）
 2. 本專案：meta/data/meta_facts_2026q3.json（2026-10-30 擷取）
 3. 本專案：nebius/data/nebius_facts_20261007.json、coreweave/data/permw_inputs_20261007.json（2026-10-07）
 4. [Meta Platforms DEF 14A 2026（管理層名單）](https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm)（2026-04-16）
