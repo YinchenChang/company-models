@@ -14,27 +14,27 @@ asof: 2026-10-25
 歐美雙棲的 AI 算力雲（neocloud）：自建與承租資料中心、部署 NVIDIA GPU，以多年期合約（Microsoft、Meta 為大戶）出租算力，並用客戶預付款支應部分資本支出。
 
 ## 公司在做什麼
-- 核心是 AI cloud（Nebius AI cloud 分部）：Q3 2026 合併營收 980.8m 美元中 AI cloud 分部占 973.8m（含非經常性 asset-light 營收約 325m）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Q!D4、D7；In!E107]。
-- 大客戶長約：Microsoft、Meta 為大戶 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx README!A21]；Microsoft 專用容量在 Vineland, New Jersey（build-to-suit 承租、300 MW，2026 年底交付過半）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Sites!A10、B10、C10、E10]；合約金額（Microsoft、Meta）本專案模型未收錄，外部說法見「主要客戶」。
-- 與 CoreWeave 不同的資金設計是「客戶預付」：公司稱 2026 年預期客戶預付約 10bn（對資本支出約 27bn，37%）、2027 年預期 17–20bn（對資本支出 40–45bn，約 43%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!H133、H84]（[Interested-party]）。
-- 非核心事業與持股：Avride、TripleTen 與沖銷併為其他事業，模型以 Q3 年化約 28m 營收、零毛利處理 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx README!A13；In!E108、I108]；非上市權益證券投資帳面 1.6039bn（ClickHouse 等）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!B123、E123]。
+- 核心是 AI cloud（Nebius AI cloud 分部）：Q3 2026 合併營收 980.8m 美元中 AI cloud 分部占 973.8m（含非經常性 asset-light 營收約 325m）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Q!D4、D7；In!E107]。
+- 大客戶長約：Microsoft、Meta 為大戶 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx README!A21]；Microsoft 專用容量在 Vineland, New Jersey（build-to-suit 承租、300 MW，2026 年底交付過半）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Sites!A10、B10、C10、E10]；合約金額（Microsoft、Meta）本專案模型未收錄，外部說法見「主要客戶」。
+- 與 CoreWeave 不同的資金設計是「客戶預付」：公司稱 2026 年預期客戶預付約 10bn（對資本支出約 27bn，37%）、2027 年預期 17–20bn（對資本支出 40–45bn，約 43%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!H133、H84]（[Interested-party]）。
+- 非核心事業與持股：Avride、TripleTen 與沖銷併為其他事業，模型以 Q3 年化約 28m 營收、零毛利處理 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx README!A13；In!E108、I108]；非上市權益證券投資帳面 1.6039bn（ClickHouse 等）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!B123、E123]。
 
 ## 主要產品與營收占比
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| AI cloud | GPU 算力租用＋雲端軟體 | 99.3%（973.8 ÷ 980.8m） | Q3 2026 | [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Q!D4、D7]（[Derived]） |
-| 其他事業（Avride、TripleTen 等，合計） | 自駕、教育科技 | 0.7%（980.8 − 973.8＝7.0m） | Q3 2026 | [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Q!D4、D7]（[Derived]） |
+| AI cloud | GPU 算力租用＋雲端軟體 | 99.3%（973.8 ÷ 980.8m） | Q3 2026 | [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Q!D4、D7]（[Derived]） |
+| 其他事業（Avride、TripleTen 等，合計） | 自駕、教育科技 | 0.7%（980.8 − 973.8＝7.0m） | Q3 2026 | [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Q!D4、D7]（[Derived]） |
 
-- 其他事業逐項營收：本專案未建立；其他事業 EBITDA 假設含在營業費用率內（零毛利處理）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!I108]。
-- Q3 合併調整後 EBITDA 率 47.5%（0.4658 ÷ 0.9808bn；含非經常性 asset-light 營收）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Recon!B13；Q!D4、D6]。
-- 公司指引：FY2026 營收 3.0–3.4bn（公司稱落在下緣）、資本支出約 27bn、調整後 EBITDA 率約 40%；FY2027 營收 12–13bn、資本支出 40–45bn；ARR（2026-09）6.4bn，公司稱不再以 ARR 衡量 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!E175、E176、E181、E182、E177、E178、E179、E180、E184]（[Interested-party]）。
+- 其他事業逐項營收：本專案未建立；其他事業 EBITDA 假設含在營業費用率內（零毛利處理）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!I108]。
+- Q3 合併調整後 EBITDA 率 47.5%（0.4658 ÷ 0.9808bn；含非經常性 asset-light 營收）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Recon!B13；Q!D4、D6]。
+- 公司指引：FY2026 營收 3.0–3.4bn（公司稱落在下緣）、資本支出約 27bn、調整後 EBITDA 率約 40%；FY2027 營收 12–13bn、資本支出 40–45bn；ARR（2026-09）6.4bn，公司稱不再以 ARR 衡量 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!E175、E176、E181、E182、E177、E178、E179、E180、E184]（[Interested-party]）。
 
 ## 市場定位與產業位置
-- 已簽約電力超過 4 GW，公司目標年底 5 GW；2027 年起每年上線超過 1 GW 新容量（原 connected 800–1,000 MW 目標在 Q3 股東信未重申）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!H21、H22、H20]（[Interested-party]）。
-- 客戶集中：Q2 6-K 前三大客戶分別占 24%、21%、14%（未具名）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx README!A21]；本模型未建模此風險（事件型）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx README!A21]。
-- RPO 38.7bn（2026-09-30）；分桶未揭露，模型以假設比例攤算（24 個月內 40%、25–48 個月 45%、48 個月後 15%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!E183、E185、E186、E187]。
-- 本專案對單位經濟的判讀：Q3 AI cloud 營收（扣非經常性）年化 ÷ 假設在役 MW 的每 MW 年營收約 9.11 US$m（在役 MW 為假設，公司未揭露），模型 FY2027 情境 B 每 MW 年收入為 9.63 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Q!D17；Recon!E25]。
-- 上游依賴 NVIDIA：NVIDIA 持有預付認股權證 21.07 百萬股（行使價 US$0.0001），模型視同已發行 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!B10、E10]。
+- 已簽約電力超過 4 GW，公司目標年底 5 GW；2027 年起每年上線超過 1 GW 新容量（原 connected 800–1,000 MW 目標在 Q3 股東信未重申）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!H21、H22、H20]（[Interested-party]）。
+- 客戶集中：Q2 6-K 前三大客戶分別占 24%、21%、14%（未具名）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx README!A21]；本模型未建模此風險（事件型）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx README!A21]。
+- RPO 38.7bn（2026-09-30）；分桶未揭露，模型以假設比例攤算（24 個月內 40%、25–48 個月 45%、48 個月後 15%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!E183、E185、E186、E187]。
+- 本專案對單位經濟的判讀：Q3 AI cloud 營收（扣非經常性）年化 ÷ 假設在役 MW 的每 MW 年營收約 9.11 US$m（在役 MW 為假設，公司未揭露），模型 FY2027 情境 B 每 MW 年收入為 9.63 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Q!D17；Recon!E25]。
+- 上游依賴 NVIDIA：NVIDIA 持有預付認股權證 21.07 百萬股（行使價 US$0.0001），模型視同已發行 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!B10、E10]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -45,18 +45,18 @@ asof: 2026-10-25
 | 營收長 | Marc Boroditsky | 本專案未建立 | [外部・未經本專案檢核] |
 
 - 經營風格：本專案尚未研究。
-- 資本配置（本專案可見部分）：客戶預付、資產擔保貸款、可轉債與 ATM 增資併用：Q3 ATM 淨額約 1.0bn [本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!H131]；2026-07 資產擔保額度 0.775bn（SOFR＋2.50%，約 6.8%），9/30 該筆 Term Loan 本金 0.7518bn（按月攤還、不累加）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!H125；Debt!A13、E13]；Q3 另有可轉債誘導轉換，費用併入其他收入淨額，現行模型未單列金額 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx PL!A98、L98]；模型缺口依序以現金、投資級債（借款不超過 EBITDA 的 4.5 倍）、新股（每年不超過市值 20%）、高息債補足 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx README!A64]。
+- 資本配置（本專案可見部分）：客戶預付、資產擔保貸款、可轉債與 ATM 增資併用：Q3 ATM 淨額約 1.0bn [本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!H131]；2026-07 資產擔保額度 0.775bn（SOFR＋2.50%，約 6.8%），9/30 該筆 Term Loan 本金 0.7518bn（按月攤還、不累加）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!H125；Debt!A13、E13]；Q3 另有可轉債誘導轉換，費用併入其他收入淨額，現行模型未單列金額 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx PL!A98、L98]；模型缺口依序以現金、投資級債（借款不超過 EBITDA 的 4.5 倍）、新股（每年不超過市值 20%）、高息債補足 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx README!A64]。
 - 2026-02 起投資人關係與策略職務調整（Neil Doshi 轉任策略）[外部・未經本專案檢核]。
 
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| CoreWeave（CRWV） | GPU 算力雲 | 企業價值 65.49bn；NTM EV/EBITDA 4.24 倍（2026-11-20） | [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!C38、D38、E38] |
-| IREN | GPU 算力雲、自有電廠 | 企業價值 11.70bn；NTM EV/EBITDA 4.24 倍（2026-11-20） | [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!C40、D40、E40] |
-| Oracle（ORCL） | 雲端與 AI 基礎設施（混合業務，SaaS 與授權占多數） | 企業價值 402.69bn；NTM EV/EBITDA 6.49 倍（2026-11-20） | [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!C39、D39、E39、F39] |
+| CoreWeave（CRWV） | GPU 算力雲 | 企業價值 65.26bn；NTM EV/EBITDA 4.23 倍（2026-11-20） | [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!C38、D38、E38] |
+| IREN | GPU 算力雲、自有電廠 | 企業價值 11.70bn；NTM EV/EBITDA 4.24 倍（2026-11-20） | [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!C40、D40、E40] |
+| Oracle（ORCL） | 雲端與 AI 基礎設施（混合業務，SaaS 與授權占多數） | 企業價值 402.69bn；NTM EV/EBITDA 6.49 倍（2026-11-20） | [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!C39、D39、E39、F39] |
 
 - 市占：本專案未建立。
-- 與 CRWV 相比，Nebius 財務槓桿較低：Nebius 淨負債 7.10bn（借款 14.35bn＝可轉債當前累加本金＋Term Loan 本金 0.75bn；＋Avride SAFE 與非控制權益 0.18bn − 現金 7.43bn）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!C11；In!E118、E120、E116；Debt!E13]，CRWV 淨負債 ÷ NTM EBITDA 為 2.81 倍 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!H38]；差異主要來自預付款與可轉債為主的融資組合（既有借款平均利率僅 3.1%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Val!F6]。
+- 與 CRWV 相比，Nebius 財務槓桿較低：Nebius 淨負債 7.13bn（借款 14.35bn＝可轉債當前累加本金＋Term Loan 本金 0.75bn；＋Avride SAFE、非控制權益與 Tavily 保留款 0.20bn − 現金 7.43bn）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!C11；In!E118、E120、E116；Debt!E13]，CRWV 淨負債 ÷ NTM EBITDA 為 2.80 倍 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!H38]；差異主要來自預付款與可轉債為主的融資組合（既有借款平均利率僅 3.1%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Val!F6]。
 - 大型雲端業者自建 GPU 叢集與其他 neocloud 爭奪同一批 AI 實驗室客戶 [外部・未經本專案檢核]。
 
 ## 主要客戶
@@ -90,19 +90,19 @@ asof: 2026-10-25
 - 2026-10-21｜開始公開 GPU 現貨價格；營收長稱算力價格上漲快於預期。Piper Sandler 目標價降 22% 至 $185 [外部新聞：TheStreet；Invezz]
 - 2026-10-16｜受 CoreWeave 債務疑慮與通膨數據拖累，單日跌 12.18%、收 $165.47；未見公司本身利空 [外部新聞：Foreign Policy Journal]
 - 2026-10-14｜Gartner 預測 2030 年前八成以上 neocloud 將無法獨立經營；放空比例升至流通股約 20% [外部新聞：Invezz；Foreign Policy Journal]
-- 2026-Q3｜可轉債誘導轉換（費用併入其他收入淨額，現行模型未單列金額）；轉換價 51.45 兩檔已價內、138.75 兩檔接近現價 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx PL!A98；Debt!F5、F6、F7、F8；README!A23]
-- 2026-08-12｜Q2 財報：營收 582.3m、AI cloud 營收 574.9m [本專案：20261206_Nebius個股模型_v0.6.5.xlsx Q!C4、C7]
-- 2026-07｜資產擔保額度 0.775bn（SOFR＋2.50%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!H125；Debt!A13]
+- 2026-Q3｜可轉債誘導轉換（費用併入其他收入淨額，現行模型未單列金額）；轉換價 51.45 兩檔已價內、138.75 兩檔接近現價 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx PL!A98；Debt!F5、F6、F7、F8；README!A23]
+- 2026-08-12｜Q2 財報：營收 582.3m、AI cloud 營收 574.9m [本專案：20261207_Nebius個股模型_v0.6.6.xlsx Q!C4、C7]
+- 2026-07｜資產擔保額度 0.775bn（SOFR＋2.50%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!H125；Debt!A13]
 
 ## 需要觀察的事項
-- 每 MW 年收入｜本專案反向 DCF（以現價 US$81.31〔2026-11-20 收盤〕計）：現價需 FY2030 情境 B 每 MW 年收入 19.36，比模型基準 10.48 高 84.8%；公司稱新約 ACV 超過 25 US$m [本專案：20261206_Nebius個股模型_v0.6.5.xlsx RevDCF!G5、H5、I5、J5]｜Q4 財報
-- 預付款覆蓋率｜模型論點是「預付能否把 backlog 變現金」；模型 FY2027 起預付覆蓋資本支出 40%（公司稱 2027 年約 43%）；若覆蓋不足，缺口要靠債與新股 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!E133、H133；README!A2]｜Q4 股東信
-- 融資條件｜模型新增擔保融資利率 7.5%、借款 ÷ 調整後 EBITDA 上限 4.5 倍 [本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!E125、E129]；情境 B 淨負債 ÷ EBITDA 最差 6.76 倍（超過 4.5 倍）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Fund!D12]；10 月新額度為 364 天短期橋接，長期融資何時、以何利率完成｜2027 年 10 月額度到期前
-- 營收與指引、共識差距｜模型 FY2027 營收 8.00bn 對公司指引 12–13bn（−36.0%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Recon!E10、B10、F10]；FY2027 EBITDA 模型 4.37bn 對共識 6.56bn（−33.3%）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx Recon!E35、B35、F35]；Meta Vera Rubin 部署 2027 年起是否如期｜Q4 財報、NVIDIA 交貨時程
-- 在役 MW 揭露｜季末 active MW 公司未揭露，本專案以假設代替（2026-09-30 為 330 MW、年底 550 MW）[本專案：20261206_Nebius個股模型_v0.6.5.xlsx In!E19、E20、H19]｜Q4 股東信
+- 每 MW 年收入｜本專案反向 DCF（以現價 US$81.31〔2026-11-20 收盤〕計）：現價需 FY2030 情境 B 每 MW 年收入 19.37，比模型基準 10.48 高 84.9%；公司稱新約 ACV 超過 25 US$m [本專案：20261207_Nebius個股模型_v0.6.6.xlsx RevDCF!G5、H5、I5、J5]｜Q4 財報
+- 預付款覆蓋率｜模型論點是「預付能否把 backlog 變現金」；模型 FY2027 起預付覆蓋資本支出 40%（公司稱 2027 年約 43%）；若覆蓋不足，缺口要靠債與新股 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!E133、H133；README!A2]｜Q4 股東信
+- 融資條件｜模型新增擔保融資利率 7.5%、借款 ÷ 調整後 EBITDA 上限 4.5 倍 [本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!E125、E129]；情境 B 淨負債 ÷ EBITDA 最差 6.76 倍（超過 4.5 倍）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Fund!D12]；10 月新額度為 364 天短期橋接，長期融資何時、以何利率完成｜2027 年 10 月額度到期前
+- 營收與指引、共識差距｜模型 FY2027 營收 8.00bn 對公司指引 12–13bn（−36.0%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Recon!E10、B10、F10]；FY2027 EBITDA 模型 4.37bn 對共識 6.56bn（−33.3%）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx Recon!E35、B35、F35]；Meta Vera Rubin 部署 2027 年起是否如期｜Q4 財報、NVIDIA 交貨時程
+- 在役 MW 揭露｜季末 active MW 公司未揭露，本專案以假設代替（2026-09-30 為 330 MW、年底 550 MW）[本專案：20261207_Nebius個股模型_v0.6.6.xlsx In!E19、E20、H19]｜Q4 股東信
 
 ## 來源
-1. 本專案：`nebius/dist/20261206_Nebius個股模型_v0.6.5.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon、Fund）
+1. 本專案：`nebius/dist/20261207_Nebius個股模型_v0.6.6.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon、Fund）
 2. [Nebius stock falls as $3.5B loan raises AI infrastructure debt concerns](https://invezz.com/au/news/2026/10/22/nebius-stock-falls-as-dollar35b-loan-raises-ai-infrastructure-debt-concerns/)（Invezz，2026-10-22）
 3. [Nebius borrows $3.5 billion as investors question neocloud debt](https://www.thestreet.com/investing/nebius-citi-bridge-loan-gpu-prices)（TheStreet，2026-10-22）
 4. [Nebius Group Drops 12% On CoreWeave Debt Contagion](https://www.foreignpolicyjournal.com/2026/10/18/nebius-group-nasdaq-nbis-drops-12-on-coreweave-debt-contagion-but-balance-sheets-tell-different-stories-for-now/)（Foreign Policy Journal，2026-10-18）

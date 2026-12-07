@@ -10,8 +10,8 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v0.4.5"
-BUILT = "2026-11-21"
+VER = "v0.4.6"
+BUILT = "2026-12-07"
 OVR = json.loads(os.environ.get("SENS_OVR", "{}"))
 TKV = os.environ.get("WYFI_TKV", "v22.0")
 TKS = json.load(open(os.path.join(HERE, "data", f"tokenomics_snapshot_{TKV}.json"), encoding="utf-8"))
@@ -94,7 +94,7 @@ sec("A. 股價、股數、日期")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 6.35, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：6.35", "v0.4.3 為 2026-11-13 收盤 9.43；v0.4.2 為 2026-11-10 收盤 " + str(fv("mkt.price.20261110")) + "；v0.2.1 現價 7.80（2026-10-06 前後）")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px", "README、Val 與 tp_date 以本列組字")
 inp("cutoff", "資料截止日（Q3 10-Q 與法說）", "日期", None, "=DATE(2026,11,10)", None, "Verified", PRQ3, "原則第 10 節第 41 條：三個日期分列")
-inp("built", "成品日", "日期", None, "=DATE(2026,12,6)", None, "Verified", "建置日", "—")
+inp("built", "成品日", "日期", None, "=DATE(2026,12,7)", None, "Verified", "建置日", "—")
 inp("sh_base", "普通股流通在外（2026-09-30）", "百萬股", None, fv("bs.sharesOut.2026Q3"), None, "Verified", PRQ3 + "（bs.sharesOut.2026Q3；封面 2026-11-06 為 45.288）", "零履約價買權 5.906 百萬股（2031 交割）未扣除，見風險登錄")
 inp("pfw", "其他視同已發行股數（無）", "百萬股", None, 0, None, "Verified", "10-Q 未見預付認股權證", "—")
 inp("sh_out", "評價股數基礎", "百萬股", None, "=sh_base+pfw", None, "Derived", "sh_base＋pfw", "可轉債列為負債（淨負債），不計轉股")
@@ -223,15 +223,15 @@ for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)):
 PEER_D = "2026-11-20"
 MSS = SRCF["MS"]
 inp("pc_px", "CoreWeave 股價（2026-11-20 收盤）", "US$", None, 39.51, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：39.51", "v0.4.3 為 2026-11-13 收盤 53.13；更早：見 v0.4.3 沿革")
-inp("pc_sh", "CoreWeave 股數（Q3 基本加權）", "百萬股", None, 559, None, "Verified", SRCF["CRWV_PR"], "—")
-inp("pc_nd", "CoreWeave 淨負債：最新申報（2026-09-30）", "US$M", None, "=46873+649-4122", None, "Derived", SRCF["CRWV_PR"] + "：借款 46,873、融資租賃 649、現金 4,122", "—")
+inp("pc_sh", "CoreWeave 普通股流通在外（2026-10-30 10-Q 封面）", "百萬股", None, "=465.847732+90.277992", None, "Verified", "CoreWeave Q3 2026 10-Q 封面：465,847,732 A＋90,277,992 B", "v0.4.6：與 CoreWeave 個股模型 v5.0.8 同口徑（原用 Q3 基本加權 559）")
+inp("pc_nd", "CoreWeave 淨負債：最新申報（2026-09-30；借款本金＋融資租賃 − 現金 − 非營業投資）", "US$M", None, "=47505+649-4122-(62+356+326)", None, "Derived", "CoreWeave Q3 2026 10-Q：借款本金 47,505、融資租賃 649、現金 4,122、非營業投資 744", "v0.4.6：與 CoreWeave 個股模型 v5.0.8 同口徑")
 inp("pc_ndf", "CoreWeave 淨負債：共識 FY2026 預估（財報前）", "US$M", None, 46442, None, "Interested-party", SRCF["CONS_CRWV"], "替代口徑", INC_SELL)
 inp("pc_eb", "CoreWeave NTM 共識 EBITDA", "US$M", None, "=7574*1.6/12+16656*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"] + "：FY26 7,574、FY27 16,656、FY28 28,857", "原則 49 月份加權", INC_SELL)
 inp("pc_rev", "CoreWeave NTM 共識營收", "US$M", None, "=12882*1.6/12+26376*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"], "—", INC_SELL)
 inp("pc_cx", "CoreWeave NTM 共識資本支出", "US$M", None, "=35953*1.6/12+46476*10.4/12", None, "Interested-party", SRCF["CONS_CRWV"], "—", INC_SELL)
 inp("pn_px", "Nebius 股價（2026-11-20 收盤）", "US$", None, 81.31, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）：81.31", "v0.4.3 為 2026-11-13 收盤 115.88；更早：見 v0.4.3 沿革")
 inp("pn_sh", "Nebius 評價股數（2026-09-30；流通 292.902＋NVIDIA 預付認股權證 21.066）", "百萬股", None, "=292.902405+21.065936", None, "Verified", SRCF["NBIS_6K"] + "；6-K 附件 99.2 附註：NVIDIA 預付認股權證 21,065,936 股（履約價 0.0001，計入基本與稀釋股數）（Gemini G-A01 第 19 批 A01-wyfi-04）", "與 Nebius 模型 sh_out 313.968341 一致；v0.4.4 以前只用流通 292.902")
-inp("pn_nd", "Nebius 淨負債：最新申報（2026-09-30）", "US$M", None, "=14190.8-7425.6", None, "Derived", SRCF["NBIS_6K"] + "：借款 14,190.8 − 現金 7,425.6", "—")
+inp("pn_nd", "Nebius 淨負債：最新申報（2026-09-30；當前累加本金＋類債 − 現金）", "US$M", None, "=(16478-2143.7+15.2)+(101.2+75.9+1.0+25.5)-7425.6-1603.9", None, "Derived", "Nebius Q3 2026 6-K 附件 99.2：當前累加本金 14,349.5、SAFE 177.1、非控制權益 1.0、Tavily 25.5、現金 7,425.6、非營業權益投資 1,603.9（ClickHouse 等，附註 5）", "v0.4.6：與 Nebius 個股模型 v0.6.6 同口徑（原用帳面 14,190.8）")
 inp("pn_ndf", "Nebius 淨負債：MarketScreener 2026 年預估", "US$M", None, 13659, None, "Interested-party", MSS, "替代口徑", INC_SELL)
 inp("pn_eb", "Nebius NTM 共識 EBITDA", "US$M", None, "=1348*1.6/12+6556*10.4/12", None, "Interested-party", MSS + "：2026 1,348、2027 6,556、2028 13,700", "原則 49 月份加權", INC_SELL)
 inp("pn_rev", "Nebius NTM 共識營收", "US$M", None, "=3379*1.6/12+11418*10.4/12", None, "Interested-party", "nebius/data/consensus_nbis_20261007.json（MarketScreener）", "—", INC_SELL)
@@ -945,8 +945,8 @@ PEERH = r
 hdr(V, r, ["同業", "代號", "EV（US$M）", "NTM EV/EBITDA", "估值日", "口徑與來源", "NTM EBITDA 率", "淨負債 ÷ NTM EBITDA", "資本支出 ÷ 營收", "營收成長（下一年）"]); r += 1
 P0 = r
 for nm, tk, ev, eb, src, mg, nd, cx_, gr in (
-        ("CoreWeave", "CRWV", "pc_px*pc_sh+IF(peer_nd_mode=1,pc_ndf,pc_nd)", "pc_eb", "US GAAP；共識為 2026-09-25 MarketScreener（CoreWeave 財報前；財報後共識未取得）；淨負債 2026-09-30 申報（借款＋融資租賃 − 現金）", "=pc_eb/pc_rev", "=IF(peer_nd_mode=1,pc_ndf,pc_nd)/pc_eb", "=pc_cx/pc_rev", "=28.857/16.656-1"),
-        ("Nebius", "NBIS", "pn_px*pn_sh+IF(peer_nd_mode=1,pn_ndf,pn_nd)", "pn_eb", "US GAAP；MarketScreener 共識（擷取 2026-11-13；本版只換股價）；淨負債 2026-09-30 申報（借款含可轉債 − 現金，受限現金不扣）", "=pn_eb/pn_rev", "=IF(peer_nd_mode=1,pn_ndf,pn_nd)/pn_eb", "未取得", "=13700/6556-1"),
+        ("CoreWeave", "CRWV", "pc_px*pc_sh+IF(peer_nd_mode=1,pc_ndf,pc_nd)", "pc_eb", "US GAAP；共識為 2026-09-25 MarketScreener（CoreWeave 財報前；財報後共識未取得）；淨負債 2026-09-30 申報（借款本金＋融資租賃 − 現金 − 非營業投資；v0.4.6）", "=pc_eb/pc_rev", "=IF(peer_nd_mode=1,pc_ndf,pc_nd)/pc_eb", "=pc_cx/pc_rev", "=28.857/16.656-1"),
+        ("Nebius", "NBIS", "pn_px*pn_sh+IF(peer_nd_mode=1,pn_ndf,pn_nd)", "pn_eb", "US GAAP；MarketScreener 共識（擷取 2026-11-13；本版只換股價）；淨負債 2026-09-30 申報（當前累加本金＋類債 − 現金 − 非營業投資，受限現金不扣；v0.4.6）", "=pn_eb/pn_rev", "=IF(peer_nd_mode=1,pn_ndf,pn_nd)/pn_eb", "未取得", "=13700/6556-1"),
         ("Oracle（混合業務）", "ORCL", "po_px*po_sh+IF(peer_nd_mode=1,po_ndf,po_nd)", "po_eb", "US GAAP；MarketScreener 共識（擷取 2026-11-13；本版只換股價）；SaaS 與授權占多數", "=po_eb/po_rev", "=IF(peer_nd_mode=1,po_ndf,po_nd)/po_eb", "=po_cx/po_rev", "=74.148/52.09-1"),
         ("IREN", "IREN", "ir_px*ir_sh+IF(peer_nd_mode=1,ir_ndf,ir_nd)", "ir_eb", "US GAAP（10-K）；MarketScreener 共識（擷取 2026-11-13；本版只換股價）；淨負債為 2026-09-30 申報口徑：借款含融資租賃 10.208 − 現金 3.522＝6.686（受限現金 2.256 不扣，與 CoreWeave 一致；公司自算 4.430 有扣受限現金）", None, "=IF(peer_nd_mode=1,ir_ndf,ir_nd)/ir_eb", "未取得", "=5.123/1.395-1")):
     V.cell(r, 1, nm); V.cell(r, 2, tk)
@@ -1600,6 +1600,7 @@ RD.cell(r, 1, "v0.4.2（2026-11-15）：Wattonomics 快照由 v0.3.2 改讀 v0.3
 RD.cell(r, 1, "v0.4.3（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；Yahoo Finance 日線，markets/invest_map/data/closes_20261020_20261113.csv）。現價 9.21（2026-11-10）→ 9.43；雲端同業報價：CoreWeave 60.77 → 53.13、Nebius 154.69 → 115.88、Oracle 128.38 → 125.35（均 2026-11-11 → 11-13；EV＝市值＋淨負債，依公式重算）。IREN 20.84（2026-11-11）→ 18.17（2026-11-13 收盤；EV＝股價 × 股數＋淨負債，公式重算，EV 15,530 → 14,397）；託管同業依報價日收盤換 11-13（價格檔已補 9-28～10-19）：DLR 10-07 收盤 180.47 → 179.99（EV 86,198 → 85,969，倍數 20.42 → 20.36）、EQIX 10-02 收盤 1,025.72 → 1,053.79（EV 121,482 → 124,806，倍數 21.06 → 21.63）；模型無 DLR／EQIX 市值，採倍數 × 價格比近似（Derived），淨負債不隨股價變。價格檔補齊後原地修改，不升版號；無未換價同業。雲端同業前瞻 EV/EBITDA 中位數 6.74 → 6.08（IREN 5.62 → 5.21、CoreWeave 5.01 → 4.73、Nebius 8.88 → 6.94、Oracle 7.86 → 7.71）；託管同業中位數 20.74 → 21.00；Comparable 目標價 27.59 → 26.62；加權目標價 13.79 → 13.31；上檔空間 +49.8% → +41.1%；估值評等 買進 → 買進，投資建議 收支不足 → 收支不足。rf、共識目標價（2026-11-10 對照值）、共識 EBITDA、淨負債、股數、營運假設與情境權重不變。Sens、RevDCF 快照已重跑；拆解沿用。")
 r += 1
 RD.cell(r, 1, "v0.4.4（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線，markets/invest_map/data/closes_20261109_20261120.csv）。現價 9.43 → 6.35；CoreWeave 53.13 → 39.51、Nebius 115.88 → 81.31、IREN 18.17 → 11.82、Oracle 125.35 → 101.19；DLR EV 85,969 → 依 10-07 收盤 180.47 與 11-20 收盤 162.46 重算、EQIX EV 依 10-02 收盤 1,025.72 與 11-20 收盤 968.22 重算（倍數 × 價格比近似，Derived）。rf、共識、淨負債、股數、營運假設與情境權重不變；無未換價同業。結果數字見 README v0.4.4。"); r += 1
+RD.cell(r, 1, '="v0.4.6（2026-12-07）：同步修正（承 v0.4.5 之 Gemini 第 19 批）——同業 CoreWeave 股數改 10-Q 封面 556.1 百萬、淨負債改本金並扣非營業投資；同業 Nebius 淨負債改當前累加本金＋類債 − 非營業投資（與兩家個股模型同口徑）。加權目標價 "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, '="v0.4.5（2026-12-06）：依 Q3 10-Q 修正（Gemini G-A01 第 19 批 A01-wyfi-01 至 04）——借款改本金 415.547（原帳面 402.633）；Debt 頁補寫入逐檔表、到期表單位改 US$M；同業 Nebius 股數補 NVIDIA 預付認股權證（292.902 → 313.968）；"'
             '&"融資租賃 0 改寫出處（MTL-3 已買下）；Val 同業表 EV 單位改 US$M、移除與託管分部加總矛盾的文字；情境 MW 說明改寫為本公司依據。"'
             '&"現價仍 "&TEXT(px,"0.00")&"（11 月 20 日收盤）；加權目標價 10.35 → "&TEXT(' + _V("tp") + ',"0.00")&"；上檔空間 +63.0% → "&TEXT(' + _V("up") + ',"+0.0%;-0.0%")&"；投資建議 收支不足 → "&' + _V("rec")); RL["v045"] = r; r += 1

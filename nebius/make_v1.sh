@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d /tmp/nbis_mk.XXXX)}"; mkdir -p "$WD"
-OUTNAME="20261206_Nebius個股模型_v0.6.5.xlsx"
+OUTNAME="20261207_Nebius個股模型_v0.6.6.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 nebius/scripts/sens_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 nebius/scripts/reverse_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${DEC:-0}" = "1" ]; then python3 nebius/scripts/decomp_v50.py; fi
