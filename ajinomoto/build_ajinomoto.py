@@ -1143,6 +1143,7 @@ px1120_post.apply(wb, dict(ver="v0.3.8", prev="v0.3.7", px="2802.T", fpe=None, p
 # v0.3.9（2026-12-07，Gemini G-A01 第 09 批第三類）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='情境 B 說明文字（PL 頁情境 B 標題、Sens 頁情境 B 列、README 情境對應）原寫死顆數 ×0.8／0.85，改讀 tsmc 成品的 Siliconomics 基準係數（0.69／0.61；Gemini G-A01 第 09 批第三類）；上游 Ibiden v0.5.9 重建（來源檔名；本模型讀其 Units 頁數值）；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由 2027年3月期 年間配當予想 ¥52 改為最近已發放年度 2026年3月期 配當總額 46,372 百萬円（每股 24＋24＝48 円；2026年3月期決算短信英文版 p.2）÷ 評價用股數（約 48.7 円）。同版修正後以 12 月 4 日收盤計加權目標價 3,299.90 → 3,301.53，中立不變', short='情境 B 係數文字改讀現行值；上游 Ibiden v0.5.9（Gemini G-A01 第 09 批）'))
+print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-07", note='上游 Ibiden v0.5.10 改值連動（FY2026 事業別營收歸屬修正，Andy 2026 年 12 月 7 日核可）：Ibiden FY2026 電子事業營收預測 390 → 385 十億日圓，Units 頁 Ibiden 每顆 NVIDIA 加速器載板金額與 AI 載板營收參考列、Recon 第 17 列隨之變動；這些列只作對照，不進目標價；欣興成品同批改 v0.4.9（出處檔名）；本模型公式與自身假設不變', short='上游 Ibiden v0.5.10 改值連動（對照列；目標價不變）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ajinomoto")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AJI_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

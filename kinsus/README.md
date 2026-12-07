@@ -1,4 +1,11 @@
-# kinsus/ — 景碩（Kinsus，3189.TW）收支與估值模型 v0.4.8
+# kinsus/ — 景碩（Kinsus，3189.TW）收支與估值模型 v0.4.9
+
+## v0.4.9（2026-12-07）：上游 Ibiden v0.5.10 改值連動（FY2026 事業別營收歸屬修正）
+
+- **上游 Ibiden v0.5.10 改值連動：** Ibiden FY2026 電子事業營收預測 390 → 385 十億日圓（Andy 2026-12-07 14:19 核可；見 `ibiden/README.md` v0.5.10）。本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 `v26` 223.92 → 221.05 美元，ABF 營收與淨利率收斂目標（`fade_m*`）小幅變動。欣興 v0.4.9、南電 v0.3.10 成品同批重建（本模型讀的份額不變，只有出處檔名改）。本模型公式與自身假設不變。
+- **結果（現價不變）：** 加權目標價 566.59 → 565.36（DCF 305.79 → 304.97、Comparable 734.16 → 732.69），上檔空間 −1.8% → −2.0%，評等 **中立 → 中立**；另一側讀數 531.31 → 530.26（中立）。
+- **快照：** 已重跑 `sens_kinsus.py`（`sens.json`）與 `tools/coord/alt_run.py kinsus`（`coord_alt.json`）後再重建；活頁簿 README 版本列用 `tools/ver_note.py`；`gen_html_json.py` 版本斷言改 v0.4.9。
+- 成品：`dist/20261207_景碩個股模型_v0.4.9.xlsx`、`.html`；v0.4.8 舊檔 `git rm`。
 
 ## v0.4.8（2026-12-07）：上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）
 
