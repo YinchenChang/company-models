@@ -926,6 +926,11 @@ if _CR: RD["A1"].value = _h.replace("v0.4.5", "v" + POST.NEWVER, 1) + "；v0.4.8
                                                                          "DCF 資產負債表日 2026-09-30（t164sb03：現金與金融資產、借款〔短借＋長借＋一年內到期長借〕、租賃、非控制權益、股數），已發放股利不再從 stub 期扣")
 # 外部稽核優化 W2-1（2026-11-20）：淨現金核對式改由 In 頁輸入的來源式產生，不再手寫資產負債表數字（數值不變）
 FD.sync_nc_check(wb, note="2026-09-30 資產負債表（NT$B；公開資訊觀測站 t164sb03，v0.4.6）：現金與流動金融資產 36.306＋非流動金融資產與權益法投資 2.571 − 借款（短借 11.298＋一年內到期 0.48＋長借 3.850）− 租賃 4.661 − 非控制權益 0.0786；核對式由 In 頁 cash_v、inv_v、debt_v、lease_v、mi_v 的來源式產生（tools/fcff_dcf.py sync_nc_check）")
+# v0.4.9（2026-12-07，Gemini G-A01 第 03 批 A01-accton-02）：敏感度標籤更正（tools/ver_note.py；數值不變）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev="v0.4.8", ver="v0.4.9", built="2026-12-07",
+                note="Sens 頁加權目標價相對基準表與 HTML 敏感度主圖的營運資金案例標籤「營運資金占營收 8%／18%」（自緯穎複製的舊字）改為本模型實際範圍「−5%／5%」（In 頁 fc_wc 低／高；Gemini G-A01 第 03 批 A01-accton-02）；數值不變",
+                short="敏感度標籤更正（Gemini G-A01 第 03 批）"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "accton")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ACCTON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
