@@ -1,0 +1,65 @@
+{
+ "company": "Nexon（ネクソン）",
+ "ticker": "3659",
+ "fiscal_year_end": "12 月 31 日（FY2026＝2026-01～12）",
+ "model_sheet": "PL",
+ "note": "官方分部口徑說明：IFRS 8 報告分部依子公司所在地（日本、韓國、中國、北美、其他，FY2025 韓國分部 400.7 對客戶所在地韓國 250.0），沒有可預測的歷史與季度揭露；本模型分部列採公司在有價證券報告書與決算說明資料季度揭露的『依客戶所在地』五地區營收，合計＝合併營收（FY2025 475.102 ¥B）。命題子列（量×價格因子）在 PL 頁各情境區塊內，以恆等式核對列驗證。單位 ¥B。",
+ "official_segments": [
+  {
+   "name": "韓國（依客戶所在地）",
+   "label": "營收：韓國（依客戶所在地）",
+   "period": "FY2025",
+   "value": 249.973,
+   "unit": "¥B",
+   "source": "有價證券報告書 FY2025（EDINET，2026-03-24）依客戶所在地營收；software_ai/nexon/data/facts_nexon.csv",
+   "date": "2026-03"
+  },
+  {
+   "name": "中國（依客戶所在地）",
+   "label": "營收：中國（依客戶所在地）",
+   "period": "FY2025",
+   "value": 109.513,
+   "unit": "¥B",
+   "source": "有價證券報告書 FY2025（EDINET，2026-03-24）依客戶所在地營收；software_ai/nexon/data/facts_nexon.csv",
+   "date": "2026-03"
+  },
+  {
+   "name": "日本（依客戶所在地）",
+   "label": "營收：日本（依客戶所在地）",
+   "period": "FY2025",
+   "value": 14.014,
+   "unit": "¥B",
+   "source": "有價證券報告書 FY2025（EDINET，2026-03-24）依客戶所在地營收；software_ai/nexon/data/facts_nexon.csv",
+   "date": "2026-03"
+  },
+  {
+   "name": "北美及歐洲（依客戶所在地）",
+   "label": "營收：北美及歐洲（依客戶所在地）",
+   "period": "FY2025",
+   "value": 68.582,
+   "unit": "¥B",
+   "source": "有價證券報告書 FY2025（EDINET，2026-03-24）依客戶所在地營收；software_ai/nexon/data/facts_nexon.csv",
+   "date": "2026-03"
+  },
+  {
+   "name": "其他地區（依客戶所在地）",
+   "label": "營收：其他地區（依客戶所在地）",
+   "period": "FY2025",
+   "value": 33.02,
+   "unit": "¥B",
+   "source": "有價證券報告書 FY2025（EDINET，2026-03-24）依客戶所在地營收；software_ai/nexon/data/facts_nexon.csv",
+   "date": "2026-03"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 475.102,
+  "unit": "¥B",
+  "source": "有價證券報告書 FY2025；facts_nexon.csv"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：地區營收加總 − 量的路徑 × 因子（恆等式）"
+ ]
+}

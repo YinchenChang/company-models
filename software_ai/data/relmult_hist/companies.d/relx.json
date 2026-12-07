@@ -1,0 +1,17 @@
+{
+ "ticker": "RELX",
+ "groups": {
+  "all": [
+   "TRI",
+   "WKL",
+   "VRSK",
+   "FDS",
+   "SPGI",
+   "MCO"
+  ]
+ },
+ "currency": {
+  "WKL": "EUR"
+ },
+ "name": "relx"
+}

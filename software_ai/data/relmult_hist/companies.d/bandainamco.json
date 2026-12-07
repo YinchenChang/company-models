@@ -1,0 +1,24 @@
+{
+ "name": "bandainamco",
+ "ticker": "BANDAINAMCO",
+ "groups": {
+  "all": [
+   "CAPCOM",
+   "NINTENDO",
+   "KONAMI",
+   "SQUAREENIX",
+   "KOEITECMO",
+   "NEXON",
+   "TTWO"
+  ]
+ },
+ "currency": {
+  "CAPCOM": "JPY",
+  "NINTENDO": "JPY",
+  "KONAMI": "JPY",
+  "SQUAREENIX": "JPY",
+  "BANDAINAMCO": "JPY",
+  "KOEITECMO": "JPY",
+  "NEXON": "JPY"
+ }
+}

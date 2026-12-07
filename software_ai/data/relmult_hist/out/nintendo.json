@@ -1,0 +1,801 @@
+{
+ "company": "nintendo",
+ "ticker": "NINTENDO",
+ "currency": "JPY",
+ "generated": "2026-11-30",
+ "method": "PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
+ "align": "財季末對齊到最近的日曆季末（例：1/31→前一年 12/31、7/31→6/30、4/30→3/31、2/28→3/31、11/30→12/31）；各公司取最近 20 個財季",
+ "gaps": [
+  "NINTENDO 2025-06-30：隱含 TTM 營收單季變動 +28%（重編／併購／資料錯誤，使用前核對）",
+  "PSG 有效點 8 < 12",
+  "同業 CAPCOM 2025-03-31：隱含 TTM 營收單季變動 +26%（重編／併購／資料錯誤，使用前核對）"
+ ],
+ "method_version": "v2（2026-11-30；規格第 4 節：A 年增以報表幣別計、B 成長比門檻 max(3,⌈n/2⌉)）",
+ "ttm_growth_method": "TTM 營收由 市值÷PS 反推，年增＝本季 TTM ÷ 4 季前 TTM − 1；最早 4 季無基期，故 PSG 最多 16 點",
+ "groups": {
+  "all": {
+   "peers": [
+    "CAPCOM",
+    "KONAMI",
+    "SQUAREENIX",
+    "BANDAINAMCO",
+    "KOEITECMO",
+    "NEXON",
+    "TTWO"
+   ],
+   "peers_missing": [],
+   "ps_series": [
+    {
+     "q": "2021-09-30",
+     "actual": "2021-09-30",
+     "company": 3.95,
+     "peer_median": 2.31,
+     "n_peers": 3,
+     "rel": 1.70995670995671
+    },
+    {
+     "q": "2021-12-31",
+     "actual": "2021-12-31",
+     "company": 3.76,
+     "peer_median": 4.88,
+     "n_peers": 7,
+     "rel": 0.7704918032786885
+    },
+    {
+     "q": "2022-03-31",
+     "actual": "2022-03-31",
+     "company": 4.27,
+     "peer_median": 5.06,
+     "n_peers": 7,
+     "rel": 0.8438735177865613
+    },
+    {
+     "q": "2022-06-30",
+     "actual": "2022-06-30",
+     "company": 4.07,
+     "peer_median": 5.24,
+     "n_peers": 7,
+     "rel": 0.7767175572519084
+    },
+    {
+     "q": "2022-09-30",
+     "actual": "2022-09-30",
+     "company": 3.94,
+     "peer_median": 4.2,
+     "n_peers": 7,
+     "rel": 0.9380952380952381
+    },
+    {
+     "q": "2022-12-31",
+     "actual": "2022-12-31",
+     "company": 3.86,
+     "peer_median": 3.62,
+     "n_peers": 7,
+     "rel": 1.0662983425414363
+    },
+    {
+     "q": "2023-03-31",
+     "actual": "2023-03-31",
+     "company": 3.73,
+     "peer_median": 3.76,
+     "n_peers": 7,
+     "rel": 0.9920212765957447
+    },
+    {
+     "q": "2023-06-30",
+     "actual": "2023-06-30",
+     "company": 4.34,
+     "peer_median": 4.5,
+     "n_peers": 7,
+     "rel": 0.9644444444444444
+    },
+    {
+     "q": "2023-09-30",
+     "actual": "2023-09-30",
+     "company": 4.17,
+     "peer_median": 4.39,
+     "n_peers": 7,
+     "rel": 0.9498861047835991
+    },
+    {
+     "q": "2023-12-31",
+     "actual": "2023-12-31",
+     "company": 5.04,
+     "peer_median": 5.07,
+     "n_peers": 7,
+     "rel": 0.9940828402366864
+    },
+    {
+     "q": "2024-03-31",
+     "actual": "2024-03-31",
+     "company": 5.71,
+     "peer_median": 4.74,
+     "n_peers": 7,
+     "rel": 1.2046413502109703
+    },
+    {
+     "q": "2024-06-30",
+     "actual": "2024-06-30",
+     "company": 6.84,
+     "peer_median": 5.04,
+     "n_peers": 7,
+     "rel": 1.3571428571428572
+    },
+    {
+     "q": "2024-09-30",
+     "actual": "2024-09-30",
+     "company": 6.36,
+     "peer_median": 5.05,
+     "n_peers": 7,
+     "rel": 1.2594059405940594
+    },
+    {
+     "q": "2024-12-31",
+     "actual": "2024-12-31",
+     "company": 8.74,
+     "peer_median": 4.8,
+     "n_peers": 7,
+     "rel": 1.8208333333333335
+    },
+    {
+     "q": "2025-03-31",
+     "actual": "2025-03-31",
+     "company": 10.1,
+     "peer_median": 5.65,
+     "n_peers": 7,
+     "rel": 1.7876106194690264
+    },
+    {
+     "q": "2025-06-30",
+     "actual": "2025-06-30",
+     "company": 10.84,
+     "peer_median": 7.22,
+     "n_peers": 7,
+     "rel": 1.5013850415512466
+    },
+    {
+     "q": "2025-09-30",
+     "actual": "2025-09-30",
+     "company": 8.56,
+     "peer_median": 6.26,
+     "n_peers": 7,
+     "rel": 1.36741214057508
+    },
+    {
+     "q": "2025-12-31",
+     "actual": "2025-12-31",
+     "company": 5.83,
+     "peer_median": 6.39,
+     "n_peers": 7,
+     "rel": 0.9123630672926448
+    },
+    {
+     "q": "2026-03-31",
+     "actual": "2026-03-31",
+     "company": 4.37,
+     "peer_median": 5.31,
+     "n_peers": 7,
+     "rel": 0.8229755178907722
+    },
+    {
+     "q": "2026-06-30",
+     "actual": "2026-06-30",
+     "company": 3.48,
+     "peer_median": 4.55,
+     "n_peers": 7,
+     "rel": 0.7648351648351649
+    }
+   ],
+   "ps_stats": {
+    "n": 20,
+    "median": 0.9930520584162155,
+    "min": 0.7648351648351649,
+    "max": 1.8208333333333335
+   },
+   "psg_series": [
+    {
+     "q": "2021-09-30",
+     "actual": "2021-09-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2021-12-31",
+     "actual": "2021-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-03-31",
+     "actual": "2022-03-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-06-30",
+     "actual": "2022-06-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-09-30",
+     "actual": "2022-09-30",
+     "company": 0.5447213152037507,
+     "peer_median": 0.1581888179769158,
+     "n_peers": 2,
+     "rel": 3.4434881186307416
+    },
+    {
+     "q": "2022-12-31",
+     "actual": "2022-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 4,
+     "rel": null
+    },
+    {
+     "q": "2023-03-31",
+     "actual": "2023-03-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 6,
+     "rel": null
+    },
+    {
+     "q": "2023-06-30",
+     "actual": "2023-06-30",
+     "company": 0.9536780574153668,
+     "peer_median": 0.24256953629183975,
+     "n_peers": 6,
+     "rel": 3.9315656532730463
+    },
+    {
+     "q": "2023-09-30",
+     "actual": "2023-09-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 6,
+     "rel": null
+    },
+    {
+     "q": "2023-12-31",
+     "actual": "2023-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 5,
+     "rel": null
+    },
+    {
+     "q": "2024-03-31",
+     "actual": "2024-03-31",
+     "company": 1.3138294065942577,
+     "peer_median": 0.4377910046448872,
+     "n_peers": 6,
+     "rel": 3.001042489806218
+    },
+    {
+     "q": "2024-06-30",
+     "actual": "2024-06-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 4,
+     "rel": null
+    },
+    {
+     "q": "2024-09-30",
+     "actual": "2024-09-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 3,
+     "rel": null
+    },
+    {
+     "q": "2024-12-31",
+     "actual": "2024-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 3,
+     "rel": null
+    },
+    {
+     "q": "2025-03-31",
+     "actual": "2025-03-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 5,
+     "rel": null
+    },
+    {
+     "q": "2025-06-30",
+     "actual": "2025-06-30",
+     "company": 4.584577173427586,
+     "peer_median": 0.5341040640288156,
+     "n_peers": 5,
+     "rel": 8.583677755315193
+    },
+    {
+     "q": "2025-09-30",
+     "actual": "2025-09-30",
+     "company": 0.3480381329898669,
+     "peer_median": 0.29420278549044243,
+     "n_peers": 4,
+     "rel": 1.1829872120676213
+    },
+    {
+     "q": "2025-12-31",
+     "actual": "2025-12-31",
+     "company": 0.08159018550984659,
+     "peer_median": 0.5424220706986814,
+     "n_peers": 6,
+     "rel": 0.15041826267274144
+    },
+    {
+     "q": "2026-03-31",
+     "actual": "2026-03-31",
+     "company": 0.04430488258530906,
+     "peer_median": 0.32018260422169664,
+     "n_peers": 6,
+     "rel": 0.13837379670580746
+    },
+    {
+     "q": "2026-06-30",
+     "actual": "2026-06-30",
+     "company": 0.06764933829154567,
+     "peer_median": 0.2612432039680252,
+     "n_peers": 6,
+     "rel": 0.2589515718074932
+    }
+   ],
+   "psg_stats": {
+    "n": 8,
+    "median": 2.0920148509369194,
+    "min": 0.13837379670580746,
+    "max": 8.583677755315193
+   },
+   "growth_ratio": {
+    "value": 3.374911928012594,
+    "basis": "TTM（NTM 未取得）",
+    "quarter": "2026-06-30",
+    "company_g": 0.5144174485495161,
+    "peer_median_g": 0.1524239623202388,
+    "n_peers": 6,
+    "n_peers_listed": 7,
+    "threshold": 4,
+    "quarter_rule": "達門檻的最近季（同業有值 ≥ 4＝max(3, ⌈7/2⌉)）",
+    "peers_used": [
+     "BANDAINAMCO",
+     "CAPCOM",
+     "KOEITECMO",
+     "KONAMI",
+     "NEXON",
+     "TTWO"
+    ],
+    "method": "v2"
+   },
+   "ps_reading": 0.9930520584162155,
+   "psg_reading": 7.060365874006498,
+   "psg_reading_ref_only": 7.060365874006498,
+   "geo_base": 0.9930520584162155,
+   "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
+   "sens": {
+    "low": 0.7648351648351649,
+    "high": 1.8208333333333335,
+    "ps_only": 0.9930520584162155,
+    "psg_only": null
+   },
+   "divergence": null,
+   "divergence_gt_30pct": null,
+   "valid_points": {
+    "ps": 20,
+    "psg": 8,
+    "window_quarters": 20,
+    "min_required": 12,
+    "meets_12": false
+   },
+   "gaps": [
+    "PSG 有效點 8 < 12"
+   ],
+   "notes": [
+    "PSG 有效點 8 < 12，只作參考，不進基準",
+    "只用 PS（規格第 2 節第 6 條）"
+   ]
+  }
+ },
+ "peers": [
+  "CAPCOM",
+  "KONAMI",
+  "SQUAREENIX",
+  "BANDAINAMCO",
+  "KOEITECMO",
+  "NEXON",
+  "TTWO"
+ ],
+ "peers_missing": [],
+ "ps_series": [
+  {
+   "q": "2021-09-30",
+   "actual": "2021-09-30",
+   "company": 3.95,
+   "peer_median": 2.31,
+   "n_peers": 3,
+   "rel": 1.70995670995671
+  },
+  {
+   "q": "2021-12-31",
+   "actual": "2021-12-31",
+   "company": 3.76,
+   "peer_median": 4.88,
+   "n_peers": 7,
+   "rel": 0.7704918032786885
+  },
+  {
+   "q": "2022-03-31",
+   "actual": "2022-03-31",
+   "company": 4.27,
+   "peer_median": 5.06,
+   "n_peers": 7,
+   "rel": 0.8438735177865613
+  },
+  {
+   "q": "2022-06-30",
+   "actual": "2022-06-30",
+   "company": 4.07,
+   "peer_median": 5.24,
+   "n_peers": 7,
+   "rel": 0.7767175572519084
+  },
+  {
+   "q": "2022-09-30",
+   "actual": "2022-09-30",
+   "company": 3.94,
+   "peer_median": 4.2,
+   "n_peers": 7,
+   "rel": 0.9380952380952381
+  },
+  {
+   "q": "2022-12-31",
+   "actual": "2022-12-31",
+   "company": 3.86,
+   "peer_median": 3.62,
+   "n_peers": 7,
+   "rel": 1.0662983425414363
+  },
+  {
+   "q": "2023-03-31",
+   "actual": "2023-03-31",
+   "company": 3.73,
+   "peer_median": 3.76,
+   "n_peers": 7,
+   "rel": 0.9920212765957447
+  },
+  {
+   "q": "2023-06-30",
+   "actual": "2023-06-30",
+   "company": 4.34,
+   "peer_median": 4.5,
+   "n_peers": 7,
+   "rel": 0.9644444444444444
+  },
+  {
+   "q": "2023-09-30",
+   "actual": "2023-09-30",
+   "company": 4.17,
+   "peer_median": 4.39,
+   "n_peers": 7,
+   "rel": 0.9498861047835991
+  },
+  {
+   "q": "2023-12-31",
+   "actual": "2023-12-31",
+   "company": 5.04,
+   "peer_median": 5.07,
+   "n_peers": 7,
+   "rel": 0.9940828402366864
+  },
+  {
+   "q": "2024-03-31",
+   "actual": "2024-03-31",
+   "company": 5.71,
+   "peer_median": 4.74,
+   "n_peers": 7,
+   "rel": 1.2046413502109703
+  },
+  {
+   "q": "2024-06-30",
+   "actual": "2024-06-30",
+   "company": 6.84,
+   "peer_median": 5.04,
+   "n_peers": 7,
+   "rel": 1.3571428571428572
+  },
+  {
+   "q": "2024-09-30",
+   "actual": "2024-09-30",
+   "company": 6.36,
+   "peer_median": 5.05,
+   "n_peers": 7,
+   "rel": 1.2594059405940594
+  },
+  {
+   "q": "2024-12-31",
+   "actual": "2024-12-31",
+   "company": 8.74,
+   "peer_median": 4.8,
+   "n_peers": 7,
+   "rel": 1.8208333333333335
+  },
+  {
+   "q": "2025-03-31",
+   "actual": "2025-03-31",
+   "company": 10.1,
+   "peer_median": 5.65,
+   "n_peers": 7,
+   "rel": 1.7876106194690264
+  },
+  {
+   "q": "2025-06-30",
+   "actual": "2025-06-30",
+   "company": 10.84,
+   "peer_median": 7.22,
+   "n_peers": 7,
+   "rel": 1.5013850415512466
+  },
+  {
+   "q": "2025-09-30",
+   "actual": "2025-09-30",
+   "company": 8.56,
+   "peer_median": 6.26,
+   "n_peers": 7,
+   "rel": 1.36741214057508
+  },
+  {
+   "q": "2025-12-31",
+   "actual": "2025-12-31",
+   "company": 5.83,
+   "peer_median": 6.39,
+   "n_peers": 7,
+   "rel": 0.9123630672926448
+  },
+  {
+   "q": "2026-03-31",
+   "actual": "2026-03-31",
+   "company": 4.37,
+   "peer_median": 5.31,
+   "n_peers": 7,
+   "rel": 0.8229755178907722
+  },
+  {
+   "q": "2026-06-30",
+   "actual": "2026-06-30",
+   "company": 3.48,
+   "peer_median": 4.55,
+   "n_peers": 7,
+   "rel": 0.7648351648351649
+  }
+ ],
+ "ps_stats": {
+  "n": 20,
+  "median": 0.9930520584162155,
+  "min": 0.7648351648351649,
+  "max": 1.8208333333333335
+ },
+ "psg_series": [
+  {
+   "q": "2021-09-30",
+   "actual": "2021-09-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2021-12-31",
+   "actual": "2021-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-03-31",
+   "actual": "2022-03-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-06-30",
+   "actual": "2022-06-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-09-30",
+   "actual": "2022-09-30",
+   "company": 0.5447213152037507,
+   "peer_median": 0.1581888179769158,
+   "n_peers": 2,
+   "rel": 3.4434881186307416
+  },
+  {
+   "q": "2022-12-31",
+   "actual": "2022-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 4,
+   "rel": null
+  },
+  {
+   "q": "2023-03-31",
+   "actual": "2023-03-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 6,
+   "rel": null
+  },
+  {
+   "q": "2023-06-30",
+   "actual": "2023-06-30",
+   "company": 0.9536780574153668,
+   "peer_median": 0.24256953629183975,
+   "n_peers": 6,
+   "rel": 3.9315656532730463
+  },
+  {
+   "q": "2023-09-30",
+   "actual": "2023-09-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 6,
+   "rel": null
+  },
+  {
+   "q": "2023-12-31",
+   "actual": "2023-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 5,
+   "rel": null
+  },
+  {
+   "q": "2024-03-31",
+   "actual": "2024-03-31",
+   "company": 1.3138294065942577,
+   "peer_median": 0.4377910046448872,
+   "n_peers": 6,
+   "rel": 3.001042489806218
+  },
+  {
+   "q": "2024-06-30",
+   "actual": "2024-06-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 4,
+   "rel": null
+  },
+  {
+   "q": "2024-09-30",
+   "actual": "2024-09-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 3,
+   "rel": null
+  },
+  {
+   "q": "2024-12-31",
+   "actual": "2024-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 3,
+   "rel": null
+  },
+  {
+   "q": "2025-03-31",
+   "actual": "2025-03-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 5,
+   "rel": null
+  },
+  {
+   "q": "2025-06-30",
+   "actual": "2025-06-30",
+   "company": 4.584577173427586,
+   "peer_median": 0.5341040640288156,
+   "n_peers": 5,
+   "rel": 8.583677755315193
+  },
+  {
+   "q": "2025-09-30",
+   "actual": "2025-09-30",
+   "company": 0.3480381329898669,
+   "peer_median": 0.29420278549044243,
+   "n_peers": 4,
+   "rel": 1.1829872120676213
+  },
+  {
+   "q": "2025-12-31",
+   "actual": "2025-12-31",
+   "company": 0.08159018550984659,
+   "peer_median": 0.5424220706986814,
+   "n_peers": 6,
+   "rel": 0.15041826267274144
+  },
+  {
+   "q": "2026-03-31",
+   "actual": "2026-03-31",
+   "company": 0.04430488258530906,
+   "peer_median": 0.32018260422169664,
+   "n_peers": 6,
+   "rel": 0.13837379670580746
+  },
+  {
+   "q": "2026-06-30",
+   "actual": "2026-06-30",
+   "company": 0.06764933829154567,
+   "peer_median": 0.2612432039680252,
+   "n_peers": 6,
+   "rel": 0.2589515718074932
+  }
+ ],
+ "psg_stats": {
+  "n": 8,
+  "median": 2.0920148509369194,
+  "min": 0.13837379670580746,
+  "max": 8.583677755315193
+ },
+ "growth_ratio": {
+  "value": 3.374911928012594,
+  "basis": "TTM（NTM 未取得）",
+  "quarter": "2026-06-30",
+  "company_g": 0.5144174485495161,
+  "peer_median_g": 0.1524239623202388,
+  "n_peers": 6,
+  "n_peers_listed": 7,
+  "threshold": 4,
+  "quarter_rule": "達門檻的最近季（同業有值 ≥ 4＝max(3, ⌈7/2⌉)）",
+  "peers_used": [
+   "BANDAINAMCO",
+   "CAPCOM",
+   "KOEITECMO",
+   "KONAMI",
+   "NEXON",
+   "TTWO"
+  ],
+  "method": "v2"
+ },
+ "ps_reading": 0.9930520584162155,
+ "psg_reading": 7.060365874006498,
+ "geo_base": 0.9930520584162155,
+ "base_source": "只有 PS（PSG 讀數無法計：PSG 有效點不足 12）",
+ "sens": {
+  "low": 0.7648351648351649,
+  "high": 1.8208333333333335,
+  "ps_only": 0.9930520584162155,
+  "psg_only": null
+ },
+ "valid_points": {
+  "ps": 20,
+  "psg": 8,
+  "window_quarters": 20,
+  "min_required": 12,
+  "meets_12": false
+ },
+ "divergence": null,
+ "divergence_gt_30pct": null,
+ "window": {
+  "first": "2021-09-30",
+  "last": "2026-06-30"
+ }
+}
