@@ -960,7 +960,7 @@ for s in "ABC":
     for p in FC: v[p] = f"={COL[p]}{C['cx_ai']}+{COL[p]}{C['cx_na']}"
     v["26"] = f"=E{r}+F{r}"
     cput(s, "cx", "資本支出合計", "US$B", v, bold=True)
-    cput(s, "lease", "融資租賃本金", "US$B", {"1H": "=lease_1H", **{p: f"=lease_{p}" for p in FC}, "26": f"=E{r}+F{r}"}, note="9M26：10-Q 2026Q3 租賃附註 1.950 [Verified]（v0.3.3 推導 0.943）；Q4 26 起沿用 2026Q2 到期表；FY2024–25 未列（公司 FCF 定義不扣）")
+    cput(s, "lease", "融資租賃本金", "US$B", {"1H": "=lease_1H", **{p: f"=lease_{p}" for p in FC}, "26": f"=E{r}+F{r}"}, note="9M26：10-Q 2026Q3 租賃附註 1.950 [Verified]（v0.3.3 推導 0.943）；Q4 26 起用 2026Q3 10-Q 附註 4 到期表（v0.3.13；表列為含息付款合計 4.330，資產負債表本金 3.705，差額為利息，未拆，近似，每股影響小於 0.02）；FY2024–25 未列（公司 FCF 定義不扣）")
     cput(s, "fcf", "自由現金流（營運現金 − 資本支出 − 融資租賃本金）", "US$B", {p: f"={COL[p]}{C['cfo']}-{COL[p]}{C['cx']}-N({COL[p]}{C['lease']})" for p in YK}, bold=True, fill=SUB)
     v = {p: "=" + QA("div", p) for p in ("24", "25")}
     v["1H"] = f"={QA('div', '1H')}-pref_paid_1H"

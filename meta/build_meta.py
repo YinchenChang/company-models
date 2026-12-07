@@ -97,8 +97,8 @@ SE = wb.create_sheet("Sens"); SO = wb.create_sheet("Sources")
 # =====================================================================================================
 # In
 IN["A1"] = "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁、不進目標價；情境 A／B／C 的驅動見本頁最後一節「情境驅動對照」）。金額 US$B；每股 US$（Class C 股票股利前口徑）；股數十億股；MW＝IT MW。標記：Verified／Interested-party／Analogy／Assumed／Derived（Analogy、Assumed 一律給低／高區間）"
-IN["A2"] = ('="事實總帳：data/meta_facts_2026q3.json（facts_2026q3.py 兩讀核對，648 筆；v0.1.1 加完整 10-Q、424B5、follow-up call）；Tokenomics ' + TKV + ' 快照（data/tokenomics_snapshot_' + TKV +
-             '.json；v0.2.0 由 v21.10 換入，本模型讀的名稱值不變）；共識 data/consensus_meta_20261030.json；同業 data/peers_ads_20261120.json（五家與 GOOGL 由 2026-10-07／10-08 經 11-13 再換到 2026-11-20 收盤；前檔 peers_ads_20261113.json、原檔 peers_ads_20261030.json）。評價日 "&TEXT(val_date,"yyyy-mm-dd")&"，股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"，目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（＝股價基準日＋12 個月）。黃底＝判斷題（Andy 可改）"')
+IN["A2"] = ('="事實總帳：data/meta_facts_2026q3.json（facts_2026q3.py 兩讀核對，648 筆；v0.1.1 加完整 10-Q、424B5、follow-up call）；"&"Tokenomics ' + TKV + ' 快照（data/tokenomics_snapshot_' + TKV +
+             '.json；v0.2.0 由 v21.10 換入，本模型讀的名稱值不變）；"&"共識 data/consensus_meta_20261030.json；同業 data/peers_ads_20261120.json（五家與 GOOGL 由 2026-10-07／10-08 經 11-13 再換到 2026-11-20 收盤；前檔 peers_ads_20261113.json、原檔 peers_ads_20261030.json）。評價日 "&TEXT(val_date,"yyyy-mm-dd")&"，股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"，目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（＝股價基準日＋12 個月）。黃底＝判斷題（Andy 可改）"')
 hdr(IN, 3, ["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列；混合來源列寫其他欄位）"])
 ROWS = []
 def sec(t): ROWS.append(("sec", t))

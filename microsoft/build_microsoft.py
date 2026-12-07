@@ -899,7 +899,7 @@ def engine(b, val=True, ops=True):
         b.row(v, "pvtv", "永續價值現值", "US$B", lambda y: f"{R('tv')}/(1+{W})^{R('tend', 2032)}", scalar=True)
         b.row(v, "ev", "DCF 企業價值（評價日）", "US$B", lambda y: f"{R('sum_pv')}+{R('pvtv')}", scalar=True)
         b.row(v, "tvs", "永續價值占比", "%", lambda y: f"{R('pvtv')}/{R('ev')}", fmt="0.0%", scalar=True)
-        b.row(v, "eq", "股東權益價值＝EV＋評價日淨現金 − 評價日在帳融資租賃負債＋OpenAI 持股", "US$B",
+        b.row(v, "eq", "股東權益價值＝EV＋評價日淨現金（扣受限短期投資）− 評價日在帳融資租賃負債＋OpenAI 持股＋其他非營業投資", "US$B",
               lambda y: f"{R('ev')}+cash_val-rst_sti-debt_val-fl_val+{V['oai']}+inv_oth", scalar=True)
         b.row(v, "ps0", "DCF 每股價值（評價日）", "US$", lambda y: f"{R('eq')}/shd_val", fmt="#,##0.00", scalar=True)
         b.row(v, "divroll", "評價日到目標價時點已付的每股股利", "US$", lambda y: f"div_rem27+{R('dps', 2028)}*{V['rdq']}/q_per_yr", fmt="0.00", scalar=True)
@@ -1060,7 +1060,7 @@ vset("flb", "減：在帳融資租賃負債（評價日 2026-09-30）", ["=fl_va
 vset("oai", "加：OpenAI 持股（比例 × 估值 ×（1 − 流動性折價））", ["=oai_v"] * 3, "#,##0.0", "Anthropic 比例未揭露，不估值")
 vset("ioth", "加：OpenAI 以外的非營業投資（帳面）", ["=inv_oth"] * 3, "#,##0.0", "10-Q 附註 4：上市權益 2.665＋公司債 1.620＋衡量替代 12.4")
 vset("ps0", "DCF 每股價值（評價日）", sc3("ps0"), "#,##0.00", "÷ FY27Q1 稀釋加權股數")
-vset("dcf12", "DCF 情境價值推到 12 個月後（×（1＋WACC）^t − 期間股利）", sc3("dcf12"), "#,##0.00", "t＝2026-09-30 → 2027-10-29；扣 FY2027 第二至第四季與 FY2028 第一季股利")
+vset("dcf12", "DCF 情境價值推到 12 個月後（×（1＋ke）^t − 期間股利）", sc3("dcf12"), "#,##0.00", "t＝2026-09-30 → 2027-10-29；扣 FY2027 第二至第四季與 FY2028 第一季股利")
 r_dcf12 = VR_["dcf12"]
 vset("dcftp", "DCF 目標價（情境加權）", [f"=w_A*B{r_dcf12}+w_B*C{r_dcf12}+w_C*D{r_dcf12}"], "#,##0.00", "Σ 情境權重 × 情境價值")
 vset("wacc", "WACC／永續成長率", ["=wacc", "=g_tv"], "0.00%", "WACC＝In 頁（CAPM，Blume β）；g＝In 頁")
@@ -1107,7 +1107,7 @@ vset("pe28", "現價 ÷ FY2028 EPS（模型）", [f"=px/{BL[s].ref('eps', 2028)}
 vset("tpe28", "加權目標價 ÷ FY2028 EPS（基準）", [f"={B3('tp')}/{BL['B'].ref('eps', 2028)}"], "0.0")
 vset("meth", "目標價方法", None, "@")
 VW[f"B{VR_['meth']}"] = ("DCF：評價用自由現金流（營業現金流 − 股票薪酬 − 公司口徑資本支出＋自用 AI 影子效益稅後），WACC（CAPM：rf 5.00%（2026-10-26，沿用 v0.3）、Blume β、ERP 5%；kd＝rf＋10 年期 AAA 利差；負債含融資租賃），"
-                         "FY2027–FY2032 明確期（FY2029 後 MW 新增速度收斂），永續期 NOPAT ×（1 − g ÷ WACC）÷（WACC − g），g 3%；評價日 2026-09-30（FY2027 只計第二至第四季），以 WACC 推到 2027-10-29 並扣期間股利。"
+                         "FY2027–FY2032 明確期（FY2029 後 MW 新增速度收斂），永續期 NOPAT ×（1 − g ÷ WACC）÷（WACC − g），g 3%；評價日 2026-09-30（FY2027 只計第二至第四季），以股東權益成本 ke 推到 2027-10-29 並扣期間股利（v0.3.12 起；淨現金扣受限短期投資 4.0、加 OpenAI 以外非營業投資 16.685）。"
                          f"SOTP：AI 基礎設施模組 DCF；Azure 其他 {PXC['median']['value']}×（非 AI 雲端 8 家）、M365 cloud／授權／產業／Frontier {PXP['medians']['sw']}×（企業軟體 5 家，不含 MSFT）、搜尋與廣告 {PXA['median']['value']}×（6 家）、"
                          f"XBOX {PXP['medians']['game']}×（遊戲 3 家 TTM）、Windows {PXP['medians']['pc']}×（PC 3 家 TTM；同業倍數為 2026-11-20 換價：企業軟體的 ORCL、CRM 已分離淨負債，其餘同業 repo 內無市值，仍為倍數 × 收盤比的整體縮放〔近似〕），乘目標價時點 NTM EBITDA（股票薪酬加回）；加 FY2027 年底淨現金、FY2027 年底到目標價時點的非 AI 自由現金流與 OpenAI 持股（24% × 852 ×（1 − 20%）；10-Q FY27Q1）、減在帳融資租賃負債。")
 for k in ("dcftp", "comp", "tp"):
