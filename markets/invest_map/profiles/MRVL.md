@@ -55,10 +55,10 @@ asof: 2026-10-25
 |---|---|---|---|
 | Broadcom | 客製 ASIC、交換器 | 占 Google TPU 顆數 80%、其他 ASIC 55%（CY2027 假設） | [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!D5、Units!D11] |
 | 世芯-KY | Trainium 設計服務 | 占 Trainium 顆數 55%（CY2027，情境 A 假設） | [本專案：20261207_世芯-KY個股模型_v0.2.8.xlsx Units!D6] |
-| 聯發科 | Google TPU | 占 TPU 顆數 15%（CY2027 假設） | [本專案：20261207_聯發科個股模型_v0.3.8.xlsx Units!D6] |
+| 聯發科 | Google TPU | 占 TPU 顆數 15%（CY2027 假設） | [本專案：20261207_聯發科個股模型_v0.3.9.xlsx Units!D6] |
 | 中際旭創等光模組廠 | 光互連（Marvell 為其晶片供應商） | 本專案未建立 | — |
 
-- 本專案以「份額加總不超過 100%」檢查各家：CY2028 Google TPU 為 Broadcom 75%＋Marvell 5%＋聯發科 18%＝98% [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!E5；20261207_聯發科個股模型_v0.3.8.xlsx Units!E13]。
+- 本專案以「份額加總不超過 100%」檢查各家：CY2028 Google TPU 為 Broadcom 75%＋Marvell 5%＋聯發科 18%＝98% [本專案：20261121_Broadcom個股模型_v0.5.9.xlsx Units!E5；20261207_聯發科個股模型_v0.3.9.xlsx Units!E13]。
 - 線性直驅（LPO，不用 DSP 的光模組）是光互連的替代技術；比例 +10pt 使 FY2028 EPS −6.4% [本專案：mrvl/README.md 敏感度]。
 
 ## 主要客戶
