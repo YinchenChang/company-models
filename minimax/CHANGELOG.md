@@ -2,6 +2,15 @@
 
 每次同步記錄：版本、工作包、commit／PR 與變動摘要。
 
+## v0.2.7 — Val 淨現金補租賃負債、受限現金、上市權益投資（2026-12-07；Gemini G-A01 第 10 批 A01-minimax-01、02；規格 `docs/plan/個股DCF標準規格.md` 3a）
+- SRC_MM 新增 S156 租賃負債 3.868（流動 2.035＋非流動 1.833）、S157 受限現金 0.793（流動 0.752＋非流動 0.041；含在 S041 公司口徑現金結餘內）、S158 FVOCI 上市權益投資 7.653，出處 2026 Interim Report（港交所 2026093002173）p.35–36、p.10、附註 14。
+- Val 淨現金（評價日 pro forma）2,394.51 → 2,397.51：扣租賃與受限現金、加上市權益投資；WACC 負債 D 加租賃。原 `Val!K47`「租賃負債未登錄（資料缺口）」結案。評價股數不變，說明改依 FF301（2026-10-31）：未行使購股權 0、激勵計劃未授出額度 15,310,465 股與價外可轉債 19,402,985 股不計。
+- 結果：DCF 60.92 → 61.00、Comparable 166.14 → 166.21、加權目標價 113.53 → 113.60（上檔空間 +10.9%）；估值評等、投資建議中立不變；收支關卡不變（不通過，−5,982.6）。
+- 收支模型頁（`build_html.py`）：頁首日期改讀成品檔名（原寫死 2026-10-22）；可轉債說明「高於 10-21 推算收盤價」改「高於現價（S113 收盤）」；市場資料列「股價 2026-11-06 擷取」改「股價見 S113」（A01-minimax-02）。舊 Valuation 頁（智譜 10-02 市值、7 月股數）未改，仍不進目標價。
+- `scripts/build_all.sh`：第二次重算後加 `excel_names.py --fix`。
+- 成品 `dist/20261207_MiniMax收支模型_v0_2_7.xlsx／.html`、`dist/20261207_MiniMax個股模型_v0_2_7.html`；v0.2.6 成品 `git rm`。
+- 檢查：重算錯誤 0、Checks 合計 0、check_html 506 個數字不符 0、check_html_v13 910 個 data-ref 不符 0、check_rating_gate --strict 符合、check_zero_rows／excel_names／check_cached_values 通過。
+
 ## v0.2.6 — Tokenomics 快照 v19.0 → v22.0（2026-11-24；外部稽核優化 W3-5，`docs/workorders/20261123_TK_v22.0_下游同步通知.md`）
 - `data/tokenomics_snapshot_CURRENT` 改指 `tokenomics_snapshot_v22.0.json`。值改變的名稱：`IF_TokGW_Luna`（H100、GB200 +17.7%）、`IF_FullCost_Luna`（−12.8%、−14.3%）、`IF_FullCost_Sol`（+10.6%、+4.3%）。
 - Compute、PnL、Funding、PL 與 Val 來源列改變（收支合計 −5,983.2 → −5,982.6）。三情境 DCF 都在淨現金下限、Comparable 用營收：加權目標價 113.53、上檔空間 +10.9%、評等與投資建議中立，皆不變；收支關卡不變（不通過）。
