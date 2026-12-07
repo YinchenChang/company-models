@@ -809,7 +809,7 @@
      "value_col": "D",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
-     "rows": "44,34,18,17,13,8,9"
+     "rows": "47,34,18,17,44,8,9"
     },
     {
      "type": "tornado",
@@ -818,7 +818,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
-     "rows": "9,8,13,18,44,34,12"
+     "rows": "9,8,44,46,18,47,34,12"
     },
     {
      "type": "note",
@@ -833,7 +833,7 @@
      "value_col": "D",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值",
-     "rows": "25,15,42,26,33,40,20,30,28,29,36,27,35,14,37,11,43,31,32,38,41,24,39,10",
+     "rows": "25,15,42,26,33,20,40,30,28,29,36,27,35,14,37,11,43,31,32,38,46,24,41,13,39,45,10",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取低值，變動未達兩位數百分比的案例"
     },
@@ -844,7 +844,7 @@
      "value_col": "F",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值",
-     "rows": "10,39,24,38,11,32,41,42,16,31,14,43,37,35,36,29,27,28,30,20,40,33,26,25",
+     "rows": "10,45,39,13,24,38,11,32,41,42,16,31,14,43,37,35,36,29,27,28,30,40,20,33,26,25",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取高值，變動未達兩位數百分比的案例"
     },
@@ -1124,6 +1124,30 @@
        "@Sens!D44|sp1",
        "@Sens!E44|n2",
        "@Sens!F44|sp1"
+      ],
+      [
+       "@Sens!A45",
+       "@Sens!B45",
+       "@Sens!C45|n2",
+       "@Sens!D45|sp1",
+       "@Sens!E45|n2",
+       "@Sens!F45|sp1"
+      ],
+      [
+       "@Sens!A46",
+       "@Sens!B46",
+       "@Sens!C46|n2",
+       "@Sens!D46|sp1",
+       "@Sens!E46|n2",
+       "@Sens!F46|sp1"
+      ],
+      [
+       "@Sens!A47",
+       "@Sens!B47",
+       "@Sens!C47|n2",
+       "@Sens!D47|sp1",
+       "@Sens!E47|n2",
+       "@Sens!F47|sp1"
       ]
      ]
     }
@@ -2268,13 +2292,29 @@
        "@In!E54|n2",
        "@In!F54|n2",
        "@In!G54|tag"
+      ],
+      [
+       "@In!B55",
+       "@In!C55",
+       "@In!D55|n2",
+       "@In!E55|n2",
+       "@In!F55|n2",
+       "@In!G55|tag"
+      ],
+      [
+       "@In!B56",
+       "@In!C56",
+       "@In!D56|n2",
+       "@In!E56|n2",
+       "@In!F56|n2",
+       "@In!G56|tag"
       ]
      ],
      "summary": "展開：特別股與 β"
     },
     {
      "type": "table",
-     "caption": "@In!A55",
+     "caption": "@In!A57",
      "collapse": true,
      "head": [
       "@In!B3",
@@ -2286,27 +2326,11 @@
      ],
      "rows": [
       [
-       "@In!B56",
-       "@In!C56",
-       "@In!D56|p1",
-       "@In!E56|p1",
-       "@In!F56|p1",
-       "@In!G56|tag"
-      ],
-      [
-       "@In!B57",
-       "@In!C57",
-       "@In!D57|p1",
-       "@In!E57|p1",
-       "@In!F57|p1",
-       "@In!G57|tag"
-      ],
-      [
        "@In!B58",
        "@In!C58",
-       "@In!D58|n2",
-       "@In!E58|n2",
-       "@In!F58|n2",
+       "@In!D58|p1",
+       "@In!E58|p1",
+       "@In!F58|p1",
        "@In!G58|tag"
       ],
       [
@@ -2320,9 +2344,9 @@
       [
        "@In!B60",
        "@In!C60",
-       "@In!D60|p1",
-       "@In!E60|p1",
-       "@In!F60|p1",
+       "@In!D60|n2",
+       "@In!E60|n2",
+       "@In!F60|n2",
        "@In!G60|tag"
       ],
       [
@@ -2376,33 +2400,33 @@
       [
        "@In!B67",
        "@In!C67",
-       "@In!D67|n2",
-       "@In!E67|n2",
-       "@In!F67|n2",
+       "@In!D67|p1",
+       "@In!E67|p1",
+       "@In!F67|p1",
        "@In!G67|tag"
       ],
       [
        "@In!B68",
        "@In!C68",
-       "@In!D68|n2",
-       "@In!E68|n2",
-       "@In!F68|n2",
+       "@In!D68|p1",
+       "@In!E68|p1",
+       "@In!F68|p1",
        "@In!G68|tag"
       ],
       [
        "@In!B69",
        "@In!C69",
-       "@In!D69|n3",
-       "@In!E69|n3",
-       "@In!F69|n3",
+       "@In!D69|n2",
+       "@In!E69|n2",
+       "@In!F69|n2",
        "@In!G69|tag"
       ],
       [
        "@In!B70",
        "@In!C70",
-       "@In!D70|n3",
-       "@In!E70|n3",
-       "@In!F70|n3",
+       "@In!D70|n2",
+       "@In!E70|n2",
+       "@In!F70|n2",
        "@In!G70|tag"
       ],
       [
@@ -2432,25 +2456,25 @@
       [
        "@In!B74",
        "@In!C74",
-       "@In!D74|",
-       "@In!E74|",
-       "@In!F74|",
+       "@In!D74|n3",
+       "@In!E74|n3",
+       "@In!F74|n3",
        "@In!G74|tag"
       ],
       [
        "@In!B75",
        "@In!C75",
-       "@In!D75|n2",
-       "@In!E75|n2",
-       "@In!F75|n2",
+       "@In!D75|n3",
+       "@In!E75|n3",
+       "@In!F75|n3",
        "@In!G75|tag"
       ],
       [
        "@In!B76",
        "@In!C76",
-       "@In!D76|n3",
-       "@In!E76|n3",
-       "@In!F76|n3",
+       "@In!D76|",
+       "@In!E76|",
+       "@In!F76|",
        "@In!G76|tag"
       ],
       [
@@ -2472,17 +2496,17 @@
       [
        "@In!B79",
        "@In!C79",
-       "@In!D79|p1",
-       "@In!E79|p1",
-       "@In!F79|p1",
+       "@In!D79|n2",
+       "@In!E79|n2",
+       "@In!F79|n2",
        "@In!G79|tag"
       ],
       [
        "@In!B80",
        "@In!C80",
-       "@In!D80|p1",
-       "@In!E80|p1",
-       "@In!F80|p1",
+       "@In!D80|n3",
+       "@In!E80|n3",
+       "@In!F80|n3",
        "@In!G80|tag"
       ],
       [
@@ -2512,10 +2536,26 @@
       [
        "@In!B84",
        "@In!C84",
-       "@In!D84|p2",
-       "@In!E84|p2",
-       "@In!F84|p2",
+       "@In!D84|p1",
+       "@In!E84|p1",
+       "@In!F84|p1",
        "@In!G84|tag"
+      ],
+      [
+       "@In!B85",
+       "@In!C85",
+       "@In!D85|p1",
+       "@In!E85|p1",
+       "@In!F85|p1",
+       "@In!G85|tag"
+      ],
+      [
+       "@In!B86",
+       "@In!C86",
+       "@In!D86|p2",
+       "@In!E86|p2",
+       "@In!F86|p2",
+       "@In!G86|tag"
       ]
      ],
      "summary": "展開：折現率與無槓桿自由現金流"
@@ -2658,6 +2698,62 @@
        "@Recon!D18|n2",
        "@Recon!E18",
        "@Recon!F18|tag"
+      ],
+      [
+       "@Recon!A19",
+       "@Recon!B19|n2",
+       "@Recon!C19|n2",
+       "@Recon!D19|n2",
+       "@Recon!E19",
+       "@Recon!F19|tag"
+      ],
+      [
+       "@Recon!A20",
+       "@Recon!B20|n2",
+       "@Recon!C20|n2",
+       "@Recon!D20|n2",
+       "@Recon!E20",
+       "@Recon!F20|tag"
+      ],
+      [
+       "@Recon!A21",
+       "@Recon!B21|n2",
+       "@Recon!C21|n2",
+       "@Recon!D21|n2",
+       "@Recon!E21",
+       "@Recon!F21|tag"
+      ],
+      [
+       "@Recon!A22",
+       "@Recon!B22|n2",
+       "@Recon!C22|n2",
+       "@Recon!D22|n2",
+       "@Recon!E22",
+       "@Recon!F22|tag"
+      ],
+      [
+       "@Recon!A23",
+       "@Recon!B23|n2",
+       "@Recon!C23|n2",
+       "@Recon!D23|n2",
+       "@Recon!E23",
+       "@Recon!F23|tag"
+      ],
+      [
+       "@Recon!A24",
+       "@Recon!B24|n2",
+       "@Recon!C24|n2",
+       "@Recon!D24|n2",
+       "@Recon!E24",
+       "@Recon!F24|tag"
+      ],
+      [
+       "@Recon!A25",
+       "@Recon!B25|n2",
+       "@Recon!C25|n2",
+       "@Recon!D25|n2",
+       "@Recon!E25",
+       "@Recon!F25|tag"
       ]
      ]
     },
@@ -2810,7 +2906,13 @@
       "@README!A39",
       "@README!A40",
       "@README!A41",
-      "@README!A42"
+      "@README!A42",
+      "@README!A43",
+      "@README!A44",
+      "@README!A45",
+      "@README!A46",
+      "@README!A47",
+      "@README!A48"
      ]
     },
     {
@@ -2820,10 +2922,10 @@
     {
      "type": "list",
      "items": [
-      "@README!A44",
-      "@README!A45",
-      "@README!A46",
-      "@README!A47"
+      "@README!A50",
+      "@README!A51",
+      "@README!A52",
+      "@README!A53"
      ]
     },
     {
@@ -2833,10 +2935,10 @@
     {
      "type": "list",
      "items": [
-      "@README!A49",
-      "@README!A50",
-      "@README!A51",
-      "@README!A52"
+      "@README!A55",
+      "@README!A56",
+      "@README!A57",
+      "@README!A58"
      ]
     },
     {

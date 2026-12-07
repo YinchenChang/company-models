@@ -73,6 +73,7 @@ def inrow(key, item, unit, lo, base, hi, tag, src, inc="—", note="", yellow=Fa
     if yellow:
         for cc in range(1, 11): IN.cell(r, cc).fill = KEY
     IR["r"] += 1
+MEDIA_INC = "媒體轉述的公司股利資訊（chinatimes）：媒體轉述未經查核；公司股利決議為預期管理"
 SELL = "賣方分析師：評等與交易業務誘因，目標價與預估傾向跟隨股價"
 MGMT = "公司管理層口頭陳述（法說會，經媒體轉述）：股價與市場預期管理誘因，未經查核、可能偏樂觀"
 GUIDE = "公司財測：預期管理誘因，口徑由公司定義"
@@ -125,7 +126,7 @@ inrow("opm_27", "營業利益率 FY2027（情境 B）", "%", 0.020, 0.023, 0.026
 inrow("opm_lr", "營業利益率 FY2029–FY2032（長期；情境 B）", "%", 0.017, 0.021, 0.025, "Assumed", "FY2025 2.00%（記憶體缺貨前）；通路商營業利益率長期約 2%", note="判斷題 2 的另一半：利潤率回到正常化水準")
 inrow("dm_up", "情境 A：營業利益率加幅", "pt", 0.001, 0.002, 0.003, "Assumed", "Assumed（情境定義）")
 inrow("dm_dn", "情境 C：營業利益率減幅（含庫存跌價與呆帳）", "pt", 0.003, 0.004, 0.005, "Assumed", "Assumed（情境定義：記憶體價格反轉時的庫存跌價與信用風險）")
-inrow("nop_pct", "業外淨額占營收（負值＝淨支出；主要為融資成本）", "%", -0.0045, -0.0030, -0.0015, "Derived",
+inrow("nop_pct", "業外淨額占營收（負值＝淨支出；主要為融資成本）", "%", -0.0045, -0.0030, -0.0015, "Assumed",
       "3Q26：歸屬淨利 10.390 ÷ 淨利 ÷ 稅前 0.78 − 營業利益 14.496 ≈ −1.18，占營收 −0.23%；短期借款 209.2 十億元、借款約 2/3 為美元（筆記）",
       note="融資成本口徑互相矛盾（歷史約占營收 0.25%；另一說峰值 0.9–1%），3Q26 稅前與利息費用未取得；區間 Assumed")
 inrow("nir", "歸屬母公司淨利 ÷ 稅前（含所得稅與非控制權益）", "%", 0.74, 0.78, 0.82, "Assumed", "台灣營所稅 20%；非控制權益 2026-09-30 帳面 3.444 十億元（小）；稅前與所得稅實績未取得", note="FY2025 與 FY2026 稅前亦以本值反推（Derived）")
@@ -145,8 +146,8 @@ P = dict(date="2026-12-31", ccy="NT$", amt="NT$B", shu="十億股",
                      "β＝β_u 依本公司市值 D／E 重新加槓桿；β_u 由摩根士丹利使用的 β 1.34（Blume 調整後 1.228）以現行 D／E 去槓桿；自算產業 β 沒有通路商群組",
                      "Sens：β_u ± 0.3 各自重新加槓桿；建議新增通路商 β 群組（README）"),
          crp=(0.0078, "Verified", "Damodaran「Country Default Spreads and Risk Premiums」2026-01-05 版：Taiwan Country Risk Premium 0.78%（與光寶科模型同值）", "非美國市場 ERP＝5%＋國家風險溢酬（個股 DCF 標準規格）"),
-         kd=(0.044, "Assumed", "借款約 2/3 為美元（筆記）：美元短期借款約 5.5%（美國 10 年期 5.00%＋利差）× 2/3 ＋ 新台幣約 2.2% × 1/3 ≈ 4.4%", "借款利率附註未取得；負債占資本約七成，WACC 對本值敏感"),
-         tax_w=(0.20, "Assumed", "台灣營所稅 20%；有效稅率實績未取得", "—"),
+         kd=(0.044, "Assumed", "借款約 2/3 為美元（筆記）：美元短期借款約 5.5%（美國 10 年期 5.00%＋利差）× 2/3 ＋ 新台幣約 2.2% × 1/3 ≈ 4.4%", "借款利率附註未取得；負債占資本約七成，WACC 對本值敏感；Sens 3.3%／5.5%（新台幣為主／美元為主）"),
+         tax_w=(0.20, "Assumed", "台灣營所稅 20%；有效稅率實績未取得", "Sens 17%／25%（含海外子公司稅率差的區間，Assumed）"),
          debt=("=209.222+31.160+44.799", "Verified", "富邦 e-Broker 合併資產負債表 2026-09-30（資料商轉載）：短期借款 209,222＋一年內到期長期負債 31,160＋長期銀行借款 44,799 百萬元；應付公司債 0", "1Q26 應付公司債 5,310，3Q26 為 0（推測已贖回或轉換，未查證）"),
          lease=("=0.401+2.094", "Verified", "富邦 e-Broker 2026-09-30：租賃負債流動 401＋非流動 2,094 百萬元", "—"),
          cash=(57.763, "Verified", "富邦 e-Broker 2026-09-30：現金及約當現金 57,763 百萬元", "受限現金與質押定存未拆出（附註未取得）"),
@@ -160,24 +161,31 @@ P = dict(date="2026-12-31", ccy="NT$", amt="NT$B", shu="十億股",
          stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src="富邦 e-Broker 合併資產負債表 2026-09-30（資料商轉載）",
                    frac=("=(DATE(2026,12,31)-DATE(2026,9,30))/365", "Derived", "＝(2026-12-31 − 2026-09-30) ÷ 365", "stub FCFF 用 Q 頁 4Q26 模型數"),
                    div=(0.0, "Assumed", "4Q26 無已宣告股利或買回（未找到）", "—")),
-         dps=("=3.5", "Assumed", "2025 年度現金股利未查到：以 FY2025 EPS 5.77 × 發放率約 60%（公司政策常態 50–80%，筆記）≈ 3.5 元", "規格 3a 應取最近一次已發放年度股利總額 ÷ 股數；金額未取得，列資料缺口"))
+         dps=(3.80, "Interested-party", "FY2025 普通股現金股利每股 3.80 元：chinatimes 2026-05-12（https://wantrich.chinatimes.com/news/20260512900619-420101；媒體轉述，來源等級 2）", "規格 3a：最近一次已發放年度現金股利；以每股金額直接採用（總額 ÷ 評價用股數未另算）"))
 dcf_rows = FD.in_rows(P)
-LOHI = {"inv_v": (0.0, 21.924)}
+LOHI = {"inv_v": (0.0, 21.924), "kd": (0.033, 0.055), "tax_w": (0.17, 0.25), "fc_cx_d": (-0.001, 0.001)}
 sec("F. 特別股與 β")
 inrow("pref_v", "特別股請求額（甲種約 2 億股＋乙種約 1 億股，面額 10 元；未贖回時自股東權益價值扣除）", "NT$B", 0.0, 3.0, 3.0, "Assumed",
       "2025-04-10 公告甲種特別股股利總額 424,453,552 元、每股 2.12226776 元 → 約 2 億股（推算）；乙種約 1 億股，2020 年發行、5 年後可贖回（筆記）",
       note="判斷題 1：預設未贖回並計入（筆記預設）；但富邦 4Q25 起特別股股本為 0，且 2026 年各季 EPS ＝ 歸屬淨利 ÷ 約 1,745 百萬股（未見特別股股利扣除），反推傾向已贖回；Sens 低＝0（已贖回）")
 inrow("beta_de", "債務與租賃 ÷ 權益市值（β 重新加槓桿用；＝(債務＋租賃) ÷ (現價 × 股數)）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "In 頁債務、租賃、現價與股數")
 inrow("beta_du", "β_u 敏感度幅度（± ）", "x", None, 0.3, None, "Assumed", "規格預設 ±0.3")
-inrow("beta_u", "β_u（去槓桿）＝Blume 調整後 β 1.228 ÷ (1＋(1−稅)×D／E)", "x", None, "=(0.67*1.34+0.33)/(1+(1-tax_w)*beta_de)", None, "Interested-party",
-      "摩根士丹利 2026-11-23 報告使用 β 1.34（ke 9.5%；媒體轉述，單一來源）；Blume 調整 0.67β＋0.33", SELL, "第二個網路來源未取得；建議補自算通路商 β 群組")
+inrow("beta_2", "原始 β 第二來源：Yahoo Finance／stockanalysis「Beta (5Y Monthly)」", "x", None, 0.05, None, "Interested-party",
+      "Yahoo Finance 3702.TW 頁（快取 2026-10-21）與 stockanalysis 3702 統計頁（快取 2026-10-25）皆為 0.05（同一資料供應鏈，視為一個來源；未說明是否調整）", "資料商：統計估計，未經查核；月報酬迴歸 R² 未揭露",
+      "判斷題：0.05 對負債占資本約七成的通路商不可信（近零 β），基準不納入；Sens「β 取兩來源 Blume 中位數」案例")
+inrow("beta_mix", "β 第二來源納入比例（0＝只用摩根士丹利；1＝兩來源 Blume 調整後中位數）", "x", 0.0, 0.0, 1.0, "Assumed",
+      "規格：β 取兩來源 Blume 調整後中位數；第二來源 0.05 判為異常，基準 0（判斷題）", note="Sens 高＝1：β 0.797（兩來源中位數）")
+inrow("beta_u", "β_u（去槓桿）＝Blume 調整後 β ÷ (1＋(1−稅)×D／E)", "x", None, "=((0.67*1.34+0.33)*(1-beta_mix/2)+(0.67*beta_2+0.33)*beta_mix/2)/(1+(1-tax_w)*beta_de)", None, "Interested-party",
+      "摩根士丹利 2026-11-23 報告使用 β 1.34（ke 9.5%；媒體轉述）；Blume 調整 0.67β＋0.33＝1.228；第二來源見 beta_2", SELL,
+      "1.34 是否已是調整後 β 無法查證（媒體轉述未說明），維持再做一次 Blume 調整（判斷題）；若已調整，β 1.34、WACC 約 5.50%")
 for it in dcf_rows:
     if it[0] == "sec":
         sec(it[1]); continue
     key, lab, unit, lo, b, hi, tag, s1, s2 = it
     if key in ("beta_de",): continue
     if key in LOHI: lo, hi = LOHI[key]
-    inrow(key, lab, unit, lo, b, hi, tag, s1, "—", s2, yellow=key in FD.JUDG)
+    inc_ = {"dps_tgt": MEDIA_INC, "beta": SELL + "；資料商 β 為統計估計，未說明是否已調整"}.get(key, SELL if tag == "Interested-party" else "—")
+    inrow(key, lab, unit, lo, b, hi, tag, s1, inc_, s2, yellow=key in FD.JUDG)
 IN.freeze_panes = "D4"
 for col, w in zip("ABCDEFGHIJ", [12, 62, 9, 10, 11, 10, 15, 80, 40, 60]): IN.column_dimensions[col].width = w
 
@@ -194,11 +202,10 @@ for i, k in enumerate(("rev", "gp", "oi", "ni", "eps")):
     for j, v in enumerate(QS[k]):
         col = "BCDEGHI"[j]; c = H[f"{col}{r}"]; c.value = v; c.number_format = "0.00" if k == "eps" else "#,##0.000"
         if not (isinstance(v, str) and v.startswith("=")): c.font = BLUE
-    H[f"F{r}"] = 5.77 if k == "eps" else f"=SUM(B{r}:E{r})"; H[f"F{r}"].number_format = "0.00" if k == "eps" else "#,##0.000"
-    if k == "eps": H[f"F{r}"].font = BLUE
+    H[f"F{r}"] = f"=SUM(B{r}:E{r})"; H[f"F{r}"].number_format = "0.00" if k == "eps" else "#,##0.000"
     H.cell(r, 10, "Verified"); H.cell(r, 11, "季度損益（資料商與媒體轉述；" + NOTE_F + "「季度歷史」表）"); H.cell(r, 12, "—")
 H.cell(HR["gp"], 13, "3Q26 毛利＝營收 × 毛利率 4.42%（公司公布毛利率，Derived）")
-H.cell(HR["eps"], 13, "FY2025 EPS 5.77（Fugle 2026-03-13）；四季 EPS 加總 5.40，差異未解（季度 EPS 可能含特別股股利扣除的口徑差）；見 Recon")
+H.cell(HR["eps"], 13, "FY2025 EPS＝四季加總 5.40（扣除特別股股息後的普通股口徑）；Fugle 5.77 為未扣特別股股息的口徑；9M25 兩口徑差約 0.424 十億元，等於甲種特別股股息 424,453,552 元；見 Recon")
 r = 10; H.cell(r, 1, "毛利率"); H.cell(r + 1, 1, "營業利益率"); H.cell(r + 2, 1, "淨利 ÷ 營業利益")
 for col in "BCDEFGHI":
     H[f"{col}{r}"] = f"={col}{HR['gp']}/{col}{HR['rev']}"; H[f"{col}{r + 1}"] = f"={col}{HR['oi']}/{col}{HR['rev']}"; H[f"{col}{r + 2}"] = f"={col}{HR['ni']}/{col}{HR['oi']}"
@@ -368,6 +375,9 @@ V.cell(t0, 1, "0. 目標價、現價與投資建議（新台幣）").font = BOLD
 hdr(V, t0 + 1, ["項目", "A（樂觀）", "B（基準）", "C（保守）", "說明"])
 S = FD.write_summary(wb, V, 30, R, list(SC), ["tp_wA", "tp_wB", "tp_wC"], fmt="#,##0.00", title="0.1 DCF（標準版：無槓桿自由現金流 FCFF＋WACC；明細見 DCF 頁）",
                      beta_note="摩根士丹利 β 1.34 經 Blume 調整、依本公司 D／E 去槓桿再加槓桿")
+V.cell(S["g"], 1, "永續成長率 g＝MIN(上限 3%, rf)"); V.cell(S["ronic"], 1, "永續期 RONIC＝WACC 加成（基準加成 0）")
+V.cell(S["wacc"], 5, "(E × ke ＋ D × kd ×（1 − t）) ÷ (E ＋ D)；另有 Sens 用的 WACC 調整項（基準 0）")
+V.cell(S["v12"], 1, "DCF 情境價值推到 12 個月後（×（1＋ke）^目標時點年數 − 期間股利）")
 q = S["dcf"] + 2
 V.cell(q, 1, "0.2 Comparable（電子通路同業；前瞻 P/E 與 P/B；倍數＝2026-11-20 收盤 ÷ 資料商頁面反推的前瞻 EPS 或每股淨值）").font = BOLD
 hdr(V, q + 1, ["同業", "代號", "前瞻 P/E", "P/B", "日期", "來源", "標記", "來源誘因"])
@@ -401,8 +411,8 @@ tset(q2 + 2, "feps", "12 個月後的前瞻 EPS（情境加權；＝FY2028 EPS�
      "目標時點 2027-12-31 的下一會計年度＝FY2028；避免以 FY2026 記憶體高點 EPS 作基準（判斷題 2）")
 tset(q2 + 3, "comp_pe", "Comparable：P/E 法", [f"=B{q2 + 1}*B{q2 + 2}", None, None], "#,##0.00", "同業中位數 × 上列 EPS")
 tset(q2 + 4, "pbmed", "同業 P/B 中位數（乘相對倍數調整係數）", [f"=MEDIAN(D{p1}:D{pl_})*rel_k", None, None], "0.00", "四家同業")
-tset(q2 + 5, "bvps", "目標時點每股淨值（情境加權）", ["=(Hist!$B$" + str(HR["eq"]) + "+q4_ni+" + "+".join(f"tp_w{s}*PL!{YC[2027]}{PB[s]['ni']}" for s in SC) + ")/sh_v-dps_tgt", None, None], "0.00",
-     "＝(2026-09-30 歸屬母公司權益＋4Q26 淨利＋FY2027 淨利（情境加權））÷ 評價用股數 − 期間股利；特別股未扣（權益口徑見判斷題 1）")
+tset(q2 + 5, "bvps", "目標時點每股淨值（情境加權）", ["=(Hist!$B$" + str(HR["eq"]) + "+q4_ni+" + "+".join(f"tp_w{s}*PL!{YC[2027]}{PB[s]['ni']}" for s in SC) + "-pref_v)/sh_v-dps_tgt", None, None], "0.00",
+     "＝(2026-09-30 歸屬母公司權益＋4Q26 淨利＋FY2027 淨利（情境加權）− 特別股請求額）÷ 評價用股數 − 期間股利；特別股口徑與 DCF 一致")
 tset(q2 + 6, "comp_pb", "Comparable：P/B 法", [f"=B{q2 + 4}*B{q2 + 5}", None, None], "#,##0.00", "同業 P/B 中位數 × 目標時點每股淨值")
 tset(q2 + 7, "comp_ntd", "Comparable 目標價（P/E 與 P/B 加權）", [f"=(1-w_pb)*B{q2 + 3}+w_pb*B{q2 + 6}", None, None], "#,##0.00", "w_pb 見 In 頁 B 節")
 r = t0 + 2
@@ -440,8 +450,9 @@ SE["A1"] = ("Sens — 目標價敏感度：加權目標價（新台幣；Val 第
 SE["A2"] = "讀法：相對基準＝該案例加權目標價 ÷ 基準加權目標價 − 1；「—」＝該案例只有單邊。Comparable 在 DCF 參數案例不變（DCF 權重案例除外）。"
 SJ = os.path.join(HERE, "sens.json")
 SNAP = json.load(open(SJ, encoding="utf-8")) if (os.path.exists(SJ) and not os.environ.get("WPG_SNAP") and not OVR) else None
+CASES_W = [(("資本支出 ÷ 營收 ±0.1pt", "每年資本支出比例 −0.1pt／＋0.1pt（通路商輕資產）") + c[2:]) if c[4] == "fc_cx_d" else c for c in FD.SENS_CASES]
 first, last, nxt = FD.write_sens(SE, 6, R, list(SC), ["tp_wA", "tp_wB", "tp_wC"], comp_ref=f"Val!$B${T['comp']}", base_ref=f"Val!$B${T['tpw']}", fmt="#,##0.00",
-                                 title="目標價參數敏感度（標準版 DCF）：加權目標價一次動一個參數；Comparable 不變（DCF 權重案例除外）", beta_du="beta_du", usd=True)
+                                 title="目標價參數敏感度（標準版 DCF）：加權目標價一次動一個參數；Comparable 不變（DCF 權重案例除外）", beta_du="beta_du", usd=True, cases=CASES_W)
 SE.cell(nxt, 1, "同業前瞻 P/E 中位數 ±1 倍"); SE.cell(nxt, 2, "Comparable P/E 法＝(中位數 ± 1) × 前瞻 EPS；DCF、P/B 法不變"); SE.cell(nxt, 8, "pe_adj")
 for col, side in ((3, "lo"), (5, "hi")):
     SE.cell(nxt, col, f"=tp_w_dcf*Val!$B${T['dcf']}+(1-tp_w_dcf)*((1-w_pb)*(Val!$B${q2}+pe_adj_{side})*rel_k*Val!$B${q2 + 2}+w_pb*Val!$B${q2 + 6})").number_format = "#,##0.00"
@@ -526,10 +537,10 @@ def rec(lab, a, b, src, grade="Verified", fmt="#,##0.000", rel=False):
     RC.cell(r_, 5, src); RC.cell(r_, 6, grade)
 rec("FY2025 營收：筆記年度值 999.1 對四季加總", 999.1, f"=Hist!F{HR['rev']}", "四季加總 999.109；一致")
 rec("FY2025 營業利益：筆記年度值 19.970 對四季加總", 19.970, f"=Hist!F{HR['oi']}", "一致")
-rec("FY2025 EPS：Fugle 5.77 對四季 EPS 加總", f"=Hist!F{HR['eps']}", f"=SUM(Hist!B{HR['eps']}:E{HR['eps']})", "差 −0.37 未解：季度 EPS 可能含特別股股利扣除（2Q25 歸屬淨利 1.761 ÷ EPS 0.83 ＝2.12 十億股，高於 1.745）；資料缺口", "Interested-party", "0.00")
+rec("FY2025 EPS：Fugle 5.77 對四季 EPS 加總（本模型採用）", 5.77, f"=Hist!F{HR['eps']}", "口徑差：四季加總 5.40 已扣特別股股息，Fugle 5.77 未扣；9M25 差約 0.424 十億元＝甲種特別股股息", "Interested-party", "0.00")
 rec("FY2025 稅後：筆記區間 9.7–10.1 對四季加總", 9.9, f"=Hist!F{HR['ni']}", "口徑不一（歸屬母公司 vs 含非控制權益）；本模型採四季歸屬淨利加總", "Interested-party")
 rec("前三季 2026 歸屬淨利：筆記 24.559 對季度加總", 24.559, f"=SUM(Hist!G{HR['ni']}:I{HR['ni']})", "一致")
-rec("前三季 2026 EPS：公司 14.42 對季度加總", 14.42, f"=SUM(Hist!G{HR['eps']}:I{HR['eps']})", "差 0.65：季度 EPS 為各季流通股口徑，累計 EPS 為加權股數口徑（未查證）", "Verified", "0.00")
+rec("前三季 2026 EPS：公司 14.42 對季度加總", 14.42, f"=SUM(Hist!G{HR['eps']}:I{HR['eps']})", "差 −0.35：季度 EPS 為各季流通股口徑，累計 EPS 為加權股數口徑（未查證）", "Verified", "0.00")
 rec("FY2026 EPS：本模型對摩根士丹利（2026-08-18）", "=cons_eps26", f"=PL!{YC[2026]}{PB['B']['eps']}", "賣方預估早於 3Q26 財報", "Interested-party", "0.00")
 rec("FY2026 EPS：本模型對未具名券商投顧（2026-11-19）", "=brk_eps26", f"=PL!{YC[2026]}{PB['B']['eps']}", "同為 3Q26 財報後", "Interested-party", "0.00")
 rec("FY2027 EPS：本模型情境 B 對摩根士丹利（2026-08-18）", "=cons_eps27", f"=PL!{YC[2027]}{PB['B']['eps']}", "摩根士丹利 2026-11-23 另下修 2028 EPS 25%（新值未取得）", "Interested-party", "0.00")
@@ -542,6 +553,15 @@ rec("淨營運資金 ÷ 營收：2026-09-30 年化對本模型假設", f"=Hist!B
 RC.column_dimensions["A"].width = 66
 for c, w in zip("BCDEF", [14, 18, 12, 110, 16]): RC.column_dimensions[c].width = w
 
+METHOD = ["WACC 5.3% 來自市值權重下負債占約 68%。這符合規格，但 68% 是循環高點的槓桿，而本模型自己預測營運資金會釋出、槓桿會下降。",
+          "幣別口徑混用：kd 以美元利率為主（美元借款約 2/3），ke 用新台幣 rf。",
+          "終值隱含 EV／EBITDA 約 14.3 倍，市場現值約 6.6 倍。",
+          "替代做法與加權目標價（獨立核對代理試算，未入模型）：同業資產 β 0.85 → 114.6（買進）；目標 D／V 40% → 118.0；終值 8 倍 → 101.0（買進）；終值 10 倍 → 118.4。",
+          "這是方法題，不擋合併。"]
+r_ = RC.max_row + 2
+RC.cell(r_, 1, "方法判斷題（待決策者；不改基準、不擋合併）").font = BOLD
+for t in METHOD:
+    r_ += 1; RC.cell(r_, 1, t)
 # =============================================================== Coord
 CO = wb.create_sheet("Coord")
 CO["A1"] = "Coord — 三層基準：本模型不讀上游三層基準（Tokenomics、Wattonomics、硬體層皆未讀）。電子通路商的營收是零組件轉手量，沒有對應的上游市場值；AI 曝險只作對照（In 頁 C 節）。"
@@ -636,18 +656,21 @@ for t in ["1. 特別股：預設未贖回，以 3.0 十億元（甲種約 2 億�
           "3. 淨營運資金占營收 0.19（區間 0.16–0.21）[Derived]：FY2025 約 0.19、1Q26 約 0.18、2026-09-30 年化 0.16。",
           "4. 同業前瞻 EPS：以 stockanalysis 頁面價格 ÷ Forward PE 反推（文曄、Arrow、Avnet；報價日 10-06～10-23，資料偏舊）；至上無前瞻 P/E，只進 P/B 中位數 [Interested-party]。Comparable 兩法各半（w_pb 0.5）[Assumed]。",
           "5. 相對倍數調整係數 1.00（未調整：缺五檔前瞻倍數歷史；原則 18 承重項）[Assumed]。",
-          "6. WACC：債務 285.2 十億元、市值約 135 十億元，負債權重約七成；kd 4.4%（美元借款約 2/3）[Assumed]；β 用摩根士丹利 1.34（Blume 1.228）單一來源 [Interested-party]。DCF 對 kd 與 β 敏感，與 Comparable 背離大；依工作單照規格揭露，不改權重。",
-          "7. 2025 年度現金股利未查到：dps_tgt 以 FY2025 EPS 5.77 × 約 60% ≈ 3.5 元 [Assumed]。",
+          "6. WACC：債務 285.2 十億元、市值約 135 十億元，負債權重約七成；kd 4.4%（區間 3.3–5.5%）[Assumed]；稅率 20%（17–25%）[Assumed]。β：摩根士丹利 1.34（Blume 1.228）；第二來源 Yahoo Finance／stockanalysis「Beta (5Y Monthly)」0.05（同一資料供應鏈），近零 β 對高槓桿通路商不可信，基準不納入；依規格取兩來源 Blume 中位數 0.797 時加權目標價見 Sens「β 取兩來源」案例。1.34 是否已是調整後 β 無法查證（媒體轉述未說明），維持再做一次 Blume 調整；若已調整，WACC 約 5.50%。DCF 與 Comparable 背離大；依工作單照規格揭露，不改權重。",
+          "7. 12 個月內股利：FY2025 普通股現金股利每股 3.80 元（chinatimes 2026-05-12；媒體轉述，來源等級 2）[Interested-party]，依規格 3a 採最近一次已發放年度股利。",
           "8. 業外淨額（主要為融資成本）占營收 −0.30%（區間 −0.45%～−0.15%）；3Q26 稅前、所得稅與利息費用未取得，淨利 ÷ 稅前 0.78 [Assumed]。",
           "9. 評等以 2026-11-20 收盤 77.5 計；2026-12-04 收盤 80.6 只作參考。"]:
     put(t)
 put("資料缺口（不臆造；查到後改值）", True)
 for t in ["特別股是否已贖回（公告未查到）；2022–2025 年度損益細項（稅前、所得稅、非控制權益、股數）；3Q26 稅前、所得稅、營業外、利息費用與現金流量表。",
-          "2025 年度現金股利、2026 年庫藏股、第四次可轉債（最多 15 十億元）與交換債狀態；應付公司債 1Q26 5.31 → 3Q26 0 的原因。",
-          "β：自算產業 β 沒有通路商群組；只取得摩根士丹利 β 1.34 一個來源。同業前瞻 EPS 只有資料商頁面反推值，報價日早於 11-20。",
+          "2026 年庫藏股、第四次可轉債（最多 15 十億元）與交換債狀態；應付公司債 1Q26 5.31 → 3Q26 0 的原因。",
+          "β：自算產業 β 沒有通路商群組；查過 Yahoo Finance 3702.TW 頁、stockanalysis 3702 統計頁（皆 0.05，同一資料供應鏈）與一次網路搜尋，未找到第三個獨立來源；1.34 是否已調整未查證。同業前瞻 EPS 只有資料商頁面反推值，報價日早於 11-20。",
           "AI 直接曝險：公司只揭露「運算相關 52%」「運算／伺服器 45%」，不是 AI 直接曝險；本模型 10–30% [Assumed] 只作對照。",
-          "FY2025 EPS：Fugle 5.77 與四季 EPS 加總 5.40 不一致；融資成本占營收的兩個口徑（0.25% 與 0.8–1%）互相矛盾；9 月單月營收未取得。",
+          "FY2025 EPS：本模型採四季加總 5.40（扣特別股股息的普通股口徑）；Fugle 5.77 為未扣口徑，9M25 差約 0.424 十億元＝甲種特別股股息；融資成本占營收的兩個口徑（0.25% 與 0.8–1%）互相矛盾；9 月單月營收未取得。",
           "WebFetch 失敗：公司財報頁（SERVER_ERROR）、goodinfo、technews、公開資訊觀測站原文；本版外部查詢只用於同業倍數（stockanalysis 四頁）與兩次搜尋（未得答案）。"]:
+    put("• " + t)
+put("方法判斷題（待決策者；不改基準、不擋合併）", True)
+for t in METHOD:
     put("• " + t)
 put("建議補進上游（本模型不讀上游，不改上游）", True)
 for t in ["新次產業「電子通路」：大聯大為樣板，同業文曄、至上、Arrow、Avnet；建議地圖分層由主串決定。",
