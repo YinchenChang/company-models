@@ -16,6 +16,8 @@ import cycle_position as CP
 import fcff_dcf as FD   # v0.3：標準版 DCF（無槓桿自由現金流＋WACC）共用模組
 
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
+# v0.3.8（Gemini G-A01 第 08 批 OBS-B08-01）：情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85；Siliconomics 基準係數已改）
+UMT = lambda t: '="' + t.replace('"', '""').replace("{28}", '"&TEXT(um28_B,"0.00")&"').replace("{29}", '"&TEXT(um29_B,"0.00")&"') + '"'
 KEY = PatternFill("solid", fgColor="FFF2CC")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -206,7 +208,8 @@ for _row in FD.in_rows(dict(
         debt=(0, "Verified", SAQJ + "：無借款列", "公司決算短信（無有息負債）"),
         lease=(0, "Assumed", SAQJ + "：未列租賃負債（日本會計準則，營業租賃不入表）", "—"),
         cash=("=200.627+141.784", "Verified", SAQJ + "：現金及約當現金 200,627＋短期投資 141,784", "公司 FY2026 第 2 四半期決算短信"),
-        inv=(24.622, "Verified", SAQJ + "：長期投資 24,622", "帳面價值計入；Sens 測不計"),
+        inv=(3.944, "Verified", "公司 FY2025（2026年3月期）決算短信（英文版，2026-04-22）p. 5 連結貸借対照表：2026-03-31 Investment securities 3,944 百萬日圓（帳面值）。v0.3.8 起（Gemini G-A01 第 08 批 A01-disco-02）：原 24.622＝2026-09-30 Investments and other assets 合計（" + SAQJ + "長期投資），其中 3 月底 64% 為遞延所得稅資產 16,231、退休給付資產 2,263，不是非營業投資",
+             "2026-09-30 中間短信只列 Investments and other assets 合計 24,622（3 月底 25,346），未單列投資有価証券；9 月底點值不推估，取 3 月底已揭露帳面值。帳面價值計入；Sens 測不計"),
         mi=(0.443, "Verified", SAQJ + "：少數股權 443", "—"),
         dps=("=45.309/(shares/1000)", "Derived", SAJ + "：2026-03 期已付股利 45,309 ÷ 股數 shares（約每股 418 日圓）", "評價日到目標時點之間假設同此水準（Assumed）"),
         sh=("=shares/1000", "Verified", "＝In 頁 shares（上半期平均 108.48 百萬股）÷ 1000（十億股）", "不另推未來股數"),
@@ -434,7 +437,7 @@ PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Disco 損益（¥B；FY2025 實績；FY2026 錨定公司資料（上半實績＋第三季指引＋第四季假設）；FY2027–FY2029 驅動推導）。頂端為摘要，下方為三情境各一個完整推導區塊"
 PB = {}; r0 = 70
 for s in SC:
-    PB[s] = engine(PL, r0, {"A": "情境 A：基準（加速器顆數續增）", "B": "情境 B：2028 顆數 ×0.8、2029 ×0.85；非 AI FY2028 持平", "C": "情境 C：2028–29 顆數 ×0.6；非 AI FY2028 −12%、毛利率下調"}[s], scn=s)
+    PB[s] = engine(PL, r0, {"A": "情境 A：基準（加速器顆數續增）", "B": UMT("情境 B：2028 顆數 ×{28}、2029 ×{29}；非 AI FY2028 持平"), "C": "情境 C：2028–29 顆數 ×0.6；非 AI FY2028 −12%、毛利率下調"}[s], scn=s)
     r0 = PB[s]["end"] + 2
     if s == "A": defname("sc_A", f"PL!$D${PB['A']['sc']}"); defname("vhA_28", f"PL!$F${PB['A']['vh']}"); defname("kh_A", f"PL!$C${PB['A']['kh']}"); defname("kl_A", f"PL!$C${PB['A']['kl']}")   # vhA_28：情境 A 的 CY2028 HBM 產能需求（B、C 的 CY2027 購機讀這一格）   # B、C 區塊的 cf 讀這一格
 hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026", "FY2027", "FY2028", "FY2029", "說明"])
@@ -478,8 +481,14 @@ for i, (nm, p, use) in enumerate((("25 分位", 0.25, "見頂年"), ("中位數"
 V.cell(24, 1, "年數"); V["B24"] = "=COUNT(H6:H15)"
 defname("pe_peak", "Val!$B$21"); defname("pe_mid", "Val!$B$22"); defname("pe_trough", "Val!$B$23")
 V.cell(25, 1, "敏感度：去掉 2023 年（極端值）時 25／50／75 分位");
+# v0.3.8（Gemini G-A01 第 08 批 A01-disco-01）：原式 PERCENTILE((H6:H12,H14:H15),p) 經 LibreOffice 存成 xlsx 時聯集運算子寫成「~」，Microsoft Excel 無法開檔；
+# 改用 K 欄輔助欄（去掉 2023 年的 P/E；2023 列留空，PERCENTILE 略過空格）
+V.cell(5, 11, "P/E（去掉 2023；敏感度用）").font = BOLD
+for i in range(6, 16):
+    if i != 13:
+        V.cell(i, 11, f"=H{i}").number_format = "0.0"
 for j, p in enumerate((0.25, 0.5, 0.75)):
-    V.cell(25, 2 + j, f"=PERCENTILE((H6:H12,H14:H15),{p})").number_format = "0.0"
+    V.cell(25, 2 + j, f"=PERCENTILE(K6:K15,{p})").number_format = "0.0"
 V.cell(27, 1, "3. FY2027 的循環位置（設備股共用規則；見頂年度讀設備市場模型，不在本模型另訂）").font = BOLD
 V.cell(28, 1, CP.rule_text(PEAK))
 hdr(V, 29, ["情境", "設備市場見頂年度", "FY2027 對照日曆年", "判定", "倍數", "v0.1 判定（營業利益路徑，對照）", "v0.1 倍數"])
@@ -570,7 +579,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     SB[nm] = engine(SE, base_row + n * 70, f"案例區塊：{nm}（情境 A）", scn="A", **ov)
     put_case(5 + n, nm, setting, SB[nm])
 nn = 5 + len(cases)
-put_case(nn, "情境 B", "顆數 2028 ×0.8、2029 ×0.85；非 AI FY2028 0%", PB["B"], "PL!")
+put_case(nn, "情境 B", UMT("顆數 2028 ×{28}、2029 ×{29}；非 AI FY2028 0%"), PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "顆數 ×0.6；非 AI FY2028 −12%；毛利率 −1pt", PB["C"], "PL!")
 SE.cell(nn + 2, 1, "對照：只用 v0.1 驅動（情境 A）"); SE.cell(nn + 2, 2, "無錨點、淨利÷營業利益 0.733")
 SE[f"D{nn + 2}"] = f"=PL!E{PB['A']['epsd']}"; SE[f"G{nn + 2}"] = f"=PL!F{PB['A']['epsd']}"; SE[f"C{nn + 2}"] = f"=PL!E{PB['A']['revd']}"; SE[f"F{nn + 2}"] = f"=PL!F{PB['A']['revd']}"
@@ -943,8 +952,8 @@ V2T = dcf_v03(V2T, DPATHS, FY_X, 0.25, "v0.3",
               "DCF — 標準版（v0.3）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（期中慣例；FY2026＝2026-04～2027-03，只計評價日後的 2027-01～03）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2026–FY2029 取 PL 推導區塊「營業利益」；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷ nioi（nioi＝稅前 ÷ 營業利益 ×（1 − etr））。稅率：etr。"
               "業外收益不進 NOPAT，現金與投資另在評價時加入。折舊、資本支出：近三年占營收比例，FY2027 起資本支出線性收斂到長期穩態 fc_cx_ss；營運資金：近三年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="200.627+141.784+24.622-0.443",
-              nc_note="2026-09-30 資產負債表（¥B）：現金 200.627＋短期投資 141.784＋長期投資 24.622 − 少數股權 0.443；無借款",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="200.627+141.784+3.944-0.443",
+              nc_note="2026-09-30 資產負債表（¥B）：現金 200.627＋短期投資 141.784＋投資有価証券 3.944（2026-03-31，FY2025 決算短信 p. 5；9 月底未單列）− 少數股權 0.443；無借款",
               detail_title="三情境 FCFF 明細（¥B；FY2026＝2026-04～2027-03，評價日後只計 2027-01～03）", usd=True)
 RD.cell(RD.max_row + 1, 1, "v0.2.1（2026-10-25）情境一致性修正：CY2027 的「下一年設備增量」三情境改讀情境 A 路徑（HBM：具名 vhA_28＝情境 A 的 CY2028 產能需求；先進封裝：cw_28 × um28_A），與 markets/equipment 2027 三情境相同、markets/memory HBM 供給三情境相同的上游前提一致；CY2028 起照讀本情境。FY2027（2027-04～2028-03）含 CY2028 第一季，情境差只剩這一季（與 Advantest 相同處理）。混合鍵合占比三情境皆取基準（行業技術變數；韓美模型 CY2028 起 A 高、B 基準、C 低）。")
 
@@ -1399,5 +1408,8 @@ print(px1113_post.apply(wb))
 # ---------------- v0.3.7（2026-11-21）：工作單 px1120——現價與同業報價改 2026-11-20 收盤（disco/px1120_post.py；公式與模型假設不變）----------------
 import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
+# v0.3.8（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-disco-01、02）——(1) 非營業投資 24.622 → 3.944 十億日圓：原值為 9 月底投資その他の資産合計（3 月底 64% 為遞延所得稅資產），改取 FY2025 決算短信 p. 5 投資有価証券 2026-03-31 帳面值（9 月底未單列，不推估）；(2) Val 頁去掉 2023 年的 P/E 分位改用 K 欄輔助欄，不再用聯集運算子（LibreOffice 存檔時改寫成波浪號，Microsoft Excel 無法開檔），數值不變；(3) 情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）。以 12 月 4 日收盤計加權目標價 33,772.98 → 33,665.92，放空不變', short='非營業投資改投資有価証券、Excel 開檔修正（Gemini G-A01 第 08 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "disco")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
