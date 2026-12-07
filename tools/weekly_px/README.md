@@ -21,7 +21,7 @@
    錨點對不上（模型改版移動了儲存格）或錨點日後有股票分割時直接報錯，不猜。
 4. **每週流程** `run.sh`：快照重跑（`sens_<公司>.py`、`tools/coord/alt_run.py`）→ `siliconomics/tools/cascade.sh` 三輪（第 1 輪後以 `gov_refresh.py` 更新治理快照） → HTML → `markets/overview/extract.py`。
    地圖：`update_map.py`（prices.csv、版號、說明文字、頁首建置日 `BUILT`）→ `extract_models.py` → `build_xlsx.py` → `build_html.py` → `prune_map_dist.py`（dist 只留現行版地圖活頁簿；必須在 build_xlsx 之後，因升版時要讀回上一版黃底輸入）。
-5. **篩檢與核對**：抓價後 `screen.py` 隔離可疑或缺值的代號（見固定規格；確認屬實後把「代號,收盤日」加進 `markets/prices/px_move_ok.csv`，下週即用新價）。`verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；被隔離者確實沿用上週收盤；無 STALE 與錯誤格；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
+5. **篩檢與核對**：抓價後 `screen.py` 隔離可疑或缺值的代號（見固定規格；確認屬實後把「代號,收盤日,收盤」加進 `markets/prices/px_move_ok.csv`：放行該日，且查證過的收盤成為下週的比較基準，下週新日期的收盤只和它比。2026-12-07 起由 Gemini G-W02 每週五查證、Claude 週六近期重點排程核對後寫入）。`verify.py`：模型 value／scale 格逐格對收盤重算；sub 公式已換成新收盤；日期與 DATE() 已換；被隔離者確實沿用上週收盤；無 STALE 與錯誤格；地圖現價＝prices.csv、上檔空間與估值分級重算一致。另跑 `check_zero_rows.py`、`check_company_html.py`。全過才推 main 並發布。
 6. **排程**：`.github/workflows/weekly-px.yml`，每週六 06:17（台北）。也可手動觸發（可設 `publish=no` 只跑不發布）。
 
 ## 驗證紀錄（2026-11-30 建置時；獨立核對後修正版）
