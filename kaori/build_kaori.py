@@ -1,8 +1,8 @@
 # 高力熱處理（8996.TW）個股模型 v0.1.0（2026-12-07；AI 供應鏈：電源與散熱，機櫃外液冷＋現場發電燃料電池熱組件）
 # 用法：python3 kaori/build_kaori.py raw.xlsx ；再以 LibreOffice headless 重算（LO_PROFILE=/tmp/lo_kaori）
 # 會計年度＝日曆年，FY(t)＝CY(t)。金額：十億新台幣（NT$B）；EPS：新台幣；股數：十億股。口徑：IFRS 合併，歸屬母公司淨利（非控制權益 < 1%，以合併稅後淨利近似）。
-# 產業變數：液冷（機櫃外 CDU／浸沒槽／熱交換）讀 Wattonomics v0.3.9 的 WIF_Spend_fac_cool；燃料電池（Bloom Energy SOFC Hot Box）讀 Wattonomics v0.3.9 的 WIF_Spend_self_gen（自建發電）。
-# 不讀 Siliconomics：高力液冷產品在機櫃外（判斷理由見 README「分層判斷」）。板式熱交換器與其他無上游基準，為個股 [Assumed]。
+# 產業變數：液冷（基準以機櫃外 CDU／浸沒槽／熱交換計）讀 Wattonomics v0.3.9 的 WIF_Spend_fac_cool；燃料電池（Bloom Energy SOFC Hot Box）讀 Wattonomics v0.3.9 的 WIF_Spend_self_gen（自建發電）。
+# 分層：高力液冷產品線同時有機櫃內（In-Rack CDU、機架分歧管）與機櫃外（In-Row CDU、浸沒、後門熱交換器），營收拆分未揭露；基準讀 Wattonomics 機櫃外設施冷卻（機櫃內占比 lc_in 基準 0，區間 0–30%，機櫃內部分讀 Siliconomics AI 液冷市場成長）。板式熱交換器與其他無上游基準，為個股 [Assumed]。
 # 環境變數：KAORI_OVERRIDE="鍵=@lo;鍵=@hi;鍵=數值"（敏感度整本重算用）；KAORI_ROWMAP=路徑（輸出列位置供 gen_html_json.py）；KAORI_SENS_RUN=1（略過業務主因表）。
 import sys, os, json, glob, csv, hashlib
 import openpyxl
@@ -12,7 +12,9 @@ from openpyxl.workbook.defined_name import DefinedName
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(ROOT, "siliconomics"))
 import fcff_dcf as FD
+import reader as SIL   # Siliconomics 快照（唯讀；只讀 AI 液冷市場成長）
 import relative_multiple as RMX
 
 VER, BUILT = "0.1.0", "2026-12-07"
@@ -34,6 +36,9 @@ WS = json.load(open(WF, encoding="utf-8"))
 WN = WS["names"]; WSHA = WS["source"]["sha256"]
 assert WS["source"]["version"] == "v0.3.9", WS["source"]
 assert open(os.path.join(ROOT, "wattonomics", "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip() == "wattonomics_snapshot_v0.3.9.json"
+LIQ = SIL.NAMES["SIF_LiqMkt_Base"]   # AI 液冷市場（機櫃內；US$B）2026–2029
+assert len(LIQ) == 4 and SIL.NAMES["SIF_LiqPen_Base"][0] == 0.55, LIQ
+SILV = SIL.VERSION
 PXFILES = ("markets/invest_map/data/closes_extra_20261207_new2.csv", "markets/prices/anchor_20261120.csv", "markets/invest_map/data/closes_20261109_20261120.csv")
 def px_of(tk, day="2026-11-20"):
     out = None
@@ -92,6 +97,9 @@ for y in (2025, 2026, 2027, 2028, 2029):
 for y in (2025, 2026, 2027, 2028, 2029):
     inp(f"mk_self_{y % 100}", f"自建發電（表後發電：燃氣機組、往復機、燃料電池等）設備支出 {y}", "US$B", None, WN[f"WIF_Spend_self_gen_{y}"], None, "Derived",
         f"{WATT}：names.WIF_Spend_self_gen_{y}", "Wattonomics 的自建發電＝每 IT GW 自建量 × 單價 × 自建比例；不分技術別，燃料電池只是其中一部分。高力燃料電池營收以此市場的份額表達（Derived 校準）" if y == 2025 else "同上")
+for y in (2026, 2027, 2028, 2029):
+    inp(f"mk_liq_{y % 100}", f"AI 液冷市場（機櫃內；Siliconomics {SILV}，只用成長指數）{y}", "US$B", None, LIQ[y - 2026], None, "Derived",
+        f"Siliconomics 快照 {SILV}（siliconomics/data/CURRENT_SNAPSHOT）：names.SIF_LiqMkt_Base[{y - 2026}]", "只用於機櫃內占比 lc_in 的成長指數（÷ 2026）；基準 lc_in＝0 時不進任何輸出。Siliconomics 市占表的殘差已含高力（雙重計算風險），份額不寫回上游" if y == 2026 else "同上")
 sec("B. 情境（個股自訂；情境 A 樂觀、B 基準、C 保守；以上游市場 2028–2029 的倍數表達）")
 for s, a28, a29 in (("A", 1.10, 1.15), ("B", 1.00, 1.00), ("C", 0.80, 0.65)):
     inp(f"um28_{s}", f"情境 {s}（個股自訂）：2028 設施冷卻市場 × 倍數", "x", None, a28, None, "Assumed", "個股自訂；B＝Wattonomics 基準原值，A／C 為上下緣（建議由 Wattonomics 提供官方上下情境；同 Vertiv 模型）", "2027 三情境同為 1.0")
@@ -107,6 +115,9 @@ inp("lcs_25", "2025 年液冷 ÷ 熱能產品（其餘為燃料電池）", "x", 
 inp("phe_26", "2026 年板式熱交換器 ÷ 營收（FY2026 錨點）", "%", 0.13, 0.15, 0.18, "Assumed",
     "鏈：FY2025 板式熱交換器 26% × 6.581＝1.71 十億元，1–8 月年增 18.7%（工商時報 2026-09）→ FY2026 約 2.0；1H26 占 17.3%（" + FG0310.split("（")[0] + "之後的媒體轉述，經 富果 2026-08 個股分析）；3Q 法說：前三季「略低於 20%」（" + FG1202.split("（")[0] + "，AI 摘要）", "區間：下緣 13%（4Q 熱能產品放量擠壓）、上緣 18%（前三季略低於 20% 的讀法）；公司未揭露金額")
 inp("lcs_26", "2026 年液冷 ÷ 熱能產品（其餘為燃料電池；FY2026 錨點）", "x", 0.45, 0.52, 0.60, "Assumed", "3Q 法說：前三季液冷與燃料電池合計近 80%，液冷略大於燃料電池（" + FG1202.split("（")[0] + "，AI 摘要）→ 液冷占熱能產品略高於 0.5", "公司未揭露兩者金額：未找到。0.52＝「略大於」的讀法；Sens 0.45／0.60")
+inp("lc_in", "液冷營收中機櫃內占比（In-Rack CDU、機架分歧管；FY2026 液冷營收的拆分）", "%", 0.0, 0.0, 0.30, "Assumed",
+    "公司產品線同時有機櫃內與機櫃外：工商時報 2024-06：In-Rack 250kW 機櫃式 CDU 與 CDM；Computex 2025：D2C In-Rack CDU、MGX 機架分歧管；機櫃外：In-Row CDU、浸沒、後門熱交換器（均來源等級 2：媒體轉述展示內容）",
+    "機櫃內與機櫃外的營收拆分公司未揭露：未找到（兩來源均無拆分）。基準 0（沿用機櫃外讀 Wattonomics），區間 0–30%（Assumed）；機櫃內部分改讀 Siliconomics AI 液冷市場成長（比照雙鴻、奇鋐）；Siliconomics 市占表的殘差已含高力，故份額不寫回上游。Sens 案例 10%／20%／30%")
 for y, lo, b, hi in ((27, 1.00, 1.25, 1.50), (28, 1.00, 1.30, 1.65), (29, 1.00, 1.30, 1.70)):
     inp(f"rel_lc_{y}", f"高力液冷份額 20{y} ÷ 2026（相對值）", "x", lo, b, hi, "Assumed",
         "新廠使液冷產能約倍增、4Q26 底前進駐（3Q 法說，AI 摘要；Interested-party）；2Q26 因客戶平台換代出貨放緩、3Q 隨新平台與新客戶回升（MoneyDJ 2026-10-02）" if y == 27 else "同上；產能與客戶集中度仍是上限",
@@ -156,11 +167,12 @@ inp("cons_fpe", "資料商前瞻 P/E（2026-11-09 頁面價格 1,405）", "x", N
 sec("G. 可轉換公司債（2026-10 完成；9-30 資產負債表尚未入帳，作期後事項處理）")
 inp("cb_face", "國內第五、六次無擔保轉換公司債發行總額", "NT$B", None, 4.0, None, "Interested-party", UAN_CB + "：兩次合計 40 億元、金管會 2026-09-21 生效", FG1202 + "：CB 約 40 億元於 2026-10 完成（簡報主文為 10 月，問答為 3Q，兩者不一致；9-30 資產負債表應付公司債為 0，故採 10 月）", INC_MGMT)
 inp("cb_cash", "CB 募得現金（扣發行成本後；進現金）", "NT$B", None, "=cb_face*0.99", None, "Assumed", "＝發行總額 × 0.99（發行成本約 1%，Assumed）", "票面利率、轉換價格、賣回條件：未找到（公開資訊觀測站重大訊息全文未取得）")
-inp("cb_cp", "CB 轉換價格（僅 cb_conv＝1 時使用）", "NT$", None, 1800, None, "Assumed", "未找到。發行時股價約 1,500–1,800（10 月盤中高點 1,800；理財周刊），國內 CB 轉換溢價多在 100%–110% 的參考價之間", "價外：11-20 現價低於轉換價（In 頁 px）；規格 3a：價外列債務面額、不計股數；高於現價三倍才視為深度價內")
+inp("cb_cp", "CB 轉換價格（僅 cb_conv＝1 時使用）", "NT$", 1500, 1800, 2100, "Assumed", "未找到。發行時股價約 1,500–1,800（10 月盤中高點 1,800；理財周刊），國內 CB 轉換溢價多在 100%–110% 的參考價之間", "價外：11-20 現價低於轉換價（In 頁 px）；規格 3a：價外列債務面額、不計股數；高於現價三倍才視為深度價內")
+inp("cash_ac", "計入攤銷後成本金融資產－流動 71 百萬元為現金（0＝不計；1＝計入）", "0/1", 0, 0, 1, "Assumed", "9-30 資產負債表「按攤銷後成本衡量之金融資產－流動」71 百萬元；是否為質押定存不明：未找到；規格 3a 受限現金排除，基準不計", "Sens：1（計入 0.071）")
 inp("cb_conv", "CB 視為已轉換（0＝債務；1＝轉換：債務減 cb_face、股數加 cb_face ÷ cb_cp）", "0/1", 0, 0, 1, "Assumed", "基準 0（價外，規格 3a）", "Sens：1")
 inp("beta_u", "產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）", "x", "=beta_u-beta_du", "=0.67*1.30+0.33", "=beta_u+beta_du", "Analogy",
     "自算產業 β 表（2026-11-05 22:50；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月）：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223）對 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201",
-    "同雙鴻、奇鋐模型（同次產業）。高力本身 β 1.68（stockanalysis 2026-11-09，5 年月報酬，Interested-party）高於產業值；Sens 低／高：β_u ∓ beta_du（0.3）")
+    "同雙鴻、奇鋐模型（同次產業）。高力本身 β 1.68（stockanalysis 2026-11-09，5 年月報酬；資料商，第三方，非公司或承銷方）高於產業值，基準不採用（單一來源；方法判斷題 E）；Sens 低／高：β_u ∓ beta_du（0.3）")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "同 auras：β 敏感度改為 β_u ± 0.3", "—")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)", "與 WACC 權重同一口徑")
 
@@ -181,7 +193,7 @@ for _row in FD.in_rows(dict(
         debt=("=" + BANK + "+cb_face*(1-cb_conv)", "Verified",
               MDJ_BS + "：短期借款 3,510＋一年內到期長期負債 72＋銀行長期借款 976（百萬元）＋CB 發行總額 4,000（2026-10 期後事項，見 G 節；cb_conv＝1 時視為轉換不計債務）。9-30 無應付公司債、無應付商業本票", "規格 3a：債務用本金；銀行借款的未攤銷成本未列（未找到），以帳面近似"),
         lease=("=0.108+0.422", "Verified", MDJ_BS + "：租賃負債 流動 108＋非流動 422（百萬元）", "2025-12-31：22＋30（百萬元）；3Q26 使用權資產 529（新增廠房租賃）"),
-        cash=("=3.140+cb_cash", "Verified", MDJ_BS + "：現金及約當現金 3,140（百萬元）＋ CB 募得現金（期後事項 cb_cash）。按攤銷後成本衡量之金融資產－流動 71 未計（是否為質押定存不明：未找到；規格 3a 受限現金排除）", "2025-12-31：1,677（百萬元）"),
+        cash=("=3.140+cb_cash+cash_ac*0.071", "Verified", MDJ_BS + "：現金及約當現金 3,140（百萬元）＋ CB 募得現金（期後事項 cb_cash）。按攤銷後成本衡量之金融資產－流動 71 基準未計（cash_ac＝0；是否為質押定存不明：未找到；規格 3a 受限現金排除；Sens 計入）", "2025-12-31：1,677（百萬元）"),
         inv=("=0.534+0.206", "Verified", MDJ_BS + "：FVOCI 金融資產－非流動 534＋採權益法之長期股權投資 206（百萬元）；帳面計入評價（Sens 測不計）。攤銷後成本－非流動 28 為質押定存，不計", "2025-12-31：168＋0（百萬元）；權益法投資 206 為 2026 年新增（SMR 合資或其他：未找到）"),
         mi=(0.013, "Verified", MDJ_BS + "：非控制權益 13（百萬元）", "合併權益 5,653 − 母公司權益 5,640＝13"),
         dps=("=4.6*(0.0924829-0.0005)/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：" + CT0226 + "；總額＝4.6 × 流通股約 91.98 百萬股（2025-12-31 股本 924.829 百萬元 ÷ 面額 10 − 庫藏股 0.5 百萬股）＝423 百萬元",
@@ -191,11 +203,23 @@ for _row in FD.in_rows(dict(
         fc_cx=(None, 0.13, None, "Assumed",
                "2026 年資本支出明顯高於 2025（約 3.1 億元；3Q 法說）：高雄橋科廠總投資 32.5 億元（2027 下半年投產、2028 底完工）、中壢自有地廠房（2027 底）、桃園三座租賃廠、新液冷廠（購地逾 8,000 坪與逾 4,000 坪既有廠房）、泰國廠（2027 起量產）；總額未揭露：未找到",
                "2026-09-30 預付設備款 8.29 億元、不動產廠房及設備 29.68 億元（MoneyDJ 資產負債表）；TTM（2026-06）資本支出 8.6 億元（stockanalysis，未讀全文）。已知專案：橋科廠 32.5 億元，加上中壢、泰國、新液冷廠等未揭露金額，三年合計粗估 60–70 億元，約為 FY2027–28 營收的 13%（Assumed）；Sens 另列 +5pt（fc_cx 案例）與 ±1pt（fc_cx_d）"),
-        fc_cx_ss=("=fc_da_ss*(1+5*g_tv)", "Assumed", "長期穩態（FY2032）資本支出 ÷ 營收＝折舊 ÷ 營收 ×（1＋5 × g）", "滿足規格「資本支出 ≥ 折舊 ×（1＋g）」；FY2029 起由近期比例線性收斂"),
-        fc_da_ss=(0.030, "Assumed", "長期穩態折舊攤銷占營收 3.0%（FY2023–FY2025 平均）", "—"),
+        fc_cx_ss=("=cx_ss_B", "Derived", "長期穩態（FY2032）資本支出 ÷ 營收：每情境由終值假設推導（資本支出＝折舊＋營運資金增加＋ g ÷ RONIC × NOPAT，使最後一年 FCFF ÷ NOPAT＝1 − g ÷ RONIC；規格 v1.1 第 1 節）；本列顯示情境 B，A／C 見 DCF 頁「終值再投資」", "FY2029 起由近期比例線性收斂；不再是輸入"),
+        fc_da_ss=(0.030, "Assumed", "長期穩態折舊攤銷占營收 3.0%（FY2023–FY2025 平均）", "區間 2.3%–4.0%（TTM 2.3%；FY2024 4.0%）；Sens 低／高"),
         fc_wc=(0.22, 0.28, 0.36, "Derived", SA_IS + "；" + MDJ_BS + "：營運資金＝應收帳款及票據＋存貨 − 應付帳款及票據：FY2024 1,512（37.8%）、FY2025 2,138（32.5%）、3Q26 3,684（年化 3Q 營收 24.6%）", "營運資金增加＝本值 × 營收增量；Sens 低／高 22%／36%（Assumed）"),
         )):
     rows.append(_row)
+# FD.in_rows 的 kd、fc_da_ss 只有基準；補低／高區間（Assumed）並讓整本重算的覆寫（OVR）生效
+for _i, _row in enumerate(rows):
+    if _row[0] == "kd":
+        _row = list(_row); _row[3] = "=kd-0.01"; _row[5] = "=kd+0.01"
+        _row[3] = "=rf+0.01-0.01"; _row[5] = "=rf+0.01+0.01"
+        if "kd" in OVR: _row[4] = {"@lo": _row[3], "@hi": _row[5]}.get(OVR["kd"], None) or float(OVR["kd"])
+        _row[8] = _row[8] + "；區間 ±1 個百分點（Sens）"
+        rows[_i] = tuple(_row)
+    if _row[0] == "fc_da_ss":
+        _row = list(_row); _row[3] = 0.023; _row[5] = 0.040
+        if "fc_da_ss" in OVR: _row[4] = {"@lo": 0.023, "@hi": 0.040}.get(OVR["fc_da_ss"], None) or float(OVR["fc_da_ss"])
+        rows[_i] = tuple(_row)
 
 r = 4
 INLAST = None
@@ -297,7 +321,8 @@ HS.column_dimensions["A"].width = 40; HS.column_dimensions["F"].width = 90
 # ---------------- Units：上游市場與份額 ----------------
 UN = wb.create_sheet("Units")
 UN["A1"] = "Units — 上游市場（Wattonomics v0.3.9，US$B）與高力份額（本專案推導；份額＝高力該產品線營收 ÷ 市場，Derived）"
-UN["A2"] = ("邊界：機櫃內（冷板、機櫃內歧管、電源櫃）屬 IT 端，不計入；機櫃外（CDU、冰水機、CRAH、浸沒槽、熱交換）屬設施冷卻市場，高力液冷讀此市場。"
+UN["A2"] = ("邊界：Wattonomics 設施冷卻只含機櫃外（CDU、冰水機、CRAH、浸沒槽、熱交換）；機櫃內（冷板、機櫃內歧管）屬 IT 端。高力液冷產品線兩者都有（機櫃內：In-Rack CDU、機架分歧管；機櫃外：In-Row CDU、浸沒、後門熱交換器；工商時報 2024-06、Computex 2025），營收拆分未揭露：未找到。"
+            "基準把液冷營收全數讀機櫃外設施冷卻市場（lc_in＝0）；機櫃內占比 lc_in（Assumed，0–30%）的部分改讀 Siliconomics AI 液冷市場成長指數（下列 mk_liq）。Siliconomics 市占表的殘差已含高力，份額不寫回上游。"
             "燃料電池讀 Wattonomics 的自建發電設備支出（不分技術別）；份額是「高力 Hot Box 營收 ÷ 全部自建發電設備支出」，只是校準比例，不代表高力供應整個自建發電市場。"
             "Wattonomics 2030–2032 的新增容量下降，本模型 FY2030 起不讀市場而用收斂法（見 PL 說明）。")
 hdr(UN, 3, ["項目", "單位", "2025", "2026", "2027", "2028", "2029", "說明"])
@@ -315,7 +340,7 @@ for y, c in UC.items():
         for rr_ in (6, 7): UN[f"{c}{rr_}"].number_format = "0.0%"
 UN.cell(8, 8, f"{WATT}：names.WIF_Spend_fac_sum_<年>（Derived）")
 UN.cell(9, 1, "高力液冷營收（Q 頁；US$B，÷ fx）"); UN.cell(9, 2, "US$B"); UN["C9"] = "=a25_lc/fx"; UN["D9"] = "=a26_lc/fx"
-UN.cell(10, 1, "高力液冷份額（÷ 冷卻市場；Derived）"); UN.cell(10, 2, "%"); UN["C10"] = "=C9/C4"; UN["D10"] = "=D9/D4"
+UN.cell(10, 1, "高力液冷份額（機櫃外部分 ÷ 冷卻市場；Derived）"); UN.cell(10, 2, "%"); UN["C10"] = "=C9*(1-lc_in)/C4"; UN["D10"] = "=D9*(1-lc_in)/D4"
 UN.cell(11, 1, "高力燃料電池營收（Q 頁；US$B，÷ fx）"); UN.cell(11, 2, "US$B"); UN["C11"] = "=a25_fc/fx"; UN["D11"] = "=a26_fc/fx"
 UN.cell(12, 1, "高力燃料電池份額（÷ 自建發電設備支出；Derived）"); UN.cell(12, 2, "%"); UN["C12"] = "=C11/C5"; UN["D12"] = "=D11/D5"
 UN.cell(13, 1, "高力液冷＋燃料電池營收 ÷ Wattonomics 設施支出合計（對照）"); UN["C13"] = "=(C9+C11)/C8"; UN["D13"] = "=(D9+D11)/D8"
@@ -348,9 +373,10 @@ def engine(ws, r0, title, s):
     Y3 = (2027, 2028, 2029)
     row("mkc", "冷卻市場（Wattonomics 機櫃外）× 情境倍數", "US$B", {2025: "=Units!C4", 2026: "=Units!D4", **{y: f"=Units!{UC[y]}4*{umc[y]}" for y in Y3}}, "#,##0.00", "FY2030 起不讀市場（收斂法）")
     row("mkf", "自建發電設備市場（Wattonomics）× 情境倍數", "US$B", {2025: "=Units!C5", 2026: "=Units!D5", **{y: f"=Units!{UC[y]}5*{umf[y]}" for y in Y3}}, "#,##0.00", "FY2030 起不讀市場（收斂法）")
-    row("shl0", "高力液冷份額（FY2026 校準）", "%", {2026: f"=a26_lc/fx/D{R['mkc']}"}, "0.00%", "Derived：液冷營收（US$）÷ 冷卻市場")
+    row("shl0", "高力液冷份額（FY2026 校準；機櫃外部分）", "%", {2026: f"=a26_lc*(1-lc_in)/fx/D{R['mkc']}"}, "0.00%", "Derived：機櫃外液冷營收（US$）÷ 冷卻市場（機櫃內占比 lc_in 基準 0）")
+    row("lidx", "AI 液冷市場成長指數（機櫃內；Siliconomics，÷ 2026）", "x", {2026: "=1", **{y: f"=mk_liq_{y % 100}/mk_liq_26" for y in (2027, 2028, 2029)}}, "0.000", "只用於機櫃內部分（lc_in）；基準 lc_in＝0 時不進輸出")
     row("rell", "液冷份額相對值（÷ FY2026）", "x", {2026: "=1", **{y: f"=rel_lc_{y % 100}" for y in Y3}}, "0.00")
-    row("lc", "液冷營收（機櫃外）", "NT$B", {2025: "=a25_lc", 2026: "=a26_lc", **{y: f"={FC[y]}{R['mkc']}*fx*$D${R['shl0']}*{FC[y]}{R['rell']}" for y in Y3}}, "#,##0.000", "＝冷卻市場 × 匯率 × 份額（命題驅動之一）")
+    row("lc", "液冷營收（機櫃外＋機櫃內）", "NT$B", {2025: "=a25_lc", 2026: "=a26_lc", **{y: f"={FC[y]}{R['mkc']}*fx*$D${R['shl0']}*{FC[y]}{R['rell']}+$D${r}*lc_in*{FC[y]}{R['lidx']}*{FC[y]}{R['rell']}" for y in Y3}}, "#,##0.000", "＝機櫃外（冷卻市場 × 匯率 × 份額）＋機櫃內（FY2026 液冷營收 × lc_in × AI 液冷市場成長指數 × 份額相對值）；基準 lc_in＝0（命題驅動之一）")
     row("shf0", "高力燃料電池份額（FY2026 校準）", "%", {2026: f"=a26_fc/fx/D{R['mkf']}"}, "0.00%", "Derived：燃料電池營收（US$）÷ 自建發電設備支出")
     row("relf", "燃料電池份額相對值（÷ FY2026）", "x", {2026: "=1", **{y: f"=rel_fc_{y % 100}" for y in Y3}}, "0.00")
     row("fc", "燃料電池營收（Hot Box；Bloom Energy SOFC）", "NT$B", {2025: "=a25_fc", 2026: "=a26_fc", **{y: f"={FC[y]}{R['mkf']}*fx*$D${R['shf0']}*{FC[y]}{R['relf']}" for y in Y3}}, "#,##0.000", "＝自建發電市場 × 匯率 × 份額（命題驅動之二）")
@@ -376,7 +402,7 @@ def engine(ws, r0, title, s):
     row("ni", "稅後淨利（歸屬母公司近似）", "NT$B", {2025: "=a25_ni", 2026: "=a26_ni", **{y: f"={FC[y]}{R['pbt']}*nir_f" for y in YR[2:]}}, "#,##0.000")
     row("tax", "所得稅（含非控制權益）", "NT$B", {y: f"={FC[y]}{R['pbt']}-{FC[y]}{R['ni']}" for y in YR}, "#,##0.000")
     row("nim", "  淨利率", "%", {y: f"={FC[y]}{R['ni']}/{FC[y]}{R['rev']}" for y in YR}, "0.0%")
-    row("sh_", "股數", "十億股", {2025: "=a25_sh", 2026: "=a26_sh", **{y: f"={FC[y - 1]}{r}*(1+sh_g)" for y in YR[2:]}}, "0.0000")
+    row("sh_", "股數", "十億股", {2025: "=a25_sh", 2026: "=a26_sh", 2027: f"=q_sh*(1+sh_g)", **{y: f"={FC[y - 1]}{r}*(1+sh_g)" for y in YR[3:]}}, "0.0000", "FY2027 起以 2026-09-30 流通股數 q_sh 為底（未計 CB 轉換）")
     row("eps", "EPS", "NT$", {y: f"={FC[y]}{R['ni']}/{FC[y]}{R['sh_']}" for y in YR}, "0.00")
     row("epsg", "  EPS 年增", "%", {y: f"={FC[y]}{R['eps']}/{FC[y - 1]}{R['eps']}-1" for y in YR[1:]}, "0.0%")
     row("chk", "檢查：FY2026 營收（情境值）− 錨點（應為 0）", "NT$B", {2026: f"=D{R['rev']}-a26_rev"}, "0.0000")
@@ -393,7 +419,7 @@ hdr(PL, 3, HEAD)
 sr = 4; SUMR = {}
 for s in SC:
     PL.cell(sr, 1, f"情境 {s}").font = BOLD; sr += 1
-    for key, lab, unit, fmt in (("rev", "營收", "NT$B", "#,##0.0"), ("g", "  營收年增", "%", "0.0%"), ("lc", "  液冷營收（機櫃外）", "NT$B", "#,##0.0"), ("fc", "  燃料電池營收", "NT$B", "#,##0.0"),
+    for key, lab, unit, fmt in (("rev", "營收", "NT$B", "#,##0.0"), ("g", "  營收年增", "%", "0.0%"), ("lc", "  液冷營收", "NT$B", "#,##0.0"), ("fc", "  燃料電池營收", "NT$B", "#,##0.0"),
                                 ("phe", "  板式熱交換器（含加熱器與其他）", "NT$B", "#,##0.0"), ("gm", "毛利率", "%", "0.0%"), ("opm", "營業利益率", "%", "0.0%"), ("ni", "稅後淨利", "NT$B", "#,##0.00"),
                                 ("eps", "EPS", "NT$", "0.00"), ("epsg", "  EPS 年增", "%", "0.0%")):
         PL.cell(sr, 1, lab); PL.cell(sr, 2, unit)
