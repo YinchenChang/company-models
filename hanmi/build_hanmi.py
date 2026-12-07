@@ -129,7 +129,7 @@ inp("opex_var", "營業費用變動部分占營收", "%", None, "=phi*opex25/a25
 inp("gm_adj_C28", "情境 C：FY2028 毛利率額外調整（韓華、ASMPT 價格競爭）", "pt", -0.06, -0.03, 0.0, "Assumed", "無：韓美 2025-04 起 TC 鍵合機漲價 25%（newdaily 2025-04-02）；競爭加劇時可能回吐", "—")
 inp("gm_adj_C29", "情境 C：FY2029 毛利率額外調整", "pt", -0.08, -0.05, 0.0, "Assumed", "無", "—")
 inp("nioi", "淨利 ÷ 營業利益", "x", 0.72, "=a25_ni/a25_oi", 0.95, "Derived", "基準＝FY2025 實績 0.851；低＝FY2024–25 平均 0.72（FY2024 有金融資產評價損失）；高＝近 12 月（2026-06）0.95（含 SpaceX 等投資評價益，一次性）", "valueline 近 12 月：淨利 2,220、營業利益 2,342")
-inp("shares", "股數（FY2025 淨利 ÷ FY2025 EPS，加權平均）", "百萬股", None, "=a25_ni/a25_eps*100", None, "Derived", "2,140.0 億 ÷ 2,231.7 ≈ 95.9M", "流通股：stockanalysis 94.85M（2026-10-02）、etfshopping 95.31M（2025）；庫藏股註銷使股數略降，本版不建模")
+inp("shares", "股數（2026 第三季稀釋加權＝第三季淨利 ÷ 稀釋 EPS）", "百萬股", None, "=Q!J9/Q!J10*100", None, "Derived", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13）：第三季淨利 349.378 億 ÷ 稀釋 EPS 367 ≈ 95.20M（規格 3a：稀釋明細未取得、與期末流通差 1% 內，用最近一季稀釋加權）", "期末流通 94,853,002 股（發行 95,312,200 − 自己株式 459,198；DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13）「4. 주식의 총수」）；v0.4.8 前＝FY2025 淨利 ÷ 2,231.7 ≈ 95.89M（Gemini A01-hanmi-02）")
 inp("fx", "匯率（只用於對帳的美元換算）", "₩/US$", *SIL.vals("fx_krw"), "Assumed", "無：本模型以韓元建模，匯率不進損益", "—")
 sec("H. 估值、共識與對帳來源")
 for s in SC:
@@ -173,7 +173,7 @@ def defname(name, ref):
 # ---------------- Q：實績 ----------------
 Q = wb.create_sheet("Q")
 Q["A1"] = "Q — 實績（億韓元；EPS 為韓元）。會計年度＝日曆年。藍字＝輸入；黑字＝公式（Derived）。公司只公布初步營收與營業利益（DART 公平揭露）；淨利與 EPS 取自財務資料頁的近 12 月數字"
-Q["A2"] = "FY2026 第三季（2026-07～09）：2026-10-30 公司公布初步實績（DART 公平揭露；SBS Biz、Bizwatch、dealsite 轉載）營收 1,810、營業利益 908（營益率 50.2%）；淨利未公布（季報待補）。v0.3 起 J 欄為實績，FY2026 第四季＝In 頁 h2f × 2 × 第二季 − 第三季"
+Q["A2"] = "FY2026 第三季（2026-07～09）：2026-10-30 公司公布初步實績（DART 公平揭露；SBS Biz、Bizwatch、dealsite 轉載）營收 1,810、營業利益 908（營益率 50.2%）；淨利 349.4、稀釋 EPS 367（2026-11-13 DART 3Q 季報；v0.4.8 補）。v0.3 起 J 欄為實績，FY2026 第四季＝In 頁 h2f × 2 × 第二季 − 第三季"
 hdr(Q, 3, ["項目", "FY2024", "25Q1", "25Q2", "25Q3", "25Q4", "FY2025", "26Q1", "26Q2", "26Q3（實績，初步）", "標記", "來源1", "來源2／說明"])
 QR = {}
 def qrow(r, key, label, vals, tag, s1, s2, fmt="#,##0"):
@@ -192,11 +192,12 @@ qrow(6, "oi", "營業利益", [2554, "=G6-D6-E6-F6", 863, 678, 276, 2513.9, 85, 
      "公司初步實績：FY2025 營益率 43.6%；26Q1 85（−87.9%）、26Q2 1,303（+51.0%，營益率 51.9%）；26Q3 908（+33.9%，營益率 50.2%；2026-10-30）", "valueline FY2025 2,513.9；stockanalysis 2,511.8；etfshopping 各季；25Q1＝上半年 1,559 − 863", "#,##0.0")
 qrow(7, "oim", "營業利益率", [f"={c}6/{c}4" for c in "BCDEFGHI"], "Derived", "—", "公司：FY2025 43.6%、26Q2 51.9%", "0.0%")
 qrow(8, "opx", "營業費用（毛利 − 營業利益）", ["=B5-B6", None, None, None, None, "=G5-G6", None, None], "Derived", "—", "valueline FY2025 銷管費 806.7", "#,##0.0")
-qrow(9, "ni", "淨利（歸屬母公司）", [1526, None, None, None, None, 2140.0, 190, None], "Verified", "valueline（近 12 月表）FY2025 2,140.0；26Q1 190（etfshopping）", "butler.works：FY2024 1,526、FY2025 2,140；stockanalysis FY2025 2,140.1；25 各季、26Q2 單季未找到（近 12 月 2026-06 為 2,220.3）", "#,##0.0")
-qrow(10, "eps", "EPS（韓元）", [1584, None, None, None, None, 2231.7, None, None], "Verified（來源不一致）", "valueline FY2025 2,231.7（DART 轉載）", "stockanalysis 2,248、etfshopping 2,256（差 0.7–1.1%，口徑未解：基本／稀釋或加權股數）；FY2024 stockanalysis 1,584、etfshopping 1,589", "#,##0.0")
+qrow(9, "ni", "淨利（歸屬母公司）", [1526, None, None, None, None, 2140.075, 190, 1084.307], "Verified", "DART《2025 사업보고서》（rcpNo=20260312001230）連結損益計算書：FY2025 지배기업 소유주 귀속 당기순이익 214,007,548,411 원；DART《2026 반기보고서》（rcpNo=20260814003665）連結損益計算書：26Q2（3개월）108,430,749,379 원；26Q3 見 J9（v0.4.8 起；Gemini G-A01 第 09 批 A01-hanmi-03）；26Q1 190（etfshopping；＝上半年 1,274.6 − 第二季 1,084.3）", "butler.works：FY2024 1,526、FY2025 2,140；stockanalysis FY2025 2,140.1；25 各季、26Q2 單季未找到（近 12 月 2026-06 為 2,220.3）", "#,##0.0")
+qrow(10, "eps", "稀釋 EPS（韓元）", [1584, None, None, None, None, 2248, None, 1138], "Verified", "DART《2025 사업보고서》（rcpNo=20260312001230）連結損益計算書：FY2025 희석주당이익 2,248 원（기본 2,256）、FY2024 1,584（기본 1,589）；DART《2026 반기보고서》（rcpNo=20260814003665）連結損益計算書：26Q2 희석 1,138（기본 1,143）", "v0.4.8 前 FY2025 為 valueline 2,231.7（口徑不明）；stockanalysis 2,248＝稀釋、etfshopping 2,256＝基本（Gemini A01-hanmi-02）", "#,##0.0")
 qrow(11, "ck", "檢查：四季合計 − 全年（營收、營業利益；B、C 欄）", ["=SUM(C4:F4)-G4", "=SUM(C6:F6)-G6"], "—", "—", "—", "0.0")
-Q["J4"] = 1810; Q["J6"] = 908
+Q["J4"] = 1810; Q["J6"] = 908; Q["J9"] = 349.378; Q["J10"] = 367   # v0.4.8：第三季淨利 34,937,825,314 원、稀釋 EPS 367（基本 368）——DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結損益計算書（Gemini A01-hanmi-03）
 for _c in ("J4", "J6"): Q[_c].font = BLUE; Q[_c].number_format = "#,##0"
+for _c in ("J9", "J10"): Q[_c].font = BLUE; Q[_c].number_format = "#,##0.0"
 Q["J7"] = "=J6/J4"; Q["J7"].number_format = "0.0%"
 for nm, rr in (("rev", 4), ("gp", 5), ("oi", 6), ("ni", 9), ("eps", 10)):
     defname(f"a25_{nm}", f"Q!$G${rr}")
@@ -279,11 +280,12 @@ def engine(ws, r0, title, **over):
     R["end"] = r
     return R
 
+UB28 = f"2028 顆數 ×{SIL.base('um28_B'):.2f}、2029 ×{SIL.base('um29_B'):.2f}"   # v0.4.8（Gemini G-A01 第 09 批第三類）：原寫死 ×0.8／0.85
 # ---------------- PL ----------------
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 韓美半導體損益（₩億；FY2025 實績，FY2026 錨點＝上半年實績＋下半年假設，FY2027–FY2029 為模型）。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
 PB = {}; r0 = 40
-TITLES = {"A": "情境 A：基準顆數；混合鍵合導入快（CY2028 起 Disco 高值）", "B": "情境 B：2028 顆數 ×0.8、2029 ×0.85；混合鍵合取 Disco 基準", "C": "情境 C：2028–29 顆數 ×0.6；混合鍵合導入慢（CY2028 起 Disco 低值）；韓華、ASMPT 搶份額與價格壓力"}
+TITLES = {"A": "情境 A：基準顆數；混合鍵合導入快（CY2028 起 Disco 高值）", "B": "情境 B：" + UB28 + "；混合鍵合取 Disco 基準", "C": "情境 C：2028–29 顆數 ×0.6；混合鍵合導入慢（CY2028 起 Disco 低值）；韓華、ASMPT 搶份額與價格壓力"}
 for s in SC:
     PB[s] = engine(PL, r0, TITLES[s], scn=s); r0 = PB[s]["end"] + 2
 hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
@@ -439,7 +441,7 @@ for n, (nm, setting, ov) in enumerate(cases):
     SB[nm] = engine(SE, 60 + n * 40, f"案例區塊：{nm}（情境 A）", scn="A", **ov)
     put_case(5 + n, nm, setting, SB[nm])
 nn = 5 + len(cases)
-put_case(nn, "顆數情境 B", "2028 ×0.8、2029 ×0.85；混合鍵合基準；份額與其他成長 B", PB["B"], "PL!")
+put_case(nn, "顆數情境 B", UB28 + "（Siliconomics 基準係數）；混合鍵合基準；份額與其他成長 B", PB["B"], "PL!")
 put_case(nn + 1, "顆數情境 C", "2028–29 ×0.6；混合鍵合低值（導入慢）；份額回落、毛利率下調", PB["C"], "PL!")
 SENS_LAST = nn + 1
 SE.cell(nn + 3, 1, "讀法：鍵合機比產能早一年買，FY2027 的需求看 CY2027→2028 的產能增量，所以顆數情境（2028 起）直接影響 FY2027。晶粒容量的影響大，是因為同樣位元下，容量提高會減少需要鍵合的晶粒數；校準係數 k 由 FY2025–26 兩年營收推得，各案例內重算。")
@@ -525,7 +527,7 @@ lines = [("韓美半導體 Hanmi Semiconductor（042700.KS）收支與估值模�
  ("HBM 出貨位元（markets/memory，情境別）÷ 晶粒容量 → 核心晶粒數 × 層數加權 ×（1 − 混合鍵合占比）→ TC 鍵合產能需求；新機需求＝下一年產能增量＋汰換", False),
  ("× 各記憶體廠占產能增量（t＋1 年 HBM 市占，讀三家記憶體模型）× 韓美在該廠份額 → 韓美可得需求 × 校準係數 k（FY2025–26 兩年營收）→ HBM TC 鍵合機營收；其他業務＝前一年 × 成長率", False),
  ("毛利率：FY2026 由錨點營業利益反推，之後沿用（C 扣價格競爭）；營業費用＝固定＋變動 × 營收；不寫死利益率", False),
- ("情境 A／B／C：HBM 位元讀 markets/memory（2028 ×1.0／0.8／0.6，2029 ×1.0／0.85／0.6）；混合鍵合為行業技術變數、與 Disco 同字母（v0.2.1：CY2028 起 A 取高值、B 基準、C 低值）；公司特有變數（份額、其他業務成長）CY2028 起分情境、A 最有利；C 另加韓華、ASMPT 搶份額與毛利率下調。Val：十年 P/E 分位，循環位置依設備股共用規則（見頂年 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）；目標價＝三情境 0.3／0.5／0.2 加權", False), ("", False),
+ ("情境 A／B／C：HBM 位元讀 markets/memory（2028 ×1.0／" + f"{SIL.base('um28_B'):.2f}" + "／0.6，2029 ×1.0／" + f"{SIL.base('um29_B'):.2f}" + "／0.6）；混合鍵合為行業技術變數、與 Disco 同字母（v0.2.1：CY2028 起 A 取高值、B 基準、C 低值）；公司特有變數（份額、其他業務成長）CY2028 起分情境、A 最有利；C 另加韓華、ASMPT 搶份額與毛利率下調。Val：十年 P/E 分位，循環位置依設備股共用規則（見頂年 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）；目標價＝三情境 0.3／0.5／0.2 加權", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。DART 原文未開啟，實績取自新聞稿報導與財務資料頁，原文待人工複核。", False),
  ("已知限制：(1) 公司不揭露產品別與 2025 客戶別營收，TC 鍵合機占比（60%）與中國比重（17%）取自 CGSI（賣方）；(2) 韓美在 SK 海力士、美光的份額為 Assumed，模型對它們最敏感；(3) 以 HBM 營收市占代替各廠產能增量占比（Analogy）；(4) 晶粒容量、層數、混合鍵合比例沿用 Disco 模型的 Assumed；(5) 鍵合機假設比產能早一年購入，實際交期可能更短，會讓模型的轉折早於實際；(6) 韓美自家混合鍵合機（2027 量產工廠）的營收不建模；(7) 十年 P/E 2016–2017 只有一個來源，companiesmarketcap 2021 年值與他源差異大。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
@@ -552,7 +554,7 @@ CFG_V2 = dict(cols=COL, scn={"A": "順利", "B": "平平", "C": "不如預期"},
     nim_missing='十年淨利資料未找到（韓文券商報告為 PDF 片段，未能逐年核對）')
 
 # v0.4（2026-11-05）：標準版 DCF（FCFF＋WACC）參數（tools/fcff_dcf.in_rows；docs/plan/個股DCF標準規格.md）。資產負債 2026-06-30（stockanalysis 轉載公司半年報）；金額 ₩億
-STUB = dict(bs_date="2026-06-30", val_date="2026-12-31", bs_src="stockanalysis.com 韓美半導體季度資產負債表（2026-06-30 欄；3Q26 季報〔分期報告〕截至 2026-11-05 未公布，用最新已公布的 2Q26）",
+STUB = dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src="DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結財務狀態表（2026-09-30）；v0.4.8 起（原 2026-06-30，stockanalysis 轉載）",
             div=(0, "Assumed", "2026-07～2026-12 已宣告股利：未找到（韓美以年度股利為主，2026 年股利已於 2026-04 發放）", "未扣買回：無已宣告的期間金額"))
 _SABS = "stockanalysis.com 韓美半導體季度資產負債表（https://stockanalysis.com/quote/krx/042700/financials/balance-sheet/?p=quarterly；2026-06-30 欄；2026-11-05 讀取）"
 _SACF = "stockanalysis.com 韓美半導體年度現金流量表（https://stockanalysis.com/quote/krx/042700/financials/cash-flow-statement/；2026-11-05 讀取）"
@@ -572,12 +574,12 @@ CFG_V2.update(
              "非美國市場：ERP＝5%＋CRP（Andy 2026-11-05 20:45）；不設股權成本下限"),
         kd=("=rf+0.01", "Assumed", "韓國 10 年期公債＋信用利差 1%（Assumed）", "無借款（只有租賃），對 WACC 影響可忽略"),
         tax_w=("=AVERAGE(45746/198360,64358/278366)", "Derived", "stockanalysis 損益表推得 FY2024、FY2025 有效稅率（稅 ÷ 稅前；23.1%、23.1%）", "NOPAT 用同一稅率（PL 以淨利 ÷ 營業利益 nioi 推淨利，未單獨列稅率）"),
-        debt=(0, "Verified", _SABS + "：Total Debt 2,280（百萬韓元）全為租賃負債", "無借款"),
-        lease=(22.8051, "Verified", _SABS + "：租賃負債 2,280.51（百萬韓元；流動 1,502＋非流動 778.51）", "—"),
-        cash=(895.80, "Verified", _SABS + "：現金及約當現金 88,575＋短期投資 1,005（百萬韓元）", "—"),
-        inv=(666.64, "Verified", _SABS + "：長期投資 66,664（百萬韓元）", "帳面計入；Sens 測不計"),
+        debt=(0, "Verified", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結財務狀態表：借款科目無", "v0.4.8 前為 2026-06-30 stockanalysis（同為 0）"),
+        lease=("=12.46468063+6.39929484", "Verified", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結財務狀態表：유동 리스부채 1,246,468,063＋비유동 리스부채 639,929,484 원＝18.864 億", "v0.4.8 前為 6-30 的 22.81"),
+        cash=(1400.66360025, "Verified", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結財務狀態表：현금및현금성자산 140,066,360,025 원", "기타 유동 금융자산 20.29 億組成未列，依規格 3a 不計；v0.4.8 前為 6-30 現金 885.75＋短期投資 10.05（stockanalysis）"),
+        inv=("=450.83525094+88.23722148+578.56504819", "Verified", "DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結財務狀態表：기타투자자산 45,083,525,094＋지분법적용 투자지분 8,823,722,148＋투자부동산 57,856,504,819 원＝1,117.64 億", "帳面計入；投資性不動產（IFRS 定義為非自用，規格第 3 節「非營業資產」）2026 年由 87.5 增至 578.6 億，用途附註未讀——不計時 inv_v＝539.07（待 Andy）；v0.4.8 前為 6-30 長期投資 666.64"),
         mi=(0, "Verified", _SABS + "：非控制權益未列", "—"),
-        dps=("=68294/94.85/1", "Assumed", _SACF + "：FY2025 發放股利 68,294（百萬韓元）÷ 94.85 百萬股 ≈ 每股 ₩720", "評價日到 2027-12-31 之間假設一次、金額相同（Assumed）"),
+        dps=("=758.824016/sh_v", "Derived", "最近一次已發放的年度現金股利（規格 3a）：DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結資本變動表 2026 年 소유주에 대한 배분으로 인식된 배당금 75,882,401,600 원（2026-04 支付 FY2025 股利）÷ 評價用股數", "≈ 每股 ₩797；v0.4.8 前為 2025 年支付的 68,294 百萬韓元（FY2024 股利）÷ 94.85M ≈ ₩720；評價日到 2027-12-31 之間假設一次、金額相同（Assumed）"),
         sh=("=shares/100", "Derived", "＝In 頁 shares（百萬股）÷ 100（金額單位為 ₩億，股數換成億股）", "—"),
         fc_da=(None, "=AVERAGE(86.49/1590.09,97.72/5589.17,115.54/5766.85)", None, "Derived", _SACF + "：折舊攤銷 FY2023 8,649、FY2024 9,772、FY2025 11,554（百萬韓元）；" + _REV3 + "；比例 5.4%、1.7%、2.0%，平均 3.1%", "—"),
         fc_cx=(None, "=AVERAGE(275.31/1590.09,535.37/5589.17,746.21/5766.85)", None, "Derived", _SACF + "：資本支出 FY2023 27,531、FY2024 53,537、FY2025 74,621（百萬韓元；新廠）；比例 17.3%、9.6%、12.9%，平均 13.3%", "Sens 用 fc_cx_d ±1pt"),
@@ -591,20 +593,20 @@ CFG_V2.update(
                 "自算產業 β：KR 半導體 同業 4 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 KOSPI ^KS11 迴歸，Hamada 去槓桿、現金修正）", "只用於計算 beta_u；第二輪修正起 β 敏感度改 β_u ± beta_du（原為中位數 × 0.8 再 Blume／中位數未調整）"),
                ("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代原低＝中位數 × 0.8 再 Blume、高＝中位數未調整"),
                ("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)", "與 WACC 權重同一口徑")],
-    dcf_ncbs=("885.75+10.05+666.64-22.8051", "2026-06-30 資產負債表（₩億；stockanalysis 轉載）：現金 885.75＋短期投資 10.05＋長期投資 666.64 − 租賃 22.81"),
+    dcf_ncbs=("1400.66360025+450.83525094+88.23722148+578.56504819-18.86397547", "2026-09-30 連結財務狀態表（₩億；DART 3Q 季報）：現金 1,400.66＋其他投資資產 450.84＋權益法投資 88.24＋投資性不動產 578.57 − 租賃 18.86"),
     dcf_a2=("EBIT：FY2026–FY2029 取 PL 頁摘要「營業利益」；FY2030–FY2032（延伸區塊只有淨利）＝淨利 ÷ nioi（PL：淨利＝營業利益 × 淨利 ÷ 營業利益 nioi）。NOPAT 稅率＝tax_w（FY2024–25 有效稅率 23.1%）。"
             "折舊、資本支出、營運資金：FY2023–25 占營收平均（模型本身無折舊與資本支出推導），資本支出 FY2029 起收斂。營業外收支不進 NOPAT，淨現金與長期投資另在評價時加入。"),
     ebit_x="{ni}/nioi", nopat_tax="tax_w")
 # v0.4.2（第三輪修正第 2 點）：stub 期（2026-06-30 → 12-31）FCFF＝FY2026 下半年（第三季實績＋第四季假設），三情境相同；v0.4.1 誤用 FY2027 FCFF × stub_frac
-CFG_V2.update(stub_fcff="stub_fcff2h", stub_note='="資產負債表日 "&bs_date&"；stub 期 FCFF＝FY2026 下半年（第三季實績＋第四季；DCF 頁下方；三情境相同）"',
-    stub_rows=("Stub 期 FCFF：FY2026 下半年（₩億；2026-06-30 → 12-31；第三季實績＋第四季 h2f、m_h2；三情境相同）", (
-        ("營收 2H26（＝h2f × 2 × 第二季）", "=h2f*2*q2_rev", "In 頁 h2f（第三季實績＋第四季）"),
-        ("營業利益 2H26（第三季實績＋第四季營收 × m_h2）", "=q3_oi+(h2f*2*q2_rev-q3_rev)*m_h2", "In 頁 q3_oi、m_h2"),
+CFG_V2.update(stub_fcff="stub_fcff2h", stub_note='="資產負債表日 "&bs_date&"；stub 期 FCFF＝FY2026 第四季（DCF 頁下方；三情境相同）"',
+    stub_rows=("Stub 期 FCFF：FY2026 第四季（₩億；2026-09-30 → 12-31；第四季 h2f、m_h2；三情境相同；v0.4.8 起資產負債表日改 9-30）", (
+        ("營收 4Q26（＝h2f × 2 × 第二季 − 第三季實績）", "=h2f*2*q2_rev-q3_rev", "In 頁 h2f、Q 頁第三季實績"),
+        ("營業利益 4Q26（第四季營收 × m_h2）", "=C{r1}*m_h2", "In 頁 m_h2"),
         ("NOPAT＝營業利益 ×（1 − tax_w）", "=C{r2}*(1-tax_w)", "同明細稅率"),
         ("＋折舊攤銷（營收 × fc_da）", "=C{r1}*fc_da", "同明細比例"),
         ("− 資本支出（營收 × fc_cx）", "=C{r1}*fc_cx", "同明細比例"),
-        ("− 營運資金增加（fc_wc ×（FY2026 營收 − FY2025 營收）× 0.5）", "=fc_wc*(rev26-Q!G4)*0.5", "全年營運資金增加的一半（Q 頁 G4＝FY2025 5,767）"),
-        ("2H26 FCFF（＝stub 期 FCFF）", "=C{r3}+C{r4}-C{r5}-C{r6}", "進淨現金滾到評價日"))))
+        ("− 營運資金增加（fc_wc ×（FY2026 營收 − FY2025 營收）× 0.25）", "=fc_wc*(rev26-Q!G4)*0.25", "全年營運資金增加的四分之一（Q 頁 G4＝FY2025 5,767）"),
+        ("4Q26 FCFF（＝stub 期 FCFF）", "=C{r3}+C{r4}-C{r5}-C{r6}", "進淨現金滾到評價日"))))
 CFG_V2["method"] = ("DCF（標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加，以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 韓國 10 年期公債殖利率)、RONIC＝WACC；"
                     "ke＝rf＋β ×（ERP 5%＋韓國國家風險溢酬），β 為 自算 KR 半導體產業無槓桿 β 依市值 D/E 重新加槓桿；EV 加淨現金與長期投資 ÷ 股數，以 ke 推到 12 個月後並扣期間股利（DCF 頁、tools/fcff_dcf.py）；折舊、資本支出、營運資金取 FY2023–25 占營收平均。"
                     + CFG_V2["method"][CFG_V2["method"].index("Comparable："):])
@@ -1049,6 +1051,9 @@ print(P1113.apply(wb, _HERE, dict(ver="v0.4.6", old_ver="v0.4.5", tk="042700.KS"
 import px1120_post as P1120  # noqa: E402
 _N1120 = open(os.path.join(_HERE, "px1120_readme.txt"), encoding="utf-8").read().strip() if os.path.exists(os.path.join(_HERE, "px1120_readme.txt")) else "v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。"
 print(P1120.apply(wb, _HERE, dict(ver="v0.4.7", old_ver="v0.4.6", tk="042700.KS", note=_N1120 + " ")))
+# v0.4.8（2026-12-07，Gemini G-A01 第 09 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-07", note='依 DART 原文更正（Gemini G-A01 第 09 批 hanmi-02、03）——FY2025 EPS 2,231.7（口徑不明）→ 稀釋 2,248（基本 2,256）；評價與 EPS 股數 95.89 → 95.20 百萬股（第三季淨利 ÷ 稀釋 EPS）；補第二、三季淨利與稀釋 EPS；資產負債表日 6 月 30 日 → 9 月 30 日（現金 895.8 → 1,400.7、投資 666.6 → 1,117.6 含投資性不動產 578.6、租賃 22.8 → 18.9），stub 期改第四季；12 個月內股利改 2026 年 4 月支付的 758.8 億 ÷ 評價用股數（每股約 797 韓元）；情境 B 係數文字改讀現行值', short='DART 原文更正 EPS、股數、9 月 30 日淨現金橋與股利（Gemini G-A01 第 09 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "hanmi")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: PB[s] for s in SC}); print("SUMR", SUMR); print("VAL", VAL, "fwd rows to", fr, "SENS_LAST", SENS_LAST, "Recon last", rr_)
