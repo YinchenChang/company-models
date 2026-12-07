@@ -23,7 +23,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VERSION = "v0.6.74"
+VERSION = "v0.6.75"
 DATE = "20261207"
 OUT = os.path.join(HERE, "dist", f"{DATE}_AI算力地圖_資料_{VERSION}.xlsx")
 # v0.6.50 起改名「AI算力地圖」；讀回前版時兩種檔名都認，依日期＋版號排序
@@ -106,6 +106,10 @@ SEGMENTS = [
     # 2026-11-17 電力與機房範圍定案（docs/plan/電力與機房範圍定案_20261117.md）：L3 機房設施，占比讀 Wattonomics S7 廠房拆分（_FAC 於下方計算）
     ("facility", "L3 機房設施", "機房電力與冷卻", "{FAC}", "{FAC}", 2, 75,
      "{FACB}"),
+    # 2026-12-07 新增大聯大（3702）：電子通路不是每 GW 資本支出的一塊，而是跨層轉手（記憶體、核心元件、被動元件經通路賣給組裝廠），
+    # 比照 equipment（軸 B、不可相加）：不計入每 GW 金額、不改其他各塊比例與合計
+    ("distribution", "跨層 電子通路", "電子通路", "跨層轉手量（不計入每 GW 金額；不可與 IT 設備相加）", None, 3, 25,
+     "通路商的 AI 曝險是轉手量，不是附加價值；不與 IT 設備相加 [判斷]（大聯大個股模型 v0.1.0：公司揭露運算相關〔含伺服器〕約 52% 營收，AI 直接曝險 10–30% 為 Assumed、只作對照）"),
 ]
 
 

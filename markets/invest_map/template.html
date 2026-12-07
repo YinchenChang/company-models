@@ -388,6 +388,8 @@ function renderMap(){
     `<div class="facility"><b>廠房：電力、機房、冷卻</b> · <span class="num">$${fac.base.toFixed(1)}B/GW</span>（${fac.lo.toFixed(1)}–${fac.hi.toFixed(1)}）。電力與機房範圍定案（2026-11-17）：機櫃外的電力與冷卻納入，拆分讀 Wattonomics；比例占廠房，不與上列 IT 設備相加。</div>`+grid(segs("L3 機房設施")))}
   ${layer("L2","半導體製造與設備",`軸 B <small>不與 L3 相加</small>`,"設備的營收來自代工與記憶體廠的資本支出（代工與封測自 v0.5.2 起列在 L3）。",grid(segs("L2 半導體製造與設備")),
     `<div class="axisB">會計恆等式：L3 各塊加總＝買方付出的總額。L2 的數字是另一條軸（晶片怎麼造），只用來看位置與瓶頸，不可加回 L3。</div>`)}
+  ${segs("跨層 電子通路").length?layer("跨層","電子零組件通路",`轉手量 <small>不計入每 GW 金額</small>`,"記憶體、核心元件、被動元件經通路商賣給組裝廠與品牌（2026-12-07 起）。",grid(segs("跨層 電子通路")),
+    `<div class="axisB">通路商的 AI 曝險是轉手量，不是附加價值：所經手的元件已計入 L3 各塊，不可再與 IT 設備相加。</div>`):""}
   </div>`;
 }
 

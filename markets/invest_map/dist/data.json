@@ -1,13 +1,13 @@
 {
  "meta": {
-  "version": "v0.6.74",
-  "book": "20261207_AI算力地圖_資料_v0.6.74.xlsx",
+  "version": "v0.6.75",
+  "book": "20261207_AI算力地圖_資料_v0.6.75.xlsx",
   "tk_file": "20261105_Tokenomics_v22.0.xlsx",
   "tk_version": "v22.0",
   "tk_commit": "79f6b30",
-  "cm_commit": "0ed1066",
+  "cm_commit": "c870338",
   "built": "2026-12-07",
-  "price_date": "上市公司一律用 2026-12-04 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）",
+  "price_date": "上市公司一律用 2026-12-04 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：大聯大、高力為 2026-12-07 新上架模型，模型現價與同業報價為 11-20 收盤，下次每週換價起同步，上檔空間已以最新收盤計",
   "last_close_date": "2026-12-04",
   "pages": "https://yinchenchang.github.io/company-models/",
   "private_models": {
@@ -395,6 +395,16 @@
    "irr": 2,
    "vc": 75,
    "basis": "電力與機房範圍定案（2026-11-17）：機櫃外的 UPS、配電／開關設備、變壓器、發電機、列級與機房級冷卻；權威層 Wattonomics v0.3.9（WIF_Facility_*、WIF_Spend_fac_*）；機櫃內電源與散熱仍屬 L3 IT 設備「電源與散熱」[Derived]；不可替代性 2、分量分 75 為判斷（6.80 ÷ IT 37.59 約 18%，比照 10–20% 級距）"
+  },
+  {
+   "layer": "跨層 電子通路",
+   "name": "電子通路",
+   "share": "跨層轉手量（不計入每 GW 金額；不可與 IT 設備相加）",
+   "mid": null,
+   "usd": null,
+   "irr": 3,
+   "vc": 25,
+   "basis": "通路商的 AI 曝險是轉手量，不是附加價值；不與 IT 設備相加 [判斷]（大聯大個股模型 v0.1.0：公司揭露運算相關〔含伺服器〕約 52% 營收，AI 直接曝險 10–30% 為 Assumed、只作對照）"
   }
  ],
  "position": [
@@ -576,7 +586,7 @@
    "pos_s": 75,
    "vc_s": 25,
    "score": 58.5,
-   "rank": 48
+   "rank": 49
   },
   {
    "tk": "6857",
@@ -726,7 +736,7 @@
    "pos_s": 75,
    "vc_s": 50,
    "score": 56.75,
-   "rank": 49
+   "rank": 50
   },
   {
    "tk": "WYFI",
@@ -741,7 +751,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 33.25,
-   "rank": 76
+   "rank": 78
   },
   {
    "tk": "OpenAI",
@@ -786,7 +796,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 51
+   "rank": 52
   },
   {
    "tk": "02513",
@@ -801,7 +811,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 51
+   "rank": 52
   },
   {
    "tk": "AMD",
@@ -876,7 +886,7 @@
    "pos_s": 25,
    "vc_s": 100,
    "score": 59.75,
-   "rank": 47
+   "rank": 48
   },
   {
    "tk": "285A",
@@ -966,7 +976,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 59
+   "rank": 61
   },
   {
    "tk": "FN",
@@ -981,7 +991,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 59
+   "rank": 61
   },
   {
    "tk": "CRDO",
@@ -996,7 +1006,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 59
+   "rank": 61
   },
   {
    "tk": "ALAB",
@@ -1011,7 +1021,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 45.5,
-   "rank": 70
+   "rank": 72
   },
   {
    "tk": "2449",
@@ -1071,7 +1081,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 55.75,
-   "rank": 50
+   "rank": 51
   },
   {
    "tk": "8046",
@@ -1086,7 +1096,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 63
+   "rank": 65
   },
   {
    "tk": "2368",
@@ -1101,7 +1111,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 73
+   "rank": 75
   },
   {
    "tk": "3189",
@@ -1116,7 +1126,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 77
+   "rank": 79
   },
   {
    "tk": "2802",
@@ -1131,7 +1141,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 63
+   "rank": 65
   },
   {
    "tk": "300476",
@@ -1146,7 +1156,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 73
+   "rank": 75
   },
   {
    "tk": "ASML",
@@ -1221,7 +1231,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 56
+   "rank": 57
   },
   {
    "tk": "TER",
@@ -1236,7 +1246,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 56
+   "rank": 57
   },
   {
    "tk": "BESI",
@@ -1251,7 +1261,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 67
+   "rank": 69
   },
   {
    "tk": "6315",
@@ -1266,7 +1276,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 67
+   "rank": 69
   },
   {
    "tk": "7729",
@@ -1281,7 +1291,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 67
+   "rank": 69
   },
   {
    "tk": "2317",
@@ -1311,7 +1321,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 49.75,
-   "rank": 62
+   "rank": 64
   },
   {
    "tk": "6669",
@@ -1326,7 +1336,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 71
+   "rank": 73
   },
   {
    "tk": "DELL",
@@ -1341,7 +1351,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 71
+   "rank": 73
   },
   {
    "tk": "SMCI",
@@ -1356,7 +1366,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 27,
-   "rank": 79
+   "rank": 81
   },
   {
    "tk": "3017",
@@ -1386,7 +1396,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 63
+   "rank": 65
   },
   {
    "tk": "3324",
@@ -1401,7 +1411,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 63
+   "rank": 65
   },
   {
    "tk": "3653",
@@ -1416,7 +1426,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 77
+   "rank": 79
   },
   {
    "tk": "ARM",
@@ -1461,7 +1471,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 53
+   "rank": 54
   },
   {
    "tk": "5347",
@@ -1476,7 +1486,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 53
+   "rank": 54
   },
   {
    "tk": "6274",
@@ -1491,7 +1501,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 73
+   "rank": 75
   },
   {
    "tk": "6223",
@@ -1506,7 +1516,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 56
+   "rank": 57
   },
   {
    "tk": "INTC",
@@ -1536,7 +1546,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 53
+   "rank": 54
   },
   {
    "tk": "8035",
@@ -1582,6 +1592,36 @@
    "vc_s": 75,
    "score": 63,
    "rank": 42
+  },
+  {
+   "tk": "3702",
+   "name": "大聯大",
+   "layer": "跨層 電子通路",
+   "seg": "電子通路",
+   "imp": 3,
+   "posn": 1,
+   "basis": "亞洲最大電子零組件通路；公司揭露運算相關（含伺服器）約 52%，屬轉手量、不是 AI 附加價值（本專案個股模型 v0.1.0）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 1 換算）",
+   "tag": "[判斷]",
+   "irr_s": 30,
+   "pos_s": 100,
+   "vc_s": 25,
+   "score": 53.25,
+   "rank": 57
+  },
+  {
+   "tk": "8996",
+   "name": "高力",
+   "layer": "L3 機房設施",
+   "seg": "機房電力與冷卻",
+   "imp": 2,
+   "posn": 3,
+   "basis": "液冷與燃料電池熱組件的台灣供應者；液冷以機櫃外設備為主，燃料電池熱組件主要客戶為 Bloom Energy（本專案個股模型 v0.1.0；電力與機房範圍定案 2026-11-17）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 3 換算）",
+   "tag": "[判斷]",
+   "irr_s": 60,
+   "pos_s": 50,
+   "vc_s": 75,
+   "score": 60.25,
+   "rank": 44
   }
  ],
  "valuation": [
@@ -5218,6 +5258,98 @@
    "b2src": "",
    "tier6": "−25%～−50%",
    "recsrc": "上檔空間＝模型加權目標價 abb/dist/20261204_ABB個股模型_v0.1.2.xlsx Val!B10 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -26.4%（abb/dist/20261204_ABB個股模型_v0.1.2.xlsx Val!B12）、模型日投資建議 放空（abb/dist/20261204_ABB個股模型_v0.1.2.xlsx Val!B15）"
+  },
+  {
+   "tk": "3702",
+   "name": "大聯大",
+   "layer": "跨層 電子通路",
+   "seg": "電子通路",
+   "method": "加權目標價（DCF 50%＋Comparable 50%）",
+   "ccy": "TWD",
+   "price": 80.599998,
+   "price_date": "2026-12-04",
+   "price_src": "Yahoo Finance 日線收盤（3702.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
+   "price_n": "1",
+   "model_px": 77.5,
+   "model_date": "2026-11-20",
+   "move": 0.0399999741935484,
+   "flag": "",
+   "last": 80.599998,
+   "last_date": "2026-12-04",
+   "status": "新建模型 v0.1.0（2026-12-07）；滾入 3Q26；模型現價為 11-20 收盤",
+   "mup": 1.0008967969870581,
+   "mtier": "強力買進",
+   "center": 155.069501766497,
+   "bear": 143.833125162739,
+   "cu": 0.9239392756126,
+   "bu": 0.784530133148874,
+   "tier": "強力買進",
+   "vtier": "強力買進",
+   "mfolder": "wpg",
+   "mfile": "20261207_大聯大個股模型_v0.1.0.html",
+   "gate": "通過（淨利）",
+   "gbasis": "淨利",
+   "glabel": "PL 頁各情境模型年度淨利（不含實績）",
+   "gseries": "19 個情境年度淨利（不含實績），全部為正",
+   "gsum": 423.846806686429,
+   "gmin": 13.3182608111542,
+   "gsrc": "[Derived] wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx PL!D19…PL!J77",
+   "alt": null,
+   "altlbl": "",
+   "pe28": "5.0 ／ 6.1 ／ 9.8",
+   "note": "DCF 目標價 223.2（Val!B8）；Comparable 目標價（直接進加權；本模型未做相對倍數調整）87.0（Val!B9）；市場共識目標價 79.0（Val!B11，外部、僅供對照）；價格帶 C～A 情境 DCF 143.8～274.9",
+   "c1src": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx Val!B10",
+   "c2src": "",
+   "b1src": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx Val!D7",
+   "b2src": "",
+   "tier6": "大於 50%",
+   "recsrc": "上檔空間＝模型加權目標價 wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx Val!B10 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +100.1%（wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx Val!B12）、模型日投資建議 強力買進（wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx Val!B15）"
+  },
+  {
+   "tk": "8996",
+   "name": "高力",
+   "layer": "L3 機房設施",
+   "seg": "機房電力與冷卻",
+   "method": "加權目標價（DCF 50%＋Comparable 50%）",
+   "ccy": "TWD",
+   "price": 1305,
+   "price_date": "2026-12-04",
+   "price_src": "Yahoo Finance 日線收盤（8996.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
+   "price_n": "1",
+   "model_px": 923,
+   "model_date": "2026-11-20",
+   "move": 0.413867822318527,
+   "flag": "模型尚未反映期間變化",
+   "last": 1305,
+   "last_date": "2026-12-04",
+   "status": "新建模型 v0.1.0（2026-12-07）；滾入 3Q26；模型現價為 11-20 收盤",
+   "mup": -0.3897205728378169,
+   "mtier": "放空",
+   "center": 563.287911270695,
+   "bear": 127.001996884548,
+   "cu": -0.568361753815559,
+   "bu": -0.902680462157435,
+   "tier": "強力放空",
+   "vtier": "強力放空",
+   "mfolder": "kaori",
+   "mfile": "20261207_高力個股模型_v0.1.0.html",
+   "gate": "通過（淨利）",
+   "gbasis": "淨利",
+   "glabel": "PL 頁各情境模型年度淨利（不含實績）",
+   "gseries": "19 個情境年度淨利（不含實績），全部為正",
+   "gsum": 64.9638404550471,
+   "gmin": 1.38417593655866,
+   "gsrc": "[Derived] kaori/dist/20261207_高力個股模型_v0.1.0.xlsx PL!D12…PL!J36",
+   "alt": null,
+   "altlbl": "",
+   "pe28": "19.6 ／ 22.2 ／ 32.6",
+   "note": "DCF 目標價 368.7（Val!B33）；Comparable 目標價（未調整，不進加權）757.9（Val!B54）、相對倍數調整後（進加權）757.9（Val!B85）；市場共識目標價 1,823.0（Val!B56，外部、僅供對照）；價格帶 C～A 情境 DCF 127.0～518.9",
+   "c1src": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx Val!B55",
+   "c2src": "",
+   "b1src": "kaori/dist/20261207_高力個股模型_v0.1.0.xlsx Val!D30",
+   "b2src": "",
+   "tier6": "小於 −50%",
+   "recsrc": "上檔空間＝模型加權目標價 kaori/dist/20261207_高力個股模型_v0.1.0.xlsx Val!B55 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -39.0%（kaori/dist/20261207_高力個股模型_v0.1.0.xlsx Val!B58）、模型日投資建議 放空（kaori/dist/20261207_高力個股模型_v0.1.0.xlsx Val!B89）"
   }
  ],
  "nodes": [
@@ -5942,6 +6074,18 @@
    "status": "有模型"
   },
   {
+   "seg": "機房電力與冷卻",
+   "order": "3",
+   "name": "高力",
+   "tk": "8996",
+   "listing": "台",
+   "role": "板式熱交換器、液冷（機櫃外 In-Row CDU、浸沒槽、後門熱交換；另有機櫃內 In-Rack CDU、機架歧管）、燃料電池熱組件（Bloom SOFC）",
+   "imp": "2",
+   "pos": "液冷與燃料電池熱組件的台灣供應者；液冷以機櫃外設備為主，燃料電池熱組件主要客戶為 Bloom Energy（本專案個股模型 v0.1.0；電力與機房範圍定案 2026-11-17）",
+   "tag": "[判斷]",
+   "status": "有模型"
+  },
+  {
    "seg": "運算",
    "order": "8",
    "name": "Arm",
@@ -6010,6 +6154,18 @@
    "role": "晶圓級推論加速器（WSE）與推論雲端服務",
    "imp": "2",
    "pos": "晶圓級推論加速器與推論雲端；OpenAI 750 MW 合約，AI 加速器金額份額遠低於 NVIDIA、AMD（本專案未推導份額）",
+   "tag": "[判斷]",
+   "status": "有模型"
+  },
+  {
+   "seg": "電子通路",
+   "order": "1",
+   "name": "大聯大",
+   "tk": "3702",
+   "listing": "台",
+   "role": "電子零組件通路（記憶體、核心元件、被動元件；運算與伺服器相關約占營收一半）",
+   "imp": "3",
+   "pos": "亞洲最大電子零組件通路；公司揭露運算相關（含伺服器）約 52%，屬轉手量、不是 AI 附加價值（本專案個股模型 v0.1.0）",
    "tag": "[判斷]",
    "status": "有模型"
   },
@@ -8694,6 +8850,90 @@
    },
    "missing": []
   },
+  "3702": {
+   "meta": {
+    "ticker": "3702",
+    "name": "大聯大",
+    "name_full": "大聯大投資控股股份有限公司（WPG Holdings）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "listing": "臺灣證券交易所｜3702",
+    "hq": "台灣台北市<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "本專案未建立",
+    "employees": "本專案未建立",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-07"
+   },
+   "oneliner": "亞洲最大的電子零組件通路商：向原廠買進記憶體、處理器、類比與被動元件，轉賣給伺服器、通訊、消費與車用電子製造商，賺取約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx Q!F10\">4%</span> 的毛利；AI 伺服器與記憶體缺貨讓營收在 2026 年大增，但它賺的是轉手量，不是 AI 晶片的附加價值。",
+   "sections": {
+    "公司在做什麼": "<ul><li>電子零組件通路：代理多家半導體原廠的產品，替下游客戶備貨、報價、提供技術支援與帳期（通路商先付款給原廠、晚收客戶貨款）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>產品線以記憶體為最大宗：記憶體占營收 2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E23、E24、E21，Interested-party\">54%</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E23、E24、E21，Interested-party\">58%</span>，歷史約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E23、E24、E21，Interested-party\">25%</span>。</li><li>應用端：運算相關（含伺服器）3Q26 占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H24、H34\">52%</span>；這是公司口徑，不等於 AI 直接曝險。</li><li>營運資金很重：應收帳款加存貨減應付帳款約占年化營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B38、In!H85\">16</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B38、In!H85\">19%</span>，靠短期借款支應，所以利率與借款規模直接影響獲利。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>記憶體</td><td>DRAM、NAND 等記憶體晶片的轉售</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E24，Interested-party\">58%</span></td><td>3Q26</td></tr><tr><td>非記憶體</td><td>核心元件（處理器等）、類比與混合訊號、分立、被動、光電</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Q!D6 的餘數，Derived\">42%</span></td><td>3Q26</td></tr><tr><td>記憶體（歷史）</td><td>同上</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E21，Interested-party\">25%</span></td><td>缺貨前</td></tr></tbody></table></div><ul><li>3Q26 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">509,996</span> 百萬元、季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">11.8%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">108.6%</span>；毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">4.42%</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">2.84%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8\">5.96 元</span>。</li><li>FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!F4、F10、F11\">999.1</span> 十億元、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!F4、F10、F11\">3.96%</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!F4、F10、F11\">2.0%</span>。</li><li>地區別：中國與香港 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx README!A3\">63%</span>、東南亞 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx README!A3\">19%</span>、北美 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx README!A3\">8%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案提議新次產業「電子通路」，以大聯大為樣板；同業為文曄、至上、Arrow、Avnet<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：wpg/README.md 建議補進上游\" aria-label=\"出處\">ⓘ</sup>。</li><li>通路商的 AI 曝險是轉手量：AI 伺服器拉貨提高營收與營運資金，但毛利率仍約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx README!A11\">4%</span>。</li><li>本模型不讀上游三層基準（通路商營收沒有對應的上游市場值），產業變數為個股假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Coord!A1\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>本專案未建立</td><td>本專案未建立</td><td>未找到（本輪未查）</td></tr><tr><td>總經理</td><td>本專案未建立</td><td>本專案未建立</td><td>未找到（本輪未查）</td></tr></tbody></table></div><ul><li>股利政策：配息率常態 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party\">50</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party\">80%</span>、強投資年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party\">50</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party\">60%</span>；FY2025 普通股現金股利每股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party\">3.80 元</span>（媒體轉述）。</li><li>籌資：規劃中的第四次無擔保可轉債最多 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H43、J71\">15</span> 十億元；應付公司債 1Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H43、J71\">5.31</span> 十億元、3Q26 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H43、J71\">0</span>，原因未查證。</li><li>特別股：曾發行甲種、乙種特別股，是否已贖回待查證<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H51\" aria-label=\"出處\">ⓘ</sup>。</li><li>經營風格：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>文曄（3036）</td><td>亞洲電子零組件通路</td><td>本專案未建立（前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C53、D53，Interested-party\">5.88</span>、P/B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C53、D53，Interested-party\">1.66</span>）</td></tr><tr><td>至上（8112）</td><td>記憶體通路</td><td>本專案未建立（P/B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!D54，Interested-party\">1.15</span>）</td></tr><tr><td>Arrow Electronics（ARW）</td><td>全球電子零組件通路</td><td>本專案未建立（前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C55、D55，Interested-party\">7.77</span>、P/B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C55、D55，Interested-party\">1.25</span>）</td></tr><tr><td>Avnet（AVT）</td><td>全球電子零組件通路</td><td>本專案未建立（前瞻 P/E <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C56、D56，Interested-party\">6.44</span>、P/B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C56、D56，Interested-party\">1.20</span>）</td></tr></tbody></table></div><ul><li>同業前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!B58、B62\">6.4 倍</span>、P/B 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!B58、B62\">1.23 倍</span>；市場以低倍數反映通路商的高槓桿與記憶體循環。</li><li>摩根士丹利 2026-11-23 指出文曄淨負債／權益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：wpg/docs/20261207_資料蒐集筆記.md 其他，Interested-party\">5.92 倍</span>，同業同樣靠借款支應營運資金。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（本輪未查年報）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>未找到</td><td>—</td><td>本輪外部查詢未涵蓋<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>—</td><td>未找到（本輪未查）</td><td>—<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：本輪未查持股資料庫。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "近期重大事件": "<ul><li>2026-11-23｜摩根士丹利降評為中立、目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H6，Interested-party\">160</span> → <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H6，Interested-party\">79 元</span>，理由為 AI 基建延遲、記憶體循環近高點、融資成本上升｜賣方對高基期能否持續的看法轉保守</li><li>2026-11-17｜3Q26 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">509,996</span> 百萬元、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">5.96 元</span>；4Q26 財測營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">480,000</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">530,000</span> 百萬元、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">5.13</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48\">5.81 元</span>｜記憶體缺貨把營收推到前所未見的高點</li><li>2026-11｜10 月營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B43、M42\">149.296</span> 十億元、月減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B43、M42\">32.0%</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B43、M42\">79.0%</span>｜第四季營收是否回落的第一個訊號</li><li>2026-09-30｜應收帳款 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!E16、E17\">337.9</span>、短期借款 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!E16、E17\">209.2</span> 十億元，較 2025 年底約倍增｜營運資金與借款隨缺貨擴大</li></ul>",
+    "需要觀察的事項": "<ul><li>記憶體價格何時反轉｜本模型基準假設記憶體產品線 FY2027 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E26、Sens!D25\">30%</span>、FY2028 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E26、Sens!D25\">15%</span>；取低值時加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E26、Sens!D25\">6.7%</span>｜11 月營收（約 2026-12-10）</li><li>長期營業利益率｜最敏感的經營假設：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Sens!D34、F34\">1.7%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Sens!D34、F34\">2.5%</span> 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Sens!D34、F34\">20.4%</span>／+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Sens!D34、F34\">20.4%</span>｜4Q26 財報</li><li>營運資金與借款｜營收每增減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E85、H63\">1 元</span>約有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E85、H63\">0.19 元</span>營運資金跟著變動；借款約 2/3 為美元｜4Q26 資產負債表</li><li>DCF 與同業倍數背離｜DCF 約為 Comparable 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!B17\">2.6 倍</span>，評等取決於兩法權重｜判斷題（README）</li><li>特別股與可轉債｜是否已贖回、第四次可轉債是否發行<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H51、H43\" aria-label=\"出處\">ⓘ</sup>｜公司公告</li></ul>",
+    "來源": "<ol><li>本專案：`wpg/README.md`（v0.1.0，2026-12-07）；`wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx`（In、Hist、Q、Val、Sens、Coord 頁）</li><li>本專案：`wpg/docs/20261207_資料蒐集筆記.md`（資料蒐集筆記，多數為媒體或資料商轉述）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核",
+     "本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx Q!F10"
+    ],
+    "公司在做什麼": [
+     "外部・未經本專案檢核",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E23、E24、E21，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H24、H34",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B38、In!H85"
+    ],
+    "主要產品與營收占比": [
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E24，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Q!D6 的餘數，Derived",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E21，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I10、I11、I8",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!F4、F10、F11",
+     "本專案：wpg/README.md 命題；20261207_大聯大個股模型_v0.1.0.xlsx README!A3"
+    ],
+    "市場定位與產業位置": [
+     "本專案：wpg/README.md 建議補進上游",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx README!A11",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Coord!A1"
+    ],
+    "管理層與經營風格": [
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E70、H70，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H43、J71",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H51"
+    ],
+    "同業與競爭態勢": [
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C53、D53，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!D54，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C55、D55，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!C56、D56，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!B58、B62",
+     "本專案：wpg/docs/20261207_資料蒐集筆記.md 其他，Interested-party"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核"
+    ],
+    "近期重大事件": [
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H6，Interested-party",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!I4、I8；In!H45、H48",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!B43、M42",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Hist!E16、E17"
+    ],
+    "需要觀察的事項": [
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E26、Sens!D25",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Sens!D34、F34",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!E85、H63",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx Val!B17",
+     "本專案：20261207_大聯大個股模型_v0.1.0.xlsx In!H51、H43"
+    ]
+   },
+   "missing": []
+  },
   "3711": {
    "meta": {
     "ticker": "3711",
@@ -9741,6 +9981,94 @@
      "本專案：nanya_pcb/README.md 最敏感",
      "本專案：nanya_pcb/README.md 最敏感；20261207_南電個股模型_v0.3.9.xlsx In!I86",
      "本專案：nanya_pcb/README.md 與共識的差距、最大限制"
+    ]
+   },
+   "missing": []
+  },
+  "8996": {
+   "meta": {
+    "ticker": "8996",
+    "name": "高力",
+    "name_full": "高力熱處理工業股份有限公司（Kaori Heat Treatment Co., Ltd.）",
+    "listing": "臺灣證券交易所｜8996",
+    "hq": "桃園市中壢區<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1970<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "本專案未建立",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-07"
+   },
+   "oneliner": "熱交換器廠，現在主要靠兩條 AI 熱能線賺錢：給 Bloom Energy 固態氧化物燃料電池的高溫熱核心組件（Hot Box），以及資料中心的液冷設備（機櫃外 In-Row CDU、浸沒槽；機櫃內 In-Rack CDU、機架分歧管，營收拆分未揭露）；本專案把兩條線掛在 Wattonomics 的自建發電與設施冷卻市場上，板式熱交換器則是個股假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!A2；README 分層判斷\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>板式熱交換器：用多片金屬板把熱從一種流體傳給另一種流體，用在熱泵、空調與工業製程<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>。</li><li>液冷：產品線同時有機櫃內與機櫃外。機櫃內有 In-Rack CDU（冷卻液分配單元，250kW 機櫃式）與機架分歧管 [媒體：工商時報 2024-06 https://www.ctee.com.tw/news/20240604700492-431202；Computex 2025 展示 https://refindustry.com/news/news-events/kaori-thermal-showcased-liquid-cooling-solutions-for-ai-servers-at-computex-2025/]；機櫃外有 In-Row CDU、浸沒式冷卻槽、後門熱交換器。兩個來源都沒有營收拆分；本專案基準把液冷全數讀機櫃外設施冷卻，機櫃內占比為 Assumed（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Coord!A2、In 頁 lc_in\">0</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Coord!A2、In 頁 lc_in\">30%</span>）。</li><li>燃料電池熱組件：Bloom Energy 的固態氧化物燃料電池（在 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!A2、In!I43，Interested-party\">800</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!A2、In!I43，Interested-party\">900</span>°C 發電）需要高溫熱核心模組，高力供應其中的 Hot Box；公司不具名客戶，本專案依媒體與法說摘要視為 Bloom。</li><li>資料中心現場發電：電網併網來不及時，資料中心自建發電，是燃料電池需求的來源；本專案讀 Wattonomics 的自建發電設備支出<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!H11\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>板式熱交換器（含加熱器與其他）</td><td>熱泵、空調與工業用熱交換；加熱器未單列</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E35、E33，Interested-party 與 Assumed\">26%</span>（2025）；約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E35、E33，Interested-party 與 Assumed\">15%</span>（2026 錨點）</td><td>FY2025、FY2026</td></tr><tr><td>熱能產品：液冷</td><td>機櫃外 In-Row CDU、浸沒槽、後門熱交換器；機櫃內 In-Rack CDU、機架分歧管（拆分未揭露）</td><td>本專案推導約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B18、G18、B4、G4，Assumed\">33%</span>（2025）；約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B18、G18、B4、G4，Assumed\">44%</span>（2026 錨點）</td><td>同上</td></tr><tr><td>熱能產品：燃料電池</td><td>Bloom 的 SOFC Hot Box</td><td>本專案推導約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B19、G19、B4、G4，Assumed\">41%</span>（2025）；約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B19、G19、B4、G4，Assumed\">41%</span>（2026 錨點）</td><td>同上</td></tr></tbody></table></div><ul><li>公司只揭露板式熱交換器與熱能產品兩組比重；液冷與燃料電池金額未揭露，本專案依前三季「液冷略大於燃料電池」拆分<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!H38、I34，Assumed\" aria-label=\"出處\">ⓘ</sup>。</li><li>毛利率 2025 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">27.3%</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">28.3%</span>；營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">15.6%</span>、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">17.7%</span>；EPS 2025 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">9.07 元</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16\">5.70 元</span>。</li><li>營收 2025 年 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B4、G4\">65.8 億</span>，FY2026 錨點 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B4、G4\">141.5 億</span>（前三季實績加 4Q 假設）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案推導份額：2026 年液冷約占 Wattonomics 設施冷卻市場 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!D10、D12\">0.53%</span>，燃料電池營收約占自建發電設備支出 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!D10、D12\">2.0%</span>；後者只是校準比例，不是市占。</li><li>公司說高力 Hot Box 供應占 Bloom 的比重上升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!I43，Interested-party\">50%</span> 以上（富果轉述）。</li><li>液冷的份額表餘額（酷碼、富世達、Boyd、CoolIT、Vertiv）包含高力；本專案不把份額寫回上游<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：kaori/README.md 分層判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶集中度：公司未揭露前三大客戶比重，本專案未建立。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長</td><td>吳誌雄</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總經理、發言人</td><td>吳俊英</td><td>本專案未建立</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版；另有網站列王心五為總經理，日期不明，以鉅亨網為準\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>擴產：高雄橋頭科學園區新廠總投資 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!H120、I114，Interested-party\">32.5 億</span>元，中壢自有地廠房，桃園租賃廠，泰國廠 2027 年量產；FY2026 資本支出明顯高於 2025 年的約 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!H120、I114，Interested-party\">3.1 億</span>元，金額未揭露。</li><li>資金：國內第五、六次無擔保可轉債合計 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E87、I82，Interested-party\">40 億</span>元，2026-10 完成，9-30 資產負債表尚未入帳。</li><li>股利：FY2025 現金股利每股 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!H107\">4.6 元</span>，2026-03-27 除息。</li><li>治理與配息政策：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>雙鴻（3324）、奇鋐（3017）</td><td>液冷；兩家本專案模型只算機架內冷板與分歧管，與高力機櫃內產品（In-Rack CDU、機架分歧管）有重疊，重疊程度因拆分未揭露而不明</td><td>本專案未建立（口徑不同）<sup class=\"sm\" tabindex=\"0\" data-src=\"判斷\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Vertiv（VRT）</td><td>機櫃外 CDU、設施冷卻</td><td>本專案未建立（不同口徑）<sup class=\"sm\" tabindex=\"0\" data-src=\"判斷\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>台達電（2308）</td><td>電源與液冷</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"判斷\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Alfa Laval（ALFA.ST）</td><td>板式熱交換器（全球大廠）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Bloom Energy（BE）</td><td>客戶，不是同業；列入估值同業表</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Val!B44\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>估值同業 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Val!B46\">8</span> 家：雙鴻、奇鋐、健策、富世達、台達電、Vertiv、Bloom Energy、Alfa Laval；前瞻 P/E 中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Val!B46\">19.3 倍</span>。</li><li>本專案基準假設高力液冷與燃料電池份額在 FY2027–FY2029 相對 FY2026 再升（液冷 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">1.25</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">1.30 倍</span>、燃料電池 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">1.10</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">1.25 倍</span>），為 Assumed；組合案例「份額停滯」使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">8.5%</span>（燃料電池）、−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列\">12.4%</span>（液冷）。</li></ul>",
+    "主要客戶": "<ul><li>年報「占營收 10% 以上客戶」：未找到（查過鉅亨網公司資料頁，無客戶欄；年報原文本次未取得）。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li><li>Bloom Energy：高力是其固態氧化物燃料電池 Hot Box 的主要供應商之一；Bloom 在手訂單約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：三立新聞網 受惠北美供電需求增加 高力目標價，2026-08-12\">200 億</span>美元、能見度到 2028 年。</li><li>美系液冷大客戶（未具名）：報導稱截至 6 月在手訂單達 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：三立新聞網 受惠北美供電需求增加 高力目標價，2026-08-12\">600 億</span>美元新高，為轉述、未驗證。</li></ul>",
+    "前十大股東": "<ul><li>未找到：查過鉅亨網公司資料頁（只有外資持股 23.73%、股東人數 36,214，無股東名單；2026-10-08 儲存版）與 poorstock 董監持股頁（只有董監持股股數，無比例）；不推估。<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "近期重大事件": "<ul><li>2026-12-02｜3Q 法說：4Q26 營收預期較 3Q 大幅成長、毛利率目標約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party\">28%</span>、營業費用率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party\">10%</span>；本專案 4Q26 營收季增取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party\">25%</span>（範圍 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party\">15</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party\">35%</span>）</li><li>2026-12-01｜股價漲停收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：時報資訊（wantrich）\">1,110 元</span>；彭博報導 SpaceX 擬採用 Bloom 燃料電池，為德州運算設施提供最高 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：時報資訊（wantrich）\">4.3GW</span> 發電容量</li><li>2026-11-13｜3Q26 營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!E4、E6、E16；In!E67\">37.4 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!E4、E6、E16；In!E67\">28.3%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!E4、E6、E16；In!E67\">5.70 元</span>，前三季 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!E4、E6、E16；In!E67\">14.39 元</span></li><li>2026-10｜10 月營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!A28、B28，Verified 月營收\">15.16 億</span>，三倍較本模型 4Q26 營收低 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!A28、B28，Verified 月營收\">2.8%</span></li><li>2026-10｜第五、六次可轉債 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E87、H82\">40 億</span>元完成（金管會 2026-09-21 生效）</li><li>2026-08-12｜2Q26：營收 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!D4、D6、D16；外部新聞：三立新聞網\">23.1 億</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!D4、D6、D16；外部新聞：三立新聞網\">26.0%</span>、EPS <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!D4、D6、D16；外部新聞：三立新聞網\">2.16 元</span>；媒體稱中壢廠投資 NT$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Q!D4、D6、D16；外部新聞：三立新聞網\">10 億</span>、2027 年投產</li></ul>",
+    "需要觀察的事項": "<ul><li>Bloom 出貨與高力供應比重｜燃料電池份額相對值 FY2027／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">28</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">29</span> 取 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">1.10</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">1.20</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">1.25</span>（Assumed），份額停滯使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列\">8.5%</span>｜Bloom 2026 年底 2 GW 產能進度</li><li>液冷新廠與新平台客戶｜份額相對值 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40；Sens 組合案例列\">1.25</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40；Sens 組合案例列\">1.30</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40；Sens 組合案例列\">1.30</span>（Assumed）；停滯使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40；Sens 組合案例列\">12.4%</span>｜新液冷廠 4Q26 底進駐</li><li>毛利率與費用率｜毛利率相對 FY2026 錨點 −2.5pt 使加權目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Sens 業務主因表 gm_x 列\">14.7%</span>，是業務主因中最敏感者｜2026-12 月營收與 4Q26 財報</li><li>擴產資本支出｜基準占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E120；Sens 資本支出 +5pt 列；DCF 頁\">13%</span>（Assumed），+5pt 使目標價 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx In!E120；Sens 資本支出 +5pt 列；DCF 頁\">6.1%</span>；情境 B 的 FY2027 自由現金流為負、FY2028 約為零｜橋科廠、中壢、泰國廠進度</li><li>Wattonomics 市場 FY2029 後轉降｜冷卻與自建發電市場 FY2029 年增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261207_高力個股模型_v0.1.0.xlsx Units!G6、G7\">0.3%</span>，FY2030 起本模型改用收斂法｜Wattonomics 下一版</li></ul>",
+    "來源": "<ol><li>本專案：`kaori/README.md`（v0.1.0，2026-12-07）；`kaori/dist/20261207_高力個股模型_v0.1.0.xlsx`（In、Q、Units、Coord、Sens 頁）</li><li><a href=\"https://www.cnyes.com/twstock/8996/company/profile\" target=\"_blank\" rel=\"noopener\">鉅亨網：高力 8996 公司資料</a>（2026-10-08 儲存版）</li><li><a href=\"https://www.setn.com/ampnews/1888260\" target=\"_blank\" rel=\"noopener\">三立新聞網：受惠北美供電需求增加 高力目標價</a>（2026-08-12）</li><li><a href=\"https://wantrich.chinatimes.com/news/20261201900325-420101\" target=\"_blank\" rel=\"noopener\">時報資訊：高力漲停（Bloom、SpaceX）</a>（2026-12-01）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Units!A2；README 分層判斷"
+    ],
+    "公司在做什麼": [
+     "外部・未經本專案檢核",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Coord!A2、In 頁 lc_in",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Units!A2、In!I43，Interested-party",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!H11"
+    ],
+    "主要產品與營收占比": [
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E35、E33，Interested-party 與 Assumed",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B18、G18、B4、G4，Assumed",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B19、G19、B4、G4，Assumed",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!H38、I34，Assumed",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B6、E6、B9、E9、B15、E16",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!B4、G4"
+    ],
+    "市場定位與產業位置": [
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Units!D10、D12",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!I43，Interested-party",
+     "本專案：kaori/README.md 分層判斷"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版",
+     "外部・未經本專案檢核：鉅亨網 8996 公司資料，2026-10-08 儲存版；另有網站列王心五為總經理，日期不明，以鉅亨網為準",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!H120、I114，Interested-party",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E87、I82，Interested-party",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!H107"
+    ],
+    "同業與競爭態勢": [
+     "判斷",
+     "外部・未經本專案檢核",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Val!B44",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Val!B46",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40、E38；Sens 組合案例列"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核",
+     "外部・未經本專案檢核：三立新聞網 受惠北美供電需求增加 高力目標價，2026-08-12"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核"
+    ],
+    "近期重大事件": [
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E61、E57，Interested-party",
+     "外部新聞：時報資訊（wantrich）",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!E4、E6、E16；In!E67",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!A28、B28，Verified 月營收",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E87、H82",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Q!D4、D6、D16；外部新聞：三立新聞網"
+    ],
+    "需要觀察的事項": [
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E43、E39；Sens 組合案例列",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E40；Sens 組合案例列",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Sens 業務主因表 gm_x 列",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx In!E120；Sens 資本支出 +5pt 列；DCF 頁",
+     "本專案：20261207_高力個股模型_v0.1.0.xlsx Units!G6、G7"
     ]
    },
    "missing": []
@@ -13994,6 +14322,22 @@
    "date": "2026-12-04",
    "ver": "v0.1.2",
    "xlsx": "20261204_ABB個股模型_v0.1.2.xlsx"
+  },
+  "3702": {
+   "folder": "wpg",
+   "file": "20261207_大聯大個股模型_v0.1.0.html",
+   "title": "大聯大個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1.0",
+   "xlsx": "20261207_大聯大個股模型_v0.1.0.xlsx"
+  },
+  "8996": {
+   "folder": "kaori",
+   "file": "20261207_高力個股模型_v0.1.0.html",
+   "title": "高力個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1.0",
+   "xlsx": "20261207_高力個股模型_v0.1.0.xlsx"
   }
  }
 }
