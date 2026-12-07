@@ -1,0 +1,68 @@
+{
+ "company": "sony",
+ "ticker": "6758.T",
+ "model_sheet": "Q",
+ "official_segments": [
+  {
+   "name": "Game & Network Services",
+   "label": "Game & Network Services（遊戲與網路服務） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 4685.7,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  },
+  {
+   "name": "Music",
+   "label": "Music（音樂） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 2120.1,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  },
+  {
+   "name": "Pictures",
+   "label": "Pictures（電影） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1499.3,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  },
+  {
+   "name": "Entertainment, Technology & Services",
+   "label": "Entertainment, Technology & Services（娛樂科技與服務） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 2260.5,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  },
+  {
+   "name": "Imaging & Sensing Solutions",
+   "label": "Imaging & Sensing Solutions（影像與感測解決方案） 營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 2151.5,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  },
+  {
+   "name": "All Other",
+   "label": "All Other（全部其他）營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 89.1,
+   "unit": "¥B",
+   "source": "公司 Form 6-K：FY2025 決算說明資料（2026-05；繼續營業口徑 FY2024／FY2025、FY2026 期初預測、Adjusted OIBDA、Sony（不含金融）資產負債）https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057456/tm2613222d2_6k.htm"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Imaging & Sensing Solutions",
+   "labels": [
+    "子列：實體 AI（車用與工業用影像感測）營收",
+    "子列：其他 I&SS（手機、相機等）營收"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）"
+ ],
+ "note": "官方報告分部五個（G&NS、Music、Pictures、ET&S、I&SS）加 All Other；Financial Services 自 FY2025 起列停業單位（2025-10-01 部分分拆）。I&SS 之下的實體 AI 子列（車用與工業用影像感測）與其他 I&SS 為命題拆分，公司不揭露金額（Q 頁標「未揭露」）；PL 頁三情境另有「檢查：I&SS 子列合計 − I&SS 分部」核對列。Q 頁第 2 季與預測欄的全部其他與公司費用合併列示（公司口徑）。"
+}
