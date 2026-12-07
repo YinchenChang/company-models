@@ -13,7 +13,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
+VER = "v0.1.1"
 DATE = "20261207"
 NAME = f"{DATE}_現代汽車個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
@@ -222,12 +222,19 @@ inp("pe_den", "前瞻 P/E：電裝 6902.T（日系 Tier 1；資料商 NTM，換�
 inp("pe_toy", "前瞻 P/E：豐田 7203.T（FY2027＝2027-03 決算；資料商平均 EPS 311.58 日圓）", "x", None, "=3312/311.58", None, "Derived", SFT + "；" + YC3 + "：7203.T 3,312", "EPS 為 2026-05 的舊共識（逾期，未更新）；日本會計準則／IFRS", DV)
 inp("pe_gm", "前瞻 P/E：GM（FY2026 調整後 EPS 13.36 美元；FY2027 未取得）", "x", None, "=78.71/13.36", None, "Derived", SFG + "；" + YC3 + "：GM 78.71", "年度為 FY2026（非 FY2027），口徑為調整後 EPS；US GAAP", DV)
 inp("pe_ford", "前瞻 P/E：福特 F（FY2026 調整後 EPS 1.84 美元；FY2027 未取得）", "x", None, "=11.17/1.84", None, "Derived", SFF + "；" + YC3 + "：F 11.17", "年度為 FY2026（非 FY2027），口徑為調整後 EPS；US GAAP", DV)
-inp("pe_med", "本業同業前瞻 P/E 中位數（摩比斯、電裝、豐田、GM、福特 5 家）", "x", "=MIN(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)", "=MEDIAN(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)", "=MAX(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)", "Derived",
-    "5 家中位數；少於約 8 家，不做迴歸。年度不一：摩比斯、豐田為 FY2027，電裝為 NTM，GM、福特為 FY2026（FY2027 EPS 未取得）。報價日未取得、不納入：本田、Stellantis、福斯；比亞迪、理想、小鵬、Tesla 不同商業模式或虧損，不納入",
-    "整車廠 3 家＋零件廠 2 家；年度口徑混合，Sens 列低／高")
+inp("pe_med", "對照：同業前瞻 P/E 中位數（摩比斯、電裝、豐田、GM、福特 5 家；只作對照，不進模型）", "x", None, "=MEDIAN(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)", None, "Derived",
+    "v0.1 曾以此 P/E 乘本業稅後營業利益當企業價值，又另加本業淨現金，口徑不一致（v0.1.1 改用 EV／稅後營業利益）；豐田、GM、福特的 P/E 含自家汽車金融，只作對照", "只作對照，不進模型")
+inp("ev_mob", "EV／稅後營業利益：現代摩比斯（摩比斯模型 FY2027 情境 B；EV＝市值 − 淨現金＋少數股東權益 − 現代汽車持股（市值 × 70%））", "x", None,
+    "=(323000*88.4405681/1000-(12380.64-2616.872-854.648)+48.419-45.782023*255000/1000*(1-0.3))/(3664.632*(1-0.28))", None, "Derived",
+    MOB + "；physical_ai/hyundai_mobis/dist 成品 In 頁 px、sh_v、cash_v、debt_v、lease_v、mi_v、hmc_sh、hmc_px、hold_disc、tax_w 與 PL 頁情境 B FY2027 營業利益 3,664.6", "持有的現代汽車股不打折時為 3.04 倍（Sens 低值的參考）", OWN)
+inp("ev_den", "EV／稅後營業利益：電裝（電裝模型 FY2027 情境 B；EV＝市值 − 淨現金與投資（每股 429.37 日圓））", "x", None,
+    "=(1900*2511.041091/1000-429.3678*2511.041091/1000)/(547.539*(1-0.26))", None, "Derived",
+    "physical_ai/denso/dist/20261207_電裝個股模型_v0.1.xlsx：In 頁 px 1,900、sh_v 2,511.04、tax_w 26%；Val 頁淨現金與投資每股 429.37；PL 頁情境 B FY2027 營業利益 547.5（十億日圓）", "", OWN)
+inp("evx_med", "本業同業 EV／稅後營業利益中位數（摩比斯、電裝 2 家）", "x", "=MIN(ev_mob,ev_den)", "=MEDIAN(ev_mob,ev_den)", "=MAX(ev_mob,ev_den)", "Derived",
+    "只有 2 家（repo 內有模型、可重算同口徑 EV 者），證據薄、區間寬（4.4–9.1 倍）；豐田、GM、福特、起亞的 EV 需拆汽車金融，未做", "情境 A／B／C 取高／中位數／低")
 for s, k in (("A", "MAX"), ("B", "MEDIAN"), ("C", "MIN")):
-    inp(f"peauto_{s}", f"情境 {s}：本業與關聯企業採用的前瞻 P/E（倍數區間的{ {'A': '高', 'B': '中', 'C': '低'}[s] }）", "x",
-        "=MIN(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)" if s == "B" else None, "=pe_med*rel_k" if s == "B" else f"={k}(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)*rel_k", "=MAX(pe_mob,pe_den,pe_toy,pe_gm,pe_ford)" if s == "B" else None, "Derived",
+    inp(f"peauto_{s}", f"情境 {s}：本業採用的 EV／稅後營業利益（倍數區間的{ {'A': '高', 'B': '中', 'C': '低'}[s] }）", "x",
+        "=MIN(ev_mob,ev_den)" if s == "B" else None, "=evx_med*rel_k" if s == "B" else f"={k}(ev_mob,ev_den)*rel_k", "=MAX(ev_mob,ev_den)" if s == "B" else None, "Derived",
         "第五批補充第 2 節：三情境用倍數區間的低、中、高；× 相對倍數係數", "情境 B 的敏感度低／高＝情境 C／A 值")
 for s, v in zip(SC, (8.0, 6.5, 5.0)):
     inp(f"pefin_{s}", f"情境 {s}：金融分部採用的 P/E（作用於金融分部稅後營業利益）", "x", 5.0 if s == "B" else None, v, 8.0 if s == "B" else None, "Assumed",
@@ -547,7 +554,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
     # ---------------- Val（分部加總） ----------------
     V = wb.create_sheet("Val")
-    V["A1"] = ("Val — 目標價＝分部加總（第五批補充第 2 節）：本業（車輛＋其他）稅後營業利益 × 本業同業 P/E；金融分部稅後營業利益 × 金融 P/E；起亞持股＝持股 × 2026-11-20 收盤 ×(1 − 控股折價)；"
+    V["A1"] = ("Val — 目標價＝分部加總（第五批補充第 2 節）：本業（車輛＋其他）稅後營業利益 × 本業同業 EV／稅後營業利益（得本業企業價值，故另加本業淨現金）；金融分部稅後營業利益 × 金融 P/E；起亞持股＝持股 × 2026-11-20 收盤 ×(1 − 控股折價)；"
                "實體 AI（BD、Motional）＝自己的 DCF × 現代汽車持股 ×(1 − 控股折價)；＋車輛＋其他淨現金 − 少數股東權益（帳面）。全部用 FY2027 盈餘，不再推到 12 個月後。三情境 25／50／25；"
                "評等五級（> +50% 強力買進、> +25% 買進、≥ −25% 中立、≥ −50% 放空、其餘強力放空）")
     hdr(V, 3, ["項目", "情境 A", "情境 B", "情境 C", "加權", "說明"])
@@ -559,7 +566,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
         if wt: V.cell(vr, 5, f"=w_A*B{vr}+w_B*C{vr}+w_C*D{vr}")
         V.cell(vr, 6, note); vr += 1; return vr - 1
     g27 = lambda s, k: f"PL!G{PR[s][k]}"
-    r_ind = vrow("本業（車輛＋其他）價值：（FY2027 營業利益＋實體 AI 虧損加回）×(1 − 稅率)× 本業 P/E", [f"=({g27(s, 'op_ind')}+pai_add)*(1-tax_w)*peauto_{s}" for s in SC], "P/E 作 EV/稅後營業利益的代理；倍數區間低／中／高對應 C／B／A")
+    r_ind = vrow("本業（車輛＋其他）價值：（FY2027 營業利益＋實體 AI 虧損加回）×(1 − 稅率)× 本業 EV／稅後營業利益", [f"=({g27(s, 'op_ind')}+pai_add)*(1-tax_w)*peauto_{s}" for s in SC], "本業企業價值；倍數區間低／中／高對應 C／B／A（摩比斯、電裝）")
     r_fin = vrow("金融分部價值：FY2027 金融營業利益 ×(1 − 稅率)× 金融 P/E", [f"={g27(s, 'op_fin')}*(1-tax_w)*pefin_{s}" for s in SC], "金融子公司的借款屬營運負債，不另扣")
     r_eq = vrow("起亞持股（市值）：持股 × 2026-11-20 收盤 ×(1 − 控股折價)", ["=kia_sh*kia_px/1000*(1-hold_disc)"] * 3, "三情境同一市值；起亞以外的關聯企業（現代建設、WIA 等）持股與報價未取得，未計入")
     r_pai = vrow("實體 AI（Boston Dynamics、Motional）：DCF × 現代汽車持股 ×(1 − 控股折價)", [f"=paival_{s}*(1-hold_disc)" for s in SC], "DCF 頁第一部分；企業價值下限 0")
@@ -597,7 +604,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     V.cell(vr, 1, "分部表（情境 B；十億韓元）").font = BOLD; vr += 1
     hdr(V, vr, ["分部", "價值", "占股權價值", "方法", "來源標記", "說明"]); vr += 1
     seg_tab = vr
-    tab = [("本業（車輛＋其他）", f"=C{r_ind}", "本業同業前瞻 P/E × FY2027 稅後營業利益", "Derived（同業倍數）＋Assumed（利益率）"),
+    tab = [("本業（車輛＋其他）", f"=C{r_ind}", "本業同業 EV／稅後營業利益 × FY2027 稅後營業利益", "Derived（同業倍數，2 家）＋Assumed（利益率）"),
            ("金融", f"=C{r_fin}", "金融 P/E × FY2027 金融稅後營業利益", "Assumed"),
            ("起亞持股（市值）", f"=C{r_eq}", "持股 × 收盤價 ×(1 − 控股折價)", "Verified（股價）＋Derived（股數）"),
            ("實體 AI：Boston Dynamics＋Motional", f"=C{r_pai}", "分部 DCF（線 4、線 1）× 持股 ×(1 − 控股折價)", "Assumed（份額、利潤率、持股）＋Derived（線變數）"),
@@ -722,7 +729,7 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
     RD["A2"] = '="' + ASOF + '；成品日 2026-12-07；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"（收盤 "&TEXT(px,"#,##0")&" 韓元）；目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")'
     RD["A3"] = ("命題：現代汽車的股價由本業車輛的獲利能力（美國關稅與匯率下的營業利益率能否回到 2030 年 9% 目標的路徑）、市場給韓國車廠與集團持股的倍數與折價，以及淨現金與股東回饋決定；"
                 "Boston Dynamics（人形 Atlas）與 Motional（Robotaxi）是持股選擇權，目前規模小、虧損中，不是承重項")
-    RD["A4"] = (f'="在車輛＋其他營業利益率 FY2027 "&TEXT(indm27_B,"0.0%")&"、FY2028 起 "&TEXT(indm28_B,"0.0%")&"、本業倍數 "&TEXT(peauto_B,"0.0")&" 倍（同業 5 家中位數 × 相對倍數係數 "&TEXT(rel_k,"0.00")&"）、金融 P/E "&TEXT(pefin_B,"0.0")&" 倍、車輛＋其他淨現金 "&TEXT(nc_ind,"#,##0")&" 十億韓元、控股折價 "&TEXT(hold_disc,"0%")&" 的基準假設下：分部加總加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 韓元（情境 A／B／C "&TEXT(Val!B{r_tpa},"#,##0")&"／"&TEXT(Val!B{r_tpb},"#,##0")&"／"&TEXT(Val!B{r_tpc},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 車輛＋其他 FCFF＋起亞股利 − 股利 "&TEXT(Val!C{r_gate},"#,##0")&" 十億韓元）；投資建議 "&Val!B{r_rec}')
+    RD["A4"] = (f'="在車輛＋其他營業利益率 FY2027 "&TEXT(indm27_B,"0.0%")&"、FY2028 起 "&TEXT(indm28_B,"0.0%")&"、本業倍數 "&TEXT(peauto_B,"0.0")&" 倍 EV／稅後營業利益（同業 2 家中位數 × 相對倍數係數 "&TEXT(rel_k,"0.00")&"）、金融 P/E "&TEXT(pefin_B,"0.0")&" 倍、車輛＋其他淨現金 "&TEXT(nc_ind,"#,##0")&" 十億韓元、控股折價 "&TEXT(hold_disc,"0%")&" 的基準假設下：分部加總加權目標價 "&TEXT(Val!B{r_tp},"#,##0")&" 韓元（情境 A／B／C "&TEXT(Val!B{r_tpa},"#,##0")&"／"&TEXT(Val!B{r_tpb},"#,##0")&"／"&TEXT(Val!B{r_tpc},"#,##0")&"），上檔空間 "&TEXT(Val!B{r_up},"+0.0%;-0.0%")&"，估值評等 "&Val!B{r_rt}&"；收支關卡 "&Val!B{r_gj}&"（情境 B FY2026–30 車輛＋其他 FCFF＋起亞股利 − 股利 "&TEXT(Val!C{r_gate},"#,##0")&" 十億韓元）；投資建議 "&Val!B{r_rec}')
     RD["A5"] = f'="距最近級距邊界 "&TEXT(Val!B{r_dist},"0.0")&" 個百分點；翻轉目標價（升一級／降一級）"&Val!B{r_bnd}&" 韓元。DCF 對照（本業 FCFF DCF＋其他分部，不進加權）"&TEXT(Val!B{r_dcft},"#,##0")&" 韓元。"'
     RD["A6"] = FAIL
     RD["A7"] = ("範圍：讀線 4（全球人形出貨 2026–2035、全尺寸人形售價與製造成本）與線 1（美國 Robotaxi 訂單金額、每英里價格與成本）；不讀 Siliconomics／Tokenomics／Wattonomics（算力線）。"
@@ -735,18 +742,18 @@ def build(path, ov=None, sens=None, rev=None, bid="{BID}"):
 
 # ---------------- 文字區塊 ----------------
 ASOF = "資料截止日 2026-12-07（財報為 2026 年第三季業績，2026-10-29 公告；資產負債表 2026-09-30）"
-FAIL = ("失效條件（可觀察）：車輛＋其他分部營業利益率連續兩季低於 4% 或 FY2027 高於 6.5%（基準 5.3%）；本業同業 5 家前瞻本益比中位數低於 5.9 倍或高於 11.8 倍；"
+FAIL = ("失效條件（可觀察）：車輛＋其他分部營業利益率連續兩季低於 4% 或 FY2027 高於 6.5%（基準 5.3%）；本業同業 EV／稅後營業利益中位數低於 4.4 倍或高於 9.1 倍；"
         "公司揭露的自動車部門淨現金與基準 15 兆韓元相差 5 兆以上；起亞獲利大幅下滑使權益法損益年化低於 1.8 兆；美國關稅再提高")
 NOT_DONE = ("年度分部營收與分部營業利益（FY2023–25、2026 年第二與第三季）未取得，只取得 2026 年第一季車輛與金融營收及金融營業利益，FY2026 起以第一季占比分配；"
             "現金流量表未取得（本業折舊、資本支出、營運資金皆 Assumed）；車輛＋其他淨現金（公司 IR 揭露值）未找到，以 Assumed 區間代入；起亞以外的關聯企業（現代建設、WIA 等）未計入；起亞持股股數為推導值（DART 原文未核對）；金融子公司上繳股利未找到、收支關卡未計；"
-            "本業同業 5 家年度口徑混合（GM、福特只取得 FY2026 EPS，豐田 EPS 為 2026-05 舊共識；本田等報價日未取得）；金融分部同業報價日未取得，倍數為 Assumed；"
+            "本業同業 EV 倍數只有摩比斯、電裝 2 家（整車廠 EV 需拆汽車金融，未做；本田等報價日未取得）；金融分部同業報價日未取得，倍數為 Assumed；"
             "Boston Dynamics、Motional 的營收、虧損、毛利率與現代汽車本身的持股比例都未揭露（Assumed）；兩家是否併入合併報表未查；DART 事業報告書原文未逐項核對；庫藏股買回未建模；搜尋額度（25 次）用完")
 LIMITS = "\n".join("- " + x for x in (
     "分部：只取得 2026 年第一季車輛、金融營收與金融營業利益；其他分部是殘差；年度分部值未取得，FY2026 以第一季占比分配（季節性與匯率會使占比偏差）。",
     "現金流量表未取得：本業折舊、資本支出、營運資金比率都是 Assumed，以公司 2026 年投資計畫 16 兆與金融以外自由現金流指引 −1.5～+0.5 兆作量級對照（Recon）。",
     "車輛＋其他淨現金未找到（公司 IR 投影片通常揭露）；基準 15 兆韓元為 Assumed，每 1 兆約影響每股 3,800 韓元。",
     "起亞持股以市值計（closes3 檔 2026-11-20 收盤 88,200 × 推導股數約 137.3 百萬股 ×(1 − 控股折價)）；股數為 35.17% × 約 3.904 億股的推導值，DART 原文未核對；起亞以外的關聯企業未計入。",
-    "本業同業 5 家：摩比斯、豐田為 FY2027，電裝為 NTM，GM、福特只取得 FY2026 調整後 EPS（FY2027 需付費）；豐田共識為 2026-05 舊值。年度不一致會使中位數偏低（FY2026 盈餘較 FY2027 低時偏高，反之偏低），列為判斷題。",
+    "本業倍數只有摩比斯、電裝 2 家 EV／稅後營業利益（4.4–9.1 倍，區間寬）；整車廠（豐田、GM、福特、起亞）的 EV 需拆出汽車金融的負債與資產，未做，其 P/E 只作對照（GM、福特只取得 FY2026 EPS，豐田為 2026-05 舊共識）。",
     "Boston Dynamics、Motional：營收、費用、毛利率、現代汽車本身持股比例都未揭露；以線 4、線 1 的市場量 × 自設份額推導，結論不靠它們。",
     "優先股：股權價值按股數平分（優先股價值比 1.00）；市場比價（約 0.54）只作敏感度；優先股不在收盤檔。",
     "無風險利率沿用其他韓國模型所引 2026-11-23 值；國家風險溢酬未回原文核對；同業 β 沿用耐世特模型所引資料商頁面。"))
@@ -825,11 +832,14 @@ def rating(u):
 BETA_B = statistics.median([0.67 * 1.74 + 0.33, 0.67 * statistics.median([1.36, 0.61]) + 0.33])
 PE_MOB = 323000 / 41131; PE_DEN = 11.58 * 1900 / 1872
 PEERS = [PE_MOB, PE_DEN, 3312 / 311.58, 78.71 / 13.36, 11.17 / 1.84]
+EV_MOB = (323000 * 88.4405681 / 1000 - (12380.64 - 2616.872 - 854.648) + 48.419 - 45.782023 * 255000 / 1000 * 0.7) / (3664.632 * 0.72)
+EV_DEN = (1900 * 2511.041091 / 1000 - 429.3678 * 2511.041091 / 1000) / (547.539 * 0.74)
+EVS = [EV_MOB, EV_DEN]
 KE_B = 0.0383 + BETA_B * (0.05 + 0.006)
 PREF_LO = (67730 - 202.42 * 289) / (261.83 - 202.42) / 289
-FXB = {"beta": BETA_B, "pe_med": statistics.median(PEERS), "pref_k": 1.0}
-FXLO = {"beta": BETA_B - 0.3, "pe_med": min(PEERS), "pref_k": PREF_LO}
-FXHI = {"beta": BETA_B + 0.3, "pe_med": max(PEERS)}
+FXB = {"beta": BETA_B, "evx_med": statistics.median(EVS), "pref_k": 1.0}
+FXLO = {"beta": BETA_B - 0.3, "evx_med": min(EVS), "pref_k": PREF_LO}
+FXHI = {"beta": BETA_B + 0.3, "evx_med": max(EVS)}
 SKIP = {"peauto_B"}      # 由 pe_med 案例涵蓋（鍵欄同列）
 
 
@@ -881,13 +891,14 @@ def main():
             if isinstance(b_, (int, float)) and abs(v - b_) < 1e-12: continue
             ov = {k: v}
             tag = f"{k}_{side}"; jobs.append((tag, ov))
-            keycol = k + ("、peauto_B" if k == "pe_med" else "")
+            keycol = k + ("、peauto_B" if k == "evx_med" else "")
             meta.append((tag, drv + ("（低）" if side == "lo" else "（高）"), f"{k}＝{v:.4g}", keycol))
     jobs.append(("wacc9", {"wacc_adj": 0.09 - KE_B})); meta.append(("wacc9", "本業 WACC 設為 9%（實體 AI 折現率同步為 9%＋加碼）", f"wacc_adj＝{0.09 - KE_B:.4f}", "wacc_adj"))
     for s in SC:
         tag = f"only_{s}"; jobs.append((tag, {f"w_{x}": (1.0 if x == s else 0.0) for x in SC})); meta.append((tag, f"只看情境 {s}", f"w_{s}＝1，其餘 0", f"w_{s}"))
+    jobs.append(("alt_pe", {"peauto_A": max(PEERS), "peauto_B": statistics.median(PEERS), "peauto_C": min(PEERS), "nc_ind": 0.0}))
     res = run_cases(jobs)
-    base = res["base"]; print("基準", base)
+    base = res["base"]; print("基準", base); alt = res["alt_pe"]; print("次佳做法", alt)
     cases = [dict(drv=d, set=st, key=k, **res[t]) for t, d, st, k in meta]
     for c in cases: print(c["key"], c["drv"], round(c["tp"]), c["rt"])
     up0 = base["up"]; tiers = [0.5, 0.25, -0.25, -0.5]
@@ -901,7 +912,7 @@ def main():
             x = sol.get(tgt)
             revs.append(dict(label=lab, key=key, val=x if x is not None else f"區間 {lo_:+.2f}～{hi_:+.2f} 內無解", base=b0, note=note))
             print("反解", key, lab, x)
-    sens = dict(base=base, cases=cases, fp=fingerprint(), revs=revs)
+    sens = dict(base=base, cases=cases, fp=fingerprint(), revs=revs, alt=alt)
     json.dump(sens, open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1)
     finish(sens, revs)
 
@@ -998,7 +1009,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
     case = lambda key, suf: next(c for c in sens['cases'] if c['key'].split("、")[0] == key and (suf is None or c['drv'].endswith(suf)))
     cC = case("w_C", None); cA = case("w_A", None); cw9 = case("wacc_adj", "9%＋加碼）")
     cPk = case("pref_k", "（低）"); fy26_fcff = P[f"F{PR['B']['fcff']}"].value
-    cIl = case("indm27_B", "（低）"); cIh = case("indm27_B", "（高）"); cPl = case("pe_med", "（低）"); cPh = case("pe_med", "（高）"); cNl = case("nc_ind", "（低）"); cNh = case("nc_ind", "（高）")
+    cIl = case("indm27_B", "（低）"); cIh = case("indm27_B", "（高）"); cPl = case("evx_med", "（低）"); cPh = case("evx_med", "（高）"); cNl = case("nc_ind", "（低）"); cNh = case("nc_ind", "（高）")
     gpos = [c for c in sens["cases"] if c.get("gate") is not None and (c["gate"] >= 0) != (sens["base"]["gate"] >= 0) and not c["key"].startswith("w_")]
     gflip = "；".join(f"{c['drv']}（{c['gate']:,.0f}）" for c in gpos) if gpos else "無"
     YS = range(2023, 2033)
@@ -1011,6 +1022,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 韓國交易所上市；報表與股價皆為韓元（K-IFRS 合併；金額十億韓元）。本 README 的數字由 `build_hyundai_motor.py` 從重算後的成品讀出產生，不手寫。本模型適用《高不確定性預估工作原則》（`docs/plan/高不確定性預估工作原則.md`）。
 
 **大型集團（先看這裡）：** {RD['A9'].value.replace('實體 AI 比重（大型集團）：', '')}
+
+**v0.1.1 修正（估值橋口徑）：** v0.1 以同業前瞻 P/E（股權倍數）乘本業稅後營業利益當作本業價值，又另加本業淨現金 {f0(inv('nc_ind'))} 十億韓元，淨現金被重複計入（P/E 已含同業的淨現金效果）。v0.1.1 改用 EV／稅後營業利益（得本業企業價值，再加淨現金），同業縮為可同口徑重算 EV 的摩比斯、電裝 2 家；豐田、GM、福特（P/E 含自家汽車金融）移為對照列。次佳做法對照：保留 P/E、刪掉本業淨現金時，加權目標價 {f0(sens['alt']['tp'])} 韓元（{pc(sens['alt']['up'])}，{sens['alt']['rt']}）。
 
 **先看：評等翻轉與口徑** (a) 優先股若按市場比價（約 {PREF_LO:.2f}）分配股權價值，加權目標價 {f0(cPk['tp'])} 韓元、評等 {cPk['rt']}（基準 {base_rt}）。(b) 本業 WACC＝ke：車輛＋其他分部為淨現金（Assumed），合併報表的借款幾乎都屬金融子公司、由其放款資產支應，故本業不計負債權重；WACC 只影響實體 AI 分部與 DCF 對照，分部加總主要用倍數。(c) 收支關卡：模型 FY2026 車輛＋其他 FCFF {fy26_fcff:,.0f} 十億韓元，公司金融以外自由現金流指引中點 −500（Recon 頁）；差異來自口徑——模型 FCFF 未扣利息、稅款時點、策略投資與子公司間資金往來，且資本支出、折舊為 Assumed（現金流量表未取得）。收支關卡另加起亞股利收入（持股 × 每股 {f0(inv('kia_dps'))} 韓元），金融子公司上繳股利未找到、未計。
 
@@ -1027,9 +1040,9 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 
 {RD['A8'].value}
 
-**讀法：** 現價 {f0(px)} 韓元為模型情境 B FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍；加權目標價隱含 FY2027 本益比 {g(f"B{VR['pe']}"):.1f} 倍。結論主要建立在 Assumed 的本業營業利益率、Assumed 的車輛＋其他淨現金，以及 5 家年度口徑混合的本業同業倍數上；實體 AI（情境 B 占股權價值 {g(f"B{VR['paish']}")*100:.1f}%）不是承重項。
+**讀法：** 現價 {f0(px)} 韓元為模型情境 B FY2026 EPS 的 {g(f"B{VR['pe0']}"):.1f} 倍、FY2027 EPS 的 {g(f"B{VR['pe1']}"):.1f} 倍；加權目標價隱含 FY2027 本益比 {g(f"B{VR['pe']}"):.1f} 倍。結論主要建立在 Assumed 的本業營業利益率、Assumed 的車輛＋其他淨現金，以及只有 2 家、區間寬的本業同業 EV／稅後營業利益上；實體 AI（情境 B 占股權價值 {g(f"B{VR['paish']}")*100:.1f}%）不是承重項。
 
-**證據邊界：** (1) 本業營業利益率 FY2027 {inv('indm27_B')*100:.1f}% 取 {inv('indm27_C')*100:.1f}%／{inv('indm27_A')*100:.1f}% 時加權目標價 {f0(cIl['tp'])}（{cIl['rt']}）／{f0(cIh['tp'])}（{cIh['rt']}）。(2) 本業同業倍數取 5 家最低／最高時 {f0(cPl['tp'])}（{cPl['rt']}）／{f0(cPh['tp'])}（{cPh['rt']}）。(3) 車輛＋其他淨現金取 10／20 兆時 {f0(cNl['tp'])}（{cNl['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(4) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(5) **WACC 9% 時**（本業 DCF 對照與實體 AI 折現率同步下調）加權目標價 {f0(cw9['tp'])} 韓元，評等 {cw9['rt']}（分部加總以倍數為主，WACC 只影響實體 AI 分部）。全部 {len(sens['cases'])} 個敏感度案例中，評等與基準（{base_rt}）不同者 {len(diff)} 個：{difft}。(6) 收支關卡（情境 B {sens['base']['gate']:,.0f} 十億韓元）在單一輸入取低／高時正負號與基準不同（判定翻轉）的案例：{gflip}；本業利益率 FY2028 起、資本支出、折舊、股利支付率只影響收支關卡與 DCF 對照，不影響分部加總目標價（分部加總只用 FY2027 盈餘）。
+**證據邊界：** (1) 本業營業利益率 FY2027 {inv('indm27_B')*100:.1f}% 取 {inv('indm27_C')*100:.1f}%／{inv('indm27_A')*100:.1f}% 時加權目標價 {f0(cIl['tp'])}（{cIl['rt']}）／{f0(cIh['tp'])}（{cIh['rt']}）。(2) 本業同業 EV／稅後營業利益取 2 家最低（摩比斯）／最高（電裝）時 {f0(cPl['tp'])}（{cPl['rt']}）／{f0(cPh['tp'])}（{cPh['rt']}）。(3) 車輛＋其他淨現金取 10／20 兆時 {f0(cNl['tp'])}（{cNl['rt']}）／{f0(cNh['tp'])}（{cNh['rt']}）。(4) 只看情境 C：{f0(cC['tp'])} 韓元（{pc(cC['tp']/px-1)}，{cC['rt']}）；只看情境 A：{f0(cA['tp'])} 韓元（{pc(cA['tp']/px-1)}，{cA['rt']}）。(5) **WACC 9% 時**（本業 DCF 對照與實體 AI 折現率同步下調）加權目標價 {f0(cw9['tp'])} 韓元，評等 {cw9['rt']}（分部加總以倍數為主，WACC 只影響實體 AI 分部）。全部 {len(sens['cases'])} 個敏感度案例中，評等與基準（{base_rt}）不同者 {len(diff)} 個：{difft}。(6) 收支關卡（情境 B {sens['base']['gate']:,.0f} 十億韓元）在單一輸入取低／高時正負號與基準不同（判定翻轉）的案例：{gflip}；本業利益率 FY2028 起、資本支出、折舊、股利支付率只影響收支關卡與 DCF 對照，不影響分部加總目標價（分部加總只用 FY2027 盈餘）。
 
 ## 估值：分部加總（評價日 2026-12-31；十億韓元，每股為韓元）
 | 情境 | 本業（車輛＋其他） | 金融 | 關聯企業持股 | 實體 AI（BD＋Motional） | 股權價值 | 每股價值 | DCF 對照（不進加權） | 收支關卡（FY2026–30，十億韓元） |
@@ -1043,7 +1056,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 |---|---|---|---|---|
 {segt}
 
-- 本業倍數：同業 5 家前瞻 P/E——現代摩比斯 {inv('pe_mob'):.2f} 倍（現價 323,000 ÷ 摩比斯模型 `physical_ai/hyundai_mobis/README.md` 情境 B FY2027 EPS 41,131 韓元）、電裝 {inv('pe_den'):.2f} 倍（資料商 NTM，沿用耐世特模型 In 頁所引值換算到 2026-11-20）、豐田 {inv('pe_toy'):.2f} 倍（FY2027＝2027-03 決算，資料商平均 EPS 311.58 日圓，2026-05 舊共識）、GM {inv('pe_gm'):.2f} 倍、福特 {inv('pe_ford'):.2f} 倍（兩家只取得 FY2026 調整後 EPS，FY2027 未取得）；豐田、GM、福特報價取自 `physical_ai/data/closes3_20261109_20261120.csv`（2026-11-20 收盤）。中位數 {inv('pe_med'):.2f} 倍 × 相對倍數係數 {inv('rel_k'):.2f}（統一口徑：缺同期歷史倍數）；情境 A／B／C 用 5 家的高／中／低。**Comparable 取用年度：FY2027**（GM、福特例外，為 FY2026）。本田、Stellantis、福斯報價日未取得；比亞迪、理想、小鵬、Tesla 商業模式不同或虧損，不納入。
+- 本業倍數（v0.1.1 起）：EV／稅後營業利益，同業只用 repo 內有模型、可同口徑重算 EV 的 2 家——現代摩比斯 {inv('ev_mob'):.2f} 倍（EV＝市值 − 淨現金＋少數股東權益 − 現代汽車持股 × 70%；持股不打折時 3.04 倍）、電裝 {inv('ev_den'):.2f} 倍（EV＝市值 − 淨現金與投資），分母皆為各自模型情境 B FY2027 營業利益 ×(1 − 稅率)；中位數 {inv('evx_med'):.2f} 倍 × 相對倍數係數 {inv('rel_k'):.2f}；情境 A／B／C 取 {inv('peauto_A'):.2f}／{inv('peauto_B'):.2f}／{inv('peauto_C'):.2f}。證據薄（Derived、2 家、區間寬）。前瞻 P/E 只作對照：摩比斯 {inv('pe_mob'):.2f}、電裝 {inv('pe_den'):.2f}、豐田 {inv('pe_toy'):.2f}、GM {inv('pe_gm'):.2f}、福特 {inv('pe_ford'):.2f} 倍（豐田、GM、福特含自家汽車金融，報價取自 `physical_ai/data/closes3_20261109_20261120.csv`），中位數 {inv('pe_med'):.2f} 倍，不進模型。**取用年度：FY2027。**
 - 金融分部：P/E 8.0／6.5／5.0 倍（Assumed；車廠金融子公司同業報價日未取得）。起亞持股：{inv('kia_sh'):.1f} 百萬股 × {f0(inv('kia_px'))} 韓元（closes3 檔 2026-11-20 收盤）×(1 − 控股折價 {inv('hold_disc')*100:.0f}%)，三情境同值；起亞以外的關聯企業未計入。實體 AI：DCF 頁第一部分（本業 WACC＋加碼 {inv('pai_prem')*100:.0f} 個百分點）× 現代汽車持股（BD {inv('bd_own')*100:.0f}%、Motional {inv('mot_own')*100:.0f}%，Assumed）×(1 − 控股折價)。少數股東權益以帳面 {inv('mi_v'):,.0f} 扣除。
 - 目標價不再推到 12 個月後：本業、金融、關聯企業都用 FY2027 盈餘，實體 AI 為評價日價值（偏保守）。DCF 對照＝本業 FCFF DCF（WACC／ke／實體 AI 折現率／g＝{g(f"B{VR['wk']}")}）＋其他分部，推到 12 個月後扣每股股利 {f0(inv('dps_tgt'))} 韓元。
 
@@ -1079,7 +1092,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 | 驅動 | 公開可觀察指標 |
 |---|---|
 | 車輛＋其他營業利益率（indm27、indm28） | 每季合併營業利益扣金融分部；美國關稅與匯率效果 |
-| 本業同業倍數（pe_med，5 家） | 5 家前瞻本益比；取得 GM、福特的 FY2027 EPS 後重算 |
+| 本業同業 EV／稅後營業利益（evx_med，2 家） | 摩比斯、電裝的市值、淨現金與 FY2027 營業利益；補整車廠（拆汽車金融後）的 EV 倍數 |
 | 車輛＋其他淨現金（nc_ind） | 公司 IR 投影片「自動車部門淨現金」 |
 | 權益法損益（eqi） | 起亞季度淨利 × 持股比例 |
 | 金融 P/E（pefin） | 車廠金融子公司與消費金融同業倍數 |
@@ -1118,7 +1131,8 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, results, scan, gate_txt):
 - `html.json`＋`gen_html_json.py`：HTML 展示層設定（tools/company_html，layout v1.3）；`dist/{NAME[:-5]}.html`。
 
 ## 版本紀錄
-- v0.1（2026-12-07）：初版；現價 {f0(px)} 韓元（2026-11-20 收盤）；分部加總加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {base_rt}、投資建議 {g(f"B{VR['rec']}")}。
+- v0.1.1（2026-12-07）：估值橋口徑修正——本業倍數由前瞻 P/E 改為 EV／稅後營業利益（摩比斯、電裝 2 家），保留本業淨現金加回；加權目標價 290,658 → {f0(tp)} 韓元、上檔 +14.0% → {pc(up)}、估值評等 中立 → {base_rt}、投資建議 中立 → {g(f"B{VR['rec']}")}。舊版成品移至 `dist/_待刪除/`。
+- v0.1（2026-12-07）：初版（經獨立核對修正起亞持股市值、收支關卡加起亞股利、同業 5 家 P/E 後）：加權目標價 290,658 韓元、上檔 +14.0%、估值評等 中立、投資建議 中立。本列以下為 v0.1 當時自動產生的值：現價 {f0(px)} 韓元（2026-11-20 收盤）；分部加總加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {base_rt}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)
 
