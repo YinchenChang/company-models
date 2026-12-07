@@ -102,6 +102,7 @@ inp("ni_oi", "淨利 ÷ 營業利益（稅、非營業、少數股權）", "x", 
 inp("sh_g", "股數年變動（2031 年到期 CB 轉換）", "%", 0.00, 0.00, 0.03, "Assumed", "CB 轉換價 ¥2,243.1（分割後；" + STD + "），遠低於現價", "CB 2026-09-30 餘額 56.036（中間期決算短信 p.5）；FY2025 稀釋 EPS 比基本低 5.8%（214.91 ÷ 228.16）")
 inp("fx", "匯率（美元換算用）", "¥／US$", None, 152, None, "Interested-party", SUPQ1 + "：FY2026 前提 ¥152", "—")
 
+UB28 = f"CY2028 顆數 ×{TS['um28_B'][0]:.2f}、CY2029 ×{TS['um29_B'][0]:.2f}"   # v0.5.9（Gemini G-A01 第 09 批第三類）：情境 B 說明文字改讀 Siliconomics 基準係數（原寫死 ×0.8／0.85）
 TQ2 = "公司：2027 年 3 月期第 2 四半期（中間期）決算短信〔日本基準〕（2026-10-29；TDnet 140120261028557691）"
 sec("E. FY2026 錨點（公司 2026-10-29 中間決算再上修後預測；部門預測未揭露者沿用 08-04 值）")
 inp("f_rev", "FY2026 營收預測", "¥B", None, 565.0, None, "Verified", TQ2 + " p.1「３．2027年３月期の連結業績予想」：売上高 565,000 百萬日圓（+35.8%；10-29 修正）", "v0.5.9 前為 08-04 預測 550.0（" + LIMO + "）；Gemini G-A01 第 09 批 A01-ibiden-01")
@@ -167,7 +168,7 @@ V2 = {'name': 'Ibiden',
                 '與十年平均的中點、C＝十年平均；十年平均淨利率未找到，依工作單以 FY2029 × 0.8 替代，Assumed；PL 延伸表灰底）。(2) Val 第 0 節目標價＝DCF 與 Comparable 加權（tp_w_dcf＝0.5）；v0.1.1 的「0. 目標價與上檔空間」改名「舊法：規則值情境加權（參考）」保留，不再是目標價。(3) Sens '
                 '新增目標價參數（tp_r ±1pt、tp_g ±1pt、tp_w_dcf 0.4／0.8）。(4) Recon 新增目標價對帳。(5) 現價更新為 2026-10-23 收盤 ¥8,512（markets/invest_map/data/prices.csv：株探、松井證券兩來源）；前瞻 P/E 隱含 EPS 改以原取得價格 9,764 計（In 頁 '
                 'cons_feps），數值不變。 新增內容一律放在各頁既有內容之後，FY2025–FY2029 既有數值不變。',
-                '情境對應：A＝順利（原始顆數）、B＝平平（CY2028 顆數 ×0.8、CY2029 ×0.85）、C＝不如預期（CY2028–29 ×0.6），即原本的三個顆數情境。三情境在 FY2028 前完全相同（只差顆數係數，從 CY2028 起），DCF 三情境仍照算，差異來自 FY2028 之後（含 FY2030 起的收斂法）。',
+                '情境對應：A＝順利（原始顆數）、B＝平平（' + UB28 + '）、C＝不如預期（CY2028–29 ×0.6），即原本的三個顆數情境。三情境在 FY2028 前完全相同（只差顆數係數，從 CY2028 起），DCF 三情境仍照算，差異來自 FY2028 之後（含 FY2030 起的收斂法）。',
                 '先驗：v0.1 的 Andy 合理 P/E 25x 對照（Val 第 4 節）保留不動，不進目標價；本版未新增先驗。']}
 sec("J. 目標價（DCF 與 Comparable 加權）與收斂法參數（v0.2 新增；黃底＝Assumed，Andy 可改）")
 inp("tp_g", "PL 延伸期營收年增的收斂基準（情境 B 的 FY2032 營收年增；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）", "%", None, 0.04, None, "Assumed", "Andy 可改（工作單預設 4%）", "v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）")
@@ -372,7 +373,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — Ibiden 損益（¥B；EPS 日圓）。FY2025A 實績、FY2026 錨點（公司上修後預測），FY2027 起為模型。FY(t)＝t/4–(t+1)/3，對照 CY(t) 顆數。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數從 CY2028 開始）"
 PB = {}; r0 = 60
-SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85", "C": "情境 C：CY2028–29 顆數 ×0.6"}
+SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）", "B": "情境 B：" + UB28, "C": "情境 C：CY2028–29 顆數 ×0.6"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -506,7 +507,7 @@ for nm, setting, ov in cases:
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
-put_case(nn, "顆數情境 B", "CY2028 ×0.8、CY2029 ×0.85", PB["B"], "PL!")
+put_case(nn, "顆數情境 B", UB28 + "（讀 Siliconomics 基準係數）", PB["B"], "PL!")
 put_case(nn + 1, "顆數情境 C", "CY2028–29 ×0.6", PB["C"], "PL!")
 assert nn + 3 < 40
 SENS_LAST = nn + 1
@@ -909,7 +910,7 @@ def wta_sens():
     SE.cell(t0, 1, "Wattonomics 錨定（三層校準原則）").font = BOLD
     for c in range(1, 13): SE.cell(t0 + 1, c, SE.cell(3, c).value).font = BOLD
     put_case(t0 + 2, "基準（情境 A；同第 4 列）", "PL 區塊 A", PB["A"], "PL!")
-    put_case(t0 + 3, "顆數情境 B（本案例的底）", "CY2028 ×0.8、CY2029 ×0.85", PB["B"], "PL!")
+    put_case(t0 + 3, "顆數情境 B（本案例的底）", UB28 + "（讀 Siliconomics 基準係數）", PB["B"], "PL!")
     put_case(t0 + 4, "Wattonomics 錨定", "情境 B；FY2027 起 NVIDIA 與非 NVIDIA 顆數 × wta_27／wta_28／wta_29（FY(t) 對照 CY(t) 顆數）", RW, "")
     SE.cell(t0 + 5, 1, "差異%：Wattonomics 錨定 ÷ 基準 − 1"); SE.cell(t0 + 6, 1, "差異%：Wattonomics 錨定 ÷ 情境 B − 1")
     for c in "CDEFHIJK":
