@@ -1,0 +1,38 @@
+{
+ "company": "百度 Baidu",
+ "ticker": "BIDU",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Baidu General Business（原 Baidu Core）",
+   "label": "百度通用業務營收",
+   "period": "FY2025",
+   "value": 102485,
+   "unit": "RMB m",
+   "source": "公司新聞稿：2025 年第四季及全年財務報告（2026-02）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-fourth-quarter-and-fiscal-year-2025-results"
+  },
+  {
+   "name": "iQIYI",
+   "label": "愛奇藝營收",
+   "period": "FY2025",
+   "value": 27290,
+   "unit": "RMB m",
+   "source": "公司新聞稿：2025 年第四季及全年財務報告（2026-02）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-fourth-quarter-and-fiscal-year-2025-results"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "Baidu General Business（原 Baidu Core）",
+   "labels": [
+    "線上行銷營收",
+    "其他：AI 雲與其他（不含 Apollo Go）",
+    "其他：Apollo Go（命題模組）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：通用業務子列合計 − 通用業務（應為 0）"
+ ],
+ "note": "分部間沖銷另列（官方分部表亦有沖銷）。子列在 FY2024（只有線上行銷與非線上行銷兩列）與預測期（FY2026 起）；FY2023、FY2025 全年子列未取得。Apollo Go 為其他營收之下的命題子列（推算，未揭露）"
+}

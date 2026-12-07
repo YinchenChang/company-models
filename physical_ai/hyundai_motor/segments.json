@@ -1,0 +1,36 @@
+{
+ "company": "hyundai_motor",
+ "ticker": "005380.KS",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "Vehicle",
+   "label": "車輛分部營收",
+   "period": "2026 年第一季",
+   "value": 34538.8,
+   "unit": "十億韓元",
+   "source": "IB토마토（newstomato）〔2026-04-28〕2026 年第一季分部：車輛營收 34 兆 5,388 億、金融營收 8 兆 9,910 億、金融營業利益 5,790 億韓元 https://newstomato.com/ReadNews.aspx?no=1299074"
+  },
+  {
+   "name": "Finance",
+   "label": "金融分部營收",
+   "period": "2026 年第一季",
+   "value": 8991.0,
+   "unit": "十億韓元",
+   "source": "IB토마토（newstomato）〔2026-04-28〕2026 年第一季分部：車輛營收 34 兆 5,388 億、金融營收 8 兆 9,910 億、金融營業利益 5,790 億韓元 https://newstomato.com/ReadNews.aspx?no=1299074"
+  },
+  {
+   "name": "Others",
+   "label": "其他分部營收",
+   "period": "2026 年第一季",
+   "value": 2409.1,
+   "unit": "十億韓元",
+   "source": "合併營收（stockanalysis.com Hyundai Motor 季度損益表（2026 年第一至第三季；頁面 2026-12-05 版）https://stockanalysis.com/quote/krx/005380/financials/income-statement/?p=quarterly）減車輛、金融（IB토마토（newstomato）〔2026-04-28〕2026 年第一季分部：車輛營收 34 兆 5,388 億、金融營收 8 兆 9,910 億、金融營業利益 5,790 億韓元 https://newstomato.com/ReadNews.aspx?no=1299074）；Derived"
+  }
+ ],
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）"
+ ],
+ "note": "官方報告分部為車輛、金融、其他三類。本輪只取得 2026 年第一季的車輛與金融營收（其他為殘差）；FY2023–25 分部營收未取得（PL 與 Q 頁標「未取得」）。FY2026 起各分部＝全年合併營收 × 第一季占比，之後依分部成長率推估，三分部合計等於合併營收。實體 AI（Boston Dynamics、Motional）不是官方分部，也未確認是否併入合併報表，以持股價值另計於 Val 頁分部加總，不列為命題子列。"
+}

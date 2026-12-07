@@ -1,0 +1,70 @@
+{
+ "company": "denso",
+ "ticker": "6902.T",
+ "model_sheet": "Q",
+ "official_segments": [
+  {
+   "name": "日本",
+   "label": "日本 外部顧客營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 3087.881,
+   "unit": "¥B",
+   "source": "公司 有価証券報告書 第103期（2025-04-01～2026-03-31；2026-06-11 提出；EDINET S100Y9T1）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T1.pdf"
+  },
+  {
+   "name": "北米",
+   "label": "北米 外部顧客營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 2012.358,
+   "unit": "¥B",
+   "source": "公司 有価証券報告書 第103期（2025-04-01～2026-03-31；2026-06-11 提出；EDINET S100Y9T1）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T1.pdf"
+  },
+  {
+   "name": "欧州",
+   "label": "欧州 外部顧客營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 691.545,
+   "unit": "¥B",
+   "source": "公司 有価証券報告書 第103期（2025-04-01～2026-03-31；2026-06-11 提出；EDINET S100Y9T1）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T1.pdf"
+  },
+  {
+   "name": "アジア",
+   "label": "アジア 外部顧客營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 1622.176,
+   "unit": "¥B",
+   "source": "公司 有価証券報告書 第103期（2025-04-01～2026-03-31；2026-06-11 提出；EDINET S100Y9T1）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T1.pdf"
+  },
+  {
+   "name": "その他",
+   "label": "その他 外部顧客營收",
+   "period": "FY2025（2026年3月期）實績",
+   "value": 126.015,
+   "unit": "¥B",
+   "source": "公司 有価証券報告書 第103期（2025-04-01～2026-03-31；2026-06-11 提出；EDINET S100Y9T1）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y9T1.pdf"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "モビリティエレクトロニクス（製品別）",
+   "labels": [
+    "子列：ADAS（モビリティエレクトロニクス之下；公司說明值）",
+    "子列：その他モビリティエレクトロニクス"
+   ]
+  },
+  {
+   "parent": "非車載事業分野（製品別）",
+   "labels": [
+    "子列：FA（工場自動化；非車載之下；公司說明值）",
+    "子列：その他非車載（農業等）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：製品別合計 − 合併營收（應為 0）",
+  "檢查：モビリティエレクトロニクス子列合計 − 製品別（應為 0）",
+  "檢查：非車載子列合計 − 製品別（應為 0）"
+ ],
+ "note": "官方報告分部為地區別五個（日本、北米、欧州、アジア、その他；依銷售主體所在地）＋消去，只作 FY2025 實績對帳；預測以公司固定揭露的七個製品別（事業別）營收建模，ADAS（モビリティエレクトロニクス之下）與 FA（非車載之下）為命題子列，起點為公司說明值（Interested-party）。PL 頁三情境另有三條核對列。"
+}
