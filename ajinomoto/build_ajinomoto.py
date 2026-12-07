@@ -469,12 +469,13 @@ def engine(ws, r0, title, **over):
     R["end"] = r
     return R
 
+UB28 = f"CY2028 顆數 ×{TS['um28_B'][0]:.2f}、CY2029 ×{TS['um29_B'][0]:.2f}（讀 tsmc 成品＝Siliconomics 基準係數）"   # v0.3.9（Gemini G-A01 第 09 批第三類）：原寫死 ×0.8／0.85
 # ---------------- PL ----------------
 PL = wb.create_sheet("PL")
 PL["A1"] = ("PL — 味之素損益（¥B；EPS 日圓；IFRS 事業利益口徑）。FY2025A 實績、FY2026 錨點（公司上修後預測；三情境相同），FY2027 起為模型。FY(t)＝t/4–(t+1)/3，對照 CY(t) 顆數。"
             "三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026–FY2027 三情境相同（顆數係數與情境價格乘數從 CY2028＝FY2028 開始）")
 PB = {}; r0 = 70
-SCN_T = {"A": "情境 A（順利）：顆數係數 1.0；ABF 價格乘數 1.0", "B": "情境 B（平平）：CY2028 顆數 ×0.8、CY2029 ×0.85；ABF 價格乘數 0.95", "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6；ABF 價格乘數 0.88"}
+SCN_T = {"A": "情境 A（順利）：顆數係數 1.0；ABF 價格乘數 1.0", "B": "情境 B（平平）：" + UB28 + "；ABF 價格乘數 0.95", "C": "情境 C（不如預期）：CY2028–29 顆數 ×0.6；ABF 價格乘數 0.88"}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
@@ -642,7 +643,7 @@ V["B51"] = ("DCF（v0.3 標準版）：無槓桿自由現金流 FCFF＝NOPAT（�
             "終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 日本 10 年期公債殖利率)、RONIC＝WACC；β＝自算 JP 食品與 JP 電子材料產業無槓桿 β 依 FY2026 事業利益占比加權、Blume 調整後重新加槓桿，ERP 5%＋日本 CRP；EV 加淨現金與投資、減少數股權 ÷ 股數，以 ke 推到 12 個月後並扣期間股利（DCF 頁、tools/fcff_dcf.py）。"
             "Comparable：龜甲萬、日清食品、明治、Kewpie、McCormick、Nestlé 前瞻 P/E 中位數（食品同業，不含 A 股）× 2027-11～2028-10 的 EPS（5/12 × FY2027＋7/12 × FY2028）。"
             "偏誤：食品同業倍數未反映 ABF 的獨占與成長（Comparable 偏低）；食品 β 低使 WACC 約 7%、終值占 DCF 企業價值約七成，DCF 對 WACC 與永續成長率敏感（Sens 頁）。"
-            "情境對應：A＝順利（原始顆數）、B＝平平（顆數 ×0.8／0.85）、C＝不如預期（顆數 ×0.6），ABF 價格乘數 1.0／0.95／0.88")
+            "情境對應：A＝順利（原始顆數）、B＝平平（" + UB28 + "）、C＝不如預期（顆數 ×0.6），ABF 價格乘數 1.0／0.95／0.88")
 for r_ in (T["dcftp"], 36, 40):
     V[f"B{r_}"].fill = KEY
 V.cell(O, 1, "1. 價格與市場隱含倍數").font = BOLD
@@ -790,7 +791,7 @@ for nm, setting, ov in cases:
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
-put_case(nn, "情境 B", "CY2028 顆數 ×0.8、CY2029 ×0.85；ABF 價格 ×0.95", PB["B"], "PL!")
+put_case(nn, "情境 B", "" + UB28 + "；ABF 價格 ×0.95", PB["B"], "PL!")
 put_case(nn + 1, "情境 C", "CY2028–29 顆數 ×0.6；ABF 價格 ×0.88", PB["C"], "PL!")
 SENS_LAST = nn + 1
 SE.cell(nn + 3, 1, "讀法：FY2027 起需求量高於可出貨量上限，AI 占比、面積層數與顆數假設的變動大多被產能上限吸收；EPS 對 ABF 價格與產能上限最敏感，其次是調味料・食品利益率（本業事業利益約三分之二）。情境 B、C 的差異從 FY2028 起。")
@@ -936,7 +937,7 @@ def wta_sens():
     SE.cell(t0, 1, "Wattonomics 錨定（三層校準原則）").font = BOLD
     for c in range(1, 10 + 1): SE.cell(t0 + 1, c, SE.cell(3, c).value).font = BOLD
     put_case(t0 + 2, "基準（情境 A；同第 4 列）", "PL 區塊 A", PB["A"], "PL!")
-    put_case(t0 + 3, "情境 B（本案例的底）", "CY2028 顆數 ×0.8、CY2029 ×0.85；ABF 價格 ×0.95", PB["B"], "PL!")
+    put_case(t0 + 3, "情境 B（本案例的底）", "" + UB28 + "；ABF 價格 ×0.95", PB["B"], "PL!")
     put_case(t0 + 4, "Wattonomics 錨定", "情境 B；FY2027 起 NVIDIA 與非 NVIDIA 顆數 × wta_27／wta_28／wta_29（FY(t) 對照 CY(t) 顆數）", RW, "")
     SE.cell(t0 + 5, 1, "差異%：Wattonomics 錨定 ÷ 基準 − 1"); SE.cell(t0 + 6, 1, "差異%：Wattonomics 錨定 ÷ 情境 B − 1")
     for c in "CDEGHI":
@@ -1139,6 +1140,9 @@ def _aji_mi(wb, log, done):
 
 
 px1120_post.apply(wb, dict(ver="v0.3.8", prev="v0.3.7", px="2802.T", fpe=None, peers=False, d0="2026-11-13", extra=[_aji_peers20, _aji_mi]))
+# v0.3.9（2026-12-07，Gemini G-A01 第 09 批第三類）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-07", note='情境 B 說明文字（PL 頁情境 B 標題、Sens 頁情境 B 列、README 情境對應）原寫死顆數 ×0.8／0.85，改讀 tsmc 成品的 Siliconomics 基準係數（0.69／0.61；Gemini G-A01 第 09 批第三類）；上游 Ibiden v0.5.9 重建（來源檔名；本模型讀其 Units 頁數值）', short='情境 B 係數文字改讀現行值；上游 Ibiden v0.5.9（Gemini G-A01 第 09 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "ajinomoto")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AJI_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
