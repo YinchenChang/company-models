@@ -1,14 +1,14 @@
 ticker,close,currency,date,source,sources_count
 CRWV,47.939999,USD,2026-12-04,Yahoo Finance 日線收盤（CRWV；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 NBIS,101.650002,USD,2026-12-04,Yahoo Finance 日線收盤（NBIS；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-WYFI,6.35,USD,2026-11-20,Yahoo Finance 日線收盤（WYFI；2026-11-21 擷取，GitHub Actions yfinance，closes_20261109_20261120.csv）,1
+WYFI,10.03,USD,2026-12-04,Yahoo Finance 日線收盤（WYFI；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 ORCL,97.519997,USD,2026-12-04,Yahoo Finance 日線收盤（ORCL；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 MSFT,450.0,USD,2026-12-04,Yahoo Finance 日線收盤（MSFT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 AMZN,254.520004,USD,2026-12-04,Yahoo Finance 日線收盤（AMZN；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 GOOGL,285.390015,USD,2026-12-04,Yahoo Finance 日線收盤（GOOGL；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 META,625.700012,USD,2026-12-04,Yahoo Finance 日線收盤（META；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 SPCX,132.009995,USD,2026-12-04,Yahoo Finance 日線收盤（SPCX；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-00100,102.400002,HKD,2026-11-20,Yahoo Finance 日線收盤（0100.HK；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+00100,155.399994,HKD,2026-12-04,Yahoo Finance 日線收盤（0100.HK；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 02513,362.600006,HKD,2026-12-04,Yahoo Finance 日線收盤（2513.HK；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 NVDA,138.809998,USD,2026-12-04,Yahoo Finance 日線收盤（NVDA；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 AVGO,317.179993,USD,2026-12-04,Yahoo Finance 日線收盤（AVGO；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
@@ -35,16 +35,16 @@ CRDO,102.25,USD,2026-12-04,Yahoo Finance 日線收盤（CRDO；每週換價，Gi
 ALAB,201.429993,USD,2026-12-04,Yahoo Finance 日線收盤（ALAB；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 2449,201.0,TWD,2026-12-04,Yahoo Finance 日線收盤（2449.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 AMKR,33.310001,USD,2026-12-04,Yahoo Finance 日線收盤（AMKR；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-2383,2810,TWD,2026-11-20,Yahoo Finance 日線收盤（2383.TW；2026-11-21 擷取，GitHub Actions yfinance，closes_20261109_20261120.csv）,1
-3037,537,TWD,2026-11-20,Yahoo Finance 日線收盤（3037.TW；2026-11-21 擷取，GitHub Actions yfinance，closes_20261109_20261120.csv）,1
+2383,4470.0,TWD,2026-12-04,Yahoo Finance 日線收盤（2383.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+3037,788.0,TWD,2026-12-04,Yahoo Finance 日線收盤（3037.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 8046,750.0,TWD,2026-12-04,Yahoo Finance 日線收盤（8046.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 2368,868.0,TWD,2026-12-04,Yahoo Finance 日線收盤（2368.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-ASML,1263.800049,EUR,2026-12-03,Yahoo Finance 日線收盤（ASML.AS；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+ASML,1235.0,EUR,2026-12-04,Yahoo Finance 日線收盤（ASML.AS；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 AMAT,321.600006,USD,2026-12-04,Yahoo Finance 日線收盤（AMAT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 LRCX,196.5,USD,2026-12-04,Yahoo Finance 日線收盤（LRCX；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 KLAC,145.649994,USD,2026-12-04,Yahoo Finance 日線收盤（KLAC；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 TER,235.600006,USD,2026-12-04,Yahoo Finance 日線收盤（TER；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-BESI,146.649994,EUR,2026-12-03,Yahoo Finance 日線收盤（BESI.AS；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+BESI,142.449997,EUR,2026-12-04,Yahoo Finance 日線收盤（BESI.AS；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 2317,223.0,TWD,2026-12-04,Yahoo Finance 日線收盤（2317.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 3231,164.0,TWD,2026-12-04,Yahoo Finance 日線收盤（3231.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 6669,1550.0,TWD,2026-12-04,Yahoo Finance 日線收盤（6669.TW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
@@ -76,4 +76,4 @@ GFS,38.59,USD,2026-12-04,Yahoo Finance 日線收盤（GFS；每週換價，GitHu
 8035,8536.0,JPY,2026-12-04,Yahoo Finance 日線收盤（8035.T；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 VRT,191.539993,USD,2026-12-04,Yahoo Finance 日線收盤（VRT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
 ABBN,70.519997,CHF,2026-12-04,Yahoo Finance 日線收盤（ABBN.SW；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
-Anthropic,88.910004,USD,2026-11-20,Yahoo Finance 日線收盤（ANT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
+Anthropic,126.0,USD,2026-12-04,Yahoo Finance 日線收盤（ANT；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）,1
