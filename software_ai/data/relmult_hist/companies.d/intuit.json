@@ -1,0 +1,15 @@
+{
+ "ticker": "INTU",
+ "groups": {
+  "all": [
+   "SAP",
+   "CRM",
+   "NOW",
+   "ADBE",
+   "WDAY",
+   "ADSK"
+  ]
+ },
+ "currency": {},
+ "name": "intuit"
+}

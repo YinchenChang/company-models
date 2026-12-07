@@ -1,0 +1,47 @@
+{
+ "company": "midea",
+ "ticker": "000333.SZ",
+ "model_sheet": "Q",
+ "official_segments": [
+  {
+   "name": "智能家居業務",
+   "label": "智能家居業務 營收",
+   "period": "FY2025 實績",
+   "value": 299.927,
+   "unit": "十億元",
+   "source": "美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）"
+  },
+  {
+   "name": "商業及工業解決方案",
+   "label": "商業及工業解決方案 營收",
+   "period": "FY2025 實績",
+   "value": 122.753,
+   "unit": "十億元",
+   "source": "美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）"
+  },
+  {
+   "name": "其他",
+   "label": "其他 營收",
+   "period": "FY2025 實績",
+   "value": 33.772,
+   "unit": "十億元",
+   "source": "美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "商業及工業解決方案",
+   "labels": [
+    "子列：樓宇科技",
+    "子列：機器人與自動化",
+    "子列：工業技術",
+    "子列：其他創新業務"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：商業及工業解決方案子列合計 − 分部（應為 0）"
+ ],
+ "note": "年報「營業收入構成」分產品三項（智能家居業務、商業及工業解決方案、其他）；商業及工業解決方案之下四條子列為 2025 年報新分類（FY2024 重編），機器人與自動化（KUKA）是命題模組。FY2023 新分類的工業技術與其他創新業務未找到（舊分類合計 40.814）。PL 頁三情境另有兩條核對列。"
+}

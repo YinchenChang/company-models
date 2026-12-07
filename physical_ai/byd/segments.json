@@ -1,0 +1,29 @@
+{
+ "company": "比亞迪 BYD",
+ "ticker": "1211.HK",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "汽車、汽車相關產品及其他產品",
+   "label": "汽車、汽車相關產品及其他產品（分部營收）",
+   "period": "FY2025",
+   "value": 648645.636,
+   "unit": "百萬人民幣",
+   "source": "公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF 營業收入構成（分行業）"
+  },
+  {
+   "name": "手機部件、組裝及其他產品",
+   "label": "手機部件、組裝及其他產品（分部營收）",
+   "period": "FY2025",
+   "value": 155236.528,
+   "unit": "百萬人民幣",
+   "source": "公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF 營業收入構成（分行業）"
+  }
+ ],
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（應為 0）",
+  "檢查：銷量 × 每台營收 − 汽車分部（應為 0）"
+ ],
+ "note": "公司年報分兩個業務分部（汽車、汽車相關產品及其他產品；手機部件、組裝及其他產品），另有「其他」82.8 百萬（FY2025）列在差額列。命題模組（國內零售 × 份額＋海外銷量）驅動汽車分部；自駕沒有單獨揭露的營收，不設子列"
+}

@@ -297,6 +297,7 @@ a.chip.m:hover{border-color:var(--ink)}
 ul.lim{margin:0;padding-left:1.2em;display:grid;gap:5px;color:var(--muted)}
 .sv{border-bottom:1px dotted var(--faint);cursor:help}
 .gate{display:block}
+.mast .xlink{margin-top:.4em;font-size:14px}.mast .xlink a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -354,7 +355,6 @@ const TIER = tk => { const m = D.models[tk]; return m && m.status === "ok" ? (m.
 const f1 = x => x == null ? DASH : Number(x).toFixed(1);
 
 /* ---------- header ---------- */
-.mast .xlink{margin-top:.4em;font-size:14px}.mast .xlink a{color:inherit;text-decoration:underline}
 function renderHead() {
   const m = D.meta;
   $("#meta").innerHTML =

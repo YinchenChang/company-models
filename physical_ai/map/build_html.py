@@ -11,9 +11,9 @@ from profiles_md import load_all
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CSS = os.path.join(ROOT, "markets", "invest_map", "template.html")   # 版面樣式沿用 AI 算力地圖（同一套 CSS 變數與元件）
-BUILT = "2026-11-23"
+BUILT = "2026-12-07"
 CLOSE_DATE = "2026-11-20"
-ALIAS = {"TSLA-EV": "TSLA"}   # 同一公司多列：讀同一份模型
+ALIAS = {"TSLA-EV": "TSLA", "300124-M": "300124", "1810-EV": "1810"}   # 同一公司多列：讀同一份模型（v0.7 起含匯川伺服列、小米汽車列）
 PKEY = {"TSLA-EV": "TSLA", "TSLA-RT": "TSLA", "1810-EV": "1810", "300124-M": "300124"}   # 同一公司多列：讀同一份公司檔案
 
 
@@ -22,7 +22,9 @@ MODEL_DIR = {"TSLA": "tesla", "6324": "harmonic_drive", "6268": "nabtesco", "204
              "WAYMO": "waymo", "TSLA-RT": "tesla_robotaxi",
              "MBLY": "mobileye", "9660": "horizon", "PONY": "pony", "9880": "ubtech", "UNITREE": "unitree", "2590": "geekplus", "SYM": "symbotic", "1316": "nexteer", "6481": "thk", "688017": "leaderdrive", "6273": "smc", "6861": "keyence",
              "6383": "daifuku", "003021": "zhaowei", "WRD": "weride", "6471": "nsk", "NOVT": "novanta", "AUTO": "autostore", "KGX": "kion", "300124": "inovance", "601100": "hengli", "RRX": "regal_rexnord", "603501": "omnivision", "2382.HK": "sunny", "603667": "wuzhou", "603728": "moons", "002050": "sanhua", "601689": "tuopu", "002747": "estun", "2498": "robosense", "HSAI": "hesai",
-             "SHA0": "schaeffler", "6594": "nidec", "688322": "orbbec", "002472": "shuanghuan", "9868": "xpeng", "2015": "li_auto", "011070": "lg_innotek", "277810": "rainbow_robotics", "3665": "bizlink", "603596": "bethel", "603662": "keli", "6474": "nachi", "4585": "techman", "454910": "doosan_robotics", "2432": "dobot", "2464": "mirle", "4576": "hiwin_mikro", "1504": "teco", "012330": "hyundai_mobis", "7012": "khi", "006400": "samsung_sdi", "373220": "lges", "OCDO": "ocado", "OUST": "ouster", "3008": "largan", "3406": "gseo", "1536": "hota", "1597": "chieftek", "002896": "zhongda", "603009": "beite", "300580": "bester", "300007": "hanwei"}
+             "SHA0": "schaeffler", "6594": "nidec", "688322": "orbbec", "002472": "shuanghuan", "9868": "xpeng", "2015": "li_auto", "011070": "lg_innotek", "277810": "rainbow_robotics", "3665": "bizlink", "603596": "bethel", "603662": "keli", "6474": "nachi", "4585": "techman", "454910": "doosan_robotics", "2432": "dobot", "2464": "mirle", "4576": "hiwin_mikro", "1504": "teco", "012330": "hyundai_mobis", "7012": "khi", "006400": "samsung_sdi", "373220": "lges", "OCDO": "ocado", "OUST": "ouster", "3008": "largan", "3406": "gseo", "1536": "hota", "1597": "chieftek", "002896": "zhongda", "603009": "beite", "300580": "bester", "300007": "hanwei",
+             # 第五批（2026-12-07）
+             "6758": "sony", "BIDU": "baidu", "1211": "byd", "005380": "hyundai_motor", "300750": "catl", "000333": "midea", "6902": "denso"}
 CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
 
 

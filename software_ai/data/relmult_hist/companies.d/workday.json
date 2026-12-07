@@ -1,0 +1,16 @@
+{
+ "ticker": "WDAY",
+ "groups": {
+  "all": [
+   "CRM",
+   "NOW",
+   "ADBE",
+   "INTU",
+   "SAP",
+   "TEAM",
+   "HUBS"
+  ]
+ },
+ "currency": {},
+ "name": "workday"
+}

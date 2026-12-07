@@ -1,0 +1,54 @@
+{
+ "company": "Workday",
+ "ticker": "WDAY",
+ "model_sheet": "PL",
+ "note": "官方報告分部：單一應報導分部（10-K FY2026 附註：公司只有一個營運分部，主要營運決策者為執行長；10-Q Q3 FY2027 載無單一客戶逾 10% 營收）。官方營收線＝Subscription services（訂閱服務）與 Professional services（專業服務）；地理（Americas／EMEA／APAC）為揭露備註，不是分部，本模型不建模。命題模組（S 原型的員工數計價變體）：訂閱營收＝核心訂閱營收（含客戶員工數因 AI 代理而減少的侵蝕）＋AI 用量營收（Flex Credits 與代理用量：計價任務數 × 每任務單價）。會計年度截止 1 月 31 日。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "Workday 單一分部（合併營收）",
+   "label": "營收",
+   "period": "FY2026",
+   "value": 9552,
+   "unit": "US$M",
+   "source": "Workday Q4／FY2026 新聞稿（8-K 附件 99.1，2026-02-24）與 10-K FY2026（單一應報導分部）；data/facts_workday.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000010/wday-01312026x991.htm",
+   "operatingIncome": 721,
+   "ttm2027q3": 10429,
+   "ttmOperatingIncome": 1153
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "revenue": 9552,
+  "operatingIncome": 721,
+  "ttm2027q3Revenue": 10429,
+  "ttm2027q3OperatingIncome": 1153,
+  "check": "單一分部＝合併；訂閱服務＋專業服務－營收合計：FY2026 差 0；近四季（Q4 FY2026＋9M FY2027）差 0（US$M；9M FY2027 季加總與 9M 合計有 1 的四捨五入差，Hist 頁以 9M 合計為準）"
+ },
+ "sublines": [
+  {
+   "parent": "營收",
+   "labels": [
+    "訂閱",
+    "專業服務與其他"
+   ],
+   "values": {
+    "FY2026": {
+     "訂閱": 8833,
+     "專業服務與其他": 719
+    },
+    "TTM2027Q3": {
+     "訂閱": 9718,
+     "專業服務與其他": 711
+    }
+   },
+   "drivers": {
+    "訂閱": "核心訂閱營收（無侵蝕路徑年增 g_up 減客戶員工數減少侵蝕 repl×seat_sh）＋AI 用量營收（計價任務數 × 每任務單價）",
+    "專業服務與其他": "訂閱營收 × 近四季持平比率（約 7.3%）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：訂閱＋專業服務 − 營收合計"
+ ]
+}

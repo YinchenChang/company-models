@@ -38,6 +38,9 @@ MODELS = [
     ("nec", "6701"), ("samsungsds", "018260"), ("cognizant", "CTSH"),
     ("adobe", "ADBE"), ("servicenow", "NOW"), ("sap", "SAP"), ("recruit", "6098"),
     ("capcom", "9697"), ("thomsonreuters", "TRI"),
+    # 第三批（2026-12-07；工作單 20261207_G16_第三批_個股模型.md）
+    ("nintendo", "7974"), ("nexon", "3659"), ("bandainamco", "7832"),
+    ("workday", "WDAY"), ("atlassian", "TEAM"), ("intuit", "INTU"), ("relx", "RELX"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")
