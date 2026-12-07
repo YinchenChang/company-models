@@ -185,7 +185,7 @@ for _row in FD.in_rows(dict(
         cash=(401.785, "Verified", FR2Q + "：現金及約當現金 401,785", "無短期投資列"),
         inv=(432.586, "Verified", FR2Q + "：投資有價證券 432,586（2026-03-31 為 67,927；戰略投資等權益證券，公允價值）", "帳面價值計入；Sens 測不計；其他金融資產 4,150 未計入"),
         mi=(0, "Verified", FR2Q + "：無非控制權益（權益合計＝歸屬母公司權益 1,145,135）", "—"),
-        dps=("=35.754/(shares/1000)", "Derived", SAJ + "：2026-03 期已付股利 35,754 ÷ 股數 shares（約每股 50 日圓）", "評價日到目標時點之間假設同此水準（Assumed）"),
+        dps=("=42.859/(shares/1000)", "Derived", "v0.7.8 同版修正（規格 3a：最近一次已發放年度現金股利總額 ÷ 評價用股數）：公司 FY2025 決算短信（IFRS，英文版，2026-04；Advantest_FY2025_Tanshin_EN.pdf）p.1「2. Dividends」FY2025：Second quarter end 29.00＋Year end 30.00＝Annual total 59.00 日圓，Total dividend paid (annual) 42,859 百萬日圓 ÷ 股數 shares（約每股 59 日圓）；" + FR2Q.split("；")[0] + "）p.1 同列 FY2025 29.00／30.00／59.00", "原 35,754＝現金流量表 2026-03 期實付股利（含 FY2024 期末 20＋FY2025 中間 29，跨兩年度，規格 3a 不用）；FY2026 中間 49 已宣告但年度未完；評價日到目標時點之間假設同此水準（Assumed）"),
         sh=("=shares/1000", "Derived", "＝In 頁 shares（指引淨利 ÷ 指引 EPS，約 721.9 百萬股）÷ 1000（十億股）", "回購由 FCFF 支應，不另推未來股數"),
         fc_da=(None, "=(26.104/486.507+26.027/779.707+24.33/a25_rev)/3", None, "Derived", SAJ + "：近三年折舊攤銷 ÷ 營收：2024-03 期 26,104／486,507、2025-03 期 26,027／779,707、2026-03 期 24,330／FY2025 營收（Q 頁 a25_rev）", "公司決算短信（第二來源：未逐年核對）"),
         fc_da_ss=("=24.33/a25_rev", "Assumed", "長期穩態＝FY2025（2026-03 期）實績 2.2%（營收規模擴大後折舊占比下降）", "—"),
@@ -1404,6 +1404,6 @@ import px1120_post  # noqa: E402
 print(px1120_post.apply(wb))
 # v0.7.8（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
-print(_vn.apply(wb, prev='v0.7.7', ver='v0.7.8', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-advantest-02、OBS-B08-01、SUG-B08-01）——(1) Val 頁 FY2024（2025-03 期）EPS 226.24 → 218.67：原值為 FY2024 決算短信 p. 2 參考欄的個別（日本基準）EPS，改連結 IFRS 基本 EPS（p. 1），Hist 頁 FY2024 核對差 −7.57 歸零；影響十年 P/E 表 2024 年底 P/E 與分位，不影響目標價；(2) 情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）；(3) 遠期 P/E 標籤的指引 EPS 改讀 g_eps（原寫死 7 月版 911.64）', short='FY2024 EPS 改連結口徑、情境 B 係數文字（Gemini G-A01 第 08 批）'))
+print(_vn.apply(wb, prev='v0.7.7', ver='v0.7.8', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-advantest-02、OBS-B08-01、SUG-B08-01）——(1) Val 頁 FY2024（2025-03 期）EPS 226.24 → 218.67：原值為 FY2024 決算短信 p. 2 參考欄的個別（日本基準）EPS，改連結 IFRS 基本 EPS（p. 1），Hist 頁 FY2024 核對差 −7.57 歸零；影響十年 P/E 表 2024 年底 P/E 與分位，不影響目標價；(2) 情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）；(3) 遠期 P/E 標籤的指引 EPS 改讀 g_eps（原寫死 7 月版 911.64）；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由現金流量表 2026-03 期實付 35,754 百萬日圓（跨兩年度）÷ 股數（約 50 日圓）改為 FY2025 年度股利總額 42,859 百萬日圓（每股 29＋30＝59 日圓；FY2025 決算短信 p.1）÷ 股數（約 59 日圓）。同版修正後以 12 月 4 日收盤計加權目標價 21,300.27 → 21,295.35，中立不變', short='FY2024 EPS 改連結口徑、情境 B 係數文字（Gemini G-A01 第 08 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "advantest")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
