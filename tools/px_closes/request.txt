@@ -1,1 +1,1 @@
-2026-10-20 2026-11-20 markets/invest_map/data/closes_extra_20261120.csv --only PLTR CRWD NET SNOW DDOG
+2026-11-13 2026-12-05 markets/invest_map/data/closes_extra_20261207_new2.csv --only 3702.TW 8996.TW 3036.TW 8112.TW ARW AVT 6805.TW 3324.TW 3017.TW 3653.TW 2308.TW VRT BE ALFA.ST 2383.TW

@@ -1,0 +1,157 @@
+{
+ "folder": "wpg",
+ "own_symbol": "3702.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "建置代理手寫（新模型無 px1120 前後成品可供 make_manifest.py 比對）；格位以 v0.1.0 成品核對；3702.TW 與四家同業尚未在 markets/prices/anchor_20261120.csv（由主串整合時加入）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3702.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "3702.TW",
+   "anchor": 77.5,
+   "anchor_close": 77.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "3702.TW",
+   "anchor": 77.5,
+   "anchor_close": 77.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3702.TW"
+  },
+  {
+   "sheet": "Sources",
+   "cell": "D7",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3702.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E53",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3036.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C53",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3036.TW",
+     "text": "162.5",
+     "anchor_close": 162.5
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D53",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3036.TW",
+     "text": "162.5",
+     "anchor_close": 162.5
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "E54",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8112.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D54",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "8112.TW",
+     "text": "69.599998",
+     "anchor_close": 69.599998
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "E55",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ARW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C55",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ARW",
+     "text": "171.789993",
+     "anchor_close": 171.789993
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D55",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ARW",
+     "text": "171.789993",
+     "anchor_close": 171.789993
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "E56",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C56",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AVT",
+     "text": "73.449997",
+     "anchor_close": 73.449997
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D56",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AVT",
+     "text": "73.449997",
+     "anchor_close": 73.449997
+    }
+   ]
+  }
+ ]
+}
