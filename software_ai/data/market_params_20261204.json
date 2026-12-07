@@ -48,6 +48,14 @@
    "second_source": null,
    "tag": "Interested-party",
    "note": "非官方收盤；單一來源。"
+  },
+  "UK": {
+   "value": 0.0518,
+   "date": "2026-12-04",
+   "source": "Trading Economics 英國 10 年期公債頁（5.1816；敘述句「held steady at 5.18% on December 4, 2026」）https://tradingeconomics.com/united-kingdom/government-bond-yield ，2026-12-07 擷取",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤，單一來源（未取得英格蘭銀行或 DMO 數據）；2026-12-07 為 RELX 新增（工作單 G16；獨立核對 M3）。每週換價沿用前一份，全批更新時換。"
   }
  }
 }

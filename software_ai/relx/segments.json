@@ -1,0 +1,67 @@
+{
+ "company": "RELX",
+ "ticker": "RELX",
+ "fiscal_year_end": "12 月 31 日（曆年制；FY2026＝2026-01-01～2026-12-31；英鎊報表，IFRS）",
+ "model_sheet": "PL",
+ "note": "官方報告分部（2025 年報）：Risk、Scientific, Technical & Medical（Elsevier）、Legal（LexisNexis Legal & Professional）、Exhibitions（RX）；2025 年報起另列 Print & print-related（FY2023–FY2025 重編；Print 原含在 STM 與 Legal 內，公司另揭露於分部表）。Exhibitions 不受 AI 模型替代，單列成長；Print 衰退中，單列成長；兩者與 AI 命題分開。金額 £M。FY2025 分部營收：Risk 3,485；STM 2,714；Legal 1,806；Exhibitions 1,186；Print & print-related 399；合併 9,590。命題子列為模型自建（垂直資訊原型），不是公司揭露。",
+ "official_segments": [
+  {
+   "name": "Risk",
+   "label": "Risk",
+   "period": "FY2025",
+   "value": 3485,
+   "unit": "£M",
+   "source": "RELX 2025 年度業績新聞稿（2026-02-12）與 Key financial data 頁（2023、2024 重編後）",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Scientific, Technical & Medical",
+   "label": "Scientific, Technical & Medical",
+   "period": "FY2025",
+   "value": 2714,
+   "unit": "£M",
+   "source": "RELX 2025 年度業績新聞稿（2026-02-12）與 Key financial data 頁（2023、2024 重編後）",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Legal",
+   "label": "Legal",
+   "period": "FY2025",
+   "value": 1806,
+   "unit": "£M",
+   "source": "RELX 2025 年度業績新聞稿（2026-02-12）與 Key financial data 頁（2023、2024 重編後）",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Exhibitions",
+   "label": "Exhibitions",
+   "period": "FY2025",
+   "value": 1186,
+   "unit": "£M",
+   "source": "RELX 2025 年度業績新聞稿（2026-02-12）與 Key financial data 頁（2023、2024 重編後）",
+   "date": "2026-12-06"
+  },
+  {
+   "name": "Print & print-related",
+   "label": "Print & print-related",
+   "period": "FY2025",
+   "value": 399,
+   "unit": "£M",
+   "source": "RELX 2025 年度業績新聞稿（2026-02-12）與 Key financial data 頁（2023、2024 重編後）",
+   "date": "2026-12-06"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 9590,
+  "unit": "£M",
+  "source": "RELX 2025 年度業績新聞稿（2026-02-12）；Key financial data 頁"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：三分部＋Exhibitions＋Print − 合併營收（三情境）",
+  "檢查：分部合計 − 公司揭露合併營收（FY2024–FY2025）",
+  "檢查：Q 頁半年與年度分部合計 − 合併"
+ ]
+}

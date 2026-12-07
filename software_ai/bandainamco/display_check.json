@@ -1,0 +1,13 @@
+{
+ "_說明": "展示層數字一致性檢查設定（tools/model_governance/check_display.py、version_table.py）",
+ "history_re": "^(v\\d|本版要點)",
+ "items": [],
+ "table_rows": [
+  {"title": "現價", "sheet": "Val", "find": "現價", "col": "B", "fmt": "n2"},
+  {"title": "DCF 目標價", "sheet": "Val", "find": "DCF 目標價（情境加權）", "col": "B", "fmt": "n2"},
+  {"title": "Comparable 目標價", "sheet": "Val", "find": "Comparable 目標價（情境加權）", "col": "B", "fmt": "n2"},
+  {"title": "加權目標價（上檔空間）", "sheet": "Val", "find": "加權目標價（DCF 與", "col": "B", "fmt": "n2", "with": {"sheet": "Val", "find": "加權目標價上檔空間", "col": "B", "fmt": "sp1"}},
+  {"title": "投資建議", "sheet": "Val", "find": "投資建議", "col": "B", "fmt": "text"},
+  {"title": "收支關卡 A／B／C", "sheet": "CF", "find": "收支關卡", "col": "B,C,D", "fmt": "n1"}
+ ]
+}

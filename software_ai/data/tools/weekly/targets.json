@@ -13,6 +13,14 @@
    "make": "make_v03.sh",
    "code": "APP"
   },
+  "atlassian": {
+   "make": "make_v01.sh",
+   "code": "TEAM"
+  },
+  "bandainamco": {
+   "make": "make_v01.sh",
+   "code": "BANDAINAMCO"
+  },
   "capcom": {
    "make": "make_v02.sh",
    "code": "CAPCOM"
@@ -49,6 +57,10 @@
    "make": "make_v03.sh",
    "code": "HUBS"
   },
+  "intuit": {
+   "make": "make_v01.sh",
+   "code": "INTU"
+  },
   "kakao": {
    "make": "make_kakao.sh",
    "code": "KAKAO"
@@ -73,6 +85,14 @@
    "make": "make_v02.sh",
    "code": "NEC"
   },
+  "nexon": {
+   "make": "make_v01.sh",
+   "code": "NEXON"
+  },
+  "nintendo": {
+   "make": "make_v01.sh",
+   "code": "NINTENDO"
+  },
   "nri": {
    "make": "make_nri.sh",
    "code": "NRI"
@@ -88,6 +108,10 @@
   "recruit": {
    "make": "make_recruit.sh",
    "code": "RECRUIT"
+  },
+  "relx": {
+   "make": "make_v01.sh",
+   "code": "RELX"
   },
   "salesforce": {
    "make": "make_v04.sh",
@@ -116,6 +140,10 @@
   "trendmicro": {
    "make": "make_v03.sh",
    "code": "TRENDMICRO"
+  },
+  "workday": {
+   "make": "make_v01.sh",
+   "code": "WDAY"
   },
   "zscaler": {
    "make": "make_zscaler.sh",

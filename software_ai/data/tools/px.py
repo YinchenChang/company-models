@@ -68,7 +68,7 @@ def fx(pair):
 
 
 def rf(region):
-    """無風險利率（10 年期公債殖利率）。region：US、JP、KR、DE、CN、HK。回傳 dict(value, date, source, second_source, tag, note)。"""
+    """無風險利率（10 年期公債殖利率）。region：US、JP、KR、DE、CN、HK、UK（2026-12-07 起）。回傳 dict(value, date, source, second_source, tag, note)。"""
     global _params
     if _params is None:
         _params = json.load(open(PARAMS_FILE, encoding="utf-8"))

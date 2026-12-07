@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-04",
+ "source": "data/relmult_hist/peer_ps.d/20261204/bandainamco.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "bandainamco": {
+   "ticker": "BANDAINAMCO",
+   "own_ps": 3.3199,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.7826,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CAPCOM": 7.7561,
+      "NINTENDO": 4.5593,
+      "KONAMI": 7.262,
+      "SQUAREENIX": 4.0837,
+      "KOEITECMO": 7.1806,
+      "NEXON": 4.7457,
+      "TTWO": 6.7826
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.55,
+      "n_peers": 7
+     },
+     "change_vs_db": 0.4906813186813188,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -264,6 +264,33 @@ def relative(co, peers, key):
     return out
 
 
+SEMI_COVER_YEARS = 4.9    # 半年報公司：有效點涵蓋期間（首尾間隔＋最後一個半年期）≥ 5 年（容差 0.1）視為有效；5 年視窗最多 10 點（2026-12-07）
+
+
+def span_years(series):
+    d = [r.get("actual") or r.get("q") for r in series if r["rel"] is not None]
+    if len(d) < 2:
+        return 0.0
+    d = sorted(dt.date.fromisoformat(str(x)[:10]) for x in d)
+    return (d[-1] - d[0]).days / 365.25
+
+
+def is_semiannual(co):
+    """本公司原始資料只有半年點：相鄰資料點間隔中位數 ≥ 150 天。"""
+    q = sorted(dt.date.fromisoformat(str(p["qe"])[:10]) for p in co["pts"])
+    if len(q) < 3:
+        return False
+    gaps = sorted((b - a).days for a, b in zip(q, q[1:]))
+    return gaps[len(gaps) // 2] >= 150
+
+
+def valid_series(series, semi):
+    n = sum(1 for r in series if r["rel"] is not None)
+    if n >= 12:
+        return True
+    return bool(semi) and span_years(series) + 0.5 >= SEMI_COVER_YEARS
+
+
 def stats(series):
     v = [r["rel"] for r in series if r["rel"] is not None]
     return dict(n=len(v), median=med(v), min=min(v) if v else None, max=max(v) if v else None)
@@ -359,11 +386,16 @@ def analyse(name, tk, groups, method=None):
         G["ps_reading"], G["psg_reading"] = ps_read, psg_read
         notes = []
         # 規格第 1 節：有效點 < 12 的序列視為取不到，只列參考、不進基準
-        if psg_read is not None and (sg["n"] or 0) < 12:
+        # 規格第 1 節（2026-12-07，專案負責人「照預設 B」）：只出半年報的公司以涵蓋期間計——有效點涵蓋滿 5 年即有效
+        semi = is_semiannual(co)
+        ok_ps, ok_psg = valid_series(ps_s, semi), valid_series(psg_s, semi)
+        if semi:
+            notes.append("本公司只出半年報：有效點門檻改以涵蓋期間計（涵蓋 ≥ 5 年；規格第 1 節 2026-12-07）")
+        if psg_read is not None and not ok_psg:
             G["psg_reading_ref_only"] = psg_read
             notes.append(f"PSG 有效點 {sg['n']} < 12，只作參考，不進基準")
             psg_read = None
-        if ps_read is not None and (sp["n"] or 0) < 12:
+        if ps_read is not None and not ok_ps:
             G["ps_reading_ref_only"] = ps_read
             notes.append(f"PS 有效點 {sp['n']} < 12，只作參考，不進基準")
             ps_read = None
@@ -387,6 +419,9 @@ def analyse(name, tk, groups, method=None):
             G["divergence"], G["divergence_gt_30pct"] = None, None
         G["valid_points"] = dict(ps=sp["n"], psg=sg["n"], window_quarters=len(co["pts"]), min_required=12,
                                  meets_12=sp["n"] >= 12 and sg["n"] >= 12)
+        if semi:                       # 只在半年報公司加欄位（其餘公司的輸出位元不變）
+            G["valid_points"].update(semiannual=True, ps_valid=ok_ps, psg_valid=ok_psg,
+                                     ps_cover_years=span_years(ps_s) + 0.5 if ps_s else 0.0, psg_cover_years=span_years(psg_s) + 0.5 if any(r["rel"] is not None for r in psg_s) else 0.0)
         if sp["n"] < 12:
             G["gaps"] = G.get("gaps", []) + [f"PS 有效點 {sp['n']} < 12"]
         if sg["n"] < 12:

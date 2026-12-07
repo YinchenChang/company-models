@@ -1,0 +1,47 @@
+{
+ "company": "任天堂（Nintendo）",
+ "ticker": "7974",
+ "fiscal_year_end": "3 月 31 日（FY2026＝2025-04-01～2026-03-31；本模型以結束年標示）",
+ "model_sheet": "PL",
+ "note": "公司只有單一應報導部門（決算短信 FY3/2026）；官方銷售類別為 Dedicated video game platform 與 IP related income, etc.（決算說明資料）。硬體、軟體為 platform 之下的命題子列，由公司揭露的硬體占 platform 營收比例（FY2026 66.7%）推得，公司未直接揭露硬體營收與軟體營收（分不出來之處：各機型單價）。IP 類別以合併營收減 platform 推得（公司揭露值 73.5，差 0.01 為四捨五入）。單位 ¥B。",
+ "official_segments": [
+  {
+   "name": "Dedicated video game platform",
+   "label": "Dedicated video game platform",
+   "period": "FY2026",
+   "value": 2239.541,
+   "unit": "¥B",
+   "source": "決算說明資料 FY3/2026（2026-05-08）；software_ai/nintendo/data/facts_nintendo.csv",
+   "date": "2026-05"
+  },
+  {
+   "name": "IP related income, etc.",
+   "label": "IP related income, etc.",
+   "period": "FY2026",
+   "value": 73.51,
+   "unit": "¥B",
+   "source": "合併營收減 platform；software_ai/nintendo/data/facts_nintendo.csv",
+   "date": "2026-05"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "value": 2313.051,
+  "unit": "¥B",
+  "source": "決算短信 FY3/2026；software_ai/nintendo/data/facts_nintendo.csv"
+ },
+ "sublines": [
+  {
+   "parent": "Dedicated video game platform",
+   "labels": [
+    "硬體（命題子列；由硬體占比推得）｜Dedicated video game platform",
+    "軟體（命題子列；由硬體占比推得）｜Dedicated video game platform"
+   ],
+   "kind": "命題子列（硬體＝Switch 2／Switch 台數×單價；軟體＝平均安裝基數×每台購買本數×每本營收；兩者由公司揭露的硬體占比推得）"
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：命題子列合計 − 分部"
+ ]
+}

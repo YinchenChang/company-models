@@ -1,0 +1,27 @@
+{
+ "company": "Intuit",
+ "ticker": "INTU",
+ "fiscal_year_end": "7 月 31 日（FY2026＝2025-08-01～2026-07-31；FY2027E＝Q1 FY2027 實績加 Q2–Q4 預估）",
+ "model_sheet": "PL",
+ "note": "官方營運分部自 2026-08-01 起為三個（Q1 FY2027 10-Q 附註 12，Q1 FY2026 已重編）：Global Business Solutions（不含 Mailchimp）、Consumer、Mailchimp。FY2026 10-K（2026-09-09）仍為兩個分部（Global Business Solutions 含 Mailchimp 12,864；Consumer 8,584，合計 21,448）。下列 FY2026 數字為重編口徑：GBS 不含 Mailchimp 11,592、Mailchimp 1,272（分列取自公司 Q1 FY2027 Fact Sheet，Interested-party 文件；與 10-K 合計一致）。TurboTax、Credit Karma、ProTax 是 Consumer 內的營收線（10-K 附註 14 營收分類），不是分部，工作單所稱「四個分部」與申報文件不符。命題子列：代理取用費增量歸 GBS，為本模型拆分（Assumed），不是公司揭露。分部層級公司只揭露營收與分部營業利益，本模型不預測分部利潤。金額 US$ M。",
+ "official_segments": [
+  {"name": "Global Business Solutions", "label": "Global Business Solutions", "period": "FY2026（重編，不含 Mailchimp）", "value": 11592, "unit": "US$ M",
+   "source": "公司 IR Q1 FY2027 Fact Sheet（2026-11-19）；10-K FY2026（SEC 0000896878-26-000037）附註 14 原口徑含 Mailchimp 12,864", "date": "2026-11-19"},
+  {"name": "Consumer", "label": "Consumer", "period": "FY2026", "value": 8584, "unit": "US$ M",
+   "source": "Form 10-K FY2026（SEC 0000896878-26-000037）附註 14", "date": "2026-09-09"},
+  {"name": "Mailchimp", "label": "Mailchimp", "period": "FY2026（重編）", "value": 1272, "unit": "US$ M",
+   "source": "公司 IR Q1 FY2027 Fact Sheet（2026-11-19）；Q1 FY2027 10-Q（SEC 0000896878-26-000045）附註 12 為 Q1 數 313", "date": "2026-11-19"}
+ ],
+ "consolidated": {"period": "FY2026", "value": 21448, "unit": "US$ M", "source": "Form 10-K FY2026 損益表"},
+ "sublines": [
+  {"parent": "Global Business Solutions", "labels": ["QuickBooks Online Accounting", "Online Services（不含 Mailchimp）", "Desktop Ecosystem", "代理取用費增量（命題子列；歸 GBS）"], "kind": "營收線（10-K 附註 14）＋命題子列（本模型拆分）"},
+  {"parent": "Consumer", "labels": ["TurboTax", "Credit Karma", "ProTax"], "kind": "營收線（10-K 附註 14）"}
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收（三情境）",
+  "檢查：GBS 子列合計 − GBS（三情境）",
+  "檢查：Consumer 子列合計 − Consumer（三情境）",
+  "檢查：營收 Service＋Product − 公司揭露合併營收（歷史年度；實績期）",
+  "檢查：營業利益 − (毛利 − 營業費用 − 攤銷 − 重組)（全期）"
+ ]
+}
