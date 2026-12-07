@@ -6,6 +6,42 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - 交接：`docs/handoff/Anthropic_handoff.md`；進度：`docs/reports/20261008_anthropic_進度.md`
 - 工作規範：`CLAUDE.md`
 
+## v0.2.6：正式招股書 424B4 與 IPO 完成 8-K 滾入（2026-12-07；Andy 2026-12-07 核可）
+
+- **來源：** 正式招股說明書 424B4（2026-11-19；Drive `anthropic_424B4_2026-11-19_anthropicpbc-424b4.htm`，建置代理直讀原文，頁碼為招股書頁尾頁碼）；IPO 完成 8-K（2026-11-25 申報，accession 0001628280-26-075973，SEC EDGAR 直讀）。新增 SRC_ANT_643–656；被取代的 S-1/A 列（522–524、533–535、537、539、551、560、637、638）保留原值並註明取代。
+- **發行價：** Inputs `ipo_px` 74（初步區間 70–78 中點）→ **83**（424B4 封面）。淨募資、RSU 代扣稅款、私募股數、選擇權庫藏股、pro forma 現金以 424B4 在 $83 的原文值為錨（每 $1 敏感度沿用初步招股說明書，只在 Sens 反事實案用到）。
+
+| 項目 | S-1/A（v0.2.5，$74） | 424B4（v0.2.6，$83） | 424B4 頁 |
+|---|---|---|---|
+| 公司發行新股 | 801,351,354 | 956,351,354（發行總數 980,000,000，含售股股東 23,648,646） | 封面 |
+| 同步私募 Class N | 351,351,348 | 313,253,007 | 26、27 |
+| IPO 時可轉債轉換 | 276,827,518 | 292,768,653 | 23 |
+| 發行後有經濟權利股數 | 13,086,672,593 | 13,219,642,274（另 Class T、F 各 1 股） | 20–21 |
+| Amazon 滾存可轉換票據 | 1,563,617,444 | **1,547,676,309**（轉換＋滾存合計 1,840,444,962 不變） | 26（另見 122、321） |
+| 選擇權庫藏股法後 | 1,774.34M × (1 − 2.91 ÷ 74) | 1,712,133,811 | 26 |
+| 股數表合計（A＋N＋選擇權＋RSU） | 18,013M | 18,137,587,873 | 26 |
+| 超額配售 | 123,750,000（不計） | 147,000,000，**8-K Item 8.01：已全額行使 → 計入基準** | 21、27；8-K |
+| 公司淨募資（不含／含超額配售） | 84.6／93.7 | 104.8／117.0 | 21、129 |
+| RSU 淨結算代扣稅款 | 3.8 | 4.3 | 129 |
+| pro forma as adjusted 現金與短投 | 212.684 | 232.351（含超額配售 244.6） | 132 |
+| Amazon 可轉債帳面（只對照） | 110.873 | 109.742 | 132 |
+| RSU 修改追加股權報酬（非現金） | 14.2 | 14.7 | 131 |
+
+- 評價股數（超額配售前）＝424B4 第 26 頁股數表合計，差 0（Val 新增 `fd424` 對照列）；超額配售開關 `p_overallot_switch` 0 → 1（已發生事件），股數＋147.0M、現金＋12.2。
+
+| 項目 | v0.2.5 | v0.2.6 |
+|---|---|---|
+| 評價股數（十億股） | 18.013 | 18.285 |
+| 淨現金（$B） | 211.0 | 242.9 |
+| DCF 目標價 | 49.55 | 50.75 |
+| 調整後 Comparable | 103.30 | 103.51 |
+| 加權目標價（現價 88.91，2026-11-20） | 76.42 | **77.13** |
+| 上檔空間／評等 | −14.0%／中立 | −13.3%／中立 |
+
+- Sens：發行價案改為「若依初步區間 70／78 定價」的反事實（76.27／76.80）；超額配售案改為「不計」（77.04）；滾存票據不計 84.26。
+- 未改：營運、Tokenomics（v21.10）、OpenAI 對照（v0.6.4）、Wattonomics（v0.3.5）快照。
+- 重建：`python3 builder/build.py --tk-dir <Tokenomics@eded8e6> --oai-xlsx ../openai/model/archive/20261029_OpenAI_v0.6.4.xlsx --out model/20261207_Anthropic_v0.2.6.xlsx --base model/archive/20261207_Anthropic_v0.2.5.xlsx --date 2026-12-07`；`VAL_WORKERS=1 python3 tools/val_sens.py model/20261207_Anthropic_v0.2.6.xlsx` 後重建；`tools/build_html.py`；`tools/build_html_v2.py --html dist/20261207_Anthropic收支模型_v0_2_6.html --xlsx dist/20261207_Anthropic收支模型_v0_2_6.xlsx --out dist/20261207_Anthropic個股模型_v0_2_6.html`。
+
 ## v0.2.5：評價股數補計 Amazon 滾存可轉換票據（2026-12-07；Gemini G-A01 第 20 批）
 
 - **A01-anthropic-01（高，成立）：** S-1/A 第 2 號修訂（2026-11-10）第 25 頁股數表 Additional Adjustments 列 `Rollover notes (2) 1,563,617,444` 股：Amazon 選擇不豁免 12% 持股上限（第 63–64 頁），2023／2024 NPA 本金 2,186／4,017（轉換價 2.0928／5.0478，第 172 頁）在 IPO 時只轉 276,827,518 股（已在發行後股數 SRC_ANT_539），其餘改發無息滾存票據、IPO 後每季在上限內自動轉換。v0.2.0 起股數與債務兩邊都沒有計入，且 Inputs `pl_q4_oth_other` 誤寫「於 IPO 時轉換」。
@@ -24,7 +60,7 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - Sens 新增「滾存票據不計」案（加權 83.69，即 v0.2.4 口徑加小額增發）。
 - **A01-anthropic-03（低）：** HTML ①之九標題改為 v0.2.0、上檔空間標籤改「對現價」、歷史節 Tokenomics 版號更正（W5 v21.7、v0.1.5 v21.2、v0.1.4 v19.1）、標頭與資料節改印 dist 檔名；Coord 標題版號。個股版 HTML 的「待掛牌」與重點觀察「對 IPO 區間中點」寫在共用產生器 `tools/company_html/fundmodel_v2.py` 的 anthropic profile，本版未改（交主串）。
 - **A01-anthropic-02（中，部分成立）：** TK_Link 仍為 Tokenomics v21.10（已註明版本；Gemini 測得加權目標價不受影響、只動 Coord C0 與對照列），換快照留待 Tokenomics 快照換版工作。
-- 未滾入：正式招股書 424B4（$83 定價、超額配售全額、未轉換滾存票據 1,547,676,309 股）。
+- 未滾入：正式招股書 424B4（$83 定價、超額配售全額、未轉換滾存票據 1,547,676,309 股）；v0.2.6 已滾入。
 - 重建：`python3 builder/build.py --tk-dir <Tokenomics@eded8e6> --oai-xlsx ../openai/model/archive/20261029_OpenAI_v0.6.4.xlsx --out model/20261207_Anthropic_v0.2.5.xlsx --base model/archive/20261121_Anthropic_v0.2.4.xlsx --date 2026-12-07`；`VAL_WORKERS=1 python3 tools/val_sens.py model/20261207_Anthropic_v0.2.5.xlsx` 後重建；`tools/build_html.py`；`tools/build_html_v2.py --html dist/20261207_Anthropic收支模型_v0_2_5.html --xlsx dist/20261207_Anthropic收支模型_v0_2_5.xlsx --out dist/20261207_Anthropic個股模型_v0_2_5.html`。
 
 ## v0.2.4：現價與同業報價改 2026-11-20 收盤（工作單 px1120）

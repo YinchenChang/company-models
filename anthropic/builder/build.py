@@ -35,8 +35,8 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.2.5"
-STAGE = "v0.2.5"
+VERSION = "v0.2.6"
+STAGE = "v0.2.6"
 REGISTRY_PATH = HERE / "id_registry.json"
 SRC_YAML = ROOT / "data" / "anthropic_src.yaml"
 INP_YAML = ROOT / "data" / "anthropic_inputs.yaml"
@@ -242,6 +242,11 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.2.6 更新", "正式招股說明書 424B4（2026-11-19）與 IPO 完成 8-K（2026-11-25）滾入（2026-12-07；Andy 2026-12-07 核可）：發行價 ipo_px 74（初步區間中點）→ 83（424B4 封面定價）；"
+                        "發行後股數 13,086.67M → 13,219.64M（424B4 第 20–21 頁；新股 801.35M → 956.35M、私募 351.35M → 313.25M、IPO 時可轉債轉換 276.83M → 292.77M）；Amazon 滾存可轉換票據 1,563.62M → 1,547.68M（第 26 頁；轉換＋滾存合計 1,840.44M 不變）；"
+                        "超額配售 123.75M → 147.0M，8-K Item 8.01 載明已全額行使，改計入基準（p_overallot_switch 0 → 1；現金＋12.2）；淨募資 84.6 → 104.8、RSU 代扣稅款 3.8 → 4.3（第 21、129 頁）；pro forma 現金 212.684 → 232.351（第 132 頁）；RSU 修改股權報酬 14.2 → 14.7（第 131 頁）。"
+                        "評價股數（超額配售前）與 424B4 第 26 頁股數表合計 18,137.59M 一致（Val fd424 對照列）。新增 SRC_ANT_643–656，舊列註明被取代。評價股數 18.013 → 18.285 十億股、淨現金 211.0 → 242.9；"
+                        "DCF 49.55 → 50.75、調整後 Comparable 103.30 → 103.51、加權目標價 76.42 → 77.13、上檔空間 −14.0% → −13.3%、評等中立不變（公式重算）。營運、Tokenomics（v21.10）與 OpenAI 對照快照不變。"),
         ("v0.2.5 更新", "評價股數補計 Amazon 滾存可轉換票據（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07）：S-1/A 第 2 號修訂第 25 頁股數表 Additional Adjustments 列 Rollover notes 1,563,617,444 股（Amazon 不豁免 12% 持股上限，IPO 時只轉 276.83M 股，其餘改發無息滾存票據、每季在上限內轉換；第 63–64、172 頁）。"
                         "依個股 DCF 標準規格 v1.1.3 第 3a 節（現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍 ≥ 3 倍）視為已轉換：股數計入（Inputs val_roll_switch＝1；0＝v0.2.4 口徑），帳面公允價值 110.873 不列債務、只對照。"
                         "同表另 3 項小額增發（收購增發 1.41M、收購保留 1.59M、9-30 後捐贈配對已發行 27.99M）一併計入。新增 SRC_ANT_637–642。評價股數 16.418 → 18.013 十億股；DCF 54.36 → 49.55、調整後 Comparable 113.33 → 103.30；"

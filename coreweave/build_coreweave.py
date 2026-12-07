@@ -226,6 +226,7 @@ inp("po_nd", "Oracle 淨負債：最新實際（含融資租賃；2026-11 增資
 inp("po_ndf", "Oracle 淨負債：MarketScreener FY2027 預估", "US$B", None, 115.597, None, "Interested-party", "MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）", "替代口徑", INC_SELL)
 inp("po_eb", "Oracle NTM 共識 EBITDA（FY27 × 6.6/12＋FY28 × 5.4/12；5 月制）", "US$B", None, "=52.09*6.6/12+74.148*5.4/12", None, "Interested-party", "MarketScreener 共識，擷取 2026-11-13（URL 見 Sources MS；chat 端內建瀏覽器擷取，頁面「Market Closed 2026-11-12」）：FY2027 52,090、FY2028 74,148（US$M）", "原則 49 月份加權", INC_SELL)
 inp("peer_nd_mode", "同業淨負債口徑（0＝最新實際；1＝MarketScreener 當年度預估）", "—", None, 0, 1, "Assumed", "主口徑同 Oracle 樣板（EV 以估值日的資產負債計）", "Sens：改用預估口徑（IREN 差異最大：1.752 → 18.889）")
+inp("peer_stat", "同業倍數統計量（0＝中位數；1＝平均數）", "—", None, 0, 1, "Assumed", "原則 7：同業少於 8 家用中位數（v5.0.9 新增切換，Andy 2026-12-07 核可）", "Sens：改用平均數（三家同業中 Nebius 恰為中位數，平均數顯示單一家決定中位數的影響）")
 inp("pn_rev", "Nebius NTM 共識營收（FY26 × 2/12＋FY27 × 10/12）", "US$B", None, "=3.379*2/12+11.43*10/12", None, "Interested-party", "nebius/data/consensus_nbis_20261007.json（FY27 營收由 EBITDA 6.194 ÷ EBITDA 率 54.2% 推得）", "同業表成長與利潤率欄", INC_SELL)
 inp("po_rev", "Oracle NTM 共識營收（FY27 × 7/12＋FY28 × 5/12）", "US$B", None, "=90.423*7/12+131.711*5/12", None, "Interested-party", "oracle/data/consensus_orcl_20261022.json", "同業表成長與利潤率欄", INC_SELL)
 inp("po_cx", "Oracle NTM 共識資本支出（FY27 × 7/12＋FY28 × 5/12）", "US$B", None, "=93.961*7/12+100.962*5/12", None, "Interested-party", "oracle/In cx2027、cx2028（MarketScreener）", "同業表資本支出率欄", INC_SELL)
@@ -931,7 +932,7 @@ VR["selfm"] = r; SELF_R = r
 for j, f_ in enumerate((f"=PL!E{PR_['B']['aebm']}", f"=netdebt0/PL!E{PR_['B']['aeb']}", f"=Thesis!F{TR['B']['cx']}/PL!E{PR_['B']['rev']}", f"=PL!E{PR_['B']['revg']}")):
     V.cell(r, 7 + j, f_).number_format = "0.00" if j == 1 else "0.0%"
 r += 1
-V.cell(r, 1, "同業中位數（前瞻 EV/EBITDA）"); V.cell(r, 4, f"=MEDIAN(D{P0}:D{P1})").number_format = "0.00"; VR["mult"] = r; dn("mult", f"Val!$D${r}"); r += 2
+V.cell(r, 1, "同業中位數（前瞻 EV/EBITDA；peer_stat＝1 時改平均數，Sens 用）"); V.cell(r, 4, f"=IF(peer_stat=1,AVERAGE(D{P0}:D{P1}),MEDIAN(D{P0}:D{P1}))").number_format = "0.00"; VR["mult"] = r; dn("mult", f"Val!$D${r}"); r += 2
 hdr(V, r, ["項目", "單位", "情境 A", "情境 B", "情境 C", "說明"]); r += 1
 CO = {}
 def vr3(k, lab, unit, f, fmt="#,##0.00", note=None):
@@ -1572,7 +1573,7 @@ L13 = [
 for k, t in L13:
     RD.cell(r, 1, t); RL[k] = r; r += 1
 r += 1
-RD.cell(r, 1, '="v5.0.9（2026-12-07）：同業 Nebius 同步（Nebius v0.6.7：規格 3a 可轉債價內即視為已轉換，Andy 2026-12-07 核可）——Nebius 評價股數加 2025-06 兩檔價內可轉債轉換 3.401 百萬股（pn_sh 0.313968 → 0.317370）、淨負債扣兩檔當前累加本金 0.1844（pn_nd 5.5236 → 5.3392）。CoreWeave 自身三檔可轉債（轉換價 107.80、119.60、97.85）現價 39.51 價外，續列面額債務。加權目標價 31.36 → "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 中立 → "&' + VC("rec") + '&"。"'); r += 1
+RD.cell(r, 1, '="v5.0.9（2026-12-07）：兩件事合為同一版（Andy 2026-12-07 核可）——(1) 同業 Nebius 同步（Nebius v0.6.7：規格 3a 可轉債價內即視為已轉換）：Nebius 評價股數加 2025-06 兩檔價內可轉債轉換 3.401 百萬股（pn_sh 0.313968 → 0.317370）、淨負債扣兩檔當前累加本金 0.1844（pn_nd 5.5236 → 5.3392）；CoreWeave 自身三檔可轉債（轉換價 107.80、119.60、97.85）現價 39.51 價外，續列面額債務。(2) Sens 新增一案「同業倍數改用平均數（不用中位數）」（In 新增 peer_stat：0＝中位數、1＝平均數；Val 同業倍數列以 IF 切換），讓讀者看到三家同業中 Nebius 恰為中位數的影響；基準不變。加權目標價 31.36 → "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 中立 → "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, '="v5.0.8（2026-12-07）：同步修正（承 v5.0.7 之 Gemini 第 19 批）——非營業投資加未合併 VIE 權益法投資 0.326（10-Q 附註 3）；同業 Nebius 淨負債改與 Nebius v0.6.6 同口徑（當前累加本金＋類債 − 非營業投資 1.604）；Debt 頁 2033 可轉債註明票面 2.875%。加權目標價 "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, '="v5.0.7（2026-12-06）：依 Q3 10-Q 原文修正（Gemini G-A01 第 19 批 A01-crwv-01 至 05）——評價股數改期末流通 0.556126（10 月 30 日封面）＋選擇權、RSU、認股權證庫藏股法淨股數 "&TEXT(rsu_net,"0.000000")&"；"'
                 '&"借款改本金 47.505（附註 10，原帳面 46.873），Debt 頁逐檔與到期表更新到 Q3；淨負債扣非營業投資 0.418（有價證券 0.062＋非上市策略股權 0.356）；"'

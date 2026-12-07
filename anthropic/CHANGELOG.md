@@ -168,3 +168,13 @@
 - 評價股數 16.418 → 18.013；DCF 54.36 → 49.55；調整後 Comparable 113.33 → 103.30；加權目標價 83.84 → 76.42；上檔空間 −5.7% → −14.0%；評等中立不變。Sens 新增 roll 案（不計：83.69）。
 - A01-anthropic-03（低）：`tools/build_html.py` ①之九標題改 v0.2.0、上檔空間標籤改對現價、歷史節 Tokenomics 版號（W5 v21.7、v0.1.5 v21.2、v0.1.4 v19.1）、標頭與資料節印 dist 檔名；Coord 標題版號；Inputs `pl_q4_oth_other` 說明更正。
 - 未改：TK_Link 仍為 Tokenomics v21.10（A01-anthropic-02 留待 Tokenomics 快照換版工作）；OAI_Link 仍為 OpenAI v0.6.4；正式招股書 424B4 未滾入。
+
+## v0.2.6 正式招股書 424B4 與 IPO 完成 8-K 滾入（2026-12-07；Excel `model/20261207_Anthropic_v0.2.6.xlsx`；v0.2.5 移 `model/archive/`）
+- Andy 2026-12-07 核可。建置代理直讀 424B4 原文（2026-11-19）與 8-K（2026-11-25，accession 0001628280-26-075973）；新增 SRC_ANT_643–656，舊列（522–524、533–535、537、539、551、560、637、638）註明被取代、值不改（CLAUDE.md 第 8 節）。
+- `ipo_px` 74 → 83（424B4 封面）；發行後股數 13,086.67M → 13,219.64M（第 20–21 頁）；私募 351.35M → 313.25M（第 26 頁）；滾存票據 1,563.62M → 1,547.68M（第 26 頁）；超額配售 123.75M → 147.0M 並依 8-K Item 8.01 全額行使改計入基準（`p_overallot_switch` 0 → 1）；淨募資 84.6 → 104.8、含超額配售 93.7 → 117.0（第 21、129 頁）；RSU 代扣稅款 3.8 → 4.3（第 129 頁）；pro forma 現金 212.684 → 232.351（第 132 頁）；RSU 修改股權報酬 14.2 → 14.7（第 131 頁）；可轉債帳面 110.873 → 109.742（只對照）。
+- Val 新增 `fd424` 對照列：評價股數（超額配售前）− 424B4 第 26 頁股數表合計 18,137,587,873 股＝0。
+- 評價股數 18.013 → 18.285；淨現金 211.0 → 242.9；DCF 49.55 → 50.75；調整後 Comparable 103.30 → 103.51；加權目標價 76.42 → 77.13；上檔空間 −14.0% → −13.3%；評等中立不變。
+- Sens：px 案改為初步區間 70／78 反事實；oa 案改為「不計」單邊；Inputs `ipo_px` 低＝高＝83（已定價）。
+- 測試：`scenarios.yaml` formula_cells 10,718 → 10,775、defined_names 1,846 → 1,863、src_rows 642 → 656、src_named 586 → 600；`kb_ipo_px_hi` 改為 83 → 78 反事實、`kf_overallot` 改為 1 → 0；`test_builder` B1／Val 股數改讀 424B4 列並核對第 26 頁合計，`V020_SWITCHES` 加 `p_overallot_switch`（回到 v0.1.9 須關閉）。本機跑結構測試（`test_parity` 的 pointer／workbook_expectations／row_counts、`test_builder` 37 項、`tests/test_html.py`）全過；完整情境 parity 交 CI。
+- HTML：`tools/html_scenarios.yaml` 的 `v020_off` 與 `v020_only_*` 加關超額配售（歷史情境維持當時數字），`oa_on` 改 `oa_off`；`tools/build_html.py` ① v0.2.0 摘要改讀 424B4 列（SRC_ANT_647、649、652）並註明超額配售淨額（Funding F278）。
+

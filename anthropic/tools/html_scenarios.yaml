@@ -84,14 +84,14 @@ groups:
   tt_hi: {label: "TPU v7、Trainium3 產出比取 TK 高端（0.84／0.50）", set: {TK_NNV_TPUv7_Out: hi, TK_NNV_Trn3_Out: hi}}
   # v0.2.0：初步招股說明書（INP_234 B1 IPO 進基準、INP_235 B2 條件式、INP_236–238 C1–C3、INP_240 D1、INP_241–242 E1–E2；0＝v0.1.9）。
   # 歷史情境（v0.1.9 以前各版當時的輸出）一律加上 v020_off
-  v020_off: {label: "v0.2.0 各項關閉（B1、B2、C1–C3、D1、E1、E2；＝v0.1.9）", set: {INP_234: 0, INP_235: 0, INP_236: 0, INP_237: 0, INP_238: 0, INP_240: 0, INP_241: 0, INP_242: 0}}
+  v020_off: {label: "v0.2.0 各項關閉（B1、B2、C1–C3、D1、E1、E2、超額配售；＝v0.1.9）", set: {INP_234: 0, INP_235: 0, INP_236: 0, INP_237: 0, INP_238: 0, INP_240: 0, INP_241: 0, INP_242: 0, INP_243: 0}}
   b1_off: {label: "B1 關閉（IPO＋私募不進基準）", set: {INP_234: 0}}
   b2_off: {label: "B2 關閉（條件式回到 Google 20、NVIDIA 10、AMD 5）", set: {INP_235: 0}}
   c20_off: {label: "C1–C3 關閉（9-30 後新簽 100.2、Microsoft 44.9、附條件 213.8）", set: {INP_236: 0, INP_237: 0, INP_238: 0}}
   d1_off: {label: "D1 關閉（2026Q4＝Q3）", set: {INP_240: 0}}
-  e_off: {label: "E1、E2 關閉（不加 RSU 修改 14.2、不設攤銷下限）", set: {INP_241: 0, INP_242: 0}}
+  e_off: {label: "E1、E2 關閉（不加 RSU 修改 14.7〔v0.2.6 424B4；v0.2.0 時 14.2〕、不設攤銷下限）", set: {INP_241: 0, INP_242: 0}}
   lam_on: {label: "C4 扣除 Lambda 34.9（可終止）", set: {INP_239: 1}}
-  oa_on: {label: "超額配售計入", set: {INP_243: 1}}
+  oa_off: {label: "超額配售不計（v0.2.6 起基準計入：8-K 全額行使）", set: {INP_243: 0}}
 # 情境＝群組的組合（依序套用）
 scenarios:
   base: []
@@ -272,14 +272,14 @@ scenarios:
   v019_w4_sbconly: [q3_off, v020_off]
   v019_commit_off: [c_off, own_old, v020_off]
   v019_commit_off_w1only: [c_off, v020_off]
-  v020_only_b1: [b2_off, c20_off, d1_off, e_off]
-  v020_only_b2: [b1_off, c20_off, d1_off, e_off]
-  v020_only_c: [b1_off, b2_off, d1_off, e_off]
-  v020_only_d1: [b1_off, b2_off, c20_off, e_off]
-  v020_only_e: [b1_off, b2_off, c20_off, d1_off]
+  v020_only_b1: [b2_off, c20_off, d1_off, e_off, oa_off]
+  v020_only_b2: [b1_off, c20_off, d1_off, e_off, oa_off]
+  v020_only_c: [b1_off, b2_off, d1_off, e_off, oa_off]
+  v020_only_d1: [b1_off, b2_off, c20_off, e_off, oa_off]
+  v020_only_e: [b1_off, b2_off, c20_off, d1_off, oa_off]
   v020_no_b1: [b1_off]
   v020_no_d1: [d1_off]
   v020_no_e: [e_off]
   lam_on: [lam_on]
-  oa_on: [oa_on]
+  oa_off: [oa_off]
   v019_api_task_lo: [api_task_lo, v020_off]

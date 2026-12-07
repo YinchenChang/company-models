@@ -1,261 +1,261 @@
 note: tools/val_sens.py 產生；LibreOffice 重算整本活頁簿後的 VAL_TP_W；勿手改
-model: 20261207_Anthropic_v0.2.5.xlsx
+model: 20261207_Anthropic_v0.2.6.xlsx
 date: '2026-12-07'
-base_tp: 76.4210226481938
+base_tp: 77.1282066003621
 base_rating: 中立
 cases:
 - key: wacc
   name: WACC ±1pt
-  tp_lo: 74.3605475578463
-  tp_hi: 78.9192163998943
+  tp_lo: 75.0983669871376
+  tp_hi: 79.5892526855906
   lo_label: WACC＋1pt
   hi_label: WACC−1pt
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.163642474886443
-  up_hi: -0.112369627714607
+  up_lo: -0.155343977200117
+  up_hi: -0.10483350932864
   overrides_lo:
     val_wacc_adj: 0.01
   overrides_hi:
     val_wacc_adj: -0.01
 - key: g
   name: 永續成長率 g 2%／4%（RONIC＝WACC 時終值與 g 無關，兩欄同基準）
-  tp_lo: 76.4210226481938
-  tp_hi: 76.4210226481938
+  tp_lo: 77.1282066003621
+  tp_hi: 77.1282066003621
   lo_label: g 2%
   hi_label: g 4%
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.140467634144711
+  up_lo: -0.132513703741288
+  up_hi: -0.132513703741288
   overrides_lo:
     val_g: 0.02
   overrides_hi:
     val_g: 0.04
 - key: beta
   name: β 1.6／1.0
-  tp_lo: 73.3645686296217
-  tp_hi: 79.2819482233581
+  tp_lo: 74.1325404779557
+  tp_hi: 79.9358078421741
   lo_label: β 1.6
   hi_label: β 1.0
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.17484457732964
-  up_hi: -0.108289863644605
+  up_lo: -0.166206945473449
+  up_hi: -0.100935689549273
   overrides_lo:
     val_beta_override: 1.6
   overrides_hi:
     val_beta_override: 1.0
 - key: erp
   name: ERP 6%／4%
-  tp_lo: 74.1573202914382
-  tp_hi: 79.3039507952994
+  tp_lo: 74.9090357427714
+  tp_hi: 79.9574102319448
   lo_label: ERP 6%
   hi_label: ERP 4%
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.165928238764614
-  up_hi: -0.108042393484429
+  up_lo: -0.157473447949934
+  up_hi: -0.100692720369533
   overrides_lo:
     val_erp: 0.06
   overrides_hi:
     val_erp: 0.04
 - key: ronic
   name: RONIC＝WACC＋5pt
-  tp_lo: 76.4210226481938
-  tp_hi: 78.0437342558797
+  tp_lo: 77.1282066003621
+  tp_hi: 78.7267681535699
   lo_label: 基準（RONIC＝WACC）
   hi_label: RONIC＝WACC＋5pt
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.122216463211341
+  up_lo: -0.132513703741288
+  up_hi: -0.114534156410191
   overrides_lo: {}
   overrides_hi:
     val_ronic_add: 0.05
 - key: extg
   name: 延伸期 2033 營收年增 5%／15%
-  tp_lo: 75.1277946316607
-  tp_hi: 77.7814465950606
+  tp_lo: 75.8542035699908
+  tp_hi: 78.4684066071969
   lo_label: ext_g33 5%
   hi_label: ext_g33 15%
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.155012994807551
-  up_hi: -0.125166498762112
+  up_lo: -0.146842834664371
+  up_hi: -0.117440033661041
   overrides_lo:
     ext_g33: 0.05
   overrides_hi:
     ext_g33: 0.15
 - key: extm
   name: 延伸期 EBIT 利益率加碼 +5pt／+10pt（至 2033）
-  tp_lo: 78.433593553038
-  tp_hi: 80.4461644578823
+  tp_lo: 79.1108593741629
+  tp_hi: 81.0935121479638
   lo_label: +5pt
   hi_label: +10pt
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.117831587526285
-  up_hi: -0.0951955409078584
+  up_lo: -0.110214156178575
+  up_hi: -0.0879146086158612
   overrides_lo:
     ext_m_add: 0.05
   overrides_hi:
     ext_m_add: 0.1
 - key: px
-  name: IPO 發行價 70／78（淨募資、私募股數、選擇權庫藏股連動；現價維持 mkt_px）
-  tp_lo: 76.1792837548467
-  tp_hi: 76.6561634312349
+  name: IPO 發行價若依初步區間 70／78 定價（反事實；424B4 實際定價 83；淨募資、私募股數、選擇權庫藏股連動）
+  tp_lo: 76.2673245294897
+  tp_hi: 76.8042981280664
   lo_label: $70
   hi_label: $78
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.143186550952123
-  up_hi: -0.1378229284531
+  up_lo: -0.142196327415479
+  up_hi: -0.136156808817159
   overrides_lo:
     ipo_px: 70
   overrides_hi:
     ipo_px: 78
 - key: pbi
   name: 首次公益發行 846.84M 股不計
-  tp_lo: 76.4210226481938
-  tp_hi: 80.1917189125996
+  tp_lo: 77.1282066003621
+  tp_hi: 80.8744967872728
   lo_label: 基準（計入）
   hi_label: 不計
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.0980573736070232
+  up_lo: -0.132513703741288
+  up_hi: -0.0903779463809153
   overrides_lo: {}
   overrides_hi:
     val_pbi_switch: 0
 - key: vmo
   name: 捐贈配對已歸屬義務 553.44M 股不計
-  tp_lo: 76.4210226481938
-  tp_hi: 78.8438908117356
+  tp_lo: 77.1282066003621
+  tp_hi: 79.5360231943228
   lo_label: 基準（計入）
   hi_label: 不計
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.113216839368624
+  up_lo: -0.132513703741288
+  up_hi: -0.105432198916625
   overrides_lo: {}
   overrides_hi:
     val_vmo_switch: 0
 - key: roll
-  name: Amazon 滾存可轉換票據 1,563.62M 股不計（v0.2.4 以前口徑）
-  tp_lo: 76.4210226481938
-  tp_hi: 83.6867185289515
+  name: Amazon 滾存可轉換票據 1,547.68M 股不計（v0.2.4 以前口徑）
+  tp_lo: 77.1282066003621
+  tp_hi: 84.2616291772145
   lo_label: 基準（計入）
   hi_label: 不計
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.0587479639078681
+  up_lo: -0.132513703741288
+  up_hi: -0.0522817548395628
   overrides_lo: {}
   overrides_hi:
     val_roll_switch: 0
 - key: nol
   name: 2026Q4 以前 NOL 視為無限（明確期不繳稅）
-  tp_lo: 76.4210226481938
-  tp_hi: 77.6098144956829
+  tp_lo: 77.1282066003621
+  tp_hi: 78.300123418211
   lo_label: 基準
   hi_label: NOL 無限
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.127096901409483
+  up_lo: -0.132513703741288
+  up_hi: -0.119332770012249
   overrides_lo: {}
   overrides_hi:
     val_nol_inf_switch: 1
 - key: wc
   name: 營運資金 ±5% 營收增量
-  tp_lo: 76.1279755550439
-  tp_hi: 76.7140697413437
+  tp_lo: 76.8395130219729
+  tp_hi: 77.4169001787513
   lo_label: ＋5%（投入）
   hi_label: −5%（釋出）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.14376363114336
-  up_hi: -0.137171637146062
+  up_lo: -0.135760735328165
+  up_hi: -0.129266672154411
   overrides_lo:
     val_wc_rate: 0.05
   overrides_hi:
     val_wc_rate: -0.05
 - key: comp
   name: Comparable 不調整（倍數不乘 FCF 利益率比例）
-  tp_lo: 76.4210226481938
-  tp_hi: 96.1834341013133
+  tp_lo: 77.1282066003621
+  tp_hi: 96.5970723552134
   lo_label: 基準（調整）
   hi_label: 不調整
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: 0.0818067045474442
+  up_lo: -0.132513703741288
+  up_hi: 0.0864590299765309
   overrides_lo: {}
   overrides_hi:
     val_comp_adj_switch: 0
 - key: oa
-  name: 超額配售計入（現金＋9.1、股數＋123.75M）
-  tp_lo: 76.4210226481938
-  tp_hi: 76.4290880704037
-  lo_label: 基準（不計）
-  hi_label: 計入
+  name: 超額配售不計（v0.2.5 以前口徑；8-K 已全額行使：現金 12.2、股數 147.0M）
+  tp_lo: 77.0434490273825
+  tp_hi: 77.1282066003621
+  lo_label: 不計
+  hi_label: 基準（計入）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.140467634144711
-  up_hi: -0.140376919689532
-  overrides_lo: {}
-  overrides_hi:
-    p_overallot_switch: 1
+  up_lo: -0.13346700002944
+  up_hi: -0.132513703741288
+  overrides_lo:
+    p_overallot_switch: 0
+  overrides_hi: {}
 - key: q4p
   name: 2026Q4 EBIT 前九月代理改工作單字面（調整後營業損益 4.081）
-  tp_lo: 76.3246490825236
-  tp_hi: 76.4210226481938
+  tp_lo: 77.0332742467993
+  tp_hi: 77.1282066003621
   lo_label: 字面讀法
   hi_label: 基準（GAAP −1.260）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.141551579321521
-  up_hi: -0.140467634144711
+  up_lo: -0.133581439131715
+  up_hi: -0.132513703741288
   overrides_lo:
     val_q4_proxy_switch: 0
   overrides_hi: {}
 - key: sbcadd
-  name: EBIT 照扣全部股權報酬（舊讀法：不加回 14.2 與既有獎酬攤銷）
-  tp_lo: 75.7453668606728
-  tp_hi: 76.4210226481938
+  name: EBIT 照扣全部股權報酬（舊讀法：不加回 14.7 與既有獎酬攤銷）
+  tp_lo: 76.4530011599406
+  tp_hi: 77.1282066003621
   lo_label: 舊讀法
   hi_label: 基準（只扣未來新授）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.148066956915163
-  up_hi: -0.140467634144711
+  up_lo: -0.140107961309857
+  up_hi: -0.132513703741288
   overrides_lo:
     val_sbc_addback_switch: 0
   overrides_hi: {}
 - key: ntm
   name: NTM 營收舊讀法 0.25 × FY2026 ＋ 0.75 × FY2027
-  tp_lo: 73.0828652860865
-  tp_hi: 76.4210226481938
+  tp_lo: 73.8396333558668
+  tp_hi: 77.1282066003621
   lo_label: 舊讀法
   hi_label: 基準（2026Q4 實值＋0.75 × FY2027）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.178012987447008
-  up_hi: -0.140467634144711
+  up_lo: -0.169501368171557
+  up_hi: -0.132513703741288
   overrides_lo:
     val_ntm_q4_switch: 0
   overrides_hi: {}
 - key: q4avg
   name: 2026Q4 營收：10 月取均值（(71＋81) ÷ 2 ÷ 4；情境 A／C 快照不變）
-  tp_lo: 73.0039879696282
-  tp_hi: 76.4210226481938
+  tp_lo: 73.761934376718
+  tp_hi: 77.1282066003621
   lo_label: 10 月均值
   hi_label: 基準（10-31 年化 81 ÷ 4）
   rating_lo: 中立
   rating_hi: 中立
-  up_lo: -0.178900146556875
-  up_hi: -0.140467634144711
+  up_lo: -0.170375274134316
+  up_hi: -0.132513703741288
   overrides_lo:
     p_q4_avg_switch: 1
   overrides_hi: {}
