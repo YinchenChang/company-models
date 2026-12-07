@@ -1107,6 +1107,83 @@
    "local": "../../hanwei/dist/20261129_漢威科技個股模型_v0.1.html",
    "home": "實體 AI 地圖"
   },
+  "6758": {
+   "folder": "sony",
+   "file": "20261207_Sony個股模型_v0.1.html",
+   "xlsx": "20261207_Sony個股模型_v0.1.xlsx",
+   "title": "Sony個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/sony/20261207_Sony個股模型_v0.1.html",
+   "local": "../../sony/dist/20261207_Sony個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "BIDU": {
+   "folder": "baidu",
+   "file": "20261207_百度個股模型_v0.1.html",
+   "xlsx": "20261207_百度個股模型_v0.1.xlsx",
+   "title": "百度個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/baidu/20261207_百度個股模型_v0.1.html",
+   "local": "../../baidu/dist/20261207_百度個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "1211": {
+   "folder": "byd",
+   "file": "20261207_比亞迪個股模型_v0.1.html",
+   "xlsx": "20261207_比亞迪個股模型_v0.1.xlsx",
+   "title": "比亞迪個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/byd/20261207_比亞迪個股模型_v0.1.html",
+   "local": "../../byd/dist/20261207_比亞迪個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "005380": {
+   "folder": "hyundai_motor",
+   "file": "20261207_現代汽車個股模型_v0.1.html",
+   "xlsx": "20261207_現代汽車個股模型_v0.1.xlsx",
+   "title": "現代汽車個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/hyundai_motor/20261207_現代汽車個股模型_v0.1.html",
+   "local": "../../hyundai_motor/dist/20261207_現代汽車個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "300750": {
+   "folder": "catl",
+   "file": "20261207_寧德時代個股模型_v0.1.html",
+   "xlsx": "20261207_寧德時代個股模型_v0.1.xlsx",
+   "title": "寧德時代個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/catl/20261207_寧德時代個股模型_v0.1.html",
+   "local": "../../catl/dist/20261207_寧德時代個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "000333": {
+   "folder": "midea",
+   "file": "20261207_美的集團個股模型_v0.1.html",
+   "xlsx": "20261207_美的集團個股模型_v0.1.xlsx",
+   "title": "美的集團個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/midea/20261207_美的集團個股模型_v0.1.html",
+   "local": "../../midea/dist/20261207_美的集團個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
+  "6902": {
+   "folder": "denso",
+   "file": "20261207_電裝個股模型_v0.1.html",
+   "xlsx": "20261207_電裝個股模型_v0.1.xlsx",
+   "title": "電裝個股模型",
+   "date": "2026-12-07",
+   "ver": "v0.1",
+   "url": "models/denso/20261207_電裝個股模型_v0.1.html",
+   "local": "../../denso/dist/20261207_電裝個股模型_v0.1.html",
+   "home": "實體 AI 地圖"
+  },
   "NVDA-C": {
    "folder": "nvidia",
    "file": "20261125_NVIDIA個股模型_v0.3.16.html",
