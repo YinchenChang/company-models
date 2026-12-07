@@ -229,8 +229,8 @@ for _row in FD.in_rows(dict(
              "非美國市場：ERP＝5%＋CRP（Andy 2026-11-05 20:45）；不設股權成本下限"),
         kd=("=rf+0.01", "Assumed", "新台幣 10 年期公債＋信用利差 1%（Assumed；債務為短期銀行借款與零息海外可轉債）", "v0.3.5：可轉債帳面 111.338 → 面額 123.408（2031-09-08 到期）隱含有效利率約 2.1%（Derived），短期借款利率未揭露；負債（借款＋可轉債＋租賃）約 163 十億新台幣，占資本約 3%，kd 對 WACC 影響小"),
         tax_w=("=tax", "Derived", "＝In 頁 tax（FY2027 起有效稅率 14%）", "NOPAT 用同一稅率"),
-        debt=("=41.95+111.338", "Verified", MKA + " p.4–5 資產負債表 2026-09-30：短期借款 41,950,000＋應付公司債（附註 6(19)）111,338,386（NT$ 千元；IFRS 負債組成帳面）；長期借款 0（2025-12-31 為 60,000）；" + MKB + "同值",
-              "應付公司債＝無擔保零息海外可轉換公司債：發行 US$3,900 million、面額 NT$123,407,700 千 − 未攤銷折價 12,069,314 千＝帳面 111,338,386 千；期間 2026-09-08～2031-09-08、轉換價 NT$4,513.75／股（可調整）、發行後三個月起可轉換、到期以本金贖回；IAS 32 拆分轉換權 11,572,827 千入權益（附註 6(19)，p.38–39）。基準以帳面計債務、不計稀釋（前提與現況見 cb_px 列）；Sens 測面額計債與全數轉換。更正：v0.3.4 以前只含短期借款 41.950（stockanalysis 轉載資料未列應付公司債；原註「3Q26 未列長期借款」有誤），淨現金高估 111.338"),
+        debt=("=41.95+IF(px>cb_cp,0,cb_face)", "Verified", MKA + " p.4–5 資產負債表 2026-09-30：短期借款 41,950,000＋應付公司債（附註 6(19)）面額 123,407,700（帳面 111,338,386；NT$ 千元）；v0.3.9 起依規格 3a（Andy 2026-12-07 核可）：現價不到轉換價列面額債務、不計股數，現價高於轉換價視為已轉換（不列債務、股數加 cb_sh）；長期借款 0（2025-12-31 為 60,000）；" + MKB + "同值",
+              "應付公司債＝無擔保零息海外可轉換公司債：發行 US$3,900 million、面額 NT$123,407,700 千 − 未攤銷折價 12,069,314 千＝帳面 111,338,386 千；期間 2026-09-08～2031-09-08、轉換價 NT$4,513.75／股（可調整）、發行後三個月起可轉換、到期以本金贖回；IAS 32 拆分轉換權 11,572,827 千入權益（附註 6(19)，p.38–39）。v0.3.8 以前基準以帳面計債務、不計稀釋；Sens 測帳面計債與另一種處理。更正：v0.3.4 以前只含短期借款 41.950（stockanalysis 轉載資料未列應付公司債；原註「3Q26 未列長期借款」有誤），淨現金高估 111.338"),
         lease=(9.456, "Verified", MKA + "：租賃負債合計 9,455,836（NT$ 千元；流動 1,348,816＋非流動；金融負債分類表 p.71、籌資活動調節表 p.91）", "v0.3.4 以前沿用 2026-06-30 9.785（stockanalysis）"),
         cash=("=269.058+9.262", "Verified", MKA + " p.4 資產負債表 2026-09-30：現金及約當現金 269,057,726＋流動金融資產 9,261,842（透過損益按公允價值 633,239＋透過其他綜合損益按公允價值 3,249,040＋按攤銷後成本〔附註 6(4)〕5,379,563；NT$ 千元）",
               "口徑核對：v0.3.4 的 277.687＝現金 269.058＋stockanalysis「短期投資」8.629（＝流動 FVOCI 3.249＋流動攤銷後成本 5.380，未含流動 FVTPL 0.633）；本版納入流動 FVTPL 0.633，與 inv_v 含非流動 FVTPL 一致。2026-07-31 發放的股利已在 3Q26 現金中反映，不再扣除"),
@@ -242,7 +242,7 @@ for _row in FD.in_rows(dict(
                        "評價日後的股利由 dps_tgt（2027 年 1 月、7 月各一次）扣除；買回無已宣告金額，不扣")),
         dps=("=29+24.50022", "Assumed", "近一年兩次發放：2026-01-30 每股 29.0 元、2026-07-31 每股 24.50022 元（" + SADV + "）",
              "評價日到 2027-12-31 之間假設 2027 年 1 月、7 月各一次，金額與 2026 年相同（Assumed）"),
-        sh=("=q_sh", "Derived", "＝In 頁 q_sh（3Q26 歸屬母公司淨利 ÷ 基本 EPS；v0.3.7 以前為 2Q26）", "2026-06-30 流通股數 1,596M（stockanalysis）"),
+        sh=("=q_sh+IF(px>cb_cp,cb_sh,0)", "Derived", "＝In 頁 q_sh（3Q26 歸屬母公司淨利 ÷ 基本 EPS；v0.3.7 以前為 2Q26）＋ 現價高於轉換價時可轉債轉換股數 cb_sh（v0.3.9 起，規格 3a）", "2026-06-30 流通股數 1,596M（stockanalysis）"),
         fc_da=(None, "=AVERAGE(17.823/433.446,20.502/530.586,22.464/595.966)", None, "Derived",
                SACF + "：折舊攤銷 FY2023 17,823、FY2024 20,502、FY2025 22,464（NT$M）；" + REV3 + "；比例 4.1%、3.9%、3.8%，平均 3.9%", "—"),
         fc_cx=(None, "=AVERAGE(9.325/433.446,13.787/530.586,15.059/595.966)", None, "Derived",
@@ -258,14 +258,14 @@ inp("beta_u", "產業無槓桿 β：自算 TW 半導體（同業 13 家中位數
     "Sens 低／高改為 β_u ∓ beta_du（v0.3.1）；取代 Damodaran 表（Andy 2026-11-05 22:55）")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代上一版 beta_u 低／高欄（中位數 × 0.8 再 Blume 1.209／中位數未調整 1.64）")
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)", "與 WACC 權重同一口徑")
-# v0.3.5：零息海外可轉債（附註 6(19)）——基準以帳面計入 debt_v、不計稀釋；以下各列只用於 Sens「可轉債處理」兩案（面額計債、全數轉換）
-inp("cb_bv", "可轉債帳面（IFRS 負債組成；已含在 debt_v）", "NT$B", None, 111.338, None, "Verified", MKA + " p.4–5：應付公司債 111,338,386 千元", "＝面額 123,407,700 − 未攤銷折價 12,069,314（千元）；到期 2031-09-08")
-inp("cb_face", "可轉債面額（到期贖回金額）", "NT$B", None, 123.408, None, "Verified", MKA + " 附註 6(19)（p.38–39）：發行 US$3,900 million，面額 NT$123,407,700 千元，零息，2026-09-08～2031-09-08，到期以本金贖回", "Sens「可轉債以面額計債務」用；籌資活動調節表（p.91）發行現金流 122,795,106 千元")
-inp("cb_cp", "可轉債轉換價（每股）", "NT$", None, 4513.75, None, "Verified", MKA + " 附註 6(19)：轉換價 NT$4,513.75／股（可調整）；發行後三個月起可轉換", "現價 ÷ 轉換價見下一列；> 80% 時基準應改評估稀釋")
+# v0.3.5：零息海外可轉債（附註 6(19)）；v0.3.9 起依規格 3a 基準＝現價不到轉換價列面額債務（價內則視為已轉換）；以下各列用於 debt_v、sh_v 與 Sens「可轉債處理」兩案
+inp("cb_bv", "可轉債帳面（IFRS 負債組成；v0.3.8 以前用於 debt_v，v0.3.9 起只用於 Sens）", "NT$B", None, 111.338, None, "Verified", MKA + " p.4–5：應付公司債 111,338,386 千元", "＝面額 123,407,700 − 未攤銷折價 12,069,314（千元）；到期 2031-09-08")
+inp("cb_face", "可轉債面額（到期贖回金額）", "NT$B", None, 123.408, None, "Verified", MKA + " 附註 6(19)（p.38–39）：發行 US$3,900 million，面額 NT$123,407,700 千元，零息，2026-09-08～2031-09-08，到期以本金贖回", "v0.3.9 起 debt_v 用面額（規格 3a）；籌資活動調節表（p.91）發行現金流 122,795,106 千元")
+inp("cb_cp", "可轉債轉換價（每股）", "NT$", None, 4513.75, None, "Verified", MKA + " 附註 6(19)：轉換價 NT$4,513.75／股（可調整）；發行後三個月起可轉換", "現價 ÷ 轉換價見下一列；現價高於本值時基準視為已轉換（規格 3a，v0.3.9 起）")
 # 外部稽核優化 W2-5（2026-11-20）：px 改 2026-11-13 收盤後本列為 91%，已超過模型自訂的 80% 門檻，原說明仍寫「現價遠低於轉換價」；改為隨本列的值顯示狀態（數值不變）
 inp("cb_px", "現價 ÷ 轉換價（價內程度）", "x", None, "=px/cb_cp", None, "Derived", "＝px ÷ cb_cp",
-    '=IF(px/cb_cp<0.8,"基準不計稀釋的前提成立：本列低於 80%","本列已達 "&TEXT(px/cb_cp,"0%")&"，超過 80% 門檻：依本模型讀法應評估全數轉換。基準暫維持帳面計債務、不計稀釋；兩種處理的目標價見 Sens 頁「可轉債處理敏感度」，是否改基準待決定")')
-inp("cb_sh", "全數轉換時新增股數", "十億股", None, "=cb_face/cb_cp", None, "Derived", "＝面額 cb_face ÷ 轉換價 cb_cp（123.408e9 ÷ 4,513.75 ≈ 0.02734 十億股）", "Sens「可轉債視為全數轉換」用（債務減 cb_bv、股數加本列；Comparable 以 EPS 稀釋同比例調整）")
+    '=IF(px>cb_cp,"現價高於轉換價（價內）：依規格 3a 視為已轉換（面額不列債務、股數加 cb_sh）","現價不到轉換價：依規格 3a 列面額債務、不計股數")&IF(AND(px/cb_cp>=0.9,px/cb_cp<=1.1),"；本列在 0.9～1.1 倍之間，另一種處理見 Sens「可轉債處理敏感度」","；另一種處理仍列在 Sens「可轉債處理敏感度」")')
+inp("cb_sh", "全數轉換時新增股數", "十億股", None, "=cb_face/cb_cp", None, "Derived", "＝面額 cb_face ÷ 轉換價 cb_cp（123.408e9 ÷ 4,513.75 ≈ 0.02734 十億股）", "v0.3.9 起價內時加進 sh_v；Sens「另一種處理」用（債務與股數切換；Comparable 以 EPS 稀釋同比例調整）")
 TP_KEYS += ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fade_mB", "fade_mC"]
 
 r = 4; INROW = {}
@@ -650,7 +650,7 @@ def ddetail(paths, title):
     DCF_NEXT[0] = R_["end"] + 1
     return R_
 RD_ = ddetail(dpaths(PB, "PL!"), "三情境 FCFF 明細（十億新台幣；會計年度＝日曆年；評價日 2026-12-31）")
-DCF_NEXT[0] = FD.write_checks(DCFW, DCF_NEXT[0], nc_bs="269.058+9.262+182.116-41.95-111.338-9.456-mi_v",
+DCF_NEXT[0] = FD.write_checks(DCFW, DCF_NEXT[0], nc_bs="269.058+9.262+182.116-41.95-IF(px>cb_cp,0,cb_face)-9.456-mi_v",
                               nc_note="2026-09-30 資產負債表（NT$B；公司 3Q26 合併財報，v0.3.5 起）：現金 269.058＋流動金融資產 9.262＋非流動投資 182.116 − 短期借款 41.950 − 應付公司債（可轉債帳面）111.338 − 租賃 9.456 − 非控制權益 mi_v（達發市值 × 外部持股＋其餘帳面）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 34
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 12
@@ -1159,17 +1159,19 @@ def _cb_tp(nc, de, extra_sh=None):
     comp = "tp_comp_adj" + (f"*sh_v/(sh_v+{extra_sh})" if extra_sh else "")
     return f"=tp_w_dcf*({'+'.join(parts)})+(1-tp_w_dcf)*{comp}"
 _cb0 = SE.max_row + 3
-SE.cell(_cb0, 1, "可轉債處理敏感度（v0.3.5 起）：基準＝零息海外可轉債以帳面 cb_bv 計入 debt_v、不計稀釋（前提：現價 ÷ 轉換價低於 80%；現況見 In 頁 cb_px 列與本表下方讀法）。閉式公式與 DCF 頁明細同式；D/E、β、股權成本與 WACC 隨債務與股數重算").font = BOLD
+SE.cell(_cb0, 1, "可轉債處理敏感度（v0.3.5 起；v0.3.9 起基準依規格 3a：現價不到轉換價列面額債務、不計股數，價內視為已轉換）。閉式公式與 DCF 頁明細同式；D/E、β、股權成本與 WACC 隨債務與股數重算；Comparable 依 EPS 稀釋同比例調整").font = BOLD
 for j, h in enumerate(["案例", "設定", "加權目標價", "相對基準", "D/E", "WACC", "基準加權目標價", "鍵"], 1):
     c = SE.cell(_cb0 + 1, j, h); c.font = BOLD
-_DE_FACE = "((debt_v-cb_bv+cb_face+lease_v)/(px*sh_v))"
-_DE_CONV = "((debt_v-cb_bv+lease_v)/(px*(sh_v+cb_sh)))"
+_ND0 = "(debt_v-IF(px>cb_cp,0,cb_face))"   # 可轉債以外的借款
+_X_BV = "(-IF(px>cb_cp,cb_sh,0))"; _X_ALT = "(IF(px>cb_cp,-cb_sh,cb_sh))"
+_DE_BV = f"(({_ND0}+cb_bv+lease_v)/(px*(sh_v+{_X_BV})))"
+_DE_ALT = f"(({_ND0}+IF(px>cb_cp,cb_face,0)+lease_v)/(px*(sh_v+{_X_ALT})))"
 _WACC = lambda de: f"=(1/(1+{de}))*(rf+beta_u*(1+(1-tax_w)*{de})*(erp+crp))+(1-1/(1+{de}))*kd_at+wacc_adj"
 CB_ROWS = {}
 for i_, (nm_, st_, nc_, de_, xs_, key_) in enumerate([
-        ("可轉債以面額計債務", '="債務改以面額 "&TEXT(cb_face,"0.000")&"（帳面 "&TEXT(cb_bv,"0.000")&"，多計未攤銷折價 "&TEXT(cb_face-cb_bv,"0.000")&"）；不稀釋"', "(dcf_nc-(cb_face-cb_bv))", _DE_FACE, None, "cb_face"),
-        ("可轉債視為全數轉換", '="債務減帳面 "&TEXT(cb_bv,"0.000")&"、稀釋股數加 "&TEXT(cb_sh,"0.00000")&" 十億股（面額 ÷ 轉換價 "&TEXT(cb_cp,"#,##0.00")&"）；Comparable 依 EPS 稀釋同比例調整"', "(dcf_nc+cb_bv)", _DE_CONV, "cb_sh", "cb_sh"),
-        ("檢查：閉式公式的基準（帳面計債、不稀釋）− 基準加權目標價（應為 0）", None, "dcf_nc", "beta_de", None, "")]):
+        ("可轉債以帳面計債務、不稀釋（v0.3.8 以前基準）", '="債務改以帳面 "&TEXT(cb_bv,"0.000")&"（面額 "&TEXT(cb_face,"0.000")&"）；不稀釋"', "(dcf_nc+IF(px>cb_cp,-cb_bv,cb_face-cb_bv))", _DE_BV, _X_BV, "cb_bv"),
+        ("可轉債另一種處理（基準列債務時＝視為全數轉換；基準已轉換時＝列面額債務）", '=IF(px>cb_cp,"改列面額債務 "&TEXT(cb_face,"0.000")&"、股數減 "&TEXT(cb_sh,"0.00000")&" 十億股","債務減面額 "&TEXT(cb_face,"0.000")&"、稀釋股數加 "&TEXT(cb_sh,"0.00000")&" 十億股（面額 ÷ 轉換價 "&TEXT(cb_cp,"#,##0.00")&"）")', "(dcf_nc+IF(px>cb_cp,-cb_face,cb_face))", _DE_ALT, _X_ALT, "cb_sh"),
+        ("檢查：閉式公式的基準 − 基準加權目標價（應為 0）", None, "dcf_nc", "beta_de", None, "")]):
     r_ = _cb0 + 2 + i_; CB_ROWS[key_ or "chk"] = r_
     SE.cell(r_, 1, nm_)
     if st_: SE.cell(r_, 2, st_)
@@ -1181,7 +1183,7 @@ for i_, (nm_, st_, nc_, de_, xs_, key_) in enumerate([
     else:
         SE.cell(r_, 3, _cb_tp(nc_, de_) + f"-Val!$B${T['tpw']}").number_format = "0.000000"
         SE.cell(r_, 6, f"={_WACC(de_)[1:]}-wacc").number_format = "0.000000"
-SE.cell(_cb0 + 5, 1, '="讀法：現價 ÷ 轉換價 cb_px 低於 80% 時基準不計稀釋；若股價接近或超過轉換價，改以「視為全數轉換」為基準評估。目前 cb_px＝"&TEXT(cb_px,"0.0%")&IF(cb_px>=0.8,"，已達門檻；基準暫維持不計稀釋，請對照上表「可轉債視為全數轉換」一列","，低於門檻")&"。零息可轉債的折價攤銷（有效利率約 2.1%）屬營業外利息費用，本模型營業外淨額 nonop_f 為假設值、未逐項拆出（Sens 營業外 10／24 涵蓋）。"')
+SE.cell(_cb0 + 5, 1, '="讀法：規格 3a（Andy 2026-12-07 核可）——現價高於轉換價即視為已轉換，不到轉換價列面額債務；0.9～1.1 倍之間看本表「另一種處理」。目前現價 ÷ 轉換價＝"&TEXT(cb_px,"0.0%")&"。零息可轉債的折價攤銷（有效利率約 2.1%）屬營業外利息費用，本模型營業外淨額 nonop_f 為假設值、未逐項拆出（Sens 營業外 10／24 涵蓋）。"')
 # 三層協調 C4（規則 v1.4；tools/coord/）：對帳中年份並列兩讀數目標價（Coord 頁；快照 mediatek/coord_alt.json）；v0.3.4 起版面 v1.3、C0 實績（mediatek/v034_post.py）
 sys.path.insert(0, os.path.join(ROOT, "tools", "coord"))
 import coord as COORD
@@ -1200,6 +1202,12 @@ if os.environ.get("COORD_RUN") != "1":
     _a2 = str(wb["README"]["A2"].value)
     if _a2.startswith("版本：v0.3.7（"):
         wb["README"]["A2"].value = _a2.replace("版本：v0.3.7（", "版本：v0.3.8（2026-12-07：3Q26 歸屬母公司淨利與股數改財報實績；前版 v0.3.7，2026-11-21）；v0.3.7（", 1)
+# v0.3.9（2026-12-07）：規格 3a 可轉債（Andy 2026-12-07 核可）——現價不到轉換價列面額債務
+if os.environ.get("COORD_RUN") != "1":
+    print(_vn.apply(wb, prev="v0.3.8", ver="v0.3.9", built="2026-12-07", short="規格 3a 可轉債改面額計債（Andy 2026-12-07 核可）", note="規格 3a 可轉債價內即視為已轉換、價外列面額債務（Andy 2026-12-07 核可）——零息海外可轉債轉換價 4,513.75 元，12 月 4 日收盤 3,850（0.85 倍）價外：債務由帳面 111.338 改面額 123.408（debt_v 153.288 → 165.358 十億元）、不計股數；""債務與股數依現價是否高於轉換價自動切換；Sens「可轉債處理敏感度」改為帳面計債（v0.3.8 以前基準）與另一種處理兩案。以 12 月 4 日收盤 3,850 計加權目標價 1,774.22 → 1,770.22（DCF 1,613.37 → 1,605.37；Comparable 1,935.08 不變），強力放空不變"))
+    _a2 = str(wb["README"]["A2"].value)
+    if _a2.startswith("版本：v0.3.8（"):
+        wb["README"]["A2"].value = _a2.replace("版本：v0.3.8（", "版本：v0.3.9（2026-12-07：規格 3a 可轉債改面額計債；前版 v0.3.8，2026-12-07）；v0.3.8（", 1)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mediatek")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("MTK_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

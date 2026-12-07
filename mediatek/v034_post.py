@@ -386,8 +386,8 @@ def sens_tor(wb, here):
          f"=tp_w_dcf*Val!$D${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['C']}+10/12*PL!F{epr['C']})",
          f"=tp_w_dcf*Val!$B${r_dcfs}+(1-tp_w_dcf)*{pmed}*{coef}*(2/12*PL!E{epr['A']}+10/12*PL!F{epr['A']})", "Val 頁：單一情境的 DCF 價值與 PL 頁該情境前瞻 EPS"),
     ]
-    rcb = {k: lab(SE, k) for k in ("可轉債以面額計債務", "可轉債視為全數轉換")}   # v0.3.5：build_mediatek.py「可轉債處理敏感度」表（C＝加權目標價）
-    frame.append(("可轉債處理：以面額計債務（低）／視為全數轉換（高）（基準＝帳面計債務、不計稀釋）", f"=Sens!C{rcb['可轉債以面額計債務']}", f"=Sens!C{rcb['可轉債視為全數轉換']}",
+    rcb = {k: lab(SE, k) for k in ("可轉債以帳面計債務", "可轉債另一種處理")}   # v0.3.5：build_mediatek.py「可轉債處理敏感度」表（C＝加權目標價）；v0.3.9 起基準依規格 3a
+    frame.append(("可轉債處理：帳面計債、不稀釋（低）／另一種處理（高）（基準依規格 3a：價外列面額債務、價內視為已轉換）", f"=Sens!C{rcb['可轉債以帳面計債務']}", f"=Sens!C{rcb['可轉債另一種處理']}",
                   "本頁「可轉債處理敏感度」表（閉式；D/E、β、WACC 隨債務與股數重算）"))
     for labl, lo, hi, note in frame:
         SE.cell(r, 1, labl)
