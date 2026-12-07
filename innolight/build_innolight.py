@@ -172,14 +172,14 @@ for _row in FD.in_rows(dict(
              "2026-07 更新檔（ctrypremJuly26.xlsx）在建置環境無法讀取；Andy 2026-11-05 20:45：非美國 ERP＝5%＋CRP、不設股權成本下限"),
         kd=("=rf+0.01", "Assumed", "公司借款利率未逐筆揭露；kd＝rf＋1pt", "負債（借款＋租賃）占資本約 0.3%，對 WACC 影響很小"),
         tax_w=("=tx", "Assumed", "＝In 頁 tx（高新技術企業 15%）", "NOPAT 亦用 tx"),
-        debt=("=0.336179+0.870493+0.485934", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 短期借款 336.18＋一年內到期的非流動負債 870.49＋長期借款 485.93（RMB M）", "新浪財經資產負債表（2026-09-30 欄；https://vip.stock.finance.sina.com.cn/corp/go.php/vFD_BalanceSheet/stockid/300308/ctrl/part/displaytype/4.phtml）（同值）；一年內到期的非流動負債含一年內到期租賃（未拆分），全數列為債務"),
+        debt=("=0.336179+0.870493+0.485934+5.063001", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 短期借款 336.18＋一年內到期的非流動負債 870.49＋長期借款 485.93＋長期應付款 5,063.00（RMB M；p.4 變動原因「子公司增資事項涉及的回購義務增加」，類債，規格第 3 節）", "長期應付款 2025 年底 900.19；回購義務以類債全額扣除（v0.4.8 起；Gemini G-A01 第 10 批 A01-innolight-02）——不扣時 debt_v＝1.692606（待 Andy）；增資現金已在貨幣資金內，少數股東權益 4,951.08 另列，未重複；一年內到期的非流動負債含一年內到期租賃（未拆分），全數列為債務"),
         lease=(0.163561, "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 租賃負債 163.56（RMB M；非流動）", "流動部分含在上列一年內到期的非流動負債"),
-        cash=("=53.532493+2.279642", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 貨幣資金 53,532.49＋交易性金融資產 2,279.64（RMB M；已含 2026-07 H 股募資）", "新浪財經資產負債表（2026-09-30 欄；https://vip.stock.finance.sina.com.cn/corp/go.php/vFD_BalanceSheet/stockid/300308/ctrl/part/displaytype/4.phtml）（同值）；2026-06-30 為 6,397＋2,529（加 H 股募資淨額 HK$614.22 億）"),
-        inv=(3.004265, "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 長期股權投資 3,004.27（RMB M；帳面）", "v0.4.2 前用資料商「長期投資」2,125（2026-06-30）；Sens 測不計"),
+        cash=("=53.489467+2.279642", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 現金流量表期末現金及現金等價物 53,489.47＋交易性金融資產 2,279.64（RMB M；p.7 為以公允價值計量的股權投資）", "規格 3a 排除受限資金：貨幣資金 53,532.49 − 現金等價物 53,489.47＝43.03 不計（v0.4.8 起）；已含 2026-07 H 股募資"),
+        inv=("=3.004265+1.083882", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 長期股權投資 3,004.27＋其他非流動金融資產 1,083.88（RMB M；p.3：對不具重大影響之相關產業戰略性股權投資，非上市）", "規格 3a 非上市權益投資以帳面計入（v0.4.8 起補其他非流動金融資產；Gemini A01-innolight-02）；Sens 測不計"),
         mi=(4.951079, "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 少數股東權益 4,951.08（RMB M；帳面）", "市值口徑：子公司未上市，用帳面"),
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=Q3_SRC,
                   div=(1.033, "Derived", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 應付股利約 1,033（RMB M）——已宣告未付，於 stub 期付出", "第四季無其他已宣告股利；買回已反映在 9-30 現金與庫存股（股數已扣庫存股）")),
-        dps=("=1.4*a26_ni/a25_ni", "Assumed", "FY2025 每股股利 1.40 元（stockanalysis 2026-11-05 讀取；2026 年發放）", "評價日到目標時點之間發 FY2026 股利一次；假設配發率不變：1.40 × FY2026 歸母淨利 ÷ FY2025"),
+        dps=("=1.0*1.111118334/sh_v", "Verified", "最近一次已發放的年度現金股利（規格 3a）：中際旭創 2025 年度報告摘要（公告編號 2026-019）利潤分配預案：以 1,111,118,334 股為基數每 10 股派 10 元＝1,111.1 RMB M ÷ 評價用股數", "≈ 每股 0.95 元；v0.4.8 前為 1.40 × FY2026 ÷ FY2025 淨利（發放率推估，規格 3a 不採用）；資料商列 FY2025 每股 1.40 可能含 2025 年中期股利，原文（2025 年中報）Drive 找不到，未計；2026 年中期每股 1.20 元已宣告（9-30 應付股利 1,033 已列 stub 期）"),
         sh=("=1.177910-0.0056531", "Verified", "中際旭創 2026 年第三季度報告（公告編號 2026-101，2026-10-30；巨潮資訊 https://static.cninfo.com.cn/finalpage/2026-10-30/1225643953.PDF）：2026-09-30 股本 1,177,909,641 股 − 庫存股 565.31 萬股（3Q 決議註銷；11.78 → 11.72 億股）", "買回金額（庫存股 49.99 億元）已從 9-30 現金扣除，股數同口徑扣除；v0.4.2 前＝sh_post"),
         fc_da=(None, "=(478.93/10718+653.23/23862+819.47/38240)/3", None, "Interested-party",
                SAQ + "：折舊攤銷 ÷ 營收，FY2023 478.9 ÷ 10,718＝4.47%、FY2024 653.2 ÷ 23,862＝2.74%、FY2025 819.5 ÷ 38,240＝2.14%，平均", "—"),
@@ -762,7 +762,7 @@ TPT = _tp_section(V, lambda s_, y: f"PL!{FCX[y]}{SUMR[(s_, 'eps')]}", [(2027, "2
     "stockanalysis 預測頁：14 位平均 1,321、中位數 1,400（2026-10-25 擷取）；多數訂於 10 月股價下跌前",
     ("DCF（v0.4 標準版）：無槓桿自由現金流 FCFF＝NOPAT＋折舊 − 資本支出 − 營運資金增加（EBIT＝稅前利益，中國會計準則，股份支付已列費用），以 WACC 折現到 2026 年底（期中慣例），終值＝NOPAT(FY2033) ×（1 − g ÷ RONIC）÷（WACC − g），g＝MIN(3%, 人民幣 10 年期國債)、RONIC＝WACC；ke＝rf＋β ×（ERP 5%＋中國 CRP）；EV 加淨現金（含 H 股募資）減少數股權 ÷ 股數，以 ke 推到 12 個月後並扣除期間股利（DCF 頁、tools/fcff_dcf.py）。"
      "Comparable：A 股光通訊同業（新易盛、天孚通信、光迅科技、華工科技、劍橋科技）前瞻 P/E 中位數；同業規模較小、部分價格日期為 8–9 月，"
-     "而新易盛只有約 13 倍，中位數偏高估。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期；FY2027 三情境 EPS 只差在網通 CPO 情境（A＝CPO 替代快），顆數差異從 CY2028 起。"),
+     "而新易盛的前瞻倍數明顯低於其他同業（見上表），中位數偏高估。情境對應：顆數情境 A＝順利、B＝平平、C＝不如預期；FY2027 三情境 EPS 只差在網通 CPO 情境（A＝CPO 替代快），顆數差異從 CY2028 起。"),
     _rule_pe_range(V), "#,##0.00",
     "本模型前瞻 EPS ÷ 共識前瞻 EPS − 1；共識前瞻 EPS＝In 頁 cons_feps（同花順 FY2027、FY2028 共識，與本模型同期間加權）")
 # ---------------- v0.4：標準版 DCF（FCFF＋WACC）——DCF 明細頁＋Val 0.1 節摘要（取代 v0.2 股東現金流法；tools/fcff_dcf.py） ----------------
@@ -780,8 +780,8 @@ STUB_Q4 = "((Q!$E$5-Q!$E$8-fc_nonop*Q!$E$4)*(1-tx)+Q!$E$4*(fc_da-fc_cx-fc_cx_d)-
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s] }）", rev={y: _rev(s, y) for y in FY_X}, rev0=_rev(s, 2026),
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: "tx" for y in FY_X}, ebit_note="稅前利益 − fc_nonop × 營收（扣除投資收益、公允價值變動與財務費用）；FY2030 起稅前利益＝歸母淨利 ÷（（1 − tx）× attr）", stub_fcff=STUB_Q4) for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, title="三情境 FCFF 明細（RMB B；FY(t)＝CY(t)；評價日 2026-12-31，FY2027 全年在評價日後）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="53.532493+2.279642+3.004265-(0.336179+0.870493+0.485934)-0.163561-4.951079",
-                             nc_note="2026-09-30 資產負債表（RMB B；第三季報）：貨幣資金 53.532＋交易性金融資產 2.280＋長期股權投資 3.004 − 借款（短期 0.336＋一年內到期 0.870＋長期 0.486）− 租賃 0.164 − 少數股東權益 4.951") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="53.489467+2.279642+3.004265+1.083882-(0.336179+0.870493+0.485934+5.063001)-0.163561-4.951079",
+                             nc_note="2026-09-30 資產負債表（RMB B；第三季報）：現金及現金等價物 53.489（貨幣資金 53.532 扣受限 0.043）＋交易性金融資產 2.280＋長期股權投資 3.004＋其他非流動金融資產 1.084 − 借款（短期 0.336＋一年內到期 0.870＋長期 0.486）− 長期應付款（回購義務）5.063 − 租賃 0.164 − 少數股東權益 4.951") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = 5, 5 + FD.summary_rows(stub=True) - 1   # 舊 0.1 節（第 5–22 列）＋原空白第 23–24 列整段改寫（v0.4.2 stub 多兩列）；0.2、0.3 節位置不動
@@ -900,7 +900,7 @@ apply_in_layout.apply(wb, "v0.3", "2026-11-02")  # v0.2.4：In 頁版面（個�
 WTA_NOTE = "Wattonomics 錨定：以情境 B 為底，產業量 CY2027 起 × wta（Siliconomics SIF_WTAnchor_Base＝R4 比值）；FY2026 維持錨點。三層校準原則（Andy 2026-11-04）；個股基準暫不改，2027-01～02 雲端資本支出指引後再決定。"
 def _wta_in():
     r = IN.max_row + 2
-    IN.cell(r, 1, "Z. Wattonomics 錨定係數（敏感度用；Siliconomics v0.13）").font = BOLD; r += 1
+    IN.cell(r, 1, f"Z. Wattonomics 錨定係數（敏感度用；Siliconomics {SIL.VERSION}）").font = BOLD; r += 1
     def w(k, lab, unit, lo, b, hi, tag, s1, s2):
         nonlocal r
         for j, v in enumerate((k, lab, unit, lo, b, hi, tag, s1, s2), 1):
@@ -1017,6 +1017,9 @@ _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.4\.[456]", _h)
 wb["README"]["A1"] = _re.sub(r"v0\.4\.[456]", "v0.4.7", _h, count=1) + "；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；" + _t
+# v0.4.8（2026-12-07，Gemini G-A01 第 10 批）：版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-07", note='依 2026 年第三季度報告原文更正淨現金橋（Gemini G-A01 第 10 批 innolight-02）——非營業投資補其他非流動金融資產 1.084（戰略性股權投資）、長期應付款 5.063（子公司增資回購義務）以類債自現金扣除、現金排除受限資金 0.043；12 個月內股利改最近一次已發放年度（FY2025 每 10 股派 10 元 × 1,111,118,334 股 ÷ 評價用股數，原以發放率推估）；In 頁 Z 節上游版號與 Val 說明舊倍數文字改正', short='第三季報原文更正淨現金橋與股利（Gemini G-A01 第 10 批）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "innolight")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("INNOLIGHT_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
