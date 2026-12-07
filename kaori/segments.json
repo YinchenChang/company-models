@@ -1,0 +1,36 @@
+{
+ "company": "高力熱處理",
+ "ticker": "8996.TW",
+ "model_sheet": "PL",
+ "official_segments": [
+  {
+   "name": "板式熱交換器",
+   "label": "板式熱交換器",
+   "period": "FY2025",
+   "value": 1.711,
+   "unit": "NT$B",
+   "source": "MoneyDJ 理財網高力百科：2025 年板式熱交換器約 26% × 營收 6.581（Interested-party；公司只揭露產品別比重，年報 IFRS 8 分部原文未取得）"
+  },
+  {
+   "name": "熱能產品（液冷＋燃料電池）",
+   "label": "熱能產品（液冷＋燃料電池）",
+   "period": "FY2025",
+   "value": 4.8696,
+   "unit": "NT$B",
+   "source": "同上：2025 年熱能產品約 74% × 營收 6.581（Interested-party）"
+  }
+ ],
+ "sublines": [
+  {
+   "parent": "熱能產品（液冷＋燃料電池）",
+   "labels": [
+    "液冷（機櫃外；情境 B，推導）",
+    "燃料電池（Hot Box；情境 B，推導）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：產品組合計 − 合併營收（FY2025 實績）",
+  "檢查：熱能產品（液冷＋燃料電池）子列合計 − 熱能產品（FY2025；應為 0）"
+ ]
+}
