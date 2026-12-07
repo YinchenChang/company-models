@@ -1,0 +1,273 @@
+{
+ "folder": "kaori",
+ "own_symbol": "8996.TW",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "手寫：高力新建模型（20261207），價格格依錨點 2026-11-20 收盤；8996.TW、BE、ALFA.ST 不在 markets/prices 的收盤檔，換價時略過（見 README 資料缺口）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B76",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8996.TW"
+  },
+  {
+   "sheet": "In",
+   "cell": "H76",
+   "kind": "note",
+   "symbol": "8996.TW",
+   "anchor": 923.0,
+   "anchor_close": 923.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E76",
+   "kind": "value",
+   "symbol": "8996.TW",
+   "anchor": 923.0,
+   "anchor_close": 923.0
+  },
+  {
+   "sheet": "README",
+   "cell": "A25",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "8996.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A2",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A57",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D38",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3324.TWO"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E38",
+   "kind": "note",
+   "symbol": "3324.TWO",
+   "anchor": 794.0,
+   "anchor_close": 794.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C38",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3324.TWO",
+     "text": "794",
+     "anchor_close": 794.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D39",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3017.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "note",
+   "symbol": "3017.TW",
+   "anchor": 2205.0,
+   "anchor_close": 2205.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C39",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3017.TW",
+     "text": "2205",
+     "anchor_close": 2205.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D40",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3653.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E40",
+   "kind": "note",
+   "symbol": "3653.TW",
+   "anchor": 3705.0,
+   "anchor_close": 3705.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C40",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "3653.TW",
+     "text": "3705",
+     "anchor_close": 3705.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D41",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6805.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E41",
+   "kind": "note",
+   "symbol": "6805.TW",
+   "anchor": 1430.0,
+   "anchor_close": 1430.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C41",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6805.TW",
+     "text": "1430",
+     "anchor_close": 1430.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D42",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2308.TW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E42",
+   "kind": "note",
+   "symbol": "2308.TW",
+   "anchor": 900.0,
+   "anchor_close": 900.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C42",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2308.TW",
+     "text": "900",
+     "anchor_close": 900.0
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D43",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "VRT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E43",
+   "kind": "note",
+   "symbol": "VRT",
+   "anchor": 166.240005,
+   "anchor_close": 166.240005
+  },
+  {
+   "sheet": "Val",
+   "cell": "C43",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "VRT",
+     "text": "166.240005",
+     "anchor_close": 166.240005
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D44",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "BE"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E44",
+   "kind": "note",
+   "symbol": "BE",
+   "anchor": 142.39,
+   "anchor_close": 142.39
+  },
+  {
+   "sheet": "Val",
+   "cell": "C44",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "BE",
+     "text": "142.39",
+     "anchor_close": 142.39
+    }
+   ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "D45",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ALFA.ST"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E45",
+   "kind": "note",
+   "symbol": "ALFA.ST",
+   "anchor": 510.0,
+   "anchor_close": 510.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C45",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "ALFA.ST",
+     "text": "510",
+     "anchor_close": 510.0
+    }
+   ]
+  }
+ ]
+}
