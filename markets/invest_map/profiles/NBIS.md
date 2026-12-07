@@ -56,7 +56,7 @@ asof: 2026-10-25
 | Oracle（ORCL） | 雲端與 AI 基礎設施（混合業務，SaaS 與授權占多數） | 企業價值 402.69bn；NTM EV/EBITDA 6.49 倍（2026-11-20） | [本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!C39、D39、E39、F39] |
 
 - 市占：本專案未建立。
-- 與 CRWV 相比，Nebius 財務槓桿較低：Nebius 淨負債 7.13bn（借款 14.35bn＝可轉債當前累加本金＋Term Loan 本金 0.75bn；＋Avride SAFE、非控制權益與 Tavily 保留款 0.20bn − 現金 7.43bn）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!C11；In!E119、E122、E117；Debt!E13]，CRWV 淨負債 ÷ NTM EBITDA 為 2.80 倍 [本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!H38]；差異主要來自預付款與可轉債為主的融資組合（既有借款平均利率僅 3.1%）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!F6]。
+- 與 CRWV 相比，Nebius 財務槓桿較低：Nebius 淨負債 6.94bn（借款 14.35bn＝可轉債當前累加本金＋Term Loan 本金 0.75bn，扣除價內視為已轉換的 2029／2031 兩檔可轉債 0.18bn；＋Avride SAFE、非控制權益與 Tavily 保留款 0.20bn − 現金 7.43bn）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!C11；In!E119、E122、E117；Debt!E13]，CRWV 淨負債 ÷ NTM EBITDA 為 2.80 倍 [本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!H38]；差異主要來自預付款與可轉債為主的融資組合（既有借款平均利率僅 3.1%）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Val!F6]。
 - 大型雲端業者自建 GPU 叢集與其他 neocloud 爭奪同一批 AI 實驗室客戶 [外部・未經本專案檢核]。
 
 ## 主要客戶
@@ -95,14 +95,14 @@ asof: 2026-10-25
 - 2026-07｜資產擔保額度 0.775bn（SOFR＋2.50%）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx In!H127；Debt!A13]
 
 ## 需要觀察的事項
-- 每 MW 年收入｜本專案反向 DCF（以現價 US$81.31〔2026-11-20 收盤〕計）：現價需 FY2030 情境 B 每 MW 年收入 19.37，比模型基準 10.48 高 84.9%；公司稱新約 ACV 超過 25 US$m [本專案：20261207_Nebius個股模型_v0.6.7.xlsx RevDCF!G5、H5、I5、J5]｜Q4 財報
+- 每 MW 年收入｜本專案反向 DCF（以現價 US$81.31〔2026-11-20 收盤〕計）：現價需 FY2030 情境 B 每 MW 年收入 19.41，比模型基準 10.48 高 85.3%；公司稱新約 ACV 超過 25 US$m [本專案：20261207_Nebius個股模型_v0.6.7.xlsx RevDCF!G5、H5、I5、J5]｜Q4 財報
 - 預付款覆蓋率｜模型論點是「預付能否把 backlog 變現金」；模型 FY2027 起預付覆蓋資本支出 40%（公司稱 2027 年約 43%）；若覆蓋不足，缺口要靠債與新股 [本專案：20261207_Nebius個股模型_v0.6.7.xlsx In!E135、H135；README!A2]｜Q4 股東信
-- 融資條件｜模型新增擔保融資利率 7.5%、借款 ÷ 調整後 EBITDA 上限 4.5 倍 [本專案：20261207_Nebius個股模型_v0.6.7.xlsx In!E127、E131]；情境 B 淨負債 ÷ EBITDA 最差 6.76 倍（超過 4.5 倍）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Fund!D12]；10 月新額度為 364 天短期橋接，長期融資何時、以何利率完成｜2027 年 10 月額度到期前
+- 融資條件｜模型新增擔保融資利率 7.5%、借款 ÷ 調整後 EBITDA 上限 4.5 倍 [本專案：20261207_Nebius個股模型_v0.6.7.xlsx In!E127、E131]；情境 B 淨負債 ÷ EBITDA 最差 6.66 倍（超過 4.5 倍）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Fund!D12]；10 月新額度為 364 天短期橋接，長期融資何時、以何利率完成｜2027 年 10 月額度到期前
 - 營收與指引、共識差距｜模型 FY2027 營收 8.00bn 對公司指引 12–13bn（−36.0%）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Recon!E10、B10、F10]；FY2027 EBITDA 模型 4.37bn 對共識 6.56bn（−33.3%）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx Recon!E35、B35、F35]；Meta Vera Rubin 部署 2027 年起是否如期｜Q4 財報、NVIDIA 交貨時程
 - 在役 MW 揭露｜季末 active MW 公司未揭露，本專案以假設代替（2026-09-30 為 330 MW、年底 550 MW）[本專案：20261207_Nebius個股模型_v0.6.7.xlsx In!E20、E21、H20]｜Q4 股東信
 
 ## 來源
-1. 本專案：`nebius/dist/20261207_Nebius個股模型_v0.6.6.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon、Fund）
+1. 本專案：`nebius/dist/20261207_Nebius個股模型_v0.6.7.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon、Fund）
 2. [Nebius stock falls as $3.5B loan raises AI infrastructure debt concerns](https://invezz.com/au/news/2026/10/22/nebius-stock-falls-as-dollar35b-loan-raises-ai-infrastructure-debt-concerns/)（Invezz，2026-10-22）
 3. [Nebius borrows $3.5 billion as investors question neocloud debt](https://www.thestreet.com/investing/nebius-citi-bridge-loan-gpu-prices)（TheStreet，2026-10-22）
 4. [Nebius Group Drops 12% On CoreWeave Debt Contagion](https://www.foreignpolicyjournal.com/2026/10/18/nebius-group-nasdaq-nbis-drops-12-on-coreweave-debt-contagion-but-balance-sheets-tell-different-stories-for-now/)（Foreign Policy Journal，2026-10-18）

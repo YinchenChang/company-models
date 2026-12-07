@@ -93,7 +93,7 @@ asof: 2026-11-04
 | 10 | Vanguard Portfolio Management LLC | 1.51% | [外部・未經本專案檢核：VCP Scanner META institutional holders（13F），資料期 2026Q2] |
 
 - 口徑：機構為 13F 申報（2026Q2），網站未說明分母是 Class A 或全部股數；Vanguard 因內部重組分兩個申報實體列示。Zuckerberg 為投票權口徑，另列不排名，兩者不可直接合併排序。 [外部・未經本專案檢核：VCP Scanner META institutional holders，資料期 2026Q2；Meta DEF 14C，2026-11-02]
-- Zuckerberg 經濟權約 13.4%（上列 A＋B 股數 ÷ 2026-10-16 流通股 25.56 億股）[Derived：外部股數 ÷ 本專案 20261121_Meta個股模型_v0.2.3.xlsx In!E11]。
+- Zuckerberg 經濟權約 13.4%（上列 A＋B 股數 ÷ 2026-10-16 流通股 25.56 億股）[Derived：外部股數 ÷ 本專案 20261206_Meta個股模型_v0.2.4.xlsx In!E11]。
 
 ## 近期重大事件
 - 2026-11-02｜寄發 DEF 14C：Class C 無表決權股的重述章程 2027-01-19 生效，每股 Class A／B 配發一股 Class C；同時揭露與 Zuckerberg 的 Founder Alignment Agreement｜股數約翻倍，模型每股數字為股票股利前口徑 [外部新聞：SEC EDGAR（Meta DEF 14C）；本專案：meta/README.md 每股口徑]

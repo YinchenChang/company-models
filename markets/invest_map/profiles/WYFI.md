@@ -49,7 +49,7 @@ asof: 2026-10-25
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
 | CoreWeave（CRWV） | GPU 算力雲 | 企業價值 65,260.5m；NTM EV/EBITDA 4.23 倍（2026-11-20） | [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Val!C38、D38、E38] |
-| Nebius（NBIS） | GPU 算力雲 | 企業價值 31,052.4m；NTM EV/EBITDA 5.30 倍（2026-11-20） | [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Val!C39、D39、E39] |
+| Nebius（NBIS） | GPU 算力雲 | 企業價值 31,144.5m；NTM EV/EBITDA 5.31 倍（2026-11-20） | [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Val!C39、D39、E39] |
 | Digital Realty（DLR） | AI 資料中心託管（批發型） | 企業價值 77,595.9m；NTM EV/EBITDA 18.38 倍 | [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Val!C50、D50、F50] |
 | Equinix（EQIX） | 資料中心託管（零售共置與互連） | 企業價值 114,671.9m；NTM EV/EBITDA 19.88 倍 | [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Val!C51、D51、F51] |
 
@@ -99,7 +99,7 @@ asof: 2026-10-25
 - 營收與公司目標、共識差距｜模型 FY2026 營收 118.3m 對共識 137m；2027 年底雲端年化 304.5m 對公司 2027 年中目標 365m [本專案：20261207_WhiteFiber個股模型_v0.4.7.xlsx Seg!D17；In!E208；Recon!B8、E8]｜Q4 財報
 
 ## 來源
-1. 本專案：`whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.6.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon）
+1. 本專案：`whitefiber/dist/20261207_WhiteFiber個股模型_v0.4.7.xlsx`（README、In、Q、Seg、Sites、Debt、Val、RevDCF、Recon）
 2. [Why Is WhiteFiber Down 6.95% at an Oversold RSI of 27.7 as AI Infrastructure Names Slide?](https://kalkine.ca/news/technology/why-is-whitefiber-nasdaqwyfi-down-695-at-an-oversold-rsi-of-277-as-ai-infrastructure-names-slide)（Kalkine，2026-10-14）
 3. [WhiteFiber Stock Price Down 8.2%](https://www.marketbeat.com/instant-alerts/price-whitefiber-nasdaq-wyfi-stock-price-down-82-heres-what-happened-2026-10-08/)（MarketBeat，2026-10-08）
 4. [B. Riley keeps WhiteFiber at Buy, $38 target as North Carolina financing nears](https://finance.yahoo.com/markets/stocks/articles/b-riley-keeps-whitefiber-buy-221508312.html)（Yahoo Finance，2026-09-10）
