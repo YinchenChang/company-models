@@ -48,7 +48,7 @@ if len(gaps) < 3 or abs(gaps[1]) > 1e-3:
 V = wb["Val"]
 labs = {V.cell(r, 1).value: r for r in range(1, V.max_row + 1)}
 need = ["目標價（DCF 與 Comparable 加權）", "上檔空間：加權目標價", "投資建議", "上檔空間級距", "DCF 目標價（情境加權）", "Comparable 目標價（市場主流同業法）",
-        "價格帶（DCF 不如預期～順利）", "市場共識目標價", "DCF 情境價值推到 12 個月後（×（1＋WACC）^t − 期間股利）"]
+        "價格帶（DCF 不如預期～順利）", "市場共識目標價", "DCF 情境價值推到 12 個月後（×（1＋ke）^t − 期間股利）"]
 for n in need:
     if n not in labs: fail.append(f"Val 缺列「{n}」")
 if not any(str(k).startswith("現價（2026-") for k in labs):
