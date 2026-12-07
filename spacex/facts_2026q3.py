@@ -820,6 +820,19 @@ OTH = [("bitcoin.units", r"held ([\d,]+) units of Bitcoin", "持有比特幣（�
 for iid, pat, item, unit, per in OTH:
     v, kk = tnum(pat, n5)
     add(iid, item, v, unit, per, "Q", kk, "10-Q 附註", q=LASTQ)
+# v0.2.13（Gemini G-A01 第 20 批 A01-spacex-01）：非營業投資＝附註 7 列在 Other assets 的長期債券＋附註 8 權益法投資（個股 DCF 標準規格 v1.1.3 第 3a 節「非營業權益投資計入」）
+n7 = sec("Q", "Note 7 - Financial Instruments")
+for iid, lab, item in (("inv.ltGov.20260930", "Long-term government securities", "長期政府債券（Other assets；公允價值）"),
+                       ("inv.ltCorp.20260930", "Long-term corporate debt securities", "長期公司債券（Other assets；公允價值）")):
+    k = find(Q, lambda l, lab=lab: l.strip().startswith(lab), n7)
+    tv = trailing(Q[k])
+    add(iid, item, tv[-1], UNIT, "20260930", "Q", k, "附註 7 Financial Instruments 公允價值表（第二讀：同列成本＋未實現利益＋未實現損失）",
+        second=tv[0] + tv[1] + tv[2], second_src="同列 Cost＋Unrealized Gain＋Unrealized Loss")
+v, kk = tnum(r"equity method investments of \$([\d,]+) million and \$([\d,]+)", n7)
+add("inv.eqMethod.20260930", "未合併關聯企業權益法投資（含 The Boring Company，公允價值選擇權）", v, UNIT, "20260930", "Q", kk, "附註 8 Investments in Unconsolidated Affiliates", q=LASTQ,
+    note="單一原文句（資產負債表併入 Other assets，未單列）；2026Q3 TBC 公允價值未實現利益 561 列 Other income（9M 現金流量表調整 532），不進 EBIT／FCFF")
+add("inv.nonOp.20260930", "非營業投資合計（長期債券＋權益法投資）", V("inv.ltGov.20260930") + V("inv.ltCorp.20260930") + V("inv.eqMethod.20260930"), UNIT, "20260930", "Q", kk,
+    "附註 7、8 衍生", tag="[Derived]", q="", note="283＋14＋653；受限現金（Other assets 內 1,393＋144）不計")
 v, kk = tnum(r"\$([\d,]+) million and \$([\d,]+) million, respectively, of\s+Megapack", n5, 2)
 add("tesla.megapack.9m2026", "向 Tesla 購買 Megapack（9M，關係人，列 PP&E）", v, UNIT, "9m2026", "Q", kk, "附註 17", q=LASTQ, second=float(re.search(r"related party of \$(\d+)", Q[find(Q, lambda l: l.strip().startswith("Purchases of property, plant, and equipment (related party"))]).group(1)), second_src="現金流量表 PP&E 購置括號 related party of $480")
 k = find(Q, lambda l: "over 11,100 Starlink broadband and mobile satellites" in l)

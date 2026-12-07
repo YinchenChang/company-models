@@ -9,7 +9,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-VER="${VER:-0.2.12}"; VT="${VER//./}"; VDATE="${VDATE:-20261124}"
+VER="${VER:-0.2.13}"; VT="${VER//./}"; VDATE="${VDATE:-20261207}"
 OUTNAME="${VDATE}_SpaceX個股模型_v${VER}.xlsx"
 SJ="spacex/data/sens_v${VT}_${VDATE}.json"
 python3 spacex/facts_2026q3.py > /dev/null           # 事實總帳（兩讀核對；不一致即失敗）
@@ -27,6 +27,7 @@ ROWMAP="$WD/rowmap.json" python3 spacex/build_spacex.py "$WD/raw.xlsx" --sens "$
 mkdir -p "$WD/out" spacex/dist
 LC_ALL=C.UTF-8 soffice -env:UserInstallation=file://$WD/lo --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir "$WD/out" "$WD/raw.xlsx" > /dev/null 2>&1
 cp "$WD/out/raw.xlsx" "spacex/dist/$OUTNAME"
+python3 tools/model_governance/excel_names.py --fix "spacex/dist/$OUTNAME"   # v0.2.13：存 dist 前修 A1／R1C1 撞名
 python3 spacex/check_v02.py "spacex/dist/$OUTNAME"
 python3 tools/in_layout/check_in_layout.py "spacex/dist/$OUTNAME"
 python3 tools/sens_coverage/check_sens_coverage.py "spacex/dist/$OUTNAME" --require-keycol  # 敏感度覆蓋（原則第 9 節）
