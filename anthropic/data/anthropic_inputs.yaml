@@ -350,27 +350,27 @@ rows:
   range_why: "開關"
   note: "非現金：不影響自由現金流"
 - key: p_overallot_switch
-  name: "超額配售計入（1＝淨募資加（93.7 − 84.6）× ipo_px ÷ 74、Val 股數加 123.75M；0＝不計，基準）"
+  name: "超額配售計入（1＝淨募資加（117.0 − 104.8）× ipo_px ÷ 83、Val 股數加 147.0M，基準；0＝不計）"
   index: "—"
   unit: "開關"
-  value: 0
+  value: 1
   lo: 0
   hi: 1
   tag: "Decision"
-  basis: "工作單 20261111 v0.2.0 B1：超額配售不計，Sens 計"
+  basis: "v0.2.6：8-K（2026-11-25 申報）Item 8.01 載明 11-20 完成 IPO，含承銷商全額行使 147,000,000 股超額配售（SRC_ANT_655），屬已發生事件，改計入基準；v0.2.0–v0.2.5 依工作單 20261111 B1 不計"
   range_why: "開關"
-  note: ""
+  note: "Sens oa 案＝不計（v0.2.5 以前口徑）"
 - key: ipo_px
-  name: "IPO 發行價（初步招股說明書區間中點；淨募資、私募股數、選擇權庫藏股、pro forma 現金依此連動）"
+  name: "IPO 發行價（正式招股書 424B4 定價；淨募資、私募股數、選擇權庫藏股、pro forma 現金依此連動）"
   index: "—"
   unit: "$/股"
-  value: 74
-  lo: 70
-  hi: 78
+  value: 83
+  lo: 83
+  hi: 83
   tag: "Decision"
-  basis: "初步招股說明書區間 70–78 的中點（SRC_ANT_522）。實際 IPO 定價 83 與加碼發行屬正式招股書滾入，不在 px1120 範圍；現價改由 mkt_px 讀取，與本列分開"
-  range_why: "初步招股說明書區間 70–78；Sens 用 70／78"
-  note: "淨募資與代扣稅款依每 $1 敏感度連動；私募股數＝26.0 ÷ 價格。只放發行價，不放市價"
+  basis: "v0.2.6：正式招股說明書 424B4（2026-11-19）封面定價 $83.00（SRC_ANT_643）；v0.2.0–v0.2.5 為初步招股說明書區間 70–78 中點 74（SRC_ANT_522）。現價另由 mkt_px 讀取"
+  range_why: "已定價，無區間（低＝高＝83）；初步招股說明書區間 70–78 只在 Sens px 反事實案與 parity kb_ipo_px_hi 情境使用（tools/val_sens.py 直接設定）"
+  note: "淨募資與代扣稅款以 424B4 在 $83 的數值為錨、依每 $1 敏感度（初步招股說明書）連動；私募股數＝26.0 ÷ 價格。只放發行價，不放市價"
 - key: mkt_px
   name: "現價（市價）＝2026-11-20 收盤（Nasdaq：ANT）"
   index: "—"
@@ -381,7 +381,7 @@ rows:
   tag: "Verified"
   basis: "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20 88.910004（markets/invest_map/data/closes_20261109_20261120.csv，ANT）"
   range_why: "已掛牌收盤價，無區間"
-  note: "只供 VAL_Px（現價）及上檔空間、評等、反向 DCF 等以現價比較之處讀取；不影響淨募資、股數、pro forma 現金（那些讀 ipo_px）"
+  note: "只供 VAL_Px（現價）及上檔空間、評等、反向 DCF 等以現價比較之處讀取；不影響淨募資、股數、pro forma 現金（那些讀 ipo_px＝83）"
 - key: val_tax
   name: "稅率（美國聯邦法定）"
   index: "—"

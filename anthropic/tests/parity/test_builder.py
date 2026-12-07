@@ -268,7 +268,8 @@ def _ids():
 
 # v0.2.0（初步招股說明書）的新開關：全關＝v0.1.9；歷史回歸一律先關閉（C4 Lambda 扣除與超額配售基準已為 0）
 V020_SWITCHES = ("p_ipo_base_switch", "p_cond_pp_switch", "p_cmt_post_switch", "p_msft_switch", "p_cond_cmt_switch", "p_q4_rr_switch",
-                 "p_sbc_ipo_switch", "p_sbc_floor_switch")
+                 "p_sbc_ipo_switch", "p_sbc_floor_switch",
+                 "p_overallot_switch")   # v0.2.6：超額配售基準改 1（8-K 全額行使），回到 v0.1.9 也須關閉
 
 
 def _v020_off():
@@ -579,23 +580,24 @@ def test_v020_switches_off_reproduce_v019(eng):
 
 
 def test_v020_b1_ipo_in_base(eng):
-    """B1：2026 股權流入＝已到位 110.40 ＋（淨募資 84.6 − RSU 代扣稅款 3.8，依 ipo_px 每 $1 ±0.793／±0.052）；S2 不重複計入 NVIDIA（B2）。"""
+    """B1：2026 股權流入＝已到位 110.40 ＋（淨募資 104.8 − RSU 代扣稅款 4.3〔424B4，$83〕，依 ipo_px 每 $1 ±0.793／±0.052）＋超額配售 12.2（8-K 全額行使）；S2 不重複計入 NVIDIA（B2）。"""
     s, i = _ids()
     g = lambda k: eng.get_name(s[k])  # noqa: E731
     px = eng.get_name(i["ipo_px"])
-    net = g("pros_net_proceeds") + g("pros_net_per_dollar") * (px - g("pros_px_mid")) - (g("pros_rsu_withhold") + g("pros_rsu_withhold_per_dollar") * (px - g("pros_px_mid")))
-    assert abs(eng.get_name("FND_IPONet") - net) < 1e-9 and abs(net - 80.8) < 1e-9
+    net = g("pros4_net_proceeds") + g("pros_net_per_dollar") * (px - g("pros4_px")) - (g("pros4_rsu_withhold") + g("pros_rsu_withhold_per_dollar") * (px - g("pros4_px")))
+    assert abs(eng.get_name("FND_IPONet") - net) < 1e-9 and abs(net - 100.5) < 1e-9
+    oa = eng.get_name(i["p_overallot_switch"]) * (g("pros4_net_proceeds_oa") - g("pros4_net_proceeds")) * px / g("pros4_px")   # v0.2.6：8-K 全額行使
     eq = eng.get_name("FND_EquityIn")
-    assert abs(eq[1] - (eng.get_name("FND_Committed")[1] + net)) < 1e-9 and all(v == 0 for k, v in enumerate(eq) if k != 1)
-    assert abs(eng.get_name("FND_ProFormaCash") - g("pros_cash_pf")) < 1e-9            # 價格 74 時＝原文 212.684
+    assert abs(eq[1] - (eng.get_name("FND_Committed")[1] + net + oa)) < 1e-9 and all(v == 0 for k, v in enumerate(eq) if k != 1)
+    assert abs(eng.get_name("FND_ProFormaCash") - g("pros4_cash_pf")) < 1e-9            # 價格 83 時＝424B4 原文 232.351
 
 
 def test_v020_d1_q4_and_e_sbc(eng):
-    """D1：2026Q4＝81 ÷ 4＝20.25；E1：2026 股權報酬含 14.2（只 2026）；E2：2027、2028 股權報酬 ≥ 攤銷 12.05、9.0375，攤銷合計 24.1。"""
+    """D1：2026Q4＝81 ÷ 4＝20.25；E1：2026 股權報酬含 14.7（424B4；只 2026）；E2：2027、2028 股權報酬 ≥ 攤銷 12.05、9.0375，攤銷合計 24.1。"""
     s, _i = _ids()
     assert abs(eng.get_name("REV_Q4_2026") - 20.25) < 1e-9
     ipo = eng.get_name("COST_SBC_IPO")
-    assert abs(ipo[1] - eng.get_name(s["pros_sbc_pf_mod"])) < 1e-9 and all(v == 0 for k, v in enumerate(ipo) if k != 1)
+    assert abs(ipo[1] - eng.get_name(s["pros4_sbc_pf_mod"])) < 1e-9 and all(v == 0 for k, v in enumerate(ipo) if k != 1)
     am, fl, sbc = eng.get_name("COST_SBC_Amort"), eng.get_name("COST_SBC_Floor"), eng.get_name("COST_SBC")
     assert abs(sum(am) - eng.get_name(s["pros_sbc_unrec"])) < 1e-9 and abs(am[2] - 12.05) < 1e-9 and abs(am[3] - 9.0375) < 1e-9
     assert fl[1] == 0 and fl[4] == 0 and fl[5] == 0 and sbc[2] >= fl[2] and sbc[3] >= fl[3]
@@ -618,12 +620,14 @@ def test_v020_val_identities(eng):
     assert abs(n("VAL_Up_W") - up) < 1e-12
     want = "強力買進" if up > 0.5 else "買進" if up > 0.25 else "中立" if up >= -0.25 else "放空" if up >= -0.5 else "強力放空"
     assert n("VAL_Rating") == want
-    px = eng.get_name(i["ipo_px"])   # 股數讀發行價 ipo_px（74），不讀市價 mkt_px
-    sh = (g("pros_shares_post") - g("pros_pp_shares_mid") + g("pros_pp_total") / px * 1000 + g("pros_options") * max(0, 1 - g("pros_option_strike") / px)
+    px = eng.get_name(i["ipo_px"])   # 股數讀發行價 ipo_px（v0.2.6：424B4 定價 83），不讀市價 mkt_px
+    sh = (g("pros4_shares_post") - g("pros4_pp_shares") + g("pros_pp_total") / px * 1000 + g("pros_options") * max(0, 1 - g("pros_option_strike") / px)
           + g("pros_rsu_unvested") + g("pros_rsu_new") + g("pros_vmo")
-          + g("pros_rollover_shares") + g("pros_acq_issuances") + g("pros_acq_holdback") + g("pros_matching_issuance")) / 1000   # v0.2.5：Amazon 滾存票據與小額增發
-    assert abs(n("VAL_Shares") - sh) < 1e-9
-    assert abs(n("VAL_NetCash") - (g("pros_cash_pf") - g("pros_fin_lease_pv"))) < 1e-9
+          + g("pros4_rollover_shares") + g("pros_acq_issuances") + g("pros_acq_holdback") + g("pros_matching_issuance")) / 1000   # v0.2.5：Amazon 滾存票據與小額增發；v0.2.6：424B4
+    oa = eng.get_name(i["p_overallot_switch"])
+    assert abs(n("VAL_Shares") - (sh + oa * g("pros4_overallot_shares") / 1000)) < 1e-9
+    assert abs(sh - g("pros4_fd_total") / 1000) < 1e-6                                  # v0.2.6：＝424B4 第 26 頁股數表合計
+    assert abs(n("VAL_NetCash") - (g("pros4_cash_pf") + oa * (g("pros4_net_proceeds_oa") - g("pros4_net_proceeds")) - g("pros_fin_lease_pv"))) < 1e-9
     assert all(n(f"VAL_TP_DCF_{x}") >= n("VAL_NetCashPS") * (1 + n("VAL_Ke")) - 1e-9 for x in "ABC")          # 下限＝淨現金每股（推到目標時點）
     assert abs(n("VAL_Ke") - (n("VAL_Rf") + n("VAL_Beta") * n("VAL_ERP"))) < 1e-12
     assert abs(n("VAL_EV_B") - (n("VAL_PVExp_B") + n("VAL_PVTV_B"))) < 1e-9

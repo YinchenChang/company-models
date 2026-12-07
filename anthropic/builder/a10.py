@@ -2,7 +2,7 @@
 Cost 第二十七節（含 D1／D2 對照：Revenue 頁尾有價格事件表，不附加列）、Funding 第十六節，皆附加在頁尾，既有列編號不變。估值頁 Val 另在 a11.py。
 
 - B1（p_ipo_base_switch）：IPO＋同步私募淨募資 − RSU 代扣稅款進 2026 基準股權流入（Funding 第三節 c_ipo、第四節 eq 引用本節 p_ipo_net、p_ipo_base）；
-  淨募資與代扣稅款依每 $1 敏感度隨 ipo_px 連動；超額配售由 p_overallot_switch 控制（基準 0）。
+  淨募資與代扣稅款依每 $1 敏感度隨 ipo_px 連動；超額配售由 p_overallot_switch 控制（v0.2.6 起基準 1：8-K 全額行使）。v0.2.6 起錨點改正式招股書 424B4（$83）。
 - B2（p_cond_pp_switch）：Google NPA 剩餘 20 → 10、NVIDIA 10 → 併入私募（0）、AMD 5 → 2.5（a4 第三節公式直接選用）。
 - B3：9-30 流動性與 pro forma 對照（只對照）。
 - C1–C5：9-30 後新簽 105.7（a9 s1a_post）、Microsoft 47.2（a3 合約 T）、附條件 186.2（a9 s1a_cond）、Lambda 34.9 扣除讀法（本節 p_lamd → a7 s1u_raw）、
@@ -52,8 +52,8 @@ def build(ctx):
     K.add("p_c5r", "C5 比例：模型（不含無固定金額）÷ 451.6 − 1", "比例", only25(f"=«p_c5x@$»/«p_c5p@$»-{one}"),
           "取代既有限制「2027–2030 合約付款比推算高約 22%」的口徑（推算 → 原文）", name="COST_ProsBy2030Ratio", name_cols="D")
     # E1／E2
-    K.add("p_sbcipo", "E1 pro forma RSU 修改追加股權報酬（2026Q4 一次性；開關 × 14.2；不進每人基準、不外推）", "$B",
-          lambda i, c: f"={I('p_sbc_ipo_switch')}*{S('pros_sbc_pf_mod')}*({c}$6={y26})", "SRC_ANT_551；非現金", name="COST_SBC_IPO")
+    K.add("p_sbcipo", "E1 pro forma RSU 修改追加股權報酬（2026Q4 一次性；開關 × 14.7〔424B4〕；不進每人基準、不外推）", "$B",
+          lambda i, c: f"={I('p_sbc_ipo_switch')}*{S('pros4_sbc_pf_mod')}*({c}$6={y26})", "SRC_ANT_652（424B4 第 131 頁，以 $83；v0.2.5 為 14.2）；非現金", name="COST_SBC_IPO")
     K.add("p_sbcr", "E2 未認列股權報酬（RSU）年攤銷＝24.1 ÷ 2.0 年", "$B/年", only25(f"={S('pros_sbc_unrec')}/{S('pros_sbc_unrec_yrs')}"), "SRC_ANT_553、554；直線（Derived）")
     stub = f"({one}-{m9}/{months})"
     K.add("p_sbca", "E2 攤銷時程（2026＝Q4；2027＝全年；2028＝餘額）", "$B",
@@ -82,30 +82,30 @@ def build(ctx):
 
     # ═════════════ Funding 第十六節：B1–B3 ═════════════
     F.section("十六、v0.2.0 初步招股說明書（2026-11-10）：B1 IPO＋同步私募進基準（p_ipo_base_switch）、B2 條件式改讀、B3 流動性與 pro forma 對照")
-    px, mid = I("ipo_px"), S("pros_px_mid")
-    F.add("p_px", "發行價（ipo_px＝區間中點 74，區間 70–78；現價另讀 mkt_px）", "$/股", only25(f"={px}"), "INP；SRC_ANT_522")
-    F.add("p_net", "B1 公司淨募資（IPO＋私募；不含超額配售）＝84.6 ＋ 0.793 ×（價格 − 74）", "$B", only25(f"={S('pros_net_proceeds')}+{S('pros_net_per_dollar')}*(«p_px@$»-{mid})"),
-          "SRC_ANT_534、536")
-    F.add("p_wh", "B1 RSU 淨結算代扣稅款＝3.8 ＋ 0.052 ×（價格 − 74）", "$B", only25(f"={S('pros_rsu_withhold')}+{S('pros_rsu_withhold_per_dollar')}*(«p_px@$»-{mid})"),
-          "SRC_ANT_537、538；以募資支付")
-    F.add("p_ipo_net", "B1 進基準的 IPO＋私募淨額＝淨募資 − 代扣稅款", "$B", only25("=«p_net@$»-«p_wh@$»"), "價格 74 時 80.8", name="FND_IPONet", name_cols="D")
-    F.add("p_oa", "B1 超額配售淨額（不計；Sens）＝（93.7 − 84.6）× 價格 ÷ 74", "$B",
-          only25(f"=({S('pros_net_proceeds_oa')}-{S('pros_net_proceeds')})*«p_px@$»/{mid}"), "SRC_ANT_535、534（Derived）")
+    px, mid = I("ipo_px"), S("pros4_px")
+    F.add("p_px", "發行價（ipo_px＝正式招股書定價 83；現價另讀 mkt_px）", "$/股", only25(f"={px}"), "INP；SRC_ANT_643（424B4 封面）")
+    F.add("p_net", "B1 公司淨募資（IPO＋私募；不含超額配售）＝104.8 ＋ 0.793 ×（價格 − 83）", "$B", only25(f"={S('pros4_net_proceeds')}+{S('pros_net_per_dollar')}*(«p_px@$»-{mid})"),
+          "SRC_ANT_647（424B4 第 21、129 頁）；每 $1 敏感度 0.793 沿用初步招股說明書（SRC_ANT_536），只在 ipo_px ≠ 83 的 Sens 反事實案使用")
+    F.add("p_wh", "B1 RSU 淨結算代扣稅款＝4.3 ＋ 0.052 ×（價格 − 83）", "$B", only25(f"={S('pros4_rsu_withhold')}+{S('pros_rsu_withhold_per_dollar')}*(«p_px@$»-{mid})"),
+          "SRC_ANT_649（424B4 第 129 頁）、538；以募資支付")
+    F.add("p_ipo_net", "B1 進基準的 IPO＋私募淨額＝淨募資 − 代扣稅款", "$B", only25("=«p_net@$»-«p_wh@$»"), "價格 83 時 100.5（v0.2.5 以 74 為 80.8）", name="FND_IPONet", name_cols="D")
+    F.add("p_oa", "B1 超額配售淨額（8-K：全額行使，基準計入）＝（117.0 − 104.8）× 價格 ÷ 83", "$B",
+          only25(f"=({S('pros4_net_proceeds_oa')}-{S('pros4_net_proceeds')})*«p_px@$»/{mid}"), "SRC_ANT_648、647（Derived）；行使見 SRC_ANT_655")
     F.add("p_ipo_base", "B1 計入基準的 IPO 流入（開關 × IPO 列＋超額配售開關 × 超額配售淨額）", "$B",
           lambda i, c: f"={I('p_ipo_base_switch')}*«c_ipo»+{I('p_overallot_switch')}*«p_oa@$»*({c}$6={I('ipo_year')})", "第四節 eq 引用本列", name="FND_IPOInBase")
     F.add("p_pp", "B1 其中：同步私募（Google 10、NVIDIA 10、AMD 2.5、Broadcom 1、Micron 1、Microsoft 1、TSMC 0.5）", "$B",
           only25("=" + "+".join(S(f"pros_pp_{k}") for k in ("google", "nvda", "amd", "avgo", "mu", "msft", "tsm"))), "SRC_ANT_526–532")
     F.add("p_ppc", "B1 檢查：私募逐家合計 − 26.0", "$B", only25(f"=«p_pp@$»-{S('pros_pp_total')}"), "應為 0")
     F.add("p_pp_sh", "B1 私募股數（百萬股）＝26.0 ÷ 價格 × 1000", "百萬股", only25(f"={S('pros_pp_total')}/«p_px@$»*{I('m_to_b')}"),
-          "SRC_ANT_525；價格 74 時 351.35（SRC_ANT_533）")
+          "SRC_ANT_525；價格 83 時 313.25（SRC_ANT_646）")
     F.add("p_cond", "B2 條件式（2027）：Amazon 15＋Google（本版 10）＋AMD（本版 2.5）；NVIDIA（本版 0）", "$B",
           only25("=«c_amzn@F»+«c_googl@F»+«c_amd@F»+«c_nvda@E»"), "第三節")
     # B3
     F.add("p_liq", "B3 9-30 流動性（發行前）＝現金 95.6＋短投 36.3＋循環額度可用 14.8", "$B", only26(f"={S('pros_liq_0930')}"), "SRC_ANT_561；只對照")
     F.add("p_liqc", "B3 檢查：流動性 −（S-1/A 9-30 現金與短投＋循環額度可用）", "$B", only26(f"=«p_liq»-({S('cash_s1a_2026_09_30')}+{S('pros_revolver_avail')})"), "原文捨入")
-    F.add("p_pf", "B3 pro forma as adjusted 現金、約當現金與短投（9-30；以 74；已扣代扣稅款）", "$B", only26(f"={S('pros_cash_pf')}"), "SRC_ANT_560")
-    F.add("p_pfm", "B3 pro forma 依價格連動＝212.684 ＋（淨募資 − 代扣稅款）對價格的變動", "$B",
-          only26(f"=«p_pf»+(«p_ipo_net@$»-({S('pros_net_proceeds')}-{S('pros_rsu_withhold')}))"), "估值頁淨現金使用", name="FND_ProFormaCash", name_cols="E")
+    F.add("p_pf", "B3 pro forma as adjusted 現金、約當現金與短投（9-30；以 83；已扣代扣稅款；不含超額配售）", "$B", only26(f"={S('pros4_cash_pf')}"), "SRC_ANT_651（424B4 第 132 頁）")
+    F.add("p_pfm", "B3 pro forma 依價格連動＝232.351 ＋（淨募資 − 代扣稅款）對價格的變動", "$B",
+          only26(f"=«p_pf»+(«p_ipo_net@$»-({S('pros4_net_proceeds')}-{S('pros4_rsu_withhold')}))"), "估值頁淨現金使用", name="FND_ProFormaCash", name_cols="E")
     F.add("p_q4f", "B3 模型 2026 Q4 自由現金流＝2026 全年 − 前九月（S-1/A 營業現金流 − 資本支出 − 租賃資產預付）", "$B",
           only26(f"=«fcf»-({S('ocf_s1a_2026_9m')}-{S('capex_s1a_2026_9m')}-{S('leasepre_s1a_2026_9m')})"), "SRC_ANT_518–520")
     F.add("p_pfx", "B3 模型 2026 年底現金 − Q4 自由現金流（模型隱含 9-30 pro forma）", "$B", only26("=«end»-«p_q4f»"), "")
@@ -127,7 +127,7 @@ def checks(ctx):
         ("p_q4", "v0.2.0 D1：2026 Q4 營收（$B）", "=REV_Q4_2026", None, "info", "開關 1：20.25；0：16.956"),
         ("p_totc", "v0.2.0 C1：三段＋短期 − 承諾總額 900.9（$B）", d(K, "p_totc"), None, "info", "原文捨入"),
         ("p_c5", "v0.2.0 C5：模型 2026Q4–2030 合約付款（不含無固定金額）÷ 2030 年前發生 451.6 − 1", "=COST_ProsBy2030Ratio", None, "info", "只對照"),
-        ("p_sbcc", "v0.2.0 E1：2026 股權報酬中的 RSU 修改 − 開關 × 14.2（$B）", f"={K.name}!$E${K.rows['p_sbcipo']}-{I('p_sbc_ipo_switch')}*{ctx.D.S('pros_sbc_pf_mod')}",
+        ("p_sbcc", "v0.2.0 E1：2026 股權報酬中的 RSU 修改 − 開關 × 14.7（$B；v0.2.6 424B4）", f"={K.name}!$E${K.rows['p_sbcipo']}-{I('p_sbc_ipo_switch')}*{ctx.D.S('pros4_sbc_pf_mod')}",
          0, "tol", "只在 2026 欄；不進每人基準"),
         ("p_sbca", "v0.2.0 E2：攤銷時程 2026Q4–2028 合計 − 24.1（$B）", f"=SUM({K.name}!$E${K.rows['p_sbca']}:$G${K.rows['p_sbca']})-{ctx.D.S('pros_sbc_unrec')}", 0, "tol", ""),
         ("p_ppc", "v0.2.0 B1：私募逐家合計 − 26.0（$B）", d(F, "p_ppc"), 0, "tol", ""),

@@ -1,7 +1,7 @@
 """Anthropic v0.2.0 估值頁 Val（工作單 20261111 F1–F10；docs/plan/個股DCF標準規格.md FCFF 版；版面參考 spacex/build_spacex.py 的 Val 頁）。
 
 M 線規格例外「AI 收支模型不加 DCF 腿」（2026-11-05）因公司掛牌而失效（J5 預設：DCF＋Comparable 各半）。
-- 評價日 2026-09-30（pro forma 資產負債表日）；目標時點 12 個月（以 ke 推進）；現價＝mkt_px（2026-11-20 收盤 88.91）；發行價 ipo_px（74）只帶動募資與股數。
+- 評價日 2026-09-30（pro forma 資產負債表日）；目標時點 12 個月（以 ke 推進）；現價＝mkt_px（2026-11-20 收盤 88.91）；發行價 ipo_px（v0.2.6 起＝424B4 定價 83；v0.2.5 以前為區間中點 74）只帶動募資與股數。
 - FCFF＝EBIT（現金口徑＝Funding F06：營收淨額 − 算力現金 − 非算力〔不含股權報酬〕− 股權報酬；股權報酬只扣未來新授：IPO 一次性 RSU 與既有獎酬攤銷加回，因該批 RSU 已計入評價股數）− 稅 − 自建資本支出 − 營運資金增加。
   算力為服務／租賃付款，已在 EBIT 扣除 → 折舊 − 資本支出＝0（F03 自建資本支出另扣）。稅＝21% × 正 EBIT，扣除 2026Q4 起自身虧損累積的 NOL。
 - 欄：2026Q4（＝FY2026 − 前九月實際代理）、2027–2030（模型）、2031–2033（延伸：營收淨額年增由 FY2030 值線性收斂到 ext_g33；EBIT 利益率維持 FY2030＋ext_m_add 線性）。
@@ -115,26 +115,28 @@ def build(ctx):
     sec("2. 評價日股數（十億股）與淨現金（工作單 F5）")
     px = I("mkt_px")
     row("px", "現價＝mkt_px（2026-11-20 收盤；v0.2.3 為 IPO 區間中點 74）", "$/股", [f"={px}"], fmt="#,##0.00", name="VAL_Px")
-    row("ipx", "發行價 ipo_px（初步招股說明書區間中點 74；私募股數、選擇權庫藏股、pro forma 現金依此，不隨市價）", "$/股", [f"={I('ipo_px')}"], fmt="#,##0.00")
-    row("pxlo", "價格區間下緣", "$/股", [f"={S('pros_px_mid')}_Lo"], fmt="#,##0.00", name="VAL_PxLo")
-    row("pxhi", "價格區間上緣", "$/股", [f"={S('pros_px_mid')}_Hi"], fmt="#,##0.00", name="VAL_PxHi")
-    row("sh_post", "發行後股數（含首次公益發行、私募以 $74 計）", "十億股", [f"={S('pros_shares_post')}/{m2b}"], fmt="0.0000", note="SRC_ANT_539")
-    row("sh_pp", "私募股數依價格調整＝26.0 ÷ 價格 − 351.35M", "十億股", [f"={S('pros_pp_total')}/{c('ipx')}-{S('pros_pp_shares_mid')}/{m2b}"], fmt="0.0000", note="SRC_ANT_525、533")
+    row("ipx", "發行價 ipo_px（正式招股書 424B4 定價 83；私募股數、選擇權庫藏股、pro forma 現金依此，不隨市價）", "$/股", [f"={I('ipo_px')}"], fmt="#,##0.00")
+    row("pxlo", "初步招股說明書價格區間下緣（定價前；只對照）", "$/股", [f"={S('pros_px_mid')}_Lo"], fmt="#,##0.00", name="VAL_PxLo")
+    row("pxhi", "初步招股說明書價格區間上緣（定價前；只對照）", "$/股", [f"={S('pros_px_mid')}_Hi"], fmt="#,##0.00", name="VAL_PxHi")
+    row("sh_post", "發行後股數（含首次公益發行、私募以 $83 計；不含超額配售）", "十億股", [f"={S('pros4_shares_post')}/{m2b}"], fmt="0.0000", note="SRC_ANT_650（424B4 第 20–21 頁；v0.2.5 為 S-1/A 13,086.67M，SRC_ANT_539）")
+    row("sh_pp", "私募股數依價格調整＝26.0 ÷ 價格 − 313.25M（價格 83 時＝0）", "十億股", [f"={S('pros_pp_total')}/{c('ipx')}-{S('pros4_pp_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_525、646")
     row("sh_pbi", "扣：首次公益發行（val_pbi_switch＝0 時扣除；基準含）", "十億股", [f"=-(1-{I('val_pbi_switch')})*{S('pros_pbi_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_541")
     row("sh_opt", "選擇權庫藏股法＝1,774.34M ×（1 − 2.91 ÷ 價格）", "十億股", [f"={S('pros_options')}/{m2b}*MAX(0,1-{S('pros_option_strike')}/{c('ipx')})"], fmt="0.0000",
         note="SRC_ANT_542、543")
     row("sh_rsu", "RSU（服務條件未滿 1,026.66M＋9-30 後新授 47.04M；全額）", "十億股", [f"=({S('pros_rsu_unvested')}+{S('pros_rsu_new')})/{m2b}"], fmt="0.0000", note="SRC_ANT_544、545")
     row("sh_vmo", "捐贈配對已歸屬義務 553.44M（val_vmo_switch；基準含）", "十億股", [f"={I('val_vmo_switch')}*{S('pros_vmo')}/{m2b}"], fmt="0.0000", note="SRC_ANT_546")
-    row("sh_roll", "Amazon 滾存可轉換票據 1,563.62M（val_roll_switch；基準含；深度價內視為已轉換，面額不列債務）", "十億股", [f"={I('val_roll_switch')}*{S('pros_rollover_shares')}/{m2b}"], fmt="0.0000",
-        note="SRC_ANT_637（S-1/A 第 25 頁 Rollover notes）；規格 3a 深度價內門檻見下列；帳面公允價值 110.873 只對照（SRC_ANT_638）")
+    row("sh_roll", "Amazon 滾存可轉換票據 1,547.68M（val_roll_switch；基準含；深度價內視為已轉換，面額不列債務）", "十億股", [f"={I('val_roll_switch')}*{S('pros4_rollover_shares')}/{m2b}"], fmt="0.0000",
+        note="SRC_ANT_653（424B4 第 26 頁 Rollover notes；v0.2.5 為 S-1/A 1,563.62M）；規格 3a 深度價內門檻見下列；帳面公允價值 109.742 只對照（SRC_ANT_654）")
     row("sh_addl", "其他增發：收購增發 1.41M＋收購保留 1.59M＋9-30 後捐贈配對已發行 27.99M", "十億股", [f"=({S('pros_acq_issuances')}+{S('pros_acq_holdback')}+{S('pros_matching_issuance')})/{m2b}"], fmt="0.0000",
         note="SRC_ANT_640–642（S-1/A 第 25 頁 Additional Adjustments）")
-    row("sh_oa", "超額配售 123.75M（p_overallot_switch；基準 0）", "十億股", [f"={I('p_overallot_switch')}*{S('pros_overallot_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_524")
+    row("sh_oa", "超額配售 147.0M（p_overallot_switch；v0.2.6 起基準 1：8-K 全額行使）", "十億股", [f"={I('p_overallot_switch')}*{S('pros4_overallot_shares')}/{m2b}"], fmt="0.0000", note="SRC_ANT_645（424B4）、655（8-K 2026-11-25 Item 8.01）")
     row("shares", "評價股數合計", "十億股", [f"=SUM(C{P['sh_post']}:C{P['sh_oa']})"], fmt="0.0000", name="VAL_Shares", bold=True)
     row("roll_itm", "對照：現價 ÷ Amazon 可轉債較高轉換價（≥ 3 倍＝深度價內）", "倍", [f"={c('px')}/{S('pros_amzn_conv_px_2024')}"], fmt="0.0",
         note="SRC_ANT_639（2024 NPA 轉換價 5.0478；2023 NPA 為 2.0928）；只對照，不進股數合計")
+    row("fd424", "對照：評價股數（超額配售前）− 424B4 第 26 頁股數表合計 18,137.59M（應約為 0）", "十億股", [f"={c('shares')}-{c('sh_oa')}-{S('pros4_fd_total')}/{m2b}"], fmt="0.000000",
+        note="SRC_ANT_656；只對照，不進計算；基準情境（各開關＝1、ipo_px＝83）下差 0")
     row("cash", "pro forma 現金與短投（9-30；依價格連動；已扣 RSU 代扣稅款）", "$B", [f"=FND_ProFormaCash"], note="Funding 第十六節 p_pfm；SRC_ANT_560")
-    row("cash_oa", "＋超額配售淨額（p_overallot_switch；基準 0）", "$B", [f"={I('p_overallot_switch')}*Funding!$D${F.rows['p_oa']}"], note="Funding 第十六節 p_oa")
+    row("cash_oa", "＋超額配售淨額（p_overallot_switch；v0.2.6 起基準 1）", "$B", [f"={I('p_overallot_switch')}*Funding!$D${F.rows['p_oa']}"], note="Funding 第十六節 p_oa")
     row("debt", "− 融資租賃負債（現值，表內；F-35）；循環額度已提領 0；Amazon 滾存可轉換票據視為已轉換（股數已計），不列債務", "$B", [f"={S('pros_fin_lease_pv')}"], note="SRC_ANT_593（F-35 現值 1.674）；工作單 F4 的 1.95 為未折現額（SRC_ANT_566）")
     row("netcash", "淨現金＝現金 ＋ 超額配售 − 融資租賃", "$B", [f"={c('cash')}+{c('cash_oa')}-{c('debt')}"], name="VAL_NetCash", bold=True)
     sec("1b. WACC")
@@ -188,9 +190,9 @@ def build(ctx):
     kcol = {"C": "E", "D": "F", "E": "G"}
     asw = I("val_sbc_addback_switch")
     row("sbc_t", "股權報酬（模型；Cost 第五節，2026 為全年）", "$B", [f"=Cost!{kcol[col]}{Kc.rows['sbc']}" for col in "CDE"] + [None] * 5)
-    row("sbc_i", "其中：IPO 時 RSU 修改一次性 14.2（E1）", "$B", [f"=Cost!{kcol[col]}{Kc.rows['p_sbcipo']}" for col in "CDE"] + [None] * 5)
+    row("sbc_i", "其中：IPO 時 RSU 修改一次性 14.7（E1；v0.2.6 424B4，原 14.2）", "$B", [f"=Cost!{kcol[col]}{Kc.rows['p_sbcipo']}" for col in "CDE"] + [None] * 5)
     row("sbc_a", "既有獎酬（未認列 24.1）攤銷：2026Q4 3.01、2027 12.05、2028 9.04", "$B", [f"=Cost!{kcol[col]}{Kc.rows['p_sbca']}" for col in "CDE"] + [None] * 5)
-    row("sbc_add", "加回 EBIT 的股權報酬＝開關 ×（14.2 ＋ MIN(既有攤銷, 當期模型股權報酬 − 14.2)）；2026Q4 的模型股權報酬＝(全年 − 14.2) × 0.25", "$B",
+    row("sbc_add", "加回 EBIT 的股權報酬＝開關 ×（14.7 ＋ MIN(既有攤銷, 當期模型股權報酬 − 14.7)）；2026Q4 的模型股權報酬＝(全年 − 14.7) × 0.25", "$B",
         [f"={asw}*(C{r[0] - 2}+MIN(C{r[0] - 1},(C{r[0] - 3}-C{r[0] - 2})*{c('stub')}))"] +
         [f"={asw}*({col}{r[0] - 2}+MIN({col}{r[0] - 1},{col}{r[0] - 3}-{col}{r[0] - 2}))" for col in "DE"] + [f"={asw}-{asw}"] * 5,
         note="這批 RSU 已計入評價股數，EBIT 不再扣其費用（避免重複計算）；2029 起 0", name="VAL_SBCAddBack", name_span=("C", "J"))
