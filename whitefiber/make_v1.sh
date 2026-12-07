@@ -6,7 +6,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d /tmp/wyfi_mk.XXXX)}"; mkdir -p "$WD"
-OUTNAME="20261121_WhiteFiber個股模型_v0.4.4.xlsx"
+OUTNAME="20261206_WhiteFiber個股模型_v0.4.5.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 whitefiber/scripts/sens_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 whitefiber/scripts/reverse_v50.py --jobs "${JOBS:-2}"; fi
 if [ "${DEC:-0}" = "1" ]; then python3 whitefiber/scripts/decomp_v50.py; fi
@@ -22,6 +22,7 @@ err = [f"{ws.title}!{c.coordinate}" for ws in wb for row in ws.iter_rows() for c
 print(f"公式錯誤：{len(err)} 格")
 if err: sys.exit(f"失敗：{err[:10]}")
 PY
+python3 tools/model_governance/excel_names.py --fix "whitefiber/dist/$OUTNAME"   # G-T07（2026-12-06 補進本腳本）
 python3 whitefiber/scripts/check_v50.py "whitefiber/dist/$OUTNAME"
 python3 tools/in_layout/check_in_layout.py "whitefiber/dist/$OUTNAME"
 python3 tools/sens_coverage/check_sens_coverage.py "whitefiber/dist/$OUTNAME" --require-keycol

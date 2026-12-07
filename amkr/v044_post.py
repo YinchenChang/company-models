@@ -8,7 +8,7 @@
 #   Coord 頁末：三層協調（A 讀哪一層哪一版、B 讀取層級（同源，不判定）、C 口徑註記、D 摘要、E C0（實績）：公司實績 vs 層級隱含值）
 #   README 頁末：v1.3 展示層白話列與版本說明；標題段版號更正
 # 建檔程式在 COORD.add_sheet 之後、存檔前呼叫 apply(wb, here, SIL)。另一側讀數建置（COORD_RUN＝1）與 sens_amkr.py 建置（AMKR_SENS＝1）時不執行。
-import json, os, re
+import glob, json, os, re
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
@@ -457,14 +457,19 @@ def coord_c0(wb, SIL):
             if v is None: continue
             c = C.cell(r, 2 + j, v); c.number_format = fmt
         C.cell(r, 6, src); R[label] = r; r += 1
-    tsm = "經台積電個股模型 v0.5.4 成品（tsmc/dist；該模型讀 Siliconomics v0.22）"
+    # v0.4.7（Gemini G-A01 第 15 批 A01-amkr-03）：上游版號改讀現行成品（原寫死台積電 v0.5.4、Wattonomics v0.3.2）
+    _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    _tf = glob.glob(os.path.join(_root, "tsmc", "dist", "*.xlsx")); assert len(_tf) == 1, _tf
+    tsm_ver = re.search(r"_(v\d+(?:\.\d+)+)\.xlsx$", os.path.basename(_tf[0])).group(1)
+    wat_ver = re.search(r"v\d+(?:\.\d+)*", open(os.path.join(_root, "wattonomics", "model", "CURRENT"), encoding="utf-8").read()).group(0)
+    tsm = f"經台積電個股模型 {tsm_ver} 成品（tsmc/dist）"
     arow("AI 加速器顆數（情境 A 原始顆數；百萬顆）", [f"=In!E{ikey[f'units_{y}']}" for y in (26, 27, 28, 29)], f"{ver}：SIF_UnitsPlat_Total，{tsm}取得（In 頁 units_26–units_29，唯讀）", "0.000")
     arow("情境 B 顆數係數（÷ 原始顆數）", [None, 1, f"=In!E{ikey['um28_B']}", f"=In!E{ikey['um29_B']}"], f"{ver}：SIF_UnitsCoef_Base，{tsm}取得（In 頁 um28_B、um29_B；CY2026–27 為 1）")
     arow("封裝面積指數（2026＝1）", [f"=In!E{ikey[f'ar_{y}']}" for y in (26, 27, 28, 29)], f"{ver}：CoWoS 每片封裝數 cw_pp_*，{tsm}取得（In 頁 ar_26–ar_29；＝加速器用 CoWoS 片數 ÷ 顆數）")
     arow("2026 年部署中 Rubin 世代占比（Recon 用）", [f"=In!E{ikey['vr26']}", None, None, None], f"{ver}：vr26（In 頁，唯讀）", "0%")
-    arow("Wattonomics 錨定係數（只進 Sens 案例，不改基準）", [None] + [f"=In!E{ikey[f'wta_{y}']}" for y in (27, 28, 29)], f"{ver}：SIF_WTAnchor_Base（R4 比值＝Wattonomics ÷ 本庫推得上線 GW）；Wattonomics 現行版本 v0.3.2")
+    arow("Wattonomics 錨定係數（只進 Sens 案例，不改基準）", [None] + [f"=In!E{ikey[f'wta_{y}']}" for y in (27, 28, 29)], f"{ver}：SIF_WTAnchor_Base（R4 比值＝Wattonomics ÷ 本庫推得上線 GW）；Wattonomics 現行版本 {wat_ver}（wattonomics/model/CURRENT）")
     arow("另一側讀數 ÷ 現行基準（對帳中年份；兩讀數目標價用）", [f"={'BCDE'[i]}{r_ratio}" for i in range(4)], f"{ver}：SIF_DeployGW_AltRatio_<年>（Wattonomics 換算的產業 GW ÷ Siliconomics 基準）；上方 Coord 第 6 列")
-    C.cell(r, 1, "Wattonomics：本模型不直接讀 Wattonomics 數字；現行版本 v0.3.2，僅經 Siliconomics 的 R4 比值（Sens 錨定案例）與另一側讀數比值（對帳中年份兩讀數）間接使用。其餘產業量皆讀 Siliconomics 基準（經台積電成品）。"); R["A_note"] = r; r += 2
+    C.cell(r, 1, f"Wattonomics：本模型不直接讀 Wattonomics 數字；現行版本 {wat_ver}，僅經 Siliconomics 的 R4 比值（Sens 錨定案例）與另一側讀數比值（對帳中年份兩讀數）間接使用。其餘產業量皆讀 Siliconomics 基準（經台積電成品）。"); R["A_note"] = r; r += 2
     # ---- B. 讀取層級（同源，不判定） ----
     C.cell(r, 1, "B. 讀取層級（同源，不判定）：艾克爾讀入的 Siliconomics 值 vs 層級值（個股自層級讀入，差距恆為 0，無檢驗力；不計入對帳中項目數；規則 v1.4.2 C0 第 2 點）。"
                  "公司實績對層級隱含值的對帳見本頁 E 節「C0（實績）」").font = BOLD; R["B"] = r; r += 1

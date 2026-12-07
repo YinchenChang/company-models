@@ -62,7 +62,7 @@ asof: 2026-10-27
 | Microsoft（Azure） | 公有雲、AI 算力出租 | 市占本專案未建立；Azure FY2026 營收 1,019.4 億美元 | [本專案：microsoft_facts_20261008.json prod27.azure.fy2026] |
 | Alphabet（Google Cloud） | 公有雲、自研 TPU、Anthropic 也是其客戶 | 市占本專案未建立；Google Cloud 2025 營收 587.1 億美元 | [本專案：alphabet_facts_20261008.json is.rev.cloud.fy2025] |
 | Oracle（OCI） | AI 機房出租 | 市占本專案未建立；OCI FY2026 營收 181.0 億美元 | [本專案：oracle_facts_20261007.json is.rev.iaas.fy2026] |
-| CoreWeave | GPU 雲 | 企業價值 678.2 億美元、2027 前瞻 EV/EBITDA 4.07 倍（2026-11-20） | [本專案：20261124_Oracle個股模型_v0.5.5.xlsx Val!C35、Val!D35] |
+| CoreWeave | GPU 雲 | 企業價值 678.2 億美元、2027 前瞻 EV/EBITDA 4.07 倍（2026-11-20） | [本專案：20261206_Oracle個股模型_v0.5.6.xlsx Val!C35、Val!D35] |
 
 - 各家雲端營收期間不同，只能比量級 [判斷]。
 - Anthropic 同時向 Google（TPU）採購算力，客戶不是 AWS 獨占 [本專案：alphabet_facts_20261008.json rp.anthropic.cloudCommit]。
@@ -109,6 +109,6 @@ asof: 2026-10-27
 ## 來源
 1. 本專案：amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx（Q、Thesis、PL、CF、Val、Sens）、amazon/README.md、amazon/docs/reports/20261027_amazon_v0.3_分部架構.md（2026-10-27）
 2. 本專案：amazon/data/amazon_facts_20261008.json、amazon/company.json（2026-10-08）
-3. 本專案：microsoft/data/microsoft_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261121_Oracle個股模型_v0.5.4.xlsx（Val，CoreWeave 倍數）
+3. 本專案：microsoft/data/microsoft_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx（Val，CoreWeave 倍數）
 4. [Amazon Form 10-K FY2025（管理層名單）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)（2026-01）
 5. [Amazon will share its Q3 2026 earnings on October 29（About Amazon）](https://www.aboutamazon.com/md/news/company-news/amazon-earnings-q3-2026-report)（2026-10）

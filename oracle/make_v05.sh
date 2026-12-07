@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-OUTNAME="20261124_Oracle個股模型_v0.5.5.xlsx"
+OUTNAME="20261206_Oracle個股模型_v0.5.6.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 oracle/scripts/sens_v04.py --jobs "${JOBS:-4}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 oracle/scripts/reverse_v05.py --jobs "${JOBS:-4}"; fi
 if [ "${STRESS:-0}" = "1" ]; then python3 oracle/scripts/stress_v05.py --jobs "${JOBS:-4}"; fi
@@ -28,6 +28,7 @@ print(f"公式錯誤：{len(err)} 格；Sens 快照差 {d}")
 if err or not isinstance(d, (int, float)) or abs(d) > 1e-6:
     sys.exit(f"失敗：{err[:10]}；Sens 快照差 {d}（重跑 SENS=1 bash oracle/make_v05.sh）")
 PY
+python3 tools/model_governance/excel_names.py --fix "oracle/dist/$OUTNAME"   # G-T07（2026-12-06 補進本腳本）
 python3 oracle/scripts/check_funding_v05.py "oracle/dist/$OUTNAME" "$WD/rowmap.json"   # v0.5.0：收支模組恆等式與快照
 python3 tools/in_layout/check_in_layout.py "oracle/dist/$OUTNAME"
 python3 tools/sens_coverage/check_sens_coverage.py "oracle/dist/$OUTNAME" --require-keycol   # 原則第 9 節

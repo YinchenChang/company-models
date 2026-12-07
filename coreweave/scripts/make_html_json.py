@@ -251,7 +251,7 @@ cfg = {
             {"type": "table", "collapse": True, "summary": "展開：情境 B 逐年來源與用途", "head": [f"@Fund!A{R['FUH']}"] + [f"@Fund!{c}{R['FUH']}" for c in "DEFGHIJ"],
              "rowgen": {"sheet": "Fund", "rows": f"{FR['flow']}-{FR['dil']}", "cols": ["A", "D", "E", "F", "G", "H", "I", "J"], "fmts": ["", "n2", "n2", "n2", "n2", "n2", "n2", "n2"],
                         "row_fmt": {str(FR[k]): {c: "p1" for c in "DEFGHIJ"} for k in ("eqm", "dil")}}},
-            {"type": "table", "collapse": True, "summary": "展開：債務逐檔（第二季十季報＋第三季新增）", "head": ["@Debt!A4", "@Debt!B4", "@Debt!C4", "@Debt!D4", "@Debt!E4"],
+            {"type": "table", "collapse": True, "summary": "展開：債務逐檔（第三季十季報，本金）", "head": ["@Debt!A4", "@Debt!B4", "@Debt!C4", "@Debt!D4", "@Debt!E4"],
              "rowgen": {"sheet": "Debt", "rows": f"5-{R['D']['diff']}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "", "", "p2", "n3"]}},
             {"type": "table", "collapse": True, "summary": "展開：到期與攤還表、再融資備忘", "head": [f"@Debt!A{R['D']['hdr']}"] + [f"@Debt!{c}{R['D']['hdr']}" for c in "DEFGHIJ"],
              "rowgen": {"sheet": "Debt", "rows": f"{R['D']['old']}-{R['D']['refi']}", "cols": ["A", "D", "E", "F", "G", "H", "I", "J"], "fmts": ["", "n2", "n2", "n2", "n2", "n2", "n2", "n2"]}},

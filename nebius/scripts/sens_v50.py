@@ -25,7 +25,7 @@ CASES = [
     one("q4cx_ovr", "Q4 資本支出改用指引隱含值"), one("pp_q4", "Q4 客戶預付流入"),
     one("prepay_cov", "客戶預付覆蓋比（FY2027 起）"), one("nwc_r", "營運資金增加 ÷ 營收增量"), one("eq_cap", "每年新股上限占市值（原則 62）"),
     one("r_junk", "高息債利率"), one("lev_max", "投資級債上限（借款 ÷ EBITDA）"), one("kd", "稅前債務成本 kd（WACC 與新債利率）"),
-    one("tax_lt", "長期現金稅率"), one("nol0", "NOL 可用餘額"), one("rsu_net", "RSU＋選擇權淨股數"), one("hold", "非上市權益證券投資（ClickHouse 估值）"),
+    one("tax_lt", "長期現金稅率"), one("nol0", "NOL 可用餘額"), one("rsu_net", "未歸屬 RSU＋選擇權淨股數（高＝選擇權全額）"), ("debt_q3", "可轉債以到期累加本金計（附註 12 Principal 合計 16.478；Andy 2026-12-06 只放 Sens）", "16.478／—（基準 14.350）", {"debt_q3": 16.478}, None), one("hold", "非上市權益證券投資（ClickHouse 估值）"),
     one("beta_u", "無槓桿 β（自算產業 β ±0.3）"), one("erp", "股權風險溢酬"), one("wacc_adj", "WACC ±1pt"), one("ronic_adj", "RONIC − WACC"), one("tp_g", "永續成長率 g"),
     one("w_dcf", "DCF 權重"), one("peer_nd_mode", "同業淨負債改用共識年底預估（替代口徑）"), one("mult_adj", "Comparable 倍數 ±20%"),
     ("mwB_27 mwB_28 mwB_29 mwB_30", "融資受限：建置延後一年（情境 B 路徑後移；原則 9）", "B 路徑 900／1,250／1,950／2,650", {"mwB_27": 900, "mwB_28": 1250, "mwB_29": 1950, "mwB_30": 2650}, None),

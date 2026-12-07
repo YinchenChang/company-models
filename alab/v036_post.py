@@ -17,7 +17,10 @@ PR3 = "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326ex
 PR4 = "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000005/q425exhibit991.htm"
 Q10 = "https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000045/alab-20260930.htm"
 SA = "stockanalysis（S&P Global）Astera Labs 年度財報 FY2023–FY2025（2026-11-05 讀取；v0.3.5 起沿用值）"
-OPT = "opencapital.sh 整理之 XBRL（ShareBasedCompensationArrangement…OptionsOutstandingNumber／WeightedAverageExercisePrice，1Q26；3Q26 10-Q 本次未讀到選擇權表）"
+OPT = ("公司 10-Q 3Q26 附註 10 股權激勵（選擇權活動表）：2026-09-30 流通在外 1,690 千股、加權平均履約價 0.89 美元（3 月底 2,621 千股／0.86 為 v0.3.10 以前用值，資料彙整商轉載）" + Q10 + "（Gemini G-A01 第 15 批 A01-alab-01）")
+WRT = ("公司 10-Q 3Q26 附註 9 Common Stock Warrants：2026-09-30 Warrants 已既得可履約合計 1,866,936 股（另 27,272 股 probable of vesting；Holder 尚未履約）" + Q10 + "。附註未分批揭露；2022、2023 批上限合計 2,316,175 股，假設既得部分全屬這兩批（2026 批按採購分批既得，若有部分既得則高估稀釋）。Gemini G-A01 第 15 批 A01-alab-02")
+WRTX = ("公司 10-K FY2025 附註 10 Common Stock Warrants：Customer Warrant（2022-10，1,484,230 股）與 2023 Warrant（831,945 股）履約價皆 20.34 美元（10-Q 未重述；Gemini G-A01 第 15 批 A01-alab-02）")
+WRT26 = ("公司 10-Q 3Q26 附註 9：2026-02 發行 2026 Warrant，上限 3,262,299 股、履約價 142.82 美元，依 Holder 採購分批既得（未既得部分不進基準，只放 Sens；Andy 2026-12-06 預設）" + Q10 + "（Gemini G-A01 第 15 批 A01-alab-02）")
 PEERS = ("CRDO", "MRVL", "AVGO", "RMBS", "MTSI")
 
 
@@ -79,10 +82,14 @@ HIST_P = [  # (鍵, 項目, 值, 標記, 來源)  non-GAAP 毛利與營業利益
     ("shout", "流通股數（2026-10-31，十億股）", 0.174782075, "Verified", "公司 10-Q 3Q26 封面"),
     ("rsu", "未既得 RSU（2026-09-30，十億股）", 0.008463, "Verified", "公司 10-Q 3Q26 股權激勵附註（RSU 活動表）"),
     ("psu", "未既得 PSU（2026-09-30，十億股；績效條件，只作敏感度）", 0.000326, "Verified", "同上（PSU 活動表）"),
-    ("opt", "流通在外選擇權（2026-03-31，十億股）", 0.00262, "Interested-party", OPT),
-    ("optx", "選擇權加權平均履約價（美元）", 0.86, "Interested-party", OPT),
+    ("opt", "流通在外選擇權（2026-09-30，十億股）", 0.00169, "Verified", OPT),
+    ("optx", "選擇權加權平均履約價（美元）", 0.89, "Verified", OPT),
+    ("wrt", "客戶認股權證：已既得可履約（2026-09-30，十億股）", 0.001866936, "Derived", WRT),
+    ("wrtx", "客戶認股權證履約價（2022、2023 批，美元）", 20.34, "Verified", WRTX),
+    ("wrt26", "2026 認股權證：上限 3.262 百萬股（2026-09-30，十億股；依採購分批既得，只作敏感度）", 0.003262299, "Verified", WRT26),
+    ("wrt26x", "2026 認股權證履約價（美元）", 142.82, "Verified", WRT26),
 ]
-INCENT = {"Interested-party": "資料彙整商轉載 XBRL：未經本專案直接核對原文；選擇權數量為 1Q26，晚於基準日兩季"}
+INCENT = {"Interested-party": "資料彙整商轉載 XBRL：未經本專案直接核對原文"}
 
 
 def hist_sheet(wb):
@@ -175,10 +182,14 @@ def _bs(wb, IN, OVR):
 def _sh(wb, IN, OVR):
     # 原則 11：評價日股數＝流通股＋RSU（全額）＋選擇權庫藏股法；PSU 與原口徑只作敏感度
     rr = inrow(wb, "sh_v")
-    IN.cell(rr, 5, "=q4_sh" if OVR.get("_shorig") else "=h_shout+h_rsu+h_opt*MAX(0,1-h_optx/px)")
+    f = ("=h_shout+h_rsu+h_opt*MAX(0,1-h_optx/px)+h_wrt*MAX(0,1-h_wrtx/px)"
+         + ("+h_wrt26*MAX(0,1-h_wrt26x/px)" if OVR.get("_wrt26") else ""))
+    IN.cell(rr, 5, "=q4_sh" if OVR.get("_shorig") else f)
     IN.cell(rr, 7, "Derived")
-    IN.cell(rr, 8, "公司 10-Q 3Q26：流通股 174.78 百萬（2026-10-31）＋未既得 RSU 8.463 百萬＋選擇權 2.62 百萬 × (1 − 履約價 0.86 ÷ 現價)（庫藏股法；選擇權為 1Q26 值）")
-    IN.cell(rr, 9, "個股DCF標準規格第 3 節（Andy 2026-11-09）；PSU 0.326 百萬（績效條件）不進基準；原口徑（公司 4Q26 稀釋股數指引 q4_sh）為 Sens 案例")
+    IN.cell(rr, 8, "公司 10-Q 3Q26：流通股 174.78 百萬（2026-10-31）＋未既得 RSU 8.463 百萬＋選擇權 1.690 百萬 × (1 − 履約價 0.89 ÷ 現價)（附註 10，2026-09-30）"
+                   "＋已既得可履約客戶認股權證 1.867 百萬 × (1 − 履約價 20.34 ÷ 現價)（附註 9；履約價見 10-K 附註 10）（庫藏股法；Hist 頁 h_opt、h_wrt）。"
+                   "v0.3.10 以前選擇權用 3 月底 2.62 百萬／0.86、認股權證未計（Gemini G-A01 第 15 批 A01-alab-01、02）")
+    IN.cell(rr, 9, "個股DCF標準規格第 3、3a 節；PSU 0.326 百萬（績效條件）與 2026 認股權證上限 3.262 百萬股（履約價 142.82）不進基準，各為 Sens 案例；原口徑（公司 4Q26 稀釋股數指引 q4_sh）為 Sens 案例。另一數：3Q26 稀釋加權 184.077 百萬股（10-Q 損益表；與本列差 1.37%，超過規格第 3a 節 1% 門檻），待 Andy 決定；現行用 11-09 規則組成（獨立核對 2026-12-06）")
 
 
 def _tt(wb, IN):
@@ -233,7 +244,7 @@ def build_id(here, stage):
     for fn in sorted(["build_alab.py", "v036_post.py", "v038_post.py", "px1105_post.py", "px1113_post.py", "px1120_post.py", "sens.json", "segments.json", "coord_alt.json"]):   # v0.3.8：加 v038_post.py、coord_alt.json
         p = os.path.join(here, fn)
         if os.path.exists(p): h.update(fn.encode()); h.update(open(p, "rb").read())
-    return f"alab-v0.3.10-{h.hexdigest()[:10]}"   # v0.3.10（px1120）；v0.3.9（px1113）；v0.3.8 起標籤改版號（數值邏輯仍由 ALAB_STAGE＝0.3.7 控制，見 build_alab.py）
+    return f"alab-v0.3.11-{h.hexdigest()[:10]}"   # v0.3.11（Gemini G-A01 第 15 批）；v0.3.10（px1120）；v0.3.9（px1113）；v0.3.8 起標籤改版號（數值邏輯仍由 ALAB_STAGE＝0.3.7 控制，見 build_alab.py）
 
 
 def governance(wb, SJ, bid, OVR):
@@ -279,7 +290,8 @@ def sens_tp(wb, SJ, V37):
             ("GAAP ÷ non-GAAP 營業利益 低／高", "gaap_k", "低＝FY2025 實績、高＝3Q26 單季（基準＝最近四季；J2）"),
             ("最大客戶轉單 15%／50%（尾端；基準 0）", "cl", "三情境 PCIe 等相對值再乘（1 − 最大終端客戶占比 × 轉單比例）；30% 見下一列"),
             ("最大客戶轉單 30%（尾端）", "cl30", "同上，轉單比例 30%（只有低）"),
-            ("評價股數原口徑（公司 4Q26 稀釋股數指引）", "shorig", "原則 11 之前的口徑（只有一案，列在「低」）")]
+            ("評價股數原口徑（公司 4Q26 稀釋股數指引）", "shorig", "原則 11 之前的口徑（只有一案，列在「低」）"),
+            ("2026 認股權證全數既得（庫藏股法）", "wrt26", "評價股數另加 2026 認股權證 3.262 百萬股 × (1 − 142.82 ÷ 現價)（基準不計未既得部分；只有一案，列在「低」；Gemini G-A01 第 15 批 A01-alab-02）")]
     r = SE.max_row + 3
     SE.cell(r, 1, "目標價敏感度：業務主因（整本重算快照；v0.3.7 起，驗收 A6；原則 32）").font = BOLD; r += 1
     SE.cell(r, 1, "每案把 In 頁輸入換掉後整本重建、LibreOffice 重算（alab/sens_alab.py → alab/sens.json），讀加權目標價與 DCF 目標價；不是活頁簿公式，In 頁改過須重跑（模型狀態見本頁底部）"); r += 1
@@ -463,7 +475,7 @@ def readme(wb, ctx, bid, G):
         "NVLink Fusion、Broadcom Tomahawk Ultra 等搶非 NVIDIA scale-up 交換份額：建模於 Scorpio X 份額低路徑（v0.3.7 起為情境 C，並有三情境同用的目標價 Sens）。觀察：AMD、Trainium 機櫃的交換晶片選擇公告。",
         "非 NVIDIA 加速器顆數下修：建模於情境顆數係數（Siliconomics）與 Wattonomics 錨定 Sens。觀察：AMD、Trainium、其他 ASIC 出貨。",
         "股權報酬偏高（GAAP 營業利益約為 non-GAAP 的五至七成）：建模於 gaap_k（v0.3.7 起最近四季實績）與其低／高 Sens。觀察：每季 GAAP 與 non-GAAP 營業利益、未認列股權報酬（3Q26 為 8.03 億美元、2.1 年）。",
-        "Amazon 認股權證（非現金營收減項，約 200bp 毛利率）：未建模（公司 non-GAAP 已排除）。觀察：認股權證既得進度與公司揭露。",
+        "Amazon 認股權證：非現金營收減項（約 200bp 毛利率）不建模（公司 non-GAAP 已排除）；稀釋面 v0.3.11 起已既得可履約的 1.867 百萬股（履約價 20.34）以庫藏股法計入評價股數，2026 認股權證上限 3.262 百萬股（履約價 142.82）只放 Sens「2026 認股權證全數既得」案例。觀察：10-Q 附註 9 既得股數。",
         "PSU（0.326 百萬股，績效條件）：不進評價股數（原則 11），稀釋影響約 0.2%。觀察：10-Q PSU 活動表。",
         "流通量、借券與軋空：不進目標價（估值評等不含交易執行；不需驗收清單 X14）。觀察：借券費率、空單比例、單日波動（11-05 一日 −19.6%）。")]
     G["ind_h"] = put("主要假設驅動與可證偽的公開指標（原則 20）", True)

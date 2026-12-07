@@ -22,6 +22,7 @@ if STAGE >= "0.3.7":
         "cl__lo": {"ALAB_OVERRIDE": "_cl=1;cl_loss=0.15"}, "cl__hi": {"ALAB_OVERRIDE": "_cl=1;cl_loss=0.5"},
         "cl30__lo": {"ALAB_OVERRIDE": "_cl=1;cl_loss=0.3"},
         "shorig__lo": {"ALAB_OVERRIDE": "_shorig=1"},
+        "wrt26__lo": {"ALAB_OVERRIDE": "_wrt26=1"},   # v0.3.11（Gemini G-A01 第 15 批 A01-alab-02）：2026 認股權證未既得部分全數既得
     })
     XK = (0.5, 0.75, 1.25, 1.5, 2.0, 3.0)
     for k in XK: JOBS[f"xk_{k}"] = {"ALAB_OVERRIDE": f"_xk={k}"}

@@ -13,7 +13,7 @@ import re
 from openpyxl.styles import Font, PatternFill
 from openpyxl.workbook.defined_name import DefinedName
 
-VER, BUILT = "0.5.5", "2026-11-24"
+VER, BUILT = "0.5.6", "2026-12-06"
 U_10Q_Q1 = "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm"   # Form 10-Q（季末 2026-08-31）
 U_10K = "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"       # Form 10-K FY2026（期末 2026-05-31）
 BOLD = Font(bold=True)
@@ -555,13 +555,18 @@ def readme13(wb, C, PLA, CRD):
     put("drv", T("營收推導（情境 B）：Cloud Infrastructure（OCI）＝OCI AI 算力（已連網 MW × 每 MW 年收入，Thesis 頁）＋OCI 其他（非 AI，近四季年增向長期值收斂）；Cloud Applications（SaaS）、Software license、Software support、Hardware、Services 各自由近四季年增線性收斂到長期年增；"
                  "加總為官方三分部（Cloud and software、Hardware、Services）與合併營收。FY2029 合併營收 "), f'TEXT(PL!F{PB["rev"]},"0")', T(" 十億美元，其中 OCI "), f'TEXT(PL!F{PB["oci"]},"0")', T("（AI 算力 "), f'TEXT(PL!F{PB["ai"]},"0")', T("）、SaaS "),
         f'TEXT(PL!F{PB["saas"]},"0")', T("、軟體授權與支援 "), f'TEXT(PL!F{PB["lic"]}+PL!F{PB["sup"]},"0")', T("、硬體與服務 "), f'TEXT(PL!F{PB["hw"]}+PL!F{PB["svc"]},"0")', T("。"))
-    # v0.5.5（2026-11-24；外部稽核優化第三波，會改值）：W3-7 軟體同業換價分離淨負債、W3-5 Tokenomics 快照 v22.0；v0.5.4 列凍結為固定文字
-    RD.cell(r, 1, F(T("v0.5.5（2026-11-24）：外部稽核優化第三波（會改值；現價不變，2026-11-20 收盤 "), 'TEXT(px,"0.00")',
+    # v0.5.6（2026-12-06；Gemini G-A01 第 19 批）：權益橋加非上市投資、扣非控制權益；稀釋股數另一算法並列（待 Andy 決定）；v0.5.5 列凍結為固定文字
+    RD.cell(r, 1, F(T("v0.5.6（2026-12-06）：依 FY27 Q1 10-Q 修正權益橋（Gemini G-A01 第 19 批 A01-orcl-01）——非上市投資 2.4（附註 1，主要為 TikTok USDS 合資 15%）從評價日與 FY2028 年底淨借款扣除，非控制權益 0.424 加入淨借款；"
+                      "稀釋股數加項主值維持 0.034，另一算法（FY26 10-K 未歸屬 RSU 經 Q1 變動推估約 76 百萬股＋既得選擇權庫藏股法）"), 'TEXT(opt_dil_alt,"0.0000")',
+                    T(" 在 In 頁並列、差 1.40% 超過 1% 門檻，待 Andy 決定（A01-orcl-02），Sens 另列一案。現價仍 "), 'TEXT(px,"0.00")',
+                    T("（11 月 20 日收盤）；加權目標價 63.28 → "), f'TEXT({tp},"0.00")', T("；上檔空間 −37.5% → "), f'TEXT({up},"+0.0%;-0.0%")', T("；投資建議 放空 → "), f'{rec}', T("。")))
+    out["ver"] = r; r += 1
+    RD.cell(r, 1, F(T("v0.5.5（2026-11-24）：外部稽核優化第三波（會改值；現價不變，2026-11-20 收盤 "), T("101.19"),
                     T("）。(1) 軟體同業（MSFT、SAP、CRM、ADBE、NOW）EV／EBITDA 的換價改為分離淨負債（W3-7）：repo 內有市值的 MSFT、CRM，企業價值只有市值部分隨股價變、淨負債不變；SAP、ADBE、NOW 沒有市值，仍為倍數 × 收盤比的整體縮放（近似）；原式對照見 Val 同業表 G 欄。結果只有 CRM 改變（8.69 → "
                       + str(_PXS["peers"]["CRM"]["new"]) + "）：五家中位數 " + str(_PXS["median"]) + " 不變，傳統業務倍數（CRM、ADBE 中位數）" + str(_PXS["legacyMedianScaled"]) + " → " + str(_PXS["legacyMedian"]) + "，目標價經此改變；各家現值：" + "、".join(f"{t} {v['new']}" for t, v in _PXS["peers"].items())
-                      + "。(2) Tokenomics 快照 v21.10 → v22.0（W3-5）：本模型讀的名稱數值相同，只有版本與出處文字改變。加權目標價 62.94 → "), f'TEXT({tp},"0.00")',
-                    T("；上檔空間 −37.8% → "), f'TEXT({up},"+0.0%;-0.0%")', T("；投資建議 放空 → "), f'{rec}', T("。共識與其他假設不變。")))
-    out["ver"] = r; r += 1
+                      + "。(2) Tokenomics 快照 v21.10 → v22.0（W3-5）：本模型讀的名稱數值相同，只有版本與出處文字改變。加權目標價 62.94 → "), T("63.28"),
+                    T("；上檔空間 −37.8% → "), T("-37.5%"), T("；投資建議 放空 → "), T("放空"), T("。共識與其他假設不變。")))
+    r += 1
     RD.cell(r, 1, "v0.5.4（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）。現價 125.35（11-13）→ 101.19；OCI AI 同業（neocloud）EV／2027 EBITDA 中位數 4.98x → 3.99x（對照列，不進目標價；CRWV、NBIS 的 EV 以 11-13 市值依 11-20 收盤換算，淨負債不變，近似 [Derived]）；加權目標價 70.89 → 62.94；上檔空間 −43.4% → -37.8%；投資建議 放空 → 放空。現價經新股發行價（瀑布）影響目標價。軟體同業（MSFT、SAP、CRM、ADBE、NOW；報價日 2026-11-13）依價格檔同日收盤換到 2026-11-20（MSFT 用市值法，其餘倍數 × 收盤比，近似）：中位數 15.31 → 13.12（MSFT 15.42 → 14.28、SAP 16.79 → 14.22、CRM 10.48 → 8.69、ADBE 6.89 → 6.17、NOW 15.31 → 13.12）；共識與其他假設不變。所有同業代號價格檔皆有，沒有未換價同業。")
     r += 1
     RD.cell(r, 1, "v0.5.3（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113）。現價 115.16（11-05）→ 125.35；OCI AI 同業（neocloud）EV／2027 EBITDA 中位數 4.81x → 4.98x（對照列，不進目標價）；加權目標價 70.38 → 70.89；上檔空間 −38.9% → −43.4%；投資建議 放空不變。軟體同業（報價日 2026-10-07）換到 2026-11-13：中位數 15.02 → 15.31（MSFT 15.59 → 15.42、SAP 15.02 → 16.79、CRM 10.80 → 10.48、ADBE 6.60 → 6.89、NOW 20.65 → 15.31）；共識與其他假設不變。")

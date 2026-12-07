@@ -21,7 +21,7 @@ from openpyxl.utils import range_boundaries
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 TAG = re.compile(r"\[本專案：([^\]]*?)\]")
-FILE = re.compile(r"(\d{8}_[^\s\]：、，（）]+?\.xlsx)")
+FILE = re.compile(r"(\d{8}_(?:[^\s\]：、，（）]| (?=[A-Za-z]))+?\.xlsx)")  # 2026-12-06：檔名可含「空格＋英文」（如 Astera Labs），舊式樣會漏掉
 CELL = re.compile(r"(?:([^\s!，、；：:（）()\[\]÷×+=]+)!)?\$?([A-Z]{1,3})\$?(\d+)(?:\s*[:–~-]\s*\$?([A-Z]{1,3})\$?(\d+))?")
 
 def stem(fn):  # 20261030_SK海力士個股模型_v0.6.1.xlsx → SK海力士個股模型
