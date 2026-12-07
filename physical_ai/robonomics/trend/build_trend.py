@@ -38,8 +38,8 @@ import openpyxl  # noqa: E402
 from trend_svg import CHART_COLS, POINT_COLS, POINT_OPT, _rows, fmt  # noqa: E402
 from trend_xlsx import write_trend_xlsx  # noqa: E402
 
-TREND_DATE = "20261206"
-TREND_SEQ = "t1"
+TREND_DATE = "20261207"
+TREND_SEQ = "t2"
 REL = "physical_ai/robonomics/trend"
 # 來源模型（升版時改這裡；檔不存在即停）
 M_RT = "physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx"
@@ -226,7 +226,72 @@ def build():
               "Waymo 2026 年價格高值 5.7 原取自誤記的值，數值未改、依據是假設（Obi 每趟車資 ÷ CPUC 每趟付費英里約 5.3，灣區車資對加州里程、口徑混合，只看量級），是否改值待決。Waymo 的價格是動態報價，沒有公告票價表，所以沒有實線。"),
         內頁錨點=""))
 
-    # ── R2 Waymo 加州每月完成趟數（P，最需追蹤）──
+    # ── R2 德州 Robotaxi 車隊：登記與看得到在跑的（P，最需追蹤）──
+    # 專案負責人 2026-12-07：趟數希望與 R1 同地（奧斯汀／德州），並加入 Waymo 與 Tesla 無人車的運行數與登記數。
+    # 查證結果：德州不要求申報趟數，兩家也都不公布奧斯汀或德州的趟數，所以趟數畫不出來；能畫的是登記數（州政府名冊）與社群追蹤的運行數。
+    u = "台"
+    TX = "texas_fleet.csv"
+    s_rt, s_rw = "Tesla：德州登記的無人車（州政府名冊）", "Waymo：德州登記的無人車（州政府名冊）"
+    s_tk, s_ws = "Tesla：奧斯汀被辨識到的無人車（社群累計，抽樣）", "Waymo：奧斯汀車隊（公司說法）"
+
+    def dx(d):  # 日期 → x（年＋當年第幾天 ÷ 365）
+        import datetime as _dt
+        t = _dt.date.fromisoformat(d)
+        return round(t.year + (t.timetuple().tm_yday - 0.5) / 365, 4)
+
+    def dlab(d):
+        return f"{int(d[5:7])}/{int(d[8:10])}"
+
+    for co, sname in (("Tesla", s_rt), ("Waymo", s_rw)):
+        for d in ("2026-05-28", "2026-09-02", "2026-09-24", "2026-10-29", "2026-11-16", "2026-12-01"):
+            k = f"REG/{d}/{co}"
+            if (co, d) in (("Tesla", "2026-09-24"), ("Waymo", "2026-09-02")):
+                continue  # 兩家在 9 月取得的日期不同（Tesla 9/2、Waymo 9/24），各畫各的，不內插
+            row, _ = data(TX, k, "值")
+            official = "txdmv.gov" in row["出處網址"]
+            add("R2", sname, dlab(d), dx(d), f"{{{TX}｜{k}｜值}}", u, "實績", "Verified" if official or d == "2026-05-28" else "Interested-party",
+                f"{row['文件']}；{row['備註']}。" + ("" if official else "經媒體轉述，未開當日原始報表。")
+                + ("多家媒體（TechCrunch、Bloomberg 等）各自引名冊且數字一致，所以標 Verified。" if d == "2026-05-28" else "") + f"出處 {row['出處網址']}",
+                draw="線", label=d in ("2026-05-28", "2026-12-01") or (co, d) in (("Waymo", "2026-09-24"), ("Tesla", "2026-09-02")))
+    for d in ("2026-04-30", "2026-10-14", "2026-11-09"):
+        k = f"TRK/{d}/Tesla"
+        row, _ = data(TX, k, "值")
+        add("R2", s_tk, dlab(d), dx(d), f"{{{TX}｜{k}｜值}}", u, "參照", "Interested-party",
+            f"{row['文件']}；{row['備註']}。社群群眾回報的車牌統計：累計辨識到的車，不是當天在跑的車；是抽樣不是普查；只有奧斯汀，與德州全州的登記數不是同一個範圍。出處 {row['出處網址']}",
+            draw="線", label=d in ("2026-04-30", "2026-11-09"))
+    row, _ = data(TX, "SELF/2026-05-28/Waymo", "值")
+    add("R2", s_ws, dlab("2026-05-28"), dx("2026-05-28"), f"{{{TX}｜SELF/2026-05-28/Waymo｜值}}", u, "自揭", "Interested-party",
+        f"{row['文件']}；{row['備註']}。公司寫法是「約」300 台。出處 {row['出處網址']}", draw="線", label=True)
+    g = lambda sname, d: val("R2", sname, dlab(d))
+    t0, t1, w0, w1 = g(s_rt, "2026-05-28"), g(s_rt, "2026-12-01"), g(s_rw, "2026-05-28"), g(s_rw, "2026-12-01")
+    k1, ws0 = g(s_tk, "2026-11-09"), g(s_ws, "2026-05-28")
+    regs_t = [p["值"] for p in P if p["圖號"] == "R2" and p["序列"] == s_rt]
+    regs_w = [p["值"] for p in P if p["圖號"] == "R2" and p["序列"] == s_rw]
+    trk = [p["值"] for p in P if p["圖號"] == "R2" and p["序列"] == s_tk]
+    if not (regs_t == sorted(regs_t) and regs_w == sorted(regs_w) and trk == sorted(trk) and t0 < w0 and t1 > w1 and k1 < g(s_rt, "2026-11-16")):
+        raise SystemExit("R2 的大小關係已變，請重寫摘要與圖說")
+    mq, mq_v = data(TX, "MILES/2026-09-30/Tesla", "值")
+    ma, ma_v = data(TX, "MILES/2026-10-18/Tesla", "值")
+    C.append(dict(
+        圖號="R2", 標題="德州有多少台無人 Robotaxi？登記了多少、被看到過多少？", 原理類別="P", 屬性="最需追蹤", 圖型="line", 單位=u, 右軸單位="",
+        讀數=f"{fmt(t1)}／{fmt(w1)} 台", 讀數說明=f"Tesla／Waymo 在德州登記的無人車（12/1）。登記是授權，不等於在跑；社群累計辨識到的 Tesla 奧斯汀無人車 {fmt(k1)} 台（11/9），也不等於在跑",
+        摘要=(f"德州名冊上的無人車：Tesla 5 月底 {fmt(t0)} 台、12 月初 {fmt(t1)} 台，Waymo 由 {fmt(w0)} 到 {fmt(w1)} 台。名冊是授權，不等於在跑；"
+              f"灰線是社群累計辨識到的 Tesla 奧斯汀無人車（11 月 {fmt(k1)} 台）。德州沒有趟數資料。"),
+        資料至="2026-12",
+        圖說=("這張圖與第一張價格圖同一個地方（奧斯汀所在的德州）。原本想畫奧斯汀或德州的載客趟數，查證後畫不出來：德州的無人車法規只要求登記車輛與安全資料，不要求申報趟數；"
+              "Tesla 不公布付費趟數，車隊數只有不定期的說法、不成序列；Waymo 只公布全美每週付費趟數（超過 50 萬趟，2026-03 起的說法），趟數不分城市。兩家都有里程、沒有趟數。所以這裡畫的是車輛數，趟數仍只有下一張的加州申報。"
+              "(1) 登記數＝德州監理機關（TxDMV）無人車授權名冊上的車輛數，2026-05-28 新法生效後才有。10/29、11/16、12/1 三點取自 TxDMV 網站的原始報表；"
+              "5/28 與 9 月的點取自媒體依名冊所做的統計（當日報表已不在網站上；9 月 Tesla 取得的是 9/2、Waymo 是 9/24，Tesla 那一點是單一二手來源）。名冊只有公司名與車輛數，沒有城市、車型或是否上路；"
+              "是全州的數字，Tesla 在奧斯汀之外還有達拉斯、休士頓等城市，Waymo 也有四個城市。登記是可以無人營運的上限，不等於實際在載客。兩個資料點之間的直線只是連線，不是實際路徑；同一出處另列 Tesla 8/31 為 276、9/18 為 448，未畫。"
+              "(2) 灰線＝社群網站 Robotaxi Tracker 由乘客回報車牌統計的 Tesla 奧斯汀無人車（經媒體轉述）。4/30 那一點是累計辨識數；10/14 與 11/9 兩點的出處沒有寫明是累計還是近期活躍，"
+              "這裡當成累計。累計辨識到不等於在跑：同一個追蹤站在 4/30 顯示德州三城 25 台裡近 7 日活躍約 17 台。它是抽樣、只含奧斯汀；10/14 另有報導引同站寫 354 台，讀數不一致；"
+              "11/9 的出處是二手轉述。Tesla 自己的說法是 10/10「超過 300 台 Cybercab 在奧斯汀服務」。"
+              f"(3) 空心點＝Waymo 在 5 月底表示德州登記的車裡約 {fmt(ws0)} 台在奧斯汀；這個數字只有一家報紙報導，未能開啟原文複核；之後沒有取得公司更新的說法，也沒有找到 Waymo 德州運行車數的獨立追蹤。"
+              f"(4) 沒有畫的讀數：Tesla 自揭累計無人里程到 9 月底近 {fmt(mq_v)} 百萬英里（單季成長八倍，含德州與佛州），到 10/18 奧斯汀累計 {ma_v:.2f} 百萬英里；公司沒有給趟數。"
+              "另有研究者估計 Waymo 奧斯汀每週約 6.1 萬趟（2026 年第二季），是估計不是申報，未畫。"),
+        內頁錨點=""))
+
+    # ── R3 Waymo 加州每月完成趟數（P，最需追蹤）──
     u = "萬趟／月"
     s_tr = "Waymo 加州完成趟數（CPUC 法定申報）"
     expect(M_RT, "CPUC資料!B1", "完成趟數")
@@ -236,36 +301,37 @@ def build():
         if not re.fullmatch(r"\d{4}-\d{2}", str(per)):
             raise SystemExit(f"CPUC資料!A{r} 不是月份：{per!r}")
         masked = cell(M_RT, f"CPUC資料!E{r}") == "+"
-        add("R2", s_tr, per[2:], mx(per), f"[{M_RT}｜CPUC資料!B{r}] ÷ 10000", u, "實績", "Verified",
+        add("R3", s_tr, per[2:], mx(per), f"[{M_RT}｜CPUC資料!B{r}] ÷ 10000", u, "實績", "Verified",
             f"線模型 {rt_ver} CPUC資料頁（該頁標記 [Verified]；出處為 CPUC 季報、經 Platform Aeronaut 整理）；÷ 10000 只是換單位。"
             + ("該季部分欄位遮蔽，數字是下限。" if masked else ""), draw="柱", label=per in lab2)
     CP = "cpuc_waymo_ca_monthly.csv"
     row9, _ = data(CP, "2026-09", "完成趟數")
-    add("R2", s_tr, "26-09", mx("2026-09"), f"{{{CP}｜2026-09｜完成趟數}} ÷ 10000", u, "實績", "Interested-party",
+    add("R3", s_tr, "26-09", mx("2026-09"), f"{{{CP}｜2026-09｜完成趟數}} ÷ 10000", u, "實績", "Interested-party",
         f"{row9['備註']}。出處 {row9['出處網址']}（{row9['報導媒體']} {row9['報導日']}）", draw="柱", label=True)
-    t = {p["期間"]: p["值"] for p in P if p["圖號"] == "R2"}
+    t = {p["期間"]: p["值"] for p in P if p["圖號"] == "R3"}
     h1 = [t[k] for k in ("26-01", "26-02", "26-03", "26-04", "26-05", "26-06")]
     expect(M_RT, "CPUC資料!A28", "2026 Q2")
     q2 = cell(M_RT, "CPUC資料!B28") / 10000
     q3 = data(CP, "2026Q3", "完成趟數")[1] / 10000
     if not (t["26-09"] == max(t.values()) and max(h1) / min(h1) < 1.2 and t["24-12"] < t["25-12"] < t["26-09"] and q3 < q2
             and abs(q2 - (t["26-04"] + t["26-05"] + t["26-06"])) < 1e-6):
-        raise SystemExit("R2 的走勢已變（2026-09 是單月最高、第三季合計低於第二季），請重寫摘要")
+        raise SystemExit("R3 的走勢已變（2026-09 是單月最高、第三季合計低於第二季），請重寫摘要")
     C.append(dict(
-        圖號="R2", 標題="Waymo 在加州一個月載多少趟？", 原理類別="P", 屬性="最需追蹤", 圖型="bar", 單位=u, 右軸單位="",
+        圖號="R3", 標題="Waymo 在加州一個月載多少趟？", 原理類別="P", 屬性="最需追蹤", 圖型="bar", 單位=u, 右軸單位="",
         讀數=f"{fmt(t['26-09'])} 萬趟", 讀數說明=f"2026-09 單月（媒體轉述，未核原始檔）；第三季合計約 {fmt(q3)} 萬，低於第二季的 {fmt(q2)} 萬",
         摘要=(f"柱是 Waymo 每月在加州完成的無人載客趟數。2026-09 的 {fmt(t['26-09'])} 萬是單月新高，但第三季合計約 {fmt(q3)} 萬，低於第二季的 {fmt(q2)} 萬；"
-              "7、8 月單月未取得。只含加州一家。趟數可以靠補貼堆出來，要和上一張價格圖一起看。"),
+              "7、8 月單月未取得。只含加州一家。趟數可以靠補貼堆出來，要和第一張價格圖一起看。"),
         資料至="2026-09",
-        圖說=(f"資料是 Waymo 依法向加州公用事業委員會（CPUC）申報的無人載客部署季報，只含加州（舊金山灣區與洛杉磯），不含其他州，也不含其他營運商。"
-              "2024 年只有 1 月、6 月、12 月三個月（線模型只收了這三個月），2026-07、2026-08 單月數字未取得，這些月份留空、不內插；報導只給第三季合計約 {fmt(q3)} 萬趟，比第二季的 {fmt(q2)} 萬趟少，"
+        圖說=(f"為什麼是加州而不是奧斯汀：就查得到的範圍，只有加州要求營運商按季申報、內含各月載客趟數，德州沒有（見上一張）；Tesla 在加州是有安全員的服務，不在這份無人載客申報裡，所以這張圖只有 Waymo。"
+              "資料是 Waymo 依法向加州公用事業委員會（CPUC）申報的無人載客部署季報，只含加州（舊金山灣區與洛杉磯），不含其他州，也不含其他營運商。"
+              f"2024 年只有 1 月、6 月、12 月三個月（線模型只收了這三個月），2026-07、2026-08 單月數字未取得，這些月份留空、不內插；報導只給第三季合計約 {fmt(q3)} 萬趟，比第二季的 {fmt(q2)} 萬趟少，"
               f"扣掉 9 月後 7、8 兩個月合計約 {fmt(q3 - t['26-09'])} 萬趟，單月平均低於第二季的每一個月。"
               "2026 年起部分欄位遮蔽，申報數字是下限。2025-06 明顯低於前後月，原因未查證。"
               "2026-09 的數字取自兩家媒體對 CPUC 第三季季報的轉述，兩家都引同一個整理者，CPUC 原始檔在本工作環境下載被擋、未核對，所以標記比其他月份低一級。"
               "趟數是量，不是獲利：營運商可以不計成本擴張車隊與服務範圍，所以這張圖不能單獨當成商業化成功的證據；同一份季報顯示第三季沒有載客的里程占比上升（報導讀數 47.9%，未畫）。"),
         內頁錨點=""))
 
-    # ── R3 全球人形機器人年出貨（P，最重要）──
+    # ── R4 全球人形機器人年出貨（P，最重要）──
     u = "萬台／年"
     s_sh = "全球人形機器人年出貨（本庫假設）"
     for i, y in enumerate(range(2026, 2033)):
@@ -275,14 +341,14 @@ def build():
             y, "由 2026、2030、2035 三個錨點之間等比內插")
         tag = "Interested-party" if y == 2026 else "Assumed"
         nb = f"線模型（人形機器人單位經濟 {hum_ver}）下游取數 SHIP_{y}；÷ 10000 只是換單位。{anchor}。全球、含中國小型機。"
-        add("R3", s_sh, str(y), y, f"[{M_HUM}｜下游取數!D{r}] ÷ 10000", u, "基準", tag, nb, draw="柱", label=True)
-        add("R3", s_sh, str(y), y, f"[{M_HUM}｜下游取數!C{r}] ÷ 10000", u, "區間低", "Assumed", "低情境（同列 C 欄）", draw="柱")
-        add("R3", s_sh, str(y), y, f"[{M_HUM}｜下游取數!E{r}] ÷ 10000", u, "區間高", "Assumed" if y != 2030 else "Interested-party", "高情境（同列 E 欄）", draw="柱")
-    b26, b30, b32 = (val("R3", s_sh, str(y), "基準") for y in (2026, 2030, 2032))
-    lo30, hi30 = val("R3", s_sh, "2030", "區間低"), val("R3", s_sh, "2030", "區間高")
+        add("R4", s_sh, str(y), y, f"[{M_HUM}｜下游取數!D{r}] ÷ 10000", u, "基準", tag, nb, draw="柱", label=True)
+        add("R4", s_sh, str(y), y, f"[{M_HUM}｜下游取數!C{r}] ÷ 10000", u, "區間低", "Assumed", "低情境（同列 C 欄）", draw="柱")
+        add("R4", s_sh, str(y), y, f"[{M_HUM}｜下游取數!E{r}] ÷ 10000", u, "區間高", "Assumed" if y != 2030 else "Interested-party", "高情境（同列 E 欄）", draw="柱")
+    b26, b30, b32 = (val("R4", s_sh, str(y), "基準") for y in (2026, 2030, 2032))
+    lo30, hi30 = val("R4", s_sh, "2030", "區間低"), val("R4", s_sh, "2030", "區間高")
     urow, uni = data("component_prices_annual.csv", "UNITREE_HUM_UNITS/2025/units_over", "值")
     C.append(dict(
-        圖號="R3", 標題="全球一年出貨多少台人形機器人？", 原理類別="P", 屬性="最重要", 圖型="bar", 單位=u, 右軸單位="",
+        圖號="R4", 標題="全球一年出貨多少台人形機器人？", 原理類別="P", 屬性="最重要", 圖型="bar", 單位=u, 右軸單位="",
         讀數=f"{fmt(b30)} 萬台", 讀數說明=f"2030 年本庫假設；低到高 {fmt(lo30)}～{fmt(hi30)} 萬台。全是估計，沒有實績",
         摘要=(f"柱是本庫假設的全球人形機器人年出貨，細線是低與高情境：{fmt(b26)} 萬台（2026）到 {fmt(b30)} 萬台（2030），2030 年區間 {fmt(lo30)} 到 {fmt(hi30)} 萬台。"
               f"全是估計、沒有實績；目前查得到的公司數字很小：宇樹自揭 2025 年出貨超過 {fmt(uni)} 台。"),
@@ -295,7 +361,7 @@ def build():
               "各整機廠模型的出貨加總是否超過這條全球線，見下方「人形_各家加總」。"),
         內頁錨點=""))
 
-    # ── R4 FSD：活躍數（自揭）與營收的兩條路徑（A，最重要）──
+    # ── R5 FSD：活躍數（自揭）與營收的兩條路徑（A，最重要）──
     u, ur = "百萬美元／年", "百萬（FSD 活躍數）"
     s_m, s_o, s_a = "FSD 營收：Tesla 模型路徑（本庫基準路徑）", "FSD 營收：線自估", "FSD 活躍數（Tesla 自揭，含買斷）"
     FA = "tesla_fsd_active.csv"
@@ -305,7 +371,7 @@ def build():
         if per in ("2024Q4", "2025Q1"):
             continue  # 這兩季只揭露到小數一位（都是 0.8），而且畫進去橫軸標籤會擠在一起；不畫，圖說寫明
         x = int(per[:4]) + int(per[5]) / 4
-        add("R4", s_a, per[2:], x, f"{{{FA}｜{per}｜活躍數百萬}}", ur, "自揭", "Interested-party",
+        add("R5", s_a, per[2:], x, f"{{{FA}｜{per}｜活躍數百萬}}", ur, "自揭", "Interested-party",
             f"{row['文件']}；Tesla 的定義含一次買斷與月訂，不含免費試用。{row['備註']} 出處 {row['出處網址']}".replace("  ", " "),
             axis="右", draw="線", label=per in ("2025Q2", "2025Q4", "2026Q3"))
     expect(M_CAR, "FSD_逐年!A9", "FSD 營收（會計年度")
@@ -316,27 +382,27 @@ def build():
         if cell(M_CAR, f"FSD_逐年!{c}6") != y:
             raise SystemExit(f"FSD_逐年!{c}6 不是 {y}")
         x = y + 0.5
-        add("R4", s_m, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}9]", u, "基準", "Derived",
+        add("R5", s_m, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}9]", u, "基準", "Derived",
             f"線模型（智慧車單位經濟 {car_ver}）FSD_逐年頁 A 節：Tesla 個股模型的 FSD 會計年度營收（＝活躍數 × 單價），輸入以假設為主；"
             "線的基準路徑目前選這一條，Tesla 個股模型也讀它。模型沒有這條路徑的低／高值，未畫區間。", draw="線", label=y in (2030, 2032))
-        add("R4", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}36]", u, "基準", "Assumed",
+        add("R5", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}36]", u, "基準", "Assumed",
             "同頁 B 節線自估（基準情境）：期初期末平均付費戶 × 平均月費 × 12；付費戶與月費都是假設。", draw="線", label=y in (2030, 2032))
-        add("R4", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}22]", u, "區間低", "Assumed", "線自估低情境（同頁第 22 列）", draw="線")
-        add("R4", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}50]", u, "區間高", "Assumed", "線自估高情境（同頁第 50 列）", draw="線")
+        add("R5", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}22]", u, "區間低", "Assumed", "線自估低情境（同頁第 22 列）", draw="線")
+        add("R5", s_o, str(y), x, f"[{M_CAR}｜FSD_逐年!{c}50]", u, "區間高", "Assumed", "線自估高情境（同頁第 50 列）", draw="線")
         # Robonomics 活頁簿也有這兩列（FSD_讀線），必須同值
         rc = openpyxl.utils.get_column_letter(3 + i)
         for rb_row, s in ((6, s_m), (7, s_o)):
-            if abs(cell(M_RB, f"FSD_讀線!{rc}{rb_row}") - val("R4", s, str(y), "基準")) > 1e-6:
-                raise SystemExit(f"R4 {y}：線模型與 Robonomics 活頁簿 FSD_讀線!{rc}{rb_row} 不同值")
-    a0, a1 = val("R4", s_a, "25Q2"), val("R4", s_a, "26Q3")
-    m30, o30 = val("R4", s_m, "2030", "基準"), val("R4", s_o, "2030", "基準")
-    m27, o27 = val("R4", s_m, "2027", "基準"), val("R4", s_o, "2027", "基準")
-    m28, o28, m29, o29 = (val("R4", s_, str(y_), "基準") for y_ in (2028, 2029) for s_ in (s_m, s_o))
-    acts = [p["值"] for p in P if p["圖號"] == "R4" and p["序列"] == s_a]
+            if abs(cell(M_RB, f"FSD_讀線!{rc}{rb_row}") - val("R5", s, str(y), "基準")) > 1e-6:
+                raise SystemExit(f"R5 {y}：線模型與 Robonomics 活頁簿 FSD_讀線!{rc}{rb_row} 不同值")
+    a0, a1 = val("R5", s_a, "25Q2"), val("R5", s_a, "26Q3")
+    m30, o30 = val("R5", s_m, "2030", "基準"), val("R5", s_o, "2030", "基準")
+    m27, o27 = val("R5", s_m, "2027", "基準"), val("R5", s_o, "2027", "基準")
+    m28, o28, m29, o29 = (val("R5", s_, str(y_), "基準") for y_ in (2028, 2029) for s_ in (s_m, s_o))
+    acts = [p["值"] for p in P if p["圖號"] == "R5" and p["序列"] == s_a]
     if not (acts == sorted(acts) and m30 > o30 and m27 < o27 and m28 < o28 and m29 > o29):
-        raise SystemExit("R4 的大小關係已變，請重寫摘要與圖說")
+        raise SystemExit("R5 的大小關係已變，請重寫摘要與圖說")
     C.append(dict(
-        圖號="R4", 標題="多少人在用 FSD？兩種算法的 FSD 營收差多少？", 原理類別="A", 屬性="最重要", 圖型="line", 單位=u, 右軸單位=ur,
+        圖號="R5", 標題="多少人在用 FSD？兩種算法的 FSD 營收差多少？", 原理類別="A", 屬性="最重要", 圖型="line", 單位=u, 右軸單位=ur,
         讀數=f"{fmt(a1)} 百萬", 讀數說明=f"2026Q3 Tesla 自揭 FSD 活躍數（含買斷與月訂）；2030 年營收兩條路徑 {fmt(m30)} 對 {fmt(o30)} 百萬美元，都是假設",
         摘要=(f"右軸空心點是 Tesla 自揭的 FSD 活躍數（含買斷）：2025Q2 {fmt(a0)}、2026Q3 {fmt(a1)} 百萬。"
               f"左軸虛線是 2027 年起的 FSD 營收假設，2030 年兩條路徑 {fmt(m30)} 對 {fmt(o30)} 百萬美元。營收沒有實績。"),
@@ -349,7 +415,7 @@ def build():
               "改選線自估對 Tesla 目標價的影響見下方「決定與待決」。"),
         內頁錨點=""))
 
-    # ── R5 零組件與整機單價走勢（I，最需追蹤）──
+    # ── R6 零組件與整機單價走勢（I，最需追蹤）──
     u = "倍（2023 年＝1）"
     CPF = "component_prices_annual.csv"
     s_h, s_u = "禾賽：每顆光達營收（總營收 ÷ 光達出貨）", "宇樹：人形機器人平均售價"
@@ -359,21 +425,21 @@ def build():
         e_b = f"（{{{CPF}｜HESAI/2023/revenue｜值}} × 1000 ÷ {{{CPF}｜HESAI/2023/shipments｜值}}）"
         raw_h[y] = evaluate(e_y)
         rv, sh = data(CPF, f"HESAI/{y}/revenue", "值")[0], data(CPF, f"HESAI/{y}/shipments", "值")[0]
-        add("R5", s_h, str(y), y, f"{e_y} ÷ {e_b}", u, "實績", "Derived",
+        add("R6", s_h, str(y), y, f"{e_y} ÷ {e_b}", u, "實績", "Derived",
             f"算式：{y} 年（總營收 ÷ 光達出貨）÷ 2023 年同一比值。{y} 年原值 {fmt(raw_h[y])} 元人民幣／顆＝營收 {rv['值']} 千元（{rv['文件']}）÷ 出貨 {sh['值']} 顆（{sh['文件']}）。"
             "總營收含少量非光達收入，所以略高於真正的光達均價；原值的標記是 Verified（公司年報與財報新聞稿）。", draw="線", label=y != 2025)
     raw_u = {}
     for y in (2023, 2024, 2025):
         row, raw_u[y] = data(CPF, f"UNITREE_HUM_ASP/{y}/asp", "值")
-        add("R5", s_u, str(y), y, f"{{{CPF}｜UNITREE_HUM_ASP/{y}/asp｜值}} ÷ {{{CPF}｜UNITREE_HUM_ASP/2023/asp｜值}}", u, "實績", "Derived",
+        add("R6", s_u, str(y), y, f"{{{CPF}｜UNITREE_HUM_ASP/{y}/asp｜值}} ÷ {{{CPF}｜UNITREE_HUM_ASP/2023/asp｜值}}", u, "實績", "Derived",
             f"算式：{y} 年平均售價 ÷ 2023 年平均售價。原值 {row['值']} 萬元人民幣／台（{row['文件']}）；{row['備註']}。"
             "原值的標記是 Interested-party（公司招股書，經媒體轉述）。出處 " + row["出處網址"], draw="線", label=y == 2025)
         P[-1]["性質"] = "自揭"  # 招股書數字經媒體轉述，另一版招股書的數字略有不同
-    h25, u25, u24, h24, h22 = val("R5", s_h, "2025"), val("R5", s_u, "2025"), val("R5", s_u, "2024"), val("R5", s_h, "2024"), val("R5", s_h, "2022")
+    h25, u25, u24, h24, h22 = val("R6", s_h, "2025"), val("R6", s_u, "2025"), val("R6", s_u, "2024"), val("R6", s_h, "2024"), val("R6", s_h, "2022")
     if not (h22 > 1 > h24 > h25 and 1 > u24 > u25):
-        raise SystemExit("R5 的走勢已變，請重寫摘要")
+        raise SystemExit("R6 的走勢已變，請重寫摘要")
     C.append(dict(
-        圖號="R5", 標題="禾賽光達與宇樹人形機器人的單價，是 2023 年的幾倍？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u, 右軸單位="",
+        圖號="R6", 標題="禾賽光達與宇樹人形機器人的單價，是 2023 年的幾倍？", 原理類別="I", 屬性="最需追蹤", 圖型="line", 單位=u, 右軸單位="",
         讀數=f"{h25:.2f}／{u25:.2f} 倍", 讀數說明="2025 年禾賽每顆光達營收（總營收 ÷ 出貨，不是公布的均價）／宇樹人形均價（2025 前三季），各自對 2023 年",
         摘要=(f"兩條線各自換算成 2023 年＝1：禾賽每顆光達營收 2025 年是 {h25:.2f} 倍，宇樹人形均價 2025 年前三季是 {u25:.2f} 倍。"
               "下降有一部分來自低價新機型占比提高，不是同一款產品降這麼多。只有兩家公司的年資料，到 2025 年。"),
@@ -388,6 +454,10 @@ def build():
               "沒有畫的讀數：行星滾柱絲杠的單價，五個出處互相矛盾（線模型輸入頁 G 節，約 70 到 2,700 美元），沒有同一來源的連續年資料，不畫線。"
               "這些都是公司層級的單價，不是整個產業的價格指數；價格類序列照規格應該用月頻，但目前只找得到年資料。"),
         內頁錨點=""))
+    # 共用檢查 check_trend.py 規定一頁 3–5 張圖。2026-12-07 加入 R2（德州車隊）後，撤下證據最弱的 R6（零組件單價：只有兩家公司的年資料、已 12 個月未更新）。
+    # 資料檔與上面的程式都保留；圖數上限放寬或找到月頻價格序列時，把下面兩行拿掉即可放回。
+    C = [c for c in C if c["圖號"] != "R6"]
+    P = [p for p in P if p["圖號"] != "R6"]
     over = False
     for c in C:
         if len(c["摘要"]) > 120:
