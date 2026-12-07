@@ -119,8 +119,7 @@ def hist_is(wb):
     H.cell(r, 2, "核對：基本 EPS（本頁）− Val 頁第 1 節各會計年度 EPS（FY2022＝2023-03 期 B13、FY2023＝B14、FY2024＝B15、FY2025＝B16；單位日圓）")
     for c, vr in zip("CDEF", (13, 14, 15, 16)):
         H[f"{c}{r}"] = f"={c}{R['eps_b']}-Val!B{vr}"; H[f"{c}{r}"].number_format = "0.00"
-    H.cell(r, 8, "FY2024 差 −7.57（本頁 218.67 − Val 226.24）為已知未解差異：Val 頁（README v0.7 以來）寫 226.24 取自 FY2024 決算書，但 FY2024 與 FY2025 兩份決算短信的 FY2024 基本 EPS 都是 218.67，"
-                 "且 161,177 ÷ 737.064 百萬股＝218.67；本版不改 Val 既有格（不變性），標示待主控裁決（影響 Val 頁 2024-12 年底 P/E 與十年分位）")
+    H.cell(r, 8, "v0.7.8 起各欄應為 0：Val 頁 FY2024 原寫 226.24（FY2024 決算短信 p. 2 參考欄的個別、日本基準 EPS），已更正為連結 IFRS 218.67（Gemini G-A01 第 08 批 A01-advantest-02；161,177 ÷ 737.064 百萬股＝218.67）")
     R["chk4"] = r
     H.column_dimensions["A"].width = 12; H.column_dimensions["B"].width = 70
     for c in "CDEF": H.column_dimensions[c].width = 12
