@@ -34,7 +34,7 @@ def build(ctx):
     W = read_watt()
     R, N = W["rows"], W["names"]
     ws = wb.create_sheet("Coord")
-    title(ws, "Coord — 三層協調（v0.2.3；規則 v1.4.2）：讀取層級、C0（實績）公司實績 vs 層級隱含值",
+    title(ws, "Coord — 三層協調（模型 v0.2.5；頁面結構 v0.2.2、Wattonomics 快照 v0.3.5 自 v0.2.3 起；規則 v1.4.2）：讀取層級、C0（實績）公司實績 vs 層級隱含值",
           "C0 比較基準＝公司實績或法定揭露（S-1/A 季度損益、現金流量表）；層級側＝Tokenomics 每 GW 營收 × Wattonomics 配置給 Anthropic 的 GW（兩者都不讀本模型的輸出）。"
           "差距超過 ±15% 且兩讀數同號標「對帳中」（開對帳單、不改上游）；只有一個讀數超過標「時差邊界（參考）」。自層級讀入的同源值只列在 B 節，不判定。",
           "本頁只列示，不被任何計算頁引用（Checks 除外）。單位：$B、GW。藍字＝快照值或參數，黑字＝公式。")

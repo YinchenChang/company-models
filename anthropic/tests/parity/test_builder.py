@@ -620,7 +620,8 @@ def test_v020_val_identities(eng):
     assert n("VAL_Rating") == want
     px = eng.get_name(i["ipo_px"])   # 股數讀發行價 ipo_px（74），不讀市價 mkt_px
     sh = (g("pros_shares_post") - g("pros_pp_shares_mid") + g("pros_pp_total") / px * 1000 + g("pros_options") * max(0, 1 - g("pros_option_strike") / px)
-          + g("pros_rsu_unvested") + g("pros_rsu_new") + g("pros_vmo")) / 1000
+          + g("pros_rsu_unvested") + g("pros_rsu_new") + g("pros_vmo")
+          + g("pros_rollover_shares") + g("pros_acq_issuances") + g("pros_acq_holdback") + g("pros_matching_issuance")) / 1000   # v0.2.5：Amazon 滾存票據與小額增發
     assert abs(n("VAL_Shares") - sh) < 1e-9
     assert abs(n("VAL_NetCash") - (g("pros_cash_pf") - g("pros_fin_lease_pv"))) < 1e-9
     assert all(n(f"VAL_TP_DCF_{x}") >= n("VAL_NetCashPS") * (1 + n("VAL_Ke")) - 1e-9 for x in "ABC")          # 下限＝淨現金每股（推到目標時點）

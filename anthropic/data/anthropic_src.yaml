@@ -10814,6 +10814,108 @@ rows:
   party: null
   basis: "市場資料"
   note: "px1120 第二輪"
+- id: SRC_ANT_637
+  key: "pros_rollover_shares"
+  group: "F"
+  metric: "Amazon 滾存可轉換票據（Rollover notes）IPO 後未轉換、可轉換的 Class N 股數（不含於發行後股數）"
+  value: 1563.617444
+  lo: null
+  hi: null
+  unit: "百萬股"
+  period: '2026-11'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 25 頁 The Offering 股數表 Additional Adjustments『Rollover notes (2) 1,563,617,444』"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "股數"
+  note: "v0.2.5（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07 建置代理自 SEC EDGAR 直讀原文）。第 63–64 頁：Amazon 選擇不豁免 12% 持股上限，無法轉換的部分改發無息滾存票據，IPO 後每季季末在上限內自動依原轉換價轉為 Class N；第 172 頁 Outstanding Notes 表：Amazon 2023 NPA 本金 2,186（轉換價 2.0928，1,044,716,970 股）＋2024 NPA 4,017（5.0478，795,727,992 股）＝6,203、1,840,444,962 股；IPO 時只轉 276,827,518 股（SRC_ANT_539 已含）。正式招股書 424B4（2026-11-19，$83 定價）同列為 1,547,676,309 股（本版不滾入）。"
+- id: SRC_ANT_638
+  key: "pros_rollover_fv"
+  group: "F"
+  metric: "Amazon 可轉換票據帳面（公允價值）pro forma as adjusted"
+  value: 110.873
+  lo: null
+  hi: null
+  unit: "$B"
+  period: '2026-09-30'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 130 頁 Capitalization 表『Convertible notes payable』實際 130,502／pro forma 110,873／pro forma as adjusted 110,873（百萬美元）"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "資產負債表"
+  note: "v0.2.5（Gemini 第 20 批）。依個股 DCF 標準規格 v1.1.3 第 3a 節，深度價內可轉債視為已轉換：股數計入（SRC_ANT_637），本列不列債務，只作對照。"
+- id: SRC_ANT_639
+  key: "pros_amzn_conv_px_2024"
+  group: "F"
+  metric: "Amazon 2024 NPA 可轉換票據轉換價（兩批中較高者）"
+  value: 5.0478
+  lo: null
+  hi: null
+  unit: "$/股"
+  period: '2026-09-30'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 172 頁 Outstanding Notes 表（2023 NPA 轉換價 2.0928；2024 NPA 5.0478）"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "每股價格"
+  note: "v0.2.5（Gemini 第 20 批）。用於第 3a 節深度價內門檻（現價 ÷ 轉換價 ≥ 3）核對；取兩批中較高的轉換價為保守讀法。"
+- id: SRC_ANT_640
+  key: "pros_acq_issuances"
+  group: "F"
+  metric: "收購增發股數（Acquisition Issuances；Class A 561,963＋Class N 848,882）"
+  value: 1.410845
+  lo: null
+  hi: null
+  unit: "百萬股"
+  period: '2026-11'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 25 頁 The Offering 股數表 Additional Adjustments『Acquisition Issuances 561,963 848,882』"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "股數"
+  note: "v0.2.5（Gemini 第 20 批表 D）。"
+- id: SRC_ANT_641
+  key: "pros_acq_holdback"
+  group: "F"
+  metric: "收購保留股（Acquisition holdback shares）"
+  value: 1.59019
+  lo: null
+  hi: null
+  unit: "百萬股"
+  period: '2026-11'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 25 頁 The Offering 股數表 Additional Adjustments『Acquisition holdback shares (3) 1,590,190』（附註 15）"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "股數"
+  note: "v0.2.5（Gemini 第 20 批表 D）。"
+- id: SRC_ANT_642
+  key: "pros_matching_issuance"
+  group: "F"
+  metric: "9-30 後捐贈配對已發行 Class N（Matching Issuance；不含於發行後股數，捐贈配對已歸屬義務已扣除此數）"
+  value: 27.99185
+  lo: null
+  hi: null
+  unit: "百萬股"
+  period: '2026-11'
+  source: "Anthropic, PBC S-1/A 第 2 號修訂（初步招股說明書，Subject to Completion，dated 2026-11-10；accession 0001628280-26-072484） 第 24–25 頁（『27,991,850 shares of our Class N common stock that were issued after September 30, 2026 to match employee donations』；股數表 Additional Adjustments『Matching Issuance 27,991,850』）"
+  url: "https://www.sec.gov/Archives/edgar/data/2130357/000162828026072484/anthropicpbc-sx1ax2.htm"
+  doc_date: '2026-11-10'
+  retrieved: '2026-12-07'
+  tag: "Verified"
+  party: "Anthropic（初步招股說明書；IPO 定價前）"
+  basis: "股數"
+  note: "v0.2.5（Gemini 第 20 批表 D）。原 v0.2.0 摘錄記為『期後：捐贈配對發行』未計入評價股數。"
 not_found:
 - item: 2024 年認列營收（直接揭露值）
   tried: Reuters／Fortune／PYMNTS／Khaleej Times 招股書報導；查詢 "Anthropic 2024 revenue prospectus"

@@ -621,6 +621,13 @@ def build(outdir: Path) -> tuple[Path, Path, Values]:
     return html_path, xlsx_path, V
 
 
+def dist_xlsx_name(model: Path) -> str:
+    """成品檔名（dist/），與 build() 的 xlsx_path 同規則；HTML 標頭與資料版本節印這個（v0.2.5：原印 model/ 內部檔名）。"""
+    stamp = model.name.split("_")[0]
+    ver = re.search(r"_v([\d.]+)\.xlsx$", model.name).group(1)
+    return f"{stamp}_Anthropic收支模型_v{ver.replace('.', '_')}.xlsx"
+
+
 def src_meta(model: Path) -> tuple[str, int, int]:
     """SRC_ANT 最新文件日期、列數、來源引用 IPO 招股書（草稿）者的列數（只用於資料說明，不進任何數字）。"""
     ws = openpyxl.load_workbook(model, read_only=True)["SRC_ANT"]
@@ -684,14 +691,14 @@ def section_v020(V: "Values", n, ver: str) -> str:
            ("DCF 每股：情境 C（低端＋Q4＝Q3）", "VAL_TP_DCF_C", "f2"), ("DCF 目標價（情境權重 A／B／C 見 Inputs INP_260–262）", "VAL_TP_DCF", "f2"),
            ("NTM 營收總額（情境 B）", "VAL_NTMRev", "f2"), ("同業 EV／NTM 營收中位數（倍）", "VAL_PeerMult", "f2"), ("同業 TTM FCF 利益率中位數", "VAL_PeerFCFm", "pct1"),
            ("調整係數（情境 B）", "VAL_AdjFactor", "f3"), ("Comparable：市場主流（未調整）", "VAL_TP_CompMain", "f2"), ("Comparable：調整後（進加權）", "VAL_TP_CompAdj", "f2"),
-           ("加權目標價", "VAL_TP_W", "f2"), ("上檔空間（對 $74）", "VAL_Up_W", "pct1"), ("評等", "VAL_Rating", "text")]
+           ("加權目標價", "VAL_TP_W", "f2"), ("上檔空間（對現價 2026-11-20 收盤）", "VAL_Up_W", "pct1"), ("評等", "VAL_Rating", "text")]
     val_html = "".join(f'<tr class="{"em" if ref in ("VAL_TP_W", "VAL_Rating") else ""}"><td>{lab}</td><td>{n(ref, None, f)}</td><td><code>{ref}</code></td></tr>' for lab, ref, f in val)
     sheet, coord, _ = V.loc.locate("VAL_SensBase")
     import re as _re
     ref = V.loc.names["VAL_SensTbl"].split("!")[1].replace("$", "")
     r0, r1 = (int(_re.sub(r"[A-Z]+", "", x)) for x in ref.split(":"))
     sens_html = "".join(f'<tr><td>{n(f"Val!A{r}", None, "text")}</td><td>{n(f"Val!B{r}", None, "f2")}</td><td>{n(f"Val!C{r}", None, "f2")}</td></tr>' for r in range(r0, r1 + 1))
-    return f"""<section id="s1i"><h2><span class="no">①之九</span>v{ver} 更新了什麼：初步招股說明書（2026-11-10）滾入＋估值頁與評等</h2>
+    return f"""<section id="s1i"><h2><span class="no">①之九</span>v0.2.0 更新了什麼：初步招股說明書（2026-11-10）滾入＋估值頁與評等（本節數字為現行 v{ver}）</h2>
 <p class="lead"><b>兩個命題都沒有翻轉；新增投資建議「{n("VAL_Rating", None, "text")}」。</b>IPO＋同步私募淨額 {n("FND_IPONet", None, "f1")} 進 2026 基準（J1），只靠已到位融資的現金谷底 {n("FND_CashNoExtTrough", None, "f1", "v019")} → {n("FND_CashNoExtTrough", None, "f1")}；
 2026Q4 營收改用 10-31 年化 {n("SRC_ANT_557", None, "f0")} ÷ {n("INP_164", None, "f0")}（J2；中性近似）使 2027 起營收同比例上升、營運自由現金流 {n("FND_FCFPosSustainYear", None, "yt")} 年轉正（持續轉正年 {n("FND_FCFPosSustainYear", None, "yt", "v019")} → {n("FND_FCFPosSustainYear", None, "yt")}）；
 IPO 時 RSU 一次性 {n("SRC_ANT_551", None, "f1")}（J3）與攤銷下限只加在全成本（非現金；估值 EBIT 加回，因這批 RSU 已計入評價股數），2026 差額 {n("COST_PropGap_VR", 2026, "sf2", "v019")} → {n("COST_PropGap_VR", 2026, "sf2")}，命題 1 持續轉正年 {n("COST_GapPosSustainYear", None, "yt", "v019")} → {n("COST_GapPosSustainYear", None, "yt")}；累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0", "v019")} → {n("FND_ExtNeedCum", Y, "f0")}。
@@ -731,7 +738,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     S = []
     # ── 標頭 ──
     S.append(f"""<header><h1>Anthropic 收支模型 v{ver}｜一頁摘要</h1>
-<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.1.7 起正式公開 S-1（2026-10-26）套用於基準：2025 校準、2026 上半年營收、逐家承諾與承諾三段、季度營業損益（非算力成本）。v0.1.7.1：原先二手轉載的 46 列經 chat 端 2026-11-02 以瀏覽器核對 SEC 原文、全部一致，改 Verified；2026 已到位融資依原文更正為 110.4（Google Series G-2 約 10 與 Series H 分開，v0.1.7 少算）。例外：AMD 維持模型 GW 型（S-1 只給下限 >20，另列情境）；股權報酬用 S-1「調整後 − GAAP 營業損益」代理（＝股權報酬 2.185＋非現金捐贈 0.126）；6-30 現金只對照。v0.1.8：S-1/A 第 1 號修訂（2026-11-02）的 2026Q3 實績、承諾總額 895.4 與逐年付款表套用於基準（三段 871.4、未歸屬餘額付款期依 S-1/A 結構）；附條件 213.8 照計、SpaceXAI S-1 路徑並列。v0.1.9：Tokenomics 快照 v21.7 → v21.10（TPU v7、Trainium3 產出比改 FP8 對齊作基準：0.8 → 0.66、0.5 → 0.28），η 重校；只改「每 VR 等值 GW」的換算，合約付款、現金與外部資金需求不變。<span style="color:var(--gap)">v0.2.0：初步招股說明書（2026-11-10；價格區間 $70–78）滾入：IPO＋同步私募淨額進 2026 基準、條件式改讀、承諾 900.9、2026Q4 營收改用 10-31 年化 ÷ 季數（中性近似）、IPO 時 RSU 一次性股權報酬與攤銷下限；新增估值頁（DCF＋Comparable）與評等。</span>見 ①之九、①之八、①之七、①之六、①之五</b></div></header>""")
+<div class="meta">{date_disp}｜Excel <code>{html.escape(dist_xlsx_name(model))}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.1.7 起正式公開 S-1（2026-10-26）套用於基準：2025 校準、2026 上半年營收、逐家承諾與承諾三段、季度營業損益（非算力成本）。v0.1.7.1：原先二手轉載的 46 列經 chat 端 2026-11-02 以瀏覽器核對 SEC 原文、全部一致，改 Verified；2026 已到位融資依原文更正為 110.4（Google Series G-2 約 10 與 Series H 分開，v0.1.7 少算）。例外：AMD 維持模型 GW 型（S-1 只給下限 >20，另列情境）；股權報酬用 S-1「調整後 − GAAP 營業損益」代理（＝股權報酬 2.185＋非現金捐贈 0.126）；6-30 現金只對照。v0.1.8：S-1/A 第 1 號修訂（2026-11-02）的 2026Q3 實績、承諾總額 895.4 與逐年付款表套用於基準（三段 871.4、未歸屬餘額付款期依 S-1/A 結構）；附條件 213.8 照計、SpaceXAI S-1 路徑並列。v0.1.9：Tokenomics 快照 v21.7 → v21.10（TPU v7、Trainium3 產出比改 FP8 對齊作基準：0.8 → 0.66、0.5 → 0.28），η 重校；只改「每 VR 等值 GW」的換算，合約付款、現金與外部資金需求不變。<span style="color:var(--gap)">v0.2.0：初步招股說明書（2026-11-10；價格區間 $70–78）滾入：IPO＋同步私募淨額進 2026 基準、條件式改讀、承諾 900.9、2026Q4 營收改用 10-31 年化 ÷ 季數（中性近似）、IPO 時 RSU 一次性股權報酬與攤銷下限；新增估值頁（DCF＋Comparable）與評等。</span><span style="color:var(--gap)">v0.2.5（Gemini G-A01 第 20 批）：評價股數補計 Amazon 滾存可轉換票據 1,563.62M 股（S-1/A 第 25 頁 Rollover notes；現價為轉換價 17 倍以上，依個股 DCF 標準規格第 3a 節視為已轉換、面額不列債務）與同表三項小額增發 31.0M 股，評價股數 {n("VAL_Shares", None, "f3")} 十億股、加權目標價 ${n("VAL_TP_W", None, "f2")}（v0.2.4 為 83.84）、評等「{n("VAL_Rating", None, "text")}」；營運與資金數字不變。</span>見 ①之九、①之八、①之七、①之六、①之五</b></div></header>""")
 
     # ── ① 命題與結論 ──
     # 只做取值與排序（找谷底年、列出會產生外部資金需求的單一驅動），不做模型計算
@@ -1078,7 +1085,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 <div class="tw"><table><thead><tr><th>W4 讀法</th>{"".join(f"<th>{h}</th>" for h, *_r2 in w4_cols)}</tr></thead><tbody>{w4_html}</tbody></table></div>
 <h3>W5 快照同步、W6 Amazon 實際投入</h3>
 <div class="tw"><table><thead><tr><th>Tokenomics NonNV 比例（進計算者）</th><th>v21.2</th><th>v21.7</th></tr></thead><tbody>{nnv_html}</tbody></table></div>
-<p class="note">W5：TK_Link 改 Tokenomics {html.escape(str(tk_ver))}（29 個值變動：17 個具名範圍＋NonNV 12 格；另新增 IF_CapexIT、IF_CapexFacility 供 W2）。進計算的主要是 TPU v7、Trainium3 持有比下降：既有雲端加權合約價變低，同額付款換得較多 GW，η（2025）{n("CMP_Eta2025", None, "f3", "wf_w4")} → {n("CMP_Eta2025", None, "f3")}（低於 Checks 的合理下緣 0.5，C54 警示），2025、2026 年底 GW 對報導偏高（C69、C70 警示）；命題輸出變動小（2030 差額 {n("COST_PropGap_VR", Y, "sf2", "wf_w4")} → {n("COST_PropGap_VR", Y, "sf2")}）。OAI_Link 改 OpenAI v0.6.4（2026 每 VR 等值 GW 營收 {n("OAI_COST_PropRev_VR", 2026, "f2")}；只並排）。W6：Amazon 2026Q3 10-Q 顯示 2026 年實際投入 {n(_r("Funding", "Amazon 10-Q"), 2026, "f1")}（Series G 5＋Series H 5）；模型已到位融資中 Amazon 部分同為 {n(_r("Funding", "模型：2026 已到位融資中的 Amazon"), 2026, "f1")}（Series G 特別股 5＋Series H $65B 內含 5），差 {n("FND_AmznCheck2026", 2026, "f1")}——模型從未以 18.0（含 2023–2025 可轉債 8）計入 2026 流入，18.0 只用在回流對照的累計欄，不改。</p>
+<p class="note">W5：TK_Link 改 Tokenomics v21.7（29 個值變動：17 個具名範圍＋NonNV 12 格；另新增 IF_CapexIT、IF_CapexFacility 供 W2）。進計算的主要是 TPU v7、Trainium3 持有比下降：既有雲端加權合約價變低，同額付款換得較多 GW，η（2025）{n("CMP_Eta2025", None, "f3", "wf_w4")} → {n("CMP_Eta2025", None, "f3")}（低於 Checks 的合理下緣 0.5，C54 警示），2025、2026 年底 GW 對報導偏高（C69、C70 警示）；命題輸出變動小（2030 差額 {n("COST_PropGap_VR", Y, "sf2", "wf_w4")} → {n("COST_PropGap_VR", Y, "sf2")}）。OAI_Link 改 OpenAI v0.6.4（2026 每 VR 等值 GW 營收 {n("OAI_COST_PropRev_VR", 2026, "f2")}；只並排）。W6：Amazon 2026Q3 10-Q 顯示 2026 年實際投入 {n(_r("Funding", "Amazon 10-Q"), 2026, "f1")}（Series G 5＋Series H 5）；模型已到位融資中 Amazon 部分同為 {n(_r("Funding", "模型：2026 已到位融資中的 Amazon"), 2026, "f1")}（Series G 特別股 5＋Series H $65B 內含 5），差 {n("FND_AmznCheck2026", 2026, "f1")}——模型從未以 18.0（含 2023–2025 可轉債 8）計入 2026 流入，18.0 只用在回流對照的累計欄，不改。</p>
 <h3>已套用預設的替代讀法（每項只改一處）</h3>
 <div class="tw"><table><thead><tr><th>讀法</th>{"".join(f"<th>{h}</th>" for h, *_r2 in alt_cols)}</tr></thead><tbody>{alt_html}</tbody></table></div>
 {V.src("COST_PropGap_VR", "COST_Coverage", "FND_ExtNeedCum", "FND_CashNoExtTrough", "COST_S1Unalloc", "COST_Pay_S1Unalloc", "CMP_Supply_S1Unalloc", "COST_S1fNonComp2026", "COST_OwnedCapex", "FND_AmznCheck2026")}
@@ -1222,9 +1229,9 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
            ("L1_GapUnexplained", "TK 落差 5：未解釋", "f2"), ("L1_GapUnexplained_Lo", "　低", "f2"), ("L1_GapUnexplained_Hi", "　高", "f2")]
     k15_html = "".join(f'<tr><td><code>{nm}</code>　{lab}</td><td>{n("TK_" + nm, None, f, "v014")}</td><td>{n("TK_" + nm, None, f)}</td></tr>' for nm, lab, f in k15)
     S.append(f"""<section id="s1c"><h2><span class="no">①之三</span>v0.1.3＋v0.1.4＋v0.1.5 更新了什麼：TK v21.2、v19.1、η 診斷補充；U2 新法、資金三層、持續擴張、η 拆解、逐層對照</h2>
-<p class="lead"><b>v0.1.5 摘要</b>：Tokenomics 由 v19.1 升到 {tk_ver}（計價倍數 AL_SpendBasis {n("TK_L1_GapSpendBasis", None, "f2", "v014")} → {n("TK_L1_GapSpendBasis", None, "f2")}）；本模型讀取的 127 個值中只有 10 個變動，全部只進對照列（token 帳未閉合倍數、η 診斷的 TK 並列欄），<b>每 VR 等值 GW 差額、覆蓋率、η、供給 GW、資金與擴張數值全部與 v0.1.4 逐位相同</b>（2030 年差額 {n("COST_PropGap_VR", Y, "sf3")} $B/GW/年；累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0")}；η {n("CMP_Eta2025", None, "f3")}）。token 帳未閉合倍數 {n("Cost!K245", 2026, "f2", "v014")} → {n("Cost!K245", 2026, "f2")}；TK 在 OpenAI 口徑的未解釋落差 L1_GapUnexplained {n("TK_L1_GapUnexplained", None, "f2", "v014")} → {n("TK_L1_GapUnexplained", None, "f2")}，故本模型殘差倒數（計入生產折減）為 TK 的倍數由 {cell(V, erow("比值：本模型殘差倒數"), None, "f3", "v014")} 變為 {cell(V, erow("比值：本模型殘差倒數"), None, "f3")}。</p>
-<h3>v0.1.5：TK v19.1 → {tk_ver} 變動的 10 個名稱（只進對照列）</h3>
-<div class="tw"><table><thead><tr><th>Tokenomics 名稱</th><th>v0.1.4（v19.1）</th><th>v0.1.5（{tk_ver}）</th></tr></thead><tbody>{k15_html}</tbody></table></div>
+<p class="lead"><b>v0.1.5 摘要</b>：Tokenomics 由 v19.1 升到 v21.2（右側數字為現行 {tk_ver} 值；計價倍數 AL_SpendBasis {n("TK_L1_GapSpendBasis", None, "f2", "v014")} → {n("TK_L1_GapSpendBasis", None, "f2")}）；本模型讀取的 127 個值中只有 10 個變動，全部只進對照列（token 帳未閉合倍數、η 診斷的 TK 並列欄），<b>每 VR 等值 GW 差額、覆蓋率、η、供給 GW、資金與擴張數值全部與 v0.1.4 逐位相同</b>（2030 年差額 {n("COST_PropGap_VR", Y, "sf3")} $B/GW/年；累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0")}；η {n("CMP_Eta2025", None, "f3")}）。token 帳未閉合倍數 {n("Cost!K245", 2026, "f2", "v014")} → {n("Cost!K245", 2026, "f2")}；TK 在 OpenAI 口徑的未解釋落差 L1_GapUnexplained {n("TK_L1_GapUnexplained", None, "f2", "v014")} → {n("TK_L1_GapUnexplained", None, "f2")}，故本模型殘差倒數（計入生產折減）為 TK 的倍數由 {cell(V, erow("比值：本模型殘差倒數"), None, "f3", "v014")} 變為 {cell(V, erow("比值：本模型殘差倒數"), None, "f3")}。</p>
+<h3>v0.1.5：TK v19.1 → v21.2 變動的 10 個名稱（只進對照列；右欄為現行 {tk_ver} 值）</h3>
+<div class="tw"><table><thead><tr><th>Tokenomics 名稱</th><th>v0.1.4（v19.1）</th><th>現行（{tk_ver}）</th></tr></thead><tbody>{k15_html}</tbody></table></div>
 <p class="note">這 10 個值只被 Cost 第二十一節（token 帳倍數）、Bridge 與 EtaDiag 第六、七節（TK 並列欄與比值）、Checks 資訊列引用；不被任何命題輸出、資金或判定使用。TK 方向 L1_GapSpendBasis 的計價倍數由 {n("TK_L1_GapSpendBasis", None, "f2", "v014")} 改為 {n("TK_L1_GapSpendBasis", None, "f2")}，是 TK 對 OpenAI 推論支出計價口徑的修正，與本模型自己的計價因子 f_P（取自 Inputs）無關，故 η 不變。</p>
 <p class="lead"><b>v0.1.4 摘要</b>：Tokenomics 由 v19.0 升到 v19.1（Luna 的 CSA top-k 1024 → 512；39 個名稱值變動，其中只有 IF_TokGW_Luna 進命題計算），η 由 {n("CMP_Eta2025", None, "f3", "v013")} 微降到 {n("CMP_Eta2025", None, "f3")}，命題輸出（每 VR 等值 GW 差額、覆蓋率、供給 GW、現金流、外部資金需求）與 v0.1.3 <b>逐位相同</b>（2030 年差額 {n("COST_PropGap_VR", Y, "sf3", "v013")} → {n("COST_PropGap_VR", Y, "sf3")} $B/GW/年；累計外部資金需求 {n("FND_ExtNeedCum", Y, "f0")}）：供給 GW 由已簽合約決定，TK 產能變動被 η 的 2025 校準吸收，只移動有效推論 GW 與研發 GW 的分攤（2030 年有效推論 GW {n("CMP_InfGW_Eff", Y, "f3", "v013")} → {n("CMP_InfGW_Eff", Y, "f3")}，研發 GW {n("CMP_RDGW", Y, "f3", "v013")} → {n("CMP_RDGW", Y, "f3")}）。η 診斷補充：利用率因子計入 TK 生產折減（{n("TK_IF_ProdDerate", None, "f2")}）後，未解釋殘差由 {n("ETA_Resid", None, "f3")} 變為 {n("ETA_Resid2", None, "f3")}；η 本身不因診斷而改變。以下兩個表之後，為 v0.1.3 的內容（表中數字為現值，標明 v0.1.3 者為 TK v19.0 當時值）。</p>
 <h3>v0.1.4：TK v19.0 → v19.1 的差異拆解（逐群）</h3>
@@ -1237,7 +1244,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 {"".join(ev_rows)}
 </tbody></table></div>
 <p class="note">殘差＝η ÷（f_P × f_U × f_W）；「計入生產折減」列把 f_U 再乘 TK 生產折減。與 TK 的 OpenAI 口徑 L1_GapUnexplained {cell(V, erow("TK 落差 5"), None, "f2")}（v0.1.3 為 {cell(V, erow("TK 落差 5"), None, "f2", "v013")}）並排：本模型殘差倒數（計入生產折減）{cell(V, erow("殘差倒數（TK 方向；計入"), None, "f2")}，為 TK 的 {cell(V, erow("比值：本模型殘差倒數"), None, "f3")} 倍；兩者口徑不同（Anthropic 對 OpenAI），只作並排。</p>
-<p class="lead">v0.1.3 採納外部驗收報告（v0.1.2）的 5 項建議。<b>變動只有三類</b>：①U2 新法改了供給 GW 的取法（本節第一個表）；②新增只供閱讀的對照——資金三層、持續擴張情境（只作情境，不進基準）、η 拆解、Bridge 逐層對照頁；③結論措辭改為條件式。其餘輸出與 v0.1.2 逐格相同。以下先說 U2 新法。U2 新法（chat 端更正公式）：Nscale（{n("SRC_ANT_222", None, "f0")} MW）、Lambda（{n("SRC_ANT_224", None, "f0")} MW）的供給 GW 改取揭露容量，年付款路徑不變（『最高 86』按 MW 比例分攤、依爬坡年度攤提）；因此成本不變、分母（供給 VR 等值 GW）下降，2030 每 VR 等值 GW 差額由 {n("COST_PropGap_VR", Y, "sf2", "v012")} 變為 {n("COST_PropGap_VR", Y, "sf2")}。隱含每 GW 年付款：Nscale {n("COST_U2PayPerGW_Nscale", None, "f1")}、Lambda {n("COST_U2PayPerGW_Lambda", None, "f1")}、兩約合計 {n("COST_U2PayPerGW_Both", None, "f1")} $B/GW/年，高於通用合約價 {n("INP_114", None, "f0")}，表示『最高 86』含揭露 GW 以外的容量或服務，或揭露 MW 低估。v0.1.3 的 Tokenomics 快照改 v19.0，數值與 v18.0 相同（v0.1.4 改 {tk_ver}，見本節開頭）。</p>
+<p class="lead">v0.1.3 採納外部驗收報告（v0.1.2）的 5 項建議。<b>變動只有三類</b>：①U2 新法改了供給 GW 的取法（本節第一個表）；②新增只供閱讀的對照——資金三層、持續擴張情境（只作情境，不進基準）、η 拆解、Bridge 逐層對照頁；③結論措辭改為條件式。其餘輸出與 v0.1.2 逐格相同。以下先說 U2 新法。U2 新法（chat 端更正公式）：Nscale（{n("SRC_ANT_222", None, "f0")} MW）、Lambda（{n("SRC_ANT_224", None, "f0")} MW）的供給 GW 改取揭露容量，年付款路徑不變（『最高 86』按 MW 比例分攤、依爬坡年度攤提）；因此成本不變、分母（供給 VR 等值 GW）下降，2030 每 VR 等值 GW 差額由 {n("COST_PropGap_VR", Y, "sf2", "v012")} 變為 {n("COST_PropGap_VR", Y, "sf2")}。隱含每 GW 年付款：Nscale {n("COST_U2PayPerGW_Nscale", None, "f1")}、Lambda {n("COST_U2PayPerGW_Lambda", None, "f1")}、兩約合計 {n("COST_U2PayPerGW_Both", None, "f1")} $B/GW/年，高於通用合約價 {n("INP_114", None, "f0")}，表示『最高 86』含揭露 GW 以外的容量或服務，或揭露 MW 低估。v0.1.3 的 Tokenomics 快照改 v19.0，數值與 v18.0 相同（v0.1.4 改 v19.1，見本節開頭）。</p>
 <div class="tw"><table><thead><tr><th>輸出</th>{"".join(f"<th>{l}</th>" for l, _s in u2_cols)}</tr></thead><tbody>
 {"".join(u2_rows)}
 </tbody></table></div>
@@ -1252,7 +1259,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 <div class="tw"><table><thead><tr><th>因子（η 的方向）</th><th>基準</th><th>低</th><th>高</th><th>依據</th></tr></thead><tbody>
 {eta_rows}
 </tbody></table></div>
-<p class="note">前三項合起來預期 η 約 {n("ETA_Prod", None, "f2")}，實際只有 {n("ETA_Eta", None, "f2")}，差 {n("ETA_Resid", None, "f2")} 倍沒有被解釋（殘差；含輸入輸出組合、每任務 token 倍數、任務數與支出的口徑差等），倒數 {cell(V, erow("殘差倒數"), None, "f2")}（TK 方向；TK 在 OpenAI 口徑的同類項 L1_GapUnexplained {cell(V, erow("TK 落差 5"), None, "f2")}、區間 {cell(V, erow("TK 落差 5") + ":E", None, "f1")}–{cell(V, erow("TK 落差 5") + ":F", None, "f1")}，只作並排）。TK 的 Tokenomics 版本由 v5.26 換到 v18.0 時，η 由 {n("CMP_Eta2025", None, "f3", "v011")} 降到 {n("CMP_Eta2025", None, "f3", "v012")}（見 <code>docs/reports/20261022_v0.1.3.md</code> ④）；v0.1.4 的 {tk_ver} 使 η 再降到 {n("CMP_Eta2025", None, "f3")}（見 <code>docs/reports/20261022_v0.1.4.md</code> ③）。</p>
+<p class="note">前三項合起來預期 η 約 {n("ETA_Prod", None, "f2")}，實際只有 {n("ETA_Eta", None, "f2")}，差 {n("ETA_Resid", None, "f2")} 倍沒有被解釋（殘差；含輸入輸出組合、每任務 token 倍數、任務數與支出的口徑差等），倒數 {cell(V, erow("殘差倒數"), None, "f2")}（TK 方向；TK 在 OpenAI 口徑的同類項 L1_GapUnexplained {cell(V, erow("TK 落差 5"), None, "f2")}、區間 {cell(V, erow("TK 落差 5") + ":E", None, "f1")}–{cell(V, erow("TK 落差 5") + ":F", None, "f1")}，只作並排）。TK 的 Tokenomics 版本由 v5.26 換到 v18.0 時，η 由 {n("CMP_Eta2025", None, "f3", "v011")} 降到 {n("CMP_Eta2025", None, "f3", "v012")}（見 <code>docs/reports/20261022_v0.1.3.md</code> ④）；v0.1.4 的 v19.1 使 η 再降到 {n("CMP_Eta2025", None, "f3")}（見 <code>docs/reports/20261022_v0.1.4.md</code> ③）。</p>
 <h3>需求 → token → GW → 成本逐層對照（Bridge 頁，唯讀）</h3>
 <div class="tw"><table><thead><tr><th>層</th><th>單位</th><th>2025</th><th>2030</th><th>2030 低</th><th>2030 高</th></tr></thead><tbody>
 {bridge_rows}
@@ -1512,7 +1519,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     # ── ⑨ 資料與版本 ──
     S.append(f"""<section id="s9"><h2><span class="no">⑨</span>資料與版本</h2>
 <dl>
-<dt>Excel</dt><dd><code>{html.escape(model.name)}</code>（v{ver}；唯一計算引擎；本頁同資料夾附 xlsx）</dd>
+<dt>Excel</dt><dd><code>{html.escape(dist_xlsx_name(model))}</code>（v{ver}；唯一計算引擎；本頁同資料夾附 xlsx）</dd>
 <dt>Tokenomics</dt><dd>{html.escape(str(tk_ver))}（<code>{html.escape(str(tk_file))}</code>），master <code>{html.escape(str(tk_sha))}</code>，讀取日 {html.escape(str(tk_date))}</dd>
 <dt>OpenAI 對照</dt><dd><code>{html.escape(str(oai_file))}</code>（v0.6.4；v0.1.6 以前為 v0.6），提交 <code>{html.escape(str(oai_commit))[:7]}</code></dd>
 <dt>資料日期</dt><dd>SRC_ANT 共 {src_n} 列，最新文件日期 {src_date}；模型日期 {date_disp}</dd>

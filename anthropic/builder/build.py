@@ -35,8 +35,8 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.2.4"
-STAGE = "v0.2.4"
+VERSION = "v0.2.5"
+STAGE = "v0.2.5"
 REGISTRY_PATH = HERE / "id_registry.json"
 SRC_YAML = ROOT / "data" / "anthropic_src.yaml"
 INP_YAML = ROOT / "data" / "anthropic_inputs.yaml"
@@ -242,6 +242,11 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.2.5 更新", "評價股數補計 Amazon 滾存可轉換票據（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07）：S-1/A 第 2 號修訂第 25 頁股數表 Additional Adjustments 列 Rollover notes 1,563,617,444 股（Amazon 不豁免 12% 持股上限，IPO 時只轉 276.83M 股，其餘改發無息滾存票據、每季在上限內轉換；第 63–64、172 頁）。"
+                        "依個股 DCF 標準規格 v1.1.3 第 3a 節（現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍 ≥ 3 倍）視為已轉換：股數計入（Inputs val_roll_switch＝1；0＝v0.2.4 口徑），帳面公允價值 110.873 不列債務、只對照。"
+                        "同表另 3 項小額增發（收購增發 1.41M、收購保留 1.59M、9-30 後捐贈配對已發行 27.99M）一併計入。新增 SRC_ANT_637–642。評價股數 16.418 → 18.013 十億股；DCF 54.36 → 49.55、調整後 Comparable 113.33 → 103.30；"
+                        "加權目標價 83.84 → 76.42、上檔空間 −5.7% → −14.0%、評等中立不變（公式重算）。Sens 新增『滾存票據不計』案（83.69）。另更正 Inputs pl_q4_oth_other 說明（原誤述可轉債於 IPO 時轉換）與 Coord 標題版號。"
+                        "營運、資金、Tokenomics（v21.10）與 OpenAI 對照快照不變；實際 IPO 定價 83 與加碼發行（正式招股書 424B4）仍未滾入。"),
         ("v0.2.2 更新", "版面 v1.3 收尾＋三層協調（工作單 20261114 第二批 13 家）：新頁 Coord（讀取層級〔同源，不判定〕；C0（實績）：S-1/A 營收、資本支出 vs Tokenomics 每 GW 營收 × Wattonomics 配置 GW；層級之間〔參考〕）；"
                         "只列示，不被任何計算頁引用；新增 Checks 2 列。其餘工作表數值與 v0.2.1 逐格相同（目標價、評等不變）。"),
         ("層級對應", "Haiku→低層（Tokenomics Luna）、Sonnet→中層（Sol）、Opus→頂層（Astra）；具名範圍沿用 OpenAI 的 Top／Mid／Low。"),
