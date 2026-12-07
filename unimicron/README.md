@@ -1,4 +1,11 @@
-# unimicron/ — 欣興電子（3037.TW）收支與估值模型 v0.4.7
+# unimicron/ — 欣興電子（3037.TW）收支與估值模型 v0.4.8
+
+## v0.4.8（2026-12-07）：上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）
+
+- **上游 Ibiden v0.5.9 改值連動：** Ibiden FY2026 營收預測 550 → 565 十億日圓（中間期決算短信 2026-10-29 上修，預設全數歸電子事業；見 `ibiden/README.md` v0.5.9）。本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 `v26` 215.31 → 223.92 美元，帶動 ABF 營收與淨利率收斂目標（`fade_m*`）小幅上修。本模型公式與自身假設不變。
+- **結果（現價 537 元不變）：** 加權目標價 369.38 → 372.93（DCF 215.24 → 218.37、Comparable 590.00 → 594.49），上檔空間 −31.2% → −30.6%，評等 **放空 → 放空**；另一側讀數 317.20（放空）。
+- **快照：** 已重跑 `sens_unimicron.py`（`sens.json`）與 `tools/coord/alt_run.py unimicron`（`coord_alt.json`）後再重建；活頁簿 README 版本列用 `tools/ver_note.py`；`gen_html_json.py` 版本斷言改 v0.4.8。
+- 成品：`dist/20261207_欣興個股模型_v0.4.8.xlsx`、`.html`；v0.4.7 舊檔 `git rm`。下游景碩、南電（讀欣興份額）與味之素（讀欣興成品）同批重建。
 
 ## v0.4.7（2026-12-06）：3Q26 損益表、淨現金橋、評價用股數與股利改財報實績（Gemini G-A01 第 05 批 A01-unimicron-01～03）
 

@@ -1084,6 +1084,9 @@ for _r7, _new7 in zip(_vr7, ["v0.4.7（2026-12-06）：依 115 年第三季合�
                              "(5) 12 個月內股利 1.506 → 1.911 元（FY2025 現金股利 31.51 億 ÷ 評價用股數）。現行數字見 Val 頁。上一版：",
                              "v0.4.7（2026-12-06）：3Q26 損益表、淨現金橋、評價用股數與股利改財報實績（Gemini G-A01 第 05 批）；上一版："]):
     _RD7.cell(_r7, 1).value = _new7 + _RD7.cell(_r7, 1).value
+# v0.4.8（2026-12-07，Gemini G-A01 ibiden-01 連動）：上游 Ibiden v0.5.9 FY2026 營收預測 550 → 565 十億日圓（每顆 NVIDIA 加速器載板金額讀 Ibiden Units 頁），本模型公式不改；版本文字（tools/ver_note.py）
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
+print(_vn.apply(wb, prev="v0.4.7", ver="v0.4.8", built="2026-12-07", note="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）：Ibiden FY2026 營收預測 550 → 565 十億日圓（公司中間期決算短信上修，預設全數歸電子事業），本模型讀 Ibiden Units 頁的 FY2026 每顆 NVIDIA 加速器載板金額 v26 215.31 → 223.92 美元，加權目標價 369.38 → 372.93 元、評等放空不變；本模型公式與自身假設不變。現行數字見 Val 頁", short="上游 Ibiden v0.5.9 改值連動（Gemini G-A01 ibiden-01 連動）"))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "unimicron")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("UNIMICRON_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
