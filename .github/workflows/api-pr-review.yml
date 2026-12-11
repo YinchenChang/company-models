@@ -1,8 +1,8 @@
 # PR 自動獨立核對（API 版，2026-10-27 起）：
 # - 觸發：PR 開啟、重開、草稿轉正；或 repo 擁有者在 PR 留言「/api-review」重跑
 #   （留言觸發用預設分支上的本檔，須本檔已合併）。
-# - 不執行：草稿 PR、fork 來源的 PR（讀不到 secret）、分支 claude/api-smoke-test。
-# - 用 secrets.ANTHROPIC_API_KEY（Max 方案每月 API credit），結果留言在 PR。
+# - 不執行：草稿 PR、fork 來源的 PR（GitHub 不發身分憑證）、分支 claude/api-smoke-test。
+# - 驗證：Workload Identity Federation（2026-12-11 起，不存金鑰；tools/anthropic_auth.py），用 Max 方案每月 API credit，結果留言在 PR。
 # - 參考用，不阻擋合併（與 CLAUDE.md「CI 不阻擋」一致）；錯誤只留言，工作流程不失敗。
 # - 費用控制：送文字 diff，xlsx 改送逐格差異（.github/scripts/xlsx_pr_diff.py，2026-10-28 起；其他二進位略過），總量上限 REVIEW_MAX_CHARS
 #   （2026-10-28 由 120,000 調為 160,000、逾時 15→25 分，因加入 Excel 變動；推估每次多 0–40,000 字元，以 Opus 5.5 輸入 US$4／百萬 token、約 1–1.5 字元／token 計約 US$0.1–0.2）。
@@ -14,6 +14,7 @@ on:
   issue_comment:
     types: [created]
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: read
   pull-requests: write
   issues: write
@@ -36,7 +37,6 @@ jobs:
       - run: pip install -q openpyxl
       - name: Review PR with Claude API
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}

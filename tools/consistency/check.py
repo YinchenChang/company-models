@@ -22,7 +22,9 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODEL = os.environ.get("CHECK_MODEL", "claude-sonnet-5-5")
 POLL_MAX_MIN = int(os.environ.get("POLL_MAX_MIN", "100"))
 
@@ -191,7 +193,7 @@ SYS = """你是獨立核對者。給你一家公司「公司檔案」中的若�
 def api(path, body=None, method="GET"):
     req = urllib.request.Request(f"https://api.anthropic.com/v1/{path}",
                                  data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read().decode()
 

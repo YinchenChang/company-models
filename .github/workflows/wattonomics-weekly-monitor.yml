@@ -17,6 +17,7 @@ on:
       week_start: {description: "週一日期 YYYY-MM-DD（空＝上一週）", required: false, default: ""}
       searches: {description: "每玩家 web search 上限（≤8）", required: false, default: "6"}
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 concurrency:
   group: wattonomics-api-budget
@@ -40,7 +41,6 @@ jobs:
       - name: Monitor
         if: steps.gate.outputs.run == 'true'
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PRIOR_SPEND_USD: ${{ vars.API_PRIOR_SPEND_USD || '80' }}
           MON_PLAYERS: ${{ inputs.players }}
           MON_WEEK_START: ${{ inputs.week_start }}

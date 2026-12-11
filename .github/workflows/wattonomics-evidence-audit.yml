@@ -14,6 +14,7 @@ on:
       files: {description: "只跑這些 csv（逗號分隔檔名；空＝全部）", required: false, default: ""}
       cost_cap_usd: {description: "本次費用上限 US$", required: false, default: "1"}
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
   pull-requests: write
   issues: write
@@ -44,7 +45,6 @@ jobs:
           PY
       - name: Audit
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PRIOR_SPEND_USD: ${{ vars.API_PRIOR_SPEND_USD || '80' }}
           GH_TOKEN: ${{ github.token }}
         run: |

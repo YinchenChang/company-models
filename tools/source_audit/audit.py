@@ -33,7 +33,9 @@ AUDIT_SCOPE = {x.strip() for x in os.environ.get("AUDIT_SCOPE", "").split(",") i
 AUDIT_KEYS = {x.strip() for x in os.environ.get("AUDIT_KEYS", "").split(",") if x.strip()}
 SUFFIX = f"_{AUDIT_RUN}" if AUDIT_RUN else ""
 STATE = os.path.join(OUT, f"state{SUFFIX}.jsonl")
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODEL = os.environ.get("AUDIT_MODEL", "claude-sonnet-5-5")
 MAX_USD = float(os.environ.get("MAX_USD", "40"))   # push_config（上方）已先寫入環境變數
 MAX_GROUPS = int(os.environ.get("MAX_GROUPS", "0") or 0)      # 0 = 不限（試跑時設小數字）
@@ -200,7 +202,7 @@ TOOLS = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3},
 def api(path, body=None, method="GET"):
     req = urllib.request.Request(f"https://api.anthropic.com/v1/{path}",
                                  data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read().decode()
 

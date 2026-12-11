@@ -13,6 +13,7 @@ on:
     branches: [claude/source-audit]
     paths: ["tools/source_audit/audit.py", "tools/source_audit/push_config.json", ".github/workflows/source-audit.yml"]
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 concurrency:
   group: source-audit
@@ -34,7 +35,6 @@ jobs:
           mkdir -p tools/source_audit/out
       - name: Audit
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MAX_USD: ${{ github.event.inputs.max_usd || '3' }}
           MAX_GROUPS: ${{ github.event.inputs.max_groups || '10' }}
           WAVE: "150"
