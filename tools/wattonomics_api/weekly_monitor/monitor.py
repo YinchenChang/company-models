@@ -64,7 +64,7 @@ def week_range(start=None):
 
 def run(req, name, usage):
     today, ws, we = week_range(req.get("week_start"))
-    cap, _ = C.run_cap(float(req.get("cost_cap_usd", DEFAULT_CAP)))
+    cap, spent_before = C.run_cap(float(req.get("cost_cap_usd", DEFAULT_CAP)))
     if cap <= 0.2:
         raise RuntimeError(f"預算已用盡（本次可用 US${cap:.2f}），未執行")
     players = req.get("players") or list(PLAYERS)
@@ -99,6 +99,8 @@ def run(req, name, usage):
     md = [f"# Wattonomics 本週變動清單｜{ws} 至 {we}", "",
           f"- 產生：{today}（台北）；玩家 {len(players)}；符合消息 {len(real)} 則",
           f"- 用量：input {usage.d['input_tokens']:,}／output {usage.d['output_tokens']:,} tokens；web search {usage.d['web_search_requests']} 次；估計 US${usage.usd:.2f}",
+          f"- 額度週期（{C.cycle_start()} 起，UTC）：三支 Wattonomics API 工具累計已用 US${spent_before + usage.usd:.2f}／上限 {C.BATCH_BUDGET_USD:.0f}"
+          "（含本次；不含 PR 自動核對、個股建置代理、consistency-check；帳戶餘額請看 Console）",
           "- 模型產生的監測清單，只作線索；進 Wattonomics 證據檔前須開原文核對。", ""]
     for cat in CATS:
         sub = [it for it in real if it.get("category") == cat]
