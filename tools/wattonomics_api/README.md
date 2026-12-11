@@ -40,7 +40,7 @@
 ### 3. weekly_monitor（每週變動清單）
 玩家：Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius、OpenAI、Anthropic、xAI、中國大廠（阿里、騰訊、字節、百度、華為），每組一則 Batch 請求附 web search，
 找上一週（上週一至週日，台北）的新園區、延期、取消、發債、合資、股權募資。輸出 `out/<週一>_week.md／.csv` 到分支 `wattonomics-monitor`。
-**每週清單開頭列出額度用量**（2026-12-11 Andy 要求）：`out/<週一日期>.md` 第三行寫「額度週期內三支工具累計已用／上限」；帳戶餘額沒有 API 可查，仍以 Console 為準。
+**每週清單開頭列出額度用量**（2026-12-11 Andy 要求）：`out/<週一>_week.md` 開頭的條列（「用量」之後）寫「額度週期內三支工具累計已用／上限（`BATCH_BUDGET_USD`，現為 150）」；帳戶餘額沒有 API 可查，仍以 Console 為準。
 
 **2026-12-11 恢復**（Andy 同意）：移除「2026-11-10 之後停止」的日期判斷；`monitor.py` 的 `STOP_AFTER` 改為預設不設（要再停，在 `wattonomics-weekly-monitor.yml` 的 Monitor 步驟 `env` 加 `STOP_AFTER: "YYYY-MM-DD"`）。11-10 至 12-11 之間未執行。
 週排程要當天出結果：批次 4.5 小時未完成就取消改一般 API。
