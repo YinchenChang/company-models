@@ -132,7 +132,7 @@ def main():
         print("缺少 REPO／PR_NUMBER／GH_TOKEN，略過。")
         return
     if not API_KEY:
-        safe_comment(header + "沒有可用的 Claude API 驗證（需 id-token: write），略過。")
+        safe_comment(header + "沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），略過。")
         return
     try:
         text, skipped = collect()
