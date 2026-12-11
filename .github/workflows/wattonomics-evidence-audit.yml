@@ -45,7 +45,7 @@ jobs:
           PY
       - name: Audit
         env:
-          PRIOR_SPEND_USD: ${{ vars.API_PRIOR_SPEND_USD || '80' }}
+          PRIOR_SPEND_USD: '0'   # 2026-12-11 起：每個額度週期歸零；本批以外的用量由 150 與額度 200 之間的 50 吸收
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p tools/wattonomics_api/evidence_audit/out

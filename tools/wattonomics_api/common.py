@@ -2,8 +2,8 @@
 
 - 呼叫 Anthropic API：Batch（五折）為主；批次逾 STALE_BATCH_H（預設 6）小時未完成就取消，未完成的請求改走一般 API。
 - 用量：每次執行寫 usage.json（input／output tokens、web search 次數、估計 US$）。
-- 預算：本批工具（evidence_audit、site_pipeline、weekly_monitor）累計上限 BATCH_BUDGET_USD（預設 140；Andy 10-28 17:19 同意 A／B／C 後由 85 放寬）；
-  另以 PRIOR_SPEND_USD（本批以外已用，repo variable API_PRIOR_SPEND_USD）＋本批累計，接近 HARD_STOP_USD（預設 190）即停。
+- 預算（2026-12-11 起，Andy 同意）：本批工具（evidence_audit、site_pipeline、weekly_monitor）每個額度週期上限 BATCH_BUDGET_USD（預設 150；
+  週期自每月 BUDGET_CYCLE_DAY〔預設 14〕日 UTC 起算，只加總本週期的用量）；PRIOR_SPEND_USD（本批以外已用）預設 0；HARD_STOP_USD 預設 155（含 5 緩衝）。
   累計值由所有遠端分支上的 tools/wattonomics_api/*/out/**/usage*.json 加總（checkout 需 fetch-depth: 0）。
 - 任何請求都不帶使用者 email；SEC 一律用 GitHub 免回覆地址當聯絡方式。
 
@@ -31,8 +31,9 @@ POLL_MAX_MIN = int(os.environ.get("POLL_MAX_MIN", "200"))
 # 美元／百萬 token：一般 API（Batch 為一半）。Sonnet 5.5 單價沿用 tools/consistency/README.md 的 [Verified] 價目（2026-10-27）。
 PRICE_STD = {"opus": (4, 20), "sonnet": (2, 10), "haiku": (0.1, 0.5)}
 SEARCH_USD = 10 / 1000          # web search 每次 US$0.01（Batch 同價）
-BATCH_BUDGET_USD = float(os.environ.get("BATCH_BUDGET_USD", "140"))
-HARD_STOP_USD = float(os.environ.get("HARD_STOP_USD", "190"))
+BATCH_BUDGET_USD = float(os.environ.get("BATCH_BUDGET_USD", "150"))   # 每個額度週期（2026-12-11 Andy 同意：150，留 50 給 PR 自動核對與個股建置代理）
+HARD_STOP_USD = float(os.environ.get("HARD_STOP_USD", "155"))         # 含 SAFETY_USD 5 → 實際停在 150
+CYCLE_DAY = int(os.environ.get("BUDGET_CYCLE_DAY", "14"))            # 額度每月重置日（UTC）；累計只算本週期
 PRIOR_SPEND_USD = float(os.environ.get("PRIOR_SPEND_USD") or "0")
 SAFETY_USD = 5.0                # 距 HARD_STOP 留的緩衝
 
@@ -76,9 +77,24 @@ class Usage:
         json.dump(self.d, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
+def cycle_start(now=None):
+    """本額度週期的起點（UTC 日期字串）：最近一個已到的每月 CYCLE_DAY 日。"""
+    now = now or dt.datetime.utcnow()
+    y, m = now.year, now.month
+    if now.day < CYCLE_DAY:
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return f"{y:04d}-{m:02d}-{CYCLE_DAY:02d}"
+
+
+def _usd_in_cycle(d, start):
+    """usage 紀錄的 est_usd；started_utc 早於本週期起點的不計（沒有 started_utc 的舊紀錄也不計）。"""
+    return float(d.get("est_usd", 0)) if str(d.get("started_utc", ""))[:10] >= start else 0.0
+
+
 def spent_so_far():
-    """所有遠端分支（含本機工作樹）上本批工具 usage*.json 的 est_usd 合計（同一 blob 只算一次）。"""
+    """本額度週期內，所有遠端分支（含本機工作樹）上本批工具 usage*.json 的 est_usd 合計（同一 blob 只算一次）。"""
     seen, total = set(), 0.0
+    start = cycle_start()
 
     def git(*a):
         return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True).stdout
@@ -94,7 +110,7 @@ def spent_so_far():
                 continue
             seen.add(blob)
             try:
-                total += float(json.loads(git("cat-file", "-p", blob)).get("est_usd", 0))
+                total += _usd_in_cycle(json.loads(git("cat-file", "-p", blob)), start)
             except Exception:
                 pass
     for dirpath, _, files in os.walk(f"{ROOT}/tools/wattonomics_api"):   # 本次工作樹尚未 commit 的
@@ -105,19 +121,19 @@ def spent_so_far():
                 if blob and blob not in seen:
                     seen.add(blob)
                     try:
-                        total += float(json.load(open(p)).get("est_usd", 0))
+                        total += _usd_in_cycle(json.load(open(p)), start)
                     except Exception:
                         pass
     return total
 
 
 def run_cap(requested_cap):
-    """本次可用上限（美元）＝ min(請求上限, 本批剩餘, 距 140 停止線剩餘)。"""
+    """本次可用上限（美元）＝ min(請求上限, 本週期剩餘, 距停止線剩餘)。"""
     spent = spent_so_far()
     rem_batch = BATCH_BUDGET_USD - spent
     rem_hard = HARD_STOP_USD - SAFETY_USD - PRIOR_SPEND_USD - spent
     cap = min(requested_cap, rem_batch, rem_hard)
-    print(f"預算：本批已用 US${spent:.2f}／上限 {BATCH_BUDGET_USD}；本批以外已用 {PRIOR_SPEND_USD}；本次上限 US${cap:.2f}")
+    print(f"預算：本週期（{cycle_start()} 起）已用 US${spent:.2f}／上限 {BATCH_BUDGET_USD}；本批以外已用 {PRIOR_SPEND_USD}；本次上限 US${cap:.2f}")
     return cap, spent
 
 

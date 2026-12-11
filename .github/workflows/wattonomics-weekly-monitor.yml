@@ -1,7 +1,7 @@
 # Wattonomics 每週變動監測（API 版，2026-10-28 起；說明見 tools/wattonomics_api/README.md）
 # 觸發：(1) 排程 每週一 01:00 UTC＝09:00 台北（在預設分支執行，須本檔已合併）；
 #       (2) push 到 claude/wattonomics-monitor-test 且 requests/ 有請求檔；(3) 手動 workflow_dispatch。
-# 2026-11-10（台北）之後自動停止：monitor.py 內判斷日期，不呼叫 API（API credit 到期）。
+# 2026-12-11 恢復（Andy 同意）：移除「2026-11-10 之後停止」；預算改為每個額度週期 US$150（見 tools/wattonomics_api/README.md）。
 # 結果 commit 到固定分支 wattonomics-monitor（不寫 main）。參考用，不阻擋合併。
 name: wattonomics-weekly-monitor
 on:
@@ -27,21 +27,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
-      - name: Stop after credit expiry
-        id: gate
-        run: |
-          today=$(TZ=Asia/Taipei date +%F)
-          if [[ "$today" > "2026-11-10" ]]; then echo "已過 2026-11-10，停止"; echo "run=false" >> "$GITHUB_OUTPUT"; else echo "run=true" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v5
-        if: steps.gate.outputs.run == 'true'
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v6
-        if: steps.gate.outputs.run == 'true'
         with: {python-version: "3.12"}
       - name: Monitor
-        if: steps.gate.outputs.run == 'true'
         env:
-          PRIOR_SPEND_USD: ${{ vars.API_PRIOR_SPEND_USD || '80' }}
+          PRIOR_SPEND_USD: '0'   # 2026-12-11 起：每個額度週期歸零；本批以外的用量由 150 與額度 200 之間的 50 吸收
           MON_PLAYERS: ${{ inputs.players }}
           MON_WEEK_START: ${{ inputs.week_start }}
           MON_SEARCHES: ${{ inputs.searches }}
@@ -50,6 +42,6 @@ jobs:
           set -o pipefail
           python3 -u tools/wattonomics_api/weekly_monitor/monitor.py 2>&1 | tee tools/wattonomics_api/weekly_monitor/out/_run.log
       - name: Commit outputs
-        if: always() && steps.gate.outputs.run == 'true'
+        if: always()
         run: |
           .github/scripts/wattonomics_commit.sh tools/wattonomics_api/weekly_monitor wattonomics-monitor "wattonomics monitor: 本週變動清單 $(date -u +%F)"
