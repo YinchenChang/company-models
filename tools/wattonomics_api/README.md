@@ -40,7 +40,7 @@
 ### 3. weekly_monitor（每週變動清單）
 玩家：Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius、OpenAI、Anthropic、xAI、中國大廠（阿里、騰訊、字節、百度、華為），每組一則 Batch 請求附 web search，
 找上一週（上週一至週日，台北）的新園區、延期、取消、發債、合資、股權募資。輸出 `out/<週一>_week.md／.csv` 到分支 `wattonomics-monitor`。
-**2026-11-10（台北）之後自動停止**：workflow 第一步與 `monitor.py` 都判斷日期，過期不呼叫 API。實際只會排程執行 11-02、11-09 兩次。
+**2026-12-11 恢復**（Andy 同意）：移除「2026-11-10 之後停止」的日期判斷；`monitor.py` 的 `STOP_AFTER` 改為預設不設（要再停，在 `wattonomics-weekly-monitor.yml` 的 Monitor 步驟 `env` 加 `STOP_AFTER: "YYYY-MM-DD"`）。11-10 至 12-11 之間未執行。
 週排程要當天出結果：批次 4.5 小時未完成就取消改一般 API。
 
 ## 上限（費用與次數）
@@ -56,8 +56,8 @@
 | 冒煙測試估計 | 5 列 ≈ US$0.05–0.3 | 3 園區 ≈ US$0.3–0.5 | 1 玩家 ≈ US$0.2 |
 
 預算機制（`common.py`）：
-- **本批上限 US$140**（`BATCH_BUDGET_USD`；10-28 17:19 Andy 同意跑 A 美國以外園區擴充、B Opus 交叉回查、C Q3 財報萃取後由 85 放寬）：每次執行前加總所有遠端分支上 `tools/wattonomics_api/*/out/**/usage*.json` 的 `est_usd`（同 blob 只算一次），本次可用＝min(請求上限, 140－已用, 190－5－本批以外已用－已用)。
-- **累計停止線 US$190**（`HARD_STOP_USD`，含 5 美元緩衝；本期額度 200）：本批以外已用的 credit 用 repo variable `API_PRIOR_SPEND_USD` 設定；未設時 workflow 預設 80（Andy 10-28 17:17：剩約 100；本批當時已用約 20 → 本批以外約 80）。代理無法經代理伺服器設定 repo variable，改值時直接改 workflow 的預設。
+- **每個額度週期上限 US$150**（`BATCH_BUDGET_USD`；2026-12-11 Andy 同意，額度 200 中留 50 給不在本加總內的用量：PR 自動核對、個股建置代理、consistency-check〔每月約 US$1.2〕；原為單期累計 140）：週期自每月 14 日（UTC，`BUDGET_CYCLE_DAY`）起算。每次執行前加總所有遠端分支上 `tools/wattonomics_api/*/out/**/usage*.json` 中 `started_utc` 落在本週期的 `est_usd`（同 blob 只算一次），本次可用＝min(請求上限, 150－本週期已用, 155－5－本批以外已用－本週期已用)。
+- **停止線 US$155**（`HARD_STOP_USD`，含 5 美元緩衝 → 實際停在 150）：本批以外已用（`PRIOR_SPEND_USD`）2026-12-11 起 workflow 固定給 0，不再讀 repo variable `API_PRIOR_SPEND_USD`；要收緊時直接改 workflow 的值。
 - 送出前按事前估計截量：evidence_audit 從最後的網址往前砍；site_pipeline／weekly_monitor 依「每則估計 × 則數」減少園區或玩家。被砍的在摘要標出。
 - 估計是事前推估，實際以 usage.json（API 回傳的 token 與搜尋次數）為準；Batch 中途不能停，單次實際費用可能略高於上限。
 - 三個工作流程共用 concurrency group `wattonomics-api-budget`，一次只跑一個，預算不會重複計算。

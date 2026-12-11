@@ -2,7 +2,7 @@
 
 每週一 09:00（台北）搜尋各玩家上一週（上週一至週日，台北時間）的：新園區、延期、取消、發債、合資、股權募資消息，
 輸出「本週變動清單」out/<週一日期>.md（＋ .csv、usage.json）。workflow 把結果 commit 到固定分支 wattonomics-monitor（不寫 main）。
-STOP_AFTER（預設 2026-11-10，API credit 到期日）之後自動停止，不呼叫 API。
+STOP_AFTER（環境變數，預設不設；要用時加在 workflow 的 Monitor 步驟 env）有值時，該日之後自動停止、不呼叫 API（2026-12-11 起預設不停；原預設 2026-11-10）。
 
 每玩家一則 Batch 請求，附 web search（max_uses 上限）。
 手動或請求檔觸發時可帶參數（請求檔 tools/wattonomics_api/weekly_monitor/requests/<名>.json）：
@@ -22,7 +22,7 @@ import common as C  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = "weekly_monitor"
-STOP_AFTER = os.environ.get("STOP_AFTER", "2026-11-10")
+STOP_AFTER = os.environ.get("STOP_AFTER", "")      # 空白＝不設停止日
 DEFAULT_CAP = 4.0
 MAX_SEARCH_PER_PLAYER = 8
 PLAYERS = {
@@ -122,8 +122,8 @@ def run(req, name, usage):
 
 def main():
     tpe_today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
-    if tpe_today > dt.date.fromisoformat(STOP_AFTER):
-        print(f"今天 {tpe_today} 已過停止日 {STOP_AFTER}（API credit 到期），不執行。")
+    if STOP_AFTER and tpe_today > dt.date.fromisoformat(STOP_AFTER):
+        print(f"今天 {tpe_today} 已過停止日 {STOP_AFTER}，不執行。")
         return
     if not C.API_KEY:
         print("沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），結束。")
