@@ -10,6 +10,7 @@ on:
     branches: [claude/consistency]
     paths: ["tools/consistency/check.py", ".github/workflows/consistency-check.yml"]
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 concurrency:
   group: consistency-check
@@ -34,8 +35,6 @@ jobs:
         if: steps.gate.outputs.run == 'true'
       - name: Check
         if: steps.gate.outputs.run == 'true'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python3 tools/consistency/check.py
       - name: Commit results
         if: steps.gate.outputs.run == 'true'

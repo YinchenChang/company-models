@@ -15,7 +15,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("REPO", "")              # 例：YinchenChang/Tokenomics
 PR = os.environ.get("PR_NUMBER", "")
 GH_TOKEN = os.environ.get("GH_TOKEN", "")
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODEL = os.environ.get("REVIEW_MODEL", "claude-opus-5-5")
 MAX_CHARS = int(os.environ.get("REVIEW_MAX_CHARS", "120000"))   # 送出的變更內容上限（控制費用）
 PER_FILE = 30000                                                 # 單檔上限
@@ -110,7 +112,7 @@ def call_claude(text):
         "https://api.anthropic.com/v1/messages",
         data=json.dumps({"model": MODEL, "max_tokens": 12000, "system": SYSTEM,
                          "messages": [{"role": "user", "content": text}]}).encode(),
-        headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01",
+        headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01",
                  "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=600) as r:
         return json.load(r)
@@ -130,7 +132,7 @@ def main():
         print("缺少 REPO／PR_NUMBER／GH_TOKEN，略過。")
         return
     if not API_KEY:
-        safe_comment(header + "未讀到 ANTHROPIC_API_KEY，略過。")
+        safe_comment(header + "沒有可用的 Claude API 驗證（需 id-token: write），略過。")
         return
     try:
         text, skipped = collect()

@@ -14,12 +14,15 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODEL = os.environ.get("WATT_MODEL", "claude-sonnet-5-5")
 SEC_UA = "company-models research tool YinchenChang@users.noreply.github.com"   # SEC 要求聯絡方式；不用個人信箱
 WEB_UA = "company-models wattonomics tool (github.com/YinchenChang/company-models)"
@@ -122,7 +125,7 @@ def run_cap(requested_cap):
 def api(path, body=None, method="GET", timeout=300):
     req = urllib.request.Request(f"https://api.anthropic.com/v1/{path}",
                                  data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01",
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
     for attempt in range(4):
         try:

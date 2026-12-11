@@ -1,7 +1,7 @@
 # px 工作單個股模型建置（API 版，2026-11-21 起；Andy 11-21 授權用 API 額度執行）。
 # 觸發：push 到 claude/px1120 且 tools/px_agent/request.json 有變動。
 # request.json：{"folders": [...], "model": "...", "budget_usd": 每家上限, "base": "claude/px1120"}
-# 每家一個 job，用 Claude Code（secrets.ANTHROPIC_API_KEY）依 tools/px_agent/prompt.md 建置，
+# 每家一個 job，用 Claude Code（Workload Identity Federation，不存金鑰；2026-12-11 起）依 tools/px_agent/prompt.md 建置，
 # 結果推到 claude/px1120-b/<資料夾>（只含該公司資料夾與 tools/px_agent/out/<資料夾>.json）。不寫 main。
 name: px-build-agent
 on:
@@ -9,6 +9,7 @@ on:
     branches: [claude/px1120]
     paths: ['tools/px_agent/request.json']
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 jobs:
   plan:
@@ -46,11 +47,17 @@ jobs:
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
       - name: 建置（Claude Code，API 額度）
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_013ZrTPbfeMPBMeqvTHGGVJm   # 以下四個 ID 是識別碼、不是密鑰（同 tools/anthropic_auth.py）
+          ANTHROPIC_ORGANIZATION_ID: cfbfab0a-866e-4d8c-be11-9cfb4679bf22
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01WJkuSkdxRsK9bmjJK5FE7c
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01SVN4frSdHsHZpazCiCpqtb
+          ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/gha-jwt
           F: ${{ matrix.folder }}
           MODEL: ${{ needs.plan.outputs.model }}
           BUDGET: ${{ needs.plan.outputs.budget }}
         run: |
+          bash .github/scripts/refresh_identity_token.sh &   # 身分憑證每 2 分鐘換新，Claude Code 才能跨過 10 分鐘的存取憑證效期
+          for i in $(seq 1 30); do [ -s "$ANTHROPIC_IDENTITY_TOKEN_FILE" ] && break; sleep 1; done
           mkdir -p tools/px_agent/out
           sed "s/{FOLDER}/$F/g" tools/px_agent/prompt.md > /tmp/prompt.txt
           python3 -c "import json;print(json.load(open('tools/px_agent/request.json')).get('extra',''))" >> /tmp/prompt.txt

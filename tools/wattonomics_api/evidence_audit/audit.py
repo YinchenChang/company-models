@@ -237,7 +237,7 @@ def write_outputs(name, rows, texts, usage, req, skipped):
 
 def main():
     if not C.API_KEY:
-        print("未設定 ANTHROPIC_API_KEY，結束。")
+        print("沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），結束。")
         return
     for path in sorted(glob.glob(f"{HERE}/requests/*.json")):
         name = os.path.splitext(os.path.basename(path))[0]

@@ -1,6 +1,6 @@
 # Wattonomics API 工具（2026-10-28 起）
 
-服務 Wattonomics（全市場 GW 帳，舊名 gwledger）的三個 Claude API 工具，在 GitHub Actions 上執行，用 secret `ANTHROPIC_API_KEY`（Max 方案每月 API credit，2026-11-10 到期）。
+服務 Wattonomics（全市場 GW 帳，舊名 gwledger）的三個 Claude API 工具，在 GitHub Actions 上執行，以 Workload Identity Federation 驗證（2026-12-11 起，不存金鑰；`tools/anthropic_auth.py`；用 Max 方案每月 API credit）。
 **三者都只產出候選或核對結果，不改證據檔、不寫 Excel、不寫 main**；判讀與修正由 chat 端與 Andy 決定。結果參考用，不阻擋合併。
 
 慣例沿用 Tokenomics `tools/evidence_audit` 與本 repo `mag/extract`：Batch API（五折）；批次逾 6 小時未完成就取消，未完成的請求改走一般 API（約 2 倍價）；

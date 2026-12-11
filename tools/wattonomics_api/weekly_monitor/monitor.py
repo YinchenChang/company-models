@@ -126,7 +126,7 @@ def main():
         print(f"今天 {tpe_today} 已過停止日 {STOP_AFTER}（API credit 到期），不執行。")
         return
     if not C.API_KEY:
-        print("未設定 ANTHROPIC_API_KEY，結束。")
+        print("沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），結束。")
         return
     reqs = sorted(glob.glob(f"{HERE}/requests/*.json"))
     jobs = [(os.path.splitext(os.path.basename(p))[0], json.load(open(p, encoding="utf-8")), p) for p in reqs]

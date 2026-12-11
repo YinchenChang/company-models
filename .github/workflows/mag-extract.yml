@@ -6,6 +6,7 @@ on:
     branches: [claude/mag-extract]
     paths: ["mag/extract/requests/*.json", "mag/extract/docs/**", "mag/extract/extract_filings.py", ".github/workflows/mag-extract.yml"]
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 concurrency:
   group: mag-extract
@@ -20,8 +21,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install openpyxl && (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils) >/dev/null
       - name: Extract
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           mkdir -p mag/extract/out
           set -o pipefail

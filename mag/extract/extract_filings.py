@@ -27,7 +27,9 @@ import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools"))
+import anthropic_auth  # noqa: E402  驗證：GitHub Actions 用 Workload Identity Federation，見 tools/anthropic_auth.py
+API_KEY = "(federation)" if anthropic_auth.mode() == "federation" else os.environ.get("ANTHROPIC_API_KEY", "")   # 只作「有無驗證」判斷，標頭一律取 anthropic_auth.headers()
 MODELS = os.environ.get("EXTRACT_MODELS", "claude-opus-5-5,claude-sonnet-5-5").split(",")
 # SEC 要求 User-Agent 附聯絡 email；Andy 2026-10-27 08:11 同意用 GitHub 免回覆地址（不用個人信箱）。
 UA = "company-models research tool YinchenChang@users.noreply.github.com"
@@ -225,7 +227,7 @@ def build_prompt(req, docs_text, fields):
 def api(path, body=None, method="GET"):
     req = urllib.request.Request(f"https://api.anthropic.com/v1/{path}",
                                  data=json.dumps(body).encode() if body is not None else None, method=method,
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01",
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01",
                                           "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
         return r.read().decode()
@@ -271,7 +273,7 @@ def stream_message(model, prompt):
     body = {"model": model, "max_tokens": 32000, "system": SYSTEM, "stream": True,
             "messages": [{"role": "user", "content": prompt}]}
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=json.dumps(body).encode(),
-                                 headers={"x-api-key": API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+                                 headers={**anthropic_auth.headers(), "anthropic-version": "2023-06-01", "content-type": "application/json"})
     text, usage = [], {}
     with urllib.request.urlopen(req, timeout=1800) as r:
         for raw in r:
@@ -405,7 +407,7 @@ def write_outputs(name, req, docs, fields, results, usage_total, batch_info):
 
 def main():
     if not API_KEY:
-        print("未設定 ANTHROPIC_API_KEY，結束。")
+        print("沒有可用的 Claude API 驗證（需 id-token: write 或 ANTHROPIC_API_KEY），結束。")
         return
     reqs = sorted(glob.glob(f"{ROOT}/mag/extract/requests/*.json"))
     if not reqs:

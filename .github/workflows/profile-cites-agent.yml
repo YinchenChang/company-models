@@ -8,6 +8,7 @@ on:
     branches: [claude/pc1120]
     paths: ['tools/px_agent/pc_request.json']
 permissions:
+  id-token: write   # 向 GitHub 取身分憑證，換 Claude API 短效憑證（tools/anthropic_auth.py）
   contents: write
 jobs:
   plan:
@@ -43,11 +44,17 @@ jobs:
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
       - name: 改寫（Claude Code，API 額度）
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_FEDERATION_RULE_ID: fdrl_013ZrTPbfeMPBMeqvTHGGVJm   # 以下四個 ID 是識別碼、不是密鑰（同 tools/anthropic_auth.py）
+          ANTHROPIC_ORGANIZATION_ID: cfbfab0a-866e-4d8c-be11-9cfb4679bf22
+          ANTHROPIC_SERVICE_ACCOUNT_ID: svac_01WJkuSkdxRsK9bmjJK5FE7c
+          ANTHROPIC_WORKSPACE_ID: wrkspc_01SVN4frSdHsHZpazCiCpqtb
+          ANTHROPIC_IDENTITY_TOKEN_FILE: /tmp/gha-jwt
           P: ${{ matrix.profile }}
           MODEL: ${{ needs.plan.outputs.model }}
           BUDGET: ${{ needs.plan.outputs.budget }}
         run: |
+          bash .github/scripts/refresh_identity_token.sh &   # 身分憑證每 2 分鐘換新，Claude Code 才能跨過 10 分鐘的存取憑證效期
+          for i in $(seq 1 30); do [ -s "$ANTHROPIC_IDENTITY_TOKEN_FILE" ] && break; sleep 1; done
           mkdir -p tools/px_agent/pc_out
           PF=$(python3 -c "import json;print(json.load(open('tools/px_agent/pc_request.json')).get('prompt','pc_prompt.md'))")
           sed "s/{PROFILE}/$P/g" "tools/px_agent/$PF" > /tmp/prompt.txt
