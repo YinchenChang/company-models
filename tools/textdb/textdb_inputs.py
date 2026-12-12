@@ -116,7 +116,7 @@ def load(path):
     return out
 
 
-def export(rows, builder_file):
+def export(rows, builder_file, has_src2=True):
     lit = literal_rows(builder_file)
     path = csv_path(builder_file)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -140,9 +140,9 @@ def export(rows, builder_file):
                 continue
             seen.add(k)
             c = cands[0]
-            prog = [name for i, name in FIELD_OF.items() if i < len(r) and not (i in c and _same(c[i], r[i]))]
+            prog = [name for i, name in FIELD_OF.items() if i < len(r) and (has_src2 or i != I_SRC2) and not (i in c and _same(c[i], r[i]))]
             get = lambda i: ("" if i >= len(r) or r[i] is None else str(r[i]))  # noqa: E731
-            w.writerow([k, vals[0], get(I_UNIT), get(I_TAG), vals[1], vals[2], get(I_SRC), "", get(I_ITEM), get(I_SRC2), ";".join(prog)])
+            w.writerow([k, vals[0], get(I_UNIT), get(I_TAG), vals[1], vals[2], get(I_SRC), "", get(I_ITEM), get(I_SRC2) if has_src2 else "", ";".join(prog)])
             n += 1
     print(f"輸入表已匯出：{os.path.relpath(path)}（CSV 擁有 {n} 列；由程式產生、不進 CSV {skipped} 列）")
     return rows
@@ -184,9 +184,10 @@ def own(rows, builder_file):
 _STATE = {}      # 建置程式路徑 -> dict(table, used, rows)
 
 
-def own_row(row, builder_file):
+def own_row(row, builder_file, has_src2=True):
     """inp() 內呼叫：回傳把 CSV 擁有的欄位換成 CSV 值之後的這一列。匯出模式下原樣回傳，建置結束時把 CSV 寫出。
-    建置結束時檢查輸入表裡沒被用到的鍵。"""
+    建置結束時檢查輸入表裡沒被用到的鍵。
+    has_src2=False：這個建置程式的第 9 個元素不是「第二來源」（例如是備註或旗標），CSV 不接管它。"""
     import atexit
     st = _STATE.get(builder_file)
     if st is None:
@@ -198,7 +199,7 @@ def own_row(row, builder_file):
 
         def finish():
             if st["exporting"]:
-                export(st["rows"], builder_file)
+                export(st["rows"], builder_file, has_src2)
                 return
             if st["diff"]:
                 print(f"提醒：{len(st['diff'])} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(st['diff'][:10])}")
@@ -218,7 +219,7 @@ def own_row(row, builder_file):
     new = list(row)
     new[I_LO], new[I_BASE], new[I_HI] = _dec(r["low"]), _dec(r["value"]), _dec(r["high"])
     for i, name in FIELD_OF.items():
-        if i < len(new) and name not in prog:
+        if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
             new[i] = r[name] if r[name] != "" else (None if row[i] is None else "")
     if any(not _same(row[i], new[i]) for i in (I_LO, I_BASE, I_HI)):
         st["diff"].append(k)
