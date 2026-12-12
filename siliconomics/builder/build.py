@@ -2,7 +2,7 @@
 # 用法：
 #   首版（由種子建）：python3 siliconomics/builder/build.py --out <raw.xlsx>
 #   之後各版（Excel 優先）：python3 siliconomics/builder/build.py --base siliconomics/model/<現行>.xlsx --out <raw.xlsx>
-#     --base 時，In 頁的藍字輸入（低／基準／高、標記、來源）一律讀回現行 Excel；種子只用於 Excel 裡還沒有的鍵。
+#     2026-12-12 起：In 頁輸入（低／基準／高、標記、來源）一律讀輸入表 siliconomics/data/inputs/in.csv；--base 只用來沿用檔名的版本與日期。種子只用於輸入表裡還沒有的鍵。
 # 產出後以 LibreOffice headless 重算存檔（見 siliconomics/README.md），重算錯誤須為 0。
 # 原則（比照 Tokenomics CLAUDE.md 第 1 節）：Excel 是唯一事實來源；本程式只產生公式頁與格式，不得在程式內新增或省略計算機制。
 import argparse, json, os, sys
@@ -102,7 +102,11 @@ def _display_only_guard(wb, corow, rcrow):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base")
+    ap.add_argument("--base", help="前一版 xlsx：只用來沿用檔名的版本與日期。In 頁輸入不再由它讀回（2026-12-12 起輸入由 data/inputs/in.csv 擁有）")
+    ap.add_argument("--inputs", default=os.path.join(ROOT, "siliconomics", "data", "inputs", "in.csv"),
+                    help="輸入表 CSV（預設 siliconomics/data/inputs/in.csv）")
+    ap.add_argument("--inputs-from-base", action="store_true",
+                    help="舊行為：In 頁輸入讀回 --base 的 Excel（只供重現 2026-12-12 以前的歷史腳本；正式建置不得使用）")
     ap.add_argument("--out", required=True)
     ap.add_argument("--version", help="新版版本號；省略且給 --base 時沿用 base 檔名的版本（CI 重建比對用）")
     ap.add_argument("--date", help="省略且給 --base 時沿用 base 檔名的日期")
@@ -124,7 +128,17 @@ def main():
     import scen as SCN
     SCL = ["B"]
     globals()["SCL"] = SCL
-    base = load_base_inputs(a.base)
+    if a.inputs_from_base:
+        base = load_base_inputs(a.base)
+    else:   # 規則檔《範圍_AI供應鏈》第 28 條：輸入由 CSV 擁有
+        sys.path.insert(0, os.path.join(ROOT, "siliconomics", "tools"))
+        import inputs_csv as _ICSV
+        base = _ICSV.load(a.inputs)
+        if a.base:
+            _old = load_base_inputs(a.base)
+            _diff = sorted(k for k in set(_old) | set(base) if _old.get(k) != base.get(k))
+            if _diff:
+                print(f"輸入表與 --base 的 In 頁不同 {len(_diff)} 鍵（以輸入表為準）：{', '.join(_diff[:12])}{'…' if len(_diff) > 12 else ''}")
     tk = json.load(open(TK_SNAPSHOT, encoding="utf-8"))
     tk_old = json.load(open(TK_OLD, encoding="utf-8")) if os.path.exists(TK_OLD) else None
     conflicts = json.load(open(CONFLICTS, encoding="utf-8")) if os.path.exists(CONFLICTS) else []

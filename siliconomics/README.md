@@ -17,10 +17,10 @@ AI 半導體 Project 的「唯一事實」Excel：加速器顆數、記憶體與
 ## 建置（每個 Excel 新版本）
 
 ```bash
-# 0) 有輸入變更時先寫進現行 Excel（Excel 優先；只在仍為舊值時寫入，給 old_base 可防覆寫；鍵不存在即報錯，新增輸入列改放 builder/seed/rows_added.json）
-#    變更 json 格式見 tools/apply_inputs.py 檔頭；步驟 1 的 --base 改指向這個輸出檔
-python3 siliconomics/tools/apply_inputs.py siliconomics/model/<現行>.xlsx <變更>.json build/in.xlsx
-# 1) 產生（之後各版加 --base model/<現行>.xlsx，或步驟 0 的 build/in.xlsx；In 頁藍字讀回 Excel）
+# 0) 有輸入變更時直接改輸入表 siliconomics/data/inputs/in.csv（2026-12-12 起輸入由 CSV 擁有；規則檔《範圍_AI供應鏈》第 28 條）。
+#    一個輸入一列：name（鍵）、value（基準）、unit、tag、low、high、source、date、note_zh（項目名稱）、source2。新增輸入列仍放 builder/seed/rows_added_v*.json（列的位置與標籤），值寫在 CSV。
+#    舊工具 tools/apply_inputs.py（把變更寫進 Excel）已停用：builder 不再讀回 Excel 的 In 頁。
+# 1) 產生（--base 只用來沿用檔名的版本與日期；In 頁輸入一律讀輸入表）
 python3 siliconomics/builder/build.py --out build/raw/<YYYYMMDD>_Siliconomics_vX.Y.xlsx
 # 2) LibreOffice headless 重算存檔（錯誤格須為 0、Checks 的 SGOV_Errors 須為 0）
 soffice --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir siliconomics/model build/raw/<檔名>.xlsx
@@ -80,8 +80,8 @@ Interface E 節有五組部署 GW 欄位。**每一組只有一種語義**；寫
 
 ## 原則（比照 Tokenomics CLAUDE.md）
 
-- Excel 是唯一事實來源；`builder/` 只產生公式頁與格式，不得在程式內新增或省略計算機制。
-- 輸入（In 頁藍字）由 Excel 擁有：要改值直接改 Excel；builder 重建時以 `--base` 讀回。`builder/seed/` 只用於 v0.1 首建。
+- **事實來源（依規則檔《範圍_AI供應鏈》v1.5 第 28 條修訂，Andy 2026-12-12）：** 輸入以 `data/inputs/in.csv` 為準。計算在搬家驗收通過之前仍以活頁簿公式為準（`builder/` 只產生公式頁與格式，不得在程式內新增或省略計算機制）；搬家後改為算式表加程式計算，Excel 只是成品或檢視。
+- **輸入由 CSV 擁有（2026-12-12 起）：** `data/inputs/in.csv`。要改值直接改 CSV，builder 重建時讀它；活頁簿 In 頁是由它產生的檢視，手改不會被讀回。核對：`python3 siliconomics/tools/inputs_csv.py check <活頁簿>`（CSV 與 In 頁逐鍵逐欄相同）。搬家驗收（v0.22）：由 CSV 建置並經 LibreOffice 重算後，與 `model/` 現行檔逐格相同（值差異 0、公式文字與舊建置路徑逐字相同）。現行 v0.22 活頁簿 In!A1 與 README 頁仍寫「由本活頁簿擁有」，下一次升版時改字（本次搬家不改任何儲存格）。計算仍由活頁簿公式執行，改成算式表加程式計算是下一步。`builder/seed/` 只用於 v0.1 首建與各版新增列的位置。
 - 下游只讀 Interface 的 `SIF_` 名稱（經快照）；不得連結 In、Mkt 等內部頁。
 - Tokenomics 權威的量（每 GW 顆數、機架數、機架價、功率、每 GW 資本支出、NonNV 比例、產業部署路徑）只在 `TK_In` 頁鏡像；Tokenomics 升版時重抽快照、重建，Checks K3 列出下游仍用舊版的格數。
 - 本 repo 為公開 repo：不得放 Andy 的個人情境、先驗或校準紀錄。
