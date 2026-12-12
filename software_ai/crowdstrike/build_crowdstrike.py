@@ -200,6 +200,9 @@ INP = [
     ("c_rev28", "賣方共識『次一年』營收（頁面摘要框；年度待確認為 FY2028）", "US$M", None, 7380, None, "Interested-party", "同上（明細表付費鎖定）", "只作對照，不進模型；年度與 EPS 1.61 待確認；財報前共識", "賣方預估"),
     ("cons_tp", "賣方平均目標價（53 位；中位 250；高 325；低 132）", "US$", None, 249.68, None, "Interested-party", "https://stockanalysis.com/stocks/crwd/forecast（2026-11-03 查看）", "只作對照，不進模型；財報前取得，Q3 財報與 Zscaler 收購公告後未更新", "賣方預估"),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+INP = _tdb.own(INP, __file__, has_src2=False)
 SCN_ROWS = [  # (key, 項目, 單位, 引用鍵, 標記說明)
     ("scn_ero", "每模組年費年變動（價格侵蝕）", "%", ("ero_A", "ero_B", "ero_C")),
     ("scn_r32", "FY2032 AI 代理單位 ÷ 人類單位", "x", ("r32_A", "r32_B", "r32_C")),

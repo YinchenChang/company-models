@@ -1,0 +1,90 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,1037.917,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 資產負債表（1,037,917 千股）",,流通股數（10-Q 資產負債表，2026-09-30）,,source
+rsu_dil,39.308,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 股票薪酬附註：RSU 41.808 百萬，其中績效條件 PRSU 2.5 百萬（支付 0–250%），41.808 − 2.5 ＝ 39.308（Derived）,,未歸屬 RSU（2026-09-30；不含績效型 PRSU 2.5 百萬）,,source
+prsu,0.0,百萬股,Assumed,,2.5,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 股票薪酬附註：PRSU 2.5 百萬，支付 0–250%；達標機率與支付率無證據（未找到）,,績效型 PRSU（2026-09-30 目標數 2.5 百萬）：不進基準股數，只放 Sens 一案,,source
+forfeit,0.0,%,Assumed,0.0,0.15,10-Q 附註未載沒收率；工作單 G2.4 要求扣除預期沒收,,RSU 預期沒收率,,
+opt_n,6.9,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 股票薪酬附註：6.9 百萬股，加權履約價 82.79 美元（可行使 2.981 百萬，97.84 美元）,,選擇權流通數（2026-09-30）,,source
+opt_k,82.79,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,選擇權加權平均履約價,,source
+opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,6.9,庫藏股法（opt_n、opt_k、現價）；高案＝全數視為價內（上界）,,選擇權庫藏股法淨增股數,,
+cash_0,6961.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28） 資產負債表：現金 2,393＋短期有價證券 2,214＋長期有價證券 2,354",,現金、短期與長期有價證券（2026-09-30）,,source
+strat_inv,2050.0,US$M,Verified,1025.0,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28） 資產負債表 Strategic investments 2,050（含未實現評價損益，9M26 公允價值利益 367）",,策略性投資帳面值（2026-09-30；非營業資產）,,source
+debt_0,7600.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 債務附註：優先債券 5,500（1.40% 2030 1,500；4.25% 2028 750；4.70% 2031 600；5.05% 2033 650；5.40% 2036 1,250；6.30% 2056 750）＋商業本票 2,100（加權 4.05%）；循環信貸 30 億美元未動用",,債務本金（優先債券＋商業本票；2026-09-30）,,source
+kd_pre,0.0413,%,Derived,0.035,0.055,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 債務附註：各檔票面與商業本票 4.05% 依本金加權（1.40/4.25/4.70/5.05/5.40/6.30%＋CP 4.05%）＝4.13%,,稅前債務成本（債務組合加權票面）,,source
+sh_eps0,1043.0,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：Q3 2026 稀釋加權 1,043 百萬（公司 Q4 指引 1.05B 只作對照，Interested-party）",,Q4 2026 稀釋加權股數（EPS 用）,,source
+bb_q4,250,US$M,Assumed,0,1000,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3）：Q3 2026 無公開市場回購；9M 回購 2,225（含 20 億 ASR）；授權餘額約 42 億",,Q4 2026 回購金額,,source
+beta_sa,0.98,x,Analogy,,,https://stockanalysis.com/stocks/now/statistics/（2026-11-27 收盤頁，檢查日 2026-11-28）,,原始 β：StockAnalysis（5 年）,,source
+beta_yh,0.99,x,Analogy,,,https://finance.yahoo.com/quote/NOW/key-statistics（頁面無日期，其 P/S 9.96 顯示為股價大跌前快取）,,原始 β：Yahoo Finance（5 年月報酬）,,
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.69,1.29,兩來源 Blume 調整後平均；低／高＝基準 0.990 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+tax,0.21,%,Assumed,0.17,0.25,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：非 GAAP 淨利 1,039 ÷（非 GAAP 營業利益 1,338＋淨利息與其他）≈ 21%；GAAP 有效稅率 FY2025 22.7%、9M26 29.5%、Q3 25.1%、9M25 21.7%（Derived，10-Q 與新聞稿）",,稅率（NOPAT 與損益）,,source
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ps_peer,"=MEDIAN(psp_crm,psp_wday,psp_adbe,psp_intu,psp_sap,psp_team,psp_hubs)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_servicenow.json：groups.all.peer_median_ps＝3.3758（n_peers 7；n_stale 0）,,同業中位 P/S（7 家；價格日 2026-12-04）,,source
+rel_ps_now,=now_ps_now/ps_peer,x,Derived,,,now_ps_now ÷ ps_peer,,NOW 現行 P/S 相對值（現價日 NOW ÷ 同業中位）,,
+q4_yoy,0.209,%,Assumed,0.195,0.2275,"基準＝Q3 2026 實績年增 20.9%（3,988÷3,299 − 1，Derived）；低＝cRPO 年增 20.5%（Q3，Verified）再降 1 個百分點的減速；高＝公司指引中點 22.75%（Interested-party，只放高案、不作基準）",,"Q4 2026 訂閱營收年增（相對 Q4 2025 的 3,466）",,
+g_up_27,0.18,%,Assumed,0.15,0.205,cRPO 年增 20.5%（2026-09-30，Verified；含 Armis，其貢獻未揭露）與 Q4 指引 18.5%（Interested-party，只作對照）；FY2026 訂閱成長 Q3 20.9%；未計 Armis 於 2026-04-20 前的基期缺口（未找到）,,FY2027 核心訂閱營收年增（不含席位侵蝕與按任務計價；含 Armis 於 2027 年初的未滿年效應）,,
+g_up_32,0.11,%,Assumed,0.08,0.14,收斂假設；類比（Analogy）：Salesforce 營收年增 11.2%（StockAnalysis 2026-11-20，規模 440 億美元）；無直接證據,,FY2032 核心訂閱營收年增,,
+seat_sh,0.65,%,Assumed,0.45,0.85,10-K FY2025 Item 1：主要為訂閱合約，部分 AI 與資料方案含超出服務額度的用量計價；席位占比未揭露（未找到）,,核心訂閱營收中按席位計價的占比,,
+repl_A,0.008,%,Assumed,,,情境設定：取代慢,,情境 A：每年被 AI 代理取代的席位占比,,
+repl_B,0.02,%,Assumed,,,情境設定：基準；證據只有間接（續約率 98%，Verified；客戶席位數與淨留存率未揭露，未找到）,,情境 B：每年被 AI 代理取代的席位占比,,
+repl_C,0.04,%,Assumed,,,情境設定：取代快,,情境 C：每年被 AI 代理取代的席位占比,,
+ai_rev_26,250.0,US$M,Assumed,100.0,600.0,10-K FY2025 Item 1：部分 AI 與資料方案含超出服務額度的用量計價（Verified，無金額）；公司稱 2026 年 AI net new ACV 目標 17 億美元（原 10 億；Interested-party，定義含席位加價與用量，非用量營收）；9M26 起『agentic AI 用量年增逾 13 倍』（Interested-party，基期未載）,,FY2026 AI 用量計價營收（Assist pack／代理用量，超出訂閱服務額度部分）,,
+price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露 Assist pack 單價與每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）,,每計價任務單價（Assist／代理任務；FY2026）,,
+tg_A,0.9,%,Assumed,,,情境設定：放量；『agentic 用量年增逾 13 倍』（Interested-party，2026 年初至今）為上界參照,,情境 A：FY2027 計價任務數年增（之後線性減速）,,
+tg_B,0.6,%,Assumed,,,情境設定：基準,,情境 B：FY2027 計價任務數年增,,
+tg_C,0.35,%,Assumed,,,情境設定：慢,,情境 C：FY2027 計價任務數年增,,
+tg_fade,0.12,%,Assumed,0.08,0.16,無證據；使 FY2032 年增降至 FY2027 的約 40%,,任務年增每年減速幅度（占 FY2027 年增的比例）,,
+dp_A,0.0,%,Assumed,,,情境設定：價格持平,,情境 A：每任務單價年變動,,
+dp_B,-0.05,%,Assumed,,,情境設定：年降 5%,,情境 B：每任務單價年變動,,
+dp_C,-0.1,%,Assumed,,,情境設定：年降 10%,,情境 C：每任務單價年變動,,
+ctx_m,6,x,Assumed,2,20,多步驟工作流與資料庫檢索使每計價任務 token 高於基礎任務；無揭露,,代理工作流任務相對 0.1 小時任務的 token 倍數,,
+mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；ServiceNow 不揭露所用模型（與 OpenAI、Anthropic 等合作，細節未揭露）,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+route,0,0／1,Assumed,0,1,工作單 G2.2：模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
+tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
+link_pass,0,0／1,Assumed,,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到任務售價（0＝否；1＝是）,,
+pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
+emb_pct,0.015,%,Assumed,0.005,0.03,10-Q：訂閱毛利率 Q3 74%（去年同期 80%），成本增加來自併購無形資產攤銷、第三方雲端成本 +79 百萬（Q3 對去年同期）、資料中心折舊 +56 百萬；AI 推論未單列（未找到）,,內嵌（未計價）AI 推論成本占營收（FY2026；已含於近四季成本率）,,
+emb_g,0.4,%,Assumed,0.2,1.0,『agentic 用量年增逾 13 倍』（Interested-party）為上界參照；基期未載,,內嵌 AI 使用量年增,,
+ng_cogs,=h_ngcogs_ltm/h_rev_ltm,%,Derived,,0.2336,近四季＝Q4 2025＋9M 2026（Hist 頁）,,非 GAAP 營業成本率（營收 − 公司非 GAAP 毛利；含內嵌 AI 推論）,,
+ng_opex,=h_ngopx_ltm/h_rev_ltm,%,Derived,,,近四季（Hist 頁）,,非 GAAP 營業費用率（只用於 Q4 2026 單季；FY2027 起改依增量利益率 inc_m）,,
+inc_m,=(h_ngoi_25-h_ngoi_23)/(h_rev_25-h_rev_23),%,Derived,0.31177499837988465,0.42,"FY2023 至 FY2025 斜率：非 GAAP 營業利益 2,489→4,149、營收 8,971→13,278（Hist 頁）；非 GAAP 營業利益率 FY2023 28%、FY2024 29.5%、FY2025 31%、近四季 31.2%（歷史有規模經濟，工作單 G3.1）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
+sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 2026 單季；FY2027 起改依增量 sbc_inc）,,
+sbc_inc,=(h_sbc_25-h_sbc_23)/(h_rev_25-h_rev_23),%,Derived,0.06,0.15054111852763916,"FY2023 至 FY2025 斜率：SBC 1,604→1,955（Hist 頁）；SBC 占營收 FY2023 17.9%、FY2024 15.9%、FY2025 14.7%、近四季 15.1%",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
+am_q4,197.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 商譽與無形資產附註：2026 年剩餘 197、2027 783、2028 730、2029 702、2030 649、其後 533,,Q4 2026 購入無形資產攤銷（10-Q 預估未來攤銷表）,,source
+am_27,783.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2027 購入無形資產攤銷,,source
+am_28,730.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2028 購入無形資產攤銷,,source
+am_29,702.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2029 購入無形資產攤銷,,source
+am_30,649.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2030 購入無形資產攤銷,,source
+am_31,350.0,US$M,Assumed,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上：2030 年後合計 533；年別分配未揭露,,FY2031 購入無形資產攤銷（2030 年後合計 533 的分配）,,source
+am_32,183.0,US$M,Assumed,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm（10-Q 2026Q3） 同上,,FY2032 購入無形資產攤銷（2030 年後合計 533 的分配）,,source
+oadj_pct,0.005,%,Assumed,0.0,0.029,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：9M26 併購相關費用 153、資遣 167（10-Q：2026 年員工優化計畫預期於 2026 年大致完成）；近四季合計 443＝營收 2.9%（高案＝持平）,,非 GAAP 調節其他項（併購與整合費用、資遣等；不含 SBC 與購入無形資產攤銷）占營收：FY2027 起,,source
+restr_q4,107,US$M,Assumed,35,150,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：9M26 併購相關 153＋資遣 167＝320，平均每季 107（Derived）；Q3 為 35＋87＝122,,Q4 2026 併購整合費用與資遣（GAAP 一次性；不含攤銷）,,source
+ps_pct,=h_ps_ltm/h_sub_ltm,%,Derived,0.025,0.032,近四季（Hist 頁）,,專業服務與其他營收 ÷ 訂閱營收,,
+dep_pct,=(h_da_ltm-h_am_ltm)/h_rev_ltm,%,Derived,0.038,0.058,近四季 D&A（現金流量表）扣購入無形資產攤銷（Q4'25 41、9M26 494；10-Q／新聞稿）,,折舊與其他攤銷（不含購入無形資產攤銷）占營收,,
+cx_pct,0.05,%,Assumed,0.03784589462769749,0.065,近四季資本支出 584（占營收 3.8%，公司稱 2026 年下調資本支出，Interested-party）；FY2023–FY2025 為 7.7%／7.8%／6.5%；基準取兩者之間 5.0%,,資本支出占營收,,
+nwc_k,"=AVERAGE(h_nwc_24/(h_rev_24-h_rev_23),h_nwc_25/(h_rev_25-h_rev_24),h_nwc_ltm/(h_rev_ltm-h_rev_ltm1_ltm))",x,Derived,0.0,0.22972972972972974,FY2024、FY2025、近四季三個比率的平均（營運資金變動＝營業現金流 − 非營運資金項目，現金流量表；Hist 頁）,,營運資金流入 ÷ 營收增量（全年；遞延營收與應收等）,,
+nwc_q4r,=(h_nwc_25-h_nwc_9m25)/h_rev_q425,%,Derived,0.3,0.4,"FY2025 營運資金流入 527 減 9M25 −797＝Q4'25 1,324（Hist 頁）÷ Q4'25 營收 3,568＝37.1%",,Q4 單季營運資金流入 ÷ Q4 營收（季節性：第四季收款旺季）,,
+int_y,0.039,%,Assumed,0.025,0.045,"Q3 2026 利息收入 69 年化 276 ÷ 期末現金與有價證券 6,961＝4.0%（Derived）",,現金與投資收益率,,
+bb_pct,0.5,%,Assumed,0.2,0.8,"FY2025 回購 1,840 對 CFO−資本支出 4,576＝40%；9M26 2,225 對 2,750＝81%（Derived）",,回購占自由現金流比例（FY2027 起）,,
+g_sub_q4,4250.0,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：4,245–4,255",,指引 Q4 2026 訂閱營收（中點）,,source
+g_ngm_q4,0.32,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：32%,,指引 Q4 2026 非 GAAP 營業利益率,,source
+g_sub26,15785.0,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：15,780–15,790",,指引 FY2026 訂閱營收（中點）,,source
+g_ngm26,0.315,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：31.5%,,指引 FY2026 非 GAAP 營業利益率,,source
+g_fcfm26,0.36,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：36%（較前次上調 1 個百分點）,,指引 FY2026 非 GAAP 自由現金流率,,source
+g_fcfadd9m,371.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28） 非 GAAP 自由現金流調節表（數字由派工單轉達自該調節表；本版未重新取得原表）,,公司非 GAAP 自由現金流：加回併購相關成本（2026 前三季）,,source
+g_crpo_q4,0.185,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm（8-K 附件 Q3 2026 新聞稿，2026-10-28）：18.5%,,指引 Q4 2026 cRPO 年增（GAAP）,,source
+c_tp,154.88,US$,Interested-party,,,https://stockanalysis.com/stocks/now/statistics/（2026-11-27 收盤頁，檢查日 2026-11-28）：average price target $154.88（49 analysts）,,賣方平均目標價（49 位；Strong Buy）,,source

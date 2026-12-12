@@ -1,0 +1,102 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_dil,1052.189,百萬股,Verified,,,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 損益表,,稀釋股數（Q3 FY2027 稀釋加權平均；拆股後）,,source
+sh_out,1023.934842,百萬股,Verified,,,CrowdStrike Form 10-Q 截至 2026-07-31（2026-09） 封面,,流通股數（2026-08-20，10-Q 封面）,,source
+cash_0,5366.651,US$M,Verified,,,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 資產負債表,,現金及約當現金（2026-10-31）,,source
+cash_26,5230.125,US$M,Verified,,,CrowdStrike 8-K Ex.99.1 Q4／FY2026 新聞稿（2026-03-03） 資產負債表,,現金及約當現金（2026-01-31）,,source
+debt_0,746.588,US$M,Verified,,,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 資產負債表,,長期負債（帳面，2026-10-31）,,source
+ytd_fcf_co,1320.281,US$M,Interested-party,,,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 現金流量表與調節表（前九個月 FCF 1,320.281；Q3 單季 474.411）",,FY2027 前九個月自由現金流（公司口徑，含 SBC 加回與利息收入）,,source
+ytd_sbc,1024.712,US$M,Verified,,,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 現金流量表（前九個月 1,024.712；上一版上半年 674.6）",,FY2027 前九個月股票薪酬費用（現金流量表）,,source
+ytd26_sbc,802.042,US$M,Verified,,,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23） 現金流量表（前一年同期欄）,,FY2026 前九個月股票薪酬費用（現金流量表；前一年同期欄）,,source
+ptx_pct,=Q!M23,%,Derived,,,最近四季（Q4 FY2026–Q3 FY2027）：Q 頁 M12 與 M21 之差 ÷ 營收,,SBC 相關雇主薪資稅與調節差額占營收（現金費用；調節表『SBC 與相關雇主薪資稅』減現金流量表 SBC）,,
+split,4,倍,Verified,,,CrowdStrike Q2 FY2027 新聞稿（2026-08-26） 附註,,拆股比例（2026 年 7 月 4 比 1）,,source
+beta_ya,1.2,x,Interested-party,,,https://finance.yahoo.com/quote/CRWD/key-statistics/（讀取日 2026-11-16，頁面未標日期）,,原始 β：Yahoo Finance「Beta (5Y Monthly)」,,
+beta_sa,1.19,x,Interested-party,,,StockAnalysis CRWD 統計頁（讀取日 2026-11-16）,,原始 β：StockAnalysis 統計頁,,source
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=MEDIAN(blume_a*beta_ya+1-blume_a,blume_a*beta_sa+1-blume_a)",x,Derived,,,兩來源 Blume 調整後取中位數（兩個值時為平均）,,β（Blume 調整後兩來源的中位數）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節：預設 5%（4–6%）,,股權風險溢酬,,
+kd_sp,0.008,%,Assumed,0.004,0.012,判斷：投資等級邊緣資安公司約 40–120bp；公司評等未取得,,稅前債務利差（相對 rf）,,
+kd,=rf+kd_sp,%,Derived,,,個股 DCF 標準規格,,稅前債務成本＝rf＋利差,,
+tax,0.21,%,Assumed,0.18,0.24,公司 non-GAAP 稅率 21%（Q2 FY2027 指引）僅作參照；GAAP 現金稅因 NOL 與遞延稅另有差異，未建模,,有效稅率（預測期，GAAP 稅前為正時適用）,,
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC（新投資價值中性）,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節：終值改用 FCFF ×(1＋g) 的替代法,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9-1（原則第 56 條）：預設（專案負責人 2026-11-17 未回覆、2026-11-23／11-24「全部按預設」），可撤回；原始 EV 與每股價值照列在 CF、Val、README,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：股票薪酬不加回（預設）；加回只作敏感度,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+pm_panw,22.88,x,Interested-party,,,StockAnalysis PANW 統計頁（2026-11-14 更新，收盤 2026-11-13）,,對照：同業 EV／營收（TTM）：Palo Alto Networks,,source
+pm_ftnt,11.32,x,Interested-party,,,StockAnalysis FTNT 統計頁（2026-11-15 更新）,,對照：同業 EV／營收（TTM）：Fortinet,,source
+pm_zs,8.88,x,Interested-party,,,StockAnalysis ZS 統計頁（2026-11-14 更新）,,對照：同業 EV／營收（TTM）：Zscaler,,source
+pm_okta,9.67,x,Interested-party,,,StockAnalysis OKTA 統計頁（2026-11-14 更新）,,對照：同業 EV／營收（TTM）：Okta,,source
+pm_s,7.48,x,Interested-party,,,StockAnalysis S 統計頁（2026-10-27 更新，收盤 2026-10-26）,,對照：同業 EV／營收（TTM）：SentinelOne,,source
+pm_chkp,4.67,x,Interested-party,,,StockAnalysis CHKP 統計頁（2026-11-15 更新）,,對照：同業 EV／營收（TTM）：Check Point,,source
+pm_med,"=MEDIAN(pm_panw,pm_ftnt,pm_zs,pm_okta,pm_s,pm_chkp)",x,Derived,,,六家同業中位數；少於約 8 家，不做迴歸（原則第 10 節第 7 條）,,同業 EV／營收（TTM）中位數（對照列用，不進加權目標價；G6）,,
+ev_hc,0.0,%,Assumed,,0.1,G3 與原則第 19 條：10-Q Note 11 揭露 DOJ 與 SEC 資訊請求，無金額或結論；高值 10% 為尾端壓力（無證據支持幅度，非預測）,,事件尾端：營收認列與 ARR 報告方式資訊請求（DOJ／SEC）→ 重編下修訂閱營收比例,,
+ev_delta,0.0,US$M,Verified,,500,Delta 公開求償額逾 US$500M（itpro.com 與 TechTarget 2024-10 報導；證據開示中）；高值以求償額上限計，非預期損失，僅作尾端壓力,,事件尾端：Delta 案一次性現金負擔（US$M）,,
+u_0,40,百萬,Assumed,25,60,"公司不揭露；10-K 稱客戶逾 88,000（含 MSSP 終端）。校準：ARR ÷ 單位數＝每單位年費",,受保護單位數（端點＋身分；FY2026 年底）,,
+m_0,6,個,Assumed,5,7,依模組採用分布推估：6 個以上 50%、7 個以上 34%、8 個以上 24%（Q4 FY2026 新聞稿）,,每單位平均模組數（FY2026 年底）,,
+p_0,=h_arr26/(u_0*m_0),US$,Derived,,,FY2026 年底 ARR ÷（單位數 × 模組數）,,每單位每模組年費（FY2026 年底，由 ARR 反推）,,
+gu_27,0.15,%,Assumed,0.11,0.19,起點取最近實績：ARR 年增 25%、淨留存 115%（10-K FY2026），拆為單位、模組、價格三項,,人類端受保護單位年增：FY2027,,
+gu_32,0.06,%,Assumed,0.03,0.09,收斂值，無直接證據,,人類端受保護單位年增：FY2032,,
+gm_27,0.09,%,Assumed,0.05,0.13,FY2025 至 FY2026 6 個以上模組占比 +2pt、7 個以上 +2pt（公司揭露）；起點取近年模組滲透速度（約每單位模組數 +9%）,,每單位模組數年增率：FY2027,,
+gm_32,0.025,%,Assumed,0.01,0.04,收斂值，無直接證據,,每單位模組數年增率：FY2032,,
+ero_A,0.0,%,Assumed,,,情境設定：價格持平,,情境 A：每模組年費年變動（AI 帶來的打包折扣、價格侵蝕）,,
+ero_B,-0.01,%,Assumed,,,情境設定：年降 1%（Falcon Flex 轉換 ARR 增幅逾 40% 為對照，公司口述）,,情境 B：每模組年費年變動,,
+ero_C,-0.03,%,Assumed,,,情境設定：年降 3%,,情境 C：每模組年費年變動,,
+r32_A,2.0,x,Assumed,,,情境設定。公司稱 AIDR 可能大於 EDR（Kurtz，2026-08-26，Interested-party）；絕對 ARR 未揭露,,情境 A：FY2032 AI 代理（非人類身分）受保護單位 ÷ 人類單位,,
+r32_B,1.0,x,Assumed,,,情境設定,,情境 B：FY2032 AI 代理單位 ÷ 人類單位,,
+r32_C,0.3,x,Assumed,,,情境設定,,情境 C：FY2032 AI 代理單位 ÷ 人類單位,,
+ma_n,2,個,Assumed,1,3,AIDR、Falcon Shield、身分防護等；公司稱 AIDR 為獨立模組另行計價,,每個 AI 代理單位的模組數,,
+pf_A,0.8,x,Assumed,,,情境設定,,情境 A：AI 代理單位每模組年費 ÷ 人類單位每模組年費（價格保留率）,,
+pf_B,0.5,x,Assumed,,,情境設定,,情境 B：價格保留率,,
+pf_C,0.25,x,Assumed,,,情境設定,,情境 C：價格保留率,,
+conv,"=h_sub26/AVERAGE(h_arr25,h_arr26)",x,Derived,,,10-K FY2026：訂閱營收 ÷（期初 ARR＋期末 ARR）/2,,訂閱營收 ÷ 平均 ARR（FY2026 實績）,,
+ps_pct,=Q!M6/Q!M5,%,Derived,0.04,0.065,最近四季（Q3 FY2026–Q2 FY2027）專業服務 ÷ 訂閱,,專業服務營收 ÷ 訂閱營收,,
+tasks_0,40,次,Assumed,20,60,公司未揭露 Charlotte AI 用量；基期推論成本已含在實績毛利內，模型只計增量,,AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）,,
+tasks_A,120,次,Assumed,,,情境設定,,情境 A：FY2032 任務數／受保護單位／年,,
+tasks_B,80,次,Assumed,,,情境設定,,情境 B：FY2032 任務數／受保護單位／年,,
+tasks_C,50,次,Assumed,,,情境設定,,情境 C：FY2032 任務數／受保護單位／年,,
+tok_task,=tk_fresh+tk_cache+tk_dec,tok,Assumed,6200,110400,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16） IF_TaskTokFresh／Cached／Dec 第 3 欄；低＝任務 2、高＝任務 4,,每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）,,source
+tk_fresh,6840,tok,Derived,,,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16）,,Tokenomics IF_TaskTokFresh（任務 3）,,source
+tk_cache,18360,tok,Derived,,,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16）,,Tokenomics IF_TaskTokCached（任務 3）,,source
+tk_dec,2400,tok,Derived,,,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16）,,Tokenomics IF_TaskTokDec（任務 3）,,source
+px_tok,0.784,US$/百萬 tok,Derived,0.0803555555555556,1.568,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16） IF_PriceRef_Terra；低＝Luna（IF_PriceRef_Luna）、高＝Sol（IF_PriceRef_Sol；只動成本一邊，故為上界，另列聯動與模型組合案，G2-2）；選哪一層價格屬 Analogy,,每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）,,source
+fc_tok,0.212357464257912,US$/百萬 tok,Derived,,,data/tk_snapshot_v22.0.json（Tokenomics v22.0 快照；取自 software_ai/unit_economics/data/tk_snapshot.json，2026-11-16）,,對照：模型商全成本（IF_FullCostDefault_Terra，GB300 基準）,,source
+gmsub_ng,0.8125,%,Interested-party,0.79,0.83,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：近四季（Q4 FY2026–Q3 FY2027）各季 81%、81%、81%、82%（整數百分點四捨五入值）的簡單平均＝81.25%；上一版為 81%,,Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）,,source
+gmps_ng,0.32,%,Interested-party,0.25,0.35,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：Q3 FY2027 為 32%（25,682 ÷ 80,493）；前三季沿用前一版敘述（30%–35%）。前一版敘述涵蓋的 Q3 FY2026 實為 39%（25,494 ÷ 65,539），不在該區間內，屬前一版文字不精確",,Non-GAAP 專業服務毛利率,,source
+opx_27,=Q!M11-Q!M17,%,Derived,0.53,0.57,最近四季：non-GAAP 毛利率 − non-GAAP 營業利益率（Q 頁）,,Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027,,
+fix_ng,"=INTERCEPT(Hist!C45:F45,Hist!C5:F5)",US$M,Derived,0,400,G3-1：FY2023–FY2026 四年 non-GAAP 總成本（營收 − non-GAAP 營業利益）對營收的最小平方回歸截距（Hist 頁）；非 GAAP 營業利益率由 FY2023 15.9% 升至 FY2026 21.7%，FY2024 起大致持平，故固定部分不大；FY2027 以近四季費用率為起點，之後只吸收固定成本的稀釋（營業費用率 ＝ 起點費用率 − 固定成本 ×（1／FY2027 營收 − 1／當年營收））；低值 0＝全期持平（下緣，G2-3）,,Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）,,
+sbc_27,=Q!M22,%,Derived,0.21,0.26,最近四季 SBC（現金流量表口徑：FY2026 全年 − 前九個月 FY2026 ＋ 前九個月 FY2027）÷ 營收（Q 頁 M22）,,SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027,,
+fix_sbc,"=MAX(0,INTERCEPT(Hist!C22:F22,Hist!C5:F5))",US$M,Derived,0,400,G3-1：FY2023–FY2026 SBC（現金流量表）對營收的回歸截距為負（約 −3）：歷史 SBC 占營收 23.5%、21.2%、21.8%、22.8% 無下降趨勢，固定部分取 0（即基準＝近四季占營收比持平）；低值 0；高值 400 為 SBC 規模經濟案（Assumed，無歷史證據）,,SBC（現金流量表口徑）固定部分（US$M）,,
+oth_pct,0.007,%,Assumed,0.003,0.012,Q2 FY2027 調節表：攤銷 13.3、併購費用 6.7、事件回收 −14.5（US$M）；近年約 0.7% 營收,,Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收,,
+gm_gap,0.035,%,Derived,0.03,0.045,FY2026：non-GAAP 毛利率 78.2% 減 GAAP 74.7%（Hist 頁）,,GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）,,
+ext_d,0.0,%,Assumed,-0.03,0.08,G2-3：基準持平（0）；FY2033–FY2037 營收年增線性收斂到永續成長率 g；本項是 SBC 收斂（sbc_term，G13）以外的利益率變動，基準 0。高值 +8pt＝SBC 收斂之外再加的規模槓桿（v0.2.3 起會疊在 SBC 收斂之上，屬偏樂觀的上緣），低值 −3pt＝競爭壓縮，只放 Sens,,延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動,,
+sbc_term,0.115,%,Analogy,0.08,0.15,G13（專案負責人 2026-12-02）：區間 8%–15% 由專案負責人指定。類比依據只有 2 家（本 repo 模型 Hist 頁，現金流量表口徑、不含雇主薪資稅，與本項同口徑；G14 口徑統一：v0.2.3 的本項文字寫含雇主薪資稅、起點卻以含稅占比計，口徑不一致，本版更正）：Adobe FY2023–FY2025 為 8.9%、8.5%、8.2%，近四季 8.0%；HubSpot FY2023–FY2025 為 19.9%、19.2%、16.9%，近四季 14.0%（三年降約 6 個百分點，支持「占比隨成熟下降」，但 FY2025 仍高於區間上緣 15%）。基準取區間中點 11.5%（區間類比，不是點估計；低／高＝8%／15% 見 Sens）,,延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收,,
+sbc_conv,1,0／1,Assumed,0,,G13（專案負責人 2026-12-02）：預設收斂、可撤回,,延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，即 v0.2.2 口徑）,,
+sbc_cash,0,比例,Assumed,0,0.5,G13 獨立核對補充（2026-12-02）：基準 0 沒有證據；高值 0.5 只作敏感度,,延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，利益率不變）,,
+da_k,"=AVERAGE((h_da25+h_am25)/h_cxt24,(h_da26+h_am26)/h_cxt25)",x,Derived,0.75,1.0,FY2025、FY2026 折舊攤銷（含無形資產攤銷）÷ 前一年資本支出合計（Hist 頁）的平均；使折舊與攤銷隨資本支出累積，不再固定占營收比（資本支出 9% 對折舊 6% 長期並存為內部不一致）,,折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）,,
+cx_27,0.104,%,Assumed,0.09,0.12,"FY2026 7.7%；FY2027 前九個月 10.4%（現金流量表：購置不動產設備 384.8＋資本化軟體 75.0＝459.8，營收 4,439.9）；Q3 單季 11.9%。起點取前九個月實績（上一版取上半年 9.5% 附近的 9.0%；G10：推導以最近實績為起點，故隨之更新）",,資本支出占營收（含資本化軟體）：FY2027,,
+fix_cx,"=MAX(0,INTERCEPT(Hist!C46:F46,Hist!C5:F5))",US$M,Derived,0,300,G3-1：FY2023–FY2026 資本支出合計對營收的回歸截距（Hist 頁）；FY2027 以 In 頁 cx_27 占營收比為起點，之後只吸收固定部分的稀釋；低值 0＝全期持平（下緣）；高值 300 為加大案（Assumed）,,資本支出固定部分（US$M；含資本化軟體）,,
+wc_in,0.4,x,Assumed,0.25,0.5,FY2025 0.348、FY2026 0.454（Hist 頁，10-K 現金流量表營運資產負債變動，與營運現金流勾稽）,,營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）,,
+int_y,0.04,%,Assumed,0.03,0.05,FY2026 利息收入 195.0 ÷ 平均現金約 4.78B＝4.1%,,現金利率（利息收入 ÷ 期初現金）,,
+int_x,28.0,US$M,Derived,,,FY2026 利息費用 28.0（Q4 FY2026 新聞稿）,,利息費用（US$M／年，優先票據）,,
+sh_g,0.015,%,Assumed,0.0,0.03,FY2026 稀釋股數約 +2%（Hist 頁，拆股後）,,稀釋股數年增（SBC 稀釋，不含回購）,,
+g_rev27,6081.1,US$M,Interested-party,,,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：6,078.1–6,084.1",,公司指引 FY2027 營收（中點）,,source
+g_arr27,6714.2,US$M,Interested-party,,,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：6,712.2–6,716.2",,公司指引 FY2027 期末 ARR（中點）,,source
+g_ngop27,1542.6,US$M,Interested-party,,,"CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：1,540.9–1,544.3",,公司指引 FY2027 non-GAAP 營業利益（中點）,,source
+g_eps27,1.28,US$,Interested-party,,,CrowdStrike Q3 FY2027 新聞稿（8-K Ex.99.1，2026-11-23）：1.28,,公司指引 FY2027 non-GAAP 稀釋 EPS（中點；拆股後）,,source
+g_rev27o,6001.1,US$M,Interested-party,,,"CrowdStrike Q2 FY2027 新聞稿（2026-08-26）：5,991.1–6,011.1",,前一版公司指引 FY2027 營收（中點，Q2 FY2027）,,source
+g_arr27o,6607.45,US$M,Interested-party,,,"CrowdStrike Q2 FY2027 新聞稿（2026-08-26）：6,603.0–6,611.9",,前一版公司指引 FY2027 期末 ARR（中點，Q2 FY2027）,,source
+g_ngop27o,1502.8,US$M,Interested-party,,,"CrowdStrike Q2 FY2027 新聞稿（2026-08-26）：1,497.2–1,508.4",,前一版公司指引 FY2027 non-GAAP 營業利益（中點，Q2 FY2027）,,source
+g_eps27o,1.255,US$,Interested-party,,,CrowdStrike Q2 FY2027 新聞稿（2026-08-26）：1.25–1.26,,前一版公司指引 FY2027 non-GAAP 稀釋 EPS（中點，Q2 FY2027；拆股後）,,source
+c_rev27,6000,US$M,Interested-party,,,https://stockanalysis.com/stocks/crwd/forecast（S&P Global；49 位；2026-11-02 更新）,,賣方共識 FY2027 營收,,
+c_eps27,1.26,US$,Interested-party,,,同上,,賣方共識 FY2027 non-GAAP EPS（拆股後）,,
+c_rev28,7380,US$M,Interested-party,,,同上（明細表付費鎖定）,,賣方共識『次一年』營收（頁面摘要框；年度待確認為 FY2028）,,
+cons_tp,249.68,US$,Interested-party,,,https://stockanalysis.com/stocks/crwd/forecast（2026-11-03 查看）,,賣方平均目標價（53 位；中位 250；高 325；低 132）,,

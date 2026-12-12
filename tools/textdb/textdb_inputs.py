@@ -148,10 +148,10 @@ def export(rows, builder_file, has_src2=True):
     return rows
 
 
-def own(rows, builder_file):
-    """回傳把 CSV 擁有的欄位換成 CSV 值之後的 rows。"""
+def own(rows, builder_file, has_src2=True):
+    """回傳把 CSV 擁有的欄位換成 CSV 值之後的 rows。has_src2=False：第 9 個元素不是第二來源（例如是備註），CSV 不接管。"""
     if os.environ.get("TEXTDB_INPUTS_EXPORT") == "1":
-        return export(rows, builder_file)
+        return export(rows, builder_file, has_src2)
     path = csv_path(builder_file)
     if not os.path.exists(path):
         sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
@@ -168,7 +168,7 @@ def own(rows, builder_file):
         new = list(r)
         new[I_LO], new[I_BASE], new[I_HI] = _dec(row["low"]), _dec(row["value"]), _dec(row["high"])
         for i, name in FIELD_OF.items():
-            if i < len(new) and name not in prog:
+            if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
                 new[i] = row[name] if row[name] != "" else (None if r[i] is None else "")
         out.append(tuple(new) if isinstance(r, tuple) else new)
     diff = [r[0] for r, n in zip(rows, out) if r is not n and any(not _same(r[i], n[i]) for i in (I_LO, I_BASE, I_HI))]

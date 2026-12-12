@@ -202,6 +202,9 @@ INP = [
     ("c_tp", "賣方平均目標價（49 位；Strong Buy）", "US$", None, 154.88, None, "Interested-party", SAS + "：average price target $154.88（49 analysts）", NOTM + "；日期為頁面檢查日 2026-11-28，各家目標價更新日不一", SELL),
     ("c_date", "共識資料日", "日期", None, D(2026, 11, 28), None, "Verified", "StockAnalysis 頁面檢查日", NOTM, None),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+INP = _tdb.own(INP, __file__, has_src2=False)
 # 情境驅動對照：(鍵, 項目, 單位, 引用鍵(A,B,C))
 SCN_ROWS = [
     ("scn_repl", "每年被 AI 代理取代的席位占比", "%", ("repl_A", "repl_B", "repl_C")),
