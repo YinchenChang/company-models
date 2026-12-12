@@ -36,7 +36,9 @@ ROWS = []
 URLRE = re.compile(r"https?://[A-Za-z0-9._~:/?#@!$&*+,;=%\-]+")
 def nu(t): return URLRE.sub("（網址見來源1欄）", t) if isinstance(t, str) else t
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 sec("A. FY2026 錨點：公司指引與已揭露實績（Interested-party）")
 inp("g26_rev", "公司指引：FY2026 營收（約）", "US$M", None, 750.0, None, "Interested-party", Q3R + "：指引上調至約 7.5 億美元（Q2 時約 7.0 億）", "TTM 729.6（" + SAI + "）減 Q4'25 179.7 → 9M'26 約 549.9；Q4 隱含約 200（Derived）", CO)

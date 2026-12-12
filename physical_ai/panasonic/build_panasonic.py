@@ -84,7 +84,9 @@ for _l in open(os.path.join(ROOT, "physical_ai/data/closes4_20261109_20261120.cs
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 # 官方報告分部：(鍵, 英文名, 中文, FY2026 預測營收, FY2026 預測調整後營業利益, FY2025 營收, FY2025 營業利益, FY2024 營收, FY2024 營業利益, 上半年營收, 上半年營業利益, 前一年上半年營收, 前一年上半年營業利益)
 SEG = [("sl", "Smart Life", "生活家電", 1335.0, 75.0, 1374.193, -37.342, 1446.136, 41.561, 643.992, 7.279, 656.578, 15.390),

@@ -1,0 +1,76 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+na_shr_9m,0.55,%,Interested-party,,,"CEO Score Daily 2026-11-11：前三季合併營收 491.44 億韓元（+146%）；季營收 153／177／162 億；前三季營業損失 399 億（−7.3%）；第 3 季營業損失 134 億、淨損 183 億；北美占前三季營收 55%；ONExia 89.59% 股權約 356 億韓元（2025-09 完成）、2030 年營收目標 8,420 萬美元；2026 年營收指引年增逾 50%（7 月）；2023 年上市時公司估 2026 年淨利 942 億；工業人形 2031 年商用化 https://m.ceoscoredaily.com/page/view/2026111011000075795",,北美占前三季營收（只作對照，不進模型）,上半年 53%（Digital Daily 2026-07-24）；地區別金額未取得,source
+onx_bklg,9.0,US$M,Interested-party,,,"ZDNet Korea 2026-11-17：第 3 季營收 162 億韓元（+59%）、營業損失 134 億、毛利率 28.5%（+7.5pt）；北美營收 680 萬美元（+27%）；ONExia 在手訂單由去年底 1,490 萬美元降到 900 萬美元，預估年底逾 1,000 萬美元；7 月遷入費城新廠（面積逾 4 倍）；解決方案單價為手臂的 2–3 倍 https://zdnet.co.kr/view/?no=20261117142241",,ONExia 在手訂單 2026-09 底（百萬美元；只作對照，不進模型）,去年底 14.9；公司預估年底逾 10,source
+onx_tgt30,84.2,US$M,Interested-party,,,"CEO Score Daily 2026-11-11：前三季合併營收 491.44 億韓元（+146%）；季營收 153／177／162 億；前三季營業損失 399 億（−7.3%）；第 3 季營業損失 134 億、淨損 183 億；北美占前三季營收 55%；ONExia 89.59% 股權約 356 億韓元（2025-09 完成）、2030 年營收目標 8,420 萬美元；2026 年營收指引年增逾 50%（7 月）；2023 年上市時公司估 2026 年淨利 942 億；工業人形 2031 年商用化 https://m.ceoscoredaily.com/page/view/2026111011000075795",,公司目標：ONExia 2030 年營收（百萬美元；只作對照，不進模型）,收購時的目標；ONExia 單獨營收未揭露（未取得）,source
+ipo_ni26,94.2,₩B,Interested-party,,,"CEO Score Daily 2026-11-11：前三季合併營收 491.44 億韓元（+146%）；季營收 153／177／162 億；前三季營業損失 399 億（−7.3%）；第 3 季營業損失 134 億、淨損 183 億；北美占前三季營收 55%；ONExia 89.59% 股權約 356 億韓元（2025-09 完成）、2030 年營收目標 8,420 萬美元；2026 年營收指引年增逾 50%（7 月）；2023 年上市時公司估 2026 年淨利 942 億；工業人形 2031 年商用化 https://m.ceoscoredaily.com/page/view/2026111011000075795",,2023 年上市時公司估計的 2026 年淨利（只作對照，不進模型）,用來衡量公司目標的歷史準確度,source
+guide_g26,0.5,%,Interested-party,,,"CEO Score Daily 2026-11-11：前三季合併營收 491.44 億韓元（+146%）；季營收 153／177／162 億；前三季營業損失 399 億（−7.3%）；第 3 季營業損失 134 億、淨損 183 億；北美占前三季營收 55%；ONExia 89.59% 股權約 356 億韓元（2025-09 完成）、2030 年營收目標 8,420 萬美元；2026 年營收指引年增逾 50%（7 月）；2023 年上市時公司估 2026 年淨利 942 億；工業人形 2031 年商用化 https://m.ceoscoredaily.com/page/view/2026111011000075795",,公司指引：2026 年營收年增下限（只作對照，不進模型）,2026-07 提出「年增逾 50%」；前三季已接近,source
+na_cut,0.0,%,Assumed,,0.25,北美占前三季營收 55%（單一地區占營收一成以上）,,尾端：北美需求或關稅衝擊時，兩個分部營收自 FY2027 起的扣減比例（基準 0）,事件型尾端風險只進 Sens、不進基準（個股模型原則第 10 節第 19 條）；高案 25% 約為北美占比的一半,
+sol_shr_q3,0.45,%,Assumed,0.38,0.52,上半年 45%（Digital Daily 2026-07-24）；公司 2026 年目標約 46%（alphadistill 2026-04-27 轉述）,,自動化解決方案占 2026 第 3 季營收（未揭露；只影響分部拆分，不影響合併營收）,第 3 季北美營收 680 萬美元約占當季營收 56%（含手臂），ONExia 產能滿載、在手訂單下降；區間 38%–52%,
+gm_fy26,0.275,%,Derived,0.26,0.3,前三季 26.9%（毛利 132.2 億 ÷ 營收 491.4 億；由資料商近四季毛利扣 2025 第 4 季推得）；二手摘要為 28.3%（毛利 139 億；Quartr 2026-11-16）；第 3 季公司說法 28.5%（ZDNet Korea 2026-11-17）,,合併毛利率 FY2026,三個來源口徑不一致，未能回法定原文核對；區間 26%–30%。分部毛利率未揭露（未取得）,
+opex_fy26,71.5,₩B,Derived,69.5,73.5,前三季 531 億（毛利 132.2 億 − 營業損失 −398.9 億）：第 1 季 163、第 2 季 191、第 3 季 177 億；第 4 季約 185 億,,營業費用 FY2026,FY2025 636 億、FY2024 506 億；前三季研發 97 億（Quartr 2026-11-16）,
+vopx,0.08,%,Assumed,0.05,0.12,無揭露；類比機器人整機與系統整合廠的銷售與服務費用率約一成,,變動營業費用 ÷ 營收增量（FY2027 起）,營收增量為正時才計,
+nonop_fy26,-0.5,₩B,Assumed,,,前三季約 −4 億（淨損 403 億 − 營業損失 399 億；Derived）；第 3 季單季約 −49 億（性質未取得）,,業外淨額 FY2026,FY2025 +39.8 億、FY2024 +46.5 億（利息收入為主）,
+nonop,1.0,₩B,Assumed,-3.0,4.0,"現金與短期金融商品 2026-06-30 合計 2,524 億韓元 × 約 3–4% 利息，扣 500 億長期借款與租賃利息；隨現金消耗下降",,業外淨額 FY2027 起,區間 −30 億～+40 億,
+tax_fy26,0.0,₩B,Assumed,,,FY2023–FY2025 幾乎為零（虧損，未認列遞延所得稅資產）,,所得稅 FY2026,金額小，不設區間,
+tax_w,0.231,%,Analogy,0.209,0.253,類比：韓國法人稅級距（含地方所得稅）約 20.9%–24.2%；2026 年稅率調整後上緣約 25.3%（未回法條核對）,,有效稅率（只對正的稅前利益；虧損不認列稅盾）,累積虧損結轉未建模（偏保守）,
+div_r,0.0,%,Assumed,,,未配息（派息紀錄未找到）,,股利 ÷ 淨利,只用於收支關卡,
+da_fy26,12.0,₩B,Derived,,,近四季（至 2026-09-30）118.4 億；FY2025 72.2 億（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 損益表頁（年度至 FY2025；最新欄為近四季，至 2026-09-30）https://stockanalysis.com/quote/krx/454910/financials/income-statement/）,,折舊攤銷 FY2026,遷廠與 ONExia 併表（無形資產攤銷）後上升,source
+da_life,8.0,年,Assumed,6.0,10.0,無揭露；類比輕資產組裝廠設備與租賃使用權資產 5–10 年,,折舊年限（FY2027 起：折舊攤銷＝前一年 ＋（資本支出 − 前一年折舊攤銷）÷ 年限）,年限短＝折舊向資本支出收斂較快,
+capex_fy26,12.0,₩B,Assumed,9.0,15.0,FY2025 131 億；近四季（至 2026-06-30）135 億（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 現金流量表頁 https://stockanalysis.com/quote/krx/454910/financials/cash-flow-statement/）,,資本支出 FY2026,2026 上半年遷廠（美國費城、韓國據點）後回落；公司稱投資負擔減輕（ZDNet Korea 2026-11-17）,source
+fc_cx,0.08,%,Assumed,0.05,0.12,FY2023 5.9%、FY2024 7.0%、FY2025 39.8%（遷廠；Derived）,,資本支出 ÷ 營收（FY2027 起）,水原廠稼動率低，擴產需求有限,
+dwc_fy26,3.0,₩B,Assumed,-2.0,8.0,上半年（應收＋存貨 − 應付）由 410 億降到 392 億（−18 億；Derived）；下半年隨營收回升,,營運資金增加 FY2026,前三季營業現金流出 320 億（Quartr 2026-11-16）,
+fc_wc,0.35,%,Assumed,0.2,0.6,營運資金 ÷ 年化營收：2026-06-30 約 59%、FY2025 124%、FY2024 118%（Derived；stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（年度與季度；最新欄 2026-06-30）https://stockanalysis.com/quote/krx/454910/financials/balance-sheet/）,,營運資金增加 ÷ 營收增量（FY2027 起）,FY2024 存貨過度累積後去化中，增量比率取低於存量比率；區間 20%–60%,source
+px,47500.0,₩,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：454910.KS 2026-11-20 收盤 47,500",,股價（2026-11-20 收盤，韓元）,"同檔 2026-11-09 收盤 48,800；資料商頁面 2026-09-10 為 71,900",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_krw,1334.790039,KRW/USD,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：KRW=X 2026-11-20 1,334.79",,韓元兌美元（KRW=X，2026-11-20）,只用於把公司美元目標換算成韓元對照,source
+fx_hkd,7.8426,HKD/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 2026-11-20 7.8426,,港元兌美元（HKD=X，2026-11-20）,同業換算用,source
+fx_cny,6.6665,CNY/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 6.6665,,人民幣兌美元（CNY=X，2026-11-20）,同業換算用,source
+fx_hc,=fx_hkd/fx_cny,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣,,
+sh_v,64.82,百萬股,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（年度與季度；最新欄 2026-06-30）https://stockanalysis.com/quote/krx/454910/financials/balance-sheet/：64.82 百萬股（FY2023 上市後未變）,,評價日股數（已發行股份）,選擇權／RSU 未行使數量未取得（股份報酬 FY2025 17.4 億韓元）→ 不另加；法定原文（事業報告）未讀取,source
+cash_v,96.517,₩B,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（年度與季度；最新欄 2026-06-30）https://stockanalysis.com/quote/krx/454910/financials/balance-sheet/,,現金及約當現金（2026-06-30）,2026-09-30 為 531 億（Quartr 2026-11-16；短期金融商品未取得，故估值仍用 2026-06-30 完整資產負債表）,source
+sti_v,155.844,₩B,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（年度與季度；最新欄 2026-06-30）https://stockanalysis.com/quote/krx/454910/financials/balance-sheet/,,短期金融商品（2026-06-30）,,source
+debt_v,=50+3.763+29.904,₩B,Derived,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（年度與季度；最新欄 2026-06-30）https://stockanalysis.com/quote/krx/454910/financials/balance-sheet/：長期借款 500 億（2026 第 2 季新增）＋流動租賃 37.6 億＋非流動租賃 299.0 億,,有息負債（2026-06-30；長期借款＋租賃負債）,借款條件（利率、期限）未找到；合計與資料商 statistics 頁總負債 836.7 億相符,source
+mi_v,0.0,₩B,Assumed,,,資料商未列非控制權益（未取得）；ONExia 已於 2025 年底併入美國子公司,,非控制權益（ONExia 其餘約一成股權）,以收購價推算約 41 億韓元（356 億 ÷ 89.59% × 10.41%；Derived），相對市值極小，基準取 0,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac（下半年約占一半，粗估）,
+rf,0.04436,%,Verified,,,SBS Biz 2026-10-01 債市收盤：韓國國庫債 10 年期 4.436% https://biz.sbs.co.kr/amp/article/20000337916,,無風險利率（韓國國庫債 10 年期）,逾期：取值日 2026-10-01，與股價基準日相差超過 2 個交易日；2026-11-20 值未找到。與 physical_ai/rainbow_robotics 同一取值（跨模型一致）,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.006,%,Assumed,0.004,0.009,類比 Damodaran 對 Aa2 級主權的國家風險溢酬量級；原表未核對（未取得）,,韓國國家風險溢酬,區間 0.4%–0.9%；與 physical_ai/rainbow_robotics 同一取值,
+beta_raw,3.51,x,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） statistics 頁（頁面日期 2026-09-10）https://stockanalysis.com/quote/krx/454910/statistics/：Beta (5Y) 3.51,,原始 β（資料商 5 年）,第二來源未取得；上市未滿 5 年，樣本期短,source
+beta,=0.67*beta_raw+0.33,x,Derived,1.2,3.51,DCF 標準規格第 2 節：兩來源 Blume 調整後中位數；本模型只取得一個來源,,β（Blume 調整：0.67 × 原始 ＋ 0.33）,低 1.2（一般硬體股）；高＝原始值,
+kd,=rf+0.02,%,Assumed,,,rf ＋ 2pt；500 億長期借款的利率未找到,,稅前負債成本,負債占資本結構不到 3%，對 WACC 影響小,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節：敏感度須含終值替代法,,終值替代法開關（0＝標準法；1＝終值改用 FCFF(FY2032) ×(1＋g) ÷ (WACC − g)）,基準 0；高＝1 只用於 Sens,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+dps_tgt,0.0,₩,Assumed,,,未配息,,評價日到目標時點之每股股利,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為同業 EV／營收法）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Doosan Robotics 對同業的歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pxp_277810,408000.0,₩,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：277810.KQ 2026-11-20 收盤,,股價：Rainbow Robotics 277810.KQ（韓國；移動型人形、協作）,,source
+sh_277810,19.4,百萬股,Verified,,,physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx In 頁 sh_v（資料商 2026-06-30）,,股數：Rainbow Robotics,,source
+nc_277810,=15.914+40-0.41027,₩B,Derived,,,physical_ai/rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.xlsx In 頁 cash_v＋sti_v − debt_v（2026-06-30）,,淨現金：Rainbow Robotics,,source
+evs_277810,=(pxp_277810*sh_277810/1000-nc_277810)/rv_277810,x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ 營收,,EV／營收 FY2027：Rainbow Robotics,K-IFRS；韓國掛牌。該模型以本公司為韓國同業，兩家互為同業（循環），不單獨作為基準,
+pxp_9880,57.900002,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：9880.HK 2026-11-20 收盤,,股價：優必選 UBTech 9880.HK（人形整機）,,source
+sh_9880,503.401373,百萬股,Verified,,,physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁 sh_v（港交所 2026 中期業績公告）,,股數：優必選,,source
+nc_9880,=2.381213+0.270055-0.997327-0.892396,¥B,Derived,,,physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁 cash_v＋fvtpl_v − debt_v − mi_v（2026-06-30）,,淨現金扣少數股東權益：優必選（人民幣十億）,,source
+evs_9880,=(pxp_9880*sh_9880/1000/fx_hc-nc_9880)/rv_9880,x,Derived,,,＝(港元市值 ÷ 港元／人民幣 − 淨現金) ÷ 營收,,EV／營收 FY2027：優必選,中國企業會計準則；港股,
+pxp_2432,14.4,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：2432.HK 2026-11-20 收盤,,股價：越疆 Dobot 2432.HK（協作機器人）,,source
+sh_2432,439.96,百萬股,Interested-party,,,stockanalysis.com statistics 頁（2026-09-21）；與 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁同一取值,,股數：越疆,未回公司原文核對,source
+nc_2432,2.31,HK$B,Interested-party,,,同上,,淨現金（港元十億）：越疆,,
+rv_2432,1.08,¥B,Interested-party,,,stockanalysis.com forecast 頁「Revenue Next Year」；與 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁同一取值,,FY2027 營收共識（人民幣十億）：越疆,賣方共識；本專案無越疆個股模型,source
+evs_2432,=(pxp_2432*sh_2432/1000-nc_2432)/(rv_2432*fx_hc),x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ (營收 × 港元／人民幣),,EV／營收 FY2027：越疆,港股,
+pxp_4585,171.0,NT$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：4585.TW 2026-11-20 收盤,,股價：達明機器人 Techman 4585.TW（協作機器人；新台幣）,,source
+sh_4585,105.879,百萬股,Verified,,,physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx In 頁 sh_v（2026-09-30 已發行＋認股待登記＋員工酬勞）,,股數：達明機器人（稀釋）,,source
+nc_4585,6809.661,NT$M,Verified,,,physical_ai/techman/dist/20261129_達明機器人個股模型_v0.1.xlsx In 頁 fin_v（2026-09-30）、debt_v＝0,,金融資產：達明機器人（新台幣百萬；無借款）,,source
+evs_4585,=(pxp_4585*sh_4585-nc_4585)/rv_4585,x,Derived,,,＝(股價 × 股數 − 金融資產) ÷ 營收,,EV／營收 FY2027：達明機器人,IFRS；台股,
+ms_all,"=MEDIAN(evs_277810,evs_9880,evs_2432,evs_4585)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；四家差距極大（韓國掛牌 vs 港股、台股）,,同業 4 家 EV／營收中位數（進 Comparable）,Universal Robots 為 Teradyne 旗下部門、Neuromeka（348340.KQ）與 ROBOTIS（108490.KQ）不在收盤檔：報價日未取得，未納入,
+ms_kr,=evs_277810,x,Derived,,,韓國機器人股的掛牌地與題材溢價,,韓國同業（Rainbow Robotics 1 家）EV／營收（只作對照，不進模型）,另作 Sens 案例；兩家互為同業，屬循環參照,
+ms_exkr,"=MEDIAN(evs_9880,evs_2432,evs_4585)",x,Derived,,,,,非韓國同業（優必選、越疆、達明）EV／營收中位數（只作對照，不進模型）,另作 Sens 案例,
+ms_cobot,"=AVERAGE(evs_2432,evs_4585)",x,Derived,,,依商業模式的子群（第 10 節第 18 條；純展示）,,協作純同業（越疆、達明）EV／營收平均（只作對照，不進模型）,另作 Sens 案例,
+cons_rev26,62.92,₩B,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-11-06；營收與 EPS 2 位分析師、目標價 3 位）https://stockanalysis.com/quote/krx/454910/forecast/,,賣方共識 FY2026 營收（2 位分析師；只作對照，不進模型）,高 65.8、低 60.0；頁面日期 2026-11-06，第 3 季財報前後，時點未能確認,source
+cons_rev27,90.22,₩B,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-11-06；營收與 EPS 2 位分析師、目標價 3 位）https://stockanalysis.com/quote/krx/454910/forecast/,,賣方共識 FY2027 營收（只作對照，不進模型）,家數頁面未顯示；同上,source
+cons_eps26,-740.84,₩,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-11-06；營收與 EPS 2 位分析師、目標價 3 位）https://stockanalysis.com/quote/krx/454910/forecast/,,賣方共識 FY2026 EPS（韓元；只作對照，不進模型）,2 位分析師；資料商標為調整後口徑,source
+cons_eps27,-417.53,₩,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-11-06；營收與 EPS 2 位分析師、目標價 3 位）https://stockanalysis.com/quote/krx/454910/forecast/,,賣方共識 FY2027 EPS（韓元；只作對照，不進模型）,家數頁面未顯示,source
+cons_tp,76000.0,₩,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-11-06；營收與 EPS 2 位分析師、目標價 3 位）https://stockanalysis.com/quote/krx/454910/forecast/,,賣方共識目標價平均（3 位分析師；只作對照，不進模型）,"中位數 62,000；低 54,000、高 112,000；頁面日期 2026-11-06（當日股價 50,400），共識評等「持有」。只作對照，不進模型",source
+ev_self,=(px*sh_v/1000-(cash_v+sti_v-debt_v))/cons_rev27,x,Derived,,,＝(市值 − 淨現金) ÷ 賣方共識 FY2027 營收,,Doosan Robotics 現行 EV／賣方共識 FY2027 營收（只作對照，不進模型）,,

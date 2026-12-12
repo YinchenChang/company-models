@@ -1,0 +1,61 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+vol_q3,=419211+440293+463561,台,Interested-party,,,CnEVPost 2026-12-01 比亞迪 11 月銷量（轉述公司產銷快報）https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/,,2026 年第三季銷量,公司月度產銷快報,source
+vol_oct,490168,台,Interested-party,,,CnEVPost 2026-12-01 比亞迪 11 月銷量（轉述公司產銷快報）https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/,,2026 年 10 月銷量,,source
+vol_nov,500170,台,Interested-party,,,CnEVPost 2026-12-01 比亞迪 11 月銷量（轉述公司產銷快報）https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/,,2026 年 11 月銷量,年增 4.2%,source
+vol_dec,500000,台,Assumed,460000,540000,"10 月 490,168、11 月 500,170（CnEVPost 2026-12-01 比亞迪 11 月銷量（轉述公司產銷快報）https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/）",,2026 年 12 月銷量（假設）,基準約等於 11 月；低／高 ±4 萬台,source
+ovs_11m,1685988,台,Interested-party,,,"CnEVPost 2026-12-01 比亞迪 11 月銷量（轉述公司產銷快報）https://cnevpost.com/2026/12/01/byd-nev-sales-nov-2026/：1–11 月海外 1,685,988（年增 84.7%）；10 月 170,194、11 月 172,834",,2026 年 1–11 月海外銷量,公司口徑「海外」含出口與海外工廠,source
+ovs_dec,170000,台,Assumed,150000,190000,"10 月 170,194、11 月 172,834",,2026 年 12 月海外銷量（假設）,,
+rpv_q4,0.0,%,Assumed,-0.05,0.03,"第三季全公司營收 221,488 ÷ 銷量 1,323,065 ＝ 16.7 萬人民幣（Derived；含手機部件）",,第四季每台全公司營收相對第三季的變動,海外占比上升拉高每台營收、國內價格競爭壓低；無指引,
+gm_q4,0.18,%,Assumed,0.165,0.195,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF；stockanalysis.com 比亞迪年度與季度損益表（資料商轉 S&P Global；人民幣百萬）https://stockanalysis.com/quote/hkg/1211/financials/income-statement/：第一季 18.8%、第二季 18.9%、第三季 18.0%（Derived）,,2026 年第四季毛利率（全公司）,公司不給指引,source
+ox_q4,0.15,%,Assumed,0.0,0.3,"stockanalysis.com 比亞迪年度與季度損益表（資料商轉 S&P Global；人民幣百萬）https://stockanalysis.com/quote/hkg/1211/financials/income-statement/：第三季毛利 39,887 − 營業利益 14,418 ＝ 25,469；2025 年第四季營業費用（毛利 − 營業利益）31,041 較第三季 24,362 高 27%（Derived）",,2026 年第四季營業費用（銷管＋研發＋其他）相對第三季的變動,第四季費用季節性偏高；基準取去年增幅約一半,source
+ocf_9m,54469.572,百萬人民幣,Verified,,,"公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF：經營活動產生的現金流量淨額 54,469,572 千元",,2026 年 1–9 月營業現金流,,source
+cx_9m,87379.038,百萬人民幣,Verified,,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,2026 年 1–9 月資本支出（購建固定資產、無形資產和其他長期資產支付的現金）,"2025 年同期 114,933",source
+vm_sh,0.0,pt,Assumed,-0.02,0.02,基準 0,,汽車分部毛利率平移（三情境同加；只用於 Sens 與反解）,反解「支持現價所需的汽車分部毛利率」用,
+noa_k,0.0,x,Assumed,,0.1,比亞迪「天神之眼」輔助駕駛標配、不單獨收費（公司檔案）；無證據顯示標配成本與毛利率的量化關係；基準 0,,城市 NOA 普及對汽車分部毛利率的壓力係數（毛利率下降 pt ÷ 滲透率上升 pt）,高案 0.10：2030 年滲透率較 2026 年高 33.6pt → 毛利率 −3.4pt,
+hgm,0.0629,%,Derived,0.05,0.084,公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF：FY2025 6.29%；FY2024 8.35%（公司 2024 年度審計財務報表（巨潮資訊，2025-03-25；收入分解附註含 2023 比較期）https://static.cninfo.com.cn/finalpage/2025-03-25/1222881497.PDF，Derived）,,手機部件、組裝及其他產品分部毛利率,低／高 Assumed；子公司比亞迪電子（0285.HK）另有上市,source
+g_hs26,0.0,%,Assumed,-0.08,0.08,"FY2025 −2.7%（155,237 對 159,609）",,手機部件分部營收 FY2026 年增,2026 年分部營收未取得（第三季報告不揭露分部）,
+g_hs,0.03,%/年,Assumed,-0.03,0.08,FY2024 +34.6%、FY2025 −2.7%,,手機部件分部營收年增 FY2027 起,,
+sga_r,0.06,%,Derived,0.055,0.065,"FY2025 5.8%、2026 前三季 6.3%（35,575 ÷ 566,303）",,銷售＋管理費用 ÷ 營收 FY2027 起,低／高 Assumed,
+rd_r,0.066,%,Derived,0.06,0.075,"FY2024 6.8%、FY2025 7.2%、2026 前三季 6.4%（36,277 ÷ 566,303；年減 17%）",,研發費用 ÷ 營收 FY2027 起,低／高 Assumed,
+oox_r,0.0,%,Assumed,-0.005,0.005,"2026 前三季 −0.47%（稅金及附加 7,302 − 其他收益 10,913 ＋ 信用減值 944）、FY2025 +0.36%（資料商口徑）",,其他營業費用淨額 ÷ 營收 FY2027 起（稅金及附加 − 其他收益〔政府補助等〕＋信用減值）,,
+nonop_r,-0.002,%,Assumed,-0.01,0.005,稅前利益 − 營業利益（資料商口徑）÷ 營收：FY2023 +0.44%、FY2024 −0.02%、FY2025 +0.74%、2026 前三季 −1.59%（匯兌損失，Derived）,,業外淨額 ÷ 營收（財務費用含匯兌、投資收益、資產減值、營業外收支）,第四季與 FY2027 起同率,
+tax_w,0.155,%,Derived,0.14,0.18,"FY2025 15.1%、2026 前三季 15.6%（4,157 ÷ 26,701）",,有效稅率,高新技術企業 15%；低／高 Assumed,
+nci_r,0.025,%,Derived,0.01,0.035,"FY2024 3.2%、FY2025 3.4%、2026 前三季 0.9%（199 ÷ 22,544）",,少數股東損益 ÷ 稅後淨利,低／高 Assumed,
+da_fy26,80000.0,百萬人民幣,Assumed,76000.0,84000.0,"stockanalysis.com 比亞迪現金流量表（資料商；人民幣百萬）https://stockanalysis.com/quote/hkg/1211/financials/cash-flow-statement/：FY2025 78,571、近四季（至 2026-06）80,442",,折舊攤銷 FY2026,第三季報告不揭露折舊攤銷,source
+da_r,0.095,%,Assumed,0.085,0.105,FY2024 8.4%、FY2025 9.8%（stockanalysis.com 比亞迪現金流量表（資料商；人民幣百萬）https://stockanalysis.com/quote/hkg/1211/financials/cash-flow-statement/，Derived）,,折舊攤銷 ÷ 營收 FY2027 起,已含在營業成本與費用內，只影響 FCFF 的加回,source
+cx_fy30,0.11,%,Assumed,0.09,0.13,FY2023 20.3%、FY2024 12.5%、FY2025 19.5%、2026 前三季 15.4%（stockanalysis.com 比亞迪現金流量表（資料商；人民幣百萬）https://stockanalysis.com/quote/hkg/1211/financials/cash-flow-statement/、公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF，Derived）,,資本支出 ÷ 營收 FY2030（FY2026 實際比率起線性收斂，其後持平）,長期應高於折舊（成長仍需投資）；海外建廠期間偏高,source
+cx_q4r,1.0,x,Assumed,0.8,1.3,"前三季平均 29,126",,2026 年第四季資本支出相對前三季平均的倍數,,
+fc_wc,-0.07,%,Derived,-0.1,0.0,營運資金 ÷ 營收：2025-12-31 −9.9%、2026-09-30 −6.9%（÷ 近四季營收；Hist 頁）,,營運資金增加 ÷ 營收增量（營運資金＝存貨＋應收帳款＋應收款項融資 − 應付帳款 − 應付票據 − 合同負債）,負值＝營收成長時供應商與客戶預收款帶來現金流入；低／高 Assumed,
+wc_reset,0.0,百萬人民幣,Assumed,,60000.0,"應付帳款＋應付票據 251,568（2026-09-30）約為近四季營業成本的 38%（約 140 天）；應付票據九個月由 22,464 增至 78,863",,FY2027 一次性營運資金流出（供應商帳期縮短的尾端情境）,基準 0；高案＝帳期縮短約 35 天。事件型尾端風險只進 Sens（原則第 10 節第 19 條）,
+po_r,0.1,%,Derived,,0.3,"公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF：FY2025 每 10 股 3.58 元、合計 3,264（÷ 歸母淨利 32,619 ＝ 10%）",,現金股利 ÷ 前一年歸母淨利（FY2027 起發放）,FY2023、FY2024 約 30%（每 10 股 30.96、39.74 元，送轉前股本；本輪未回原文核對）；高案 30%,source
+px,62.349998,HK$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：1211.HK 2026-11-20 收盤 62.35,,股價（H 股 2026-11-20 收盤）,A 股（002594.SZ）不在收盤檔；市值以 H 股價 × 總股數近似,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hk,=7.8426/6.6665,HKD/RMB,Derived,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 7.8426、CNY=X 6.6665（2026-11-20）,,港元兌人民幣（1 人民幣＝幾港元；＝HKD=X ÷ CNY=X）,模型以人民幣計算，每股價值乘此值轉港元,source
+sh_v,9117.198,百萬股,Verified,,,"公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF：股本 9,117,198 千元（每股面值 1 元）；公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF：分紅基數 9,117,197,565 股",,評價日股數（總股本 A＋H）,"庫存股 3,988 百萬元（員工持股用，股數未取得）未扣；無可轉債、無選擇權揭露（未取得）；2026 前三季稀釋 EPS＝基本 EPS",source
+cash_v,=30988.011+40735.441,百萬人民幣,Derived,,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,"現金及交易性金融資產（2026-09-30；貨幣資金 30,988.0＋交易性金融資產 40,735.4）","受限現金與質押存款金額第三季報告未列（未取得），未扣；2025-12-31 為 75,424.7＋54,532.5",source
+debt_v,=18670.217+3492.85+59480.012+14994.386,百萬人民幣,Derived,,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,"有息借款（2026-09-30；短期 18,670.2＋一年內到期非流動 3,492.9＋長期 59,480.0＋應付債券 14,994.4）",一年內到期非流動負債含一年內到期的租賃負債（拆分未取得），全額列債務；應付債券為帳面值（面額未取得）,source
+lease_v,8999.736,百萬人民幣,Verified,,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,租賃負債（非流動；2026-09-30）,DCF 標準規格 3a：租賃全額計入（流動部分已含在一年內到期非流動負債）,source
+inv_v,=22885.172+12013.959,百萬人民幣,Derived,0.0,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,"非營業權益投資（帳面；長期股權投資 22,885.2＋其他權益工具投資 12,014.0）",DCF 標準規格 3a：非營業權益投資以帳面計入；非上市部分帳面不等於可變現價值，Sens 低＝0,source
+mi_v,12745.717,百萬人民幣,Verified,,,公司 2026 年第三季報告（深交所／巨潮資訊，2026-10-30；未經審計）https://static.cninfo.com.cn/finalpage/2026-10-30/1225641442.PDF,,少數股東權益（帳面，2026-09-30）,以帳面扣除（第五批補充第 4 節統一口徑）,source
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與理想、小鵬、速騰聚創等中國模型同一取值，跨模型一致；逾期：與股價基準日相差逾 2 個交易日）,,無風險利率（人民幣 10 年期國債；現金流為人民幣）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Interested-party,,,Damodaran Country Risk Premium（2026-01）：China 0.91%（與其他中國模型同值）,,中國國家風險溢酬,,source
+beta,"=MEDIAN(0.67*0.39+0.33,0.67*0.53+0.33)",x,Derived,0.338,0.938,stockanalysis.com 比亞迪統計頁（資料商；頁面 2026-12-05）https://stockanalysis.com/quote/hkg/1211/statistics/：5 年 β 0.39；Yahoo Finance 1211.HK 摘要頁（β 5 年月資料；頁面快照約 2024-04，逾期）https://finance.yahoo.com/q?s=1211.hk：0.53,,β（兩個來源的 Blume 調整後中位數）,Blume 0.67β＋0.33；兩來源皆低於一般車廠，敏感度 ±0.3（Assumed）；第二來源頁面逾期,source
+kd,=rf+0.01,%,Assumed,,,rf ＋ 1pt（借款占資本約兩成）,,稅前負債成本,財務費用含匯兌，無法直接反推有效利率,
+g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)＝1.61%",,永續成長率上限,人民幣 rf 使 g 受限；高案不改變結果,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt 與「WACC 9%」案）,第五批補充第 4 節：README 列 WACC 9% 時的評等（Sens 另列）,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+dps_tgt,0.358,人民幣,Verified,,,公司 2025 年年度報告（深交所，2026-03-28）https://disc.static.szse.cn/disc/disk03/finalpage/2026-03-28/f5cdbdbf-b138-4e83-8c6d-5a7eecb9e670.PDF：每 10 股派 3.58 元（含稅）,,評價日到目標時點之每股股利（最近一次已發放年度股利）,DCF 標準規格 3a：取最近一次已發放年度現金股利,source
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：EV ÷ 營收＋淨現金）,,
+rel_k,1.0,x,Assumed,0.5,,1.00（未調整：缺比亞迪對同業的同期歷史相對倍數）,,相對倍數調整係數（乘在同業 EV ÷ 營收中位數上）,第五批補充第 4 節：相對倍數係數一律 1.00；低案 0.5（中位數受 Tesla 拉高）。第 10 節第 18 條：列為承重輸入,
+evs_li,0.0411833079678428,x,Derived,,,physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx Val 頁「現行 EV ÷ 近四季營收」（2026-11-20 收盤；淨現金 Comparable 口徑）,,EV ÷ 營收：理想汽車 2015.HK（2026-11-20）,US GAAP；市值約等於淨現金,source
+evs_xpeng,0.499613618092065,x,Derived,,,physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx In 頁 ev_self（2026-11-20 收盤）,,EV ÷ 營收：小鵬汽車 9868.HK（2026-11-20）,US GAAP；虧損,source
+evs_tsla,11.4766761557572,x,Derived,,,physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx In 頁 ev_tsla（Tesla 模型 Hist 頁 2026-09-30 資產負債與近四季營收 × 2026-11-20 收盤）,,EV ÷ 營收：Tesla TSLA（2026-11-20）,US GAAP；倍數反映自駕與機器人期權，與中國車廠差距大,source
+evs_xm,1.22890004207446,x,Derived,,,physical_ai/xpeng/dist/20261129_小鵬汽車個股模型_v0.1.xlsx In 頁 ev_xm（stockanalysis 頁面 2026-11-23 的股數、淨現金、營收 × 2026-11-20 收盤）,,EV ÷ 營收：小米集團 1810.HK（2026-11-20）,IFRS；手機與 IoT 為主、含汽車,source
+evs_med,"=MEDIAN(evs_li,evs_xpeng,evs_tsla,evs_xm)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；中位數＝小鵬與小米的平均,,同業 EV ÷ 近四季營收中位數（4 家，進 Comparable）,Comparable 取用年度 FY2027（預設）；比亞迪獲利但同業多虧損或接近損益兩平，前瞻 P/E 同業不足，改用 EV ÷ 營收（與理想、小鵬模型同口徑）,
+evs_geely,0.22,x,Derived,,,physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx In 頁 evs_geely（stockanalysis 頁面 2026-11-23 值）,,參考：吉利汽車 0175.HK（報價日未取得 2026-11-20；只作對照，不進模型）,0175.HK 不在收盤檔，報價日未取得，只作對照，不進模型,source
+evs_leap,0.31,x,Derived,,,physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx In 頁 evs_leap（頁面 2026-10-20 值）,,參考：零跑汽車 9863.HK（報價日未取得 2026-11-20；只作對照，不進模型）,9863.HK 不在收盤檔，報價日未取得，只作對照，不進模型,source
+evs_nio,0.48,x,Derived,,,physical_ai/li_auto/dist/20261129_理想汽車個股模型_v0.1.xlsx In 頁 evs_nio（頁面 2026-10-21 值）,,參考：蔚來 9866.HK（報價日未取得 2026-11-20；只作對照，不進模型）,9866.HK 不在收盤檔，報價日未取得，只作對照，不進模型,source
+cons_tp,103.27,HK$,Interested-party,,,stockanalysis.com 比亞迪統計頁（資料商；頁面 2026-12-05）https://stockanalysis.com/quote/hkg/1211/statistics/：25 位分析師平均 103.27 港元、共識「買進」,,賣方平均目標價（只作對照，不進模型）,頁面 2026-12-05，晚於股價基準日；只作對照，不進模型,source

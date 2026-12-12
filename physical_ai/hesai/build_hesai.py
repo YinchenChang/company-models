@@ -71,7 +71,9 @@ def sv(name, y, col="D"):
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 sec("A. FY2026 錨點（9M 實績＋第四季指引與假設）")
 inp("q4rev", "FY2026 第四季營收（公司指引 11.00–11.50 億人民幣）", "RMB M", 1100, 1125, 1150, "Interested-party", Q326 + "：Q4 營收指引 1,100–1,150（US$164–172M）；基準取中點", "9M 實績 2,609.7；Q3 單季 1,068.3", CO)

@@ -42,7 +42,9 @@ SMX = "physical_ai/smc/dist/20261123_SMC個股模型_v0.1.xlsx"
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 SEG = [("sp", "精密小型馬達（SPMS）"), ("au", "車載（AMEC）"), ("mo", "家電・商業・產業用 MOEN"), ("ac", "家電・商業・產業用 ACIM"), ("ma", "機器與自動化（Nidec Machinery and Automation）"), ("gc", "集團公司事業（Group Company Business）")]
 A25 = (391.265, 348.685, 573.202, 462.269, 213.386, 618.287)

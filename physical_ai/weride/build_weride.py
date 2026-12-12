@@ -59,7 +59,9 @@ def ratio_avg(i, a, b):
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 sec("A. FY2026 錨點（9M 實績＋第四季假設；公司只給車隊目標，未給營收指引）")
 inp("fx", "匯率：人民幣兌美元（2026-09-30，聯準會 H.10；全部人民幣數字統一以此換算）", "RMB/US$", 6.55, 6.7045, 7.0, "Verified", Q326 + "：RMB6.7045＝US$1.00", "統一用單一匯率換算歷史與預估（年增率不受影響；FY2025 公司用 6.9931，絕對美元數與公司報的美元數差約 4%）")
