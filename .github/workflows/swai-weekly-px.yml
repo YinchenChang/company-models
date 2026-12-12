@@ -80,7 +80,9 @@ jobs:
           mkdir -p /tmp/out
           { git ls-files -m -d -o --exclude-standard -z -- software_ai/data; } > /tmp/out/list0
           git ls-files -d -z -- software_ai/data | tr '\0' '\n' > /tmp/out/deleted.txt
-          git ls-files -m -o --exclude-standard -z -- software_ai/data | tar czf /tmp/out/data.tgz --null -T -
+          # 只打包「改過但沒刪掉」與「新增」的檔；刪掉的檔另列在 deleted.txt。
+          # 不能用 git ls-files -m：它也列出已刪除的檔，tar 會 Cannot stat 而結束碼 2（2026-12-12 run 48989513430）。
+          { git diff --name-only -z --diff-filter=d -- software_ai/data; git ls-files -o --exclude-standard -z -- software_ai/data; } | tar czf /tmp/out/data.tgz --null -T -
       - uses: actions/upload-artifact@v4
         if: steps.p.outputs.go == 'yes'
         with:
@@ -138,7 +140,9 @@ jobs:
           cp "/tmp/swai_wpx/$S/build.log" /tmp/out/build.log || true
           if [ "$rc" -ne 0 ]; then echo FAIL > /tmp/out/status.txt; else echo OK > /tmp/out/status.txt; fi
           if [ "$rc" -eq 0 ]; then HL=$(python3 -c "import json,sys;ms=json.load(open('software_ai/map/data/models_extract.json',encoding='utf-8'))['models'];ms=ms.values() if isinstance(ms,dict) else ms;m=[x for x in ms if x['folder']==sys.argv[1]][0];print(','.join(str((m.get(k) or {}).get('value')) for k in ('price','dcf','comp','tp','upside')))" "$S"); python3 software_ai/data/tools/weekly/px_diff.py /tmp/old.xlsx "$X" --headline "$HL" --json /tmp/out/px_diff.json | tee /tmp/out/px_diff.txt; fi
-          git ls-files -m -o --exclude-standard -z -- "software_ai/$S" | tar czf /tmp/out/files.tgz --null -T -
+          # 同上：刪掉的檔不進 tar，另列在 deleted.txt 由 collect 套用
+          { git diff --name-only -z --diff-filter=d -- "software_ai/$S"; git ls-files -o --exclude-standard -z -- "software_ai/$S"; } | tar czf /tmp/out/files.tgz --null -T -
+          git ls-files -d -z -- "software_ai/$S" | tr '\0' '\n' > /tmp/out/deleted.txt
           # 這一家（與它的上游）以外不應有任何變動（資料檔除外）
           git status --porcelain -- . ":!software_ai/$S" ':!software_ai/data' | tee /tmp/out/outside.txt
           test "$rc" -eq 0
@@ -182,7 +186,11 @@ jobs:
           done
           # 上游沿用上週時，讀它目標價的下游也沿用上週（targets.json 的 pre；Gemini G-S01 2026-12-04 第三類）
           for S in $(python3 software_ai/data/tools/weekly/deps.py /tmp/failed.txt); do echo "$S" >> /tmp/failed.txt; echo "::warning::$S 的上游沿用上週，本家也沿用上週成品"; done
-          for S in $ALL; do grep -qx "$S" /tmp/failed.txt || tar xzf "/tmp/art/slug-$S/files.tgz"; done
+          for S in $ALL; do
+            if grep -qx "$S" /tmp/failed.txt; then continue; fi
+            tar xzf "/tmp/art/slug-$S/files.tgz"
+            if [ -f "/tmp/art/slug-$S/deleted.txt" ]; then while IFS= read -r f; do if [ -n "$f" ]; then rm -f -- "$f"; fi; done < "/tmp/art/slug-$S/deleted.txt"; fi
+          done
           echo "建置未過：$(tr '\n' ' ' < /tmp/failed.txt)"
       - name: 地圖重抽與獨立核對
         run: |
