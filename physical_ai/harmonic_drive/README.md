@@ -2,7 +2,7 @@
 
 <!-- 本檔由 build_harmonic_drive.py 依 README_template.md 與成品重算值產生；數字不手寫（原則第 10 節第 51 條）。 -->
 
-- 成品：`dist/20261123_哈默納科個股模型_v0.1.1.xlsx`（build_id `v0.1.1+ade1cdb3`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261123_哈默納科個股模型_v0.1.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261123_哈默納科個股模型_v0.1.1.xlsx`（build_id `v0.1.1+868110b6`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261123_哈默納科個股模型_v0.1.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/harmonic_drive/build_harmonic_drive.py`（需要 soffice；整本重算敏感度與反解約 3 分鐘；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、segment_check）
 - 日期：資料截止日 2026-11-16（財報、同業 EPS、β）｜成品日 2026-11-23｜股價基準日 2026-11-20（收盤 3,722 日圓）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 年度命名：FY2026＝2027年3月期（4 月制，以起始年命名，與 `accretech/` 相同）。單位：十億日圓，除另註。

@@ -10,7 +10,7 @@
 
 **未完成項目：** (1) 2026 年三季報原文未直接讀取，前三季費用、所得稅、少數股東損益明細未取得（以上半年與全年比例推算）；(2) 機器人力感測單價與營收未找到；(3) 2023 年分產品營收、2024 年其他物理量合計未取得；(4) 其他非流動金融資產（馳誠股份等）2026-09-30 值未取得，用 2025 年底值；(5) 未行權股權激勵數量未取得；(6) 2025 年報只讀取前半部（財務報表附註未讀）；(7) 獨立核對尚待主流程安排。
 
-- 成品：`dist/20261129_柯力傳感個股模型_v0.1.xlsx`（build_id `v0.1+0a476486`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_柯力傳感個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261129_柯力傳感個股模型_v0.1.xlsx`（build_id `v0.1+11f86374`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_柯力傳感個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/keli/build_keli.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/keli/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/keli`，再跑 `tools/company_html/check_company_html.py physical_ai/keli` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-29｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 43.81 元，A 股）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則（法定財報口徑，GAAP）。上海證券交易所主板。
