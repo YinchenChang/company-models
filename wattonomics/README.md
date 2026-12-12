@@ -29,8 +29,8 @@
 # 0) 證據有更新時：python3 wattonomics/tools/import_evidence.py; python3 wattonomics/tools/import_funding.py
 # 0b) 個股模型更新且 In Y9 要重取時（v0.1.7 起；平常 In 為權威）：python3 wattonomics/tools/import_gap_models.py（逐家列位寫死並核對標籤，不符即停；models_extract.json 未更新的個股在工具內 MODEL_OVERRIDE 覆寫路徑），
 #     之後 build.py 加 --refresh-y9（In Y9 改讀 builder/seed/gap_models_v<版>.json，其餘 In 仍讀 --base）
-# 0c) In 頁輸入更正（例如 T2 已確認延遲 M 欄、延遲證據 P／Q 欄）：python3 wattonomics/tools/apply_in_edits.py <現行.xlsx> wattonomics/edits/v<版>_In_edits.csv <base.xlsx>，再以該檔作 --base
-# 1) 產生（之後各版加 --base wattonomics/model/<現行>.xlsx，In 頁藍字讀回現行 Excel）
+# 0c) In 頁輸入更正（例如 T2 已確認延遲、延遲證據）：直接改輸入表 wattonomics/data/inputs/in.csv（2026-12-12 起輸入由 CSV 擁有；規則檔《範圍_AI供應鏈》第 28 條）。各版的更正紀錄仍可寫成 wattonomics/edits/v<版>_In_edits.csv 存檔（鍵、欄、舊值、新值、來源、理由），但值以輸入表為準；舊工具 tools/apply_in_edits.py（把更正寫進 Excel）已停用
+# 1) 產生（--base wattonomics/model/<現行>.xlsx 只用來沿用檔名的版本與日期；In 頁輸入一律讀輸入表）
 python3 wattonomics/builder/build.py --base <base.xlsx> --version vX.Y --date <YYYYMMDD> --out build/raw/<YYYYMMDD>_Wattonomics_vX.Y.xlsx   # --version 一律明寫
 #    單層改值 PR（例：對帳單吸收）要固定上游 Siliconomics 版本時加 --sil-snapshot siliconomics_snapshot_v<版>.json（v0.3.3 起；預設讀 siliconomics/data/CURRENT_SNAPSHOT）
 # 2) LibreOffice headless 重算存檔（錯誤格須為 0）
@@ -94,8 +94,8 @@ python3 wattonomics/explorer/build_page.py wattonomics/data/explorer_vX.Y.json <
 
 ## 原則
 
-- Excel 是唯一事實來源；`builder/` 只產生公式頁與格式，計算一律為 Excel 公式。`builder/seed/` 只用於 v0.1 首建。
-- 輸入（In 頁藍字）由 Excel 擁有；每列有標記（Verified／Interested-party／Analogy／Assumed／Derived／待證據）、來源 ID（Sources 頁）、口徑（IT／設施／未說明）。Assumed 與 Analogy 純量一律給低／基準／高。
+- **事實來源（依規則檔《範圍_AI供應鏈》v1.5 第 28 條修訂，Andy 2026-12-12）：** 輸入以 `data/inputs/in.csv` 為準。計算在搬家驗收通過之前仍以活頁簿公式為準（`builder/` 只產生公式頁與格式）；搬家後改為算式表加程式計算，Excel 只是成品或檢視。`builder/seed/` 只用於 v0.1 首建與各版新增列的定義。
+- **輸入由 CSV 擁有（2026-12-12 起）：** `data/inputs/in.csv`（In 頁每個輸入列一列，照 In 頁欄位原樣攤開；欄位說明見 `tools/inputs_csv.py` 檔頭）。要改值直接改 CSV，builder 重建時讀它；活頁簿 In 頁是由它產生的檢視，手改不會被讀回。核對：`python3 wattonomics/tools/inputs_csv.py check <活頁簿>`。搬家驗收（v0.3.9）：由 CSV 建置並經 LibreOffice 重算後，全部儲存格的值、公式文字、具名範圍與舊建置路徑逐字相同；與 `model/` 現行檔只差 4 個記錄建置當下 commit 與快照雜湊的文字格（舊路徑重建也一樣差這 4 格），數值差異 0。現行 v0.3.9 活頁簿 In!A1 與 README 頁仍寫「由本活頁簿擁有」，下次升版改字。每列有標記（Verified／Interested-party／Analogy／Assumed／Derived／待證據）、來源 ID（Sources 頁）、口徑（IT／設施／未說明）。Assumed 與 Analogy 純量一律給低／基準／高。
 - 單位（規劃書 r1，Requests R1 裁定）：主口徑 **IT GW＝TK GW（IT 關鍵電力）**；設施電力＝IT × TK `IF_FacilityGW`（基準 1.2，1.1–1.3）。公司標設施者 ÷ `IF_FacilityGW`；口徑未說明者基準取 IT 讀法，Players 另列設施讀法；Epoch 晶片功耗 × `k_chip2it`（[Analogy] 1.65／1.85／2.08）。
 - 季報滾動（Q 段，v0.1.3 起）：新一季財報列附在 F_funding.csv 末尾，交未參與代理開原文核對（`evidence_raw/Q_review_<季>.md`）後才列入 `Q_TRUE`；同期間較舊或已含在新期間現金流量表內的列（例如上半年各列、期內個別發債）列入 `Q_SUPERSEDED`（採用＝0，保留作事件紀錄）；`BUCKET` 的 2026 期間標籤隨之改（例如 2026H1 → 9M2026）。
 - 證據：只用 `evidence_raw/C_review.md` 判「屬實」或已更正的列；「錯誤」「無法核對」「未抽查」的站點列在 In T2 但納入＝0。

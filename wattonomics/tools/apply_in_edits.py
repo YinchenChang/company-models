@@ -1,3 +1,4 @@
+# 【2026-12-12 起停用】輸入改由 wattonomics/data/inputs/in.csv 擁有，builder 不再讀回 Excel 的 In 頁；要改值請直接改 CSV。本檔只留給歷史腳本（搭配 build.py --inputs-from-base）。
 # 把 In 頁輸入更正表（edits/v<版>_In_edits.csv）寫進現行 Excel 的 In 頁，產生新版的 --base 檔（Excel 優先：輸入只在 Excel 改）。
 # 用法：python3 wattonomics/tools/apply_in_edits.py <現行.xlsx> <edits.csv> <輸出 base.xlsx>
 # 欄 col 為 In 頁欄字母；old 非空時須與現值相等（數值比對容許 1e-9），否則停止。

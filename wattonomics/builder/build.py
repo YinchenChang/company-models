@@ -2,7 +2,7 @@
 # 用法：
 #   首版（由種子建）：python3 wattonomics/builder/build.py --out build/raw/<YYYYMMDD>_Wattonomics_v0.1.xlsx
 #   之後各版（Excel 優先）：python3 wattonomics/builder/build.py --base wattonomics/model/<現行>.xlsx --out <raw.xlsx>
-#     --base 時，In 頁的藍字輸入（口徑、標記、來源、說明、各年值或低／基準／高）一律讀回現行 Excel；種子只用於 Excel 裡還沒有的鍵。
+#     2026-12-12 起：In 頁輸入（口徑、標記、來源、說明、各年值或低／基準／高）一律讀輸入表 wattonomics/data/inputs/in.csv；--base 只用來沿用檔名的版本與日期。種子只用於輸入表裡還沒有的鍵。
 # 產出後以 LibreOffice headless 重算存檔（見 wattonomics/README.md），重算錯誤須為 0。
 # 原則（比照 siliconomics/builder/build.py）：Excel 是唯一事實來源；本程式只產生公式頁與格式，計算一律為 Excel 公式。
 import argparse, json, os, sys
@@ -279,7 +279,9 @@ def load_base_inputs(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base")
+    ap.add_argument("--base", help="前一版 xlsx：只用來沿用檔名的版本與日期。In 頁輸入不再由它讀回（2026-12-12 起輸入由 data/inputs/in.csv 擁有）")
+    ap.add_argument("--inputs", default=os.path.join(os.path.dirname(HERE), "data", "inputs", "in.csv"), help="輸入表 CSV（預設 wattonomics/data/inputs/in.csv）")
+    ap.add_argument("--inputs-from-base", action="store_true", help="舊行為：In 頁輸入讀回 --base 的 Excel（只供重現 2026-12-12 以前的歷史腳本；正式建置不得使用）")
     ap.add_argument("--out", required=True)
     ap.add_argument("--version")
     ap.add_argument("--date")
@@ -302,7 +304,17 @@ def main():
         assert not have & {c["key"] for c in add["campus"]}, "新增園區鍵與既有重複"
         seed["campus"] += add["campus"]
         seed["sources"] += [x for x in add.get("sources", []) if x["id"] not in {y["id"] for y in seed["sources"]}]
-    base = load_base_inputs(a.base)
+    if a.inputs_from_base:
+        base = load_base_inputs(a.base)
+    else:   # 規則檔《範圍_AI供應鏈》第 28 條：輸入由 CSV 擁有
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+        import inputs_csv as _ICSV
+        base = _ICSV.load(a.inputs)
+        if a.base:
+            _old = load_base_inputs(a.base)
+            _diff = sorted(k for k in set(_old) | set(base) if _old.get(k) != base.get(k))
+            if _diff:
+                print(f"輸入表與 --base 的 In 頁不同 {len(_diff)} 鍵（以輸入表為準）：{', '.join(_diff[:12])}{'…' if len(_diff) > 12 else ''}")
     tk = json.load(open(TK_SNAPSHOT, encoding="utf-8"))
     tkx = json.load(open(TK_EXTRA, encoding="utf-8"))
     sil_fn = a.sil_snapshot or open(os.path.join(SIL_DIR, "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip()
