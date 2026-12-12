@@ -25,10 +25,10 @@ chip,H100,1,Hopper H100,
 chip,GB200,2,GB200 NVL72,
 chip,GB300,3,GB300 NVL72,
 chip,Other,4,其他或未分晶片,
-level,L1,1,L1 GPT-6.2 Astra,產出與參考任務取 Tokenomics tier Astra
-level,L2,2,L2 GPT-6.2 Sol,產出與參考任務取 Tokenomics tier Sol
-level,L3,3,L3 GPT-6.1 Terra,產出與參考任務取 Tokenomics tier Terra
-level,L4,4,L4 GPT-6 Luna,產出與參考任務取 Tokenomics tier Luna
+level,L1,1,一級 GPT-6.2 Astra,產出與參考任務取 Tokenomics tier Astra
+level,L2,2,二級 GPT-6.2 Sol,產出與參考任務取 Tokenomics tier Sol
+level,L3,3,三級 GPT-6.1 Terra,產出與參考任務取 Tokenomics tier Terra
+level,L4,4,四級 GPT-6 Luna,產出與參考任務取 Tokenomics tier Luna
 use,serve_paid,1,付費服務,
 use,serve_free,2,免費服務,
 use,internal,3,公司內部使用,
@@ -36,6 +36,8 @@ use,research,4,訓練與實驗（研究）,
 use,idle,5,閒置與預留,
 claim,axios,1,Axios 約 680 億美元（DevDay，經 wccftech）,年化營收說法；口徑與 WSJ 不同
 claim,wsj,2,WSJ 約 500 億美元（2026-11 底）,年化營收說法；口徑與 Axios 不同
+asof,sep30,1,2026-09-30（9 月底）,時點機隊：Axios 說法的時點（DevDay，2026-09）
+asof,nov30,2,2026-11-30（11 月底）,時點機隊：WSJ 說法的時點（2026-11 底）
 contract,oracle_exp,1,Oracle 4.5 GW 擴大合約（Shackelford、Doña Ana、Port Washington、Saline）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
 contract,aws_trainium,2,AWS Trainium（約 2 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
 contract,amd,3,AMD MI450（6 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳

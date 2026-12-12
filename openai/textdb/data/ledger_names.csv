@@ -34,9 +34,9 @@ friar_gw_2025end,輸入,,GW,0,OpenAI CFO Friar 說 2025 年底算力 1.9 GW；IT
 atlanta_gb200_frac,輸入,,比例,0,Atlanta 中 GB200 的比例；GB300＝1 減此值；比例沒有人揭露
 tok_gw_year,輸入,"ecase,chip,level",M tok/年,1,Tokenomics 推論引擎：每 GW（IT）一年、100% 利用率的總 token（輸入＋輸出）；L1＝Astra；
 site_split,算式,site,比例,0,第 1 格：Atlanta 一站拆成 GB200、GB300 兩列時各自分到的比例；其他站點為 1
-tracked_end2025_mw,算式,case,MW,0,第 1 格：Epoch 站點在 2025 年底的 OpenAI 部分合計（P0-E 表二：0.51／0.74／1.13 
-untracked_it_mw,算式,case,MW,0,第 1 格：未追蹤舊機隊＝公司說的 2025 年底 1.9 GW 減站點合計；假設 2026 年不變
-site_it_mw,算式,"site,year,case",MW,1,第 1 格：各站點 OpenAI 的 IT 電力（2026 年平均）＝Epoch 平均 MW × OpenAI 占比 ×
+tracked_end2025_mw,算式,case,MW,0,第 1 格：Epoch 站點在 2025 年底的 OpenAI 部分合計（P0-E 表二：0.51／0.74／1.13 GW）
+untracked_it_mw,算式,case,MW,0,第 1 格：未追蹤舊機隊＝公司說的 2025 年底 1.9 GW 減站點合計；假設 2026 年不變；1.9 GW 的 IT 或設施口徑沒說，本帳當成 IT（設施口徑情境見 untracked_it_mw_fac）
+site_it_mw,算式,"site,year,case",MW,1,第 1 格：各站點 OpenAI 的 IT 電力（2026 年平均）＝Epoch 平均 MW × OpenAI 占比 ×（Atlanta 的晶片拆分）
 fleet_it_mw,算式,"site,chip,year,case",MW,1,第 1 格：逐站點、逐晶片的 IT 電力（年平均）＝站點 MW × 該站點是否為此晶片（0／1）
 check_site_chip,算式,site,0/1,1,檢查：每個站點恰好歸屬一種晶片（1＝通過）
 gw,算式,"chip,year,case",GW,1,第 1 格：各晶片 GW＝各站點 MW 加總 ÷ 1000
@@ -44,7 +44,7 @@ gw_total,算式,"year,case",GW,1,第 1 格：機隊合計 GW（IT，年平均；
 gw_modeled,算式,"year,case",GW,1,第 1 格：有產出模型的晶片 GW
 gw_no_model,算式,"year,case",GW,1,第 1 格：缺產出模型的晶片 GW（其他或未分晶片）
 gw_modeled_share,算式,"year,case",比例,1,第 1 格：有產出模型的 GW 占機隊比例
-use_share,算式,"use,year",比例,1,第 2 格：用途占比；付費、免費、內部、閒置為 Assumed，研究（訓練與實驗）＝餘數
+use_share,算式,"use,year",比例,1,第 2 格：用途占比；付費、免費、內部、閒置為 Assumed，研究（訓練與實驗）＝餘數。付費占比是假設的中心值；Anthropic 同名的付費占比是招股書費用占比上限（Derived）
 use_share_sum,算式,year,比例,1,檢查：五項用途相加
 check_use_sum,算式,year,0/1,1,檢查：五項用途相加為 1（1＝通過）
 gw_use,算式,"chip,use,year,case",GW,1,第 2 格：各晶片各用途 GW
@@ -55,8 +55,8 @@ level_mix_sum,算式,,比例,0,檢查：四個等級的 token 占比相加
 check_level_mix,算式,,0/1,0,檢查：等級占比相加為 1（1＝通過）
 mix_ok,算式,"chip,level",比例,1,第 3 格：引擎可達的等級才分配 token（不可達的等級占比記 0）
 lvl_share,算式,"chip,level",比例,1,第 3 格：該晶片實際服務的等級 token 占比（可達等級重新歸一）
-tok_gw_lvl_chip,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：1 GW 按等級組合服務一年、各等級的 token（100% 利用率）＝等級占比 ÷ Σ（等級占比 ÷ 該等
-tok_gw_lvl,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：同上（OpenAI 沒有「未分晶片」的組合列，與 tok_gw_lvl_chip 相同；名稱與 Anthro
+tok_gw_lvl_chip,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：1 GW 按等級組合服務一年、各等級的 token（100% 利用率）＝等級占比 ÷ Σ（等級占比 ÷ 該等級每 GW 產出）
+tok_gw_lvl,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：同上（OpenAI 沒有「未分晶片」的組合列，與 tok_gw_lvl_chip 相同；名稱與 Anthropic 一致）
 mix_tok_gw_year,算式,"chip,ecase",M tok/年/GW,1,第 3 格：1 GW 按等級組合服務一年的總 token
 ideal_tok_serve,算式,"chip,level,year,case,ecase",M tok/年,1,第 3 格：理想產出（服務 GW、100% 利用率）
 ideal_tok_paid,算式,"chip,level,year,case,ecase",M tok/年,1,第 3 格：理想產出中的付費服務部分
@@ -75,17 +75,17 @@ price_blend,算式,level,USD/Mtok,1,第 6 格：牌價口徑單價＝新鮮輸�
 revenue_chip_level,算式,"chip,level,year,case,ecase",USD M/年,1,第 6 格：各晶片各等級牌價口徑營收（M tok × 美元／M tok ÷ 10^6 ＝ 百萬美元）
 revenue_list_basis,算式,"year,case,ecase",USD M/年,1,第 6 格：牌價口徑的供給面營收（全年；只含有產出模型的晶片）
 avg_price_paid,算式,"year,case,ecase",USD/Mtok,1,第 6 格：付費 token 的平均牌價口徑單價
-ratio_reported_to_list,算式,"claim,year,case,ecase",倍,1,診斷：年化營收說法 ÷ 牌價口徑供給面營收；供給面只含有產出模型的晶片
+ratio_reported_to_list,算式,"claim,year,case,ecase",倍,1,診斷：年化營收說法（時點值）÷ 牌價口徑供給面營收（全年平均機隊）；供給面只含有產出模型的晶片；同 need_mult 的口徑說明
 gap_reported_minus_list,算式,"claim,year,case,ecase",USD M/年,0,缺口：年化營收說法 − 牌價口徑供給面營收
 revenue_if_all_gw_modeled,算式,"year,case,ecase",USD M/年,0,缺口拆解：假設缺產出模型的 GW 與有模型的 GW 每 GW 營收相同時的供給面（只作拆解，不是預測）
 gap_from_no_model_gw,算式,"year,case,ecase",USD M/年,0,缺口拆解：缺產出模型的 GW 若照有模型的平均計，可補上的部分
 gap_residual,算式,"claim,year,case,ecase",USD M/年,0,缺口拆解：補上缺產出模型的 GW 後仍剩的缺口（來源未分辨：訂閱計價、付費占比、等級占比、a、h、沒登錄的容量）
-revenue_per_gw_year,算式,"claim,year,case",USD M/GW/年,1,診斷：每 GW 年營收＝年化營收說法 ÷ 本帳機隊 GW
-compute_exp_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷：每 GW 年算力費用＝2026 計畫全部算力 500 億 ÷ 本帳機隊 GW（計畫數，不是實際數）
+revenue_per_gw_year,算式,"claim,year,case",USD M/GW/年,1,診斷 (b)：每 GW 年營收＝年化營收說法（Interested-party，時點值）÷ 本帳全機隊 GW（2026 全年平均）。口徑：OpenAI＝時點年化 ÷ 全年平均 GW；Anthropic 同名＝招股書前九個月實績 ÷（全年平均 GW × 9/12），兩家不可直接比
+compute_exp_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年算力費用＝2026 計畫全部算力 500 億（Interested-party，計畫數，不是實際數）÷ 本帳全機隊 GW。口徑：Anthropic 同名＝招股書實際算力與基礎設施費用
 plan_inference_per_serve_gw,算式,"year,case",USD M/GW/年,0,診斷：2026 計畫推論費用 ÷ 付費＋免費服務 GW
-paid_rev_per_paid_gw_list,算式,"year,case,ecase",USD M/GW/年,1,診斷：有產出模型的付費服務 GW，每 GW 一年的牌價口徑營收
-list_rev_per_gw_year,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：有產出模型的機隊，每 GW 一年的牌價口徑供給面營收
-need_mult,算式,"claim,year,case,ecase",倍,1,診斷 (d)：供給面須放大的倍數（＝年化營收說法 ÷ 供給面）
+paid_rev_per_paid_gw_list,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：供給面牌價口徑營收 ÷（有產出模型的 GW × 付費占比）
+list_rev_per_gw_year,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：供給面牌價口徑營收 ÷ 有產出模型的 GW（2.165 GW，占全機隊 84%）；全機隊分母見 list_rev_per_gw_fleet
+need_mult,算式,"claim,year,case,ecase",倍,1,診斷 (d)：供給面須放大的倍數＝年化營收說法 ÷ 全年平均機隊的供給面。口徑：OpenAI＝時點年化 對 全年平均機隊（機隊年內成長，近似低估該時點的供給面、高估缺口；同時點對照見 ratio_reported_to_list_sametime）；Anthropic 同名＝實績 對 全年 × 9/12（近似高估供給面），方向相反
 need_paid_share,算式,"claim,year,case,ecase",比例,1,診斷 (d)：只改付費占比時須為多少
 need_a,算式,"claim,year,case,ecase",比例,1,診斷 (d)：只改負載比 a 時須為多少（超過 1＝不可能）
 need_h,算式,"claim,year,case,ecase",比例,1,診斷 (d)：只改尖峰預留 h 時須為多少（負值＝不可能）
@@ -95,8 +95,8 @@ engine_high_mult,算式,"year,case,ecase",倍,1,診斷 (d)：引擎產出換到�
 need_engine_ok,算式,"claim,year,case,ecase",0/1,1,診斷 (d)：只改引擎產出時，須放大的倍數是否不超過引擎高情境
 pure_tok_gw,算式,"chip,level,ecase",M tok/年/GW,1,診斷 (d)：1 GW 只服務單一等級一年的 token（不可達記 0）
 rev_pure_level,算式,"level,year,case,ecase",USD M/年,1,診斷 (d)：付費 token 全部是單一等級時的供給面營收
-rev_best_level,算式,"year,case,ecase",USD M/年,1,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是最賺的一級）
-need_mix_ok,算式,"claim,year,case,ecase",0/1,1,診斷 (d)：只改等級組合（即使全部是最賺的一級）能否達到年化營收說法
+rev_best_level,算式,"year,case,ecase",USD M/年,1,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是每 GW 營收最高的等級：本帳為二級 GPT-6.2 Sol）
+need_mix_ok,算式,"claim,year,case,ecase",0/1,1,診斷 (d)：只改等級組合（即使全部是每 GW 營收最高的等級）能否達到年化營收說法
 check_case_order,算式,year,0/1,1,檢查：合併端點方向正確（低 ≤ 中心 ≤ 高）
 api_tok_year_floor,算式,,M tok/年,0,對照：公司揭露的 API 每分鐘 150 億 token 換成年化（下限，只含 API）
 ratio_api_floor_to_paid,算式,"year,case,ecase",倍,0,診斷：API 年化下限 ÷ 本帳付費實際 token；API 屬付費的一部分，大於 1 表示本帳付費 token 偏低
@@ -106,5 +106,19 @@ ref_cost_share_rd_2025,算式,,比例,0,對照：2025 研發費用占比
 ref_plan_inference_share_2026,算式,,比例,0,對照：2026 計畫推論占全部算力費用
 contracted_no_physical_count,算式,year,筆,1,第 1 格旁註：已簽約、2026 年平均無實體的合約筆數（不進帳；不加總 GW，因口徑與上線年份不同）
 cmp_model_gw,算式,cmpgrp,GW,1,對照：現行個股模型 v0.6.7 的 2026 GW
-cmp_ledger_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 GW（Azure＝Fairwater 兩站＋Goodyear＋Osmium；Oracle＝Abilene；C
+cmp_ledger_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 GW（Azure＝Fairwater 兩站＋Goodyear＋Osmium；Oracle＝Abilene；CoreWeave＝各站；AWS、Cerebras 缺資料記 0；未追蹤舊機隊單列）
 cmp_diff_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 − 現行模型
+epoch_it_mw_pt,輸入,"site,asof",MW,0,Epoch 站點在 2026-09-30、2026-11-30 的 IT MW（階梯法，沒有內插）；Analogy，區間待補
+claim_asof,輸入,"claim,asof",0/1,0,年化營收說法對應的時點（Axios→9 月底、WSJ→11 月底）；Derived
+pue_if_facility,輸入,,x,0,1.9 GW 若是設施口徑時換回 IT 的 PUE（情境用）；Analogy 1.3（1.1–1.3）
+site_it_mw_pt,算式,"site,asof,case",MW,0,同時點對照（C1）：各站點 OpenAI 的 IT 電力在某一時點的值＝Epoch 時點 MW × OpenAI 占比 ×（Atlanta 的晶片拆分）；未追蹤舊機隊沿用 2026 年不變的假設
+gw_pt,算式,"chip,asof,case",GW,0,同時點對照：各晶片在該時點的 GW（IT）
+gw_total_pt,算式,"asof,case",GW,0,同時點對照：該時點的機隊合計 GW（IT）
+revenue_list_basis_pt,算式,"asof,year,case,ecase",USD M/年,0,同時點對照：用該時點的機隊算的牌價口徑供給面營收（年化；其他輸入與主帳相同）
+ratio_claim_pt,算式,"claim,asof,year,case,ecase",倍,0,同時點對照：年化營收說法 ÷ 該時點機隊的供給面（兩種說法 × 兩個時點都列）
+ratio_reported_to_list_sametime,算式,"claim,year,case,ecase",倍,0,同時點對照（C1）：年化營收說法 ÷ 同一時點機隊的供給面。兩邊基準：Axios（2026-09 DevDay 的時點年化值）對 2026-09-30 機隊；WSJ（2026-11 底的時點年化值）對 2026-11-30 機隊
+untracked_it_mw_fac,算式,case,MW,0,C3 情境：若 1.9 GW 是設施口徑，以 PUE 換成 IT 後的未追蹤舊機隊
+rev_h100,算式,"year,case,ecase",USD M/年,0,C3 情境：H100（本帳只有未追蹤舊機隊是 H100）的牌價口徑營收
+revenue_list_basis_fac,算式,"year,case,ecase",USD M/年,0,C3 情境：1.9 GW 若是設施口徑（PUE 1.3）時的供給面營收；只有未追蹤舊機隊這一列變小
+fac_rev_change,算式,"year,case,ecase",比例,0,C3 情境：供給面營收的變動比例
+list_rev_per_gw_fleet,算式,"year,case,ecase",USD M/GW/年,0,診斷 (b)：供給面牌價口徑營收 ÷ 全機隊 GW（與年化營收說法每 GW、計畫算力費用每 GW 同分母）

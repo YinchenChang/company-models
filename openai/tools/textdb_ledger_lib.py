@@ -1,4 +1,4 @@
-"""OpenAI 每 GW 產出帳 v0.2：讀文字資料庫、呼叫 Tokenomics 計算器、獨立重算、敏感度與「必須成立什麼」。
+"""OpenAI 每 GW 產出帳 v0.3：讀文字資料庫、呼叫 Tokenomics 計算器、獨立重算、敏感度與「必須成立什麼」。
 
 - 資料：openai/textdb/data/（dims、inputs/ledger.csv、inputs/ledger_fleet.csv、inputs/tokenomics_engine.csv、
   formulas/ledger.csv、results/ledger.csv、results/ledger_sens.csv）。
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEXTDB = os.path.join(os.path.dirname(HERE), "textdb")
 DATA = os.path.join(TEXTDB, "data")
 FIXED = ["name", "value", "unit", "tag", "low", "high", "source", "date", "note_zh"]
-INPUT_FILES = ["ledger.csv", "ledger_fleet.csv", "tokenomics_engine.csv"]
+INPUT_FILES = ["ledger.csv", "ledger_fleet.csv", "tokenomics_engine.csv", "ledger_asof.csv"]
 Y = "y2026"
 CASES = ["low", "base", "high"]
 
@@ -102,7 +102,7 @@ def get(table, name, **kw):
 
 
 # ------------------------------------------------------------------ 獨立重算（不用計算器）
-def independent(case="base", ecase="base", override=None):  # noqa: C901
+def independent(case="base", ecase="base", override=None, asof=None):  # noqa: C901
     """照六格直接重算一組（機隊情境 case, 引擎情境 ecase）。
     override：{(name, frozenset(dims)): value}，供敏感度與「必須成立什麼」試算；
     另可用 ("_scale_tok", K()) 把每 GW 產出整體乘一個倍數、("_scale_gw", K()) 把機隊 GW 整體乘一個倍數。"""
@@ -125,8 +125,12 @@ def independent(case="base", ecase="base", override=None):  # noqa: C901
     tracked = [s for s in sites if s != "untracked_legacy"]
     end25 = sum(v("epoch_it_mw_end2025", site=s) * v("openai_share", site=s, case=case) * split[s] for s in tracked)
     untracked = v("friar_gw_2025end") * 1000 - end25
-    site_mw = {s: (untracked if s == "untracked_legacy" else
-                   v("epoch_it_mw_avg", site=s, year=Y) * v("openai_share", site=s, case=case) * split[s]) for s in sites}
+    if asof is None:
+        site_mw = {s: (untracked if s == "untracked_legacy" else
+                       v("epoch_it_mw_avg", site=s, year=Y) * v("openai_share", site=s, case=case) * split[s]) for s in sites}
+    else:  # 同時點對照（v0.3）：Epoch 時點 MW；未追蹤舊機隊不變
+        site_mw = {s: (untracked if s == "untracked_legacy" else
+                       v("epoch_it_mw_pt", site=s, asof=asof) * v("openai_share", site=s, case=case) * split[s]) for s in sites}
     gscale = ov.get(("_scale_gw", K()), 1.0)
     gw = {c: gscale * sum(site_mw[s] * v("site_chip", site=s, chip=c) for s in sites) / 1000 for c in chips}
     gw_total = sum(gw.values())
@@ -206,6 +210,11 @@ def sensitivity_specs():
     for s in ("goodyear", "osmium"):
         for c, _ in D["chip"]:
             h100[("site_chip", K(site=s, chip=c))] = 1.0 if c == "H100" else 0.0
+    # 1.9 GW 若是設施口徑（v0.3，核對 C3）：low＝現行（當成 IT），high＝÷ PUE
+    fr = float(T["friar_gw_2025end"][K()]["value"])
+    pue = float(T["pue_if_facility"][K()]["value"])
+    out.append(("friar_facility", f"1.9 GW 若是設施口徑（÷ PUE {pue:g}；現行：當成 IT）", "Analogy",
+                {"low": {}, "high": {("friar_gw_2025end", K()): fr / pue}}))
     out.append(("goodyear_osmium_h100", "Goodyear、Osmium 若為 H100（現行：其他，缺產出模型）", "Derived",
                 {"low": {}, "high": h100}))
     return out
@@ -218,7 +227,7 @@ def sensitivity_rows():
         rows.append(("fleet_case", "機隊情境（OpenAI 站點占比）", "Assumed", e, independent(e, "base")))
     for e in CASES:
         rows.append(("eng_case", "引擎產出情境（Tokenomics 解碼效率與每層延遲）", "Derived", e, independent("base", e)))
-    for sid, lab, tg, sides in sensitivity_specs():
+    for sid, lab, tg, sides in sensitivity_specs():  # noqa: B007
         for side, ovr in sides.items():
             rows.append((sid, lab, tg, side, independent("base", "base", ovr)))
     return rows

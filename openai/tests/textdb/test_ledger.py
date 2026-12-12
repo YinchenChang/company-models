@@ -1,4 +1,4 @@
-"""OpenAI 每 GW 產出帳 v0.2 的檢查。
+"""OpenAI 每 GW 產出帳 v0.3 的檢查。
 
 1. 用途占比、等級占比相加為 1；每個站點恰好一種晶片（0／1）。
 2. Analogy／Assumed 都有區間；low＝high 的格 note 必須寫「區間待補」（缺口清單固定）。
@@ -83,9 +83,9 @@ def test_analogy_assumed_have_ranges_and_degenerate_ones_are_flagged():
             if lo == hi and r["name"] != "openai_share":
                 assert "區間待補" in r["note_zh"], (r["name"], r["dims"])
                 pending.append(r["name"])
-    # 缺口：Epoch 站點 MW（2026 平均、2025 年底，各 14 站）、參考任務長度（4 級 × 2）
-    assert sorted(set(pending)) == ["epoch_it_mw_avg", "epoch_it_mw_end2025", "ref_isl", "ref_osl"]
-    assert len(pending) == 14 * 2 + 8
+    # 缺口：Epoch 站點 MW（2026 平均、2025 年底、v0.3 兩個時點，各 14 站）、參考任務長度（4 級 × 2）
+    assert sorted(set(pending)) == ["epoch_it_mw_avg", "epoch_it_mw_end2025", "epoch_it_mw_pt", "ref_isl", "ref_osl"]
+    assert len(pending) == 14 * 4 + 8
 
 
 def test_every_input_tagged_only_placeholders_transitional():
@@ -246,10 +246,12 @@ def test_site_averages_reproducible_from_epoch_timelines():
                 (dt.date(2026, 5, 23), 412.0), (dt.date(2026, 9, 10), 618.0), (dt.date(2026, 11, 1), 824.0)]
         assert abs(sum(val(p, d) for d in days) / 365 - float(row["value"])) < 1e-3, site
         assert abs(val(p, dt.date(2025, 12, 31)) - float(T["epoch_it_mw_end2025"][K(site=site)]["value"])) < 1e-9
+        for asof, d in (("sep30", dt.date(2026, 9, 30)), ("nov30", dt.date(2026, 11, 30))):
+            assert abs(val(p, d) - float(T["epoch_it_mw_pt"][K(site=site, asof=asof)]["value"])) < 1e-9, (site, asof)
 
 
 def test_html_numbers_come_from_results_and_no_forbidden_words():
-    p = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.2.html")
+    p = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.3.html")
     txt = open(p, encoding="utf-8").read()
     R = L.results()
     rev = L.get(R, "revenue_list_basis", year=Y, case="base", ecase="base")
@@ -257,7 +259,57 @@ def test_html_numbers_come_from_results_and_no_forbidden_words():
     assert f"{L.get(R, 'gw_total', year=Y, case='base'):,.3f} GW" in txt
     for q in ("換算係數", "反推係數"):
         assert q not in txt
-    md = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.2.md")
+    md = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.3.md")
     if os.path.exists(md):
         t = open(md, encoding="utf-8").read()
         assert "換算係數" not in t and "反推係數" not in t
+        import re
+        plain = re.sub(r"`[^`]*`", "", t)
+        assert "京" not in plain
+        assert not re.findall(r"L[1-4]", plain), re.findall(r".{0,20}L[1-4].{0,10}", plain)[:5]
+    import re
+    body = re.sub(r"<code>.*?</code>", "", txt, flags=re.S)
+    body = re.sub(r"<[^>]+>", "", body)
+    assert "京" not in body
+    assert not re.findall(r"L[1-4]", body), re.findall(r".{0,20}L[1-4].{0,10}", body)[:5]
+    # v0.3 同時點對照與設施口徑情境的數字取自結果檔
+    for k in ("axios", "wsj"):
+        assert f"{L.get(R, 'ratio_reported_to_list_sametime', claim=k, year=Y, case='base', ecase='base'):.2f} 倍" in txt
+    for a in ("sep30", "nov30"):
+        assert f"{L.get(R, 'revenue_list_basis_pt', asof=a, year=Y, case='base', ecase='base') / 1000:,.1f} 十億美元" in txt
+        assert f"{L.get(R, 'gw_total_pt', asof=a, case='base'):,.3f} GW" in txt
+    assert f"{L.get(R, 'revenue_list_basis_fac', year=Y, case='base', ecase='base') / 1000:,.1f} 十億美元" in txt
+
+
+def test_same_time_comparison_v03():
+    """C1：同時點對照可由獨立重算重現；每個說法只配一個時點（Axios→9 月底、WSJ→11 月底）。"""
+    R = L.results()
+    T = L.inputs_table()
+    pair = {}
+    for k, r in T["claim_asof"].items():
+        if float(r["value"]) == 1:
+            pair.setdefault(dict(k)["claim"], []).append(dict(k)["asof"])
+    assert pair == {"axios": ["sep30"], "wsj": ["nov30"]}
+    for c in CS:
+        for ec in CS:
+            for a in ("sep30", "nov30"):
+                x = L.independent(c, ec, asof=a)
+                assert close(L.get(R, "revenue_list_basis_pt", asof=a, year=Y, case=c, ecase=ec), x["revenue"])
+            for k, (a,) in pair.items():
+                x = L.independent(c, ec, asof=a)
+                assert close(L.get(R, "ratio_reported_to_list_sametime", claim=k, year=Y, case=c, ecase=ec), x["ratio"][k])
+                # 時點機隊大於全年平均：同時點倍數較小（原做法高估缺口）
+                assert L.get(R, "ratio_reported_to_list_sametime", claim=k, year=Y, case=c, ecase=ec) < \
+                    L.get(R, "ratio_reported_to_list", claim=k, year=Y, case=c, ecase=ec)
+
+
+def test_facility_basis_scenario_v03():
+    """C3：1.9 GW 若是設施口徑，供給面＝把 friar 改成 1.9 ÷ PUE 的獨立重算。"""
+    R = L.results()
+    T = L.inputs_table()
+    fr = float(T["friar_gw_2025end"][K()]["value"])
+    pue = float(T["pue_if_facility"][K()]["value"])
+    for c in CS:
+        for ec in CS:
+            x = L.independent(c, ec, {("friar_gw_2025end", K()): fr / pue})
+            assert close(L.get(R, "revenue_list_basis_fac", year=Y, case=c, ecase=ec), x["revenue"])
