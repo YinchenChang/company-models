@@ -213,7 +213,7 @@ def build_html(calc_status):
 
     tags = {}
     for r in rows:
-        tags[r["tag"] or "（空白：佔位）"] = tags.get(r["tag"] or "（空白：佔位）", 0) + 1
+        tags[r["tag"]] = tags.get(r["tag"], 0) + 1
     H = [f"<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>OpenAI 每 GW 產出帳 v0.1（2026）</title><style>{CSS}</style></head><body>"]
     H.append("<h1>OpenAI 每 GW 產出帳 v0.1（2026 年）</h1>")
     H.append("<p><small>由下而上：每種晶片有多少 GW → 怎麼分配用途 → 理想、理論、實際產出 → 乘上各等級牌價。資料：<code>openai/textdb/data/</code>；"
@@ -381,7 +381,7 @@ def main():
     if a.build:
         try:
             m, _ = L.run_calculator(a.tk, write=True)
-            status += f"；警告 {len(m.warnings)} 則（佔位格與缺區間，見報告）"
+            status += f"（規格 v0.2，含 sum_over）；警告 {len(m.warnings)} 則（「待證據」佔位格與缺區間，見報告）"
         except RuntimeError as e:
             status = f"計算器不可用（{e}）；沿用既有結果表，並以獨立重算檢查"
     with open(a.out, "w", encoding="utf-8") as f:

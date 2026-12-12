@@ -31,10 +31,10 @@ price_out,,,L3,,,5,USD/Mtok,Verified,,,Tokenomics 6353c56 data/inputs/model_card
 price_in,,,L4,,,0.1,USD/Mtok,Verified,,,Tokenomics 6353c56 data/inputs/model_cards.csv 第 33 列（https://developers.openai.com/api/docs/models/gpt-6-luna.md；https://developers.openai.com/api/docs/pricing）,2026-12-10至2026-12-11,牌價（標準 API）；官方模型頁標準價 0.10／0.01／0.50；定價頁另有 0.05／0.25 一組，報告判斷為批次或 Flex 表（推導，待複核）
 price_cache_read,,,L4,,,0.01,USD/Mtok,Verified,,,Tokenomics 6353c56 data/inputs/model_cards.csv 第 34 列（https://developers.openai.com/api/docs/models/gpt-6-luna.md；https://developers.openai.com/api/docs/pricing）,2026-12-10至2026-12-11,牌價（標準 API）；官方模型頁標準價 0.10／0.01／0.50；定價頁另有 0.05／0.25 一組，報告判斷為批次或 Flex 表（推導，待複核）
 price_out,,,L4,,,0.5,USD/Mtok,Verified,,,Tokenomics 6353c56 data/inputs/model_cards.csv 第 35 列（https://developers.openai.com/api/docs/models/gpt-6-luna.md；https://developers.openai.com/api/docs/pricing）,2026-12-10至2026-12-11,牌價（標準 API）；官方模型頁標準價 0.10／0.01／0.50；定價頁另有 0.05／0.25 一組，報告判斷為批次或 Flex 表（推導，待複核）
-tok_gw_year,,,L1,other,,0,M tok/年,,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
-tok_gw_year,,,L2,other,,0,M tok/年,,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
-tok_gw_year,,,L3,other,,0,M tok/年,,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
-tok_gw_year,,,L4,other,,0,M tok/年,,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
+tok_gw_year,,,L1,other,,0,M tok/年,待證據,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
+tok_gw_year,,,L2,other,,0,M tok/年,待證據,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
+tok_gw_year,,,L3,other,,0,M tok/年,待證據,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
+tok_gw_year,,,L4,other,,0,M tok/年,待證據,,,無（證據檔沒有此類晶片的每 GW 產出）,2026-12-12,佔位，不是數值：缺產出模型；算式以 chip 為「其他」時直接輸出文字「缺產出模型」，此格不被讀取
 contracted_no_physical_gw,,y2026,,,,10,GW,Interested-party,,,company-models openai/docs/evidence/20261212_第0階段_P0-E/README.md 表二「已簽約 >10 GW；90 天內新增 >3 GW」（OpenAI 2026-04-29，F1）,2026-04-29,OpenAI 自述已簽約超過 10 GW（下限）；是簽約不是上線，已上線部分拆不出；不進產出帳。逐合約見 P0-E 表一（Oracle 4.5 GW、AMD 6 GW、Broadcom 10 GW、NVIDIA 意向書 10 GW、AWS Trainium 約 2 GW、Cerebras 750 MW 等，口徑不同不可相加）
 cost_inference_2025,,,,,,8.4,十億美元,Interested-party,,,company-models openai/docs/evidence/20261212_第0階段_P0-E/README.md 表三：2025 推論合計（付費 45 億＋免費 39 億）,2026-12-12,對照輸入，不回頭當產出帳輸入。Interested-party：外流文件；出處互相衝突（The Information 2026-02 對 Sacra 估計）；等級 3
 cost_inference_paid_2025,,,,,,4.5,十億美元,Interested-party,,,company-models openai/docs/evidence/20261212_第0階段_P0-E/README.md 表三：2025 付費推論,2026-12-12,對照輸入，不回頭當產出帳輸入。

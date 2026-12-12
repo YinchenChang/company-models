@@ -1,2 +1,2 @@
 module,bridges,inputs
-ledger,tokenomics,ledger_fleet.csv
+ledger,tokenomics,ledger_fleet

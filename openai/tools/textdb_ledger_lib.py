@@ -2,17 +2,14 @@
 
 - 資料：openai/textdb/data/（dims、inputs/ledger.csv、inputs/ledger_fleet.csv、inputs/_bridge_tokenomics.csv、
   formulas/ledger.csv、results/ledger.csv）。
-- 計算器：Tokenomics 的 calc/（以 TOKENOMICS_DIR 或 --tk 指定的唯讀 clone 當函式庫；不複製、不修改）。
-  計算器 v0.1 只讀 inputs/<模組>.csv 與 _bridge_*.csv，所以本檔先把 ledger.csv 與 ledger_fleet.csv
-  合成到暫存目錄再計算（v0.2 的 data/modules.csv 已登記 ledger_fleet.csv，合併後可直接讀）。
+- 計算器：Tokenomics 的 calc/（規格 v0.2；以 TOKENOMICS_DIR 或 --tk 指定的唯讀 clone 當函式庫；不複製、不修改）。
+  textdb/data/modules.csv 登記本模組讀 _bridge_tokenomics.csv 與額外輸入檔 ledger_fleet.csv。
 - 獨立重算：independent() 不用計算器，直接用 Python 照工作單六格重算，供測試比對與 HTML 的區間端點試算。
   這裡不寫任何參數數字；所有數值都從輸入表讀。
 """
 import csv
 import os
-import shutil
 import sys
-import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEXTDB = os.path.join(os.path.dirname(HERE), "textdb")
@@ -60,32 +57,6 @@ def tokenomics_dir(explicit=None):
     return None
 
 
-def merged_root():
-    """把 ledger.csv 與 ledger_fleet.csv 合成一個 inputs/ledger.csv（欄位取聯集）放在暫存目錄。"""
-    tmp = tempfile.mkdtemp(prefix="ledger_calc_")
-    os.makedirs(os.path.join(tmp, "data", "inputs"))
-    os.makedirs(os.path.join(tmp, "data", "formulas"))
-    os.makedirs(os.path.join(tmp, "data", "results"))
-    shutil.copy(os.path.join(DATA, "dims.csv"), os.path.join(tmp, "data", "dims.csv"))
-    shutil.copy(os.path.join(DATA, "formulas", "ledger.csv"), os.path.join(tmp, "data", "formulas", "ledger.csv"))
-    shutil.copy(os.path.join(DATA, "inputs", "_bridge_tokenomics.csv"),
-                os.path.join(tmp, "data", "inputs", "_bridge_tokenomics.csv"))
-    rows, cols = [], list(FIXED)
-    for fn in ("ledger.csv", "ledger_fleet.csv"):
-        with open(os.path.join(DATA, "inputs", fn), newline="", encoding="utf-8") as f:
-            rd = csv.DictReader(f)
-            for c in rd.fieldnames:
-                if c not in cols:
-                    cols.append(c)
-            rows += list(rd)
-    with open(os.path.join(tmp, "data", "inputs", "ledger.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
-        w.writeheader()
-        for r in rows:
-            w.writerow({c: r.get(c, "") for c in cols})
-    return tmp
-
-
 def run_calculator(tk=None, write=False):
     """以 Tokenomics 計算器計算；write=True 時寫 openai/textdb/data/results/ledger.csv。回傳 (model, 結果檔路徑)。"""
     tk = tokenomics_dir(tk)
@@ -94,17 +65,12 @@ def run_calculator(tk=None, write=False):
     if tk not in sys.path:
         sys.path.insert(0, tk)
     from calc.model import load  # noqa: E402
-    root = merged_root()
-    try:
-        m = load("ledger", root)
-        m.compute()
-        path = None
-        if write:
-            path = os.path.join(DATA, "results", "ledger.csv")
-            m.write_results(path)
-        return m, path
-    finally:
-        shutil.rmtree(root, ignore_errors=True)
+    m = load("ledger", TEXTDB)
+    m.compute()
+    path = None
+    if write:
+        path = m.write_results()
+    return m, path
 
 
 def results():

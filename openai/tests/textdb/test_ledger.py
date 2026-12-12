@@ -22,7 +22,7 @@ import textdb_ledger_lib as L  # noqa: E402
 Y = "y2026"
 CASES = ["low", "base", "high"]
 RANGE_PENDING = {"task_isl", "task_osl"}
-PLACEHOLDER = {"tok_gw_year"}  # chip=other 的佔位格（tag 空白）
+PLACEHOLDER = {"tok_gw_year"}  # chip=other 的佔位格（tag 為過渡值「待證據」）
 
 
 def close(a, b, rel=1e-9):
@@ -68,7 +68,8 @@ def test_analogy_assumed_have_ranges():
 
 def test_every_input_tagged_except_placeholders():
     for r in L.input_rows():
-        if not r["tag"]:
+        assert r["tag"], r
+        if r["tag"] == "待證據":
             assert r["name"] in PLACEHOLDER and r["dims"].get("chip") == "other", r
 
 
@@ -127,9 +128,9 @@ def test_calculator_reproduces_results():
         stored = list(csv.reader(f))
     assert stored[0] == header
     assert stored[1:] == [[str(x) for x in r] for r in rows]
-    # 警告只能是固定的兩類：佔位格 tag 空白（4）、參考任務長度缺區間（8）
+    # 警告只能是固定的兩類：佔位格標「待證據」（4）、參考任務長度缺區間（8）
     assert len(m.warnings) == 12, m.warnings
-    assert all(("tok_gw_year tag 空白" in w) or ("task_isl" in w) or ("task_osl" in w) for w in m.warnings)
+    assert all(("tok_gw_year tag 為過渡值" in w) or ("task_isl" in w) or ("task_osl" in w) for w in m.warnings)
 
 
 def test_site_averages_reproducible_from_epoch_timelines():
