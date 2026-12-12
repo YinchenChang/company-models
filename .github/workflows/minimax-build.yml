@@ -21,10 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: 安裝 LibreOffice Calc 與 openpyxl
+      - name: 安裝 openpyxl
         run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends libreoffice-calc-nogui
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
           pip install openpyxl
       - name: 全流程建置（Excel → 重算 → 敏感度 → HTML）與驗收（HTML 對 Excel、無外部引用、錯誤值 0、Checks 合計 0、快照一致）
         run: |

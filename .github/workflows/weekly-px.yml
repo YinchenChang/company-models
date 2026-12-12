@@ -68,7 +68,9 @@ jobs:
       - name: 安裝
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - name: 快照重跑（分片 ${{ matrix.shard }}/8）
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 snap ${{ matrix.shard }}/8 | tee /tmp/snap.txt
@@ -102,7 +104,9 @@ jobs:
       - name: 安裝
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc
+          sudo apt-get install -y --no-install-recommends python3-openpyxl python3-numpy
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - name: 模型重建
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 build | tee /tmp/wpx_run.txt
