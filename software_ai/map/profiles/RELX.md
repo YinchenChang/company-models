@@ -95,3 +95,4 @@ asof: 2026-12-07
 1. 本專案：`software_ai/relx/data/research_relx.md`；`data/facts_relx.csv`；`README.md`；`software_ai/map/dist/data.json`
 2. 外部管理層與股東資料：官網抓取失敗，本檔不列連結。
 3. [RELX 買回公告（SEC 6-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/929869/000092986926000084/relx-ex99d1.htm)（2026-12-04）
+4. [RELX sets £250m buyback for early 2027（AskTraders）](https://www.asktraders.com/analysis/relx-sets-250m-buyback-for-early-2027-shares-climb/)（2026-12-04）
