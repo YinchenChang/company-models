@@ -878,23 +878,30 @@ def binop(op, a, b):
     if isinstance(y, Err):
         return y
     try:
-        if op == "+":
-            r = approx_add(x, y)
-            return DateNum(r) if isinstance(x, DateNum) != isinstance(y, DateNum) else r
-        if op == "-":
-            r = approx_add(x, -y)
-            return DateNum(r) if isinstance(x, DateNum) and not isinstance(y, DateNum) else r
-        if op == "*":
-            return x * y
-        if op == "/":
-            return E_DIV if y == 0 else x / y
-        if op == "^":
-            if x == 0 and y < 0:
-                return E_DIV
-            r = x ** y
-            return E_NUM if isinstance(r, complex) else r
+        r = _arith(op, x, y)
     except (OverflowError, ZeroDivisionError, ValueError):
         return E_NUM
+    if isinstance(r, float) and (r != r or r in (float("inf"), float("-inf"))):
+        return E_NUM      # 溢位成無限大或非數字：與試算表相同，當場變成 #NUM!，相依格會跟著是錯誤值
+    return r
+
+
+def _arith(op, x, y):
+    if op == "+":
+        r = approx_add(x, y)
+        return DateNum(r) if isinstance(x, DateNum) != isinstance(y, DateNum) else r
+    if op == "-":
+        r = approx_add(x, -y)
+        return DateNum(r) if isinstance(x, DateNum) and not isinstance(y, DateNum) else r
+    if op == "*":
+        return x * y
+    if op == "/":
+        return E_DIV if y == 0 else x / y
+    if op == "^":
+        if x == 0 and y < 0:
+            return E_DIV
+        r = x ** y
+        return E_NUM if isinstance(r, complex) else r
     raise Unsupported(op)
 
 

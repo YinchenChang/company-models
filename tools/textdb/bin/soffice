@@ -8,7 +8,6 @@
 另一種既有用法（minimax/scripts/recalc.py、tools/tokenomics/import_tokenomics.py）是用 Basic 巨集網址在原檔重算存檔：
     soffice … vnd.sun.star.script:…RecalculateAndSave… file:///路徑/檔.xlsx
 替身遇到這種呼叫就把該檔由程式重算並原地覆寫。
-其餘沒有 --convert-to 的呼叫（例如預熱設定檔的 --terminate_after_init）直接成功結束。
 只支援轉成 xlsx 與 RecalculateAndSave 巨集；帶了檔案的其他用法報錯。沒有帶檔案的呼叫（--version、--terminate_after_init 之類）直接成功。未實作的函式（EOMONTH、TODAY 等）由 engine 報錯，不會算出值。
 """
 import os
