@@ -17,27 +17,27 @@ level_mix,,L1,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同
 level_mix,,L2,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
 level_mix,,L3,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
 level_mix,,L4,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
-price_in,,L1,,,,,8,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L1,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L1,,,,,40,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L2,,,,,4,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L2,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L2,,,,,20,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L3,,,,,2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L3,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L3,,,,,10,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L4,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L4,,,,,0.01,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L4,,,,,0.5,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-ref_isl,,L1,,,,,32768,tok,Assumed,32768,32768,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Astra]（v22.6 活頁簿 Serving!E23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L1,,,,,4096,tok,Assumed,4096,4096,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Astra]（v22.6 活頁簿 Serving!E24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L2,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Sol]（v22.6 活頁簿 Serving!D23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L2,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Sol]（v22.6 活頁簿 Serving!D24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L3,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Terra]（v22.6 活頁簿 Serving!F23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L3,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Terra]（v22.6 活頁簿 Serving!F24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L4,,,,,8192,tok,Assumed,8192,8192,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Luna]（v22.6 活頁簿 Serving!C23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L4,,,,,1024,tok,Assumed,1024,1024,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Luna]（v22.6 活頁簿 Serving!C24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-cache_hit,,,,,,,0.55,比例,Assumed,0.3,0.75,Tokenomics @ 5a98820 data/inputs/perf.csv cache_hit（v22.6 活頁簿 Cap_In!C13）,2026-12-12,快取命中率；low／high 取自 Cap_In!D13、E13
+price_in,,L1,,,,,8,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L1,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L1,,,,,40,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L2,,,,,4,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L2,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L2,,,,,20,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L3,,,,,2,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L3,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L3,,,,,10,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L4,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L4,,,,,0.01,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L4,,,,,0.5,USD/Mtok,Verified,,,Tokenomics @ d959427 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+ref_isl,,L1,,,,,32768,tok,Assumed,32768,32768,Tokenomics @ d959427 data/inputs/perf.csv isl[tier=Astra]（v22.6 活頁簿 Serving!E23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L1,,,,,4096,tok,Assumed,4096,4096,Tokenomics @ d959427 data/inputs/perf.csv osl[tier=Astra]（v22.6 活頁簿 Serving!E24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L2,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ d959427 data/inputs/perf.csv isl[tier=Sol]（v22.6 活頁簿 Serving!D23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L2,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ d959427 data/inputs/perf.csv osl[tier=Sol]（v22.6 活頁簿 Serving!D24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L3,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ d959427 data/inputs/perf.csv isl[tier=Terra]（v22.6 活頁簿 Serving!F23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L3,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ d959427 data/inputs/perf.csv osl[tier=Terra]（v22.6 活頁簿 Serving!F24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L4,,,,,8192,tok,Assumed,8192,8192,Tokenomics @ d959427 data/inputs/perf.csv isl[tier=Luna]（v22.6 活頁簿 Serving!C23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L4,,,,,1024,tok,Assumed,1024,1024,Tokenomics @ d959427 data/inputs/perf.csv osl[tier=Luna]（v22.6 活頁簿 Serving!C24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+cache_hit,,,,,,,0.55,比例,Assumed,0.3,0.75,Tokenomics @ d959427 data/inputs/perf.csv cache_hit（v22.6 活頁簿 Cap_In!C13）,2026-12-12,快取命中率；low／high 取自 Cap_In!D13、E13
 tok_gw_year,Trn23,L1,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
 tok_gw_year,Trn23,L1,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
 tok_gw_year,Trn23,L1,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
@@ -66,18 +66,18 @@ tok_ok,H100,L1,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
 tok_ok,H100,L2,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
 tok_ok,H100,L3,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
 tok_ok,H100,L4,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
-tok_ok,TPUv7,L1,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,TPUv7,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,TPUv7,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,TPUv7,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn2,L1,,,,,0,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,Tokenomics perf_nonnv：Trainium2 的 Astra（L1）在中心與 low 情境為「TTFT 不可達」
-tok_ok,Trn2,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn2,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn2,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn3,L1,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn3,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn3,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
-tok_ok,Trn3,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L1,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L2,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L3,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L4,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L1,,,,,0,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,Tokenomics perf_nonnv：Trainium2 的 Astra（L1）在中心與 low 情境為「TTFT 不可達」
+tok_ok,Trn2,L2,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L3,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L4,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L1,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L2,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L3,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L4,,,,,1,0/1,Derived,,,Tokenomics @ d959427 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
 tok_ok,Trn23,L1,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
 tok_ok,Trn23,L2,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
 tok_ok,Trn23,L3,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
