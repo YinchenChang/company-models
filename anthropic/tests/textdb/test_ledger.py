@@ -1,4 +1,4 @@
-"""每 GW 產出帳 v0.1 的檢查（anthropic/textdb）。
+"""每 GW 產出帳 v0.2 的檢查（anthropic/textdb）。
 
 - 用途占比相加為 1；Analogy／Assumed 都有區間。
 - 計算器可用時：以 Tokenomics `calc/` 重算，結果表逐格相同、--strict 無警告。
@@ -16,7 +16,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "..", "textdb"))
 DATA = os.path.join(ROOT, "data")
-INPUT_FILES = ["ledger.csv", "ledger_fleet.csv", "_bridge_tokenomics.csv"]
+INPUT_FILES = ["ledger.csv", "ledger_fleet.csv", "tokenomics_engine.csv"]
 FIXED = {"name", "value", "unit", "tag", "low", "high", "source", "date", "note_zh",
          "source2", "label_zh", "tag_note"}
 REL = 1e-9
@@ -111,7 +111,7 @@ def test_each_site_one_chip():
 
 
 def test_no_reverse_terms_in_html():
-    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.1.html")
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.2.html")
     if not os.path.exists(path):
         pytest.skip("HTML 尚未產生")
     text = open(path, encoding="utf-8").read()
@@ -139,35 +139,49 @@ def recompute():
                      + (1 - sin) * inp["price_out"][k(level=lv)])
     out["price_blend"] = price
     mix = {lv: inp["level_mix"][k(level=lv)] for lv in dm["level"]}
+
+    def per_gw(chip, ec):
+        """{level: M tok/年/GW}；不可達的等級不出現"""
+        if chip == "Trn23":
+            s = inp["amzn_trn3_share"][k(ecase=ec)]
+            t2, t3 = per_gw("Trn2", ec), per_gw("Trn3", ec)
+            return {lv: (1 - s) * t2.get(lv, 0.0) + s * t3[lv] for lv in dm["level"]}
+        if inp["has_output_model"][k(chip=chip)] <= 0:
+            return None
+        ok = [lv for lv in dm["level"] if inp["tok_ok"][k(chip=chip, level=lv)] > 0]
+        tot = sum(mix[lv] for lv in ok)
+        share = {lv: mix[lv] / tot for lv in ok}
+        T = 1 / sum(share[lv] / inp["tok_gw_year"][k(chip=chip, level=lv, ecase=ec)] for lv in ok)
+        return {lv: T * share[lv] for lv in ok}
+
     for case in dm["case"]:
-        gw = {}
-        for c in dm["chip"]:
-            gw[c] = sum(inp["site_it_mw"][k(site=s, year=yr, case=case)] * inp["site_chip"][k(site=s, chip=c)]
-                        for s in dm["site"]) / 1000
-        total = sum(gw.values())
-        modeled = sum(gw[c] for c in dm["chip"] if inp["has_output_model"][k(chip=c)] > 0)
-        ideal_serve = ideal_paid = rev = 0.0
-        for c in dm["chip"]:
-            if inp["has_output_model"][k(chip=c)] <= 0:
-                continue
-            per_gw = 1 / sum(mix[lv] / inp["tok_gw_year"][k(chip=c, level=lv)] for lv in dm["level"])
-            for lv in dm["level"]:
-                ideal_serve += gw[c] * serve * per_gw * mix[lv]
-                tok_paid = gw[c] * paid * per_gw * mix[lv]
-                ideal_paid += tok_paid
-                rev += tok_paid * (1 - h) * a * price[lv] / 1e6
-        frac = one("period_months") / 12
-        out[case] = {
-            "gw_total": total, "gw_modeled": modeled,
-            "ideal_tok_serve_total": ideal_serve, "ideal_tok_paid_total": ideal_paid,
-            "theory_tok_paid_total": ideal_paid * (1 - h),
-            "actual_tok_paid_total": ideal_paid * (1 - h) * a,
-            "actual_tok_serve_total": ideal_serve * (1 - h) * a,
-            "revenue_list_basis": rev,
-            "ratio_reported_to_list": one("revenue_9m") / (rev * frac),
-            "revenue_per_gw_year": one("revenue_9m") / (total * frac),
-            "compute_exp_per_gw_year": one("compute_infra_exp_9m") / (total * frac),
-        }
+        for ec in dm["ecase"]:
+            gw = {}
+            for c in dm["chip"]:
+                gw[c] = sum(inp["site_it_mw"][k(site=s, year=yr, case=case)] * inp["site_chip"][k(site=s, chip=c)]
+                            for s in dm["site"]) / 1000
+            total = sum(gw.values())
+            ideal_serve = ideal_paid = rev = 0.0
+            for c in dm["chip"]:
+                t = per_gw(c, ec)
+                if t is None:
+                    continue
+                for lv, x in t.items():
+                    ideal_serve += gw[c] * serve * x
+                    ideal_paid += gw[c] * paid * x
+                    rev += gw[c] * paid * x * (1 - h) * a * price[lv] / 1e6
+            frac = one("period_months") / 12
+            out[(case, ec)] = {
+                "ideal_tok_serve_total": ideal_serve, "ideal_tok_paid_total": ideal_paid,
+                "theory_tok_paid_total": ideal_paid * (1 - h),
+                "actual_tok_paid_total": ideal_paid * (1 - h) * a,
+                "actual_tok_serve_total": ideal_serve * (1 - h) * a,
+                "revenue_list_basis": rev,
+                "ratio_reported_to_list": one("revenue_9m") / (rev * frac),
+            }
+            out[case] = {"gw_total": total,
+                         "revenue_per_gw_year": one("revenue_9m") / (total * frac),
+                         "compute_exp_per_gw_year": one("compute_infra_exp_9m") / (total * frac)}
     return out
 
 
@@ -177,18 +191,35 @@ def test_independent_recompute_matches_results():
     for lv, v in ind["price_blend"].items():
         if not close(res["price_blend"][k(level=lv)], v):
             bad.append(f"price_blend[{lv}]")
-    for case in ("low", "base", "high"):
-        for name, v in ind[case].items():
-            got = res[name][k(year="y2026", case=case)]
+    for key, vals in ind.items():
+        if key == "price_blend":
+            continue
+        for name, v in vals.items():
+            sel = dict(year="y2026", case=key) if isinstance(key, str) else dict(year="y2026", case=key[0], ecase=key[1])
+            got = res[name][frozenset(sel.items())]
             if not close(got, v):
-                bad.append(f"{name}[{case}]：結果表 {got!r}，獨立重算 {v!r}")
+                bad.append(f"{name}{key}：結果表 {got!r}，獨立重算 {v!r}")
     assert not bad, "\n".join(bad)
 
 
-def test_missing_output_model_marked():
+def test_missing_output_marked():
     res = results()
-    for chip in ("Trn2", "Other"):
-        assert res["mix_tok_gw_year"][k(chip=chip)] == "缺產出模型"
+    for ec in ("low", "base", "high"):
+        assert res["mix_tok_gw_year"][k(chip="Other", ecase=ec)] == "缺產出模型"
+        assert res["tok_gw_lvl"][k(chip="Trn2", level="L1", ecase=ec)] == "TTFT 不可達"
+
+
+def test_case_endpoints_direction():
+    """機隊情境、引擎情境各自與合併端點：低 ≤ 中心 ≤ 高。"""
+    res = results()
+    for name in ("ideal_tok_paid_total", "actual_tok_paid_total", "revenue_list_basis"):
+        v = lambda c, e: res[name][k(year="y2026", case=c, ecase=e)]
+        assert v("low", "low") <= v("base", "base") <= v("high", "high"), name
+        assert v("low", "base") <= v("base", "base") <= v("high", "base"), name
+        assert v("base", "low") <= v("base", "base") <= v("base", "high"), name
+    g = lambda c: res["gw_total"][k(year="y2026", case=c)]
+    assert g("low") <= g("base") <= g("high")
+    assert res["check_case_order"][k(year="y2026")] == 1.0
 
 
 # ------------------------------------------------------------------ 計算器
@@ -209,3 +240,83 @@ def test_calculator_reproduces_results_table():
         on_disk = list(csv.reader(f))
     assert on_disk[0] == header
     assert on_disk[1:] == [[str(x) for x in r] for r in rows]
+
+
+# ------------------------------------------------------------------ v0.2：引擎值、名稱、HTML
+def _tk_dir():
+    tk = os.environ.get("TOKENOMICS_DIR")
+    if not tk or not os.path.isdir(os.path.join(tk, "data", "results")):
+        pytest.skip("沒有 TOKENOMICS_DIR")
+    return tk
+
+
+def test_engine_values_equal_tokenomics_results():
+    """tokenomics_engine.csv 每列的值等於它 source 所寫的 Tokenomics 結果檔那一格（佔位 0 除外）。"""
+    tk = _tk_dir()
+    cache = {}
+    bad = []
+    for i, r in enumerate(read(os.path.join(DATA, "inputs", "tokenomics_engine.csv")), 2):
+        src = r["source"]
+        parts = src.split()
+        fn = parts[3].split("/")[-1]
+        if fn not in cache:
+            cache[fn] = read(os.path.join(tk, "data", "results", fn))
+        rest = " ".join(parts[4:])
+        case = None
+        if rest.startswith("case="):
+            case, rest = rest.split(" ", 1)
+            case = case.split("=")[1]
+        name, sel = rest.split("[", 1)
+        sel = dict(x.split("=") for x in sel.rstrip("]").split(","))
+        hit = [x for x in cache[fn] if x["name"] == name and all(x.get(kk) == vv for kk, vv in sel.items())
+               and (case is None or x["case"] == case)]
+        assert len(hit) == 1, (i, src)
+        want = hit[0]["value"]
+        try:
+            ok = close(float(want), float(r["value"]))
+        except ValueError:  # 引擎為文字（不可達）：本帳必須是佔位 0
+            ok = float(r["value"]) == 0 and "佔位" in r["note_zh"]
+        if not ok:
+            bad.append(f"tokenomics_engine.csv:{i} {r['value']} vs {want}")
+    assert not bad, "\n".join(bad)
+
+
+def test_names_list_matches_module():
+    """data/ledger_names.csv（兩家共用名稱清單）與本模組的輸入、算式名稱一一對應。"""
+    listed = {r["name"]: r for r in read(os.path.join(DATA, "ledger_names.csv"))}
+    have = set(inputs()) | {r["name"] for r in read(os.path.join(DATA, "formulas", "ledger.csv"))}
+    assert set(listed) == have, (sorted(set(listed) - have), sorted(have - set(listed)))
+    for need in ("h_peak_reserve", "a_load_ratio", "level_mix", "tok_share_fresh", "tok_share_cached",
+                 "tok_share_out", "site_it_mw", "site_chip", "fleet_it_mw"):
+        assert listed[need]["shared"] == "1", need
+
+
+def test_shared_names_exist_in_other_company():
+    """另一家（openai/textdb）存在時，清單中 shared＝1 的名稱都要在那邊出現。"""
+    other = os.path.normpath(os.path.join(ROOT, "..", "..", "openai", "textdb", "data"))
+    if not os.path.isdir(other):
+        pytest.skip("openai/textdb 不在本分支")
+    names = set()
+    for sub in ("inputs", "formulas"):
+        for fn in os.listdir(os.path.join(other, sub)):
+            if fn.endswith(".csv"):
+                names |= {r["name"] for r in read(os.path.join(other, sub, fn))}
+    shared = [r["name"] for r in read(os.path.join(DATA, "ledger_names.csv")) if r["shared"] == "1"]
+    miss = [n for n in shared if n not in names]
+    assert not miss, miss
+
+
+def test_html_numbers_equal_results():
+    """HTML 總表每個數字（data-name／data-key／data-v）等於結果表。"""
+    import re
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.2.html")
+    if not os.path.exists(path):
+        pytest.skip("HTML 尚未產生")
+    text = open(path, encoding="utf-8").read()
+    res = results()
+    cells = re.findall(r'data-name="([a-z0-9_]+)" data-key="([^"]*)" data-v="([^"]*)"', text)
+    assert len(cells) >= 30
+    for name, key, v in cells:
+        sel = frozenset(tuple(x.split("=")) for x in key.split(";") if x)
+        got = res[name][sel]
+        assert (close(got, float(v)) if isinstance(got, float) else got == v), (name, key, got, v)
