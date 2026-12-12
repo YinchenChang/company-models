@@ -1,0 +1,57 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+srv_25,0.57,%,Interested-party,,,https://wantrich.chinatimes.com/news/20260521900232-420101：2025 年伺服器 57%、PC 27%、VGA 14%、其他 2%（公司，股東會）,,2025 年伺服器 ÷ 營收,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：2025 年伺服器 57%、筆電與桌機 27%、電競筆電顯卡主機板 14%、其他 2%,source;source2
+nb_25,0.27,%,Interested-party,,,同上（公司 PC 27%）,,2025 年筆電與桌機 ÷ 營收,同上（凱基 27%）,
+lc_25,0.34,%,Interested-party,0.3,0.38,凱基 2026-08-07（網址見 Sources）：2025 年液冷占營收 34%,,2025 年液冷 ÷ 營收,第二來源：未找到,
+srv_26,0.74,%,Interested-party,0.72,0.76,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：2026F 伺服器 74%（2Q26 78%）,,2026 年伺服器 ÷ 營收,公司：2026 年伺服器營收年增 110–120%（凱基轉述）→ 2025 年 57% × 2.15 ÷ 營收年增約 64% ≈ 75%（Derived）,source
+nb_26,0.15,%,Interested-party,0.13,0.17,凱基 2026-08-07（網址見 Sources）：2026F 筆電與桌機 15%（2Q26 17%）,,2026 年筆電與桌機 ÷ 營收,第二來源：未找到,
+lc_26,0.6,%,Interested-party,0.55,0.63,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：1H26 液冷 55%、2026F 60%,,2026 年液冷 ÷ 營收,公司：2026 年液冷營收年增 190–200%（凱基轉述）→ 2025 年 34% × 2.95 ÷ 1.64 ≈ 61%（Derived）,source
+d_lc,0.05,pt,Assumed,0.02,0.08,毛利率 FY2025 27.4% → 1H26 29.0%，同期液冷占比 34% → 55%（隱含差距約 7–8pt，含泰國廠試產成本等其他因素）,,液冷毛利率高於其他營收的幅度,產品別毛利率：未找到,
+q3_rev,9.786929,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業收入 9,786,929 千元",,3Q26 營收（財報單季）,https://histock.tw/stock/financial.aspx?no=3324：7–9 月月營收合計 97.91 億元（7 月 37.65、8 月 31.41、9 月 28.84；與財報差 0.04 億）,source;source2
+q3_gp,2.51032,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業毛利 2,510,320 千元（25.65%）",,3Q26 營業毛利（財報單季）,1H26 29.03%（財報）,source
+q3_oi,1.36197,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業費用 1,148,350；營業利益 1,361,970 千元（13.92%）",,3Q26 營業利益（財報單季）,—,source
+q3_pbt,1.346348,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業外 −15,622；稅前淨利 1,346,348 千元",,3Q26 稅前淨利（財報單季）,"所得稅 257,212、本期淨利 1,089,136、非控制權益淨利 8,977 千元",source
+q3_ni,1.080159,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：母公司業主淨利 1,080,159 千元；基本 EPS 11.59、稀釋 11.07（可轉債）",,3Q26 歸屬母公司淨利（財報單季）,—,source
+ytd_rev,27.038707,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業收入 27,038,707 千元",,1–3Q26 營收（財報累計）,https://finance.technews.tw/2026/10/08/auras-3324-202609-financial-report/：前 9 月月營收 270.40 億元,source;source2
+ytd_gp,7.519314,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業毛利 7,519,314 千元（27.81%）",,1–3Q26 營業毛利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季（同 1Q26＋2Q26 季報）,source
+ytd_oi,4.271893,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業利益 4,271,893 千元",,1–3Q26 營業利益（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_pbt,4.233587,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月稅前淨利 4,233,587 千元",,1–3Q26 稅前淨利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_ni,3.21312,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月母公司業主淨利 3,213,120 千元",,1–3Q26 歸屬母公司淨利（財報累計）,1H26＝累計 − 3Q26＝21.33 億（同 1H26 財報）,source
+ytd_eps,34.59,NT$,Verified,,,公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月基本每股盈餘 34.59 元（稀釋 33.03）,,1–3Q26 基本 EPS（財報累計）,3Q26 基本 EPS 11.59,source
+q4g,0.14,%,Interested-party,0.08,0.18,https://money.udn.com/money/story/5607/9764013：花旗估 3Q 季增 17%、4Q 季增 16%（Vera Rubin 出貨、ASIC 液冷量產）；v0.2.6 不改,,4Q26 營收季增（對 3Q26 財報營收）,https://finance.technews.tw/2026/11/06/auras-3324-202610-financial-report/：10 月營收 33.72 億元（× 3＝101.2 億，約季增 3.4%；Q 頁檢查列）；https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：4Q26 114.98 億元,source;source2
+q_gm,0.29,%,Interested-party,0.28,0.3,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：3Q26 毛利率 29.0%（3Q26 實績 25.65%，公開資訊觀測站）；v0.2.6 不改 4Q 假設（只滾實績）,,4Q26 毛利率,2Q26 28.4%、1Q26 29.7%（公司）；花旗：3Q、4Q 毛利率回升（經濟日報 2026-09-19）,source
+q_opx,0.11,%,Interested-party,0.1,0.122,"https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf：3Q26 營業費用率 11.0%（3Q26 實績 11.73%：1,148,350 ÷ 9,786,929 千元）",,4Q26 營業費用 ÷ 營收,1Q26 11.9%、2Q26 12.4%（公司；毛利 − 營業利益）,source
+q_nop,0.0,NT$B,Derived,-0.15,0.15,1Q26 +0.05、2Q26 −0.07、3Q26 −0.02（財報）,,4Q26 業外收益,https://www.wantgoo.com/stock/3324/financial-statements/income-statement,source2
+q_nir,0.74,%,Derived,0.72,0.76,1Q26 0.741；2Q26 0.736；3Q26 10.80 ÷ 13.46＝0.802（財報；非控制權益淨利 0.09 億）；1–3Q26 0.759；v0.2.6 不改,,4Q26 歸屬母公司淨利 ÷ 稅前,含稅率約 19–21% 與非控制權益,
+sh_9m,=ytd_ni/ytd_eps,十億股,Derived,,,1–3Q26 淨利 32.13 億 ÷ 基本 EPS 34.59（公開資訊觀測站）,,1–3Q26 加權股數（十億股）,1H26＝21.33 ÷ 23.02；3Q26＝10.80 ÷ 11.59（Q 頁）,
+q_sh,=(93.0768+0.584566-0)/1000,十億股,Derived,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（千元；https://mops.twse.com.tw/mops/#/web/t164sb03 ，companyId 3324、115 年第 3 季；2026-11-15 讀取）：普通股股本 930,768 千元 ÷ 面額 10＝93.08 百萬股＋預收股款約當 0.585 百萬股（可轉債轉換等）− 庫藏股 0（9-30 庫藏股為 0（MOPS；114 年底 75 萬股，處分方式未查證））＝93.66 百萬股",,4Q26 與評價用股數（十億股；2026-09-30 流通股數，基本）,"v0.2.5 為 HiStock 已發行 93,076,837 股；未計可轉債潛在稀釋（雙鴻五、六、七；見 README）",source
+phi,0.65,x,Derived,0.5,0.85,FY2026 錨點實測（Q 頁 B26）,,營業費用成長對營收成長的彈性,FY2025 營業費用年增 47%、營收年增 48%（彈性約 1.0，泰國廠擴產期）,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+nop_f,0.0,NT$B,Assumed,-0.5,0.5,FY2025 約 0.02（2Q25 匯損 −0.42）、1H26 約 −0.02,,業外收益（每年）,匯兌損益波動大,
+nir_f,0.74,%,Derived,0.72,0.78,同 q_nir；FY2025 25.72 ÷ 32.77＝0.785（2Q25 稅負低）,,歸屬母公司淨利 ÷ 稅前,非控制權益比例變動：未建模,
+sh_g,0.0,%,Assumed,0.0,0.01,FY2025 加權 0.0910 → 2026 年已發行 0.0931 十億股,,股數年變動,"可轉債期末流通面額 6,071.9 百萬元（雙鴻 115 年第三季合併財務報告（資誠 2026-11-11 核閱；公開資訊觀測站）附註六(十五)、十二到期分析）：雙鴻五 1,073.7（發行時轉換價 754 元；1–3Q26 轉換面額 428.1 百萬元成 586,608 股，隱含均價約 730 元）＋雙鴻六、七合計 4,998.2（發行時轉換價 1,124、1,105 元，價外）；期末最新轉換價財報未列。規格 3a：雙鴻五價內但不到轉換價三倍，不算深度價內 → 三券都以面額列債務、不計股數（3Q26 稀釋加權 99,821 千股含可轉債 6,455 千股，只作參考）",source2
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+b_rev26,39.016,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf,,凱基 FY2026 營收（2026-08-07）,—,source
+b_eps26,55.69,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf,,凱基 FY2026 EPS（2026-08-07）,—,source
+b_rev27,50.486,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf,,凱基 FY2027 營收（2026-08-07）,—,source
+b_eps27,81.55,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf,,凱基 FY2027 EPS（2026-08-07）,"目標價 1,410（22 倍 2026–27 平均 EPS）",source
+b_lc27,0.72,%,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/auras-technology-3324-tt20260807en.pdf,,凱基：2027 年液冷 ÷ 營收,內文 70–75%,source
+u_eps26,58.8,NT$,Interested-party,,,https://money.udn.com/money/story/5607/9762508：美系券商 2026 58.8、2027 89、2028 110（20 倍 2027 EPS）,,美系券商 FY2026 EPS（2026-09-18）,"券商名稱未載明；花旗 09-19 目標價 1,800（經濟日報）",source
+u_eps27,89,NT$,Interested-party,,,https://money.udn.com/money/story/5607/9762508,,美系券商 FY2027 EPS（2026-09-18）,—,source
+u_eps28,110,NT$,Interested-party,,,https://money.udn.com/money/story/5607/9762508,,美系券商 FY2028 EPS（2026-09-18）,—,source
+c_rev26,38.7,NT$B,Interested-party,,,https://stockanalysis.com/quote/tpex/3324/forecast/,,共識 FY2026 營收（stockanalysis／S&P Global，2026-10-19）,區間 37.5–39.9,source
+c_eps26,56.18,NT$,Interested-party,,,https://stockanalysis.com/quote/tpex/3324/forecast/,,共識 FY2026 EPS（同上）,區間 52.19–58.82,source
+c_rev27,49.1,NT$B,Interested-party,,,https://stockanalysis.com/quote/tpex/3324/forecast/,,共識 FY2027 營收（同上，Revenue Next Year）,—,source
+c_eps27,77.97,NT$,Interested-party,,,stockanalysis forecast 頁（網址見 Sources）,,共識 FY2027 EPS（同上，EPS Next Year）,FY2028 共識：未找到（付費）,
+px,794,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,"v0.2.7 為 2026-11-13 收盤 1,140；v0.2.6 為 2026-11-05 收盤 1,170；v0.2.3 為 2026-11-04 收盤 1,300（Yahoo Finance 日線收盤）；v0.2.2 為 2026-10-22 收盤 1,360（Yahoo 股市）",
+eps_ttm,=10.66+10.19+12.61+10.41,NT$,Verified,,,https://histock.tw/stock/3324/每股盈餘：3Q25 10.66、4Q25 10.19、1Q26 12.61、2Q26 10.41,,近 12 月 EPS（3Q25–2Q26）,—,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 0.5：DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,Sens 頁 0.3／0.7,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A（樂觀）：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂，FY2032 達到,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B（基準）：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C（保守）：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+nim10,"=AVERAGE(0.0424,0.0302,0.0946,0.0923,0.0809,0.0929,0.0975,0.122,0.116)",%,Derived,,,Goodinfo（網址見 Sources）：稅後淨利率 2017 4.24%、2018 3.02%、2019 9.46%、2020 9.23%、2021 8.09%、2022 9.29%、2023 9.75%、2024 12.2%、2025 11.6%（合併淨利口徑）,,歷史平均淨利率（2017–2025 九年；2016 年未找到）,2016 年：未找到（以九年平均代替十年平均）；本模型淨利為歸屬母公司，FY2025 歸母淨利率 11.05%，合併口徑略高,
+cons_tp,1523,NT$,Interested-party,,,"stockanalysis forecast 頁（網址見 Sources）：17 位分析師平均 1,523（中位數 1,550，區間 1,025–2,000），頁面時間 2026-10-19",,市場共識目標價（賣方平均）,"第二來源：未找到（凱基 1,410、花旗 1,800 為個別券商）",
+cons_feps,=2/12*c_eps26+10/12*c_eps27,NT$,Derived,,,stockanalysis 共識 FY2026 56.18、FY2027 77.97（2026-10-19；Interested-party）,,共識前瞻 12 月 EPS（＝2／12 × FY2026＋10／12 × FY2027 共識）,"期間為 2026-10 起算的 12 個月，本模型前瞻 EPS 為 12 個月後起算，兩者期間不同；個股頁 Forward PE 17.27（價格 1,140，2026-08-28）隱含 66.0",
+beta_u,=0.67*1.30+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223），對台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201,,產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；Sens β 案例用,
