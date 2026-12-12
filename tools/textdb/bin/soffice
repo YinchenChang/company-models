@@ -9,7 +9,7 @@
     soffice … vnd.sun.star.script:…RecalculateAndSave… file:///路徑/檔.xlsx
 替身遇到這種呼叫就把該檔由程式重算並原地覆寫。
 其餘沒有 --convert-to 的呼叫（例如預熱設定檔的 --terminate_after_init）直接成功結束。
-只支援轉成 xlsx；其他用法報錯，不會默默略過。
+只支援轉成 xlsx 與 RecalculateAndSave 巨集；帶了檔案的其他用法報錯。沒有帶檔案的呼叫（--version、--terminate_after_init 之類）直接成功。未實作的函式（EOMONTH、TODAY 等）由 engine 報錯，不會算出值。
 """
 import os
 import subprocess
@@ -51,7 +51,10 @@ def main(argv):
                 rc = 1
         return rc
     if conv is None:
-        return 0
+        if files:      # 帶了檔案卻不是「轉成 xlsx」也不是重算巨集：不支援，報錯，不默默當成功
+            print(f"soffice 替身不支援這種用法：{' '.join(argv)}", file=sys.stderr)
+            return 2
+        return 0       # 沒有檔案的呼叫（--version、--terminate_after_init 之類）沒有事要做
     if not conv.lower().startswith("xlsx"):
         print(f"soffice 替身只支援轉成 xlsx（收到 --convert-to {conv}）", file=sys.stderr)
         return 2
