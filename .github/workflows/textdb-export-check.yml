@@ -1,0 +1,19 @@
+# 模型 Excel 文字版匯出檢查（tools/textdb；2026-12-12 起；規則檔《範圍_AI供應鏈》第 28 條的過渡工具）
+# 只在匯出工具本身變動時執行：對全部現行模型匯出並逐格核對。不需要 LibreOffice、不呼叫 API。
+name: textdb-export-check
+on:
+  pull_request:
+    paths:
+      - "tools/textdb/**"
+      - ".github/workflows/textdb-export-check.yml"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl
+      - run: python3 tools/textdb/run_all.py "$RUNNER_TEMP/textdb" --jobs 4
