@@ -96,6 +96,8 @@ asof: 2026-11-04
 - Zuckerberg 經濟權約 13.4%（上列 A＋B 股數 ÷ 2026-10-16 流通股 25.56 億股）[Derived：外部股數 ÷ 本專案 20261121_Meta個股模型_v0.2.3.xlsx In!E11]。
 
 ## 近期重大事件
+- 2026-12-03｜董事會認定技術長 Andrew Bosworth 不再列為證交法定義之高階主管（officer），仍續任技術長（12-08 申報）｜法定揭露口徑調整，待觀察 Reality Labs 權責變化 [外部新聞：公司公告（SEC 8-K）]
+- 2026-11-23｜因德拉瓦州衡平法院股東訴訟（預計 2027-04-19 開庭），同意審理期間暫不發行 Class C 普通股（含原定股票股利），Zuckerberg 出具豁免；ATM 增資延至 Class C 開始交易後｜Class C 股利與 ATM 募資延後，影響 2027 年融資時程與股數 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-02｜寄發 DEF 14C：Class C 無表決權股的重述章程 2027-01-19 生效，每股 Class A／B 配發一股 Class C；同時揭露與 Zuckerberg 的 Founder Alignment Agreement｜股數約翻倍，模型每股數字為股票股利前口徑 [外部新聞：SEC EDGAR（Meta DEF 14C）；本專案：meta/README.md 每股口徑]
 - 2026-10-26～29｜首度對外募股：Class A 遠期出售 4,600 萬股（含 11-04 全額行使的超額配售 600 萬股；淨額 286.54 億美元，模型推定 FY2027 交割），6.50% 強制轉換特別股淨額 124.58 億美元於 10-29 交割｜資本支出開始需要外部股權資金 [本專案：20261206_Meta個股模型_v0.2.4.xlsx In!E35、E36、E23]
 - 2026-10-21｜Q3 財報：營收 646.01 億美元、稀釋 EPS 3.83 美元（排除法律費用為 7.40）；資本支出 349.06 億、單季自由現金流 −21.2 億美元｜利潤率被 AI 成本與一次性費用壓低 [本專案：20261206_Meta個股模型_v0.2.4.xlsx Q!I10、I32、I40、I41；In!E152]
@@ -120,3 +122,5 @@ asof: 2026-11-04
 6. [Meta Platforms DEF 14C（Class C 股票股利、投票權）](https://www.sec.gov/Archives/edgar/data/0001326801/000162828026068935/meta-20261102.htm)（2026-11-02）
 7. [Meta Platforms Form 10-K FY2025](https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm)（2026-01）
 8. [VCP Scanner：META institutional holders（13F）](https://vcpscanner.com/stock/meta/institutional-holders)（資料期 2026Q2，擷取 2026-11-04）
+9. [Meta Form 8-K Item 8.01](https://www.sec.gov/Archives/edgar/data/1326801/000162828026075541/meta-20261118.htm)（2026-11-23）
+10. [Meta Form 8-K Item 5.02](https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm)（2026-12-03）

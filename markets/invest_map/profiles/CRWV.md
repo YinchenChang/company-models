@@ -92,6 +92,7 @@ AI 算力雲（neocloud）：向 NVIDIA 買 GPU、向房東租機房，把整櫃
 - 註：Class B 約占股數 16.8%、占投票權約 66.9%（2026-07-31，10-Q 封面）。13G 基準不同：Magnetar 14.9% of Class A（2026-04-30）、NVIDIA 11.5%（2026-01-23）、Intrator 10.1%（2026-08-14）。Yahoo 與 proxy 的百分比不可直接互比。 [外部・未經本專案檢核：sec-api：CoreWeave ownership and votes（彙整 2026 DEF 14A），日期未載]
 
 ## 近期重大事件
+- 2026-12-09｜完成承銷股權增資交割（12-07 定價）：發行 700 萬股 Class A 普通股、4,300 萬份預付認股權證及 5,000 萬份認股權證（履約價 US$95），每單位 US$60｜擴充現金，同時帶來即時與潛在稀釋 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-10｜3Q26 財報：營收 US$36.61 億（去年同期 US$13.65 億，季增逾 US$10 億）；調整後營益率提前一季達雙位數（10%）；預期未來三個月收到約 US$90 億客戶預付款與押金｜算力租賃變現與資金來源 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-22｜股價單日跌逾 10%、收 $55.60，創 52 週新低；當週 Bernstein 下調評等的報導與融資疑慮並陳 [外部新聞：GuruFocus；Motley Fool]
 - 2026-10-20｜SpaceX 法說稱 AI 算力價格接近每瓦 30–50 美元區間上緣，賣方視為租價支撐；Piper Sandler 將目標價由 $153 降至 $124 [外部新聞：Tiger Brokers]
@@ -119,3 +120,4 @@ AI 算力雲（neocloud）：向 NVIDIA 買 GPU、向房東租機房，把整櫃
 9. [CoreWeave Reports Strong Second Quarter 2026 Results](https://www.01net.it/coreweave-reports-strong-second-quarter-2026-results/)（01net 轉載新聞稿，2026-08-11）
 10. [CoreWeave 管理層](https://de.marketscreener.com/kurs/aktie/COREWEAVE-INC-185380761/unternehmen-management/)（MarketScreener，擷取 2026-10-25）
 11. [CoreWeave Q3 2026 Results（SEC 8-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1769628/000176962826000461/coreweave3q26earningspress.htm)（2026-11-10）
+12. [CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering](https://investors.coreweave.com/news/news-details/2026/CoreWeave-Announces-the-Pricing-of-a-3-0-Billion-Equity-Offering/default.aspx)（2026-12-09）

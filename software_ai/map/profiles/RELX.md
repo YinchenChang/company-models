@@ -78,6 +78,7 @@ asof: 2026-12-07
 - 口徑：無資料，不推估。流通股（扣庫藏股與員工福利信託）1,749.8M 股（2026 上半年）[本專案：data/research_relx.md (4)]。
 
 ## 近期重大事件
+- 2026-12-04｜完成 2026 年買回（累計 8,790 萬股、£22.5 億），並啟動 2027-01-04 至 02-05 不可撤銷買回、上限 £2.5 億（全年規模待 2027-02-11 年報公布）｜股本縮減與現金配置延續 [外部新聞：公司公告（SEC 6-K）；AskTraders]
 - 2026-10-22｜交易更新：前九個月基礎營收成長 7%（Risk 8%、STM 6%、Legal 10%、Exhibitions 4%）；CFO 稱 Legal AI 美國採用逾 50% [本專案：data/research_relx.md (4)(5)]
 - 2026-08-06｜中期股利 20.9p 除息 [本專案：data/research_relx.md (4)]
 - 2026-07-23｜2026 上半年業績：基礎營收成長 7%，營收 £4,871M、調整後營業利益 £1,727M；CEO 稱新銷售價值約 90% 來自新平台 [本專案：data/research_relx.md (3)(4)(5)]
@@ -93,3 +94,4 @@ asof: 2026-12-07
 ## 來源
 1. 本專案：`software_ai/relx/data/research_relx.md`；`data/facts_relx.csv`；`README.md`；`software_ai/map/dist/data.json`
 2. 外部管理層與股東資料：官網抓取失敗，本檔不列連結。
+3. [RELX 買回公告（SEC 6-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/929869/000092986926000084/relx-ex99d1.htm)（2026-12-04）

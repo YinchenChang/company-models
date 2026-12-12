@@ -88,6 +88,7 @@ asof: 2026-11-24
 - 口徑：委託書「5% 以上實益持有人」表，分母為 2026-09-18 流通股 818,443,112 股。其餘持股人未找到：查過委託書（無 5% 以下名單）；Yahoo Finance 持股頁的比例欄與委託書明顯不一致、不予採用；Simply Wall St 頁面資料日期為 2025-07，過舊不採用。不推估 [外部・未經本專案檢核：2026 委託書，2026-09-18]。
 
 ## 近期重大事件
+- 2026-12-08｜年度股東會核准修訂 2021 股權激勵計畫，增加預留 15,000,000 股（12-10 申報）｜擴大股權激勵池，影響 SBC 與稀釋 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-18｜FY2027 第一季財報：營收 US$3,445M、年增 39%；NGS ARR US$9.73B；公司上調 FY2027 全年指引，營收 US$14.52–14.57B、NGS ARR US$11.475–11.525B。同日宣布擬收購 Applied Compute（開放權重模型的後訓練與推論平台）。本專案模型 v0.2.2（2026-11-24）已納入這季實績與新指引（指引只作對照）；收購案未交割，未入模型 [本專案：paloalto/data/research_paloalto.md；paloalto/README.md]。
 - 2026-10-30｜公司建議股東不要接受 Tutanota LLC 的小額公開收購要約（mini-tender，常以低於市價收購少量股份）[外部新聞：Palo Alto Networks 新聞稿標題]。
 - 2026-09-22｜Unit 42 Continuous Frontier AI Defense 上線，提供 Anthropic 與 OpenAI 最新模型給客戶用於資安防禦；這是把 AI 模型商當供應商與合作對象的例子 [外部新聞：Palo Alto Networks 新聞稿標題]。
@@ -111,3 +112,4 @@ asof: 2026-11-24
 5. [Palo Alto Networks 2026 新聞稿列表](https://www.paloaltonetworks.com/company/press/2026)（2026-11-23 查閱）
 6. [Palo Alto Networks Reports Fiscal First Quarter 2027 Financial Results（Placera 轉載）](https://www.placera.se/pressmeddelanden/palo-alto-networks-reports-fiscal-first-quarter-2027-financial-results-20261118)（2026-11-18）
 7. [Palo Alto Networks Reports Fiscal Fourth Quarter and Fiscal Year 2026 Financial Results](https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-reports-fiscal-fourth-quarter-and-fiscal-year-2026-financial-results)（2026-09-01）
+8. [Palo Alto Networks Form 8-K](https://www.sec.gov/Archives/edgar/data/1327567/000119312526492721/d141289d8k.htm)（2026-12-08）

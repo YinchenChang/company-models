@@ -92,6 +92,7 @@ asof: 2026-10-27
 - 註：同篇文內文提到 2026-05 中 Yahoo 資料中 Vanguard Capital 約 6.8%，與表中 5.87% 不一致，兩者口徑／日期不同，未能調和。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-04｜完成私募發行 US$130 億 2030 年到期 0.75% 可轉換優先票據，淨募資約 US$129.6 億，部分用於上限買權（capped call）降低稀釋｜大額低息可轉債影響現金、有息負債與潛在稀釋股數 [外部新聞：公司公告（SEC 8-K）]
 - 2026Q2 後｜對 OpenAI 再投入 213 億，合計 500 億美元到位｜客戶即股東，關聯交易需留意 [本專案：amazon_facts_20261008.json rel.oai.invested]
 - 2026-10-29｜Q3 財報盤後發布（預定）｜下一個驗證點 [外部新聞：About Amazon]
 - 2026-08-26｜NVIDIA 法說公告 Amazon 追加約 200 萬顆 GPU（2027–2028 交付）｜GPU 與 Trainium 並行擴產 [本專案：amazon_facts_20261008.json chip.nv.order2027]
@@ -112,3 +113,4 @@ asof: 2026-10-27
 3. 本專案：microsoft/data/microsoft_facts_20261008.json、alphabet/data/alphabet_facts_20261008.json、oracle/data/oracle_facts_20261007.json、oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx（Val，CoreWeave 倍數）
 4. [Amazon Form 10-K FY2025（管理層名單）](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm)（2026-01）
 5. [Amazon will share its Q3 2026 earnings on October 29（About Amazon）](https://www.aboutamazon.com/md/news/company-news/amazon-earnings-q3-2026-report)（2026-10）
+6. [Amazon Form 8-K（可轉債發行）](https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_8k.htm)（2026-12-04）
