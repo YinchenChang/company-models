@@ -32,6 +32,29 @@ python3 tools/textdb/engine_all.py --jobs 2                         # 全部現�
 python3 tools/textdb/perturb_test.py /tmp/pt <檔1.xlsx> <檔2.xlsx>   # 擾動測試
 ```
 
+### 取代 LibreOffice 重算那一步：`recalc.py` 與 `bin/soffice`
+
+| 檔案 | 用途 |
+|---|---|
+| `recalc.py` | `python3 tools/textdb/recalc.py <輸入.xlsx> <輸出.xlsx>`：把 `engine.py` 算出的值寫回每個公式格；公式文字、格式、名稱不動 |
+| `bin/soffice` | LibreOffice 的替身。把 `tools/textdb/bin` 放到 PATH 最前面，既有建置程式呼叫 `soffice … --convert-to xlsx --outdir …` 的地方就改由 `recalc.py` 計算，建置程式一行都不用改 |
+| `recalc_all.py` | 全量驗收：每個現行模型清掉值 → 程式重算寫回 → 與現行成品逐格比對 |
+
+```bash
+export PATH="$PWD/tools/textdb/bin:$PATH"      # 之後任何建置指令都由程式計算，不需要安裝 LibreOffice
+python3 tools/textdb/recalc_all.py /tmp/rc --jobs 2
+```
+
+為了讓結果與現行成品逐格相同，`recalc.py` 與 `engine.py` 對齊 LibreOffice 的三個行為：
+- 公式裡的字樣同時是儲存格位址也是具名範圍時（例如名稱 `vr26`），當成名稱（不分大小寫）。`recalc.py` 會列出這種情形。
+- `DATE()`、`DATEVALUE()` 的結果（以及引用它們的格、日期加減天數）在格式是「通用」時套日期格式。
+- `Sheet!A1:Sheet!B2` 這種兩端都帶工作表名的範圍。
+
+2026-12-12 結果：
+- `recalc_all.py`：223 個現行模型，222 個與現行成品逐格相同。唯一不同的是 `physical_ai/tesla_robotaxi` 的 In!E54：值相同（46342），程式把 `=DATE(…)` 顯示成日期、現行檔是數字；那份成品不是 LibreOffice 存的檔。
+- 用替身實際跑 `ai-semis-build` 的 72 個建檔指令（Siliconomics、4 個市場模型、67 檔硬體個股）：由建置程式剛寫出的檔經程式重算後，全部與 dist 成品逐格相同。
+- **發現一個疑似既有錯誤：** NAND 市場模型 v0.3 的 `Ann!G27` 公式是 `=G24+G25`，但活頁簿有一個名稱叫 `g25`，LibreOffice 把 `G25` 讀成那個名稱而不是儲存格。現行成品的值 0.2585 是「名稱 g25」算的；照儲存格算是 0.2450。72 個裡只有這一處是大小寫不同的相撞。本工具照現行成品的讀法算（搬家不改值），要不要修由 L2 線另開改值 PR。
+
 定位：現行模型的算式仍是各建置程式寫出的儲存格公式。`engine.py` 讓這些算式由 repo 內的程式計算（第 28 條「計算由程式執行」），
 不需要 LibreOffice。它**不是**文字資料庫規格裡「用名稱寫的算式表」的計算器（那是 Tokenomics repo 的 `calc/`）；
 把算式改寫成名稱版是逐模型進行的另一件事，`engine.py` 是那之前的計算器，也是搬家驗收的對照工具。

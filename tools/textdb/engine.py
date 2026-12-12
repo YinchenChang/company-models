@@ -44,6 +44,11 @@ class Unsupported(Exception):
     pass
 
 
+class DateNum(float):
+    """日期序號。只用來決定寫回檔案時要不要套日期格式（與試算表「日期函式的結果自動顯示成日期」相同）；數值行為與 float 相同。"""
+    __slots__ = ()
+
+
 class Rng:
     """對一塊儲存格的參照（延後取值）。"""
     __slots__ = ("wb", "sheet", "c1", "r1", "c2", "r2")
@@ -62,8 +67,8 @@ class Rng:
 
 def serial(d):
     if isinstance(d, datetime.datetime):
-        return (d.date() - EPOCH).days + (d.hour * 3600 + d.minute * 60 + d.second) / 86400.0
-    return float((d - EPOCH).days)
+        return DateNum((d.date() - EPOCH).days + (d.hour * 3600 + d.minute * 60 + d.second) / 86400.0)
+    return DateNum((d - EPOCH).days)
 
 
 def from_serial(x):
@@ -92,6 +97,8 @@ def num(v):
     """算術用的數值；轉不了回傳 Err。"""
     if isinstance(v, bool):
         return 1.0 if v else 0.0
+    if isinstance(v, DateNum):
+        return v
     if isinstance(v, (int, float)):
         return float(v)
     if v is None:
@@ -285,7 +292,7 @@ def nums(args, ctx):
             if direct:
                 out.append(1.0 if v else 0.0)
         elif isinstance(v, (int, float)):
-            out.append(float(v))
+            out.append(v if isinstance(v, DateNum) else float(v))
         elif direct and v is not None:
             n = num(v)
             if isinstance(n, Err):
@@ -395,7 +402,7 @@ def edate(s, m):
     y += d.year
     mo += 1
     dim = [31, 29 if (y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]
-    return serial(datetime.date(y, mo, min(d.day, dim)))
+    return float(serial(datetime.date(y, mo, min(d.day, dim))))      # EDATE 的結果是一般數值（試算表不會自動套日期格式）
 
 
 def datevalue(s):
@@ -716,7 +723,7 @@ def f_date(ctx, y, m, d):
     if e:
         return e
     yy, mm = divmod(int(m) - 1, 12)
-    return serial(datetime.date(int(y) + yy, mm + 1, 1)) + int(d) - 1
+    return DateNum(serial(datetime.date(int(y) + yy, mm + 1, 1)) + int(d) - 1)
 
 
 def f_str(fn, nargs_num=()):
@@ -871,9 +878,11 @@ def binop(op, a, b):
         return y
     try:
         if op == "+":
-            return approx_add(x, y)
+            r = approx_add(x, y)
+            return DateNum(r) if isinstance(x, DateNum) != isinstance(y, DateNum) else r
         if op == "-":
-            return approx_add(x, -y)
+            r = approx_add(x, -y)
+            return DateNum(r) if isinstance(x, DateNum) and not isinstance(y, DateNum) else r
         if op == "*":
             return x * y
         if op == "/":
@@ -906,7 +915,7 @@ def is_multi(v):
 TOK = re.compile(r"""
     (?P<ws>\s+)
   | (?P<str>"(?:[^"]|"")*")
-  | (?P<ref>(?:'(?:[^']|'')+'|[A-Za-z_一-鿿][A-Za-z0-9_.一-鿿]*)!\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?
+  | (?P<ref>(?:'(?:[^']|'')+'|[A-Za-z_一-鿿][A-Za-z0-9_.一-鿿]*)!\$?[A-Za-z]{1,3}\$?\d+(?::(?:(?:'(?:[^']|'')+'|[A-Za-z_一-鿿][A-Za-z0-9_.一-鿿]*)!)?\$?[A-Za-z]{1,3}\$?\d+)?
           |(?:'(?:[^']|'')+'|[A-Za-z_一-鿿][A-Za-z0-9_.一-鿿]*)!\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}
           |\$?[A-Za-z]{1,3}\$?\d+:\$?[A-Za-z]{1,3}\$?\d+
           |\$?[A-Za-z]{1,3}:\$?[A-Za-z]{1,3}(?![A-Za-z0-9_(])
@@ -1044,8 +1053,11 @@ class Parser:
                         break
                 self.expect(")")
                 return ("call", v.upper(), args)
-            if v in self.wb.names:
-                return ("name", v)
+            nm = self.wb.names_ci.get(v.lower())
+            if nm is not None:
+                if CELL.match(v):      # 名稱長得像儲存格位址：LibreOffice 把它當名稱，成品的值也是這樣算的；記下來供回報
+                    self.wb.collisions.add((self.sheet, v, nm))
+                return ("name", nm)
             m = CELL.match(v)
             if m:
                 c, r = column_index_from_string(m.group(1).upper()), int(m.group(2))
@@ -1059,10 +1071,17 @@ class Parser:
     def ref(self, v):
         sheet = self.sheet
         if "!" in v:
-            sh, v = v.rsplit("!", 1)
+            sh, v = v.split("!", 1)
             sheet = sh[1:-1].replace("''", "'") if sh.startswith("'") else sh
             if sheet not in self.wb.dims:
                 raise Unsupported(f"找不到工作表 {sheet!r}")
+            if "!" in v:      # Sheet!A1:Sheet!B2（兩端都帶工作表名；必須同一張）
+                a_, rest = v.split(":", 1)
+                sh2, b_ = rest.rsplit("!", 1)
+                sh2 = sh2[1:-1].replace("''", "'") if sh2.startswith("'") else sh2
+                if sh2 != sheet:
+                    raise Unsupported(f"跨工作表的範圍 {sheet}:{sh2}")
+                v = a_ + ":" + b_
         v = v.replace("$", "").upper()
         a, _, b = v.partition(":")
         b = b or a
@@ -1077,9 +1096,9 @@ class Parser:
 
 # ---------------------------------------------------------------- 活頁簿
 class Book:
-    def __init__(self, path):
+    def __init__(self, path, cached=True):
         wf = openpyxl.load_workbook(path, data_only=False)
-        wv = openpyxl.load_workbook(path, data_only=True)
+        wv = openpyxl.load_workbook(path, data_only=True) if cached else None      # cached=False：只要重算、不比對（recalc.py 用）
         self.cells = {}       # (sheet, col, row) -> 常數值 或 ("f", 公式文字)
         self.cached = {}      # (sheet, col, row) -> 快取值（只有公式格）
         self.dims = {}
@@ -1089,7 +1108,7 @@ class Book:
         self.names = {}
         self.name_ast = {}
         for ws in wf.worksheets:
-            vs = wv[ws.title]
+            vs = wv[ws.title] if wv is not None else None
             self.dims[ws.title] = (ws.max_row, ws.max_column)
             for row in ws.iter_rows():
                 for c in row:
@@ -1100,11 +1119,13 @@ class Book:
                     if c.data_type == "f":
                         f = v if isinstance(v, str) else getattr(v, "text", str(v))
                         self.cells[key] = ("f", f)
-                        self.cached[key] = vs.cell(c.row, c.column).value
+                        self.cached[key] = vs.cell(c.row, c.column).value if vs is not None else None
                     else:
                         self.cells[key] = self.norm(v)
         for nm, dn in wf.defined_names.items():
             self.names[nm] = dn.attr_text or ""
+        self.names_ci = {nm.lower(): nm for nm in self.names}
+        self.collisions = set()
 
     @staticmethod
     def norm(v):

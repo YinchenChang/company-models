@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""LibreOffice 的替身：讓既有建置程式不用改，就改由 repo 內的程式計算（tools/textdb/recalc.py）。
+
+既有建置程式都是這樣呼叫 LibreOffice 來「重算存檔」：
+    soffice [-env:UserInstallation=…] --headless [--calc] --convert-to xlsx[:"Calc MS Excel 2007 XML"] --outdir <資料夾> <檔1.xlsx> [檔2.xlsx …]
+把本資料夾放到 PATH 最前面（export PATH="$PWD/tools/textdb/bin:$PATH"），同一道指令就改由程式計算：
+每個輸入檔的公式由 tools/textdb/engine.py 算出、寫回，輸出到 <資料夾>/<同檔名>.xlsx。
+沒有 --convert-to 的呼叫（例如預熱設定檔的 --terminate_after_init）直接成功結束。
+只支援轉成 xlsx；其他用法報錯，不會默默略過。
+"""
+import os
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RECALC = os.path.join(os.path.dirname(HERE), "recalc.py")
+
+
+def main(argv):
+    outdir, conv, files = None, None, []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--convert-to":
+            conv = argv[i + 1]; i += 2; continue
+        if a == "--outdir":
+            outdir = argv[i + 1]; i += 2; continue
+        if a.startswith("-"):
+            i += 1; continue
+        files.append(a); i += 1
+    if conv is None:
+        return 0
+    if not conv.lower().startswith("xlsx"):
+        print(f"soffice 替身只支援轉成 xlsx（收到 --convert-to {conv}）", file=sys.stderr)
+        return 2
+    outdir = outdir or os.getcwd()
+    os.makedirs(outdir, exist_ok=True)
+    rc = 0
+    for f in files:
+        dst = os.path.join(outdir, os.path.splitext(os.path.basename(f))[0] + ".xlsx")
+        r = subprocess.run([sys.executable, RECALC, f, dst])
+        if r.returncode != 0:
+            print(f"程式重算失敗：{f}", file=sys.stderr)
+            rc = 1
+        else:
+            print(f"convert {os.path.abspath(f)} -> {os.path.abspath(dst)} using tools/textdb/recalc.py")
+    return rc
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
