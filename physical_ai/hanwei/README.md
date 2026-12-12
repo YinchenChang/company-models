@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) A 股 2025 年報與 2026 年季報原文未直接讀取（合併報表取自資料商轉錄；分業務取自港股招股書的媒體轉錄，億元兩位小數）；(2) A 股年報分產品口徑未取得，公用事業（漢威智源）營收以「A 股合併 − 持續經營」推得，含會計準則差異；(3) 機器人柔性觸覺的營收、單價、客戶未找到；(4) 2025 年度利潤分配預案原文未找到（配息率以資料商每股股利推估）；(5) 2026 年 1–9 月資本支出、其他收益與減值明細未取得；(6) 賣方目標價未找到，資料商共識只有 1 家；(7) 獨立核對尚待主流程安排。
 
-- 成品：`dist/20261129_漢威科技個股模型_v0.1.xlsx`（build_id `v0.1+49146ba1`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_漢威科技個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261129_漢威科技個股模型_v0.1.xlsx`（build_id `v0.1+68b964b8`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_漢威科技個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/hanwei/build_hanwei.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/hanwei/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/hanwei`，再跑 `tools/company_html/check_company_html.py physical_ai/hanwei` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-30｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 30.08 元，A 股）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則（法定財報口徑，GAAP）。深圳證券交易所創業板；H 股上市申請進行中。

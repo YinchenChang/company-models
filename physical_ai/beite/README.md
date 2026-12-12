@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) 絲杠營收、單價、客戶與人形占比公司未揭露，FY2026 絲杠營收為假設、單價以五洲新春均價類比；(2) 2026 年分業務營收未揭露，FY2026 三大業務為假設、既有底盤零部件為餘額；(3) FY2023、FY2024 費用明細、所得稅與少數股東損益未取得，PL 該欄標「未取得」；(4) 年報、三季報原文未直接讀取，財報數字取自資料商轉錄（中財網、stockanalysis）與券商轉錄（分業務）；(5) 資料商平均目標價未找到；(6) 2026 年上半年股份發行（資料商現金流量表約 297 百萬元）的性質與股數未查明；(7) 獨立核對尚未做。
 
-- 成品：`dist/20261129_北特科技個股模型_v0.1.xlsx`（build_id `v0.1+690a7d28`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_北特科技個股模型_v0.1.html`
+- 成品：`dist/20261129_北特科技個股模型_v0.1.xlsx`（build_id `v0.1+e63da640`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_北特科技個股模型_v0.1.html`
 - 建置：`python3 physical_ai/beite/build_beite.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/beite/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/beite`，再跑 `tools/company_html/check_company_html.py physical_ai/beite` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-29（三季報 2026-10-27、券商點評 2026-10-29）｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 41.10 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。上海主板。股數 346.39 百萬股（2026-03-31 總股本），歷史 EPS 以同一股本回溯。

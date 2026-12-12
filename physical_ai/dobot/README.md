@@ -1,6 +1,6 @@
 # physical_ai/dobot — 越疆科技 Dobot（深圳市越疆科技股份有限公司，2432.HK）個股模型 v0.1
 
-資料截止日 2026-11-29（2025 年度業績公告、2026 中期業績的資料商與媒體轉錄；2026-06-30 資產負債表）；成品日 2026-11-29；股價基準日 2026-11-20（收盤 14.40 港元）；目標價時點 2027-11-20｜build_id `v0.1+393ec305`｜成品 `dist/20261129_越疆個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-11-29（2025 年度業績公告、2026 中期業績的資料商與媒體轉錄；2026-06-30 資產負債表）；成品日 2026-11-29；股價基準日 2026-11-20（收盤 14.40 港元）；目標價時點 2027-11-20｜build_id `v0.1+93da8506`｜成品 `dist/20261129_越疆個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
 
 港交所主板上市（2024-12）。**幣別：** 公司以人民幣申報（國際財務報告準則，合併；金額百萬元人民幣、EPS 人民幣元）；股價、目標價為港元。每股價值先以人民幣計算，再乘以港元／人民幣（HKD=X ÷ CNY=X，2026-11-20：1.1764）換成港元。所屬線：線 2a 工業機器人（協作；`physical_ai/lines/industrial_robot/`），另涉及線 2b 人形與具身智能（`physical_ai/lines/humanoid/`）。本 README 的數字由 `build_dobot.py` 從重算後的成品讀出產生，不手寫。
 
@@ -159,7 +159,7 @@
 | `收支關卡跨頁範圍公式檢查（建置腳本；第四批補充 7）` | 通過（結束碼 0） | A：=SUM(PL!F42:J42) ＝ 87.7（五格相加 87.7）；B：=SUM(PL!F84:J84) ＝ -653.9（五格相加 -653.9）；C：=SUM(PL!F126:J126) ＝ -1,309.5（五格相加 -1,309.5） |
 | `tools/in_layout/check_in_layout.py` | 通過（結束碼 0） | In 頁版面核對通過（情境專屬 36 列皆已列入對照） |
 | `tools/sens_coverage/check_sens_coverage.py --require-keycol` | 通過（結束碼 0） | 豁免 cons_rev26：cons_rev26 不列：賣方共識 FY2026 營收只作對照，不進模型 豁免 cons_tp：cons_tp 不列：賣方共識目標價只作對照，不進模型 敏感度覆蓋核對通過（40 個有低／高區間的鍵皆有案例或豁免；豁免 2） |
-| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+393ec305；全部通過 |
+| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+93da8506；全部通過 |
 | `tools/model_governance/check_rating_gate.py --strict` | 通過（結束碼 0） | 收支關卡評等檢查：符合：投資建議 中立（估值評等 中立）；收支合計 -653.9（Val 頁，不通過） |
 | `tools/model_governance/check_zero_rows.py` | 通過（結束碼 0） | 掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0 |
 | `tools/model_governance/check_cached_values.py` | 通過（結束碼 0） | [通過] physical_ai/dobot/dist/20261129_越疆個股模型_v0.1.xlsx：公式格 1542，全部有快取值（其中刻意回傳空字串 0） 掃描 1 檔；公式格 1542；無快取值的檔 0；刻意回傳空字串的格 0 |

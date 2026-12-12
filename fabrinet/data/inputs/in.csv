@@ -1,0 +1,78 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+rel_27,1.0,x,Assumed,0.8,1.15,https://www.webull.com/news/15420495044125696：數個新光模組專案最快 FY2027 Q1 起量，一個商用（merchant）專案 12 月季開始、其他 CY2027 初（公司，Interested-party）,,光模組有效份額 CY2027 ÷ CY2026（相對值）,https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm：NVIDIA 占營收 FY2025 27.6% → FY2026 16.3%（客戶自建與多供應商分散；高值＝新客戶專案、低值＝NVIDIA 份額續降）,source;source2
+rel_28,1.0,x,Assumed,0.7,1.25,同上；Building 10（約 200 萬平方呎）2027 年初完工，產能由約 55–58 億美元增至 85–93 億美元（公司）,,光模組有效份額 CY2028 ÷ CY2026,—,
+rel_29,0.95,x,Assumed,0.6,1.3,同上,,光模組有效份額 CY2029 ÷ CY2026,—,
+pxr_27,1.0,x,Assumed,0.9,1.05,網通模型每顆光學內容已含世代單價；本係數只在 Sens 動（降價快於模型）,,單價係數 CY2027（相對網通模型每顆內容；基準 1）,代工價格為成本加成；料件降價直接降營收（公司未揭露價格）,
+pxr_28,1.0,x,Assumed,0.8,1.05,同上（與中際旭創、Coherent 模型相同）,,單價係數 CY2028,—,
+pxr_29,1.0,x,Assumed,0.72,1.05,同上,,單價係數 CY2029,—,
+hw,0.46,%,Assumed,0.42,0.5,CY2026 推導：上半年（FY2026 Q3＋Q4）÷ 全年約 46%（Q 頁）,,日曆年上半年占全年比重（光模組；會計年度換算用）,與 Coherent 模型相同；Sens 動 42%／50%,
+q2_tg,=(1.625-Q!G7-Q!G8-Q!G9-Q!G10)/Q!F6-1,%,Derived,=(1.600-Q!G7-Q!G8-Q!G9-Q!G10)/Q!F6-1,=(1.650-Q!G7-Q!G8-Q!G9-Q!G10)/Q!F6-1,https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：Q2 營收指引 16.0–16.5 億美元（中點 16.25 億）；光模組為殘差（v0.1.5 為 Assumed 8%，區間 3–15%）,,FY2027 Q2（2026-12 季）光模組季增（使 Q2 營收＝公司指引；其他類別依季增假設）,https://www.webull.com/news/15420495044125696：商用光模組專案 12 月季開始（公司）；DCI、HPC、通訊、車用工業 Q2 仍依季增假設,source;source2
+q3_rev,1.2143,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000014/fn-2026504xex991q326.htm：1,214.3 百萬美元",,FY2026 Q3（2026-03 季）營收,https://www.tradingview.com/news/zacks:01f406102094b:0-fn-q3-earnings-beat-estimates-revenues-up-on-strong-telecom-hpc/：12.14 億美元（年增 39.3%）,source;source2
+q4_rev,1.315788,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000026/fn-2026811xex991q426.htm：1,315,788 千美元（年增 45%）",,FY2026 Q4（2026-06 季）營收,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：13.16 億美元,source;source2
+q3_dc,0.592,US$B,Interested-party,,,https://pulse2.com/fabrinet-data-center-revenue-jumps-68-to-669-million-and-becomes-51-of-quarterly-sales-as-dci-more-than-doubles/：5.920 億美元（Q4 季增 13% 的基期；公司簡報經媒體轉述）,,FY2026 Q3 資料中心營收（新分類）,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：Q4 季增 13%（669 ÷ 1.13 ≈ 592）,source;source2
+q4_dc,0.6693,US$B,Interested-party,,,https://pulse2.com/fabrinet-data-center-revenue-jumps-68-to-669-million-and-becomes-51-of-quarterly-sales-as-dci-more-than-doubles/：6.693 億美元（年增 68%、占 51%）,,FY2026 Q4 資料中心營收,https://www.webull.com/news/15420495044125696：6.69 億美元,source;source2
+q4_ci,0.4129,US$B,Interested-party,,,https://pulse2.com/fabrinet-data-center-revenue-jumps-68-to-669-million-and-becomes-51-of-quarterly-sales-as-dci-more-than-doubles/：4.129 億美元（年增約 40%）,,FY2026 Q4 通訊基礎設施營收,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：4.13 億美元，季增 1%,source;source2
+q4_aio,0.2336,US$B,Interested-party,,,https://pulse2.com/fabrinet-data-center-revenue-jumps-68-to-669-million-and-becomes-51-of-quarterly-sales-as-dci-more-than-doubles/：2.336 億美元（年增約 8%）,,FY2026 Q4 車用、工業與其他營收,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：2.34 億美元，季增 9%（EV 充電、LiDAR）,source;source2
+q4_cig,0.01,%,Interested-party,,,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：季增 1%（公司）,,FY2026 Q4 通訊基礎設施季增（Q3 回推用）,https://www.webull.com/news/15420495044125696：同值,source;source2
+dci_y2,0.42,%,Interested-party,,,https://www.aol.com/articles/fabrinet-fn-q2-2026-earnings-232305108.html：年增 42%,,DCI 年增 FY2026 Q2（FY2025 回推用）,—,source
+dci_y3,0.904,%,Interested-party,,,https://www.tradingview.com/news/zacks:01f406102094b:0-fn-q3-earnings-beat-estimates-revenues-up-on-strong-telecom-hpc/：年增 90.4%,,DCI 年增 FY2026 Q3（FY2025 回推用）,—,source
+dci_q4_25,0.107,US$B,Interested-party,,,https://pulse2.com/fabrinet-data-center-revenue-jumps-68-to-669-million-and-becomes-51-of-quarterly-sales-as-dci-more-than-doubles/：1.07 億美元,,FY2025 Q4 DCI 營收,—,source
+dci_q1_25,0.1,US$B,Assumed,0.08,0.11,未找到；假設與 FY2025 Q2 回推值（約 1.0 億）相近,,FY2025 Q1 DCI 營收,只影響 FY2025 拆分,
+nv26,0.163,%,Verified,,,https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm：16.3%（FY2025 27.6%）,,NVIDIA 占營收 FY2026,https://www.webull.com/news/15420495044125696：16%（Cisco 20%、Nokia 11%、Amazon 11%）,source;source2
+q1_rev,1.474459,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：1,474,459 千美元（年增 50.8%；公司）",,FY2027 Q1（2026-09 季）營收（實績）,原指引 13.75–14.25 億美元、中點 14.00（https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000026/fn-2026811xex991q426.htm）,source;source2
+q1_eps,4.34,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：4.34 美元（non-GAAP 淨利 1.574 億；GAAP 2.86）,,FY2027 Q1 non-GAAP 稀釋 EPS（實績）,原指引 4.10–4.25；GAAP 與 non-GAAP 差額含 Pillar Two 0.55、非上市股權重估 0.59 美元,source
+q1_gm,=178.001/1474.459,%,Verified,,,"https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：non-GAAP 毛利 178,001 千美元、12.1%（GAAP 11.8%）",,FY2027 Q1 non-GAAP 毛利率（實績）,v0.1.5 假設 12.2%（FY2026 Q4 12.2%）,source
+q1_opx,=(178.001-158.536)/1000,US$B,Derived,,,https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：non-GAAP 毛利 178.0 − non-GAAP 營業利益 158.5 百萬美元（營益率 10.8%）,,FY2027 Q1 non-GAAP 營業費用（實績；毛利 − 營業利益）,v0.1.5 假設 0.0195,source
+q_dcig,0.1,%,Assumed,0.05,0.15,FY2026 Q4 DCI 季增 30%（推導）,,DCI 季增（FY2027 Q1、Q2）,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：DCI 是 Q4 最大成長來源,source2
+q_hpg,0.1,%,Assumed,0.0,0.2,FY2026 Q4 季增約 11%（推導）,,HPC 季增（FY2027 Q1、Q2）,https://www.aol.com/articles/fabrinet-fn-q2-2026-earnings-232305108.html：Fabrinet 在 AWS 專案是第二供應商，非獨家（公司）,source2
+q_cig,0.03,%,Assumed,0.0,0.05,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：預期健康成長（公司）,,通訊基礎設施季增（FY2027 Q1、Q2）,—,source
+q_aig,0.02,%,Assumed,0.0,0.05,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：預期成長，未給數字（公司）,,車用、工業與其他季增（FY2027 Q1、Q2）,—,source
+h2_dci,0.12,%,Assumed,0.0,0.25,https://www.webull.com/news/15420495044125696：DCI 年化約 10 億美元（Q4）,,DCI 下半年 ÷ 上半年 − 1（FY2027）,—,source
+g_dci_28,0.2,%,Assumed,0.05,0.3,scale-across 資料中心互連（800G ZR／ZR+）,,DCI 年增 FY2028（基準路徑）,—,
+g_dci_29,0.1,%,Assumed,0.0,0.2,同上,,DCI 年增 FY2029（基準路徑）,—,
+h2_hpc,0.08,%,Assumed,-0.1,0.2,AWS 專案（公司未具名）第二供應商；量能波動大,,HPC 下半年 ÷ 上半年 − 1（FY2027）,—,
+g_hpc_28,0.15,%,Assumed,-0.1,0.3,同上,,HPC 年增 FY2028（基準路徑）,—,
+g_hpc_29,0.1,%,Assumed,-0.1,0.2,同上,,HPC 年增 FY2029（基準路徑）,—,
+h2_ci,0.04,%,Assumed,0.0,0.06,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：電信系統、衛星通訊、電信元件全面成長（公司）,,通訊基礎設施下半年 ÷ 上半年 − 1（FY2027）,—,source
+g_ci_28,0.06,%,Assumed,0.0,0.1,FY2026 年增約 47%（10-K 比重推導）；高基期後放緩,,通訊基礎設施年增 FY2028,—,
+g_ci_29,0.05,%,Assumed,-0.03,0.08,同上,,通訊基礎設施年增 FY2029,—,
+h2_aio,0.02,%,Assumed,-0.02,0.05,https://www.nasdaq.com/articles/fabrinet-q4-earnings-call-highlights：EV 充電與 LiDAR（公司）,,車用、工業與其他下半年 ÷ 上半年 − 1（FY2027）,—,source
+g_aio_28,0.05,%,Assumed,0.0,0.08,FY2026 年增約 10%（10-K 比重推導）,,車用、工業與其他年增 FY2028,—,
+g_aio_29,0.05,%,Assumed,0.0,0.08,同上,,車用、工業與其他年增 FY2029,—,
+gm_27,0.123,%,Assumed,0.118,0.127,https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000026/fn-2026811xex991q426.htm：FY2026 12.2%、FY2025 12.4%,,non-GAAP 毛利率 FY2027,https://www.webull.com/news/15420495044125696：Q4 12.2%（季增 10bp、年減 30bp）；規模帶來營業槓桿（公司）,source;source2
+gm_28,0.123,%,Assumed,0.115,0.128,同上；新廠爬坡期壓毛利（低值）,,non-GAAP 毛利率 FY2028,—,
+gm_29,0.123,%,Assumed,0.113,0.128,同上,,non-GAAP 毛利率 FY2029,—,
+phi,=Q!B24,x,Derived,0.1,0.6,FY2026 non-GAAP 營業費用年增 ÷ 營收年增（Q 頁）,,營業費用成長對營收成長的彈性,https://www.webull.com/news/15420495044125696：營業費用約占營收 1.3%（Q4）,source2
+opx_adj,0.0,pt,Assumed,-0.002,0.005,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +0.5 個百分點,
+int_f,0.03,US$B,Assumed,0.02,0.04,"https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000026/fn-2026811xex991q426.htm：FY2026 利息收入 3,240 萬美元；現金與短期投資 8.75 億美元（2026-06）",,non-GAAP 業外淨收益（利息、匯兌、其他；FY2027 起，每年）,資本支出（FY2026 2.53 億美元）使現金下降,source
+tx,0.05,%,Assumed,0.04,0.06,"FY2026 non-GAAP 約 4.6%（Q 頁推導：GAAP 稅 8,209 萬 − Pillar Two 5,745 萬）",,non-GAAP 稅率（不含 Pillar Two 補充稅）,泰國 BOI 租稅優惠；明細：未找到,
+p2,=19.885/(158.536+4.952),pt,Derived,,,"https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：FY2027 Q1 實績 Pillar Two 1,988.5 萬美元 ÷ non-GAAP 稅前 1.635 億＝12.2%（v0.1.5 用 Q1 指引 0.40 美元／股、約 9%）",,Pillar Two 補充稅占稅前（Sens 用；non-GAAP 排除）,"https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm：泰國 UTPR 已立法；FY2026 認列 5,745 萬美元（現金尚未支付）",source;source2
+sh_q1,0.036233,十億股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1408710/000140871026000034/fn-20261102xex991q127.htm：36,233 千股（Q2 指引約 3,620 萬股）",,FY2027 Q1 稀釋股數（實績）,"https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000028/fn-20260626.htm：普通股 35,834,864 股（2026-08-07）",source;source2
+sh_g,0.0,%,Assumed,-0.01,0.01,https://www.sec.gov/Archives/edgar/data/0001408710/000140871026000026/fn-2026811xex991q426.htm：FY2026 回購 520 萬美元（FY2025 1.26 億）；剩餘授權約 1.69 億,,股數年變動,股票薪酬稀釋約抵回購,source
+mf,1.0,x,Assumed,0.8,1.2,網通模型 CY2027 可插拔光模組 +84%,,AI 市場係數（Sens 用；CY2027 起）,±20%,
+cons_rev27,6.11,US$B,Interested-party,,,https://stockanalysis.com/stocks/fn/forecast/：61.1 億美元（7 位分析師，2026-10-21 更新）,,共識 FY2027 營收,https://www.tickflow.io/stock/FN/forecast：54.6 億美元（2026-10-24；疑似未更新）,source;source2
+cons_rev28,6.58,US$B,Interested-party,,,tickflow（網址見 Sources）：65.8 億美元（3 位，2026-10-24；FY2027 值偏低，疑似未更新）,,共識 FY2028 營收,第二來源：未找到,
+cons_eps27,18.23,US$,Interested-party,,,https://stockanalysis.com/stocks/fn/forecast/：18.23（7 位分析師，區間 17.48–19.20）,,共識 FY2027 EPS,https://www.marketbeat.com/stocks/NYSE/FN/：17.50（本年度，2026-10-23）,source;source2
+cons_eps27b,17.5,US$,Interested-party,,,https://www.marketbeat.com/stocks/NYSE/FN/：17.50（MarketBeat 未標年度，以本年度判讀）,,共識 FY2027 EPS（第二來源）,—,source
+cons_eps28,21.27,US$,Interested-party,,,https://www.marketbeat.com/stocks/NYSE/FN/：21.27（下一年度，2026-10-23）,,共識 FY2028 EPS,https://www.tickflow.io/stock/FN/forecast：20.14（2 位）,source;source2
+cons_eps28b,20.14,US$,Interested-party,,,https://www.tickflow.io/stock/FN/forecast：20.14（2 位分析師，2026-10-24）,,共識 FY2028 EPS（第二來源）,—,source
+cap_b10,8.9,US$B,Interested-party,8.5,9.3,https://www.webull.com/news/15420495044125696：現有約 55–58 億，Building 10 增 30–35 億，合計 85–93 億美元（公司）,,產能（現有＋Pinehurst 轉換＋Building 10；營收額）,Building 10 2027 年初完工,source
+cap_tot,13.25,US$B,Interested-party,12.5,14.0,https://www.webull.com/news/15420495044125696：未來數年 125–140 億美元（公司）,,長期產能目標（再加兩座 Chonburi 廠等）,—,source
+px,285.04,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（FN；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.3.6 為 2026-11-13 收盤 327.98；v0.3.5 為 2026-11-05 收盤 292.97；原 v0.3.3：341.64（2026-11-04 收盤）；v0.3.2：314.94（2026-10-23）,
+px_hi,748.89,US$,Interested-party,,,MarketBeat（網址見 Sources）：52 週區間 305.63–748.89,,52 週高點,第二來源：未找到（stockanalysis 只列 52 週變動 −21.3%）,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法情境 B 的 FY2032 營收年增（v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數；roe_24–26 保留作參考）；本值只決定 FY2030–FY2032 收斂路徑（fade_g）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+nim10,"=AVERAGE(0.0736,0.0622,0.0714,0.0731,0.0726,0.0824,0.0949,0.0934,0.1027,0.0972)",%,Derived,,,https://www.macrotrends.net/stocks/charts/FN/fabrinet/net-profit-margin：2016–2023 年底 TTM 淨利率 7.36%、6.22%、7.14%、7.31%、7.26%、8.24%、9.49%、9.34%,,十年平均淨利率（2016–2025；GAAP）,https://stockanalysis.com/stocks/fn/financials/：FY2024 10.27%、FY2025 9.72%（GAAP；比 non-GAAP 低約 1pt）,source;source2
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
+fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
+fade_mA,,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,
+fade_mB,,%,Derived,,,（PL 頁情境 B FY2029＋nim10）÷ 2,,收斂法：情境 B 的中段淨利率（＝情境 B FY2029 與十年平均的中點）,十年平均為 GAAP 口徑，略低於 non-GAAP（偏保守）,
+fade_mC,,%,Derived,,,＝nim10,,收斂法：情境 C 的中段淨利率（＝十年平均）,Andy 可改,
+cons_tp,687.78,US$,Interested-party,,,https://stockanalysis.com/stocks/fn/forecast/：9 位分析師平均 687.78（中位數 739、區間 431–800；2026-10-21 更新）,,市場共識目標價（賣方平均）,https://www.marketbeat.com/stocks/NYSE/FN/：10 位平均 650.63（區間 431–800）,source;source2
+cons_feps,=cons_eps28,US$,Derived,,,MarketBeat FY2028 共識 21.27（In 頁 cons_eps28）；本模型前瞻 EPS 含 4／12 的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
+fc_sbc,=(28.4/2883+33/3419.3+34.6/4641.1)/3,%,Derived,,,"Fabrinet 10-K FY2024–FY2026（會計年度 6 月最後一個星期五結束；SEC XBRL companyfacts，同上）：股票薪酬 FY2024 28.4 ÷ 2,883.0＝0.99%、FY2025 33.0 ÷ 3,419.3＝0.97%、FY2026 34.6 ÷ 4,641.1＝0.75%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（第二輪修正起）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

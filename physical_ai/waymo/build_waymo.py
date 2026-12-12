@@ -143,6 +143,9 @@ IN = [
      "Waymo 2026-02-02 宣布 160 億美元融資、估值 1,260 億美元（AP、Bloomberg、Fortune 2026-02-03）", "Waymo／Alphabet 與投資人（Alphabet 為主要出資者）", "只作對照，不進模型"),
     ("§", "D. 情境專屬輸入（A 樂觀／B 基準／C 保守；全部 Assumed）"),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_IN = {
     # 鍵前綴: (項目, 單位, A, B, C, 說明)
     "c35": ("自有車 VMT 轉換為 Robotaxi 的比例（閘門開啟時）2035", "%", 0.10, 0.03, 0.005, "與 tesla_robotaxi c35 相同；2027 起線性 × 閘門"),

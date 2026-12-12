@@ -1,0 +1,56 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+rel_27,0.95,x,Assumed,0.85,1.05,LightCounting 2025 排名：中際旭創第一（US$5.3B，+61%）、新易盛第二（US$3.5B，+189%，首次超過 Coherent）（Interested-party）,,可插拔份額 2027 ÷ 2026（相對值）,https://hellochinatech.com/p/zhongji-innolight-optical-transceiver：800G 約 35–40%、1.6T 約 50–70%（次級來源）,source2
+rel_28,0.9,x,Assumed,0.7,1.05,同上；新易盛、Coherent 搶 1.6T 份額,,可插拔份額 2028 ÷ 2026,美國 FCC 26-50（2026-07）光模組目前只列為揭露元件；1260H 清單（2026-06）（鉅亨轉引花旗）,
+rel_29,0.85,x,Assumed,0.6,1.05,同上,,可插拔份額 2029 ÷ 2026,—,
+us_27,0.9,x,Assumed,,,https://hao.cnyes.com/post/262773：花旗認為短期嚴格執行機率低；中國廠供美國大型雲端高速光模組約 60–70%,,美國限制情境：份額相對值 2027（Sens 用）,泰國產能不必然豁免（美國價值含量門檻 65%，2029 起 75%）,
+us_28,0.55,x,Assumed,,,同上,,美國限制情境：份額相對值 2028（Sens 用）,—,
+us_29,0.5,x,Assumed,,,同上,,美國限制情境：份額相對值 2029（Sens 用）,—,
+pxr_27,1.0,x,Assumed,0.9,1.05,網通模型每顆光學內容已含世代單價；本係數只在 Sens 動（降價快於模型）,,單價係數 2027（相對網通模型每顆內容；基準 1）,公司 10-23：價格體系健康、競爭有序（Interested-party）,
+pxr_28,1.0,x,Assumed,0.8,1.05,同上,,單價係數 2028,—,
+pxr_29,1.0,x,Assumed,0.72,1.05,同上,,單價係數 2029,—,
+oth_s,0.08,%,Assumed,0.05,0.12,https://finance.eastmoney.com/a/202603313690297170.html：國內營收 36.03 億元（9.4%），含國內 AI 的 400G／800G,,其他營收 ÷ 總營收（FY2025、FY2026）,光模組以外產品占 1.0%（搜狐轉載公司資料）,source
+g_oth,0.1,%,Assumed,0.0,0.2,國內營收 FY2025 +14.5%（公司）,,其他營收年增（FY2027 起）,—,
+gm_h2,0.465,%,Assumed,0.45,0.48,https://news.10jqka.com.cn/field/20260822/679192522.shtml：1H26 光模組毛利率 46.59%（+6.63pt）,,4Q26 毛利率（3Q26 已為實績，約 46.1%）,https://hellochinatech.com/p/zhongji-innolight-optical-transceiver：1Q26 46%（歷史新高）→ 2Q26 約 47%（推導）,source;source2
+gm_27,0.47,%,Assumed,0.43,0.49,1.6T、矽光占比上升（上推）vs 降價（下壓）,,毛利率 2027,https://pdf.dfcfw.com/pdf/H3_AP202610121830372080_1.pdf：光學元件與雷射約占成本 25–35%、DSP 等電子 20–28%（Singularity Research，次級來源）,source2
+gm_28,0.46,%,Assumed,0.4,0.48,同上；FY2024 光模組 34.65%、FY2025 42.61%（公司）,,毛利率 2028,—,
+gm_29,0.45,%,Assumed,0.36,0.47,同上,,毛利率 2029,—,
+h1_rev,41.778,RMB B,Verified,,,https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-08-21/doc-iniparan1339641.shtml：417.78 億元（+182.49%）,,1H26 營收,https://news.10jqka.com.cn/field/20260822/679192522.shtml：同值；光模組 413.55 億元,source;source2
+h1_gm,0.4659,%,Verified,,,公司 1H26 報告（同花順轉載，網址見 Sources）：46.59%,,1H26 毛利率（光模組，占營收 99%）,全公司毛利率未揭露：未找到（以光模組代用）,
+h1_ni,13.651,RMB B,Verified,,,https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-08-21/doc-iniparan1339641.shtml：136.51 億元（+241.70%）,,1H26 歸母淨利,https://news.10jqka.com.cn/field/20260822/679192522.shtml：同值,source;source2
+h1_eps,12.31,RMB,Verified,,,https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-08-21/doc-iniparan1339641.shtml：12.31 元,,1H26 基本 EPS,—,source
+q1_rev,19.5,RMB B,Interested-party,,,Hello China Tech（網址見 Sources）：Rmb 19.5bn（+192%）,,1Q26 營收,一季報原文：未找到,
+q_g,0.15,%,Assumed,0.05,0.25,2Q26 ÷ 1Q26 − 1 ≈ +14%（推導）；公司 10-23：訂單覆蓋到 2027、部分客戶給出 2028 指示,,4Q26 營收季增（3Q26 已為實績）,共識 FY2026 101.5 隱含 2H26 ≈ 59.7（季增約 +20%，推導）,
+tx,0.15,%,Assumed,0.12,0.18,高新技術企業 15%；海外子公司（泰國等）不同：未找到,,有效稅率,—,
+attr,0.932,x,Derived,0.9,0.97,東方財富轉載 FY2025 年報（網址見 Sources）：歸母 107.97 ÷ 淨利 115.8 億元,,歸母淨利 ÷ 淨利（含少數股權）,1H26 少數股權：未找到,
+sh_post,=722.447/613.33,十億股,Derived,,,"https://www.sohu.com/a/1091020082_122014422：總市值 7,224.47 億 ÷ 股價 613.33（2026-10-22 盤中）",,H 股發行後總股數,https://eu.36kr.com/en/p/3917474184195719：H 股 2026-07 發行，每股 HK$980,source2
+q_sh_h1,=h1_ni/h1_eps,十億股,Derived,,,歸母淨利 ÷ 基本 EPS,,1H26 加權股數,—,
+a25_rev_in,38.24,RMB B,Verified,,,https://eu.36kr.com/en/p/3917474184195719：382.4 億元（+60.25%）,,FY2025 營收,https://finance.eastmoney.com/a/202603313690297170.html：同值,source;source2
+a25_gm_in,0.4261,%,Verified,,,東方財富轉載 FY2025 年報（網址見 Sources）：光模組 42.61%（+7.96pt）,,FY2025 毛利率（光模組代用）,全公司毛利率：未找到,
+a25_ni_in,10.797,RMB B,Verified,,,https://eu.36kr.com/en/p/3917474184195719：107.97 億元（+108.78%）,,FY2025 歸母淨利,https://finance.eastmoney.com/a/202603313690297170.html：同值,source;source2
+a25_sh_in,=q_sh_h1,十億股,Derived,,,FY2025 年報 EPS：未找到；以 1H26 加權股數近似,,FY2025 股數（近似）,—,
+phi,=Q!B26,x,Derived,0.4,0.8,FY2026 錨點營業費用年增 ÷ 營收年增（Q 頁）,,營業費用（含減值與其他）成長對營收成長的彈性,FY2025 銷售＋管理＋研發＋財務費用 27.86 億元、銷售費用率 0.59%（公司）,
+opx_adj,0.0,pt,Assumed,-0.01,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +2 個百分點,
+sh_g,0.0,%,Assumed,-0.01,0.01,H 股發行後無已知增發；有回購（9 月 806.93–944.68 元成交）,,股數年變動,—,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年可插拔光模組 +84%,,AI 市場係數（Sens 用；FY2027 起）,±20%,
+gs_ni27,86.9,RMB B,Interested-party,,,"https://www.21jingji.com/article/20261023/c6f736ac52a4cda8658a9afc828059c5.html：高盛（9 月）2026、2027 約 404、869 億元，目標價 2,645 元",,高盛 FY2027 歸母淨利（單一券商）,H 股聯席保薦人之一（利害關係）,
+lc_dc26,22.8,US$B,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP202610121830372080_1.pdf：約 228 億美元（引 LightCounting）,,LightCounting 2026 全球數通光模組市場,網通模型 2026 可插拔 AI 光學較高（見 A 節）,source
+sh800,0.375,%,Interested-party,0.35,0.4,https://hellochinatech.com/p/zhongji-innolight-optical-transceiver：35–40%,,800G 份額（次級來源，中點）,Photon Cap：中際旭創＋新易盛約占 NVIDIA 800G 60%,source
+sh16,0.6,%,Interested-party,0.5,0.7,https://hellochinatech.com/p/zhongji-innolight-optical-transceiver：50–70%,,1.6T 份額（次級來源，中點）,https://eu.36kr.com/en/p/3917474184195719：1.6T 全球份額 50% 以上（未經證實的公開資訊）,source;source2
+pe_fair_andy,30,x,Assumed,,,先驗_Andy_中際旭創_20261024 Q8b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
+px,393.2,RMB,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（300308.SZ；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤，A 股）,v0.4.6 為 2026-11-13 收盤 466.20；v0.4.5 為 2026-11-05 收盤 493.33；原 v0.4.3：533.38（2026-11-04 收盤）；v0.4.2：553.00（2026-10-30）,
+px_hi,1416.88,RMB,Interested-party,,,"https://www.google.com/finance/quote/300308:SHE?hl=zh：52 週區間 337.00–1,416.88",,52 週高點,—,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法情境 B 的 FY2032 營收年增（v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 收斂路徑（fade_g）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
+fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
+fade_mA,,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,
+fade_mB,,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,
+fade_mC,,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,
+cons_tp,1321,RMB,Interested-party,,,"stockanalysis（S&P Global 彙整）預測頁：14 位分析師平均 1,321、中位數 1,400、區間 430–1,800（2026-10-25 擷取）",,市場共識目標價（賣方平均）,"同站統計頁 1,392.11（17 位）；兩頁家數不同，取預測頁；多數目標價訂於 10 月股價下跌前",
+cons_feps,=2/12*cons_eps27+10/12*cons_eps28,RMB,Derived,,,In 頁同花順共識 FY2027、FY2028 EPS（與本模型前瞻 EPS 同期間）,,共識 12 個月後前瞻 EPS（2/12 × FY2027＋10/12 × FY2028）,共識只放 Recon 與本列，不作校準,
+fc_nonop,=(0.379+0.014-0.183)/38.24,%,Derived,,,FY2025 年報利潤表（長江證券 2026-04-04 研報轉載，https://pdf.dfcfw.com/pdf/H3_AP202604061821029508_1.pdf）：投資收益 3.79、公允價值變動收益 0.14、財務費用 1.83 億元；營收 382.40 億元,,非營業損益 ÷ 營收（投資收益＋公允價值變動收益 − 財務費用；DCF 的 EBIT 由稅前利益扣除）,第三輪修正 29：PL 的「稅前利益」含利息與投資收益（與評價時加回的淨現金、長期股權投資重複），DCF 的 EBIT＝稅前利益 − 本值 × 營收；不影響 EPS,
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：CN 光通訊 同業 6 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 上證綜指 000001.SS 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 CN 光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,2.69,x,Derived,,,自算產業 β：CN 光通訊 同業 6 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 上證綜指 000001.SS 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 CN 光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（v0.4.2 起）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

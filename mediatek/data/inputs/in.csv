@@ -1,0 +1,70 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+pfc,1.0,x,Assumed,0.8,2.0,經濟日報 2026-05-03 轉述高盛：下一代 ASIC 平均單價為現行數倍（Interested-party）；凱基：v9 單價至少 +200%,,CY2028 起 ASIC 核心售價係數（第二顆 ASIC；Sens 用；基準 1）,基準沿用 Broadcom 模型規格（不另訂）；高值 2.0 只放 Sens,
+uf,1.0,x,Assumed,0.8,1.2,無,,聯發科 ASIC 顆數係數（Sens 用；CY2027 起）,±20%,
+m_core,0.45,x,Assumed,0.35,0.55,公司：ASIC 放量將使營業利益率上升（營業費用低；4Q25 法說）；ASIC 毛利率未揭露,,ASIC 核心（不含代購 HBM）毛利率,第二來源：未找到,
+hf26,=f_hbm*gb_tpu_26*hbm_A_26/1000/(core_tpu+f_hbm*gb_tpu_26*hbm_A_26/1000),x,Derived,,,In 頁 B、C 節,,CY2026 TPU 每顆營收中代購 HBM 的比例（Q 頁第四季毛利用）,—,
+gmadj,0.0,pt,Assumed,-0.02,0.02,無,,非 ASIC 毛利率調整（Sens 用；基準 0）,非 ASIC 毛利率為 FY2026 殘差（Derived），之後沿用,
+dc26,2.8,US$B,Interested-party,2.6,3.0,公司 3Q26 法說（科技新報 2026-10-30）：首款 AI 加速器 ASIC 9 月小量出貨，4Q26 預估貢獻 25 億美元；2027 年 160 億美元目標上緣（約 AI ASIC 市場 20%）。原 2Q26 講稿：超過 20 億美元,,公司 FY2026 資料中心（AI ASIC 為主）營收,經濟日報 2026-08-03 轉述高盛約 22 億美元；4Q25 法說為「超過 10 億美元」（一年內上修）,
+asic13,0.3,US$B,Assumed,0.1,0.6,公司：第一顆 ASIC 於 4Q26 量產（2Q26 講稿）,,其中 1–3Q26（量產前：NRE、樣品等；Q 頁全數放在 3Q）,1Q26 逐字稿：「第四季約 20 億美元」說法與年度說法不易區分（原文含糊）,
+fx_q1,31.2,NT$/US$,Interested-party,,,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2025/Quarterly%20Earnings%20Release-2025Q4/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf：1Q26 指引匯率 31.2,,1Q26 匯率（公司指引假設）,實際平均匯率：未找到,source
+fx_q2,31.6,NT$/US$,Verified,,,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf,,2Q26 平均匯率,風傳媒同值,source
+fx26,31.7,NT$/US$,Interested-party,30.5,33.0,公司 3Q26 法說：4Q26 指引匯率 31.7（3Q26 指引為 32）,,4Q26 匯率（公司 4Q26 指引假設；FY2026 ASIC 換算用）,實際平均匯率：未找到,
+q3_rev,=469.391-301.334,NT$B,Verified,,,"https://finance.technews.tw/2026/10/08/mtk-2454-202609-financial-report/：前 9 月 4,693.91 億；1H26 3,013.34 億（公司）",,3Q26 營收（月營收實績；7–9 月合計）,"https://statementdog.com/news/17861：3Q26 1,680.58 億，高於財測上緣 1,598 億",source;source2
+q3_mob,-0.03,%,Interested-party,-0.06,0.0,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf,,3Q26 手機季增（公司指引：持平至中個位數下滑）,只用來拆分 3Q 營收（等比例放大到實績）,source
+q3_sep,0.07,%,Interested-party,0.04,0.09,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf,,3Q26 智慧邊緣平台季增（公司指引：中至高個位數）,同上,source
+q3_pic,0.0,%,Interested-party,-0.02,0.02,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf,,3Q26 電源 IC 季增（公司指引：約持平）,同上,source
+q3_gm,0.463,%,Verified,0.463,0.463,公司 3Q26 法說（科技新報 2026-10-30）：毛利率 46.3%；原為指引 46%,,3Q26 毛利率（實績）,3Q26 財報約 10 月底公布（確切日期未找到）,
+q3_opx,=q3_rev*q3_gm-27.102,NT$B,Derived,,,公司 3Q26 法說（科技新報 2026-10-30）：營業利益 271.02 億、營業利益率 16.1%；研發 422.37 億,,3Q26 營業費用（毛利 − 營業利益 271.02 億）,2Q26 47.44（公司）,
+q4_mob,-0.14,%,Derived,-0.2,-0.05,"以公司 4Q26 營收指引中點 2,159.5 億反推：扣 AI ASIC 25 億美元後，非 ASIC 季減約 14%（科技新報 2026-10-30）；原為 −5%（旗艦新機帶動，財報狗轉述）",,4Q26 手機季增,供應鏈：11 月起手機需求轉弱（財報狗，Interested-party）,
+q4_sepx,-0.14,%,Derived,-0.2,-0.05,同上（非 ASIC 各業務同幅反推；3Q 為消費性旺季，4Q 季節性下滑）,,4Q26 智慧邊緣平台（不含 ASIC）季增,—,
+q4_pic,-0.14,%,Derived,-0.2,-0.03,同上,,4Q26 電源 IC 季增,—,
+q4_gmx,0.46,%,Assumed,0.445,0.47,公司：全年毛利率維持在 3Q 指引區間（2Q26 講稿）,,4Q26 非 ASIC 毛利率,1Q26 46.3%、2Q26 46.2%（公司）,
+q4_opx,56.1,NT$B,Interested-party,51.8,60.5,"公司 3Q26 法說（科技新報 2026-10-30）：4Q26 營收 2,101–2,218 億、毛利率 45% ± 1.5pt、營業費用率 26% ± 2pt",,"4Q26 營業費用（指引費用率 26% × 營收指引中點 2,159.5 億）",—,
+q_nonop,4.8,NT$B,Assumed,3.5,5.5,1Q26 4.13、2Q26 5.09（公司）,,3Q、4Q26 營業外淨額（每季）,US$5B 融資額度若動用，利息收入下降（Assumed）,
+q_tax,0.13,%,Assumed,0.1,0.16,1Q26 9.8%、2Q26 12.0%、FY2025 15.0%（公司）,,3Q、4Q26 有效稅率,—,
+q_nci,0.25,NT$B,Derived,,,1Q26 0.222、2Q26 0.270（公司）,,3Q、4Q26 非控制權益（每季）,—,
+q_sh,=27.882349/17.5,十億股,Derived,,,"3Q26 歸屬母公司淨利 27,882,349 千元 ÷ 基本 EPS 17.50（聯發科 2026 年第三季合併財務報告 p.6）＝1.5933 十億股；v0.3.7 以前用 2Q26 24.335 ÷ 15.28＝1.5926（Gemini G-A01 第 01 批 A01-mediatek-01）",,3Q、4Q26 加權股數,"3Q26 稀釋加權 1,596,282 千股（附註 6(32)，Gemini 讀值；本專案未逐字核對）與本值差 0.2%，在 1% 內",
+phi,0.3,x,Assumed,0.2,0.6,ASIC 營收放量所需營業費用低（公司 4Q25 法說：營業利益率上升）；FY2025 營業費用 +11.6%、營收 +12.3%（公司）,,營業費用成長對營收成長的彈性,高盛 2027 營業利益率 22%、2028 33%（Interested-party，經濟日報）,
+g_opx_min,0.06,%,Assumed,0.03,0.1,研發費用年增 FY2025 +12.4%（公司）,,營業費用年增下限,—,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +2 個百分點,
+nonop_f,18,NT$B,Assumed,10,24,FY2025 21.4、1H26 9.2（公司）,,營業外淨額（每年）,現金與流動金融資產 2Q26 198.4（公司）；US$5B 融資額度（2Q26 講稿）,
+tax,0.14,%,Assumed,0.12,0.17,FY2024 10.4%、FY2025 15.0%、1H26 10.9%（公司）,,有效稅率（FY2027 起）,—,
+nci,1.0,NT$B,Derived,,,FY2025 0.80、1H26 0.49（公司）,,非控制權益（每年）,—,
+sh_g,0.0,%,Assumed,-0.005,0.005,FY2025 1.592 → 2Q26 1.593 十億股（公司）,,加權股數年變動,員工酬勞股票：小,
+co_usd25,19.1,US$B,Verified,,,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2025/Quarterly%20Earnings%20Release-2025Q4/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf：191 億美元（年增 15.6%）,,公司 FY2025 美元營收,經濟日報同,source
+co_g26,0.09,%,Interested-party,0.07,0.1,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf,,公司 FY2026 美元營收年增（高個位數、目標區間上緣）,1Q26 法說為中至高個位數；3Q26 營收已超出指引,source
+co_sam27,80,US$B,Interested-party,70,80,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf：800 億美元,,公司 FY2027 資料中心 ASIC 可服務市場（SAM）,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q1/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf：700–800 億美元,source;source2
+co_sh27,0.175,%,Interested-party,0.15,0.2,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q2/Prepared%20remarks.pdf：由 10–15% 上調,,公司 FY2027 SAM 份額目標（15–20% 中點）,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2025/Quarterly%20Earnings%20Release-2025Q4/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf：10–15%（「相當安全」）,source;source2
+co_dc27sh,0.2,%,Interested-party,,,https://www.mediatek.com/hubfs/MediaTek%20Assets/Pdfs/Quarterly%20Earnings%20Release/2025/Quarterly%20Earnings%20Release-2025Q4/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf,,公司說法：FY2027 ASIC 占營收約 20%「可能」,—,source
+cons_rev26,662.3,NT$B,Interested-party,613.8,711.4,https://stockanalysis.com/quote/tpe/2454/forecast/（25 位分析師；2026-10-23 擷取）,,共識營收 FY2026,凱基 678.0,source
+cons_eps26,68.27,NT$,Interested-party,58.48,73.35,https://stockanalysis.com/quote/tpe/2454/forecast/（25 位）,,共識 EPS FY2026,凱基 68.97、Citi 68.53,source
+kgi_rev27,1110.805,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/mediatek-2454-tt_20260723_en.pdf,,凱基 FY2027 營收,—,source
+kgi_eps27,112.6,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/mediatek-2454-tt_20260723_en.pdf,,凱基 FY2027 EPS,Citi 133.87（經濟日報 2026-08-03）；高盛 132.18（2026-05）,source
+citi_eps27,133.87,NT$,Interested-party,,,https://udn.com/news/story/7252/9668107,,Citi FY2027 EPS,—,source
+kgi_eps28,246.6,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/mediatek-2454-tt_20260723_en.pdf,,凱基 FY2028 EPS,Citi 260.38；高盛 406.51（2026-05）,source
+citi_eps28,260.38,NT$,Interested-party,,,https://udn.com/news/story/7252/9668107,,Citi FY2028 EPS,—,source
+ss_asic28,50,US$B,Interested-party,48,52.5,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/mediatek-2454-tt_20260723_en.pdf：約 500 億美元（營收 67%）,,賣方 FY2028 AI ASIC 營收（凱基）,高盛 525 億美元（經濟日報 2026-08-03）、480 億美元（2026-05）,source
+ss_hu28,4.0,百萬顆,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/mediatek-2454-tt_20260723_en.pdf,,凱基假設：FY2028 v9 Humufish 出貨,—,source
+ss_asic27,14,US$B,Interested-party,12,20.3,https://udn.com/news/story/7252/9668107：120–160 億美元（同文另有 203 億美元）,,賣方 FY2027 AI ASIC 營收（高盛，區間中點）,—,source
+px,3350,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,"v0.3.7 前（v0.3.6）為 2026-11-13 收盤 4,120；v0.3.6 前（v0.3.5）為 2026-11-05 收盤 3,460；v0.3.2 為 2026-11-04 收盤 3715.0；v0.3.1 為 2026-10-30 收盤 3,915（markets/invest_map/data/prices.csv）；v0.1.3 為 10-22 收盤 4,010",
+pe_ttm,66.23,x,Interested-party,,,https://stockanalysis.com/quote/tpe/2454/,,近 12 月 P/E（stockanalysis）,companiesmarketcap 61.6,source
+fpe,32.38,x,Interested-party,,,https://stockanalysis.com/quote/tpe/2454/：stockanalysis.com 統計頁 Forward PE 38.75（2026-10-22 頁面，價格 4010）→ 前瞻 EPS 103.5；P/E＝2026-11-05 值 33.44（＝2026-11-04 基準 35.9 × 3460 ÷ 3715）× 工作單 px1113 2026-11-13 收盤 4120 ÷ 2026-11-05 收盤 3460（共識 EPS 不變）；工作單 px1120：P/E＝2026-11-13 值 39.82 × 2026-11-20 收盤 3350 ÷ 2026-11-13 收盤 4120（共識 EPS 不變）,,前瞻 P/E（2026-11-20 收盤 ÷ 資料商前瞻 EPS）,"v0.3.6 為 39.82（2026-11-13）；v0.3.5 為 33.44（2026-11-05）；v0.3.2 為 35.9（2026-11-04）；v0.3.1 為 38.75（10-22 頁面，價格 4,010；與當時現價 3,915 不同日）",source
+cons_feps,=px/fpe,NT$,Derived,,,stockanalysis 前瞻 P/E 38.75,,共識前瞻 12 月 EPS（現價 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_tp,6067,NT$,Interested-party,4000,10369,"https://stockanalysis.com/quote/tpe/2454/forecast/：28 位分析師平均 6,067、中位數 5,861、區間 4,000–10,369（2026-10-23 擷取）",,市場共識目標價（賣方平均）,"stockanalysis 首頁：27 位 6,075",source
+nim5,"=AVERAGE(111421/493415,118141/548796,76979/433446,106387/530586,105319/595966)",%,Derived,,,stockanalysis 財報頁：FY2021–25 營收與淨利,,近五年平均淨利率（FY2021–25；對照用）,十年平均（2016–2025）：未找到（2016–2020 營收與淨利未取得）；收斂法依工作單改用最後一年 × 0.8,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（FY2029 與「FY2029 × 0.8」的中點）,—,
+fade_mC,0,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,
+beta_u,1.429,x,Analogy,,,自算產業 β：TW 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 ^TWII（加權指數） 迴歸，Hamada 去槓桿、現金修正）：中位數 1.64；Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）：0.67 × 1.64 ＋ 0.33＝1.429（同業表與方法：docs/plan/自算產業β_20261105.md）,,產業無槓桿 β：自算 TW 半導體（同業 13 家中位數，現金修正、Blume 調整）,Sens 低／高改為 β_u ∓ beta_du（v0.3.1）；取代 Damodaran 表（Andy 2026-11-05 22:55）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版 beta_u 低／高欄（中位數 × 0.8 再 Blume 1.209／中位數未調整 1.64）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+cb_bv,111.338,NT$B,Verified,,,"公司 3Q26 合併財務報告（出處 A：英文版，會計師核閱；https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Financial%20Reports/2026/Q3%20Consolidated%20Report.pdf；頁碼為報告頁腳；2026-11-15 讀取） p.4–5：應付公司債 111,338,386 千元",,可轉債帳面（IFRS 負債組成；已含在 debt_v）,"＝面額 123,407,700 − 未攤銷折價 12,069,314（千元）；到期 2031-09-08",source
+cb_face,123.408,NT$B,Verified,,,"公司 3Q26 合併財務報告（出處 A：英文版，會計師核閱；https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Financial%20Reports/2026/Q3%20Consolidated%20Report.pdf；頁碼為報告頁腳；2026-11-15 讀取） 附註 6(19)（p.38–39）：發行 US$3,900 million，面額 NT$123,407,700 千元，零息，2026-09-08～2031-09-08，到期以本金贖回",,可轉債面額（到期贖回金額）,"Sens「可轉債以面額計債務」用；籌資活動調節表（p.91）發行現金流 122,795,106 千元",source
+cb_cp,4513.75,NT$,Verified,,,"公司 3Q26 合併財務報告（出處 A：英文版，會計師核閱；https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Financial%20Reports/2026/Q3%20Consolidated%20Report.pdf；頁碼為報告頁腳；2026-11-15 讀取） 附註 6(19)：轉換價 NT$4,513.75／股（可調整）；發行後三個月起可轉換",,可轉債轉換價（每股）,現價 ÷ 轉換價見下一列；> 80% 時基準應改評估稀釋,source
+cb_px,=px/cb_cp,x,Derived,,,＝px ÷ cb_cp,,現價 ÷ 轉換價（價內程度）,"=IF(px/cb_cp<0.8,""基準不計稀釋的前提成立：本列低於 80%"",""本列已達 ""&TEXT(px/cb_cp,""0%"")&""，超過 80% 門檻：依本模型讀法應評估全數轉換。基準暫維持帳面計債務、不計稀釋；兩種處理的目標價見 Sens 頁「可轉債處理敏感度」，是否改基準待決定"")",
+cb_sh,=cb_face/cb_cp,十億股,Derived,,,"＝面額 cb_face ÷ 轉換價 cb_cp（123.408e9 ÷ 4,513.75 ≈ 0.02734 十億股）",,全數轉換時新增股數,Sens「可轉債視為全數轉換」用（債務減 cb_bv、股數加本列；Comparable 以 EPS 稀釋同比例調整）,

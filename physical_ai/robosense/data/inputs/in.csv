@@ -1,0 +1,47 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+u_a_h1,43.66,萬顆,Verified,,,"公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：上半年 ADAS 出貨 436,600 顆（+98.0%）",,2026 上半年 ADAS LiDAR 出貨,,source
+u_a_q3,45.04,萬顆,Interested-party,,,Gasgoo 2026-10-09：速騰聚創 Q3 LiDAR 出貨 59.56 萬顆（ADAS 45.04 萬、機器人 14.52 萬）https://autonews.gasgoo.com/articles/market-industry/robosense-quarterly-lidar-sales-hit-new-high-in-q3-2026-2108495209121140737,,2026 Q3 ADAS LiDAR 出貨,公司季度公告經媒體報導；財報未出,source
+u_r_h1,28.26,萬顆,Verified,,,"公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：機器人 LiDAR 282,600 顆（+510.4%）",,2026 上半年機器人等 LiDAR 出貨,,source
+u_r_q3,14.52,萬顆,Interested-party,,,Gasgoo 2026-10-09：速騰聚創 Q3 LiDAR 出貨 59.56 萬顆（ADAS 45.04 萬、機器人 14.52 萬）https://autonews.gasgoo.com/articles/market-industry/robosense-quarterly-lidar-sales-hit-new-high-in-q3-2026-2108495209121140737,,2026 Q3 機器人等 LiDAR 出貨,Q3 機器人出貨低於 Q2（H1 28.26 萬）；原因未找到,source
+rho,0.47,%,Assumed,0.44,0.5,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：機器人營收占產品銷售營收「近一半」（未給金額）,,機器人占產品營收比重（2026 上半年）,低 44%、高 50% 為對「近一半」的讀法；用於拆出 ADAS 與機器人單價,source
+prod_h1,958.003,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf,,2026 上半年產品營收,解決方案 17.2、服務與其他 44.5（技術開發服務專案）,source
+asp_a0,=prod_h1*(1-rho)/u_a_h1*100,RMB/顆,Derived,,,（產品營收 × (1 − 機器人比重) ÷ ADAS 出貨）；公司未揭露單價,,ADAS LiDAR 平均單價（2026 上半年，推導）,"對照線模型 ADAS LiDAR 單價 200 美元（約 1,300 人民幣；Analogy 150–300 美元）",
+asp_r0,=prod_h1*rho/u_r_h1*100,RMB/顆,Derived,,,（產品營收 × 機器人比重 ÷ 機器人出貨）；含割草機、配送、人形等混合,,機器人等 LiDAR 平均單價（2026 上半年，推導）,公司未揭露單價,
+oth26,130.0,RMB m,Assumed,80.0,200.0,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：上半年解決方案 17.2＋服務與其他 44.5＝61.7（含一次性技術開發服務專案）,,FY2026 解決方案、服務與其他營收（上半年 61.7）,下半年假設 68；觸覺、關節模組 Q4 開始交付,source
+fade_r,0.75,x,Assumed,0.55,0.9,基數放大後增速遞減；高＝增速衰減慢,,機器人出貨年增每年衰減係數（FY2028 起 ×本值）,,
+gm0,0.22,%,Assumed,0.19,0.25,上半年 21.8%、Q2 21.9%（IFRS）；FY2025 26.5%、Q4'25 28.5%、TTM 24.5%（公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf、公司 2025 年度業績（2026-03-25；經 AAP、北京商報、36氪報導）https://www.aap.com.au/aapreleases/cision20260325ae18999）,,毛利率起點（FY2026）,下半年機器人占比提高（機器人毛利率較高）與 ADAS 單價下降、原料漲價互抵；低／高 Assumed,source
+e_ox,=((646.674+128.073+168.021)/(615.43+274.24)-1)/(1941.008/1649-1),x,Derived,0.2,0.55,FY2024→FY2025：營業費用 942.8 ÷ 889.7＝+6.0%，營收 +17.7%（公司 2025 年度業績（2026-03-25；經 AAP、北京商報、36氪報導）https://www.aap.com.au/aapreleases/cision20260325ae18999；stockanalysis.com HKG:2498 income statement（資料商彙整；讀取 2026-11-24）https://stockanalysis.com/quote/hkg/2498/financials/income-statement/）,,營業費用（研發、銷售、行政）對營收成長的彈性,上半年費用 +13.6%（514.0 vs 443.9）÷ 營收 +30.2%＝0.45；低／高 Assumed,source
+oi26,170.0,RMB m,Assumed,100.0,200.0,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：上半年 其他收入 45.7＋其他損益 73.5（含出售聯營部分股權利得、匯兌收益）＋財務淨收入 19.9＋聯營 −8.1＋減值迴轉 0.8＝131.8,,FY2026 其他收入淨額（其他收入、其他損益、財務、聯營；公司列在營業虧損內的其他項目）,下半年假設 +38（不含一次性利得）,source
+oi_lt,90.0,RMB m,Assumed,30.0,150.0,上半年其他收入 45.7（利息、增值稅退稅、補助）＋財務淨收入 19.9（含利息收入，現金下降中）,,FY2027 起其他收入淨額（其他收入、利息、聯營；不預測匯兌與處分利得）,FY2025 業外合計 +222（資料商：稅前 −125.7 減營業利益 −347.7），含一次性項目,
+sh_26,467.5,百萬股,Derived,,,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：上半年加權 466.67 百萬股（不含未歸屬限制性股份）,,FY2026 平均股數,下半年略增,source
+tax_w,0.15,%,Analogy,0.1,0.25,中國高新技術企業 15%（類比法定優惠稅率）；累計虧損與研發加計扣除未建模,,所得稅率（只對正的稅前利益）,FY2025 所得稅 19.3（資料商）；上半年 2026 稅利益 0.04,
+pay_r,0.0,%,Interested-party,,,公司 2025 年度業績（2026-03-25；經 AAP、北京商報、36氪報導）https://www.aap.com.au/aapreleases/cision20260325ae18999：未見派息；公司虧損,,配息率,只用於收支關卡,source
+px,13.32,HK$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：2498.HK 2026-11-20 收盤 13.32,,股價（2026-11-20 收盤，港元）,11-11 收盤 16.47 → 11-20 13.32（−19.1%，同檔；全球 AI 與半導體股同週大跌，非資料錯誤）,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hk,7.8426,HKD/USD,Verified,,,Yahoo Finance HKD=X 2026-11-20（physical_ai/data/closes2_20261109_20261120.csv）,,美元兌港元（2026-11-20）,,
+fx_cn,6.6665,CNY/USD,Verified,,,Yahoo Finance CNY=X 2026-11-20（同檔）,,美元兌人民幣（2026-11-20）,,
+hkcny,=fx_hk/fx_cn,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣（每 1 人民幣兌港元）,目標價＝人民幣每股價值 × 本列,
+sh_v,471.24,百萬股,Derived,466.7,,stockanalysis.com HKG:2498 statistics（資料商；財務更新 2026-11-23）https://stockanalysis.com/quote/hkg/2498/statistics/：471.24 百萬股,,評價日股數,低＝上半年加權基本股數 466.67（公司）；庫藏股 12.48 百萬股（2026-06-30，公司公告）是否已含在內未核對；RSU／選擇權未取得,source
+bb_post,0.0,RMB m,Assumed,0.0,,未取得 6-30 後買回金額；上半年僅買回 21.5 萬股（公司公告）,,6-30 後買回付出現金（未取得）,,
+cash_v,=2057.3+442.855+149.689,RMB m,Verified,2057.3,,"公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：公司口徑現金、定存、受限款合計 2,057.3；加攤銷成本金融資產（結構性存款等，性質假設為流動）與流動 FVTPL",,"現金及流動金融資產（2026-06-30）＝現金 940.3＋定存 1,109.1＋受限現金 8.0＋攤銷成本金融資產 442.9＋公允價值計入損益（流動）149.7","低＝公司口徑 2,057.3；不含非流動定存 20.4 與非流動 FVTPL 191.9",source
+debt_v,525.4,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf,,銀行借款（2026-06-30；流動 371.0＋非流動 154.4）,,source
+lease_v,144.2,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf,,租賃負債（2026-06-30）,上半年因新增租賃由 31.3 增至 144.2,source
+h1fcf,=-419.7-172.2,RMB m,Derived,,,公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf：營業現金流 −419.7；資本支出以物業廠房淨額增加 172.2（464.9 − 292.7）代，未取得現金流量表資本支出,,2026 上半年自由現金流（營業現金流 − 資本支出）,Stub（下半年）FCFF＝FY2026 模型 FCFF − 本列,source
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與極智嘉、中際旭創模型同一取值，跨模型一致；逾期：與股價基準日相差逾 2 個交易日）,,無風險利率（人民幣 10 年期國債）,,source
+crp,0.0091,%,Interested-party,,,Damodaran Country Risk Premium（2026-01-05）：China 0.91%（與其他中國模型同值）,,中國國家風險溢酬,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+beta,1.6,x,Analogy,=E{r}-0.3,=E{r}+0.3,資料商顯示本公司 5 年 β 0.24（stockanalysis.com HKG:2498 statistics（資料商；財務更新 2026-11-23）https://stockanalysis.com/quote/hkg/2498/statistics/，上市未滿 2 年，不採用）；類比上市虧損硬體同業：極智嘉模型採 1.70（Blume，同業 5 家）,,β（同業 4 家中位數＋本公司，Blume 調整）,取 1.60（較極智嘉略低，因毛利與現金部位）；第二來源未取得；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.01,%,Assumed,,,rf ＋ 1pt,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+fc_da,0.045,%,Assumed,0.03,0.07,物業廠房淨額 292.7→464.9（上半年新增 172.2）、使用權資產 28.9→135.7；折舊攤銷金額未取得,,折舊攤銷 ÷ 營收,上限含新廠投產後的折舊,
+fc_cx,0.08,%,Assumed,0.05,0.14,"上半年物業廠房淨額增加 172.2 ÷ 營收 1,019.7＝17%（擴廠高峰）；穩態假設 8%",,資本支出 ÷ 營收,FY2025 資本支出未取得,
+fc_wc,0.3,%,Derived,0.15,0.4,"（應收＋存貨 − 應付 − 合約負債）÷ 營收：FY2025 (800.3＋395.2−545.7−20.5)＝629.3 ÷ 1,941.0＝32%；2026-06-30 686.8（公司 2026 年中期業績公告（港交所 2498，2026-08-26）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601087.pdf）",,營運資金增加 ÷ 營收增量,以水準比例代增量比例（FY2024 資產負債表未取得）,source
+dps_tgt,0.0,RMB,Assumed,,,未派息,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：EV ÷ 營收）,,
+ev_med,"=MEDIAN(ev_hsai,ev_oust,ev_mbly,ev_hor)",x,Derived,"=MEDIAN(ev_hsai,ev_mbly)","=MEDIAN(ev_oust,ev_hor)",少於 8 家，不做迴歸（第 10 節第 7 條）；另有奧比中光 688322、Innoviz 等未取得報價日同日資料，不納入,,同業 EV ÷ 近四季營收中位數（4 家，進 Comparable）,敏感度低＝禾賽與 Mobileye（兩家倍數最低）中位數；高＝Ouster 與地平線（兩家最高）中位數,
+ev_self,=(px*sh_v/hkcny-(cash_v-debt_v-lease_v-bb_post))/(1941.008-783.207+1019.749),x,Derived,,,"市值（現價 × 股數 ÷ 匯率）− 淨現金，÷ TTM 營收 2,177.55（FY2025 − 上半年 2025 ＋ 上半年 2026）",,速騰現行 EV ÷ 近四季營收（2026-11-20；只作對照）,,
+rel_k,"=0.245/MEDIAN(0.404,0.463,0.486,0.647)",x,Assumed,0.35,1.0,EV ÷ 營收隨毛利率縮放：速騰 TTM 毛利率 24.5% ÷ 同業中位數 47.5%（資料商）＝0.52,,相對倍數調整係數（速騰 TTM 毛利率 ÷ 同業毛利率中位數）,低＝速騰現行相對倍數（約 0.35；建置時寫入常數）；高＝1.00（不調整）,

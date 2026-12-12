@@ -1,0 +1,60 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+split_r,5,x,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：普通株式 1 株につき 5 株の割合で株式分割,,股票分割比率（1 股分為 5 股；基準日 2026-11-20，生效 2026-11-21）,physical_ai/data/closes2_20261109_20261120.csv.splits.txt（6861.T 2026-11-19 分割 5.0）；csv 收盤為分割調整後價格。Hist 頁 EPS、股利、股數為分割前原文，PL 頁除以 split_r（Derived）,source;source2
+sh_iss,243.207684,百萬股,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：期末発行済株式数 243,207,684 株",,發行股數（2026-09-20，分割前）,,source
+sh_trs,0.682755,百萬股,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：期末自己株式数 682,755 株",,自己株式數（2026-09-20，分割前）,,source
+sh_v,=(sh_iss-sh_trs)*split_r,百萬股,Derived,,,"＝(243.207684 − 0.682755) × 5 ＝ 1,212.62 百萬股",,評價日股數（分割後）＝(發行 − 自己株式) × split_r,無 RSU、選擇權或潛在股份揭露（決算短信未列潛在株式調整後 EPS）→ DCF 標準規格第 3 節不另加,
+sh_26,=242.525062*split_r,百萬股,Derived,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：期中平均株式数 242,525,062 株（分割前）",,FY2026 平均股數（分割後；中間期平均 × split_r）,,source
+h1_rev,735.399,¥B,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：売上高 735,399 百萬日圓（+34.9%）",,FY2026 上半 營收,"前年同期 545,300",source
+h1_cogs,105.433,¥B,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf,,FY2026 上半 營業成本（売上原価）,毛利率 85.7%（Derived）,source
+h1_sga,221.703,¥B,Verified,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf,,FY2026 上半 營業費用（販管費）,,source
+h1_op,408.262,¥B,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：408,262（+50.0%）",,FY2026 上半 營業利益,,source
+h1_nonop,=18.799-2.713,¥B,Derived,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：受取利息 13,967、持分法 3,202、為替差損 1,992",,"FY2026 上半 業外收支淨額（營業外收益 18,799 − 費用 2,713）",,source
+h1_ni,298.675,¥B,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：298,675（+49.4%）；EPS 1,231.53（分割前）",,FY2026 上半 歸屬母公司淨利,,source
+h1_dom_g,0.214,%,Verified,,,公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf：上期 國內 +21.4%,,FY2026 上半 國內營收年增（日圓）,,source
+h1_ovs_lc,0.273,%,Verified,,,公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf：上期 海外 円ベース +41.8%、現地通貨 +27.3%,,FY2026 上半 海外營收年增（當地貨幣）,北中南米 +21.8%、アジア +39.5%、欧州・その他 +12.5%（現地通貨）,source
+h1_fx,=1.418/1.273-1,%,Derived,,,公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf：海外 +41.8% ÷ +27.3%；為替影響額 売上 約 +519 億、営業利益 約 +384 億,,FY2026 上半 匯率換算效果（(1＋日圓增速) ÷ (1＋當地貨幣增速) − 1）,平均匯率 上期 USD 160（前年 146）、EUR 185（166）、CNY 23.5（20.3）,source
+gd26,0.19,%,Assumed,0.16,0.22,上半 +21.4%（Verified）；下半基期較高（FY2025 下半營收 624.0 vs 上半 545.3，Derived）,,FY2026 全年 國內營收年增,低／高 ±3pt,
+go26,0.25,%,Assumed,0.21,0.28,上半 +27.3%（Verified）；業種別上半 海外 半導體・液晶 +65%、電機・精密 +35%、自動車 +10%（公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf）,,FY2026 全年 海外營收年增（當地貨幣）,,source
+fx26,0.08,%,Assumed,0.05,0.1,上半 +11.4%（Derived）；2026-11-20 USDJPY 159.71（Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv；分割調整後））≈ 上半平均 160,,FY2026 全年 海外匯率換算效果,下半前年同期平均匯率未取得 → 下半效果假設約 +4–5%，全年約 +8%,source
+gm26,0.855,%,Assumed,0.85,0.86,上半 85.7%（Derived）；FY2025 83.0%、FY2024 83.8%（Hist）,,FY2026 毛利率,,
+sga26_r,0.3,%,Assumed,0.29,0.31,上半 30.1%（Derived）；FY2025 32.1%,,FY2026 營業費用率（販管費 ÷ 營收）,,
+e_sga,0.7,x,Assumed,0.5,0.9,FY2023→FY2025 販管費年複合 10.4%、營收 9.9%（Derived）：近 1 倍；FY2026 上半 販管費 +24.1% vs 營收 +34.9%（槓桿）,,營業費用彈性（販管費增速 ＝ 彈性 × 營收增速 ＋ (1 − 彈性) × 底線增速）,直銷人員為主的費用結構，降速時費用不隨營收等比例下降,
+sga_fl,0.06,%/年,Assumed,0.04,0.08,未取得公司人員增速揭露,,營業費用底線增速（人員與據點擴張）,,
+nonop,32.0,¥B,Assumed,20.0,45.0,FY2025 40.0（含匯差）、FY2024 11.2、FY2023 24.3（Hist，Derived）；上半 FY2026 16.1,,業外收支淨額（受取利息、持分法、匯差）FY2027 起每年；FY2026＝上半實績＋本值 ÷ 2,現金與有價證券約 3.2 兆日圓 × 利率；不隨現金成長外推,
+tax_r,0.3,%,Derived,0.29,0.31,FY2025 190.570 ÷ 635.756 ＝ 30.0%；上半 FY2026 29.6%（公司 2026年3月期 決算短信〔日本基準〕(連結)（2026-04）https://www.keyence.co.jp/pdf/EarningsRelease_202604_ja.pdf、公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf）,,有效稅率,,source
+dps_26,=325/split_r+65,¥,Interested-party,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：中間 325 円（分割前）、期末予想 65 円（分割後；不考慮分割為 325 円、年間 650 円）,,FY2026 每股股利（分割後；中間 325 円 ÷ 5 ＋ 期末 65 円予想）,"公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf：配當總額予想 1,576 億円",source;source2
+pay_r,0.3,%,Derived,,,"FY2025 550 ÷ 1,835.63 ＝ 30.0%（公司 2026年3月期 決算短信〔日本基準〕(連結)（2026-04）https://www.keyence.co.jp/pdf/EarningsRelease_202604_ja.pdf）",,FY2027 起配息率（股利 ÷ 淨利）,只用於收支關卡；不進 DCF,source
+px,14025,¥,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv；分割調整後）：6861.T 2026-11-20 收盤 14,025",,股價（2026-11-20 收盤，分割調整後）,"分割前口徑約 70,125（＝14,025 × 5；Derived）。11-13 收盤 14,916、11-19 14,690（同檔）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+val_date,"=DATE(2027,3,20)",日期,Derived,,,會計年度末；DCF 明確期 FY2027–FY2032 由此折現,,評價日（FY2026 期末）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,2027-03-20 → 2027-11-20,,評價日到目標時點（年）,,
+cash_v,=698.507+803.618,¥B,Derived,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：現金及び預金 698,507、有価証券 803,618（Verified 原文相加）",,現金及預金＋有價證券（2026-09-20）,,source
+inv_v,1691.841,¥B,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：1,691,841",,投資有価証券（2026-09-20）,內容（債券、存款、持分法投資）明細未取得,source
+inv_k,1.0,x,Assumed,0.8,,基準按帳面全額；低案 80%（長期債券與持分法投資的市價、流動性折價未取得）,,投資有価証券計入比例,,
+debt_v,0.0,¥B,Verified,,,"公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：無借入金等有息負債科目；固定負債合計 11,853",,有息負債與租賃負債,日本基準營業租賃不入表（未取得金額）,source
+stub_frac,0.5,x,Derived,,,半年 ÷ 一年；上半現金流量表未取得，以全年 FCFF 的一半代,,Stub 期 FCFF 比例（2026-09-20 → 評價日 2027-03-20，FY2026 FCFF 的一半）,,
+stub_div,=325*(sh_iss-sh_trs)/1000,¥B,Derived,,,公司 2027年3月期 第2四半期（中間期）決算短信（2026-10-29）https://www.keyence.co.jp/pdf/EarningsRelease_202610_ja.pdf：中間配當 325 円（分割前）,,Stub 期支付的股利（FY2026 中間 325 円 × 分割前流通股；2026-12 支付）,,source
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/fanuc、harmonic_drive 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,與現價日相差逾 2 個交易日：逾期（跨模型一致，下次全面改版更新）,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 Nabtesco v0.1.1 同值）,,日本國家風險溢酬,,
+beta,"=MEDIAN(0.67*1.02+0.33,0.67*MEDIAN(1.48,1.14,1.70,0.85,0.83,0.98)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com statistics 頁：Keyence 5 年 β 1.02（2026-10-23）；同業 6 家 5 年 β 中位數 1.06（Cognex 1.48、Omron 1.14、Novanta 1.70、Hexagon 0.85、SMC 0.83、Fanuc 0.98）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+fc_da,0.015,%,Derived,0.012,0.018,"FY2025 17.227 ÷ 1,169.289 ＝ 1.5%；FY2024 1.4%（公司 2026年3月期 決算短信〔日本基準〕(連結)（2026-04）https://www.keyence.co.jp/pdf/EarningsRelease_202604_ja.pdf）",,折舊攤銷 ÷ 營收,,source
+fc_cx,0.02,%,Assumed,0.012,0.03,有形固定資產取得：FY2025 28.371（2.4%）、FY2024 14.342（1.4%）、FY2023 12.492（1.3%）,,資本支出 ÷ 營收,補足資料「設備投資額」FY2025 四季合計含無形；FY2026 上半 100 億（公司 2026年度 第2四半期 決算補足資料（2026-10-29）https://www.keyence.co.jp/pdf/FinancialResults_202610_ja.pdf）,source2
+fc_wc,0.38,%,Derived,0.3,0.45,（應收＋存貨 − 應付）÷ 營收：FY2025 38.8%、FY2024 36.2%、FY2023 38.4%（Hist）,,營運資金增加 ÷ 營收增量,以營運資金占營收比率代增量比率,
+dps_tgt,140,¥,Assumed,120,160,FY2026 期末 65 円（基準日 2027-03-20，6 月支付）＋FY2027 中間（假設約 75 円）,,評價日到目標時點之每股股利（分割後）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
+pe_med,"=MEDIAN(pe_cgnx,pe_omron,pe_hexa,pe_novt,pe_smc,pe_fanuc)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）,,同業前瞻 P/E 中位數（6 家；進 Comparable）,,
+pe_vm,"=MEDIAN(pe_cgnx,pe_omron,pe_hexa,pe_novt)",x,Derived,,,第 10 節第 18 條：依商業模式並列子群中位數,,子群中位數：視覺與量測 4 家（純展示）,,
+pe_fa,"=MEDIAN(pe_smc,pe_fanuc)",x,Derived,,,,,子群中位數：FA 零組件 2 家（純展示）,,
+cons_eps26,491.2,¥,Interested-party,,,"MarketScreener KEYENCE 財務頁（共識 16 位；讀取 2026-11-20 收盤後）https://ca.marketscreener.com/quote/stock/KEYENCE-CORPORATION-105520876/finances/：EPS 491.2（FY2025 367.1＝1,835.63 ÷ 5，確認為分割後口徑）",,共識 FY2026（2027年3月期）EPS（分割後）,對照用（不進目標價）；財報後（10-29 中間決算後）,source
+pe_self,=px/cons_eps26,x,Derived,,,"＝14,025 ÷ 491.2；資料商頁面 2027E P/E 28.6 倍一致",,Keyence 現行前瞻 P/E（現價 ÷ 共識 FY2026 EPS）,對照：traders.co.jp 2026-11-16 PER 31.25（分割前口徑）,
+rel_k,1.0,x,Assumed,,=pe_self/pe_med,1.00（未調整：缺 Keyence 與同業的 10 年前瞻 P/E 歷史；tools/data/fwd_mult_hist.csv 無 6861）,,相對倍數調整係數,高案＝現行 Keyence P/E ÷ 同業中位數（維持現行溢價）；第 10 節第 18、47 條：列為承重輸入,
+cons_tp,19906.25,¥,Interested-party,,,"MarketScreener KEYENCE 財務頁（共識 16 位；讀取 2026-11-20 收盤後）https://ca.marketscreener.com/quote/stock/KEYENCE-CORPORATION-105520876/finances/：16 位分析師平均 19,906.25、評等 BUY（2026-11-20）",,賣方平均目標價（分割後；對照用，不進目標價）,"2026-07-17 株予報 平均 91,142（分割前）、2026-07-30 Simply Wall St 92,250（分割前，16 位）",source
+kshr,0.25,%,Assumed,,,未取得（線 6 份額頁 F18「未取得」）,,Keyence 占「五線歸因」工業感測與機器視覺市場份額（基準）,區間見 kshr_lo／kshr_hi；只用於實體AI 頁,
+kshr_lo,0.1,%,Assumed,,,Cognex、Omron、Sick、Basler 等分食,,同上（低端）,只用於實體AI 頁,
+kshr_hi,0.4,%,Assumed,,,感測器（光電、位移）Keyence 一般被視為日本龍頭；全球份額未取得,,同上（高端）,只用於實體AI 頁,
+usdjpy,159.707001,¥/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv；分割調整後）：JPY=X 2026-11-20 收盤 159.707,,美元兌日圓（2026-11-20）,,source

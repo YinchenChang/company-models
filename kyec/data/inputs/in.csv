@@ -1,0 +1,47 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+mf,1.0,x,Assumed,0.8,1.2,無,,AI 部署係數（Sens 用；FY2027 起乘在加權顆數上）,±20%,
+ai_25,0.275,%,Interested-party,0.25,0.3,Morgan Stanley：2025 年 AI 占營收 25–30%（2026-06-23）,,2025 年 AI 加速器測試營收 ÷ 營收,中央社 2026-03-06：法人稱 AI 相關測試超過 25%；只用於 FY2025 欄拆分,
+ai_26,0.35,%,Interested-party,0.28,0.45,Morgan Stanley：2026 年超過 35%（2026-06-23）；中央社 2026-03-06：法人預估超過 30%,,2026 年 AI 加速器測試營收 ÷ 營收（校準用）,媒體另稱「AI 相關」2026 年 70% 以上（理財周刊 2026-09-01、優分析 2026-09-18），口徑含 CPU、網通等，不採；公司 2Q26 資料處理應用占營收 36.3%（poorstock 摘要公司簡報），上限參考,
+capex_26,42.0,NT$B,Derived,35.0,50.0,董事會 2026 年預算 500 億（2026-07 由 393.72 億上修；工商時報 2026-07-28、理財周刊 2026-09-24）；約五成用於廠房與無塵室（Morgan Stanley）,,2026 年資本支出（現金口徑）,1H26 現金資本支出 67.9＋71.0＝138.9 億（poorstock 摘要公司簡報）；2025 年預算約 370 億、現金 323.6 億 → 現金約為預算 87%；基準＝下半年加速（Assumed），高＝預算全額,
+m_cx,0.1,%,Assumed,0.06,0.15,無：公司未拆分維持與擴產,,維持性資本支出 ÷ 營收,測試機汰換與升級（Assumed）,
+rev24,=34.93354/1.3008,NT$B,Derived,,,2025 年營收 349.34 億、年增 30.08%（雅虎新聞 2026-01-27）,,2024 年營收（κ 校準用）,HiStock：2025 年累計年增 30.1%,
+dr,0.11,%/年,Assumed,0.09,0.14,約一半用於廠房與無塵室（Morgan Stanley 2026-06-23）：0.5 ÷ 6＋0.5 ÷ 20 ≈ 0.11,,新增資本支出的年折舊率（設備約 5–6 年、廠房約 20 年的混合）,Recon 以同一公式回測 FY2026 折舊,
+ret,0.05,%/年,Assumed,0.0,0.1,無,,既有折舊每年到期比例,—,
+v_cc,0.2,%,Assumed,0.1,0.3,季資料（Q 頁）：營收 1Q25 73 億 → 2Q26 111 億，現金營業成本只從 32 億增至 40 億（斜率約 0.2；同季比較 2Q25→2Q26 約 0.14，Q 頁）,,變動現金營業成本 ÷ 營收（電力、耗材、直接人工）,公司：二季產能擴充後折舊、電費、人力成本上升（理財周刊 2026-09-24）；固定部分 F 由 FY2026 錨點推得,
+q3_rev,12.142259,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，companyId 2449；2026-11-15 讀取）：營業收入合計 12,142,259 千元（1–9 月累計 33,475,818）",,3Q26 營收（財報單季）,MoneyDJ 轉載公開資訊觀測站重大訊息（2026-11-05 董事會通過 115 年前三季合併財報）：https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=2bcf599f-fe54-431a-8b6a-467b995f9ff7：前三季 334.76 − 上半年 213.34 億（同值）；月營收 7–9 月 39.91／40.80／40.71 億（https://finance.technews.tw/2026/10/08/kyec-2449-202609-financial-report/）,source;source2
+q4g,0.15,%,Assumed,0.08,0.22,公司未給量化指引；法人估 4Q 季增約 20%（理財周刊 2026-09-01；優分析 2026-09-18 估 145.59 億）,,4Q26 營收季增,Rubin 首批測試延到 3Q 底、4Q 放量（優分析 2026-09-18）；9 月營收 40.71 億 × 3＝122 億（季增 0%）為下限參考；科技新報 2026-11-06（3Q26 營收 121.42 億、毛利率 37.6%、淨利 26.45 億、EPS 2.06；4Q 營收季增高個位數約 7–10%、毛利率 36–37%）：https://finance.technews.tw/2026/11/06/king-yuan-electrics-third-quarter-operations-met-market-expectations/（Interested-party：媒體轉述公司指引；v0.4.6 不改 4Q 假設，列待 Andy 判斷）,source2
+q3_gm,=4.559828/q3_rev,%,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，companyId 2449；2026-11-15 讀取）：營業毛利淨額 4,559,828 千元（營業成本 7,582,431）",,3Q26 毛利率（實績：營業毛利 45.60 億 ÷ 營收）,"時報資訊 2026-11-05（3Q 單季：營收 121.42 億、毛利 45.59 億、營業利益 31.32 億、淨利 26.44 億）：https://www.chinatimes.com/realtimenews/20261105003779-260410；1–9 月累計毛利 13,010,534 千元（MOPS）；v0.2.3 假設 38.5%（區間 37–40%）；實績 37.5%，低於 2Q26 39.5%",source;source2
+q4_gm,0.395,%,Assumed,0.375,0.41,4Q 營收放量、稼動率上升（Assumed）,,4Q26 毛利率,科技新報 2026-11-06（3Q26 營收 121.42 億、毛利率 37.6%、淨利 26.45 億、EPS 2.06；4Q 營收季增高個位數約 7–10%、毛利率 36–37%）：https://finance.technews.tw/2026/11/06/king-yuan-electrics-third-quarter-operations-met-market-expectations/：公司指引 4Q 毛利率 36–37%（Interested-party；v0.4.6 不改，列待 Andy 判斷）,source2
+q3_da,2.95,NT$B,Assumed,2.8,3.1,Q 頁：EBITDA − 營業利益，3Q25 1.91 → 4Q25 2.19 → 1Q26 2.49 → 2Q26 2.74（每季約 +0.25）,,3Q26 折舊攤提,公司未直接揭露折舊金額：未找到,
+q4_da,3.15,NT$B,Assumed,2.9,3.4,同上,,4Q26 折舊攤提,—,
+q_opx,0.125,%,Assumed,0.115,0.14,1Q26 12.5%、2Q26 14.1%（推銷管理＋研發；公司簡報）,,4Q26 營業費用 ÷ 營收（3Q 為實績，見 Q 頁）,FY2025 10.1%,
+q_nir,0.85,%,Derived,0.8,0.9,1H26：淨利 47.78 億 ÷ 營業利益 56.0 億＝0.853（公司簡報推得）,,4Q26 歸屬母公司淨利 ÷ 營業利益（3Q 實績 0.844，MOPS，見 Q 頁）,2Q–4Q25：0.899（不含 1Q25 處分利益）,
+q_sh,=12838.823/10/1000,十億股,Derived,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（千元；https://mops.twse.com.tw/mops/#/web/t164sb03 ，companyId 2449、115 年第 3 季；2026-11-15 讀取）：普通股股本 12,838,823 千元 ÷ 面額 10＝1,283.88 百萬股（無庫藏股、預收股本）",,股數（十億股；2026-09-30 流通股數，配股後）,"v0.4.5：前三季歸屬淨利 74.23 億 ÷ 基本 EPS 5.78＝1,284.17 百萬股（加權、配股追溯）；3Q26 淨利 26.45 億 ÷ EPS 2.06＝1,283.7 百萬股",source
+phi,0.6,x,Assumed,0.4,1.0,FY2026 錨點實測（Q 頁）；FY2026 費用率上升含美國廠籌設與員工酬勞,,營業費用成長對營收成長的彈性,—,
+opx_adj,0.0,pt,Assumed,-0.01,0.01,無,,營業費用額外占營收比（Sens 用；基準 0）,—,
+nir_f,0.84,%,Assumed,0.78,0.9,1H26 0.853；資本支出擴大使利息費用上升（淨負債 ÷ 權益 2Q26 32.7%，poorstock 摘要公司簡報）,,歸屬母公司淨利 ÷ 營業利益,2Q–4Q25 0.899,
+sh_g,0.0,%,Assumed,0.0,0.05,2025 年度配股 5%；之後是否續配股：未找到,,股數年變動,高＝每年再配股 5%,
+c_eps26,9.9,NT$,Interested-party,,,https://news.cnyes.com/news/id/6407870,,FactSet 共識 FY2026 EPS 中位數（2026-04-06，15 位分析師）,高 11.5、低 9.02；配股前股數口徑（推定）,source
+c_eps27,14.4,NT$,Interested-party,,,https://news.cnyes.com/news/id/6407870,,FactSet 共識 FY2027 EPS 中位數（2026-04-06）,高 16.05、低 13.35,source
+c_eps28,17.72,NT$,Interested-party,,,https://news.cnyes.com/news/id/6407870,,FactSet 共識 FY2028 EPS 中位數（2026-04-06）,高 18.77、低 16.67,source
+c_eps26b,=(9.09+9.79)/2,NT$,Interested-party,,,https://www.moneyweekly.com.tw/_Article?AID=246195,,法人 FY2026 EPS 中位數區間中點（理財周刊 2026-09-01：9.09–9.79）,樂觀 10.79,source
+c_rev26,49.25,NT$B,Interested-party,,,https://www.moneyweekly.com.tw/_Article?AID=246195,,法人 FY2026 營收（理財周刊 2026-09-01：近 500 億，485–500 億中點）,優分析 2026-09-18：年增約 36.7%（＝477.5 億）,source
+c_q4rev,14.559,NT$B,Interested-party,,,https://uanalyze.com.tw/articles/5209555591,,法人 4Q26 營收估計,季增約 20%,source
+ms_tp,388,NT$,Interested-party,,,https://finance.technews.tw/2026/06/23/morgan-stanley-expects-king-yuan-electronics-revenue-to-grow-by-40-in-2026/,,Morgan Stanley 目標價（2026-06-23）,由 338 上調；法人目標價中位數 348–350（理財周刊 2026-09-01）,source
+ms_goog,0.1,%,Interested-party,,,https://finance.technews.tw/2026/06/23/morgan-stanley-expects-king-yuan-electronics-revenue-to-grow-by-40-in-2026/,,Morgan Stanley：Google 相關占 2026 營收（TPU、CPU、最終測試、部分晶圓測試）,口徑含 CPU，比本模型 TPU 測試寬,source
+dp_26,0.363,%,Interested-party,,,https://poorstock.com/earningcall/2449（AI 摘要公司簡報，未核原文）,,公司 2Q26 資料處理應用占營收,3Q25 32.8%（富果 2025-11-28 法說摘要）,source
+bi_25,0.09,%,Interested-party,,,https://blog.fugle.tw/post/earnings-call-2449-2025-11-28（AI 摘要公司法說）,,Burn-in 占營收（3Q25）,最終測試 58.2%、晶圓測試 30.4%,source
+px,248.5,NT$,Verified,,,Yahoo Finance 日線收盤 2026-11-04（第三輪修正：全批統一價格日）,,股價（2026-11-04 收盤）,markets/invest_map/data/prices.csv 2026-11-04 同值 248.5（statementdog）；v0.4.2 為 2026-10-22 收盤 262.5（鉅亨網）,
+pe_ttm,36.13,x,Interested-party,,,https://www.cnyes.com/twstock/2449,,近 12 月 P/E（鉅亨網，10-22）,HiStock 10 月本益比 34.40；stockanalysis 2026-09-03 為 36.12,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 收斂法情境 B 的 FY2032 營收年增（v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,Andy 可改（工作單 11:20）,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
+fade_gC,=tp_g-0.02,%,Assumed,,,Andy 可改（工作單 11:20）；情境 B 收斂到 tp_g,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
+fade_mA,,%,Derived,,,PL 頁情境 A FY2029 淨利 ÷ 營收,,收斂法：情境 A 的中段淨利率（＝FY2029 淨利率）,Andy 可改,
+fade_mB,,%,Assumed,,,十年平均淨利率（2016–2025）：未找到，以 FY2029 × 0.8 代替（工作單規則）；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點）,Andy 可改,
+fade_mC,,%,Assumed,,,十年平均淨利率：未找到，以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均）,Andy 可改,
+cons_tp,340.73,NT$,Interested-party,,,stockanalysis 統計頁：15 位分析師平均 340.73（頁面價格日期 2026-10-06）,,市場共識目標價（賣方平均）,法人目標價中位數 348–350（理財周刊 2026-09-01）；Morgan Stanley 388（In 頁 ms_tp）,
+cons_feps,=(2/12*c_eps27+10/12*c_eps28)/1.05,NT$,Derived,,,In 頁 FactSet 共識 FY2027、FY2028 中位數（2026-04-06；推定為配股前口徑）,,共識 12 個月後前瞻 EPS（2/12 × FY2027＋10/12 × FY2028；換成配股後股數 ÷ 1.05）,共識只放 Recon 與本列，不作校準；共識日期較舊,
+beta_u,=0.67*1.531+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：封測同業 6 家（3711 6239 8150 6257 2449 AMKR），對各自本地大盤（台股對台灣加權指數 ^TWII、AMKR 對美國大盤）迴歸、Hamada 去槓桿、現金修正後中位數 1.531；Blume 調整 0.67 × 1.531＋0.33＝1.356,,產業無槓桿 β：自算 封測同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。第二輪修正（Andy 2026-11-05 23:16）：改用「封測」組（原 TW 半導體 13 家 1.429）；低／高（Analogy）：β_u ∓ beta_du（0.3）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；Sens β 案例用,

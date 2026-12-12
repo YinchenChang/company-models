@@ -1,0 +1,50 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+eth_26,0.75,%,Assumed,0.7,0.8,Dell'Oro 2026-03-10：2025 年乙太網路占 AI 叢集交換器三分之二以上、為 InfiniBand 兩倍以上（Interested-party）,,乙太網路 ÷ AI 後端交換器（金額）2026,IDC 2Q26：NVIDIA 資料中心乙太網路年增 181%（乙太網路取代 InfiniBand 的方向）,
+eth_27,0.8,%,Assumed,0.72,0.88,同上；2027 年無公開預測：未找到,,乙太網路 ÷ AI 後端交換器 2027,外推（Assumed）,
+eth_28,0.83,%,Assumed,0.74,0.9,同上,,乙太網路 ÷ AI 後端交換器 2028,—,
+eth_29,0.85,%,Assumed,0.75,0.92,同上,,乙太網路 ÷ AI 後端交換器 2029,—,
+rel_27,0.95,x,Assumed,0.8,1.05,IDC 2Q26：NVIDIA 20.4% 已超過 Arista 18.7%（資料中心乙太網路，全部速率；Interested-party）,,Arista 份額 2027 ÷ 2026（相對值）,Dell'Oro 2025 AI 後端乙太網路：Celestica（白牌）與 NVIDIA 並列第一、合計約 50%，Arista 第三（Interested-party）,
+rel_28,0.9,x,Assumed,0.7,1.05,同上,,Arista 份額 2028 ÷ 2026,—,
+rel_29,0.88,x,Assumed,0.65,1.05,同上,,Arista 份額 2029 ÷ 2026,—,
+g_nai27,0.1,%,Assumed,0.03,0.15,2026 錨點非 AI 約 9.1（營收指引 12.6 − AI 目標 3.5）；2025 約 7.4（9.0 − AI 約 1.63）→ 2026 約 +23%（Derived，含記憶體缺貨下的提前拉貨可能）,,非 AI 營收年增 2027,園區目標 2026 至少 1.25（公司，Interested-party）,
+svc25,1.4288,US$B,Verified,,,"Arista 4Q25 新聞稿（2026-02-12）：FY2025 Product 7,576.9、Service 1,428.8（US$M）",,FY2025 服務營收,分部原則：單一分部，公司固定揭露產品／服務兩條營收線,
+g_nai28,0.08,%,Assumed,0.02,0.12,同上,,非 AI 營收年增 2028,—,
+g_nai29,0.06,%,Assumed,0.02,0.1,同上,,非 AI 營收年增 2029,—,
+ai25,1.63,US$B,Derived,1.5,1.8,Next Platform 2026-02-13：以 2026 目標倒推約 1.63（公司稱超過 1.5 目標）,,2025 年 AI 營收（參考）,公司：2025 年 AI 目標 1.5 已超越（法說）,
+d_ai,0.06,pt,Assumed,0.03,0.1,公司：毛利率下滑來自雲端與 AI 大客戶占比（2Q26 毛利率較去年同期 −2.2 個百分點；法說，二手）,,AI 營收毛利率低於非 AI 的幅度,產品別毛利率未揭露：未找到,
+q4_rev,3.95,US$B,Interested-party,3.9,4.0,https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm：$3.9–4.0B,,4Q26 營收指引（中點）,v0.3.1 本列為 FY2026 營收指引 12.6（fy_rev；4Q＝全年 − 前三季＝3.56）；新指引隱含 FY2026 約 13.35,source
+q4_gm,0.63,%,Assumed,0.62,0.64,公司 4Q26 新聞稿只給營收、營業利益率、EPS；8 月全年毛利率指引 62–64%（法說轉述：BigGo Finance 摘要（2026-08-04；二手））,,4Q26 non-GAAP 毛利率（公司新聞稿未給；假設）,3Q26 實績 64.0%、前 9 月 63.4%（公司）；法說逐字稿：未取得。只影響毛利與營業費用拆分（營業利益依指引）,source
+q4_oim,0.485,%,Interested-party,0.48,0.49,https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm：48–49%,,4Q26 non-GAAP 營業利益率指引（中點）,v0.3.1 為 FY2026 營業利益率指引 48.5%（fy_oim）,source
+q3_rev,3.6576,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm：3,657.6 百萬美元（Product 3,190.0、Service 467.6；年增 58.5%）",,3Q26 營收（實績）,v0.3.1 為指引約 3.3（Interested-party）,source
+q3_gp,2.3411,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm：non-GAAP 毛利 2,341.1 百萬美元（毛利率 64.0%）",,3Q26 non-GAAP 毛利（實績）,v0.3.1 本列為毛利率指引約 63%（q3_gm）,source
+q3_oi,1.7958,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000252/ex991q326-earningsrelease.htm：non-GAAP 營業利益 1,795.8 百萬美元（營業利益率 49.1%）",,3Q26 non-GAAP 營業利益（實績）,v0.3.1 本列為營業利益率指引 48.5%（q3_oim）,source
+q_oth,0.14,US$B,Derived,0.13,0.15,3Q26 non-GAAP 0.1386＝GAAP 0.2731 − 策略投資利得 0.1345（公司）；1Q26 0.1136、2Q26 0.1263,,4Q26 non-GAAP 其他收益,現金與有價證券 14.4（2026-09，公司）,
+q_tx,0.21,%,Derived,0.2,0.22,3Q26：1 − 1530.8 ÷（1795.8＋138.6）＝20.9%；2Q26 20.6%（推導）,,4Q26 non-GAAP 有效稅率,4Q26 EPS 指引 1.26–1.30；本列與 q_oth、q_sh 推得約 1.27,
+q_sh,1.279,十億股,Derived,,,3Q26 1.2782（公司）,,4Q26 稀釋股數,—,
+ai26,3.5,US$B,Interested-party,3.5,4.0,法說轉述：BigGo Finance 摘要（2026-08-04；二手）：AI 至少 $3.5B（2 月 3.25、8 月 3.5）；其中 scale-across 約 1.2,,FY2026 AI 營收（公司目標「至少」）,sec-api 彙整：至少 $3.50B（2026-08-04 法說）,source
+phi,0.55,x,Derived,0.4,0.8,FY2026 錨點營業費用年增 ÷ 營收年增（Q 頁）,,營業費用成長對營收成長的彈性,低／高 Assumed,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+oth_f,0.55,US$B,Assumed,0.4,0.7,FY2026 錨點約 0.50（Q 頁）；現金 13.3 × 約 4%,,non-GAAP 其他收益（每年）,—,
+tx_f,0.21,%,Derived,0.19,0.22,FY2025 19.5%、1H26 約 21%（推導）,,non-GAAP 有效稅率,—,
+sh_g,0.0,%,Derived,-0.01,0.005,FY2025 1.2757 → 2Q26 1.2760（公司）：買回大致抵銷股票薪酬,,稀釋股數年變動,低／高 Assumed,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 scale-out 交換器 +90%；公司稱供給吃緊是「兩年的問題」、2028 年才解除（法說，二手）,,AI 市場係數（Sens 用；FY2027 起）,±20%,
+cons_rev26,12.68,US$B,Interested-party,,,StockAnalysis（27 位，2026-10-23）,,共識 FY2026 營收,MarketBeat：FY2026 EPS 共識 3.79（口徑可能為 GAAP 或舊值）,
+cons_eps26,4.12,US$,Interested-party,,,StockAnalysis（區間 4.05–4.22）,,共識 FY2026 non-GAAP EPS,—,
+erste_eps27,4.79,US$,Interested-party,,,MarketBeat 2026-10-23（10-21 由 4.74 上調）,,Erste Group FY2027 EPS（單一分析師）,2027 共識（StockAnalysis 付費）：未找到,
+dell_top2,0.5,%,Interested-party,,,Dell'Oro 2026-03-10：兩家並列第一、合計約 50%；Arista 第三,,2025 AI 後端乙太網路：Celestica＋NVIDIA 合計份額,—,
+idc_anet,0.187,%,Interested-party,,,IDC 2026-09-11,,2Q26 資料中心乙太網路交換器：Arista 份額（全部速率）,NVIDIA 20.4%、Cisco 18.2%,
+pe_fair_andy,25,x,Assumed,,,先驗_Andy_Arista_20261024 A9b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
+px,167.62,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（ANET；`closes_20261109_20261120.csv`；本公司、同業統一同日）,,股價（2026-11-20 收盤）,v0.5.6 為 2026-11-13 收盤 197.29；v0.5.5：159.16（2026-11-05 收盤）；v0.5.3：178.48（2026-11-04 收盤）；v0.5.2：172.37（2026-10-23）,
+pe_ttm_gaap,54.55,x,Interested-party,,,StockAnalysis,,近 12 月 GAAP P/E,MarketBeat 53.81,
+pe_fwd_sa,=37.06*167.62/172.37,x,Interested-party,,,StockAnalysis 前瞻 P/E 37.06（頁面價格 172.37，2026-10-23）× 2026-11-20 收盤 167.62 ÷ 172.37（共識 EPS 不變；工作單 px1120，v0.5.6 為 11-13 收盤 197.29）,,前瞻 P/E（StockAnalysis；換算到 2026-11-20 收盤）,第二來源：未找到,
+g2n,=1.75/1.89,x,Derived,,,https://www.sec.gov/Archives/edgar/data/0001596532/000159653226000174/ex991q226-earningsrelease.htm：1H26 GAAP 稀釋 EPS 1.75、non-GAAP 1.89,,GAAP EPS ÷ non-GAAP EPS（規則值換算用）,FY2025：2.75 ÷ 2.98＝0.923（公司）,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單 2026-10-25）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_gd,0.02,pt,Assumed,,,工作單 2026-10-25：A＝tp_g＋2pt、C＝tp_g−2pt,,延伸期 A／C 情境長期成長相對 tp_g 的差（A＋、C−）,—,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
+nm10_k,0.8,x,Assumed,,,工作單：找不到十年平均用最後一年 × 0.8。本模型為 non-GAAP 口徑；同口徑十年淨利率：未找到,,延伸期 C 情境淨利率目標＝FY2029 淨利率 × 本係數（同口徑十年平均未找到）,參考：GAAP 十年平均 29.51%（valueinvesting.io 2016–2025：16.31%、25.71%、15.25%、35.67%、27.38%、28.52%、30.87%、35.62%、40.73%、38.99%）,
+cons_tp,243.59,US$,Interested-party,,,stockanalysis.com（32 位分析師平均，2026-10-23）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價,
+fc_sbc,=(296.8/5860.2+355.4/7003.1+439.2/9005.7)/3,%,Derived,,,"Arista 10-K FY2023–FY2025（SEC XBRL companyfacts，同上；FY2025 accession 0001596532-26-000013）：股票薪酬 FY2023 296.8 ÷ 5,860.2＝5.06%、FY2024 355.4 ÷ 7,003.1＝5.07%、FY2025 439.2 ÷ 9,005.7＝4.88%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（v0.5.2 起）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

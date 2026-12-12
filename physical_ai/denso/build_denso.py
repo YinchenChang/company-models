@@ -58,7 +58,9 @@ LSC = {"A": ("hi", "E", "高"), "B": ("base", "D", "基準"), "C": ("lo", "C", "
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 # 製品別（公司固定揭露的事業別營收；有報「製品別売上収益」）：(PL 鍵, 名稱, FY2024, FY2025, 成長族)
 PROD = [("p_th", "サーマルシステム（熱管理）", 1728.469, 1780.351, "gth"),

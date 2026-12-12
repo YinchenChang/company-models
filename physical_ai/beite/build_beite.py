@@ -186,6 +186,9 @@ IN = [
     ("brk_dw_ni_fy27", "東吳證券：FY2027 歸母淨利預測（三季報前）", "百萬元", None, 215.59, None, "Interested-party", S_DW, IP_BRK, "只作對照，不進模型"),
     ("cap_plan", "規劃絲杠產能（昆山 260＋泰國 80）", "萬套／年", None, 340, None, "Interested-party", S_HL, IP_BRK, "只作對照，不進模型；含汽車用與其他絲杠，人形占比未揭露"),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_DRIVERS = [("g_cp", "空調壓縮機 FY2027 營收年增"), ("sh30", "2030 年人形滾柱絲杠份額"), ("gm_fy30", "FY2030 毛利率")]
 
 YRS = list(range(2023, 2033))

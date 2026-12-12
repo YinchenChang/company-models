@@ -1,0 +1,76 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,3180,円,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）,,現價（收盤）,,source
+px_alt,3561,円,Verified,,,Yahoo Finance 日線 2026-11-16 收盤（physical_ai/data/closes_20261109_20261120.csv）,,對照：2026-11-16 收盤,,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）,,股價基準日,,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,"＝EDATE(px_date,12)（原則第 26 條）",,目標時點,,
+val_date,"=DATE(2026,11,30)",日期,Assumed,,,取最接近現價日的季末；FY2026 剩餘 Dec–Feb 單獨一欄,,評價日（FY2026 Q3 季末）,,
+bs_date,"=DATE(2026,8,31)",日期,Verified,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,資產負債表日,,source
+cash_v,66.083,¥B,Verified,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,現金及約當現金,,source
+debt_v,109.302,¥B,Verified,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,借款及公司債（流動 43.218＋非流動 66.084）,,source
+lease_v,16.042,¥B,Verified,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,租賃負債（流動 3.959＋非流動 12.083）,,source
+nci_v,10.489,¥B,Verified,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,非支配股東權益（帳面）,,source
+inv_v,0,¥B,Assumed,0,20,未取得：決算短信摘要未列投資明細；高案 20 為假設上限,,權益法投資及有價證券（未取得，基準 0）,,
+sh_b,=266.690497-7.251147,百萬股,Derived,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,流通股數（發行 266.690497 − 庫藏 7.251147）,,source
+dil_f,=73.21/73.11,倍,Derived,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf；基本 73.21、稀釋 73.11 円,,稀釋係數（基本 EPS ÷ 稀釋 EPS，H1）,,source
+sh_d,=sh_b*dil_f,百萬股,Derived,,,＝sh_b × dil_f,,評價日股數（稀釋）,,
+stub_div,=36*sh_b/1000,¥B,Derived,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf；基準日 8-31、11 月支付（在評價日前）,,Stub 期已宣告股利（中間配當 36 円 × 流通股）,,source
+h1_fcff,=45.628-27.286,¥B,Derived,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,H1 FY2026 已實現自由現金流代理（營業 CF − 資本支出）,,source
+gd_rev,600.0,¥B,Interested-party,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 營收指引,,source
+gd_op,57.5,¥B,Interested-party,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 營業利益指引,,source
+gd_pt,65.5,¥B,Interested-party,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 稅前利益指引,,source
+gd_ni,47.5,¥B,Interested-party,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 歸屬母公司淨利指引,,source
+mc_fy26_rev,290.3,¥B,Interested-party,,,科技新報 2026-10-12（引述公司 2Q 決算説明資料：受注、分部通期預估），https://cdnfinance.technews.tw/2026/10/12/yaskawa-orders-hit-record-raises-profit-forecast,,運動控制 FY2026 營收（公司分部預估）,,source
+mc_fy26_op,39.4,¥B,Interested-party,,,科技新報 2026-10-12（引述公司 2Q 決算説明資料：受注、分部通期預估），https://cdnfinance.technews.tw/2026/10/12/yaskawa-orders-hit-record-raises-profit-forecast,,運動控制 FY2026 營業利益（公司分部預估）,,source
+rob_fy26_rev,251.0,¥B,Interested-party,,,科技新報 2026-10-12（引述公司 2Q 決算説明資料：受注、分部通期預估），https://cdnfinance.technews.tw/2026/10/12/yaskawa-orders-hit-record-raises-profit-forecast,,機器人 FY2026 營收（公司分部預估）,,source
+rob_fy26_op,17.8,¥B,Interested-party,,,科技新報 2026-10-12（引述公司 2Q 決算説明資料：受注、分部通期預估），https://cdnfinance.technews.tw/2026/10/12/yaskawa-orders-hit-record-raises-profit-forecast,,機器人 FY2026 營業利益（公司分部預估）,,source
+dps_26,72,円,Interested-party,,,2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 每股股利指引,,source
+se_g,0.04,%,Assumed,0.02,0.06,FY2025 +1.0%、H1 FY2026 +11.2%（Verified）；取中間,,系統工程 營收年增（FY2027 起）,,
+se_m,0.13,%,Assumed,0.1,0.16,FY2025 12.9%、H1 FY2026 16.7%（Derived）,,系統工程 營業利益率（H2 FY2026 起）,,
+oth_g,0.0,%,Assumed,-0.03,0.03,FY2025 −12.3%、H1 FY2026 −3.5%,,其他 營收年增（FY2027 起）,,
+oth_m,0.07,%,Assumed,0.05,0.09,FY2025 9.8%、H1 FY2026 6.3%,,其他 營業利益率（H2 FY2026 起）,,
+corp_pct,-0.01,%,Assumed,-0.013,-0.008,FY2024 −0.52%、FY2025 −0.83%、H1 FY2026 −1.38%（含核心系統切換）,,全社調整額 ÷ 合併營收（FY2027 起）,,
+g_lt,0.03,%,Assumed,0.02,0.04,FY2029–FY2032 由 FY2028 年增線性收斂,,分部營收年增收斂值（FY2032）,,
+nonop,3.0,¥B,Assumed,1.0,5.0,FY2025 稅前 − 營業 2.256；H1 FY2026 3.905；FY2026 指引 8.0,,業外淨額（FY2027 起）,,
+tax_r,0.27,%,Assumed,0.25,0.3,FY2025 實績 26.2%（12.981 ÷ 49.563，Derived）,,有效稅率,,
+nci_pct,0.035,%,Assumed,0.02,0.05,FY2025 1.342 ÷ 36.582＝3.7%（Derived）,,非支配股東損益 ÷ 稅後淨利,,
+payout,0.4,%,Interested-party,0.4,0.5,中期経営計画「Dash 35」2026-05-22，https://www.yaskawa.co.jp/wp-content/uploads/2026/05/20260522.pdf,,配息率（FY2027 起）,,source
+da_26,=13.148*2,¥B,Derived,,,H1 FY2026 13.148 × 2；2027年2月期 第2四半期（中間期）決算短信 2026-10-09，https://www.yaskawa.co.jp/wp-content/uploads/2026/10/20261009.pdf,,FY2026 折舊攤銷,,source
+da_pct,0.045,%,Assumed,0.04,0.05,FY2025 3.9%、H1 FY2026 4.6%（Derived）,,折舊攤銷 ÷ 營收（FY2027 起）,,
+cx_26,50,¥B,Assumed,45,55,H1 FY2026 27.286（Verified）× 約 1.8,,FY2026 資本支出,,
+cx_27,0.07,%,Assumed,0.06,0.08,FY2024 6.9%、FY2025 8.5%、H1 FY2026 9.6%（擴產）,,資本支出 ÷ 營收（FY2027）,,
+cx_ss,0.05,%,Assumed,0.045,0.06,須 ≥ 折舊率 ×（1＋g）,,資本支出 ÷ 營收（FY2032 穩態）,,
+wc_r,0.25,%,Assumed,0.15,0.35,未取得資產負債表營運資金明細；FY2025 現金流量表營運資金三項合計 +1.59（流入）與營收 +4.4 不足以估比率,,營運資金增加 ÷ 營收增量,,
+rf,0.0282,%,Verified,,,日本 10 年期國債 2.82%（財務省 2026-11-02；與 repo accretech v0.3.6 同值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
+beta_u,1.1,倍,Assumed,0.9,1.4,自算產業 β 尚無「JP 工廠自動化」組（docs/plan/自算產業β_20261105.md）；未取得,,無槓桿 β,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節預設 5%（4–6%）,,股權風險溢酬 ERP,,
+crp,0.0091,%,Analogy,,,日本 CRP 0.91%（與 repo accretech v0.3.6 同值，Damodaran 國家風險溢酬）,,國家風險溢酬 CRP,,source
+kd_sp,0.005,%,Assumed,0.003,0.01,公司債有效利率未取得,,債務利差（稅前 kd＝rf＋利差）,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,DCF 規格第 4 節 WACC ±1pt,,WACC 調整（Sens 用）,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 規格：g＝MIN(3%, rf)",,永續成長率上限,,
+ronic_sp,0.0,%,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）,,RONIC − WACC,,
+mult_mc,15,倍,Assumed,12,18,同日同業倍數未取得（Fanuc、Nabtesco、哈默納科、Keyence、SMC 同日報價與共識未能讀取）,,運動控制 EV/EBIT,,
+mult_rob,13,倍,Assumed,10,16,同上,,機器人 EV/EBIT,,
+mult_se,10,倍,Assumed,8,12,同上,,系統工程 EV/EBIT,,
+mult_oth,8,倍,Assumed,6,10,同上,,其他 EV/EBIT,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋分部加總 50%,,DCF 權重,,
+mc_g27_A,0.15,%,Assumed,,,"Q2 FY2026 受注 911 億（+56%）年化 3,644 億 vs FY2026 營收 2,903 億",,情境 A：運動控制 FY2027 營收年增,,
+mc_g27_B,0.1,%,Assumed,0.06,0.14,同上；半導體、資料中心驅動器帶動,,情境 B：運動控制 FY2027 營收年增,,
+mc_g27_C,0.03,%,Assumed,,,訂單於 FY2027 上半見頂,,情境 C：運動控制 FY2027 營收年增,,
+mc_g28_A,0.1,%,Assumed,,,,,情境 A：運動控制 FY2028 營收年增,,
+mc_g28_B,0.06,%,Assumed,0.03,0.09,,,情境 B：運動控制 FY2028 營收年增,,
+mc_g28_C,-0.06,%,Assumed,,,循環下行（FY2023 型）,,情境 C：運動控制 FY2028 營收年增,,
+mc_m_A,0.17,%,Assumed,,,H2 FY2026 指引隱含 15.3%（Derived）,,情境 A：運動控制 營業利益率（FY2028 起）,,
+mc_m_B,0.15,%,Assumed,0.13,0.17,＝H2 FY2026 指引隱含水準,,情境 B：運動控制 營業利益率（FY2028 起）,,
+mc_m_C,0.115,%,Assumed,,,FY2024 9.6%、FY2025 10.3%,,情境 C：運動控制 營業利益率（FY2028 起）,,
+rob_g27_A,0.12,%,Assumed,,,"Q2 FY2026 受注 776 億（+33%）年化 3,104 億 vs FY2026 營收 2,510 億",,情境 A：機器人 FY2027 營收年增,,
+rob_g27_B,0.08,%,Assumed,0.04,0.12,同上；半導體機器人約占受注 15%（第1四半期 決算説明会 Q&A 2026-07，https://www.yaskawa.co.jp/wp-content/uploads/2026/07/261Q_QA_1.pdf）,,情境 B：機器人 FY2027 營收年增,,source
+rob_g27_C,0.02,%,Assumed,,,,,情境 C：機器人 FY2027 營收年增,,
+rob_g28_A,0.08,%,Assumed,,,,,情境 A：機器人 FY2028 營收年增,,
+rob_g28_B,0.05,%,Assumed,0.02,0.08,,,情境 B：機器人 FY2028 營收年增,,
+rob_g28_C,-0.05,%,Assumed,,,,,情境 C：機器人 FY2028 營收年增,,
+rob_m_A,0.12,%,Assumed,,,回到 FY2022–23 高點附近（高點值未取得，假設）,,情境 A：機器人 營業利益率（FY2028 起）,,
+rob_m_B,0.095,%,Assumed,0.08,0.11,FY2024 10.0%、FY2025 8.3%、H2 FY2026 指引隱含 8.9%（Derived）,,情境 B：機器人 營業利益率（FY2028 起）,,
+rob_m_C,0.065,%,Assumed,,,價格戰延續：H1 FY2026 5.0%、Q2 FY2026 8.2%,,情境 C：機器人 營業利益率（FY2028 起）,,
+scn_wA,0.25,%,Assumed,,,預設 25／50／25,,情境權重 A,,
+scn_wB,0.5,%,Assumed,,,,,情境權重 B,,
+scn_wC,0.25,%,Assumed,,,,,情境權重 C,,

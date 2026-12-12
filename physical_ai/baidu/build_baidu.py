@@ -59,7 +59,9 @@ def ratio_avg(i, a, b):
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 sec("A. FY2026 錨點（前三季實績＋第四季假設）")
 inp("oms_q4", "FY2026 第四季線上行銷營收", "RMB m", None, 11500, None, "Assumed", "Q3'26 11.9、Q2'26 13.1、Q1'26 12.6（十億元；" + Q326 + "）；第四季延續下滑", "第四季整體誤差見 g_anc")

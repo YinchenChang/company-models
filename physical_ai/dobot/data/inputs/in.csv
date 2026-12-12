@@ -1,0 +1,78 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+six_asp25,3.82,萬元／台,Interested-party,,,"虎嗅 2026-09-03（引創業板招股書與問詢回覆）：六軸協作機器人均價 2023 年 5.66 萬元／台、2025 年 3.82 萬元／台；2025 年全球協作機器人銷量份額 13.2%（灼識諮詢）；2026-06-30 現金及現金等價物 6.18 億元、銀行借款 1 億元；2026 年全年預計研發費用超 2 億元、銷售費用超 2 億元；招股書預計 2028 年營收 17.23 億元、具身智能收入超 5 億元、毛利率 40%–45%、期間費用率 35%–40%；具身智能在手訂單及框架協議超 6,000 萬元 https://www.huxiu.com/article/4888318.html",,六軸協作機器人平均售價 FY2025（萬元／台）,2023 年 5.66 萬元，兩年下跌 32.5%（年均約 −18%）。用來把營收換算成台數；招股書原文未回查,source
+six_pg26,-0.1,%,Assumed,-0.18,0.0,2023→2025 年均約 −18%（虎嗅 2026-09-03 引招股書）；2026 年售價未找到,,六軸平均售價年變化 FY2026,低＝延續過去兩年跌幅；高＝持平,
+four_h2g,0.03,%,Assumed,-0.05,0.1,上半年 +5.1%；FY2025 −3.0%,,四軸協作機器人營收 2026 下半年年增,教育與桌面市場成熟,
+four_g,0.0,%/年,Assumed,-0.05,0.05,FY2025 −3.0%、2026 上半年 +5.1%（Derived）,,四軸協作機器人營收年增 FY2027 起,,
+cmp_h2g,0.3,%,Assumed,0.1,0.5,上半年 +89.7%；FY2025 +27.3%,,複合機器人營收 2026 下半年年增,下半年基期較高（2025 下半年占全年約八成）,
+oth_h2,5.0,百萬元,Assumed,3.0,8.0,上半年約 5.0 百萬元（殘差；Derived）；FY2025 9.4,,其他營收 2026 下半年,,
+oth_g,0.03,%/年,Assumed,0.0,0.06,無公司指引,,其他營收年增 FY2027 起,,
+gm_fy26,0.47,%,Derived,0.455,0.48,2026 上半年 47.4%（剔除存貨減值 48.9%）；2025 下半年 45.6%、FY2025 46.1%（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 半年度損益頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/income-statement/?p=quarterly）,,合併毛利率 FY2026,下半年具身智能占比上升，毛利率略低於上半年,source
+opex_fy26,600.0,百萬元,Derived,575.0,630.0,上半年 285.0（銷售及行政 183.39＋研發 101.6；stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 半年度損益頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/income-statement/?p=quarterly）；公司預計全年研發超 2 億元、銷售超 2 億元（虎嗅 2026-09-03）,,銷售、行政與研發費用合計 FY2026,下半年約 315：銷售約 150（2025 下半年為上半年的 1.22 倍）、研發約 110、行政約 55；含股份支付（上半年約 42，Derived）,source
+vopx,0.15,%,Assumed,0.08,0.3,歷史增量費用 ÷ 增量營收：FY2024 55%、FY2025 60%、FY2026 估約 78%（Derived）,,變動費用 ÷ 營收增量（FY2027 起）,基準遠低於歷史，反映公司扭虧計畫；高案 30%,
+ooi_fy26,110.0,百萬元,Assumed,80.0,130.0,上半年資料商「其他營業費用」−101.11（負值＝收益；含利息收入，明細未取得）；扣利息估 26 後約 75；下半年以歷史比率估約 35–47,,其他經營收益 FY2026（政府補助、增值稅退稅等；不含利息與匯兌）,中期報告原文未取得，拆分為假設,
+ooi_r,0.09,%,Derived,0.06,0.11,歷史（銷售、行政與研發 − 資料商營業費用淨額）÷ 營收：FY2023 10.3%、FY2024 9.7%、FY2025 10.2%（Derived；stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 損益表頁 https://stockanalysis.com/quote/hkg/2432/financials/income-statement/）,,其他經營收益 ÷ 營收（FY2027 起）,增值稅退稅隨營收、政府補助不一定隨營收；基準略低於歷史,source
+nonop_fy26,-20.0,百萬元,Assumed,-40.0,-10.0,上半年匯兌損失 66.14（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 半年度損益頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/income-statement/?p=quarterly）；利息收入全年估約 50（定期存款與現金約 20 億元）；其他與財務成本約 −6,,業外淨額 FY2026（利息收入 − 匯兌損失 − 財務成本等）,下半年匯兌不預測（基準 0）,source
+nonop,40.0,百萬元,Assumed,25.0,55.0,淨現金約 17–18 億元 × 約 2.3%，隨現金消耗下降,,業外淨額 FY2027 起（利息收入為主；不預測匯兌）,不進 FCFF,
+tax_fy26,3.0,百萬元,Assumed,,,上半年 2.87（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 半年度損益頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/income-statement/?p=quarterly）,,所得稅 FY2026（正值＝費用）,金額小，不設區間,source
+mi_fy26,-3.5,百萬元,Assumed,,,上半年 −2.21（期內虧損 107.94 與母公司應佔 105.72 之差；Derived）,,少數股東損益 FY2026（負值＝少數股東分擔虧損）,FY2027 起設 0（金額小）,
+tax_w,0.15,%,Analogy,,0.25,類比：中國高新技術企業所得稅率 15%；一般稅率 25% 作高案,,有效稅率（只對正的稅前利益；累計虧損抵減未建模）,累計虧損（2025 年底未分配利潤 −3.45 億元）可抵減未來稅負，未建模（偏保守）,
+div_r,0.0,%,Assumed,,,虧損公司，未派息,,股利 ÷ 淨利,只用於收支關卡,
+da_fy26,36.0,百萬元,Assumed,,,FY2025 33.09、FY2024 32.34（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 現金流量表頁 https://stockanalysis.com/quote/hkg/2432/financials/cash-flow-statement/；含使用權資產折舊）,,折舊攤銷 FY2026,,source
+fc_da,0.045,%,Derived,0.035,0.065,FY2025 6.7%、FY2024 8.7%（Derived）；營收放大後比率下降,,折舊攤銷 ÷ 營收（FY2027 起）,,
+capex_fy26,100.0,百萬元,Assumed,60.0,140.0,FY2025 14.44；2026-06-30 物業廠房設備較年初增加 81（含使用權資產約 33；stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/balance-sheet/）；賣方共識 FY2026 自由現金流 −513（stockanalysis.com forecast 頁）,,資本支出 FY2026,上半年現金與定存合計減少約 433，去向明細未取得,source
+fc_cx,0.04,%,Assumed,0.025,0.06,FY2023–FY2025 約 3%–4%；A 股募投項目（多足與人形）若執行會更高,,資本支出 ÷ 營收（FY2027 起）,,
+fc_wc,0.3,%,Derived,0.2,0.45,FY2025：（應收＋存貨 − 應付）由 192.97 增至 225.88，增 32.91 ÷ 營收增量 118.53 ＝ 28%；FY2024 25%（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/balance-sheet/）,,營運資金增加 ÷ 營收增量,2026-06-30 存貨升至 329.54（較年初 +133）,source
+px,14.4,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：2432.HK 2026-11-20 收盤 14.40,,股價（2026-11-20 收盤，港元）,同檔 2026-11-19 收盤 15.66,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hkd,7.8426,HKD/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 2026-11-20 7.8426,,港元兌美元（HKD=X，2026-11-20）,,source
+fx_cny,6.6665,CNY/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 6.6665,,人民幣兌美元（CNY=X，2026-11-20）,,source
+fx_twd,33.026299,TWD/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：TWD=X 2026-11-20 33.0263,,新台幣兌美元（TWD=X，2026-11-20）,同業換算用,source
+fx_krw,1334.790039,KRW/USD,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：KRW=X 2026-11-20 1,334.79",,韓元兌美元（KRW=X，2026-11-20）,同業換算用,source
+fx_hc,=fx_hkd/fx_cny,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣,人民幣每股價值 × 本值 ＝ 港元,
+sh_v,439.9554,百萬股,Verified,,,"越疆 2025 年度業績公告（2026-03-30；國際財務報告準則）https://stockn.xueqiu.com/02432/20260330706432.pdf：2025-12-31 已發行 439,955,400 股",,評價日股數（已發行股份：H 股 393.798547＋內資股 46.156853）,資料商 2026-06-30 流通股 439.74。購股權：2025-10 授出 0.61 百萬份、2026-02 授出 8.64 百萬份（行使價 37.78 港元，高於現價，庫藏股法淨股數為 0）；股份獎勵 1.53 百萬份由受託人場內購股支應，不另加,source
+cash_v,618.31,百萬元,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/balance-sheet/；虎嗅 2026-09-03：6.18 億元,,現金及現金等價物（2026-06-30）,中期報告原文未取得,source
+sti_v,1374.0,百萬元,Verified,,,"stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/balance-sheet/：Short-Term Investments 1,374（2025-12-31 定期存款 1,844.81）",,短期投資（定期存款等；2026-06-30）,,source
+oth_fin,0.0,百萬元,Assumed,,153.0,"資料商淨現金 2,003 − 本模型（現金 618.31＋短期投資 1,374 − 有息負債 142.14）＝ 1,850.17，差約 153；可能為按公平值計入損益的金融資產與長期存款，明細未取得",,其他金融資產計入額（資料商淨現金與本模型的差額；基準不計）,高案＝全數計入,
+debt_v,142.14,百萬元,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/hkg/2432/financials/balance-sheet/：Total Debt 142.14；虎嗅 2026-09-03：銀行借款 1 億元,,有息負債（2026-06-30；銀行借款約 100.65＋租賃負債 41.49）,,source
+ash_on,0,開關,Assumed,,1,創業板 2026-07-22 過會，至資料截止日未提交註冊（北京商報 2026-09-22）,,"尾端：A 股發行完成開關（0＝未發行；1＝發行 48.88 百萬股、募資 1,200 百萬元）",事件型尾端只進 Sens、不進基準（第 10 節第 19 條；未來新股不進 DCF 每股價值）,
+ash_sh,48.883933,百萬股,Verified,,,"越疆 2025 年度業績公告（2026-03-30；國際財務報告準則）https://stockn.xueqiu.com/02432/20260330706432.pdf：建議 A 股發行不超過 48,883,933 股",,A 股發行股數上限,只在開關＝1 時使用,source
+ash_cash,1200.0,百萬元,Interested-party,,,"澎湃新聞 2026-03-31：A 股發行不超過 4,888.39 萬股、募資淨額約 12 億元；2025 年兩次配售 https://www.thepaper.cn/newsDetail_forward_32864242",,A 股募資額,只在開關＝1 時使用；按上限股數換算每股約 24.5 元，高於 H 股現價,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac（粗估）,
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx 等本專案中國個股模型同一取值，跨模型一致；本輪未重查）,,無風險利率（中國 10 年期國債）,逾期：取值日 2026-11-05，與股價基準日相差超過 2 個交易日,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran Country Risk Premium 表（2026-01 更新）：China 0.91%（沿用 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁取值；本輪未重查）,,中國國家風險溢酬,,source
+beta,1.5,x,Assumed,1.2,2.0,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） statistics 頁（頁面日期 2026-09-21）https://stockanalysis.com/quote/hkg/2432/statistics/：5 年 β 無值（2024-12 上市，未滿 3 年）,,β,以高成長虧損型硬體股 1.5 為基準（與優必選模型同值），區間 1.2–2.0；兩來源 Blume 調整無法執行,source
+kd,=rf+0.02,%,Assumed,,,rf ＋ 2pt；FY2025 融資成本 3.0 ÷ 平均借款約 1.5 億元 ≈ 2%,,稅前負債成本,負債占比小，對 WACC 幾無影響,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節：敏感度須含終值替代法,,終值替代法開關（0＝標準法；1＝終值改用 FCFF(FY2032) ×(1＋g) ÷ (WACC − g)）,基準 0；高＝1 只用於 Sens,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+dps_tgt,0.0,HK$,Assumed,,,未派息,,評價日到目標時點之每股股利（港元）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為同業 EV／營收法）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺越疆對同業的歷史相對倍數；上市未滿兩年）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pxp_9880,57.900002,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：9880.HK 2026-11-20 收盤,,股價：優必選 UBTech 9880.HK（人形整機）,,source
+evs_9880,=(pxp_9880*sh_9880/1000/fx_hc-nc_9880)/rv_9880,x,Derived,,,＝(港元市值 ÷ 港元／人民幣 − 淨現金) ÷ 營收,,EV／營收 FY2027：優必選,,
+pxp_4585,171.0,NT$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：4585.TW 2026-11-20 收盤,,股價：達明機器人 Techman 4585.TW（協作機器人）,,source
+evs_4585,=(pxp_4585*sh_4585-nc_4585)/rv_4585,x,Derived,,,＝(市值 − 金融資產＋借款) ÷ 營收,,EV／營收 FY2027：達明,,
+pxp_002747,24.25,元,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：002747.SZ 2026-11-20 收盤,,股價：埃斯頓 Estun 002747.SZ（工業機器人整機）,,source
+evs_002747,=(pxp_002747*sh_002747+nd_002747)/rv_002747,x,Derived,,,＝(市值＋淨負債＋少數股東權益) ÷ 營收,,EV／營收 FY2027：埃斯頓,,
+pxp_454910,47500.0,₩,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：454910.KS 2026-11-20 收盤,,股價：斗山機器人 Doosan Robotics 454910.KS（協作機器人）,,source
+evs_454910,=(pxp_454910*sh_454910/1000-nc_454910)/rv_454910,x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ 營收,,EV／營收 FY2027：斗山機器人,,
+pxp_277810,408000.0,₩,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：277810.KQ 2026-11-20 收盤,,股價：Rainbow Robotics 277810.KQ（協作與移動型人形）,,source
+evs_277810,=(pxp_277810*sh_277810/1000-nc_277810)/rv_277810,x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ 營收,,EV／營收 FY2027：Rainbow Robotics,韓國掛牌機器人股倍數遠高於其他市場,
+ms_all,"=MEDIAN(evs_9880,evs_4585,evs_002747,evs_454910,evs_277810)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；韓國兩家與其他三家差距達數倍到數十倍,,同業 5 家 EV／營收中位數（進 Comparable）,宇樹（688836）報價不在收盤檔：報價日未取得，未納入；節卡、遨博未上市,
+ms_xkr,"=MEDIAN(evs_9880,evs_4585,evs_002747)",x,Derived,,,,,不含韓國的同業 3 家中位數（優必選、達明、埃斯頓；只作對照，不進模型）,另作 Sens 案例,
+ms_kr,"=AVERAGE(evs_454910,evs_277810)",x,Derived,,,,,韓國同業 2 家平均（斗山機器人、Rainbow Robotics；只作對照，不進模型）,另作 Sens 案例,
+cons_rev26,793.09,百萬元,Interested-party,739.0,863.0,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-10-13；預估更新 2026-08-26）https://stockanalysis.com/quote/hkg/2432/forecast/：7 位分析師，低 739／平均 793.09／高 863,,賣方共識 FY2026 營收（只作對照，不進模型）,中期業績（2026-08-24）後更新；只作對照，不進模型,source
+cons_rev27,1080.0,百萬元,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-10-13；預估更新 2026-08-26）https://stockanalysis.com/quote/hkg/2432/forecast/：Revenue Next Year 1.08B,,賣方共識 FY2027 營收（只作對照，不進模型）,只作對照，不進模型,source
+cons_ni26,-128.21,百萬元,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-10-13；預估更新 2026-08-26）https://stockanalysis.com/quote/hkg/2432/forecast/,,賣方共識 FY2026 淨利（只作對照，不進模型）,只作對照，不進模型,source
+cons_op26,-110.93,百萬元,Interested-party,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-10-13；預估更新 2026-08-26）https://stockanalysis.com/quote/hkg/2432/forecast/,,賣方共識 FY2026 營業利益（只作對照，不進模型）,只作對照，不進模型,source
+citic_rev27,1131.0,百萬元,Interested-party,,,格隆匯 2026-08-31 轉載中信建投證券點評：2026–2028 年營收預測 7.62／11.31／16.07 億元、歸母淨利 −1.40／−0.62／0.84 億元 https://m.gelonghui.com/news/5302694,,中信建投 FY2027 營收預測（只作對照，不進模型）,只作對照，不進模型,source
+citic_rev28,1607.0,百萬元,Interested-party,,,格隆匯 2026-08-31 轉載中信建投證券點評：2026–2028 年營收預測 7.62／11.31／16.07 億元、歸母淨利 −1.40／−0.62／0.84 億元 https://m.gelonghui.com/news/5302694,,中信建投 FY2028 營收預測（只作對照，不進模型）,只作對照，不進模型,source
+citic_ni28,84.0,百萬元,Interested-party,,,格隆匯 2026-08-31 轉載中信建投證券點評：2026–2028 年營收預測 7.62／11.31／16.07 億元、歸母淨利 −1.40／−0.62／0.84 億元 https://m.gelonghui.com/news/5302694,,中信建投 FY2028 歸母淨利預測（只作對照，不進模型）,只作對照，不進模型,source
+co_rev28,1723.0,百萬元,Interested-party,,,"虎嗅 2026-09-03（引創業板招股書與問詢回覆）：六軸協作機器人均價 2023 年 5.66 萬元／台、2025 年 3.82 萬元／台；2025 年全球協作機器人銷量份額 13.2%（灼識諮詢）；2026-06-30 現金及現金等價物 6.18 億元、銀行借款 1 億元；2026 年全年預計研發費用超 2 億元、銷售費用超 2 億元；招股書預計 2028 年營收 17.23 億元、具身智能收入超 5 億元、毛利率 40%–45%、期間費用率 35%–40%；具身智能在手訂單及框架協議超 6,000 萬元 https://www.huxiu.com/article/4888318.html",,公司招股書預計 FY2028 營收（扭虧情形；只作對照，不進模型）,上市委曾追問謹慎性；只作對照，不進模型,source
+co_emb28,500.0,百萬元,Interested-party,,,"虎嗅 2026-09-03（引創業板招股書與問詢回覆）：六軸協作機器人均價 2023 年 5.66 萬元／台、2025 年 3.82 萬元／台；2025 年全球協作機器人銷量份額 13.2%（灼識諮詢）；2026-06-30 現金及現金等價物 6.18 億元、銀行借款 1 億元；2026 年全年預計研發費用超 2 億元、銷售費用超 2 億元；招股書預計 2028 年營收 17.23 億元、具身智能收入超 5 億元、毛利率 40%–45%、期間費用率 35%–40%；具身智能在手訂單及框架協議超 6,000 萬元 https://www.huxiu.com/article/4888318.html",,公司招股書預計 FY2028 具身智能收入下限（只作對照，不進模型）,只作對照，不進模型,source
+cons_tp,53.54,HK$,Interested-party,40.17,70.27,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） forecast 頁（頁面日期 2026-10-13；預估更新 2026-08-26）https://stockanalysis.com/quote/hkg/2432/forecast/：低 40.17／平均 53.54／高 70.27；更新 2026-08-26（當時股價約 21 港元）,,賣方共識目標價（8 家平均；只作對照，不進模型）,股價其後跌至 14.40，目標價多未更新；只作對照，不進模型,source
+emb_asp,15.0,萬元／台,Assumed,,,公司未揭露具身智能銷量與單價（未找到）；量級假設 8–25 萬元,,具身智能每台營收換算值（萬元／台；只作對照，不進模型）,只用於 Recon 頁把營收換算成台數、對照線模型全球人形出貨；只作對照，不進模型,

@@ -203,6 +203,8 @@ inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新�
 # ADV_OVERRIDE（敏感度快照用，advantest/sens_advantest.py；「鍵=@lo／@hi／數值；…」＝該鍵的基準欄改取 In 頁低／高欄或指定數值；低／高欄是參照本鍵的公式者（例：市占 ± 5 個百分點）以基準式代入；正式建置不設）
 OVR = dict(kv.split("=", 1) for kv in os.environ.get("ADV_OVERRIDE", "").split(";") if "=" in kv)
 r = 4
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue

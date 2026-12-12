@@ -32,7 +32,9 @@ HDX = "physical_ai/harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.
 
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 SEG = [("amc", "AMC 自動化與運動控制（Kollmorgen 等；不含無框馬達增量）"), ("ips", "IPS 工業動力傳動"), ("pes", "PES 電力效率方案（含資料中心）")]
 SEGS = {"amc": "AMC", "ips": "IPS", "pes": "PES"}

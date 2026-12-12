@@ -1,0 +1,53 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+m_hbm,0.1,x,Assumed,0.0,0.2,無：未揭露；轉售料件通常低加成,,代購 HBM 的毛利率,第二來源：未找到,
+pfc,1.0,x,Assumed,0.8,1.2,無：新一代（TPU v8、MTIA 新世代）核心單價變化未揭露,,2027 年起 XPU 核心售價係數（Sens 用；基準 1）,Sens 用 ±20%,
+gm_net,0.72,x,Assumed,0.65,0.8,無：公司不揭露產品別毛利率,,AI 網通毛利率,第二來源：未找到,
+gm_nai,0.65,x,Assumed,0.6,0.7,無：公司不揭露；半導體部門整體毛利率約 67%（Q3 FY26 法說 Q&A 更正值，二手）,,非 AI 半導體毛利率,第二來源：未找到,
+gm_sw,0.93,x,Derived,0.9,0.95,Q3 FY26：(non-GAAP 毛利 22.191 − 半導體 20.839 × 67%) ÷ 軟體 8.752 ≈ 94%（67% 為二手）,,軟體毛利率（non-GAAP）,低／高 Assumed,
+g_nai,0.03,%,Assumed,-0.05,0.08,FY2026 Q3 約 4.1／季（半導體 20.8 − AI 16.7；公司）,,非 AI 半導體營收年增（FY2027 起）,第二來源：未找到,
+g_sw27,0.12,%,Assumed,0.08,0.18,公司：Q3 FY26 軟體年增 29%、ARR 年增 15%；Q4 預估約 8.7（約 +25%）（法說，二手）,,軟體營收年增 FY2027,第二來源：未找到,
+g_sw,0.08,%,Assumed,0.04,0.12,VMware 漲價效果遞減（Assumed）,,軟體營收年增 FY2028 起,—,
+q4_rev,34.8,US$B,Interested-party,,,https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial：約 $34.8B（年增 93%）,,Q4 FY26 營收指引,top1markets、BigGo（二手）同值,source
+q4_ai,21.7,US$B,Interested-party,,,Q3 FY26 新聞稿 CEO 說明：$21.7B（年增 236%）,,Q4 FY26 AI 半導體營收,BigGo、top1markets（二手）同值,
+q4_sw,8.7,US$B,Interested-party,8.5,8.9,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 $8.7B,,Q4 FY26 軟體營收,第二來源：未找到,source
+q4_gm,0.73,%,Interested-party,0.72,0.74,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 73%（去年同期 78%）,,Q4 FY26 non-GAAP 毛利率,第二來源：未找到,source
+q4_oim,0.66,%,Interested-party,,,https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial：約 66%,,Q4 FY26 non-GAAP 營業利益率指引,top1markets（二手）同值,source
+q4_int,0.7,US$B,Derived,0.65,0.75,Q3 FY26 0.703（公司）,,Q4 FY26 non-GAAP 利息費用,—,
+q4_oth,0.1,US$B,Derived,0.05,0.15,Q1–Q3 0.118／0.118／0.098（公司）,,Q4 FY26 non-GAAP 其他收益,—,
+q4_tx,0.16,%,Derived,0.155,0.165,Q3 FY26 3.118 ÷ 19.490＝16.0%（公司）,,Q4 FY26 non-GAAP 有效稅率,—,
+q4_sh,4.94,十億股,Derived,,,Q3 FY26 4.937（公司）,,Q4 FY26 non-GAAP 稀釋股數,—,
+phi,0.1,x,Derived,0.05,0.3,FY2026 錨點營業費用年增 ÷ 營收年增（Q 頁，約 0.09）,,營業費用成長對營收成長的彈性,低／高 Assumed,
+g_opx_min,0.03,%,Assumed,0.0,0.06,無,,營業費用年增下限,—,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+int_f,2.8,US$B,Assumed,2.5,4.0,FY2026 錨點約 2.9（Q 頁）；總債務 59.4（Q3 FY26，公司）,,non-GAAP 利息費用（每年）,高端：客戶融資若改由 Broadcom 舉債承擔（見 Recon F 節）,
+oth_f,0.4,US$B,Assumed,0.2,0.6,FY2026 約 0.43（Q 頁）,,non-GAAP 其他收益（每年）,—,
+tx_f,0.16,%,Derived,0.15,0.18,FY2026 Q1–Q3 約 15.6–16.5%（公司）,,non-GAAP 有效稅率,—,
+sh_g,-0.005,%,Derived,-0.015,0.0,FY2025 4.943 → Q3 FY26 4.937（公司）,,稀釋股數年變動,低／高 Assumed,
+uk,1.0,x,Assumed,0.9,1.1,無,,Broadcom XPU 顆數係數（Sens 用；FY2027 起）,±10%,
+co_ai26,58.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）,,公司 FY2026 AI 營收展望,Q1–Q3 實績＋Q4 指引合計 57.6（Q 頁）,source
+co_ai27,115.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 $115B；公司稱不會逐季更新,,公司 FY2027 AI 營收展望,JPMorgan：FY2027 超過 $150B（KuCoin 轉述，Interested-party）,source
+co_ai28,230.0,US$B,Interested-party,,,法說轉述：Investing.com 逐字稿、BigGo Finance 摘要（2026-09-02；二手）：約 $230B,,公司 FY2028 AI 營收展望,top1markets 2026-10-22（二手）同值,source
+jpm_ai27,150.0,US$B,Interested-party,,,JPMorgan（KuCoin 2026-06-22 轉述）：超過 $150B,,JPMorgan FY2027 AI 營收估計,—,
+cons_rev26,105.98,US$B,Interested-party,,,StockAnalysis（S&P Global，40 位分析師，2026-10-22）,,共識 FY2026 營收,—,
+cons_eps26,11.66,US$,Interested-party,,,同上（區間 11.35–12.38）,,共識 FY2026 non-GAAP EPS,—,
+cons_rev27,173.97,US$B,Interested-party,,,同上（「明年」欄，頁面未標年度）,,共識 FY2027 營收,—,
+cons_eps27,19.4,US$,Interested-party,,,同上,,共識 FY2027 non-GAAP EPS,—,
+jpm_u27,0.536,%,Interested-party,,,JPMorgan（KuCoin 轉述）：ASIC 12.5M ÷ 23.3M,,2027 年 ASIC 占加速器出貨顆數（JPMorgan）,本專案市場層 ASIC 2027 12.5M 同一來源,
+cp_sh27,0.6,%,Interested-party,,,Counterpoint（Benzinga／Yahoo 2026-01-28 轉述；口徑未說明）,,2027 年 Broadcom 占 ASIC 設計夥伴份額（Counterpoint）,JPMorgan：高階 ASIC 80–85%,
+px,304.41,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.5.8 為 2026-11-13 收盤 347.01；v0.5.7 為 2026-11-05 收盤 291.53；v0.5.3 為 2026-11-04 收盤 325.48；v0.5.2 為 2026-10-23 收盤 321.68（markets/invest_map/data/prices.csv）；v0.1.1 為 10-22 收盤 323.24（StockAnalysis、YCharts）,
+pe_ttm_gaap,41.26,x,Interested-party,,,StockAnalysis,,近 12 月 GAAP P/E,top1markets：近 12 月約 45x（10 月報導）,
+pe_fwd_sa,18.61,x,Interested-party,,,StockAnalysis（口徑未說明）,,前瞻 P/E（StockAnalysis）,GuruFocus 17.39；valueinvesting.io 49.62（2026-10-22；口徑不明，可能為 GAAP 或舊預估，不採）,
+eps_q4_25,1.95,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1730168/000173016825000116/avgo-11022025x8kxex99.htm,,Q4 FY25 non-GAAP EPS（近 12 月計算用）,—,source
+pe_fair_andy,25,x,Assumed,,,先驗_Andy_AVGO_20261023 B9b（Drive；不在本 repo）,,Andy 先驗：合理 P/E,只作對照,
+fin_anth,42,US$B,Interested-party,,,top1markets 2026-10-22 引 Reuters（Anthropic IPO 文件）,,Broadcom 對 Anthropic 放款上限（可轉股）,Bloomberg：銀行團 $60B 中 $42B 優先擔保部分由 Broadcom 殘值支撐（二手）,
+fin_oai,50,US$B,Interested-party,,,top1markets 引 WSJ：超過 $50B,,Broadcom 為 OpenAI 安排的融資,—,
+fin_lease,29,US$B,Interested-party,,,top1markets 引 Broadcom 季報：最高約 $29B,,一家客戶 AI 機架租賃擔保,—,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單 2026-10-25）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_gd,0.02,pt,Assumed,,,工作單 2026-10-25：A＝tp_g＋2pt、C＝tp_g−2pt,,延伸期 A／C 情境長期成長相對 tp_g 的差（A＋、C−）,—,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
+nm10_k,0.8,x,Assumed,,,工作單：找不到十年平均用最後一年 × 0.8。本模型為 non-GAAP 口徑；同口徑（non-GAAP）十年淨利率：未找到,,延伸期 C 情境淨利率目標＝FY2029 淨利率 × 本係數（同口徑十年平均未找到）,參考：GAAP 十年平均 22.58%（valueinvesting.io FY2016–FY2025：−13.13%、9.59%、58.80%、12.05%、12.39%、24.54%、34.62%、39.31%、11.43%、36.20%），含攤銷與一次性稅務，口徑不同不採,
+cons_tp,529.1,US$,Interested-party,,,stockanalysis.com（51 位分析師平均，2026-10-25 頁面；現價為 10-23 收盤）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價,
+beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）無槓桿 β 中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884（Andy 2026-11-05 22:55）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Sens 低／高改為 β_u ∓ beta_du（v0.5.2）；取代 Damodaran 美國 Semiconductor 1.50（v0.5）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版 beta_u 低／高欄（中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+sbc_rev,=(5.67/51.574+7.568/63.887+6.287/71.089)/3,%,Derived,,,"股票薪酬 ÷ 營收：FY2024 5,670／51,574、FY2025 7,568／63,887、FY2026 前三季 6,287／71,089（SEC XBRL companyfacts（CIK 0001730168；https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json；2026-11-05 讀取）：AllocatedShareBasedCompensationExpense）；三期平均 10.6%",,股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）,規格第 1 節：股票薪酬不加回（預設）,source

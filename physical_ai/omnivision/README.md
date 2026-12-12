@@ -6,7 +6,7 @@
 
 **未完成項目：** 年報與三季報原文未直接讀取（歷史與季度數字取自資料商與新聞轉載）；分銷毛利率、客戶集中度、銷管研費用分項、長期投資明細、限制性股票未找到；同業僅 4 家有收盤檔報價與前瞻 P/E；獨立核對待外層流程安排。
 
-- 成品：`dist/20261124_豪威集團個股模型_v0.1.xlsx`（build_id `v0.1+5a7b76e9`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_豪威集團個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261124_豪威集團個股模型_v0.1.xlsx`（build_id `v0.1+0f16ce76`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_豪威集團個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/omnivision/build_omnivision.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）
 - 日期：資料截止日 2026-11-24｜成品日 2026-11-24｜股價基準日 2026-11-20（收盤 83.91 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。上海證券交易所，H 股 2026-01 於港交所上市（股數為 A＋H 合計）。

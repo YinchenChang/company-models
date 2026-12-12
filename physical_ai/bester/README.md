@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) 2025 年報原文未直接讀取，FY2023–FY2025 損益與現金流取自資料商標準化報表（毛利率比公司口徑低約 0.6 個百分點），分梯次營收取自券商轉錄；(2) FY2023、FY2024 分梯次營收未取得（FY2024 第一梯次以年增率回推）；(3) 年報分產品口徑（汽車零部件、智能裝備及工裝、其他零部件、其他收入）FY2025 金額未取得；(4) 人形絲杠客戶、單價、產能未揭露（網路文章的客戶與產能說法自相矛盾，只作對照）；(5) 2026-11 限制性股票首次授予的股數與類型未查明，股數未計稀釋；(6) 獨立核對尚未做。
 
-- 成品：`dist/20261129_貝斯特個股模型_v0.1.xlsx`（build_id `v0.1+16f3e6c6`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_貝斯特個股模型_v0.1.html`
+- 成品：`dist/20261129_貝斯特個股模型_v0.1.xlsx`（build_id `v0.1+70194ac4`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_貝斯特個股模型_v0.1.html`
 - 建置：`python3 physical_ai/bester/build_bester.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/bester/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/bester`，再跑 `tools/company_html/check_company_html.py physical_ai/bester` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-30（三季報 2026-10-22、券商點評 2026-11-06）｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 14.00 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。深圳創業板。股數 502.32 百萬股（2026-09-30 股本），歷史 EPS 以同一股本回溯。

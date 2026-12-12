@@ -1,0 +1,40 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+ai_25,0.45,%,Interested-party,0.4,0.5,摩根大通 2026-06-11：AI／HPC 占營收 2024 年 6.6% → 2025 年 43.2%（招股書口徑）,,2025 年 AI 相關營收（AI 算力、資料中心、HPC）÷ 營收,公司：2025 前三季 AI 相關超過 40%、全年更高（界面 2026-03）；業績交流會：去年 AI 產品約占一半（同花順 2026-08-28）,
+g_nai26,0.0,%,Interested-party,-0.05,0.05,https://news.10jqka.com.cn/20260828/c679385007.shtml：預期非 AI 營收絕對額大致持平，成長來自 AI,,2026 年非 AI 營收年增（公司：非 AI 金額大致持平）,FY2026 AI 相關營收＝錨點營收 − 非 AI（Derived）,source
+d_ai,0.15,pt,Assumed,0.1,0.2,部門別毛利率未揭露：未找到；摩根大通：HDI 毛利率 2025 年 43.5%、多層板 24.4%（Interested-party）,,AI 相關（高多層、高階 HDI）毛利率高於其他營收的幅度,公司：HDI 毛利率 2024 年 22.5% → 2025 前三季 45%（界面 2026-03）,
+q1_rev,5.519,RMB B,Verified,,,https://www.itiger.com/news/1110866401：55.19 億元、年增 27.99%,,1Q26 營收（實績）,1Q26 歸母淨利 12.88 億元（同）；1H26 營收 116.29 億（公司半年報）→ 2Q26 61.10 億,source
+q3g,=6.831/(11.629-q1_rev)-1,%,Verified,,,公司 2026 年第三季度報告（2026-10-29，深交所；界面新聞、中證網、IT之家轉載）：3Q26 營收 68.31 億元（季增 11.81%）、毛利率 34.17%、歸母淨利 5.27 億（含公允價值變動損失 6.90 億、非經常性損益 −7.49 億）、扣非 12.76 億、基本 EPS 0.49,,3Q26 營收季增（實績）,v0.2 前為假設 20%（區間 10–35%）,
+q4g,0.25,%,Assumed,0.1,0.4,惠州廠房 10、11 2026 年底投產；越南一期、泰國 A2 爬坡（東方財富財富號 2026-01）,,4Q26 營收季增,摩根大通：4Q26 淨利年增 217%（Interested-party）,
+q_gm,0.33,%,Assumed,0.3,0.36,1H26 33.2%（營業成本 77.66 億、營收 116.29 億；公司半年報）；1Q26 34.5%、2Q26 約 32.0%（Derived）,,3Q、4Q26 毛利率,新產品上量與新廠爬坡相抵（公司 2026-08-28）,
+q_opx,0.065,%,Assumed,0.06,0.07,1H26：銷售 1.05＋管理 2.92＋研發投入 3.59 億＝7.56 億、6.5%（公司半年報；研發投入是否全數費用化未載明）,,3Q、4Q26 營業費用（銷售＋管理＋研發）÷ 營收,—,
+q_nop,-0.06,RMB B,Assumed,-0.12,0.06,1H26 淨額 +1.86 億（稅前 − 毛利 + 營業費用；含公允價值變動 +5.95 億、財務費用 −2.97 億）,,3Q、4Q26 營業外與財務淨額（每季；財務費用、公允價值變動、稅金及附加等）,H 股募資約 200 億港元、交易性金融資產 153 億元（鳳凰網 2026-08）；公允價值變動不外推,
+q_nir,,%,Derived,0.84,0.88,1H26：歸母 28.57 億 ÷（歸母 28.57＋所得稅 4.37）＝0.867（公司半年報；少數股東損益未載明，視為 0）,,歸屬母公司淨利 ÷ 稅前（3Q、4Q26）,高新技術企業稅率 15%（Assumed）,
+sh_1h,=2.8568/3.14,十億股,Derived,,,1H26 歸母淨利 28.57 億 ÷ 基本 EPS 3.14（公司半年報）,,1H26 加權股數（十億股）,H 股 2026-04-21 上市，1.10 億股（含超額配售）,
+sh_h2,0.982784813,十億股,Verified,,,"勝宏科技 2026 年第三季度報告（公告編號 2026-082，2026-10-29；巨潮 1225644765） p.8「變更注冊資本」與 p.10 資產負債表：H 股上市後股份總數 982,784,813 股（2026-09 完成工商變更）",,下半年股數（2026-09-30 股本；十億股）,v0.4.7 前＝A 股 2025 年度分派基數 8.7234 億＋H 股 1.10 億＝0.98234（Gemini G-A01 第 10 批 A01-victory_giant-02）；庫存股 543 萬元（股數季報未列，未扣）；前三季基本＝稀釋 EPS 3.63,
+phi,0.6,x,Assumed,0.4,1.0,1H26 營業費用（不含財務費用）年增 7%（7.56 ÷ 7.02 億）、營收 +28.8%（公司半年報）,,營業費用成長對營收成長的彈性,上半年人員增加逾 30%（公司）；新廠開出期間費用可能較快,
+opx_adj,0.0,pt,Assumed,-0.01,0.01,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±1 個百分點,
+nop_f,-0.2,RMB B,Assumed,-0.5,0.2,借款：短期 32.4 億、長期 59.9 億元（1H26，鳳凰網）；交易性金融資產 153 億,,營業外與財務淨額（每年）,公允價值變動、匯兌不外推,
+nir_f,0.867,%,Derived,0.84,0.88,同 q_nir（1H26 0.867）,,歸屬母公司淨利 ÷ 稅前（FY2027 起）,—,
+sh_g,0.0,%,Assumed,0.0,0.01,限制性股票不超過 486.24 萬股（財聯社 2026-06）,,股數年變動,—,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+gs_eps27,=550/26.3,RMB,Derived,,,https://news.qq.com/rain/a/20260903A09PBG00（2026-09-03，Interested-party）,,高盛隱含 FY2027 EPS（目標價 550 ÷ 26.3 倍 2027 P/E）,—,source
+jpm_sh,0.138,%,Interested-party,,,https://finance.sina.com.cn/stock/hkstock/marketalerts/2026-06-11/doc-iniazihq5543947.shtml,,摩根大通：勝宏 AI／HPC PCB 份額 1H25（Prismark）,2024 年 1.7%；高階 HDI 44.6%,source
+ms_ccl_gb,6.695,US$K,Interested-party,,,https://www.itiger.com/news/1142209073（Deep News 2026-09-23 轉述；與台光電模型 In 頁相同）,,Morgan Stanley：每架 CCL 金額 GB300（台光電模型所引）,VR200 18.75K；用於對照每架 PCB ÷ 每架 CCL,
+ms_rk_gb,35.1,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP202605241822839616_1.pdf（國金證券轉引 Morgan Stanley 供應鏈調查）,,Morgan Stanley：每架 PCB 金額 GB300 NVL72,整櫃 BOM 3.995 百萬美元,source
+ms_rk_vr,116.7,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP202605241822839616_1.pdf,,Morgan Stanley：每架 PCB 金額 VR200 NVL72,+233%；整櫃 BOM 7.803 百萬美元,source
+px,139.04,RMB,Interested-party,,,futunn、stockanalysis（markets/invest_map/data/prices.csv）：139.04,,股價（2026-10-30 收盤，深交所 A 股）,v0.2 為 10-23 收盤 183.48；3Q26 季報後 10-29、10-30 兩日各跌約 11%、12%,
+pe_ttm,35.87,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,近 12 月 P/E（stockanalysis，10-23）,近 12 月 EPS 5.11,source
+fpe,14.84,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,前瞻 P/E（stockanalysis，10-23）,—,source
+cons_feps,=183.48/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_tp,388.3,RMB,Interested-party,,,https://stockanalysis.com/quote/she/300476/：8 位分析師平均 388.30（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stockanalysis 9 月 27 日：7 位平均 416.68；高盛 550（09-03）、摩根大通 600 港元（06-11）,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+fade_mC,=nim_avg,%,Derived,,,In 頁 nim_avg,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,
+beta_u,1.67,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：CN PCB 同業 5 家（300476 002463 002916 002938 688183），對 上證綜指 000001.SS 迴歸、Hamada 去槓桿、現金修正後中位數 2.00；Blume 調整 0.67 × 2.00＋0.33＝1.670,,產業無槓桿 β：自算 CN PCB 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。v0.4.1 起 Sens 低／高＝β_u ∓ beta_du（取代中位數 × 0.8 再 Blume／Blume 前中位數）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

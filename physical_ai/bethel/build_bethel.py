@@ -198,6 +198,9 @@ IN = [
     ("emb_cap_plan", "公司 2026 年計畫新增 EMB 產能", "萬套／年", None, 120, None, "Interested-party", S_AR, IP_CO, "只作對照，不進模型"),
     ("cb_carry_note", "可轉債面額 − 負債成分帳面值（未攤銷差額）", "百萬元", None, "=cb_face-cb_book", None, "Derived", "＝面額 − 應付債券帳面值", "", "只作對照，不進模型"),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_DRIVERS = [("g_ec", "既有智能電控（EMB 以外）FY2027 營收年增"), ("emb_sh_fy30", "FY2030 伯特利占中國 EMB 市場份額"), ("gm_fy30", "FY2030 毛利率")]
 
 YRS = list(range(2023, 2033))

@@ -1,0 +1,67 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tam_gw,0.5,US$B/GW,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：約 US$0.5B／GW installed（公司投資人日 2026-05-21）,,OSAT 先進封裝可服務市場 ÷ 每 GW 部署（Recon 用）,第二來源：未找到,source
+tri,3.0,x,Interested-party,2.5,3.2,https://www.fool.com/earnings/call-transcripts/2026/04/27/amkor-amkr-q1-2026-earnings-call-transcript/：Advanced AI packaging revenue still on track to triple in 2026（1Q26 法說）,,FY2026 AI 先進封裝營收 ÷ FY2025（公司：約三倍）,https://www.fool.com/earnings/call-transcripts/2026/02/09/amkor-amkr-q4-2025-earnings-call-transcript/：2.5D and HDFO … nearly triple over the course of this year（4Q25 法說）；低＝供應受限時,source;source2
+g_pc26,-0.03,%,Assumed,-0.1,0.05,公司：PC／筆電疲弱（1Q26、4Q25 法說）；運算成長由資料中心帶動,,FY2026 非 AI 運算（PC、儲存、基礎設施）年增,非 AI 運算金額未揭露：未找到,
+el,0.5,x,Assumed,0.3,1.0,封裝面積大 → 基板上封裝、測試時間與良率成本上升；後段金額不與面積等比例,,每顆封測金額對封裝面積的彈性,第二來源：未找到,
+g_au,0.1,%,Interested-party,0.04,0.14,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：車用與工業 2025–30 CAGR 約 10%（公司）,,車用與工業年增 FY2027–29,公司：ADAS 與資訊娛樂帶動先進車用強勁成長（1Q26、2Q26 法說）,source
+g_cs,0.03,%,Interested-party,-0.03,0.06,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：消費 2025–30 CAGR 約 3%（公司）,,消費年增 FY2027–29,第二來源：未找到,source
+g_pc,0.03,%,Assumed,-0.05,0.06,投資人日：運算 2025–30 CAGR 約 24%（含 AI；公司）,,非 AI 運算年增 FY2027–29,非 AI 運算拆分：未找到,
+az_cm,0.55,%,Assumed,0.45,0.6,公司：滿載毛利率 30% 以上（投資人日）；以本參數與固定成本、折舊推得滿載毛利率約 30%,,亞利桑那廠現金邊際貢獻率（營收 − 變動現金成本）,第二來源：未找到,
+az_capex1,3500,US$M,Interested-party,3000,4000,https://www.fool.com/earnings/call-transcripts/2026/02/09/amkor-amkr-q4-2025-earnings-call-transcript/：Phase One（約 US$7B 美國計畫的一半）施工中（4Q25 法說）,,亞利桑那第一期投資,第二期擴大至合計約 US$12B（公司 2026-09-08），2027 年底動工、2029 年底完工，不在本模型,source
+az_inc,0.35,%,Interested-party,0.2,0.4,https://www.fool.com/earnings/call-transcripts/2026/04/27/amkor-amkr-q1-2026-earnings-call-transcript/：CHIPS 補助約 US$400M＋35% 投資抵減，合計約 US$2.8B 對應 US$7B（1Q26 法說）,,政府補助與投資抵減 ÷ 投資（降低折舊基礎）,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：投資抵減約 US$2B、CHIPS 約 US$400M；會計上是否抵減資產成本：未找到（Assumed）,source;source2
+az_life,12,年,Assumed,8,15,10-K：測試設備年限 2024 年起由 5 年延長為 7 年（投資人日附錄）；廠房年限較長,,亞利桑那資產平均折舊年限（廠房與設備混合）,混合年限：未找到,
+az_svc28,0.5,x,Assumed,0.25,0.75,公司：2027 完工、2028 投產（投資人日）,,FY2028 折舊期間占比（2028 年初投產）,—,
+ft,0.4,%,Assumed,0.3,0.5,FY2025→FY2026 錨點實測見 Q 頁（稼動率由 50% 區間升到 70% 區間，屬一次性改善）,,本業現金毛利增量 ÷ 營收增量（現金流通率）,https://www.fool.com/earnings/call-transcripts/2026/02/09/amkor-amkr-q4-2025-earnings-call-transcript/：公司預期 2026 年增量流通率約 30%（含折舊、扣除資產出售）,source2
+capi,0.14,%,Assumed,0.1,0.18,"FY2025 資本支出 904.6 ÷ 營收 6,708＝13.5%（公司）",,本業資本支出 ÷ 本業營收（FY2027 起，不含亞利桑那）,2026 年 30–35% 用於 HDFO、測試與先進封裝產能（公司）,
+cap_m26,1200,US$M,Assumed,900,1500,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm：FY2026 資本支出約 US$2.5–3.0B（公司）；65–70% 為廠房（含亞利桑那、韓國松島）,,FY2026 本業資本支出（不含亞利桑那）,亞利桑那 2026 年支出：未找到,source
+life,7,年,Interested-party,5,9,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：測試設備年限 7 年（2024 年起）,,本業資產平均折舊年限（新增資本支出）,其他設備年限：未找到,source
+phi,0.5,x,Assumed,0.3,1.0,FY2026 實測見 Q 頁（含激勵費用上升，偏高）,,營業費用成長對營收成長的彈性（FY2027 起）,營業費用率 FY2025 7.0% → 2Q26 6.3%（扣除不動產處分利益前）,
+opx_gain,21,US$M,Interested-party,,,https://www.marketbeat.com/instant-alerts/amkor-technology-q2-earnings-call-highlights-2026-07-27/：營業費用 119 含 21 不動產處分利益（2Q26 法說）,,2Q26 不動產處分利益（從營業費用扣除；FY2027 基期加回）,https://www.fool.com/earnings/call-transcripts/2026/04/27/amkor-amkr-q1-2026-earnings-call-transcript/：2Q26 指引含約 20 處分利益,source;source2
+tax,0.2,%,Interested-party,0.15,0.25,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm：規劃稅率 20%（公司）,,有效稅率（FY2027 起）,https://www.fool.com/earnings/call-transcripts/2026/04/27/amkor-amkr-q1-2026-earnings-call-transcript/：全年假設 20%；1Q26 12.8%、2Q26 14%（含一次性利益）,source;source2
+nci,3,US$M,Derived,,,FY2025 2.3、1H26 1.7（公司損益表推得）,,非控制權益（每年）,—,
+sh_g,0.0,%,Assumed,-0.01,0.01,FY2025 248.5 → 2Q26 250.0 百萬股（公司）；買回授權 US$300M（投資人日）,,稀釋股數年變動,零息可轉債的轉換稀釋：轉換價未找到,
+q3_gm,=Q!E10,%,Derived,,,Amkor 3Q26 新聞稿（SEC 8-K Ex.99.1，2026-10-26）：毛利 363.5、毛利率 18.3%（指引 18.5–19.5%）,,3Q26 毛利率（實績）,—,source
+q3_opx,=Q!E11,US$M,Derived,,,Amkor 3Q26 新聞稿（SEC 8-K Ex.99.1，2026-10-26）：營業利益 224.7,,3Q26 營業費用（實績＝毛利 − 營業利益）,指引約 140（2Q26 法說）,source
+q4_gm,0.185,%,Assumed,0.175,0.195,3Q26 指引中點 19%；公司稱 3Q 之後毛利率看稼動與組合，並承受美國產能低稼動負擔（2Q26 法說）,,4Q26 毛利率,—,
+q4_opx,140,US$M,Assumed,130,150,同 3Q26 指引,,4Q26 營業費用,—,
+q_nonop,0,US$M,Assumed,-10,10,1Q26 −4.0、2Q26 +3.3（公司）,,3Q、4Q26 營業外淨額（每季）,—,
+q_tax,0.2,%,Interested-party,0.15,0.22,公司全年規劃 20%（1Q26 法說）,,3Q、4Q26 有效稅率,3Q26 指引淨利 180–205 與營業利益推得約 20%,
+q_nci,1.0,US$M,Derived,,,1Q26 0.6、2Q26 1.1（公司損益表推得）,,3Q、4Q26 非控制權益（每季）,—,
+q_sh,250.0,百萬股,Derived,,,3Q26 指引淨利 180–205 ÷ EPS 0.72–0.82 ≈ 250（公司）,,3Q、4Q26 稀釋股數,2Q26 249.978（公司）,
+q_da3,190,US$M,Assumed,180,200,1Q26 171、2Q26 180（公司）；資本支出 70% 在下半年（1Q26 法說）,,3Q26 折舊攤提,—,
+q_da4,200,US$M,Assumed,185,215,同上,,4Q26 折舊攤提,—,
+gain25,30,US$M,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/02/09/amkor-amkr-q4-2025-earnings-call-transcript/：4Q25 毛利率 16.7% 含約 US$30M 資產出售（4Q25 法說）,,4Q25 毛利中的資產出售利益（一次性）,Futurum 2026-02 同,source
+g3_rev,2000,US$M,Interested-party,1950,2050,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm,,"3Q26 營收指引（1,950–2,050 中點）",MarketBeat 2Q26 摘要同,source
+g3_ni,192.5,US$M,Interested-party,180,205,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm,,3Q26 淨利指引（180–205 中點）,—,source
+g3_eps,0.77,US$,Interested-party,0.72,0.82,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm,,3Q26 EPS 指引（0.72–0.82 中點）,—,source
+capex26,2500,US$M,Interested-party,2400,2750,Amkor 3Q26 新聞稿（SEC 8-K Ex.99.1，2026-10-26）：Full year 2026 capital expenditures updated to approximately $2.5 billion,,FY2026 資本支出指引（3Q26 更新為約 2.5B）,"https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000043/amkr6302026erex-991.htm：原指引 2.5–3.0B（中點 2,750，v0.4.1 取值）",source;source2
+capex26_9m,1236.806,US$M,Verified,,,"Amkor 3Q26 新聞稿（SEC 8-K Ex.99.1，2026-10-26）：現金流量表 nine months ended 2026-09-30 購置不動產、廠房及設備 1,236,806（千美元）",,"1–3Q26 資本支出（Payments for property, plant and equipment）",stub 期 4Q26 資本支出＝capex26 − 本值（v0.4.2）,source
+t28_rev,9000,US$M,Interested-party,8500,9500,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm（投資人日 2026-05-21）,,公司 2028 營收目標（±US$0.5B）,第二來源：未找到,source
+t28_gm,0.175,%,Interested-party,0.165,0.185,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm,,公司 2028 毛利率目標（±1 個百分點）,—,source
+t28_eps,2.5,US$,Interested-party,2.25,2.75,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm,,公司 2028 EPS 目標（±0.25）,含亞利桑那第一期；不含第二期,source
+t30_rev,11000,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm,,公司 2030 營收目標（約 11B 以上）,—,source
+t30_gm,0.22,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm,,公司 2030 毛利率目標（約 22% 以上）,—,source
+t30_eps,5.0,US$,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000036/ex-991amkorinvestorprese.htm,,公司 2030 EPS 目標（約 5 以上）,—,source
+cons_rev26,7670,US$M,Interested-party,7500,8000,stockanalysis.com（11 位分析師；2026-10-23 擷取）,,共識營收 FY2026,tickflow 2026-10-24：7.47B（7 位）,
+cons_eps26,2.57,US$,Interested-party,2.45,2.73,stockanalysis.com（11 位；2026-10-23）,,共識 EPS FY2026（non-GAAP）,MarketBeat：2.60（年度標示不明）,
+cons_eps27,2.72,US$,Interested-party,,,MarketBeat：明年 2.72（頁面未明確標示年度；單一來源）,,共識 EPS FY2027,stockanalysis、Yahoo、Zacks 的 FY2027 數字：未找到（付費或無法開啟）,
+cons_q3rev,2040,US$M,Interested-party,,,MarketBeat（2026-10）,,共識 3Q26 營收,Benzinga 2026-07-28：指引前共識 2.09B,
+apple,0.298,%,Verified,,,https://www.sec.gov/Archives/edgar/data/1047127/000104712726000014/amkr-20251231.htm：Apple 29.8%、Qualcomm 11.1%；前十大 72%（10-K）,,Apple 占 FY2025 營收,2Q26 前十大 66%（公司新聞稿）；第二來源：未找到,source
+px,30.49,US$,Verified,,,Yahoo Finance 日線收盤 2026-11-05（AMKR；第 35 點統一價格日）,,股價（2026-11-05 收盤，Nasdaq）,v0.4.2 為 2026-11-04 收盤 35.66；v0.4.1 為 2026-10-23 收盤 39.30（stockanalysis）,
+pe_ttm,17.64,x,Interested-party,,,https://stockanalysis.com/stocks/amkr/,,近 12 月 P/E（stockanalysis，10-23）,companiesmarketcap 17.64,source
+fpe,14.02,x,Interested-party,,,https://stockanalysis.com/stocks/amkr/,,前瞻 P/E（stockanalysis，10-23）,—,source
+cons_feps,=39.30/fpe,US$,Derived,,,stockanalysis 前瞻 P/E 14.02（2026-10-23）,,共識前瞻 12 月 EPS（2026-10-23 股價 39.30 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_tp,76.4,US$,Interested-party,65,92,stockanalysis.com：11 位分析師平均 76.40、中位數 73.50、區間 65–92（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stocksguide：13 位平均 71.40（2026-10-23）；多數目標價訂於 10 月股價下跌前,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半；v0.1 為 0.6）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim10,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+fade_mC,=nim10,%,Derived,,,In 頁 nim10,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33（＝1.356；第二輪修正由 US 半導體 1.884 改為封測組）,,產業無槓桿 β（自算封測，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.531,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算封測，Blume 調整前）,只用於計算 beta_u；v0.4.1 起 β 敏感度改 β_u ± beta_du（v0.4 為中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.4 的低＝中位數 × 0.8 再 Blume、高＝中位數未調整,
+az_sp27,0.4,x,Assumed,,,公司：第一期 2027 完工、2028 投產（投資人日）；支出時程：未找到,,亞利桑那第一期投資在 FY2027 支出的比例（標準版 DCF 資本支出用）,FY2026 以前已支出部分不進 DCF（評價日 2026-12-31）,

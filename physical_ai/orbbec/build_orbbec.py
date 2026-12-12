@@ -185,6 +185,9 @@ IN = [
     ("rel_k", "相對倍數係數（本公司 ÷ 同業）", "x", None, 1.0, 2.0, "Assumed", "1.00（未調整：缺本公司對同業十年相對倍數歷史）", "", "高案 2 倍（未查核，不作依據）"),
     ("w_dcf", "DCF 權重（Comparable＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%", "", ""),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_DRIVERS = [("drift", "其他機器人用感測器年超額成長"), ("hs30", "2030 年人形相機份額"), ("gnr", "非機器人用感測器年增"),
                ("gcons", "消費級應用設備年增"), ("gind", "工業級及其他年增"), ("gm30", "FY2030 毛利率")]
 SCN_INFO = {"gnr": ("A", "C"), "gcons": ("A", "B", "C"), "gind": ("A", "B", "C")}

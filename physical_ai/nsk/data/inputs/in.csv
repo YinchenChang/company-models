@@ -1,0 +1,53 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+g26_im,436.0,¥B,Interested-party,,,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：產業機械 FY 營收 436,,公司指引：FY2026 產業機械營收,H2 221.5（隱含 H1 214.5，Derived）；營業利益 37.5（調整後 44）,source
+g26_au,403.0,¥B,Interested-party,,,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：汽車 FY 營收 403,,公司指引：FY2026 汽車營收,"營業利益 17.5；調整後營業利益率目標 5%；全球車產假設 9,100 萬台",source
+g26_rev,1050.0,¥B,Interested-party,,,"Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：1,050（較 2026-07 上修 +10；2026-05 初始 1,000）",,公司指引：FY2026 合併營收,H1 實績 520.351；H2 隱含 529.6（Derived）,source
+g26_st,=g26_rev-g26_im-g26_au,¥B,Derived,,,公司未在本次取得的資料中給轉向分部營收；差額含轉向與內部交易調整,,FY2026 轉向事業與其他、內部調整（＝合併 − 產業機械 − 汽車；差額）,轉向自 2025-09-01 納入合併（Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP）；分部拆分未取得，差額不可當作轉向營收,source2
+g26_op,56.0,¥B,Interested-party,,,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：56（較 2026-07 上修 +6；2026-05 初始 42）,,公司指引：FY2026 營業利益,調整後（扣除特定項目）71；H1 實績 30.066 → H2 隱含 25.9（Derived）,source
+g26_pbt,53.5,¥B,Interested-party,,,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：53.5,,公司指引：FY2026 稅前利益,H1 實績 28.909,source
+g26_ni,34.0,¥B,Interested-party,,,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：34,,公司指引：FY2026 歸屬母公司淨利,H1 實績 18.838（+78.8%）,source
+g26_nci,1.5,¥B,Assumed,0.5,2.5,未取得公司指引；FY2025 實績 1.440（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/）,,FY2026 非支配股東損益,,source
+gm26,0.225,%,Assumed,0.215,0.235,未取得公司指引與 H1 毛利；FY2025 21.0%（191.291 ÷ 911.644）、TTM 22.05%（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/；stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/）,,FY2026 毛利率（毛利 ÷ 營收）,H1 營業利益率 5.8% 高於 FY2025 4.3%，且結構改革，故取 22.5%,source
+oth26,-15.0,¥B,Derived,-18.0,-10.0,＝調整後營業利益 71 − 營業利益 56（Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP）,,FY2026 其他營業損益淨額（結構改革等特定項目）,未取得公司拆分；FY2025 特定項目 6.4（45.2 − 38.8，資料商 Dow Jones/Quartr 摘要）,source
+dps_26,34.0,¥,Interested-party,,,Quartr NSK Q1 2027 earnings summary（資料商摘要，2026-07-31）https://quartr.com/events/nsk-ltd-6471-q1-2027_FYqHyiYN：34 維持；DOE 下限 2.5%,,FY2026 每股股利（年間）,FY2025 實績年間 34（中間 17＋期末 17）,source
+g_anc,0.0,%,Assumed,-0.02,0.02,基準＝公司指引（H1 已實績，偏離只來自 H2）,,FY2026 實績相對公司指引（營收同比例；營業利益同比例）,H1 實績占指引 49.6%；兩次上修；低／高 ±2%,
+rp27,0.25,%,Assumed,0.0,0.5,比照 THK 模型與上銀模型的爬坡 2027 25% → 2030 100%,,人形營收爬坡：FY2027 占穩態比例（線性升到 FY2030＝100%）,,
+fx,155.0,¥/US$,Interested-party,140.0,165.0,Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP：H2 匯率假設 USD/JPY 155,,美元兌日圓（人形市場換算）,低／高為 Assumed,source
+mm_gp,0.25,x,Assumed,0.18,0.32,"FY2025→FY2026 指引：(1,050×22.5% − 191.291) ÷ (1,050 − 911.644) ＝ 32%（Derived；含轉向合併與匯率）；FY2023→FY2024：(172.784 − 165.249) ÷ (796.667 − 788.867) ≈ 97%（取整雜訊）",,邊際毛利率（Δ毛利 ÷ Δ營收，相對 FY2026）,基準取 25%：低於合併貢獻期的 32%；減收時同率回落,
+sga_el,0.4,x,Assumed,0.25,0.7,FY2025：銷管＋研發 +11.1% ÷ 營收 +14.4% ＝ 0.77（含轉向合併）；FY2024：+2.3% ÷ +1.0%（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/）,,銷管費用（含研發）對營收的彈性（費用年增 ÷ 營收年增）,結構改革 FY2026 起降固定費用（公司：特定項目 15，Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP），基準 0.4,source;source2
+oth_op,-3.0,¥B,Assumed,-10.0,0.0,FY2026 指引含 15 的特定項目（Derived）；產業機械 H2 含約 5 結構改革費用（Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP）,,其他營業損益淨額（結構改革費用等）FY2027 起,FY2025 特定項目約 6.4（資料商）；基準假設 FY2027 起降到 3,source
+nonop,-2.5,¥B,Assumed,-5.0,0.0,FY2026 指引隱含 −2.5（＝53.5 − 56.0，Derived）,,業外：金融收益 − 金融費用（FY2027 起）,"H1 實績 −1.2（28.909 − 30.066）；借款 3,351 億",
+tax_w,0.34,%,Assumed,0.28,0.4,FY2026 指引隱含 (53.5 − 34 − 非支配)/53.5 ≈ 34%（Derived）；實績 FY2023 45.6%、FY2024 47.9%、FY2025 36.1%（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/）,,有效稅率（FY2027 起）,日本法定實效約 30.6%；歷史偏高（虧損地區未認列稅損，原因未查核）,source
+fc_da,0.059,%,Derived,0.052,0.065,"TTM D&A 60.421 ÷ 營收 1,019.745 ＝ 5.9%（stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/；stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/）",,折舊攤銷 ÷ 營收（FY2026 起）,FY2025 55.115 ÷ 911.644 ＝ 6.0%（資料商標準化，含使用權資產折舊）,source
+fc_cx,0.06,%,Assumed,0.045,0.075,FY2024 設備投資 56.5 ÷ 營收 796.7 ＝ 7.1%（Quartr NSK Q4 2025 earnings summary（資料商摘要；FY2024＝2025 年 3 月期）https://quartr.com/events/nsk-ltd-6471-q4-2025_FYqHUzll）；資料商 TTM 資本支出 40.0（stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/）二者不一致,,資本支出 ÷ 營收（FY2026 起）,基準取約等於折舊（6.0%）使終值不虛增；公司 FY2026 資本支出計畫未取得,source
+fc_wc,0.3,%,Assumed,0.2,0.45,未取得應收、存貨、應付明細；軸承業存貨重（類比 THK 同口徑 45.8%，THK 模型 In!fc_wc）,,營運資金增加 ÷ 營收增量,基準 30%,
+doe,0.025,%,Interested-party,,,Quartr NSK Q1 2027 earnings summary（資料商摘要，2026-07-31）https://quartr.com/events/nsk-ltd-6471-q1-2027_FYqHyiYN：DOE 下限 2.5%；年間股利 34 維持,,股東權益配息率（DOE）,用於收支關卡（股利＝DOE × 前一年底權益；約 17 十億日圓，與 34 日圓 × 4.9 億股相符）；不進 DCF,source
+eq_26,=690.404+(g26_ni-18.838),¥B,Derived,,,stockanalysis.com NSK balance sheet（季，2026-09-30；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/balance-sheet/?p=quarterly：普通股權益 690.404（含非支配前 710.202）；H1 淨利 18.838（Quartr NSK Q2 2027 earnings summary（資料商摘要，2026-11）https://quartr.com/events/nsk-ltd-6471-q2-2027_FYqHy2GP）,,FY2026 年底歸屬母公司權益（2026-09-30 權益 ＋ H2 淨利）,中間股利約 8.3 於 2026-12 支付，不在此扣除（與 THK 範本同口徑）,source
+px,892.5,¥,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：6471.T 2026-11-20 收盤 892.5,,股價（2026-11-20 收盤）,"未還原股利。2026-11-13 收盤 1,002 → 11-20 892.5（−10.9%），與全球 AI 與半導體股當週大跌同期（下跌非資料錯誤）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_out,490.04,百萬股,Derived,,,stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/：490.04M；EPS 基本 46.75 ÷ 淨利 22.867 ＝ 489 百萬股（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/）,,流通股數（資料商：490.04 百萬股）,未取得公司自己株式明細；股票報酬與選擇權視為 0,source
+sh_v,=sh_out,百萬股,Derived,,,＝流通股數,,評價日股數,DCF 標準規格第 3 節,
+cash_v,150.054,¥B,Verified,,,stockanalysis.com NSK balance sheet（季，2026-09-30；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/balance-sheet/?p=quarterly：150.054,,現金及約當現金（2026-09-30）,短期投資：資料商未列,source
+debt_v,=135.314+199.785,¥B,Verified,,,stockanalysis.com NSK balance sheet（季，2026-09-30；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/balance-sheet/?p=quarterly：總負債 335.099,,有息負債（2026-09-30；短期 135.314＋長期 199.785）,資料商未單獨列租賃負債，可能已含在內（故 lease_v 基準 0）,source
+lease_v,0.0,¥B,Assumed,0.0,20.0,未取得租賃負債明細,,租賃負債代理（若未含在有息負債內）,高案 20 為 Assumed,
+inv_v,0.0,¥B,Assumed,,,未取得；NSK 有政策保有股與持分法投資，未查核金額，保守設 0,,其他非流動金融資產（政策保有股、關聯企業投資）,設 0 使 DCF 偏保守,
+inv_k,1.0,x,Assumed,,,基準帳面全額（inv_v＝0 故無影響）,,其他非流動金融資產計入比例,,
+mi_v,19.798,¥B,Verified,,,stockanalysis.com NSK balance sheet（季，2026-09-30；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/balance-sheet/?p=quarterly：710.202 − 690.404 ＝ 19.798,,非支配股東權益（2026-09-30）,帳面值，未調整為市值,source
+stub_frac,"=(DATE(2027,3,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → FY2026 年底 2027-03-31）占 FY2026 FCFF 比例,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與本專案 Nabtesco、哈默納科、Fanuc、SMC、THK 模型同一取值，跨模型一致；逾期）,,無風險利率（日本 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與本專案日本個股同值）,,日本國家風險溢酬,,
+beta,"=MEDIAN(0.67*0.55+0.33,0.67*0.76+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/：NSK 5 年 β 0.55；THK 5 年 β 0.76（physical_ai/thk/dist/20261123_THK個股模型_v0.1.xlsx In!beta 說明）,,β（NSK 與 THK 5 年 β，Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.005,%,Assumed,,,"rf ＋ 0.5pt；FY2025 利息費用 5.293 ÷ 負債約 3,350 ＝ 1.6%（stockanalysis.com NSK income statement（資料商標準化口徑；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/financials/income-statement/），取較保守",,稅前負債成本,,source
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+dps_tgt,34.0,¥,Assumed,,,Quartr NSK Q1 2027 earnings summary（資料商摘要，2026-07-31）https://quartr.com/events/nsk-ltd-6471-q1-2027_FYqHyiYN：年間 34 維持（17＋17）,,評價日到目標時點之每股股利（2026-12 中間 17＋2027-06 期末 17）,2027-11-20 前的支付：中間（2026-12）與期末（2027-06）,source
+t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
+ntm_w,0.36,x,Derived,,,（2028-03-31 − 2027-11-20）÷ 365 ＝ 0.36,,目標時點 NTM 對 FY2027 的權重（2027-11-20 起 12 個月：FY2027 剩 4.4 個月、FY2028 7.6 個月）,3 月決算，NTM EPS ＝ 0.36 × FY2027 ＋ 0.64 × FY2028,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺 NSK 對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pe_med,"=MEDIAN(pe_thk,pe_nab,pe_fanuc,pe_yask,pe_nidec,pe_okuma,pe_dmg)",x,Derived,10.68,20.45,7 家中位數；不含 Keyence 29.84（感測器，非機械零組件）。報價日未取得（收盤檔無該 P/E 資料日收盤或無該股，無法換算至 11-20，不納入）：Nippon Thompson（IKO）6480、直得 1597、上銀 2049、Schaeffler、五洲新春 603667,,同業前瞻 P/E 中位數（7 家；進 Comparable）,低＝同業最低（THK 10.68）；高＝Fanuc 20.45（Assumed 區間）；7 家雙口徑混用（公司予想／賣方共識）列為限制；少於約 8 家不做迴歸,
+pe_self,=px/(g26_ni/sh_v*1000),x,Derived,,,指引淨利 34 ÷ 股數；資料商 11-24 頁面 11.70（價 926.2，賣方 NTM），只作對照,,NSK 現行前瞻 P/E（現價 ÷ FY2026 指引 EPS＝34.0 ÷ 490.04）,只作對照，不進模型,
+cons_tp,1296.0,¥,Interested-party,,,"stockanalysis.com NSK statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6471/statistics/：1,296、共識 Hold",,賣方平均目標價（6 位；資料商 2026-11-24 頁面）,只作對照，不進模型；11-24 頁面價 926.2（11-20 收盤 892.5 之後）,source
