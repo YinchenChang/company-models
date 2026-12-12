@@ -53,7 +53,10 @@ def enc(v):
     if isinstance(v, bool):
         return b"b", b"1" if v else b"0"
     if isinstance(v, (int, float)):
-        return None, repr(float(v)).encode()
+        # 與 LibreOffice 存檔相同：寫 15 位有效數字。這樣由成品再產生的 json、HTML 才不會只因為第 16、17 位而每次都不同
+        x = float(format(float(v), ".15g"))
+        t = repr(x)
+        return None, (t[:-2] if t.endswith(".0") else t).encode()
     if isinstance(v, engine.Err):
         return b"e", escape(v.code).encode("utf-8")
     s = "" if v is None else str(v)
