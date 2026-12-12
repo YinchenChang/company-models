@@ -6,10 +6,13 @@
   data/universe_ai_semis_v*.csv      AI半導體 候選母體（60 家；權威在 AI半導體 Project）
   data/segments_ai_semis_v*.csv      AI半導體 次產業排序
   data/prices.csv                    同日收盤價（統一比較日）
-寫：一本活頁簿；黃底＝判斷輸入（Andy 可直接改），其餘為抄錄值或公式。
-重建時若 dist 已有同版活頁簿，黃底欄位一律讀回（Excel 優先），不以程式預設覆寫。
+  data/inputs/judgement.csv          判斷輸入表（2026-12-12 起判斷輸入由 CSV 擁有；規則檔《範圍_AI供應鏈》第 28 條）
+寫：一本活頁簿；黃底＝判斷輸入（檢視用；要改判斷請改 CSV，活頁簿黃底手改不會被讀回），其餘為抄錄值或公式。
+黃底欄位一律讀 CSV，不以程式預設覆寫；CSV 沒有的鍵（例如新增個股）才用程式內的預設值，並在輸出列印提醒。
 
-用法：python3 markets/invest_map/build_xlsx.py
+用法：python3 markets/invest_map/build_xlsx.py [--inputs <CSV>] [--inputs-from-xlsx]
+  --inputs            判斷輸入表（預設 data/inputs/judgement.csv）
+  --inputs-from-xlsx  舊行為（只給歷史腳本用）：改由既有活頁簿（本版或 dist/ 最新一版）黃底格讀回
 之後：LibreOffice 重算（build_html.py 會自動做），再產生網站。
 """
 import csv
@@ -251,7 +254,7 @@ PARAMS = [
 
 # ---------------------------------------------------------------- 讀回既有黃底輸入
 def restore():
-    """讀回黃底判斷輸入：優先讀本版活頁簿；本版尚未產生（升版）時讀 dist/ 最新一版，避免升版時判斷被預設值覆蓋。"""
+    """【舊行為，只給歷史腳本用：--inputs-from-xlsx】讀回黃底判斷輸入：優先讀本版活頁簿；本版尚未產生（升版）時讀 dist/ 最新一版，避免升版時判斷被預設值覆蓋。"""
     src = OUT
     if not os.path.exists(src):
         prev = sorted((f for g in BOOK_GLOBS for f in glob.glob(os.path.join(HERE, "dist", g))), key=_book_key)
@@ -289,7 +292,22 @@ def src(d):
 
 
 def main():
-    rp, rseg, rpos = restore()
+    import argparse
+    import sys
+    sys.path.insert(0, HERE)
+    ap = argparse.ArgumentParser(description="產生 AI 算力地圖資料活頁簿")
+    ap.add_argument("--inputs", default=os.path.join(HERE, "data", "inputs", "judgement.csv"),
+                    help="判斷輸入表 CSV（預設 data/inputs/judgement.csv）")
+    ap.add_argument("--inputs-from-xlsx", action="store_true",
+                    help="舊行為（只給歷史腳本用）：判斷輸入改由既有活頁簿黃底格讀回，不讀 CSV")
+    a = ap.parse_args()
+    if a.inputs_from_xlsx:
+        rp, rseg, rpos = restore()
+    else:
+        import inputs_csv as _ICSV
+        rp, rseg, rpos = _ICSV.load(a.inputs)
+        print("判斷輸入：", os.path.relpath(a.inputs), f"（參數 {len(rp)}、價值鏈 {len(rseg)}、地位 {len(rpos)} 鍵）")
+    _used = {"參數": set(), "價值鏈": set(), "地位": set()}
     wb = openpyxl.Workbook()
 
     # ============ README
@@ -321,6 +339,7 @@ def main():
     hdr(wp, ["名稱", "值", "說明"], [16, 10, 50])
     for i, (k, v, d) in enumerate(PARAMS, 2):
         wp.cell(i, 1, k)
+        _used["參數"].add(k)
         c = wp.cell(i, 2, rp.get(k, v))
         c.fill = YELLOW
         wp.cell(i, 3, d)
@@ -447,6 +466,7 @@ def main():
     capex_it_row = 2  # 每GW!D2＝IF_CapexIT GB300 基準（D3 為 VR200）
     for i, s in enumerate(SEGMENTS, 2):
         key, layer, name, txt, mid, irr, vc, basis = s
+        _used["價值鏈"].add(name)
         irr, vc = rseg.get(name, (irr, vc))
         wv.cell(i, 1, layer)
         wv.cell(i, 2, name)
@@ -466,6 +486,7 @@ def main():
         [9, 12, 14, 20, 10, 10, 56, 8, 10, 10, 10, 10, 10, 7])
     n = len(POSITION)
     for i, (tk, (seg, imp, posn, basis, tag)) in enumerate(POSITION.items(), 2):
+        _used["地位"].add(tk)
         imp, posn = rpos.get(tk, (imp, posn))
         segrow = [s[2] for s in SEGMENTS].index(seg) + 2
         wl.cell(i, 1, tk)
@@ -696,6 +717,15 @@ def main():
         for j, v in enumerate([seg, "", name, "", listing, "", "", "", "", status], 1):
             wm.cell(r, j, v)
         r += 1
+
+    if not a.inputs_from_xlsx:
+        for sh, got in (("參數", rp), ("價值鏈", rseg), ("地位", rpos)):
+            miss = sorted(_used[sh] - set(got))
+            if miss:
+                print(f"提醒：{sh} 有 {len(miss)} 個鍵不在輸入表（改用程式內預設值；要由 CSV 擁有請補進 CSV）：{'、'.join(miss)}")
+            extra = sorted(set(got) - _used[sh])
+            if extra:
+                print(f"提醒：輸入表的{sh}有 {len(extra)} 個鍵本版建置用不到：{'、'.join(extra)}")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     wb.save(OUT)
