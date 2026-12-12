@@ -15,7 +15,8 @@
 | `data/universe_ai_semis_v*.csv`、`data/segments_ai_semis_v*.csv` | AI半導體 候選母體與次產業排序的抄錄（權威在 AI半導體 Project Drive） |
 | `data/prices.csv`、`data/prices_*_sources.md` | 同日收盤價與來源 |
 | `data/cross_map.csv` | 跨圖標註（v0.6.52 起）：本圖為主圖、實體 AI 地圖照列的公司（權威在 AI實體應用 Drive「實體 AI 產業地位」個股地位頁「地圖歸屬」欄） |
-| `build_xlsx.py` | 產生資料活頁簿 `dist/<日期>_AI算力地圖_資料_v*.xlsx`（v0.6.49 以前為 `AI投資地圖_資料`，`build_xlsx.py`／`build_html.py` 兩種檔名都認，依日期＋版號排序）（**事實與判斷的權威位置**；黃底＝判斷輸入，重建時讀回） |
+| `build_xlsx.py` | 產生資料活頁簿 `dist/<日期>_AI算力地圖_資料_v*.xlsx`（v0.6.49 以前為 `AI投資地圖_資料`，`build_xlsx.py`／`build_html.py` 兩種檔名都認，依日期＋版號排序）（**事實的權威位置**；黃底＝判斷輸入的檢視，2026-12-12 起判斷輸入由 `data/inputs/judgement.csv` 擁有，見下節） |
+| `inputs_csv.py`、`data/inputs/judgement.csv` | 判斷輸入表（黃底格的唯一來源）與其讀寫、匯出、核對工具 |
 | `counter/Code.gs`、`counter/endpoint.txt` | 造訪計數器（Apps Script 原始碼；部署後網址） |
 | `build_html.py`、`template.html` | LibreOffice 重算活頁簿 → 產生 `dist/index.html`（網站只呈現值，不計算）與 `dist/data.json` |
 
@@ -23,9 +24,20 @@
 
 ```
 python3 markets/invest_map/extract_models.py [--avgo <AVGO 成品 xlsx>]
-python3 markets/invest_map/build_xlsx.py
+python3 markets/invest_map/build_xlsx.py        # 判斷輸入讀 data/inputs/judgement.csv
 python3 markets/invest_map/build_html.py
 ```
+
+## 判斷輸入由 CSV 擁有（2026-12-12 起）
+
+規則檔《範圍_AI供應鏈》第 28 條：資料以 CSV 儲存、計算由程式執行。本活頁簿的黃底判斷輸入（參數頁的值、價值鏈頁的不可替代性與價值鏈分量分、地位頁的公司重要性與市場位置）原本只存在活頁簿裡，重建時讀回；現在改為：
+
+- **權威＝`data/inputs/judgement.csv`**，一個輸入（一格黃底）一列：`sheet, key, field, value, label, note`；（sheet, key, field）唯一定位一格（參數＝名稱；價值鏈＝次產業；地位＝代號）。數值照 Python `repr` 寫出，文字照寫，空白＝沒有值；`note` 是活頁簿同列現成的說明欄，匯出時照錄。
+- **要改判斷，直接改 CSV**，再跑 `build_xlsx.py`。活頁簿黃底只是檢視，**手改不會被讀回**（下次重建被 CSV 覆蓋）。
+- CSV 沒有的鍵（例如新增個股）用 `build_xlsx.py` 內的預設值，建置時列印「提醒：… 不在輸入表」；要由 CSV 擁有，請把該鍵補進 CSV。
+- `python3 markets/invest_map/inputs_csv.py check <活頁簿.xlsx>`：核對 CSV 與活頁簿逐鍵同值同型別（整數、小數、文字、空白），並確認活頁簿每個黃底格都被 CSV 涵蓋。`export` 只在搬家時用過一次。
+- `build_xlsx.py --inputs <CSV>` 指定另一份輸入表；`--inputs-from-xlsx` 是舊行為（由既有活頁簿黃底格讀回），只給歷史腳本用，預設不走。
+- 搬家 PR 不改任何數值：以 CSV 建置與舊路徑（讀回活頁簿）建置的活頁簿逐格相同。每週換價（`tools/weekly_px/`）不寫黃底輸入，流程不變。
 
 ## 舊名對照
 
