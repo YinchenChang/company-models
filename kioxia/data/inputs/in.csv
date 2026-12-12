@@ -1,0 +1,54 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+q1_ss,1174.7,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2026 第一季營收：SSD 與儲存,,source
+q1_sd,525.7,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2026 第一季營收：智慧裝置,其他 66.7（零售、對 SanDisk 銷售）＝營收 − 兩主分部,source
+q1_rev,1767.1,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2026 第一季營收（2026-04～06）,"SSD 與儲存 1,174.7、智慧裝置 525.7、其他 66.7；平均匯率 160 日圓",source
+q1_gp,1380.1,¥B,Interested-party,,,"stockanalysis 季度損益（TYO:285A；2026-10-25 讀取）：1,380,066 百萬日圓",,FY2026 第一季毛利,財報摘要未列毛利,source
+q1_op,1270.0,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2026 第一季營業利益,含訴訟損失準備 36.6、股份報酬 19.4（non-GAAP 加回）,source
+q1_ni,842.2,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2026 第一季淨利（歸屬母公司）,,source
+q1_eps,=1539.91/3,JPY,Derived,,,"Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：基本 EPS ¥1,539.91（分割前）÷ 3",,FY2026 第一季基本 EPS（分割後）,2026-10-01 一股分三股（2026-07-31 董事會）,source
+g2_rev,2480.035,¥B,Verified,,,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12 要約四半期連結損益計算書：売上収益 2,480,035 百萬日圓（平均匯率 161，p.3）",,FY2026 第二季（2026-07～09）營收實績,"v0.3 前為公司指引；v0.5.8 前為轉載值 2,480.0",source
+g2_op,1994.71,¥B,Verified,,,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12：営業利益 1,994,710 百萬日圓（non-GAAP 1兆9,883億円，p.3）",,FY2026 第二季營業利益實績,"v0.5.8 前為轉載值 1,994.7",source
+g2_ni,1355.706,¥B,Verified,,,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12：親会社の所有者に帰属する四半期利益 1,355,706 百萬日圓",,FY2026 第二季淨利實績,"v0.5.8 前為轉載整數 1,360（Gemini G-A01 第 09 批 A01-kioxia-03）",source
+g2_ox,=g2_gp-g2_op,¥B,Derived,50,70,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12：毛利 2,053.163 − 營業利益 1,994.710＝58.453（販管費 56.987＋其他費用 3.075 − 其他收益 1.609）",,FY2026 第二季營業費用（毛利 − 營業利益；校準用）,第二季營業成本＝營收 − 營業利益 − 本值；v0.5.8 前為推估 59；低／高 50／70 仍為敏感度,source
+a25_rev,=p1_rev+p2_rev+p3_rev+p4_rev,¥B,Derived,,,四季合計,,FY2025 營收（2025-04～2026-03）,"公司 2,337.6（storagenewsletter 轉載 FY25 決算，+37%）",
+a25_ni,=p1_ni+p2_ni+p3_ni+p4_ni,¥B,Derived,,,四季合計,,FY2025 淨利,公司 554.0（storagenewsletter）、MarketScreener 554.5,
+a25_eps,341.4,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）：341.4",,FY2025 EPS（分割後）,"≈ 554.5 ÷ 平均約 1,624 百萬股（分割後，Derived）",source
+kx_k,=q1_rev/160/Units!H4,x,Derived,,,第一季營收 ÷ 平均匯率 160 ÷ 市場層 2026Q2 Kioxia 營收（Units 頁）,,公司營收 ÷ 市場層 Kioxia 營收（TrendForce 口徑 × 匯率）,公司營收含其他（¥66.7B）,
+fx,160,¥／$,Assumed,145,170,第一季平均 160、第二季指引假設 162,,匯率（FY2026 第三季起）,營收以美元計價（TrendForce 口徑 × 匯率）；成本以日圓計，不隨匯率,
+ox_var,0.01,%,Assumed,0.005,0.02,"FY2025 營業費用（毛利 − 營業利益）143.8 ÷ 營收 2,337.6 ≈ 6%，多為固定",,營業費用變動率（÷ 營收）,固定部分＝第二季營業費用 − 變動率 × 第二季營收（Derived）,
+ox_g,0.1,%,Assumed,0.05,0.15,研發（BiCS10、CBA）與人事,,營業費用固定部分年增,,
+nonop_q,-15,¥B,Assumed,-40,0,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：第一季稅前 − 營業利益＝−35.3；第二季指引 −20.0,,每季業外淨額（利息、匯兌等；FY2026 第三季起）,2026 年第一季已提前償還長期借款 ¥433.2B,source
+tax,0.32,%,Derived,0.28,0.35,"Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：第一季淨利 842.2 ÷ 稅前 1,234.7 → 稅率 31.8%；第二季指引 1,270 ÷ 1,870 → 32.1%",,有效稅率,,source
+ncy,0.01,%,Assumed,0.0,0.02,日圓利率,,淨現金收益率,v0.5 起鍵名由 rf 改為 ncy（rf 改為無風險利率，標準版 DCF 用；值不變）,
+eq_j,2404.3,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,2026-06-30 股東權益（歸屬母公司）,"2026-03-31 為 1,399.1",source
+nc_j,=791.0-634.6,¥B,Derived,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：現金 791.0、公司債與借款 634.6（另有租賃負債 203.3）,,2026-06-30 淨現金（現金 − 公司債與借款；不含租賃負債）,,source
+eq25,1399.1,¥B,Verified,,,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf,,FY2025 年底（2026-03-31）股東權益,,source
+sh0,=548.014638*3,百萬股,Derived,,,"Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：2026-06-30 發行 548,015,088 股、庫藏 450 股；× 3（2026-10-01 分割）",,流通股數（分割後）,"MarketScreener 1,644.0 百萬股",source
+dil,=(sh0-bb800_sh)*(838.31/832.31-1),百萬股,Derived,,,Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12：FY2026 第二季基本 EPS ¥838.31 ÷ 稀釋 ¥832.31（分割後）× 9-30 流通股數,,稀釋股數 − 流通股數,各年固定；v0.5.8 前用第一季比例 × 6-30 股數（15.98）,source
+da_y,320,¥B,Assumed,280,380,Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf：第一季 76.1（× 4 ≈ 304）,,折舊攤銷（年）,新廠（北上 K2）投產後增加,source
+payout,0.2,%,Assumed,0.0,0.5,FY2025 無股利；MarketScreener 共識 FY2026 每股股利 ¥266（Interested-party）,,股東回饋（股利＋買回）÷ 自由現金流,以買回計（股數減少）,
+px,7307,JPY,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv）（分割後）,,股價（2026-11-20 收盤）,"v0.5.6 為 2026-11-13 收盤 ¥9,091；v0.5.5 為 2026-11-05 收盤 ¥9,324；v0.5.3 為 2026-11-04 收盤 ¥10,735；v0.5.2 為 2026-10-23 收盤 ¥12,755（stockanalysis）；10-01 為 ¥19,100",
+bb_px,=px,JPY,Assumed,,,＝現價,,未來買回均價,,
+bb800,800,¥B,Verified,,,"公司 2026-07-31 決議（上限 3,000 萬股（分割前）／¥800B）、2026-08-10 公告取得完畢；SBクリエイティブ ビジネス+IT「キオクシア 2026年7〜9月期決算」2026-10-30（https://www.sbbit.jp/article/st/187973，2026-11-06 讀取）：「8,000億円の自社株買い後もネット・キャッシュは8,127億円」",,已執行買回（2026-08；FY2026 第二季）,PL 頁 FY2026 權益、淨現金扣除；DCF 淨現金改用 9-30 公司淨現金（已含本筆）,
+bb800_sh,=sh0-(1646.307702-48.402168),百萬股,Derived,,,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.1（3）：2026-09-30 期末發行股數 1,646,307,702 股、自己株式 48,402,168 股（已按 2026-10-01 一股分三股調整）→ 流通 1,597.906 百萬股；本值＝6-30 股數 sh0 − 1,597.906",,已執行買回減少的股數（分割後）,"v0.5.8 前以中間配當總額 ¥47.9B ÷ ¥90 推 1,596.7（SBクリエイティブ 轉載）；自己株式的取得 ¥800.0B（p.14 持分變動表）",source
+cons_rev26,10071.4,¥B,Interested-party,9100,11400,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）：10,071,396 百萬日圓",,共識營收 FY2026（2027-03）,stockanalysis（15 位）平均 10.1 兆、區間 9.1–11.4 兆,source
+cons_rev27,13477.2,¥B,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識營收 FY2027（2028-03）,,source
+cons_ni26,5573.9,¥B,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識淨利 FY2026,,source
+cons_ni27,7730.0,¥B,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識淨利 FY2027,,source
+cons_eps26,3486,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識 EPS FY2026,,source
+cons_eps27,4871,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識 EPS FY2027,,source
+cons_eps28,5467,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識 EPS FY2028,,source
+cons_bv26,3830,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識每股淨值 FY2026 年底（2027-03）,,source
+cons_bv27,7808,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識每股淨值 FY2027 年底（2028-03）,,source
+cons_bv28,11928,JPY,Interested-party,,,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-16 收盤；會計年度 3 月；每股數字已依分割調整，股數 1,644 百萬股）",,共識每股淨值 FY2028 年底（2029-03）,,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法 B 的 FY2032 營收年增（v0.5 起不再用於 DCF；DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 PL 延伸期收斂路徑 fade_gA／B／C,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53：DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,,
+cyc_mA,1.2,x,Assumed,,,記憶體樣板預設 1.2,,循環中段係數：情境 A 淨利率收斂目標 ÷ 十年平均,Andy 可改,
+cyc_mC,0.8,x,Assumed,,,記憶體樣板預設 0.8,,循環中段係數：情境 C 淨利率收斂目標 ÷ 十年平均,Andy 可改,
+cons_tp,36929.23,JPY,Interested-party,16333.33,66666.67,"MarketScreener 共識頁（16 位，2026-10-25 擷取，頁面收盤日 10-16）：平均 ¥36,929（分割後）",,市場共識目標價（賣方平均；低／高＝最低／最高）,"stockanalysis（16 位，2026-09-09）：平均 ¥111,256（分割前）÷ 3 ＝ ¥37,085",
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數（美光 MU、Western Digital WDC、SK 海力士 000660、三星電子 005930、南亞科 2408；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正；Kioxia、SanDisk 上市不足 5 年，不入中位數）；v0.5.2 起取代 KR 半導體 4 家（工作單第二輪修正 2026-11-05 23:20 新增記憶體組）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算記憶體組，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；同 SK 海力士、美光、三星、SanDisk；用現金修正值：淨現金另計，β 只對營業資產,source
+beta_u_med,2.294,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數（美光 MU、Western Digital WDC、SK 海力士 000660、三星電子 005930、南亞科 2408；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正；Kioxia、SanDisk 上市不足 5 年，不入中位數）；v0.5.2 起取代 KR 半導體 4 家（工作單第二輪修正 2026-11-05 23:20 新增記憶體組）,,產業無槓桿 β 中位數（自算記憶體組，Blume 調整前；只作來源對照）,v0.5.1 為 KR 半導體 1.72,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.5.1 的中位數 × 0.8 再 Blume／中位數未調整,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價用股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+cyc_mB,1,x,Assumed,,,＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）,,循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均,v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改,
+g2_gp,2053.163,¥B,Verified,,,"Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30） p.12：売上総利益 2,053,163 百萬日圓（毛利率 82.8%）",,FY2026 第二季毛利實績,v0.5.8 新增（Gemini A01-kioxia-03）,source

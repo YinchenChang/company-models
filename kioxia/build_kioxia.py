@@ -82,7 +82,9 @@ IN = wb.active; IN.title = "In"
 IN["A1"] = "In — 輸入（藍字；基準欄 E，低 D、高 F）。金額：十億日圓（¥B）；每股：日圓（2026-10-01 一股分三股後）；股數：百萬股。每個輸入附標記與來源；找不到者寫「未找到」"
 IN["A2"] = "標記：Verified（公司文件、交易所資料）／Interested-party（寫明是誰、立場）／Analogy（寫明對照與差異）／Assumed（給低／高區間）／Derived（寫明換算）。SemiAnalysis 未使用"
 hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源1", "來源2／說明"])
-rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(_tdb.own_row(a, __file__))
 ER = "Kioxia FY2026 第一季財報（2026-07-31；SGX 轉載 Earnings Release FY2026 1Q）https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf"
 SA = "stockanalysis 季度損益（TYO:285A；2026-10-25 讀取）"
 T2 = "Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30）"
