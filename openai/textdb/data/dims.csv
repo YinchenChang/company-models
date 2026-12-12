@@ -1,0 +1,38 @@
+dim,key,order,label_zh,note_zh
+year,y2026,1,2026 年,v0.1 只做 2026；鍵須以英文字母開頭，故寫 y2026
+case,low,1,低（OpenAI 站點占比取低）,機隊 GW 三情境；占比定義見 P0-E 表二
+case,base,2,中,機隊 GW 三情境；占比定義見 P0-E 表二
+case,high,3,高（OpenAI 站點占比取高）,機隊 GW 三情境；占比定義見 P0-E 表二
+site,abilene,1,Stargate Abilene（Oracle／Crusoe）,Epoch 站點；OpenAI 標記 confident
+site,fw_atlanta,2,Microsoft Fairwater Atlanta,Epoch 站點；OpenAI 標記 likely
+site,fw_wisconsin,3,Microsoft Fairwater Wisconsin,Epoch 站點；OpenAI 標記 likely
+site,goodyear,4,Microsoft Goodyear AZ,Epoch 站點；OpenAI 標記 likely
+site,osmium,5,Microsoft Project Osmium,Epoch 站點；OpenAI 標記 speculative
+site,cw_denton,6,CoreWeave Denton TX,Epoch 站點；OpenAI 標記 likely
+site,cw_helios,7,CoreWeave Helios,Epoch 站點；OpenAI 標記 speculative
+site,cw_ellendale,8,CoreWeave Ellendale ND,Epoch 站點；OpenAI 標記 speculative
+site,cw_chester,9,CoreWeave Chester VA,Epoch 站點；OpenAI 標記 speculative
+site,cw_marble,10,CoreWeave Marble NC,Epoch 站點；OpenAI 標記 speculative
+site,cw_norway,11,CoreWeave Norway,Epoch 站點；OpenAI 標記 speculative
+site,cw_dalton,12,CoreWeave Dalton 1 & 2,Epoch 站點；OpenAI 標記 speculative
+site,cw_muskogee,13,CoreWeave Muskogee OK,Epoch 站點；OpenAI 標記 speculative
+site,untracked_legacy,14,未追蹤舊機隊,沒有站點資料；1.9 GW 減 2025 年底站點合計
+chip,H100,1,Hopper H100,Tokenomics 世代 H100
+chip,GB200,2,GB200 NVL72,
+chip,GB300,3,GB300 NVL72,
+chip,other,4,其他,世代未揭露；缺產出模型
+level,L1,1,L1（OpenAI Astra）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
+level,L2,2,L2（OpenAI Sol）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
+level,L3,3,L3（OpenAI Terra）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
+level,L4,4,L4（OpenAI Luna）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
+use,serve_paid,1,付費服務,
+use,serve_free,2,免費服務,
+use,internal,3,公司內部使用,
+use,research,4,訓練與實驗,
+use,idle,5,閒置與預留,
+counterparty,azure,1,Microsoft Azure,只用於與現行模型 v0.6.7 的差異表
+counterparty,oracle,2,Oracle,只用於與現行模型 v0.6.7 的差異表
+counterparty,coreweave,3,CoreWeave,只用於與現行模型 v0.6.7 的差異表
+counterparty,aws_nvidia,4,AWS（NVIDIA）,只用於與現行模型 v0.6.7 的差異表
+counterparty,aws_trainium,5,AWS（Trainium）,只用於與現行模型 v0.6.7 的差異表
+counterparty,cerebras,6,Cerebras,只用於與現行模型 v0.6.7 的差異表
