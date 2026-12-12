@@ -1,74 +1,110 @@
-name,chip,level,year,contract,cmrow,value,unit,tag,low,high,source,date,note_zh
-revenue_9m,,,,,,33242,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表,2026-11-19,2026 年前九個月營收
-compute_infra_exp_9m,,,,,,18808,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；MD&A（性質別）,2026-11-19,"算力與基礎設施費用（2025 同期 4,381）；涵蓋研究、模型開發、服務客戶與內部使用"
-cost_of_revenue_9m,,,,,,4812,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,腳註：營收成本幾乎全部是服務客戶工作負載的算力與基礎設施
-rd_9m,,,,,,19240,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,研發：模型開發、研究與內部使用工作負載的算力，加上人事等
-sm_func_9m,,,,,,6619,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,銷售行銷（功能別）：含通路夥伴費用與提供免費存取的算力
-sm_partner_nature_9m,,,,,,5529,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表（性質別）,2026-11-19,銷售、行銷與合作夥伴（性質別）
-personnel_9m,,,,,,4863,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表（性質別）,2026-11-19,人事（性質別）；只作內部使用敘述的對照
-usage_rev_9m,,,,,,26306,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；營收分項附註,2026-11-19,用量計價營收（79.1%）
-subscription_rev_9m,,,,,,6936,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；營收分項附註,2026-11-19,訂閱營收（20.9%）
-period_months,,,,,,9,月,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；申報期間,2026-11-19,申報數字涵蓋 2026 年 1–9 月
-internal_share,,,,,,0.1,比例,Assumed,0.02,0.3,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944（內部使用敘述）；區間由建置代理暫定,2026-11-19,招股書只說內部用量按牌價計自 2026 年 4 月起每月超過人事費（不含股權報酬），1–9 月成長超過 250 倍，沒有占比；值與區間沒有證據，待 Project 判斷；不影響營收格，只影響 research 餘數
-idle_share,,,,,,0.1,比例,Assumed,0.05,0.2,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 5 節（無外部來源）；工作單指定 base 0.10、low 0.05、high 0.20,2026-12-12,閒置與預留；招股書沒有閒置率或利用率數值；招股書說算力是單一可互換的池子動態調度（Interested-party，定性）
-h_peak_reserve,,,,,,0.1,比例,Assumed,0.05,0.2,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 5、6 節；工作單指定,2026-12-12,尖峰預留餘裕；公開資料沒有服務端餘裕數字
-a_load_ratio,,,,,,0.45,比例,Analogy,0.36,0.59,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 1 節 1.1（DynamoLLM，Azure 生產 trace）；工作單指定,2026-12-12,時間平均負載 ÷ 尖峰：對話 0.59、程式 0.36；單位是請求負載，不是 token 吞吐；2023 年前後單區 trace
-level_mix,,L1,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
-level_mix,,L2,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
-level_mix,,L3,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
-level_mix,,L4,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
-price_in,,L1,,,,8,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L1,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L1,,,,40,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L2,,,,4,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L2,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L2,,,,20,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L3,,,,2,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L3,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L3,,,,10,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_in,,L4,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_cache_read,,L4,,,,0.01,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-price_out,,L4,,,,0.5,USD/Mtok,Verified,,,Tokenomics @ 6353c56 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
-ref_isl,,L1,,,,32768,tok,Assumed,32768,32768,Tokenomics @ 6353c56 data/inputs/perf.csv isl[tier=Astra]（v22.6 活頁簿 Serving!E23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L1,,,,4096,tok,Assumed,4096,4096,Tokenomics @ 6353c56 data/inputs/perf.csv osl[tier=Astra]（v22.6 活頁簿 Serving!E24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L2,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 6353c56 data/inputs/perf.csv isl[tier=Sol]（v22.6 活頁簿 Serving!D23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L2,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 6353c56 data/inputs/perf.csv osl[tier=Sol]（v22.6 活頁簿 Serving!D24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L3,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 6353c56 data/inputs/perf.csv isl[tier=Terra]（v22.6 活頁簿 Serving!F23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L3,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 6353c56 data/inputs/perf.csv osl[tier=Terra]（v22.6 活頁簿 Serving!F24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_isl,,L4,,,,8192,tok,Assumed,8192,8192,Tokenomics @ 6353c56 data/inputs/perf.csv isl[tier=Luna]（v22.6 活頁簿 Serving!C23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-ref_osl,,L4,,,,1024,tok,Assumed,1024,1024,Tokenomics @ 6353c56 data/inputs/perf.csv osl[tier=Luna]（v22.6 活頁簿 Serving!C24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
-cache_hit,,,,,,0.55,比例,Assumed,0.3,0.75,Tokenomics @ 6353c56 data/inputs/perf.csv cache_hit（v22.6 活頁簿 Cap_In!C13）,2026-12-12,快取命中率；low／high 取自 Cap_In!D13、E13
-tok_gw_year,TPUv7,L1,,,,22400000000.000004,M tok/年,Derived／Analogy,18500000000.0,22500000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-B/README.md 第 3c 節（京 token × 10^10 ＝ M tok）,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 TPU v7 規格；效率係數借用 NVIDIA 校準值，待校準；基準＝甲（GB300 效率、FP8），低＝乙（Hopper 效率），高＝甲 W4；InferenceX 單點顯示可能高估 20–40%，AgentX 方向相反
-tok_gw_year,TPUv7,L2,,,,106000000000.0,M tok/年,Derived／Analogy,94600000000.00002,113000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-B/README.md 第 3c 節（京 token × 10^10 ＝ M tok）,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 TPU v7 規格；效率係數借用 NVIDIA 校準值，待校準；基準＝甲（GB300 效率、FP8），低＝乙（Hopper 效率），高＝甲 W4；InferenceX 單點顯示可能高估 20–40%，AgentX 方向相反
-tok_gw_year,TPUv7,L3,,,,173000000000.0,M tok/年,Derived／Analogy,148000000000.0,181000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-B/README.md 第 3c 節（京 token × 10^10 ＝ M tok）,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 TPU v7 規格；效率係數借用 NVIDIA 校準值，待校準；基準＝甲（GB300 效率、FP8），低＝乙（Hopper 效率），高＝甲 W4；InferenceX 單點顯示可能高估 20–40%，AgentX 方向相反
-tok_gw_year,TPUv7,L4,,,,445000000000.0,M tok/年,Derived／Analogy,380000000000.0,454000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-B/README.md 第 3c 節（京 token × 10^10 ＝ M tok）,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 TPU v7 規格；效率係數借用 NVIDIA 校準值，待校準；基準＝甲（GB300 效率、FP8），低＝乙（Hopper 效率），高＝甲 W4；InferenceX 單點顯示可能高估 20–40%，AgentX 方向相反
-tok_gw_year,Trn3,L1,,,,9450000000.0,M tok/年,Derived／Analogy,4830000000.0,13000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-C/README.md 第 3.3 節,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 Trainium3 規格、每顆攤 1.29 kW；效率係數借用 NVIDIA 校準值，待校準；低＝Hopper 級延遲與 prefill、1.75 kW，高＝0.94 kW；SemiAnalysis 換算路徑約高 2–3 倍（第 3.4 節），未採用
-tok_gw_year,Trn3,L2,,,,48500000000.0,M tok/年,Derived／Analogy,27900000000.0,66600000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-C/README.md 第 3.3 節,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 Trainium3 規格、每顆攤 1.29 kW；效率係數借用 NVIDIA 校準值，待校準；低＝Hopper 級延遲與 prefill、1.75 kW，高＝0.94 kW；SemiAnalysis 換算路徑約高 2–3 倍（第 3.4 節），未採用
-tok_gw_year,Trn3,L3,,,,78000000000.0,M tok/年,Derived／Analogy,42600000000.0,107000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-C/README.md 第 3.3 節,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 Trainium3 規格、每顆攤 1.29 kW；效率係數借用 NVIDIA 校準值，待校準；低＝Hopper 級延遲與 prefill、1.75 kW，高＝0.94 kW；SemiAnalysis 換算路徑約高 2–3 倍（第 3.4 節），未採用
-tok_gw_year,Trn3,L4,,,,203000000000.0,M tok/年,Derived／Analogy,112000000000.0,279000000000.0,Tokenomics docs/evidence/20261212_第0階段_P0-C/README.md 第 3.3 節,2026-12-12,由下而上試算（Derived／Analogy）：Tokenomics 引擎代入 Trainium3 規格、每顆攤 1.29 kW；效率係數借用 NVIDIA 校準值，待校準；低＝Hopper 級延遲與 prefill、1.75 kW，高＝0.94 kW；SemiAnalysis 換算路徑約高 2–3 倍（第 3.4 節），未採用
-tok_gw_year,Trn2,L1,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。P0-C 只有 Sol 一點（約 VR200 的 0.105），沒有四個等級的試算；依工作單不自行估
-tok_gw_year,Trn2,L2,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。P0-C 只有 Sol 一點（約 VR200 的 0.105），沒有四個等級的試算；依工作單不自行估
-tok_gw_year,Trn2,L3,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。P0-C 只有 Sol 一點（約 VR200 的 0.105），沒有四個等級的試算；依工作單不自行估
-tok_gw_year,Trn2,L4,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。P0-C 只有 Sol 一點（約 VR200 的 0.105），沒有四個等級的試算；依工作單不自行估
-tok_gw_year,Other,L1,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。「其他或未分晶片」沒有產出模型
-tok_gw_year,Other,L2,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。「其他或未分晶片」沒有產出模型
-tok_gw_year,Other,L3,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。「其他或未分晶片」沒有產出模型
-tok_gw_year,Other,L4,,,,0,M tok/年,Derived,,,佔位（缺產出模型）,2026-12-12,佔位 0，不是估值；has_output_model＝0 時算式不使用本格。「其他或未分晶片」沒有產出模型
-has_output_model,H100,,,,,1,0/1,Derived,,,本帳判定：證據檔是否有該晶片的四等級每 GW 產出,2026-12-12,Tokenomics 引擎（橋接）
-has_output_model,TPUv7,,,,,1,0/1,Derived,,,本帳判定：證據檔是否有該晶片的四等級每 GW 產出,2026-12-12,P0-B 試算
-has_output_model,Trn3,,,,,1,0/1,Derived,,,本帳判定：證據檔是否有該晶片的四等級每 GW 產出,2026-12-12,P0-C 試算
-has_output_model,Trn2,,,,,0,0/1,Derived,,,本帳判定：證據檔是否有該晶片的四等級每 GW 產出,2026-12-12,缺產出模型
-has_output_model,Other,,,,,0,0/1,Derived,,,本帳判定：證據檔是否有該晶片的四等級每 GW 產出,2026-12-12,缺產出模型
-current_model_gw,,,,,amazon_trn2_legacy,0.116,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 1 列：既有雲端中的 Trn2 0.116（含在既有雲端 0.29 內）；只供對照，不回頭當輸入
-current_model_gw,,,,,amazon_exp,0.791,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 1 列：擴大 0.791；金額型（付款 ÷ $7.32B／GW）；只供對照，不回頭當輸入
-current_model_gw,,,,,legacy_other,0.174,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表一第 1 列既有雲端 2026 年 0.29 扣掉 Trn2 0.116（0.29 − 0.116）；只供對照，不回頭當輸入
-current_model_gw,,,,,gcp_tpu,0.963,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 3 列；金額型（付款 ÷ $8.4B）；只供對照，不回頭當輸入
-current_model_gw,,,,,colossus1,0.833,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 7 列；每月 $1.25B × 12 ÷ $12B；只供對照，不回頭當輸入
-current_model_gw,,,,,s1_unassigned,0.146,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 15 列；付款 ÷ 通用合約價；只供對照，不回頭當輸入
-current_model_gw,,,,,akamai,0.012,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 11 列；金額型；只供對照，不回頭當輸入
-contracted_no_physical_gw,,,y2026,broadcom_ng,,3.5,GW,Verified,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Broadcom 8-K 經 Boardroom Alpha 轉載：約 3.5 GW，2027 起；Anthropic 另稱約 5 GW（Interested-party）；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
-contracted_no_physical_gw,,,y2026,azure,,1.0,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Anthropic 新聞稿：最多 1 GW；口徑未明；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
-contracted_no_physical_gw,,,y2026,amd,,2.0,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,AMD 新聞稿：最多 2 GW，第一個 1 GW 2027H1 起；口徑未明；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
-contracted_no_physical_gw,,,y2026,nscale,,0.46,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,DCD 引 Bloomberg：460 MW；口徑未明；2027 年底起；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
-contracted_no_physical_gw,,,y2026,lambda,,0.35,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,WSJ 經 VKTR：350 MW；口徑未明；可能被終止；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
-contracted_no_physical_gw,,,y2026,volta,,0.121,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Bitdeer 新聞稿：121 MW（IT），由 133 MW（設施）支撐；兩期；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+name,chip,level,ecase,year,contract,cmrow,value,unit,tag,low,high,source,date,note_zh
+revenue_9m,,,,,,,33242,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表,2026-11-19,2026 年前九個月營收
+compute_infra_exp_9m,,,,,,,18808,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；MD&A（性質別）,2026-11-19,"算力與基礎設施費用（2025 同期 4,381）；涵蓋研究、模型開發、服務客戶與內部使用"
+cost_of_revenue_9m,,,,,,,4812,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,腳註：營收成本幾乎全部是服務客戶工作負載的算力與基礎設施
+rd_9m,,,,,,,19240,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,研發：模型開發、研究與內部使用工作負載的算力，加上人事等
+sm_func_9m,,,,,,,6619,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；功能別費用附註,2026-11-19,銷售行銷（功能別）：含通路夥伴費用與提供免費存取的算力
+sm_partner_nature_9m,,,,,,,5529,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表（性質別）,2026-11-19,銷售、行銷與合作夥伴（性質別）
+personnel_9m,,,,,,,4863,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；合併損益表（性質別）,2026-11-19,人事（性質別）；只作內部使用敘述的對照
+usage_rev_9m,,,,,,,26306,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；營收分項附註,2026-11-19,用量計價營收（79.1%）
+subscription_rev_9m,,,,,,,6936,USD M,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；營收分項附註,2026-11-19,訂閱營收（20.9%）
+period_months,,,,,,,9,月,Verified,,,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944；申報期間,2026-11-19,申報數字涵蓋 2026 年 1–9 月
+internal_share,,,,,,,0.1,比例,Assumed,0.02,0.3,Anthropic 424B4（最終招股書），2026-11-19 申報，Acc-no 0001628280-26-074944（內部使用敘述）；區間由建置代理暫定,2026-11-19,招股書只說內部用量按牌價計自 2026 年 4 月起每月超過人事費（不含股權報酬），1–9 月成長超過 250 倍，沒有占比；值與區間沒有證據，待 Project 判斷；不影響營收格，只影響 research 餘數
+idle_share,,,,,,,0.1,比例,Assumed,0.05,0.2,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 5 節（無外部來源）；工作單指定 base 0.10、low 0.05、high 0.20,2026-12-12,閒置與預留；招股書沒有閒置率或利用率數值；招股書說算力是單一可互換的池子動態調度（Interested-party，定性）
+h_peak_reserve,,,,,,,0.1,比例,Assumed,0.05,0.2,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 5、6 節；工作單指定,2026-12-12,尖峰預留餘裕；公開資料沒有服務端餘裕數字
+a_load_ratio,,,,,,,0.45,比例,Analogy,0.36,0.59,Tokenomics docs/evidence/20261212_第0階段_P0-H/README.md 第 1 節 1.1（DynamoLLM，Azure 生產 trace）；工作單指定,2026-12-12,時間平均負載 ÷ 尖峰：對話 0.59、程式 0.36；單位是請求負載，不是 token 吞吐；2023 年前後單區 trace
+level_mix,,L1,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
+level_mix,,L2,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
+level_mix,,L3,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
+level_mix,,L4,,,,,0.25,比例,Assumed,0.05,0.6,工作單：無證據，兩家同值,2026-12-12,各等級 token 占比；無證據，暫用同值（四等分）；兩家（OpenAI、Anthropic）用同一組值與區間
+price_in,,L1,,,,,8,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L1,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L1,,,,,40,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Fable 5.2）；https://platform.claude.com/docs/en/models/fable-5-2/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L2,,,,,4,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L2,,,,,0.2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L2,,,,,20,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Opus 5.5）；https://platform.claude.com/docs/en/models/opus-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L3,,,,,2,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L3,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L3,,,,,10,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Sonnet 5.5）；https://platform.claude.com/docs/en/models/sonnet-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_in,,L4,,,,,0.1,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_cache_read,,L4,,,,,0.01,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+price_out,,L4,,,,,0.5,USD/Mtok,Verified,,,Tokenomics @ 5a98820 data/inputs/model_cards.csv（Claude Haiku 5.5）；https://platform.claude.com/docs/en/models/haiku-5-5/overview.md；https://platform.claude.com/docs/en/about-claude/pricing；https://platform.claude.com/docs/en/about-claude/models.md,2026-12-12,Anthropic 官方牌價；讀取 2026-12-11至2026-12-12
+ref_isl,,L1,,,,,32768,tok,Assumed,32768,32768,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Astra]（v22.6 活頁簿 Serving!E23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L1,,,,,4096,tok,Assumed,4096,4096,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Astra]（v22.6 活頁簿 Serving!E24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L2,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Sol]（v22.6 活頁簿 Serving!D23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L2,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Sol]（v22.6 活頁簿 Serving!D24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L3,,,,,16384,tok,Assumed,16384,16384,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Terra]（v22.6 活頁簿 Serving!F23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L3,,,,,2048,tok,Assumed,2048,2048,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Terra]（v22.6 活頁簿 Serving!F24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_isl,,L4,,,,,8192,tok,Assumed,8192,8192,Tokenomics @ 5a98820 data/inputs/perf.csv isl[tier=Luna]（v22.6 活頁簿 Serving!C23）,2026-12-12,參考任務輸入長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+ref_osl,,L4,,,,,1024,tok,Assumed,1024,1024,Tokenomics @ 5a98820 data/inputs/perf.csv osl[tier=Luna]（v22.6 活頁簿 Serving!C24）,2026-12-12,參考任務輸出長度；Tokenomics 來源無區間（區間待補），low／high 暫填同值
+cache_hit,,,,,,,0.55,比例,Assumed,0.3,0.75,Tokenomics @ 5a98820 data/inputs/perf.csv cache_hit（v22.6 活頁簿 Cap_In!C13）,2026-12-12,快取命中率；low／high 取自 Cap_In!D13、E13
+tok_gw_year,Trn23,L1,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L1,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L1,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L2,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L2,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L2,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L3,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L3,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L3,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L4,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L4,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Trn23,L4,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。Trainium2／3 未分：產出由 Trainium2 與 Trainium3 依 amzn_trn3_share 組合（算式 tok_gw_lvl），本格不使用
+tok_gw_year,Other,L1,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L1,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L1,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L2,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L2,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L2,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L3,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L3,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L3,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L4,low,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L4,base,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_gw_year,Other,L4,high,,,,0,M tok/年,Derived,,,佔位（不是估值）,2026-12-12,佔位 0，不是估值。「其他」晶片沒有產出模型（這些站點 2026 年平均都是 0 GW）
+tok_ok,H100,L1,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,H100,L2,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,H100,L3,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,H100,L4,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,TPUv7,L1,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,TPUv7,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L1,,,,,0,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,Tokenomics perf_nonnv：Trainium2 的 Astra（L1）在中心與 low 情境為「TTFT 不可達」
+tok_ok,Trn2,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn2,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L1,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L2,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L3,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn3,L4,,,,,1,0/1,Derived,,,Tokenomics @ 5a98820 data/results/perf_nonnv.csv（可達與否）,2026-12-12,引擎可達
+tok_ok,Trn23,L1,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,Trn23,L2,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,Trn23,L3,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,Trn23,L4,,,,,1,0/1,Derived,,,本帳判定,2026-12-12,引擎可達
+tok_ok,Other,L1,,,,,0,0/1,Derived,,,本帳判定,2026-12-12,缺產出模型
+tok_ok,Other,L2,,,,,0,0/1,Derived,,,本帳判定,2026-12-12,缺產出模型
+tok_ok,Other,L3,,,,,0,0/1,Derived,,,本帳判定,2026-12-12,缺產出模型
+tok_ok,Other,L4,,,,,0,0/1,Derived,,,本帳判定,2026-12-12,缺產出模型
+has_output_model,H100,,,,,,1,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,Tokenomics perf
+has_output_model,TPUv7,,,,,,1,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,Tokenomics perf_nonnv
+has_output_model,Trn3,,,,,,1,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,Tokenomics perf_nonnv
+has_output_model,Trn2,,,,,,1,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,Tokenomics perf_nonnv（L1 缺）
+has_output_model,Trn23,,,,,,1,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,由 Trainium2、Trainium3 組合
+has_output_model,Other,,,,,,0,0/1,Derived,,,本帳判定：Tokenomics 結果檔是否有該晶片的每 GW 產出,2026-12-12,缺產出模型
+amzn_trn3_share,,,low,,,,0,比例,Assumed,0,1,v0.2 工作單第 4 項（Trainium2 與 Trainium3 各算一次當 low／high）,2026-12-12,Amazon 擴大協議中 Trainium3 的 GW 占比：引擎低＝全為 Trainium2，引擎高＝全為 Trainium3；中心 0.5 為建置代理暫定（公司只說 Trainium2／3 合計，無拆分），待 Project 判斷
+amzn_trn3_share,,,base,,,,0.5,比例,Assumed,0,1,v0.2 工作單第 4 項（Trainium2 與 Trainium3 各算一次當 low／high）,2026-12-12,Amazon 擴大協議中 Trainium3 的 GW 占比：引擎低＝全為 Trainium2，引擎高＝全為 Trainium3；中心 0.5 為建置代理暫定（公司只說 Trainium2／3 合計，無拆分），待 Project 判斷
+amzn_trn3_share,,,high,,,,1,比例,Assumed,0,1,v0.2 工作單第 4 項（Trainium2 與 Trainium3 各算一次當 low／high）,2026-12-12,Amazon 擴大協議中 Trainium3 的 GW 占比：引擎低＝全為 Trainium2，引擎高＝全為 Trainium3；中心 0.5 為建置代理暫定（公司只說 Trainium2／3 合計，無拆分），待 Project 判斷
+current_model_gw,,,,,,amazon_trn2_legacy,0.116,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 1 列：既有雲端中的 Trn2 0.116（含在既有雲端 0.29 內）；只供對照，不回頭當輸入
+current_model_gw,,,,,,amazon_exp,0.791,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 1 列：擴大 0.791；金額型（付款 ÷ $7.32B／GW）；只供對照，不回頭當輸入
+current_model_gw,,,,,,legacy_other,0.174,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表一第 1 列既有雲端 2026 年 0.29 扣掉 Trn2 0.116（0.29 − 0.116）；只供對照，不回頭當輸入
+current_model_gw,,,,,,gcp_tpu,0.963,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 3 列；金額型（付款 ÷ $8.4B）；只供對照，不回頭當輸入
+current_model_gw,,,,,,colossus1,0.833,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 7 列；每月 $1.25B × 12 ÷ $12B；只供對照，不回頭當輸入
+current_model_gw,,,,,,s1_unassigned,0.146,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 15 列；付款 ÷ 通用合約價；只供對照，不回頭當輸入
+current_model_gw,,,,,,akamai,0.012,GW,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md（現行個股模型 v0.2.5 Compute 頁 2026 年平均）,2026-12-12,表二第 11 列；金額型；只供對照，不回頭當輸入
+contracted_no_physical_gw,,,,y2026,broadcom_ng,,3.5,GW,Verified,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Broadcom 8-K 經 Boardroom Alpha 轉載：約 3.5 GW，2027 起；Anthropic 另稱約 5 GW（Interested-party）；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+contracted_no_physical_gw,,,,y2026,azure,,1.0,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Anthropic 新聞稿：最多 1 GW；口徑未明；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+contracted_no_physical_gw,,,,y2026,amd,,2.0,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,AMD 新聞稿：最多 2 GW，第一個 1 GW 2027H1 起；口徑未明；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+contracted_no_physical_gw,,,,y2026,nscale,,0.46,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,DCD 引 Bloomberg：460 MW；口徑未明；2027 年底起；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+contracted_no_physical_gw,,,,y2026,lambda,,0.35,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,WSJ 經 VKTR：350 MW；口徑未明；可能被終止；揭露的上限或規劃值，不是 2026 年平均，不進產出帳
+contracted_no_physical_gw,,,,y2026,volta,,0.121,GW,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md 表一,2026-12-12,Bitdeer 新聞稿：121 MW（IT），由 133 MW（設施）支撐；兩期；揭露的上限或規劃值，不是 2026 年平均，不進產出帳

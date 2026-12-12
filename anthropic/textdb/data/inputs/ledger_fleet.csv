@@ -39,59 +39,71 @@ site_chip,rainier,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/202
 site_chip,rainier,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,rainier,Trn2,,,1,,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：AWS／Anthropic：Trainium2（P0-D 表一第 1 列）
 site_chip,rainier,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,rainier,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,rainier,Other,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,ridgeland_canton,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,ridgeland_canton,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,ridgeland_canton,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,ridgeland_canton,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,ridgeland_canton,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,ridgeland_canton,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：晶片未揭露（P0-D 表一 1b）
 site_chip,amzn_exp,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amzn_exp,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amzn_exp,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amzn_exp,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
-site_chip,amzn_exp,Other,,,1,,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Anthropic：Trainium2 與 Trainium3 合計近 1 GW，未分晶片（P0-C 第 6 節、P0-D 表一第 2 列）
+site_chip,amzn_exp,Trn23,,,1,,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Anthropic：Trainium2 與 Trainium3 合計近 1 GW，未分晶片；產出以 Trainium2、Trainium3 各算一次當 low／high（v0.2 工作單第 4 項）（P0-C 第 6 節、P0-D 表一第 2 列）
+site_chip,amzn_exp,Other,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,gcp_tpu,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,gcp_tpu,TPUv7,,,1,,Interested-party,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Anthropic：TPU v7 Ironwood（P0-D 表一第 3 列）
 site_chip,gcp_tpu,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,gcp_tpu,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,gcp_tpu,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,gcp_tpu,Other,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,broadcom_tpu,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,broadcom_tpu,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,broadcom_tpu,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,broadcom_tpu,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,broadcom_tpu,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,broadcom_tpu,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：次世代 TPU，代別未揭露（P0-B 第 1 節）
 site_chip,fluidstack,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,fluidstack,TPUv7,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：TPU 屬推定（第三方歸屬，Analogy 性質；0／1 歸屬無區間可給）；Cipher Barber Lake 由 Epoch 歸屬 TPU v7（P0-D 表一 13a–c）
 site_chip,fluidstack,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,fluidstack,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,fluidstack,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,fluidstack,Other,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,azure,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,azure,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,azure,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,azure,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,azure,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,azure,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Grace Blackwell、Vera Rubin（P0-D 表一第 5 列）
 site_chip,amd,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amd,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amd,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amd,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,amd,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,amd,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：MI450 系列（P0-D 表一第 6 列）
 site_chip,colossus1,H100,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Epoch 拆分 15 萬 H100＋5 萬 H200＋3 萬 B200（P0-D 表一第 7 列）；v0.1 整列歸 Hopper（H100），B200 未拆，待 Project 判斷
 site_chip,colossus1,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,colossus1,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,colossus1,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,colossus1,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,colossus1,Other,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,nscale,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,nscale,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,nscale,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,nscale,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,nscale,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,nscale,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Vera Rubin（P0-D 表一第 8 列）
 site_chip,lambda,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,lambda,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,lambda,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,lambda,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,lambda,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,lambda,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：NVIDIA，型號未揭露（P0-D 表一第 9 列）
 site_chip,volta,H100,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,volta,TPUv7,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,volta,Trn2,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,volta,Trn3,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
+site_chip,volta,Trn23,,,0,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,非此站點的晶片（同站點另一晶片為 1）
 site_chip,volta,Other,,,1,,Derived,,,company-models anthropic/docs/evidence/20261212_第0階段_P0-D/README.md,2026-12-12,該站點的晶片：Vera Rubin（P0-D 表一第 10 列）

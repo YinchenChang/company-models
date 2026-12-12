@@ -19,7 +19,11 @@ chip,H100,1,Hopper（H100／H200，Colossus 1 另含 3 萬顆 B200）,
 chip,TPUv7,2,Google TPU v7 Ironwood,
 chip,Trn2,3,AWS Trainium2,
 chip,Trn3,4,AWS Trainium3,
-chip,Other,5,其他或未分晶片,
+chip,Trn23,5,AWS Trainium2／3 未分（Amazon 擴大協議）,
+chip,Other,6,其他（晶片未揭露，2026 年平均 0 GW 的站點）,
+ecase,low,1,引擎低,引擎產出情境：Tokenomics perf／perf_nonnv 的 low、中心、high（v0.2）
+ecase,base,2,引擎中心,引擎產出情境：Tokenomics perf／perf_nonnv 的 low、中心、high（v0.2）
+ecase,high,3,引擎高,引擎產出情境：Tokenomics perf／perf_nonnv 的 low、中心、high（v0.2）
 level,L1,1,L1 Fable 5.2,產出與參考任務取 Tokenomics tier Astra
 level,L2,2,L2 Opus 5.5,產出與參考任務取 Tokenomics tier Sol
 level,L3,3,L3 Sonnet 5.5,產出與參考任務取 Tokenomics tier Terra
