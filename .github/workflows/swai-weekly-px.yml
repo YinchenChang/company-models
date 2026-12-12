@@ -109,7 +109,9 @@ jobs:
         run: |
           # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
           # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
-          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
+          PK="python3-openpyxl python3-numpy python3-bs4"
           sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
           if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
             echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
@@ -161,7 +163,9 @@ jobs:
         run: |
           # 套件下載限時：Azure 的 Ubuntu 鏡像偶爾慢到每秒數十 kB（2026-12-04 預檢 30 個 job 中 4 個卡在這裡超過 20 分鐘）。
           # 先只下載（限時 7 分鐘），逾時改用 archive.ubuntu.com 續傳；下載完才安裝（安裝階段不設限時，避免中斷 dpkg）。
-          PK="python3-openpyxl python3-numpy python3-bs4 libreoffice-calc"
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
+          PK="python3-openpyxl python3-numpy python3-bs4"
           sudo timeout 180 apt-get update || sudo timeout 180 apt-get update || true
           if ! sudo timeout 420 apt-get install -y --no-install-recommends --download-only $PK; then
             echo "::warning::apt 下載過慢或失敗，改用 archive.ubuntu.com 重試"
