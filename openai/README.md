@@ -7,6 +7,15 @@ OpenAI 收支模型（v0.6，建置中）。2026-10-07 由 `YinchenChang/openai-
 - 本地建置：`pip install -r requirements-dev.txt`；`python3 builder/build.py --tk-dir <Tokenomics> --out model/<檔名>.xlsx --base model/<現行>.xlsx`；測試 `python3 -m pytest tests/parity`。
 - 需要 LibreOffice Calc（Ubuntu：`apt-get install -y --no-install-recommends libreoffice-calc-nogui`）。
 
+## v0.6.7：2026 Q3 實績與 11 月落後內部目標（只登錄與對照，基準不改）
+
+**依據：** 工作單 `docs/workorders/20261212_openai_v0.6.7_Q3實績與Q4落後內部目標.md`（WSJ 2026-12-11 報導與財務長 2026-11-10 受訪）。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout@8309fdb> --out model/20261212_OpenAI_v0.6.7.xlsx --base model/archive/20261115_OpenAI_v0.6.6.xlsx --date 2026-12-12 --tk-date 2026-10-29`（TK_Link 仍為 Tokenomics v21.7 快照，逐格不變）。
+
+- SRC_OAI 新增 12 列（SRC_OAI_149–160：第三季營收與企業／消費組成、11 月底年化營收、11 月月增率、落後內部目標的各項比例），Inputs 新增 1 列（INP_321：12 月月營收月增率假設）；全部只對照，不回饋基準。
+- Revenue 新增第九節 R53–R61（FY2026 實績推估＝Q1＋Q2＋Q3＋以 11 月底年化營收推算的 Q4；對模型總額、管理層目標、企業端占比、FY2027 倍數的對照；基準／低／高在 E／F／G 欄）；R41 標籤加註「v0.6.7 起以 R57 為準」。Checks 新增 C185、C186（C186 超過 5% 為 WARN）。
+- 既有計算頁數值與 v0.6.6 逐格相同（`tools/xlsx_diff.py`）；差異只在 README、SRC_OAI／Inputs 新列、Revenue 第九節與 R41 標籤、Checks、隱藏頁 `_Defaults`，以及 Coord 三格來源說明文字（Wattonomics 現行快照已是 v0.3.9，數值不變）。
+- HTML：收支頁第③節新增 2026 全年對實績的對照段落，版本要點加一條。
+
 ## v0.6.6：Coord 改讀 Wattonomics v0.3.5（營業現金流對照改 F06）
 
 **依據：** Wattonomics v0.3.5（#618，main `2debcc7`）②：OpenAI 在 Wattonomics 的營業現金流不再加回自有資本支出（`gocf_oai`＝本模型 Funding F06；SRC_GL_319 匯入 v0.6.5 dist）。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout@8309fdb> --out model/20261115_OpenAI_v0.6.6.xlsx --base model/archive/20261115_OpenAI_v0.6.5.xlsx --date 2026-11-15 --tk-date 2026-10-29`（Coord 頁隨 `../wattonomics/data/CURRENT_SNAPSHOT`＝`wattonomics_snapshot_v0.3.5.json`）。

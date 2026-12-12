@@ -469,7 +469,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     S = []
     # ── 標頭 ──
     S.append(f"""<header><h1>OpenAI 收支模型 v{ver}｜一頁摘要</h1>
-<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動</div></header>""")
+<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.6.7 要點：登錄第三季實績與十一月營收落後公司內部目標的報導；全年總額與實績推得值相近，基準不改；企業與消費的組成和公司揭露不一致，待第四季實績後檢討。</b></div></header>""")
 
     # ── ① 命題與結論 ──
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論</h2>
@@ -505,7 +505,8 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
                 ("總額", "REV_GrossCapped", "f1", "em"), ("Microsoft 分成", "REV_MSShareCapped", "f1", ""), ("淨額", "REV_NetCapped", "f1", "em"),
                 ("管理層目標（只對照）", "RVS_Target", "f1", ""), ("差距（目標 − 正向總額）", "RVS_Gap", "f1", "")])}
 <p class="note">2030 正向總額 {n("REV_GrossCapped", Y)} 對管理層目標 {n("RVS_Target", Y, "f0")}，差距 {n("RVS_Gap", Y)}；2026 年模型 {n("REV_GrossCapped", 2026)} 對目標 {n("RVS_Target", 2026, "f0")}。若只靠 API 補足需 {n("RVS_MultAPI", Y, "f2")} 倍、只靠訂閱需 {n("RVS_MultSub", Y, "f2")} 倍、兩線等比例需 {n("RVS_MultProp", Y, "f2")} 倍。Microsoft 分成以總額 20% 計、累計上限 {n("REV_MSCumCapped", Y, "f0")}，觸頂後不再扣（2030 年分成 {n("REV_MSShareCapped", Y, "f0")}）。廣告為獨立慢成長一列，不進核心分析。</p>
-{V.src("Reverse!X06", "Reverse!X07", "Reverse!X08", "REV_GrossCapped", "REV_MSShareCapped", "REV_NetCapped", "RVS_Target", "RVS_Gap", "RVS_MultAPI", "RVS_MultSub", "RVS_MultProp", "REV_MSCumCapped")}
+<p class="note"><b>2026 全年對實績的對照（只對照，基準不改）。</b>第三季營收 ${n("SRC_OAI_149", None, "f1")}B，11 月底年化營收約 ${n("SRC_OAI_153", None, "f0")}B；把第一、二季與第三季實績，加上以 11 月底年化營收往前後推算的第四季相加，2026 全年約 ${n("REV_Act_FY2026", None, "f1")}B（區間 ${n("REV_Act_FY2026_Lo", None, "f1")}–${n("REV_Act_FY2026_Hi", None, "f1")}B）。模型 2026 總額減這個推算值為 {n("REV_Act_GapModel", None, "f2")}B（負值＝模型較低），管理層目標減推算值為 {n("REV_Act_GapMgmt", None, "f2")}B；2027 年模型總額約為 11 月底年化營收的 {n("REV_Act_FY27Mult", None, "f2")} 倍。組成上，模型 2026 企業端占比比公司揭露的第三季（{n("SRC_OAI_150", None, "pct0")}）高 {n("REV_Act_GapEntShare", None, "pct0")}（百分點；全年對單季，口徑不同），消費端相對偏低，待第四季實績公布後再檢討。</p>
+{V.src("Reverse!X06", "Reverse!X07", "Reverse!X08", "REV_GrossCapped", "REV_MSShareCapped", "REV_NetCapped", "RVS_Target", "RVS_Gap", "RVS_MultAPI", "RVS_MultSub", "RVS_MultProp", "REV_MSCumCapped", "SRC_OAI_149", "SRC_OAI_153", "SRC_OAI_150", "REV_Act_FY2026", "REV_Act_GapModel", "REV_Act_GapMgmt", "REV_Act_FY27Mult", "REV_Act_GapEntShare")}
 </section>""")
 
     # ── ④ 算力 ──

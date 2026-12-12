@@ -798,6 +798,9 @@ def build_map(data=None, write_registry=False) -> Recorder:
             sib = next((R.dest[q] for q in R.leaves if q in R.dest and q.startswith(parent + SEP)), None)
             if sib:
                 R.assign(p, sib[0], sib[1], "隨附資訊")
+    # ══ v0.6.7（工作單 20261212）：2026 Q3 實績與 11 月落後內部目標（只登錄與對照，不回饋基準）══
+    _v067(R)
+
     R.traced = source_rules.trace_sources(R.src_rows)      # H2：「同上」追溯為實際出處
     finalize_ids(R, write_registry)
     return R
@@ -1145,6 +1148,65 @@ def p6_rows_v064(R: Recorder):
       note="＝SRC_OAI『管理層營收目標：2026』（FT 2026-09-18，7 月投資人簡報，含廣告 36）− 廣告 FY2026＝35；即 Tokenomics Cap_In F187『m 分子營收』FY2026 預測（原 SRC_OAI_143）。"
            "低＝36 − 廣告高端（1.5）、高＝36 − 廣告低端（0.5），即 34.5–35.5。管理層預測，非實績。PxQ 口徑二營收")
     R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = "={SRC:管理層營收目標：2026}-{INPG:廣告營收：FY2026}", "={SRC:管理層營收目標：2026}-{INPF:廣告營收：FY2026}"
+
+
+def _v067(R: Recorder):
+    """v0.6.7：SRC_OAI 12 列（W1 a–l）＋ Inputs 1 列（W2）。全部只對照，不被任何計算頁引用（Revenue 第九節除外）。"""
+    S, I = R.src, R.inp
+    ex = "（v0.6.7 新增；只對照，不回饋基準；原文為 WSJ 付費牆，本列依轉述媒體的搜尋結果摘錄；擷取 2026-12-12）"
+    yf = ("財務長 Friar 受訪（Yahoo Finance 2026-11-10 https://finance.yahoo.com/technology/article/openai-cfo-q3-was-a-blockbuster-quarter-revenue-jumped-50-225023234.html ；"
+          "搜尋結果逐字摘錄）；Dataconomy 2026-11-11 一致")
+    dc = ("Dataconomy 2026-11-11 https://dataconomy.com/2026/11/11/openai-revenue-hits-10-billion-as-operating-losses-widen/ ；NewsLantern 2026-11-10 一致（搜尋結果摘錄）")
+    wsj3 = ("WSJ 2026-12-03，經 CNBC 2026-12-04 https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html （搜尋結果逐字摘錄）；Seeking Alpha 同")
+    wsj11 = ("WSJ 2026-12-11，經 Investing.com 2026-12-12 https://uk.investing.com/news/company-news/openai-misses-revenue-targets-as-new-ai-model-disappoints--wsj-5033258 "
+             "（搜尋結果逐字摘錄）；Bloomberg 2026-12-11 標題一致")
+    why_mgmt = "公司管理層口述：誘因為宣傳成長"
+    why_leak = "外流內部文件經媒體報導：公司無誇大誘因，報導方向為負面"
+    nd = "v0.6.7/Q3實績"
+
+    def row(key, metric, val, unit, scope, date, source, use, note, grade, why, hand, lo=None, hi=None):
+        S(f"{nd}/{key}", metric, vlit=val, unit=unit, scope=scope, date=date, tag="Interested-party", source=source, use=use, note=note + ex)
+        r = R.src_rows[-1]
+        if lo is not None:
+            r["lo"], r["hi"] = lo, hi
+        r["cl"] = dict(grade=grade, stance="利害關係方", why=why, hand=hand)
+
+    row("a", "營收：2026 Q3", 10, "$B",
+        "季營收；「較 Q2 增加近 50% 至 100 億美元」；低／高＝「近 50%」的四捨五入範圍（Derived）", "2026-11-10", yf,
+        "Revenue 第九節 R57（FY2026 實績推估；只對照）", "工作單 20261212 W1-a；低 9.9／高 10.05 為 Derived", "2", why_mgmt, "二手", 9.9, 10.05)
+    row("b", "企業端占營收：2026 Q3", 0.5, "比例", "財務長：營收企業與消費各半（50/50）", "2026-11-10", yf,
+        "Revenue 第九節 R60（企業端占比對照；只對照）", "工作單 20261212 W1-b", "2", why_mgmt, "二手")
+    row("c", "企業端營收季增倍數：2026 Q3 對 Q2", 2, "倍", "財務長：企業業務季增一倍", "2026-11-10", yf, "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-c", "2", why_mgmt, "二手")
+    row("d", "消費端營收季增率：2026 Q3 對 Q2", 0.2, "比例", "消費端季增 20%", "2026-11-10", dc, "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-d", "2", why_mgmt, "二手")
+    row("e", "年化營收（run-rate）：2026 年 11 月底", 50, "$B",
+        "年化（非全年營收）；「以某一口徑計約 500 億，與兩個月前大致相同」；低／高＝「約」的四捨五入範圍（Assumed）", "2026-12-03", wsj3,
+        "Revenue 第九節 R53、R61（只對照）", "工作單 20261212 W1-e；低 49／高 51 為 Assumed", "2", why_leak, "二手（含一手轉載）", 49, 51)
+    row("f", "11 月底年化營收低於內部 Q4 目標的比例", 0.2, "比例",
+        "「低近 20%」（上限，非點值）；內部目標金額未揭露", "2026-12-03", wsj3, "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-f；50 ÷ (1 − 0.2)＝62.5 為 Derived 上限讀法，只寫在備註，不是揭露值", "2", why_leak, "二手（含一手轉載）")
+    row("g", "總營收月增率：2026-11 對 2026-10", 0.03, "比例", "內部文件；月營收", "2026-12-11", wsj11,
+        "Revenue 第九節 R54（只對照）", "工作單 20261212 W1-g", "2", why_leak, "二手（含一手轉載）")
+    row("h", "企業端營收月增率：2026-11 對 2026-10", 0.01, "比例", "內部文件（corporate sales）", "2026-12-11", wsj11, "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-h", "2", why_leak, "二手（含一手轉載）")
+    row("i", "消費端營收月增率：2026-11 對 2026-10", 0.06, "比例", "內部文件（consumer revenue）", "2026-12-11", wsj11, "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-i；W2 的高情境取此值", "2", why_leak, "二手（含一手轉載）")
+    row("j", "企業產品（business product）營收落後內部季度目標的比例", 0.42, "比例",
+        "「落後內部季度營收目標 42%」；產品範圍未定義（不是整個企業端）；季度尚未結束，為進度落後值", "2026-12-11",
+        wsj11 + "；Bloomberg 2026-12-11 https://www.bloomberg.com/news/articles/2026-12-11/openai-misses-product-revenue-goal-by-42-wsj-says",
+        "只登錄；不被任何計算頁引用", "工作單 20261212 W1-j", "2", why_leak, "二手（含一手轉載）")
+    row("k", "廣告營收低於季度目標的比例：2026-11", 0.2, "比例", "「近 20%」", "2026-12-11",
+        wsj11 + "（摘要工具一次讀數；Andy 2026-12-12 轉述一致）", "只登錄；不被任何計算頁引用",
+        "工作單 20261212 W1-k；僅一次讀數，等級 3", "3", why_leak, "二手（含一手轉載）")
+    row("l", "三家客戶（GitHub、Jane Street、OpenRouter）在 GPT-6.2 Astra 的支出，較前代同期", -0.95, "比例",
+        "發布近兩週時，對比前代（GPT-6 Astra）發布後同階段；只指該型號的支出，不是三家對 OpenAI 的總支出；報導稱此項約占該型號營收缺口的一半",
+        "2026-12-11", wsj11 + "（多語版本一致）", "只登錄；不被任何計算頁引用", "工作單 20261212 W1-l", "2", why_leak, "二手（含一手轉載）")
+    # ── W2：Inputs 1 列 ──
+    I(nd + "/W2", "2026-12 月營收月增率（對 2026-11）", unit="比例", vlit=0.03, tag="Assumed", decision="工作單 20261212 W2", status="v0.6.7 新增", meta=False,
+      note="基準沿用 11 月實際月增（SRC_OAI『總營收月增率：2026-11 對 2026-10』0.03）；低＝持平（0）；高＝回到消費端 11 月的月增（0.06）。GPT-6.3 Astra 2026-12-11 上市，成效未知。"
+           "只供 Revenue 第九節對照列使用，不進任何計算頁基準")
+    R.inp_rows[-1]["lo"], R.inp_rows[-1]["hi"] = 0, 0.06
 
 
 def coverage_report(R: Recorder):

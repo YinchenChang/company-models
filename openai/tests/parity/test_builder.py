@@ -360,3 +360,61 @@ def test_v065_coord_not_fed_back():
                 if isinstance(c.value, str) and c.value.startswith("=") and re.search(r"\bCoord!|\bCOORD_", c.value):
                     bad.append(f"{ws.title}!{c.coordinate}")
     assert not bad, bad[:10]
+
+
+def test_v067_actuals_rows_not_fed_back():
+    """v0.6.7：Revenue 第九節 R53–R61（2026 Q3 實績與 11 月底年化營收對照）只列示：
+    除本節自己與 Checks 外，任何公式不得引用這幾列（同頁直接引用、跨頁 Revenue! 引用、REV_Act_ 具名範圍）；SRC_OAI_149–160、INP_321 也只被本節與 Checks 引用。"""
+    import re
+    import openpyxl
+    wb = openpyxl.load_workbook(current_model_path())
+    rev = wb["Revenue"]
+    codes = {f"R{n}": None for n in range(53, 62)}
+    for r in range(1, rev.max_row + 1):
+        if rev.cell(r, 1).value in codes:
+            codes[rev.cell(r, 1).value] = r
+    assert all(codes.values()), codes
+    lo, hi = min(codes.values()), max(codes.values())
+    names = [n for n in wb.defined_names if n.startswith("REV_Act_")]
+    assert len(names) == 9, names
+    only_here = re.compile(r"\bSRC_OAI_(149|15\d|160)\b|\bINP_321\b")       # a–l 與 W2；R53–R61 與 Checks 才可引用，另 R57–R60 對 SRC 單值引用屬本節
+    bad = []
+    for ws in wb.worksheets:
+        if ws.title == "Checks":
+            continue
+        for row in ws.iter_rows():
+            for c in row:
+                v = c.value
+                if not (isinstance(v, str) and v.startswith("=")):
+                    continue
+                in_section = ws.title == "Revenue" and lo <= c.row <= hi
+                if in_section:
+                    continue
+                if any(n in v for n in names):
+                    bad.append(f"{ws.title}!{c.coordinate}（REV_Act_）")
+                if only_here.search(v):
+                    bad.append(f"{ws.title}!{c.coordinate}（SRC_OAI_149–160／INP_321）")
+                if ws.title != "Revenue" and re.search(r"Revenue!\$?[A-Z]{1,2}\$?(%s)\b" % "|".join(str(r) for r in range(lo, hi + 1)), v):
+                    bad.append(f"{ws.title}!{c.coordinate}（Revenue! 第九節列）")
+                if ws.title == "Revenue" and re.search(r"(?<![A-Za-z!])\$?[D-I]\$?(%s)\b" % "|".join(str(r) for r in range(lo, hi + 1)), v):
+                    bad.append(f"{ws.title}!{c.coordinate}（Revenue 同頁第九節列）")
+    assert not bad, bad[:10]
+
+
+def test_v067_actuals_values_and_inputs_unchanged():
+    """v0.6.7：R53–R61 的基準／低／高與工作單預期值一致（容差 1e-3）；既有 R27（2026）仍為 34.20。"""
+    import openpyxl
+    wb = openpyxl.load_workbook(current_model_path(), data_only=True)
+    rev = wb["Revenue"]
+    row = {rev.cell(r, 1).value: r for r in range(1, rev.max_row + 1) if rev.cell(r, 1).value}
+    exp = {"R53": (4.1667, 4.0833, 4.2500), "R54": (4.0453, 3.9644, 4.1262), "R55": (4.2917, 4.0833, 4.5050), "R56": (12.5036, 12.1311, 12.8812),
+           "R57": (34.9036, 34.4311, 35.3312), "R58": (-0.6999, None, None), "R59": (1.0964, None, None), "R60": (0.1305, None, None), "R61": (1.0959, None, None)}
+    for k, vals in exp.items():
+        for col, e in zip("EFG", vals):
+            v = rev[f"{col}{row[k]}"].value
+            if e is None:
+                assert v is None, (k, col, v)
+            else:
+                assert abs(v - e) < 1e-3, (k, col, v, e)
+    assert abs(rev[f"E{row['R27']}"].value - 34.2) < 0.005
+
