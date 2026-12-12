@@ -1,7 +1,7 @@
-"""每 GW 產出帳（v0.2）：讀 anthropic/textdb 的輸入、算式、結果，產生給人讀的 HTML。
+"""每 GW 產出帳（v0.3）：讀 anthropic/textdb 的輸入、算式、結果，產生給人讀的 HTML。
 
 用法：
-    TOKENOMICS_DIR=<Tokenomics clone> python3 tools/textdb_ledger_html.py [--out docs/reports/20261212_每GW產出帳_v0.2.html]
+    TOKENOMICS_DIR=<Tokenomics clone> python3 tools/textdb_ledger_html.py [--out docs/reports/20261212_每GW產出帳_v0.3.html]
 
 本程式只呈現：數值一律取自結果表 data/results/ledger.csv；「敏感度」一節由 Tokenomics 計算器
 （calc.Model.compute(overrides)）以輸入表的 low／high 值重算，計算器不可用時略過該節。
@@ -22,7 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, "..", "textdb"))
 DATA = os.path.join(ROOT, "data")
-DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "docs", "reports", "20261212_每GW產出帳_v0.2.html"))
+DEFAULT_OUT = os.path.normpath(os.path.join(HERE, "..", "docs", "reports", "20261212_每GW產出帳_v0.3.html"))
 INPUT_FILES = ["ledger.csv", "ledger_fleet.csv", "tokenomics_engine.csv"]
 FIXED = {"name", "value", "unit", "tag", "low", "high", "source", "date", "note_zh", "source2", "label_zh", "tag_note"}
 Y = "y2026"
@@ -92,7 +92,8 @@ def tok_t(m_tok):
 
 
 def usd_b(m):
-    return f"{m / 1000:,.1f} 十億美元"
+    t = f"{abs(m) / 1000:,.1f} 十億美元"
+    return ("−" + t) if m < 0 else t
 
 
 def times(v):
@@ -203,13 +204,13 @@ def sensitivity():
 
     scalar("h_peak_reserve", "尖峰預留餘裕 h_peak_reserve")
     scalar("a_load_ratio", "時間平均負載比 a_load_ratio")
-    scalar("cache_hit", "快取命中率 cache_hit")
+    scalar("cache_hit", "快取命中率 cache_hit（只改單價；引擎每 GW 產出沒有隨命中率重算）")
     scalar("internal_share", "內部使用占比 internal_share")
     scalar("idle_share", "閒置與預留占比 idle_share")
     for side in ("low", "high"):
         v = float(inp("amzn_trn3_share", ecase="base")[side])
         rows.append(("Amazon 擴大協議的 Trainium3 占比 amzn_trn3_share", f"{side}＝{v:g}", run({"amzn_trn3_share": {("base",): v}})))
-    for lv, label in (("L1", "偏高階：L1 取 high，其餘均分"), ("L4", "偏低階：L4 取 high，其餘均分")):
+    for lv, label in (("L1", "偏高階：一級取 high，其餘均分"), ("L4", "偏低階：四級取 high，其餘均分")):
         hi = float(inp("level_mix", level=lv)["high"])
         rest = (1 - hi) / (len(KEYS["level"]) - 1)
         rows.append(("等級組合 level_mix", label, run({"level_mix": {(k,): (hi if k == lv else rest) for k in KEYS["level"]}})))
@@ -227,9 +228,9 @@ def build(out):
     S = []
     a = S.append
     B = dict(year=Y, case="base", ecase="base")
-    a("<h1>Anthropic 每 GW 產出帳 v0.2（2026 年）</h1>")
+    a("<h1>Anthropic 每 GW 產出帳 v0.3（2026 年）</h1>")
     a("<p class='n'>由下而上：每種晶片有多少 GW → 用途分配 → 理想產出 → 理論產出 → 實際產出 → 乘牌價得供給面營收。"
-      "資料：<code>anthropic/textdb/</code>。v0.2：引擎產出改接 Tokenomics 校準台後的結果（含 low／high），"
+      "資料：<code>anthropic/textdb/</code>。v0.3：引擎產出更新到 Tokenomics master 022f992（Trainium3 中心值改用甲法，區間不變），並依獨立核對修正口徑說明。引擎產出取 Tokenomics 校準台後的結果（含 low／high），"
       "所以每一格都有兩種區間——<b>機隊情境</b>（站點 GW 的低、中、高）與<b>引擎產出情境</b>（每 GW 產出的低、中心、高）；"
       "「合併」＝兩者同向的端點（低×低、高×高）。這些區間是把列出的輸入同向推到端點，不是機率區間。</p>")
 
@@ -237,14 +238,27 @@ def build(out):
     a("<h2>0　結論先講</h2><ol>")
     a(f"<li><b>2026 年平均機隊（IT）{ctr('gw_total', fnum)} GW</b>（{rng('gw_total', fnum, 'fleet')}），只含有實體依據的站點；"
       f"現行個股模型 {fnum(res('cmp_model_gw', cmpgrp='total'))} GW，差最多的是{top2()}。</li>")
-    a(f"<li>v0.2 起 Trainium2、TPU v7、Trainium3 都接上引擎，<b>{fnum(res('gw_modeled_share', year=Y, case='base') * 100, 0)}% 的 GW 算得出產出</b>；"
-      "只剩 Trainium2 的 L1（Fable）達不到首 token 時間，記為缺。</li>")
+    a(f"<li>Trainium2、TPU v7、Trainium3 都接上引擎，<b>{fnum(res('gw_modeled_share', year=Y, case='base') * 100, 0)}% 的 GW 算得出產出</b>；"
+      "只剩 Trainium2 的一級（Fable 5.2）達不到首 token 時間，記為缺。</li>")
     a(f"<li>付費服務一年實際產出 {three('actual_tok_paid_total', tok_t)}；牌價口徑供給面營收 <b>{three('revenue_list_basis', usd_b)}</b>。</li>")
     a(f"<li>乘 9/12 對照招股書前九個月營收 {usd_b(fv('revenue_9m'))}：申報是供給面的 {three('ratio_reported_to_list', times)}。"
       "中心值下，<b>沒有任何一個輸入單獨推到它的區間端點能讓供給面等於申報營收</b>（見 8(d)）；"
-      "要合併端點（機隊高×引擎高）才追得上。用全年平均 GW 乘 9/12 會高估前九個月供給面（機隊年內成長），所以實際缺口比這裡更大。</li>")
+      "要合併端點（機隊高×引擎高）才追得上。用全年平均 GW 乘 9/12 會高估前九個月供給面（機隊年內成長），所以實際缺口比這裡更大。"
+      f"另一個可能是付費服務的 <b>GW 占比</b>遠高於費用占比 {res('paid_bound'):.3f}（須約 {res('need_paid_share', **B):.2f}）："
+      "0.256 是費用占比，若付費服務用的是每 GW 費用較低的容量，GW 占比就會高於它；目前沒有證據支持或排除。</li>")
     a("<li>區間最寬的是引擎產出（H100、TPU v7 的每 GW 產出 low–high 相差數倍），其次是機隊 GW；"
-      "缺口不能用單一假設解釋，可能是多項同時偏保守，也可能有沒登錄的容量（見 8(a)）。</li></ol>")
+      "缺口不能用單一假設解釋，可能是多項同時偏保守，也可能有沒登錄的容量（見 8(a)）。</li>"
+      "<li>牌價是 2026-12 現行官方定價；一級 Fable 5.2（2026-11-09 發布）與二級 Opus 5.5（2026-09-22 發布）在前九個月大部分時間尚未上市，"
+      "前九個月實際賣出的是前代模型、用當時的牌價。這項近似的方向未查證（見第 7 節）。</li></ol>")
+    a("<h3>與另一家（OpenAI 每 GW 產出帳）並列時要注意</h3>"
+      f"<p>本帳的「申報 ÷ 供給面 {res('ratio_reported_to_list', **B):.2f} 倍」與 OpenAI 那份的倍數<b>不宜直接並列比大小</b>，原因四點：</p><ol>"
+      "<li><b>近似方向相反</b>：本帳是前九個月實績 對 全年平均機隊 × 9/12，機隊年內成長，這樣會高估供給面、缺口偏小；"
+      "OpenAI 那份的主表是 9 月底與 11 月底的時點年化值 對 全年平均機隊，會低估該時點的供給面、缺口偏大（OpenAI v0.3 另列同時點對照）。</li>"
+      "<li><b>申報數字的性質不同</b>：本帳是招股書（Verified）；OpenAI 是媒體轉述（Interested-party，兩種說法彼此衝突）。</li>"
+      "<li><b>付費占比的性質不同</b>：本帳是招股書的費用占比，當作上限用（Derived，不是 GW 占比）；OpenAI 是假設的中心值（Assumed）。</li>"
+      "<li><b>引擎低端的含義不同</b>：本帳的 TPU v7、Trainium 有實際的低端；OpenAI 的引擎低端只動 H100（GB200、GB300 的 low 等於中心）。</li></ol>"
+      "<p class='n'>同名不同口徑的名稱：<code>revenue_per_gw_year</code>、<code>compute_exp_per_gw_year</code>、<code>need_mult</code>、"
+      "<code>ratio_reported_to_list</code>、<code>use_share[serve_paid]</code>，各家口徑寫在算式表與名稱清單的說明欄。</p>")
 
     # 1 總表
     a("<h2>1　六格總表（2026 年）</h2><table><tr><th>格</th><th>項目</th><th>中心值</th><th>合併 low–high</th>"
@@ -274,7 +288,7 @@ def build(out):
         has = fv("has_output_model", chip=c) > 0
         a(f"<tr><td>{e(LABEL[('chip', c)])}</td>" + "".join(
             f"<td class='r'>{cell('gw', fnum, year=Y, case=cs, chip=c)}</td>" for cs in CASES)
-          + f"<td>{('有' + ('（L1 缺：TTFT 不可達）' if c == 'Trn2' else '')) if has else '<b>缺產出模型</b>'}</td></tr>")
+          + f"<td>{('有' + ('（一級缺：TTFT 不可達）' if c == 'Trn2' else '')) if has else '<b>缺產出模型</b>'}</td></tr>")
     a("<tr><td><b>合計</b></td>" + "".join(f"<td class='r'><b>{cell('gw_total', fnum, year=Y, case=cs)}</b></td>" for cs in CASES) + "<td></td></tr></table>")
     a(formula_box("fleet_it_mw") + formula_box("gw"))
     a("<h3>逐站點（IT MW，2026 年平均）</h3><table><tr><th>站點</th><th>晶片</th><th>低</th><th>基準</th><th>高</th><th>性質</th><th>來源與說明</th></tr>")
@@ -313,8 +327,9 @@ def build(out):
             a(f"<tr><td>{e(c)}</td><td>{e(LABEL[('level', lv)])}</td>{vals}<td>{e(inp('tok_gw_year', chip=c, level=lv, ecase='base')['tag'])}</td></tr>")
     a("</table><p class='n'>每 GW（IT）一年的總 token（輸入＋輸出），100% 利用率、參考任務。H100 取 Tokenomics perf（中心）與 perf_cases（low／high）；"
       "TPU v7、Trainium2、Trainium3 取 perf_nonnv 與 perf_nonnv_cases：<b>中心值只是讓下游能算的中心值，呈現以區間為主</b>。"
-      "Trainium2 的 L1 在引擎中心與 low 情境為「達不到首 token 時間（TTFT 不可達）」，v0.2 三個情境都記缺；"
-      "Trainium2 的 GW 只服務 L2–L4（等級占比在可達等級間重新歸一），所以它的每 GW token 看起來比會服務 L1 的晶片高——L1 部分沒有轉給其他晶片。</p>")
+      "Trainium3 的中心值在 Tokenomics 022f992 改用甲法（借 GB300 校準；二級每 GW 一年由 6.16 萬兆降為 5.24 萬兆 token），low／high 不變。"
+      "Trainium2 的一級在引擎中心與 low 情境為「達不到首 token 時間（TTFT 不可達）」，三個情境都記缺；"
+      "Trainium2 的 GW 只服務二級到四級（等級占比在可達等級間重新歸一），所以它的每 GW token 看起來比會服務一級的晶片高——一級部分沒有轉給其他晶片。</p>")
     a("<table><tr><th>晶片</th><th>按組合每 GW 一年：引擎低</th><th>中心</th><th>高</th></tr>")
     for c in KEYS["chip"]:
         a(f"<tr><td>{e(LABEL[('chip', c)])}</td>" + "".join(f"<td class='r'>{cell('mix_tok_gw_year', tok_t, chip=c, ecase=ec)}</td>" for ec in CASES) + "</tr>")
@@ -339,7 +354,9 @@ def build(out):
         a(f"<tr><td>{e(LABEL[('level', lv)])}</td>" + "".join(f"<td class='r'>{e(inp(n, level=lv)['value'])}</td>" for n in ("price_in", "price_cache_read", "price_out"))
           + "".join(f"<td class='r'>{cell(n, p3, level=lv)}</td>" for n in ("tok_share_fresh", "tok_share_cached", "tok_share_out"))
           + f"<td class='r'><b>{cell('price_blend', p3, level=lv)}</b></td></tr>")
-    a(f"</table><p class='n'>美元／百萬 token。牌價為 Anthropic 官方定價（Verified，Tokenomics model_cards）；三種 token 占比取 Tokenomics 參考任務，快取命中率 {inp('cache_hit')['value']}（Assumed）。</p>")
+    a(f"</table><p class='n'>美元／百萬 token。牌價為 Anthropic 官方定價（Verified，Tokenomics model_cards）；三種 token 占比取 Tokenomics 參考任務，快取命中率 {inp('cache_hit')['value']}（Assumed）。</p>"
+      "<p><b>期間近似</b>：牌價取 2026-12 現行官方定價；一級 Fable 5.2（2026-11-09 發布）與二級 Opus 5.5（2026-09-22 發布）在前九個月大部分時間尚未上市，"
+      "前九個月實際賣出的是前代模型、用當時的牌價。用現行牌價與模型組合對照 1–9 月的營收，期間不一致。這項近似的方向未查證（沒有前代牌價資料），本帳不猜。</p>")
     a(f"<p><b>供給面營收（全年，牌價口徑）{three('revenue_list_basis', usd_b)}</b>；付費 token 平均單價 {ctr('avg_price_paid', lambda v: f'{v:.2f} 美元／百萬 token')}。</p>")
     a(formula_box("price_blend") + formula_box("revenue_list_basis"))
 
@@ -347,18 +364,21 @@ def build(out):
     a("<h2>8　對照與診斷（輸出，不回頭當輸入）</h2>")
     a("<h3>(a) 供給面 對 申報營收，缺口拆解</h3><ul>")
     a(f"<li>前九個月供給面 {three('revenue_list_basis_9m', usd_b)}；招股書前九個月營收 {usd_b(fv('revenue_9m'))}"
-      f"（用量計價 {usd_b(fv('usage_rev_9m'))}、訂閱 {usd_b(fv('subscription_rev_9m'))}）；缺口 {three('gap_9m', usd_b)}。</li>")
+      f"（用量計價 {usd_b(fv('usage_rev_9m'))}、訂閱 {usd_b(fv('subscription_rev_9m'))}）；缺口 {three('gap_9m', usd_b)}（負值＝供給面高於申報）。</li>")
     a(f"<li>可數的部分一：沒有產出模型的 GW 占機隊 {ctr('gw_modeled_share', lambda v: f'{(1 - v) * 100:.0f}%')}"
-      f"（2026 年有 GW 的晶片都有模型）；另付費服務 GW 中 {ctr('gw_l1_missing', fnum)} GW 是 Trainium2（含未分），不服務 L1。</li>")
+      f"（2026 年有 GW 的晶片都有模型）；另付費服務 GW 中 {ctr('gw_l1_missing', fnum)} GW（未分的 Amazon 擴大協議全算 Trainium2 時 {cell('gw_l1_missing', fnum, year=Y, case='base', ecase='low')}、全算 Trainium3 時 {cell('gw_l1_missing', fnum, year=Y, case='base', ecase='high')}）"
+      "落在 Trainium2，不服務一級（中心情境下未分的部分一半算 Trainium3，Trainium3 會服務一級）。</li>")
     a("<li>可數的部分二：沒登錄的容量（不估）——舊雲（2025 年前 TPU、NVIDIA）；SpaceX 在 Colossus 1 以外的容量（月費由 12.5 億升到 31 億美元）；"
       "Akamai、CoreWeave、Fluidstack 自有站；Google／Broadcom 次世代 TPU 在 2026 年已上線的部分；「S-1 承諾未歸屬餘額」。</li>")
-    a("<li>近似方向：全年平均 GW × 9/12 高估前九個月供給面，實際缺口更大。</li></ul>")
+    a("<li>近似方向：全年平均 GW × 9/12 高估前九個月供給面，實際缺口更大。另外牌價用 2026-12 現行價、模型組合用現行四級，"
+      "但前九個月賣的多是前代模型（第 7 節）；這項近似的方向未查證。</li></ul>")
     a(formula_box("revenue_list_basis_9m") + formula_box("ratio_reported_to_list"))
     a("<h3>(b) 每 GW 營收與每 GW 算力費用</h3><ul>")
     ub = lambda v: f"{v / 1000:,.1f} 十億美元"
-    a(f"<li>申報營收每 GW 一年：<b>{ctr('revenue_per_gw_year', ub)}</b>（{rng('revenue_per_gw_year', ub, 'fleet')}）。</li>")
-    a(f"<li>申報算力與基礎設施費用每 GW 一年：<b>{ctr('compute_exp_per_gw_year', ub)}</b>（{rng('compute_exp_per_gw_year', ub, 'fleet')}）。</li>")
-    a(f"<li>供給面牌價口徑營收每 GW 一年：{three('list_rev_per_gw_year', ub)}；只算付費服務 GW：{three('paid_rev_per_paid_gw_list', ub)}。</li>")
+    a(f"<li>申報營收每 GW 一年：<b>{ctr('revenue_per_gw_year', ub)}</b>（{rng('revenue_per_gw_year', ub, 'fleet')}）；分母＝全機隊 {ctr('gw_total', fnum)} GW。</li>")
+    a(f"<li>申報算力與基礎設施費用每 GW 一年：<b>{ctr('compute_exp_per_gw_year', ub)}</b>（{rng('compute_exp_per_gw_year', ub, 'fleet')}）；分母＝全機隊。</li>")
+    a(f"<li>供給面牌價口徑營收每 GW 一年：{three('list_rev_per_gw_year', ub)}，分母＝有產出模型的 GW（本帳等於全機隊，占 {ctr('gw_modeled_share', lambda v: f'{v * 100:.0f}%')}）；"
+      f"只算付費服務 GW（分母＝有產出模型的 GW × 付費占比 {res('use_share', year=Y, use='serve_paid'):.3f}）：{three('paid_rev_per_paid_gw_list', ub)}。</li>")
     a("<li>前兩項用前九個月金額 ÷（全年平均 GW × 9/12），同一近似使每 GW 值偏低。</li></ul>")
     a("<h3>(c) 公司自己揭露的 token 量</h3><p>沒有：最終招股書（424B4）全文沒有任何 token 數量（「tokens」9 處都是定義與收入認列說明），所以本帳付費實際 token "
       f"{three('actual_tok_paid_total', tok_t)} 沒有可對照的公司數字。</p>")
@@ -367,7 +387,8 @@ def build(out):
     p3 = lambda v: f"{v:.3f}"
     yn = lambda n: "是" if res(n, **B) == 1 else "<b>否</b>"
     a(f"<tr><td>付費服務占比</td><td class='r'>{res('use_share', year=Y, use='serve_paid'):.3f}</td><td class='r'>{cell('need_paid_share', p3, **B)}</td>"
-      f"<td>≤ {res('paid_bound'):.3f}（招股書費用占比上限）</td><td>{yn('need_paid_share_ok')}</td></tr>")
+      f"<td>費用占比上限 {res('paid_bound'):.3f}；GW 占比沒有揭露、沒有上限</td>"
+      f"<td>費用口徑下{'是' if res('need_paid_share_ok', **B) == 1 else '<b>否</b>'}；GW 口徑未知</td></tr>")
     ar = INP["a_load_ratio"][0]
     need_a = res("need_a", **B)
     a(f"<tr><td>時間平均負載比 a</td><td class='r'>{ar['value']}</td><td class='r'>{cell('need_a', p3, **B)}</td><td>{ar['low']}–{ar['high']}</td>"
@@ -381,8 +402,11 @@ def build(out):
     a(f"<tr><td>引擎每 GW 產出</td><td class='r'>中心</td><td class='r'>× {cell('need_mult', lambda v: f'{v:.2f}', **B)}</td>"
       f"<td>≤ × {cell('engine_high_mult', lambda v: f'{v:.2f}', **B)}（引擎高情境）</td><td>{yn('need_engine_ok')}</td></tr>")
     a(f"<tr><td>等級組合</td><td class='r'>四等分</td><td class='r'>前九個月 ≥ {usd_b(fv('revenue_9m'))}</td>"
-      f"<td>全部付費 token 都是最賺的一級時，全年 {cell('rev_best_level', usd_b, **B)}</td><td>{yn('need_mix_ok')}</td></tr>")
-    a("</table><p class='n'>「等級組合」一列的上限超出 level_mix 的 high（0.60），只是邊界檢查。中心值下六項都不足以單獨補上缺口。</p>")
+      f"<td>全部付費 token 都是每 GW 營收最高的等級（二級 Opus 5.5）時，全年 {cell('rev_best_level', usd_b, **B)}</td><td>{yn('need_mix_ok')}</td></tr>")
+    a("</table><p class='n'>「等級組合」一列的上限超出 level_mix 的 high（0.60），只是邊界檢查。"
+      "付費占比一列：0.256 是費用占比，費用占比的上限不約束 GW 占比（例如付費服務多在每 GW 費用較低的 Trainium2、訓練多在 TPU 時，"
+      f"付費 GW 占比可以高於 0.256）。若付費服務的 GW 占比高於費用占比，需要的值是 {res('need_paid_share', **B):.3f}，目前沒有證據支持或排除。"
+      "其餘五項在中心值下都不足以單獨補上缺口。</p>")
     a(formula_box("need_mult") + formula_box("need_paid_share") + formula_box("rev_best_level"))
 
     # 9 對照
@@ -408,14 +432,15 @@ def build(out):
 
     # 11 缺資料
     a("<h2>11　缺資料（不估，留空）</h2><ul>"
-      "<li>Trainium2 的 L1（Fable）：引擎中心與 low 情境為「TTFT 不可達」，三個情境都記缺。</li>"
+      "<li>Trainium2 的一級（Fable 5.2）：引擎中心與 low 情境為「TTFT 不可達」，三個情境都記缺。</li>"
       "<li>舊雲（2025 年以前的 TPU 與 NVIDIA）：顆數與 MW 都未揭露。</li>"
       "<li>SpaceX 在 Colossus 1 以外的容量：MW 未揭露。</li>"
       "<li>Akamai、CoreWeave、Fluidstack 自有站點：顆數與 MW 都未揭露（Akamai 只有合約金額）。</li>"
       "<li>「S-1 承諾未歸屬餘額」：只有承諾金額，沒有實體資訊；依規則不以金額換成 GW。</li>"
       "<li>Google／Broadcom 次世代 TPU：招股書說租賃「一部分 2026 年已上線」，上線 MW 未揭露，記 0。</li>"
       "<li>Colossus 1 裡 3 萬顆 B200 沒有拆出，整列算成 Hopper（偏低估產出）。</li>"
-      "<li>公司自己的 token 量：招股書沒有。</li></ul>")
+      "<li>公司自己的 token 量：招股書沒有。</li>"
+      "<li>單值區間（Analogy／Assumed 但 low＝high，區間待補）：Rainier、Colossus 1 的站點 MW（Analogy），參考任務的輸入與輸出長度（Assumed，四級各兩格）。</li></ul>")
 
     css = ("body{font-family:system-ui,'Noto Sans TC',sans-serif;max-width:1150px;margin:24px auto;padding:0 16px;color:#222;background:#fff}"
            "h1{color:#0f766e}h2{color:#0f766e;border-bottom:2px solid #99f6e4;padding-bottom:4px;margin-top:32px}"
@@ -423,7 +448,7 @@ def build(out):
            "th{background:#f0fdfa}.r{text-align:right;white-space:nowrap}.s{font-size:12px}.n{color:#666;font-size:12px}"
            ".tag{background:#ccfbf1;border-radius:3px;padding:0 4px;font-size:12px;white-space:nowrap}"
            ".f{background:#f8fafc;border-left:3px solid #14b8a6;padding:6px 10px;margin:6px 0;font-size:12.5px}code{font-size:12px}")
-    doc = ("<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>Anthropic 每 GW 產出帳 v0.2</title>"
+    doc = ("<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'><title>Anthropic 每 GW 產出帳 v0.3</title>"
            f"<style>{css}</style></head><body>{''.join(S)}</body></html>\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write(doc)

@@ -35,10 +35,10 @@ gw_modeled,算式,"year,case",GW,1,第 1 格：有產出模型的晶片 GW
 gw_no_model,算式,"year,case",GW,1,第 1 格：缺產出模型的晶片 GW
 gw_modeled_share,算式,"year,case",比例,1,第 1 格：有產出模型的 GW 占機隊比例
 check_site_chip,算式,site,0/1,1,檢查：每個站點恰好歸屬一種晶片（1＝通過）
-paid_bound,算式,,比例,0,第 2 格：付費服務占比上限＝營收成本 ÷ 算力與基礎設施費用（前九個月；費用占比，不等於 GW 占比）
+paid_bound,算式,,比例,0,第 2 格：付費服務的費用占比上限＝營收成本 ÷ 算力與基礎設施費用（前九個月）。這是費用占比，不是 GW 占比：GW 占比沒有揭露、沒有上限；若付費服務用的是每 GW 費用較低的容量，GW 占比可高於此值
 free_bound,算式,,比例,0,第 2 格：免費服務占比上限＝（功能別銷售行銷 − 性質別銷售行銷與合作夥伴）÷ 算力費用；假設通路費全歸功能別銷售行銷（原文未明說）
 rd_internal_floor,算式,,比例,0,第 2 格：研發加內部使用的費用占比下限
-use_share,算式,"use,year",比例,1,第 2 格：用途占比；付費與免費用招股書費用占比上限（Derived），內部與閒置為 Assumed，研究＝餘數
+use_share,算式,"use,year",比例,1,第 2 格：用途占比；付費與免費用招股書費用占比上限（Derived；費用占比，不是 GW 占比），內部與閒置為 Assumed，研究＝餘數。OpenAI 同名的付費占比是 Assumed 中心值
 use_share_sum,算式,year,比例,1,檢查：五項用途相加
 check_use_sum,算式,year,0/1,1,檢查：五項用途相加為 1（1＝通過）
 check_research_nonneg,算式,year,0/1,1,檢查：研究餘數不為負（1＝通過）
@@ -68,16 +68,16 @@ revenue_chip_level,算式,"chip,level,year,case,ecase",USD M/年,1,第 6 格：�
 revenue_list_basis,算式,"year,case,ecase",USD M/年,1,第 6 格：牌價口徑的供給面營收（全年；只含有產出模型的格）
 avg_price_paid,算式,"year,case,ecase",USD/Mtok,1,第 6 格：付費 token 的平均牌價口徑單價
 revenue_list_basis_9m,算式,"year,case,ecase",USD M,0,對照：全年牌價口徑營收 × 9/12（近似；機隊年內成長，前九個月平均 GW 低於全年，這樣對照會高估供給面）
-ratio_reported_to_list,算式,"year,case,ecase",倍,1,診斷：申報營收 ÷ 牌價口徑供給面營收（前九個月）
+ratio_reported_to_list,算式,"year,case,ecase",倍,1,診斷：申報營收（招股書前九個月實績，Verified）÷ 牌價口徑供給面營收（全年 × 9/12）；同 need_mult 的口徑說明
 gap_9m,算式,"year,case,ecase",USD M,0,診斷 (a)：申報營收 − 牌價口徑供給面（前九個月）
-gw_l1_missing,算式,"year,case",GW,0,診斷 (a)：付費服務 GW 中落在 Trainium2（含未分）的部分；這部分不服務 L1（引擎 TTFT 不可達）
-revenue_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年營收＝前九個月營收 ÷（全年平均 GW × 9/12）；用全年平均 GW 會低估每 GW 值
-compute_exp_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年算力與基礎設施費用（同上近似）
+gw_l1_missing,算式,"year,case,ecase",GW,0,診斷 (a)：付費服務 GW 中不服務一級的部分＝Trainium2 的 GW，加上 Amazon 擴大協議（Trainium2／3 未分）中算作 Trainium2 的部分（× (1 − Trainium3 占比)）；Trainium2 的一級在引擎裡 TTFT 不可達
+revenue_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年營收＝前九個月招股書實績營收（Verified）÷（全年平均 GW × 9/12）。口徑：Anthropic＝實績對全年平均機隊；OpenAI 同名＝年化營收說法（Interested-party）÷ 全年平均 GW，兩家不可直接比
+compute_exp_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年算力與基礎設施費用＝前九個月招股書實際費用 ÷（全年平均 GW × 9/12）。口徑：Anthropic＝實際費用；OpenAI 同名＝2026 計畫全部算力 500 億（計畫數）
 list_rev_per_gw_year,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：有產出模型的機隊，每 GW 一年的牌價口徑供給面營收
 paid_rev_per_paid_gw_list,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：付費服務 GW，每 GW 一年的牌價口徑營收
-need_mult,算式,"year,case,ecase",倍,1,診斷 (d)：供給面須放大的倍數（＝申報 ÷ 供給面）
-need_paid_share,算式,"year,case,ecase",比例,1,診斷 (d)：只改付費占比時須為多少（現值是招股書費用占比上限）
-need_paid_share_ok,算式,"year,case,ecase",0/1,0,診斷 (d)：是否不超過招股書上限（1＝落在範圍內）
+need_mult,算式,"year,case,ecase",倍,1,診斷 (d)：供給面須放大的倍數＝前九個月招股書實績營收 ÷（全年供給面 × 9/12）。口徑：Anthropic＝實績對全年平均機隊（近似高估供給面）；OpenAI 同名＝時點年化說法 ÷ 全年平均機隊供給面（近似低估供給面），方向相反
+need_paid_share,算式,"year,case,ecase",比例,1,診斷 (d)：只改付費占比時須為多少（現值是招股書費用占比上限；須為的值是 GW 占比，費用占比的上限不約束它）
+need_paid_share_ok,算式,"year,case,ecase",0/1,0,診斷 (d)：費用口徑下是否不超過招股書費用占比上限（1＝落在範圍內）；GW 口徑沒有揭露的上限，不判
 need_a,算式,"year,case,ecase",比例,1,診斷 (d)：只改負載比 a 時須為多少
 need_h,算式,"year,case,ecase",比例,1,診斷 (d)：只改尖峰預留 h 時須為多少（負值＝不可能）
 need_gw_total,算式,"year,case,ecase",GW,1,診斷 (d)：只改機隊規模（全部晶片同比例放大）時，機隊須為多少 GW
@@ -86,8 +86,8 @@ engine_high_mult,算式,"year,case,ecase",倍,1,診斷 (d)：引擎產出換到�
 need_engine_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：只改引擎產出時，須放大的倍數是否不超過引擎高情境
 pure_tok_gw,算式,"chip,level,ecase",M tok/年/GW,1,診斷 (d)：1 GW 只服務單一等級一年的 token（不可達記 0）
 rev_pure_level,算式,"level,year,case,ecase",USD M/年,1,診斷 (d)：付費 token 全部是單一等級時的供給面營收（該晶片不可達的等級記 0）
-rev_best_level,算式,"year,case,ecase",USD M/年,1,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是最賺的一級；超出 level_mix 的 high 0.60）
-need_mix_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：只改等級組合（即使全部是最賺的一級）能否達到申報營收
+rev_best_level,算式,"year,case,ecase",USD M/年,1,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是每 GW 營收最高的等級：本帳為二級 Opus 5.5；超出 level_mix 的 high 0.60）
+need_mix_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：只改等級組合（即使全部是每 GW 營收最高的等級）能否達到申報營收
 cmp_model_gw,算式,cmpgrp,GW,1,對照：現行個股模型 v0.2.5 的 2026 年平均 GW（Fluidstack 鏈現行模型為 0）
 cmp_ledger_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 GW（舊雲、Akamai 缺資料，S-1 未歸屬餘額不進帳，記為 0）
 cmp_diff_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 − 現行模型

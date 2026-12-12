@@ -111,7 +111,7 @@ def test_each_site_one_chip():
 
 
 def test_no_reverse_terms_in_html():
-    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.2.html")
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.3.html")
     if not os.path.exists(path):
         pytest.skip("HTML 尚未產生")
     text = open(path, encoding="utf-8").read()
@@ -309,7 +309,7 @@ def test_shared_names_exist_in_other_company():
 def test_html_numbers_equal_results():
     """HTML 總表每個數字（data-name／data-key／data-v）等於結果表。"""
     import re
-    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.2.html")
+    path = os.path.join(ROOT, "..", "docs", "reports", "20261212_每GW產出帳_v0.3.html")
     if not os.path.exists(path):
         pytest.skip("HTML 尚未產生")
     text = open(path, encoding="utf-8").read()
@@ -320,3 +320,26 @@ def test_html_numbers_equal_results():
         sel = frozenset(tuple(x.split("=")) for x in key.split(";") if x)
         got = res[name][sel]
         assert (close(got, float(v)) if isinstance(got, float) else got == v), (name, key, got, v)
+
+
+def _plain(text, md=False):
+    import re
+    if md:
+        return re.sub(r"`[^`]*`", "", text)
+    t = re.sub(r"<code>.*?</code>", "", text, flags=re.S)
+    t = re.sub(r'data-[a-z]+="[^"]*"', "", t)
+    return re.sub(r"<[^>]+>", "", t)
+
+
+def test_v03_wording_html_and_md():
+    """v0.3：等級寫「一級到四級」（L1–L4 只留在名稱與算式裡）；不出現「京」「換算係數」「反推係數」。"""
+    import re
+    rep = os.path.join(ROOT, "..", "docs", "reports")
+    for fn, md in (("20261212_每GW產出帳_v0.3.html", False), ("20261212_每GW產出帳_v0.3.md", True)):
+        p = os.path.join(rep, fn)
+        if not os.path.exists(p):
+            pytest.skip(f"{fn} 尚未產生")
+        t = _plain(open(p, encoding="utf-8").read(), md)
+        assert not re.findall(r"L[1-4]", t), (fn, re.findall(r".{0,20}L[1-4].{0,10}", t)[:5])
+        for w in ("京", "換算係數", "反推係數"):
+            assert w not in t, (fn, w)
