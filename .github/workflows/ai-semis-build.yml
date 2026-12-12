@@ -197,14 +197,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 安裝 python3、openpyxl、libreoffice-calc
+      - name: 安裝 python3、openpyxl（2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行）
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends python3 python3-openpyxl python3-numpy libreoffice-calc
+          sudo apt-get install -y --no-install-recommends python3 python3-openpyxl python3-numpy
 
       - name: 重建、重算、檢查錯誤格並與 dist 比對
         run: |
           set -u
+          # 2026-12-12 起（規則檔《範圍_AI供應鏈》第 28 條：計算由程式執行）：把 LibreOffice 的替身放到 PATH 最前面，
+          # 下面與各建置程式裡的 soffice 呼叫都改由 tools/textdb/recalc.py 計算；本工作不安裝 LibreOffice
+          export PATH="$PWD/tools/textdb/bin:$PATH"
+          test "$(command -v soffice)" = "$PWD/tools/textdb/bin/soffice"
           mkdir -p build/raw build/out
           # 名稱｜建檔指令（輸出檔路徑接在最後）｜成品所在資料夾
           targets=(
@@ -290,7 +294,7 @@ jobs:
             if ! $cmd "build/raw/$name.xlsx" > /dev/null; then
               echo "::error::$name 建檔失敗"; failed=1; echo "::endgroup::"; continue
             fi
-            # 重算：LibreOffice headless 載入時計算公式並存成含快取值的 xlsx
+            # 重算：由程式計算公式並把值寫回（soffice 是 tools/textdb/bin 的替身）
             if ! soffice --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" \
                  --outdir build/out "build/raw/$name.xlsx" > /dev/null 2>&1; then
               echo "::error::$name 重算失敗"; failed=1; echo "::endgroup::"; continue

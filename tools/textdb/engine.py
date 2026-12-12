@@ -878,23 +878,30 @@ def binop(op, a, b):
     if isinstance(y, Err):
         return y
     try:
-        if op == "+":
-            r = approx_add(x, y)
-            return DateNum(r) if isinstance(x, DateNum) != isinstance(y, DateNum) else r
-        if op == "-":
-            r = approx_add(x, -y)
-            return DateNum(r) if isinstance(x, DateNum) and not isinstance(y, DateNum) else r
-        if op == "*":
-            return x * y
-        if op == "/":
-            return E_DIV if y == 0 else x / y
-        if op == "^":
-            if x == 0 and y < 0:
-                return E_DIV
-            r = x ** y
-            return E_NUM if isinstance(r, complex) else r
+        r = _arith(op, x, y)
     except (OverflowError, ZeroDivisionError, ValueError):
         return E_NUM
+    if isinstance(r, float) and (r != r or r in (float("inf"), float("-inf"))):
+        return E_NUM      # 溢位成無限大或非數字：與試算表相同，當場變成 #NUM!，相依格會跟著是錯誤值
+    return r
+
+
+def _arith(op, x, y):
+    if op == "+":
+        r = approx_add(x, y)
+        return DateNum(r) if isinstance(x, DateNum) != isinstance(y, DateNum) else r
+    if op == "-":
+        r = approx_add(x, -y)
+        return DateNum(r) if isinstance(x, DateNum) and not isinstance(y, DateNum) else r
+    if op == "*":
+        return x * y
+    if op == "/":
+        return E_DIV if y == 0 else x / y
+    if op == "^":
+        if x == 0 and y < 0:
+            return E_DIV
+        r = x ** y
+        return E_NUM if isinstance(r, complex) else r
     raise Unsupported(op)
 
 
@@ -1072,7 +1079,19 @@ class Parser:
     def ref(self, v):
         sheet = self.sheet
         if "!" in v:
-            sh, v = v.split("!", 1)
+            if v.startswith("'"):      # 帶引號的工作表名可以含驚嘆號：找到收尾的引號（'' 是跳脫）再切
+                j = 1
+                while j < len(v):
+                    if v[j] == "'":
+                        if v[j + 1:j + 2] == "'":
+                            j += 2; continue
+                        break
+                    j += 1
+                if v[j + 1:j + 2] != "!":
+                    raise Unsupported(f"看不懂的參照 {v!r}")
+                sh, v = v[:j + 1], v[j + 2:]
+            else:
+                sh, v = v.split("!", 1)
             sheet = sh[1:-1].replace("''", "'") if sh.startswith("'") else sh
             if sheet not in self.wb.dims:
                 raise Unsupported(f"找不到工作表 {sheet!r}")
@@ -1132,7 +1151,11 @@ class Book:
                         self.cells[key] = self.norm(v)
         for nm, dn in wf.defined_names.items():
             self.names[nm] = dn.attr_text or ""
-        self.names_ci = {nm.lower(): nm for nm in self.names}
+        self.names_ci = {}
+        for nm in self.names:
+            if nm.lower() in self.names_ci:      # 試算表的名稱不分大小寫；只差大小寫的兩個名稱無法分辨，直接報錯
+                raise Unsupported(f"兩個名稱只差大小寫：{self.names_ci[nm.lower()]!r}、{nm!r}")
+            self.names_ci[nm.lower()] = nm
         self.collisions = set()
         self.misreads = set()
 

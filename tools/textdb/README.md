@@ -36,7 +36,7 @@ python3 tools/textdb/perturb_test.py /tmp/pt <檔1.xlsx> <檔2.xlsx>   # 擾動�
 
 | 檔案 | 用途 |
 |---|---|
-| `recalc.py` | `python3 tools/textdb/recalc.py <輸入.xlsx> <輸出.xlsx>`：把 `engine.py` 算出的值寫回每個公式格；公式文字、格式、名稱不動 |
+| `recalc.py` | `python3 tools/textdb/recalc.py <輸入.xlsx> <輸出.xlsx>`：把 `engine.py` 算出的值寫回每個公式格；公式文字、名稱不動；格式只在 DATE()、DATEVALUE() 的結果是「通用」時改成日期格式（見下） |
 | `bin/soffice` | LibreOffice 的替身。把 `tools/textdb/bin` 放到 PATH 最前面，既有建置程式呼叫 `soffice … --convert-to xlsx --outdir …` 的地方就改由 `recalc.py` 計算，建置程式一行都不用改 |
 | `recalc_all.py` | 全量驗收：每個現行模型清掉值 → 程式重算寫回 → 與現行成品逐格比對 |
 

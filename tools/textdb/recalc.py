@@ -3,7 +3,7 @@
 
 用法：python3 tools/textdb/recalc.py <輸入.xlsx> <輸出.xlsx>
   輸入：建置程式（openpyxl）寫出的活頁簿，公式格沒有值。
-  輸出：同一本活頁簿，每個公式格補上 tools/textdb/engine.py 算出的值；公式文字、格式、具名範圍原樣不動。
+  輸出：同一本活頁簿，每個公式格補上 tools/textdb/engine.py 算出的值；公式文字、具名範圍原樣不動；格式只有一種改動：DATE()、DATEVALUE() 的結果在格式是「通用」時套日期格式（與試算表相同）。
   之後任何程式用 openpyxl（data_only=True）讀到的值，就是程式算的值。
 結束碼：0＝成功；1＝有不支援的寫法（不寫出檔案）；2＝讀寫錯誤。
 本程式不含任何模型參數。
@@ -52,6 +52,8 @@ def enc(v):
     """值 → (t 屬性, <v> 內容)。"""
     if isinstance(v, bool):
         return b"b", b"1" if v else b"0"
+    if isinstance(v, float) and (v != v or v in (float("inf"), float("-inf"))):
+        return b"e", b"#NUM!"      # 無限大或非數字不是合法的 xlsx 數值；與試算表相同，寫成 #NUM!
     if isinstance(v, (int, float)):
         # 與 LibreOffice 存檔相同：寫 15 位有效數字。這樣由成品再產生的 json、HTML 才不會只因為第 16、17 位而每次都不同
         x = float(format(float(v), ".15g"))
