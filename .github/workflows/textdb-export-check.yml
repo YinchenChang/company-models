@@ -1,19 +1,32 @@
-# 模型 Excel 文字版匯出檢查（tools/textdb；2026-12-12 起；規則檔《範圍_AI供應鏈》第 28 條的過渡工具）
-# 只在匯出工具本身變動時執行：對全部現行模型匯出並逐格核對。不需要 LibreOffice、不呼叫 API。
+# 模型 Excel 文字版與程式計算器檢查（tools/textdb；2026-12-12 起；規則檔《範圍_AI供應鏈》第 28 條的過渡工具）
+# export：只在工具本身變動時，對全部現行模型匯出並逐格核對。
+# engine：成品 Excel 或工具變動時，用 tools/textdb/engine.py 把全部現行模型重算一遍，逐格對照成品裡的值（不需要 LibreOffice、不呼叫 API）。
 name: textdb-export-check
 on:
   pull_request:
     paths:
       - "tools/textdb/**"
+      - "**/dist/*.xlsx"
+      - "*/model/*.xlsx"
       - ".github/workflows/textdb-export-check.yml"
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install openpyxl
-      - run: python3 tools/textdb/run_all.py "$RUNNER_TEMP/textdb" --jobs 4
+      - name: 程式計算器：全部現行模型逐格對照
+        run: python3 tools/textdb/engine_all.py --jobs 4
+      - name: 文字版匯出核對（只在工具變動時）
+        run: |
+          if git diff --name-only HEAD^ HEAD | grep -q '^tools/textdb/'; then
+            python3 tools/textdb/run_all.py "$RUNNER_TEMP/textdb" --jobs 4
+          else
+            echo "工具未變動，略過"
+          fi
