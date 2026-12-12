@@ -1,0 +1,42 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
+sh_fy25,130.680236,百萬股,Verified,,,https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/annual-report-fiscal-year-2025.pdf p.6（事實總帳 sh.out.fy25）,,流通股數（2025-12-31）,,source
+fin_lease,0.0,¥B,Assumed,0.0,8.0,資料商資產負債表與第3四半期決算短信（2026-09-30）皆無借款與租賃列（未找到）,,有利息負債與租賃負債（類債；皆未找到）,,
+fx,156.0,日圓/US$,Interested-party,140.0,165.0,公司 FY2026 指引假設 156（https://newsroom.trendmicro.com/2026-02-18-Trend-Micro-Reports-Earnings-Results-for-Q4-2025-and-FY-2025（事實總帳 guide.rev26））,,日圓兌美元（ARR 換算營收；全期持平）,,source
+s_b26,0.19,比率,Assumed,0.14,0.24,Vision One 年增約 46%＝範圍×模組×單價三項乘積的拆解，公司未揭露（未找到）,,受保護範圍成長（非 AI；FY2026；之後逐年乘 fade_b）,,
+m_b26,0.12,比率,Assumed,0.08,0.16,同上；擴張客戶平均 4.2 個方案（https://www.prnewswire.com/news-releases/trend-micro-reports-q3-2026-results-with-9-net-sales-growth-and-an-18-operating-margin-302938200.html（事實總帳 arr.v1.q3））,,每範圍模組數成長（非 AI；FY2026）,,source
+p_b26,0.04,比率,Assumed,0.01,0.06,同上；公司稱曾漲價（https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947（事實總帳 price.raise））,,每模組單價成長（非 AI；FY2026）,,source
+ag26,0.03,pp,Assumed,0.01,0.05,公司未揭露 AI 營收（未找到）；AI Security Package 見 research §5,,AI 增量：代理／非人類身分擴大受保護範圍（FY2026，加到範圍成長）,,
+am26,0.02,pp,Assumed,0.005,0.035,同上,,AI 增量：AI 模組加購（FY2026，加到模組成長）,,
+fade_b,0.75,倍,Assumed,0.65,0.85,無公開證據，Sens 涵蓋,,非 AI 成長逐年衰減係數,,
+fade_ai,0.8,倍,Assumed,0.7,0.9,無公開證據，Sens 涵蓋,,AI 增量逐年衰減係數,,
+g26_ap,0.18,比率,Assumed,,,https://www.gyokaidigest.com/en/companies/trend-micro/report/2026-Q2（資料商轉載短信（事實總帳 seg.Asia Pacific.h1fy2026）,,Asia Pacific FY2026 營收年增,,source
+go_ap,0.0,比率,Assumed,,,同上,,Asia Pacific 其他營收 FY2027 起年增,,
+vsh_ap,=1-vsh_jp-vsh_am-vsh_eu,比率,Derived,,,同上,,Vision One 營收在 Asia Pacific 的占比（＝1 減其他三者）,,
+g26_sh,0.0,pp,Assumed,-0.025,0.025,H2 放緩幅度不確定,,FY2026 各分部年增同步調整（Sens 用）,,
+tpm,2.5,百萬任務/US$M,Assumed,0.8,6.0,公司未揭露（未找到）,,每 US$1M ARR 每年的 AI 任務數（FY2026）,,
+defl,0.15,比率,Assumed,0.05,0.3,法說：單位成本下降（https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947（事實總帳 price.raise））；幅度未找到,,token 單價年降幅,,source
+q4_opm,0.12,比率,Assumed,0.08,0.17,Q3 約 17.5%、Q2 8%；Q4 離職費用見 https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947（事實總帳 sev.q4）,,2026Q4 營業利益率（含約 4 十億日圓離職費用）,,source
+sev26,5.0,¥B,Interested-party,,,https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947（事實總帳 sev.q4）,,FY2026 一次性離職費用（Q3 1＋Q4 4）,,source
+sav27,4.0,¥B,Assumed,1.5,7.0,https://www.investing.com/news/transcripts/earnings-call-transcript-trend-micro-posts-record-q3-sales-stock-slips-085-on-outlook-93CH-5022947（事實總帳 emp.q3）,,FY2027 裁員節省（300–400 人）,,source
+nonop,2.0,¥B,Assumed,-3.0,5.0,FY2024 +7.5、FY2025 −5.4（稅前減營業利益）；2026H1 經常利益減營業利益 +3.0,,營業外收支淨額（年）,,
+te,0.335,比率,Derived,0.3,0.37,"FY2025 (52,329−34,523)÷52,329＝34.0%；FY2026 指引 1−30.7÷46.0＝33.3%",,稅與少數股權有效稅率（稅前到歸屬淨利）,,
+payout,0.7,比率,Assumed,0.5,0.9,"FY2025 185 日圓×130.68M÷34,523＝70.0%（https://www.trendmicro.com/content/dam/trendmicro/global/en/about/investor-relations/shareholder-meetings/annual-report-fiscal-year-2025.pdf p.35（事實總帳 div.fy25））",,配息率（占歸屬淨利）,,source
+bb,10.0,¥B,Assumed,0.0,25.0,FY2024 40、FY2025 約 5（2026H1 為 5.0；https://www.gyokaidigest.com/en/companies/trend-micro/report/2026-Q2（事實總帳 bb.h1fy2026））,,庫藏股買回（每年）,,source
+dan,0.025,比率,Assumed,0.01,0.05,FY2024 營業現金流 46.8 減淨利 34.4＝12.4（營收 4.6%），含遞延收入變動；FY2021–2024 同差 8.9%／12.1%／18.7%／4.6%（高波動）,,折舊攤銷淨額（扣資本化合約成本）占營收,,
+cx_r,0.006,比率,Derived,0.004,0.01,FY2021–2024 資本支出占營收 1.1%、0.6%、0.9%、0.4%（https://stockanalysis.com/quote/tyo/4704/financials/cash-flow-statement/（事實總帳 capex.fy2024））,,資本支出占營收,,source
+nwc_k,-0.25,倍,Assumed,-0.5,0.0,FY2025 合約負債 236.1、應收 76.1，淨營運資金約負 160（營收 58%）；保守取 −0.25,,營運資金增加 ÷ 營收增量（負＝遞延收入融資）,,
+sbc_r,0.0,比率,Assumed,0.0,0.01,合併股票薪酬未單獨揭露（未找到），基準 0,,未計入營業利益的股票薪酬占營收（Sens 用）,,
+beta_peer,0.84,—,Derived,,,七家 5 年 Beta：0.42／1.26／0.60／1.04／0.84／0.72／0.97 中位數（事實總帳 peer.*）,,同業 Beta 中位數（七家）,,
+beta,"=AVERAGE(0.67*beta_own+0.33,0.67*beta_peer+0.33)",—,Derived,0.62,1.0,DCF 規格第 2 節；低＝僅用自身 Beta，高＝1.0,,Beta（兩個來源各做 Blume 調整後取中位數＝平均）,,
+wacc_adj,0.0,pp,Assumed,-0.01,0.01,DCF 規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用，基準 0）,,
+erp,0.05,比率,Assumed,0.04,0.06,DCF 規格預設 5%,,股權風險溢酬,,
+g_tv,0.02,比率,Assumed,0.01,0.03,DCF 規格預設 3%、敏感度 2–4%；本模型取 2% 並寫明,,永續成長率（RONIC＝WACC 下終值＝NOPAT÷WACC，對 g 近乎中性；預設 3% 改 2%：日圓名目）,,
+w_dcf,0.5,比率,Assumed,0.3,0.7,原則第 4 節預設各半,,DCF 權重（Comparable 為 1 減本值）,,
+pm_chkp,16.51,倍,Verified,,,stockanalysis.com/stocks/chkp/statistics/,,同業 EV/EBIT（TTM）：Check Point（2026-11-13；US GAAP；逾期）,,
+pm_gen,10.2,倍,Verified,,,stockanalysis.com/stocks/gen/statistics/,,同業 EV/EBIT（TTM）：Gen Digital（2026-10-26；US GAAP；逾期）,,
+pm_qlys,29.48,倍,Verified,,,stockanalysis.com/stocks/qlys/statistics/,,同業 EV/EBIT（TTM）：Qualys（2026-10-26；US GAAP；逾期）,,
+ps_med,"=MEDIAN(ps_chkp,ps_gen,ps_qlys,ps_ftnt)",倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_trendmicro.json（companies.trendmicro；Derived：2026-12-04 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv）,,同業 P/S 中位數（四家；Comparable 主腿；Sens 案改為資料庫最近一季中位）,,source
+tp_wA,0.25,比率,Assumed,,,DCF 規格第 3 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,比率,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,比率,Assumed,,,同上,,情境權重 C,,

@@ -1,0 +1,55 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+srv_25,0.52,%,Interested-party,,,凱基 2026-08-12（網址見 Sources）：伺服器與網通 2025 年 52%、1H25 48%,,2025 年伺服器與網通 ÷ 營收,第二來源：未找到（凱基 2026-08-05 另列伺服器 52%＋網通 7%，口徑不一）,
+srv_26,0.67,%,Interested-party,0.66,0.69,https://uanalyze.com.tw/articles/5815653290：1H26 伺服器應用 649.19 億元、占 66.1%（公司）,,2026 年伺服器與網通 ÷ 營收,https://wantrich.chinatimes.com/news/20260514900569-420101：1Q26 伺服器與網通約 66.4%；凱基估 2026 年 69%,source;source2
+lc_25,0.15,%,Assumed,0.1,0.2,未找到（公司稱 2025 年為液冷元年，未揭露比重）,,2025 年液冷 ÷ 營收,只影響 FY2025 拆分的顯示，不影響預測,
+lc_26,0.32,%,Interested-party,0.28,0.35,https://finance.technews.tw/2026/04/29/avc-ai-server/：澳系券商估今年液冷占營收 30–35%,,2026 年液冷 ÷ 營收,凱基：2027 年液冷超過營收 50%（2026 年未給）；公司：液冷占比持續提升（未給數字）,source
+aiair,0.6,%,Assumed,0.4,0.8,未找到（公司未拆 AI 與一般伺服器）,,伺服器與網通中非液冷部分屬 AI 的比例（其餘為一般伺服器、網通）,含 AI 伺服器氣冷模組、3D VC、AI 機殼與機櫃、交換器散熱,
+d_lc,0.06,pt,Assumed,0.02,0.1,公司：氣冷轉液冷顯著提升產品 ASP 與獲利（1Q26 法說，時報 2026-05-14）,,液冷毛利率高於其他營收的幅度,產品別毛利率：未找到；毛利率 FY2025 25.8% → 2Q26 32.6%，同期伺服器比重 52% → 66%,
+q3_rev,59.089348,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業收入 59,089,348 千元",,3Q26 營收（財報單季）,https://finance.technews.tw/2026/10/07/avc-3017-202609-financial-report/：7–9 月月營收合計 590.89 億元（同值）,source;source2
+q3_gp,20.010136,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業毛利 20,010,136 千元（33.86%）",,3Q26 營業毛利（財報單季）,https://uanalyze.com.tw/articles/9857458877：毛利率 33.86%,source;source2
+q3_oi,16.855545,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業費用 3,154,591；營業利益 16,855,545 千元（28.53%）",,3Q26 營業利益（財報單季）,https://uanalyze.com.tw/articles/9857458877：營業利益 168.56 億元,source;source2
+q3_pbt,16.75208,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：營業外 −103,465；稅前淨利 16,752,080 千元",,3Q26 稅前淨利（財報單季）,"所得稅 4,165,969、本期淨利 12,586,111、非控制權益淨利 1,022,351 千元",source
+q3_ni,11.56376,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：母公司業主淨利 11,563,760 千元；基本 EPS 29.32、稀釋 29.09",,3Q26 歸屬母公司淨利（財報單季）,https://uanalyze.com.tw/articles/9857458877：歸屬母公司淨利 115.64 億元、EPS 29.32,source;source2
+ytd_rev,157.248258,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業收入 157,248,258 千元",,1–3Q26 營收（財報累計）,"https://finance.technews.tw/2026/10/07/avc-3017-202609-financial-report/：前 9 月月營收 1,572.48 億元（同值）",source;source2
+ytd_gp,50.606235,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業毛利 50,606,235 千元（32.18%）",,1–3Q26 營業毛利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_oi,42.352194,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月營業利益 42,352,194 千元",,1–3Q26 營業利益（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_pbt,42.66617,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月稅前淨利 42,666,170 千元",,1–3Q26 稅前淨利（財報累計）,v0.3.5 的 1H26 稅前為 HiStock 稅前淨利率推導（25.92），財報相減 25.91,source
+ytd_ni,29.046726,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月母公司業主淨利 29,046,726 千元",,1–3Q26 歸屬母公司淨利（財報累計）,1H26＝累計 − 3Q26＝174.83 億（同 1H26 財報）,source
+ytd_eps,73.86,NT$,Verified,,,公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（單季與 1–9 月累計，千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，2026-11-15 讀取）：1–9 月基本每股盈餘 73.86 元（稀釋 72.82）,,1–3Q26 基本 EPS（財報累計）,3Q26 基本 EPS 29.32,source
+q4g,0.15,%,Interested-party,0.08,0.2,https://finance.technews.tw/2026/10/19/avc-target-price/：高盛估 4Q26 680.57 億元（季增 15%；10–12 月 216.5、225.2、238.9 億）；v0.3.6 不改,,4Q26 營收季增（對 3Q26 財報營收）,https://finance.technews.tw/2026/11/08/avc-3017-202610-financial-report/：10 月營收 221.03 億元（× 3＝663.1 億，約季增 12.2%；Q 頁檢查列）；https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf：4Q26 626 億元,source;source2
+q_gm,0.33,%,Interested-party,0.32,0.345,1H26 31.17%、3Q26 33.86%（實績，公開資訊觀測站）；工商時報 2026-08-06：法人估 3Q 毛利率朝 33% 靠攏；v0.3.6 不改 4Q 假設（只滾實績）,,4Q26 毛利率,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf：3Q26 33.4%、4Q26 33.5%；高盛 2026 全年 31.7%,source2
+q_opx,0.052,%,Derived,0.048,0.056,"1Q26 5.26%、2Q26 5.13%（公司）；3Q26 5.34%（財報：營業費用 3,154,591 ÷ 營收 59,089,348 千元）",,4Q26 營業費用 ÷ 營收,FY2025 6.1%,
+q_nop,0.2,NT$B,Derived,-0.3,0.6,1Q26 −0.04、2Q26 +0.46（推導）；3Q26 −0.10（財報）；1–3Q26 累計 +0.31（財報）,,4Q26 業外收益,https://histock.tw/stock/3017/%E5%88%A9%E6%BD%A4%E6%AF%94%E7%8E%87,source2
+q_nir,0.675,%,Derived,0.66,0.69,1H26 174.83 ÷ 稅前 259.14＝0.675；3Q26 115.64 ÷ 167.52＝0.690（財報）；1–3Q26 0.681；v0.3.6 不改,,4Q26 歸屬母公司淨利 ÷ 稅前,含稅率約 25%（3Q26 所得稅 ÷ 稅前＝24.9%）與非控制權益（富世達等）,
+sh_9m,=ytd_ni/ytd_eps,十億股,Derived,,,1–3Q26 淨利 290.47 億 ÷ 基本 EPS 73.86（公開資訊觀測站）,,1–3Q26 加權股數（十億股）,1H26＝174.83 ÷ 44.54；3Q26＝115.64 ÷ 29.32（Q 頁）,
+q_sh,=(392.6701+1.8085-0)/1000,十億股,Derived,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（千元；https://mops.twse.com.tw/mops/#/web/t164sb03 ，companyId 3017、115 年第 3 季；2026-11-15 讀取）：普通股股本 3,926,701 千元 ÷ 面額 10＝392.67 百萬股＋預收股本約當 1.8085 百萬股（員工認股等）− 庫藏股 0＝394.48 百萬股",,4Q26 與評價用股數（十億股；2026-09-30 流通股數）,v0.3.5 為 1H26 淨利 ÷ EPS＝392.52 百萬股；核對：3Q26 加權股數＝115.64 億 ÷ 29.32＝394.4 百萬股,source
+phi,0.7,x,Derived,0.5,0.9,FY2026 錨點實測（Q 頁 B26）,,營業費用成長對營收成長的彈性,FY2024 營業費用：未找到（FY2025 彈性無法計算）,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+nop_f,1.0,NT$B,Assumed,-1.0,3.0,FY2025 約 1.2、1H26 約 0.4（推導）,,業外收益（每年）,匯兌損益波動大,
+nir_f,0.675,%,Derived,0.66,0.69,同 q_nir,,歸屬母公司淨利 ÷ 稅前,富世達持股比例變動會影響非控制權益：未建模,
+sh_g,0.0,%,Assumed,0.0,0.01,FY2025 推導 0.390 → 1H26 0.393 十億股（公司 EPS 與淨利）,,股數年變動,"可轉債：無（應付公司債 0，FR3 資產負債表）；員工認股權 5,406 千股已計入評價用股數 sh_v（庫藏股法），不在本列",
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+b_rev26,213.809,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf,,凱基 FY2026 營收（2026-08-12，3Q 前）,—,source
+b_q4,68.057,NT$B,Interested-party,,,https://finance.technews.tw/2026/10/19/avc-target-price/,,高盛 4Q26 營收（2026-10-19）,—,source
+b_eps26gs,101.06,NT$,Interested-party,,,"https://finance.technews.tw/2026/10/19/avc-target-price/：2027 154.78、2028 195.18；目標價 4,736（30.6x 2027）",,高盛 FY2026 EPS（2026-10-19）,—,source
+b_eps26kgi,103.17,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf,,凱基 FY2026 EPS（2026-08-12）,美銀 104.95、大和 102.99、花旗 102.7（時報 2026-08-13）,source
+b_rev27,311.893,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf,,凱基 FY2027 營收（2026-08-12）,花旗：2027 營收年增 50%（經濟日報 2026-09-19）,source
+b_eps27gs,154.78,NT$,Interested-party,,,https://finance.technews.tw/2026/10/19/avc-target-price/,,高盛 FY2027 EPS（2026-10-19）,—,source
+b_eps27kgi,160.03,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf,,凱基 FY2027 EPS（2026-08-12）,—,source
+b_eps27bofa,143.99,NT$,Interested-party,,,https://wantrich.chinatimes.com/news/20260813900226-420101：美銀 2026 104.95、2027 143.99、2028 178.74,,美銀 FY2027 EPS（2026-08-13 前後）,—,source
+b_eps27dw,139.53,NT$,Interested-party,,,https://wantrich.chinatimes.com/news/20260813900226-420101：大和 2026 102.99、2027 139.53、2028 183.06,,大和 FY2027 EPS（2026-08-13 前後）,—,source
+b_eps27citi,153.21,NT$,Interested-party,,,時報 2026-08-13（網址見 Sources）：花旗 2027 153.21、2028 185.53,,花旗 FY2027 EPS（2026-08-13 前後）,花旗 2026-09-19 再上修 2027 獲利 13%（經濟日報；絕對值未找到）,
+b_eps28gs,195.18,NT$,Interested-party,,,https://finance.technews.tw/2026/10/19/avc-target-price/,,高盛 FY2028 EPS（2026-10-19）,—,source
+b_gm27,0.349,%,Interested-party,,,經濟日報 2026-09-19（花旗）,,花旗 FY2027 毛利率（2026-09-19）,高盛 33.4%、凱基 33.8%,
+b_lc27,0.5,%,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/asia-vital-components-3017-tt20260812en.pdf,,凱基：2027 年液冷 ÷ 營收（超過）,大和：2027 液冷滲透率超過 50%,source
+px,2205,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,"v0.3.7 為 2026-11-13 收盤 3,040；v0.3.6 為 2026-11-05 收盤 2,565；v0.3.3 為 2026-11-04 收盤 2,820（Yahoo Finance 日線收盤）；v0.3.2 為 2026-10-22 收盤 3,145（HiStock、鉅亨）",
+pe_ttm,41.92,x,Interested-party,,,HiStock（10-22）,,近 12 月 P/E（10-22）,財報狗 41.98,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 改為 0.5：DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,Sens 頁 0.4／0.8,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A（樂觀）：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂，FY2032 達到,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B（基準）：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C（保守）：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+nim10_f,0.8,x,Assumed,,,十年（2016–2025）平均淨利率：未找到（免費資料商只到近五年）；依工作單以最後一年 × 0.8 替代,,十年平均淨利率的替代：最後一年（FY2029）淨利率 ×（本值）,淨利率收斂目標：A＝FY2029、B＝FY2029 與替代值的中點、C＝替代值（PL 延伸表）,
+beta_u,=0.67*1.30+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223），對台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201,,產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v+mi_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v ＋ 非控制權益 mi_v),,市值負債權益比 D/E（重新加槓桿用）,第三輪修正（fixes_round3 第 12 項）：合併 EV 含子公司 100%，E＝母公司市值＋非控制權益（富世達市值）；與 WACC 權重同一口徑；Sens β 案例用,

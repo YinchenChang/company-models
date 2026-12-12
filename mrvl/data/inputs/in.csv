@@ -1,0 +1,74 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+core_trn,=pa_trn-gb_trn_26*hbm_A_26/1000,US$K,Derived,4.5,8.0,pa_trn − 110 GB × CY2026 HBM 單價,,Trainium 每顆核心售價（不含 HBM）＝ 每顆 − CY2026 HBM 金額,低／高 Assumed；Broadcom 模型無 Trainium 規格,
+pfc,1.0,x,Assumed,0.8,1.2,無：新世代核心單價變化未揭露,,CY2027 起 XPU 核心售價係數（Sens 用；基準 1）,Sens 用 ±20%,
+uk,1.0,x,Assumed,0.8,1.2,無,,Marvell XPU 顆數係數（Sens 用；CY2027 起）,±20%,
+coh27,0.9,US$B,Assumed,0.6,1.2,公司：1.6T ZR／ZR+ 相干 DCI 模組（Q2 FY27 法說，二手）；LightCounting：2025 年相干 DSP +16%,,相干 DSP／DCI 與前端光學（非 AI 後端）FY2027,金額未揭露：未找到,
+g_coh,0.15,%,Assumed,0.05,0.25,無,,相干 DSP／DCI 年增（FY2028 起）,—,
+of,1.0,x,Assumed,0.8,1.2,無,,Marvell 光互連係數（Sens 用；FY2028 起）,±20%,
+cus26,1.5,US$B,Interested-party,,,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：「從零成長到 FY2026 的 $1.5B」；年增一倍,,客製（XPU＋XPU attach）營收 FY2026,第二來源：未找到,source
+g_cus27,0.25,%,Interested-party,0.2,0.35,Q4 FY26、Q1 FY27 法說：「超過 20%，偏高」；Q2 FY27：下半年顯著加速（二手）,,客製營收年增 FY2027,共識無拆分：未找到,
+att26,0.2,US$B,Interested-party,0.15,0.3,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：「去年約數億美元，今年倍增」,,XPU attach（客製 NIC、CXL 等）FY2026,—,source
+att27,0.4,US$B,Interested-party,0.3,0.5,同上,,XPU attach FY2027（倍增）,—,
+att28,1.0,US$B,Interested-party,0.6,1.4,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：「明年大概是十億美元級的業務」；FY2028 超過 10 個 attach 案放量,,XPU attach FY2028,—,source
+g_att,0.5,%,Assumed,0.3,0.8,投資人日：FY2031 客製約 $30B，XPU 與 attach 大致各半（二手）,,XPU attach 年增（FY2029 起）,—,
+sw26,0.3,US$B,Interested-party,,,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：超過 $300M,,資料中心交換器（Teralynx）FY2026,Futurum（Q1 FY27）：FY2026 約 $300M 隱含,source
+sw27,0.65,US$B,Interested-party,0.6,0.75,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：超過 $600M；Q2 FY27：今年倍增以上,,資料中心交換器 FY2027,Zacks（二手）同,source
+g_sw28,0.8,%,Interested-party,0.4,1.2,Q2 FY27 法說：朝 $1B 年化營收（二手）,,交換器年增 FY2028,—,
+g_sw,0.4,%,Assumed,0.2,0.6,UALink、scale-up 交換器開發中,,交換器年增 FY2029 起,—,
+aec26,0.2,US$B,Interested-party,0.15,0.25,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：「大概 $200M 範圍」,,AEC 與 retimer FY2026,—,source
+aec27,0.45,US$B,Interested-party,0.4,0.55,同上：「FY2027 倍增以上」,,AEC 與 retimer FY2027（倍增以上）,—,
+g_aec,0.5,%,Assumed,0.2,0.8,無,,AEC 與 retimer 年增 FY2028 起,—,
+sto26,0.65,US$B,Assumed,0.5,0.8,無：公司不揭露；Dolphin Research：資料中心含客製、光互連、SSD 控制器（二手）,,儲存控制器與其他資料中心 FY2026,第二來源：未找到,
+g_sto,0.05,%,Assumed,-0.05,0.15,無,,儲存與其他年增,—,
+q3_rev,3.15,US$B,Interested-party,,,"https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results：$3,150M ± 5%",,Q3 FY27 營收指引,Zacks、Futurum（二手）同值,source
+q3_cog,-0.135,%,Interested-party,-0.15,-0.11,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：季減與年減皆為「十幾個百分點低至中段」,,Q3 FY27 通訊與其他年增（指引說法）,—,source
+q3_gm,0.58,%,Interested-party,0.575,0.585,https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results：57.5%–58.5%,,Q3 FY27 non-GAAP 毛利率指引中點,—,source
+q3_opx,0.655,US$B,Interested-party,,,https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results：約 $655M,,Q3 FY27 non-GAAP 營業費用指引,—,source
+q3_oth,0.036,US$B,Interested-party,0.03,0.045,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：約 $36M,,Q3 FY27 non-GAAP 利息與其他淨損,Q1 0.040、Q2 0.030（公司）,source
+q3_tx,0.11,%,Interested-party,,,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：11%,,Q3 FY27 non-GAAP 稅率,Q1、Q2 11.0%（公司）,source
+q3_sh,0.921,十億股,Interested-party,,,https://investor.marvell.com/news-events/press-releases/detail/1031/marvell-technology-inc-reports-second-quarter-of-fiscal-year-2027-financial-results：921M,,Q3 FY27 稀釋股數指引,—,source
+co_rev27,12.0,US$B,Interested-party,11.8,12.2,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：約 $12B（年增約 45%）,,公司 FY2027 全年營收展望,投資人日（Benzinga，二手）：仍約 $12B；共識 12.07 只放 Recon,source
+co_dcg27,0.6,%,Interested-party,0.55,0.65,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：約 60%（原約 50%）,,公司 FY2027 資料中心營收年增展望,Q3 資料中心季增 >20%、年增約 75%（同上）,source
+q4_gm,0.58,%,Interested-party,0.57,0.59,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：Q4 與 Q3 同區間,,Q4 FY27 non-GAAP 毛利率,—,source
+co_opx27,2.55,US$B,Interested-party,2.5,2.6,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：約 $2.55B（原 $2.45B）,,公司 FY2027 non-GAAP 營業費用,—,source
+q4_oth,0.036,US$B,Assumed,0.03,0.045,沿用 Q3 指引,,Q4 FY27 non-GAAP 利息與其他淨損,—,
+q4_tx,0.11,%,Assumed,0.1,0.12,沿用 Q3,,Q4 FY27 non-GAAP 稅率,—,
+q4_sh,0.925,十億股,Assumed,0.915,0.935,Q3 指引 0.921 ＋ 股票薪酬稀釋,,Q4 FY27 稀釋股數,—,
+phi,0.5,x,Interested-party,0.3,0.7,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：FY2028 營業費用成長約為營收成長的一半,,營業費用成長對營收成長的彈性,FY2027 錨點約 0.27（Q 頁）,source
+g_opx_min,0.05,%,Assumed,0.0,0.1,無,,營業費用年增下限,—,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+int_f,0.15,US$B,Derived,0.1,0.3,FY2026 0.151、FY2027 錨點約 0.14（Q 頁）；總債務 $4.96B（Q2 FY27 法說，二手）,,non-GAAP 利息與其他淨損（每年）,高端：產能預付約 $1B 以舉債支應（Assumed）,
+tx_f,0.13,%,Interested-party,0.11,0.15,Q2 FY27 法說（2026-08-27）轉述：singjupost 逐字稿、Zacks 摘要（二手）：FY2028 約 13%,,non-GAAP 稅率（FY2028 起）,FY2026 10%、FY2027 11%（公司）,source
+sh_g,0.005,%,Derived,-0.01,0.015,FY2026 0.870 → Q3 FY27 0.921（含 Celestial AI 併購發股，公司）,,稀釋股數年變動,低／高 Assumed；買回 Q2 $200M,
+g_co28,0.03,%,Interested-party,-0.05,0.08,Dolphin Research 轉述公司：FY2028 低個位數（二手）,,通訊與其他年增 FY2028,第二來源：未找到,
+g_co,0.03,%,Assumed,-0.05,0.08,企業網通、電信、消費、車用／工業；車用乙太網路已於 2025-08 售予 Infineon,,通訊與其他年增 FY2029 起,—,
+gm_opt,0.63,x,Assumed,0.58,0.68,無：公司不揭露產品別毛利率,,光互連毛利率,第二來源：未找到,
+gm_oth,0.6,x,Assumed,0.55,0.65,無,,交換器、AEC、儲存與其他資料中心毛利率,—,
+gm_att,0.55,x,Assumed,0.45,0.65,無,,XPU attach 毛利率,—,
+gm_co,0.58,x,Assumed,0.53,0.63,無：FY2026 全公司 59.5%（公司）,,通訊與其他毛利率,—,
+co_rev28,20.0,US$B,Interested-party,,,投資人日（2026-10-06）轉述：Futurum、Benzinga、Stocktwits（二手）：約 $20B（8 月為 $18B、3 月為 $15B）,,公司 FY2028 營收展望（投資人日）,Stocktwits：資料中心約 $18B,source
+co_dc28,18.0,US$B,Interested-party,,,Stocktwits 轉述投資人日（二手，單一來源）,,公司 FY2028 資料中心營收（投資人日）,—,
+co_cus29,12.0,US$B,Interested-party,,,投資人日（2026-10-06）轉述：Futurum、Benzinga、Stocktwits（二手）：超過 $12B（原超過 $10B）；為 FY2028 的三倍以上,,公司 FY2029 客製營收目標（下限）,—,source
+co_icg27,0.7,%,Interested-party,,,Q1 FY27 法說：超過 70%（Futurum，二手）,,公司 FY2027 光互連（interconnect）年增（下限）,Q4 FY26：超過 50%,
+co_eps28,5.0,US$,Interested-party,,,Q4 FY26 法說（2026-03-05）轉述：roic.ai 逐字稿（二手）：「遠高於 $5」（當時營收展望 $15B）,,公司 FY2028 non-GAAP EPS（3 月說法：下限）,投資人日 EPS：未找到,source
+co_gm31,0.575,%,Interested-party,0.56,0.59,投資人日（2026-10-06）轉述：Futurum、Benzinga、Stocktwits（二手）：56%–59%,,公司 FY2031 non-GAAP 毛利率目標（中點）,—,source
+cons_rev27,12.07,US$B,Interested-party,,,StockAnalysis（S&P Global，41 位分析師；2026-10-07 更新）,,共識 FY2027 營收,—,
+cons_eps27,4.22,US$,Interested-party,,,同上（區間 3.92–4.61）,,共識 FY2027 non-GAAP EPS,—,
+cons_rev28,19.71,US$B,Interested-party,,,同上（「明年」欄）,,共識 FY2028 營收,Benzinga：投資人日前共識 $18.2B,
+cons_eps28,7.33,US$,Interested-party,,,同上,,共識 FY2028 non-GAAP EPS,—,
+px,122.28,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）,,股價（2026-11-20 收盤）,v0.3.6 為 2026-11-13 收盤 156.76；v0.3.5 為 2026-11-05 收盤 133.55；v0.3.3 為 2026-11-04 收盤 159.8；v0.3.2 為 2026-10-23 收盤 228.51（StockAnalysis）；digrin.com MRVL 價格頁現價 228.51（2026-10-25 頁面，即 10-23 收盤）；Benzinga 報價 227.70（盤後）；10-06 投資人日後 $282，10-09～10-16 跌 17%（Trefis）,
+pe_ttm_gaap,77.4,x,Interested-party,,,Trefis 2026-10-19,,近 12 月 GAAP P/E（2026-10-16）,第二來源：未找到,
+eps_q3_26,0.76,US$,Verified,,,https://investor.marvell.com/news-events/press-releases/detail/999/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2026-financial-results,,Q3 FY26 non-GAAP EPS（近 12 月計算用）,—,source
+eps_q4_26,0.8,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1835632/000183563226000006/q426_8kx1312026ex-991.htm,,Q4 FY26 non-GAAP EPS（近 12 月計算用）,—,source
+tp_wA,0.3,x,Assumed,,,Andy 可改,,目標價情境權重 A,權重合計應為 1（Val 頁檢查）,
+tp_wB,0.5,x,Assumed,,,Andy 可改,,目標價情境權重 B,—,
+tp_wC,0.2,x,Assumed,,,Andy 可改,,目標價情境權重 C,—,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單 2026-10-25）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2031–FY2032 營收收斂路徑,
+tp_gd,0.02,pt,Assumed,,,工作單 2026-10-25：A＝tp_g＋2pt、C＝tp_g−2pt,,延伸期 A／C 情境長期成長相對 tp_g 的差（A＋、C−）,—,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
+nm10_k,0.8,x,Assumed,,,工作單：找不到十年平均用最後一年 × 0.8。本模型為 non-GAAP 口徑；同口徑十年淨利率：未找到,,延伸期 C 情境淨利率目標＝FY2030 淨利率 × 本係數（同口徑十年平均未找到）,參考：GAAP 十年平均 5.37%（valueinvesting.io FY2017–FY2026：0.92%、21.62%、−6.25%、58.70%、−9.34%、−9.44%、−2.76%、−16.95%、−15.35%、32.58%），含攤銷與一次性處分利益，口徑不同不採,
+cons_tp,341.44,US$,Interested-party,,,stockanalysis.com（46 位分析師平均，2026-10-25 頁面；現價為 10-23 收盤）,,市場共識目標價（賣方平均）,賣方有目標價誘因；只作對照，不進目標價,
+beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）無槓桿 β 中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884（Andy 2026-11-05 22:55）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Sens 低／高改為 β_u ∓ beta_du（v0.3.2）；取代 Damodaran 美國 Semiconductor 1.50（v0.3）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版 beta_u 低／高欄（中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+sbc_rev,=(0.6098/5.5077+0.5974/5.7673+0.5908/8.1946)/3,%,Derived,,,"股票薪酬 ÷ 營收：FY2024 609.8／5,507.7、FY2025 597.4／5,767.3、FY2026 590.8／8,194.6（SEC XBRL companyfacts（CIK 0001835632；2026-11-05 讀取）：ShareBasedCompensation）；三年平均 9.5%",,股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排除股票薪酬，標準版 DCF 視為費用）,"FY2027 上半年 533.8 ÷ 5,157.1＝10.4%（Celestial AI 併購後）；規格第 1 節：股票薪酬不加回（預設）",source

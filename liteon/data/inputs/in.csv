@@ -1,0 +1,47 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+x_np,0.1,%,Assumed,0.0,0.25,公司：液冷 120kW CDU、Sidecar 2Q26 起出貨（富果 2026-07-31 法說摘要）；凱基 2025-09：光寶 2026 年液冷營收目標約 5%（Interested-party）,,AI 相關營收中非電源部分（液冷 CDU、Sidecar、AI 光電等）占比,只影響份額（分子）與光寶＋台達電份額合計，不影響營收（非電源部分隨 AI 電源同比例成長，Assumed）,
+ai_25,0.21,%,Interested-party,0.2,0.23,https://uanalyze.com.tw/articles/1580848095：AI 相關營收超過 20%（公司，達標）,,2025 年 AI 相關營收 ÷ 營收,https://blog.fugle.tw/post/earnings-call-2301-2026-02-25：2025 年 AI 占比超過 20%；雲端與物聯網 45%、光電 17%、資訊與消費電子 38%,source;source2
+ai_26,0.31,%,Interested-party,0.3,0.35,https://blog.fugle.tw/post/earnings-call-2301-2026-07-31：AI 相關產品 2026 年超過 30%（公司）；BBU 約占雲端營收 20–25%,,2026 年 AI 相關營收 ÷ 營收,https://blog.fugle.tw/post/earnings-call-2301-2026-02-25：2026 年目標 30% 以上、長期 50% 以上,source;source2
+s25_cl,0.45,%,Interested-party,,,https://blog.fugle.tw/post/earnings-call-2301-2026-02-25：2025 年雲端與物聯網 45%、光電 17%、資訊與消費電子 38%（公司法說）,,2025 年雲端及物聯網 ÷ 營收,月營收新聞稿 2025-12：雲端及物聯網 46%、光電 14%、資訊及消費性電子 40%（單月，旺得富 2026-01-08）,source
+s25_op,0.17,%,Interested-party,,,同上,,2025 年光電 ÷ 營收,—,
+s25_ic,=1-s25_cl-s25_op,%,Derived,,,1 − 雲端及物聯網 − 光電（公司 38%）,,2025 年資訊及消費性電子 ÷ 營收,公司比例為四捨五入值，合計 100%,
+q2_cl,28.9,NT$B,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 雲端及物聯網營收,公司：2Q26 營收 527 億，雲端及物聯網占 55%（富果 2026-07-31）,source
+q2_op,8.0,NT$B,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 光電營收,—,source
+q2_ic,15.8,NT$B,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 資訊及消費性電子營收,三事業群合計 527 億＝合併營收 52.703（差 0）,source
+g1_cl,0.26,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 雲端及物聯網季增,1Q26＝2Q26 ÷（1＋季增）（Derived）,source
+g1_op,0.12,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 光電季增,同上,source
+g1_ic,0.18,%,Verified,,,Investing.com 2026-07-31（Lite-On Q2 2026 slides 摘要）：2Q26 Cloud and AIoT 289 億（55%，季增 26%）、Opto-electronics 80 億（季增 12%）、IT and Consumer Electronics 158 億（季增 18%）,,2Q26 資訊及消費性電子季增,同上；1Q26 三者合計 434.7 億 vs 公司 434.07 億（季增四捨五入，差額併入資訊及消費性電子）,source
+s2h_cl,0.55,%,Assumed,0.53,0.58,沿用 2Q26 55%；3Q26 各事業群營收：未找到（月營收新聞稿未取得）,,3Q、4Q26 雲端及物聯網 ÷ 營收,公司：雲端運算全年年增超過 70%（富果 2026-07-31）,
+s2h_op,0.152,%,Assumed,0.14,0.16,沿用 2Q26 15.2%（80 ÷ 527）,,3Q、4Q26 光電 ÷ 營收,—,
+d_ai,0.12,pt,Assumed,0.08,0.16,https://uanalyze.com.tw/articles/3402052563：2Q26 雲端與物聯網營收 288.9 億、營業利益 69 億（營益率約 24%）vs 公司 15.6%；其他部門合計約 5–6%（Derived）,,AI 相關毛利率高於其他營收的幅度,部門別毛利率未揭露：未找到；毛利率 FY2025 22.9% → 2Q26 27.2%（AI 占比上升）,source
+ytd9,153.559,NT$B,Verified,,,"https://finance.technews.tw/2026/10/08/ltc-2301-202609-financial-report/：9 月 188.48 億元、前 9 月 1,535.59 億元（年增 26.1%）",,2026 年 1–9 月營收（月營收累計，實績）,"https://www.nstock.tw/2301?status=2：9 月 188.48 億、前 9 月 1,535.59 億（同值）",source;source2
+q3_rev,=ytd9-(43.407+52.703),NT$B,Derived,,,1H26 營收 961.1 億（優分析 2026-07-31）,,3Q26 營收（＝1–9 月累計 − 1H26）,7、8 月個別營收：未找到,
+q4g,0.03,%,Assumed,-0.03,0.08,公司：下半年「非常樂觀」；800V HVDC 電源櫃 11 月小量（富果 2026-07-31）,,4Q26 營收季增,"9 月月減 3.8%（technews）；資訊與消費電子下半年與上半年持平；共識 FY2026 營收 2,198 億（MarketScreener，只作 Recon）",
+q_gm,0.26,%,Assumed,0.25,0.275,1Q26 21.7%、2Q26 27.2%、1H26 24.7%（stockanalysis、優分析）,,3Q、4Q26 毛利率,公司 2026 年毛利率目標約 25%（富果 2026-07-31，Interested-party）,
+q_opx,0.118,%,Assumed,0.112,0.125,1Q26 12.2%、2Q26 11.7%（毛利 − 營業利益；Q 頁）,,3Q、4Q26 營業費用 ÷ 營收,FY2025 12.8%；研發約占營收 5–5.5%（富果 2026-07-31）,
+q_nop,0.9,NT$B,Assumed,0.5,1.2,1H26 稅前 − 營業利益＝約 20.4 億（stockanalysis 稅前淨利率推算）,,3Q、4Q26 營業外淨額（每季）,FY2025 約 29.7 億（同上）,
+q_nir,=10.891/14.341,%,Derived,0.73,0.78,1H26：淨利 108.91 ÷ 稅前約 143.41 億（stockanalysis 季度淨利、稅前淨利率推算）,,淨利 ÷ 稅前（1H26 實績；3Q、4Q26 沿用）,FY2025：151.16 ÷ 197.1＝0.767（同上）,
+q_sh,=10.891/4.80,十億股,Derived,,,1H26 淨利 108.91 億 ÷ EPS 4.80（優分析 2026-07-31）,,股數（十億股；EPS 換算）,stockanalysis 流通股數 22.7 億股（2026-10-22）,
+phi,0.7,x,Assumed,0.5,1.0,FY2026 錨點實測約 0.65（Q 頁 B26）,,營業費用成長對營收成長的彈性,FY2025：營業費用 +17% ÷ 營收 +21%（stockanalysis 推算）,
+opx_adj,0.0,pt,Assumed,-0.01,0.01,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±1 個百分點,
+nop_f,3.5,NT$B,Assumed,2.0,5.0,FY2025 約 29.7 億、1H26 約 20.4 億（stockanalysis 推算）,,營業外淨額（每年）,含利息收入、投資收益；Denselight 權益法損益未另計,
+nir_f,0.76,%,Derived,0.73,0.78,同 q_nir（1H26 0.759；FY2025 0.767）,,淨利 ÷ 稅前（FY2027 起）,—,
+sh_g,0.0,%,Assumed,0.0,0.005,FY2025 推導 22.8 億股 → 1H26 22.7 億股（淨利 ÷ EPS）,,股數年變動,—,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+px,175.5,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.4.6 為 2026-11-13 收盤 231.5；v0.4.5 為 2026-11-05 收盤 211.5；v0.4.3 為 2026-11-04 收盤 226（Yahoo Finance 日線收盤）；v0.4.2 為 2026-10-22 收盤 255.5（stockanalysis、nstock）,
+pe_ttm,30.09,x,Interested-party,,,https://stockanalysis.com/quote/tpe/2301/,,近 12 月 P/E（stockanalysis，10-22）,近 12 月 EPS 8.49,source
+fpe,19.7,x,Interested-party,,,https://stockanalysis.com/quote/tpe/2301/,,前瞻 P/E（stockanalysis，10-22）,口徑：頁面未明示（約未來 12 月）,source
+cons_feps,=255.5/fpe,NT$,Derived,,,stockanalysis 前瞻 P/E 19.70 與當日價格 255.5（2026-10-22）,,共識前瞻 12 月 EPS（2026-10-22 價格 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到；第三輪修正：現價改 11-04 後，前瞻 EPS 固定用報價當日價格（原 px ÷ fpe 會隨現價變動）,
+cons_tp,314.25,NT$,Interested-party,,,https://stockanalysis.com/quote/tpe/2301/：12 位分析師（S&P Global）平均 314.25（頁面時間 2026-10-22）,,市場共識目標價（賣方平均）,https://stockanalysis.com/quote/tpe/2301/forecast/：2026-09-23 頁面平均 302.67、中位數 292.50、區間 176–400,source;source2
+nim_avg,"=AVERAGE(0.041,0.0123,0.0385,0.0529,0.0626,0.0845,0.0818,0.0984,0.0872,0.091)",%,Interested-party,,,https://stock.wearn.com/financial.asp?kind=2301：稅後淨利率 2016–2025：4.10%、1.23%、3.85%、5.29%、6.26%、8.45%、8.18%、9.84%、8.72%、9.10%（資料商）,,十年平均淨利率（2016–2025）,單一來源；2017 年 1.23% 含一次性損失（商譽減損）,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+fade_mC,=nim_avg,%,Derived,,,In 頁 nim_avg（wearn 2016–2025）,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率 nim_avg）,—,
+beta_u,=0.67*1.30+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223），對台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201,,產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；Sens β 案例用,

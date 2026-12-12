@@ -259,6 +259,8 @@ TP_KEYS += ["tp_g", "tp_w_dcf", "fade_gA", "fade_gB", "fade_gC", "fade_mA", "fad
 URLNAME = {PR2Q: "公司 2Q26 新聞稿（SEC 8-K）", PR4Q: "公司 4Q25 新聞稿（SEC 8-K）", K10: "公司 FY2025 10-K", IDAY: "公司投資人日簡報（SEC 8-K）",
            FOOL4Q: "4Q25 法說逐字稿（Motley Fool）", FOOL1Q: "1Q26 法說逐字稿（Motley Fool）", MB2Q: "2Q26 法說摘要（MarketBeat）", SA: "stockanalysis.com"}
 r = 4; INROW = {}
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue
