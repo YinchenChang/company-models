@@ -1,0 +1,73 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+a25_rev,307.912,¥B,Verified,,,"公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL）https://www2.jpx.co.jp/disc/62680/081220260212556894_tse-acedifsm-62680-20260212362680-ixbrl.htm：売上収益 307,912 百萬日圓（+9.8%）",,合併營收 FY2025,"FY2024 重編（持續營業）280,458",source
+a25_op,20.726,¥B,Verified,,,"公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL）https://www2.jpx.co.jp/disc/62680/081220260212556894_tse-acedifsm-62680-20260212362680-ixbrl.htm：20,726（+60.3%）",,營業利益 FY2025,"FY2024 12,933",source
+a25_ni,15.695,¥B,Verified,,,"公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL）https://www2.jpx.co.jp/disc/62680/081220260212556894_tse-acedifsm-62680-20260212362680-ixbrl.htm：15,695；基本 EPS 131.56",,歸屬母公司淨利 FY2025（含停業單位）,2026-09-30 公司公告過年度訂正（持分法 TMT マシナリー），未取得訂正後 FY2025 淨利；本列為原公告值,source
+a25_cmp,79.3,¥B,Verified,,,公司 2026年12月期 第1四半期 決算説明会資料（2026-04-30）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q1.pdf：10 年圖表 2025/12 通期実績 793 億、營業利益 54 億,,コンポーネントソリューション（CMP）營收 FY2025,億日圓取整（決算短信分部注記原文未取得）,source
+a25_trs,100.5,¥B,Verified,,,"公司 2026年12月期 第1四半期 決算説明会資料（2026-04-30）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q1.pdf：1,005 億、營業利益 136 億",,トランスポートソリューション（TRS）營收 FY2025,同上,source
+a25_acb,110.7,¥B,Verified,,,"公司 2026年12月期 第1四半期 決算説明会資料（2026-04-30）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q1.pdf：1,107 億、營業利益 91 億",,アクセシビリティソリューション（ACB）營收 FY2025,同上,source
+a25_mfr,17.4,¥B,Verified,,,公司 2026年12月期 第1四半期 決算説明会資料（2026-04-30）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q1.pdf：174 億、營業利益 22 億,,その他（マニュファクチャリングソリューション，MFR）營收 FY2025,同上,source
+g26_rev,344.0,¥B,Interested-party,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：344,000（+11.7%），第 3 季維持",,公司指引：FY2026 營收,"5 月原指引 327,000（公司 2025年12月期 決算短信サマリー（2026-02-12；JPX iXBRL）https://www2.jpx.co.jp/disc/62680/081220260212556894_tse-acedifsm-62680-20260212362680-ixbrl.htm）。9M 實績 250.813 → Q4 隱含 93.2（Derived）",source;source2
+g26_op,32.6,¥B,Interested-party,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：32,600（+55.6%）",,公司指引：FY2026 營業利益,9M 實績 23.352 → Q4 隱含 9.2（Derived）,source
+g26_ni,24.1,¥B,Interested-party,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：24,100；EPS 206.20；稅前 36,300",,公司指引：FY2026 歸屬母公司淨利,含停業單位（9M 停業單位利益 1.359，含 70% 股權轉讓的換算差額）,source
+g26_eps,206.2,¥,Interested-party,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：206.20,,公司指引：FY2026 基本 EPS,,source
+g26_prg,94.6,¥B,Interested-party,,,公司 セグメント別参考データ（2026-07-31 修正）https://www.nabtesco.com/cms/wp-content/uploads/Referencial_data_for_sales_as_of_20260731.pdf：精密減速機 946 億（4/30 版 882 億）；上半實績 451 億,,公司指引：FY2026 精密減速機營收,公司 2026年12月期 第3四半期 決算説明会資料（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3.pdf：9M 精密減速機營收約 692 億（+122 億）→ Q4 隱含約 254 億（Derived）,source;source2
+g26_cmpo,0.7,¥B,Interested-party,,,公司 セグメント別参考データ（2026-07-31 修正）https://www.nabtesco.com/cms/wp-content/uploads/Referencial_data_for_sales_as_of_20260731.pdf：CMP その他 7 億（CMP 合計 953 億）,,公司指引：FY2026 CMP 其他（非精密減速機）營收,,source
+g26_cmpop,9.7,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：CMP 營業利益 97 億（10.2%）；4/30 版 70 億,,公司指引：FY2026 CMP 營業利益,公司 2026年12月期 第3四半期 決算説明会資料（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3.pdf：9M 實績 74 億（進度 77%）,source;source2
+g26_trs,112.7,¥B,Interested-party,,,"公司 セグメント別参考データ（2026-07-31 修正）https://www.nabtesco.com/cms/wp-content/uploads/Referencial_data_for_sales_as_of_20260731.pdf：1,127 億（鐵道 282、商用車 135、航空 304、船舶 312、其他 94）",,公司指引：FY2026 TRS 營收,,source
+g26_trsop,19.4,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：194 億（17.2%）,,公司指引：FY2026 TRS 營業利益,,source
+g26_acb,117.1,¥B,Interested-party,,,"公司 セグメント別参考データ（2026-07-31 修正）https://www.nabtesco.com/cms/wp-content/uploads/Referencial_data_for_sales_as_of_20260731.pdf：自動門 1,171 億",,公司指引：FY2026 ACB 營收,,source
+g26_acbop,10.7,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：107 億（9.1%）,,公司指引：FY2026 ACB 營業利益,,source
+g26_mfr,18.9,¥B,Interested-party,,,公司 セグメント別参考データ（2026-07-31 修正）https://www.nabtesco.com/cms/wp-content/uploads/Referencial_data_for_sales_as_of_20260731.pdf：189 億（包裝機 186）,,公司指引：FY2026 MFR（その他）營收,,source
+g26_mfrop,2.6,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：26 億（13.8%）；9M 實績 11.65 億（Q4 須 14 億，包裝機 Q4 集中）,,公司指引：FY2026 MFR 營業利益,,source
+corp_26,=g26_op-(g26_cmpop+g26_trsop+g26_acbop+g26_mfrop),¥B,Derived,,,＝公司指引營業利益 − 四分部指引營業利益（約 −9.8；簡報約 −98 億）,,FY2026 全社費用與消去（營業利益）,FY2027 起隨合併營收等比例,
+nonop_26,=36.3-g26_op,¥B,Derived,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：指引稅前 36,300 − 營業利益 32,600",,FY2026 營業外（稅前 − 營業利益；持分法、金融損益）,9M 實績 24.763 − 23.352 ＝ 1.411,source
+sh_26,=g26_ni/g26_eps*1000,百萬股,Derived,,,"＝24,100 百萬 ÷ 206.20 ＝ 116.9 百萬股",,FY2026 平均股數（指引 EPS 隱含）,9M 期中平均 116.922（公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf）,source2
+cx_26,13.0,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：FY2026 設備投資計畫 130 億（7/31 版；上半實績 42 億）,,公司計畫：FY2026 資本支出,FY2027 起用 fc_cx,source
+g_anc,0.0,%,Assumed,-0.02,0.02,基準＝公司指引（9M 已實績，偏離只來自 Q4）,,FY2026 實績相對公司指引（營收、營業利益同比例）,低／高 ±2%：Q4 隱含營收 93.2 vs Q3 單季 83.4，季節性高（MFR 包裝機、ACB 年末）,
+r_rob,0.7,%,Assumed,0.6,0.8,未取得：公司不揭露用途別金額（簡報只有定性：產業機器人、工具機、半導體設備、一般產業）,,精密減速機營收中「工業機器人用」比例（FY2026）,區間 60–80%：傳統 6 軸機器人底座與大臂用 RV（線 2a 第 3 節物理層註記）,
+pai_0,0.2,¥B,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会 Q&A https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_QA_for_FY2026_Q2.pdf：RV mini 下期出貨規模「2 億円弱」，先用於 6 軸機器人腕部，次為協作與工具機,,RV mini 等新品營收 FY2026,已含在 g26_prg 內（本模型自 g26_prg 扣出再分機器人／非機器人）,source
+mm_cmp,0.29,x,Derived,0.22,0.35,9M：(7.425 − 3.895) ÷ (69.780 − 57.519) ＝ 28.8%（公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf）,,CMP 邊際營業利益率（ΔCMP 營業利益 ÷ ΔCMP 營收）,上半：(4.841 − 1.856) ÷ (45.521 − 36.821) ＝ 34.3%；低 22%（Assumed：含價格轉嫁 5 億的一次性）,source
+m_trs,=g26_trsop/g26_trs,%,Derived,0.15,0.19,"＝194 ÷ 1,127 ＝ 17.2%",,TRS 營業利益率（FY2026 指引，全期持平）,9M 實績 18.0%；FY2025 13.5%（含鐵道關係會社整理損失）；低／高 Assumed,
+m_acb,=g26_acbop/g26_acb,%,Derived,0.075,0.105,"＝107 ÷ 1,171 ＝ 9.1%",,ACB 營業利益率（FY2026 指引，全期持平）,9M 實績 8.3%；FY2025 8.2%,
+m_mfr,=g26_mfrop/g26_mfr,%,Derived,0.09,0.15,＝26 ÷ 189 ＝ 13.8%,,MFR 營業利益率（FY2026 指引，全期持平）,9M 實績 8.8%；FY2025 12.6%,
+nonop,2.5,¥B,Assumed,1.5,3.5,9M 實績 1.411、FY2026 指引隱含 3.7（含一次性）,,營業外（持分法 TMT マシナリー 33%、コムテスコ 30%＋金融）FY2027 起,持分法投資帳面 33.971（2026-09-30）,
+tax_w,0.3,%,Analogy,0.28,0.32,日本法定實效稅率約 30.6%（類比：法定稅率，未含海外子公司稅率差）,,有效稅率,FY2026 指引隱含（36.3 − 24.1 − 少數）÷ 36.3 約 31%（Derived，含停業單位）,
+nci_r,0.05,%,Derived,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：9M 稅後 17.820、歸屬母公司 16.956 → 4.8%,,少數股東損益 ÷ 稅後淨利,停業單位為主的 9M 外，取整 5%,source
+pay_r,0.4,%,Interested-party,,,公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：FY2026 配息率 39.8%（DOE 3.5% 目標）,,FY2027 起配息率（股利 ÷ 歸屬母公司淨利）,只用於收支關卡；不進 DCF,source
+dps_26,82,¥,Interested-party,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：年間 82（中間 41 實績＋期末 41 予想）,,FY2026 每股股利,,source
+px,3105,¥,Verified,,,"Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）：6268.T 2026-11-20 收盤 3,105",,股價（2026-11-20 收盤）,"未還原股利。第 3 季決算（2026-11-13 盤後）後連跌：11-16 收盤 3,574、11-19 3,376（同檔）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+px_prev,4149,¥,Verified,,,"トレーダーズ・ウェブ 6268 時系列 https://www.traders.co.jp/stocks/61_6268/historical：2026-11-13 終値 4,149；Yahoo Finance 日線（physical_ai/data/closes_20261109_20261120.csv） 同日 4,149",,對照：前版股價（2026-11-13 收盤；只作對照，不進模型）,v0.1 現價；同業 P/E、pe_self 換算的舊收盤口徑,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_out,=(118.064699-2.71163),百萬股,Derived,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：期末發行済株式数、自己株式数（Verified）,,"流通股數（2026-09-30；發行 118,064,699 − 自己株式 2,711,630）",RSU／選擇權：公司以 BBT（株式給付信託）方式，股份已在自己株式內；無選擇權揭露 → 不另加,source
+bb_rem,=15-8.5775835,¥B,Derived,0.0,,"EDINET 自己株券買付状況報告書（2026-10-15 提出；報告期間 2026-09）https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Z80C.pdf：截至 2026-09-30 累計 1,861,100 股、8,577,583,500 円；上限 150 億円或 400 萬股、期間 2026-08-03～11-30",,評價日前尚待執行的庫藏股買回金額,Assumed：剩餘額度以現價全數執行（低案＝不再買回）。已買回股份 2026-12-15 註銷,source
+sh_v,=sh_out-bb_rem/px*1000,百萬股,Derived,,,＝流通股數 − 尚待買回金額 ÷ 股價,,評價日股數,DCF 標準規格第 3 節,
+cash_v,85.115,¥B,Verified,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：85,115",,現金及約當現金（2026-09-30）,,source
+debt_v,43.323,¥B,Verified,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf,,"借款（2026-09-30；流動 43,297＋非流動 26）",,source
+lease_v,13.418,¥B,Verified,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf,,"租賃負債（2026-09-30；流動 3,514＋非流動 9,904）",,source
+inv_v,33.971,¥B,Verified,,,"公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf：33,971（2025 年底 24,976；增加主因コムテスコ 30% 轉為持分法）",,持分法投資（2026-09-30）,,source
+inv_k,1.0,x,Assumed,0.5,,基準按帳面全額；低案 50%（TMT 訂正事項、コムテスコ 剩餘 30% 處分價值不確定）,,持分法投資計入比例,,
+mi_v,12.049,¥B,Verified,,,公司 2026年12月期 第3四半期決算短信〔IFRS〕(連結)（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Summary_of_Consolidated_Financial_Statements_for_FY2026_Q3.pdf,,非支配股東權益（2026-09-30）,,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 AI半導體 東京精密 v0.3.6 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與東京精密 v0.3.6 同值）,,日本國家風險溢酬,,
+beta,"=MEDIAN(0.67*0.93+0.33,0.67*0.97+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com（資料商；讀取 2026-11-16）：Nabtesco 5 年 β 0.93；同業 8 家 5 年 β 中位數 0.97（Fanuc 0.98、安川 1.24、THK 0.76、哈默納科 0.96、SMC 0.83、Nidec 1.07、Knorr-Bremse 1.11、ASSA ABLOY 0.82）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt（短期銀行借款為主）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+fc_da,=16.5/344,%,Interested-party,0.042,0.055,"公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf：FY2026 計畫折舊 165 億 ÷ 營收 3,440 億",,折舊攤銷 ÷ 營收,FY2025 17.258 ÷ 307.912 ＝ 5.6%（含油壓，stockanalysis.com（資料商；讀取 2026-11-16））,source;source2
+fc_cx,0.05,%,Assumed,0.04,0.065,FY2026 計畫 130 億（3.8%，公司 2026年12月期 第2四半期 決算説明会資料（スクリプト付き，2026-08-05）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q2_script.pdf）；FY2025 13.201、FY2024 24.898（stockanalysis.com（資料商；讀取 2026-11-16），含油壓）,,資本支出 ÷ 營收,精密減速機產能 115 萬台／年、津 85%、常州 95%（公司 2026年12月期 第3四半期 決算説明会資料（2026-11-13）https://www.nabtesco.com/cms/wp-content/uploads/Results_Briefing_Material_for_FY2026_Q3.pdf）→ 量增超過約一成需擴產；基準 5% 高於折舊,source;source2
+fc_wc,0.3,%,Derived,0.2,0.35,（應收＋存貨 − 應付）÷ 營收：FY2025 (76.945＋52.838 − 45.161) ÷ 307.912 ＝ 27.5%；FY2024 (90.293＋53.387 − 51.178) ÷ 280.458 ＝ 33.0%（stockanalysis.com（資料商；讀取 2026-11-16））,,營運資金增加 ÷ 營收增量,取兩年平均約 30%,source
+dps_tgt,=dps_26,¥,Assumed,,,FY2026 期末 41（2027-03 支付）＋FY2027 中間（假設同 41）,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為分部本益比加總）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Nabtesco 對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pe_cmp,"=MEDIAN(pe_fanuc,pe_yask,pe_hds,pe_thk,pe_smc,pe_nidec)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）,,CMP 群組前瞻 P/E 中位數（6 家）,,
+pe_trs,"=MEDIAN(pe_kbx,pe_khi)",x,Derived,,,,,TRS 群組前瞻 P/E 中位數（2 家）,,
+pe_acb,"=MEDIAN(pe_assa,pe_doka)",x,Derived,,,,,ACB 群組前瞻 P/E 中位數（2 家）,,
+pe_all,"=MEDIAN(pe_fanuc,pe_yask,pe_hds,pe_thk,pe_smc,pe_nidec,pe_kbx,pe_khi,pe_assa,pe_doka)",x,Derived,,,,,全體同業前瞻 P/E 中位數（10 家；MFR、全社費用、營業外用）,,
+pe_self,=18.4*px/px_prev,x,Derived,,,資料商 2026-11-13 forward P/E 18.40（stockanalysis.com（資料商；讀取 2026-11-16），Interested-party）× 2026-11-20 收盤 ÷ 2026-11-13 收盤（px ÷ px_prev；分母 EPS 不變）,,Nabtesco 現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）,"隱含 NTM EPS ＝ 4,149 ÷ 18.40（不變）",source
+cons_tp,5300.91,¥,Interested-party,,,"stockanalysis.com（資料商；讀取 2026-11-16）：10 位分析師平均 5,300.91（2026-11-13 頁面）；評等 Hold",,賣方平均目標價（只作對照，不進模型）,,source
+cons_rev26,347.0,¥B,Interested-party,,,stockanalysis.com（資料商；讀取 2026-11-16） forecast 頁（2026-09-08）：平均 347.0（區間 344.7–350.0，8 位）,,共識 FY2026 營收（只作對照，不進模型）,財報前（第 3 季決算前），只作歷史對照,source

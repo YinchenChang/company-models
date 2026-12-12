@@ -1,0 +1,54 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+cap_26,6.0,百萬張／月,Derived,5.85,6.15,公司：2025 年 585 萬張／月；2026 Q1 中山 +30 萬、Q4 大園 +30 萬（富果 2026-03-12）；年底 615 萬（本土投顧 2026-10-01）,,平均月產能 2026,凱基 2026-07-29：585 萬張／月（公司簡介）,
+cap_27,7.76,百萬張／月,Derived,7.0,8.2,公司：2027 年新增 330 萬張（Q1 120 萬、Q3 120 萬、Q4 90 萬；台灣、中國、馬來西亞），年底 945 萬（富果 2026-03-12）,,平均月產能 2027,依開出月份加權：6.15＋1.2 × 10.5／12＋1.2 × 4.5／12＋0.9 × 1.5／12；崑山、中山各 60 萬已從 2026 Q4 延到 2027 Q1（設備交期），低值反映再延遲,
+cap_28,10.3,百萬張／月,Derived,9.5,10.8,"公司：2028 年 1,110 萬張／月（富果 2026-08-27）；945 → 1,110 線性",,平均月產能 2028,"本土投顧 2026-10-01：2028 年底 1,110 萬",
+cap_29,11.8,百萬張／月,Assumed,11.1,13.0,公司未揭露 2029 年計畫：未找到,,平均月產能 2029,低值＝2028 年底不再擴產,
+ai_25,0.5,%,Assumed,0.45,0.55,公司：2025 年基礎設施占 65–70%（凱基 2026-07-29）；4Q25 基礎設施中低軌衛星約 10%、其餘 AI 伺服器與交換器約 90%（含通用伺服器，富果 2026-03-12）,,2025 年 AI 相關營收（AI 伺服器＋交換器）÷ 營收,讀法：基礎設施 67.5% × AI 伺服器＋交換器 75%（2Q26 拆分比例）；只用於 FY2025 欄拆分,
+ai_26,0.585,%,Interested-party,0.525,0.64,公司：2Q26 基礎設施 75–80%，其中 AI 伺服器 55–60%、通用伺服器 15–20%、交換器 15–20%、低軌衛星 5–10%（凱基 2026-07-29）,,2026 年 AI 相關營收（AI 伺服器＋交換器）÷ 營收,公司：下半年基礎設施 80% 以上（富果 2026-08-27）；基準＝78% ×（57.5%＋17.5%）；交換器含非 AI 企業交換器（未拆）,
+inf25,0.675,%,Interested-party,0.65,0.7,富果 4Q25 法說摘要（2026-03-12）：基礎設施 65–70%、行動裝置 20–25%、車用工業及其他 5–10%（公司）,,2025 年基礎設施營收 ÷ 營收（4Q25 代理）,全年比例未揭露，以 4Q25 代理；基礎設施內低軌衛星約 10%、其餘為 AI 伺服器與交換器,
+mob25,0.225,%,Interested-party,0.2,0.25,同上,,2025 年行動裝置營收 ÷ 營收（4Q25 代理）,—,
+inf26,0.75,%,Interested-party,0.7,0.8,富果 2Q26 法說摘要（2026-08-27）：基礎設施占比自 3Q25 起逐季上升，2H26 達 80% 或更高（公司）,,2026 年基礎設施營收 ÷ 營收,全年＝4Q25 67.5% 與 2H26 80% 之間（Assumed）,
+mob26,0.18,%,Assumed,0.15,0.22,4Q25 20–25%，基礎設施升到 80% 後行動裝置占比下降,,2026 年行動裝置營收 ÷ 營收,車用工業及其他＝差額,
+d_ai,0.08,pt,Assumed,0.04,0.12,部門別毛利率未揭露：未找到；毛利率隨 M7 以上占比上升：2025 年 29.8% → 2Q26 33.9%（公司）,,AI 相關（高速材料）毛利率高於其他營收的幅度,2Q26 毛利率改善歸因高階產品組合與滿載（富果 2026-08-27）,
+q3_rev,=141.227-80.342,NT$B,Verified,,,"https://finance.technews.tw/2026/10/05/emc-2383-202609-financial-report/：9 月 215.32 億、前 9 月 1,412.27 億（年增 103.7%）",,3Q26 營收（月營收合計＝前 9 月 − 上半年）,上半年 803.42 億（uanalyze 2026-07-29）；8 月 201.46 億（財報狗）,source
+q4g,0.175,%,Interested-party,0.15,0.2,公司 3Q26 法說（富果 2026-10-29）：4Q26 營收季增 15%–20%（取中點）,,4Q26 營收季增,4Q 大園 +30 萬張；崑山、中山延到 2027 Q1（公司）,
+q3_gm,0.377,%,Verified,0.377,0.377,公司 3Q26 法說（富果 2026-10-29）：毛利 229.51 億、毛利率 37.7%；v0.4 前為指引 35%,,3Q26 毛利率,凱基 2026-07-29：3Q26 34.7%；本土投顧 35.08%,
+q4_gm,0.3875,%,Interested-party,0.38,0.395,公司 3Q26 法說：4Q26 毛利率 38%–39.5%（取中點）,,4Q26 毛利率,—,
+q_opx,0.065,%,Assumed,0.06,0.07,2Q26 6.9%（凱基：毛利 160.03 − 營業利益 127.34 億）、FY2025 9.6%（公司）,,4Q26 營業費用 ÷ 營收（3Q26 實績 7.0%）,營收成長快於費用,
+q_nop,0.1,NT$B,Assumed,-0.5,0.5,2Q26 0.05（含中國政府補助 1.35 億；凱基）,,3Q、4Q26 業外收益（每季）,1H26、FY2025 業外：未找到,
+q_nir,0.77,%,Derived,0.75,0.79,2Q26 98.73 ÷（127.34＋0.52）＝0.772（凱基）,,3Q、4Q26 歸屬母公司淨利 ÷ 稅前,FY2025 淨利 ÷ 營業利益 146.49 ÷ 191.08＝0.767（stockanalysis）,
+q_sh,0.358321,十億股,Verified,,,"台光電 115 年第三季合併財務報告（安侯建業 2026-10-28 核閱；公開資訊觀測站）附註六(十五)：已發行 358,321 千股（無庫藏股、預收股本與換股權利證書；無員工認股權與可轉債流通）；3Q26 稀釋加權 358,524 千股（只多員工酬勞 203 千股，差 0.06%）",,股數（十億股；2026-09-30 已發行股數）,v0.5.6 以前為 1H26 淨利 152.13 億 ÷ EPS 42.46＝358.3 百萬股（uanalyze）,source
+phi,0.6,x,Derived,0.45,1.0,FY2026 錨點實測約 0.47（Q 頁 B26）,,營業費用成長對營收成長的彈性,FY2025：營業費用 +55% ÷ 營收 +46%＝1.2（擴產期，stockanalysis）,
+opx_adj,0.0,pt,Assumed,-0.01,0.01,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±1 個百分點（台光電營業費用率約 7%）,
+nop_f,0.5,NT$B,Assumed,-1.0,2.0,2Q26 0.05（凱基）,,業外收益（每年）,—,
+nir_f,0.77,%,Derived,0.75,0.79,同 q_nir,,歸屬母公司淨利 ÷ 稅前,—,
+sh_g,0.0,%,Assumed,0.0,0.005,1H26 358.3 百萬股；FY2025 推導 351.5（淨利 ÷ EPS，加權）,,股數年變動,—,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+b_rev26k,191.123,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,凱基 FY2026 營收（2026-07-29）,—,source
+b_eps26k,108.84,NT$,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,凱基 FY2026 EPS（2026-07-29）,—,source
+b_eps26c,98.72,NT$,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,市場共識 FY2026 EPS（凱基報告所列，2026-07-29）,共識來源（Bloomberg 或其他）未載明,source
+b_eps26l,120.77,NT$,Interested-party,,,https://www.mirrormedia.mg/external/setn_1915172（三立轉載，未具名本土投顧）,,本土投顧 FY2026 EPS（2026-10-01）,3Q26 EPS 估 36.85,source
+b_rev27k,306.405,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,凱基 FY2027 營收,—,source
+b_rev27l,353.014,NT$B,Interested-party,,,https://www.mirrormedia.mg/external/setn_1915172,,本土投顧 FY2027 營收,—,source
+b_eps27k,190.64,NT$,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,凱基 FY2027 EPS（2026-07-29）,"目標價 7,625＝40 倍 2027 EPS",source
+b_eps27c,193.33,NT$,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/emc-2383-tt20260729en.pdf,,市場共識 FY2027 EPS（凱基報告所列，2026-07-29）,—,source
+b_eps27l,204.85,NT$,Interested-party,,,https://www.mirrormedia.mg/external/setn_1915172,,本土投顧 FY2027 EPS（2026-10-01）,"目標價 6,145＝30 倍 2027 EPS",source
+ms_rev28,=94.261*1.76^3,NT$B,Derived,,,https://www.itiger.com/news/1142209073（Deep News 轉述，Interested-party）,,Morgan Stanley 隱含 FY2028 營收（2025–28 年複合成長 76%）,以 FY2025 實績 942.61 億推算,source
+ms_eps28,=8400/20,NT$,Derived,,,https://www.itiger.com/news/1142209073,,"Morgan Stanley 隱含 FY2028 EPS（目標價 8,400 ÷ 20 倍 2028 EPS）",淨利 2025–28 年複合成長 117%（同上）,source
+hs_sh25,0.386,%,Interested-party,,,https://uanalyze.com.tw/articles/9219952430（公司轉述 Prismark）,,Prismark：台光電高速材料市占 2025,無鹵高速 2024 年 40.1%（富果 2026-03-12）,source
+hs_sh25c,0.5,%,Interested-party,,,https://blog.fugle.tw/post/earnings-call-2383-2026-03-12（「超過 50%」）,,公司自估：高速材料市占 2025,利基市場（HDI、高速、AI 伺服器、交換器、低軌衛星）多數超過 50%（富果 2026-08-27）,source
+ms_rk_gb,6695,US$,Interested-party,,,https://www.itiger.com/news/1142209073,,Morgan Stanley：每架 CCL 金額 GB300,"VR200 18,750、VR300 35,601",source
+ms_rk_vr,18750,US$,Interested-party,,,https://www.itiger.com/news/1142209073,,Morgan Stanley：每架 CCL 金額 VR200,—,source
+sht_gb,164,張,Interested-party,,,https://finance.sina.cn/2026-09-28/detail-initkarh2920455.d.html（源達證券測算）,,每架 CCL 張數 GB200／GB300,Hopper 約 212 張,source
+sht_vr,578,張,Interested-party,,,https://finance.sina.cn/2026-09-28/detail-initkarh2920455.d.html,,每架 CCL 張數 VR200,—,source
+px,4675,NT$,Interested-party,,,"cnyes、histock（markets/invest_map/data/prices.csv）：4,675；v0.3.1 為 10-22 收盤 5,070",,股價（2026-10-30 收盤）,"財報狗：10-22 收盤 5,070；10-23 收盤：未找到",
+pe_ttm,79.28,x,Interested-party,,,Yahoo 股市、財報狗（近四季 EPS 63.95）,,近 12 月 P/E（10-22）,HiStock 10 月 79.28,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂基準（情境 B 的 FY2032 營收年增；v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 改為 0.5：DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,Sens 頁 0.4／0.8,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A（順利）：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂，FY2032 達到,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B（平平）：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C（不如預期）：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+nim10_f,0.8,x,Assumed,,,十年（2016–2025）平均淨利率：未找到（免費資料商只到近五年）；依工作單以最後一年 × 0.8 替代,,十年平均淨利率的替代：最後一年（FY2029）淨利率 ×（本值）,淨利率收斂目標：A＝FY2029、B＝FY2029 與替代值的中點、C＝替代值（PL 延伸表）,
+beta_u,1.683,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW PCB／載板／CCL 同業 10 家（3037 8046 3189 2383 6274 2368 2313 3044 4958 6213），對 台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 2.02；Blume 調整 0.67 × 2.02＋0.33＝1.683,,產業無槓桿 β：自算 TW PCB／載板／CCL 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。v0.5.1 起 Sens 低／高＝β_u ∓ beta_du（取代中位數 × 0.8 再 Blume／Blume 前中位數）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

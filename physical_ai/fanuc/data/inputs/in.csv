@@ -1,0 +1,40 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,5047,¥,Verified,,,"Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）：5,047",,現價（2026-11-20 收盤）,,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）,,現價日,,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,"＝EDATE(px_date,12)（原則第 10 節第 26 條）",,目標價時點（px_date＋12 個月）,,
+val_date,"=DATE(2026,9,30)",日期,Verified,,,Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf：中間期末 2026-09-30,,評價日（資產負債表日）,,source
+sh_v,=h_shout_h1,十億股,Derived,,,＝Hist 頁期末流通股數 924.91 百萬股（2026-09-30）,,評價日股數（期末流通股數）,,
+payout,0.6,%,Interested-party,,,Fanuc 2026年3月期 決算短信〔日本基準〕（連結）（2026-04）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202603.pdf：配當性向 60%（FY2024、FY2025 實績皆 60.0%）,,配當性向（公司方針）,,source
+div_int,72.54,¥/股,Verified,,,Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf：2027年3月期 第2四半期末 72.54 円（期末予想未定）,,FY2026 中間配當（已決議，2026-09-30 基準、評價日後支付）,,source
+h2_fa,0.25,%,Assumed,0.1,0.4,"上半 FA 訂單 202.4 對營收 119.9（訂單÷營收 1.69，Q 頁）；7–9 月 FA 訂單 1,122 億、2.3 倍，AI、資料中心、半導體、人形零件加工需求（日刊工業新聞／ニュースイッチ（2026-10-27）https://newswitch.jp/p/50631）",,FA 下半營收 ÷ 上半 − 1,,source
+h2_rb,0.08,%,Assumed,0.0,0.15,上半 Robot 訂單÷營收 1.04（Q 頁）；FY2025 下半 ÷ 上半＝(96.6＋109.4)÷(81.0＋91.6)−1＝19%（季節性）,,Robot 下半營收 ÷ 上半 − 1,,
+h2_rm,0.15,%,Assumed,0.0,0.25,上半 Robomachine 訂單÷營收 1.31（Q 頁）,,Robomachine 下半營收 ÷ 上半 − 1,,
+h2_sv,0.05,%,Assumed,0.0,0.1,Service 訂單≈營收（Q 頁）；FY2025 下半 ÷ 上半＝8%,,Service 下半營收 ÷ 上半 − 1,,
+o2h_fa,-0.1,%,Assumed,-0.3,0.05,"7–9 月 FA 訂單 112.2 為歷史新高（Fanuc 2027年3月期 上半期決算補足資料（Supplementary data, reference202609_e.pdf，2026-10-26）https://www.fanuc.co.jp/en/ir/announce/pdf/2026/reference202609_e.pdf）；基準假設下半回落 10%",,FA 下半訂單 ÷（7–9 月訂單 × 2）− 1,,source
+o2h_rb,0.0,%,Assumed,-0.1,0.08,7–9 月 Robot 訂單 103.4，YoY +12.6%、QoQ +5.6%,,Robot 下半訂單 ÷（7–9 月訂單 × 2）− 1,,
+o2h_rm,-0.1,%,Assumed,-0.3,0.05,7–9 月 Robomachine 訂單 51.2，QoQ −11.1%,,Robomachine 下半訂單 ÷（7–9 月訂單 × 2）− 1,,
+opm_h2,=h_oi_h1/h_rev_h1,%,Derived,0.22,0.26,＝上半營業利益 116.662 ÷ 營收 473.708＝24.6%（Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf）,,FY2026 下半營業利益率,,source
+nonop_h2,0.0,%,Assumed,-0.3,0.1,上半營業外收支（經常利益 − 營業利益）＝149.045 − 116.662＝32.383；公司下半指引隱含 35.7（Recon）,,FY2026 下半營業外收支 ÷ 上半 − 1,,
+lag_fa,0.5,比率,Assumed,0.3,0.7,營收＝(1−L)×當年訂單＋L×上年訂單；CNC 交期與上半訂單÷營收 1.69 顯示積壓,,FA：當年營收中來自上一年訂單的比重（L）,,
+lag_rb,0.3,比率,Assumed,0.1,0.5,Robot 訂單÷營收接近 1（Q 頁），傳導快,,Robot：L,,
+lag_rm,0.4,比率,Assumed,0.2,0.6,Robomachine 訂單÷營收 1.31（上半）,,Robomachine：L,,
+o_shift,0.0,pt,Assumed,-0.05,0.05,反解用（Recon）；基準 0,,FY2027–FY2029 訂單年增平移（FA、Robot、Robomachine；三情境同加）,,
+inc_m,=((h_oi_25-h_oi_24)/(h_rev_25-h_rev_24)+(h_oi_h1-85.964)/(h_rev_h1-407.568))/2,%,Derived,0.3,0.5,＝FY2025 對 FY2024：24.9÷60.7＝41.0%；上半 FY2026 對上半 FY2025：30.7÷66.1＝46.4%（上半 FY2025 營收 407.568、營業利益 85.964，Fanuc 2027年3月期 第2四半期（中間期）決算短信〔日本基準〕（連結）（2026-10-26）https://www.fanuc.co.jp/ja/ir/announce/pdf/2026/financialresult202609.pdf）；兩者平均,,營業利益的增量利潤率（Δ營業利益 ÷ Δ營收，FY2027 起相對 FY2026）,,source
+eq_link,1,開關,Assumed,,,持分法主要為中國機器人合資（上海發那科，本輪未以原文核對）；以 Robot 營收比例外推,,持分法投資利益隨 Robot 營收等比例,,
+nonop_o,=h_ord_25-h_oi_25-h_eq_25,¥B,Derived,8.0,18.0,＝FY2025 經常利益 − 營業利益 − 持分法＝13.2（受取利息 7.5、受取配當 3.4 等）,,FY2027 起營業外收支（不含持分法）,,
+tax_w,=(h_tax_24/(h_ord_24-h_eq_24)+h_tax_25/(h_ord_25-h_eq_25))/2,%,Derived,0.25,0.31,FY2024 45.391÷168.698＝26.9%；FY2025 58.088÷196.954＝29.5%；平均,,稅率（法人稅 ÷（經常利益 − 持分法））,,
+nci_r,=h_nci_25/(h_ni_25+h_nci_25),%,Derived,,,FY2025 2.854 ÷ 169.397,,非支配股東利益 ÷ 稅後利益,,
+da_life,10,年,Assumed,6,14,FY2026 折舊＝上半 23.147 × 2（Derived）；FY2021–FY2025 折舊 46–50 十億日圓、有形資本支出 21–53（補足資料、決算短信），資本支出低於折舊時折舊緩降,,折舊調整年數（FY2027 起：折舊＋(上年資本支出 − 上年折舊) ÷ 本值）,,
+cx_r,=(h_cx_24/h_rev_24+h_cx_25/h_rev_25+h_cx_h1/h_rev_h1)/3,%,Derived,0.025,0.055,FY2024 5.1%、FY2025 2.5%、上半 FY2026 3.5% 平均,,資本支出 ÷ 營收,,
+wc_r,=h_wc_25/h_rev_25,%,Derived,0.3,0.55,＝FY2025 末營運資金水準 416.7 ÷ 營收 857.8＝48.6%（增量比率 FY2024、FY2025 皆為負：存貨去化，不適用）,,營運資金增加 ÷ 營收增量,,
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報（jgbcme.csv）10 年：2026-11-02 2.817%（https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv；沿用 accretech v0.3.6 同一取值，跨模型一致）,,無風險利率（日本 10 年期國債）,,source
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 A1、CRP 0.91%（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html；沿用 accretech v0.3.6）,,日本國家風險溢酬,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+beta,1.1,x,Assumed,0.85,1.35,未取得：本輪無法讀取股價序列自算 β（規格要求兩來源 Blume 調整中位數）；以日本 FA／機械大型股常見區間假設,,β（槓桿；公司無有息負債＝無槓桿）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,Sens 用 ±1pt；基準 0,,WACC 調整,,
+g_tv,"=MIN(0.03,rf)",%,Derived,0.02,0.03,"＝MIN(3%, rf)，同 accretech 慣例",,永續成長率 g,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節替代法,,永續價值改用 FCFF×(1＋g) 法（0＝NOPAT 法）,,
+eq_pe,12,x,Assumed,8,16,持分法利益為稅後；倍數低於同業中位數以反映少數股權與中國風險,,持分法投資價值倍數（× FY2027 持分法利益）,,
+peer_pe,=MEDIAN(Val!D40:D44),x,Derived,,,Val 頁同業表（SMC、Keyence、Nabtesco、Okuma、DMG Mori；收盤 Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）；PER 由 traders.co.jp 個股頁（2026-11-16 15:30 收盤，15 分延遲；PER 為該站以各公司業績予想計） 按收盤比例換算）；安川 6506、哈默納科 6324 頁面讀取失敗，未取得,,同業前瞻本益比中位數,,source
+rel_m,1.0,x,Assumed,,=Val!D46/peer_pe,1.00（未調整：缺 Fanuc 對同業 10 年相對倍數歷史）,,相對倍數係數,,
+w_dcf,0.5,%,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（Comparable＝1−本值）,,

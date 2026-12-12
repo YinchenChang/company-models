@@ -1,0 +1,71 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+leap25,1.6,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1122411/000095010326001662/dp241167_6k.htm：LEAP 2025 年 US$1.6B（占 ATM 13%）、2024 年 US$0.6B（公司 4Q25 簡報）,,LEAP 營收 FY2025,2026 年初目標 US$3.2B（同上）,source
+fx25,31.0,NT$/US$,Assumed,,,公司：2025 年 ATM 美元營收年增 23%、新台幣年增 20%（4Q25 簡報）；4Q25 指引假設 30.9,,FY2025 平均匯率（LEAP 換算新台幣用）,只影響 FY2025 LEAP／主流拆分,
+leap26,4.0,US$B,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：LEAP 2026 由 US$3.7B 上調到 over US$4 billion（3Q26 法說）,,LEAP 營收 FY2026（公司：逾 US$4B）,https://www.bnext.com.tw/article/91677/ase_leap_revenue_2027_capex：2Q26 法說時為逾 US$3.5B,source;source2
+lsh_1h,0.18,%,Interested-party,,,https://finance.technews.tw/2026/10/14/ase-technology-holding-co-ltd-reported-better-than-expected-results-for-the-third-quarter-of-2026/：BofA 估 1H26 18%、3Q26 22%、全年約 30%（券商）,,LEAP ÷ ATM 營收 1H26,公司未揭露季度 LEAP；只影響 Q 頁季度拆分,source
+lsh_3q,0.22,%,Interested-party,,,同上（BofA 2026-10-14）,,LEAP ÷ ATM 營收 3Q26,4Q26＝全年 US$4.0B 減前三季（Derived）,
+fp26,0.3,US$B,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：full process 2026 約 US$300M、on track（3Q26 法說）,,全流程（CoWoS full process）營收 FY2026（含在 LEAP）,https://www.bnext.com.tw/article/91677/ase_leap_revenue_2027_capex：2Q26 法說同（約 3 億美元）,source;source2
+fp_g,0.3,%,Assumed,0.1,0.5,台積電 CoWoS 2027 需求接近產能（Siliconomics cw_capend27 200 千片／月）；全流程擴大由 OSAT 補充,,全流程 FY2028–29：每年隨顆數成長外再加的滲透成長,量化資料：未找到,
+cpo27,0.5,US$B,Interested-party,0.3,0.8,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：CPO 2027 over US$0.5 billion，含在 LEAP；4Q26 量產（3Q26 法說）,,CPO 營收 FY2027（情境 A 滲透率下；含在 LEAP）,https://www.bnext.com.tw/article/91677/ase_leap_revenue_2027_capex：2Q26 時稱 2026 年底小量（媒體）,source;source2
+el,0.5,x,Assumed,0.3,1.0,封裝面積大 → oS、測試時間與良率成本上升；後段金額不與面積等比例（與 Amkor 模型同值）,,每顆 LEAP 內容對封裝面積的彈性,第二來源：未找到,
+g_ms26,=Q!G7/Q!B7-1,%,Derived,,,Q 頁：FY2026 錨點 ÷ FY2025（主流＝ATM − LEAP）,,主流封測年增 FY2026（參考；錨點已由 Q 頁實績決定）,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司稱 2026 年 general market 成長逾 20%,source2
+g_ms27,0.15,%,Interested-party,0.05,0.22,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司預期 2027 年 general market 成長與 2026 相近（逾 20%；3Q26 法說）,,主流封測年增 FY2027,本模型基準取 15%（漲價與成熟製程滿載不必然延續）；行業變數，待併入 Siliconomics（非 AI 封測需求）,source
+g_msL,0.07,%,Assumed,0.02,0.12,非 AI 半導體封測長期成長；公司 3Q26：運算 +39%、車用工業 +14%、消費 +14%、通訊 +8%（年增）,,主流封測年增 FY2028–29,行業變數，待併入 Siliconomics（非 AI 封測需求）,
+g_ems27,0.1,%,Assumed,0.0,0.15,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：EMS 2027 成長，由 HPC 帶動（約占 EMS mid-teens、快速放量）；通訊、消費較弱（3Q26 法說）,,EMS 年增 FY2027,量化指引：未找到,source
+g_emsL,0.05,%,Assumed,0.0,0.08,FY2024→FY2025 EMS −5%（公司）；2026 年 2H 含 HPC 新案,,EMS 年增 FY2028–29,—,
+ems_gm,0.085,%,Derived,0.075,0.095,FY2025 9.1%、1Q26 9.5%、2Q26 8.9%、3Q26 8.3%（公司分部表）,,EMS 毛利率（FY2027 起）,4Q26 指引 EMS 營業利益率約 2%（3Q26 3.3%）,
+capex25,5.5,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1122411/000095010326001662/dp241167_6k.htm：機器設備 US$3.4B＋廠房設施與自動化 US$2.1B（公司 4Q25 簡報）,,資本支出 FY2025,—,source
+usi_sh,2.388935678,十億股,Verified,,,"環旭電子 2026 年第三季報告（巨潮資訊 static.cninfo.com.cn/finalpage/2026-10-29/1225635472.PDF）：實收資本 2,388,935,678 元（每股 1 元）",,環旭電子（601231.SS）總股本,—,
+usi_own,=1.683749126/usi_sh,%,Verified,,,"同上：環誠科技有限公司持股 1,683,749,126 股（70.48%）",,日月光（環誠科技）持股環旭比例,—,
+usi_eq,23.0196,CN¥B,Verified,,,"同上：歸屬於上市公司股東的所有者權益 23,019,616,126 元",,環旭歸屬母公司權益（2026-09-30）,—,
+usi_px,18.24,CN¥,Verified,,,工作單 px1113 K 批；Yahoo Finance 日線收盤 2026-11-13（closes_20261020_20261113.csv）（601231.SS）,,環旭股價（2026-11-13 收盤）,v0.2.8 初版為 2026-11-05 收盤 18.70；v0.2.3 為 2026-11-04 收盤 18.22,
+fx_cnytwd,=32.939/6.6704,NT$/CN¥,Verified,,,Yahoo Finance 日線收盤 2026-11-13：USD/TWD 32.939（TWD=X）、USD/CNY 6.6704（CNY=X）；工作單 px1113 K 批，只用於股價市值與帳面換算，預測用匯率（fx）不變（v0.2.8 初版為 11-05 的 33.034、6.6583；v0.2.3 為 11-04 的 32.733、6.6701）,,人民幣兌新台幣（2026-11-13；USD/TWD ÷ USD/CNY）,帳面與市值同一匯率換算,
+nci_usi_bk,=(1-usi_own)*usi_eq*fx_cnytwd,NT$B,Derived,,,＝(1 − 持股) × 環旭權益 × 匯率；日月光合併帳面非控制權益 31.088 幾乎全為環旭（扣除後下限 0）,,環旭非控制權益帳面（自合併帳面總額扣除）,—,
+nci_usi_mv,=(1-usi_own)*usi_sh*usi_px*fx_cnytwd,NT$B,Derived,,,＝(1 − 持股) × 股數 × 股價 × 匯率,,環旭非控制權益市值,第三輪修正：上市子公司一律市值,
+capex26_9m,8.0,US$B,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：2026 前三季 US$8B（設備 4.8、廠房 3.2）,,資本支出 1–3Q26（公司：前三季 US$8.0B）,stub 期 4Q26 資本支出＝capex26 − 本值（v0.2.2）,source
+capex26,11.5,US$B,Interested-party,,,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：2026 資本支出由 US$10.5B 上調到 US$11.5B；前三季 US$8B（設備 4.8、廠房 3.2）,,資本支出 FY2026（公司：US$11.5B）,https://www.bnext.com.tw/article/91677/ase_leap_revenue_2027_capex：2Q26 時為 US$10.5B（廠房 4.0、設備 6.5）,source;source2
+capex27,13.0,US$B,Interested-party,11.5,15.0,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：2027 資本支出 even larger than this year；2027 現金流為負（3Q26 法說）,,資本支出 FY2027,https://finance.technews.tw/2026/10/14/ase-technology-holding-co-ltd-reported-better-than-expected-results-for-the-third-quarter-of-2026/：BofA 估 2027–28 每年逾 US$13B（券商）,source;source2
+capi,0.3,%,Assumed,0.22,0.38,FY2025 US$5.5B × 31.0 ÷ 645.4＝26%；FY2026 約 42%（Q 頁）,,資本支出 ÷ 合併營收（FY2028–29）,LEAP 成長放緩後回落（Assumed）,
+life,8,年,Assumed,6,12,2026 年資本支出約 35% 為廠房設施（公司）；設備 5–7 年、廠房 20 年以上,,新增資本支出的平均折舊年限（廠房與設備混合）,混合年限：未找到,
+q4_da,27.0,NT$B,Assumed,,,1Q26 20.7、2Q26 24.6、3Q26 24.8（EBITDA − 營業利益；公司簡報推得）；3Q26 資本支出 US$3.9B,,4Q26 折舊攤提,—,
+ft,0.5,%,Assumed,0.4,0.6,FY2025→FY2026 錨點實測見 Q 頁（漲價、LEAP 組合、稼動率滿載）,,封測現金毛利增量 ÷ 封測營收增量（現金流通率）,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：公司稱 30% 毛利率由天花板變成基準、2027 逐季改善；BofA 估 AI／HPC 專案毛利率 35–45%,source2
+phi,0.6,x,Assumed,0.3,1.0,FY2026 實測見 Q 頁,,營業費用成長對營收成長的彈性（FY2027 起）,公司：增加研發、人才與智慧工廠投入（2Q26 簡報）,
+nonop_f,-5.0,NT$B,Assumed,-8.0,-2.0,1Q26 +0.7、2Q26 +4.6（含投資評價利益 4.2、匯兌避險 1.5，淨利息 −1.9；媒體）、3Q26 −0.4（公司）,,營業外淨額（FY2027 起每年）,淨負債 ÷ 權益 3Q26 66%（2Q26 47%），2027 現金流為負（公司）,
+tax,0.17,%,Interested-party,0.15,0.2,https://www.fool.com/earnings/call-transcripts/2026/10/29/ase-asx-q3-2026-earnings-call-transcript/：2026 全年有效稅率 16–17%（3Q26 法說）,,有效稅率（FY2027 起）,FY2025 18.4%（公司損益推得）,source
+nci,3.0,NT$B,Derived,,,FY2025 1.2、1Q–3Q26 0.4／0.5／0.9（公司）,,非控制權益（FY2027 起每年）,—,
+sh_g,0.005,%,Assumed,,,"FY2025 4,339 → 3Q26 4,404 百萬股（淨利 ÷ 基本 EPS 推得）；員工認股與可轉債轉換",,基本股數年變動,—,
+q4_atm,0.12,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 ATM 營收季增 11–13%（新台幣）；取中點,,4Q26 封測（ATM）季增,—,source
+q4_atmgm,0.015,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 ATM 毛利率季增 100–200 bps；取中點,,4Q26 封測毛利率增幅（百分點）,—,source
+q4_ems,0.0,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）：4Q26 EMS 營收約持平；營業利益率約 2%,,4Q26 EMS 季增,—,source
+q4_emsgm,0.08,%,Assumed,,,3Q26 8.3%；營業利益率指引由 3.3% 降到約 2%,,4Q26 EMS 毛利率,—,
+q4_opx,0.08,%,Assumed,,,3Q26 營業費用 20.8（毛利 − 營業利益）；以合併營業利益率指引 14.5–15.5% 校準,,4Q26 營業費用季增,—,
+q4_nonop,-0.5,NT$B,Assumed,,,3Q26 −0.4；淨負債上升,,4Q26 營業外淨額,—,
+q4_tax,0.17,%,Interested-party,,,公司全年 16–17%（3Q26 法說）,,4Q26 有效稅率,3Q26 14.8%（公司損益推得）,
+q4_nci,0.8,NT$B,Derived,,,3Q26 0.9（公司）,,4Q26 非控制權益,—,
+g4_rev_lo,0.06,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併營收季增指引下緣,上緣 8%,source
+g4_rev_hi,0.08,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併營收季增指引上緣,—,source
+g4_gm_lo,0.23,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併毛利率指引下緣,上緣 24%,source
+g4_gm_hi,0.24,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併毛利率指引上緣,—,source
+g4_om_lo,0.145,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併營業利益率指引下緣,上緣 15.5%,source
+g4_om_hi,0.155,%,Interested-party,,,公司 3Q26 新聞稿與簡報（SEC 6-K，2026-10-29）,,4Q26 合併營業利益率指引上緣,—,source
+bofa_eps26,19.64,NT$,Interested-party,,,https://finance.technews.tw/2026/10/14/ase-technology-holding-co-ltd-reported-better-than-expected-results-for-the-third-quarter-of-2026/：BofA 2026-10-14（3Q26 財報前、月營收後；券商）,,BofA EPS FY2026,賣方共識：未找到（FactSet、stockanalysis 皆未取得）,source
+bofa_eps27,34.26,NT$,Interested-party,,,同上,,BofA EPS FY2027,—,
+bofa_eps28,49.78,NT$,Interested-party,,,同上,,BofA EPS FY2028,—,
+bofa_gm28,0.3,%,Interested-party,,,同上：2026 29%、2027 約 30%（低段）、2028 約 30%（中段）,,BofA 封測毛利率 FY2028（約 30% 中段）,—,
+px,572.0,NT$,Verified,,,Yahoo Finance 日線收盤 2026-11-05（3711.TW；第 35 點統一價格日）,,股價（2026-11-05 收盤）,v0.2.3 為 2026-11-04 收盤 627.00；v0.2.1 為 2026-10-30 收盤 668.00（富邦）,
+pe_ttm,47.32,x,Interested-party,,,https://tw.stock.yahoo.com/quote/3711,,近 12 月 P/E（Yahoo 奇摩股市，10-27 盤中）,stockanalysis ADR 49.19（10-26）,
+fpe,26.99,x,Interested-party,,,https://stockanalysis.com/stocks/asx/,,前瞻 P/E（stockanalysis，ADR，10-26）,3Q26 財報前,source
+cons_feps,=2/12*bofa_eps27+10/12*bofa_eps28,NT$,Derived,,,BofA 2026-10-14（單一券商；與本模型 12 個月後前瞻 EPS 同口徑）,,共識前瞻 12 月 EPS（BofA：2／12 × FY2027＋10／12 × FY2028；單一券商）,賣方共識前瞻 EPS：未找到,
+cons_tp,900.0,NT$,Interested-party,,,https://finance.technews.tw/2026/10/14/ase-technology-holding-co-ltd-reported-better-than-expected-results-for-the-third-quarter-of-2026/：BofA 目標價 800 → 900（20 倍目標 P/E；2026-10-14）,,市場共識目標價（以 BofA 單一券商代替）,賣方平均目標價：未找到；經濟日報 2026-10-16：法人目標價調升近一成（無數字）,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均淨利率未找到（FY2016–2023 本專案未逐年核對）：工作單規則以 FY2029 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與其 × 0.8 的中點）,PL 頁情境 B FY2029（公式於建置時連結）,
+fade_mC,0,%,Assumed,,,同上（十年平均未找到）,,情境 C：FY2032 淨利率收斂目標（＝情境 C FY2029 × 0.8）,PL 頁情境 C FY2029（公式於建置時連結）,
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33（＝1.356）,,產業無槓桿 β（自算封測，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；第二輪修正（2026-11-05 23:20）由 TW 半導體 1.429 改為封測組；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.531,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算封測，Blume 調整前）,只用於計算 beta_u；v0.2.1 起 β 敏感度改 β_u ± beta_du（v0.2 為中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v+mi_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v ＋ 非控制權益 mi_v),,市值負債權益比 D/E（重新加槓桿用；E 含非控制權益）,與 WACC 權重同一口徑（第三輪修正第 12 點：E 含非控制權益，環旭市值、其餘帳面）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.2 的低＝中位數 × 0.8 再 Blume、高＝中位數未調整,

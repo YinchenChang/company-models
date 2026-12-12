@@ -1,0 +1,52 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+sv_q4,2700.0,RMB m,Assumed,2400.0,3200.0,"前三季各季 2,034／2,697／2,647（Q 頁）；2025 年第四季約 3,180（含技術研發服務里程碑集中認列）",,2026 年第四季服務及其他營收,第四季汽車銷售營收＝第四季營收 − 本列,
+ov_fy26,100.0,千台,Interested-party,95.0,110.0,公司 2026 年第三季業績新聞稿與法說會（2026-11-16；經 Finviz 轉載新聞稿、KrASIA 2026-11-18 報導）https://kr-asia.com/xpeng-targets-iron-robot-deliveries-in-second-quarter-of-2027：第四季海外約 4 萬台，全年首次超過 10 萬台（年增超過一倍）；第三季海外占車輛銷量逾兩成,,2026 全年海外交付量,國內交付＝全年交付 − 本列；2025 年海外交付量未取得原始數字,source
+fade_ov,0.6,x,Assumed,0.45,0.7,基數放大後增速遞減,,海外交付年增每年衰減係數（FY2028 起 ×本值）,,
+fade_sv,0.85,x,Assumed,0.7,1.0,隨保有量成長，增速遞減,,服務及其他年增每年衰減係數（FY2028 起 ×本值）,,
+hum_shr,0.02,%,Assumed,0.005,0.05,公司 2026 年第三季業績新聞稿與法說會（2026-11-16；經 Finviz 轉載新聞稿、KrASIA 2026-11-18 報導）https://kr-asia.com/xpeng-targets-iron-robot-deliveries-in-second-quarter-of-2027：IRON 2027 年 1 月 1 日開始量產、第一季自家門市試用、第二季起交付外部商業客戶；公司未給出貨量與售價,,小鵬 IRON 占全球人形出貨份額（穩態；三情境相同）,沒有任何出貨實績；份額為假設區間（宇樹、優必選、Tesla、Figure 等競爭）,source
+hum_ramp_fy27,0.25,x,Assumed,0.1,0.5,同上,,IRON 爬坡係數 FY2027（第二季起對外交付）,,
+hum_ramp_fy28,0.6,x,Assumed,0.3,1.0,同上；FY2029 起為 1,,IRON 爬坡係數 FY2028,,
+vm_q4,0.13,%,Assumed,0.115,0.14,公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm：車輛毛利率 Q1 12.1%、Q2 12.1%、Q3 13.1%（改善主因車型組合）,,2026 年第四季車輛毛利率,第四季低價車型放量（稀釋）與規模效益互抵,source
+vm_adj,0.0,pt,Assumed,-0.02,0.02,三情境同動,,車輛毛利率平移（FY2027 起一次性；只用於 Sens 與反解）,,
+gm_sv,0.66,%,Assumed,0.58,0.72,FY2024 57.2%、FY2025 68.2%；2026 年 Q1 66.5%、Q2 75.1%、Q3 67.1%（公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm）,,服務及其他（既有業務）毛利率（2026 年第四季起）,技術研發服務里程碑多寡影響,source
+rd_q4,3000.0,RMB m,Assumed,2850.0,3300.0,"前三季各季 2,907／2,914／2,853（Q 頁）",,2026 年第四季研發費用,,
+sga_q4,3300.0,RMB m,Assumed,2900.0,3700.0,"Q1 1,883（6.3 萬台）、Q2 2,496（10.3 萬台）、Q3 2,776（11.8 萬台）；第四季指引 17 萬台",,2026 年第四季銷售及管理費用,隨交付量上升（佣金、行銷）,
+oth_q4,300.0,RMB m,Assumed,100.0,800.0,前三季合計 695（Q 頁）；2025 年第四季約 880（政府補助集中）,,2026 年第四季其他營業收益淨額（其他收益＋或有對價衍生負債公允價值變動）,,
+e_rd,=(h_rd_25/h_rd_24-1)/(h_rev_25/h_rev_24-1),x,Derived,0.3,1.0,FY2024→FY2025：研發 +47.0%、營收 +87.7%（公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/）,,研發費用對營收成長的彈性（FY2027 起；FY2024→FY2025 實績）,2026 前三季研發年增約 31%、營收年增約 5%（實體 AI 投入：晶片、人形、Robotaxi），彈性高於 1；高＝1.00、低＝0.30 為假設,source
+e_sga,=(h_sga_25/h_sga_24-1)/(h_rev_25/h_rev_24-1),x,Derived,0.25,0.8,FY2024→FY2025：銷管 +36.8%、營收 +87.7%（公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/）,,銷售及管理費用對營收成長的彈性（FY2027 起；FY2024→FY2025 實績）,低／高為假設,source
+oth_lt,500.0,RMB m,Assumed,200.0,1200.0,"FY2023 495、FY2024 823、FY2025 1,644、FY2026 約 995（Hist、PL 頁；含公允價值變動）",,FY2027 起其他營業收益淨額（政府補助等；不預測公允價值變動）,,
+nonop_q4,100.0,RMB m,Assumed,-100.0,250.0,前三季合計 −111（利息淨收入 +310，投資與匯兌損失 −563；Q 頁）,,2026 年第四季業外淨額（利息、投資、匯兌等）,,
+nonop_lt,400.0,RMB m,Assumed,0.0,800.0,2026 前三季利息收入 719、利息費用 409,,FY2027 起業外淨額（利息淨收入；不預測匯兌與投資損益）,借款增加使利息淨收入下降；FCFF 不含本列,
+tax_q4,20.0,RMB m,Assumed,0.0,80.0,前三季合計 109（Q 頁）,,2026 年第四季所得稅費用,,
+tax_w,0.15,%,Analogy,0.05,0.25,中國高新技術企業 15%（類比法定優惠稅率）；累計虧損抵減未建模,,所得稅率（FY2027 起，只對正的稅前利益）,,
+sh_fy26,=(1910.568643+1912.73438+1914.466759*2)/4,百萬股,Derived,,,公司 2026 年第一季未經審核業績新聞稿（SEC 6-K 附件 99.1）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526243143/d139430dex991.htm；公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm：Q1–Q3 加權平均普通股；第四季以第三季代,,FY2026 加權平均股數,,source
+pay_r,0.0,%,Interested-party,,,公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/：未見派息；公司虧損,,配息率,只用於收支關卡,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+hkcny,=fx_hk/fx_cn,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣（每 1 人民幣兌港元）,目標價＝人民幣每股價值 × 本列,
+sh_v,1914.466759,百萬股,Derived,,1960.0,"公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm：第三季加權平均普通股 1,914,466,759 股（期末流通股數新聞稿未列；資料商美股頁 ADS 流通 9.5697 億份 ×2＝19.139 億股，相符）",,評價日股數（2026 年第三季加權平均普通股；A 類＋B 類）,高＝加計約 2.4% 未歸屬限制性股份單位的假設值（RSU 與選擇權數量未取得；年報股份激勵附註未查）,source
+cash_v,=19240.708+7251.42+3012.696+4673.762+824.197+5932.175+580.865+2976.669+912.876,RMB m,Derived,=E{r}-(7251.42+824.197+580.865+912.876),,公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm：資產負債表九項相加＝公司揭露現金部位 454.1 億,,現金部位（2026-09-30；現金、受限制現金、短期投資、定期存款，公司口徑）,低＝扣除受限制現金與受限制存款 95.7 億（多為應付票據保證金）,source
+debt_v,=10681.285+1683.452+8364.951,RMB m,Derived,,,公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm,,"借款（2026-09-30；短期 10,681.3＋長期一年內到期 1,683.5＋長期 8,365.0）","2025-12-31 為 12,708.8；九個月增加約 80 億",source
+lease_v,=62.734+4639.818,RMB m,Derived,,,公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm,,"融資租賃負債（2026-09-30；一年內 62.7＋非流動 4,639.8；營業租賃 303.9＋1,987.9 不計）","DCF 標準規格第 2、3 節：負債與淨現金只納入融資租賃。營業租賃成本在 US GAAP 下列入營業費用，已在營業利益（EBIT）與 FCFF 內扣除，視為營業成本，不再列負債（WACC 權重與淨現金同口徑）；2025-12-31 融資租賃 796.2、營業租賃 4,692.5，兩類分布與本期差異大，原文分類未二次核對",source
+fcf_9m,=((19240.708+7251.42+3012.696+4673.762+824.197+5932.175+580.865+2976.669+912.876)-h_cash_25)-((10681.285+1683.452+8364.951)-h_debt_25),RMB m,Derived,,,公司 2026 年第三季未經審核業績新聞稿（SEC 6-K 附件 99.1，2026-11-16）https://www.sec.gov/Archives/edgar/data/0001810997/000119312526461897/d182197dex991.htm；公司 2025 年第四季及全年未經審核業績新聞稿（2026-03-20）https://ir.xiaopeng.com/news-releases/news-release-details/xpeng-reports-fourth-quarter-and-fiscal-year-2025-unaudited/：季度新聞稿不含現金流量表，以資產負債表兩期差推導,,2026 前九個月自由現金流（推導＝現金部位變動 − 借款變動）,含利息、租賃本金、長期投資等非 FCFF 項目，為近似；Stub（第四季）FCFF＝FY2026 模型 FCFF − 本列,source
+wc_fy26,3000.0,RMB m,Assumed,0.0,8400.0,"前九個月增加 8,404（存貨 10,381→16,860 為第四季新車備貨；應付票據 19,162→15,407；Hist、Q 頁）",,FY2026 全年營運資金增加（存貨＋應收 − 應付帳款 − 應付票據）,基準假設第四季交付 17 萬台後回收約 54 億；高＝完全不回收、低＝全數回收,
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與本專案其他中國模型同一取值，跨模型一致；逾期：與股價基準日相差逾 2 個交易日）,,無風險利率（人民幣 10 年期國債）,,source
+crp,0.0091,%,Interested-party,,,Damodaran Country Risk Premium（2026-01-05）：China 0.91%（與其他中國模型同值）,,中國國家風險溢酬,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+beta,"=MEDIAN(0.67*1.07+0.33,0.67*0.98+0.33)",x,Derived,0.72,1.6,stockanalysis.com HKG:9868 statistics（資料商；頁面更新 2026-10-18）https://stockanalysis.com/quote/hkg/9868/statistics/：β（5 年）1.07；Yahoo Finance 9868.HK 報價頁（讀取 2026-11-30；頁面未標日期）https://finance.yahoo.com/quote/9868.HK：Beta (5Y Monthly) 0.98,,β（兩來源 Blume 調整後中位數：stockanalysis 5 年 1.07、Yahoo Finance 5 年月線 0.98）,DCF 標準規格第 2 節：兩來源 Blume 調整（0.67 × 原始 β ＋ 0.33）後取中位數；兩來源的計算期間與對照指數未揭露、未逐一核對。低＝基準 −0.3（假設），高＝1.60（本專案虧損硬體模型速騰聚創採用的類比值）,source
+kd,=rf+0.015,%,Assumed,,,rf ＋ 1.5pt；2026 前三季利息費用年化約 545 ÷ 借款與融資租賃平均約 190 億＝約 2.9%,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+fc_da,=h_da_25/h_rev_25,%,Derived,0.03,0.045,"stockanalysis.com HKG:9868 現金流量表（資料商彙整；讀取 2026-11-29）https://stockanalysis.com/quote/hkg/9868/financials/cash-flow-statement/：FY2025 折舊攤銷 2,815 ÷ 營收 76,720",,折舊攤銷 ÷ 營收,FY2024 5.8%、FY2023 6.9%（規模小時較高）,source
+fc_cx,0.045,%,Assumed,0.035,0.065,"stockanalysis.com HKG:9868 現金流量表（資料商彙整；讀取 2026-11-29）https://stockanalysis.com/quote/hkg/9868/financials/cash-flow-statement/：FY2025（資本支出 3,156＋無形資產 191）÷ 營收＝4.4%；FY2024 5.9%",,資本支出 ÷ 營收,人形產線、海外在地化、晶片投入使下限不低於 3.5%,source
+fc_wc,-0.15,%,Assumed,-0.3,0.0,"營運資金 ÷ 營收：2025-12-31 −32%（−24,786 ÷ 76,720）、2026-09-30 約 −21%（−16,382 ÷ 近四季營收）",,營運資金增加 ÷ 營收增量（FY2027 起；負值＝成長時應付款帶來現金流入）,車廠對供應商帳期長；基準取實績水準的一半，高＝0（成長不再帶來營運資金流入）,
+dps_tgt,0.0,RMB,Assumed,,,未派息,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：EV ÷ 營收）,,
+ev_med,"=MEDIAN(ev_byd,ev_li,ev_xm,ev_tsla)",x,Derived,"=MEDIAN(ev_byd,ev_li)",=ev_xm,少於 8 家，不做迴歸（第 10 節第 7 條）；蔚來、零跑、吉利、長城等收盤檔沒有 2026-11-20 報價（報價日未取得），不納入,,同業 EV ÷ 近四季營收中位數（4 家，進 Comparable）,敏感度低＝中國車廠兩家（比亞迪、理想）中位數；高＝小米（Tesla 倍數為離群值，不作高案）。四家倍數差距極大，中位數落在比亞迪與小米之間，不穩,
+ev_self,=(px*sh_v/hkcny-(cash_v-debt_v-lease_v))/(h_rev_25-q9m_rev_py+q9m_rev),x,Derived,,,市值（現價 × 股數 ÷ 匯率）− 淨現金，÷ 近四季營收（FY2025 − 2025 前九個月 ＋ 2026 前九個月）,,小鵬現行 EV ÷ 近四季營收（2026-11-20；只作對照）,,
+rel_k,1.0,x,Assumed,0.5,,同業毛利率：比亞迪 17.9%、理想 13.6%、小米 21.4%（資料商）；小鵬 FY2025 18.9%、2026 前三季 19.9%,,相對倍數調整係數（1.00＝未調整：小鵬近四季毛利率約 20% 與同業相近；虧損與同業獲利的差異缺可用的調整式）,低＝小鵬現行相對倍數（現行 EV ÷ 營收 ÷ 同業中位數；建置時寫入常數）＝市場目前給的折價維持不變；本係數為承重輸入,
+tp_cons,71.48,HK$,Interested-party,30.02,96.75,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/,,賣方平均目標價（港元；27 位分析師；2026-09-29，第三季財報前，只作歷史對照）,低／高＝最低／最高目標價,source
+cs_rev_fy26,87000.0,RMB m,Interested-party,80600.0,98500.0,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/,,賣方共識 FY2026 營收（25 位；2026-09-29，財報前）,財報前資料,source
+cs_eps_fy26,-1.7,RMB,Interested-party,-2.27,-0.72,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/：資料商未標明每股或每 ADS，依數值量級判讀為每股,,賣方共識 FY2026 每股盈餘（Non-GAAP，人民幣；25 位；2026-09-29，財報前）,財報前資料,source

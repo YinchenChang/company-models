@@ -1,0 +1,42 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+gd_floor,0.07,%,Interested-party,,,Quartr 舜宇 H1 2026 業績摘要（資料商，2026-08-26）https://quartr.com/events/sunny-optical-technology-group-company-limited-2382-h1-2026_FYd9Pb9H：全年營收與淨利（不含換股）年增不低於 7%,,公司全年指引：營收與淨利（不含換股收益）年增不低於,只取得資料商摘要，未取得公告原文；作 Recon 對照下限，不進公式,source
+rp27,0.25,%,Assumed,0.0,0.5,比照 physical_ai/thk、hiwin 爬坡設定,,子列爬坡：FY2027 占穩態比例（線性升到 FY2030＝100%）,,
+fx_usd,6.6665,RMB/US$,Verified,6.4,7.0,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,人民幣兌美元,低／高為 Assumed,source
+sga_el,0.2,x,Derived,0.1,0.5,上半年費用 −0.3% ÷ 營收 +11.5% ≈ 0；FY2025 費用 +5.4% ÷ 營收 +12.9% ＝ 0.42（Derived，公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf、公司 2025 全年業績公告〔港交所，2026-03-30；含 2024 重編分部〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003334.pdf）,,營業費用（研發＋銷售＋管理）對營收的彈性（費用年增 ÷ 營收年增）,"研發 FY2025 3,258.6（營收 7.5%）；基準 0.2",source
+oth_op,1100.0,百萬人民幣,Assumed,800.0,1450.0,"FY2024 1,399.6；FY2025 2,357.8（含換股收益 918.9，不重複）；上半年 502.0（Derived，公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf、公司 2025 全年業績公告〔港交所，2026-03-30；含 2024 重編分部〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003334.pdf）",,其他營業損益淨額（其他收入＋其他損益＋減損＋持分法）FY2026 起,"主要為利息收入、理財收益、政府補助與聯營；上半年年化約 1,000",source
+nonop,-330.0,百萬人民幣,Assumed,-450.0,-280.0,FY2024 −499.4、FY2025 −436.2、上半年 −163.7（Derived）,,業外：財務費用（負值，FY2026 起）,,
+tax_w,0.115,%,Assumed,0.1,0.15,FY2024 11.7%、FY2025 11.2%、上半年 11.5%（Derived，高新技術企業優惠稅率）,,有效稅率（FY2026 起）,稅率優惠到期或海外比重上升屬風險，見 Risk,
+nci_pct,0.06,%,Derived,0.04,0.09,"FY2025 3.5%、上半年 7.3%（141.6 ÷ 1,950.0，Derived，公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf）",,非支配股東損益 ÷ 稅後淨利（FY2026 起）,,source
+fc_da,0.057,%,Derived,0.05,0.065,"FY2025 2,305.5 ÷ 43,229 ＝ 5.3%；上半年折舊 1,348.3（年化約 2,700）（Derived）",,折舊攤銷 ÷ 營收（FY2027 起）,,
+fc_cx,0.07,%,Derived,0.055,0.085,"FY2025 2,931.0 ÷ 43,229 ＝ 6.8%；上半年 1,636.9（Derived，公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf）",,資本支出 ÷ 營收（FY2027 起）,,source
+fc_wc,0.1,%,Assumed,0.05,0.15,"2025-12-31 存貨 7,179.7＋應收 10,012.7＋票據 1,508.9，應付拆分未取得；以約 10% 營收為上限代理",,營運資金增加 ÷ 營收增量,,
+payout,0.25,%,Interested-party,0.2,0.3,公司 2025 全年業績公告〔港交所，2026-03-30；含 2024 重編分部〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0330/2026033003334.pdf：目標派息率由 20% 提高到 25%；FY2025 期末息 120.6 港仙（2026-06 付）,,股利支付率（占前一年歸屬母公司淨利）,只用於收支關卡與 12 個月後每股價值的股利扣除；不進 DCF,source
+px,58.5,港元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：2382.HK 2026-11-20 收盤 58.5,,股價（2026-11-20 收盤，港元）,未還原股利。11-13 收盤 65.85 → 11-20 58.5（−11.2%），當週 AI 與半導體股全面下挫,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hk,=7.8426/6.6665,HKD/RMB,Derived,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 7.8426、CNY=X 6.6665（2026-11-20）,,港元兌人民幣（1 人民幣＝幾港元；＝HKD=X ÷ CNY=X）,模型以人民幣計算，每股價值乘此值轉港元,source
+tr_sh,5.5,百萬股,Derived,0.0,8.6,"2025H1 加權基本股數 1,086.161 與已發行 1,094.805 差 8.6；2026H1 加權 1,076.196 反推約 5.5（假設買回股數按期間加權）",,股份獎勵信託持有股數（估）,未取得信託持股期末值,
+sh_out,=1094.8048-15.84-tr_sh,百萬股,Derived,,,"公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf：已發行 1,094,804,800 股；2026-01 買回 15,840,000 股作庫存股（Verified）",,"評價日股數（已發行 1,094.805 − 庫存股 15.840 − 信託持股）",僱員股權激勵未建模,source
+sh_v,=sh_out,百萬股,Derived,,,＝上列,,評價日股數,,
+cash_v,=3499.067+1687.299+1685.304+14.774,百萬人民幣,Verified,,,公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf 資產負債表,,"現金及銀行存款（現金 3,499.1＋定期 1,687.3＋短期定存 1,685.3＋質押 14.8；2026-06-30）",,source
+fv_v,13326.538,百萬人民幣,Verified,,,"公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf：13,326.5（2025 年底 11,407.4）",,以公允價值計入損益的金融資產（理財產品等；2026-06-30）,內容為理財與國債類，流動性假設未逐項查核,source
+fv_k,1.0,x,Assumed,0.7,,基準帳面全額；低案 70%,,理財資產計入比例,,
+debt_v,=2589.877+500+2797.993,百萬人民幣,Verified,,,公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf,,"借款及債券（銀行借款流動 2,589.9＋非流動 500.0＋應付債券 2,798.0）",,source
+lease_v,=50.249+113.423,百萬人民幣,Verified,,,公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf,,租賃負債（流動 50.2＋非流動 113.4）,,source
+mi_v,697.015,百萬人民幣,Verified,,,公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf,,非支配股東權益（帳面）,帳面值；公允價值未取得,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.0161,%,Verified,,,人民幣 10 年期國債殖利率 1.61%（與 physical_ai/geekplus In 頁 rf 同值，跨模型一致；逾期）,,無風險利率（人民幣 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,沿用 physical_ai/geekplus/dist/20261123_極智嘉個股模型_v0.1.xlsx In 頁 crp（0.91%，跨模型一致）,,國家風險溢酬,,source
+beta,"=MEDIAN(0.67*1.22+0.33,0.67*MEDIAN(1.16,1.04,2.63)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,"stockanalysis.com 舜宇統計頁（資料商；頁面 2026-11-24 15:00 HKT，價 63.00 港元）https://stockanalysis.com/quote/hkg/2382/statistics/：舜宇 5 年 β 1.22；stockanalysis.com 大立光統計頁（頁面 2026-11-24，價 3,980 新台幣）https://stockanalysis.com/quote/tpe/3008/statistics/：大立光 1.16；stockanalysis.com 玉晶光統計頁（頁面 2026-11-24，價 734 新台幣）https://stockanalysis.com/quote/tpe/3406/statistics/：玉晶光 1.04；stockanalysis.com LG Innotek 統計頁（頁面 2026-11-24，價 284,500 韓元）https://stockanalysis.com/quote/krx/011070/statistics/：LG Innotek 2.63",,β（舜宇與同業 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+kd,0.04,%,Assumed,,,"FY2025 財務費用 436.2（含匯兌與租賃利息）÷ 平均借款債券約 7,000 ≈ 6% 為上限；美元借款為主",,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)＝1.61%",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺舜宇對同業歷史前瞻 P/E 比值）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pe_med,"=MEDIAN(pe_lar,pe_gyc,pe_lgi)",x,Derived,=pe_lgi,=pe_lar,3 家中位數；同業數少、系統性 R² 無從檢驗（少於約 8 家不做迴歸）,,同業前瞻 P/E 中位數（3 家；進 Comparable）,低＝LG Innotek（Analogy：相機模組、車載）；高＝大立光（Analogy：手機鏡頭龍頭）。豪威 603501（上游 CIS，報價日未取得：統計頁 404）、歌爾、丘鈦：收盤檔無，不納入,
+pe_self,=13.16*58.5/63,x,Derived,,,stockanalysis.com 舜宇統計頁（資料商；頁面 2026-11-24 15:00 HKT，價 63.00 港元）https://stockanalysis.com/quote/hkg/2382/statistics/：前瞻 13.16 × 收盤檔 58.5 ÷ 頁面價 63.00,,舜宇現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
+cons_tp,83.53,港元,Interested-party,,,stockanalysis.com 舜宇統計頁（資料商；頁面 2026-11-24 15:00 HKT，價 63.00 港元）https://stockanalysis.com/quote/hkg/2382/statistics/：平均 83.53、評等 Buy,,賣方平均目標價（21 位；資料商頁面 2026-11-24，港元）,只作對照，不進模型,source
+fin_inc,560.0,百萬人民幣,Derived,400.0,700.0,上半年：存款利息 158.8＋理財投資收益 121.3（FY2025H1 142.0＋168.1），年化約 560（Derived，公司 2026 中期業績公告〔港交所，2026-08-26〕https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf）,,利息收入與理財投資收益（含在其他營業損益內；不進 FCFF，因理財與存款已以淨現金計價）,避免淨現金與其利息收入重複計價,source

@@ -140,7 +140,9 @@ PE_OLD = 21.65     # Fanuc 2026-11-16 PER（traders.co.jp）
 
 INROWS = []
 def sec(t): INROWS.append(("sec", t))
-def inp(*a): INROWS.append(a)
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+def inp(*a): INROWS.append(_tdb.own_row(a, __file__, has_src2=False))
 
 sec("A. 價格、股數與日期")
 inp("px", "現價（2026-11-20 收盤）", "¥", None, 5047, None, "Verified", S_YF + "：5,047", "as_of＝現價日；v0.1 對照：2026-11-16 收盤 5,343（traders.co.jp）", "")

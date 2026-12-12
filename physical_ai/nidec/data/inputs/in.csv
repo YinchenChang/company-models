@@ -1,0 +1,51 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+g27_rev,2800.0,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：2,800,000 百萬日圓",,公司預想：FY2027 合併營收,"前期 2,708.7（+3.4%）；中間期預想 1,400",source
+g27_op,200.0,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：200,000",,公司預想：FY2027 營業利益,中間期預想 120；市場共識（2026-09-29）241.4,source
+g27_pbt,180.0,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：180,000",,公司預想：FY2027 稅前利益,中間期預想 110,source
+g27_ni,100.0,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：100,000",,公司預想：FY2027 歸屬母公司淨利,隱含稅與非支配合計 80（稅前 180 的 44%）；原因未取得（遞延所得稅資產評價等為推測，未查核）,source
+cs27_rev,2685.52,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：共識 2,685,520",,市場共識：FY2027 營收（2026-09-29）,只作對照,source
+cs27_op,241.38,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：共識 241,380",,市場共識：FY2027 營業利益（2026-09-29）,只作對照,source
+cs27_ni,177.0,¥B,Interested-party,,,"Monex 適時開示彙整 6594（2026-09-30：FY2027 公司預想與市場共識）https://scouter.monex.co.jp/news/detail/6594_20260930_act_20260930_163009_1：共識 177,000",,市場共識：FY2027 淨利（2026-09-29）,只作對照,source
+g_anc,0.0,%,Assumed,-0.03,0.03,基準＝公司預想；2025 年起發生會計不正與調查，預想可信度未驗證（Quartr Nidec 摘要（資料商；AI 彙整，日期與期別標示不一致，只作旁證）https://quartr.com/events/nidec-corporation-6594-q2-2026_ojaREW8g）,,FY2027 實績相對公司預想（營收）,第 2 季決算短信延後（公司適時開示 2026-11-16：2027 年 3 月期第 2 四半期決算短信將超過四半期末後 45 日才公布（Minkabu 轉載）https://s.minkabu.jp/news/4666436）；低／高 ±3%,source;source2
+fm_fy26,329.8,百萬美元,Derived,,,physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx 計算!C145（五線歸因基準；下游取數頁無馬達列）,,線 6 無框力矩馬達市場 2026（基準）,線模型只有基準列；低／高需求以線 6 行星滾柱絲杠低／高需求相對基準比例換算（下列，Analogy）,source
+fm_fy30,1901.6,百萬美元,Derived,,,physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx 計算!G145,,線 6 無框力矩馬達市場 2030（基準）,,source
+fm_fy32,4684.2,百萬美元,Derived,,,physical_ai/lines/components/dist/20261116_共用零組件單位經濟_v0.1.xlsx 計算!I145,,線 6 無框力矩馬達市場 2032（基準）,,source
+rp_fy27,0.25,%,Assumed,0.0,0.5,比照 physical_ai/thk、physical_ai/hiwin 爬坡設定,,人形營收爬坡：FY2027 占穩態比例（線性升到 FY2030＝100%）,,
+fx,159.707,¥/US$,Verified,140.0,165.0,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：JPY=X 2026-11-20 收盤 159.707,,美元兌日圓（人形市場換算）,低／高為 Assumed,source
+opx_fy27,=0.215-g27_op/g27_rev,%,Derived,0.1336,0.1636,使基準 FY2027 營業利益＝公司預想 200（基準毛利率 21.5% 寫死於本式）,,"FY2027 營業費用率（錨點：基準毛利率 21.5% − 公司預想營業利益率 200 ÷ 2,800）","錨點費用率 14.4% 低於 FY2026 剔除減損後的 16.0%（Derived：毛利 526.6 − 剔除減損營業利益 94.1 ＝ 432.6，÷ 2,708.7）；改善來源未取得，為承重 Assumed；高案＝接近 FY2026 剔除減損水準",
+opx_step,0.002,pt/年,Assumed,0.0,0.004,結構改革（公司中期計畫數字檢討中，Quartr Nidec 摘要（資料商；AI 彙整，日期與期別標示不一致，只作旁證）https://quartr.com/events/nidec-corporation-6594-q2-2026_ojaREW8g）；每年 0.2pt,,營業費用率每年改善幅度（FY2028–FY2030，三年）,,source
+fin_fy27,=g27_pbt-g27_op,¥B,Derived,,,＝公司預想稅前 180 − 營業利益 200,,業外：金融收益 − 金融費用（FY2027；公司預想隱含）,,
+nonop,-20.0,¥B,Assumed,-40.0,0.0,"FY2027 預想隱含 −20；借款 1,113 億級、現金 852 億（stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/）",,業外：金融收益 − 金融費用（FY2028 起）,,source
+tax_fy27,=(g27_pbt-g27_ni)/g27_pbt,%,Derived,,,＝(180 − 100) ÷ 180；非支配以 0 計,,FY2027 有效稅率（公司預想隱含：稅與非支配合計 ÷ 稅前）,FY2026 稅 126.7 在稅前虧損下仍為費用（stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/），稅負異常原因未查核,source2
+tax_w,0.3,%,Assumed,0.25,0.4,日本法定實效約 30.6%（類比）,,有效稅率（FY2028 起；DCF NOPAT 亦用）,FY2024 37.8%、FY2025 36.3%（Derived，稅 ÷ 稅前）,
+fc_da,0.032,%,Assumed,0.025,0.045,"FY2026 62.6 ÷ 2,708.7 ＝ 2.3%（減損後）；FY2025 79.4 ÷ 2,606.3 ＝ 3.0%；FY2024 114.5 ÷ 2,347.2 ＝ 4.9%（stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/）",,折舊攤銷 ÷ 營收（FY2027 起）,減損後折舊下降，之後隨投資回升,source
+fc_cx,0.045,%,Assumed,0.035,0.055,"FY2026 130.5 ÷ 2,708.7 ＝ 4.8%（stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/）",,資本支出 ÷ 營收（FY2027 起）,印度等計畫視現金延後（Quartr Nidec 摘要（資料商；AI 彙整，日期與期別標示不一致，只作旁證）https://quartr.com/events/nidec-corporation-6594-q2-2026_ojaREW8g）,source;source2
+fc_wc,0.25,%,Assumed,0.15,0.4,未取得營運資金明細；以製造業類比,,營運資金增加 ÷ 營收增量,,
+payout,0.25,%,Assumed,0.0,0.4,公司未決定股利（調查期間，Quartr Nidec 摘要（資料商；AI 彙整，日期與期別標示不一致，只作旁證）https://quartr.com/events/nidec-corporation-6594-q2-2026_ojaREW8g）；FY2026 年度無股利（stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/）,,配息率（FY2028 起；FY2027 為 0）,只用於收支關卡（股利＝配息率 × 前一年淨利）；不進 DCF,source
+eq_26,764.726,¥B,Verified,,,"stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/：Shareholders' equity 764,726",,FY2026 年底歸屬母公司權益,非支配股東權益 −29.438（負值，不計入）,source
+px,1644,¥,Verified,,,"Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：6594.T 2026-11-20 收盤 1,644",,股價（2026-11-20 收盤）,"未還原股利；11-24 資料商頁面價 1,685（只作對照）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_v,1146.0,百萬股,Derived,,,"stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/：Shares Outstanding 1,146（FY2026 加權）；stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/：市值 1.93 兆 ÷ 1,685 ≒ 1,145",,評價日股數（流通股）,庫藏股與選擇權未取得，視為已含,source
+cash_v,852.37,¥B,Verified,,,"stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/：852,370",,現金及約當現金（2026-03-31）,,source
+debt_v,1113.404,¥B,Verified,,,"stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/：Total debt 1,113,404，內含租賃負債 69,885",,有息負債（含租賃負債 69.9）（2026-03-31）,租賃已含，下列租賃代理設 0 避免重複,source
+lease_v,0.0,¥B,Derived,0.0,0.0,已含於 debt_v,,租賃負債代理（已含於有息負債）,,
+inv_v,0.0,¥B,Assumed,,,未取得（FY2026 決算新聞稿摘要無此項）,,其他非流動金融資產,不計入,
+inv_k,1.0,x,Assumed,0.5,,inv_v＝0，無影響,,其他非流動金融資產計入比例,,
+mi_v,0.0,¥B,Assumed,,,"stockanalysis.com Nidec 財報與資產負債表（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/financials/income-statement/ ；…/financials/balance-sheet/：−29,438（負值）；負值不作為加項，取 0",,非支配股東權益（2026-03-31）,保守,source
+stub_frac,0.0,年,Derived,,,評價日 2026-03-31；FY2027 起 6 年全部明確期,,Stub 期（評價日＝資產負債表日，無 Stub）,,
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/nabtesco In!E90、physical_ai/thk 同一取值，跨模型一致；逾期）,,無風險利率（日本 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 physical_ai/nabtesco In!E92 同值）,,日本國家風險溢酬,,
+beta,=0.67*1.14+0.33,x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/：β 1.14（5 年）；Blume 0.67β＋0.33,,β（5 年，Blume 調整）,敏感度 ±0.3（Assumed）；Nidec 近一年因會計調查股價波動特殊，β 可能失真,source
+kd,=rf+0.01,%,Assumed,,,rf ＋ 1.0pt（特別注意銘柄、會計師無法表示意見，信用利差高於一般日本公司；未取得實際利率）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+dps_tgt,0.0,¥,Assumed,,,公司未決定股利（調查期間）；視為 0,,評價日到目標時點之每股股利,,
+t_tgt,"=(tp_date-DATE(2026,3,31))/365",年,Derived,,,評價日到目標價時點,,評價日 2026-03-31 到目標時點 2027-11-20（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Nidec 對同業 10 年前瞻 P/E 比值歷史；Nidec 處於調查與特別注意銘柄，折價合理性另見 Risk 頁）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_thk,pe_smc)",x,Derived,10.68,21.15,5 家中位數；Nidec 業務（車載、家電、小馬達）與這些 FA 與機械零件同業不同，屬 Analogy,,同業前瞻 P/E 中位數（5 家，皆已換算至 2026-11-20；進 Comparable）,低＝5 家最低（THK）；高＝5 家最高（Fanuc）。少於約 8 家不做迴歸,
+pe_self,=11.38*1644/1685,x,Derived,,,"stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/：前瞻 P/E 11.38（1,685 日圓，2026-11-24）× 1,644 ÷ 1,685（分母 EPS 不變）",,Nidec 現行前瞻 P/E（換算至 2026-11-20）,"只作對照，不進模型；隱含共識 EPS 約 148 日圓（共識淨利 177 ÷ 1,146 股＝154，相近）",source
+cons_tp,2353.33,¥,Interested-party,,,"stockanalysis.com Nidec statistics（資料商；頁面 2026-11-24）https://stockanalysis.com/quote/tyo/6594/statistics/：平均 2,353.33、評等 Hold、6 位",,賣方平均目標價（6 位；資料商 2026-11-24 頁面）,只作對照，不進模型,source

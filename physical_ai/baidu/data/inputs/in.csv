@@ -1,0 +1,63 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+oms_q4,11500,RMB m,Assumed,,,Q3'26 11.9、Q2'26 13.1、Q1'26 12.6（十億元；公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm）；第四季延續下滑,,FY2026 第四季線上行銷營收,第四季整體誤差見 g_anc,source
+oth_q4,13500,RMB m,Assumed,,,Q3'26 13.1、Q2'26 12.1、Q1'26 13.4（十億元；公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm）,,FY2026 第四季其他營收（AI 雲、AI 應用、Apollo Go 等）,AI 雲基礎設施 Q3'26 8.2（年增 94%）,source
+iq_q4,6000,RMB m,Assumed,,,"Q3'26 6,007、Q2'26 6,287（公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm）",,FY2026 第四季愛奇藝營收,,source
+g_anc,0.0,%,Assumed,-0.05,0.05,基準＝上列第四季假設,,FY2026 第四季營收相對錨點（各分部同比例）,±5%：第四季為唯一未實現的一季（約占全年 26%）,
+gm_fy26,=1-58579/94207,%,Derived,,,"前三季營業成本 58,579 ÷ 營收 94,207（三季新聞稿相加）",,FY2026 毛利率（前三季實績）,FY2025 43.9%；預測期持平（只影響成本拆分，不影響營業利益）,
+gbm_fy26,=7217/76157,%,Derived,,,"通用業務營業利益 3,416＋3,131＋670 ÷ 營收 26,001＋25,183＋24,973（公司新聞稿：2026 年第二季財務報告（2026-08-18）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results；公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm）",,FY2026 百度通用業務營業利益率（前三季實績）,Q3'26 單季 2.7%,source
+iqm_fy26,=-375/18520,%,Derived,,,"愛奇藝營業利益 −228−105−42 ÷ 營收 6,226＋6,287＋6,007",,FY2026 愛奇藝營業利益率（前三季實績）,,
+tx_fy26,=1955/8822,%,Derived,,,"所得稅 528＋1,000＋427 ÷ 稅前 3,819＋3,208＋1,795",,FY2026 有效稅率（前三季實績）,,
+non_q4,600,RMB m,Assumed,,,"前三季 626、184、1,169（含匯兌損失 −989、−1,160、−1,071）",,FY2026 第四季業外收支,匯兌不可預測，取前三季平均附近,
+cx_q4,8000,RMB m,Assumed,5000,11000,"Q1'26 5,916、Q2'26 11,390、Q3'26 7,349（新聞稿）",,FY2026 第四季資本支出,AI 雲 GPU 投資；晶片供應受限,
+sh_fy26,=(2764+2755+2743)/3,百萬股,Derived,,,"Q1'26 2,764、Q2'26 2,755、Q3'26 2,743 平均（公司新聞稿：2026 年第二季財務報告（2026-08-18）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results；公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm）",,FY2026 稀釋加權股數,,source
+ak_fy26,130,百萬公里,Derived,110,145,"累計 3 億公里（2026-02，公司新聞稿：2025 年第四季及全年財務報告（2026-02）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-fourth-quarter-and-fiscal-year-2025-results）→ 3.5 億（2026-08，公司新聞稿：2026 年第二季財務報告（2026-08-18）https://baidu.gcs-web.com/news-releases/news-release-details/baidu-announces-second-quarter-2026-results）→ 3.9 億（2026-10 底，36Kr Japan 2026-11（引第三季財報：Q3 自駕行駛約 3,400 萬公里、2026-10 底累計逾 3.9 億公里、30 城）https://36kr.jp/504780/）：約每月 1,100 萬公里 × 12",,FY2026 Apollo Go 自駕行駛里程,公司未揭露 Apollo Go 營收、車隊與每趟價格（未找到）,source
+ak_q3,34,百萬公里,Interested-party,,,"36Kr Japan 2026-11（引第三季財報：Q3 自駕行駛約 3,400 萬公里、2026-10 底累計逾 3.9 億公里、30 城）https://36kr.jp/504780/",,Q3'26 自駕行駛里程,公司在財報說明的營運數字,source
+fx_ln,7.2,RMB/US$,Derived,,,線 1a 成品 physical_ai/lines/robotaxi/dist/20261206_Robotaxi單位經濟_v0.2.1.xlsx 每英里價格頁 A14：「匯率 7.2」,,線 1a 人民幣換美元匯率（把線的美元價格與車價換回人民幣）,與現價日匯率（fx）不同；只用於還原線的人民幣口徑,source
+fl_fy26,=ak_q3*4/1.609344*paid_fy26*1000000/(pmd_fy26*365),台,Derived,,,＝Q3'26 行駛里程 × 4 ÷ 1.609344 × 付費占比 ÷（每車日付費英里 × 365）,,FY2026 期末等效車隊（Q3'26 行駛里程年化換算）,等效車隊＝以線稼動率換算的車數，不是公司揭露的車隊（未找到）,
+ap_rd,2500,RMB m/年,Assumed,1500,3600,未揭露（未找到）；線 1a 全成本假設研發分攤 5 億美元／年（百度／小馬平均，約 36 億元）作高案,,Apollo Go 研發與營運支援分攤（FY2026）,分攤只影響 Apollo Go 與本業之間的分配：本業以不含 Apollo Go 的營業利益估值，兩者同時重算,
+ap_rdg,0.03,%/年,Assumed,0.0,0.06,,,Apollo Go 研發分攤年增,,
+own_r,0.8,%,Assumed,0.5,1.0,未揭露（未找到）；中國以自營為主，海外與 Uber、Lyft、當地交通業者合作,,自有車隊比例（新增與汰換車輛中由百度出資者）,,
+el_r,=-470/18520,%,Derived,,,前三季 2026 沖銷 −152−145−173 ÷ 愛奇藝營收（新聞稿）,,分部間沖銷 ÷ 愛奇藝營收,FY2025 −2.55%,
+iq_own,0.4514,%,Interested-party,,,Simply Wall St 愛奇藝持股頁（資料商；資料日 2026-12-04）https://simplywall.st/stocks/us/media/nasdaq-iq/iqiyi/ownership：45.14%,,百度持有愛奇藝經濟權益比例,只用於推算少數股東損益；20-F 原文未核對,source
+cx_lt,0.13,%,Assumed,0.1,0.16,AI 雲維持投資；FY2023 8.3%,,資本支出 ÷ 營收 FY2029 起（FY2028 取與 FY2027 的平均）,,
+fc_wc,0.1,%,Assumed,0.0,0.2,資產負債表營運資金明細未取得,,營運資金增加 ÷ 營收增量,營收下滑年為負（釋出）,
+tax_w,0.2,%,Assumed,0.15,0.25,FY2024 15.5%、FY2025 18.7%、前三季 2026 22.2%（Derived）,,有效稅率（FY2027 起；稅前為正時）,,
+yld,0.03,%,Derived,0.02,0.04,"前三季 2026 利息淨收入 3,443 × 4/3 ÷ 淨現金約 128,751 ≈ 3.6%（新聞稿）",,淨現金收益率（利息淨收入 ÷ 期初淨現金）,基準取 3%（利率下行）,
+eqo,500,RMB m/年,Assumed,0,1500,"FY2025 權益法 3,196、前三季 2026 995；匯兌損益不可預測",,其他業外（權益法、匯兌、其他；FY2027 起）,,
+div_r,0.2,%,Assumed,0.0,0.4,公司預期 2026 年底前宣告首次股利（公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm），金額未揭露（未找到）,,配息率（FY2027 起，歸屬淨利為正時）,買回（US$50 億，至 2028 年底）不計入收支關卡，也未建模,source
+div_fy26,0,RMB m,Assumed,,3000,百度預計 2026 年底前宣布首次股利（公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm），金額與支付日未揭露（未找到）；基準假設 FY2026 內未支付,,FY2026 已付股利,宣布後若在 FY2026 內支付，見高案,source
+dil_g,0.0,%/年,Assumed,-0.02,0.01,"Q1'26 2,764 → Q3'26 2,743（季減約 0.4%，Derived）",,股數年變動（買回與股權報酬淨額）,買回現金流未建模，股數基準持平,
+px,61.900002,US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：BIDU 2026-11-20 收盤 61.90,,股價（2026-11-20 收盤，BIDU ADS）,同檔 9888.HK 收盤 64.05 港元 × 8 ÷ 7.8426 ＝ 65.34 美元（ADS 換算）,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+px_hk,64.050003,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：9888.HK 2026-11-20,,對照：港股 9888.HK 收盤（只作對照，不進模型）,HKD=X 7.8426（同檔）,source
+fx,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,人民幣兌美元（2026-11-20）,公司 Q3'26 換算匯率 6.7045（2026-09-30）,source
+ads_r,8,股,Verified,,,公司 ADS 比例 1 ADS＝8 股 A 類普通股（第五批補充第 2 節）,,每 ADS 代表普通股數,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_v,2743,百萬股,Verified,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：稀釋加權 2,743 百萬股（含選擇權與 RSU 稀釋）",,評價日股數（Q3'26 稀釋加權普通股）,,source
+ltd_v,47357,RMB m,Verified,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：長期定存與持有至到期 47,357",,長期定存與持有至到期投資（2026-09-30）,"公司新聞稿的現金與投資合計（2,766 億元）含此項；DCF 標準規格 3a 計入原始到期日超過 90 天的定存",source
+ltd_k,1.0,x,Assumed,0.0,,基準全數計入（定存與持有至到期債券，到期可收回本金）,,長期定存與持有至到期計入淨現金的比例,低案 0＝不計（資料商淨現金口徑不含此項）,
+cash_v,=31013+155331+ltd_k*ltd_v,RMB m,Derived,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：現金 31,013、短期投資 155,331、長期定存與持有至到期 47,357（受限現金 199 不計，DCF 標準規格 3a）",,現金、短期投資、長期定存與持有至到期（2026-09-30；不含受限現金）,"公司稱現金與投資合計 2,766 億元（含長期投資）",source
+debt_v,=23222+2164+25560+6031+41586+1+6585,RMB m,Derived,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：短期借款 23,222、長期借款 2,164＋25,560、應付票據 6,031＋41,586、可轉債 1＋6,585",,有息負債（短期借款、長期借款、應付票據、可轉債；2026-09-30）,,source
+lease_v,=3875+5579,RMB m,Verified,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：租賃負債流動 3,875、非流動 5,579",,"租賃負債（流動 3,875＋非流動 5,579；2026-09-30）",WACC 負債只算有息借款與租賃,source
+lti_v,43127,RMB m,Verified,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：長期投資淨額 43,127（2025-12-31 44,918）",,長期投資（帳面值，2026-09-30）,持股以帳面值計（上市持股市值本輪未逐檔取得）,source
+lti_k,0.7,x,Assumed,0.5,1.0,股權投資流動性與帳面價值不確定；Q2'26 長期投資減損 464,,長期投資計入比例,,
+mi_v,=9223+12699,RMB m,Verified,,,"公司 6-K 附件 99.1：2026 年第三季未經審計財務報告（2026-11-16）https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm：非控制權益 9,223、可贖回非控制權益（夾層權益）12,699",,少數股東權益（帳面值，含可贖回少數股東權益；2026-09-30）,主要為愛奇藝外部股東（統一口徑：以帳面值扣除）,source
+hd,0.1,%,Assumed,0.0,0.2,大型集團分部加總慣用 10–20%；百度雙重股權、愛奇藝與長期投資流動性,,控股折價（套用於分部價值與長期投資，不含淨現金）,基準 10%,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺同期歷史倍數）,,相對倍數調整係數,第五批補充第 4 節統一口徑,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.05,%,Verified,,,美國 10 年期公債殖利率 5.00%（2026-10-23；與 physical_ai/tesla、pony 同一取值，跨模型一致）,,無風險利率（美國 10 年期公債）,2026-10-23 值，距股價日逾 2 個交易日：逾期（跨模型共用，下次全面改版更新）,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.009,%,Assumed,0.006,0.012,Damodaran 中國 CRP 約 0.8–1.0%（本輪未回原文核對）,,中國國家風險溢酬,與小馬模型同值,
+beta,"=MEDIAN(0.67*0.63+0.33,0.67*0.58+0.33)",x,Derived,0.4364,1.0364,stockanalysis.com BIDU 統計頁（資料商；頁面 2026-12-06，報價日 2026-12-04）https://stockanalysis.com/stocks/bidu/statistics/：5 年 β 0.63；Simply Wall St BIDU 頁（資料商；資料日 2026-12-02）https://simplywall.st/stocks/us/media/nasdaq-bidu/baidu.md：β 0.58,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）,source
+kd_sp,0.005,pt,Assumed,,,美元公司債與人民幣借款混合；與川崎重工模型同口徑（rf＋0.5pt）,,稅前債務成本 − rf,,
+ap_prem,0.04,pt,Assumed,0.02,0.06,小馬模型 WACC 13.4%；Apollo Go 為未獲利新事業,,Apollo Go 分部折現率溢酬（加在集團 WACC 上）,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝折現率（新投資價值中性）；高案 +5pt,,RONIC − 折現率,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,只影響 Apollo Go DCF（其餘分部用倍數）,,WACC 調整（只用於 Sens）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+pe_med,"=MEDIAN(pe_tcehy,pe_baba,pe_ntes,pe_jd,pe_kuai)",x,Derived,,,不含百度本身,,對照：上列五家同業扣現金倍數中位數（只作對照，不進模型）,報價日未取得，只作設定倍數區間的參考,
+iq_mcap,414.0,US$m,Interested-party,,,Simply Wall St 愛奇藝持股頁（資料商；資料日 2026-12-04）https://simplywall.st/stocks/us/media/nasdaq-iq/iqiyi/ownership,,對照：愛奇藝市值（只作對照，不進模型）,報價日 2026-12-04,source
+cons_tp,117.39,US$,Interested-party,,,stockanalysis.com BIDU 統計頁（資料商；頁面 2026-12-06，報價日 2026-12-04）https://stockanalysis.com/stocks/bidu/statistics/：30 位分析師平均 117.39,,對照：賣方平均目標價（只作對照，不進模型）,頁面 2026-12-06（股價日之後）,source
+cons_rev26,126800,RMB m,Interested-party,,,Simply Wall St BIDU 頁（資料商；資料日 2026-12-02）https://simplywall.st/stocks/us/media/nasdaq-bidu/baidu.md,,對照：共識 FY2026 營收（只作對照，不進模型）,口徑：資料商估計,source
+cons_rev27,133900,RMB m,Interested-party,,,Simply Wall St BIDU 頁（資料商；資料日 2026-12-02）https://simplywall.st/stocks/us/media/nasdaq-bidu/baidu.md,,對照：共識 FY2027 營收（只作對照，不進模型）,,source
+cons_ni27,10800,RMB m,Interested-party,,,Simply Wall St BIDU 頁（資料商；資料日 2026-12-02）https://simplywall.st/stocks/us/media/nasdaq-bidu/baidu.md,,對照：共識 FY2027 盈餘（只作對照，不進模型）,資料商未載明 GAAP 或 non-GAAP,source

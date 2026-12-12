@@ -1,0 +1,74 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+brd_26,110,NT$B,Interested-party,100,140,"https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf：2026 AI 伺服器零組件營收超過 NT$1,000 億，由運算板（Bianca／Strata）帶動（凱基 2026-05-08）",,FY2026 GPU 基板與運算板營收（AI 伺服器零組件）,公司：零組件（L10）出貨量逐季增加（2Q26 法說，鉅亨）；金額公司未揭露：未找到,source
+bsh_26,0.5,%,Assumed,0.35,0.7,緯創為 NVIDIA HGX 基板與運算板主要供應商（多家媒體）；份額量化：未找到,,緯創占 NVIDIA＋AMD GPU 基板的份額 2026（只用於換算每顆金額）,FY2026 營收由 brd_26 固定，份額只影響每顆金額的顯示,
+nsv_26,0.15,%,Interested-party,0.13,0.18,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf：2026F 伺服器占營收 85%（凱基）,,2026 年非伺服器（筆電、桌機、顯示器等）÷ 合併營收,https://news.cnyes.com/news/id/6559382：2H26 PC 出貨約減 15%（1H 提前拉貨），營收降幅較小（公司）,source;source2
+gen_26,150,NT$B,Assumed,80,250,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf：交換器 2026 營收成長十倍以上至 NT$160–180 億；一般伺服器需求優於預期（凱基）,,FY2026 緯創本體一般伺服器與交換器營收,本體一般伺服器金額：未找到；本體 AI 系統＝本體營收 − 基板 − 一般伺服器 − 非伺服器（殘差）,source
+g_gen27,0.2,%,Assumed,0.0,0.4,https://news.cnyes.com/news/id/6559382：交換器 2027 年新客戶、持續成長（公司）,,本體一般伺服器與交換器年增 2027,—,source
+g_gen28,0.1,%,Assumed,-0.05,0.25,同上,,本體一般伺服器與交換器年增 2028,—,
+g_gen29,0.08,%,Assumed,-0.05,0.2,同上,,本體一般伺服器與交換器年增 2029,—,
+g_pc27,-0.03,%,Assumed,-0.15,0.05,https://news.cnyes.com/news/id/6559382：記憶體漲價主要影響 PC 與手機（公司）,,非伺服器（筆電等）年增 2027,—,source
+g_pc28,0.0,%,Assumed,-0.1,0.05,同上,,非伺服器年增 2028,—,
+g_pc29,0.0,%,Assumed,-0.1,0.05,同上,,非伺服器年增 2029,—,
+g_wn27,0.1,%,Assumed,0.0,0.25,https://blog.fugle.tw/post/earnings-call-6669-2026-02-26-2：2026 一般伺服器出貨 +20–30%（緯穎）,,緯穎非 AI（一般伺服器）年增 2027,—,source
+g_wn28,0.06,%,Assumed,-0.05,0.2,同上,,緯穎非 AI 年增 2028,—,
+g_wn29,0.05,%,Assumed,-0.05,0.15,同上,,緯穎非 AI 年增 2029,—,
+d_ai,-0.01,pt,Assumed,-0.02,0.0,本體毛利率 2Q26 約 3.9%（合併 − 緯穎推得）；整櫃含轉手 GPU，毛利率低,,本體 AI 系統毛利率（毛額基礎）減非伺服器毛利率,部門別毛利率未揭露：未找到,
+d_brd,0.03,pt,Assumed,0.01,0.05,基板多為客供 GPU（不含 GPU 金額），加工價值占比較高（Assumed）,,GPU 基板毛利率減非伺服器毛利率,未找到,
+d_gen,0.015,pt,Assumed,0.0,0.03,交換器與一般伺服器不含轉手 GPU（Assumed）,,一般伺服器與交換器毛利率減非伺服器毛利率,未找到,
+vrd,-0.002,pt,Assumed,-0.005,0.0,與鴻海模型同值；廣達模型 −0.3 個百分點,,VR 世代起本體 AI 系統毛利率變動（FY2027 起）,公司：營益率可望逐季、逐年改善（2Q26 法說）——為 Interested-party，本版不採上修,
+wgm,0.085,%,Interested-party,0.075,0.095,https://blog.fugle.tw/post/earnings-call-6669-2026-02-26-2：FY2025 8.3%；https://uanalyze.com.tw/articles/3734153022：1H26 8.41%、2Q26 9.26%（緯穎）,,緯穎毛利率（FY2027 起）,只影響合併毛利率顯示；EPS 用營益率 wopm,source
+wopm,0.065,%,Assumed,0.055,0.075,FY2025 6.7%、1H26 6.79%、2Q26 7.27%（緯穎）,,緯穎營業利益率（FY2027 起）,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf：凱基隱含 2027F 淨利率 4.4%（＝營益率約 5.7%）,source2
+wnio,0.78,%,Derived,0.74,0.82,FY2025 51.118 ÷ 63.918＝0.80；1H26 29.084 ÷ 37.66＝0.77（緯穎）,,緯穎淨利 ÷ 營業利益,—,
+q3_rev,1149.090429,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115Q3（2026-11-15 讀取）：營業收入合計 1,149,090,429 千元（1–9 月 2,890,836,071 千元）",,3Q26 合併營收（財報單季）,"https://finance.technews.tw/2026/08/07/wistron-3231-202607-financial-report/、https://finance.technews.tw/2026/09/09/wistron-3231-202608-financial-report/、https://finance.technews.tw/2026/10/08/wistron-3231-202609-financial-report/：7–9 月月營收 3,082.19＋4,600.65＋3,808.06 億＝1,149.09（同值）",source;source2
+q4g,0.05,%,Interested-party,-0.08,0.15,https://stockanalysis.com/quote/tpe/3231/forecast/：共識 FY2026 營收 4.1 兆（4.0–4.2 兆，7 家）隱含 4Q 約 +5%,,4Q26 合併營收季增,https://uanalyze.com.tw/articles/5406456758：AI 伺服器逐季成長、4Q 為今年高峰；筆電季減（公司）,source;source2
+q3_wrev,434.61769,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115Q3（2026-11-15 讀取）（6669 緯穎）：營業收入 434,617,690 千元（1–9 月 989,278,016 千元）",,3Q26 緯穎營收（緯穎財報單季）,"https://finance.technews.tw/2026/10/08/wiwynn-6669-202609-financial-report/：前 9 月 9,892.78 億（緯穎月營收，同值）",source;source2
+q4gw,0.05,%,Assumed,-0.1,0.15,"9 月 1,726 億高於 3Q 月均約 1,449 億（緯穎月營收）",,4Q26 緯穎營收季增,—,
+q_wgm,0.088,%,Interested-party,0.08,0.095,1H26 8.41%、2Q26 9.26%、3Q26 實績 8.87%（緯穎，MOPS）,,4Q26 緯穎毛利率,—,
+q_wopm,0.068,%,Interested-party,0.06,0.075,1H26 6.79%、2Q26 7.27%、3Q26 實績 7.47%（緯穎，MOPS）,,4Q26 緯穎營業利益率,新平台放量初期利潤率較低（Assumed）；v0.4.7 未改,
+q_wnio,0.77,%,Derived,0.74,0.8,1H26 0.77、3Q26 實績 0.72（緯穎，MOPS）,,4Q26 緯穎淨利 ÷ 營業利益,—,
+q_sgm,0.039,%,Derived,0.036,0.042,2Q26 約 3.89%、1H26 約 3.91%、3Q26 實績 4.09%（合併 − 緯穎，MOPS 推得）,,4Q26 緯創本體毛利率,公司：營益率可望逐季改善（2Q26 法說）,
+q_sopx,0.0175,%,Derived,0.016,0.019,2Q26 約 1.74%、3Q26 實績 1.82%（本體毛利 − 本體營業利益，MOPS 推得）,,4Q26 緯創本體營業費用 ÷ 本體營收,凱基：1Q26 本體營益率約 2%,
+q_snio,0.56,%,Derived,0.45,0.65,1H26 約 0.54（1Q26 匯損 13 億，凱基）、FY2025 約 0.56、3Q26 實績約 0.59（Q 頁推得）,,4Q26 緯創本體淨利 ÷ 本體營業利益（含業外、稅、其他少數股權）,業外與稅前利益：未找到（公開摘要未列）,
+stake,0.3768,%,Interested-party,0.35,0.43,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf：緯創持有緯穎 37.68%（凱基 2026-07-28）,,緯創持有緯穎比例（2026 起）,"https://www.cmoney.tw/notes/note-detail.aspx?nid=851483：2024 年為 42.66%（CMoney）；2026 年緯穎現金增資最多 1,800 萬股（富果）",source;source2
+stake25,0.4,%,Assumed,0.3768,0.4266,介於 2024 年 42.66% 與 2026 年 37.68% 之間,,緯創持有緯穎比例（FY2025 拆分用）,只影響 FY2025 本體淨利的拆分,
+q_sh3,=3.18+0.25*21/92,十億股,Derived,,,https://statementdog.com/news/17618：GDR 2.5 億股、每股約 NT$186.24、募資約 NT$460 億、稀釋 7.29%、9 月 10 日發行,,3Q26 加權股數（GDR 9-10 發行 2.5 億股）,https://stockanalysis.com/quote/tpe/3231/：發行前流通股數 3.18B（stockanalysis）,source;source2
+q_sh4,=34.298423/10,十億股,Verified,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（2026-11-15 讀取）：普通股股本 34,298,423 千元 ÷ 面額 10 元（庫藏股、預收股本摘要未列，視為 0）",,4Q26 起股數（9-30 股本 ÷ 面額 10 元）,"v0.4.6 為 3.18＋GDR 0.25＝3.43；股本較 114 年底 31,804,123 千元增 2.494 十億元＝GDR",source
+phi,0.3,x,Derived,0.15,0.6,FY2026 錨點實測（Q 頁）,,緯創本體營業費用成長對本體營收成長的彈性,本體營業費用率 FY2025 約 3.3% → 2Q26 約 1.74%,
+opx_adj,0.0,pt,Assumed,-0.002,0.002,無,,本體營業費用額外占本體營收比（Sens 用；基準 0）,本體營益率約 2%，±0.2 個百分點約 ±10% 本體營業利益,
+snio,0.56,%,Derived,0.45,0.65,同 q_snio,,緯創本體淨利 ÷ 本體營業利益（FY2027 起）,—,
+sh_g,0.0,%,Assumed,0.0,0.01,GDR 後 3.43B（Q 頁）,,股數年變動（FY2027 起）,—,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 年 AI IT 資本支出約 2 倍,,AI 部署係數（Sens 用；FY2027 起）,±20%,
+cons_rev26,4100,NT$B,Interested-party,4000,4200,https://stockanalysis.com/quote/tpe/3231/forecast/：7 家平均 4.1 兆（區間 4.0–4.2 兆；2026-09-16 擷取）,,共識 FY2026 營收,—,source
+cons_eps26,17.09,NT$,Interested-party,16.14,18.14,https://stockanalysis.com/quote/tpe/3231/forecast/：7 家平均 17.09（2026-09-16 擷取）,,共識 FY2026 EPS,https://wantrich.chinatimes.com/news/20260810900002-420101：美系外資與本土投顧 16.67–17.65（2026-08-10）,source;source2
+b_eps27,20.0,NT$,Interested-party,,,https://wantrich.chinatimes.com/news/20260810900002-420101：法人報告估 2027 EPS 可望超過 20 元（未具名）,,法人 FY2027 EPS（下限說法）,較樂觀說法 23.3–26.4（同文，未具名）,source
+b_eps27h,24.85,NT$,Interested-party,23.3,26.4,https://wantrich.chinatimes.com/news/20260810900002-420101（未具名）,,法人 FY2027 EPS（樂觀說法中點）,共識 FY2027（付費）：未找到,source
+k_eps26,13.96,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf,,凱基 FY2026 EPS（2026-05-08，2Q 前）,目標價 225＝15x 2026–27 平均 EPS,source
+k_eps27,18.29,NT$,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf,,凱基 FY2027 EPS（2026-05-08）,—,source
+k_racks,15,千櫃,Interested-party,,,https://www.kgi.com.hk/zh-cn/-/media/files/kgishk/research-reports/tw-reports/wistron_3231-tt_08052026e.pdf：AI 伺服器系統（L10）營收倍增以上，GB 與 VR 約 1.5 萬櫃,,凱基：2026 年 GB 與 VR 出貨櫃數,1Q26 約 3.9–4.0 千櫃、2Q26F 4.0–4.2 千櫃（凱基）,source
+rk_sh,=2350/(2600+2525+2350),%,Interested-party,,,經濟日報 2026-09-10 引述美系券商（網址見 Sources）,,三家 ODM 中緯創的 NVL72 櫃數份額（8 月調查）,櫃數口徑；單月、三家合計（不含 Dell、Supermicro 等）,
+kw_rev26,1361.998,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf,,凱基緯穎 FY2026 營收（07-28）,—,source
+kw_rev27,2368.079,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf,,凱基緯穎 FY2027 營收（07-28）,—,source
+kw_ni27,105.263,NT$B,Interested-party,,,https://www.kgi.com.hk/zh-hk/-/media/files/kgishk/research-reports/tw-reports/wiwynn-6669-tt20260728en.pdf,,凱基緯穎 FY2027 淨利（07-28）,—,source
+px,147,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）（3231.TW；markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.4.8 為 2026-11-13 收盤 171；v0.4.7 為 2026-11-05 收盤 168.5；v0.4.4 為 2026-11-04 收盤 176（Yahoo Finance）,
+pe_ttm,15.09,x,Interested-party,,,https://statementdog.com/analysis/3231：近四季 EPS 12.59,,近 12 月 P/E（財報狗，10-22）,Goodinfo 目前 P/E 14.93,source
+fpe,9.93,x,Interested-party,,,https://stockanalysis.com/quote/tpe/3231/：價格 185.5（2026-09-29 擷取）,,前瞻 P/E（stockanalysis，09-29）,—,source
+cons_feps,=185.5/fpe,NT$,Derived,,,stockanalysis 前瞻 P/E 9.93、價格 185.5（2026-09-29）,,共識前瞻 12 月 EPS（09-29 價格 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_tp,268.71,NT$,Interested-party,165,400,https://stockanalysis.com/quote/tpe/3231/forecast/：17 位分析師平均 268.71、中位數 275、區間 165–400（2026-09-16 擷取）,,市場共識目標價（賣方平均）,https://www.ctee.com.tw/news/20260805700302-430203：本國投顧目標價 300；https://wantrich.chinatimes.com/news/20260810900002-420101：240–243,source;source2
+nim_5y,"=AVERAGE(10.468/862.083,11.162/984.619,11.472/867.057,17.446/1049.256,27.408/2186.523)",%,Derived,,,https://stockanalysis.com/quote/tpe/3231/financials/：FY2021–25 營收與淨利（stockanalysis）,,近五年平均淨利率（FY2021–25，歸屬母公司淨利 ÷ 合併營收；只作參考）,十年平均（2016–2025）：未找到；收斂法改用最後一年 × 0.8（工作單規則）,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.4 起不再用於 DCF，DCF 永續成長率見 J2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均未找到，以 FY2029 × 0.8 代替（工作單規則）；PL 頁情境 B FY2029,,情境 B：FY2032 淨利率收斂目標（FY2029 與「十年平均替代值」的中點＝FY2029 × 0.9）,近五年平均 nim_5y 只作參考,
+fade_mC,0,%,Assumed,,,工作單規則：找不到十年平均用最後一年 × 0.8,,情境 C：FY2032 淨利率收斂目標（十年平均未找到：FY2029 × 0.8）,PL 頁情境 C FY2029,
+wy_px,1325,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）（6669.TW；與 px 同日）,,緯穎股價（2026-11-20 收盤；非控制權益市值用）,"與 px 同日；v0.4.8 為 2026-11-13 收盤 1,635；v0.4.7 為 2026-11-05 收盤 1,650；v0.4.4 為 2026-11-04 收盤 1,785（Yahoo Finance）",
+wy_eq,188.025502,NT$B,Verified,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（2026-11-15 讀取）（6669 緯穎）：歸屬於母公司業主之權益合計 188,025,502 千元",,緯穎股東權益（3Q26；少數股權帳面推算用）,v0.4.6 為 2Q26 137.263（stockanalysis）；緯穎無非控制權益,source
+ws_hold,0.236,%,Interested-party,0.236,0.4,"Simply Wall St 4953 股東表：Wistron Corporation 16,756,254 股（23.6%）（2026-11-06 讀取；網址見 Sources 頁）",,緯創持有緯軟（4953）比例,間接持股：未找到（高值 40% 為 Assumed）；緯軟為緯創子公司（公司簡介）,
+ws_sh,0.07115,十億股,Verified,,,stockanalysis 4953 季資產負債表 2Q26：流通股數 71.15 百萬股 https://stockanalysis.com/quote/tpex/4953/financials/balance-sheet/?p=quarterly（2026-11-06 讀取）,,緯軟流通股數,—,
+ws_px,96.5,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（`closes_20261109_20261120.csv`）（4953.TWO）,,緯軟股價（2026-11-20 收盤）,v0.4.8 為 2026-11-13 收盤 119；v0.4.7 為 2026-11-05 收盤 111.5；v0.4.4 為 2026-11-04 收盤 119（Yahoo Finance）,
+ws_eq,4.095,NT$B,Verified,,,"stockanalysis 4953 季資產負債表 2Q26：Shareholders' Equity 4,095（TWD 百萬）（同上網址）",,緯軟股東權益（2Q26；9-30 未取得）,少數股權帳面 ≈ 本值 ×（1 − ws_hold）；3Q26 值未取得，維持（只進下限 0 的差額項，不影響結果）,
+beta_u,0.792,x,Analogy,,,自算產業 β：TW 伺服器／ODM 同業 6 家（2382 2317 6669 3231 2356 4938）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對台灣加權指數迴歸，Hamada 去槓桿、現金修正）0.69 → Blume 調整 0.792,,產業無槓桿 β（採用）：自算 TW 伺服器／ODM 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組維持 0.792（工作單第二輪修正：只改 Sens 規則）,
+beta_de,=(debt_v+lease_v)/(px*sh_v+mi_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v ＋ 非控制權益市值 mi_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；第三輪修正：合併 EV 含緯穎 100%，E＝母公司市值＋非控制權益市值（主控決定）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數,

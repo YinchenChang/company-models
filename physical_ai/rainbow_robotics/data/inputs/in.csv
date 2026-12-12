@@ -1,0 +1,72 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+mh_asp,120,₩M／台,Assumed,90,150,錨點：FY2025 移動型人形營收約 119 億韓元、RB-Y1 累計銷售逾 130 台（至 2025-12，含 2024 年數十台；TopStarNews 2025-12-10，網址見 Sources 頁）→ 2025 年約 90–110 台、每台約 1.1–1.3 億韓元,,移動型人形每台營收（RB-Y1；百萬韓元／台）,公司售價與年度銷量未找到。只用來把營收換算成台數、對照線模型出貨；FY2027 起每台營收＝本值 × 線模型售價指數。區間 0.9–1.5 億韓元,
+cap_mh,120,台/年,Interested-party,,,edaily 2026-08-14：第 2 季營收 123.1417 億韓元（+97.9%）、營業損失 20.2769 億；上半年移動型人形營收 86.5289 億（占 40.48%）；三星電子營收 第 1 季 24.1361 億、第 2 季 32.6475 億；移動型人形年產能約 120 台 https://en.edaily.co.kr/news/eda202608145748/：年產能約 120 台,,移動型人形年產能（台；只作對照，不進模型）,世宗新廠（2026-06 落成）產能未找到,source
+ss_h1,5.68,₩B,Interested-party,,,SmartToday 2026-10-01：三星電子持股 35%（2023 年 868 億韓元取得 14.7%，2024 年底行使買權）；上半年三星相關營收約 56.8 億韓元（占 26.6%）https://www.smarttoday.co.kr/ko-kr/articles/112188,,三星電子相關營收 2026 上半年（只作對照，不進模型）,占上半年營收 26.6%,source
+ss_q3,6.1,₩B,Interested-party,,,ZDNet Korea 2026-11-17：第 3 季三星電子相關營收約 61 億韓元（文中占比 37.6%，第 2 季 26.8%）；總費用 157 億（+37.7%）、原材料 87 億、人事費 42 億；RB-Y2 規劃明年年中銷售 https://zdnet.co.kr/view/?no=20261117142241,,三星電子相關營收 2026 第 3 季（只作對照，不進模型）,文中占比 37.6% 與 61 ÷ 139＝43.9% 不一致，原文如此，未能核對,source
+ss_cut,0.0,%,Assumed,,0.35,三星電子為最大股東兼最大客戶（2026 前三季約占營收三分之一；Derived）,,尾端：三星相關需求落空時，移動型人形與其他機器人營收自 FY2027 起的扣減比例（基準 0）,事件型尾端風險只進 Sens、不進基準（個股模型原則第 10 節第 19 條）；高案 35% ≈ 三星占比,
+cb_q4,2.8,₩B,Assumed,2.2,3.5,前三季約 78 億韓元（占比 22.1% × 前三季營收；Derived），季均約 26 億,,協作機器人營收 2026 第 4 季,第 4 季季節性略高,
+oth_q4,0.8,₩B,Assumed,0.5,1.1,前三季約 23 億韓元（殘差；Derived），季均約 7.6 億,,其他（零組件、服務等）營收 2026 第 4 季,,
+oth_g,0.05,%/年,Assumed,0.0,0.1,無公司指引,,其他營收年增 FY2027 起,,
+gm_fy26,0.36,%,Derived,0.33,0.39,2026 上半年 36.3%（毛利 77.7 億 ÷ 營收 213.8 億；stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 季度損益頁 https://stockanalysis.com/quote/kosdaq/277810/financials/?p=quarterly）；FY2025 34.9%,,合併毛利率 FY2026,公司未揭露分產品毛利率（未取得）；第 3 季毛利未取得,source
+opex_fy26,25.0,₩B,Derived,23.5,26.5,上半年 113.6 億（毛利 77.7 億 − 營業損失 −35.9 億）；第 3 季約 68 億（總費用 157 億 − 以毛利率 36% 推估的營業成本約 89 億）；第 4 季約同第 3 季,,營業費用 FY2026,TTM（至 2026-06）181 億；FY2025 144 億,
+vopx,0.12,%,Assumed,0.08,0.2,無揭露；類比機器人整機廠銷售與服務費用率約一成至兩成,,變動營業費用 ÷ 營收增量（FY2027 起）,營收增量為正時才計,
+nonop_fy26,2.5,₩B,Assumed,,,FY2025 3.20（稅前 0.72 − 營業利益 −2.48）；TTM 2.88（Derived）,,業外淨額 FY2026（利息收入為主）,,
+nonop,1.5,₩B,Assumed,0.5,2.5,現金與短期金融商品 2026-06-30 合計 559 億韓元 × 約 3–4%，隨現金消耗下降,,業外淨額 FY2027 起,,
+tax_fy26,-1.0,₩B,Assumed,,,FY2025 −0.70、FY2024 −0.78（遞延所得稅利益）；TTM −1.44,,所得稅 FY2026（負值＝利益）,金額小，不設區間,
+tax_w,0.231,%,Analogy,0.209,0.253,類比：韓國法人稅級距（含地方所得稅）約 20.9%–24.2%；2026 年稅率調整後上緣約 25.3%（未回法條核對）,,有效稅率（只對正的稅前利益；虧損不認列稅盾）,虧損結轉未建模（偏保守）,
+div_r,0.0,%,Assumed,,,未配息（派息紀錄未找到）,,股利 ÷ 淨利,只用於收支關卡,
+da_fy26,2.0,₩B,Assumed,,,FY2025 1.07、TTM 1.42；有形資產 2026-06-30 415 億（世宗新廠與總部落成）,,折舊攤銷 FY2026,,
+fc_da,0.04,%,Derived,0.03,0.06,FY2025 3.1%、FY2024 4.7%（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 現金流量表頁 https://stockanalysis.com/quote/kosdaq/277810/financials/cash-flow-statement/）,,折舊攤銷 ÷ 營收（FY2027 起）,新廠轉固後上升，高案 6%,source
+capex_fy26,13.0,₩B,Assumed,10.0,17.0,FY2025 176 億、FY2024 117 億；2026 上半年有形資產取得約 69 億（SmartToday 2026-10-13 轉述 iM 證券）,,資本支出 FY2026,世宗新廠 2026-06 落成後回落,
+fc_cx,0.08,%,Assumed,0.05,0.12,FY2025 52%（建廠期）；量產擴線需求未取得,,資本支出 ÷ 營收（FY2027 起）,,
+fc_wc,0.45,%,Derived,0.3,0.6,FY2025：（應收＋存貨 − 應付）由 161 億增至 244 億，增 83 億 ÷ 營收增量 148 億 ＝ 56%（stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/kosdaq/277810/financials/balance-sheet/）,,營運資金增加 ÷ 營收增量,營運資金 ÷ 營收 FY2025 72%；存貨 2026-06-30 再增至 232 億,source
+px,408000.0,₩,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：277810.KQ 2026-11-20 收盤 408,000",,股價（2026-11-20 收盤，韓元）,"同檔 2026-11-09 收盤 302,500（兩週 +34.9%）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_krw,1334.790039,KRW/USD,Verified,,,"Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：KRW=X 2026-11-20 1,334.79",,韓元兌美元（KRW=X，2026-11-20）,只用於與線模型美元售價對照,source
+fx_hkd,7.8426,HKD/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 2026-11-20 7.8426,,港元兌美元（HKD=X，2026-11-20）,同業換算用,source
+fx_cny,6.6665,CNY/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 6.6665,,人民幣兌美元（CNY=X，2026-11-20）,同業換算用,source
+fx_hc,=fx_hkd/fx_cny,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣,,
+sh_v,19.4,百萬股,Verified,,,"stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/kosdaq/277810/financials/balance-sheet/：19.40 百萬股；TopStarNews 2025-12-10：RB-Y1 累計銷售逾 130 台；發行股數約 1,940 萬股 https://www.topstarnews.net/news/articleView.html?idxno=15901529",,評價日股數（已發行股份）,選擇權／RSU 未行使數量未取得（FY2023 曾認列股份報酬 461 億）→ 不另加；法定原文（事業報告）未能擷取,source
+cash_v,15.914,₩B,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/kosdaq/277810/financials/balance-sheet/,,現金及約當現金（2026-06-30）,2026-09-30 資產負債表未取得,source
+sti_v,40.0,₩B,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/kosdaq/277810/financials/balance-sheet/,,短期金融商品（2026-06-30）,,source
+debt_v,=0.13843+0.27184,₩B,Derived,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） 資產負債表頁（最新欄 2026-06-30）https://stockanalysis.com/quote/kosdaq/277810/financials/balance-sheet/：流動租賃 1.38 億＋非流動 2.72 億,,有息負債（2026-06-30；只有租賃負債）,無借款,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac（下半年約占一半，粗估）,
+rf,0.04436,%,Verified,,,SBS Biz 2026-10-01 債市收盤：韓國國庫債 10 年期 4.436% https://biz.sbs.co.kr/amp/article/20000337916,,無風險利率（韓國國庫債 10 年期）,逾期：取值日 2026-10-01，與股價基準日相差超過 2 個交易日；2026-11-20 值未找到,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.006,%,Assumed,0.004,0.009,類比 Damodaran 對 Aa2 級主權的國家風險溢酬量級；原表未核對（未取得）,,韓國國家風險溢酬,區間 0.4%–0.9%,
+beta_raw,2.07,x,Verified,,,stockanalysis.com（資料商；S&P Global 彙整法定財報；讀取 2026-11-29） statistics 頁 https://stockanalysis.com/quote/kosdaq/277810/statistics/：Beta (5Y) 2.07,,原始 β（資料商 5 年）,第二來源未取得,source
+beta,=0.67*beta_raw+0.33,x,Derived,1.2,2.07,DCF 標準規格第 2 節：兩來源 Blume 調整後中位數；本模型只取得一個來源,,β（Blume 調整：0.67 × 原始 ＋ 0.33）,低 1.2（一般硬體股）；高＝原始值,
+kd,=rf+0.02,%,Assumed,,,rf ＋ 2pt；公司無借款，對 WACC 幾無影響,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC；高案 +5pt,,RONIC − WACC,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節：敏感度須含終值替代法,,終值替代法開關（0＝標準法；1＝終值改用 FCFF(FY2032) ×(1＋g) ÷ (WACC − g)）,基準 0；高＝1 只用於 Sens,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+dps_tgt,0.0,₩,Assumed,,,未配息,,評價日到目標時點之每股股利,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為同業 EV／營收法）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Rainbow 對同業的歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pxp_454910,47500.0,₩,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：454910.KS 2026-11-20 收盤,,股價：斗山機器人 Doosan Robotics 454910.KS（協作機器人）,,source
+sh_454910,64.82,百萬股,Interested-party,,,stockanalysis.com 斗山機器人 statistics 頁（2026-09-10）與 forecast 頁（2026-11-06；2 位分析師）https://stockanalysis.com/quote/krx/454910/forecast/,,股數：斗山機器人,未回公司原文核對,source
+nc_454910,168.69,₩B,Interested-party,,,stockanalysis.com 斗山機器人 statistics 頁（2026-09-10）與 forecast 頁（2026-11-06；2 位分析師）https://stockanalysis.com/quote/krx/454910/forecast/,,淨現金：斗山機器人,資產負債表日未標示,source
+rv_454910,90.22,₩B,Interested-party,,,stockanalysis.com 斗山機器人 statistics 頁（2026-09-10）與 forecast 頁（2026-11-06；2 位分析師）https://stockanalysis.com/quote/krx/454910/forecast/：2027 年平均 902.2 億韓元（2 位分析師）,,FY2027 營收共識：斗山機器人,賣方共識,source
+evs_454910,=(pxp_454910*sh_454910/1000-nc_454910)/rv_454910,x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ 營收,,EV／營收 FY2027：斗山機器人,K-IFRS；韓國掛牌,
+pxp_9880,57.900002,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：9880.HK 2026-11-20 收盤,,股價：優必選 UBTech 9880.HK（人形整機）,,source
+sh_9880,503.401373,百萬股,Verified,,,physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁 sh_v（港交所 2026 中期業績公告）,,股數：優必選,,source
+nc_9880,=2.381213+0.270055-(0.383256+0.486655+0.127416)-0.892396,¥B,Derived,,,physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁 cash_v＋fvtpl_v − debt_v − mi_v（2026-06-30）,,淨現金扣少數股東權益：優必選（人民幣十億）,,source
+evs_9880,=(pxp_9880*sh_9880/1000/fx_hc-nc_9880)/rv_9880,x,Derived,,,＝(港元市值 ÷ 港元／人民幣 − 淨現金) ÷ 營收,,EV／營收 FY2027：優必選,中國企業會計準則；港股,
+pxp_2432,14.4,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：2432.HK 2026-11-20 收盤,,股價：越疆 Dobot 2432.HK（協作機器人、人形）,,source
+sh_2432,439.96,百萬股,Interested-party,,,stockanalysis.com statistics 頁（2026-09-21）；與 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁同一取值,,股數：越疆,未回公司原文核對,source
+nc_2432,2.31,HK$B,Interested-party,,,同上,,淨現金（港元十億）：越疆,,
+rv_2432,1.08,¥B,Interested-party,,,stockanalysis.com forecast 頁「Revenue Next Year」；與 physical_ai/ubtech/dist/20261123_優必選個股模型_v0.1.xlsx In 頁同一取值,,FY2027 營收共識（人民幣十億）：越疆,賣方共識,source
+evs_2432,=(pxp_2432*sh_2432/1000-nc_2432)/(rv_2432*fx_hc),x,Derived,,,＝(股價 × 股數 − 淨現金) ÷ (營收 × 港元／人民幣),,EV／營收 FY2027：越疆,港股,
+ms_all,"=MEDIAN(evs_454910,evs_9880,evs_2432)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；三家差距大（韓國與港股掛牌地差異）,,同業 3 家 EV／營收中位數（進 Comparable）,ROBOTIS（108490.KQ）、Neuromeka（348340.KQ）不在收盤檔：報價日未取得，未納入,
+ms_kr,=evs_454910,x,Derived,,,韓國機器人股的掛牌地溢價,,韓國同業（斗山機器人 1 家）EV／營收（只作對照，不進模型）,另作 Sens 案例,
+ms_hk,"=MEDIAN(evs_9880,evs_2432)",x,Derived,,,,,港股同業（優必選、越疆）EV／營收中位數（只作對照，不進模型）,另作 Sens 案例,
+cons_rev26,71.0,₩B,Interested-party,,,"SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529",,券商預估 FY2026 營收（iM 證券；只作對照，不進模型）,2026-08-19，第 3 季財報前，只作歷史對照；彙整共識未找到（資料商 forecast 頁無法擷取）,source
+cons_rev27,159.0,₩B,Interested-party,,,"SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529",,券商預估 FY2027 營收（iM 證券；只作對照，不進模型）,同上,source
+cons_rev28,314.0,₩B,Interested-party,,,"SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529",,券商預估 FY2028 營收（iM 證券；只作對照，不進模型）,同上,source
+cons_opm28,=131/314,%,Interested-party,,,"SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529",,券商預估 FY2028 營業利益率（iM 證券；只作對照，不進模型）,"營業利益 1,310 億 ÷ 營收 3,140 億",source
+alt_rev27,80.0,₩B,Interested-party,,,alphadistill.com 2026-11-18（AI 分析站，非券商；只作對照）：2027 年營收估 800 億韓元、目標價 47 萬韓元 https://alphadistill.com/report/4245,,AI 分析站預估 FY2027 營收（alphadistill；只作對照，不進模型）,非券商；2026-11-18（第 3 季財報後）,source
+cons_tp,650000.0,₩,Interested-party,,,"SmartToday 2026-10-13（轉述 iM 證券 2026-08-19 報告）：目標價 65 萬韓元＝2028 年每股營收 16,167 韓元 × 40 倍；營收預估 2026 年 710 億、2027 年 1,590 億、2028 年 3,140 億韓元，2028 年營業利益 1,310 億（利益率 41.7%）；上半年毛利率 36.3%、有形資產取得約 69 億、營業現金流出約 65 億 https://www.smarttoday.co.kr/ko-kr/articles/112529",,券商目標價（iM 證券，1 家；只作對照，不進模型）,2026-08-19；以 2028 年營收 × 40 倍；彙整共識目標價未找到,source
+ev_self,=(px*sh_v/1000-(cash_v+sti_v-debt_v))/cons_rev27,x,Derived,,,＝(市值 − 淨現金) ÷ iM 證券 FY2027 營收預估,,Rainbow 現行 EV／券商 FY2027 營收預估（只作對照，不進模型）,,

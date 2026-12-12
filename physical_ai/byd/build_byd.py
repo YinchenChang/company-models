@@ -63,7 +63,9 @@ def mkt(y, v): return ln(CNT, y)[v] / ln(PEN, y)[v]
 # ---------------- In 列 ----------------
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 VOL9 = "4121914-490168-500170"
 sec("A. FY2026 錨點：前三季實績（Hist 頁）＋ 第四季（10、11 月實績銷量＋12 月假設；公司不給營收指引）")

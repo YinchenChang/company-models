@@ -225,6 +225,8 @@ URLNAME = {K3Q: "公司 3Q26 新聞稿與簡報（SEC 6-K）", K2Q: "公司 2Q26
            FOOL3Q: "3Q26 法說逐字稿（Motley Fool）", BN2Q: "2Q26 法說報導（數位時代）", STORM2Q: "2Q26 法說報導（風傳媒）",
            BOFA: "BofA 報告摘要（科技新報 2026-10-14）", FUBON: "富邦證券 e 點通（3711 日線）", MT: "macrotrends", MTROE: "macrotrends ROE", SA: "stockanalysis.com"}
 r = 4; INROW = {}
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue

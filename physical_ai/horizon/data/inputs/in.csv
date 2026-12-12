@@ -1,0 +1,70 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+h1_p,0.925627,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：925,627 千元（H1'25 806,574）",,產品方案營收 H1'26,,source
+h1_l,1.129357,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：1,129,357（H1'25 739,493）",,授權及服務營收 H1'26,,source
+h1_cogs,0.698847,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：698,847（H1'25 525,643）",,營業成本 H1'26,,source
+gm_p_h1,0.362,%,Verified,,,財新 Caixin Global 2026-09-02 https://www.caixinglobal.com/2026-09-02/horizon-robotics-losses-widen-as-rd-spending-stays-high-102481105.html：產品方案毛利率 36.2%（年減 8pt），授權及服務 90.4%（轉述公告）,,產品方案毛利率 H1'26,與公告營業成本、兩條營收相符（授權毛利率由此推得 90.4%）,source
+h1_rnd,2.754997,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：2,754,997（H1'25 2,259,525）",,研發費用 H1'26,,source
+h1_sga,=0.354496+0.327667,RMB bn,Derived,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：銷售 354,496＋管理 327,667（Verified 原文相加）",,銷售及管理費用 H1'26,,source
+h1_imp,0.077012,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,金融資產減值 H1'26,,source
+h1_oi,=0.175069+0.311462,RMB bn,Derived,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：其他收入 175,069＋其他利得 311,462（原文相加）",,其他收入＋其他利得淨額 H1'26,,source
+h1_fin,0.166161,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,財務收益淨額 H1'26,,source
+h1_assoc,-2.074286,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：主要為 D-Robotics 分拆後依權益法認列（其優先股公允價值變動）,,權益法投資損益 H1'26,,source
+h1_fv,5.240607,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：主要為 CARIAD 可轉換貸款隨股價下跌的公允價值利得,,優先股及其他金融負債公允價值變動 H1'26,非現金；2026-08-03 交割後不再發生,source
+h1_tax,0.045848,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,所得稅 H1'26,,source
+h1_disc,2.168735,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：含分拆利得 2,778,754 與 Q1 虧損約 610,000",,停業單位損益 H1'26（D-Robotics）,一次性,source
+h1_ni,3.784345,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：3,784,345；基本 EPS 0.27、稀釋 −0.09；經調整淨虧損 1,671,232",,歸屬母公司淨利 H1'26,,source
+h1_wsh,14054.233,百萬股,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：14,054,233 千股",,加權平均股數 H1'26,,source
+h1_units,2.218,百萬套,Interested-party,,,中國金融信息網轉述 2026 中報（2026-08-31）https://www.cnfin.com/gs-lb/detail/20260831/4463004_1.html：221.8 萬套（+12.1%）,,征程系列出貨 H1'26,公司中報揭露、媒體轉述,source
+h1_cityn,2.0469,百萬台,Interested-party,,,高工智能汽車研究院 2026H1：204.69 萬輛（線模型 追蹤指標!F8 轉述）,,中國城區 NOA（含選裝、預埋）新車 H1'26,研究機構,
+h1_retail,8.61,百萬台,Interested-party,,,新浪汽車 2026-08-26：H1 城市 NOA 162 萬／861 萬（線模型 追蹤指標!F8 轉述）,,中國乘用車國內零售 H1'26,分母 861 萬,
+k2_p,1.05,x,Assumed,0.9,1.2,"H2'25 ÷ H1'25＝(1,622.3 − 806.6) ÷ 806.6＝1.01（公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf、公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf，Derived 參照）",,產品方案 H2 ÷ H1（FY2026）,中國乘用車 1–10 月零售 −22.3%（線模型追蹤指標）；華興：全年 HSD 距年初 30 萬套預期仍有差距,source
+k2_l,1.35,x,Assumed,1.1,1.62,"H2'25 ÷ H1'25＝(1,934.9 − 739.5) ÷ 739.5＝1.62（Derived 參照；授權認列集中下半年）",,授權及服務 H2 ÷ H1（FY2026）,低 1.10：授權費隨新車型定點時點波動,
+k2_x,1.1,x,Assumed,1.0,1.25,"FY2025 研發 5,153.7 含 D-Robotics，H2／H1 無同口徑拆分（未取得）",,營業費用 H2 ÷ H1（FY2026）,,
+cont25,=1.622274+1.934913,RMB bn,Derived,,,"公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf：產品方案 1,622,274＋授權及服務 1,934,913",,FY2025 車載營收（持續經營口徑：產品方案＋授權及服務）,"非車載 201,081 隨 D-Robotics 轉停業單位；FY2026 年增率以此為基期",source
+s_city26,0.228,%,Interested-party,,,中國金融信息網轉述 2026 中報（2026-08-31）https://www.cnfin.com/gs-lb/detail/20260831/4463004_1.html：城區 NOA 晶片份額 22.8%（2025 年 17.9%），次於英偉達,,地平線城區 NOA 晶片份額 2026,線模型 追蹤指標!D11：英偉達 39.43%、地平線 22.82%（高工）,source
+p_oth,200,RMB/套,Assumed,150,260,華興證券 2026-09-25（同花順轉述）https://stock.10jqka.com.cn/20260925/c680283093.shtml：公司稱 2026 年晶片均價 40–50 美元，低階 20–30、中階 90 以上、高階約 500（Interested-party）,,其他 ADAS 每套產品方案營收 2026（J2／J3／J6E/M 入門）,產品方案含晶片＋參考硬體；入門款以 25–35 美元×匯率估；城區 NOA 每套營收由產品方案總額減去本項校準（Derived）,source
+byd_k,0.0,%,Assumed,,0.5,老虎證券異動快訊 2026-06-26（程式產生稿）https://www.itiger.com/news/1102538443：比亞迪為核心客戶、每年約 250 萬顆 J6（程式產生稿，未查核，不作依據）；比亞迪 4nm 璇璣 A3 量產,,比亞迪改用自研晶片：FY2028 起其他 ADAS 套數流失比例（尾端事件；基準 0）,原則第 10 節第 19 條：單一客戶占營收一成以上的事件型風險只進 Sens（高 50%）,source
+gm_l,=1-(h1_cogs-h1_p*(1-gm_p_h1))/h1_l,%,Derived,0.85,0.93,＝1 −（營業成本 − 產品方案 ×(1 − 36.2%)）÷ 授權及服務＝90.4%（與財新轉述一致）,,授權及服務毛利率,低／高 Assumed,
+g_rnd27,0.05,%,Assumed,0.0,0.12,H1'26 +21.9%（公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf，Derived）；創辦人目標約 2028 年損益兩平（財新 Caixin Global 2026-09-02 https://www.caixinglobal.com/2026-09-02/horizon-robotics-losses-widen-as-rd-spending-stays-high-102481105.html，Interested-party）,,研發費用年增 FY2027,研發費用全期三情境相同（不隨營收情境分化：研發是爭奪份額的成本）,source
+g_rndlt,0.03,%/年,Assumed,-0.02,0.07,同上,,研發費用年增 FY2028 起,,
+g_sga,0.04,%/年,Assumed,0.0,0.08,H1'26 銷售 +41.4%、管理 +18.1%（Derived）,,銷售及管理費用年增 FY2027 起,,
+oi,0.35,RMB bn,Assumed,0.15,0.5,FY2025 其他收入 0.335＋其他利得 0.422（公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf）；H1'26 0.487,,其他收入及利得（政府補助、投資收益）FY2027 起每年,利得含金融資產公允價值變動，波動大；基準只計約補助水準,source
+assoc27,-0.4,RMB bn,Assumed,-0.8,0.0,FY2025 −0.853、H1'26 −2.074（含 D-Robotics 優先股公允價值變動；公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf）,,權益法投資損益 FY2027（D-Robotics、Carizon 等；FY2028 減半、FY2029 起 0）,非現金，不進 FCFF；只影響 EPS,source
+y_cash,0.02,%,Derived,0.015,0.03,FY2025 財務收益淨額 0.390 ÷ 期初現金 15.37＝2.5%；H1'26 0.166×2 ÷ 20.8＝1.6%（Derived）,,淨現金收益率（財務收益 ÷ 期初淨現金）,低／高 Assumed,
+tax_w,0.15,%,Analogy,0.1,0.25,類比：中國高新技術企業優惠稅率 15%（法定 25%）,,有效稅率（只對正的稅前利益）,累積虧損抵減未建模（偏保守）,
+fc_da,0.07,%,Interested-party,0.05,0.09,"stockanalysis.com 9660 income statement（讀取 2026-11-23）https://stockanalysis.com/quote/hkg/9660/financials/income-statement/：FY2025 D&A 286.2 百萬 ÷ 營收 3,758＝7.6%；FY2024 13.1%",,折舊攤銷 ÷ 營收,法定現金流量表未取得（中期公告無現金流量表）,source
+fc_cx,0.07,%,Assumed,0.04,0.1,資本承擔 2026-06-30 534.9 百萬（公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf）,,資本支出 ÷ 營收,實績未取得（公告無現金流量表）；無晶圓廠（Fabless），資本支出以研發設備、測試與辦公為主,source
+fc_wc,0.5,%,Derived,0.3,0.7,（應收＋存貨 − 應付 − 合約負債）÷ 營收：2025-12 (1.768＋1.069 − 0.234 − 0.266) ÷ 3.758＝62%；2026-06 (2.438＋1.318 − 0.173 − 0.230) ÷ TTM 4.267＝79%（公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf）,,營運資金增加 ÷ 營收增量,取增量比 50%（應收帳款天數上升趨勢若持續則偏低）,source
+pay_r,0.0,%,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：董事會不建議派發中期股息；FY2025 無股息,,配息率,收支關卡＝FCFF − 股利,source
+px,3.12,HKD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：9660.HK 2026-11-20 收盤 3.12,,股價（2026-11-20 收盤）,"同檔 11-09 收盤 3.675；etnet 市值 538.9 億港元 ÷ 15,873.5 百萬股＝3.40（較早日期，量級相符）",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+cny,6.6665,RMB/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,美元兌人民幣（CNY=X，2026-11-20）,,source
+hkd,7.8426,HKD/USD,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 2026-11-20 收盤 7.8426,,美元兌港元（HKD=X，2026-11-20）,,source
+fx,=cny/hkd,RMB/HKD,Derived,,,＝CNY=X ÷ HKD=X,,人民幣 ÷ 港元（每 1 港元的人民幣）,,
+sh_out,15873.486671,百萬股,Verified,,,"公司公告：CARIAD 可轉換貸款修訂協議交割、發行換股股份（港交所 2026-08-03）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080303525.pdf：15,873,486,671 股（A 類 2,112,766,542＋B 類 13,760,720,129，經濟通 etnet 9660 基本資料（2026-11 讀取）https://content.etnet.com.hk/content/iq/compinfo/tc/quote_ci_basicdata.php?code=9660）",,已發行股數（不含庫存股，2026-08-03 CARIAD 換股後）,"含 CARIAD 換股 1,301,763,486 股；2026-04～05 回購 80,161,800 股列庫存股",source
+sh_rsu,400.0,百萬股,Assumed,0.0,800.0,FY2025 股份支付 0.993 RMB bn（公司 2025 年度業績公告（港交所 2026-03-19）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0319/2026031900927.pdf）,,受限股份單位與選擇權（庫藏股法淨股數）,股數未取得（年報股份激勵明細未讀）；DCF 標準規格第 3 節要求 RSU 全額、選擇權庫藏股法；本列為暫值（約 2.5%）,source
+sh_v,=sh_out+sh_rsu,百萬股,Derived,,,DCF 標準規格第 3 節,,評價日股數,可轉債 635.64 百萬股（換股價 5.55 港元，高於現價）視為負債，不計入,
+cash_v,=14.866064+0.180698,RMB bn,Derived,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：現金 14,866,064＋定存 180,698（Verified 原文相加）",,現金及約當現金＋定期存款（2026-06-30）,,source
+cb_v,=450*cny/1000,RMB bn,Derived,,,公司 2027 年到期 4.5 億美元零息可轉債定價（老虎證券轉述公告，2026-07）https://www.itiger.com/news/1184978776：本金 4.5 億美元、零息、2027-07-27 到期、換股價 5.55 港元,,2027 年到期零息可轉債（2026-07-29 發行，4.5 億美元）,發行款入現金、本金列負債，兩者相抵,source
+cari_cash,=398.9*cny/1000,RMB bn,Derived,,,公司 2027 年到期 4.5 億美元零息可轉債定價（老虎證券轉述公告，2026-07）https://www.itiger.com/news/1184978776：可轉債所得約 3.989 億美元用於支付 CARIAD,,支付 CARIAD 現金（可轉換貸款修訂協議）,公司公告：CARIAD 可轉換貸款修訂協議交割、發行換股股份（港交所 2026-08-03）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080303525.pdf：交割 2026-08-03，現金金額未於公告列示（以募資用途代）,source;source2
+debt_v,=0.79091+0.571002,RMB bn,Derived,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,"借款（2026-06-30；流動 790,910＋非流動 571,002）",,source
+lease_v,0.167623,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,租賃負債（2026-06-30）,,source
+fvtpl_v,4.111145,RMB bn,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf：4,111,145（2025-12 3,502,634）",,以公允價值計量的金融資產（非流動，2026-06-30）,,source
+inv_v,1.636661,RMB bn,Verified,,,公司 2026 中期業績公告（港交所 2026-08-31）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083101009.pdf,,權益法投資（2026-06-30；含 D-Robotics、Carizon）,,source
+inv_k,1.0,x,Assumed,0.5,,基準按帳面全額；低案 50%（D-Robotics 優先股估值、Carizon 虧損）,,金融資產與權益法投資計入比例,,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,6,30))/365",年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac（約下半年）,
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與 AI半導體 勝宏科技模型同一取值，跨模型一致）,,無風險利率（中國 10 年期國債）,現金流為人民幣,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Interested-party,,,Damodaran Country Risk Premium（2026-01 更新）：China CRP 0.91%（與勝宏科技模型同值）,,中國國家風險溢酬,Damodaran（研究者自編表）,source
+beta,"=MEDIAN(0.67*2.35+0.33,0.67*MEDIAN(1.24,2.38,1.47)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com 9660 statistics（2026-10-02 收盤頁）https://stockanalysis.com/quote/hkg/9660/statistics/：地平線 β 2.35（上市約 2 年，樣本短）；同業 5 年 β：Mobileye 1.24、Ambarella 2.38、禾賽 1.47（stockanalysis）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；速騰 0.14 為異常值不列；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.01,%,Assumed,,,rf＋1pt（借款與零息可轉債為主）,,稅前負債成本,負債占資本小,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,人民幣 rf 1.61% 使 g 受限,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 EV/營收 Comparable）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺地平線對同業 10 年 EV/營收比值歷史，上市僅約 2 年）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+ev_med,"=MEDIAN(ev_mbly,ev_amba,ev_hsai,ev_rs)",x,Derived,"=MIN(ev_mbly,ev_amba,ev_hsai,ev_rs)","=MAX(ev_mbly,ev_amba,ev_hsai,ev_rs)",黑芝麻智能 2533.HK 不在收盤檔（報價日未取得），未列,,同業 EV／營收中位數（4 家；少於 8 家不做迴歸）,同業以硬體為主，毛利率低於地平線（授權占營收過半），倍數可能偏低：不調整（rel_k＝1.00）；敏感度低＝4 家最低、高＝4 家最高（Ambarella，唯一無晶圓廠視覺晶片同業）,
+cons_tp,8.14,HKD,Interested-party,,,stockanalysis.com 9660 statistics（2026-10-02 收盤頁）https://stockanalysis.com/quote/hkg/9660/statistics/：18 位分析師平均 8.14、共識 Strong Buy（2026-10-02 頁）,,賣方平均目標價（只作對照，不進模型）,個別：高盛 13.12（09-09）、華興 5.80（09-25）、國泰海通 5.18（07-03）、滙豐 10.7（07-28）,source
+cons_rev26,6.2,RMB bn,Interested-party,,,國泰海通 2026-07-03（智通財經轉述）https://www.zhitongcaijing.com/content/detail/1462860.html：2026／2027／2028 營收 62／88／127 億元,,國泰海通 FY2026 營收預測（只作對照，不進模型）,2026-07 財報前，只作歷史對照；滙豐 07-28 將 2026–28 營收預測下修 22%／26%／30%（滙豐 2026-07-28（長橋轉述）https://longbridge.com/news/294004940）,source;source2

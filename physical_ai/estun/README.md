@@ -4,7 +4,7 @@
 
 **本模型適用《高不確定性預估工作原則》**（`docs/plan/高不確定性預估工作原則.md`）。**未完成與缺口（先讀）：** (1) 資產負債表（現金、有息負債、少數股東權益）本輪未取得，三項以 Assumed 區間估計（淨負債約 13 億元量級，Sens 有案例）；(2) 歷史稅前利益、所得稅、少數股東損益、折舊攤銷、資本支出未取得，PL 歷史欄標「未揭露」，預測用 Assumed；(3) FY2023 的分部營收與毛利率未找到；(4) β 未取得（Assumed 1.1，區間 0.8–1.4），非兩來源 Blume 中位數；(5) 同業只有 4 家日本同業（前瞻 EPS 取自本專案各模型，非市場共識），匯川（A 股）報價在收盤檔但前瞻 EPS 未取得，未進中位數；(6) 2026 年分部營收未取得，以 FY2025 占比外推；(7) 尚未由未參與製作的代理獨立核對。
 
-- 成品：`dist/20261124_埃斯頓個股模型_v0.1.xlsx`（build_id `v0.1+0b6b570b`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_埃斯頓個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261124_埃斯頓個股模型_v0.1.xlsx`（build_id `v0.1+7fe7bcaa`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_埃斯頓個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/estun/build_estun.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）
 - 日期：資料截止日 2026-11-24｜成品日 2026-11-24｜股價基準日 2026-11-20（收盤 24.25 元，深交所）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則。深交所 A 股，另有港股 02715（2026-03 掛牌，股數用 A＋H 總股本 968 百萬股）。全球 AI 與半導體股 2026-11-16 至 11-20 同週大跌，收盤檔下跌非資料錯誤。

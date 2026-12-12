@@ -1,0 +1,48 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+gimt26,0.25,%,Assumed,0.1,0.4,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf：上半年工業搬運 82.2（+34.4%）,,FY2026 工業搬運營收年增,FY2025 −34.6%（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf）；波動大,source;source2
+oi26,-15,RMB m,Assumed,-60,20,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf：上半年 其他收入及虧損淨額 −55.0（匯兌損失 −104.6、利息收入 42.2）、財務成本 −2.7、聯營 5.2 → −52.5,,FY2026 其他收入淨額（含匯兌、利息、補助、財務成本、聯營）,下半年假設 +37.5（利息收入約 35、聯營、無匯兌）,source
+sh_26,=(1337.287-2.62+sh_v)/2,百萬股,Derived,,,"公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf：已發行 1,337,287 千股、庫存股 2,620 千股（6-30）",,FY2026 平均股數,與評價日股數平均（7 月再買回 16.2 百萬股）,source
+oth_rev,2.5,RMB m,Assumed,,,FY2025 2.5、FY2024 6.7、上半年 0.1（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf）,,其他營收（FY2026 起持平）,金額極小,source
+us_sh,=839.187/3171.013,%,Derived,,,"公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf：美國 839.2 ÷ 合併 3,171.0",,美國市場占 FY2025 營收,尾端 Sens 用（第 10 節第 19 條）,source
+us_cut,0.0,%,Assumed,,1.0,基準 0（事件型尾端風險不進基準）；高＝美國營收全數流失,,尾端：FY2027 起美國營收流失比例（關稅或進口限制）,只動營收，不同步調整毛利率（美洲毛利率未取得；海外毛利率 46.6% 高於整體，故本案為下界的反面＝損失偏小）,
+cust_sh,0.106,%,Verified,,,公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf：最大客戶約 10.6%（2024 年 15.5%）；前五大 42.9%,,最大客戶占 FY2025 營收,,source
+cust_cut,0.0,%,Assumed,,1.0,基準 0；高＝最大客戶全數流失,,尾端：FY2027 起最大客戶流失比例,,
+gm0,=(1125.037-359.914+459.893)/(3171.013-1024.722+1283.899),%,Derived,0.33,0.38,TTM＝(FY2025 毛利 − 上半年 2025 ＋ 上半年 2026) ÷ 同口徑營收＝35.7%（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf、公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf）,,毛利率起點（FY2026；最近四季 TTM）,FY2025 35.5%、FY2024 34.8%、上半年 35.8%；海外毛利率 46.2–46.6%、中國較低；低／高 Assumed,source
+e_ox,=((335.076+538.525+270.642)/(282.048+445.637+220.289)-1)/(3171.013/2409.011-1),x,Derived,0.45,0.85,FY2024→FY2025：營業費用 +20.7% ÷ 營收 +31.6%＝0.65（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf）,,營業費用（研發、銷售、行政）對營收成長的彈性,低＝TTM 對 FY2025（費用 +3.7% ÷ 營收 +8.2%＝0.45，Derived）；高 0.85 Assumed（具身智能投入加大）,source
+emb_rd,0.0,RMB m,Assumed,,150.0,"新浪財經 2026-08-29 中期業績報導（具身智能研發 4,450 萬元）https://news.sina.cn/sx/2026-08-29/detail-inipymqr8737793.d.html：上半年具身智能研發 44.5（已在費用基期內）",,具身智能額外研發（FY2027 起每年，另加於研發）,基準 0＝不另加（已含在費用基期）；高＝每年另加 150,source
+imp_r,0.01,%,Derived,0.006,0.014,"FY2025 35.4 ÷ 3,171.0＝1.1%；FY2024 0.6%；上半年 1.2%（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf、公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf）",,應收款減值 ÷ 營收,,source
+oi_lt,30.0,RMB m,Assumed,0.0,60.0,"上半年利息收入 42.2、財務成本 −2.7、聯營 5.2；現金 2,200 減少中",,FY2027 起其他收入淨額（利息收入、補助、聯營、財務成本；不預測匯兌）,匯兌損益不預測（上半年 −104.6、FY2025 −20.5）,
+tax_w,0.15,%,Analogy,0.1,0.25,中國高新技術企業 15%（類比法定優惠稅率）；累計虧損可抵減未建模,,所得稅率（只對正的稅前利益；營業利益同口徑）,FY2025 所得稅 5.1（稅前 −5.3；海外子公司）,
+pay_r,0.0,%,Interested-party,,,公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf：FY2025、FY2024 均未派末期股息,,配息率,只用於收支關卡,source
+px,5.405,HK$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：2590.HK 2026-11-20 收盤 5.405,,股價（2026-11-20 收盤，港元）,11-11 收盤 7.22 → 11-20 5.405（−25.1%，同檔）；52 週區間 5.17–33.50（hk.investing.com 2590 頁（讀取 2026-11-23）https://hk.investing.com/equities/beijing-geekplus-tech）；跌幅主因未找到,source;source2
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hk,7.8426,HKD/USD,Verified,,,Yahoo Finance HKD=X 2026-11-20（physical_ai/data/closes2_20261109_20261120.csv）,,美元兌港元（2026-11-20）,,
+fx_cn,6.6665,CNY/USD,Verified,,,Yahoo Finance CNY=X 2026-11-20（同檔）,,美元兌人民幣（2026-11-20）,,
+hkcny,=fx_hk/fx_cn,HKD/CNY,Derived,,,＝HKD=X ÷ CNY=X,,港元 ÷ 人民幣（每 1 人民幣兌港元）,目標價＝人民幣每股價值 × 本列,
+sh_v,=1337.287-2.62-16.2166,百萬股,Derived,1289.0,,"公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf：已發行 1,337,287 千股、庫存股 2,620 千股（6-30）、7 月再買回 16,216,600 股",,評價日股數（已發行 − 庫存股 − 7 月買回）,"低＝資料商流通股 1,289 百萬股（hk.investing.com 2590 頁（讀取 2026-11-23）https://hk.investing.com/equities/beijing-geekplus-tech；Interested-party，未核對 8–11 月逐筆買回）；RSU／選擇權未取得",source;source2
+bb_post,=16.2166*10/hkcny,RMB m,Assumed,0.0,,均價未取得：假設每股 10 港元（7 月股價約 10–11.7，longbridge 2026-07-09 報導 11.20–11.67 買回、收 10.92）,,6-30 後買回付出現金（7 月 16.2 百萬股）,低＝0,
+cash_v,=2199.917+1.224,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf,,現金及約當現金＋以公允價值計量金融資產（2026-06-30）,定期存款 0（2025 年底 180.6）,source
+debt_v,65.4,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf,,銀行借款（2026-06-30，全部流動）,,source
+lease_v,=16.39+16.876,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf,,租賃負債（2026-06-30；流動 16.39＋非流動 16.88）,,source
+h1fcf,=-285.167-14.939,RMB m,Verified,,,公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf：營業活動淨現金 −285.2、購置資產 −14.9,,2026 上半年實績自由現金流（營業現金流 − 資本支出）,Stub（下半年）FCFF＝FY2026 模型 FCFF − 本列,source
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與中際旭創 v0.4 同一取值，跨模型一致；逾期：與股價基準日相差逾 2 個交易日）,,無風險利率（人民幣 10 年期國債）,,source
+crp,0.0091,%,Interested-party,,,Damodaran Country Risk Premium（2026-01-05）：China 0.91%（與中際旭創 v0.4 同值）,,中國國家風險溢酬,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+beta,"=0.67*MEDIAN(2.05,1.03,1.98,2.34,2.11)+0.33",x,Analogy,=E{r}-0.3,=E{r}+0.3,stockanalysis.com（資料商；讀取 2026-11-23）：KION 2.05、大福 1.03、AutoStore 1.98、Ocado 2.34、Symbotic 2.11（5 年月報酬）,,β（同業 5 家 5 年 β 中位數，Blume 調整）,本公司上市未滿 2 年，個股 β 未取得；第二來源未取得；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.01,%,Assumed,,,rf ＋ 1pt（借款 65.4，占資本很小）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.01,0.04,"DCF 標準規格：3%，且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+fc_da,=(17.347+19.485+3.566)/3171.013,%,Derived,0.008,0.02,"公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf：FY2025 折舊 17.3＋使用權資產 19.5＋攤銷 3.6 ＝ 40.4 ÷ 3,171.0",,折舊攤銷 ÷ 營收,"FY2024 62.5 ÷ 2,409.0＝2.6%",source
+fc_cx,0.025,%,Assumed,0.012,0.041,"FY2025 130.1 ÷ 3,171.0＝4.1%（含新廠）；上半年 14.9 ÷ 1,283.9＝1.2%（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf、公司 2026 年中期業績公告（港交所 2590，2026-08-28）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803684.pdf）",,資本支出 ÷ 營收,取兩者之間；輕資產（委外製造為主未核對）,source
+fc_wc,=((958.208+803.151-1137.519-392.904)-(713.556+1029.457-999.76-610.674))/(3171.013-2409.011),%,Derived,0.07,0.25,（應收＋存貨 − 應付 − 合約負債）的變動 ÷ 營收增量：FY2024→FY2025 (230.9 − 132.6) ÷ 762.0＝12.9%（公司 2025 年報（港交所 2590，2026-04-23）https://www.hkexnews.hk/listedco/listconews/sehk/2026/0423/2026042303218.pdf）,,營運資金增加 ÷ 營收增量,低 7%（FY2024 營運資金 ÷ 營收 5.5%）、高 25%（上半年季節性墊高到 470.2）；Assumed,source
+dps_tgt,0.0,RMB,Assumed,,,未派息,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.7,x,Assumed,0.5,0.9,個股模型原則第 4 節預設各半；v0.1.1 依獨立核對調降 Comparable 權重：Comparable 的上檔幾乎全部來自「倍數向同業中位數收斂」的假設（Analogy），證據不足以與 DCF 等權,,DCF 權重（其餘為 Comparable：EV ÷ 營收）,低＝原則預設各半；高＝幾乎只看 DCF,
+ev_med,"=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo,ev_auto,ev_dobot)",x,Derived,"=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo)","=MEDIAN(ev_auto,ev_dobot)",少於 8 家，不做迴歸（第 10 節第 7 條）,,同業 EV ÷ 近四季營收中位數（6 家，進 Comparable）,敏感度低＝系統群組 4 家中位數；高＝標準化產品群組 2 家中位數（第 18 條：依商業模式並列子群中位數）,
+ev_self,=(px*sh_v/hkcny-(cash_v-debt_v-lease_v-bb_post))/(3171.013-1024.722+1283.899),x,Derived,,,"市值（現價 × 評價日股數 ÷ 匯率）− 淨現金，÷ TTM 營收 3,430.2",,極智嘉現行 EV ÷ 近四季營收（2026-11-20；只作對照，不進模型）,,
+rel_k,1.0,x,Assumed,0.31,,1.00（未調整：缺極智嘉對同業的歷史相對倍數；上市未滿 2 年）,,相對倍數調整係數,低＝現行相對倍數（極智嘉 ÷ 同業中位數，約 0.31；建置時寫入常數）：市場維持現行折價,
+cons_tp,21.92,HK$,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 21.92、中位數 20.31、區間 12.56–38.26（10 位）,,賣方平均目標價（只作對照，不進模型）,財報前（2026-09-05 更新），只作歷史對照,source
+cons_rev26,4200.0,RMB m,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 4.2B（區間 4.0–4.2B，9 位）,,共識 FY2026 營收（只作對照，不進模型）,日期未標示,source
+cons_eps26,0.14,RMB,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 0.14（0.06–0.26）,,共識 FY2026 EPS（只作對照，不進模型）,日期未標示；上半年 EPS −0.13,source

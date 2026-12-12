@@ -149,6 +149,9 @@ IN = [
     ("rel_k", "相對倍數係數（HDS ÷ 同業）", "x", None, 1.0, 2.5, "Assumed", "1.00（未調整：缺 HDS 對同業十年相對倍數歷史）", "", "高案 2.5 倍＝v0.1（2026-11-13 現價口徑）現價對 FY2026 指引 EPS 約 63 倍 ÷ 同業約 20 倍的一半以上（未查核，不作依據；v0.1.1 維持不改）"),
     ("w_dcf", "DCF 權重（Comparable＝1 − 本值）", "%", 0.3, 0.5, 0.7, "Assumed", "個股模型原則第 4 節預設 DCF 50%＋同業倍數 50%", "", ""),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_DRIVERS = [("g27_rob", "FY2027 產業機器人營收年增"), ("ginst", "CY2030 起全球裝機年增"), ("shd", "產業機器人用諧波份額年漂移"),
                ("g27_semi", "FY2027 半導體設備營收年增"), ("gsemi", "FY2028 起半導體設備營收年增"), ("g27_oth", "FY2027 其他用途營收年增"),
                ("goth", "FY2028 起其他用途營收年增"), ("hu32", "CY2032 全球人形出貨"), ("shr_hum", "HDS 人形諧波份額")]

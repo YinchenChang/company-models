@@ -6,7 +6,7 @@
 
 **未完成項目（先看這裡）：** (1) 公司分產品營收（減震器、內飾、底盤、熱管理、電子）與客戶集中度本輪未取得，營收只分汽車零部件與人形致動器兩列；(2) 損益為資料商標準化數字，公司財報原文未直接讀取；(3) 沒有券商逐年預測可對照，Recon 只對照資料商前瞻 EPS 與目標價；(4) 三花智控為最近同業，其前瞻 P/E 來自資料商 2026-11-24 頁面按 11-20 收盤換算；匯川技術、恆立液壓報價日未取得、未進中位數；(5) 獨立核對尚未做。
 
-- 成品：`dist/20261124_拓普集團個股模型_v0.1.xlsx`（build_id `v0.1+10a40da0`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_拓普集團個股模型_v0.1.html`
+- 成品：`dist/20261124_拓普集團個股模型_v0.1.xlsx`（build_id `v0.1+bfc7f49f`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261124_拓普集團個股模型_v0.1.html`
 - 建置：`python3 physical_ai/tuopu/build_tuopu.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）
 - 日期：資料截止日 2026-11-24｜成品日 2026-11-24｜股價基準日 2026-11-20（收盤 48.11 元）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣。上海主板。

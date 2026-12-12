@@ -1,0 +1,58 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+a25_ot,=23492-(8900+5015+3038+6368),€M,Derived,,,"公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255：合併營收 23,492 減四部門合計",,營收 FY2025：其他與調節（含人形、國防等成長領域；Derived）,成長領域（人形、國防）另列於『Others』部門，公司未拆出金額,source
+g26_rev,23500,€M,Interested-party,,,公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255：22.5–24.5bn（2026 前九個月公告確認）,,公司指引中點：FY2026 合併營收,"前九個月營收 17,481（去年同期 17,672）→ Q4 隱含約 6,019（Derived；Q3 5,814）",source
+g26_ot,=g26_rev-(g26_pc+g26_em+g26_vl+g26_bi),€M,Derived,,,合併指引中點減四部門中點,,FY2026 營收：其他與調節（含人形、國防等成長領域；Derived）,,
+ebitm_26,0.045,%,Interested-party,0.035,0.055,公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255：指引 3.5–5.5%；前九個月 4.5%、Q3 4.2%（公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm）,,FY2026 EBIT 利益率（特殊項目前）,基準取前九個月實績 4.5%（亦為指引中點）；低／高＝指引區間,source
+gmr_26,0.188,%,Assumed,0.18,0.195,"FY2025 毛利率 4,322 ÷ 23,492 ＝ 18.4%（Derived，stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）；公司未給指引",,FY2026 毛利率,FY2023 21.5%、FY2024 21.1%（資料商）；基準略高於 FY2025（重組節省與價格），低／高為 Assumed,source
+spi_26,-480,€M,Interested-party,-700,-300,公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm：重組一次性成本約 480；前九個月特殊項目稅後 201、Q3 電動化減損與準備約 220–240,,FY2026 特殊項目（重組、減損；EBIT 層級，負值）,基準取公司揭露的 480；低／高為 Assumed（範圍 300–700）,source
+fin_26,-290,€M,Assumed,-380,-220,FY2025：稅前 −20 − 營業利益 190 ＝ −210；FY2024 −767（含合併相關，Derived，stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）,,FY2026 業外：金融收益 − 費用（含利息）,基準 −290（利息費用 FY2025 274 與 FY2024 275，stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）；Assumed,source;source2
+tax_26,0.35,%,Assumed,0.3,0.45,FY2023 41.7%（240÷575）；FY2025 稅額 372 對稅前 −20（不可比，虧損國家無稅盾）（Derived）,,FY2026 有效稅率,基準 35%；Assumed,
+nci_c,35,€M,Derived,10,50,FY2023 26、FY2025 32（= 稅後 − 歸屬母公司淨利，Derived，stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）,,非支配股東損益（每年）,,source
+g_anc,0.0,%,Assumed,-0.03,0.03,基準＝指引中點（前九個月已實績，偏離只來自 Q4）,,FY2026 實績相對公司指引中點（營收，四部門同比例）,低／高 ±3%,
+da_26,0.05,%,Derived,,,"FY2025 EBITDA（特殊項目前）≈ 淨財務負債 4,915 ÷ 2.1 ＝ 2,340，減 EBIT 936 ＝ D&A 約 1,404（6.0%）（Derived，公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255）",,FY2026 折舊攤銷 ÷ 營收（基準欄）,基準取 5.0% 偏保守（長期應向資本支出收斂）；高案＝6.0% 實績推算,source
+rp_fy27,0.25,%,Assumed,0.0,0.5,比照上銀模型爬坡 2027 25% → 2030 100%（physical_ai/hiwin In 頁）,,人形營收爬坡：FY2027 占穩態比例（線性升到 FY2030＝100%）,,
+fx,1.096972,US$/€,Verified,1.0,1.2,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：EURUSD=X 2026-11-20 收盤 1.096972,,EURUSD（人形市場換算；每歐元美元數）,低／高為 Assumed,source
+mm_gp,0.2,x,Assumed,0.12,0.3,FY2025 毛利率 18.4%；FY2023 21.5%（資料商）；基準取高於平均（量增時固定成本稀釋＋重組節省）,,邊際毛利率（Δ毛利 ÷ Δ營收，相對 FY2026）,減收時同率回落；E-Mobility 虧損縮小的效應已含在此,
+sga_el,0.5,x,Assumed,0.3,0.8,未找到逐年拆分；工業公司研發與管理費用多為固定,,銷管研發費用對營收的彈性（費用年增 ÷ 營收年增）,FY2025 費用含特殊項目 746（Derived），已在 FY2025 列移出,
+sav,300,€M,Interested-party,0,300,"公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm：預期自 2030 年起每年改善約 300（對應裁撤 3,460 人、16 個據點，歐洲 3,460 人其中德國 2,660）",,重組節省：2030 年起年化（EBIT 層級）,公司宣稱；實現度見 sav_k,source
+sav_k,0.6,x,Assumed,0.0,1.0,Assumed；ramp：FY2027 25% → FY2030 100%,,重組節省實現度（扣除再投資、價格讓利）,,
+oth_op,-50,€M,Assumed,-300,0,FY2025 特殊項目 −746、FY2026 −480；續做重組的尾部費用（Assumed）,,其他營業損益淨額（特殊項目、其他）FY2027 起,,
+nonop,-280,€M,Assumed,-380,-200,"FY2025 −210、FY2026 假設 −290；淨財務負債 5,296（2026-09-30）× 約 5% 利率（Derived）",,業外：金融收益 − 金融費用（FY2027 起）,,
+tax_w,0.32,%,Assumed,0.27,0.38,德國法定約 30%；FY2023 41.7%（Derived）,,有效稅率（FY2027 起）,,
+fc_da,=da_26,%,Derived,0.045,0.06,見 da_26：FY2025 推算 6.0%；基準取 5.0%（Assumed）,,折舊攤銷 ÷ 營收（FY2027 起）,,
+fc_cx,0.045,%,Assumed,0.04,0.06,"FY2025 資本支出 974 ÷ 23,492 ＝ 4.1%（公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255）；FY2024 pro forma 1,460（6.0%）",,資本支出 ÷ 營收（FY2027 起）,,source
+fc_wc,0.2,%,Assumed,0.1,0.3,未取得資產負債表分項；汽車零件業約 20% 為類比,,營運資金增加 ÷ 營收增量,,
+rcx_27,250,€M,Assumed,100,400,FY2025 自由現金流含 242 重組與整合現金流出；FY2026 指引含『顯著重組現金流出』（公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255）,,重組現金支出（FY2027；計入營運資金列）,FY2026 的特殊項目已在營業利益扣除，故只加 FY2027–28 尾款,source
+rcx_28,100,€M,Assumed,0,200,同上,,重組現金支出（FY2028）,,
+doe,0.09,%,Derived,,,"FY2025 每股 0.30（提案）× 945 ÷ 權益約 3,123 ＝ 9.1%（Derived）",,股利 ÷ 前一年底權益（股利政策代理）,只用於收支關卡（股利＝比率 × 前一年底權益）；不進 DCF,
+dps_26,0.3,€,Interested-party,,,公司新聞稿「Schaeffler reports solid results for 2025」（2026-03-03）https://www.mynewsdesk.com/fi/schaeffler/pressreleases/schaeffler-reports-solid-results-for-2025-3435255：提案 0.30（上年 0.25）,,FY2026 年內支付之每股股利（FY2025 年度，提案值）,,source
+eq_26,=5296/1.696+130,€M,Derived,,,"公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm：淨財務負債 5,296、槓桿 gearing 169.6% → 權益約 3,123；Q4 淨利以 130 假設（Assumed）",,FY2026 年底歸屬母公司權益（2026-09-30 權益 ＋ Q4 淨利）,,source
+px,4.83,€,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：SHA0.DE 2026-11-20 收盤 4.83,,股價（2026-11-20 收盤）,未還原股利；11-13 收盤 5.54（同檔）。2026-11-23 價 5.07（stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/）,source;source2
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_out,944.88,百萬股,Derived,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/,,流通股數（資料商 944.88 百萬）,公司原文未取得；FY2025 加權股數 945（stockanalysis.com Schaeffler 損益表（資料商；頁面 2026-11 下旬）https://stockanalysis.com/quote/etr/SHA0/financials/income-statement/）；庫藏股、股票報酬未取得，視為 0,source;source2
+sh_v,=sh_out,百萬股,Derived,,,＝流通股數,,評價日股數,,
+cash_v,2280,€M,Derived,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/：現金 2.28B,,現金及約當現金（資料商）,,source
+debt_v,=5296+2280,€M,Derived,,,"公司 2026 年前九個月業績新聞稿（2026-11 初；經 industrial-production.de／computer-automation.de／menafn 轉載，未取得公司原文）https://www.computer-automation.de/robotics-en/financial-results-for-q3-2026-schaeffler-cuts-3-460-jobs-in-europe.htm：2026-09-30 淨財務負債 5,296（2025 年底 4,915；槓桿 2.3x）",,"借款（淨財務負債 5,296 ＋ 現金 2,280）",資料商總負債 8.06B 減現金 2.28B ＝ 5.78B，與公司淨財務負債差 約 484（疑為租賃，未查核）,source
+lease_v,0,€M,Assumed,0,484,見 debt_v 說明,,額外租賃負債代理（資料商與公司淨財務負債差）,基準 0（假設已含在公司淨財務負債內）；高案 484,
+pens_v,800,€M,Assumed,0,1500,未找到 2026-09-30 退休金準備；德國公司大型退休金義務為常識性存在（Assumed）,,退休金負債（淨額；未找到本期值）,"區間 0–1,500；Vitesco 併入後可能更高——此為承重未取得資料",
+inv_v,0,€M,Assumed,,,未取得,,其他非流動金融資產,,
+inv_k,1.0,x,Assumed,,,基準無金額（0）,,其他非流動金融資產計入比例,,
+mi_v,150,€M,Assumed,0,300,未取得（Vitesco 併入後有少數股東）；由非支配損益 32 以 5–10% 報酬倒推約 300–600（Derived 粗估），基準取較低值,,非支配股東權益,,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.0326,%,Verified,,,德國 10 年期公債殖利率：2026-11-09 約 3.26%（Trading Economics 新聞頁 https://tradingeconomics.com/germany/government-bond-yield/news/600706；11-20 值未取得；逾期）,,無風險利率（德國 10 年期公債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0,%,Assumed,,,成熟市場 0（Assumed）,,德國國家風險溢酬,,
+beta,=0.67*1.66+0.33,x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/：5 年 β 1.66（單一來源）,,β（5 年，Blume 調整）,Blume 0.67β＋0.33 ＝ 1.44；敏感度 ±0.3（Assumed）。β 偏高為單一資料商值,source
+kd,=rf+0.025,%,Assumed,0.0476,0.0676,Schaeffler 為投資級邊緣的歐系零組件廠；公債加 2.5pt（Assumed，未查公司債殖利率）,,稅前負債成本,,
+g_cap,0.02,%,Assumed,0.01,0.03,"歐元區名目成長較低：2%（敏感度 1–3%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+dps_tgt,=dps_26,€,Assumed,,,FY2026 年度股利（2027 年股東會）假設同 FY2025 的 0.30,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
+rel_k,1.0,x,Assumed,0.7,,1.00（未調整：缺 Schaeffler 對同業的歷史相對倍數）,,相對倍數調整係數,低案 0.7：歐洲汽車零件、高槓桿（淨負債 ÷ EBITDA 2.3x）、E-Mobility 虧損事業的折價；第 10 節第 18、47 條：列為承重輸入,
+pe_nxt,=9.22*4.18/4.515,x,Derived,,,physical_ai/nexteer/dist/（耐世特個股模型 In 頁同業 P/E 與頁面報價）：2026-11-13 forward P/E 9.22；收盤 4.515 → 4.18（Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv））,,前瞻 P/E：耐世特 1316.HK（轉向系統；換算至 2026-11-20）,,source
+pe_med,"=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_nxt)",x,Derived,9.2,14.0,5 家中位數；未納入（報價日未取得 2026-11-20）：SKF、Continental、Valeo、Forvia、Aumovio、JTEKT,,同業前瞻 P/E 中位數（5 家；進 Comparable）,低＝Schaeffler 自身現行 P/E 9.2（市場已定價的折價，Analogy）；高 14.0（Assumed）；少於約 8 家不做迴歸,
+pe_self,=9.66*4.83/5.07,x,Derived,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/：價格 5.07 時 forward P/E 9.66；分母 EPS 不變 → 約 0.525 歐元（Derived）,,Schaeffler 現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
+cons_tp,8.33,€,Interested-party,,,stockanalysis.com Schaeffler statistics（資料商；價格 2026-11-23 17:37 CET，頁面更新 2026-11-24）https://stockanalysis.com/quote/etr/SHA0/statistics/：平均 8.33、共識 Buy（11 位）,,賣方平均目標價（11 位；資料商頁面 2026-11-23）,只作對照，不進模型,source

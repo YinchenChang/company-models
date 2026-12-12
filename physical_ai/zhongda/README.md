@@ -8,7 +8,7 @@
 
 **未完成項目：** (1) 2026 年三季報原文未直接讀取，前三季營收與淨利取自券商點評，費用、所得稅明細未取得（以上半年比例推算）；(2) 機器人行星減速器與關節模組的營收、單價、客戶未找到；(3) 2023 年分產品營收、2026 年分產品營收未取得；(4) 2026 年 1–9 月資本支出未取得；(5) 賣方目標價未找到（資料商頁未列）；(6) 2025 年報只讀取前半部（附註未讀）；(7) 獨立核對尚待主流程安排。
 
-- 成品：`dist/20261129_中大力德個股模型_v0.1.xlsx`（build_id `v0.1+c3cb8a72`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_中大力德個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
+- 成品：`dist/20261129_中大力德個股模型_v0.1.xlsx`（build_id `v0.1+f5fd5a33`；LibreOffice 重算，0 錯誤值）；HTML 展示層 `dist/20261129_中大力德個股模型_v0.1.html`（`gen_html_json.py` 產生 `html.json`，再以 `tools/company_html/build_company_html.py` 產生）
 - 建置：`python3 physical_ai/zhongda/build_zhongda.py`（需要 soffice；整本重算敏感度與反解；結尾自動跑 in_layout、sens_coverage --require-keycol、model_governance、rating_gate --strict、zero_rows、cached_values、segment_check）；HTML：`python3 physical_ai/zhongda/gen_html_json.py && python3 tools/company_html/build_company_html.py physical_ai/zhongda`，再跑 `tools/company_html/check_company_html.py physical_ai/zhongda` 與 `tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`
 - 日期：資料截止日 2026-11-30｜成品日 2026-11-29｜股價基準日 2026-11-20（收盤 48.36 元，A 股）｜評價日 2026-12-31｜目標時點 2027-11-20
 - 會計年度＝日曆年；單位百萬元人民幣；中國會計準則（法定財報口徑，GAAP）。深圳證券交易所主板。

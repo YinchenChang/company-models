@@ -185,6 +185,9 @@ IN = [
     ("brk_hc_tp", "華創證券目標價", "元", None, 22.3, None, "Interested-party", S_HC, IP_BRK, "只作對照，不進模型"),
     ("brk_sa_tp", "資料商分析師平均目標價（2 家，2026-09-29 頁面）", "元", None, 23.75, None, "Interested-party", S_SA_ST, IP_BRK, "只作對照，不進模型"),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__)
 SCN_DRIVERS = [("g_tb", "渦輪增壓器等傳統汽車零部件 FY2027 起營收年增"), ("sh30", "2030 年人形滾柱絲杠份額"), ("gm_fy30", "FY2030 毛利率")]
 
 YRS = list(range(2023, 2033))

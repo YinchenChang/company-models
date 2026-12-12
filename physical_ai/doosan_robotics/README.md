@@ -1,6 +1,6 @@
 # physical_ai/doosan_robotics — Doosan Robotics（두산로보틱스，斗山機器人，454910.KS）個股模型 v0.1
 
-資料截止日 2026-11-29（2026 第 3 季財報報導與資料商；2026-06-30 資產負債表）；成品日 2026-11-29；股價基準日 2026-11-20（收盤 47,500 韓元）；目標價時點 2027-11-20｜build_id `v0.1+b9981b31`｜成品 `dist/20261129_DoosanRobotics個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
+資料截止日 2026-11-29（2026 第 3 季財報報導與資料商；2026-06-30 資產負債表）；成品日 2026-11-29；股價基準日 2026-11-20（收盤 47,500 韓元）；目標價時點 2027-11-20｜build_id `v0.1+c9fda3c6`｜成品 `dist/20261129_DoosanRobotics個股模型_v0.1.xlsx`（LibreOffice 重算，錯誤值 0）
 
 韓國 KOSPI 上市。報表與股價皆為韓元（K-IFRS 合併；金額十億韓元）。所屬線：線 2a 工業機器人的協作機器人（`physical_ai/lines/industrial_robot/`；地圖分組「協作」）。本 README 的數字由 `build_doosan_robotics.py` 從重算後的成品讀出產生，不手寫。
 
@@ -154,7 +154,7 @@
 | `收支關卡跨頁範圍公式檢查（建置腳本；第四批補充 7）` | 通過（結束碼 0） | 情境 A =SUM(PL!F34:J34)＝-201.803（PL 五格相加 -201.803）；情境 B =SUM(PL!F68:J68)＝-257.896（PL 五格相加 -257.896）；情境 C =SUM(PL!F102:J102)＝-299.575（PL 五格相加 -299.575） |
 | `tools/in_layout/check_in_layout.py` | 通過（結束碼 0） | In 頁版面核對通過（情境專屬 24 列皆已列入對照） |
 | `tools/sens_coverage/check_sens_coverage.py --require-keycol` | 通過（結束碼 0） | 敏感度覆蓋核對通過（27 個有低／高區間的鍵皆有案例或豁免；豁免 0） |
-| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+b9981b31；全部通過 |
+| `tools/model_governance/check_governance.py` | 通過（結束碼 0） | 治理核對：build_id v0.1+c9fda3c6；全部通過 |
 | `tools/model_governance/check_rating_gate.py --strict` | 通過（結束碼 0） | 收支關卡評等檢查：符合：投資建議 強力放空（估值評等 強力放空）；收支合計 -257.9（Val 頁，不通過） |
 | `tools/model_governance/check_zero_rows.py` | 通過（結束碼 0） | 掃描 1 檔；有問題 0 檔；項目 0（新增 0、已知 0）；基準清單可刪 0 |
 | `tools/model_governance/check_cached_values.py` | 通過（結束碼 0） | [通過] physical_ai/doosan_robotics/dist/20261129_DoosanRobotics個股模型_v0.1.xlsx：公式格 1229，全部有快取值（其中刻意回傳空字串 0） 掃描 1 檔；公式格 1229；無快取值的檔 0；刻意回傳空字串的格 0 |

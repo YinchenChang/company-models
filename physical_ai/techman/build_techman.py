@@ -95,6 +95,8 @@ TY = list(range(2025, 2033)); TC = {y: CL(3 + i) for i, y in enumerate(TY)}     
 FY = list(range(2027, 2033))
 
 # ---------------- 讀線模型「下游取數」 ----------------
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def read_lines():
     d = {"cobot": {}, "hum": {}, "price": {}}
     wb = openpyxl.load_workbook(os.path.join(ROOT, S_L2A), data_only=True); ws = wb["下游取數"]
@@ -124,7 +126,7 @@ def in_rows(L):
     R = []
     def sec(t): R.append(("sec", t))
     def inp(key, item, unit, lo, base, hi, tag, src, inc="", note="", nm=None):
-        R.append((key, item, unit, lo, base, hi, tag, src, inc, note, nm or item))
+        R.append(_tdb.own_row((key, item, unit, lo, base, hi, tag, src, inc, note, nm or item), __file__, has_src2=False))
     sec("M0. 市場資料、日期與股數")
     inp("px", "現價（收盤）", "元", N, 171.0, N, "Verified", S_PX + "：4585.TW 171.0", "", "與地圖其他模型同一日；不取較新價格")
     inp("px_date", "股價基準日（as_of）", "日期", N, "=DATE(2026,11,20)", N, "Verified", S_PX, "", "基本面資料截止日 2026-11-29（第 3 季財報 2026-11-12 公告、10 月營收 2026-11-10 公告）")

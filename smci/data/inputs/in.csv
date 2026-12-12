@@ -1,0 +1,47 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+vpg_28,1.0,x,Assumed,0.85,1.2,Rubin Ultra（Kyber）整櫃價格：未找到,,每顆系統價值 2028 ÷ 2027（Rubin 世代）,與廣達、緯穎模型的每 GW 價值變動同區間,
+vpg_29,1.0,x,Assumed,0.85,1.2,同上,,每顆系統價值 2029 ÷ 2027（Rubin 世代）,—,
+mf,1.0,x,Assumed,0.8,1.2,台積電模型 CY2027 商用 GPU 顆數約 1.4 倍（8.35 → 11.2 百萬顆）,,AI 部署係數（Sens 用；CY2027 起）,±20%,
+ais_25,0.7,%,Interested-party,0.65,0.75,公司：FY2025 AI GPU 平台占營收逾七成（法說；原文未逐字取得）,,FY2025 AI GPU 平台 ÷ 營收,量化第二來源：未找到,
+ais_1h,0.85,%,Assumed,0.75,0.9,https://futurumgroup.com/insights/supermicro-q2-fy2026-delivers-breakout-ai-gpu-platform-revenue：2Q FY26 營收由 GB300 NVL72 與 AMD MI355 量產帶動（未給比例）,,1H FY26（2025-07～12）AI GPU 平台 ÷ 營收,公司揭露比例：未找到,source
+ais_q3,0.8,%,Interested-party,0.78,0.85,https://s204.q4cdn.com/707617056/files/doc_financials/2026/q4/V2/FQ426-SMCI-Prepared-Remarks.pdf：3Q 逾 80%（公司）,,3Q FY26（2026-01～03）AI ÷ 營收,https://www.marketbeat.com/instant-alerts/super-micro-computer-q4-earnings-call-highlights-2026-08-11/：同,source;source2
+ais_q4,0.6,%,Interested-party,0.55,0.65,https://s204.q4cdn.com/707617056/files/doc_financials/2026/q4/V2/FQ426-SMCI-Prepared-Remarks.pdf：約 60%，專案出貨時點使比重下降（公司）,,4Q FY26（2026-04～06）AI ÷ 營收,https://www.marketbeat.com/instant-alerts/super-micro-computer-q4-earnings-call-highlights-2026-08-11/：同；公司預期未來逾 80% 營收與 AI 相關、純 AI 約 60–70%,source;source2
+g27,77.0,US$B,Interested-party,72.0,82.0,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：FY2027 營收 720～820 億美元（公司，2026-11-03 上修；原 2026-08-11 為 650～720 億）,,FY2027 營收指引（情境 A＝上緣、B＝中點、C＝下緣）,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：1Q FY27 實績 199.46 億美元＋2Q 指引 195～215 億（1H 約 404 億；全年指引隱含 2H 316～416 億）,source;source2
+rel_28,0.95,x,Assumed,0.85,1.0,Dell、HPE 與 ODM 直供（廣達、緯創、鴻海）爭取 neocloud 與企業訂單；4Q FY26 逾 600 億美元新訂單（公司）,,美超微份額 FY2028 ÷ FY2027（A＝高、B＝基準、C＝低）,最大客戶占 FY2026 營收 28%（公司說明稿）：大客戶轉單為下檔,
+rel_29,0.92,x,Assumed,0.8,1.0,同上,,美超微份額 FY2029 ÷ FY2027,—,
+g_nai27,0.15,%,Assumed,0.0,0.3,https://s204.q4cdn.com/707617056/files/doc_financials/2026/q4/V2/FQ426-SMCI-Prepared-Remarks.pdf：企業與通路營收 4Q FY26 年增 172%（含 AI，公司）,,非 AI（企業、儲存、邊緣）營收年增 FY2027,非 AI 營收分項：未找到；FY2026 非 AI 為殘差（Q 頁）,source
+g_nai28,0.08,%,Assumed,-0.05,0.2,同上,,非 AI 營收年增 FY2028,—,
+g_nai29,0.06,%,Assumed,-0.05,0.15,同上,,非 AI 營收年增 FY2029,—,
+gm_nai,0.15,%,Assumed,0.13,0.18,"FY2023（AI 占比低）GAAP 毛利率約 18%（公司年報，stockanalysis 損益表：毛利 1,283 ÷ 營收 7,123）",,非 AI 營收毛利率,部門別毛利率：未找到；公司 DCBBS 目標毛利率 20%＋（Futurum 轉述）,
+dgm_27,0.005,pt,Interested-party,-0.005,0.015,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：1Q FY27 實績 GAAP 毛利率 12.7%（non-GAAP 12.8%；初步 12.0%–12.5%，客戶與產品組合，公司）；v0.2 未改情境值（待 Andy 判斷）,,FY2027 AI 毛利率 − FY2026 校準值（A＝高、B＝基準、C＝低）,https://s204.q4cdn.com/707617056/files/doc_financials/2026/q4/V2/FQ426-SMCI-Prepared-Remarks.pdf：4Q FY26 17.6%（non-GAAP）約四分之三來自組合與遞延至 FY27 的合約、四分之一來自關稅與存貨跌價回轉（可能不重複）,source;source2
+dgm_28,0.003,pt,Assumed,-0.015,0.015,C：Dell、ODM 價格競爭與 GPU 轉手比重上升；A：液冷與 DCBBS 整體解決方案,,FY2028–FY2029 AI 毛利率 − FY2026 校準值,FY2024 13.8% → FY2025 11.1% → FY2026 10.8%（GAAP；stockanalysis 損益表）,
+q1_rev,19.945832,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：19,945,832 千美元（公司，未經審計）",,1Q FY27（2026-07～09）營收（實績）,https://ir.supermicro.com/news/news-details/2026/Supermicro-Provides-First-Quarter-of-Fiscal-Year-2027-Preliminary-Business-Update/default.aspx：10-20 初步 185～195 億；原指引 145～155 億（4Q FY26 財報說明稿）,source;source2
+q1_gm,=2.541043/19.945832,%,Verified,,,"https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：毛利 2,541,043 ÷ 營收 19,945,832 千美元＝12.7%（公司）",,1Q FY27 毛利率（GAAP，實績）,初步 12.0%–12.5%（2026-10-20）；原指引 10.4%–10.8%（4Q FY26 財報說明稿）,source
+phi,0.4,x,Derived,0.3,0.6,https://s204.q4cdn.com/707617056/files/doc_financials/2026/q4/V2/FQ426-SMCI-Prepared-Remarks.pdf：1Q FY27 GAAP 營業費用約 4.53 億美元（年化約 18.1 億，較 FY2026 14.57 億 +24%）,,營業費用成長對營收成長的彈性,FY2026 實測：營業費用 +24%、營收 +78%（Q 頁），彈性約 0.3；1Q FY27 實績營業費用 4.766 億（年化 19.1 億，+31%；公司 2026-11-03）,source
+opx_adj,0.0,pt,Assumed,-0.002,0.002,無,,營業費用額外占營收比（Sens 用；基準 0）,營益率約 8%，±0.2 個百分點約 ±2.5% 的營業利益,
+nio_f,0.75,%,Derived,0.68,0.8,"FY2026 2,230.5 ÷ 2,770.5＝0.805；稅率 FY2026 19.9%、1Q FY27 指引 20.1%（公司）",,淨利（特別股股利前）÷ 營業利益,1Q FY27 指引隱含約 0.68；1Q FY27 實績 1.5942 ÷ 2.0645＝0.772（利息淨支出 0.28 億、稅率 21.4%；公司 2026-11-03）；v0.2 基準值不變,
+pref_div,=86.25*50/1000*0.07,US$B,Derived,,,"https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Pricing-of-Equity-and-Equity-Linked-Financing-Transactions-To-Fund-AI-Orders/default.aspx：7,500 萬股存託股＋超額配售 1,125 萬股、每股 50 美元、股利率 7.0%，2029-06-01 強制轉換（公司）",,強制可轉換特別股股利（年）,https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Financial-Results/default.aspx：4Q FY26 募得淨額 56 億美元，其中強制可轉換特別股 42 億（公司）；超額配售全數執行為 Assumed,source;source2
+sh27,=(0.749351+0.753)/2,十億股,Derived,,,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：1Q FY27 GAAP 稀釋加權股數 7.4935 億、2Q 指引 7.53 億（公司）,,FY2027 GAAP 稀釋股數（1Q 實績與 2Q 指引平均）,v0.1 為 1Q 指引 7.45 億（https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Fourth-Quarter-and-Full-Fiscal-Year-2026-Financial-Results/default.aspx）,source;source2
+sh_g,0.01,%,Assumed,0.0,0.03,FY2025 6.284 → FY2026 6.973 億股（GAAP 稀釋，含 6 月增資；公司）,,股數年變動（員工股票報酬、可轉債）,1Q FY27 指引股票報酬費用約 1.06 億美元／季（公司）,
+conv_sh,=86.25*(1.5152+1.8182)/2/1000,十億股,Derived,=86.25*1.5152/1000,=86.25*1.8182/1000,https://ir.supermicro.com/news/news-details/2026/Supermicro-Announces-Pricing-of-Equity-and-Equity-Linked-Financing-Transactions-To-Fund-AI-Orders/default.aspx：每股存託股轉換 1.5152～1.8182 股普通股（公司）,,特別股轉換新增股數（FY2030 起；最低～最高轉換率中點）,轉換後特別股股利消失；FY2029 股利以全年計（實際 2029-06 轉換，差約一個月）,source
+sbc_ps,=(0.100223-0.020048)*4/(sh27+part_sh),US$,Derived,,,https://www.sec.gov/Archives/edgar/data/1375365/000137536526000026/exhibit991_20260930.htm：1Q FY27 股票報酬 1.002 億美元、稅效果 0.200 億（公司實績；v0.1 用 1Q 指引 1.06／0.32 億）,,GAAP → non-GAAP EPS 調整（每股；Recon 對共識用）,1Q FY27 non-GAAP 1.81 − GAAP 1.75＝0.06（含參與證券分配與股數差）；FY2026 0.37（公司）,source
+c_rev27,70.0,US$B,Interested-party,63.5,82.0,https://stockanalysis.com/stocks/smci/forecast/：平均 700 億美元（15 位，低 635、高 820；2026-10-22）,,共識 FY2027 營收,https://finance.yahoo.com/quote/SMCI/analysis/：同 700 億（15 位）,source;source2
+c_rev28,81.4,US$B,Interested-party,70.84,92.0,https://finance.yahoo.com/quote/SMCI/analysis/：平均 814 億美元（15 位）,,共識 FY2028 營收,stockanalysis FY2028 需付費：未找到,source
+c_eps27,4.67,US$,Interested-party,3.5,6.4,https://stockanalysis.com/stocks/smci/forecast/：4.67（15 位，低 3.50、高 6.40）,,共識 FY2027 EPS（non-GAAP）,https://finance.yahoo.com/quote/SMCI/analysis/：4.67（18 位）,source;source2
+c_eps28,5.59,US$,Interested-party,,,https://finance.yahoo.com/quote/SMCI/analysis/：5.59（17 位）,,共識 FY2028 EPS（non-GAAP）,第二來源：未找到（tickflow 季度數字前後不一致，不採用）,source
+px,21.65,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（SMCI；markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.3.8 為 2026-11-13 收盤 26.87；v0.3.7 為 2026-11-05 收盤 27.08；v0.3.4 為 2026-11-04 收盤 29.6（Yahoo Finance）,
+pe_ttm,10.12,x,Interested-party,,,https://stockanalysis.com/stocks/smci/statistics/,,近 12 月 P/E（stockanalysis，10-23）,fullratio 9.02（以 non-GAAP EPS）,source
+fpe,7.06,x,Interested-party,,,https://stockanalysis.com/stocks/smci/statistics/,,前瞻 P/E（stockanalysis，10-23）,以 non-GAAP 共識 EPS,source
+cons_feps,=32.94/fpe,US$,Derived,,,stockanalysis 前瞻 P/E 7.06（2026-10-23）,,共識前瞻 12 月 EPS（10-23 價格 32.94 ÷ 前瞻 P/E；non-GAAP）,≈ 共識 FY2027 EPS 4.67,
+cons_tp,43.27,US$,Interested-party,15.0,60.0,https://stockanalysis.com/stocks/smci/forecast/：18 位平均 43.27、中位數 45、最低 15、最高 60（S&P Global，2026-10-22）,,市場共識目標價（賣方平均）,https://tickflow.io/stock/SMCI/forecast：25 位平均 41.44（2026-10-24）；Simply Wall St 08-12：41.75（16 位）,source;source2
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.3 起不再用於 DCF，DCF 永續成長率見 H2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）；FY2030 起特別股已轉換，股利消失,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 特別股股利前淨利率）,—,
+fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim10,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+fade_mC,=nim10,%,Derived,,,In 頁 nim10,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,
+beta_u,1.322,x,Analogy,,,自算產業 β：US 伺服器／EMS 同業 8 家（DELL SMCI HPE HPQ NTAP CLS FLEX JBL）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）1.48 → Blume 調整 1.322,,產業無槓桿 β（採用）：自算 US 伺服器／EMS 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數,

@@ -71,9 +71,11 @@ CAMC = {y: "CDEFGHI"[y - 2026] for y in range(2026, 2033)}
 
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""):
     assert not re.fullmatch(r"[A-Za-z]{1,3}[0-9]+", k) and not re.match(r"[RrCc][0-9]", k), k
-    ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO))
+    ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO), __file__))
 
 sec("A. 市場資料與日期")
 inp("px", "股價（2026-11-20 收盤）", "元", None, 3670.0, None, "Verified", YCL + "：3008.TW 2026-11-20 收盤 3,670.0", "同檔 11-11 5,325（期間高點）、11-17 4,515、11-19 3,980；兩週跌 31%（只作背景）")

@@ -1,0 +1,17 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+grow_q4,0.12,%,Assumed,0.02,0.22,公開資訊觀測站月營收申報，經 https://histock.tw/stock/4585/每月營收 與 https://winvest.tw/News/Detail/97985（2026-11-10）轉錄：2026 年 10 月營收 155.658（年增 14.9%）、1–10 月累計年增 11.4%,,4Q26 營收年增（相對 4Q25；各產品線依 9M26 比重）,,source
+opexq_adj,0.0,%,Assumed,-0.05,0.05,達明機器人 115 年第 3 季合併財務報告（202603_4585_AI1.pdf，2026-11-12 公告）；經 https://financialfilings.com/filings/tri-4585/interim-quarterly-report/2026/76167895/ 擷取：3Q26 營業費用 240.659（研發 121.788 為單季新高）,,4Q26 營業費用相對 3Q26 的增減,,source
+goth,0.05,%/年,Assumed,0.0,0.1,其他占 9M26 營收 1.2%,,其他 營收年增（FY2027 起每年）,,
+gm_base,=Hist!G{gp}/Hist!G{rev},%,Derived,0.48,0.54,9M26 營業毛利 ÷ 營業收入（Hist 頁）,,毛利率（基準＝9M26 實績）,,
+int_yield,=Hist!G{int}/0.75/((Hist!C{fin}+Hist!D{fin})/2),%,Derived,0.02,0.035,9M26 利息收入年化 ÷ 平均金融資產（Hist 頁）；達明機器人 115 年第 3 季合併財務報告（202603_4585_AI1.pdf，2026-11-12 公告）；經 https://financialfilings.com/filings/tri-4585/interim-quarterly-report/2026/76167895/ 擷取：富邦人壽公司債 3.70%、台積電全球公司債有效利率 4.03%–4.35%、台新金特別股 1.665%,,金融資產收益率（利息收入 ÷ 期初金融資產）,,source
+oth_nonop,0.0,NT$M,Assumed,-30.0,30.0,9M26 為 +80.4（含基金評價與匯兌利益）、FY2025 匯兌損失 21.6、FY2024 匯兌利益 31.2（年報）,,其他業外淨額（其他收入＋其他利益及損失 − 財務成本）FY2027 起,,
+tax_lt,0.17,%,Assumed,0.12,0.2,台灣營利事業所得稅率 20%；研發投資抵減使實際稅率較低（近三年 10.6%–12.1%）,,長期有效稅率（FY2032；FY2027 起線性收斂）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格：5%（敏感度 4–6%）,,股權風險溢酬 ERP,,
+beta,"=MEDIAN(blume_a*beta_own+1-blume_a,blume_a*beta_peer+1-blume_a)",x,Derived,"=MEDIAN(blume_a*beta_own+1-blume_a,blume_a*beta_peer+1-blume_a)-0.3","=MEDIAN(blume_a*beta_own+1-blume_a,blume_a*beta_peer+1-blume_a)+0.3",＝MEDIAN(各來源 blume_a × 原始 β ＋ 1 − blume_a),,β（兩來源 Blume 調整後中位數）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,Sens：±1pt,,WACC 調整（Sens 用；基準 0）,,
+fc_cx,=(Hist!G{cx}+Hist!G{cxi})/Hist!G{rev},%,Derived,0.012,0.04,9M26（不動產廠房設備 19.260＋無形資產 8.265）÷ 營收（Hist 頁）,,資本支出（含無形資產）÷ 營收,,
+fc_wc,=Hist!D{wc}/(Hist!G{rev}+Hist!I{rev}),%,Derived,0.15,0.3,2026-09-30（應收＋存貨 − 應付 − 合約負債）÷ 最近四季營收（Hist 頁）,,營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）,,
+pe_peer,"=MEDIAN(pe_fanuc,pe_yask,pe_hiwin,pe_inov,pe_estun)",x,Derived,"=MIN(pe_fanuc,pe_yask,pe_hiwin,pe_inov,pe_estun)",=pe_inov,5 家中位數；少於 8 家不做迴歸,,有獲利工業機器人同業前瞻本益比中位數（5 家）,,
+evs_peer,=evs_dobot,x,Derived,=evs_dobot*0.5,=SQRT(evs_dobot*evs_doosan),協作純同業只有 2 家且相差約 10 倍：基準取越疆（規模與獲利狀況較接近），高＝兩家幾何平均，低＝越疆的一半（Assumed）,,協作純同業 EV ÷ 營收（基準＝越疆；乘 FY2027 營收）,,
+w_evs,0.5,x,Assumed,0.0,1.0,達明有獲利但營業利益率僅約 6%：本益比法反映現有獲利，EV ÷ 營收法反映市場對協作純同業的定價；各半,,核心業務估值中「EV ÷ 營收法」的權重（其餘為本益比法）,,
+dcf_w,0.5,x,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,DCF 權重（其餘為 Comparable）,,

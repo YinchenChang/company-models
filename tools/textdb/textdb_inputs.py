@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""個股與市場模型的輸入表（CSV）：讓建置程式裡寫死的輸入值改由 `<模型資料夾>/data/inputs/in.csv` 擁有
+（規則檔《範圍_AI供應鏈》第 28 條：資料以 CSV 儲存）。
+
+建置程式的用法（在寫 In 頁的迴圈之前加一行）：
+    rows = textdb_inputs.own(rows, __file__)
+`rows` 是建置程式原本的輸入列清單，每列 (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源[, 第二來源, …])；("sec", 標題) 是分節列。
+
+哪些列由 CSV 擁有：只有「低、基準、高三個值在程式裡都是寫死的常數」的列。
+值是從上游模型讀來的、或由其他變數算出來的列，不進 CSV、照舊由程式產生（否則上游一改，這裡會停在舊值）。
+判定方式：匯出時用語法樹讀建置程式原始碼找出寫死的列，再確認執行時該列的值與原始碼的常數相同。
+
+CSV 欄位（前九欄依文字資料庫規格 v0.1 的輸入表）：
+  name, value, unit, tag, low, high, source, date, note_zh, source2, program_fields
+  value＝基準；note_zh＝項目名稱；date 留空（程式裡沒有這項資料）。
+  program_fields：這一列裡仍由程式產生、CSV 不擁有的欄位（例如來源說明裡嵌了上游檔名時的 source），以分號分隔；空白＝全部由 CSV 擁有。
+值的型別：數值照 Python repr 寫出；開頭是 = 的是寫成算式的輸入；其餘是文字；空白＝沒有值。
+
+注意：每週換價的價格輸入在 CSV 裡是錨點值；最新收盤由 tools/weekly_px/hook.py 在建置最後換上（與改造前相同）。
+
+命令列：
+  TEXTDB_INPUTS_EXPORT=1 python3 <建置程式> …      執行一次建置並把 CSV 匯出（搬家時用一次）
+  python3 tools/textdb/textdb_inputs.py literals <建置程式>   列出語法樹找到的寫死列（除錯用）
+"""
+import ast
+import csv
+import os
+import sys
+
+COLS = ["name", "value", "unit", "tag", "low", "high", "source", "date", "note_zh", "source2", "program_fields"]
+I_KEY, I_ITEM, I_UNIT, I_LO, I_BASE, I_HI, I_TAG, I_SRC, I_SRC2 = range(9)
+FIELD_OF = {I_TAG: "tag", I_SRC: "source", I_SRC2: "source2"}
+_NO = object()
+
+
+def csv_path(builder_file):
+    return os.path.join(os.path.dirname(os.path.abspath(builder_file)), "data", "inputs", "in.csv")
+
+
+# ------------------------------------------------------------ 語法樹：找寫死的列
+def _const(node):
+    """只由常數構成的運算式 → 值；否則 _NO。"""
+    for n in ast.walk(node):
+        if isinstance(n, (ast.Name, ast.Call, ast.Attribute, ast.Subscript, ast.JoinedStr, ast.Lambda, ast.IfExp,
+                          ast.ListComp, ast.DictComp, ast.GeneratorExp, ast.Starred)):
+            return _NO
+    try:
+        return eval(compile(ast.Expression(node), "<const>", "eval"), {"__builtins__": {}}, {})
+    except Exception:  # noqa: BLE001
+        return _NO
+
+
+def literal_rows(builder_file):
+    """{鍵: [ {欄位索引: 常數值}, … ]}：原始碼中第一個元素是字串常數、至少 8 個元素的 tuple 或呼叫的位置參數。"""
+    tree = ast.parse(open(builder_file, encoding="utf-8").read())
+    out = {}
+    for n in ast.walk(tree):
+        elts = n.elts if isinstance(n, ast.Tuple) else (n.args if isinstance(n, ast.Call) else None)
+        if not elts or len(elts) < 8:
+            continue
+        k = _const(elts[0])
+        if not isinstance(k, str) or k == "sec":
+            continue
+        vals = {i: _const(e) for i, e in enumerate(elts[:9]) if i >= I_ITEM}
+        if any(vals.get(i, _NO) is _NO for i in (I_LO, I_BASE, I_HI)):
+            continue
+        out.setdefault(k, []).append({i: v for i, v in vals.items() if v is not _NO})
+    return out
+
+
+# ------------------------------------------------------------ CSV 讀寫
+def _enc(v):
+    if v is None:
+        return ""
+    if isinstance(v, bool):
+        raise ValueError(f"輸入不得為布林值：{v!r}")
+    if isinstance(v, (int, float)):
+        return repr(v)
+    s = str(v)
+    if _dec(s) != s:
+        raise ValueError(f"文字輸入會被讀成數值或空白，無法無損存成 CSV：{s!r}")
+    return s
+
+
+def _dec(s):
+    if s == "":
+        return None
+    try:
+        return int(s)
+    except ValueError:
+        pass
+    try:
+        return float(s)
+    except ValueError:
+        return s
+
+
+def _same(a, b):
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a is b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return a == b and isinstance(a, int) == isinstance(b, int)
+    return type(a) is type(b) and a == b
+
+
+def load(path):
+    out = {}
+    with open(path, newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        if rd.fieldnames != COLS:
+            sys.exit(f"{path}：欄位應為 {COLS}，實際 {rd.fieldnames}")
+        for row in rd:
+            if row["name"] in out:
+                sys.exit(f"{path}:{rd.line_num}：鍵重複 {row['name']}")
+            out[row["name"]] = row
+    return out
+
+
+def export(rows, builder_file, has_src2=True):
+    lit = literal_rows(builder_file)
+    path = csv_path(builder_file)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    n = skipped = 0
+    seen = set()
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(COLS)
+        for r in rows:
+            if not r or r[0] == "sec" or len(r) < 8 or not isinstance(r[0], str):
+                continue
+            k = r[0]
+            cands = [c for c in lit.get(k, []) if all(_same(c[i], r[i]) for i in (I_LO, I_BASE, I_HI))]
+            if not cands or k in seen:
+                skipped += 1
+                continue
+            try:
+                vals = [_enc(r[I_BASE]), _enc(r[I_LO]), _enc(r[I_HI])]
+            except ValueError:
+                skipped += 1
+                continue
+            seen.add(k)
+            c = cands[0]
+            prog = [name for i, name in FIELD_OF.items() if i < len(r) and (has_src2 or i != I_SRC2) and not (i in c and _same(c[i], r[i]))]
+            get = lambda i: ("" if i >= len(r) or r[i] is None else str(r[i]))  # noqa: E731
+            w.writerow([k, vals[0], get(I_UNIT), get(I_TAG), vals[1], vals[2], get(I_SRC), "", get(I_ITEM), get(I_SRC2) if has_src2 else "", ";".join(prog)])
+            n += 1
+    print(f"輸入表已匯出：{os.path.relpath(path)}（CSV 擁有 {n} 列；由程式產生、不進 CSV {skipped} 列）")
+    return rows
+
+
+def own(rows, builder_file, has_src2=True):
+    """回傳把 CSV 擁有的欄位換成 CSV 值之後的 rows。has_src2=False：第 9 個元素不是第二來源（例如是備註），CSV 不接管。"""
+    if os.environ.get("TEXTDB_INPUTS_EXPORT") == "1":
+        return export(rows, builder_file, has_src2)
+    path = csv_path(builder_file)
+    if not os.path.exists(path):
+        sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
+    table = load(path)
+    out, used = [], set()
+    for r in rows:
+        k = r[0] if r else None
+        row = table.get(k) if isinstance(k, str) and k != "sec" and len(r) >= 8 else None
+        if row is None:
+            out.append(r)
+            continue
+        used.add(k)
+        prog = set(filter(None, row["program_fields"].split(";")))
+        new = list(r)
+        new[I_LO], new[I_BASE], new[I_HI] = _dec(row["low"]), _dec(row["value"]), _dec(row["high"])
+        for i, name in FIELD_OF.items():
+            if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
+                new[i] = row[name] if row[name] != "" else (None if r[i] is None else "")
+        out.append(tuple(new) if isinstance(r, tuple) else new)
+    diff = [r[0] for r, n in zip(rows, out) if r is not n and any(not _same(r[i], n[i]) for i in (I_LO, I_BASE, I_HI))]
+    if diff:      # 有人改了建置程式裡的值但沒改輸入表（或反過來）：以輸入表為準，並明講
+        print(f"提醒：{len(diff)} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(diff[:10])}{'…' if len(diff) > 10 else ''}")
+    extra = sorted(set(table) - used)
+    if extra:
+        sys.exit(f"{path}：輸入表有 {len(extra)} 個鍵在建置程式裡找不到（{', '.join(extra[:8])}）；請刪掉或改回正確的鍵")
+    return out
+
+
+# ------------------------------------------------------------ 逐列用法（建置程式用 inp(...) 一列一列加的寫法）
+_STATE = {}      # 建置程式路徑 -> dict(table, used, rows)
+
+
+def own_row(row, builder_file, has_src2=True):
+    """inp() 內呼叫：回傳把 CSV 擁有的欄位換成 CSV 值之後的這一列。匯出模式下原樣回傳，建置結束時把 CSV 寫出。
+    建置結束時檢查輸入表裡沒被用到的鍵。
+    has_src2=False：這個建置程式的第 9 個元素不是「第二來源」（例如是備註或旗標），CSV 不接管它。"""
+    import atexit
+    st = _STATE.get(builder_file)
+    if st is None:
+        exporting = os.environ.get("TEXTDB_INPUTS_EXPORT") == "1"
+        path = csv_path(builder_file)
+        if not exporting and not os.path.exists(path):
+            sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
+        st = _STATE[builder_file] = dict(exporting=exporting, table={} if exporting else load(path), used=set(), rows=[], diff=[])
+
+        def finish():
+            if st["exporting"]:
+                export(st["rows"], builder_file, has_src2)
+                return
+            if st["diff"]:
+                print(f"提醒：{len(st['diff'])} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(st['diff'][:10])}")
+            extra = sorted(set(st["table"]) - st["used"])
+            if extra:
+                print(f"警告：{csv_path(builder_file)} 有 {len(extra)} 個鍵這次建置沒用到（{', '.join(extra[:8])}）", file=sys.stderr)
+        atexit.register(finish)
+    if st["exporting"]:
+        st["rows"].append(tuple(row))
+        return row
+    k = row[0] if row else None
+    r = st["table"].get(k) if isinstance(k, str) and len(row) >= 8 else None
+    if r is None:
+        return row
+    st["used"].add(k)
+    prog = set(filter(None, r["program_fields"].split(";")))
+    new = list(row)
+    new[I_LO], new[I_BASE], new[I_HI] = _dec(r["low"]), _dec(r["value"]), _dec(r["high"])
+    for i, name in FIELD_OF.items():
+        if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
+            new[i] = r[name] if r[name] != "" else (None if row[i] is None else "")
+    if any(not _same(row[i], new[i]) for i in (I_LO, I_BASE, I_HI)):
+        st["diff"].append(k)
+    return tuple(new) if isinstance(row, tuple) else new
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "literals":
+        d = literal_rows(sys.argv[2])
+        print(f"{sys.argv[2]}：寫死的列 {len(d)} 個鍵")
+        for k, v in list(d.items())[:20]:
+            print("  ", k, v[0].get(I_LO), v[0].get(I_BASE), v[0].get(I_HI), "" if len(v) == 1 else f"（{len(v)} 處）")
+    else:
+        sys.exit(__doc__)

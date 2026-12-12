@@ -1,0 +1,52 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+g_anc,0.0,%,Assumed,-0.03,0.03,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf：1H26 營收 +3.9%（北美 +2.7%、亞太 +3.2%、EMEASA +11.6%）,,2H26 相對 2H25 的額外年增（各分部同加，於 1H26 分部年增之上）,公司無量化指引（中期公告「未來前景」為定性）；低／高 ±3pt,source
+fx_cny,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20 收盤 6.6665,,匯率 USD/CNY（預測期固定）,,source
+sbw26,0.02,%,Assumed,0.01,0.04,公司 2026 中期業績簡報（地區分部 EBITDA、SbW 專案）https://www.nexteer.com/wp-content/uploads/2026-Interim-Results-Announcement.pdf：2 個 SbW 專案量產（1H26 新增 1 個，首個 ASIL D 全線控）；累計 7 個專案、3 地區、8 家客戶（含 3 個開發中）,,耐世特 2026 中國 SBW 有效份額（÷ 線模型 2026 市場）,"SBW 營收公司未揭露；以 2% × 線模型 2026 市場約 1,098 百萬美元 ≈ 22 百萬美元。線模型 2026 市場 × 媒體所稱份額 35% ≈ 384 百萬美元，與公司 2 個量產專案的規模不符（見對帳頁）",source
+cann,0.3,%,Assumed,0.15,0.45,"SBW 整套價值（線模型 2030 每套 5,249 元）高於 EPS；車型若原用耐世特 EPS，改用 SBW 後原 EPS 營收消失",,SBW 替代自家 EPS 的營收抵減率（÷ SBW 營收）,EPS 單價未取得；以 EPS 約為 SBW 價值的三到四成、且約一半 SBW 車型原為耐世特 EPS 估,
+os26,10.0,US$M,Assumed,5.0,20.0,公司 2026 中期業績簡報（地區分部 EBITDA、SbW 專案）https://www.nexteer.com/wp-content/uploads/2026-Interim-Results-Announcement.pdf：已量產 2 個專案（含北美 Cybertruck 類全線控）,,海外（北美＋EMEASA）SBW 營收 FY2026,公司未揭露 SBW 營收,source
+os_na,0.6,%,Assumed,0.4,0.8,北美為最大客戶（GM）所在；只改分部歸屬,,海外 SBW 中北美占比（其餘歸 EMEASA）,SBW 利益率與抵減率不分地區,
+os_g,0.1,%/年,Assumed,0.05,0.2,海外 L3 與線控法規晚於中國（線 2 框架）,,海外 SBW 營收年增 FY2031–FY2032,,
+m_sbw,0.14,%,Assumed,0.08,0.2,"類比：亞太分部 EBITDA 率 16.6%（2025；Hist 頁）；國產 SBW 每套由 2 萬元以上降到約 8,000 元（線模型 輸入!I32）",,SBW 調整後 EBITDA 率,新品初期折舊與工程費高；降價壓縮利潤,
+m_na,=(h_ebna_1h26+h_ebna_25-h_ebna_1h25)/(h_na_1h26+h_na_25-h_na_1h25),%,Derived,0.065,0.09,"近四季（2H25＋1H26）＝(86＋174.3 − 86) ÷ (1,168.7＋2,290.4 − 1,138.3)",,北美分部調整後 EBITDA 率（傳統業務）,2024 8.1%、2025 7.6%；低／高 Assumed,
+m_ap,=(h_ebap_1h26+h_ebap_25-h_ebap_1h25)/(h_ap_1h26+h_ap_25-h_ap_1h25),%,Derived,0.14,0.18,"近四季＝(120＋243.3 − 116) ÷ (708.3＋1,468.9 − 686.5)",,亞太分部調整後 EBITDA 率（傳統業務）,2024 17.2%、2025 16.6%,
+m_em,=(h_ebem_1h26+h_ebem_25-h_ebem_1h25)/(h_em_1h26+h_em_25-h_em_1h25),%,Derived,0.085,0.125,近四季＝(55＋68.9 − 35) ÷ (447.3＋798.9 − 400.9),,EMEASA 分部調整後 EBITDA 率（傳統業務）,2024 5.0%、2025 8.6%、1H26 12.2%,
+eb_oth,-12.0,US$M,Assumed,-20.0,-5.0,公司 2025 年報（港交所 2026-04-24）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402166.pdf：2024 −20.1、2025 −14.7；1H26 約 +2（簡報合計 263 − 分部 261）,,其他與未分配調整後 EBITDA FY2027 起,,source
+oth_k,2.0,x,Derived,,,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf：1H26 4.6（1H25 16.6）,,其他（Others）分部營收 FY2026 ＝ 1H26 × 本係數，其後持平,占營收約 0.2%,source
+da_r,=(h_da_25+h_da_1h26)/(h_rev_25+h_rev_1h26),%,Derived,0.058,0.066,"FY2025 285.0 ÷ 4,584.2 ＝ 6.2%；1H26 145.6 ÷ 2,328.8 ＝ 6.3%（年報、中期公告附註）",,折舊攤銷 ÷ 營收,含資本化開發費攤銷（4–8 年）,
+adj_x,-12.0,US$M,Assumed,-25.0,0.0,FY2024 −23.0、FY2025 −24.3（開發費減損 2024 46.9、2025 23.4）；1H26 約 −1.5（Hist 頁，Derived）,,減損與其他調整（營業利益 −（調整後 EBITDA − 折舊攤銷））每年,,
+opex_r,=(h_gp_25-h_op_25+h_gp_1h26-h_op_1h26)/(h_rev_25+h_rev_1h26),%,Derived,,,"FY2025 (523.0 − 162.5) ÷ 4,584.2 ＝ 7.9%；1H26 (278.3 − 115.9) ÷ 2,328.8 ＝ 7.0%",,營業費用淨額 ÷ 營收（工程研發＋銷售管理 − 其他收益；只用於拆毛利，不影響營業利益）,毛利＝營業利益＋營業費用淨額（Derived）；營業成本＝營收 − 毛利,
+nonop,4.0,US$M,Assumed,0.0,8.0,FY2025 0.5＋4.9 ＝ 5.3；1H26 0.6 − 2.4＋1.0 ＝ −0.8,,業外（財務收入 − 財務成本 ＋ 合資損益）FY2027 起,淨現金 5 億美元，利息收入隨利率變動,
+tax_w,0.28,%,Assumed,0.22,0.33,FY2023 29.7%、FY2024 35.9%、FY2025 33.0%、1H26 21.6%（Hist 頁，Derived）,,有效稅率,多國稅率（美、墨、中、波）與未認列虧損,
+nci_r,0.08,%,Derived,0.05,0.12,FY2025 10.5 ÷ 112.5 ＝ 9.3%；FY2024 17.8%；1H26 5.0%,,非控股權益損益 ÷ 稅後淨利,中國合資子公司,
+pay_r,0.45,%,Derived,0.35,0.55,公司 2025 年報（港交所 2026-04-24）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402166.pdf：2025 末期股息每股 0.0183 美元（約 45.9 百萬美元）÷ 淨利 102.0 ＝ 45%,,配息率（股利 ÷ 歸屬母公司淨利；次年 7 月支付）,2024 每股 0.0087 美元 ÷ 61.7 ＝ 35%,source
+fc_cx,=(h_cx_24+h_cx_25+h_cx_1h26)/(h_rev_24+h_rev_25+h_rev_1h26),%,Derived,0.056,0.068,"FY2024＋FY2025＋1H26 合計 691.9 ÷ 11,189.1 ＝ 6.2%（FY2024 6.5%、FY2025 5.6%、1H26 6.8%）",,資本支出（購置固定資產＋資本化開發）÷ 營收,與折舊攤銷率相近（維持性為主）；公司稱 2026 年下半年無重大投資計畫（中期公告）,
+fc_wc,0.06,%,Derived,0.02,0.1,（應收＋存貨 − 應付）÷ 營收：FY2024 5.4%、FY2025 5.6%（Hist 頁）,,營運資金增加 ÷ 營收增量,,
+px,4.18,HK$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：1316.HK 2026-11-20 收盤 4.18,,股價（2026-11-20 收盤）,未還原股利；11-13 收盤 4.515（同檔）,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+px_prev,4.515,HK$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：1316.HK 2026-11-13 收盤 4.515,,對照：2026-11-13 收盤（資料商前瞻 P/E 頁面日；只作對照，不進模型）,pe_self 換算用,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx_hkd,7.8426,HK$/US$,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：HKD=X 2026-11-20 收盤 7.8426,,匯率 USD/HKD,每股美元價值 × 本匯率 ＝ 港元,source
+sh_v,2509.824293,百萬股,Verified,,,"公司 2025 年報（港交所 2026-04-24）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042402166.pdf：已發行 2,509,824,293 股；1H26 加權平均 2,509,824 千股（中期公告）",,評價日股數（2025-12-31 已發行股數；無庫藏股）,"購股權 1,085,500 股（計畫 2024-06-05 屆滿；履約價未取得，占 0.04%，不計）",source
+cash_v,=596.506+0.103,US$M,Derived,,,"公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf：596,506＋103 千美元（Verified 原文相加）",,現金及約當現金＋受限存款（2026-06-30）,,source
+debt_v,=0.147+51.213,US$M,Derived,,,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf,,"借款（2026-06-30；流動 147＋非流動 51,213 千美元）",,source
+lease_v,=8.509+21.095,US$M,Derived,,,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf,,"租賃負債（2026-06-30；流動 8,509＋非流動 21,095 千美元）",,source
+mi_v,53.491,US$M,Verified,,,公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf,,非控股權益（帳面，2026-06-30）,以帳面扣除（DCF 標準規格第 3 節）,source
+div_jul,45.93,US$M,Verified,,,"公司 2026 中期業績公告（港交所 2026-08-12）https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200874.pdf：董事會 2026-06-17 宣派約 45,930 千美元，7 月 9 日支付",,2026-07-09 支付的 2025 末期股息（2026-06-30 現金之後流出）,,source
+stub_frac,0.5,年,Derived,,,,,Stub 期（2026-06-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.0515,%,Verified,,,Trading Economics 美國 10 年期公債（2026-11-13 約 5.15%；與 tesla_robotaxi 同一取值，跨模型一致）https://tradingeconomics.com/united-states/government-bond-yield/news/598729,,無風險利率（美國 10 年期公債；現金流為美元）,2026-11-13 值，較股價基準日早 5 個交易日：逾期（跨模型一致，下次全面改版更新）,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.008,%,Assumed,0.004,0.012,未查 Damodaran 當期值；以營收加權約 0.8% 假設,,國家風險溢酬（營收加權：中國 27%、墨西哥 24%、波蘭 12%）,,
+beta,"=MEDIAN(0.67*1.85+0.33,0.67*0.67+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com（資料商）：耐世特 5 年 β 1.85（2026-11-13）；同業 5 家 5 年 β 中位數 0.67（現代摩比斯 1.36、電裝 0.61、NSK 0.53、捷太格特 0.67、拓普 0.80）,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；兩來源差距大（2.01 vs 0.78）；敏感度 ±0.3（Assumed）,source
+kd,=rf+0.01,%,Assumed,,,rf ＋ 1pt（負債極少）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
+rel_k,1.0,x,Assumed,0.75,,1.00（未調整：缺耐世特對同業的歷史相對 P/E）,,相對倍數調整係數,低案 0.75 ≈ 現行前瞻 P/E 對同業中位數比（控股股東、港股流動性、客戶集中折價持續）；第 10 節第 18 條：列為承重輸入,
+pe_jtekt,11.28,x,Interested-party,,,"stockanalysis.com（資料商）：2026-11-13 頁面值 11.28（報價 2,088.5 日圓）",,前瞻 P/E：捷太格特 6473.T（轉向；報價日未取得 2026-11-20）,報價日未更新：6473.T 不在收盤 csv，未換算到 2026-11-20,source
+pe_med,"=MEDIAN(pe_mobis,pe_denso,pe_nsk,pe_tuopu,pe_jtekt)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；伯特利 603596.SS 資料商頁面日期不明，不列,,同業前瞻 P/E 中位數（5 家）,,
+pe_self,=9.22*px/px_prev,x,Derived,,,stockanalysis.com（資料商）：2026-11-13 forward P/E 9.22 × 2026-11-20 收盤 ÷ 11-13 收盤,,耐世特現行前瞻 P/E（換算至 2026-11-20；只作對照，不進模型）,,source
+cons_tp,7.19,HK$,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：15 位分析師平均 7.19（5.00–11.40）,,賣方平均目標價（只作對照，不進模型）,,source
+cons_rev26,4800.0,US$M,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：4.8B（4.7–5.2B）,,共識 FY2026 營收（只作對照，不進模型）,取整到億美元,source
+cons_eps26,0.06,US$,Interested-party,,,stockanalysis.com（資料商） forecast 頁（2026-11-18）：0.06（0.06–0.07）,,共識 FY2026 EPS（美元；只作對照，不進模型）,取整到美分,source

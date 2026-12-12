@@ -1,0 +1,65 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,242.5,元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）,,現價（收盤）,,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes_20261109_20261120.csv）,,股價基準日（as_of）,,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點（＝EDATE(px_date,12)）",,
+val_yrs,"=(tp_date-DATE(2026,12,31))/365",年,Derived,,,評價日 2026-12-31（同 repo 慣例）,,折現期間：評價日 2026-12-31 → 目標時點（年）,,
+hold_yrs,=(tp_date-px_date)/365,年,Derived,,,原則第 10 節第 5 條,,持有期間：股價基準日 → 目標時點（年）,,
+fx,33.034,NT$/US$,Verified,,,Yahoo Finance USD/TWD 2026-11-05 33.034（台達電模型 build_delta.py 同值；跨模型共用取值）,,匯率 USD/TWD（人形命題美元 → 新台幣；預測期固定）,,source
+sh_v,=353.792+0.772,百萬股,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：已發行 353,792 千股＋員工酬勞可能發股之稀釋 772 千股（9M26 稀釋 EPS 計算）",,評價與 EPS 用稀釋股數,,source
+q4g,0.04,%,Assumed,0.0,0.08,"Win 投資 2026-11-06 上銀 10 月營收（https://winvest.tw/News/Detail/97257；原始為公開資訊觀測站月營收申報）：10 月營收 2,850（月增 4.79%、年增 35.66%）× 3 ≈ 8,550，相對 3Q26 8,110 約 +5.4%",,4Q26 營收相對 3Q26 季增（各分部同比例）,,source
+capex_26,2700,NT$M,Interested-party,,,中央社 2026-08-19 台灣機器人展專訪（https://cna.com.tw/news/afe/202608190136.aspx）：董事長稱今年資本支出約與 2025 年的 27 億元相當,,FY2026 資本支出（含預付設備款）,,source
+g_lt,0.03,%,Assumed,0.02,0.05,工業自動化長期成長；FY2015–FY2025 上銀營收 CAGR：未取得,,長期核心成長率（線性滑軌、滾珠螺桿；FY2032）,,
+g_lt_RB,0.06,%,Assumed,0.03,0.09,IFR 預測 2026 年 65.5 萬台 → 2029 年 80.6 萬台（約 7%／年；線 2a 第 1 節）,,長期核心成長率（機器人；FY2032）,,
+g_lt_OT,0.0,%,Assumed,,,其他分部（軸承、醫療、控制器等）FY2024→9M26 持平,,長期核心成長率（其他；FY2032）,,
+mg_d,0.0,pt,Assumed,-0.02,0.02,Sens：±2pt,,分部利益率加減（全部分部；Sens 用，基準 0）,,
+nonop_r,=(Hist!J{nonop9m26}+Hist!D{nonopq4}-Hist!C{fxq3})/(Hist!J{rev}+Hist!D{revq4}),%,Derived,0.005,0.0167,最近四季（4Q25＋9M26）業外淨額扣除 3Q26 人民幣升值匯兌利益約 120 ÷ 營收,,業外淨額 ÷ 營收,,
+tax_r,=(Hist!J{tax}+Hist!D{taxq4})/(Hist!J{pt}+Hist!D{ptq4}),%,Derived,0.2,0.24,4Q25＋9M26 所得稅 ÷ 稅前（Hist 頁）,,有效稅率（最近四季）,,
+nci_r,=(Hist!J{ni}-Hist!J{nip})/Hist!J{rev},%,Derived,,,9M26（合併淨利 − 歸屬母公司）÷ 營收,,非控制權益損益 ÷ 營收（負＝子公司虧損由少數股東分擔）,,
+payout,=2/Hist!D{eps},%,Derived,,,經濟日報 2026-02-26 上銀 2025 年 EPS 4.31 元（https://udn.com/news/story/7252/9347352）；FY2025 每股現金股利 2.0 元 ÷ EPS 4.31,,現金股利發放率,,source
+hu_26,50000,台,Interested-party,,,TrendForce（經 大公資信報告 https://www.jtcopper.com/wp-content/uploads/2026/05/人形机器人：量产突破期的产业分化与国有资本投资逻辑.pdf 轉述）：2026 全球 ＞5 萬台,,全球人形機器人出貨 2026（台）,,source
+bom_27,35000,US$,Interested-party,,,BofA Institute（經 https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/ 轉述）：2025 年底業界 BOM 約 3.5 萬美元,,每台硬體 BOM 2027（美元）,,source
+bom_32,17000,US$,Assumed,13000,20000,BofA Institute（經 https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/ 轉述）：2030–35 年 1.3–1.7 萬美元（區間端點取自該情境）,,每台硬體 BOM 2032（美元）,,source
+prs_sh,0.25,%,Assumed,0.19,0.52,"線 2b 人形機器人框架 v0.1（2026-11-16）第 3.2 節：覓途諮詢（經 鉅亨號 https://hao.cnyes.com/post/252957 轉述） 絲杠占 19%；Morgan Stanley（經 xenospectrum、grabarobot 二手轉述；https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/） 每台 12–14 支 × 1,350–2,700 美元＝BOM 的 35–69%（中點 52%）",,行星滾柱絲杠價值 ÷ 每台 BOM（本模型最大不確定）,,source
+n_scr,14,支,Interested-party,,,Morgan Stanley（經 xenospectrum、grabarobot 二手轉述；https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/）：12–14 支,,每台行星滾柱絲杠支數（換算每支單價用）,,source
+ex_cn,0.4,%,Assumed,0.3,0.5,線 2b 人形機器人框架 v0.1（2026-11-16）第 3.2 節：中美供應鏈分流；2025 年中國廠占全球出貨多數（Omdia、Bloomberg）,,非中國供應鏈整機占出貨比例（上銀可及市場）,,source
+hw_prs,0.05,%,Assumed,0.02,0.1,中央社 2026-08-19 台灣機器人展專訪（https://cna.com.tw/news/afe/202608190136.aspx）：上銀行星滾柱絲杠「可進入量產階段」；優分析 2025-11-11 上銀法說（https://uanalyze.com.tw/articles/6515838456）：西方廠已有產品、價格可達滾珠螺桿 10 倍以上；線 2b：舍弗勒、新劍傳動為兩大供應商,,上銀在可及市場的行星滾柱絲杠份額（穩態，2030 起）,,source
+gd_sh,0.02,%,Assumed,0.01,0.04,"未取得公開拆分；線 2b 第 3.2 節靈巧手合計約 9,500 美元（MS）",,微型滑軌與小螺桿（手臂、靈巧手）價值 ÷ 每台 BOM,,
+hw_gd,0.1,%,Assumed,0.05,0.2,中時新聞網 2026-11-11 上銀法說（https://wantrich.chinatimes.com/news/20261111900074-420101）：獲美國人形機器人大廠小型滑軌訂單、批量五位數、2027 年初出貨,,上銀在可及市場的微型滑軌與小螺桿份額（穩態）,,source
+ramp_27,0.25,x,Assumed,,,2027 年初首批出貨（同上）,,上銀份額爬坡 2027（相對穩態）,,
+ramp_28,0.5,x,Assumed,,,—,,上銀份額爬坡 2028（相對穩態）,,
+ramp_29,0.75,x,Assumed,,,—,,上銀份額爬坡 2029（相對穩態）,,
+rf,0.0198,%,Verified,,,Trading Economics「Taiwan 10Y Bond Yield」2026-11-04 1.98%（https://tradingeconomics.com/taiwan/government-bond-yield）；與台達電、雙鴻、光寶模型同值（跨模型共用取值）,,無風險利率（台灣 10 年期公債殖利率）,,source
+rf_us,0.05,%,Verified,,,美國財政部每日殖利率曲線 10 Yr：2026-10-23 5.00%（https://home.treasury.gov/）；與 NVIDIA、台達電模型同值,,美元口徑折現用：美國 10 年期公債殖利率（只用於 Sens）,,source
+blume_a,0.67,x,Derived,,,Blume（1971）；同 repo 其他模型,,Blume 調整係數,,
+beta_1,1.08,x,Verified,,,stockanalysis.com 統計頁（https://stockanalysis.com/quote/tpe/2049/statistics/；2026-11-16 讀取）（資料日 2026-10-22）,,原始 β：上銀 5 年（資料商）,,source
+beta_2,=MEDIAN(Comps!J5:J11),x,Derived,,,Comps 頁 β 欄中位數,,原始 β：線性傳動同業中位數（Comps 頁 7 家）,,
+beta,"=MEDIAN(blume_a*beta_1+1-blume_a,blume_a*beta_2+1-blume_a)",x,Derived,"=MEDIAN(blume_a*beta_1+1-blume_a,blume_a*beta_2+1-blume_a)-0.3","=MEDIAN(blume_a*beta_1+1-blume_a,blume_a*beta_2+1-blume_a)+0.3",＝MEDIAN(各來源 blume_a × 原始 β ＋ 1 − blume_a),,β（兩來源 Blume 調整後中位數）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格 v1.0：5%（敏感度 4–6%）,,股權風險溢酬 ERP,,
+crp,0.0078,%,Verified,,,Damodaran「Country Default Spreads and Risk Premiums」2026-01-05 版（https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html）；與台達電、雙鴻、光寶模型同值：Taiwan（Moody's Aa3）0.78%,,國家風險溢酬 CRP（台灣）,,source
+kd,=Hist!J{intpaid}/0.75/((Hist!C{bdebt}+Hist!D{bdebt})/2),%,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：9M26 支付利息 169,985 千元年化 ÷ 平均銀行借款",,稅前債務成本 kd,,source
+tax_w,=tax_r,%,Derived,,,＝tax_r,,WACC 用稅率,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,Sens：±1pt,,WACC 調整（Sens 用；基準 0）,,
+g_cap,0.03,%,Assumed,,,DCF 標準規格：3%，且不超過計價幣別 10 年期公債殖利率,,永續成長率上限,,
+g_tv,"=MIN(g_cap,rf)",%,Derived,0.0098,,DCF 標準規格,,"永續成長率 g（＝MIN(g_cap, rf)）",,
+ronic_sp,0.0,%,Assumed,,0.05,DCF 標準規格：RONIC＝WACC,,RONIC 相對 WACC 的差,,
+t_tgt,1.0,年,Derived,,,評價日 2026-12-31 → 2027-12-31,,目標時點距評價日（年）,,
+cash_v,=Hist!D{bcash}+Hist!D{bfvtpl},NT$M,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：現金 10,133.460＋FVTPL 3.447",,現金及約當現金（2026-09-30）,,source
+debt_v,=Hist!D{bdebt},NT$M,Derived,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：短借＋一年內到期長借＋長借,,銀行借款本金（2026-09-30）,,source
+lease_v,=Hist!D{blease},NT$M,Verified,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取,,租賃負債（2026-09-30）,,source
+inv_v,=Hist!D{bhmc}+Hist!C{beqm},NT$M,Derived,,,"上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取：大銀微 2,248.060；上銀 114 年度合併財務報告（202504_2049_AI1.pdf，2026-02-26）；https://financialfilings.com/filings/hiwin-2049/annual-report/2026/33550514/：權益法投資 368.670（2025-12-31；2026-09-30 未取得）",,非營業投資（大銀微 8% 公允價值＋權益法投資）,,source
+inv_k,1.0,x,Assumed,0.0,,帳面（大銀微為公允價值）全額計入,,非營業投資計入比例,,
+mi_v,=Hist!D{bnci},NT$M,Verified,,,上銀 115 年第 3 季合併財務報告（202603_2049_AI1.pdf，2026-11-10 公告，勤業眾信核閱）；經 https://financialfilings.com/filings/hiwin-2049/interim-quarterly-report/2026/76103351/ 擷取,,非控制權益（帳面）,,source
+fc_da,=Hist!J{da}/Hist!J{rev},%,Derived,,,"9M26 折舊＋攤銷 1,902.3 ÷ 營收 21,997.5",,折舊攤銷 ÷ 營收（FY2027 起點）,,
+fc_da_ss,0.07,%,Assumed,0.06,0.08,折舊金額大致持平、營收成長 → 比率下降,,折舊攤銷 ÷ 營收（FY2032 穩態）,,
+fc_cx,=capex_26/Hist!D{rev26},%,Derived,,,FY2026 資本支出（capex_26）÷ FY2026 營收錨點,,資本支出 ÷ 營收（FY2027 起點）,,
+fc_cx_ss,=fc_da_ss*(1+5*g_tv),%,Assumed,,,設備年限約 10 年、以 g 成長時資本支出 ÷ 折舊約 1＋g × 年限 ÷ 2（同台達電模型）,,資本支出 ÷ 營收（FY2032 穩態＝穩態折舊 ×（1＋5g））,,
+fc_cx_d,0.0,pt,Assumed,-0.01,0.01,Sens：±1pt,,資本支出 ÷ 營收額外加減（Sens；基準 0）,,
+fc_wc,=Hist!D{wc}/(Hist!J{rev}+Hist!D{revq4}),%,Derived,0.25,0.34,2026-09-30 營運資金（應收票據與帳款＋存貨 − 應付票據與帳款 − 合約負債）÷ 最近四季營收,,營運資金 ÷ 營收（營運資金增加＝本值 × 營收增量）,,
+dps_tgt,=payout*PL!D§EPSB§,元,Derived,,,發放率 × FY2026 EPS（情境 B）,,評價日到目標時點的每股股利（FY2026 盈餘，2027 年發放）,,
+pe_lin,=MEDIAN(Comps!F5:F10),x,Derived,15.36,32.04,Comps 頁 6 家（五洲新春無前瞻 P/E）,,線性傳動同業前瞻 P/E 中位數（線性滑軌、滾珠螺桿、其他）,,
+pe_rob,=MEDIAN(Comps!F12:F14),x,Derived,=Comps!F13,84.44,Comps 頁 Fanuc、安川、哈默納科,,機器人同業前瞻 P/E 中位數,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺上銀對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,,
+dcf_w,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋分部加總 50%,,DCF 權重（其餘為 Comparable）,,
+mg_A,=Hist!J{opq3}/Hist!J{revq3}-Hist!J{op}/Hist!J{rev},pt,Derived,,,稼動率高檔延續（3Q26 單季水準）,,情境 A：分部利益率加減（＝3Q26 營業利益率 − 9M26）,,
+mg_B,0.0,pt,Assumed,,,9M26 水準持平,,情境 B：分部利益率加減,,
+mg_C,=Hist!D{op}/Hist!D{rev}-Hist!J{op}/Hist!J{rev},pt,Derived,,,稼動率回到 FY2025 水準,,情境 C：分部利益率加減（＝FY2025 營業利益率 − 9M26）,,

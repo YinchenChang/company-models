@@ -1,0 +1,52 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+q4rev,1125,RMB M,Interested-party,1100,1150,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：Q4 營收指引 1,100–1,150（US$164–172M）；基準取中點",,FY2026 第四季營收（公司指引 11.00–11.50 億人民幣）,"9M 實績 2,609.7；Q3 單季 1,068.3",source
+q4gm,0.4,%,Assumed,0.38,0.42,"Q3 單季 41.0%（438.2÷1,068.3）；管理層預期全年約 40%（Business News Today 轉述財報電話會，2026-11）",,FY2026 第四季毛利率,"9M 毛利率 40.2%（1,049.5÷2,609.7；Derived）",
+q4ship,0.8,百萬顆,Assumed,0.7,0.9,Q3 73.0 萬顆（Verified，公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results）、Q4'25 63.1 萬顆；Q3 低於公司 80–85 萬顆指引，Q4 未給出貨指引（未找到）,,FY2026 第四季光達出貨量,全年約 263 萬顆，低於公司年初 300–350 萬顆目標（公司 Q3 未再重申）,source
+ship9m,1.829671,百萬顆,Verified,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：ADAS 1,477,400＋機器人 352,271＝1,829,671 顆",,FY2026 前三季光達出貨量,,source
+sgi26,250,RMB M,Interested-party,200,300,公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：全年策略成長業務營收指引 200–300 重申；基準取中點,,FY2026 策略成長業務（機器人致動模組等）營收,Q3 單季交付致動模組 2.34 萬套；累計 3.53 萬套,source
+svc26,55,RMB M,Assumed,40,70,Q3 服務營收 16.8（Verified，公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results）；9M 服務營收未取得,,FY2026 服務營收（含工程服務）,FY2025 44.6、FY2024 110.8（工程服務一次性收入減少）,source
+rd_q4,265,RMB M,Assumed,,,Q3 單季 254.0；Q4 略增,,FY2026 第四季研發費用,9M 實績 689.9,
+sm_q4,55,RMB M,Assumed,,,Q3 單季 53.0,,FY2026 第四季銷售費用,9M 實績 144.1,
+ga_q4,95,RMB M,Assumed,,,Q3 單季 93.6,,FY2026 第四季管理費用,9M 實績 213.3,
+oi_q4,20,RMB M,Assumed,,,Q3 25.0、9M 54.0（Verified）；趨勢下降,,FY2026 第四季其他營業收益（政府補助等，淨額）,,
+nonop_q4,20,RMB M,Assumed,,,Q3 稅前 80.8 − 營業利益 62.6＝18.2（Derived）,,FY2026 第四季業外收支,9M：稅前 169.7 − 營業利益 56.2＝113.5（含 Q2 以前的利息收入與公允價值項目）,
+sh26,1304.2,百萬股,Verified,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：9M 稀釋加權 1,304.2 百萬股（基本 1,252.5）",,FY2026 加權平均稀釋股數（拆股後）,,source
+cx_p26,0.1,%,Assumed,0.08,0.12,財報新聞稿未揭露資本支出；FY2025 約 11.3%（資料商，stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列））；2026 擴產能到 400 萬顆以上,,FY2026 資本支出 ÷ 營收,FY2024 約 13.1%、FY2023 約 22%（資料商）,source
+gm_sgi,0.25,%,Assumed,0.15,0.35,公司未揭露分業務毛利（未找到）,,策略成長業務毛利率,硬體模組，低於光達,
+gm_sv,0.2,%,Assumed,0.0,0.5,未揭露（未找到）,,服務營收毛利率,規模小，對結論影響很小,
+svc_g,0.05,%/年,Assumed,0.0,0.1,規模小,,服務營收年增,,
+sm_p,0.053,%,Assumed,0.04,0.07,"FY2025 6.3%（192.0÷3,027.6）、9M'26 5.5%（Derived）",,銷售費用 ÷ 營收（FY2027 起）,,
+gga,0.06,%/年,Assumed,0.03,0.1,FY2025 −8.9%、9M'26 +11.6%（Derived）；FY2026 約 308,,管理費用年增 FY2027 起,,
+goi,-0.1,%/年,Assumed,-0.25,0.0,FY2024 276.1、FY2025 181.4、9M'26 54.0 持續下降（Verified，公司 6-K 附件 99.1：2025 年第四季及全年未經審計財務報告（2026-03-24）https://www.sec.gov/Archives/edgar/data/1861737/000110465926033591/tm269592d1_ex99-1.htm；公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results）,,其他營業收益（政府補助等）年增 FY2027 起,屬營業利益內項目，品質低於本業；基準續降,source
+yld,0.02,%,Assumed,0.01,0.03,"FY2025 利息收入 130.2 ÷ 約 6,000–7,500 現金準備 ≈ 2%（Derived）",,流動資金收益率（業外收支 ÷ 期初流動資金）,9M'26 業外 113.5（含非利息項目）,
+tax_w,0.12,%,Assumed,0.05,0.25,FY2025 稅負 30.8 ÷ 稅前 466.8＝6.6%；9M'26 為 0；中國高新技術企業 15%，累積虧損抵稅逐步用完,,有效稅率（FY2027 起，稅前為正時）,FY2026 假設 0（9M 實績 0）,
+dil_g,0.01,%/年,Assumed,0.0,0.03,"FY2025 加權稀釋 146.4（×8＝1,171.5）→ 9M'26 1,304.2，含 2025 年增資（Derived）",,股數年增（股權報酬稀釋）,未計新股融資,
+fc_wc,0.15,%,Assumed,0.0,0.3,硬體製造商，應收與存貨占比較高；資產負債表明細未取得,,營運資金增加 ÷ 營收增量,,
+cx_p,0.08,%,Assumed,0.06,0.12,FY2025 約 11.3%、FY2024 約 13.1%（資料商）；產能 >400 萬顆後降低,,資本支出 ÷ 營收（FY2027 起）,,
+min_cash,1500,RMB M,Assumed,,,約一年研發＋管銷,,最低流動資金（資金缺口門檻）,只用於資金缺口，不進目標價,
+px,11.83,US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：HSAI 2026-11-20 收盤 11.83,,股價（2026-11-20 收盤，HSAI ADS）,同檔 2525.HK 收盤 12.58 港元；×8 股÷7.8426＝12.83 美元（港股收盤早於美股，當日下跌未反映）,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+px_hk,12.58,HK$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：2525.HK 2026-11-20,,對照：港股 2525.HK 收盤（只作對照，不進模型）,,source
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+ads_r,8,股,Verified,,,公司 6-K 與存託銀行公告：2026-07-10 起 1 股拆 8 股、1 ADS 由 1 股改為 8 股 B 類普通股（ADS 數不變）https://www.sec.gov/Archives/edgar/data/0001861737/000110465926082432/tm2620203d1_6k.htm,,每 ADS 股數,,source
+fx,6.6665,RMB/US$,Verified,,,Yahoo Finance 日線（physical_ai/data/closes2_20261109_20261120.csv）：CNY=X 2026-11-20,,人民幣兌美元（2026-11-20；人民幣／美元）,財報用 6.7045（2026-09-30）；估值一律用收盤檔當日值,source
+sh_x,0.0,%,Assumed,0.0,0.03,"Q3 稀釋加權已含稀釋證券（1,305.2 vs 基本 1,255.3）",,稀釋股數額外調整（選擇權與 RSU 淨稀釋，在 Q3 稀釋加權之外）,,
+sh_v,=1305.2*(1+sh_x),百萬股,Derived,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：Q3 稀釋加權 1,305.2 百萬股",,評價日股數（稀釋）,"資料商流通 ADS 156.44 百萬（×8＝1,251.5 基本股），差在稀釋",source
+ads_n,=sh_v/ads_r,百萬 ADS,Derived,,,＝股數 ÷ 8,,評價日 ADS 數,,
+liq_v,6977.1,RMB M,Verified,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：公司定義 cash reserve 6,977.1（不含股票投資）",,現金準備（現金、受限現金、短期投資、長期定存；2026-09-30）,"現金＋短期投資 6,993.2；2025-12-31 現金準備 7,511.0（含長期定存）",source
+debt_v,978,RMB M,Derived,500,1300,"stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）：淨現金 US$897.2M（×6.7045＝6,015）→ 現金 6,993.2 − 6,015 ≈ 978",,債務與租賃（由資料商淨現金反推）,資產負債表債務明細未取得；FY2025 利息費用 18.9 顯示確有借款,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.05,%,Verified,,,美國 10 年期公債殖利率 5.00%（2026-10-23；與 physical_ai/tesla、pony 同一取值，跨模型一致）,,無風險利率（美國 10 年期公債）,2026-10-23 值，距股價日逾 2 個交易日：逾期（跨模型共用，下次全面改版更新）,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.009,%,Assumed,0.006,0.012,Damodaran 中國 CRP 約 0.8–1.0%（本輪未回原文核對：不作 Verified）,,中國國家風險溢酬,營收以中國為主；歐美車廠訂單另有,
+beta,=0.67*1.47+0.33,x,Derived,1.0,1.7,stockanalysis.com 財務與統計頁（資料商；讀取 2026-11-24；各頁報價日見各列）：HSAI 5 年月 β 1.47（讀取 2026-11-24）；Blume 0.67β＋0.33,,β（Blume 調整後）,只有一個來源，區間 1.0–1.7（Assumed）；跨來源 β 未取得,source
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業 EV／營收）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺禾賽對同業的歷史相對倍數）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+ev_med,"=MEDIAN(ev_rs,ev_oust,ev_mbly)",x,Derived,,,少於 8 家，不做迴歸（第 10 節第 7 條）；混合口徑，套用於 FY2027 營收（目標時點的 TTM）以免高估,,同業 EV／營收中位數（3 家；2 家 NTM、1 家 TTM 混合）,地平線 9660.HK 為晶片與軟體、TTM 倍數約 8.5 倍，口徑差太大，只作對照不進中位數,
+ev_hzn,=(64290*3.12/4.05-7590)/4930,x,Derived,,,資料來源同 physical_ai/pony 模型的同一輸入（2026-10-02 頁面市值 642.9 億港元、淨現金 75.9 億、TTM 營收 49.3 億；11-20 收盤 3.12）,,對照：地平線 9660.HK EV／TTM 營收（只作對照，不進模型）,不進中位數,
+rev_ttm,=h_rev_25+h_rev_9m-2027.1,RMB M,Derived,,,"公司新聞稿：2026 年第三季未經審計財務報告（2026-11-10；經 finviz 轉載）https://finviz.com/news/419744/hesai-group-reports-third-quarter-2026-unaudited-financial-results：9M'25 營收 2,027.1",,禾賽 TTM 營收（FY2025 ＋ 9M'26 − 9M'25）,,source
+ev_self,=(px*ads_n*fx-liq_v+debt_v)/rev_ttm,x,Derived,,,EV＝市值（美元×匯率）− 現金準備 ＋ 債務,,禾賽現行 EV／TTM 營收（只作對照，不進模型）,,

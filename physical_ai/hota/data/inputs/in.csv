@@ -1,0 +1,51 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+fx,33.026299,元／美元,Verified,31.0,34.5,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：TWD=X 2026-11-20 33.0263,,美元兌新台幣（機器人減速機市場換算）,預測期固定；低／高為 Assumed 區間。公司稱美元銷售占六成以上（中央社 2025-06-10「和大：拚 9 大專案多元化營收」（2027 年減速齒輪箱 10 億元、美國電動卡車 17.6 億元等專案目標；美元銷售占六成以上）https://www.cna.com.tw/news/afe/202506100084.aspx），既有業務以新台幣申報值外推，未逐年建匯率,source;source2
+oct_rev,=334.558*(1+0.4676),NT$M,Verified,,,Win 投資 2026-11-11 和大 10 月營收快訊（4.91 億元，月增 46.76%、年增 18.52%；前 10 月 40.81 億元、年增 2.7%）https://winvest.tw/News/Detail/98212；9 月 334.558 百萬元（Yahoo 股市 和大月營收（公開資訊觀測站申報；至 2026-09）https://tw.stock.yahoo.com/quote/1536.TW/revenue）× (1＋月增 46.76%)＝491.0,,2026 年 10 月合併營收,"前 10 月 4,081 百萬元（年增 2.7%）",source
+q4_adj,-0.08,%,Assumed,-0.15,0.0,基準 −8%：2025 年 12 月月減 15.6%、11 月月增 3.3%（Yahoo 股市 和大月營收（公開資訊觀測站申報；至 2026-09）https://tw.stock.yahoo.com/quote/1536.TW/revenue）,,第 4 季營收相對「10 月營收 × 3」的偏離,11、12 月營收未公布（資料截止日）；公司 2026 全年目標年增 5–10%（富果 2026-07-22 和大法說摘要（上半年營收約 23.6 億元；汽車傳動零件約 85%、北美約 69%；全年目標個位數成長 5–10%；人形關節諧波與行星減速機已出貨數家客戶）https://blog.fugle.tw/post/earnings-call-1536-2026-07-22；Interested-party）,source;source2
+gm_q4,0.03,%,Assumed,0.0,0.08,前三季 4.9%、第 3 季 1.5%、2025 年第 4 季 −3.8%（玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement；Derived）,,第 4 季毛利率,虧損原因（稼動、缺工、匯率）公司未量化揭露（未找到）,source
+opx_q4,0.19,%,Assumed,0.17,0.21,"前三季營業費用 692 ÷ 營收 3,588＝19.3%（玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement；Derived）",,第 4 季營業費用率,含半導體設備、機器人等新事業研發,source
+da_est,780.0,NT$M,Derived,750.0,810.0,截至 2026-06 近四季 784.7、FY2025 731.3（stockanalysis.com 和大現金流量表 https://stockanalysis.com/quote/tpe/1536/financials/cash-flow-statement/）,,FY2026 折舊與攤銷,前三季現金流量表未取得,source
+cx_est,450.0,NT$M,Assumed,350.0,600.0,截至 2026-06 近四季 481.5、FY2025 643.4（stockanalysis.com 和大現金流量表 https://stockanalysis.com/quote/tpe/1536/financials/cash-flow-statement/）,,FY2026 資本支出,公司未給金額指引（未找到）,source
+mix_auto,0.85,%,Interested-party,0.8,0.9,富果 2026-07-22 和大法說摘要（上半年營收約 23.6 億元；汽車傳動零件約 85%、北美約 69%；全年目標個位數成長 5–10%；人形關節諧波與行星減速機已出貨數家客戶）https://blog.fugle.tw/post/earnings-call-1536-2026-07-22：2026 上半年約 85%,,FY2026 汽車傳動零件占合併營收,全年占比未找到；以上半年代，區間 ±5pt（Assumed）,source
+aut_adj,0.0,pt,Assumed,-0.1,0.1,Sens：±10pt（三情境同向移動）,,汽車傳動零件 FY2027 年增加減（全部情境；Sens 與反解用，基準 0）,反解用,
+rbt_on,1.0,x,Assumed,0.0,,基準 1,,機器人減速機命題開關（1＝計入、0＝歸零；Sens 用於量測實體 AI 分部占估值比重）,0 時機器人減速機營收為零，其餘不變,
+gm_adj,0.0,pt,Assumed,-0.03,0.03,Sens：±3pt,,毛利率加減（全部情境、FY2027 起；Sens 與反解用，基準 0）,,
+opx_r,0.13,%,Assumed,0.11,0.16,FY2023 11.0%、FY2024 13.8%、FY2025 13.3%、2026 前三季 19.3%（stockanalysis.com 和大損益表（資料商，源自 S&P Global；資料更新 2026-08-14，FY2025 為重編前）https://stockanalysis.com/quote/tpe/1536/financials/income-statement/；玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement；Derived）,,營業費用率（FY2027 起）,基準假設新事業研發費用隨營收成長攤薄,source
+nonop_x,-220.0,NT$M,Assumed,-350.0,-100.0,FY2025 利息費用 −269、利息收入 26、其他 70、匯兌 −69（stockanalysis.com 和大損益表（資料商，源自 S&P Global；資料更新 2026-08-14，FY2025 為重編前）https://stockanalysis.com/quote/tpe/1536/financials/income-statement/）,,業外收支淨額（FY2027 起，每年；利息費用為主）,淨負債約 113 億元；匯兌損益不預測,source
+tax_w,0.2,%,Assumed,0.17,0.22,台灣營利事業所得稅法定稅率 20%,,所得稅率（稅前為正時適用；虧損年度不計所得稅與抵減）,FY2023 有效稅率 10.5%、FY2024 16.4%；虧損扣抵未建模（偏保守）,
+payout,0.6,%,Assumed,0.4,0.85,FY2023 每股 1.0 元 ÷ EPS 1.17＝85%；FY2024 0.8 ÷ 0.70＝114%（stockanalysis.com 和大損益表（資料商，源自 S&P Global；資料更新 2026-08-14，FY2025 為重編前）https://stockanalysis.com/quote/tpe/1536/financials/income-statement/）,,現金股利發放率（前一年淨利為正時）,FY2025 虧損未配息（stockanalysis.com 和大統計頁（2026-11-01 更新；2026-10-30 報價 42.70、5 年 β 0.36、前瞻 P/E 123.77、流通股數 278.96 百萬、未配息）https://stockanalysis.com/quote/tpe/1536/statistics/）,source;source2
+da_k,0.083,x,Assumed,0.05,0.125,折舊(t)＝折舊(t−1)＋(資本支出(t) − 折舊(t−1)) × 本值；基準約 1 ÷ 12 年耐用年限,,折舊向資本支出收斂的速度（每年縮小差距的比例）,,
+fc_cx,0.1,%,Derived,0.07,0.14,"FY2025 643 ÷ 4,808＝13.4%；FY2024 9.1%；FY2023 15.2%；截至 2026-06 近四季約 10%（stockanalysis.com 和大現金流量表 https://stockanalysis.com/quote/tpe/1536/financials/cash-flow-statement/）",,資本支出 ÷ 營收（FY2027–FY2029）,,source
+fc_cx_lt,0.09,%,Assumed,0.07,0.12,維持性水準,,資本支出 ÷ 營收（FY2030–FY2032）,,
+fc_wc,0.5,%,Assumed,0.3,0.85,（應收＋存貨 − 應付）÷ 營收：2025 年底 85%（stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly；Derived）,,營運資金增加 ÷ 營收增量,增量比例低於存量比例（假設存貨不隨營收等比例增加）；高＝存量比例,source
+cash_base,=729.65+124.06,NT$M,Verified,,,stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly：現金 729.65＋短期投資 124.06,,現金與短期投資（2026-06-30）,2026-09-30 現金與借款明細未取得,source
+debt_base,12185.0,NT$M,Verified,,,"stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly：短借 3,434＋一年內到期長借 2,368＋長借 6,197＋租賃 186",,有息借款含融資租賃（2026-06-30）,WACC 負債只計有息借款與融資租賃（本專案口徑）,source
+fcf_q3,-100.0,NT$M,Assumed,-400.0,200.0,第 3 季營業損失 −231＋折舊約 195 − 資本支出約 110 ± 營運資金（皆為估計）,,2026 年第 3 季自由現金流（假設）,"第 3 季現金流量表未取得；2026Q3 流動負債 8,221（Q2 7,037）、長期負債 5,467（Q2 6,518），借款轉列一年內（玩股網 和大季資產負債表（2026Q3 總資產 20,995,539、總負債 13,688,406、淨值 7,307,133 千元）https://www.wantgoo.com/stock/1536/financial-statements/balance-sheet）",source2
+nd_v,=debt_base-cash_base-fcf_q3,NT$M,Derived,,,＝6 月底有息借款 − 現金與短期投資 − 第 3 季自由現金流,,淨負債（推算至 2026-09-30）,,
+debt_w,=debt_base,NT$M,Derived,,,2026-06-30 數字,,WACC 權重用有息借款含融資租賃,,
+nci_v,=156.25-(245.393-0.85*278.96),NT$M,Derived,,,stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly：2026-06-30 156.25；減第 3 季非控制權益損益（合併淨損 245.4 − 母公司淨損 0.85 元 × 278.96 百萬股；玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement；財報狗 和大季 EPS（2025Q4 −0.66、2026Q1 −0.52、Q2 −0.59、Q3 −0.85）https://statementdog.com/analysis/1536/eps）,,非控制權益（帳面值，推算至 2026-09-30）,本專案口徑：少數股東權益以帳面值扣除,source
+eq_q3,=7307.133-nci_v,NT$M,Derived,,,"玩股網 和大季資產負債表（2026Q3 總資產 20,995,539、總負債 13,688,406、淨值 7,307,133 千元）https://www.wantgoo.com/stock/1536/financial-statements/balance-sheet：淨值 7,307.133 百萬元（含非控制權益）− 非控制權益",,歸屬母公司權益（推算至 2026-09-30）,,source
+sh_v,278.96,百萬股,Verified,,,"stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly；stockanalysis.com 和大統計頁（2026-11-01 更新；2026-10-30 報價 42.70、5 年 β 0.36、前瞻 P/E 123.77、流通股數 278.96 百萬、未配息）https://stockanalysis.com/quote/tpe/1536/statistics/：流通股數 278.96 百萬（股本 2,789.6 百萬元）",,評價日股數,可轉債、員工認股：未找到,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）占 FY2026 比例,Stub FCFF＝FY2026 FCFF × 本值,
+rf,0.0198,%,Verified,,,Trading Economics 台灣 10 年期公債殖利率 2026-11-04 1.98%（與 physical_ai/hiwin、bizlink 同一取值，跨模型一致；逾期）https://tradingeconomics.com/taiwan/government-bond-yield,,無風險利率（台灣 10 年期公債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0078,%,Verified,,,Damodaran 國家風險溢酬 2026-01-05 版：台灣 0.78%（與 physical_ai/hiwin 同值）https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html,,國家風險溢酬（台灣）,,source
+beta,"=MEDIAN(0.67*0.36+0.33,0.67*MEDIAN(0.52,0.25,1.85,1.35,1.08,0.8)+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,stockanalysis.com 和大統計頁（2026-11-01 更新；2026-10-30 報價 42.70、5 年 β 0.36、前瞻 P/E 123.77、流通股數 278.96 百萬、未配息）https://stockanalysis.com/quote/tpe/1536/statistics/：和大 5 年 β 0.36；stockanalysis.com 各同業統計頁（資料商；讀取 2026-11-29；各頁資料日不同）：同業 6 家 5 年 β（雙環傳動 0.52、中大力德 0.25、耐世特 1.85、Schaeffler 1.35、上銀 1.08、拓普 0.80）中位數 0.94,,β（兩來源 Blume 調整後中位數）,Blume 0.67β＋0.33；敏感度 ±0.3（Assumed）。和大淨負債約為股權市值的 1.4 倍，未做槓桿調整,source
+kd,=269.31/((12249+12346)/2),%,Derived,0.018,0.04,"FY2025 利息費用 269.31 ÷ 平均有息借款（2025-06-30 12,249、2025-12-31 12,346）＝2.19%（stockanalysis.com 和大損益表（資料商，源自 S&P Global；資料更新 2026-08-14，FY2025 為重編前）https://stockanalysis.com/quote/tpe/1536/financials/income-statement/；stockanalysis.com 和大資產負債表（季；資料截至 2026-06-30）https://stockanalysis.com/quote/tpe/1536/financials/balance-sheet/?p=quarterly）",,稅前負債成本,,source
+g_cap,0.03,%,Assumed,,,"DCF 標準規格：3%，且不超過無風險利率 → g＝MIN(g_cap, rf)＋g_adj",,永續成長率上限,,
+g_adj,0.0,pt,Assumed,-0.01,,Sens 低：−1pt；高＝上限（與基準同，不另列）,,永續成長率加減（只用於 Sens）,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt；另有「WACC 改為 9%」案例）,,
+dps_tgt,"=payout*MAX(0,PL!F§EPSB§)",元,Derived,,,發放率 × 情境 B FY2026 EPS（虧損時為 0）,,評價日到目標時點之每股股利（FY2026 盈餘，2027 年發放）,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable）,,
+w_pb,0.5,x,Assumed,0.0,1.0,公司虧損，本益比法不適用；P/B 法偏高（同業有獲利、和大 ROE 為負），EV／營收法偏低（不看利潤率、受高負債放大）；兩法各半,,Comparable 內 P/B 法的權重（其餘為 EV／營收法）,低＝只用 EV／營收法、高＝只用 P/B 法,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺和大對同業同期歷史倍數比值）,,相對倍數調整係數,本專案統一口徑；第 10 節第 18、47 條：列為承重輸入,
+evs_sha,0.51,x,Interested-party,,,stockanalysis.com 各同業統計頁（資料商；讀取 2026-11-29；各頁資料日不同）：頁面 EV／營收 0.51（報價日未顯示）,,EV／營收：Schaeffler SHA0.DE（軸承、傳動、致動器）,收盤檔有 SHA0.DE 4.83 歐元，但頁面報價日未取得，無法換算；P/B 頁面無值（未進 P/B 中位數）,source
+pb_med,"=MEDIAN(pb_shh,pb_zdl,pb_nxt,pb_hiwin,pb_tuopu)",x,Derived,=pb_nxt,=pb_tuopu,5 家中位數；少於約 8 家不做迴歸,,同業 P/B 中位數（5 家；進 Comparable）,低＝耐世特（純汽車零件）；高＝拓普。同業多含機器人題材定價且有獲利，和大 ROE 為負，本法偏高,
+evs_med,"=MEDIAN(evs_shh,evs_zdl,evs_nxt,evs_hiwin,evs_tuopu,evs_sha)",x,Derived,=evs_nxt,=evs_hiwin,6 家中位數,,同業 EV／營收中位數（6 家；進 Comparable）,低＝耐世特；高＝上銀,
+pb_self,=px/(eq_q3/sh_v),x,Derived,,,現價 ÷（推算的 9 月底母公司權益 ÷ 股數）,,和大現行 P/B（現價 ÷ 2026-09-30 每股淨值）,只作對照，不進模型,
+evs_self,=(px*sh_v+nd_v+nci_v)/(1248.557+1193.41+1161.807+1232.985),x,Derived,,,"（市值＋淨負債＋非控制權益）÷ 2025Q4–2026Q3 營收 4,836.8（玩股網 和大季損益表（2025Q1–2026Q3；單位千元）https://www.wantgoo.com/stock/1536/financial-statements/income-statement）",,和大現行 EV／營收（近四季）,只作對照，不進模型,source
+pe_vendor,123.77,x,Interested-party,,,stockanalysis.com 和大統計頁（2026-11-01 更新；2026-10-30 報價 42.70、5 年 β 0.36、前瞻 P/E 123.77、流通股數 278.96 百萬、未配息）https://stockanalysis.com/quote/tpe/1536/statistics/,,資料商前瞻 P/E（2026-10-30 報價 42.70）,隱含前瞻 EPS 約 0.34 元；分析師家數與年度未顯示。只作對照，不進模型,source

@@ -1,0 +1,72 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+q9_rev,367.365,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：367,364,936 千元（前一年同期 363,056,751）",,2026 年 1–9 月營業收入,,source
+q9_rev_py,363.057,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：363,056,751 千元",,2025 年 1–9 月營業收入,,source
+q9_core,=367.365-273.817-1.687-30.281-11.429-12.513,十億元,Derived,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：營業成本 273,816,572、稅金及附加 1,686,698、銷售 30,281,294、管理 11,428,741、研發 12,512,861 千元",,2026 年 1–9 月核心營業利益（營收 − 營業成本 − 稅金及附加 − 銷售 − 管理 − 研發費用）,"不含財務費用（1–9 月為費用 4,127,689 千元）、投資收益、公允價值變動與其他收益",source
+q9_pbt,50.833,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：50,832,669 千元（前一年同期 45,858,760）",,2026 年 1–9 月利潤總額,"含公允價值變動收益 10,806,041、投資收益 5,383,186 千元（非經常成分高）",source
+q9_tax,9.334,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：9,334,107 千元",,2026 年 1–9 月所得稅費用,,source
+q9_nci,0.105,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：105,191 千元",,2026 年 1–9 月少數股東損益,,source
+q9_ni,41.393,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：41,393,371 千元（+9.27%）",,2026 年 1–9 月歸屬母公司淨利,只作對照，不進模型,source
+q9_robo,24.9,十億元,Verified,,,美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：機器人與自動化 249 億元、年增 10%（億元精度）,,2026 年 1–9 月機器人與自動化營收,只作對照，不進模型,source
+q4_rev_py,=456.452-363.057,十億元,Derived,,,美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）；美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF,,2025 年第四季營業收入（全年 − 1–9 月）,,source
+q4_g,0.02,%,Assumed,-0.03,0.06,1–9 月 +1.2%（367.4 ÷ 363.1；Derived）；第三季單季 107.3,,2026 年第四季營收年增,第四季實績預計 2027-03 年報公布,
+q4_m,0.065,%,Assumed,0.05,0.08,2025 年第四季隱含約 6%（全年核心營業利益 41.47 − 1–9 月約 35.6；2025 年 1–9 月稅金及附加未取得，以 1.6 估，Derived）；2026 年 1–9 月 10.2%,,2026 年第四季核心營業利益率,第四季為年底費用集中季,
+q4_nonop,2.5,十億元,Assumed,1.0,4.0,2026 年 1–9 月業外 13.2（含公允價值變動收益 10.8，非經常）；2025 全年業外 11.6,,2026 年第四季業外（利潤總額 − 核心營業利益）,,
+g_fy26_robo,0.1,%,Assumed,0.05,0.13,美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：1–9 月 +10%（249 億元）,,FY2026 機器人與自動化營收年增,第四季未知；低／高 ±,source
+g_fy26_bld,0.08,%,Assumed,0.0,0.15,2025 +25.7%（含併購 Arbonia 氣候業務等）、2024 +9.9%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,FY2026 樓宇科技營收年增,第三季報未揭露分部營收（未找到）,source
+g_fy26_ind,0.05,%,Assumed,0.0,0.1,2025 +10.2%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,FY2026 工業技術營收年增,第三季報未揭露分部營收（未找到）,source
+g_fy26_inno,0.1,%,Assumed,0.0,0.2,2025 +26.9%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,FY2026 其他創新業務營收年增,第三季報未揭露分部營收（未找到）,source
+g_fy26_oth,0.0,%,Assumed,-0.05,0.05,2025 +2.0%、2024 +18.7%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,FY2026「其他」（原材料銷售等）營收年增,智能家居營收＝全年營收錨點 − 其他各分部（殘差，Derived）,source
+gm_fy26,0.256,%,Assumed,0.252,0.26,2026 年 1–9 月 25.5%（(367.365 − 273.817) ÷ 367.365，Derived）；FY2025 26.4%,,FY2026 毛利率,只決定毛利與營業費用的拆分，不影響營業利益,
+dwc_fy26,8.0,十億元,Assumed,0.0,17.0,1–9 月經營活動現金流 40.2（前一年同期 57.1；美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF），淨利增加而現金流減少 16.9，顯示營運資金占用增加,,FY2026 營運資金增加,高案＝1–9 月現金流減少額全數歸營運資金,source
+robx,1.0,x,Assumed,0.7,1.3,基準 1.00；±30% 檢驗實體 AI 分部對每股價值的影響,,機器人與自動化營收水準乘數（FY2027 起，三情境同動；反解與敏感度用）,不是預測,
+m_fy26_robo,0.03,%,Assumed,0.01,0.05,"公司不揭露此分部利益（未找到）；KUKA 集團 EBIT 率 2023 約 3.9%（1.582 億 ÷ 41 億歐元）、2024 約 2.1%（0.765 億 ÷ 37 億歐元）（KUKA 新聞稿：2024 財務數字（2025-04；營收約 37 億歐元、EBIT 7,650 萬歐元，2023 年 41 億、1.582 億）https://www.kuka.com/zh-tw/company/press/news/2025/04/kuka-finanzzahlen-2024；Derived）；美的口徑毛利率 2024 22.0%、2025 21.3%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））",,FY2026 機器人與自動化營業利益率（EBIT）,KUKA 2025 EBIT 未找到；機器人與自動化營收約等於 KUKA 集團（2025 310 億元 ≈ 39 億歐元）,source
+robo_da,0.03,%,Assumed,0.02,0.04,分部折舊未揭露（未找到）；集團 FY2025 2.0%,,機器人與自動化：折舊攤銷 ÷ 營收,,
+robo_cx,0.03,%,Assumed,0.02,0.045,分部資本支出未揭露（未找到）；集團 FY2025 2.4%,,機器人與自動化：資本支出 ÷ 營收,,
+robo_wc,0.2,%,Assumed,0.1,0.3,系統整合與產線專案的應收與存貨；未揭露（未找到）,,機器人與自動化：營運資金增加 ÷ 營收增量,,
+rp_robo,0.02,pt,Assumed,0.0,0.04,集團 β 低（家電現金流穩定），KUKA 屬資本財循環業務，風險高於集團平均,,機器人與自動化折現率溢酬（加在集團 WACC 上）,,
+madj,0.0,pt,Assumed,-0.01,0.01,基準 0；±1pt,,FY2027 起機器人以外分部核心營業利益率額外調整（三情境同動；反解與敏感度用）,,
+sga_el,0.8,x,Assumed,0.6,1.0,銷售費用 FY2024 +21.3%、FY2025 +10.7%；研發 +11.3%、+9.6%（美的集團 2024 年年度報告（2025-03-29）https://disc.static.szse.cn/disc/disk03/finalpage/2025-03-29/0239dbe8-ee73-4c87-af3f-3e3ec40bcb0b.PDF；美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,營業費用對營收的彈性,只決定毛利與費用的拆分，不影響營業利益,source
+nonop,10.0,十億元,Assumed,7.0,13.0,FY2023 6.5、FY2024 10.7、FY2025 11.6（利潤總額 − 核心營業利益，Derived）；FY2025 財務收入 5.9（利息收入 8.4、利息費用 2.2）,,業外（FY2027 起；財務收入、利息收入、投資收益、公允價值變動、其他收益、減值等合計）,與淨現金重疊：分部加總估值以淨現金計入，不另計業外,
+tax_w,0.175,%,Assumed,0.16,0.19,FY2023 16.2%、FY2024 17.0%、FY2025 16.1%、2026 年 1–9 月 18.4%（Derived）,,有效稅率（FY2026 第四季起；NOPAT 亦用）,,
+nci_fc,0.4,十億元,Assumed,0.1,0.8,FY2023 0.03、FY2024 0.22、FY2025 0.57；2026 年 1–9 月 0.11,,少數股東損益（每年）,,
+fc_da,0.02,%,Derived,0.018,0.022,FY2024 7.82 ÷ 407.1 ＝ 1.9%、FY2025 9.34 ÷ 456.5 ＝ 2.0%（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,折舊攤銷 ÷ 營收,,source
+fc_cx,0.023,%,Assumed,0.018,0.03,購建長期資產支付現金 FY2023 6.31（1.7%）、FY2024 7.84（1.9%）、FY2025 11.14（2.4%）；2026 年 1–9 月 5.05（1.4%）,,資本支出 ÷ 營收,,
+fc_wc,0.0,%,Assumed,-0.15,0.15,美的營運資金為負（合約負債 2026-09-30 41.3）；FY2024 存貨增加 15.8、FY2025 減少 2.1（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,,營運資金增加 ÷ 營收增量（FY2027 起）,基準 0,source
+pay_r,0.7,%,Assumed,0.6,0.75,2025 年度每 10 股 43 元，現金分紅 323.6 億元、占歸母淨利 73.6%（每日經濟新聞 2026-03-31（2025 年報摘要：分紅 323.6 億元、占歸母淨利 73.6%、新回購 65–130 億元）https://www.nbd.com.cn/articles/2026-03-31/4318601.html）；2023 年度每 10 股 30 元、208 億元（美的集團 2024 年年度報告（2025-03-29）https://disc.static.szse.cn/disc/disk03/finalpage/2025-03-29/0239dbe8-ee73-4c87-af3f-3e3ec40bcb0b.PDF）,,配息率（股利 ÷ 歸屬母公司淨利）,只進收支關卡；買回（2026 年已回購約 133 億元）不計入收支關卡,source
+px,94.82,元,Verified,,,Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：000333.SZ 2026-11-20 收盤 94.82,,股價（000333.SZ，2026-11-20 收盤）,A 股；H 股（0300.HK）同股同權，以 A 股價格計全部股數,source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_tot,7629.934,百萬股,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：股本 7,629,934 千元（每股面值 1 元）",,總股本（A＋H；2026-09-30）,,source
+sh_trs,187.650463,百萬股,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：187,650,463 股，持股比例 2.46%",,A 股回購專用帳戶持股（2026-09-30）,,source
+dil_r,=5.80/5.76-1,%,Derived,,,美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）：FY2025 基本 EPS 5.80、稀釋 5.76,,稀釋比例（股權激勵）,,source
+sh_v,=(sh_tot-sh_trs)*(1+dil_r),百萬股,Derived,,,DCF 標準規格第 3 節,,評價日股數（總股本 − 回購帳戶）×（1＋稀釋比例）,,
+bv_v,223.519,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：223,519,176 千元",,歸屬母公司股東權益（2026-09-30）,只用於現價 ÷ 每股淨資產對照,source
+cash_v,110.398,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：110,398,412 千元",,貨幣資金（2026-09-30）,,source
+tfa_v,19.469,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：19,468,614 千元",,交易性金融資產（2026-09-30）,主要為理財產品（未逐項核對）,source
+cnca_v,140.256,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：140,255,824 千元",,一年內到期的非流動資產（2026-09-30；主要為定期存款與大額存單）,2025 年報附註：其他非流動資產（固定收益產品與定期存款）總額 209.7，扣一年內到期部分後 56.1（美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF））,source;source2
+onca_v,56.052,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：56,052,069 千元",,其他非流動資產（2026-09-30；主要為定期存款與固定收益產品）,約 1.78 為非金融「其他」項目，仍隨本列計入現金類（量小，未拆；核對意見）；其他流動資產內約 1.43 固定收益產品未計入（保守）；發放貸款和墊款 13.30（財務公司對外放款）未計入：屬財務公司營運資產、非可分配現金,source
+restr_v,=16.658+23.690,十億元,Derived,,,美的集團 2025 年年度報告（2026-03-31）https://www.midea.com.cn/content/dam/mideacn-aem/投资者关系/2025年度报告.pdf.coredownload.inline.pdf（巨潮資訊同文 https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF）：附註四(26) 所有權或使用權受到限制的資產（2025-12-31）,,受限資金（受限貨幣資金 16.658，含央行法定準備金 0.751；受限的其他非流動資產（固定收益產品）23.690）,第三季報未揭露受限資金，以 2025 年報金額代理（Derived）；依個股 DCF 標準規格第 3a 節自現金類資產扣除,source
+cash_k,0.85,x,Assumed,0.7,1.0,美的的現金類資產部分由應付與合約負債（營運資金為負）支撐，不全是可分配的超額現金；基準扣一成五,,現金類資產計入比例（扣除營運所需現金）,高案 1.0＝全數計入,
+debt_v,=45.621+5.217+18.698+6.520+2.058,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：短期借款 45,620,855、一年內到期的非流動負債 5,217,491、長期借款 18,697,966、應付債券 6,520,208、租賃負債 2,057,595 千元",,有息負債＋租賃負債（2026-09-30）,一年內到期的非流動負債含一年內到期的租賃負債與長期借款,source
+inv_v,=4.851+2.494,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：長期股權投資 4,851,407、其他非流動金融資產 2,494,492 千元",,長期投資（長期股權投資＋其他非流動金融資產；帳面值）,以帳面值計（未取得市值）,source
+mi_v,12.885,十億元,Verified,,,"美的集團 2026 年第三季度報告（2026-10-30）https://static.cninfo.com.cn/finalpage/2026-10-30/1225645132.PDF：12,885,327 千元",,少數股東權益（2026-09-30；帳面值）,,source
+hold_d,0.05,%,Assumed,0.0,0.15,第五批補充第 2 節：控股折價屬 Assumed 給區間；美的為營運集團而非純控股公司，基準取低值 5%,,控股折價（× 分部價值與長期投資合計）,,
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 2026-12-31）年數,只用於折現年數；機器人與自動化 2026 年第四季現金流不計（量小）,
+rf,0.0161,%,Verified,,,Trading Economics 中國 10 年期國債殖利率 2026-11-05 1.61%（與本專案三花、匯川等中國模型同一取值，跨模型一致；逾期）,,無風險利率（中國 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：China CRP 0.91%（與本專案其他中國模型同一取值）,,中國國家風險溢酬,,source
+b_own,0.48,x,Verified,,,stockanalysis.com Midea Group 000333 statistics（資料商；報價日 2026-09-24：5 年 β 0.48、前瞻 P/E 12.92、EV/EBIT 11.19、23 位分析師平均目標價 101.73）https://stockanalysis.com/quote/she/000333/statistics,,美的 5 年 β（原始）,資料商計算值（第二來源見下一列）,source
+b_peer,"=MEDIAN(0.45,0.30)",x,Derived,,,stockanalysis.com 海爾智家 600690 statistics（資料商；報價日 2026-09-30：5 年 β 0.45、前瞻 P/E 9.40、EV/EBIT 8.09）https://stockanalysis.com/quote/sha/600690/statistics/；stockanalysis.com 格力電器 000651 statistics（資料商；報價日 2026-09-24：5 年 β 0.30、前瞻 P/E 7.51、EV/EBIT 3.65）https://stockanalysis.com/quote/she/000651/statistics/,,家電同業 5 年 β 中位數（原始；海爾智家 0.45、格力電器 0.30）,,source
+beta,"=MEDIAN(0.67*b_own+0.33,0.67*b_peer+0.33)",x,Derived,=E{r}-0.3,=E{r}+0.3,Blume 0.67β＋0.33；兩來源＝本公司、家電同業中位數,,β（兩來源 Blume 調整後中位數）,敏感度 ∓0.3（跨模型慣例）；β 低使集團 WACC 偏低，只影響實體 AI 分部 DCF,
+kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt；FY2025 利息費用 2.21 ÷ 有息負債約 70 ＝ 3.2%（含海外借款），取較低值不影響結論（負債占比低）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝折現率（新投資價值中性）；高案 +5pt,,RONIC − 折現率（機器人與自動化）,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.02,檢驗結論對折現率的依賴（只影響實體 AI 分部 DCF）,,WACC 調整（基準 0；Sens 用 −1pt／+2pt）,,
+evm_adj,0.0,x,Assumed,-2.0,2.0,基準 0；±2 倍,,EV/EBIT 倍數調整（三情境同動；反解與敏感度用）,,
+t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺美的對家電同業的同期歷史倍數比值）,,相對倍數調整係數,第四批補充與第五批補充第 4 節統一口徑,
+ref_ev_hr,8.09,x,Interested-party,,,stockanalysis.com 海爾智家 600690 statistics（資料商；報價日 2026-09-30：5 年 β 0.45、前瞻 P/E 9.40、EV/EBIT 8.09）https://stockanalysis.com/quote/sha/600690/statistics/,,海爾智家 EV/EBIT（資料商，報價日 2026-09-30）,報價日未取得（收盤檔無 600690）；只作對照，不進模型,source
+ref_ev_gr,3.65,x,Interested-party,,,stockanalysis.com 格力電器 000651 statistics（資料商；報價日 2026-09-24：5 年 β 0.30、前瞻 P/E 7.51、EV/EBIT 3.65）https://stockanalysis.com/quote/she/000651/statistics/,,格力電器 EV/EBIT（資料商，報價日 2026-09-24）,報價日未取得（收盤檔無 000651）；只作對照，不進模型,source
+ref_ev_md,11.19,x,Interested-party,,,stockanalysis.com Midea Group 000333 statistics（資料商；報價日 2026-09-24：5 年 β 0.48、前瞻 P/E 12.92、EV/EBIT 11.19、23 位分析師平均目標價 101.73）https://stockanalysis.com/quote/she/000333/statistics,,美的 EV/EBIT（資料商，報價日 2026-09-24，股價 82.65）,本公司舊報價；只作對照，不進模型,source
+ref_pe_md,12.92,x,Interested-party,,,stockanalysis.com Midea Group 000333 statistics（資料商；報價日 2026-09-24：5 年 β 0.48、前瞻 P/E 12.92、EV/EBIT 11.19、23 位分析師平均目標價 101.73）https://stockanalysis.com/quote/she/000333/statistics,,美的前瞻 P/E（資料商，報價日 2026-09-24）,隱含 NTM EPS 約 6.40 元（82.65 ÷ 12.92，Derived）；只作對照，不進模型,source
+cons_tp,101.73,元,Interested-party,,,stockanalysis.com Midea Group 000333 statistics（資料商；報價日 2026-09-24：5 年 β 0.48、前瞻 P/E 12.92、EV/EBIT 11.19、23 位分析師平均目標價 101.73）https://stockanalysis.com/quote/she/000333/statistics,,賣方平均目標價（23 位；資料商 2026-09-27 頁面，第三季報前）,財報前，只作歷史對照；只作對照，不進模型,source

@@ -33,7 +33,9 @@ DV = "資料商彙整賣方共識（立場：中立彙整，但來源為賣方�
 
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
-def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc))
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""): ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc), __file__))
 
 sec("A. FY2026 錨點：公司指引（2026-10-14 下修；2026-10-29 重申）")
 inp("ias26", "公司指引：IAS 營收 FY2026（33.5–34.5 億歐元中點）", "EUR B", 3.35, 3.400, 3.45, "Interested-party", Q3R + "：IAS 營收指引 3,350–3,450 百萬歐元", "前三季 2.519（+16.9%）；隱含第 4 季 0.88 ≈ 第 3 季 0.890", CO)

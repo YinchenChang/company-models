@@ -63,9 +63,11 @@ HMKT = line_hmkt()
 
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""):
     assert not re.fullmatch(r"[A-Za-z]{1,3}[0-9]+", k) and not re.match(r"[RrCc][0-9]", k), k
-    ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO))
+    ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO), __file__))
 
 sec("A. 市場資料與日期")
 inp("px", "股價（2026-11-20 收盤）", "元", None, PXN, None, "Verified", YCL + "：1536.TW 2026-11-20 收盤 29.75", "同檔 11-09 38.10、11-13 38.75、11-18 35.05、11-19 32.70；一週跌約 23%，原因未找到（只作背景）")

@@ -153,6 +153,9 @@ IN = [
     ("scn_wB", "情境權重 B", "%", None, 0.50, None, "Assumed", "", ""),
     ("scn_wC", "情境權重 C", "%", None, 0.25, None, "Assumed", "", ""),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+IN = _tdb.own(IN, __file__, has_src2=False)
 SCN_KEYS = ["mc_g27", "mc_g28", "mc_m", "rob_g27", "rob_g28", "rob_m"]
 
 YEARS = list(range(2024, 2033))  # FY2024..FY2032

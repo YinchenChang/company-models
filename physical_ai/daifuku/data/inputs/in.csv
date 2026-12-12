@@ -1,0 +1,57 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+a25_ot,=660.724-(251.0+133.4+85.7+76.8+29.3),¥B,Derived,,,LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html；合併營收 660.724（stockanalysis.com Daifuku 財務頁（資料商，2026-11-24 查閱；FY2023＝2024 年 3 月期）https://stockanalysis.com/quote/tyo/6383/financials/）,,營收 FY2025：其他產業（＝合併營收 − 上列五項）,含機械、化學醫藥、食品、鋼鐵、精密機器等，及合併調整,source
+a9_ot,=553.776-(226.680+95.133+70.168+65.244+21.369),¥B,Derived,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf,,營收 9M'26：其他產業（＝合併營收 553.776 − 上列五項）,含合併調整 0.726,source
+a9_rev,553.776,¥B,Verified,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：553,776（+13.9%）",,營收 9M'26：合併,,source
+g26_rev,770.0,¥B,Interested-party,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：770,000（+16.5%）",,公司指引：FY2026 營收,指引沿革：2026-02 700.0 → 08 735.0 → 11 770.0；Q4 隱含 216.2（Derived）；含 Eisenmann 與部分無塵室專案提前認列,source
+g26_op,119.0,¥B,Interested-party,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：119,000（+18.0%）",,公司指引：FY2026 營業利益,前次 113.0；9M 實績 83.487,source
+g26_pbt,=87.992+(122.0-85.928),¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：經常利益指引 122,000、9M 85,928、9M 稅前 87,992",,FY2026 稅前利益（9M 實績 87.992 ＋ 指引隱含 Q4 經常利益 36.072）,Q4 特別損益視為 0,source
+g26_ni,89.5,¥B,Interested-party,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：89,500；EPS 241.95",,公司指引：FY2026 歸屬母公司淨利,9M 實績 63.284,source
+g26_eps,241.95,¥,Interested-party,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：241.95,,公司指引：FY2026 基本 EPS,9M 實績 171.15；稀釋後 164.07（可轉債）,source
+g26_gp,=g26_rev*139.070/553.776,¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：9M 毛利 139,070 ÷ 營收 553,776",,FY2026 毛利（假設 Q4 毛利率＝9M'26 的 25.1%）,公司未揭露全年毛利指引；9M'25 毛利率 24.6%、FY2025 24.5%,source
+g26_sga,=g26_gp-g26_op,¥B,Derived,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：9M 銷管 55.583（+25.7%，含研發、Eisenmann）,,FY2026 銷管費用（＝毛利 − 營業利益指引）,,source
+g26_nci,0.009,¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：淨利 63,291 − 歸屬母公司 63,284",,FY2026 非支配股東損益（9M 實績約 0.007）,,source
+g26_ord,985.0,¥B,Interested-party,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：970,000–1,000,000（前次 860–900）；9M 實績 781.230（+56.5%）",,"公司指引：FY2026 訂單（中值；區間 970–1,000）",訂單 ÷ 營收約 1.28；只作 Recon 對照，不進公式,source
+da_26,=10.623*12/9,¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf 現金流量表：9M 折舊 10,623（9M'25 6,465；新租賃會計準則與 Eisenmann 使折舊上升）",,FY2026 折舊（9M 實績 10.623 ×12÷9）,公司 2026-02 計畫 10.4（LNEWS）已被超過,source
+cx_26,=19.371*12/9,¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf 現金流量表：9M 取得 19,371",,FY2026 資本支出（9M 有形固定資產取得 19.371 ×12÷9）,公司 2026-02 計畫 18.8（LNEWS）；美國產能倍增,source
+dps_26,90,¥,Interested-party,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：年間 90（前年 78）,,FY2026 每股股利（中間 40＋期末 50 預定）,,source
+dps_q4,50,¥,Interested-party,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf,,FY2026 期末股利（2027 年支付）,,source
+g_anc,0.0,%,Assumed,-0.02,0.02,基準＝公司指引（9M 已實績，偏離只來自 Q4）,,FY2026 實績相對公司指引（營收、毛利、費用同比例）,公司 2026 年已兩度上修；低／高 ±2%,
+mp27_rev,800.0,¥B,Interested-party,,,"LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html：中計 2027 營收 8,000 億、營業利益 1,200 億（2026-02 上修）",,公司中期計畫：2027 年營收目標,Recon 對照用，不進公式,source
+mp30_rev,1000.0,¥B,Interested-party,,,"LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html：2030 營收 1 兆、營業利益 1,500 億（利益率 15%）",,公司長期願景：2030 年營收目標,Recon 對照用，不進公式,source
+mp30_op,150.0,¥B,Interested-party,,,LNEWS 報導公司 FY2025（2025 年 12 月期）決算（2026-02-12）https://www.lnews.jp/2026/02/s0212505.html,,公司長期願景：2030 年營業利益目標,Recon 對照用，不進公式,source
+cap_il,0.5,x,Assumed,0.2,1.0,9M'26 商業與零售營收 95.1 vs 9M'25 99.6（−4.5%）、運輸與倉儲 21.4 vs 21.5（−0.7%），同期線 5 市場 2026 年成長約 +2%～+8%（physical_ai/lines/warehouse/dist/20261116_倉儲物流單位經濟_v0.1.xlsx 下游取數!D8:D9）,,倉儲物流（商業與零售、運輸與倉儲）營收成長 ÷ 線 5 AS/RS 市場成長（參與度）,市場是 AS/RS 全市場（含製造、汽車）；大福主力為堆垛機式與系統整合，對照不完全；1.0＝與市場同速,source
+aud27,0.08,pt,Assumed,0.0,0.15,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：Eisenmann 等 9 家 2026-07 納入合併；其全年營收未揭露,,汽車營收 FY2027 額外年增（Eisenmann 2026-07 納入，全年化）,9M'26 其他分部汽車營收 28.0 vs 11.8（Derived，主要為 Eisenmann）；全年化效果以區間處理,source
+mm_gp,0.25,x,Assumed,0.2,0.3,9M'26 vs 9M'25：(139.070 − 119.429) ÷ (553.776 − 486.014) ＝ 29.0%（Derived，公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf；含無塵室獲利改善）,,邊際毛利率（Δ毛利 ÷ Δ營收，相對 FY2026）,FY2025 毛利率 24.5%、FY2023（2024 年 3 月期）19.1%（stockanalysis.com Daifuku 財務頁（資料商，2026-11-24 查閱；FY2023＝2024 年 3 月期）https://stockanalysis.com/quote/tyo/6383/financials/）；基準取 25%（接近平均毛利率）以保守看待無塵室比重回落,source;source2
+sga_el,0.7,x,Assumed,0.4,1.0,9M'26：SG&A +25.7% ÷ 營收 +13.9% ＝ 1.8（含 Eisenmann、研發）；FY2025 銷管 60.8 ÷ 營收 660.7（Derived）,,銷管費用對營收的彈性（費用年增 ÷ 營收年增）,公司 2026 研發（實體 AI 與機器人）計畫 18.2（LNEWS，Interested-party）；基準 0.7,
+nonop,2.5,¥B,Assumed,0.5,4.5,FY2026 指引隱含 ＋5.1（稅前 124.1 − 營業利益 119.0，Derived）；9M'26 利息收入 3.0、匯損 1.8,,業外與特別損益淨額（FY2027 起；經常外收支＋特別損益）,"現金 2,566 億之利息約 4／年，扣匯損與其他；不假設證券出售益",
+tax_w,0.28,%,Assumed,0.25,0.31,9M'26 28.1%（24.700 ÷ 87.992，Derived，公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf）,,有效稅率（FY2027 起）,日本法定實效約 30.6%,source
+fc_da,=da_26/g26_rev,%,Derived,0.015,0.025,FY2026 推估折舊 ÷ 指引營收（見 da_26）,,折舊攤銷 ÷ 營收（FY2027 起）,,
+fc_cx,=cx_26/g26_rev,%,Derived,0.025,0.05,FY2026 推估資本支出 ÷ 指引營收（見 cx_26）,,資本支出 ÷ 營收（FY2027 起）,,
+fc_wc,0.15,%,Assumed,0.05,0.3,9M'26：應收 +0.1、存貨 +12.8、應付 +1.7、合約負債 −4.2（現金流量表）→ 增加約 15.4 ÷ 9M 營收增量 67.8 ＝ 23%（Derived）,,營運資金增加 ÷ 營收增量,合約負債（預收款）80.7 緩衝；基準 15%,
+pay,0.385,%,Interested-party,,,中間期決算：預定配息率 38.5%（公司 FY2026 中間期決算（2026-08-06）；資料商彙整 Quartr（https://quartr.com/events/daifuku-co-ltd-6383-q2-2027_F9NWHRfZ）、LNEWS（https://www.lnews.jp/2026/08/s0807501.html））；FY2026 年股利 90 ÷ EPS 241.95 ＝ 37.2%,,配息率（股利 ÷ 淨利）,只用於收支關卡；不進 DCF（合理範圍約 30–50%，不影響目標價）,source
+eq_26,=501.671+(g26_ni-63.284),¥B,Derived,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：2026-09-30 股東權益 501,671",,FY2026 年底歸屬母公司權益（2026-09-30 權益 501.671 ＋ Q4 淨利）,期末股利（2027-03 支付）不在 2026 扣除,source
+px,4129,¥,Verified,,,"Yahoo Finance 日線 2026-11-20 收盤（physical_ai/data/closes2_20261109_20261120.csv）：6383.T 2026-11-20 收盤 4,129",,股價（2026-11-20 收盤）,"未還原股利。決算日（2026-11-11）收盤 5,061（11-11）→ 4,129（11-20）−18.4%；下跌與全球 AI 與半導體股大跌同週，個別原因未查核",source
+px_date,"=DATE(2026,11,20)",日期,Verified,,,同上,,股價基準日,,
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,個股模型原則第 10 節第 26 條,,目標價時點（股價日 ＋ 12 個月）,,
+sh_out,=379.830231-7.604739,百萬股,Derived,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：期末發行済株式数、自己株式数（Verified）,,流通股數（2026-09-30；發行 379.830231 − 自己株式 7.604739）,含董事報酬信託 0.375 在自己株式內（未另調）；可轉債 449.58 億日圓視為負債，未計稀釋,source
+sh_v,=sh_out,百萬股,Derived,,,＝流通股數,,評價日股數,DCF 標準規格第 3 節,
+cash_v,256.621,¥B,Verified,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：256,621",,現金及銀行存款（2026-09-30）,,source
+debt_v,=1.844+44.958,¥B,Verified,,,"公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf（原值相加）；與資料商總負債 46.8 一致（stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/）",,借款及附新股預約權可轉債（2026-09-30；短期借款 1.844＋可轉債 44.958）,可轉債轉換則減債增股；稀釋 EPS 約 −4%（9M 164.07 vs 171.15）,source
+lease_v,=15.514-8.052,¥B,Derived,0.0,15.514,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：2026 年起適用新租賃會計準則，租賃負債併入「其他」；增加數為代理,,租賃負債代理（其他非流動負債 15.514 − 2025 年底 8.052）,低案 0；高案＝其他非流動負債全額,source
+mi_v,0.09,¥B,Verified,,,公司 FY2026 第 3 四半期決算短信〔J-GAAP〕（英文版，2026-11-11）https://www.daifuku.com/ir/assets/FY2026Q3e.pdf：90 百萬日圓,,非支配股東權益（2026-09-30）,,source
+stub_frac,"=(DATE(2026,12,31)-DATE(2026,9,30))/365",年,Derived,,,,,Stub 期（2026-09-30 → 評價日 2026-12-31）,Stub FCFF＝FY2026 FCFF × stub_frac,
+rf,0.02817,%,Verified,,,日本財務省 國債金利情報 10 年：2026-11-02 2.817%（與 physical_ai/nabtesco、thk 同一取值，跨模型一致；逾期）,,無風險利率（日本 10 年期國債）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節：預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+crp,0.0091,%,Verified,,,Damodaran 國家風險溢酬（2026-01-05）：日本 0.91%（與 physical_ai/nabtesco、thk 同值）,,日本國家風險溢酬,,
+beta,=0.67*1.04+0.33,x,Derived,=E{r}-0.3,=E{r}+0.3,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/：5 年 β 1.04（單一來源）",,β（5 年，Blume 調整 0.67β＋0.33）,敏感度 ±0.3（Assumed）,source
+kd,=rf+0.005,%,Assumed,,,rf ＋ 0.5pt（可轉債與借款）,,稅前負債成本,,
+g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
+ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝WACC（新投資價值中性）；高案 +5pt,,RONIC − WACC,,
+wacc_adj,0.0,pt,Assumed,-0.01,0.01,,,WACC 調整（只用於 Sens ±1pt）,,
+dps_tgt,=dps_q4+45,¥,Assumed,,,FY2026 期末 50（2027-03 支付）＋FY2027 中間（假設 45）,,評價日到目標時點之每股股利,,
+t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（年）,,
+w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：同業前瞻 P/E）,,
+rel_k,1.0,x,Assumed,,,1.00（未調整：缺大福對同業 10 年前瞻 P/E 比值歷史）,,相對倍數調整係數,第 10 節第 18、47 條：列為承重輸入,
+pe_med,"=MEDIAN(pe_fanuc,pe_yask,pe_nab,pe_kion,pe_auto)",x,Derived,13.7701,21.1499,5 家中位數（報價日皆為 2026-11-20）。SMC 6273（21.35）報價日 2026-10-09、收盤檔無該日價，列「報價日未取得」不納入；Symbotic（SYM）、Ocado（OCDO.L）虧損，前瞻 P/E 不適用；半導體搬運同業（Murata Machinery 等）無上市報價,,同業前瞻 P/E 中位數（5 家；進 Comparable）,低＝Nabtesco 13.77、高＝Fanuc 21.15（Derived）；同業少於約 8 家，不做迴歸，區間寬,
+pe_self,=4129/(4372/13.85),x,Derived,,,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/：2026-11-24 價 4,372、前瞻 P/E 13.85 → 隱含 EPS 315.7；以 2026-11-20 收盤 4,129 換算",,大福現行前瞻 P/E（換算至 2026-11-20）,只作對照，不進模型,source
+cons_tp,7328.67,¥,Interested-party,,,"stockanalysis.com Daifuku statistics（資料商，2026-11-24 頁面；價 4,372、前瞻 P/E 13.85、β 1.04、賣方 15 位平均目標價 7,328.67）https://stockanalysis.com/quote/tyo/6383/statistics/",,賣方平均目標價（15 位；資料商 2026-11-24 頁面，第 3 季決算後）,只作對照，不進模型,source

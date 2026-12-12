@@ -1,0 +1,56 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+p_mw,=oai_val/(oai_mw/1000)/oai_yr,US$M/MW/年,Derived,5.33,8.89,OpenAI 主合作協議（MRA）：750 MW、逾 200 億美元、期間三或四年可延至五年（S-1 經 Futurum S-1 拆解（2026-04-22，https://futurumgroup.com/insights/cerebras-s-1-teardown-is-the-23b-wafer-scale-ipo-the-end-of-gpu-homogeneity/；二手）；sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整））,,每 MW 年營收（FY2026–FY2027 合約價；＝US$B／GW／年）,＝200 億 ÷ 0.75 GW ÷ 3.5 年；低＝延至 5 年（5.33）、高＝3 年（8.89）。單價與 MW 口徑（IT 或設施）合約未公開：未找到,source
+mw_k,1.0,x,Assumed,0.8,1.2,上線時程、OpenAI 實際使用量的不確定,,平均計費 MW 係數（Sens 用；FY2027 起乘在各情境 MW）,±20%,
+gm_adj,0.0,pt,Assumed,-0.05,0.05,Sens：±5 個百分點,,雲端現金毛利率加減（Sens 用；基準 0）,—,
+capex_mw,9.0,US$M/MW,Derived,7.0,=tk_capit*tk_hold_cs*(1-hw_gm),基準：FY2026 折舊攤銷 ÷ FY2026 平均計費 MW（PL 頁）× 5 年＝約 8.3；2026-09-30 不動產廠房設備淨額 1.508B（Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）；v0.1.2 以 2026-06-30 淨額 0.99B ÷ 估計已上線約 100 MW（含在建）＝約 10；兩者之間取 9（基準值不變）。低 7 為 Assumed,,每新增 MW 資本支出（自製 WSE 系統成本＋自建機房部分；機房多為租賃）,高＝Tokenomics 隱含：VR200 每 GW IT 資本支出 × Cerebras 持有成本比 ×（1 − 硬體毛利率）（自製系統以成本入帳；Tokenomics v22.0（20261105_Tokenomics_v22.0.xlsx，commit 4a13ba4；快照 cbrs/data/tokenomics_snapshot_v22.0.json））,source;source2
+life,5,年,Assumed,,,未找到（10-Q 會計政策未取得原文）,,雲端系統折舊年限（亦為汰換週期）,汰換：新增 MW 的資本支出在 5 年後再發生一次（FY2032 汰換 FY2027 新增）,
+oth_cx,0.03,%,Assumed,0.02,0.05,未找到,,其他資本支出 ÷ 營收（研發、製造、IT）,—,
+da_old,0.02,US$B,Assumed,,,1H25 折舊攤銷 0.009（Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）年化,,FY2025 以前資產的折舊攤銷（FY2027–FY2030 每年）,—,source
+hw_gm,0.4,%,Assumed,0.35,0.45,1Q26 核心硬體毛利率 42%、2Q26 38.8%、3Q26 31.0%（Cerebras 8-K（1Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026044941/cbrsannouncesfinancialresu.htm；Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm；Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）,,硬體核心毛利率,—,source
+q4_rev,0.32,US$B,Interested-party,0.31,0.33,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：約 3.10–3.30 億美元,,4Q26 核心營收指引,3Q26 實績 0.2309（Q 頁 F20）,source
+q4_gm,0.48,%,Interested-party,0.47,0.49,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：47%–49%,,4Q26 核心毛利率指引,3Q26 實績 41.0%,source
+q4_om,0.0,%,Interested-party,-0.01,0.01,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：(1%)–1%,,4Q26 核心營業利益率指引,3Q26 實績 (14.3%),source
+fy_rev,0.95,US$B,Interested-party,0.94,0.96,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：9.40–9.60 億美元（8 月 8.80–8.90 億）,,FY2026 核心營收指引（11 月上修；只作對帳）,1–3Q26 實績＋4Q26 指引中點＝0.952；共識 FY2026 營收 8.871 億（stockanalysis.com，10-05；3Q26 前）,source;source2
+fy_gm,0.43,%,Interested-party,0.42,0.44,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：42%–44%（8 月 41%–43%）,,FY2026 核心毛利率指引（只作對帳）,1–3Q26 實績 42.5%＋4Q26 指引中點 48% 合成約 44.4%，高於全年指引上緣；兩組指引不一致，本模型以 4Q26 指引為錨點,source
+fy_om,-0.09,%,Interested-party,-0.1,-0.08,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：(10%)–(8%)（8 月 (19%)–(17%)）,,FY2026 核心營業利益率指引（只作對帳）,1–3Q26 實績 (11.1%)＋4Q26 指引中點 0% 合成約 (7.4%)，優於全年指引上緣,source
+q4_hw,0.085,US$B,Assumed,0.07,0.1,公司未給分部指引；1Q26 0.112、2Q26 0.082、3Q26 0.086（Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）,,4Q26 核心硬體營收,雲端＝核心營收 − 硬體,source
+q4_da,0.035,US$B,Assumed,,,3Q26 0.030（Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）、隨新上線產能增加（沿用 v0.1.2 下半年 0.07 的每季值）,,4Q26 折舊攤銷,—,source
+q4_cx,0.5,US$B,Assumed,0.1,1.1,沿用 v0.1.2 下半年假設 0.6／1.0／1.6 扣 3Q26 實績 0.497（9M26 1.046 − 1H26 0.549；Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）,,4Q26 資本支出,公司：700 gross MW 已簽約、2027 年底前交付；尚未起租租約未折現約 85 億（Cerebras 10-Q（季度結束 2026-09-30）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm）,source;source2
+q4_oth,0.06,US$B,Assumed,,,3Q26 實績 0.064（Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm）；沿用 v0.1.2 下半年 0.12 的每季值,,4Q26 其他收益淨額（利息收入扣 OpenAI 貸款利息）,—,source
+cl_26,=Q!H19,US$B,Derived,,,Q 頁：1Q26–3Q26 實績＋4Q26＝核心營收指引中點 − 硬體假設,,FY2026 核心雲端營收（Q 頁）,—,
+hw_26,=Q!H18,US$B,Derived,,,Q 頁,,FY2026 核心硬體營收（Q 頁）,—,
+gp_26,=Q!H21,US$B,Derived,,,Q 頁：1Q26–3Q26 實績＋4Q26 指引中點,,FY2026 核心毛利（Q 頁）,—,
+gmc_26,=(gp_26+da_26-hw_gm*hw_26)/cl_26,%,Derived,,,上列錨點與 hw_gm；FY2026 折舊攤銷全數視為雲端成本（Assumed）,,FY2026 雲端現金毛利率（＝(核心毛利＋折舊攤銷 − 硬體毛利率 × 硬體營收) ÷ 雲端營收）,—,
+opx_26,=Q!H23,US$B,Derived,,,Q 頁：1Q26–3Q26 實績＋4Q26 指引中點,,FY2026 核心營業費用（Q 頁）,—,
+sbc_26,=Q!H29,US$B,Derived,,,Q 頁：1Q26–3Q26 實績＋4Q26＝3Q26 持平（Assumed）,,FY2026 經常性股票薪酬（不含 IPO 一次性認列 0.274 與其雇主薪資稅）,—,
+da_26,=Q!H30,US$B,Derived,,,Q 頁,,FY2026 折舊攤銷（Q 頁）,—,
+cx_26,=Q!F48+q4_cx,US$B,Derived,,,Q 頁,,FY2026 資本支出（9M26 實績＋4Q26 假設）,—,
+oth_26,=Q!H32,US$B,Derived,,,Q 頁,,FY2026 其他收益淨額,—,
+phi,0.6,x,Assumed／Derived,0.4,0.8,2Q26 核心營業費用年增 56%、核心營收年增 103%（Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）比值約 0.55,,核心營業費用成長對營收成長的彈性,—,source
+g_opx_min,0.05,%,Assumed,,,研發人力持續擴充,,核心營業費用年增下限,—,
+g_opx_max,0.6,%,Assumed,0.4,0.8,4Q26 核心營業費用 0.1536、年化約 6.1 億（Q 頁 G23），FY2026 合計約 4.93 億（Q 頁 H23）；高成長年度費用不與營收同比例增加,,核心營業費用年增上限,—,
+sbc_27,0.14,%,Derived,0.1,0.18,2Q26 股票薪酬 3.77 億扣 IPO 一次性 2.74 億＝每季約 1.03 億，年化 4.1 億 ÷ FY2027 營收約 29 億（情境 B）,,股票薪酬 ÷ 營收：FY2027,低／高 Assumed,
+sbc_ss,0.06,%,Assumed,0.04,0.08,大型半導體同業約 3%–8%（NVIDIA 約 4%、AMD 約 5%：本專案模型 In 頁）,,股票薪酬 ÷ 營收：FY2032（FY2028–FY2032 由 FY2027 線性收斂）,—,
+oth_27,0.15,US$B,Assumed,,,現金隨資本支出下降,,其他收益淨額 FY2027（利息收入扣利息費用）,—,
+oth_28,0.05,US$B,Assumed,,,—,,其他收益淨額 FY2028,—,
+oth_f,0.0,US$B,Assumed,,,—,,其他收益淨額 FY2029 起每年,—,
+tx_e,0.0,%,Assumed,,,FY2025 前累積虧損 9.05 億（2025-12-31 累積虧損，Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）,,有效稅率 FY2026–FY2028（虧損與營業虧損扣抵）,—,source
+tx_f,0.15,%,Assumed,0.1,0.21,美國法定 21%；扣抵與研發抵減使近期偏低,,有效稅率 FY2029 起,—,
+sh_g,0.02,%,Assumed,0.0,0.04,未找到,,稀釋股數年增（新授予股票報酬；FY2027 起）,評價用股數 sh_v 已含既有選擇權、限制股與認股權證,
+oai_val,20,US$B,Interested-party,,,Futurum S-1 拆解（2026-04-22，https://futurumgroup.com/insights/cerebras-s-1-teardown-is-the-23b-wafer-scale-ipo-the-end-of-gpu-homogeneity/；二手）,,OpenAI 主合作協議金額（逾）,letsdatascience、devtake 轉述（10B 為首次公布值、S-1 時倍增至 20B；二手）,source
+oai_mw,750,MW,Interested-party,,,sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整）：750 MW 承諾＋1.25 GW 選擇權（合計 2 GW）,,OpenAI 承諾容量,Futurum S-1 拆解（2026-04-22，https://futurumgroup.com/insights/cerebras-s-1-teardown-is-the-23b-wafer-scale-ipo-the-end-of-gpu-homogeneity/；二手）,source;source2
+oai_opt,1250,MW,Interested-party,,,sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整）,,OpenAI 選擇權容量,—,source
+oai_yr,3.5,年,Interested-party,3,5,sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整）,,OpenAI 合約期間（三或四年，可延至五年）,基準取三、四年中點,source
+rpo,26.1,US$B,Verified,,,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：261 億美元,,剩餘履約義務 RPO（2026-09-30）,2026-06-30 254 億（Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）；2025-12-31 246 億、2026-03-31 250 億（sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整））,source;source2
+rpo_24,0.33,%,Verified,,,Cerebras 10-Q（季度結束 2026-09-30）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm：約 33%,,RPO 中 24 個月內認列比例（2026-09-30 起算，至 2028-09-30）,2026-06-30：22%（sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整））,source;source2
+rpo_48,0.44,%,Verified,,,Cerebras 10-Q（季度結束 2026-09-30）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073494/cbrs-20260930.htm：約 44%,,RPO 中第 25–48 個月認列比例,其餘約 23% 在 48 個月後；2026-06-30：43%（sec-api.io 10-Q／424B4 摘錄（https://sec-api.io/insights/cerebras-cbrs-first-public-quarters；二手彙整））,source;source2
+mw_co27,700,MW,Interested-party,,,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：700 gross MW,,公司：已簽約、2027 年底前交付的資料中心容量（gross MW）,2Q26：逾 600 MW 上線或簽約（Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）；gross 口徑可能為設施電力,source;source2
+cfo_x27,3,x,Interested-party,,,Cerebras 8-K 2026-11-12（3Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026073366/cbrsannouncesfinancialresu.htm：執行長「expect to triple revenue in 2027」,,公司：2027 年營收三倍（倍數）,2Q26：財務長逾三倍（Cerebras 8-K 2026-08-12（2Q26 財報新聞稿）https://www.sec.gov/Archives/edgar/data/0002021728/000162828026056186/cbrsannouncesfinancialresu.htm）,source;source2
+cons_rev26,0.8871,US$B,Interested-party,0.8849,0.8911,stockanalysis.com 預測頁（https://stockanalysis.com/stocks/cbrs/forecast/；分析師資料 2026-10-05 更新）,,共識 FY2026 營收,FY2027、FY2028 共識：未找到（付費）,source
+cons_eps26,-0.47,US$,Interested-party,-0.71,-0.16,stockanalysis.com 預測頁（同上）,,共識 FY2026 調整後 EPS,口徑為公司核心（不含股票薪酬），與本模型不同,source
+cons_tp,282.55,US$,Interested-party,175,330,stockanalysis.com 預測頁（分析師資料 2026-10-05 更新；股價當時約 165–200）,,市場共識目標價（賣方平均，11 位）,股價其後跌至 80–110，共識目標價可能尚未更新；只作對照,source
+px,82.67,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.1.4 為 2026-11-13 收盤 108.72；v0.1.3 為 2026-11-05 收盤 81.71（equibles.com CBRS 頁：2026-11-06 收盤 89.68、當日 +7.97（https://equibles.com/stocks/cbrs/summary；2026-11-08 讀取）：11-05 收盤＝89.68 − 7.97＝81.71；Yahoo Finance 日線 11-05 收盤同為 81.71）。equibles 2026-11-04 收盤 91.85；stockanalysis.com 歷史股價 10-30 收盤 109.18。11-09 為 IPO 鎖定期最後解禁日、11-12 公布 3Q26 財報,source2
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定 50／50）,,目標價中 DCF 的權重（其餘為 Comparable）,Sens 頁 0.3／0.7,
+beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家無槓桿 β 中位數 2.32 → Blume 調整 1.884（docs/plan/自算產業β_20261105.md；同 NVIDIA、AMD）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Cerebras 一半以上營收為推論雲端；新雲同業 β 未另算,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 ＋ 租賃) ÷ (股價 × 評價股數),,市值負債權益比 D/E（重新加槓桿用）,—,

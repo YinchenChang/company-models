@@ -95,6 +95,8 @@ BS_ITEMS = [  # key, 項目, 2025-12-31, 2026-09-30, 來源
 ]
 
 
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def defname(wb, name, ref):
     assert not re.fullmatch(r"[A-Za-z]{1,3}\d+", name), name
     wb.defined_names[name] = DefinedName(name, attr_text=ref)
@@ -124,7 +126,7 @@ def build(path, sens=None):
     rows = []
     def sec(t): rows.append(("sec", t))
     def inp(key, item, unit, lo, base, hi, tag, src, inc="", note=""):
-        rows.append((key, item, unit, lo, base, hi, tag, src, inc, note))
+        rows.append(_tdb.own_row((key, item, unit, lo, base, hi, tag, src, inc, note), __file__, has_src2=False))
 
     sec("M0. 市場資料與日期")
     inp("px", "現價（收盤）", "元", None, 242.5, None, "Verified", S_PX, "", "2026-11-20 收盤 242.50（對照：v0.1 用 2026-11-16 收盤 289.00，TWSE；11-13 為 314.00）")

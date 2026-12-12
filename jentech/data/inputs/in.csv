@@ -1,0 +1,59 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+asp_bw,35,US$/顆,Interested-party,30,40,https://www.moneyweekly.com.tw/_Article?AID=241110：Blackwell Ultra 均熱片約 US$30（理財周刊 2026-08-05）,,Blackwell（B200／B300）每顆均熱片＋加強環,加強環另計 US$5（Assumed）；第二來源：未找到,source
+asp_hp,15,US$/顆,Assumed,10,20,未找到（Hopper 單價低於 Blackwell）,,Hopper 每顆均熱片,2027 起顆數為 0，只影響 FY2026 校準,
+asp_ru,200,US$/顆,Interested-party,150,250,https://www.moneyweekly.com.tw/_Article?AID=241110：Rubin Ultra 約 US$200（理財周刊 2026-08-05）,,Rubin Ultra 每顆可拆式上蓋,大和 2026-10-01：Vera Rubin、Rubin Ultra 自 2027 年第一季採用（經濟日報）,source
+k_non,0.4,x,Assumed,0.25,0.55,https://www.pocket.tw/school/articles/6817/：健策為全球前兩大 IHS 供應商（口袋學堂，Interested-party）；份額數字：未找到,,非 NVIDIA（AMD、ASIC）份額 ÷ NVIDIA 份額,ASIC 客戶多、供應商分散（Assumed）；影響 FY2026 校準出的 NVIDIA 份額,source
+th_25,0.726,%,Interested-party,,,https://www.pocket.tw/school/articles/6275/：2025 年散熱產品占營收 72.6%（口袋學堂 2026-08-26）,,2025 年散熱產品（均熱片、ILM、車用水冷模組等）÷ 營收,第二來源：未找到,source
+th_26,0.75,%,Interested-party,0.66,0.8,https://www.pocket.tw/school/articles/6275/：2Q26 散熱產品約 77%,,2026 年散熱產品 ÷ 營收,https://www.moneyweekly.com.tw/_Article?AID=241110：1H26 散熱 65.54%、導線架 13.64%（同文另稱約七成，口徑不一）；本國投顧：均熱片維持八成以上（經濟日報 2026-10-08）,source;source2
+ai_25,0.3,%,Assumed,0.22,0.38,未找到（公司未拆 AI 與伺服器 CPU、PC 均熱片）,,2025 年 AI 加速器均熱片（GPU、ASIC）÷ 營收,只影響 FY2025 拆分顯示,
+ai_26,0.4,%,Assumed,0.32,0.48,未找到；推論：VR 均熱片 2026 年約 200 萬片 × US$100（工商時報 2026-08-07）＋Blackwell 約 500 萬顆 × US$35 ≈ US$0.37B ≈ 營收的 36%,,2026 年 AI 加速器均熱片 ÷ 營收,其餘散熱＝伺服器與 PC CPU 均熱片、交換器加強環、ILM、車用水冷；影響 FY2026 份額校準,
+d_ai,0.12,pt,Assumed,0.06,0.18,產品別毛利率：未找到；毛利率 FY2025 41.6% → 1Q26 41.8% → 2Q26 46.8%（stockanalysis），同期 VR 均熱片出貨,,AI 加速器均熱片毛利率高於其他營收的幅度,大和：3Q26 毛利率約 51%；券商：2027–28 年毛利率逾 50%（Interested-party）,
+q3_rev,9.493226,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業收入合計 9,493,226 千元",,3Q26 營收（財報單季）,https://finance.technews.tw/2026/10/08/jentech-3653-202609-financial-report/：7–9 月月營收合計 94.93 億（同值）,source;source2
+q3_gp,4.743628,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業毛利淨額 4,743,628 千元（49.97%）",,3Q26 營業毛利（財報單季）,—,source
+q3_oi,3.548896,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業費用 1,194,732（12.6%）；營業利益 3,548,896 千元（37.4%）",,3Q26 營業利益（財報單季）,—,source
+q3_pbt,3.593922,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業外 45,026；稅前 3,593,922 千元",,3Q26 稅前淨利（財報單季）,"所得稅 695,416 千元",source
+q3_ni,2.890702,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：母公司業主淨利 2,890,702 千元（非控制權益 7,804）；基本 EPS 19.70（稀釋 19.67）",,3Q26 歸屬母公司淨利（財報單季）,HiStock 每股盈餘表 3Q26 19.7（v0.2.5 參考值，同）,source
+ytd_rev,22.072958,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業收入 1–9 月累計 22,072,958 千元",,1–3Q26 營收（財報累計）,TechNews：前 9 月月營收 220.73 億,source
+ytd_gp,10.365169,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業毛利 1–9 月累計 10,365,169 千元",,1–3Q26 營業毛利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_oi,7.994647,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：營業利益 1–9 月累計 7,994,647 千元",,1–3Q26 營業利益（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_pbt,8.210396,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：稅前淨利 1–9 月累計 8,210,396 千元",,1–3Q26 稅前淨利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_ni,6.607391,NT$B,Verified,,,"公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：母公司業主淨利 1–9 月累計 6,607,391 千元",,1–3Q26 歸屬母公司淨利（財報累計）,Q 頁 1H26＝累計 − 3Q26 單季,source
+ytd_eps,45.03,NT$,Verified,,,公開資訊觀測站 t164sb04 合併綜合損益表 115 年第 3 季（千元；https://mops.twse.com.tw/mops/#/web/t164sb04 ，單季與 1–9 月累計；2026-11-15 讀取）：基本每股盈餘 1–9 月累計 45.03 元（稀釋 44.96）,,1–3Q26 基本 EPS（財報累計）,3Q26 基本 EPS 19.70,source
+q_gm,0.49,%,Assumed,0.47,0.51,2Q26 46.81%、3Q26 49.97%（實績，公開資訊觀測站）；v0.2.6 不改 4Q 假設（只滾實績）,,4Q26 毛利率,https://money.udn.com/money/amp/story/5607/9786948：大和估 3Q26 毛利率約 51%、營益率至 42%（Interested-party）,source2
+q_opx,0.085,%,Derived,0.08,0.09,1Q26 9.8%、2Q26 9.0%（HiStock：毛利 − 營業利益）；3Q26 實績 12.6%（公開資訊觀測站；v0.2.6 不改 4Q 假設，見 README）,,4Q26 營業費用 ÷ 營收,營收放大、費用率下降（Assumed）,
+q4g,0.1,%,Interested-party,0.03,0.15,https://money.udn.com/money/amp/story/5607/9802684：本國投顧估 4Q26 季增約 10%；v0.2.6 不改,,4Q26 營收季增（對 3Q26 財報營收）,VR 均熱片 4Q 月出貨 50–60 萬片（工商時報 2026-08-07）；10 月營收 30.73 億（TechNews 2026-11-06）× 3＝92.19 億，較 4Q26 模型營收低約 12%（Q 頁檢查列）,source
+q_nop,0.08,NT$B,Derived,-0.1,0.2,1Q26 +0.079、2Q26 +0.092（HiStock：稅前 − 營業利益）；3Q26 +0.045（公開資訊觀測站）,,4Q26 業外收益,FY2025 −0.37～+0.24（匯兌）,
+q_nir,0.805,%,Derived,0.78,0.82,1H26：歸母淨利 37.16 ÷ 稅前 46.16＝0.805（stockanalysis、HiStock）；3Q26 28.91 ÷ 35.94＝0.804（公開資訊觀測站）,,4Q26 歸屬母公司淨利 ÷ 稅前,FY2025：52.77 ÷ 66.07＝0.799,
+q_sh,=3.716/25.33,十億股,Derived,,,1H26 歸母淨利 37.16 億 ÷ EPS 25.33（HiStock）,,1H26 加權股數（十億股；EPS 換算）,https://stockanalysis.com/quote/tpe/3653/：流通股數 146.73 百萬股,source2
+sh_9m,=ytd_ni/ytd_eps,十億股,Derived,,,1–3Q26 淨利 66.07 億 ÷ 基本 EPS 45.03（公開資訊觀測站）,,1–3Q26 加權股數（十億股）,3Q26 加權股數＝淨利 ÷ EPS 19.70（Q 頁）,
+sh_bs,=(1472.039/10+0-0)/1000,十億股,Derived,,,"公開資訊觀測站 t164sb03 合併資產負債表 115/09/30（千元；https://mops.twse.com.tw/mops/#/web/t164sb03 ，companyId 3653、115 年第 3 季；2026-11-15 讀取）：普通股股本 1,472,039 千元 ÷ 面額 10＝147.20 百萬股＋預收股本 0（114 年底 18,628 千元已轉入股本）− 庫藏股 0（摘要未列）",,4Q26 與評價用股數（十億股；2026-09-30 流通股數）,"核對：3Q26 加權股數＝2,890,702 ÷ 19.70＝146.74 百萬股；差 0.47 百萬股為 2026-08-12 給與的限制員工權利新股 471 千股（健策 115 年第三季合併財務報告（資誠，會計師核閱）附註六(十二)，已含在發行股數內；P07-jentech-01）；v0.2.5 評價用 146.70（1H26 淨利 ÷ EPS）",source
+phi,0.6,x,Assumed,0.4,0.9,FY2026 錨點實測約 0.8（Q 頁）,,營業費用成長對營收成長的彈性,營收倍增期費用率下降（Assumed）,
+opx_adj,0.0,pt,Assumed,-0.02,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 ±2 個百分點,
+nop_f,0.3,NT$B,Assumed,-0.5,1.0,FY2025 +0.11、1H26 +0.17（HiStock）,,業外收益（每年）,匯兌損益波動大,
+nir_f,0.805,%,Derived,0.78,0.82,同 q_nir,,歸屬母公司淨利 ÷ 稅前,—,
+sh_g,0.0,%,Assumed,0.0,0.01,FY2025 推導 0.1436 → 1H26 0.1467 十億股（公司 EPS 與淨利）,,股數年變動,可轉債、現金增資：未找到,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 2027 顆數 23.7M（2026 15.2M）,,AI 部署係數（Sens 用；FY2027 起顆數 ×）,±20%,
+cons_rev26,32.7,NT$B,Interested-party,,,https://stockanalysis.com/quote/tpe/3653/forecast/（頁面 2026-10-22；區間 32.4–33.3B）,,共識 FY2026 營收（stockanalysis，7 家）,—,source
+cons_eps26,69.96,NT$,Interested-party,,,https://stockanalysis.com/quote/tpe/3653/forecast/（區間 68.78–71.65）,,共識 FY2026 EPS（stockanalysis，7 家）,—,source
+mw_eps27,123.83,NT$,Interested-party,,,https://www.moneyweekly.com.tw/_Article?AID=241110,,分析師 FY2027 EPS（理財周刊 2026-08-05）,2026 年 60.98,source
+dw_q3rev,9.65,NT$B,Interested-party,,,https://money.udn.com/money/amp/story/5607/9786948,,大和 3Q26 營收（2026-10-01）,"目標價 10,000（73x 未來 12 月 EPS）",source
+dw_q3eps,22.77,NT$,Interested-party,,,https://money.udn.com/money/amp/story/5607/9786948,,大和 3Q26 EPS（2026-10-01）,Bloomberg 共識 20.37,source
+bb_q3eps,20.37,NT$,Interested-party,,,https://money.udn.com/money/amp/story/5607/9786948,,Bloomberg 共識 3Q26 EPS（經大和轉引）,—,source
+ld_g27,1.47,%,Interested-party,,,https://money.udn.com/money/amp/story/5607/9802684,,本國投顧 FY2027 營收年增（2026-10-08）,大和：2027–28 EPS 高於 Bloomberg 共識 14–21%,source
+px,3705,NT$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,"v0.2.7 為 2026-11-13 收盤 5,345；v0.2.6 為 2026-11-05 收盤 5,805；v0.2.3 為 2026-11-04 收盤 6,450（Yahoo Finance 日線收盤）；v0.2.2 為 2026-10-22 收盤 6,070（財報狗）",
+pe_ttm,136.99,x,Interested-party,,,https://statementdog.com/analysis/3653,,近 12 月 P/E（財報狗，10-22）,近 4 季 EPS 44.31,source
+fpe,59.27,x,Interested-party,,,https://stockanalysis.com/quote/tpe/3653/,,"前瞻 P/E（stockanalysis，2026-08-27 價格 5,645）",較新的前瞻 P/E：未找到（頁面快取）,source
+cons_feps,=0.2*cons_eps26+0.8*fs_eps27,NT$,Derived,,,stockanalysis FY2026 69.96（10-22）、FactSet FY2027 中位數 117.18（05-22，較舊）,,共識前瞻 12 月 EPS（≈ 0.2 × 共識 FY2026＋0.8 × FactSet FY2027）,共識前瞻 EPS 的直接數字：未找到；大和稱其 2027–28 EPS 高於 Bloomberg 共識 14–21%,
+cons_tp,7204,NT$,Interested-party,,,"https://stockanalysis.com/quote/tpe/3653/forecast/：11 位分析師平均 7,204、中位數 7,300、區間 4,500–10,000（頁面 2026-10-22）",,市場共識目標價（賣方平均）,"大和 10,000（2026-10-01）；FactSet 中位數 4,920（2026-05-22，較舊）",source
+nim_avg,0,%,Assumed,,,工作單 2026-10-25：找不到十年平均時用最後一年 × 0.8；本值＝情境 C FY2029 淨利率 × 0.8（公式於建置時連結）,,十年平均淨利率替代值（2016–2020 營收與淨利未找到；依工作單以情境最後一年 × 0.8）,參考：FY2021–25 五年平均 21.6%（stockanalysis：13.6%、21.7%、19.1%、24.0%、26.0%）,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,PL 頁情境 B FY2029、In 頁 nim_avg（十年平均未找到）,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均替代值的中點）,—,
+fade_mC,=nim_avg,%,Assumed,,,In 頁 nim_avg（十年平均未找到，用情境 C FY2029 × 0.8）,,情境 C：FY2032 淨利率收斂目標（＝十年平均替代值 nim_avg）,—,
+beta_u,=0.67*1.30+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223），對台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201,,產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；Sens β 案例用,
