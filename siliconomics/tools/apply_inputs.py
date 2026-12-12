@@ -1,4 +1,5 @@
-# 把工作單的輸入變更寫進現行 Excel 的 In 頁（Excel 優先：輸入改在 Excel，builder 再以 --base 讀回）。
+# 【2026-12-12 起停用】輸入改由 siliconomics/data/inputs/in.csv 擁有，builder 不再讀回 Excel 的 In 頁；要改值請直接改 CSV。本檔只留給歷史腳本（搭配 build.py --inputs-from-base）。
+# 原說明：把工作單的輸入變更寫進現行 Excel 的 In 頁（Excel 優先：輸入改在 Excel，builder 再以 --base 讀回）。
 # 用法：python3 siliconomics/tools/apply_inputs.py <現行 xlsx> <變更 json> <輸出 xlsx>
 # 變更 json：[{"id": 鍵, "lo": 值, "base": 值, "hi": 值, "tag": 文字, "src": 文字}, ...]，只寫出現的欄位；
 #   鍵不存在時報錯（新增輸入列請放在 builder/seed/rows_added.json，由 builder 建立）。
