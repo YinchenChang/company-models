@@ -90,6 +90,7 @@ AI 模型公司（位於 AI 金流的最上游）：自研 GPT 系列大模型�
 - 註：以上比例時點不一、無法加總，且 2026 年新增融資後的稀釋比例未找到；排名 4、5 僅依投資金額，非持股比例排名。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-05｜與 Anthropic 聯合聲明：雙方研究人員測試未發布模型時各自發現部分現行網路密碼學底層數學弱點（不影響 NIST 後量子標準），已通報美國政府，自家系統後量子遷移提前至 2027 年上半年並加強前沿模型防護｜可能影響未發布模型的釋出節奏與安全合規成本 [外部新聞：OpenAI 官方公告]
 - 2026-10-09｜Bloomberg 報導 OpenAI 預期年底年化營收達 70bn 以上；前一日 FT 報導公司告訴投資人 9 月底年化營收接近 50bn，與先前流傳的 70bn 差距來自是否比照 Anthropic 以總額計雲端通路營收 [外部新聞：Teleborsa 引 Bloomberg；AI Weekly 引 FT]
 - 2026-10-07｜ChatGPT 開始推出 GPT-6（付費方案先用，Free／Go 次日搭配 GPT-6 Luna）[外部新聞：AI Weekly 引 TechCrunch]
 - 2026-10-07｜WSJ：Broadcom 為與 OpenAI 合作的自研晶片洽談逾 50bn 融資，Apollo、Blackstone 在列；OpenAI 與 Anthropic 都沒有足夠資產負債表直接買硬體 [外部新聞：investingLive 引 WSJ]
@@ -97,8 +98,6 @@ AI 模型公司（位於 AI 金流的最上游）：自研 GPT 系列大模型�
 - 2026-09-18｜FT 披露 7 月投資人簡報：2026 營收目標 36bn、2030 年 350bn，2026–2030 累計自由現金流 −278bn、算力支出 856bn [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx SRC_OAI!C47–C48、C56–C57]
 - 2026-09-03｜推出新旗艦 GPT-6 Astra，頂層牌價升至 10／50 美元 [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx SRC_OAI!C32]
 - 2026-08-18｜WSJ：Q2 營收 6.7bn [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx SRC_OAI!C9]
-- 2026-08-11｜COO Brad Lightcap 宣布離職（4 月已轉任特別專案）[外部新聞：AI Weekly、TechCrunch]
-- 2026-07-09｜應用事業執行長 Fidji Simo 轉任兼職顧問，總裁 Brockman 接管產品事業 [外部新聞：TechCrunch、PYMNTS]
 
 ## 需要觀察的事項
 - 收支結果｜本專案模型 2026–2030 自由現金流全部為負：−39.4、−116.0、−134.9、−137.6、−131.9bn [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx Funding!E13–I13]；五年合計約 −560bn（[Derived]），比管理層 −278bn 更深 [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx SRC_OAI!C56]；2027 年起每年需外部資金，至 2030 累計 442.8bn [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx Funding!F33、I31]｜下一輪融資或 IPO 申報
@@ -115,3 +114,4 @@ AI 模型公司（位於 AI 金流的最上游）：自研 GPT 系列大模型�
 5. [AI news for Thursday, October 8, 2026](https://aiweekly.co/ai-news-today/edition/2026-10-08)（AI Weekly，2026-10-08）
 6. [WSJ: Broadcom seeks over $50 billion for OpenAI chips as Oracle, SpaceX chase AI debt deals](https://investinglive.com/stocks/wsj-broadcom-seeks-over-50-billion-for-openai-chips-as-oracle-spacex-chase-ai-debt-deals/)（investingLive，2026-10-07）
 7. [Fidji Simo steps down from OpenAI's No. 2 role](https://techcrunch.com/2026/07/09/fidji-simo-steps-down-from-openais-no-2-role/)（TechCrunch，2026-07-09；管理層資訊亦取自此文）
+8. [Joint statement on recent advances in cryptography（OpenAI）](https://openai.com/index/joint-statement-recent-advances-cryptography/)（2026-12-05）

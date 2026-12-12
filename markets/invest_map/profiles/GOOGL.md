@@ -97,13 +97,14 @@ asof: 2026-10-27
 - 註：Page 與 Brin 為經濟權與投票權的實質最大股東（含 Class A+B 合計經濟權比例未在本次擷取到，標示未找到）；上表(b)為機構口徑，兩者不可直接排名合併。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-10｜Waymo 與 Swiss Re 第三份安全研究：2019-01 至 2026-03 美國五城市累計 2.207 億英里全自駕，身體傷害責任理賠較人類駕駛少 95.2%、財損責任理賠少 93.7%｜商業規模的精算安全證據，支持 Waymo 擴區 [外部新聞：Waymo 官方部落格]
+- 2026-12-08｜Waymo 擴大德州（達拉斯、休士頓）與佛州（邁阿密、奧蘭多、坦帕）服務範圍，合計新增逾 230 平方英里｜全自駕商業覆蓋面積擴大 [外部新聞：Waymo 官方部落格]
+- 2026-11-24｜完成發行合計 C$60 億加幣優先票據，分四期（2029、2034、2038、2066 年到期，票面利率 4.100%–6.000%）｜持續舉債支應 AI 資本支出，增加有息負債 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-28｜Q3 財報：營收 1,275.77 億美元、稀釋 EPS 2.12 美元；Google Cloud 營收 307.09 億、營業利益 111.21 億；資本支出 513.55 億，單季自由現金流 −90.65 億；Cloud 積壓 5,610 億｜Cloud 獲利續強，但資本支出已超過營運現金流 [本專案：alphabet_facts_2026q3.json is.rev.total.2026q3、is.epsDil.2026q3、is.rev.cloud.2026q3、is.ebit.cloud.2026q3、cf.capex.2026q3、cf.fcf.2026q3、rpo.cloud.2026q3]
 - 2026-10-28｜2026 資本支出指引維持 1,950–2,050 億美元，2027 年「顯著增加」；Q3 以 ATM 發行普通股淨額 124 億、發行票據 287 億｜開始以發股與舉債支應資本支出；模型 2026-10-29 滾到 v0.3.1，收支關卡基準由 +1,800.5 億轉為負值；現行 v0.3.13 為約 −28 億 [本專案：alphabet_facts_2026q3.json guid.capex.2026.oct、guid.capex.2027.oct、atm.q3.netProceeds、debt.iss.2026q3；20261206_Alphabet個股模型_v0.3.13.xlsx CF!C6]
 - 2026-10｜SpaceX 算力租約起租，每月約 9.2 億美元至 2029-06｜短期用租的補產能，Cloud 利潤率受壓 [本專案：alphabet_facts_20261008.json rent.spacex]
 - 2026-10-28｜Q3 財報盤後發布（預定）｜下一個驗證點 [外部新聞：days.to（稱公司 IR 已確認）]
 - 2026-08｜發行美元票據 250 億美元（2028–2066 年到期）｜資本支出部分改由舉債支應 [本專案：alphabet company.json callFacts.postQShortDated]
-- 2026-07｜支付歐盟 Android 案罰款與利息 52 億美元 [本專案：alphabet company.json callFacts.postQShortDated]
-- 2026-07-22｜Q2 財報：營收 1,198.0 億美元、Cloud 年增 81.8%；2026 資本支出指引由 1,800–1,900 億上調至 1,950–2,050 億美元 [本專案：alphabet company.json latestQuarter、mag.segments.cloud；alphabet_facts_20261008.json guid.capex.2026.jul]
 
 ## 需要觀察的事項
 - Search 變現（命題核心）｜保守情境（AI 助理分流 20%、每次查詢變現 −10%）FY2028 Search & other 2,842 億美元，比基準 3,325 億少 14.5%；Google Services 營業利益率 30.3%（基準 34.2%）[本專案：20261206_Alphabet個股模型_v0.3.13.xlsx PL!I131、PL!I72、PL!I169、PL!I110；alphabet/README.md 重點觀察 2]｜Q4 財報（約 2027-02 初）的 Search 年增
@@ -119,3 +120,6 @@ asof: 2026-10-27
 3. 本專案：amazon/data/amazon_facts_20261008.json、microsoft/data/microsoft_facts_20261008.json、oracle/data/oracle_facts_20261007.json
 4. [Alphabet 2026 委託書 DEF 14A（管理層名單）](https://www.sec.gov/Archives/edgar/data/0001652044/000130817926000342/goog2025_courtesy-pdf.pdf)（2026-04）
 5. [Alphabet earnings date（days.to）](https://days.to/alphabet-earnings)（擷取 2026-10-25）
+6. [Alphabet Form 8-K（加幣票據）](https://www.sec.gov/Archives/edgar/data/1652044/000119312526475973/d91615d8k.htm)（2026-11-24）
+7. [Waymo holidays expansion（Waymo 部落格）](https://waymo.com/blog/shorts/holidays-expansion-26/)（2026-12-08）
+8. [Waymo x Swiss Re 220 million mile study（Waymo 部落格）](https://waymo.com/blog/2026/12/swissre220milestudy/)（2026-12-10）

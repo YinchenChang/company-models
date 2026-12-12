@@ -103,14 +103,14 @@ asof: 2026-11-04
 - 對照：Alphabet 10-Q 列其 SpaceX 持股 9-30 公允價值 752 億美元 [本專案：alphabet_facts_2026q3.json eqsec.spacex.2026q3]。第 11、12 名為 D1 Capital（0.93%）、GPU Ventures（0.90%）。 [外部・未經本專案檢核：Simply Wall St SPCX ownership，頁面 2026-10-28]
 
 ## 近期重大事件
+- 2026-12-07｜董事會特別委員會因與 Tesla 未能就價格及其他條款達成協議，終止潛在合併評估並解散特別委員會｜消除合併改變公司範圍與估值口徑的不確定性 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-01｜與 Apollo 關係企業簽主設備租賃協議（12-04 申報）：出租方購入最高約 US$513 億 GPU 機櫃與設備租予 SpaceX，分批交付、每批租期約 5 年、加權平均利率約 8.28%、每批交付前付 15% 初始租金（最高約 US$77 億）｜鉅額租賃承諾，牽動算力資本支出、租賃負債與融資成本 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-04｜Class B 董事 Donald Harrison 辭任，即時生效；公司說明非因意見分歧（11-06 申報）｜董事會人事異動 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-29｜Bloomberg 報導 Customer B 為 Anthropic｜最大客戶占營收逾三分之一，且合約可提前終止 [外部新聞：Bloomberg（經 The Next Web 轉述）]
 - 2026-10-22｜10-Q：Backlog 629.59 億美元，約 67% 一年內認列 [本專案：spacex_facts_2026q3.json backlog.total.20260930、backlog.pct1y]｜營收能見度只約一年
 - 2026-10-20｜Q3 財報：營收 145.75 億美元（年增 161%），SI 分部營業利益轉正 [本專案：20261207_SpaceX個股模型_v0.2.13.xlsx Q!F17、Q!C17、Q!F23；Derived]；指引 Q4 資本支出 350–400 億、年底名目算力 2.5–3 GW、2027Q1 營收 330–370 億美元 [本專案：spacex_facts_v02.json guide.capex.2026q4.lo、guide.capex.2026q4.hi、guide.gw.ye2026.lo、guide.gw.ye2026.hi、guide.rev.2027q1.lo、guide.rev.2027q1.hi]｜擴產與營收指引都高於本模型
 - 2026-10-20｜SpaceX 與 Tesla 董事會各自成立特別委員會評估合併，尚無條件 [本專案：spacex_facts_2026q3.json tesla.combination]｜本模型不建模，列事件風險
 - 2026-10-08｜簽約收購全國性 800 MHz 低頻頻譜，預計 2027 上半年交割 [本專案：spacex_facts_2026q3.json spectrum.800mhz.mhz]｜補直連手機頻譜（另有 EchoStar 頻譜案）
-- 2026-09-10｜財務長稱新簽每月約 11.1 億美元的算力託管合約，2026-12-01 起算，客戶未具名 [外部新聞：Drive Tesla Canada]｜第四季起對外出租營收再升一階
-- 2026-08-14｜完成併購 Cursor：GAAP 對價 424.74 億美元，另有收購後服務期股權報酬 233.76 億 [本專案：spacex_facts_2026q3.json cursor.consideration、cursor.postSvcAwards]｜股權報酬費用將持續到 2029 年
 
 ## 需要觀察的事項
 - 每 GW 年營收對持有成本（S2 核心問題）｜2026Q3 k0 1.87；情境 B 假設 FY2030 收斂到 1.25，FY2028 比值 A／B／C 為 1.73／1.56／1.43 [本專案：20261207_SpaceX個股模型_v0.2.13.xlsx Thesis!C9；In!E111；Val!B27、C27、D27]；若 k 不收斂，加權目標價 64.65 美元 [本專案：20261207_SpaceX個股模型_v0.2.13.xlsx Sens!D71]｜2026Q4 財報（日期未公告）
@@ -133,3 +133,5 @@ asof: 2026-11-04
 10. [SpaceX ownership（Simply Wall St）](https://www.simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/ownership)（擷取 2026-11-04；頁面 2026-10-28）
 11. [SpaceX management（Simply Wall St）](https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/management)（擷取 2026-11-04）
 12. [SpaceX Form 8-K（董事辭任）](https://www.sec.gov/Archives/edgar/data/1181412/000162828026071689/spcx-20261104.htm)（2026-11-06）
+13. [SpaceX Form 8-K Item 2.03](https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm)（2026-12-01）
+14. [SpaceX Form 8-K Item 8.01](https://www.sec.gov/Archives/edgar/data/1181412/000162828026077534/spcx-20261207.htm)（2026-12-07）

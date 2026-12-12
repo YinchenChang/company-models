@@ -83,6 +83,8 @@ asof: 2026-11-17
 - 口徑：13F 機構持股（2026-09-30）。來源只列股數，比例為股數 ÷ 流通股 3,952.758 百萬股 [Derived；分母取本專案：20261117_Tesla個股模型_v0.3.xlsx Hist!C24，含 CEO 獎酬未賺得限制股]。執行長 Musk 個人持股不在 13F 表內，本次未查 proxy 比例。
 
 ## 近期重大事件
+- 2026-12-07｜公告雙方特別委員會未能就估值等條款達成協議，終止與 SpaceX 潛在合併洽談，解散特別委員會並終止顧問委任｜消除合併改變公司範圍與估值口徑的不確定性 [外部新聞：公司公告（SEC 8-K）]
+- 2026-12-03｜年度股東會選舉 Elon Musk、Robyn Denholm、JB Straubel 連任 Class I 董事（任期三年），通過高管薪酬諮詢案與 PwC 為 FY2026 簽證會計師（12-04 申報）｜董事會結構延續 [外部新聞：公司公告（SEC 8-K）]
 - 2026-11-14｜媒體報導 Tesla 與 SpaceX 合併談判進展，目標 12 月｜若成真，公司範圍與估值口徑大改；SpaceX（含 xAI）整家公司模型屬算力收支權威 [外部新聞：MarkLines]
 - 2026-11-14｜開賣無方向盤的 Cybercab，標價 29,990 美元｜Robotaxi 專用車從自營走向對外銷售 [外部新聞：Tesla Oracle]
 - 2026-11-13｜芬蘭核准 FSD（歐洲稱 Tesla Assisted Driving），等待歐盟表決｜連到 `fsd_k` 承重變數 [外部新聞：MarkLines]
@@ -107,4 +109,6 @@ asof: 2026-11-17
 5. [MarkLines Tesla 新聞列表](https://www.marklines.com/en/news/tag/15/tesla)（2026-10-10～11-14）
 6. [TSLA Institutional Shareholders（InsiderSet）](https://www.insiderset.com/stocks/tsla/institutional-ownership)（13F 2026-09-30，擷取 2026-11-17）
 7. [Who is the CFO of Tesla in 2026?（Clay）](https://www.clay.com/fr/dossier/tesla-cfo)
+8. [Tesla Form 8-K Item 5.07](https://www.sec.gov/Archives/edgar/data/1318605/000162828026077324/tsla-20261203.htm)（2026-12-03）
+9. [Tesla Form 8-K Item 8.01](https://www.sec.gov/Archives/edgar/data/1318605/000162828026077532/tsla-20261207.htm)（2026-12-07）
 
