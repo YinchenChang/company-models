@@ -83,7 +83,9 @@ IN = wb.active; IN.title = "In"
 IN["A1"] = f"In — 輸入（藍字；基準欄 E，低 D、高 F）。金額：十億美元（$B）；每股：美元；股數：百萬股。每個輸入附標記與來源；找不到者寫「未找到」"
 IN["A2"] = "標記：Verified（公司文件、交易所資料）／Interested-party（寫明是誰、立場）／Analogy（寫明對照與差異）／Assumed（給低／高區間）／Derived（寫明換算）。SemiAnalysis 未使用"
 hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源1", "來源2／說明"])
-rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(_tdb.own_row(a, __file__))
 Q4 = "SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）"; Q2 = "SanDisk FQ2 FY26 新聞稿（8-K，2026-01-29）"
 MS = "MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）"
 sec("A. 季度實績與公司指引（$B；EPS 美元）")

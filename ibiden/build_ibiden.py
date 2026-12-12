@@ -247,6 +247,8 @@ inp("life_s", "新增資產平均折舊年限（排程用）", "年", None, 8, N
 # IB_OVERRIDE（敏感度快照用，ibiden/sens_ibiden.py；「鍵=值;…」，值 @lo／@hi＝In 頁低／高欄；正式建置不設）
 OVR = dict(kv.split("=", 1) for kv in os.environ.get("IB_OVERRIDE", "").split(";") if "=" in kv)
 r = 4
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue

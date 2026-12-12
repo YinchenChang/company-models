@@ -1,0 +1,39 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+cap_26,=Q!G7,千片,Derived,,,https://finance.technews.tw/2026/05/05/vis-2026-q1-financial-report/：2026 年 8 吋產能約 330.6 萬片、年減約 4%（粗線寬淘汰並升級為細線寬）,,FY2026 產能（8 吋，千片／年）,季度產能以全年 ÷ 4 計（1Q26 歲修使月產能季減 9%，未拆分）,source;source2
+cap_adj,1.0,x,Assumed,0.95,1.05,無,,產能係數（Sens 用；FY2027 起各年同乘）,±5%：擴產時程提前或延後,
+ut_adj,0.0,pt,Assumed,-0.03,0.03,無,,稼動率調整（Sens 用；FY2027 起各年加減，上限 98%）,±3 個百分點,
+asp_adj,0.0,%,Assumed,-0.03,0.03,無,,售價水準調整（Sens 用；FY2027 起各年同乘 1＋x）,±3%,
+vcap_adj,1.0,x,Assumed,0.8,1.2,無,,VSMC 產能係數（Sens 用）,±20%：量產爬坡快慢,
+vmi,0.4,%,Verified,,,公司：世界先進出資 24 億美元持股 60%、NXP 出資 16 億美元持股 40%（科技新報 2026-05-05）,,VSMC 非控制權益比例（NXP 持股）,非控制權益＝VSMC 毛利 ×（1 − 稅率）× 40%（簡化：VSMC 營業費用未另計）,source
+vsmc_tot,6.7,US$B,Verified,,,公司：VSMC 總投資 67 億美元、2029 年滿載月產能約 4.4 萬片（科技新報 2026-05-05 轉述 1Q26 法說；原規劃 78 億美元、5.5 萬片）,,VSMC 建廠總投資（美元；合併 100%）,VIS 60%、NXP 40%；FCFF 為合併口徑,
+cxh_24,15.922,NT$B,Verified,,,"stockanalysis.com 世界先進年度現金流量表（https://stockanalysis.com/quote/tpex/5347/financials/cash-flow-statement/；2026-11-05 讀取）：FY2024 15,922（NT$M）",,FY2024 資本支出（全公司實績）,VSMC 2024-06 成立、2024-12 動工,source
+cxh_25,63.265,NT$B,Verified,,,"stockanalysis.com 世界先進年度現金流量表（https://stockanalysis.com/quote/tpex/5347/financials/cash-flow-statement/；2026-11-05 讀取）：FY2025 63,265（NT$M）",,FY2025 資本支出（全公司實績）,—,source
+cxg_26,65,NT$B,Interested-party,60,70,優分析 2026-02 轉述 4Q25 法說：2026 年資本支出 600–700 億元,,FY2026 資本支出（公司指引 600–700 億元中點）,敏感度低／高＝指引區間（只作說明，未進 Sens 案例）,
+cx8_r,=6.779/38.273,%,Derived,,,"stockanalysis.com 世界先進年度現金流量表（https://stockanalysis.com/quote/tpex/5347/financials/cash-flow-statement/；2026-11-05 讀取）：FY2023（VSMC 成立前）資本支出 6,779 ÷ 營收 38,273（NT$M）＝17.7%",,8 吋維持性資本支出 ÷ 8 吋營收（VSMC 以外）,Assumed：FY2024 起 8 吋部分維持此比例,source
+vsmc_rem,=vsmc_tot*fx-(cxh_24+cxh_25+cxg_26-cx8_r*(44.055+48.591+a26_rev)),NT$B,Derived,,,＝總投資 × 匯率 − FY2024–FY2026 已投入（全公司資本支出 − 8 吋維持性 cx8_r × 營收；營收 FY2024 44.055、FY2025 48.591、FY2026 a26_rev）,,VSMC 尚未投入的建廠支出（FY2027 起）,已投入金額為推估（公司未拆 VSMC 資本支出）,
+vda_life,6,年,Analogy,5,8,驗收報告 2026-11-09 C-04 建議框架：生產設備 5–8 年（Analogy；台積電設備 5 年）,,VSMC 生產設備折舊年限（直線；各批依產能進廠年度開始提列）[Analogy],VSMC 正式折舊政策：未找到（公司未揭露）,
+vda_bld,0.3,%,Analogy,0.2,0.35,驗收報告 C-04：廠房與機電 20%–35%（Analogy）,,VSMC 總投資中廠房與機電占比 [Analogy],其他＝1 − 設備 − 廠房（土地／租賃權、建置期利息、預備費、營運資金；不折舊，Unknown）,
+vda_life_b,20,年,Analogy,15,30,驗收報告 C-04：廠房與機電 15–30 年（台積電廠房 20 年）,,VSMC 廠房與機電折舊年限 [Analogy],—,
+vsmc_mcx,0.1,%,Analogy,0.05,0.177,成熟製程 12 吋廠維持與更新設備；高值＝世界先進 8 吋 cx8_r 17.7%（含升級）,,VSMC 正常化後維持性資本支出 ÷ VSMC 營收（FY2030 起；終值年視為穩態折舊）[Analogy],終值年 NOPAT 以本值取代建廠折舊（穩態：資本支出＝折舊）,
+vsmc_nc,0,NT$B,Assumed,=-debt_v,=cash_v-debt_v,Unknown：VSMC 未單獨揭露資產負債；基準取 0（合併淨現金全數歸母公司）,,VSMC 評價日淨現金（現金 − 借款；NXP 占 40%）[Unknown],低＝合併借款全屬 VSMC 且 VSMC 無現金；高＝合併現金與借款全在 VSMC；只作敏感度,
+vda_adj,=da_tot26/a26_rev,%,Derived,,,＝da_tot26 ÷ a26_rev（8 吋折舊強度）；v0.2.1 的 VSMC 毛利率標「含折舊」，以 8 吋折舊強度換成現金毛利率（Assumed 規則）,,原毛利率假設隱含的折舊比例（換成現金毛利率時加回；＝世界先進 FY2026 折舊 ÷ 營收）,現金毛利率＝vgm ＋ 本值；VSMC 毛利＝營收 × 現金毛利率 − VSMC 建廠折舊,
+nxp_rem,=1.6*33.026299-32.603036,NT$B,Derived,,,公司：世界先進出資 24 億美元持股 60%、NXP 出資 16 億美元持股 40%（科技新報 2026-05-05）：NXP 出資 16 億美元 × 2026-11-20 匯率 33.026（Yahoo Finance TWD=X 日線收盤 33.026299；工作單 px1120；v0.3.2 為 2026-11-13 的 32.939；v0.3.1 為 2026-11-05 的 33.034，v0.2.3 為 11-04 的 32.733）− 非控制權益帳面 32.603（2026-09-30，公開資訊觀測站；06-30 為 29.936；視為已注入金額）,,（參考，v0.3 起不進估值）NXP 尚未注入的 VSMC 股本，以帳面倒推（方法不可驗證：驗收 C-03）,FCFF 為合併口徑（VSMC 資本支出 100%），NXP 後續注資支應其中一部分；第三輪修正選項：帳面非控制權益＋NXP 剩餘注資,source
+da_sh,0.9,%,Assumed,,,公司未揭露拆分；晶圓廠折舊多數計入銷貨成本,,折舊中計入銷貨成本的比例,—,
+dag_adj,0.0,pt,Assumed,-0.05,0.05,無,,折舊年增調整（Sens 用；FY2027 起各年加減）,±5 個百分點,
+cc_g,0.02,%,Assumed,0.0,0.04,原物料、電價、人力（Assumed）,,每片現金成本年增（FY2027 起）,每片現金成本為 FY2026 殘差（Derived），之後依本列成長,
+phi,0.5,x,Assumed,0.3,0.8,FY2025 營業費用 58.8 億、1H26 約 32.7 億（Q 頁）,,營業費用成長對營收成長的彈性,—,source
+g_opx_min,0.03,%,Assumed,,,研發、新業務投入,,營業費用年增下限,—,
+tax,0.15,%,Assumed,0.12,0.2,FY2025 約 14.5%（Q 頁 Derived）,,有效稅率（FY2027 起）,—,source
+sh_g,0.0,%,Assumed,,,2Q26 淨利 ÷ EPS 推得約 19.07 億股（Q 頁）,,加權股數年變動,stockanalysis 流通股數 18.8 億股,source;source2
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（FY2029 與「FY2029 × 0.8」的中點）,—,
+fade_mC,0,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：TW 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 臺灣加權指數 ^TWII 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 TW 半導體，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.64,x,Derived,,,自算產業 β：TW 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 臺灣加權指數 ^TWII 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 TW 半導體，Blume 調整前）,只用於計算 beta_u；第二輪修正起 β 敏感度改 β_u ± beta_du（原為中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原低＝中位數 × 0.8 再 Blume、高＝中位數未調整,

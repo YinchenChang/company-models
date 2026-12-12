@@ -1,0 +1,41 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+ex_nv,0.4,x,Assumed,0.2,0.7,https://www.moneyweekly.com.tw/_Article?AID=254951：客戶含 Broadcom、Marvell、NVIDIA（媒體）,,旺矽對 NVIDIA 加速器的曝險（ASIC＝1）,NVIDIA 探針卡主力為 FormFactor、Technoprobe（產業常識；量化：未找到）,source
+ai_sh25,0.55,%,Assumed,,,公司：VPC 需求主要來自 AI／HPC；VPC 產能 2H25 起滿載（2025-03 法說，富果）,,AI／HPC 探針卡 ÷ 探針卡營收 FY2025,AI 占比公司未揭露：未找到,
+ai_sh26,0.6,%,Assumed,0.45,0.7,https://www.moneyweekly.com.tw/_Article?AID=254951：法人預估 VPC 逾探針卡營收六成、高階探針卡約占營收五成（媒體，2026-10-12）,,AI／HPC 探針卡 ÷ 探針卡營收 FY2026（校準）,FY2026 只影響拆分；AI 與其他的成長差異使 FY2027 起受影響,source
+g_ct,0.05,%,Assumed,0.0,0.1,晶粒面積與 HBM 堆疊增加 → 每片晶圓針數上升（產業常識；量化：未找到）,,每顆加速器探針卡內容年增（針數、晶粒面積）,公司：2026 年底 VPC 月產能 200 萬針、MEMS 350 萬針（富果 2026-05）,
+d_npc,0.03,%,Assumed,0.0,0.06,公司：CPC 訂單出貨比大於 1（2025-03 法說）；非 AI ASIC 新客戶 4Q26 小量（經濟日報 2026-08-20）,,其他探針卡相對非 AI SoC 市場的超額成長,—,
+k_cpo,1.2,NT$B,Assumed,0.5,2.0,https://money.udn.com/money/amp/story/5607/9703462：CPO 測試設備為 2027 年設備事業主要成長動能；湖口新廠一期供 CPO 機台量產（媒體轉述法人）,,CPO 測試設備營收 FY2027（情境 A 滲透率下）,https://www.bnext.com.tw/article/91242/mpi-probe-card-ten-thousand：每增加 10 億元 CPO 相關營收約增 EPS 4–5 元（券商）,source;source2
+g_oth,0.05,%,Assumed,,,其他約占營收 2%（公司 1Q26）,,其他營收年增,—,
+gm_adj,0.0,%,Assumed,-0.02,0.02,基準 0；只在 Sens 動,,毛利率平移（三情境同時；敏感度用）,—,
+phi,0.6,x,Assumed,0.4,0.9,FY2026 實測見 Q 頁；公司：研發費用占營收至少 18%（2025-03 法說）,,營業費用成長對營收成長的彈性（FY2027 起）,—,
+ni_oi,0.85,x,Derived,0.8,0.9,1Q26 0.96、2Q26 0.85（公司；業外含匯兌）,,歸屬母公司淨利 ÷ 營業利益（FY2027 起）,稅率與業外未分別揭露：未找到,
+sh_g,0.0,%,Assumed,,,FY2025 95.0 → 2Q26 98.0 百萬股（淨利 ÷ EPS 推得）,,股數年變動,—,
+q3_pcsh,0.75,%,Assumed,,,1Q26 71.1%、2Q26 74.7%（公司法說）,,3Q26 探針卡 ÷ 營收,3Q26 事業別：未找到（3Q26 法說內容 2026-11-15 搜尋未取得）,
+q3_oth,0.02,%,Derived,,,1Q26、2Q26 皆 2.0%（公司）,,3Q、4Q26 其他 ÷ 營收,—,
+q3_gm,=Q!E11,%,Verified,,,"公開資訊觀測站 t164sb04 綜合損益表（115 年第 3 季合併；https://mops.twse.com.tw/mops/#/web/t164sb04 ；2026-11-15 讀取）：3Q26 單季營收 5,904,063、毛利 3,641,339 千元（毛利率 61.67%）",,3Q26 毛利率（財報實績）,v0.2.5 以前為公司說法 59.4%（https://www.pocket.tw/school/articles/6433/：3Q26 毛利率回到 1Q26 水準、4Q26 再小升）,source;source2
+q4_gm,=q3_gm,%,Assumed,,,https://www.pocket.tw/school/articles/6433/：公司稱 4Q26 毛利率較 3Q26 再小升（2Q26 法說）；v0.2.6 起取 3Q26 實績 61.67%（Assumed），不再加計小升,,4Q26 毛利率,v0.2.5 以前 60.0%（以 3Q26 指引 59.4% 小升）；3Q26 法說的 4Q 毛利率說法未取得,source
+q4_g,0.075,%,Interested-party,,,https://www.pocket.tw/school/articles/6433/：4Q26 營收季增 5–10%（公司 2Q26 法說）；取中點,,4Q26 營收季增,3Q26 實績季增 12.8%，高於指引 0–5%；10 月營收 22.32 億（https://finance.technews.tw/2026/11/09/mpi-6223-202610-financial-report/）× 3＝66.96 億，較 3Q26 +13.4%（只列參考，Coord E 節）,source;source2
+q4_pcsh,0.75,%,Assumed,,,同 3Q26,,4Q26 探針卡 ÷ 營收,公司：2026 年設備占比與 1Q26 26.9% 差異不大（2H CPO 出貨小）,
+q_opx,0.06,%,Assumed,,,1Q26 1.07 → 2Q26 1.25（+18%）→ 3Q26 1.365（+9.2%；公開資訊觀測站）,,4Q26 營業費用季增（v0.2.6 起只用於 4Q）,—,
+q_nioi,0.87,x,Derived,,,1H26 2.751 ÷ 3.074＝0.895（公司）；匯兌利益不延續,,4Q26 淨利 ÷ 營業利益（v0.2.6 起只用於 4Q）,3Q26 實績 1.880 ÷ 2.276＝0.826（稅率 20.2%、業外 +0.100；公開資訊觀測站）；前 9 月 0.865,
+cons_eps26,64.79,NT$,Interested-party,,,https://www.moneyweekly.com.tw/_Article?AID=254951：法人預估 2026 EPS 64.79、2027 128.95（財訊 2026-10-12）,,法人 EPS FY2026,口袋學堂 2026-09-08：券商 60.89–70.84（8/17 報告）,source
+cons_eps27,128.95,NT$,Interested-party,,,同上,,法人 EPS FY2027,—,
+al_eps27,186.5,NT$,Interested-party,,,https://www.bnext.com.tw/article/91242/mpi-probe-card-ten-thousand：ALETHEIA 2026 至少 78.1、2027 186.5、2028 286.5（數位時代 2026-06-13）,,ALETHEIA EPS FY2027,單一券商,source
+al_eps28,286.5,NT$,Interested-party,,,同上,,ALETHEIA EPS FY2028,—,
+cons_rev26,22.09,NT$B,Interested-party,,,https://www.pocket.tw/school/articles/6433/：券商 2026 營收 20.38–23.80（8/17 報告）,,券商營收 FY2026（區間中點）,—,source
+px,4135.0,NT$,Verified,,,Yahoo Finance 日線收盤 2026-11-04（第三輪修正：全批統一價格日）,,股價（2026-11-04 收盤）,"markets/invest_map/data/prices.csv 2026-11-04 同值 4,135（statementdog；cmoney 昨收 4,190 一致）；v0.2.2 為 2026-10-30 收盤 4,610（富邦證券 e 點通）",
+pe_ttm,103.64,x,Interested-party,,,https://www.wantgoo.com/stock/6223/enterprise-value/price-to-earning-river,,近 12 月 P/E（玩股網，10-30）,—,source
+fpe,=px/cons_eps27,x,Derived,,,Bloomberg 前瞻倍數待取（fwd_mult_hist.csv 無 6223）,,前瞻 P/E（現價 ÷ 法人 FY2027 EPS）,—,
+cons_feps,=2/12*al_eps27+10/12*al_eps28,NT$,Derived,,,與市場共識目標價同一券商（ALETHEIA）；與本模型 12 個月後前瞻 EPS 同口徑,,共識前瞻 12 月 EPS（ALETHEIA：2／12 × FY2027＋10／12 × FY2028；單一券商）,賣方共識前瞻 EPS：未找到,
+cons_tp,10000.0,NT$,Interested-party,,,"https://www.bnext.com.tw/article/91242/mpi-probe-card-ten-thousand：ALETHEIA 目標價 4,000 → 10,000（2026-06-13）",,市場共識目標價（以 ALETHEIA 單一券商代替）,賣方平均目標價：未找到,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑（fade_gA／B／C）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均淨利率未找到：工作單規則以 FY2029 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與其 × 0.8 的中點）,PL 頁情境 B FY2029（公式於建置時連結）,
+fade_mC,0,%,Assumed,,,同上（十年平均未找到）,,情境 C：FY2032 淨利率收斂目標（＝情境 C FY2029 × 0.8）,PL 頁情境 C FY2029（公式於建置時連結）,
+beta_u,=0.67*1.407+0.33,x,Derived,=beta_u-beta_du,=beta_u+beta_du,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：半導體測試介面同業 5 家（FORM COHU 6223 6515 TPRO.MI），對各自本地大盤（台股對台灣加權指數 ^TWII）迴歸、Hamada 去槓桿、現金修正後中位數 1.407；Blume 調整 0.67 × 1.407＋0.33＝1.273,,產業無槓桿 β：自算 半導體測試介面同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）；第二輪修正起改用「半導體測試介面」組（原 半導體測試介面 1.201；industry_beta.md 第二輪修正新增組）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代第一輪的「中位數 × 0.8 再 Blume／中位數未調整」,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑；Sens β 案例用,

@@ -1,0 +1,48 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+mx_abf,0.58,%,Interested-party,0.53,0.62,凱基 PCB 產業報告 2026-07-20（Interested-party）：1Q26 ABF 約 55–60%、BT 約 30–35%,,FY2026 ABF 載板 ÷ 營收,vocus 4Q25 法說摘要（2026-03-17）：2025 年 ABF 50–55%、BT 約 30%、PCB 10–15%,source;source2
+mx_bt,0.32,%,Interested-party,0.28,0.35,凱基 PCB 產業報告 2026-07-20（Interested-party）,,FY2026 BT 載板 ÷ 營收（其餘為 PCB）,brodoginvestment 南電深度分析（引述券商報告；Interested-party）：ABF 約 60%、BT 約 30%,source;source2
+ai_abf,0.65,%,Interested-party,0.55,0.75,凱基 PCB 產業報告 2026-07-20（Interested-party）：AI 與資料中心（800G 交換器）約占 ABF 營收 60%,,FY2026 AI 與資料中心 ÷ ABF 營收,富果 1Q26 法說摘要（2026-06-12，AI 摘要）：1Q26 應用別網通 49%、AI 與 HPC 16%（全公司）,source;source2
+el_o,0.5,x,Assumed,0.3,0.8,其他 AI 載板＝FY2026 AI 載板 − 加速器載板（校準殘差）；隨交換器市場成長但低於等比例（單價已由溢價另計）,,其他 AI 載板（交換器、伺服器 CPU、網通 ASIC）對交換晶片與交換器市場的彈性,研究報告 A：南電占高階 800G／1.6T 交換晶片 ABF 逾 70%（brodoginvestment 南電深度分析（引述券商報告；Interested-party））,source2
+g_nai,0.03,%,Assumed,-0.02,0.06,富果 1Q26 法說摘要（2026-06-12，AI 摘要）：電腦 17%（零組件缺貨限制）、車用 6%（需求弱）,,非 AI ABF（PC、一般伺服器、車用）年增,—,source
+g_mix,0.05,%,Assumed,0.0,0.08,公司：產品朝 140 mm 以上大尺寸、30 層以上（2028 年後）發展（vocus 4Q25 法說摘要（2026-03-17））,,每單位產能營收年增（層數、尺寸組合）,與欣興模型同值,source
+carry,0.15,%,Assumed,0.08,0.22,FY2026 毛利率由 1Q26 15.8% 升到 4Q26 約 32%（美銀估），季營收由 111.8 億升到約 180 億；4Q26 年化 ÷ FY2026 營收約 1.22（Q 頁，Derived；含量增）,,南電漲價年度化（CY2026 基期含上半年低價；FY2027 起 ×(1＋此值)）,研究報告：ABF 每平方呎單價 2026 +35%、2027 +57%（brodoginvestment 南電深度分析（引述券商報告；Interested-party），Interested-party）,source2
+g_pcb,0.0,%,Assumed,-0.05,0.03,凱基 PCB 產業報告 2026-07-20（Interested-party）：PCB 以消費型為主且虧損，公司計畫產能轉向 BT,,PCB（一般電路板）年增,—,source
+ft_abf,0.5,%,Assumed,0.4,0.6,TechNews 2026-10-02（美銀報告）：2027 年 ABF 毛利率約 50%,,ABF 營收增量的現金毛利率（扣除漲價溢價後）,與欣興模型同值,source
+ft_oth,0.4,%,Assumed,0.25,0.55,BT 成長以漲價為主（漲價幾乎全數落在毛利）；PCB 虧損,,其他產品（BT、PCB）營收增量的現金毛利率,—,
+capex26,4.0,NT$B,Interested-party,,,富果 1Q26 法說摘要（2026-06-12，AI 摘要）：2026 年約 40 億,,FY2026 資本支出（公司計畫）,TTM 至 2026-06：19.3 億（stockanalysis 現金流量表）,source
+da26,7.1,NT$B,Interested-party,,,stockanalysis 現金流量表：TTM 至 2026-06 71.0 億,,FY2026 折舊攤提,研究報告 C：2026 年 71 億、2028 年 58 億（brodoginvestment 南電深度分析（引述券商報告；Interested-party））,source2
+life,8,年,Assumed,6,10,載板設備與廠房混合；與欣興模型同值,,新增資產平均折舊年限,會計年限：未找到,
+phi,0.6,x,Assumed,0.3,1.0,1Q26 營業費用 4.19 億、2Q26 4.61 億（營收季增 21%；Q 頁推得）,,營業費用成長對營收成長的彈性,—,
+tax,=(0.207+0.290+0.714+1.156)/(1.409+1.598+2.976+4.454),%,Derived,0.18,0.24,"富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報）：所得稅 207／290／714／1,156 ÷ 稅前 1,409／1,598／2,976／4,454（4Q25–3Q26）＝22.7%（原則 35：比率參數以最近四季實績為起點）",,所得稅 ÷ 稅前利益（最近四季 4Q25–3Q26）,v0.3.3 以前 21%（1H26 21.9%，stockanalysis 推得）；3Q26 單季 26.0%、2Q26 24.0%、1Q26 18.1%；營所稅 20%,source
+sh_g,0.0,%,Assumed,0.0,0.01,"流通股數 6.4617 億股（115 年第三季合併財務報告：加權平均 646,166 千股）",,股數年變動,財報無可轉換公司債；潛在稀釋只有員工股票酬勞 13 千股,
+q3_rev,16.378,NT$B,Verified,,,"富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報）：營業收入淨額 16,378",,3Q26 營收（財報實績）,v0.3.3 以前為月營收加總 16.379（TechNews 2026-10-03（9 月營收、前 9 月累計）：前 9 月 411.31 億 − 1H26 247.52 億）；winvest 2026-08（7 月營收、1Q26 EPS）：7 月 54.40 億；TechNews 2026-10-05（大和報告；8 月自結獲利）：8 月 53.53 億；9 月 55.86 億,source;source2
+q3_gm,=4.801/16.378,%,Derived,,,"富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報）：營業毛利 4,801 ÷ 營收 16,378",,3Q26 毛利率（財報實績）,工商時報 2026-11-06（https://www.ctee.com.tw/news/20261106700224-439901）：3Q26 毛利率 29.31%、稅後純益 32.98 億、EPS 5.10、前三季 EPS 10.63；v0.3.3 假設 30%（低 28%、高 31.5%）,source;source2
+q3_opx,0.478,NT$B,Verified,,,富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報）：營業費用 478（推銷 97、管理 381）,,3Q26 營業費用（財報實績）,v0.3.3 假設 0.50（低 0.46、高 0.55）,source
+q4_g,0.1,%,Assumed,0.03,0.15,TechNews 2026-10-02（美銀報告）：4Q26 季增約 10%,,4Q26 營收季增,TechNews 2026-10-05（大和報告；8 月自結獲利）：法人估 4Q26 184.1 億（季增 12%）；工商時報 2026-11-06：法人估 4Q26 營收季增約 15%（v0.3.4 未改基準）,source;source2
+q4_gm,0.325,%,Assumed,0.29,0.34,TechNews 2026-10-02（美銀報告）：4Q26 毛利率 32–33%,,4Q26 毛利率,—,source
+q4_opx,0.52,NT$B,Assumed,0.48,0.58,同上,,4Q26 營業費用,—,
+q_nonop,0.15,NT$B,Assumed,0.0,0.4,1Q26 0.246、2Q26 0.077（stockanalysis 推得）；3Q26 0.131（富邦證券 e 點通 南電綜合損益表季表（2026.3Q；https://fubon-ebrokerdj.fbs.com.tw/z/zc/zcq/zcq_8046.djhtm；百萬新台幣；2026-11-10 讀取；資料源為公開資訊觀測站 115 年第三季財報））,,4Q26 營業外淨額,v0.3.4 起 3Q26 改用財報實績（Q 頁 E 欄），本參數只用於 4Q26,source
+q_sh,0.64617,十億股,Interested-party,,,stockanalysis.com（8046）：流通股數 646.17M,,4Q26 加權股數,凱基 PCB 產業報告 2026-07-20（Interested-party）：約 6.46 億股,source;source2
+cons_eps26,13.19,NT$,Interested-party,8.56,20.48,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2026（FactSet 平均，2026-06）,中位數 12.57；凱基 2026-07：17.27；美銀 2026-10：18.44,source
+cons_eps27,32.12,NT$,Interested-party,21.66,52.88,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2027（FactSet 平均，2026-06）,中位數 28.9；凱基 38.88；美銀 43.80,source
+cons_eps28,59.21,NT$,Interested-party,42.03,80.8,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識 EPS FY2028（FactSet 平均，2026-06）,中位數 54.25；凱基 61.35；美銀 70.09,source
+cons_rev27,90.26,NT$B,Interested-party,69.31,127.93,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識營收 FY2027（FactSet 平均，2026-06）,美銀 90.33；凱基 88.41,source
+cons_rev28,133.54,NT$B,Interested-party,109.36,178.55,鉅亨 2026-06-24（FactSet 14 位分析師）,,共識營收 FY2028（FactSet 平均，2026-06）,美銀 120.65；凱基 123.31,source
+bk_eps27,41.34,NT$,Interested-party,38.88,43.8,TechNews 2026-10-02（美銀報告）,,券商 EPS FY2027（美銀 2026-10 43.80、凱基 2026-07 38.88 平均）,凱基 PCB 產業報告 2026-07-20（Interested-party）,source;source2
+bk_eps28,65.72,NT$,Interested-party,61.35,70.09,TechNews 2026-10-02（美銀報告）,,券商 EPS FY2028（美銀 70.09、凱基 61.35 平均）,凱基 PCB 產業報告 2026-07-20（Interested-party）,source;source2
+px,1265,NT$,Interested-party,,,"stockanalysis.com（8046） 歷史價格：10-22 收盤 1,265、10-21 1,340",,股價（2026-10-22 收盤；10-23 收盤未取得）,"財報狗、HiStock 2026-10-22：1,265",source
+fpe,33.73,x,Interested-party,,,"stockanalysis.com（8046）：頁面價格 1,050（2026-09-07）",,前瞻 P/E（stockanalysis，價格日期 2026-09-07）,口徑：頁面未明示（約未來 12 月）；10 月更新值未取得,source
+pe_ttm,148.7,x,Interested-party,,,財報狗 2026-10-22,,近 12 月 P/E（財報狗，10-22）,HiStock 148.65,
+cons_feps,=1050/fpe,NT$,Derived,,,stockanalysis.com（8046）,,"共識前瞻 12 月 EPS（stockanalysis 頁面價格 1,050 ÷ 前瞻 P/E）",以頁面同日價格推算（不用 10-22 現價）；直接數字：未找到,source
+cons_tp,1651.31,NT$,Interested-party,,,"stockanalysis.com（8046）：14 位分析師平均 1,651.31（頁面價格日期 2026-09-07）",,市場共識目標價（賣方平均）,"10 月：美銀 2,000、大和 2,460；凱基 2026-07：1,480",source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 0.5，DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
+fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
+fade_mB,0,%,Assumed,,,十年平均淨利率：未找到，以情境 B FY2029 × 0.8 代替（工作單規則）；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2029 與十年平均的中點）,近五年平均見 nim5（只作參考）,
+fade_mC,0,%,Assumed,,,十年平均淨利率：未找到，以情境 C FY2029 淨利率 × 0.8 代替（工作單規則）,,情境 C：FY2032 淨利率收斂目標（＝十年平均）,—,
+beta_u,1.683,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW PCB／載板／CCL 同業 10 家（3037 8046 3189 2383 6274 2368 2313 3044 4958 6213），對 台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 2.02；Blume 調整 0.67 × 2.02＋0.33＝1.683,,產業無槓桿 β：自算 TW PCB／載板／CCL 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。v0.3.1 起 Sens 低／高＝β_u ∓ beta_du（取代中位數 × 0.8 再 Blume＝1.413／Blume 前中位數 2.02）,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

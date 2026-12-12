@@ -1,0 +1,40 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+h2up,=(Q!I4+g_q2_rev)/(Q!E4+Q!F4)-1,%,Derived,=(Q!I4+g_q2_rev_lo)/(Q!E4+Q!F4)-1,=(Q!I4+g_q2_rev_hi)/(Q!E4+Q!F4)-1,"Q 頁：（FQ1-27 實績 4,136.0＋FQ2-27 指引 4,700±200）÷ 上半年實績 7,072.7 − 1；KLA FQ1-27 新聞稿（SEC 8-K，2026-10-28）",,CY2026 下半年營收較上半年增幅（FQ1-27 實績＋FQ2-27 營收指引）,v0.3 前為公司口述「下半年約比上半年高 20%」（FQ4-26 法說，Interested-party）；低／高＝FQ2-27 指引區間,
+g_svc_h2,0.06,%,Assumed,0.03,0.09,無：公司稱服務 2026 年成長在長期目標 13–15% 的下緣,,CY2026 下半年服務營收較上半年增幅,6%≈年增 13% 的半年版；只影響錨點中系統與服務的拆分,
+g_oth26,0.25,%,Interested-party,0.15,0.3,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：Orbotech 合計產品 CY2026 成長 25% 以上,,SPTS＋PCB 兩事業 CY2026 年增,第二來源：未找到。CY2025 基期取 Q 頁四季合計,source
+ap26,1100,US$M,Interested-party,1000,1400,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：約 US$1.1B，年增 70% 以上,,先進封裝製程控制營收 CY2026,handsoff substack（2026-05-31，引公司 FQ3-26）：FY2026 1.3–1.4B（會計年度口徑，與 1.1B 的日曆年口徑不同，未解）；高＝1.4B,source
+ap_g26,0.7,%,Interested-party,,,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：年增 70% 以上（取 70%）,,先進封裝製程控制營收 CY2026 年增,用於推 CY2025 基期＝ap26÷1.7,source
+k_ap,2.0,x,Interested-party,1.0,2.5,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：成長率接近封裝市場的 2 倍,,先進封裝製程控制營收成長 ÷ 先進封裝設備市場成長（倍數）,低＝與市場同速、高＝2.5 倍（Assumed）；下滑時同樣放大（β 解讀，Assumed）,source
+fl26,0.63,%,Interested-party,0.6,0.66,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：2026 年代工邏輯「low to mid-60s」；FQ1-27 為 73%／記憶體 27%,,CY2026 半導體製程控制系統營收中代工邏輯占比,第二來源：未找到。取 63%；用來推記憶體相對強度,source
+m_mem,=(1-fl26)/fl26*Units!D8/Units!D11,x,Derived,=(1-fl26_hi)/fl26_hi*Units!D8/Units!D11,=(1-fl26_lo)/fl26_lo*Units!D8/Units!D11,（1−代工邏輯占比）÷ 代工邏輯占比 × CY2026 代工邏輯 WFE ÷ 記憶體 WFE（設備模型情境 A）,,記憶體 WFE 的製程控制強度 ÷ 代工邏輯（相對倍數）,代工邏輯 WFE＝先進邏輯＋其他代工邏輯＋其他前段（含光罩，KLA 光罩檢測歸此）；低欄用 fl26 高值,
+kla_wfe25,120,US$B,Interested-party,,,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：2025 年約 US$120B,,CY2025 WFE（公司口徑，含先進封裝）,設備模型 2025 前段＋先進封裝＝120.0（相近）,source;source2
+share_up,0.015,pt,Interested-party,0.0,0.03,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：公司 2030 模型稱市占較 2025 提升 150bp（±25）,,KLA 占 WFE 比重 2025→2030 的提升,第二來源：未找到。低＝不提升、高＝300bp（Assumed）；公司未說明分母，本模型解讀為「半導體製程控制營收 ÷ WFE」,source
+pc_u,=((s25+share_up)/s25)^(1/5)-1,%/年,Derived,=((s25+share_up_lo)/s25)^(1/5)-1,=((s25+share_up_hi)/s25)^(1/5)-1,＝[(CY2025 占比＋提升)÷CY2025 占比]^(1/5)−1；CY2025 占比＝半導體製程控制營收 ÷ 公司 WFE（Units）,,製程控制強度年增（先進製程與先進封裝檢測強度上升）,自 CY2027 起套用於 CY2026 校準的強度,
+kla_sh_pc,0.58,%,Interested-party,0.53,0.63,handsoff substack 2026-05-31（引 BofA CY2025）：製程控制市占約 58%、晶圓檢測 81.9%（賣方）,,KLA 製程控制市占（顯示用：換算製程控制占 WFE）,第二來源：未找到。只用於顯示，不影響營收,
+chn_sh26,0.3,%,Verified,,,KLA FY2026 10-K：中國 30%（FY2025 33%、FY2024 43%）,,中國占營收 FY2026,handsoff substack：FQ3-26 單季 24%（約 US$820M）,
+chn_sh25,0.33,%,Verified,,,KLA FY2026 10-K,,中國占營收 FY2025,—,
+chn_sh24,0.43,%,Verified,,,KLA FY2026 10-K,,中國占營收 FY2024,—,
+chn_cut,0.0,%,Assumed,0.25,0.5,無：10-K 稱出口許可未獲准已傷及訂單；BIS 子公司規則暫停一年至 2026-11,,CY2027 起中國系統營收下降比例（出口管制）,基準 0（設備模型的 WFE 已含中國）；Sens 列 25%／50%,
+gm_inc,=(a26_gp-a25_gp)/(a26_rev-a25_rev),%,Derived,0.6,0.65,兩點：FY2025、FY2026 實績（Q 頁）,,增量毛利率（毛利變動 ÷ 營收變動；相對 FY2026）,公司：增量毛利率 60–65% 至 2027（非 GAAP；KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿））＝低／高；記憶體定價逆風約 100bp,source2
+opex_q1,690,US$M,Interested-party,,,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：約 US$690M,,營業費用 FQ1-27（R&D＋SG&A）,第二來源：未找到,source
+opex_step,17.5,US$M／季,Interested-party,15,20,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：每季增加約 US$15–20M,,之後每季營業費用增加,取中點,source
+opex27,=4*opex_q1+6*opex_step,US$M,Derived,,,690＋707.5＋725＋742.5,,營業費用 FY2027（4×FQ1＋6×每季增額）,三情境相同（FY2027 已大致決定）,
+oth_exp,-100,US$M,Interested-party,-200,0,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：其他收支約每季 US$25M 費用,,營業外淨額（利息與其他）每年,FY2026 實績 −54.9（利息 −284.4＋其他 +229.6）；低／高 Assumed,source
+tax,0.145,%,Interested-party,0.13,0.17,KLA FQ4-26 法說（2026-07-28；MarketBeat 逐字稿）：規劃稅率 14.5%,,有效稅率,FY2026 實績 13.8%（Q 頁）,source
+shares27,1311.1,百萬股,Verified,,,"KLA FQ1-27 新聞稿（SEC 8-K，2026-10-28）：FQ1-27 稀釋加權股數 1,311.1M",,稀釋股數 FY2027,"FY2026 稀釋 1,319.6M、FQ4-26 1,315.0M；FQ1-27 回購 935.8",
+bb,=1-a26_sh/a25_sh,%,Derived,0.0,0.025,FY2025→FY2026 稀釋股數變化（Q 頁）,,稀釋股數年減（買回）FY2028–29,低／高 Assumed,
+g_q2_rev,4700,US$M,Interested-party,4500,4900,KLA FQ1-27 新聞稿（SEC 8-K，2026-10-28）：US$4.7B±0.2B,,FQ2-27 營收指引,"FQ1-27 實績 4,136.0（指引 4.0B±0.2B）",
+g_q2_gm,0.618,%,Interested-party,0.608,0.628,同上,,FQ2-27 GAAP 毛利率指引,非 GAAP 62.5%±1.0%,
+g_q2_eps,1.41,US$,Interested-party,1.3,1.52,同上,,FQ2-27 GAAP 稀釋 EPS 指引,非 GAAP 1.44±0.11,
+cons_q2_rev,4490,US$M,Interested-party,,,Yahoo Finance（2026-10-25 讀取；21 位分析師）,,共識 FQ2-27 營收,第二來源：未找到,
+cons_rev27,18140,US$M,Interested-party,,,Yahoo Finance（24 位）：18.14B,,共識營收 FY2027,stockanalysis（2026-10-20）：18.1B,
+cons_eps27,5.44,US$,Interested-party,,,Yahoo Finance（25 位）：5.44,,共識 EPS FY2027（非 GAAP）,stockanalysis（2026-10-20，24 位）：5.46,
+cons_rev28,21570,US$M,Interested-party,,,Yahoo Finance（21 位）：21.57B,,共識營收 FY2028,第二來源：未找到（stockanalysis 需付費）,
+cons_eps28,6.74,US$,Interested-party,,,Yahoo Finance（22 位）：6.74,,共識 EPS FY2028（非 GAAP）,第二來源：未找到,
+px,145.61,US$,Verified,,,stockanalysis.com 歷史股價：2026-10-23 收盤 145.61,,股價（stockanalysis 2026-10-23 收盤）,digrin：145.61；tipranks：2026-10-22 收盤 147.83（10-22 單日 −9.5%，原因未查明）,
+tp_wA,0.3,%,Assumed,,,Andy 可改,,目標價情境權重 A,三個權重合計應為 100%（Val 第 0 節檢查）,
+tp_wB,0.5,%,Assumed,,,Andy 可改,,目標價情境權重 B,—,
+tp_wC,0.2,%,Assumed,,,Andy 可改,,目標價情境權重 C,—,
+beta_u,1.503,x,Derived,,,自算產業 β：US 半導體設備 同業中位數（Yahoo Finance 月報酬 2021-11～2026-10，對本地大盤迴歸，Hamada 去槓桿、現金修正）；見 In 頁 beta 列來源,,產業無槓桿 β（採用）：自算 US 半導體設備 同業中位數 Blume 調整,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的「中位數 × 0.8 再 Blume／中位數未調整」,

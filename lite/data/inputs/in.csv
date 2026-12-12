@@ -1,0 +1,75 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+lrel_27,0.95,x,Assumed,0.85,1.0,https://www.trendforce.com/presscenter/news/20260603-13077.html：EML 前三大（Lumentum、Broadcom、三菱電機）合計約 72%；CW 由 Broadcom、住友電工領先（TrendForce，Interested-party）,,雷射份額 CY2027 ÷ CY2026（相對值）,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf：Lumentum 是唯一量產 200G EML 的供應商；EML 供需缺口約 30%（凱基）,source;source2
+lrel_28,0.95,x,Assumed,0.8,1.05,Greensboro（第五座 InP 廠）2028 年初量產（公司）,,雷射份額 CY2028 ÷ CY2026,Coherent 擴 6 吋 InP、中國 EML 廠追趕（下壓）,
+lrel_29,0.9,x,Assumed,0.7,1.05,同上,,雷射份額 CY2029 ÷ CY2026,—,
+mrel_27,1.0,x,Assumed,0.8,1.2,https://www.marketbeat.com/instant-alerts/lumentum-q4-earnings-call-highlights-2026-08-11/：800G 出貨創新高、1.6T 開始量產（公司）,,光模組份額 CY2027 ÷ CY2026（相對值）,公司估光模組供給缺口約 30%（vocus 轉述法說，Interested-party）,source
+mrel_28,1.0,x,Assumed,0.7,1.3,中際旭創、新易盛、Coherent 為主要競爭者,,光模組份額 CY2028 ÷ CY2026,—,
+mrel_29,1.0,x,Assumed,0.6,1.3,同上,,光模組份額 CY2029 ÷ CY2026,—,
+ocsk_27,1.6,x,Assumed,1.2,2.0,https://www.zacks.com/stock/news/2973530/lumentum-q4-earnings-call-focuses-on-ai-optics-ocs-npo-ramps：2H CY2026 OCS 約 4 億美元（追上原展望、未超前）；FY2027 第一季首度超過 1 億美元（公司）,,OCS 每顆 TPU 營收 CY2027 ÷ CY2026（相對值）,https://s21.q4cdn.com/377324469/files/doc_financials/2026/q4/Q4-FY26-Earnings-Presentation_final.pdf：多年期、數十億美元的 OCS 採購協議（公司）,source;source2
+ocsk_28,1.8,x,Assumed,1.2,2.4,2H CY2026 年化 8 億美元 ÷ CY2026 約 5 億美元 ≈ 1.6（推導）,,OCS 每顆 TPU 營收 CY2028 ÷ CY2026,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf：Coherent 把 OCS 市場規模由 20 億上調到 40 億美元（Interested-party）,source2
+ocsk_29,1.8,x,Assumed,1.0,2.4,同上；Coherent 等競爭者加入（下壓）,,OCS 每顆 TPU 營收 CY2029 ÷ CY2026,—,
+ocs_1h,0.1,US$B,Assumed,0.06,0.14,https://www.zacks.com/stock/news/2973530/lumentum-q4-earnings-call-focuses-on-ai-optics-ocs-npo-ramps：FY2026 第四季 OCS 出貨較第三季倍增（公司）,,OCS 營收 1H CY2026（FY2026 第三、四季）,金額：未找到,source
+ocs_2h,0.4,US$B,Interested-party,,,https://www.zacks.com/stock/news/2973530/lumentum-q4-earnings-call-focuses-on-ai-optics-ocs-npo-ramps：約 4 億美元（公司）,,OCS 營收 2H CY2026（公司展望）,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf：同值（凱基轉述）,source;source2
+cpo_a26,0.05,US$B,Interested-party,0.03,0.08,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf：2026 年約 5 千萬美元（凱基轉述公司）,,CPO／超高功率雷射營收 CY2026,—,source
+tel_a26,0.75,US$B,Assumed,0.55,0.95,https://www.marketbeat.com/instant-alerts/lumentum-q4-earnings-call-highlights-2026-08-11/：窄線寬雷射 +130%、泵浦雷射 +80%（年增；公司）,,電信與 DCI 元件營收 CY2026（WSS、ROADM、泵浦、窄線寬雷射等）,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf：泵浦雷射份額 70–80%（凱基）,source;source2
+ind_a26,0.3,US$B,Assumed,0.25,0.4,https://www.sec.gov/Archives/edgar/data/1633978/000162828024037191/lite_ex991xq4fy24.htm：FY2024 舊部門 Industrial Tech 2.743 億美元（公司）,,工業雷射與 3D 感測營收 CY2026,FY2026 金額：未找到,
+xcvr_a26,1.0,US$B,Assumed,0.7,1.3,https://s21.q4cdn.com/377324469/files/doc_financials/2026/q4/Q4-FY26-Earnings-Presentation_final.pdf：系統部門 FY2026 第四季 3.569 億美元（含光模組、OCS、工業雷射）,,光模組（收發器）營收 CY2026,光模組金額：未找到；系統部門 CY2026 約 16 億 − OCS 約 5 億 − 工業雷射（推導）,source
+g_tel_27,0.25,%,Assumed,0.1,0.4,泵浦雷射出貨未來數季約 4 倍（公司）；DCI／scale-across,,電信與 DCI 營收年增 CY2027,—,
+g_tel_28,0.15,%,Assumed,0.0,0.3,同上,,電信與 DCI 營收年增 CY2028,—,
+g_tel_29,0.1,%,Assumed,-0.05,0.2,同上,,電信與 DCI 營收年增 CY2029,—,
+g_ind,0.03,%,Assumed,-0.05,0.1,FY2023 4.445 億 → FY2024 2.743 億美元（Industrial Tech；公司）,,工業雷射與 3D 感測年增（CY2027 起）,非 AI；成長假設低,
+q3_26,808.4,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：808.4,,FY2026 第三季營收（2026-01～03）,https://cruxcapitalgroup.substack.com/p/lite-earnings-breakdown：同值,source;source2
+q4_26,1006.3,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：1,006.3（元件 649.4、系統 356.9）",,FY2026 第四季營收（2026-04～06）,https://s21.q4cdn.com/377324469/files/doc_financials/2026/q4/Q4-FY26-Earnings-Presentation_final.pdf：同值,source;source2
+q1g,1262.6,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm：1,262.6（元件 754.2、系統 508.4；公司 2026-11-02）",,FY2027 第一季營收（2026-07～09，實績）,"原指引 12.25–12.75 億美元、中點 1,250（https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm）",source;source2
+q_g,=1600/q1g-1,%,Interested-party,=1575/q1g-1,=1625/q1g-1,https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm：第二季營收指引 15.75–16.25 億美元（中點 16.00 億，季增約 26.7%；公司）,,FY2027 第二季營收季增（2026-10～12；公司指引）,v0.3.1 為 Assumed 12%（區間 5–20%）；公司：第二季季增約 3.5 億美元,source
+om_g,=534.4/1262.6,%,Verified,,,"https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm：non-GAAP 營業利益 534.4 ÷ 營收 1,262.6＝42.3%（GAAP 28.5%）",,FY2027 第一季 non-GAAP 營業利益率（實績）,原指引 39.5–40.5%；第二季指引 45.0–46.0%,source
+eps_g,4.57,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm：4.57（non-GAAP 淨利 461.1；GAAP 3.54）,,FY2027 第一季 non-GAAP 稀釋 EPS（實績）,原指引 4.05–4.35；第二季指引 5.90–6.20,source
+sh_q1,101.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/lite_ex991xq1fy27.htm：non-GAAP 稀釋 101.0 百萬股（GAAP 101.7；含特別股假設轉換）,,FY2027 第一季 non-GAAP 稀釋股數（實績）,原指引約 1.02 億股（https://s21.q4cdn.com/377324469/files/doc_financials/2026/q4/Q4-FY26-Earnings-Presentation_final.pdf）,source;source2
+tx,0.165,%,Interested-party,0.14,0.19,https://s21.q4cdn.com/377324469/files/doc_financials/2026/q4/Q4-FY26-Earnings-Presentation_final.pdf：16.5%（公司指引）,,non-GAAP 有效稅率,—,source
+h_1h,0.47,%,Assumed,0.44,0.5,成長期上半年小於一半；CY2026 上半年占 40.6%（推導，高成長）,,日曆年上半年營收占全年比（CY2027 起；換算會計年度用）,會計年度 FY(t)＝CY(t−1) 下半年＋CY(t) 上半年,
+a25_rev_in,1645.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：1,645.0",,FY2025 營收,https://www.01net.it/lumentum-announces-fourth-quarter-and-full-fiscal-year-2026-results/：同值（轉載）,source
+a25_gm_in,0.347,%,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：34.7%,,FY2025 non-GAAP 毛利率,GAAP 28.0%,source
+a25_opx_in,=256.0+155.4,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：研發 256.0、銷管 155.4,,FY2025 non-GAAP 營業費用（研發＋銷管）,—,source
+a25_ni_in,146.4,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：146.4,,FY2025 non-GAAP 淨利,GAAP 25.9,source
+a25_eps_in,2.06,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：2.06,,FY2025 non-GAAP 稀釋 EPS,GAAP 0.37,source
+a26_rev_in,3014.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：3,014.0（元件 2,005.6、系統 1,008.4）",,FY2026 營收,https://www.01net.it/lumentum-announces-fourth-quarter-and-full-fiscal-year-2026-results/：同值（轉載）,source
+a25_cmp,1116.3,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：產品類別 Components 1,116.3、Systems 528.7",,FY2025 元件（Components）營收,單一報告分部；公司依產品類別揭露 Components／Systems,source
+a25_sys,528.7,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm,,FY2025 系統（Systems）營收,—,source
+a26_cmp,2005.6,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：Components 2,005.6、Systems 1,008.4（4Q FY26：649.4／356.9）",,FY2026 元件（Components）營收,—,source
+a26_sys,1008.4,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm,,FY2026 系統（Systems）營收,—,source
+a26_gm_in,0.46,%,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：46.0%（第四季 50.4%）,,FY2026 non-GAAP 毛利率,GAAP 41.7%,source
+a26_opx_in,=304.8+184.9,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：研發 304.8、銷管 184.9,,FY2026 non-GAAP 營業費用（研發＋銷管）,—,source
+a26_ni_in,782.3,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：782.3,,FY2026 non-GAAP 淨利,"GAAP −6,935.1（含可轉債清償損失 7,756.6，非現金）",source
+a26_eps_in,8.67,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026055726/lite_ex991xq4fy26.htm：8.67,,FY2026 non-GAAP 稀釋 EPS,GAAP −92.96,source
+phi,=Q!B26,x,Derived,0.1,0.6,FY2026 營業費用年增 ÷ 營收年增（Q 頁）,,營業費用成長對營收成長的彈性,公司：營業利益率目標由 38–42% 可再上調 100–200bp（Zacks 轉述法說）,
+opx_adj,0.0,pt,Assumed,-0.01,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +2 個百分點,
+oi_oth,=4*(eps_g*sh_q1/(1-tx)-om_g*q1g)/1000,US$B,Derived,0.0,0.08,由 FY2027 第一季實績推導：EPS × 股數 ÷（1 − 稅率）− 營業利益（公司揭露 non-GAAP 營業外淨收入 17.8 百萬／季）,,營業外淨收入（利息等，FY2027 起每年）,現金與短期投資 27.4 億美元（FY2026 年底，公司）,
+sh_g,0.01,%,Assumed,0.0,0.03,股票報酬稀釋；2032 年可轉債已計入稀釋股數（公司）,,non-GAAP 稀釋股數年變動（FY2028 起）,A 系列可轉換特別股 290 萬股（2026-03 發行；公司）,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 CY2027 可插拔光模組 +84%,,AI 市場係數（Sens 用；CY2027 起）,±20%,
+cons_rev27,6.3,US$B,Interested-party,,,https://stockanalysis.com/stocks/lite/forecast/（23 家，2026-10-21）：63 億美元（56–72）,,共識 FY2027 營收,https://www.trefis.com/stock/lite/articles/617928/what-is-the-true-hidden-price-of-lumentum-stock/2026-10-08：同值,source;source2
+cons_eps27,21.79,US$,Interested-party,,,https://stockanalysis.com/stocks/lite/forecast/（23 家，2026-10-21）：21.79（19.05–25.27）,,共識 FY2027 EPS,https://www.tickflow.io/stock/LITE/forecast：16.10（12 家；該頁年度與季度數字不一致）,source;source2
+cons_eps28,23.6,US$,Interested-party,,,https://www.tickflow.io/stock/LITE/forecast（5 家，2026-10-24）：23.60（13.23–35.39）,,共識 FY2028 EPS（單一來源、5 家）,第二來源：未找到（stockanalysis 需付費）,source
+cons_ni28,2.4,US$B,Interested-party,,,https://www.trefis.com/stock/lite/articles/617928/what-is-the-true-hidden-price-of-lumentum-stock/2026-10-08（2026-10-08）：約 24 億美元；FY2028 營收年增 55.5%,,共識 FY2028 淨利（trefis 轉述）,口徑未說明,source
+tf_eml3,0.72,%,Interested-party,,,https://www.trendforce.com/presscenter/news/20260603-13077.html（TrendForce 2026-06-03）,,EML 前三大合計份額（Lumentum、Broadcom、三菱電機）,Lumentum 個別份額：未找到,source
+cust_a,0.266,%,Verified,,,https://www.sec.gov/Archives/edgar/data/0001633978/000162828026057358/lite-20260627.htm：客戶 A 26.6%、客戶 B 15.0%,,最大客戶占 FY2026 營收,客戶名稱：未揭露,source
+kgi_pe,45.0,x,Interested-party,,,https://www.kgi.com.hk/en/-/media/files/kgishk/research-reports/us-daily/optical-networking-industry_20260818_tc.pdf（2026-08-17）：歷史平均 45.0x、高點 66.2x、最新 42.7x,,凱基：LITE 歷史平均 P/E,計算口徑未說明；只作對照,source
+px,460.54,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（LITE；`closes_20261109_20261120.csv`）,,股價（2026-11-20 收盤）,v0.5.7 為 2026-11-13 收盤 596.62；v0.5.6 為 2026-11-05 收盤 509.70；v0.5.3 為 2026-11-04 收盤 626.75；原 v0.5.2：756.17（2026-10-23）,
+mrg_x,4.5,股,Verified,,,Marvell 8-K（2026-11-02 申報；https://www.sec.gov/Archives/edgar/data/0001835632/000119312526442717/d352474d8k.htm）：每股 Lumentum 普通股轉換為 4.500 股 Marvell 普通股（全股票；零股付現）,,併購換股比例（每股 LITE 換 MRVL 普通股）,"Lumentum 8-K（https://www.sec.gov/Archives/edgar/data/1633978/000119312526442758/d163169d8k.htm）；公司公告隱含約 1,132 美元／股（2026-10-28 收盤）；外部日 2027-11-01（可延至 2028-08-01），預計 2028 上半年完成",source;source2
+mrvl_px,122.28,US$,Interested-party,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（MRVL；`closes_20261109_20261120.csv`）,,MRVL 股價（2026-11-20 收盤；換股價值用）,v0.5.7 為 2026-11-13 收盤 156.76；v0.5.6 為 2026-11-05 收盤 133.55；v0.5.3 為 2026-11-04 收盤 159.80,
+px_hi,1143,US$,Interested-party,,,"https://www.investsmart.com.au/security/nasdaq/lite/lumentum-holdings/share-price：2026 年內低點 317.61、高點 1,143",,2026 年內高點,52 週高點：未找到（以年內高點代用）,source
+sh_basic,90.7,百萬股,Verified,,,Lumentum FY2027 第一季 10-Q（2026-11-03 申報）封面：2026-10-30 流通 90.7 百萬股,,普通股股數（2026-10-30）,v0.5.8 為 2026-08-14 的 89.7（10-K 封面）,
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法情境 B 的 FY2032 營收年增（v0.5 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 收斂路徑（fade_g）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
+fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
+fade_mA,,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,
+fade_mB,,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,
+fade_mC,,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,
+cons_tp,1165.03,US$,Interested-party,,,"stockanalysis 統計頁：27 位分析師平均 1,165.03（2026-10-23）",,市場共識目標價（賣方平均）,第二來源：未找到,
+cons_feps,=cons_eps28,US$,Derived,,,tickflow FY2028 共識 23.60（5 家，In 頁 cons_eps28；單一來源，可信度低）；本模型前瞻 EPS 含 4／12 的 FY2029,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
+fc_sbc,=170.2/3014,%,Derived,,,"Lumentum 10-K FY2024–FY2026（會計年度 6 月底前後的週六結束；SEC XBRL companyfacts，同上）：股票薪酬 FY2026 170.2 ÷ 3,014.0＝5.65%（FY2024 9.48%、FY2025 10.77%；營收一年翻倍，三年平均 8.6% 會高估往後比例，故取最近一年）",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 US 網通／光通訊，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
+beta_u_med,1.67,x,Derived,,,自算產業 β：US 網通／光通訊 同業 7 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 ^GSPC 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 US 網通／光通訊，Blume 調整前；β 低／高案例用）,β_u＝0.67 × 本值＋0.33；β 低／高案例改用 β_u ∓ beta_du（第二輪修正起）,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代原規則（Blume 前中位數 × 0.8 再 Blume／中位數未調整）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

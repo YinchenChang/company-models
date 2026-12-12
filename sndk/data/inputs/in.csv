@@ -1,0 +1,51 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+a26_dc,5.153,$B,Verified,,,SanDisk 10-K FY2026（2026-07-03 止）；SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 營收：資料中心,,source
+a26_ed,12.16,$B,Verified,,,SanDisk 10-K FY2026（2026-07-03 止）；SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 營收：邊緣,,source
+a26_cs,2.935,$B,Verified,,,SanDisk 10-K FY2026（2026-07-03 止）；SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 營收：消費,,source
+a26_rev,20.248,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：資料中心 5.153、邊緣 12.160、消費 2.935,,FY2026 營收（2025-07～2026-07-03）,MarketScreener 同值,source
+a26_ni,11.433,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 GAAP 淨利,MarketScreener 同值,source
+a26_eps,9.22,USD,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）（non-GAAP 70.88）,,FY2026 GAAP 稀釋 EPS（分割後；v0.5.6 為分割前 73.76）,MarketScreener 73.76,source
+a26_op,12.389,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 GAAP 營業利益,,source
+a26_gm,0.715,%,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 GAAP 毛利率,,source
+a25_rev,7.355,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）（前期欄）,,FY2025 營收,"MarketScreener 7,355",source
+a25_ni,-1.641,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）（含商譽減損）,,FY2025 GAAP 淨利,"MarketScreener −1,641",source
+a25_eps,-1.415,USD,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2025 GAAP 稀釋 EPS（分割後；v0.5.6 為分割前 −11.32）,,source
+g_rev,11.031,$B,Verified,,,SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：$11.031B（資料中心 4.802、邊緣 5.832、消費 0.397）,,FQ1 FY27（2026-07～09）營收實績,v0.3 前為公司指引 $10.3–10.8B；市場層 markets/nand 以此推 SanDisk 2026Q3 份額,
+g_gm,0.8503,%,Verified,0.845,0.855,SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：GAAP 毛利 $9.38B ÷ 營收 11.031＝85.0%（non-GAAP 85.1%）,,FQ1 FY27 GAAP 毛利率實績（校準單位成本）,低／高 ±0.5pt 只供 Sens；FQ2 FY27 指引 GAAP 84.4–85.4%,
+g_ox,0.598,$B,Verified,0.58,0.615,SanDisk FQ1 FY27 10-Q（2026-10-02；2026-10-30 申報） 合併損益表：Total operating expenses 598（百萬美元）,,FQ1 FY27 GAAP 營業費用（實績；校準固定費用）,v0.5.7 為推估 0.582（non-GAAP 0.518＋股份報酬約 0.064）；低／高＝實績 ±3%，只作固定費用敏感度,
+g_eps,6.18875,USD,Verified,,,SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：non-GAAP 49.51、GAAP 52.60,,FQ1 FY27 non-GAAP 稀釋 EPS 實績（分割後；v0.5.6 為分割前 49.51）,FQ2 FY27 指引 non-GAAP 55–57（分割前）＝6.875–7.125（分割後）；公司原揭露為分割前，本欄為 ÷8,
+g_sh,1208,百萬股,Interested-party,,,SanDisk FQ1 FY27 新聞稿與法說（2026-10-29；Benzinga／Motley Fool 逐字稿、Investing.com 簡報摘要）：FQ2 FY27 指引假設完全稀釋 151 百萬股,,稀釋股數（FQ2 FY27 指引，分割後；v0.5.6 為分割前 151）,FQ1 FY27 回購約 3.2 百萬股（$5.0B）,
+ox_var,0.01,%,Assumed,0.005,0.02,FY26 GAAP 營業費用 2.083 ÷ 營收 20.248 ≈ 10%，但多為固定；FQ4 0.545 ÷ 8.965 ≈ 6%,,營業費用變動率（÷ 營收）,固定部分＝指引營業費用 − 變動率 × 指引營收（Derived）,
+ox_g,0.1,%,Assumed,0.05,0.15,研發（BiCS10、企業級 SSD 控制晶片）與獎金,,營業費用固定部分年增,,
+tax,0.15,%,Interested-party,0.12,0.2,公司指引 non-GAAP 稅率 15%（FQ1 FY27）,,有效稅率,GAAP 稅率未指引,
+ncy,0.04,%,Assumed,0.03,0.05,美元短期利率,,淨現金收益率,v0.5 起鍵名由 rf 改為 ncy（rf 改為無風險利率，標準版 DCF 用；值不變）,
+sd_k,=a26_rev/SUM(Units!E5:H5),x,Derived,,,FY2026 營收 ÷ 市場層 2025Q3–2026Q2 SanDisk 營收（Units 頁）,,公司營收 ÷ 市場層 SanDisk 營收（TrendForce 口徑）,約 1.0：TrendForce 以公司財報為準,
+eq0,15.736,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 年底股東權益,,source
+nc0,4.762,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：現金 4.762、負債 0（已全數清償）,,FY2026 年底淨現金（現金 − 負債）,,source
+sh0,1171.36,百萬股,Verified,,,stockanalysis 統計頁（2026-10-25）：146.42M（分割前）× 8（工作單 px1120：2026-11-20 起 8:1 分割，股數 ×8、每股金額 ÷8、總額不變）,,流通股數（FY2026 年底後；分割後；v0.5.6 為分割前 146.42）,MarketScreener FY2027 股數 146.419M；FQ4 已買回 $4.524B,
+dil,=g_sh-sh0,百萬股,Derived,,,公司指引稀釋約 155 − 流通 146.42,,稀釋股數 − 流通股數,各年固定,
+da_y,0.16,$B,Verified／Assumed,0.12,0.25,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：FY26 0.149,,折舊攤銷（公司本身；年）,合資廠折舊在晶圓成本（營業成本）內,source
+cap_r,0.06,%,Interested-party,0.03,0.09,Motley Fool 2026-08-29：SanDisk FY27 毛資本支出約營收 6%（含與 Kioxia 合資的分攤）,,資本支出 ÷ 營收（含合資群分攤；FY2027 起）,FY26 毛資本支出 0.562（其中合資分攤 0.519；SanDisk FQ4 FY26 簡報，markets/equipment In 頁）,
+payout,0.5,%,Assumed,0.3,0.8,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：新增 $14B 授權（合計剩餘 $15.5B）；FQ4 買回 $4.524B,,買回 ÷ 自由現金流,無現金股利,source
+px,79.24,USD,Verified,,,"工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（closes_20261109_20261120.csv；報價資料最近成交價）（分割後口徑；2026-11-20 起 8:1 分割）；v0.5.6 為 2026-11-13 收盤 885.01（分割前；＝分割後 110.63）；工作單 px1113；Yahoo Finance 日線收盤 2026-11-13（closes_20261020_20261113.csv）（分割前；8:1 分割 11-20 起，分割調整另案）；v0.5.5 為 2026-11-05 收盤 806.43；v0.5.3 為 2026-11-04 收盤 1,037.40；v0.5.2 為 2026-10-23 收盤 1,238.03（stockanalysis）",,股價（2026-11-20 收盤）,"MarketScreener 參考價 1,238.03（同日，分割前）；10-09 為 1,581.82（分割前）",
+bb_px,=px,USD,Assumed,,,＝現價,,未來買回均價,,
+cons_rev27,49.135,$B,Interested-party,43.4,53.2,"MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：49,135；stockanalysis（21 位）平均 49.1、區間 43.4–53.2",,共識營收 FY2027,,source
+cons_rev28,58.436,$B,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）,,共識營收 FY2028,,source
+cons_eps27,27.175,USD,Interested-party,23.37125,29.795,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）：217.4（分割前）÷ 8；stockanalysis（21 位）non-GAAP 214.82、區間 186.97–238.36,,共識 EPS FY2027,,source
+cons_eps28,33.45,USD,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）（分割前 267.6，分割後 ÷8）,,共識 EPS FY2028,,source
+cons_eps29,35.2125,USD,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）（分割前 281.7，分割後 ÷8）,,共識 EPS FY2029,,source
+cons_bv27,39.225,USD,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）（分割前 313.8，分割後 ÷8）,,共識每股淨值 FY2027 年底（2027-06）,,source
+cons_bv28,69.1375,USD,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）（分割前 553.1，分割後 ÷8）,,共識每股淨值 FY2028 年底（2028-06）,,source
+cons_bv29,81.325,USD,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）（分割前 650.6，分割後 ÷8）,,共識每股淨值 FY2029 年底（2029-06）,,source
+cons_ni27,33.336,$B,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）,,共識淨利 FY2027,,source
+cons_ni28,38.384,$B,Interested-party,,,MarketScreener 預估頁（2026-10-25 擷取；頁面為 10-23 收盤；會計年度 6 月）,,共識淨利 FY2028,,source
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法 B 的 FY2032 營收年增（v0.5 起不再用於 DCF；DCF 永續成長率見 M2 節 g_tv）,v0.5 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 PL 延伸期收斂路徑 fade_gA／B／C,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53：DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,,
+cyc_mA,1.2,x,Assumed,,,記憶體樣板預設 1.2（循環股收斂到循環中段，不延續高峰利潤率）,,循環中段係數：情境 A 淨利率收斂目標 ÷ 十年平均,Andy 可改,
+cyc_mC,0.8,x,Assumed,,,記憶體樣板預設 0.8,,循環中段係數：情境 C 淨利率收斂目標 ÷ 十年平均,Andy 可改,
+cons_tp,268.0,USD,Interested-party,125.0,450.0,"stockanalysis（S&P Global，25 位，2026-10-18 更新）：平均 2,144、中位數 2,150、區間 1,000–3,600（分割前；本欄 ÷8＝125／268／450）",,市場共識目標價（賣方平均；低／高＝最低／最高）,"MarketScreener 25 位平均 2,173（10-09 收盤時）",
+beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數（美光 MU、Western Digital WDC、SK 海力士 000660、三星電子 005930、南亞科 2408；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正；SanDisk、Kioxia 上市不足 5 年，不入中位數）；v0.5.2 起取代 US 半導體 13 家（工作單第二輪修正 2026-11-05 23:20 新增記憶體組）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算記憶體組，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；同美光；用現金修正值：淨現金另計，β 只對營業資產,source
+beta_u_med,2.294,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數（美光 MU、Western Digital WDC、SK 海力士 000660、三星電子 005930、南亞科 2408；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正；SanDisk、Kioxia 上市不足 5 年，不入中位數）；v0.5.2 起取代 US 半導體 13 家（工作單第二輪修正 2026-11-05 23:20 新增記憶體組）,,產業無槓桿 β 中位數（自算記憶體組，Blume 調整前；只作來源對照）,v0.5.1 為 US 半導體 2.32,source
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.5.1 的中位數 × 0.8 再 Blume／中位數未調整,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價用股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+cyc_mB,1,x,Assumed,,,＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）,,循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均,v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改,
