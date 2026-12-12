@@ -118,6 +118,9 @@ INP = [
     ("sbc_ab", "DCF 是否加回股票薪酬（0＝不加回；1＝加回）", "0／1", 0, 0, 1, "Assumed", "個股 DCF 標準規格第 1 節：預設不加回", "只用於敏感度", None),
     ("ev_floor", "DCF 情境企業價值下限（1＝以 MAX(0, EV) 計入加權用每股價值；0＝撤回）", "0／1", 0, 1, None, "Assumed", "G9-1（工作單 G13b 保留）：預設、可撤回", "三情境 EV 皆為正時不起作用；原始 EV 照列", None),
 ]
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+INP = _tdb.own(INP, __file__, has_src2=False)
 _peers = [("mndy", "MNDY", "Monday.com", "美國 GAAP"), ("zm", "ZM", "Zoom", "美國 GAAP"), ("docu", "DOCU", "DocuSign", "美國 GAAP"), ("hubs", "HUBS", "HubSpot", "美國 GAAP"),
           ("now", "NOW", "ServiceNow", "美國 GAAP"), ("adsk", "ADSK", "Autodesk", "美國 GAAP"), ("wday", "WDAY", "Workday", "美國 GAAP")]
 for _k, _t, _n, _a in _peers:

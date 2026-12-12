@@ -1,0 +1,60 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
+div_pay,=div_int*sh_now/1000,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 dps.int27）,,已宣告未付中間股利（每股 76 日圓 × 流通股；現金 cash_0 內含）,,source
+s2_h2r,1.2,倍,Assumed,0.9,1.6,FY3/2026 Switch 2 下半期÷上半期＝9.50÷10.36＝0.92（發售年）；Switch 在 FY3/2025＝(4.82＋1.26)÷(2.10＋2.63)＝1.29（無 Switch 2 的成熟年）。公司 FY3/2027 計畫 16.50 隱含下半期÷上半期 1.54（Interested-party，不作基準）,,Switch 2 硬體 FY2027 下半期 ÷ 上半期（台數）,,
+s2_g28,0.1,比率,Analogy,-0.15,0.25,Switch（Verified）第 2–5 個年度年增：FY3/2019 +13%（15.05→16.95）、FY3/2020 +24%（→21.03）、FY3/2021 +37%（→28.83）；之後 FY3/2022–26 −20%／−22%／−13%／−31%／−65%（事實總帳 u1.hw.fy*）。Switch 2 為更前載的發售（FY2026 上半期 10.36、FY2027 上半期 −37%），基準取類比第一年增幅 13% 的折扣值 +10%；只有一個前代機種可類比，峰值年份不可知,,Switch 2 硬體 FY2028 sell-in 較 FY2027 年增,,
+s2_g29,0.0,比率,Analogy,-0.15,0.25,同上：Switch 年增 +13%／+24%／+37% 後見頂（第 5 個年度）；FY2029 為 Switch 2 第 4 個年度，基準取持平,,Switch 2 硬體 FY2029 sell-in 較 FY2028 年增,,
+s2_dec,0.15,比率,Analogy,0.08,0.25,類比 Switch 見頂後 FY3/2022–25 年降 20%／22%／13%／31%（平均 21.5%）；Switch 2 取較緩的 15%（區間 8%–25%）,,Switch 2 硬體 FY2030 起年降幅,,
+s1_h2r,0.8,倍,Assumed,0.5,1.1,FY3/2026 Switch 下半期÷上半期＝1.92÷1.89＝1.02；FY3/2025＝1.29；公司計畫 FY3/2027 全年 2.00 隱含 0.57（Interested-party）,,Switch 硬體 FY2027 下半期 ÷ 上半期（台數）,,
+s1_dec,0.35,比率,Assumed,0.2,0.5,FY3/2026 −65%（Switch 2 替代）；FY3/2023–25 −13%～−31%,,Switch 硬體 FY2028 起年降幅,,
+asp_s1,46.0,千日圓,Assumed,40.0,52.0,Derived 錨點：FY3/2025 硬體營收 473.5 ÷ 10.80 百萬台＝43.8 千日圓（Switch 2 發售前；FY3/2022–25 為 34.4／39.2／43.5／43.8）；FY3/2027 匯率與漲價略高於 FY3/2025，取 46,,Switch 硬體平均單價（出貨價，千日圓；FY2027 起持平）,,
+s2_pr,0.05,比率,Assumed,0.0,0.09,"2026-05-25 日本 49,980→59,980（+20.0%）已大部分反映在上半期；2026-09-01 美國 US$449.99→499.99（+11.1%）、歐洲 €469.99→499.99（+6.4%）；美洲＋歐洲占 FY3/2026 營收 64.2%（事實總帳 reg.*）",,Switch 2 硬體 FY2027 下半期單價較上半期上調（2026-09-01 美歐調漲效應）,,
+s2_pa,0.0,比率,Assumed,-0.05,0.03,Switch 單價 FY3/2022–25 年增約 +8%（匯率貶值與機型組合）；成熟期降價傳統無證據,,Switch 2 硬體單價年變動（FY2028 起；含折扣與機型組合，匯率另計）,,
+h2s,1.2,倍,Assumed,1.0,1.4,FY3/2026 Switch 2 下半期軟體 28.10 ÷ 平均基數 15.1＝1.86 對上半期 20.62 ÷ 5.2＝；Switch FY3/2025 下半期÷上半期軟體本數＝1.21,,Switch 2 軟體下半期每台購買本數 ÷ 上半期（季節係數）,,
+s1sw_h2r,0.9,倍,Assumed,0.6,1.2,FY3/2026 實績 1.22（含 Pokémon Legends Z-A 年末檔）；公司計畫 FY3/2027 全年 105.00 隱含 0.60（Interested-party，不作基準）；基準取兩者中點約 0.9,,Switch 軟體 FY2027 下半期 ÷ 上半期（本數）,,
+att_dec,0.18,比率,Analogy,0.1,0.28,類比 Switch 的每平均安裝基數年購買本數（Derived；FY3/2019–26 軟體 ÷ 平均基數）：4.5／3.7／3.3／2.45／1.83／1.50／1.06／0.89，逐年 −17%／−12%／−26%／−25%／−18%／−29%／−16%（平均約 −20%）；Switch 2 FY2027 已在 2.3，取 18%,,Switch 2 每台年購買本數年降（FY2028 起）,,
+att1_dec,0.22,比率,Analogy,0.12,0.32,同上：Switch 自身 FY2023–FY2026 平均 −22%,,Switch 每台年購買本數年降（FY2028 起）,,
+rpu_h2s,1.0,倍,Assumed,0.85,1.1,"FY3/2026：上半期 3,477 日圓、下半期 4,446 日圓；FY3/2027 上半期 4,556 日圓（第一方占比 76.6%、數位占比 60.7%、匯率 159.29）；基準取持平",,每本軟體營收 FY2027 下半期 ÷ 上半期,,
+pi,0.0,比率,Assumed,-0.04,0.03,"FY3/2022–26 每本軟體營收 3,598／3,928／4,428／3,925／4,017 日圓（Derived；無明確趨勢，含匯率與第一方占比變動）；公司稱軟體定價逐款個別決定（簡報會 Q3）",,軟體定價與組合：每本營收年變動（排除匯率與 AI 侵蝕；FY2028 起）,,
+ip_h2,30.0,¥B,Assumed,20.0,45.0,FY3/2026 下半期＝73.5−33.3＝40.2；上半期含電影上映集中；真人 Zelda 電影日期未查,,"IP related income, etc.（FY2027 下半期估）",,
+ip_28,80.0,¥B,Assumed,60.0,110.0,FY3/2022–26 範圍 56–104（電影年 FY3/2024 104）,,"IP related income, etc.（FY2028）",,
+g_ip,0.03,比率,Assumed,-0.05,0.1,無證據；公司稱將持續推出電影與影像內容（簡報會 Q4）,,"IP related income, etc. 年增（FY2029 起）",,
+plat_h1,=h1_rev-ip_h1,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 ip.h127）,,FY2027 上半期 platform 營收（＝營收減 IP 62.7）,,source
+hw_h1,=plat_h1*hwp_h1,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105_3e.pdf（事實總帳 hwp.h127）,,硬體營收（FY2027 上半期；platform × 硬體占比）,,source
+sw_h1,=plat_h1-hw_h1,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105_3e.pdf（事實總帳 digp.h127）,,軟體營收（FY2027 上半期；platform − 硬體；與 digital 249.6 ÷ 60.7% 互核）,,source
+asp2_h1,=(hw_h1-s1_h1*asp_s1)/s2_h1,千日圓,Derived,,,決算說明資料硬體占比與 sell-in；Switch 單價為 Assumed,,Switch 2 硬體平均單價（FY2027 上半期；千日圓；扣除 Switch 以 asp_s1 估）,,
+rpu_h1,=sw_h1*1000/(s2sw_h1+s1sw_h1),日圓/本,Derived,,,軟體營收 ÷（Switch 2 與 Switch 軟體 sell-in 本數）,,每本軟體營收（FY2027 上半期；日圓/本）,,
+b2_26,=h_u2hw26,百萬台,Verified,,,https://www.nintendo.co.jp/ir/pdf/2026/260508_5e.pdf（事實總帳 u2.hw.fy2026）,,Switch 2 硬體累計（FY2026 末）,,source
+b1_26,=s1_base_sep-s1_h1,百萬台,Derived,,,https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html（事實總帳 cum.u1.hw）,,Switch 硬體累計（FY2026 末＝累計減上半期）,,source
+att2_h1,=s2sw_h1/((b2_26+s2_base_sep)/2),本/台,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 u2.sw.h127）,,Switch 2 每台（平均安裝基數）上半期購買本數,,source
+hwx_27,0.1,比率,Assumed,0.06,0.16,Derived 錨點：FY2027 上半期營業成本 479.6（含關稅退款 −47.8）對最小平方法預測 482.7 的差，去掉退款後約 +44.7＝硬體營收 9.1%；公司稱下半期衝擊大於上半期（簡報會 Q5，Interested-party）；公司計畫全年約 100.0 十億日圓（Interested-party，不作基準）,,FY2027 下半期零組件（記憶體）與關稅額外成本（占硬體營收；高於最小平方法成本率的部分）,,
+hwx_28,0.05,比率,Assumed,0.0,0.12,無證據；記憶體價格週期不可知；基準取下半期基準的一半,,FY2028 起零組件額外成本（占硬體營收）,,
+oth_h1,=h1_sga-rd_h1-ad_h1,¥B,Derived,,,https://www.nintendo.co.jp/ir/pdf/2026/261105e.pdf（事實總帳 sga.h127）,,其他銷管費（FY2027 上半期＝銷管費減研發減廣告）,,source
+rd_h2r,1.0,倍,Assumed,0.9,1.2,FY3/2026 下半期÷上半期＝95.5÷82.4＝1.16；公司計畫全年 190.0（Interested-party，隱含 0.97）,,研發費 FY2027 下半期 ÷ 上半期,,
+rd_g,0.03,比率,Assumed,0.0,0.08,FY3/2022–26 研發費 102.1→177.9（年複合 14.9%，含 Switch 2 開發高峰）；占營收 6.0%–12.3%；基準取名目薪資成長約 3%，高案 8%,,研發費年增（FY2028 起，AI 節省前）,,
+ad_h2_r,0.055,比率,Assumed,0.045,0.075,"FY3/2026 下半期 80.0÷1,213.5＝6.6%；FY2027 上半期 53.4÷966.0＝5.5%；公司計畫全年 120.0（Interested-party）",,廣告費占營收（FY2027 下半期）,,
+ad_r,0.055,比率,Assumed,0.045,0.07,FY3/2022–26：5.5%／5.9%／6.2%／7.4%／6.3%,,廣告費占營收（FY2028 起）,,
+oth_h2r,1.0,倍,Assumed,0.9,1.1,FY3/2026 下半期÷上半期＝120.1÷106.2＝1.13,,其他銷管費 FY2027 下半期 ÷ 上半期,,
+oth_g,0.02,比率,Assumed,0.0,0.05,FY3/2022–26 其他銷管費 157.4／176.2／183.4／197.2／226.3（年增 9.5%，部分隨營收）；基準取 2%（營收下降期不隨營收縮）,,其他銷管費年增（FY2028 起）,,
+emp_g,0.03,比率,Assumed,0.0,0.06,"FY3/2022–26 員工 6,717→8,666（年增 6.6%）",,員工數年增（推論成本基數）,,
+nonop_h2,80.0,¥B,Assumed,50.0,110.0,上半期 84.2（權益法 60.8、利息 26.7、匯兌 −7.3）；下半期匯兌為 0、權益法與利息約持平,,營業外收支淨額（FY2027 下半期）,,
+nonop,150.0,¥B,Assumed,90.0,200.0,FY3/2022–26 利息收入 3.3／25.5／51.4／56.2／46.1；權益法收益 26.7／26.6／30.1／35.1／82.8（Pokémon 相關作品年增）；匯兌不預測,,營業外收支淨額（年；FY2028 起：利息收入約 50＋權益法投資收益約 100）,,
+tpd,1500.0,任務/人年,Assumed,200.0,6000.0,公司未揭露（未找到）；管理層對生成式 AI 於遊戲內容持審慎態度（https://www.gamesradar.com/uk/platforms/nintendo/nintendo-says-it-doesnt-need-generative-ai-to-make-games-because-it-has-decades-of-know-how-and-doesn（事實總帳 ai.policy））,,每名員工每年 AI 工具任務數,,source
+te,0.26,比率,Derived,0.24,0.29,"決算短信：FY3/2026 144,101 ÷ 568,194",,有效稅率（所得稅 ÷ 稅前；FY3/2026 25.4%、FY3/2025 25.1%、FY3/2024 27.9%、FY3/2023 28.0%；FY2027 上半期 26.5%）,,
+payout,0.6,比率,Interested-party,0.5,0.7,https://www.nintendo.co.jp/ir/pdf/2026/260508_2e.pdf（事實總帳 div.policy）,,配息率（占歸屬淨利）,,source
+sbc_r,0.0,比率,Assumed,,,未找到：決算短信與 Annual Report 無股票薪酬科目（日本企業多以現金薪酬與員工股票信託，未見費用化揭露；有價證券報告書未讀）,,股票薪酬占營收（明確期最後一年；公司未揭露股票薪酬，G13：超過 15% 才適用，本模型不適用）,,
+sbc_ab,0.001,比率,Assumed,0.0,0.003,未找到股票薪酬；對照值沿用 Capcom 樣板（0.1%）以便並列,,股票薪酬加回對照（占營收；只作對照，不進加權目標價）,,
+bb,0.0,¥B,Assumed,0.0,100.0,FY3/2026 買回 99.9（2026-03）；FY3/2025、FY3/2024 為 0；FY2027 上半期無買回公告,,庫藏股買回（每年）,,
+dan_r,0.008,比率,Derived,0.006,0.012,FY3/2022–26：0.6%／0.7%／1.1%／1.3%／0.7%,,折舊攤銷占營收（現金流量表口徑）,,
+capex_r,0.013,比率,Derived,0.008,0.03,FY3/2022–26：0.4%／1.4%／1.0%／1.6%／1.2%；決算說明資料口徑 FY3/2026 2.1%、公司 FY2027 計畫 3.7%（Interested-party）為高案依據,,資本支出占營收（現金流量表口徑）,,
+nwc_pct,0.2,比率,Assumed,0.12,0.3,"FY3/2026 末 451.2÷2,313.1＝19.5%；FY3/2025 末約 395.2÷1,164.9＝33.9%（Switch 2 發售前備料）；2026-09-30 621.1（存貨 814.6，零組件備料）",,營運資金（應收＋存貨−應付）占營收：FY2027 年底及以後,,
+wacc_adj,0.0,pp,Assumed,-0.01,0.01,DCF 規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用，基準 0）,,
+erp,0.05,比率,Assumed,0.04,0.06,DCF 規格預設 5%,,股權風險溢酬,,
+g_tv,0.02,比率,Assumed,0.01,0.03,DCF 規格預設 3%、敏感度 2–4%；日圓名目取 2% 並寫明,,永續成長率（RONIC＝WACC）,,
+tv_cyc,0,0／1,Assumed,,1,規格公式取最後一個明確年。FY2028–32 只是 Switch 2 世代後半，不是完整週期；平均法隱含 FY2033 NOPAT 約為 FY2032 的 5.6 倍，等於假設下一世代主機恢復獲利卻沒扣轉換成本（營運資金回補約 83 十億日圓）。週期股終值規格沒有條款，正式做法是延伸期（成本高、證據不足，本版不做）；平均法列 Sens,,終值基準 NOPAT：0＝FY2032 NOPAT×(1+g)（DCF 規格公式，基準）；1＝FY2028–FY2032 平均（Sens 對照）,,
+tv_alt,0.0,開關,Assumed,,1.0,DCF 規格第 4 節要求的敏感度案；Sens 以 1 為對照,,終值方法（0＝NOPAT×(1−g÷RONIC)，基準；1＝替代法 FCFF×(1+g)）,,
+w_dcf,0.5,比率,Assumed,0.3,0.7,原則第 4 節預設各半,,DCF 權重（Comparable 為 1 減本值）,,
+ps_med,"=MEDIAN(ps_capc,ps_kona,ps_sqex,ps_bnam,ps_koei,ps_nexo,ps_ttwo)",倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nintendo.json（companies.nintendo；Derived：2026-12-04 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv）,,同業 P/S 中位數（七家；Comparable 主腿；Sens 案改為資料庫最近一季中位）,,source
+tp_wA,0.25,比率,Assumed,,,DCF 規格第 3 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,比率,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,比率,Assumed,,,同上,,情境權重 C,,

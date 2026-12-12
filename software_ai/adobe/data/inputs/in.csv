@@ -1,0 +1,97 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,389.2,百萬股,Verified,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） 封面,,流通股數（10-Q 封面，2026-09-18）,,source
+rsu_dil,13.4,百萬股,Verified,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9：RSU 12.8M、PSU 0.6M,,RSU＋PSU 流通在外（2026-08-28；RSU 12.8＋PSU 0.6）,,source
+forfeit,0.0896,%,Derived,0.0,0.15,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9：RSU 預期歸屬 11.7M、PSU 0.5M,,RSU／PSU 預期沒收率（1 −（預期歸屬 11.7＋0.5）÷ 流通在外 13.4）,,source
+opt_dil,0.0,百萬股,Assumed,,1.0,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9 摘錄未見選擇權表（未找到）,,選擇權庫藏股法淨增股數,,source
+cash_0,=h_cashinv_q326,US$M,Derived,,,"https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10） 資產負債表：現金 4,359＋短期投資 1,280",,現金、約當現金與短期投資（2026-08-28）,,source
+debt_0,6400.0,US$M,Verified,,,"https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 14：債券面額合計 6,150；商業本票 250（帳面 248）",,"債務本金（優先債券面額 6,150＋商業本票 250）",,source
+sh_eps0,389.0,百萬股,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10） Q4 FY2026 targets：稀釋股數約 389 百萬,,Q4 2026 稀釋股數（EPS 用）,,source
+bb_q4,2200,US$M,Assumed,1500,3000,"Q3 回購 2,232、9M 回購 6,820（10-Q Note 11）；授權餘額 24.55B",,Q4 FY2026 回購金額,,
+ie_0,260.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）；Q4 FY2025 新聞稿,,利息費用（年；近四季 Q4'25 66＋9M26 194）,,source
+beta_y,1.41,x,Analogy,0.96,1.86,https://finance.yahoo.com/quote/ADBE/key-statistics/（WebFetch；頁面載流通股 389.2M，即 2026-09 後；無日期標示）,,原始 β：Yahoo Finance（5 年月報酬）,,
+beta_fx,1.37,x,Analogy,0.92,1.82,https://www.foxbusiness.com/quote?stockTicker=ADBE（頁面標示 2026-11-27 13:00）,,原始 β：Fox Business（2026-11-27）,,
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=AVERAGE(blume_a*beta_y+1-blume_a,blume_a*beta_fx+1-blume_a)",x,Derived,,,兩來源 Blume 調整後平均,,β（Blume 調整後兩來源平均）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+kd_pre,0.053,%,Verified,0.045,0.06,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 14：5.30% 2035 年債券（2025-01 發行）,,稅前債務成本（2035 年到期 5.30% 債券票面）,,source
+tax,0.225,%,Assumed,0.18,0.25,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28）：9M26 有效稅率 23%（Q3 22%）；FY2025 18%；公司 FY2026 GAAP 稅率目標約 22.5%（Interested-party，只作對照）,,稅率（NOPAT 與損益；GAAP 有效稅率）,,source
+ng_tax,=1-h_ngeps_q326*h_dsh_q326/(h_ngoi_q326+h_othinc_q326-h_intexp_q326),%,Derived,,,"https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：Q3 非 GAAP EPS 6.13、稀釋股數 395、非 GAAP 營業利益 2,974、其他收入 48、利息費用 66",,非 GAAP 稅率（只用於非 GAAP EPS 對照；Q3 FY2026 反推）,,source
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9 第 1 條（原則第 56 條）：企業價值為負的情境不以負的每股價值加權；預設、可撤回,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+rel_ps_now,=px*sh_basic/(h_rev_q425+h_rev_9m26)/ps_peer,x,Derived,,,"公式：現價（2026-12-04）× 流通股 389.2 ÷（Q4 FY2025＋9M26 營收 25,970）÷ 同業中位 P/S（peer_ps_20261204_adobe.json：own_ps 3.28 與此一致）",,ADBE 現行 P/S 相對值（現價 × 流通股 ÷ 近四季營收 ÷ 同業中位 P/S）,,source
+q4g_c,0.11,%,Assumed,0.095,0.125,"Q1／Q2／Q3 年增 12%／13%／13%（公司揭露，含 Semrush：Q2 約 40 百萬、Q3 全季）；基準取低於 Q3 的 13%：公司指引中點隱含全公司營收年增 10.2%，歷史上實績高於指引約 1%（Q4 FY2025 指引 6,075–6,100 對實績 6,194，Derived 未入帳）；低案約等於指引隱含",,"Q4 FY2026 創意與行銷專業人士（CMP）訂閱營收年增（對 Q4 FY2025 4,245）",,
+q4g_b,0.14,%,Assumed,0.125,0.155,Q1／Q2／Q3 年增 16%／16%／16%（公司揭露）；基準略降；低案約等於指引隱含,,"Q4 FY2026 商務專業人士與消費者（BP&C）訂閱營收年增（對 Q4 FY2025 1,718）",,
+g_osub,-0.04,%,Assumed,-0.08,0.0,FY2023→FY2025 年均 −4%（10-K）,,其他訂閱營收年增（Publishing & Advertising 訂閱；FY2023–FY2025：115、110、106）,,
+g_prod,-0.05,%,Assumed,-0.12,0.0,9M26 年增 −2%、FY2025 −16%,,產品營收年增（FY2023–FY2025：460、386、325；9M26 246 對 251）,,
+g_svc,-0.12,%,Assumed,-0.2,-0.04,9M26 年增 −18%、FY2025 −10%,,服務與其他營收年增（FY2023–FY2025：665、598、540；9M26 334 對 409）,,
+sg_c27,0.04,%,Assumed,0.02,0.06,公司未揭露席位數（未找到）；Total Adobe ARR 年增 11.2%（Q3，含 Semrush 約 2 個百分點）；FY2026 ARR 目標 10.2% 已含遞延的 Creative Cloud 調價與免費增值（公司說法）,,CMP 席位淨成長：FY2027（體積；不含 AI 取代與價格）,,
+sg_c32,0.02,%,Assumed,0.0,0.03,線性收斂假設，無直接證據,,CMP 席位淨成長：FY2032,,
+pg_c,0.025,%,Assumed,0.0,0.04,公司稱已遞延 Creative Cloud 調價（Q2 法說，Interested-party；估計約一半的 ARR 影響來自遞延調價）,,CMP 每席位單價年增（價格、方案組合、升級）,,
+sg_b27,0.08,%,Assumed,0.05,0.11,BP&C 訂閱年增 Q1／Q2／Q3＝16%／16%／16%（含 Acrobat AI Assistant 與 Express）,,BP&C 席位淨成長：FY2027,,
+sg_b32,0.04,%,Assumed,0.02,0.06,線性收斂假設，無直接證據,,BP&C 席位淨成長：FY2032,,
+pg_b,0.02,%,Assumed,0.0,0.04,無單價揭露（未找到）,,BP&C 每席位單價年增,,
+exp_c,0.5,%,Assumed,0.3,0.7,Creative Cloud 個人與團隊按席位；企業 CX 方案（AEM、Analytics 等）按合約或用量，不屬席位；占比未揭露（未找到）,,CMP 營收中按席位計價且可被生成式工具替代的占比,,
+exp_b,0.3,%,Assumed,0.15,0.5,Acrobat 與 Express 多為個人或團隊席位；AI 工具對文件工作的取代未揭露,,BP&C 營收中按席位計價且可被取代的占比,,
+repl_A,0.01,%,Assumed,,,情境設定：取代慢（Adobe 以自有 Firefly 與合作模型吸收需求）,,情境 A：每年被生成式工具取代的席位占比,,
+repl_B,0.03,%,Assumed,,,情境設定：中度；公司對 AI 威脅不揭露席位流失（未找到）；風險因素稱「AI solutions may continue to modify workforce needs」,,情境 B：每年被生成式工具取代的席位占比,,
+repl_C,0.06,%,Assumed,,,情境設定：取代快（第三方生成模型與 Canva、Figma 類工具奪席）,,情境 C：每年被生成式工具取代的席位占比,,
+sem_arr,480,US$M,Interested-party,400,520,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000109/adbeex991q226.htm（8-K 附件 99.1，Q2 FY2026 新聞稿，2026-06-11）：Total ARR 27.10B「包含約 4.8 億美元 Semrush」,,Semrush ARR（2026-05-29 季末 Total ARR 含約 480）,,source
+sem_mo,7.0,月,Derived,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 3（交割日 2026-04-28）；FY2026 結束日,,Semrush 計入 FY2026 的月數（2026-04-28 至 2026-11-27）,,source
+ai_arr_26,800,US$M,Assumed,700,900,Q2 超過 500、Q3 超過 650（公司法說，Interested-party）；Q3 年增逾 150%,,AI-first ARR：FY2026 年底,,
+ai_rev_26,540,US$M,Assumed,450,620,Q3 FY2025「已超過 250 年底目標」（公司）、Q2 FY2026 超過 500、Q3 超過 650；季營收≈季平均 ARR÷4,,AI-first 營收：FY2026（含於訂閱營收；四個季末 ARR 的區間平均）,,
+ai_sh_c,0.75,%,Assumed,0.6,0.9,Firefly 應用、點數包與 GenStudio 屬 CMP；Acrobat AI Assistant 屬 BP&C；占比未揭露（未找到）,,AI-first 營收中屬 CMP 客群的占比（其餘屬 BP&C）,,
+g_ai27_A,0.8,%,Assumed,,,情境設定：Q3 年增逾 150%、Q2→Q3 季增約 30%；樂觀＝高成長延續,,情境 A：AI-first ARR 年增 FY2027,,
+g_ai27_B,0.6,%,Assumed,,,情境設定：成長自 150% 逐年減速,,情境 B：AI-first ARR 年增 FY2027,,
+g_ai27_C,0.3,%,Assumed,,,情境設定：免費增值與第三方模型壓縮定價,,情境 C：AI-first ARR 年增 FY2027,,
+g_ai32_A,0.25,%,Assumed,,,線性收斂假設，無直接證據,,情境 A：AI-first ARR 年增 FY2032,,
+g_ai32_B,0.15,%,Assumed,,,同上,,情境 B：AI-first ARR 年增 FY2032,,
+g_ai32_C,0.05,%,Assumed,,,同上,,情境 C：AI-first ARR 年增 FY2032,,
+price_0,0.0725,US$,Assumed,0.04,0.15,"https://www.adobe.com/products/firefly/plans.html（Firefly 方案頁；個人方案 Standard 9.99 美元／月、2,000 點，圖像最多 400 張、5 秒影片最多 20 支）；Standard 2,000 點＝9.99 美元：圖像 5 點（約 0.025 美元）、5 秒影片 100 點（約 0.50 美元）；以 90% 圖像／10% 影片加權 ≈ 0.0725",,每生成請求單價（FY2026；US$；圖像與短影片的加權）,,source
+dp_A,0.0,%,Assumed,,,情境設定：價格持平,,情境 A：每請求單價年變動,,
+dp_B,-0.05,%,Assumed,,,情境設定：年降 5%,,情境 B：每請求單價年變動,,
+dp_C,-0.1,%,Assumed,,,情境設定：年降 10%（模型成本下降、競品壓價）,,情境 C：每請求單價年變動,,
+ctx_m,1.0,x,Assumed,0.5,4.0,媒體生成成本與文字 token 無對應（無公開換算）；基準取 1；Adobe 稱 Q3 訂閱成本年增 24%（託管與資料中心貢獻 22 個百分點，含 AI 推論）,,每生成請求相對 0.1 小時文字任務的 token 當量倍數,,
+mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；Adobe 稱混用自有 Firefly 與合作模型，比例不揭露,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+route,0,0／1,Assumed,0,1,工作單 G2.2：模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
+tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
+link_pass,0,0／1,Assumed,,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到請求售價（0＝否；1＝是）,,
+pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
+emb_pct,0.015,%,Assumed,0.0075,0.03,10-Q：訂閱營業成本含「AI inferencing costs」；Q3 訂閱成本年增 24%、託管與資料中心貢獻 22 個百分點（Derived：約 +112 百萬／季）；YTD 年增 17%、託管貢獻 17 個百分點；GAAP 毛利率 Q3 88.7% 對 89.3%,,內嵌 AI 推論成本占營收（FY2026；含於點數方案與 Creative Cloud 內、無單獨計價的使用）,,
+emb_g,0.4,%,Assumed,0.2,0.8,生成點數消耗 Q1 季增逾 45%（公司法說，Interested-party）；Firefly 點數包與應用 ARR Q3 季增 40%,,內嵌 AI 使用量年增,,
+cogs_adj_sh,=(h_sbccogs_9m26+h_amcogs_9m26)/(h_ngoi_9m26-h_oi_9m26),%,Derived,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 9（成本內 SBC 101）；非 GAAP 調節表攤銷 143 減營業費用攤銷 112,,GAAP 營業成本中屬非 GAAP 調節項（SBC、攤銷）的比例＝（成本內 SBC＋攤銷）÷（非 GAAP 調節總額）,,source
+ng_cogs,=h_ngcogs_ltm/h_rev_ltm,%,Derived,,=h_ngcogs_ltm/h_rev_ltm+0.01,近四季（Hist 頁；非 GAAP 成本＝GAAP 成本 − 調節項內含於成本的部分，推估）,,非 GAAP 營業成本率（含內嵌 AI 推論）,,
+ng_opex,=h_ngopx_ltm/h_rev_ltm,%,Derived,,,近四季（Hist 頁）,,非 GAAP 營業費用率（只用於 Q4 FY2026 單季；FY2027 起改依增量利益率 inc_m）,,
+inc_m,=(h_ngoi_9m26-h_ngoi_9m25)/(h_rev_9m26-h_rev_9m25),%,Derived,0.26,0.4535,"9M26 對 9M25 斜率：非 GAAP 營業利益 8,954 對 8,162、營收 19,776 對 17,575（Hist 頁）；其他斜率：FY2024→FY2025 42.7%、FY2023→FY2025 47.4%、Q3 年增 26%（Derived）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2027 起,,
+sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 FY2026 單季；FY2027 起改依增量 sbc_inc）,,
+sbc_inc,=(h_sbc_9m26-h_sbc_9m25)/(h_rev_9m26-h_rev_9m25),%,Derived,0.048,0.0797,"9M26 對 9M25：SBC 1,582 對 1,453（Hist 頁）；FY2024→FY2025 斜率 4.8%（低案）；高案＝全期持平於近四季占比 8.0%",,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2027 起,,
+adj_pct,=(h_ngoi_ltm-h_oi_ltm-h_sbc_ltm-h_oneoff_ltm)/h_rev_ltm,%,Derived,0.005,0.02,近四季：非 GAAP 營業利益 − GAAP 營業利益 − SBC（現金流量表）− 一次性項目 188（商譽減損 70、或有損失 92、併購費 26；Hist 頁）,,非 GAAP 調節其他項（收購攤銷、遞延薪酬差、收購相關費用）占營收（不含一次性減損與或有損失）,,
+restr_q4,0.0,US$M,Assumed,,,10-Q 與 8-K 未見 Q4 重組公告（未找到）；Topaz Labs 併購（約 3.4 億美元現金，預計 Q4 交割）不入模型,,Q4 FY2026 一次性項目（重組、減損、或有損失）,,
+da_pct,=h_da_ltm/h_rev_ltm,%,Derived,0.02,0.04,近四季（Hist 頁；含收購無形資產攤銷與應計利息）,,折舊與攤銷占營收,,
+cx_pct,=h_ppe_ltm/h_rev_ltm,%,Derived,0.005,0.019,近四季（Hist 頁）；高案＝FY2023 比率 1.9%,,資本支出占營收（購置不動產與設備；資本化軟體未單獨揭露）,,
+nwc_k,"=AVERAGE((h_ddr_24+h_ddr_25)/(h_rev_25-h_rev_23),h_ddr_9m26/(h_rev_9m26-h_rev_9m25))",x,Derived,0.032,0.248,"FY2024–FY2025 遞延營收變動 1,080 ÷ 營收增量 4,360＝24.8%；9M26 71 ÷ 2,201＝3.2%；基準為兩者平均",,營運資金流入 ÷ 營收增量（以遞延營收變動為代理）,,
+int_y,=h_othinc_ltm/cash_0,%,Derived,0.02,0.045,"近四季其他收入 Q4'25 57＋9M26 157 ÷ 現金與短期投資 5,639",,現金與投資收益率（其他收入淨額 ÷ 現金與短期投資）,,
+bb_pct,0.95,%,Assumed,0.8,1.1,"FY2025 回購 11,281 對 FCF 9,852（114%）；9M26 6,820 對 7,466（91%）",,回購占自由現金流比例（FY2027 起）,,
+g_rev_q4,6825.0,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：6,800–6,850",,指引 Q4 FY2026 營收（中點）,,source
+g_ngopm_q4,0.44,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：約 44.0%,,指引 Q4 FY2026 非 GAAP 營業利益率,,source
+g_rev26,26601.0,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：26,576–26,626",,指引 FY2026 營收（中點）,,source
+g_ngopm26,0.45,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：約 45.0%,,指引 FY2026 非 GAAP 營業利益率,,source
+g_eps26,24.475,US$,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：24.45–24.50,,指引 FY2026 非 GAAP EPS（中點）,,source
+g_arr26,0.102,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm（8-K 附件 99.1，Q3 FY2026 新聞稿，2026-09-10）：10.2%（Q3 實績 11.2%，含 Semrush）,,指引 FY2026 Total Adobe ARR 年增（年底）,,source
+c_rev26,26610.0,US$M,Interested-party,,,https://stockanalysis.com/stocks/adbe/forecast/（S&P Global；頁面 2026-10-13，Q3 後）：26.61B,,賣方共識 FY2026 營收,,
+c_rev27,29040.0,US$M,Interested-party,,,同上：摘要框 29.04B（明細表鎖住）,,賣方共識 FY2027 營收,,
+c_eps27,27.51,US$,Interested-party,,,同上：摘要框 27.51（247wallst 2026-09-30 載 27.62）,,賣方共識 FY2027 非 GAAP EPS,,
+c_tp,272.31,US$,Interested-party,,,https://stockanalysis.com/stocks/adbe/forecast/（S&P Global，2026-10-13）,,賣方平均目標價（39 位；低 195、高 373；中位 260.50）,,

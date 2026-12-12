@@ -94,9 +94,11 @@ IN["A2"] = f"事實總帳 data/facts_capcom.csv；Tokenomics {TKV} 快照 data/t
 hdr(IN, 3, ["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列）"])
 ROWS = []; INR = {}
 def sec(t): ROWS.append(("sec", t))
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def inp(key, item, unit, lo, base, hi, tag, src, note="", inc=""):
     if tag == "Interested-party" and not inc: inc = IV
-    ROWS.append((key, item, unit, lo, base, hi, tag, src, note, inc))
+    ROWS.append(_tdb.own_row((key, item, unit, lo, base, hi, tag, src, note, inc), __file__, has_src2=False))
 D = datetime.date
 sec("A. 日期、現價、股數與資產負債")
 inp("data_date", "資料截止日", "日期", None, D(2026, 12, 3), None, "Derived", "本代理讀取日（財報實績仍為 2026-09-30；市場輸入 2026-12-02）")

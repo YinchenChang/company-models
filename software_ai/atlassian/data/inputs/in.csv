@@ -1,0 +1,35 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,251.852974,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 封面（2026-10-30：Class A 157,719,357；Class B 94,133,617 股）",,流通股數（Class A 157.719357＋Class B 94.133617，10-Q 封面 2026-10-30；含 RSA）,,source
+rsu_dil,23.194502,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 附註：未歸屬 RSU 期末 23,194,502 股（期初 22,306,885＋授予 4,099,212－歸屬 2,095,225－沒收／取消 1,116,370）",,未歸屬 RSU（2026-09-30；全為時間型，未見 PSU）,,source
+forfeit,0.0,%,Assumed,,0.166,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 附註：本季沒收 1,116,370 股，約占（期初未歸屬 22.31＋本季授予 4.10）的 4.2%；FY2026 沒收 6,075,673 股占（期初 16.58＋授予 20.01）的 16.6%（Derived；含第 3 季約 10% 人力縮編）",,RSU 預期沒收率,,source
+opt_n,0.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm（10-K FY2026，截至 2026-06-30） 附註 16：只列 RSU 與 RSA，未見選擇權（摘要）,,選擇權流通數（2026-06-30）,,source
+opt_k,0.0,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm（10-K FY2026，截至 2026-06-30） 同上,,選擇權加權平均履約價,,source
+opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,,庫藏股法（opt_n、opt_k、現價）,,選擇權庫藏股法淨增股數,,
+sh_wd,256.85,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000049/ex991q1fy27.htm（8-K 附件 FY2027 第 1 季新聞稿，2026-11-05） 損益表與 non-GAAP 調節表（稀釋股數 256,850 千股）",,對照：最近一期稀釋加權股數（FY2027 第 1 季；GAAP 與 non-GAAP 皆 256.850，因第 1 季 GAAP 淨利為正）,,source
+sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：兩條股數規則並存，差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU 全額＋選擇權；1＝最近一期稀釋加權股數 sh_wd；只用於敏感度）,,
+cash_0,1120.504,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 資產負債表（現金 1,120,504 千美元；無有價證券列）",,現金與約當現金（2026-09-30；無有價證券）,,source
+strat_inv,192.702,US$M,Verified,96.351,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 資產負債表 Strategic investments 192,702",,策略性投資帳面值（2026-09-30；非營業資產）,,source
+debt_0,1000.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000054/team-20260930.htm（10-Q FY2027 第 1 季，截至 2026-09-30） 附註：5.250% 2029 年債 500,000＋5.500% 2034 年債 500,000（千美元）；長期債務帳面 990,045；7.5 億美元循環信貸（至 2029-08）未動用",,債務本金（優先債券；2026-09-30）,,source
+lease_op,0.0,US$M,Verified,,243.35,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm（10-K FY2026，截至 2026-06-30） 附註 10：營業租賃負債合計 243,350",,營業租賃負債（2026-06-30，10-K 值，10-Q 日未核；不計入基準債務，只放 Sens 一案）,,source
+kd_pre,0.05375,%,Derived,0.0525,0.065,https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm（10-K FY2026，截至 2026-06-30） 附註 11：5.250%×500＋5.500%×500＝5.375%,,稅前債務成本（兩檔債券票面加權）,,source
+sh_eps0,256.85,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1650372/000165037226000049/ex991q1fy27.htm（8-K 附件 FY2027 第 1 季新聞稿，2026-11-05）：Q1 FY2027 稀釋加權 256,850 千股",,EPS 用稀釋加權股數（FY2027 第 1 季；GAAP 稀釋）,,source
+beta_sa,1.21,x,Analogy,,,https://stockanalysis.com/stocks/team/statistics/（頁面標示 2026-12-06 更新）,,原始 β：StockAnalysis（5 年）,,source
+beta_yh,1.23,x,Analogy,,,https://finance.yahoo.com/quote/TEAM/key-statistics/（頁面為 2026-10-23 收盤快取）,,原始 β：Yahoo Finance（5 年月報酬）,,source
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.9,1.5,兩來源 Blume 調整後平均；低／高＝基準 1.14 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.1.4 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+tax,0.24,%,Assumed,0.17,0.25,https://www.sec.gov/Archives/edgar/data/1650372/000165037226000031/ex991q4fy26.htm（8-K 附件 FY2026 第 4 季新聞稿，2026-08-06）：公司 non-GAAP 稅率 FY2026 24%、FY2025 26%（Interested-party）；GAAP 有效稅率無意義（FY2026 稅前 22.1、稅 75.9；美國遞延稅資產備抵 3.4 十億美元）,,稅率（NOPAT 與損益；虧損年度不認列稅盾）,,source
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.1.4 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ev_floor,1,0／1,Assumed,0,,G9-1（工作單 G13b 保留）：預設、可撤回,,"DCF 情境企業價值下限（1＝以 MAX(0, EV) 計入加權用每股價值；0＝撤回）",,

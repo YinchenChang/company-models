@@ -1,0 +1,62 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+rsu_fo,0.0,%,Assumed,,0.1,未找到：10-Q 未載沒收率；Sens 高＝10%,,RSU 預期沒收率（10-Q 未揭露；未找到）,,
+dil_inc,1,x,Assumed,0,,DCF 規格第 3 節（基準 1）,,評價股數計入 RSU 與選擇權（1＝是；0＝只用流通股）,,
+conv_if,0,x,Assumed,,1,"票據本金 1,000、轉換價約 217.60（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026070292/ddog-20260930.htm（10-Q 2026Q3）；https://investors.datadoghq.com/static-files/0a0cecbd-9dfe-43c8-9174-1bcffad62c20（10-K FY2025，股數日 2026-02-05）（Note 8，第 78–80 頁）（擷取 2026-11-16；事實 conv.px））；現價與基準每股價值皆低於轉換價 → 視為債務",,2029 票據視為股份（1＝以 if-converted 計入股數並移除債務；0＝視為債務）,,source
+conv_sh,=h_debt/217.6,百萬股,Derived,,,4.5955 股／千美元（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026070292/ddog-20260930.htm（10-Q 2026Q3）；https://investors.datadoghq.com/static-files/0a0cecbd-9dfe-43c8-9174-1bcffad62c20（10-K FY2025，股數日 2026-02-05）（Note 8，第 78–80 頁）（擷取 2026-11-16；事實 conv.px））,,"票據轉換股數（百萬股）＝1,000 ÷ 217.60",,source
+cash_0,=h_cash+h_mkt,US$M,Derived,,,https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 bs.cash.20260930）；https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 bs.mkt.20260930）,,現金＋有價證券（2026-09-30）,,source
+debt_0,=h_debt,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001561550/000162828026070292/ddog-20260930.htm（10-Q 2026Q3）（債務附註）（擷取 2026-11-16；事實 debt.face.20260930）,,債務本金（2029 年到期 0.00% 可轉換票據）,,source
+fin_lease,0.0,US$M,Assumed,,,未找到：資產負債表只列營業租賃負債（流動 46.177、非流動 274.462；不計入，因營業租賃費用已在營業利益）,,融資租賃負債（10-Q 未見融資租賃；未找到）,,
+nci,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 bs.cash.20260930）,,非控制權益帳面值（10-Q 資產負債表權益只列股東權益，無非控制權益；子公司均為全資）,,source
+q4_g,0.01,%,Assumed,-0.01,0.03,指引中點隱含 −0.2%（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 guid.g_q4lo））；近三季實績皆超出指引上緣 3.8%–4.7%（Recon）,,Q4 26E 營收季增率（相對 3Q26）,,source
+ai_26,45,US$M,Assumed,20,90,未找到：公司不揭露 AI 產品營收；約三分之一客戶使用 AI 產品（https://www.thestack.technology/customers-snapped-up-datadogs-ai-products-in-q3-but-budgets-are-getting-tighter/（The Stack，2026-11-04）（擷取 2026-11-16；事實 ai.pen.3q26））,,AI 產品 credits 營收 FY2026E（Bits AI 等；公司未揭露）,,source
+sa_26,0.15,%,Assumed,0.12,0.18,公司最後揭露 2025Q3 12%（https://sec-api.io/insights/datadog-ddog-q3-2026-earnings-largest-customer-cuts-usage-as-rpo-reaches-3-85bn-sec-filing-analysis（sec-api.io 整理 2026-11-04；非原文，引述歷次法說口頭與 10-Q）（擷取 2026-11-16；事實 ai.sh.3q25））；2026Q3 由非 AI 成長 28% 反推約 16.7%（Recon 第 3 節，Derived）,,AI 原生客戶占 FY2026E 平台營收比（扣除 AI credits）,,source
+vn_27_A,0.27,%,Assumed,,,2026Q3 非 AI 客戶營收成長 high 20s、連續五季加速（https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 ai.nonai.3q26））,,非 AI 客戶用量成長 FY2027（情境 A）,,source
+vn_27_B,0.24,%,Assumed,,,同上；共識 FY2027 總成長 23%（https://tikr.com/blog/datadog-sinks-13-as-flat-q4-revenue-outlook-overshadows-earnings-beat（擷取 2026-11-16；事實 cons.rev27g））,,非 AI 客戶用量成長 FY2027（情境 B）,,source
+vn_27_C,0.18,%,Assumed,,,同上,,非 AI 客戶用量成長 FY2027（情境 C）,,
+vn_32,0.09,%,Assumed,0.06,0.12,判斷：大型 SaaS 十年期收斂,,非 AI 客戶用量成長 FY2032（線性收斂目標）,,
+pn_g,-0.02,%,Assumed,-0.04,0.0,公司稱預期類似折扣結構（https://www.fool.com/earnings/call-transcripts/2026/02/10/datadog-ddog-q4-2025-earnings-transcript/（2025Q4 法說逐字稿，2026-02-10）（擷取 2026-11-16；事實 ai.exlargest.fy26））；金額未揭露,,非 AI 客戶單價年變動（量大折扣、承諾用量折價）,,source
+va_27_A,0.45,%,Assumed,,,代理工作負載：MCP 工具呼叫年增 50 倍、代理可觀測 span 年增 9 倍（https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 ai.cust.20260930））,,AI 原生客戶用量成長 FY2027（情境 A）,,source
+va_27_B,0.3,%,Assumed,,,AI 客戶成長「明顯快於其他業務」；2026Q3 貢獻成長高個位數百分點（10-Q）,,AI 原生客戶用量成長 FY2027（情境 B）,,
+va_27_C,0.05,%,Assumed,,,最大客戶 2026Q3 用量下降，Q4 指引以合約最低承諾計（https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 ai.largest.minq4））,,AI 原生客戶用量成長 FY2027（情境 C）,,source
+va_32,0.1,%,Assumed,0.06,0.14,判斷,,AI 原生客戶用量成長 FY2032（線性收斂目標）,,
+pa_A,-0.05,%,Assumed,,,多家大型 AI 原生客戶以較低單價提前續約（https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 ai.cust.20260930）；Q3 法說：early renewals at better pricing）,,AI 原生客戶單價 FY2027 變動（情境 A）,,source
+pa_B,-0.1,%,Assumed,,,同上；幅度公司未揭露,,AI 原生客戶單價 FY2027 變動（情境 B）,,
+pa_C,-0.15,%,Assumed,,,同上,,AI 原生客戶單價 FY2027 變動（情境 C）,,
+lc_cut,0.0,%,Assumed,,0.5,最大客戶 2026Q3 已降用量、占比未揭露（https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 ai.largest.minq4））,,事件型尾端：最大客戶與同群體 FY2027 用量再下降比例（基準 0）,,source
+ai_27_A,180,US$M,Assumed,,,未找到：公司不揭露,,AI 產品 credits 營收 FY2027（情境 A）,,
+ai_27_B,110,US$M,Assumed,,,同上,,AI 產品 credits 營收 FY2027（情境 B）,,
+ai_27_C,60,US$M,Assumed,,,同上,,AI 產品 credits 營收 FY2027（情境 C）,,
+gai28,0.6,%,Assumed,0.4,0.8,判斷,,AI 產品 credits 營收 FY2028 年增,,
+gai_step,0.1,%,Assumed,,,判斷,,AI 產品 credits 年增每年下降（百分點）,,
+gai_floor,0.2,%,Assumed,0.1,0.3,判斷,,AI 產品 credits 年增下限,,
+cost_sh,1.0,%,Interested-party,0.6,1.2,Q3 法說：「we stay fairly close to inference costs there」；「pass on the savings as the models become more efficient to our customers」（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）；https://www.thestack.technology/customers-snapped-up-datadogs-ai-products-in-q3-but-budgets-are-getting-tighter/（The Stack，2026-11-04）（擷取 2026-11-16；事實 ai.pen.3q26））,,每任務推論成本 ÷ 每任務 credit 收入（公司：credits 定價貼近推論成本）,,source
+tk_tokens,=cost_sh*cr_task*cr_px/tk_px0,百萬 token,Derived,,,公司揭露（credits 價格、耗用、成本貼近定價）× Tokenomics 價格；對照：IF_TaskTokMult 8 小時任務 ≈1.49 百萬 token（Recon 第 6 節）,,每任務 token（百萬）＝成本占比 × 每任務 credit 收入 ÷ 校準價格（由揭露推得，非聊天基數 × IF_TaskTokMult）,,
+route_sh,0.0,%,Assumed,,0.5,公司自家 Scout 推理模型已用於 Bits Investigations（Q3 法說），占比未揭露,,路由到便宜模型的任務占比（模型組合）,,
+tp_dec,-0.25,%,Assumed,-0.5,0.0,待 AI供應鏈 登錄：Tokenomics 快照只有 2026 單點價格,,token 價格年變動（市場價；待 AI供應鏈 登錄價格路徑）,,
+pt_k,0.5,%,Assumed,,1.0,法說：把模型效率的節省轉給客戶,,token 價格變動轉嫁到 credit 價格的比例（聯動）,,
+uc_g,0.0,%,Assumed,0.0,-0.02,基準無證據→持平；高＝每年 −2%,,單位成本年變動（工程效率；基準持平）,,
+opx_st,0.0,%,Assumed,,-0.01,歷史檢視（G3 第 1 條）：三項合計占營收 FY2024 56.9%、FY2025 58.6%、近四季 56.2%，無一致下降趨勢（研發上升、銷售與行銷下降）→基準持平；高＝每年 −1.0 百分點,,non-GAAP 營業費用率每年變動（三項合計）,,
+opx_floor,0.45,%,Assumed,0.4,0.5,判斷：僅在 opx_st 為負的 Sens 案例生效；基準持平不觸發,,non-GAAP 營業費用率（三項合計）下限,,
+sbc_floor,0.12,%,Assumed,0.08,0.16,判斷：延伸斜率的下限，避免無限下降,,股票薪酬占營收下限（成熟大型軟體公司區間下緣）,,
+y_cash,0.043,%,Derived,0.03,0.05,"9M26 利息收入及其他 157.363 年化 ÷ 平均現金約 4,854（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 is.intinc.9m26））",,現金收益率（期初現金＋有價證券）,,source
+tax_q4,0.1,%,Assumed,,,9M26 有效稅率 8.4%（19.794 ÷ 235.242）,,GAAP 所得稅率 Q4 26E,,
+tax_27,0.15,%,Assumed,0.1,0.21,FY2025 15.2%、FY2024 9.9%；美國遞延所得稅資產全額備抵（https://investors.datadoghq.com/static-files/0a0cecbd-9dfe-43c8-9174-1bcffad62c20（10-K FY2025，股數日 2026-02-05）（第 66 頁）（擷取 2026-11-16；事實 tax.paid.fy2025））,,GAAP 所得稅率 FY2027,,source
+tax_lr,0.21,%,Assumed,0.18,0.25,公司 non-GAAP 長期稅率 21%（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 fx.taxrate.ng））,,GAAP 所得稅率長期（FY2030 起；自 FY2027 線性）,,source
+tax_ng,0.21,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 fx.taxrate.ng）,,non-GAAP 稅率,,source
+dil,0.025,%,Assumed,0.015,0.035,基本加權股數 9M26 較 9M25 +2.9%、2025 年較 2024 年 +3.3%（事實 is.bsh.*）,,稀釋股數年增（股票薪酬；無回購）,,
+da_r,0.017,%,Derived,0.015,0.02,"9M26 58.202 ÷ 3,324.970＝1.75%（https://www.sec.gov/Archives/edgar/data/0001561550/000162828026069792/ex-991x20260930x8k.htm（8-K 附件 99.1，2026Q3 財報新聞稿，2026-11-04；財務報表表格）（擷取 2026-11-16；事實 is.da.9m26））",,折舊攤銷占營收,,source
+cx_r,0.035,%,Interested-party,0.03,0.04,https://www.thestack.technology/customers-snapped-up-datadogs-ai-products-in-q3-but-budgets-are-getting-tighter/（The Stack，2026-11-04）；https://singjupost.com/transcript-of-datadog-ddog-q3-2026-earnings-call/（2026Q3 法說逐字稿，2026-11-04；第二來源）（擷取 2026-11-16；事實 guid.cx）,,資本支出＋資本化軟體占營收,,source
+wc_k,-0.103,%,Derived,-0.15,0.0,Hist 頁「營運資金與其他變動」÷ 營收增量，三期平均；遞延收入增加為現金流入（G3 第 2 條）,,營運資金增加 ÷ 營收增量（負＝流入；歷史：FY2024 −11.1%、FY2025 −18.3%、9M26 −1.5%，三期平均）,,
+blume_a,0.67,x,Assumed,,,DCF 規格第 2 節（0.67×原始＋0.33×1）,,Blume 調整權重,,
+beta,"=blume_a*MEDIAN(beta_si,beta_yh)+(1-blume_a)",x,Derived,1.2,1.6,DCF 規格第 2 節,,β（兩來源 Blume 調整後中位數）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 規格第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+kd_sp,0.015,%,Assumed,,,票面 0%，採 rf＋利差作經濟成本（DCF 規格第 2 節）,,稅前債務利差（相對 rf）,,
+g_tv,0.03,%,Assumed,0.02,0.04,DCF 規格第 3 節預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0.0,%,Assumed,,0.05,DCF 規格第 3 節預設 RONIC＝WACC,,RONIC − WACC（基準 0＝新投資價值中性）,,
+sbc_add,0,x,Assumed,,1,DCF 規格第 1 節預設不加回,,DCF 加回股票薪酬（稅後；0＝不加回，預設）,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設各半,,DCF 權重（Comparable＝1−本值）,,
+ps_db,0,0/1,Assumed,,1,G7：主腿預設用現價日同業 P/S,,同業 P/S 取值開關（0＝2026-12-04 現價中位；1＝資料庫最近一季中位，G7 第 2 條對照）,,
+tp_wA,0.25,%,Assumed,,,原則第 4 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,

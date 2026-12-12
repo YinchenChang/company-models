@@ -1,0 +1,68 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式,,"目標時點＝EDATE(股價基準日, 12)",,
+psu_in,0,比例,Assumed,0,1,DCF 標準規格第 3 節（績效型獎酬只作敏感度）,,PSA 計入比例,,
+cash_0,=h_cash_26+h_sti_26,US$M,Derived,,,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；資產負債表 928.4＋2,545.8",,現金與短期投資（2026-07-31；無長期投資科目）,,source
+conv,1725.0,US$M,Verified,,,ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；Note 10,,2028 可轉換票據本金（視為債務；轉換價 439.52 高於現價，價外，不計股數）,,source
+sh_q4,166.503,百萬股,Interested-party,,,ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；調節表 non-GAAP 稀釋股數（含可轉債 if-converted 3.925）,,FY2026 Q4 Non-GAAP 稀釋加權股數（期末水準）,,source
+beta,"=MEDIAN(0.67*0.84+0.33,0.67*0.94+0.33)",x,Derived,=0.67*0.84+0.33,=0.67*0.94+0.33,StockAnalysis.com ZS 統計頁（2026-11-13 收盤；頁面 2026-11-14 更新）https://stockanalysis.com/stocks/zs/statistics/原始 0.84；Yahoo Finance https://finance.yahoo.com/quote/ZS/key-statistics/（頁面未標日期）原始 0.94,,β（Blume 調整後兩來源中位數）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節（預設 5%，區間 4–6%）,,股權風險溢酬,,
+kd,=rf+0.007,%,Derived,,,同樣板 In 頁 kd（rf＋0.70%）,,稅前債務成本＝rf＋利差,,
+g,0.03,%,Assumed,0.02,0.04,DCF 標準規格第 3 節（預設 3%，區間 2–4%）,,永續成長率,,
+wacc_adj,0,%,Assumed,-0.01,0.01,DCF 標準規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用）,,
+ronic_x,0,%,Assumed,,0.05,DCF 標準規格第 3 節：RONIC 預設＝WACC,,RONIC 高於 WACC 的幅度,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節,,終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9 第 1 條（企業價值為負的情境不以負值拉低加權）；比照 software_ai/crowdstrike/ 的 ev_floor；第二批獨立核對必修（2026-11-29）,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+P_mod,4,個,Assumed,2,7,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每受保護單位模組數,,source
+P_px,20,US$/年,Assumed,8,40,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每模組每受保護單位年價,,source
+P_rho,0.1,x,Assumed,0.02,0.3,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,代理（非人類流量）單價 ÷ AI 前單位單價,,source
+P_n26,0.05,個,Assumed,0.02,0.15,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）；佐證方向（非量值）：非席位計量產品占新增與加購 ACV 約 30%、ARR 年增逾 100%（法說會，Interested-party）,,受保護代理單位數（每 1 個 AI 前單位）FY2026,,source
+P_m26,0.02,%,Assumed,0.0,0.05,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）；佐證方向：Z-Flex 用戶 ARR 平均增加近 30%（法說會，Interested-party）,,模組加購（占 AI 前單位營收）FY2026,,source
+P_e26,0.01,%,Assumed,0.0,0.03,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,AI 原生競爭造成的價格侵蝕 FY2026,,source
+P_k26,4,次/年,Assumed,1,10,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,AI 資安分析次數（每單位每年）FY2026,,source
+P_tier,2,序號,Assumed,1,3,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）,,source
+g_px,-0.25,%/年,Assumed,-0.5,0.0,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,模型 API 市場單價年變化｜待 AI供應鏈 登錄,,source
+g_tok,0.2,%/年,Assumed,0.0,0.5,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每任務 token 數年變化,,source
+ovh,3.0,x,Analogy,1.0,8.0,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,實際工作負載 token ÷ Tokenomics 參考工作負載,,source
+gu_27,0.17,%,Assumed,0.13,0.21,"類比：ARR 年增 FY2025 22%（Interested-party）→ FY2026 不含 Red Canary 20.4%（Derived：3,630÷3,015−1）；減速約 1.6pt／年，延伸一步；ARR 同時含每單位營收變化，故單位增幅略低於 ARR 增幅",,受保護單位數年增 FY2027,,
+gu_32,0.08,%,Assumed,0.05,0.11,同上（無證據支持 FY2032 水準，區間 5–11%）,,受保護單位數年增 FY2032,,
+k_conv,0.981,x,Derived,0.95,1.0,"FY2025：2,673.1÷((2,471＋3,015)÷2)＝0.974（FY2024 ARR 為 Derived）；FY2026：3,352.5÷((3,015＋3,771)÷2)＝0.988；基準取兩年平均",,"營收轉換率（營收 ÷ 年初年末 ARR 平均 × 1,000）",,
+tail_dist,0.0,%,Assumed,0.0,0.1,ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；Item 1A：前五大通路夥伴及其關係企業占 FY2026 營收 31%（FY2025 28%）,,通路集中事件（FY2028 一次性損失受保護單位比例）,,source
+nm_0,=h_ngebit_26/h_rev_26,%,Interested-party,0.2,0.25,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；調節表（767.1÷3,352.5）",,Non-GAAP 營業利益率（扣 AI 增量後的核心率）,,source
+nm_up,0.0125,pt/年,Derived,0,0.02,FY2024 20.4% → FY2025 21.7%（+1.3pt）→ FY2026 22.9%（+1.2pt）：取最近兩年斜率 1.25pt；FY2023→FY2024 +5.5pt 不採（早期規模效應）；高案 2pt,,Non-GAAP 營業利益率每年改善,,
+sbc_dn,0.004,pt/年,Assumed,0,0.01,歷史：FY2022–FY2024 每年降約 7pt（早期），FY2024–FY2026 近乎持平（現金流量表口徑 24.3% → 24.5%）；最近三年沒有可觀察的規模經濟，故基準取低值 0.4pt（Assumed），低案＝全期持平,,SBC 占營收每年下降,,
+sbc_reg,0,0／1,Assumed,,1,第二批獨立核對建議項（2026-11-29）；回歸＝Hist 頁 SBC 對營收的 INTERCEPT／SLOPE（FY2022–FY2026 五點）,,股票薪酬終端年常態化（1＝SBC 依 FY2022–FY2026 五年「固定＋變動」回歸；0＝基準：占營收比逐年下降 sbc_dn）,,
+ext_on,1,0／1,Assumed,0,,G13b（專案負責人 2026-12-02 決定：G13 複製到無延伸期的模型，採加 5 年延伸期）,,是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值直接接 FY2032 年底，即 v0.1 口徑）,,
+sbc_term,0.115,%,Analogy,0.08,0.15,G13／G13b（專案負責人 2026-12-02）：區間 8%–15% 由專案負責人指定。類比依據只有 2 家（本 repo 模型 Hist 頁，現金流量表口徑、不含雇主薪資稅，與本項同口徑；G14 口徑統一：上一版 v0.2 本項文字寫含雇主薪資稅、延伸期起點卻是調節表含稅占比 22.7%，約 0.6 個百分點的口徑差被當成占比下降，本版更正）：Adobe FY2023–FY2025 為 8.9%、8.5%、8.2%，近四季 8.0%；HubSpot FY2023–FY2025 為 19.9%、19.2%、16.9%，近四季 14.0%（三年降約 6 個百分點，支持「占比隨成熟下降」，但 FY2025 仍高於區間上緣 15%）。基準取區間中點 11.5%（區間類比，不是點估計；低／高＝8%／15% 見 Sens）,,延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收,,source
+sbc_conv,1,0／1,Assumed,0,,G13（專案負責人 2026-12-02）：預設收斂、可撤回,,延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，只加延伸期）,,
+sbc_cash,0,比例,Assumed,0,0.5,G13 獨立核對補充（2026-12-02）：基準 0 沒有證據；高值 0.5 只作敏感度,,延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，利益率不變）,,
+ext_cx,1,0／1,Assumed,0,,"G13b 定稿（2026-12-02，工作單 1.2 第 5 點；工程決定）：延伸期第 k 年資本支出占營收＝c32＋ext_cx×(c37−c32)×k÷5（可升可降）；c37＝折舊占營收＋FY2037 營運資金淨流入占營收＋(g÷RONIC)×MAX(0, FY2037 NOPAT)÷FY2037 營收（PL 頁 c37 列），使 FY2037 FCFF＝NOPAT×(1−g÷RONIC)（PL 頁 FY2037 FCFF÷NOPAT 列），與永續價值公式隱含的再投資率一致",,延伸期資本支出占營收是否由 FY2032 比率走向終值隱含再投資水準 c37（1＝走向 c37；0＝維持 FY2032 比率）,,
+rst_27,31.5,US$M,Interested-party,30.0,33.0,ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；期後事項附註：30.0–33.0，多數在 FY2027 上半年,,重組費用 FY2027（2026-09-01 承諾，縮編約 3%）,,source
+acq_27,5,US$M,Assumed,0,20,ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；FY2026 5.0、FY2025 1.3,,併購相關費用 FY2027（不含 CrowdStrike 交易費用）,,source
+acq_28,0,US$M,Assumed,0,10,同上,,併購相關費用 FY2028,,
+ysd,"=h_oth_26/AVERAGE(h_cashinv_25,cash_0)",%,Derived,0.025,0.045,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；(136.1−11.8−8.2)÷平均現金與投資 3,523",,現金與投資淨利息收益率（占期初餘額；利息收入減利息費用與其他）,,source
+tax,0.21,%,Interested-party,0.18,0.25,ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；FY2026 起長期 non-GAAP 稅率 21%（原 23%）,,Non-GAAP 稅率（預測 non-GAAP 淨利用）,,source
+tax_floor,=h_tax_26/h_rev_26,%,Derived,,,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；46.0÷3,352.5",,GAAP 所得稅費用占營收（GAAP 稅前接近零或為負時的下限）,,source
+tax_dcf,0.21,%,Assumed,0.1,0.25,"ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；已付所得稅 54.1（FY2026，約 non-GAAP 稅前 891 的 6%）；聯邦 NOL 1,062.9、備抵評價 1,086.8",,DCF 現金稅率（NOPAT 用；GAAP EBIT 為負時不計稅負益）,,source
+dep_pct,=h_dep_26/h_rev_26,%,Derived,0.035,0.06,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；現金流量表 148.5÷3,352.5（FY2025 3.9%、FY2024 3.1%）",,折舊（不含收購無形資產攤銷）占營收,,source
+cx_pct,"=AVERAGE((h_cx_24+h_csw_24)/h_rev_24,(h_cx_25+h_csw_25)/h_rev_25,(h_cx_26+h_csw_26)/h_rev_26)",%,Derived,0.08,0.105,ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；FY2024 9.0%、FY2025 9.2%、FY2026 10.5%,,資本支出占營收（含資本化內部使用軟體；FY2024–FY2026 平均）,,source
+nwc_r,0.35,比率,Derived,0.2,0.5,殘差：OCF − (淨損＋股票薪酬費用＋折舊攤銷＋債務成本攤銷) ÷ 營收增量：FY2025 0.45、FY2026 0.25（Derived；殘差含遞延合約取得成本攤銷與資本化、租賃等項目，未逐項拆）,,營運資金淨流入 ÷ 營收增量（含遞延收入）,,
+bb,0,US$M,Assumed,0,500,ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；Item 5：第四季無發行人購買,,年度買回（占用現金，不計入 DCF）,,source
+dil,0.026,%,Derived,0.015,0.04,普通股面額帳面 159→163（千美元，FY2025→FY2026，約 +2.5%；含 Red Canary 等限制型股票）,,年度淨發行（股票薪酬與併購股票對價）占股數,,
+cogs_sh,=h_cogs_26/(h_cogs_26+h_opex_26),比例,Derived,,,"ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm；777.6÷(777.6＋2,708.2)",,營業成本占總成本（營業成本＋營業費用）,,source
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節（預設各半）,,目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）,,
+tp_wA,0.25,%,Assumed,,,原則第 8 節（25／50／25）,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+pe_own,=px/cons_eps27,x,Derived,,,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/；FY2027 共識 EPS 4.96,,ZS 資料商前瞻本益比（現價 ÷ FY2027 共識 non-GAAP EPS）,,source
+rel_adj,=rel_med,x,Derived,=rel_lo,=rel_hi,共用庫 software_ai/data/relmult_hist/out/zscaler.json（2026-11-30）的 geo_base；base_source：PS 與 PSG 兩讀數幾何平均（Derived）；同業 PANW、CRWD、FTNT、CHKP、NET、OKTA、S；RelHist 頁逐點,,相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）,,source
+acq_rc,651.4,US$M,Verified,,,ZS 10-K FY2026（accession 0001713683-26-000157）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000157/zs-20260731.htm；企業合併附註,,Red Canary 收購對價（現金；2025-08-01 完成）,,source
+arr_rc,141,US$M,Interested-party,,,ZS 8-K 附件 99.1 FY2026 Q4 財報新聞稿（accession 0001713683-26-000156；約 2026-09-03）https://www.sec.gov/Archives/edgar/data/0001713683/000171368326000156/zs-07312026_991.htm,,Red Canary 的 ARR 貢獻（FY2026 Q4）,,source
+cons_rev27,3940,US$M,Interested-party,,,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/,,共識 FY2027 營收,,source
+cons_eps27,4.96,US$,Interested-party,,,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/,,共識 FY2027 Non-GAAP EPS,,source
+cons_rev28,4600,US$M,Interested-party,,,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/,,共識 FY2028 營收（摘要卡）,,source
+cons_eps28,5.68,US$,Interested-party,,,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/,,共識 FY2028 Non-GAAP EPS（摘要卡）,,source
+cons_tp,256.83,US$,Interested-party,170,340,StockAnalysis.com ZS 預測頁（S&P Global；頁面標 2026-11-26）https://stockanalysis.com/stocks/zs/forecast/（2026-11-26）,,賣方平均目標價（43 家；中位 260、低 170、高 340）,,source
+dl_ratio,1.135,x,Verified,,,ZS 8-K 合併協議摘要（協議日 2026-11-22）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803d8k.htm,,交換比例（每 1 股 ZS 換 CRWD 股數）,,source
+dl_val,260.41,US$,Verified,,,ZS 8-K 附件 99.1 併購聯合新聞稿（2026-11-23）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803dex991.htm,,公告隱含每股價值（2026-11-20 CRWD 收盤）,,source
+dl_unaff,194.34,US$,Derived,,,facts_zscaler.csv：併購隱含價 260.41 ÷ 1.34（溢價約 34%）反推，ZS 8-K 附件 99.1（accession 0001193125-26-471211）,,ZS 未受干擾價格（2026-11-20 收盤；Derived）,,
+dl_fee,1400,US$M,Verified,,,ZS 8-K 合併協議摘要（協議日 2026-11-22）https://www.sec.gov/Archives/edgar/data/0001713683/000119312526471211/d115803d8k.htm,,ZS 付 CRWD 終止費（特定情形）,,source

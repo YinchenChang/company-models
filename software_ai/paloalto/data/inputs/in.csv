@@ -1,0 +1,77 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,公式,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_out,821,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；封面,,流通股數（2026-11-11，10-Q 封面）,,source
+rsu,16,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 12（2026-10-31）,,未歸屬 RSU（全額計入 DCF 股數）,,source
+psu,10,百萬股,Verified,,,PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 12（2026-10-31；最大可得股數）,,未歸屬 PSU（績效型，達標機率無證據）,,source
+psu_in,0,比例,Assumed,0,1,DCF 標準規格第 3 節（績效型獎酬只作敏感度）,,PSU 計入比例,,
+cash_0,=h_cash_26+h_sti_26+h_lti_26,US$M,Derived,,,"PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；資產負債表 2,514＋557＋4,835",,現金、短期與長期投資（2026-07-31）,,source
+conv,=h_conv_26,US$M,Verified,,,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；資產負債表,,長期可轉換票據（公允價值，視為債務）,,source
+capcall,153,US$M,Verified,,,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；Note 3,,Capped call 公允價值（非營業資產）,,source
+sh_q4,832,百萬股,Interested-party,,,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；調節表 non-GAAP 稀釋股數,,FY2026 Q4 稀釋股數（期末水準）,,source
+beta,"=MEDIAN(0.67*0.97+0.33,0.67*0.93+0.33)",x,Derived,=0.67*0.93+0.33,=0.67*0.97+0.33,StockAnalysis.com 統計頁 https://stockanalysis.com/stocks/panw/statistics/（2026-11-13 收盤；頁面 2026-11-14 更新；v0.3 未更新，對照用）原始 0.97；Yahoo Finance https://finance.yahoo.com/quote/PANW/key-statistics/（頁面未標日期）原始 0.93,,β（Blume 調整後兩來源中位數）,,source
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節（預設 5%，區間 4–6%）,,股權風險溢酬,,
+kd,=rf+0.0059,%,Derived,,,v0.2.2 的 kd 5.69%＝rf 5.10%＋利差 0.59%；v0.3 保持利差 0.59% 隨 rf 移動（原說明「rf＋0.70%」與數值不符，已更正）,,稅前債務成本＝rf＋利差,,
+g,0.03,%,Assumed,0.02,0.04,DCF 標準規格第 3 節（預設 3%，區間 2–4%）,,永續成長率,,
+wacc_adj,0,%,Assumed,-0.01,0.01,DCF 標準規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用）,,
+ronic_x,0,%,Assumed,,0.05,DCF 標準規格第 3 節：RONIC 預設＝WACC,,RONIC 高於 WACC 的幅度,,
+tv_alt,0,開關,Assumed,,1,DCF 標準規格第 4 節,,終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）,,
+P_mod,4,個,Assumed,2,7,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每受保護單位模組數,,source
+P_px,20,US$/年,Assumed,8,40,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每模組每受保護單位年價,,source
+P_rho,0.1,x,Assumed,0.02,0.3,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,代理身分單價 ÷ AI 前單位單價,,source
+P_n26,0.05,個,Assumed,0.02,0.15,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）；機器身分對人類身分約 82：1（CyberArk 調查，Interested-party）,,受保護代理身分數（每 1 個 AI 前單位）FY2026,,source
+P_m26,0.02,%,Assumed,0.0,0.05,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,模組加購（占 AI 前單位營收）FY2026,,source
+P_e26,0.01,%,Assumed,0.0,0.03,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,AI 原生競爭造成的價格侵蝕 FY2026,,source
+P_k26,4,次/年,Assumed,1,10,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,AI 資安分析次數（每單位每年）FY2026,,source
+P_tier,2,序號,Assumed,1,3,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）,,source
+g_px,-0.25,%/年,Assumed,-0.5,0.0,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,模型 API 市場單價年變化｜待 AI供應鏈 登錄,,source
+g_tok,0.2,%/年,Assumed,0.0,0.5,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,每任務 token 數年變化,,source
+ovh,3.0,x,Analogy,1.0,8.0,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）,,實際工作負載 token ÷ Tokenomics 參考工作負載,,source
+n32_A,1.5,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_n32 區間 0.20–3.00）,,情境 A：受保護代理身分數 FY2032,,source
+n32_B,0.8,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_n32 基準）,,情境 B：受保護代理身分數 FY2032,,source
+n32_C,0.2,個,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_n32 下緣）,,情境 C：受保護代理身分數 FY2032,,source
+m32_A,0.18,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_m32 區間 3–25%）,,情境 A：模組加購 FY2032,,source
+m32_B,0.1,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_m32 基準）,,情境 B：模組加購 FY2032,,source
+m32_C,0.03,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_m32 下緣）,,情境 C：模組加購 FY2032,,source
+e32_A,0.02,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_e32 區間 0–15%）,,情境 A：價格侵蝕 FY2032,,source
+e32_B,0.05,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_e32 基準）,,情境 B：價格侵蝕 FY2032,,source
+e32_C,0.12,%,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_e32 上緣附近）,,情境 C：價格侵蝕 FY2032,,source
+k32_A,100,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_k32 區間 10–150）,,情境 A：AI 資安分析次數 FY2032,,source
+k32_B,40,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_k32 基準）,,情境 B：AI 資安分析次數 FY2032,,source
+k32_C,15,次/年,Assumed,,,software_ai/unit_economics/build_unit_economics.py 的 P 原型輸入（Assumed 區間；變數名稱一致）（P_k32 下緣）,,情境 C：AI 資安分析次數 FY2032,,source
+gu27,0.13,%,Assumed,0.09,0.17,類比：FY2026 有機營收年增 14.4%（研究包第 3 節，Derived）；NGS ARR 不含單位口徑揭露,,受保護單位數年增 FY2027,,
+gu32,0.08,%,Assumed,0.05,0.11,同上,,受保護單位數年增 FY2032,,
+ng_ss,0.92,%,Assumed,0.85,1.0,NGS ARR 定義含 product 軟體授權（2026 委託書）；列入 Product 的比例未揭露,,NGS ARR 相關營收列入 Subscription and support 的比例,,
+g_os,0.03,%,Assumed,-0.05,0.1,無直接揭露；FY2026 以 S&S 減 NGS ARR 相關營收推得，約占 S&S 三成,,其他 Subscription and support 年增（硬體支援、legacy、專業服務）,,
+gp27,0.16,%,Assumed,0.08,0.26,FY2026 Product +27%（含 CyberArk 部分年度授權）；FY2027 含全年度 CyberArk 授權,,Product 營收年增 FY2027,,
+gp32,0.05,%,Assumed,0.02,0.08,硬體更新週期與軟體授權混合；無直接證據,,Product 營收年增 FY2032,,
+tail_dist,0.0,%,Assumed,0.0,0.1,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；Item 1：兩家經銷商占 FY2026 營收 30%,,經銷商流失（FY2028 一次性損失受保護單位比例）,,source
+nm0,=h_ngebit_26/h_rev_26,%,Interested-party,0.27,0.33,"PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；調節表（3,356÷11,480）",,Non-GAAP 營業利益率（扣 AI 增量後的核心率）,,source
+nm_up,0.003,pt/年,Derived,0,0.01,FY2025 28.8% → FY2026 29.2%（+0.4pt）、FY2027 指引 29.5%（+0.3pt）：取最近兩年斜率 0.3pt；高案接近管理層 FY2028 調整後自由現金流率 40% 目標（Interested-party）,,Non-GAAP 營業利益率每年改善,,
+sbc_dn,0.005,pt/年,Derived,0,0.012,SBC-related charges ÷ 營收：FY2021 21.8%、FY2022 19.5%、FY2023 16.6%、FY2024 14.5%、FY2025 15.0%、FY2026 14.9%；六年回歸斜率約 −1.3pt、最近兩年約 +0.2pt（含 CyberArk 併購），取兩者平均約 0.5pt；高案＝公司自揭 1.2pt／年,,SBC 占營收每年下降,,
+amort_run,=4*h_q127_amort,US$M,Derived,900,1300,PANW 8-K 附件 99.1 FY2027 Q1 財報新聞稿（2026-11-18）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex991q127earningsrelease.htm；調節表 Q1 FY2027 282×4,,收購無形資產年攤銷（年化最近一季）,,source
+acq27,250,US$M,Assumed,100,400,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 295，Embrace、Console 已完成,,併購整合與交易費用 FY2027,,source
+acq28,100,US$M,Assumed,0,200,同上,,併購整合與交易費用 FY2028,,
+ysd,"=(h_oth_26+562)/AVERAGE(h_cashinv_25,cash_0)",%,Derived,0.035,0.055,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；其他收入淨額 −159＋公允價值損失 562＝403，除以平均現金與投資,,現金與投資收益率（占期初餘額）,,source
+tax,0.22,%,Derived,0.18,0.26,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；non-GAAP 稅率由調節表推得 22.0%,,有效稅率（GAAP 與 non-GAAP 預測用）,,source
+tax_dcf,0.22,%,Assumed,0.12,0.25,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 已付所得稅 199（約 5% 稅前）,,DCF 現金稅率（NOPAT 用）,,source
+dep_pct,=(h_da_26-h_amort_26)/h_rev_26,%,Derived,0.015,0.025,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；折舊與攤銷 855 減攤銷 638,,折舊（不含無形資產攤銷）占營收,,source
+cx_pct,=(h_cx_26-91)/h_rev_26,%,Derived,0.025,0.04,PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；FCF 調節表 440 減總部購地 91,,資本支出占營收（不含總部購地）,,source
+nwc_r,0.3,比率,Assumed,0.15,0.45,對照：OCF 減淨利、SBC、折舊攤銷所得殘差 ÷ 營收增量，FY2025 0.79、FY2026 0.72（Derived，含遞延稅項雜訊，未取得 10-K 現金流量表逐項）,,營運資金淨流入 ÷ 營收增量（含遞延收入）,,
+bb,1000,US$M,Assumed,0,2000,"PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；FY2026 買回 1,000，授權剩餘 1,000（至 2026-12-31）",,年度買回（占用現金，不計入 DCF）,,source
+dil,0.018,%,Assumed,0.008,0.03,無直接揭露；不以公司指引股數校準,,年度淨發行（股票薪酬）占股數,,
+cogs_sh,=h_cogs_26/(h_cogs_26+h_opex_26),比例,Derived,,,"PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000019/ex991q426earningsrelease.htm；3,403÷(3,403＋7,382)",,營業成本占總成本（營業成本＋營業費用）,,source
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節（預設各半）,,目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）,,
+tp_wA,0.25,%,Assumed,,,原則第 8 節（25／50／25）,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+pe_f,33.85,x,Interested-party,,,StockAnalysis.com FTNT 統計頁（2026-11-13 收盤）,,同業前瞻本益比 Fortinet（FTNT）,,
+pe_z,39.22,x,Interested-party,,,StockAnalysis.com ZS 統計頁（同上）,,同業前瞻本益比 Zscaler（ZS）,,
+pe_c,13.7,x,Interested-party,,,StockAnalysis.com CHKP 統計頁（同上）,,同業前瞻本益比 Check Point（CHKP）,,
+pe_n,174.39,x,Interested-party,,,StockAnalysis.com NET 統計頁（同上）,,同業前瞻本益比 Cloudflare（NET）,,
+pe_p,77.1,x,Interested-party,,,StockAnalysis.com 統計頁 https://stockanalysis.com/stocks/panw/statistics/（2026-11-13 收盤；頁面 2026-11-14 更新；v0.3 未更新，對照用）,,PANW 資料商前瞻本益比（展示；同源同日）,,source
+rel_adj,=rel_med,x,Derived,=rel_lo,=rel_hi,共用庫 software_ai/data/relmult_hist/out/paloalto.json（2026-11-30）的 geo_base；base_source：PS 與 PSG 兩讀數幾何平均（Derived）；同業 FTNT、ZS、CHKP；RelHist 頁逐點,,相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）,,source
+acq_rev,930,US$M,Verified,,,PANW 10-K FY2026（2026-09-10）https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm；Note 8,,Chronosphere＋CyberArk 併入後貢獻營收（FY2026）,,source
+ac_val,4500,US$M,Verified,,,PANW 8-K 附件 99.2 Applied Compute 新聞稿（2026-11-18）https://www.sec.gov/Archives/edgar/data/0001327567/000132756726000030/ex992pressrelease_november.htm；PANW 10-Q（季度截至 2026-10-31；簽署日 2026-11-18；取自公司 IR 檔案）https://investors.paloaltonetworks.com/static-files/6d8f675d-45ea-4c8e-98d5-89138518ae1d；Note 19,,擬收購 Applied Compute 對價（全股票；未交割）,,source
+cons_rev27,14600,US$M,Interested-party,,,StockAnalysis.com 預測頁（S&P Global）https://stockanalysis.com/stocks/panw/forecast/（頁面標 2026-11-20 更新）,,共識 FY2027 營收,,source
+cons_eps27,4.28,US$,Interested-party,,,StockAnalysis.com 預測頁（S&P Global）https://stockanalysis.com/stocks/panw/forecast/（頁面標 2026-11-20 更新）,,共識 FY2027 Non-GAAP EPS,,source
+cons_tp,409.72,US$,Interested-party,190,510,StockAnalysis.com 預測頁（S&P Global）https://stockanalysis.com/stocks/panw/forecast/（頁面標 2026-11-20 更新）（2026-11-20，S&P Global；中位 425）,,賣方平均目標價（54 家）,,source
