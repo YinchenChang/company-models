@@ -1078,9 +1078,15 @@ class Parser:
             if "!" in v:      # Sheet!A1:Sheet!B2（兩端都帶工作表名；必須同一張）
                 a_, rest = v.split(":", 1)
                 sh2, b_ = rest.rsplit("!", 1)
-                sh2 = sh2[1:-1].replace("''", "'") if sh2.startswith("'") else sh2
+                quoted = sh2.startswith("'")
+                sh2 = sh2[1:-1].replace("''", "'") if quoted else sh2
                 if sh2 != sheet:
                     raise Unsupported(f"跨工作表的範圍 {sheet}:{sh2}")
+                if not quoted and re.fullmatch(r"[A-Za-z]{1,3}", sh2):
+                    # 工作表名剛好也是合法的欄名（例如 PL）：LibreOffice 把「PL!F38:PL!J38」讀成 F38 到「PL 欄第 38 列」，
+                    # 現行成品的值就是這樣算的。照它的讀法算（搬家不改值），並記下來供回報；這多半不是作者的原意。
+                    self.wb.misreads.add((self.sheet, f"{sheet}!{a_}:{sh2}!{b_}"))
+                    b_ = sh2 + re.sub(r"[^0-9]", "", b_)
                 v = a_ + ":" + b_
         v = v.replace("$", "").upper()
         a, _, b = v.partition(":")
@@ -1126,6 +1132,7 @@ class Book:
             self.names[nm] = dn.attr_text or ""
         self.names_ci = {nm.lower(): nm for nm in self.names}
         self.collisions = set()
+        self.misreads = set()
 
     @staticmethod
     def norm(v):

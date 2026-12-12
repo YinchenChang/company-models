@@ -156,6 +156,9 @@ def main(src, dst):
             zo.writestr(held, styles.output())
     os.replace(tmp, dst)
     print(f"{dst}：公式 {len(bk.cached)} 格已由程式計算並寫回")
+    if bk.misreads:
+        ex = "、".join(f"{sh} 頁的 {t}" for sh, t in sorted(bk.misreads)[:5])
+        print(f"警告：{len(bk.misreads)} 種範圍寫法被 LibreOffice 誤讀（工作表名同時是欄名），本程式照現行成品的讀法算；請另開改值 PR 修正公式：{ex}")
     if bk.collisions:
         ex = "、".join(f"{sh} 頁的 {tok}（名稱 {nm}）" for sh, tok, nm in sorted(bk.collisions)[:5])
         print(f"提醒：{len(bk.collisions)} 處公式裡的字樣同時是儲存格位址也是具名範圍，照 LibreOffice 的讀法當成名稱：{ex}")
