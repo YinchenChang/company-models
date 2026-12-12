@@ -1,38 +1,63 @@
 dim,key,order,label_zh,note_zh
-year,y2026,1,2026 年,v0.1 只做 2026；鍵須以英文字母開頭，故寫 y2026
-case,low,1,低（OpenAI 站點占比取低）,機隊 GW 三情境；占比定義見 P0-E 表二
-case,base,2,中,機隊 GW 三情境；占比定義見 P0-E 表二
-case,high,3,高（OpenAI 站點占比取高）,機隊 GW 三情境；占比定義見 P0-E 表二
-site,abilene,1,Stargate Abilene（Oracle／Crusoe）,Epoch 站點；OpenAI 標記 confident
-site,fw_atlanta,2,Microsoft Fairwater Atlanta,Epoch 站點；OpenAI 標記 likely
-site,fw_wisconsin,3,Microsoft Fairwater Wisconsin,Epoch 站點；OpenAI 標記 likely
-site,goodyear,4,Microsoft Goodyear AZ,Epoch 站點；OpenAI 標記 likely
-site,osmium,5,Microsoft Project Osmium,Epoch 站點；OpenAI 標記 speculative
-site,cw_denton,6,CoreWeave Denton TX,Epoch 站點；OpenAI 標記 likely
-site,cw_helios,7,CoreWeave Helios,Epoch 站點；OpenAI 標記 speculative
-site,cw_ellendale,8,CoreWeave Ellendale ND,Epoch 站點；OpenAI 標記 speculative
-site,cw_chester,9,CoreWeave Chester VA,Epoch 站點；OpenAI 標記 speculative
-site,cw_marble,10,CoreWeave Marble NC,Epoch 站點；OpenAI 標記 speculative
-site,cw_norway,11,CoreWeave Norway,Epoch 站點；OpenAI 標記 speculative
-site,cw_dalton,12,CoreWeave Dalton 1 & 2,Epoch 站點；OpenAI 標記 speculative
-site,cw_muskogee,13,CoreWeave Muskogee OK,Epoch 站點；OpenAI 標記 speculative
-site,untracked_legacy,14,未追蹤舊機隊,沒有站點資料；1.9 GW 減 2025 年底站點合計
-chip,H100,1,Hopper H100,Tokenomics 世代 H100
+year,y2026,1,2026 年,v0.2 只做 2026；鍵須以英文字母開頭
+case,low,1,低,機隊 GW 情境；OpenAI 站點占比取低（P0-E 表二）
+case,base,2,基準,機隊 GW 情境
+case,high,3,高,機隊 GW 情境；OpenAI 站點占比取高
+ecase,low,1,引擎低,引擎產出情境：Tokenomics perf_cases.csv 的 low（解碼效率 low、每層延遲 high）
+ecase,base,2,引擎中心,Tokenomics perf.csv 中心值
+ecase,high,3,引擎高,Tokenomics perf_cases.csv 的 high
+site,abilene,1,Stargate Abilene（Oracle／Crusoe）,Epoch 站點；OpenAI 標記 confident；晶片 GB200
+site,fw_atlanta_gb200,2,Microsoft Fairwater Atlanta（GB200 部分）,Epoch 站點；OpenAI 標記 likely；晶片 GB200
+site,fw_atlanta_gb300,3,Microsoft Fairwater Atlanta（GB300 部分）,Epoch 站點；OpenAI 標記 likely；晶片 GB300
+site,fw_wisconsin,4,Microsoft Fairwater Wisconsin,Epoch 站點；OpenAI 標記 likely；晶片 GB200
+site,goodyear,5,Microsoft Goodyear AZ,Epoch 站點；OpenAI 標記 likely；晶片 Other
+site,osmium,6,Microsoft Project Osmium,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_denton,7,CoreWeave Denton TX,Epoch 站點；OpenAI 標記 likely；晶片 Other
+site,cw_helios,8,CoreWeave Helios,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_ellendale,9,CoreWeave Ellendale ND,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_chester,10,CoreWeave Chester VA,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_marble,11,CoreWeave Marble NC,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_norway,12,CoreWeave Norway,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_dalton,13,CoreWeave Dalton 1 & 2,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,cw_muskogee,14,CoreWeave Muskogee OK,Epoch 站點；OpenAI 標記 speculative；晶片 Other
+site,untracked_legacy,15,未追蹤舊機隊,沒有站點資料；1.9 GW 減 2025 年底站點合計；晶片推定 H100
+chip,H100,1,Hopper H100,
 chip,GB200,2,GB200 NVL72,
 chip,GB300,3,GB300 NVL72,
-chip,other,4,其他,世代未揭露；缺產出模型
-level,L1,1,L1（OpenAI Astra）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
-level,L2,2,L2（OpenAI Sol）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
-level,L3,3,L3（OpenAI Terra）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
-level,L4,4,L4（OpenAI Luna）,工作單維度定義：OpenAI＝Astra／Sol／Terra／Luna
+chip,Other,4,其他或未分晶片,
+level,L1,1,L1 GPT-6.2 Astra,產出與參考任務取 Tokenomics tier Astra
+level,L2,2,L2 GPT-6.2 Sol,產出與參考任務取 Tokenomics tier Sol
+level,L3,3,L3 GPT-6.1 Terra,產出與參考任務取 Tokenomics tier Terra
+level,L4,4,L4 GPT-6 Luna,產出與參考任務取 Tokenomics tier Luna
 use,serve_paid,1,付費服務,
 use,serve_free,2,免費服務,
 use,internal,3,公司內部使用,
-use,research,4,訓練與實驗,
+use,research,4,訓練與實驗（研究）,
 use,idle,5,閒置與預留,
-counterparty,azure,1,Microsoft Azure,只用於與現行模型 v0.6.7 的差異表
-counterparty,oracle,2,Oracle,只用於與現行模型 v0.6.7 的差異表
-counterparty,coreweave,3,CoreWeave,只用於與現行模型 v0.6.7 的差異表
-counterparty,aws_nvidia,4,AWS（NVIDIA）,只用於與現行模型 v0.6.7 的差異表
-counterparty,aws_trainium,5,AWS（Trainium）,只用於與現行模型 v0.6.7 的差異表
-counterparty,cerebras,6,Cerebras,只用於與現行模型 v0.6.7 的差異表
+claim,axios,1,Axios 約 680 億美元（DevDay，經 wccftech）,年化營收說法；口徑與 WSJ 不同
+claim,wsj,2,WSJ 約 500 億美元（2026-11 底）,年化營收說法；口徑與 Axios 不同
+contract,oracle_exp,1,Oracle 4.5 GW 擴大合約（Shackelford、Doña Ana、Port Washington、Saline）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,aws_trainium,2,AWS Trainium（約 2 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,amd,3,AMD MI450（6 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,broadcom,4,Broadcom Jalapeño（10 GW 到 2029）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,nvidia_loi,5,NVIDIA 意向書（10 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,cerebras,6,Cerebras（750 MW＋1.25 GW 選擇權）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,sb_ports_pike,7,SB Energy Ports Pike OH（首期 4.25 GW IT）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,effingham,8,"OpenAI Effingham GA（3,200 MW 負載）",已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,milam,9,SoftBank／SB Energy Milam TX（1.2 GW 設施）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,lordstown,10,SoftBank Lordstown OH（不到 0.3 GW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+contract,uae,11,Stargate UAE 第一期（200 MW）,已簽約、2026 年平均無實體容量；只列揭露的 GW，不進產出帳
+cmrow,azure,1,現行模型 Microsoft Azure 增量承諾,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmrow,oracle,2,現行模型 Oracle,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmrow,coreweave,3,現行模型 CoreWeave,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmrow,aws_nvidia,4,現行模型 AWS（NVIDIA）,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmrow,aws_trainium,5,現行模型 AWS（Trainium）,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmrow,cerebras,6,現行模型 Cerebras,現行個股模型 v0.6.7 Compute 頁 2026 GW（P0-E 表一「模型怎麼算」欄）
+cmpgrp,azure,1,Microsoft Azure 增量承諾,與現行個股模型逐列對照的分組
+cmpgrp,oracle,2,Oracle,與現行個股模型逐列對照的分組
+cmpgrp,coreweave,3,CoreWeave,與現行個股模型逐列對照的分組
+cmpgrp,aws_nvidia,4,AWS（NVIDIA）,與現行個股模型逐列對照的分組
+cmpgrp,aws_trainium,5,AWS（Trainium）,與現行個股模型逐列對照的分組
+cmpgrp,cerebras,6,Cerebras,與現行個股模型逐列對照的分組
+cmpgrp,untracked,7,未追蹤舊機隊（不分到對手方）,與現行個股模型逐列對照的分組
+cmpgrp,total,8,合計,與現行個股模型逐列對照的分組

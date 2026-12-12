@@ -1,654 +1,1740 @@
-name,year,case,site,chip,level,use,counterparty,value,unit
-tracked_end2025_mw,,low,,,,,,506.0,MW
-tracked_end2025_mw,,base,,,,,,735.25,MW
-tracked_end2025_mw,,high,,,,,,1128.0,MW
-untracked_it_mw,,low,,,,,,1394.0,MW
-untracked_it_mw,,base,,,,,,1164.75,MW
-untracked_it_mw,,high,,,,,,772.0,MW
-fleet_it_mw,y2026,low,abilene,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,abilene,GB200,,,,432.0055,MW
-fleet_it_mw,y2026,low,abilene,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,abilene,other,,,,0.0,MW
-fleet_it_mw,y2026,low,fw_atlanta,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,fw_atlanta,GB200,,,,123.61645,MW
-fleet_it_mw,y2026,low,fw_atlanta,GB300,,,,123.61645,MW
-fleet_it_mw,y2026,low,fw_atlanta,other,,,,0.0,MW
-fleet_it_mw,y2026,low,fw_wisconsin,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,fw_wisconsin,GB200,,,,131.42465,MW
-fleet_it_mw,y2026,low,fw_wisconsin,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,fw_wisconsin,other,,,,0.0,MW
-fleet_it_mw,y2026,low,goodyear,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,goodyear,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,goodyear,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,goodyear,other,,,,101.0,MW
-fleet_it_mw,y2026,low,osmium,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,osmium,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,osmium,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,osmium,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_denton,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_denton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_denton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_denton,other,,,,93.5137,MW
-fleet_it_mw,y2026,low,cw_helios,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_helios,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_helios,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_helios,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_ellendale,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_ellendale,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_ellendale,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_ellendale,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_chester,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_chester,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_chester,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_chester,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_marble,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_marble,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_marble,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_marble,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_norway,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_norway,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_norway,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_norway,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_dalton,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_dalton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_dalton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_dalton,other,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_muskogee,H100,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_muskogee,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_muskogee,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,cw_muskogee,other,,,,0.0,MW
-fleet_it_mw,y2026,low,untracked_legacy,H100,,,,1394.0,MW
-fleet_it_mw,y2026,low,untracked_legacy,GB200,,,,0.0,MW
-fleet_it_mw,y2026,low,untracked_legacy,GB300,,,,0.0,MW
-fleet_it_mw,y2026,low,untracked_legacy,other,,,,0.0,MW
-fleet_it_mw,y2026,base,abilene,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,abilene,GB200,,,,432.0055,MW
-fleet_it_mw,y2026,base,abilene,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,abilene,other,,,,0.0,MW
-fleet_it_mw,y2026,base,fw_atlanta,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,fw_atlanta,GB200,,,,185.424675,MW
-fleet_it_mw,y2026,base,fw_atlanta,GB300,,,,185.424675,MW
-fleet_it_mw,y2026,base,fw_atlanta,other,,,,0.0,MW
-fleet_it_mw,y2026,base,fw_wisconsin,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,fw_wisconsin,GB200,,,,197.136975,MW
-fleet_it_mw,y2026,base,fw_wisconsin,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,fw_wisconsin,other,,,,0.0,MW
-fleet_it_mw,y2026,base,goodyear,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,goodyear,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,goodyear,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,goodyear,other,,,,151.5,MW
-fleet_it_mw,y2026,base,osmium,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,osmium,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,osmium,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,osmium,other,,,,47.5,MW
-fleet_it_mw,y2026,base,cw_denton,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_denton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_denton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_denton,other,,,,140.27055000000001,MW
-fleet_it_mw,y2026,base,cw_helios,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_helios,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_helios,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_helios,other,,,,11.21095,MW
-fleet_it_mw,y2026,base,cw_ellendale,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_ellendale,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_ellendale,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_ellendale,other,,,,17.0137,MW
-fleet_it_mw,y2026,base,cw_chester,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_chester,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_chester,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_chester,other,,,,15.2637,MW
-fleet_it_mw,y2026,base,cw_marble,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_marble,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_marble,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_marble,other,,,,12.01645,MW
-fleet_it_mw,y2026,base,cw_norway,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_norway,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_norway,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_norway,other,,,,10.5,MW
-fleet_it_mw,y2026,base,cw_dalton,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_dalton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_dalton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_dalton,other,,,,6.0411,MW
-fleet_it_mw,y2026,base,cw_muskogee,H100,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_muskogee,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_muskogee,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,cw_muskogee,other,,,,0.04795,MW
-fleet_it_mw,y2026,base,untracked_legacy,H100,,,,1164.75,MW
-fleet_it_mw,y2026,base,untracked_legacy,GB200,,,,0.0,MW
-fleet_it_mw,y2026,base,untracked_legacy,GB300,,,,0.0,MW
-fleet_it_mw,y2026,base,untracked_legacy,other,,,,0.0,MW
-fleet_it_mw,y2026,high,abilene,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,abilene,GB200,,,,432.0055,MW
-fleet_it_mw,y2026,high,abilene,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,abilene,other,,,,0.0,MW
-fleet_it_mw,y2026,high,fw_atlanta,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,fw_atlanta,GB200,,,,247.2329,MW
-fleet_it_mw,y2026,high,fw_atlanta,GB300,,,,247.2329,MW
-fleet_it_mw,y2026,high,fw_atlanta,other,,,,0.0,MW
-fleet_it_mw,y2026,high,fw_wisconsin,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,fw_wisconsin,GB200,,,,262.8493,MW
-fleet_it_mw,y2026,high,fw_wisconsin,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,fw_wisconsin,other,,,,0.0,MW
-fleet_it_mw,y2026,high,goodyear,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,goodyear,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,goodyear,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,goodyear,other,,,,202.0,MW
-fleet_it_mw,y2026,high,osmium,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,osmium,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,osmium,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,osmium,other,,,,190.0,MW
-fleet_it_mw,y2026,high,cw_denton,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_denton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_denton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_denton,other,,,,187.0274,MW
-fleet_it_mw,y2026,high,cw_helios,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_helios,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_helios,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_helios,other,,,,44.8438,MW
-fleet_it_mw,y2026,high,cw_ellendale,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_ellendale,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_ellendale,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_ellendale,other,,,,68.0548,MW
-fleet_it_mw,y2026,high,cw_chester,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_chester,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_chester,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_chester,other,,,,61.0548,MW
-fleet_it_mw,y2026,high,cw_marble,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_marble,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_marble,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_marble,other,,,,48.0658,MW
-fleet_it_mw,y2026,high,cw_norway,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_norway,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_norway,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_norway,other,,,,42.0,MW
-fleet_it_mw,y2026,high,cw_dalton,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_dalton,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_dalton,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_dalton,other,,,,24.1644,MW
-fleet_it_mw,y2026,high,cw_muskogee,H100,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_muskogee,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_muskogee,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,cw_muskogee,other,,,,0.1918,MW
-fleet_it_mw,y2026,high,untracked_legacy,H100,,,,772.0,MW
-fleet_it_mw,y2026,high,untracked_legacy,GB200,,,,0.0,MW
-fleet_it_mw,y2026,high,untracked_legacy,GB300,,,,0.0,MW
-fleet_it_mw,y2026,high,untracked_legacy,other,,,,0.0,MW
-site_it_mw,y2026,low,abilene,,,,,432.0055,MW
-site_it_mw,y2026,low,fw_atlanta,,,,,247.2329,MW
-site_it_mw,y2026,low,fw_wisconsin,,,,,131.42465,MW
-site_it_mw,y2026,low,goodyear,,,,,101.0,MW
-site_it_mw,y2026,low,osmium,,,,,0.0,MW
-site_it_mw,y2026,low,cw_denton,,,,,93.5137,MW
-site_it_mw,y2026,low,cw_helios,,,,,0.0,MW
-site_it_mw,y2026,low,cw_ellendale,,,,,0.0,MW
-site_it_mw,y2026,low,cw_chester,,,,,0.0,MW
-site_it_mw,y2026,low,cw_marble,,,,,0.0,MW
-site_it_mw,y2026,low,cw_norway,,,,,0.0,MW
-site_it_mw,y2026,low,cw_dalton,,,,,0.0,MW
-site_it_mw,y2026,low,cw_muskogee,,,,,0.0,MW
-site_it_mw,y2026,low,untracked_legacy,,,,,1394.0,MW
-site_it_mw,y2026,base,abilene,,,,,432.0055,MW
-site_it_mw,y2026,base,fw_atlanta,,,,,370.84935,MW
-site_it_mw,y2026,base,fw_wisconsin,,,,,197.136975,MW
-site_it_mw,y2026,base,goodyear,,,,,151.5,MW
-site_it_mw,y2026,base,osmium,,,,,47.5,MW
-site_it_mw,y2026,base,cw_denton,,,,,140.27055000000001,MW
-site_it_mw,y2026,base,cw_helios,,,,,11.21095,MW
-site_it_mw,y2026,base,cw_ellendale,,,,,17.0137,MW
-site_it_mw,y2026,base,cw_chester,,,,,15.2637,MW
-site_it_mw,y2026,base,cw_marble,,,,,12.01645,MW
-site_it_mw,y2026,base,cw_norway,,,,,10.5,MW
-site_it_mw,y2026,base,cw_dalton,,,,,6.0411,MW
-site_it_mw,y2026,base,cw_muskogee,,,,,0.04795,MW
-site_it_mw,y2026,base,untracked_legacy,,,,,1164.75,MW
-site_it_mw,y2026,high,abilene,,,,,432.0055,MW
-site_it_mw,y2026,high,fw_atlanta,,,,,494.4658,MW
-site_it_mw,y2026,high,fw_wisconsin,,,,,262.8493,MW
-site_it_mw,y2026,high,goodyear,,,,,202.0,MW
-site_it_mw,y2026,high,osmium,,,,,190.0,MW
-site_it_mw,y2026,high,cw_denton,,,,,187.0274,MW
-site_it_mw,y2026,high,cw_helios,,,,,44.8438,MW
-site_it_mw,y2026,high,cw_ellendale,,,,,68.0548,MW
-site_it_mw,y2026,high,cw_chester,,,,,61.0548,MW
-site_it_mw,y2026,high,cw_marble,,,,,48.0658,MW
-site_it_mw,y2026,high,cw_norway,,,,,42.0,MW
-site_it_mw,y2026,high,cw_dalton,,,,,24.1644,MW
-site_it_mw,y2026,high,cw_muskogee,,,,,0.1918,MW
-site_it_mw,y2026,high,untracked_legacy,,,,,772.0,MW
-gw,y2026,low,,H100,,,,1.394,GW
-gw,y2026,low,,GB200,,,,0.6870466000000001,GW
-gw,y2026,low,,GB300,,,,0.12361645,GW
-gw,y2026,low,,other,,,,0.1945137,GW
-gw,y2026,base,,H100,,,,1.16475,GW
-gw,y2026,base,,GB200,,,,0.81456715,GW
-gw,y2026,base,,GB300,,,,0.185424675,GW
-gw,y2026,base,,other,,,,0.4113644,GW
-gw,y2026,high,,H100,,,,0.772,GW
-gw,y2026,high,,GB200,,,,0.9420877000000001,GW
-gw,y2026,high,,GB300,,,,0.2472329,GW
-gw,y2026,high,,other,,,,0.8674027999999998,GW
-gw_total,y2026,low,,,,,,2.39917675,GW
-gw_total,y2026,base,,,,,,2.576106225,GW
-gw_total,y2026,high,,,,,,2.8287234,GW
-gw_with_output_model,y2026,low,,,,,,2.20466305,GW
-gw_with_output_model,y2026,base,,,,,,2.164741825,GW
-gw_with_output_model,y2026,high,,,,,,1.9613206,GW
-gw_no_output_model,y2026,low,,,,,,0.1945137,GW
-gw_no_output_model,y2026,base,,,,,,0.4113644,GW
-gw_no_output_model,y2026,high,,,,,,0.8674027999999998,GW
-use_share_sum,y2026,,,,,,,0.9999999999999999,比例
-use_share_ok,y2026,,,,,,,TRUE,
-gw_use,y2026,low,,H100,,serve_paid,,0.2788,GW
-gw_use,y2026,low,,H100,,serve_free,,0.23698,GW
-gw_use,y2026,low,,H100,,internal,,0.0697,GW
-gw_use,y2026,low,,H100,,research,,0.6691199999999999,GW
-gw_use,y2026,low,,H100,,idle,,0.1394,GW
-gw_use,y2026,low,,GB200,,serve_paid,,0.13740932000000003,GW
-gw_use,y2026,low,,GB200,,serve_free,,0.11679792200000001,GW
-gw_use,y2026,low,,GB200,,internal,,0.03435233000000001,GW
-gw_use,y2026,low,,GB200,,research,,0.329782368,GW
-gw_use,y2026,low,,GB200,,idle,,0.06870466000000001,GW
-gw_use,y2026,low,,GB300,,serve_paid,,0.024723290000000002,GW
-gw_use,y2026,low,,GB300,,serve_free,,0.021014796500000002,GW
-gw_use,y2026,low,,GB300,,internal,,0.0061808225000000005,GW
-gw_use,y2026,low,,GB300,,research,,0.059335896,GW
-gw_use,y2026,low,,GB300,,idle,,0.012361645000000001,GW
-gw_use,y2026,low,,other,,serve_paid,,0.038902740000000005,GW
-gw_use,y2026,low,,other,,serve_free,,0.033067329000000006,GW
-gw_use,y2026,low,,other,,internal,,0.009725685000000001,GW
-gw_use,y2026,low,,other,,research,,0.093366576,GW
-gw_use,y2026,low,,other,,idle,,0.019451370000000003,GW
-gw_use,y2026,base,,H100,,serve_paid,,0.23295,GW
-gw_use,y2026,base,,H100,,serve_free,,0.1980075,GW
-gw_use,y2026,base,,H100,,internal,,0.0582375,GW
-gw_use,y2026,base,,H100,,research,,0.5590799999999999,GW
-gw_use,y2026,base,,H100,,idle,,0.116475,GW
-gw_use,y2026,base,,GB200,,serve_paid,,0.16291343000000003,GW
-gw_use,y2026,base,,GB200,,serve_free,,0.1384764155,GW
-gw_use,y2026,base,,GB200,,internal,,0.040728357500000006,GW
-gw_use,y2026,base,,GB200,,research,,0.390992232,GW
-gw_use,y2026,base,,GB200,,idle,,0.08145671500000001,GW
-gw_use,y2026,base,,GB300,,serve_paid,,0.037084935000000006,GW
-gw_use,y2026,base,,GB300,,serve_free,,0.03152219475,GW
-gw_use,y2026,base,,GB300,,internal,,0.009271233750000002,GW
-gw_use,y2026,base,,GB300,,research,,0.089003844,GW
-gw_use,y2026,base,,GB300,,idle,,0.018542467500000003,GW
-gw_use,y2026,base,,other,,serve_paid,,0.08227288,GW
-gw_use,y2026,base,,other,,serve_free,,0.06993194800000001,GW
-gw_use,y2026,base,,other,,internal,,0.02056822,GW
-gw_use,y2026,base,,other,,research,,0.197454912,GW
-gw_use,y2026,base,,other,,idle,,0.04113644,GW
-gw_use,y2026,high,,H100,,serve_paid,,0.1544,GW
-gw_use,y2026,high,,H100,,serve_free,,0.13124000000000002,GW
-gw_use,y2026,high,,H100,,internal,,0.0386,GW
-gw_use,y2026,high,,H100,,research,,0.37056,GW
-gw_use,y2026,high,,H100,,idle,,0.0772,GW
-gw_use,y2026,high,,GB200,,serve_paid,,0.18841754000000002,GW
-gw_use,y2026,high,,GB200,,serve_free,,0.160154909,GW
-gw_use,y2026,high,,GB200,,internal,,0.047104385000000006,GW
-gw_use,y2026,high,,GB200,,research,,0.452202096,GW
-gw_use,y2026,high,,GB200,,idle,,0.09420877000000001,GW
-gw_use,y2026,high,,GB300,,serve_paid,,0.049446580000000004,GW
-gw_use,y2026,high,,GB300,,serve_free,,0.042029593000000004,GW
-gw_use,y2026,high,,GB300,,internal,,0.012361645000000001,GW
-gw_use,y2026,high,,GB300,,research,,0.118671792,GW
-gw_use,y2026,high,,GB300,,idle,,0.024723290000000002,GW
-gw_use,y2026,high,,other,,serve_paid,,0.17348055999999998,GW
-gw_use,y2026,high,,other,,serve_free,,0.14745847599999998,GW
-gw_use,y2026,high,,other,,internal,,0.043370139999999995,GW
-gw_use,y2026,high,,other,,research,,0.4163533439999999,GW
-gw_use,y2026,high,,other,,idle,,0.08674027999999999,GW
-gw_use_total,y2026,low,,,,serve_paid,,0.47983535,GW
-gw_use_total,y2026,low,,,,serve_free,,0.40786004750000004,GW
-gw_use_total,y2026,low,,,,internal,,0.1199588375,GW
-gw_use_total,y2026,low,,,,research,,1.1516048399999999,GW
-gw_use_total,y2026,low,,,,idle,,0.239917675,GW
-gw_use_total,y2026,base,,,,serve_paid,,0.515221245,GW
-gw_use_total,y2026,base,,,,serve_free,,0.43793805825000004,GW
-gw_use_total,y2026,base,,,,internal,,0.12880531125,GW
-gw_use_total,y2026,base,,,,research,,1.236530988,GW
-gw_use_total,y2026,base,,,,idle,,0.2576106225,GW
-gw_use_total,y2026,high,,,,serve_paid,,0.56574468,GW
-gw_use_total,y2026,high,,,,serve_free,,0.480882978,GW
-gw_use_total,y2026,high,,,,internal,,0.14143617,GW
-gw_use_total,y2026,high,,,,research,,1.3577872319999997,GW
-gw_use_total,y2026,high,,,,idle,,0.28287234,GW
-level_mix_sum,,,,,,,,1.0,比例
-level_mix_ok,,,,,,,,TRUE,
-tok_gw_blend,,,,H100,,,,19687065714.381363,M tok/年
-tok_gw_blend,,,,GB200,,,,97269219552.84167,M tok/年
-tok_gw_blend,,,,GB300,,,,116659393170.67911,M tok/年
-tok_gw_blend,,,,other,,,,缺產出模型,M tok/年
-ideal_tok,y2026,low,,H100,,serve_paid,,5488753921.169524,M tok/年
-ideal_tok,y2026,low,,H100,,serve_free,,4665440832.994095,M tok/年
-ideal_tok,y2026,low,,H100,,internal,,1372188480.292381,M tok/年
-ideal_tok,y2026,low,,H100,,research,,0.0,M tok/年
-ideal_tok,y2026,low,,H100,,idle,,0.0,M tok/年
-ideal_tok,y2026,low,,GB200,,serve_paid,,13365697315.686682,M tok/年
-ideal_tok,y2026,low,,GB200,,serve_free,,11360842718.333677,M tok/年
-ideal_tok,y2026,low,,GB200,,internal,,3341424328.9216704,M tok/年
-ideal_tok,y2026,low,,GB200,,research,,0.0,M tok/年
-ideal_tok,y2026,low,,GB200,,idle,,0.0,M tok/年
-ideal_tok,y2026,low,,GB300,,serve_paid,,2884204008.5827193,M tok/年
-ideal_tok,y2026,low,,GB300,,serve_free,,2451573407.2953115,M tok/年
-ideal_tok,y2026,low,,GB300,,internal,,721051002.1456798,M tok/年
-ideal_tok,y2026,low,,GB300,,research,,0.0,M tok/年
-ideal_tok,y2026,low,,GB300,,idle,,0.0,M tok/年
-ideal_tok,y2026,low,,other,,serve_paid,,缺產出模型,M tok/年
-ideal_tok,y2026,low,,other,,serve_free,,缺產出模型,M tok/年
-ideal_tok,y2026,low,,other,,internal,,缺產出模型,M tok/年
-ideal_tok,y2026,low,,other,,research,,缺產出模型,M tok/年
-ideal_tok,y2026,low,,other,,idle,,缺產出模型,M tok/年
-ideal_tok,y2026,base,,H100,,serve_paid,,4586101958.165138,M tok/年
-ideal_tok,y2026,base,,H100,,serve_free,,3898186664.4403677,M tok/年
-ideal_tok,y2026,base,,H100,,internal,,1146525489.5412846,M tok/年
-ideal_tok,y2026,base,,H100,,research,,0.0,M tok/年
-ideal_tok,y2026,base,,H100,,idle,,0.0,M tok/年
-ideal_tok,y2026,base,,GB200,,serve_paid,,15846462190.776506,M tok/年
-ideal_tok,y2026,base,,GB200,,serve_free,,13469492862.160028,M tok/年
-ideal_tok,y2026,base,,GB200,,internal,,3961615547.6941266,M tok/年
-ideal_tok,y2026,base,,GB200,,research,,0.0,M tok/年
-ideal_tok,y2026,base,,GB200,,idle,,0.0,M tok/年
-ideal_tok,y2026,base,,GB300,,serve_paid,,4326306012.87408,M tok/年
-ideal_tok,y2026,base,,GB300,,serve_free,,3677360110.942967,M tok/年
-ideal_tok,y2026,base,,GB300,,internal,,1081576503.21852,M tok/年
-ideal_tok,y2026,base,,GB300,,research,,0.0,M tok/年
-ideal_tok,y2026,base,,GB300,,idle,,0.0,M tok/年
-ideal_tok,y2026,base,,other,,serve_paid,,缺產出模型,M tok/年
-ideal_tok,y2026,base,,other,,serve_free,,缺產出模型,M tok/年
-ideal_tok,y2026,base,,other,,internal,,缺產出模型,M tok/年
-ideal_tok,y2026,base,,other,,research,,缺產出模型,M tok/年
-ideal_tok,y2026,base,,other,,idle,,缺產出模型,M tok/年
-ideal_tok,y2026,high,,H100,,serve_paid,,3039682946.3004827,M tok/年
-ideal_tok,y2026,high,,H100,,serve_free,,2583730504.3554106,M tok/年
-ideal_tok,y2026,high,,H100,,internal,,759920736.5751207,M tok/年
-ideal_tok,y2026,high,,H100,,research,,0.0,M tok/年
-ideal_tok,y2026,high,,H100,,idle,,0.0,M tok/年
-ideal_tok,y2026,high,,GB200,,serve_paid,,18327227065.86633,M tok/年
-ideal_tok,y2026,high,,GB200,,serve_free,,15578143005.98638,M tok/年
-ideal_tok,y2026,high,,GB200,,internal,,4581806766.466582,M tok/年
-ideal_tok,y2026,high,,GB200,,research,,0.0,M tok/年
-ideal_tok,y2026,high,,GB200,,idle,,0.0,M tok/年
-ideal_tok,y2026,high,,GB300,,serve_paid,,5768408017.165439,M tok/年
-ideal_tok,y2026,high,,GB300,,serve_free,,4903146814.590623,M tok/年
-ideal_tok,y2026,high,,GB300,,internal,,1442102004.2913597,M tok/年
-ideal_tok,y2026,high,,GB300,,research,,0.0,M tok/年
-ideal_tok,y2026,high,,GB300,,idle,,0.0,M tok/年
-ideal_tok,y2026,high,,other,,serve_paid,,缺產出模型,M tok/年
-ideal_tok,y2026,high,,other,,serve_free,,缺產出模型,M tok/年
-ideal_tok,y2026,high,,other,,internal,,缺產出模型,M tok/年
-ideal_tok,y2026,high,,other,,research,,缺產出模型,M tok/年
-ideal_tok,y2026,high,,other,,idle,,缺產出模型,M tok/年
-ideal_tok_total,y2026,low,,,,serve_paid,,21738655245.438923,M tok/年
-ideal_tok_total,y2026,low,,,,serve_free,,18477856958.623085,M tok/年
-ideal_tok_total,y2026,low,,,,internal,,5434663811.359731,M tok/年
-ideal_tok_total,y2026,low,,,,research,,0.0,M tok/年
-ideal_tok_total,y2026,low,,,,idle,,0.0,M tok/年
-ideal_tok_total,y2026,base,,,,serve_paid,,24758870161.815723,M tok/年
-ideal_tok_total,y2026,base,,,,serve_free,,21045039637.54336,M tok/年
-ideal_tok_total,y2026,base,,,,internal,,6189717540.453931,M tok/年
-ideal_tok_total,y2026,base,,,,research,,0.0,M tok/年
-ideal_tok_total,y2026,base,,,,idle,,0.0,M tok/年
-ideal_tok_total,y2026,high,,,,serve_paid,,27135318029.332253,M tok/年
-ideal_tok_total,y2026,high,,,,serve_free,,23065020324.93241,M tok/年
-ideal_tok_total,y2026,high,,,,internal,,6783829507.333063,M tok/年
-ideal_tok_total,y2026,high,,,,research,,0.0,M tok/年
-ideal_tok_total,y2026,high,,,,idle,,0.0,M tok/年
-theory_tok,y2026,low,,H100,,serve_paid,,4939878529.052572,M tok/年
-theory_tok,y2026,low,,H100,,serve_free,,4198896749.6946855,M tok/年
-theory_tok,y2026,low,,H100,,internal,,1234969632.263143,M tok/年
-theory_tok,y2026,low,,H100,,research,,0.0,M tok/年
-theory_tok,y2026,low,,H100,,idle,,0.0,M tok/年
-theory_tok,y2026,low,,GB200,,serve_paid,,12029127584.118013,M tok/年
-theory_tok,y2026,low,,GB200,,serve_free,,10224758446.500309,M tok/年
-theory_tok,y2026,low,,GB200,,internal,,3007281896.0295033,M tok/年
-theory_tok,y2026,low,,GB200,,research,,0.0,M tok/年
-theory_tok,y2026,low,,GB200,,idle,,0.0,M tok/年
-theory_tok,y2026,low,,GB300,,serve_paid,,2595783607.7244473,M tok/年
-theory_tok,y2026,low,,GB300,,serve_free,,2206416066.56578,M tok/年
-theory_tok,y2026,low,,GB300,,internal,,648945901.9311118,M tok/年
-theory_tok,y2026,low,,GB300,,research,,0.0,M tok/年
-theory_tok,y2026,low,,GB300,,idle,,0.0,M tok/年
-theory_tok,y2026,low,,other,,serve_paid,,缺產出模型,M tok/年
-theory_tok,y2026,low,,other,,serve_free,,缺產出模型,M tok/年
-theory_tok,y2026,low,,other,,internal,,缺產出模型,M tok/年
-theory_tok,y2026,low,,other,,research,,缺產出模型,M tok/年
-theory_tok,y2026,low,,other,,idle,,缺產出模型,M tok/年
-theory_tok,y2026,base,,H100,,serve_paid,,4127491762.3486247,M tok/年
-theory_tok,y2026,base,,H100,,serve_free,,3508367997.996331,M tok/年
-theory_tok,y2026,base,,H100,,internal,,1031872940.5871562,M tok/年
-theory_tok,y2026,base,,H100,,research,,0.0,M tok/年
-theory_tok,y2026,base,,H100,,idle,,0.0,M tok/年
-theory_tok,y2026,base,,GB200,,serve_paid,,14261815971.698856,M tok/年
-theory_tok,y2026,base,,GB200,,serve_free,,12122543575.944025,M tok/年
-theory_tok,y2026,base,,GB200,,internal,,3565453992.924714,M tok/年
-theory_tok,y2026,base,,GB200,,research,,0.0,M tok/年
-theory_tok,y2026,base,,GB200,,idle,,0.0,M tok/年
-theory_tok,y2026,base,,GB300,,serve_paid,,3893675411.586672,M tok/年
-theory_tok,y2026,base,,GB300,,serve_free,,3309624099.8486705,M tok/年
-theory_tok,y2026,base,,GB300,,internal,,973418852.896668,M tok/年
-theory_tok,y2026,base,,GB300,,research,,0.0,M tok/年
-theory_tok,y2026,base,,GB300,,idle,,0.0,M tok/年
-theory_tok,y2026,base,,other,,serve_paid,,缺產出模型,M tok/年
-theory_tok,y2026,base,,other,,serve_free,,缺產出模型,M tok/年
-theory_tok,y2026,base,,other,,internal,,缺產出模型,M tok/年
-theory_tok,y2026,base,,other,,research,,缺產出模型,M tok/年
-theory_tok,y2026,base,,other,,idle,,缺產出模型,M tok/年
-theory_tok,y2026,high,,H100,,serve_paid,,2735714651.6704345,M tok/年
-theory_tok,y2026,high,,H100,,serve_free,,2325357453.9198694,M tok/年
-theory_tok,y2026,high,,H100,,internal,,683928662.9176086,M tok/年
-theory_tok,y2026,high,,H100,,research,,0.0,M tok/年
-theory_tok,y2026,high,,H100,,idle,,0.0,M tok/年
-theory_tok,y2026,high,,GB200,,serve_paid,,16494504359.279697,M tok/年
-theory_tok,y2026,high,,GB200,,serve_free,,14020328705.387741,M tok/年
-theory_tok,y2026,high,,GB200,,internal,,4123626089.8199244,M tok/年
-theory_tok,y2026,high,,GB200,,research,,0.0,M tok/年
-theory_tok,y2026,high,,GB200,,idle,,0.0,M tok/年
-theory_tok,y2026,high,,GB300,,serve_paid,,5191567215.4488945,M tok/年
-theory_tok,y2026,high,,GB300,,serve_free,,4412832133.13156,M tok/年
-theory_tok,y2026,high,,GB300,,internal,,1297891803.8622236,M tok/年
-theory_tok,y2026,high,,GB300,,research,,0.0,M tok/年
-theory_tok,y2026,high,,GB300,,idle,,0.0,M tok/年
-theory_tok,y2026,high,,other,,serve_paid,,缺產出模型,M tok/年
-theory_tok,y2026,high,,other,,serve_free,,缺產出模型,M tok/年
-theory_tok,y2026,high,,other,,internal,,缺產出模型,M tok/年
-theory_tok,y2026,high,,other,,research,,缺產出模型,M tok/年
-theory_tok,y2026,high,,other,,idle,,缺產出模型,M tok/年
-theory_tok_total,y2026,low,,,,serve_paid,,19564789720.895035,M tok/年
-theory_tok_total,y2026,low,,,,serve_free,,16630071262.760775,M tok/年
-theory_tok_total,y2026,low,,,,internal,,4891197430.223759,M tok/年
-theory_tok_total,y2026,low,,,,research,,0.0,M tok/年
-theory_tok_total,y2026,low,,,,idle,,0.0,M tok/年
-theory_tok_total,y2026,base,,,,serve_paid,,22282983145.634155,M tok/年
-theory_tok_total,y2026,base,,,,serve_free,,18940535673.78903,M tok/年
-theory_tok_total,y2026,base,,,,internal,,5570745786.408539,M tok/年
-theory_tok_total,y2026,base,,,,research,,0.0,M tok/年
-theory_tok_total,y2026,base,,,,idle,,0.0,M tok/年
-theory_tok_total,y2026,high,,,,serve_paid,,24421786226.399025,M tok/年
-theory_tok_total,y2026,high,,,,serve_free,,20758518292.43917,M tok/年
-theory_tok_total,y2026,high,,,,internal,,6105446556.599756,M tok/年
-theory_tok_total,y2026,high,,,,research,,0.0,M tok/年
-theory_tok_total,y2026,high,,,,idle,,0.0,M tok/年
-actual_tok,y2026,low,,H100,,serve_paid,,2222945338.0736575,M tok/年
-actual_tok,y2026,low,,H100,,serve_free,,1889503537.3626084,M tok/年
-actual_tok,y2026,low,,H100,,internal,,555736334.5184144,M tok/年
-actual_tok,y2026,low,,H100,,research,,0.0,M tok/年
-actual_tok,y2026,low,,H100,,idle,,0.0,M tok/年
-actual_tok,y2026,low,,GB200,,serve_paid,,5413107412.8531065,M tok/年
-actual_tok,y2026,low,,GB200,,serve_free,,4601141300.925139,M tok/年
-actual_tok,y2026,low,,GB200,,internal,,1353276853.2132766,M tok/年
-actual_tok,y2026,low,,GB200,,research,,0.0,M tok/年
-actual_tok,y2026,low,,GB200,,idle,,0.0,M tok/年
-actual_tok,y2026,low,,GB300,,serve_paid,,1168102623.4760013,M tok/年
-actual_tok,y2026,low,,GB300,,serve_free,,992887229.954601,M tok/年
-actual_tok,y2026,low,,GB300,,internal,,292025655.8690003,M tok/年
-actual_tok,y2026,low,,GB300,,research,,0.0,M tok/年
-actual_tok,y2026,low,,GB300,,idle,,0.0,M tok/年
-actual_tok,y2026,low,,other,,serve_paid,,缺產出模型,M tok/年
-actual_tok,y2026,low,,other,,serve_free,,缺產出模型,M tok/年
-actual_tok,y2026,low,,other,,internal,,缺產出模型,M tok/年
-actual_tok,y2026,low,,other,,research,,缺產出模型,M tok/年
-actual_tok,y2026,low,,other,,idle,,缺產出模型,M tok/年
-actual_tok,y2026,base,,H100,,serve_paid,,1857371293.0568812,M tok/年
-actual_tok,y2026,base,,H100,,serve_free,,1578765599.098349,M tok/年
-actual_tok,y2026,base,,H100,,internal,,464342823.2642203,M tok/年
-actual_tok,y2026,base,,H100,,research,,0.0,M tok/年
-actual_tok,y2026,base,,H100,,idle,,0.0,M tok/年
-actual_tok,y2026,base,,GB200,,serve_paid,,6417817187.264485,M tok/年
-actual_tok,y2026,base,,GB200,,serve_free,,5455144609.174811,M tok/年
-actual_tok,y2026,base,,GB200,,internal,,1604454296.8161213,M tok/年
-actual_tok,y2026,base,,GB200,,research,,0.0,M tok/年
-actual_tok,y2026,base,,GB200,,idle,,0.0,M tok/年
-actual_tok,y2026,base,,GB300,,serve_paid,,1752153935.2140024,M tok/年
-actual_tok,y2026,base,,GB300,,serve_free,,1489330844.9319017,M tok/年
-actual_tok,y2026,base,,GB300,,internal,,438038483.8035006,M tok/年
-actual_tok,y2026,base,,GB300,,research,,0.0,M tok/年
-actual_tok,y2026,base,,GB300,,idle,,0.0,M tok/年
-actual_tok,y2026,base,,other,,serve_paid,,缺產出模型,M tok/年
-actual_tok,y2026,base,,other,,serve_free,,缺產出模型,M tok/年
-actual_tok,y2026,base,,other,,internal,,缺產出模型,M tok/年
-actual_tok,y2026,base,,other,,research,,缺產出模型,M tok/年
-actual_tok,y2026,base,,other,,idle,,缺產出模型,M tok/年
-actual_tok,y2026,high,,H100,,serve_paid,,1231071593.2516956,M tok/年
-actual_tok,y2026,high,,H100,,serve_free,,1046410854.2639413,M tok/年
-actual_tok,y2026,high,,H100,,internal,,307767898.3129239,M tok/年
-actual_tok,y2026,high,,H100,,research,,0.0,M tok/年
-actual_tok,y2026,high,,H100,,idle,,0.0,M tok/年
-actual_tok,y2026,high,,GB200,,serve_paid,,7422526961.675864,M tok/年
-actual_tok,y2026,high,,GB200,,serve_free,,6309147917.424483,M tok/年
-actual_tok,y2026,high,,GB200,,internal,,1855631740.418966,M tok/年
-actual_tok,y2026,high,,GB200,,research,,0.0,M tok/年
-actual_tok,y2026,high,,GB200,,idle,,0.0,M tok/年
-actual_tok,y2026,high,,GB300,,serve_paid,,2336205246.9520025,M tok/年
-actual_tok,y2026,high,,GB300,,serve_free,,1985774459.909202,M tok/年
-actual_tok,y2026,high,,GB300,,internal,,584051311.7380006,M tok/年
-actual_tok,y2026,high,,GB300,,research,,0.0,M tok/年
-actual_tok,y2026,high,,GB300,,idle,,0.0,M tok/年
-actual_tok,y2026,high,,other,,serve_paid,,缺產出模型,M tok/年
-actual_tok,y2026,high,,other,,serve_free,,缺產出模型,M tok/年
-actual_tok,y2026,high,,other,,internal,,缺產出模型,M tok/年
-actual_tok,y2026,high,,other,,research,,缺產出模型,M tok/年
-actual_tok,y2026,high,,other,,idle,,缺產出模型,M tok/年
-actual_tok_total,y2026,low,,,,serve_paid,,8804155374.402765,M tok/年
-actual_tok_total,y2026,low,,,,serve_free,,7483532068.24235,M tok/年
-actual_tok_total,y2026,low,,,,internal,,2201038843.6006913,M tok/年
-actual_tok_total,y2026,low,,,,research,,0.0,M tok/年
-actual_tok_total,y2026,low,,,,idle,,0.0,M tok/年
-actual_tok_total,y2026,base,,,,serve_paid,,10027342415.535368,M tok/年
-actual_tok_total,y2026,base,,,,serve_free,,8523241053.205063,M tok/年
-actual_tok_total,y2026,base,,,,internal,,2506835603.883842,M tok/年
-actual_tok_total,y2026,base,,,,research,,0.0,M tok/年
-actual_tok_total,y2026,base,,,,idle,,0.0,M tok/年
-actual_tok_total,y2026,high,,,,serve_paid,,10989803801.879562,M tok/年
-actual_tok_total,y2026,high,,,,serve_free,,9341333231.597628,M tok/年
-actual_tok_total,y2026,high,,,,internal,,2747450950.4698906,M tok/年
-actual_tok_total,y2026,high,,,,research,,0.0,M tok/年
-actual_tok_total,y2026,high,,,,idle,,0.0,M tok/年
-actual_tok_serving,y2026,low,,,,,,18488726286.245808,M tok/年
-actual_tok_serving,y2026,base,,,,,,21057419072.624275,M tok/年
-actual_tok_serving,y2026,high,,,,,,23078587983.94708,M tok/年
-tok_share_fresh,,,,,L1,,,0.39999999999999997,比例
-tok_share_fresh,,,,,L2,,,0.39999999999999997,比例
-tok_share_fresh,,,,,L3,,,0.39999999999999997,比例
-tok_share_fresh,,,,,L4,,,0.39999999999999997,比例
-tok_share_cached,,,,,L1,,,0.48888888888888893,比例
-tok_share_cached,,,,,L2,,,0.48888888888888893,比例
-tok_share_cached,,,,,L3,,,0.48888888888888893,比例
-tok_share_cached,,,,,L4,,,0.48888888888888893,比例
-tok_share_out,,,,,L1,,,0.1111111111111111,比例
-tok_share_out,,,,,L2,,,0.1111111111111111,比例
-tok_share_out,,,,,L3,,,0.1111111111111111,比例
-tok_share_out,,,,,L4,,,0.1111111111111111,比例
-unit_price,,,,,L1,,,7.84,USD/Mtok
-unit_price,,,,,L2,,,1.96,USD/Mtok
-unit_price,,,,,L3,,,0.98,USD/Mtok
-unit_price,,,,,L4,,,0.10044444444444445,USD/Mtok
-paid_tok_level,y2026,low,,,L1,,,2201038843.6006913,M tok/年
-paid_tok_level,y2026,low,,,L2,,,2201038843.6006913,M tok/年
-paid_tok_level,y2026,low,,,L3,,,2201038843.6006913,M tok/年
-paid_tok_level,y2026,low,,,L4,,,2201038843.6006913,M tok/年
-paid_tok_level,y2026,base,,,L1,,,2506835603.883842,M tok/年
-paid_tok_level,y2026,base,,,L2,,,2506835603.883842,M tok/年
-paid_tok_level,y2026,base,,,L3,,,2506835603.883842,M tok/年
-paid_tok_level,y2026,base,,,L4,,,2506835603.883842,M tok/年
-paid_tok_level,y2026,high,,,L1,,,2747450950.4698906,M tok/年
-paid_tok_level,y2026,high,,,L2,,,2747450950.4698906,M tok/年
-paid_tok_level,y2026,high,,,L3,,,2747450950.4698906,M tok/年
-paid_tok_level,y2026,high,,,L4,,,2747450950.4698906,M tok/年
-revenue_level,y2026,low,,,L1,,,17.256144533829417,十億美元
-revenue_level,y2026,low,,,L2,,,4.314036133457354,十億美元
-revenue_level,y2026,low,,,L3,,,2.157018066728677,十億美元
-revenue_level,y2026,low,,,L4,,,0.2210821238461139,十億美元
-revenue_level,y2026,base,,,L1,,,19.65359113444932,十億美元
-revenue_level,y2026,base,,,L2,,,4.91339778361233,十億美元
-revenue_level,y2026,base,,,L3,,,2.456698891806165,十億美元
-revenue_level,y2026,base,,,L4,,,0.25179770954566594,十億美元
-revenue_level,y2026,high,,,L1,,,21.540015451683942,十億美元
-revenue_level,y2026,high,,,L2,,,5.3850038629209855,十億美元
-revenue_level,y2026,high,,,L3,,,2.6925019314604928,十億美元
-revenue_level,y2026,high,,,L4,,,0.27596618435830905,十億美元
-revenue_list_basis,y2026,low,,,,,,23.948280857861562,十億美元
-revenue_list_basis,y2026,base,,,,,,27.275485519413486,十億美元
-revenue_list_basis,y2026,high,,,,,,29.893487430423733,十億美元
-ratio_rev_axios,y2026,low,,,,,,2.8394522514411498,倍
-ratio_rev_axios,y2026,base,,,,,,2.4930811937921544,倍
-ratio_rev_axios,y2026,high,,,,,,2.274742957250074,倍
-ratio_rev_wsj,y2026,low,,,,,,2.087832537824375,倍
-ratio_rev_wsj,y2026,base,,,,,,1.8331479366118784,倍
-ratio_rev_wsj,y2026,high,,,,,,1.6726051156250545,倍
-rev_per_gw_axios,y2026,low,,,,,,28.343055591881672,十億美元/GW
-rev_per_gw_axios,y2026,base,,,,,,26.396427033982263,十億美元/GW
-rev_per_gw_axios,y2026,high,,,,,,24.03911248445147,十億美元/GW
-rev_per_gw_wsj,y2026,low,,,,,,20.84048205285417,十億美元/GW
-rev_per_gw_wsj,y2026,base,,,,,,19.40913752498696,十億美元/GW
-rev_per_gw_wsj,y2026,high,,,,,,17.67581800327314,十億美元/GW
-plan_compute_per_gw,y2026,low,,,,,,20.84048205285417,十億美元/GW
-plan_compute_per_gw,y2026,base,,,,,,19.40913752498696,十億美元/GW
-plan_compute_per_gw,y2026,high,,,,,,17.67581800327314,十億美元/GW
-plan_inference_per_serving_gw,y2026,low,,,,,,15.88382686190507,十億美元/GW
-plan_inference_per_serving_gw,y2026,base,,,,,,14.792910221746816,十億美元/GW
-plan_inference_per_serving_gw,y2026,high,,,,,,13.471839667359525,十億美元/GW
-ref_cost_share_paid_2025,,,,,,,,0.23696682464454974,比例
-ref_cost_share_free_2025,,,,,,,,0.20537124802527643,比例
-ref_cost_share_rd_2025,,,,,,,,0.5576619273301737,比例
-ref_plan_inference_share_2026,,,,,,,,0.282,比例
-api_tok_year_floor,,,,,,,,7884000000.0,M tok/年
-ratio_api_floor_to_paid,y2026,low,,,,,,0.8954862408405435,倍
-ratio_api_floor_to_paid,y2026,base,,,,,,0.7862502020261434,倍
-ratio_api_floor_to_paid,y2026,high,,,,,,0.7173922430400091,倍
-ledger_gw_cp,y2026,low,,,,,azure,0.47965755,GW
-ledger_gw_cp,y2026,low,,,,,oracle,0.4320055,GW
-ledger_gw_cp,y2026,low,,,,,coreweave,0.0935137,GW
-ledger_gw_cp,y2026,low,,,,,aws_nvidia,0.0,GW
-ledger_gw_cp,y2026,low,,,,,aws_trainium,0.0,GW
-ledger_gw_cp,y2026,low,,,,,cerebras,0.0,GW
-ledger_gw_cp,y2026,base,,,,,azure,0.7669863250000001,GW
-ledger_gw_cp,y2026,base,,,,,oracle,0.4320055,GW
-ledger_gw_cp,y2026,base,,,,,coreweave,0.21236439999999998,GW
-ledger_gw_cp,y2026,base,,,,,aws_nvidia,0.0,GW
-ledger_gw_cp,y2026,base,,,,,aws_trainium,0.0,GW
-ledger_gw_cp,y2026,base,,,,,cerebras,0.0,GW
-ledger_gw_cp,y2026,high,,,,,azure,1.1493151,GW
-ledger_gw_cp,y2026,high,,,,,oracle,0.4320055,GW
-ledger_gw_cp,y2026,high,,,,,coreweave,0.4754028,GW
-ledger_gw_cp,y2026,high,,,,,aws_nvidia,0.0,GW
-ledger_gw_cp,y2026,high,,,,,aws_trainium,0.0,GW
-ledger_gw_cp,y2026,high,,,,,cerebras,0.0,GW
-diff_gw_cp,y2026,low,,,,,azure,-1.50434245,GW
-diff_gw_cp,y2026,low,,,,,oracle,0.4320055,GW
-diff_gw_cp,y2026,low,,,,,coreweave,-0.1554863,GW
-diff_gw_cp,y2026,low,,,,,aws_nvidia,-0.226,GW
-diff_gw_cp,y2026,low,,,,,aws_trainium,-0.25,GW
-diff_gw_cp,y2026,low,,,,,cerebras,-0.125,GW
-diff_gw_cp,y2026,base,,,,,azure,-1.217013675,GW
-diff_gw_cp,y2026,base,,,,,oracle,0.4320055,GW
-diff_gw_cp,y2026,base,,,,,coreweave,-0.03663560000000002,GW
-diff_gw_cp,y2026,base,,,,,aws_nvidia,-0.226,GW
-diff_gw_cp,y2026,base,,,,,aws_trainium,-0.25,GW
-diff_gw_cp,y2026,base,,,,,cerebras,-0.125,GW
-diff_gw_cp,y2026,high,,,,,azure,-0.8346849000000001,GW
-diff_gw_cp,y2026,high,,,,,oracle,0.4320055,GW
-diff_gw_cp,y2026,high,,,,,coreweave,0.22640280000000002,GW
-diff_gw_cp,y2026,high,,,,,aws_nvidia,-0.226,GW
-diff_gw_cp,y2026,high,,,,,aws_trainium,-0.25,GW
-diff_gw_cp,y2026,high,,,,,cerebras,-0.125,GW
+name,year,case,ecase,site,chip,level,use,claim,cmpgrp,value,unit
+site_split,,,,abilene,,,,,,1.0,比例
+site_split,,,,fw_atlanta_gb200,,,,,,0.5,比例
+site_split,,,,fw_atlanta_gb300,,,,,,0.5,比例
+site_split,,,,fw_wisconsin,,,,,,1.0,比例
+site_split,,,,goodyear,,,,,,1.0,比例
+site_split,,,,osmium,,,,,,1.0,比例
+site_split,,,,cw_denton,,,,,,1.0,比例
+site_split,,,,cw_helios,,,,,,1.0,比例
+site_split,,,,cw_ellendale,,,,,,1.0,比例
+site_split,,,,cw_chester,,,,,,1.0,比例
+site_split,,,,cw_marble,,,,,,1.0,比例
+site_split,,,,cw_norway,,,,,,1.0,比例
+site_split,,,,cw_dalton,,,,,,1.0,比例
+site_split,,,,cw_muskogee,,,,,,1.0,比例
+site_split,,,,untracked_legacy,,,,,,1.0,比例
+tracked_end2025_mw,,low,,,,,,,,506.0,MW
+tracked_end2025_mw,,base,,,,,,,,735.25,MW
+tracked_end2025_mw,,high,,,,,,,,1128.0,MW
+untracked_it_mw,,low,,,,,,,,1394.0,MW
+untracked_it_mw,,base,,,,,,,,1164.75,MW
+untracked_it_mw,,high,,,,,,,,772.0,MW
+site_it_mw,y2026,low,,abilene,,,,,,432.0055,MW
+site_it_mw,y2026,low,,fw_atlanta_gb200,,,,,,123.61645,MW
+site_it_mw,y2026,low,,fw_atlanta_gb300,,,,,,123.61645,MW
+site_it_mw,y2026,low,,fw_wisconsin,,,,,,131.42465,MW
+site_it_mw,y2026,low,,goodyear,,,,,,101.0,MW
+site_it_mw,y2026,low,,osmium,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_denton,,,,,,93.5137,MW
+site_it_mw,y2026,low,,cw_helios,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_ellendale,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_chester,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_marble,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_norway,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_dalton,,,,,,0.0,MW
+site_it_mw,y2026,low,,cw_muskogee,,,,,,0.0,MW
+site_it_mw,y2026,low,,untracked_legacy,,,,,,1394.0,MW
+site_it_mw,y2026,base,,abilene,,,,,,432.0055,MW
+site_it_mw,y2026,base,,fw_atlanta_gb200,,,,,,185.424675,MW
+site_it_mw,y2026,base,,fw_atlanta_gb300,,,,,,185.424675,MW
+site_it_mw,y2026,base,,fw_wisconsin,,,,,,197.136975,MW
+site_it_mw,y2026,base,,goodyear,,,,,,151.5,MW
+site_it_mw,y2026,base,,osmium,,,,,,47.5,MW
+site_it_mw,y2026,base,,cw_denton,,,,,,140.27055000000001,MW
+site_it_mw,y2026,base,,cw_helios,,,,,,11.21095,MW
+site_it_mw,y2026,base,,cw_ellendale,,,,,,17.0137,MW
+site_it_mw,y2026,base,,cw_chester,,,,,,15.2637,MW
+site_it_mw,y2026,base,,cw_marble,,,,,,12.01645,MW
+site_it_mw,y2026,base,,cw_norway,,,,,,10.5,MW
+site_it_mw,y2026,base,,cw_dalton,,,,,,6.0411,MW
+site_it_mw,y2026,base,,cw_muskogee,,,,,,0.04795,MW
+site_it_mw,y2026,base,,untracked_legacy,,,,,,1164.75,MW
+site_it_mw,y2026,high,,abilene,,,,,,432.0055,MW
+site_it_mw,y2026,high,,fw_atlanta_gb200,,,,,,247.2329,MW
+site_it_mw,y2026,high,,fw_atlanta_gb300,,,,,,247.2329,MW
+site_it_mw,y2026,high,,fw_wisconsin,,,,,,262.8493,MW
+site_it_mw,y2026,high,,goodyear,,,,,,202.0,MW
+site_it_mw,y2026,high,,osmium,,,,,,190.0,MW
+site_it_mw,y2026,high,,cw_denton,,,,,,187.0274,MW
+site_it_mw,y2026,high,,cw_helios,,,,,,44.8438,MW
+site_it_mw,y2026,high,,cw_ellendale,,,,,,68.0548,MW
+site_it_mw,y2026,high,,cw_chester,,,,,,61.0548,MW
+site_it_mw,y2026,high,,cw_marble,,,,,,48.0658,MW
+site_it_mw,y2026,high,,cw_norway,,,,,,42.0,MW
+site_it_mw,y2026,high,,cw_dalton,,,,,,24.1644,MW
+site_it_mw,y2026,high,,cw_muskogee,,,,,,0.1918,MW
+site_it_mw,y2026,high,,untracked_legacy,,,,,,772.0,MW
+fleet_it_mw,y2026,low,,abilene,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,abilene,GB200,,,,,432.0055,MW
+fleet_it_mw,y2026,low,,abilene,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,abilene,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb200,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb200,GB200,,,,,123.61645,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb200,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb200,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb300,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb300,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb300,GB300,,,,,123.61645,MW
+fleet_it_mw,y2026,low,,fw_atlanta_gb300,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_wisconsin,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_wisconsin,GB200,,,,,131.42465,MW
+fleet_it_mw,y2026,low,,fw_wisconsin,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,fw_wisconsin,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,goodyear,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,goodyear,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,goodyear,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,goodyear,Other,,,,,101.0,MW
+fleet_it_mw,y2026,low,,osmium,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,osmium,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,osmium,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,osmium,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_denton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_denton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_denton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_denton,Other,,,,,93.5137,MW
+fleet_it_mw,y2026,low,,cw_helios,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_helios,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_helios,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_helios,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_ellendale,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_ellendale,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_ellendale,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_ellendale,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_chester,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_chester,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_chester,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_chester,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_marble,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_marble,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_marble,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_marble,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_norway,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_norway,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_norway,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_norway,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_dalton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_dalton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_dalton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_dalton,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_muskogee,H100,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_muskogee,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_muskogee,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,cw_muskogee,Other,,,,,0.0,MW
+fleet_it_mw,y2026,low,,untracked_legacy,H100,,,,,1394.0,MW
+fleet_it_mw,y2026,low,,untracked_legacy,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,low,,untracked_legacy,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,low,,untracked_legacy,Other,,,,,0.0,MW
+fleet_it_mw,y2026,base,,abilene,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,abilene,GB200,,,,,432.0055,MW
+fleet_it_mw,y2026,base,,abilene,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,abilene,Other,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb200,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb200,GB200,,,,,185.424675,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb200,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb200,Other,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb300,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb300,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb300,GB300,,,,,185.424675,MW
+fleet_it_mw,y2026,base,,fw_atlanta_gb300,Other,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_wisconsin,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_wisconsin,GB200,,,,,197.136975,MW
+fleet_it_mw,y2026,base,,fw_wisconsin,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,fw_wisconsin,Other,,,,,0.0,MW
+fleet_it_mw,y2026,base,,goodyear,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,goodyear,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,goodyear,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,goodyear,Other,,,,,151.5,MW
+fleet_it_mw,y2026,base,,osmium,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,osmium,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,osmium,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,osmium,Other,,,,,47.5,MW
+fleet_it_mw,y2026,base,,cw_denton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_denton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_denton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_denton,Other,,,,,140.27055000000001,MW
+fleet_it_mw,y2026,base,,cw_helios,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_helios,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_helios,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_helios,Other,,,,,11.21095,MW
+fleet_it_mw,y2026,base,,cw_ellendale,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_ellendale,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_ellendale,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_ellendale,Other,,,,,17.0137,MW
+fleet_it_mw,y2026,base,,cw_chester,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_chester,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_chester,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_chester,Other,,,,,15.2637,MW
+fleet_it_mw,y2026,base,,cw_marble,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_marble,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_marble,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_marble,Other,,,,,12.01645,MW
+fleet_it_mw,y2026,base,,cw_norway,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_norway,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_norway,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_norway,Other,,,,,10.5,MW
+fleet_it_mw,y2026,base,,cw_dalton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_dalton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_dalton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_dalton,Other,,,,,6.0411,MW
+fleet_it_mw,y2026,base,,cw_muskogee,H100,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_muskogee,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_muskogee,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,cw_muskogee,Other,,,,,0.04795,MW
+fleet_it_mw,y2026,base,,untracked_legacy,H100,,,,,1164.75,MW
+fleet_it_mw,y2026,base,,untracked_legacy,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,base,,untracked_legacy,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,base,,untracked_legacy,Other,,,,,0.0,MW
+fleet_it_mw,y2026,high,,abilene,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,abilene,GB200,,,,,432.0055,MW
+fleet_it_mw,y2026,high,,abilene,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,abilene,Other,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb200,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb200,GB200,,,,,247.2329,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb200,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb200,Other,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb300,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb300,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb300,GB300,,,,,247.2329,MW
+fleet_it_mw,y2026,high,,fw_atlanta_gb300,Other,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_wisconsin,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_wisconsin,GB200,,,,,262.8493,MW
+fleet_it_mw,y2026,high,,fw_wisconsin,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,fw_wisconsin,Other,,,,,0.0,MW
+fleet_it_mw,y2026,high,,goodyear,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,goodyear,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,goodyear,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,goodyear,Other,,,,,202.0,MW
+fleet_it_mw,y2026,high,,osmium,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,osmium,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,osmium,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,osmium,Other,,,,,190.0,MW
+fleet_it_mw,y2026,high,,cw_denton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_denton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_denton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_denton,Other,,,,,187.0274,MW
+fleet_it_mw,y2026,high,,cw_helios,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_helios,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_helios,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_helios,Other,,,,,44.8438,MW
+fleet_it_mw,y2026,high,,cw_ellendale,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_ellendale,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_ellendale,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_ellendale,Other,,,,,68.0548,MW
+fleet_it_mw,y2026,high,,cw_chester,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_chester,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_chester,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_chester,Other,,,,,61.0548,MW
+fleet_it_mw,y2026,high,,cw_marble,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_marble,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_marble,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_marble,Other,,,,,48.0658,MW
+fleet_it_mw,y2026,high,,cw_norway,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_norway,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_norway,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_norway,Other,,,,,42.0,MW
+fleet_it_mw,y2026,high,,cw_dalton,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_dalton,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_dalton,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_dalton,Other,,,,,24.1644,MW
+fleet_it_mw,y2026,high,,cw_muskogee,H100,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_muskogee,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_muskogee,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,cw_muskogee,Other,,,,,0.1918,MW
+fleet_it_mw,y2026,high,,untracked_legacy,H100,,,,,772.0,MW
+fleet_it_mw,y2026,high,,untracked_legacy,GB200,,,,,0.0,MW
+fleet_it_mw,y2026,high,,untracked_legacy,GB300,,,,,0.0,MW
+fleet_it_mw,y2026,high,,untracked_legacy,Other,,,,,0.0,MW
+check_site_chip,,,,abilene,,,,,,1.0,0/1
+check_site_chip,,,,fw_atlanta_gb200,,,,,,1.0,0/1
+check_site_chip,,,,fw_atlanta_gb300,,,,,,1.0,0/1
+check_site_chip,,,,fw_wisconsin,,,,,,1.0,0/1
+check_site_chip,,,,goodyear,,,,,,1.0,0/1
+check_site_chip,,,,osmium,,,,,,1.0,0/1
+check_site_chip,,,,cw_denton,,,,,,1.0,0/1
+check_site_chip,,,,cw_helios,,,,,,1.0,0/1
+check_site_chip,,,,cw_ellendale,,,,,,1.0,0/1
+check_site_chip,,,,cw_chester,,,,,,1.0,0/1
+check_site_chip,,,,cw_marble,,,,,,1.0,0/1
+check_site_chip,,,,cw_norway,,,,,,1.0,0/1
+check_site_chip,,,,cw_dalton,,,,,,1.0,0/1
+check_site_chip,,,,cw_muskogee,,,,,,1.0,0/1
+check_site_chip,,,,untracked_legacy,,,,,,1.0,0/1
+gw,y2026,low,,,H100,,,,,1.394,GW
+gw,y2026,low,,,GB200,,,,,0.6870466000000001,GW
+gw,y2026,low,,,GB300,,,,,0.12361645,GW
+gw,y2026,low,,,Other,,,,,0.1945137,GW
+gw,y2026,base,,,H100,,,,,1.16475,GW
+gw,y2026,base,,,GB200,,,,,0.81456715,GW
+gw,y2026,base,,,GB300,,,,,0.185424675,GW
+gw,y2026,base,,,Other,,,,,0.4113644,GW
+gw,y2026,high,,,H100,,,,,0.772,GW
+gw,y2026,high,,,GB200,,,,,0.9420877000000001,GW
+gw,y2026,high,,,GB300,,,,,0.2472329,GW
+gw,y2026,high,,,Other,,,,,0.8674027999999998,GW
+gw_total,y2026,low,,,,,,,,2.39917675,GW
+gw_total,y2026,base,,,,,,,,2.576106225,GW
+gw_total,y2026,high,,,,,,,,2.8287234,GW
+gw_modeled,y2026,low,,,,,,,,2.20466305,GW
+gw_modeled,y2026,base,,,,,,,,2.164741825,GW
+gw_modeled,y2026,high,,,,,,,,1.9613206,GW
+gw_no_model,y2026,low,,,,,,,,0.1945136999999999,GW
+gw_no_model,y2026,base,,,,,,,,0.4113644000000001,GW
+gw_no_model,y2026,high,,,,,,,,0.8674027999999998,GW
+gw_modeled_share,y2026,low,,,,,,,,0.9189248145223148,比例
+gw_modeled_share,y2026,base,,,,,,,,0.8403154357503251,比例
+gw_modeled_share,y2026,high,,,,,,,,0.6933589194334094,比例
+use_share,y2026,,,,,,serve_paid,,,0.2,比例
+use_share,y2026,,,,,,serve_free,,,0.17,比例
+use_share,y2026,,,,,,internal,,,0.05,比例
+use_share,y2026,,,,,,research,,,0.48,比例
+use_share,y2026,,,,,,idle,,,0.1,比例
+use_share_sum,y2026,,,,,,,,,0.9999999999999999,比例
+check_use_sum,y2026,,,,,,,,,1.0,0/1
+gw_use,y2026,low,,,H100,,serve_paid,,,0.2788,GW
+gw_use,y2026,low,,,H100,,serve_free,,,0.23698,GW
+gw_use,y2026,low,,,H100,,internal,,,0.0697,GW
+gw_use,y2026,low,,,H100,,research,,,0.6691199999999999,GW
+gw_use,y2026,low,,,H100,,idle,,,0.1394,GW
+gw_use,y2026,low,,,GB200,,serve_paid,,,0.13740932000000003,GW
+gw_use,y2026,low,,,GB200,,serve_free,,,0.11679792200000001,GW
+gw_use,y2026,low,,,GB200,,internal,,,0.03435233000000001,GW
+gw_use,y2026,low,,,GB200,,research,,,0.329782368,GW
+gw_use,y2026,low,,,GB200,,idle,,,0.06870466000000001,GW
+gw_use,y2026,low,,,GB300,,serve_paid,,,0.024723290000000002,GW
+gw_use,y2026,low,,,GB300,,serve_free,,,0.021014796500000002,GW
+gw_use,y2026,low,,,GB300,,internal,,,0.0061808225000000005,GW
+gw_use,y2026,low,,,GB300,,research,,,0.059335896,GW
+gw_use,y2026,low,,,GB300,,idle,,,0.012361645000000001,GW
+gw_use,y2026,low,,,Other,,serve_paid,,,0.038902740000000005,GW
+gw_use,y2026,low,,,Other,,serve_free,,,0.033067329000000006,GW
+gw_use,y2026,low,,,Other,,internal,,,0.009725685000000001,GW
+gw_use,y2026,low,,,Other,,research,,,0.093366576,GW
+gw_use,y2026,low,,,Other,,idle,,,0.019451370000000003,GW
+gw_use,y2026,base,,,H100,,serve_paid,,,0.23295,GW
+gw_use,y2026,base,,,H100,,serve_free,,,0.1980075,GW
+gw_use,y2026,base,,,H100,,internal,,,0.0582375,GW
+gw_use,y2026,base,,,H100,,research,,,0.5590799999999999,GW
+gw_use,y2026,base,,,H100,,idle,,,0.116475,GW
+gw_use,y2026,base,,,GB200,,serve_paid,,,0.16291343000000003,GW
+gw_use,y2026,base,,,GB200,,serve_free,,,0.1384764155,GW
+gw_use,y2026,base,,,GB200,,internal,,,0.040728357500000006,GW
+gw_use,y2026,base,,,GB200,,research,,,0.390992232,GW
+gw_use,y2026,base,,,GB200,,idle,,,0.08145671500000001,GW
+gw_use,y2026,base,,,GB300,,serve_paid,,,0.037084935000000006,GW
+gw_use,y2026,base,,,GB300,,serve_free,,,0.03152219475,GW
+gw_use,y2026,base,,,GB300,,internal,,,0.009271233750000002,GW
+gw_use,y2026,base,,,GB300,,research,,,0.089003844,GW
+gw_use,y2026,base,,,GB300,,idle,,,0.018542467500000003,GW
+gw_use,y2026,base,,,Other,,serve_paid,,,0.08227288,GW
+gw_use,y2026,base,,,Other,,serve_free,,,0.06993194800000001,GW
+gw_use,y2026,base,,,Other,,internal,,,0.02056822,GW
+gw_use,y2026,base,,,Other,,research,,,0.197454912,GW
+gw_use,y2026,base,,,Other,,idle,,,0.04113644,GW
+gw_use,y2026,high,,,H100,,serve_paid,,,0.1544,GW
+gw_use,y2026,high,,,H100,,serve_free,,,0.13124000000000002,GW
+gw_use,y2026,high,,,H100,,internal,,,0.0386,GW
+gw_use,y2026,high,,,H100,,research,,,0.37056,GW
+gw_use,y2026,high,,,H100,,idle,,,0.0772,GW
+gw_use,y2026,high,,,GB200,,serve_paid,,,0.18841754000000002,GW
+gw_use,y2026,high,,,GB200,,serve_free,,,0.160154909,GW
+gw_use,y2026,high,,,GB200,,internal,,,0.047104385000000006,GW
+gw_use,y2026,high,,,GB200,,research,,,0.452202096,GW
+gw_use,y2026,high,,,GB200,,idle,,,0.09420877000000001,GW
+gw_use,y2026,high,,,GB300,,serve_paid,,,0.049446580000000004,GW
+gw_use,y2026,high,,,GB300,,serve_free,,,0.042029593000000004,GW
+gw_use,y2026,high,,,GB300,,internal,,,0.012361645000000001,GW
+gw_use,y2026,high,,,GB300,,research,,,0.118671792,GW
+gw_use,y2026,high,,,GB300,,idle,,,0.024723290000000002,GW
+gw_use,y2026,high,,,Other,,serve_paid,,,0.17348055999999998,GW
+gw_use,y2026,high,,,Other,,serve_free,,,0.14745847599999998,GW
+gw_use,y2026,high,,,Other,,internal,,,0.043370139999999995,GW
+gw_use,y2026,high,,,Other,,research,,,0.4163533439999999,GW
+gw_use,y2026,high,,,Other,,idle,,,0.08674027999999999,GW
+gw_use_total,y2026,low,,,,,serve_paid,,,0.47983535,GW
+gw_use_total,y2026,low,,,,,serve_free,,,0.40786004750000004,GW
+gw_use_total,y2026,low,,,,,internal,,,0.1199588375,GW
+gw_use_total,y2026,low,,,,,research,,,1.1516048399999999,GW
+gw_use_total,y2026,low,,,,,idle,,,0.239917675,GW
+gw_use_total,y2026,base,,,,,serve_paid,,,0.515221245,GW
+gw_use_total,y2026,base,,,,,serve_free,,,0.43793805825000004,GW
+gw_use_total,y2026,base,,,,,internal,,,0.12880531125,GW
+gw_use_total,y2026,base,,,,,research,,,1.236530988,GW
+gw_use_total,y2026,base,,,,,idle,,,0.2576106225,GW
+gw_use_total,y2026,high,,,,,serve_paid,,,0.56574468,GW
+gw_use_total,y2026,high,,,,,serve_free,,,0.480882978,GW
+gw_use_total,y2026,high,,,,,internal,,,0.14143617,GW
+gw_use_total,y2026,high,,,,,research,,,1.3577872319999997,GW
+gw_use_total,y2026,high,,,,,idle,,,0.28287234,GW
+check_research_nonneg,y2026,,,,,,,,,1.0,0/1
+serve_share,y2026,,,,,,,,,0.37,比例
+level_mix_sum,,,,,,,,,,1.0,比例
+check_level_mix,,,,,,,,,,1.0,0/1
+mix_ok,,,,,H100,L1,,,,0.25,比例
+mix_ok,,,,,H100,L2,,,,0.25,比例
+mix_ok,,,,,H100,L3,,,,0.25,比例
+mix_ok,,,,,H100,L4,,,,0.25,比例
+mix_ok,,,,,GB200,L1,,,,0.25,比例
+mix_ok,,,,,GB200,L2,,,,0.25,比例
+mix_ok,,,,,GB200,L3,,,,0.25,比例
+mix_ok,,,,,GB200,L4,,,,0.25,比例
+mix_ok,,,,,GB300,L1,,,,0.25,比例
+mix_ok,,,,,GB300,L2,,,,0.25,比例
+mix_ok,,,,,GB300,L3,,,,0.25,比例
+mix_ok,,,,,GB300,L4,,,,0.25,比例
+mix_ok,,,,,Other,L1,,,,0.0,比例
+mix_ok,,,,,Other,L2,,,,0.0,比例
+mix_ok,,,,,Other,L3,,,,0.0,比例
+mix_ok,,,,,Other,L4,,,,0.0,比例
+lvl_share,,,,,H100,L1,,,,0.25,比例
+lvl_share,,,,,H100,L2,,,,0.25,比例
+lvl_share,,,,,H100,L3,,,,0.25,比例
+lvl_share,,,,,H100,L4,,,,0.25,比例
+lvl_share,,,,,GB200,L1,,,,0.25,比例
+lvl_share,,,,,GB200,L2,,,,0.25,比例
+lvl_share,,,,,GB200,L3,,,,0.25,比例
+lvl_share,,,,,GB200,L4,,,,0.25,比例
+lvl_share,,,,,GB300,L1,,,,0.25,比例
+lvl_share,,,,,GB300,L2,,,,0.25,比例
+lvl_share,,,,,GB300,L3,,,,0.25,比例
+lvl_share,,,,,GB300,L4,,,,0.25,比例
+lvl_share,,,,,Other,L1,,,,0.0,比例
+lvl_share,,,,,Other,L2,,,,0.0,比例
+lvl_share,,,,,Other,L3,,,,0.0,比例
+lvl_share,,,,,Other,L4,,,,0.0,比例
+tok_gw_lvl_chip,,,low,,H100,L1,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl_chip,,,low,,H100,L2,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl_chip,,,low,,H100,L3,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl_chip,,,low,,H100,L4,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB200,L1,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB200,L2,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB200,L3,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB200,L4,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB300,L1,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB300,L2,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB300,L3,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,low,,GB300,L4,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,low,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,low,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,low,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,low,,Other,L4,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,base,,H100,L1,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl_chip,,,base,,H100,L2,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl_chip,,,base,,H100,L3,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl_chip,,,base,,H100,L4,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB200,L1,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB200,L2,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB200,L3,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB200,L4,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB300,L1,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB300,L2,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB300,L3,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,base,,GB300,L4,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl_chip,,,base,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,base,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,base,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,base,,Other,L4,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,high,,H100,L1,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl_chip,,,high,,H100,L2,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl_chip,,,high,,H100,L3,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl_chip,,,high,,H100,L4,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB200,L1,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB200,L2,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB200,L3,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB200,L4,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB300,L1,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB300,L2,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB300,L3,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl_chip,,,high,,GB300,L4,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl_chip,,,high,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,high,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,high,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl_chip,,,high,,Other,L4,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,low,,H100,L1,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl,,,low,,H100,L2,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl,,,low,,H100,L3,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl,,,low,,H100,L4,,,,1054913136.1376964,M tok/年/GW
+tok_gw_lvl,,,low,,GB200,L1,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,low,,GB200,L2,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,low,,GB200,L3,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,low,,GB200,L4,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,low,,GB300,L1,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,low,,GB300,L2,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,low,,GB300,L3,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,low,,GB300,L4,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,low,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,low,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,low,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,low,,Other,L4,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,base,,H100,L1,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl,,,base,,H100,L2,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl,,,base,,H100,L3,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl,,,base,,H100,L4,,,,4921766428.595341,M tok/年/GW
+tok_gw_lvl,,,base,,GB200,L1,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,base,,GB200,L2,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,base,,GB200,L3,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,base,,GB200,L4,,,,24317304888.21042,M tok/年/GW
+tok_gw_lvl,,,base,,GB300,L1,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,base,,GB300,L2,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,base,,GB300,L3,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,base,,GB300,L4,,,,29164848292.669777,M tok/年/GW
+tok_gw_lvl,,,base,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,base,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,base,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,base,,Other,L4,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,high,,H100,L1,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl,,,high,,H100,L2,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl,,,high,,H100,L3,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl,,,high,,H100,L4,,,,11201479811.064268,M tok/年/GW
+tok_gw_lvl,,,high,,GB200,L1,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl,,,high,,GB200,L2,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl,,,high,,GB200,L3,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl,,,high,,GB200,L4,,,,40840436787.76247,M tok/年/GW
+tok_gw_lvl,,,high,,GB300,L1,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl,,,high,,GB300,L2,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl,,,high,,GB300,L3,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl,,,high,,GB300,L4,,,,41222151272.04373,M tok/年/GW
+tok_gw_lvl,,,high,,Other,L1,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,high,,Other,L2,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,high,,Other,L3,,,,缺產出模型,M tok/年/GW
+tok_gw_lvl,,,high,,Other,L4,,,,缺產出模型,M tok/年/GW
+mix_tok_gw_year,,,low,,H100,,,,,4219652544.5507855,M tok/年/GW
+mix_tok_gw_year,,,low,,GB200,,,,,97269219552.84167,M tok/年/GW
+mix_tok_gw_year,,,low,,GB300,,,,,116659393170.67911,M tok/年/GW
+mix_tok_gw_year,,,low,,Other,,,,,缺產出模型,M tok/年/GW
+mix_tok_gw_year,,,base,,H100,,,,,19687065714.381363,M tok/年/GW
+mix_tok_gw_year,,,base,,GB200,,,,,97269219552.84167,M tok/年/GW
+mix_tok_gw_year,,,base,,GB300,,,,,116659393170.67911,M tok/年/GW
+mix_tok_gw_year,,,base,,Other,,,,,缺產出模型,M tok/年/GW
+mix_tok_gw_year,,,high,,H100,,,,,44805919244.25707,M tok/年/GW
+mix_tok_gw_year,,,high,,GB200,,,,,163361747151.04987,M tok/年/GW
+mix_tok_gw_year,,,high,,GB300,,,,,164888605088.17493,M tok/年/GW
+mix_tok_gw_year,,,high,,Other,,,,,缺產出模型,M tok/年/GW
+ideal_tok_serve,y2026,low,low,,H100,L1,,,,544103097.357101,M tok/年
+ideal_tok_serve,y2026,low,low,,H100,L2,,,,544103097.357101,M tok/年
+ideal_tok_serve,y2026,low,low,,H100,L3,,,,544103097.357101,M tok/年
+ideal_tok_serve,y2026,low,low,,H100,L4,,,,544103097.357101,M tok/年
+ideal_tok_serve,y2026,low,low,,GB200,L1,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,low,,GB200,L2,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,low,,GB200,L3,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,low,,GB200,L4,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,low,,GB300,L1,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,low,,GB300,L2,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,low,,GB300,L3,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,low,,GB300,L4,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,base,,H100,L1,,,,2538548688.5409045,M tok/年
+ideal_tok_serve,y2026,low,base,,H100,L2,,,,2538548688.5409045,M tok/年
+ideal_tok_serve,y2026,low,base,,H100,L3,,,,2538548688.5409045,M tok/年
+ideal_tok_serve,y2026,low,base,,H100,L4,,,,2538548688.5409045,M tok/年
+ideal_tok_serve,y2026,low,base,,GB200,L1,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,base,,GB200,L2,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,base,,GB200,L3,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,base,,GB200,L4,,,,6181635008.505089,M tok/年
+ideal_tok_serve,y2026,low,base,,GB300,L1,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,base,,GB300,L2,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,base,,GB300,L3,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,base,,GB300,L4,,,,1333944353.9695077,M tok/年
+ideal_tok_serve,y2026,low,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,high,,H100,L1,,,,5777499256.950727,M tok/年
+ideal_tok_serve,y2026,low,high,,H100,L2,,,,5777499256.950727,M tok/年
+ideal_tok_serve,y2026,low,high,,H100,L3,,,,5777499256.950727,M tok/年
+ideal_tok_serve,y2026,low,high,,H100,L4,,,,5777499256.950727,M tok/年
+ideal_tok_serve,y2026,low,high,,GB200,L1,,,,10381934797.892435,M tok/年
+ideal_tok_serve,y2026,low,high,,GB200,L2,,,,10381934797.892435,M tok/年
+ideal_tok_serve,y2026,low,high,,GB200,L3,,,,10381934797.892435,M tok/年
+ideal_tok_serve,y2026,low,high,,GB200,L4,,,,10381934797.892435,M tok/年
+ideal_tok_serve,y2026,low,high,,GB300,L1,,,,1885422320.5968213,M tok/年
+ideal_tok_serve,y2026,low,high,,GB300,L2,,,,1885422320.5968213,M tok/年
+ideal_tok_serve,y2026,low,high,,GB300,L3,,,,1885422320.5968213,M tok/年
+ideal_tok_serve,y2026,low,high,,GB300,L4,,,,1885422320.5968213,M tok/年
+ideal_tok_serve,y2026,low,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,low,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,low,,H100,L1,,,,454622727.86706126,M tok/年
+ideal_tok_serve,y2026,base,low,,H100,L2,,,,454622727.86706126,M tok/年
+ideal_tok_serve,y2026,base,low,,H100,L3,,,,454622727.86706126,M tok/年
+ideal_tok_serve,y2026,base,low,,H100,L4,,,,454622727.86706126,M tok/年
+ideal_tok_serve,y2026,base,low,,GB200,L1,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,low,,GB200,L2,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,low,,GB200,L3,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,low,,GB200,L4,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,low,,GB300,L1,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,low,,GB300,L2,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,low,,GB300,L3,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,low,,GB300,L4,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,base,,H100,L1,,,,2121072155.6513765,M tok/年
+ideal_tok_serve,y2026,base,base,,H100,L2,,,,2121072155.6513765,M tok/年
+ideal_tok_serve,y2026,base,base,,H100,L3,,,,2121072155.6513765,M tok/年
+ideal_tok_serve,y2026,base,base,,H100,L4,,,,2121072155.6513765,M tok/年
+ideal_tok_serve,y2026,base,base,,GB200,L1,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,base,,GB200,L2,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,base,,GB200,L3,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,base,,GB200,L4,,,,7328988763.234132,M tok/年
+ideal_tok_serve,y2026,base,base,,GB300,L1,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,base,,GB300,L2,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,base,,GB300,L3,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,base,,GB300,L4,,,,2000916530.9542615,M tok/年
+ideal_tok_serve,y2026,base,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,high,,H100,L1,,,,4827361735.676729,M tok/年
+ideal_tok_serve,y2026,base,high,,H100,L2,,,,4827361735.676729,M tok/年
+ideal_tok_serve,y2026,base,high,,H100,L3,,,,4827361735.676729,M tok/年
+ideal_tok_serve,y2026,base,high,,H100,L4,,,,4827361735.676729,M tok/年
+ideal_tok_serve,y2026,base,high,,GB200,L1,,,,12308892933.616245,M tok/年
+ideal_tok_serve,y2026,base,high,,GB200,L2,,,,12308892933.616245,M tok/年
+ideal_tok_serve,y2026,base,high,,GB200,L3,,,,12308892933.616245,M tok/年
+ideal_tok_serve,y2026,base,high,,GB200,L4,,,,12308892933.616245,M tok/年
+ideal_tok_serve,y2026,base,high,,GB300,L1,,,,2828133480.895232,M tok/年
+ideal_tok_serve,y2026,base,high,,GB300,L2,,,,2828133480.895232,M tok/年
+ideal_tok_serve,y2026,base,high,,GB300,L3,,,,2828133480.895232,M tok/年
+ideal_tok_serve,y2026,base,high,,GB300,L4,,,,2828133480.895232,M tok/年
+ideal_tok_serve,y2026,base,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,base,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,low,,H100,L1,,,,301325388.2063716,M tok/年
+ideal_tok_serve,y2026,high,low,,H100,L2,,,,301325388.2063716,M tok/年
+ideal_tok_serve,y2026,high,low,,H100,L3,,,,301325388.2063716,M tok/年
+ideal_tok_serve,y2026,high,low,,H100,L4,,,,301325388.2063716,M tok/年
+ideal_tok_serve,y2026,high,low,,GB200,L1,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,low,,GB200,L2,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,low,,GB200,L3,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,low,,GB200,L4,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,low,,GB300,L1,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,low,,GB300,L2,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,low,,GB300,L3,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,low,,GB300,L4,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,base,,H100,L1,,,,1405853362.663973,M tok/年
+ideal_tok_serve,y2026,high,base,,H100,L2,,,,1405853362.663973,M tok/年
+ideal_tok_serve,y2026,high,base,,H100,L3,,,,1405853362.663973,M tok/年
+ideal_tok_serve,y2026,high,base,,H100,L4,,,,1405853362.663973,M tok/年
+ideal_tok_serve,y2026,high,base,,GB200,L1,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,base,,GB200,L2,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,base,,GB200,L3,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,base,,GB200,L4,,,,8476342517.963177,M tok/年
+ideal_tok_serve,y2026,high,base,,GB300,L1,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,base,,GB300,L2,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,base,,GB300,L3,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,base,,GB300,L4,,,,2667888707.9390154,M tok/年
+ideal_tok_serve,y2026,high,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,high,,H100,L1,,,,3199590693.2323976,M tok/年
+ideal_tok_serve,y2026,high,high,,H100,L2,,,,3199590693.2323976,M tok/年
+ideal_tok_serve,y2026,high,high,,H100,L3,,,,3199590693.2323976,M tok/年
+ideal_tok_serve,y2026,high,high,,H100,L4,,,,3199590693.2323976,M tok/年
+ideal_tok_serve,y2026,high,high,,GB200,L1,,,,14235851069.340055,M tok/年
+ideal_tok_serve,y2026,high,high,,GB200,L2,,,,14235851069.340055,M tok/年
+ideal_tok_serve,y2026,high,high,,GB200,L3,,,,14235851069.340055,M tok/年
+ideal_tok_serve,y2026,high,high,,GB200,L4,,,,14235851069.340055,M tok/年
+ideal_tok_serve,y2026,high,high,,GB300,L1,,,,3770844641.1936426,M tok/年
+ideal_tok_serve,y2026,high,high,,GB300,L2,,,,3770844641.1936426,M tok/年
+ideal_tok_serve,y2026,high,high,,GB300,L3,,,,3770844641.1936426,M tok/年
+ideal_tok_serve,y2026,high,high,,GB300,L4,,,,3770844641.1936426,M tok/年
+ideal_tok_serve,y2026,high,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_serve,y2026,high,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,low,,H100,L1,,,,294109782.35518974,M tok/年
+ideal_tok_paid,y2026,low,low,,H100,L2,,,,294109782.35518974,M tok/年
+ideal_tok_paid,y2026,low,low,,H100,L3,,,,294109782.35518974,M tok/年
+ideal_tok_paid,y2026,low,low,,H100,L4,,,,294109782.35518974,M tok/年
+ideal_tok_paid,y2026,low,low,,GB200,L1,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,low,,GB200,L2,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,low,,GB200,L3,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,low,,GB200,L4,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,low,,GB300,L1,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,low,,GB300,L2,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,low,,GB300,L3,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,low,,GB300,L4,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,base,,H100,L1,,,,1372188480.292381,M tok/年
+ideal_tok_paid,y2026,low,base,,H100,L2,,,,1372188480.292381,M tok/年
+ideal_tok_paid,y2026,low,base,,H100,L3,,,,1372188480.292381,M tok/年
+ideal_tok_paid,y2026,low,base,,H100,L4,,,,1372188480.292381,M tok/年
+ideal_tok_paid,y2026,low,base,,GB200,L1,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,base,,GB200,L2,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,base,,GB200,L3,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,base,,GB200,L4,,,,3341424328.9216704,M tok/年
+ideal_tok_paid,y2026,low,base,,GB300,L1,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,base,,GB300,L2,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,base,,GB300,L3,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,base,,GB300,L4,,,,721051002.1456798,M tok/年
+ideal_tok_paid,y2026,low,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,high,,H100,L1,,,,3122972571.324718,M tok/年
+ideal_tok_paid,y2026,low,high,,H100,L2,,,,3122972571.324718,M tok/年
+ideal_tok_paid,y2026,low,high,,H100,L3,,,,3122972571.324718,M tok/年
+ideal_tok_paid,y2026,low,high,,H100,L4,,,,3122972571.324718,M tok/年
+ideal_tok_paid,y2026,low,high,,GB200,L1,,,,5611856647.509426,M tok/年
+ideal_tok_paid,y2026,low,high,,GB200,L2,,,,5611856647.509426,M tok/年
+ideal_tok_paid,y2026,low,high,,GB200,L3,,,,5611856647.509426,M tok/年
+ideal_tok_paid,y2026,low,high,,GB200,L4,,,,5611856647.509426,M tok/年
+ideal_tok_paid,y2026,low,high,,GB300,L1,,,,1019147200.3226062,M tok/年
+ideal_tok_paid,y2026,low,high,,GB300,L2,,,,1019147200.3226062,M tok/年
+ideal_tok_paid,y2026,low,high,,GB300,L3,,,,1019147200.3226062,M tok/年
+ideal_tok_paid,y2026,low,high,,GB300,L4,,,,1019147200.3226062,M tok/年
+ideal_tok_paid,y2026,low,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,low,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,low,,H100,L1,,,,245742015.06327635,M tok/年
+ideal_tok_paid,y2026,base,low,,H100,L2,,,,245742015.06327635,M tok/年
+ideal_tok_paid,y2026,base,low,,H100,L3,,,,245742015.06327635,M tok/年
+ideal_tok_paid,y2026,base,low,,H100,L4,,,,245742015.06327635,M tok/年
+ideal_tok_paid,y2026,base,low,,GB200,L1,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,low,,GB200,L2,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,low,,GB200,L3,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,low,,GB200,L4,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,low,,GB300,L1,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,low,,GB300,L2,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,low,,GB300,L3,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,low,,GB300,L4,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,base,,H100,L1,,,,1146525489.5412846,M tok/年
+ideal_tok_paid,y2026,base,base,,H100,L2,,,,1146525489.5412846,M tok/年
+ideal_tok_paid,y2026,base,base,,H100,L3,,,,1146525489.5412846,M tok/年
+ideal_tok_paid,y2026,base,base,,H100,L4,,,,1146525489.5412846,M tok/年
+ideal_tok_paid,y2026,base,base,,GB200,L1,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,base,,GB200,L2,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,base,,GB200,L3,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,base,,GB200,L4,,,,3961615547.6941266,M tok/年
+ideal_tok_paid,y2026,base,base,,GB300,L1,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,base,,GB300,L2,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,base,,GB300,L3,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,base,,GB300,L4,,,,1081576503.21852,M tok/年
+ideal_tok_paid,y2026,base,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,high,,H100,L1,,,,2609384721.987421,M tok/年
+ideal_tok_paid,y2026,base,high,,H100,L2,,,,2609384721.987421,M tok/年
+ideal_tok_paid,y2026,base,high,,H100,L3,,,,2609384721.987421,M tok/年
+ideal_tok_paid,y2026,base,high,,H100,L4,,,,2609384721.987421,M tok/年
+ideal_tok_paid,y2026,base,high,,GB200,L1,,,,6653455639.792566,M tok/年
+ideal_tok_paid,y2026,base,high,,GB200,L2,,,,6653455639.792566,M tok/年
+ideal_tok_paid,y2026,base,high,,GB200,L3,,,,6653455639.792566,M tok/年
+ideal_tok_paid,y2026,base,high,,GB200,L4,,,,6653455639.792566,M tok/年
+ideal_tok_paid,y2026,base,high,,GB300,L1,,,,1528720800.4839094,M tok/年
+ideal_tok_paid,y2026,base,high,,GB300,L2,,,,1528720800.4839094,M tok/年
+ideal_tok_paid,y2026,base,high,,GB300,L3,,,,1528720800.4839094,M tok/年
+ideal_tok_paid,y2026,base,high,,GB300,L4,,,,1528720800.4839094,M tok/年
+ideal_tok_paid,y2026,base,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,base,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,low,,H100,L1,,,,162878588.21966034,M tok/年
+ideal_tok_paid,y2026,high,low,,H100,L2,,,,162878588.21966034,M tok/年
+ideal_tok_paid,y2026,high,low,,H100,L3,,,,162878588.21966034,M tok/年
+ideal_tok_paid,y2026,high,low,,H100,L4,,,,162878588.21966034,M tok/年
+ideal_tok_paid,y2026,high,low,,GB200,L1,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,low,,GB200,L2,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,low,,GB200,L3,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,low,,GB200,L4,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,low,,GB300,L1,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,low,,GB300,L2,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,low,,GB300,L3,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,low,,GB300,L4,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,low,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,low,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,low,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,low,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,base,,H100,L1,,,,759920736.5751207,M tok/年
+ideal_tok_paid,y2026,high,base,,H100,L2,,,,759920736.5751207,M tok/年
+ideal_tok_paid,y2026,high,base,,H100,L3,,,,759920736.5751207,M tok/年
+ideal_tok_paid,y2026,high,base,,H100,L4,,,,759920736.5751207,M tok/年
+ideal_tok_paid,y2026,high,base,,GB200,L1,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,base,,GB200,L2,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,base,,GB200,L3,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,base,,GB200,L4,,,,4581806766.466582,M tok/年
+ideal_tok_paid,y2026,high,base,,GB300,L1,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,base,,GB300,L2,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,base,,GB300,L3,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,base,,GB300,L4,,,,1442102004.2913597,M tok/年
+ideal_tok_paid,y2026,high,base,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,base,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,base,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,base,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,high,,H100,L1,,,,1729508482.8283231,M tok/年
+ideal_tok_paid,y2026,high,high,,H100,L2,,,,1729508482.8283231,M tok/年
+ideal_tok_paid,y2026,high,high,,H100,L3,,,,1729508482.8283231,M tok/年
+ideal_tok_paid,y2026,high,high,,H100,L4,,,,1729508482.8283231,M tok/年
+ideal_tok_paid,y2026,high,high,,GB200,L1,,,,7695054632.0757065,M tok/年
+ideal_tok_paid,y2026,high,high,,GB200,L2,,,,7695054632.0757065,M tok/年
+ideal_tok_paid,y2026,high,high,,GB200,L3,,,,7695054632.0757065,M tok/年
+ideal_tok_paid,y2026,high,high,,GB200,L4,,,,7695054632.0757065,M tok/年
+ideal_tok_paid,y2026,high,high,,GB300,L1,,,,2038294400.6452124,M tok/年
+ideal_tok_paid,y2026,high,high,,GB300,L2,,,,2038294400.6452124,M tok/年
+ideal_tok_paid,y2026,high,high,,GB300,L3,,,,2038294400.6452124,M tok/年
+ideal_tok_paid,y2026,high,high,,GB300,L4,,,,2038294400.6452124,M tok/年
+ideal_tok_paid,y2026,high,high,,Other,L1,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,high,,Other,L2,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,high,,Other,L3,,,,缺產出模型,M tok/年
+ideal_tok_paid,y2026,high,high,,Other,L4,,,,缺產出模型,M tok/年
+ideal_tok_serve_total,y2026,low,low,,,,,,,32238729839.326797,M tok/年
+ideal_tok_serve_total,y2026,low,base,,,,,,,40216512204.062,M tok/年
+ideal_tok_serve_total,y2026,low,high,,,,,,,72179425501.75993,M tok/年
+ideal_tok_serve_total,y2026,base,low,,,,,,,39138112088.22182,M tok/年
+ideal_tok_serve_total,y2026,base,base,,,,,,,45803909799.35908,M tok/年
+ideal_tok_serve_total,y2026,base,high,,,,,,,79857552600.75282,M tok/年
+ideal_tok_serve_total,y2026,high,low,,,,,,,45782226456.434265,M tok/年
+ideal_tok_serve_total,y2026,high,base,,,,,,,50200338354.26467,M tok/年
+ideal_tok_serve_total,y2026,high,high,,,,,,,84825145615.0644,M tok/年
+ideal_tok_paid_total,y2026,low,low,,,,,,,17426340453.69016,M tok/年
+ideal_tok_paid_total,y2026,low,base,,,,,,,21738655245.438923,M tok/年
+ideal_tok_paid_total,y2026,low,high,,,,,,,39015905676.627014,M tok/年
+ideal_tok_paid_total,y2026,base,low,,,,,,,21155736263.903694,M tok/年
+ideal_tok_paid_total,y2026,base,base,,,,,,,24758870161.815727,M tok/年
+ideal_tok_paid_total,y2026,base,high,,,,,,,43166244649.05559,M tok/年
+ideal_tok_paid_total,y2026,high,low,,,,,,,24747149435.910408,M tok/年
+ideal_tok_paid_total,y2026,high,base,,,,,,,27135318029.33225,M tok/年
+ideal_tok_paid_total,y2026,high,high,,,,,,,45851430062.19696,M tok/年
+theory_tok_paid,y2026,low,low,,H100,L1,,,,264698804.11967078,M tok/年
+theory_tok_paid,y2026,low,low,,H100,L2,,,,264698804.11967078,M tok/年
+theory_tok_paid,y2026,low,low,,H100,L3,,,,264698804.11967078,M tok/年
+theory_tok_paid,y2026,low,low,,H100,L4,,,,264698804.11967078,M tok/年
+theory_tok_paid,y2026,low,low,,GB200,L1,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,low,,GB200,L2,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,low,,GB200,L3,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,low,,GB200,L4,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,low,,GB300,L1,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,low,,GB300,L2,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,low,,GB300,L3,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,low,,GB300,L4,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,low,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,low,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,low,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,low,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,base,,H100,L1,,,,1234969632.263143,M tok/年
+theory_tok_paid,y2026,low,base,,H100,L2,,,,1234969632.263143,M tok/年
+theory_tok_paid,y2026,low,base,,H100,L3,,,,1234969632.263143,M tok/年
+theory_tok_paid,y2026,low,base,,H100,L4,,,,1234969632.263143,M tok/年
+theory_tok_paid,y2026,low,base,,GB200,L1,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,base,,GB200,L2,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,base,,GB200,L3,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,base,,GB200,L4,,,,3007281896.0295033,M tok/年
+theory_tok_paid,y2026,low,base,,GB300,L1,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,base,,GB300,L2,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,base,,GB300,L3,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,base,,GB300,L4,,,,648945901.9311118,M tok/年
+theory_tok_paid,y2026,low,base,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,base,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,base,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,base,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,high,,H100,L1,,,,2810675314.1922464,M tok/年
+theory_tok_paid,y2026,low,high,,H100,L2,,,,2810675314.1922464,M tok/年
+theory_tok_paid,y2026,low,high,,H100,L3,,,,2810675314.1922464,M tok/年
+theory_tok_paid,y2026,low,high,,H100,L4,,,,2810675314.1922464,M tok/年
+theory_tok_paid,y2026,low,high,,GB200,L1,,,,5050670982.758484,M tok/年
+theory_tok_paid,y2026,low,high,,GB200,L2,,,,5050670982.758484,M tok/年
+theory_tok_paid,y2026,low,high,,GB200,L3,,,,5050670982.758484,M tok/年
+theory_tok_paid,y2026,low,high,,GB200,L4,,,,5050670982.758484,M tok/年
+theory_tok_paid,y2026,low,high,,GB300,L1,,,,917232480.2903455,M tok/年
+theory_tok_paid,y2026,low,high,,GB300,L2,,,,917232480.2903455,M tok/年
+theory_tok_paid,y2026,low,high,,GB300,L3,,,,917232480.2903455,M tok/年
+theory_tok_paid,y2026,low,high,,GB300,L4,,,,917232480.2903455,M tok/年
+theory_tok_paid,y2026,low,high,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,high,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,high,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,low,high,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,low,,H100,L1,,,,221167813.55694872,M tok/年
+theory_tok_paid,y2026,base,low,,H100,L2,,,,221167813.55694872,M tok/年
+theory_tok_paid,y2026,base,low,,H100,L3,,,,221167813.55694872,M tok/年
+theory_tok_paid,y2026,base,low,,H100,L4,,,,221167813.55694872,M tok/年
+theory_tok_paid,y2026,base,low,,GB200,L1,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,low,,GB200,L2,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,low,,GB200,L3,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,low,,GB200,L4,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,low,,GB300,L1,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,low,,GB300,L2,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,low,,GB300,L3,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,low,,GB300,L4,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,low,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,low,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,low,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,low,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,base,,H100,L1,,,,1031872940.5871562,M tok/年
+theory_tok_paid,y2026,base,base,,H100,L2,,,,1031872940.5871562,M tok/年
+theory_tok_paid,y2026,base,base,,H100,L3,,,,1031872940.5871562,M tok/年
+theory_tok_paid,y2026,base,base,,H100,L4,,,,1031872940.5871562,M tok/年
+theory_tok_paid,y2026,base,base,,GB200,L1,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,base,,GB200,L2,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,base,,GB200,L3,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,base,,GB200,L4,,,,3565453992.924714,M tok/年
+theory_tok_paid,y2026,base,base,,GB300,L1,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,base,,GB300,L2,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,base,,GB300,L3,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,base,,GB300,L4,,,,973418852.896668,M tok/年
+theory_tok_paid,y2026,base,base,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,base,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,base,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,base,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,high,,H100,L1,,,,2348446249.788679,M tok/年
+theory_tok_paid,y2026,base,high,,H100,L2,,,,2348446249.788679,M tok/年
+theory_tok_paid,y2026,base,high,,H100,L3,,,,2348446249.788679,M tok/年
+theory_tok_paid,y2026,base,high,,H100,L4,,,,2348446249.788679,M tok/年
+theory_tok_paid,y2026,base,high,,GB200,L1,,,,5988110075.81331,M tok/年
+theory_tok_paid,y2026,base,high,,GB200,L2,,,,5988110075.81331,M tok/年
+theory_tok_paid,y2026,base,high,,GB200,L3,,,,5988110075.81331,M tok/年
+theory_tok_paid,y2026,base,high,,GB200,L4,,,,5988110075.81331,M tok/年
+theory_tok_paid,y2026,base,high,,GB300,L1,,,,1375848720.4355185,M tok/年
+theory_tok_paid,y2026,base,high,,GB300,L2,,,,1375848720.4355185,M tok/年
+theory_tok_paid,y2026,base,high,,GB300,L3,,,,1375848720.4355185,M tok/年
+theory_tok_paid,y2026,base,high,,GB300,L4,,,,1375848720.4355185,M tok/年
+theory_tok_paid,y2026,base,high,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,high,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,high,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,base,high,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,low,,H100,L1,,,,146590729.39769432,M tok/年
+theory_tok_paid,y2026,high,low,,H100,L2,,,,146590729.39769432,M tok/年
+theory_tok_paid,y2026,high,low,,H100,L3,,,,146590729.39769432,M tok/年
+theory_tok_paid,y2026,high,low,,H100,L4,,,,146590729.39769432,M tok/年
+theory_tok_paid,y2026,high,low,,GB200,L1,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,low,,GB200,L2,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,low,,GB200,L3,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,low,,GB200,L4,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,low,,GB300,L1,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,low,,GB300,L2,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,low,,GB300,L3,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,low,,GB300,L4,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,low,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,low,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,low,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,low,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,base,,H100,L1,,,,683928662.9176086,M tok/年
+theory_tok_paid,y2026,high,base,,H100,L2,,,,683928662.9176086,M tok/年
+theory_tok_paid,y2026,high,base,,H100,L3,,,,683928662.9176086,M tok/年
+theory_tok_paid,y2026,high,base,,H100,L4,,,,683928662.9176086,M tok/年
+theory_tok_paid,y2026,high,base,,GB200,L1,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,base,,GB200,L2,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,base,,GB200,L3,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,base,,GB200,L4,,,,4123626089.8199244,M tok/年
+theory_tok_paid,y2026,high,base,,GB300,L1,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,base,,GB300,L2,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,base,,GB300,L3,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,base,,GB300,L4,,,,1297891803.8622236,M tok/年
+theory_tok_paid,y2026,high,base,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,base,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,base,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,base,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,high,,H100,L1,,,,1556557634.5454907,M tok/年
+theory_tok_paid,y2026,high,high,,H100,L2,,,,1556557634.5454907,M tok/年
+theory_tok_paid,y2026,high,high,,H100,L3,,,,1556557634.5454907,M tok/年
+theory_tok_paid,y2026,high,high,,H100,L4,,,,1556557634.5454907,M tok/年
+theory_tok_paid,y2026,high,high,,GB200,L1,,,,6925549168.868136,M tok/年
+theory_tok_paid,y2026,high,high,,GB200,L2,,,,6925549168.868136,M tok/年
+theory_tok_paid,y2026,high,high,,GB200,L3,,,,6925549168.868136,M tok/年
+theory_tok_paid,y2026,high,high,,GB200,L4,,,,6925549168.868136,M tok/年
+theory_tok_paid,y2026,high,high,,GB300,L1,,,,1834464960.580691,M tok/年
+theory_tok_paid,y2026,high,high,,GB300,L2,,,,1834464960.580691,M tok/年
+theory_tok_paid,y2026,high,high,,GB300,L3,,,,1834464960.580691,M tok/年
+theory_tok_paid,y2026,high,high,,GB300,L4,,,,1834464960.580691,M tok/年
+theory_tok_paid,y2026,high,high,,Other,L1,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,high,,Other,L2,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,high,,Other,L3,,,,缺產出模型,M tok/年
+theory_tok_paid,y2026,high,high,,Other,L4,,,,缺產出模型,M tok/年
+theory_tok_serve_total,y2026,low,low,,,,,,,29014856855.39412,M tok/年
+theory_tok_serve_total,y2026,low,base,,,,,,,36194860983.6558,M tok/年
+theory_tok_serve_total,y2026,low,high,,,,,,,64961482951.58394,M tok/年
+theory_tok_serve_total,y2026,base,low,,,,,,,35224300879.399635,M tok/年
+theory_tok_serve_total,y2026,base,base,,,,,,,41223518819.42317,M tok/年
+theory_tok_serve_total,y2026,base,high,,,,,,,71871797340.67754,M tok/年
+theory_tok_serve_total,y2026,high,low,,,,,,,41204003810.79084,M tok/年
+theory_tok_serve_total,y2026,high,base,,,,,,,45180304518.8382,M tok/年
+theory_tok_serve_total,y2026,high,high,,,,,,,76342631053.55797,M tok/年
+theory_tok_paid_total,y2026,low,low,,,,,,,15683706408.321144,M tok/年
+theory_tok_paid_total,y2026,low,base,,,,,,,19564789720.895027,M tok/年
+theory_tok_paid_total,y2026,low,high,,,,,,,35114315108.9643,M tok/年
+theory_tok_paid_total,y2026,base,low,,,,,,,19040162637.51332,M tok/年
+theory_tok_paid_total,y2026,base,base,,,,,,,22282983145.634148,M tok/年
+theory_tok_paid_total,y2026,base,high,,,,,,,38849620184.15002,M tok/年
+theory_tok_paid_total,y2026,high,low,,,,,,,22272434492.31937,M tok/年
+theory_tok_paid_total,y2026,high,base,,,,,,,24421786226.39903,M tok/年
+theory_tok_paid_total,y2026,high,high,,,,,,,41266287055.977264,M tok/年
+actual_tok_paid,y2026,low,low,,H100,L1,,,,119114461.85385185,M tok/年
+actual_tok_paid,y2026,low,low,,H100,L2,,,,119114461.85385185,M tok/年
+actual_tok_paid,y2026,low,low,,H100,L3,,,,119114461.85385185,M tok/年
+actual_tok_paid,y2026,low,low,,H100,L4,,,,119114461.85385185,M tok/年
+actual_tok_paid,y2026,low,low,,GB200,L1,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,low,,GB200,L2,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,low,,GB200,L3,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,low,,GB200,L4,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,low,,GB300,L1,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,low,,GB300,L2,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,low,,GB300,L3,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,low,,GB300,L4,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,low,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,low,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,low,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,low,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,base,,H100,L1,,,,555736334.5184144,M tok/年
+actual_tok_paid,y2026,low,base,,H100,L2,,,,555736334.5184144,M tok/年
+actual_tok_paid,y2026,low,base,,H100,L3,,,,555736334.5184144,M tok/年
+actual_tok_paid,y2026,low,base,,H100,L4,,,,555736334.5184144,M tok/年
+actual_tok_paid,y2026,low,base,,GB200,L1,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,base,,GB200,L2,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,base,,GB200,L3,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,base,,GB200,L4,,,,1353276853.2132766,M tok/年
+actual_tok_paid,y2026,low,base,,GB300,L1,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,base,,GB300,L2,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,base,,GB300,L3,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,base,,GB300,L4,,,,292025655.8690003,M tok/年
+actual_tok_paid,y2026,low,base,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,base,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,base,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,base,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,high,,H100,L1,,,,1264803891.3865108,M tok/年
+actual_tok_paid,y2026,low,high,,H100,L2,,,,1264803891.3865108,M tok/年
+actual_tok_paid,y2026,low,high,,H100,L3,,,,1264803891.3865108,M tok/年
+actual_tok_paid,y2026,low,high,,H100,L4,,,,1264803891.3865108,M tok/年
+actual_tok_paid,y2026,low,high,,GB200,L1,,,,2272801942.2413177,M tok/年
+actual_tok_paid,y2026,low,high,,GB200,L2,,,,2272801942.2413177,M tok/年
+actual_tok_paid,y2026,low,high,,GB200,L3,,,,2272801942.2413177,M tok/年
+actual_tok_paid,y2026,low,high,,GB200,L4,,,,2272801942.2413177,M tok/年
+actual_tok_paid,y2026,low,high,,GB300,L1,,,,412754616.1306555,M tok/年
+actual_tok_paid,y2026,low,high,,GB300,L2,,,,412754616.1306555,M tok/年
+actual_tok_paid,y2026,low,high,,GB300,L3,,,,412754616.1306555,M tok/年
+actual_tok_paid,y2026,low,high,,GB300,L4,,,,412754616.1306555,M tok/年
+actual_tok_paid,y2026,low,high,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,high,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,high,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,low,high,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,low,,H100,L1,,,,99525516.10062693,M tok/年
+actual_tok_paid,y2026,base,low,,H100,L2,,,,99525516.10062693,M tok/年
+actual_tok_paid,y2026,base,low,,H100,L3,,,,99525516.10062693,M tok/年
+actual_tok_paid,y2026,base,low,,H100,L4,,,,99525516.10062693,M tok/年
+actual_tok_paid,y2026,base,low,,GB200,L1,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,low,,GB200,L2,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,low,,GB200,L3,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,low,,GB200,L4,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,low,,GB300,L1,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,low,,GB300,L2,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,low,,GB300,L3,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,low,,GB300,L4,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,low,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,low,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,low,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,low,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,base,,H100,L1,,,,464342823.2642203,M tok/年
+actual_tok_paid,y2026,base,base,,H100,L2,,,,464342823.2642203,M tok/年
+actual_tok_paid,y2026,base,base,,H100,L3,,,,464342823.2642203,M tok/年
+actual_tok_paid,y2026,base,base,,H100,L4,,,,464342823.2642203,M tok/年
+actual_tok_paid,y2026,base,base,,GB200,L1,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,base,,GB200,L2,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,base,,GB200,L3,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,base,,GB200,L4,,,,1604454296.8161213,M tok/年
+actual_tok_paid,y2026,base,base,,GB300,L1,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,base,,GB300,L2,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,base,,GB300,L3,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,base,,GB300,L4,,,,438038483.8035006,M tok/年
+actual_tok_paid,y2026,base,base,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,base,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,base,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,base,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,high,,H100,L1,,,,1056800812.4049057,M tok/年
+actual_tok_paid,y2026,base,high,,H100,L2,,,,1056800812.4049057,M tok/年
+actual_tok_paid,y2026,base,high,,H100,L3,,,,1056800812.4049057,M tok/年
+actual_tok_paid,y2026,base,high,,H100,L4,,,,1056800812.4049057,M tok/年
+actual_tok_paid,y2026,base,high,,GB200,L1,,,,2694649534.115989,M tok/年
+actual_tok_paid,y2026,base,high,,GB200,L2,,,,2694649534.115989,M tok/年
+actual_tok_paid,y2026,base,high,,GB200,L3,,,,2694649534.115989,M tok/年
+actual_tok_paid,y2026,base,high,,GB200,L4,,,,2694649534.115989,M tok/年
+actual_tok_paid,y2026,base,high,,GB300,L1,,,,619131924.1959833,M tok/年
+actual_tok_paid,y2026,base,high,,GB300,L2,,,,619131924.1959833,M tok/年
+actual_tok_paid,y2026,base,high,,GB300,L3,,,,619131924.1959833,M tok/年
+actual_tok_paid,y2026,base,high,,GB300,L4,,,,619131924.1959833,M tok/年
+actual_tok_paid,y2026,base,high,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,high,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,high,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,base,high,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,low,,H100,L1,,,,65965828.228962444,M tok/年
+actual_tok_paid,y2026,high,low,,H100,L2,,,,65965828.228962444,M tok/年
+actual_tok_paid,y2026,high,low,,H100,L3,,,,65965828.228962444,M tok/年
+actual_tok_paid,y2026,high,low,,H100,L4,,,,65965828.228962444,M tok/年
+actual_tok_paid,y2026,high,low,,GB200,L1,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,low,,GB200,L2,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,low,,GB200,L3,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,low,,GB200,L4,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,low,,GB300,L1,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,low,,GB300,L2,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,low,,GB300,L3,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,low,,GB300,L4,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,low,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,low,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,low,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,low,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,base,,H100,L1,,,,307767898.3129239,M tok/年
+actual_tok_paid,y2026,high,base,,H100,L2,,,,307767898.3129239,M tok/年
+actual_tok_paid,y2026,high,base,,H100,L3,,,,307767898.3129239,M tok/年
+actual_tok_paid,y2026,high,base,,H100,L4,,,,307767898.3129239,M tok/年
+actual_tok_paid,y2026,high,base,,GB200,L1,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,base,,GB200,L2,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,base,,GB200,L3,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,base,,GB200,L4,,,,1855631740.418966,M tok/年
+actual_tok_paid,y2026,high,base,,GB300,L1,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,base,,GB300,L2,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,base,,GB300,L3,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,base,,GB300,L4,,,,584051311.7380006,M tok/年
+actual_tok_paid,y2026,high,base,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,base,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,base,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,base,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,high,,H100,L1,,,,700450935.5454708,M tok/年
+actual_tok_paid,y2026,high,high,,H100,L2,,,,700450935.5454708,M tok/年
+actual_tok_paid,y2026,high,high,,H100,L3,,,,700450935.5454708,M tok/年
+actual_tok_paid,y2026,high,high,,H100,L4,,,,700450935.5454708,M tok/年
+actual_tok_paid,y2026,high,high,,GB200,L1,,,,3116497125.9906616,M tok/年
+actual_tok_paid,y2026,high,high,,GB200,L2,,,,3116497125.9906616,M tok/年
+actual_tok_paid,y2026,high,high,,GB200,L3,,,,3116497125.9906616,M tok/年
+actual_tok_paid,y2026,high,high,,GB200,L4,,,,3116497125.9906616,M tok/年
+actual_tok_paid,y2026,high,high,,GB300,L1,,,,825509232.261311,M tok/年
+actual_tok_paid,y2026,high,high,,GB300,L2,,,,825509232.261311,M tok/年
+actual_tok_paid,y2026,high,high,,GB300,L3,,,,825509232.261311,M tok/年
+actual_tok_paid,y2026,high,high,,GB300,L4,,,,825509232.261311,M tok/年
+actual_tok_paid,y2026,high,high,,Other,L1,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,high,,Other,L2,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,high,,Other,L3,,,,缺產出模型,M tok/年
+actual_tok_paid,y2026,high,high,,Other,L4,,,,缺產出模型,M tok/年
+actual_tok_serve_total,y2026,low,low,,,,,,,13056685584.927355,M tok/年
+actual_tok_serve_total,y2026,low,base,,,,,,,16287687442.645111,M tok/年
+actual_tok_serve_total,y2026,low,high,,,,,,,29232667328.212772,M tok/年
+actual_tok_serve_total,y2026,base,low,,,,,,,15850935395.729836,M tok/年
+actual_tok_serve_total,y2026,base,base,,,,,,,18550583468.74043,M tok/年
+actual_tok_serve_total,y2026,base,high,,,,,,,32342308803.304893,M tok/年
+actual_tok_serve_total,y2026,high,low,,,,,,,18541801714.855877,M tok/年
+actual_tok_serve_total,y2026,high,base,,,,,,,20331137033.477192,M tok/年
+actual_tok_serve_total,y2026,high,high,,,,,,,34354183974.101086,M tok/年
+actual_tok_paid_total,y2026,low,low,,,,,,,7057667883.744516,M tok/年
+actual_tok_paid_total,y2026,low,base,,,,,,,8804155374.402765,M tok/年
+actual_tok_paid_total,y2026,low,high,,,,,,,15801441799.033936,M tok/年
+actual_tok_paid_total,y2026,base,low,,,,,,,8568073186.880994,M tok/年
+actual_tok_paid_total,y2026,base,base,,,,,,,10027342415.53537,M tok/年
+actual_tok_paid_total,y2026,base,high,,,,,,,17482329082.867516,M tok/年
+actual_tok_paid_total,y2026,high,low,,,,,,,10022595521.543716,M tok/年
+actual_tok_paid_total,y2026,high,base,,,,,,,10989803801.879564,M tok/年
+actual_tok_paid_total,y2026,high,high,,,,,,,18569829175.189774,M tok/年
+tok_share_fresh,,,,,,L1,,,,0.3999999999999999,比例
+tok_share_fresh,,,,,,L2,,,,0.3999999999999999,比例
+tok_share_fresh,,,,,,L3,,,,0.3999999999999999,比例
+tok_share_fresh,,,,,,L4,,,,0.3999999999999999,比例
+tok_share_cached,,,,,,L1,,,,0.48888888888888893,比例
+tok_share_cached,,,,,,L2,,,,0.48888888888888893,比例
+tok_share_cached,,,,,,L3,,,,0.48888888888888893,比例
+tok_share_cached,,,,,,L4,,,,0.48888888888888893,比例
+tok_share_out,,,,,,L1,,,,0.1111111111111111,比例
+tok_share_out,,,,,,L2,,,,0.1111111111111111,比例
+tok_share_out,,,,,,L3,,,,0.1111111111111111,比例
+tok_share_out,,,,,,L4,,,,0.1111111111111111,比例
+price_blend,,,,,,L1,,,,7.84,USD/Mtok
+price_blend,,,,,,L2,,,,1.96,USD/Mtok
+price_blend,,,,,,L3,,,,0.98,USD/Mtok
+price_blend,,,,,,L4,,,,0.10044444444444443,USD/Mtok
+revenue_chip_level,y2026,low,low,,H100,L1,,,,933.8573809341985,USD M/年
+revenue_chip_level,y2026,low,low,,H100,L2,,,,233.46434523354964,USD M/年
+revenue_chip_level,y2026,low,low,,H100,L3,,,,116.73217261677482,USD M/年
+revenue_chip_level,y2026,low,low,,H100,L4,,,,11.964385946209118,USD M/年
+revenue_chip_level,y2026,low,low,,GB200,L1,,,,10609.690529192088,USD M/年
+revenue_chip_level,y2026,low,low,,GB200,L2,,,,2652.422632298022,USD M/年
+revenue_chip_level,y2026,low,low,,GB200,L3,,,,1326.211316149011,USD M/年
+revenue_chip_level,y2026,low,low,,GB200,L4,,,,135.92914170053353,USD M/年
+revenue_chip_level,y2026,low,low,,GB300,L1,,,,2289.481142012962,USD M/年
+revenue_chip_level,y2026,low,low,,GB300,L2,,,,572.3702855032406,USD M/年
+revenue_chip_level,y2026,low,low,,GB300,L3,,,,286.1851427516203,USD M/年
+revenue_chip_level,y2026,low,low,,GB300,L4,,,,29.33235476728625,USD M/年
+revenue_chip_level,y2026,low,low,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,low,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,low,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,low,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,base,,H100,L1,,,,4356.972862624369,USD M/年
+revenue_chip_level,y2026,low,base,,H100,L2,,,,1089.2432156560922,USD M/年
+revenue_chip_level,y2026,low,base,,H100,L3,,,,544.6216078280461,USD M/年
+revenue_chip_level,y2026,low,base,,H100,L4,,,,55.820627378294056,USD M/年
+revenue_chip_level,y2026,low,base,,GB200,L1,,,,10609.690529192088,USD M/年
+revenue_chip_level,y2026,low,base,,GB200,L2,,,,2652.422632298022,USD M/年
+revenue_chip_level,y2026,low,base,,GB200,L3,,,,1326.211316149011,USD M/年
+revenue_chip_level,y2026,low,base,,GB200,L4,,,,135.92914170053353,USD M/年
+revenue_chip_level,y2026,low,base,,GB300,L1,,,,2289.481142012962,USD M/年
+revenue_chip_level,y2026,low,base,,GB300,L2,,,,572.3702855032406,USD M/年
+revenue_chip_level,y2026,low,base,,GB300,L3,,,,286.1851427516203,USD M/年
+revenue_chip_level,y2026,low,base,,GB300,L4,,,,29.33235476728625,USD M/年
+revenue_chip_level,y2026,low,base,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,base,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,base,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,base,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,high,,H100,L1,,,,9916.062508470246,USD M/年
+revenue_chip_level,y2026,low,high,,H100,L2,,,,2479.0156271175615,USD M/年
+revenue_chip_level,y2026,low,high,,H100,L3,,,,1239.5078135587808,USD M/年
+revenue_chip_level,y2026,low,high,,H100,L4,,,,127.04252420148953,USD M/年
+revenue_chip_level,y2026,low,high,,GB200,L1,,,,17818.76722717193,USD M/年
+revenue_chip_level,y2026,low,high,,GB200,L2,,,,4454.691806792983,USD M/年
+revenue_chip_level,y2026,low,high,,GB200,L3,,,,2227.3459033964914,USD M/年
+revenue_chip_level,y2026,low,high,,GB200,L4,,,,228.29032842068344,USD M/年
+revenue_chip_level,y2026,low,high,,GB300,L1,,,,3235.996190464339,USD M/年
+revenue_chip_level,y2026,low,high,,GB300,L2,,,,808.9990476160848,USD M/年
+revenue_chip_level,y2026,low,high,,GB300,L3,,,,404.4995238080424,USD M/年
+revenue_chip_level,y2026,low,high,,GB300,L4,,,,41.45890810912362,USD M/年
+revenue_chip_level,y2026,low,high,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,high,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,high,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,low,high,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,low,,H100,L1,,,,780.2800462289151,USD M/年
+revenue_chip_level,y2026,base,low,,H100,L2,,,,195.07001155722878,USD M/年
+revenue_chip_level,y2026,base,low,,H100,L3,,,,97.53500577861439,USD M/年
+revenue_chip_level,y2026,base,low,,H100,L4,,,,9.996785172774082,USD M/年
+revenue_chip_level,y2026,base,low,,GB200,L1,,,,12578.921687038392,USD M/年
+revenue_chip_level,y2026,base,low,,GB200,L2,,,,3144.730421759598,USD M/年
+revenue_chip_level,y2026,base,low,,GB200,L3,,,,1572.365210879799,USD M/年
+revenue_chip_level,y2026,base,low,,GB200,L4,,,,161.15852048019707,USD M/年
+revenue_chip_level,y2026,base,low,,GB300,L1,,,,3434.2217130194445,USD M/年
+revenue_chip_level,y2026,base,low,,GB300,L2,,,,858.5554282548611,USD M/年
+revenue_chip_level,y2026,base,low,,GB300,L3,,,,429.27771412743056,USD M/年
+revenue_chip_level,y2026,base,low,,GB300,L4,,,,43.99853215092939,USD M/年
+revenue_chip_level,y2026,base,low,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,low,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,low,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,low,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,base,,H100,L1,,,,3640.4477343914873,USD M/年
+revenue_chip_level,y2026,base,base,,H100,L2,,,,910.1119335978718,USD M/年
+revenue_chip_level,y2026,base,base,,H100,L3,,,,455.0559667989359,USD M/年
+revenue_chip_level,y2026,base,base,,H100,L4,,,,46.640656914539456,USD M/年
+revenue_chip_level,y2026,base,base,,GB200,L1,,,,12578.921687038392,USD M/年
+revenue_chip_level,y2026,base,base,,GB200,L2,,,,3144.730421759598,USD M/年
+revenue_chip_level,y2026,base,base,,GB200,L3,,,,1572.365210879799,USD M/年
+revenue_chip_level,y2026,base,base,,GB200,L4,,,,161.15852048019707,USD M/年
+revenue_chip_level,y2026,base,base,,GB300,L1,,,,3434.2217130194445,USD M/年
+revenue_chip_level,y2026,base,base,,GB300,L2,,,,858.5554282548611,USD M/年
+revenue_chip_level,y2026,base,base,,GB300,L3,,,,429.27771412743056,USD M/年
+revenue_chip_level,y2026,base,base,,GB300,L4,,,,43.99853215092939,USD M/年
+revenue_chip_level,y2026,base,base,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,base,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,base,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,base,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,high,,H100,L1,,,,8285.31836925446,USD M/年
+revenue_chip_level,y2026,base,high,,H100,L2,,,,2071.329592313615,USD M/年
+revenue_chip_level,y2026,base,high,,H100,L3,,,,1035.6647961568076,USD M/年
+revenue_chip_level,y2026,base,high,,H100,L4,,,,106.14977049044829,USD M/年
+revenue_chip_level,y2026,base,high,,GB200,L1,,,,21126.05234746936,USD M/年
+revenue_chip_level,y2026,base,high,,GB200,L2,,,,5281.51308686734,USD M/年
+revenue_chip_level,y2026,base,high,,GB200,L3,,,,2640.75654343367,USD M/年
+revenue_chip_level,y2026,base,high,,GB200,L4,,,,270.6625754267616,USD M/年
+revenue_chip_level,y2026,base,high,,GB300,L1,,,,4853.994285696509,USD M/年
+revenue_chip_level,y2026,base,high,,GB300,L2,,,,1213.4985714241272,USD M/年
+revenue_chip_level,y2026,base,high,,GB300,L3,,,,606.7492857120636,USD M/年
+revenue_chip_level,y2026,base,high,,GB300,L4,,,,62.188362163685426,USD M/年
+revenue_chip_level,y2026,base,high,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,high,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,high,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,base,high,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,low,,H100,L1,,,,517.1720933150656,USD M/年
+revenue_chip_level,y2026,high,low,,H100,L2,,,,129.2930233287664,USD M/年
+revenue_chip_level,y2026,high,low,,H100,L3,,,,64.6465116643832,USD M/年
+revenue_chip_level,y2026,high,low,,H100,L4,,,,6.625900968775783,USD M/年
+revenue_chip_level,y2026,high,low,,GB200,L1,,,,14548.152844884693,USD M/年
+revenue_chip_level,y2026,high,low,,GB200,L2,,,,3637.0382112211732,USD M/年
+revenue_chip_level,y2026,high,low,,GB200,L3,,,,1818.5191056105866,USD M/年
+revenue_chip_level,y2026,high,low,,GB200,L4,,,,186.38789925986057,USD M/年
+revenue_chip_level,y2026,high,low,,GB300,L1,,,,4578.962284025924,USD M/年
+revenue_chip_level,y2026,high,low,,GB300,L2,,,,1144.740571006481,USD M/年
+revenue_chip_level,y2026,high,low,,GB300,L3,,,,572.3702855032406,USD M/年
+revenue_chip_level,y2026,high,low,,GB300,L4,,,,58.6647095345725,USD M/年
+revenue_chip_level,y2026,high,low,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,low,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,low,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,low,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,base,,H100,L1,,,,2412.9003227733238,USD M/年
+revenue_chip_level,y2026,high,base,,H100,L2,,,,603.2250806933309,USD M/年
+revenue_chip_level,y2026,high,base,,H100,L3,,,,301.61254034666547,USD M/年
+revenue_chip_level,y2026,high,base,,H100,L4,,,,30.91357556387591,USD M/年
+revenue_chip_level,y2026,high,base,,GB200,L1,,,,14548.152844884693,USD M/年
+revenue_chip_level,y2026,high,base,,GB200,L2,,,,3637.0382112211732,USD M/年
+revenue_chip_level,y2026,high,base,,GB200,L3,,,,1818.5191056105866,USD M/年
+revenue_chip_level,y2026,high,base,,GB200,L4,,,,186.38789925986057,USD M/年
+revenue_chip_level,y2026,high,base,,GB300,L1,,,,4578.962284025924,USD M/年
+revenue_chip_level,y2026,high,base,,GB300,L2,,,,1144.740571006481,USD M/年
+revenue_chip_level,y2026,high,base,,GB300,L3,,,,572.3702855032406,USD M/年
+revenue_chip_level,y2026,high,base,,GB300,L4,,,,58.6647095345725,USD M/年
+revenue_chip_level,y2026,high,base,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,base,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,base,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,base,,Other,L4,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,high,,H100,L1,,,,5491.5353346764905,USD M/年
+revenue_chip_level,y2026,high,high,,H100,L2,,,,1372.8838336691226,USD M/年
+revenue_chip_level,y2026,high,high,,H100,L3,,,,686.4419168345613,USD M/年
+revenue_chip_level,y2026,high,high,,H100,L4,,,,70.35640508145617,USD M/年
+revenue_chip_level,y2026,high,high,,GB200,L1,,,,24433.33746776679,USD M/年
+revenue_chip_level,y2026,high,high,,GB200,L2,,,,6108.334366941697,USD M/年
+revenue_chip_level,y2026,high,high,,GB200,L3,,,,3054.1671834708486,USD M/年
+revenue_chip_level,y2026,high,high,,GB200,L4,,,,313.03482243283975,USD M/年
+revenue_chip_level,y2026,high,high,,GB300,L1,,,,6471.992380928678,USD M/年
+revenue_chip_level,y2026,high,high,,GB300,L2,,,,1617.9980952321696,USD M/年
+revenue_chip_level,y2026,high,high,,GB300,L3,,,,808.9990476160848,USD M/年
+revenue_chip_level,y2026,high,high,,GB300,L4,,,,82.91781621824724,USD M/年
+revenue_chip_level,y2026,high,high,,Other,L1,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,high,,Other,L2,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,high,,Other,L3,,,,缺產出模型,USD M/年
+revenue_chip_level,y2026,high,high,,Other,L4,,,,缺產出模型,USD M/年
+revenue_list_basis,y2026,low,low,,,,,,,19197.640829105494,USD M/年
+revenue_list_basis,y2026,low,base,,,,,,,23948.280857861566,USD M/年
+revenue_list_basis,y2026,low,high,,,,,,,42981.67740912776,USD M/年
+revenue_list_basis,y2026,base,low,,,,,,,23306.111076448182,USD M/年
+revenue_list_basis,y2026,base,base,,,,,,,27275.485519413483,USD M/年
+revenue_list_basis,y2026,base,high,,,,,,,47553.877586408846,USD M/年
+revenue_list_basis,y2026,high,low,,,,,,,27262.573440323522,USD M/年
+revenue_list_basis,y2026,high,base,,,,,,,29893.487430423727,USD M/年
+revenue_list_basis,y2026,high,high,,,,,,,50511.99867086899,USD M/年
+avg_price_paid,y2026,low,low,,,,,,,2.7201111111111103,USD/Mtok
+avg_price_paid,y2026,low,base,,,,,,,2.7201111111111107,USD/Mtok
+avg_price_paid,y2026,low,high,,,,,,,2.7201111111111116,USD/Mtok
+avg_price_paid,y2026,base,low,,,,,,,2.7201111111111116,USD/Mtok
+avg_price_paid,y2026,base,base,,,,,,,2.7201111111111107,USD/Mtok
+avg_price_paid,y2026,base,high,,,,,,,2.7201111111111107,USD/Mtok
+avg_price_paid,y2026,high,low,,,,,,,2.7201111111111107,USD/Mtok
+avg_price_paid,y2026,high,base,,,,,,,2.7201111111111107,USD/Mtok
+avg_price_paid,y2026,high,high,,,,,,,2.7201111111111116,USD/Mtok
+ratio_reported_to_list,y2026,low,low,,,,,axios,,3.542101897067757,倍
+ratio_reported_to_list,y2026,low,low,,,,,wsj,,2.6044866890204097,倍
+ratio_reported_to_list,y2026,low,base,,,,,axios,,2.8394522514411493,倍
+ratio_reported_to_list,y2026,low,base,,,,,wsj,,2.0878325378243745,倍
+ratio_reported_to_list,y2026,low,high,,,,,axios,,1.5820694793442205,倍
+ratio_reported_to_list,y2026,low,high,,,,,wsj,,1.1632863818707504,倍
+ratio_reported_to_list,y2026,base,low,,,,,axios,,2.917689689925013,倍
+ratio_reported_to_list,y2026,base,low,,,,,wsj,,2.145360066121333,倍
+ratio_reported_to_list,y2026,base,base,,,,,axios,,2.493081193792155,倍
+ratio_reported_to_list,y2026,base,base,,,,,wsj,,1.8331479366118786,倍
+ratio_reported_to_list,y2026,base,high,,,,,axios,,1.429956997227809,倍
+ratio_reported_to_list,y2026,base,high,,,,,wsj,,1.0514389685498595,倍
+ratio_reported_to_list,y2026,high,low,,,,,axios,,2.4942619649919977,倍
+ratio_reported_to_list,y2026,high,low,,,,,wsj,,1.8340161507294102,倍
+ratio_reported_to_list,y2026,high,base,,,,,axios,,2.2747429572500746,倍
+ratio_reported_to_list,y2026,high,base,,,,,wsj,,1.6726051156250548,倍
+ratio_reported_to_list,y2026,high,high,,,,,axios,,1.3462147962720905,倍
+ratio_reported_to_list,y2026,high,high,,,,,wsj,,0.9898638207883018,倍
+gap_reported_minus_list,y2026,low,low,,,,,axios,,48802.3591708945,USD M/年
+gap_reported_minus_list,y2026,low,low,,,,,wsj,,30802.359170894506,USD M/年
+gap_reported_minus_list,y2026,low,base,,,,,axios,,44051.719142138434,USD M/年
+gap_reported_minus_list,y2026,low,base,,,,,wsj,,26051.719142138434,USD M/年
+gap_reported_minus_list,y2026,low,high,,,,,axios,,25018.322590872238,USD M/年
+gap_reported_minus_list,y2026,low,high,,,,,wsj,,7018.322590872238,USD M/年
+gap_reported_minus_list,y2026,base,low,,,,,axios,,44693.888923551815,USD M/年
+gap_reported_minus_list,y2026,base,low,,,,,wsj,,26693.888923551818,USD M/年
+gap_reported_minus_list,y2026,base,base,,,,,axios,,40724.51448058651,USD M/年
+gap_reported_minus_list,y2026,base,base,,,,,wsj,,22724.514480586517,USD M/年
+gap_reported_minus_list,y2026,base,high,,,,,axios,,20446.122413591154,USD M/年
+gap_reported_minus_list,y2026,base,high,,,,,wsj,,2446.1224135911543,USD M/年
+gap_reported_minus_list,y2026,high,low,,,,,axios,,40737.426559676474,USD M/年
+gap_reported_minus_list,y2026,high,low,,,,,wsj,,22737.426559676478,USD M/年
+gap_reported_minus_list,y2026,high,base,,,,,axios,,38106.51256957627,USD M/年
+gap_reported_minus_list,y2026,high,base,,,,,wsj,,20106.512569576273,USD M/年
+gap_reported_minus_list,y2026,high,high,,,,,axios,,17488.00132913101,USD M/年
+gap_reported_minus_list,y2026,high,high,,,,,wsj,,-511.9986708689903,USD M/年
+revenue_if_all_gw_modeled,y2026,low,low,,,,,,,20891.4162788008,USD M/年
+revenue_if_all_gw_modeled,y2026,low,base,,,,,,,26061.197259441313,USD M/年
+revenue_if_all_gw_modeled,y2026,low,high,,,,,,,46773.878264970954,USD M/年
+revenue_if_all_gw_modeled,y2026,base,low,,,,,,,27734.955333336165,USD M/年
+revenue_if_all_gw_modeled,y2026,base,base,,,,,,,32458.62727138763,USD M/年
+revenue_if_all_gw_modeled,y2026,base,high,,,,,,,56590.50823450312,USD M/年
+revenue_if_all_gw_modeled,y2026,high,low,,,,,,,39319.56837391177,USD M/年
+revenue_if_all_gw_modeled,y2026,high,base,,,,,,,43114.01583302876,USD M/年
+revenue_if_all_gw_modeled,y2026,high,high,,,,,,,72851.155808518,USD M/年
+gap_from_no_model_gw,y2026,low,low,,,,,,,1693.7754496953057,USD M/年
+gap_from_no_model_gw,y2026,low,base,,,,,,,2112.916401579747,USD M/年
+gap_from_no_model_gw,y2026,low,high,,,,,,,3792.2008558431917,USD M/年
+gap_from_no_model_gw,y2026,base,low,,,,,,,4428.844256887984,USD M/年
+gap_from_no_model_gw,y2026,base,base,,,,,,,5183.141751974148,USD M/年
+gap_from_no_model_gw,y2026,base,high,,,,,,,9036.630648094273,USD M/年
+gap_from_no_model_gw,y2026,high,low,,,,,,,12056.994933588245,USD M/年
+gap_from_no_model_gw,y2026,high,base,,,,,,,13220.528402605032,USD M/年
+gap_from_no_model_gw,y2026,high,high,,,,,,,22339.15713764901,USD M/年
+gap_residual,y2026,low,low,,,,,axios,,47108.583721199204,USD M/年
+gap_residual,y2026,low,low,,,,,wsj,,29108.5837211992,USD M/年
+gap_residual,y2026,low,base,,,,,axios,,41938.80274055869,USD M/年
+gap_residual,y2026,low,base,,,,,wsj,,23938.802740558687,USD M/年
+gap_residual,y2026,low,high,,,,,axios,,21226.121735029046,USD M/年
+gap_residual,y2026,low,high,,,,,wsj,,3226.1217350290462,USD M/年
+gap_residual,y2026,base,low,,,,,axios,,40265.04466666383,USD M/年
+gap_residual,y2026,base,low,,,,,wsj,,22265.044666663835,USD M/年
+gap_residual,y2026,base,base,,,,,axios,,35541.37272861237,USD M/年
+gap_residual,y2026,base,base,,,,,wsj,,17541.37272861237,USD M/年
+gap_residual,y2026,base,high,,,,,axios,,11409.491765496881,USD M/年
+gap_residual,y2026,base,high,,,,,wsj,,-6590.508234503119,USD M/年
+gap_residual,y2026,high,low,,,,,axios,,28680.431626088233,USD M/年
+gap_residual,y2026,high,low,,,,,wsj,,10680.431626088233,USD M/年
+gap_residual,y2026,high,base,,,,,axios,,24885.98416697124,USD M/年
+gap_residual,y2026,high,base,,,,,wsj,,6885.9841669712405,USD M/年
+gap_residual,y2026,high,high,,,,,axios,,-4851.155808518,USD M/年
+gap_residual,y2026,high,high,,,,,wsj,,-22851.155808518,USD M/年
+revenue_per_gw_year,y2026,low,,,,,,axios,,28343.05559188167,USD M/GW/年
+revenue_per_gw_year,y2026,low,,,,,,wsj,,20840.48205285417,USD M/GW/年
+revenue_per_gw_year,y2026,base,,,,,,axios,,26396.42703398226,USD M/GW/年
+revenue_per_gw_year,y2026,base,,,,,,wsj,,19409.13752498696,USD M/GW/年
+revenue_per_gw_year,y2026,high,,,,,,axios,,24039.112484451467,USD M/GW/年
+revenue_per_gw_year,y2026,high,,,,,,wsj,,17675.81800327314,USD M/GW/年
+compute_exp_per_gw_year,y2026,low,,,,,,,,20840.48205285417,USD M/GW/年
+compute_exp_per_gw_year,y2026,base,,,,,,,,19409.13752498696,USD M/GW/年
+compute_exp_per_gw_year,y2026,high,,,,,,,,17675.81800327314,USD M/GW/年
+plan_inference_per_serve_gw,y2026,low,,,,,,,,15883.82686190507,USD M/GW/年
+plan_inference_per_serve_gw,y2026,base,,,,,,,,14792.910221746817,USD M/GW/年
+plan_inference_per_serve_gw,y2026,high,,,,,,,,13471.839667359525,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,low,low,,,,,,,43538.718601705354,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,low,base,,,,,,,54312.79137612789,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,low,high,,,,,,,97479.01705235128,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,base,low,,,,,,,53831.15623140921,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,base,base,,,,,,,62999.39605826547,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,base,high,,,,,,,109837.29569323779,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,high,low,,,,,,,69500.55345445186,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,high,base,,,,,,,76207.54972548528,USD M/GW/年
+paid_rev_per_paid_gw_list,y2026,high,high,,,,,,,128770.37713994586,USD M/GW/年
+list_rev_per_gw_year,y2026,low,low,,,,,,,8707.743720341072,USD M/GW/年
+list_rev_per_gw_year,y2026,low,base,,,,,,,10862.55827522558,USD M/GW/年
+list_rev_per_gw_year,y2026,low,high,,,,,,,19495.803410470256,USD M/GW/年
+list_rev_per_gw_year,y2026,base,low,,,,,,,10766.231246281843,USD M/GW/年
+list_rev_per_gw_year,y2026,base,base,,,,,,,12599.879211653095,USD M/GW/年
+list_rev_per_gw_year,y2026,base,high,,,,,,,21967.45913864756,USD M/GW/年
+list_rev_per_gw_year,y2026,high,low,,,,,,,13900.110690890373,USD M/GW/年
+list_rev_per_gw_year,y2026,high,base,,,,,,,15241.509945097057,USD M/GW/年
+list_rev_per_gw_year,y2026,high,high,,,,,,,25754.075427989177,USD M/GW/年
+need_mult,y2026,low,low,,,,,axios,,3.542101897067757,倍
+need_mult,y2026,low,low,,,,,wsj,,2.6044866890204097,倍
+need_mult,y2026,low,base,,,,,axios,,2.8394522514411493,倍
+need_mult,y2026,low,base,,,,,wsj,,2.0878325378243745,倍
+need_mult,y2026,low,high,,,,,axios,,1.5820694793442205,倍
+need_mult,y2026,low,high,,,,,wsj,,1.1632863818707504,倍
+need_mult,y2026,base,low,,,,,axios,,2.917689689925013,倍
+need_mult,y2026,base,low,,,,,wsj,,2.145360066121333,倍
+need_mult,y2026,base,base,,,,,axios,,2.493081193792155,倍
+need_mult,y2026,base,base,,,,,wsj,,1.8331479366118786,倍
+need_mult,y2026,base,high,,,,,axios,,1.429956997227809,倍
+need_mult,y2026,base,high,,,,,wsj,,1.0514389685498595,倍
+need_mult,y2026,high,low,,,,,axios,,2.4942619649919977,倍
+need_mult,y2026,high,low,,,,,wsj,,1.8340161507294102,倍
+need_mult,y2026,high,base,,,,,axios,,2.2747429572500746,倍
+need_mult,y2026,high,base,,,,,wsj,,1.6726051156250548,倍
+need_mult,y2026,high,high,,,,,axios,,1.3462147962720905,倍
+need_mult,y2026,high,high,,,,,wsj,,0.9898638207883018,倍
+need_paid_share,y2026,low,low,,,,,axios,,0.7084203794135515,比例
+need_paid_share,y2026,low,low,,,,,wsj,,0.520897337804082,比例
+need_paid_share,y2026,low,base,,,,,axios,,0.5678904502882299,比例
+need_paid_share,y2026,low,base,,,,,wsj,,0.4175665075648749,比例
+need_paid_share,y2026,low,high,,,,,axios,,0.3164138958688441,比例
+need_paid_share,y2026,low,high,,,,,wsj,,0.2326572763741501,比例
+need_paid_share,y2026,base,low,,,,,axios,,0.5835379379850026,比例
+need_paid_share,y2026,base,low,,,,,wsj,,0.42907201322426664,比例
+need_paid_share,y2026,base,base,,,,,axios,,0.498616238758431,比例
+need_paid_share,y2026,base,base,,,,,wsj,,0.3666295873223757,比例
+need_paid_share,y2026,base,high,,,,,axios,,0.2859913994455618,比例
+need_paid_share,y2026,base,high,,,,,wsj,,0.21028779370997192,比例
+need_paid_share,y2026,high,low,,,,,axios,,0.49885239299839956,比例
+need_paid_share,y2026,high,low,,,,,wsj,,0.36680323014588206,比例
+need_paid_share,y2026,high,base,,,,,axios,,0.4549485914500149,比例
+need_paid_share,y2026,high,base,,,,,wsj,,0.334521023125011,比例
+need_paid_share,y2026,high,high,,,,,axios,,0.2692429592544181,比例
+need_paid_share,y2026,high,high,,,,,wsj,,0.19797276415766038,比例
+need_a,y2026,low,low,,,,,axios,,1.5939458536804907,比例
+need_a,y2026,low,low,,,,,wsj,,1.1720190100591843,比例
+need_a,y2026,low,base,,,,,axios,,1.2777535131485172,比例
+need_a,y2026,low,base,,,,,wsj,,0.9395246420209685,比例
+need_a,y2026,low,high,,,,,axios,,0.7119312657048993,比例
+need_a,y2026,low,high,,,,,wsj,,0.5234788718418377,比例
+need_a,y2026,base,low,,,,,axios,,1.3129603604662559,比例
+need_a,y2026,base,low,,,,,wsj,,0.9654120297545998,比例
+need_a,y2026,base,base,,,,,axios,,1.1218865372064697,比例
+need_a,y2026,base,base,,,,,wsj,,0.8249165714753454,比例
+need_a,y2026,base,high,,,,,axios,,0.6434806487525141,比例
+need_a,y2026,base,high,,,,,wsj,,0.4731475358474368,比例
+need_a,y2026,high,low,,,,,axios,,1.122417884246399,比例
+need_a,y2026,high,low,,,,,wsj,,0.8253072678282346,比例
+need_a,y2026,high,base,,,,,axios,,1.0236343307625335,比例
+need_a,y2026,high,base,,,,,wsj,,0.7526723020312747,比例
+need_a,y2026,high,high,,,,,axios,,0.6057966583224408,比例
+need_a,y2026,high,high,,,,,wsj,,0.44543871935473583,比例
+need_h,y2026,low,low,,,,,axios,,-2.1878917073609814,比例
+need_h,y2026,low,low,,,,,wsj,,-1.3440380201183686,比例
+need_h,y2026,low,base,,,,,axios,,-1.5555070262970343,比例
+need_h,y2026,low,base,,,,,wsj,,-0.879049284041937,比例
+need_h,y2026,low,high,,,,,axios,,-0.42386253140979857,比例
+need_h,y2026,low,high,,,,,wsj,,-0.046957743683675446,比例
+need_h,y2026,base,low,,,,,axios,,-1.6259207209325117,比例
+need_h,y2026,base,low,,,,,wsj,,-0.9308240595091997,比例
+need_h,y2026,base,base,,,,,axios,,-1.2437730744129394,比例
+need_h,y2026,base,base,,,,,wsj,,-0.6498331429506907,比例
+need_h,y2026,base,high,,,,,axios,,-0.2869612975050282,比例
+need_h,y2026,base,high,,,,,wsj,,0.05370492830512641,比例
+need_h,y2026,high,low,,,,,axios,,-1.244835768492798,比例
+need_h,y2026,high,low,,,,,wsj,,-0.6506145356564692,比例
+need_h,y2026,high,base,,,,,axios,,-1.047268661525067,比例
+need_h,y2026,high,base,,,,,wsj,,-0.5053446040625493,比例
+need_h,y2026,high,high,,,,,axios,,-0.21159331664488157,比例
+need_h,y2026,high,high,,,,,wsj,,0.10912256129052833,比例
+need_gw_total,y2026,low,low,,,,,axios,,8.498128517575857,GW
+need_gw_total,y2026,low,low,,,,,wsj,,6.248623909982247,GW
+need_gw_total,y2026,low,base,,,,,axios,,6.812347824392759,GW
+need_gw_total,y2026,low,base,,,,,wsj,,5.009079282641735,GW
+need_gw_total,y2026,low,high,,,,,axios,,3.795664311727259,GW
+need_gw_total,y2026,low,high,,,,,wsj,,2.790929640975926,GW
+need_gw_total,y2026,base,low,,,,,axios,,7.516278572834146,GW
+need_gw_total,y2026,base,low,,,,,wsj,,5.526675421201578,GW
+need_gw_total,y2026,base,base,,,,,axios,,6.422441982758402,GW
+need_gw_total,y2026,base,base,,,,,wsj,,4.722383810851766,GW
+need_gw_total,y2026,base,high,,,,,axios,,3.683721122040867,GW
+need_gw_total,y2026,base,high,,,,,wsj,,2.7086184720888724,GW
+need_gw_total,y2026,high,low,,,,,axios,,7.055577186102845,GW
+need_gw_total,y2026,high,low,,,,,wsj,,5.187924401546209,GW
+need_gw_total,y2026,high,base,,,,,axios,,6.434618632158485,GW
+need_gw_total,y2026,high,base,,,,,wsj,,4.731337229528298,GW
+need_gw_total,y2026,high,high,,,,,axios,,3.808069295641095,GW
+need_gw_total,y2026,high,high,,,,,wsj,,2.800050952677276,GW
+need_gw_ok,y2026,low,low,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,low,low,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,low,base,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,low,base,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,low,high,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,low,high,,,,,wsj,,1.0,0/1
+need_gw_ok,y2026,base,low,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,base,low,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,base,base,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,base,base,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,base,high,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,base,high,,,,,wsj,,1.0,0/1
+need_gw_ok,y2026,high,low,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,high,low,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,high,base,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,high,base,,,,,wsj,,0.0,0/1
+need_gw_ok,y2026,high,high,,,,,axios,,0.0,0/1
+need_gw_ok,y2026,high,high,,,,,wsj,,1.0,0/1
+engine_high_mult,y2026,low,low,,,,,,,2.2389041336768503,倍
+engine_high_mult,y2026,low,base,,,,,,,1.794770892500956,倍
+engine_high_mult,y2026,low,high,,,,,,,1.0,倍
+engine_high_mult,y2026,base,low,,,,,,,2.040403799262077,倍
+engine_high_mult,y2026,base,base,,,,,,,1.7434658515083847,倍
+engine_high_mult,y2026,base,high,,,,,,,1.0,倍
+engine_high_mult,y2026,high,low,,,,,,,1.8527964273599247,倍
+engine_high_mult,y2026,high,base,,,,,,,1.6897325475468288,倍
+engine_high_mult,y2026,high,high,,,,,,,1.0,倍
+need_engine_ok,y2026,low,low,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,low,low,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,low,base,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,low,base,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,low,high,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,low,high,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,base,low,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,base,low,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,base,base,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,base,base,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,base,high,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,base,high,,,,,wsj,,0.0,0/1
+need_engine_ok,y2026,high,low,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,high,low,,,,,wsj,,1.0,0/1
+need_engine_ok,y2026,high,base,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,high,base,,,,,wsj,,1.0,0/1
+need_engine_ok,y2026,high,high,,,,,axios,,0.0,0/1
+need_engine_ok,y2026,high,high,,,,,wsj,,1.0,0/1
+pure_tok_gw,,,low,,H100,L1,,,,1481245817.5442123,M tok/年/GW
+pure_tok_gw,,,low,,H100,L2,,,,6743456413.071359,M tok/年/GW
+pure_tok_gw,,,low,,H100,L3,,,,11211835924.545687,M tok/年/GW
+pure_tok_gw,,,low,,H100,L4,,,,28284868403.390236,M tok/年/GW
+pure_tok_gw,,,low,,GB200,L1,,,,33674781620.694256,M tok/年/GW
+pure_tok_gw,,,low,,GB200,L2,,,,163715850475.9536,M tok/年/GW
+pure_tok_gw,,,low,,GB200,L3,,,,263335794093.936,M tok/年/GW
+pure_tok_gw,,,low,,GB200,L4,,,,657207761225.8759,M tok/年/GW
+pure_tok_gw,,,low,,GB300,L1,,,,39257828144.50813,M tok/年/GW
+pure_tok_gw,,,low,,GB300,L2,,,,212334321421.88724,M tok/年/GW
+pure_tok_gw,,,low,,GB300,L3,,,,341044383278.8143,M tok/年/GW
+pure_tok_gw,,,low,,GB300,L4,,,,852150688542.5514,M tok/年/GW
+pure_tok_gw,,,low,,Other,L1,,,,0.0,M tok/年/GW
+pure_tok_gw,,,low,,Other,L2,,,,0.0,M tok/年/GW
+pure_tok_gw,,,low,,Other,L3,,,,0.0,M tok/年/GW
+pure_tok_gw,,,low,,Other,L4,,,,0.0,M tok/年/GW
+pure_tok_gw,,,base,,H100,L1,,,,6809025705.991828,M tok/年/GW
+pure_tok_gw,,,base,,H100,L2,,,,33634916325.117992,M tok/年/GW
+pure_tok_gw,,,base,,H100,L3,,,,52587970408.163605,M tok/年/GW
+pure_tok_gw,,,base,,H100,L4,,,,132127787230.32318,M tok/年/GW
+pure_tok_gw,,,base,,GB200,L1,,,,33674781620.694256,M tok/年/GW
+pure_tok_gw,,,base,,GB200,L2,,,,163715850475.9536,M tok/年/GW
+pure_tok_gw,,,base,,GB200,L3,,,,263335794093.936,M tok/年/GW
+pure_tok_gw,,,base,,GB200,L4,,,,657207761225.8759,M tok/年/GW
+pure_tok_gw,,,base,,GB300,L1,,,,39257828144.50813,M tok/年/GW
+pure_tok_gw,,,base,,GB300,L2,,,,212334321421.88724,M tok/年/GW
+pure_tok_gw,,,base,,GB300,L3,,,,341044383278.8143,M tok/年/GW
+pure_tok_gw,,,base,,GB300,L4,,,,852150688542.5514,M tok/年/GW
+pure_tok_gw,,,base,,Other,L1,,,,0.0,M tok/年/GW
+pure_tok_gw,,,base,,Other,L2,,,,0.0,M tok/年/GW
+pure_tok_gw,,,base,,Other,L3,,,,0.0,M tok/年/GW
+pure_tok_gw,,,base,,Other,L4,,,,0.0,M tok/年/GW
+pure_tok_gw,,,high,,H100,L1,,,,16054109749.805552,M tok/年/GW
+pure_tok_gw,,,high,,H100,L2,,,,69299583623.57098,M tok/年/GW
+pure_tok_gw,,,high,,H100,L3,,,,112027663738.8215,M tok/年/GW
+pure_tok_gw,,,high,,H100,L4,,,,275625986971.5296,M tok/年/GW
+pure_tok_gw,,,high,,GB200,L1,,,,57169208122.914024,M tok/年/GW
+pure_tok_gw,,,high,,GB200,L2,,,,267005458392.22293,M tok/年/GW
+pure_tok_gw,,,high,,GB200,L3,,,,432012297930.3006,M tok/年/GW
+pure_tok_gw,,,high,,GB200,L4,,,,1071108856833.6677,M tok/年/GW
+pure_tok_gw,,,high,,GB300,L1,,,,55438730636.0618,M tok/年/GW
+pure_tok_gw,,,high,,GB300,L2,,,,302245541500.01355,M tok/年/GW
+pure_tok_gw,,,high,,GB300,L3,,,,481141145618.0331,M tok/年/GW
+pure_tok_gw,,,high,,GB300,L4,,,,1199169612970.5195,M tok/年/GW
+pure_tok_gw,,,high,,Other,L1,,,,0.0,M tok/年/GW
+pure_tok_gw,,,high,,Other,L2,,,,0.0,M tok/年/GW
+pure_tok_gw,,,high,,Other,L3,,,,0.0,M tok/年/GW
+pure_tok_gw,,,high,,Other,L4,,,,0.0,M tok/年/GW
+rev_pure_level,y2026,low,low,,,L1,,,,19085.437697592388,USD M/年
+rev_pure_level,y2026,low,low,,,L2,,,,23516.9301459312,USD M/年
+rev_pure_level,y2026,low,low,,,L3,,,,18948.955164339666,USD M/年
+rev_pure_level,y2026,low,low,,,L4,,,,4851.507436850691,USD M/年
+rev_pure_level,y2026,low,base,,,L1,,,,23801.832254053912,USD M/年
+rev_pure_level,y2026,low,base,,,L2,,,,29468.317862768516,USD M/年
+rev_pure_level,y2026,low,base,,,L3,,,,23527.461116441234,USD M/年
+rev_pure_level,y2026,low,base,,,L4,,,,6029.250623531532,USD M/年
+rev_pure_level,y2026,low,high,,,L1,,,,43506.894031996286,USD M/年
+rev_pure_level,y2026,low,high,,,L2,,,,50392.22319685774,USD M/年
+rev_pure_level,y2026,low,high,,,L3,,,,40678.765541342655,USD M/年
+rev_pure_level,y2026,low,high,,,L4,,,,10319.388469666112,USD M/年
+rev_pure_level,y2026,base,low,,,L1,,,,23137.696359784073,USD M/年
+rev_pure_level,y2026,base,low,,,L2,,,,28669.518559582226,USD M/年
+rev_pure_level,y2026,base,low,,,L3,,,,23083.840304290905,USD M/年
+rev_pure_level,y2026,base,low,,,L4,,,,5909.131384575606,USD M/年
+rev_pure_level,y2026,base,base,,,L1,,,,27078.457162968123,USD M/年
+rev_pure_level,y2026,base,base,,,L2,,,,33642.17196215487,USD M/年
+rev_pure_level,y2026,base,base,,,L3,,,,26909.38894683775,USD M/年
+rev_pure_level,y2026,base,base,,,L4,,,,6893.189043604666,USD M/年
+rev_pure_level,y2026,base,high,,,L1,,,,47975.29821320688,USD M/年
+rev_pure_level,y2026,base,high,,,L2,,,,56241.42006707172,USD M/年
+rev_pure_level,y2026,base,high,,,L3,,,,45373.82138813957,USD M/年
+rev_pure_level,y2026,base,high,,,L4,,,,11519.608572084844,USD M/年
+rev_pure_level,y2026,high,low,,,L1,,,,27036.15869073613,USD M/年
+rev_pure_level,y2026,high,low,,,L2,,,,33647.06532182048,USD M/年
+rev_pure_level,y2026,high,low,,,L3,,,,27073.211174156757,USD M/年
+rev_pure_level,y2026,high,low,,,L4,,,,6929.129782095069,USD M/年
+rev_pure_level,y2026,high,base,,,L1,,,,29648.107469493876,USD M/年
+rev_pure_level,y2026,high,base,,,L2,,,,36942.95579341188,USD M/年
+rev_pure_level,y2026,high,base,,,L3,,,,29608.796966855763,USD M/年
+rev_pure_level,y2026,high,base,,,L4,,,,7581.366324503684,USD M/年
+rev_pure_level,y2026,high,high,,,L1,,,,50776.819591040534,USD M/年
+rev_pure_level,y2026,high,high,,,L2,,,,60291.78962727691,USD M/年
+rev_pure_level,y2026,high,high,,,L3,,,,48614.91163750591,USD M/年
+rev_pure_level,y2026,high,high,,,L4,,,,12353.181064098519,USD M/年
+rev_best_level,y2026,low,low,,,,,,,23516.9301459312,USD M/年
+rev_best_level,y2026,low,base,,,,,,,29468.317862768516,USD M/年
+rev_best_level,y2026,low,high,,,,,,,50392.22319685774,USD M/年
+rev_best_level,y2026,base,low,,,,,,,28669.518559582226,USD M/年
+rev_best_level,y2026,base,base,,,,,,,33642.17196215487,USD M/年
+rev_best_level,y2026,base,high,,,,,,,56241.42006707172,USD M/年
+rev_best_level,y2026,high,low,,,,,,,33647.06532182048,USD M/年
+rev_best_level,y2026,high,base,,,,,,,36942.95579341188,USD M/年
+rev_best_level,y2026,high,high,,,,,,,60291.78962727691,USD M/年
+need_mix_ok,y2026,low,low,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,low,low,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,low,base,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,low,base,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,low,high,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,low,high,,,,,wsj,,1.0,0/1
+need_mix_ok,y2026,base,low,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,base,low,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,base,base,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,base,base,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,base,high,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,base,high,,,,,wsj,,1.0,0/1
+need_mix_ok,y2026,high,low,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,high,low,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,high,base,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,high,base,,,,,wsj,,0.0,0/1
+need_mix_ok,y2026,high,high,,,,,axios,,0.0,0/1
+need_mix_ok,y2026,high,high,,,,,wsj,,1.0,0/1
+check_case_order,y2026,,,,,,,,,1.0,0/1
+api_tok_year_floor,,,,,,,,,,7884000000.0,M tok/年
+ratio_api_floor_to_paid,y2026,low,low,,,,,,,1.1170828848660792,倍
+ratio_api_floor_to_paid,y2026,low,base,,,,,,,0.8954862408405435,倍
+ratio_api_floor_to_paid,y2026,low,high,,,,,,,0.49894181178340385,倍
+ratio_api_floor_to_paid,y2026,base,low,,,,,,,0.9201602073231105,倍
+ratio_api_floor_to_paid,y2026,base,base,,,,,,,0.7862502020261433,倍
+ratio_api_floor_to_paid,y2026,base,high,,,,,,,0.4509696598564908,倍
+ratio_api_floor_to_paid,y2026,high,low,,,,,,,0.7866225852428371,倍
+ratio_api_floor_to_paid,y2026,high,base,,,,,,,0.717392243040009,倍
+ratio_api_floor_to_paid,y2026,high,high,,,,,,,0.4245596405665067,倍
+ref_cost_share_paid_2025,,,,,,,,,,0.23696682464454977,比例
+ref_cost_share_free_2025,,,,,,,,,,0.20537124802527645,比例
+ref_cost_share_rd_2025,,,,,,,,,,0.5576619273301737,比例
+ref_plan_inference_share_2026,,,,,,,,,,0.282,比例
+contracted_no_physical_count,y2026,,,,,,,,,11.0,筆
+cmp_model_gw,,,,,,,,,azure,1.984,GW
+cmp_model_gw,,,,,,,,,oracle,0.0,GW
+cmp_model_gw,,,,,,,,,coreweave,0.249,GW
+cmp_model_gw,,,,,,,,,aws_nvidia,0.226,GW
+cmp_model_gw,,,,,,,,,aws_trainium,0.25,GW
+cmp_model_gw,,,,,,,,,cerebras,0.125,GW
+cmp_model_gw,,,,,,,,,untracked,0.0,GW
+cmp_model_gw,,,,,,,,,total,2.834,GW
+cmp_ledger_gw,y2026,low,,,,,,,azure,0.47965755,GW
+cmp_ledger_gw,y2026,low,,,,,,,oracle,0.4320055,GW
+cmp_ledger_gw,y2026,low,,,,,,,coreweave,0.0935137,GW
+cmp_ledger_gw,y2026,low,,,,,,,aws_nvidia,0.0,GW
+cmp_ledger_gw,y2026,low,,,,,,,aws_trainium,0.0,GW
+cmp_ledger_gw,y2026,low,,,,,,,cerebras,0.0,GW
+cmp_ledger_gw,y2026,low,,,,,,,untracked,1.394,GW
+cmp_ledger_gw,y2026,low,,,,,,,total,2.39917675,GW
+cmp_ledger_gw,y2026,base,,,,,,,azure,0.7669863250000001,GW
+cmp_ledger_gw,y2026,base,,,,,,,oracle,0.4320055,GW
+cmp_ledger_gw,y2026,base,,,,,,,coreweave,0.21236439999999998,GW
+cmp_ledger_gw,y2026,base,,,,,,,aws_nvidia,0.0,GW
+cmp_ledger_gw,y2026,base,,,,,,,aws_trainium,0.0,GW
+cmp_ledger_gw,y2026,base,,,,,,,cerebras,0.0,GW
+cmp_ledger_gw,y2026,base,,,,,,,untracked,1.16475,GW
+cmp_ledger_gw,y2026,base,,,,,,,total,2.576106225,GW
+cmp_ledger_gw,y2026,high,,,,,,,azure,1.1493151,GW
+cmp_ledger_gw,y2026,high,,,,,,,oracle,0.4320055,GW
+cmp_ledger_gw,y2026,high,,,,,,,coreweave,0.4754028,GW
+cmp_ledger_gw,y2026,high,,,,,,,aws_nvidia,0.0,GW
+cmp_ledger_gw,y2026,high,,,,,,,aws_trainium,0.0,GW
+cmp_ledger_gw,y2026,high,,,,,,,cerebras,0.0,GW
+cmp_ledger_gw,y2026,high,,,,,,,untracked,0.772,GW
+cmp_ledger_gw,y2026,high,,,,,,,total,2.8287234,GW
+cmp_diff_gw,y2026,low,,,,,,,azure,-1.50434245,GW
+cmp_diff_gw,y2026,low,,,,,,,oracle,0.4320055,GW
+cmp_diff_gw,y2026,low,,,,,,,coreweave,-0.1554863,GW
+cmp_diff_gw,y2026,low,,,,,,,aws_nvidia,-0.226,GW
+cmp_diff_gw,y2026,low,,,,,,,aws_trainium,-0.25,GW
+cmp_diff_gw,y2026,low,,,,,,,cerebras,-0.125,GW
+cmp_diff_gw,y2026,low,,,,,,,untracked,1.394,GW
+cmp_diff_gw,y2026,low,,,,,,,total,-0.43482325,GW
+cmp_diff_gw,y2026,base,,,,,,,azure,-1.217013675,GW
+cmp_diff_gw,y2026,base,,,,,,,oracle,0.4320055,GW
+cmp_diff_gw,y2026,base,,,,,,,coreweave,-0.03663560000000002,GW
+cmp_diff_gw,y2026,base,,,,,,,aws_nvidia,-0.226,GW
+cmp_diff_gw,y2026,base,,,,,,,aws_trainium,-0.25,GW
+cmp_diff_gw,y2026,base,,,,,,,cerebras,-0.125,GW
+cmp_diff_gw,y2026,base,,,,,,,untracked,1.16475,GW
+cmp_diff_gw,y2026,base,,,,,,,total,-0.2578937749999999,GW
+cmp_diff_gw,y2026,high,,,,,,,azure,-0.8346849000000001,GW
+cmp_diff_gw,y2026,high,,,,,,,oracle,0.4320055,GW
+cmp_diff_gw,y2026,high,,,,,,,coreweave,0.22640280000000002,GW
+cmp_diff_gw,y2026,high,,,,,,,aws_nvidia,-0.226,GW
+cmp_diff_gw,y2026,high,,,,,,,aws_trainium,-0.25,GW
+cmp_diff_gw,y2026,high,,,,,,,cerebras,-0.125,GW
+cmp_diff_gw,y2026,high,,,,,,,untracked,0.772,GW
+cmp_diff_gw,y2026,high,,,,,,,total,-0.005276600000000187,GW

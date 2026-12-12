@@ -1,0 +1,33 @@
+id,label_zh,tag,side,revenue_list_basis,actual_tok_paid_total,gw_modeled,research_share
+fleet_case,機隊情境（OpenAI 站點占比）,Assumed,low,23948.280857861566,8804155374.402765,2.20466305,0.48
+fleet_case,機隊情境（OpenAI 站點占比）,Assumed,base,27275.485519413487,10027342415.535368,2.164741825,0.48
+fleet_case,機隊情境（OpenAI 站點占比）,Assumed,high,29893.487430423727,10989803801.879562,1.9613206,0.48
+eng_case,引擎產出情境（Tokenomics 解碼效率與每層延遲）,Derived,low,23306.111076448185,8568073186.880995,2.164741825,0.48
+eng_case,引擎產出情境（Tokenomics 解碼效率與每層延遲）,Derived,base,27275.485519413487,10027342415.535368,2.164741825,0.48
+eng_case,引擎產出情境（Tokenomics 解碼效率與每層延遲）,Derived,high,47553.877586408846,17482329082.867516,2.164741825,0.48
+h_peak_reserve,尖峰預留餘裕 h_peak_reserve,Assumed,low,28790.790270492012,10584416994.176222,2.164741825,0.48
+h_peak_reserve,尖峰預留餘裕 h_peak_reserve,Assumed,high,24244.876017256433,8913193258.25366,2.164741825,0.48
+a_load_ratio,時間平均負載比 a_load_ratio,Analogy,low,21820.38841553079,8021873932.428294,2.164741825,0.48
+a_load_ratio,時間平均負載比 a_load_ratio,Analogy,high,35761.192125453235,13146960055.924149,2.164741825,0.48
+cache_hit,快取命中率 cache_hit,Assumed,low,33147.051578288076,10027342415.535368,2.164741825,0.48
+cache_hit,快取命中率 cache_hit,Assumed,high,22578.232672313803,10027342415.535368,2.164741825,0.48
+atlanta_gb200_frac,Fairwater Atlanta 的 GB200 比例,Assumed,low,27750.790251307575,10202079664.301628,2.164741825,0.48
+atlanta_gb200_frac,Fairwater Atlanta 的 GB200 比例,Assumed,high,26800.18078751939,9852605166.769108,2.164741825,0.48
+paid_share,付費服務占比 paid_share（研究為餘數）,Assumed,low,16365.291311648089,6016405449.32122,2.164741825,0.56
+paid_share,付費服務占比 paid_share（研究為餘數）,Assumed,high,40913.228279120216,15041013623.30305,2.164741825,0.38
+free_share,免費服務占比 free_share（研究為餘數）,Assumed,low,27275.485519413487,10027342415.535368,2.164741825,0.55
+free_share,免費服務占比 free_share（研究為餘數）,Assumed,high,27275.485519413487,10027342415.535368,2.164741825,0.4
+internal_share,內部使用占比 internal_share（研究為餘數）,Assumed,low,27275.485519413487,10027342415.535368,2.164741825,0.52
+internal_share,內部使用占比 internal_share（研究為餘數）,Assumed,high,27275.485519413487,10027342415.535368,2.164741825,0.42999999999999994
+idle_share,閒置與預留占比 idle_share（研究為餘數）,Assumed,low,27275.485519413487,10027342415.535368,2.164741825,0.53
+idle_share,閒置與預留占比 idle_share（研究為餘數）,Assumed,high,27275.485519413487,10027342415.535368,2.164741825,0.38
+level_mix:L1,等級 token 占比：L1 GPT-6.2 Astra（其餘按比例調整）,Assumed,low,27598.374653572002,20370699556.762043,2.164741825,0.48
+level_mix:L1,等級 token 占比：L1 GPT-6.2 Astra（其餘按比例調整）,Assumed,high,27133.488939302908,5310511660.160942,2.164741825,0.48
+level_mix:L2,等級 token 占比：L2 GPT-6.2 Sol（其餘按比例調整）,Assumed,low,26386.17662039629,9027682273.393919,2.164741825,0.48
+level_mix:L2,等級 token 占比：L2 GPT-6.2 Sol（其餘按比例調整）,Assumed,high,29423.464406221276,12439146253.506964,2.164741825,0.48
+level_mix:L3,等級 token 占比：L3 GPT-6.1 Terra（其餘按比例調整）,Assumed,low,27308.294608166674,8576346597.61108,2.164741825,0.48
+level_mix:L3,等級 token 占比：L3 GPT-6.1 Terra（其餘按比例調整）,Assumed,high,27182.064026570253,14245922339.499449,2.164741825,0.48
+level_mix:L4,等級 token 占比：L4 GPT-6 Luna（其餘按比例調整）,Assumed,low,27923.19839573562,8167809152.359275,2.164741825,0.48
+level_mix:L4,等級 token 占比：L4 GPT-6 Luna（其餘按比例調整）,Assumed,high,24962.692637084976,16668464634.80568,2.164741825,0.48
+goodyear_osmium_h100,Goodyear、Osmium 若為 H100（現行：其他，缺產出模型）,Derived,low,27275.485519413487,10027342415.535368,2.164741825,0.48
+goodyear_osmium_h100,Goodyear、Osmium 若為 H100（現行：其他，缺產出模型）,Derived,high,28138.674188268487,10344678227.785482,2.363741825,0.48

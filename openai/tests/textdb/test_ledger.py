@@ -1,11 +1,13 @@
-"""OpenAI 每 GW 產出帳 v0.1 的檢查。
+"""OpenAI 每 GW 產出帳 v0.2 的檢查。
 
-1. 用途占比、等級占比相加為 1。
-2. Analogy／Assumed 都有區間；唯一例外是來源沒有區間、note 寫明「區間待補」的參考任務長度（task_isl、task_osl），
-   清單固定，新增例外會失敗。
-3. 結果可由 Tokenomics 計算器重算（找不到計算器時 pytest.importorskip 跳過）。
-4. 不依賴計算器的獨立重算：用 tools/textdb_ledger_lib.independent() 逐項重算，與結果表比對。
-5. 機隊站點平均可由 Tokenomics 的 Epoch 時間表重現（找不到 Tokenomics clone 時跳過），且合計與 P0-E 表二一致。
+1. 用途占比、等級占比相加為 1；每個站點恰好一種晶片（0／1）。
+2. Analogy／Assumed 都有區間；low＝high 的格 note 必須寫「區間待補」（缺口清單固定）。
+3. 引擎值等於 Tokenomics 結果檔（perf.csv 中心值、perf_cases.csv low／high）。
+4. 名稱與 Anthropic 那份一致的清單（樣板名稱都在本帳；本帳不得再用 v0.1 舊名）。
+5. 情境端點方向正確（機隊、引擎、兩者同向）。
+6. 獨立重算（不用計算器）與結果表逐項相符；敏感度、必須成立什麼的結果檔可由獨立重算重現。
+7. 結果可由 Tokenomics 計算器重算（找不到計算器時 pytest.importorskip 跳過）；計算器 overrides 抽查敏感度。
+8. HTML 數字取自結果檔（抽查）；HTML 與報告沒有工作單禁用的兩個詞。
 """
 import csv
 import math
@@ -19,118 +21,200 @@ OPENAI = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(OPENAI, "tools"))
 import textdb_ledger_lib as L  # noqa: E402
 
-Y = "y2026"
-CASES = ["low", "base", "high"]
-RANGE_PENDING = {"task_isl", "task_osl"}
-PLACEHOLDER = {"tok_gw_year"}  # chip=other 的佔位格（tag 為過渡值「待證據」）
+Y = L.Y
+CS = L.CASES
+K = L.K
+
+# Anthropic v0.2 名稱清單（/home/claude/wo/ledger_names_anthropic.csv、anthropic/textdb/data/ledger_names.csv）中 shared＝1 的名稱
+SHARED_NAMES = [
+    "site_it_mw", "site_chip", "tok_gw_year", "internal_share", "idle_share", "h_peak_reserve", "a_load_ratio", "level_mix",
+    "price_in", "price_cache_read", "price_out", "ref_isl", "ref_osl", "cache_hit", "tok_ok", "has_output_model",
+    "current_model_gw", "contracted_no_physical_gw", "fleet_it_mw", "gw", "gw_total", "gw_modeled", "gw_no_model",
+    "gw_modeled_share", "check_site_chip", "use_share", "use_share_sum", "check_use_sum", "check_research_nonneg",
+    "gw_use", "gw_use_total", "serve_share", "mix_ok", "lvl_share", "tok_gw_lvl_chip", "tok_gw_lvl", "mix_tok_gw_year",
+    "ideal_tok_serve", "ideal_tok_paid", "ideal_tok_serve_total", "ideal_tok_paid_total", "theory_tok_paid",
+    "theory_tok_serve_total", "theory_tok_paid_total", "actual_tok_paid", "actual_tok_serve_total", "actual_tok_paid_total",
+    "tok_share_fresh", "tok_share_cached", "tok_share_out", "price_blend", "revenue_chip_level", "revenue_list_basis",
+    "avg_price_paid", "ratio_reported_to_list", "revenue_per_gw_year", "compute_exp_per_gw_year", "list_rev_per_gw_year",
+    "paid_rev_per_paid_gw_list", "need_mult", "need_paid_share", "need_a", "need_h", "need_gw_total", "need_gw_ok",
+    "engine_high_mult", "need_engine_ok", "pure_tok_gw", "rev_pure_level", "rev_best_level", "need_mix_ok",
+    "cmp_model_gw", "cmp_ledger_gw", "cmp_diff_gw", "contracted_no_physical_count", "check_case_order",
+]
+OLD_NAMES = ["h_headroom", "a_load", "task_isl", "task_osl", "task_cache_hit", "chip_frac", "tok_gw_blend",
+             "unit_price", "gw_with_output_model", "gw_no_output_model", "use_share_ok", "model_v067_gw",
+             "tok_in_share"]
 
 
 def close(a, b, rel=1e-9):
     return math.isclose(a, b, rel_tol=rel, abs_tol=1e-9)
 
 
-def test_use_share_sums_to_one():
+def all_names():
+    names = {r["name"] for r in L.input_rows()}
+    names |= {r["name"] for r in L.read_csv(os.path.join(L.DATA, "formulas", "ledger.csv"))}
+    return names
+
+
+def test_use_share_and_level_mix_sum_to_one():
     T = L.inputs_table()
-    s = sum(float(r["value"]) for r in T["use_share"].values())
-    assert close(s, 1.0)
     R = L.results()
-    assert L.get(R, "use_share_ok", year=Y) == "TRUE"
-
-
-def test_level_mix_sums_to_one():
-    T = L.inputs_table()
+    assert close(sum(L.get(R, "use_share", use=u, year=Y) for u, _ in L.dims()["use"]), 1.0)
     assert close(sum(float(r["value"]) for r in T["level_mix"].values()), 1.0)
-    assert L.get(L.results(), "level_mix_ok") == "TRUE"
+    assert L.get(R, "check_use_sum", year=Y) == 1 and L.get(R, "check_research_nonneg", year=Y) == 1
+    assert L.get(R, "check_case_order", year=Y) == 1
 
 
-def test_chip_frac_sums_to_one_per_site():
+def test_site_chip_is_zero_one_and_unique():
     T = L.inputs_table()
+    R = L.results()
     for site, _ in L.dims()["site"]:
-        s = sum(float(r["value"]) for k, r in T["chip_frac"].items() if dict(k)["site"] == site)
-        assert close(s, 1.0), site
+        vals = [float(r["value"]) for k, r in T["site_chip"].items() if dict(k)["site"] == site]
+        assert all(v in (0.0, 1.0) for v in vals) and sum(vals) == 1, site
+        assert L.get(R, "check_site_chip", site=site) == 1
 
 
-def test_analogy_assumed_have_ranges():
-    bad, pending = [], []
+def test_analogy_assumed_have_ranges_and_degenerate_ones_are_flagged():
+    pending = []
     for r in L.input_rows():
         if r["tag"] in ("Analogy", "Assumed"):
-            has = (r["low"] or "").strip() and (r["high"] or "").strip()
-            if not has:
-                if r["name"] in RANGE_PENDING and "區間待補" in r["note_zh"]:
-                    pending.append(r["name"])
-                else:
-                    bad.append((r["file"], r["name"], r["dims"]))
-            else:
-                assert float(r["low"]) <= float(r["value"]) <= float(r["high"]), (r["name"], r["dims"])
-    assert not bad, bad
-    assert len(pending) == 8  # task_isl、task_osl 各 4 級
+            assert (r["low"] or "").strip() and (r["high"] or "").strip(), (r["name"], r["dims"])
+            lo, hi, v = float(r["low"]), float(r["high"]), float(r["value"])
+            assert lo <= v <= hi, (r["name"], r["dims"])
+            if lo == hi and r["name"] != "openai_share":
+                assert "區間待補" in r["note_zh"], (r["name"], r["dims"])
+                pending.append(r["name"])
+    # 缺口：Epoch 站點 MW（2026 平均、2025 年底，各 14 站）、參考任務長度（4 級 × 2）
+    assert sorted(set(pending)) == ["epoch_it_mw_avg", "epoch_it_mw_end2025", "ref_isl", "ref_osl"]
+    assert len(pending) == 14 * 2 + 8
 
 
-def test_every_input_tagged_except_placeholders():
+def test_every_input_tagged_only_placeholders_transitional():
     for r in L.input_rows():
         assert r["tag"], r
         if r["tag"] == "待證據":
-            assert r["name"] in PLACEHOLDER and r["dims"].get("chip") == "other", r
+            assert r["name"] == "tok_gw_year" and r["dims"]["chip"] == "Other", r
 
 
-def test_no_forbidden_words_in_report():
-    for p in [os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.1.html"),
-              os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.1.md")]:
-        if os.path.exists(p):
-            txt = open(p, encoding="utf-8").read()
-            assert "換算係數" not in txt and "反推係數" not in txt
+def test_engine_values_equal_tokenomics_results():
+    tk = L.tokenomics_dir()
+    if not tk:
+        pytest.skip("找不到 Tokenomics clone")
+    base = {(x["chip"], x["tier"]): float(x["value"]) for x in L.read_csv(os.path.join(tk, "data", "results", "perf.csv"))
+            if x["name"] == "tok_gw_year"}
+    cases = {(x["case"], x["chip"], x["tier"]): float(x["value"]) for x in L.read_csv(os.path.join(tk, "data", "results", "perf_cases.csv"))
+             if x["name"] == "tok_gw_year"}
+    lv2t = {"L1": "Astra", "L2": "Sol", "L3": "Terra", "L4": "Luna"}
+    n = 0
+    for k, r in L.inputs_table()["tok_gw_year"].items():
+        d = dict(k)
+        if d["chip"] == "Other":
+            continue
+        want = base[(d["chip"], lv2t[d["level"]])] if d["ecase"] == "base" else cases[(d["ecase"], d["chip"], lv2t[d["level"]])]
+        assert float(r["value"]) == want, d
+        assert "Tokenomics" in r["source"] and ("perf.csv" in r["source"] or "perf_cases.csv" in r["source"])
+        n += 1
+    assert n == 3 * 4 * 3
+
+
+def test_names_match_anthropic_template():
+    names = all_names()
+    missing = [n for n in SHARED_NAMES if n not in names]
+    assert not missing, missing
+    old = [n for n in OLD_NAMES if n in names]
+    assert not old, old
+    p = "/home/claude/wo/ledger_names_anthropic.csv"
+    if os.path.exists(p):  # 樣板清單在本機時：shared＝1 的名稱都要在本帳
+        tmpl = {r["name"] for r in L.read_csv(p) if r.get("shared") == "1"}
+        assert tmpl <= names, tmpl - names
+    assert "ecase" in L.dims() and "eng" not in L.dims()
+
+
+def test_endpoint_directions():
+    R = L.results()
+    for name in ("revenue_list_basis", "actual_tok_paid_total", "ideal_tok_paid_total"):
+        g = lambda c, e: L.get(R, name, year=Y, case=c, ecase=e)  # noqa: E731
+        for e in CS:
+            assert g("low", e) <= g("base", e) <= g("high", e), (name, e)
+        for c in CS:
+            assert g(c, "low") <= g(c, "base") <= g(c, "high"), (name, c)
+        assert g("low", "low") <= g("base", "base") <= g("high", "high")
+    gt = [L.get(R, "gw_total", year=Y, case=c) for c in CS]
+    assert gt[0] <= gt[1] <= gt[2]
 
 
 def test_independent_recalc_matches_results():
     R = L.results()
-    for c in CASES:
-        x = L.independent(c)
-        assert close(L.get(R, "gw_total", year=Y, case=c), x["gw_total"])
-        for chip, v in x["gw"].items():
-            assert close(L.get(R, "gw", chip=chip, year=Y, case=c), v), chip
-        assert close(L.get(R, "untracked_it_mw", case=c), x["untracked_mw"])
-        for u in x["actual"]:
-            assert close(L.get(R, "ideal_tok_total", use=u, year=Y, case=c), x["ideal"][u]), u
-            assert close(L.get(R, "theory_tok_total", use=u, year=Y, case=c), x["theory"][u]), u
-            assert close(L.get(R, "actual_tok_total", use=u, year=Y, case=c), x["actual"][u]), u
-        assert close(L.get(R, "revenue_list_basis", year=Y, case=c), x["revenue"])
-        assert close(L.get(R, "ratio_rev_axios", year=Y, case=c), x["ratio_axios"])
-        assert close(L.get(R, "ratio_rev_wsj", year=Y, case=c), x["ratio_wsj"])
-        assert close(L.get(R, "ratio_api_floor_to_paid", year=Y, case=c), x["ratio_api"])
-    for lv, p in L.independent("base")["unit_price"].items():
-        assert close(L.get(R, "unit_price", level=lv), p)
-    for k, v in R["ideal_tok"].items():
-        if dict(k)["chip"] == "other":
+    for c in CS:
+        for e in CS:
+            x = L.independent(c, e)
+            assert close(L.get(R, "gw_total", year=Y, case=c), x["gw_total"])
+            assert close(L.get(R, "gw_modeled", year=Y, case=c), x["gw_modeled"])
+            for chip, v in x["gw"].items():
+                assert close(L.get(R, "gw", chip=chip, year=Y, case=c), v), chip
+            assert close(L.get(R, "untracked_it_mw", case=c), x["untracked_mw"])
+            assert close(L.get(R, "ideal_tok_paid_total", year=Y, case=c, ecase=e), x["ideal_paid"])
+            assert close(L.get(R, "ideal_tok_serve_total", year=Y, case=c, ecase=e), x["ideal_serve"])
+            assert close(L.get(R, "theory_tok_paid_total", year=Y, case=c, ecase=e), x["theory_paid"])
+            assert close(L.get(R, "actual_tok_paid_total", year=Y, case=c, ecase=e), x["actual_paid"])
+            assert close(L.get(R, "actual_tok_serve_total", year=Y, case=c, ecase=e), x["actual_serve"])
+            assert close(L.get(R, "revenue_list_basis", year=Y, case=c, ecase=e), x["revenue"])
+            for k, rr in x["ratio"].items():
+                assert close(L.get(R, "ratio_reported_to_list", claim=k, year=Y, case=c, ecase=e), rr)
+            assert close(L.get(R, "ratio_api_floor_to_paid", year=Y, case=c, ecase=e), x["ratio_api"])
+    for lv, p in L.independent()["price"].items():
+        assert close(L.get(R, "price_blend", level=lv), p)
+    for k, v in R["ideal_tok_paid"].items():
+        if dict(k)["chip"] == "Other":
             assert v == "缺產出模型"
 
 
 def test_fleet_totals_match_p0e_table2():
-    # P0-E 表二：2026 平均 站點 1.01／1.41／2.06，合計 2.40／2.58／2.83（兩位小數）
     want_sites = {"low": 1.01, "base": 1.41, "high": 2.06}
     want_total = {"low": 2.40, "base": 2.58, "high": 2.83}
     R = L.results()
-    for c in CASES:
+    for c in CS:
         tot = L.get(R, "gw_total", year=Y, case=c)
-        sites = tot - L.get(R, "untracked_it_mw", case=c) / 1000
-        assert round(sites, 2) == want_sites[c]
+        assert round(tot - L.get(R, "untracked_it_mw", case=c) / 1000, 2) == want_sites[c]
         assert round(tot, 2) == want_total[c]
 
 
-def test_calculator_reproduces_results():
+def test_aux_results_reproducible():
+    rows = L.read_csv(os.path.join(L.DATA, "results", "ledger_sens.csv"))
+    fresh = L.sensitivity_rows()
+    assert len(rows) == len(fresh)
+    for r, (sid, _, _, side, x) in zip(rows, fresh):
+        assert r["id"] == sid and r["side"] == side
+        assert close(float(r["revenue_list_basis"]), x["revenue"])
+    # 「必須成立什麼」：把結果表的須為值代回獨立重算，供給面等於說法
+    R = L.results()
+    b = L.independent()
+    for k in b["claims"]:
+        need_a = L.get(R, "need_a", claim=k, year=Y, case="base", ecase="base")
+        need_h = L.get(R, "need_h", claim=k, year=Y, case="base", ecase="base")
+        need_p = L.get(R, "need_paid_share", claim=k, year=Y, case="base", ecase="base")
+        for ov in ({("a_load_ratio", K()): need_a}, {("h_peak_reserve", K()): need_h}, {("paid_share", K()): need_p}):
+            assert close(L.independent("base", "base", ov)["revenue"], b["claims"][k], 1e-9)
+        mult = L.get(R, "need_mult", claim=k, year=Y, case="base", ecase="base")
+        assert close(L.independent("base", "base", {("_scale_tok", K()): mult})["revenue"], b["claims"][k], 1e-9)
+
+
+def test_calculator_reproduces_results_and_overrides():
     tk = L.tokenomics_dir()
     if tk and tk not in sys.path:
         sys.path.insert(0, tk)
     pytest.importorskip("calc.model")
     m, _ = L.run_calculator(tk)
     header, rows = m.result_rows()
-    path = os.path.join(L.DATA, "results", "ledger.csv")
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(os.path.join(L.DATA, "results", "ledger.csv"), newline="", encoding="utf-8") as f:
         stored = list(csv.reader(f))
     assert stored[0] == header
     assert stored[1:] == [[str(x) for x in r] for r in rows]
-    # 警告只能是固定的兩類：佔位格標「待證據」（4）、參考任務長度缺區間（8）
-    assert len(m.warnings) == 12, m.warnings
-    assert all(("tok_gw_year tag 為過渡值" in w) or ("task_isl" in w) or ("task_osl" in w) for w in m.warnings)
+    assert len(m.warnings) == 12 and all("待證據" in w for w in m.warnings), m.warnings
+    T = L.inputs_table()
+    hi = float(T["a_load_ratio"][K()]["high"])
+    vals = m.compute({"a_load_ratio": {(): hi}})
+    got = vals["revenue_list_basis"][(Y, "base", "base")]
+    assert close(got, L.independent("base", "base", {("a_load_ratio", K()): hi})["revenue"])
 
 
 def test_site_averages_reproducible_from_epoch_timelines():
@@ -142,7 +226,6 @@ def test_site_averages_reproducible_from_epoch_timelines():
     pts = {}
     for r in L.read_csv(path):
         pts.setdefault(r["site"], []).append((dt.date.fromisoformat(r["date"]), float(r["it_mw"])))
-    T = L.inputs_table()
     days = [dt.date(2026, 1, 1) + dt.timedelta(i) for i in range(365)]
 
     def val(p, d):
@@ -151,16 +234,30 @@ def test_site_averages_reproducible_from_epoch_timelines():
             if t <= d:
                 v = m
         return v
+    T = L.inputs_table()
     for k, row in T["epoch_it_mw_avg"].items():
         site = dict(k)["site"]
         if site == "untracked_legacy":
             continue
         name = row["note_zh"].split("Epoch 站點 ")[1].split("（OpenAI 標記")[0]
         p = pts[name]
-        if site == "abilene":  # P0-E 表二：依 Epoch 2026-11-01 頁面更新
+        if site == "abilene":
             p = [x for x in p if x[0] < dt.date(2026, 5, 23)] + [
                 (dt.date(2026, 5, 23), 412.0), (dt.date(2026, 9, 10), 618.0), (dt.date(2026, 11, 1), 824.0)]
-        avg = sum(val(p, d) for d in days) / 365
-        assert abs(avg - float(row["value"])) < 1e-3, site
-        e25 = float(T["epoch_it_mw_end2025"][frozenset({"site": site}.items())]["value"])
-        assert abs(val(p, dt.date(2025, 12, 31)) - e25) < 1e-9, site
+        assert abs(sum(val(p, d) for d in days) / 365 - float(row["value"])) < 1e-3, site
+        assert abs(val(p, dt.date(2025, 12, 31)) - float(T["epoch_it_mw_end2025"][K(site=site)]["value"])) < 1e-9
+
+
+def test_html_numbers_come_from_results_and_no_forbidden_words():
+    p = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.2.html")
+    txt = open(p, encoding="utf-8").read()
+    R = L.results()
+    rev = L.get(R, "revenue_list_basis", year=Y, case="base", ecase="base")
+    assert f"{rev / 1000:,.1f} 十億美元" in txt
+    assert f"{L.get(R, 'gw_total', year=Y, case='base'):,.3f} GW" in txt
+    for q in ("換算係數", "反推係數"):
+        assert q not in txt
+    md = os.path.join(OPENAI, "docs", "reports", "20261212_每GW產出帳_v0.2.md")
+    if os.path.exists(md):
+        t = open(md, encoding="utf-8").read()
+        assert "換算係數" not in t and "反推係數" not in t
