@@ -180,6 +180,51 @@ def own(rows, builder_file):
     return out
 
 
+# ------------------------------------------------------------ 逐列用法（建置程式用 inp(...) 一列一列加的寫法）
+_STATE = {}      # 建置程式路徑 -> dict(table, used, rows)
+
+
+def own_row(row, builder_file):
+    """inp() 內呼叫：回傳把 CSV 擁有的欄位換成 CSV 值之後的這一列。匯出模式下原樣回傳，建置結束時把 CSV 寫出。
+    建置結束時檢查輸入表裡沒被用到的鍵。"""
+    import atexit
+    st = _STATE.get(builder_file)
+    if st is None:
+        exporting = os.environ.get("TEXTDB_INPUTS_EXPORT") == "1"
+        path = csv_path(builder_file)
+        if not exporting and not os.path.exists(path):
+            sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
+        st = _STATE[builder_file] = dict(exporting=exporting, table={} if exporting else load(path), used=set(), rows=[], diff=[])
+
+        def finish():
+            if st["exporting"]:
+                export(st["rows"], builder_file)
+                return
+            if st["diff"]:
+                print(f"提醒：{len(st['diff'])} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(st['diff'][:10])}")
+            extra = sorted(set(st["table"]) - st["used"])
+            if extra:
+                print(f"警告：{csv_path(builder_file)} 有 {len(extra)} 個鍵這次建置沒用到（{', '.join(extra[:8])}）", file=sys.stderr)
+        atexit.register(finish)
+    if st["exporting"]:
+        st["rows"].append(tuple(row))
+        return row
+    k = row[0] if row else None
+    r = st["table"].get(k) if isinstance(k, str) and len(row) >= 8 else None
+    if r is None:
+        return row
+    st["used"].add(k)
+    prog = set(filter(None, r["program_fields"].split(";")))
+    new = list(row)
+    new[I_LO], new[I_BASE], new[I_HI] = _dec(r["low"]), _dec(r["value"]), _dec(r["high"])
+    for i, name in FIELD_OF.items():
+        if i < len(new) and name not in prog:
+            new[i] = r[name] if r[name] != "" else (None if row[i] is None else "")
+    if any(not _same(row[i], new[i]) for i in (I_LO, I_BASE, I_HI)):
+        st["diff"].append(k)
+    return tuple(new) if isinstance(row, tuple) else new
+
+
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "literals":
         d = literal_rows(sys.argv[2])
