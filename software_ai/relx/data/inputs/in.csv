@@ -1,0 +1,67 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+sh_out,1749.8,M股,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：2026-06-30 發行 1,831.8M，庫藏與員工福利信託合計 78.7M，淨流通 1,749.8M；英國庫藏股買回持續進行（2026-07-01 至 07-22 買回 4.1M 股；£400M 預計年底前執行），最近一期申報的流通股數取半年報資產負債表日（2026-11-02 的 Total Voting Rights 公告存在，但頁面未顯示股數，未取得）；買回進度只放 Sens 一案（sh_pb）",,流通股數（扣庫藏股與員工福利信託；2026-06-30）,,tag;source
+sh_pb,1732.3,M股,Assumed,,,£100M 已於 7-22 前買回 4.1M 股（H1 簡報／新聞稿，Verified）；其餘 £400M 為公司年底前執行意圖（Interested-party），以均價約 £28.5 估 14.0M 股，合計約 17.5M 股；Assumed，只用於 Sens 組合案（股數與現金同步調整）,,對照：2026-07-01 起買回 £500M 後的估計流通股數（Sens 用）,,tag
+cash_pb,-280,£M,Assumed,,,現金 220 − 買回 500（Assumed；同 sh_pb 組合案；負值代表需新增借款）,,對照：2026-07-01 起買回 £500M 後的現金（Sens 用）,,tag
+sh_dil,1794.1,M股,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：2026 上半年加權平均稀釋股數 1,794.1M。與評價股數（2026-06-30 淨流通 1,749.8M 加 RSP 與選擇權淨稀釋）差約 2.4%，差距主要來自上半年買回使期末股數低於期間加權平均；採用哪一個待專案負責人裁示，基準維持期末口徑（現價日前已買回的股數不應再計入）",,對照：H1 2026 加權稀釋股數（Sens 用；DCF 規格 3a 並列）,,tag;source
+rsp,0.926,M股,Verified,,,"RELX 2025 年度 Form 20-F Item 6（counts at February 11, 2026）：RSP 926,392；扣沒收率未揭露（未扣）",,RSP（限制性股票計畫，時間型；全額計入）,,tag
+ltip,0.0,M股,Assumed,,4.373,"20-F Item 6（2026-02-11）：LTIP 4,372,922 條件式獎勵（TSR 20%／EPS 40%／ROIC 40%）；沒有達標機率證據，基準 0（工作單 G12 第 1 條）；高端＝全數達標（Assumed）",,LTIP（績效型；基準不計入；只放 Sens＝全數達標）,,tag
+opt_n,8.392,M股,Verified,,,"20-F Item 6（2026-02-11）：ESOS 6,663,639（£12.55–40.73）；UK SAYE 1,413,660（£13.568–32.776）；ESPP 314,201（US$34.944）",,選擇權與員工購股流通數（ESOS 6.664M＋SAYE 1.414M＋ESPP 0.314M）,,tag
+opt_k,26.0,£/股,Assumed,12.55,40.73,加權履約價未揭露（未找到；年報購股權附注未取得）；取 ESOS 區間 £12.55–40.73 中段約 26（Assumed）；整組淨稀釋約 0.1% 以下，區間見 Sens,,選擇權加權履約價（庫藏股法）,,tag
+cash,220,£M,Verified,,,RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf 資產負債表：現金 220（2025-12-31 為 131）,,現金及約當現金（2026-06-30）,,tag;source
+debt,8787,£M,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：負債合計 8,906（流動 2,343＋非流動 6,563）含租賃 119，故借款 8,787（8,906−119）。帳面值含避險公允價值調整；2025 年報附注 21：公允價值避險債務帳面 1,519＋相關交換 60＝1,579，本金 1,584，故帳面加衍生淨額約等於本金（2026-06-30 本金未取得）",,債務（銀行與債券借款帳面值；不含租賃；2026-06-30）,,tag;source
+lease,119,£M,Verified,,,RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf；IFRS 16 不分融資／營業租賃，全額計入（公司 EBITDA 已排除租賃成本，口徑一致）,,租賃負債（IFRS 16；流動 32＋非流動 87）,,tag;source
+deriv,47,£M,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf 淨債務組成；公司淨債務 8,733＝現金 220 − 債務 8,787 − 租賃 119 − 衍生淨額 47 的絕對值（模型內核對，見 Val 頁）",,避險衍生工具淨額（公允價值避險負債 73 − 未指定避險之交叉貨幣利率交換資產 26）,,tag;source
+nd_co,8733,£M,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：Net debt 8,733（淨債務／EBITDA 2.3 倍；現金 220、債務含租賃 8,906、避險衍生負債 73、交叉貨幣交換資產 26）；本模型 In 頁各項相加後須等於此數（Val 頁核對列）",,公司揭露淨債務（2026-06-30；核對用）,,tag;source
+div_int,0.209,£/股,Verified,,,RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：中期股利 20.9p（19.5p），除息 2026-08-06、發放 2026-09-10；6-30 現金仍含此筆，現價已除息，故視為類債（流通股 × 每股）,,已宣告中期股利（2026 年 20.9 便士；除息日 2026-08-06 早於現價日；9-10 已付）,,tag;source
+nci,17,£M,Verified,,,RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf 資產負債表：非控制權益 17（2025-12-31 為 24）；Comparable 與 DCF 各扣一次、不乘倍數（G8）,,非控制權益（帳面；2026-06-30）,,tag;source
+dps,0.675,£/股,Verified,,,"RELX 官網 Key financial data 頁（2026-12-06 快取；五年表，2023、2024 已重編）：2025 年普通股股利 67.5p（interim 19.5p＋final 48.0p）；2025 年現金流量表股利支出 £1,181M；DCF 規格 3a：取最近一次已發放年度股利，不以發放率推估",,每股股利（最近一次已發放的年度股利總額：FY2025 普通股股利）,,tag;source
+beta_raw,0.27,—,Verified,0.26,0.9,兩來源：StockAnalysis 5 年 β 0.28（頁面資料日 2026-10-26）、Yahoo Finance 5 年月 β 0.26（頁面快取 2026-09-17，價格日 9 月 16 日）；取中位數 0.27（Blume 後 0.51）；高端 0.9 為假設（資訊服務同業的典型水準，未查核）。β 約 0.3 對含 AI 替代風險的資訊服務公司偏低，列為承重輸入；β 為 ADR 美元報酬對美股指數，與英鎊現金流有幣別錯配,,Beta（5 年；兩來源中位數；美元 ADR 報酬）,,tag
+beta_lse,0.28,—,Verified,,,StockAnalysis LON:REL 統計頁 Beta (5Y) 0.28（頁面資料日 2026-10-24）；頁面未載明基準指數（FTSE 或其他），單一來源，Yahoo 對應頁未取得；與 ADR β 同為約 0.3，不能說明幣別錯配的影響,,對照：倫敦上市普通股（LON:REL）5 年 β（Sens 用）,,tag
+erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
+kd_sp,0.01,比例,Assumed,0.005,0.02,公司債 2025-03 發行美元 5 年期 4.75%、10 年期 5.25%（2025 年報財報附注 21；Verified）；發行日無風險利率未取得，利差無法推出；2026 上半年平均毛債務利率 3.6%（H1 新聞稿；歷史票面）；利差取 1.0%（Assumed，區間 0.5–2.0%）；負債權重約 13%，對 WACC 影響小,,稅前負債信用利差（相對 rf）,,tag
+g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）,,永續成長率,,tag
+ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC,,RONIC 減 WACC 的利差,,tag
+tax,0.23,比例,Derived,0.21,0.25,"2026 上半年：調整後有效稅率 22.8%（H1 簡報）；IFRS 稅費 348÷稅前 1,523＝22.9%（H1 新聞稿，Derived）；FY2025 IFRS 有效稅率 24.4%（年報附注，英國法定加權 25.0%）；取 23%，區間 21–25%",,稅率（用於 NOPAT）,,tag
+wacc_adj,0.0,比例,Assumed,-0.01,0.01,DCF 標準規格 v1.1.4 第 4 節：WACC ±1 點敏感度；基準 0,,WACC 平移（加在計算出的 WACC 上；DCF 規格 4 節 WACC ±1 點；RONIC 隨之平移）,,tag
+tv_alt,0,0／1,Assumed,0,1,DCF 標準規格 v1.1.4 第 4 節替代法；替代法不假設再投資率，終端年 FCFF÷NOPAT 約 1.02 對基準公式隱含 0.59，故讀數較高，只作對照,,終值方法開關：0＝NOPAT×(1+g)×(1−g/RONIC)（基準）；1＝最後預測年度 FCFF×(1+g)（替代法；Sens 用）,,tag
+w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
+rel_one,1.0,倍,Assumed,,,本批前一版曾因有效點不足退到 1.00；改以涵蓋期間計後基準為量測值 0.624，此列只作對照案,,相對倍數：＝1.00 對照（Sens 用；舊版預設值，非量測值）,,tag;source
+da_h1,265,£M,Verified,,,"RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf 自由現金流表：Depreciation and other amortisation 265（EBITDA 1,992＝調整後營業利益 1,727＋265）",,折舊與其他攤銷（不含收購無形資產攤銷）：2026 上半年,,tag;source
+da_ratio,0.054,比例,Derived,0.05,0.058,"FY2025 504÷9,590＝5.3%（RELX 2025 年度業績新聞稿（2026-02-12）與簡報 2025-results-presentation.pdf；2025 年報財務報表（2026-02-19）note 2）；H1 2026 265÷4,871＝5.4%（Derived）",,折舊與其他攤銷占營收（預測用）,,tag;source
+acq_h1,118,£M,Verified,,,RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf：Amortisation of acquired intangibles 118（H1 2025 為 123）,,收購無形資產攤銷：2026 上半年,,tag;source
+acq_h2,115,£M,Assumed,105,120,H1 118、FY2025 全年 248；下半年取略低於上半年,,收購無形資產攤銷：2026 下半年（假設）,,tag
+acq_dec,0.08,比例/年,Assumed,0.04,0.18,"H1 2026 對 H1 2025 −4%、FY2025 對 FY2024 −4%；預測期不含併購，攤銷隨既有資產（2025 年底帳面 1,397）到期加速遞減；區間涵蓋兩者",,收購攤銷逐年衰減率（FY2027 起；不含新併購）,,tag
+adj_oth,55,£M/年,Derived,25,85,"FY2025：3,342−3,027−248＝67；FY2024：3,199−2,861−258＝80；H1 2026：1,727−1,585−118＝24；H1 2025：1,652−1,490−123＝39（Derived；RELX 2025 年度業績新聞稿（2026-02-12）與簡報 2025-results-presentation.pdf；2025 年報財務報表（2026-02-19）note 2；RELX 2026 上半年業績新聞稿（2026-07-23；first-half-results-2026-pressrelease.pdf）與簡報 2026-first-half-presentation.pdf）；取 55",,其他調整項（調整後營業利益到 IFRS 營業利益的差，扣除收購攤銷後；現金性質，不加回）,,tag;source
+capex_pct,0.058,比例,Derived,0.052,0.065,"FY2025 資本支出 525（PP&E 21＋內部開發無形 504）÷9,590＝5.5%；H1 2026 292÷4,871＝6.0%；租賃本金 H1 2026 16（約 0.3%／半年）併入；公司「典型平均約 5%」只作參照（Interested-party）",,資本支出占營收（現金資本支出＋租賃本金償還）,,tag
+wc_k,0.0,比例,Assumed,-0.1,0.1,公司調整後現金流轉換率 FY2023–FY2025 98%／97%／99%（RELX 官網 Key financial data 頁（2026-12-06 快取；五年表，2023、2024 已重編））：調整後營業利益加折舊攤銷減資本支出後與調整後現金流相差無系統性方向（FY2025 約 −20、含租賃本金與營運資金）；取 0，區間 ±10%,,營運資金流入占營收增量比例,,tag;source
+sbc_pct,0.007,比例,Derived,0.005,0.009,"FY2025 63÷9,590＝0.66%、FY2024 66÷9,434＝0.70%（年報附注 5）；H1 2026 35÷4,871＝0.72%（H1 新聞稿）；遠低於 G13 門檻 15%，G13 不適用",,股票薪酬占營收（現金流量表口徑；只用於 DCF 加回對照與落差分解；不進目標價）,,tag
+oth26,-290,£M,Derived,-310,-260,"H1 2026 調整後淨利息 138（H1 新聞稿）；H2 因 2026 年債務增加（淨債務 6-30 為 8,733）取約 150；Derived／Assumed 混合，標 Derived",,FY2026 業外淨額（淨利息＋其他財務；調整後口徑）,,tag
+oth_run,-310,£M,Assumed,-350,-270,"毛債務 8,906 × 平均利率 3.6%（H1 2026）≈ 320，減利息收入；買回以借款融資下債務可能再增",,FY2027 起每年業外淨額（淨利息）,,tag
+sh26,1767,M股,Derived,1755,1790,"H1 2026 加權稀釋 1,794.1M（H1 新聞稿）；6-30 淨流通 1,749.8M 起續買回；取約 1,767",,FY2026 加權稀釋股數（僅用於 EPS 顯示）,,tag
+bb,0.02,比例/年,Assumed,0.0,0.04,"2025 年流通股 1,855.9→1,819.0M（−2.0%）；2026 H1 −3.8%；公司稱買回是維持槓桿的平衡項（CFO，Interested-party）；僅影響 EPS 顯示",,FY2027 起每年股數淨減少（僅 EPS 顯示）,,tag
+s_ttm_legal,0.4,比例,Assumed,0.3,0.5,公司未揭露占 ACV 比例；CFO 2026-10-22：「美國市場採用逾 50%（以營收加權）」（Interested-party）、2026-07-23 CEO：「新銷售價值約 90%、續約價值約 3/4 來自 Lexis+ 含 Protégé」；近四季平均取 40%（Assumed）,,Legal：GenAI 平台（Lexis+ 含 Protégé）占 ACV 比例：近四季平均（已內含於 TTM 利潤率）,,tag
+s_ttm_stm,0.015,比例,Assumed,0.0,0.05,CFO 2026-10-22：LeapSpace「對營收的影響在現階段不重大」（Interested-party）；比例未揭露，Assumed,,STM：GenAI 產品（LeapSpace、Scopus AI、Sherpath AI）占 ACV 比例：近四季平均,,tag
+s_ttm_risk,0.04,比例,Assumed,0.0,0.1,Risk 的 AI 多為長期內嵌的分析與決策工具（10-22 新聞稿），GenAI 占比未揭露，未找到；Assumed,,Risk：GenAI 產品占 ACV 比例：近四季平均,,tag
+s_end26_legal,0.55,比例,Assumed,0.5,0.65,美國採用逾 50%（CFO 2026-10-22，營收加權；美國占 Legal 營收 68%）；續約價值約 3/4（CEO 2026-07-23）；年底取 55%,,Legal：GenAI 平台占 ACV 比例：FY2026 年底,,tag
+s_end26_stm,0.03,比例,Assumed,0.0,0.08,LeapSpace 使用者 3–6 月約倍增、營收影響不重大（CFO）；CEO：「採用曲線與 Legal 形狀相似但較慢」；比例 Assumed,,STM：GenAI 產品占 ACV 比例：FY2026 年底,,tag
+s_end26_risk,0.05,比例,Assumed,0.0,0.15,同上；Assumed,,Risk：GenAI 產品占 ACV 比例：FY2026 年底,,tag
+adopt_stm,0.3,倍,Assumed,0.1,0.6,CEO 2026-07-23：STM 採用曲線與 Legal 相似但較慢，決策週期長約 50%；倍數 Assumed,,STM 的 GenAI 占比增速相對 Legal 的倍數,,tag
+adopt_risk,0.3,倍,Assumed,0.1,0.6,無揭露；Risk 營收 62% 為交易型（H1 2026 簡報；FY2025 為 61%），GenAI 以訂閱產品為主；Assumed,,Risk 的 GenAI 占比增速相對 Legal 的倍數,,tag
+rec_legal,0.84,比例,Verified,0.8,0.88,H1 2026 簡報分部頁：Legal 訂閱 84%（FY2025 85%）,,Legal 訂閱營收占比（把 ACV 占比轉為營收占比的代理）,,tag
+rec_stm,0.78,比例,Verified,0.74,0.82,H1 2026 簡報：STM 訂閱 78%（FY2025 80%）,,STM 訂閱營收占比,,tag
+rec_risk,0.38,比例,Verified,0.34,0.42,H1 2026 簡報：Risk 訂閱 38%（FY2025 39%）；其餘為交易型,,Risk 訂閱營收占比,,tag
+s_max,0.85,比例,Assumed,0.7,1.0,無證據；上限只影響遠期,,GenAI 產品占 ACV 比例上限,,tag
+dec,0.7,倍,Assumed,0.5,0.9,無證據；判斷題,,GenAI 占比年增點數逐年衰減係數,,tag
+gs_risk,0.04,比例/年,Assumed,0.02,0.06,公司未揭露量與價；基礎營收成長 FY2025 +8%、H1 2026 +8%（Verified）無法拆出量與價,,Risk 客戶／交易量毛成長（未扣替代）,,tag
+gs_stm,0.02,比例/年,Assumed,0.0,0.04,基礎成長 FY2025 +5%、H1 2026 +6%；投稿量年增逾 20%（CFO 2026-10-22，Interested-party）但發表量「無變化」；量價無法拆,,STM 訂閱客戶與稿件量毛成長,,tag
+gs_legal,0.03,比例/年,Assumed,0.01,0.05,基礎成長 FY2025 +9%、H1 2026 +10%；量價無法拆,,Legal 客戶毛成長（未扣替代）,,tag
+pu_risk,0.035,比例/年,Assumed,0.02,0.05,無揭露；判斷題,,Risk 每客戶年費的非 GenAI 價格與組合提升,,tag
+pu_stm,0.03,比例/年,Assumed,0.015,0.045,無揭露；判斷題,,STM 每客戶年費的非 GenAI 價格與組合提升,,tag
+pu_legal,0.035,比例/年,Assumed,0.02,0.05,CFO 2026-10-22：升級到新平台「支出有提升」（幅度未揭露）；Assumed,,Legal 每客戶年費的非 GenAI 價格與組合提升,,tag
+e_legal,1.0,倍,Assumed,0.7,1.3,以 Legal 為 1.00 基準；通用模型與 Harvey、Legora 類工具直接挑戰法律檢索與起草（CEO：不打算成為「千億美元工作流與軟體產業」的領導者；Interested-party）,,Legal 對通用模型／AI 原生工具替代的暴露係數,,tag
+e_stm,0.6,倍,Assumed,0.3,0.9,Elsevier 內容與期刊出版（投稿量年增逾 20%）；通用模型可直接取得部分研究內容（CFO：「他人當然有可能取得特定內容集」），但專有內容與同行評審；假設,,STM 對替代的暴露係數,,tag
+e_risk,0.3,倍,Assumed,0.1,0.5,專有交易與身分資料加分析（保險、詐欺、身分）；通用模型無法複製資料；假設,,Risk 對替代的暴露係數,,tag
+g_exh,0.05,比例/年,Assumed,0.0,0.08,基礎成長 FY2025 +8%、H1 2026 +6%、前九個月 +4%（中東影響約 3 點）；reported FY2025 −4%（活動日程與處分）；Assumed,,Exhibitions 營收成長（FY2027 起；不受 AI 模型替代；與 AI 命題分開）,,tag
+g_prt,-0.15,比例/年,Assumed,-0.25,-0.08,FY2024 −12%、FY2025 −23%、H1 2026 −17%（reported，Derived）；剩餘衰退區間 Assumed,,Print & print-related 營收成長（FY2027 起）,,tag
+tok_k,30,M token／US$1k,Assumed,10,100,"公司未揭露 token 量或推論成本金額（未找到）；CFO 2026-07-23：「token 成本在上升，但仍不到我們整體成本基礎的 1%」「使用上較不耗 token」（Interested-party，涵蓋全公司）：整體成本基礎約 £6.3B（營收 9,720−調整後營業利益 3,417）→ 上限約 £63M；以基準 30 與 Sol 混合價計約 £36M（0.4%），符合上限；高端 100 超過該上限（約 £120M，等於假設該說法不成立）；基準 30 為判斷題（承重 Assumed）",,"每 1,000 美元 GenAI 產品營收對應的年 token 量",,tag
+px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準 0（不降價，保守）；低端每年降 25%,,每百萬 token 市場價逐年變動（FY2027 起）,,tag

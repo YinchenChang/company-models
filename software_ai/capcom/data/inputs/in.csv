@@ -1,0 +1,53 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日,12)",,
+div_pay,=23*sh_now/1000,¥B,Derived,,,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 dps.fy27f）,,已宣告未付中間股利（每股 23 日圓 × 流通股；2026-09-29 除息，12 月支付；現金 cash_0 內含）,,source
+div_int,23.0,日圓,Interested-party,,,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 dps.fy27f）,,中間股利（每股；FY2027）,,source
+fx_26,151.0,日圓/US$,Assumed,148.0,154.0,https://www.capcom.co.jp/ir/english/data/pdf/explanation/2026/2nd/explanation_2026_2nd_01.pdf（事實總帳 fx.h126）,,USD/JPY：FY2026 全年平均（上半期 148 Verified；下半期未找到）,,source
+h2n,3.0,百萬本,Assumed,1.0,7.3,公司未預告下半期新作量；已公布下半期發售：Dragon's Dogma 2 Dark Arisen、既有作 Switch 2 版,,FY2027 下半期新作銷售本數（估）,,
+h2c,0.9,倍,Assumed,0.7,1.1,FY2023–26 下半期對上半期比：0.83、1.06、1.08、1.16（事實總帳 5 年表衍生）,,FY2027 下半期舊作目錄 ÷ 上半期舊作目錄,,
+nb,10.5,百萬本,Derived,8.0,13.0,決算說明資料 5 年表：8.6、12.4、9.6、12.4、9.6 百萬本平均,,FY2028 新作銷售本數（常態；FY2022–26 五年平均 10.5）,,
+gn,0.0,比率,Assumed,-0.03,0.04,五年無趨勢；開發人員年增 4–6% 為上緣依據,,新作銷售本數年增（FY2029 起）,,
+gc_28,0.1,比率,Assumed,0.04,0.18,FY2023–26 目錄年增 22%、24%、9%、25%；FY2027 估約 +23%,,舊作目錄銷售本數年增（FY2028）,,
+fade_c,0.8,倍,Assumed,0.65,0.9,無公開證據；舊作基數大、增量依賴新作轉入,,舊作目錄年增逐年衰減係數（FY2029 起）,,
+dr_27,0.935,比率,Assumed,0.92,0.95,上半期 92.4%（Verified）、FY2026 93.0%；FY2023–26：89.4%、90.1%、90.1%、93.0%,,數位銷售本數占比（FY2027）,,
+dr_step,0.005,pp,Assumed,0.0,0.01,FY2024–26 年增約 0–3pp 且漸緩,,數位占比年增（FY2028 起，pp）,,
+dr_cap,0.97,比率,Assumed,0.95,0.98,實體銷售本數 FY2022 800 萬→FY2026 413 萬，仍有日本與禮品需求,,數位占比上限,,
+asp_d26,=h_dcdig26*1000/h_udig26,日圓/本,Derived,,,"Hist 頁：FY2022–26 為 2,167／2,072／2,343／2,217／2,287（無趨勢）",,數位單價（FY2026；數位銷售額 ÷ 數位銷售本數）,,
+asp_p26,=h_dcpkg26*1000/h_uphy26,日圓/本,Derived,,,"Hist 頁：FY2022–26 為 3,750／4,091／4,251／3,502／3,923",,實體單價（FY2026；套裝銷售額 ÷ 實體銷售本數）,,
+pi,0.0,比率,Assumed,-0.04,0.03,"數位單價五年無趨勢（2,072–2,343）；公司稱定價與品牌策略以五年為視野（https://www.capcom.co.jp/ir/english/data/pdf/annual/2025/annual_2025_mtol_01.pdf（事實總帳 goal.100m））",,IP 定價權：單價年變動（排除匯率與 AI 侵蝕；FY2028 起）,,source
+mob_27,2.4,¥B,Derived,1.2,3.6,https://www.capcom.co.jp/ir/english/data/pdf/explanation/2026/2nd/explanation_2026_2nd_01.pdf（事實總帳 dc.mob.h127）,,手遊內容營收（FY2027；上半期 1.2×2）,,source
+g_mob,0.0,比率,Assumed,-0.1,0.1,無證據,,手遊內容年增（FY2028 起）,,
+dlt,0.65,倍,Assumed,,,公司未揭露新作與目錄各自營收；數位單價與新作占比五年呈反向（資料不支持新作單價較高的假設）,,目錄單價相對新作單價（只用於新作／目錄隱含拆分）,,
+h2_hire,40.0,人,Assumed,0.0,80.0,"上半期淨增 138（3,011→3,149）；公司計畫全年末 3,180",,FY2027 下半期開發人員淨增,,
+gd,0.04,比率,Assumed,0.02,0.06,FY2026 +5.8%、FY2027 上半期對去年同期 +4.4%,,開發人員年增（FY2028 起）,,
+cdev_26,=h_rd26*1000/h_dev26,百萬日圓,Derived,,,FY2025 17.18 → FY2026 18.20（+5.9%）,,每名開發人員年開發投資額（FY2026；開發投資額 ÷ 期末開發人員）,,
+w,0.05,比率,Assumed,0.03,0.07,FY2026 +5.9%（Derived）,,每人開發成本年增（含薪資、外包與工具）,,
+wip_y26,=h_wip26/h_rd26,年,Derived,,,FY2022–26：1.04、1.02、0.91、1.00、1.00,,在製週期：遊戲軟體仕掛品 ÷ 開發投資額（FY2026，年）,,
+oc_r,=(h_cogs26-(h_rd26-(h_wip26-h_wip25)))/h_rev26,比率,Derived,0.165,0.19,FY2023–26：17.2%、16.6%、18.9%、18.3%（開發成本轉入＝開發投資額減仕掛品增加，恆等式，上界）,,其他營業成本率（營業成本扣開發成本轉入後 ÷ 營收；FY2026 實績，全期持平）,,
+promo_r,=h_promo26/h_rev26,比率,Derived,0.04,0.062,FY2023–26：4.2%、4.9%、6.0%、4.8%,,宣傳費率（FY2026 實績，全期持平）,,
+sga_r,=(h_sga26-h_promo26)/h_rev26,比率,Derived,0.12,0.145,FY2024–26：13.2%、13.4%、13.1%（五年規模經濟證據不足，G3 第 1 條：持平）,,其他銷管費率（銷管費扣宣傳費；FY2026 實績，全期持平）,,
+nonop,0.0,¥B,Assumed,-3.0,3.0,FY2025 −0.1、FY2026 −1.2（社會貢獻費用 3.1、利息收入 1.5）；上半期 FY2027 +0.4,,營業外收支淨額（年）,,
+g_arc_h2,0.1,比率,Assumed,0.0,0.2,上半期 +26%（店舖 +10%、同店 +20%）；同店係數回歸為假設,,Arcade Operations FY2027 下半期年增,,
+g_arc,0.05,比率,Assumed,0.0,0.1,FY2023–26 年增 26%、24%、18%、13%（逐年放緩）,,Arcade Operations 年增（FY2028 起）,,
+ae_h2,4.0,¥B,Assumed,2.0,6.0,FY2026 下半期 2.6（全年減上半期）；機種發售時點決定，無預告,,Amusement Equipments 營收（FY2027 下半期估）,,
+g_ae,0.0,比率,Assumed,-0.15,0.1,FY2022–26：5.7、7.8、9.0、15.6、17.8；機種驅動，無法預測,,Amusement Equipments 年增（FY2028 起）,,
+g_oth,0.02,比率,Assumed,-0.05,0.08,FY2027 上半期 −4.7%；FY2026 +25%,,Other 年增（FY2027 下半期對去年同期與 FY2028 起）,,
+tpd,1500.0,任務/人年,Assumed,200.0,6000.0,公司未揭露（未找到）；僅稱已部分實際運用於開發各階段（https://www.gamebusiness.jp/article/2026/06/06/27139.html（事實總帳 ai.scope））,,每名開發人員每年 AI 工具任務數,,source
+te,0.262,比率,Derived,0.25,0.3,"決算短信 FY3/2026：所得稅 19,314 ÷ 稅前 73,934",,有效稅率（稅前到歸屬淨利；FY2025 26.2%、FY2026 26.1%）,,
+payout,0.345,比率,Derived,0.3,0.45,https://www.capcom.co.jp/ir/english/data/pdf/result/2025/full/result_2025_full_01.pdf（事實總帳 payout.fy26）,,配息率（占歸屬淨利）,,source
+bb,0.0,¥B,Assumed,0.0,20.0,FY2024–26 現金流量表買回為 0（資料商）；FY2023 13.6,,庫藏股買回（每年）,,
+capex_r,0.065,比率,Derived,0.045,0.095,FY2023–26：7.6%、4.4%、4.9%、9.1%（四年平均 6.5%）；FY2027 公司計畫 9.8%（Interested-party，新開發棟 2027 完工）,,資本支出占營收,,
+dan_r,0.027,比率,Derived,0.02,0.035,FY2023–26：2.73%、2.77%、2.76%、2.66%,,折舊攤銷占營收,,
+nwc_k,0.29,倍,Derived,0.1,0.55,FY2023–26 合計：現金流量表營運資金變動 −24.7（扣仕掛品增加後）÷ 營收增量 85.4＝0.29；含遞延收益進出（FY2025 −19.8、FY2026 +12.3）,,非仕掛品營運資金增加 ÷ 營收增量（仕掛品增加另列）,,
+sbc_r,0.0,比率,Assumed,0.0,0.003,股票薪酬未單獨揭露（未找到）；員工股份給付權利 0.39 十億日圓,,未計入營業利益的股票薪酬占營收（Sens 用）,,
+beta_peer,0.33,—,Derived,,,七家 5 年 Beta：0.21／0.38／0.33／0.11／0.28／0.57／0.92 中位數（事實總帳 peer.beta.*）,,同業 Beta 中位數（七家；只作 Sens 對照，不是本公司 Beta 來源）,,
+beta,"=MEDIAN(0.67*beta_sa+0.33,0.67*beta_inv+0.33)",—,Derived,0.46,1.0,DCF 規格第 2 節；低＝兩來源較低者未調整（0.46）；高＝1.0（市場）,,Beta（本公司兩個來源 stockanalysis、investing 各做 Blume 調整〔0.67×原值＋0.33〕後取中位數）,,
+wacc_adj,0.0,pp,Assumed,-0.01,0.01,DCF 規格第 4 節：WACC ±1pt,,WACC 加減（Sens 用，基準 0）,,
+erp,0.05,比率,Assumed,0.04,0.06,DCF 規格預設 5%,,股權風險溢酬,,
+g_tv,0.02,比率,Assumed,0.01,0.03,DCF 規格預設 3%、敏感度 2–4%；日圓名目取 2% 並寫明,,永續成長率（RONIC＝WACC）,,
+w_dcf,0.5,比率,Assumed,0.3,0.7,原則第 4 節預設各半,,DCF 權重（Comparable 為 1 減本值）,,
+sbc_ab,0.001,比率,Assumed,0.0,0.003,股票薪酬未單獨揭露；員工股份給付權利餘額 0.388 十億日圓（約 FY2026 營收 0.2%，為餘額非年費用）；低＝無（公司稱不重大者）；高＝0.3%（同 sbc_r 高案）,,SBC 加回對照：股票薪酬占營收（未找到；取員工股份給付權利攤提的上界近似 0.1%）,,
+ps_med,"=MEDIAN(ps_nint,ps_kona,ps_sqex,ps_bnam,ps_koei,ps_nexo,ps_ttwo)",倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_capcom.json（companies.capcom；Derived：2026-12-04 收盤市值÷最新 TTM 營收；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv）,,同業 P/S 中位數（七家；Comparable 主腿；Sens 案改為資料庫最近一季中位）,,source
+tp_wA,0.25,比率,Assumed,,,DCF 規格第 3 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,比率,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,比率,Assumed,,,同上,,情境權重 C,,

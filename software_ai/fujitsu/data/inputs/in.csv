@@ -1,0 +1,45 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+sh_issued,1739.778,M股,Verified,,,"決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 封面：1,739,778,265 股",,已發行股數（2026-09-30）,,tag;source
+sh_tr,13.16,M股,Verified,,,"決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 封面：13,160,155 股",,庫藏股（2026-09-30）,,tag;source
+sh_dil,0,M股,Assumed,0,10,未找到稀釋證券明細（決算短信封面無；稀釋 EPS 與基本 EPS 差異極小）；基準 0，高端 10M 作敏感度,,潛在稀釋股（股票報酬等）,,tag
+cash,413389,¥百萬,Verified,,,決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 財政狀態表,,現金及約當現金（2026-09-30）,,tag;source
+debt,126537,¥百萬,Verified,,,決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 財政狀態表；IFRS 16 下租賃負債與借款合併列示、無法分開（口徑：含租賃，同業 IFRS 公司同樣含租賃）,,"債務與租賃負債（短期借款與一年內到期長期債務及租賃 40,487＋長期債務及租賃 86,050）",,tag;source
+inv_eq,87949,¥百萬,Verified,,,決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 財政狀態表,,權益法投資（2026-09-30）,,tag;source
+inv_oth,164880,¥百萬,Verified,,,決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 財政狀態表,,其他投資（2026-09-30）,,tag;source
+inv_hc,0.8,比例,Assumed,0.5,1.0,帳面價值的折扣；投資標的市值與流動性未核對；退休金淨負債未找到，未扣除,,非營運投資計入企業價值外資產的比例,,tag
+nci,19840,¥百萬,Verified,,,決算短信 2026Q2（2026-10-29）https://resources.global.fujitsu/prir/2026/10/2026Q2-Financial-Results-en.pdf 財政狀態表；自股權價值扣除,,非控制權益（2026-09-30）,,tag;source
+dps,55,¥/股,Interested-party,,,決算短信 2026Q2：FY2026 股利預測 55 日圓（FY2025 50 日圓）,,每股股利（年）,,tag
+beta_raw,0.74,—,Verified,0.6,1.0,StockAnalysis 6702 statistics 頁 Beta (5Y) 0.74（2026-10-23 版）；規格要兩來源，未找到第二來源,,Beta（5 年，單一來源；Blume 調整後用）,,tag
+erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）；未做日本市場專屬估計,,股權風險溢酬,,tag
+kd_sp,0.006,比例,Assumed,0.003,0.015,未找到債券有效利率；以利差假設,,稅前債務信用利差（相對 rf）,,tag
+g_tv,0.015,比例,Assumed,0.01,0.025,低於預設 3%：日圓無風險利率 2.72%（2026-12-01）、永續成長不宜超過 rf；區間 1–2.5%,,永續成長率（日圓名目）,,tag;source
+ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC,,RONIC 減 WACC 的利差,,tag
+tax,0.287,比例,Derived,0.25,0.31,"2026 上半年所得稅 33,869÷稅前利益 118,011＝28.7%（決算短信 2026Q2；Derived）；預測期持平",,稅率（NOPAT 與損益）,,tag
+w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
+ps_use_db,0,旗標,Assumed,,,G7 第 2 條：Sens 對照案，基準 0,,同業 P/S 來源切換（0＝現價日同業 P/S；1＝資料庫最近一季中位，v0.2／v0.2.1 的值；Sens 對照案）,,tag
+hw_disc,0.6,倍,Assumed,0.4,0.8,找不到硬體與終端同業倍數；以折扣假設（硬體利益率 5.7% 對 Service 15.6%，LTM，Derived）,,Hardware／Ubiquitous 倍數相對 Service 倍數,,tag
+hc_y25,99.203,千人,Verified,,,"決算短信 FY2025（2026-04-28）https://global.fujitsu/-/media/Project/Fujitsu/Fujitsu-HQ/ir/documents/Financial_Results/FY2025/FY/2025FY-Financial-Results-en.pdf 主要經營指標；FY2024 的 112,743 含已出售的 Device Solutions，口徑不可比",,期末連結員工數 FY2025（含全部分部）,,tag;source
+svc_sh,0.75,比例,Assumed,0.6,0.85,公司不揭露分部員工數；Service 占營收 66%（Derived）；比例為假設，只影響時薪反推值，不影響營收水準,,Service Solutions 占連結員工比例,,tag
+util,0.8,比例,Assumed,0.7,0.88,公司不揭露利用率；取 unit_economics L_util 基準 0.80,,利用率（Service 交付人員）,,tag
+hrs,1880,小時/年,Assumed,1800,1960,"unit_economics L_hrs 基準 1,880；公司未揭露",,每人年可用工時,,tag
+hg,0.015,比例/年,Assumed,0.0,0.03,連結員工 FY2024→FY2025 因出售 Device Solutions 不可比；Service H1 營收 +5.9%（Derived）、日本 +6.8%／海外 +3.2%；基準取 1.5%,,AI 前 Service 淨人力成長,,tag
+rg,0.025,比例/年,Assumed,0.01,0.04,價值導向定價占比 20%（FY2025）→60%（FY2030）目標（IR Day 2026，Interested-party）；Uvance 占 Service 約 30%；基準 2.5%,,AI 前每工時價格與組合成長,,tag
+a26,0.02,比例,Assumed,0.0,0.05,公司稱 AI 驅動交付 H1 效益約 70 億日圓、H2 預期為 2–3 倍（Q&A 口述，Interested-party）；約占 Service 營業成本 0.1%，故起點取 2%（假設）,,AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）,,tag
+n26,0.015,比例,Assumed,0.0,0.04,Uvance 營收 FY2025 709.3B（Interested-party）為公司定義的服務組合、含舊工作轉型，不得當作 AI 增量；起點假設,,AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）,,tag
+fx,150,¥/US$,Assumed,140,165,未找到來源（不影響營收；只影響推論成本換算，且推論成本占營收極小）；假設，G14 不改。對照：2026-12-04 即期 160.93（software_ai/data/px/closes_20261204.csv 代號 FX_USDJPY），只作說明、不進模型,,匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）,,tag;source
+px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%,,每件推論成本逐年變動（FY2027 起）,,tag
+cs,0.5,比例,Assumed,0.25,0.8,無揭露；Service 成本率 LTM 84.4%（含銷管費，Derived），只有部分為可自動化的交付人力；公司稱 H2 Service 毛利率目標 43% 部分仰賴 AI 驅動生產力（Interested-party）,,自動化工時省下的 Service 成本比例（成本含銷管費）,,tag
+ghw26,-0.03,比例,Assumed,-0.08,0.03,"H1 +5.7%（449,107 對 424,813，Derived）；公司 FY2026 指引 960B（−4.9%，Interested-party）；基準取兩者之間",,Hardware Solutions 營收 FY2026 年增,,tag
+ghw,0.0,比例/年,Assumed,-0.03,0.02,FY2024→FY2025 −9.8%（Derived）；無證據可延伸，持平,,Hardware Solutions 營收 FY2027 起年增,,tag
+gub26,-0.25,比例,Assumed,-0.35,-0.1,"H1 −20.6%（89,886 對 113,189，Derived）；公司指引 160B（−30%，Interested-party）",,Ubiquitous Solutions 營收 FY2026 年增,,tag
+gub,0.0,比例/年,Assumed,-0.05,0.03,無證據可延伸，持平,,Ubiquitous Solutions 營收 FY2027 起年增,,tag
+corp_dx,0,¥百萬,Assumed,10000,-13000,"規則：持平於 LTM −81,869（Derived）；公司 FY2026 指引 −95,000（Interested-party）為高端（更負）",,全社費用（Corporate）相對 LTM 的調整,,tag
+oneoff,12700,¥百萬/年,Derived,0,30000,"2026 上半年 113,961−107,602＝6,359 的兩倍；FY2025 為 42,260（390,589−348,329）；公司 FY2026 指引 425,000−415,000＝10,000",,非常態與調整項目（調整後營業利益 − IFRS 營業利益）,,tag
+da_pct,0.0403,比例,Derived,0.035,0.045,"FY2025 141,227÷3,502,971＝4.03%（現金流量表；含減損；持平）",,折舊攤銷與減損占營收,,tag
+capex_pct,0.035,比例,Assumed,0.03,0.045,"FY2024 4.5%、FY2025 3.1%、2026 上半年 4.8%（78,036÷1,626,358）（Derived）；取中間",,資本支出占營收,,tag
+wc_k,0.05,比例,Assumed,0.0,0.1,FY2025 淨利含非繼續營業的出售利益，無法由淨利對營業現金流回推歷史比率（G3 第 2 條：歷史比率未找到）；假設,,營運資金增加占營收增量比例,,tag
+oth_net,20800,¥百萬/年,Derived,0,40000,"2026 上半年稅前 118,011−IFRS 營業利益 107,602＝10,409 的兩倍（Derived）",,業外淨額（金融損益＋持分法損益）,,tag
+nci_pct,0.0186,比例,Derived,0.01,0.03,"2026 上半年 (84,142−82,581)÷84,142（決算短信 2026Q2；Derived）",,非控制權益占淨利比例,,tag
+gm,0.3533,比例,Derived,0.32,0.37,"LTM（FY2025＋2026 上半年−2025 上半年）毛利 1,258,750÷營收 3,562,787（決算短信；Derived）；Q2 FY2026 較前年同期低約 2 點（Interested-party 口述）",,毛利率（標準損益表用；持平於 LTM）,,tag
+sh26,1725,M股,Assumed,1715,1735,"2026 上半年平均 1,731.9M、期末流通 1,726.6M（Verified）；僅影響 EPS 顯示",,FY2026 加權稀釋股數（僅 EPS 顯示）,,tag
+bb,0.02,比例/年,Interested-party,0.0,0.04,"FY2026 庫藏股買回上限 150B 日圓（最多 1 億股）；已發行股數 2,071M→1,740M（2025-03→2026-03）",,FY2027 起每年股數淨減少（僅 EPS 顯示）,,tag
