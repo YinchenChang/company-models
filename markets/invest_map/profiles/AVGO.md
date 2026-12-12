@@ -80,6 +80,7 @@ asof: 2026-10-25
 - 口徑：13F 機構持股（資料日 2026/6/30；Yahoo Finance，% Out = 占流通在外股數）。Yahoo 摘要：內部人 1.92%、機構 79.71%、機構家數 6,265。對照 2026 proxy（受益所有權，資料日 2026/2/24，流通股 4,735,602,612）：The Vanguard Group 468,544,898 股（9.9%）、BlackRock 347,023,720 股（7.3%）；Henry Samueli 85,559,569 股（1.8%）；全體董事與高管 89,467,014 股（1.9%）。 [外部・未經本專案檢核]
 
 ## 近期重大事件
+- 2026-12-09｜4Q FY26 財報：營收 US$354.4 億（年增 97%）、AI 半導體營收 US$223 億（年增 245%）、Non-GAAP 稀釋 EPS US$3.91（GAAP US$3.22）、自由現金流 US$133 億；FY26 營收 US$1,065.3 億（年增 67%）；季股利調升 11% 至 US$0.72；1Q FY27 營收指引約 US$387 億（年增 100%），其中 AI 半導體約 US$260 億、Non-GAAP 營益率約 66%｜AI 半導體營收與指引大幅躍升，連到客製化 ASIC 與乙太網路營收假設 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-08｜傳 Broadcom 與 OpenAI 進行晶片融資的初步洽談｜客戶融資擴大 [外部新聞：Bloomberg]
 - 2026-10-02｜傳 Broadcom 開始籌組 Anthropic 晶片融資｜同上 [外部新聞：Bloomberg]
 - 2026-10-01｜Anthropic 上市文件揭露 Broadcom 放款上限 US$42B 用於租賃晶片與設備 [本專案：先驗比對_AVGO_20261023.md 資料表]｜市場質疑「循環融資」 [外部新聞：Yahoo Finance 引 Reuters]
@@ -100,3 +101,4 @@ asof: 2026-10-25
 5. [Broadcom reports strong Q3, sees AI chip revenue accelerating in Q4](https://www.constellationr.com/insights/news/broadcom-reports-strong-q3-sees-ai-chip-revenue-accelerating-q4)（2026-09-02）
 6. [Broadcom Announces Planned Chief Financial Officer Transition](https://investors.broadcom.com/news-releases/news-release-details/broadcom-announces-planned-chief-financial-officer-transition)（2026-04-02）
 7. [When is Broadcom Earnings Q4 FY2026?](https://days.to/when-is/broadcom-earnings)（日期未確認）
+8. [Broadcom 4Q FY26 財報新聞稿（SEC 8-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm)（2026-12-09）

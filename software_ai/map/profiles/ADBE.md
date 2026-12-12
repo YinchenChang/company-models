@@ -80,6 +80,7 @@ asof: 2026-11-30
 - 口徑：無資料，不推估。
 
 ## 近期重大事件
+- 2026-12-09｜4Q FY26 財報（截至 11-27）：營收 US$68.7 億（年增 11%）、Non-GAAP EPS US$6.38（GAAP US$4.80）、期末 ARR US$281.0 億、RPO US$233.6 億；FY26 營收 US$266.4 億（年增 12%）、AI-first 營收逾 US$4.5 億（年增逾三倍）；FY27 營收目標 US$279–281 億（53 週）、Non-GAAP EPS US$28.00–28.20、期末 ARR 成長約 3% 且 Creativity 訂閱約持平，FY27 起改按 Creativity、Productivity、CXO 揭露訂閱營收｜FY27 ARR 成長目標放緩，檢驗生成式 AI 衝擊與 AI-first 變現 [外部新聞：公司公告（SEC 8-K）]
 - 2026-12-01｜執行長交接：Shantanu Narayen 卸任並轉任執行董事長，Anil Chakravarthy 接任（本檔建立日為 2026-11-30，屬已公告、尚未生效）[本專案：data/research_adobe.md (5a)]
 - 2026-09（日期研究包未載）｜Q3 FY2026 財報：營收 US$6,760M、AI-first ARR 超過 US$650M、Total ARR US$27.5B；FY2026 Total ARR 年增目標 10.2%（公司指引）[本專案：data/research_adobe.md (3)(4)(8)]
 - 2026-06-15｜財務長 Dan Durn 離職，Steve Day 代理 [本專案：data/research_adobe.md (5a)]
@@ -98,3 +99,4 @@ asof: 2026-11-30
 2. [Adobe Form 10-K FY2025](https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm)（2026-01）
 3. [Adobe Q3 FY2026 財報新聞稿（8-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000147/adbeex991q326.htm)（2026-09）
 4. [Adobe Form 10-Q（Q3 FY2026）](https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf)（2026-09）
+5. [Adobe 4Q FY26 財報新聞稿（SEC 8-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm)（2026-12-09）

@@ -97,6 +97,7 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 - 口徑：機構持股彙整（來源為持股資料庫，非公司年報）；表格本身未標資料基準日，頁面更新日 2026-10-08。Vanguard 分列兩個管理實體，合併約 10.7%。內部人持股約 0.04%。未取得 10-K 或委託書的 5% 以上股東表，未找到官方口徑 [外部・未經本專案檢核：Simply Wall St，2026-10-08]。
 
 ## 近期重大事件
+- 2026-12-07｜策略暨重塑服務長 Manish Sharma 兼任美洲區執行長；原美洲區執行長 John Walsh 經外部律師獨立調查發現未揭露之違反公司政策私人關係遭解職（公司稱與營運、客戶及財務無關）｜最大營收區域領導層突發異動 [外部新聞：公司公告（SEC 8-K）]
 - 2026-10-20｜宣布收購美國營建顧問公司 Avicado（190 人以上，財務條件未揭露），併入 Accenture Construct。併購持續是成長來源 [外部新聞：Accenture Newsroom]
 - 2026-10-01｜FY2026 第四季與全年財報：Q4 營收 US$18.7B，新訂單 US$22.2B；全年營收 US$74.2B、新訂單 US$84.5B；FY2027 指引當地幣營收 +3%～6%、稀釋 EPS US$14.39～14.81 [外部新聞：Constellation Research；本專案：research_accenture.md (3)、facts_accenture.csv 指引]。盤中股價大漲 [外部新聞：Motley Fool]
 - 2026-09-23｜與 Within 簽策略投資與合作，擴大 AI 導入服務 [外部新聞：Accenture Newsroom]
@@ -125,3 +126,4 @@ FY2026 合併營收 US$74,183.4M（2025-09-01～2026-08-31）[本專案：resear
 10. [Accenture buys McCoy and Comware（Staffing Industry Analysts）](https://www.staffingindustry.com/news/global-daily-news/accenture-buys-mccoy-and-comware-to-strengthen-mid-market-growth-plans)（2026-08-27）
 11. [Accenture 持股（Simply Wall St）](https://simplywall.st/stocks/us/software/nyse-acn/accenture/ownership)（2026-10-08）
 12. [Accenture 公司事實頁](https://newsroom.accenture.com/fact-sheet)（2026-11）
+13. [Accenture Form 8-K 附件 99](https://www.sec.gov/Archives/edgar/data/1467373/000146737326000051/acn12-06x20268xkexhibit.htm)（2026-12-07）

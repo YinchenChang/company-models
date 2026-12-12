@@ -83,6 +83,7 @@ asof: 2026-11-17
 - 口徑：美國 13F 機構持股（% Out）；Yahoo 另列內部人持股 2.94%、機構 23.26%。創辦人李彥宏持有高投票權 B 類股，不在 13F 表內；20-F 主要股東表本次未取得。
 
 ## 近期重大事件
+- 2026-12-10｜董事會核准史上首次現金股利約 US$1.5 億（每股 US$0.055、每 ADS US$0.440，基準日 2026-12-31，預計 2027-01-29／02-03 發放）；累計已回購待註銷 Class A 普通股 17,026,032 股｜首次配息並持續庫藏股，影響淨現金與流通股數 [外部新聞：公司公告（SEC 6-K）]
 - 2026-11-16｜3Q26 財報：總營收 RMB 308 億（US$46.0 億，年減 1%）；AI 驅動業務占百度通用業務營收 53%，AI Cloud Infra 營收 RMB 82 億（年增 94%）、GPU Cloud 年增 191%；重申預期 2026 年底前宣告首次股利｜AI 雲端高成長對沖傳統廣告下滑 [外部新聞：公司公告（SEC 6-K）]
 - 2026-10 初｜媒體報導 Apollo Go 全球每週單量達 100 萬、中國 20 餘城｜規模持續領先，但未見公司正式揭露 [外部新聞：Tech in Asia（經 AF.net 轉述）]
 - 2026-08-18｜Q2 財報：Apollo Go 全球 28 城、自駕累計 3.5 億公里以上；杜拜全無人商轉並上 Uber App；香港取得全無人測試牌照（機場島）；與 Turlov 簽哈薩克 MOU｜海外擴張以平台合作為主 [外部新聞：Baidu 新聞稿]
@@ -103,3 +104,4 @@ asof: 2026-11-17
 5. [Baidu Apollo Go robotaxis achieve 1 million weekly rides（AF.net）](https://af.net/realtime/baidu-apollo-go-robotaxis-achieve-1-million-weekly-rides/)（2026-10-02）
 6. [BIDU Holders（Yahoo Finance）](https://finance.yahoo.com/quote/BIDU/holders)（擷取 2026-11-17）
 7. [Baidu Q3 2026 Results（SEC 6-K Exhibit 99.1）](https://www.sec.gov/Archives/edgar/data/1329099/000119312526462286/d767848dex991.htm)（2026-11-16）
+8. [Baidu 股利公告（SEC 6-K 附件 99.1）](https://www.sec.gov/Archives/edgar/data/1329099/000119312526492626/d187459dex991.htm)（2026-12-10）
