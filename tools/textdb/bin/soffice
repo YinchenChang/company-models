@@ -5,7 +5,10 @@
     soffice [-env:UserInstallation=…] --headless [--calc] --convert-to xlsx[:"Calc MS Excel 2007 XML"] --outdir <資料夾> <檔1.xlsx> [檔2.xlsx …]
 把本資料夾放到 PATH 最前面（export PATH="$PWD/tools/textdb/bin:$PATH"），同一道指令就改由程式計算：
 每個輸入檔的公式由 tools/textdb/engine.py 算出、寫回，輸出到 <資料夾>/<同檔名>.xlsx。
-沒有 --convert-to 的呼叫（例如預熱設定檔的 --terminate_after_init）直接成功結束。
+另一種既有用法（minimax/scripts/recalc.py、tools/tokenomics/import_tokenomics.py）是用 Basic 巨集網址在原檔重算存檔：
+    soffice … vnd.sun.star.script:…RecalculateAndSave… file:///路徑/檔.xlsx
+替身遇到這種呼叫就把該檔由程式重算並原地覆寫。
+其餘沒有 --convert-to 的呼叫（例如預熱設定檔的 --terminate_after_init）直接成功結束。
 只支援轉成 xlsx；其他用法報錯，不會默默略過。
 """
 import os
@@ -27,7 +30,26 @@ def main(argv):
             outdir = argv[i + 1]; i += 2; continue
         if a.startswith("-"):
             i += 1; continue
-        files.append(a); i += 1
+        if not a.startswith(("vnd.sun.star.script:", "file://")):
+            files.append(a)
+        i += 1
+    macro = [x for x in argv if x.startswith("vnd.sun.star.script:")]
+    if macro:
+        if "RecalculateAndSave" not in macro[0]:
+            print(f"soffice 替身不支援這個巨集：{macro[0]}", file=sys.stderr)
+            return 2
+        from urllib.parse import unquote, urlparse
+        rc = 0
+        for u in (x for x in argv if x.startswith("file://")):
+            path = unquote(urlparse(u).path)
+            tmp = path + ".recalc_tmp.xlsx"
+            r = subprocess.run([sys.executable, RECALC, path, tmp])
+            if r.returncode == 0:
+                os.replace(tmp, path)
+            else:
+                print(f"程式重算失敗：{path}", file=sys.stderr)
+                rc = 1
+        return rc
     if conv is None:
         return 0
     if not conv.lower().startswith("xlsx"):
