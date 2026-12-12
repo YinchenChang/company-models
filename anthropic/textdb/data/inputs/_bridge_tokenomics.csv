@@ -1,0 +1,5 @@
+name,chip,level,value,unit,tag,low,high,source,date,note_zh
+tok_gw_year,H100,L1,6809025705.991828,M tok/年,Derived,,,"v22.6 活頁簿 Perf!E98；Tokenomics @ 6353c56 data/results/perf.csv tok_gw_year[chip=H100,tier=Astra]",2026-12-12,Tokenomics 推論引擎：1 GW（IT）H100 機隊、100% 利用率、參考任務（tier Astra）一年的總 token（輸入＋輸出）；calc 結果與活頁簿逐格相同
+tok_gw_year,H100,L2,33634916325.117992,M tok/年,Derived,,,"v22.6 活頁簿 Perf!D98；Tokenomics @ 6353c56 data/results/perf.csv tok_gw_year[chip=H100,tier=Sol]",2026-12-12,Tokenomics 推論引擎：1 GW（IT）H100 機隊、100% 利用率、參考任務（tier Sol）一年的總 token（輸入＋輸出）；calc 結果與活頁簿逐格相同
+tok_gw_year,H100,L3,52587970408.163605,M tok/年,Derived,,,"v22.6 活頁簿 Perf!F98；Tokenomics @ 6353c56 data/results/perf.csv tok_gw_year[chip=H100,tier=Terra]",2026-12-12,Tokenomics 推論引擎：1 GW（IT）H100 機隊、100% 利用率、參考任務（tier Terra）一年的總 token（輸入＋輸出）；calc 結果與活頁簿逐格相同
+tok_gw_year,H100,L4,132127787230.32318,M tok/年,Derived,,,"v22.6 活頁簿 Perf!C98；Tokenomics @ 6353c56 data/results/perf.csv tok_gw_year[chip=H100,tier=Luna]",2026-12-12,Tokenomics 推論引擎：1 GW（IT）H100 機隊、100% 利用率、參考任務（tier Luna）一年的總 token（輸入＋輸出）；calc 結果與活頁簿逐格相同

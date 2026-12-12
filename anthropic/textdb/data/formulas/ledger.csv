@@ -1,0 +1,43 @@
+name,dims,expr,unit,note_zh
+fleet_it_mw,"site,chip,year,case",site_it_mw * site_chip,MW,第 1 格：逐站點、逐晶片的 IT 電力（年平均）＝站點 MW × 該站點是否為此晶片（0／1）
+gw,"chip,year,case","sum_over(fleet_it_mw, site) / 1000",GW,第 1 格：各晶片 GW＝各站點 MW 加總 ÷ 1000
+gw_total,"year,case","sum_over(gw, chip)",GW,第 1 格：機隊合計 GW（IT，年平均；只含有實體依據的列）
+gw_modeled,"year,case","sum_over(gw * has_output_model, chip)",GW,第 1 格：有產出模型的晶片 GW
+gw_no_model,"year,case",gw_total - gw_modeled,GW,第 1 格：缺產出模型的晶片 GW（Trainium2、未分晶片）
+gw_modeled_share,"year,case","where(gw_total > 0, gw_modeled / gw_total, 0)",比例,第 1 格：有產出模型的 GW 占機隊比例
+check_site_chip,site,"where(abs(sum_over(site_chip, chip) - 1) < 1e-9, 1, 0)",0/1,檢查：每個站點恰好歸屬一種晶片（1＝通過）
+paid_bound,,cost_of_revenue_9m / compute_infra_exp_9m,比例,第 2 格：付費服務占比上限＝營收成本 ÷ 算力與基礎設施費用（前九個月；費用占比，不等於 GW 占比）
+free_bound,,(sm_func_9m - sm_partner_nature_9m) / compute_infra_exp_9m,比例,第 2 格：免費服務占比上限＝（功能別銷售行銷 − 性質別銷售行銷與合作夥伴）÷ 算力費用；假設通路費全歸功能別銷售行銷（原文未明說）
+rd_internal_floor,,1 - paid_bound - free_bound,比例,第 2 格：研發加內部使用的費用占比下限
+use_share,"use,year","where(use == ""serve_paid"", paid_bound, where(use == ""serve_free"", free_bound, where(use == ""internal"", internal_share, where(use == ""idle"", idle_share, 1 - paid_bound - free_bound - internal_share - idle_share))))",比例,第 2 格：用途占比；付費與免費用招股書費用占比上限（Derived），內部與閒置為 Assumed，研究＝餘數
+use_share_sum,year,"sum_over(use_share, use)",比例,檢查：五項用途相加
+check_use_sum,year,"where(abs(use_share_sum - 1) < 1e-9, 1, 0)",0/1,檢查：五項用途相加為 1（1＝通過）
+check_research_nonneg,year,"where(use_share[use=research] >= 0, 1, 0)",0/1,檢查：研究餘數不為負（1＝通過）
+gw_use,"chip,use,year,case",gw * use_share,GW,第 2 格：各晶片各用途 GW
+gw_use_total,"use,year,case","sum_over(gw_use, chip)",GW,第 2 格：各用途 GW 合計
+serve_share,year,use_share[use=serve_paid] + use_share[use=serve_free],比例,第 3 格：服務用（付費＋免費）占比
+mix_tok_gw_year,chip,"where(has_output_model > 0, 1 / sum_over(level_mix / tok_gw_year, level), ""缺產出模型"")",M tok/年/GW,第 3 格：1 GW 按等級 token 組合服務一年的總 token（100% 利用率）＝ 1 ÷ Σ（等級占比 ÷ 該等級每 GW 產出）
+ideal_tok_serve,"chip,level,year,case","where(isnum(mix_tok_gw_year), gw * serve_share * mix_tok_gw_year * level_mix, ""缺產出模型"")",M tok/年,第 3 格：理想產出（服務 GW、100% 利用率）
+ideal_tok_paid,"chip,level,year,case","where(isnum(mix_tok_gw_year), gw * use_share[use=serve_paid] * mix_tok_gw_year * level_mix, ""缺產出模型"")",M tok/年,第 3 格：理想產出中的付費服務部分
+ideal_tok_serve_total,"year,case","sum_over(where(isnum(ideal_tok_serve), ideal_tok_serve, 0), chip, level)",M tok/年,第 3 格：理想產出合計（只含有產出模型的晶片）
+ideal_tok_paid_total,"year,case","sum_over(where(isnum(ideal_tok_paid), ideal_tok_paid, 0), chip, level)",M tok/年,第 3 格：付費服務理想產出合計
+theory_tok_paid,"chip,level,year,case","where(isnum(ideal_tok_paid), ideal_tok_paid * (1 - h_peak_reserve), ideal_tok_paid)",M tok/年,第 4 格：理論產出＝理想 ×（1 − 尖峰預留餘裕）
+theory_tok_serve_total,"year,case",ideal_tok_serve_total * (1 - h_peak_reserve),M tok/年,第 4 格：服務理論產出合計
+theory_tok_paid_total,"year,case","sum_over(where(isnum(theory_tok_paid), theory_tok_paid, 0), chip, level)",M tok/年,第 4 格：付費服務理論產出合計
+actual_tok_paid,"chip,level,year,case","where(isnum(theory_tok_paid), theory_tok_paid * a_load_ratio, theory_tok_paid)",M tok/年,第 5 格：實際產出＝理論 × 時間平均負載對尖峰的比
+actual_tok_serve_total,"year,case",theory_tok_serve_total * a_load_ratio,M tok/年,第 5 格：服務實際產出合計
+actual_tok_paid_total,"year,case","sum_over(where(isnum(actual_tok_paid), actual_tok_paid, 0), chip, level)",M tok/年,第 5 格：付費服務實際產出合計
+tok_in_share,level,ref_isl / (ref_isl + ref_osl),比例,第 6 格：參考任務中輸入 token 的占比
+price_blend,level,tok_in_share * ((1 - cache_hit) * price_in + cache_hit * price_cache_read) + (1 - tok_in_share) * price_out,USD/Mtok,第 6 格：牌價口徑單價＝新鮮輸入占比 × 輸入價＋快取輸入占比 × 快取價＋輸出占比 × 輸出價
+revenue_chip_level,"chip,level,year,case","where(isnum(actual_tok_paid), actual_tok_paid * price_blend / 1e6, actual_tok_paid)",USD M/年,第 6 格：各晶片各等級牌價口徑營收（M tok × 美元／M tok ÷ 10^6 ＝ 百萬美元）
+revenue_list_basis,"year,case","sum_over(where(isnum(revenue_chip_level), revenue_chip_level, 0), chip, level)",USD M/年,第 6 格：牌價口徑的供給面營收（全年；只含有產出模型的晶片）
+avg_price_paid,"year,case","where(actual_tok_paid_total > 0, revenue_list_basis * 1e6 / actual_tok_paid_total, 0)",USD/Mtok,第 6 格：付費 token 的平均牌價口徑單價
+revenue_list_basis_9m,"year,case",revenue_list_basis * period_months / 12,USD M,對照：全年牌價口徑營收 × 9/12（近似；機隊年內成長，前九個月平均 GW 低於全年，這樣對照會高估供給面）
+ratio_reported_to_list,"year,case","where(revenue_list_basis_9m > 0, revenue_9m / revenue_list_basis_9m, 0)",倍,診斷：申報營收 ÷ 牌價口徑供給面營收（前九個月）；供給面只含有產出模型的晶片
+revenue_per_gw_year,"year,case",revenue_9m / (gw_total * period_months / 12),USD M/GW/年,診斷：每 GW 年營收＝前九個月營收 ÷（全年平均 GW × 9/12）；用全年平均 GW 會低估每 GW 值
+compute_exp_per_gw_year,"year,case",compute_infra_exp_9m / (gw_total * period_months / 12),USD M/GW/年,診斷：每 GW 年算力與基礎設施費用（同上近似）
+paid_rev_per_paid_gw_list,"year,case","where(gw_modeled > 0, revenue_list_basis / (gw_modeled * use_share[use=serve_paid]), 0)",USD M/GW/年,診斷：有產出模型的付費服務 GW，每 GW 一年的牌價口徑營收
+cmp_model_gw,cmpgrp,"where(cmpgrp == ""amazon"", current_model_gw[cmrow=amazon_trn2_legacy] + current_model_gw[cmrow=amazon_exp], where(cmpgrp == ""google_tpu"", current_model_gw[cmrow=gcp_tpu], where(cmpgrp == ""fluidstack"", 0, where(cmpgrp == ""colossus"", current_model_gw[cmrow=colossus1], where(cmpgrp == ""legacy_other"", current_model_gw[cmrow=legacy_other], where(cmpgrp == ""s1_unassigned"", current_model_gw[cmrow=s1_unassigned], where(cmpgrp == ""akamai"", current_model_gw[cmrow=akamai], sum_over(current_model_gw, cmrow))))))))",GW,對照：現行個股模型 v0.2.5 的 2026 年平均 GW（Fluidstack 鏈現行模型為 0）
+cmp_ledger_gw,"cmpgrp,year,case","where(cmpgrp == ""amazon"", (site_it_mw[site=rainier] + site_it_mw[site=amzn_exp] + site_it_mw[site=ridgeland_canton]) / 1000, where(cmpgrp == ""google_tpu"", site_it_mw[site=gcp_tpu] / 1000, where(cmpgrp == ""fluidstack"", site_it_mw[site=fluidstack] / 1000, where(cmpgrp == ""colossus"", site_it_mw[site=colossus1] / 1000, where(cmpgrp == ""total"", gw_total, 0)))))",GW,對照：本帳 GW（舊雲、Akamai 缺資料，S-1 未歸屬餘額不進帳，記為 0）
+cmp_diff_gw,"cmpgrp,year,case",cmp_ledger_gw - cmp_model_gw,GW,對照：本帳 − 現行模型
+contracted_no_physical_count,year,"sum_over(where(contracted_no_physical_gw > 0, 1, 0), contract)",筆,第 1 格旁註：已簽約、2026 年平均無實體的合約筆數（不進帳；不加總 GW，因各合約上線年份不同）
