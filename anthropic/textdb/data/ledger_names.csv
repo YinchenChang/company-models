@@ -1,0 +1,95 @@
+name,kind,dims,unit,shared,note_zh
+site_it_mw,輸入,"year,case,site",MW,1,"Epoch 衛星估 IT：2025-12 626 MW、2026-10 1,037 MW，年平均以兩點線性內插（Assu"
+site_chip,輸入,"site,chip",,1,非此站點的晶片（同站點另一晶片為 1）
+tok_gw_year,輸入,"ecase,chip,level",M tok/年,1,Tokenomics 推論引擎（校準台後）：1 GW（IT）H100、100% 利用率、參考任務一年總 token
+revenue_9m,輸入,,USD M,0,2026 年前九個月營收
+compute_infra_exp_9m,輸入,,USD M,0,"算力與基礎設施費用（2025 同期 4,381）"
+cost_of_revenue_9m,輸入,,USD M,0,腳註：營收成本幾乎全部是服務客戶工作負載的算力與基礎設施
+rd_9m,輸入,,USD M,0,研發：模型開發、研究與內部使用工作負載的算力，加上人事等
+sm_func_9m,輸入,,USD M,0,銷售行銷（功能別）：含通路夥伴費用與提供免費存取的算力
+sm_partner_nature_9m,輸入,,USD M,0,銷售、行銷與合作夥伴（性質別）
+personnel_9m,輸入,,USD M,0,人事（性質別）
+usage_rev_9m,輸入,,USD M,0,用量計價營收（79.1%）
+subscription_rev_9m,輸入,,USD M,0,訂閱營收（20.9%）
+period_months,輸入,,月,0,申報數字涵蓋 2026 年 1–9 月
+internal_share,輸入,,比例,1,招股書只說內部用量按牌價計自 2026 年 4 月起每月超過人事費（不含股權報酬），1–9 月成長超過 250 倍，沒有
+idle_share,輸入,,比例,1,閒置與預留
+h_peak_reserve,輸入,,比例,1,尖峰預留餘裕
+a_load_ratio,輸入,,比例,1,時間平均負載 ÷ 尖峰：對話 0.59、程式 0.36
+level_mix,輸入,level,比例,1,各等級 token 占比
+price_in,輸入,level,USD/Mtok,1,Anthropic 官方牌價
+price_cache_read,輸入,level,USD/Mtok,1,Anthropic 官方牌價
+price_out,輸入,level,USD/Mtok,1,Anthropic 官方牌價
+ref_isl,輸入,level,tok,1,參考任務輸入長度
+ref_osl,輸入,level,tok,1,參考任務輸出長度
+cache_hit,輸入,,比例,1,快取命中率
+tok_ok,輸入,"chip,level",0/1,1,引擎可達
+has_output_model,輸入,chip,0/1,1,Tokenomics perf
+amzn_trn3_share,輸入,ecase,比例,0,Amazon 擴大協議中 Trainium3 的 GW 占比：引擎低＝全為 Trainium2，引擎高＝全為 Train
+current_model_gw,輸入,cmrow,GW,1,表二第 1 列：既有雲端中的 Trn2 0.116（含在既有雲端 0.29 內）
+contracted_no_physical_gw,輸入,"year,contract",GW,1,Broadcom 8-K 經 Boardroom Alpha 轉載：約 3.5 GW，2027 起
+fleet_it_mw,算式,"site,chip,year,case",MW,1,第 1 格：逐站點、逐晶片的 IT 電力（年平均）＝站點 MW × 該站點是否為此晶片（0／1）
+gw,算式,"chip,year,case",GW,1,第 1 格：各晶片 GW＝各站點 MW 加總 ÷ 1000
+gw_total,算式,"year,case",GW,1,第 1 格：機隊合計 GW（IT，年平均；只含有實體依據的列）
+gw_modeled,算式,"year,case",GW,1,第 1 格：有產出模型的晶片 GW
+gw_no_model,算式,"year,case",GW,1,第 1 格：缺產出模型的晶片 GW
+gw_modeled_share,算式,"year,case",比例,1,第 1 格：有產出模型的 GW 占機隊比例
+check_site_chip,算式,site,0/1,1,檢查：每個站點恰好歸屬一種晶片（1＝通過）
+paid_bound,算式,,比例,0,第 2 格：付費服務的費用占比上限＝營收成本 ÷ 算力與基礎設施費用（前九個月）。這是費用占比，不是 GW 占比：GW 占比沒有揭露、沒有上限；若付費服務用的是每 GW 費用較低的容量，GW 占比可高於此值
+free_bound,算式,,比例,0,第 2 格：免費服務占比上限＝（功能別銷售行銷 − 性質別銷售行銷與合作夥伴）÷ 算力費用；假設通路費全歸功能別銷售行銷（原文未明說）
+rd_internal_floor,算式,,比例,0,第 2 格：研發加內部使用的費用占比下限
+use_share,算式,"use,year",比例,1,第 2 格：用途占比；付費與免費用招股書費用占比上限（Derived；費用占比，不是 GW 占比），內部與閒置為 Assumed，研究＝餘數。OpenAI 同名的付費占比是 Assumed 中心值
+use_share_sum,算式,year,比例,1,檢查：五項用途相加
+check_use_sum,算式,year,0/1,1,檢查：五項用途相加為 1（1＝通過）
+check_research_nonneg,算式,year,0/1,1,檢查：研究餘數不為負（1＝通過）
+gw_use,算式,"chip,use,year,case",GW,1,第 2 格：各晶片各用途 GW
+gw_use_total,算式,"use,year,case",GW,1,第 2 格：各用途 GW 合計
+serve_share,算式,year,比例,1,第 3 格：服務用（付費＋免費）占比
+mix_ok,算式,"chip,level",比例,1,第 3 格：引擎可達的等級才分配 token（不可達的等級占比記 0）
+lvl_share,算式,"chip,level",比例,1,第 3 格：該晶片實際服務的等級 token 占比（可達等級重新歸一）
+tok_gw_lvl_chip,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：1 GW 按等級組合服務一年、各等級的 token（100% 利用率）＝ 該等級占比 ÷ Σ（占比 ÷ 該等級每 GW 產出）
+tok_gw_lvl,算式,"chip,level,ecase",M tok/年/GW,1,第 3 格：同上；Trainium2／3 未分＝依 Trainium3 占比組合兩顆晶片（引擎低全 Trainium2、高全 Trainium3）
+mix_tok_gw_year,算式,"chip,ecase",M tok/年/GW,1,第 3 格：1 GW 按等級組合服務一年的總 token
+ideal_tok_serve,算式,"chip,level,year,case,ecase",M tok/年,1,第 3 格：理想產出（服務 GW、100% 利用率）
+ideal_tok_paid,算式,"chip,level,year,case,ecase",M tok/年,1,第 3 格：理想產出中的付費服務部分
+ideal_tok_serve_total,算式,"year,case,ecase",M tok/年,1,第 3 格：服務理想產出合計（只含有產出模型的格）
+ideal_tok_paid_total,算式,"year,case,ecase",M tok/年,1,第 3 格：付費服務理想產出合計
+theory_tok_paid,算式,"chip,level,year,case,ecase",M tok/年,1,第 4 格：理論產出＝理想 ×（1 − 尖峰預留餘裕）
+theory_tok_serve_total,算式,"year,case,ecase",M tok/年,1,第 4 格：服務理論產出合計
+theory_tok_paid_total,算式,"year,case,ecase",M tok/年,1,第 4 格：付費服務理論產出合計
+actual_tok_paid,算式,"chip,level,year,case,ecase",M tok/年,1,第 5 格：實際產出＝理論 × 時間平均負載對尖峰的比
+actual_tok_serve_total,算式,"year,case,ecase",M tok/年,1,第 5 格：服務實際產出合計
+actual_tok_paid_total,算式,"year,case,ecase",M tok/年,1,第 5 格：付費服務實際產出合計
+tok_share_fresh,算式,level,比例,1,第 6 格：參考任務的新鮮輸入 token 占比
+tok_share_cached,算式,level,比例,1,第 6 格：參考任務的快取輸入 token 占比
+tok_share_out,算式,level,比例,1,第 6 格：參考任務的輸出 token 占比
+price_blend,算式,level,USD/Mtok,1,第 6 格：牌價口徑單價＝新鮮輸入占比 × 輸入價＋快取輸入占比 × 快取價＋輸出占比 × 輸出價
+revenue_chip_level,算式,"chip,level,year,case,ecase",USD M/年,1,第 6 格：各晶片各等級牌價口徑營收（M tok × 美元／M tok ÷ 10^6 ＝ 百萬美元）
+revenue_list_basis,算式,"year,case,ecase",USD M/年,1,第 6 格：牌價口徑的供給面營收（全年；只含有產出模型的格）
+avg_price_paid,算式,"year,case,ecase",USD/Mtok,1,第 6 格：付費 token 的平均牌價口徑單價
+revenue_list_basis_9m,算式,"year,case,ecase",USD M,0,對照：全年牌價口徑營收 × 9/12（近似；機隊年內成長，前九個月平均 GW 低於全年，這樣對照會高估供給面）
+ratio_reported_to_list,算式,"year,case,ecase",倍,1,診斷：申報營收（招股書前九個月實績，Verified）÷ 牌價口徑供給面營收（全年 × 9/12）；同 need_mult 的口徑說明
+gap_9m,算式,"year,case,ecase",USD M,0,診斷 (a)：申報營收 − 牌價口徑供給面（前九個月）
+gw_l1_missing,算式,"year,case,ecase",GW,0,診斷 (a)：付費服務 GW 中不服務一級的部分＝Trainium2 的 GW，加上 Amazon 擴大協議（Trainium2／3 未分）中算作 Trainium2 的部分（× (1 − Trainium3 占比)）；Trainium2 的一級在引擎裡 TTFT 不可達
+revenue_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年營收＝前九個月招股書實績營收（Verified）÷（全年平均 GW × 9/12）。口徑：Anthropic＝實績對全年平均機隊；OpenAI 同名＝年化營收說法（Interested-party）÷ 全年平均 GW，兩家不可直接比
+compute_exp_per_gw_year,算式,"year,case",USD M/GW/年,1,診斷 (b)：每 GW 年算力與基礎設施費用＝前九個月招股書實際費用 ÷（全年平均 GW × 9/12）。口徑：Anthropic＝實際費用；OpenAI 同名＝2026 計畫全部算力 500 億（計畫數）
+list_rev_per_gw_year,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：有產出模型的機隊，每 GW 一年的牌價口徑供給面營收
+paid_rev_per_paid_gw_list,算式,"year,case,ecase",USD M/GW/年,1,診斷 (b)：付費服務 GW，每 GW 一年的牌價口徑營收
+need_mult,算式,"year,case,ecase",倍,1,診斷 (d)：供給面須放大的倍數＝前九個月招股書實績營收 ÷（全年供給面 × 9/12）。口徑：Anthropic＝實績對全年平均機隊（近似高估供給面）；OpenAI 同名＝時點年化說法 ÷ 全年平均機隊供給面（近似低估供給面），方向相反
+need_paid_share,算式,"year,case,ecase",比例,1,診斷 (d)：只改付費占比時須為多少（現值是招股書費用占比上限；須為的值是 GW 占比，費用占比的上限不約束它）
+need_paid_share_ok,算式,"year,case,ecase",0/1,0,診斷 (d)：費用口徑下是否不超過招股書費用占比上限（1＝落在範圍內）；GW 口徑沒有揭露的上限，不判
+need_a,算式,"year,case,ecase",比例,1,診斷 (d)：只改負載比 a 時須為多少
+need_h,算式,"year,case,ecase",比例,1,診斷 (d)：只改尖峰預留 h 時須為多少（負值＝不可能）
+need_gw_total,算式,"year,case,ecase",GW,1,診斷 (d)：只改機隊規模（全部晶片同比例放大）時，機隊須為多少 GW
+need_gw_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：是否不超過機隊高情境
+engine_high_mult,算式,"year,case,ecase",倍,1,診斷 (d)：引擎產出換到高情境時供給面的倍數
+need_engine_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：只改引擎產出時，須放大的倍數是否不超過引擎高情境
+pure_tok_gw,算式,"chip,level,ecase",M tok/年/GW,1,診斷 (d)：1 GW 只服務單一等級一年的 token（不可達記 0）
+rev_pure_level,算式,"level,year,case,ecase",USD M/年,1,診斷 (d)：付費 token 全部是單一等級時的供給面營收（該晶片不可達的等級記 0）
+rev_best_level,算式,"year,case,ecase",USD M/年,1,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是每 GW 營收最高的等級：本帳為二級 Opus 5.5；超出 level_mix 的 high 0.60）
+need_mix_ok,算式,"year,case,ecase",0/1,1,診斷 (d)：只改等級組合（即使全部是每 GW 營收最高的等級）能否達到申報營收
+cmp_model_gw,算式,cmpgrp,GW,1,對照：現行個股模型 v0.2.5 的 2026 年平均 GW（Fluidstack 鏈現行模型為 0）
+cmp_ledger_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 GW（舊雲、Akamai 缺資料，S-1 未歸屬餘額不進帳，記為 0）
+cmp_diff_gw,算式,"cmpgrp,year,case",GW,1,對照：本帳 − 現行模型
+contracted_no_physical_count,算式,year,筆,1,第 1 格旁註：已簽約、2026 年平均無實體的合約筆數（不進帳；不加總 GW，因各合約上線年份不同）
+check_case_order,算式,year,0/1,1,檢查：合併端點方向正確（低 ≤ 中心 ≤ 高）

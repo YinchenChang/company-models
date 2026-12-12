@@ -1,0 +1,2 @@
+module,bridges,inputs,note_zh
+ledger,,ledger_fleet;tokenomics_engine,每 GW 產出帳 v0.2：輸入表 ledger.csv＋機隊表 ledger_fleet.csv＋Tokenomics 引擎結果 tokenomics_engine.csv（不用橋接檔：橋接檔的 source 須是活頁簿儲存格，引擎情境結果沒有活頁簿位址）
