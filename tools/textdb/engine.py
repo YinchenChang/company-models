@@ -16,6 +16,7 @@
 import argparse
 import datetime
 import math
+import os
 import re
 import sys
 import threading
@@ -1086,7 +1087,8 @@ class Parser:
                     # 工作表名剛好也是合法的欄名（例如 PL）：LibreOffice 把「PL!F38:PL!J38」讀成 F38 到「PL 欄第 38 列」，
                     # 現行成品的值就是這樣算的。照它的讀法算（搬家不改值），並記下來供回報；這多半不是作者的原意。
                     self.wb.misreads.add((self.sheet, f"{sheet}!{a_}:{sh2}!{b_}"))
-                    b_ = sh2 + re.sub(r"[^0-9]", "", b_)
+                    if os.environ.get("TEXTDB_AS_WRITTEN") != "1":      # 設為 1＝照公式字面算（用來量這個誤讀對結果的影響）
+                        b_ = sh2 + re.sub(r"[^0-9]", "", b_)
                 v = a_ + ":" + b_
         v = v.replace("$", "").upper()
         a, _, b = v.partition(":")
