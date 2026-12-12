@@ -319,7 +319,7 @@ def build_p2(wb, R, sid, inp_id, inp_row):
     V.add("2025 未校準差距：未校準總額 − SRC 實際營收", "$B", [f"=D{V.rows['unc25']}-{S('營收：FY2025')}"] + [None] * 5, None, "",
           name="REV_GapUncal2025", name_col="D", key="uncgap25")
     V.add("2025 未校準差距（占實際）", "比例", [f"=D{V.rows['uncgap25']}/{S('營收：FY2025')}"] + [None] * 5, None, "", key="uncgap25p")
-    V.add("FY2026 獨立推估＝Q1＋Q2＋2026-08 ARR × 下半年月數 ÷ 12", "$B",
+    V.add("FY2026 獨立推估＝Q1＋Q2＋2026-08 ARR × 下半年月數 ÷ 12（v0.6.7 起以 R57 為準）", "$B",
           [None, f"={S('營收：2026 Q1')}+{S('營收：2026 Q2')}+{S('年化營收（ARR）：2026-08')}*{I('FY2026 獨立推估：下半年月數')}/{months}"] + [None] * 4,
           [None, 32.9] + [None] * 4, "v0.5 fy2026Independent（Derived）；v0.5 值 32.9（31–36）的下半年外推細節未記錄，本列為最簡口徑", name="REV_Indep2026", name_col="E", key="ind26")
     V.add("2026：模型總額 − 獨立推估", "$B", [None, f"=E{gr}-E{V.rows['ind26']}"] + [None] * 4, None, "", key="gap26")

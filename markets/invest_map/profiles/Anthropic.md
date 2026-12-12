@@ -59,7 +59,7 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| OpenAI | API、訂閱、程式代理 | 2026 Q2 營收 6.7bn；9 月底 run-rate 約 50bn（淨額口徑） | [本專案：20261115_OpenAI收支模型_v0_6_6.xlsx SRC_OAI!C9、C139] |
+| OpenAI | API、訂閱、程式代理 | 2026 Q2 營收 6.7bn；9 月底 run-rate 約 50bn（淨額口徑） | [本專案：20261212_OpenAI收支模型_v0_6_7.xlsx SRC_OAI!C9、C139] |
 | Google（Gemini） | API、企業助理；也是 Anthropic 股東與 TPU 供應商 | Gemini 營收：本專案未建立 | — |
 | MiniMax（00100.HK） | API、消費型 App | 1H26 營收 116.6m 美元 | [本專案：20261207_MiniMax收支模型_v0_2_7.xlsx SRC_MM!E8] |
 | 智譜（02513.HK） | API、Coding 方案 | 1H26 營收 RMB 954m | [本專案：20261207_MiniMax收支模型_v0_2_7.xlsx SRC_MM!E75] |
@@ -107,7 +107,7 @@ AI 模型公司（位於 AI 金流的最上游）：自研 Claude 系列大模�
 
 ## 來源
 1. 本專案：`anthropic/dist/20261207_Anthropic收支模型_v0_2_5.xlsx`（SRC_ANT、Revenue、Compute、Cost、Funding、Val、Inputs）與 `anthropic/dist/20261115_Anthropic收支模型_v0_2_3.html`；`anthropic/docs/handoff/Anthropic_handoff.md`；`anthropic/docs/reports/20261115_v0.2.3.md`、`20261111_v0.2.0.md`、`20261103_S1A原文摘錄.md`、`20261102_S1原文核對.md`
-2. 本專案：`openai/dist/20261115_OpenAI收支模型_v0_6_6.xlsx`（SRC_OAI）；`minimax/dist/20261207_MiniMax收支模型_v0_2_7.xlsx`（SRC_MM）；`alphabet/data/alphabet_facts_20261008.json`
+2. 本專案：`openai/dist/20261212_OpenAI收支模型_v0_6_7.xlsx`（SRC_OAI）；`minimax/dist/20261207_MiniMax收支模型_v0_2_7.xlsx`（SRC_MM）；`alphabet/data/alphabet_facts_20261008.json`
 3. [Anthropic, PBC Form S-1/A（Amendment No. 1）](https://www.sec.gov/Archives/edgar/data/2130357/000162828026068676/anthropicpbc-sx1ax1.htm)（SEC EDGAR，2026-11-02）
 4. [Anthropic, PBC Form S-1](https://www.sec.gov/Archives/edgar/data/2130357/000162828026067168/anthropicpbc-sx1.htm)（SEC EDGAR，2026-10-26）
 5. [Anthropic IPO draft shows nearly 15-fold revenue jump and $600 billion in compute deals](https://investinglive.com/stocks/anthropic-ipo-draft-shows-nearly-15-fold-revenue-jump-and-600-billion-in-compute-deals/)（investingLive，2026-10-20）

@@ -2,6 +2,14 @@
 
 每次同步記錄：Excel 版本、工作包、commit 與變動摘要。
 
+## 20261212_OpenAI_v0.6.7.xlsx — v0.6.7（2026 Q3 實績與 11 月落後內部目標；只登錄與對照，基準不改；TK 快照仍 v21.7）
+
+- 新增 SRC_OAI_149–160（12 列，全部立場「利害關係方」；等級 2，廣告列為 3）與 INP_321（12 月月營收月增率假設 0.03／0–0.06，Assumed）。Revenue 新增第九節 R53–R61（builder/p9.py；FY2026 實績推估 34.90〔34.43–35.33〕；模型 R27 減推估 −0.70；管理層目標減推估 +1.10；企業端占比差 +0.13；FY2027 ÷ 11 月底年化營收 1.096）；只列示，不被計算頁引用（具名範圍 REV_Act_ 九個）。R41 標籤加註「v0.6.7 起以 R57 為準」。Checks 新增 C185、C186（C186 為 WARN 型：超過 5% 才標 WARN，不計入 CHK_Errors）。
+- 第九節接在第八節之後，未依工作單文字插在 R45 之後：插入會使既有第七、八節（R46–R52）列位位移，與「既有計算頁逐格不變」衝突，且 R46–R52 編號已被第八節占用。
+- 既有計算頁逐格不變（`tools/xlsx_diff.py` 對 v0.6.6：差異只在 README、SRC_OAI／Inputs 新列、Revenue 第九節與 R41 標籤、Checks、`_Defaults`；另 Coord 三格來源說明文字隨 Wattonomics 現行快照 v0.3.5→v0.3.9，數值不變）。建置用 Tokenomics master `8309fdb`（v21.7；SHA-256 與 v0.6.6 的 TK_Link 相同）。
+- 測試：scenarios.yaml 期望值更新（公式格 5122、具名範圍 796、SRC_OAI 151／149 具名、Inputs 309），新情境 bg_v067_run_rate_high（C185 轉 ERR）；新增 `test_v067_actuals_rows_not_fed_back`、`test_v067_actuals_values_and_inputs_unchanged`。
+- HTML：`tools/build_html.py` 第③節新增對照段落、頁首加版本要點；`dist/` 重產，v0.6.6 成品移 `dist/_待刪除/`，xlsx 移 `model/archive/`。報告：`docs/reports/20261212_v0.6.7.md`。
+
 ## 20261115_OpenAI_v0.6.6.xlsx — v0.6.6（Coord 改讀 Wattonomics v0.3.5；TK 快照仍 v21.7）
 
 - Coord（builder/p7.py）隨 `wattonomics/data/CURRENT_SNAPSHOT` 改讀 v0.3.5；營業現金流對照本模型側改 F06（`FND_FCF`，不再加 `COST_OwnedCapex`），與 Wattonomics `gocf_oai` 同口徑，2026–2030 差 0（殘差 < 1e-6）。讀本模型版本列改自快照出處帶出；追溯列 Gap 列位更新（G572／G571／G552）。

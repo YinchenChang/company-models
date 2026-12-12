@@ -2,11 +2,11 @@
 # 輸入一律以具名範圍設定（SRC_OAI_nnn、INP_nnn、TK_*）。v0.6-P1 只有檢查頁有公式；v0.6-P2 起 Demand、Revenue 頁的公式也由情境驅動（h 起為 P2 情境）。
 workbook_expectations:            # 版本升級時必須有意識地更新（CLAUDE.md 第 4 節）
   sheets: [README, SRC_OAI, TK_Link, Inputs, Derived_V9, Demand, Revenue, Compute, Cost, Funding, Reverse, PxQ, Coord, PL, Checks, Map_v05, _Defaults]
-  formula_cells: 5062             # v0.6.5：4948 → 5062（Coord 頁、PL 頁、Checks C181–C184）；v0.6.4：4858 → 4948（PxQ 第 8.4 節與第九節、Inputs 公式列 W4、Checks C178–C180 等）；P2：652 → 1260；P3：→ 1989（Compute 頁、Revenue 第八節、Inputs 新列檢查欄、Checks C40–C66）；P4：→ 2629（Cost 頁、Compute 第十三節、Inputs／SRC 新列檢查欄、Checks C67–C90）；v0.6.1：→ 3898（PxQ 頁、Inputs／SRC 新列檢查欄、Checks C131–C154）；P5：→ 3063（Funding 192、Reverse 184、Inputs 新列檢查欄 5、Checks C91–C130 共 53）
-  defined_names: 774              # v0.6.5：754 → 774（Coord 3＋PL 17）；v0.6.4：740 − 3（SRC_OAI_141–143 退役）＋ 17（INP_308–320 共 13、SRC_OAI_146–148 共 3、PXQ_D2ReconBad 1）＝754；S1：426；P2：＋16 SRC_OAI＋10 INP＋64 DEM_／REV_；P3：＋6 INP＋35 CMP_＋5 REV_；P4：＋9 SRC_OAI＋9 INP＋1 TK＋2 CMP_＋36 COST_；P5：＋5 INP＋14 FND_＋8 RVS_；v0.6.1：＋3 SRC_OAI＋13 INP＋TK_FileSHA256＋TK_ 35（5 meta＋2 表頭＋28 名稱）＋PXQ_ 21（合計 73 個新名稱）；v0.6.2：719 − TKQ_ 35 ＋ TK_ 新名稱 25（22 取數名稱＋RNG_ 3）＝ 709
-  src_rows: 139                   # SRC_OAI 筆數（與報告一致）；P2：106＋16（價格事件數值與公告日）；P4：＋9（SRC_OAI_129–137：2025 銷售／管理／營業損失、人數、股權報酬）；v0.6.1：＋3（SRC_OAI_138–140：Epoch 16、Brockman 50、Epoch 服務占比 0.5）
-  src_named: 137                  # 有數值的列才有 SRC_OAI_nnn 名稱（Business 每席只有低／高；退役 ID 不重用）
-  inp_rows: 308                   # v0.6.4：＋13（INP_308–320：W2 D2 推導式 7、W4 移入 6）；P2：233＋10（E8c 事件時點偏移 4、E6 定義常數 6）；P3：＋6（INP_256–261）；P4：＋9（INP_262–270）；P5：＋5（INP_271–275）；v0.6.1：＋13（INP_276–288）
+  formula_cells: 5122             # v0.6.7：5062 → 5122（＋60：Revenue 第九節 R53–R61 共 19、SRC_OAI 新 12 列檢查欄 36、Inputs 新列檢查欄 1、Checks C185–C186 共 4）；v0.6.5：4948 → 5062（Coord 頁、PL 頁、Checks C181–C184）；v0.6.4：4858 → 4948（PxQ 第 8.4 節與第九節、Inputs 公式列 W4、Checks C178–C180 等）；P2：652 → 1260；P3：→ 1989（Compute 頁、Revenue 第八節、Inputs 新列檢查欄、Checks C40–C66）；P4：→ 2629（Cost 頁、Compute 第十三節、Inputs／SRC 新列檢查欄、Checks C67–C90）；v0.6.1：→ 3898（PxQ 頁、Inputs／SRC 新列檢查欄、Checks C131–C154）；P5：→ 3063（Funding 192、Reverse 184、Inputs 新列檢查欄 5、Checks C91–C130 共 53）
+  defined_names: 796              # v0.6.7：774 → 796（SRC_OAI_149–160 共 12、INP_321 1、REV_Act_ 9）；v0.6.5：754 → 774（Coord 3＋PL 17）；v0.6.4：740 − 3（SRC_OAI_141–143 退役）＋ 17（INP_308–320 共 13、SRC_OAI_146–148 共 3、PXQ_D2ReconBad 1）＝754；S1：426；P2：＋16 SRC_OAI＋10 INP＋64 DEM_／REV_；P3：＋6 INP＋35 CMP_＋5 REV_；P4：＋9 SRC_OAI＋9 INP＋1 TK＋2 CMP_＋36 COST_；P5：＋5 INP＋14 FND_＋8 RVS_；v0.6.1：＋3 SRC_OAI＋13 INP＋TK_FileSHA256＋TK_ 35（5 meta＋2 表頭＋28 名稱）＋PXQ_ 21（合計 73 個新名稱）；v0.6.2：719 − TKQ_ 35 ＋ TK_ 新名稱 25（22 取數名稱＋RNG_ 3）＝ 709
+  src_rows: 151                   # v0.6.7：＋12（SRC_OAI_149–160）；SRC_OAI 筆數（與報告一致）；P2：106＋16（價格事件數值與公告日）；P4：＋9（SRC_OAI_129–137：2025 銷售／管理／營業損失、人數、股權報酬）；v0.6.1：＋3（SRC_OAI_138–140：Epoch 16、Brockman 50、Epoch 服務占比 0.5）
+  src_named: 149                  # v0.6.7：＋12（SRC_OAI_149–160 皆有數值）；有數值的列才有 SRC_OAI_nnn 名稱（Business 每席只有低／高；退役 ID 不重用）
+  inp_rows: 309                   # v0.6.7：＋1（INP_321）；v0.6.4：＋13（INP_308–320：W2 D2 推導式 7、W4 移入 6）；P2：233＋10（E8c 事件時點偏移 4、E6 定義常數 6）；P3：＋6（INP_256–261）；P4：＋9（INP_262–270）；P5：＋5（INP_271–275）；v0.6.1：＋13（INP_276–288）
   tk_values: 85                   # TK_Link 有值的名稱（TK_IF_／TK_SRC_／TK_L1_ 具名範圍；S1 v5.24 快照：37＋25；S4 v5.25：＋IF_CapexTotal；S5 v5.26：數值不變）；v0.6.2：v19.0 單一快照，＋22（P×Q 取數名稱；RNG_ 3 名不在此計）
   tk_pending: 2                   # 待 Tokenomics 提供（S1：v5.24 已全部提供）；v0.6.2：IF_PxEffMix_Lo／_Hi（Tokenomics 缺口）
   v05_leaves: 849
@@ -190,3 +190,6 @@ scenarios:
   - id: bf_codex_share_org
     description: v0.6.4 W2：組織用戶 Codex 份額 SRC_OAI_146 0.633→0.5：第 8.4 節加權比、Codex T／日與 token 帳隨之改變，(A) 證據重現偏離 B 段證據值（Checks C178 轉 ERR）
     inputs: {"SRC_OAI_146": 0.5}
+  - id: bg_v067_run_rate_high
+    description: v0.6.7：11 月底年化營收 50→55（超出高端 51）：Revenue 第九節 R53–R61 基準欄連動，R57 基準 > 高（C185 應轉 ERR）、R58 ÷ R57 超過 5%（C186 轉 WARN）；SRC 區間順序異常（C04）同時轉 ERR
+    inputs: {"SRC_OAI_153": 55}
