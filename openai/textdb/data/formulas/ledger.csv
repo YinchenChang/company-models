@@ -1,0 +1,87 @@
+name,dims,expr,unit,note_zh
+site_split,site,"where(site == ""fw_atlanta_gb200"", atlanta_gb200_frac, where(site == ""fw_atlanta_gb300"", 1 - atlanta_gb200_frac, 1))",比例,第 1 格：Atlanta 一站拆成 GB200、GB300 兩列時各自分到的比例；其他站點為 1
+tracked_end2025_mw,case,"sum_over(where(site == ""untracked_legacy"", 0, epoch_it_mw_end2025 * openai_share * site_split), site)",MW,第 1 格：Epoch 站點在 2025 年底的 OpenAI 部分合計（P0-E 表二：0.51／0.74／1.13 GW）
+untracked_it_mw,case,friar_gw_2025end * 1000 - tracked_end2025_mw,MW,第 1 格：未追蹤舊機隊＝公司說的 2025 年底 1.9 GW 減站點合計；假設 2026 年不變；1.9 GW 的 IT 或設施口徑沒說，本帳當成 IT（設施口徑情境見 untracked_it_mw_fac）
+site_it_mw,"site,year,case","where(site == ""untracked_legacy"", untracked_it_mw, epoch_it_mw_avg * openai_share * site_split)",MW,第 1 格：各站點 OpenAI 的 IT 電力（2026 年平均）＝Epoch 平均 MW × OpenAI 占比 ×（Atlanta 的晶片拆分）
+fleet_it_mw,"site,chip,year,case",site_it_mw * site_chip,MW,第 1 格：逐站點、逐晶片的 IT 電力（年平均）＝站點 MW × 該站點是否為此晶片（0／1）
+check_site_chip,site,"where(abs(sum_over(site_chip, chip) - 1) < 1e-9, 1, 0)",0/1,檢查：每個站點恰好歸屬一種晶片（1＝通過）
+gw,"chip,year,case","sum_over(fleet_it_mw, site) / 1000",GW,第 1 格：各晶片 GW＝各站點 MW 加總 ÷ 1000
+gw_total,"year,case","sum_over(gw, chip)",GW,第 1 格：機隊合計 GW（IT，年平均；只含有實體依據的列）
+gw_modeled,"year,case","sum_over(gw * has_output_model, chip)",GW,第 1 格：有產出模型的晶片 GW
+gw_no_model,"year,case",gw_total - gw_modeled,GW,第 1 格：缺產出模型的晶片 GW（其他或未分晶片）
+gw_modeled_share,"year,case","where(gw_total > 0, gw_modeled / gw_total, 0)",比例,第 1 格：有產出模型的 GW 占機隊比例
+use_share,"use,year","where(use == ""serve_paid"", paid_share, where(use == ""serve_free"", free_share, where(use == ""internal"", internal_share, where(use == ""idle"", idle_share, 1 - paid_share - free_share - internal_share - idle_share))))",比例,第 2 格：用途占比；付費、免費、內部、閒置為 Assumed，研究（訓練與實驗）＝餘數。付費占比是假設的中心值；Anthropic 同名的付費占比是招股書費用占比上限（Derived）
+use_share_sum,year,"sum_over(use_share, use)",比例,檢查：五項用途相加
+check_use_sum,year,"where(abs(use_share_sum - 1) < 1e-9, 1, 0)",0/1,檢查：五項用途相加為 1（1＝通過）
+gw_use,"chip,use,year,case",gw * use_share,GW,第 2 格：各晶片各用途 GW
+gw_use_total,"use,year,case","sum_over(gw_use, chip)",GW,第 2 格：各用途 GW 合計
+check_research_nonneg,year,"where(use_share[use=research] >= 0, 1, 0)",0/1,檢查：研究餘數不為負（1＝通過）
+serve_share,year,use_share[use=serve_paid] + use_share[use=serve_free],比例,第 3 格：服務用（付費＋免費）占比；內部使用不算進服務產出
+level_mix_sum,,"sum_over(level_mix, level)",比例,檢查：四個等級的 token 占比相加
+check_level_mix,,"where(abs(level_mix_sum - 1) < 1e-9, 1, 0)",0/1,檢查：等級占比相加為 1（1＝通過）
+mix_ok,"chip,level",level_mix * tok_ok,比例,第 3 格：引擎可達的等級才分配 token（不可達的等級占比記 0）
+lvl_share,"chip,level","where(sum_over(mix_ok, level) > 0, mix_ok / sum_over(mix_ok, level), 0)",比例,第 3 格：該晶片實際服務的等級 token 占比（可達等級重新歸一）
+tok_gw_lvl_chip,"chip,level,ecase","where(has_output_model > 0, where(tok_ok > 0, lvl_share / sum_over(where(tok_ok > 0, lvl_share / tok_gw_year, 0), level), ""TTFT 不可達""), ""缺產出模型"")",M tok/年/GW,第 3 格：1 GW 按等級組合服務一年、各等級的 token（100% 利用率）＝等級占比 ÷ Σ（等級占比 ÷ 該等級每 GW 產出）
+tok_gw_lvl,"chip,level,ecase",tok_gw_lvl_chip,M tok/年/GW,第 3 格：同上（OpenAI 沒有「未分晶片」的組合列，與 tok_gw_lvl_chip 相同；名稱與 Anthropic 一致）
+mix_tok_gw_year,"chip,ecase","where(has_output_model > 0, sum_over(where(isnum(tok_gw_lvl), tok_gw_lvl, 0), level), ""缺產出模型"")",M tok/年/GW,第 3 格：1 GW 按等級組合服務一年的總 token
+ideal_tok_serve,"chip,level,year,case,ecase","where(isnum(tok_gw_lvl), gw * serve_share * tok_gw_lvl, tok_gw_lvl)",M tok/年,第 3 格：理想產出（服務 GW、100% 利用率）
+ideal_tok_paid,"chip,level,year,case,ecase","where(isnum(tok_gw_lvl), gw * use_share[use=serve_paid] * tok_gw_lvl, tok_gw_lvl)",M tok/年,第 3 格：理想產出中的付費服務部分
+ideal_tok_serve_total,"year,case,ecase","sum_over(where(isnum(ideal_tok_serve), ideal_tok_serve, 0), chip, level)",M tok/年,第 3 格：理想產出合計（只含有產出模型的晶片）
+ideal_tok_paid_total,"year,case,ecase","sum_over(where(isnum(ideal_tok_paid), ideal_tok_paid, 0), chip, level)",M tok/年,第 3 格：付費服務理想產出合計
+theory_tok_paid,"chip,level,year,case,ecase","where(isnum(ideal_tok_paid), ideal_tok_paid * (1 - h_peak_reserve), ideal_tok_paid)",M tok/年,第 4 格：理論產出＝理想 ×（1 − 尖峰預留餘裕）
+theory_tok_serve_total,"year,case,ecase",ideal_tok_serve_total * (1 - h_peak_reserve),M tok/年,第 4 格：服務理論產出合計
+theory_tok_paid_total,"year,case,ecase","sum_over(where(isnum(theory_tok_paid), theory_tok_paid, 0), chip, level)",M tok/年,第 4 格：付費服務理論產出合計
+actual_tok_paid,"chip,level,year,case,ecase","where(isnum(theory_tok_paid), theory_tok_paid * a_load_ratio, theory_tok_paid)",M tok/年,第 5 格：實際產出＝理論 × 時間平均負載對尖峰的比
+actual_tok_serve_total,"year,case,ecase",theory_tok_serve_total * a_load_ratio,M tok/年,第 5 格：服務實際產出合計
+actual_tok_paid_total,"year,case,ecase","sum_over(where(isnum(actual_tok_paid), actual_tok_paid, 0), chip, level)",M tok/年,第 5 格：付費服務實際產出合計
+tok_share_fresh,level,ref_isl / (ref_isl + ref_osl) * (1 - cache_hit),比例,第 6 格：參考任務的新鮮輸入 token 占比
+tok_share_cached,level,ref_isl / (ref_isl + ref_osl) * cache_hit,比例,第 6 格：參考任務的快取輸入 token 占比
+tok_share_out,level,ref_osl / (ref_isl + ref_osl),比例,第 6 格：參考任務的輸出 token 占比
+price_blend,level,tok_share_fresh * price_in + tok_share_cached * price_cache_read + tok_share_out * price_out,USD/Mtok,第 6 格：牌價口徑單價＝新鮮輸入占比 × 輸入價＋快取輸入占比 × 快取價＋輸出占比 × 輸出價
+revenue_chip_level,"chip,level,year,case,ecase","where(isnum(actual_tok_paid), actual_tok_paid * price_blend / 1e6, actual_tok_paid)",USD M/年,第 6 格：各晶片各等級牌價口徑營收（M tok × 美元／M tok ÷ 10^6 ＝ 百萬美元）
+revenue_list_basis,"year,case,ecase","sum_over(where(isnum(revenue_chip_level), revenue_chip_level, 0), chip, level)",USD M/年,第 6 格：牌價口徑的供給面營收（全年；只含有產出模型的晶片）
+avg_price_paid,"year,case,ecase","where(actual_tok_paid_total > 0, revenue_list_basis * 1e6 / actual_tok_paid_total, 0)",USD/Mtok,第 6 格：付費 token 的平均牌價口徑單價
+ratio_reported_to_list,"claim,year,case,ecase","where(revenue_list_basis > 0, rev_runrate / revenue_list_basis, 0)",倍,診斷：年化營收說法（時點值）÷ 牌價口徑供給面營收（全年平均機隊）；供給面只含有產出模型的晶片；同 need_mult 的口徑說明
+gap_reported_minus_list,"claim,year,case,ecase",rev_runrate - revenue_list_basis,USD M/年,缺口：年化營收說法 − 牌價口徑供給面營收
+revenue_if_all_gw_modeled,"year,case,ecase","where(gw_modeled_share > 0, revenue_list_basis / gw_modeled_share, 0)",USD M/年,缺口拆解：假設缺產出模型的 GW 與有模型的 GW 每 GW 營收相同時的供給面（只作拆解，不是預測）
+gap_from_no_model_gw,"year,case,ecase",revenue_if_all_gw_modeled - revenue_list_basis,USD M/年,缺口拆解：缺產出模型的 GW 若照有模型的平均計，可補上的部分
+gap_residual,"claim,year,case,ecase",rev_runrate - revenue_if_all_gw_modeled,USD M/年,缺口拆解：補上缺產出模型的 GW 後仍剩的缺口（來源未分辨：訂閱計價、付費占比、等級占比、a、h、沒登錄的容量）
+revenue_per_gw_year,"claim,year,case",rev_runrate / gw_total,USD M/GW/年,診斷 (b)：每 GW 年營收＝年化營收說法（Interested-party，時點值）÷ 本帳全機隊 GW（2026 全年平均）。口徑：OpenAI＝時點年化 ÷ 全年平均 GW；Anthropic 同名＝招股書前九個月實績 ÷（全年平均 GW × 9/12），兩家不可直接比
+compute_exp_per_gw_year,"year,case",plan_compute_2026 / gw_total,USD M/GW/年,診斷 (b)：每 GW 年算力費用＝2026 計畫全部算力 500 億（Interested-party，計畫數，不是實際數）÷ 本帳全機隊 GW。口徑：Anthropic 同名＝招股書實際算力與基礎設施費用
+plan_inference_per_serve_gw,"year,case",plan_inference_2026 / (gw_use_total[use=serve_paid] + gw_use_total[use=serve_free]),USD M/GW/年,診斷：2026 計畫推論費用 ÷ 付費＋免費服務 GW
+paid_rev_per_paid_gw_list,"year,case,ecase","where(gw_modeled > 0, revenue_list_basis / (gw_modeled * use_share[use=serve_paid]), 0)",USD M/GW/年,診斷 (b)：供給面牌價口徑營收 ÷（有產出模型的 GW × 付費占比）
+list_rev_per_gw_year,"year,case,ecase","where(gw_modeled > 0, revenue_list_basis / gw_modeled, 0)",USD M/GW/年,診斷 (b)：供給面牌價口徑營收 ÷ 有產出模型的 GW（2.165 GW，占全機隊 84%）；全機隊分母見 list_rev_per_gw_fleet
+need_mult,"claim,year,case,ecase","where(revenue_list_basis > 0, rev_runrate / revenue_list_basis, 0)",倍,診斷 (d)：供給面須放大的倍數＝年化營收說法 ÷ 全年平均機隊的供給面。口徑：OpenAI＝時點年化 對 全年平均機隊（機隊年內成長，近似低估該時點的供給面、高估缺口；同時點對照見 ratio_reported_to_list_sametime）；Anthropic 同名＝實績 對 全年 × 9/12（近似高估供給面），方向相反
+need_paid_share,"claim,year,case,ecase",use_share[use=serve_paid] * need_mult,比例,診斷 (d)：只改付費占比時須為多少
+need_a,"claim,year,case,ecase",a_load_ratio * need_mult,比例,診斷 (d)：只改負載比 a 時須為多少（超過 1＝不可能）
+need_h,"claim,year,case,ecase",1 - (1 - h_peak_reserve) * need_mult,比例,診斷 (d)：只改尖峰預留 h 時須為多少（負值＝不可能）
+need_gw_total,"claim,year,case,ecase",gw_total * need_mult,GW,診斷 (d)：只改機隊規模（全部晶片同比例放大）時，機隊須為多少 GW
+need_gw_ok,"claim,year,case,ecase","where(need_gw_total <= gw_total[case=high], 1, 0)",0/1,診斷 (d)：是否不超過機隊高情境
+engine_high_mult,"year,case,ecase","where(revenue_list_basis > 0, revenue_list_basis[ecase=high] / revenue_list_basis, 0)",倍,診斷 (d)：引擎產出換到高情境時供給面的倍數
+need_engine_ok,"claim,year,case,ecase","where(need_mult <= engine_high_mult, 1, 0)",0/1,診斷 (d)：只改引擎產出時，須放大的倍數是否不超過引擎高情境
+pure_tok_gw,"chip,level,ecase","where(and(has_output_model > 0, tok_ok > 0), tok_gw_year, 0)",M tok/年/GW,診斷 (d)：1 GW 只服務單一等級一年的 token（不可達記 0）
+rev_pure_level,"level,year,case,ecase","sum_over(gw * use_share[use=serve_paid] * (1 - h_peak_reserve) * a_load_ratio * pure_tok_gw * price_blend / 1e6, chip)",USD M/年,診斷 (d)：付費 token 全部是單一等級時的供給面營收
+rev_best_level,"year,case,ecase","max(rev_pure_level[level=L1], rev_pure_level[level=L2], rev_pure_level[level=L3], rev_pure_level[level=L4])",USD M/年,診斷 (d)：只改等級組合時供給面的上限（全部付費 token 都是每 GW 營收最高的等級：本帳為二級 GPT-6.2 Sol）
+need_mix_ok,"claim,year,case,ecase","where(rev_best_level >= rev_runrate, 1, 0)",0/1,診斷 (d)：只改等級組合（即使全部是每 GW 營收最高的等級）能否達到年化營收說法
+check_case_order,year,"where(and(revenue_list_basis[case=low, ecase=low] <= revenue_list_basis[case=base, ecase=base], revenue_list_basis[case=base, ecase=base] <= revenue_list_basis[case=high, ecase=high]), 1, 0)",0/1,檢查：合併端點方向正確（低 ≤ 中心 ≤ 高）
+api_tok_year_floor,,api_tok_per_min * 60 * 24 * 365 / 1e6,M tok/年,對照：公司揭露的 API 每分鐘 150 億 token 換成年化（下限，只含 API）
+ratio_api_floor_to_paid,"year,case,ecase",api_tok_year_floor / actual_tok_paid_total,倍,診斷：API 年化下限 ÷ 本帳付費實際 token；API 屬付費的一部分，大於 1 表示本帳付費 token 偏低
+ref_cost_share_paid_2025,,cost_inference_paid_2025 / (cost_inference_2025 + cost_rd_ms_2025),比例,對照：2025 付費推論費用占（推論＋研發）費用；費用占比，不等於 GW 占比
+ref_cost_share_free_2025,,cost_inference_free_2025 / (cost_inference_2025 + cost_rd_ms_2025),比例,對照：2025 免費推論費用占比
+ref_cost_share_rd_2025,,cost_rd_ms_2025 / (cost_inference_2025 + cost_rd_ms_2025),比例,對照：2025 研發費用占比
+ref_plan_inference_share_2026,,plan_inference_2026 / plan_compute_2026,比例,對照：2026 計畫推論占全部算力費用
+contracted_no_physical_count,year,"sum_over(where(contracted_no_physical_gw > 0, 1, 0), contract)",筆,第 1 格旁註：已簽約、2026 年平均無實體的合約筆數（不進帳；不加總 GW，因口徑與上線年份不同）
+cmp_model_gw,cmpgrp,"where(cmpgrp == ""total"", sum_over(current_model_gw, cmrow), where(cmpgrp == ""untracked"", 0, where(cmpgrp == ""azure"", current_model_gw[cmrow=azure], where(cmpgrp == ""oracle"", current_model_gw[cmrow=oracle], where(cmpgrp == ""coreweave"", current_model_gw[cmrow=coreweave], where(cmpgrp == ""aws_nvidia"", current_model_gw[cmrow=aws_nvidia], where(cmpgrp == ""aws_trainium"", current_model_gw[cmrow=aws_trainium], current_model_gw[cmrow=cerebras])))))))",GW,對照：現行個股模型 v0.6.7 的 2026 GW
+cmp_ledger_gw,"cmpgrp,year,case","where(cmpgrp == ""total"", gw_total, where(cmpgrp == ""untracked"", site_it_mw[site=untracked_legacy] / 1000, where(cmpgrp == ""azure"", (site_it_mw[site=fw_atlanta_gb200] + site_it_mw[site=fw_atlanta_gb300] + site_it_mw[site=fw_wisconsin] + site_it_mw[site=goodyear] + site_it_mw[site=osmium]) / 1000, where(cmpgrp == ""oracle"", site_it_mw[site=abilene] / 1000, where(cmpgrp == ""coreweave"", (site_it_mw[site=cw_denton] + site_it_mw[site=cw_helios] + site_it_mw[site=cw_ellendale] + site_it_mw[site=cw_chester] + site_it_mw[site=cw_marble] + site_it_mw[site=cw_norway] + site_it_mw[site=cw_dalton] + site_it_mw[site=cw_muskogee]) / 1000, 0)))))",GW,對照：本帳 GW（Azure＝Fairwater 兩站＋Goodyear＋Osmium；Oracle＝Abilene；CoreWeave＝各站；AWS、Cerebras 缺資料記 0；未追蹤舊機隊單列）
+cmp_diff_gw,"cmpgrp,year,case",cmp_ledger_gw - cmp_model_gw,GW,對照：本帳 − 現行模型
+site_it_mw_pt,"site,asof,case","where(site == ""untracked_legacy"", untracked_it_mw, epoch_it_mw_pt * openai_share * site_split)",MW,同時點對照（C1）：各站點 OpenAI 的 IT 電力在某一時點的值＝Epoch 時點 MW × OpenAI 占比 ×（Atlanta 的晶片拆分）；未追蹤舊機隊沿用 2026 年不變的假設
+gw_pt,"chip,asof,case","sum_over(site_it_mw_pt * site_chip, site) / 1000",GW,同時點對照：各晶片在該時點的 GW（IT）
+gw_total_pt,"asof,case","sum_over(gw_pt, chip)",GW,同時點對照：該時點的機隊合計 GW（IT）
+revenue_list_basis_pt,"asof,year,case,ecase","sum_over(where(isnum(tok_gw_lvl), gw_pt * use_share[use=serve_paid] * (1 - h_peak_reserve) * a_load_ratio * tok_gw_lvl * price_blend / 1e6, 0), chip, level)",USD M/年,同時點對照：用該時點的機隊算的牌價口徑供給面營收（年化；其他輸入與主帳相同）
+ratio_claim_pt,"claim,asof,year,case,ecase","where(revenue_list_basis_pt > 0, rev_runrate / revenue_list_basis_pt, 0)",倍,同時點對照：年化營收說法 ÷ 該時點機隊的供給面（兩種說法 × 兩個時點都列）
+ratio_reported_to_list_sametime,"claim,year,case,ecase","where(sum_over(claim_asof * revenue_list_basis_pt, asof) > 0, rev_runrate / sum_over(claim_asof * revenue_list_basis_pt, asof), 0)",倍,同時點對照（C1）：年化營收說法 ÷ 同一時點機隊的供給面。兩邊基準：Axios（2026-09 DevDay 的時點年化值）對 2026-09-30 機隊；WSJ（2026-11 底的時點年化值）對 2026-11-30 機隊
+untracked_it_mw_fac,case,friar_gw_2025end * 1000 / pue_if_facility - tracked_end2025_mw,MW,C3 情境：若 1.9 GW 是設施口徑，以 PUE 換成 IT 後的未追蹤舊機隊
+rev_h100,"year,case,ecase","sum_over(where(isnum(revenue_chip_level), revenue_chip_level, 0) * where(chip == ""H100"", 1, 0), chip, level)",USD M/年,C3 情境：H100（本帳只有未追蹤舊機隊是 H100）的牌價口徑營收
+revenue_list_basis_fac,"year,case,ecase",revenue_list_basis - rev_h100 * (untracked_it_mw - untracked_it_mw_fac) / (gw[chip=H100] * 1000),USD M/年,C3 情境：1.9 GW 若是設施口徑（PUE 1.3）時的供給面營收；只有未追蹤舊機隊這一列變小
+fac_rev_change,"year,case,ecase","where(revenue_list_basis > 0, revenue_list_basis_fac / revenue_list_basis - 1, 0)",比例,C3 情境：供給面營收的變動比例
+list_rev_per_gw_fleet,"year,case,ecase","where(gw_total > 0, revenue_list_basis / gw_total, 0)",USD M/GW/年,診斷 (b)：供給面牌價口徑營收 ÷ 全機隊 GW（與年化營收說法每 GW、計畫算力費用每 GW 同分母）

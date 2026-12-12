@@ -1,0 +1,2 @@
+module,bridges,inputs,note_zh
+ledger,,ledger_fleet;tokenomics_engine;ledger_asof,每 GW 產出帳 v0.2：輸入表 ledger.csv＋機隊表 ledger_fleet.csv＋Tokenomics 引擎結果 tokenomics_engine.csv（不是活頁簿橋接，故不用 _bridge_ 檔名）；v0.3 加 ledger_asof.csv（時點機隊 MW、說法對應的時點、設施口徑情境的 PUE）
