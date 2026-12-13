@@ -65,7 +65,10 @@ def ov(key, lo, base, hi):
     if key in OVR:
         v = OVR[key]; return {"@lo": lo, "@hi": hi}.get(v, None) if v in ("@lo", "@hi") else float(v)
     return base
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 def inrow(key, item, unit, lo, base, hi, tag, src, inc="—", note="", yellow=False):
+    key, item, unit, lo, base, hi, tag, src = _tdb.own_row((key, item, unit, lo, base, hi, tag, src), __file__)
     r = IR["r"]; b = ov(key, lo, base, hi)
     if b is None: b = base
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
