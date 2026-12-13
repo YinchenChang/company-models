@@ -1,0 +1,81 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE({px_date},12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_out,331.322,百萬股,Verified,,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） 資產負債表附註（Class A 301.258＋Class B 30.064）,,流通股數（Class A＋B；2026-09-30）,,source
+rsu_unv,0.358162,百萬股,Verified,,,AppLovin 10-K FY2025（2026-02-19） Note 11 Equity awards,,未歸屬 RSU（2025-12-31；Q3 未揭露新值）,,source
+opt_n,1.256114,百萬股,Verified,,,AppLovin 10-K FY2025（2026-02-19） Note 11,,選擇權流通數（全數已可行使；2025-12-31）,,source
+opt_k,6.1,US$,Verified,,,AppLovin 10-K FY2025（2026-02-19） Note 11,,選擇權加權平均履約價,,source
+dil_inc,1,x,Assumed,0,,DCF 標準規格第 3 節（專案負責人 2026-11-09 J1 選 b）,,評價股數計入未歸屬 RSU（1＝是；0＝敏感度，原口徑）,,
+cash_0,3173.731,US$M,Verified,,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） 資產負債表,,現金及約當現金（2026-09-30）,,source
+debt_0,3550.0,US$M,Verified,,,"AppLovin 10-K FY2025（2026-02-19） Note 9 Debt（本金 3,550；帳面 2026-09-30 為 3,516.136）",,優先無擔保票據本金（2029／2031／2034／2054；循環信貸未動用）,,source
+fin_lease,0.0,US$M,Assumed,,,未找到：新聞稿未單列融資租賃負債（年度租賃本金支付約 18.7）,,融資租賃負債,,
+eq_inv,298.333,US$M,Verified,0.0,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） 資產負債表,,權益法投資（Tripledot 持有權益；帳面）,,source
+legal_oth,0.0,US$M,Assumed,,1000.0,AppLovin 10-Q（2026-09-30 止季度） Note 5：無須提列或揭露之重大損失；2026-09-16 起證券集體訴訟、衍生訴訟（loss 未估）,,類債：訴訟與和解（未入帳；無損失估計）,,source
+cons_tp,453.28,US$,Interested-party,,,StockAnalysis https://stockanalysis.com/stocks/app/forecast/（S&P Global 彙整；高 600、低 347）,,市場共識目標價（32 位；2026-11-10）,,
+beta_a,2.5,x,Interested-party,,,https://stockanalysis.com/stocks/app/statistics/,,原始 β：StockAnalysis（5Y；2026-11-07）,,
+beta_b,2.56,x,Interested-party,,,https://finance.yahoo.com/quote/APP/key-statistics/,,原始 β：Yahoo Finance「Beta (5Y Monthly)」（日期未載）,,
+blume,0.67,x,Derived,,,Blume（1971）；同 Meta／Alphabet,,Blume 調整係數,,
+beta,"=MEDIAN({blume}*{beta_a}+(1-{blume}),{blume}*{beta_b}+(1-{blume}))",x,Derived,2.005,2.0452,同 Meta v0.2.1 F4 做法,,β（Blume 調整後兩個來源的中位數）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格第 2 節預設 5%（敏感度 4–6%）,,股權風險溢酬,,
+int_q3,51.066,US$M,Verified,,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） Statements of Operations,,2026Q3 利息費用（單季）,,source
+kd,=4*{int_q3}/{debt_0},%,Derived,,,DCF 標準規格第 2 節：公司債有效利率,,稅前債務成本＝2026Q3 利息費用年化 ÷ 票據本金（有效利率）,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,DCF 標準規格第 4 節：WACC ±1pt,,WACC 加碼（敏感度用；基準 0）,,
+g_tv,0.03,%,Assumed,0.02,0.04,DCF 標準規格第 3 節預設 3%（敏感度 2–4%）,,永續成長率（FY2032 後）,,
+ronic_sp,0.0,%,Assumed,,0.05,DCF 標準規格第 3 節：RONIC＝WACC（價值中性）,,永續期 RONIC 相對 WACC 的差,,
+tv_alt,0,x,Assumed,,1,DCF 標準規格第 4 節：終值改用 FCFF×(1＋g) 的替代法,,終值方法（0＝NOPAT×(1−g÷RONIC)；1＝FCFF×(1＋g) 替代法）,,
+sbc_add,0,x,Assumed,,1,DCF 標準規格第 1 節：股票薪酬不加回（預設；加回只作敏感度）,,DCF 是否加回股票薪酬（0＝不加回，預設；1＝敏感度）,,
+mid_c,0.5,年,Derived,,,DCF 標準規格第 1 節,,期中慣例：年度現金流距年初,,
+tax,0.17,%,Assumed,0.131,0.21,"2026 年前三季有效稅率 16.4%（769.815 ÷ 4,680.868，Derived）、Q3 17.5%；FY2025 13.1%（低案）；美國法定稅率 21%（高案）",,有效稅率（預測期）,,
+r_cash,0.04,%,Assumed,0.03,0.05,判斷：略低於 10 年美債 4.99%,,現金收益率（利息收入）,,
+bb_pct,0.85,%,Assumed,0.6,1.0,"2026 年前三季買回 2,811 ÷ 自由現金流 3,569＝79%；Q3 買回 1.28bn ÷ 1.42bn＝90%（Derived）",,庫藏股買回占自由現金流比例,,
+px_g,0.1,%,Assumed,0.0,0.2,判斷：折現率 15% 下以較低漂移保守估計,,買回價格年漂移（自現價日起）,,
+sh_iss,0.5,百萬股,Assumed,0.0,1.5,2026 年前三季流通股 338.313→331.322（−6.991）、買回退休 7.329，推得淨發行約 +0.34（Derived）,,年度股票薪酬發行淨股數（扣淨股份交割代扣）,,
+dil_base,1.141,百萬股,Derived,,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） 加權稀釋股數 334.769 減基本 333.628,,加權稀釋增加股數（2026Q3；RSU、選擇權）,,source
+min_cash,1000.0,US$M,Assumed,,,判斷；基準情境不觸發,,最低現金（低於時補新債）,,
+q4_qoq,0.125,%,Assumed,0.08,0.19,"歷史 Q4 對 Q3：2024 年 +19.7%（Advertising 999.487 ÷ 835）、2025 年 +18.0%（1,657.944 ÷ 1,405.045）；Q4 指引 2,365–2,395 隱含 +8% 至 +10%（Interested-party）",,2026Q4 營收季增率（相對 Q3）,,
+ginst0,0.02,%,Assumed,-0.03,0.06,公司 KPI：FY2024 +50%、FY2025 +3%、2026 年前三季 −7%、Q3 +2%（Interested-party）,,安裝量年增（組織性，扣分流前）,,
+nrpi_base,0.03,%,Assumed,0.0,0.06,判斷：一般廣告通膨；無 AI 對照路徑用,,單次安裝淨收入年增（非 AI 的價格與組合）,,
+u_decay,0.78,x,Assumed,0.5,0.85,判斷：新模型世代的邊際收益遞減；公司說明改善「不會按季度節奏」（Interested-party）,,AI 提升（單次安裝淨收入）逐年衰減係數,,
+e_decay,0.8,x,Assumed,0.6,0.9,判斷：基期擴大後相對成長遞減,,新垂直（電商、連網電視）增量逐年衰減係數,,
+div_yrs,6,年,Assumed,,,判斷：線性爬升到期末值,,分流比例爬升年數（FY2027–FY2032）,,
+u0_A,0.12,%,Assumed,,,情境依據：新模型全面上線（公司說明目前部分上線）；公司長期複合成長約 30% 的口頭說法為上緣參照（Interested-party）,,情境 A：FY2027 AI 提升單次安裝淨收入,,
+u0_B,0.08,%,Assumed,,,基準：由本模型參數推得的 FY2027 營收年增與賣方 FY2027 共識（財報前）同量級對照見 Recon，不以共識校準,,情境 B：FY2027 AI 提升單次安裝淨收入,,
+u0_C,0.03,%,Assumed,,,情境依據：新模型進度如 Q2「慢於正常」的延續,,情境 C：FY2027 AI 提升單次安裝淨收入,,
+e0_A,0.14,%,Assumed,,,情境依據：消費廣告主支出年增三位數（Interested-party），自助平台全面開放,,情境 A：FY2027 新垂直增量（占前一年營收）,,
+e0_B,0.1,%,Assumed,,,基準；無電商營收絕對值（未找到），為承重 Assumed,,情境 B：FY2027 新垂直增量（占前一年營收）,,
+e0_C,0.04,%,Assumed,,,情境依據：消費廣告主放緩、增量維持小,,情境 C：FY2027 新垂直增量（占前一年營收）,,
+cdiv_A,0.01,%,Assumed,,,情境依據：分流有限；ChatGPT 廣告 2026-08 年化營收約 10 億美元、仍以零售與金融為主（Sensor Tower 經 PPC Land 轉述，Interested-party）,,情境 A：FY2032 累計分流（AI 聊天介面分走安裝量）,,
+cdiv_B,0.04,%,Assumed,,,基準：分流自 FY2027 起線性爬升；OpenAI 已接 AppsFlyer 做安裝歸因（二手報導）,,情境 B：FY2032 累計分流,,
+cdiv_C,0.1,%,Assumed,,,情境依據：聊天介面成為應用程式探索入口，吃掉行動遊戲安裝預算,,情境 C：FY2032 累計分流,,
+dc_26,={dc9m}/{rev9m},%,Derived,,,"10-Q Note 11：9M26 資料中心成本 537.843 ÷ 營收 5,950.950",,資料中心成本率（2026 年前三季；占營收）,,
+dcr_A,0.085,%,Assumed,,,情境依據：運算效率提升；Q3 為 8.9%（10-Q 衍生）,,情境 A：FY2029 起資料中心成本率,,
+dcr_B,0.09,%,Assumed,,,基準＝近四期水準（9M26 9.0%）持平,,情境 B：FY2029 起資料中心成本率,,
+dcr_C,0.11,%,Assumed,,,情境依據：模型世代更替使訓練運算占比上升（FY2023 13.6%、FY2024 12.2% 為歷史高點）,,情境 C：FY2029 起資料中心成本率,,
+llm_tasks27,200,百萬件,Assumed,20,2000,公司 10-Q 2026Q1 起載「AI 生成互動式廣告與影片素材」工具；任務數未揭露（未找到），判斷值,,LLM 生成互動式廣告素材任務數（FY2027；百萬件）,,
+llm_g,2.0,x,Assumed,1.5,3.0,判斷,,LLM 素材任務數年成長倍數,,
+tk_chat,={tk_fresh}+{tk_cached}+{tk_dec},token,Derived,,,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30） IF_TaskTokFresh＋IF_TaskTokCached＋IF_TaskTokDec（第一任務類）,,一般聊天每次嘗試總 token（新鮮輸入＋快取輸入＋decode）,,source
+tk_fresh,1500,token,Derived,,,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30）,,Tokenomics IF_TaskTokFresh（一般聊天）,,source
+tk_cached,1000,token,Derived,,,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30）,,Tokenomics IF_TaskTokCached（一般聊天）,,source
+tk_dec,500,token,Derived,,,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30）,,Tokenomics IF_TaskTokDec（一般聊天）,,source
+tk_mult,9.2,x,Assumed,2.066666666666667,36.8,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30） IF_TaskTokMult［1、2.067、9.2、36.8、498］,,素材生成任務相對一般聊天的 token 倍數（取 IF_TaskTokMult 欄 0.5 小時任務）,,source
+tk_px,1.568,US$/百萬 token,Analogy,0.784,8.0355555555555,software_ai/applovin/data/tokenomics_snapshot.json（Tokenomics v22.0，commit 79f6b30） IF_PriceRef_Sol；低＝IF_PriceRef_Terra、高＝IF_PriceRef_Astra,,軟體公司向模型商購買的市場價（IF_PriceRef_Sol；有效牌價 $/M token）,,source
+oc_r,=({cogs9m}-{dc9m})/{rev9m},%,Derived,0.018,0.028,"2026 年前三季（670.198 − 537.843）÷ 5,950.950",,其他營業成本率（營業成本扣資料中心；含無形資產攤銷、付款處理）,,
+sm_r,={sm_ttm}/{rev_ttm},%,Derived,0.028,0.045,"最近四季（2025Q4＋2026 年前三季）：（48.776＋192.948）÷（1,657.944＋5,950.950）（Derived）",,銷售與行銷費用率,,
+rd_r,={rd_ttm}/{rev_ttm},%,Derived,0.04,0.07,"最近四季：（82.220＋295.822）÷（1,657.944＋5,950.950）（Derived）",,研發費用率,,
+ga_r,={ga_ttm}/{rev_ttm},%,Derived,0.02,0.03,"最近四季：（68.176＋148.804）÷（1,657.944＋5,950.950）（Derived）",,一般管理費用率,,
+sbc_r,={sbc9m}/{rev9m},%,Derived,0.035,0.055,"2026 年前三季 253.417 ÷ 5,950.950（Adjusted EBITDA 調節表）",,股票薪酬率（含於各費用內；只影響非 GAAP 與現金流加回）,,
+da_fix,135.0,US$M,Assumed,110.0,160.0,2026 年前三季 100.418（年化約 134）；其中無形資產攤銷約 97（FY2025），為收購遺留，預測期持平,,折舊攤銷與註銷（年）,,
+capex_r,0.008,%,Assumed,0.004,0.015,"FY2025：(0.473＋28.318＋18.669) ÷ 5,480.717＝0.87%；2026 年前三季約 0.8%（Derived）",,資本支出率（不動產設備、無形資產購置、融資租賃本金；占營收）,,
+wc_k,0.12,x,Assumed,0.05,0.25,"2026Q3 淨營運資金（應收 2,388.8 − 應付 838.2 − 應計 661.2）＝890.4，占年化 Q4 營收約 10–12%（Derived）；FY2025 流入、2026 年前三季流出 584（現金流量表）",,營運資金增加 ÷ 營收增量（年度）,,
+wc_q,=(bs_ar-bs_ap-bs_accr)/rev_q3,x,Derived,,,AppLovin 2026Q3 財報新聞稿（8-K 附件 99.1，2026-11-04） 資產負債表與損益表,,2026Q4 營運資金增加 ÷ 季營收季增（Q3 淨營運資金 ÷ Q3 營收）,,source
+ps_ovr,0,x,Assumed,,,模型開關,,同業中位 P/S 覆寫（0＝不覆寫，用現價日同業中位）,,
+pe_pins,8.89,x,Interested-party,,,https://stockanalysis.com/stocks/pins/statistics/,,同業預估本益比：PINS（2026-11-06）,,
+pe_ttd,13.87,x,Interested-party,,,https://stockanalysis.com/stocks/ttd/statistics/,,同業預估本益比：TTD（2026-11-06）,,
+pe_rddt,15.68,x,Interested-party,,,https://stockanalysis.com/stocks/rddt/statistics/,,同業預估本益比：RDDT（2026-11-13）,,
+pe_u,27.06,x,Interested-party,,,https://stockanalysis.com/stocks/u/statistics/,,同業預估本益比：Unity（2026-10-26；早於其 Q3 財報後急漲）,,
+pe_meta,19.48,x,Interested-party,,,https://stockanalysis.com/stocks/meta/statistics/,,同業預估本益比：META（2026-11-13）,,
+pe_googl,21.45,x,Interested-party,,,https://stockanalysis.com/stocks/googl/statistics/,,同業預估本益比：GOOGL（2026-11-13）,,
+pe_app,19.87,x,Interested-party,,,https://stockanalysis.com/stocks/app/statistics/,,APP 自身預估本益比（2026-11-06，391.22 價位）,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝同業 P/S 法）,,
+tp_wA,0.25,%,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,

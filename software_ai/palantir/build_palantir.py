@@ -80,7 +80,10 @@ for col, w in zip("ABCDEFGHIJ", [46, 18, 14, 8, 36, 60, 16, 36, 12, 18]): Q.colu
 IN = SH["In"]
 INS = []      # (kind, ...)
 def sec(t): INS.append(("sec", t))
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 def inp(key, label, unit, lo, base, hi, tag, src, note="", inc="", fmt=None):
+    key, label, unit, lo, base, hi, tag, src = _tdb.own_row((key, label, unit, lo, base, hi, tag, src), __file__, has_src2=False)
     INS.append(("row", dict(key=key, label=label, unit=unit, lo=lo, base=base, hi=hi, tag=tag, src=src, note=note, inc=inc, fmt=fmt)))
 def qv(i): return V(i)
 pct = "0.0%"
