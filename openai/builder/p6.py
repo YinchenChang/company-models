@@ -337,7 +337,7 @@ def build_p6(wb, R, S, I, nm, snapq):
     rec("2025 站點估比值（低占比，GW 1.11）", "倍", 1.2541, "=E{y25_1}", J + "C19", NUM3)
     rec("2025 站點估比值（高占比，GW 1.06）", "倍", 1.3182, "=E{y25_2}", J + "C21", NUM3)
     X.line("對帳超出容許誤差（6B）的項數", "rc_bad", {"E": f'=COUNTIF(G{ev[0]}:G{ev[-1]},"差異")'},
-           note="逐項說明見報告：超出者是否來自 Tokenomics 快照差異（A 段／J7 用 TK v21.2，本模型用 v21.7）或證據值取整")
+           note="逐項說明見報告：超出者是否來自 Tokenomics 快照差異（A 段／J7 用 TK v21.2，本模型 v0.6.7 以前用 v21.7、v0.6.8 起用文字資料庫快照）或證據值取整")
     nm(wb, "PXQ_ReconBad", f"PxQ!$E${X.rows['rc_bad']}")
 
     # ═══ 七、Fairwater 條件（J7）與 2025 站點估對照（J6）═══

@@ -204,8 +204,8 @@ def test_pxq_not_fed_back():
                     assert "PxQ!" not in c.value and "PXQ_" not in c.value, f"{ws.title}!{c.coordinate}"
 
 
-def test_tk_link_single_snapshot_v21_7():
-    """v0.6.4：TK_Link 為單一 Tokenomics v21.7 快照（v0.6.2 起單一快照；v0.6.3 換版 v19.0→v21.4；v0.6.4 換版 v21.4→v21.7，88 名數值逐名不變）（88 名有值、待提供 2 名）；TK_PxQ 頁與 TKQ_ 名稱已退役；前 63 名列位與 v0.6.1 相同（名稱、列序不變）。"""
+def test_tk_link_single_snapshot_textdb():
+    """v0.6.8 起 TK_Link 讀 Tokenomics 文字資料庫名稱快照（B4＝textdb@<提交>）；v0.6.4：TK_Link 為單一 Tokenomics v21.7 快照（v0.6.2 起單一快照；v0.6.3 換版 v19.0→v21.4；v0.6.4 換版 v21.4→v21.7，88 名數值逐名不變）（88 名有值、待提供 2 名）；TK_PxQ 頁與 TKQ_ 名稱已退役；前 63 名列位與 v0.6.1 相同（名稱、列序不變）。"""
     import openpyxl
     root = Path(__file__).resolve().parents[2]
     old = openpyxl.load_workbook(root / "model" / "archive" / "20261022_OpenAI_v0.6.1.xlsx", data_only=True)["TK_Link"]
@@ -213,7 +213,7 @@ def test_tk_link_single_snapshot_v21_7():
     assert "TK_PxQ" not in new.sheetnames
     assert not any(n.startswith("TKQ_") for n in new.defined_names)
     cur = new["TK_Link"]
-    assert cur["B4"].value == "v21.7"
+    assert str(cur["B4"].value).startswith("textdb@"), cur["B4"].value
     n = 0
     for r in range(10, 200):
         if old.cell(r, 1).value is None:
@@ -418,3 +418,34 @@ def test_v067_actuals_values_and_inputs_unchanged():
                 assert abs(v - e) < 1e-3, (k, col, v, e)
     assert abs(rev[f"E{row['R27']}"].value - 34.2) < 0.005
 
+
+
+def test_tk_snapshot_baseline_equals_v22_6_xlsx():
+    """v0.6.8：read_snapshot(source="snapshot-baseline")（Tokenomics 名稱快照 v22.6 基線）與 source="xlsx"（Tokenomics checkout 的 v22.6 活頁簿）
+    讀出的 rows、hdr 逐字相同（數值相對誤差 1e-9）。需要 Tokenomics checkout（環境變數 TK_DIR，預設 /home/claude/tokenomics，且 model/CURRENT 為 v22.6）；找不到則略過。"""
+    import os
+    import sys
+    import pytest
+    tk = Path(os.environ.get("TK_DIR", "/home/claude/tokenomics"))
+    snap_dir = Path(os.environ.get("TK_SNAPSHOT_DIR", str(tk)))     # 快照檔所在 checkout（預設同 tk）；可指向只含已提交快照檔的目錄
+    if not (tk / "model" / "CURRENT").exists() or not (snap_dir / "data" / "results" / "names_snapshot_v22_6.json").exists():
+        pytest.skip("無 Tokenomics checkout")
+    if "v22.6" not in (tk / "model" / "CURRENT").read_text(encoding="utf-8"):
+        pytest.skip("Tokenomics checkout 的 model/CURRENT 不是 v22.6")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "builder"))
+    from tk_link import read_snapshot
+    b = read_snapshot(snap_dir, source="snapshot-baseline")
+    x = read_snapshot(tk, source="xlsx")
+    assert len(b["rows"]) == len(x["rows"]) == 88 and len(b["pending"]) == len(x["pending"])
+    rb = {r["name"]: r for r in b["rows"]}
+    for r in x["rows"]:
+        o = rb[r["name"]]
+        for k in ("label", "unit", "kind", "status"):
+            assert o[k] == r[k], (r["name"], k, o[k], r[k])
+        assert len(o["values"]) == len(r["values"]), r["name"]
+        for u, v in zip(o["values"], r["values"]):
+            if isinstance(u, (int, float)) and isinstance(v, (int, float)):
+                assert abs(u - v) <= 1e-9 * max(abs(u), abs(v), 1e-300), (r["name"], u, v)
+            else:
+                assert u == v, (r["name"], u, v)
+    assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]

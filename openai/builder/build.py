@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """產生 OpenAI 收支模型 Excel（v0.6-P1）。
 
-用法：python3 builder/build.py --tk-dir <Tokenomics repo（master model/CURRENT；v0.6.4＝v21.7）> --out model/<YYYYMMDD>_OpenAI_v0.6.5.xlsx [--base <前一版>] [--date 2026-10-29] [--tk-date 2026-10-08]
+用法：python3 builder/build.py --tk-dir <Tokenomics checkout（v0.6.8 起讀 data/results/names_snapshot.json；--tk-source xlsx 才讀 model/CURRENT）> [--tk-source snapshot|snapshot-baseline|xlsx] --out model/<YYYYMMDD>_OpenAI_v0.6.5.xlsx [--base <前一版>] [--date 2026-10-29] [--tk-date 2026-10-08]
   --base：前一版 xlsx；有給時依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
 輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。同目錄寫 restore_log.txt、leafmap.csv、build_summary.json。
 """
@@ -32,7 +32,7 @@ import p7  # noqa: E402
 import p8  # noqa: E402
 import p9  # noqa: E402
 
-VERSION = "v0.6.7"
+VERSION = "v0.6.8"
 KIND_LABEL = {"SRC": "SRC_OAI", "INP": "Inputs", "FORMULA": "公式（後續工作包）", "DUP": "重複併入", "SKIP": "不遷入", "TK": "不遷入；改取 TK_Link"}
 SRC_COLS = ["SRC_ID", "指標", "數值", "低", "高", "單位", "口徑", "適用對象", "日期", "出處（v0.5 原文）", "來源等級", "立場", "立場說明",
             "一手／二手", "狀態", "取代者", "v0.5 標記", "查核狀態（v0.5 chk）", "v0.5 路徑", "模型使用位置", "備註",
@@ -261,6 +261,9 @@ def sheet_derived(wb, R):
             nm(wb, name, f"Derived_V9!$C${n}")
     ws.column_dimensions["B"].width = 60
     ws.column_dimensions["G"].width = 70
+
+
+TK_VERSION_EXPECT = ["v21.7"]     # main() 依 --tk-source 設定：Checks「TK_Link 為單一快照」的期望版本字串
 
 
 def sheet_checks(wb, R, n_src, n_inp, n_pending, P2, P3, P4, P5, P6, P7=None, P8=None, P9=None):
@@ -575,12 +578,12 @@ def p6_checks(R, P6, S, rowof):
     return [
         ("P×Q：比值恆等式（比值 − 營收÷成本）平方和（主序列；應＝0）", "=SUMPRODUCT(PXQ_Identity,PXQ_Identity)", 0, "tol", "實際 m×L ÷ 所需 m×L ＝ 營收 ÷ 算力成本（Q 與牌價約掉）"),
         ("P×Q：FY2025 營收兩來源相等（SRC_OAI_002 − TK_SRC_DEM_007，$B）", f"={S('營收：FY2025')}-TK_SRC_DEM_007", 0, "tol", "13.07"),
-        ("v0.6.4：TK_Link 為單一快照，版本＝v21.7", "=TK_Version", "v21.7", "eq", "v0.6.2 起 TK_PxQ 併入 TK_Link；v0.6.3 換快照至 v21.4（master 693792f）；v0.6.4 換快照至 Tokenomics v21.7（master 8309fdb；本模型讀取的 88 名數值與 v21.4 逐名相同）"),
+        ("v0.6.8：TK_Link 為單一快照，版本＝建置時指定的 Tokenomics 來源版本", "=TK_Version", TK_VERSION_EXPECT[0], "eq", "v0.6.2 起 TK_PxQ 併入 TK_Link；v0.6.3 換快照至 v21.4（master 693792f）；v0.6.4 換快照至 Tokenomics v21.7（master 8309fdb）；v0.6.8 改讀 Tokenomics 文字資料庫名稱快照（names_snapshot.json；來源 master f21c80f＝v22.6 之後），88 名全部由快照供值"),
         ("v0.6.2：TK_Link 已取值名稱數（63 原名＋25 併入／新增）", '=COUNTIF(TK_Link!$F$10:$F$200,"OK")', 88, "eq", "原 63 名＋P×Q 取數名稱 22＋RNG_ 3；IF_HoldEcon、SRC_DEM_004／006–009 原已在 63 名內"),
         ("v0.6.2：TK_Link 檔案 SHA-256 已記錄（非空）", "=IF(LEN(TK_FileSHA256)=64,1,0)", 1, "eq", "Tokenomics 檔案 SHA-256（64 位十六進位）"),
         ("v0.6.2 對照：研發 GW 占（研發＋推論）比，本模型 2025", "=INDEX(CMP_RDGW,1)/(INDEX(CMP_RDGW,1)+INDEX(CMP_InfGW,1))", None, "info",
          "口徑對應 Tokenomics Q1（研發 GW ÷ 研發＋服務 GW）；本模型研發 GW 為殘差（2026 起）、2025 為訓練支出 ÷ 合約價"),
-        ("v0.6.2 對照：TK IF_AllocQ1（R1，支出路線；v11.0／v12.0 起口徑改變，原 v5.26＝0.636）", "=TK_IF_AllocQ1", None, "info", "v19.0＝0.184；現行快照（v21.7）見 TK_Link"),
+        ("v0.6.2 對照：TK IF_AllocQ1（R1，支出路線；v11.0／v12.0 起口徑改變，原 v5.26＝0.636）", "=TK_IF_AllocQ1", None, "info", "v19.0＝0.184；現行快照見 TK_Link"),
         ("v0.6.2 對照：TK IF_AllocQ1 區間下限（RNG_IF_AllocQ1_Lo）", "=TK_RNG_IF_AllocQ1_Lo", None, "info", "v13.0 起視為區間"),
         ("v0.6.2 對照：TK IF_AllocQ1 區間上限（RNG_IF_AllocQ1_Hi）", "=TK_RNG_IF_AllocQ1_Hi", None, "info", "v13.0 起視為區間"),
         ("v0.6.2：Tokenomics 區間時效旗標 RNG_StaleFlag＝『一致』", '=IF(TK_RNG_StaleFlag="一致",1,0)', 1, "eq", "使用 IF_AllocQ1 區間前須確認（Tokenomics 規定）；不一致時此列 ERR"),
@@ -622,7 +625,8 @@ def sheet_readme(wb, snap, date, summary, tkdate=None):
         ("SRC_OAI", f"{summary['src']} 列；v0.5『已取得的原始訊息』逐筆遷入（Interested-party／Verified）。"),
         ("TK_Link", f"單一快照（v0.6.2 起；TK_PxQ 併入，TKQ_ 前綴退役）：Tokenomics {snap['version']}（{snap['file']}），master 提交 {snap['sha'][:7]}，讀取日 {tkdate or date}；{summary['tk_ok']} 個名稱有值、{summary['tk_pending']} 個待 Tokenomics 提供。"),
         ("PxQ", "v0.6.4（v0.6.3 起）P×Q 與回本比值：實際 m×L ÷ 所需 m×L（＝營收 ÷ 算力成本）；11 欄＝2025 指數／線性 + 2026 三口徑（Q2 年化營收÷Q2 季平均 GW；FY2026 營收÷全年平均 GW；9 月底 run-rate÷年底 GW）× 低／基準／高；頂部主輸出（比值、倍數、持平門檻）、中間量、敏感度 4.1–4.7、外部支出對照、證據對帳（6B）、Fairwater 六情境（J7）、GW 路線 token 帳（具名範圍 PXQ_*）；v0.6.4 新增第 8.4 節 D2 推導式（Codex 份額 × ChatGPT token 量；候選因子，不進基準 token 帳）與第九節 Microsoft 10-Q 對照。"),
-        ("v0.6.7 變動", "登錄 2026 Q3 實績（營收 10、企業／消費各半）與 11 月底年化營收、11 月營收落後內部目標等報導（SRC_OAI 新增 12 列；Inputs 新增 1 列：12 月月增假設）；Revenue 新增第九節 R53–R61（FY2026 實績推估與模型對照；只對照、不回饋基準）；Checks 新增 2 列。既有計算頁數值與 v0.6.6 逐格相同；TK_Link 仍為 Tokenomics v21.7 快照。"),
+        ("v0.6.8 變動", f"TK_Link 來源由 Tokenomics v21.7 活頁簿（master 8309fdb）改為文字資料庫名稱快照（{snap['file']}，Tokenomics 提交 {snap['sha'][:7]}；版本字串 {snap['version']}）。只換 TK_Link 的值與其連動的公式結果；SRC_OAI、Inputs、公式邏輯不變。逐名變動與輸出變動見 docs/reports/20261213_v0.6.8.md。"),
+        ("v0.6.7 變動", "登錄 2026 Q3 實績（營收 10、企業／消費各半）與 11 月底年化營收、11 月營收落後內部目標等報導（SRC_OAI 新增 12 列；Inputs 新增 1 列：12 月月增假設）；Revenue 新增第九節 R53–R61（FY2026 實績推估與模型對照；只對照、不回饋基準）；Checks 新增 2 列。既有計算頁數值與 v0.6.6 逐格相同；TK_Link 當時為 Tokenomics v21.7 快照。"),
         ("v0.6.6 變動", "Wattonomics 改讀 v0.3.5（Coord 頁隨 wattonomics/data/CURRENT_SNAPSHOT）：Coord B 節營業現金流對照改為本模型 Funding F06 vs Wattonomics gocf_oai（v0.3.5 起不再加回自有資本支出），差 0；追溯列 Gap 列位更新。其餘工作表數值與 v0.6.5 逐格相同。"),
         ("v0.6.5 變動", "三層協調：新頁 Coord（讀取層級〔同源，不判定〕；C0 公司揭露 vs 層級隱含值；層級之間〔參考〕），新頁 PL（標準損益表：FY2024–2025 外流財報、FY2026–2030 基準情境；未揭露／未建模者留空標示）；兩頁只列示、不被計算頁引用；Checks 新增 4 列。其餘工作表數值與 v0.6.4 逐格相同。"),
         ("v0.6.4 變動", "W1 口徑一 Q2 季平均 GW 2.34→2.26（2.17–2.35；Tokenomics B 段 Fairwater 占比 f＝0.4／0.65／0.9）；W2 PxQ 第 8.4 節 D2 推導式；W3 INP_303 註記；W4 SRC_OAI_141–143 移入 Inputs（公式）；W5 TK_Link 快照 v21.4→v21.7；W6 Microsoft FY27 Q1 10-Q 對照。"),
@@ -649,6 +653,8 @@ def sheet_readme(wb, snap, date, summary, tkdate=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
+    ap.add_argument("--tk-source", choices=("snapshot", "snapshot-baseline", "xlsx"), default="snapshot",
+                    help="TK_Link 來源：snapshot＝Tokenomics 文字資料庫名稱快照（現行；預設）；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法（讀 model/CURRENT 活頁簿）")
     ap.add_argument("--tk-date", default=None, help="TK_Link 的讀取日期（預設同 --date）")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--base", type=Path)
@@ -659,7 +665,8 @@ def main():
     miss = coverage_report(R)
     if miss:
         sys.exit(f"v0.5 葉節點未分類：{miss[:10]}")
-    snap = read_snapshot(a.tk_dir)
+    snap = read_snapshot(a.tk_dir, source=a.tk_source)
+    TK_VERSION_EXPECT[0] = snap["version"]
     outdir = Path("build_out")            # 紀錄檔（restore_log、leafmap、build_summary）不放進 model/
     outdir.mkdir(parents=True, exist_ok=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -693,7 +700,7 @@ def main():
     P4 = p4.build_p4(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), lambda iid: inp_row(R, iid), P2, P3, snap)
     P5 = p5.build_p5(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), lambda iid: inp_row(R, iid), P2, P3, P4)
     P6 = p6.build_p6(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), nm, snap)
-    P7 = p7.build_p7(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), nm, snap, a.tk_dir)
+    P7 = p7.build_p7(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), nm, snap, a.tk_dir, a.tk_source)
     P8 = p8.build_p8(wb, lambda m: sid(R, m), nm)
     P9 = p9.build_p9(wb, R, lambda m: sid(R, m), lambda n, i=None: inp_id(R, n, i), lambda iid: inp_row(R, iid), lambda m: src_row(R, m), P2, P3, nm)
     sheet_checks(wb, R, len(R.src_rows), len(R.inp_rows), summary["tk_pending"], P2, P3, P4, P5, P6, P7, P8, P9)

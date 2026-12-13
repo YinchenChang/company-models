@@ -79,6 +79,7 @@ def read_snapshot(tk_dir: Path, source: str = "snapshot"):
         from snapshot_workbook import open_snapshot
         wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
         path, current = wb.path, wb.path.name
+        sha = (wb.source.get("commit") or sha)        # 快照記錄的 Tokenomics master 提交（不是 checkout 目前所在分支的 HEAD）
         version = ("v22.6（文字資料庫基線）" if source == "snapshot-baseline"
                    else f"textdb@{(wb.source.get('commit') or sha)[:7]}")
     else:

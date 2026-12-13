@@ -2,6 +2,11 @@
 
 每次同步記錄：Excel 版本、工作包、commit 與變動摘要。
 
+## 20261213_OpenAI_v0.6.8.xlsx — v0.6.8（Tokenomics 來源改讀文字資料庫名稱快照；v21.7 → v22.6 → 現行；停損：CHK_Errors＝3 待判斷）
+
+- TK_Link 88 名改由 `names_snapshot.json` 供值（`--tk-source snapshot`，預設；`snapshot-baseline`＝v22.6 基線、`xlsx`＝舊做法）。公式邏輯、SRC_OAI、Inputs 不變。
+- 變動只在 TK 連動格：P×Q 頁（Q、有效牌價、m×L）、Cost 對照列、Coord、Checks；C166／C167／C178 轉 ERR（v22.6 起；CHK_Errors＝3），HTML 未重產。詳見 `docs/reports/20261213_v0.6.8.md`。
+
 ## 20261212_OpenAI_v0.6.7.xlsx — v0.6.7（2026 Q3 實績與 11 月落後內部目標；只登錄與對照，基準不改；TK 快照仍 v21.7）
 
 - 新增 SRC_OAI_149–160（12 列，全部立場「利害關係方」；等級 2，廣告列為 3）與 INP_321（12 月月營收月增率假設 0.03／0–0.06，Assumed）。Revenue 新增第九節 R53–R61（builder/p9.py；FY2026 實績推估 34.90〔34.43–35.33〕；模型 R27 減推估 −0.70；管理層目標減推估 +1.10；企業端占比差 +0.13；FY2027 ÷ 11 月底年化營收 1.096）；只列示，不被計算頁引用（具名範圍 REV_Act_ 九個）。R41 標籤加註「v0.6.7 起以 R57 為準」。Checks 新增 C185、C186（C186 為 WARN 型：超過 5% 才標 WARN，不計入 CHK_Errors）。

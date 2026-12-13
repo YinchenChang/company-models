@@ -33,21 +33,30 @@ class _Name:
 
 
 class _Cell:
-    def __init__(self, value):
+    def __init__(self, value, row=None, column=None):
         self.value = value
+        self.coordinate = f"{get_column_letter(column)}{row}" if row else None
 
 
 class _Sheet:
-    def __init__(self, title, cells):
+    def __init__(self, title, cells, max_row=None, max_column=None, table=False):
         self.title = title
         self._cells = cells
+        self._table = table
+        self.max_row = max_row or max((r for r, _ in cells), default=0)
+        self.max_column = max_column or max((c for _, c in cells), default=0)
+        self._rows = {r for r, c in cells if c > 2}
 
     def cell(self, row, column):
         key = (row, column)
+        if key not in self._cells and self._table and 1 <= row <= self.max_row and 1 <= column <= self.max_column:
+            # 讀表頁（快照 tables 節）：快照收錄了 A、B 欄全部、表頭列與標籤列的全部格；其餘格在活頁簿中也是空白或不讀
+            if column <= 2 or row in self._rows:
+                return _Cell(None, row, column)
         if key not in self._cells:
             raise MissingCell(f"Tokenomics 快照沒有 {self.title}!{get_column_letter(column)}{row}"
                               "（不是具名名稱的格，也不是同列標籤欄）")
-        return _Cell(self._cells[key])
+        return _Cell(self._cells[key], row, column)
 
     def __getitem__(self, addr):
         m = re.fullmatch(r"([A-Z]+)(\d+)", addr)
@@ -87,7 +96,17 @@ class SnapshotWorkbook:
             if isinstance(rng, dict) and rng.get("cells"):
                 for k, a in rng["cells"].items():
                     put(a, rng[k])
-        self._sheets = {k: _Sheet(k, v) for k, v in sheets.items()}
+        tables = snap.get("tables") or {}
+        for sh, t in tables.items():
+            cells = sheets.setdefault(sh, {})
+            for a, v in t["cells"].items():
+                m = re.fullmatch(r"([A-Z]+)(\d+)", a)
+                cells[(int(m.group(2)), column_index_from_string(m.group(1)))] = v
+            for n, ref in (t.get("definedNames") or {}).items():
+                self.defined_names[n] = _Name(ref)
+        self._sheets = {k: _Sheet(k, v, *((tables[k]["max_row"], tables[k]["max_column"], True) if k in tables else ()))
+                        for k, v in sheets.items()}
+        self.sheetnames = list(self._sheets)
 
     def __getitem__(self, sheet):
         if sheet not in self._sheets:

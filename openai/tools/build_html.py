@@ -469,7 +469,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     S = []
     # ── 標頭 ──
     S.append(f"""<header><h1>OpenAI 收支模型 v{ver}｜一頁摘要</h1>
-<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.6.7 要點：登錄第三季實績與十一月營收落後公司內部目標的報導；全年總額與實績推得值相近，基準不改；企業與消費的組成和公司揭露不一致，待第四季實績後檢討。</b></div></header>""")
+<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.6.8 要點：Tokenomics 來源改讀其文字資料庫名稱快照（v21.7 → v22.6 → 文字資料庫現行值）；公司財務輸入與公式邏輯不變，只有取自 Tokenomics 的數值及其連動結果改變（主要在 P×Q 頁與 Cost 頁的對照列）。</b></div></header>""")
 
     # ── ① 命題與結論 ──
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論</h2>

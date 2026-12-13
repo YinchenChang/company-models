@@ -7,6 +7,10 @@ OpenAI 收支模型（v0.6，建置中）。2026-10-07 由 `YinchenChang/openai-
 - 本地建置：`pip install -r requirements-dev.txt`；`python3 builder/build.py --tk-dir <Tokenomics> --out model/<檔名>.xlsx --base model/<現行>.xlsx`；測試 `python3 -m pytest tests/parity`。
 - 需要 LibreOffice Calc（Ubuntu：`apt-get install -y --no-install-recommends libreoffice-calc-nogui`）。
 
+## v0.6.8：Tokenomics 來源改讀文字資料庫名稱快照
+
+**依據：** 工作單 `docs/workorders/20261213_openai_v0.6.8_TK切換文字資料庫.md`。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout> --tk-source snapshot --out model/20261213_OpenAI_v0.6.8.xlsx --base model/archive/20261212_OpenAI_v0.6.7.xlsx --date 2026-12-13`。TK_Link 值改取自 `data/results/names_snapshot.json`；公式邏輯與公司財務輸入不變。目前 Checks C166／C167／C178 為 ERR（待判斷），詳見 `docs/reports/20261213_v0.6.8.md`。
+
 ## v0.6.7：2026 Q3 實績與 11 月落後內部目標（只登錄與對照，基準不改）
 
 **依據：** 工作單 `docs/workorders/20261212_openai_v0.6.7_Q3實績與Q4落後內部目標.md`（WSJ 2026-12-11 報導與財務長 2026-11-10 受訪）。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout@8309fdb> --out model/20261212_OpenAI_v0.6.7.xlsx --base model/archive/20261115_OpenAI_v0.6.6.xlsx --date 2026-12-12 --tk-date 2026-10-29`（TK_Link 仍為 Tokenomics v21.7 快照，逐格不變）。
