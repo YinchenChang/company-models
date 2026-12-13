@@ -302,7 +302,8 @@ for s in SC:
         AR[(s, key)] = ar; ar += 1
     A.cell(ar, 1, "Kioxia＋SanDisk（合資群）份額"); A.cell(ar, 2, "%")
     for y in range(2025, 2031):
-        A[f"{YC[y]}{ar}"] = f"={YC[y]}{AR[(s, 'ya_kx')]}+{YC[y]}{AR[(s, 'ya_sd')]}"; A[f"{YC[y]}{ar}"].number_format = "0.0%"
+        # 2026-12-13：加上工作表名。不加時，CY2028 欄的「G25」會被讀成輸入名稱 g25（2025 位元年增）而不是儲存格。
+        A[f"{YC[y]}{ar}"] = f"=Ann!{YC[y]}{AR[(s, 'ya_kx')]}+Ann!{YC[y]}{AR[(s, 'ya_sd')]}"; A[f"{YC[y]}{ar}"].number_format = "0.0%"
     AR[(s, "jv")] = ar; ar += 1
     A.cell(ar, 1, "Kioxia 營收（年）"); A.cell(ar, 2, "$B")
     A.cell(ar + 1, 1, "SanDisk 營收（年）"); A.cell(ar + 1, 2, "$B")
