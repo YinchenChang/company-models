@@ -170,14 +170,15 @@ def test_narrative_claims(engine, loc):
     assert all(g < 0 for g in gap), "『2025–2030 每一年都還沒覆蓋全成本』不成立"
     assert gap[5] < gap[4] and all(g < 0 for g in gap[3:]), "『2028 年後不再收斂』不成立"
     cum = engine.get_name("FND_ExtNeedCum")
-    assert cum[5] > 0 and min(engine.get_name("FND_CashEnd")[1:]) > 0, "『只為補足最低現金、不是現金歸零』不成立"
+    # v0.1.9（TK 改讀文字資料庫）：基準不再出現外部資金需求（v0.1.8 為 2030 年 7.5 億）；原斷言 cum[5] > 0 有意識改為 == 0，現金仍須為正
+    assert cum[5] == 0 and all(c == 0 for c in cum[1:]) and min(engine.get_name("FND_CashEnd")[1:]) > 0, "『基準 2026–2030 不需外部資金、現金為正』不成立"
     assert engine.get_name("CHK_Errors") == 0
     g30 = lambda sc: _scenario_values(engine, loc, sc, [("COST_PropGap_VR", 2030)])[("COST_PropGap_VR", 2030)]  # noqa: E731
     c30 = lambda sc: _scenario_values(engine, loc, sc, [("FND_ExtNeedCum", 2030)])[("FND_ExtNeedCum", 2030)]  # noqa: E731
     for sc in ("flip_rdfee", "flip_util"):
         assert abs(g30(sc)) < 1, f"{sc}：2030 差額不≈0"
-    for sc in ("flip_rdfee_ext", "flip_inffee_ext", "flip_mgm_ext"):
-        assert abs(c30(sc)) < 1, f"{sc}：2030 累計外部資金需求不≈0"
+    # v0.1.9：基準累計外部資金需求已為 0，三個命題 2 翻轉情境（flip_*_ext）移除；改驗：基準本身 2030 累計外部資金需求 0
+    assert abs(c30("base")) < 1e-9, "基準 2030 累計外部資金需求不為 0"
     assert abs(g30("px_m25") - gap[5]) < 1e-6, "『每 GW 價格降 25% 時 2030 差額與基準相同（租價下限）』不成立"
     assert g30("task_hi") < 0, "『2H26 任務數成長取高仍不轉正』不成立"
     assert abs(g30("eta_old") - gap[5]) < 1e-6, "『η 新舊兩法的命題結果相同』不成立"

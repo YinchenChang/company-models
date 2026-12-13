@@ -2,7 +2,7 @@
 """產生智譜個股模型 Excel（v0.1：README、SRC_ZP、TK_Link、OAI_Link、Inputs、Demand、Revenue、Compute、Cost、Funding、Reverse、Checks）。
 
 用法（在 zhipu/ 內）：
-  python3 builder/build.py --tk-dir <Tokenomics checkout> --oai-xlsx <OpenAI CURRENT xlsx> --out model/20261008_Zhipu_v0.1.xlsx \
+  python3 builder/build.py --tk-dir <Tokenomics checkout（v0.1.9 起讀 data/results/names_snapshot.json；--tk-source xlsx 才讀 model/CURRENT）> [--tk-source snapshot|snapshot-baseline|xlsx] --oai-xlsx <OpenAI CURRENT xlsx> --out model/20261008_Zhipu_v0.1.xlsx \
       [--base <前一版>] [--date 2026-10-08] [--oai-ref main@<提交>]
   --base：前一版 xlsx；依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
 輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫在 build_out/（restore_log.txt、build_summary.json）。
@@ -39,8 +39,8 @@ import z4  # noqa: E402
 import z5  # noqa: E402
 import z6  # noqa: E402
 
-VERSION = "v0.1.8"
-VERSION_DATE = "2026-11-21"   # v0.1.8：只換價（工作單 px1120）；v0.1.7：只換價（工作單 px1113）；v0.1.6：估值頁； v0.1.4：只換現價；v0.1.3：README A1 顯示版本日期（--date 仍為 Tokenomics／OpenAI 快照讀取日）
+VERSION = "v0.1.9"
+VERSION_DATE = "2026-12-13"   # v0.1.9：TK 改讀文字資料庫名稱快照；v0.1.8：只換價（工作單 px1120）；v0.1.7：只換價（工作單 px1113）；v0.1.6：估值頁； v0.1.4：只換現價；v0.1.3：README A1 顯示版本日期（--date 仍為 Tokenomics／OpenAI 快照讀取日）
 SRC_YAML = ROOT / "data" / "zhipu_src.yaml"
 INP_YAML = ROOT / "data" / "zhipu_inputs.yaml"
 REGISTRY_PATH = HERE / "id_registry.json"
@@ -126,7 +126,7 @@ def sheet_readme(wb, D, snap, oai, date, summary):
                      "API 牌價：人民幣元／百萬 token；token：兆（T）；Coding Plan 訂閱者：萬人；智譜清言用戶：百萬人。OAI_Link 為美元（$B），不換算、不參與計算。"),
         ("Excel 為唯一計算引擎", "藍字＝輸入（Excel 擁有）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構，重建時保留 Excel 內已改過的藍字（隱藏頁 _Defaults）。公式不含常數（E6）：單位換算、天數、月數為 Inputs 的定義常數。"),
         ("SRC_ZP", f"{summary['src']} 列（SRC_ZP_001–{summary['src']:03d}，Z1 發出、穩定不改號）；有數值者具名 SRC_ZP_nnn，有低／高者另具名 _Lo／_Hi。來源四欄為 CC 初評（builder/source_rules.py）。"),
-        ("TK_Link", f"Tokenomics {snap['version']}（{snap['file']}），master 提交 {snap['sha'][:7]}，讀取日 {date}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 的 63 名＋智譜 Z3b 的逐 token 類型單位成本 9 名＋Z5b 的 IF_OpexGW、IF_DeprLifeIT＋v0.1.1 的 RNG_ 區間與時效旗標 3 名）＋{summary['tk_table']} 列以列標籤讀表（狀態『{TABLE_NOTE}』，只供對照）。"),
+        ("TK_Link", f"Tokenomics {snap['version']}（{snap['file']}），Tokenomics 提交 {snap['sha'][:7]}，讀取日 {date}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 的 63 名＋智譜 Z3b 的逐 token 類型單位成本 9 名＋Z5b 的 IF_OpexGW、IF_DeprLifeIT＋v0.1.1 的 RNG_ 區間與時效旗標 3 名）＋{summary['tk_table']} 列以列標籤讀表（狀態『{TABLE_NOTE}』，只供對照）。"),
         ("OAI_Link", f"OpenAI Excel（{oai['file']}，{oai['ref']}；SHA-256 {oai['sha'][:16]}…）的命題輸出逐年值（美元）；只被 Checks 與 HTML 引用（規格 D26）。"),
         ("Inputs", f"{summary['inp']} 列（INP_001 起，依 data/zhipu_inputs.yaml 的鍵發號）；每列附標記、依據、區間理由；Analogy／Assumed 一律給區間。"),
         ("Demand", "需求：①API 按量計費 token（2025、1H26＝營收 ÷ 有效單價倒推；2H26 起任務數 × 每任務 token × 價格反應）②GLM Coding Plan 訂閱者（方案別）× 每訂閱者 token ③智譜清言（免費）用戶 × 任務 × 每任務 token；"
@@ -145,6 +145,7 @@ def sheet_readme(wb, D, snap, oai, date, summary):
         ("Checks", "C01 起；CHK_Errors 必須為 0。WARN（ARR、η 合理範圍、國產晶片 GW 對照）與 INFO 不計入。"),
         ("標記", "Verified／Interested-party／Analogy／Assumed／Derived／Decision（Analogy、Assumed 一律附區間）。"),
         ("分層", "公司財務原始數據→SRC_ZP；AI 技術與算力→TK_Link（取自 Tokenomics）；假設→Inputs；OpenAI 對照→OAI_Link（不進計算）。"),
+        ("v0.1.9 變動", f"TK_Link 來源由 Tokenomics v19.0 活頁簿（master 1916a06）改為文字資料庫名稱快照（{snap['file']}，Tokenomics 提交 {snap['sha'][:7]}；版本字串 {snap['version']}）。只換 TK_Link 的值與其連動的公式結果；SRC_ZP、Inputs、公式邏輯不變；Val 情境 A／C 與敏感度快照以新值重跑。逐名變動與輸出變動見 docs/reports/20261213_v0.1.9.md。"),
         ("v0.1.8 變動", "現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線，markets/invest_map/data/closes_20261109_20261120.csv）：智譜 SRC_ZP_1055 HK$408.4（2026-11-13）→ 334.0，同業 MiniMax SRC_ZP_1056 152.4 → 102.4；"
                          "同業 EV／NTM 營收 4.79 → 2.38 倍；Comparable 目標價 183.85 → 141.61；DCF 目標價 114.99 不變；加權目標價 HK$149.42 → 128.30，上檔空間 −63.4% → −61.6%；評等與投資建議皆強力放空不變；收支關卡不變（不通過）。"
                          "Funding 的現價 ÷ 換股價、Reverse 市值與市場隱含營收、WACC 的市值權重隨現價自動重算；Reverse 的同業倍數（MiniMax 2026-10-07 盤中市值）與營運假設不變；目標時點 1.35 年與 NTM 權重 0.153425 仍沿用 11-05 計算（工作單只換價格）。"),
@@ -217,10 +218,10 @@ def sheet_inputs(wb, D, final):
 def sheet_tk(wb, snap, date):
     ws = wb.create_sheet("TK_Link")
     title(ws, "TK_Link — Tokenomics 快照（第 0 層連結；不用 Excel 外部連結）",
-          "具名區（OpenAI v0.6 的 63 名：IF_／SRC_DEM_／L1_；Z3b 加 IF_CostPre／Cache／Dec_* 9 名）：值（藍字）由 builder 從 Tokenomics master 的 model/CURRENT 讀出寫入。本模型公式只引用 TK_ 名稱或本頁儲存格。",
+          "具名區（OpenAI v0.6 的 63 名：IF_／SRC_DEM_／L1_；Z3b 加 IF_CostPre／Cache／Dec_* 9 名）：值（藍字）由 builder 依 --tk-source 讀出寫入（v0.1.9 起預設讀 Tokenomics 名稱快照 data/results/names_snapshot.json；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法，讀 model/CURRENT 活頁簿；實際來源見下方 B3、B4）。本模型公式只引用 TK_ 名稱或本頁儲存格。",
           f"狀態『{TABLE_NOTE}』：Tokenomics 無具名範圍、以列標籤讀表（Cap_In F 表的 GLM 列、Price_Frontier 的 GLM 列與中國合格前緣）；只供 Revenue 對照列與 Checks，不作驅動（工作單 Z2 第 2 步）。")
     meta = [("Tokenomics 檔案", snap["file"], "TK_File"), ("Tokenomics 版本", snap["version"], "TK_Version"),
-            ("Tokenomics 提交 SHA（master）", snap["sha"], "TK_Commit"), ("讀取日期", date, "TK_ReadDate")]
+            ("Tokenomics 提交 SHA（checkout HEAD）", snap["sha"], "TK_Commit"), ("讀取日期", date, "TK_ReadDate")]
     for i, (lab, v, name) in enumerate(meta):
         put(ws, f"A{3 + i}", lab, F_BOLD)
         put(ws, f"B{3 + i}", v, F_CALC)
@@ -378,6 +379,8 @@ def oai_refs(wb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
+    ap.add_argument("--tk-source", choices=("snapshot", "snapshot-baseline", "xlsx"), default="snapshot",
+                    help="TK_Link 來源：snapshot＝Tokenomics 文字資料庫名稱快照（現行；預設）；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法（讀 model/CURRENT 活頁簿）")
     ap.add_argument("--oai-xlsx", required=True, type=Path)
     ap.add_argument("--oai-ref", default="main@f645e19")
     ap.add_argument("--tk-sha", default="", help="覆寫 TK_Link 記錄的 Tokenomics 提交（tk-dir 非 git checkout、僅放舊版快照檔時使用）")
@@ -387,7 +390,7 @@ def main():
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（僅供除錯；需在報告註明）")
     a = ap.parse_args()
     D = Data()
-    snap = read_snapshot(a.tk_dir, a.tk_sha)
+    snap = read_snapshot(a.tk_dir, a.tk_sha, a.tk_source)
     oai = read_oai(a.oai_xlsx, a.oai_ref)
     outdir = ROOT / "build_out"
     outdir.mkdir(parents=True, exist_ok=True)

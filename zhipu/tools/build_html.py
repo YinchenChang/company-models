@@ -519,9 +519,20 @@ def render(V: Values, model: Path, ver: str, stamp: str, cfg: dict) -> str:
 <div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜OpenAI v0.6.2 對照（OAI_Link）｜單位 RMB 億（人民幣億元）、與 OpenAI 並排時 $B，曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動</div></header>""")
 
     # ── ① 命題與結論 ──
+    ext0 = V.get("FND_ExtNeedCum", Y)
+    if ext0 > 0:
+        ext_lead = f'模型基準 2030 前累計外部資金需求只有 {n("FND_ExtNeedCum", Y, "f1")} 億（{n("FND_FirstGapYear", None, "yrt")} 年補足最低現金），'
+        ext_must = ""
+        ext_flip_li = '<li><b>命題 2（2030 前不需外部資金）</b>：本版基準 2030 累計外部資金需求大於 0；翻轉值見敏感度 JSON（docs/reports/20261213_v0.1.9_敏感度.json）。</li>'
+        ext_s6 = f'模型基準只在 2030 年為補足最低現金需要 {n("FND_ExtNeedCum", Y, "f1")} 億（年底現金 {n("FND_CashEnd", Y, "f0")}，不是現金歸零）'
+    else:   # v0.1.9：TK 換版後基準不再出現外部資金需求（資金需求隨 TK 版本消失，見 README v0.1.9 與報告）
+        ext_lead = f'模型基準 2026–2030 累計外部資金需求為 {n("FND_ExtNeedCum", Y, "f1")} 億（首次缺口年：{n("FND_FirstGapYear", None, "yrt")}；2030 年底現金 {n("FND_CashEnd", Y, "f0")} 億，高於最低現金；v0.1.8 為 2030 年需 7.5 億，隨 Tokenomics 換版〔每 GW 成本下降〕消失），'
+        ext_must = "（本版已成立）"
+        ext_flip_li = '<li><b>命題 2（2030 前不需外部資金）</b>：本版基準已成立（累計 0），沒有翻轉點可列；v0.1.8 基準下的三個翻轉值（研發項下算力費占比 ≤ 0.71、營業成本計算服務費占 API 銷售成本 ≤ 0.96、供應商最低毛利 ≤ −0.9%）隨 Tokenomics 換版失去意義。</li>'
+        ext_s6 = f'模型基準 2026–2030 累計外部資金需求 {n("FND_ExtNeedCum", Y, "f1")} 億（2030 年底現金 {n("FND_CashEnd", Y, "f0")}，高於最低現金；v0.1.8 基準為 2030 年需 7.5 億，隨 Tokenomics 換版消失）'
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論（兩種讀法）</h2>
 <p class="note">命題：智譜（02513.HK）每 VR 等值 GW 的年營收，能否覆蓋每 GW 年全成本？若不能，缺口要多少外部資金、由誰補？</p>
-<p class="lead">不能，而且 2028 年後不再收斂。依招股章程更正算力費口徑（r2 P1）並設每 GW 算力租價下限（供應商不長期賠本出租）後，基準 2030 年每 VR 等值 GW 差額 {n("COST_PropGap_VR", Y, "f0")} RMB 億（{n("COST_PropGap_VR_USD", Y, "f1")} $B），覆蓋率 {n("COST_Coverage", Y, "pct0")}；2028–2030 差額 {n("COST_PropGap_VR", 2028, "f0")}／{n("COST_PropGap_VR", 2029, "f0")}／{n("COST_PropGap_VR", 2030, "f0")}。資金面，模型基準 2030 前累計外部資金需求只有 {n("FND_ExtNeedCum", Y, "f1")} 億（{n("FND_FirstGapYear", None, "yrt")} 年補足最低現金），但這個結論可信度低（見下）。</p>
+<p class="lead">不能，而且 2028 年後不再收斂。依招股章程更正算力費口徑（r2 P1）並設每 GW 算力租價下限（供應商不長期賠本出租）後，基準 2030 年每 VR 等值 GW 差額 {n("COST_PropGap_VR", Y, "f0")} RMB 億（{n("COST_PropGap_VR_USD", Y, "f1")} $B），覆蓋率 {n("COST_Coverage", Y, "pct0")}；2028–2030 差額 {n("COST_PropGap_VR", 2028, "f0")}／{n("COST_PropGap_VR", 2029, "f0")}／{n("COST_PropGap_VR", 2030, "f0")}。資金面，{ext_lead}但這個結論可信度低（見下）。</p>
 <div class="kpis">
 <div class="kpi"><div class="k">讀法一：2030 每 VR 等值 GW 差額（命題定義）</div><div class="v neg">{n("COST_PropGap_VR", Y, "f0")}</div><div class="s">RMB 億/GW/年；＝{n("COST_PropGap_VR_USD", Y, "f1")} $B</div></div>
 <div class="kpi"><div class="k">讀法二：2030 每實體 GW 差額</div><div class="v neg">{n("COST_PropGap_Phys_USD", Y, "f2")}</div><div class="s">$B/GW/年；＝{n("COST_PropGap_Phys", Y, "f1")} RMB 億；2025 為 {n("COST_PropGap_Phys_USD", 2025, "f1")}</div></div>
@@ -530,12 +541,12 @@ def render(V: Values, model: Path, ver: str, stamp: str, cfg: dict) -> str:
 </div>
 <h3>兩種讀法怎麼看</h3>
 <p><b>讀法一（每 VR 等值 GW）</b>是命題定義，與 OpenAI 同口徑：把算力換成 NVIDIA VR200 的產能再除。<b>讀法二（每實體 GW）</b>直接除以智譜實際租用的 GW。白話說：<b>智譜的國產／H20／Hopper 機隊換成 VR200 等值，只值約 {n("Cost!K67", Y, "f3")} 倍</b>（2030；2026 為 {n("Cost!K67", 2026, "f3")}），所以讀法一的分母很小、每 GW 數字被放大。2030 每實體 GW 營收 {n("COST_PropRev_Phys_USD", Y, "f2")} $B、全成本 {n("COST_PropFull_Phys_USD", Y, "f2")} $B——不要把讀法一的「每 GW 數千億人民幣」理解成智譜每 GW 真的燒那麼多錢；它燒得少，是因為它的 GW 很便宜也很弱。</p>
-<div class="must"><b>命題 2「2030 前大致不需外部資金」可信度低。</b>這是模型基準；但唯一即時觀察——2026-07 配售款 7–8 月已動用 {n("Funding!F52", H2, "f1")} 億，模型同期只流出 {n("Funding!F53", H2, "f1")} 億（{n("FND_UseVsModel", H2, "f1")} 倍）——與 1H26 現金對帳差 {n("Funding!F26", "1H26", "f1")} 億，都指向模型<b>低估燒錢</b>。反方向的落差也要對稱看：模型 2H26 年化雲端營收對公司 MaaS ARR 差距 {n("REV_ARRGapMaaS", None, "pct0")}，指向<b>營收低估</b>。兩者都未證實（第 ⑦ 節）。</div>
+<div class="must"><b>命題 2「2030 前大致不需外部資金」可信度低。</b>這是模型基準{ext_must}；但唯一即時觀察——2026-07 配售款 7–8 月已動用 {n("Funding!F52", H2, "f1")} 億，模型同期只流出 {n("Funding!F53", H2, "f1")} 億（{n("FND_UseVsModel", H2, "f1")} 倍）——與 1H26 現金對帳差 {n("Funding!F26", "1H26", "f1")} 億，都指向模型<b>低估燒錢</b>。反方向的落差也要對稱看：模型 2H26 年化雲端營收對公司 MaaS ARR 差距 {n("REV_ARRGapMaaS", None, "pct0")}，指向<b>營收低估</b>。兩者都未證實（第 ⑦ 節）。</div>
 <div class="must"><b>翻轉點（r2：招股章程 P1 後重算；每一點都在該值以 LibreOffice 重算 Excel 確認）</b>
 <ul>
 <li><b>命題 1（2030 每 VR 等值 GW 轉正）只剩一個翻轉點</b>：研發項下算力費占研發開支降到 ≤ {n("INP_137", None, "pct1", "flip_rdfee")}（基準 {n("INP_137", None, "pct1")}＝招股章程 1H25 實際），也就是 1H26 總算力費只有 {n("Compute!G75", "1H26", "f1", "flip_rdfee")} 億、不是 {n("Compute!G75", "1H26", "f1")} 億——此時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "flip_rdfee")}。白話：未來算力成本是按 1H26「每 token 花多少算力費」外推的，只有這個比例被高估一半以上，2030 才會打平。</li>
 <li><b>不是翻轉點</b>：每 GW 價格年降幅（租價有下限；降 25% 時 2030 差額仍為 {n("COST_PropGap_VR", Y, "f0", "px_m25")}）、供應商最低毛利（搜尋到 −90% 仍不轉正）、研發占比路徑、2H26 任務數成長（取高 +{n("INP_038", None, "pct0", "task_hi")} 時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "task_hi")}，搜尋到 +2,000% 仍不轉正）。</li>
-<li><b>命題 2（2030 前不需外部資金）</b>：研發項下算力費占比 ≤ {n("INP_137", None, "pct1", "flip_rdfee_ext")}、或營業成本計算服務費占 API 銷售成本 ≤ {n("INP_102", None, "pct0", "flip_inffee_ext")}（基準 {n("INP_102", None, "pct0")}）、或供應商最低毛利 ≤ {n("INP_136", None, "pct1", "flip_mgm_ext")}（供應商願意小幅賠本出租）；在這些值下累計外部資金需求分別為 {n("FND_ExtNeedCum", Y, "f1", "flip_rdfee_ext")}／{n("FND_ExtNeedCum", Y, "f1", "flip_inffee_ext")}／{n("FND_ExtNeedCum", Y, "f1", "flip_mgm_ext")}。</li>
+{ext_flip_li}
 </ul>
 Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它們同時改變 1H26 的 η 校準，結果是假象而非經濟機制（第 ⑥ 節註明）。招股章程更正後，Z5b 的「研發占比 2030 ≤0.572」不再成立：研發占比起點已是訓練最低占比 0.30，無法再降。翻轉值由 <code>tools/sensitivity_z4.py</code>（設定 <code>tools/sensitivity_r2.yaml</code>）以 engine 執行 Excel 二分搜尋得到。</div>
 {V.src("COST_PropGap_VR", "COST_PropGap_VR_USD", "COST_PropGap_Phys", "COST_PropGap_Phys_USD", "Cost!K67", "COST_Coverage", "FND_ExtNeedCum", "FND_FirstGapYear", "FND_UseVsModel", "Funding!F52", "Funding!F53", "Funding!F26", "REV_ARRGapMaaS", "INP_137", "INP_102", "INP_038", "INP_136", "Compute!G75")}
@@ -612,7 +623,7 @@ Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它�
 {"".join(tr)}
 </tbody></table></div>
 <p class="note"><b>Coding Plan 額度使用率（與輸出占比）的擺幅是假象</b>：它們同時改變 1H26 的 token 換算 GW 與 η 校準（η 吸收），2H26 起才因 token 結構不同而分歧；使用率 {n("INP_060", None, "f3", "flip_util")} 時 2030 差額 {n("COST_PropGap_VR", Y, "f0", "flip_util")}，但這不是經濟機制，因此不列為翻轉點。η 舊法與基準結果相同（第 ④ 節）；研發占比升至 0.5 使供給與成本上升。每 GW 價格降 25% 時 2030 差額與基準相同（租價下限），只改 2026–2027 的現金。</p>
-<div class="must"><b>命題 2</b>：模型基準只在 2030 年為補足最低現金需要 {n("FND_ExtNeedCum", Y, "f1")} 億（年底現金 {n("FND_CashEnd", Y, "f0")}，不是現金歸零）；最低毛利取高 → {n("FND_ExtNeedCum", Y, "f0", "mgm_hi")}（{n("FND_FirstGapYear", None, "yrt", "mgm_hi")}）；每 GW 價格不變 → {n("FND_ExtNeedCum", Y, "f0", "px_0")}（{n("FND_FirstGapYear", None, "yrt", "px_0")}）；η 收斂至 1 → {n("FND_ExtNeedCum", Y, "f0", "eta_conv")}（{n("FND_FirstGapYear", None, "yrt", "eta_conv")}；招股章程更正後 η 起點降低，此情境比 Z5b 小得多）；研發項下算力費占比取高 → {n("FND_ExtNeedCum", Y, "f0", "rdfee_hi")}、取低 → {n("FND_ExtNeedCum", Y, "f0", "rdfee_lo")}；1 GW 資料中心 → {n("FND_ExtNeedCum", Y, "f0", "dc1gw")}（{n("FND_FirstGapYear", None, "yrt", "dc1gw")}）。</div>
+<div class="must"><b>命題 2</b>：{ext_s6}；最低毛利取高 → {n("FND_ExtNeedCum", Y, "f0", "mgm_hi")}（{n("FND_FirstGapYear", None, "yrt", "mgm_hi")}）；每 GW 價格不變 → {n("FND_ExtNeedCum", Y, "f0", "px_0")}（{n("FND_FirstGapYear", None, "yrt", "px_0")}）；η 收斂至 1 → {n("FND_ExtNeedCum", Y, "f0", "eta_conv")}（{n("FND_FirstGapYear", None, "yrt", "eta_conv")}；招股章程更正後 η 起點降低，此情境比 Z5b 小得多）；研發項下算力費占比取高 → {n("FND_ExtNeedCum", Y, "f0", "rdfee_hi")}、取低 → {n("FND_ExtNeedCum", Y, "f0", "rdfee_lo")}；1 GW 資料中心 → {n("FND_ExtNeedCum", Y, "f0", "dc1gw")}（{n("FND_FirstGapYear", None, "yrt", "dc1gw")}）。</div>
 {V.src("REV_NetCapped", "COST_PropGap_VR", "COST_Coverage", "CMP_SupplyGW", "FND_ExtNeedCum", "FND_FirstGapYear", "FND_CashEnd", "INP_060", "INP_136", "INP_137", "INP_102")}
 </section>""")
 
