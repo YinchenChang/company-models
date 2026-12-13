@@ -526,14 +526,14 @@ def render(V: Values, model: Path, ver: str, stamp: str, cfg: dict) -> str:
         ext_flip_li = f'<li><b>命題 2（2030 前不需外部資金）</b>：本版基準 2030 累計外部資金需求大於 0；翻轉值見敏感度 JSON（{Path(cfg["flips_json"]).name}）。</li>'
         ext_s6 = f'模型基準只在 2030 年為補足最低現金需要 {n("FND_ExtNeedCum", Y, "f1")} 億（年底現金 {n("FND_CashEnd", Y, "f0")}，不是現金歸零）'
     else:   # v0.1.9：TK 換版後基準不再出現外部資金需求（資金需求隨 TK 版本消失，見 README v0.1.9 與報告）
-        ext_lead = f'模型基準 2026–2030 累計外部資金需求為 {n("FND_ExtNeedCum", Y, "f1")} 億（首次缺口年：{n("FND_FirstGapYear", None, "yrt")}；2030 年底現金 {n("FND_CashEnd", Y, "f0")} 億，只比最低現金多約 {n("FND_CashEnd", Y, "f0")}−{n("FND_MinCash", Y, "f0")} 億，餘裕很薄；v0.1.8 為 2030 年需 7.5 億，隨 Tokenomics 換版消失：每 token 單位成本下降〔Luna prefill 0.0553→0.0473、decode 0.579→0.491，約 −14%〕使所需 GW 減少），'
+        ext_lead = f'模型基準 2026–2030 累計外部資金需求為 {n("FND_ExtNeedCum", Y, "f1")} 億（首次缺口年：{n("FND_FirstGapYear", None, "yrt")}；2030 年底現金 {n("FND_CashEnd", Y, "f0")} 億，只比最低現金多約 {n("FND_CashMargin2030", None, "f1")} 億，餘裕很薄；v0.1.8 為 2030 年需 7.5 億，隨 Tokenomics 換版消失：每 token 單位成本下降〔Luna prefill 0.0553→0.0473、decode 0.579→0.491，約 −14%〕使所需 GW 減少），'
         ext_must = "（本版已成立）"
         ext_flip_li = (f'<li><b>命題 2（2030 前不需外部資金；基準已成立，往變差方向的翻轉點）</b>：每 GW 價格年降幅縮到 {n("INP_100", None, "pct1", "flip_px_ext")}（基準 {n("INP_100", None, "pct1")}）、'
-                       f'或研發占比 2030 目標超過 {n("INP_110", None, "pct1", "flip_rd_ext")}（基準 {n("INP_110", None, "pct0")}）、'
+                       f'或開啟研發占比路徑（INP_120＝1）、2030 目標只要高於 {n("INP_110", None, "pct1", "flip_rd_ext")}（基準不開啟，沿用 1H26 的 30%）、'
                        f'或研發項下算力費占比超過 {n("INP_137", None, "pct1", "flip_rdfee_ext")}（基準 {n("INP_137", None, "pct1")}）、'
                        f'或供應商最低毛利超過 {n("INP_136", None, "pct1", "flip_mgm_ext")}（基準 {n("INP_136", None, "pct0")}），2030 前就需要外部資金；'
                        f'營業成本計算服務費占 API 銷售成本基準已是上限 100%，沒有更差的一側。v0.1.8 當時（基準有 7.5 億缺口）的翻轉值為研發項下算力費占比 ≤ 0.71、計算服務費占比 ≤ 0.96、供應商最低毛利 ≤ −0.9%，僅作歷史對照。</li>')
-        ext_s6 = f'模型基準 2026–2030 累計外部資金需求 {n("FND_ExtNeedCum", Y, "f1")} 億（2030 年底現金 {n("FND_CashEnd", Y, "f0")}，只比最低現金 {n("FND_MinCash", Y, "f0")} 多約 {n("FND_CashEnd", Y, "f0")}−{n("FND_MinCash", Y, "f0")} 億，餘裕很薄；v0.1.8 基準為 2030 年需 7.5 億，隨 Tokenomics 換版消失）'
+        ext_s6 = f'模型基準 2026–2030 累計外部資金需求 {n("FND_ExtNeedCum", Y, "f1")} 億（2030 年底現金 {n("FND_CashEnd", Y, "f0")}，只比最低現金（{n("FND_MinCash", Y, "f0")} 億）多約 {n("FND_CashMargin2030", None, "f1")} 億，餘裕很薄；v0.1.8 基準為 2030 年需 7.5 億，隨 Tokenomics 換版消失）'
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論（兩種讀法）</h2>
 <p class="note">命題：智譜（02513.HK）每 VR 等值 GW 的年營收，能否覆蓋每 GW 年全成本？若不能，缺口要多少外部資金、由誰補？</p>
 <p class="lead">不能，而且 2028 年後不再收斂。依招股章程更正算力費口徑（r2 P1）並設每 GW 算力租價下限（供應商不長期賠本出租）後，基準 2030 年每 VR 等值 GW 差額 {n("COST_PropGap_VR", Y, "f0")} RMB 億（{n("COST_PropGap_VR_USD", Y, "f1")} $B），覆蓋率 {n("COST_Coverage", Y, "pct0")}；2028–2030 差額 {n("COST_PropGap_VR", 2028, "f0")}／{n("COST_PropGap_VR", 2029, "f0")}／{n("COST_PropGap_VR", 2030, "f0")}。資金面，{ext_lead}但這個結論可信度低（見下）。</p>

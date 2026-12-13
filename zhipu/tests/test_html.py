@@ -182,6 +182,31 @@ def test_narrative_claims(engine, loc):
     # 命題 2 的翻轉點（往變差方向）：在翻轉值上 2030 累計外部資金需求剛好由 0 轉正（容差 1 億），且翻轉值落在基準的變差一側
     for sc in ("flip_rdfee_ext", "flip_mgm_ext", "flip_px_ext", "flip_rd_ext"):
         assert 0 <= c30(sc) < 1, f"{sc}：翻轉值上 2030 累計外部資金需求應剛轉正（0–1 億）"
+    # 翻轉值在基準的「變差」一側，且再往變差方向多走一點（5% 區間寬度）時累計外部資金需求 > 0；往改善方向少走一點時為 0
+    worse = {"flip_rdfee_ext": ("INP_137", +1), "flip_mgm_ext": ("INP_136", +1), "flip_px_ext": ("INP_100", +1), "flip_rd_ext": ("INP_110", -1)}
+    for sc, (key, sign) in worse.items():
+        ov = resolve_overrides(sc, loc)
+        base_v = engine.get(*loc.locate(key)[:2])
+        fv = ov[key]
+        if key == "INP_110":
+            assert fv > 0.30 - 1e-9 and fv < base_v, f"{sc}：翻轉值 {fv} 應高於 1H26 的 30% 且低於已開啟路徑的基準 0.5"
+            step = 0.01        # 開啟路徑後，目標高於翻轉值＝變差
+        else:
+            assert fv > base_v, f"{sc}：翻轉值 {fv} 應在基準 {base_v} 的變差一側（較大）"
+            step = 0.01
+        orig = {k: engine.get(*loc.locate(k)[:2]) for k in ov}
+        try:
+            for k, v in ov.items():
+                engine.set_key(k, v)
+            engine.set_key(key, fv + step)
+            beyond = engine.get_name("FND_ExtNeedCum")[5]
+            engine.set_key(key, fv - step)
+            before = engine.get_name("FND_ExtNeedCum")[5]
+        finally:
+            for k, v in orig.items():
+                engine.set_key(k, v)
+        assert beyond > 0, f"{sc}：翻轉值再往變差方向 0.01，2030 累計外部資金需求應 > 0（{beyond}）"
+        assert before == 0, f"{sc}：翻轉值往改善方向 0.01，應為 0（{before}）"
     assert abs(g30("px_m25") - gap[5]) < 1e-6, "『每 GW 價格降 25% 時 2030 差額與基準相同（租價下限）』不成立"
     assert g30("task_hi") < 0, "『2H26 任務數成長取高仍不轉正』不成立"
     assert abs(g30("eta_old") - gap[5]) < 1e-6, "『η 新舊兩法的命題結果相同』不成立"

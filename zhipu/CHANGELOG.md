@@ -6,6 +6,7 @@
 - 重建輸入：Tokenomics a5be5ee（快照 0b9c177）、OpenAI v0.6.2（SHA-256 同 v0.1.8）、`--base model/archive/20261121_Zhipu_v0.1.8.xlsx --date 2026-10-22`；`tools/val_snapshots.py scen|sens` 重跑。v0.1.8 移 `model/archive/`；v0.1.8 成品移 `dist/_待刪除/`。
 - HTML：命題 2 的文字改為依基準外部資金需求是否為 0 條件式；翻轉點 JSON 重算（`docs/reports/20261213_v0.1.9_敏感度.json`），三個命題 2 翻轉情境（flip_*_ext）因基準已為 0 而移除；`test_narrative_claims` 的「累計外部資金需求 > 0」有意識改為「== 0」。
 - r1（獨立核對後）：改以 Tokenomics f2907cf 重建；命題 2 翻轉點改往變差方向重搜（f_px_ext −8.56%、f_rd_ext 0.3036、f_rdfee_ext 0.7236、f_mgm_ext 0.47%）並補回 4 個情境與測試；①節成因文字更正；Coord!L14 說明更新、L15 標籤改「來源活頁簿 SHA-256」；TK 讀取日獨立（`--tk-date`）。
+- r2：Funding 第十二節新增顯示列 FND_CashMargin2030（F100）供 HTML 引用；研發占比翻轉點文字更正；翻轉點測試補方向與前後 0.01 斷言；scenarios.yaml 公式格 6975、具名範圍 1699。
 - 新測試：`test_tk_snapshot_baseline_equals_v22_6_xlsx`（rows、讀表列、hdr 逐字相同）、`test_tk_link_textdb_source_strings`。
 
 ## v0.1.8（2026-11-21，建置代理）— 現價與同業報價改 2026-11-20 收盤 — Excel `model/20261121_Zhipu_v0.1.8.xlsx`
