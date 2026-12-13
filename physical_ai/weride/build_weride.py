@@ -498,7 +498,7 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
     r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（US$M；情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:PL!J{PR[s]['fcfad']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:J{PR[s]['fcfad']})")
     vr += 1
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
@@ -508,18 +508,18 @@ def build(path, ov=None, sens=None, rev=None, bid="（基準檔）"):
     vr += 1
     # 資金缺口
     r_gapmax = vr; V.cell(vr, 1, "資金缺口：FY2026–FY2035 最大缺口（US$M；情境 A／B／C；未計新融資）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=MAX(PL!F{PR[s]['gap']}:PL!O{PR[s]['gap']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=MAX(PL!F{PR[s]['gap']}:O{PR[s]['gap']})")
     vr += 1
     r_gapyr = vr; V.cell(vr, 1, "資金缺口：流動資金首次低於最低流動資金的年份（情境 A／B／C）")
     for j, s in enumerate(SC):
         g = PR[s]['gapf']
-        V.cell(vr, 2 + j, f"=IF(MIN(PL!F{g}:PL!O{g})=9999,\"FY2035 前無缺口\",\"FY\"&MIN(PL!F{g}:PL!O{g}))")
+        V.cell(vr, 2 + j, f"=IF(MIN(PL!F{g}:O{g})=9999,\"FY2035 前無缺口\",\"FY\"&MIN(PL!F{g}:O{g}))")
     vr += 1
     r_liqmin = vr; V.cell(vr, 1, "資金缺口：FY2026–FY2035 最低期末流動資金（US$M；情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=MIN(PL!F{PR[s]['liq']}:PL!O{PR[s]['liq']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=MIN(PL!F{PR[s]['liq']}:O{PR[s]['liq']})")
     vr += 1
     r_opy = vr; V.cell(vr, 1, "營業利益轉正年份（情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=IF(MIN(PL!F{PR[s]['opf']}:PL!O{PR[s]['opf']})=9999,\"FY2035 前未轉正\",MIN(PL!F{PR[s]['opf']}:PL!O{PR[s]['opf']}))")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=IF(MIN(PL!F{PR[s]['opf']}:O{PR[s]['opf']})=9999,\"FY2035 前未轉正\",MIN(PL!F{PR[s]['opf']}:O{PR[s]['opf']}))")
     vr += 1
     r_pen30 = vr; V.cell(vr, 1, "滲透率 FY2030（文遠趟數 ÷ 中國網約車趟數；情境 A／B／C）")
     for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=PL!J{PR[s]['pen']}")
