@@ -469,7 +469,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     S = []
     # ── 標頭 ──
     S.append(f"""<header><h1>OpenAI 收支模型 v{ver}｜一頁摘要</h1>
-<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>v0.6.8 要點：Tokenomics 來源改讀其文字資料庫名稱快照（v21.7 → v22.6 → 文字資料庫現行值）；公司財務輸入與公式邏輯不變，只有取自 Tokenomics 的數值及其連動結果改變（主要在 P×Q 頁與 Cost 頁的對照列）。</b></div></header>""")
+<div class="meta">{date_disp}｜Excel <code>{html.escape(model.name)}</code>｜Tokenomics {html.escape(str(tk_ver))}（<code>{html.escape(str(tk_sha))[:7]}</code>）｜單位 $B（十億美元），曆年制｜數字游標停留可見 Excel 位置；手機上圖表可左右滑動｜<b>本版要點：Tokenomics 來源改讀其文字資料庫名稱快照（v21.7 → v22.6 → 文字資料庫現行值）；公司財務輸入與公式邏輯不變，只有取自 Tokenomics 的數值及其連動結果改變（P×Q 頁、Coord 的層級對照值、Cost 頁的對照列；主要輸出不變）。Checks 有 3 個 WARN（C166、C167、C178：對照 Tokenomics v21.7 時代證據檔，TK 自 v22.6 起 Q 面約 +4.4%，證據檔待重做）。</b></div></header>""")
 
     # ── ① 命題與結論 ──
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論</h2>
@@ -516,7 +516,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 {year_table(V, [("有效推論 GW", "CMP_InfGW_Eff", "f2", ""), ("研發 GW（殘差）", "CMP_RDGW", "f2", ""), ("總需求 GW", "CMP_DemandGW", "f2", "em"),
                 ("合約供給 GW", "CMP_SupplyContractGW", "f2", ""), ("自建供給 GW", "CMP_Supply_Owned", "f2", ""), ("供給 GW 合計", "CMP_SupplyGW", "f2", "em"),
                 ("推論可用 GW（容量上限）", "CMP_InfAvailGW", "f2", "")], head="GW")}
-<p><b>研發 GW 是殘差，不是獨立需求。</b>模型先由 token 需求推出推論 GW，再把「供給扣閒置後剩下的」全部記為研發；2027 年起研發占總需求約 5–9 成（v0.6.2 起；Tokenomics v19.0 的世代產能較高，2030 年降至約 5 成）（2027 年 {n("CMP_RDGW", 2027, "f1")} / {n("CMP_DemandGW", 2027, "f1")} GW，2030 年 {n("CMP_RDGW", Y, "f1")} / {n("CMP_DemandGW", Y, "f1")} GW）。意義：①總需求其實由已簽合約決定，不是由用量推出；②若這些 GW 實際上是閒置或轉賣，現金成本照付、命題結論不變，但「研發投入」的解讀要打折；③推論只用掉 2030 年推論可用 GW 的約一半（{n("CMP_InfGW_Eff", Y, "f1")} / {n("CMP_InfAvailGW", Y, "f1")}），營收上行的算力餘裕有限。</p>
+<p><b>研發 GW 是殘差，不是獨立需求。</b>模型先由 token 需求推出推論 GW，再把「供給扣閒置後剩下的」全部記為研發；2027 年起研發占總需求約 5–9 成（v0.6.2 起；2030 年降至約 5 成）（2027 年 {n("CMP_RDGW", 2027, "f1")} / {n("CMP_DemandGW", 2027, "f1")} GW，2030 年 {n("CMP_RDGW", Y, "f1")} / {n("CMP_DemandGW", Y, "f1")} GW）。意義：①總需求其實由已簽合約決定，不是由用量推出；②若這些 GW 實際上是閒置或轉賣，現金成本照付、命題結論不變，但「研發投入」的解讀要打折；③推論只用掉 2030 年推論可用 GW 的約一半（{n("CMP_InfGW_Eff", Y, "f1")} / {n("CMP_InfAvailGW", Y, "f1")}），營收上行的算力餘裕有限。</p>
 {V.src("CMP_InfGW_Eff", "CMP_RDGW", "CMP_DemandGW", "CMP_SupplyContractGW", "CMP_Supply_Owned", "CMP_SupplyGW", "CMP_InfAvailGW")}
 </section>""")
 

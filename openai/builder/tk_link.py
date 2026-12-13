@@ -1,6 +1,6 @@
 """Tokenomics 快照讀取（工作單 P1-3；補充 1 第 1 點；S1＝v0.6-P1.1）。
 
-- 值取自 Tokenomics master 的 model/CURRENT，逐名讀出寫入 TK_Link；不用 Excel 外部連結。
+- 值依 source 取自 Tokenomics 名稱快照（data/results/names_snapshot.json；v0.6.8 起預設）、v22.6 基線快照或 model/CURRENT 活頁簿（xlsx），逐名讀出寫入 TK_Link；不用 Excel 外部連結。
 - 列序：P1 原 37 名（列位不變）→ SRC_DEM_010–013（＋013 低／高）→ Block 6（IF_Alloc* 7 名）→ S1 新增（r6 下游需要）→ S4 新增（IF_CapexTotal）。
 - 工作單要求、但 Tokenomics 現行版沒有的名稱：逐名列入、值留空、狀態 PENDING_NOTE（E1；check_tk_snapshot 報 MISSING）。
 """
@@ -80,9 +80,11 @@ def read_snapshot(tk_dir: Path, source: str = "snapshot"):
         wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
         path, current = wb.path, wb.path.name
         gen7 = (wb.source.get("commit") or "")[:7]        # 快照內記錄的產生提交（source.commit）；sha＝checkout 的 HEAD
+        dirty = subprocess.run(["git", "-C", str(tk_dir), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+        if not sha or not gen7 or dirty:
+            raise SystemExit(f"中止：Tokenomics checkout 的 HEAD（{sha[:7] or '空'}）、快照產生提交（{gen7 or '空'}）必須都有值，且工作樹不得有未提交的改動（{dirty[:80] or '無'}）")
         current = f"{current}（快照產生提交 {gen7}）"
-        version = ("v22.6（文字資料庫基線）" if source == "snapshot-baseline"
-                   else f"textdb@{sha[:7]}")
+        version = f"textdb@{sha[:7]}" + ("（v22.6 基線）" if source == "snapshot-baseline" else "")
     else:
         raise SystemExit(f"--tk-source 必須是 {TK_SOURCES}")
     names = {k: v.attr_text for k, v in wb.defined_names.items()}
@@ -129,6 +131,6 @@ def read_snapshot(tk_dir: Path, source: str = "snapshot"):
     hdr_gen = [wb["Interface"].cell(4, k).value for k in range(3, 18)]
     hdr_cost = [wb["Interface"].cell(5, k).value for k in range(3, 18)]
     return dict(file=current, version=version, sha=sha, rows=rows, pending=pending, source=source,
-                hdr_gen=hdr_gen, hdr_cost=hdr_cost, file_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+                hdr_gen=hdr_gen, hdr_cost=hdr_cost, gen_commit=(wb.source.get("commit") or "") if source != "xlsx" else "", file_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
 
