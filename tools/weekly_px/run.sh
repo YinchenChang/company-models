@@ -61,4 +61,7 @@ done
 
 # 4. 產業總表抽數
 python3 markets/overview/extract.py > /dev/null 2>&1 || echo "OVERVIEW_FAIL"
+
+# 5. 敏感度快照防呆（低／高案例不可以大面積等於基準；2026-12-13）
+python3 tools/weekly_px/check_sens_flat.py || echo "SENS_FLAT_FAIL"
 echo DONE

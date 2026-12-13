@@ -68,6 +68,21 @@ def literal_rows(builder_file):
     return out
 
 
+_LIT_CACHE = {}
+
+
+def _runtime_changed(builder_file, key, i, value):
+    """建置程式交進來的值，是否與它原始碼裡寫的常數不同（＝執行時被改過，例如敏感度覆寫在套用輸入表之前就生效）。
+    是的話這個值要保留，不能被輸入表蓋掉：否則敏感度的低／高案例會全部變回基準。
+    限制：這類建置程式的 @lo／@hi 覆寫取的是原始碼裡的低／高值；改了輸入表的低／高欄而沒改原始碼時，覆寫案例不會跟著變。"""
+    if builder_file not in _LIT_CACHE:
+        _LIT_CACHE[builder_file] = literal_rows(builder_file)
+    cands = [c for c in (_LIT_CACHE[builder_file].get(key) or []) if i in c]
+    if not cands:      # 原始碼裡找不到這一欄的常數：無從判斷，照舊由輸入表擁有
+        return False
+    return not any(_same(c[i], value) for c in cands)
+
+
 # ------------------------------------------------------------ CSV 讀寫
 def _enc(v):
     if v is None:
@@ -160,7 +175,7 @@ def own(rows, builder_file, has_src2=True, variant=False):
     if not os.path.exists(path):
         sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
     table = load(path)
-    out, used = [], set()
+    out, used, kept = [], set(), []
     for r in rows:
         k = r[0] if r else None
         row = table.get(k) if isinstance(k, str) and k != "sec" and len(r) >= 8 else None
@@ -170,7 +185,11 @@ def own(rows, builder_file, has_src2=True, variant=False):
         used.add(k)
         prog = set(filter(None, row["program_fields"].split(";")))
         new = list(r)
-        new[I_LO], new[I_BASE], new[I_HI] = _dec(row["low"]), _dec(row["value"]), _dec(row["high"])
+        for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+            if _runtime_changed(builder_file, k, i, r[i]):
+                kept.append(k)      # 執行時覆寫過的值：保留
+            else:
+                new[i] = _dec(row[col])
         for i, name in FIELD_OF.items():
             if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
                 new[i] = row[name] if row[name] != "" else (None if r[i] is None else "")
@@ -178,6 +197,8 @@ def own(rows, builder_file, has_src2=True, variant=False):
     diff = [r[0] for r, n in zip(rows, out) if r is not n and any(not _same(r[i], n[i]) for i in (I_LO, I_BASE, I_HI))]
     if diff:      # 有人改了建置程式裡的值但沒改輸入表（或反過來）：以輸入表為準，並明講
         print(f"提醒：{len(diff)} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(diff[:10])}{'…' if len(diff) > 10 else ''}")
+    if kept:
+        print(f"提醒：{len(set(kept))} 個輸入在執行時被覆寫（例如敏感度案例），保留覆寫值、不套輸入表：{', '.join(sorted(set(kept))[:10])}")
     extra = sorted(set(table) - used)
     if extra:
         sys.exit(f"{path}：輸入表有 {len(extra)} 個鍵在建置程式裡找不到（{', '.join(extra[:8])}）；請刪掉或改回正確的鍵")
@@ -199,7 +220,7 @@ def own_row(row, builder_file, has_src2=True):
         path = csv_path(builder_file)
         if not exporting and not os.path.exists(path):
             sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
-        st = _STATE[builder_file] = dict(exporting=exporting, table={} if exporting else load(path), used=set(), rows=[], diff=[])
+        st = _STATE[builder_file] = dict(exporting=exporting, table={} if exporting else load(path), used=set(), rows=[], diff=[], kept=set())
 
         def finish():
             if st["exporting"]:
@@ -207,6 +228,8 @@ def own_row(row, builder_file, has_src2=True):
                 return
             if st["diff"]:
                 print(f"提醒：{len(st['diff'])} 個輸入在建置程式裡的值與輸入表不同，以輸入表為準：{', '.join(st['diff'][:10])}")
+            if st["kept"]:
+                print(f"提醒：{len(st['kept'])} 個輸入在執行時被覆寫（例如敏感度案例），保留覆寫值、不套輸入表：{', '.join(sorted(st['kept'])[:10])}")
             extra = sorted(set(st["table"]) - st["used"])
             if extra:
                 print(f"警告：{csv_path(builder_file)} 有 {len(extra)} 個鍵這次建置沒用到（{', '.join(extra[:8])}）", file=sys.stderr)
@@ -221,7 +244,11 @@ def own_row(row, builder_file, has_src2=True):
     st["used"].add(k)
     prog = set(filter(None, r["program_fields"].split(";")))
     new = list(row)
-    new[I_LO], new[I_BASE], new[I_HI] = _dec(r["low"]), _dec(r["value"]), _dec(r["high"])
+    for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+        if _runtime_changed(builder_file, k, i, row[i]):      # 執行時覆寫過的值保留（見 _runtime_changed）
+            st["kept"].add(k)
+        else:
+            new[i] = _dec(r[col])
     for i, name in FIELD_OF.items():
         if i < len(new) and name not in prog and (has_src2 or i != I_SRC2):
             new[i] = r[name] if r[name] != "" else (None if row[i] is None else "")
