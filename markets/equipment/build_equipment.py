@@ -167,6 +167,9 @@ inp("rc_gs27", "Goldman Sachs 2027 WFE", "$B", None, 218, None, "Interested-part
 inp("rc_gs28", "Goldman Sachs 2028 WFE", "$B", None, 281, None, "Interested-party", GS_URL, "同上")
 inp("rc_thr", "差距門檻（README 須說明原因）", "%", None, 0.15, None, "Verified", "使用者指定 15%", "—")
 
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)
 R = {}; r = 4
 for s in rows:
     if s[0] == "sec":

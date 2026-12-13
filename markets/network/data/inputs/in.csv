@@ -1,0 +1,12 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+nv_su_ic,0.5,%,Assumed,0.3,0.7,交換匣含線纜卡匣；背板由 ODM／Amphenol 供應,,NVIDIA 平台 scale-up 互連計入 NVIDIA 營收比例,,
+nv_so_sw,0.45,%,Interested-party／Assumed,0.35,0.55,Dell'Oro：Celestica（白牌）第一、NVIDIA 第二、Arista 第三,,NVIDIA 平台 scale-out 交換器中 NVIDIA 份額,,
+nv_opt,0.2,%,Assumed,0.1,0.3,,,NVIDIA 平台光模組經 NVIDIA（LinkX）銷售比例,,
+avgo_su,0.5,%,Assumed,0.3,0.7,Tomahawk Ultra 2026 Q3 開始部署（Broadcom）,,Broadcom 占非 NVIDIA scale-up 交換晶片,,
+avgo_so,0.28,%,Assumed,0.2,0.35,交換晶片約占整機 35% × 商用交換晶片市占約 80%,,Broadcom 晶片占非 NVIDIA scale-out 交換器金額,,
+avgo_nic,0.3,%,Assumed,0.1,0.5,,,Broadcom 占非 NVIDIA 平台網卡,,
+avgo_opt,0.1,%,Assumed,0.05,0.15,,,Broadcom 占光學金額（DSP、雷射）,,
+rep_nv26,74,$B,Verified／Derived,68,80,FY27 Q1 14.8（CFO 書面說明）、Q2 約 17.5（法說「季增 18%」）、Q3–Q4 季增 12% Assumed,,NVIDIA 網通營收 2026（實際＋推估）,,
+rep_avgo26,17.6,$B,Derived,16,20,Q2 FY26 AI 10.8 × 約 40%；Q3 16.7 × ≤27%；每季約 4.3–4.5,,Broadcom AI 網通營收 2026,,
+rep_opt26,26,$B,Interested-party,,,LightCounting 2026-01：2025 16.5、2026 26（含 scale-up）,,AI 叢集光學市場 2026（LightCounting）,,
+rep_bern,0.13,%,Interested-party,,,Bernstein 2025-11；IT 約占 75% → ÷ IT 約 17%,,網通 ÷ AI 資料中心總 capex（Bernstein）,,
