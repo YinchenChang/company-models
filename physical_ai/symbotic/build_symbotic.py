@@ -482,14 +482,14 @@ def build(path, ov=None, sens=None, rev=None):
     r_upc = one("Comparable 目標價上檔空間", f"=B{r_cmpt}/px-1")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
     r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（US$B；情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:PL!J{PR[s]['fcfad']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:J{PR[s]['fcfad']})")
     vr += 1
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
     r_rec = one("投資建議", f'=IF(AND(B{r_vg}<0,OR(B{r_rt}="買進",B{r_rt}="強力買進")),"收支不足",B{r_rt})')
     r_dist = one("距最近級距邊界（百分點）", f"=MIN(ABS(B{r_up}-0.5),ABS(B{r_up}-0.25),ABS(B{r_up}+0.25),ABS(B{r_up}+0.5))*100")
     r_bnd = one("翻轉目標價：升一級／降一級", f'=TEXT(px*(1+IF(B{r_up}>0.5,9,IF(B{r_up}>0.25,0.5,IF(B{r_up}>=-0.25,0.25,IF(B{r_up}>=-0.5,-0.25,-0.5))))),"#,##0.00")&"／"&IF(B{r_up}<-0.5,"（已是最低級）",TEXT(px*(1+IF(B{r_up}>0.5,0.5,IF(B{r_up}>0.25,0.25,IF(B{r_up}>=-0.25,-0.25,-0.5)))),"#,##0.00"))', "升一級：上檔超過該級上緣；降一級：低於該級下緣")
-    r_liq = one("期間流動性：情境 B 最低年末現金代理（評價日現金＋累計 FCFF，FY2027–FY2030）", f"=cash_v+q4_fcf+MIN(PL!G{PR['B']['fcff']},SUM(PL!G{PR['B']['fcff']}:PL!H{PR['B']['fcff']}),SUM(PL!G{PR['B']['fcff']}:PL!I{PR['B']['fcff']}),SUM(PL!G{PR['B']['fcff']}:PL!J{PR['B']['fcff']}))", "第 10 節第 55 條；無借款，最大單年新增舉債 0")
+    r_liq = one("期間流動性：情境 B 最低年末現金代理（評價日現金＋累計 FCFF，FY2027–FY2030）", f"=cash_v+q4_fcf+MIN(PL!G{PR['B']['fcff']},SUM(PL!G{PR['B']['fcff']}:H{PR['B']['fcff']}),SUM(PL!G{PR['B']['fcff']}:I{PR['B']['fcff']}),SUM(PL!G{PR['B']['fcff']}:J{PR['B']['fcff']}))", "第 10 節第 55 條；無借款，最大單年新增舉債 0")
     vr += 1
     r_a1 = one("上檔三段歸因：DCF 貢獻", f"=w_dcf*(B{r_dcft}/px-1)")
     r_a2 = one("上檔三段歸因：未調整 Comparable 貢獻", f"=(1-w_dcf)*(E{r_cu}/px-1)")
@@ -531,7 +531,7 @@ def build(path, ov=None, sens=None, rev=None):
           ("第 4 季調整後 EBITDA：模型（營業利益＋折舊＋股權報酬）vs 指引中點", f"=(PL!F{B_['op']}-h_op_9m)+fc_da*g4_rev*(1+g_anc)+sbc_r*g4_rev*(1+g_anc)", "=g4_ebitda", "模型以股權報酬 ÷ 營收近似；口徑不同，只看方向"),
           ("FY2027 營收 vs RPO × 未來 12 個月比例（2026-07～2027-06 視窗）", f"=PL!G{B_['rev']}", "=rpo0*r12", "視窗差一季：RPO 15% 含 FY2026 Q4；模型 FY2027 另含新訂單與軟體服務"),
           ("FY2032 年末既有 Systems backlog 剩餘", f"=PL!L{B_['bkr']}", "=rpo0*sys_sh", "認列年數 n_rem 越長，剩餘越多（backlog 不是現金：剩餘部分要到 FY2033 後才認列）"),
-          ("FY2027–FY2032 累計營收：既有 backlog 貢獻占比", f"=SUM(PL!G{B_['ex']}:PL!L{B_['ex']})/SUM(PL!G{B_['rev']}:PL!L{B_['rev']})", "", "其餘來自新訂單、門市後場與軟體服務"),
+          ("FY2027–FY2032 累計營收：既有 backlog 貢獻占比", f"=SUM(PL!G{B_['ex']}:L{B_['ex']})/SUM(PL!G{B_['rev']}:L{B_['rev']})", "", "其餘來自新訂單、門市後場與軟體服務"),
           ("FY2026 EPS（模型經濟口徑）vs 共識 non-GAAP EPS", f"=PL!F{B_['eps']}", "=cons_eps26", "口徑不同（共識加回股權報酬等），只看方向"),
           ("加權目標價 vs 賣方平均目標價", "=tp", "=cons_tp", "賣方 17 位平均（Interested-party；Q4 財報前）"),
           ("市值隱含：EV ÷ FY2026 營收（倍）", f"=Val!B{VR['s10']}", "", "全部普通股口徑")]

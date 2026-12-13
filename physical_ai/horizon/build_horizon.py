@@ -534,14 +534,14 @@ def build(path, ov=None, sens=None, rev=None, bid="未建置"):
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
     r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（RMB bn；情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:PL!J{PR[s]['fcfad']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:J{PR[s]['fcfad']})")
     vr += 1
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
     r_rec = one("投資建議", f'=IF(AND(B{r_vg}<0,OR(B{r_rt}="買進",B{r_rt}="強力買進")),"收支不足",B{r_rt})')
     r_dist = one("距最近級距邊界（百分點）", f"=MIN(ABS(B{r_up}-0.5),ABS(B{r_up}-0.25),ABS(B{r_up}+0.25),ABS(B{r_up}+0.5))*100")
     r_bnd = one("翻轉目標價：升一級／降一級（港元）", f'=TEXT(px*(1+IF(B{r_up}>0.5,9,IF(B{r_up}>0.25,0.5,IF(B{r_up}>=-0.25,0.25,IF(B{r_up}>=-0.5,-0.25,-0.5))))),"0.00")&"／"&IF(B{r_up}<-0.5,"無（已最低級）",TEXT(px*(1+IF(B{r_up}>0.5,0.5,IF(B{r_up}>0.25,0.25,IF(B{r_up}>=-0.25,-0.25,-0.5)))),"0.00"))', "升一級：上檔超過該級上緣；降一級：低於該級下緣")
-    r_minc = one("期間流動性：情境 B 最低年末淨現金（FY2026–FY2030，RMB bn）", f"=MIN(PL!F{PR['B']['nc']}:PL!J{PR['B']['nc']})", "原則第 10 節第 55 條；不含金融資產與權益法投資")
+    r_minc = one("期間流動性：情境 B 最低年末淨現金（FY2026–FY2030，RMB bn）", f"=MIN(PL!F{PR['B']['nc']}:J{PR['B']['nc']})", "原則第 10 節第 55 條；不含金融資產與權益法投資")
     def _bef(s_):
         _opr = PR[s_]["op"]; _be = '"FY2032 前未轉正"'
         for y in range(2032, 2025, -1):

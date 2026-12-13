@@ -452,7 +452,7 @@ def build(path, ov=None, sens=None, rev=None):
     r_up = one("上檔空間", f"=B{r_tp}/px-1"); dn("upside", f"Val!$B${r_up}")
     r_rt = one("估值評等（只看上檔空間）", f'=IF(B{r_up}>0.5,"強力買進",IF(B{r_up}>0.25,"買進",IF(B{r_up}>=-0.25,"中立",IF(B{r_up}>=-0.5,"放空","強力放空"))))')
     r_gate = vr; V.cell(vr, 1, "收支關卡：FY2026–FY2030 自由現金流扣股利合計（US$M；情境 A／B／C）")
-    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:PL!J{PR[s]['fcfad']})")
+    for j, s in enumerate(SC): V.cell(vr, 2 + j, f"=SUM(PL!F{PR[s]['fcfad']}:J{PR[s]['fcfad']})")
     vr += 1
     r_vg = one("入不敷出判定用：情境 B 合計", f"=C{r_gate}")
     r_gj = one("入不敷出判定", f'=IF(B{r_vg}<0,"不通過","通過")')
@@ -488,7 +488,7 @@ def build(path, ov=None, sens=None, rev=None):
           ("FY2026 調整後營業利益", f"=PL!F{B['aoi']}", "=g26_aoi", "公司指引中點"),
           ("FY2026 GAAP 營業利益", f"=PL!F{B['op']}", "=-(4127+4087)/2", "公司指引中點（GAAP 營業虧損 4,087–4,127）"),
           ("FY2026 股票報酬", f"=PL!F{B['sbc']}", "=g26_sbc", "公司指引"),
-          ("FY2027–FY2033 營收合計（FY2033 以 FY2032 × (1＋FY2032 年增) 外推）vs 公司 8 年車用營收管線", f"=SUM(PL!G{B['rev']}:PL!L{B['rev']})+PL!L{B['rev']}*(1+PL!L{B['gr']})+PL!F{B['rev']}", "=pipe",
+          ("FY2027–FY2033 營收合計（FY2033 以 FY2032 × (1＋FY2032 年增) 外推）vs 公司 8 年車用營收管線", f"=SUM(PL!G{B['rev']}:L{B['rev']})+PL!L{B['rev']}*(1+PL!L{B['gr']})+PL!F{B['rev']}", "=pipe",
            "口徑不同：管線為 2025 年底起 8 年（FY2026–FY2033）預期車用營收、含未量產定點；模型含 FY2026 與 Moovit，只看方向"),
           ("FY2027 調整後 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM 調整後 EPS", f"=PL!G{B['aeps']}", "=px/pe_self", "資料商 NTM（第 3 季財報前，2026-10-26）；口徑：NTM 約 FY2027，只看方向"),
           ("加權目標價 vs 賣方平均目標價", "=tp", "=cons_tp", "賣方 24 位平均（第 3 季財報前，只作歷史對照）")]
