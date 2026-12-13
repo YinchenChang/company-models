@@ -39,6 +39,7 @@ class Err:
 
 
 E_VALUE, E_DIV, E_NA, E_NUM, E_REF, E_NAME = (Err(c) for c in ("#VALUE!", "#DIV/0!", "#N/A", "#NUM!", "#REF!", "#NAME?"))
+UNDEFINED_NAMES = set()      # 公式用到、但活頁簿沒有定義的名稱（算成 #NAME?）
 
 
 class Unsupported(Exception):
@@ -1073,7 +1074,9 @@ class Parser:
             u = v.upper()
             if u in ("TRUE", "FALSE"):
                 return ("const", u == "TRUE")
-            raise Unsupported(f"未定義的名稱 {v!r}")
+            # 沒有定義的名稱：與試算表相同，這一格是 #NAME?（不中止整本）。記下來，由呼叫端印出提醒，不默默略過。
+            UNDEFINED_NAMES.add(v)
+            return ("const", E_NAME)
         raise Unsupported(f"不預期的 {v!r}")
 
     def ref(self, v):

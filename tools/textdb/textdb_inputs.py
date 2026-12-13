@@ -148,8 +148,12 @@ def export(rows, builder_file, has_src2=True):
     return rows
 
 
-def own(rows, builder_file, has_src2=True):
+def own(rows, builder_file, has_src2=True, variant=False):
     """回傳把 CSV 擁有的欄位換成 CSV 值之後的 rows。has_src2=False：第 9 個元素不是第二來源（例如是備註），CSV 不接管。"""
+    if variant:
+        # 建置程式正在跑「不是現行版」的變體（例：版本沿革逐項拆解，只開部分改動）。這時輸入列本來就和現行版不同，
+        # 輸入表（只記現行版）不能蓋過去，也不檢查鍵是否齊全：原樣回傳。
+        return rows
     if os.environ.get("TEXTDB_INPUTS_EXPORT") == "1":
         return export(rows, builder_file, has_src2)
     path = csv_path(builder_file)
