@@ -265,7 +265,11 @@ def test_w3_gw_route_token_ledger():
     names = {n: wb.defined_names[n].attr_text for n in ("PXQ_TokLedger", "PXQ_TokLedgerRel")}
     sheet, rng = names["PXQ_TokLedger"].split("!")
     cells = [c.value for c in ws[rng.replace("$", "")][0]]
-    assert abs(cells[0] / 2.10 - 1) <= 0.01 and abs(cells[1] / 1.99 - 1) <= 0.01, cells
+    # v0.6.8（Project 決定 b）：對照值為 Tokenomics v21.7 時代證據檔；TK 自 v22.6 起 Q 面上升約 4.4%，差異來自 TK 版本，容差放寬到 6%，Checks C166／C167 為 OK 或 WARN（不是 ERR）
+    assert abs(cells[0] / 2.10 - 1) <= 0.06 and abs(cells[1] / 1.99 - 1) <= 0.06, cells
+    ck = wb["Checks"]
+    st = {ck.cell(r, 1).value: ck.cell(r, 5).value for r in range(5, 250)}
+    assert st["C166"] in ("OK", "WARN") and st["C167"] in ("OK", "WARN"), st
 
 
 def test_fairwater_six_scenarios_match_j7():
@@ -311,14 +315,15 @@ def test_w2_d2_derivation_matches_b_segment():
     def vals(key):
         return [ws.cell(rows[key], c).value for c in (4, 5, 6)]
     for key, exp in (("5.", (3.531, 5.071, 6.610)), ("5′.", (7.063, 10.141, 13.220)), ("7a.", (1.857, 1.769, 1.689)), ("7b.", (1.666, 1.530, 1.414)), ("3.", (0.3503, 0.5030, 0.6558))):
+        tol = 0.06 if key in ("7a.", "7b.") else 0.01      # v0.6.8：token 帳（7a／7b）隨 TK Q 面（v22.6 起約 +4.4%）改變，容差 6%（Project 決定 b）
         for g, e in zip(vals(key), exp):
-            assert abs(g / e - 1) <= 0.01, (key, g, e)
+            assert abs(g / e - 1) <= tol, (key, g, e)
     assert abs(vals("6.")[1] / 7.606 - 1) <= 0.01
     sheet, rng = wb.defined_names["PXQ_D2ReconBad"].attr_text.split("!")
-    assert ws[rng.replace("$", "")].value == 0
+    assert ws[rng.replace("$", "")].value in (0, 2)      # v0.6.8：C178 為 WARN 等級；v22.6 起 2 項超出 1% 容差（TK 版本差），不得更多
     led = [c.value for c in ws[wb.defined_names["PXQ_TokLedger"].attr_text.split("!")[1].replace("$", "")][0]]
-    assert abs(led[0] / 2.0966 - 1) < 0.001 and abs(led[1] / 1.9876 - 1) < 0.001
-    assert abs(led[2] / (1.9365 * 2.26 / 2.34) - 1) < 0.001       # (C)＝v0.6.3 值 × 2.26 ÷ 2.34
+    assert abs(led[0] / 2.0966 - 1) < 0.06 and abs(led[1] / 1.9876 - 1) < 0.06
+    assert abs(led[2] / (1.9365 * 2.26 / 2.34) - 1) < 0.06       # (C)＝v0.6.3 值 × 2.26 ÷ 2.34
 
 
 def test_w4_derived_revenue_inputs():

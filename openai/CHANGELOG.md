@@ -2,10 +2,10 @@
 
 每次同步記錄：Excel 版本、工作包、commit 與變動摘要。
 
-## 20261213_OpenAI_v0.6.8.xlsx — v0.6.8（Tokenomics 來源改讀文字資料庫名稱快照；v21.7 → v22.6 → 現行；停損：CHK_Errors＝3 待判斷）
+## 20261213_OpenAI_v0.6.8.xlsx — v0.6.8（Tokenomics 來源改讀文字資料庫名稱快照；v21.7 → v22.6 → 現行）
 
 - TK_Link 88 名改由 `names_snapshot.json` 供值（`--tk-source snapshot`，預設；`snapshot-baseline`＝v22.6 基線、`xlsx`＝舊做法）。公式邏輯、SRC_OAI、Inputs 不變。
-- 變動只在 TK 連動格：P×Q 頁（Q、有效牌價、m×L）、Cost 對照列、Coord、Checks；C166／C167／C178 轉 ERR（v22.6 起；CHK_Errors＝3），HTML 未重產。詳見 `docs/reports/20261213_v0.6.8.md`。
+- 變動只在 TK 連動格：P×Q 頁（Q、有效牌價、m×L）、Cost 對照列、Coord、Checks；C166／C167／C178 自 v22.6 起超出證據檔容差，降為 WARN（Project 決定 b；CHK_Errors＝0）。詳見 `docs/reports/20261213_v0.6.8.md`。
 
 ## 20261212_OpenAI_v0.6.7.xlsx — v0.6.7（2026 Q3 實績與 11 月落後內部目標；只登錄與對照，基準不改；TK 快照仍 v21.7）
 

@@ -263,6 +263,7 @@ def sheet_derived(wb, R):
     ws.column_dimensions["G"].width = 70
 
 
+_N = "對照值為 Tokenomics v21.7 時代證據檔的 2.10／1.99；TK 自 v22.6 起 Q 面名稱（IF_TokGWPaidMix）上升約 4.4%，差異來自 TK 版本；證據檔待以新 TK 值重做（另案）。"
 TK_VERSION_EXPECT = ["v21.7"]     # main() 依 --tk-source 設定：Checks「TK_Link 為單一快照」的期望版本字串
 
 
@@ -594,8 +595,8 @@ def p6_checks(R, P6, S, rowof):
         ("P×Q：平均上線 GW ≤ 0 的案例數", '=COUNTIF(PXQ_GW,"<=0")', 0, "eq", ""),
         ("P×Q：Q ≤ 0 的案例數", '=COUNTIF(PXQ_Q,"<=0")', 0, "eq", ""),
         ("v0.6.3 P×Q：證據對帳（6B：A 段／J7／工作單驗收值）超出容許誤差的項數", "=PXQ_ReconBad", 0, "eq", "容許誤差 INP_307（1%）；6A 交接檔 v18.0 歷史對照不再計入"),
-        ("v0.6.3 W3：GW 路線 token 帳 (A) 交接檔組合×0.85 對 2.10 的相對差絕對值", "=ABS(INDEX(PXQ_TokLedgerRel,1))", 0.01, "le", "token帳缺口 A 段 2.0966；工作單驗收 2.10，容差 1%"),
-        ("v0.6.3 W3：GW 路線 token 帳 (B) 交接檔組合×0.806 對 1.99 的相對差絕對值", "=ABS(INDEX(PXQ_TokLedgerRel,2))", 0.01, "le", "token帳缺口 A 段 1.9876；工作單驗收 1.99，容差 1%"),
+        ("v0.6.3 W3：GW 路線 token 帳 (A) 交接檔組合×0.85 對 2.10 的相對差絕對值", "=ABS(INDEX(PXQ_TokLedgerRel,1))", 0.01, "lewarn", "token帳缺口 A 段 2.0966；工作單驗收 2.10，容差 1%。v0.6.8 起超過容差只標 WARN："+_N),
+        ("v0.6.3 W3：GW 路線 token 帳 (B) 交接檔組合×0.806 對 1.99 的相對差絕對值", "=ABS(INDEX(PXQ_TokLedgerRel,2))", 0.01, "lewarn", "token帳缺口 A 段 1.9876；工作單驗收 1.99，容差 1%。v0.6.8 起超過容差只標 WARN："+_N),
         ("v0.6.3 W3：第八節 Q 與主序列／預覽基準 Q 的相對差（應＝0）", f"=ABS(PxQ!$D${rw['w_Qchk']})+ABS(PxQ!$F${rw['w_Qchk']})", 0, "tol", "浮點誤差內為 0"),
         ("v0.6.3：API 每分鐘 token 與 TK_SRC_DEM_011 相等（B tok/min）", f"={S('API 每分鐘處理 token：2026-03-31（超過）')}-TK_SRC_DEM_011", 0, "tol", "照 Tokenomics 原紀錄抄錄"),
         ("v0.6.3：Fairwater 六情境倍數最小值（J7 結果 0.76）", "=MIN(PXQ_FW_Mult)", None, "info", "J7：倍數 0.76–0.98"),
@@ -608,7 +609,7 @@ def p6_checks(R, P6, S, rowof):
         ("P×Q 比值：2025 線性內插", f"=PxQ!$E${rw['m_ratio']}", None, "info", "A 段 1.118"),
         ("P×Q 對照：2025 雲端支出（Epoch 16）÷（GW × h），指數內插", f"=PxQ!$D${rw['x_mult']}", None, "info", "不進主序列"),
         ("P×Q 對照：2026 支出（Brockman 50）÷（GW × h），口徑二基準 GW", f"=PxQ!$J${rw['x_mult']}", None, "info", "不進主序列"),
-        ("v0.6.4 W2：第 8.4 節 D2 推導式（證據重現欄）超出容許誤差的項數", "=PXQ_D2ReconBad", 0, "eq", "容許誤差 INP_307（1%）；對 B 段 token帳 B10:D19、B34（Tokenomics 證據檔）"),
+        ("v0.6.4 W2：第 8.4 節 D2 推導式（證據重現欄）超出容許誤差的項數", "=PXQ_D2ReconBad", 0, "lewarn", "容許誤差 INP_307（1%）；對 B 段 token帳 B10:D19、B34（Tokenomics 證據檔）。v0.6.8 起超過只標 WARN："+_N),
         ("v0.6.4 W2：D2 Codex T／日，Q2 平均（w 基準、k＝1）", f"=PxQ!$E${rw['d2_q2']}", None, "info", "B 段 5.071；候選因子，不進基準 token 帳"),
         ("v0.6.4 W2：token 帳加入 D2 後 (A) 證據重現（w 基準、k＝1）", f"=PxQ!$E${rw['d2_la1']}", None, "info", "B 段 1.769；基準 token 帳（8.3 節）不變"),
     ]

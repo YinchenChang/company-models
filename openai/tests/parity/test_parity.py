@@ -173,7 +173,10 @@ def test_scenario_expected_results(model):
         for k, v in sc["inputs"].items():
             eng.set_key(k, v)
         errs = {eng.get("Checks", f"A{r}") for r in range(5, 200) if eng.get("Checks", f"E{r}") == "ERR"}
-        if want.get(sc["id"]):
+        if want.get(sc["id"]) == "C178":      # v0.6.8：C178 為 WARN 等級（Project 決定 b），情境應使該列為 WARN 或 ERR 以外的非 OK；不計入 CHK_Errors
+            row = next(r for r in range(5, 200) if eng.get("Checks", f"A{r}") == "C178")
+            assert eng.get("Checks", f"E{row}") in ("WARN", "ERR"), sc["id"]
+        elif want.get(sc["id"]):
             assert want[sc["id"]] in errs, (sc["id"], errs)
         assert eng.get_name("CHK_Errors") == len(errs)
         del eng
