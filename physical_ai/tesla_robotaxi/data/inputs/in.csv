@@ -1,0 +1,36 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+rh_fare,24.3,US$/趟,Verified,,,Gridwise Q3 2026 Rideshare Report https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,UberX 平均每趟車資（乘客付）,Gridwise 司機樣本，非 Uber 揭露,source
+rh_take,0.2244,比例,Verified,,,Gridwise Q3 2026 Rideshare Report https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,Uber 平台抽成中位數,同上,source
+drv_pm,2.65,US$/英里,Verified,,,Gridwise Q3 2026 Rideshare Report https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,Uber 司機每英里毛收入,同上,source
+trip_mi,=rh_fare*(1-rh_take)/drv_pm,英里/趟,Derived,,,車資 ×（1 − 抽成）÷ 司機每英里收入（Gridwise 三數相除）,,人類叫車平均行程長度（Gridwise 推算；顯示錨用）,v0.3 起不進市場基準（市場讀線，線 M_TRIP_MI 6.0）；只用於滲透頁錨 1,
+tip,0.08,比例,Assumed,,,Gridwise 未揭露小費率,,小費加成（乘客實付 ÷ 車資）,v0.3 起只用於滲透頁錨 1（不進模型價值；區間 5–15% 不另列敏感度）,
+vmt,3335.695,十億英里,Verified,,,FRED M12MTVUSM227NFWA（FHWA 12 個月移動 VMT，2026-08）https://fred.stlouisfed.org/series/M12MTVUSM227NFWA,,美國 12 個月移動車輛行駛里程（2026-08）,政府統計,source
+ldv_sh,0.9,比例,Assumed,0.85,0.92,扣除重卡、商用車；FHWA 分車種表未取用,,VMT 中可被 Robotaxi 取代的小客車占比,區間,
+p_own,0.77,US$/英里,Verified,0.56,0.77,AAA Your Driving Costs 2025 Fact Sheet https://newsroom.aaa.com/wp-content/uploads/2025/09/UPDATE-AAA-Fact-Sheet-Your-Driving-Cost-9.2025-1.pdf,,"自有車每英里全成本（AAA 2025，15,000 英里/年平均）",低＝AAA 小轎車 0.5587,source
+cf,1.0,倍,Assumed,1.0,1.5,不用開車、停車、保險的時間價值；無直接證據。v0.2 基準由 1.5 改 1.0（對帳 1 判斷題預設乙：價格 ≤ 0.77 全開、≥ 1.155 關閉、中間線性；上緣 1.5＝v0.1 設定）,,便利溢價：Robotaxi 每英里價格可高於自有車成本的倍數（轉換閘門門檻）,"區間 1.0–1.5；閘門＝MIN(1,MAX(0,(1.5×門檻−價)/(0.5×門檻)))：價≤門檻全開、價≥1.5×門檻關閉",
+lk,0.8,1/年,Assumed,0.6,1.2,—,,自有車轉換 S 曲線斜率（v0.3 起只用於 VMT 轉換）,區間；叫車滲透改讀線,
+lmid,2031,年,Assumed,2030,2032,—,,自有車轉換 S 曲線中點年,區間,
+mi_day,80600,英里/日,Interested-party,,,Basenor 轉述 Sawyer Merritt（2026-10-21）https://www.basenor.com/blogs/news/tesla-robotaxi-hits-80-600-miles-per-day-launches-first-responder-training-site,,Tesla 無人 Robotaxi 每日里程（2026-10）,社群轉述（Sawyer Merritt 為 Tesla 長期支持者）；Tesla 未在財報揭露,source
+mi_ytd,3100000,英里,Interested-party,,,Not a Tesla App，Tesla Robotaxi 里程與安全報告（資料 2026-01-22～10-18）https://notateslaapp.com/news/4860/tesla-names-next-robotaxi-cities-shares-miles-driven-safety-data,,Tesla 無人里程累計（2026-01-22～10-18，不含 Bay Area）,Tesla 自揭安全報告；有推升估值誘因,source
+fleet26,1500,台,Derived,1100,2000,"德州 TxDMV 名錄 1,302 台（2026-11-11）＋ Bay Area 約 100–170 台（Obi 抽樣期 156 台）",,Tesla Robotaxi 車隊（2026 年底，含 Bay Area 有安全員）,名錄＝已登記，不等於在營運；低／高為 Assumed,
+p26,1.8,US$/英里,Derived,1.4,2.1,Austin 3＋1.40×英里（5 英里＝2.00）、Cybercab 單趟 1.41、Bay Area 1.99/公里＝3.20/英里（有安全員）,,Tesla 2026 實收每英里價格（混合）,推算；混合權重 Assumed,
+tl_end,6.0,英里/趟,Assumed,4.11,7.1,線 1a M_TRIP_MI 6.0（4.5–7.1）；Obi 灣區 Tesla 每趟 4.1 英里,,Tesla 每趟付費英里 2035（2026 讀線 Obi 實測 tl0，線性收斂至此值）,對帳 2 判斷題 2 預設丙（收斂至全美叫車平均）；低＝乙（維持 4.11）；高＝線上緣 7.1,
+take,0.3,比例,Assumed,0.25,0.5,原檔（先前研究假設）2035 情境 75%（Tesla）／25%（車主）作上緣對照,,車主車輛里程的 Tesla 抽成,區間,
+tsla_opx_tgt,0.3,US$/英里,Interested-party,,,Not a Tesla App，Tesla Q3 2026 法說摘要（2026-10-22）https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,,Tesla 法說每英里營運成本目標（對照）,只作對照，不進模型；v0.2 營運成本讀線（見第 8 節），是否含折舊未明，有推升估值誘因,source
+veh27,32000,US$/台,Assumed,28000,38000,"Cybercab 個人版售價 29,990（法說後媒體）、Musk「低於 3 萬」為 Interested-party",,單車取得成本 2027（Cybercab 與 Model Y 混合）,區間,
+veh35,25000,US$/台,Assumed,20000,30000,"學習曲線；原檔（先前研究假設）Cybercab 23,000＋套件 2,000",,單車取得成本 2035,區間,
+util_k,1.0,倍,Assumed,0.8,1.2,v0.2 每車年付費英里＝線 Tesla 車隊加權每車每日付費英里 × 365 × 本乘數；線的稼動率是承重 Assumed／Derived（對帳 1 工程結論）,,稼動率乘數（對線每車每日付費英里 × 365 的調整；基準 1.0）,區間；只在 Sens 動,
+life,6,年,Assumed,5,8,原檔（先前研究假設）6 年,,車輛經濟壽命,區間,
+sga,0.15,比例,Assumed,0.1,0.25,訓練算力支出屬算力收支（只讀，本版未取得），不在此列,,平台、研發分攤、管銷 ÷ 營收（不含訓練算力）,區間,
+tax,0.21,比例,Assumed,0.15,0.25,美國聯邦 21%；分部虧損可抵 Tesla 合併所得,,稅率,區間,
+wc,0.0,比例,Assumed,-0.05,0.05,乘客預付、無應收；近零,,營運資金增加 ÷ 營收增量,區間,
+rf,0.0515,比例,Verified,,,Trading Economics 美國 10 年期公債（2026-11-13 約 5.15%）https://tradingeconomics.com/united-states/government-bond-yield/news/598729,,美國 10 年期公債殖利率（2026-11-13）,—,source
+beta,2.0,倍,Assumed,1.6,2.4,兩個來源的 Blume 調整值本版未取得；以 Tesla 長期高 β 為區間,,β（Tesla，Blume 調整）,區間；待補兩來源,
+erp,0.05,比例,Assumed,0.04,0.06,DCF 規格預設 5%（敏感度 4–6%）,,股權風險溢酬,—,
+g_cap,0.03,比例,Assumed,0.02,0.04,"DCF 規格：g＝MIN(3%, rf)",,永續成長率上限,—,
+ronic_sp,0.0,比例,Assumed,,0.05,DCF 規格預設 RONIC＝WACC,,RONIC − WACC,—,
+val_date,"=DATE(2026,11,16)",日期,Assumed,,,成品日,,評價日,—,
+px,379.78,US$,Verified,,,heygotrade（2026-11-10 收盤）https://www.heygotrade.com/en/news/tesla-tsla-stock-news-november-11-2026/,,TSLA 收盤價（2026-11-10，逾期 3 個交易日）,只作對照，不進模型,source
+mcap,1500,十億美元,Verified,,,heygotrade（2026-11-10 收盤）https://www.heygotrade.com/en/news/tesla-tsla-stock-news-november-11-2026/,,TSLA 市值（2026-11-10）,只作對照，不進模型,source
+waymo_val,126,十億美元,Verified,,,"Fortune，Waymo 1,260 億美元估值、Other Bets Q3 2026（2026-10-30）https://fortune.com/2026/10/30/waymo-126-billion-alphabet-372-million-2-05-billion-google",,Waymo 最近一輪融資估值（2026-02，160 億美元輪）,只作對照，不進模型,source
+waymo_wk,40,萬趟/週,Interested-party,,,"Fortune，Waymo 1,260 億美元估值、Other Bets Q3 2026（2026-10-30）https://fortune.com/2026/10/30/waymo-126-billion-alphabet-372-million-2-05-billion-google",,Waymo 每週付費趟數（2026-02 宣布時）,Waymo 自揭里程碑；只作對照，不進模型,source
