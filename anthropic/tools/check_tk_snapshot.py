@@ -22,15 +22,24 @@ sys.path.insert(0, str(REPO / "builder"))
 from tk_link import NONNV_STATUS, table_lookup  # noqa: E402
 
 
-def tk_values(tk_dir: Path):
-    cur = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
-    wb = openpyxl.load_workbook(tk_dir / "model" / cur, data_only=True)
+def tk_values(tk_dir: Path, source: str = "snapshot"):
+    if source == "xlsx":
+        cur = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
+        wb = openpyxl.load_workbook(tk_dir / "model" / cur, data_only=True)
+    else:
+        sys.path.insert(0, str(REPO.parent / "tools" / "tokenomics"))
+        from snapshot_workbook import open_snapshot
+        wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
+        cur = wb.path.name
     out = {}
     for n, d in wb.defined_names.items():
         m = re.match(r"^(?:'([^']+)'|([^!]+))!\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$", d.attr_text)
         if not m:
             continue
-        ws = wb[m.group(1) or m.group(2)]
+        try:
+            ws = wb[m.group(1) or m.group(2)]
+        except KeyError:
+            continue
         from openpyxl.utils import column_index_from_string as ci
         c1, r1 = ci(m.group(3)), int(m.group(4))
         c2 = ci(m.group(5)) if m.group(5) else c1
@@ -42,10 +51,12 @@ def tk_values(tk_dir: Path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
+    ap.add_argument("--tk-source", choices=("snapshot", "snapshot-baseline", "xlsx"), default="snapshot",
+                    help="比對對象：snapshot＝Tokenomics 名稱快照（預設）；snapshot-baseline＝v22.6 基線；xlsx＝CURRENT 活頁簿")
     ap.add_argument("--model", type=Path)
     ap.add_argument("--md", type=Path)
     a = ap.parse_args()
-    cur, tk, tkwb = tk_values(a.tk_dir)
+    cur, tk, tkwb = tk_values(a.tk_dir, a.tk_source)
     wb = openpyxl.load_workbook(a.model or current_model_path(), data_only=False)
     ws = wb["TK_Link"]
     snap_file, snap_ver = ws["B3"].value, ws["B4"].value
@@ -80,7 +91,7 @@ def main():
         bad += 0 if same else 1
     from collections import Counter
     cnt = Counter(s for _, s, _ in rows)
-    head = f"快照 {snap_file}（{snap_ver}） vs Tokenomics CURRENT {cur}：{dict(cnt)}"
+    head = f"快照 {snap_file}（{snap_ver}） vs Tokenomics {a.tk_source} {cur}：{dict(cnt)}"
     print(head)
     for n, s, why in rows:
         if s != "OK":
