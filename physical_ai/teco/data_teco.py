@@ -98,11 +98,13 @@ QNOTE = ["註：法說摘要的事業群金額取到億元；占比取到小數�
 
 # ---------------- In 列 ----------------
 # (鍵, 項目, 單位, 低, 基準, 高, 標記, 來源1, 來源2／說明, 來源誘因)
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
 def inp(k, lab, u, lo, b, hi, tag, s1, s2="", inc=""):
     assert not re.fullmatch(r"[A-Za-z]{1,3}[0-9]+", k) and not re.match(r"[RrCc][0-9]", k), k
-    ROWS.append((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO))
+    ROWS.append(_tdb.own_row((k, lab, u, lo, b, hi, tag, s1, s2, inc if (inc or tag != "Interested-party") else CO), _tdb_os.path.join(HERE, "data_teco.py")))   # 本檔由 build_teco.py 以 exec 載入：__file__ 是 build_teco.py，要指明本檔
 
 sec("A. 市場資料與日期")
 inp("px", "股價（2026-11-20 收盤）", "元", None, 51.9, None, "Verified", YCL + "：1504.TW 2026-11-20 收盤 51.90（檔內 51.900002）", "同檔 2026-11-19 收盤 56.80；資料商頁面 2026-10-16 報價 69.70（只作背景）")
