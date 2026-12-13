@@ -733,8 +733,11 @@ def test_tk_snapshot_baseline_equals_v22_6_xlsx():
 
     b = read_snapshot(snap_dir, source="snapshot-baseline")
     x = read_snapshot(tk, source="xlsx")
-    assert len(b["rows"]) == len(x["rows"]) == 108 and len(b["pending"]) == len(x["pending"]) == 0
-    same(b["rows"], x["rows"], "name")
+    # IF_TokGW_Terra：v22.6 活頁簿有、名稱快照（a5be5ee）尚未收錄 → baseline 列為待提供（Tokenomics 缺口）；其餘 108 名逐字相同
+    assert len(b["rows"]) == 108 and len(x["rows"]) == 109 and len(b["pending"]) == 1 and len(x["pending"]) == 0
+    assert b["pending"][0]["name"] == "IF_TokGW_Terra" and "IF_TokGW_Terra" in {r["name"] for r in x["rows"]}
+    same(b["rows"], [r for r in x["rows"] if r["name"] != "IF_TokGW_Terra"], "name")
+    assert b["version"].endswith("（v22.6 基線）") and b["version"].startswith("textdb@")
     assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]
     nb, nx = read_nonnv(snap_dir, source="snapshot-baseline"), read_nonnv(tk, source="xlsx")
     assert len(nb) == len(nx) == 21
