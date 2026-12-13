@@ -821,7 +821,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     tk9_html = "".join(f"<tr><td>{lab}</td><td>{n(nm_, None, 'f2', 'v018')}</td><td>{n(nm_, None, 'f2')}</td></tr>" for lab, nm_ in tk9)
     ev9_cols = [("v0.1.1（TK v5.26）", "v011"), ("v0.1.2（v18.0）", "v012"), ("v0.1.3（v19.0）", "v013"), ("v0.1.4（v19.1）", "v014"), ("v0.1.5–v0.1.6（v21.2）", "v016"),
                 ("v0.1.7–v0.1.8（v21.7）", "v018"), ("v0.1.9（v21.10）", "v019"), (f"v0.2.6 現行（{tk_ver}）", "base")]
-    ev9_html = "".join(f'<tr class="{"em" if em else ""}"><td>{lab}</td>' + "".join(f"<td>{n(ref, None, 'f3', sc)}</td>" for _l, sc in ev9_cols) + "</tr>"
+    ev9_html = "".join(f'<tr class="{"em" if em else ""}"><td>{lab}</td>' + "".join(f"<td>{(n_orig(ref, None, 'f3', 'base') if sc == 'base' else n(ref, None, 'f3', sc))}</td>" for _l, sc in ev9_cols) + "</tr>"
                        for lab, ref, em in (("η（2025）", "ETA_Eta", True), ("f_P 計價口徑", "ETA_fP", False), ("f_U 利用率", "ETA_fU", False), ("f_W 工作負載組合", "ETA_fW", False),
                                             ("未解釋殘差（不計生產折減）", "ETA_Resid", False), ("未解釋殘差（計入生產折減）", "ETA_Resid2", True)))
     S.append(f"""<section id="s1h"><h2><span class="no">①之八</span>v{ver} 更新了什麼：Tokenomics v21.7 → v21.10（TPU v7、Trainium3 產出比改 FP8 對齊）</h2>
@@ -1244,7 +1244,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
 </tbody></table></div>
 <p class="note">「只換 Luna」＝只有 IF_TokGW_Luna 取 v19.1、其餘 38 個名稱維持 v19.0；「只換其餘 38」相反。其餘 38 個名稱（IF_FullCost*、IF_Alloc*、L1_RevGW_PQ_VR200* 等）本模型只對照或快照，不進命題輸出；逐名稱新舊值見報告 ①。</p>
 <h3>η 與殘差：各 TK 版本（診斷；η 以外的因子為比值，TK 整體產能放大時不動）</h3>
-<div class="tw"><table><thead><tr><th>項目</th>{"".join(f"<th>{l}</th>" for l, _s in ev_cols)}<th>v0.1.5 ÷ v0.1.3</th></tr></thead><tbody>
+<div class="tw"><table><thead><tr><th>項目</th>{"".join(f"<th>{l}</th>" for l, _s in ev_cols)}<th>v0.1.9 ÷ v0.1.3</th></tr></thead><tbody>
 {"".join(ev_rows)}
 </tbody></table></div>
 <p class="note">殘差＝η ÷（f_P × f_U × f_W）；「計入生產折減」列把 f_U 再乘 TK 生產折減。與 TK 的 OpenAI 口徑 L1_GapUnexplained {cell(V, erow("TK 落差 5"), None, "f2")}（v0.1.3 為 {cell(V, erow("TK 落差 5"), None, "f2", "v013")}）並排：本模型殘差倒數（計入生產折減）{cell(V, erow("殘差倒數（TK 方向；計入"), None, "f2")}，為 TK 的 {cell(V, erow("比值：本模型殘差倒數"), None, "f3")} 倍；兩者口徑不同（Anthropic 對 OpenAI），只作並排。</p>
