@@ -44,11 +44,11 @@ flips:
   - {id: f_rd, label: 2030 差額轉正所需研發占比 2030 目標（開關＝1）, key: INP_110, lo: 0.02, hi: 0.7, target: gap30, fixed: {INP_120: 1}}
   - {id: f_task, label: 2030 差額轉正所需 2H26 任務數成長, key: INP_038, lo: 2.24, hi: 20, target: gap30}
   - {id: f_util, label: （只列，不列入翻轉點：η 同步重校準造成）2030 差額轉正所需 Coding Plan 額度使用率, key: INP_060, lo: 0.15, hi: 0.9, target: gap30}
-  # 命題 2：2030 前累計外部資金需求＝0
-  - {id: f_rdfee_ext, label: 2030 前不需外部資金所需研發項下算力費占比, key: INP_137, lo: 0.05, hi: 0.718, target: cum30}
-  - {id: f_inffee_ext, label: 2030 前不需外部資金所需營業成本計算服務費占 API 銷售成本（INP_102）, key: INP_102, lo: 0.0, hi: 1.0, target: cum30}
+  # 命題 2：2030 前累計外部資金需求＝0。v0.1.9 起基準已為 0，故往「變差」的方向搜尋翻轉點（INP_137 0.718→0.8、INP_136 0→0.2、INP_100／INP_110 原範圍）；INP_102 基準＝上限 1.0，無更差的一側，結果為 None
+  - {id: f_rdfee_ext, label: 2030 前不需外部資金所需研發項下算力費占比, key: INP_137, lo: 0.718, hi: 0.8, target: cum30}
+  - {id: f_inffee_ext, label: 2030 前不需外部資金所需營業成本計算服務費占 API 銷售成本（INP_102）, key: INP_102, lo: 1.0, hi: 1.0, target: cum30}
   - {id: f_px_ext, label: 2030 前不需外部資金所需每 GW 價格年變動率, key: INP_100, lo: -0.5, hi: 0, target: cum30}
-  - {id: f_mgm_ext, label: 出現外部資金需求的最低毛利門檻（低於此值 2030 前不需外部資金）, key: INP_136, lo: -0.5, hi: 0, target: cum30}
+  - {id: f_mgm_ext, label: 出現外部資金需求的最低毛利門檻（低於此值 2030 前不需外部資金）, key: INP_136, lo: 0, hi: 0.2, target: cum30}
   - {id: f_task_ext, label: 2030 前不需外部資金所需 2H26 任務數成長, key: INP_038, lo: 2.24, hi: 20, target: cum30}
   - {id: f_rd_ext, label: 2030 前不需外部資金所需研發占比 2030 目標（開關＝1）, key: INP_110, lo: 0.02, hi: 0.7, target: cum30, fixed: {INP_120: 1}}
   - {id: f_util_ext, label: （只列）2030 前不需外部資金所需 Coding Plan 額度使用率, key: INP_060, lo: 0.15, hi: 0.9, target: cum30}

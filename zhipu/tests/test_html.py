@@ -179,6 +179,9 @@ def test_narrative_claims(engine, loc):
         assert abs(g30(sc)) < 1, f"{sc}：2030 差額不≈0"
     # v0.1.9：基準累計外部資金需求已為 0，三個命題 2 翻轉情境（flip_*_ext）移除；改驗：基準本身 2030 累計外部資金需求 0
     assert abs(c30("base")) < 1e-9, "基準 2030 累計外部資金需求不為 0"
+    # 命題 2 的翻轉點（往變差方向）：在翻轉值上 2030 累計外部資金需求剛好由 0 轉正（容差 1 億），且翻轉值落在基準的變差一側
+    for sc in ("flip_rdfee_ext", "flip_mgm_ext", "flip_px_ext", "flip_rd_ext"):
+        assert 0 <= c30(sc) < 1, f"{sc}：翻轉值上 2030 累計外部資金需求應剛轉正（0–1 億）"
     assert abs(g30("px_m25") - gap[5]) < 1e-6, "『每 GW 價格降 25% 時 2030 差額與基準相同（租價下限）』不成立"
     assert g30("task_hi") < 0, "『2H26 任務數成長取高仍不轉正』不成立"
     assert abs(g30("eta_old") - gap[5]) < 1e-6, "『η 新舊兩法的命題結果相同』不成立"

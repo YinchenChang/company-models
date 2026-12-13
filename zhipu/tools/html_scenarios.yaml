@@ -34,5 +34,9 @@ scenarios:
   # 命題 1（2030 每 VR 等值 GW 差額＝0）：只剩研發項下算力費占比；每 GW 價格、最低毛利、研發占比路徑、2H26 任務成長、營業成本計算服務費占比在搜尋範圍內不存在
   flip_rdfee: {label: 翻轉點：研發項下算力費占研發開支（命題 1）, set: {INP_137: {flip: f_rdfee}}}
   flip_util: {label: 只列：Coding Plan 額度使用率（η 同步重校準的假象，不列入翻轉點）, set: {INP_060: {flip: f_util}}}
-  # 命題 2（2030 前累計外部資金需求＝0）：v0.1.9（Tokenomics 改讀文字資料庫）起基準本身已為 0，翻轉點搜尋無轉折（敏感度 JSON 的 f_*_ext 為 None），
-  # 原 flip_rdfee_ext、flip_inffee_ext、flip_mgm_ext 三個情境移除（v0.1.8 的值：研發項下算力費占比 ≤ 0.71、計算服務費占比 ≤ 0.96、最低毛利 ≤ −0.9%，見 docs/reports/20261022_v0.1.1_敏感度.json）
+  # 命題 2（2030 前累計外部資金需求＝0；v0.1.9 起往「變差」方向的翻轉點）：
+  flip_rdfee_ext: {label: 翻轉點：研發項下算力費占研發開支（命題 2；往 0.8 方向）, set: {INP_137: {flip: f_rdfee_ext}}}
+  flip_mgm_ext: {label: 翻轉點：供應商最低毛利（命題 2；往 0.2 方向）, set: {INP_136: {flip: f_mgm_ext}}}
+  flip_px_ext: {label: 翻轉點：每 GW 價格年變動（命題 2；降幅縮小）, set: {INP_100: {flip: f_px_ext}}}
+  flip_rd_ext: {label: 翻轉點：研發占比 2030 目標（命題 2；開關＝1）, set: {INP_120: 1, INP_110: {flip: f_rd_ext}}}
+  # v0.1.9：基準累計外部資金需求已為 0，故改往變差方向搜尋（docs/reports/20261213_v0.1.9_敏感度.json）；v0.1.8 當時的三個翻轉值（研發項下算力費占比 ≤ 0.71、計算服務費占比 ≤ 0.96、最低毛利 ≤ −0.9%）僅作歷史對照，見 docs/reports/20261022_v0.1.1_敏感度.json；INP_102 基準已是上限 1.0，無更差的一側

@@ -105,7 +105,8 @@ def main():
         if n in orr:
             nv = [new_ws.cell(r, c).value for c in range(10, 25)]
             ov = [old_ws.cell(orr[n], c).value for c in range(10, 25)]
-            if nv != ov:
+            same = len(nv) == len(ov) and all((x == y) or (isinstance(x, (int, float)) and isinstance(y, (int, float)) and abs(x - y) <= 1e-9 * max(abs(x), abs(y), 1e-300)) for x, y in zip(nv, ov))
+            if not same:   # v0.1.9：相對誤差 1e-9 內視為相同（避免浮點尾數造成假差異）
                 diff.append(n)
                 vals[n] = dict(old=ov, new=nv)
     groups = {g: [n for n in diff if classify(n, a.preset) == g] for g in (1, 2, 3, 4, 5)}

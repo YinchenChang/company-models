@@ -950,16 +950,16 @@
    "id": "f_rdfee_ext",
    "label": "2030 前不需外部資金所需研發項下算力費占比",
    "key": "INP_137",
-   "lo": 0.05,
-   "hi": 0.718,
+   "lo": 0.718,
+   "hi": 0.8,
    "target": "cum30",
-   "value": null
+   "value": 0.7235654296875
   },
   {
    "id": "f_inffee_ext",
    "label": "2030 前不需外部資金所需營業成本計算服務費占 API 銷售成本（INP_102）",
    "key": "INP_102",
-   "lo": 0.0,
+   "lo": 1.0,
    "hi": 1.0,
    "target": "cum30",
    "value": null
@@ -977,10 +977,10 @@
    "id": "f_mgm_ext",
    "label": "出現外部資金需求的最低毛利門檻（低於此值 2030 前不需外部資金）",
    "key": "INP_136",
-   "lo": -0.5,
-   "hi": 0,
+   "lo": 0,
+   "hi": 0.2,
    "target": "cum30",
-   "value": null
+   "value": 0.0047363281250000005
   },
   {
    "id": "f_task_ext",

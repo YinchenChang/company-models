@@ -109,8 +109,8 @@ def resolve_overrides(scn_id: str, loc: Locator, cfg: dict | None = None) -> dic
         elif isinstance(spec, dict) and "flip" in spec:
             flips = flips or _flip_values(cfg)
             v = flips[spec["flip"]]
-        elif isinstance(spec, (int, float)) and spec == 0:
-            v = 0
+        elif isinstance(spec, (int, float)) and not isinstance(spec, bool):
+            v = spec
         else:
             raise ValueError(f"{scn_id}.{name}: 不支援的寫法 {spec!r}")
         if v is None:
@@ -523,13 +523,17 @@ def render(V: Values, model: Path, ver: str, stamp: str, cfg: dict) -> str:
     if ext0 > 0:
         ext_lead = f'模型基準 2030 前累計外部資金需求只有 {n("FND_ExtNeedCum", Y, "f1")} 億（{n("FND_FirstGapYear", None, "yrt")} 年補足最低現金），'
         ext_must = ""
-        ext_flip_li = '<li><b>命題 2（2030 前不需外部資金）</b>：本版基準 2030 累計外部資金需求大於 0；翻轉值見敏感度 JSON（docs/reports/20261213_v0.1.9_敏感度.json）。</li>'
+        ext_flip_li = f'<li><b>命題 2（2030 前不需外部資金）</b>：本版基準 2030 累計外部資金需求大於 0；翻轉值見敏感度 JSON（{Path(cfg["flips_json"]).name}）。</li>'
         ext_s6 = f'模型基準只在 2030 年為補足最低現金需要 {n("FND_ExtNeedCum", Y, "f1")} 億（年底現金 {n("FND_CashEnd", Y, "f0")}，不是現金歸零）'
     else:   # v0.1.9：TK 換版後基準不再出現外部資金需求（資金需求隨 TK 版本消失，見 README v0.1.9 與報告）
-        ext_lead = f'模型基準 2026–2030 累計外部資金需求為 {n("FND_ExtNeedCum", Y, "f1")} 億（首次缺口年：{n("FND_FirstGapYear", None, "yrt")}；2030 年底現金 {n("FND_CashEnd", Y, "f0")} 億，高於最低現金；v0.1.8 為 2030 年需 7.5 億，隨 Tokenomics 換版〔每 GW 成本下降〕消失），'
+        ext_lead = f'模型基準 2026–2030 累計外部資金需求為 {n("FND_ExtNeedCum", Y, "f1")} 億（首次缺口年：{n("FND_FirstGapYear", None, "yrt")}；2030 年底現金 {n("FND_CashEnd", Y, "f0")} 億，只比最低現金多約 {n("FND_CashEnd", Y, "f0")}−{n("FND_MinCash", Y, "f0")} 億，餘裕很薄；v0.1.8 為 2030 年需 7.5 億，隨 Tokenomics 換版消失：每 token 單位成本下降〔Luna prefill 0.0553→0.0473、decode 0.579→0.491，約 −14%〕使所需 GW 減少），'
         ext_must = "（本版已成立）"
-        ext_flip_li = '<li><b>命題 2（2030 前不需外部資金）</b>：本版基準已成立（累計 0），沒有翻轉點可列；v0.1.8 基準下的三個翻轉值（研發項下算力費占比 ≤ 0.71、營業成本計算服務費占 API 銷售成本 ≤ 0.96、供應商最低毛利 ≤ −0.9%）隨 Tokenomics 換版失去意義。</li>'
-        ext_s6 = f'模型基準 2026–2030 累計外部資金需求 {n("FND_ExtNeedCum", Y, "f1")} 億（2030 年底現金 {n("FND_CashEnd", Y, "f0")}，高於最低現金；v0.1.8 基準為 2030 年需 7.5 億，隨 Tokenomics 換版消失）'
+        ext_flip_li = (f'<li><b>命題 2（2030 前不需外部資金；基準已成立，往變差方向的翻轉點）</b>：每 GW 價格年降幅縮到 {n("INP_100", None, "pct1", "flip_px_ext")}（基準 {n("INP_100", None, "pct1")}）、'
+                       f'或研發占比 2030 目標超過 {n("INP_110", None, "pct1", "flip_rd_ext")}（基準 {n("INP_110", None, "pct0")}）、'
+                       f'或研發項下算力費占比超過 {n("INP_137", None, "pct1", "flip_rdfee_ext")}（基準 {n("INP_137", None, "pct1")}）、'
+                       f'或供應商最低毛利超過 {n("INP_136", None, "pct1", "flip_mgm_ext")}（基準 {n("INP_136", None, "pct0")}），2030 前就需要外部資金；'
+                       f'營業成本計算服務費占 API 銷售成本基準已是上限 100%，沒有更差的一側。v0.1.8 當時（基準有 7.5 億缺口）的翻轉值為研發項下算力費占比 ≤ 0.71、計算服務費占比 ≤ 0.96、供應商最低毛利 ≤ −0.9%，僅作歷史對照。</li>')
+        ext_s6 = f'模型基準 2026–2030 累計外部資金需求 {n("FND_ExtNeedCum", Y, "f1")} 億（2030 年底現金 {n("FND_CashEnd", Y, "f0")}，只比最低現金 {n("FND_MinCash", Y, "f0")} 多約 {n("FND_CashEnd", Y, "f0")}−{n("FND_MinCash", Y, "f0")} 億，餘裕很薄；v0.1.8 基準為 2030 年需 7.5 億，隨 Tokenomics 換版消失）'
     S.append(f"""<section id="s1"><h2><span class="no">①</span>命題與一句話結論（兩種讀法）</h2>
 <p class="note">命題：智譜（02513.HK）每 VR 等值 GW 的年營收，能否覆蓋每 GW 年全成本？若不能，缺口要多少外部資金、由誰補？</p>
 <p class="lead">不能，而且 2028 年後不再收斂。依招股章程更正算力費口徑（r2 P1）並設每 GW 算力租價下限（供應商不長期賠本出租）後，基準 2030 年每 VR 等值 GW 差額 {n("COST_PropGap_VR", Y, "f0")} RMB 億（{n("COST_PropGap_VR_USD", Y, "f1")} $B），覆蓋率 {n("COST_Coverage", Y, "pct0")}；2028–2030 差額 {n("COST_PropGap_VR", 2028, "f0")}／{n("COST_PropGap_VR", 2029, "f0")}／{n("COST_PropGap_VR", 2030, "f0")}。資金面，{ext_lead}但這個結論可信度低（見下）。</p>
@@ -703,14 +707,14 @@ Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它�
 <li><b>Coding Plan 額度使用率 {n("INP_060", None, "f2")}（INP_060；#13、#56、#66）</b>：擺幅大（取高／低 2030 差額 {n("COST_PropGap_VR", Y, "f0", "util_hi")}／{n("COST_PropGap_VR", Y, "f0", "util_lo")}），但主要經由 η 重校準，不是經濟機制。</li>
 <li><b>2H26 API 任務數成長 +{n("INP_038", None, "pct0")}（INP_038；#15、#27）</b>：取低／高時 2030 營收淨額 {n("REV_NetCapped", Y, "f1", "task_lo")}／{n("REV_NetCapped", Y, "f1", "task_hi")}（基準 {n("REV_NetCapped", Y, "f1")}），但差額仍為負（成本同步增加）。</li>
 </ol>
-<p class="note">Z1–Z4 共 101 項已套用預設的全表：<code>docs/reports/20261008_v0.1.md</code> ④；r2（招股章程 P1–P5＋Z5b V1–V9）修正與前後對照：<code>docs/reports/20261008_v0.1-r2_查核修正.md</code>；敏感度原始輸出 <code>20261008_v0.1-r2_敏感度.json</code>。</p>
+<p class="note">Z1–Z4 共 101 項已套用預設的全表：<code>docs/reports/20261008_v0.1.md</code> ④；r2（招股章程 P1–P5＋Z5b V1–V9）修正與前後對照：<code>docs/reports/20261008_v0.1-r2_查核修正.md</code>；敏感度原始輸出 <code>{Path(cfg["flips_json"]).name}</code>。</p>
 </section>""")
 
     # ── ⑪ 資料與版本 ──
     S.append(f"""<section id="s11"><h2><span class="no">⑪</span>資料與版本</h2>
 <dl>
 <dt>Excel</dt><dd><code>{html.escape(model.name)}</code>（v{ver}；唯一計算引擎；本頁同資料夾附 xlsx）</dd>
-<dt>Tokenomics</dt><dd>{html.escape(str(tk_ver))}（<code>{html.escape(str(tk_file))}</code>），master <code>{html.escape(str(tk_sha))}</code>，讀取日 {html.escape(str(tk_date))}</dd>
+<dt>Tokenomics</dt><dd>{html.escape(str(tk_ver))}（<code>{html.escape(str(tk_file))}</code>），checkout HEAD <code>{html.escape(str(tk_sha))}</code>，讀取日 {html.escape(str(tk_date))}</dd>
 <dt>OpenAI 對照</dt><dd><code>{html.escape(str(V.get("OAI_File")))}</code>（{html.escape(str(V.get("OAI_Ref")))}；SHA-256 <code>{html.escape(str(V.get("OAI_SHA256")))[:12]}…</code>）</dd>
 <dt>資料日期</dt><dd>SRC_ZP 最新文件日期 {latest_src_date(model)}（含招股章程 2025-12-30 擷取 SRC_ZP_611–1054）；股價 2026-10-07；匯率 2026-09-28 中間價；模型日期 {date_disp}</dd>
 <dt>檢查</dt><dd>CHK_Errors＝{n("CHK_Errors", None, "f0")}（Checks {checks_range(model)}；WARN：ARR 差距兩項、η 範圍一項（1H26）、η 上調一項）</dd>
