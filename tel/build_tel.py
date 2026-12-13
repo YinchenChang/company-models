@@ -121,8 +121,8 @@ for s in SC:
 inp("g_tail", "CY2030 設備市場相對 CY2029（三情境相同；市場層只到 2029）", "%", -0.10, 0.0, 0.10, "Assumed", "無：FY2029＝3/4 × CY2029 ＋ 1/4 × CY2030，需要 CY2030；基準持平", "Sens 列 ±10%")
 for k, l in (("wfe", "SEMI 晶圓前段設備（WFE）"), ("fl", "SEMI 代工與邏輯設備"), ("dr", "SEMI DRAM 設備"), ("nd", "SEMI NAND 設備")):
     inp(f"semi_{k}26", f"{l} CY2026（對帳用）", "US$B", None, SEMI[k][0][1], None, "Interested-party", SEMI[k][1], "SEMI 2026-07 年中預測（設備商協會，傾向樂觀）；只用於 Recon")
-inp("co_wfe26", "公司說法：WFE 市場 CY2026", "US$B", None, 160.0, None, "Interested-party", QAQ2 + "：約 160B（邏輯與代工約 60%、記憶體約 40%；DRAM 高 40 億級、NAND 中 10 億級、邏輯代工高 80 億級、其他約 10）", "公司 2026-10-30 較 7 月上修；只用於 Recon")
-inp("co_wfe27", "公司說法：WFE 市場 CY2027", "US$B", None, 210.0, None, "Interested-party", QAQ2 + "：超過 210B（DRAM 低 70 億級、NAND 高 10 億級、邏輯代工約 100、其他低 10 億級）；CY2028 無數字，客戶討論無放緩跡象", "公司稱 CY2027 為客戶資本支出計畫加總，另有上行空間；只用於 Recon")
+inp("co_wfe26", "公司說法：WFE 市場 CY2026", "US$B", None, 160.0, None, "Interested-party", QAQ2 + "：約 160B（邏輯與代工約 60%、記憶體約 40%；DRAM 四百多億美元（high-$40B）、NAND 一百多億美元（mid-$10B）、邏輯代工八百多億美元（high-$80B）、其他約 100 億美元）", "公司 2026-10-30 較 7 月上修；只用於 Recon")
+inp("co_wfe27", "公司說法：WFE 市場 CY2027", "US$B", None, 210.0, None, "Interested-party", QAQ2 + "：超過 210B（DRAM 七百多億美元（low-$70B）、NAND 一百多億美元（high-$10B）、邏輯代工約 1,000 億美元、其他一百多億美元（low-$10B））；CY2028 無數字，客戶討論無放緩跡象", "公司稱 CY2027 為客戶資本支出計畫加總，另有上行空間；只用於 Recon")
 inp("co_dr26", "公司說法：DRAM 設備 CY2026", "US$B", None, 48.0, None, "Interested-party", QAQ2 + "：high-$40B range（取 48）", "只用於 Recon")
 inp("co_nd26", "公司說法：NAND 設備 CY2026", "US$B", None, 15.0, None, "Interested-party", QAQ2 + "：mid-$10B range（取 15）", "只用於 Recon")
 
