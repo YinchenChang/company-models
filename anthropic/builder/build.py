@@ -242,7 +242,7 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
-        ("v0.2.6 更新", f"Tokenomics 來源由 v21.10 活頁簿（master eded8e6）改為文字資料庫名稱快照（{sn['file']}；版本字串 {sn['version']}）：TK_Link 的 108 個具名範圍與 21 格讀表（NonNV、PUE）全部由快照供值，名稱清單與列位不變；"
+        ("v0.2.6 更新", f"Tokenomics 來源由 v21.10 活頁簿（master eded8e6）改為文字資料庫名稱快照（{sn['file']}；版本字串 {sn['version']}）：TK_Link 的 109 個具名範圍與 21 格讀表（NonNV、PUE）全部由快照供值，名稱清單與列位不變；"
                         "公式邏輯、SRC_ANT、Inputs、OAI_Link（仍為 OpenAI v0.6.4）不變。變動只在 TK 值與其連動的公式結果（兩段：v21.10 → v22.6、v22.6 → 文字資料庫現行值）；逐名與輸出變動與歸因見 docs/reports/20261213_v0.2.6.md。"),
         ("v0.2.5 更新", "評價股數補計 Amazon 滾存可轉換票據（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07）：S-1/A 第 2 號修訂第 25 頁股數表 Additional Adjustments 列 Rollover notes 1,563,617,444 股（Amazon 不豁免 12% 持股上限，IPO 時只轉 276.83M 股，其餘改發無息滾存票據、每季在上限內轉換；第 63–64、172 頁）。"
                         "依個股 DCF 標準規格 v1.1.3 第 3a 節（現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍 ≥ 3 倍）視為已轉換：股數計入（Inputs val_roll_switch＝1；0＝v0.2.4 口徑），帳面公允價值 110.873 不列債務、只對照。"

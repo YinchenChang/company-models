@@ -43,7 +43,7 @@ V19B_NAMES = ["IF_UtilActual", "IF_UtilActual_Lo", "IF_UtilActual_Hi", "L1_TokGW
 V19B_NAMES += ["IF_ProdDerate"]
 # v0.1.7（工作單 W2：自建資本支出 GW 法，廠房依 lag 提前入帳，與 Wattonomics Gap 頁同一套）：每 GW 資本支出拆 IT 與廠房（Interface 具名範圍）；列在最後（新列加在尾端）
 V17_NAMES = ["IF_CapexIT", "IF_CapexFacility"]
-# v0.2.6：EtaDiag f_W 補第 4 層（Terra）需要 IF_TokGW_Terra；Tokenomics 名稱快照（a5be5ee）尚未收錄（活頁簿 v22.6 有）→ 列為待提供（Tokenomics 缺口），快照收錄後自動取值
+# v0.2.6：EtaDiag f_W 補第 4 層（Terra）需要 IF_TokGW_Terra；Tokenomics 名稱快照 f2907cf 起收錄；若讀到未收錄的舊快照則列為待提供（Tokenomics 缺口），收錄後自動取值
 V17_NAMES += ["IF_TokGW_Terra"]
 PENDING_NOTE = "待 Tokenomics 提供"
 

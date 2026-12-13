@@ -271,14 +271,14 @@ def build(ctx):
         note="TK 方向（L1_GapUtil＝IF_Util ÷（實際 × 生產折減））約為本因子倒數再除以生產折減；本列（第二節）不計生產折減，計入者見第七節 f_U×生產折減（v0.1.4）", name="ETA_fU")
 
     sec("四、工作負載（層級）組合因子 f_W ＝ TK 參考層級組合下 2025 機隊每 GW 付費產能 ÷ 本模型付費層級組合下的同一機隊每 GW 付費產能（兩者同一基準利用率、同一機隊組成）")
-    # B4_MixPaid 現為 4 格（Luna／Sol／Terra／Astra；Tokenomics v22.0 B3 起；TK_Link 列 J:M）。第 4 層 Terra 需要 IF_TokGW_Terra（每 GW 總產出）：
+    # B4_MixPaid 現為 4 格（Cap_In 第 30 列表頭順序＝Luna／Sol／Astra／Terra；Tokenomics v22.0 B3 起；TK_Link 列 J:M）。第 4 層 Terra 需要 IF_TokGW_Terra（每 GW 總產出）：
     # 名稱快照收錄後（snap 列狀態 OK）f_W 依 4 層加權；尚未收錄時 Terra 占比只列示、不進加權（f_W 沿用 3 層，註記於列）
     terra_ok = any(r["name"] == "IF_TokGW_Terra" for r in ctx.snap["rows"])
     for key, lab, ix in (("mx_low", "TK 參考付費層級組合（B4_MixPaid）：低層（Luna）", 1), ("mx_mid", "TK 參考付費層級組合（B4_MixPaid）：中層（Sol）", 2),
-                         ("mx_terra", "TK 參考付費層級組合（B4_MixPaid）：Terra（本模型無此層；v22.0 起 TK 四層）", 3),
-                         ("mx_top", "TK 參考付費層級組合（B4_MixPaid）：頂層（Astra）", 4)):
+                         ("mx_terra", "TK 參考付費層級組合（B4_MixPaid）：Terra（本模型無此層；v22.0 起 TK 四層）", 4),
+                         ("mx_top", "TK 參考付費層級組合（B4_MixPaid）：頂層（Astra）", 3)):
         row(key, lab, "比例", f"=INDEX(TK_B4_MixPaid,1,{ix})", tag="Analogy（TK；OpenAI 口徑的付費層級組合）",
-            note="Cap_In C31:F31（Luna／Sol／Terra／Astra）" + ("" if key != "mx_terra" or terra_ok else "；快照尚無 IF_TokGW_Terra → 本列不進 f_W 加權（Tokenomics 缺口）"))
+            note="Cap_In C31:F31（Luna／Sol／Astra／Terra）" + ("" if key != "mx_terra" or terra_ok else "；快照尚無 IF_TokGW_Terra → 本列不進 f_W 加權（Tokenomics 缺口）"))
     gens = (("hopper", "Hopper"), ("gb200", "GB200"), ("gb300", "GB300"), ("vr200", "VR200"))
     for gk, gz in gens:
         t_ = {t: cD(f"tok_{gk}_{t}") for t in ("top", "mid", "low")}

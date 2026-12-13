@@ -820,7 +820,7 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
            ("TPU v7 持有比 基準（不變）", "TK_NNV_TPUv7_Hold"), ("Trainium3 持有比 基準（不變）", "TK_NNV_Trn3_Hold")]
     tk9_html = "".join(f"<tr><td>{lab}</td><td>{n(nm_, None, 'f2', 'v018')}</td><td>{n(nm_, None, 'f2')}</td></tr>" for lab, nm_ in tk9)
     ev9_cols = [("v0.1.1（TK v5.26）", "v011"), ("v0.1.2（v18.0）", "v012"), ("v0.1.3（v19.0）", "v013"), ("v0.1.4（v19.1）", "v014"), ("v0.1.5–v0.1.6（v21.2）", "v016"),
-                ("v0.1.7–v0.1.8（v21.7）", "v018"), (f"v0.2.6 現行（{tk_ver}）", "base")]
+                ("v0.1.7–v0.1.8（v21.7）", "v018"), ("v0.1.9（v21.10）", "v019"), (f"v0.2.6 現行（{tk_ver}）", "base")]
     ev9_html = "".join(f'<tr class="{"em" if em else ""}"><td>{lab}</td>' + "".join(f"<td>{n(ref, None, 'f3', sc)}</td>" for _l, sc in ev9_cols) + "</tr>"
                        for lab, ref, em in (("η（2025）", "ETA_Eta", True), ("f_P 計價口徑", "ETA_fP", False), ("f_U 利用率", "ETA_fU", False), ("f_W 工作負載組合", "ETA_fW", False),
                                             ("未解釋殘差（不計生產折減）", "ETA_Resid", False), ("未解釋殘差（計入生產折減）", "ETA_Resid2", True)))
@@ -1220,9 +1220,9 @@ def render(V: Values, model: Path, ver: str, stamp: str) -> str:
     k14_rows += [k14row("有效推論 GW 2030", "CMP_InfGW_Eff", Y, "f3"), k14row("研發 GW 2030", "CMP_RDGW", Y, "f3"), k14row("覆蓋率 2030（倍）", "COST_Coverage", Y, "f3"), k14row("累計外部資金需求 2026–2030 $B（基準）", "FND_ExtNeedCum", Y, "f1", True),
                  k14row("只靠已到位融資的現金谷底 $B", "FND_CashNoExtTrough", None, "f2")]
     ev_cols = [("v0.1.1（TK v5.26）", "v011"), ("v0.1.2（v18.0）", "v012"), ("v0.1.3（v19.0）", "v013"), ("v0.1.4（v19.1）", "v014"), ("v0.1.5（v21.2）", "v016"),
-               ("v0.1.7–v0.1.8（v21.7）", "v018"), (f"v0.2.6 現行（{tk_ver}）", "base")]
+               ("v0.1.7–v0.1.8（v21.7）", "v018"), ("v0.1.9（v21.10）", "v019"), (f"v0.2.6 現行（{tk_ver}）", "base")]
     def evrow(lab, ref, f, em=False):
-        ratio = V.get(ref, None, "base") / V.get(ref, None, "v013")
+        ratio = V.get(ref, None, "v019") / V.get(ref, None, "v013")
         return (f'<tr class="{"em" if em else ""}"><td>{lab}</td>' + "".join(f"<td>{n(ref, None, f, sc)}</td>" for _l, sc in ev_cols) + f"<td>{ratio:.3f}</td></tr>")
     ev_rows = [evrow("η（2025）", "ETA_Eta", "f3", True), evrow("f_P 計價口徑", "ETA_fP", "f3"), evrow("f_U 利用率（不計生產折減）", "ETA_fU", "f3"),
                evrow("f_W 工作負載組合", "ETA_fW", "f3"), evrow("未解釋殘差（不計生產折減；v0.1.3 口徑）", "ETA_Resid", "f3"),

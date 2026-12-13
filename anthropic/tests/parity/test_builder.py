@@ -434,6 +434,8 @@ def _tk_ov(eng, old):
             ov.update({f"{n}[{k + 1}]": c.value for k, c in enumerate(x for row in cells for x in row)})
         else:
             ov[n] = cells.value
+    if "TK_B4_MixPaid[3]" in ov:
+        ov["TK_B4_MixPaid[4]"] = 0          # v0.2.6：B4_MixPaid 現為 4 格（Luna／Sol／Astra／Terra），舊版只有 3 層 → 第 4 格（Terra）＝0
     return ov
 
 
