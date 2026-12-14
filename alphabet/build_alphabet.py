@@ -390,6 +390,9 @@ inp("c_eps26_sa", "共識 FY2026 EPS（non-GAAP，排除權益證券利益）", 
 # 寫入 In
 IN_ROW = {}
 r = 4
+# 2026-12-14：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+ROWS = _tdb.own(ROWS, __file__, has_src2=False, variant=bool(_OLDP))
 for row in ROWS:
     if row[0] == "sec":
         IN.cell(r, 1, row[1]).font = BOLD; r += 1; continue
