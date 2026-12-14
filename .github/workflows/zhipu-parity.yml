@@ -59,10 +59,8 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: zhipu/requirements-dev.txt
-      - name: 安裝 LibreOffice Calc（headless 重算基準）
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q libreoffice-calc
+      - name: 重算改由程式執行（2026-12-14 起不裝 LibreOffice；soffice 是 tools/textdb 的替身；規則檔《範圍_AI供應鏈》第 28 條）
+        run: echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-dev.txt
       - uses: actions/download-artifact@v4
         with:
@@ -102,10 +100,8 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: zhipu/requirements-dev.txt
-      - name: 安裝 LibreOffice Calc（headless 重算基準）
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q libreoffice-calc
+      - name: 重算改由程式執行（2026-12-14 起不裝 LibreOffice；soffice 是 tools/textdb 的替身；規則檔《範圍_AI供應鏈》第 28 條）
+        run: echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-dev.txt
       - uses: actions/download-artifact@v4
         with:
@@ -202,7 +198,7 @@ jobs:
           path: zhipu/tk_snapshot.md
 
   rebuild:
-    name: rebuild（以 builder 重建並經 LibreOffice 重算；上傳供比對）
+    name: rebuild（以 builder 重建並以程式重算；上傳供比對）
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -218,8 +214,8 @@ jobs:
           cache: pip
           cache-dependency-path: zhipu/requirements-dev.txt
       - run: |
-          sudo apt-get update -q
-          sudo apt-get install -y -q libreoffice-calc
+          # 2026-12-14 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - run: pip install -r requirements-dev.txt
       - name: 取 OpenAI v0.6 Excel（OAI_Link 快照來源，規格 D26）
         run: |
