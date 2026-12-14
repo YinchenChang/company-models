@@ -8,7 +8,7 @@
      在役算力 GW、資本支出、算力承諾依「有公司揭露且層級有獨立路徑」才判定，否則寫「無可比實績」
   E. 層級之間（參考）：Wattonomics 內部報導值 usr_oai 對 T1 配置；不計入 C0
 判定摘要與 C0 結論另給具名範圍（COORD_C0、COORD_C0Sum、COORD_C0Verdict）供 HTML 與 Checks 取值。
-層級值來自快照檔（Wattonomics 讀 wattonomics/data 的快照 JSON；Tokenomics 讀 --tk-dir 的 xlsx，值寫成藍字並附版本與雜湊），
+層級值來自快照檔（Wattonomics 讀 wattonomics/data 的快照 JSON；Tokenomics 依 --tk-source 讀 --tk-dir 的名稱快照（或 xlsx），值寫成藍字並附版本與雜湊），
 公式只引用具名範圍與本頁儲存格，不含常數（判定門檻、季化倍數、月數為本頁藍字參數）。
 """
 from __future__ import annotations

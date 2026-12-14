@@ -279,6 +279,8 @@ inp("blume_a", "Blume 調整係數（調整後 β＝a × 原始 β ＋ 1 − a�
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代 v0.3.1 的 beta_med（同業中位數 2.32；低＝× 0.8 再 Blume、高＝未調整）")
 
 r = 4
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__, variant=(STAGE != "0.3.6" or V36P != {"sh", "tt", "ratio", "mw"}))   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue

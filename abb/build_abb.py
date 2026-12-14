@@ -65,7 +65,10 @@ def ov(key, lo, base, hi):
     if key in OVR:
         v = OVR[key]; return {"@lo": lo, "@hi": hi}.get(v, None) if v in ("@lo", "@hi") else float(v)
     return base
+# 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
 def inrow(key, item, unit, lo, base, hi, tag, src, inc="—", note="", yellow=False):
+    key, item, unit, lo, base, hi, tag, src = _tdb.own_row((key, item, unit, lo, base, hi, tag, src), __file__)
     r = IR["r"]; b = ov(key, lo, base, hi)
     if b is None: b = base
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
@@ -153,7 +156,7 @@ Q4 = [("q4g_el", "Q4 Electrification 營收年增", "%", 0.15, 0.20, 0.25, "Q3 2
       ("br_q4", "Q4 Operational EBITA → 營業利益的橋，占營收（負值）", "%", -0.025, -0.019, -0.013, "Q3 2026：−1.9%")]
 for k, lab, u, lo, b, hi, nt in Q4:
     inrow(k, lab, u, lo, b, hi, "Assumed", "ABB Q3 2026 新聞稿（2026-10-20）指引與分部資料；本欄為模型假設", note=nt)
-inrow("pg_chf", "Q4 房產出售收益（公司指引：約 2.4 億瑞士法郎，不在 Q4 Operational EBITA 率指引內；本模型計入營業利益與 stub 期現金）", "CHF", None, 0.24, None, "Verified", "ABB Q3 2026 新聞稿：Q4 約 CHF 240 million 房產出售正面影響（單位 CHF B）", note="假設全額為營業利益且現金等值；交割與稅負為假設，列 README 待判斷")
+inrow("pg_chf", "Q4 房產出售收益（公司指引：約 2.4 億瑞士法郎，不在 Q4 Operational EBITA 率指引內；本模型計入營業利益與 stub 期現金）", "CHF B", None, 0.24, None, "Verified", "ABB Q3 2026 新聞稿：Q4 約 CHF 240 million 房產出售正面影響（單位 CHF B）", note="假設全額為營業利益且現金等值；交割與稅負為假設，列 README 待判斷")
 inrow("fin_q4", "Q4 業外淨額（US$B）", "US$B", -0.05, 0.03, 0.08, "Assumed", "Q3 2026 因 Rotork 避險重估財務費用增加；Q4 假設回到小幅正值")
 inrow("rob_q4", "Q4 停業單位（Robotics）淨利（US$B；出售收益不計入 EPS）", "US$B", 0.030, 0.045, 0.060, "Assumed", "FY2025 停業單位淨利 174 百萬美元（≈ 每季 44）；出售預計 2026 下半年交割", note="出售收益在交割季認列；本模型 EPS 一律不含，價款由 DCF 加入")
 inrow("q4_da", "Q4 折舊與攤銷（US$B）", "US$B", None, 0.230, None, "Derived", "Q3 2026 EBITDA 2,075 − 營業利益 1,846＝229 百萬美元（公司原文）", note="stub 期 FCFF 用")

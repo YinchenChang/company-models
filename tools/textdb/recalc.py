@@ -130,6 +130,7 @@ def rewrite(xml, title, bk, styles):
 
 
 def main(src, dst):
+    engine.UNDEFINED_NAMES.clear()
     bk = engine.Book(src, cached=False)
     unsup = {}
     for key in bk.cached:
@@ -158,6 +159,8 @@ def main(src, dst):
             zo.writestr(held, styles.output())
     os.replace(tmp, dst)
     print(f"{dst}：公式 {len(bk.cached)} 格已由程式計算並寫回")
+    if engine.UNDEFINED_NAMES:      # 與試算表相同算成 #NAME?，但要讓人看得到
+        print(f"提醒：{dst} 的公式用到沒有定義的名稱（該格算成 #NAME?）：{sorted(engine.UNDEFINED_NAMES)}", file=sys.stderr)
     if bk.misreads:
         ex = "、".join(f"{sh} 頁的 {t}" for sh, t in sorted(bk.misreads)[:5])
         print(f"警告：{len(bk.misreads)} 種範圍寫法被 LibreOffice 誤讀（工作表名同時是欄名），本程式照現行成品的讀法算；請另開改值 PR 修正公式：{ex}")

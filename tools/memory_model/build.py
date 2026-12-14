@@ -112,6 +112,9 @@ sec("目標價參數（續）：情境 B 循環中段係數（樣板 v0.5.3）")
 inp("cyc_mB", "循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均", "x", None, 1, None, "Assumed", "＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）；v0.5.3 前 fade_mB 直接＝nim10，數值不變。Andy 可改")
 TPKEYS = ["tp_wA", "tp_wB", "tp_wC", "tp_g", "tp_w_dcf", "nim10", "fade_gA", "fade_gB", "fade_gC", "cyc_mA", "cyc_mB", "cyc_mC", "fade_mA", "fade_mB", "fade_mC", "cons_tp"] + [x[0] for x in TPC["cons"]] + list(FD.JUDG)
 YEL = PatternFill("solid", fgColor="FFF2CC")
+# 2026-12-13：公司設定檔（<公司>/company.py）裡寫死的輸入改由 <公司>/data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條）
+sys.path.insert(0, os.path.join(ROOT, "tools", "textdb")); import textdb_inputs as _tdb  # noqa: E402
+rows = _tdb.own(rows, os.path.abspath(sys.argv[1]))
 INROW = {}
 r = 4
 for s in rows:

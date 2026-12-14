@@ -189,6 +189,8 @@ inp("sbc_rev", "股票薪酬 ÷ 營收（EBIT 扣除；non-GAAP 營業利益排�
     "FY2024 含上市相關一次性股票薪酬；規格第 1 節：股票薪酬不加回（預設）。v0.3.4 Sens（驗收 A6）：低＝FY2025–FY2026 平均 20.9%（排除含上市一次性的 FY2024；一次性金額未取得，以兩年平均代理）；高＝1Q27＋2Q27（3.43＋3.77）÷（12.89＋14.43）＝26.4%（股東信）")
 
 r = 4; INROW = {}
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)   # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
 for srow in rows:
     if srow[0] == "sec":
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue

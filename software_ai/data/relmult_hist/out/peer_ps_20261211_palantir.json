@@ -1,0 +1,80 @@
+{
+ "as_of": "2026-12-11",
+ "source": "data/relmult_hist/peer_ps.d/20261211/palantir.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "palantir": {
+   "ticker": "PLTR",
+   "own_ps": 59.448,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.19255,
+     "n_peers": 8,
+     "n_listed": 8,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SNOW": 17.1864,
+      "DDOG": 13.9573,
+      "NET": 40.5769,
+      "MDB": 7.3031,
+      "NOW": 5.082,
+      "BAH": 1.1609,
+      "LDOS": 0.9703,
+      "CACI": 1.6467
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 22.99,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.7306415832970856,
+     "note": ""
+    },
+    "商業": {
+     "peer_median_ps": 13.9573,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SNOW": 17.1864,
+      "DDOG": 13.9573,
+      "NET": 40.5769,
+      "MDB": 7.3031,
+      "NOW": 5.082
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 22.99,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.39289691170073937,
+     "note": ""
+    },
+    "政府": {
+     "peer_median_ps": 1.1609,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "BAH": 1.1609,
+      "LDOS": 0.9703,
+      "CACI": 1.6467
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.78,
+      "n_peers": 3
+     },
+     "change_vs_db": 0.4883333333333333,
+     "note": ""
+    }
+   }
+  }
+ }
+}

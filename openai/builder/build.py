@@ -108,7 +108,7 @@ def sheet_inputs(wb, R, final):
 def sheet_tk(wb, snap, date):
     ws = wb.create_sheet("TK_Link")
     title(ws, "TK_Link — Tokenomics 快照（第 0 層連結；不用 Excel 外部連結）",
-          "每列一個 Tokenomics 名稱（SRC_／IF_／L1_）。值（藍字）由 builder 從 Tokenomics master 的 model/CURRENT 讀出寫入；本模型公式只引用 TK_ 具名範圍。更新快照＝本模型的修補版。",
+          "每列一個 Tokenomics 名稱（SRC_／IF_／L1_）。值（藍字）由 builder 依 --tk-source 讀出寫入（v0.6.8 起預設讀 Tokenomics 名稱快照 data/results/names_snapshot.json；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法，讀 model/CURRENT 活頁簿；實際來源見下方 B3、B4）；本模型公式只引用 TK_ 具名範圍。更新快照＝本模型的修補版。",
           "Interface 向量名稱為 15 欄＝5 世代（Hopper、GB200、GB300、VR200、Rubin Ultra）× 3 成本情境（低、基準、高）；基準欄為每世代第 2 欄。")
     meta = [("Tokenomics 檔案", snap["file"], "TK_File"), ("Tokenomics 版本", snap["version"], "TK_Version"),
             ("Tokenomics 提交 SHA（master）", snap["sha"], "TK_Commit"), ("讀取日期", date, "TK_ReadDate")]
@@ -264,13 +264,13 @@ def sheet_derived(wb, R):
 
 
 _N = "對照值為 Tokenomics v21.7 時代證據檔的 2.10／1.99；TK 自 v22.6 起 Q 面名稱（IF_TokGWPaidMix）上升約 4.4%，差異來自 TK 版本；證據檔待以新 TK 值重做（另案）。"
-TK_VERSION_EXPECT = ["v21.7"]     # main() 依 --tk-source 設定：Checks「TK_Link 為單一快照」的期望版本字串
+TK_VERSION_CHECK = ["1", ""]       # main() 依 --tk-source 設定：[C164 的檢查式, 說明欄]
 
 
 def sheet_checks(wb, R, n_src, n_inp, n_pending, P2, P3, P4, P5, P6, P7=None, P8=None, P9=None):
     ws = wb.create_sheet("Checks")
     title(ws, "Checks — P1–P5 檢查（公式；結果 ERR 的格數＝CHK_Errors）",
-          "OK／ERR：比對期望值；INFO：只列示。編號（C##）由 builder/id_registry.json 固定：新檢查取下一個號碼，退役號碼不重用（F1）。期望值為 builder 寫入的常數（黑字）。")
+          "OK／ERR：比對期望值；WARN：超出期望但不計入 CHK_Errors（v0.6.7 起；v0.6.8 的 C166、C167、C178）；INFO：只列示。編號（C##）由 builder/id_registry.json 固定：新檢查取下一個號碼，退役號碼不重用（F1）。期望值為 builder 寫入的常數（黑字）。")
     header(ws, 4, ["編號", "檢查項", "值（公式）", "期望", "結果", "說明"])
     S = lambda m: sid(R, m)  # noqa: E731
     tm = [(inp_id(R, "API token 層級占比：top 層", f"陣列[{i}]"), inp_id(R, "API token 層級占比：mid 層", f"陣列[{i}]")) for i in (0, 1)]
@@ -579,7 +579,7 @@ def p6_checks(R, P6, S, rowof):
     return [
         ("P×Q：比值恆等式（比值 − 營收÷成本）平方和（主序列；應＝0）", "=SUMPRODUCT(PXQ_Identity,PXQ_Identity)", 0, "tol", "實際 m×L ÷ 所需 m×L ＝ 營收 ÷ 算力成本（Q 與牌價約掉）"),
         ("P×Q：FY2025 營收兩來源相等（SRC_OAI_002 − TK_SRC_DEM_007，$B）", f"={S('營收：FY2025')}-TK_SRC_DEM_007", 0, "tol", "13.07"),
-        ("v0.6.8：TK_Link 為單一快照，版本＝建置時指定的 Tokenomics 來源版本", "=TK_Version", TK_VERSION_EXPECT[0], "eq", "v0.6.2 起 TK_PxQ 併入 TK_Link；v0.6.3 換快照至 v21.4（master 693792f）；v0.6.4 換快照至 Tokenomics v21.7（master 8309fdb）；v0.6.8 改讀 Tokenomics 文字資料庫名稱快照（names_snapshot.json；來源 master f21c80f＝v22.6 之後），88 名全部由快照供值"),
+        ("v0.6.8：TK_Link 為單一快照，版本＝建置時指定的 Tokenomics 來源版本", "=" + TK_VERSION_CHECK[0], 1, "eq", TK_VERSION_CHECK[1]),
         ("v0.6.2：TK_Link 已取值名稱數（63 原名＋25 併入／新增）", '=COUNTIF(TK_Link!$F$10:$F$200,"OK")', 88, "eq", "原 63 名＋P×Q 取數名稱 22＋RNG_ 3；IF_HoldEcon、SRC_DEM_004／006–009 原已在 63 名內"),
         ("v0.6.2：TK_Link 檔案 SHA-256 已記錄（非空）", "=IF(LEN(TK_FileSHA256)=64,1,0)", 1, "eq", "Tokenomics 檔案 SHA-256（64 位十六進位）"),
         ("v0.6.2 對照：研發 GW 占（研發＋推論）比，本模型 2025", "=INDEX(CMP_RDGW,1)/(INDEX(CMP_RDGW,1)+INDEX(CMP_InfGW,1))", None, "info",
@@ -609,7 +609,7 @@ def p6_checks(R, P6, S, rowof):
         ("P×Q 比值：2025 線性內插", f"=PxQ!$E${rw['m_ratio']}", None, "info", "A 段 1.118"),
         ("P×Q 對照：2025 雲端支出（Epoch 16）÷（GW × h），指數內插", f"=PxQ!$D${rw['x_mult']}", None, "info", "不進主序列"),
         ("P×Q 對照：2026 支出（Brockman 50）÷（GW × h），口徑二基準 GW", f"=PxQ!$J${rw['x_mult']}", None, "info", "不進主序列"),
-        ("v0.6.4 W2：第 8.4 節 D2 推導式（證據重現欄）超出容許誤差的項數", "=PXQ_D2ReconBad", 0, "lewarn", "容許誤差 INP_307（1%）；對 B 段 token帳 B10:D19、B34（Tokenomics 證據檔）。v0.6.8 起超過只標 WARN："+_N),
+        ("v0.6.4 W2：第 8.4 節 D2 推導式（證據重現欄）超出容許誤差的項數", "=PXQ_D2ReconBad", 0, "lewarn", "容許誤差 INP_307（1%）；對 B 段 token帳 B10:D19、B34（Tokenomics 證據檔）。v0.6.8 起超過只標 WARN：此列比的是 PxQ 第 8.4 節 7a（證據 1.857／1.769／1.689）與 7b（證據 1.666／1.530／1.414）；證據值為 Tokenomics v21.7 時代證據檔，TK 自 v22.6 起 Q 面名稱（IF_TokGWPaidMix）約 +4.4%，現偏離約 4.5%（2 項超出 1%），差異來自 TK 版本；證據檔待以新 TK 值重做（另案）。"),
         ("v0.6.4 W2：D2 Codex T／日，Q2 平均（w 基準、k＝1）", f"=PxQ!$E${rw['d2_q2']}", None, "info", "B 段 5.071；候選因子，不進基準 token 帳"),
         ("v0.6.4 W2：token 帳加入 D2 後 (A) 證據重現（w 基準、k＝1）", f"=PxQ!$E${rw['d2_la1']}", None, "info", "B 段 1.769；基準 token 帳（8.3 節）不變"),
     ]
@@ -667,7 +667,11 @@ def main():
     if miss:
         sys.exit(f"v0.5 葉節點未分類：{miss[:10]}")
     snap = read_snapshot(a.tk_dir, source=a.tk_source)
-    TK_VERSION_EXPECT[0] = snap["version"]
+    if a.tk_source == "xlsx":
+        TK_VERSION_CHECK[:] = ['IF(LEFT(TK_Version,1)="v",1,0)', "xlsx 來源：版本字串須以 v 開頭（Tokenomics 活頁簿版本）"]
+    else:
+        TK_VERSION_CHECK[:] = ['IF(AND(LEFT(TK_Version,7)="textdb@",MID(TK_Version,8,7)=LEFT(TK_Commit,7)),1,0)',
+                               f"版本字串須為 textdb@＋Tokenomics checkout HEAD 前 7 碼（TK_Commit）。本次：Tokenomics HEAD {snap['sha'][:7]}；快照產生提交 {snap['gen_commit'][:7]}；來源 {snap['file']}。v0.6.2 起 TK_PxQ 併入 TK_Link；v0.6.3 換快照至 v21.4；v0.6.4 至 v21.7；v0.6.8 改讀文字資料庫名稱快照，88 名由快照供值"]
     outdir = Path("build_out")            # 紀錄檔（restore_log、leafmap、build_summary）不放進 model/
     outdir.mkdir(parents=True, exist_ok=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
