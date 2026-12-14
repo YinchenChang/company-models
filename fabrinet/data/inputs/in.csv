@@ -66,9 +66,9 @@ nim10,"=AVERAGE(0.0736,0.0622,0.0714,0.0731,0.0726,0.0824,0.0949,0.0934,0.1027,0
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
 fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
-fade_mA,,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,
-fade_mB,,%,Derived,,,（PL 頁情境 B FY2029＋nim10）÷ 2,,收斂法：情境 B 的中段淨利率（＝情境 B FY2029 與十年平均的中點）,十年平均為 GAAP 口徑，略低於 non-GAAP（偏保守）,
-fade_mC,,%,Derived,,,＝nim10,,收斂法：情境 C 的中段淨利率（＝十年平均）,Andy 可改,
+fade_mA,=PL!$G$94,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=(PL!$G$134+nim10)/2,%,Derived,,,（PL 頁情境 B FY2029＋nim10）÷ 2,,收斂法：情境 B 的中段淨利率（＝情境 B FY2029 與十年平均的中點）,十年平均為 GAAP 口徑，略低於 non-GAAP（偏保守）,value
+fade_mC,=nim10,%,Derived,,,＝nim10,,收斂法：情境 C 的中段淨利率（＝十年平均）,Andy 可改,value
 cons_tp,687.78,US$,Interested-party,,,https://stockanalysis.com/stocks/fn/forecast/：9 位分析師平均 687.78（中位數 739、區間 431–800；2026-10-21 更新）,,市場共識目標價（賣方平均）,https://www.marketbeat.com/stocks/NYSE/FN/：10 位平均 650.63（區間 431–800）,source;source2
 cons_feps,=cons_eps28,US$,Derived,,,MarketBeat FY2028 共識 21.27（In 頁 cons_eps28）；本模型前瞻 EPS 含 4／12 的 FY2029，口徑略前,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
 fc_sbc,=(28.4/2883+33/3419.3+34.6/4641.1)/3,%,Derived,,,"Fabrinet 10-K FY2024–FY2026（會計年度 6 月最後一個星期五結束；SEC XBRL companyfacts，同上）：股票薪酬 FY2024 28.4 ÷ 2,883.0＝0.99%、FY2025 33.0 ÷ 3,419.3＝0.97%、FY2026 34.6 ÷ 4,641.1＝0.75%，平均",,股票薪酬 ÷ 營收（non-GAAP 營業利益扣除，SBC 視為費用）,個股DCF標準規格第 1 節：股票薪酬不加回。本模型 PL 為 non-GAAP（排除股票薪酬），故 DCF 的 EBIT＝non-GAAP 營業利益 − fc_sbc × 營收,source

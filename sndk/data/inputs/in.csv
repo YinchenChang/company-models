@@ -19,7 +19,7 @@ ox_var,0.01,%,Assumed,0.005,0.02,FY26 GAAP 營業費用 2.083 ÷ 營收 20.248 �
 ox_g,0.1,%,Assumed,0.05,0.15,研發（BiCS10、企業級 SSD 控制晶片）與獎金,,營業費用固定部分年增,,
 tax,0.15,%,Interested-party,0.12,0.2,公司指引 non-GAAP 稅率 15%（FQ1 FY27）,,有效稅率,GAAP 稅率未指引,
 ncy,0.04,%,Assumed,0.03,0.05,美元短期利率,,淨現金收益率,v0.5 起鍵名由 rf 改為 ncy（rf 改為無風險利率，標準版 DCF 用；值不變）,
-sd_k,=a26_rev/SUM(Units!E5:H5),x,Derived,,,FY2026 營收 ÷ 市場層 2025Q3–2026Q2 SanDisk 營收（Units 頁）,,公司營收 ÷ 市場層 SanDisk 營收（TrendForce 口徑）,約 1.0：TrendForce 以公司財報為準,
+sd_k,=a26_rev/SUM(Units!E4:H4),x,Derived,,,FY2026 營收 ÷ 市場層 2025Q3–2026Q2 SanDisk 營收（Units 頁）,,公司營收 ÷ 市場層 SanDisk 營收（TrendForce 口徑）,約 1.0：TrendForce 以公司財報為準,value
 eq0,15.736,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）,,FY2026 年底股東權益,,source
 nc0,4.762,$B,Verified,,,SanDisk FQ4 FY26 新聞稿（8-K，2026-08-05）：現金 4.762、負債 0（已全數清償）,,FY2026 年底淨現金（現金 − 負債）,,source
 sh0,1171.36,百萬股,Verified,,,stockanalysis 統計頁（2026-10-25）：146.42M（分割前）× 8（工作單 px1120：2026-11-20 起 8:1 分割，股數 ×8、每股金額 ÷8、總額不變）,,流通股數（FY2026 年底後；分割後；v0.5.6 為分割前 146.42）,MarketScreener FY2027 股數 146.419M；FQ4 已買回 $4.524B,

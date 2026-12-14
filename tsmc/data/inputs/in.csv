@@ -49,5 +49,5 @@ cons_feps27,148.1,NT$,Interested-party,,,MarketScreener 預估頁（cons_eps27 �
 cons_feps28,188.2,NT$,Interested-party,,,MarketScreener 預估頁,,共識 EPS 2028（2026-10-25 擷取）,,
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：TW 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 臺灣加權指數 ^TWII 迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33,,產業無槓桿 β（自算 TW 半導體，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,1.64,x,Derived,,,自算產業 β：TW 半導體 同業 13 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 臺灣加權指數 ^TWII 迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算 TW 半導體，Blume 調整前）,只用於計算 beta_u；v0.5.1 起 β 敏感度改 β_u ± beta_du（v0.5 為中位數 × 0.8 再 Blume／中位數未調整）,
-beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)；與 WACC 權重同一口徑,,市值負債權益比 D/E（重新加槓桿用）,,
+beta_de,=(debt_v+lease_v)/(px*sh_v+mi_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v)；與 WACC 權重同一口徑,,市值負債權益比 D/E（重新加槓桿用）,,value
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.5 的低＝中位數 × 0.8 再 Blume、高＝中位數未調整,

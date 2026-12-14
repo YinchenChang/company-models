@@ -27,9 +27,9 @@ tp_w_dcf,0.5,%,Assumed,,,可改（2026-10-25 11:53 定 DCF／Comparable 各半�
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替（B 取中點 0.9）,,情境 B：FY2032 淨利率收斂目標（FY2029 × 0.9）,對轉虧為盈中的公司偏保守，見 README 待判斷,
-fade_mC,0,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,
+fade_mA,=PL!G18,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=PL!G38*0.9,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替（B 取中點 0.9）,,情境 B：FY2032 淨利率收斂目標（FY2029 × 0.9）,對轉虧為盈中的公司偏保守，見 README 待判斷,value
+fade_mC,=PL!G58*0.8,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,value
 beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS；含 Intel 本身）無槓桿 β 中位數 2.32（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）→ Blume 調整 1.884（docs/plan/自算產業β_20261105.md）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（專案規則）；個股 Yahoo beta 2.43（YFW）未採用,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（專案規則）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

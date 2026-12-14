@@ -37,7 +37,7 @@ gna0,0.2,%,Assumed,0.1,0.3,公司未揭露 OCI 的 AI／非 AI 拆分（不存�
 gnaLT,0.08,%,Assumed,0.05,0.12,一般 IaaS 長期成長,,OCI 其他（非 AI）年增：FY2032（線性收斂）,—,
 m_hw,=Q!L17/Q!L8,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2026 硬體分部利潤 2,017 ÷ 營收 3,084",,Hardware 分部利潤率,Q1 FY27 為 58.4%,source
 m_svc,=Q!L18/Q!L9,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2026 服務分部利潤 1,533 ÷ 營收 5,743",,Services 分部利潤率,Q1 FY27 為 31.5%,source
-m_sw,=Thesis!C47,%,Derived,,,（Q1 FY27 分部利潤 9.358 − 命題估計的 Q1 OCI AI 貢獻）÷（Q1 分部營收 17.157 − 命題估計的 Q1 OCI AI 營收）；見 Thesis 頁 C 欄,,Cloud and software 分部中「OCI AI 以外」的利潤率（以 Q1 FY27 校準）,對照：FY2024（AI 規模化前）雲端與軟體分部利潤率 64.1%（Q 頁）,
+m_sw,=Thesis!C112,%,Derived,,,（Q1 FY27 分部利潤 9.358 − 命題估計的 Q1 OCI AI 貢獻）÷（Q1 分部營收 17.157 − 命題估計的 Q1 OCI AI 營收）；見 Thesis 頁 C 欄,,Cloud and software 分部中「OCI AI 以外」的利潤率（以 Q1 FY27 校準）,對照：FY2024（AI 規模化前）雲端與軟體分部利潤率 64.1%（Q 頁）,value
 m_adj,0.0,pt,Assumed,-0.03,0.03,SaaS 占比上升、授權與支援下滑的組合效果未分開建模,,「OCI AI 以外」利潤率調整（敏感度用；基準 0）,—,
 un_rr,=Q!L20/4/Q!I20,x,Assumed,1.0,1.35,修正一預設：回到 FY2026 季均 4.353（Q1 FY27 3.527 偏低，可能含一次性因素）,,未分攤費用 FY27 Q2–Q4 每季 ÷ Q1 實績,低＝Q1 實績水準（v0.4 原預設）；Sens 頁列示,
 un_g,0.04,%,Assumed,0.02,0.06,無：公司不揭露未分攤費用預算,,未分攤費用（研發、管理、攤銷、SBC 等）年增（FY2028 起）,SBC 同比例,
@@ -107,7 +107,7 @@ tp_g,0.03,%,Assumed,0.02,0.04,沿用 v0.3.1 valuation.g,,永續成長率,—,
 w_dcf,0.5,%,Assumed,0.3,0.7,工作單預設 50%（與 AI半導體 v2「DCF＋Comparable 各半」一致；Comparable 在分部層做）,,目標價中 DCF 的權重（其餘為分部加總）,Andy 可改,
 eb_crwv,16.656,US$B,Interested-party,,,coreweave/data/consensus_crwv_20260925.json FY27（MarketScreener）,,CoreWeave 2027 年共識 EBITDA,—,
 eb_nbis,6.194,US$B,Interested-party,,,nebius/data/consensus_nbis_20261007.json FY27（MarketScreener）,,Nebius 2027 年共識 EBITDA,—,
-mult_oci,=MEDIAN(Val!D61:D62),x,Derived,4.81,7.88,CoreWeave、Nebius：EV（2026-11-20 近似；v0.5.3 為 2026-11-13，v0.5.2 以前 2026-10-21）÷ 2027 年共識 EBITDA（Val 頁同業表）,,OCI AI 前瞻 EV/EBITDA（neocloud 同業中位數；修正一起只作對照列）,第三家同業（IREN、WhiteFiber）EBITDA 共識：未找到；v0.3.1 為 6x [Assumed],
+mult_oci,=MEDIAN(Val!D35:D36),x,Derived,4.81,7.88,CoreWeave、Nebius：EV（2026-11-20 近似；v0.5.3 為 2026-11-13，v0.5.2 以前 2026-10-21）÷ 2027 年共識 EBITDA（Val 頁同業表）,,OCI AI 前瞻 EV/EBITDA（neocloud 同業中位數；修正一起只作對照列）,第三家同業（IREN、WhiteFiber）EBITDA 共識：未找到；v0.3.1 為 6x [Assumed],value
 mult_leg,"=MEDIAN(pm_crm,pm_adbe)",x,Derived,7.5,10.5,軟體同業中成熟、低成長的兩家（Salesforce、Adobe；2026-11-20 換價後 8.98、6.17；CRM 已分離淨負債、ADBE 仍為整體縮放〔近似〕，兩家都用原式時為 7.43）中位數；修正一（F2／核對意見 3）,,傳統業務（授權、支援、硬體、服務）前瞻 EV/EBITDA,高成長的 SaaS 與 OCI 非 AI 仍用軟體中位數,source
 split_mode,0,—,Assumed,,,第二次核對意見 5：替代拆法列 Sens,,其餘業務 EBITDA 拆分法（0＝成長型與傳統同利潤率 m_sw；1＝授權＋支援 m_ls、成長型以 Q1 推得）,—,
 m_ls,0.85,%,Assumed,,,第二次核對意見 5（支援為高利潤率維護合約）,,授權＋支援利潤率（split_mode＝1 時）,—,
