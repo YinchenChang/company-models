@@ -209,15 +209,18 @@ def own(rows, builder_file, has_src2=True, variant=False, lit=None):
 
 def own_wide(rows, builder_file, groups=((3, 4, 5), (6, 7, 8)), tag=9, src=10, suffixes=("", "@2")):
     """一列有兩組以上「低、基準、高」的建置程式（例：markets/chip_bridge 的 GB300／VR200 兩代）。
-    每組拆成一列交給輸入表，鍵加後綴（第一組不加）；回來後再組回原本的列。"""
+    每組拆成一列交給輸入表，鍵加後綴（第一組不加）；回來後再組回原本的列。
+    輸入表擁有每組的低／基準／高；標記與來源只由第一組的列擁有（其他組的列 program_fields 註明）。項目與單位同 own()，不由輸入表擁有。"""
     def split(r, extra=()):
         return [(r[0] + sfx, r[1], r[2], r[g[0]], r[g[1]], r[g[2]], r[tag], r[src]) for g, sfx in zip(groups, suffixes)]
     lit = {}
     for k, cands in literal_rows_wide(builder_file, len(groups) * 3 + 5).items():
         for c in cands:
             for gi, (g, sfx) in enumerate(zip(groups, suffixes)):
-                lit.setdefault(k + sfx, []).append({I_ITEM: c.get(1, _NO), I_UNIT: c.get(2, _NO), I_LO: c.get(g[0], _NO), I_BASE: c.get(g[1], _NO), I_HI: c.get(g[2], _NO),
-                                                    I_TAG: c.get(tag, _NO), I_SRC: c.get(src, _NO)})
+                d = {I_ITEM: c.get(1, _NO), I_UNIT: c.get(2, _NO), I_LO: c.get(g[0], _NO), I_BASE: c.get(g[1], _NO), I_HI: c.get(g[2], _NO)}
+                if gi == 0:      # 標記與來源一列只有一份，由第一組的列擁有；其他組的列記為由程式產生（program_fields），改了不生效
+                    d.update({I_TAG: c.get(tag, _NO), I_SRC: c.get(src, _NO)})
+                lit.setdefault(k + sfx, []).append(d)
     for k in lit:
         lit[k] = [{i: v for i, v in c.items() if v is not _NO} for c in lit[k]]
         lit[k] = [c for c in lit[k] if all(i in c for i in (I_LO, I_BASE, I_HI))]
