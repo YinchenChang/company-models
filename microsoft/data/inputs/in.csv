@@ -1,0 +1,92 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,484.52,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）MSFT 484.52；v0.3.9 為 2026-11-13 收盤 523.88、v0.3.7～v0.3.8 為 2026-11-05 收盤 535.93,,現價（2026-11-20 收盤）,v0.3.7 的 535.93（11-05）曾由 Yahoo Finance、Motley Fool、MarketAlleys 三來源一致（docs/reports/20261105_收盤價_個股換價來源.md）；v0.3.6 為 2026-10-28 收盤 531.01,
+dil_gap,=sh_dil26-sh_basic26,十億股,Derived,,,FY2026 稀釋 − 基本,,稀釋與基本股數差,預測期稀釋股數＝期間平均流通股數＋此差額,
+min_cash,50,US$B,Assumed,30,70,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（defaults.minCash 50）,,最低現金,低於此水準先停回購、再舉債,source
+bb_g,0.08,%,Assumed,0.0,0.12,無：約等於股東權益成本扣股利率,,回購價格年增（以現價起算）,只影響股數,
+sh_iss,0.045,十億股,Derived,0.035,0.055,事實總帳 microsoft/data/microsoft_facts_20261008.json｜FY2026 回購約 0.048 十億股（計畫 0.036＋扣稅買回 5.6 ÷ 約 470 美元），基本加權股數 7.433 → 7.429 幾乎不變 → 發行約 0.045,,員工股票發行（每年）,低／高 Assumed,source
+dps_q0,0.91,US$,Verified,,,事實總帳 microsoft/data/microsoft_facts_20261008.json｜sh.dps.fy2026（每季 0.91）,,每季股利（FY2027 第一季付，舊額）,—,source
+dps_27,=dps_q0+3*dps_q1,US$,Derived,,,第一季付舊額（FY27Q1 現金流量表付現 6.757＝0.91 × 7.427）、其後三季付新額,,FY2027 每股股利（付現）,—,
+dps_g,0.08,%,Interested-party,0.05,0.1,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（defaults.dividend.growth；2026-09 宣告 +8%）,,每股股利年增（FY2028 起）,—,source
+rf,0.05,%,Verified,,,U.S. Treasury 10 年期殖利率 2026-10-26：5.00%（修正一：chat 端統一 MAG＋Oracle 個股模型的同一輸入，與 Amazon v0.3 相同）,,無風險利率（10 年美債，2026-10-26）,事實總帳 microsoft/data/microsoft_facts_20261008.json｜val.ust10：2026-10-07 為 5.28%（v0.2.2 與 v0.3 初版）,source2
+blume_w,0.67,x,Assumed,,,共同修正工作單 F4（2026-10-27）：0.67 × 原始 β＋0.33,,Blume 調整：原始 β 權重（其餘向 1 收斂）,—,
+beta,"=MEDIAN(blume_w*beta_sa+(1-blume_w),blume_w*beta_gf+(1-blume_w))",x,Derived,0.95,1.174,Blume：1.10 → 1.067、1.1741 → 1.117；中位數 1.092（修正一；v0.3 初版用原始平均 1.137）,,β（兩個獨立來源 Blume 調整後的中位數）,低 0.95＝獨立核對建議區間下緣；高＝原始 GuruFocus,
+erp,0.05,%,Assumed,0.045,0.06,MAG 對照表 r1 5.10（判斷，列敏感度）,,股權風險溢酬,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）,source2
+kd_spread,0.006,pt,Assumed,0.003,0.009,無：MSFT 個別債券殖利率找不到；AAA 10 年期利差歷史約 0.3–0.9 個百分點,,約 10 年期 AAA 公司債對美債利差,kd＝rf＋利差（修正一 F4）,
+kd,=rf+kd_spread,%,Derived,,,rf（10 年美債）＋利差,,稅前債務成本（約 10 年期公司債）,—,
+tax_w,0.2,%,Interested-party,,,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27.etr（FY2027 指引約 20%）,,WACC 用稅率,—,source
+ke,=rf+beta*erp,%,Derived,,,rf ＋ β × ERP,,股東權益成本（CAPM）,—,
+wacc,=(px*sh_val*ke+(debt_val+fl_val)*kd*(1-tax_w))/(px*sh_val+debt_val+fl_val),%,Derived,,,E／(D＋E) × ke ＋ D／(D＋E) × kd ×（1 − 稅率）；E＝現價 × 評價日流通股數、D＝評價日債務面額＋在帳融資租賃負債（修正一 F4；v0.3.1 改用 2026-09-30 值）,,WACC,v0.2.2 10.90%；v0.3 10.29%,
+g_tv,0.03,%,Assumed,0.02,0.04,工作單 20261027 第 2 節：g 3%,,永續成長率（FY2032 後）,Sens ±1pt,
+ronic_prem,0.0,pt,Assumed,-0.02,0.05,無：永續期新投資只賺資金成本（成長不創造價值）,,永續期新投資報酬 − WACC,永續期自由現金流＝NOPAT ×（1 − g ÷ 新投資報酬）；替代口徑（FY2032 自由現金流 ×（1＋g））見 Sens 判斷預設表,
+base_fy,2026,年,Verified,,,FY2026 10-K（期末 2026-06-30）,,評價日所屬會計年度（最新已申報年度）,公式中的年數以「年度列 − base_fy」計算（修正一 F6：不寫死）,
+mid_yr,0.5,年,Assumed,,,現金流平均發生在年中,,期中折現：年中偏移,—,
+val_d0,"=DATE(2026,6,30)",日期,Verified,,,FY2026 10-K 期末,,最新會計年度年底（FY2026，2026-06-30）,折現年數的起點；評價日與此日的差＝v_off,
+roll_d2,"=DATE(2027,10,29)",日期,Assumed,,,工作單：目標價約 12 個月後（v0.3：2027-10-27）,,目標價時點（今日 2026-10-29 後 12 個月）,工作單字面「目標價日 +1 季」（2028-01-27）列 Sens 判斷替代與報告「需 Andy 決定」,
+days_yr,365,天,Assumed,,,—,,每年天數,—,
+v_off,=(roll_d1-val_d0)/days_yr,年,Derived,,,2026-06-30 → 評價日,,評價日距 FY2026 年底（年）,FY2027 只折現評價日後的剩餘期間；之後各年折現年數減 v_off,
+t_roll,=(roll_d2-roll_d1)/days_yr,年,Derived,,,評價日 → 目標價時點,,評價日 → 目標價時點（年）,DCF 每股以股東權益成本 ke 推到目標價時點（規格 §3；v0.3.11 以前用 WACC〔沿用 CoreWeave 已決定事項 12〕，Gemini G-A01 第 18 批 A01-msft-01），並扣除期間股利（修正一 F6）,
+roll_div_q,1,季,Derived,,,FY2028 第一季股利約 2027-09 支付，早於目標價時點,,評價日到目標價時點之間、FY2028 已付的股利季數,—,
+q_per_yr,4,季,Verified,,,—,,每年季數,—,
+stub_d0,"=DATE(2027,6,30)",日期,Verified,,,FY2027 年底,,SOTP 淨現金日（FY2027 年底 2027-06-30）,—,
+t_stub,=(roll_d2-stub_d0)/days_yr,年,Derived,,,2027-06-30 → 目標價時點,,SOTP 淨現金日 → 目標價時點（年）,修正三：此期間的非 AI 自由現金流既不在 FY2027 年底淨現金、也不在目標價時點 NTM EBITDA 倍數內，SOTP 補加,
+fy28_end,"=DATE(2028,6,30)",日期,Verified,,,財年 6 月結束,,FY2028 年底,—,
+w_ntm28,=(fy28_end-roll_d2)/days_yr,x,Derived,,,目標價時點起 12 個月：FY2028 約 0.67、FY2029 約 0.33,,目標價時點的未來 12 個月中 FY2028 的比重,SOTP 用 NTM EBITDA,
+w_dcf,0.5,%,Assumed,0.3,0.7,[判斷] 預設：工作單 20261027 第 2 節（與 AI半導體 DCF＋Comparable 各半一致；Comparable 在分部層做）,,目標價中 DCF 的權重（其餘為分部加總 SOTP）,Andy 可改,
+liq_disc,0.2,%,Assumed,0.0,0.4,工作單 20261027：20%,,未上市持股流動性折價,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）,source2
+oai_v,=oai_stake*oai_val*(1-liq_disc),US$B,Derived,,,比例 × 估值 ×（1 − 折價）,,OpenAI 持股價值（扣折價）,Anthropic 持股比例未揭露 → 不估值（資料缺口）,
+m_ai,6,x,Assumed,4,10,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（valuation.evEbitda 6×）,,Azure AI 倍數（EV／NTM EBITDA）,AI 基礎設施租賃同業（CRWV TTM 25×、NBIS 不具意義、ORCL NTM 9.5×）口徑不一，沿用 v0.2.2,source
+life_it,6,年,Derived,5,7,Tokenomics v22.0（20261105_Tokenomics_v22.0.xlsx，master 79f6b30）；10-K 伺服器與網路設備 2–6 年（pl.usefulLife.servers）,,AI IT 折舊年限（IF_DeprLifeIT）,Sens ±1 年,source
+fac_wacc,0.1,%,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（tokenomics.holdEconWacc：Tokenomics Inputs!E28 基準 10%）,,機房租金年金折現率（Tokenomics 經濟 WACC）,與 IF_HoldEcon 同一折現率,source
+fac_rent,=tk_cxfac*fac_wacc/(1-(1+fac_wacc)^(-life_fac)),US$M/MW-年,Derived,,,IF_CapexFacility × 年金因子（fac_wacc、機房年限）,,租用機房每 MW 年租金（資本回收年金）,C22：租用機房的租金計入 AI 營運成本,
+rent_ext_f,756,MW,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（rentedExt.path：加 Nscale 對外 205.5；到期以相同條件續約）,,租用 neocloud 的對外 AI MW（FY2027 起）,—,source
+pace_y0,2029,年,Assumed,,,共同修正工作單 F5：FY2029 之後逐年收斂，終值不得落在建置高峰,,MW 新增速度開始收斂的年度（此年後逐年線性收斂）,—,
+pace_y1,2032,年,Assumed,,,同上：FY2032 只剩與永續成長 g 一致的增量（＝g_tv × FY2029 年底在役對外 MW）,,MW 新增速度收斂完成的年度,汰換另計,
+k_ramp,3,年,Assumed,,,無：合約重新定價需時,,情境 k 由基準 k 移到情境值的年數,—,
+pace_epoch,650,MW／年,Derived,,,"沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（scenarios.mwPath.pace.low；Fairwater Wisconsin 369 → 2,263）",,替代：Epoch 可辨識站點速度,上限 cap_epoch,source
+cap_epoch,4386,MW,Derived,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）,,替代：Epoch 可辨識站點上限,—,source
+ext_sh,0.6,%,Assumed,0.5,0.75,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（C23：公司無揭露，最大不確定）,,對外比例（對外 AI MW ÷ 自有 AI MW）,Sens 0.5／0.75,source
+self_build,0.6,%,Assumed,0.4,0.8,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（capexModel.selfBuild）,,機房自建比例（自建＋融資租賃）,其餘為營業租賃：不計資本支出，計租金（C22）,source
+nonnv,1,代碼,Assumed,0,,工作單 20261029 第 1 節第 3 項：Tokenomics 已有正式 IF_NonNV_Out／Hold_Maia（v21.1 起），權威在 Tokenomics（規則第 13 條）→ 預設改讀,,NonNV 口徑（1＝Maia 改讀 Tokenomics IF_NonNV_*，主值；0＝v0.3 口徑：Maia 以 GB300 × 1.0）,舊口徑列 Sens 判斷替代（含 C10 重解）,
+a_mai,0.1,%,Assumed,0.05,0.2,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（chips.mixAdds：Maia 10%）,,新增 MW 中 Maia 200 占比（各年）,公司未揭露 Maia 部署量（不存在）,source
+cxit_open,=mix_h*tk_cxit_h100+mix_g2*tk_cxit_gb200+mix_g3*tk_cxit_gb300,US$M/MW,Derived,,,期初占比 × IF_CapexIT,,期初世代加權 IT 資本支出,FY2026 以前各年 AI 資本支出估計與折舊用,
+p_long,9.7,US$M/MW-年,Analogy,,,"沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（kevidence lc.iren：TCV 9,700 ÷ 5 年 ÷ 200 MW）",,長約證據價格：IREN–Microsoft GB300 五年約,Microsoft 付給 neocloud 的買價，代理長約賣價,source
+p_spot,2.82,US$/GPU-hr,Verified,,12.29,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（kevidence spot.h100.index，2026-10-06）,,現貨證據價格：Silicon Data H100 指數,高＝Azure H100 隨需牌價 12.29（只作上限）,source
+k_long,=p_long/tk_hold_gb300,x,Derived,,,證據價格 ÷ 同世代 IF_HoldEcon（kspec 規格）,,k_長約,v0.2.2 0.891,
+p_long_lo,5.7429,US$M/MW-年,Assumed,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（kevidence long.low：非觀察價格）,,長約低端價格（v0.2.2 判斷倍數 0.45 × 12.762 換算）,只用於判斷預設替代,source
+k_long_lo,=p_long_lo/tk_hold_vr200,x,Derived,,,長約低端價格 ÷ IF_HoldEcon｜VR200,,k_長約低端,v0.2.2 0.470,
+k_spot,=p_spot/tk_gpuhr_h100,x,Derived,,,證據價格 ÷ IF_GPUhrEcon｜H100,,k_現貨,v0.2.2 1.828,
+chip_f,1.0,x,Assumed,0.7,1.0,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（C2）,,自研晶片係數（全部對外 MW 的每 MW 收入乘數）,v0.3.1 起 Maia 改由 nonnv 與 IF_NonNV_* 處理，本係數維持 1.0（不重複）,source
+rent_mw,8.89,US$M/MW-年,Derived,,,"沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（已揭露合約全額年租金 13.96 ÷ 1,571 MW）",,租用 neocloud 每 MW 年租金（全額）,租用 MW 不另計營運成本,source
+ai_net_open,0.8,%,Assumed,0.65,0.9,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（capexModel.aiNetShare）,,期初 AI PP&E 淨額 ÷ 毛額,AI 增量 ROIC 的期初投入資本,source
+cop_px,25,US$／月,Assumed,18,30,無：牌價 30 美元／月，大客戶折扣未揭露,,Copilot 每座席月費（實收）,Sens 18／30,
+cop_tail,0.5,x,Assumed,,,無：滲透率上升後放緩,,Copilot FY2030 起淨增相對前期的比例,—,
+internal_ai_reading,2,代碼,Assumed,1,,共同修正工作單 F1；Andy 2026-10-27 15:03 決定讀法 2 為主值、讀法 1 為敏感度,,自用 AI 讀法（2＝主值：自用 AI MW 以 k＝1 計影子效益；1＝敏感度：自用 AI 只計成本）,"影子效益＝MAX(0, 評價日後新增的自用在役 MW（相對 FY2026 平均）× 每 MW 持有成本（k＝1）− Copilot 增量 × 核心利益率)：扣 Copilot 已計的部分，避免重複",
+shadow_base,1,代碼,Assumed,0,,"修正三：FY2026 核心利益率反映的是 FY2026 平均自用 MW（約 1,310），不是年底 1,800；下半年新增的約 490 MW 尚未反映在利益率內",,影子效益的 FY2026 自用 MW 基準（1＝FY2026 平均，主值；0＝FY2026 年底）,Sens 判斷預設表：年底基準,
+n_conv,6,年,Assumed,,,與 AI半導體 v2 DCF 明確期（到 FY2032）一致,,收斂年數,—,
+dm_seg,0.0,pt,Assumed,-0.02,0.02,無,,分部核心利益率調整（Sens 用；基準 0）,加在 Agents and Infra 核心利益率與 Devices and Consumer 利益率,
+oie_f,-1.2,US$B,Interested-party,-2.0,-0.4,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.oie：FY27Q2 約 −0.3（每季，含資料中心融資租賃利息）× 4,,業外收支（不含持股評價損益；每年）,v0.3：−0.4（FY27Q1 指引 −0.1 × 4；實際 Q1 不含 OpenAI 為 −0.234）；持股評價損益（OpenAI 權益法、Anthropic）預測期設 0；FY2027＝Q1 實績＋3／4 × 本值,source
+tax_f,0.2,%,Interested-party,0.19,0.21,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27.etr（約 20%）,,有效稅率（FY2027 起）,FY2026 19.4%,source
+wc_f,0,US$B,Assumed,,,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（wcPctOfRevGrowth 0）,,FY2028 起營運資金變動（每年）,—,source
+life_nonai,10,年,Assumed,8,15,沿用 v0.2.2（microsoft/legacy_v0.2/company.json；交接檔 docs/handoff/20261025_Microsoft收支模型_交接檔_v0_2_2.md）（C17）,,非 AI 資產折舊年限,非 AI 折舊＝前期 ×（1 − 1／年限）＋ 當期非 AI 資本支出 ÷ 年限,source
+cons_tp,605.12,US$,Interested-party,440,870,https://stockanalysis.com/stocks/msft/forecast/（2026-10-27 頁面；底層 S&P Global；中位數 600；Strong Buy 41／Buy 13／Hold 3）,,市場共識目標價（S&P，57 位）,v0.3：603.43（2026-10-26）；財報後的調整尚未反映,source
+cons_tp_mb,596.07,US$,Interested-party,440,870,https://www.marketbeat.com/stocks/NASDAQ/MSFT/forecast/（2026-10-27 更新；Buy 44／Hold 4／Sell 1）,,市場共識目標價（MarketBeat，49 位）,第二個呈現；底層為 MarketBeat 彙整的券商報告,
+cons_rev27,391.58,US$B,Interested-party,380.0,402.7,https://stockanalysis.com/stocks/msft/forecast/（2026-10-27，52 位）,,共識營收 FY2027（S&P）,MarketScreener 391.271（2026-10-08）,source
+cons_eps27,19.76,US$,Interested-party,19.06,20.7,https://stockanalysis.com/stocks/msft/forecast/（2026-10-27）,,共識 EPS FY2027（S&P，non-GAAP）,MarketScreener GAAP 19.72（2026-10-08）,source
+g_q1_rev,90.4,US$B,Interested-party,89.85,90.95,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27q1.rev（8-K 2026-09-02）,,FY27Q1 營收指引,實績 92.279,source
+g_q1_ai,75.45,US$B,Interested-party,75.15,75.75,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27q1.rev.ai,,FY27Q1 Agents and Infra 營收指引,實績 76.795,source
+g_q1_dc,14.95,US$B,Interested-party,14.7,15.2,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27q1.rev.dc,,FY27Q1 Devices and Consumer 營收指引,實績 15.484,source
+g_q1_az,0.445,%,Interested-party,0.44,0.45,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27q1.azure,,FY27Q1 Azure 年增指引,實績 48%,source
+g_q1_cx,50,US$B,Interested-party,,,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27q1.capex（over 50）,,FY27Q1 資本支出指引（下限）,實績 45.2（第三方產能交付延後）,source
+g_q2_rev,96.55,US$B,Interested-party,96.0,97.1,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 營收指引,區間取中點,source
+g_q2_ai,80.4,US$B,Interested-party,80.1,80.7,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 Agents and Infra 營收指引,—,source
+g_q2_dc,16.15,US$B,Interested-party,15.9,16.4,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 Devices and Consumer 營收指引,—,source
+g_q2_az,0.495,%,Interested-party,0.49,0.5,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 Azure 年增指引（cc）,匯率無重大影響,source
+g_q2_win,-0.35,%,Interested-party,-0.37,-0.33,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 Windows OEM and devices 年增指引（mid-thirties 衰退）,法說：此趨勢延續本財年其餘各季,source
+g_q2_cx,50,US$B,Interested-party,,,事實總帳 microsoft/data/microsoft_facts_FY27Q1_20261029.json｜guid.fy27q2.*（展望簡報第 3–4 頁；法說 CFO 指引段同值）,,FY27Q2 資本支出指引（下限）,曆年 2026 約 170 隱含 Q2 約 51.9,source
+g_fy27_opm,-0.01,pt,Interested-party,,,事實總帳 microsoft/data/microsoft_facts_20261008.json｜guid.fy27.opm（down less than a point；FY27Q1 法說未更新全年）,,FY2027 營業利益率變動指引（上限）,FY27Q2：down slightly year-over-year,source
+ai_runrate,37,US$B,Interested-party,,,事實總帳 microsoft/data/microsoft_facts_20261008.json｜call.aiRunRate.fy26q3（含 Copilot 等自有 AI 產品）,,公司 AI 業務年化營收（FY26Q3）,C3：只作驗證列；FY27Q1 未更新,source
+tgt_alt,"=DATE(2028,1,27)",日期,Assumed,,,工作單第 1 節第 8 項 (a),,替代：目標價時點 2028-01-27（工作單字面「目標價日 +1 季」）,只用於 Sens 判斷替代,
+old_tp,359.06,US$,Derived,360.16,380.56,v0.2.2 成品：低欄＝積極、高欄＝保守情境,,v0.2.2 基準目標價（讀法 1）,讀法 2：429.43,
+old_dcf,324.13,US$,Derived,,,v0.2.2 成品,,v0.2.2 DCF 每股（推到目標價時點）,—,
+old_ev,387.64,US$,Derived,,,v0.2.2 成品,,v0.2.2 EV／EBITDA 每股（融資後）,—,
+old_w,0.45,%,Derived,,,v0.2.2（DCF 45%＋分部 EV/EBITDA 55%）,,v0.2.2 DCF 權重,—,

@@ -293,6 +293,25 @@ INPUTS = [
 
 INPUTS += INP_ADD
 
+# 2026-12-14：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）。
+# 本檔的輸入列是（代號, 名稱, 單位, 基準, 低, 高, 標記, 來源）；轉成輸入表的欄位順序交給輸入表，再轉回來。
+# 基準是逐年字典的列不是常數，照舊由程式產生。--set 覆寫在 apply_overrides()，於此之後才套用。
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
+def _tdb_lit():
+    """原始碼常數（本檔與 val_page.py），位置轉成輸入表的欄位順序。"""
+    pos = {1: _tdb.I_ITEM, 2: _tdb.I_UNIT, 3: _tdb.I_BASE, 4: _tdb.I_LO, 5: _tdb.I_HI, 6: _tdb.I_TAG, 7: _tdb.I_SRC}
+    out = {}
+    for fn in (__file__, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)), "val_page.py")):
+        for k, cands in _tdb.literal_rows(fn).items():
+            for c in cands:
+                d = {pos[p]: v for p, v in c.items() if p in pos}
+                if all(x in d for x in (_tdb.I_LO, _tdb.I_BASE, _tdb.I_HI)):
+                    out.setdefault(k, []).append(d)
+    return out
+_tdb_std = [((r[0], r[1], r[2], r[4], r[3], r[5], r[6], r[7]) if len(r) >= 8 else r) for r in INPUTS]
+_tdb_std = _tdb.own(_tdb_std, __file__, has_src2=False, lit=_tdb_lit())
+INPUTS = [((s_[0], s_[1], s_[2], s_[4], s_[3], s_[5], s_[6], s_[7]) + tuple(r[8:]) if len(r) >= 8 else r) for r, s_ in zip(INPUTS, _tdb_std)]
+
 
 def apply_overrides(argv):
     sets = {}

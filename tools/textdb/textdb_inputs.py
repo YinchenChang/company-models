@@ -91,7 +91,9 @@ def _enc(v):
         raise ValueError(f"輸入不得為布林值：{v!r}")
     if isinstance(v, (int, float)):
         return repr(v)
-    s = str(v)
+    if not isinstance(v, str):      # 字典、清單等（例：逐年表）不是單一輸入值，不進輸入表
+        raise ValueError(f"輸入不是單一數值或文字：{type(v).__name__}")
+    s = v
     if _dec(s) != s:
         raise ValueError(f"文字輸入會被讀成數值或空白，無法無損存成 CSV：{s!r}")
     return s

@@ -1,0 +1,114 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,265.29,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）GOOGL 265.29,,現價（2026-11-20 收盤）,,
+px_val,344.08,US$,Verified,,,FinancialContent GOOGL 歷史股價 https://www.financialcontent.com/quote/NQ%3AGOOGL/historical（2026-10-29 讀取：9/30 收盤 344.08；同頁 10/07 350.50、10/23 320.21 與 StockAnalysis 相同）,,評價日股價（2026-09-30 收盤；WACC 權益權重與回購價用）,,
+conv_sh,0.0546,十億股,Interested-party,0.0436,0.0546,8-K 2026-06-05：A 系列每股轉 2.2520–2.8160 股、B 系列 2.2740–2.8420 股 → 43.6–54.6M 股；沿用 v0.2.2（legacy_v0.2/company.json） debt.convertibles,,強制轉換特別股 2029-05-15 轉換股數（上限）,,source
+cash_ye25,120.53,US$B,Derived,,,10-K 2025：30.708＋96.135 − 6.313（沿用 v0.2.2（legacy_v0.2/company.json） ytdActual.cash1231）,,現金＋債權類有價證券（2025-12-31）,,source
+ant_val,965.0,US$B,Interested-party,,,"TechCrunch〈Anthropic raises $65 billion, nears $1T valuation ahead of IPO〉（經 anthropic/ SRC_ANT_299）（2026-05-28；事實總帳 rp.anthropic.val.seriesH）",,Anthropic 最近一輪投後估值（Series H）,,source
+ant_stake,0.125,%,Assumed,0.11,0.14,一手不存在：2025 法院文件約 14%；非上市證券帳面 124.3B ÷ 965B 隱含上限 12.9%（沿用 v0.2.2（legacy_v0.2/company.json） valuation.holdings）,,Anthropic 持股比例,,source
+illiq,0.2,%,Assumed,0.0,0.4,工作單第 2 節 Val 0.2（1 − 流動性折價 20%）；對照表 r1 第 5 節第 9 條,,非上市持股流動性折價,,
+rf,0.0499,%,Verified,,,美國財政部每日殖利率曲線（Daily Treasury Par Yield Curve Rates，10 Yr）https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610（2026-10-29 讀取）：10-27 4.99%、10-26 5.00%（最新公布日 10-27）,,無風險利率（10 年美債，2026-10-27）,,
+beta_sa,1.21,x,Verified,,,StockAnalysis〈GOOGL statistics〉（2026-10-07；事實總帳 val.beta.sa）,,原始 β：StockAnalysis 5 年月資料（Yahoo、MarketBeat 同值）,,source
+beta_gf,1.3669,x,Verified,,,GuruFocus〈GOOGL Beta〉（2026-10-08；事實總帳 val.beta.gurufocus）,,原始 β：GuruFocus 3 年,,source
+blume_a,0.67,x,Derived,,,Blume（1971）；Bloomberg 調整 β 同式（修正一 F4）,,Blume 調整係數（β 調整＝a × 原始 β＋(1 − a)）,,
+beta,"=MEDIAN(blume_a*beta_sa+1-blume_a,blume_a*beta_gf+1-blume_a)",x,Derived,1.1407,1.2458,修正一 F4：Blume 調整（0.67 × 原始 β＋0.33），兩個獨立來源取中位數,,β（Blume 調整後兩個獨立來源的中位數）,,
+erp,0.05,%,Assumed,0.04,0.06,沿用 v0.2.2（legacy_v0.2/company.json）（val.erp）,,股權風險溢酬,,source
+kd_sp,0.006,%,Assumed,0.004,0.009,判斷：Aa2／AA+（事實總帳 debt.rating）10 年期利差約 50–90bp；2066 長債發行利差 T＋130bp 為 40 年期，不採（修正一 F4）,,約 10 年期 AA 公司債利差（相對 10 年美債）,,
+kd,=rf+kd_sp,%,Derived,,,修正一 F4：kd＝約 10 年期公司債殖利率,,稅前債務成本（約 10 年期）＝rf＋利差,,
+eqm_oth,7.061,US$B,Verified,,,Alphabet 10-Q（2026-09-30）附註 3：Non-marketable securities 135.230＝衡量替代 128.169＋Equity method investments and other 7.061,,權益法及其他投資（非上市證券中衡量替代以外部分，帳面）,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,修正一 F4：WACC ±1 個百分點的目標價格,,WACC 調整（Sens 格：±1pt）,,
+tax_w,0.168,%,Derived,,,10-K 2025：所得稅 26.656 ÷ 稅前 158.826,,WACC 用稅率（2025 有效稅率）,,
+g_tv,0.03,%,Assumed,0.02,0.04,工作單第 2 節 Val 0.1（g 3%）,,永續成長率（FY2032 後）,,
+ronic_sp,0.0,%,Assumed,,0.05,修正一 F5：RONIC＝WACC（判斷；終值＝NOPAT(FY2033) ×(1 − g ÷ RONIC) ÷ (WACC − g)）,,永續期新投資報酬率 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,年度現金流平均發生在年中；Q4 26 為評價日後 0.125 年,,期中慣例：年度現金流距年初,,
+t_val,2026.75,年,Derived,,,v0.3.1：評價日由 2026-06-30（2026.5）滾到 2026-09-30；年度折現年數＝年度＋mid − t_val,,評價日（2026-09-30）的年份小數,,
+t_q4,0.125,年,Derived,,,2026-10-01～12-31 的中點,,Q4 26 現金流折現年數（評價日 2026-09-30 起，期中）,,
+tp_wA,0.25,%,Assumed,,,工作單第 2 節 Val 0.3（A 25%／B 50%／C 25%）,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,工作單第 2 節 Val 0.3（DCF 50%＋分部加總 50%；與 AI半導體「DCF＋Comparable 各半」一致）,,目標價中 DCF 的權重（其餘＝分部加總 SOTP）,,
+t_tgt,1.0795,年,Derived,,,(2027-10-29 − 2026-09-30) ÷ 365＝394 天,,目標時點距評價日（2026-09-30 → 2027-10-29）,,
+w_ntm27,0.1726,%,Derived,,,(2027-12-31 − 2027-10-29) ÷ 365＝63 天；FY2028 權重＝1 − 本值,,目標時點 NTM 中 FY2027 的權重,,
+cons_tp,429.12,US$,Interested-party,,,StockAnalysis 預測頁 https://stockanalysis.com/stocks/googl/forecast/（2026-10-29 讀取，頁面仍為 2026-10-26 更新；61 位分析師；中位數 430、低 340、高 500）,,市場共識目標價（平均）,,
+dps_tgt,=dps/4+dps*(1+dps_g)*(1-w_ntm27),US$,Derived,,,Q4 26 一季＋2027 年至 10-29（修正一 F6）,,評價日到目標時點的每股股利（推到目標價時扣除）,,
+t_px0,2026.89,年,Derived,,,只供對照（v0.3.1 起回購均價改用評價日股價 px_val × (1＋ke)^(期中 − t_val)）,,現價日（2026-11-20）的年份小數,,
+mb_ttm,0,x,Assumed,,1,判斷：預設 9M26（最新已申報的年初至今，利潤率擴張中、與評價日機隊同時點）；1＝v0.2.2 的近四季口徑,,分部利益率起點改用近四季（1＝是；0＝9M26）,,
+internal_ai_reading,2,x,Assumed,1,,修正一 F1；Andy 2026-10-27 15:03 決定讀法 2 為主值：自用增量 MW × Tokenomics IF_HoldEcon（k＝1）＝自用 AI 影子效益（非財報營收），進評價口徑 NOPAT、FCF、EPS；對照表 r1 C16,,自用 AI 讀法（2＝主值：自用 AI 價值中性，計影子效益；1＝敏感度：只計成本）,,
+sbc_add,0,x,Assumed,,1,判斷：股權報酬視為真實成本、不加回（稀釋已在股數 dil）；1＝加回（稅後）,,DCF 加回股權報酬（1＝是；Sens 用）,,
+tv_alt,0,x,Assumed,,1,判斷：基準用價值驅動公式（ronic）；1＝替代口徑,,終值改用 FY2032 無槓桿自由現金流 ×(1＋g)（1＝是；Sens 用）,,
+mult_ai,6.0,x,Assumed,4.0,10.0,沿用 v0.2.2（legacy_v0.2/company.json） valuation.evEbitda（AI 基礎設施 6×；CRWV TTM 25×、ORCL NTM 9.5× 為對照，事實總帳 val.peer.aiInfra）,,TPU 系統銷售的 EV/EBITDA；Cloud AI 同業倍數對照,,source
+ads_mode,0,x,Assumed,1,2,修正一：小型廣告科技（PINS、TTD、APP、RDDT、SNAP）規模與護城河不可比 → 預設 META NTM 8.39×（2026-11-20 換價；v0.3.10〔11-13〕為 9.6×、2026-10-07 為 10.79×）；Network 仍用六家中位數,,Search、YouTube、Alphabet 層級的倍數（0＝META；1＝六家廣告同業中位數；2＝Alphabet 自身）,,source
+waymo_val,126.0,US$B,Interested-party,,,Fintool https://fintool.com/news/waymo-16-billion-126-billion-valuation；Bloomberg Law https://news.bloomberglaw.com/private-equity/waymo-raises-16-billion-from-alphabet-others-to-expand-service（2026-10-27 讀取）：募資 16.0、投後 126（含新資金）,,Waymo Series D 投後估值（2026-02-02）,,
+waymo_stake,0.7,%,Assumed,0.6,0.8,公司未揭露確切比例；Fintool：Alphabet 仍為多數股東（majority investor）,,Alphabet 持有 Waymo 比例,,
+ob_val,=waymo_val*waymo_stake*(1-illiq),US$B,Derived,,,修正二：分部加總與 DCF 一致以 Waymo 市場估值計 Other Bets（DCF 排除 Other Bets 營業虧損與資本支出，改加本值）,,Other Bets 價值＝Waymo 估值 × 持股 ×(1 − 流動性折價),,
+ext_sh,0.3,%,Assumed,0.25,0.4,事實總帳 mw.extShare（v0.1a 區間 25%–40%）,,對外比例（Google Cloud 客戶 MW ÷ AI 總 MW）,,source
+mw_q2,6337,MW,Derived,5012,7891,Epoch AI〈AI Chip Owners〉資料集：cumulative by designer（CSV，2026-05-12 更新）（2026-05-12；事實總帳 mw.ai.it.2026q2）,,AI 在役 IT MW（2026-06-30，自用＋對外）,,source
+mw_tot0,=mw_q2+pace*0.25,MW,Derived,,,v0.3.1：Q3 新增依 C10 基準速度（GB300 錨，2026 世代組合）；Q3 資本支出 51.4 已是實績,,AI 在役 IT MW（評價日 2026-09-30）＝6/30 ＋ pace × 0.25,,
+mw_ye25,4873,MW,Derived,,,Epoch AI〈AI Chip Owners〉資料集：cumulative by designer（CSV，2026-05-12 更新）（2026-05-12；事實總帳 mw.ai.it.epoch.2025q4）,,AI 在役 IT MW（2025-12-31）,,source
+mw_ye24,2143.3,MW,Derived,,,沿用 v0.2.2（legacy_v0.2/company.json） defaults.mwYearEnd 2024 對外 643 ÷ 30%,,AI 在役 IT MW（2024-12-31；汰換用）,,source
+mw_ye23,636.7,MW,Derived,,,沿用 v0.2.2（legacy_v0.2/company.json） defaults.mwYearEnd 2023 對外 191 ÷ 30%,,AI 在役 IT MW（2023-12-31；汰換用）,,source
+mix0_h,0.25,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json） pricing.chips（TPU v4／v5 15%＋Hopper 10%）,,期初機隊：Hopper 錨（TPU v4／v5、H100／H200）,,source
+mix0_b2,0.45,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（Trillium 35%＋GB200 10%）,,期初機隊：GB200 錨（Trillium v6e、GB200／B200）,,source
+mix0_b3,0.3,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（Ironwood 30%）,,期初機隊：GB300 錨（Ironwood）,,source
+am_26,1.0,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（2026 Ironwood 75%＋GB300 25%）,,2026 新增中 GB300 錨占比（Ironwood＋GB300；其餘 VR200 錨）,,source
+am_28,1.0,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（2028 起下一代 TPU 75%＋VR200 25%）,,2028 起新增中 VR200 錨占比（下一代 TPU＋VR200；其餘 GB300 錨）,,source
+cip_lag,0,年,Assumed,,1,修正三：資本支出仍依 MW 路徑足額支付 2H26、FY2027 的新增 MW，在建工程 122.8 是另一筆已付資產（照原時程折舊、不另增 MW）→ 時間差取 0 才不會少提折舊,,AI 資本支出到在役的時間差（年；0＝支出當年即依 phi_0 折舊）,,
+conv_mw,4,年,Assumed,,,修正一 F5：終值不得落在建置高峰,,FY2029 起 MW 新增速度收斂年數（到 FY2032 只剩 g × 期初 MW）,,
+am_27,0.5,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）（2027 Ironwood 40%＋GB300 10%）,,2027 新增中 GB300 錨占比（Ironwood＋GB300；其餘 VR200 錨）,,source
+tpu_sh,0.75,%,Derived,,,Epoch 2025 年新增功耗 TPU 約 77%（沿用 v0.2.2（legacy_v0.2/company.json） pricing.mixNote）,,TPU 占 AI MW 比例,,source
+tpu_f,=tpu_hold,x,Derived,0.65,1.0,v0.3.1（工作單第 1 節第 3 項預設：改讀 Tokenomics）：TPU MW 的每 MW 收入＝k × TPU 持有成本＝k × IF_NonNV_Hold_TPU × 錨世代 IF_HoldEcon（持有成本比套用到各錨世代，近似）,,TPU 每 MW 收入錨係數（＝Tokenomics TPU 持有成本比）,,
+tpu_cf,=tpu_hold,x,Derived,0.65,1.0,v0.3.1：IT 資本支出與持有成本同比例（持有成本以資本回收為主）；Tokenomics 未單列 TPU 每 GW 資本支出,,TPU 每 MW IT 資本支出係數（＝Tokenomics TPU 持有成本比）,,
+kl_px,9.5715,US$m/MW-年,Assumed,7.6572,,legacy_v0.2/company.json pricing.kEvidence long.base／long.low（data/kevidence_alphabet_20261008.json kspecInputs）,,長約證據價格（判斷倍數 0.75 × v5.27 VR200 12.762）,,
+ks_px,2.82,US$/GPU-hr,Verified,,4.858,Silicon Data H100 Index（2026-10-06）https://www.silicondata.com/products/silicon-index/h100；高＝GCP a3-highgpu-8g 3 年預留 4.858（Interested-party）,,現貨證據價格（Silicon Data H100 指數）,,
+long_sh,0.6,%,Assumed,0.4,0.8,沿用 v0.2.2（legacy_v0.2/company.json） pricing.longShare（Cloud 積壓以多年期大客戶為主）,,長約占比,,source
+selfb,0.85,%,Assumed,0.75,0.95,沿用 v0.2.2（legacy_v0.2/company.json） capexModel.selfBuild,,自建機房比例（租用部分不計機房資本支出）,,source
+life_it,6,年,Verified,5,7,Tokenomics IF_DeprLifeIT 6 年；10-K 2025：伺服器與網通設備 6 年（事實總帳 ppe.serverLife）,,AI IT 折舊年限,,
+life_fac,20,年,Derived,15,25,Tokenomics IF_CapexFacility 12.67 ÷ IF_DeprFac 0.634＝20 年,,機房折舊年限,,
+life_na,10,年,Assumed,8,15,沿用 v0.2.2（legacy_v0.2/company.json） capexModel.nonAiLife（C17）,,非 AI 資本支出折舊年限,,source
+phi_0,0.25,x,Assumed,0.0,0.5,判斷：支出平均於期中、約半年後上線 → 當期 25%；最後一年補足 75%,,資本支出當期折舊比例（在役時點與半年慣例）,,
+da_base,28.416,US$B/年,Derived,,,現金流量表折舊 2026Q2 7.104 × 4（沿用 v0.2.2（legacy_v0.2/company.json） capexModel.segDaRunRate）,,評價日在役資產年折舊（2026Q2 × 4）,,source
+cip_it,0.65,%,Interested-party,0.55,0.7,同上逐字稿（約 65% 伺服器與網通、35% 資料中心）（2026-10-28；事實總帳 capex.mix.2026q3）,,在建工程與資本支出中 IT（伺服器與網通）占比,,source
+capex_g,200,US$B,Interested-party,195,205,Investing.com 法說逐字稿 https://www.investing.com/news/transcripts/earnings-call-transcript-alphabet-q3-2026-profit-miss-sparks-10-afterhours-drop-93CH-4981037（2026-10-28）（2026-10-28；事實總帳 guid.capex.2026.oct）,,2026 資本支出指引中點,,source
+svc_sh,0.6,%,Assumed,0.4,0.8,10-K：技術基礎設施依使用量分攤到分部；2024 起 Google DeepMind 一般 AI 模型開發費用列 Alphabet-level activities,,自用 AI 增量成本中歸 Google Services 的比例（其餘＝Alphabet 層級：DeepMind 模型開發）,,
+ai_mw_ttm,=1447.9+((mw_q2+mw_tot0)/2*ext_sh-1154.9)/4,MW,Derived,,,"沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz cloudNonAi.aiMwTTM（2025Q3–2026Q2 平均 1,447.9）滾一季：＋(2026Q3 平均 − 2025Q3 平均 1,154.9) ÷ 4；2025Q3 平均＝2024、2025 年底對外 643／1,462 線性內插",,近四季平均對外 AI MW（2025Q4–2026Q3）,,source
+ai_mw_pttm,=657.3+(1154.9-473.5)/4,MW,Derived,,,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz cloudNonAi.aiMwPrevTTM（657.3）滾一季：2024Q3 平均 473.5（2023、2024 年底 191／643 內插）,,前四季平均對外 AI MW（2024Q4–2025Q3）,,source
+conv_n,4,年,Assumed,,,判斷：近四季年增在 FY2030 收斂到長期值（工作單：「近四季年增率 → 長期值」）,,成長率收斂年數（FY2026 起始 → 長期值）,,
+g0s_q,0,x,Assumed,,1,判斷：預設沿用 v0.3 規則（近四季年增 → 長期值）；2026Q3 Search 年增 +12.0%（近四季 +16.1%），法說稱 Q4 面對高基期,,Search 起始年增改用最新一季年增（1＝是；0＝近四季）,,
+gl_search,0.08,%,Assumed,0.05,0.11,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz search.gLT,,Google Search & other 長期成長（B 基準路徑）,,source
+gl_yt,0.08,%,Assumed,0.05,0.11,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz youtube.gLT,,YouTube ads 長期成長,,source
+gl_net,0.0,%,Assumed,-0.03,0.03,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz network.gLT,,Google Network 長期成長,,source
+gl_subs,0.1,%,Assumed,0.07,0.13,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz subs.gLT,,"Google subscriptions, platforms, and devices 長期成長",,source
+gl_co,0.08,%,Assumed,0.05,0.12,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz cloudNonAi.gLT,,Cloud 其他（非 AI＋Workspace＋Wiz）長期成長,,source
+dA,-0.05,%,Assumed,-0.1,0.0,AI Overviews／AI Mode 擴大使用：公司稱 AI Overviews 帶動相關查詢增加（2025 法說，二手；本次未重新查核）,,情境 A：查詢分流（負值＝AI 模式吸引查詢回流）FY2030 達到,,
+mA,0.1,%,Assumed,0.05,0.15,AI Mode／AI Overviews 廣告：公司稱 AI Overviews 變現率與傳統搜尋約略相同（2025Q1 法說，二手；本次未重新查核）；A 假設新廣告格式提高商業意圖查詢單價,,情境 A：每次查詢變現變動 FY2030 達到,,
+dC,0.2,%,Assumed,0.1,0.3,Gartner 2024-02-19 預測：2026 年傳統搜尋引擎查詢量因 AI 聊天機器人減少 25%（第三方預測）；Apple Eddy Cue 2025-05-07 美國司法部案證詞：Safari 搜尋 2025-04 首次下滑（二手；本次未重新查核）,,情境 C：查詢被 AI 助理分流 FY2030 達到,,
+mC,-0.1,%,Assumed,-0.15,-0.05,AI 答案頁的廣告位少於十條藍色連結、點擊率下降（第三方點擊研究，二手；本次未重新查核）,,情境 C：每次查詢變現變動 FY2030 達到,,
+inc_m,0.7,%,Assumed,0.6,0.8,判斷：搜尋營收增減主要只連動 TAC（約占搜尋營收兩成，Q 頁 TAC ÷ 搜尋＋聯播網）→ 增量利潤率高於分部平均,,Search 情境差額的增量 EBITDA 率,,
+tpu_2h,1.0,US$B,Assumed,0.0,3.0,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz tpuSales（C8 b）；2026Q3 法說：Q3 已認列一部分、Q4 持續擴大、2027 更明顯，不揭露金額（事實總帳 guid.tpuRev.2026q3）,,TPU 系統銷售 Q4 26,,source
+tpu_yr,13.0,US$B,Interested-party,6.5,19.5,Morgan Stanley：2027 約 50 萬顆、約 130 億（賣方；沿用 v0.2.2（legacy_v0.2/company.json））,,TPU 系統銷售 FY2027 起每年,,source
+tpu_m,0.25,%,Assumed,0.15,0.35,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz tpuSales.m0,,TPU 系統銷售 EBITDA 率,,source
+ob_oi,-9.0,US$B,Assumed,-11.0,-7.0,2026Q3 −2.047（年化 −8.2；Q 頁）；Waymo 擴張（2026-02 募資 16B，事實總帳 ob.waymo.funding）,,Other Bets 營業利益（每年；Q4 26 為四分之一）,,
+m_yt,0.4,%,Assumed,0.3,0.5,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz.split.youtubeMargin,,YouTube ads EBITDA 率（分部加總拆線用）,,source
+m_net,0.15,%,Assumed,0.1,0.25,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz.split.networkMargin,,Google Network EBITDA 率,,source
+m_subs,0.2,%,Assumed,0.1,0.3,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz.split.subsMargin,,"Subscriptions, platforms, and devices EBITDA 率",,source
+cx_svc,0.06,%,Assumed,0.04,0.105,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz.cxNote,,非 AI 資本支出占營收：Google Services 各線,,source
+cx_co,0.2,%,Assumed,0.15,0.27,沿用 v0.2.2（legacy_v0.2/company.json） legacyBiz.cxNote（比照 AWS 非 AI）,,非 AI 資本支出占營收：Cloud 其他,,source
+cx_ob,0.06,%,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json）,,非 AI 資本支出占營收：Other Bets,,source
+tax,0.168,%,Derived,0.15,0.19,2025 有效稅率 16.8%（10-K）；2026H1 19.1% 含權益證券利益,,有效稅率（預測期）,,
+tax_eq,0.21,%,Assumed,,,美國聯邦稅率 21%（未實現利益之遞延所得稅）,,權益證券損益的稅率（EPS 不含權益證券損益用）,,
+r_cash,0.038,%,Derived,,,2025 利息收入 ÷ 平均現金＋債權證券（Q 頁 4.3–4.6B／季 ÷ 約 110B）約 3.8–4.0%,,現金收益率,,
+r_debt,0.048,%,Derived,,,2026Q2 利息費用 1.278 × 4 ÷ 101.1＝5.1%；2026 新債加權票面 3.9%–5.3% → 4.8%,,債務利率,,
+sbc_r,0.0645,%,Derived,,,近四季（2025Q4–2026Q3）SBC 30.409 ÷ 營收 471.097（Q 頁）,,股權報酬占營收,,
+dil,0.01,%,Assumed,0.0,0.015,沿用 v0.2.2（legacy_v0.2/company.json）（沿用模板每年 1%；代扣稅與 ATM 不建模）,,股數年稀釋（股權報酬）,,source
+wc_k,0.0117,%,Derived,0.0,0.02,2025：+0.618 ÷ 營收增量 52.818（10-K）,,FY2027 起營運資金變動 ÷ 營收增量（流入）,,
+dps,0.88,US$,Interested-party,,,事實總帳 div.dps（2026-04 起每季 0.22）,,普通股每股年股利（2026 起 0.22／季）,,
+dps_g,0.05,%,Derived,,,0.20（2024）→ 0.21（2025）→ 0.22（2026）（C19）,,每股股利年成長,,
+bb_t,17.003,US$B,Derived,0,45.709,2025Q3–2026Q2 實際 17.003（事實總帳 bb.paid.4q）；2026 年 9M 回購 0（暫停，C4）,,回購目標（FY2027 起每年，現金足夠時）,,
+min_cash,50,US$B,Assumed,,,沿用 v0.2.2（legacy_v0.2/company.json） defaults.minCash,,最低現金,,source
+debt_new_2h,0.0,US$B,Interested-party,,,2026Q3 已發行票據 28.7（新聞稿第 2 頁）已在 9M 實績；Q4 尚無公告,,Q4 26 已知新發債務,,
+pref_paid_1H,0.301,US$B,Derived,,,2026-08-15 首次付息：19.25B × 6.25% ÷ 4；損益表 9M 特別股股利 0.384（應計）,,9M26 已付特別股股利（含在新聞稿股利支付列）,,
+debt_ye25,49.085,US$B,Verified,,,Alphabet Form 10-K FY2025（期末 2025-12-31，經查核合併財報）（2026-02-05；事實總帳 debt.face.fy2025）,,債務面額（2025-12-31）,,source
+tp_v03,258.700923,US$,Derived,,,docs/reports/20261027_alphabet_v0.3_分部架構.md 修正三（dist/_待刪除/20261027_Alphabet個股模型_v0.3.xlsx Val 頁 258.7009）,,v0.3 加權目標價（修正三，讀法 2）,,
+tp_v022,146.09,US$,Derived,,,docs/reports/20261025_alphabet_v0.2.2.md；交接檔 v0.2.2,,v0.2.2 基準目標價（讀法 1）,,
+tpw_v022,147.54,US$,Derived,,,交接檔 v0.2.2 第 1 節三情境目標價；本表以本版情境權重換算,,v0.2.2 加權目標價（讀法 1，A 保守 175.08／B 146.09／C 積極 122.89 以 25／50／25 加權）,,
+px_v022,350.5,US$,Verified,,,事實總帳 mkt.price.close（2026-10-07）,,v0.2.2 現價（2026-10-07）,,source
+c_eps26_sa,11.89,US$,Interested-party,11.38,12.43,StockAnalysis 預測頁（2026-10-26；52 位分析師）,,共識 FY2026 EPS（non-GAAP，排除權益證券利益）,,

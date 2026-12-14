@@ -1,0 +1,103 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+px,246.82,US$,Verified,,,S18,,AMZN 現價（2026-11-20 收盤）,工作單 px1120；v0.3.8 為 11-13 收盤 266.66；v0.3.6～v0.3.7 為 11-05 收盤 260.21（Yahoo Finance、Motley Fool 兩來源一致，docs/reports/20261105_收盤價_個股換價來源.md）；v0.3.5 為 10-30 收盤 240.35；只影響上檔空間與評等,source
+px_val,240.35,US$,Verified,,,S16,,WACC 權益權重用股價（2026-10-30 收盤；評價日 2026-09-30 收盤本輪未取得；v0.3.6 換現價時不跟著改）,與現價分開：現價變動只影響上檔空間（拆解 (e)），本列變動歸 (f),source
+sh_val,=sh_out+sh_awd,十億股,Derived,,,修正一（F2）,,分部加總用稀釋股數＝流通股數＋未歸屬獎勵（倍數為 SBC 加回口徑，故計入稀釋）,DCF 視 SBC 為現金成本，改用流通股數 sh_out，不另計稀釋,
+cons_tp,332.41,US$,Interested-party,230,405,S20；S21,,市場共識目標價（Koyfin 60 位平均，2026-10-30 財報後）,MarketBeat 60 位 325.12（10-29）；區間為最低／最高目標價；只作對照，不進模型,source;source2
+rf,0.0499,%,Verified,,,S37,,無風險利率（10 年美債，2026-10-28）,v0.3 為 5.00%（10-26）,source
+beta_sa,1.46,x,Verified,,,沿用 v0.2.2（事實總帳 val.beta.sa）,,原始 Beta：StockAnalysis 5 年月資料（Yahoo 同值，推測同源）,,
+beta_gf,1.567,x,Verified,,,沿用 v0.2.2（事實總帳 val.beta.gurufocus）,,原始 Beta：GuruFocus 3 年,不同資料商、不同期間（C13 獨立來源）,
+beta,"=MEDIAN(0.67*beta_sa+0.33,0.67*beta_gf+0.33)",x,Derived,"=MIN(0.67*beta_sa+0.33,0.67*beta_gf+0.33)","=MAX(0.67*beta_sa+0.33,0.67*beta_gf+0.33)",修正一（F4）,,Beta（Blume 調整 0.67 × 原始＋0.33，兩個獨立來源的中位數）,低／高＝單一來源,
+erp,0.05,%,Assumed,0.04,0.06,沿用 v0.2.2（對照表預設 10）,,股權風險溢酬,,
+kd_new,0.0633,%,Interested-party,,,S02,,新增借款利率（2026-07 新發 2066 票據有效利率；只用於利息費用）,期後事項：固定票面 4.60%–6.25%、有效 4.67%–6.33%,source
+kd_spr,0.0065,%,Assumed,0.005,0.01,修正一（F4）：kd＝約 10 年期公司債殖利率,,AA 級公司債約 10 年期利差（相對 10 年美債）,Amazon 各期票據的 10 年期殖利率：未找到,
+kd,=rf+kd_spr,%,Derived,,,修正一（F4）,,稅前債務成本（WACC 用）＝rf＋利差,,
+tax,"=AVERAGE(«Q.etr.C»,«Q.etr.D»,«Q.etr.E»)",%,Derived,0.135,0.23,S01,,稅率（2023–2025 有效稅率平均）,18.96%、13.50%、19.61%；9M26 有效稅率 23.0%（含 Anthropic 評價利益的遞延稅）,source
+fin_debt,=fl_pv+fin_obl,US$bn,Derived,,,修正一（F6、核對第 4 點）,,類債務（融資租賃＋融資義務；淨負債與 WACC 的 D 皆計入，模型期間持平）,,
+ke,=rf+beta*erp,%,Derived,,,CAPM,,股權成本＝rf＋β × ERP,,
+wacc_adj,0,pt,Assumed,-0.01,0.01,Sens,,WACC 調整（Sens 用；基準 0）,,
+wacc,=px_val*sh_out/(px_val*sh_out+debt_q3+fin_debt)*ke+(debt_q3+fin_debt)/(px_val*sh_out+debt_q3+fin_debt)*kd*(1-tax)+wacc_adj,%,Derived,,,修正一（F4）,,WACC＝E/(D+E) × ke＋D/(D+E) × kd ×（1 − 稅率）＋調整；E＝評價用股價 × 流通股數；D＝債務面額＋類債務,,
+tg,0.03,%,Assumed,0.02,0.04,工作單第 2 節（g 3%）,,永續成長率 g,,
+ronic,=wacc,%,Assumed,,=wacc+0.05,判斷（v0.3 報告第 5 節；F5）,,永續期新投資報酬率（RONIC；預設＝WACC：永續成長不創造價值）,高值＝WACC＋5pt（Sens）,
+w_dcf,0.5,%,Assumed,0.3,0.7,工作單第 2 節（[判斷] 預設 DCF 50%＋分部加總 50%）,,目標價中 DCF 的權重；其餘為分部加總（SOTP）,Andy 可改；低／高只用於 Sens,
+tp_yf,"=(DATE(2027,10,31)-DATE(2026,12,31))/365",年,Derived,,,目標價約 12 個月後,,目標價時點（2027-10-31，約 12 個月後）距 DCF 基準日（2026-12-31）年數,v0.3 為 2027-10-27；DCF 情境價值以 ke 推到目標價時點,
+mw_ye23,120,MW,Assumed,,,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2023 年底）,公司未揭露 AI 在役 MW；只用於歷史分拆與折舊年份,
+mw_ye24,360,MW,Assumed,,,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2024 年底）,同上,
+mw_ye25,1440,MW,Assumed,1100,1800,沿用 v0.2.2（defaults.mwYearEnd）,,對外 AI 在役 MW（2025 年底）,"Trainium2 1.4M 顆 × 0.871 kW ≈ 1,220 MW-IT（事實總帳 chip.trn2.mwFromLanded）",
+mw_open,2080,MW,Derived,1400,2970,S28；S29,,"對外 AI 在役 MW（2026-06-30；期初機隊錨點）＝在役 AI 2,600 × 對外 80%","Epoch 三站 1,422 MW（Trainium2）＋NVIDIA 推估；第三方估計",source
+pace_A,3733,MW/年,Derived,,,沿用 v0.2.2（scenarios.mwPath.pace.high）；S39,,情境 A：對外 AI MW 每年新增（公司「2027 年底容量為 2025 年兩倍」，以 MS 6＋8 GW 對照）,每年 +7 GW × AI 占新增 80% ÷ PUE 1.2 × 對外 80%,source
+pace_C,=pace_B,MW/年,Assumed,,,判斷（v0.3 報告第 5 節）,,情境 C：對外 AI MW 每年新增（與 B 相同：資本支出照指引投入，下檔在變現）,,
+pace_x,1.0,x,Assumed,0.75,1.25,Sens,,MW 速度乘數（Sens 用；三情境同乘，評價日前實績不變）,,
+mw_q3,=mw_open+pace_B*0.25,MW,Derived,,,C10 速度（實績期三情境相同）,,對外 AI 在役 MW（評價日 2026-09-30）＝6/30 機隊＋情境 B 速度 × 1 季,公司未揭露；Q3 現金資本支出 75.9,
+ext_sh,0.8,%,Assumed,0.6,1.0,沿用 v0.2.2（對照表 r1 C23：公司未揭露、最大不確定）,,對外比例（AI MW 中租給客戶的比例）,Sens ±20pt,
+long_sh,0.8,%,Assumed,0.7,0.9,沿用 v0.2.2（pricing.longShare）,,長約占對外容量比例,Anthropic Trainium2 三站＋OpenAI 兩筆占多數,
+p_spot,2.82,US$/GPU-hr,Verified,,,S27,,H100 現貨價（Silicon Data 指數）,2026-10-06；MAG 三家共用（C1）,source
+p_list,6.88,US$/GPU-hr,Verified,,,S27,,AWS p5.48xlarge 隨需（每 GPU 小時）,公開牌價（賣價，非成交價）；k 高軸,source
+p_long,9.5715,US$m/MW-年,Assumed,,,沿用 v0.2.2（legacy_v0.2/kspec.py long.base）,,長約等值價格（判斷倍數 0.75 × v5.27 VR200 成本 12.762）,判斷值，不是觀察到的市場價格,
+p_long_lo,7.0191,US$m/MW-年,Assumed,,,沿用 v0.2.2（legacy_v0.2/kspec.py long.low）,,長約等值價格下緣（判斷倍數 0.55 × 12.762）,Anthropic 下限 0.22–0.45 只作對照,
+fac_life,20,年,Assumed,15,30,沿用 v0.2.2（AI 機房 20 年）,,機房折舊年限,管理層：資料中心建築 30 年以上,
+k_long,=p_long/tk_he_vr200,x,Derived,=p_long_lo/tk_he_vr200,,legacy_v0.2/kspec.py（隨目前快照重算）,,k_長約＝長約等值價格 ÷ 目前 VR200 IF_HoldEcon,低＝長約下緣（Sens）,
+k_spot,=p_spot/tk_gpuhr,x,Derived,,=p_list/tk_gpuhr,legacy_v0.2/kspec.py（三家一致，C1）,,k_現貨＝現貨價 ÷ IF_GPUhrEcon｜H100,高＝AWS 牌價（Sens）,
+k_long_lo2,=p_long_lo/tk_he_vr200,x,Derived,,,v0.3.1：情境值改用專屬列（原則第 8 節，不讀敏感度欄）,,k_長約下緣＝長約下緣價格 ÷ VR200 IF_HoldEcon（情境 C 用）,,
+k_spot_lst,=p_list/tk_gpuhr,x,Derived,,,同上,,k_現貨（AWS 牌價）＝牌價 ÷ IF_GPUhrEcon｜H100（情境 A 用）,,
+k_A,=long_sh*k_long+(1-long_sh)*k_spot_lst,x,Derived,,,沿用 v0.2.2 價格軸（pricing.kSpot.high）,,情境 A：新產能 k（價格軸高：現貨改用 AWS 牌價）,,
+k_B,=long_sh*k_long+(1-long_sh)*k_spot,x,Derived,,,沿用 v0.2.2（C1 混合 k）,,情境 B：k（價格軸基準：長約 80% × k_長約＋現貨 20% × k_現貨）,期初機隊三情境皆用本列,
+k_C,=long_sh*k_long_lo2+(1-long_sh)*k_spot,x,Derived,,,沿用 v0.2.2 價格軸（pricing.kLong.low）,,情境 C：新產能 k（價格軸低：長約下緣）,,
+mo_trn2,0.55,%,Assumed,,,S29,,期初世代占比：Trainium2（以 Hopper 計價，C2；期初機隊不套 NonNV 係數）,"Epoch 三站 1,422 ÷ 在役 2,600；Tokenomics NonNV 係數只定義 Trainium3 對 VR200",source
+mo_h100,0.15,%,Assumed,,,S29,,期初世代占比：Hopper,,source
+mo_gb200,0.15,%,Assumed,,,S29,,期初世代占比：GB200,,source
+mo_gb300,0.15,%,Assumed,,,S29,,期初世代占比：GB300,,source
+he_open,=(mo_trn2+mo_h100)*tk_he_h100+mo_gb200*tk_he_gb200+mo_gb300*tk_he_gb300,US$m/MW-年,Derived,,,上列加權,,期初機隊加權 IF_HoldEcon,,
+ox_open,=(mo_trn2+mo_h100)*tk_ox_h100+mo_gb200*tk_ox_gb200+mo_gb300*tk_ox_gb300,US$m/MW-年,Derived,,,上列加權,,期初機隊加權營運費用,,
+rpm_open,=he_open*k_B,US$m/MW-年,Derived,,,沿用 v0.2.2 口徑,,期初機隊每 MW 年收入＝加權 IF_HoldEcon × k_B（收入端不乘 IF_Util，MW-year 計價）,,
+cust_sh,0.5,%,Assumed,0.4,0.6,沿用 v0.2.2（pricing.chips mixAdds）,,新增 MW 中自研晶片（Trainium3 → 以 GB300 為錨乘 NonNV 係數）比例,Trainium3 2026 年初出貨；2026Q3 法說：Trainium 2027 年底起對外銷售晶片（本版不建模）,
+na_vr26,0,%,Assumed,,,沿用 v0.2.2,,NVIDIA 新增中 VR200 比例（2026；其餘 GB300）,,
+na_vr27,0.5,%,Assumed,,,沿用 v0.2.2,,NVIDIA 新增中 VR200 比例（2027）,,
+na_vr28,1.0,%,Assumed,,,沿用 v0.2.2,,NVIDIA 新增中 VR200 比例（2028 起）,,
+cf_chip,=trn_hold,x,Derived,,1.0,S24；工作單第 1 節第 3 項（權威在 Tokenomics）,,自研晶片每 MW 收入係數（v0.3.1：改讀 IF_NonNV_Hold_Trn；舊 C2 口徑＝同期 NVIDIA 世代 × 1.0）,高＝舊 C2 口徑 1.0（Sens，與 cf_cx 同改）；比照 Alphabet TPU,source
+cf_cx,=trn_hold,x,Derived,,1.0,S24,,自研晶片每 MW IT 資本支出係數（v0.3.1：改讀 IF_NonNV_Hold_Trn）,持有成本比同時作資本支出比（近似：Tokenomics 比值相對 VR200，模型套到 GB300 錨）,source
+colo_sh,0.2,%,Interested-party,0.1,0.3,S38,,機房租用比例（第三方託管）,自建比例＝1 − 本列；租用部分不計機房資本支出,source
+rent_rec,0.1,%,Assumed,,,對照表 r1 C22,,租用機房年租金 ÷ 機房資本支出（資本回收係數，C22）,,
+rent_mw,=colo_sh*tk_fac*rent_rec,US$m/MW-年,Derived,,,上列,,每 MW 年機房租金（攤到全部 AI MW）＝租用比例 × 機房成本 × 回收係數,,
+capex_g26,220,US$bn,Interested-party,,,S14；S15,,2026 現金資本支出指引（約 220，維持）,Q4 26 AI 資本支出＝指引 − 9M 實績 − Q4 非 AI（FY2026 錨定指引，修正三）；隱含 Q4 47.8，Q3 為 75.9,source
+internal_ai_reading,2,1/2,Assumed,1,,修正一（F1；對照表 r1 C16；Andy 2026-10-27 15:03 決定讀法 2 為主值）,,自用 AI 讀法（2＝讀法 2 主值：自用 MW 以 k＝1 計影子效益、價值中性；1＝讀法 1：只計成本）,讀法 1 列 Sens 與 Val 第 0 節,
+cip_lag,1,年,Assumed,,2,修正三（獨立核對：AWS 折舊 2024→2025→1H26 年化 13.3→21.5→30.7）,,實績期 AI 在建（CIP）轉入在役的延後年數,Sens：2 年,
+aws_rr,184,US$bn,Interested-party,,,S14；S15,,AWS 年化營收 run-rate（2026Q3）,只作 Recon 驗證列,source
+aws_bl,578,US$bn,Interested-party,,,S15,,AWS backlog（2026-09-30）,年增三位數；只作 Recon 驗證列（不反推 k）,source
+aws_g40,0.4,%,Interested-party,,,S14；S15,,公司說法：AWS 2027、2028 年各成長 40% 以上,只作 Recon 驗證列（不校準）,source
+g_awso_lt,0.08,%,Assumed,0.05,0.11,沿用 v0.2.2（gLT 8%）,,AWS 其他長期年增（2030 起）,2027–2030 由 FY2025 年增（Derived）線性收斂,
+awso_g0,0,0/1,Assumed,,1,v0.3 規則（AI 分拆低估時殘差成長偏高）,,AWS 其他成長起點（0＝FY2025 年增，v0.3 規則；1＝9M26 年增）,高＝9M26 年增（Sens；2026Q3 AWS 年增 39%）,
+cx_awso,0.2,%,Assumed,0.15,0.27,沿用 v0.2.2（cx 20%）,,AWS 其他資本支出 ÷ AWS 其他營收,上緣＝2023 年 AWS PP&E 淨增加 ÷ AWS 營收 27.4%,
+m_ad,0.5,%,Assumed,0.4,0.6,沿用 v0.2.2（廣告 EBITDA 率 50%，分部未揭露）,,廣告營業利益率（分攤到北美／國際的方法：見 PL 頁）,數位廣告同業 META、GOOGL EBITDA 率 50%–60%；零售本業利益率＝分部利益扣廣告利潤後的殘差,
+step_na,0.003,pt,Assumed,0.0,0.006,判斷：9M26 對 9M25 改善（Q 頁推導）,,北美零售本業利益率每年改善（2027–2030）,,
+step_in,0.0,pt,Assumed,-0.003,0.003,判斷,,國際零售本業利益率每年改善（2027–2030）,,
+sbc_r,=«Q.sbc.Q»/«Q.tot.Q»,%,Derived,,,S14,,股份基礎給付 ÷ 營收（近四季 2025Q4–2026Q3）,SBC 計入費用；DCF 不加回（視同現金成本）,source
+oth_q4,=(«Q.cfo.J»-(«Q.ni.J»-«Q.nonop.J»*(1-«Q.etr.E»))-«Q.da_seg.J»-«Q.sbc.J»)/«Q.tot.J»,%,Derived,,,S06,,Q4 26 其他營運項目 ÷ 營收（2025Q4 同期實績；C14：首期營運資金用前一年度同期）,Amazon 第四季營運資金季節性流入（應付帳款）；v0.3 以全年平均 oth_r 計 2H,source
+lease_pr,1.6,US$bn,Assumed,1.5,3.0,S01,,融資租賃本金償還（每年）,2023 4.384、2024 2.043、2025 1.557；9M26 1.296,source
+sh_g,0.008,%,Derived,0.0,0.015,S10,,稀釋股數年增（無回購，SBC 稀釋）,稀釋加權股數 9M25→9M26 +0.8%,source
+kd_book,=«Q.intx.M»*4/((«Q.debt.L»+«Q.debt.M»)/2),%,Derived,,,S14,,既有債務平均利率（2026Q3 利息費用 × 4 ÷ 平均債務面額）,既有債務以本列計息；新增借款以 kd_new,source
+y_cash,=«Q.inti.M»*4/«Q.cash.M»,%,Derived,,,S14,,現金與有價證券收益率（2026Q3 利息收入 × 4 ÷ 期末現金）,,source
+min_cash,50,US$bn,Assumed,30,80,沿用 v0.2.2（minCash 50）,,最低現金（低於即舉債）,,
+inv_q4,0,US$bn,Assumed,,15.0,S02；S14,,2026Q4 策略投資,Q3 收購與投資 24.0（含 OpenAI 承諾的期後補足 21.3）；Anthropic 可動用額度 15.0 依里程碑，高＝全數於 Q4 動用,source
+dps,0,US$,Verified,,,S14,,每股股利,Amazon 未發放現金股利；9M26 無回購（現金流量表融資段無買回列）,source
+ant_sh,0.18,%,Assumed,0.15,0.21,沿用 v0.2.2；S35,,Amazon 持有 Anthropic 比例,Fortune 15%–19%；10-Q 帳面（優先股 92.5＋票據公允價值 146.2＝238.7）÷ 投後 965＝24.7%；票據轉換受 12% 持股上限限制，但上限可由 Amazon 選擇放棄（10-Q 第 11 頁）,source
+oai_val,840,US$bn,Derived,,,S36,,OpenAI 投後估值（投前 730＋該輪 110）,,source
+oai_sh,0.0595,%,Derived,,,沿用 v0.2.2,,Amazon 持有 OpenAI 比例（投入 50 ÷ 840）,資本結構（PBC＋基金會）可能使比例不同,
+liq_disc,0.2,%,Assumed,0.0,0.4,工作單第 2 節（20%）,,持股流動性折價,,
+m_ai,6,x,Assumed,4,10,沿用 v0.2.2（對照表 D6）,,AWS AI 的 EV/EBITDA 倍數（只在 ai_leg＝0 時使用）,CRWV TTM 25.0×、ORCL 16.5×（只作對照）,
+sbc_ab,1,0/1,Assumed,0,,修正二（F2 敏感度）,,分部加總 EBITDA 是否加回 SBC（1＝加回，與同業倍數同口徑；0＝視同成本）,,
+ai_leg,1,0/1,Assumed,0,,修正一（F3）,,分部加總中 AWS AI 的評價法（1＝自身 DCF，主值；0＝EBITDA × m_ai 倍數，對照）,AI 是資本密集業務，EBITDA 倍數忽略汰換與成長資本支出,
+m_x,1.0,x,Assumed,0.8,1.2,Sens,,分部倍數乘數（Sens 用；基準 1）,,
+c_sprev26,828.74,US$bn,Interested-party,815.9,842.0,S22,,共識 FY2026 營收（S&P Global，2026-10-26，財報前）,56 位；只作對照，不進模型,source;source2
+c_sprev27,949.92,US$bn,Interested-party,,,S22,,共識 FY2027 營收（S&P Global，2026-10-26）,,source
+c_speps26,7.92,US$,Interested-party,7.65,8.3,S22,,共識 FY2026 調整後 EPS（S&P Global，2026-10-26）,non-GAAP（不含 Anthropic 評價利益）；只作對照，不進模型,source;source2
+c_speps27,10.43,US$,Interested-party,,,S22,,共識 FY2027 調整後 EPS（S&P Global，2026-10-26）,,source
+cons_mb,325.12,US$,Interested-party,,,S21,,市場共識目標價（MarketBeat 60 位，2026-10-29）,第二個獨立彙整（底層為各券商報告）,source
+g26q4_lo,240.0,US$bn,Interested-party,,,S14,,公司指引 2026Q4 營收下緣,年增 12%–16%；匯率約 −60bp,source
+g26q4_hi,247.0,US$bn,Interested-party,,,S14,,公司指引 2026Q4 營收上緣,,source
+g26q4_oilo,28.5,US$bn,Interested-party,,,S14,,公司指引 2026Q4 營業利益下緣,Leo 成本 Q4 多數仍費用化（法說）,source
+g26q4_oihi,33.5,US$bn,Interested-party,,,S14,,公司指引 2026Q4 營業利益上緣,,source
+g26q4_mid,=(g26q4_lo+g26q4_hi)/2,US$bn,Derived,,,S14,,公司指引 2026Q4 營收中點（Q4 零售營收校準目標）,,source
+v032_tp,217.650781868569,US$,Derived,,,S25,,v0.3.2 加權目標價（讀法 2；2026-11-04，Tokenomics 快照 v21.9）,217.650782（v0.3.2 成品 Val!B19；sens_v032_20261104.json base；與 v0.3.1 相同）,source
+v032_tp1,198.507777904831,US$,Derived,,,S25,,v0.3.2 讀法 1 加權目標價,,source
+v032_px,240.35,US$,Verified,,,S25,,v0.3.2 現價（2026-10-30 收盤 240.35；v0.3.6 起現價另換 11-05 收盤）,,source
+v03_tp,215.58,US$,Derived,,,S26,,v0.3 加權目標價（讀法 2；2026-10-27）,215.578882（v0.3 成品 Val!B19）,source
