@@ -134,7 +134,7 @@ def load(path):
 
 
 def export(rows, builder_file, has_src2=True, lit=None):
-    lit = literal_rows(builder_file) if lit is None else lit
+    lit = (_LIT_CACHE.get(builder_file) or literal_rows(builder_file)) if lit is None else lit
     path = csv_path(builder_file)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     n = skipped = 0
@@ -253,6 +253,55 @@ def literal_rows_wide(builder_file, n):
             if isinstance(k, str) and k != "sec":
                 out.setdefault(k, []).append({i: _const(e) for i, e in enumerate(node.elts) if i >= 1})
     return out
+
+
+def literal_rows_mapped(builder_file, pos):
+    """原始碼中第一個元素是字串常數的 tuple 或呼叫參數，依 pos（{標準欄位索引: 原始位置}）轉成標準欄位。"""
+    tree = ast.parse(open(builder_file, encoding="utf-8").read())
+    need = max(pos.values()) + 1
+    out = {}
+    for n in ast.walk(tree):
+        elts = n.elts if isinstance(n, ast.Tuple) else (n.args if isinstance(n, ast.Call) else None)
+        if not elts or len(elts) < need:
+            continue
+        k = _const(elts[0])
+        if not isinstance(k, str) or k.lower() == "sec":
+            continue
+        d = {i: _const(elts[p]) for i, p in pos.items() if i != I_KEY}
+        if any(d.get(i, _NO) is _NO for i in (I_LO, I_BASE, I_HI)):
+            continue
+        out.setdefault(k, []).append({i: v for i, v in d.items() if v is not _NO})
+    return out
+
+
+def _to_std(r, pos):
+    return tuple(r[pos[i]] if i in pos else None for i in range(I_SRC + 1))
+
+
+def _from_std(r, std, pos):
+    new = list(r)
+    for i, p in pos.items():
+        if i in (I_LO, I_BASE, I_HI, I_TAG, I_SRC):
+            new[p] = std[i]
+    return tuple(new) if isinstance(r, tuple) else new
+
+
+def own_mapped(rows, builder_file, pos, variant=False):
+    """欄位順序與標準不同的輸入清單（pos＝{標準欄位索引: 原始位置}，例 {I_KEY:0, I_ITEM:1, I_UNIT:2, I_LO:3, I_BASE:4, I_HI:5, I_TAG:6, I_SRC:8}）。
+    轉成標準順序交給輸入表，再把低／基準／高、標記、來源寫回原位置；其他欄位不動。"""
+    need = max(pos.values()) + 1
+    ok = lambda r: bool(r) and len(r) >= need and isinstance(r[0], str) and r[0].lower() != "sec"  # noqa: E731
+    std = [(_to_std(r, pos) if ok(r) else r) for r in rows]
+    got = own(std, builder_file, has_src2=False, variant=variant, lit=literal_rows_mapped(builder_file, pos))
+    return [(_from_std(r, g, pos) if ok(r) else g) for r, g in zip(rows, got)]
+
+
+def own_row_mapped(row, builder_file, pos):
+    """own_mapped 的逐列版（建置程式以 inp(...) 一列一列加）。"""
+    if builder_file not in _LIT_CACHE:
+        _LIT_CACHE[builder_file] = literal_rows_mapped(builder_file, pos)
+    std = own_row(_to_std(row, pos), builder_file, has_src2=False)
+    return _from_std(row, std, pos)
 
 
 # ------------------------------------------------------------ 逐列用法（建置程式用 inp(...) 一列一列加的寫法）

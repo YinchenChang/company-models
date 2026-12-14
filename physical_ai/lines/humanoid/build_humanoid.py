@@ -101,8 +101,12 @@ def sec(title):
     r += 1
 
 
+# 2026-12-14：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))))), "tools", "textdb")); import textdb_inputs as _tdb
 def inp(key, name, cat, unit, lo, base, hi, tag, src, date, where, fmt="#,##0", use=None):
     """use: 自訂使用值公式（覆寫欄仍優先）。"""
+    key, name, cat, unit, lo, base, hi, tag, src, date, where = _tdb.own_row_mapped((key, name, cat, unit, lo, base, hi, tag, src, date, where), __file__,
+        {_tdb.I_KEY: 0, _tdb.I_ITEM: 1, _tdb.I_UNIT: 3, _tdb.I_LO: 4, _tdb.I_BASE: 5, _tdb.I_HI: 6, _tdb.I_TAG: 7, _tdb.I_SRC: 8})
     global r
     IN[key] = r
     vals = [key, name, cat, unit, lo, base, hi, None, None, tag, src, date, where]

@@ -99,6 +99,9 @@ INP = [
  ("arpu30", "FSD 混合月費 2030（含區域折價；2031–32 持平）", "USD/月", 60, 80, 99, "Assumed", "I", "—", ""),
  ("mc", "FSD 每車年邊際成本（推論、OTA、客服、責任準備）", "USD/車年", 200, 120, 60, "Assumed", "I", "未取得（Tesla 未揭露）", "框架：L3 責任準備 50–300 美元／車年（Analogy 車險）；FSD 仍屬監督式 L2，故取較低"),
 ]
+# 2026-12-14：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))))), "tools", "textdb")); import textdb_inputs as _tdb
+INP = _tdb.own_mapped(INP, __file__, {_tdb.I_KEY: 0, _tdb.I_ITEM: 1, _tdb.I_UNIT: 2, _tdb.I_LO: 3, _tdb.I_BASE: 4, _tdb.I_HI: 5, _tdb.I_TAG: 6, _tdb.I_SRC: 8})   # 本檔第 8 個元素（索引 7）是分類，來源在索引 8
 
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):

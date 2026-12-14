@@ -1,0 +1,53 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+G_INST_2025,603307,台,Verified,,,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,全球工業機器人裝機 2025（含協作）,,source
+CN_INST_2025,354226,台,Verified,,,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,中國裝機 2025,,source
+CN_DOM_2025,0.55,%,Verified,,,"IFR 新聞稿 2026-09-24（國產 55%、日本 36,219、美國約 38,500、韓國 30,000）https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally",,中國裝機中國產品牌占比 2025,,source
+COBOT_INST_2025,66000,台,Verified,,,IFR President's Report 2026（協作 6.6 萬台、占 11%、+7%）https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026,,全球協作機器人裝機 2025,,source
+G_MV_2025,18.6,USD bn,Verified,,,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,全球裝機市場值 2025（本體）,,source
+IFR_F_2026,655000,台,Interested-party,,,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,IFR 預測全球裝機 2026,,source
+IFR_F_2029,806000,台,Interested-party,,,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,IFR 預測全球裝機 2029,,source
+G26,0.0857,%,Assumed,0.03,0.14,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf；JARA 2026 年 7–9 月（會員）https://www.jara.jp/data/dl/quarter/IR2026-07-09.pdf；國家統計局 2026-10-19：2026 年 9 月工業機器人產量 96,752 台（+18.9%）；1–9 月 794,781 台（+29.1%）https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202610/t20261019_1965617.html",,全球裝機年增 2026,,source
+G2729,0.0716,%,Assumed,0.03,0.11,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,全球裝機年複合成長 2027–2029,,source
+G3032,0.06,%,Assumed,0.02,0.1,—,,全球裝機年複合成長 2030–2032,,
+CN_SH,0.58,%,Assumed,0.55,0.62,"IFR World Robotics 2026 Executive Summary（全球裝機 603,307 台、市場值 186 億美元、中國 354,226 台、2026 預測 65.5 萬、2029 預測 80.6 萬）https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf",,中國占全球裝機比 2026–2032,,source
+COBOT_SH_2032,0.15,%,Assumed,0.11,0.2,"IFR President's Report 2026（協作 6.6 萬台、占 11%、+7%）https://ifr.org/ifr-press-releases/news/presidents-report-by-jane-heffner-3-2026；faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,協作占全球裝機比 2032（由 2025 實績線性過渡）,,source
+MIX_ART,0.71,%,Analogy,0.65,0.75,"faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,非協作裝機中多關節（含 6 軸）占比,,source
+MIX_SCARA,0.19,%,Analogy,0.15,0.22,"faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,非協作裝機中 SCARA 占比,,source
+ROBOT_ASP_G,-0.01,%,Assumed,-0.04,0.01,界面新聞引高工機器人 GGII：中國 6 軸 6kg 本體略高於 2 萬元、SCARA 約 1 萬元（2025）https://en.jiemian.com/article/13632808.html,,本體平均單價年變動,,source
+RVTYPE_SH,0.65,%,Assumed,0.5,0.8,—,,多關節中採 RV 底座（中大負載）占比,,
+N_RV_ART,3.5,顆/台,Interested-party,3,4,faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026,,中大負載 6 軸：每台 RV 顆數,,source
+N_HD_ART_RV,3,顆/台,Interested-party,2,4,faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026,,中大負載 6 軸：每台諧波顆數,,source
+N_HD_SMALL,6,顆/台,Analogy,5,6,faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026,,小負載 6 軸：每台諧波顆數,,source
+N_HD_SCARA,2,顆/台,Assumed,2,3,—,,SCARA：每台諧波顆數,,
+N_HD_COBOT,6.5,顆/台,Interested-party,6,7,觀研天下（chinabaogao，引 IFR）：每台協作 6.5 顆諧波 https://www.chinabaogao.com/data/202304/631736.html；faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026,,協作：每台諧波顆數,,source
+AFTER,1.05,倍,Assumed,1.0,1.15,—,,替換、維修與通路庫存係數,,
+ASP_RV,750,USD/顆,Assumed,500,1000,"東莞證券《機器人系列報告（五）之減速器》2025-01-27（引智研諮詢：RV 均價約 4,530 元、諧波約 2,048 元，2022；引華經：2023 全球 RV Nabtesco 61.41%）https://pdf.dfcfw.com/pdf/H3_AP202501271642597473_1.pdf",,RV 減速機全球混合均價 2025,,source
+ASP_HD,300,USD/顆,Assumed,200,450,"東莞證券《機器人系列報告（五）之減速器》2025-01-27（引智研諮詢：RV 均價約 4,530 元、諧波約 2,048 元，2022；引華經：2023 全球 RV Nabtesco 61.41%）https://pdf.dfcfw.com/pdf/H3_AP202501271642597473_1.pdf；faxiangongchang《China Collaborative Robot 2026》（協作價格帶、BOM 占比、回本期案例）https://faxiangongchang.com/en/reports/china-collaborative-robot-2026",,諧波減速機全球混合均價 2025,,source
+ASP_DECL,-0.02,%,Assumed,-0.05,0.0,faxiangongchang《China Collaborative Robot 2026》（協作價格帶、BOM 占比、回本期案例）https://faxiangongchang.com/en/reports/china-collaborative-robot-2026,,減速機均價年變動,,source
+BODY_6AX,100000,RMB/台,Interested-party,20000,150000,"界面新聞引高工機器人 GGII：中國 6 軸 6kg 本體略高於 2 萬元、SCARA 約 1 萬元（2025）https://en.jiemian.com/article/13632808.html；faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,國產 6 軸本體價（中負載）,,source
+BODY_6AX_F,275000,RMB/台,Interested-party,200000,350000,"faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,外資 6 軸本體價（中負載）,,source
+BODY_COBOT,80000,RMB/台,Interested-party,20000,150000,faxiangongchang《China Collaborative Robot 2026》（協作價格帶、BOM 占比、回本期案例）https://faxiangongchang.com/en/reports/china-collaborative-robot-2026；界面新聞引高工機器人 GGII：中國 6 軸 6kg 本體略高於 2 萬元、SCARA 約 1 萬元（2025）https://en.jiemian.com/article/13632808.html,,國產協作本體價,,source
+INTEG,1.5,倍,Assumed,1.0,3.0,線2a_工業機器人_框架_v0.1.md（2026-11-16）,,6 軸：整合與周邊 ÷ 本體價,,source
+INTEG_C,0.6,倍,Assumed,0.3,1.0,—,,協作：整合與周邊 ÷ 本體價,,
+WAGE,76055,RMB/年,Verified,76055,113594,"國家統計局 2026-05-15：2025 年城鎮私營單位製造業年平均工資 76,055 元（+6.4%）；非私營 113,594 元（+5.2%）https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202605/t20260515_1963707.html",,製造業每人年工資（2025）,,source
+LOAD,1.3,倍,Assumed,1.2,1.4,—,,雇主社保與福利附加倍數,,
+FTE,1.0,人/班,Assumed,0.5,1.5,—,,6 軸：每班替代人數,,
+FTE_C,0.6,人/班,Assumed,0.3,1.0,—,,協作：每班替代人數,,
+SHIFTS,2,班,Assumed,1,3,—,,每日班次,,
+MAINT,0.04,%,Assumed,0.02,0.08,—,,年維護費 ÷ 系統投資,,
+KW,1.5,kW,Assumed,1.0,3.0,—,,6 軸平均耗電,,
+KW_C,0.4,kW,Assumed,0.2,0.8,—,,協作平均耗電,,
+HRS,2000,小時/年,Assumed,1800,2400,—,,每班年運轉小時,,
+ELEC,0.7,RMB/kWh,Assumed,0.6,0.9,—,,工業電價,,
+PB_TH,2.5,年,Assumed,2.0,3.0,線2a_工業機器人_框架_v0.1.md（2026-11-16）,,商業化門檻：一般工業可接受回本期,,source
+RED_SH_6AX,0.3,%,Analogy,0.25,0.35,faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026；線2a_工業機器人_框架_v0.1.md（2026-11-16）,,6 軸：減速機占本體成本,,source
+HD_SH_COBOT,0.175,%,Interested-party,0.15,0.2,faxiangongchang《China Collaborative Robot 2026》（協作價格帶、BOM 占比、回本期案例）https://faxiangongchang.com/en/reports/china-collaborative-robot-2026,,協作：諧波占本體成本,,source
+TQ_SH_COBOT,0.115,%,Interested-party,0.08,0.15,faxiangongchang《China Collaborative Robot 2026》（協作價格帶、BOM 占比、回本期案例）https://faxiangongchang.com/en/reports/china-collaborative-robot-2026,,協作：關節力矩感測占本體成本（有配置時）,,source
+FX_CNY,6.83,RMB/USD,Derived,,,"HDS 業績預測修正（2026-11-11）：FY3/2027 營收 78,000 百萬日圓（原 74,500）；FY3/2026 實績 59,557 百萬；假設 157 日圓/美元、23 日圓/人民幣；Q2 受注「高水準」未揭露數字 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf",,人民幣兌美元,,source
+FX_JPY,157,JPY/USD,Interested-party,,,"HDS 業績預測修正（2026-11-11）：FY3/2027 營收 78,000 百萬日圓（原 74,500）；FY3/2026 實績 59,557 百萬；假設 157 日圓/美元、23 日圓/人民幣；Q2 受注「高水準」未揭露數字 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf",,日圓兌美元,,source
+NAB_CMP_Q,22259,JPY m,Verified,,,"envalith 彙整 Nabtesco 分部：Component Solutions 2026 年 1–3 月外部營收 22,259 百萬日圓、受注 22,796 百萬、受注殘 20,203 百萬 https://envalith.com/en/companies/6268/segments",,Nabtesco Component Solutions 外部營收 2026 年 1–3 月,,source
+NAB_RV_SH,0.6141,%,Interested-party,0.35,0.65,"東莞證券《機器人系列報告（五）之減速器》2025-01-27（引智研諮詢：RV 均價約 4,530 元、諧波約 2,048 元，2022；引華經：2023 全球 RV Nabtesco 61.41%）https://pdf.dfcfw.com/pdf/H3_AP202501271642597473_1.pdf；faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026",,Nabtesco 全球 RV 份額（2023）,,source
+HDS_REV,59557,JPY m,Verified,,,"HDS 業績預測修正（2026-11-11）：FY3/2027 營收 78,000 百萬日圓（原 74,500）；FY3/2026 實績 59,557 百萬；假設 157 日圓/美元、23 日圓/人民幣；Q2 受注「高水準」未揭露數字 https://finance-frontend-pc-dist.west.edge.storage-yahoo.jp/disclosure/20261111/20261111572884.pdf",,HDS 營收 FY3/2026 實績,,source
+HDS_SH,0.5,%,Interested-party,0.4,0.6,faxiangongchang《China Reducer Deep Dive 2026》（6 軸：RV 3–4、諧波 2–4；協作 6–7 諧波；減速機約占本體成本 30–35%；Nabtesco 全球 RV >35%；HDS 全球諧波 >50%）https://faxiangongchang.com/en/reports/china-reducer-deep-dive-2026,,HDS 全球諧波份額（金額）,,source
+NBS_2024,556400,台,Verified,,,"faxiangongchang《China Industrial Robot 2026》（2024 中國產量 556,400 台，6 軸 60–65%、SCARA 15–18%、協作 10–15%、Delta 等 5–8%；國產 6 軸 20kg 10–15 萬元、外資 20–35 萬元；國產協作 8–15 萬元）https://faxiangongchang.com/en/reports/china-industrial-robot-2026",,中國工業機器人產量 2024,,source
+NBS_G2025,0.28,%,Verified,,,同花順財經 2026-01-19 引國家統計局：2025 年工業機器人產量 +28.0%、機器人減速器 +63.9%（台數未列）https://news.10jqka.com.cn/20260119/c674113409.shtml,,中國工業機器人產量年增 2025,,source
