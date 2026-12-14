@@ -1,0 +1,41 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+gpu_n,72,顆,Verified,72,72,NVIDIA 規格頁,,每架 GPU 封裝數,,
+gpu_n@VR,72,顆,Verified,72,72,NVIDIA 規格頁,,每架 GPU 封裝數,,tag;source
+gpu_p,40.4,$K/顆,Interested-party／Derived,37.6,47,GB300（v0.2 改）：Data Gravity 採購單 72 模組約 $3.4M、整架約 $5.0M（Wing VC 2026-08；＝Tokenomics v5.31 起的機架高值）→ 模組占整架 67.7%；依 Tokenomics 低／基準 4.0／4.3 等比例換算為 37.6／40.4，高 47 為採購單原值。v0.1 用 47 配 $5.0M 機架；Tokenomics 基準改 4.3 後若不換算，機架殘差為 −5.9%（構件超過售價）；Epoch B200 $30–40K。VR200：Morgan Stanley $55K（內文；標題 $50K，Tom's Hardware 2026-05-21）,,GPU 模組售價（NVIDIA 對買方）,,
+gpu_p@VR,55,$K/顆,Interested-party／Derived,50,60,GB300（v0.2 改）：Data Gravity 採購單 72 模組約 $3.4M、整架約 $5.0M（Wing VC 2026-08；＝Tokenomics v5.31 起的機架高值）→ 模組占整架 67.7%；依 Tokenomics 低／基準 4.0／4.3 等比例換算為 37.6／40.4，高 47 為採購單原值。v0.1 用 47 配 $5.0M 機架；Tokenomics 基準改 4.3 後若不換算，機架殘差為 −5.9%（構件超過售價）；Epoch B200 $30–40K。VR200：Morgan Stanley $55K（內文；標題 $50K，Tom's Hardware 2026-05-21）,,GPU 模組售價（NVIDIA 對買方）,,tag;source
+hbm_gb,288,GB/顆,Verified,288,288,NVIDIA：GB300 20 TB、VR200 20.7 TB ÷ 72,,HBM 容量,,
+hbm_gb@VR,288,GB/顆,Verified,288,288,NVIDIA：GB300 20 TB、VR200 20.7 TB ÷ 72,,HBM 容量,,tag;source
+hbm_p,15.5,$/GB,Derived,12,17,"GB300 HBM3E：Epoch $14–17/GB；Silicon Analysts B300 約 $4,900/顆（=$17/GB）。VR200 HBM4：首爾經濟日報 12 層 36GB 約 $600（=$16.7/GB，2026-10-01）；UBS 每顆 $4,943（=$17.2/GB，2026-08-10）",,HBM 單價（2026 合約）,,
+hbm_p@VR,16.7,$/GB,Derived,15.6,17.2,"GB300 HBM3E：Epoch $14–17/GB；Silicon Analysts B300 約 $4,900/顆（=$17/GB）。VR200 HBM4：首爾經濟日報 12 層 36GB 約 $600（=$16.7/GB，2026-10-01）；UBS 每顆 $4,943（=$17.2/GB，2026-08-10）",,HBM 單價（2026 合約）,,tag;source
+hbm_p27,,$/GB,Interested-party,,,"首爾經濟日報 約 $1,300/36GB（2027）；TrendForce 2027 ASP +121%（2026-09-29）；UBS +79%（低）",,HBM4 單價（2027 合約情境）,,
+hbm_p27@VR,36,$/GB,Interested-party,30,37,"首爾經濟日報 約 $1,300/36GB（2027）；TrendForce 2027 ASP +121%（2026-09-29）；UBS +79%（低）",,HBM4 單價（2027 合約情境）,,tag;source
+tsmc,2.3,$K/顆,Derived,1.9,2.7,"B200：Silicon Analysts 邏輯 $850＋封裝 $1,100；Epoch 約 $1.9K；B300 封裝溢價 25–40%（Epoch）。Rubin：UBS『GPU 相關扣 HBM』約 $4.3K（含周邊）為上限參考；N3 晶圓較 4NP 貴",,台積電：邏輯晶圓＋CoWoS,,
+tsmc@VR,2.8,$K/顆,Derived,2.3,3.5,"B200：Silicon Analysts 邏輯 $850＋封裝 $1,100；Epoch 約 $1.9K；B300 封裝溢價 25–40%（Epoch）。Rubin：UBS『GPU 相關扣 HBM』約 $4.3K（含周邊）為上限參考；N3 晶圓較 4NP 貴",,台積電：邏輯晶圓＋CoWoS,,tag;source
+oth,1.5,$K/顆,Derived,1.0,2.0,"Epoch B200：封裝良率損失 $1,000（$430–1,700）＋輔助 $480；Rubin 為類比",,其他製造：基板、測試、輔助、封裝良率損失,,
+oth@VR,1.5,$K/顆,Derived,1.0,2.0,"Epoch B200：封裝良率損失 $1,000（$430–1,700）＋輔助 $480；Rubin 為類比",,其他製造：基板、測試、輔助、封裝良率損失,,tag;source
+cpu_n,36,顆,Verified,36,36,NVIDIA：36 Grace／36 Vera,,每架 CPU 數,,
+cpu_n@VR,36,顆,Verified,36,36,NVIDIA：36 Grace／36 Vera,,每架 CPU 數,,tag;source
+cpu_p,4,$K/顆,Analogy,3,5,Vera $5K（Morgan Stanley）；Grace 以 Vera 類比,,CPU 單價,,
+cpu_p@VR,5,$K/顆,Analogy,4,6,Vera $5K（Morgan Stanley）；Grace 以 Vera 類比,,CPU 單價,,tag;source
+lp_tb,17,TB,Verified／Interested-party,17,36,GB300：NVIDIA 規格頁 17 TB（參考架構頁寫每顆 Grace 1 TB＝36 TB，作高）。VR200：NVIDIA 初步規格 54 TB（高）；TrendForce 2026-06-10、GF Securities 2026-07-26：SOCAMM 減半，約 28 TB（基準）,,LPDDR5X 容量（每架）,,
+lp_tb@VR,28,TB,Verified／Interested-party,28,54,GB300：NVIDIA 規格頁 17 TB（參考架構頁寫每顆 Grace 1 TB＝36 TB，作高）。VR200：NVIDIA 初步規格 54 TB（高）；TrendForce 2026-06-10、GF Securities 2026-07-26：SOCAMM 減半，約 28 TB（基準）,,LPDDR5X 容量（每架）,,tag;source
+lp_p,13,$/GB,Interested-party,8,21,"SemiAnalysis 2026Q1 約 $8；UBS 2026-08 隱含約 $12.9（$19,355／1.5 TB）；TrendForce 2026Q2 預估約 $19–20、長約上限約 $21（Wccftech 2026-05-04）",,LPDDR5X 單價,,
+lp_p@VR,13,$/GB,Interested-party,8,21,"SemiAnalysis 2026Q1 約 $8；UBS 2026-08 隱含約 $12.9（$19,355／1.5 TB）；TrendForce 2026Q2 預估約 $19–20、長約上限約 $21（Wccftech 2026-05-04）",,LPDDR5X 單價,,tag;source
+nic_n,72,顆,Verified／Derived,72,72,GB300：NVIDIA 參考架構 每匣 4 顆 CX-8。VR200：NVIDIA 技術部落格圖示 每匣 8 顆 CX-9（推導 144）,,每架 SuperNIC 數,,
+nic_n@VR,144,顆,Verified／Derived,72,144,GB300：NVIDIA 參考架構 每匣 4 顆 CX-8。VR200：NVIDIA 技術部落格圖示 每匣 8 顆 CX-9（推導 144）,,每架 SuperNIC 數,,tag;source
+nic_p,2.0,$K/顆,Analogy／Assumed,1.5,2.5,"CX-8 零售約 $2,089（Newegg）；大客戶價較低。CX-9 無報價",,SuperNIC 單價,,
+nic_p@VR,3.0,$K/顆,Analogy／Assumed,2.0,4.0,"CX-8 零售約 $2,089（Newegg）；大客戶價較低。CX-9 無報價",,SuperNIC 單價,,tag;source
+dpu_n,18,顆,Verified,18,18,每匣 1 顆 BlueField-3／BlueField-4,,每架 DPU 數,,
+dpu_n@VR,18,顆,Verified,18,18,每匣 1 顆 BlueField-3／BlueField-4,,每架 DPU 數,,tag;source
+dpu_p,2.5,$K/顆,Assumed,1.5,3.5,無可靠報價,,DPU 單價,,
+dpu_p@VR,4,$K/顆,Assumed,3,5,無可靠報價,,DPU 單價,,tag;source
+nand,0.1,$M/架,Assumed／Interested-party,0.05,0.2,GB300：每匣 4 顆 E1.S＋1 M.2（容量未揭露）。VR200：Morgan Stanley 約 $1M 以上（Tom's Hardware）；Tokenomics SRC_HW_008 引用同一篇，**不是獨立第二來源**；低值 0.2 為 Assumed（若 $1M 指的是架外 BlueField-4 STX 儲存）,,機架內 NAND／SSD,,
+nand@VR,1.0,$M/架,Assumed／Interested-party,0.2,1.2,GB300：每匣 4 顆 E1.S＋1 M.2（容量未揭露）。VR200：Morgan Stanley 約 $1M 以上（Tom's Hardware）；Tokenomics SRC_HW_008 引用同一篇，**不是獨立第二來源**；低值 0.2 為 Assumed（若 $1M 指的是架外 BlueField-4 STX 儲存）,,機架內 NAND／SSD,,tag;source
+nvsw,0.05,%,Derived,0.04,0.06,Wing VC：NVIDIA 內容 >92%（含 NVLink）− 運算匣約 87% ≈ 5%,,NVLink 交換匣＋背板 ÷ 機架,,
+nvsw@VR,0.05,%,Derived,0.04,0.06,Wing VC：NVIDIA 內容 >92%（含 NVLink）− 運算匣約 87% ≈ 5%,,NVLink 交換匣＋背板 ÷ 機架,,tag;source
+nvsw_chip,0.5,%,Assumed,0.4,0.6,GB300 18 顆、VR200 36 顆 NVLink 交換晶片（NVIDIA）,,交換匣中交換晶片占比,,
+nvsw_chip@VR,0.5,%,Assumed,0.4,0.6,GB300 18 顆、VR200 36 顆 NVLink 交換晶片（NVIDIA）,,交換匣中交換晶片占比,,tag;source
+nonnv,0.07,%,Interested-party,0.05,0.08,Wing VC：電源架、匯流排、冷板、鋼構、線纜、整合合計 <8%,,非 NVIDIA 機架內容 ÷ 機架,,
+nonnv@VR,0.07,%,Interested-party,0.05,0.08,Wing VC：電源架、匯流排、冷板、鋼構、線纜、整合合計 <8%,,非 NVIDIA 機架內容 ÷ 機架,,tag;source
+so_nv,0.5,%,Assumed,0.3,0.7,只用於營收口徑高值。NVIDIA 賣 Spectrum-X／Quantum InfiniBand 交換器與 LinkX 線纜光模組，但 Arista、Broadcom 系交換器與第三方光模組也占一部分；公司未揭露 AI scale-out 份額，取 30–70%,,scale-out（機架外交換器、光模組、線纜）中 NVIDIA 的金額份額,,
+so_nv@VR,0.5,%,Assumed,0.3,0.7,只用於營收口徑高值。NVIDIA 賣 Spectrum-X／Quantum InfiniBand 交換器與 LinkX 線纜光模組，但 Arista、Broadcom 系交換器與第三方光模組也占一部分；公司未揭露 AI scale-out 份額，取 30–70%,,scale-out（機架外交換器、光模組、線纜）中 NVIDIA 的金額份額,,tag;source

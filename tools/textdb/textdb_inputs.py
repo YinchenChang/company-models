@@ -131,8 +131,8 @@ def load(path):
     return out
 
 
-def export(rows, builder_file, has_src2=True):
-    lit = literal_rows(builder_file)
+def export(rows, builder_file, has_src2=True, lit=None):
+    lit = literal_rows(builder_file) if lit is None else lit
     path = csv_path(builder_file)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     n = skipped = 0
@@ -163,14 +163,16 @@ def export(rows, builder_file, has_src2=True):
     return rows
 
 
-def own(rows, builder_file, has_src2=True, variant=False):
+def own(rows, builder_file, has_src2=True, variant=False, lit=None):
     """回傳把 CSV 擁有的欄位換成 CSV 值之後的 rows。has_src2=False：第 9 個元素不是第二來源（例如是備註），CSV 不接管。"""
     if variant:
         # 建置程式正在跑「不是現行版」的變體（例：版本沿革逐項拆解，只開部分改動）。這時輸入列本來就和現行版不同，
         # 輸入表（只記現行版）不能蓋過去，也不檢查鍵是否齊全：原樣回傳。
         return rows
     if os.environ.get("TEXTDB_INPUTS_EXPORT") == "1":
-        return export(rows, builder_file, has_src2)
+        return export(rows, builder_file, has_src2, lit)
+    if lit is not None:
+        _LIT_CACHE[builder_file] = lit
     path = csv_path(builder_file)
     if not os.path.exists(path):
         sys.exit(f"找不到輸入表 {path}（輸入由 CSV 擁有；要重新匯出請設 TEXTDB_INPUTS_EXPORT=1 跑一次建置）")
@@ -202,6 +204,52 @@ def own(rows, builder_file, has_src2=True, variant=False):
     extra = sorted(set(table) - used)
     if extra:
         sys.exit(f"{path}：輸入表有 {len(extra)} 個鍵在建置程式裡找不到（{', '.join(extra[:8])}）；請刪掉或改回正確的鍵")
+    return out
+
+
+def own_wide(rows, builder_file, groups=((3, 4, 5), (6, 7, 8)), tag=9, src=10, suffixes=("", "@2")):
+    """一列有兩組以上「低、基準、高」的建置程式（例：markets/chip_bridge 的 GB300／VR200 兩代）。
+    每組拆成一列交給輸入表，鍵加後綴（第一組不加）；回來後再組回原本的列。
+    輸入表擁有每組的低／基準／高；標記與來源只由第一組的列擁有（其他組的列 program_fields 註明）。項目與單位同 own()，不由輸入表擁有。"""
+    def split(r, extra=()):
+        return [(r[0] + sfx, r[1], r[2], r[g[0]], r[g[1]], r[g[2]], r[tag], r[src]) for g, sfx in zip(groups, suffixes)]
+    lit = {}
+    for k, cands in literal_rows_wide(builder_file, len(groups) * 3 + 5).items():
+        for c in cands:
+            for gi, (g, sfx) in enumerate(zip(groups, suffixes)):
+                d = {I_ITEM: c.get(1, _NO), I_UNIT: c.get(2, _NO), I_LO: c.get(g[0], _NO), I_BASE: c.get(g[1], _NO), I_HI: c.get(g[2], _NO)}
+                if gi == 0:      # 標記與來源一列只有一份，由第一組的列擁有；其他組的列記為由程式產生（program_fields），改了不生效
+                    d.update({I_TAG: c.get(tag, _NO), I_SRC: c.get(src, _NO)})
+                lit.setdefault(k + sfx, []).append(d)
+    for k in lit:
+        lit[k] = [{i: v for i, v in c.items() if v is not _NO} for c in lit[k]]
+        lit[k] = [c for c in lit[k] if all(i in c for i in (I_LO, I_BASE, I_HI))]
+    flat = []
+    for r in rows:
+        flat.extend([r] if (not r or r[0] == "sec" or len(r) <= src) else split(r))
+    got = own(flat, builder_file, has_src2=False, lit=lit)
+    out, i = [], 0
+    for r in rows:
+        if not r or r[0] == "sec" or len(r) <= src:
+            out.append(got[i]); i += 1; continue
+        parts = got[i:i + len(groups)]; i += len(groups)
+        new = list(r)
+        for g, p in zip(groups, parts):
+            new[g[0]], new[g[1]], new[g[2]] = p[I_LO], p[I_BASE], p[I_HI]
+        new[tag], new[src] = parts[0][I_TAG], parts[0][I_SRC]
+        out.append(tuple(new) if isinstance(r, tuple) else new)
+    return out
+
+
+def literal_rows_wide(builder_file, n):
+    """{鍵: [ {位置: 常數值} ]}：原始碼中第一個元素是字串常數、恰好 n 個元素的 tuple。"""
+    tree = ast.parse(open(builder_file, encoding="utf-8").read())
+    out = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Tuple) and len(node.elts) == n:
+            k = _const(node.elts[0])
+            if isinstance(k, str) and k != "sec":
+                out.setdefault(k, []).append({i: _const(e) for i, e in enumerate(node.elts) if i >= 1})
     return out
 
 
