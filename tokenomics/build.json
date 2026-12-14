@@ -1,10 +1,40 @@
 {
- "version": "v22.5",
- "excel": "20261206_Tokenomics_v22.5.xlsx",
- "date": "2026-12-06",
- "head": "2750785",
- "master": "2750785",
+ "source": "textdb",
+ "baseline": false,
+ "layout": "v22.6",
+ "version": "資料來源：Tokenomics 文字資料庫（commit dadcc3f，2026-12-15；現行輸入）；版面與文字沿用 v22.6",
+ "title_tag": "文字資料庫 dadcc3f",
+ "excel": "20261212_Tokenomics_v22.6.xlsx",
+ "date": "2026-12-15",
+ "head": "dadcc3f",
+ "master": "dadcc3f",
  "on_master": true,
+ "fallback": {
+  "payback": 99,
+  "lookup": 3053,
+  "overview": 21,
+  "block2": 0,
+  "block3": 0,
+  "block4": 0,
+  "block5": 0,
+  "alloc": 8,
+  "qa": 169,
+  "evidence": 0,
+  "governance": 1286
+ },
+ "recomputed": {
+  "payback": 13,
+  "lookup": 500,
+  "overview": 5,
+  "block2": 0,
+  "block3": 0,
+  "block4": 0,
+  "block5": 0,
+  "alloc": 0,
+  "qa": 27,
+  "evidence": 0,
+  "governance": 32
+ },
  "pages": [
   {
    "key": "payback",
@@ -62,5 +92,9 @@
    "file": "governance.html"
   }
  ],
- "trend": "20261206_Tokenomics_Trend_v22.5-t1.xlsx"
+ "trend": "20261212_Tokenomics_Trend_v22.6-t1.xlsx",
+ "auditViolations": 0,
+ "recomputedTotal": 504,
+ "fallbackTotal": 3694,
+ "conflicts": 0
 }
