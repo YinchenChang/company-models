@@ -1,3 +1,4 @@
-預算：本批已用 US$40.08／上限 140.0；本批以外已用 80.0；本次上限 US$4.00
-週 2026-11-02–2026-11-08；玩家 11；每玩家搜尋上限 6；本次上限 US$4.00
-失敗 2026-11-02_week API HTTP 400: {"type":"error","error":{"type":"invalid_request_error","message":"Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits."},"request_id":"req_011Cgrxdnxv3heBVqHYLBS31"}
+預算：本週期（2026-12-14 起）已用 US$0.00／上限 150.0；本批以外已用 0.0；本次上限 US$4.00
+週 2026-12-07–2026-12-13；玩家 11；每玩家搜尋上限 6；本次上限 US$4.00
+batch msgbatch_01FQkArMpbGMeH45kaxKsqC2 in_progress 11
+2026-12-07_week 消息 8 US$1.68

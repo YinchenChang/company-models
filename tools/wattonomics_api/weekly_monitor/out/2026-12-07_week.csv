@@ -1,0 +1,18 @@
+﻿player,category,date,headline,site,mw,mw_basis,amount_usd_bn,counterparty,tag,source_url,source_date,who_said
+Microsoft,新園區,2026-12-10,微軟申請將威州 Sturtevant 45 萬平方呎舊倉庫改建為資料中心,"Sturtevant, Wisconsin（鄰近 Mount Pleasant 園區）",,未說明,,Village of Sturtevant,[Verified],https://racinecountyeye.com/2026/12/10/sturtevant-microsoft-data-center-plan-commission/,2026-12-10,公司本人
+Alphabet／Google Cloud,新園區,2026-12-07,Google 在印第安納州 Delaware County 委員會會議提出評估興建資料中心，仍在探索階段,Delaware County（近 Muncie），印第安納州,,未說明,,Delaware County 委員會,[Interested-party],https://www.wthr.com/article/money/business/google-exploring-potential-data-center-build-in-delaware-county-technology-development-indiana/531-2533aaf7-4ff8-4160-abab-1984a2611cb2,2026-12-07,公司本人
+Amazon/AWS,延期,2026-12-10,AWS德國Baruth/Mark資料中心案因規模爭議，市議會延後表決,Baruth/Mark（德國）,930,未說明,,Baruth/Mark 市議會,[Derived],https://www.newsminimalist.com/articles/baruthmark-postpones-decision-on-massive-amazon-data-center-23c8a204,未標示（頁面顯示約3天前）,第三方
+Meta,發債,2026-12-08,Applied Digital為Meta承租園區定價14.9億美元擔保債,Delta Forge 1（路易斯安那州Boyce）,150,IT,1.49,Applied Digital（子公司APLD ComputeCo 4，發行人；Meta子公司為承租方）,[Verified],https://www.sec.gov/Archives/edgar/data/0001144879/000149315226055870/form8-k.htm,2026-12-08,第三方
+Oracle／OCI（含 Stargate 站點）,無,,本週無符合消息,,,,,,,,,
+CoreWeave,股權募資,2026-12-07,CoreWeave 定價 30 億美元增資，含預融資及可分離認股權證,,,未說明,3.0,J.P. Morgan（主承銷商）,[Verified],https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/exhibit991-pricingpressrel.htm,2026-12-07,公司本人
+CoreWeave,新園區,2026-12-10,CoreWeave 公布佛州 Indiantown 192.5MW AI 園區計畫,"Indiantown, Florida（Project Growler）",192.5,未說明,,Fontainebleau Digital；Warfield 18 LLC,[Interested-party],https://www.datacenterdynamics.com/en/news/coreweave-plans-1925mw-data-center-in-indiantown-florida/,,公司本人
+Nebius,無,,本週無符合消息,,,,,,,,,
+OpenAI（含 Stargate、SB Energy、海外 Stargate）,無,,本週無符合消息,,,,,,,,,
+Anthropic（Nscale 合作園區）,取消,2026-12-09,Nscale 暫停西維吉尼亞 Monarch 園區施工，待融資；Anthropic 承諾450億美元,Monarch Compute Campus（西維吉尼亞州 Point Pleasant）,8000,未說明,45,Nscale（Nvidia 信用擔保談判中）,[Verified],https://finance.yahoo.com/technology/ai/articles/nscale-pauses-construction-major-data-232902967.html,2026-12-10,公司本人
+Anthropic（TeraWulf 合作園區）,發債,2026-12-08,Alphabet 擔保 TeraWulf 50 億美元融資，用於租給 Anthropic 的肯塔基園區,Justified Data 園區（肯塔基州 Hawesville）,401,未說明,5,Alphabet／TeraWulf,[Derived],https://wisevoter.com/world/us/2026/12/08/alphabet-backs-terawulf-data-center-anthropic,2026-12-08,第三方
+xAI／SpaceX,無,,本週無符合消息,,,,,,,,,
+阿里巴巴,無,,本週無符合消息,,,,,,,,,
+騰訊,無,,本週無符合消息,,,,,,,,,
+字節跳動,無,,本週無符合消息,,,,,,,,,
+百度,無,,本週無符合消息,,,,,,,,,
+華為,無,,本週無符合消息,,,,,,,,,
