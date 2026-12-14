@@ -44,6 +44,6 @@ w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設各半,,目標價中 DCF �
 tp_wA,0.25,比例,Assumed,,,預設 25／50／25（X4）,,情境權重 A,,
 tp_wB,0.5,比例,Assumed,,,同上,,情境權重 B,,
 tp_wC,0.25,比例,Assumed,,,同上,,情境權重 C,,
-ps_med,=MEDIAN(Val!$C$1:$C$2),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nri.json（價格＝closes_20261204.csv；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；中位數與該檔 peer_median_ps 核對一致；非價格日者逐家列於 Val 並標逾期,,同業中位 P/S（8 家；peer_ps_20261204_nri.json，市值÷最新 TTM 營收，價格日 2026-12-04）,,source
-pe_mult,=MEDIAN(Recon!$C$60:$C$67),倍,Interested-party,,,StockAnalysis 各公司統計頁（估值日 09-11～11-16 不一致，逾期標示）,,同業前瞻 P/E 中位數（8 家；NTM 口徑；僅對照列，不進加權，G6）,,
+ps_med,=MEDIAN(Val!C118:C125),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nri.json（價格＝closes_20261204.csv；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；中位數與該檔 peer_median_ps 核對一致；非價格日者逐家列於 Val 並標逾期,,同業中位 P/S（8 家；peer_ps_20261204_nri.json，市值÷最新 TTM 營收，價格日 2026-12-04）,,value;source
+pe_mult,=MEDIAN(Val!C103:C110),倍,Interested-party,,,StockAnalysis 各公司統計頁（估值日 09-11～11-16 不一致，逾期標示）,,同業前瞻 P/E 中位數（8 家；NTM 口徑；僅對照列，不進加權，G6）,,value
 dps_int,42,日圓,Verified,,,決算短信 p.9,,FY2027 中間股利（2026-09-29 除權，現價已不含）,,

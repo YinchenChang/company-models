@@ -17,9 +17,9 @@ tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（FY2029 與「FY2029 × 0.8」的中點）,—,
-fade_mC,0,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,
+fade_mA,=PL!G15,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=PL!G30*0.9,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替,,情境 B：FY2032 淨利率收斂目標（FY2029 與「FY2029 × 0.8」的中點）,—,value
+fade_mC,=PL!G45*0.8,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,value
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,β 取格芯 Yahoo Finance 顯示的個股 β 1.85（單一來源，未自行做同業或指數迴歸；2026-11-17 取得）；以市值 D/E 與稅率 Hamada 去槓桿得 beta_u_med（現金修正），再 Blume 調整＝0.67 × beta_u_med ＋ 0.33，最後以本公司 D/E 重新加槓桿得採用 β,,產業無槓桿 β（自算 格芯 Yahoo β，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,=1.85/(1+(1-tax_w)*beta_de),x,Derived,,,格芯 Yahoo Finance 顯示的個股 β 1.85（單一來源；未自行做同業或指數迴歸）；以市值 D/E 與稅率 Hamada 去槓桿（現金修正），尚未 Blume 調整,,格芯無槓桿 β（Yahoo β 1.85 去槓桿；單一來源，Blume 調整前）,只用於計算 beta_u；第二輪修正起 β 敏感度改 β_u ± beta_du（原為中位數 × 0.8 再 Blume／中位數未調整）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

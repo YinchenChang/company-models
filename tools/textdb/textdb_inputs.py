@@ -14,6 +14,10 @@ CSV 欄位（前九欄依文字資料庫規格 v0.1 的輸入表）：
   name, value, unit, tag, low, high, source, date, note_zh, source2, program_fields
   value＝基準；note_zh＝項目名稱；date 留空（程式裡沒有這項資料）。
   program_fields：這一列裡仍由程式產生、CSV 不擁有的欄位（例如來源說明裡嵌了上游檔名時的 source），以分號分隔；空白＝全部由 CSV 擁有。
+    也可以是 low／value／high：建置程式在套用輸入表之後又改寫這一格（例：連到 PL 頁的公式、版本後段改的算式）。
+    這些欄位不套用輸入表；輸入表裡的值是成品內容的副本，給人讀，由 tools/textdb/check_inputs_vs_dist.py 檢查與成品一致
+    （2026-12-14，Gemini S01-818-01、A02-tsmc-01、A02-mediatek-01）。要讓輸入表真正擁有這一格，要先刪掉建置程式裡的改寫，
+    再把該欄位從 program_fields 拿掉。
 值的型別：數值照 Python repr 寫出；開頭是 = 的是寫成算式的輸入；其餘是文字；空白＝沒有值。
 
 注意：每週換價的價格輸入在 CSV 裡是錨點值；最新收盤由 tools/weekly_px/hook.py 在建置最後換上（與改造前相同）。
@@ -190,6 +194,8 @@ def own(rows, builder_file, has_src2=True, variant=False, lit=None):
         prog = set(filter(None, row["program_fields"].split(";")))
         new = list(r)
         for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+            if col in prog:
+                continue            # 由程式產生（建置程式之後會改寫這一格）：輸入表只是副本，不套用
             if _runtime_changed(builder_file, k, i, r[i]):
                 kept.append(k)      # 執行時覆寫過的值：保留
             else:
@@ -344,6 +350,8 @@ def own_row(row, builder_file, has_src2=True):
     prog = set(filter(None, r["program_fields"].split(";")))
     new = list(row)
     for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+        if col in prog:      # 由程式產生：輸入表只是副本，不套用（見 own()）
+            continue
         if _runtime_changed(builder_file, k, i, row[i]):      # 執行時覆寫過的值保留（見 _runtime_changed）
             st["kept"].add(k)
         else:

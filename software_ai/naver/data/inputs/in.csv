@@ -1,7 +1,7 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
-tp_date,"=EDATE(E5,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+tp_date,"=EDATE(E6,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,value
 dil,0.005,%,Assumed,0.0,0.02,RSU、選擇權明細未找到（G2 第 4 條要求庫藏股法，但資料缺）；ASR、可轉債：未發現,,稀釋係數（RSU 扣預期沒收、選擇權庫藏股法）,,
-sh_val,=(E7+E8)*(1+E10),百萬股,Derived,,,（流通股＋NVIDIA 新股）×（1＋稀釋係數）,,評價日完全稀釋股數,,
+sh_val,=(E11+E12)*(1+E14),百萬股,Derived,,,（流通股＋NVIDIA 新股）×（1＋稀釋係數）,,評價日完全稀釋股數,,value
 eqm_inc,150,十億韓元,Assumed,50,300,權益法損益 1Q25–3Q26 各季 −131.5 至 +276.2，無穩定基準（facts_naver.csv）；權益法投資帳面價值未找到,,權益法投資年化收益（採計 NAVER 以外的投資組合）,,
 q0,120,十億次,Assumed,50,300,公司未揭露查詢量（未找到）；只影響每查詢營收與推論成本的拆分，不影響校準年營收；推論成本與 q0 成正比,,搜尋查詢量 FY2026（十億次／年）,,
 gq,0.025,%,Assumed,0.0,0.05,無證據；韓國搜尋占有率 81.34%（Internet Trend）已高,,查詢量年增（FY2027 起）,,
@@ -20,7 +20,7 @@ al_R,0.8,倍,Assumed,0.6,1.0,AI 簡報版面擠壓廣告位，無揭露,,AI 回�
 ctr_R,1.3,倍,Interested-party,1.0,1.3,https://www.navercorp.com/api/article/download/07b3b329-bbbe-481c-ac47-b3d0d7fea855（公司稱 +30%，非隨機對照）,,AI 簡報廣告 CTR 相對值,,source
 cpc_R,1.0,倍,Assumed,0.9,1.1,公司稱轉換 3 倍，但價格影響未揭露,,AI 回答查詢的每次點擊價格相對值,,
 rai_A,1.15,倍,Assumed,,,無證據；A＝AI 簡報的廣告變現高於傳統搜尋,,情境 A：AI 回答查詢的每查詢營收相對值 R,,
-rai_B,=E21*E22*E23,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,
+rai_B,=E35*E36*E37,倍,Derived,,,上列三項相乘（0.8 x 1.30 x 1.0）,,情境 B：R＝廣告負載 x CTR x CPC 相對值,,value
 rai_C,0.85,倍,Assumed,,,無證據；C＝AI 回答取代搜尋結果頁而廣告位被壓縮,,情境 C：同上,,
 lam_A,0.0,%,Assumed,,,無證據；Naver 韓國搜尋占有率一年內由 59.26% 升至 81.34%（第三方統計）,,情境 A：FY2032 外部 AI（ChatGPT、Gemini）分流占查詢比例,,
 lam_B,0.03,%,Assumed,,,同上,,情境 B：同上,,

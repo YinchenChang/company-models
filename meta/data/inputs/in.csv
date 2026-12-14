@@ -2,7 +2,7 @@ name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條（v0.1.6 寫死 2027-10-30）,,"目標時點＝EDATE(股價基準日, 12)",,
 px,560.84,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）META 560.840027,,現價（2026-11-20 收盤）,,
 px_val,725.18,US$,Verified,,,TipRanks 歷史股價 https://www.tipranks.com/stocks/meta/historical-prices（2026-10-30 讀取：9/29 738.79、9/30 725.18）；StockScan 9/30 −1.84%（738.79 × 0.9816＝725.20，相符）,,評價日股價（2026-09-30 收盤；WACC 權益權重用）,,
-inv_nm,32.624,US$B,Verified,0.0,,"Meta 完整 10-Q（2026-09-30）資產負債表與附註 5：Non-marketable equity investments 32,624＝衡量替代 21,077＋權益法 11,547（百萬美元；權益法含 Louisiana、Texas 資料中心合資 4,732）",,非上市權益投資（帳面；衡量替代＋權益法）,,
+inv_nm,32.624,US$B,Derived,0.0,,"Meta 完整 10-Q（2026-09-30）資產負債表與附註 5：Non-marketable equity investments 32,624＝衡量替代 21,077＋權益法 11,547（百萬美元；權益法含 Louisiana、Texas 資料中心合資 4,732）",,非上市權益投資（帳面；衡量替代＋權益法）,,tag
 rsu_unv,0.134474,十億股,Verified,,,"Meta 2026Q3 10-Q 附註 11 Share-based Compensation：「Unvested at September 30, 2026　134,474（千股）」（mag/extract/docs/2026Q3/text/meta_2026Q3_10-Q.txt 第 1378 行；PDF 第 29 頁）",,未歸屬 RSU（2026-09-30）,,
 opt_n,0.02,十億股,Verified,,,"同上 10-Q 附註 11 Stock Options：「options to purchase an aggregate of 20 million shares … weighted-average exercise price of $2,788」",,選擇權（2026 年發給高階主管與員工，Class A）,,
 opt_k,2788,US$,Verified,,,同上,,選擇權加權平均履約價,,
