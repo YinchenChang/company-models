@@ -63,6 +63,9 @@ rows = [
  ("sec","C. NVIDIA 營收口徑（v0.2.3；算力收支 11-03／11-05 指出第 44 列為混合口徑）"),
  ("so_nv","scale-out（機架外交換器、光模組、線纜）中 NVIDIA 的金額份額","%",0.3,0.5,0.7,0.3,0.5,0.7,"Assumed","只用於營收口徑高值。NVIDIA 賣 Spectrum-X／Quantum InfiniBand 交換器與 LinkX 線纜光模組，但 Arista、Broadcom 系交換器與第三方光模組也占一部分；公司未揭露 AI scale-out 份額，取 30–70%"),
 ]
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條）；GB300、VR200 兩組各一列，VR200 的鍵加「@VR」
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own_wide(rows, __file__, suffixes=("", "@VR"))
 R = {}
 r = 4
 for row in rows:
