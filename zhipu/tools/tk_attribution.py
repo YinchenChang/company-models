@@ -38,6 +38,7 @@ OUTPUTS = {  # 名稱 → 說明（具名範圍；向量取其全部格，純量
     "FND_ExtNeedCum": "累計外部資金需求 RMB 億（命題 2）", "FND_ExtNeedCum_USD": "累計外部資金需求 $B", "FND_ExtNeed": "外部資金需求（年）RMB 億",
     "FND_PeakExtNeed": "外部資金需求峰值 RMB 億", "FND_PeakYear": "外部資金需求峰值年", "FND_FirstGapYear": "首次缺口年",
     "FND_CashEnd": "年底現金 RMB 億", "CHK_Errors": "Checks 錯誤數",
+    "PL_GP": "毛利（PL；FY2023–2030）", "PL_OI": "營業利益（PL）", "PL_NI": "淨利（PL）", "VAL_Gate": "收支關卡（五年合計）RMB 億",
 }
 CALC_SHEETS = ["Inputs", "Demand", "Revenue", "Compute", "Cost", "Funding", "Reverse"]
 
@@ -67,7 +68,16 @@ def tk_rows(ws):
     return {ws.cell(r, 1).value: r for r in range(10, 300) if ws.cell(r, 1).value}
 
 
-def classify(n):
+# v0.1.9（TK 改讀文字資料庫）預設分組 bc（B→C：v22.6 → 文字資料庫現行值）；組 4 為其餘
+PRESET_BC = [(1, [r"IF_Alloc.*", r"RNG_IF_Alloc.*"]), (2, [r"IF_FullCost.*", r"IF_TrainCost.*"]), (3, [r"L1_Ans3.*"])]
+
+
+def classify(n, preset=None):
+    if preset == "bc":
+        for g, pats in PRESET_BC:
+            if any(re.fullmatch(p_, n) for p_ in pats):
+                return g
+        return 4
     if re.fullmatch(r"IF_TokGW_(Luna|Sol|Astra)", n):
         return 1
     if n in ("IF_HoldEcon", "IF_CapexTotal", "IF_OpexGW", "IF_DeprLifeIT"):
@@ -84,6 +94,7 @@ def main():
     ap.add_argument("--new", type=Path, required=True)
     ap.add_argument("--old", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--preset", choices=("ab", "bc"), help="v0.1.9：bc＝研發占比與 N×k／全成本與訓練成本／L1_Ans3／其他 四組（B→C）；ab 或省略＝v0.1.1 的五組")
     ap.add_argument("--tk-xlsx", type=Path, help="Tokenomics v19.0 xlsx（RNG 端點變體用；省略則取新版 TK_Link 的 RNG_ 列）")
     a = ap.parse_args()
     new_ws = openpyxl.load_workbook(a.new, data_only=True)["TK_Link"]
@@ -94,10 +105,12 @@ def main():
         if n in orr:
             nv = [new_ws.cell(r, c).value for c in range(10, 25)]
             ov = [old_ws.cell(orr[n], c).value for c in range(10, 25)]
-            if nv != ov:
+            same = len(nv) == len(ov) and all((x == y) or (isinstance(x, (int, float)) and isinstance(y, (int, float)) and abs(x - y) <= 1e-9 * max(abs(x), abs(y), 1e-300)) for x, y in zip(nv, ov))
+            if not same:   # v0.1.9：相對誤差 1e-9 內視為相同（避免浮點尾數造成假差異）
                 diff.append(n)
                 vals[n] = dict(old=ov, new=nv)
-    groups = {g: [n for n in diff if classify(n) == g] for g in (1, 2, 3, 4, 5)}
+    groups = {g: [n for n in diff if classify(n, a.preset) == g] for g in (1, 2, 3, 4, 5)}
+    gs = [g for g in groups if groups[g]]      # 空組不跑
     print({g: len(v) for g, v in groups.items()}, "異動名稱", len(diff), flush=True)
 
     def run(wb, tag):
@@ -121,7 +134,7 @@ def main():
 
     scen = {}
     scen["NEW"], _ = variant([], "NEW")
-    scen["OLD"], old_res = variant([1, 2, 3, 4, 5], "OLD")
+    scen["OLD"], old_res = variant(gs, "OLD")
     # 反證：OLD 變體 vs v0.1（archive）逐格比對計算頁
     v01 = openpyxl.load_workbook(a.old, data_only=True)
     nd, ncell = 0, 0
@@ -140,8 +153,8 @@ def main():
                         firstdiff.append((sh, c.coordinate, v1, v2))
     reverse_check = dict(sheets=CALC_SHEETS, cells=ncell, diffs=nd, first=firstdiff)
     print("反證：計算頁格數", ncell, "不同", nd, flush=True)
-    for g in (1, 2, 3, 4, 5):
-        scen[f"ONLY_{g}"], _ = variant([x for x in (1, 2, 3, 4, 5) if x != g], f"ONLY_{g}")
+    for g in gs:
+        scen[f"ONLY_{g}"], _ = variant([x for x in gs if x != g], f"ONLY_{g}")
         scen[f"LOO_{g}"], _ = variant([g], f"LOO_{g}")
         print("done", g, flush=True)
     # RNG 端點（一次換端點）：IF_AllocRDGW 改取 RNG_Lo／_Hi，其餘照新版

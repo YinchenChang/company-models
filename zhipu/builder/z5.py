@@ -175,9 +175,9 @@ def build_coord(wb, D, Z, snap):
     header(ws, r[0], ["項目", "單位", "內容", "", "", "", "", "", "", "", "", "說明"])
     r[0] += 1
     row("tkv", "Tokenomics（TK_Link 快照）", [f"{snap['version']}｜{snap['file']}｜提交 {snap['sha'][:7]}"], "",
-        "TK_Link 頁 77 個具名範圍＋7 列讀表（README）。Tokenomics master 現行為 v22.0；本輪不換快照（工作單：模型仍讀舊快照者寫明版本、不在本輪換）。TK 值只作算力物理與對照，不回饋 Tokenomics", cols="C")
+        "TK_Link 頁 77 個具名範圍＋7 列讀表（README）。v0.1.9 起讀 Tokenomics 文字資料庫名稱快照（版本字串與提交見本列內容與 TK_Link 頁 B3–B5）。TK 值只作算力物理與對照，不回饋 Tokenomics", cols="C")
     row("wtv", "Wattonomics", [f"本模型不讀 Wattonomics；本頁對照用快照 {W['version']}｜{W['file']}"], "",
-        f"快照檔 wattonomics/data/{W['snap']}（SHA-256 {W['sha']}）。Wattonomics 玩家名單（年底上線 GW 的玩家代號）：{'、'.join(W['players'])}；沒有智譜，中國只有合計列 cn（Rystad 容量 × AI 占比）；Wattonomics Decisions D43（GL01-37，Andy 2026-10-31 已定）已將智譜移出 Gap（資金缺口收支只算 11 家代表玩家，不含中國）", cols="C")
+        f"快照檔 wattonomics/data/{W['snap']}（來源活頁簿 SHA-256 {W['sha']}）。Wattonomics 玩家名單（年底上線 GW 的玩家代號）：{'、'.join(W['players'])}；沒有智譜，中國只有合計列 cn（Rystad 容量 × AI 占比）；Wattonomics Decisions D43（GL01-37，Andy 2026-10-31 已定）已將智譜移出 Gap（資金缺口收支只算 11 家代表玩家，不含中國）", cols="C")
     row("wtr", "Wattonomics 是否讀本模型", [f"否（快照全文出現智譜／Zhipu／Z.ai／GLM 字樣 {W['hits']} 次）"], "", "同源檢查：層級沒有讀入本模型的任何值，本頁不存在同源校準列", cols="C")
     row("sif", "Siliconomics", ["不適用（算力買方，非硬體供應鏈個股）"], "", "算力買賣方讀 Tokenomics／Wattonomics", cols="C")
 

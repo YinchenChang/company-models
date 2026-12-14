@@ -198,3 +198,42 @@ def test_v015_coord_pl_not_fed_back():
                 if isinstance(c.value, str) and c.value.startswith("=") and re.search(r"\bCoord!|\bPL!|\bCOORD_|\bPL_", c.value):
                     bad.append(f"{ws.title}!{c.coordinate}")
     assert not bad, bad[:10]
+
+
+def test_tk_snapshot_baseline_equals_v22_6_xlsx():
+    """v0.1.9：read_snapshot(source="snapshot-baseline")（Tokenomics 名稱快照 v22.6 基線）與 source="xlsx"（Tokenomics checkout 的 v22.6 活頁簿）
+    讀出的 rows、讀表列（table）、hdr 逐字相同（數值相對誤差 1e-9）。需要 Tokenomics checkout（環境變數 TK_DIR，預設 /home/claude/tokenomics，且 model/CURRENT 為 v22.6）；找不到則略過。"""
+    import os
+    tk = Path(os.environ.get("TK_DIR", "/home/claude/tokenomics"))
+    snap_dir = Path(os.environ.get("TK_SNAPSHOT_DIR", str(tk)))
+    if not (tk / "model" / "CURRENT").exists() or not (snap_dir / "data" / "results" / "names_snapshot_v22_6.json").exists():
+        pytest.skip("無 Tokenomics checkout")
+    if "v22.6" not in (tk / "model" / "CURRENT").read_text(encoding="utf-8"):
+        pytest.skip("Tokenomics checkout 的 model/CURRENT 不是 v22.6")
+    from tk_link import read_snapshot
+    b = read_snapshot(snap_dir, source="snapshot-baseline")
+    x = read_snapshot(tk, source="xlsx")
+    assert len(b["rows"]) == len(x["rows"]) == 77 and len(b["pending"]) == len(x["pending"]) and len(b["table"]) == len(x["table"]) == 7
+
+    def same(ra, rb):
+        d = {r["name"]: r for r in rb}
+        for r in ra:
+            o = d[r["name"]]
+            for k in ("label", "unit", "kind", "status"):
+                assert o[k] == r[k], (r["name"], k, o[k], r[k])
+            assert len(o["values"]) == len(r["values"]), r["name"]
+            for u, v in zip(o["values"], r["values"]):
+                if isinstance(u, (int, float)) and isinstance(v, (int, float)):
+                    assert abs(u - v) <= 1e-9 * max(abs(u), abs(v), 1e-300), (r["name"], u, v)
+                else:
+                    assert u == v, (r["name"], u, v)
+    same(x["rows"], b["rows"])
+    same(x["table"], b["table"])
+    assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]
+
+
+def test_tk_link_textdb_source_strings(wb):
+    """v0.1.9：TK_Link B4＝textdb@<Tokenomics 提交前 7 碼>＝B5 前 7 碼（C 檢查同義）；讀 xlsx 來源才允許 v 開頭。"""
+    ws = wb["TK_Link"]
+    assert str(ws["B4"].value).startswith("textdb@"), ws["B4"].value
+    assert ws["B4"].value[7:14] == str(ws["B5"].value)[:7]

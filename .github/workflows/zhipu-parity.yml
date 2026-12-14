@@ -195,7 +195,7 @@ jobs:
           cache-dependency-path: zhipu/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - name: 逐名比對 TK_Link 與 Tokenomics master CURRENT（DIFF／MISSING 只報 WARN）
-        run: python tools/check_tk_snapshot.py --tk-dir tokenomics-master --md tk_snapshot.md | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python tools/check_tk_snapshot.py --tk-dir tokenomics-master --tk-source snapshot --md tk_snapshot.md | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: tk-snapshot
@@ -228,7 +228,7 @@ jobs:
           git show FETCH_HEAD:openai/model/20261008_OpenAI_v0.6.xlsx > build_out/oai.xlsx
           sha256sum build_out/oai.xlsx
       - name: 以現行檔為底稿重建（Excel 優先；冪等）
-        run: python builder/build.py --tk-dir tokenomics-master --oai-xlsx build_out/oai.xlsx --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)"
+        run: python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --oai-xlsx build_out/oai.xlsx --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)"
       - uses: actions/upload-artifact@v4
         with:
           name: rebuilt-model

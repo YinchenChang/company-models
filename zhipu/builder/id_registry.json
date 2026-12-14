@@ -1246,7 +1246,7 @@
 "Inputs Analogy／Assumed 缺區間列數": "C07",
 "TK_Link 讀表列數（Cap_In／Price_Frontier 的 GLM 列與中國合格前緣）": "C09",
 "TK_Link 錯誤值格數": "C10",
-"TK 快照版本": "C11",
+"TK 快照版本：版本字串＝textdb@＋Tokenomics 提交前 7 碼（TK_Commit）": "C11",
 "OAI_Link 已取值列數": "C12",
 "OAI_Link 被計算頁引用的公式格數（builder 掃描）": "C13",
 "E6：計算頁公式含常數的格數（builder 掃描）": "C14",

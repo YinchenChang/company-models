@@ -96,16 +96,22 @@ def thesis(V):
     items = ["每 GW 收支：智譜每 VR 等值 GW 的年營收，能否覆蓋每 GW 年全成本（算力、本地化交付、人事與其他、股權報酬）。",
              "錢夠不夠：IPO、兩次配售與可換股債券的現金，能否撐過虧損期；不夠時何時、要多少外部資金。",
              "值多少：DCF（現金流沿用本收支模型）與同業倍數（MiniMax，同日市值）各半的目標價與評等；收支關卡不通過時不給買進。"]
+    if V.get("FND_ExtNeedCum", 2030) > 0:
+        ext_a = f'{V.n("FND_FirstGapYear", None, "yrt")} 年首次需外部資金，至 FY2030 累計 {V.n("FND_ExtNeedCum", 2030, "f1")} 億元。'
+        ext_b = f'現金到 {V.n("FND_FirstGapYear", None, "yrt")} 年才不足。'
+    else:   # v0.1.9：基準不再出現外部資金需求
+        ext_a = f'基準 FY2026–FY2030 不需外部資金（首次缺口年：{V.n("FND_FirstGapYear", None, "yrt")}；FY2030 累計 {V.n("FND_ExtNeedCum", 2030, "f1")} 億元）；可信度低，見估值與資金章。'
+        ext_b = f'基準現金到 FY2030 都未低於最低現金（FY2030 年底 {V.n("FND_CashEnd", 2030, "f0")} 億元）。'
     rep = (f'<ol><li>能否覆蓋？答：預測期內都不能，覆蓋率 FY2026 {V.n("COST_Coverage", 2026, "pct0")}、FY2030 {V.n("COST_Coverage", 2030, "pct0")}；'
            f'FY2030 每 VR 等值 GW 差額 {V.n("COST_PropGap_VR", 2030, "f0")} 億元／GW／年。</li>'
-           f'<li>錢夠不夠？答：FY2026 年底現金 {V.n("FND_CashEnd", 2026, "f0")} 億元，{V.n("FND_FirstGapYear", None, "yrt")} 年首次需外部資金，至 FY2030 累計 {V.n("FND_ExtNeedCum", 2030, "f1")} 億元。</li>'
+           f'<li>錢夠不夠？答：FY2026 年底現金 {V.n("FND_CashEnd", 2026, "f0")} 億元，{ext_a}</li>'
            f'<li>現價隱含什麼？答：企業價值 {V.n("RVS_EV", None, "f0")} 億元 ÷ 同業倍數 {V.n("RVS_PeerMult", None, "f1")} 倍＝年營收 {V.n("RVS_MktImpliedRev", None, "f1")} 億元，'
            f'模型在 {V.n("RVS_MktImpliedYear", None, "yrt")} 年達到。</li></ol>')
     obs = [f'<li><b>營收成長快於成本，但到 FY2030 仍未覆蓋：</b>營收由 FY2025 的 {V.n("REV_NetCapped", 2025, "f1")} 億元到 FY2030 的 {V.n("REV_NetCapped", 2030, "f0")}，'
            f'全成本由 {V.n("COST_FullCash", 2025, "f1")} 到 {V.n("COST_FullCash", 2030, "f0")}，差額 FY2030 仍 {V.n("COST_GapCash", 2030, "f1")}。</li>',
            f'<li><b>雲端（API 與 Coding Plan）是營收主體：</b>FY2030 雲端營收 {V.n("REV_Cloud", 2030, "f0")} 億元，本地化部署 {V.n("REV_OnPrem", 2030, "f1")}；'
            f'雲端覆蓋率 {V.n("COST_CoverageCloud", 2030, "pct0")}。</li>',
-           f'<li><b>錢暫時夠：</b>2026 年已到位股權 {V.n("FND_EquityIn", 2026, "f0")} 億元，現金到 {V.n("FND_FirstGapYear", None, "yrt")} 年才不足。</li>']
+           f'<li><b>錢暫時夠：</b>2026 年已到位股權 {V.n("FND_EquityIn", 2026, "f0")} 億元，{ext_b}</li>']
     return ('<section id="thesis"><h2>命題與核心問題</h2>'
             '<p class="lead">命題：智譜每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口要多少外部資金、由誰以什麼條件提供。</p>'
             f'<ol>{"".join(f"<li>{html.escape(t)}</li>" for t in items)}</ol>'
@@ -363,7 +369,7 @@ def status(V, ver, model):
             f'<dt>版本</dt><dd>v{html.escape(ver)}（{html.escape(model.name)}）</dd>'
             '<dt>公司資料</dt><dd>招股章程（2025-12-30）、2025 年度業績公告（2026-03-31）、2026 中期業績公告（2026-08-31）；SRC_ZP 頁逐筆列出處、標記與一手／二手。</dd>'
             '<dt>口徑</dt><dd>人民幣億元；曆年制；GW＝IT 關鍵電力。</dd></dl>'
-            '<details class="more"><summary>附錄：版本要點</summary><p class="note">v0.1.8：現價與同業（MiniMax）報價改 2026-11-20 收盤（工作單 px1120）；其餘數值不變。v0.1.7：現價與同業（MiniMax）報價改 2026-11-20 收盤（工作單 px1113）；其餘數值不變。v0.1.6：估值頁 Val 與反向 DCF 頁 RevDCF（目標價、評等、收支關卡；Andy 2026-11-15 決定）；既有收支數值不變；成品檔名對齊 MiniMax（個股模型＝版面 v1.3 頁、收支模型＝一頁摘要）。v0.1.5：版面 v1.3 個股頁、PL 標準損益表、Coord 三層協調（讀取層級、C0 實績）；既有數值不變。'
+            '<details class="more"><summary>附錄：版本要點</summary><p class="note">v0.1.9：Tokenomics 來源改讀文字資料庫名稱快照（版本字串 textdb@提交）；TK 值變動使 PL 毛利與營業利益、Funding 與 Reverse 數字微幅變動，基準不再出現外部資金需求（v0.1.8 為 2030 年需 7.5 億），營收、目標價與評等不變。v0.1.8：現價與同業（MiniMax）報價改 2026-11-20 收盤（工作單 px1120）；其餘數值不變。v0.1.7：現價與同業（MiniMax）報價改 2026-11-13 收盤（工作單 px1113）；其餘數值不變。v0.1.6：估值頁 Val 與反向 DCF 頁 RevDCF（目標價、評等、收支關卡；Andy 2026-11-15 決定）；既有收支數值不變；成品檔名對齊 MiniMax（個股模型＝版面 v1.3 頁、收支模型＝一頁摘要）。v0.1.5：版面 v1.3 個股頁、PL 標準損益表、Coord 三層協調（讀取層級、C0 實績）；既有數值不變。'
             'v0.1.4：現價改 2026-11-05 收盤。v0.1.2：官方分部對帳。</p></details></section>')
 
 

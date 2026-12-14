@@ -306,6 +306,8 @@ def build(wb, D, Z):
         F.add(f"P4 政府補助撥入損益（沖減開支，不在其他收入）：{zh}", "RMB 億", {"D": f"={S('grant_released_' + k)}"}, "SRC_ZP_1035／1036；已含在費用淨額，模型不另加", key=f"p4_rel_{k}")
         F.add(f"P4 政府補助收取額（推算）：{zh}", "RMB 億", {"D": f"={S('grant_received_' + k)}"}, "SRC_ZP_1043／1044（Derived）", key=f"p4_rec_{k}")
     F.add("P4 補助占研發開支（FY2024）", "比例", {"D": f"=D«F.p4_rel_fy24»/{S('rd_fy24')}"}, "SRC_ZP_1035 ÷ SRC_ZP_048；不到 2%", key="p4_sh")
+    F.section("十二、v0.1.9 顯示列（只列示，不被任何計算引用）")
+    F.add("2030 年底現金 − 最低現金（餘裕）", "RMB 億", {"D": "=I«F.end»-I«F.min»"}, "v0.1.9：基準不再出現外部資金需求後，2030 年底現金只比最低現金多這麼多（HTML 命題 2 引用）", key="cash_margin_2030", name="FND_CashMargin2030", name_col="D")
 
     for c, w in (("A", 7), ("B", 66), ("C", 10)):
         F.ws.column_dimensions[c].width = w

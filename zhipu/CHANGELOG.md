@@ -1,5 +1,14 @@
 # CHANGELOG（智譜個股模型；v0.1.1 以前稱收支模型）
 
+## v0.1.9（2026-12-13，建置代理）— Tokenomics 來源改讀文字資料庫名稱快照 — Excel `model/20261213_Zhipu_v0.1.9.xlsx`
+- 工作單 `docs/workorders/20261213_zhipu_v0.1.9_TK切換文字資料庫.md`。`builder/tk_link.py`：`read_snapshot(source=)`（snapshot／snapshot-baseline／xlsx；快照走 `tools/tokenomics/snapshot_workbook.py`，含讀表頁）；TK 版本字串＝`textdb@`＋Tokenomics checkout HEAD 前 7 碼；HEAD 或快照產生提交為空、或 checkout 有未提交的已追蹤檔改動時中止。`builder/build.py --tk-source`；Checks C11 改為檢查版本字串＝`textdb@`＋TK_Commit 前 7 碼（ID C11 沿用，registry 只改標籤）；`tools/check_tk_snapshot.py --tk-source`；`tools/tk_attribution.py --preset bc`；CI 兩處加 `--tk-source snapshot`。
+- 數值：TK_Link 84 名（77 具名＋7 讀表）中 v19.0 → v22.6 有 48 個不同、v22.6 → 現行值 22 個不同；營收、Val 目標價與評等不變；收支關卡 −281.2 → −272.1；基準 2030 累計外部資金需求 7.5 → 0；PL 毛利、營業利益、淨利 FY2026 起上升。全部來自 IF_CostPre／Cache／Dec_*（A→B 歸因 100%）。
+- 重建輸入：Tokenomics a5be5ee（快照 0b9c177）、OpenAI v0.6.2（SHA-256 同 v0.1.8）、`--base model/archive/20261121_Zhipu_v0.1.8.xlsx --date 2026-10-22`；`tools/val_snapshots.py scen|sens` 重跑。v0.1.8 移 `model/archive/`；v0.1.8 成品移 `dist/_待刪除/`。
+- HTML：命題 2 的文字改為依基準外部資金需求是否為 0 條件式；翻轉點 JSON 重算（`docs/reports/20261213_v0.1.9_敏感度.json`），三個命題 2 翻轉情境（flip_*_ext）因基準已為 0 而移除；`test_narrative_claims` 的「累計外部資金需求 > 0」有意識改為「== 0」。
+- r1（獨立核對後）：改以 Tokenomics f2907cf 重建；命題 2 翻轉點改往變差方向重搜（f_px_ext −8.56%、f_rd_ext 0.3036、f_rdfee_ext 0.7236、f_mgm_ext 0.47%）並補回 4 個情境與測試；①節成因文字更正；Coord!L14 說明更新、L15 標籤改「來源活頁簿 SHA-256」；TK 讀取日獨立（`--tk-date`）。
+- r2：Funding 第十二節新增顯示列 FND_CashMargin2030（F100）供 HTML 引用；研發占比翻轉點文字更正；翻轉點測試補方向與前後 0.01 斷言；scenarios.yaml 公式格 6975、具名範圍 1699。
+- 新測試：`test_tk_snapshot_baseline_equals_v22_6_xlsx`（rows、讀表列、hdr 逐字相同）、`test_tk_link_textdb_source_strings`。
+
 ## v0.1.8（2026-11-21，建置代理）— 現價與同業報價改 2026-11-20 收盤 — Excel `model/20261121_Zhipu_v0.1.8.xlsx`
 - 工作單 `docs/workorders/20261121_px1120_現價與同業報價換11-20收盤.md`。SRC_ZP_1055 408.4 → 334.0、SRC_ZP_1056 152.4 → 102.4，period、來源、取得日同步，來源欄保留舊值；builder 標籤、README 頁 v0.1.8 列、HTML 文字改 11-20。
 - 同業 EV／NTM 營收 4.79 → 2.38；Comparable 141.61（舊 183.85）；DCF 114.99 不變；加權目標價 149.42 → 128.30（上檔空間 −63.4% → −61.6%）；評等、投資建議強力放空不變；收支關卡 −281.2 不變。

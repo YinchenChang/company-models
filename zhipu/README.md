@@ -2,7 +2,7 @@
 
 智譜每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口由誰、以什麼條件融資（FY2025–FY2030）。架構比照 `openai/`（v0.6），算力物理取自 Tokenomics；金額單位人民幣億元，命題另列美元口徑與 OpenAI 並排。
 
-- 現行版本：**v0.1.8**（`model/20261121_Zhipu_v0.1.8.xlsx`；成品 `dist/20261121_智譜個股模型_v0_1_8.html`〔版面 v1.3〕、`dist/20261121_智譜收支模型_v0_1_8.html`〔一頁摘要〕、`dist/20261121_智譜個股模型_v0_1_8.xlsx`；v0.1.8 只換價，見下方 v0.1.8 節；v0.1.7 只換價（11-13），見 v0.1.7 節；見下方 v0.1.6 節：估值頁、目標價與評等）。前版 v0.1.5（`model/archive/20261115_Zhipu_v0.1.5.xlsx`；成品 `dist/_待刪除/`）＝版面 v1.3＋三層協調；v0.1.4＝只換現價 2026-11-05 收盤 HK$476（SRC_ZP_1055）。
+- 現行版本：**v0.1.9**（`model/20261213_Zhipu_v0.1.9.xlsx`；成品 `dist/20261213_智譜個股模型_v0_1_9.html`〔版面 v1.3〕、`dist/20261213_智譜收支模型_v0_1_9.html`〔一頁摘要〕、`dist/20261213_智譜個股模型_v0_1_9.xlsx`；v0.1.9 只換 Tokenomics 來源，見下方 v0.1.9 節；前一版 v0.1.8 見其節）
 - 官方報告分部（部署方式）：本地化部署（②企業級智能體＋③企業級通用大模型＋④技術服務及其他）、雲端部署（①開放平台及 API）。宣告檔 `segments.json`；對帳在 Revenue 第七節（FY2025 對年報、1H2026 對中期公告子項加總，容差 Inputs `seg_recon_tol`），Checks C100–C103；`python3 tools/segment_check/check_segments.py zhipu`（repo 根目錄執行）須為「符合」。
 - 規格：`docs/plan/20261008_Zhipu_v0.1_規格.md`
 - 交接：`docs/handoff/Zhipu_handoff.md`；進度：`docs/reports/20261008_zhipu_進度.md`（v0.1.2：`docs/reports/20261030_v0.1.2_進度.md`）
@@ -10,6 +10,13 @@
 
 
 > 標籤修正批 labels（2026-11-17，同版同檔名原地重建，數值不變）：Inputs!J154、Val!K65（原寫現價日 2026-11-05／約 0.35 年）改 2026-11-13／約 0.37 年並揭露「目標時點與 NTM 權重沿用 11-05 計算、本版未重算（維持 1.35、0.153425）」；Inputs!C159 同揭露；Inputs!J131 現價敘述改 HK$408.4（11-13）；Val!A1 標題版號 v0.1.6 → v0.1.7；Coord 頁 Wattonomics 快照版本字樣隨 repo 現行檔 v0.3.5 → v0.3.6（只讀取標籤）。
+
+## v0.1.9（2026-12-13）：Tokenomics 改讀文字資料庫名稱快照（工作單 `docs/workorders/20261213_zhipu_v0.1.9_TK切換文字資料庫.md`）
+
+- TK_Link 來源由 Tokenomics v19.0 活頁簿（1916a06）改為文字資料庫名稱快照（`data/results/names_snapshot.json`，產生提交 0b9c177，建置時 Tokenomics HEAD a5be5ee；版本字串 `textdb@a5be5ee`）。`builder/build.py --tk-source snapshot|snapshot-baseline|xlsx`（預設 snapshot）；只換 TK_Link 的值與連動結果，SRC_ZP、Inputs、公式邏輯不變。
+- 變動拆兩段：v19.0 → v22.6（表甲）與 v22.6 → 文字資料庫現行值（表乙）；逐名變動、主要輸出與歸因見 `docs/reports/20261213_v0.1.9.md`。
+- 重點：營收、目標價（加權 128.30）、評等（強力放空）不變；收支關卡 −281.2 → −272.1 億元（仍不通過）；基準累計外部資金需求 2030 年 7.5 億 → 0（首次缺口年 2030 → 期間內無）。全部來自逐 token 類型單位成本（IF_CostPre／Cache／Dec_*）由 v19.0 → v22.6 的下降；v22.6 → 現行值的 22 個名稱變動不影響任何主要輸出（只改對照列）。
+- 重建：Tokenomics 文字資料庫（a5be5ee）、OpenAI v0.6.2（同 v0.1.8，不換）、`--base model/archive/20261121_Zhipu_v0.1.8.xlsx --date 2026-10-22`；`tools/val_snapshots.py scen`、`sens` 以新值重跑；HTML 命題 2 文字與敏感度翻轉點（`docs/reports/20261213_v0.1.9_敏感度.json`）隨之更新。
 
 ## v0.1.8（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
 
