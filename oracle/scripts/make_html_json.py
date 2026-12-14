@@ -45,7 +45,7 @@ IW = wb["In"]
 # In 參數依業務分塊：In 頁節字母 → 業務、小標（小標不得含數字）；A–J 節（含 I2）每個鍵須剛好歸入一組
 SEC_SUB = {"B": "已連網 MW 路徑與延誤", "C": "世代組合與汰換", "D": "每 MW 經濟性（Tokenomics 快照）與定價", "E": "機房租賃（未起租承諾）",
            "F": "OCI 其他（非 AI）營收路徑", "G": "其他營收線的長期年增", "H": "分部利潤率、未分攤費用與折舊",
-           "I": "現金流與融資瀑布", "I2": "已發生的股債增資", "A": "股價與股數", "J": "折現率、目標價規則與同業倍數"}
+           "I": "現金流與融資瀑布", "I2": "股債增資（已在第二季末資產負債表）", "A": "股價與股數", "J": "折現率、目標價規則與同業倍數"}
 BIZ = {"ai": ["B", "C", "D", "E"], "other": ["F", "G", "H"], "co": ["A", "J", "I", "I2"]}   # 全公司參數（股價股數、折現率、目標價規則、稅與融資）放最後一塊
 SECKEYS, _sec = {}, None
 for r in range(4, IW.max_row + 1):
@@ -142,7 +142,7 @@ def srows(col, big):
         v = SW_[f"{col}{r}"].value
         v = float(v) if isinstance(v, (int, float)) or (isinstance(v, str) and v.replace(".", "").replace("-", "").isdigit()) else None
         if v is None: continue
-        if (abs(v) >= 0.1) == big and (big or abs(v) > 0): out.append(str(r))
+        if (abs(v) >= 0.1) == big and (big or abs(v) >= 0.0005): out.append(str(r))   # v0.6.0：變動 <0.05% 的案例（長條寬度 0）不畫，門檻同 v1.3 白話龍捲風圖
     return ",".join(out)
 def tor(col, title):
     b, sm = srows(col, True), srows(col, False)
