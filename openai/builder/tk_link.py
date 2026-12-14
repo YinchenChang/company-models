@@ -1,6 +1,6 @@
 """Tokenomics 快照讀取（工作單 P1-3；補充 1 第 1 點；S1＝v0.6-P1.1）。
 
-- 值取自 Tokenomics master 的 model/CURRENT，逐名讀出寫入 TK_Link；不用 Excel 外部連結。
+- 值依 source 取自 Tokenomics 名稱快照（data/results/names_snapshot.json；v0.6.8 起預設）、v22.6 基線快照或 model/CURRENT 活頁簿（xlsx），逐名讀出寫入 TK_Link；不用 Excel 外部連結。
 - 列序：P1 原 37 名（列位不變）→ SRC_DEM_010–013（＋013 低／高）→ Block 6（IF_Alloc* 7 名）→ S1 新增（r6 下游需要）→ S4 新增（IF_CapexTotal）。
 - 工作單要求、但 Tokenomics 現行版沒有的名稱：逐名列入、值留空、狀態 PENDING_NOTE（E1；check_tk_snapshot 報 MISSING）。
 """
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 import subprocess
 from pathlib import Path
 
@@ -58,13 +59,34 @@ def _split(attr: str):
     return sheet, m.group(3), int(m.group(4)), m.group(5), (int(m.group(6)) if m.group(6) else None)
 
 
-def read_snapshot(tk_dir: Path):
+TK_SOURCES = ("snapshot", "snapshot-baseline", "xlsx")
+
+
+def read_snapshot(tk_dir: Path, source: str = "snapshot"):
+    """source：snapshot＝Tokenomics 名稱快照 data/results/names_snapshot.json（文字資料庫現行值；2026-12-13 起預設）；
+    snapshot-baseline＝names_snapshot_v22_6.json（v22.6 基線，切換驗收用）；xlsx＝舊做法，讀 model/CURRENT 的活頁簿。
+    快照以 tools/tokenomics/snapshot_workbook.py 包成與活頁簿相同的介面，下面的取名與標籤規則不變。"""
     tk_dir = Path(tk_dir)
-    current = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
-    path = tk_dir / "model" / current
     sha = subprocess.run(["git", "-C", str(tk_dir), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-    m = re.search(r"_v(\d+(?:\.\d+)?)\.xlsx$", current)
-    wb = openpyxl.load_workbook(path, data_only=True)
+    if source == "xlsx":
+        current = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
+        path = tk_dir / "model" / current
+        m = re.search(r"_v(\d+(?:\.\d+)?)\.xlsx$", current)
+        wb = openpyxl.load_workbook(path, data_only=True)
+        version = f"v{m.group(1)}" if m else "?"
+    elif source in ("snapshot", "snapshot-baseline"):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "tokenomics"))
+        from snapshot_workbook import open_snapshot
+        wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
+        path, current = wb.path, wb.path.name
+        gen7 = (wb.source.get("commit") or "")[:7]        # 快照內記錄的產生提交（source.commit）；sha＝checkout 的 HEAD
+        dirty = subprocess.run(["git", "-C", str(tk_dir), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+        if not sha or not gen7 or dirty:
+            raise SystemExit(f"中止：Tokenomics checkout 的 HEAD（{sha[:7] or '空'}）、快照產生提交（{gen7 or '空'}）必須都有值，且工作樹不得有未提交的改動（{dirty[:80] or '無'}）")
+        current = f"{current}（快照產生提交 {gen7}）"
+        version = f"textdb@{sha[:7]}" + ("（v22.6 基線）" if source == "snapshot-baseline" else "")
+    else:
+        raise SystemExit(f"--tk-source 必須是 {TK_SOURCES}")
     names = {k: v.attr_text for k, v in wb.defined_names.items()}
     chosen = []
     for pat in PATTERNS:
@@ -108,7 +130,7 @@ def read_snapshot(tk_dir: Path):
     pending = [dict(name=n, kind=n.split("_")[0], label="", unit="", values=[], status=PENDING_NOTE) for n in wanted if n not in present]
     hdr_gen = [wb["Interface"].cell(4, k).value for k in range(3, 18)]
     hdr_cost = [wb["Interface"].cell(5, k).value for k in range(3, 18)]
-    return dict(file=current, version=f"v{m.group(1)}" if m else "?", sha=sha, rows=rows, pending=pending,
-                hdr_gen=hdr_gen, hdr_cost=hdr_cost, file_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    return dict(file=current, version=version, sha=sha, rows=rows, pending=pending, source=source,
+                hdr_gen=hdr_gen, hdr_cost=hdr_cost, gen_commit=(wb.source.get("commit") or "") if source != "xlsx" else "", file_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 
 

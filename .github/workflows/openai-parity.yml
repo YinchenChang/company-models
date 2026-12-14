@@ -197,7 +197,7 @@ jobs:
           cache-dependency-path: openai/requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - name: 逐名比對 TK_Link 與 Tokenomics master CURRENT（DIFF／MISSING 只報 WARN）
-        run: python tools/check_tk_snapshot.py --tk-dir tokenomics-master --md tk_snapshot.md | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python tools/check_tk_snapshot.py --tk-dir tokenomics-master --tk-source snapshot --md tk_snapshot.md | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: tk-snapshot
@@ -226,7 +226,7 @@ jobs:
       - name: 以現行檔為底稿重建（Excel 優先；冪等）
         run: |
           set -o pipefail
-          python builder/build.py --tk-dir tokenomics-master --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
+          python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
       - name: 失敗診斷（把錯誤最後 60 行寫成註記；Actions 紀錄經代理讀不到，註記可讀）
         if: failure()
         run: |

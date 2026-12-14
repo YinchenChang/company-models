@@ -37,6 +37,23 @@ OUTPUTS = {  # 名稱 → 說明；皆為具名範圍（年度向量取 FY2025�
 }
 
 
+# v0.6.8（TK 改讀文字資料庫）分組；名稱以 re.fullmatch 比對，其餘一律歸最後一組「其他」
+PRESETS = {
+    "v068-ab": {  # A→B：v21.7 → v22.6
+        1: ("牌價與牌價組合（GPT-6.2 層級牌價）", [r"IF_Price.*", r"IF_FrontRef_.*", r"IF_PxEffMix", r"IF_MixPaid_.*"]),
+        2: ("Q 面（付費 token 換算 GW、機隊產出比）", [r"IF_TokGWPaidMix", r"IF_FleetProdRatio_VR200"]),
+        3: ("全成本與訓練成本", [r"IF_FullCost.*", r"IF_TrainCost.*"]),
+        4: ("持有成本與每 GW 營收", [r"IF_HoldEcon", r"IF_RevGW_.*"]),
+    },
+    "v068-bc": {  # B→C：v22.6 → 文字資料庫現行值
+        1: ("研發占比與 N×k（BLOCK6：IF_Alloc*、RNG_IF_AllocQ1_*）", [r"IF_Alloc.*", r"RNG_IF_Alloc.*"]),
+        2: ("全成本與訓練成本", [r"IF_FullCost.*", r"IF_TrainCost.*"]),
+        3: ("L1_Ans3", [r"L1_Ans3.*"]),
+        4: ("每 GW 年進度（IF_ProgGWyr_*）", [r"IF_ProgGWyr_.*"]),
+    },
+}
+
+
 def values(wb, name):
     t = wb.defined_names[name].attr_text
     sh, ref = t.rsplit("!", 1)
@@ -61,6 +78,7 @@ def main():
     ap.add_argument("--new", type=Path, required=True)
     ap.add_argument("--old", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--preset", choices=("v068-ab", "v068-bc"), help="v0.6.8：依名稱分組（見 PRESETS）；覆蓋預設的組 1–4")
     ap.add_argument("--split-q", action="store_true", help="v0.6.3：組 4 拆為 Q 面（IF_TokGWPaidMix、IF_FleetProdRatio_VR200）、5 牌價（IF_PxEffMix）、6 其餘")
     a = ap.parse_args()
     new_ws = openpyxl.load_workbook(a.new, data_only=True)["TK_Link"]
@@ -97,6 +115,11 @@ def main():
         res = openpyxl.load_workbook(rc, data_only=True)
         return {k: values(res, k) for k in OUTPUTS}
 
+    if a.preset:
+        groups = {g: [n for n in diff if any(re.fullmatch(p_, n) for p_ in pats)] for g, (_, pats) in PRESETS[a.preset].items()}
+        used = sum(groups.values(), [])
+        groups[max(groups) + 1] = [n for n in diff if n not in used]
+        print({g: len(v) for g, v in groups.items()}, "異動名稱", len(diff))
     gs = sorted(groups)
     scen = {"OLD": variant(gs, "OLD"), "NEW": variant([], "NEW")}
     for g in gs:

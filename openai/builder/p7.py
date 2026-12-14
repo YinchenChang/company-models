@@ -2,19 +2,21 @@
 
 本頁只列示，不被任何計算頁引用（Checks 除外）；新增本頁不改變任何既有工作表的數值。結構：
   A. 參數（判定門檻、季化倍數、已公布月數；藍字）
-  B. 讀取層級（同源，不判定）：本模型讀 Tokenomics v21.7 快照；Wattonomics 讀本模型的值（現金流、資本支出）與本模型現值對照；追溯結論
+  B. 讀取層級（同源，不判定）：本模型讀 Tokenomics 名稱快照；Wattonomics 讀本模型的值（現金流、資本支出）與本模型現值對照；追溯結論
   C. 層級隱含值推導：Wattonomics T1 配置給 OpenAI 的年底 GW × Tokenomics 每 GW 營收（L1_RevGW_PQ_VR200）
   D. C0（實績）：公司揭露 vs 層級隱含。營收列「參考（同源校準）」（Tokenomics 的 m 由 OpenAI 營收校準）；
      在役算力 GW、資本支出、算力承諾依「有公司揭露且層級有獨立路徑」才判定，否則寫「無可比實績」
   E. 層級之間（參考）：Wattonomics 內部報導值 usr_oai 對 T1 配置；不計入 C0
 判定摘要與 C0 結論另給具名範圍（COORD_C0、COORD_C0Sum、COORD_C0Verdict）供 HTML 與 Checks 取值。
-層級值來自快照檔（Wattonomics 讀 wattonomics/data 的快照 JSON；Tokenomics 讀 --tk-dir 的 xlsx，值寫成藍字並附版本與雜湊），
+層級值來自快照檔（Wattonomics 讀 wattonomics/data 的快照 JSON；Tokenomics 依 --tk-source 讀 --tk-dir 的名稱快照（或 xlsx），值寫成藍字並附版本與雜湊），
 公式只引用具名範圍與本頁儲存格，不含常數（判定門檻、季化倍數、月數為本頁藍字參數）。
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import re
+import sys
 from pathlib import Path
 
 import openpyxl
@@ -33,23 +35,32 @@ def read_watt():
     return dict(file=d["source"]["file"], version=d["source"]["version"], sha=d["source"]["sha256"], rows=rows, names=d["names"], snap=cur)
 
 
-def read_tk_l1(tk_dir):
-    """Tokenomics checkout 的 CURRENT xlsx 取 L1 每 GW 營收（只列示於 Coord；TK_Link 不變）。"""
+def read_tk_l1(tk_dir, source="snapshot"):
+    """Tokenomics 取 L1 每 GW 營收（只列示於 Coord；TK_Link 不變）。source 同 tk_link.read_snapshot：
+    snapshot／snapshot-baseline 讀名稱快照（tools/tokenomics/snapshot_workbook.py），xlsx 讀 CURRENT 活頁簿。"""
     tk_dir = Path(tk_dir)
-    cur = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
-    path = tk_dir / "model" / cur
-    wb = openpyxl.load_workbook(path, data_only=True)
+    if source == "xlsx":
+        cur = (tk_dir / "model" / "CURRENT").read_text(encoding="utf-8").strip()
+        path = tk_dir / "model" / cur
+        wb = openpyxl.load_workbook(path, data_only=True)
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "tokenomics"))
+        from snapshot_workbook import open_snapshot
+        wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
+        cur, sha = wb.path.name, wb.sha256
     out, cells = {}, {}
     for n in TK_L1:
-        sh, c = next(iter(wb.defined_names[n].destinations))
+        m = re.match(r"^(?:'([^']+)'|([^!]+))!(\$?[A-Z]+\$?\d+)$", wb.defined_names[n].attr_text)
+        sh, c = (m.group(1) or m.group(2)), m.group(3)
         out[n] = wb[sh][c.replace("$", "")].value
         cells[n] = f"{sh}!{c}"
-    return dict(file=cur, sha=hashlib.sha256(path.read_bytes()).hexdigest(), vals=out, cells=cells)
+    return dict(file=cur, sha=sha, vals=out, cells=cells)
 
 
-def build_p7(wb, R, S, I, nm, snap, tk_dir):
+def build_p7(wb, R, S, I, nm, snap, tk_dir, tk_source="snapshot"):
     W = read_watt()
-    TKX = read_tk_l1(tk_dir)
+    TKX = read_tk_l1(tk_dir, tk_source)
     RW, N = W["rows"], W["names"]
     ws = wb.create_sheet("Coord")
     title(ws, "Coord — 三層協調（v0.6.6；規則 v1.4.2）：讀取層級、C0（實績）公司揭露 vs 層級隱含值",
@@ -96,9 +107,9 @@ def build_p7(wb, R, S, I, nm, snap, tk_dir):
     header(ws, r[0], ["項目", "單位", "本模型值", "層級現值（快照）", "差", "", "", "", "", "", "", "說明"])
     r[0] += 1
     row("tkv", "Tokenomics 版本（TK_Link 快照）", ["=TK_Version"], "",
-        "本模型讀 Tokenomics 快照 v21.7（單一快照；TK_Link）；Tokenomics master 現行為 v22.0，本輪不換快照（工作單：模型仍讀舊快照者寫明版本、不在本輪換）。TK 值只作算力物理與對照，不回饋 TK",
+        "本模型讀 Tokenomics 文字資料庫名稱快照（單一快照；TK_Link；v0.6.8 起，版本見下列 Tokenomics 版本列）。TK 值只作算力物理與對照，不回饋 TK",
         fmt="@", cols="C")
-    row("tkc", "TK_Link 已取值名稱數", ['=COUNTIF(TK_Link!$F$10:$F$200,"OK")'], "個", "計算頁引用 TK_ 具名範圍；本頁 C 節另讀 L1 每 GW 營收三值（取自同一份 v21.7 xlsx，不進 TK_Link）", fmt="0", cols="C")
+    row("tkc", "TK_Link 已取值名稱數", ['=COUNTIF(TK_Link!$F$10:$F$200,"OK")'], "個", "計算頁引用 TK_ 具名範圍；本頁 C 節另讀 L1 每 GW 營收三值（取自同一份快照，不進 TK_Link）", fmt="0", cols="C")
     row("tkl1", "Tokenomics 校準：L1_M（收入面 m；由 OpenAI 營收 ÷（付費 token × 牌價）校準）", [TKX["vals"]["L1_M"]], "倍",
         f"取自 {TKX['file']}（SHA-256 {TKX['sha'][:16]}…）{TKX['cells']['L1_M']}；m 以 OpenAI 營收校準＝同源，故 D 節營收列標「參考（同源校準）」", cols="C")
     row("wtv", "Wattonomics 快照（本頁 C、E 節取值）", [f"{W['version']}｜{W['file']}"], "", f"快照檔 wattonomics/data/{W['snap']}；SHA-256 {W['sha']}", cols="C")
@@ -153,7 +164,7 @@ def build_p7(wb, R, S, I, nm, snap, tk_dir):
     GWAVG = f"$D${P['gw_avg']}"
     v = TKX["vals"]
     row("pq", "Tokenomics L1_RevGW_PQ_VR200：每 GW 年營收（第一年；低／基準／高）", [v["L1_RevGW_PQ_VR200_Lo"], v["L1_RevGW_PQ_VR200"], v["L1_RevGW_PQ_VR200_Hi"]], "$B/GW/年",
-        f"取自 {TKX['file']}（本模型 TK_Link 的同一快照 v21.7）{TKX['cells']['L1_RevGW_PQ_VR200']}；VR200 口徑；m 以 OpenAI 營收與牌價校準＝同源（B 節）。"
+        f"取自 {TKX['file']}（本模型 TK_Link 的同一快照）{TKX['cells']['L1_RevGW_PQ_VR200']}；VR200 口徑；m 以 OpenAI 營收與牌價校準＝同源（B 節）。"
         "Tokenomics 自註：Q 是模型產能推算，若誤差全在產能側，實際約為本列 ÷ 2.0–2.1（OpenAI 2026 口徑）", cols="CDE")
     row("cy", "層級隱含 CY2026 營收（每 GW 營收 × 2026 年平均 GW；低／基準／高）", [f"=C{P['pq']}*{GWAVG}", f"=D{P['pq']}*{GWAVG}", f"=E{P['pq']}*{GWAVG}"], "$B",
         "層級隱含值；GW 取 T1 配置的下界，故只是量級參考", cols="CDE")

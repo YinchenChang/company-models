@@ -182,13 +182,13 @@ scenarios:
     description: v0.6.3 J7：Q2 GW 情境「中占比＋晚日期」2.34→2.5：第七節對應列倍數連動，6B 對帳該列轉差異
     inputs: {"INP_297": 2.5}
   - id: bd_d2_k_changed
-    description: v0.6.4 W2：Codex 倍數 k 基準 1→1.5：第 8.4 節第 4–7 列隨之改變，(A) 證據重現偏離 B 段證據值超過 1%（8.4 對帳項數>0，Checks C178 轉 ERR）；基準 token 帳 (A)(B) 不變
+    description: v0.6.4 W2：Codex 倍數 k 基準 1→1.5：第 8.4 節第 4–7 列隨之改變，(A) 證據重現偏離 B 段證據值超過 1%（8.4 對帳項數 PXQ_D2ReconBad 大於基準值；C178 為 WARN 等級，v0.6.8 起基準值已為 2）；基準 token 帳 (A)(B) 不變
     inputs: {"INP_312": 1.5}
   - id: be_ad_q2_high
     description: v0.6.4 W4：廣告營收年化 2026 Q2 0.5→0.8（區間上緣）：Inputs 公式列『Q2 年化（不含廣告）』26.3→26.0，口徑一營收、比值與倍數、token 帳 (C) 之外的口徑一欄連動；口徑二、三不變
     inputs: {"INP_315": 0.8}
   - id: bf_codex_share_org
-    description: v0.6.4 W2：組織用戶 Codex 份額 SRC_OAI_146 0.633→0.5：第 8.4 節加權比、Codex T／日與 token 帳隨之改變，(A) 證據重現偏離 B 段證據值（Checks C178 轉 ERR）
+    description: v0.6.4 W2：組織用戶 Codex 份額 SRC_OAI_146 0.633→0.5：第 8.4 節加權比、Codex T／日與 token 帳隨之改變，(A) 證據重現偏離 B 段證據值（8.4 對帳項數 PXQ_D2ReconBad 大於基準值；C178 為 WARN 等級）
     inputs: {"SRC_OAI_146": 0.5}
   - id: bg_v067_run_rate_high
     description: v0.6.7：11 月底年化營收 50→55（超出高端 51）：Revenue 第九節 R53–R61 基準欄連動，R57 基準 > 高（C185 應轉 ERR）、R58 ÷ R57 超過 5%（C186 轉 WARN）；SRC 區間順序異常（C04）同時轉 ERR

@@ -168,12 +168,15 @@ def test_scenario_expected_results(model):
             "av_handoff_mix_broken": "C154", "aw_mix_switch_half": "C142", "ay_tkq_revenue_mismatch": "C155"}
     eng0 = new_engine(model, fresh=True)
     assert eng0.get_name("CHK_Errors") == 0
+    base_d2 = eng0.get_name("PXQ_D2ReconBad")
     for sc in SCENARIOS[1:]:
         eng = new_engine(model, fresh=True)
         for k, v in sc["inputs"].items():
             eng.set_key(k, v)
         errs = {eng.get("Checks", f"A{r}") for r in range(5, 200) if eng.get("Checks", f"E{r}") == "ERR"}
-        if want.get(sc["id"]):
+        if want.get(sc["id"]) == "C178":      # v0.6.8：C178 為 WARN 等級（Project 決定 b）：情境應使 8.4 對帳項數 PXQ_D2ReconBad 大於基準值（基準已為 2）
+            assert eng.get_name("PXQ_D2ReconBad") > base_d2, (sc["id"], eng.get_name("PXQ_D2ReconBad"), base_d2)
+        elif want.get(sc["id"]):
             assert want[sc["id"]] in errs, (sc["id"], errs)
         assert eng.get_name("CHK_Errors") == len(errs)
         del eng

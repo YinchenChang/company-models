@@ -638,7 +638,7 @@
 "v0.6.2 對照：TK IF_AllocQ1 區間下限（RNG_IF_AllocQ1_Lo）": "C161",
 "v0.6.2 對照：TK IF_AllocQ1 區間上限（RNG_IF_AllocQ1_Hi）": "C162",
 "v0.6.2：Tokenomics 區間時效旗標 RNG_StaleFlag＝『一致』": "C163",
-"v0.6.4：TK_Link 為單一快照，版本＝v21.7": "C164",
+"v0.6.8：TK_Link 為單一快照，版本＝建置時指定的 Tokenomics 來源版本": "C164",
 "v0.6.3 P×Q：證據對帳（6B：A 段／J7／工作單驗收值）超出容許誤差的項數": "C165",
 "v0.6.3 W3：GW 路線 token 帳 (A) 交接檔組合×0.85 對 2.10 的相對差絕對值": "C166",
 "v0.6.3 W3：GW 路線 token 帳 (B) 交接檔組合×0.806 對 1.99 的相對差絕對值": "C167",

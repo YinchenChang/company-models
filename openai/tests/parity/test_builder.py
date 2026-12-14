@@ -204,8 +204,8 @@ def test_pxq_not_fed_back():
                     assert "PxQ!" not in c.value and "PXQ_" not in c.value, f"{ws.title}!{c.coordinate}"
 
 
-def test_tk_link_single_snapshot_v21_7():
-    """v0.6.4：TK_Link 為單一 Tokenomics v21.7 快照（v0.6.2 起單一快照；v0.6.3 換版 v19.0→v21.4；v0.6.4 換版 v21.4→v21.7，88 名數值逐名不變）（88 名有值、待提供 2 名）；TK_PxQ 頁與 TKQ_ 名稱已退役；前 63 名列位與 v0.6.1 相同（名稱、列序不變）。"""
+def test_tk_link_single_snapshot_textdb():
+    """v0.6.8 起 TK_Link 讀 Tokenomics 文字資料庫名稱快照（B4＝textdb@<提交>）；v0.6.4：TK_Link 為單一 Tokenomics v21.7 快照（v0.6.2 起單一快照；v0.6.3 換版 v19.0→v21.4；v0.6.4 換版 v21.4→v21.7，88 名數值逐名不變）（88 名有值、待提供 2 名）；TK_PxQ 頁與 TKQ_ 名稱已退役；前 63 名列位與 v0.6.1 相同（名稱、列序不變）。"""
     import openpyxl
     root = Path(__file__).resolve().parents[2]
     old = openpyxl.load_workbook(root / "model" / "archive" / "20261022_OpenAI_v0.6.1.xlsx", data_only=True)["TK_Link"]
@@ -213,7 +213,7 @@ def test_tk_link_single_snapshot_v21_7():
     assert "TK_PxQ" not in new.sheetnames
     assert not any(n.startswith("TKQ_") for n in new.defined_names)
     cur = new["TK_Link"]
-    assert cur["B4"].value == "v21.7"
+    assert str(cur["B4"].value).startswith("textdb@"), cur["B4"].value
     n = 0
     for r in range(10, 200):
         if old.cell(r, 1).value is None:
@@ -265,7 +265,13 @@ def test_w3_gw_route_token_ledger():
     names = {n: wb.defined_names[n].attr_text for n in ("PXQ_TokLedger", "PXQ_TokLedgerRel")}
     sheet, rng = names["PXQ_TokLedger"].split("!")
     cells = [c.value for c in ws[rng.replace("$", "")][0]]
-    assert abs(cells[0] / 2.10 - 1) <= 0.01 and abs(cells[1] / 1.99 - 1) <= 0.01, cells
+    # v0.6.8（Project 決定 b）：對照值為 Tokenomics v21.7 時代證據檔；TK 自 v22.6 起 Q 面上升約 4.4%，差異來自 TK 版本，容差放寬到 6%，Checks C166／C167 為 OK 或 WARN（不是 ERR）
+    assert abs(cells[0] / 2.10 - 1) <= 0.06 and abs(cells[1] / 1.99 - 1) <= 0.06, cells       # 第二條：對舊證據值不超過 6%
+    for g, e in zip(cells, (2.1918, 2.0731, 1.9543)):                                          # 第一條：鎖回新 TK 值（v0.6.8；v0.6.7 為 2.0966／1.9876／1.8703）
+        assert abs(g / e - 1) <= 0.001, (cells, e)
+    ck = wb["Checks"]
+    st = {ck.cell(r, 1).value: ck.cell(r, 5).value for r in range(5, 250)}
+    assert st["C166"] in ("OK", "WARN") and st["C167"] in ("OK", "WARN"), st
 
 
 def test_fairwater_six_scenarios_match_j7():
@@ -312,13 +318,21 @@ def test_w2_d2_derivation_matches_b_segment():
         return [ws.cell(rows[key], c).value for c in (4, 5, 6)]
     for key, exp in (("5.", (3.531, 5.071, 6.610)), ("5′.", (7.063, 10.141, 13.220)), ("7a.", (1.857, 1.769, 1.689)), ("7b.", (1.666, 1.530, 1.414)), ("3.", (0.3503, 0.5030, 0.6558))):
         for g, e in zip(vals(key), exp):
-            assert abs(g / e - 1) <= 0.01, (key, g, e)
+            if key == "7a.":      # v0.6.8：token 帳（7a／7b）隨 TK Q 面（v22.6 起約 +4.4%）改變：先鎖新值（0.1%），再對舊證據值不超過 6%
+                e2 = {"7a.": (1.9412, 1.8491, 1.7653)}[key][list(vals(key)).index(g)]
+                assert abs(g / e2 - 1) <= 0.001, (key, g, e2)
+            if key == "7b.":
+                e2 = (1.7421, 1.5990, 1.4777)[list(vals(key)).index(g)]
+                assert abs(g / e2 - 1) <= 0.001, (key, g, e2)
+            assert abs(g / e - 1) <= (0.06 if key in ("7a.", "7b.") else 0.01), (key, g, e)
     assert abs(vals("6.")[1] / 7.606 - 1) <= 0.01
     sheet, rng = wb.defined_names["PXQ_D2ReconBad"].attr_text.split("!")
-    assert ws[rng.replace("$", "")].value == 0
+    assert ws[rng.replace("$", "")].value in (0, 2)      # v0.6.8：C178 為 WARN 等級；v22.6 起 2 項超出 1% 容差（TK 版本差），不得更多
     led = [c.value for c in ws[wb.defined_names["PXQ_TokLedger"].attr_text.split("!")[1].replace("$", "")][0]]
-    assert abs(led[0] / 2.0966 - 1) < 0.001 and abs(led[1] / 1.9876 - 1) < 0.001
-    assert abs(led[2] / (1.9365 * 2.26 / 2.34) - 1) < 0.001       # (C)＝v0.6.3 值 × 2.26 ÷ 2.34
+    assert abs(led[0] / 2.0966 - 1) < 0.06 and abs(led[1] / 1.9876 - 1) < 0.06      # 對舊證據值不超過 6%
+    assert abs(led[2] / (1.9365 * 2.26 / 2.34) - 1) < 0.06
+    for g, e in zip(led, (2.1918, 2.0731, 1.9543)):                                  # 鎖回新 TK 值
+        assert abs(g / e - 1) < 0.001, (led, e)       # (C) 原為 v0.6.3 值 × 2.26 ÷ 2.34
 
 
 def test_w4_derived_revenue_inputs():
@@ -418,3 +432,34 @@ def test_v067_actuals_values_and_inputs_unchanged():
                 assert abs(v - e) < 1e-3, (k, col, v, e)
     assert abs(rev[f"E{row['R27']}"].value - 34.2) < 0.005
 
+
+
+def test_tk_snapshot_baseline_equals_v22_6_xlsx():
+    """v0.6.8：read_snapshot(source="snapshot-baseline")（Tokenomics 名稱快照 v22.6 基線）與 source="xlsx"（Tokenomics checkout 的 v22.6 活頁簿）
+    讀出的 rows、hdr 逐字相同（數值相對誤差 1e-9）。需要 Tokenomics checkout（環境變數 TK_DIR，預設 /home/claude/tokenomics，且 model/CURRENT 為 v22.6）；找不到則略過。"""
+    import os
+    import sys
+    import pytest
+    tk = Path(os.environ.get("TK_DIR", "/home/claude/tokenomics"))
+    snap_dir = Path(os.environ.get("TK_SNAPSHOT_DIR", str(tk)))     # 快照檔所在 checkout（預設同 tk）；可指向只含已提交快照檔的目錄
+    if not (tk / "model" / "CURRENT").exists() or not (snap_dir / "data" / "results" / "names_snapshot_v22_6.json").exists():
+        pytest.skip("無 Tokenomics checkout")
+    if "v22.6" not in (tk / "model" / "CURRENT").read_text(encoding="utf-8"):
+        pytest.skip("Tokenomics checkout 的 model/CURRENT 不是 v22.6")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "builder"))
+    from tk_link import read_snapshot
+    b = read_snapshot(snap_dir, source="snapshot-baseline")
+    x = read_snapshot(tk, source="xlsx")
+    assert len(b["rows"]) == len(x["rows"]) == 88 and len(b["pending"]) == len(x["pending"])
+    rb = {r["name"]: r for r in b["rows"]}
+    for r in x["rows"]:
+        o = rb[r["name"]]
+        for k in ("label", "unit", "kind", "status"):
+            assert o[k] == r[k], (r["name"], k, o[k], r[k])
+        assert len(o["values"]) == len(r["values"]), r["name"]
+        for u, v in zip(o["values"], r["values"]):
+            if isinstance(u, (int, float)) and isinstance(v, (int, float)):
+                assert abs(u - v) <= 1e-9 * max(abs(u), abs(v), 1e-300), (r["name"], u, v)
+            else:
+                assert u == v, (r["name"], u, v)
+    assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]
