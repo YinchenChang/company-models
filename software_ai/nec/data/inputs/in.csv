@@ -44,4 +44,4 @@ w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設各半,,目標價中 DCF �
 tp_wA,0.25,比例,Assumed,,,預設 25／50／25（X4）,,情境權重 A,,
 tp_wB,0.5,比例,Assumed,,,同上,,情境權重 B,,
 tp_wC,0.25,比例,Assumed,,,同上,,情境權重 C,,
-ps_med,=MEDIAN(Val!$C$1:$C$2),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nec.json（價格＝closes_20261204.csv；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；非價格日者逐家列於 Val 並標逾期,,同業中位 P/S（6 家；peer_ps_20261204_nec.json，市值÷最新 TTM 營收，價格日 2026-12-04）,,source
+ps_med,=MEDIAN(Val!C99:C104),倍,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261204_nec.json（價格＝closes_20261204.csv；股數與 TTM 營收見 data/px/peer_fundamentals_20261204.csv；Derived）；非價格日者逐家列於 Val 並標逾期,,同業中位 P/S（6 家；peer_ps_20261204_nec.json，市值÷最新 TTM 營收，價格日 2026-12-04）,,value;source

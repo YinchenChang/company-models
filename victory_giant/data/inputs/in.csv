@@ -8,7 +8,7 @@ q4g,0.25,%,Assumed,0.1,0.4,惠州廠房 10、11 2026 年底投產；越南一期
 q_gm,0.33,%,Assumed,0.3,0.36,1H26 33.2%（營業成本 77.66 億、營收 116.29 億；公司半年報）；1Q26 34.5%、2Q26 約 32.0%（Derived）,,3Q、4Q26 毛利率,新產品上量與新廠爬坡相抵（公司 2026-08-28）,
 q_opx,0.065,%,Assumed,0.06,0.07,1H26：銷售 1.05＋管理 2.92＋研發投入 3.59 億＝7.56 億、6.5%（公司半年報；研發投入是否全數費用化未載明）,,3Q、4Q26 營業費用（銷售＋管理＋研發）÷ 營收,—,
 q_nop,-0.06,RMB B,Assumed,-0.12,0.06,1H26 淨額 +1.86 億（稅前 − 毛利 + 營業費用；含公允價值變動 +5.95 億、財務費用 −2.97 億）,,3Q、4Q26 營業外與財務淨額（每季；財務費用、公允價值變動、稅金及附加等）,H 股募資約 200 億港元、交易性金融資產 153 億元（鳳凰網 2026-08）；公允價值變動不外推,
-q_nir,,%,Derived,0.84,0.88,1H26：歸母 28.57 億 ÷（歸母 28.57＋所得稅 4.37）＝0.867（公司半年報；少數股東損益未載明，視為 0）,,歸屬母公司淨利 ÷ 稅前（3Q、4Q26）,高新技術企業稅率 15%（Assumed）,
+q_nir,=2.8568/(2.8568+0.4372),%,Derived,0.84,0.88,1H26：歸母 28.57 億 ÷（歸母 28.57＋所得稅 4.37）＝0.867（公司半年報；少數股東損益未載明，視為 0）,,歸屬母公司淨利 ÷ 稅前（3Q、4Q26）,高新技術企業稅率 15%（Assumed）,value
 sh_1h,=2.8568/3.14,十億股,Derived,,,1H26 歸母淨利 28.57 億 ÷ 基本 EPS 3.14（公司半年報）,,1H26 加權股數（十億股）,H 股 2026-04-21 上市，1.10 億股（含超額配售）,
 sh_h2,0.982784813,十億股,Verified,,,"勝宏科技 2026 年第三季度報告（公告編號 2026-082，2026-10-29；巨潮 1225644765） p.8「變更注冊資本」與 p.10 資產負債表：H 股上市後股份總數 982,784,813 股（2026-09 完成工商變更）",,下半年股數（2026-09-30 股本；十億股）,v0.4.7 前＝A 股 2025 年度分派基數 8.7234 億＋H 股 1.10 億＝0.98234（Gemini G-A01 第 10 批 A01-victory_giant-02）；庫存股 543 萬元（股數季報未列，未扣）；前三季基本＝稀釋 EPS 3.63,
 phi,0.6,x,Assumed,0.4,1.0,1H26 營業費用（不含財務費用）年增 7%（7.56 ÷ 7.02 億）、營收 +28.8%（公司半年報）,,營業費用成長對營收成長的彈性,上半年人員增加逾 30%（公司）；新廠開出期間費用可能較快,
@@ -25,15 +25,15 @@ ms_rk_vr,116.7,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP2026052418
 px,139.04,RMB,Interested-party,,,futunn、stockanalysis（markets/invest_map/data/prices.csv）：139.04,,股價（2026-10-30 收盤，深交所 A 股）,v0.2 為 10-23 收盤 183.48；3Q26 季報後 10-29、10-30 兩日各跌約 11%、12%,
 pe_ttm,35.87,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,近 12 月 P/E（stockanalysis，10-23）,近 12 月 EPS 5.11,source
 fpe,14.84,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,前瞻 P/E（stockanalysis，10-23）,—,source
-cons_feps,=183.48/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_feps,=px/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,value
 cons_tp,388.3,RMB,Interested-party,,,https://stockanalysis.com/quote/she/300476/：8 位分析師平均 388.30（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stockanalysis 9 月 27 日：7 位平均 416.68；高盛 550（09-03）、摩根大通 600 港元（06-11）,source
-tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
-tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
-fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
-fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
-fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+tp_g,0.04,%,Assumed（Andy 可改）,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,tag
+tp_w_dcf,0.5,%,Assumed（Andy 可改）,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,tag
+fade_gA,=tp_g+0.02,%,Assumed（Andy 可改）,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,tag
+fade_gB,=tp_g,%,Assumed（Andy 可改）,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,tag
+fade_gC,=tp_g-0.02,%,Assumed（Andy 可改）,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,tag
+fade_mA,=PL!G13,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=(PL!G26+nim_avg)/2,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,value
 fade_mC,=nim_avg,%,Derived,,,In 頁 nim_avg,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,
 beta_u,1.67,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：CN PCB 同業 5 家（300476 002463 002916 002938 688183），對 上證綜指 000001.SS 迴歸、Hamada 去槓桿、現金修正後中位數 2.00；Blume 調整 0.67 × 2.00＋0.33＝1.670,,產業無槓桿 β：自算 CN PCB 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。v0.4.1 起 Sens 低／高＝β_u ∓ beta_du（取代中位數 × 0.8 再 Blume／Blume 前中位數）,source
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,

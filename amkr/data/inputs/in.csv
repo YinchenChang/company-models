@@ -57,8 +57,8 @@ tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comp
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim10,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,
+fade_mA,=PL!G15,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=(PL!G30+_nim10)/2,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim10,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,value
 fade_mC,=nim10,%,Derived,,,In 頁 nim10,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,
 beta_u,=0.67*beta_u_med+0.33,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）；＝0.67 × 中位數 beta_u_med ＋ 0.33（＝1.356；第二輪修正由 US 半導體 1.884 改為封測組）,,產業無槓桿 β（自算封測，Blume 調整後；採用值）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；用現金修正值：淨現金另計，β 只對營業資產,
 beta_u_med,1.531,x,Derived,,,自算產業 β：封測 同業 6 家中位數（3711 6239 8150 6257 2449 AMKR；Yahoo Finance 月報酬 2021-11～2026-10，各自對本地大盤迴歸，Hamada 去槓桿、現金修正）,,產業無槓桿 β 中位數（自算封測，Blume 調整前）,只用於計算 beta_u；v0.4.1 起 β 敏感度改 β_u ± beta_du（v0.4 為中位數 × 0.8 再 Blume／中位數未調整）,

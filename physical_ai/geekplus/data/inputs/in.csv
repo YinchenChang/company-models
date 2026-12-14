@@ -42,7 +42,7 @@ t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（�
 w_dcf,0.7,x,Assumed,0.5,0.9,個股模型原則第 4 節預設各半；v0.1.1 依獨立核對調降 Comparable 權重：Comparable 的上檔幾乎全部來自「倍數向同業中位數收斂」的假設（Analogy），證據不足以與 DCF 等權,,DCF 權重（其餘為 Comparable：EV ÷ 營收）,低＝原則預設各半；高＝幾乎只看 DCF,
 ev_med,"=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo,ev_auto,ev_dobot)",x,Derived,"=MEDIAN(ev_sym,ev_kgx,ev_dfk,ev_ocdo)","=MEDIAN(ev_auto,ev_dobot)",少於 8 家，不做迴歸（第 10 節第 7 條）,,同業 EV ÷ 近四季營收中位數（6 家，進 Comparable）,敏感度低＝系統群組 4 家中位數；高＝標準化產品群組 2 家中位數（第 18 條：依商業模式並列子群中位數）,
 ev_self,=(px*sh_v/hkcny-(cash_v-debt_v-lease_v-bb_post))/(3171.013-1024.722+1283.899),x,Derived,,,"市值（現價 × 評價日股數 ÷ 匯率）− 淨現金，÷ TTM 營收 3,430.2",,極智嘉現行 EV ÷ 近四季營收（2026-11-20；只作對照，不進模型）,,
-rel_k,1.0,x,Assumed,0.31,,1.00（未調整：缺極智嘉對同業的歷史相對倍數；上市未滿 2 年）,,相對倍數調整係數,低＝現行相對倍數（極智嘉 ÷ 同業中位數，約 0.31；建置時寫入常數）：市場維持現行折價,
+rel_k,1.0,x,Assumed,0.3242,,1.00（未調整：缺極智嘉對同業的歷史相對倍數；上市未滿 2 年）,,相對倍數調整係數,低＝現行相對倍數（極智嘉 ÷ 同業中位數，約 0.31；建置時寫入常數）：市場維持現行折價,low
 cons_tp,21.92,HK$,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 21.92、中位數 20.31、區間 12.56–38.26（10 位）,,賣方平均目標價（只作對照，不進模型）,財報前（2026-09-05 更新），只作歷史對照,source
 cons_rev26,4200.0,RMB m,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 4.2B（區間 4.0–4.2B，9 位）,,共識 FY2026 營收（只作對照，不進模型）,日期未標示,source
 cons_eps26,0.14,RMB,Interested-party,,,stockanalysis.com HKG:2590 forecast（目標價 2026-09-05 更新、9 位分析師；讀取 2026-11-23）https://stockanalysis.com/quote/hkg/2590/forecast/：平均 0.14（0.06–0.26）,,共識 FY2026 EPS（只作對照，不進模型）,日期未標示；上半年 EPS −0.13,source

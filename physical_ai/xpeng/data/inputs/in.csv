@@ -46,7 +46,7 @@ t_tgt,1.0,年,Derived,,,2026-12-31 → 2027-12-31,,評價日到目標時點（�
 w_dcf,0.5,x,Assumed,0.3,0.7,個股模型原則第 4 節預設各半,,DCF 權重（其餘為 Comparable：EV ÷ 營收）,,
 ev_med,"=MEDIAN(ev_byd,ev_li,ev_xm,ev_tsla)",x,Derived,"=MEDIAN(ev_byd,ev_li)",=ev_xm,少於 8 家，不做迴歸（第 10 節第 7 條）；蔚來、零跑、吉利、長城等收盤檔沒有 2026-11-20 報價（報價日未取得），不納入,,同業 EV ÷ 近四季營收中位數（4 家，進 Comparable）,敏感度低＝中國車廠兩家（比亞迪、理想）中位數；高＝小米（Tesla 倍數為離群值，不作高案）。四家倍數差距極大，中位數落在比亞迪與小米之間，不穩,
 ev_self,=(px*sh_v/hkcny-(cash_v-debt_v-lease_v))/(h_rev_25-q9m_rev_py+q9m_rev),x,Derived,,,市值（現價 × 股數 ÷ 匯率）− 淨現金，÷ 近四季營收（FY2025 − 2025 前九個月 ＋ 2026 前九個月）,,小鵬現行 EV ÷ 近四季營收（2026-11-20；只作對照）,,
-rel_k,1.0,x,Assumed,0.5,,同業毛利率：比亞迪 17.9%、理想 13.6%、小米 21.4%（資料商）；小鵬 FY2025 18.9%、2026 前三季 19.9%,,相對倍數調整係數（1.00＝未調整：小鵬近四季毛利率約 20% 與同業相近；虧損與同業獲利的差異缺可用的調整式）,低＝小鵬現行相對倍數（現行 EV ÷ 營收 ÷ 同業中位數；建置時寫入常數）＝市場目前給的折價維持不變；本係數為承重輸入,
+rel_k,1.0,x,Assumed,0.5382,,同業毛利率：比亞迪 17.9%、理想 13.6%、小米 21.4%（資料商）；小鵬 FY2025 18.9%、2026 前三季 19.9%,,相對倍數調整係數（1.00＝未調整：小鵬近四季毛利率約 20% 與同業相近；虧損與同業獲利的差異缺可用的調整式）,低＝小鵬現行相對倍數（現行 EV ÷ 營收 ÷ 同業中位數；建置時寫入常數）＝市場目前給的折價維持不變；本係數為承重輸入,low
 tp_cons,71.48,HK$,Interested-party,30.02,96.75,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/,,賣方平均目標價（港元；27 位分析師；2026-09-29，第三季財報前，只作歷史對照）,低／高＝最低／最高目標價,source
 cs_rev_fy26,87000.0,RMB m,Interested-party,80600.0,98500.0,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/,,賣方共識 FY2026 營收（25 位；2026-09-29，財報前）,財報前資料,source
 cs_eps_fy26,-1.7,RMB,Interested-party,-2.27,-0.72,stockanalysis.com HKG:9868 forecast（資料商轉 S&P Global 共識；更新 2026-09-29，第三季財報前）https://stockanalysis.com/quote/hkg/9868/forecast/：資料商未標明每股或每 ADS，依數值量級判讀為每股,,賣方共識 FY2026 每股盈餘（Non-GAAP，人民幣；25 位；2026-09-29，財報前）,財報前資料,source

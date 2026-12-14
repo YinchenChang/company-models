@@ -40,9 +40,9 @@ nm10_k,0.8,x,Assumed,,,non-GAAP 十年淨利率序列：未找到（FY2017–FY2
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2031 起由 FY2030 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2030（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2030 淨利率）,—,
-fade_mB,0,%,Derived,,,PL 頁情境 B FY2030 × (1＋nm10_k) ÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2030 與替代十年平均的中點）,—,
-fade_mC,0,%,Assumed,,,PL 頁情境 C FY2030 × nm10_k,,情境 C：FY2032 淨利率收斂目標（替代十年平均＝FY2030 × nm10_k）,—,
+fade_mA,=PL!G14,%,Derived,,,PL 頁情境 A FY2030（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2030 淨利率）,—,value
+fade_mB,=PL!G28*(1+nm10_k)/2,%,Derived,,,PL 頁情境 B FY2030 × (1＋nm10_k) ÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2030 與替代十年平均的中點）,—,value
+fade_mC,=PL!G42*nm10_k,%,Assumed,,,PL 頁情境 C FY2030 × nm10_k,,情境 C：FY2032 淨利率收斂目標（替代十年平均＝FY2030 × nm10_k）,—,value
 gaap_k,=8.718/a26_oi,x,Derived,,,"stockanalysis（S&P Global）Dell 年度損益表 FY2024–FY2026（GAAP，US$ 百萬）https://stockanalysis.com/stocks/dell/financials/income-statement/（2026-11-05 讀取）：FY2026 GAAP 營業利益 8,718 ÷ 本模型 FY2026 分部營業利益（Q 頁）",,GAAP 營業利益 ÷ non-GAAP 分部營業利益（FY2026；EBIT 換成 GAAP 口徑，股權報酬視為費用）,差額為股權報酬（FY2026 723）、無形資產攤銷與其他；各年沿用 FY2026 比例,source
 beta_u,1.322,x,Analogy,,,自算產業 β：US 伺服器／EMS 同業 8 家（DELL SMCI HPE HPQ NTAP CLS FLEX JBL）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）1.48 → Blume 調整 1.322,,產業無槓桿 β（採用）：自算 US 伺服器／EMS 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

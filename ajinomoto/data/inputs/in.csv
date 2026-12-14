@@ -33,9 +33,9 @@ nm10_k,0.8,x,Assumed,,,十年（2016–2025）淨利率：未找到（免費資�
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Derived,,,PL 頁情境 B FY2029 × (1＋nm10_k) ÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2029 與替代十年平均的中點）,—,
-fade_mC,0,%,Assumed,,,PL 頁情境 C FY2029 × nm10_k,,情境 C：FY2032 淨利率收斂目標（替代十年平均＝FY2029 × nm10_k）,—,
+fade_mA,=PL!G15,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=PL!G31*(1+nm10_k)/2,%,Derived,,,PL 頁情境 B FY2029 × (1＋nm10_k) ÷ 2,,情境 B：FY2032 淨利率收斂目標（FY2029 與替代十年平均的中點）,—,value
+fade_mC,=PL!G47*nm10_k,%,Assumed,,,PL 頁情境 C FY2029 × nm10_k,,情境 C：FY2032 淨利率收斂目標（替代十年平均＝FY2029 × nm10_k）,—,value
 da_rev,=a_da/a_rev,%,Derived,,,"FY2025 實績：折舊攤銷 88.914 ÷ 營收 1,583.719＝5.6%（https://www.ajinomoto.com/cms_wp_ajnmt_global/wp-content/uploads/pdf/2026_05_07_03E.pdf）",,折舊 ÷ 營收（自由現金流列用）,FY2026 起各年比率不變（Assumed）；1Q FY26 23.4 ÷ 412.1＝5.7%,source
 cx_rev,=a_cx/a_rev,%,Derived,,,FY2025 實績：資本支出 104.550 ÷ 營收＝6.6%（https://www.ajinomoto.com/cms_wp_ajnmt_global/wp-content/uploads/pdf/2026_05_07_03E.pdf）,,資本支出 ÷ 營收（自由現金流列用）,FY2026 起各年比率不變（Assumed）；1Q FY26 33.4 ÷ 412.1＝8.1%,source
 beta_u_food,0.16,x,Derived,,,自算產業 β：JP 食品 同業 5 家中位數（Yahoo Finance 月報酬 2021-11～2026-10，對 日經 225 ^N225 迴歸，Hamada 去槓桿、現金修正）：2802 2801 2809 2897 2269,,產業無槓桿 β 中位數：自算 JP 食品（Blume 調整前；Blume 後 0.437）,調味料・食品、冷凍食品、生技醫藥等本業,source
