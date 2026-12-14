@@ -168,3 +168,8 @@
 - 評價股數 16.418 → 18.013；DCF 54.36 → 49.55；調整後 Comparable 113.33 → 103.30；加權目標價 83.84 → 76.42；上檔空間 −5.7% → −14.0%；評等中立不變。Sens 新增 roll 案（不計：83.69）。
 - A01-anthropic-03（低）：`tools/build_html.py` ①之九標題改 v0.2.0、上檔空間標籤改對現價、歷史節 Tokenomics 版號（W5 v21.7、v0.1.5 v21.2、v0.1.4 v19.1）、標頭與資料節印 dist 檔名；Coord 標題版號；Inputs `pl_q4_oth_other` 說明更正。
 - 未改：TK_Link 仍為 Tokenomics v21.10（A01-anthropic-02 留待 Tokenomics 快照換版工作）；OAI_Link 仍為 OpenAI v0.6.4；正式招股書 424B4 未滾入。
+
+## v0.2.6 Tokenomics 來源改讀文字資料庫名稱快照（2026-12-13；Excel `model/20261213_Anthropic_v0.2.6.xlsx`；v0.2.5 移 `model/archive/`；分支 `claude/anthropic-v026-tk-textdb`，疊在 OpenAI v0.6.8〔#821〕之上）
+- TK_Link 的 108 個具名範圍＋21 格讀表（NonNV、PUE）改由 Tokenomics `data/results/names_snapshot.json` 供值（`--tk-source snapshot`，預設；`snapshot-baseline`＝v22.6 基線、`xlsx`＝舊做法）。版本字串 `textdb@a5be5ee`（Tokenomics checkout HEAD；快照產生提交 0b9c177）。公式邏輯、SRC_ANT、Inputs、OAI_Link（仍為 OpenAI v0.6.4 同一份）不變。
+- 變動兩段：v21.10 → v22.6 為 29 個名稱；v22.6 → 現行為 20 個名稱。變動全落在對照列（Cost 第二十一節、K111–K113、Compute 研發 GW 占對照、Coord C0 的每 GW 營收、Bridge、EtaDiag、Checks 資訊列）；營收、成本、資金、η、供給 GW、目標價 76.42、評等中立，FY2025–2030 逐位不變。詳見 `docs/reports/20261213_v0.2.6.md`。
+- 工具：`builder/tk_link.py` 加 `source` 參數；`tools/check_tk_snapshot.py` 加 `--tk-source`；新增 `tools/tk_attribution.py`；新增測試「snapshot-baseline 與 v22.6 活頁簿讀出逐字相同」；`test_v020_switches_off_reproduce_v019` 補 TK 回到 v21.10。CI 的建置與快照檢查步驟加 `--tk-source snapshot`。

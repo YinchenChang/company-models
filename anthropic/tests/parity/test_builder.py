@@ -434,6 +434,8 @@ def _tk_ov(eng, old):
             ov.update({f"{n}[{k + 1}]": c.value for k, c in enumerate(x for row in cells for x in row)})
         else:
             ov[n] = cells.value
+    if "TK_B4_MixPaid[3]" in ov:
+        ov["TK_B4_MixPaid[4]"] = 0          # v0.2.6：B4_MixPaid 現為 4 格（Luna／Sol／Astra／Terra），舊版只有 3 層 → 第 4 格（Terra）＝0
     return ov
 
 
@@ -574,7 +576,9 @@ V019_XLSX = REPO / "model" / "archive" / "20261104_Anthropic_v0.1.9.xlsx"
 
 def test_v020_switches_off_reproduce_v019(eng):
     """v0.2.0 工作單：全部新開關關閉 → v0.1.9 的全部計算具名範圍（DEM_／REV_／CMP_／COST_／FND_／RVS_）逐位重現（估值頁除外）；CHK_Errors 仍 0。"""
-    n_cmp = _reproduce(eng, V019_XLSX, _v020_off())
+    ov = _v020_off()
+    ov.update(_tk_ov(eng, V019_XLSX))   # v0.2.6：TK 來源換文字資料庫後，TK 快照回到 v0.1.9 當時（v21.10；值取自 v0.1.9 Excel）才逐位重現
+    n_cmp = _reproduce(eng, V019_XLSX, ov)
     assert n_cmp > 1700
 
 
@@ -698,3 +702,45 @@ def test_v022_coord_c0_judgement():
     both = abs(e) > th and abs(h) > th and e * h > 0
     one = (abs(e) > th) != (abs(h) > th) or (abs(e) > th and abs(h) > th and e * h < 0)
     assert j == ("對帳中" if both else "時差邊界（參考）" if one else "一致"), (e, h, j)
+
+
+def test_tk_snapshot_baseline_equals_v22_6_xlsx():
+    """v0.2.6：read_snapshot／read_nonnv 的 source="snapshot-baseline"（Tokenomics 名稱快照 v22.6 基線）與 source="xlsx"（Tokenomics checkout 的 v22.6 活頁簿）
+    讀出的 rows、nonnv、hdr 逐字相同（數值相對誤差 1e-9）。需要 Tokenomics checkout（環境變數 TK_DIR，預設 /home/claude/tokenomics，且 model/CURRENT 為 v22.6）；找不到則略過。"""
+    import os
+    import sys
+    import pytest
+    tk = Path(os.environ.get("TK_DIR", "/home/claude/tokenomics"))
+    snap_dir = Path(os.environ.get("TK_SNAPSHOT_DIR", str(tk)))     # 快照檔所在 checkout（預設同 tk）
+    if not (tk / "model" / "CURRENT").exists() or not (snap_dir / "data" / "results" / "names_snapshot_v22_6.json").exists():
+        pytest.skip("無 Tokenomics checkout")
+    if "v22.6" not in (tk / "model" / "CURRENT").read_text(encoding="utf-8"):
+        pytest.skip("Tokenomics checkout 的 model/CURRENT 不是 v22.6")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "builder"))
+    from tk_link import read_nonnv, read_snapshot
+
+    def same(b, x, key):
+        rb = {r[key]: r for r in b}
+        for r in x:
+            o = rb[r[key]]
+            for k in ("label", "unit", "kind", "status"):
+                if k in r:
+                    assert o[k] == r[k], (r[key], k, o[k], r[k])
+            assert len(o["values"]) == len(r["values"]), r[key]
+            for u, v in zip(o["values"], r["values"]):
+                if isinstance(u, (int, float)) and isinstance(v, (int, float)):
+                    assert abs(u - v) <= 1e-9 * max(abs(u), abs(v), 1e-300), (r[key], u, v)
+                else:
+                    assert u == v, (r[key], u, v)
+
+    b = read_snapshot(snap_dir, source="snapshot-baseline")
+    x = read_snapshot(tk, source="xlsx")
+    # v0.2.6 r2：Tokenomics f2907cf 起名稱快照收錄 IF_TokGW_Terra（基線＝v22.6 活頁簿 Interface!C388:Q388）→ 109 名逐字相同
+    assert len(b["rows"]) == len(x["rows"]) == 109 and len(b["pending"]) == len(x["pending"]) == 0
+    same(b["rows"], x["rows"], "name")
+    assert b["version"].endswith("（v22.6 基線）") and b["version"].startswith("textdb@")
+    assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]
+    nb, nx = read_nonnv(snap_dir, source="snapshot-baseline"), read_nonnv(tk, source="xlsx")
+    assert len(nb) == len(nx) == 21
+    same(nb, nx, "our")
+    assert [r["label"] for r in nb] == [r["label"] for r in nx]

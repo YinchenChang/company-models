@@ -34,7 +34,7 @@ def build(ctx):
     W = read_watt()
     R, N = W["rows"], W["names"]
     ws = wb.create_sheet("Coord")
-    title(ws, "Coord — 三層協調（模型 v0.2.5；頁面結構 v0.2.2、Wattonomics 快照 v0.3.5 自 v0.2.3 起；規則 v1.4.2）：讀取層級、C0（實績）公司實績 vs 層級隱含值",
+    title(ws, "Coord — 三層協調（模型 v0.2.6；頁面結構 v0.2.2、Wattonomics 快照 v0.3.5 自 v0.2.3 起；規則 v1.4.2）：讀取層級、C0（實績）公司實績 vs 層級隱含值",
           "C0 比較基準＝公司實績或法定揭露（S-1/A 季度損益、現金流量表）；層級側＝Tokenomics 每 GW 營收 × Wattonomics 配置給 Anthropic 的 GW（兩者都不讀本模型的輸出）。"
           "差距超過 ±15% 且兩讀數同號標「對帳中」（開對帳單、不改上游）；只有一個讀數超過標「時差邊界（參考）」。自層級讀入的同源值只列在 B 節，不判定。",
           "本頁只列示，不被任何計算頁引用（Checks 除外）。單位：$B、GW。藍字＝快照值或參數，黑字＝公式。")
@@ -78,7 +78,7 @@ def build(ctx):
     sec("B. 讀取層級（同源，不判定）：本模型實際讀的層級、版本與名稱；自層級讀入的值只列在此節，不進 C0")
     header(ws, r[0], ["項目", "單位", "本模型讀入值", "層級現值（快照）", "差", "", "", "", "", "", "", "說明"])
     r[0] += 1
-    row("tkv", "Tokenomics 版本（TK_Link 快照）", ["=TK_Version"], "", "本模型讀 Tokenomics 快照 v21.10（TK_Link；108 個具名範圍＋21 格讀表）；Tokenomics master 現行為 v22.0，本輪不換快照（工作單：模型仍讀舊快照者寫明版本、不在本輪換）。"
+    row("tkv", "Tokenomics 版本（TK_Link 快照）", ["=TK_Version"], "", "本模型讀 Tokenomics 文字資料庫名稱快照（TK_Link；109 個具名範圍＋21 格讀表；v0.2.6 起，版本見本列左側 TK_Version）。"
         "TK 值只作算力物理與對照，不回饋 TK", fmt="@", cols="C")
     row("tkc", "TK_Link 已取值名稱數", ['=COUNTIF(TK_Link!$F$10:$F$200,"OK")'], "個", "計算頁引用 TK_ 具名範圍（每 GW 產出、持有成本、單價、NonNV 產出比、PUE 等）；本頁 C 節另讀 L1_RevGW_PQ_VR200 三值（低／基準／高）", fmt="0")
     row("wtv", "Wattonomics 快照（本頁 C、E 節取值）", [f"{W['version']}｜{W['file']}"], "", f"快照檔 wattonomics/data/{W['snap']}；SHA-256 {W['sha']}", cols="C")
@@ -124,7 +124,7 @@ def build(ctx):
         "[Derived] 線性近似；年內上線時點未知，成長年的年平均可能偏低或偏高", cols="CD")
     GWAVG = f"$D${P['gw_avg']}"
     row("pq", "Tokenomics L1_RevGW_PQ_VR200：每 GW 年營收（第一年；低／基準／高）", ["=TK_L1_RevGW_PQ_VR200_Lo", "=TK_L1_RevGW_PQ_VR200", "=TK_L1_RevGW_PQ_VR200_Hi"], "$B/GW/年",
-        "TK v21.10；VR200 口徑（Q 取實際利用率、P 取需求面有效單價、m 取 2026 Q2 年化）；Anthropic 機隊含 Trainium／TPU／NVIDIA 多世代，本表不做口徑換算（換算需本模型的產出比，會變成同源）；"
+        "取自 TK 名稱快照（v0.2.6；v0.2.5 以前為 v21.10）；VR200 口徑（Q 取實際利用率、P 取需求面有效單價、m 取 2026 Q2 年化）；Anthropic 機隊含 Trainium／TPU／NVIDIA 多世代，本表不做口徑換算（換算需本模型的產出比，會變成同源）；"
         "L1_M 取 OpenAI 當期營收與牌價校準（Tokenomics L1），非 Anthropic 值、非本模型輸出，故不同源。Tokenomics 自註：Q 是模型產能推算，若 token 帳誤差全在每 GW 產能側，實際營收約為本列 ÷ 2.0–2.1（OpenAI 2026 口徑；Anthropic 未必相同）——此時層級隱含值減半，主讀數差距轉正、第二讀數差距轉大正，判定會改變，故本列只作參考性檢驗", cols="CDE")
     row("cy", "層級隱含 CY2026 營收（每 GW 營收 × 2026 年平均 GW；低／基準／高）",
         [f"=C{P['pq']}*{GWAVG}", f"=D{P['pq']}*{GWAVG}", f"=E{P['pq']}*{GWAVG}"], "$B", "層級隱含值，連到上方儲存格；不含本模型任何輸出", cols="CDE")

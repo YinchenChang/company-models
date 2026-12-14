@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """產生 Anthropic 收支模型 Excel（v0.1；分段 A2→A4）。
 
-用法：python3 builder/build.py --tk-dir <Tokenomics checkout> --oai-xlsx <OpenAI v0.6 xlsx> --out model/YYYYMMDD_Anthropic_v0.1.xlsx [--base <前一版>] [--date YYYY-MM-DD]
+用法：python3 builder/build.py --tk-dir <Tokenomics checkout> [--tk-source snapshot|snapshot-baseline|xlsx] --oai-xlsx <OpenAI v0.6 xlsx> --out model/YYYYMMDD_Anthropic_v0.1.xlsx [--base <前一版>] [--date YYYY-MM-DD]
   --base：前一版 xlsx；有給時依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
 輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫到 build_out/（restore_log.txt、build_summary.json）。
 
@@ -35,8 +35,8 @@ from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recal
 from oai_link import read_oai  # noqa: E402
 from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonnv, read_snapshot  # noqa: E402
 
-VERSION = "v0.2.5"
-STAGE = "v0.2.5"
+VERSION = "v0.2.6"
+STAGE = "v0.2.6"
 REGISTRY_PATH = HERE / "id_registry.json"
 SRC_YAML = ROOT / "data" / "anthropic_src.yaml"
 INP_YAML = ROOT / "data" / "anthropic_inputs.yaml"
@@ -208,7 +208,7 @@ def sheet_readme(ctx, summary):
         ("Reverse", "管理層營收目標（2026 18、2027 55、2028 70、2029 148；2030 無目標取正向）→ 只靠 API／只靠訂閱／兩線等比例的所需倍數 → 反向資金（同一支出）；只被 Checks 引用（D19）。"),
         ("Excel 為唯一計算引擎", "藍字＝輸入（Excel 擁有，重建時保留已改過的值）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構（data/*.yaml → SRC_ANT／Inputs；Tokenomics → TK_Link；OpenAI → OAI_Link）。"),
         ("SRC_ANT", f"{summary['src']} 列：公司財務原始數據（A1 蒐集 376 列＋A2 新增 3 列供 Derived 列公式化＋v0.1.1 新增 30 列〔草擬 S-1 經 WSJ 轉述、Q3 投資人簡報〕＋v0.1.6 新增 55 列〔正式公開 S-1〕＋v0.1.7 新增 7 列＋v0.1.7.1 新增 16 列〔SRC_ANT_472–487，正式 S-1 原文：各輪融資、條件式額度、信用額度條款、受限現金〕＋v0.1.8 新增 34 列〔SRC_ANT_488–521，S-1/A 第 1 號修訂：Q3 實績、承諾總額與付款表、9-30 現金〕；v0.1.7.1 起 S-1 二手轉載 46 列經 chat 端瀏覽器核對原文改 Verified）。標記 Derived 的 14 列：13 列改為公式、1 列（Reuters 自行計算後公布的通路費）保留報導值。"),
-        ("TK_Link", f"Tokenomics {sn['version']}（{sn['file']}），master 提交 {sn['sha'][:7]}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 同一組 63 名＋A2 新增任務 token 5 名＋v0.1.2 新增 v18.0 對照名稱 14 個，只對照）＋ 讀表（非具名）{summary['tk_nnv']} 格：NonNV 18 格（規格 D6）與 PUE 3 格（A3；Tokenomics Inputs 頁）。"),
+        ("TK_Link", f"Tokenomics {sn['version']}（{sn['file']}），Tokenomics 提交 {sn['sha'][:7]}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 同一組 63 名＋A2 新增任務 token 5 名＋v0.1.2 新增 v18.0 對照名稱 14 個，只對照）＋ 讀表（非具名）{summary['tk_nnv']} 格：NonNV 18 格（規格 D6）與 PUE 3 格（A3；Tokenomics Inputs 頁）。"),
         ("OAI_Link", f"OpenAI 命題輸出快照（{oa['file']}；SHA-256 {oa['sha256'][:12]}…；v0.1.7 起為 OpenAI v0.6.4，v0.1.6 以前為 v0.6）；只被 Checks 引用（規格 D20）。"),
         ("Inputs", f"{summary['inp']} 列：假設（值、低、高、標記、依據、區間理由）；定義常數（年度、天數、單位換算）也在此（E6：公式不含常數）。"),
         ("Demand", "個人方案（Free／Pro／Max 5x／Max 20x）人數、企業席位（Team 標準／Premium、Enterprise）、任務類別（對話、程式代理、其他代理）× 每任務 token × 層級組合；API：2025 由 API 營收 ÷ 有效單價倒推、2026 由半校準總額倒推、2027 起任務成長 × 每任務 token 成長 × 價格彈性；輸出 DEM_Tok_*（層級 × 付費／免費）。"),
@@ -242,6 +242,8 @@ def sheet_readme(ctx, summary):
                         "ipo_px 維持 74（初步招股說明書區間 70–78 中點），淨募資、私募股數、選擇權庫藏股、pro forma 現金照舊讀 ipo_px，數值與 v0.2.3 相同（淨募資 80.8）；實際 IPO 價 83 與加碼發行屬正式招股書滾入，不在本版。"
                         "同業 EV／遠期營收五家（DDOG、PLTR、CRWD、NET、SNOW）換到 11-20 收盤（倍數 × 11-20 收盤 ÷ 原報價日收盤；EV 無市值可用，以倍數 × 價格比近似，Derived；新增 SRC_ANT_622–636）。"
                         "加權目標價 82.71 → 83.84、上檔空間 ＋11.8% → −5.7%、評等中立不變（公式重算）；共識、rf、β、ERP、營運假設、情境權重不變；Sens 與 Val 情境快照已重跑；Coord 維持讀 Wattonomics v0.3.5 快照。"),
+        ("v0.2.6 更新", f"Tokenomics 來源由 v21.10 活頁簿（master eded8e6）改為文字資料庫名稱快照（{sn['file']}；版本字串 {sn['version']}）：TK_Link 的 109 個具名範圍與 21 格讀表（NonNV、PUE）全部由快照供值，名稱清單與列位不變；"
+                        "公式邏輯、SRC_ANT、Inputs、OAI_Link（仍為 OpenAI v0.6.4）不變。變動只在 TK 值與其連動的公式結果（兩段：v21.10 → v22.6、v22.6 → 文字資料庫現行值）；逐名與輸出變動與歸因見 docs/reports/20261213_v0.2.6.md。"),
         ("v0.2.5 更新", "評價股數補計 Amazon 滾存可轉換票據（Gemini G-A01 第 20 批 A01-anthropic-01；2026-12-07）：S-1/A 第 2 號修訂第 25 頁股數表 Additional Adjustments 列 Rollover notes 1,563,617,444 股（Amazon 不豁免 12% 持股上限，IPO 時只轉 276.83M 股，其餘改發無息滾存票據、每季在上限內轉換；第 63–64、172 頁）。"
                         "依個股 DCF 標準規格 v1.1.3 第 3a 節（現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍 ≥ 3 倍）視為已轉換：股數計入（Inputs val_roll_switch＝1；0＝v0.2.4 口徑），帳面公允價值 110.873 不列債務、只對照。"
                         "同表另 3 項小額增發（收購增發 1.41M、收購保留 1.59M、9-30 後捐贈配對已發行 27.99M）一併計入。新增 SRC_ANT_637–642。評價股數 16.418 → 18.013 十億股；DCF 54.36 → 49.55、調整後 Comparable 113.33 → 103.30；"
@@ -307,16 +309,16 @@ def sheet_tk(ctx):
     wb, snap, date = ctx.wb, ctx.snap, ctx.date
     ws = wb.create_sheet("TK_Link")
     title(ws, "TK_Link — Tokenomics 快照（第 0 層連結；不用 Excel 外部連結）",
-          "每列一個 Tokenomics 名稱。值（藍字）由 builder 從 Tokenomics master 的 model/CURRENT 讀出寫入；本模型公式只引用 TK_ 具名範圍。前 63 名與 OpenAI v0.6 相同，其後 5 名為 A2 新增（任務別每次嘗試 token）；再其後 14 名為 v0.1.2 新增（Tokenomics v18.0 的 L1_RevGW_PQ_VR200 等對照名稱，只對照、不回饋計算）；再其後 23 名為 v0.1.3 B 新增（IF_UtilActual、L1_TokGW_PaidCap_VR200、B4_MixPaid、L1_Gap*，只供 EtaDiag 對照）；"
+          "每列一個 Tokenomics 名稱。值（藍字）由 builder 從 Tokenomics 來源讀出寫入（v0.2.6 起為文字資料庫名稱快照 data/results/names_snapshot.json；v0.2.5 以前讀 model/CURRENT 活頁簿）；本模型公式只引用 TK_ 具名範圍。前 63 名與 OpenAI v0.6 相同，其後 5 名為 A2 新增（任務別每次嘗試 token）；再其後 14 名為 v0.1.2 新增（Tokenomics v18.0 的 L1_RevGW_PQ_VR200 等對照名稱，只對照、不回饋計算）；再其後 23 名為 v0.1.3 B 新增（IF_UtilActual、L1_TokGW_PaidCap_VR200、B4_MixPaid、L1_Gap*，只供 EtaDiag 對照）；"
           "其後為 NonNV 表（Tokenomics 未設具名範圍，以列標籤＋欄標題讀表；狀態「讀表（非具名）」，列入 Tokenomics 缺口：建議 Tokenomics 把 NonNV 比例列進 Interface）。",
           "Interface 向量名稱為 15 欄＝5 世代（Hopper、GB200、GB300、VR200、Rubin Ultra）× 3 成本情境（低、基準、高）；NonNV 比例皆相對 VR200（同層級、同 SLO）。")
     meta = [("Tokenomics 檔案", snap["file"], "TK_File"), ("Tokenomics 版本", snap["version"], "TK_Version"),
-            ("Tokenomics 提交 SHA（master）", snap["sha"], "TK_Commit"), ("讀取日期", date, "TK_ReadDate")]
+            ("Tokenomics 提交 SHA（checkout HEAD）", snap["sha"], "TK_Commit"), ("讀取日期", date, "TK_ReadDate")]
     for i, (lab, v, name) in enumerate(meta):
         put(ws, f"A{3 + i}", lab, F_BOLD)
         put(ws, f"B{3 + i}", v, F_CALC)
         nm(wb, name, f"TK_Link!$B${3 + i}")
-    put(ws, "C3", f"檔案 SHA-256：{snap['sha256']}", F_CALC)       # v0.1.2：記錄 Tokenomics 活頁簿的 SHA-256
+    put(ws, "C3", f"檔案 SHA-256：{snap['sha256']}", F_CALC)       # v0.1.2：記錄 Tokenomics 來源檔（活頁簿或名稱快照）的 SHA-256
     L = openpyxl.utils.get_column_letter
     put(ws, "I7", "世代", F_BOLD)
     put(ws, "I8", "成本情境", F_BOLD)
@@ -358,7 +360,7 @@ def sheet_oai(ctx):
     ov = ov.group(1) if ov else "v0.6"
     title(ws, f"OAI_Link — OpenAI {ov} 命題輸出快照（規格 D20；只作並排對照）",
           f"值由 builder 從 OpenAI {ov} 活頁簿的快取值讀出寫入（藍字）。本頁只被 Checks（與 A5 的 HTML）引用，任何計算頁不得引用（Checks 列 builder 掃描結果；tests 每次重驗）。",
-          "OpenAI 的 2025 為其實際校準年。v0.1.7 起快照改 OpenAI v0.6.4（其 TK_Link 為 Tokenomics v21.7；v0.1.7–v0.1.8 與本模型同一版，v0.1.9 起本模型為 v21.10，並排時 TPU／Trainium 產出比口徑不同）；v0.1.6 以前為 OpenAI v0.6（Tokenomics v5.26），並排時差異有一部分來自 Tokenomics 版本。")
+          "OpenAI 的 2025 為其實際校準年。v0.1.7 起快照改 OpenAI v0.6.4（其 TK_Link 為 Tokenomics v21.7；v0.1.7–v0.1.8 與本模型同一版，v0.1.9 起本模型為 v21.10，v0.2.6 起為文字資料庫名稱快照，並排時 TPU／Trainium 產出比口徑不同）；v0.1.6 以前為 OpenAI v0.6（Tokenomics v5.26），並排時差異有一部分來自 Tokenomics 版本。")
     meta = [("OpenAI 檔案", oa["file"], "OAI_File"), ("檔案 SHA-256", oa["sha256"], "OAI_SHA256"), ("git 提交（建置時）", oa["commit"], "OAI_Commit"),
             ("讀取日期", ctx.date, "OAI_ReadDate")]
     for i, (lab, v, name) in enumerate(meta):
@@ -427,7 +429,7 @@ def base_checks(ctx, n_src, n_inp):
         ("tk_nnv_order", "TK NonNV 產出比、持有比 低 ≤ 基準 ≤ 高 違反數", "=" + order if order else "=0", 0, "eq", "Tokenomics 快照被改寫時轉 ERR"),
         ("tk_pue_order", "TK PUE 低 ≤ 基準 ≤ 高 違反數", "=(TK_PUE_Lo>TK_PUE)+(TK_PUE>TK_PUE_Hi)", 0, "eq", "A3：PUE 取自 Tokenomics Inputs 頁（非具名）"),
         ("tk_version", "TK 快照：Tokenomics 版本", "=TK_Version", None, "info", "check_tk_snapshot 結果見報告"),
-        ("tk_commit", "TK 快照：Tokenomics master 提交", "=TK_Commit", None, "info", ""),
+        ("tk_commit", "TK 快照：Tokenomics 提交（checkout HEAD）", "=TK_Commit", None, "info", ""),
         ("oai_isolated", "OAI_Link 被計算頁引用的公式格數（builder 掃描）", ctx.scan["oai_refs"], 0, "eq",
          "規格 D20：只被 Checks 引用；本列為 builder 建置時掃描結果，tests/parity/test_builder.py 每次重驗"),
         ("oai_sha", "OAI_Link：OpenAI 活頁簿 SHA-256", "=OAI_SHA256", None, "info", ""),
@@ -518,6 +520,8 @@ def scan(wb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
+    ap.add_argument("--tk-source", choices=("snapshot", "snapshot-baseline", "xlsx"), default="snapshot",
+                    help="TK_Link 來源：snapshot＝Tokenomics 文字資料庫名稱快照（現行；預設）；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法（讀 model/CURRENT 活頁簿）")
     ap.add_argument("--oai-xlsx", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--base", type=Path)
@@ -525,8 +529,8 @@ def main():
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（輸出無快取值；僅供除錯）")
     a = ap.parse_args()
     D = Data()
-    snap = read_snapshot(a.tk_dir)
-    snap["nonnv"] = read_nonnv(a.tk_dir)
+    snap = read_snapshot(a.tk_dir, source=a.tk_source)
+    snap["nonnv"] = read_nonnv(a.tk_dir, source=a.tk_source)
     oai = read_oai(a.oai_xlsx)
     outdir = ROOT / "build_out"
     outdir.mkdir(parents=True, exist_ok=True)

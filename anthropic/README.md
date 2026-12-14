@@ -6,6 +6,10 @@ Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不�
 - 交接：`docs/handoff/Anthropic_handoff.md`；進度：`docs/reports/20261008_anthropic_進度.md`
 - 工作規範：`CLAUDE.md`
 
+## v0.2.6：Tokenomics 來源改讀文字資料庫名稱快照（2026-12-13）
+
+**依據：** 工作單 `docs/workorders/20261213_anthropic_v0.2.6_TK切換文字資料庫.md`。建置：`python3 builder/build.py --tk-dir <Tokenomics checkout@a5be5ee> --tk-source snapshot --oai-xlsx ../openai/model/archive/20261029_OpenAI_v0.6.4.xlsx --out model/20261213_Anthropic_v0.2.6.xlsx --base model/archive/20261207_Anthropic_v0.2.5.xlsx --date 2026-12-13`。TK_Link 值改取自 `data/results/names_snapshot.json`（版本字串 `textdb@<Tokenomics HEAD 前 7 碼>`）；公式邏輯、公司財務輸入、OAI_Link 不變。營收、成本、資金、目標價 76.42、評等中立逐位不變；變動只在 TK 對照列，見 `docs/reports/20261213_v0.2.6.md`。本分支疊在 OpenAI v0.6.8（#821）之上（共用 `tools/tokenomics/snapshot_workbook.py`），須在其後合併。
+
 ## v0.2.5：評價股數補計 Amazon 滾存可轉換票據（2026-12-07；Gemini G-A01 第 20 批）
 
 - **A01-anthropic-01（高，成立）：** S-1/A 第 2 號修訂（2026-11-10）第 25 頁股數表 Additional Adjustments 列 `Rollover notes (2) 1,563,617,444` 股：Amazon 選擇不豁免 12% 持股上限（第 63–64 頁），2023／2024 NPA 本金 2,186／4,017（轉換價 2.0928／5.0478，第 172 頁）在 IPO 時只轉 276,827,518 股（已在發行後股數 SRC_ANT_539），其餘改發無息滾存票據、IPO 後每季在上限內自動轉換。v0.2.0 起股數與債務兩邊都沒有計入，且 Inputs `pl_q4_oth_other` 誤寫「於 IPO 時轉換」。
