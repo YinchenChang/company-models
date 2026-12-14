@@ -14,7 +14,7 @@ CSV 欄位（前九欄依文字資料庫規格 v0.1 的輸入表）：
   name, value, unit, tag, low, high, source, date, note_zh, source2, program_fields
   value＝基準；note_zh＝項目名稱；date 留空（程式裡沒有這項資料）。
   program_fields：這一列裡仍由程式產生、CSV 不擁有的欄位（例如來源說明裡嵌了上游檔名時的 source），以分號分隔；空白＝全部由 CSV 擁有。
-    也可以是 low／value／high：建置程式在套用輸入表之後又改寫這一格（例：連到 PL 頁的公式、版本後段改的算式）。
+    也可以是 low／value／high（以及原本就有的 tag）：建置程式在套用輸入表之後又改寫這一格（例：連到 PL 頁的公式、版本後段改的算式）。
     這些欄位不套用輸入表；輸入表裡的值是成品內容的副本，給人讀，由 tools/textdb/check_inputs_vs_dist.py 檢查與成品一致
     （2026-12-14，Gemini S01-818-01、A02-tsmc-01、A02-mediatek-01）。要讓輸入表真正擁有這一格，要先刪掉建置程式裡的改寫，
     再把該欄位從 program_fields 拿掉。

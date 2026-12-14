@@ -68,12 +68,12 @@ kd,=int_9m/0.75/((debt_op+debt_v)/2),%,Derived,,,1.662 × 4 ÷ 3 ÷ ((96.13＋14
 g_cap,0.03,%,Assumed,0.02,0.04,"DCF 標準規格：3%（敏感度 2–4%），且不超過 rf → g＝MIN(g_cap, rf)",,永續成長率上限,,
 ronic_sp,0.0,pt,Assumed,,0.05,預設 RONIC＝折現率（新投資價值中性）；高案 +5pt,,RONIC − 折現率（實體 AI 分部）,,
 wacc_adj,0.0,pt,Assumed,-0.01,0.02,檢驗結論對折現率的依賴（只影響實體 AI 分部 DCF）,,WACC 調整（基準 0；Sens 用 −1pt／+2pt）,,
-pe_q1,"=QUARTILE($E$151:$E$155,1)",x,Derived,,,5 家；少於約 8 家不做迴歸,,同業前瞻 P/E 第一四分位數,,value
-pe_med,=MEDIAN($E$151:$E$155),x,Derived,,,5 家,,同業前瞻 P/E 中位數,,value
-pe_q3,"=QUARTILE($E$151:$E$155,3)",x,Derived,,,5 家,,同業前瞻 P/E 第三四分位數,,value
-evn_q1,"=QUARTILE($E$160:$E$164,1)",x,Derived,,,5 家；少於約 8 家不做迴歸,,同業企業價值 ÷ 稅後營業利益 第一四分位數,,value
-evn_med,=MEDIAN($E$160:$E$164),x,Derived,,,5 家,,同業企業價值 ÷ 稅後營業利益 中位數,,value
-evn_q3,"=QUARTILE($E$160:$E$164,3)",x,Derived,,,5 家,,同業企業價值 ÷ 稅後營業利益 第三四分位數,,value
+pe_q1,"=QUARTILE({pe_rng},1)",x,Derived,,,5 家；少於約 8 家不做迴歸,,同業前瞻 P/E 第一四分位數,,
+pe_med,=MEDIAN({pe_rng}),x,Derived,,,5 家,,同業前瞻 P/E 中位數,,
+pe_q3,"=QUARTILE({pe_rng},3)",x,Derived,,,5 家,,同業前瞻 P/E 第三四分位數,,
+evn_q1,"=QUARTILE({evn_rng},1)",x,Derived,,,5 家；少於約 8 家不做迴歸,,同業企業價值 ÷ 稅後營業利益 第一四分位數,,
+evn_med,=MEDIAN({evn_rng}),x,Derived,,,5 家,,同業企業價值 ÷ 稅後營業利益 中位數,,
+evn_q3,"=QUARTILE({evn_rng},3)",x,Derived,,,5 家,,同業企業價值 ÷ 稅後營業利益 第三四分位數,,
 evm_adj,0.0,x,Assumed,-2.0,2.0,基準 0；±2 倍,,倍數調整（三情境同動；反解與敏感度用）,,
 t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺立訊對同業的同期歷史倍數比值）,,相對倍數調整係數,第四批補充與第五批補充第 4 節統一口徑,

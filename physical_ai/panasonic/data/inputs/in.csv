@@ -58,10 +58,10 @@ dps_tgt,40.0,¥,Verified,,,公司 FY2026（本模型 FY2025）決算短信英文
 t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
 hold_disc,0.1,%,Assumed,0.0,0.2,大型綜合企業常見折價 0–20%；基準 10%（第五批補充第 2 節：控股折價屬 Assumed，給區間）,,控股折價（套用於分部價值合計）,Panasonic 為控股公司架構（2022 起），事業公司全資持有,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Panasonic 各分部對同業的同期歷史倍數；第五批補充第 4 節統一口徑）,,相對倍數調整係數（套用於同業倍數）,第 10 節第 18 條：列為承重輸入,
-evx_q1_ind,"=QUARTILE(In!$E$175:$E$177,1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）,,FA 同業 EV/NOPAT 第一四分位（Industry 情境 C 用）,,value
-evx_q3_ind,"=QUARTILE(In!$E$175:$E$177,3)",x,Derived,,,同上,,FA 同業 EV/NOPAT 第三四分位（Industry 情境 A 用）,,value
-evx_q1_bat,"=QUARTILE(In!$E$178:$E$180,1)",x,Derived,,,同上,,電池同業 EV/NOPAT 第一四分位（情境 C 用）,,value
-evx_q3_bat,"=QUARTILE(In!$E$178:$E$180,3)",x,Derived,,,同上,,電池同業 EV/NOPAT 第三四分位（情境 A 用）,,value
+evx_q1_ind,"=QUARTILE({PEER_IND},1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）,,FA 同業 EV/NOPAT 第一四分位（Industry 情境 C 用）,,
+evx_q3_ind,"=QUARTILE({PEER_IND},3)",x,Derived,,,同上,,FA 同業 EV/NOPAT 第三四分位（Industry 情境 A 用）,,
+evx_q1_bat,"=QUARTILE({PEER_BAT},1)",x,Derived,,,同上,,電池同業 EV/NOPAT 第一四分位（情境 C 用）,,
+evx_q3_bat,"=QUARTILE({PEER_BAT},3)",x,Derived,,,同上,,電池同業 EV/NOPAT 第三四分位（情境 A 用）,,
 prem_sl,0.02,pt,Assumed,0.0,0.03,FY2025 營業虧損 −37.3、FY2026 預測利益率 5.6%，盈餘波動高於集團；無加碼時零成長倍數＝1 ÷ WACC 約 14 倍，高於核對者判斷,,Smart Life 永續法折現率加碼（相對集團 WACC）,對照：三菱電機 EV/NOPAT 約 16 倍、美的 P/E 15.5 倍，但兩者利益率與成長高於 Smart Life,
 prem_hvac,0.01,pt,Assumed,0.0,0.02,FY2024–25 利益率 1.8%，FY2026 預測 4.0%,,HVAC & CC 永續法折現率加碼（相對集團 WACC）,,
 pe_self,=px/(guid_ni/sh_v*1000),x,Derived,,,"資料商 2026-10-15 頁面前瞻 P/E 19.17（價 3,963；stockanalysis.com Panasonic Holdings statistics（資料商；頁面報價日 2026-10-15，價 3,963；5 年 β 0.87；16 位分析師平均目標價 4,973.69）https://stockanalysis.com/quote/tyo/6752/statistics/）",,Panasonic 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）,只作對照，不進模型,source

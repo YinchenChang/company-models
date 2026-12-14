@@ -49,7 +49,7 @@ dps_tgt,=divd_fy26,¥,Assumed,,,公司 Form 6-K：FY2026 第 2 季決算（2026-
 t_tgt,"=(tp_date-DATE(2026,9,30))/365",年,Derived,,,2026-09-30 → 2027-11-20,,評價日到目標時點（年）,,
 hold_disc,0.1,%,Assumed,0.0,0.2,大型綜合企業常見折價 0–20%；基準 10%（第五批補充第 2 節：控股折價屬 Assumed，給區間）,,控股折價（套用於分部價值合計）,Sony 為事業子公司由集團直接經營，非純控股；區間取寬,
 rel_k,1.0,x,Assumed,,,1.00（未調整：缺 Sony I&SS 對同業的同期歷史倍數；第五批補充第 4 節統一口徑）,,相對倍數調整係數（套用於 I&SS 同業倍數）,第 10 節第 18 條：列為承重輸入,
-evn_q1,"=QUARTILE(In!$E$197:$E$200,1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）；4 家第一四分位,,同業 EV/NOPAT 第一四分位（情境 C 用）,,value
-evn_q3,"=QUARTILE(In!$E$197:$E$200,3)",x,Derived,,,4 家第三四分位,,同業 EV/NOPAT 第三四分位（情境 A 用）,,value
+evn_q1,"=QUARTILE({PEER_RNG},1)",x,Derived,,,三情境用倍數區間的低、中、高（第五批補充第 2 節）；4 家第一四分位,,同業 EV/NOPAT 第一四分位（情境 C 用）,,
+evn_q3,"=QUARTILE({PEER_RNG},3)",x,Derived,,,4 家第三四分位,,同業 EV/NOPAT 第三四分位（情境 A 用）,,
 pe_self,=px/(guid_ni/sh_v*1000),x,Derived,,,"資料商 2026-10-20 頁面前瞻 P/E 18.55（價 3,937，賣方 NTM；stockanalysis.com Sony Group statistics（資料商；頁面報價日 2026-10-20，價 3,937）https://stockanalysis.com/quote/tyo/6758/statistics/）",,Sony 現行前瞻 P/E（現價 ÷ FY2026 公司預測淨利 ÷ 評價日股數）,只作對照，不進模型,source
 cons_tp,4845.22,¥,Interested-party,,,"stockanalysis.com Sony Group statistics（資料商；頁面報價日 2026-10-20，價 3,937）https://stockanalysis.com/quote/tyo/6758/statistics/：4,845.22、共識 Strong Buy（23 位分析師）",,賣方平均目標價（23 位；資料商 2026-10-20 頁面）,只作對照，不進模型；第 2 季決算前，只作歷史對照,source

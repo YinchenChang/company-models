@@ -16,7 +16,8 @@
   - 輸入表寫的是範本（«…»、{…}、@@…@@、§…§、@名稱@、#名稱#），由建置程式換成實際位址：結構相同即可。
   - 只有數字寫法不同（0.670 對 0.67）、位址的 $、名稱前的底線（LibreOffice 對像位址的名稱自動加 _，已知問題 G-T07）。
   - 成品沒有 In 頁、或輸入表的鍵有一半以上不在 In 頁 A 欄（版面不同的模型，例：實體 AI 五條線、MiniMax）：略過並列出。
-    markets/chip_bridge 一列有兩代（own_wide），只查第一代的低／基準／高，不查標記。
+    markets/chip_bridge 一列有兩代（own_wide），只查第一代的低／基準／高，不查標記（G 欄是第二代的值）。
+  - 成品：dist/ 頂層的 xlsx 應只有一個（同 ai-semis-build）；有多個時取檔名排序最後一個並提醒。
 
 用法：
   python3 tools/textdb/check_inputs_vs_dist.py            查全部；有差異結束碼 1
@@ -60,6 +61,7 @@ def shape(f):
     """結構：位址與範本都換成 REF。"""
     s = re.sub(PH, "REF", str(f).replace(" ", ""))
     s = re.sub(REF, "REF", s)
+    s = re.sub(r"REF(:REF)+", "REF", s)      # 範圍 A1:B2 與單一位址、範本名稱視為同一結構（{pe_rng} 對 Val!C5:C9）
     s = re.sub(r"REF(REF)+", "REF", s)
     s = re.sub(r"(?<![\w.])_([A-Za-z]\w*)", r"\1", s)
     return _nums(s).lower()
@@ -120,6 +122,8 @@ def check(d, p, fix=False):
     xs = sorted(x for x in glob.glob(os.path.join(ROOT, d, "dist", "*.xlsx")))
     if not xs:
         return "沒有成品，略過", [], 0
+    if len(xs) > 1:
+        print(f"提醒 {d}：dist/ 有 {len(xs)} 個 xlsx，取 {os.path.basename(xs[-1])}")
     wb = openpyxl.load_workbook(xs[-1])
     if "In" not in wb.sheetnames:
         return "成品沒有 In 頁，略過", [], 0
