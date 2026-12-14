@@ -223,7 +223,7 @@ def build(ctx):
     K.add("pq_r_adj", "（TK P × Q ÷ 帳未閉合倍數）÷ 本模型每付費推論 VR 等值 GW 營收總額（2026）", "倍", only26("=«pq_base»/«pq_led»/«pq_rev_paid»"),
           "契約 v18.0 的讀法：實際營收約為 P × Q 列 ÷ 帳未閉合倍數；此列為 1 表示模型與該讀法一致")
     K.add("pq_q_model", "本模型：每付費推論 VR 等值 GW 的付費 token（M tok／年）", "M tok/GW/年", lambda i, c: "=«C:tok_paid»/(«C:eff_paid»*«C:cap»*«C:vrf»)", "Q 的模型端對應（η 校準後的有效 GW）")
-    K.add("pq_q_tk", "TK：VR200 每 GW 付費 token 實際產出 Q（M tok／年；L1_TokGW_PaidPQ_VR200）", "M tok/GW/年", only26("=TK_L1_TokGW_PaidPQ_VR200"), "實際利用率 0.45（低 0.30、高 0.65）")
+    K.add("pq_q_tk", "TK：VR200 每 GW 付費 token 實際產出 Q（M tok／年；L1_TokGW_PaidPQ_VR200）", "M tok/GW/年", only26("=TK_L1_TokGW_PaidPQ_VR200"), "實際利用率見 TK_IF_UtilActual（v0.2.6：0.41；低高見 TK_Link；v0.2.5 以前 0.45）")
     K.add("pq_q_ratio", "本模型 Q ÷ TK Q（2026）", "倍", only26("=«pq_q_model»/«pq_q_tk»"), "對照 TK 的帳未閉合倍數 L1_TokLedger_2026Q2")
 
     K.section("二十二、v0.1.3 U2 新法（chat 端更正工作單公式）：Nscale、Lambda 年付款＝『最高 86』按 MW 比例分攤 ÷ Σ 爬坡權重 × 當年權重（v0.1.1／v0.1.2 的付款路徑不變）；u2_method＝1 時供給 GW 改取揭露容量；列放在本節，使既有列編號不變")
@@ -582,7 +582,7 @@ def checks(ctx):
         # ── v0.1.2：Tokenomics v18.0 對照（只對照）
         ("c2_tkpq", "v0.1.2：TK L1_RevGW_PQ_VR200（VR200 每 GW 營收 P × Q，2026 第一年；$B/GW/年）", "=COST_TKPQ", None, "info", "只對照，不回饋計算"),
         ("c2_tkpq_r", "v0.1.2：TK P × Q ÷ 本模型 2026 每付費推論 VR 等值 GW 營收總額", "=COST_TKPQRatio", None, "info", "1＝一致；Cost 第二十一節"),
-        ("c2_tkled", "v0.1.2：TK token 帳未閉合倍數（L1_TokLedger_2026Q2）", "=COST_TKTokLedger", None, "info", "數值讀 TK_Link（本列 E 欄），說明不寫死倍數；v21.2 起 TK 計價倍數 AL_SpendBasis 為 1.8，token 帳約 3.0（v19.1 為約 6.4）"),
+        ("c2_tkled", "v0.1.2：TK token 帳未閉合倍數（L1_TokLedger_2026Q2）", "=COST_TKTokLedger", None, "info", "數值讀 TK_Link（本列 E 欄），說明不寫死倍數；v21.2 起 TK 計價倍數 AL_SpendBasis 為 1.8，token 帳 v0.2.5 約 3.0、v0.2.6（文字資料庫）約 3.2（v19.1 為約 6.4）"),
         # ── v0.1.3 A 段
         ("d1_u2_ck", "v0.1.3 U2 新法：合約實付與『最高 86』年付款列的差（各年最大；$B）", f"=MAX(MAX(Cost!$D${K.rows['ck_u2']}:$I${K.rows['ck_u2']}),-MIN(Cost!$D${K.rows['ck_u2']}:$I${K.rows['ck_u2']}))", 0, "tol", "Cost 第二十二節"),
         ("d1_u2_pgw_n", "v0.1.3 U2：Nscale 隱含每 GW 年付款（$B/GW/年；對照通用合約價）", "=COST_U2PayPerGW_Nscale", None, "info", "chat 端預期約 15–18"),

@@ -197,6 +197,10 @@ ws["A1"] = "Salesforce 個股模型 v0.4 輸入頁（藍字＝輸入；黑字＝
 ws["A2"] = "基準欄 E 進主模型；D／F（敏感度低／高）只用於 Sens 頁一次動一個參數，不進目標價。情境專屬列（鍵尾 A／B／C）由「情境驅動對照」節並列。本版未做事前驗證。"
 for j, h in enumerate(["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "來源誘因"], 1):
     c = ws.cell(3, j, h); c.font = BOLD; c.fill = HDR
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）。
+# 第 9 個元素是來源誘因，不是第二來源；G15_STEPS 不是全套時（版本沿革逐項拆解）輸入列與現行版不同，不套輸入表。
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+INP = _tdb.own(INP, __file__, has_src2=False, variant=(STEPS != {"rev", "cost", "bs", "sh", "oth", "acq"}))
 IR = {}  # key -> row
 r = 4
 for key, label, unit, lo, base, hi, tag, src, inc in INP:

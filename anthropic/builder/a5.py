@@ -188,7 +188,7 @@ def build(ctx):
         lohi("Compute", ["A_lo_gap", "A_hi_gap", "C_lo_gap", "C_hi_gap"], "2030；合約價 8／20 與產出比低／高的最小／最大"))
     add("p_cov", "覆蓋率（營收淨額 ÷ 全成本）", "倍", lambda i, c: "=«K:p_cov»", "Derived")
     # ═════════════════════ 八、與 Tokenomics 對照 ═════════════════════
-    B.section("八、與 Tokenomics 對照（2026；TK 的 P × Q、Q 與 token 帳診斷；只對照，不回饋）。TK token 帳未閉合（倍數見下方 TK_L1_TokLedger_2026Q2；v21.2 起 TK 計價倍數 1.8，約 3.0）是 Tokenomics 端待辦，差額大不代表本模型錯")
+    B.section("八、與 Tokenomics 對照（2026；TK 的 P × Q、Q 與 token 帳診斷；只對照，不回饋）。TK token 帳未閉合（倍數見下方 TK_L1_TokLedger_2026Q2；v21.2 起 TK 計價倍數 1.8；v0.2.6 現行約 3.2）是 Tokenomics 端待辦，差額大不代表本模型錯")
     add("tk_pq", "TK：VR200 每 GW 營收 P × Q（L1_RevGW_PQ_VR200；2026 Q2 年化 m）", "$B/GW/年", only26("=«K:pq_base@E»"),
         "Analogy（TK；OpenAI 口徑推導的機隊產出）", "", ("=Cost!$E$" + str(kr["pq_lo"]), "=Cost!$E$" + str(kr["pq_hi"]), "2026；TK 實際利用率 0.30／0.65"))
     add("md_pq", "本模型：營收總額 ÷ 付費推論 VR 等值 GW（與 TK P × Q 最接近的口徑）", "$B/GW/年", only26("=«K:pq_rev_paid@E»"), "Derived")
@@ -271,16 +271,24 @@ def build(ctx):
         note="TK 方向（L1_GapUtil＝IF_Util ÷（實際 × 生產折減））約為本因子倒數再除以生產折減；本列（第二節）不計生產折減，計入者見第七節 f_U×生產折減（v0.1.4）", name="ETA_fU")
 
     sec("四、工作負載（層級）組合因子 f_W ＝ TK 參考層級組合下 2025 機隊每 GW 付費產能 ÷ 本模型付費層級組合下的同一機隊每 GW 付費產能（兩者同一基準利用率、同一機隊組成）")
+    # B4_MixPaid 現為 4 格（Cap_In 第 30 列表頭順序＝Luna／Sol／Astra／Terra；Tokenomics v22.0 B3 起；TK_Link 列 J:M）。第 4 層 Terra 需要 IF_TokGW_Terra（每 GW 總產出）：
+    # 名稱快照收錄後（snap 列狀態 OK）f_W 依 4 層加權；尚未收錄時 Terra 占比只列示、不進加權（f_W 沿用 3 層，註記於列）
+    terra_ok = any(r["name"] == "IF_TokGW_Terra" for r in ctx.snap["rows"])
     for key, lab, ix in (("mx_low", "TK 參考付費層級組合（B4_MixPaid）：低層（Luna）", 1), ("mx_mid", "TK 參考付費層級組合（B4_MixPaid）：中層（Sol）", 2),
+                         ("mx_terra", "TK 參考付費層級組合（B4_MixPaid）：Terra（本模型無此層；v22.0 起 TK 四層）", 4),
                          ("mx_top", "TK 參考付費層級組合（B4_MixPaid）：頂層（Astra）", 3)):
-        row(key, lab, "比例", f"=INDEX(TK_B4_MixPaid,1,{ix})", tag="Analogy（TK；OpenAI 口徑的付費層級組合）", note="Cap_In C31:E31（Luna／Sol／Astra）")
+        row(key, lab, "比例", f"=INDEX(TK_B4_MixPaid,1,{ix})", tag="Analogy（TK；OpenAI 口徑的付費層級組合）",
+            note="Cap_In C31:F31（Luna／Sol／Astra／Terra）" + ("" if key != "mx_terra" or terra_ok else "；快照尚無 IF_TokGW_Terra → 本列不進 f_W 加權（Tokenomics 缺口）"))
     gens = (("hopper", "Hopper"), ("gb200", "GB200"), ("gb300", "GB300"), ("vr200", "VR200"))
     for gk, gz in gens:
         t_ = {t: cD(f"tok_{gk}_{t}") for t in ("top", "mid", "low")}
         mm = f"({cD('m_paid_top')}/{t_['top']}+{cD('m_paid_mid')}/{t_['mid']}+{cD('m_paid_low')}/{t_['low']})"
-        rr = f"({d('mx_top')}/{t_['top']}+{d('mx_mid')}/{t_['mid']}+{d('mx_low')}/{t_['low']})"
+        rr = f"({d('mx_top')}/{t_['top']}+{d('mx_mid')}/{t_['mid']}+{d('mx_low')}/{t_['low']}"
+        if terra_ok:
+            rr += f"+{d('mx_terra')}/SUMIFS(TK_IF_TokGW_Terra,TK_HdrGen,{cD('lab_' + gk)},TK_HdrCost,{cD('lab_cost')})"
+        rr += ")"
         row(f"r_{gk}", f"層級組合換算比（{gz}）＝（本模型組合的 Σ占比÷每 GW 總產出）÷（TK 參考組合的同式）", "倍", f"={mm}/{rr}", tag="Derived",
-            note="每 GW 產能 ∝ 1 ÷ Σ（層級占比 ÷ 該層每 GW 總產出）；比值＝TK 參考組合的產能 ÷ 本模型組合的產能")
+            note="每 GW 產能 ∝ 1 ÷ Σ（層級占比 ÷ 該層每 GW 總產出）；比值＝TK 參考組合的產能 ÷ 本模型組合的產能" + ("；TK 組合含 Terra 項" if terra_ok else "；TK 組合暫為 3 層（Terra 未計入）"))
     fam_gen = (("hopper", "hopper"), ("gb200", "gb200"), ("gb300", "gb300"), ("vr200", "vr200"), ("tpu6", "hopper"), ("tpu7", "vr200"), ("trn2", "hopper"), ("trn3", "vr200"), ("mi455", "vr200"))
     num = "+".join(f"{cD('s_' + f)}*{cD('cap_paid_' + f)}*{d('r_' + g)}" for f, g in fam_gen)
     row("capmod", "本模型付費層級組合下 2025 機隊每 GW 付費產能（組合後）", "M tok/GW/年", f"={cD('cap_paid')}", tag="Derived（Assumed 層級組合；Analogy 產能）", note="Compute C115")

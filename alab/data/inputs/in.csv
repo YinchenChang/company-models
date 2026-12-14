@@ -1,0 +1,79 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+x_25,0.0,US$B,Assumed,0.0,0.02,https://www.tikr.com/blog/astera-labs-what-a-224-bull-case-looks-like：Scorpio X 在 FY2025「not meaningful」（Interested-party）,,FY2025 Scorpio X 營收,https://www.fool.com/earnings/call-transcripts/2026/05/05/astera-labs-alab-q1-2026-earnings-transcript/：Scorpio X 初期量產於 1Q26 開始出貨（公司）,source;source2
+x_26,0.38,US$B,Assumed,0.28,0.5,公司不揭露產品線營收：未找到；推估：Scorpio 1Q26 約占 20%（分析師於法說引述，公司未證實）、3Q26 成為最大產品線且 X 超過 P,,FY2026 Scorpio X 營收（未揭露）,https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：Scorpio 於 3Q26 成為最大產品線（提前一季）、X 系列 3Q26 超過 P 系列；逾 10 家客戶接洽 Scorpio X（公司）,source2
+rel_x_27,1.0,x,Assumed,0.7,1.4,https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：第二家以後的客戶 2026 年底起出貨、2027 年初更多客戶量產（公司）,,Scorpio X 有效份額 FY2027 ÷ FY2026（相對值）,競爭：Broadcom Tomahawk Ultra、NVLink Fusion、其他 UALink 交換晶片（10-K 列名競爭者含 Broadcom、Marvell）,source
+rel_x_28,1.1,x,Assumed,0.6,1.7,"https://www.fool.com/earnings/call-transcripts/2026/05/05/astera-labs-alab-q1-2026-earnings-transcript/：現有設計案每顆加速器內容逾 1,000 美元（公司）",,Scorpio X 有效份額 FY2028 ÷ FY2026,整合 CPO 的 Scorpio X 規劃 2028 年後（公司，Futurum 轉述）,source
+rel_x_29,1.15,x,Assumed,0.5,2.0,同上,,Scorpio X 有效份額 FY2029 ÷ FY2026,—,
+c_pcie,250,US$/顆,Assumed,150,400,第一手每顆內容：未找到,,每顆加速器 PCIe／CXL／AEC 可服務內容（只作份額顯示；不影響損益）,損益＝FY2026 營收 × 顆數成長 × 相對值，與本列無關（校準時抵銷）,
+rel_p_27,0.8,x,Assumed,0.65,1.0,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm：競爭者 Broadcom、Credo、Marvell、Microchip、Montage、Parade、Rambus（公司）,,PCIe 等有效份額 × 每顆內容 FY2027 ÷ FY2026（相對值）,PCIe 6／7 單價上升 vs 重定時器份額競爭、平台整合（每顆加速器重定時器數減少）；Aries FY2025 年增約 70%（TIKR，Interested-party）,source
+rel_p_28,0.75,x,Assumed,0.55,1.0,同上；Taurus 3.2T 可服務市場 2030 年逾 40 億美元（公司，MarketBeat 轉述）,,PCIe 等有效份額 × 每顆內容 FY2028 ÷ FY2026,Leo CXL 2027 年起兩家美國超大規模業者量產（公司）,
+rel_p_29,0.7,x,Assumed,0.45,1.0,同上,,PCIe 等有效份額 × 每顆內容 FY2029 ÷ FY2026,—,
+cust_top,0.7,%,Verified,,,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm：單一終端客戶「逾 70%」、前三大約 86%（FY2025，公司未具名）,,最大終端客戶占營收（FY2025；Sens「最大客戶部分轉單」用）,客戶名稱：未找到（公司未具名）,source
+cl_loss,0.3,%,Assumed,,,無,,最大客戶部分轉單：其 PCIe 等內容轉給其他供應商或自製的比例（Sens 用）,—,
+q1_rev,0.308361,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：308,361 千美元（2Q26 新聞稿比較欄）",,1Q26 營收（截至 2026-03-31）,https://www.fool.com/earnings/call-transcripts/2026/05/05/astera-labs-alab-q1-2026-earnings-transcript/：1Q26 法說,source;source2
+q1_gp,0.23564,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：235,640 千美元（毛利率 76.4%）",,1Q26 non-GAAP 毛利,https://www.fool.com/earnings/call-transcripts/2026/05/05/astera-labs-alab-q1-2026-earnings-transcript/：76.4%,source;source2
+q1_opx,=0.235640-0.111729,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：non-GAAP 營業利益 111,729 千美元",,1Q26 non-GAAP 營業費用（＝毛利 − 營業利益）,—,source
+q1_ninc,0.011581,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：11,581 千美元",,1Q26 利息與其他收益（non-GAAP）,—,source
+q1_ni,0.110069,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：110,069 千美元",,1Q26 non-GAAP 淨利,—,source
+q1_sh,0.181157,十億股,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：181,157 千股",,1Q26 稀釋股數,—,source
+q2_rev,0.3924,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：392,400 千美元（年增 104%、季增 27%）",,2Q26 營收（截至 2026-06-30）,https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：3.924 億美元,source;source2
+q2_gp,0.289259,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：289,259 千美元（毛利率 73.7%；含 Amazon 認股權證約 200bp 非現金營收減項）",,2Q26 non-GAAP 毛利,https://futurumgroup.com/insights/astera-labs-q2-fy-2026-earnings-pull-scorpio-switch-leadership-forward/：73.7%,source;source2
+q2_opx,=0.289259-0.153472,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：non-GAAP 營業利益 153,472 千美元（營業利益率 39.1%）",,2Q26 non-GAAP 營業費用（＝毛利 − 營業利益）,https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：營業費用 1.358 億美元,source;source2
+q2_ninc,=0.013577-0.0015,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：GAAP 13,577 千美元；non-GAAP 調整 −1,500",,2Q26 利息與其他收益（non-GAAP；扣除 150 萬美元公允價值調整）,"https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：利息與其他收益 1,210 萬美元",source;source2
+q2_ni,0.145816,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：145,816 千美元",,2Q26 non-GAAP 淨利,https://futurumgroup.com/insights/astera-labs-q2-fy-2026-earnings-pull-scorpio-switch-leadership-forward/：1.458 億美元,source;source2
+q2_sh,0.18334,十億股,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：183,340 千股",,2Q26 稀釋股數,—,source
+q2_eps,0.8,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：0.80（GAAP 0.83，含所得稅利益）,,2Q26 non-GAAP 稀釋 EPS,https://futurumgroup.com/insights/astera-labs-q2-fy-2026-earnings-pull-scorpio-switch-leadership-forward/：0.80,source;source2
+q3_rev,0.584899,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：584,899 千美元（季增 49%、年增 154%）",,3Q26 營收（實績；截至 2026-09-30）,v0.1.3 為指引中點 0.550（5.40–5.60；Interested-party）；實績高於指引上緣,source
+q3_gp,0.423642,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：423,642 千美元（毛利率 72.4%）",,3Q26 non-GAAP 毛利（實績）,v0.1.3 本列為毛利率指引約 72%（q3_gm）,source
+q3_opx,=0.423642-0.261646,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：non-GAAP 營業利益 261,646 千美元（營業利益率 44.7%）",,3Q26 non-GAAP 營業費用（實績；＝毛利 − 營業利益）,v0.1.3 為指引中點 0.158（1.56–1.60）,source
+q3_eps,1.32,US$,Verified,,,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：1.32（GAAP 0.99）；non-GAAP 淨利 243,400 千美元、利息與其他收益 12,971 千美元（Q 頁 F 欄）",,3Q26 non-GAAP 稀釋 EPS（實績）,v0.1.3 為指引中點 1.185（1.16–1.21）,source
+q3_sh,0.184077,十億股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：184,077 千股",,3Q26 稀釋股數（實績）,v0.1.3 為指引約 1.85 億股,source
+tx_26,0.12,%,Interested-party,0.11,0.13,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：4Q26 non-GAAP 稅率約 12%,,4Q26 non-GAAP 稅率指引,3Q26 實績約 11%（公司）；v0.2 起 3Q26 稅額改為實績推導，本列只用於 4Q26,source
+q_oth,0.0125,US$B,Assumed,0.011,0.014,公司未給指引；2Q26 0.0121、3Q26 0.0130（公司）,,4Q26 利息與其他收益,以本列與指引推得 4Q26 EPS 1.64，等於指引中點（1.62–1.66）,
+q4_rev,0.74,US$B,Interested-party,0.73,0.75,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：7.30–7.50 億美元（中點季增約 27%）,,4Q26 營收指引（中點）,v0.1.3 本列為季增 15% 假設（g_q4，Assumed）；共識 4Q26 營收 6.557 億美元（Yahoo，18 家，3Q 財報前）,source
+gm_q4,0.72,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：約 72%,,4Q26 non-GAAP 毛利率指引,v0.1.3 為 Assumed 71.5%；3Q26 實績 72.4%,source
+q4_opx,0.197,US$B,Interested-party,0.194,0.2,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：1.94–2.00 億美元,,4Q26 non-GAAP 營業費用指引（中點）,v0.1.3 為 Assumed 1.68 億美元；3Q26 實績 1.62 億美元,source
+q4_sh,0.187,十億股,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000044/q326exhibit991.htm：約 1.87 億股（non-GAAP EPS 指引 1.62–1.66）,,4Q26 稀釋股數指引,v0.1.3 為 Assumed 1.865 億股,source
+a25_ni_h1,0.13765,US$B,Verified,,,"https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：1H25 137,650 千美元",,1H25 non-GAAP 淨利（近 12 月 ROE 用）,—,source
+phi,=Q!B28,x,Derived,0.4,0.9,FY2026 錨點營業費用年增 ÷ 營收年增（Q 頁）,,營業費用成長對營收成長的彈性,FY2025：69.6% ÷ 115.1% ＝ 0.60（推導）,
+opx_adj,0.0,pt,Assumed,-0.01,0.02,無,,營業費用額外占營收比（Sens 用；基準 0）,Sens 用 +2 個百分點,
+gm_27,0.7,%,Assumed,0.66,0.72,https://www.marketbeat.com/instant-alerts/astera-labs-q2-earnings-call-highlights-2026-08-04/：長期毛利率目標 70%（公司）,,non-GAAP 毛利率 FY2027,FY2024 76.6%、FY2025 75.8%、3Q26 指引 72%（交換晶片硬體占比上升）,source
+gm_28,0.695,%,Assumed,0.65,0.72,同上,,non-GAAP 毛利率 FY2028,—,
+gm_29,0.69,%,Assumed,0.64,0.72,同上；競爭者增加時價格下壓,,non-GAAP 毛利率 FY2029,—,
+oth_f,0.05,US$B,Assumed,0.03,0.07,現金與有價證券 12.5 億美元（2026-06-30）× 約 4%,,利息與其他收益（每年，FY2027 起）,—,
+tx_27,0.12,%,Assumed,0.1,0.15,https://www.sec.gov/Archives/edgar/data/0001736297/000173629726000033/q226exhibit991.htm：non-GAAP 稅率約 12%（公司）,,non-GAAP 有效稅率 FY2027,FY2025 推導 12.7%,source
+tx_28,0.12,%,Assumed,0.1,0.15,同上,,non-GAAP 有效稅率 FY2028,—,
+tx_29,0.12,%,Assumed,0.1,0.15,同上,,non-GAAP 有效稅率 FY2029,—,
+sh_g,0.015,%,Assumed,0.005,0.03,FY2025→1H26 稀釋股數 179.6→183.3 百萬股；1H26 股票薪酬 1.13 億美元,,股數年變動（FY2027 起）,買回計畫：未找到,
+mf,1.0,x,Assumed,0.8,1.2,網通模型 CY2027 非 NVIDIA scale-up 交換 +279%（AMD 改機架）、CY2028 +23%、CY2029 +15%,,非 NVIDIA scale-up 交換晶片市場係數（Sens 用；FY2027 起）,±20%（NVLink Fusion、乙太網路 scale-up 搶占 UALink／PCIe 架構）,
+g2n,0.7,x,Assumed,0.62,0.78,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000005/q425exhibit991.htm：FY2025 GAAP 1.22 ÷ non-GAAP 1.84 ＝ 0.66,,GAAP EPS ÷ non-GAAP EPS（規則值換算用）,https://uk.marketscreener.com/quote/stock/ASTERA-LABS-INC-167508773/finances/：FY2027 共識 GAAP 4.75 ÷ Yahoo non-GAAP 6.40 ＝ 0.74（Interested-party）,source;source2
+cons_q3,0.5508,US$B,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（18 家；5.457–5.570）,,共識 3Q26 營收,—,source
+cons_q4,0.65571,US$B,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（18 家；6.091–7.379）,,共識 4Q26 營收,—,source
+cons_rev26,1.91,US$B,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（21 家；1.86–1.99）,,共識 FY2026 營收,https://stockanalysis.com/stocks/alab/forecast/：1.91（21 家）,source;source2
+cons_eps26,4.03,US$,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（21 家；3.90–4.33）,,共識 FY2026 non-GAAP EPS,https://stockanalysis.com/stocks/alab/forecast/：4.03,source;source2
+cons_rev27,2.98,US$B,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（24 家；2.19–3.68）,,共識 FY2027 營收,https://uk.marketscreener.com/quote/stock/ASTERA-LABS-INC-167508773/finances/：2.976,source;source2
+cons_eps27,6.4,US$,Interested-party,,,https://finance.yahoo.com/quote/ALAB/analysis/（23 家；4.35–8.80）,,共識 FY2027 non-GAAP EPS,第二來源（non-GAAP）：未找到；MarketScreener GAAP 4.749,source
+cons_rev28,3.835,US$B,Interested-party,,,https://uk.marketscreener.com/quote/stock/ASTERA-LABS-INC-167508773/finances/（26 家）,,共識 FY2028 營收,第二來源：未找到,source
+cons_eps28,=6.36*cons_eps27/4.749,US$,Derived,,,https://uk.marketscreener.com/quote/stock/ASTERA-LABS-INC-167508773/finances/：FY2028 GAAP EPS 6.36、FY2027 4.749（Interested-party）,,共識 FY2028 non-GAAP EPS（推導＝MarketScreener GAAP 6.36 × FY2027 non-GAAP ÷ GAAP）,non-GAAP FY2028 共識：未找到（stockanalysis 需付費）,source
+tp_street,388.36,US$,Interested-party,,,https://stockanalysis.com/stocks/alab/forecast/（26 家，資料 2026-10-16；190–500；中位數 425）,,賣方平均目標價,https://www.tickflow.io/stock/ALAB/forecast：370.42（24 家；頁面數字前後不一致）,source;source2
+tam_su,20,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1736297/000173629726000005/q425exhibit991.htm：2030 年每年 200 億美元（公司）,,公司估計：商用 scale-up 交換晶片市場 2030 年,—,source
+tp_wA,0.3,%,Assumed,,,Andy 可改（工作單 2026-10-25 預設 A 0.3／B 0.5／C 0.2）,,目標價情境權重 A,三者合計應為 100%（Val 頁第 0 節列示）,
+tp_wB,0.5,%,Assumed,,,Andy 可改,,目標價情境權重 B,—,
+tp_wC,0.2,%,Assumed,,,Andy 可改,,目標價情境權重 C,—,
+px,180.35,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（ALAB；本公司、同業統一同日；markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.3.9 為 2026-11-13 收盤 221.83；v0.3.8 為 2026-11-05 收盤 179.47；原 v0.3.4：223.27（2026-11-04 收盤）；v0.3.3 為 2026-10-23 收盤 257.16（stockanalysis、Yahoo）,
+px_hi,499.48,US$,Interested-party,,,https://stockanalysis.com/stocks/alab/：52 週區間 97.89–499.48,,52 週高點,—,source
+sh_out,0.17349,十億股,Interested-party,,,https://stockanalysis.com/stocks/alab/：173.49 百萬股,,流通股數（2026-10）,"https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/alab-20251231.htm：170,214,503 股（2026-01-31，公司）",source;source2
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法情境 B 的 FY2032 營收年增（v0.3 起不再用於 DCF，DCF 永續成長率見 K2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
+fade_gB,=tp_g,%,Assumed,,,同上,,收斂法：情境 B 於 FY2032 的營收年增（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt）,—,
+fade_mA,,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）,—,
+fade_mB,,%,Assumed,,,十年平均淨利率（2016–2025，與本模型同口徑）：未找到（2024-03 上市，2023 年以前虧損），依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2,,收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）,Andy 可改,
+fade_mC,,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,
+cons_tp,=tp_street,US$,Interested-party,,,賣方平均目標價（In 頁 tp_street：stockanalysis 26 家 388.36，資料 2026-10-16）,,市場共識目標價（賣方平均）,Tickflow 24 家 370.42,
+cons_feps,=2/12*cons_eps27+10/12*cons_eps28,US$,Derived,,,Yahoo FY2027 6.40；FY2028 為推導值（In 頁 cons_eps28）,,共識 12 個月後前瞻 EPS（＝2/12 × FY2027＋10/12 × FY2028 共識）,共識只放 Recon 與本列，不作校準,
+beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
+beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
+beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數,
+gaap_k,=0.17342/(a25_gp_in-a25_opx_in),x,Derived,,,stockanalysis（S&P Global）Astera Labs 年度損益表 FY2023–FY2025（GAAP，US$ 百萬）（2026-11-05 讀取）：FY2025 GAAP 營業利益 173.42 ÷ 公司 non-GAAP 營業利益（In 頁 a25_gp_in − a25_opx_in）,,GAAP 營業利益 ÷ non-GAAP 營業利益（FY2025；EBIT 換成 GAAP 口徑，股權報酬視為費用）,差額主要為股權報酬（FY2025 160.03）；各年沿用 FY2025 比例,source

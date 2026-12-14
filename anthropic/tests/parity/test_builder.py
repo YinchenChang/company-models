@@ -434,6 +434,8 @@ def _tk_ov(eng, old):
             ov.update({f"{n}[{k + 1}]": c.value for k, c in enumerate(x for row in cells for x in row)})
         else:
             ov[n] = cells.value
+    if "TK_B4_MixPaid[3]" in ov:
+        ov["TK_B4_MixPaid[4]"] = 0          # v0.2.6：B4_MixPaid 現為 4 格（Luna／Sol／Astra／Terra），舊版只有 3 層 → 第 4 格（Terra）＝0
     return ov
 
 
@@ -733,8 +735,10 @@ def test_tk_snapshot_baseline_equals_v22_6_xlsx():
 
     b = read_snapshot(snap_dir, source="snapshot-baseline")
     x = read_snapshot(tk, source="xlsx")
-    assert len(b["rows"]) == len(x["rows"]) == 108 and len(b["pending"]) == len(x["pending"]) == 0
+    # v0.2.6 r2：Tokenomics f2907cf 起名稱快照收錄 IF_TokGW_Terra（基線＝v22.6 活頁簿 Interface!C388:Q388）→ 109 名逐字相同
+    assert len(b["rows"]) == len(x["rows"]) == 109 and len(b["pending"]) == len(x["pending"]) == 0
     same(b["rows"], x["rows"], "name")
+    assert b["version"].endswith("（v22.6 基線）") and b["version"].startswith("textdb@")
     assert b["hdr_gen"] == x["hdr_gen"] and b["hdr_cost"] == x["hdr_cost"]
     nb, nx = read_nonnv(snap_dir, source="snapshot-baseline"), read_nonnv(tk, source="xlsx")
     assert len(nb) == len(nx) == 21

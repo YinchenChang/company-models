@@ -78,7 +78,7 @@ def build(ctx):
     sec("B. 讀取層級（同源，不判定）：本模型實際讀的層級、版本與名稱；自層級讀入的值只列在此節，不進 C0")
     header(ws, r[0], ["項目", "單位", "本模型讀入值", "層級現值（快照）", "差", "", "", "", "", "", "", "說明"])
     r[0] += 1
-    row("tkv", "Tokenomics 版本（TK_Link 快照）", ["=TK_Version"], "", "本模型讀 Tokenomics 文字資料庫名稱快照（TK_Link；108 個具名範圍＋21 格讀表；v0.2.6 起，版本見本列左側 TK_Version）。"
+    row("tkv", "Tokenomics 版本（TK_Link 快照）", ["=TK_Version"], "", "本模型讀 Tokenomics 文字資料庫名稱快照（TK_Link；109 個具名範圍＋21 格讀表；v0.2.6 起，版本見本列左側 TK_Version）。"
         "TK 值只作算力物理與對照，不回饋 TK", fmt="@", cols="C")
     row("tkc", "TK_Link 已取值名稱數", ['=COUNTIF(TK_Link!$F$10:$F$200,"OK")'], "個", "計算頁引用 TK_ 具名範圍（每 GW 產出、持有成本、單價、NonNV 產出比、PUE 等）；本頁 C 節另讀 L1_RevGW_PQ_VR200 三值（低／基準／高）", fmt="0")
     row("wtv", "Wattonomics 快照（本頁 C、E 節取值）", [f"{W['version']}｜{W['file']}"], "", f"快照檔 wattonomics/data/{W['snap']}；SHA-256 {W['sha']}", cols="C")

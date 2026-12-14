@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-11",
+ "source": "data/relmult_hist/peer_ps.d/20261211/intuit.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "intuit": {
+   "ticker": "INTU",
+   "own_ps": 3.3353,
+   "groups": {
+    "all": {
+     "peer_median_ps": 4.41205,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "SAP": 5.1384,
+      "CRM": 3.0821,
+      "NOW": 5.082,
+      "ADBE": 3.1155,
+      "WDAY": 3.7421,
+      "ADSK": 6.156
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.13,
+      "n_peers": 6
+     },
+     "change_vs_db": 0.06829297820823244,
+     "note": ""
+    }
+   }
+  }
+ }
+}

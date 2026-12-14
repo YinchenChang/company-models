@@ -197,6 +197,9 @@ IN2 = [
     ("waymo_val", "Waymo 最近一輪融資估值（2026-02，160 億美元輪）", "十億美元", None, 126, None, "Verified", S["fortune"], "只作對照，不進模型"),
     ("waymo_wk", "Waymo 每週付費趟數（2026-02 宣布時）", "萬趟/週", None, 40, None, "Interested-party", S["fortune"], "Waymo 自揭里程碑；只作對照，不進模型"),
 ]
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+_tdb_all = _tdb.own(IN + IN2, __file__); IN, IN2 = _tdb_all[:len(IN)], _tdb_all[len(IN):]   # 兩份清單共用一張輸入表
 
 def line_in_rows():
     """In 頁「線 1a v0.2 讀入」：(鍵, 標籤, 單位, 值, 出處, 說明)；值由 load_line() 從線成品讀入（不手打）。

@@ -43,6 +43,8 @@ V19B_NAMES = ["IF_UtilActual", "IF_UtilActual_Lo", "IF_UtilActual_Hi", "L1_TokGW
 V19B_NAMES += ["IF_ProdDerate"]
 # v0.1.7（工作單 W2：自建資本支出 GW 法，廠房依 lag 提前入帳，與 Wattonomics Gap 頁同一套）：每 GW 資本支出拆 IT 與廠房（Interface 具名範圍）；列在最後（新列加在尾端）
 V17_NAMES = ["IF_CapexIT", "IF_CapexFacility"]
+# v0.2.6：EtaDiag f_W 補第 4 層（Terra）需要 IF_TokGW_Terra；Tokenomics 名稱快照 f2907cf 起收錄；若讀到未收錄的舊快照則列為待提供（Tokenomics 缺口），收錄後自動取值
+V17_NAMES += ["IF_TokGW_Terra"]
 PENDING_NOTE = "待 Tokenomics 提供"
 
 
@@ -55,7 +57,18 @@ def _split(attr: str):
 TK_SOURCES = ("snapshot", "snapshot-baseline", "xlsx")
 
 
+_TK_CACHE: dict = {}
+
+
 def _open_tk(tk_dir: Path, source: str):
+    """同一個 (tk_dir, source) 只開一次（read_snapshot 與 read_nonnv 共用）。"""
+    key = (str(Path(tk_dir).resolve()), source)
+    if key not in _TK_CACHE:
+        _TK_CACHE[key] = _open_tk_raw(tk_dir, source)
+    return _TK_CACHE[key]
+
+
+def _open_tk_raw(tk_dir: Path, source: str):
     """回傳 (wb, path, current, version, sha)。source：snapshot＝Tokenomics 名稱快照 data/results/names_snapshot.json（文字資料庫現行值；v0.2.6 起預設）；
     snapshot-baseline＝names_snapshot_v22_6.json（v22.6 基線，切換驗收用）；xlsx＝舊做法，讀 model/CURRENT 的活頁簿。
     快照以 tools/tokenomics/snapshot_workbook.py 包成與活頁簿相同的介面（含讀表頁），下面的取名與標籤規則不變。"""
@@ -73,8 +86,11 @@ def _open_tk(tk_dir: Path, source: str):
         wb = open_snapshot(tk_dir, baseline=(source == "snapshot-baseline"))
         path, current = wb.path, wb.path.name
         gen7 = (wb.source.get("commit") or "")[:7]        # 快照內記錄的產生提交（source.commit）；sha＝checkout 的 HEAD
+        dirty = subprocess.run(["git", "-C", str(tk_dir), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+        if not sha or not gen7 or dirty:
+            raise SystemExit(f"中止：Tokenomics checkout 的 HEAD（{sha[:7] or '空'}）、快照產生提交（{gen7 or '空'}）必須都有值，且工作樹不得有未提交的改動（{dirty[:80] or '無'}）")
         current = f"{current}（快照產生提交 {gen7}）"
-        version = ("v22.6（文字資料庫基線）" if source == "snapshot-baseline" else f"textdb@{sha[:7]}")
+        version = f"textdb@{sha[:7]}" + ("（v22.6 基線）" if source == "snapshot-baseline" else "")
     else:
         raise SystemExit(f"--tk-source 必須是 {TK_SOURCES}")
     return wb, path, current, version, sha
@@ -116,6 +132,9 @@ def read_snapshot(tk_dir: Path, source: str = "snapshot"):
             col = {"D": "基準", "E": "低", "F": "高"}.get(c1, c1)
             label = f"{ws.cell(r1, 2).value}（{col}）"
             unit = ws.cell(r1, 7).value or ""
+        elif sheet == "Cap_In":          # 讀表頁（快照 tables 節）：A 欄標籤、B 欄單位（F 欄是第 4 格數值，不是單位）
+            label = str(ws.cell(r1, 1).value)
+            unit = ws.cell(r1, 2).value or ""
         else:
             label = f"{ws.cell(r1, 2).value}（{ws.cell(r1, 7).value}）"
             unit = ws.cell(r1, 6).value or ""
