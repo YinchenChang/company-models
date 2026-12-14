@@ -251,7 +251,6 @@ for srow in rows:
         IN.cell(r, 1, srow[1]).font = BOLD; r += 1; continue
     key, item, unit, lo, base, hi, tag, s1, s2 = srow
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
-    if key == "q_nir": base = "=2.8568/(2.8568+0.4372)"
     for j, v in ((4, lo), (5, base), (6, hi)):
         if v is not None:
             IN.cell(r, j, v)

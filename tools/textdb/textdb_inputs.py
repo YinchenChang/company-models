@@ -14,6 +14,7 @@ CSV 欄位（前九欄依文字資料庫規格 v0.1 的輸入表）：
   name, value, unit, tag, low, high, source, date, note_zh, source2, program_fields
   value＝基準；note_zh＝項目名稱；date 留空（程式裡沒有這項資料）。
   program_fields：這一列裡仍由程式產生、CSV 不擁有的欄位（例如來源說明裡嵌了上游檔名時的 source），以分號分隔；空白＝全部由 CSV 擁有。
+  含 value＝低、基準、高三個值由建置程式後段算出（例如連到 PL 頁的 fade_m）：CSV 的值只記錄成品寫入的公式，建置時不套用。
 值的型別：數值照 Python repr 寫出；開頭是 = 的是寫成算式的輸入；其餘是文字；空白＝沒有值。
 
 注意：每週換價的價格輸入在 CSV 裡是錨點值；最新收盤由 tools/weekly_px/hook.py 在建置最後換上（與改造前相同）。
@@ -190,6 +191,8 @@ def own(rows, builder_file, has_src2=True, variant=False, lit=None):
         prog = set(filter(None, row["program_fields"].split(";")))
         new = list(r)
         for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+            if "value" in prog:
+                continue            # 值由程式產生（program_fields 含 value）：CSV 只記錄、不套用
             if _runtime_changed(builder_file, k, i, r[i]):
                 kept.append(k)      # 執行時覆寫過的值：保留
             else:
@@ -344,6 +347,8 @@ def own_row(row, builder_file, has_src2=True):
     prog = set(filter(None, r["program_fields"].split(";")))
     new = list(row)
     for i, col in ((I_LO, "low"), (I_BASE, "value"), (I_HI, "high")):
+        if "value" in prog:
+            continue                # 值由程式產生（program_fields 含 value）：CSV 只記錄、不套用
         if _runtime_changed(builder_file, k, i, row[i]):      # 執行時覆寫過的值保留（見 _runtime_changed）
             st["kept"].add(k)
         else:

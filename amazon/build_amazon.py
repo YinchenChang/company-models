@@ -334,8 +334,6 @@ for row in ROWS:
     key, item, unit, lo, base, hi, tag, s1, s2 = row
     if key in OVR:
         base = OVR[key]
-    if key == "v03_tp":
-        base = 215.578882385843
     IN.cell(r, 1, key); IN.cell(r, 2, item); IN.cell(r, 3, unit)
     for j, v in ((4, lo), (5, base), (6, hi)):
         if v is not None:
