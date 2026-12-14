@@ -294,7 +294,7 @@ def coord(wb, C):
         yr_ = re.search(r"(20\d\d)", nm_).group(1)
         wrows[key] = f1(nm_, yr_, WN[nm_], None, un, WV, nt, "0.000")
     A26 = WR["act26_orcl"]["values"][1]
-    wrows["act26"] = f1("In 列 act26_orcl｜2026 已公布資本支出實績（Q1–Q3；Dec 2025–Aug 2026）", "2025-12～2026-08", A26, f"=Q!G{QR['capex']}+Q!H{QR['capex']}+Q!I{QR['capex']}", "US$B", WV,
+    wrows["act26"] = f1("In 列 act26_orcl｜2026 已公布資本支出實績（Q1–Q3；Dec 2025–Aug 2026）", "2025-12～2026-08", A26, f"=Q!F{QR['capex']}+Q!G{QR['capex']}+Q!H{QR['capex']}", "US$B", WV,
                         "＝FY26 Q3＋FY26 Q4＋FY27 Q1 現金資本支出（含 2025-12 一個月）；Wattonomics 只在 Compare 頁讀（不進 GW 或資本支出路徑，見追公式）；採用值＝本模型 Q 頁三季合計", "0.000")
     wrows["cap25"] = f1("In 列 cap_orcl｜FY2025 資本支出（J125）", "FY2025", WR["cap_orcl"]["values"][2], f"=Q!K{QR['capex']}", "US$B", WV,
                         "10-K 現金資本支出（Verified）；Wattonomics 寫入的公司實績；採用值＝本模型 Q 頁 FY2025", "0.000")
@@ -399,9 +399,9 @@ def coord(wb, C):
         ws.cell(r, 8, src); ws.cell(r, 9, grade); ws.cell(r, 12, url)
         r += 1
         return r - 1
-    rq3 = inp("資本支出 FY26 Q3（公司實績；含 2025-12 一個月）", "2025-12～2026-02（FY26 Q3）", "US$B", f"=Q!G{cx}", SRC3, GR)
-    rq4 = inp("資本支出 FY26 Q4（公司實績）", "2026-03～2026-05（FY26 Q4）", "US$B", f"=Q!H{cx}", SRC4, GR, U_10K)
-    rq1 = inp("資本支出 FY27 Q1（公司實績）", "2026-06～2026-08（FY27 Q1）", "US$B", f"=Q!I{cx}", SRC1, GR, U_10Q_Q1)
+    rq3 = inp("資本支出 FY26 Q3（公司實績；含 2025-12 一個月）", "2025-12～2026-02（FY26 Q3）", "US$B", f"=Q!F{cx}", SRC3, GR)
+    rq4 = inp("資本支出 FY26 Q4（公司實績）", "2026-03～2026-05（FY26 Q4）", "US$B", f"=Q!G{cx}", SRC4, GR, U_10K)
+    rq1 = inp("資本支出 FY27 Q1（公司實績）", "2026-06～2026-08（FY27 Q1）", "US$B", f"=Q!H{cx}", SRC1, GR, U_10Q_Q1)
     rq9 = inp("已公布三季合計（2025-12～2026-08，9 個月）", "FY26 Q3＋Q4＋FY27 Q1", "US$B", f"=D{rq3}+D{rq4}+D{rq1}", "三季加總（含 2025-12，尚未扣除）", GR)
     ws.cell(r, 1, "核對：三季合計 − Wattonomics act26_orcl（應為 0；層級讀的是同一個三季合計）"); ws.cell(r, 4, f"=D{rq9}-C{wrows['act26']}").number_format = "0.000000"; rchk = r; r += 1
     rdec = inp("扣除 2025-12（FY26 Q3 × 1 ÷ 3；公司不揭露月度資本支出，線性分攤）", "2025-12（1 個月）", "US$B", f"=D{rq3}/3", "Assumed：FY26 Q3 三個月（2025-12、2026-01、2026-02）等分；資本支出逐季上升，12 月占比可能略低於三分之一；占比 25%–40% 時 8 個月累計約 56.2–59.0（基準 57.4），不改結論", "Assumed（線性分攤）")
@@ -457,12 +457,12 @@ def coord(wb, C):
     ra3 = r; ws.cell(r, 1, "層級隱含 OCI AI 營收（CY2026；US$B）"); ws.cell(r, 3, "US$B"); ws.cell(r, 5, f"=E{ra1}*E{ra2}").number_format = "#,##0.0"; ws.cell(r, 10, "上列兩項相乘（Oracle 出租 AI 算力，沒有自用比例；k 取 1）"); ws.cell(r, 11, "Derived"); r += 1
     oc = QR.get("oci", 4)
     ws.cell(r, 1, "OCI（Cloud Infrastructure）營收：2026-01～08 累計（公司實績；含非 AI 與 AI）"); ws.cell(r, 2, "FY26 Q3 × 2/3＋Q4＋FY27 Q1"); ws.cell(r, 3, "US$B")
-    ws.cell(r, 4, f"=Q!G{oc}*2/3+Q!H{oc}+Q!I{oc}").number_format = "#,##0.0"; ws.cell(r, 5, f"=E{ra3}*8/12").number_format = "#,##0.0"; ws.cell(r, 6, f"=E{r}/D{r}").number_format = "0%"
+    ws.cell(r, 4, f"=Q!F{oc}*2/3+Q!G{oc}+Q!H{oc}").number_format = "#,##0.0"; ws.cell(r, 5, f"=E{ra3}*8/12").number_format = "#,##0.0"; ws.cell(r, 6, f"=E{r}/D{r}").number_format = "0%"
     ws.cell(r, 7, "參考（口徑不同，不判定）")
     ws.cell(r, 8, "Oracle Form 10-Q／新聞稿 Cloud infrastructure（IaaS）營收（Q 頁第 " + str(oc) + " 列；FY27 Q1 為 10-Q 值 7.388）；公司不揭露 AI 營收，OCI 含非 AI"); ws.cell(r, 9, "Verified（FY27 Q1，10-Q）／Interested-party（其餘季，新聞稿）")
     ws.cell(r, 10, "層級隱含 OCI AI 營收 × 8/12；F 欄＝層級隱含 AI 營收占 OCI 實績比例"); ws.cell(r, 11, "Derived／Assumed"); ws.cell(r, 12, U_10Q_Q1); rc1 = r; r += 1
     ws.cell(r, 1, "OCI 營收：FY27 Q1 × 4（公司實績年化）"); ws.cell(r, 2, "FY27 Q1 × 4"); ws.cell(r, 3, "US$B")
-    ws.cell(r, 4, f"=Q!I{oc}*4").number_format = "#,##0.0"; ws.cell(r, 5, f"=E{ra3}").number_format = "#,##0.0"; ws.cell(r, 6, f"=E{r}/D{r}").number_format = "0%"
+    ws.cell(r, 4, f"=Q!H{oc}*4").number_format = "#,##0.0"; ws.cell(r, 5, f"=E{ra3}").number_format = "#,##0.0"; ws.cell(r, 6, f"=E{r}/D{r}").number_format = "0%"
     ws.cell(r, 7, "參考（口徑不同，不判定）"); ws.cell(r, 8, "同上（FY27 Q1 單季 × 4；10-Q）"); ws.cell(r, 9, "Verified（10-Q）"); ws.cell(r, 10, "層級隱含 OCI AI 營收 CY2026"); ws.cell(r, 11, "Derived／Assumed"); ws.cell(r, 12, U_10Q_Q1); rc2 = r; r += 1
     ws.cell(r, 1, "CPU 與 GPU 營收（公司簡報揭露；含非 AI 的 CPU）：2026-03～08（FY26 Q4＋FY27 Q1）"); ws.cell(r, 2, "2026-03～2026-08（FY26 Q3 未取得）"); ws.cell(r, 3, "US$B")
     c = ws.cell(r, 4, "=4.8+6.5"); c.number_format = "#,##0.0"; c.font = BLUE
@@ -555,12 +555,16 @@ def readme13(wb, C, PLA, CRD):
     put("drv", T("營收推導（情境 B）：Cloud Infrastructure（OCI）＝OCI AI 算力（已連網 MW × 每 MW 年收入，Thesis 頁）＋OCI 其他（非 AI，近四季年增向長期值收斂）；Cloud Applications（SaaS）、Software license、Software support、Hardware、Services 各自由近四季年增線性收斂到長期年增；"
                  "加總為官方三分部（Cloud and software、Hardware、Services）與合併營收。FY2029 合併營收 "), f'TEXT(PL!F{PB["rev"]},"0")', T(" 十億美元，其中 OCI "), f'TEXT(PL!F{PB["oci"]},"0")', T("（AI 算力 "), f'TEXT(PL!F{PB["ai"]},"0")', T("）、SaaS "),
         f'TEXT(PL!F{PB["saas"]},"0")', T("、軟體授權與支援 "), f'TEXT(PL!F{PB["lic"]}+PL!F{PB["sup"]},"0")', T("、硬體與服務 "), f'TEXT(PL!F{PB["hw"]}+PL!F{PB["svc"]},"0")', T("。"))
-    # v0.5.6（2026-12-06；Gemini G-A01 第 19 批）：權益橋加非上市投資、扣非控制權益；稀釋股數另一算法並列（待 Andy 決定）；v0.5.5 列凍結為固定文字
-    RD.cell(r, 1, F(T("v0.5.6（2026-12-06）：依 FY27 Q1 10-Q 修正權益橋（Gemini G-A01 第 19 批 A01-orcl-01）——非上市投資 2.4（附註 1，主要為 TikTok USDS 合資 15%）從評價日與 FY2028 年底淨借款扣除，非控制權益 0.424 加入淨借款；"
-                      "稀釋股數加項主值維持 0.034，另一算法（FY26 10-K 未歸屬 RSU 經 Q1 變動推估約 76 百萬股＋既得選擇權庫藏股法）"), 'TEXT(opt_dil_alt,"0.0000")',
-                    T(" 在 In 頁並列、差 1.40% 超過 1% 門檻，待 Andy 決定（A01-orcl-02），Sens 另列一案。現價仍 "), 'TEXT(px,"0.00")',
-                    T("（11 月 20 日收盤）；加權目標價 63.28 → "), f'TEXT({tp},"0.00")', T("；上檔空間 −37.5% → "), f'TEXT({up},"+0.0%;-0.0%")', T("；投資建議 放空 → "), f'{rec}', T("。")))
+    # v0.6.0（2026-12-15）：FY27 Q2 財報滾入（錨點季 Q1 → Q2）；v0.5.6 列凍結為固定文字
+    RD.cell(r, 1, F(T("v0.6.0（2026-12-15）：FY27 Q2 財報滾入，評價錨點由 FY27Q1 改為 FY27Q2（評價日 2026-11-30）。FY2027＝上半年實績＋下半年模型；現金、借款、股數改用 Q2 新聞稿資產負債表（已含 2026-11-04 股債增資，不再 pro forma）；RPO 664 → 638（移除合約不加回）；"
+                      "分部利潤、租賃、在建工程、非控制權益、非上市投資等 10-Q 欄位沿用 Q1，待 Q2 10-Q（v0.6.1）。現價 101.19（11-20）→ "), 'TEXT(px,"0.00")', T("（12-14 收盤，財報前）；加權目標價 63.94 → "), f'TEXT({tp},"0.00")',
+                    T("；上檔空間 −36.8% → "), f'TEXT({up},"+0.0%;-0.0%")', T("；投資建議 放空 → "), f'{rec}', T("。")))
     out["ver"] = r; r += 1
+    RD.cell(r, 1, F(T("v0.5.6（2026-12-06）：依 FY27 Q1 10-Q 修正權益橋（Gemini G-A01 第 19 批 A01-orcl-01）——非上市投資 2.4（附註 1，主要為 TikTok USDS 合資 15%）從評價日與 FY2028 年底淨借款扣除，非控制權益 0.424 加入淨借款；"
+                      "稀釋股數加項主值維持 0.034，另一算法（FY26 10-K 未歸屬 RSU 經 Q1 變動推估約 76 百萬股＋既得選擇權庫藏股法）"), T("0.0786"),
+                    T(" 在 In 頁並列、差 1.40% 超過 1% 門檻，待 Andy 決定（A01-orcl-02），Sens 另列一案。現價仍 "), T("101.19"),
+                    T("（11 月 20 日收盤）；加權目標價 63.28 → "), T("63.94"), T("；上檔空間 −37.5% → "), T("-36.8%"), T("；投資建議 放空 → "), T("放空"), T("。")))
+    r += 1
     RD.cell(r, 1, F(T("v0.5.5（2026-11-24）：外部稽核優化第三波（會改值；現價不變，2026-11-20 收盤 "), T("101.19"),
                     T("）。(1) 軟體同業（MSFT、SAP、CRM、ADBE、NOW）EV／EBITDA 的換價改為分離淨負債（W3-7）：repo 內有市值的 MSFT、CRM，企業價值只有市值部分隨股價變、淨負債不變；SAP、ADBE、NOW 沒有市值，仍為倍數 × 收盤比的整體縮放（近似）；原式對照見 Val 同業表 G 欄。結果只有 CRM 改變（8.69 → "
                       + str(_PXS["peers"]["CRM"]["new"]) + "）：五家中位數 " + str(_PXS["median"]) + " 不變，傳統業務倍數（CRM、ADBE 中位數）" + str(_PXS["legacyMedianScaled"]) + " → " + str(_PXS["legacyMedian"]) + "，目標價經此改變；各家現值：" + "、".join(f"{t} {v['new']}" for t, v in _PXS["peers"].items())

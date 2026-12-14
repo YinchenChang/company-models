@@ -1,12 +1,13 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
-px,101.19,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）ORCL 101.19,,現價（2026-11-20 收盤）,v0.5.3 為 2026-11-13 收盤 125.35（工作單 px1113）；v0.5.2 以前為 2026-11-05 收盤 115.16（Yahoo Finance；CNBC 11-05 盤勢「Oracle 跌近 7%」；StockAnalysis 115.19）；v0.4.6 由 2026-11-03 收盤 126.19（FinancialContent）更新（docs/reports/20261105_收盤價_個股換價來源.md）；現價經新股發行價（瀑布 eq／neweq）影響目標價,
-px_date,"=DATE(2026,11,20)",日期,Verified,,,同 px（Yahoo Finance 日線；v0.5.3 為 2026-11-13，v0.5.2 以前為 2026-11-05）,,現價日（px 的收盤日）,README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）,
-sh_out,3.023736,十億股,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 封面（oracle/data/oracle_facts_20261007.json sh.out.20260907）,,普通股流通在外（2026-09-07）,Q1 FY27 已含 ATM 發行 1.41 億股；2026-11-04 交割的新股另列 ex_sh（I2 節）,source
-opt_dil,0.034,十億股,Derived,,,Q1 FY27 稀釋加權 3.000 − 基本加權 2.966（oracle/data/oracle_facts_20261007.json sh.dilW／sh.basicW.fy27q1）,,稀釋股數加項（選擇權等）,各年沿用。與另一算法 opt_dil_alt（下一列）差 1.40%，超過 1% 門檻：主值維持本列，待 Andy 決定（Gemini G-A01 第 19 批 A01-orcl-02）；Sens 另列一案,source
-opt_dil_alt,=0.076+0.005*(1-49.37/px),十億股,Assumed,,,FY26 10-K 附註 11：服務型未歸屬 RSU 約 81 百萬股、既得選擇權約 5 百萬股（加權履約價 49.37）；Oracle FY27 Q1 10-Q（2026-09-11） 只揭露 Q1 新授予 RSU 2 百萬股與選擇權約 0.4 百萬股、沒收與取消 4 百萬股，未揭露期末餘額與 Q1 既得數（Gemini G-A01 第 19 批 A01-orcl-02）,,稀釋股數加項：另一算法（待 Andy 決定；只作 Sens）,推估成分：期末未歸屬 RSU 約 76 百萬股為 Gemini 以 10-K 餘額經 Q1 變動推估（Q1 既得數未揭露，屬推估）；選擇權 5 百萬股以現價庫藏股法（約 2.56）。合計約 0.0786（以 101.19 計），比主值 0.034 多 0.044（評價股數約 +1.40%）。DCF 標準規格第 3 節：差距 >1% 須並列請示,source
+px,98.6,US$,Verified,,,工作單 20261215 J1：2026-12-14 收盤（財報公布前）98.60——Motley Fool Stock Market Today 2026-12-14 報價框「$98.60 +$1.42 (+1.46%) As of 4:00 PM ET 12/14/26」；第二來源 HK MoneyClub 2026-12-15 盤後「+3.62% 至 $102.17」反推 98.60；前一交易日 12-11 收盤 97.18（markets/prices/closes_latest.csv）＋1.42 相符（oracle/data/oracle_facts_20261215.json px.orcl.20261214）,,現價（2026-12-14 收盤，財報公布前）,v0.5.4–v0.5.6 為 2026-11-20 收盤 101.19（工作單 px1120）；v0.5.3 為 2026-11-13 收盤 125.35；盤後價不採用（判斷題 J1）；現價經新股發行價（瀑布 eq／neweq）影響目標價,
+px_date,"=DATE(2026,12,14)",日期,Verified,,,同 px（2026-12-14 收盤；v0.5.4–v0.5.6 為 2026-11-20）,,現價日（px 的收盤日）,README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）,
+sh_out,3.109943,十億股,Derived,,,Oracle FY27 Q1 10-Q（2026-09-11）封面 3.023736（2026-09-07；oracle/data/oracle_facts_20261007.json sh.out.20260907）＋2026-11-04 交割新股 0.086207（PRNewswire 2026-11-02）＝3.109943；將就：Q2 新聞稿未給期末流通股數，待 Q2 10-Q 封面（v0.6.1）,,普通股流通在外（2026-11-30 後；Q1 封面＋2026-11-04 新股，待 Q2 10-Q 封面）,v0.6.0 起新股已含在本列（不再另加 ex_sh）；對照 Q2 基本加權 3.072（新股只計 26 天）,source
+opt_dil,0.02,十億股,Derived,,,Q2 FY27 稀釋加權 3.092 − 基本加權 3.072（Q2 新聞稿；oracle/data/oracle_facts_20261215.json sh.dilW／sh.basicW.fy27q2）；判斷題 J5：主值改用 Q2,,稀釋股數加項（選擇權等）,各年沿用。v0.5.6 主值 0.034（Q1：3.000 − 2.966）。另一算法 opt_dil_alt（下一列）仍並列待 Andy 決定（Gemini G-A01 第 19 批 A01-orcl-02）；Sens 另列一案,source
+opt_dil_alt,=0.076+0.005*(1-49.37/px),十億股,Assumed,,,FY26 10-K 附註 11：服務型未歸屬 RSU 約 81 百萬股、既得選擇權約 5 百萬股（加權履約價 49.37）；Oracle FY27 Q1 10-Q（2026-09-11） 只揭露 Q1 新授予 RSU 2 百萬股與選擇權約 0.4 百萬股、沒收與取消 4 百萬股，未揭露期末餘額與 Q1 既得數（Gemini G-A01 第 19 批 A01-orcl-02）,,稀釋股數加項：另一算法（待 Andy 決定；只作 Sens）,推估成分：期末未歸屬 RSU 約 76 百萬股為 Gemini 以 10-K 餘額經 Q1 變動推估（Q1 既得數未揭露，屬推估）；選擇權 5 百萬股以現價庫藏股法（約 2.50，以 98.60 計）。合計約 0.0785，比主值 0.020 多約 0.058（評價股數約 +1.9%）。DCF 標準規格第 3 節：差距 >1% 須並列請示；Q2 10-Q 到時更新,source
 mcps_sh,0.031238,十億股,Derived,,,"Series D 50,000 股 × 轉換比率上限 624.7657（oracle/data/oracle_facts_20261007.json mcps.convShares）",,強制轉換特別股轉換股數（2029-01-15，FY2029 計入）,沿用 v0.3.1：一律轉股、取稀釋最大,source
 mw_fy26,1835,MW,Derived,,,FY26 交付 1.2 GW ÷ PUE 1.2 等（oracle/legacy_v0.3/company.json defaults.mwYearEnd）,,已連網 AI MW-IT（FY2026 年底）,Oracle 未揭露累計在役 MW（不存在）；口徑不明者 ÷1.2,source
 mw_q1,2543,MW,Derived,,,"1,835 ＋ Q1 交付 850 MW ÷ 1.2＝708（oracle/legacy_v0.3/company.json fleet.openMw）",,已連網 AI MW-IT（FY27Q1 末，2026-08-31）,Q1 交付 850 MW：Q1 FY27 法說（二手逐字稿，Interested-party）,source
+mw_q2,=mw_q1+850/1.2,MW,Assumed,=mw_q1+425/1.2,=mw_q1+1000/1.2,將就：缺本季交付 MW（Q2 新聞稿、Reuters 與二手報導皆未給本季交付 MW／GW 或 GPU 數，法說逐字稿在本環境無法開啟）→ 以 Q1 交付速度 850 MW ÷ 1.2 推估,,已連網 AI MW-IT（FY27Q2 末，2026-11-30；v0.6.0 錨點）,低＝Q1 速度的一半；高＝Q1 法說預告每季約 1 GW ÷ 1.2；新聞稿只說 Abilene GW 級園區提前完工（不含數量）；口徑不明者 ÷1.2（沿用）,
 u_bill,0.95,x,Assumed,0.9,1.0,定義：計費 MW ÷ 延誤後在役 MW（模型參數）。公司稱 AI 基礎設施利用率 97.9%（Q1 FY27 法說，Interested-party）——公司指標的分母與計費口徑未揭露，與本參數定義不同，只作參照，不直接當參數；新交付產能約一季後才全額計費,,計費比例（計費 MW ÷ 延誤後在役 MW）,v0.3.1 以收斂比例 80–90% 處理（不同口徑）；可證偽指標：公司每季揭露的 AI 利用率、RPO 轉營收速度（README 失效條件）,
 nm27_gb300,1.0,%,Assumed,,,沿用 v0.3.1 fleet.newMix：FY27 GB300 100%,,FY2027 新增產能中 GB300 占比（其餘 VR200）,VR200 2027 下半年起交付,
 nm28_gb300,0.5,%,Assumed,0.0,1.0,沿用 v0.3.1 fleet.newMix：FY28 GB300 50%／VR200 50%,,FY2028 新增產能中 GB300 占比（其餘 VR200）,區間：VR200 提前或延後一年,
@@ -23,15 +24,15 @@ k_spot,=p_spot/gh_h100,x,Derived,,,H100 現貨指數 ÷ H100 每 GPU 小時持�
 k_mix,=od_share*k_spot+(1-od_share)*k_long,x,Derived,,,k＝隨需占比 × k_現貨 ＋（1 − 隨需占比）× k_長約,,定價倍數 k（隨需占比加權）,每 MW 年收入＝在役世代加權 IF_HoldEcon × k；不以 Oracle 營收、RPO、指引反推,
 k_adj,1.0,x,Assumed,0.9,1.2,敏感度：k ×0.9／×1.2（1.2 約當 Oracle 自身合約隱含 k 1.22）,,k 調整係數（敏感度用；基準 1）,—,
 lam,0.35,%,Assumed,0.2,0.5,沿用 v0.3.1 defaults.lambda；外部依據：未找到,,成長型資本支出提前比例 λ（次期新增產能的設備在本期付款）,Sens 20%／50%（v0.4.7）；可證偽指標：10-Q 在建工程（CIP）÷ 次年新增產能的資本支出,
-lease_unc,288.0,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 6（oracle/data/oracle_facts_20261007.json lease.uncommenced.fy27q1）,,未起租租賃承諾（未折現）,FY27Q2 至 FY2029 起租、期限 15–19 年,source
-lease_q,11,季,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 6：FY27Q2 至 FY2029 起租,,未起租租約起租季數（FY27Q2 起平均）,沿用 v0.3.1,source
+lease_unc,288.0,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 6（oracle/data/oracle_facts_20261007.json lease.uncommenced.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,未起租租賃承諾（未折現）,FY27Q2 至 FY2029 起租、期限 15–19 年,source
+lease_q,11,季,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 6：FY27Q2 至 FY2029 起租；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,未起租租約起租季數（FY27Q2 起平均）,沿用 v0.3.1,source
 lease_q0,3,季,Derived,,,FY27Q2、Q3、Q4 三季,,FY2027 年底已起租季數（FY27Q2 起每季一批）,之後每年＋4 季，至 lease_q 為止,
 lease_term,17,年,Assumed,15,19,沿用 v0.3.1：區間中點 17 年,,未起租租約期限（直線付租）,11 季平均起租（FY27Q2–FY29Q4）；三情境相同（合約性，不隨 MW 縮放）,
-oplease_q1,34.621,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.opLease.fy27q1）,,營業租賃負債（FY27Q1 末）,—,source
-finlease_q1,9.185,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.finLease.fy27q1）,,融資租賃負債（FY27Q1 末；列入淨負債與 WACC 的負債）,修正一：列入淨負債（F6）,source
-lease_on,=oplease_q1+finlease_q1,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.opLease／bs.finLease.fy27q1）,,在帳租賃負債（營業＋融資，FY27Q1 末）,不含未起租,source
+oplease_q1,34.621,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.opLease.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,營業租賃負債（FY27Q1 末）,Q2 新聞稿資產負債表只列非流動營業租賃負債 37.795（總額待 10-Q）；沿用 Q1 總額 34.621（偏低）,source
+finlease_q1,9.185,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.finLease.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,融資租賃負債（FY27Q1 末；列入淨負債與 WACC 的負債）,修正一：列入淨負債（F6）,source
+lease_on,=oplease_q1+finlease_q1,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.opLease／bs.finLease.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,在帳租賃負債（營業＋融資，FY27Q1 末）,不含未起租,source
 lease_r,0.057,%,Verified,,,Oracle FY2026 10-K（2026-06-22；附註 13 分部） 營業／融資租賃加權平均折現率 5.7%,,租賃折現率,沿用 v0.3.1,source
-oplcost_q1,1.101,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json lease.opCost.fy27q1）,,營業租賃費用（Q1 FY27）,—,source
+oplcost_q1,1.101,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json lease.opCost.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,營業租賃費用（Q1 FY27）,—,source
 rent_on,=oplcost_q1*4,US$B,Derived,,,Oracle FY27 Q1 10-Q（2026-09-11） 營業租賃費用 1.101 × 4,,在帳租約年租金（營業租賃費用年化；算槓桿用）,已含在各分部成本內，只用於調整後槓桿,source
 gna0,0.2,%,Assumed,0.1,0.3,公司未揭露 OCI 的 AI／非 AI 拆分（不存在）；FY24 OCI（AI 規模化前）年增約 50%（含早期 AI）,,OCI 其他（非 AI）年增：FY2027,Q1 FY27 的非 AI 部分為殘差（Thesis 頁 C 欄），v0.3.1 非 AI 占比區間 12–30%,
 gnaLT,0.08,%,Assumed,0.05,0.12,一般 IaaS 長期成長,,OCI 其他（非 AI）年增：FY2032（線性收斂）,—,
@@ -39,58 +40,62 @@ m_hw,=Q!L17/Q!L8,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部
 m_svc,=Q!L18/Q!L9,%,Derived,,,"Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2026 服務分部利潤 1,533 ÷ 營收 5,743",,Services 分部利潤率,Q1 FY27 為 31.5%,source
 m_sw,=Thesis!C112,%,Derived,,,（Q1 FY27 分部利潤 9.358 − 命題估計的 Q1 OCI AI 貢獻）÷（Q1 分部營收 17.157 − 命題估計的 Q1 OCI AI 營收）；見 Thesis 頁 C 欄,,Cloud and software 分部中「OCI AI 以外」的利潤率（以 Q1 FY27 校準）,對照：FY2024（AI 規模化前）雲端與軟體分部利潤率 64.1%（Q 頁）,value
 m_adj,0.0,pt,Assumed,-0.03,0.03,SaaS 占比上升、授權與支援下滑的組合效果未分開建模,,「OCI AI 以外」利潤率調整（敏感度用；基準 0）,—,
-un_rr,=Q!L20/4/Q!I20,x,Assumed,1.0,1.35,修正一預設：回到 FY2026 季均 4.353（Q1 FY27 3.527 偏低，可能含一次性因素）,,未分攤費用 FY27 Q2–Q4 每季 ÷ Q1 實績,低＝Q1 實績水準（v0.4 原預設）；Sens 頁列示,
+un_rr,=Q!L20/4/Q!H20,x,Assumed,1.0,1.35,修正一預設：回到 FY2026 季均 4.353（Q1 FY27 3.527 偏低，可能含一次性因素）,,未分攤費用 FY27 Q3–Q4 每季 ÷ Q1 實績,低＝Q1 實績水準（v0.4 原預設）；Sens 頁列示,
 un_g,0.04,%,Assumed,0.02,0.06,無：公司不揭露未分攤費用預算,,未分攤費用（研發、管理、攤銷、SBC 等）年增（FY2028 起）,SBC 同比例,
 sbc_q1,1.127,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json is.sbc.fy27q1）,,股份基礎給付 SBC（Q1 FY27）,FY2026 4.811,source
-da_q1,=Q!I24,US$B,Interested-party,,,Q 頁,,折舊與攤銷（Q1 FY27）,—,
-amort,=(da_q1-dep_q1)*4,US$B,Derived,,,Q1 FY27 D&A 3.358 − 折舊 3.200（oracle/data/oracle_facts_20261007.json is.da／dep.fy27q1）× 4,,無形資產攤銷（年）,FY2026 1.671，逐年下降；各年沿用 Q1 年化（偏高）,source
+sbc_q2,1.14,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 非 GAAP 調節表（is.sbc.fy27q2）；六個月 2.267,,股份基礎給付 SBC（Q2 FY27）,—,
+da_q1,=Q!H24,US$B,Interested-party,,,Q 頁,,折舊與攤銷（Q1 FY27）,—,
+amort,0.7,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）：預估無形資產攤銷 FY27 剩餘 0.350（× 2 年化＝0.70）；FY28 0.694、FY29 0.620、FY30 0.582（逐年下降，各年沿用 0.70 偏高）,,無形資產攤銷（年）,v0.5.6 為 Q1 D&A − 折舊 × 4＝0.632；Q2 調節表攤銷 0.179,source
 dep_q1,3.2,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json dep.fy27q1）,,PP&E 折舊（Q1 FY27）,—,source
+dep_q2,4.169,US$B,Derived,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）：Q2 D&A 4.348（六個月 7.325＋0.381 − Q1 10-Q 3.358）− Q2 攤銷 0.179（調節表）（is.dep.fy27q2）,,PP&E 折舊（Q2 FY27；v0.6.0 起 AI 在役折舊基數）,以六個月折舊 7.325 − Q1 10-Q 3.200 計為 4.125（Q1 值為約數，差 0.044）；10-Q 原值待 v0.6.1,
 dep_fy24,3.129,US$B,Verified,,,Oracle FY2026 10-K（2026-06-22；附註 13 分部）（oracle/data/oracle_facts_20261007.json is.dep.fy2024）,,PP&E 折舊（FY2024，AI 規模化前）,—,source
 nonai_dep_q,=dep_fy24/4,US$B,Derived,,,Oracle FY2026 10-K（2026-06-22；附註 13 分部）：FY2024（AI 規模化前）折舊 3.129 ÷ 4,,非 AI 折舊（每季）,Q1 其餘折舊視為 AI 在役設備；FY2028 起隨非 AI 營收等比例,source
-cip_q1,48.546,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cip.fy27q1）,,在建工程（FY27Q1 末；視為 AI 設備，FY27 Q2–Q4 起投入使用）,判斷：Q1 末之前的支出不是已在 Q1 折舊內，就是在建工程,source
+cip_q1,48.546,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cip.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,在建工程（FY27Q1 末；視為 AI 設備，FY27 Q2–Q4 起投入使用）,判斷：Q1 末之前的支出不是已在 Q1 折舊內，就是在建工程,source
+capex_h1,59.324,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 現金流量表六個月（cf.capex.h1fy27）；Q2 30.825,,資本支出（FY27 上半年 H1）,FY27 全年＝H1 實績＋H2 模型（指引 90–95 不變，下半年隱含 30.7–35.7）,
+cip_q2,=Thesis!C300,US$B,Derived,,,將就：缺 Q2 在建工程（10-Q）。投入資本守恆推估：cip_q1 ＋ Q2 AI 資本支出 −（dep_q2 − dep_q1）× 4 × life_ai（Thesis 頁 Q1 校準節）,,在建工程（FY27Q2 末；推估，視為 AI 設備，FY27 H2 起投入使用）,判斷題 J8：直接沿用 Q1 值 48.546 會把 Q2 約 30 的 AI 資本支出從折舊基礎漏掉（目標價偏高）；守恆推估使投入資本與 v0.5.6 口徑一致,value
 nonai_cx,0.08,%,Assumed,0.05,0.12,FY2024 資本支出 6.866 ÷ 營收 52.961＝13%（含早期 OCI 擴建）,,非 AI 資本支出 ÷ 非 AI 營收,非 AI 折舊另以 FY2024 水準隨非 AI 營收等比例（不隨本參數變動）,
-capex_g27,92.5,US$B,Interested-party,90,95,Q1 FY27 法說：FY27 資本支出 90–95（二手逐字稿；oracle/data/oracle_facts_20261007.json guide.fy27.capex）,,FY2027 資本支出（公司指引中點）,C10：近期以實績＋公司指引為錨；FY2028 起由命題推導,source
-prepay_cov,0.243,%,Derived,0.222,0.37,FY27 指引：資本支出 90–95、淨現金資本支出 ≤70 → 22.2–26.3% 中點（沿用 v0.3.1 defaults.prepay.capexCover）,,客戶出資覆蓋比（預付 ÷ AI 資本支出）,高＝Q1 實際 37.0%,
-prepay_open,15.955,US$B,Derived,,,FY26 4.592 ＋ Q1 FY27 11.363（oracle/data/oracle_facts_20261007.json prepay.cash.cum）,,客戶預付（重大財務組成）累計現金（FY27Q1 末）,5 年認列為非現金營收（自營運現金扣除）,source
+capex_g27,92.5,US$B,Interested-party,90,95,Q2 FY27 新聞稿重申 FY27 資本支出 90–95、淨現金資本支出約 70（Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）；Q1 法說同值）,,FY2027 資本支出（公司指引中點）,C10：近期以實績＋公司指引為錨；FY2028 起由命題推導；H1 實績 59.324 → 下半年隱含 30.7–35.7,source
+prepay_cov,0.243,%,Derived,0.222,0.37,FY27 指引：資本支出 90–95、淨現金資本支出 ≤70 → 22.2–26.3% 中點（沿用 v0.3.1 defaults.prepay.capexCover）,,客戶出資覆蓋比（預付 ÷ AI 資本支出）,高＝Q1 實際 37.0%；H1 實際 11.867 ÷ H1 資本支出 59.324＝20.0%（Q2 只 0.504）；Q2 新聞稿：公司預計遞延前期現金支出約 110（客戶預付 40、客戶自備硬體 45、供應商融資 25；Recon B3 驗證列，判斷題 J4）,
+prepay_open,16.459,US$B,Derived,,,FY26 4.592 ＋ Q1 FY27 11.363 ＋ Q2 FY27 0.504（Q2 新聞稿淨現金資本支出表 Customer prepayments；oracle/data/oracle_facts_20261215.json cf.prepaySFC.fy27q2）,,客戶預付（重大財務組成）累計現金（FY27Q1 末）,5 年認列為非現金營收（自營運現金扣除）,source
 prepay_yrs,5,年,Assumed,3,5,沿用 v0.3.1：OpenAI 合約 2027 起 5 年,,預付認列年數,—,
-etr,0.151,%,Interested-party,0.126,0.17,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）：Q1 FY27 GAAP 有效稅率 15.1%,,有效稅率,FY2026 12.62%（10-K）,source
-debt_q1,125.0,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 2（oracle/data/oracle_facts_20261007.json bs.debtPar.fy27q1）,,借款本金（FY27Q1 末）,到期再融資假設以相同利率展延,source
-int_q1,=Q!I26,US$B,Interested-party,,,Q 頁,,利息費用（Q1 FY27）,—,
-ii_q1,0.306,US$B,Interested-party,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）（oracle/data/oracle_facts_20261007.json is.interestIncome.fy27q1）,,利息收入（Q1 FY27）,Q 頁未列（新聞稿只有 Q1）,source
-r_old,=int_q1*4/debt_q1,%,Derived,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）：Q1 利息費用 1.428,,既有借款平均利率（Q1 利息費用年化 ÷ 本金）,—,source
+etr,0.179,%,Interested-party,0.126,0.205,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）：FY27 六個月 GAAP 有效稅率 17.9%（Q2 單季 20.5%）,,有效稅率,v0.5.6 為 Q1 15.1%；低＝FY2026 12.62%（10-K）、高＝Q2 單季 20.5%；判斷題 J7,source
+debt_q2,134.851,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 資產負債表：Notes payable and other borrowings 流動 9.924＋非流動 124.927（bs.npCur／npNonCur.fy27q2）,,借款（FY27Q2 末帳面：應付票據流動＋非流動；含 2026-11-04 新票據 10.0）,帳面值（Q1 為面額 125.0、帳面 125.337）；面額與逐檔明細待 Q2 10-Q（v0.6.1）；到期再融資假設以相同利率展延,
+int_q2,=Q!I26,US$B,Interested-party,,,Q 頁（Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json））,,利息費用（Q2 FY27）,含 11-04 新票據 26 天,
+ii_q1,0.306,US$B,Interested-party,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）（oracle/data/oracle_facts_20261007.json is.interestIncome.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,利息收入（Q1 FY27）,Q 頁未列（新聞稿只有 Q1）,source
+r_old,"=(int_q2-ex_nt_r*ex_nt_par*(DATE(2026,11,30)-ex_date)/365)*4/(debt_q2-ex_nt_par)",%,Derived,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）：Q2 利息費用 1.531 扣新票據 26 天利息後 × 4 ÷（Q2 末借款 134.851 − 新票據 10.0）,,既有借款平均利率（Q2 利息費用扣新票據 26 天後年化 ÷ 既有借款）,—,source
 r_new,=ex_nt_r,%,Derived,0.07,0.0865,v0.4.7（J1）：2026-11-02 五檔新債面額加權票息（發行即市場價；In 頁 ex_nt_r）,,新增投資級債利率（瀑布補缺口的新債）,舊值 5.8%（v0.3.1 新債票面）只作歷史對照；Sens 低／高＝本批最短 2029 年 7.00%／最長 2046 年 8.65%,
 r_junk,0.12,%,Assumed,,,沿用 v0.3.1 defaults.junkRate,,高息債利率,—,
 r_cash,=ii_q1*4/cashonly_q1,%,Derived,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）：Q1 利息收入 0.306 ÷ 期末現金 36.369 × 4,,現金利息收益率,—,source
-cashonly_q1,36.369,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cash.fy27q1）,,現金與約當現金（FY27Q1 末）,—,source
-mktsec_q1,0.708,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.mktSec.fy27q1）,,有價證券（FY27Q1 末）,—,source
-cash_q1,=cashonly_q1+mktsec_q1,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cash／bs.mktSec.fy27q1）,,現金與有價證券（FY27Q1 末）,—,source
-inv_nm,2.4,US$B,Verified,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 1 Non-Marketable Investments：non-marketable equity securities and debt investments totaled $2.4 billion（2026-08-31；2026-05-31 為 2.3）；主要為 TikTok USDS Joint Venture LLC（權益法，持股 15%）（Gemini G-A01 第 19 批 A01-orcl-01）,,非上市投資（股權與債權；FY27Q1 末）,DCF 標準規格第 3a 節：非營業權益投資以帳面計入；從評價日（Val 淨借款列）與 FY2028 年底淨借款扣除，FY2028 以帳面持平計；v0.5.6 新增,source
-nci_q1,0.424,US$B,Verified,,,Oracle FY27 Q1 10-Q（2026-09-11） 資產負債表 Noncontrolling interests 424 百萬美元（2026-08-31；2026-05-31 為 548）（Gemini G-A01 第 19 批 A01-orcl-01）,,非控制權益（FY27Q1 末）,屬子公司少數股東（主要為 Oracle Financial Services Software、日本 Oracle），從股權價值扣除（加進淨借款）；FY2028 以帳面持平計；v0.5.6 新增,source
+cashonly_q1,36.369,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json bs.cash.fy27q1）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,現金與約當現金（FY27Q1 末）,—,source
+cashonly_q2,33.884,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 資產負債表（bs.cash.fy27q2）,,現金與約當現金（FY27Q2 末）,已含 2026-11-04 交割的股債增資,
+mktsec_q2,0.854,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 資產負債表（bs.mktSec.fy27q2）,,有價證券（FY27Q2 末）,—,
+cash_q2,=cashonly_q2+mktsec_q2,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 資產負債表,,現金與有價證券（FY27Q2 末）,—,
+inv_nm,2.4,US$B,Verified,,,Oracle FY27 Q1 10-Q（2026-09-11） 附註 1 Non-Marketable Investments：non-marketable equity securities and debt investments totaled $2.4 billion（2026-08-31；2026-05-31 為 2.3）；主要為 TikTok USDS Joint Venture LLC（權益法，持股 15%）（Gemini G-A01 第 19 批 A01-orcl-01）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,非上市投資（股權與債權；FY27Q1 末）,DCF 標準規格第 3a 節：非營業權益投資以帳面計入；從評價日（Val 淨借款列）與 FY2028 年底淨借款扣除，FY2028 以帳面持平計；v0.5.6 新增,source
+nci_q1,0.424,US$B,Verified,,,Oracle FY27 Q1 10-Q（2026-09-11） 資產負債表 Noncontrolling interests 424 百萬美元（2026-08-31；2026-05-31 為 548）（Gemini G-A01 第 19 批 A01-orcl-01）；沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）,,非控制權益（FY27Q1 末）,屬子公司少數股東（主要為 Oracle Financial Services Software、日本 Oracle），從股權價值扣除（加進淨借款）；FY2028 以帳面持平計；v0.5.6 新增,source
 min_cash,10,US$B,Assumed,,,沿用 v0.3.1 defaults.minCash,,最低現金,循環額度 10 不列入,
 lev_max,4.5,x,Assumed,4.0,5.0,沿用 v0.3.1 defaults.debtEbitdaMax（租賃調整後）,,投資級上限：（借款＋租賃負債）÷（EBITDA＋租金）,只限制新增投資級債；超過走股權再走高息債,
-eq_cap,0.05,%,Assumed,,,沿用 v0.3.1 defaults.eqCapPct,,每年新股上限（占市值）,Q1 FY27 已用 ATM 發行 19.9（不計入模型期）,
+eq_cap,0.05,%,Assumed,,,沿用 v0.3.1 defaults.eqCapPct,,每年新股上限（占市值）,Q1 FY27 已用 ATM 發行 19.9、2026-11-04 新股 9.9（不計入模型期；已在 Q2 末現金）,
 eq_tol,0.05,US$B,Assumed,,,低於此額視為不需要,,「需要新股或高息債」判定門檻（技術容忍值）,—,
 eq_disc,0.1,%,Assumed,,,沿用 v0.3.1 defaults.eqDisc,,新股發行折價,—,
-dps_q,0.5,US$／股,Interested-party,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）（Q1 FY27 宣告）,,普通股每季股利,不回購（沿用 v0.3.1；授權餘額 6.3）,source
-pref_q1,0.081,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json is.prefDiv.fy27q1）,,特別股股利（Q1 FY27）,—,source
-shd_q1,3.0,十億股,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json sh.dilW.fy27q1）,,稀釋加權股數（Q1 FY27）,—,source
-pref27,0.244,US$B,Derived,,,6.50% Series D $5B × 6.5% × 3 季（沿用 v0.3.1 defaults.dividend.preferred）,,特別股股利：FY27 Q2–Q4,FY28 0.325、FY29 0.244（2029-01-15 轉換）,
+dps_q,0.5,US$／股,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）（每季 0.50）,,普通股每季股利,不回購（沿用 v0.3.1；授權餘額 6.3）,source
+pref_h1,0.163,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 損益表六個月（Q1 0.081、Q2 0.081）,,特別股股利（FY27 上半年 H1）,—,
+shd_h1,3.046,十億股,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 損益表六個月（sh.dilW.h1fy27）,,稀釋加權股數（FY27 上半年 H1）,Q2 單季 3.092,
+pref27,0.163,US$B,Derived,,,6.50% Series D $5B × 6.5% × 2 季（沿用 v0.3.1 defaults.dividend.preferred；v0.6.0 由 3 季改 2 季）,,特別股股利：FY27 Q3–Q4,FY28 0.325、FY29 0.244（2029-01-15 轉換）,
 pref28,0.325,US$B,Derived,,,同上,,特別股股利：FY2028,—,
 pref29,0.244,US$B,Derived,,,同上,,特別股股利：FY2029,—,
-cfo_q1,23.103,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（含客戶預付 11.363）,,營運現金流（Q1 FY27）,FY27 全年＝Q1 實績＋Q2–Q4 模型,source
+cfo_h1,29.51,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 現金流量表六個月（含客戶預付 11.867；cf.cfo.h1fy27）,,營運現金流（FY27 上半年 H1）,FY27 全年＝H1 實績＋H2 模型；Q1 23.103、Q2 6.407,
 capex_q1,28.499,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）,,資本支出（Q1 FY27）,—,source
-div_q1,1.565,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）,,股利支付（普通股＋特別股，Q1 FY27）,—,source
+div_h1,3.171,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json） 現金流量表六個月（cf.div.h1fy27）,,股利支付（普通股＋特別股，FY27 上半年 H1）,—,
 nwc_r,=-(h_dnwc24+h_dnwc25+h_dnwc26)/(h_rev26-h_rev23),%,Derived,"=MIN(-h_dnwc24/(h_rev24-h_rev23),-h_dnwc25/(h_rev25-h_rev24),-h_dnwc26/(h_rev26-h_rev25))","=MAX(-h_dnwc24/(h_rev24-h_rev23),-h_dnwc25/(h_rev25-h_rev24),-h_dnwc26/(h_rev26-h_rev25))",FY2024–FY2026 合計：營運資金增加 ÷ 營收增量（DCF 標準規格：FCFF 扣營運資金增加；v0.4.7 新增，驗收報告 M5）,,營運資金增加 ÷ 營收增量（預付除外；公司整體）,低／高＝三年各年比率的最小／最大；營收增量扣除預付認列（非現金營收）,
-ex_sh,0.086206897,十億股,Verified,,,"Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：86,206,897 股",,新增普通股（2026-11-04 交割）,發行人原文；未提超額配售選擇權（不存在於新聞稿）,source
+ex_sh,0.086206897,十億股,Verified,,,"Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：86,206,897 股",,新增普通股（2026-11-04 交割）,發行人原文；未提超額配售選擇權（不存在於新聞稿）；v0.6.0 起已含在 sh_out（不再另加）,source
 ex_px,116.0,US$,Verified,,,Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：$116.00／股,,新股發行價,較 2026-10-30 收盤 130.67 折價 11.2%（二手報導）,source
 ex_eq_gross,=ex_sh*ex_px,US$B,Derived,,,"86,206,897 × 116.00＝10.000",,新股發行總額（毛額）,—,
-ex_eq_net,9.9,US$B,Verified,,,Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：「approximately $9.9 billion」,,新股淨額（扣承銷折讓與費用）,新聞稿為約數,source
+ex_eq_net,9.9,US$B,Verified,,,Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：「approximately $9.9 billion」,,新股淨額（扣承銷折讓與費用）,新聞稿為約數；v0.6.0 起已在 Q2 末現金內，只供 ex_pf 拆解,source
 ex_nt_par,=ex_n29+ex_n31+ex_n33+ex_n37+ex_n46,US$B,Derived,,,五檔合計 10.00,,新票據面額合計,進借款本金、調整後槓桿、WACC 負債權重,
 ex_nt_r,"=IF(ex_n29+ex_n31+ex_n33+ex_n37+ex_n46=0,0,(ex_n29*ex_c29+ex_n31*ex_c31+ex_n33*ex_c33+ex_n37*ex_c37+ex_n46*ex_c46)/(ex_n29+ex_n31+ex_n33+ex_n37+ex_n46))",%,Derived,,,面額加權：7.000%～8.650% → 7.768%,,新票據加權平均票息,利息＝ex_nt_par × ex_nt_r（FY2027 按交割後天數）,
-ex_nt_net,10.0,US$B,Verified,,,Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：「approximately $10.0 billion」,,新票據淨額（扣承銷折讓與費用）,新聞稿為約數（四捨五入到 0.1）,source
+ex_nt_net,10.0,US$B,Verified,,,Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：「approximately $10.0 billion」,,新票據淨額（扣承銷折讓與費用）,新聞稿為約數（四捨五入到 0.1）；v0.6.0 起已在 Q2 末現金內，只供 ex_pf 拆解,source
 ex_date,"=DATE(2026,11,4)",日期,Verified,,,"Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）：expected to close on November 4, 2026",,交割日,FY27Q2（2026-09-01～11-30）,source
-ex_frac,"=(DATE(2027,5,31)-ex_date)/365",年,Derived,,,208 天 ÷ 365,,FY2027 內交割後的年數（11-04 → 2027-05-31）,新股的加權股數、新票據利息、增資現金的利息收入,
-ex_divq,2,次,Assumed,,,Oracle 慣例：Q2 股利 10 月發放（登記日在交割前），Q3、Q4 股利 1 月、4 月發放,,新股在 FY2027 領到的季股利次數,—,
+ex_pf,0,—,Assumed,,,工作單第 3 節第 2 點：增資不重複計（v0.4.4 起的 pro forma 注入改為 0，保留說明列）,,增資 pro forma 注入開關（0＝不注入：11-30 資產負債表已含；1＝重複計入，只供拆解）,設 1 時 CF 頁 FY2027 加回已發生增資淨額、借款加新票據、股數加新股、Val 淨借款與股數同步：只用來量化「若重複計入」的錯誤幅度（報告拆解）,
 fin_cap,20.0,US$B,Interested-party,,,Oracle 投資人日新聞稿 Oracle Investor Day 2026: Accelerating Value Creation（2026-10-28，https://investor.oracle.com/investor-news/news-details/2026/Oracle-Investor-Day-2026-Accelerating-Value-Creation/default.aspx）：「limiting additional capital raises through FY30 to $20 billion」，預計股 10、債（毛額）10；另計 Q1 FY27 已完成的 ATM 20,,公司上限：FY2027–FY2030 新增資本市場融資（不含既有債再融資）,只作檢查列（CF 頁），不設成瀑布硬限制（判斷題預設）；本次增資已一次用完,
 rf,0.05,%,Verified,,,美國財政部 10 年期公債殖利率 2026-10-26：5.00%（與 Amazon v0.3 同一輸入，跨模型一致；修正一追加）,,無風險利率（美國 10 年期公債，2026-10-26）,v0.4 初版為 2026-10-20 的 5.12%（oracle/data/oracle_facts_20261022.json val.ust10.treasury.20261020）,
 beta_r1,1.77,x,Interested-party,,,oracle/data/oracle_facts_20261007.json val.beta.sa／val.beta.yahoo（2026-10-07）,,原始 Beta 來源 1（5 年；Seeking Alpha／Yahoo）,兩站同值，視為一個來源,source
@@ -100,7 +105,7 @@ erp,0.05,%,Assumed,,,沿用 v0.3.1,,股權風險溢酬,—,
 kd,=ex_c37,%,Derived,0.07,0.0865,v0.4.7（J1）：2026-11-02 發行 8.000% 2037 年到期票據（最接近 10 年期；發行即市場價，In 頁 ex_c37）,,稅前債務成本（約 10 年期）,舊值 5.8%（2026-02 發行 5.70% 2036 票據票面）只作歷史對照；Sens 低／高＝本批 2029 年 7.00%／2046 年 8.65%,
 wacc_adj,0.0,pt,Assumed,-0.01,0.01,Sens：±1 個百分點、WACC × g 格,,WACC 調整（敏感度用；基準 0）,—,
 ronic_adj,0.0,pt,Assumed,,0.05,修正一（F5）：RONIC＝WACC（永續成長不創造價值）,,永續期新投資報酬率 RONIC − WACC（基準 0）,Sens：WACC＋5pt,
-val_date,"=DATE(2026,8,31)",日期,Verified,,,FY27Q1 10-Q 資產負債表日,,評價日（FY27Q1 季末）,—,
+val_date,"=DATE(2026,11,30)",日期,Verified,,,FY27Q2 資產負債表日（Q2 新聞稿）,,評價日（FY27Q2 季末）,—,
 tp_date,"=EDATE(px_date,12)",日期,Derived,,,現價日＋12 個月（公式；原則第 10 節第 26 條，v0.4.7）,,目標價時點（現價日＋12 個月）,評價日價值以 ke 推到本日、扣期間股利（不需驗收清單 X20）,
 fy28_end,"=DATE(2028,5,31)",日期,Verified,,,會計年度 5 月底,,FY2028 年底（分部加總錨定日）,—,
 tp_g,0.03,%,Assumed,0.02,0.04,沿用 v0.3.1 valuation.g,,永續成長率,—,
@@ -114,9 +119,14 @@ m_ls,0.85,%,Assumed,,,第二次核對意見 5（支援為高利潤率維護合�
 ai_floor,0,—,Assumed,,,第二次核對意見 5：情境 C 的負值 AI 腿是否截為 0,,OCI AI 企業價值取下限 0（1＝是；敏感度用）,預設 0（保留價值毀損）,
 mult_adj,1.0,x,Assumed,0.8,1.2,敏感度 ±20%,,分部倍數調整係數（敏感度用；基準 1）,—,
 cons_tp,237.36,US$,Interested-party,,,S&P Global Market Intelligence 經 StockAnalysis（頁面表列 2026-10-20；oracle/data/consensus_orcl_20261022.json）,,市場共識目標價（S&P，43 家平均）,MarketBeat 249.52（47 家）,
-g_rev27,90,US$B,Interested-party,,,Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）,,公司 FY2027 營收指引（下限）,—,source
-rpo_1336,0.37,%,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）（oracle/data/oracle_facts_20261007.json rpo.split.fy27q1）,,RPO 中 13–36 個月認列的比例,12 個月內 13%、37–60 個月 34%、其後 16%,source
-rpo,664,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%,,剩餘履約義務 RPO（FY27Q1 末）,OpenAI 約占一半（二手，Moody's 判斷）,source
+g_rev27,90,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）（FY27 營收 >90，重申）,,公司 FY2027 營收指引（下限）,—,source
+rpo_1336,0.39,%,Interested-party,,,Reuters 2026-12-14（AOL 轉載，Interested-party 二手：公司說法）：約 39% 於 13–36 個月、約 15% 於 12 個月內認列（oracle/data/oracle_facts_20261215.json rpo.split1336／split12m.fy27q2）,,RPO 中 13–36 個月認列的比例,Q1 10-Q：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%；Q2 四段全文待 10-Q,source
+rpo,638,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）：RPO 638（年增 115）；Reuters 2026-12-14：約 15% 於 12 個月內、39% 於 13–36 個月認列,,剩餘履約義務 RPO（FY27Q2 末）,OpenAI 約占一半（二手，Moody's 判斷）；本季因 2026-11 商務部新規移除部分合約，金額未揭露 → 不加回（判斷題 J2）；Recon B3 RPO 橋,source
+rpo_q1,664,US$B,Interested-party,,,Oracle FY27 Q1 10-Q（2026-09-11）：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%,,RPO（FY27Q1 末，對照）,只供 Recon RPO 橋,
+rpo_new,42,US$B,Interested-party,,,Reuters 2026-12-14（AOL 轉載）；Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）,,本季新簽 AI 雲端基礎設施合約（Q2 FY27）,Google、Meta 等；只供 Recon RPO 橋,
+fd_pp,40,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）（fund.deferred）,,公司預計遞延的前期現金支出：客戶預付,合計約 110＝客戶預付 40＋客戶自備硬體 45＋供應商融資 25；只作 Recon 驗證列（判斷題 J4），不改基準瀑布,
+fd_hw,45,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）（fund.deferred）,,公司預計遞延的前期現金支出：客戶自備硬體,客戶自備硬體＝Oracle 不必出資的設備；模型的資本支出未扣（只作驗證列）,
+fd_vf,25,US$B,Interested-party,,,Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）（fund.deferred）,,公司預計遞延的前期現金支出：供應商融資,類負債：只列 Debt 頁備忘，不進淨借款與瀑布,
 oai_annual,60,US$B／年,Interested-party,,,WSJ 轉述（The Register 2025-09-11），未經當事方證實,,Oracle–OpenAI 合約年額（約 $300bn ÷ 5 年）,只作對照,
 gi_fcf29,30.0,US$B,Interested-party,,,Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）：「free cash flow target of $30 billion+ for FY29」,,投資人日：FY2029 自由現金流目標（下限）,另稱 FY2028 下半年自由現金流轉正、FY2029 起成長自籌（模型只有年度，見 Recon）,source
 gi_nd29,3.5,x,Interested-party,,,Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）：net debt to adjusted EBITDA below 3.5x in FY29,,投資人日：FY2029 淨負債 ÷ 調整後 EBITDA 目標（上限）,—,source

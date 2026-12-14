@@ -1,4 +1,4 @@
-# Oracle（ORCL）個股模型 v0.4.7（v0.4.7＝Oracle v0.4.6 驗收報告採用項（Andy 2026-11-09 確認採用規劃書，J1–J4 預設）：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、λ 與經濟汰換壓力 Sens、評等邊界統一、tp_date 公式化；v0.4.5＝v0.4.1＝v0.4＋In 頁情境驅動對照；v0.4.2＝Sens 敏感度覆蓋（原則第 9 節）；v0.4.3＝Tokenomics 快照 v21.9；三者基準數值不變；v0.4.4＝2026-11-02 股債增資納入（In 頁 I2 節）；命題＋營收分部架構；docs/plan/個股模型原則_命題加營收分部.md）
+# Oracle（ORCL）個股模型 v0.6.0（v0.6.0＝FY27 Q2 財報滾入：評價錨點 FY27Q1 → FY27Q2〔評價日 2026-11-30〕，Thesis／CF 的 FY2027 拆成上半年實績＋下半年模型，2026-11 增資改由 11-30 資產負債表計入〔不再 pro forma〕；工作單 oracle/docs/workorders/20261215_oracle_v0.6.0_FY27Q2滾入.md）。以下為 v0.4.7 時的說明（v0.4.7＝Oracle v0.4.6 驗收報告採用項（Andy 2026-11-09 確認採用規劃書，J1–J4 預設）：kd／r_new 改用 2026-11 新債定價、非 AI 營運資金、λ 與經濟汰換壓力 Sens、評等邊界統一、tp_date 公式化；v0.4.5＝v0.4.1＝v0.4＋In 頁情境驅動對照；v0.4.2＝Sens 敏感度覆蓋（原則第 9 節）；v0.4.3＝Tokenomics 快照 v21.9；三者基準數值不變；v0.4.4＝2026-11-02 股債增資納入（In 頁 I2 節）；命題＋營收分部架構；docs/plan/個股模型原則_命題加營收分部.md）
 # 用法：python3 oracle/build_oracle.py raw.xlsx ；再以 LibreOffice headless 重算：
 #   soffice --headless --calc --convert-to xlsx --outdir oracle/dist raw.xlsx
 # 會計年度 FY(t)＝t−1 年 6 月～t 年 5 月（FY2027＝2026-06～2027-05）。金額：十億美元（US$B），MW 為 IT 口徑（MW-IT）。
@@ -31,7 +31,7 @@ SCN = {"A": "情境 A（樂觀：依公司時程交付、不延誤）", "B": "�
 YRS = list(range(2026, 2033))                       # Seg／PL／CF 年度欄：C＝FY2026A … I＝FY2032
 yc = lambda y: get_column_letter(3 + y - 2026)
 FY = [y for y in YRS if y >= 2027]
-# Thesis 欄：C＝FY27Q1（估計）、D＝FY27 Q2–Q4（模型）、E＝FY2027 全年、F＝FY2028 … J＝FY2032
+# Thesis 欄（v0.6.0）：C＝FY27 上半年 H1（2026-06～11，實績期；AI 部分為估計）、D＝FY27 Q3–Q4 H2（模型）、E＝FY2027 全年、F＝FY2028 … J＝FY2032
 tc = lambda y: get_column_letter(5 + y - 2027)
 GEN = ("h100", "gb200", "gb300", "vr200")
 GNAME = {"h100": "Hopper H100", "gb200": "GB200 NVL72", "gb300": "GB300 NVL72", "vr200": "VR200 NVL72"}
@@ -59,15 +59,18 @@ IN["A2"] = "標記：Verified／Interested-party／Analogy／Assumed／Derived�
 hdr(IN, 3, ["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源1", "來源2／說明"])
 rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
 PR_Q1 = "Oracle Q1 FY27 財報新聞稿（8-K 2026-09-10 附件 99.1）"
+PR_Q2 = "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；oracle/data/oracle_facts_20261215.json）"
+KEEP1 = "沿用 Q1 FY27 10-Q；待 Q2 10-Q（v0.6.1）"
+FACTS2 = "oracle/data/oracle_facts_20261215.json"
 K10 = "Oracle FY2026 10-K（2026-06-22；附註 13 分部）"
 Q10 = "Oracle FY27 Q1 10-Q（2026-09-11）"
 FACTS = "oracle/data/oracle_facts_20261007.json"
 CO = "oracle/legacy_v0.3/company.json"
 
 sec("A. 股價、股數")
-inp("px", "現價（2026-11-20 收盤）", "US$", None, 101.19, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）ORCL 101.19", "v0.5.3 為 2026-11-13 收盤 125.35（工作單 px1113）；v0.5.2 以前為 2026-11-05 收盤 115.16（Yahoo Finance；CNBC 11-05 盤勢「Oracle 跌近 7%」；StockAnalysis 115.19）；v0.4.6 由 2026-11-03 收盤 126.19（FinancialContent）更新（docs/reports/20261105_收盤價_個股換價來源.md）；現價經新股發行價（瀑布 eq／neweq）影響目標價")
+inp("px", "現價（2026-12-14 收盤，財報公布前）", "US$", None, 101.19, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）ORCL 101.19", "v0.5.3 為 2026-11-13 收盤 125.35（工作單 px1113）；v0.5.2 以前為 2026-11-05 收盤 115.16（Yahoo Finance；CNBC 11-05 盤勢「Oracle 跌近 7%」；StockAnalysis 115.19）；v0.4.6 由 2026-11-03 收盤 126.19（FinancialContent）更新（docs/reports/20261105_收盤價_個股換價來源.md）；現價經新股發行價（瀑布 eq／neweq）影響目標價")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px（Yahoo Finance 日線；v0.5.3 為 2026-11-13，v0.5.2 以前為 2026-11-05）", "README、Val 與 tp_date 以本列組字（原則第 10 節第 13、26 條）")
-inp("sh_out", "普通股流通在外（2026-09-07）", "十億股", None, 3.023736, None, "Interested-party", Q10 + " 封面（" + FACTS + " sh.out.20260907）", "Q1 FY27 已含 ATM 發行 1.41 億股；2026-11-04 交割的新股另列 ex_sh（I2 節）")
+inp("sh_out", "普通股流通在外（2026-11-30 後；Q1 封面＋2026-11-04 新股，待 Q2 10-Q 封面）", "十億股", None, 3.023736, None, "Interested-party", Q10 + " 封面（" + FACTS + " sh.out.20260907）", "Q1 FY27 已含 ATM 發行 1.41 億股；2026-11-04 交割的新股另列 ex_sh（I2 節）")
 inp("opt_dil", "稀釋股數加項（選擇權等）", "十億股", None, 0.034, None, "Derived", "Q1 FY27 稀釋加權 3.000 − 基本加權 2.966（" + FACTS + " sh.dilW／sh.basicW.fy27q1）", "各年沿用。與另一算法 opt_dil_alt（下一列）差 1.40%，超過 1% 門檻：主值維持本列，待 Andy 決定（Gemini G-A01 第 19 批 A01-orcl-02）；Sens 另列一案")
 inp("opt_dil_alt", "稀釋股數加項：另一算法（待 Andy 決定；只作 Sens）", "十億股", None, "=0.076+0.005*(1-49.37/px)", None, "Assumed", "FY26 10-K 附註 11：服務型未歸屬 RSU 約 81 百萬股、既得選擇權約 5 百萬股（加權履約價 49.37）；" + Q10 + " 只揭露 Q1 新授予 RSU 2 百萬股與選擇權約 0.4 百萬股、沒收與取消 4 百萬股，未揭露期末餘額與 Q1 既得數（Gemini G-A01 第 19 批 A01-orcl-02）", "推估成分：期末未歸屬 RSU 約 76 百萬股為 Gemini 以 10-K 餘額經 Q1 變動推估（Q1 既得數未揭露，屬推估）；選擇權 5 百萬股以現價庫藏股法（約 2.56）。合計約 0.0786（以 101.19 計），比主值 0.034 多 0.044（評價股數約 +1.40%）。DCF 標準規格第 3 節：差距 >1% 須並列請示")
 inp("mcps_sh", "強制轉換特別股轉換股數（2029-01-15，FY2029 計入）", "十億股", None, 0.031238, None, "Derived", "Series D 50,000 股 × 轉換比率上限 624.7657（" + FACTS + " mcps.convShares）", "沿用 v0.3.1：一律轉股、取稀釋最大")
@@ -75,6 +78,7 @@ inp("mcps_sh", "強制轉換特別股轉換股數（2029-01-15，FY2029 計入�
 sec("B. 命題：已連網 MW 路徑與延誤（沿用 v0.3.1 scenarios.mwPath／delayMonths）")
 inp("mw_fy26", "已連網 AI MW-IT（FY2026 年底）", "MW", None, 1835, None, "Derived", "FY26 交付 1.2 GW ÷ PUE 1.2 等（" + CO + " defaults.mwYearEnd）", "Oracle 未揭露累計在役 MW（不存在）；口徑不明者 ÷1.2")
 inp("mw_q1", "已連網 AI MW-IT（FY27Q1 末，2026-08-31）", "MW", None, 2543, None, "Derived", "1,835 ＋ Q1 交付 850 MW ÷ 1.2＝708（" + CO + " fleet.openMw）", "Q1 交付 850 MW：Q1 FY27 法說（二手逐字稿，Interested-party）")
+inp("mw_q2", "已連網 AI MW-IT（FY27Q2 末，2026-11-30；v0.6.0 錨點）", "MW", "=mw_q1+425/1.2", "=mw_q1+850/1.2", "=mw_q1+1000/1.2", "Assumed", "將就：缺本季交付 MW（Q2 新聞稿、Reuters 與二手報導皆未給本季交付 MW／GW 或 GPU 數，法說逐字稿在本環境無法開啟）→ 以 Q1 交付速度 850 MW ÷ 1.2 推估", "低＝Q1 速度的一半；高＝Q1 法說預告每季約 1 GW ÷ 1.2；新聞稿只說 Abilene GW 級園區提前完工（不含數量）；口徑不明者 ÷1.2（沿用）")
 for s, p, c, d in (("A", 3333, 8778, 0), ("B", 2833, 8778, 3), ("C", 1000, 6284, 6)):
     inp(f"pace_{s}", f"情境 {s}：併網速度", "MW-IT／年", None, p, None, "Interested-party／Derived" if s != "C" else "Derived",
         {"A": "公司 Q1 預告每季約 1 GW × 4 ÷ 1.2", "B": "FY27Q1 實際 850 MW × 4 ÷ 1.2", "C": "FY26 歷史 1.2 GW ÷ 1.2"}[s], "沿用 v0.3.1（" + CO + " scenarios.mwPath.pace）")
@@ -141,33 +145,38 @@ inp("m_hw", "Hardware 分部利潤率", "%", None, "=Q!L17/Q!L8", None, "Derived
 inp("m_svc", "Services 分部利潤率", "%", None, "=Q!L18/Q!L9", None, "Derived", K10 + "：FY2026 服務分部利潤 1,533 ÷ 營收 5,743", "Q1 FY27 為 31.5%")
 inp("m_sw", "Cloud and software 分部中「OCI AI 以外」的利潤率（以 Q1 FY27 校準）", "%", None, "=Thesis!C47", None, "Derived", "（Q1 FY27 分部利潤 9.358 − 命題估計的 Q1 OCI AI 貢獻）÷（Q1 分部營收 17.157 − 命題估計的 Q1 OCI AI 營收）；見 Thesis 頁 C 欄", "對照：FY2024（AI 規模化前）雲端與軟體分部利潤率 64.1%（Q 頁）")
 inp("m_adj", "「OCI AI 以外」利潤率調整（敏感度用；基準 0）", "pt", -0.03, 0.0, 0.03, "Assumed", "SaaS 占比上升、授權與支援下滑的組合效果未分開建模", "—")
-inp("un_rr", "未分攤費用 FY27 Q2–Q4 每季 ÷ Q1 實績", "x", 1.0, "=Q!L20/4/Q!I20", 1.35, "Assumed", "修正一預設：回到 FY2026 季均 4.353（Q1 FY27 3.527 偏低，可能含一次性因素）", "低＝Q1 實績水準（v0.4 原預設）；Sens 頁列示")
+inp("un_rr", "未分攤費用 FY27 Q3–Q4 每季 ÷ Q1 實績", "x", 1.0, "=Q!L20/4/Q!I20", 1.35, "Assumed", "修正一預設：回到 FY2026 季均 4.353（Q1 FY27 3.527 偏低，可能含一次性因素）", "低＝Q1 實績水準（v0.4 原預設）；Sens 頁列示")
 inp("un_g", "未分攤費用（研發、管理、攤銷、SBC 等）年增（FY2028 起）", "%", 0.02, 0.04, 0.06, "Assumed", "無：公司不揭露未分攤費用預算", "SBC 同比例")
 inp("sbc_q1", "股份基礎給付 SBC（Q1 FY27）", "US$B", None, 1.127, None, "Interested-party", Q10 + "（" + FACTS + " is.sbc.fy27q1）", "FY2026 4.811")
+inp("sbc_q2", "股份基礎給付 SBC（Q2 FY27）", "US$B", None, 1.14, None, "Interested-party", PR_Q2 + " 非 GAAP 調節表（is.sbc.fy27q2）；六個月 2.267", "—")
 inp("da_q1", "折舊與攤銷（Q1 FY27）", "US$B", None, "=Q!I24", None, "Interested-party", "Q 頁", "—")
 inp("amort", "無形資產攤銷（年）", "US$B", None, "=(da_q1-dep_q1)*4", None, "Derived", "Q1 FY27 D&A 3.358 − 折舊 3.200（" + FACTS + " is.da／dep.fy27q1）× 4", "FY2026 1.671，逐年下降；各年沿用 Q1 年化（偏高）")
 inp("dep_q1", "PP&E 折舊（Q1 FY27）", "US$B", None, 3.2, None, "Interested-party", Q10 + "（" + FACTS + " dep.fy27q1）", "—")
+inp("dep_q2", "PP&E 折舊（Q2 FY27；v0.6.0 起 AI 在役折舊基數）", "US$B", None, 4.169, None, "Derived", PR_Q2 + "：Q2 D&A 4.348（六個月 7.325＋0.381 − Q1 10-Q 3.358）− Q2 攤銷 0.179（調節表）（is.dep.fy27q2）", "以六個月折舊 7.325 − Q1 10-Q 3.200 計為 4.125（Q1 值為約數，差 0.044）；10-Q 原值待 v0.6.1")
 inp("dep_fy24", "PP&E 折舊（FY2024，AI 規模化前）", "US$B", None, 3.129, None, "Verified", K10 + "（" + FACTS + " is.dep.fy2024）", "—")
 inp("nonai_dep_q", "非 AI 折舊（每季）", "US$B", None, "=dep_fy24/4", None, "Derived", K10 + "：FY2024（AI 規模化前）折舊 3.129 ÷ 4", "Q1 其餘折舊視為 AI 在役設備；FY2028 起隨非 AI 營收等比例")
-inp("cip_q1", "在建工程（FY27Q1 末；視為 AI 設備，FY27 Q2–Q4 起投入使用）", "US$B", None, 48.546, None, "Interested-party", Q10 + "（" + FACTS + " bs.cip.fy27q1）", "判斷：Q1 末之前的支出不是已在 Q1 折舊內，就是在建工程")
+inp("cip_q1", "在建工程（FY27Q1 末；只供 cip_q2 推估）", "US$B", None, 48.546, None, "Interested-party", Q10 + "（" + FACTS + " bs.cip.fy27q1）", "判斷：Q1 末之前的支出不是已在 Q1 折舊內，就是在建工程")
+inp("capex_h1", "資本支出（FY27 上半年 H1）", "US$B", None, 59.324, None, "Interested-party", PR_Q2 + " 現金流量表六個月（cf.capex.h1fy27）；Q2 30.825", "FY27 全年＝H1 實績＋H2 模型（指引 90–95 不變，下半年隱含 30.7–35.7）")
+inp("cip_q2", "在建工程（FY27Q2 末；推估，視為 AI 設備，FY27 H2 起投入使用）", "US$B", None, 54.9, None, "Derived", "將就：缺 Q2 在建工程（10-Q）。投入資本守恆推估：cip_q1 ＋ Q2 AI 資本支出 −（dep_q2 − dep_q1）× 4 × life_ai（Thesis 頁 Q1 校準節）", "判斷題 J8：直接沿用 Q1 值 48.546 會把 Q2 約 30 的 AI 資本支出從折舊基礎漏掉（目標價偏高）；守恆推估使投入資本與 v0.5.6 口徑一致")
 inp("nonai_cx", "非 AI 資本支出 ÷ 非 AI 營收", "%", 0.05, 0.08, 0.12, "Assumed", "FY2024 資本支出 6.866 ÷ 營收 52.961＝13%（含早期 OCI 擴建）", "非 AI 折舊另以 FY2024 水準隨非 AI 營收等比例（不隨本參數變動）")
 
 sec("I. 現金流、融資（沿用 v0.3.1 defaults；FY27 以 Q1 實績＋指引為錨）")
 inp("capex_g27", "FY2027 資本支出（公司指引中點）", "US$B", 90, 92.5, 95, "Interested-party", "Q1 FY27 法說：FY27 資本支出 90–95（二手逐字稿；" + FACTS + " guide.fy27.capex）", "C10：近期以實績＋公司指引為錨；FY2028 起由命題推導")
 inp("prepay_cov", "客戶出資覆蓋比（預付 ÷ AI 資本支出）", "%", 0.222, 0.243, 0.37, "Derived", "FY27 指引：資本支出 90–95、淨現金資本支出 ≤70 → 22.2–26.3% 中點（沿用 v0.3.1 defaults.prepay.capexCover）", "高＝Q1 實際 37.0%")
-inp("prepay_open", "客戶預付（重大財務組成）累計現金（FY27Q1 末）", "US$B", None, 15.955, None, "Derived", "FY26 4.592 ＋ Q1 FY27 11.363（" + FACTS + " prepay.cash.cum）", "5 年認列為非現金營收（自營運現金扣除）")
+inp("prepay_open", "客戶預付（重大財務組成）累計現金（FY27Q2 末）", "US$B", None, 15.955, None, "Derived", "FY26 4.592 ＋ Q1 FY27 11.363（" + FACTS + " prepay.cash.cum）", "5 年認列為非現金營收（自營運現金扣除）")
 inp("prepay_yrs", "預付認列年數", "年", 3, 5, 5, "Assumed", "沿用 v0.3.1：OpenAI 合約 2027 起 5 年", "—")
 inp("etr", "有效稅率", "%", 0.126, 0.151, 0.17, "Interested-party", PR_Q1 + "：Q1 FY27 GAAP 有效稅率 15.1%", "FY2026 12.62%（10-K）")
-inp("debt_q1", "借款本金（FY27Q1 末）", "US$B", None, 125.0, None, "Interested-party", Q10 + " 附註 2（" + FACTS + " bs.debtPar.fy27q1）", "到期再融資假設以相同利率展延")
-inp("int_q1", "利息費用（Q1 FY27）", "US$B", None, "=Q!I26", None, "Interested-party", "Q 頁", "—")
+inp("debt_q2", "借款（FY27Q2 末帳面：應付票據流動＋非流動；含 2026-11-04 新票據 10.0）", "US$B", None, 134.851, None, "Interested-party", PR_Q2 + " 資產負債表：Notes payable and other borrowings 流動 9.924＋非流動 124.927（bs.npCur／npNonCur.fy27q2）", "帳面值（Q1 為面額 125.0、帳面 125.337）；面額與逐檔明細待 Q2 10-Q（v0.6.1）；到期再融資假設以相同利率展延")
+inp("int_q2", "利息費用（Q2 FY27）", "US$B", None, "=Q!I26", None, "Interested-party", "Q 頁（" + PR_Q2 + "）", "含 11-04 新票據 26 天")
 inp("ii_q1", "利息收入（Q1 FY27）", "US$B", None, 0.306, None, "Interested-party", PR_Q1 + "（" + FACTS + " is.interestIncome.fy27q1）", "Q 頁未列（新聞稿只有 Q1）")
-inp("r_old", "既有借款平均利率（Q1 利息費用年化 ÷ 本金）", "%", None, "=int_q1*4/debt_q1", None, "Derived", PR_Q1 + "：Q1 利息費用 1.428", "—")
+inp("r_old", "既有借款平均利率（Q2 利息費用扣新票據 26 天後年化 ÷ 既有借款）", "%", None, "=(int_q2-ex_nt_r*ex_nt_par*(DATE(2026,11,30)-ex_date)/365)*4/(debt_q2-ex_nt_par)", None, "Derived", PR_Q1 + "：Q1 利息費用 1.428", "—")
 inp("r_new", "新增投資級債利率（瀑布補缺口的新債）", "%", 0.07, "=ex_nt_r", 0.0865, "Derived", "v0.4.7（J1）：2026-11-02 五檔新債面額加權票息（發行即市場價；In 頁 ex_nt_r）", "舊值 5.8%（v0.3.1 新債票面）只作歷史對照；Sens 低／高＝本批最短 2029 年 7.00%／最長 2046 年 8.65%")
 inp("r_junk", "高息債利率", "%", None, 0.12, None, "Assumed", "沿用 v0.3.1 defaults.junkRate", "—")
 inp("r_cash", "現金利息收益率", "%", None, "=ii_q1*4/cashonly_q1", None, "Derived", PR_Q1 + "：Q1 利息收入 0.306 ÷ 期末現金 36.369 × 4", "—")
-inp("cashonly_q1", "現金與約當現金（FY27Q1 末）", "US$B", None, 36.369, None, "Interested-party", Q10 + "（" + FACTS + " bs.cash.fy27q1）", "—")
-inp("mktsec_q1", "有價證券（FY27Q1 末）", "US$B", None, 0.708, None, "Interested-party", Q10 + "（" + FACTS + " bs.mktSec.fy27q1）", "—")
-inp("cash_q1", "現金與有價證券（FY27Q1 末）", "US$B", None, "=cashonly_q1+mktsec_q1", None, "Interested-party", Q10 + "（" + FACTS + " bs.cash／bs.mktSec.fy27q1）", "—")
+inp("cashonly_q1", "現金與約當現金（FY27Q1 末；只供 r_cash）", "US$B", None, 36.369, None, "Interested-party", Q10 + "（" + FACTS + " bs.cash.fy27q1）", "—")
+inp("cashonly_q2", "現金與約當現金（FY27Q2 末）", "US$B", None, 33.884, None, "Interested-party", PR_Q2 + " 資產負債表（bs.cash.fy27q2）", "已含 2026-11-04 交割的股債增資")
+inp("mktsec_q2", "有價證券（FY27Q2 末）", "US$B", None, 0.854, None, "Interested-party", PR_Q2 + " 資產負債表（bs.mktSec.fy27q2）", "—")
+inp("cash_q2", "現金與有價證券（FY27Q2 末）", "US$B", None, "=cashonly_q2+mktsec_q2", None, "Interested-party", PR_Q2 + " 資產負債表", "—")
 inp("inv_nm", "非上市投資（股權與債權；FY27Q1 末）", "US$B", None, 2.4, None, "Verified", Q10 + " 附註 1 Non-Marketable Investments：non-marketable equity securities and debt investments totaled $2.4 billion（2026-08-31；2026-05-31 為 2.3）；主要為 TikTok USDS Joint Venture LLC（權益法，持股 15%）（Gemini G-A01 第 19 批 A01-orcl-01）", "DCF 標準規格第 3a 節：非營業權益投資以帳面計入；從評價日（Val 淨借款列）與 FY2028 年底淨借款扣除，FY2028 以帳面持平計；v0.5.6 新增")
 inp("nci_q1", "非控制權益（FY27Q1 末）", "US$B", None, 0.424, None, "Verified", Q10 + " 資產負債表 Noncontrolling interests 424 百萬美元（2026-08-31；2026-05-31 為 548）（Gemini G-A01 第 19 批 A01-orcl-01）", "屬子公司少數股東（主要為 Oracle Financial Services Software、日本 Oracle），從股權價值扣除（加進淨借款）；FY2028 以帳面持平計；v0.5.6 新增")
 inp("min_cash", "最低現金", "US$B", None, 10, None, "Assumed", "沿用 v0.3.1 defaults.minCash", "循環額度 10 不列入")
@@ -176,14 +185,14 @@ inp("eq_cap", "每年新股上限（占市值）", "%", None, 0.05, None, "Assum
 inp("eq_tol", "「需要新股或高息債」判定門檻（技術容忍值）", "US$B", None, 0.05, None, "Assumed", "低於此額視為不需要", "—")
 inp("eq_disc", "新股發行折價", "%", None, 0.10, None, "Assumed", "沿用 v0.3.1 defaults.eqDisc", "—")
 inp("dps_q", "普通股每季股利", "US$／股", None, 0.50, None, "Interested-party", PR_Q1 + "（Q1 FY27 宣告）", "不回購（沿用 v0.3.1；授權餘額 6.3）")
-inp("pref_q1", "特別股股利（Q1 FY27）", "US$B", None, 0.081, None, "Interested-party", Q10 + "（" + FACTS + " is.prefDiv.fy27q1）", "—")
-inp("shd_q1", "稀釋加權股數（Q1 FY27）", "十億股", None, 3.000, None, "Interested-party", Q10 + "（" + FACTS + " sh.dilW.fy27q1）", "—")
-inp("pref27", "特別股股利：FY27 Q2–Q4", "US$B", None, 0.244, None, "Derived", "6.50% Series D $5B × 6.5% × 3 季（沿用 v0.3.1 defaults.dividend.preferred）", "FY28 0.325、FY29 0.244（2029-01-15 轉換）")
+inp("pref_h1", "特別股股利（FY27 上半年 H1）", "US$B", None, 0.163, None, "Interested-party", PR_Q2 + " 損益表六個月（Q1 0.081、Q2 0.081）", "—")
+inp("shd_h1", "稀釋加權股數（FY27 上半年 H1）", "十億股", None, 3.046, None, "Interested-party", PR_Q2 + " 損益表六個月（sh.dilW.h1fy27）", "Q2 單季 3.092")
+inp("pref27", "特別股股利：FY27 Q3–Q4", "US$B", None, 0.244, None, "Derived", "6.50% Series D $5B × 6.5% × 3 季（沿用 v0.3.1 defaults.dividend.preferred）", "FY28 0.325、FY29 0.244（2029-01-15 轉換）")
 inp("pref28", "特別股股利：FY2028", "US$B", None, 0.325, None, "Derived", "同上", "—")
 inp("pref29", "特別股股利：FY2029", "US$B", None, 0.244, None, "Derived", "同上", "—")
-inp("cfo_q1", "營運現金流（Q1 FY27）", "US$B", None, 23.103, None, "Interested-party", Q10 + "（含客戶預付 11.363）", "FY27 全年＝Q1 實績＋Q2–Q4 模型")
+inp("cfo_h1", "營運現金流（FY27 上半年 H1）", "US$B", None, 29.51, None, "Interested-party", PR_Q2 + " 現金流量表六個月（含客戶預付 11.867；cf.cfo.h1fy27）", "FY27 全年＝H1 實績＋H2 模型；Q1 23.103、Q2 6.407")
 inp("capex_q1", "資本支出（Q1 FY27）", "US$B", None, 28.499, None, "Interested-party", Q10, "—")
-inp("div_q1", "股利支付（普通股＋特別股，Q1 FY27）", "US$B", None, 1.565, None, "Interested-party", Q10, "—")
+inp("div_h1", "股利支付（普通股＋特別股，FY27 上半年 H1）", "US$B", None, 3.171, None, "Interested-party", PR_Q2 + " 現金流量表六個月（cf.div.h1fy27）", "—")
 K10CF = "Oracle FY2026 10-K 合併現金流量表（https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/R8.htm）"
 for yy, v_, det in ((2024, -0.488, "應收 −0.965、預付及其他資產 ＋0.542、應付及其他負債 −0.594、應付所得稅 −0.127、其他遞延收入 ＋0.656"),
                     (2025, -1.500, "應收 −0.653、預付及其他資產 ＋0.266、應付及其他負債 −0.608、應付所得稅 −0.659、其他遞延收入 ＋0.154"),
@@ -194,7 +203,7 @@ for yy, v_, src_ in ((2023, 49.954, "Oracle FY2024 10-K 損益表"), (2024, 52.9
 inp("nwc_r", "營運資金增加 ÷ 營收增量（預付除外；公司整體）", "%", "=MIN(-h_dnwc24/(h_rev24-h_rev23),-h_dnwc25/(h_rev25-h_rev24),-h_dnwc26/(h_rev26-h_rev25))", "=-(h_dnwc24+h_dnwc25+h_dnwc26)/(h_rev26-h_rev23)", "=MAX(-h_dnwc24/(h_rev24-h_rev23),-h_dnwc25/(h_rev25-h_rev24),-h_dnwc26/(h_rev26-h_rev25))", "Derived", "FY2024–FY2026 合計：營運資金增加 ÷ 營收增量（DCF 標準規格：FCFF 扣營運資金增加；v0.4.7 新增，驗收報告 M5）", "低／高＝三年各年比率的最小／最大；營收增量扣除預付認列（非現金營收）")
 
 PR_EX = "Oracle 新聞稿 Oracle Announces Pricing of $20 Billion of Common Stock and Senior Notes（PRNewswire 2026-11-02，https://www.prnewswire.com/news-releases/oracle-announces-pricing-of-20-billion-of-common-stock-and-senior-notes-302927244.html）"
-sec("I2. 2026-11-02 股債增資（已發生；2026-11-04 交割＝FY27Q2；評價日 2026-08-31 不動，以 pro forma 計入）")
+sec("I2. 2026-11-02 股債增資（2026-11-04 交割＝FY27Q2；v0.6.0 起已含在 2026-11-30 資產負債表，不再 pro forma 注入；本節保留為事實與 kd／r_new 的來源）")
 inp("ex_sh", "新增普通股（2026-11-04 交割）", "十億股", None, 0.086206897, None, "Verified", PR_EX + "：86,206,897 股", "發行人原文；未提超額配售選擇權（不存在於新聞稿）")
 inp("ex_px", "新股發行價", "US$", None, 116.0, None, "Verified", PR_EX + "：$116.00／股", "較 2026-10-30 收盤 130.67 折價 11.2%（二手報導）")
 inp("ex_eq_gross", "新股發行總額（毛額）", "US$B", None, "=ex_sh*ex_px", None, "Derived", "86,206,897 × 116.00＝10.000", "—")
@@ -206,8 +215,7 @@ inp("ex_nt_par", "新票據面額合計", "US$B", None, "=ex_n29+ex_n31+ex_n33+e
 inp("ex_nt_r", "新票據加權平均票息", "%", None, "=IF(ex_n29+ex_n31+ex_n33+ex_n37+ex_n46=0,0,(ex_n29*ex_c29+ex_n31*ex_c31+ex_n33*ex_c33+ex_n37*ex_c37+ex_n46*ex_c46)/(ex_n29+ex_n31+ex_n33+ex_n37+ex_n46))", None, "Derived", "面額加權：7.000%～8.650% → 7.768%", "利息＝ex_nt_par × ex_nt_r（FY2027 按交割後天數）")
 inp("ex_nt_net", "新票據淨額（扣承銷折讓與費用）", "US$B", None, 10.0, None, "Verified", PR_EX + "：「approximately $10.0 billion」", "新聞稿為約數（四捨五入到 0.1）")
 inp("ex_date", "交割日", "日期", None, "=DATE(2026,11,4)", None, "Verified", PR_EX + "：expected to close on November 4, 2026", "FY27Q2（2026-09-01～11-30）")
-inp("ex_frac", "FY2027 內交割後的年數（11-04 → 2027-05-31）", "年", None, "=(DATE(2027,5,31)-ex_date)/365", None, "Derived", "208 天 ÷ 365", "新股的加權股數、新票據利息、增資現金的利息收入")
-inp("ex_divq", "新股在 FY2027 領到的季股利次數", "次", None, 2, None, "Assumed", "Oracle 慣例：Q2 股利 10 月發放（登記日在交割前），Q3、Q4 股利 1 月、4 月發放", "—")
+inp("ex_pf", "增資 pro forma 注入開關（0＝不注入：11-30 資產負債表已含；1＝重複計入，只供拆解）", "—", None, 0, None, "Assumed", "工作單第 3 節第 2 點：增資不重複計（v0.4.4 起的 pro forma 注入改為 0，保留說明列）", "設 1 時 CF 頁 FY2027 加回已發生增資淨額、借款加新票據、股數加新股、Val 淨借款與股數同步：只用來量化「若重複計入」的錯誤幅度（報告拆解）")
 inp("fin_cap", "公司上限：FY2027–FY2030 新增資本市場融資（不含既有債再融資）", "US$B", None, 20.0, None, "Interested-party", "Oracle 投資人日新聞稿 Oracle Investor Day 2026: Accelerating Value Creation（2026-10-28，https://investor.oracle.com/investor-news/news-details/2026/Oracle-Investor-Day-2026-Accelerating-Value-Creation/default.aspx）：「limiting additional capital raises through FY30 to $20 billion」，預計股 10、債（毛額）10；另計 Q1 FY27 已完成的 ATM 20", "只作檢查列（CF 頁），不設成瀑布硬限制（判斷題預設）；本次增資已一次用完")
 
 sec("J. 評價（沿用 v0.3.1 CAPM 輸入；權重為判斷預設）")
@@ -219,29 +227,30 @@ inp("erp", "股權風險溢酬", "%", None, 0.05, None, "Assumed", "沿用 v0.3.
 inp("kd", "稅前債務成本（約 10 年期）", "%", 0.07, "=ex_c37", 0.0865, "Derived", "v0.4.7（J1）：2026-11-02 發行 8.000% 2037 年到期票據（最接近 10 年期；發行即市場價，In 頁 ex_c37）", "舊值 5.8%（2026-02 發行 5.70% 2036 票據票面）只作歷史對照；Sens 低／高＝本批 2029 年 7.00%／2046 年 8.65%")
 inp("wacc_adj", "WACC 調整（敏感度用；基準 0）", "pt", -0.01, 0.0, 0.01, "Assumed", "Sens：±1 個百分點、WACC × g 格", "—")
 inp("ronic_adj", "永續期新投資報酬率 RONIC − WACC（基準 0）", "pt", None, 0.0, 0.05, "Assumed", "修正一（F5）：RONIC＝WACC（永續成長不創造價值）", "Sens：WACC＋5pt")
-inp("val_date", "評價日（FY27Q1 季末）", "日期", None, "=DATE(2026,8,31)", None, "Verified", "FY27Q1 10-Q 資產負債表日", "—")
+inp("val_date", "評價日（FY27Q2 季末）", "日期", None, "=DATE(2026,8,31)", None, "Verified", "FY27Q1 10-Q 資產負債表日", "—")
 inp("tp_date", "目標價時點（現價日＋12 個月）", "日期", None, "=EDATE(px_date,12)", None, "Derived", "現價日＋12 個月（公式；原則第 10 節第 26 條，v0.4.7）", "評價日價值以 ke 推到本日、扣期間股利（不需驗收清單 X20）")
 inp("fy28_end", "FY2028 年底（分部加總錨定日）", "日期", None, "=DATE(2028,5,31)", None, "Verified", "會計年度 5 月底", "—")
 inp("tp_g", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "沿用 v0.3.1 valuation.g", "—")
 inp("w_dcf", "目標價中 DCF 的權重（其餘為分部加總）", "%", 0.3, 0.5, 0.7, "Assumed", "工作單預設 50%（與 AI半導體 v2「DCF＋Comparable 各半」一致；Comparable 在分部層做）", "Andy 可改")
 for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)):
     inp(f"w{s}", f"目標價情境權重 {s}", "%", None, w, None, "Assumed", "工作單預設 A 25%／B 50%／C 25%", "Andy 可改")
-PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_20261120.json"), encoding="utf-8"))   # v0.5.4 原地換價（oracle/px1120_peers.py；v0.5.3 為 peers_sw_20261113.json）
-inp("ev_crwv", "CoreWeave 企業價值（2026-11-20 近似）", "US$B", None, PXS["neocloud"]["CRWV"]["evNew"], None, "Derived", "工作單 px1120：EV 新＝EV 現行 75.33（2026-11-13，px1113 換價值）＋市值（11-13）29.30 ×（11-20 收盤 39.51 ÷ 11-13 收盤 53.13 − 1）；市值（11-13）＝34.09（2026-10-21，oracle/data/oracle_facts_20261022.json）× 53.13 ÷ 61.82；收盤取自 closes_20261109_20261120.csv；淨負債不變（近似）", "v0.5.3 為 75.33（2026-11-13）；v0.5.2 以前為 80.12（2026-10-21）")
+PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_20261214.json"), encoding="utf-8"))   # v0.6.0 換價（oracle/px1214_peers.py；同業收盤 2026-12-11，判斷題 J6）；v0.5.4–v0.5.6 為 peers_sw_20261120.json
+PXD = PXS["asOf"]
+inp("ev_crwv", f"CoreWeave 企業價值（{PXD} 近似）", "US$B", None, PXS["neocloud"]["CRWV"]["evNew"], None, "Derived", f"v0.6.0（px1214_peers.py）：EV 新＝EV 現行 {PXS['neocloud']['CRWV']['evOld']}（2026-11-20）＋市值（11-20）{PXS['neocloud']['CRWV']['mcOld']} ×（{PXD} 收盤 {PXS['neocloud']['CRWV']['closeNew']} ÷ 11-20 收盤 {PXS['neocloud']['CRWV']['closeOld']} − 1）；收盤取自 markets/prices/closes_latest.csv；淨負債不變（近似）", "v0.5.4–v0.5.6 為 67.82（2026-11-20）；v0.5.3 為 75.33（2026-11-13）")
 inp("eb_crwv", "CoreWeave 2027 年共識 EBITDA", "US$B", None, 16.656, None, "Interested-party", "coreweave/data/consensus_crwv_20260925.json FY27（MarketScreener）", "—")
-inp("ev_nbis", "Nebius 企業價值（2026-11-20 近似）", "US$B", None, PXS["neocloud"]["NBIS"]["evNew"], None, "Derived", "工作單 px1120：EV 新＝EV 現行 33.65（2026-11-13，px1113 換價值）＋市值（11-13）31.50 ×（11-20 收盤 81.31 ÷ 11-13 收盤 115.88 − 1）；市值（11-13）＝46.64（2026-10-21，oracle/data/oracle_facts_20261022.json）× 115.88 ÷ 171.57；收盤取自 closes_20261109_20261120.csv；淨負債不變（近似）", "v0.5.3 為 33.65（2026-11-13）；v0.5.2 以前為 48.79（2026-10-21）")
+inp("ev_nbis", f"Nebius 企業價值（{PXD} 近似）", "US$B", None, PXS["neocloud"]["NBIS"]["evNew"], None, "Derived", f"v0.6.0（px1214_peers.py）：EV 新＝EV 現行 {PXS['neocloud']['NBIS']['evOld']}（2026-11-20）＋市值（11-20）{PXS['neocloud']['NBIS']['mcOld']} ×（{PXD} 收盤 {PXS['neocloud']['NBIS']['closeNew']} ÷ 11-20 收盤 {PXS['neocloud']['NBIS']['closeOld']} − 1）；收盤取自 markets/prices/closes_latest.csv；淨負債不變（近似）", "v0.5.4–v0.5.6 為 24.25（2026-11-20）；v0.5.3 為 33.65（2026-11-13）")
 inp("eb_nbis", "Nebius 2027 年共識 EBITDA", "US$B", None, 6.194, None, "Interested-party", "nebius/data/consensus_nbis_20261007.json FY27（MarketScreener）", "—")
 inp("mult_oci", "OCI AI 前瞻 EV/EBITDA（neocloud 同業中位數；修正一起只作對照列）", "x", 4.81, "=MEDIAN(Val!D61:D62)", 7.88, "Derived", "CoreWeave、Nebius：EV（2026-11-20 近似；v0.5.3 為 2026-11-13，v0.5.2 以前 2026-10-21）÷ 2027 年共識 EBITDA（Val 頁同業表）", "第三家同業（IREN、WhiteFiber）EBITDA 共識：未找到；v0.3.1 為 6x [Assumed]")
 def _sw(t, nm, key):
     v = PXS["peers"][t]
-    inp(key, f"{nm} NTM EV/EBITDA", "x", None, v["new"], None, "Derived", FACTS + f" val.peer.{t.lower()}（2026-10-07 {v['old1007']}；工作單 px1113 換價至 2026-11-13 {v['old']}；工作單 px1120 換價至 2026-11-20：{v['method']}；收盤 {v['closeOld']} → {v['closeNew']}；原式（倍數 × 收盤比）對照 {v['newScaled']}）", f"2026-11-20 換價（{v['tag']}；外部稽核優化 W3-7：{'已分離淨負債' if v['separated'] else '仍為整體縮放（近似）'}）；v0.5.3 為 2026-11-13 值 {v['old']}；v0.5.2 以前為 2026-10-07 值 {v['old1007']}")
+    inp(key, f"{nm} NTM EV/EBITDA", "x", None, v["new"], None, "Derived", FACTS + f" val.peer.{t.lower()}（2026-10-07 {v['old1007']}；px1113、px1120 換價至 2026-11-20 {v['old']}；v0.6.0 px1214_peers.py 換價至 {PXD}：{v['method']}；收盤 {v['closeOld']} → {v['closeNew']}；原式（倍數 × 收盤比）對照 {v['newScaled']}）", f"{PXD} 換價（{v['tag']}；外部稽核優化 W3-7：{'已分離淨負債' if v['separated'] else '仍為整體縮放（近似）'}）；v0.5.4–v0.5.6 為 2026-11-20 值 {v['old']}；2026-10-07 原值 {v['old1007']}；同業用 {PXD} 收盤（判斷題 J6）")
 _sw("MSFT", "Microsoft", "pm_msft")
 _sw("SAP", "SAP", "pm_sap")
 _sw("CRM", "Salesforce", "pm_crm")
 _sw("ADBE", "Adobe", "pm_adbe")
 _sw("NOW", "ServiceNow", "pm_now")
-inp("mult_sw", "其餘業務（軟體、硬體、服務）前瞻 EV/EBITDA（軟體同業中位數）", "x", PXS["lo"], "=MEDIAN(pm_msft,pm_sap,pm_crm,pm_adbe,pm_now)", PXS["hi"], "Derived", "Microsoft、SAP、Salesforce、Adobe、ServiceNow NTM EV/EBITDA（報價日 2026-10-07，工作單 px1113 換價至 2026-11-13、工作單 px1120 換價至 2026-11-20；Val 頁同業表；Sens 低／高＝Salesforce／Microsoft；外部稽核優化 W3-7（2026-11-23）：MSFT、CRM 換價已分離淨負債，SAP、ADBE、NOW 仍為整體縮放（近似，repo 內無市值）；全部用原式時中位數 " + f"{PXS['medianScaled']}、低值 {PXS['loScaled']}" + "）", "硬體與服務以軟體倍數計（偏高，影響小，見報告第 5 節）")
-inp("mult_leg", "傳統業務（授權、支援、硬體、服務）前瞻 EV/EBITDA", "x", 7.5, "=MEDIAN(pm_crm,pm_adbe)", 10.5, "Derived", "軟體同業中成熟、低成長的兩家（Salesforce、Adobe；2026-11-20 換價後 " + f"{PXS['peers']['CRM']['new']}、{PXS['peers']['ADBE']['new']}" + "；CRM 已分離淨負債、ADBE 仍為整體縮放〔近似〕，兩家都用原式時為 " + f"{PXS['legacyMedianScaled']}" + "）中位數；修正一（F2／核對意見 3）", "高成長的 SaaS 與 OCI 非 AI 仍用軟體中位數")
+inp("mult_sw", "其餘業務（軟體、硬體、服務）前瞻 EV/EBITDA（軟體同業中位數）", "x", PXS["lo"], "=MEDIAN(pm_msft,pm_sap,pm_crm,pm_adbe,pm_now)", PXS["hi"], "Derived", "Microsoft、SAP、Salesforce、Adobe、ServiceNow NTM EV/EBITDA（報價日 2026-10-07，經 px1113、px1120 換價，v0.6.0 換至 " + PXD + "；Val 頁同業表；Sens 低／高＝Salesforce／Microsoft；外部稽核優化 W3-7（2026-11-23）：MSFT、CRM 換價已分離淨負債，SAP、ADBE、NOW 仍為整體縮放（近似，repo 內無市值）；全部用原式時中位數 " + f"{PXS['medianScaled']}、低值 {PXS['loScaled']}" + "）", "硬體與服務以軟體倍數計（偏高，影響小，見報告第 5 節）")
+inp("mult_leg", "傳統業務（授權、支援、硬體、服務）前瞻 EV/EBITDA", "x", 7.5, "=MEDIAN(pm_crm,pm_adbe)", 10.5, "Derived", "軟體同業中成熟、低成長的兩家（Salesforce、Adobe；" + PXD + " 換價後 " + f"{PXS['peers']['CRM']['new']}、{PXS['peers']['ADBE']['new']}" + "；CRM 已分離淨負債、ADBE 仍為整體縮放〔近似〕，兩家都用原式時為 " + f"{PXS['legacyMedianScaled']}" + "）中位數；修正一（F2／核對意見 3）", "高成長的 SaaS 與 OCI 非 AI 仍用軟體中位數")
 inp("split_mode", "其餘業務 EBITDA 拆分法（0＝成長型與傳統同利潤率 m_sw；1＝授權＋支援 m_ls、成長型以 Q1 推得）", "—", None, 0, None, "Assumed", "第二次核對意見 5：替代拆法列 Sens", "—")
 inp("m_ls", "授權＋支援利潤率（split_mode＝1 時）", "%", None, 0.85, None, "Assumed", "第二次核對意見 5（支援為高利潤率維護合約）", "—")
 inp("ai_floor", "OCI AI 企業價值取下限 0（1＝是；敏感度用）", "—", None, 0, None, "Assumed", "第二次核對意見 5：情境 C 的負值 AI 腿是否截為 0", "預設 0（保留價值毀損）")
@@ -260,7 +269,12 @@ for y, v in ((2027, 32), (2028, 73), (2029, 114), (2030, 144)):
     inp(f"go{y}", f"公司 OCI 營收路徑 FY{y}", "US$B", None, v, None, "Interested-party", "Oracle Q4 FY26 新聞稿（2026-06-10；" + FACTS + " guide.ociPath.fy26pr）", "2025-10 分析師日：FY30 OCI 166、總營收 225" if y == 2030 else "—")
 inp("g_rev27", "公司 FY2027 營收指引（下限）", "US$B", None, 90, None, "Interested-party", PR_Q1, "—")
 inp("rpo_1336", "RPO 中 13–36 個月認列的比例", "%", None, 0.37, None, "Interested-party", Q10 + "（" + FACTS + " rpo.split.fy27q1）", "12 個月內 13%、37–60 個月 34%、其後 16%")
-inp("rpo", "剩餘履約義務 RPO（FY27Q1 末）", "US$B", None, 664, None, "Interested-party", Q10 + "：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%", "OpenAI 約占一半（二手，Moody's 判斷）")
+inp("rpo", "剩餘履約義務 RPO（FY27Q2 末）", "US$B", None, 638, None, "Interested-party", PR_Q2 + "：RPO 638（年增 115）；Reuters 2026-12-14：約 15% 於 12 個月內、39% 於 13–36 個月認列", "OpenAI 約占一半（二手，Moody's 判斷）；本季因 2026-11 商務部新規移除部分合約，金額未揭露 → 不加回（判斷題 J2）")
+inp("rpo_q1", "RPO（FY27Q1 末，對照）", "US$B", None, 664, None, "Interested-party", Q10 + "：12 個月內 13%、13–36 個月 37%、37–60 個月 34%、其後 16%", "只供 Recon RPO 橋")
+inp("rpo_new", "本季新簽 AI 雲端基礎設施合約（Q2 FY27）", "US$B", None, 42, None, "Interested-party", "Reuters 2026-12-14（AOL 轉載）；" + PR_Q2, "Google、Meta 等；只供 Recon RPO 橋")
+inp("fd_pp", "公司預計遞延的前期現金支出：客戶預付", "US$B", None, 40, None, "Interested-party", PR_Q2 + "（fund.deferred）", "合計約 110＝客戶預付 40＋客戶自備硬體 45＋供應商融資 25；只作 Recon 驗證列（判斷題 J4），不改基準瀑布")
+inp("fd_hw", "公司預計遞延的前期現金支出：客戶自備硬體", "US$B", None, 45, None, "Interested-party", PR_Q2 + "（fund.deferred）", "客戶自備硬體＝Oracle 不必出資的設備；模型的資本支出未扣（只作驗證列）")
+inp("fd_vf", "公司預計遞延的前期現金支出：供應商融資", "US$B", None, 25, None, "Interested-party", PR_Q2 + "（fund.deferred）", "類負債：只列 Debt 頁備忘，不進淨借款與瀑布")
 inp("oai_annual", "Oracle–OpenAI 合約年額（約 $300bn ÷ 5 年）", "US$B／年", None, 60, None, "Interested-party", "WSJ 轉述（The Register 2025-09-11），未經當事方證實", "只作對照")
 IDAY = "Oracle 投資人日新聞稿（2026-10-28，investor.oracle.com；二手轉載 StockTitan 同文）"
 inp("gi_fcf29", "投資人日：FY2029 自由現金流目標（下限）", "US$B", None, 30.0, None, "Interested-party", IDAY + "：「free cash flow target of $30 billion+ for FY29」", "另稱 FY2028 下半年自由現金流轉正、FY2029 起成長自籌（模型只有年度，見 Recon）")
@@ -320,11 +334,13 @@ IN.freeze_panes = "D4"
 # =====================================================================================
 Q = wb.create_sheet("Q")
 Q["A1"] = "Q — 實績（十億美元）。會計年度 FY(t)＝t−1 年 6 月～t 年 5 月。藍字＝輸入；黑字＝公式。季度＝公司新聞稿「Supplemental analysis of GAAP revenues」；年度＝10-K（經查核）"
-Q["A2"] = "資料取自 oracle/data/oracle_facts_20261007.json（v0.1a 起 SEC 一手資料：10-K [Verified]、10-Q 與新聞稿 [Interested-party]）。官方報告分部（10-K 附註 13）：雲端與軟體（Cloud and software）、硬體、服務；營收線（新聞稿）：Cloud Infrastructure、Cloud Applications、Software license、Software support、Hardware、Services"
-QC = ["FY25 Q2（2024-09～11）", "FY25 Q3（～2025-02）", "FY25 Q4（～05）", "FY26 Q1（～08）", "FY26 Q2（～11）", "FY26 Q3（～2026-02）", "FY26 Q4（～05）", "FY27 Q1（2026-06～08）", "FY2024", "FY2025", "FY2026"]
+Q["A2"] = "資料取自 oracle/data/oracle_facts_20261007.json（v0.1a 起 SEC 一手資料：10-K [Verified]、10-Q 與新聞稿 [Interested-party]）；FY27 Q2 取自 oracle/data/oracle_facts_20261215.json（Q2 新聞稿；分部利潤等 10-Q 欄位待 Q2 10-Q，空白）。v0.6.0：8 季視窗後移一季（移除 FY25 Q2、新增 FY27 Q2）。官方報告分部（10-K 附註 13）：雲端與軟體（Cloud and software）、硬體、服務；營收線（新聞稿）：Cloud Infrastructure、Cloud Applications、Software license、Software support、Hardware、Services"
+QC = ["FY25 Q3（2024-12～2025-02）", "FY25 Q4（～05）", "FY26 Q1（～08）", "FY26 Q2（～11）", "FY26 Q3（～2026-02）", "FY26 Q4（～05）", "FY27 Q1（2026-06～08）", "FY27 Q2（2026-09～11）", "FY2024", "FY2025", "FY2026"]
 hdr(Q, 3, ["項目"] + QC + ["標記", "來源", "說明"])
-QK = ["fy25q2", "fy25q3", "fy25q4", "fy26q1", "fy26q2", "fy26q3", "fy26q4", "fy27q1", "fy2024", "fy2025", "fy2026"]
+QK = ["fy25q3", "fy25q4", "fy26q1", "fy26q2", "fy26q3", "fy26q4", "fy27q1", "fy27q2", "fy2024", "fy2025", "fy2026"]
 F_ = {it["id"]: it["value"] for g in json.load(open(os.path.join(HERE, "data", "oracle_facts_20261007.json"), encoding="utf-8"))["groups"].values() for it in g if isinstance(it, dict) and "id" in it}
+# v0.6.0：FY27 Q2 新聞稿事實（只取數值）
+F_.update({it["id"]: it["value"] for g in json.load(open(os.path.join(HERE, "data", "oracle_facts_20261215.json"), encoding="utf-8"))["groups"].values() for it in g if isinstance(it, dict) and isinstance(it.get("value"), (int, float))})
 SQ = "公司財報新聞稿（8-K 附件 99.1，各季）；FY2024–FY2026＝10-K"
 def fv(fid, k):
     v = F_.get(f"{fid}.{k}")
@@ -343,18 +359,18 @@ for i, (lab, fid) in enumerate(LINES):
     qline(4 + i, lab, fid)
 qline(10, "合併營收（公司揭露）", "is.rev.total")
 cols = [get_column_letter(2 + j) for j in range(11)]
-qline(11, "分部：Cloud and software（＝OCI＋SaaS＋授權＋支援）", None, tag="Derived", src=K10 + "：雲端與軟體分部營收＝雲端（IaaS＋SaaS）＋軟體（授權＋支援）", note="FY2026 58.530、Q1 FY27 17.157（10-K／10-Q 分部表）", vals=[f"=SUM({c}4:{c}7)" for c in cols])
+qline(11, "分部：Cloud and software（＝OCI＋SaaS＋授權＋支援）", None, tag="Derived", src=K10 + "：雲端與軟體分部營收＝雲端（IaaS＋SaaS）＋軟體（授權＋支援）", note="FY2026 58.530、Q1 FY27 17.157（10-K／10-Q 分部表）；Q2 FY27 19.965（新聞稿營收線加總）", vals=[f"=SUM({c}4:{c}7)" for c in cols])
 qline(12, "分部：Hardware", None, tag="Derived", src=K10, vals=[f"={c}8" for c in cols])
 qline(13, "分部：Services", None, tag="Derived", src=K10, vals=[f"={c}9" for c in cols])
 qline(14, "檢查：營收線合計 − 合併營收（應為 0）", None, tag="—", src="—", vals=[f"=SUM({c}4:{c}9)-{c}10" for c in cols])
 qline(15, "檢查：分部合計 − 合併營收（應為 0）", None, tag="—", src="—", vals=[f"=SUM({c}11:{c}13)-{c}10" for c in cols])
-SEGM = "10-K 附註 13（年度）；10-Q 附註 9（Q1 FY27 與去年同季）"
-qline(16, "分部利潤：Cloud and software", None, tag="Verified（年度）／Interested-party（季度）", src=SEGM, note="分部利潤只含直接成本，不含研發、管理、無形資產攤銷、重組、SBC、利息。FY25 Q2–Q4、FY26 Q2–Q4 季度分部利潤：未找到（10-Q 在本環境無法開啟）",
-      vals=[None, None, None, 7.691, None, None, None, 9.358, 28.514, 30.930, 34.468])
-qline(17, "分部利潤：Hardware", None, src=SEGM, note="季度（除 Q1 FY27）：未找到", vals=[None] * 7 + [0.452, 1.915, 1.918, 2.017])
-qline(18, "分部利潤：Services", None, src=SEGM, note="季度（除 Q1 FY27）：未找到", vals=[None] * 7 + [0.445, 0.916, 0.993, 1.533])
-qline(19, "分部利潤合計", None, tag="Derived", src="—", vals=[None] * 7 + [f"=SUM({c}16:{c}18)" for c in "IJKL"])
-qline(20, "未分攤費用（＝分部利潤合計 − 營業利益）", None, tag="Derived", src="—", note="研發、管理、無形資產攤銷、重組、SBC、收購相關等", vals=[None] * 7 + [f"={c}19-{c}21" for c in "IJKL"])
+SEGM = "10-K 附註 13（年度）；10-Q 附註 9（Q1 FY27 與去年同季）；Q2 FY27：待 Q2 10-Q（v0.6.1），空白"
+qline(16, "分部利潤：Cloud and software", None, tag="Verified（年度）／Interested-party（季度）", src=SEGM, note="分部利潤只含直接成本，不含研發、管理、無形資產攤銷、重組、SBC、利息。FY25 Q3–Q4、FY26 Q2–Q4 季度分部利潤：未找到（10-Q 在本環境無法開啟）；FY27 Q2：待 Q2 10-Q（PL 頁 FY2027 以 m_sw 推估 Q2，營業利益對到實績）",
+      vals=[None, None, 7.691, None, None, None, 9.358, None, 28.514, 30.930, 34.468])
+qline(17, "分部利潤：Hardware", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.452, None, 1.915, 1.918, 2.017])
+qline(18, "分部利潤：Services", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.445, None, 0.916, 0.993, 1.533])
+qline(19, "分部利潤合計", None, tag="Derived", src="—", vals=[None] * 6 + ["=SUM(H16:H18)", None] + [f"=SUM({c}16:{c}18)" for c in "JKL"])
+qline(20, "未分攤費用（＝分部利潤合計 − 營業利益）", None, tag="Derived", src="—", note="研發、管理、無形資產攤銷、重組、SBC、收購相關等；Q2 FY27 待 10-Q（PL 頁另以推估值使 H1 營業利益對到實績）", vals=[None] * 6 + ["=H19-H21", None] + [f"={c}19-{c}21" for c in "JKL"])
 qline(21, "營業利益（GAAP）", "is.ebit")
 qline(22, "檢查：分部利潤三項合計 − 公司揭露分部利潤合計（FY2026 38.018，應為 0）", None, tag="—", src=K10, vals=[None] * 10 + ["=L19-L51"])
 qline(23, "營業利益（非 GAAP）", "is.ebitNG", tag="Interested-party")
@@ -365,32 +381,32 @@ qline(27, "淨利（GAAP）", "is.ni")
 qline(28, "營運現金流", "cf.cfo")
 qline(29, "資本支出（現金）", "cf.capex")
 qline(30, "自由現金流（營運現金流 − 資本支出）", None, tag="Derived", src="—", vals=[f"={c}28-{c}29" for c in cols])
-qline(31, "股利支付（普通股＋特別股）", "cf.div", note="季度（除 Q1 FY27）：未找到（只取得年度與 Q1）")
-qline(32, "買回普通股", "cf.buyback", note="季度（除 Q1 FY27）：未找到")
+qline(31, "股利支付（普通股＋特別股）", "cf.div", note="季度（除 FY27 Q1、Q2）：未找到；Q2＝六個月 3.171 − Q1 1.565（Derived）")
+qline(32, "買回普通股", "cf.buyback", note="季度（除 Q1 FY27）：未找到；Q2 新聞稿現金流量表無買回列")
 qline(33, "檢查：自由現金流 − 公司揭露值（應為 0）", None, tag="—", src="—",
       vals=[f"={get_column_letter(2+j)}30-{F_.get('cf.fcf.'+k)/1000}" if F_.get('cf.fcf.' + k) is not None else None for j, k in enumerate(QK)])
-Q.cell(35, 1, "近四季年增率（FY26Q2–FY27Q1 合計 ÷ FY25Q2–FY26Q1 合計 − 1；Seg 頁 FY2027 起點；沿用 v0.3.1 g0 方法）").font = BOLD
+Q.cell(35, 1, "近四季年增率（FY26Q3–FY27Q2 合計 ÷ FY25Q3–FY26Q2 合計 − 1；Seg 頁 FY2027 起點；沿用 v0.3.1 g0 方法；v0.6.0 視窗後移一季）").font = BOLD
 for i, (lab, fid) in enumerate(LINES):
     rr = 36 + i
     Q.cell(rr, 1, f"{lab}：近四季年增")
     Q.cell(rr, 2, f"=SUM(F{4+i}:I{4+i})/SUM(B{4+i}:E{4+i})-1").number_format = "0.0%"
     Q.cell(rr, 13, "Derived")
 Q.cell(43, 1, "利潤率對照").font = BOLD
-Q.cell(44, 1, "Cloud and software 分部利潤率"); [Q.cell(44, 2 + j, f"={c}16/{c}11") for j, c in enumerate(cols) if c in "EIJKL"]
+Q.cell(44, 1, "Cloud and software 分部利潤率"); [Q.cell(44, 2 + j, f"={c}16/{c}11") for j, c in enumerate(cols) if c in "DHJKL"]
 Q.cell(45, 1, "FY2024 Cloud and software 分部利潤率（AI 規模化前；In 頁 m_sw 的對照）"); Q["B45"] = "=J16/J11"
 for rr in (44, 45):
     for c in range(2, 13): Q.cell(rr, c).number_format = "0.0%"
 Q.cell(47, 1, "其他實績（PL 頁引用）").font = BOLD
-qline(48, "特別股股利", None, vals=[None] * 7 + [0.081, None, None, 0.103], note="FY2026 特別股股利 103（損益表）；Q1 FY27 81")
-qline(49, "稀釋加權股數（十億股）", None, vals=[None] * 7 + [3.000, 2.823, 2.866, 2.914])
-qline(50, "稀釋 EPS（GAAP，美元）", None, vals=[None] * 7 + [1.56, 3.71, 4.34, 5.83], fmt="0.00")
+qline(48, "特別股股利", None, vals=[None] * 6 + [0.081, 0.081, None, None, 0.103], note="FY2026 特別股股利 103（損益表）；Q1、Q2 FY27 各 81")
+qline(49, "稀釋加權股數（十億股）", None, vals=[None] * 6 + [3.000, 3.092, 2.823, 2.866, 2.914])
+qline(50, "稀釋 EPS（GAAP，美元）", None, vals=[None] * 6 + [1.56, 1.58, 3.71, 4.34, 5.83], fmt="0.00")
 qline(51, "公司揭露分部利潤合計", None, vals=[None] * 10 + [38.018], note="10-K 附註 13（" + FACTS + " seg.total.margin.fy2026）")
 Q.column_dimensions["A"].width = 62
 for j in range(11): Q.column_dimensions[get_column_letter(2 + j)].width = 12
 Q.column_dimensions["M"].width = 22; Q.column_dimensions["N"].width = 60; Q.column_dimensions["O"].width = 60
 Q.freeze_panes = "B4"
 for k, rr in (("oci", 4), ("saas", 5), ("lic", 6), ("sup", 7), ("hw", 8), ("svc", 9), ("rev", 10), ("cs", 11)):
-    dn(f"q1_{k}", f"Q!$I${rr}"); dn(f"a26_{k}", f"Q!$L${rr}"); dn(f"q0_{k}", f"Q!$E${rr}")
+    dn(f"q1_{k}", f"Q!$H${rr}"); dn(f"q2_{k}", f"Q!$I${rr}"); dn(f"a26_{k}", f"Q!$L${rr}"); dn(f"q0_{k}", f"Q!$D${rr}"); dn(f"q0b_{k}", f"Q!$E${rr}")   # v0.6.0：q1＝FY27Q1（H）、q2＝FY27Q2（I）、q0／q0b＝FY26Q1／Q2
 for i, k in enumerate(("oci", "saas", "lic", "sup", "hw", "svc")):
     dn(f"g0_{k}", f"Q!$B${36+i}")
 
@@ -399,11 +415,11 @@ for i, k in enumerate(("oci", "saas", "lic", "sup", "hw", "svc")):
 # Thesis：命題模組（OCI AI 算力）
 # =====================================================================================
 TH = wb.create_sheet("Thesis")
-TH["A1"] = "Thesis — 命題模組：OCI 的已簽約 backlog（RPO 664B，OpenAI／Stargate 集中）能否以高於資金成本的報酬轉成營收與現金。只驅動 Cloud Infrastructure 營收線的「OCI AI 算力」子列；AI 資本支出接到 AI 折舊與分部利潤"
-TH["A2"] = "已連網 MW（期末）＝MIN(合約上限, 前期＋併網速度 × 期間)；計費 MW＝（平均在役 − 延誤月數 ÷ 12 × 期間新增速度）× 計費比例；每 MW 年收入＝在役世代加權 IF_HoldEcon × k；營運費用＝在役 MW × IF_OpexGW；租金＝未起租 288B 依 11 季起租、17 年直線；折舊＝Q1 在役基數＋在建工程＋新資本支出 ÷ 6 年（當年半年）"
-TCOLS = ["項目", "單位", "FY27 Q1（估計）", "FY27 Q2–Q4（模型）", "FY2027", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032", "說明"]
+TH["A1"] = "Thesis — 命題模組（v0.6.0 錨點 FY27Q2：C＝FY27 上半年實績期〔AI 部分為估計〕、D＝FY27 Q3–Q4 模型）：OCI 的已簽約 backlog（RPO 638B，OpenAI／Stargate 集中）能否以高於資金成本的報酬轉成營收與現金。只驅動 Cloud Infrastructure 營收線的「OCI AI 算力」子列；AI 資本支出接到 AI 折舊與分部利潤"
+TH["A2"] = "已連網 MW（期末）＝MIN(合約上限, 前期＋併網速度 × 期間)；計費 MW＝（平均在役 − 延誤月數 ÷ 12 × 期間新增速度）× 計費比例；每 MW 年收入＝在役世代加權 IF_HoldEcon × k；營運費用＝在役 MW × IF_OpexGW；租金＝未起租 288B 依 11 季起租、17 年直線；折舊＝Q2 在役基數（dep_q2 年化）＋在建工程（cip_q2 推估）＋新資本支出 ÷ 6 年（當年半年）"
+TCOLS = ["項目", "單位", "FY27 H1（2026-06～11，估計）", "FY27 Q3–Q4（模型）", "FY2027", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032", "說明"]
 hdr(TH, 3, TCOLS)
-TL = {"C": 0.25, "D": 0.75, "E": 1, "F": 1, "G": 1, "H": 1, "I": 1, "J": 1}
+TL = {"C": 0.5, "D": 0.5, "E": 1, "F": 1, "G": 1, "H": 1, "I": 1, "J": 1}
 TR = {}
 r = 4
 ALLC = "CDEFGHIJ"; FC = "FGHIJ"
@@ -423,7 +439,7 @@ for s in SC:
     # 期間長度
     put(TH, nr("L"), "期間長度", "年", {c: TL[c] for c in ALLC}, "0.00")
     # 已連網 MW（期末）
-    v = {"C": "=mw_q1", "D": f"=MIN({cap},mw_q1+{pace}*D{R['L']})", "E": f"=D{R['L']+1}"}
+    v = {"C": "=mw_q2", "D": f"=MIN({cap},mw_q2+{pace}*D{R['L']})", "E": f"=D{R['L']+1}"}
     prevc = {"F": "E", "G": "F", "H": "G", "I": "H", "J": "I"}
     for c in "FG": v[c] = f"=MIN({cap},{prevc[c]}{R['L']+1}+{pace}*{c}{R['L']})"
     for k_, c in enumerate("HIJ", 1):
@@ -433,23 +449,23 @@ for s in SC:
     v = {"C": f"=C{R['conn']}-mw_fy26", "D": f"=D{R['conn']}-C{R['conn']}", "E": f"=E{R['conn']}-mw_fy26"}
     for c in FC: v[c] = f"={c}{R['conn']}-{prevc[c]}{R['conn']}"
     put(TH, nr("add"), "期間新增已連網 MW", "MW", v, "#,##0")
-    v = {"C": f"=(mw_fy26+C{R['conn']})/2", "D": f"=(C{R['conn']}+D{R['conn']})/2", "E": f"=(C{{a}}*C{R['L']}+D{{a}}*D{R['L']})/E{R['L']}"}
+    v = {"C": f"=((mw_fy26+mw_q1)/2+(mw_q1+C{R['conn']})/2)/2", "D": f"=(C{R['conn']}+D{R['conn']})/2", "E": f"=(C{{a}}*C{R['L']}+D{{a}}*D{R['L']})/E{R['L']}"}
     for c in FC: v[c] = f"=({prevc[c]}{R['conn']}+{c}{R['conn']})/2"
     ra = nr("avg"); v["E"] = v["E"].replace("{a}", str(ra))
     put(TH, ra, "平均已連網 MW", "MW", v, "#,##0")
     v = {"C": f"=C{ra}", "D": f"=MAX(0,D{ra}-{dly}/12*D{R['add']}/D{R['L']})", "E": f"=(C{{x}}*C{R['L']}+D{{x}}*D{R['L']})/E{R['L']}"}
     for c in FC: v[c] = f"=MAX(0,{c}{ra}-{dly}/12*{c}{R['add']}/{c}{R['L']})"
     rl = nr("lag"); v["E"] = v["E"].replace("{x}", str(rl))
-    put(TH, rl, "延誤後平均在役 MW（Q1 為實績期，不延誤）", "MW", v, "#,##0", "延誤月數：In 頁 " + dly)
+    put(TH, rl, "延誤後平均在役 MW（H1 為實績期，不延誤）", "MW", v, "#,##0", "延誤月數：In 頁 " + dly + "；H1 平均＝兩季各自期初期末平均再平均")
     put(TH, nr("bill"), "計費 MW（× 計費比例）", "MW", {c: f"={c}{rl}*u_bill" for c in ALLC}, "#,##0")
     # 世代存量（期末）
-    TH.cell(r, 1, "世代存量（期末，MW）：Q1 末依 In 頁占比；新增依 In 頁新增組合；汰換換成 VR200").font = GREY; r += 1
+    TH.cell(r, 1, "世代存量（期末，MW）：Q1 末依 In 頁占比、Q2 新增依 FY2027 新增組合（C 欄＝Q2 末）；之後新增依 In 頁新增組合；汰換換成 VR200").font = GREY; r += 1
     for g in GEN: R[f"st_{g}"] = r + GEN.index(g)
     cR = R["conn"]; aR = R["add"]
     rf = {"H": f"C{R['st_h100']}*rf_h100_30", "I": f"C{R['st_h100']}*rf_h100_31", "J": f"C{R['st_gb200']}*rf_gb200_32"}
     for g in GEN:
         rr = R[f"st_{g}"]
-        v = {"C": f"=C{cR}*om_{g}" if g != "vr200" else "=0"}
+        v = {"C": {"h100": "=mw_q1*om_h100", "gb200": "=mw_q1*om_gb200", "gb300": f"=mw_q1*om_gb300+(C{cR}-mw_q1)*nm27_gb300", "vr200": f"=(C{cR}-mw_q1)*(1-nm27_gb300)"}[g]}
         if g in ("h100", "gb200"):
             v["D"] = f"=C{rr}"; v["E"] = f"=D{rr}"
             for c in FC: v[c] = f"={prevc[c]}{rr}" + (f"-{rf[c]}" if (g == "h100" and c in "HI") or (g == "gb200" and c == "J") else "")
@@ -466,8 +482,8 @@ for s in SC:
     put(TH, nr("stchk"), "檢查：世代存量合計 − 已連網 MW（應為 0）", "MW", {c: f"=SUM({c}{R['st_h100']}:{c}{R['st_vr200']})-{c}{cR}" for c in ALLC}, "0.000")
     # 平均世代占比 → 每 MW 錨、營運費用
     def mixsum(c, pref):
-        if c == "C":
-            return "+".join(f"om_{g}*{pref}_{g}" for g in GEN if g != "vr200")
+        if c == "C":      # v0.6.0：H1＝Q1 末（mw_q1 × 占比）與 Q2 末存量平均加權
+            return "(" + "+".join(f"(mw_q1*om_{g}+C{R['st_'+g]})*{pref}_{g}" for g in GEN if g != "vr200") + f"+C{R['st_vr200']}*{pref}_vr200)/(mw_q1+C{cR})"
         p = {"D": "C", "F": "E", "G": "F", "H": "G", "I": "H", "J": "I"}[c]
         return "(" + "+".join(f"({p}{R['st_'+g]}+{c}{R['st_'+g]})*{pref}_{g}" for g in GEN) + f")/({p}{cR}+{c}{cR})"
     v = {c: "=" + mixsum(c, "he") for c in "CDFGHIJ"}
@@ -475,7 +491,7 @@ for s in SC:
     put(TH, rh, "每 MW 錨：在役世代加權 IF_HoldEcon", "US$M／MW·年", v, "0.00", f"期初＋期末存量平均加權（Tokenomics {TKV} 基準成本）")
     put(TH, nr("pm"), "每 MW 年收入（錨 × k × k 調整）", "US$M／MW·年", {c: f"={c}{rh}*k_mix*k_adj" for c in ALLC}, "0.00", "k：In 頁 k_mix")
     v = {c: f"={c}{R['bill']}*{c}{R['pm']}*{c}{R['L']}/1000" for c in "CDFGHIJ"}; v["E"] = f"=C{r}+D{r}"
-    put(TH, nr("rev"), "OCI AI 算力營收（命題子列）", "US$B", v, "#,##0.00", "Q1 為估計（Q1 實際 OCI 7.388 的 AI 部分；其餘為非 AI 殘差）")
+    put(TH, nr("rev"), "OCI AI 算力營收（命題子列）", "US$B", v, "#,##0.00", "H1 為估計（H1 實際 OCI 17.425 的 AI 部分；其餘為非 AI 殘差）")
     v = {c: "=" + mixsum(c, "ox") for c in "CDFGHIJ"}
     rox = nr("oxm"); v["E"] = f"=(C{rox}*C{rl}*C{R['L']}+D{rox}*D{rl}*D{R['L']})/(C{rl}*C{R['L']}+D{rl}*D{R['L']})"
     put(TH, rox, "每 MW 年營運費用：在役世代加權 IF_OpexGW", "US$M／MW·年", v, "0.000")
@@ -483,14 +499,14 @@ for s in SC:
     put(TH, nr("opex"), "AI 營運費用（電費、維護、人員、稅與保險；不含折舊、租金）", "US$B", v, "#,##0.00", "延誤後在役 MW × 每 MW 營運費用")
     full = "lease_unc/lease_term"
     SQ = lambda m: f"IF({m}<=lease_q,({m})*(({m})+1)/2,lease_q*(lease_q+1)/2+(({m})-lease_q)*lease_q)"
-    v = {"C": "=0", "D": f"={full}*{SQ('lease_q0')}/(lease_q*4)", "E": "=D{}"}
+    v = {"C": f"={full}*{SQ('1')}/(lease_q*4)", "D": f"={full}*({SQ('lease_q0')}-{SQ('1')})/(lease_q*4)", "E": "=C{}+D{}"}
     for k_, c in enumerate("FGHIJ", 1):
         v[c] = f"={full}*({SQ(f'lease_q0+4*{k_}')}-{SQ(f'lease_q0+4*{k_ - 1}')})/(lease_q*4)"
     for c in "FGHIJ": v[c] += f"+MAX(0,{c}{ra}-cap_B)*{full}/(cap_B-mw_q1)"
-    rr = nr("rent"); v["E"] = f"=D{rr}"
+    rr = nr("rent"); v["E"] = f"=C{rr}+D{rr}"
     put(TH, rr, "AI 機房租金（未起租 288B 依序起租＋超過已簽範圍的新租約）", "US$B", v, "#,##0.00", "lease_q 季平均起租（第 j 季已起租 MIN(j, lease_q)／lease_q）、lease_term 年直線；平均在役超過 cap_B 的部分以同一每 MW 租金加計（修正一）")
     # 資本支出
-    v = {"C": f"=capex_q1-nonai_cx*(q1_rev-C{R['rev']})", "E": f"=capex_g27-nonai_cx*(Seg!D{{tot}}-E{R['rev']})"}
+    v = {"C": f"=capex_h1-nonai_cx*(q1_rev+q2_rev-C{R['rev']})", "E": f"=capex_g27-nonai_cx*(Seg!D{{tot}}-E{R['rev']})"}
     rcx = nr("cxg")
     v["D"] = f"=E{rcx}-C{rcx}"
     nxt = {"F": "G", "G": "H", "H": "I", "I": "J", "J": None}
@@ -498,67 +514,86 @@ for s in SC:
     for c in "HIJ": cxn[c] = cxn["G"]
     for c in FC:
         v[c] = f"=({c}{aR}*(1-lam)*{cxn[c]}" + (f"+{nxt[c]}{aR}*lam*{cxn[nxt[c]]}" if nxt[c] else f"+{c}{aR}*(1+tp_g)*lam*{cxn[c]}") + ")/1000"
-    put(TH, rcx, "AI 成長型資本支出（FY27＝指引中點 − 非 AI；其後＝新增 MW × IF_CapexIT，λ 提前付款）", "US$B", v, "#,##0.00", "FY2027：In 頁 capex_g27（三情境相同）")
+    put(TH, rcx, "AI 成長型資本支出（H1＝實績 − 非 AI；FY27＝指引中點 − 非 AI；其後＝新增 MW × IF_CapexIT，λ 提前付款）", "US$B", v, "#,##0.00", "FY2027：In 頁 capex_g27（三情境相同）")
     v = {c: "=0" for c in "CDEFG"}; v.update({"H": f"={rf['H']}*cx_vr200/1000", "I": f"={rf['I']}*cx_vr200/1000", "J": f"={rf['J']}*cx_vr200/1000"})
     put(TH, nr("cxr"), "AI 汰換資本支出（依世代年份，換成 VR200）", "US$B", v, "#,##0.00")
     put(TH, nr("cx"), "AI 資本支出合計", "US$B", {c: f"={c}{rcx}+{c}{R['cxr']}" for c in ALLC}, "#,##0.00")
     # 折舊
-    put(TH, nr("dbase"), "Q1 在役 AI 設備折舊（年率；扣汰換世代）", "US$B／年",
-        {**{c: "=(dep_q1-nonai_dep_q)*4" for c in "CDEFG"},
-         "H": f"=MAX(0,(dep_q1-nonai_dep_q)*4-rf_h100_30*C{R['st_h100']}*cx_h100/life_ai/1000)",
-         "I": f"=MAX(0,(dep_q1-nonai_dep_q)*4-(rf_h100_30+rf_h100_31)*C{R['st_h100']}*cx_h100/life_ai/1000)",
-         "J": f"=MAX(0,(dep_q1-nonai_dep_q)*4-(rf_h100_30+rf_h100_31)*C{R['st_h100']}*cx_h100/life_ai/1000-rf_gb200_32*C{R['st_gb200']}*cx_gb200/life_ai/1000)"}, "#,##0.00",
-        "Q1 折舊 3.2 − 非 AI 折舊（FY2024 水準）；汰換世代的舊折舊扣除")
-    v = {"C": f"=C{R['dbase']}*C{R['L']}", "D": f"=D{R['dbase']}*D{R['L']}+(cip_q1+D{R['cx']})/life_ai*D{R['L']}/2"}
+    put(TH, nr("dbase"), "Q2 在役 AI 設備折舊（年率；扣汰換世代）", "US$B／年",
+        {**{c: "=(dep_q2-nonai_dep_q)*4" for c in "CDEFG"},
+         "H": f"=MAX(0,(dep_q2-nonai_dep_q)*4-rf_h100_30*mw_q1*om_h100*cx_h100/life_ai/1000)",
+         "I": f"=MAX(0,(dep_q2-nonai_dep_q)*4-(rf_h100_30+rf_h100_31)*mw_q1*om_h100*cx_h100/life_ai/1000)",
+         "J": f"=MAX(0,(dep_q2-nonai_dep_q)*4-(rf_h100_30+rf_h100_31)*mw_q1*om_h100*cx_h100/life_ai/1000-rf_gb200_32*mw_q1*om_gb200*cx_gb200/life_ai/1000)"}, "#,##0.00",
+        "Q2 折舊 4.169（新聞稿推得）− 非 AI 折舊（FY2024 水準）；汰換世代的舊折舊扣除；C 欄只作對照（H1 折舊用實績）")
+    v = {"C": "=dep_q1+dep_q2-2*nonai_dep_q", "D": f"=D{R['dbase']}*D{R['L']}+(cip_q2+D{R['cx']})/life_ai*D{R['L']}/2"}
     for c in FC:
         prior = "+".join(f"{x}{R['cx']}" for x in "FGHIJ"[:"FGHIJ".index(c)])
-        v[c] = f"={c}{R['dbase']}+(cip_q1+D{R['cx']}" + (f"+{prior}" if prior else "") + f")/life_ai+{c}{R['cx']}/life_ai/2"
+        v[c] = f"={c}{R['dbase']}+(cip_q2+D{R['cx']}" + (f"+{prior}" if prior else "") + f")/life_ai+{c}{R['cx']}/life_ai/2"
     rd = nr("dep"); v["E"] = f"=C{rd}+D{rd}"
-    put(TH, rd, "AI 折舊（進分部利潤與營業利益）", "US$B", v, "#,##0.00", "在建工程 48.5 與 FY27 Q2–Q4 起的資本支出 ÷ 6 年，當年半年")
+    put(TH, rd, "AI 折舊（進分部利潤與營業利益）", "US$B", v, "#,##0.00", "H1＝Q1、Q2 實際折舊 − 非 AI；其後：在建工程（cip_q2 推估）與 FY27 H2 起的資本支出 ÷ 6 年，當年半年")
     put(TH, nr("ebitda"), "OCI AI EBITDA（租金後）", "US$B", {c: f"={c}{R['rev']}-{c}{R['opex']}-{c}{R['rent']}" for c in ALLC}, "#,##0.00")
     put(TH, nr("contrib"), "OCI AI 分部利潤貢獻（營業利益口徑）", "US$B", {c: f"={c}{R['ebitda']}-{c}{rd}" for c in ALLC}, "#,##0.00", "進 PL 頁 Cloud and software 分部利潤")
     put(TH, nr("om"), "OCI AI 營業利益率", "%", {c: f"=IF({c}{R['rev']}=0,0,{c}{R['contrib']}/{c}{R['rev']})" for c in ALLC}, "0.0%")
     # 非 AI
-    v = {"C": f"=q1_oci-C{R['rev']}", "D": f"=C{{o}}*((1+gna0)^0.25+(1+gna0)^0.5+(1+gna0)^0.75)", "E": "=C{o}+D{o}"}
+    v = {"C": f"=q1_oci+q2_oci-C{R['rev']}", "D": f"=C{{o}}/2*((1+gna0)^0.375+(1+gna0)^0.625)", "E": "=C{o}+D{o}"}
     ro = nr("oth")
     v = {k: x.replace("{o}", str(ro)) for k, x in v.items()}
     gr = ro + 1
     for i, c in enumerate(FC, 1):
         v[c] = f"={prevc[c]}{ro}*(1+{c}{gr})"
-    put(TH, ro, "OCI 其他（非 AI）營收（子列）", "US$B", v, "#,##0.00", "Q1＝實際 OCI − 命題 AI 估計（殘差）；之後依成長路徑")
+    put(TH, ro, "OCI 其他（非 AI）營收（子列）", "US$B", v, "#,##0.00", "H1＝實際 OCI − 命題 AI 估計（殘差）；H2＝H1 季均（約 Q1 末水準）× 成長 2 季（v0.6.0 由 3 季改 2 季）；之後依成長路徑")
     put(TH, nr("othg"), "  OCI 其他年增", "%", {c: f"=gna0+(gnaLT-gna0)*{i}/5" for i, c in enumerate(FC, 1)}, "0.0%")
     put(TH, nr("oci"), "Cloud Infrastructure（OCI）營收", "US$B", {c: f"={c}{R['rev']}+{c}{ro}" for c in ALLC}, "#,##0.00")
     put(TH, nr("ocim"), "OCI（含非 AI）營業利益率（非 AI 以 m_sw 計）", "%", {c: f"=({c}{R['contrib']}+(m_sw+m_adj)*{c}{ro})/{c}{R['oci']}" for c in ALLC}, "0.0%")
     # 報酬
     put(TH, nr("nopat"), "OCI AI 稅後營業利益", "US$B", {c: f"={c}{R['contrib']}*(1-etr)" for c in ALLC}, "#,##0.00")
-    v = {"C": "=(dep_q1-nonai_dep_q)*4*life_ai", "D": f"=C{{k}}+cip_q1", "E": f"=D{{k}}+D{R['cx']}"}
+    v = {"C": "=(dep_q2-nonai_dep_q)*4*life_ai", "D": f"=C{{k}}+cip_q2", "E": f"=D{{k}}+D{R['cx']}"}
     rk = nr("cap")
     v = {k_: x.replace("{k}", str(rk)) for k_, x in v.items()}
     for c in FC: v[c] = f"={prevc[c]}{rk}+{prevc[c] if prevc[c] != 'E' else 'E'}{R['cx']}*0" if False else f"={prevc[c]}{rk}+{c}{R['cx']}"
     v["F"] = f"=E{rk}+F{R['cx']}"
-    put(TH, rk, "AI 累計投入資本（毛額，期末）", "US$B", v, "#,##0.0", "Q1 在役基數（年折舊 × 6）＋在建工程＋其後資本支出；機房以租賃取得不計")
+    put(TH, rk, "AI 累計投入資本（毛額，期末）", "US$B", v, "#,##0.0", "Q2 在役基數（年折舊 × 6）＋在建工程（cip_q2）＋其後資本支出；機房以租賃取得不計；C 欄＝在役基數、D 欄＝加在建工程（E 起才是期末）")
     put(TH, nr("roic"), "AI 增量 ROIC（稅後營業利益 ÷ 期初投入資本毛額）", "%", {c: f"={c}{R['nopat']}/{prevc[c]}{rk}" for c in FC}, "0.0%", "對照 Val 頁 WACC")
     TR[s] = R
     r += 1
 # Q1 校準：m_sw（只用情境 B 的 Q1 估計；三情境 Q1 相同）
 rr = TH.max_row + 1
 RB = TR["B"]
-TH.cell(rr + 1, 1, "Q1 FY27 校準（三情境 Q1 相同）：Cloud and software 分部中「OCI AI 以外」的利潤率 m_sw").font = BOLD
-CAL = rr + 2
-TH.cell(CAL, 1, "Q1 分部利潤 − 命題 OCI AI 貢獻（估計）"); TH[f"C{CAL}"] = f"=Q!I16-C{RB['contrib']}"
-TH.cell(CAL + 1, 1, "Q1 分部營收 − 命題 OCI AI 營收（估計）"); TH[f"C{CAL+1}"] = f"=Q!I11-C{RB['rev']}"
+TH.cell(rr + 1, 1, "Q1 FY27 校準（三情境 Q1 相同；v0.6.0 起 C 欄改為 H1，Q1 估計另算於本節，公式同 v0.5.6 的 C 欄）：Cloud and software 分部中「OCI AI 以外」的利潤率 m_sw（Q2 分部利潤待 10-Q，校準維持 Q1）").font = BOLD
+Q1C = rr + 2      # Q1 估計：平均在役、每 MW 錨、營收、營運費用、折舊、貢獻
+_q1avg = "(mw_fy26+mw_q1)/2"
+_q1anc = "(" + "+".join(f"om_{g}*he_{g}" for g in GEN if g != "vr200") + ")"
+_q1ox = "(" + "+".join(f"om_{g}*ox_{g}" for g in GEN if g != "vr200") + ")"
+for i, (lab, f_, fmt) in enumerate((("Q1 估計：平均已連網 MW", f"={_q1avg}", "#,##0"),
+                                    ("Q1 估計：OCI AI 算力營收（平均 MW × 計費比例 × 每 MW 錨 × k × 0.25 年）", f"={_q1avg}*u_bill*{_q1anc}*k_mix*k_adj*0.25/1000", "#,##0.000"),
+                                    ("Q1 估計：AI 營運費用", f"={_q1avg}*{_q1ox}*0.25/1000", "#,##0.000"),
+                                    ("Q1 估計：AI 折舊（Q1 折舊 − 非 AI）", "=dep_q1-nonai_dep_q", "#,##0.000"),
+                                    ("Q1 估計：OCI AI 分部利潤貢獻（Q1 無未起租租金）", f"=C{rr+3}-C{rr+4}-C{rr+5}", "#,##0.000"))):
+    TH.cell(Q1C + i, 1, lab); TH[f"C{Q1C+i}"] = f_; TH[f"C{Q1C+i}"].number_format = fmt
+Q1REV, Q1CON = f"Thesis!$C${Q1C+1}", f"Thesis!$C${Q1C+4}"
+CAL = Q1C + 5
+TH.cell(CAL, 1, "Q1 分部利潤 − 命題 OCI AI 貢獻（估計）"); TH[f"C{CAL}"] = f"=Q!H16-C{Q1C+4}"
+TH.cell(CAL + 1, 1, "Q1 分部營收 − 命題 OCI AI 營收（估計）"); TH[f"C{CAL+1}"] = f"=Q!H11-C{Q1C+1}"
 TH.cell(CAL + 2, 1, "m_sw（In 頁引用）"); TH[f"C{CAL+2}"] = f"=C{CAL}/C{CAL+1}"; TH[f"C{CAL+2}"].number_format = "0.0%"
 TH.cell(CAL + 3, 1, "對照：FY2024 雲端與軟體分部利潤率（AI 規模化前）"); TH[f"C{CAL+3}"] = "=Q!B45"; TH[f"C{CAL+3}"].number_format = "0.0%"
-TH.cell(CAL + 4, 1, "對照：Q1 OCI 非 AI 殘差占 OCI 比例（v0.3.1 區間 12–30%）"); TH[f"C{CAL+4}"] = f"=C{RB['oth']}/q1_oci"; TH[f"C{CAL+4}"].number_format = "0.0%"
+TH.cell(CAL + 4, 1, "對照：Q1 OCI 非 AI 殘差占 OCI 比例（v0.3.1 區間 12–30%）"); TH[f"C{CAL+4}"] = f"=(q1_oci-C{Q1C+1})/q1_oci"; TH[f"C{CAL+4}"].number_format = "0.0%"
 for x in range(CAL, CAL + 2): TH[f"C{x}"].number_format = "#,##0.000"
 M_SW_CELL = f"Thesis!C{CAL+2}"
 for _r in range(4, IN.max_row + 1):
     if IN.cell(_r, 1).value == "m_sw" and "m_sw" not in OVR: IN.cell(_r, 5).value = "=" + M_SW_CELL
+# v0.6.0：Q2 末在建工程推估（投入資本守恆；判斷題 J8）＝cip_q1＋Q2 AI 資本支出 −（dep_q2 − dep_q1）× 4 × life_ai
+CIP = CAL + 5
+TH.cell(CIP, 1, "Q2 AI 資本支出（估計）＝Q2 資本支出 − 非 AI ×（Q2 營收 − Q2 OCI AI 營收估計〔H1 − Q1〕）")
+TH[f"C{CIP}"] = f"=(capex_h1-capex_q1)-nonai_cx*(q2_rev-(C{RB['rev']}-C{Q1C+1}))"; TH[f"C{CIP}"].number_format = "#,##0.000"
+TH.cell(CIP + 1, 1, "cip_q2（In 頁引用；將就：缺 Q2 在建工程，待 Q2 10-Q）＝cip_q1＋上列 −（dep_q2 − dep_q1）× 4 × life_ai")
+TH[f"C{CIP+1}"] = f"=cip_q1+C{CIP}-(dep_q2-dep_q1)*4*life_ai"; TH[f"C{CIP+1}"].number_format = "#,##0.000"
+for _r in range(4, IN.max_row + 1):
+    if IN.cell(_r, 1).value == "cip_q2" and "cip_q2" not in OVR: IN.cell(_r, 5).value = f"=Thesis!C{CIP+1}"
 # RPO 轉換檢查
-RP = CAL + 6
+RP = CIP + 3
 TH.cell(RP, 1, "RPO 轉換檢查（命題的對照列；不作校準）").font = BOLD
 hdr(TH, RP + 1, ["項目", "單位", "A", "B", "C", "說明"])
-TH.cell(RP + 2, 1, "RPO 13–36 個月部分的年化認列（約 FY2028Q2–FY2030Q1）"); TH.cell(RP + 2, 2, "US$B／年")
+TH.cell(RP + 2, 1, "RPO 13–36 個月部分的年化認列（約 FY2028Q3–FY2030Q2）"); TH.cell(RP + 2, 2, "US$B／年")
 for j, s in enumerate(SC): TH.cell(RP + 2, 3 + j, "=rpo*rpo_1336/2").number_format = "#,##0.0"
 TH.cell(RP + 2, 6, "RPO 含所有合約（OCI、SaaS、支援）；OpenAI 約一半（二手）")
 TH.cell(RP + 3, 1, "模型 FY2029 OCI AI 營收 ÷ RPO 年化認列"); TH.cell(RP + 3, 2, "x")
@@ -596,8 +631,8 @@ TH.freeze_panes = "C4"
 # Seg：營收分部層
 # =====================================================================================
 SG = wb.create_sheet("Seg")
-SG["A1"] = "Seg — 營收分部層：營收線（公司新聞稿）→ 官方報告分部（10-K 附註 13：Cloud and software、Hardware、Services）→ 合併營收。FY2026 為實績（Q 頁）；FY2027＝Q1 實績＋Q2–Q4 模型；延伸到 FY2032"
-SG["A2"] = "驅動：OCI AI 算力＝Thesis 頁命題模組；OCI 其他＝成長路徑；SaaS、授權、支援、硬體、服務＝FY2027 為 Q1 實績＋去年 Q2–Q4 ×（1＋近四季年增率），其後線性收斂到 In 頁長期年增（三情境相同）。核對列：子列合計＝母列、分部合計＝合併營收"
+SG["A1"] = "Seg — 營收分部層：營收線（公司新聞稿）→ 官方報告分部（10-K 附註 13：Cloud and software、Hardware、Services）→ 合併營收。FY2026 為實績（Q 頁）；FY2027＝H1 實績（Q1＋Q2）＋Q3–Q4 模型（v0.6.0）；延伸到 FY2032"
+SG["A2"] = "驅動：OCI AI 算力＝Thesis 頁命題模組；OCI 其他＝成長路徑；SaaS、授權、支援、硬體、服務＝FY2027 為 H1 實績＋去年 Q3–Q4 ×（1＋近四季年增率），其後線性收斂到 In 頁長期年增（三情境相同）。核對列：子列合計＝母列、分部合計＝合併營收"
 YH = ["項目", "單位"] + [f"FY{y}" + ("A" if y == 2026 else "") for y in YRS] + ["說明"]
 hdr(SG, 3, YH)
 r = 4
@@ -607,7 +642,7 @@ OTH = (("saas", "Cloud Applications（SaaS）"), ("lic", "Software license"), ("
 for k, lab in OTH:
     rv, rg = r, r + 1
     SG.cell(rv, 1, lab); SG.cell(rv, 2, "US$B"); SG.cell(rg, 1, f"  {lab} 年增"); SG.cell(rg, 2, "%")
-    SG[f"C{rv}"] = f"=a26_{k}"; SG[f"D{rv}"] = f"=q1_{k}+(a26_{k}-q0_{k})*(1+g0_{k})"
+    SG[f"C{rv}"] = f"=a26_{k}"; SG[f"D{rv}"] = f"=q1_{k}+q2_{k}+(a26_{k}-q0_{k}-q0b_{k})*(1+g0_{k})"
     SG[f"D{rg}"] = f"=D{rv}/C{rv}-1"
     for i, y in enumerate(range(2028, 2033), 1):
         c = yc(y); p = yc(y - 1)
@@ -615,7 +650,7 @@ for k, lab in OTH:
         SG[f"{c}{rv}"] = f"={p}{rv}*(1+{c}{rg})"
     for c in "CDEFGHI":
         SG[f"{c}{rv}"].number_format = "#,##0.000"; SG[f"{c}{rg}"].number_format = "0.0%"
-    SG.cell(rv, 10, "FY2027＝Q1 實績＋（FY2026 − FY26Q1）×（1＋近四季年增率 Q 頁）；FY2028 起年增率線性收斂到 In 頁 gLT_" + k)
+    SG.cell(rv, 10, "FY2027＝H1 實績（Q1＋Q2）＋（FY2026 − FY26Q1 − FY26Q2）×（1＋近四季年增率 Q 頁）；FY2028 起年增率線性收斂到 In 頁 gLT_" + k)
     SGC[k] = rv; r += 2
 r += 1
 SR = {}
@@ -658,7 +693,7 @@ for s in SC:
 # =====================================================================================
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 三情境損益（十億美元；EPS 美元）。分部營收（Seg 頁）→ 分部利潤（Cloud and software＝OCI AI 貢獻〔Thesis 頁，含 AI 折舊與租金〕＋其餘營收 × m_sw；硬體、服務＝營收 × FY2026 利潤率）→ 減未分攤費用＝GAAP 營業利益 → 利息、稅 → 淨利 → EPS（GAAP）"
-PL["A2"] = "FY2026 為實績；FY2027＝Q1 實績＋Q2–Q4 模型。持股評價損益：預測期設 0。EPS 為 GAAP 稀釋口徑（共識 GAAP EPS 對照見 Recon）"
+PL["A2"] = "FY2026 為實績；FY2027＝H1 實績＋Q3–Q4 模型（v0.6.0；Q2 分部利潤待 10-Q：以 m_sw 推估，未分攤費用取殘差，使 H1 營業利益＝實績 6.728＋7.430）。持股評價損益：預測期設 0。EPS 為 GAAP 稀釋口徑（共識 GAAP EPS 對照見 Recon）"
 hdr(PL, 3, YH)
 r = 4
 PL.cell(r, 1, "分部核對（三情境合計絕對差；每年度應為 0）").font = BOLD; r += 1
@@ -686,15 +721,18 @@ for s in SC:
     prow("rev", "合併營收", {c: f"=Seg!{c}{G['tot']}" for c in "CDEFGHI"})
     prow("revg", "  合併營收年增", {c: f"={c}{R['rev']}/{p}{R['rev']}-1" for c, p in zip("DEFGHI", "CDEFGH")}, "0.0%", unit="%")
     msw = "(m_sw+m_adj)"
-    v = {"C": "=Q!L16", "D": f"=Q!I16+Thesis!D{T['contrib']}+{msw}*((D{R['cs']}-Q!I11)-Thesis!D{T['rev']})"}
+    # v0.6.0：FY2027＝Q1 實績＋Q2 推估（Q2 OCI AI 貢獻＝H1 − Q1 估計；其餘 × m_sw）＋H2 模型
+    q2cs = f"((Thesis!C{T['contrib']}-{Q1CON})+{msw}*(Q!I11-(Thesis!C{T['rev']}-{Q1REV})))"
+    v = {"C": "=Q!L16", "D": f"=Q!H16+{q2cs}+Thesis!D{T['contrib']}+{msw}*((D{R['cs']}-Q!H11-Q!I11)-Thesis!D{T['rev']})"}
     for y in range(2028, 2033): v[yc(y)] = f"=Thesis!{tc(y)}{T['contrib']}+{msw}*({yc(y)}{R['cs']}-Thesis!{tc(y)}{T['rev']})"
     prow("mcs", "分部利潤：Cloud and software", v, note="OCI AI 貢獻（Thesis，含 AI 折舊與租金）＋（分部營收 − OCI AI 營收）× m_sw")
     prow("mcs_ai", "  其中：OCI AI 貢獻（命題）", {yc(y): f"=Thesis!{tc(y)}{T['contrib']}" for y in FY})
-    prow("mhw", "分部利潤：Hardware", {"C": "=Q!L17", "D": f"=Q!I17+m_hw*(D{R['shw']}-Q!I12)", **{yc(y): f"=m_hw*{yc(y)}{R['shw']}" for y in range(2028, 2033)}})
-    prow("msvc", "分部利潤：Services", {"C": "=Q!L18", "D": f"=Q!I18+m_svc*(D{R['ssvc']}-Q!I13)", **{yc(y): f"=m_svc*{yc(y)}{R['ssvc']}" for y in range(2028, 2033)}})
+    prow("mhw", "分部利潤：Hardware", {"C": "=Q!L17", "D": f"=Q!H17+m_hw*(D{R['shw']}-Q!H12)", **{yc(y): f"=m_hw*{yc(y)}{R['shw']}" for y in range(2028, 2033)}})
+    prow("msvc", "分部利潤：Services", {"C": "=Q!L18", "D": f"=Q!H18+m_svc*(D{R['ssvc']}-Q!H13)", **{yc(y): f"=m_svc*{yc(y)}{R['ssvc']}" for y in range(2028, 2033)}})
     prow("mtot", "分部利潤合計", {c: f"={c}{R['mcs']}+{c}{R['mhw']}+{c}{R['msvc']}" for c in "CDEFGHI"})
     prow("mcsr", "  Cloud and software 分部利潤率", {c: f"={c}{R['mcs']}/{c}{R['cs']}" for c in "CDEFGHI"}, "0.0%", unit="%")
-    prow("un", "未分攤費用（研發、管理、攤銷、SBC 等）", {"C": "=Q!L20", "D": "=Q!I20*(1+3*un_rr)", **{yc(y): f"={yc(y-1)}{r}*(1+un_g)" for y in range(2028, 2033)}}, note="FY2027＝Q1 實績 ×（1＋3 × un_rr）；其後年增 un_g")
+    q2un = f"({q2cs}+m_hw*Q!I12+m_svc*Q!I13-Q!I21)"
+    prow("un", "未分攤費用（研發、管理、攤銷、SBC 等）", {"C": "=Q!L20", "D": f"=Q!H20+{q2un}+Q!H20*2*un_rr", **{yc(y): f"={yc(y-1)}{r}*(1+un_g)" for y in range(2028, 2033)}}, note="FY2027＝Q1 實績＋Q2 推估（Q2 分部利潤推估 − Q2 營業利益實績 7.430，殘差）＋Q1 實績 × 2 × un_rr；其後年增 un_g")
     prow("oi", "營業利益（GAAP）", {c: f"={c}{R['mtot']}-{c}{R['un']}" for c in "CDEFGHI"})
     prow("oim", "  營業利益率", {c: f"={c}{R['oi']}/{c}{R['rev']}" for c in "CDEFGHI"}, "0.0%", unit="%")
     prow("ociom", "  OCI AI 營業利益率（命題）", {yc(y): f"=Thesis!{tc(y)}{T['om']}" for y in FY}, "0.0%", unit="%")
@@ -703,15 +741,15 @@ for s in SC:
     prow("pti", "稅前利益", {"C": f"=Q!L27/(1-Q!L26*0+0.1262)" if False else None, **{yc(y): f"={yc(y)}{R['oi']}-{yc(y)}{R['int']}+{yc(y)}{R['ii']}" for y in FY}}, note="其他收益與持股評價損益：預測期設 0")
     prow("tax", "所得稅", {yc(y): f"={yc(y)}{R['pti']}*etr" for y in FY})
     prow("ni", "淨利", {"C": "=Q!L27", **{yc(y): f"={yc(y)}{R['pti']}-{yc(y)}{R['tax']}" for y in FY}})
-    prow("pref", "特別股股利", {"C": "=Q!L48", "D": "=pref_q1+pref27", "E": "=pref28", "F": "=pref29", "G": "=0", "H": "=0", "I": "=0"}, note="FY27 Q1 實績 0.081＋Q2–Q4；2029-01-15 強制轉換")
+    prow("pref", "特別股股利", {"C": "=Q!L48", "D": "=pref_h1+pref27", "E": "=pref28", "F": "=pref29", "G": "=0", "H": "=0", "I": "=0"}, note="FY27 H1 實績 0.163＋Q3–Q4；2029-01-15 強制轉換")
     prow("nic", "歸屬普通股淨利", {c: f"={c}{R['ni']}-{c}{R['pref']}" for c in "CDEFGHI"})
     prow("sh", "稀釋股數", {"C": "=Q!L49", **{yc(y): f"=CF!{yc(y)}{{shd}}" for y in FY}}, unit="十億股")
     prow("eps", "EPS（GAAP 稀釋）", {"C": "=Q!L50", **{yc(y): f"={yc(y)}{R['nic']}/{yc(y)}{R['sh']}" for y in FY}}, "0.00", unit="US$")
     prow("epsg", "  EPS 年增", {c: f"={c}{R['eps']}/{p}{R['eps']}-1" for c, p in zip("DEFGHI", "CDEFGH")}, "0.0%", unit="%")
-    v = {"C": "=Q!L24", "D": f"=Q!I24+Thesis!D{T['dep']}+nonai_dep_q*3+amort*0.75"}
-    for y in range(2028, 2033): v[yc(y)] = f"=Thesis!{tc(y)}{T['dep']}+nonai_dep_q*({yc(y)}{R['rev']}-Thesis!{tc(y)}{T['rev']})/(q1_rev-Thesis!C{T['rev']})+amort"
-    prow("da", "折舊與攤銷（D&A）", v, note="AI 折舊（Thesis）＋非 AI 折舊（FY2024 水準每季 0.782，隨非 AI 營收相對 Q1 等比例）＋無形資產攤銷")
-    prow("sbc", "股份基礎給付（SBC）", {"C": "=Q!L25", "D": "=sbc_q1*(1+3*un_rr)", **{yc(y): f"={yc(y-1)}{r}*(1+un_g)" for y in range(2028, 2033)}})
+    v = {"C": "=Q!L24", "D": f"=Q!H24+Q!I24+Thesis!D{T['dep']}+nonai_dep_q*2+amort*0.5"}
+    for y in range(2028, 2033): v[yc(y)] = f"=Thesis!{tc(y)}{T['dep']}+nonai_dep_q*({yc(y)}{R['rev']}-Thesis!{tc(y)}{T['rev']})/((q1_rev+q2_rev-Thesis!C{T['rev']})/2)+amort"
+    prow("da", "折舊與攤銷（D&A）", v, note="FY2027＝H1 實績＋H2：AI 折舊（Thesis）＋非 AI 折舊（FY2024 水準每季 0.782；其後隨非 AI 營收相對 H1 季均等比例）＋無形資產攤銷（新聞稿攤銷表）")
+    prow("sbc", "股份基礎給付（SBC）", {"C": "=Q!L25", "D": "=sbc_q1+sbc_q2+sbc_q1*2*un_rr", **{yc(y): f"={yc(y-1)}{r}*(1+un_g)" for y in range(2028, 2033)}})
     prow("ebitda", "EBITDA（營業利益＋D&A）", {c: f"={c}{R['oi']}+{c}{R['da']}" for c in "CDEFGHI"})
     prow("aebitda", "調整後 EBITDA（＋SBC；共識與同業口徑）", {c: f"={c}{R['ebitda']}+{c}{R['sbc']}" for c in "CDEFGHI"})
     prow("chk", "檢查：FY2026 營業利益 − 公司揭露 20.606（應為 0）", {"C": f"=C{R['oi']}-Q!L21"}, "0.000")
@@ -735,7 +773,7 @@ PL.freeze_panes = "C4"
 # =====================================================================================
 CF = wb.create_sheet("CF")
 CF["A1"] = "CF — 現金流與融資瀑布（收支模組）。營運現金＝淨利＋D&A＋SBC＋客戶預付流入 − 預付認列（非現金營收）；資本支出＝AI（Thesis）＋非 AI；自由現金流扣股利後的缺口依序由現金（保留最低 10）→ 投資級債（租賃調整後槓桿 ≤ 4.5×）→ 新股（每年 ≤ 市值 5%）→ 高息債 補足"
-CF["A2"] = "FY2027＝Q1 實績＋Q2–Q4 模型（瀑布只計 Q2–Q4，起點為 Q1 末現金）。v0.4.4：2026-11-04 交割的股債增資（新股淨額 9.9＋票據淨額 10.0）以「已發生」列入 FY2027 現金，先於瀑布；票據面額 10.0 進借款、票息 7.77% 進利息；新股 0.0862 十億股進股數與股利。利息以期初餘額計（不循環）。租賃負債＝在帳 43.8＋已起租的未起租租約現值（17 年、5.7%）"
+CF["A2"] = "FY2027＝H1 實績＋Q3–Q4 模型（瀑布只計 Q3–Q4，起點為 Q2 末〔2026-11-30〕現金；v0.6.0）。2026-11-04 交割的股債增資已含在 11-30 資產負債表的現金、借款與股數，不再另外注入（「已發生增資淨額」列改為 0，ex_pf＝1 時才重複計入，只供拆解）；新票據 10.0 的票息 7.77% 另計利息。利息以期初餘額計（不循環）。租賃負債＝在帳 43.8＋已起租的未起租租約現值（17 年、5.7%）"
 hdr(CF, 3, ["項目", "單位", "情境 A", "情境 B", "情境 C", "說明"])
 GATE = 4
 CF.cell(GATE, 1, "收支關卡：自由現金流扣股利（五年合計）"); CF.cell(GATE, 2, "US$B")
@@ -750,7 +788,7 @@ CF.cell(GATE + 8, 1, "FY2027–FY2030 模型外部融資合計（已發生增資
 CF.cell(GATE + 9, 1, "對照：公司上限（投資人日 2026-10-28，FY2027–FY2030 新增融資 ≤ 20；Interested-party）"); CF.cell(GATE + 9, 2, "US$B")
 CF.cell(GATE + 10, 1, "超出公司上限（＞0＝模型需要的融資超過公司承諾；不設成硬限制）"); CF.cell(GATE + 10, 2, "US$B")
 CF.cell(GATE + 11, 1, "超出上限的年份（瀑布另需外部融資的年度，FY2027–FY2030）"); CF.cell(GATE + 11, 2, "—")
-CF.cell(GATE + 8, 6, "增資以毛額計（新股 86,206,897 × 116＋票據面額 10.0）；公司上限不含既有債到期再融資（模型的到期借款以原利率展延，亦不計入）")
+CF.cell(GATE + 8, 6, "增資以毛額計（新股 86,206,897 × 116＋票據面額 10.0；v0.6.0 起已在 Q2 末資產負債表，本列仍計入以對照公司上限）；公司上限不含既有債到期再融資（模型的到期借款以原利率展延，亦不計入）；Q2 新聞稿：公司稱 FY27–FY30 資金已足")
 CF.cell(GATE, 6, "FY2027–FY2031 自由現金流 − 普通股與特別股股利 的合計（負值＝需外部融資；地圖收支關卡讀這一列）")
 r = 17
 CFH = r
@@ -773,15 +811,15 @@ for s in SC:
     R.update(RR)
     def F(k): return RR[k]
     vals = {}
-    L = {"D": 0.75, **{yc(y): 1 for y in range(2028, 2033)}}
+    L = {"D": 0.5, **{yc(y): 1 for y in range(2028, 2033)}}
     # 期間長度
-    CF.cell(F("L"), 1, "瀑布期間長度（FY2027 只計 Q2–Q4）"); CF.cell(F("L"), 2, "年")
+    CF.cell(F("L"), 1, "瀑布期間長度（FY2027 只計 Q3–Q4）"); CF.cell(F("L"), 2, "年")
     for c, v in L.items(): CF[f"{c}{F('L')}"] = v
     crow_ = lambda k, lab, vals, fmt="#,##0.000", note=None, unit="US$B": (CF.cell(F(k), 1, lab), CF.cell(F(k), 2, unit), [setattr(CF[f"{c}{F(k)}"], "value", v) or setattr(CF[f"{c}{F(k)}"], "number_format", fmt) for c, v in vals.items() if v is not None], CF.cell(F(k), 10, note) if note else None)
     crow_("ni", "淨利", {c: f"=PL!{c}{P['ni']}" for c in "CDEFGHI"})
     crow_("da", "折舊與攤銷", {c: f"=PL!{c}{P['da']}" for c in "CDEFGHI"})
     crow_("sbc", "SBC（非現金）", {c: f"=PL!{c}{P['sbc']}" for c in "CDEFGHI"})
-    crow_("ppin", "客戶預付流入（AI 資本支出 × 覆蓋比）", {"D": f"=prepay_cov*Thesis!D{T['cx']}", **{yc(y): f"=prepay_cov*Thesis!{tc(y)}{T['cx']}" for y in range(2028, 2033)}}, note="FY2027 只計 Q2–Q4（Q1 實績 11.363 已在營運現金流）")
+    crow_("ppin", "客戶預付流入（AI 資本支出 × 覆蓋比）", {"D": f"=prepay_cov*Thesis!D{T['cx']}", **{yc(y): f"=prepay_cov*Thesis!{tc(y)}{T['cx']}" for y in range(2028, 2033)}}, note="FY2027 只計 Q3–Q4（H1 實績 11.867 已在營運現金流）")
     v = {}
     CC = "DEFGHI"
     for i, c in enumerate(CC):
@@ -791,23 +829,23 @@ for s in SC:
             k_ = i - j
             f_ += f"+{x}{F('ppin')}/prepay_yrs*MAX(0,MIN({k_},prepay_yrs)-MIN({k_ - 1},prepay_yrs))"
         v[c] = f_
-    crow_("pprec", "預付認列（非現金營收，自營運現金扣除）", v, note="期初餘額自 FY27Q2 起、各年新流入自次年起，皆依 prepay_yrs 年直線（一般化）")
+    crow_("pprec", "預付認列（非現金營收，自營運現金扣除）", v, note="期初餘額（Q2 末 16.459）自 FY27Q3 起、各年新流入自次年起，皆依 prepay_yrs 年直線（一般化）")
     crow_("nwc", "營運資金增加（預付除外；公司整體）", {"D": f"=nwc_r*(PL!D{P['rev']}-D{F('pprec')}/D{F('L')}-PL!C{P['rev']})*D{F('L')}",
                                               **{yc(y): f"=nwc_r*((PL!{yc(y)}{P['rev']}-{yc(y)}{F('pprec')})-(PL!{yc(y-1)}{P['rev']}-{yc(y-1)}{F('pprec')}/{yc(y-1)}{F('L')}))" for y in range(2028, 2033)}},
-          note="v0.4.7：nwc_r ×（營收 − 預付認列）的年增量；FY2027 只計 Q2–Q4（× 0.75），Q1 實績已在營運現金流")
-    crow_("cfo", "營運現金流", {"C": "=Q!L28", "D": f"=cfo_q1+(D{F('ni')}-Q!I27)+(D{F('da')}-Q!I24)+(D{F('sbc')}-sbc_q1)+D{F('ppin')}-D{F('pprec')}-D{F('nwc')}",
+          note="v0.4.7：nwc_r ×（營收 − 預付認列）的年增量；FY2027 只計 Q3–Q4（× 0.5），H1 實績已在營運現金流")
+    crow_("cfo", "營運現金流", {"C": "=Q!L28", "D": f"=cfo_h1+(D{F('ni')}-Q!H27-Q!I27)+(D{F('da')}-Q!H24-Q!I24)+(D{F('sbc')}-sbc_q1-sbc_q2)+D{F('ppin')}-D{F('pprec')}-D{F('nwc')}",
                                **{yc(y): f"={yc(y)}{F('ni')}+{yc(y)}{F('da')}+{yc(y)}{F('sbc')}+{yc(y)}{F('ppin')}-{yc(y)}{F('pprec')}-{yc(y)}{F('nwc')}" for y in range(2028, 2033)}},
-         note="FY2027＝Q1 實績 23.103＋Q2–Q4；v0.4.7 起扣營運資金增加（上一列）")
+         note="FY2027＝H1 實績 29.510＋Q3–Q4（H2 淨利、D&A、SBC 以全年模型 − H1 實績）；v0.4.7 起扣營運資金增加（上一列）")
     crow_("cxai", "資本支出：AI（Thesis）", {yc(y): f"=Thesis!{tc(y)}{T['cx']}" for y in FY})
     crow_("cxna", "資本支出：非 AI", {"D": f"=capex_g27-D{F('cxai')}", **{yc(y): f"=nonai_cx*(PL!{yc(y)}{P['rev']}-Thesis!{tc(y)}{T['rev']})" for y in range(2028, 2033)}})
-    crow_("cx", "資本支出合計", {"C": "=Q!L29", **{yc(y): f"={yc(y)}{F('cxai')}+{yc(y)}{F('cxna')}" for y in FY}}, note="FY2027＝公司指引中點 92.5（含 Q1 實績 28.499）")
+    crow_("cx", "資本支出合計", {"C": "=Q!L29", **{yc(y): f"={yc(y)}{F('cxai')}+{yc(y)}{F('cxna')}" for y in FY}}, note="FY2027＝公司指引中點 92.5（含 H1 實績 59.324；Q2 新聞稿重申 90–95）")
     crow_("fcf", "自由現金流", {c: f"={c}{F('cfo')}-{c}{F('cx')}" for c in "CDEFGHI"})
-    crow_("div", "股利（普通股＋特別股）", {"C": "=Q!L31", "D": f"=div_q1+dps_q*3*D{F('sh0')}+dps_q*ex_divq*ex_sh+pref27", **{yc(y): f"=dps_q*4*{yc(y)}{F('sh0')}+PL!{yc(y)}{P['pref']}" for y in range(2028, 2033)}})
+    crow_("div", "股利（普通股＋特別股）", {"C": "=Q!L31", "D": f"=div_h1+dps_q*2*(D{F('sh0')}+ex_pf*ex_sh)+pref27", **{yc(y): f"=dps_q*4*{yc(y)}{F('sh0')}+PL!{yc(y)}{P['pref']}" for y in range(2028, 2033)}})
     crow_("fcfd", "自由現金流扣股利", {c: f"={c}{F('fcf')}-{c}{F('div')}" for c in "CDEFGHI"})
     # 瀑布
-    crow_("cash0", "期初現金（FY2027＝Q1 末）", {"D": "=cash_q1", **{yc(y): f"={yc(y-1)}{F('cash1')}" for y in range(2028, 2033)}})
-    crow_("flow", "融資前現金流（FY2027 只計 Q2–Q4）", {"D": f"=D{F('fcfd')}-(cfo_q1-capex_q1-div_q1)", **{yc(y): f"={yc(y)}{F('fcfd')}" for y in range(2028, 2033)}})
-    crow_("exf", "已發生增資淨額（2026-11-04 交割：新股 9.9＋票據 10.0）", {"D": "=ex_eq_net+ex_nt_net", **{yc(y): "=0" for y in range(2028, 2033)}}, note="v0.4.4：以已發生計入 FY2027，先於瀑布；模型原本在 FY2027 沒有另外假設的融資（瀑布按缺口內生），不重複計入")
+    crow_("cash0", "期初現金（FY2027＝Q2 末）", {"D": "=cash_q2", **{yc(y): f"={yc(y-1)}{F('cash1')}" for y in range(2028, 2033)}})
+    crow_("flow", "融資前現金流（FY2027 只計 Q3–Q4）", {"D": f"=D{F('fcfd')}-(cfo_h1-capex_h1-div_h1)", **{yc(y): f"={yc(y)}{F('fcfd')}" for y in range(2028, 2033)}})
+    crow_("exf", "已發生增資淨額（2026-11-04 交割：新股 9.9＋票據 10.0；v0.6.0 起為 0）", {"D": "=ex_pf*(ex_eq_net+ex_nt_net)", **{yc(y): "=0" for y in range(2028, 2033)}}, note="v0.6.0：增資已含在 Q2 末現金 33.884（期初現金列），本列改為 0 以免重複計入（工作單第 3 節第 2 點）；ex_pf＝1 只供拆解")
     crow_("need", "外部融資需求（扣除可動用現金與已發生增資後）", {c: f"=MAX(0,-({c}{F('flow')}+{c}{F('cash0')}+{c}{F('exf')}-min_cash))" for c in "DEFGHI"})
     crow_("ebr", "EBITDA＋租金（槓桿分母）", {c: f"=PL!{c}{P['ebitda']}+Thesis!{tc(int('20'+str(26+'CDEFGHI'.index(c))))}{T['rent']}*0+rent_on" for c in "DEFGHI"}, note="EBITDA 已扣 AI 租金；加回 AI 租金與在帳租金")
     for c in "DEFGHI":
@@ -821,10 +859,10 @@ for s in SC:
         CF[f"{c}{F('lease')}"].number_format = "#,##0.0"
     CF.cell(F("lease"), 1, "租賃負債（在帳＋已起租的未起租租約現值，期末）"); CF.cell(F("lease"), 2, "US$B")
     CF.cell(F("lease"), 10, "期末已起租比例＝MIN(1,(lease_q0＋4 × 年數)÷ lease_q)；在帳部分持平（判斷）")
-    crow_("cap", "投資級債可新增額度", {c: f"=MAX(0,lev_max*{c}{F('ebr')}/{c}{F('L')}-{c}{F('lease')}-({'debt_q1' if c == 'D' else chr(ord(c)-1)+str(F('igc'))}+{'0' if c == 'D' else ''}))" for c in "DEFGHI"},
+    crow_("cap", "投資級債可新增額度", {c: f"=MAX(0,lev_max*{c}{F('ebr')}/{c}{F('L')}-{c}{F('lease')}-({'debt_q2' if c == 'D' else chr(ord(c)-1)+str(F('igc'))}+{'0' if c == 'D' else ''}))" for c in "DEFGHI"},
          note="lev_max ×（EBITDA＋租金，年化）− 租賃負債 − 既有借款")
     for c in "DEFGHI":
-        prev_debt = "(debt_q1+ex_nt_par)" if c == "D" else f"(debt_q1+ex_nt_par+{chr(ord(c)-1)}{F('igc')})"
+        prev_debt = "(debt_q2+ex_pf*ex_nt_par)" if c == "D" else f"(debt_q2+ex_pf*ex_nt_par+{chr(ord(c)-1)}{F('igc')})"
         CF[f"{c}{F('cap')}"] = f"=MAX(0,lev_max*{c}{F('ebr')}-{c}{F('lease')}-{prev_debt})"
     crow_("ig", "新增投資級債", {c: f"=MIN({c}{F('need')},{c}{F('cap')})" for c in "DEFGHI"})
     crow_("eq", "新股", {c: f"=MIN({c}{F('need')}-{c}{F('ig')},eq_cap*px*{c}{F('sh0')}*{c}{F('L')})" for c in "DEFGHI"})
@@ -834,14 +872,14 @@ for s in SC:
     crow_("cash1", "期末現金", {c: f"={c}{F('cash0')}+{c}{F('flow')}+{c}{F('exf')}+{c}{F('ig')}+{c}{F('eq')}+{c}{F('hy')}" for c in "DEFGHI"})
     crow_("igc", "累計新增投資級債（期末）", {"D": f"=D{F('ig')}", **{yc(y): f"={yc(y-1)}{F('igc')}+{yc(y)}{F('ig')}" for y in range(2028, 2033)}})
     crow_("hyc", "累計高息債（期末）", {"D": f"=D{F('hy')}", **{yc(y): f"={yc(y-1)}{F('hyc')}+{yc(y)}{F('hy')}" for y in range(2028, 2033)}})
-    crow_("debt", "借款合計（期末；含 2026-11 新票據 10.0）", {c: f"=debt_q1+ex_nt_par+{c}{F('igc')}+{c}{F('hyc')}" for c in "DEFGHI"})
+    crow_("debt", "借款合計（期末；Q2 末帳面已含 2026-11 新票據 10.0）", {c: f"=debt_q2+ex_pf*ex_nt_par+{c}{F('igc')}+{c}{F('hyc')}" for c in "DEFGHI"})
     crow_("lev", "調整後槓桿（借款＋租賃負債）÷（EBITDA＋租金）", {c: f"=({c}{F('debt')}+{c}{F('lease')})/{c}{F('ebr')}" for c in "DEFGHI"}, "0.00", unit="x")
     crow_("sh0", "期初普通股（十億股）", {"D": "=sh_out", **{yc(y): f"={yc(y-1)}{F('sh1')}" for y in range(2028, 2033)}}, unit="十億股")
     crow_("neweq", "新發行股數", {c: f"={c}{F('eq')}/(px*(1-eq_disc))" for c in "DEFGHI"}, unit="十億股")
-    crow_("sh1", "期末普通股", {c: f"={c}{F('sh0')}+{c}{F('neweq')}" + ("+ex_sh" if c == "D" else "") + ("+mcps_sh" if c == "F" else "") for c in "DEFGHI"}, unit="十億股", note="FY2027 加 2026-11-04 新股 0.0862；FY2029 加強制轉換特別股 0.031")
-    crow_("shd", "稀釋股數（平均＋選擇權）", {"D": f"=(0.75*(D{F('sh0')}+D{F('sh1')}-ex_sh)/2+0.25*shd_q1)+opt_dil*0.75+ex_sh*ex_frac", **{yc(y): f"=({yc(y)}{F('sh0')}+{yc(y)}{F('sh1')})/2+opt_dil" for y in range(2028, 2033)}}, unit="十億股", note="FY2027 混合 Q1 實績稀釋加權 3.000；新股按交割後年數 ex_frac 加權")
-    crow_("int", "利息費用", {"D": f"=int_q1+r_old*debt_q1*0.75+ex_nt_r*ex_nt_par*ex_frac", **{yc(y): f"=r_old*debt_q1+ex_nt_r*ex_nt_par+r_new*{yc(y-1)}{F('igc')}+r_junk*{yc(y-1)}{F('hyc')}" for y in range(2028, 2033)}}, note="FY2027＝Q1 實績 1.428＋Q2–Q4＋新票據（7.77%，交割後）；瀑布新債以期初餘額計息")
-    crow_("ii", "利息收入", {"D": f"=ii_q1+r_cash*D{F('cash0')}*0.75+r_cash*D{F('exf')}*ex_frac", **{yc(y): f"=r_cash*{yc(y)}{F('cash0')}" for y in range(2028, 2033)}})
+    crow_("sh1", "期末普通股", {c: f"={c}{F('sh0')}+{c}{F('neweq')}" + ("+ex_pf*ex_sh" if c == "D" else "") + ("+mcps_sh" if c == "F" else "") for c in "DEFGHI"}, unit="十億股", note="期初（sh_out）已含 2026-11-04 新股 0.0862；FY2029 加強制轉換特別股 0.031")
+    crow_("shd", "稀釋股數（平均＋選擇權）", {"D": f"=0.5*shd_h1+0.5*((D{F('sh0')}+D{F('sh1')})/2+ex_pf*ex_sh+opt_dil)", **{yc(y): f"=({yc(y)}{F('sh0')}+{yc(y)}{F('sh1')})/2+opt_dil" for y in range(2028, 2033)}}, unit="十億股", note="FY2027＝H1 實績稀釋加權 3.046 與 H2 平均（含選擇權）各半")
+    crow_("int", "利息費用", {"D": f"=Q!H26+Q!I26+(r_old*(debt_q2-ex_nt_par)+ex_nt_r*ex_nt_par*(1+ex_pf))*0.5", **{yc(y): f"=r_old*(debt_q2-ex_nt_par)+ex_nt_r*ex_nt_par*(1+ex_pf)+r_new*{yc(y-1)}{F('igc')}+r_junk*{yc(y-1)}{F('hyc')}" for y in range(2028, 2033)}}, note="FY2027＝H1 實績 2.959＋Q3–Q4（既有借款 × r_old＋新票據 10.0 × 7.77%）；瀑布新債以期初餘額計息")
+    crow_("ii", "利息收入", {"D": f"=ii_q1*2+r_cash*(D{F('cash0')}+D{F('exf')})*0.5", **{yc(y): f"=r_cash*{yc(y)}{F('cash0')}" for y in range(2028, 2033)}}, note="FY2027＝Q1 實績 0.306 × 2（將就：Q2 利息收入待 10-Q，沿用 Q1）＋Q3–Q4")
     r = base + len(rows_spec)
     CR_[s] = R; r += 1
 # 回填 PL 的 CF 參照
@@ -879,21 +917,21 @@ CF.freeze_panes = "C4"
 # =====================================================================================
 V = wb.create_sheet("Val")
 V["A1"] = "Val — 目標價（現價日＋12 個月；日期與期間見第 12、15 列）＝DCF（UFCF、WACC）50%＋分部加總 50%（OCI AI 以 AI 模組自身 DCF 計，同業倍數版列對照；SaaS 與 OCI 非 AI × 軟體同業倍數；授權、支援、硬體、服務 × 成熟軟體倍數）；情境權重 A 25%／B 50%／C 25%（判斷預設，Andy 可改）"
-V["A2"] = "評價日 2026-08-31（FY27Q1 資產負債表）；v0.4.4 起股數、現金、借款以 2026-11-04 交割的股債增資作 pro forma（FY27Q2 資產負債表尚未公布）。SBC 口徑（F2）：DCF 以 GAAP 營業利益計（SBC 視為現金成本、股數不另計稀釋）；分部加總的 EBITDA 加回 SBC（與同業倍數同口徑）。淨借款含融資租賃 9.185；營業租賃不列（UFCF 已扣租金）。永續期：RONIC＝WACC（F5），AI 折舊＝穩態汰換"
+V["A2"] = "評價日 2026-11-30（FY27Q2 資產負債表，Q2 新聞稿；v0.6.0）：現金、借款、股數已含 2026-11-04 交割的股債增資，不再 pro forma；融資租賃、非控制權益、非上市投資沿用 Q1 10-Q（待 Q2 10-Q）。SBC 口徑（F2）：DCF 以 GAAP 營業利益計（SBC 視為現金成本、股數不另計稀釋）；分部加總的 EBITDA 加回 SBC（與同業倍數同口徑）。淨借款含融資租賃 9.185；營業租賃不列（UFCF 已扣租金）。永續期：RONIC＝WACC（F5），AI 折舊＝穩態汰換"
 hdr(V, 3, ["項目", "單位", "數值", "", "", "說明"])
 def vrow(row, lab, unit, val, fmt="#,##0.00", note=None):
     V.cell(row, 1, lab); V.cell(row, 2, unit)
     if val is not None:
         V.cell(row, 3, val).number_format = fmt
     if note: V.cell(row, 6, note)
-vrow(4, "現價", "US$", "=px", note='="In 頁 px（"&TEXT(px_date,"yyyy-mm-dd")&" 收盤，Yahoo Finance）；v0.5.3 為 2026-11-13 收盤 125.35、v0.4.5 為 2026-11-03 收盤 126.19、v0.4.3 為 2026-10-26 收盤 126.06"')
+vrow(4, "現價", "US$", "=px", note='="In 頁 px（"&TEXT(px_date,"yyyy-mm-dd")&" 收盤，財報公布前；Motley Fool 報價框與 HK MoneyClub 盤後反推互核）；v0.5.4–v0.5.6 為 2026-11-20 收盤 101.19、v0.5.3 為 2026-11-13 收盤 125.35"')
 vrow(5, "股權成本 ke（CAPM：rf＋β × ERP；β 為 Blume 調整）", "%", "=rf+beta*erp", "0.00%")
 vrow(6, "稅後債務成本（約 10 年期）", "%", "=kd*(1-etr)", "0.00%")
-vrow(7, "股權市值（現價 ×（流通股＋2026-11 新股））", "US$B", "=px*(sh_out+ex_sh)", "#,##0.0")
-vrow(8, "負債（借款本金＋2026-11 新票據＋融資租賃）", "US$B", "=debt_q1+ex_nt_par+finlease_q1", "#,##0.0")
+vrow(7, "股權市值（現價 × 流通股〔已含 2026-11 新股〕）", "US$B", "=px*(sh_out+ex_pf*ex_sh)", "#,##0.0")
+vrow(8, "負債（Q2 末借款〔已含 2026-11 新票據〕＋融資租賃）", "US$B", "=debt_q2+ex_pf*ex_nt_par+finlease_q1", "#,##0.0")
 vrow(9, "WACC（＋wacc_adj，敏感度用，基準 0）", "%", "=(C7*C5+C8*C6)/(C7+C8)+wacc_adj", "0.00%", "修正一（F4）：Blume β、約 10 年期 kd、負債含融資租賃（強制轉換特別股視為股權）")
-vrow(10, "淨借款（借款＋新票據＋融資租賃＋非控制權益 − 現金 − 增資淨額 − 非上市投資；FY27Q1 末 pro forma）", "US$B", "=debt_q1+ex_nt_par+finlease_q1+nci_q1-cash_q1-ex_eq_net-ex_nt_net-inv_nm", "#,##0.0", "修正一：含融資租賃（F6）；v0.4.4：加 2026-11-04 增資（票據面額 10.0 − 票據淨額 10.0 − 新股淨額 9.9）；v0.5.6：扣非上市投資 2.4、加非控制權益 0.424（10-Q 2026-08-31；Gemini G-A01 第 19 批 A01-orcl-01）")
-vrow(11, "完全稀釋股數（流通＋2026-11 新股＋選擇權＋強制轉換特別股）", "十億股", "=sh_out+ex_sh+opt_dil+mcps_sh", "0.000")
+vrow(10, "淨借款（借款＋融資租賃＋非控制權益 − 現金 − 非上市投資；FY27Q2 末）", "US$B", "=debt_q2+finlease_q1+nci_q1-cash_q2-inv_nm+ex_pf*(ex_nt_par-ex_eq_net-ex_nt_net)", "#,##0.0", "修正一：含融資租賃（F6）；v0.5.6：扣非上市投資 2.4、加非控制權益 0.424（10-Q 2026-08-31；Gemini G-A01 第 19 批 A01-orcl-01；v0.6.0 沿用，待 Q2 10-Q）；v0.6.0：借款與現金改用 Q2 新聞稿資產負債表，2026-11 增資已在帳上（不再 pro forma）")
+vrow(11, "完全稀釋股數（流通〔已含 2026-11 新股〕＋選擇權＋強制轉換特別股）", "十億股", "=sh_out+ex_pf*ex_sh+opt_dil+mcps_sh", "0.000")
 vrow(12, "折現期間：目標價時點距評價日", "年", "=(tp_date-val_date)/365.25", "0.000", "In 頁 val_date → tp_date（評價日＝最近一季資產負債表日）")
 vrow(15, "持有期間：目標價時點距現價日", "年", "=(tp_date-px_date)/365.25", "0.000", '="現價日 "&TEXT(px_date,"yyyy-mm-dd")&" → 目標價時點 "&TEXT(tp_date,"yyyy-mm-dd")&"；上檔空間為此期間的報酬，非年化（原則第 10 節第 5 條）"')
 vrow(13, "FY2028 年底距目標價時點", "年", "=(fy28_end-tp_date)/365.25", "0.000", "分部加總錨定日 → 目標價時點")
@@ -903,14 +941,14 @@ for nm, ref in (("ke", "Val!$C$5"), ("wacc", "Val!$C$9"), ("netdebt0", "Val!$C$1
 r = 16
 V.cell(r, 1, "0.1 DCF（無槓桿自由現金流，WACC；SBC 為現金成本）").font = BOLD; r += 1
 hdr(V, r, ["項目", "折現年數 t"] + [f"情境 {s}" for s in SC] + ["說明"]); r += 1
-TT = {2027: 0.375, 2028: 1.25, 2029: 2.25, 2030: 3.25, 2031: 4.25, 2032: 5.25}
+TT = {2027: 0.25, 2028: 1.0, 2029: 2.0, 2030: 3.0, 2031: 4.0, 2032: 5.0}   # v0.6.0：評價日 2026-11-30，FY2027 剩 Q3–Q4（期中 0.25 年）
 DC = {}
 for y in FY:
-    V.cell(r, 1, f"  UFCF FY{y}" + ("（Q2–Q4）" if y == 2027 else "")); V.cell(r, 2, TT[y]).number_format = "0.000"
+    V.cell(r, 1, f"  UFCF FY{y}" + ("（Q3–Q4）" if y == 2027 else "")); V.cell(r, 2, TT[y]).number_format = "0.000"
     for j, s in enumerate(SC):
         P = PR_[s]; T = TR[s]; C_ = CR_[s]; c = yc(y)
         if y == 2027:
-            f = f"=(PL!D{P['oi']}-Q!I21)*(1-etr)+(PL!D{P['da']}-Q!I24)-(CF!D{C_['cx']}-capex_q1)+CF!D{C_['ppin']}-CF!D{C_['pprec']}-CF!D{C_['nwc']}"
+            f = f"=(PL!D{P['oi']}-Q!H21-Q!I21)*(1-etr)+(PL!D{P['da']}-Q!H24-Q!I24)-(CF!D{C_['cx']}-capex_h1)+CF!D{C_['ppin']}-CF!D{C_['pprec']}-CF!D{C_['nwc']}"
         else:
             f = f"=PL!{c}{P['oi']}*(1-etr)+PL!{c}{P['da']}-CF!{c}{C_['cx']}+CF!{c}{C_['ppin']}-CF!{c}{C_['pprec']}-CF!{c}{C_['nwc']}"
         V.cell(r, 3 + j, f).number_format = "#,##0.00"
@@ -921,7 +959,7 @@ for j, s in enumerate(SC):
     P = PR_[s]; T = TR[s]
     V.cell(r, 3 + j, f"=(PL!I{P['oi']}+Thesis!J{T['dep']}-Thesis!J{T['conn']}*cx_vr200/life_ai/1000)*(1-etr)").number_format = "#,##0.00"
 V.cell(r, 6, "穩態 AI 折舊＝穩態汰換資本支出＝已連網 MW × VR200 每 MW 資本支出 ÷ 年限（修正一：取代 FY2032 帳面 AI 折舊）"); DC["tvb"] = r; r += 1
-V.cell(r, 1, "  永續價值（FY2032 年底，t＝5.75；NOPAT ×(1＋g)×(1 − g ÷ RONIC) ÷ (WACC − g)）"); V.cell(r, 2, 5.75)
+V.cell(r, 1, "  永續價值（FY2032 年底，t＝5.5；NOPAT ×(1＋g)×(1 − g ÷ RONIC) ÷ (WACC − g)）"); V.cell(r, 2, 5.5)
 for j in range(3):
     cc = get_column_letter(3 + j)
     V.cell(r, 3 + j, f"={cc}{DC['tvb']}*(1+tp_g)*(1-tp_g/ronic)/(wacc-tp_g)").number_format = "#,##0.0"
@@ -957,8 +995,8 @@ DC["v12"] = r; r += 2
 V.cell(r, 1, "0.2 分部加總（FY2029 EBITDA × 前瞻倍數；OCI AI 以 AI 模組 DCF）").font = BOLD; r += 1
 hdr(V, r, ["同業", "代號", "EV（US$B）", "前瞻 EV/EBITDA", "日期", "來源與標記"]); r += 1
 V.cell(r, 1, "OCI AI 同業（neocloud）：EV ÷ 2027 年共識 EBITDA（修正一起只作對照列）").font = GREY; r += 1
-for nm, tk, ev, eb, dt, src in (("CoreWeave", "CRWV", "ev_crwv", "eb_crwv", "2026-11-20", "In 頁 ev_crwv、eb_crwv（MarketScreener，Interested-party）"),
-                                ("Nebius", "NBIS", "ev_nbis", "eb_nbis", "2026-11-20", "In 頁 ev_nbis、eb_nbis（MarketScreener，Interested-party）")):
+for nm, tk, ev, eb, dt, src in (("CoreWeave", "CRWV", "ev_crwv", "eb_crwv", PXD, "In 頁 ev_crwv、eb_crwv（MarketScreener，Interested-party）"),
+                                ("Nebius", "NBIS", "ev_nbis", "eb_nbis", PXD, "In 頁 ev_nbis、eb_nbis（MarketScreener，Interested-party）")):
     V.cell(r, 1, nm); V.cell(r, 2, tk); V.cell(r, 3, f"={ev}").number_format = "#,##0.0"
     V.cell(r, 4, f"={ev}/{eb}").number_format = "0.00"; V.cell(r, 5, dt); V.cell(r, 6, src); r += 1
 OCI_PEERS = (r - 2, r - 1)
@@ -968,7 +1006,7 @@ V.cell(r, 7, "原式（倍數 × 收盤比）對照").font = GREY; r += 1      #
 SW0 = r
 for nm, tk, m in (("Microsoft", "MSFT", "=pm_msft"), ("SAP", "SAP", "=pm_sap"), ("Salesforce", "CRM", "=pm_crm"), ("Adobe", "ADBE", "=pm_adbe"), ("ServiceNow", "NOW", "=pm_now")):
     V.cell(r, 1, nm); V.cell(r, 2, tk); c = V.cell(r, 4, m); c.number_format = "0.00"
-    V.cell(r, 5, "2026-11-20（換價）"); V.cell(r, 6, f"oracle/data/oracle_facts_20261007.json val.peer.{tk.lower()}（EV ÷ 共識 EBITDA 時間加權，2026-10-07；工作單 px1113 換價至 2026-11-13（{PXS['peers'][tk]['old']}）、工作單 px1120 換價至 2026-11-20：" + ("已分離淨負債（EV 只有市值部分隨股價變；W3-7）" if PXS['peers'][tk]['separated'] else "倍數 × 收盤比——仍為整體縮放（近似；repo 內無市值，等於假設淨負債隨股價等比例變動）") + f"，2026-10-07 原值 {PXS['peers'][tk]['old1007']}；Derived）；會計口徑："
+    V.cell(r, 5, f"{PXD}（換價）"); V.cell(r, 6, f"oracle/data/oracle_facts_20261007.json val.peer.{tk.lower()}（EV ÷ 共識 EBITDA 時間加權，2026-10-07；px1113、px1120 換價至 2026-11-20（{PXS['peers'][tk]['old']}）、v0.6.0 px1214_peers.py 換價至 {PXD}：" + ("已分離淨負債（EV 只有市值部分隨股價變；W3-7）" if PXS['peers'][tk]['separated'] else "倍數 × 收盤比——仍為整體縮放（近似；repo 內無市值，等於假設淨負債隨股價等比例變動）") + f"，2026-10-07 原值 {PXS['peers'][tk]['old1007']}；Derived）；會計口徑："
                                      + ("IFRS 16（租賃費用不在 EBITDA 內）" if tk == "SAP" else "US GAAP（營業租賃費用在 EBITDA 內）"))
     V.cell(r, 7, PXS["peers"][tk]["newScaled"]).number_format = "0.00"; r += 1
 SW_PEERS = (SW0, r - 1)
@@ -999,7 +1037,7 @@ vr("ev_oci", "OCI AI 企業價值（AI 模組 DCF，FY2028 年底；主值）", 
 vr("ev_ocim", "  對照：OCI AI 企業價值（× neocloud 倍數 mult_oci）", "US$B", lambda s: f"={col(s)}{SO_['e_oci']}*mult_oci*mult_adj", "#,##0.0", note="v0.4 原主值；只作對照")
 vr("e_rest", "FY2029 其餘業務調整後 EBITDA（合併調整後 EBITDA − OCI AI；SBC 加回）", "US$B", lambda s: f"=PL!F{PR_[s]['aebitda']}-{col(s)}{SO_['e_oci']}", note="SBC 加回（與同業倍數同口徑，F2）")
 vr("mg", "  成長型利潤率（split_mode＝0：m_sw；＝1：由 Q1 分部利潤扣授權＋支援 m_ls 後推得）", "%",
-   lambda s: f"=IF(split_mode=1,((m_sw+m_adj)*(Q!I11-Thesis!C{TR['B']['rev']})-m_ls*(q1_lic+q1_sup))/(q1_saas+Thesis!C{TR['B']['oth']}),m_sw+m_adj)", "0.0%")
+   lambda s: f"=IF(split_mode=1,((m_sw+m_adj)*(Q!H11-{Q1REV})-m_ls*(q1_lic+q1_sup))/(q1_saas+q1_oci-{Q1REV}),m_sw+m_adj)", "0.0%")
 vr("ml", "  授權＋支援利潤率（split_mode＝0：m_sw；＝1：m_ls）", "%", lambda s: "=IF(split_mode=1,m_ls,m_sw+m_adj)", "0.0%")
 vr("g_sh", "  其中成長型（SaaS＋OCI 非 AI）占比（依分部利潤貢獻分攤）", "%",
    lambda s: f"={col(s)}{SO_['mg']}*(PL!F{PR_[s]['saas']}+PL!F{PR_[s]['oth']})/({col(s)}{SO_['mg']}*(PL!F{PR_[s]['saas']}+PL!F{PR_[s]['oth']})+{col(s)}{SO_['ml']}*(PL!F{PR_[s]['lic']}+PL!F{PR_[s]['sup']})+m_hw*PL!F{PR_[s]['hw']}+m_svc*PL!F{PR_[s]['svc']})", "0.0%")
@@ -1032,7 +1070,7 @@ wsum = lambda row: f"=wA*C{row}+wB*D{row}+wC*E{row}"
 cr("dcf", "DCF 目標價（情境加權）", "US$", wsum(DC["v12"]))
 cr("comp", "Comparable 目標價（市場主流同業法）：分部加總混合版——OCI AI 以 AI 模組 DCF", "US$", wsum(SO_["v12"]), note="不是純同業法（v0.4.7 改名，驗收報告 H3）：OCI AI 以 AI 模組 DCF（neocloud 同業只有 2 家，不符「至少 3 家」）；SaaS 與 OCI 非 AI × 軟體倍數；傳統業務 × 成熟軟體倍數；情境加權。純倍數版見下方「對照」列")
 cr("tp", "目標價（DCF 與 Comparable 加權）", "US$", f"=w_dcf*C{r-2}+(1-w_dcf)*C{r-1}", fill=True, note='="DCF 權重 "&TEXT(w_dcf,"0%")&"、分部加總權重 "&TEXT(1-w_dcf,"0%")&"；情境權重 A／B／C "&TEXT(wA,"0%")&"／"&TEXT(wB,"0%")&"／"&TEXT(wC,"0%")')
-cr("px", "現價（2026-11-20）", "US$", "=px", note="v0.5.3：2026-11-13 收盤 125.35；v0.5.2 以前：2026-11-05 收盤 115.16；v0.4.5：2026-11-03 收盤 126.19；v0.4.3：2026-10-26 收盤 126.06")
+cr("px", "現價（2026-12-14）", "US$", "=px", note="v0.5.4–v0.5.6：2026-11-20 收盤 101.19；v0.5.3：2026-11-13 收盤 125.35；v0.5.2 以前：2026-11-05 收盤 115.16")
 cr("cons", "市場共識目標價", "US$", "=cons_tp", note="S&P（43 家平均，2026-10-20）；Interested-party")
 cr("up", "上檔空間：加權目標價", "%", f"=C{CON['tp']}/px-1", "0.0%", fill=True)
 cr("upc", "上檔空間：Comparable 目標價", "%", f"=C{CON['comp']}/px-1", "0.0%")
@@ -1083,8 +1121,10 @@ for y in (2027, 2028, 2029):
     rec(f"資本支出 FY{y} vs 共識", f"=cx{y}", lambda s, y=y: f"=CF!{yc(y)}{CR_[s]['cx']}", "MarketScreener（2026-10-07 值）", "模型只建已簽站點（上限 8,778 MW-IT），FY2029 起資本支出低於共識：觀點（見報告第 5 節）")
 for y in (2027, 2028, 2029):
     rec(f"自由現金流 FY{y} vs 共識（差距以金額計）", f"=cf{y}", lambda s, y=y: f"=CF!{yc(y)}{CR_[s]['fcf']}", "MarketScreener（2026-10-07 值）", "", pct=False)
-rec("FY2027 營收 vs 公司指引下限 90", "=g_rev27", lambda s: f"=PL!D{PR_[s]['rev']}", "Q1 FY27 新聞稿", "指引為下限")
-rec("FY2027 資本支出 vs 公司指引 90–95", "=capex_g27", lambda s: f"=CF!D{CR_[s]['cx']}", "Q1 FY27 法說（二手）", "本版以指引中點為錨（恆等）")
+rec("FY2027 營收 vs 公司指引下限 90", "=g_rev27", lambda s: f"=PL!D{PR_[s]['rev']}", "Q2 FY27 新聞稿（重申 >90）", "指引為下限")
+rec("FY2027 資本支出 vs 公司指引 90–95", "=capex_g27", lambda s: f"=CF!D{CR_[s]['cx']}", "Q2 FY27 新聞稿（重申 90–95）", "本版以指引中點為錨（恆等）；下半年隱含 30.7–35.7（指引 − H1 實績 59.324）")
+rec("FY2027 下半年自由現金流 vs 公司說法約 −5（差距以金額計；驗證列，不校準）", -5, lambda s: f"=CF!D{CR_[s]['fcf']}-(cfo_h1-capex_h1)", "Q2 FY27 新聞稿、Reuters 2026-12-14", "公司稱下半年 FCF 約 −5（資本支出提前）；模型＝FY2027 全年 FCF − H1 實績 −29.814", pct=False)
+rec("Q3 FY27 營收年增 vs 公司指引 36%–40% 中點（驗證列；模型無單季，用 H2 ÷ 去年 H2 − 1 近似）", 0.38, lambda s: f"=(PL!D{PR_[s]['rev']}-q1_rev-q2_rev)/(a26_rev-q0_rev-q0b_rev)-1", "Q2 FY27 新聞稿", "口徑不同（Q3 單季 vs H2）：只作量級對照", "0.0%", pct=False)
 RC.cell(r, 1, "B. 逐分部與營收線（共識未分部：未找到；OCI 對照公司路徑）").font = BOLD; r += 1
 for y in (2027, 2028, 2029, 2030):
     rec(f"Cloud Infrastructure（OCI）FY{y} vs 公司 OCI 營收路徑", f"=go{y}", lambda s, y=y: f"=PL!{yc(y)}{PR_[s]['oci']}", "Oracle Q4 FY26 新聞稿（Interested-party）", "公司路徑不作校準")
@@ -1096,10 +1136,16 @@ RC.cell(r, 1, "B2. 投資人日（2026-10-28）公司說法：只作驗證列，
 rec("FY2029 自由現金流 vs 公司目標 ≥30（差距以金額計）", "=gi_fcf29", lambda s: f"=CF!F{CR_[s]['fcf']}", "投資人日新聞稿（Interested-party）", "公司口徑為非 GAAP 自由現金流（營運現金 − 資本支出）；模型同口徑", pct=False)
 rec("FY2028 自由現金流（公司：下半年轉正；模型只有年度，差距以金額計）", 0, lambda s: f"=CF!E{CR_[s]['fcf']}", "投資人日新聞稿", "年度為負不必然違背「下半年轉正」", pct=False)
 rec("資本支出 FY2029 − FY2028（公司：FY27–FY28 見頂、FY29 下降；負值＝相符）", 0, lambda s: f"=CF!F{CR_[s]['cx']}-CF!E{CR_[s]['cx']}", "投資人日新聞稿", "", pct=False)
-rec("FY2029 淨借款 ÷ 調整後 EBITDA vs 公司目標 < 3.5x（差距以倍數計）", "=gi_nd29", lambda s: f"=(CF!F{CR_[s]['debt']}+finlease_q1-CF!F{CR_[s]['cash1']})/PL!F{PR_[s]['aebitda']}", "投資人日新聞稿", "模型淨借款含融資租賃、不含營業租賃；調整後 EBITDA 加回 SBC", "0.00", pct=False)
+rec("FY2029 淨借款 ÷ 調整後 EBITDA vs 公司目標 < 3.5x（差距以倍數計）", "=gi_nd29", lambda s: f"=(CF!F{CR_[s]['debt']}+finlease_q1-CF!F{CR_[s]['cash1']})/PL!F{PR_[s]['aebitda']}", "投資人日新聞稿（Q2 新聞稿重申 FY29 FCF >30、FY30 營收 ≥225）", "模型淨借款含融資租賃、不含營業租賃；調整後 EBITDA 加回 SBC", "0.00", pct=False)
 rec("FY2030 合併營收 vs 公司目標 ≥225", "=gi_rev30", lambda s: f"=PL!G{PR_[s]['rev']}", "投資人日新聞稿", "模型只建已簽站點：差距＝命題（見報告）")
+RC.cell(r, 1, "B3. Q2 FY27 新聞稿：RPO 與客戶出資（v0.6.0；只作驗證列，不校準）").font = BOLD; r += 1
+rec("RPO 淨變動（對照＝Q2 末 − Q1 末 −26）vs 新簽 − 認列（模型欄；差距＝其他，含新規移除）", "=rpo-rpo_q1", lambda s: "=rpo_new-q2_rev", "Q2 新聞稿；Reuters", "RPO 淨變動 −26＝新簽 42 − 認列約 22（以 Q2 營收近似，估計）− 其他（含商務部新規移除）約 46（殘差，Derived）；移除金額公司未揭露 → 不加回（判斷題 J2）", pct=False)
+rec("　其中：其他（含新規移除）殘差", None, lambda s: "=rpo_q1+rpo_new-q2_rev-rpo", "Derived", "殘差＝Q1 末 664＋新簽 42 − 認列約 22 − Q2 末 638；含移除、匯率、合約修改等，無法再拆", pct=False)
+rec("客戶出資 110（預付 40＋自備硬體 45＋供應商融資 25）÷ 模型 FY27 H2–FY2029 AI 資本支出", "=prepay_cov_hi", lambda s: f"=(fd_pp+fd_hw+fd_vf)/(Thesis!D{TR[s]['cx']}+Thesis!F{TR[s]['cx']}+Thesis!G{TR[s]['cx']})", "Q2 新聞稿（Interested-party）", "對照值＝Sens 的 prepay_cov 高端 37%；若本列高於對照，表示現有 Sens 高端不足以涵蓋公司說法（三項性質不同：只有預付 40 屬模型的預付機制，自備硬體 45 減少 Oracle 自己的資本支出，供應商融資 25 為類負債），基準瀑布不改（判斷題 J4）", "0.0%", pct=False)
+rec("　只計客戶預付 40 ÷ 同期 AI 資本支出（對照模型 prepay_cov）", "=prepay_cov", lambda s: f"=fd_pp/(Thesis!D{TR[s]['cx']}+Thesis!F{TR[s]['cx']}+Thesis!G{TR[s]['cx']})", "Q2 新聞稿", "與模型客戶出資覆蓋比同口徑", "0.0%", pct=False)
 RC.cell(r, 1, "C. 命題檢查（不為對上而調參數）").font = BOLD; r += 1
-rec("Q1 FY27 OCI 非 AI 殘差占比 vs v0.3.1 區間上緣 30%", 0.30, lambda s: f"=Thesis!C{TR[s]['oth']}/q1_oci", "v0.3.1 E2", "殘差包含 Oracle 合約價高於 k 的部分", "0.0%", pct=False)
+rec("Q1 FY27 OCI 非 AI 殘差占比 vs v0.3.1 區間上緣 30%", 0.30, lambda s: f"=(q1_oci-{Q1REV})/q1_oci", "v0.3.1 E2", "殘差包含 Oracle 合約價高於 k 的部分（Q1 校準節估計）", "0.0%", pct=False)
+rec("FY27 H1 OCI 非 AI 殘差占比（v0.6.0 錨點）", 0.30, lambda s: f"=Thesis!C{TR[s]['oth']}/(q1_oci+q2_oci)", "Thesis 頁 C 欄", "H1 OCI 17.425 − 命題 AI 估計；Q2 交付 MW 為 Assumed（mw_q2）", "0.0%", pct=False)
 rec("m_sw（Q1 校準）vs FY2024 雲端與軟體分部利潤率", "=Q!B45", lambda s: "=m_sw", "Q 頁", "兩者接近＝Q1 的 OCI AI 貢獻估計合理", "0.0%", pct=False)
 rec("FY2029 OCI AI 營收 vs OpenAI 合約年額 60", "=oai_annual", lambda s: f"=Thesis!G{TR[s]['rev']}", "WSJ 轉述（未證實）", "")
 rec("FY2029 OCI AI 營業利益率 vs 公司說法：AI 合約毛利率 30–40% 中點", 0.35, lambda s: f"=Thesis!G{TR[s]['om']}", "2025-10 分析師日（Interested-party）", "口徑不同：模型為營業利益率（含折舊、租金）；外部報導毛利率 13.9%（The Information）", "0.0%", pct=False)
@@ -1172,9 +1218,14 @@ SE.column_dimensions["L"].width = 30
 # Sources
 # =====================================================================================
 SO = wb.create_sheet("Sources")
-SO["A1"] = "來源（每列：編號、文件、日期、網址、標記）。SEC 網站在建置環境被擋（403）：SEC 文件數字取自 v0.1a 事實總帳（oracle/data/oracle_facts_20261007.json，當時直接自 EDGAR 取得）"; SO["A1"].font = BOLD
+SO["A1"] = "來源（每列：編號、文件、日期、網址、標記）。SEC 網站在建置環境的 shell 被擋（403）：SEC 文件數字取自 v0.1a 事實總帳（oracle/data/oracle_facts_20261007.json，當時直接自 EDGAR 取得）；v0.6.0 的 Q2 新聞稿以 WebFetch 讀 SEC 原文核對（oracle/data/oracle_facts_20261215.json）"; SO["A1"].font = BOLD
 hdr(SO, 2, ["編號", "文件", "日期", "網址", "標記"])
-srcs = [("Oracle FY2026 10-K（附註 13 分部、經查核財報）", "2026-06-22", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "Verified"),
+srcs = [("Oracle Q2 FY27 財報新聞稿（8-K 附件 99.1；v0.6.0 錨點季；StockTitan 全文轉載同文）", "2026-12-14", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm ；https://www.stocktitan.net/news/ORCL/oracle-announces-strong-q2-results-beating-revenue-guidance-by-6g7trb5eb9z1.html", "Interested-party"),
+        ("Reuters：Oracle forecasts third-quarter revenue（AOL 轉載；RPO 移除合約、15%／39% 認列比例、新簽 42）", "2026-12-14", "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html", "Interested-party"),
+        ("Oracle 事實總帳 v0.6.0（Q2 FY27 新聞稿逐項再核、現價兩來源）", "2026-12-15", "oracle/data/oracle_facts_20261215.json", "Interested-party／Verified"),
+        ("現價：Motley Fool Stock Market Today 2026-12-14（報價框 98.60，+1.42）；第二來源 HK MoneyClub 2026-12-15（盤後 102.17、+3.62% 反推 98.60）", "2026-12-14", "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/ ；https://www.hkmoneyclub.com/en/2026/12/15/oracle-shares-surge-as-much-as-6-post-market-as-q2-cloud-revenue-grows-80-free-cash-flow-at-negative-24-4-billion/", "Verified"),
+        ("同業收盤（2026-12-11；MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", "2026-12-11", "markets/prices/closes_latest.csv；oracle/px1214_peers.py → oracle/data/peers_sw_20261214.json", "Verified"),
+        ("Oracle FY2026 10-K（附註 13 分部、經查核財報）", "2026-06-22", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "Verified"),
         ("Oracle FY27 Q1 10-Q（附註 6 租賃、附註 9 分部）", "2026-09-11", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "Interested-party"),
         ("Oracle Q1 FY27 財報新聞稿（8-K 附件 99.1）", "2026-09-10", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm", "Interested-party"),
         ("Oracle Q4 FY26 財報新聞稿（OCI 營收路徑）", "2026-06-10", "https://s23.q4cdn.com/440135859/files/doc_earnings/2026/q4/earnings-result/4q26-pressrelease-final.pdf", "Interested-party"),
@@ -1215,16 +1266,16 @@ lines = [
     ("核心問題：FY2029 的 OCI 營收與營業利益率，相對於資本支出與租約的擴張，以及 Oracle 的資金缺口（自由現金流為負）要如何補。", False),
     (f'="投資建議："&Val!C{CON["rec"]}&"（加權目標價 US$"&TEXT({tp},"0.0")&"，現價 US$"&TEXT(px,"0.00")&"〔"&TEXT(px_date,"yyyy-mm-dd")&"〕，上檔空間 "&TEXT({up},"+0.0%;-0.0%")&"）——條件式：在長約價格 p_long "&TEXT(p_long,"0.00")&"、計費比例 "&TEXT(u_bill,"0%")&"、AI 設備折舊年限 "&TEXT(life_ai,"0")&" 年（Tokenomics）的基準假設下；失效條件見本頁末"', True),
     (f'="重點觀察 1：情境 B 的 FY2029 OCI 營收 "&TEXT(PL!F{B_["oci"]},"0.0")&" 十億美元（其中 AI 算力 "&TEXT(PL!F{B_["ai"]},"0.0")&"），只有公司路徑 114 的 "&TEXT(Thesis!D{RPO_ROWS[1]},"0%")&"；OCI AI 營業利益率 "&TEXT(Thesis!G{TB["om"]},"0.0%")&"，AI 增量 ROIC "&TEXT(Thesis!G{TB["roic"]},"0.0%")&"，對照 WACC "&TEXT(wacc,"0.0%")&"。"', False),
-    (f'="重點觀察 2：收支關卡（FY2027–FY2031 自由現金流扣股利合計）情境 A／B／C 為 "&TEXT(CF!C{GATE},"0")&"／"&TEXT(CF!D{GATE},"0")&"／"&TEXT(CF!E{GATE},"0")&" 十億美元；情境 B 在 2026-11-04 已交割的股債增資 20 之外，另需新增投資級債 "&TEXT(CF!D{GATE+1},"0")&"、新股 "&TEXT(CF!D{GATE+2},"0")&"、高息債 "&TEXT(CF!D{GATE+3},"0")&"，調整後槓桿峰值 "&TEXT(CF!D{GATE+4},"0.00")&" 倍；FY2027–FY2030 模型外部融資合計 "&TEXT(CF!D{GATE+8},"0.0")&"，對照公司上限 "&TEXT(fin_cap,"0")&"（"&IF(CF!D{GATE+10}>eq_tol,"超出 "&TEXT(CF!D{GATE+10},"0.0"),"未超出")&"）。"', False),
+    (f'="重點觀察 2：收支關卡（FY2027–FY2031 自由現金流扣股利合計）情境 A／B／C 為 "&TEXT(CF!C{GATE},"0")&"／"&TEXT(CF!D{GATE},"0")&"／"&TEXT(CF!E{GATE},"0")&" 十億美元；情境 B 在 2026-11-04 已交割的股債增資 20（已含在 Q2 末資產負債表）之外，另需新增投資級債 "&TEXT(CF!D{GATE+1},"0")&"、新股 "&TEXT(CF!D{GATE+2},"0")&"、高息債 "&TEXT(CF!D{GATE+3},"0")&"，調整後槓桿峰值 "&TEXT(CF!D{GATE+4},"0.00")&" 倍；FY2027–FY2030 模型外部融資合計 "&TEXT(CF!D{GATE+8},"0.0")&"，對照公司上限 "&TEXT(fin_cap,"0")&"（"&IF(CF!D{GATE+10}>eq_tol,"超出 "&TEXT(CF!D{GATE+10},"0.0"),"未超出")&"）。"', False),
     (f'="重點觀察 3：DCF 情境加權 "&TEXT(Val!C{CON["dcf"]},"0.0")&"、分部加總 "&TEXT(Val!C{CON["comp"]},"0.0")&"（OCI AI 以 AI 模組 DCF 計，只占情境 B 分部企業價值的 "&TEXT(Val!D{SO_["oci_sh"]},"0%")&"）。若 OCI AI 改用 neocloud 同業倍數，加權目標價為 "&TEXT(Val!C{CON["compm"]},"0.0")&"：差額就是 AI 的資本密集度（汰換資本支出幾乎吃掉 EBITDA）；市場共識目標價 "&TEXT(cons_tp,"0")&"，高出本模型 "&TEXT(cons_tp/{tp}-1,"0%")&"。"', False),
     ("", False),
-    ("會計年度：FY(t)＝t−1 年 6 月～t 年 5 月。FY2027＝Q1 實績（2026-06～08）＋Q2–Q4 模型；延伸到 FY2032。金額十億美元，MW 為 IT 口徑。", False),
+    ("會計年度：FY(t)＝t−1 年 6 月～t 年 5 月。FY2027＝上半年實績（2026-06～11，Q1＋Q2）＋Q3–Q4 模型（v0.6.0；評價日 2026-11-30）；延伸到 FY2032。金額十億美元，MW 為 IT 口徑。Q2 的分部利潤、租賃、在建工程等 10-Q 欄位沿用 Q1，待 Q2 10-Q（v0.6.1）。", False),
     ("營收分部層：官方報告分部（10-K 附註 13）＝Cloud and software（雲端與軟體）、Hardware、Services；其下營收線（新聞稿）＝Cloud Infrastructure（OCI）、Cloud Applications（SaaS）、Software license、Software support（以上屬 Cloud and software）、Hardware、Services。命題子列：OCI＝OCI AI 算力（命題模組）＋OCI 其他（非 AI，成長路徑）；子列合計＝母列（PL 頁核對列）。", False),
     ("驅動 → 推導對照（每頁輸入、推導量、因果方向）", True),
     ("Thesis：In 頁 MW 速度、上限、延誤、計費比例、世代組合、Tokenomics 每 MW 成本、k → 已連網／計費 MW → OCI AI 營收；營運費用＝在役 MW × IF_OpexGW；租金＝未起租 288B 起租；AI 資本支出（FY27＝指引中點、其後新增 MW × IF_CapexIT、汰換依世代年份）→ AI 折舊 → OCI AI 分部利潤貢獻 → ROIC。", False),
     ("Seg：近四季年增率（Q 頁）→ 線性收斂到長期年增（In 頁 G 節）→ SaaS、授權、支援、硬體、服務；OCI＝Thesis 兩子列 → 三分部 → 合併營收。", False),
-    ("PL：分部利潤＝OCI AI 貢獻＋其餘雲端與軟體營收 × m_sw（Q1 FY27 校準，對照 FY2024 64.1%）；硬體、服務 × FY2026 利潤率；− 未分攤費用 → GAAP 營業利益 → 利息（CF 頁）、稅 → 淨利 → EPS。", False),
-    ("CF：淨利＋D&A＋SBC＋客戶預付 − 預付認列 → 營運現金；− 資本支出 → 自由現金流；− 股利 → 收支關卡；缺口 → 現金（含 2026-11-04 已發生增資 19.9）→ 投資級債 → 新股 → 高息債（融資瀑布沿用 v0.3.1）→ 股數、淨借款、槓桿；FY2027–FY2030 模型外部融資合計對照公司上限 20（只檢查，不設硬限制）。", False),
+    ("PL：分部利潤＝OCI AI 貢獻＋其餘雲端與軟體營收 × m_sw（Q1 FY27 校準，對照 FY2024 64.1%；Q2 分部利潤待 10-Q，校準維持 Q1）；硬體、服務 × FY2026 利潤率；− 未分攤費用 → GAAP 營業利益 → 利息（CF 頁）、稅 → 淨利 → EPS。", False),
+    ("CF：淨利＋D&A＋SBC＋客戶預付 − 預付認列 → 營運現金；− 資本支出 → 自由現金流；− 股利 → 收支關卡；缺口 → 現金（Q2 末 34.7，已含 2026-11-04 股債增資）→ 投資級債 → 新股 → 高息債（融資瀑布沿用 v0.3.1）→ 股數、淨借款、槓桿；FY2027–FY2030 模型外部融資合計對照公司上限 20（只檢查，不設硬限制）。", False),
     ('="Val：DCF（UFCF、WACC、g "&TEXT(tp_g,"0%")&"）"&TEXT(w_dcf,"0%")&"＋分部加總（OCI AI 以 AI 模組 DCF、SaaS 與 OCI 非 AI × 軟體倍數、傳統業務 × 成熟軟體倍數，FY2029 EBITDA）"&TEXT(1-w_dcf,"0%")&"；情境 "&TEXT(wA,"0%")&"／"&TEXT(wB,"0%")&"／"&TEXT(wC,"0%")&"；五級投資建議。Recon：共識與公司路徑對照、反解；Sens：一次動一個輸入的完整重算。"', False),
     ("", False),
     ("與 v0.3.1 的差異：v0.3.1 是 CRWV 樣板（OCI MW × 每 MW 收入＋傳統事業四線壓成成長率），本版改為官方分部與六條營收線；AI 營運費用由 Tokenomics 正向推導（取代 EBITDAR 率校準）、AI 折舊與租金進分部利潤與 EPS；評價改為 DCF 50%＋分部加總 50%。舊引擎保留在 oracle/legacy_v0.3/。", False),
@@ -1254,7 +1305,7 @@ lines += [
 # v0.5.2：README 第 1 列版本文字（只改版號與日期；其餘文字不動）
 _t0 = lines[0][0]
 assert "個股模型 v0.5.1（命題＋營收分部架構＋收支模組；" in _t0 and _t0.endswith("　2026-11-10"), _t0[-40:]
-lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.5.6（命題＋營收分部架構＋收支模組；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-12-06", lines[0][1])
+lines[0] = (_t0.replace("個股模型 v0.5.1（命題＋營收分部架構＋收支模組；", "個股模型 v0.6.0（命題＋營收分部架構＋收支模組；v0.6.0 FY27 Q2 財報滾入〔結構改版：評價錨點 FY27Q1 → FY27Q2、評價日 2026-11-30；2026-11 增資改由 Q2 資產負債表計入；現價 2026-12-14 收盤〕；v0.5.6 Gemini G-A01 第 19 批〔會改值〕：權益橋加非上市投資 2.4、扣非控制權益 0.424，稀釋股數另一算法並列待 Andy 決定；v0.5.5 外部稽核優化第三波〔會改值〕：軟體同業 EV／EBITDA 換價改為分離淨負債〔W3-7；CRM〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.5.4 只換現價與同業報價為 2026-11-20 收盤〔工作單 px1120〕；v0.5.3 只換為 2026-11-13 收盤〔工作單 px1113〕；v0.5.2 套用 HTML 版面 v1.3 並新增 IS、Coord 兩頁〔既有各頁數值同 v0.5.1〕；", 1)[:-len("2026-11-10")] + "2026-12-15", lines[0][1])
 for i, (t, b) in enumerate(lines, 1):
     RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
@@ -1286,13 +1337,13 @@ show = [
     ('="資金：AI 擴張期自由現金流為負，缺口能否在不失去投資級（租賃調整後槓桿上限 "&TEXT(lev_max,"0.0")&" 倍）、不大量發新股的前提下補上。"', False),
     (f'="結論是"&{_v("rec")}&"：加權目標價 "&TEXT({_v("tp")},"0.0")&" 美元，比現價 "&TEXT(px,"0.00")&" 美元"&IF({_v("up")}<0,"低 "&TEXT(-{_v("up")},"0%"),"高 "&TEXT({_v("up")},"0%"))&"；只看同業比較的目標價 "&TEXT({_v("comp")},"0.0")&" 美元，也"&IF({_v("comp")}<px,"低於","高於")&"現價。"', False),
     (f'="雲端營收長得快，但 AI 算力賺的錢大多被設備折舊和機房租金吃掉：情境 B 的 FY2029 OCI 營收約 "&TEXT(PL!F{B_["oci"]}*10,"#,##0")&" 億美元，其中 AI 算力的營業利益率只有 "&TEXT({_om},"0.0%")&"，AI 投入資本的報酬 "&TEXT({_roic},"0.0%")&"，"&IF({_roic}<wacc,"低於","高於")&"資金成本 "&TEXT(wacc,"0.0%")&"。"', False),
-    (f'="錢夠不夠用：最缺錢的是 "&{_ty}&"，情境 B 若不再融資，"&IF({_tr}<0,"現金會比零還少約 "&TEXT(-{_tr}*10,"#,##0")&" 億美元","現金最低仍有約 "&TEXT({_tr}*10,"#,##0")&" 億美元")&"，比要保留的最低現金 "&TEXT(min_cash*10,"#,##0")&" 億美元少約 "&TEXT({_sh}*10,"#,##0")&" 億；這個缺口由 11 月已募的約 "&TEXT({_exf}*10,"#,##0")&" 億美元與再外部融資約 "&TEXT({_wf}*10,"#,##0")&" 億美元補上。租賃調整後槓桿最高 "&TEXT({_lev},"0.0")&" 倍（出現在 "&{_levy}&"，早於這筆新融資），"&IF({_lev}>lev_max,"超過","未超過")&"維持投資級的上限 "&TEXT(lev_max,"0.0")&" 倍。"', False),
+    (f'="錢夠不夠用：最缺錢的是 "&{_ty}&"，情境 B 若不再融資，"&IF({_tr}<0,"現金會比零還少約 "&TEXT(-{_tr}*10,"#,##0")&" 億美元","現金最低仍有約 "&TEXT({_tr}*10,"#,##0")&" 億美元")&"，比要保留的最低現金 "&TEXT(min_cash*10,"#,##0")&" 億美元少約 "&TEXT({_sh}*10,"#,##0")&" 億（起點的 Q2 末現金已含 11 月募得的約 200 億美元）；這個缺口由再外部融資約 "&TEXT({_wf}*10,"#,##0")&" 億美元補上。租賃調整後槓桿最高 "&TEXT({_lev},"0.0")&" 倍（出現在 "&{_levy}&"，早於這筆新融資），"&IF({_lev}>lev_max,"超過","未超過")&"維持投資級的上限 "&TEXT(lev_max,"0.0")&" 倍。"', False),
     (('="條件式：在長約價格 "&TEXT(p_long,"0.00")&"（百萬美元／MW-IT·年）、計費比例 "&TEXT(u_bill,"0%")&"、AI 設備折舊 "&TEXT(life_ai,"0")&" 年（Tokenomics）的基準假設下成立' + (f'；長約價格達 "&TEXT({_rev_neu},"0.00")&" 時評等翻為中立（反向 DCF）' if _rev_neu else "") + '"'), False),
     ("命題回覆（HTML 第一章，命題正下方預設摺疊；依模型計算，公式帶數字）", True),
     (f'="交付能否如期？答：情境 B 的 FY2029 OCI 營收 "&TEXT(PL!F{B_["oci"]},"0.0")&" 十億美元（其中 AI 算力 "&TEXT(PL!F{B_["ai"]},"0.0")&"），是公司路徑 "&TEXT(go2029,"0")&" 的 "&TEXT(Thesis!D{RPO_ROWS[1]},"0%")&"。合約排程能否被交付，公開資料無法判定：FY2029 的交付缺口（須由 OCI 認列的排程 − 模型 OCI 營收）在下限口徑為 "&TEXT(RPO!F{RRB["gap"]},"+0.0;-0.0")&"、上限口徑為 "&TEXT(RPO!F{RRB["gaphi"]},"+0.0;-0.0")&" 十億美元，正負號"&IF(SIGN(RPO!F{RRB["gap"]})=SIGN(RPO!F{RRB["gaphi"]}),"相同","不同")&"（公司未揭露 RPO 的業務別；RPO 頁）。"', False),
     ((f'="報酬能否高於資金成本？答："&IF({_roic}<wacc,"不能","能")&"。情境 B 的 FY2029 OCI AI 營業利益率 "&TEXT({_om},"0.0%")&"、AI 增量 ROIC "&TEXT({_roic},"0.0%")&"，對照 WACC "&TEXT(wacc,"0.0%")&"。'
       + (f'反向 DCF：只靠長約價格支持現價，需每 MW-IT 每年 "&TEXT({_rev_eq},"0.00")&" 百萬美元（基準 "&TEXT(p_long,"0.00")&"，敏感度上限 "&TEXT({_rev_hi},"0.00")&"）。' if _rev_eq else "") + '"'), False),
-    ((f'="資金缺口能否在投資級內補上？答：情境 B "&IF({_lev}>lev_max,"不能完全做到","可以")&"。不做任何新融資時，現金在 "&{_ty}&" 降到谷底 "&TEXT({_tr},"0.0")&" 十億美元；2026-11 已交割的增資 "&TEXT({_exf},"0.0")&" 之外，瀑布另需 "&TEXT({_wf},"0.0")&"，調整後槓桿峰值 "&TEXT({_lev},"0.00")&" 倍（出現在 "&{_levy}&"，上限 "&TEXT(lev_max,"0.0")&"）。'
+    ((f'="資金缺口能否在投資級內補上？答：情境 B "&IF({_lev}>lev_max,"不能完全做到","可以")&"。不做任何新融資時，現金在 "&{_ty}&" 降到谷底 "&TEXT({_tr},"0.0")&" 十億美元（起點 Q2 末現金已含 2026-11 增資）；瀑布另需 "&TEXT({_wf},"0.0")&"，調整後槓桿峰值 "&TEXT({_lev},"0.00")&" 倍（出現在 "&{_levy}&"，上限 "&TEXT(lev_max,"0.0")&"）。'
       + (f'建設延誤拉長到 6 個月時另需 "&TEXT({_st6[0]},"0.0")&"（其中新股＋高息債 "&TEXT({_st6[1]},"0.0")&"）；拉長到 9 個月時另需 "&TEXT({_st6[2]},"0.0")&"，其中新股＋高息債 "&TEXT({_st6[3]},"0.0")&"：投資級債的額度被槓桿上限用完後，缺口改由新股與高息債補（Fund 頁壓力表）。' if _st6 else "") + '"'), False),
 ]
 r0_ = RD.max_row + 2

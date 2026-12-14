@@ -1,0 +1,786 @@
+{
+ "_readme": "Oracle Q2 FY27（2026-09-01～11-30）事實總帳；建置代理 2026-12-15 逐項再核（WebFetch：SEC 8-K 附件 99.1 原文、StockTitan 全文轉載、Reuters/AOL）。單位百萬美元（另註者除外）。標記：公司新聞稿與法說＝Interested-party；10-Q 才有的欄位本檔不列（沿用 oracle_facts_20261007.json 的 Q1 值，待 Q2 10-Q，v0.6.1）。",
+ "asOf": "2026-12-15",
+ "sources": {
+  "A": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+  "A2": "https://www.stocktitan.net/news/ORCL/oracle-announces-strong-q2-results-beating-revenue-guidance-by-6g7trb5eb9z1.html",
+  "B": "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html"
+ },
+ "groups": {
+  "1_Q2FY27新聞稿": [
+   {
+    "id": "is.rev.total.fy27q2",
+    "value": 22089,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "+38% YoY"
+   },
+   {
+    "id": "is.rev.cloud.fy27q2",
+    "value": 14328,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.rev.iaas.fy27q2",
+    "value": 10037,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "+146%"
+   },
+   {
+    "id": "is.rev.saas.fy27q2",
+    "value": 4291,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "+10%"
+   },
+   {
+    "id": "is.rev.sw.fy27q2",
+    "value": 5637,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.rev.swLic.fy27q2",
+    "value": 793,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.rev.swSup.fy27q2",
+    "value": 4844,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.rev.hw.fy27q2",
+    "value": 723,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "−7%"
+   },
+   {
+    "id": "is.rev.svc.fy27q2",
+    "value": 1401,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "−2%"
+   },
+   {
+    "id": "is.ebit.fy27q2",
+    "value": 7430,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.ebitNG.fy27q2",
+    "value": 9337,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.intExp.fy27q2",
+    "value": 1531,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.nonop.fy27q2",
+    "value": 338,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Non-operating income, net（含利息收入；利息收入未單獨揭露，待 10-Q）"
+   },
+   {
+    "id": "is.pti.fy27q2",
+    "value": 6237,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.tax.fy27q2",
+    "value": 1279,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.ni.fy27q2",
+    "value": 4958,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.prefDiv.fy27q2",
+    "value": 81,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.niCommon.fy27q2",
+    "value": 4877,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.eps.fy27q2",
+    "value": [
+     1.58,
+     2.04
+    ],
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "GAAP 稀釋／非 GAAP（美元）"
+   },
+   {
+    "id": "sh.basicW.fy27q2",
+    "value": 3072,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "百萬股"
+   },
+   {
+    "id": "sh.dilW.fy27q2",
+    "value": 3092,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "百萬股"
+   },
+   {
+    "id": "sh.basicW.h1fy27",
+    "value": 3019,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "百萬股（六個月）"
+   },
+   {
+    "id": "sh.dilW.h1fy27",
+    "value": 3046,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "百萬股（六個月）"
+   },
+   {
+    "id": "is.taxRate.fy27q2",
+    "value": 0.205,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "GAAP 有效稅率（非 GAAP 21.5%）"
+   },
+   {
+    "id": "is.taxRate.h1fy27",
+    "value": 0.179,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "六個月 GAAP 有效稅率（非 GAAP 19.4%）"
+   },
+   {
+    "id": "is.sbc.fy27q2",
+    "value": 1140,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "非 GAAP 調節表；六個月 2,267（現金流量表）"
+   },
+   {
+    "id": "is.amort.fy27q2",
+    "value": 179,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "非 GAAP 調節表；六個月 381"
+   },
+   {
+    "id": "is.restr.fy27q2",
+    "value": 588,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.dep.h1fy27",
+    "value": 7325,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "現金流量表六個月 Depreciation"
+   },
+   {
+    "id": "cf.amort.h1fy27",
+    "value": 381,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.sbc.h1fy27",
+    "value": 2267,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "is.da.fy27q2",
+    "value": 4348,
+    "unit": "US$M",
+    "tag": "Derived",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "六個月（7,325＋381）− Q1 10-Q D&A 3,358"
+   },
+   {
+    "id": "is.dep.fy27q2",
+    "value": 4169,
+    "unit": "US$M",
+    "tag": "Derived",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Q2 D&A 4,348 − Q2 攤銷 179（調節表）；Q1 10-Q 折舊 3,200 為約數，6 個月 − Q1 得 4,125，兩法差 44"
+   },
+   {
+    "id": "cf.cfo.fy27q2",
+    "value": 6407,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.cfo.h1fy27",
+    "value": 29510,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.capex.fy27q2",
+    "value": 30825,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.capex.h1fy27",
+    "value": 59324,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.fcf.fy27q2",
+    "value": -24418,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.fcf.h1fy27",
+    "value": -29814,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.netCapex.fy27q2",
+    "value": 25493,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.netCapex.h1fy27",
+    "value": 43459,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "cf.prepaySFC.fy27q2",
+    "value": 504,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "淨現金資本支出表 Customer prepayments（六個月 11,867）"
+   },
+   {
+    "id": "cf.supplierFin.fy27q2",
+    "value": 11,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "LT supplier financing, net"
+   },
+   {
+    "id": "cf.div.h1fy27",
+    "value": 3171,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "六個月 Dividends paid（普通股＋特別股）"
+   },
+   {
+    "id": "cf.div.fy27q2",
+    "value": 1606,
+    "unit": "US$M",
+    "tag": "Derived",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "3,171 − Q1 10-Q 1,565"
+   },
+   {
+    "id": "cf.eqIssue.h1fy27",
+    "value": 29786,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Proceeds from public offerings of common stock, net（六個月；含 Q1 ATM 約 19.9 與 11-04 新股約 9.9）"
+   },
+   {
+    "id": "cf.notesIssue.h1fy27",
+    "value": 9951,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Proceeds from senior notes, net（六個月）"
+   },
+   {
+    "id": "cf.repay.h1fy27",
+    "value": 4645,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Repayments of notes, term loans and other borrowings（六個月）"
+   },
+   {
+    "id": "bs.cash.fy27q2",
+    "value": 33884,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.mktSec.fy27q2",
+    "value": 854,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.npCur.fy27q2",
+    "value": 9924,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.npNonCur.fy27q2",
+    "value": 124927,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "已含 2026-11-04 交割的 10.0B 新票據（帳面值）"
+   },
+   {
+    "id": "bs.defRevCur.fy27q2",
+    "value": 10489,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.equity.fy27q2",
+    "value": 81713,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "資產負債表只有一行 Stockholders' equity；非控制權益未單獨列示（待 10-Q）"
+   },
+   {
+    "id": "bs.assets.fy27q2",
+    "value": 339586,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.ppeNet.fy27q2",
+    "value": 152787,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.opLeaseROU.fy27q2",
+    "value": 41668,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "bs.opLeaseNonCur.fy27q2",
+    "value": 37795,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "只有非流動部分；流動部分在其他流動負債內，總額待 10-Q"
+   },
+   {
+    "id": "intang.amortSched.fy27q2",
+    "value": {
+     "FY27剩餘": 350,
+     "FY28": 694,
+     "FY29": 620,
+     "FY30": 582,
+     "FY31": 377,
+     "FY32": 182,
+     "其後": 43,
+     "合計": 2848
+    },
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "新聞稿：預估無形資產攤銷（2026-11-30）"
+   },
+   {
+    "id": "rpo.total.fy27q2",
+    "value": 638000,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "Q1 末 664B；年增 115B"
+   },
+   {
+    "id": "rpo.newAI.fy27q2",
+    "value": 42000,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Reuters 2026-12-14（AOL 轉載）；新聞稿",
+    "url": "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html",
+    "note": "本季新簽 AI 雲端基礎設施合約（Google、Meta 等）"
+   },
+   {
+    "id": "rpo.split12m.fy27q2",
+    "value": 0.15,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Reuters 2026-12-14（AOL 轉載）",
+    "url": "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html",
+    "note": "約 15% 於 12 個月內認列（Interested-party 二手：公司說法經 Reuters）"
+   },
+   {
+    "id": "rpo.split1336.fy27q2",
+    "value": 0.39,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Reuters 2026-12-14（AOL 轉載）",
+    "url": "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html",
+    "note": "約 39% 於 13–36 個月認列；37–60 個月與其後的比例待 10-Q"
+   },
+   {
+    "id": "rpo.removed.fy27q2",
+    "value": null,
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Reuters 2026-12-14（AOL 轉載）",
+    "url": "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html",
+    "note": "因 2026-11 美國商務部先進 AI 晶片新規（海外資料中心服務主要中國客戶須取得許可）移除部分合約；金額未揭露（找不到）"
+   },
+   {
+    "id": "guide.q3fy27",
+    "value": {
+     "revGrowthUSD": [
+      0.36,
+      0.4
+     ],
+     "revGrowthCC": [
+      0.38,
+      0.42
+     ],
+     "cloudGrowthUSD": [
+      0.75,
+      0.81
+     ],
+     "epsNG": [
+      2.03,
+      2.11
+     ]
+    },
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "guide.fy27",
+    "value": {
+     "rev": ">90B",
+     "epsNG": ">8.10",
+     "capex": [
+      90,
+      95
+     ],
+     "netCashCapex": "~70B",
+     "fcfH2": "~−5B"
+    },
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "FY27 指引（US$B）"
+   },
+   {
+    "id": "guide.lt",
+    "value": {
+     "fcfPositive": "FY28 下半年",
+     "fcfFY29": ">30B",
+     "revFY30": ">=225B"
+    },
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": ""
+   },
+   {
+    "id": "fund.deferred",
+    "value": {
+     "total": 110,
+     "customerPrepay": 40,
+     "customerHardware": 45,
+     "vendorFinancing": 25
+    },
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "公司「預計遞延約 110B 的前期現金支出」（US$B）"
+   },
+   {
+    "id": "fund.fullyFunded",
+    "value": "Oracle confirms that it is fully funded for its fiscal 2027 through fiscal 2030 investment cycle",
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "不含既有債再融資"
+   },
+   {
+    "id": "div.q",
+    "value": 0.5,
+    "unit": "US$M",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "每季普通股股利（美元／股）"
+   },
+   {
+    "id": "ops.abilene",
+    "value": "Completed gigawatt-scale AI datacenter ahead of schedule in Abilene, Texas",
+    "unit": "",
+    "tag": "Interested-party",
+    "source": "Oracle Q2 FY27 財報新聞稿（8-K 2026-12-14 附件 99.1；PRNewswire 同文，StockTitan 全文轉載）",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "note": "新聞稿未給本季交付 MW／GW 或 GPU 數"
+   },
+   {
+    "id": "ops.mwDelivered.fy27q2",
+    "value": null,
+    "unit": "",
+    "tag": "—",
+    "source": "WebSearch／WebFetch 2026-12-15：新聞稿、Reuters、HK MoneyClub、TheStreet、Motley Fool 頁面皆無；Q2 法說逐字稿在本環境無法開啟",
+    "url": "",
+    "note": "將就：缺本季交付 MW（mw_q2 以 Q1 交付速度推估，Assumed）"
+   }
+  ],
+  "2_現價": [
+   {
+    "id": "px.orcl.20261214",
+    "value": 98.6,
+    "unit": "US$",
+    "tag": "Verified",
+    "source": "Motley Fool Stock Market Today 2026-12-14 報價框「$98.60 +$1.42 (+1.46%) As of 4:00 PM ET 12/14/26」",
+    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/",
+    "note": "內文寫 98.62（+1.48%）；報價框與 12-11 收盤 97.18（repo markets/prices/closes_latest.csv）＋1.42 相符，採 98.60"
+   },
+   {
+    "id": "px.orcl.20261214.check2",
+    "value": 98.6,
+    "unit": "US$",
+    "tag": "Derived",
+    "source": "HK MoneyClub 2026-12-15：盤後「up 3.62% at $102.17」→ 102.17 ÷ 1.0362＝98.60",
+    "url": "https://www.hkmoneyclub.com/en/2026/12/15/oracle-shares-surge-as-much-as-6-post-market-as-q2-cloud-revenue-grows-80-free-cash-flow-at-negative-24-4-billion/",
+    "note": "第二來源（反推）；盤後價不採用（判斷題 J1）"
+   },
+   {
+    "id": "px.orcl.20261211",
+    "value": 97.18,
+    "unit": "US$",
+    "tag": "Verified",
+    "source": "Yahoo Finance 日線（repo markets/prices/closes_latest.csv，每週換價 GitHub Actions）",
+    "url": "",
+    "note": "前一交易日；+1.42 對到 98.60"
+   },
+   {
+    "id": "px.peers.20261211",
+    "value": {
+     "MSFT": 439.910004,
+     "SAP": 196.429993,
+     "CRM": 164.550003,
+     "ADBE": 207.889999,
+     "NOW": 75.550003,
+     "CRWV": 40.75,
+     "NBIS": 84.290001
+    },
+    "unit": "US$",
+    "tag": "Verified",
+    "source": "Yahoo Finance 日線（repo markets/prices/closes_latest.csv，2026-12-11）",
+    "url": "",
+    "note": "同業 12-14 收盤找不到兩個來源可互核（CP 值低）：同業換價用 12-11（判斷題 J6）"
+   }
+  ]
+ },
+ "pending10Q": [
+  "租賃負債（營業、融資）與未起租承諾",
+  "在建工程",
+  "借款本金（面額）與逐檔明細",
+  "折舊（以 D&A − 攤銷推得，非 10-Q 原值）",
+  "分部利潤（附註分部表）",
+  "RPO 四段比例全文（37–60 個月與其後）",
+  "非上市投資",
+  "非控制權益",
+  "利息收入",
+  "營業租賃費用",
+  "期末流通股數（封面）"
+ ],
+ "rpo": {
+  "asOf": "2026-11-30",
+  "split": [
+   0.15,
+   0.39,
+   0.3128,
+   0.1472
+  ],
+  "splitNote": "≤12 個月 15%、13–36 個月 39%（Reuters 二手，Interested-party）；37–60 個月與其後合計 46% 依 Q1 10-Q 比例 34:16 分攤（Derived，待 Q2 10-Q）",
+  "bucketWeights": [
+   0.075,
+   0.1725,
+   0.195,
+   0.1757,
+   0.1564
+  ],
+  "scheduledShare": 0.7746,
+  "weightNote": "欄 D＝FY27 Q3–Q4（2026-12～2027-05，6 個月）＝≤12 個月桶 × 6/12；FY2028＝≤12 × 6/12＋13–36 × 6/24；FY2029＝13–36 × 12/24；FY2030＝13–36 × 6/24＋37–60 × 6/24；FY2031＝37–60 × 12/24（桶內平均分攤，Derived）"
+ }
+}
