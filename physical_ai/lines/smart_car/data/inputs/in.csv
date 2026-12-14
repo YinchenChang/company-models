@@ -1,0 +1,53 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+cn_sales26,1830,萬台,Derived,1800,1860,"乘聯會 2026-10（MarkLines 轉述）：10 月零售 164.3 萬（−27.1%）；1–10 月零售 1,497.8 萬（−22.3%）；新能源零售滲透率 67.5% https://www.marklines.com/cn/report/cpca085_202611",,中國乘用車國內零售 2026,,source
+cn_g,0.0,%,Assumed,-0.03,0.02,—,,中國乘用車國內銷量年增率 2027–2032,,
+city26,0.214,%,Verified,0.188,0.24,新浪汽車 2026-08-26：2026H1 城市 NOA 162 萬／861 萬＝18.8%；灼識諮詢 2030 年 62%；乾崑市佔 19.6% https://auto.sina.cn/2026-08-26/detail-iniprytn5653084.d.html；高工智能汽車研究院 2026H1（太平洋汽車轉述，網易）：城區 NOA（含選裝、預埋）204.69 萬輛；前裝標配智駕域控 317.32 萬套、滲透率 37.21%；城區 NOA 晶片英偉達 39.43%、地平線 22.82% https://c.m.163.com/news/a/L33K11L005279745.html,,中國城市 NOA 滲透率 2026,,source
+city30,0.55,%,Assumed,0.4,0.62,新浪汽車 2026-08-26：2026H1 城市 NOA 162 萬／861 萬＝18.8%；灼識諮詢 2030 年 62%；乾崑市佔 19.6% https://auto.sina.cn/2026-08-26/detail-iniprytn5653084.d.html,,中國城市 NOA 滲透率 2030,,source
+city32,0.65,%,Assumed,0.5,0.75,—,,中國城市 NOA 滲透率 2032,,
+dc26,0.3721,%,Verified,,,高工智能汽車研究院 2026H1（太平洋汽車轉述，網易）：城區 NOA（含選裝、預埋）204.69 萬輛；前裝標配智駕域控 317.32 萬套、滲透率 37.21%；城區 NOA 晶片英偉達 39.43%、地平線 22.82% https://c.m.163.com/news/a/L33K11L005279745.html,,中國前裝標配智駕域控制器滲透率 2026H1,,source
+hwy30,0.25,%,Assumed,0.3,0.2,—,,中國高速 NOA（不含城市）滲透率 2030,,
+hwy32,0.2,%,Assumed,0.3,0.15,—,,中國高速 NOA（不含城市）滲透率 2032,,
+l3_30,0.04,%,Assumed,0.01,0.1,CnEVPost 2026-10-22：中國第二批 L3 試點推進 https://cnevpost.com/2026/10/22/china-advances-2nd-batch-level-3-approvals/ ；2026-08-04 L3/L4 安全基線（2027-07-01 生效）https://cnevpost.com/2026/08/04/china-sets-safety-baseline-l3-l4-autonomous-driving,,中國 L3（車廠擔責）滲透率 2030,,source
+l3_32,0.08,%,Assumed,0.03,0.15,—,,中國 L3 滲透率 2032,,
+sbw26,0.05,%,Interested-party,,,"新浪汽車 2026-10-05：SBW 2026 滲透率約 5%、2030 有望超過 30%；國產 SBW 每套成本約 8,000 元（過去 2 萬元以上）；線控底盤整體 2030 達 40% https://auto.sina.cn/2026-10-05/detail-iniuawyt3411838.d.html",,中國線控轉向（SBW）滲透率 2026,,source
+sbw30,0.3,%,Assumed,0.15,0.4,"新浪汽車 2026-10-05：SBW 2026 滲透率約 5%、2030 有望超過 30%；國產 SBW 每套成本約 8,000 元（過去 2 萬元以上）；線控底盤整體 2030 達 40% https://auto.sina.cn/2026-10-05/detail-iniuawyt3411838.d.html",,中國 SBW 滲透率 2030,,source
+sbw32,0.4,%,Assumed,0.25,0.55,—,,中國 SBW 滲透率 2032,,
+emb26,0.05,%,Interested-party,,,"36氪／車云：EMB 每車約 2,500 元（2025）→ 約 1,100 元（2030）；EMB 滲透率 2026 約 5%、2030 約 40%；耐世特中國 SBW 份額約 35% https://www.36kr.com/p/3888250770750216",,中國 EMB 滲透率 2026,,source
+emb30,0.3,%,Assumed,0.15,0.4,"36氪／車云：EMB 每車約 2,500 元（2025）→ 約 1,100 元（2030）；EMB 滲透率 2026 約 5%、2030 約 40%；耐世特中國 SBW 份額約 35% https://www.36kr.com/p/3888250770750216",,中國 EMB 滲透率 2030,,source
+emb32,0.4,%,Assumed,0.25,0.55,—,,中國 EMB 滲透率 2032,,
+sens_city,220,USD/車,Assumed,150,300,—,,城市 NOA：相機＋毫米波雷達（不含 LiDAR）,,
+lidar_att,0.65,%,Assumed,0.5,0.8,Gasgoo：速騰聚創 2026Q3 ADAS LiDAR 45.04 萬台（+200%），前三季 ADAS 88.7 萬 https://autonews.gasgoo.com/articles/market-industry/robosense-quarterly-lidar-sales-hit-new-high-in-q3-2026-2108495209121140737,,城市 NOA 車搭載 LiDAR 比例,,source
+lidar_n,1.0,顆,Assumed,1.0,1.2,—,,每車 LiDAR 數,,
+lidar_asp,200,USD/顆,Analogy,150,300,—,,ADAS LiDAR 單價,,
+comp_city,350,USD/車,Assumed,200,500,只讀 AI供應鏈（待接）,,城市 NOA：運算（SoC＋域控）,,
+lic_city,80,USD/車,Assumed,40,150,Gasgoo：地平線 2026 中報，授權收入 11.29 億元、毛利率 66% https://autonews.gasgoo.com/articles/ICV/horizon-robotics-2026-interim-report-gross-margin-maintains-high-of-66-2095039844043800577；Mobileye 2026Q3 8-K：EyeQ 出貨 950 萬套、ASP 49.1 美元（前年 51.7）https://www.sec.gov/Archives/edgar/data/0001910139/000110465926119830/tm2628197d1_ex99-1.htm,,城市 NOA：方案／授權費,,source
+sens_hwy,100,USD/車,Assumed,60,150,—,,高速 NOA：感測,,
+comp_hwy,100,USD/車,Assumed,60,150,只讀 AI供應鏈（待接）,,高速 NOA：運算（只讀，待接）,,
+lic_hwy,25,USD/車,Assumed,10,50,Mobileye 2026Q3 8-K：EyeQ 出貨 950 萬套、ASP 49.1 美元（前年 51.7）https://www.sec.gov/Archives/edgar/data/0001910139/000110465926119830/tm2628197d1_ex99-1.htm,,高速 NOA：方案／授權費,,source
+l3_add,800,USD/車,Assumed,400,1500,—,,L3 冗餘增量（第二套運算、感測、電源）,,
+e_dec,0.08,%,Assumed,0.12,0.05,—,,電子內容年降價率,,
+sbw_v26,8000,RMB/車,Interested-party,,,"新浪汽車 2026-10-05：SBW 2026 滲透率約 5%、2030 有望超過 30%；國產 SBW 每套成本約 8,000 元（過去 2 萬元以上）；線控底盤整體 2030 達 40% https://auto.sina.cn/2026-10-05/detail-iniuawyt3411838.d.html",,SBW 每套價值 2026,,source
+sbw_dec,0.1,%,Assumed,0.15,0.06,—,,SBW 年降價率,,
+emb_v25,2500,RMB/車,Interested-party,,,"36氪／車云：EMB 每車約 2,500 元（2025）→ 約 1,100 元（2030）；EMB 滲透率 2026 約 5%、2030 約 40%；耐世特中國 SBW 份額約 35% https://www.36kr.com/p/3888250770750216",,EMB 每車價值 2025,,source
+emb_v30,1100,RMB/車,Interested-party,,,"36氪／車云：EMB 每車約 2,500 元（2025）→ 約 1,100 元（2030）；EMB 滲透率 2026 約 5%、2030 約 40%；耐世特中國 SBW 份額約 35% https://www.36kr.com/p/3888250770750216",,EMB 每車價值 2030,,source
+fx,7.1,RMB/USD,Assumed,7.3,6.9,—,,人民幣兌美元,,
+act_q3,1.74,百萬,Verified,,,Tesla 2026Q3 財報與簡報（經 notateslaapp 2026-10 轉述：FSD 活躍 174 萬、北美搭配率 >75%）https://www.notateslaapp.com/news/4862/tesla-fsd-hits-record-subs-purchased-with-75-of-new-orders,,FSD 活躍數 2026Q3 末（含早期買斷）,,source
+q4_add,0.24,百萬,Assumed,0.18,0.3,Tesla 2026Q3 財報與簡報（經 notateslaapp 2026-10 轉述：FSD 活躍 174 萬、北美搭配率 >75%）https://www.notateslaapp.com/news/4862/tesla-fsd-hits-record-subs-purchased-with-75-of-new-orders,,FSD 2026Q4 淨增,,source
+legacy,0.8,百萬,Assumed,1.0,0.6,未取得（Tesla 未揭露拆分）,,活躍數中早期買斷戶（不付月費）2026 末,,
+d_ytd,1.324681,百萬,Verified,,,"Tesla 2026Q3 交付公告（Electrek 2026-10-02：Q3 交付 486,532、前三季 1,324,681、Q3 產量 464,391）https://electrek.co/2026/10/02/tesla-q3-2026-deliveries-486532/",,Tesla 交付 2026 前三季,,source
+d_q4,0.46,百萬,Assumed,0.42,0.5,"Tesla 2026Q3 交付公告（Electrek 2026-10-02：Q3 交付 486,532、前三季 1,324,681、Q3 產量 464,391）https://electrek.co/2026/10/02/tesla-q3-2026-deliveries-486532/",,Tesla 交付 2026Q4,,source
+d_g,0.05,%,Assumed,-0.03,0.12,—,,Tesla 交付年增率 2027–2032,,
+fleet26,10.5,百萬,Derived,10.2,10.8,"Tesla 第 800 萬輛下線（2025-06，Giga Berlin）https://thedriven.io/2025/06/10/tesla-produces-its-8-millionth-ev-and-its-the-new-tesla-model-y/；Tesla 2026Q3 交付公告（Electrek 2026-10-02：Q3 交付 486,532、前三季 1,324,681、Q3 產量 464,391）https://electrek.co/2026/10/02/tesla-q3-2026-deliveries-486532/",,Tesla 在用車隊 2026 末,,source
+scrap,0.025,%,Assumed,0.03,0.02,—,,車隊年報廢率,,
+cov26,0.5,%,Assumed,0.45,0.55,Electrive 2026-09-28：EU 表決最快 12 月 https://www.electrive.com/2026/09/28/eu-vote-on-tesla-fsd-not-expected-before-december/ ；Electrive 2026-10-12 更名 Tesla Assisted Driving https://electrive.com/2026/10/12/from-full-self-driving-supervised-to-tesla-assisted-driving-with-a-new-name-aims-to-secure-eu-approval,,FSD 可售市場占 Tesla 交付比重（2026，北美＋已核准國）,,source
+eu_sh,0.18,%,Assumed,0.15,0.22,—,,歐洲占 Tesla 交付比重,,
+eu_yr,2027,年,Assumed,2029,2027,Electrive 2026-09-28：EU 表決最快 12 月 https://www.electrive.com/2026/09/28/eu-vote-on-tesla-fsd-not-expected-before-december/ ；Electrive 2026-10-12 更名 Tesla Assisted Driving https://electrive.com/2026/10/12/from-full-self-driving-supervised-to-tesla-assisted-driving-with-a-new-name-aims-to-secure-eu-approval,,EU 全體核准生效年,,source
+cn_sh,0.33,%,Assumed,0.3,0.36,—,,中國占 Tesla 交付比重,,
+cn_yr,2029,年,Assumed,2040,2028,CleanTechnica 2026-08-12／SCMP：中國資料不出境，FSD 核准仍遠 https://cleantechnica.com/2026/08/12/tesla-fsd-hurdles-in-china-secrecy-in-europe/,,中國 FSD 核准生效年,,source
+att26,0.75,%,Interested-party,,,Tesla 2026Q3 財報與簡報（經 notateslaapp 2026-10 轉述：FSD 活躍 174 萬、北美搭配率 >75%）https://www.notateslaapp.com/news/4862/tesla-fsd-hits-record-subs-purchased-with-75-of-new-orders,,可售市場新車 FSD 搭配率 2026,,source
+att30,0.65,%,Assumed,0.45,0.8,—,,可售市場新車 FSD 搭配率 2030（2031–32 持平）,,
+conv,0.04,%,Assumed,0.02,0.07,—,,存量非 FSD 車每年轉訂閱比例（可售市場）,,
+churn,0.06,%,Assumed,0.1,0.03,—,,FSD 活躍數年流失率,,
+arpu26,99,USD/月,Verified,,,Electrek 2026-01-14：美國 2026-02 起停售買斷、只剩訂閱 https://electrek.co/2026/01/14/tesla-tsla-stop-selling-full-self-driving-package-subscription-only/ ；月費 99 美元（news18a）https://english.news18a.com/m/news/english_232483.html,,FSD 月費 2026（美國）,,source
+arpu30,80,USD/月,Assumed,60,99,—,,FSD 混合月費 2030（含區域折價；2031–32 持平）,,
+mc,120,USD/車年,Assumed,200,60,未取得（Tesla 未揭露）,,FSD 每車年邊際成本（推論、OTA、客服、責任準備）,,

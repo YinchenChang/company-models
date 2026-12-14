@@ -1,0 +1,59 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+fx,7.1,CNY/USD,[Assumed],6.9,7.3,換算用；未逐日查證，給區間,,人民幣兌美元匯率,,
+n_rot,16,個,[Interested-party],14,17,BofA Institute：30 致動器＝16 旋轉＋14 線性（xenospectrum 彙整 MS／BofA Institute（2025-04-29）／Goldman：https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/）；humanoid.guide 表列 12–17；低值 14＝2022 年原型機的賣方報告部位數（二手資料，量產版未取得），v0.4 起另作諧波需求的敏感度,,旋轉關節數（每台）,,source
+n_lin,14,個,[Interested-party],12,14,Optimus 約 14 支倒置行星滾柱絲杠（36Kr，經 humanoid.guide 行星滾柱絲杠（引 China Daily 2026-01、36Kr）：https://humanoid.guide/?p=20588）；MS 約 12,,線性關節數（每台）,,source
+n_hand,2,隻,[Verified],2,2,全尺寸人形雙手,,靈巧手數（每台）,,
+n_ft,2,顆,[Interested-party],2,4,通常在手腕與腳踝 2–4 顆（X.PIN，經 humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）,,六維力感測器（每台）,,source
+n_enc_rot,2,顆,[Interested-party],1,2,馬達端＋輸出端雙編碼器（產業網站圖示，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）,,編碼器／旋轉關節,,source
+n_enc_lin,1,顆,[Assumed],1,2,未取得；框架設 1 顆,,編碼器／線性關節,,
+p_harm,800,USD,[Interested-party],400,1500,"高階 800–1,500（PICEA Motion，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）；低＝中國廠便宜約 50%（同出處稱便宜 30–50%）",,諧波減速機,,source
+p_motor,250,USD,[Assumed],150,450,單價未取得；框架以「占零件價值約 16%」× BOM 5–6 萬推得 290–340（覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957）,,無框力矩馬達,,source
+p_enc,40,USD,[Assumed],15,100,單價未取得,,編碼器,,
+p_drv,100,USD,[Assumed],60,200,單價未取得；X.PIN 稱控制器約占零件成本 12%（核對頁比較）,,驅動板（每關節）,,
+p_brg,60,USD,[Assumed],30,120,單價未取得；覓途稱軸承約占 5.5%（核對頁比較）,,軸承（每關節合計）,,
+p_tsens,50,USD,[Assumed],0,300,是否每關節配置未取得；低＝不配,,關節扭矩感測器（每旋轉關節）,,
+p_hous,50,USD,[Assumed],30,100,未取得,,關節外殼（每關節）,,
+p_screw,,USD,[Interested-party],,,五個出處互相矛盾，做成情形選擇與敏感度；低＝情形 2、基準＝情形 3、高＝情形 5,,行星滾柱絲杠（使用值＝下方情形選擇）,,
+p_hand,4750,USD,[Interested-party],2100,6500,"基準＝MS 兩隻合計 9,500（Morgan Stanley Optimus Gen 2 BOM（二手轉述 GrabaRobot，2026-07）：https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/）；低＝中國量產目標單隻 ¥15,000（[Analogy]，覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957）；高＝[Assumed] 22 自由度手",,靈巧手（每隻，含空心杯馬達、觸覺）,,source
+p_ft,1000,USD,[Interested-party],700,4200,"¥5,000–30,000（約 700–4,200 美元；X.PIN，humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836）；基準為判斷",,六維力感測器（每顆）,,source
+p_head,2100,USD,[Interested-party],1500,3000,"基準 MS 2,100（Morgan Stanley Optimus Gen 2 BOM（二手轉述 GrabaRobot，2026-07）：https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/）；低／高 [Assumed]",,頭部（相機等）,,source
+p_comp,4000,USD,[Interested-party],3000,6000,"Goldman 3,000–6,000+（xenospectrum 彙整 MS／BofA Institute（2025-04-29）／Goldman：https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/）；晶片細節只讀 AI供應鏈",,主控運算,,source
+bat_kwh,2.3,kWh,[Verified],2.0,3.0,Optimus 2.3 kWh（Tesla 2022 AI Day）；低／高 [Assumed],,電池容量,,
+p_kwh,130,USD/kWh,[Derived],100,200,MS 電池約 300 美元 ÷ 2.3 kWh ≈ 130（Morgan Stanley Optimus Gen 2 BOM（二手轉述 GrabaRobot，2026-07）：https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/）；低／高 [Assumed],,電池包每 kWh,,source
+p_struct,3000,USD,[Assumed],2000,5000,未取得絕對值；X.PIN 稱約占零件成本 10%（核對頁比較）,,結構件,,
+p_harn,800,USD,[Assumed],400,1500,未取得,,線束與其他電子,,
+yld,0.85,%,[Assumed],0.7,0.95,所有廠商都未揭露,,整機良率,,
+labor,2500,USD,[Assumed],1000,5000,未取得,,組裝測試人工（每台）,,
+fixcap,2500,USD/台·年,[Assumed],1000,5000,"折舊＋廠務＋研發攤提；產能錨點 [Interested-party]：Tesla Fremont 設計 100 萬台/年（Tesla 2026Q3 法說回顧：https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know）、Figure BotQ 1.2 萬、宇樹 7.5 萬、優必選 2026 年 5,000",,年固定成本／每單位年產能,,source
+futil,0.6,%,[Assumed],0.3,0.85,量產初期產能遠高於出貨,,工廠產能利用率,,
+gm,0.25,%,[Analogy],0.15,0.45,低＝車廠 15–20%；高＝優必選 44.7%（優必選 2026H1 經 KrASIA：https://kr-asia.com/ubtechs-full-size-humanoid-robot-revenue-jumps-1445-in-h1-2026）；宇樹 62.9% 為小型機科研市場，不作上限,,整機毛利率（定價用）,,source
+deploy,0.3,%,[Analogy],0.1,0.5,類比工業機器人系統整合費比例,,部署整合費（占售價）,,
+maint,0.1,%/年,[Assumed],0.05,0.15,無公開實測,,年維護費（占售價）,,
+life,5,年,[Assumed],3,7,Tesla 稱壽命與可靠度約 2027 年底解決（[Interested-party]，Tesla 2026Q3 法說回顧：https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know）；無公開 MTBF,,使用壽命,,source
+rate,0.08,%,[Assumed],0.05,0.12,—,,資金成本,,
+util,0.46,%,[Assumed],0.23,0.68,"約 2,000／4,000／6,000 小時 ÷ 8,760；Tesla 目標全天候（[Interested-party]）",,運轉時數占全年（1／2／3 班）,,
+down,0.15,%,[Assumed],0.05,0.3,無公開實測；含充電／換電,,停機率,,
+prod,0.3,倍,[Assumed],0.15,0.5,無公開實測，未取得；承重變數,,相對人工生產力（2026）,,
+pkw,0.5,kW,[Assumed],0.3,1.0,2.3 kWh 電池可用數小時推估,,平均耗電,,
+elec,0.09,USD/kWh,[Assumed],0.06,0.15,未逐一查證,,電價,,
+soft,3000,USD/年,[Assumed],0,12000,未取得；機器人智能暫緩，只放成本,,年軟體授權,,
+wage_us,46.89,USD/小時,[Verified],46.89,46.89,私部門全體 2026-06（BLS ECEC 私部門全負擔時薪（2026-06，2026-09 發布）：https://www.bls.gov/regions/southwest/news-release/2026/employercostsforemployeecompensation_regions_20260909.htm）,,美國工人全負擔時薪,,source
+cn_wage,100000,CNY/年,[Assumed],80000,120000,待補國家統計局,,中國工廠工人全負擔年成本,,
+whours,2000,小時,[Assumed],1900,2400,—,,工人年工時,,
+wsel,1,選擇,[Assumed],1,2,選擇值，不是不確定性；敏感度頁另列,,工人所在地（1＝美國，2＝中國）,,
+thr,3,年,[Assumed],2,4,框架第 4 節門檻 2,,商業化門檻：回本期上限,,
+q0,20000,台,[Assumed],15000,30000,2025 全年約 1.3 萬（Omdia，Omdia 2025 出貨（TechNode，2026-01-09）：https://technode.com/2026/01/09/chinas-agibot-leads-global-humanoid-robot-shipments-in-2025-omdia-says/）至 1.8 萬（IDC，IDC 2025 出貨約 1.8 萬台（界面）：https://en.jiemian.com/article/13925066.html）＋更早年份,,2025 年底全球累積出貨,,source
+ms_bom,55000,USD,[Interested-party],50000,60000,Morgan Stanley（賣方）二手轉述：Morgan Stanley Optimus Gen 2 BOM（二手轉述 GrabaRobot，2026-07）：https://grabarobot.com/blog/humanoid-robot-bill-of-materials-cost-2026/,,MS Optimus Gen 2 BOM（不含軟體）,,source
+ms_act,0.56,%,[Interested-party],0.56,0.56,xenospectrum 彙整 MS／BofA Institute（2025-04-29）／Goldman：https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/,,MS 致動器占 BOM,,source
+mitu_screw,0.19,%,[Interested-party],0.19,0.19,覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957,,覓途：絲杠占零件價值,,source
+mitu_motor,0.16,%,[Interested-party],0.16,0.16,覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957,,覓途：無框馬達占零件價值,,source
+mitu_brg,0.055,%,[Interested-party],0.055,0.055,覓途諮詢零件占比（經鉅亨號）：https://hao.cnyes.com/post/252957,,覓途：軸承占零件價值,,source
+xpin_ctrl,0.12,%,[Interested-party],0.12,0.12,humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836,,X.PIN：控制器占零件成本,,source
+xpin_str,0.1,%,[Interested-party],0.1,0.1,humanoid.guide 關節 BOM（引 PICEA Motion、X.PIN、MS via GrabaRobot），2026：https://humanoid.guide/?p=17836,,X.PIN：結構件占零件成本,,source
+bofa_25,35000,USD,[Interested-party],35000,35000,xenospectrum 彙整 MS／BofA Institute（2025-04-29）／Goldman：https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/,,BofA：2025 年底業界 BOM,,source
+bofa_30,15000,USD,[Interested-party],13000,17000,xenospectrum 彙整 MS／BofA Institute（2025-04-29）／Goldman：https://xenospectrum.com/en/humanoid-robot-bom-actuator-cost/,,BofA：2030–35 年 BOM 目標,,source
+musk,25000,USD,[Interested-party],20000,30000,初期約 3 萬往 2 萬（Musk，股東利害相關）：Musk 成本與租賃說法：https://tech-insider.org/tesla-optimus-rent-not-sell-musk-30000-build-cost-2026/,,Musk：Optimus 成本說法,,source
+uni_asp,167600,CNY,[Verified],167600,167600,招股書：宇樹招股書經 KrASIA：https://kr-asia.com/what-is-the-secret-behind-unitrees-high-gross-margins,,宇樹人形 ASP（2025 前三季）,,source
+uni_gm,0.629,%,[Verified],0.629,0.629,招股書：宇樹招股書經 KrASIA：https://kr-asia.com/what-is-the-secret-behind-unitrees-high-gross-margins,,宇樹人形毛利率（2025 前三季）,,source
+ubt_rev,590300000,CNY,[Verified],590300000,590300000,中報：優必選 2026H1 經 KrASIA：https://kr-asia.com/ubtechs-full-size-humanoid-robot-revenue-jumps-1445-in-h1-2026,,優必選全尺寸人形營收 2026H1,,source
+ubt_units,921,台,[Verified],921,921,中報：優必選 2026H1 經 KrASIA：https://kr-asia.com/ubtechs-full-size-humanoid-robot-revenue-jumps-1445-in-h1-2026,,優必選全尺寸人形交付 2026H1,,source

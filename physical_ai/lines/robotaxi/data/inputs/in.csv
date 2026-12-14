@@ -1,0 +1,54 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+M_LYFT_Q,273.5,百萬趟,[Verified],,,Lyft 8-K Q3 2026 新聞稿 https://www.sec.gov/Archives/edgar/data/0001759509/000162828026071043/lyft-20260930xpressrelease.htm,,Lyft 單季總趟數（Q3 2026，含 FreeNow、單車）,,source
+M_LYFT_NA,0.85,%,[Assumed],0.8,0.9,Lyft Q1 2026 法說逐字稿（Fool）https://www.fool.com/earnings/call-transcripts/2026/05/07/lyft-lyft-q1-2026-earnings-call-transcript/,,Lyft 趟數中北美汽車叫車占比,,source
+M_UBER_SPEND,0.76,%,[Analogy],0.72,0.8,Bloomberg Second Measure（2024-03）https://secondmeasure.com/datapoints/rideshare-industry-overview/；William Blair 2026 Q2 調查 Uber 72%（最常用）https://www.williamblair.com/-/media/downloads/eqr/2026/williamblair-the-mobility-stack_second-quarter-2026-consumer-survey-insights.pdf,,Uber 美國叫車消費份額（Uber＋Lyft＝100%）,,source
+M_FARE_UBER,24.3,US$/趟,[Verified],,,Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,Uber 平均每趟車資（司機端觀察）,,source
+M_FARE_LYFT,19.76,US$/趟,[Verified],,,Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,Lyft 平均每趟車資,,source
+M_TRIP_MI,6.0,英里,[Assumed],4.5,7.1,Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report；CPUC 季報（Waymo 加州月資料，Platform Aeronaut 整理）https://avrideshare.platformaeronaut.com/tracker/waymo/california,,美國叫車平均每趟付費英里,,source
+M_GROWTH,0.04,%/年,[Assumed],0.02,0.06,Lyft 8-K Q3 2026 新聞稿 https://www.sec.gov/Archives/edgar/data/0001759509/000162828026071043/lyft-20260930xpressrelease.htm；Uber Q3 2026 新聞稿 https://seekingalpha.com/pr/20712391,,美國叫車趟數年成長（不含 Robotaxi 誘發）,,source
+M_DRIVER_MI,2.65,US$/英里,[Verified],,,Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,人類司機每英里毛收入（Uber）,,source
+M_TAKE,0.2244,%,[Verified],,,Gridwise Q3 2026 叫車與外送報告 https://gridwise.io/analytics/q3-2026-rideshare-delivery-report,,Uber 平台抽成中位數,,source
+R_CA_SHARE,0.52,%,[Assumed],0.45,0.6,CPUC 季報（Waymo 加州月資料，Platform Aeronaut 整理）https://avrideshare.platformaeronaut.com/tracker/waymo/california；Waymo 官方 500k+ 每週付費趟（2026-03，TechCrunch；Alphabet Q3 法說未更新）https://futuresearch.ai/app/p/a/waymo-weekly-paid-rides-q4-2026,,Waymo 加州趟數占 Waymo 全美比例（2026 Q2）,,source
+R_OTHERS,0.05,%,[Assumed],0.03,0.08,Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know；Axios 2026-08-05 https://axios.com/2026/08/05/zooxs-amazon-robotaxis-vegas ；TechCrunch 豁免 https://techcrunch.com/2026/07/30/zoox-clears-final-federal-hurdle-to-launch-paid-robotaxi-service/,,非 Waymo 營運商占美國 Robotaxi 趟數（2026）,,source
+R_TESLA_2026,0.03,%,[Assumed],0.02,0.05,Tech Insider 彙整德州 AV 登記（TxDMV、EVwire）https://tech-insider.org/tesla-robotaxi-tally-739-trails-waymo-2026/,,其中 Tesla 占美國 Robotaxi 趟數（2026）,,source
+R_FLEET,3500,台,[Interested-party],3000,4000,Electrek 2026-07-08 https://electrek.co/2026/07/08/waymo-driverless-las-vegas-four-new-cities/,,Waymo 車隊（2026 年中）,,source
+R_COV_2026,0.3,%,[Assumed],0.25,0.35,Alphabet Q3 2026 CEO 談話 https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/,,商轉都會區占美國叫車趟數比例（2026）,,source
+S_COV_2028,0.45,%,[Assumed],0.35,0.55,—,,商轉都會覆蓋率 2028,,
+S_COV_2030,0.6,%,[Assumed],0.4,0.75,—,,商轉都會覆蓋率 2030,,
+S_COV_2032,0.7,%,[Assumed],0.45,0.85,—,,商轉都會覆蓋率 2032,,
+S_COV_2035,0.8,%,[Assumed],0.55,0.9,—,,商轉都會覆蓋率 2035,,
+S_SMAX,0.5,%,[Assumed],0.25,0.7,YipitData（Business Insider 轉述，2026-06 訂單金額份額）https://letsdatascience.com/news/waymo-reaches-mid-teen-rideshare-share-but-driver-impact-rem-ae4d57e9,,都會區內 Robotaxi 長期份額上限（趟數）,,source
+S_T0,2031,年,[Assumed],2033,2030.5,—,,都會區份額 S 曲線中點年,,
+S_TPVD_2030,22,趟/日,[Assumed],18,26,—,,每車每日付費趟數 2030,,
+S_WAYMO_2030,0.5,%,[Assumed],0.65,0.4,Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,,Waymo 占美國 Robotaxi 趟數 2030,,source
+S_WAYMO_2035,0.4,%,[Assumed],0.55,0.3,—,,Waymo 占美國 Robotaxi 趟數 2035,,
+S_TESLA_2030,0.3,%,[Assumed],0.15,0.45,Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,,Tesla 占美國 Robotaxi 趟數 2030,,source
+S_TESLA_2035,0.35,%,[Assumed],0.2,0.5,—,,Tesla 占美國 Robotaxi 趟數 2035,,
+R_PLAT_2026,0.1,%,[Assumed],0.05,0.15,Uber Q3 2026 新聞稿 https://seekingalpha.com/pr/20712391,,經 Uber／Lyft 平台的 Robotaxi 趟數占比 2026,,source
+S_PLAT_2030,0.3,%,[Assumed],0.2,0.4,Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,,經平台占比 2030,,source
+P_PREM_2026,0.127,%,[Verified],,,Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,,Robotaxi 相對人類叫車價格溢價 2026（Waymo vs Uber）,,source
+P_REL_2030,0.85,倍,[Assumed],1.0,0.65,Tesla 奧斯汀票價調整（2026-03-12 起 起跳 3.00＋每英里 1.40；之前 3.25＋1.00）https://www.tparts.com/blogs/tesla-latest-news/tesla-raises-robotaxi-fares-in-austin-second-price-hike-in-weeks-sees-mileage-fees-jump-40,,Robotaxi 每英里價格 ÷ 人類叫車每英里價格 2030,,source
+P_REL_2035,0.6,倍,[Assumed],0.9,0.35,—,,Robotaxi 每英里價格 ÷ 人類叫車每英里價格 2035,,
+P_OWN_AVG,0.7718,US$/英里,[Verified],,,AAA Your Driving Costs 2025（2025-09）https://newsroom.aaa.com/2025/09/aaa-new-vehicle-costs-drop-to-11577/,,自有新車每英里全成本（AAA 平均）,,source
+P_OWN_SEDAN,0.5587,US$/英里,[Verified],,,AAA Your Driving Costs 2025（2025-09）https://newsroom.aaa.com/2025/09/aaa-new-vehicle-costs-drop-to-11577/,,自有小轎車每英里全成本（AAA）,,source
+P_ELAST,-1.0,—,[Analogy],-0.6,-1.8,"Christensen, Nino & Osman, NBER w31330（2023-06，2025-09 修訂）https://www.nber.org/papers/w31330 ；全文 https://nber.org/system/files/working_papers/w31330/w31330.pdf",,叫車需求的總移動價格彈性,,source
+V_US_VMT,3335.695,十億英里,[Verified],,,FHWA 經 FRED M12MTVUSM227NFWA（12 個月移動合計，2026-08）https://fred.stlouisfed.org/series/M12MTVUSM227NFWA,,美國全車種 12 個月 VMT,,source
+V_LDV,0.88,%,[Assumed],0.85,0.91,—,,輕型乘用車占 VMT,,
+V_URBAN,0.7,%,[Assumed],0.65,0.75,—,,都會區占輕型車 VMT,,
+V_TNC_VMT,0.02,%,[Interested-party],0.01,0.03,Fehr & Peers（2018-09 研究、2019-08 發布；Uber、Lyft 委託）https://www.fehrandpeers.com/?p=823,,叫車占都會 VMT（六都會區）,,source
+S_DECL,0.03,%/年,[Assumed],0.0,0.05,—,,2032 後每英里成本年降幅,,
+X_OJAI,125000,US$,[Interested-party],,,TNW（Morgan Stanley 估 Ojai 成本）https://thenextweb.com/news/waymo-ojai-robotaxi-geely-sixth-generation-fleet-cost,,Waymo Ojai 單車成本,,source
+X_CYBERCAB,30000,US$,[Interested-party],,,Basenor（Cybercab、奧斯汀牌價）https://www.basenor.com/blogs/news/tesla-cybercab-launches-in-austin-purpose-built-robotaxi-hits-the-road,,Cybercab 目標售價,,source
+X_TSLA_COST,0.3,US$/英里,[Interested-party],,,Tesla Q3 2026 法說整理 https://notateslaapp.com/news/4867/tesla-q3-2026-earnings-call-recap-everything-you-need-to-know,,Tesla 每英里營運成本目標,,source
+X_TSLA_PRICE,1.4,US$/英里,[Interested-party],,,Tesla 奧斯汀票價調整（2026-03-12 起 起跳 3.00＋每英里 1.40；之前 3.25＋1.00）https://www.tparts.com/blogs/tesla-latest-news/tesla-raises-robotaxi-fares-in-austin-second-price-hike-in-weeks-sees-mileage-fees-jump-40,,Tesla 奧斯汀每英里牌價（2026-03-12 起）,,source
+X_TSLA_BASE,3.0,US$/趟,[Interested-party],,,Tesla 奧斯汀票價調整（2026-03-12 起 起跳 3.00＋每英里 1.40；之前 3.25＋1.00）https://www.tparts.com/blogs/tesla-latest-news/tesla-raises-robotaxi-fares-in-austin-second-price-hike-in-weeks-sees-mileage-fees-jump-40,,Tesla 奧斯汀起跳價（2026-03-12 起）,,source
+X_WAYMO_SF_KM,5.72,US$/公里,[Verified],,,Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,,Waymo 灣區平均每公里價格（Obi 原文單位；v0.2 誤改為每英里，v0.2.1 改回）,,source
+X_WAYMO_SF_TRIP,19.69,US$/趟,[Verified],,,Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,,Waymo 灣區平均每趟價格,,source
+X_TSLA_SF_KM,1.99,US$/公里,[Verified],,,Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,,Tesla 灣區平均每公里價格（有安全員；Obi 原文單位）,,source
+X_TSLA_SF_TRIP,8.17,US$/趟,[Verified],,,Obi 9.4 萬次叫車模擬（2025-11～2026-01，灣區）https://www.automotiveworld.com/news/obi-study-compares-tesla-waymo-uber-pricing/ ；https://techcrunch.com/2026/01/27/the-price-gap-between-waymo-and-uber-is-narrowing ；Obi 報告原文 https://rideobi.com/wp-content/uploads/2026/01/Obi_Tesla_Report_01.26.2026_Web-Final_digital.pdf,,Tesla 灣區平均每趟價格,,source
+X_GS_INS,0.5,US$/英里,[Interested-party],,,Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence,,GS 估 Robotaxi 保險每英里（2025）,,source
+X_MS_COST,0.99,US$/英里,[Interested-party],,,Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,,MS 估 Waymo 每英里成本 2028,,source
+X_GS_2030,0.08,%,[Interested-party],,,Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence,,GS 估 2030 Robotaxi 占美國叫車份額,,source
+X_GS_FLEET,35000,台,[Interested-party],,,Goldman Sachs Research 2025-07-03 https://goldmansachs.com/insights/articles/autonomous-vehicle-market-forecast-to-grow-ridesharing-presence,,GS 估 2030 美國 Robotaxi 車隊,,source
+X_MS_RIDES,750,百萬趟,[Interested-party],,,Morgan Stanley（NewsBytes 2026-05-02 轉述）https://www.newsbytesapp.com/news/auto/us-robotaxis-set-to-expand-morgan-stanley-forecasts-750-million-rides/tldr,,MS 估 2030 美國 Robotaxi 年趟數,,source
+X_MS_2032,0.3,%,[Interested-party],,,Morgan Stanley（Sherwood 2025-12-09 轉述）https://www.sherwood.news/tech/where-morgan-stanley-thinks-autonomous-taxis-will-be-in-2032,,MS 估自駕占美國叫車里程（約 2032）,,source

@@ -142,6 +142,9 @@ INPUTS = [
     ("X_MS_RIDES", "MS 估 2030 美國 Robotaxi 年趟數", "百萬趟", None, 750, None, "[Interested-party]", "參考", S["MS30"], "2026-05", ""),
     ("X_MS_2032", "MS 估自駕占美國叫車里程（約 2032）", "%", None, 0.30, None, "[Interested-party]", "參考", S["MS32"], "2025-12", "年份為推定"),
 ]
+# 2026-12-14：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))))), "tools", "textdb")); import textdb_inputs as _tdb
+INPUTS = _tdb.own_mapped(INPUTS, __file__, {_tdb.I_KEY: 0, _tdb.I_ITEM: 1, _tdb.I_UNIT: 2, _tdb.I_LO: 3, _tdb.I_BASE: 4, _tdb.I_HI: 5, _tdb.I_TAG: 6, _tdb.I_SRC: 8})   # 本檔第 8 個元素（索引 7）是分類，來源在索引 8
 
 # CPUC 月資料（Waymo 加州；+ 表示部分欄位遮蔽，為下限）
 CPUC = [
