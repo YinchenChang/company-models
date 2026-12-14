@@ -59,8 +59,15 @@
 - CI：各公司一個 workflow，只在該資料夾有變動時執行（`.github/workflows/<公司>-*.yml`）。
 - 成品的 Drive 位置：`02-AI供應鏈/個股模型/<類別>/`（雲端大廠、模型商、算力平台、硬體供應鏈；扁平排列、不開公司資料夾；Andy 2026-11-17），對照表 `tools/drive_sync/manifest.csv`。
 
+## 資料、計算與成品（2026-12-12 起；規則檔《範圍_AI供應鏈》第 28 條）
+- **輸入**：各模型建置程式裡寫成常數的輸入列由 `<模型>/data/inputs/in.csv` 擁有（約 180 個模型；Siliconomics、Wattonomics、AI 算力地圖各有自己的輸入表）。建置時經 `tools/textdb/textdb_inputs.py` 讀回；由上游資料或程式算出的列不進輸入表（`program_fields` 欄逐列註明）。改輸入：改 CSV，不改建置程式裡的常數（兩邊不同時以 CSV 為準並印出提醒）。
+- **計算**：公式由 `tools/textdb/engine.py` 計算（對齊 LibreOffice 的計算語意）；建置流程裡的 `soffice` 呼叫由替身 `tools/textdb/bin/soffice` 接手（把 `tools/textdb/bin` 放在 PATH 最前面）。GitHub Actions 的建置、每週換價、軟體 AI 換價、MiniMax 建置都已不裝 LibreOffice；只有 openai、anthropic、zhipu 三個 parity 工作流程仍裝（另一條工作線）。
+- **成品**：`dist/` 的 xlsx 與 HTML 是產出，不是事實來源；不要在 xlsx 上手改。
+- **核對**：`python3 tools/textdb/engine_all.py`（全部現行成品逐格重算比對）、`python3 tools/textdb/recalc_all.py <暫存夾>`（整本重算後與成品比對）、`python3 tools/weekly_px/check_sens_flat.py`（敏感度快照不得大面積等於基準）。詳見 `tools/textdb/README.md`。
+- 各模型 README 裡「LibreOffice 重算」的寫法沿用舊名，實際執行的是上述替身。
+
 ## 共用工具：公司模型 HTML 展示層（`tools/company_html/`）
-- Excel 仍是計算事實的來源；`<公司>/html.json` ＋ 共用產生器 → `<公司>/dist/<日期>_<公司>模型_v<版本>.html`（單頁自含、每個數字標註來源儲存格）。檢核（重現性、抽數、無手寫數字）在 `ai-semis-build` CI。說明見 `tools/company_html/README.md`。目前：Advantest、Disco、SK 海力士、美光、三星、台積電、NVIDIA、Arista、台達電、廣達、中際旭創、Cerebras 等。風格比照 AI 半導體價值鏈儀表板：白底、青綠主色，不做深色模式。
+- HTML 讀程式計算後的成品 xlsx；`<公司>/html.json` ＋ 共用產生器 → `<公司>/dist/<日期>_<公司>模型_v<版本>.html`（單頁自含、每個數字標註來源儲存格）。檢核（重現性、抽數、無手寫數字）在 `ai-semis-build` CI。說明見 `tools/company_html/README.md`。目前：Advantest、Disco、SK 海力士、美光、三星、台積電、NVIDIA、Arista、台達電、廣達、中際旭創、Cerebras 等。風格比照 AI 半導體價值鏈儀表板：白底、青綠主色，不做深色模式。
 
 ## 共用工具：Tokenomics 取數（`tools/tokenomics/import_tokenomics.py`）
 - **用途**：把 Tokenomics 的 Interface（`IF_`、四層瀑布 `IFW_`、用途欄 `IFC_`）、L1（`L1_`）與來源（`SRC_`，限 Active）具名範圍讀成版本固定的快照 JSON（記錄檔名、`model/CURRENT`、commit、擷取日；每個值記名稱、世代、成本情境、單位、工作表!儲存格），供各公司 `company.json` → `tokenomics.snapshotFile` 引用。公司模型只讀快照，不直接讀 Tokenomics。

@@ -71,6 +71,9 @@ sec("F. CPO 滲透三情境（v0.2.3；技術替代屬行業情境：A＝替代�
 for s_ in ("A", "B", "C"):   # Siliconomics In 頁 M10（v0.4 起）；v0.16 起 A、C 在市場層 markets/scen，B＝Siliconomics 基準
     for y in YRS:
         inp(*SCN.row8(f"cpo_{s_}_{y}"))
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)
 R = {}
 r = 4
 for s in rows:

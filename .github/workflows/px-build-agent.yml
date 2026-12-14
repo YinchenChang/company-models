@@ -42,7 +42,9 @@ jobs:
       - name: 安裝建置工具
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q --no-install-recommends python3-openpyxl python3-numpy libreoffice-calc fonts-noto-cjk >/dev/null
+          sudo apt-get install -y -q --no-install-recommends python3-openpyxl python3-numpy fonts-noto-cjk >/dev/null
+          # 2026-12-12 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身；規則檔《範圍_AI供應鏈》第 28 條）
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
           pip install -q openpyxl numpy || true
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
       - name: 建置（Claude Code，API 額度）

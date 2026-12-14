@@ -129,6 +129,9 @@ for s, (lo, b, hi), src in zip(SC, ((-0.3, 0.0, 0.3), (-0.6, -0.3, 0.0), (-1.0, 
     inp(f"dr_jv_{s}", f"情境 {s}：Kioxia＋SanDisk 合資群營收份額年變動（2027 起）", "pt／年", lo, b, hi, "Assumed", src,
         "Flash Ventures（四日市、北上）由 Kioxia 50.1%／SanDisk 49.9% 持有（SanDisk FQ4 FY26 簡報），兩家位元成長同步；方向：A 最有利、C 最不利；其他（長江存儲等）吸收差額" if s == "A" else "同上")
 
+# 2026-12-13：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
+import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__)))), "tools", "textdb")); import textdb_inputs as _tdb
+rows = _tdb.own(rows, __file__)
 IN_ROW = {}; r = 4
 for srow in rows:
     if srow[0] == "sec":
@@ -302,7 +305,8 @@ for s in SC:
         AR[(s, key)] = ar; ar += 1
     A.cell(ar, 1, "Kioxia＋SanDisk（合資群）份額"); A.cell(ar, 2, "%")
     for y in range(2025, 2031):
-        A[f"{YC[y]}{ar}"] = f"={YC[y]}{AR[(s, 'ya_kx')]}+{YC[y]}{AR[(s, 'ya_sd')]}"; A[f"{YC[y]}{ar}"].number_format = "0.0%"
+        # 2026-12-13：加上工作表名。不加時，CY2028 欄的「G25」會被讀成輸入名稱 g25（2025 位元年增）而不是儲存格。
+        A[f"{YC[y]}{ar}"] = f"=Ann!{YC[y]}{AR[(s, 'ya_kx')]}+Ann!{YC[y]}{AR[(s, 'ya_sd')]}"; A[f"{YC[y]}{ar}"].number_format = "0.0%"
     AR[(s, "jv")] = ar; ar += 1
     A.cell(ar, 1, "Kioxia 營收（年）"); A.cell(ar, 2, "$B")
     A.cell(ar + 1, 1, "SanDisk 營收（年）"); A.cell(ar + 1, 2, "$B")
