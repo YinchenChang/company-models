@@ -1,7 +1,7 @@
 """nomics 網頁開頭趨勢圖：讀趨勢活頁簿 → 產生自含的 HTML 片段（inline SVG）。
 
-規格：docs/plan/nomics趨勢圖規格.md。本程式不做任何計算（含比值、成長率）：
-圖上每一點、每張圖卡的讀數文字都取自趨勢活頁簿（Trend、Trend_Charts 兩張表）。
+規格：docs/plan/nomics趨勢圖規格.md（v2.0：五張圖＋五張表）。本程式不做任何計算（含比值、成長率）：
+圖上每一點、每張圖卡的讀數文字、每張表的每一格都取自趨勢活頁簿（Trend、Trend_Charts；v2.0 另有 Trend_Tables、Trend_TableRows）。
 無第三方相依（只用 openpyxl 讀檔）；Tokenomics repo 的 site/trend_svg.py 是本檔副本（CI 比對雜湊）。
 
 用法：
@@ -21,6 +21,13 @@ DRAWS = ["", "線", "柱", "堆疊柱"]
 KINDS = ["實績", "自揭", "基準", "區間低", "區間高", "參照"]
 TAGS = ["Verified", "Interested-party", "Analogy", "Assumed", "Derived"]
 TYPES = ["line", "line-log", "bar", "stack"]
+# v2.0（2026-12-15）：五張表。Trend_Tables＝每張表一列；Trend_TableRows＝表上每一列（欄1–欄8；數字格存數字，顯示時只做格式化）
+TABLE_COLS = ["表號", "標題", "原理類別", "屬性", "摘要", "欄名", "資料至", "圖說", "內頁錨點"]
+TABLE_OPT = ["原理類別", "內頁錨點"]
+NCELL = 8
+TROW_COLS = ["表號", "列序"] + [f"欄{i}" for i in range(1, NCELL + 1)] + ["強調", "標記", "來源", "備註"]
+TROW_OPT = ["強調", "備註"]
+COL_SEP = "｜"
 PALETTE = ["#2f6fde", "#e0792b", "#2a9d6f", "#b5479b", "#8a6d1f", "#3aa6b9", "#c0433f", "#6b6fd6", "#7a8b2e", "#8c8c8c"]
 
 
@@ -56,12 +63,19 @@ def load_trend(path: str) -> dict:
     points = _rows(wb["Trend"], POINT_COLS, POINT_OPT)
     for c in charts:
         c["points"] = [p for p in points if p["圖號"] == c["圖號"]]
+    tables = []
+    if "Trend_Tables" in wb.sheetnames:
+        tables = _rows(wb["Trend_Tables"], TABLE_COLS, TABLE_OPT)
+        trows = _rows(wb["Trend_TableRows"], TROW_COLS, TROW_OPT) if "Trend_TableRows" in wb.sheetnames else []
+        for t in tables:
+            t["cols"] = [x.strip() for x in str(t.get("欄名") or "").split(COL_SEP)]
+            t["rows"] = sorted((r for r in trows if r["表號"] == t["表號"]), key=lambda r: (r["列序"] if _num(r["列序"]) is not None else 0))
     meta = {}
     if "README" in wb.sheetnames:
         for row in wb["README"].iter_rows(min_row=1, max_row=30, max_col=2, values_only=True):
             if row[0] and len(row) > 1 and row[1] is not None:
                 meta[str(row[0]).strip()] = row[1]
-    return {"meta": meta, "charts": charts, "file": path.replace("\\", "/").split("/")[-1]}
+    return {"meta": meta, "charts": charts, "tables": tables, "file": path.replace("\\", "/").split("/")[-1]}
 
 
 # ── 數字與座標 ─────────────────────────────────────────────
@@ -368,7 +382,65 @@ CSS = """
 .tb-kact{stroke:currentColor;stroke-width:2.2}.tb-kdot{fill:currentColor}.tb-khol{fill:none;stroke:currentColor;stroke-width:1.6}
 .tb-kbase{stroke:currentColor;stroke-width:1.8;stroke-dasharray:5 4}.tb-kband{fill:currentColor;opacity:.2}.tb-kref{stroke:#8c8c8c;stroke-width:1.2}
 .tb-empty{color:var(--tb-mut)}
+.tb-intro{border-left:4px solid #2f6fde;padding:8px 12px;margin:0 0 12px;background:rgba(47,111,222,.06);border-radius:0 8px 8px 0;font-size:14.5px}
+.tb-intro b{font-weight:650}
+.tb-toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px;font-size:13px}
+.tb-toc a{border:1px solid var(--tb-line);border-radius:999px;padding:2px 10px;text-decoration:none;color:inherit;background:var(--tb-bg)}
+.tb-toc a:hover{border-color:#2f6fde}
+.tb-sec{font-size:16px;margin:18px 0 8px;font-weight:650}
+.tb-tw{overflow-x:auto;margin:8px 0 2px}
+.tb-t{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tb-t th{text-align:left;text-transform:none;letter-spacing:0;font-family:inherit;white-space:normal;font-weight:600;border-bottom:2px solid var(--tb-line);padding:6px 8px;vertical-align:bottom;color:var(--tb-mut);font-size:12.5px}
+.tb-t td{text-align:left;white-space:normal;font-family:inherit;border-bottom:1px solid var(--tb-line);padding:6px 8px;vertical-align:top}
+.tb-t td.n,.tb-t th.n{text-align:right;white-space:nowrap}
+.tb-t tr.tb-hl td{font-weight:650;background:rgba(47,111,222,.07)}
+.tb-t tr[title]{cursor:help}
+.tb-src{margin:6px 0 2px;padding-left:18px;font-size:12.5px;color:var(--tb-mut)}
+.tb-src li{margin:2px 0}
 """
+
+
+def _cell(v):
+    """表格一格：數字只做顯示格式化（fmt），其餘照原文。回傳 (html, 是否數字)。"""
+    if _num(v) is not None:
+        return _e(fmt(v)), True
+    return _e("" if v is None else v), False
+
+
+def _table_card(t: dict, stale_note: dict | None) -> str:
+    cols = t["cols"]
+    n = len(cols)
+    body, srcs = [], []
+    numcol = [all(_num(r.get(f"欄{i + 1}")) is not None or str(r.get(f"欄{i + 1}") or "").strip() in ("", "—", "－")
+                  for r in t["rows"]) and any(_num(r.get(f"欄{i + 1}")) is not None for r in t["rows"]) for i in range(n)]
+    for r in t["rows"]:
+        tds = []
+        for i in range(n):
+            h, isn = _cell(r.get(f"欄{i + 1}"))
+            tds.append(f"<td class='n'>{h}</td>" if numcol[i] else f"<td>{h}</td>")  # 整欄都是數字才靠右，混排欄一律靠左
+        tip = f"{r.get('標記') or ''}｜{r.get('來源') or ''}" + (f"\n{r['備註']}" if r.get("備註") else "")
+        hl = " class='tb-hl'" if str(r.get("強調") or "").strip() == "是" else ""
+        body.append(f"<tr{hl} title='{_e(tip)}'>{''.join(tds)}</tr>")
+        s_ = f"{r.get('欄1') or ''}：{r.get('來源') or ''}（{r.get('標記') or ''}）" + (f"。{r['備註']}" if r.get("備註") else "")
+        srcs.append(f"<li>{_e(s_)}</li>")
+    head = "".join(f"<th class='n'>{_e(c)}</th>" if numcol[i] else f"<th>{_e(c)}</th>" for i, c in enumerate(cols))
+    tags = []
+    for r in t["rows"]:
+        if r.get("標記"):
+            for x in str(r["標記"]).split("、"):
+                if x and x not in tags:
+                    tags.append(x)
+    title = _e(t["標題"])
+    if t.get("內頁錨點"):
+        title = f"<a href='{_e(t['內頁錨點'])}'>{title}</a>"
+    stale = f"<span class='tb-stale'>{_e(stale_note[t['表號']])}</span>" if stale_note and t["表號"] in stale_note else ""
+    return (f"<article class='tb-card' id='tb-{_e(t['表號'])}'>"
+            f"<div class='tb-top'><h3><span class='tb-badge'>{_e(t['表號'])}</span><span class='tb-badge'>{_e(t['屬性'])}</span>{title}</h3></div>"
+            f"<p class='tb-sum'>{_e(t.get('摘要') or '')}</p>"
+            f"<div class='tb-tw'><table class='tb-t'><thead><tr>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
+            f"<details class='tb-more'><summary>詳細說明、來源與限制</summary><p>{_e(t['圖說'])}</p><ul class='tb-src'>{''.join(srcs)}</ul></details>"
+            f"<p class='tb-foot'><span>標記：{_e('、'.join(tags))}｜滑鼠停在列上可看來源</span><span>資料至 {_e(t['資料至'])} {stale}</span></p>"
+            f"</article>")
 
 
 def render_band(trend: dict, heading: str = "最重要與最需追蹤的趨勢", stale_note: dict | None = None, dark_auto: bool = True,
@@ -397,7 +469,25 @@ def render_band(trend: dict, heading: str = "最重要與最需追蹤的趨勢",
             f"<p class='tb-foot'><span>左軸單位：{units}｜標記：{_e('、'.join(tags))}</span><span>資料至 {_e(c['資料至'])} {stale}</span></p>"
             f"</article>")
     style = CSS if bg is None else CSS.replace("--tb-bg:#fff", f"--tb-bg:{bg}", 1)
-    return (f"<style>{style}</style><section class='tb{' tb-auto' if dark_auto else ''}' id='trend-band'>"
+    tables = trend.get("tables") or []
+    cls = f"tb{' tb-auto' if dark_auto else ''}"
+    if not tables:  # v1.1 的趨勢帶（只有圖）
+        return (f"<style>{style}</style><section class='{cls}' id='trend-band'>"
+                f"<div class='tb-h'><h2>{_e(heading)}</h2>"
+                f"<p>每一點都取自趨勢活頁簿 {_e(trend.get('file', ''))}（Trend 表逐列有來源）；滑鼠停在點或柱上可看數值、標記與出處。</p></div>"
+                f"<div class='tb-grid-w'>{''.join(cards)}</div><div class='tb-keys'>{KIND_LEGEND}</div></section>")
+    # v2.0：五張圖＋五張表；開頭導讀（README「導讀」列，最多三行）與目錄
+    if heading == "最重要與最需追蹤的趨勢":
+        heading = "五張圖、五張表：最需要理解與追蹤的事"
+    intro = str(trend.get("meta", {}).get("導讀") or "").strip()
+    intro_html = f"<p class='tb-intro'><b>先講結論：</b>{_e(intro)}</p>" if intro else ""
+    toc = "".join(f"<a href='#tb-{_e(c['圖號'])}'>{_e(c['圖號'])} {_e(c['標題'])}</a>" for c in trend["charts"])
+    toc += "".join(f"<a href='#tb-{_e(t['表號'])}'>{_e(t['表號'])} {_e(t['標題'])}</a>" for t in tables)
+    tcards = "".join(_table_card(t, stale_note) for t in tables)
+    return (f"<style>{style}</style><section class='{cls}' id='trend-band'>"
             f"<div class='tb-h'><h2>{_e(heading)}</h2>"
-            f"<p>每一點都取自趨勢活頁簿 {_e(trend.get('file', ''))}（Trend 表逐列有來源）；滑鼠停在點或柱上可看數值、標記與出處。</p></div>"
-            f"<div class='tb-grid-w'>{''.join(cards)}</div><div class='tb-keys'>{KIND_LEGEND}</div></section>")
+            f"<p>圖上每一點、表上每一格都取自 {_e(trend.get('file', ''))}（逐列有來源）；滑鼠停在點、柱或表列上可看標記與出處。完整模型在本段之後。</p></div>"
+            f"{intro_html}<div class='tb-toc' role='navigation'>{toc}</div>"
+            f"<h3 class='tb-sec'>五張圖</h3><div class='tb-grid-w'>{''.join(cards)}</div><div class='tb-keys'>{KIND_LEGEND}</div>"
+            f"<h3 class='tb-sec'>五張表</h3><div class='tb-grid-w'>{tcards}</div>"
+            f"<p class='tb-foot'><span>— 以下為完整模型頁 —</span></p></section>")

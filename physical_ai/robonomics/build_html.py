@@ -14,7 +14,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 HERE = Path(__file__).resolve().parent
-# 頁面開頭的趨勢帶（規格：docs/plan/nomics趨勢圖規格.md v1.1）：只取自 trend/CURRENT 指向的趨勢活頁簿，本頁不做任何計算。
+# 頁面開頭的「五張圖＋五張表」（規格：docs/plan/nomics趨勢圖規格.md v2.0）：只取自 trend/CURRENT 指向的趨勢活頁簿，本頁不做任何計算。
 # 先跑共用檢查，有 ERROR 即停。趨勢活頁簿由 trend/build_trend.py 產生與逐點對回。
 sys.path.insert(0, str(HERE.parents[1] / "tools" / "trend_charts"))
 from check_trend import check as _check_trend  # noqa: E402
@@ -153,6 +153,16 @@ th{background:var(--head);text-align:left;white-space:nowrap}td.n{text-align:rig
 .in{color:var(--in)}.st{font-weight:600}.st.ok{color:var(--ok)}.st.bad{color:var(--bad)}.st.warn{color:var(--warn)}
 .tag{font-size:11.5px;border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-right:4px;color:var(--mut)}
 footer{max-width:1180px;margin:30px auto;padding:0 20px 40px;color:var(--mut);font-size:12.5px}
+/* v2.0 五張表：本頁的全域 table、th、td 規則（四邊框線、表頭底色、不換行、最小寬度）是給內頁數字表用的，表卡改回共用樣式 */
+#trend-band .tb-t{min-width:0;font-size:13.5px}
+#trend-band .tb-t th,#trend-band .tb-t td{border:0;border-bottom:1px solid var(--line);padding:6px 8px}
+#trend-band .tb-t th{background:none;border-bottom-width:2px;white-space:normal;min-width:4.5em}
+#trend-band .tb-t td:first-child,#trend-band .tb-t th:first-child{min-width:11em;position:sticky;left:0;z-index:1;background:var(--bg)}
+#trend-band .tb-t tr.tb-hl td:first-child{background:linear-gradient(rgba(47,111,222,.07),rgba(47,111,222,.07)),var(--bg)}
+#trend-band .tb-t td.n,#trend-band .tb-t th.n{text-align:right;white-space:nowrap}
+#trend-band .tb-h h2{border-top:0;padding-top:0}
+/* 文字與數字混排的欄（表2 的兩家業者欄、表5 的最新實績欄）：共用程式會把數字格靠右、文字格靠左，同欄對不齊；本頁改為一律靠左 */
+#tb-表2 .tb-t td.n,#tb-表2 .tb-t th.n,#tb-表5 .tb-t td:nth-child(2){text-align:left}
 """
 page = f"""<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robonomics｜實體 AI 三層對帳 {VER}</title><style>{CSS}</style></head><body>

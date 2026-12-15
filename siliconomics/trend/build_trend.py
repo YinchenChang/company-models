@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Siliconomics 趨勢活頁簿產生器（網頁開頭趨勢帶的唯一資料來源）。
 
-規格：docs/plan/nomics趨勢圖規格.md v1.1（一張圖一列、摘要三行＋詳細說明折疊、雙軸、柱上標數字、價格類用月頻）；同時適用 docs/plan/高不確定性預估工作原則.md（實績與本庫基準分開畫）。
+規格：docs/plan/nomics趨勢圖規格.md v2.0（五張圖＋五張表＋導讀；表上每個數字格登錄於 Trend_TableCells，--verify 逐格對回）與 v1.1（一張圖一列、摘要三行＋詳細說明折疊、雙軸、柱上標數字、價格類用月頻）；同時適用 docs/plan/高不確定性預估工作原則.md（實績與本庫基準分開畫）。
 
 用法：
     python3 siliconomics/trend/build_trend.py                 # 產生趨勢活頁簿並更新 trend/CURRENT
@@ -45,11 +45,11 @@ DATA = os.path.join(HERE, "data")
 DATA_REL = "siliconomics/trend/data"
 BOK_CSV, TF_CSV = "bok_export_price_ic_monthly.csv", "trendforce_fixed_price_monthly.csv"
 sys.path.insert(0, os.path.join(ROOT, "tools", "trend_charts"))
-from trend_svg import fmt, load_trend  # noqa: E402
+from trend_svg import COL_SEP, fmt, load_trend  # noqa: E402
 from trend_xlsx import write_trend_xlsx  # noqa: E402
 
 REF = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)!([A-Z]{1,3}[0-9]+)")
-EXPR_OK = re.compile(r"^[0-9A-Za-z_!＋×÷（） .]+$")
+EXPR_OK = re.compile(r"^[0-9A-Za-z_!＋－×÷（） .]+$")
 YEARS = [2026, 2027, 2028, 2029]
 
 
@@ -94,7 +94,7 @@ def evaluate(expr: str, book: Book) -> float:
     if not EXPR_OK.match(expr):
         raise ValueError(f"來源式子含不允許的字元：{expr!r}")
     py = REF.sub(lambda m: repr(book.num(m.group(0))), expr)
-    py = py.replace("＋", "+").replace("×", "*").replace("÷", "/").replace("（", "(").replace("）", ")")
+    py = py.replace("＋", "+").replace("－", "-").replace("×", "*").replace("÷", "/").replace("（", "(").replace("）", ")")
     if not re.fullmatch(r"[0-9eE+\-*/(). ]+", py):
         raise ValueError(f"來源式子無法解析：{expr!r}")
     return float(eval(py, {"__builtins__": {}}, {}))  # 只剩數字與四則運算
@@ -393,6 +393,335 @@ def build(book: Book):
     return ver, C, P
 
 
+# ── v2.0 五張表（Trend_Tables、Trend_TableRows；每個數字格另登錄於 Trend_TableCells）──────────────
+
+TAG_ORDER = ["Verified", "Interested-party", "Analogy", "Assumed", "Derived"]
+CELL_COLS = ["表號", "列序", "欄", "值", "來源"]
+SUMMARY_MAX = 120
+
+
+def tags_of(*texts) -> list[str]:
+    """從 In 頁標記欄等原文抽出五種標記（依 TAG_ORDER 排序、去重）。"""
+    s = " ".join(str(t or "") for t in texts)
+    return [t for t in TAG_ORDER if t in s]
+
+
+def eval_any(src: str, book: Book) -> float:
+    """表格數字格的來源式：「repo 內檔案路徑｜工作表!儲存格」＝其他模型檔；其餘＝基準活頁簿的式子（evaluate）。"""
+    if "｜" in src:
+        rel, ref = src.split("｜", 1)
+        sheet, cell = ref.split("!")
+        v = ext_value(rel, sheet, cell)
+        if not isinstance(v, (int, float)) or isinstance(v, bool):
+            raise ValueError(f"{src} 不是數字：{v!r}")
+        return float(v)
+    return evaluate(src, book)
+
+
+def is_plain(src: str) -> bool:
+    """直接抄一格（不是算式）。"""
+    return bool(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*![A-Z]{1,3}[0-9]+", src)) or ("｜" in src and "!" in src.split("｜", 1)[1])
+
+
+def build_tables(book: Book, C: list[dict], P: list[dict], asof: str):
+    tables, trows, tcells = [], [], []
+
+    def N(expr):  # 數字格
+        return {"v": eval_any(expr, book), "src": expr}
+
+    def trow(tid, cells, tags, note="", hl=False, extra_src=""):
+        n = len([r for r in trows if r["表號"] == tid]) + 1
+        tg = [t for t in TAG_ORDER if t in tags]
+        refs = []
+        for i, c in enumerate(cells, 1):
+            if isinstance(c, dict):
+                if not is_plain(c["src"]) and "Derived" not in tg:
+                    tg.append("Derived")
+                tcells.append({"表號": tid, "列序": n, "欄": i, "值": c["v"], "來源": c["src"]})
+                found = [c["src"]] if "｜" in c["src"] else [f"{a}!{b}" for a, b in REF.findall(c["src"])]
+                for r_ in found:
+                    if r_ not in refs:
+                        refs.append(r_)
+        tg = [t for t in TAG_ORDER if t in tg]
+        base_refs = [r_ for r_ in refs if "｜" not in r_]
+        ext_refs = [r_ for r_ in refs if "｜" in r_]
+        src = "；".join(x for x in ([f"{book.name} " + "、".join(base_refs)] if base_refs else []) + ext_refs + ([extra_src] if extra_src else []))
+        d = {"表號": tid, "列序": n, "強調": "是" if hl else "", "標記": "、".join(tg), "來源": src, "備註": note}
+        for i, c in enumerate(cells, 1):
+            d[f"欄{i}"] = c["v"] if isinstance(c, dict) else c
+        trows.append(d)
+        return d
+
+    def cv(tid, label, i):  # 取表上某列某欄的值（摘要、導讀用）
+        for r in trows:
+            if r["表號"] == tid and r["欄1"] == label:
+                return r[f"欄{i}"]
+        raise KeyError((tid, label, i))
+
+    def pv(cid, series, period):
+        for p in P:
+            if (p["圖號"], p["序列"], p["期間"]) == (cid, series, period):
+                return p["值"]
+        raise KeyError((cid, series, period))
+
+    # 平台：Units 列、Recon D1 列、In 鍵
+    PLAT = [("NVIDIA Blackwell", 4, 33, "bw"), ("NVIDIA Rubin", 5, 34, "rb"), ("NVIDIA Rubin Ultra", 6, 35, "ru"), ("NVIDIA Hopper", 7, 36, "hp"),
+            ("AMD Instinct", 8, 37, "amd"), ("Google TPU", 9, 38, "tpu"), ("AWS Trainium", 10, 39, "trn"), ("其他 ASIC（MTIA、Maia 等）", 11, 40, "oth")]
+    for i, (_, ur, rr, _k) in enumerate(PLAT):
+        if not str(book.v(f"Recon!A{rr}")).strip().startswith("平台金額") or book.v(f"Units!B{ur}") != _k:
+            raise SystemExit(f"Units 第 {ur} 列或 Recon 第 {rr} 列已不是 {_k}，請更新表1 的列位")
+
+    # 表1 拆解：晶片金額＝顆數 × 每顆金額（各平台）
+    t = "表1"
+    for name, ur, rr, k in PLAT:
+        tg = tags_of(*(book.in_tag(f"u_{k}_{y}")[1] for y in (26, 27, 28)))
+        cnt = [N(f"Units!{c}{ur} × Coord!{c}38") for c in ("C", "D", "E")]
+        per = N(f"Recon!E{rr} ÷ （Units!D{ur} × Coord!D38）") if cnt[1]["v"] > 0 else "—"
+        trow(t, [name] + cnt + [per, N(f"Recon!E{rr}"), N(f"Recon!F{rr}")], tg,
+             note=("顆數＝Units 頁原始顆數 × 該年基準係數（Coord 第 38 列；2026–27 為 1）；每顆金額＝2027 晶片金額（US$B）÷ 2027 基準顆數（百萬顆）＝千美元／顆。"
+                   f"顆數輸入標記：{'、'.join(tg)}"
+                   + ("；NVIDIA 金額為 NVIDIA 認列口徑（含自賣網通與軟體，In 頁 M28b）" if name.startswith("NVIDIA") and k in ("bw", "rb") else "")))
+    trow(t, ["合計（本庫基準）", N("Units!C13"), N("Units!D13"), N("Units!E13"), N("Recon!E41 ÷ Units!D13"), N("Recon!E41"), N("Recon!F41")],
+         ["Derived"], note="合計顆數＝Units 第 13 列（本庫基準）；平均每顆金額＝市場值 ÷ 合計顆數（千美元／顆）；市場值＝Recon 第 41 列", hl=True)
+    for c_, y in (("C", 2026), ("D", 2027), ("E", 2028)):
+        s_ = sum(r[f"欄{('C', 'D', 'E').index(c_) + 2}"] for r in trows if r["表號"] == t and r["列序"] <= len(PLAT))
+        if abs(s_ - book.num(f"Units!{c_}13")) > 1e-6:
+            raise SystemExit(f"表1 {y}：各平台基準顆數加總 {s_} ≠ Units!{c_}13")
+    rb_per, tpu_per = cv(t, "NVIDIA Rubin", 5), cv(t, "Google TPU", 5)
+    tot27, tot28 = cv(t, "合計（本庫基準）", 6), cv(t, "合計（本庫基準）", 7)
+    s1 = (f"晶片金額＝顆數 × 每顆金額。2027 年每顆金額：NVIDIA Rubin 約 {fmt(rb_per)}、Google TPU 約 {fmt(tpu_per)} 千美元，"
+          f"所以 ASIC 顆數多、金額少。合計 2027 年 {fmt(tot27)}、2028 年 {fmt(tot28)} US$B。")
+    tables.append({"表號": t, "標題": "各平台一年出多少顆、每顆多少錢？", "原理類別": "A", "屬性": "最重要", "摘要": s1,
+                   "欄名": COL_SEP.join(["平台", "2026 顆數（百萬）", "2027 顆數（百萬）", "2028 顆數（百萬）", "2027 每顆金額（千美元）", "2027 晶片金額（US$B）", "2028 晶片金額（US$B）"]),
+                   "資料至": asof,
+                   "圖說": ("拆解恆等式：平台晶片金額＝本庫基準顆數 × 每顆金額（Recon 頁 D1 節）。表上的「每顆金額」由 build_trend 以 2027 晶片金額 ÷ 2027 基準顆數反推（Derived），"
+                          "不是另一個輸入；NVIDIA Blackwell、Rubin 用 NVIDIA 認列口徑（含 NVIDIA 自賣網通與軟體），ASIC 是晶片本身的金額，兩者口徑不同，每顆金額不能直接比較成本或效能。"
+                          f"顆數是封裝數；2027 年 NVIDIA 顆數為自建估計（{book.v('Coord!D36')}）；2028 年本庫基準＝原始顆數 × 基準係數 {fmt(book.num('Coord!E38'))}，係數仍在三層對帳中。"
+                          "Hopper 2027 年起為 0，不計每顆金額。活頁簿沒有金額的低／高值，未列區間。"),
+                   "內頁錨點": "#Recon"})
+
+    # 表2 並列比較：晶片金額由誰拿走（Recon D1 已建模個股＋殘差＝市場值）
+    t = "表2"
+    VEND = [("NVIDIA", 42), ("AMD", 43), ("Broadcom（ASIC）", 44), ("Marvell（ASIC）", 45), ("聯發科（ASIC）", 46), ("世芯（ASIC）", 47),
+            ("其他（未建模；殘差）", 50)]
+    for name, r in VEND:
+        lab = str(book.v(f"Recon!A{r}"))
+        if not (("殘差" in lab) if "殘差" in name else (name.split("（")[0] in lab)):
+            raise SystemExit(f"Recon 第 {r} 列已不是 {name}（{lab}），請更新表2 的列位")
+        note = str(book.v(f"Recon!B{r}") or "").strip()
+        trow(t, [name] + [N(f"Recon!{c}{r}") for c in ("D", "E", "F", "G")] + [N(f"Recon!E{r} ÷ Recon!E41 × 100")], ["Derived"],
+             note=("2027 占比＝該列 2027 金額 ÷ 市場值 × 100。" + note).strip(), hl=name == "NVIDIA")
+    trow(t, ["合計（市場值）"] + [N(f"Recon!{c}41") for c in ("D", "E", "F", "G")] + [N("Recon!E41 ÷ Recon!E41 × 100")], ["Derived"],
+         note="＝已建模個股加總＋殘差（Recon 第 53 列檢查為 0）")
+    nv27, avgo27 = cv(t, "NVIDIA", 6), cv(t, "Broadcom（ASIC）", 6)
+    if not nv27 > avgo27 > max(cv(t, n_, 6) for n_, _ in VEND[3:6]):
+        raise SystemExit("表2：2027 占比的大小順序已變（原：NVIDIA > Broadcom > 其他 ASIC 夥伴），請更新摘要")
+    s2 = (f"2027 年晶片金額 {fmt(cv(t, '合計（市場值）', 3))} US$B，NVIDIA 占 {fmt(nv27)}%，Broadcom 占 {fmt(avgo27)}%，"
+          f"其餘 ASIC 夥伴各不到 {fmt(math_ceil(max(cv(t, n_, 6) for n_, _ in VEND[3:6])))}%。全是本庫估計，沒有實績。")
+    tables.append({"表號": t, "標題": "GPU／ASIC 晶片金額由誰拿走？", "原理類別": "I", "屬性": "最重要", "摘要": s2,
+                   "欄名": COL_SEP.join(["公司", "2026（US$B）", "2027（US$B）", "2028（US$B）", "2029（US$B）", "2027 占比（%）"]),
+                   "資料至": asof,
+                   "圖說": ("Recon 頁 D1 節：市場值＝Σ 平台基準顆數 × 每顆金額；已建模個股加總＋殘差＝市場值。NVIDIA、AMD 是自家平台金額；"
+                          "Broadcom、Marvell、聯發科、世芯＝ASIC 設計服務份額（In 頁 M7，顆數口徑）× 基準顆數 × 夥伴每顆營收規格，是本庫推得，不是公司揭露。"
+                          "創意在份額表沒有列，歸入殘差。殘差含客戶自研、華為昇騰與其他夥伴，以及夥伴規格與每顆金額之間的差（可為負）。"
+                          f"2026 年由下往上的公司實績對帳狀態：{book.v('Recon!D81')}（主讀數 {fmt(book.num('Recon!D77'))}；見表5 與 S4）。"),
+                   "內頁錨點": "#Recon"})
+
+    # 表3 瓶頸：CoWoS、HBM、ABF 各年需求與供給
+    t = "表3"
+    Y4 = ("C", "D", "E", "F")
+    rows3 = [
+        ("CoWoS 需求", "千片", "Cap", 14, False, "Cap 第 14 列：各平台基準顆數 ÷ 每片封裝數＋其他用途"),
+        ("CoWoS 可用產能", "千片", "Cap", 15, False, "台積電年底月產能（前後兩年平均）× 12 ×（1＋委外）；2026–28 年底產能為券商數字（Interested-party），2029 Assumed"),
+        ("CoWoS 需求 ÷ 產能", "倍", "Cap", 16, True, "超過 1 才是瓶頸"),
+        ("HBM 需求", "EB", "Cap", 19, False, "毛額、本庫基準（Mkt 頁）"),
+        ("HBM 位元供給", "EB", "Cap", 20, False, "2026＝本庫自己的需求（設定），2027 起＝前一年 ×（1＋供給成長）"),
+        ("HBM 需求 ÷ 供給", "倍", "Cap", 21, True, "超過 1 才是瓶頸；2026 等於 1 是設定"),
+        ("ABF 需求指數", "2026＝1", "ABF", 13, False, "加速器、其他 AI、非 AI 三項加權"),
+        ("ABF 有效供給指數", "2026＝1", "ABF", 28, False, "載板產能加權與味之素 ABF 膜上限取小"),
+    ]
+    for name, unit, sh, r, hl, note in rows3:
+        trow(t, [name, unit] + [N(f"{sh}!{c}{r}") for c in Y4], ["Derived"], note=f"{sh} 第 {r} 列。{note}", hl=hl)
+    trow(t, ["ABF 供需缺口（本庫）", "%"] + [N(f"ABF!{c}31 × 100") for c in Y4], ["Derived"],
+         note="ABF 第 31 列 × 100；缺口 ÷ 供給，2026 年以外部缺口校準；正值＝短缺", hl=True)
+    gr = [book.in_row[f"abf_gap_{y}"] for y in (26, 27, 28)]
+    trow(t, ["ABF 供需缺口（外部兩來源中點）", "%"] + [N(f"In!E{r} × 100") for r in gr] + ["—"],
+         tags_of(*(book.in_tag(f"abf_gap_{y}")[1] for y in (26, 27, 28))) + ["Interested-party"],
+         note=("In 頁 abf_gap_26／27／28 × 100（兩來源中點：永豐、Tom's Hardware）；區間 " +
+               "、".join(f"{2000 + y} 年 {fmt(book.in_tag(f'abf_gap_{y}')[2] * 100)}～{fmt(book.in_tag(f'abf_gap_{y}')[3] * 100)}%" for y in (26, 27, 28)) +
+               "；外部沒有 2029 年值"))
+    cw27, hb27 = cv(t, "CoWoS 需求 ÷ 產能", 4), cv(t, "HBM 需求 ÷ 供給", 4)
+    ab27, ex27 = cv(t, "ABF 供需缺口（本庫）", 4), cv(t, "ABF 供需缺口（外部兩來源中點）", 4)
+    if not (cw27 < 1 and hb27 < 1 and ex27 > ab27):
+        raise SystemExit("表3：2027 年 CoWoS／HBM 比值已達 1 或 ABF 本庫缺口已不低於外部，請更新摘要")
+    s3 = (f"本庫算出 2027 年 CoWoS 需求 ÷ 產能 {fmt(cw27)}、HBM {fmt(hb27)}，都低於 1。ABF 缺口本庫 {fmt(ab27)}%，"
+          f"外部估計 {fmt(ex27)}%，兩者差很多，尚未對帳。")
+    tables.append({"表號": t, "標題": "CoWoS、HBM、ABF 各年供給跟得上需求嗎？", "原理類別": "P", "屬性": "最需追蹤", "摘要": s3,
+                   "欄名": COL_SEP.join(["項目", "單位", "2026", "2027", "2028", "2029"]), "資料至": asof,
+                   "圖說": ("CoWoS 與 HBM 的比值同 S2（Cap 頁）；比值低於 1 表示本庫的需求在供給之內，不表示實際沒有缺貨：本庫 HBM 出貨已取 MIN(需求, 供給)，"
+                          "顆數另有 HBM 截頂機制，比值本來就不易超過 1；2026 年 HBM 供給取本庫自己的需求，等於 1 是設定。"
+                          "ABF 本庫缺口＝需求指數 ÷ 有效供給指數推得（2026 年以外部缺口校準），外部缺口是兩個來源的中點（Derived；來源含券商與媒體），"
+                          "2027–28 年本庫值遠低於外部，原因（需求口徑、產能指數或膜上限）尚未診斷。"
+                          f"2027 年 HBM 供給成長的輸入區間 {fmt(book.in_tag('hbm_sup27')[2] * 100)}%～{fmt(book.in_tag('hbm_sup27')[3] * 100)}%（見表5）；活頁簿沒有比值的低／高值。"),
+                   "內頁錨點": "#Cap"})
+
+    # 表4 每 GW 金額：市場 ÷ 本庫基準部署 GW（成本等值、出貨年）
+    t = "表4"
+    rows4 = [
+        ("AI IT 資本支出（全部）", "Deploy", ("C", "D", "F"), 5, "Deploy 第 5 列；每 GW＝Deploy 第 6 列"),
+        ("GPU／ASIC 晶片", "Recon", ("D", "E", "G"), 41, "Recon 第 41 列（表1、表2 的市場值）"),
+        ("HBM", "Mkt", ("D", "E", "G"), 23, "Mkt 第 23 列＝出貨位元 × 單價"),
+        ("AI 伺服器組裝（ODM 價）", "Rack", ("C", "D", "F"), 6, "Rack 第 6 列＝部署 GW × 每 GW ODM 整櫃價值；含上方晶片與記憶體的轉手金額"),
+        ("AI 電源", "Rack", ("C", "D", "F"), 17, "Rack 第 17 列＝部署 GW × 每 kW 電源內容"),
+        ("AI 液冷", "Rack", ("C", "D", "F"), 24, "Rack 第 24 列＝部署 GW × 每 GW 液冷內容 × 液冷滲透率"),
+        ("AI 高速 PCB", "PGW", ("C", "D", "F"), 9, "PGW 第 9 列＝部署 GW × 每 GW PCB（不含價格指數）"),
+        ("AI 高速 CCL", "PGW", ("C", "D", "F"), 16, "PGW 第 16 列＝部署 GW × 每 GW CCL（不含價格指數）"),
+    ]
+    GW = ("C", "D", "F")  # Deploy 第 7 列：2026、2027、2029
+    for name, sh, cs, r, note in rows4:
+        a, b, z = cs
+        trow(t, [name, N(f"{sh}!{a}{r} ÷ Deploy!C7 × 1000"), N(f"{sh}!{b}{r} ÷ Deploy!D7 × 1000"), N(f"{sh}!{z}{r} ÷ Deploy!F7 × 1000"),
+                 N(f"（{sh}!{z}{r} ÷ Deploy!F7） ÷ （{sh}!{a}{r} ÷ Deploy!C7） × 100 － 100"), N(f"{sh}!{a}{r}"), N(f"{sh}!{z}{r}")],
+             ["Derived"],
+             note=f"每 GW 金額＝市場 ÷ 本庫基準部署 GW（Deploy 第 7 列）× 1000（US$M／GW）；變化＝2029 每 GW ÷ 2026 每 GW × 100 − 100。{note}",
+             hl=name.startswith("AI IT"))
+    chg = {r["欄1"]: r["欄5"] for r in trows if r["表號"] == t}
+    gw26, gw29 = book.num("Deploy!C7"), book.num("Deploy!F7")
+    short = [("GPU／ASIC 晶片", "晶片"), ("HBM", "HBM"), ("AI 電源", "電源"), ("AI 液冷", "液冷"), ("AI 高速 PCB", "PCB"), ("AI 伺服器組裝（ODM 價）", "ODM 組裝")]
+    sg = lambda v: ("+" if v >= 0 else "") + fmt(v)  # noqa: E731
+    s4 = ("2026→2029 每 GW 金額：" + "、".join(f"{b} {sg(chg[a])}%" for a, b in short) +
+          f"。同期部署 GW 由 {fmt(gw26)} 增到 {fmt(gw29)}。")
+    tables.append({"表號": t, "標題": "每 GW 裡各項值多少錢？2026 到 2029 怎麼變？", "原理類別": "P", "屬性": "最重要", "摘要": s4,
+                   "欄名": COL_SEP.join(["項目", "每 GW 2026（US$M）", "每 GW 2027（US$M）", "每 GW 2029（US$M）", "每 GW 變化 2026→2029（%）", "2026 市場（US$B）", "2029 市場（US$B）"]),
+                   "資料至": asof,
+                   "圖說": ("每 GW 金額＝該市場 ÷ 本庫基準部署 GW（成本等值、出貨年；Deploy 第 7 列）× 1000，由 build_trend 換算（Derived），各項用同一個分母，方便並列。"
+                          "各項彼此重疊（AI IT 資本支出包含其餘各項；伺服器組裝的 ODM 價含晶片與記憶體轉手），不能相加。"
+                          "讀法：每 GW 金額上升的項目，市場成長快於部署 GW；持平的項目，市場只隨部署 GW 走。"
+                          "限制：本庫各市場都是「部署 GW（或顆數）× 每單位內容」，部署 GW 若下修，本庫各項會依同一比例下修；"
+                          "電力受限時哪些零件比較抗跌，本表不能檢驗，只列出各項每 GW 金額的走勢。每 GW 內容多為假設或券商數字，未列區間。"),
+                   "內頁錨點": "#Deploy"})
+
+    # 表5 承重輸入與追蹤清單
+    t = "表5"
+    nv_last = max((p for p in P if p["圖號"] == "S4" and p["性質"] == "實績"), key=lambda p: p["x"])
+    nv_src = nv_last["來源"]  # 檔案路徑｜工作表!儲存格
+    trow(t, [f"NVIDIA 資料中心營收 {nv_last['期間']}", "US$B／季", N("Recon!D88 ÷ 4"), "—", "—", N(nv_src),
+             "FY27 Q4（2026-11～2027-01）財報，慣例在 2 月下旬"],
+         ["Verified", "Derived"],
+         note=f"本庫值＝層級隱含 2026 日曆年 NVIDIA 資料中心營收 ÷ 4（同 S4 虛線）；最新實績＝NVIDIA 個股模型 Q 頁（公司 8-K；同 S4 柱）")
+    trow(t, ["Broadcom XPU 營收 FY26 Q3", "US$B／季", N("Recon!D44 ÷ 4"), "—", "—", N("Recon!D60 × Recon!D58"),
+             "FY26 Q4（季度截至 11 月初）財報，慣例在 12 月中；本庫尚未滾入"],
+         ["Verified", "Interested-party", "Derived"],
+         note=f"本庫值＝層級 Broadcom 2026 年 ASIC 金額 ÷ 4；最新實績＝AI 半導體營收 × XPU 比例（Recon 第 60、58 列；XPU 比例 {fmt(book.num('Recon!D58'))} 為法說口述的二手數字）")
+    nvk = [book.in_row[f"u_{k}_27"] for k in ("bw", "rb", "ru")]
+    trow(t, ["2027 年 NVIDIA 加速器顆數", "百萬顆", N("（Units!D4＋Units!D5＋Units!D6） × Coord!D38"),
+             N("＋".join(f"In!D{r}" for r in nvk)), N("＋".join(f"In!F{r}" for r in nvk)), "—", "本庫註記：2027 年 2 月重估"],
+         tags_of(*(book.in_tag(f"u_{k}_27")[1] for k in ("bw", "rb", "ru"))),
+         note="Blackwell＋Rubin＋Rubin Ultra（Hopper 2027＝0）；區間＝In 頁三列低／高相加（自建估計，決策 S56）", hl=True)
+    for key, name, unit, mult, nxt, note in (
+            ("cw_capend27", "2027 年底 CoWoS 月產能", "千片／月", False, "台積電法說（慣例 1 月中）",
+             "In 頁只有基準、沒有區間；來源：" + str(book.v(f"In!H{book.in_row['cw_capend27']}"))),
+            ("hbm_sup27", "2027 年 HBM 位元供給成長", "%", True, "SK 海力士、三星、美光季報（1 月下旬起）", "本庫自算；"
+             + str(book.v(f"In!J{book.in_row['hbm_sup27']}") or "")),
+            ("hbm_p27", "2027 年 HBM 單價變動", "%", True, "同上；年約議價消息", "來源：" + str(book.v(f"In!H{book.in_row['hbm_p27']}"))),
+            ("hbm_p28_B", "2028 年 HBM 單價變動", "%", True, "同上（2028 年約通常在 2027 下半年議定）", "來源：" + str(book.v(f"In!H{book.in_row['hbm_p28_B']}"))),
+            ("cw_capend29", "2029 年底 CoWoS 月產能", "千片／月", False, "台積電法說；券商更新", "來源：" + str(book.v(f"In!H{book.in_row['cw_capend29']}")))):
+        ref, tag, lo, hi = book.in_tag(key)
+        r = book.in_row[key]
+        m = " × 100" if mult else ""
+        cells = [name, unit, N(f"In!E{r}{m}"),
+                 N(f"In!D{r}{m}") if isinstance(lo, (int, float)) else "—", N(f"In!F{r}{m}") if isinstance(hi, (int, float)) else "—", "—", nxt]
+        trow(t, cells, tags_of(tag), note=f"In 頁 {key}（第 {r} 列）{'× 100' if mult else ''}；{note}")
+    nvb, nva = cv(t, f"NVIDIA 資料中心營收 {nv_last['期間']}", 3), cv(t, f"NVIDIA 資料中心營收 {nv_last['期間']}", 6)
+    s5 = (f"{nv_last['期間']} NVIDIA 資料中心營收實績 {fmt(nva)}、本庫季均 {fmt(nvb)} US$B。區間最寬的是 2027 年 NVIDIA 顆數"
+          f"（{fmt(cv(t, '2027 年 NVIDIA 加速器顆數', 4))}～{fmt(cv(t, '2027 年 NVIDIA 加速器顆數', 5))} 百萬顆）與 HBM 供給成長。")
+    tables.append({"表號": t, "標題": "哪些假設最撐結論？下一個資料點何時出來？", "原理類別": "A", "屬性": "最需追蹤", "摘要": s5,
+                   "欄名": COL_SEP.join(["項目", "單位", "本庫值", "區間低", "區間高", "最新實績", "下一個資料點"]), "資料至": "2026-11",
+                   "圖說": ("前兩列是追蹤清單：本庫值（層級年度值平分四季，不含季節性）對公司最新一季實績；後六列是承重輸入與 In 頁的低／高區間。"
+                          "「—」＝沒有該項（輸入沒有區間，或沒有可比的實績）。「下一個資料點」寫的是公司慣例的公布時間，不是已公告的日期。"
+                          "NVIDIA 與 Broadcom 的季度實績和本庫值口徑：NVIDIA 為認列的資料中心營收（含網通與軟體）；Broadcom 為 AI 半導體營收 × XPU 比例。"
+                          f"本庫的公司實績判定只算到 FY27 Q2（{book.v('Recon!D95')}）。"),
+                   "內頁錨點": "#In"})
+
+    # 導讀（≤150 字，先講結論；數字取自上面的表與圖）
+    u27, u28 = pv("S1", "本庫基準：合計", "2027"), pv("S1", "本庫基準：合計", "2028")
+    if not u28 < u27:
+        raise SystemExit("導讀：2028 年本庫基準顆數已不低於 2027，請更新導讀")
+    ratios = [r[f"欄{i}"] for r in trows if r["表號"] == "表3" and r["欄1"] in ("CoWoS 需求 ÷ 產能", "HBM 需求 ÷ 供給") for i in range(3, 7)]
+    if max(ratios) > 1 or not all(cv("表3", "ABF 供需缺口（本庫）", i) < cv("表3", "ABF 供需缺口（外部兩來源中點）", i) for i in (4, 5)):
+        raise SystemExit("導讀：CoWoS／HBM 比值已超過 1，或 ABF 本庫缺口已不低於外部，請更新導讀")
+    intro = (f"本庫：2027 年加速器 {fmt(u27)} 百萬顆、晶片金額 {fmt(tot27)} US$B（NVIDIA 占 {fmt(nv27)}%）；"
+             f"2028 年降到 {fmt(u28)} 百萬顆，仍在對帳。CoWoS、HBM 需求都在供給內；ABF 本庫缺口遠低於外部估計。"
+             f"NVIDIA 最新一季 {fmt(nva)} US$B，低於本庫季均 {fmt(nvb)}。")
+    if nva >= nvb:
+        raise SystemExit("導讀：NVIDIA 最新一季實績已不低於本庫季均，請更新導讀")
+    for t_ in tables:
+        if len(t_["摘要"]) > SUMMARY_MAX:
+            raise SystemExit(f"{t_['表號']} 摘要 {len(t_['摘要'])} 字，上限 {SUMMARY_MAX}")
+    if len(intro) > 150:
+        raise SystemExit(f"導讀 {len(intro)} 字，上限 150")
+    return tables, trows, tcells, intro
+
+
+def math_ceil(x):
+    import math
+    return math.ceil(x)
+
+
+def add_cells_sheet(path: str, cells: list[dict]) -> None:
+    """表上每個數字格的來源式（本層自有的第五張表；共用程式不讀它）。"""
+    wb = openpyxl.load_workbook(path)
+    ws = wb.create_sheet("Trend_TableCells")
+    ws.append(CELL_COLS)
+    for c in cells:
+        ws.append([c[k] for k in CELL_COLS])
+    for i, w in enumerate([7, 6, 5, 14, 90], 1):
+        ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
+    ws.freeze_panes = "A2"
+    wb.save(path)
+
+
+def verify_tables(path: str, book: Book, bad: list[str]) -> int:
+    """逐格對回：Trend_TableCells 每一格重算來源式，與該格登錄值、Trend_TableRows 的格值比對；表上每個數字格都必須登錄；算式格的列須標 Derived。"""
+    from trend_svg import TROW_COLS, TROW_OPT, _rows
+    wb = openpyxl.load_workbook(path, data_only=True)
+    if "Trend_Tables" not in wb.sheetnames:
+        return 0
+    if "Trend_TableCells" not in wb.sheetnames:
+        bad.append("有 Trend_Tables 但沒有 Trend_TableCells（表上數字無法對回）")
+        return 0
+    trows = _rows(wb["Trend_TableRows"], TROW_COLS, TROW_OPT)
+    rowmap = {(r["表號"], int(r["列序"])): r for r in trows}
+    cells = _rows(wb["Trend_TableCells"], CELL_COLS)
+    seen, n = set(), 0
+    for c in cells:
+        key = (c["表號"], int(c["列序"]), int(c["欄"]))
+        tag = f"{key[0]}／第 {key[1]} 列／欄{key[2]}"
+        seen.add(key)
+        r = rowmap.get(key[:2])
+        if r is None:
+            bad.append(f"{tag}：Trend_TableRows 沒有這一列")
+            continue
+        try:
+            want = eval_any(str(c["來源"]), book)
+        except (Exception, SystemExit) as ex:
+            bad.append(f"{tag}：來源 {c['來源']!r} 無法對回（{ex}）")
+            continue
+        got = r.get(f"欄{key[2]}")
+        for lab, v in (("登錄值", c["值"]), ("表格值", got)):
+            if not isinstance(v, (int, float)) or abs(v - want) > 1e-9 * max(1.0, abs(want)):
+                bad.append(f"{tag}：{lab} {v!r} ≠ 來源 {c['來源']}＝{want!r}")
+        if not is_plain(str(c["來源"])) and "Derived" not in str(r["標記"]).split("、"):
+            bad.append(f"{tag}：來源是算式，該列標記須含 Derived")
+        n += 1
+    for r in trows:
+        for i in range(1, 9):
+            v = r.get(f"欄{i}")
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and (r["表號"], int(r["列序"]), i) not in seen:
+                bad.append(f"{r['表號']}／第 {r['列序']} 列／欄{i}：數字格 {v} 沒有登錄來源（Trend_TableCells）")
+    return n
+
+
 S1_BAR = "堆疊柱"          # S1 的 GPU／ASIC 畫法
 S5_LAB_SMALL = (2026, 2029)  # S5 右軸兩條線（HBM、WFE）標這幾年
 S5_L = dict(axis="左", draw="柱")   # 年度金額是流量：AI IT 資本支出與晶片金額畫並排柱
@@ -518,9 +847,11 @@ def verify(path: str) -> int:
                 continue
             if not isinstance(want, (int, float)) or not isinstance(p["值"], (int, float)) or abs(want - p["值"]) > 1e-9 * max(1.0, abs(want)):
                 bad.append(f"{tagp}：趨勢活頁簿 {p['值']!r} ≠ 來源 {src}＝{want!r}")
+    n_cell = verify_tables(path, book, bad)
     for b in bad:
         print("ERROR", b)
-    print(f"build_trend --verify：{os.path.basename(path)}｜對回基準活頁簿 {n_base} 點（{base}）｜對回其他模型檔 {n_ext} 點｜對回 trend/data 月資料 {n_data} 點｜不符 {len(bad)}")
+    print(f"build_trend --verify：{os.path.basename(path)}｜對回基準活頁簿 {n_base} 點（{base}）｜對回其他模型檔 {n_ext} 點｜對回 trend/data 月資料 {n_data} 點"
+          f"｜表格數字格 {n_cell} 格｜不符 {len(bad)}")
     return 1 if bad else 0
 
 
@@ -537,8 +868,12 @@ def main():
     cur = open(os.path.join(MODEL, "CURRENT"), encoding="utf-8").read().strip()
     book = Book(os.path.join(MODEL, cur))
     ver, charts, points = build(book)
+    asof = "-".join(re.match(r"(\d{4})(\d{2})", book.name).groups())
+    tables, trows, tcells, intro = build_tables(book, charts, points, asof)
     out = a.out or os.path.join(HERE, f"{a.date}_Siliconomics_Trend_{ver}-t{a.seq}.xlsx")
-    write_trend_xlsx(out, "Siliconomics", cur, charts, points, notes=[
+    write_trend_xlsx(out, "Siliconomics", cur, charts, points, tables=tables, table_rows=trows, intro=intro, notes=[
+        "v2.0 五張表：Trend_Tables、Trend_TableRows；表上每個數字格另登錄於 Trend_TableCells（表號、列序、欄、值、來源式），來源式的寫法同 Trend 表"
+        "（另可用 －），build_trend.py --verify 逐格重算對回。表上的比值、每 GW 金額、加總由 build_trend 算出，該列標 Derived、備註寫算式。",
         "來源欄寫成可重算的式子（工作表!儲存格；÷ 4＝年度值平均分成四季；（…＋…）× 係數＝加總後乘基準係數），指基準活頁簿；"
         "「檔案路徑｜工作表!儲存格」＝repo 內其他模型檔；「siliconomics/trend/data/<檔>.csv｜序列鍵｜期間」＝外部月資料（該列有出處網址）。"
         "siliconomics/trend/build_trend.py --verify 逐點對回。",
@@ -548,6 +883,7 @@ def main():
         "活頁簿沒有標示哪幾季是實績，且指數為逐季連乘。S4 的 FY27 Q3 實績取自 NVIDIA 個股模型，基準活頁簿的 Recon F 節只算到 FY27 Q2。"
         "S5 的 2025 年 HBM 市場是市場規模估計（標基準並畫 In 頁的低／高），不是實績。",
     ])
+    add_cells_sheet(out, tcells)
     if not a.out:
         open(os.path.join(HERE, "CURRENT"), "w", encoding="utf-8").write(os.path.basename(out) + "\n")
     by = {}
@@ -556,7 +892,9 @@ def main():
         by[(p["圖號"], p["序列"], p["性質"])] += 1
     for (cid, s, k), n in by.items():
         print(f"  {cid}｜{s}｜{k} {n} 點")
-    print(f"{out}（{len(charts)} 張圖、{len(points)} 點；基準 {cur}）")
+    for t_ in tables:
+        print(f"  {t_['表號']}｜{t_['標題']}｜{len([r for r in trows if r['表號'] == t_['表號']])} 列")
+    print(f"{out}（{len(charts)} 張圖、{len(points)} 點、{len(tables)} 張表、{len(tcells)} 個數字格；基準 {cur}）")
 
 
 if __name__ == "__main__":

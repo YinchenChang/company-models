@@ -91,6 +91,12 @@ details.more{font-size:.85rem} details.more td:first-child{min-width:10em} detai
 #trend-band{min-width:0;max-width:none;margin:0;padding:0;--tb-line:var(--rule);--tb-mut:var(--muted)}
 #trend-band h2{font-family:var(--f-display);font-size:1.55rem}
 #trend-band h3{font-family:var(--f-body);font-weight:700;letter-spacing:0}
+/* v2.0 五張表：頁面的全域 th、td 規則（靠右、不換行、等寬大寫表頭）是給內頁數字表用的，表卡改回共用樣式：文字格靠左可換行、數字格靠右；窄螢幕由 .tb-tw 橫向捲動 */
+#trend-band .tb-t th{font-family:var(--f-body);letter-spacing:0;text-transform:none;white-space:normal;min-width:4.5em}
+#trend-band .tb-t td{text-align:left;white-space:normal;min-width:8em}
+#trend-band .tb-t td:first-child,#trend-band .tb-t th:first-child{min-width:8em;position:sticky;left:0;z-index:1;background:var(--panel)}
+#trend-band .tb-t tr.tb-hl td:first-child{background:linear-gradient(rgba(47,111,222,.07),rgba(47,111,222,.07)),var(--panel)}
+#trend-band .tb-t td.n,#trend-band .tb-t th.n{text-align:right;white-space:nowrap}
 footer{display:grid;gap:6px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:14px}
 @media (prefers-reduced-motion:no-preference){.fill{transition:width .35s ease}}
 </style>
