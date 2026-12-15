@@ -249,7 +249,7 @@ add("9715", "Transcosmos", "日", A, "BPO", 3, 3, "日本客服與數位行銷�
 add("GOOGL", "Alphabet（搜尋與 YouTube 廣告）", "美", US, "ADS", 1, 1, "全球數位廣告龍頭；整家公司模型在 AI供應鏈", ai="分歧", mapown=X)
 add("META", "Meta", "美", US, "ADS", 1, 2, "社群廣告龍頭；AI 推薦與自動投放受益；整家公司模型在 AI供應鏈", ai="受益", mapown=X)
 add("BYTEDANCE", "字節跳動（抖音／TikTok）", "未上市", PV, "ADS", 1, 2, "中國與全球短影音廣告龍頭", ai="受益")
-add("0700-ADS", "騰訊（社群廣告）", "港", A, "ADS", 1, 2, "微信生態廣告；整家公司模型預設在 AI供應鏈（第 3(b) 條）", ai="受益", mapown=X)
+add("0700-ADS", "騰訊（社群廣告）", "港", A, "ADS", 1, 2, "微信生態廣告；整家公司模型在本圖（software_ai/tencent，掛在 0700-GAM 列）", ai="受益")
 add("APP", "AppLovin", "美", US, "ADS", 2, 2, "行動廣告科技；AI 推薦引擎", ai="受益")
 add("035420", "Naver", "韓", A, "ADS", 2, 2, "韓國搜尋龍頭；自建 HyperCLOVA X", ai="分歧")
 add("4689", "LY Corp（LINE Yahoo）", "日", A, "ADS", 2, 2, "日本與台灣通訊＋搜尋廣告龍頭", ai="分歧")
@@ -283,7 +283,7 @@ add("4755", "樂天集團", "日", A, "ECM", 2, 2, "日本電商龍頭之一（�
 add("4385", "Mercari", "日", A, "ECM", 3, 2, "日本二手市集龍頭", ai="分歧")
 add("8454", "富邦媒（momo）", "台", A, "ECM", 3, 2, "台灣電商龍頭（國內）", ai="分歧")
 # GAM
-add("0700-GAM", "騰訊（遊戲）", "港", A, "GAM", 1, 1, "全球遊戲營收最大；整家公司模型預設在 AI供應鏈", ai="受益", mapown=X)
+add("0700-GAM", "騰訊（遊戲）", "港", A, "GAM", 1, 1, "全球遊戲營收最大；整家公司模型在本圖（software_ai/tencent）", ai="受益")
 add("7974", "任天堂", "日", A, "GAM", 1, 1, "主機與 IP 龍頭", ai="受益")
 add("6758-GAM", "Sony（PlayStation）", "日", A, "GAM", 1, 1, "主機平台龍頭；同一公司 CIS 列於實體 AI 地圖", ai="受益", mapown="跨圖（另見實體 AI 地圖；尚無個股模型，主圖待定）")
 add("MSFT-GAM", "Microsoft（Xbox／Activision）", "美", US, "GAM", 1, 2, "全球前三遊戲發行商；整家公司模型在 AI供應鏈", ai="受益", mapown=X)

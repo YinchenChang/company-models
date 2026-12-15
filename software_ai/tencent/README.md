@@ -38,7 +38,7 @@ FY2026E＝9M26 實績＋Q4 預測（各子線 Q4 年增持平於 3Q26 年增）�
 
 ## 路線歸屬與不適用項目
 - 工作線歸屬（範圍規則第 19 條）：19(b) 規定「自建算力達 Wattonomics 列名門檻的雲端大廠」整家公司模型歸算力買賣方線；Wattonomics 只列「中國合計」、未單獨列名騰訊，故本版讀作不適用 19(b)，依 19(a)（網路平台：廣告、遊戲、社群）放在 `software_ai/`，以應用端命題建模。資本開支只作現金流項，不推算 GPU 或電力。這是解讀，若 Wattonomics 之後單列騰訊，整家公司模型應改歸算力買賣方線。
-- AI 軟體地圖：地圖的地位活頁簿（`software_ai/map/build_position.py`）已有騰訊兩列 `0700-ADS`、`0700-GAM`，備註寫「整家公司模型預設在 AI供應鏈（第 3(b) 條）」——那是合併前 AI軟體應用 專案的舊條文（現為範圍規則第 19(b) 條），與上一條的讀法不同。本版**未**把騰訊加入地圖擷取清單（`map/extract_models.py`）與每週換價目標（`data/tools/weekly/targets.json`）：每週換價核對要求地圖擷取得到該家，而地圖改版須由專案負責人點名（範圍規則第 22 條）。兩者是後續工作。
+- AI 軟體地圖：2026-12-15 已加入（地圖 README 版本紀錄）。地位活頁簿騰訊兩列 `0700-ADS`、`0700-GAM` 的舊備註「整家公司模型預設在 AI供應鏈（第 3(b) 條）」是合併前 AI軟體應用 專案的條文（現為範圍規則 19(b)），依上述讀法改為主圖在本圖；模型掛在 `0700-GAM` 列（`software_ai/map/extract_models.py`）。
 - 不適用：三層協調（非 Siliconomics 覆蓋）、Tokenomics 自用 AI 讀法 2、新次產業樣板節（G11 第 10 條）。
 
 ## 無風險利率（G11 第 5 條）
@@ -83,4 +83,4 @@ FY2026E＝9M26 實績＋Q4 預測（各子線 Q4 年增持平於 3Q26 年增）�
 - 共用位置（只讀）：`software_ai/data/px/closes_20261211.csv`、`software_ai/data/market_params_20261211.json`、`software_ai/data/relmult_hist/out/tencent.json`、`out/peer_ps_20261211_tencent.json`（由 `peer_ps.d/20261211/tencent.csv` 產生）、同業設定 `relmult_hist/companies.d/tencent.json`。
 - 建置：`SENS=1 JOBS=1 bash software_ai/tencent/make_v01.sh`（不加 `SENS=1` 沿用既有敏感度 JSON；`WD` 指定工作目錄，預設 `/home/claude/scratch/tencent/wd`）。重算由 `tools/textdb/bin/soffice`（`tools/textdb/recalc.py`）執行；設 `USE_LO=1` 改用 LibreOffice。
 - **Tokenomics 重現檢查：** make 腳本在 Tokenomics clone（預設 `/home/claude/yinchenchang/tokenomics`，可設 `TOKENOMICS_DIR`）存在時跑 `import_tokenomics.py --check`；clone 不在時印出明確警告並**只略過這一步**，其餘步驟照跑。2026-12-15 建置時 clone 不在，故本版快照未在建置中重現核對（快照檔複製自 `nexon/data/`，該處已通過 `--check`）。
-- 每週換價：尚未加入 `targets.json`（見「路線歸屬」一節；`run_one.sh tencent` 建置端已試跑通過，加入時只需在 targets.json 加一列並把騰訊加進地圖擷取清單）。
+- 每週換價：2026-12-15 已加入 `software_ai/data/tools/weekly/targets.json`（代號 TENCENT），每週收盤檔更新後自動重建。
