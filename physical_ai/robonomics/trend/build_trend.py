@@ -576,7 +576,7 @@ def build_tables(C, P):
     c_lo30 = cell(M_RT, f"{S}!I62"); c_hi30 = cell(M_RT, f"{S}!K62")
     tables.append({"表號": "表1", "標題": "Robotaxi 每跑一英里的成本由哪幾塊組成？", "原理類別": "A", "屬性": "最重要",
                    "摘要": (f"美元／付費英里，本庫推算。Waymo 2026 年單位營運成本 {fmt(w26u)}，加研發攤提後全成本 {fmt(w26f)}；2030 年降到 {fmt(w30u)} 與 {fmt(w30f)}。"
-                          f"Cybercab 2026 年最大一塊是遠端營運 {fmt(big_c26['欄4'])}。"),
+                          f"Cybercab 2026 年營運面最大一塊是遠端營運 {fmt(big_c26['欄4'])}。"),
                    "欄名": COL_SEP.join(["成本項目（美元／付費英里）", "Waymo 2026", "Waymo 2030", "Cybercab 2026", "Cybercab 2030"]),
                    "資料至": "2026-12", "內頁錨點": "",
                    "圖說": (f"取自線模型（{RT}）「{S}」頁的基準情境；每付費英里＝成本 ÷ 付費英里（空駛的英里也要攤）。1–8 項相加是單位營運成本（第一張圖的虛線），再加 9 研發與軟體攤提、10 平台抽成是全成本。"
@@ -778,7 +778,7 @@ def build_tables(C, P):
     if not (w26p > w26u and t1[11]["欄3"] > own and cell(M_RT, "每英里成本堆疊!A98") == "Waymo｜全成本｜基準" and cell(M_RT, "每英里成本堆疊!K98") == "2032 前未跨過"
             and cell(M_RT, "每英里成本堆疊!A110") == "Tesla Cybercab｜全成本｜基準" and cell(M_RT, "每英里成本堆疊!K110") == "2032 前未跨過"):
         raise SystemExit("導讀的敘述已與模型不符（Waymo 2026 價格高於單位營運成本、2032 前全成本未跨過自有車成本）")
-    intro = (f"Robotaxi 價格已蓋過營運成本（Waymo 2026 年每英里 {fmt(w26p)} 對 {fmt(w26u)} 美元），但含研發的全成本到 2032 年仍高於自有車的 {fmt(own)}。"
+    intro = (f"本庫假設 Waymo 2026 年每英里收 {fmt(w26p)} 美元，已高於營運成本 {fmt(w26u)}，但含研發的全成本到 2032 年仍高於自有車的 {fmt(own)}。"
              f"人形機器人每台 BOM 約 {fmt(bom)} 美元，回本 {fmt(pb26)} 年、高於 {fmt(thr)} 年門檻；最承重的生產力沒有實測。")
     for t in tables:
         if len(t["摘要"]) > SUMMARY_MAX:

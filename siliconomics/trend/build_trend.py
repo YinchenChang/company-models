@@ -496,7 +496,7 @@ def build_tables(book: Book, C: list[dict], P: list[dict], asof: str):
                    "資料至": asof,
                    "圖說": ("拆解恆等式：平台晶片金額＝本庫基準顆數 × 每顆金額（Recon 頁 D1 節）。表上的「每顆金額」由 build_trend 以 2027 晶片金額 ÷ 2027 基準顆數反推（Derived），"
                           "不是另一個輸入；NVIDIA Blackwell、Rubin 用 NVIDIA 認列口徑（含 NVIDIA 自賣網通與軟體），ASIC 是晶片本身的金額，兩者口徑不同，每顆金額不能直接比較成本或效能。"
-                          f"顆數是封裝數；2027 年 NVIDIA 顆數為自建估計（{book.v('Coord!D36')}）；2028 年本庫基準＝原始顆數 × 基準係數 {fmt(book.num('Coord!E38'))}，係數仍在三層對帳中。"
+                          f"顆數是封裝數；{book.v('Coord!D36')}；2028 年本庫基準＝原始顆數 × 基準係數 {fmt(book.num('Coord!E38'))}，係數仍在三層對帳中。"
                           "Hopper 2027 年起為 0，不計每顆金額。活頁簿沒有金額的低／高值，未列區間。"),
                    "內頁錨點": "#Recon"})
 

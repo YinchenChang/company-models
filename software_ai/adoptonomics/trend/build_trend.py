@@ -829,7 +829,7 @@ def build_tables(book: Book, C: list[dict], P: list[dict]):
 
     # ── 導讀（README「導讀」列；≤150 字，先講結論；數字取自上面的表）──
     mm = sorted(book.num(f"Velocity!M{one_row('Velocity', 'A', lab, 17, 40)}") for lab in T3[:3])
-    intro = (f"企業軟體公司自揭的 AI 營收從小基期起長得比算力供給快（需求 ÷ 供給 {d1(mm[0])}–{d1(mm[-1])}），但只占各自營收 {d1(lo1)}–{d1(hi1)}%；"
+    intro = (f"企業軟體公司自揭的 AI 營收從小基期起長得比算力供給快（需求 ÷ 供給 {d1(mm[0])}–{d1(mm[-1])}），但純 AI 口徑只占各自營收 {d1(lo1)}–{d1(hi1)}%；"
              f"美國人用 AI 的工時占比 {ph} {fmt(book.num(f'In!G{in_h}'))}%、低於一年前，人數與工時都慢於供給。"
              f"AI 投入要打平，省下的工時須有 {d0(be2)}% 變成產出，此比例無量測。")
     a1 = next(c for c in C if c["圖號"] == "A1")
