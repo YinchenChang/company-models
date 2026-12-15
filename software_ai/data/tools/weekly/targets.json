@@ -133,6 +133,10 @@
    "make": "make_v03.sh",
    "code": "SNOW"
   },
+  "tencent": {
+   "make": "make_v01.sh",
+   "code": "TENCENT"
+  },
   "thomsonreuters": {
    "make": "make_v02.sh",
    "code": "TRI"

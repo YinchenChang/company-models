@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13",
+ "generated": "2026-12-15",
  "models": {
   "SNOW": {
    "folder": "snowflake",
@@ -6257,6 +6257,168 @@
      "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
      "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
     ],
+    "groups": []
+   }
+  },
+  "0700-GAM": {
+   "folder": "tencent",
+   "ticker": "0700-GAM",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.html",
+    "name": "20261215_騰訊個股模型_v0.1.html",
+    "date": "20261215",
+    "version": "v0.1",
+    "title": "騰訊個股模型"
+   },
+   "xlsx": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+   "date": "2026-12-15",
+   "version": "v0.1",
+   "title": "騰訊個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 347.200012,
+    "cell": "Val!B9",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-11 收盤）",
+    "date": "2026-12-11"
+   },
+   "dcf": {
+    "value": 667.043567230533,
+    "cell": "Val!B6",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 185.294707547778,
+    "cell": "Val!B7",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 426.169137389156,
+    "cell": "Val!B8",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.227445629780553,
+    "cell": "Val!B11",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B17",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 241116.661641964,
+     "cell": "Val!B15",
+     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     462.336496101074,
+     428.702004443179,
+     384.936044569191
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!B105",
+     "Val!B106"
+    ],
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 758.412925133034,
+    "cell": "Recon!B41",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     61039.9951484111,
+     25942.8882837321,
+     -19548.2903687725
+    ],
+    "cells": [
+     "Val!B112",
+     "Val!C112",
+     "Val!D112"
+    ],
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A119",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季以股份為基礎的薪酬（非 IFRS 調節項）÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數（G4 第 2 條）；低於 15%，G13 延伸期收斂不適用"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/tencent.json",
+    "generated": "2026-11-30",
+    "ccy": "HKD",
+    "peers": [
+     "META",
+     "GOOGL",
+     "KUAISHOU",
+     "BIDU",
+     "NAVER",
+     "KAKAO",
+     "WB",
+     "NEXON",
+     "TTWO"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.5737912349648684,
+    "psg_reading": 0.7013663142636575,
+    "geo_base": 1.0506208440192681,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.5543460284430203,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 14,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.6240810045139987,
+     "high": 2.4314508953567655,
+     "ps_only": 1.5737912349648684,
+     "psg_only": 0.7013663142636575,
+     "ps_low": 0.8498659517426274,
+     "ps_high": 2.397683397683398,
+     "psg_low": 0.45828062578173584,
+     "psg_high": 2.4656939536901525
+    },
+    "gaps": [],
     "groups": []
    }
   }

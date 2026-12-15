@@ -6,10 +6,10 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "37／37 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "38／38 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-11",
   "relmult_date": "2026-11-30",
-  "extract_date": "2026-12-13"
+  "extract_date": "2026-12-15"
  },
  "kpis": [
   {
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "37／37",
+   "v": "38／38",
    "s": "個股模型現行成品"
   },
   {
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 62,
-   "n_model": 10
+   "n_model": 11
   },
   {
    "code": "S5",
@@ -1042,7 +1042,7 @@
      "tk": "0700-ADS",
      "name": "騰訊（社群廣告）",
      "short": "騰訊",
-     "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）",
+     "map_owner": "主圖：AI 軟體地圖",
      "score": 83.3
     },
     {
@@ -1333,7 +1333,7 @@
      "tk": "0700-GAM",
      "name": "騰訊（遊戲）",
      "short": "騰訊",
-     "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）",
+     "map_owner": "主圖：AI 軟體地圖",
      "score": 85.8
     },
     {
@@ -1997,13 +1997,13 @@
    "sub_name": "遊戲",
    "imp": 1,
    "posn": 1,
-   "basis": "全球遊戲營收最大；整家公司模型預設在 AI供應鏈",
+   "basis": "全球遊戲營收最大；整家公司模型在本圖（software_ai/tencent）",
    "tag": "[判斷]",
    "ai": "受益",
    "score": 85.8,
    "rank_all": 10,
    "rank_sub": 1,
-   "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）"
+   "map_owner": "主圖：AI 軟體地圖"
   },
   {
    "tk": "ORCL-ERP",
@@ -2149,13 +2149,13 @@
    "sub_name": "數位廣告：搜尋、社群與廣告科技",
    "imp": 1,
    "posn": 2,
-   "basis": "微信生態廣告；整家公司模型預設在 AI供應鏈（第 3(b) 條）",
+   "basis": "微信生態廣告；整家公司模型在本圖（software_ai/tencent，掛在 0700-GAM 列）",
    "tag": "[判斷]",
    "ai": "受益",
    "score": 83.3,
    "rank_all": 24,
    "rank_sub": 2,
-   "map_owner": "跨圖（主圖：AI 算力地圖；模型權威 AI供應鏈）"
+   "map_owner": "主圖：AI 軟體地圖"
   },
   {
    "tk": "ADBE",
@@ -10656,6 +10656,155 @@
      "MCO"
     ]
    }
+  },
+  "0700-GAM": {
+   "tk": "0700-GAM",
+   "score": 85.8,
+   "rank_all": 10,
+   "folder": "tencent",
+   "name": "騰訊",
+   "sub": "GAM",
+   "sub_name": "遊戲",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "HKD",
+   "price": {
+    "value": 347.200012,
+    "cell": "Val!B9",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-11 收盤）",
+    "date": "2026-12-11"
+   },
+   "dcf": {
+    "value": 667.043567230533,
+    "cell": "Val!B6",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 185.294707547778,
+    "cell": "Val!B7",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 426.169137389156,
+    "cell": "Val!B8",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.227445629780553,
+    "cell": "Val!B11",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B17",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     462.336496101074,
+     428.702004443179,
+     384.936044569191
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!B105",
+     "Val!B106"
+    ],
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 758.412925133034,
+    "cell": "Recon!B41",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     61039.9951484111,
+     25942.8882837321,
+     -19548.2903687725
+    ],
+    "cells": [
+     "Val!B112",
+     "Val!C112",
+     "Val!D112"
+    ],
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（EBITDA 層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A119",
+    "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季以股份為基礎的薪酬（非 IFRS 調節項）÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用；Recon 並列加回讀數（G4 第 2 條）；低於 15%，G13 延伸期收斂不適用"
+   },
+   "version": "v0.1",
+   "date": "2026-12-15",
+   "xlsx": "20261215_騰訊個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 241116.661641964,
+     "cell": "Val!B15",
+     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/tencent.html",
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/tencent.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.5737912349648684,
+    "psg_reading": 0.7013663142636575,
+    "geo_base": 1.0506208440192681,
+    "divergence": 0.5543460284430203,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 14,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "META",
+     "GOOGL",
+     "KUAISHOU",
+     "BIDU",
+     "NAVER",
+     "KAKAO",
+     "WB",
+     "NEXON",
+     "TTWO"
+    ]
+   }
   }
  },
  "profiles": {
@@ -10918,6 +11067,86 @@
      "本專案：data/research_kakao.md (3)",
      "本專案：data/research_kakao.md (2)",
      "本專案：data/research_kakao.md (8)"
+    ]
+   },
+   "missing": []
+  },
+  "0700-GAM": {
+   "meta": {
+    "ticker": "0700-GAM",
+    "name": "騰訊",
+    "name_full": "騰訊控股（Tencent Holdings）",
+    "listing": "香港交易所｜0700",
+    "hq": "中國深圳<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1998<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "本專案未查<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (6)\" aria-label=\"出處\">ⓘ</sup>",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-15"
+   },
+   "oneliner": "位在網路平台層的社交與遊戲入口：收入來自增值服務（遊戲、社交網絡）、營銷服務（廣告）、金融科技及企業服務（支付、理財、雲端）；爭點是新 AI 產品虧損與資本開支暴增，能否換來廣告與雲端的 AI 增量<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (1)(5)(8)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>經營微信／WeChat 與 QQ：微信及 WeChat 合併月活 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (4)\">1,449</span> 百萬（2026-09-30，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (4)\">2%</span>）。</li><li>遊戲：本土市場遊戲 3Q26 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">47.6B</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">11%</span>），國際市場遊戲 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">18.9B</span>（年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">9%</span>）。</li><li>廣告：營銷服務 3Q26 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(8)\">43,049M</span>，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(8)\">19%</span>；公司歸因於 AI 廣告定向與轉化（管理層說法）。</li><li>雲端與企業服務：3Q26 雲端服務收入年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">35%</span>，金額未揭露。</li><li>新 AI 產品（Hy 模型、元寶、CodeBuddy、WorkBuddy、小微）：經營虧損 1Q26 約 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 新 AI 產品列口徑欄；tencent/data/research_tencent.md (5)\">8.8B</span>、2Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 新 AI 產品列口徑欄；tencent/data/research_tencent.md (5)\">10.5B</span>、3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 新 AI 產品列口徑欄；tencent/data/research_tencent.md (5)\">15.2B</span>（兩個非 IFRS 數相減，換算）。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>增值服務</td><td>遊戲與社交網絡（訂閱、虛擬道具）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；占比換算\">49.1%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；占比換算\">369,281M</span>）</td><td>FY2025</td></tr><tr><td>營銷服務</td><td>廣告</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">19.3%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">144,973M</span>）</td><td>FY2025</td></tr><tr><td>金融科技及企業服務</td><td>支付、理財、雲端</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">30.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">229,435M</span>）</td><td>FY2025</td></tr><tr><td>其他</td><td>其他</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">1.1%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)；換算\">8,077M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>IFRS 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)\">100%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.1)\">751,766M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>3Q26 營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">207,336M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">7.5%</span>）；IFRS 經營盈利 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">59,147M</span>（年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)\">6.9%</span>，換算）。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (6)\">56.2%</span>；經營盈利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (6)\">32.1%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案地位活頁簿列兩次：遊戲次產業（0700-GAM，本列）與數位廣告次產業（0700-ADS）；個股模型掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>資產負債：類現金約 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 總現金與淨現金列；tencent/data/research_tencent.md (8)\">525.7B</span>、上市投資公允價值 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 總現金與淨現金列；tencent/data/research_tencent.md (8)\">505.4B</span>、非上市投資帳面 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 總現金與淨現金列；tencent/data/research_tencent.md (8)\">397.2B</span>（2026-09-30，公司揭露）；公司定義淨現金轉為 −RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv 總現金與淨現金列；tencent/data/research_tencent.md (8)\">13.7B</span>。</li><li>員工股票薪酬近四季 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (6)\">27,438M</span>，占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (6)\">3.4%</span>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事會主席兼首席執行官</td><td>馬化騰（Pony Ma）</td><td>創辦 1998</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總裁</td><td>劉熾平（Martin Lau）</td><td>未查</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：FY2025 回購約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv\">153.4</span> 百萬股、約 HK$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv\">80.0B</span>；3Q26 回購約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv\">15.9</span> 百萬股、約 HK$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv\">7.0B</span>；FY2025 末期股息每股 HK$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/facts_tencent.csv\">5.30</span>（媒體轉述，未讀公告原文）。</li><li>資本開支：3Q26 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">81,433M</span>（應計口徑），現金口徑 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">65.1B</span>；管理層稱現金資本開支 2026–2027 年維持高峰附近、之後下降（定性）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>字節跳動（抖音）</td><td>短影音、廣告</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>網易、米哈遊</td><td>中國遊戲</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>快手、百度</td><td>中國廣告</td><td>快手已建模；百度本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/data/relmult_hist/companies.d/tencent.json；software_ai/map/build_position.py\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>同業估值組：Meta、Alphabet、快手、百度、Naver、Kakao、微博、Nexon、Take-Two<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/data/relmult_hist/companies.d/tencent.json\" aria-label=\"出處\">ⓘ</sup>。</li><li>空方論點：新 AI 產品虧損逐季擴大、資本開支年增逾五倍、AI 助手可能分走微信入口<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本輪未查；客戶為遊戲玩家、廣告主、支付與雲端用戶<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：一般產業背景\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>本輪未查年報客戶集中度附註<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司網站在本工作環境無法連線，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：具名主要客戶。查過：新聞稿轉載頁與電話會議轉錄。</li></ul>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪未取得港交所權益披露，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：港交所權益披露；本輪未查，不推估<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：本輪未取得港交所權益披露，2026-12-15\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-18｜3Q26 財報：營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">207,336M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">7.5%</span>）、IFRS 經營盈利 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">59,147M</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">7%</span>）；自由現金流 −RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">69.1B</span>（不含算力預付款 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">16.9B</span>）</li><li>2026-11-18｜電話會議：WorkBuddy 日活逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">10</span> 百萬、每日逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">100 兆</span> token、近 7 日年化總營收逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">5 億</span>美元（管理層說法）</li><li>2026-08｜2Q26 財報：資本開支 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">52,784M</span>，自由現金流 −RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">13.8B</span>（不含算力預付款 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">37.6B</span>）</li><li>2026-05｜1Q26 財報：資本開支 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">31,936M</span>；公司開始揭露「不含新 AI 產品」的非 IFRS 經營盈利（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (3.2)(5)\">84.4B</span>）</li></ul>",
+    "需要觀察的事項": "<ul><li>新 AI 產品虧損｜1Q26 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">8.8B</span> → 3Q26 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">15.2B</span> 人民幣，營收未揭露｜4Q26 財報（約 2027-03）</li><li>資本開支與折舊｜3Q26 應計資本開支 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">81.4B</span>，折舊將隨之上升｜4Q26 財報</li><li>營銷服務 AI 增量｜3Q26 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (4)\">19%</span>、毛利率降 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (4)\">4</span> 個百分點至約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (4)\">52%</span>｜每季財報</li><li>雲端｜年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (5)\">35%</span>，金額未揭露｜公司揭露雲端金額時</li><li>資料缺口｜精確股數、股份獎勵明細、研發季度序列未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tencent/data/research_tencent.md (9)\" aria-label=\"出處\">ⓘ</sup>｜年報（約 2027-04）</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/tencent/data/research_tencent.md`；`data/facts_tencent.csv`；`README.md`</li><li><a href=\"https://www.manilatimes.net/2026/11/18/tmt-newswire/pr-newswire/tencent-announces-2026-third-quarter-results/2473131\" target=\"_blank\" rel=\"noopener\">騰訊 3Q26 業績新聞稿（PR Newswire 轉載）</a>（2026-11-18）</li><li><a href=\"https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html\" target=\"_blank\" rel=\"noopener\">騰訊 FY2025 業績新聞稿（PR Newswire）</a>（FY2025 年度業績）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證",
+     "本專案：tencent/data/research_tencent.md (6)",
+     "本專案：tencent/data/research_tencent.md (1)(5)(8)"
+    ],
+    "公司在做什麼": [
+     "本專案：tencent/data/research_tencent.md (4)",
+     "本專案：tencent/data/research_tencent.md (3.2)",
+     "本專案：tencent/data/research_tencent.md (3.2)(8)",
+     "本專案：tencent/data/research_tencent.md (5)",
+     "本專案：tencent/data/facts_tencent.csv 新 AI 產品列口徑欄；tencent/data/research_tencent.md (5)"
+    ],
+    "主要產品與營收占比": [
+     "本專案：tencent/data/research_tencent.md (3.1)；占比換算",
+     "本專案：tencent/data/research_tencent.md (3.1)；換算",
+     "本專案：tencent/data/research_tencent.md (3.1)",
+     "本專案：tencent/data/research_tencent.md (3.2)",
+     "本專案：tencent/data/research_tencent.md (6)"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py",
+     "本專案：tencent/data/facts_tencent.csv 總現金與淨現金列；tencent/data/research_tencent.md (8)",
+     "本專案：tencent/data/research_tencent.md (6)"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證",
+     "本專案：tencent/data/facts_tencent.csv",
+     "本專案：tencent/data/research_tencent.md (5)"
+    ],
+    "同業與競爭態勢": [
+     "本專案：software_ai/map/build_position.py",
+     "本專案：software_ai/data/relmult_hist/companies.d/tencent.json；software_ai/map/build_position.py",
+     "本專案：software_ai/data/relmult_hist/companies.d/tencent.json",
+     "本專案：tencent/data/research_tencent.md (8)"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核：一般產業背景",
+     "外部・未經本專案檢核：公司網站在本工作環境無法連線，2026-12-15"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：本輪未取得港交所權益披露，2026-12-15"
+    ],
+    "近期重大事件": [
+     "本專案：tencent/data/research_tencent.md (3.2)(5)",
+     "本專案：tencent/data/research_tencent.md (5)"
+    ],
+    "需要觀察的事項": [
+     "本專案：tencent/data/research_tencent.md (5)",
+     "本專案：tencent/data/research_tencent.md (4)",
+     "本專案：tencent/data/research_tencent.md (9)"
     ]
    },
    "missing": []
@@ -13958,6 +14187,7 @@
   "035720",
   "1024.HK",
   "7974",
+  "0700-GAM",
   "9697",
   "3659",
   "7832"
@@ -14834,7 +15064,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261203_Palo Alto Networks個股模型_v0.3.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261203_Accenture個股模型_v0.3.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261203_SamsungSDS個股模型_v0.2.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261203_Adobe個股模型_v0.2.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261203_Palo Alto Networks個股模型_v0.3.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261203_Accenture個股模型_v0.3.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261203_SamsungSDS個股模型_v0.2.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261203_Adobe個股模型_v0.2.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -14842,11 +15072,11 @@
   },
   {
    "k": "抽數",
-   "v": "software_ai/map/extract_models.py（2026-12-13）；每個數字在 data/models_extract.json 記檔名與儲存格"
+   "v": "software_ai/map/extract_models.py（2026-12-15）；每個數字在 data/models_extract.json 記檔名與儲存格"
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，37 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，38 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,
