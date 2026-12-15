@@ -1,0 +1,93 @@
+{
+ "company": "騰訊控股",
+ "ticker": "0700",
+ "model_sheet": "PL",
+ "note": "公司報告分部（業績公告按業務分部列示收入與毛利）：增值服務、營銷服務、金融科技及企業服務、其他。增值服務下，本土市場遊戲與國際市場遊戲為公司揭露子項（以十億元一位小數揭露），社交網絡＝增值服務 − 兩項遊戲（模型殘差，Derived）；金融科技及企業服務下，『不含 AI 雲端增量』與『AI 雲端增量』為模型分類（雲端營收金額未揭露），非官方子線。命題模組：營銷服務＝用戶月 x（1−分流）x 每用戶月營收 x（1＋AI 帶動占比 x（R−1））（原型 A，按廣告計價）。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "增值服務",
+   "label": "增值服務",
+   "period": "FY2025",
+   "value": 369281,
+   "unit": "百萬人民幣",
+   "source": "騰訊 FY2025 業績新聞稿（PR Newswire 發布；data/facts_tencent.csv）",
+   "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html"
+  },
+  {
+   "name": "營銷服務",
+   "label": "營銷服務",
+   "period": "FY2025",
+   "value": 144973,
+   "unit": "百萬人民幣",
+   "source": "騰訊 FY2025 業績新聞稿（PR Newswire 發布；data/facts_tencent.csv）",
+   "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html"
+  },
+  {
+   "name": "金融科技及企業服務",
+   "label": "金融科技及企業服務",
+   "period": "FY2025",
+   "value": 229435,
+   "unit": "百萬人民幣",
+   "source": "騰訊 FY2025 業績新聞稿（PR Newswire 發布；data/facts_tencent.csv）",
+   "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html"
+  },
+  {
+   "name": "其他",
+   "label": "其他",
+   "period": "FY2025",
+   "value": 8077,
+   "unit": "百萬人民幣",
+   "source": "騰訊 FY2025 業績新聞稿（PR Newswire 發布；data/facts_tencent.csv）",
+   "url": "https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 751766,
+  "operatingIncome": 241562,
+  "check": "增值服務＋營銷服務＋金融科技及企業服務＋其他－合併營收：FY2025 369,281＋144,973＋229,435＋8,077＝751,766，差 0；FY2024 319,168＋121,374＋211,956＋7,759＝660,257，差 0。百萬人民幣"
+ },
+ "sublines": [
+  {
+   "parent": "增值服務",
+   "labels": [
+    "本土市場遊戲",
+    "國際市場遊戲",
+    "社交網絡"
+   ],
+   "values": {
+    "FY2025": {
+     "本土市場遊戲": 164200,
+     "國際市場遊戲": 77400,
+     "社交網絡": 127681
+    }
+   },
+   "drivers": {
+    "本土市場遊戲": "FY2027 以 3Q26 水準持平反推；FY2028 起年增 Assumed 線性",
+    "國際市場遊戲": "同左",
+    "社交網絡": "殘差（增值服務 − 兩項遊戲）；FY2027 起同上規則"
+   }
+  },
+  {
+   "parent": "金融科技及企業服務",
+   "labels": [
+    "金融科技及企業服務（不含 AI 雲端增量）",
+    "AI 雲端增量（AI 模組二）"
+   ],
+   "values": {
+    "FY2025": {
+     "金融科技及企業服務（不含 AI 雲端增量）": 229435,
+     "AI 雲端增量（AI 模組二）": 0
+    }
+   },
+   "drivers": {
+    "金融科技及企業服務（不含 AI 雲端增量）": "FY2027 以 3Q26 水準持平反推；FY2028 起年增 Assumed 線性",
+    "AI 雲端增量（AI 模組二）": "FY2026＝0；之後＝不含增量部分 x 情境占比 x AI 爬升比例（Assumed）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：子線合計 − 分部（增值服務三子線；金融科技及企業服務兩子線）"
+ ]
+}
