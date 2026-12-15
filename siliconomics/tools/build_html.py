@@ -9,7 +9,7 @@
   - 數字一律取 xlsx 的重算值（data_only），格式依儲存格 number_format；本程式不做任何計算。
   - 每個工作表一個分頁，保留列順序；藍字（輸入）、淡黃底（關鍵輸出）、亮黃底（待決定）沿用 xlsx 顏色語意。
   - 每格以 title 標註來源儲存格（例如 Rack!C6），方便回 Excel 核對。
-  - 趨勢帶的每一點與讀數文字都取自趨勢活頁簿（Trend、Trend_Charts 兩張表），本程式同樣不做計算。
+  - 趨勢帶的每一點與讀數文字都取自趨勢活頁簿（Trend、Trend_Charts；v2.0 另有 Trend_Tables、Trend_TableRows 五張表與導讀），本程式同樣不做計算。
   - 發布：markets/invest_map/publish_pages.sh 在發布時呼叫本程式，輸出到 GitHub Pages 的 siliconomics/index.html。
 """
 import datetime, html, json, os, re, sys
@@ -194,7 +194,18 @@ def trend_band(src, names, path=None):
           "document.querySelectorAll('#trend-band a[href^=\"#\"]').forEach(a=>a.addEventListener('click',e=>{"
           "const id=m[decodeURIComponent(a.getAttribute('href').slice(1))];if(!id||typeof show!=='function')return;"
           "e.preventDefault();show(id);document.querySelector('.bar').scrollIntoView({behavior:'smooth'})}))})();</script>")
-    return band, js
+    return BAND_CSS + band, js
+
+
+# v2.0 五張表：只在插入趨勢帶時加（--no-trend 的輸出不變）
+BAND_CSS = """<style>
+/* v2.0 五張表：上面的全域 td 規則（不換行、第一欄 sticky 且限寬）是給內頁大表用的，表卡改回共用樣式：文字格可換行、數字格靠右；第一欄保留 sticky，窄螢幕由 .tb-tw 橫向捲動 */
+#trend-band .tb-t td{white-space:normal;font-size:13.5px}
+#trend-band .tb-t td:first-child,#trend-band .tb-t th:first-child{min-width:9em;max-width:16em;position:sticky;left:0;z-index:1;background:var(--card)}
+#trend-band .tb-t tr.tb-hl td:first-child{background:linear-gradient(rgba(47,111,222,.07),rgba(47,111,222,.07)),var(--card)}
+#trend-band .tb-t td.n,#trend-band .tb-t th.n{text-align:right;white-space:nowrap}
+@media (max-width:640px){#trend-band .tb-t td:first-child,#trend-band .tb-t th:first-child{min-width:7.5em;max-width:9em}}
+</style>"""
 
 
 def main():

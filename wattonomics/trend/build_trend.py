@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Wattonomics 網頁開頭趨勢帶（W1–W5）的趨勢活頁簿產生與核對。
+"""Wattonomics 網頁開頭趨勢帶（W1–W5 五張圖＋表1–表5 五張表；規格 v2.0）的趨勢活頁簿產生與核對。
+
+v2.0（2026-12-15）：另產生 Trend_Tables、Trend_TableRows、README「導讀」，以及本層自有的 Trend_TableCells（表上每個數字格的來源與算式）。
+表上的數字只有三種來路：直接抄一格（基準儲存格或具名範圍、seed_actuals.csv 登錄的公司模型儲存格、輸入表 in.csv 的一格）、
+加總（Σ）、相減（差／差:k）；後兩者標 Derived、備註寫算式。--verify 對表格另做 (甲) 逐格重讀重算與 (乙) 重產比對。
 
 規格：docs/plan/nomics趨勢圖規格.md；同時適用 docs/plan/高不確定性預估工作原則.md
 （實績與本庫基準分開畫；證據到哪，實線畫到哪）。共用程式在 tools/trend_charts/。
@@ -44,11 +48,11 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "trend_charts"))
 
 import openpyxl  # noqa: E402
 from openpyxl.utils import get_column_letter  # noqa: E402
-from trend_svg import CHART_COLS, POINT_COLS, _rows, fmt  # noqa: E402
+from trend_svg import CHART_COLS, COL_SEP, POINT_COLS, TABLE_COLS, TABLE_OPT, TROW_COLS, TROW_OPT, _rows, fmt  # noqa: E402
 from trend_xlsx import write_trend_xlsx  # noqa: E402
 
-TREND_DATE = "20261204"
-TREND_SEQ = "t2"
+TREND_DATE = "20261215"
+TREND_SEQ = "t3"
 SEED = os.path.join(HERE, "seed_actuals.csv")
 SEED_COLS = ["圖號", "成分", "期間", "x", "值", "單位", "性質", "標記", "檔案", "工作表", "儲存格", "列標籤", "欄標題", "原標記", "備註"]
 SEP = "；"  # 來源欄內多個儲存格的分隔
@@ -680,7 +684,318 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
         "W2 的「需要的錢」拆成 AI 資料中心（WIF_Gap_NeedOwn_A_D0_*）與非 AI 資本支出（WIF_Gap_NonAI_*）兩段堆疊柱；兩段相加＝WIF_Gap_Need_A_D0_*（Gap 第 709 列＝第 708 列＋第 703 列），build 時斷言。",
         "W3 實績取自各公司模型 dist 內現行 xlsx 的 Q 頁（wattonomics/trend/seed_actuals.csv 逐格登錄）；核對：python3 wattonomics/trend/build_trend.py --verify。",
     ]
-    meta = {"brel": brel, "ver": ver, "bfile": bfile}
+    # ── v2.0 五張表（規格 v2.0；Andy 2026-12-15）────────────────────────────
+    # 表上每個數字只有三種來路（Trend_TableCells 逐格登錄，--verify 逐格對回）：
+    #   ＝    直接抄一格（基準活頁簿儲存格或具名範圍、公司模型 Q 頁儲存格、輸入表 in.csv 的一格）
+    #   Σ     加總數格（標 Derived，備註寫算式）
+    #   差／差:k  第一格（或前 k 格相加）減其餘各格（標 Derived，備註寫算式）
+    # 文字格（玩家名、說明、下一個資料點）由本程式寫定，(乙) 重產比對。網頁不做任何計算。
+    tables, trows, tcells = [], [], []
+
+    def C(v, src, op="＝"):
+        """一個有來源的數字格：(值, [來源…], 算式)。"""
+        if not is_num(v):
+            raise SystemExit(f"停止：表格數字格沒有數值（{src}）")
+        return {"v": v, "refs": src if isinstance(src, list) else [src], "op": op}
+
+    def Cn(name):
+        v, src = nm(name)
+        return C(v, src)
+
+    def Cc(sheet, addr, rel=None):
+        b = Book.get(rel) if rel else B
+        return C(b.cell(sheet, addr), ref_cell(rel or brel, sheet, addr))
+
+    def Csum(cs):
+        if any(c["op"] != "＝" and c["op"] != "Σ" for c in cs):
+            raise SystemExit("停止：Σ 的成分只能是直接抄的格或加總")
+        return C(round(sum(c["v"] for c in cs), 10), [r for c in cs for r in c["refs"]], "Σ")
+
+    def Cdiff(a, *bs):
+        """a − Σbs；a 可以是加總（算式寫成「差:k」＝前 k 格相加再減其餘各格）。"""
+        if a["op"] not in ("＝", "Σ") or any(c["op"] not in ("＝", "Σ") for c in bs):
+            raise SystemExit("停止：相減的成分只能是直接抄的格或加總")
+        k = len(a["refs"])
+        return C(round(a["v"] - sum(c["v"] for c in bs), 10), a["refs"] + [r for c in bs for r in c["refs"]], "差" if k == 1 else f"差:{k}")
+
+    def trow(tid, cells, tag, src, note="", hl=False):
+        n = len([r for r in trows if r["表號"] == tid]) + 1
+        d = {"表號": tid, "列序": n, "強調": "是" if hl else "", "標記": tag, "來源": src, "備註": note}
+        for i, c in enumerate(cells, 1):
+            if isinstance(c, dict):
+                d[f"欄{i}"] = c["v"]
+                tcells.append({"表號": tid, "列序": n, "欄": i, "值": c["v"], "算式": c["op"], "來源": SEP.join(c["refs"])})
+            else:
+                d[f"欄{i}"] = c
+        tg = [t for t in tag.split("、") if t]
+        tag = "、".join(t for t in ("Verified", "Interested-party", "Analogy", "Assumed", "Derived") if t in tg)
+        if len(tag.split("、")) != len(set(tg)):
+            raise SystemExit(f"停止：{tid} 第 {n} 列標記 {tg} 有不認得的值")
+        d["標記"] = tag
+        if any(isinstance(c, dict) and c["op"] != "＝" for c in cells) and "Derived" not in tg:
+            raise SystemExit(f"停止：{tid} 第 {n} 列有加總或相減的格，標記須含 Derived")
+        trows.append(d)
+        return d
+
+    def fv(c):
+        return fmt(c["v"])
+
+    PL11 = [("Microsoft", "msft"), ("Alphabet", "googl"), ("Amazon", "amzn"), ("Meta", "meta"), ("Oracle", "orcl"), ("CoreWeave", "crwv"),
+            ("Nebius", "nbis"), ("WhiteFiber", "wyfi"), ("SpaceX／xAI", "xai"), ("OpenAI", "oai"), ("Anthropic", "ant")]
+
+    def verdict_txt(s: str) -> str:
+        """Gap 頁玩家判讀的原文（OpenAI 型／Anthropic 型（…））改寫成白話；規則固定，--verify 以同一規則重產比對。"""
+        s = str(s).strip()
+        if s == "OpenAI 型":
+            return "持續靠外部資金"
+        m = re.fullmatch(r"Anthropic 型（(\d{4}) 起轉正）", s)
+        if m:
+            return f"{m.group(1)} 起自由現金流轉正"
+        m = re.fullmatch(r"Anthropic 型（(\d{4}–\d{4}) 皆為正）", s)
+        if m:
+            return f"{m.group(1)} 自由現金流皆為正"
+        raise SystemExit(f"停止：玩家判讀「{s}」不在改寫規則內，請更新 verdict_txt")
+
+    # 表1 11 家逐家（2027）
+    Y1 = 2027
+    if "OpenAI 型" not in str(B.cell("Gap", "A646")) or "2030 自由現金流 < 0" not in str(B.cell("Gap", "A646")):
+        raise SystemExit("停止：Gap!A646 的玩家判讀門檻文字已變，請更新表1 說明")
+    t1 = []
+    for comp, key in PL11:
+        ai, nai, ocf, gap = (Cn(f"WIF_Gap_Player_{key}_{Y1}_{k}") for k in ("CapexAI", "CapexNonAI", "OCF", "Gap"))
+        if not same(gap["v"], ai["v"] + nai["v"] - ocf["v"]):
+            raise SystemExit(f"停止：{comp} {Y1} 缺口 ≠ AI ＋ 非 AI − 營業現金流，請更新表1 欄名")
+        gw = Cn(f"WIF_PlayerGW_YE_{key}_{Y1}")
+        cash = Cn(f"WIF_Gap_PlayerCash_{key}")
+        vd = nm(f"WIF_Gap_PlayerVerdict_{key}")
+        t1.append((comp, key, gw, ai, nai, ocf, gap, cash, vd))
+    t1.sort(key=lambda r: -r[6]["v"])
+    for comp, key, gw, ai, nai, ocf, gap, cash, vd in t1:
+        trow("表1", [comp, gw, ai, nai, ocf, gap, cash, verdict_txt(vd[0])], "Derived",
+             f"{bfile} Interface 頁：WIF_Gap_Player_{key}_{Y1}_CapexAI／CapexNonAI／OCF／Gap、WIF_PlayerGW_YE_{key}_{Y1}、WIF_Gap_PlayerCash_{key}、WIF_Gap_PlayerVerdict_{key}",
+             f"缺口＝AI ＋ 非 AI − 營業現金流；判讀原文「{vd[0]}」。" + ("OpenAI、Anthropic 的資料中心記在擁有者帳上，兩段資本支出為 0，缺口來自營業現金流為負。" if key in ("oai", "ant") else ""))
+    tot = [Csum([r[i] for r in t1]) for i in (2, 6)]
+    ai_t, nai_t, ocf_t = Cn(f"WIF_Gap_NeedOwn_A_D0_{Y1}"), Cn(f"WIF_Gap_NonAI_{Y1}"), Cn(f"WIF_Gap_OCF_{Y1}")
+    for i, c in ((3, ai_t), (4, nai_t), (5, ocf_t)):
+        if not same(c["v"], sum(r[i]["v"] for r in t1)):
+            raise SystemExit(f"停止：表1 合計列第 {i} 欄的基準合計 ≠ 11 家加總")
+    if not same(tot[1]["v"], w2v["need", Y1] - w2v["ocf", Y1]):
+        raise SystemExit("停止：表1 11 家缺口加總 ≠ 需要的錢 − 營業現金流")
+    cash_t = Cn("WIF_Gap_OpenCash")
+    if not same(cash_t["v"], sum(r[7]["v"] for r in t1)):
+        raise SystemExit("停止：WIF_Gap_OpenCash ≠ 11 家期初現金加總")
+    vd_t = nm("WIF_Gap_Verdict_A_D0")
+    trow("表1", ["11 家合計", tot[0], ai_t, nai_t, ocf_t, tot[1], cash_t, verdict_txt(vd_t[0])], "Derived",
+         f"{bfile} Interface 頁：WIF_Gap_NeedOwn_A_D0_{Y1}、WIF_Gap_NonAI_{Y1}、WIF_Gap_OCF_{Y1}、WIF_Gap_OpenCash、WIF_Gap_Verdict_A_D0；GW 與缺口為 11 家加總",
+         "算式：年底 GW＝Σ 11 家 WIF_PlayerGW_YE_<玩家>_2027；缺口＝Σ 11 家 WIF_Gap_Player_<玩家>_2027_Gap（＝需要的錢 − 營業現金流）。", hl=True)
+    big = t1[0]
+    if big[1] != "oai":
+        raise SystemExit("停止：2027 年最大單一缺口已不是 OpenAI，請更新導讀與表1 摘要")
+    cnt_ext = sum(1 for r in t1 if verdict_txt(r[8][0]) == "持續靠外部資金")
+    s_t1 = (f"金額 US$B。2027 年 11 家缺口合計 {fv(tot[1])}，最大一筆是 OpenAI 的 {fv(big[6])}（營業現金流為負）。"
+            f"{cnt_ext} 家判讀為持續靠外部資金；只有 Microsoft（與規模很小的 WhiteFiber）現金流大於支出。")
+    if {r[1] for r in t1 if r[6]["v"] < 0} != {"msft", "wyfi"} or any(abs(r[6]["v"]) >= 1 for r in t1 if r[1] == "wyfi"):
+        raise SystemExit("停止：表1 摘要「只有 Microsoft 與規模很小的 WhiteFiber 2027 年現金流大於支出」與基準不符")
+    tables.append({"表號": "表1", "標題": "11 家玩家 2027 年各要花多少、自己賺多少？", "原理類別": "A", "屬性": "最重要", "摘要": s_t1,
+                   "欄名": COL_SEP.join(["玩家", "2027 年底上線 IT GW", "AI 資本支出（US$B）", "非 AI 資本支出（US$B）", "營業現金流（US$B）", "缺口（US$B）", "2025 年底現金（US$B）", "2026–2030 判讀"]),
+                   "資料至": asof_base, "內頁錨點": "#gapSec",
+                   "圖說": "依缺口由大到小排列；金額單位 US$B，曆年。缺口＝AI 資本支出＋非 AI 資本支出 − 營業現金流（負值＝現金流有餘）。全為模型推得：七家的資本支出取各家個股模型基準（公司指引加模型假設），"
+                          "營業現金流取個股模型基準情境，OpenAI、Anthropic 取兩家收支模型；未畫區間。2025 年底現金只進 W2 的累計，不進當年缺口。"
+                          "判讀規則（Gap 頁）：2030 年自由現金流 < 0，或缺口占資本支出 > 30% 連 3 年，記為「持續靠外部資金」（原文「OpenAI 型」）；否則寫出自由現金流轉正的年份（原文「Anthropic 型」）。"
+                          "11 家缺口加總比 W2 的「當年尚需新融資」多出推得融資租賃（見表2）。"})
+
+    # 表2 需要的錢逐年拆解（恆等式）
+    YRS = list(range(2026, 2031))
+    def yrow(label, fn, note, hl=False, tag="Derived"):
+        cs = [fn(y) for y in YRS]
+        return trow("表2", [label] + cs, tag, f"{bfile} Interface 頁：" + note, hl=hl)
+    yrow("需要的錢：AI 資料中心", lambda y: Cn(f"WIF_Gap_NeedOwn_A_D0_{y}"), "WIF_Gap_NeedOwn_A_D0_<年>")
+    yrow("需要的錢：非 AI 資本支出", lambda y: Cn(f"WIF_Gap_NonAI_{y}"), "WIF_Gap_NonAI_<年>")
+    yrow("需要的錢合計", lambda y: Cn(f"WIF_Gap_Need_A_D0_{y}"), "WIF_Gap_Need_A_D0_<年>（＝前兩列相加）", hl=True)
+    yrow("減：營業現金流（11 家）", lambda y: Cn(f"WIF_Gap_OCF_{y}"), "WIF_Gap_OCF_<年>")
+    yrow("　其中 OpenAI", lambda y: Cn(f"WIF_Gap_Player_oai_{y}_OCF"), "WIF_Gap_Player_oai_<年>_OCF")
+    yrow("　其中 Anthropic", lambda y: Cn(f"WIF_Gap_Player_ant_{y}_OCF"), "WIF_Gap_Player_ant_<年>_OCF")
+    yrow("減：推得融資租賃", lambda y: Cn(f"WIF_Gap_FinLeaseSrc_{y}"), "WIF_Gap_FinLeaseSrc_<年>")
+    yrow("＝當年尚需新融資", lambda y: Cn(f"WIF_Gap_Short_A_D0_{y}"), "WIF_Gap_Short_A_D0_<年>（負值＝當年有餘）", hl=True)
+    yrow("累計尚未安排（已扣 2025 年底現金）", lambda y: Cn(f"WIF_Gap_CumUnarranged_A_D0_{y}"), "WIF_Gap_CumUnarranged_A_D0_<年>", hl=True)
+    for y in YRS:  # 恆等式（W2 已斷言 Short＝Need − OCF − FinLease；此處再對表上的格斷言一次）
+        r = {d["欄1"]: d[f"欄{YRS.index(y) + 2}"] for d in trows if d["表號"] == "表2"}
+        if not same(r["需要的錢合計"], r["需要的錢：AI 資料中心"] + r["需要的錢：非 AI 資本支出"]) or \
+                not same(r["＝當年尚需新融資"], r["需要的錢合計"] - r["減：營業現金流（11 家）"] - r["減：推得融資租賃"]):
+            raise SystemExit(f"停止：表2 {y} 年恆等式不成立")
+    oai_sum = sum(mco["oai", y] for y in YRS)
+    s_t2 = (f"金額 US$B，模型推算。需要的錢 − 營業現金流 − 推得融資租賃＝當年尚需新融資：2027 年 {fmt(w2v['short', 2027])} 最高，2029 年起為負。"
+            f"OpenAI 的營業現金流各年為負，拉低 11 家合計。")
+    tables.append({"表號": "表2", "標題": "需要的錢逐年由哪些來源支應？", "原理類別": "A", "屬性": "最重要", "摘要": s_t2,
+                   "欄名": COL_SEP.join(["項目（US$B）"] + [str(y) for y in YRS]), "資料至": asof_base, "內頁錨點": "#gapSec",
+                   "圖說": "W2 的數字表：11 家代表玩家當一間公司。恆等式：需要的錢合計 − 營業現金流 − 推得融資租賃＝當年尚需新融資（build 時逐年斷言）。"
+                          f"累計尚未安排＝2026 年起累計的當年尚需新融資 − 2025 年底現金 {fmt(opencash)}（WIF_Gap_OpenCash），所以 2026 年為負。"
+                          f"已簽未起租租賃與表外合資承諾（存量 {fmt(nm('WIF_Gap_Committed')[0])}，WIF_Gap_Committed）是市場內移轉，不當作來源。"
+                          f"OpenAI 2026–2030 年營業現金流合計 {fmt(oai_sum)}（五格相加，只寫在這裡、表上不列）。全為模型推得，承重輸入是公司指引與假設，未畫區間。"})
+
+    # 表3 各家最新一期資金來源（實績）
+    FR_ROWS = [("Microsoft", "msft", 7), ("Alphabet", "googl", 10), ("Amazon", "amzn", 13), ("Meta", "meta", 16), ("Oracle", "orcl", 19),
+               ("CoreWeave", "crwv", 22), ("Nebius", "nbis", 24), ("SpaceX／xAI", "xai", 26), ("OpenAI", "oai", 28), ("Anthropic", "ant", 30)]
+    hdr = [B.cell("Funding", f"{c}4") for c in ("E", "J", "K", "L", "M", "O", "R", "W", "AL")]
+    if hdr != ["營業現金流", "公司債", "定期貸款", "GPU 擔保債", "私募信貸", "尚未起租租賃承諾（期末存量）", "股權募資", "資本支出（分母）", "【總額】外部資金"]:
+        raise SystemExit(f"停止：Funding 第 4 列欄名已變：{hdr}")
+    dash = "—"
+    for comp, key, fr in FR_ROWS:
+        if B.cell("Funding", f"B{fr}") != key or B.cell("Funding", f"C{fr}") != 2026:
+            raise SystemExit(f"停止：Funding 第 {fr} 列不是 {key} 2026")
+        per = str(B.cell("Funding", f"D{fr}"))
+        def opt(col):
+            v = B.cell("Funding", f"{col}{fr}")
+            return Cc("Funding", f"{col}{fr}") if is_num(v) else None
+        cap, ocf, ext, eq, lnc = opt("W"), opt("E"), opt("AL"), opt("R"), opt("O")
+        debts = [c for c in (opt(x) for x in "JKLM") if c is not None]
+        debt = (Csum(debts) if len(debts) > 1 else debts[0]) if debts else None
+        if ext is None:
+            raise SystemExit(f"停止：Funding!AL{fr} 沒有外部資金總額")
+        parts = [c for c in (debt, eq) if c is not None]
+        lease = Cdiff(ext, *parts) if parts else ext
+        if lease["v"] < -1e-9:
+            raise SystemExit(f"停止：{comp} 外部資金 − 債 − 股權 為負，表3「租賃與表外合資」欄不成立")
+        mine = [r for r in fraw if r["key"] == key and r["bucket"] == "2026" and is_num(r["v"]) and r["v"] != 0]
+        tg = []
+        for r in mine:
+            t = "Interested-party" if ("Interested-party" in r["tag"] or "報導" in r["tag"]) else tag_short(r["tag"])
+            if t in ("Verified", "Interested-party", "Derived") and t not in tg:
+                tg.append(t)
+        derived = any(c is not None and c["op"] != "＝" for c in (debt, lease))
+        if derived and "Derived" not in tg:
+            tg.append("Derived")
+        if not tg:
+            raise SystemExit(f"停止：{comp} 2026 FundRaw 沒有可用標記")
+        ids = "、".join(sorted({str(r["id"]) for r in mine}, key=lambda s: int(re.sub(r"\D", "", s) or 0)))
+        trow("表3", [f"{comp}（{per}）", cap or dash, ocf or dash, ext, debt or 0, eq or 0, lease, lnc or dash], "、".join(tg),
+             f"{bfile} Funding 第 {fr} 列（E、J–M、O、R、W、AL 欄；由 FundRaw 採用列彙總：{ids}）",
+             "算式：債＝公司債＋定期貸款＋GPU 擔保債＋私募信貸（Funding J–M 欄有值者相加）；租賃與表外合資＝外部資金合計 − 債 − 股權。債、股權寫 0＝該期沒有採用的募資列；資本支出、營業現金流、租賃承諾寫「—」＝未揭露或未採用。")
+    t3 = {d["欄1"].split("（")[0]: d for d in trows if d["表號"] == "表3"}
+    s_t3 = (f"金額 US$B，最新一期實績，各家期間不同。外部資金合計 Alphabet {fmt(t3['Alphabet']['欄4'])}、Amazon {fmt(t3['Amazon']['欄4'])}；"
+            f"OpenAI {fmt(t3['OpenAI']['欄4'])} 來自股權與表外合資，沒有債。")
+    if not (t3["OpenAI"]["欄5"] == 0 and t3["OpenAI"]["欄6"] > 0 and t3["OpenAI"]["欄7"] > 0):
+        raise SystemExit("停止：表3 摘要「OpenAI 來自股權與表外合資，沒有債」與基準不符")
+    tables.append({"表號": "表3", "標題": "各家最新一期的錢從哪裡來？", "原理類別": "I", "屬性": "最需追蹤", "摘要": s_t3,
+                   "欄名": COL_SEP.join(["玩家（期間）", "資本支出（US$B）", "營業現金流（US$B）", "外部資金合計（US$B）", "其中：債（US$B）", "其中：股權（US$B）", "其中：租賃與表外合資（US$B）", "尚未起租租賃承諾（US$B）"]),
+                   "資料至": "2026-09", "內頁錨點": "#h2s",
+                   "圖說": "W4 比的是外部資金 ÷ 資本支出；本表列出絕對金額與組成。外部資金合計＝發債＋定期貸款＋GPU 擔保債＋私募信貸＋新增融資租賃＋表外合資＋股權（Funding 頁【總額】口徑），"
+                          "是期間內籌到的全額，可大於資本支出（多出的部分用於股東回饋、現金水位或期後）。尚未起租租賃承諾是期末存量，屬未來的固定支付，不在外部資金合計內。"
+                          "期間：Microsoft、Oracle 為 FY2026 財年；Alphabet、Amazon、Meta 為 2026 年前九個月；CoreWeave、Nebius、xAI 為 2026 上半年；OpenAI、Anthropic 為 2026 年迄今（無資本支出與營業現金流揭露）。"
+                          "標記取 FundRaw 該期採用列：含公司自揭或媒體報導者標 Interested-party。WhiteFiber 未彙整。"})
+
+    # 表4 承重輸入與區間（輸入表 in.csv；與基準 In 頁同值）
+    INCSV = "wattonomics/data/inputs/in.csv"
+    inrows = {r["name"]: r for r in csv.DictReader(open(os.path.join(ROOT, INCSV), encoding="utf-8"))}
+    INS = [("ai_sh", "大廠資本支出中用在 AI 資料中心的比例", "比例", "W2、表1：AI／非 AI 怎麼分（不改合計）"),
+           ("ai_amzn", "Amazon 的 AI 比例（以 AWS 占資本支出淨增加代入，偏高）", "比例", "W2、表1：Amazon 兩段怎麼分"),
+           ("k_chip2it", "晶片功耗換成 IT 電力的倍數", "倍", "W1：2024–2025 市場 GW"),
+           ("lag_on", "付款（出貨）到上線的時間差", "月", "W1：哪一年上線"),
+           ("inv_on", "已出貨未上線的庫存占年出貨", "比例", "W1：當年上線量"),
+           ("lag_bldg", "建物支出比上線提早入帳", "月", "W2：支出落在哪一年"),
+           ("g_lt", "2030–2032 年新增 GW 的長期成長率", "比例", "W1、W5：2030 年後走勢"),
+           ("self_sh", "新增 IT GW 中自建發電的比例", "比例", "W5：自建發電金額"),
+           ("self_gw", "每 IT GW 配多少 GW 自建發電", "倍", "W5：自建發電金額"),
+           ("self_px", "自建發電單價", "$M／MW", "W5：自建發電金額"),
+           ("coord_thr", "判定「有證據」的門檻", "比例", "W1：證據比例的判讀")]
+    ws_in = B.wb["In"]
+    inrow = {ws_in.cell(r, 1).value: r for r in range(1, ws_in.max_row + 1) if ws_in.cell(r, 1).value}
+    for key, plain, unit, use in INS:
+        c = inrows.get(key)
+        if c is None or key not in inrow:
+            raise SystemExit(f"停止：輸入表或基準 In 頁沒有 {key}")
+        r = inrow[key]
+        cs = []
+        for col, xc in (("col_H", "H"), ("col_I", "I"), ("col_J", "J")):
+            v = float(c[col])
+            bv = B.cell("In", f"{xc}{r}")
+            if not same(v, bv):
+                raise SystemExit(f"停止：{key} 輸入表 {col}＝{v} ≠ 基準 In!{xc}{r}＝{bv}（基準未依輸入表重建？）")
+            cs.append(C(v, f"{INCSV}｜鍵 {key}｜{col}"))
+        if c["tag"] != B.cell("In", f"E{r}"):
+            raise SystemExit(f"停止：{key} 輸入表標記 {c['tag']} ≠ 基準 In!E{r}")
+        trow("表4", [plain, cs[0], cs[1], cs[2], unit, use], c["tag"], f"{INCSV} 鍵 {key}（{c['source_id']}）；與基準 {bfile} In!H{r}:J{r} 同值",
+             f"{c['label_zh']}。{c['note_zh']}")
+    n_asm = sum(1 for k, *_ in INS if inrows[k]["tag"] == "Assumed")
+    s_t4 = (f"模型裡最撐結論的 {len(INS)} 個輸入與低／基準／高。{n_asm} 個是假設（Assumed），沒有直接證據；"
+            "W1、W2、W5 的虛線都建立在這些值上，輸出層沒有區間。")
+    tables.append({"表號": "表4", "標題": "哪些假設最撐結論、區間多寬？", "原理類別": "P", "屬性": "最需追蹤", "摘要": s_t4,
+                   "欄名": COL_SEP.join(["輸入", "低", "基準", "高", "單位", "影響哪裡"]), "資料至": asof_base, "內頁錨點": "",
+                   "圖說": "輸入的權威是輸入表 wattonomics/data/inputs/in.csv（2026-12-12 起）；build 時逐格核對與基準活頁簿 In 頁同值。比例以小數表示（0.85＝85%）。"
+                          "低／高是輸入的區間，不是輸出的區間：基準活頁簿沒有市場 GW、資金缺口、建置金額輸出層的低／高值，所以 W1、W2、W5 沒有色帶。"
+                          "Gap 頁另有敏感度工具（tools/gap_sensitivity.py：lag_bldg、ai_sh 低／高）。七家的資本支出路徑（個股模型基準）也是承重輸入，但不是單一數字，見表1、表5。"})
+
+    # 表5 追蹤清單：最新實績、本庫值、下一個資料點
+    Q4NEXT = "2026Q4 財報（約 1 月底至 2 月初）"
+    if [B.cell("CapexGW", f"{c}3") for c in "GH"] != ["2026", "2027"]:
+        raise SystemExit("停止：CapexGW 年份欄位已變")
+    sd = {(r["成分"], r["期間"]): r for r in seed}
+    def Cseed(comp, q):
+        r = sd[(comp, q)]
+        return C(r["值"], ref_cell(r["檔案"], r["工作表"], r["儲存格"]))
+    q4s, q3s, fys, h1s = [], [], [], []
+    for comp, key, row in PLAYERS_W3:
+        q3 = Cseed(comp, "2026Q3")
+        fy = Cc("CapexGW", f"G{row}")
+        h = [Cseed(comp, q) for q in ("2026Q1", "2026Q2", "2026Q3")]
+        imp = Cdiff(fy, *h)
+        q3s.append(q3); q4s.append(imp); fys.append(fy); h1s += h
+        tg = sd[(comp, "2026Q3")]["標記"]
+        trow("表5", [f"{comp} 單季資本支出（US$B）", q3, "2026Q3", imp, "隱含 2026Q4", Q4NEXT], f"{tg}、Derived",
+             f"實績：{sd[(comp, '2026Q3')]['檔案']} Q 頁 {sd[(comp, '2026Q3')]['儲存格']}；本庫：{bfile} CapexGW!G{row}",
+             f"算式：隱含第四季＝CapexGW!G{row}（{comp} 2026 曆年資本支出）− 2026Q1–Q3 實績三格。口徑同 W3。")
+    imp_t = Cdiff(Csum(fys), *h1s)
+    if not same(imp_t["v"], sum(c["v"] for c in q4s)):
+        raise SystemExit("停止：表5 四家合計的隱含第四季 ≠ 四家各自相加")
+    trow("表5", ["四家合計 單季資本支出（US$B）", Csum(q3s), "2026Q3", imp_t, "隱含 2026Q4（四家相加）", Q4NEXT], "Interested-party、Derived",
+         "同上四列", "算式：實績＝四家 2026Q3 相加；隱含第四季＝四家 2026 曆年資本支出相加 − 四家 2026Q1–Q3 實績十二格。", hl=True)
+    # Oracle：FY27Q1 實績對 FY2027 本庫全年
+    if B.cell("CapexGW", "B145") != "orcl_fy" or B.cell("CapexGW", "H3") != "2027":
+        raise SystemExit("停止：CapexGW 第 145 列已不是 Oracle 財年資本支出")
+    post = {B.cell("Funding", f"F{r}"): r for r in range(34, 80) if B.cell("Funding", f"F{r}")}
+    def Cpost(fid, who, per, item):
+        r = post.get(fid)
+        if r is None or (B.cell("Funding", f"A{r}"), B.cell("Funding", f"B{r}"), B.cell("Funding", f"C{r}")) != (who, per, item):
+            raise SystemExit(f"停止：Funding 期後事件列 {fid} 已變")
+        t = next(x for x in fraw if x["id"] == fid)["tag"]
+        return Cc("Funding", f"D{r}"), ("Interested-party" if "Interested-party" in t or "報導" in t else tag_short(t)), r
+    oq1, otg, orr = Cpost("F#121", "Oracle", "FY27Q1", "capex_cash")
+    trow("表5", ["Oracle 資本支出（US$B）", oq1, "FY27Q1（2026-06～08）", Cc("CapexGW", "H145"), "本庫 FY2027 全年（2026-06～2027-05）", "FY27Q2 財報（約 12 月中旬；本庫尚未滾入）"],
+         f"{otg}、Derived", f"實績：{bfile} Funding!D{orr}（F#121）；本庫：{bfile} CapexGW!H145",
+         "本庫 FY2027 值來自 Oracle 個股模型（等於公司指引 90–95 的中點）；一季實績約占全年四分之一以上時，後三季平均要低於第一季。")
+    cg, cgt, cgr = Cpost("F#155", "CoreWeave", "CY2026", "capex_incl_fl")
+    trow("表5", ["CoreWeave 2026 全年資本支出（US$B）", cg, "公司指引（2026-08）", Cc("CapexGW", "G178"), "本庫 2026 曆年", "2026Q4 財報（約 2 月底至 3 月）"],
+         f"{cgt}、Derived", f"指引：{bfile} Funding!D{cgr}（F#155，指引 35–39）；本庫：{bfile} CapexGW!G178", "指引值不是實績；本庫值取 CoreWeave 個股模型。")
+    if B.cell("Compare", "B354") != "xc_crwv_ev" or B.cell("Compare", "B357") != "xc_crwv_gd":
+        raise SystemExit("停止：Compare 第 354、357 列已不是 CoreWeave 在役電力與指引")
+    trow("表5", ["CoreWeave 在役 IT 電力（GW）", Cc("Compare", "G354"), "2026Q3 底", Cn("WIF_PlayerGW_YE_crwv_2026"), "本庫 2026 年底", "2026Q4 財報（公司指引年底 > " + fmt(B.cell("Compare", "G357")) + " GW）"],
+         "Verified、Derived", f"實績：{bfile} Compare!G354（In w1_crwv_q3，SRC_GL_349）；本庫：WIF_PlayerGW_YE_crwv_2026；指引：Compare!G357",
+         "本庫 2026 年底取 MAX（資本支出路徑, 2026Q3 在役），所以目前等於實績下限。")
+    q4tot = sum(c["v"] for c in q4s)
+    q3tot = sum(c["v"] for c in q3s)
+    amz = next(d for d in trows if d["表號"] == "表5" and d["欄1"].startswith("Amazon"))
+    if not (amz["欄4"] < amz["欄2"] and q4tot > q3tot):
+        raise SystemExit("停止：表5 摘要（四家隱含第四季高於第三季、Amazon 例外）與基準不符")
+    s_t5 = (f"四家 2026Q3 實績合計 {fmt(q3tot)}，本庫全年值隱含第四季 {fmt(q4tot)}（US$B）；Amazon 的隱含第四季低於第三季。"
+            "財報出來後，看實績落在本庫值哪一側。")
+    tables.append({"表號": "表5", "標題": "下一批財報要對哪些數？", "原理類別": "A", "屬性": "最需追蹤", "摘要": s_t5,
+                   "欄名": COL_SEP.join(["追蹤項目", "最新實績", "實績期間", "本庫值", "本庫值是什麼", "下一個資料點"]), "資料至": "2026-09", "內頁錨點": "#h2s",
+                   "圖說": "W3 的延伸：把本庫的全年值換成「下一季應該是多少」，財報一出就能對。隱含 2026Q4＝本庫 2026 曆年資本支出 − 2026Q1–Q3 實績（相減，Derived）；同年四季同值的 W3 虛線看不出這個數。"
+                          "實績高於本庫值代表模型低估支出與資金需求，低於則相反；兩者都只是模型要不要修正的訊號。"
+                          "下一個資料點的時間依往年財報時程推估（「約」），不是公司公告的日期。Oracle 財年比曆年早七個月，FY2027 為 2026-06～2027-05。"})
+
+    # 導讀（README「導讀」列；≤150 字，先講結論，數字取自上面的表）
+    intro = (f"模型推算 11 家代表玩家 2026–2028 年支出大於營業現金流，當年尚需新融資 2027 年最高 {fmt(w2v['short', 2027])} US$B，2029 年起轉為有餘。"
+             f"2027 年最大單一缺口是 OpenAI 的 {fv(big[6])} US$B。四家大廠季度資本支出 2025Q2 起逐季上升，2026Q4 財報是下一個檢驗點。")
+    if max(YRS, key=lambda y: w2v["short", y]) != 2027:
+        raise SystemExit("停止：當年尚需新融資的最高年已不是 2027，請更新導讀")
+    for t in tables:
+        if len(t["摘要"]) > SUMMARY_MAX:
+            raise SystemExit(f"停止：{t['表號']} 摘要 {len(t['摘要'])} 字，上限 {SUMMARY_MAX}")
+    if len(intro) > 150:
+        raise SystemExit(f"停止：導讀 {len(intro)} 字，上限 150")
+    notes.append("v2.0 五張表：Trend_Tables、Trend_TableRows；表上每個數字格另登錄於 Trend_TableCells（表號、列序、欄、值、算式〔＝／Σ／差〕、來源），--verify 逐格對回。")
+    meta = {"brel": brel, "ver": ver, "bfile": bfile, "tables": tables, "trows": trows, "tcells": tcells, "intro": intro}
     return meta, charts, pts, notes
 
 
@@ -692,6 +1007,132 @@ def summary_bad_numbers(cid: str, text: str, points: list[dict]) -> list[str]:
         shown.add(fmt(bk.cell(*bk.name_dest(n))))
     rest = re.sub(r"20\d\d(Q[1-4])?", " ", str(text))
     return [t for t in re.findall(r"-?\d[\d,]*\.?\d*", rest) if t not in shown]
+
+
+CELL_COLS = ["表號", "列序", "欄", "值", "算式", "來源"]
+
+
+def add_cells_sheet(path: str, cells: list[dict]) -> None:
+    """在趨勢活頁簿加一張 Trend_TableCells：表上每個數字格的來源與算式（給 --verify 與稽核者讀；網頁不讀）。"""
+    from openpyxl.styles import Font
+    wb = openpyxl.load_workbook(path)
+    ws = wb.create_sheet("Trend_TableCells")
+    ws.append(CELL_COLS)
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    for d in cells:
+        ws.append([d[k] for k in CELL_COLS])
+    for col, w in zip("ABCDEF", (7, 6, 5, 14, 6, 120)):
+        ws.column_dimensions[col].width = w
+    ws.freeze_panes = "A2"
+    wb.save(path)
+
+
+INREF_RE = re.compile(r"^(?P<file>[^｜]+\.csv)｜鍵 (?P<key>\w+)｜(?P<col>col_[A-Z])$")
+
+
+def verify_tables(wb, brel: str, names: dict, seed_cells: dict, meta: dict, err: list[str]) -> tuple[int, int]:
+    """(甲) 表上每個數字格：照 Trend_TableCells 的來源重新讀格、照算式重算，與 Trend_TableRows 的值比對；
+    (乙) 與重產的表、列、格、導讀逐欄比對。回傳 (逐格對回的數字格數, 讀過的來源格數)。"""
+    if "Trend_Tables" not in wb.sheetnames:
+        err.append("趨勢活頁簿沒有 Trend_Tables（v2.0 須有五張表）")
+        return 0, 0
+    tabs = _rows(wb["Trend_Tables"], TABLE_COLS, TABLE_OPT)
+    trows = _rows(wb["Trend_TableRows"], TROW_COLS, TROW_OPT)
+    cells = _rows(wb["Trend_TableCells"], CELL_COLS) if "Trend_TableCells" in wb.sheetnames else []
+    rowmap = {(r["表號"], int(r["列序"])): r for r in trows}
+    inrows = None
+    n_src = 0
+    seen = set()
+    for c in cells:
+        tag = f"{c['表號']}／第 {c['列序']} 列／欄{c['欄']}"
+        seen.add((c["表號"], int(c["列序"]), int(c["欄"])))
+        r = rowmap.get((c["表號"], int(c["列序"])))
+        got = None if r is None else r.get("欄" + str(int(c["欄"])))
+        if not same(got, c["值"]):
+            err.append(f"{tag}：Trend_TableRows 的值 {got!r} ≠ Trend_TableCells 的值 {c['值']!r}")
+            continue
+        vals = []
+        for part in str(c["來源"]).split(SEP):
+            part = part.strip()
+            m = INREF_RE.match(part)
+            if m:
+                if inrows is None:
+                    inrows = {x["name"]: x for x in csv.DictReader(open(os.path.join(ROOT, m["file"]), encoding="utf-8"))}
+                x = inrows.get(m["key"])
+                if x is None or str(x.get(m["col"]) or "").strip() == "":
+                    err.append(f"{tag}：輸入表沒有 {m['key']} {m['col']}")
+                    break
+                vals.append(float(x[m["col"]]))
+                n_src += 1
+                continue
+            try:
+                ref = parse_refs(part)[0]
+            except ValueError as ex:
+                err.append(f"{tag}：{ex}")
+                break
+            if not os.path.exists(os.path.join(ROOT, ref["file"])):
+                err.append(f"{tag}：來源檔不存在 {ref['file']}")
+                break
+            b = Book.get(ref["file"])
+            v = b.cell(ref["sheet"], ref["cell"])
+            if ref["file"].startswith("wattonomics/model/"):
+                if ref["file"] != brel:
+                    err.append(f"{tag}：來源 {ref['file']} 不是現行基準 {brel}")
+                if ref["name"]:
+                    if b.name_dest(ref["name"]) != (ref["sheet"], ref["cell"]):
+                        err.append(f"{tag}：名稱 {ref['name']} 已不指向 {ref['sheet']}!{ref['cell']}")
+                    if not same(names.get(ref["name"]), v):
+                        err.append(f"{tag}：名稱 {ref['name']} 快照值 {names.get(ref['name'])} ≠ 活頁簿 {v}")
+            elif (ref["file"], ref["sheet"], ref["cell"]) not in seed_cells:
+                err.append(f"{tag}：{ref['file']} {ref['sheet']}!{ref['cell']} 不在 seed_actuals.csv")
+            if not is_num(v):
+                err.append(f"{tag}：{ref['file']} {ref['sheet']}!{ref['cell']} 不是數字（{v!r}）")
+                break
+            vals.append(v)
+            n_src += 1
+        else:
+            op = c["算式"]
+            if op == "＝" and len(vals) == 1:
+                exp = vals[0]
+            elif op == "Σ" and len(vals) >= 2:
+                exp = sum(vals)
+            elif op == "差" and len(vals) >= 2:
+                exp = vals[0] - sum(vals[1:])
+            elif re.fullmatch(r"差:\d+", str(op)) and len(vals) > int(op[2:]) >= 2:
+                k = int(op[2:])
+                exp = sum(vals[:k]) - sum(vals[k:])
+            else:
+                err.append(f"{tag}：算式 {op!r} 與來源格數 {len(vals)} 不合")
+                continue
+            if not same(exp, c["值"]):
+                err.append(f"{tag}：表上值 {c['值']} ≠ 來源重算 {exp}")
+            if op != "＝" and "Derived" not in str(rowmap[(c["表號"], int(c["列序"]))]["標記"]).split("、"):
+                err.append(f"{tag}：加總或相減的格，該列標記須含 Derived")
+    # 表上每個數字格都要有來源登錄（列標籤以外的數字，除了「債、股權＝0（無採用列）」）
+    for r in trows:
+        for i in range(1, 9):
+            v = r.get(f"欄{i}")
+            if is_num(v) and (r["表號"], int(r["列序"]), i) not in seen and not (r["表號"] == "表3" and i in (5, 6) and v == 0):
+                err.append(f"{r['表號']}／第 {r['列序']} 列／欄{i}：數字格 {v} 沒有登錄來源（Trend_TableCells）")
+    # (乙) 重產比對
+    def eq(a, b):
+        return (is_num(a) and is_num(b) and same(a, b)) or str(a if a is not None else "") == str(b if b is not None else "")
+    for name, got, want, cols in (("表", tabs, meta["tables"], TABLE_COLS), ("表列", trows, meta["trows"], TROW_COLS),
+                                  ("數字格", cells, meta["tcells"], CELL_COLS)):
+        if len(got) != len(want):
+            err.append(f"{name}數不同：趨勢表 {len(got)}、重產 {len(want)}")
+        for a, b in zip(got, want):
+            for k in cols:
+                if not eq(a.get(k), b.get(k)):
+                    err.append(f"{name} {b.get('表號')}／{b.get('列序', '')} 欄「{k}」不同：趨勢表 {a.get(k)!r}、重產 {b.get(k)!r}")
+    intro = None
+    for row in wb["README"].iter_rows(min_row=1, max_row=30, max_col=2, values_only=True):
+        if row[0] == "導讀":
+            intro = row[1]
+    if intro != meta["intro"]:
+        err.append(f"導讀不同：趨勢表 {intro!r}、重產 {meta['intro']!r}")
+    return len(cells), n_src
 
 
 def trend_rel(ver: str) -> str:
@@ -762,6 +1203,7 @@ def verify() -> int:
                 err.append(f"{tagp}：趨勢表值 {p['值']} ≠ 來源重算 {exp}")
     # (乙) 重產比對
     meta, charts2, pts2, _ = build()
+    n_tc, n_ts = verify_tables(wb, brel, names, seed_cells, meta, err)
     if cur != os.path.basename(trend_rel(meta["ver"])):
         err.append(f"CURRENT 指向 {cur}，現行基準版號應為 {os.path.basename(trend_rel(meta['ver']))}（基準升版須同輪重產）")
     if len(points) != len(pts2):
@@ -790,7 +1232,7 @@ def verify() -> int:
             err.append(f"{c['圖號']} 摘要超過 {SUMMARY_MAX} 字")
     for e in err:
         print("ERROR", e)
-    print(f"build_trend --verify：{cur}｜{len(points)} 點｜基準儲存格 {n_base} 格、公司模型儲存格 {n_model} 格逐格對回｜ERROR {len(err)}")
+    print(f"build_trend --verify：{cur}｜{len(points)} 點｜基準儲存格 {n_base} 格、公司模型儲存格 {n_model} 格逐格對回｜表上數字格 {n_tc} 格（來源格 {n_ts} 格）逐格對回｜ERROR {len(err)}")
     return 1 if err else 0
 
 
@@ -806,7 +1248,9 @@ def main() -> None:
         sys.exit(verify())
     meta, charts, pts, notes = build()
     rel = trend_rel(meta["ver"])
-    write_trend_xlsx(os.path.join(ROOT, rel), "Wattonomics", f"{meta['bfile']}（{meta['ver']}）", charts, pts, notes)
+    write_trend_xlsx(os.path.join(ROOT, rel), "Wattonomics", f"{meta['bfile']}（{meta['ver']}）", charts, pts, notes,
+                     tables=meta["tables"], table_rows=meta["trows"], intro=meta["intro"])
+    add_cells_sheet(os.path.join(ROOT, rel), meta["tcells"])
     with open(os.path.join(HERE, "CURRENT"), "w", encoding="utf-8") as f:
         f.write(os.path.basename(rel) + "\n")
     by = {}
@@ -815,7 +1259,7 @@ def main() -> None:
         by[(p["圖號"], p["序列"], p["性質"])] += 1
     for (c, s, k), n in by.items():
         print(f"  {c}｜{s}｜{k} {n} 點")
-    print(f"已寫 {rel}（{len(charts)} 張圖、{len(pts)} 點）；CURRENT → {os.path.basename(rel)}")
+    print(f"已寫 {rel}（{len(charts)} 張圖、{len(pts)} 點；{len(meta['tables'])} 張表、{len(meta['trows'])} 列、{len(meta['tcells'])} 個數字格）；CURRENT → {os.path.basename(rel)}")
 
 
 if __name__ == "__main__":

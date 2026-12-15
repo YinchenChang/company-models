@@ -92,7 +92,20 @@ Interface E 節有五組部署 GW 欄位。**每一組只有一種語義**；寫
 - 產生：`python3 siliconomics/tools/build_html.py <輸出.html>`（讀 `model/CURRENT`）；`markets/invest_map/publish_pages.sh` 發布時自動產生，不在 repo 另存 HTML。數字全部取自重算後的 xlsx，程式不做計算；每格 title 標註來源儲存格。
 - Siliconomics 升版合併後，重跑 `publish_pages.sh` 即更新線上版。
 
-## 趨勢帶（網頁開頭的 5 張趨勢圖）
+## 趨勢帶（網頁開頭的 5 張趨勢圖＋5 張表）
+
+**v2.0（2026-12-15，規格 `docs/plan/nomics趨勢圖規格.md` 最上方）：** 頁首改為導讀（≤150 字）→ 目錄 → 五張圖（S1–S5，沿用 v1.1）→ 五張表。趨勢活頁簿 `20261215_Siliconomics_Trend_v0.22-t3.xlsx` 起多三張表：`Trend_Tables`、`Trend_TableRows`（共用格式）與本層自有的 `Trend_TableCells`（表上每個數字格的來源式，寫法同 Trend 表的「來源」欄，另可用 －；`--verify` 逐格重算對回，算式格所在列須標 Derived）。
+
+| 表 | 內容 | 來源 |
+|---|---|---|
+| 表1（A，拆解） | 各平台 2026–28 基準顆數、2027 每顆金額（＝金額 ÷ 顆數）、2027–28 晶片金額 | Units、Coord 第 38 列、Recon D1 節 |
+| 表2（I，並列） | GPU／ASIC 晶片金額由誰拿走：NVIDIA、AMD、Broadcom、Marvell、聯發科、世芯、殘差，2026–29 與 2027 占比 | Recon 第 41–50 列 |
+| 表3（P，瓶頸） | CoWoS、HBM 需求與供給及比值；ABF 需求、供給指數與缺口（本庫對外部） | Cap、ABF、In 頁 abf_gap_* |
+| 表4（P，並列） | 每 GW 金額＝市場 ÷ 本庫基準部署 GW：IT 資本支出、晶片、HBM、ODM 組裝、電源、液冷、PCB、CCL | Deploy、Recon、Mkt、Rack、PGW |
+| 表5（A，承重輸入與追蹤） | NVIDIA、Broadcom 最新一季實績對本庫季均；2027 NVIDIA 顆數、CoWoS 產能、HBM 供給成長與單價的區間；下一個資料點 | Recon、In、seed_actuals.csv |
+
+導讀、表摘要裡的數字都由表格值格式化而來；方向性的句子（例如「低於」「都在供給內」）在 `build_trend.py` 有對應的檢查，條件不成立即停止，須改寫文字。舊的趨勢活頁簿保留在 `trend/`。
+
 
 規格：`docs/plan/nomics趨勢圖規格.md` v1.1（共用畫圖、寫檔、檢查程式在 `tools/trend_charts/`）；同時適用 `docs/plan/高不確定性預估工作原則.md`：實績與本庫基準分開畫，找不到「這一期是實績」的依據就標基準。v1.1（2026-12-04）：易讀第一、重點是趨勢；一張圖一列、與頁面內容欄同寬；每張圖有最多三行的摘要，口徑與限制放「詳細說明與限制」（預設折疊）；價格類用月頻。
 

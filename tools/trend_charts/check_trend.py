@@ -13,6 +13,8 @@
  [6] 每張圖的「資料至」為 YYYY-MM；距今超過 --stale-months（預設 4）→ WARN 並列入 stale。
  [7] 每張圖至少 2 個可畫的點；讀數、標題、圖說非空。
  [8] 摘要必填且不超過 120 字（圖卡上最多三行；詳細說明放圖說，網頁折疊顯示）。
+ [9] v2.0（有 Trend_Tables 表時）：圖剛好 5 張、表剛好 5 張；表號唯一；每張表有標題、屬性、摘要（≤120 字）、欄名（2–8 欄）、
+     資料至（YYYY-MM）、圖說；每張表 2 列以上；每列有標記（允許值，可用「、」並列）與來源；超出欄名數的欄須空白；導讀不超過 150 字。
 各層 build_trend 另以 --verify 把基準列逐點對回基準活頁簿（層級專屬，不在本程式）。
 """
 from __future__ import annotations
@@ -104,6 +106,53 @@ def check(path: str, today: dt.date, stale_months: int = 4) -> dict:
             elif months > stale_months:
                 Wn.append(f"[6] {cid} 資料至 {asof}，已 {months} 個月未更新")
                 stale[cid] = f"（已 {months} 個月未更新）"
+    tabs = t.get("tables") or []
+    if tabs:
+        if len(ch) != 5:
+            E.append(f"[9] v2.0 圖數 {len(ch)}，須剛好 5")
+        if len(tabs) != 5:
+            E.append(f"[9] v2.0 表數 {len(tabs)}，須剛好 5")
+        tids = [x["表號"] for x in tabs]
+        if len(set(tids)) != len(tids) or set(tids) & set(ids):
+            E.append("[9] 表號重複或與圖號重複")
+        intro = str(t.get("meta", {}).get("導讀") or "").strip()
+        if len(intro) > 150:
+            E.append(f"[9] 導讀 {len(intro)} 字，上限 150")
+        from trend_svg import NCELL
+        for x in tabs:
+            tid = x["表號"]
+            for f in ("標題", "屬性", "圖說"):
+                if not str(x.get(f) or "").strip():
+                    E.append(f"[9] {tid} 缺「{f}」")
+            summ = str(x.get("摘要") or "").strip()
+            if not summ or len(summ) > 120:
+                E.append(f"[9] {tid} 摘要須 1–120 字，現為 {len(summ)}")
+            n = len([c for c in x["cols"] if c])
+            if not 2 <= n <= NCELL or n != len(x["cols"]):
+                E.append(f"[9] {tid} 欄名須 2–{NCELL} 欄且不得空白，現為 {x['cols']}")
+            if len(x["rows"]) < 2:
+                E.append(f"[9] {tid} 列數少於 2")
+            for r in x["rows"]:
+                tag = f"{tid}／第 {r['列序']} 列"
+                tg = [z for z in str(r.get("標記") or "").split("、") if z]
+                if not tg or any(z not in TAGS for z in tg):
+                    E.append(f"[9] {tag} 標記 {r.get('標記')!r} 不在 {TAGS}")
+                if not str(r.get("來源") or "").strip():
+                    E.append(f"[9] {tag} 缺來源")
+                for i in range(n + 1, NCELL + 1):
+                    if str(r.get(f"欄{i}") or "").strip():
+                        E.append(f"[9] {tag} 欄{i} 超出欄名數 {n}")
+            asof = str(x.get("資料至") or "").strip()
+            m = re.fullmatch(r"(\d{4})-(\d{2})", asof)
+            if not m:
+                E.append(f"[9] {tid}「資料至」須為 YYYY-MM，現為 {asof!r}")
+            else:
+                months = (today.year - int(m.group(1))) * 12 + today.month - int(m.group(2))
+                if months < 0:
+                    E.append(f"[9] {tid}「資料至」{asof} 晚於今天")
+                elif months > stale_months:
+                    Wn.append(f"[9] {tid} 資料至 {asof}，已 {months} 個月未更新")
+                    stale[tid] = f"（已 {months} 個月未更新）"
     return {"errors": E, "warns": Wn, "stale": stale}
 
 

@@ -201,9 +201,9 @@ CSS = """
 header{background:#12303a;color:#fff;padding:28px 0 22px}.in{max-width:1240px;margin:0 auto;padding:0 20px}
 .eyebrow{font-size:12px;letter-spacing:.12em;opacity:.75}h1{margin:.15em 0 .2em;font-size:34px;letter-spacing:.01em}h1 small{font-size:17px;font-weight:400;opacity:.85;margin-left:.6em}
 header p{margin:.2em 0;max-width:70ch;opacity:.9}dl.meta{display:flex;gap:28px;margin:14px 0 0;flex-wrap:wrap}dl.meta dt{font-size:11px;opacity:.7}dl.meta dd{margin:0;font-variant-numeric:tabular-nums}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
-nav button{border:0;background:none;padding:9px 13px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+body>nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}body>nav .in{display:flex;gap:4px;overflow-x:auto;padding-top:8px}
+body>nav button{border:0;background:none;padding:9px 13px;font:inherit;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+body>nav button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:600}body>nav button:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 .page{max-width:1240px;margin:0 auto;padding:22px 20px 60px}h2{font-size:22px;margin:.2em 0 .1em}.sub{color:var(--mut);margin:.2em 0 1.2em;max-width:90ch}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:8px 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--acc);padding:14px 16px;border-radius:4px}.card .k{font-size:13px;color:var(--mut)}
@@ -223,17 +223,24 @@ figcaption{font-weight:600;font-size:14px;margin-bottom:4px}svg{width:100%;heigh
 .ln.c1,.ln.c2,.ln.c3{fill:none}td.s{white-space:nowrap}.lab{font-size:11px;font-weight:700;stroke:none}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin-top:4px}.lg::before{content:"";display:inline-block;width:18px;height:3px;margin-right:6px;vertical-align:middle;background:currentColor}
 .lg.c1{color:var(--acc)}.lg.c2{color:var(--acc2)}.lg.c3{color:var(--acc3)}.lg{stroke:none}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:12.5px}footer .in{padding:16px 20px 40px}
+/* v2.0 五張表：本頁全域 th、td 規則（表頭底色、黏頂、不換行、td 最大寬 44ch、最後一欄最小寬、最後一列無底線）是給內頁表用的；表卡改回共用樣式，窄螢幕由 .tb-tw 橫向捲動、第一欄固定 */
+#trend-band .tb-t th{background:var(--card);position:static;white-space:normal;min-width:4.5em}
+#trend-band .tb-t td{max-width:none;min-width:6.5em}#trend-band .tb-t td:last-child{min-width:10em}
+#trend-band .tb-t tbody tr:last-child td{border-bottom:1px solid var(--tb-line)}
+#trend-band .tb-t td:first-child,#trend-band .tb-t th:first-child{min-width:9em;position:sticky;left:0;z-index:1;background:var(--card)}
+#trend-band .tb-t tr.tb-hl td:first-child{background:linear-gradient(rgba(47,111,222,.07),rgba(47,111,222,.07)),var(--card)}
+#trend-band .tb-t td.n,#trend-band .tb-t th.n{white-space:nowrap}
 @media(max-width:640px){h1{font-size:26px}.card .v{font-size:28px}}
 """
 JS = """
-const tabs=[...document.querySelectorAll('nav button')];
+const tabs=[...document.querySelectorAll('body>nav button')];
 function show(k){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.p===k));document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!=='p-'+k);history.replaceState(null,'','#'+k);window.scrollTo(0,0)}
 tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.p)));
 const h=location.hash.slice(1);if(tabs.some(b=>b.dataset.p===h))show(h);
 """
 
 
-# ---------- 網頁開頭趨勢帶（規格：docs/plan/nomics趨勢圖規格.md v1.1；共用程式 tools/trend_charts/）
+# ---------- 網頁開頭區塊（規格：docs/plan/nomics趨勢圖規格.md v2.0：導讀、目錄、五張圖、五張表；共用程式 tools/trend_charts/）
 # 預設讀 trend/CURRENT 指向的趨勢活頁簿；檔不存在、有檢查 ERROR、或它記錄的基準活頁簿不是本次建頁的 xlsx 時不插入（stderr 提示）。
 # 參數 --no-trend：不插入。本程式不做任何計算，圖上每一點與文字都取自趨勢活頁簿。
 def trend_band():
@@ -263,10 +270,10 @@ def trend_band():
         print(f"趨勢帶未插入：趨勢活頁簿對應 {t['meta'].get('基準活頁簿')}，本次建頁的是 {xlsx.name}（基準升版後須重產趨勢活頁簿）", file=sys.stderr)
         return ""
     band = render_band(t, heading="最重要與最需追蹤的趨勢", stale_note=r["stale"], dark_auto=False, bg="var(--card)")
-    # 圖卡標題連到內頁分頁（#basket 等）：改用本頁的 show()
-    js = ("<script>document.querySelectorAll('#trend-band a[href^=\"#\"]').forEach(a=>a.addEventListener('click',ev=>{"
+    # 圖卡、表卡標題連到內頁分頁（#basket 等）：改用本頁的 show()；目錄（nav.tb-toc）的錨點照常捲動。頁面的 nav 樣式只套用在 body 直屬的分頁列
+    js = ("<script>document.querySelectorAll('#trend-band .tb-card h3 a[href^=\"#\"]').forEach(a=>a.addEventListener('click',ev=>{"
           "const k=a.getAttribute('href').slice(1);if(typeof show!=='function')return;ev.preventDefault();show(k);"
-          "document.querySelector('nav').scrollIntoView()}))</script>")
+          "document.querySelector('body>nav').scrollIntoView()}))</script>")
     return f'<div class="in" style="padding-top:18px;padding-bottom:6px">{band}</div>', js
 
 
