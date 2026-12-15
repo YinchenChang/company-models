@@ -2,12 +2,12 @@
  "source": "textdb",
  "baseline": false,
  "layout": "v22.6",
- "version": "資料來源：Tokenomics 文字資料庫（commit 3d53ff8，2026-12-15；現行輸入）；版面與文字沿用 v22.6",
- "title_tag": "文字資料庫 3d53ff8",
+ "version": "資料來源：Tokenomics 文字資料庫（commit 6cbaf74，2026-12-15；現行輸入）；版面與文字沿用 v22.6",
+ "title_tag": "文字資料庫 6cbaf74",
  "excel": "20261212_Tokenomics_v22.6.xlsx",
  "date": "2026-12-15",
- "head": "3d53ff8",
- "master": "3d53ff8",
+ "head": "6cbaf74",
+ "master": "6cbaf74",
  "on_master": true,
  "fallback": {
   "payback": 99,
@@ -92,7 +92,7 @@
    "file": "governance.html"
   }
  ],
- "trend": "20261212_Tokenomics_Trend_v22.6-t1.xlsx",
+ "trend": "20261215_Tokenomics_Trend_v22.6-t1.xlsx",
  "auditViolations": 0,
  "recomputedTotal": 888,
  "textOverrides": 8,
