@@ -14,7 +14,7 @@ Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 各一張給
 | `tokenomics.py`、`wattonomics.py`、`siliconomics.py`、`adoptonomics.py`、`robonomics.py` | 各頁的產生程式：讀底層資料、計算、寫出 HTML 與數字登錄清單。用法 `python3 <程式> <輸出.html> <清單.json>`。 |
 | `pages.py` | 五頁的清單（產生程式 ↔ 網站資料夾）與共用的建置函式。 |
 | `build.py` | 重新產生五頁，寫進 `site/` 與 `ledger/`。 |
-| `check.py` | 核對：重新產生後與 `site/`、`ledger/` 逐位元組比對。CI `nomics-pages-check` 執行。 |
+| `check.py` | 核對：重新產生後與 `site/`、`ledger/` 逐位元組比對；頁面、清單、程式與說明不含人名。CI `nomics-pages-check` 執行。 |
 | `publish_nomics_pages.sh` | 發布：在 gh-pages 上追加一個 commit，只換五個 `index.html`（預設 dry run；`--push` 才發布）。 |
 | `site/<網站資料夾>/index.html` | 成品，與線上版逐位元組相同。 |
 | `ledger/<頁>.json` | 數字登錄清單：頁上每一個數字的頁、圖表代號、標籤、值、來源，供獨立核對。 |

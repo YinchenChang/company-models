@@ -18,6 +18,17 @@ for name, folder in PAGES:
     n = len(json.load(open(os.path.join(tmp, "ledger", name + ".json"), encoding="utf-8")))
     print(f"{name}：登錄數字 {n} 個")
 
+# 公開檔字樣：頁面、登錄清單、產生程式與說明不寫人名（公開 repo、公開網站；決策者寫「專案負責人」）
+BANNED = ("Andy",)
+pub = [os.path.join(HERE, "site", folder, "index.html") for _, folder in PAGES] + [os.path.join(HERE, "ledger", name + ".json") for name, _ in PAGES]
+pub += [os.path.join(HERE, f) for f in os.listdir(HERE) if f.endswith((".py", ".md", ".sh")) and f != "check.py"]
+for p in pub:
+    if os.path.exists(p):
+        t = open(p, encoding="utf-8").read()
+        for w in BANNED:
+            if w in t:
+                bad.append(f"{os.path.relpath(p, HERE)}：公開檔出現「{w}」")
+
 # 固定版本的快照是否落後於現行版本（只提醒）
 for layer, script in (("siliconomics", "siliconomics.py"), ("wattonomics", "wattonomics.py")):
     pinned = re.search(layer + r"_snapshot_v[0-9.]+\.json", open(os.path.join(HERE, script), encoding="utf-8").read()).group(0)

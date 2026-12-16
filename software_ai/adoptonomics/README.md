@@ -35,7 +35,7 @@ python3 software_ai/adoptonomics/build_adoptonomics.py
 # 4. 重產閱讀頁、獨立核對、發布（需指示）：見 tools/nomics_pages/README.md
 ```
 
-升版時改 `build_adoptonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx 與一份 html。Ladder 頁的「現況判讀」與 Closure 頁各段的判讀文字是寫定的，讀數更新後要重寫。
+升版時改 `build_adoptonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx。Ladder 頁的「現況判讀」與 Closure 頁各段的判讀文字是寫定的，讀數更新後要重寫。
 
 ## 固定規格
 

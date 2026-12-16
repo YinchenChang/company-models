@@ -28,7 +28,7 @@ print("模型 HTML：", len(d.get("models", {})), "份")
 PY
 # Siliconomics、Wattonomics 閱讀頁：取 tools/nomics_pages/site/ 的成品（先跑 check.py：成品必須等於從底層資料重新產生的結果）。
 # 其餘三張閱讀頁（tokenomics/、software_ai/adoptonomics/、physical_ai/robonomics/）在下方 PRESERVE 的子目錄內，由現有 gh-pages 原樣帶過來；
-# 五張閱讀頁的更新一律用 tools/nomics_pages/publish_nomics_pages.sh。
+# 平常更新五張閱讀頁用 tools/nomics_pages/publish_nomics_pages.sh（追加 commit）；本腳本重建整站時帶上同一份成品，兩條路發布的內容相同。
 python3 "$ROOT/tools/nomics_pages/check.py" > /dev/null || { echo "停止：tools/nomics_pages/check.py 未通過；不發布" >&2; exit 1; }
 for d in siliconomics wattonomics; do
   mkdir -p "$TMP/$d"
