@@ -179,7 +179,7 @@ else:
 
 sec("H. 公司指引、大單與共識（只作 Recon 對帳，不作校準）")
 inp("g_dc27", "公司：2027 資料中心營收年增（逾一倍）", "%", None, 1.0, None, "Interested-party", "Q2 2026 法說（MarketBeat、platformaeronaut 摘要，二手）", "逐字稿未取得")
-inp("g_srv27", "公司：2027 伺服器 CPU 年增（逾 70%）", "%", None, 0.70, None, "Interested-party", "同上", "下半年 2026 逾 80%")
+inp("g_srv27", "公司：2027 伺服器營收年增（翻倍）", "%", None, 0.70, None, "Interested-party", "同上", "下半年 2026 逾 80%")
 inp("lt_eps", "公司：策略期間 EPS 逾 $20（Q2 2026 稱將顯著超過）", "US$", None, 20, None, "Interested-party", "2025-11 分析師日（Q4 2025 法說重述，Motley Fool 逐字稿）", "營收年複合成長逾 35%、資料中心逾 60%")
 inp("openai_gw", "OpenAI：6 GW（首 1 GW MI450 於 2026 下半年）；CFO：數百億美元營收", "GW", None, 6, None, "Interested-party", "AMD 2025-10-06 新聞稿（ir.amd.com）", "OpenAI 為交易對手（立場：取得認股權證）")
 inp("meta_gw", "Meta：最多 6 GW（首 1 GW 客製 MI450，2026 下半年出貨）", "GW", None, 6, None, "Interested-party", "AMD 2026-02-24 新聞稿（8-K EX-99.1）", "—")
@@ -253,7 +253,7 @@ for s, v, why in (("A", 0.2, "順利：加速器需求強，HBM 漲價轉嫁最�
 if "j2" in V46P:   # v0.4.6 J2(b)：情境 A／C 自 FY2027 起帶 AMD 顆數係數與資料中心 CPU 成長高／低路徑（情境專屬列，不讀敏感度欄）
     for s_, v_, why in (("A", 1.2, "樂觀：OpenAI、Meta、Anthropic、Oracle 大單提前放量（值同 uf 敏感度高）"), ("C", 0.8, "保守：大單延後（值同 uf 敏感度低）")):
         inp(f"uf_{s_}", f"情境 {s_}：AMD 顆數係數（FY2027 起；乘以 uf）", "x", None, v_, None, "Assumed", why, "驗收 J2(b)（Andy 2026-11-10）：情境 B 無專屬輸入列（＝1）")
-    for s_, vals, why in (("A", (0.70, 0.40, 0.25), "樂觀：公司說法（2027 伺服器 CPU 逾 70%；法說摘要，二手）"), ("C", (0.30, 0.10, 0.05), "保守：值同敏感度低")):
+    for s_, vals, why in (("A", (1.00, 0.40, 0.25), "樂觀：公司說法（2027 伺服器營收翻倍；Q3 2026 法說 2026-11-03）；2028–29 沿用前值"), ("C", (0.40, 0.10, 0.05), "保守：值同敏感度低")):
         for y_, v_ in zip((27, 28, 29), vals):
             inp(f"g_cpu{y_}_{s_}", f"情境 {s_}：資料中心非 GPU 年增 FY20{y_}", "%", None, v_, None, "Assumed", why, "驗收 J2(b)：AI 叢集建置帶動 CPU 需求，與加速器顆數共變；情境 B 讀 g_cpu" + str(y_))
 r = 4
@@ -599,8 +599,8 @@ cases = [("AMD 顆數係數 低（×0.8）", "FY2027 起 AMD 認列顆數 ×0.8�
          ("對照：FY2027 起每顆＝市場層 pa_amd（k_rec 只解釋 2026 售價）", "世代係數＝1 ÷ k_rec", dict(pg=lambda y: "1/k_rec")),
          ("HBM 吸收比例 0（全額轉嫁）", "吸收比例 0.0", dict(abs="abs_mem_lo", abs_s="abs_mem_lo")), ("HBM 吸收比例 1（全額吸收）", "吸收比例 1.0", dict(abs="abs_mem_hi", abs_s="abs_mem_hi")),
          ("GPU 毛利率 低（40%）", "FY2026 GPU 毛利率 40%（非 GPU 毛利率重新校準）", dict(gmg="gm_gpu_lo")), ("GPU 毛利率 高（55%）", "55%", dict(gmg="gm_gpu_hi")),
-         ("資料中心 CPU 成長 低", "FY2027 +30%、FY2028 +10%、FY2029 +5%", dict(gcpu=lambda y: f"g_cpu{y % 100}_lo")),
-         ("資料中心 CPU 成長 高（公司說法）", "FY2027 +70%、FY2028 +40%、FY2029 +25%", dict(gcpu=lambda y: f"g_cpu{y % 100}_hi")),
+         ("資料中心 CPU 成長 低", "FY2027 +40%、FY2028 +10%、FY2029 +5%", dict(gcpu=lambda y: f"g_cpu{y % 100}_lo")),
+         ("資料中心 CPU 成長 高（公司說法）", "FY2027 +100%、FY2028 +40%、FY2029 +25%", dict(gcpu=lambda y: f"g_cpu{y % 100}_hi")),
          ("營業費用率 −2pt", "營業費用額外 −2% × 營收", dict(opxa="opx_adj_lo")), ("營業費用率 +2pt", "+2% × 營收", dict(opxa="opx_adj_hi")),
          ("認股權證不歸屬", "OpenAI、Meta 認股權證 0 股", dict(wf="wf_lo")), ("認股權證歸屬加速（×1.5）", "已歸屬 GW ×1.5", dict(wf="wf_hi"))]
 SE.cell(4, 1, "基準（情境 A）"); SE.cell(4, 2, "PL 區塊 A")
@@ -636,7 +636,7 @@ for c in "CDEFGHIJKLMN": SE.column_dimensions[c].width = 15
 
 # ---------------- Recon ----------------
 RC = wb.create_sheet("Recon")
-RC["A1"] = "Recon — 本模型 vs 公司指引、大單、共識、市場層。只作事後對照，不為對上數字而調整參數。公司對 2027 的說法（資料中心逾一倍、伺服器 CPU 逾 70%）與共識只放在這裡，不用於校準"
+RC["A1"] = "Recon — 本模型 vs 公司指引、大單、共識、市場層。只作事後對照，不為對上數字而調整參數。公司對 2027 的說法（資料中心逾一倍、伺服器營收翻倍）與共識只放在這裡，不用於校準"
 hdr(RC, 3, ["項目", "對照值", "模型 A", "差距 A", "模型 B", "差距 B", "模型 C", "差距 C", "對照來源", "說明"])
 rr_ = 4; RFMT = {}
 def rec(label, ref, getter, src, note="", fmt="#,##0.0", pt=False):
@@ -660,7 +660,7 @@ sech("A. FY2026 錨點與 FY2027–28 vs 公司說法與共識（校準時未使
 rec("FY2026 營收 vs 共識（S&P Global，stockanalysis）", "=cons_rev26", pl("rev", 2026), "stockanalysis（二手）", "另一來源 tickflow 47.15")
 rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（二手）", "tickflow 6.81", fmt="0.00")
 rec("FY2027 資料中心營收 vs 公司「逾一倍」（FY2026 錨點 × 2）", "=a26_dc*(1+g_dc27)", pl("dc", 2027), "公司 Q2 2026 法說（二手）", "")
-rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器 CPU「逾 70%」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "同上", "非 GPU 含 DPU、FPGA；基準 50%（Assumed）", fmt="0.0%", pt=True)
+rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
 rec("FY2027 營收 vs 共識（stockanalysis「Revenue Next Year」）", "=cons_rev27", pl("rev", 2027), "stockanalysis（二手）", "tickflow 四季合計 67.1")
 rec("FY2027 EPS vs 共識（stockanalysis 15.76）", "=cons_eps27", pl("eps", 2027), "stockanalysis（二手）", "差距超過 30% 的原因見 README", fmt="0.00")
 rec("FY2027 EPS vs 共識（tickflow 四季合計 11.23）", "=cons_eps27_lo", pl("eps", 2027), "tickflow（二手；可能較舊）", "", fmt="0.00")
@@ -1063,6 +1063,8 @@ if not (os.environ.get("COORD_RUN") == "1" or os.environ.get("AMD_OVERRIDE")):  
     print(px1113_post.apply(wb))
     import px1120_post  # noqa: E402   # v0.4.9：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
     print(px1120_post.apply(wb))
+    import v0410_post  # noqa: E402   # v0.4.10：FY2027 資料中心 CPU 成長基準依公司 Q3 2026 法說重新檢討
+    print(v0410_post.apply(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amd")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMD_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
