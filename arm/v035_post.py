@@ -488,7 +488,7 @@ def coord(wb, SIL):
     F1 = r
     rows = [
         ("NVIDIA 資料中心 GPU 顆數 nvbw_／nvrb_／nvru_（CY2026–CY2029；SIF_UnitsPlat_bw／rb／ru）", "Siliconomics", src_in("nvbw_26").split("｜")[0],
-         "NVIDIA Grace／Vera CPU 顆數＝GPU ×（每顆搭配 CPU＋FY2028 起獨立 CPU 機櫃另配顆數）；資料中心 CPU 顆數指數的 NVIDIA 部分（FY2028 起影響資料中心權利金）", "In 頁資料中心節"),
+         "NVIDIA Grace／Vera CPU 顆數＝GPU × 每顆搭配 CPU ×（1＋FY2028 起獨立 CPU 機櫃倍數）；資料中心 CPU 顆數指數的 NVIDIA 部分（FY2028 起影響資料中心權利金）", "In 頁資料中心節"),
         ("情境顆數係數 uc28／uc29（情境 B 0.80／0.710；um28／um29）", "市場層 markets/scen（與 Siliconomics 同值）", src_in("uc28_B").split("｜")[0], "情境 B、C 的 NVIDIA 顆數與雲端自研 CPU 顆數指數", "In 頁資料中心節"),
         ("對帳中旗標與另一側讀數比值（SIF_RecoFlag、SIF_DeployGW_AltRatio_<年>）", "Siliconomics", vtxt, "Coord 頁 A–E 節：兩讀數目標價（tools/coord）", "CY2027–CY2029＝對帳中"),
         ("Wattonomics 錨定係數 wta_27–wta_29（舊敏感度案例；SIF_WTAnchor_Base）", "Wattonomics（經 Siliconomics 轉入）", vtxt, "Sens 頁「Wattonomics 錨定」案例", "舊口徑，保留供對照；另一側讀數取代其角色"),
