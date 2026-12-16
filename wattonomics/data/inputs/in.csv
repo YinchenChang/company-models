@@ -461,3 +461,7 @@ acthist_xai_2024,SpaceX／xAI（Colossus；兼出租） 2024 AI 資本支出實�
 acthist_xai_2025,SpaceX／xAI（Colossus；兼出租） 2025 AI 資本支出實績（現金口徑）,—,Verified,SRC_GL_352,"SpaceX 424B4 分部資本支出表 AI 2025＝12,727 US$M（同上；三分部合計 20,737＝現金流量表 PP&E 購置）",,12.727,,,,,,,,
 acthist_nai_xai_2024,SpaceX／xAI（Colossus；兼出租） 2024 非 AI 資本支出實績（現金口徑）,—,Verified,SRC_GL_352,"SpaceX 424B4 分部資本支出表 2024：Space 2,032＋Connectivity 3,498＝5,530 US$M（同表；AI 5,633；合計 11,163）",,5.53,,,,,,,,
 acthist_nai_xai_2025,SpaceX／xAI（Colossus；兼出租） 2025 非 AI 資本支出實績（現金口徑）,—,Verified,SRC_GL_352,"SpaceX 424B4 分部資本支出表 2025：Space 3,832＋Connectivity 4,178＝8,010 US$M（同表；AI 12,727；合計 20,737）",,8.01,,,,,,,,
+pol_h_2029,四大雲端（Microsoft、Alphabet、Amazon、Meta）2029 年新增折減比例,—,Assumed,SRC_GL_353,2029 年四大雲端年新增有站點證據的不到一成，其餘由資本支出路徑推得（個股模型資本支出，已知年之後以年增 10% 外推，cap_g_ext）；折減理由：2026-11 期中選舉後各州資料中心暫停與併網審查趨嚴、德州議會會期（2027-01-12 至 05-31）結果未定。負值＝比現行外推更高（高情境）,-0.05,0.1,0.2,,,,,,,
+pol_h_2030,四大雲端 2030 年新增折減比例,—,Assumed,SRC_GL_353,同上；2030 年離政治事件較遠、且被延後的案子可能在 2030 年補上，故基準折減小於 2029 年,-0.1,0.05,0.15,,,,,,,
+pol_c_2029,靠融資的買方（Oracle、OpenAI、xAI、CoreWeave、Nebius、WhiteFiber、其他新雲、主權、Anthropic）2029 年新增折減比例,—,Assumed,SRC_GL_353,折減理由：新雲融資成本上升（CoreWeave 債券殖利率約 18%）、Bloomberg Intelligence 下修新雲 2027–2030 年支出、Oracle 未履約訂單季減與自由現金流為負。只有方向有證據，幅度為 Assumed,0,0.15,0.4,,,,,,,
+pol_c_2030,靠融資的買方 2030 年新增折減比例,—,Assumed,SRC_GL_353,同 2029 年,0,0.15,0.4,,,,,,,

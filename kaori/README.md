@@ -1,8 +1,14 @@
-# kaori — 高力熱處理（8996.TW）個股模型 v0.1.0（2026-12-07）
+# kaori — 高力熱處理（8996.TW）個股模型 v0.1.1（2026-12-16）
 
 AI 供應鏈：電源與散熱（液冷）與現場發電（燃料電池熱組件）。命題＝高力的熱能產品營收是 Wattonomics 機櫃外冷卻市場與自建發電市場乘以高力份額（液冷機櫃內占比 lc_in 基準 0，機櫃內部分讀 Siliconomics AI 液冷成長）；板式熱交換器為個股成長率。單位：十億新台幣（NT$B）、EPS 新台幣（基本）；會計年度＝日曆年；歸屬母公司淨利以合併稅後淨利近似（非控制權益 < 1%）。
 
 價格錨點：2026-11-20 收盤 923 元（工作單；`markets/invest_map/data/closes_extra_20261207_new2.csv`）。2026-12-04 收盤 1,305 元（兩週 +41%）只作註記，不進估值；同一加權目標價對 1,305 元的上檔空間見 xlsx README 頁。同業收盤取自 `markets/prices/anchor_20261120.csv`（雙鴻 3324.TWO 794）與同一額外收盤檔。
+
+## v0.1.1（2026-12-16）：改讀 Wattonomics v0.4.0（2029 年新增 GW 下修）
+- 來源：Wattonomics v0.4.0（Andy 2026-12-16 決定下修 2029、2030 年全市場新增 GW：扣「政治與融資折減」，假設值、附區間；Wattonomics Decisions GL01-127）。專案規則：Wattonomics 升版後同輪重建讀它快照的個股。
+- Wattonomics 快照 v0.3.9 → v0.4.0：本模型讀到 2029 年。機房設施冷卻 2029 年 56.18 → 50.61、自建發電設備支出 2029 年 13.63 → 12.27（十億美元，各 −9.9%）；2027–2028 年不變。其他輸入不變。本檔以下各節提到「Wattonomics v0.3.9」處是 v0.1.0 首建時的說明，現行讀 v0.4.0。
+- 結果（同一組收盤價，2026-12-11 收盤 1,215 元）：加權目標價約 580 → 547 元（DCF 367 → 300；同業倍數法 794 不變），上檔空間 −52.2% → −55.0%，評等強力放空不變。Sens 快照已重跑。
+- 舊版成品移到 `dist/_待刪除/`。檢查：重建與成品逐格相同、錯誤格 0；`check_company_html.py`、`check_governance.py --html` 全部通過。
 
 ## 檔案
 - `build_kaori.py`、`build_part2.py`、`build_part3.py`：建置（`python3 kaori/build_kaori.py <xlsx>`，再以 `tools/xlsx_recalc.py` 重算；part2／part3 由 build_kaori.py 載入）。8996.TW、BE、ALFA.ST 已列入 `markets/prices/closes_latest.csv`（2026-12-07，地圖 v0.6.75），一般建置用最新收盤；要重現 v0.1.0 首建（11-20 收盤）時才設 `WEEKLY_PX_FILE=markets/prices/anchor_20261120.csv`。
