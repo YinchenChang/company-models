@@ -9,62 +9,22 @@
 | 檔案 | 內容 |
 |---|---|
 | `dist/<日期>_Robonomics_<版本>.xlsx` | **唯一事實基礎。** 藍字＝從模型讀出的原值；黑字＝公式，經 LibreOffice 重算。工作表：說明、層級與恆等式、基準規格、人形_各家加總、人形_單一廠用量、零組件_分母、人形_零組件份額、Robotaxi_美國份額、誰讀線、Robotaxi與FSD盤點、決定與待決、Checks。 |
-| `dist/<同名>.html` | 展示頁。只呈現 xlsx 重算後的值，不做任何計算。發布為站上 `physical_ai/robonomics/index.html`。 |
 | `build_robonomics.py` | 讀 `physical_ai/` 各線與個股模型的現行成品，產生 xlsx 並重算。 |
-| `build_html.py` | 讀 xlsx 產生展示頁。 |
-| `check_robonomics.py` | 核對：錯誤值、防空轉、由來源模型獨立重算關鍵輸出、展示頁與活頁簿同名、公開檔字樣。 |
-| `publish_robonomics.sh` | 發布到 gh-pages `physical_ai/robonomics/`（預設 dry run；`--push` 才發布）。 |
+| `check_robonomics.py` | 核對：錯誤值、防空轉、由來源模型獨立重算關鍵輸出、公開檔字樣。 |
 
 ## 更新流程（任何線或個股模型升版後）
 
 ```
 python3 physical_ai/robonomics/build_robonomics.py
-python3 physical_ai/robonomics/trend/build_trend.py      # 來源模型升版時先改檔內 MODELS；重產趨勢活頁簿
-python3 tools/trend_charts/check_trend.py physical_ai/robonomics/trend/$(head -1 physical_ai/robonomics/trend/CURRENT)
-python3 physical_ai/robonomics/trend/build_trend.py --verify
-python3 physical_ai/robonomics/build_html.py
 python3 physical_ai/robonomics/check_robonomics.py
-bash physical_ai/robonomics/publish_robonomics.sh --push
+# 重產閱讀頁、獨立核對、發布（需指示）：見 tools/nomics_pages/README.md
 ```
 
-升版時改 `build_robonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx 與一份 html。
+升版時改 `build_robonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx。
 
-## 頁首「五張圖＋五張表」（v2.0，t3，2026-12-15）
+## 網頁（閱讀頁）
 
-規格：`docs/plan/nomics趨勢圖規格.md` v2.0（畫法照 v1.1）。頁首依序為導讀（≤150 字）→ 目錄 → R1–R5 → 表1–表5 → 原有完整模型頁。五張圖沿用 t2，不變。
-
-| 表 | 屬性 | 內容 | 來源 |
-|---|---|---|---|
-| 表1 | 最重要 | Robotaxi 每付費英里成本拆解（10 項＋兩個小計），Waymo 與 Cybercab 的 2026、2030 基準 | 線 1a「每英里成本堆疊」頁 |
-| 表2 | 最需追蹤 | Waymo 對 Tesla：德州登記數、城市、趟數、里程、觀察價格；本庫 2030 價格、成本、份額（含低／高） | `trend/data/`、線 1a「追蹤指標」「每英里價格」「輸入」頁 |
-| 表3 | 最重要 | 全尺寸人形機器人每台 BOM 拆解（基準／低／高）→ 製造成本 → 售價，並列賣方與 Musk 的對照值 | 線 2b「計算」「輸入」頁 |
-| 表4 | 最重要 | 人形機器人對美國工人的回本期：逐年 BOM、售價、相對生產力、每有效工時成本，回本期三情境 | 線 2b「情境」頁 |
-| 表5 | 最需追蹤 | 追蹤清單：最新實績、本庫值與區間、下一個資料點 | `trend/data/`、線 1a、1b、2b |
-
-- 表上每個數字格（與抄自模型的文字格）登錄在趨勢活頁簿的 `Trend_TableCells`（算式「＝」＝可重算的式子；「文字」＝與單一儲存格逐字相同）；`build_trend.py --verify` 逐格重算並重產比對。多格算出的值該列標記須含 Derived。
-- v2.0 起 `build_trend.py` 不再刪除舊的趨勢活頁簿；`CURRENT` 指向現行檔。
-- 頁面端：本頁全域 `table/th/td` 樣式會蓋過表卡，`build_html.py` 以 `#trend-band .tb-t` 改回；表2、表5 文字與數字混排的欄改為一律靠左。
-
-## 趨勢帶（t2，2026-12-07；圖的部分在 t3 沿用）
-
-規格：`docs/plan/nomics趨勢圖規格.md` v1.1；共用程式 `tools/trend_charts/`（只呼叫，不複製）。趨勢活頁簿獨立於對帳活頁簿，不動對帳活頁簿與任何模型的版號。
-
-| 圖 | 類別／屬性 | 內容 | 實績來源 | 基準來源 |
-|---|---|---|---|---|
-| R1 | I／最重要 | Robotaxi 每英里價格對成本對自有車門檻（美國） | Tesla 奧斯汀公告票價（`trend/data/tesla_austin_fare.csv`） | 線 1a「每英里價格」頁營運商路徑 |
-| R2 | P／最需追蹤 | 德州無人 Robotaxi 車隊：Tesla、Waymo 的登記數，與社群累計辨識到的 Tesla 奧斯汀無人車數 | 德州監理機關名冊、社群追蹤、公司說法（`trend/data/texas_fleet.csv`） | 無 |
-| R3 | P／最需追蹤 | Waymo 加州每月完成趟數 | 線 1a「CPUC資料」頁；2026-09 見 `trend/data/cpuc_waymo_ca_monthly.csv` | 無 |
-| R4 | P／最重要 | 全球人形機器人年出貨 | 無（公司自揭數字只寫在圖說） | 線 2b 下游取數 SHIP_<年> |
-| R5 | A／最重要 | FSD 活躍數與營收的兩條路徑 | Tesla 股東信自揭（`trend/data/tesla_fsd_active.csv`） | 線 1b「FSD_逐年」頁 |
-
-- t2（2026-12-07）相對 t1：新增 R2 德州車隊；原 R2–R4 順延為 R3–R5；原 R5「禾賽光達與宇樹人形機器人的單價」**暫時撤下**。原因是共用檢查限制一頁 3–5 張，而它證據最弱（只有兩家公司的年資料、已 12 個月未更新）。資料檔 `component_prices_annual.csv` 與 `build_trend.py` 裡的程式都保留，圖數上限放寬或找到月頻價格序列時可放回。
-- R2 的由來（專案負責人 2026-12-07）：希望趟數與 R1 同地（奧斯汀或德州）並加入 Tesla 趟數，另加兩家無人車的運行數與登記數。查證結果：德州不要求申報趟數，兩家都不公布奧斯汀或德州的趟數，所以趟數畫不出來；能畫的是登記數與社群追蹤的運行數，另成一張。加州趟數（R3）保留，因為它是唯一的法定趟數申報。
-- `trend/build_trend.py`：產生趨勢活頁簿與 `CURRENT`；`--verify` 逐點對回來源（來源欄是可重算的式子）並重產比對。來源模型的檔名寫在檔內 `MODELS`，模型升版時要改並重產。
-- `trend/data/`：外部原始資料與 README（來源、授權、取得日、沒有採用的資料）。本層沒有 `seed_actuals.csv`：實績不是抄模型儲存格，就是放在 `trend/data/`。
-- 排序（專案負責人 2026-12-06）：每英里價格是 Robotaxi 最重要的指標，放第一張；趟數可以靠不計成本的擴張堆出來，放第二張、與價格一起看。
-- 範圍（專案負責人 2026-12-06）：Robotaxi 只看美國；中國 Robotaxi 暫不追蹤，不與美國並列比較。
-- 門檻線（專案負責人 2026-12-06）：畫 AAA 自有新車每英里全成本；約 1 美元的工作門檻與更低的目標值只寫在圖說。
-- 與規格不同之處：R1 的票價取季底而不是月底（票價表是階梯狀，逐月畫點會擠在一起）；R1 沒有畫 Tesla Cybercab 2026 年的模型成本（比其他點高一個數量級）；R5 的年度營收畫成線而不是柱（與季度的活躍數同圖，柱會太細）。R1 的 AAA 門檻線是第三方數字，依專案負責人 2026-12-06 的決定畫線（同為第三方的 Obi 不畫）；R2 的社群追蹤運行數（Robotaxi Tracker，經媒體轉述）是第三方資料，依專案負責人 2026-12-07 要求加入運行數而畫成參照線；本層沒有 `seed_actuals.csv`。以上都在圖說或資料說明寫明。
+站上 `physical_ai/robonomics/index.html`。五張 Nomics 閱讀頁（Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics）由 `tools/nomics_pages/` 產生、核對與發布，見 `tools/nomics_pages/README.md`。本頁讀 `physical_ai/lines/*/dist/` 各線現行成品的「下游取數」表：各線升版後，CI `nomics-pages-check` 會要求重產閱讀頁（做法見該 README「資料改了之後」）。2026-12-16 以前的展示頁（`build_html.py`、`dist/*.html`）、趨勢帶程式與趨勢活頁簿、`publish_robonomics.sh` 已退場，程式在 git 歷史。`trend/data/` 的外部原始資料（德州車隊、CPUC、Tesla 票價等，來源與限制見其 README）保留，目前沒有程式讀它。
 
 ## 固定規格
 

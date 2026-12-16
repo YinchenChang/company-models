@@ -1,0 +1,1283 @@
+[
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "H100 每GW年產出 Sol（兆token）",
+  "value": 33634.91632511799,
+  "source": "IF_TokGW_Sol［Hopper H100｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "GB200 每GW年產出 Sol（兆token）",
+  "value": 163715.8504759536,
+  "source": "IF_TokGW_Sol［GB200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "GB300 每GW年產出 Sol（兆token）",
+  "value": 212334.32142188723,
+  "source": "IF_TokGW_Sol［GB300 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "VR200 每GW年產出 Sol（兆token）",
+  "value": 318984.89781905327,
+  "source": "IF_TokGW_Sol［VR200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "Rubin Ultra 每GW年產出 Sol（兆token）",
+  "value": 434380.455314928,
+  "source": "IF_TokGW_Sol［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "GB200÷H100",
+  "value": 4.867437424058443,
+  "source": "L1_TokMW_Gen_ratio_GB200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "GB300÷GB200",
+  "value": 1.2969686246297492,
+  "source": "L1_TokMW_Gen_ratio_GB300"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖1",
+  "label": "VR200÷GB300",
+  "value": 1.5022766723861938,
+  "source": "L1_TokMW_Gen_ratio_VR200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "H100 Luna 全成本$/M",
+  "value": 0.2568570884817711,
+  "source": "IF_FullCostDefault_Luna［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB200 Luna 全成本$/M",
+  "value": 0.042856749983224696,
+  "source": "IF_FullCostDefault_Luna［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB300 Luna 全成本$/M",
+  "value": 0.043255667115934524,
+  "source": "IF_FullCostDefault_Luna［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "VR200 Luna 全成本$/M",
+  "value": 0.032656077985998885,
+  "source": "IF_FullCostDefault_Luna［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Rubin Ultra Luna 全成本$/M",
+  "value": 0.029418683209781797,
+  "source": "IF_FullCostDefault_Luna［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "H100 Terra 全成本$/M",
+  "value": 1.2131563464902937,
+  "source": "IF_FullCostDefault_Terra［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB200 Terra 全成本$/M",
+  "value": 0.20952877278470913,
+  "source": "IF_FullCostDefault_Terra［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB300 Terra 全成本$/M",
+  "value": 0.21235746425791274,
+  "source": "IF_FullCostDefault_Terra［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "VR200 Terra 全成本$/M",
+  "value": 0.15183052898999547,
+  "source": "IF_FullCostDefault_Terra［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Rubin Ultra Terra 全成本$/M",
+  "value": 0.13638532606641038,
+  "source": "IF_FullCostDefault_Terra［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "H100 Sol 全成本$/M",
+  "value": 0.9917496406346664,
+  "source": "IF_FullCostDefault_Sol［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB200 Sol 全成本$/M",
+  "value": 0.17997703112812186,
+  "source": "IF_FullCostDefault_Sol［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB300 Sol 全成本$/M",
+  "value": 0.1778662003159538,
+  "source": "IF_FullCostDefault_Sol［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "VR200 Sol 全成本$/M",
+  "value": 0.1279869678832795,
+  "source": "IF_FullCostDefault_Sol［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Rubin Ultra Sol 全成本$/M",
+  "value": 0.11640106429872542,
+  "source": "IF_FullCostDefault_Sol［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "H100 Astra 全成本$/M",
+  "value": 10.672009723692204,
+  "source": "IF_FullCostDefault_Astra［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB200 Astra 全成本$/M",
+  "value": 2.0021652214060452,
+  "source": "IF_FullCostDefault_Astra［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "GB300 Astra 全成本$/M",
+  "value": 2.0424822524058404,
+  "source": "IF_FullCostDefault_Astra［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "VR200 Astra 全成本$/M",
+  "value": 1.3579882514228052,
+  "source": "IF_FullCostDefault_Astra［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖2",
+  "label": "Rubin Ultra Astra 全成本$/M",
+  "value": 1.2288980883949732,
+  "source": "IF_FullCostDefault_Astra［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "VR200 每GW付費組合產能（兆token）",
+  "value": 269258.1864360542,
+  "source": "L1_TokGW_PaidCap_VR200 ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "對外服務占機隊",
+  "value": 0.41,
+  "source": "IF_ServeShare"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "免費占服務",
+  "value": 0.46,
+  "source": "IF_FreeShare"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "實際利用率",
+  "value": 0.41,
+  "source": "IF_UtilActual"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "VR200 生產折減",
+  "value": 0.8039698836895014,
+  "source": "IF_FleetProdRatio_VR200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "VR200 每GW付費token實際產出（兆token）",
+  "value": 19650.344570801182,
+  "source": "L1_TokGW_PaidPQ_VR200 ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "× 對外服務占比（兆token，本頁連乘）",
+  "value": 110395.85643878221,
+  "source": "圖3 各項連乘"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "×（1 − 免費占比）（兆token，本頁連乘）",
+  "value": 59613.7624769424,
+  "source": "圖3 各項連乘"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "× 實際利用率（兆token，本頁連乘）",
+  "value": 24441.64261554638,
+  "source": "圖3 各項連乘"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖3",
+  "label": "× 生產環境保留率＝付費 token（兆token，本頁連乘）",
+  "value": 19650.344570801186,
+  "source": "圖3 各項連乘"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "VR200 每GW營收 P×Q 第一年 $B",
+  "value": 51.75078729192413,
+  "source": "L1_RevGW_PQ_VR200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "VR200 每GW營收 壽命期年均 $B",
+  "value": 36.165754446746654,
+  "source": "L1_RevGW_PQ_VR200_Life"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "VR200 每GW年持有成本（經濟）$B",
+  "value": 12.225471004584104,
+  "source": "L1_HoldEconGW_VR200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "2025 每上線GW實際營收 $B",
+  "value": 11.588862457611306,
+  "source": "L1_RevPerGW25"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "2025 回本比",
+  "value": 1.239037261862601,
+  "source": "L1_PayRatio25"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "2025 每GW全部算力持有成本（＝營收÷回本比）$B",
+  "value": 9.353118598055863,
+  "source": "L1_RevPerGW25 ÷ L1_PayRatio25"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖4",
+  "label": "token帳診斷 2026Q2",
+  "value": 3.246956940345376,
+  "source": "L1_TokLedger_2026Q2"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Luna 參考請求有效牌價$/M",
+  "value": 0.08035555555555557,
+  "source": "IF_PriceRef_Luna"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Terra 參考請求有效牌價$/M",
+  "value": 0.784,
+  "source": "IF_PriceRef_Terra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Sol 參考請求有效牌價$/M",
+  "value": 1.568,
+  "source": "IF_PriceRef_Sol"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Astra 參考請求有效牌價$/M",
+  "value": 6.272,
+  "source": "IF_PriceRef_Astra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Luna（最便宜） 牌價÷全成本（VR200）",
+  "value": 2.4606615524989737,
+  "source": "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Terra（中低） 牌價÷全成本（VR200）",
+  "value": 5.163651903311619,
+  "source": "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Sol（主力） 牌價÷全成本（VR200）",
+  "value": 12.251247341291588,
+  "source": "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "圖5",
+  "label": "Astra（最高階） 牌價÷全成本（VR200）",
+  "value": 4.618596658276415,
+  "source": "IF_PriceRef_* ÷ IF_FullCostDefault_*［VR200｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 機櫃/GW",
+  "value": 22439.0,
+  "source": "IF_RacksPerGW［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 GPU/GW（萬顆）",
+  "value": 71.8048,
+  "source": "IF_GPUsPerGW［Hopper H100｜基準］ ×0.0001"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 機櫃價$M",
+  "value": 1.1,
+  "source": "IF_RackPrice［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 IT資本$B",
+  "value": 27.510214,
+  "source": "IF_CapexIT［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 廠房資本$B",
+  "value": 12.670000000000002,
+  "source": "IF_CapexFacility［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 資本合計$B",
+  "value": 40.18021400000001,
+  "source": "IF_CapexTotal［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 年持有成本$B",
+  "value": 9.703087286114691,
+  "source": "IF_HoldEcon［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 年持有成本低",
+  "value": 6.791074653264437,
+  "source": "IF_HoldEcon［Hopper H100｜低成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 年持有成本高",
+  "value": 15.06078325312862,
+  "source": "IF_HoldEcon［Hopper H100｜高成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "H100 GPU小時成本$",
+  "value": 1.5425965478558923,
+  "source": "IF_GPUhrEcon［Hopper H100｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 機櫃/GW",
+  "value": 6969.0,
+  "source": "IF_RacksPerGW［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 GPU/GW（萬顆）",
+  "value": 50.1768,
+  "source": "IF_GPUsPerGW［GB200 NVL72｜基準］ ×0.0001"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 機櫃價$M",
+  "value": 3.1,
+  "source": "IF_RackPrice［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 IT資本$B",
+  "value": 24.015174000000002,
+  "source": "IF_CapexIT［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 廠房資本$B",
+  "value": 12.670000000000002,
+  "source": "IF_CapexFacility［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 資本合計$B",
+  "value": 36.685174,
+  "source": "IF_CapexTotal［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 年持有成本$B",
+  "value": 8.828165565967614,
+  "source": "IF_HoldEcon［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 年持有成本低",
+  "value": 6.611816276214403,
+  "source": "IF_HoldEcon［GB200 NVL72｜低成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 年持有成本高",
+  "value": 13.019573157388693,
+  "source": "IF_HoldEcon［GB200 NVL72｜高成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB200 GPU小時成本$",
+  "value": 2.008460996520781,
+  "source": "IF_GPUhrEcon［GB200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 機櫃/GW",
+  "value": 6764.0,
+  "source": "IF_RacksPerGW［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 GPU/GW（萬顆）",
+  "value": 48.7008,
+  "source": "IF_GPUsPerGW［GB300 NVL72｜基準］ ×0.0001"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 機櫃價$M",
+  "value": 4.3,
+  "source": "IF_RackPrice［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 IT資本$B",
+  "value": 32.237224,
+  "source": "IF_CapexIT［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 廠房資本$B",
+  "value": 12.670000000000002,
+  "source": "IF_CapexFacility［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 資本合計$B",
+  "value": 44.907224,
+  "source": "IF_CapexTotal［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 年持有成本$B",
+  "value": 10.886411002110055,
+  "source": "IF_HoldEcon［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 年持有成本低",
+  "value": 8.428899120854954,
+  "source": "IF_HoldEcon［GB300 NVL72｜低成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 年持有成本高",
+  "value": 16.689155614136933,
+  "source": "IF_HoldEcon［GB300 NVL72｜高成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "GB300 GPU小時成本$",
+  "value": 2.5517876132959496,
+  "source": "IF_GPUhrEcon［GB300 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 機櫃/GW",
+  "value": 4052.0,
+  "source": "IF_RacksPerGW［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 GPU/GW（萬顆）",
+  "value": 29.174400000000002,
+  "source": "IF_GPUsPerGW［VR200 NVL72｜基準］ ×0.0001"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 機櫃價$M",
+  "value": 8.4,
+  "source": "IF_RackPrice［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 IT資本$B",
+  "value": 37.586352,
+  "source": "IF_CapexIT［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 廠房資本$B",
+  "value": 12.670000000000002,
+  "source": "IF_CapexFacility［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 資本合計$B",
+  "value": 50.256352,
+  "source": "IF_CapexTotal［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 年持有成本$B",
+  "value": 12.225471004584104,
+  "source": "IF_HoldEcon［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 年持有成本低",
+  "value": 9.219071462815956,
+  "source": "IF_HoldEcon［VR200 NVL72｜低成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 年持有成本高",
+  "value": 17.74752125963454,
+  "source": "IF_HoldEcon［VR200 NVL72｜高成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "VR200 GPU小時成本$",
+  "value": 4.783651807242194,
+  "source": "IF_GPUhrEcon［VR200 NVL72｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 機櫃/GW",
+  "value": 2705.0,
+  "source": "IF_RacksPerGW［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra GPU/GW（萬顆）",
+  "value": 19.476000000000003,
+  "source": "IF_GPUsPerGW［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］ ×0.0001"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 機櫃價$M",
+  "value": 16.8,
+  "source": "IF_RackPrice［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra IT資本$B",
+  "value": 50.08578000000001,
+  "source": "IF_CapexIT［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 廠房資本$B",
+  "value": 12.670000000000002,
+  "source": "IF_CapexFacility［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 資本合計$B",
+  "value": 62.75578000000001,
+  "source": "IF_CapexTotal［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 年持有成本$B",
+  "value": 15.354482703052376,
+  "source": "IF_HoldEcon［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 年持有成本低",
+  "value": 10.10254468649865,
+  "source": "IF_HoldEcon［Rubin Ultra（MGX NVL 單架，72 GPU）｜低成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra 年持有成本高",
+  "value": 24.953933015791044,
+  "source": "IF_HoldEcon［Rubin Ultra（MGX NVL 單架，72 GPU）｜高成本］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表1",
+  "label": "Rubin Ultra GPU小時成本$",
+  "value": 8.999768068985254,
+  "source": "IF_GPUhrEcon［Rubin Ultra（MGX NVL 單架，72 GPU）｜基準］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表2",
+  "label": "IF_UtilActual 低",
+  "value": 0.3,
+  "source": "IF_UtilActual_Lo"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表2",
+  "label": "IF_UtilActual 高",
+  "value": 0.65,
+  "source": "IF_UtilActual_Hi"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Luna 輸入牌價",
+  "value": 0.08000000000000002,
+  "source": "IF_PriceFresh_Luna"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Luna 輸出牌價",
+  "value": 0.4,
+  "source": "IF_PriceOut_Luna"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Luna 付費占比",
+  "value": 0.4,
+  "source": "IF_MixPaid_Luna"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Luna VR200每GW產出（兆）",
+  "value": 1229271.0985222843,
+  "source": "IF_TokGW_Luna［VR200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Terra 輸入牌價",
+  "value": 0.8,
+  "source": "IF_PriceFresh_Terra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Terra 輸出牌價",
+  "value": 4.0,
+  "source": "IF_PriceOut_Terra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Terra 付費占比",
+  "value": 0.15,
+  "source": "IF_MixPaid_Terra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Terra VR200每GW產出（兆）",
+  "value": 510837.4933201116,
+  "source": "IF_TokGW_Terra［VR200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Sol 輸入牌價",
+  "value": 1.6,
+  "source": "IF_PriceFresh_Sol"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Sol 輸出牌價",
+  "value": 8.0,
+  "source": "IF_PriceOut_Sol"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Sol 付費占比",
+  "value": 0.3,
+  "source": "IF_MixPaid_Sol"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Sol VR200每GW產出（兆）",
+  "value": 318984.89781905327,
+  "source": "IF_TokGW_Sol［VR200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Astra 輸入牌價",
+  "value": 6.4,
+  "source": "IF_PriceFresh_Astra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Astra 輸出牌價",
+  "value": 32.0,
+  "source": "IF_PriceOut_Astra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Astra 付費占比",
+  "value": 0.15,
+  "source": "IF_MixPaid_Astra"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "Astra VR200每GW產出（兆）",
+  "value": 69625.19360367775,
+  "source": "IF_TokGW_Astra［VR200 NVL72｜基準］ ×1e-06"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "付費組合有效牌價 2026",
+  "value": 1.5609422222222222,
+  "source": "IF_PxEffMix"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表3",
+  "label": "付費組合有效牌價 2025",
+  "value": 1.3593600000000001,
+  "source": "IF_PxEffMix25"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "收入面 m（2026Q2 年化）",
+  "value": 1.6871743448155194,
+  "source": "L1_M"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "L 折現版",
+  "value": 0.6988445266105243,
+  "source": "L1_LTotalDisc"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "機隊折現 L",
+  "value": 0.758597367273996,
+  "source": "L1_LTotalFleetVDisc"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "回本所需 L（全部算力）",
+  "value": 0.8070782298320351,
+  "source": "L1_LReqFleet_Full"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "回本所需實收單價",
+  "value": 1.6342480189997948,
+  "source": "L1_PriceReqBE"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "世代回本餘裕持平所需年價格變化",
+  "value": -0.2185385034749584,
+  "source": "L1_GenPxThr_Pay_VR200"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "落差分解 每則提示 token 數",
+  "value": 1.2987957278795164,
+  "source": "L1_GapPrompt"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "落差分解 推論支出計價含利潤",
+  "value": 1.8,
+  "source": "L1_GapSpendBasis"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "落差分解 請求形狀",
+  "value": 1.0,
+  "source": "L1_GapISL"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "落差分解 利用率",
+  "value": 1.721664275466284,
+  "source": "L1_GapUtil"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表4",
+  "label": "落差分解 未解釋",
+  "value": 2.6519681508068844,
+  "source": "L1_GapUnexplained"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 產出比 低",
+  "value": 0.7,
+  "source": "IF_NonNV_Out_AMD［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 產出比 基準",
+  "value": 0.8,
+  "source": "IF_NonNV_Out_AMD［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 產出比 高",
+  "value": 1.15,
+  "source": "IF_NonNV_Out_AMD［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 持有成本比 低",
+  "value": 0.67,
+  "source": "IF_NonNV_Hold_AMD［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 持有成本比 基準",
+  "value": 0.85,
+  "source": "IF_NonNV_Hold_AMD［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 持有成本比 高",
+  "value": 1.12,
+  "source": "IF_NonNV_Hold_AMD［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AMD MI455X 每元產出比（基準）",
+  "value": 0.9411764705882354,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 產出比 低",
+  "value": 0.35,
+  "source": "IF_NonNV_Out_TPU［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 產出比 基準",
+  "value": 0.66,
+  "source": "IF_NonNV_Out_TPU［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 產出比 高",
+  "value": 0.84,
+  "source": "IF_NonNV_Out_TPU［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 持有成本比 低",
+  "value": 0.65,
+  "source": "IF_NonNV_Hold_TPU［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 持有成本比 基準",
+  "value": 0.7,
+  "source": "IF_NonNV_Hold_TPU［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 持有成本比 高",
+  "value": 0.9,
+  "source": "IF_NonNV_Hold_TPU［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Google TPU v7 每元產出比（基準）",
+  "value": 0.942857142857143,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 產出比 低",
+  "value": 0.14,
+  "source": "IF_NonNV_Out_Trn［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 產出比 基準",
+  "value": 0.28,
+  "source": "IF_NonNV_Out_Trn［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 產出比 高",
+  "value": 0.5,
+  "source": "IF_NonNV_Out_Trn［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 持有成本比 低",
+  "value": 0.45,
+  "source": "IF_NonNV_Hold_Trn［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 持有成本比 基準",
+  "value": 0.61,
+  "source": "IF_NonNV_Hold_Trn［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 持有成本比 高",
+  "value": 0.7,
+  "source": "IF_NonNV_Hold_Trn［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "AWS Trainium3 每元產出比（基準）",
+  "value": 0.459016393442623,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 產出比 低",
+  "value": 0.4,
+  "source": "IF_NonNV_Out_OAI［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 產出比 基準",
+  "value": 0.6,
+  "source": "IF_NonNV_Out_OAI［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 產出比 高",
+  "value": 0.9,
+  "source": "IF_NonNV_Out_OAI［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 持有成本比 低",
+  "value": 0.7,
+  "source": "IF_NonNV_Hold_OAI［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 持有成本比 基準",
+  "value": 0.8,
+  "source": "IF_NonNV_Hold_OAI［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 持有成本比 高",
+  "value": 1.0,
+  "source": "IF_NonNV_Hold_OAI［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "OpenAI／Broadcom 客製 每元產出比（基準）",
+  "value": 0.7499999999999999,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 產出比 低",
+  "value": 0.25,
+  "source": "IF_NonNV_Out_Maia［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 產出比 基準",
+  "value": 0.55,
+  "source": "IF_NonNV_Out_Maia［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 產出比 高",
+  "value": 0.75,
+  "source": "IF_NonNV_Out_Maia［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 持有成本比 低",
+  "value": 0.4,
+  "source": "IF_NonNV_Hold_Maia［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 持有成本比 基準",
+  "value": 0.5,
+  "source": "IF_NonNV_Hold_Maia［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 持有成本比 高",
+  "value": 0.6,
+  "source": "IF_NonNV_Hold_Maia［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Microsoft Maia 200 每元產出比（基準）",
+  "value": 1.1,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 產出比 低",
+  "value": 0.2,
+  "source": "IF_NonNV_Out_CS［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 產出比 基準",
+  "value": 0.4,
+  "source": "IF_NonNV_Out_CS［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 產出比 高",
+  "value": 0.8,
+  "source": "IF_NonNV_Out_CS［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 持有成本比 低",
+  "value": 0.8,
+  "source": "IF_NonNV_Hold_CS［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 持有成本比 基準",
+  "value": 1.0,
+  "source": "IF_NonNV_Hold_CS［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 持有成本比 高",
+  "value": 1.2,
+  "source": "IF_NonNV_Hold_CS［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "Cerebras WSE-3 每元產出比（基準）",
+  "value": 0.4,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 產出比 低",
+  "value": 0.05,
+  "source": "IF_NonNV_Out_Ascend［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 產出比 基準",
+  "value": 0.08,
+  "source": "IF_NonNV_Out_Ascend［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 產出比 高",
+  "value": 0.15,
+  "source": "IF_NonNV_Out_Ascend［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 持有成本比 低",
+  "value": 0.45,
+  "source": "IF_NonNV_Hold_Ascend［第1格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 持有成本比 基準",
+  "value": 0.55,
+  "source": "IF_NonNV_Hold_Ascend［第2格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 持有成本比 高",
+  "value": 0.7,
+  "source": "IF_NonNV_Hold_Ascend［第3格］"
+ },
+ {
+  "page": "Tokenomics",
+  "fig": "表5",
+  "label": "華為昇騰 910C 每元產出比（基準）",
+  "value": 0.14545454545454545,
+  "source": "產出比基準 ÷ 持有成本比基準"
+ }
+]

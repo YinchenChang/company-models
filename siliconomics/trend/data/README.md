@@ -1,4 +1,6 @@
-# siliconomics/trend/data — 趨勢帶的外部月資料
+# siliconomics/trend/data — 外部月資料
+
+> 2026-12-16：讀本資料夾的趨勢帶程式（`build_trend.py`、`tools/trend_charts/`、`docs/plan/nomics趨勢圖規格.md`）已退場（見 `tools/nomics_pages/README.md`）；資料保留，下文提到這些程式的段落是當時的紀錄。
 
 規格：`docs/plan/nomics趨勢圖規格.md` v1.1 第 4 節（缺資料自行搜尋補齊）；同時適用 `docs/plan/高不確定性預估工作原則.md`。
 取得日：2026-12-04。讀取方式：以網頁擷取工具逐頁打開來源後抄錄，沒有任何一筆憑記憶填寫；缺月留空，不內插、不由月增率回推。
