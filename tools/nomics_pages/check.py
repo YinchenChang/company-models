@@ -1,4 +1,4 @@
-"""核對：從底層資料重新產生五張 Nomics 閱讀頁，逐位元組比對 repo 內的成品（dist/）與數字登錄清單（ledger/）。
+"""核對：從底層資料重新產生五張 Nomics 閱讀頁，逐位元組比對 repo 內的成品（site/）與數字登錄清單（ledger/）。
 不一致＝底層資料或產生程式改了、成品沒跟著重產；處理方式見 README「資料改了之後」。
 另外提醒（不算失敗）：產生程式固定讀的快照版本落後於各層現行版本時印出警告。
 用法：python3 tools/nomics_pages/check.py"""
@@ -6,10 +6,10 @@ import filecmp, json, os, re, sys, tempfile
 from pages import HERE, PAGES, ROOT, build
 
 tmp = tempfile.mkdtemp()
-build(os.path.join(tmp, "dist"), os.path.join(tmp, "ledger"))
+build(os.path.join(tmp, "site"), os.path.join(tmp, "ledger"))
 bad = []
 for name, folder in PAGES:
-    for a, b in ((os.path.join("dist", folder, "index.html"),) * 2, (os.path.join("ledger", name + ".json"),) * 2):
+    for a, b in ((os.path.join("site", folder, "index.html"),) * 2, (os.path.join("ledger", name + ".json"),) * 2):
         new, old = os.path.join(tmp, a), os.path.join(HERE, b)
         if not os.path.exists(old):
             bad.append(f"{b}：repo 內沒有這個檔")

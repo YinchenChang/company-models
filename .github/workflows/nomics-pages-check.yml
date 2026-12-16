@@ -1,6 +1,6 @@
 name: nomics-pages-check
 
-# 五張 Nomics 閱讀頁（tools/nomics_pages/）：從底層資料重新產生，與 repo 內的成品（dist/、ledger/）逐位元組比對。
+# 五張 Nomics 閱讀頁（tools/nomics_pages/）：從底層資料重新產生，與 repo 內的成品（site/、ledger/）逐位元組比對。
 # 產生程式或它讀的資料有變動時執行；不一致的處理方式見 tools/nomics_pages/README.md「資料改了之後」。
 on:
   push:

@@ -3,7 +3,7 @@ import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-# (產生程式, gh-pages 上的資料夾；成品放 dist/<資料夾>/index.html)
+# (產生程式, gh-pages 上的資料夾；成品放 site/<資料夾>/index.html)
 PAGES = [
     ("tokenomics", "tokenomics"),
     ("wattonomics", "wattonomics"),
