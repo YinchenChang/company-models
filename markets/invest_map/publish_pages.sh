@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 把 dist/index.html 發布到 gh-pages 分支（GitHub Pages：https://yinchenchang.github.io/company-models/）
-# 另發布 Siliconomics 展示層：https://yinchenchang.github.io/company-models/siliconomics/
+# 另帶上 Siliconomics、Wattonomics 閱讀頁（tools/nomics_pages/site/）：.../siliconomics/、.../wattonomics/
 # 每次以只含網站檔案的全新歷史覆寫 gh-pages（成品分支，不保留歷史；原始碼歷史在 main）。
 # 其他專案的站內子目錄（physical_ai/、software_ai/ 等，見下方 PRESERVE）由現有 gh-pages 原樣帶過來。
 # 用法：bash markets/invest_map/publish_pages.sh
@@ -26,25 +26,15 @@ for tk, m in d.get("models", {}).items():
         shutil.copy2(x, os.path.join(dst, m["xlsx"]))
 print("模型 HTML：", len(d.get("models", {})), "份")
 PY
-# Siliconomics 展示層：發布時由 model/CURRENT 的 xlsx 直接產生（不另存 HTML 副本，避免與 xlsx 不同步）
-python3 "$ROOT/siliconomics/tools/build_html.py" "$TMP/siliconomics/index.html"
-# Wattonomics（瓦帳）互動頁：wattonomics/index.html（Andy 2026-10-30 要求公司內可開；與地圖同一 Pages 站，地圖重發時一併帶上）
-WV=$(head -1 "$ROOT/wattonomics/model/CURRENT" | sed -nE 's/.*_v([0-9.]+)\.xlsx$/\1/p')
-WX="$ROOT/wattonomics/data/explorer_v$WV.json"
-[ -n "$WV" ] && [ -f "$WX" ] || { echo "停止：找不到 Wattonomics explorer（CURRENT 版本＝「$WV」）；不發布，避免覆寫後少了 wattonomics/ 頁" >&2; exit 1; }
-mkdir -p "$TMP/wattonomics"
-python3 "$ROOT/wattonomics/explorer/build_page.py" "$WX" "$TMP/wattonomics/index.html"
-# build_page.py 產出的是 artifact 片段；補上完整文件骨架（doctype、charset、viewport），公司瀏覽器才不會亂碼
-python3 - "$TMP/wattonomics/index.html" <<'PY'
-import sys
-p = sys.argv[1]; body = open(p, encoding="utf-8").read()
-if not body.lstrip().lower().startswith("<!doctype"):
-    body = ('<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<style>body{margin:0}</style></head><body>\n' + body + '\n</body></html>\n')
-    open(p, "w", encoding="utf-8").write(body)
-PY
-echo "Wattonomics 互動頁：v$WV"
+# Siliconomics、Wattonomics 閱讀頁：取 tools/nomics_pages/site/ 的成品（先跑 check.py：成品必須等於從底層資料重新產生的結果）。
+# 其餘三張閱讀頁（tokenomics/、software_ai/adoptonomics/、physical_ai/robonomics/）在下方 PRESERVE 的子目錄內，由現有 gh-pages 原樣帶過來；
+# 平常更新五張閱讀頁用 tools/nomics_pages/publish_nomics_pages.sh（追加 commit）；本腳本重建整站時帶上同一份成品，兩條路發布的內容相同。
+python3 "$ROOT/tools/nomics_pages/check.py" > /dev/null || { echo "停止：tools/nomics_pages/check.py 未通過；不發布" >&2; exit 1; }
+for d in siliconomics wattonomics; do
+  mkdir -p "$TMP/$d"
+  cp "$ROOT/tools/nomics_pages/site/$d/index.html" "$TMP/$d/index.html"
+done
+echo "Nomics 閱讀頁：siliconomics/、wattonomics/（tools/nomics_pages/site/）"
 # 其他專案（及其他 repo）在 gh-pages 上自行發布的子目錄：全新歷史覆寫前，先從現有 gh-pages 原樣複製（docs/OWNERSHIP.md）。
 #   physical_ai/、software_ai/：AI實體應用、AI軟體應用 的站內頁；physical/：實體 AI 地圖 v0.1 的現行位置；tokenomics/：Tokenomics 展示頁。
 # 現有 gh-pages 有該目錄而複製失敗或檔數不符時即停止，不發布。

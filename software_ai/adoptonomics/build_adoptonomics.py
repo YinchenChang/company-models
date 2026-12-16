@@ -931,6 +931,5 @@ subprocess.run([soffice, "--headless", "--calc", "--convert-to", "xlsx:Calc MS E
 shutil.move(os.path.join(tmp, OUT.name), OUT)
 shutil.rmtree(tmp, ignore_errors=True)
 print("已建置並重算：", OUT.relative_to(HERE.parent.parent))
-subprocess.run([sys.executable, str(HERE / "build_html.py")], check=True)   # 展示頁先重建，核對會比對兩者
 rc = subprocess.run([sys.executable, str(HERE / "check_adoptonomics.py"), str(OUT)]).returncode
 sys.exit(rc)
