@@ -2,8 +2,11 @@ name: minimax-build
 
 # MiniMax：建置 → LibreOffice 重算 → 敏感度 → HTML → 驗收（錯誤值 0、Checks 合計 0、快照一致、HTML 數字對 Excel）。
 # 2026-10-22 chat 端補上（M1 報告列了此檔，但未進到分支）。驗收以本機為準，CI 為事後對照。
+# 2026-12-16（工程類）：分支上的 push 不再觸發，只在 PR 與 main 的 push 執行（原本同一個提交在分支 push 與 PR 各跑一次）；
+# 同一個 PR 推了新提交時，取消舊提交還在跑的那一輪。檢查內容與門檻都沒有改。要在分支上看檢查結果：開 PR（可用草稿）。
 on:
   push:
+    branches: [main]
     paths: ['minimax/**', '.github/workflows/minimax-build.yml']
   pull_request:
     paths: ['minimax/**', '.github/workflows/minimax-build.yml']
@@ -11,6 +14,10 @@ on:
 defaults:
   run:
     working-directory: minimax
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
