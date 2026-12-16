@@ -1,7 +1,7 @@
 {
  "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261216_Siliconomics_v0.23.xlsx 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics v0.4.0（20261216_Wattonomics_v0.4.0.xlsx）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
  "source": "20261216_Siliconomics_v0.23.xlsx",
- "source_sha256": "4314236bc395165cd0f419b09136f9cbfa9d61534f30cc9caa7ae6f9c11c97ff",
+ "source_sha256": "1df4b3581822fd78432860c96001e3f44980bfb9372cef2c62d20919faf0bc81",
  "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",
  "generated": "2026-12-16",
  "wattonomics_version": "v0.4.0",
