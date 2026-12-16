@@ -179,7 +179,7 @@ else:
 
 sec("H. 公司指引、大單與共識（只作 Recon 對帳，不作校準）")
 inp("g_dc27", "公司：2027 資料中心營收年增（逾一倍）", "%", None, 1.0, None, "Interested-party", "Q2 2026 法說（MarketBeat、platformaeronaut 摘要，二手）", "逐字稿未取得")
-inp("g_srv27", "公司：2027 伺服器 CPU 年增（逾 70%）", "%", None, 0.70, None, "Interested-party", "同上", "下半年 2026 逾 80%")
+inp("g_srv27", "公司：2027 伺服器營收年增（翻倍）", "%", None, 0.70, None, "Interested-party", "同上", "下半年 2026 逾 80%")
 inp("lt_eps", "公司：策略期間 EPS 逾 $20（Q2 2026 稱將顯著超過）", "US$", None, 20, None, "Interested-party", "2025-11 分析師日（Q4 2025 法說重述，Motley Fool 逐字稿）", "營收年複合成長逾 35%、資料中心逾 60%")
 inp("openai_gw", "OpenAI：6 GW（首 1 GW MI450 於 2026 下半年）；CFO：數百億美元營收", "GW", None, 6, None, "Interested-party", "AMD 2025-10-06 新聞稿（ir.amd.com）", "OpenAI 為交易對手（立場：取得認股權證）")
 inp("meta_gw", "Meta：最多 6 GW（首 1 GW 客製 MI450，2026 下半年出貨）", "GW", None, 6, None, "Interested-party", "AMD 2026-02-24 新聞稿（8-K EX-99.1）", "—")
@@ -660,7 +660,7 @@ sech("A. FY2026 錨點與 FY2027–28 vs 公司說法與共識（校準時未使
 rec("FY2026 營收 vs 共識（S&P Global，stockanalysis）", "=cons_rev26", pl("rev", 2026), "stockanalysis（二手）", "另一來源 tickflow 47.15")
 rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（二手）", "tickflow 6.81", fmt="0.00")
 rec("FY2027 資料中心營收 vs 公司「逾一倍」（FY2026 錨點 × 2）", "=a26_dc*(1+g_dc27)", pl("dc", 2027), "公司 Q2 2026 法說（二手）", "")
-rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器 CPU 營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "同上", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
+rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器 CPU 營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
 rec("FY2027 營收 vs 共識（stockanalysis「Revenue Next Year」）", "=cons_rev27", pl("rev", 2027), "stockanalysis（二手）", "tickflow 四季合計 67.1")
 rec("FY2027 EPS vs 共識（stockanalysis 15.76）", "=cons_eps27", pl("eps", 2027), "stockanalysis（二手）", "差距超過 30% 的原因見 README", fmt="0.00")
 rec("FY2027 EPS vs 共識（tickflow 四季合計 11.23）", "=cons_eps27_lo", pl("eps", 2027), "tickflow（二手；可能較舊）", "", fmt="0.00")

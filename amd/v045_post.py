@@ -512,7 +512,7 @@ def readme(wb, ctx, bid, G):
         "GPU 毛利率（gm_gpu，Assumed）：公司「資料中心 AI 毛利率低於平均」說法的量化揭露。",
         "AMD 顆數係數（uf、uf_A／uf_C，Assumed）：首 1 GW 出貨時點、各客戶 GW 里程碑公告。",
         "認股權證歸屬（gw_*、wf，Assumed）：10-Q 認股權證附註的已歸屬批數；AMD 股價相對各批門檻（最後一批 $600）。",
-        "資料中心 CPU 成長（g_cpu*，Assumed）：公司伺服器 CPU 年增說法（2027 逾 70％）在季度營收的實現。")]
+        "資料中心 CPU 成長（g_cpu27 Derived、g_cpu28–29 Assumed）：公司伺服器營收年增說法（2027 翻倍）在季度營收的實現。")]
     return r
 
 

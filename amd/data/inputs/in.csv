@@ -46,7 +46,7 @@ gw_30,8.0,GW,Assumed,6.0,10.0,2029→2030 沿用 2028→2029 的年增 2 GW（gw
 w_exp_o,"=DATE(2030,10,5)",日期,Verified,,,"AMD 8-K 2025-10-06 Item 1.01／Exhibit 4.1：exercisable until 5:00 p.m. Eastern time on October 5, 2030（https://www.sec.gov/Archives/edgar/data/2488/000119312525230895/d28189d8k.htm）",,OpenAI 認股權證到期日（未歸屬部分失效）,—,
 w_exp_m,"=DATE(2031,2,23)",日期,Verified,,,"AMD 8-K 2026-02-23 Item 1.01：exercisable until 5:00 p.m. Eastern time on February 23, 2031（https://ir.amd.com/financial-information/sec-filings/content/0000002488-26-000045/amd-20260223.htm）",,Meta 認股權證到期日（未歸屬部分失效）,—,
 g_dc27,1.0,%,Interested-party,,,Q2 2026 法說（MarketBeat、platformaeronaut 摘要，二手）,,公司：2027 資料中心營收年增（逾一倍）,逐字稿未取得,
-g_srv27,1.0,%,Interested-party,,,公司 Q3 2026 法說（2026-11-03；Nasdaq／Motley Fool 逐字稿、Webull 轉載）：「we now expect server revenue to double year-over-year in 2027」；前值 0.7（Q2 2026 法說「逾 70%」）,2026-12-16,公司：2027 伺服器營收年增（翻倍）,Q3 2026 雲端與企業伺服器營收各年增逾一倍；需求大於供給（公司）,
+g_srv27,1.0,%,Interested-party,,,公司 Q3 2026 法說（2026-11-03；Webull 轉載逐字稿）：「we now expect server revenue to double year-over-year in 2027」；前值 0.7（Q2 2026 法說「逾 70%」）,2026-12-16,公司：2027 伺服器營收年增（翻倍）,Q3 2026 雲端與企業伺服器營收各年增逾一倍；需求大於供給（公司）,
 lt_eps,20,US$,Interested-party,,,2025-11 分析師日（Q4 2025 法說重述，Motley Fool 逐字稿）,,公司：策略期間 EPS 逾 $20（Q2 2026 稱將顯著超過）,營收年複合成長逾 35%、資料中心逾 60%,
 openai_gw,6,GW,Interested-party,,,AMD 2025-10-06 新聞稿（ir.amd.com）,,OpenAI：6 GW（首 1 GW MI450 於 2026 下半年）；CFO：數百億美元營收,OpenAI 為交易對手（立場：取得認股權證）,
 meta_gw,6,GW,Interested-party,,,AMD 2026-02-24 新聞稿（8-K EX-99.1）,,Meta：最多 6 GW（首 1 GW 客製 MI450，2026 下半年出貨）,—,
