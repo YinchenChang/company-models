@@ -77,7 +77,7 @@ if STAGE >= "0.4.6":
     print("pk", out["pk"])
     st = [(lab_, read(rc, f"step{i}")["tp"]) for i, (lab_, _) in enumerate(STEPS)]
     parts = "；".join(f"{l} {t1 - t0:+.2f}" for (_, t0), (l, t1) in zip(st, st[1:]))
-    out["attr"] = (f"v0.4.6 目標價變動拆解（逐項累加，amd/sens_amd.py 以現行輸入與現價整本重算，所以各項金額含其後各版的輸入更新；例：v0.4.10 的 FY2027 資料中心 CPU 成長調整 +18.82 全數落在 J2b 項）：不含這五項 {st[0][1]:.2f} 美元 → {parts} → 現行版 {st[-1][1]:.2f} 美元"
+    out["attr"] = (f"v0.4.6 目標價變動拆解（逐項累加，amd/sens_amd.py 整本重算）：v0.4.5 加權目標價 {st[0][1]:.2f} 美元 → {parts} → v0.4.6 {st[-1][1]:.2f} 美元"
                    f"（合計 {st[-1][1] - st[0][1]:+.2f}，{st[-1][1] / st[0][1] - 1:+.1%}）。")
     print(out["attr"])
 json.dump(out, open(os.path.join(HERE, "sens.json"), "w"), ensure_ascii=False, indent=1)

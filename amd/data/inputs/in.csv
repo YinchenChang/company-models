@@ -2,8 +2,8 @@ name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 gpu25,6.5,US$B,Assumed,5.9,7.5,公司不揭露。Next Platform 估 Q4 2025 Instinct 2.65（含中國 MI308 0.39）；Wells Fargo 估 Q4 約 2.5–2.6（二手）；Q2 2025 有 MI308 出口管制費用 $0.8B（公司）,,FY2025 資料中心 GPU 營收（歷史對照；不進預測）,2024 Instinct 逾 $5B（公司 2025-01 法說，二手）。各季拆分：未找到,
 gs_q1,0.42,%,Assumed,0.38,0.46,公司不揭露；Q4 2025 Next Platform 估 GPU 約占 49%（含中國）；Q1 2026 中國 MI308 約 $0.1B（公司指引）,,Q1 2026 GPU 占資料中心營收,第二來源：未找到,
 gs_q2,0.43,%,Assumed,0.39,0.47,公司：資料中心 AI 營收年增逾一倍（Q2 2025 基期受 MI308 管制壓低）；伺服器 CPU 雲端與企業皆年增逾 70%（法說摘要，二手：MarketBeat）,,Q2 2026 GPU 占資料中心營收,第二來源：未找到,
-ng_q3,0.08,%,Assumed,0.04,0.12,公司：下半年伺服器營收年增逾 80%、2026 伺服器 CPU 供給吃緊（法說摘要，二手）,,Q3 2026 資料中心非 GPU（CPU 等）季增,—,
-ng_q4,0.06,%,Assumed,0.02,0.1,同上；Venice（Zen 6）2026 下半年開始部署（公司）,,Q4 2026 資料中心非 GPU 季增,—,
+ng_q3,0.34,%,Assumed,0.12,0.4,自建估計（2026-12-16）：Next Platform 2026-11-04 估 Q3 2026 Instinct 3.43、EPYC 4.68、其餘（DPU、FPGA 等）約 0.44 十億美元，非 GPU 合計 5.12，較本模型 Q2 非 GPU 3.83 季增約 34%（Next Platform 自估 Q2 非 GPU 3.72；自述拆分誤差約 5 個百分點）。低＝公司說法的下限：財務長稱 Q4 是資料中心 AI 首次超過伺服器業務的一季，所以 Q3 非 GPU 至少占資料中心一半（8.546 ÷ 2 ÷ 3.829 − 1＝+11.6%）。前值 0.08（非 GPU 4.14，低於這個下限）,2026-12-16,Q3 2026 資料中心非 GPU（CPU 等）季增,AMD Q3 2026 法說（2026-11-03；公司法說稿 newsroom.amd.com、Motley Fool 逐字稿）：Q3 雲端與企業伺服器營收各年增逾一倍；公司不揭露 GPU 與 CPU 拆分,
+ng_q4,0.1,%,Assumed,0.05,0.15,"AMD Q3 2026 法說（2026-11-03；公司法說稿 newsroom.amd.com、Motley Fool 逐字稿）：財務長「the data center AI will be much higher than server business in Q4」（以金額計）、「server is growing really nicely, strongly」；公司未給伺服器 Q4 季增數字，+10% 為假設。基準下 Q4 非 GPU 5.64、GPU 7.21 十億美元（GPU 為非 GPU 的 1.28 倍）；低 +5% 時 1.39 倍、高 +15% 時 1.18 倍。前值 0.06",2026-12-16,Q4 2026 資料中心非 GPU 季增,Next Platform 2026-11-04：推論 Q4 GPU 營收超過 CPU（未給金額）,
 gm_gpu,0.5,%,Assumed,0.4,0.55,公司：資料中心 AI 毛利率低於公司平均（Q2 2026 法說摘要，二手）；公司平均 FY2026 錨點約 56%,,資料中心 GPU 毛利率（FY2026；non-GAAP 口徑）,第二來源：未找到。非 GPU 毛利率由此在 FY2026 校準（Derived，PL 各區塊）,
 abs_mem,0.5,x,Assumed,0.0,1.0,比照 NVIDIA 模型（Assumed 0–1，基準 0.5）,,HBM 漲價由 AMD 吸收的比例（其餘轉嫁到售價）：FY2026–27 三情境共用；FY2028 起改讀 K 節 abs_mem_A／_B／_C；低／高為 Sens 用,第二來源：未找到。AMD 對 HBM4 合約價轉嫁的公開說法：未找到,
 uf,1.0,x,Assumed,0.8,1.2,無：OpenAI、Meta 各 6 GW、Anthropic 2 GW、Oracle 5 萬顆等大單的時點不確定（見 H 節）,,AMD 顆數係數（Sens 用；FY2027 起乘以 AMD 市場層顆數）,±20%,
@@ -23,9 +23,9 @@ q3_cli,0.02,%,Assumed,0.0,0.05,公司：Client 與 Gaming 合計小幅季減；C
 q3_gam,-0.2,%,Assumed,-0.3,-0.1,同上,,Q3 2026 Gaming 季增（v0.2 原假設，只作對照：實績 −0.8%）,—,
 q3_emb,0.12,%,Assumed,0.08,0.16,公司：強勁雙位數季增（二手）,,Q3 2026 Embedded 季增（v0.2 原假設，只作對照：實績 +13.5%）,—,
 q4_rev,17.0,US$B,Interested-party,16.49,17.51,https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm：約 $17B ±3%（中點年增約 66%、季增約 27%）,,Q4 2026 營收指引（約 $17B ±3%）,https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amdq32026earningsslidesf.htm（第 17 頁）同；v0.2 本列為 Q4 資料中心季增假設 25%（Assumed），v0.3 改為公司指引，資料中心＝指引 − 其他分部,source;source2
-q4_cli,-0.05,%,Assumed,-0.1,0.02,公司：下半年季節性低於上半年（二手）；Q3 實績季減 3.7%（公司）,,Q4 2026 Client 季增（假設）,Q4 分部指引：公司未給（新聞稿：第四季成長由資料中心帶動）,
-q4_gam,-0.1,%,Assumed,-0.2,0.1,Q3 實績年減 40%（半客製與顯示卡下滑，公司）,,Q4 2026 Gaming 季增（假設）,Q4 分部指引：公司未給,
-q4_emb,0.03,%,Assumed,0.0,0.08,Q3 實績季增 13.5%、年增 29%（公司）,,Q4 2026 Embedded 季增（假設）,Q4 分部指引：公司未給,
+q4_cli,-0.22,%,Assumed,-0.27,-0.2,AMD Q3 2026 法說（2026-11-03；公司法說稿 newsroom.amd.com、Motley Fool 逐字稿）：Q4 指引 Client 與 Gaming 合計季減逾 20%（「a decline in our client and the gaming segment of greater than 20%」）；公司未分別給，兩者取同一降幅（假設）。前值 −0.05,2026-12-16,Q4 2026 Client 季增（假設）,交叉核對：營收指引 17.0 − Client − Gaming − Embedded＝資料中心 12.86 十億美元，季增 50.4%，與公司「約 50%」相符,
+q4_gam,-0.22,%,Assumed,-0.27,-0.2,AMD Q3 2026 法說（2026-11-03；公司法說稿 newsroom.amd.com、Motley Fool 逐字稿）：同 q4_cli（合計季減逾 20%，兩者取同一降幅）。前值 −0.10,2026-12-16,Q4 2026 Gaming 季增（假設）,同 q4_cli,
+q4_emb,0.12,%,Assumed,0.1,0.18,AMD Q3 2026 法說（2026-11-03；公司法說稿 newsroom.amd.com、Motley Fool 逐字稿）：Q4 指引 Embedded 雙位數季增（「a double-digit growth in our Embedded segment」）；+12% 為假設。前值 +0.03,2026-12-16,Q4 2026 Embedded 季增（假設）,同 q4_cli,
 q4_gm,0.55,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/q32026991.htm：約 55%,,Q4 2026 non-GAAP 毛利率指引,v0.2 為 Assumed 55.5%；Q3 實績 55.9%（MI450 放量季組合偏低）,source
 q4_opx,3.75,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amdq32026earningsslidesf.htm（第 17 頁）：約 $3.75B,,Q4 2026 non-GAAP 營業費用指引,v0.2 為季增 5% 假設（Assumed）；Q3 實績 3.560,source
 q4_sh,1.67,十億股,Interested-party,,,https://www.sec.gov/Archives/edgar/data/2488/000000248826000188/amdq32026earningsslidesf.htm（第 17 頁）：約 1.67B,,Q4 2026 稀釋股數指引,v0.2 為季增 0.2% 假設；Q3 實績 1.661。認股權證的稀釋另計（G 節）,source
