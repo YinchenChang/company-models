@@ -101,6 +101,8 @@ inp("cn_s", "Arm China 占 FY2026 營收", "%", None, 0.16, None, "Verified", "2
 inp("cn_adj", "尾端：Arm China 營收變動（FY2028 起，權利金與授權同幅；基準 0）", "%", -0.2, 0.0, 0.2, "Assumed", "驗收報告 F-04 建議 ±20%；無發生機率證據，只作 Sens", "營收影響＝cn_s × cn_adj（不含 AGI CPU 晶片）")
 inp("sb_lic", "尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入（基準 0）", "US$B", 0.8, 0.0, 0.0, "Interested-party", "SoftBank 協議 3Q26 認列約 2.0 億美元／季（3Q26 法說，The Motley Fool 逐字稿）；協議期間與續約：未找到", "低＝FY2029 起每年少 0.8（約 4 季）；高＝基準（續約）")
 inp("cpu_gpu", "每顆 NVIDIA 資料中心 GPU 搭配的 Arm CPU（Grace／Vera）", "顆", 0.4, 0.5, 0.5, "Interested-party", "GB200／GB300 NVL72：72 顆 GPU 搭 36 顆 Grace；VR NVL144：72 顆封裝搭 36 顆 Vera（NVIDIA）", "低值反映 HGX（x86 主機）出貨占比")
+inp("cpu_rk28", "每顆 NVIDIA 資料中心 GPU 另配的獨立 CPU 機櫃 Vera 顆數 FY2028（機櫃內主機 CPU 之外）", "顆", 0.0, 0.15, 0.35, "Assumed", 'NVIDIA Vera CPU 機櫃（獨立販售，每櫃 256 顆 Vera；NVIDIA 產品頁，初步規格）；NVIDIA 3Q FY2027 法說（2026-11-17，財務長）：「Agentic AI is driving extraordinary demand for CPUs, far outstripping supply」「expect total CPU revenue to more than double in fiscal year 2028」。公司未揭露每座 GPU 機櫃配幾座 CPU 機櫃：未找到，本列為假設。公司說法隱含值：CPU 營收倍數 2 ÷（本模型 NVIDIA GPU 顆數 CY2027 ÷ CY2026 約 0.86 × Vera 對 Grace 單價比 1.2–1.5，Assumed）→ 每顆 GPU 的 CPU 由 0.5 顆升到 0.77–0.96 顆，即另配 0.27–0.46 顆；基準取約一半（比照 AMD 模型對公司指引的處理），高值取隱含值中段', 'DIGITIMES：2027 年 AI 伺服器 CPU 984.5 萬顆對 Siliconomics 加速器 2,013 萬顆，約每顆 0.49（只含 GPU 伺服器主機，沒有獨立 CPU 機櫃的出貨統計）；到每顆 GPU 另配 0.5 顆時，CPU 與 GPU 顆數為 1:1')
+inp("cpu_rk29", "每顆 NVIDIA 資料中心 GPU 另配的獨立 CPU 機櫃 Vera 顆數 FY2029", "顆", 0.0, 0.25, 0.5, "Assumed", '同 cpu_rk28；高值 0.5＝CPU 與 GPU 顆數 1:1（同事論點的水準）。沒有 CY2028 的公司說法或出貨統計：未找到', "—")
 for k, lab in (("bw", "Blackwell"), ("rb", "Rubin"), ("ru", "Rubin Ultra")):
     for y, j in ((26, 1), (27, 2), (28, 3), (29, 4)):
         inp(f"nv{k}_{y}", f"NVIDIA {lab} 顆數 CY20{y}（情境 A）", "百萬顆", None, float(UP[k][j]), None, "Derived", f"{SNAP}｜SIF_UnitsPlat_{k}[20{y}]", "Siliconomics 加速器顆數（情境 A）；B、C 乘同字母顆數係數")
@@ -299,7 +301,9 @@ def engine(ws, r0, title, s):
     row("nvcy", "NVIDIA 資料中心 GPU 顆數（會計年度＝9/12 × CY(t−1)＋3/12 × CY(t)）", "百萬顆",
         {"D": f"=0.75*nv_cy25+0.25*{cyu(26, s)}", "E": f"=0.75*{cyu(26, s)}+0.25*{cyu(27, s)}", "F": f"=0.75*{cyuw(27, s)}+0.25*{cyuw(28, s)}", "G": f"=0.75*{cyuw(28, s)}+0.25*{cyuw(29, s)}"},
         fmt="0.00", note=f"Siliconomics SIF_UnitsPlat_bw＋rb＋ru × 個股自訂情境係數 um28／um29_{s}；CY2025 為 In 頁 nv_cy25（待併入 Siliconomics）")
-    row("nvcpu", "NVIDIA Grace／Vera CPU 顆數 ＝ GPU × 每顆 GPU 搭配 CPU", "百萬顆", {c: f"={c}{R['nvcy']}*cpu_gpu" for c in "DEFG"}, fmt="0.00")
+    row("nvcpu", "NVIDIA Grace／Vera CPU 顆數 ＝ GPU ×（機櫃內每顆 GPU 搭配 CPU＋獨立 CPU 機櫃另配顆數；FY2028 起）", "百萬顆",
+        {**{c: f"={c}{R['nvcy']}*cpu_gpu" for c in "DE"}, "F": f"=F{R['nvcy']}*(cpu_gpu+cpu_rk28)", "G": f"=G{R['nvcy']}*(cpu_gpu+cpu_rk29)"}, fmt="0.00",
+        note="v0.3.9：FY2028 起加計獨立 CPU 機櫃（cpu_rk28、cpu_rk29，Assumed）；FY2026–27 只有機櫃內主機 CPU")
     row("hcx", "雲端自研 Arm CPU 顆數指數（FY2027＝1）", "x", {"E": "=1", "F": f"=E{r}*(1+g_hc)*(0.75*{cycw(27, s)}+0.25*{cycw(28, s)})", "G": f"=F{r}*(1+g_hc)*(0.75*{cycw(28, s)}+0.25*{cycw(29, s)})/(0.75*{cycw(27, s)}+0.25*{cycw(28, s)})"},
         fmt="0.00", note="年增 g_hc × 同字母顆數係數（行業情境）；Siliconomics 無 CPU 顆數：待併入 Siliconomics")
     row("dcx", "資料中心 CPU 顆數指數（FY2027＝1）＝ w_nv × NVIDIA 指數＋（1 − w_nv）× 雲端自研指數", "x",
@@ -428,7 +432,7 @@ hdr(UN, 3, ["項目", "單位", "FY2026A", "FY2027（錨點）", "FY2028", "FY20
 ur = 4; UR = {}
 for key, lab, unit, ek, fmt, note in (
         ("nvcy", "NVIDIA 資料中心 GPU 顆數（會計年度加權）", "百萬顆", "nvcy", "0.00", "Siliconomics（情境 B）"),
-        ("nvcpu", "NVIDIA Grace／Vera CPU 顆數", "百萬顆", "nvcpu", "0.00", "× 每顆 GPU 搭 0.5 顆 CPU"),
+        ("nvcpu", "NVIDIA Grace／Vera CPU 顆數", "百萬顆", "nvcpu", "0.00", "× 每顆 GPU 搭 0.5 顆 CPU；FY2028 起另加獨立 CPU 機櫃"),
         ("dcx", "資料中心 CPU 顆數指數（FY2027＝1）", "x", "dcx", "0.00", "NVIDIA 與雲端自研加權"),
         ("dcrx", "資料中心每顆權利金率指數", "x", "dcrx", "0.00", "Assumed"),
         ("dc", "資料中心權利金", "US$B", "dc", "#,##0.000", ""),
@@ -909,6 +913,7 @@ if os.environ.get("COORD_RUN") != "1" and not OVR:
 # v0.3.8（2026-12-06，Gemini G-A01 第 17 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='租賃負債另計融資租賃 0.059（20-F 附註 9，2026-03-31 流動 25＋非流動 34 百萬美元；規格 3a 租賃全額列債務；Gemini G-A01 第 17 批 A01-arm-01）。以 12 月 4 日收盤 161.39 計加權目標價 39.18 → 39.15，強力放空不變', short='融資租賃負債補計（Gemini G-A01 第 17 批）'))
+print(_vn.apply(wb, prev='v0.3.8', ver='v0.3.9', built="2026-12-16", note='資料中心權利金的 NVIDIA CPU 顆數新增「獨立 CPU 機櫃」一項：FY2028 起每顆 NVIDIA GPU 在機櫃內主機 CPU 0.5 顆之外，另配獨立 Vera CPU 機櫃 0.15 顆（FY2028；低 0、高 0.35）與 0.25 顆（FY2029；低 0、高 0.5），均為假設值。依據：NVIDIA 獨立販售 Vera CPU 機櫃；NVIDIA 3Q FY2027 法說稱 FY2028 CPU 營收將增加逾一倍（隱含另配 0.27–0.46 顆，基準取約一半）。公司未揭露 CPU 機櫃對 GPU 機櫃的配比。結果數字見 arm/README.md', short='資料中心權利金加計 NVIDIA 獨立 CPU 機櫃（Agent 推升 CPU 需求）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "arm")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ARM_ROWMAP"):
