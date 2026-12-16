@@ -1,8 +1,8 @@
-# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.2（v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
+# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.3（v0.1.3＝改讀 Wattonomics v0.4.0〔2029、2030 年新增 GW 扣政治與融資折減〕；v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
 # 用法：python3 abb/build_abb.py raw.xlsx ；再以 LibreOffice headless 重算。金額：十億美元（US$B）；股數：十億股；EPS：美元；股價：瑞士法郎（CHF）。
 # 結構：README、In、Hist、Q、Wat、PL、DCF、Val、RevDCF、Sens、Recon、Coord、Sources。
 # 資料口徑：公司原文＝ABB Q4 2025 financial information、Q3 2026 新聞稿（2026-10-20；Nasdaq／EQS 附件）；Yahoo 只作交叉核對，差異列 Recon。
-# AI 資料中心變數讀 Wattonomics（設施電力＝機櫃外配電與 UPS；機櫃內屬 IT）快照 wattonomics/data/wattonomics_snapshot_v0.3.9.json（名稱，見 Wat 頁）。
+# AI 資料中心變數讀 Wattonomics（設施電力＝機櫃外配電與 UPS；機櫃內屬 IT）快照 wattonomics/data/wattonomics_snapshot_v0.4.0.json（名稱，見 Wat 頁）。
 # 環境變數：ABB_OVERRIDE＝"鍵=@lo;鍵=@hi;鍵=數值"（敏感度快照用；@lo／@hi＝In 頁敏感度低／高欄）；ABB_SNAP＝1（不讀 sens.json）。
 import csv, hashlib, json, os, sys
 import openpyxl
@@ -15,7 +15,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD  # noqa: E402
 
-VER, BUILD_DATE, PX_DATE = "v0.1.2", "2026-12-04", "2026-11-20"
+VER, BUILD_DATE, PX_DATE = "v0.1.3", "2026-12-16", "2026-11-20"
 FX_DATE, PEER_QDATE = "2026-11-13", "2026-11-17"   # 匯率固定（預測用，不換）；同業前瞻 P/E 的報價日
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 SUB = PatternFill("solid", fgColor="EDEDED")
@@ -46,7 +46,7 @@ assert (PX_CHF, FX) == (65.34, 0.83593), (PX_CHF, FX)
 PX_OLD = 69.96   # v0.1.0（2026-11-13 收盤）
 
 # ---------------- Wattonomics 快照（唯讀） ----------------
-WAT_F = "wattonomics/data/wattonomics_snapshot_v0.3.9.json"
+WAT_F = "wattonomics/data/wattonomics_snapshot_v0.4.0.json"
 WAT = json.load(open(os.path.join(ROOT, WAT_F), encoding="utf-8"))
 WN = WAT["names"]; WSHA = WAT["source"]["sha256"][:8]
 def wv(nm, y): return WN[f"{nm}_{y}"]
@@ -104,7 +104,7 @@ inrow("tp_w_dcf", "目標價中 DCF 的權重；其餘為 Comparable", "權重",
 inrow("pe_adj", "同業前瞻 P/E 中位數的調整（Sens 用；基準 0）", "x", -2.0, 0.0, 2.0, "Assumed", "Sens：同業中位數 −2／＋2 倍", note="同業只有 4 檔且來源單一（Yahoo），中位數不穩，故留 ±2 倍")
 # --- C. Wattonomics 與 AI 資料中心 ---
 sec("C. AI 資料中心暴露（Wattonomics 設施電力；ABB 資料中心營收未揭露，拆分為本模型假設）")
-inrow("wif_k", "Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）", "x", 0.8, 1.0, 1.2, "Assumed", "Wattonomics v0.3.9 快照（sha " + WSHA + "）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁", note="快照無區間；係數只用來測 ABB 對 Wattonomics 的敏感度，不是改 Wattonomics")
+inrow("wif_k", "Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）", "x", 0.8, 1.0, 1.2, "Assumed", "Wattonomics v0.4.0 快照（sha " + WSHA + "）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁", note="快照無區間；係數只用來測 ABB 對 Wattonomics 的敏感度，不是改 Wattonomics")
 inrow("dc25_pct", "FY2025 資料中心占 Electrification 營收（ABB 不揭露；本模型假設）", "%", 0.10, 0.14, 0.18, "Assumed", "ABB 只說資料中心訂單（Q3 2026 起「三位數增長」），不揭露營收；比例為本模型假設", note="校準點；用 Wattonomics 同年設施支出換算 ABB 份額（Wat 頁、PL 頁）")
 inrow("dc26_pct", "FY2026E 資料中心占 Electrification 營收（本模型假設）", "%", 0.17, 0.22, 0.27, "Assumed", "同上；Electrification 9M 2026 營收 +20%、訂單 +60%（Q3 2026 新聞稿）", note="FY2026 資料中心營收＝本比例 × Electrification 營收")
 inrow("shr27", "ABB 占 Wattonomics 配電＋UPS 設施支出的份額：FY2027", "%", 0.060, 0.075, 0.090, "Assumed", "FY2025 隱含份額約 8%、FY2026E 約 7%（PL 頁：資料中心營收 ÷ Wattonomics 配電＋UPS 支出，Derived）", note="FY2027→FY2032 線性移動；情境 A／C 另加減下列差距")
@@ -335,7 +335,7 @@ for r in range(5, 25):
 
 # =============================================================== Wat（Wattonomics 讀數）
 W = wb.create_sheet("Wat")
-W["A1"] = ("Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 " + WAT_F + "（v0.3.9；sha256 前 8 碼 " + WSHA + "）。")
+W["A1"] = ("Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 " + WAT_F + "（v0.4.0；sha256 前 8 碼 " + WSHA + "）。")
 W["A2"] = "ABB 資料中心營收＝ABB 份額 × (Wattonomics 配電＋UPS 設施支出) × 係數 wif_k。冷卻與發電機（WIF_Spend_fac_cool、WIF_Spend_fac_gen）不在 ABB 資料中心營收的本模型定義內。"
 hdr(W, 4, ["名稱（快照）", "單位"] + [f"FY{y}" for y in YEARS] + ["標記", "來源"])
 WR = {}
@@ -345,7 +345,7 @@ def wrow(key, nm, unit, r):
         k = f"{nm}_{y}"
         if k in WN and WN[k] is not None:
             c = W[f"{YC[y]}{r}"]; c.value = WN[k]; c.number_format = "#,##0.00"; c.font = BLUE
-    W.cell(r, 13, "Derived"); W.cell(r, 14, f"{WAT_F}（Wattonomics v0.3.9）names[{nm}_<yyyy>]；下游只讀快照")
+    W.cell(r, 13, "Derived"); W.cell(r, 14, f"{WAT_F}（Wattonomics v0.4.0）names[{nm}_<yyyy>]；下游只讀快照")
 wrow("dist", "WIF_Spend_fac_dist", "US$B", 5); wrow("ups", "WIF_Spend_fac_ups", "US$B", 6)
 W.cell(7, 1, "配電＋UPS 設施支出（本模型採用）"); W.cell(7, 2, "US$B"); WR["sum"] = 7
 for y in YEARS:
@@ -709,7 +709,7 @@ CO["A2"] = "狀態：另一側讀數不適用（電力與機房範圍定案 2026
 hdr(CO, 4, ["讀取項目（Wattonomics 快照名稱）", "版本", "sha256 前 8 碼", "用在哪裡", "FY2025", "FY2026", "FY2027", "FY2030", "單位", "標記"])
 for i, (nm, use) in enumerate((("WIF_Spend_fac_dist（配電）", "Wat 頁第 5 列 → PL 頁資料中心營收"), ("WIF_Spend_fac_ups（UPS）", "Wat 頁第 6 列 → PL 頁資料中心營收"),
                                ("配電＋UPS（本模型採用）", "Wat 頁第 7 列；ABB 份額分母"), ("WIF_MktGW_Add（全市場新增 IT GW）", "對照（Wat 頁第 10 列）"))):
-    r_ = 5 + i; CO.cell(r_, 1, nm); CO.cell(r_, 2, "Wattonomics v0.3.9"); CO.cell(r_, 3, WSHA); CO.cell(r_, 4, use)
+    r_ = 5 + i; CO.cell(r_, 1, nm); CO.cell(r_, 2, "Wattonomics v0.4.0"); CO.cell(r_, 3, WSHA); CO.cell(r_, 4, use)
     wr = [5, 6, 7, 10][i]
     for j, y in enumerate((2025, 2026, 2027, 2030)):
         CO.cell(r_, 5 + j, f"=Wat!{YC[y]}{wr}").number_format = "#,##0.00"
@@ -726,7 +726,7 @@ hdr(SO, 3, ["來源", "內容", "等級", "日期", "網址或檔案"])
 for i, row_ in enumerate([
     ("ABB Q4 2025 financial information", "FY2025／FY2024 損益表（持續營運重編）、分部、現金流、資產負債表；Robotics 停業單位", "Verified（公司原文）", "2026-02", "library.e.abb.com/public/efa424a5e55545ef99275bfafc6ff638/ABB-Q4-2025-financial-information.pdf"),
     ("ABB Q3 2026 results（新聞稿與財務附件）", "Q3／9M 2026：分部、集團、資產負債表、淨負債、股數、買回、指引（Q4、FY2026）、三菱電機 JV、Rotork、資料中心", "Verified（公司原文）", "2026-10-20", "abb.com/global/en/news/139696/q3-2026-results；附件 mb.cision.com/Main/417/4411979/4326359.pdf（瑞典語譯本）"),
-    ("Wattonomics 快照 v0.3.9", "WIF_Spend_fac_dist、WIF_Spend_fac_ups、WIF_Facility_*、WIF_MktGW_Add", "Derived（本專案上游層）", "2026-11-16", WAT_F),
+    ("Wattonomics 快照 v0.4.0", "WIF_Spend_fac_dist、WIF_Spend_fac_ups、WIF_Facility_*、WIF_MktGW_Add", "Derived（本專案上游層）", "2026-12-16", WAT_F),
     ("markets/invest_map/data 收盤價 CSV", "ABBN.SW 65.34 CHF（2026-11-20 收盤；v0.1.0 為 2026-11-13 的 69.96）；CHF=X 0.83593（2026-11-13，預測匯率不換）；同業倍數依 11-20 ÷ 11-17 收盤換算", "Verified", "2026-11-20", "closes_20261109_20261120.csv、closes_extra_20261113.csv（工作單 px1120）"),
     ("Yahoo quoteSummary 快照", "共識 EPS／營收／目標價、β 1.05、同業前瞻 P/E；年度與季度基本面（交叉核對）", "Interested-party（資料商）", "2026-11-17", "docs/workorders/20261117_新增五家_Yahoo基本面快照.md"),
     ("FRED DGS10", "美國 10 年期公債殖利率 5.10%", "Verified", "2026-11-12", "fred.stlouisfed.org/series/DGS10"),

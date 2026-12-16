@@ -51,8 +51,8 @@ from openpyxl.utils import get_column_letter  # noqa: E402
 from trend_svg import CHART_COLS, COL_SEP, POINT_COLS, TABLE_COLS, TABLE_OPT, TROW_COLS, TROW_OPT, _rows, fmt  # noqa: E402
 from trend_xlsx import write_trend_xlsx  # noqa: E402
 
-TREND_DATE = "20261215"
-TREND_SEQ = "t3"
+TREND_DATE = "20261216"
+TREND_SEQ = "t1"
 SEED = os.path.join(HERE, "seed_actuals.csv")
 SEED_COLS = ["圖號", "成分", "期間", "x", "值", "單位", "性質", "標記", "檔案", "工作表", "儲存格", "列標籤", "欄標題", "原標記", "備註"]
 SEP = "；"  # 來源欄內多個儲存格的分隔
@@ -619,12 +619,12 @@ def build() -> tuple[dict, list[dict], list[dict], list[str]]:
         raise SystemExit("停止：Deploy!N25 已沒有「g_lt 收斂假設……不是證據」的註記，請更新 W5 圖說")
     it = {y: pt("W5", "IT 設備", y)["值"] for y in range(2024, 2033)}
     tot5 = {y: sum(pt("W5", s_, y)["值"] for s_ in ("IT 設備", "廠房", "自建發電")) for y in range(2024, 2033)}
-    if not (all(tot5[y] < tot5[y + 1] for y in range(2024, 2028)) and max(tot5[y] for y in (2028, 2029, 2030)) < 1.02 * min(tot5[y] for y in (2028, 2029, 2030))
-            and min(tot5[y] for y in (2028, 2029, 2030)) > tot5[2031] > tot5[2032]
+    # v0.4.0 起（2029、2030 年扣政治與融資折減）：2028 年最高，2029 年回落、2030 年回升但仍低於 2028 年，2031 年起再降
+    if not (all(tot5[y] < tot5[y + 1] for y in range(2024, 2028)) and tot5[2028] > tot5[2030] > tot5[2029] > tot5[2031] > tot5[2032]
             and all(it[y] > pt("W5", "廠房", y)["值"] > pt("W5", "自建發電", y)["值"] for y in range(2024, 2033))):
-        raise SystemExit("停止：W5 的走勢（升到 2028 年、2028–2030 相差 2% 以內、2031 年起下降；IT 設備最大）已變，請更新摘要")
+        raise SystemExit("停止：W5 的走勢（升到 2028 年最高、2029 年回落、2030 年回升但低於 2028 年、2031 年起下降；IT 設備最大）已變，請更新摘要")
     s_w5 = (f"每根柱是全市場一年蓋 AI 資料中心的金額，IT 設備最大，2026 年 {v('W5', 'IT 設備', 2026)} US$B。"
-            "合計 2028–2030 年大致持平；2031 年起下降是成長率收斂假設造成，不是證據。全是模型推算，2024–2025 也不是實績。")
+            "合計 2028 年最高；2029、2030 年較低，因扣了政治與融資折減（假設值）；2031 年起下降是成長率收斂假設，不是證據。全是模型推算。")
 
     charts = [
         {"圖號": "W1", "標題": "全市場上線了多少 AI 算力？", "原理類別": "P", "屬性": "最重要", "圖型": "line", "單位": "IT GW／年", "右軸單位": "IT GW",

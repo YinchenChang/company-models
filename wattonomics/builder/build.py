@@ -616,6 +616,19 @@ def main():
     for p_, d_ in HISTNAI.items():
         for y_, (v_, note_) in d_.items():
             scalar(dict(key=f"acthist_nai_{p_}_{y_}", label=f"{PN[p_]} {y_} 非 AI 資本支出實績（現金口徑）", unit="US$B", base=v_, tag="Verified", src="SRC_GL_352", note=note_))
+    # ---- S16（v0.4.0）：政治與融資折減（2029、2030 年新增 GW）。放在頁尾，既有列位不動 ----
+    r += 1
+    sec("S16. v0.4.0 政治與融資折減（2029、2030 年主路徑年新增 IT GW 的折減比例；Assumed，只給區間；Andy 2026-12-16 選「改基準點值」）")
+    hdr(IN, r, ["鍵", "項目", "口徑", "單位", "標記", "來源 ID", "說明", "低", "基準", "高"]); r += 1
+    for k_, lab_, lo_, b_, hi_, note_ in (
+            ("pol_h_2029", "四大雲端（Microsoft、Alphabet、Amazon、Meta）2029 年新增折減比例", -0.05, 0.10, 0.20,
+             "2029 年四大雲端年新增有站點證據的不到一成，其餘由資本支出路徑推得（個股模型資本支出，已知年之後以年增 10% 外推，cap_g_ext）；折減理由：2026-11 期中選舉後各州資料中心暫停與併網審查趨嚴、德州議會會期（2027-01-12 至 05-31）結果未定。負值＝比現行外推更高（高情境）"),
+            ("pol_h_2030", "四大雲端 2030 年新增折減比例", -0.10, 0.05, 0.15,
+             "同上；2030 年離政治事件較遠、且被延後的案子可能在 2030 年補上，故基準折減小於 2029 年"),
+            ("pol_c_2029", "靠融資的買方（Oracle、OpenAI、xAI、CoreWeave、Nebius、WhiteFiber、其他新雲、主權、Anthropic）2029 年新增折減比例", 0.0, 0.15, 0.40,
+             "折減理由：新雲融資成本上升（CoreWeave 債券殖利率約 18%）、Bloomberg Intelligence 下修新雲 2027–2030 年支出、Oracle 未履約訂單季減與自由現金流為負。只有方向有證據，幅度為 Assumed"),
+            ("pol_c_2030", "靠融資的買方 2030 年新增折減比例", 0.0, 0.15, 0.40, "同 2029 年")):
+        scalar(dict(key=k_, label=lab_, unit="%", lo=lo_, base=b_, hi=hi_, tag="Assumed", src="SRC_GL_353", note=note_))
     IN_LAST = r - 1
     for col, w in zip("ABCDEFGHIJKLMNOPQRS", (16, 50, 8, 7, 18, 12, 70) + (9,) * 11 + (5,)):
         IN.column_dimensions[col].width = w
@@ -1073,7 +1086,16 @@ def main():
     PLAT = {p_["key"]: p_["nnv_plat"] for p_ in P}
     CAPP = ["msft", "googl", "amzn", "meta", "orcl", "crwv", "nbis"]
     LAGY = "(lag_on/12)"   # 付款 → 上線延遲（年）
-    XR = {}; XRX = {}
+    XR = {}; XRX = {}; XRO = {}
+    # v0.4.0：政治與融資折減（In S16）。只作用於 2029、2030 年；折減列（pcut＝折減前年新增 × 比例）集中寫在本頁最下方，
+    # 既有列位不動；公式先以 @@PC_<玩家>@@ 代表該玩家折減列的列號，寫完頁尾後再代換
+    POL_H = ("msft", "googl", "amzn", "meta")
+    POL_C = ("orcl", "oai", "xai", "crwv", "nbis", "wyfi", "neo", "sov", "ant")
+    POL_Y = (2029, 2030)
+    PCBASE = {}   # 玩家 → {年: 折減前年新增的公式片段}
+    def polname(p, y):
+        if y not in POL_Y: return None
+        return f"pol_h_{y}" if p in POL_H else (f"pol_c_{y}" if p in POL_C else None)
 
     def capex_chain(rows, y, col, c, airef, PIT, PFA):
         """當年 GW 資金（廠房提前）：t−1、t−2 缺值時代入（v0.1.8 GL01-23 改：缺 t−2 用 t−1，兩者皆缺用當年；R4 r1）"""
@@ -1182,7 +1204,8 @@ def main():
             if p == "crwv" and y == 2026:   # v0.3.2 r1 第 5 項：2026Q3 在役 >1.7 GW（Verified）→ 2026 年底至少 1.7 GW
                 CX.cell(rows["main"], col, f'=MAX({c}{rows["on"]},w1_crwv_q3/1000-{pc}{rows["ye"]})').number_format = "0.000"
             else:
-                CX.cell(rows["main"], col, f'=IF({y}>=2026,{c}{rows["on"]},{c}{rows["site"]})').number_format = "0.000"
+                CX.cell(rows["main"], col, f'=IF({y}>=2026,{c}{rows["on"]},{c}{rows["site"]})-{c}@@PC_{p}@@').number_format = "0.000"
+            PCBASE.setdefault(p, {})[y] = f"{c}{rows['on']}"
             if pc is None:
                 CX.cell(rows["ye"], col, f"=N(Players!{c}{PR[p]['tk']})").number_format = "0.000"
             else:
@@ -1209,7 +1232,9 @@ def main():
         capex_chain(rows, y, col, c, rows["ai"], f"{c}{rows['pit']}", f"{c}{rows['pfac']}")
         CX.cell(rows["site"], col, f"=Players!{c}{PR[p]['add']}").font = GREEN
         online_rows(rows, y, col, c, shift_cond=(f'{YC[y - 1]}{rows["ai"]}<>""' if pc else None))
-        CX.cell(rows["main"], col, f'=IF(AND({y}>=2026,{c}{rows["ai"]}<>""),{c}{rows["on"]},{c}{rows["site"]})').number_format = "0.000"
+        _xb = f'IF(AND({y}>=2026,{c}{rows["ai"]}<>""),{c}{rows["on"]},{c}{rows["site"]})'
+        CX.cell(rows["main"], col, f'={_xb}-{c}@@PC_{p}@@').number_format = "0.000"
+        PCBASE.setdefault(p, {})[y] = _xb
         PTK = f"Players!{c}{PR[p]['tk']}"
         CX.cell(rows["ye"], col, (f'=IF({y}>=2026,{pc}{rows["ye"]}+{c}{rows["main"]},IF({PTK}="","",{PTK}))' if pc else f'=IF({PTK}="","",{PTK})')).number_format = "0.000"
     XRX[p] = rows; r += 1
@@ -1224,7 +1249,8 @@ def main():
         for i, y in enumerate(YEARS):
             c = YC[y]; col = i + 4; pc = YC.get(y - 1)
             CX.cell(rows["site"], col, f"=Players!{c}{PR[p]['add']}").font = GREEN
-            CX.cell(rows["main"], col, (f"=@@X6B_{p}_{y}@@" if y >= 2026 else f"={c}{rows['site']}")).number_format = "0.000"
+            CX.cell(rows["main"], col, (f"=@@X6B_{p}_{y}@@-{c}@@PC_{p}@@" if y >= 2026 else f"={c}{rows['site']}")).number_format = "0.000"
+            PCBASE.setdefault(p, {})[y] = f"@@X6B_{p}_{y}@@"
             PTK = f"Players!{c}{PR[p]['tk']}"
             CX.cell(rows["ye"], col, (f'=IF({y}>=2026,{pc}{rows["ye"]}+{c}{rows["main"]},IF({PTK}="","",{PTK}))' if pc else f'=IF({PTK}="","",{PTK})')).number_format = "0.000"
         XRX[p] = rows; r += 1
@@ -1240,7 +1266,9 @@ def main():
     for i, y in enumerate(YEARS):
         c = YC[y]; col = i + 4; pc = YC.get(y - 1)
         adj_ = "+".join(f"(N({c}{R_['ye']})-N(Players!{c}{PR[q]['tk']}))" for q, R_ in list(XR.items()) + [("xai", XRX["xai"]), ("neo", XRX["neo"]), ("sov", XRX["sov"])])
-        CX.cell(rows["mx"], col, f"=Players!{c}{TOT['ye']}-N(Players!{c}{PR['oth']['tk']})+{adj_}").number_format = "0.000"
+        # v0.4.0：「其他」（企業、學研）不折減——市場（不含其他）年底加回已含在 adj_ 內的累計折減
+        back_ = "+".join(f"SUM($D@@PC_{q}@@:{c}@@PC_{q}@@)" for q in list(XR) + ["xai", "neo", "sov"])
+        CX.cell(rows["mx"], col, f"=Players!{c}{TOT['ye']}-N(Players!{c}{PR['oth']['tk']})+{adj_}+{back_}").number_format = "0.000"
         CX.cell(rows["g"], col, (f"=IF(N({pc}{rows['mx']})=0,0,{c}{rows['mx']}/{pc}{rows['mx']}-1)" if pc else "=0")).number_format = "0.0%"
         CX.cell(rows["site"], col, f"=Players!{c}{PR[p]['add']}").font = GREEN
         PTK = f"Players!{c}{PR[p]['tk']}"
@@ -1250,6 +1278,7 @@ def main():
     CX.cell(r, 1, "七家合計（主路徑調整含 xAI、其他）").font = BOLD; r += 1
     XT = {}
     ADJP = list(XR.values()) + list(XRX.values())
+    POL_SITE = ("oai", "wyfi", "ant")
     for k, lab in (("gw", "甲2 年新增 IT GW（付款年；缺值以 甲 代入）"), ("on", "甲2 年新增 IT GW（上線年）"), ("site", "甲 年新增 IT GW"),
                    ("adj", "主路徑調整（2026–2029：七家甲2 上線年、xAI 模型推得、其他隨市場 − 甲）"),
                    ("s_ailo", "敏感度：甲2 年新增（付款年；AI 占比 低）"), ("s_aihi", "敏感度：甲2 年新增（付款年；AI 占比 高）"),
@@ -1258,19 +1287,61 @@ def main():
         for y in YEARS:
             c = YC[y]
             if k == "adj":
-                f = f"=IF(AND({y}>=2026,{y}<=2029)," + "+".join(f"({c}{R_['main']}-{c}{R_['site']})" for R_ in ADJP) + ",0)"
+                # v0.4.0：只有站點證據的靠融資買方（OpenAI、WhiteFiber、Anthropic；頁尾）main − site＝−折減
+                f = f"=IF(AND({y}>=2026,{y}<=2029)," + "+".join(f"({c}{R_['main']}-{c}{R_['site']})" for R_ in ADJP) + "".join(f"-{c}@@PC_{q}@@" for q in POL_SITE) + ",0)"
             elif k in ("site", "on"):
                 f = "=" + "+".join(f"{c}{XR[p][k]}" for p in CAPP)
             else:   # 甲2 缺值（資本支出最早已知年之前）以 甲 代入
                 f = "=" + "+".join(f'IF({c}{XR[p][k]}="",{c}{XR[p]["site"]},{c}{XR[p][k]})' for p in CAPP)
             CX.cell(r, YEARS.index(y) + 4, f).number_format = "0.000"
         XT[k] = r; r += 1
+    # ---- v0.4.0：政治與融資折減（頁尾；既有列位不動）----
+    r += 1
+    CX.cell(r, 1, "v0.4.0 政治與融資折減（In S16；Assumed）：只作用 2029、2030 年；折減＝折減前年新增 × 比例；主路徑年新增＝折減前 − 折減").font = BOLD
+    CX.cell(r, 14, "四大雲端用 pol_h_<年>、靠融資買方用 pol_c_<年>；中國與「其他」不折減；SiteOnly（Players）不折減。Andy 2026-12-16 選「改基準點值」（Decisions GL01-127）")
+    r += 1
+    for p in POL_SITE:   # 只有站點證據的靠融資買方：主路徑＝Players 站點 − 折減
+        rows = {}
+        for k, lab, unit in (("site", "甲 年新增 IT GW（Players；站點證據）", "GW"), ("main", "主路徑 年新增 IT GW（站點 − 折減）", "GW"), ("ye", "主路徑 年底 IT GW（Players 年底 − 累計折減）", "GW")):
+            rows[k] = r; CX.cell(r, 1, f"{PN[p]}：{lab}"); CX.cell(r, 2, f"{p}_{k}"); CX.cell(r, 3, unit); r += 1
+        for i, y in enumerate(YEARS):
+            c = YC[y]; col = i + 4
+            CX.cell(rows["site"], col, f"=Players!{c}{PR[p]['add']}").font = GREEN
+            CX.cell(rows["main"], col, f"={c}{rows['site']}-{c}@@PC_{p}@@").number_format = "0.000"
+            PTK = f"Players!{c}{PR[p]['tk']}"
+            CX.cell(rows["ye"], col, f'=IF({PTK}="","",{PTK}-SUM($D@@PC_{p}@@:{c}@@PC_{p}@@))').number_format = "0.000"
+            PCBASE.setdefault(p, {})[y] = f"{c}{rows['site']}"
+        XRO[p] = rows
+    PCROW = {}
+    for p in list(XR) + ["xai", "neo", "sov"] + list(POL_SITE):
+        CX.cell(r, 1, f"{PN[p]}：政治與融資折減（折減前年新增 × 比例）"); CX.cell(r, 2, f"{p}_pcut"); CX.cell(r, 3, "GW")
+        for i, y in enumerate(YEARS):
+            n_ = polname(p, y)
+            CX.cell(r, i + 4, f"=({PCBASE[p][y]})*{n_}" if n_ else "=0").number_format = "0.000"
+        PCROW[p] = r; r += 1
+    CX.cell(r, 1, "政治與融資折減合計（四大雲端＋靠融資買方；IT GW）").font = BOLD; CX.cell(r, 2, "pcut_total"); CX.cell(r, 3, "GW")
+    CX.cell(r, 14, "Deploy 用：2029 年已含在主路徑調整內；2030 年由 Deploy 自「未折減鏈」扣除；2031–32＝0（不折減）")
+    for i, y in enumerate(YEARS):
+        CX.cell(r, i + 4, "=" + "+".join(f"{YC[y]}{PCROW[p]}" for p in PCROW)).number_format = "0.000"
+    PCUT_TOT = r; r += 1
+    PCUT_SX = {}
+    for sx_, lab_ in (("_lo", "折減比例取低值（In S16 低欄；年新增區間的高端）"), ("_hi", "折減比例取高值（In S16 高欄；年新增區間的低端）")):
+        CX.cell(r, 1, f"　敏感度：政治與融資折減合計，{lab_}"); CX.cell(r, 2, "pcut_total" + sx_); CX.cell(r, 3, "GW")
+        for i, y in enumerate(YEARS):
+            terms_ = [f"({PCBASE[p][y]})*{polname(p, y)}{sx_}" for p in PCROW if polname(p, y)]
+            CX.cell(r, i + 4, ("=" + "+".join(terms_)) if terms_ else "=0").number_format = "0.000"
+        PCUT_SX[sx_] = r; r += 1
+    import re as _re0
+    for _row in CX.iter_rows():
+        for _c in _row:
+            if isinstance(_c.value, str) and "@@PC_" in _c.value:
+                _c.value = _re0.sub(r"@@PC_([a-z]+)@@", lambda m: str(PCROW[m.group(1)]), _c.value)
     CX_LAST = r
     CX.column_dimensions["A"].width = 44; CX.column_dimensions["N"].width = 50
 
     # ================= Deploy：需求情景 × 延遲情景（主路徑＋SiteOnly） =================
     DP["A1"] = ("Deploy — 市場總 GW（年底、年平均、年新增）基準（公告時程＋已確認延遲）。主路徑：2024–2025＝Pipeline（甲：園區＋實測）；2026–2029 七家用 甲2 上線年、xAI 用模型資本支出、"
-                "其他隨市場（CapexGW 主路徑調整，差額視為年內均勻上線）；2028–29 年新增不乘 Siliconomics 顆數係數（v0.2.2 X2；原乘 A＝1）；2030–32 年新增＝前年年底 × g，g＝年底 GW 年增率由 2029 值線性收斂到 g_lt（GL01-07）。"
+                "其他隨市場（CapexGW 主路徑調整，差額視為年內均勻上線）；2028–29 年新增不乘 Siliconomics 顆數係數（v0.2.2 X2；原乘 A＝1）；2030–32 年新增＝前年年底 × g，g＝年底 GW 年增率由 2029 值線性收斂到 g_lt（GL01-07）。v0.4.0 起主路徑 2029、2030 年另扣「政治與融資折減」（In S16，Assumed；本頁最下方三列）：g 與「前年年底 × g」走未折減鏈，2031–32 年新增不變（GL01-127）。"
                 "SiteOnly＝只有 甲（站點證據）。")
     DP["A2"] = ("下游取用 2027 年後數值前看覆蓋率（WIF_Coverage_<yyyy>：有證據支撐的新增 GW ÷ 主路徑新增 GW；< 0.5 時 Checks WARN）。"
                 "v0.2（工作單 20261104 V5）：三層只給基準（Andy 2026-11-02 15:58），需求 B、C 與延遲 D1、D2 的列已刪除；B 欄『基準』＝公告時程＋已確認延遲")
@@ -1336,7 +1407,11 @@ def main():
     for sfx, vlab, use_adj in VAR:
         DP.cell(r, 1, f"■ {vlab}（基準）").font = Font(bold=True, size=12); r += 1
         ra_, rg_, rd_ = r, r + 1, r + 2
-        def yeprev(y):
+        # v0.4.0：主路徑另留「未折減鏈」（頁尾三列：折減、未折減年新增、未折減差額；先以 @@D_*@@ 代表列號，寫完頁尾後代換）。
+        # g 與 2030–32 的「前年年底 × g」都走未折減鏈，折減只在 2029、2030 年各扣一次，不經 g 連帶壓低 2031–32。SiteOnly 無折減
+        def yeprev(y, use_adj=use_adj):
+            if use_adj:
+                return f"(Pipeline!{YC[y - 1]}{PA['yeD0']}+SUM($E$@@D_dl0@@:{YC[y - 1]}@@D_dl0@@))"
             return f"(Pipeline!{YC[y - 1]}{PA['yeD0']}+SUM($E${rd_}:{YC[y - 1]}{rd_}))"
         def fadd(y, s=s, use_adj=use_adj):
             c = YC[y]
@@ -1345,11 +1420,12 @@ def main():
             if y <= 2027: return f"={base_}"
             if y <= 2029: return f"={base_}"   # v0.2.2 X2：不再乘 Siliconomics 顆數係數（地位鏈：Wattonomics 在上游；原 SIF_UnitsCoef_A＝1，數值不變）
             if not use_adj and SO_SITE: return f"={base_}"   # v0.2 V6（K4 乙）：SiteOnly 2030–32 直接加總站點證據
+            if use_adj: return f"={c}@@D_add0@@-{c}@@D_pcut@@"   # v0.4.0：未折減鏈（前年年底 × g）− 政治與融資折減
             return f"={yeprev(y)}*{c}{rg_}"
         drow(f"add{s}{sfx}", "年新增（基準，計算用）", s, D, fadd)
-        def fg(y):
+        def fg(y, use_adj=use_adj):
             if y < 2029: return '=""'
-            if y == 2029: return f"=IFERROR({YC[2029]}{ra_}/{yeprev(2029)},g_lt)"
+            if y == 2029: return f"=IFERROR({YC[2029]}{'@@D_add0@@' if use_adj else ra_}/{yeprev(2029)},g_lt)"
             return f"=${YC[2029]}${rg_}+(g_lt-${YC[2029]}${rg_})*({y}-2029)/3"
         drow(f"g{s}{sfx}", "年底 GW 年增率 g（2029＝年新增 ÷ 2028 年底；2030–32 線性收斂到 g_lt）" + ("" if use_adj or not SO_SITE else "〔SiteOnly 2030–32 不用，K4 乙〕"), s, "", fg, "0.0%")
         drow(f"dl{s}{sfx}", "差額（相對 Pipeline 基準年新增；均勻上線）", s, "", lambda y, sfx=sfx: "=0" if y == 2023 else f"={YC[y]}{DR['add' + s + sfx]}-{YC[y]}${DR['pipeadd']}")
@@ -1374,6 +1450,26 @@ def main():
         DP.cell(r, YEARS.index(y) + 4, f'=IF({y}<=2025,1,IF({c}{DR["naAD0"]}<=0,1,MIN(1,MAX(0,{c}{DR["naAD0_SO"]}+Pipeline!{c}{AGG["pwr"]})/{c}{DR["naAD0"]})))').number_format = "0.00"
     DR["covp"] = r; r += 2
     DP.cell(r, 1, "對外發布：只有基準（公告時程＋已確認延遲）；Interface 名稱 WIF_MktGW_<YE|Avg|Add>_<yyyy>（v0.2 新別名）與舊名 *_A_D0_*（A_D0 為舊名，v0.3 刪）同值").font = BOLD
+    # ---- v0.4.0：政治與融資折減與未折減鏈（頁尾；既有列位不動）----
+    r += 2
+    DP.cell(r, 1, "v0.4.0 政治與融資折減（In S16；Assumed）與未折減鏈（計算用）").font = BOLD; r += 1
+    _ra, _rg = DR["addA"], DR["gA"]
+    drow("pcut", "政治與融資折減（CapexGW 合計；2029、2030 年；2029 年已含在主路徑調整內）", "A", "", lambda y: f"=CapexGW!{YC[y]}{PCUT_TOT}",
+         note="各玩家折減前年新增 × In S16 比例；主路徑 2029 年新增＝未折減 − 本列；2030 年＝未折減鏈（前年年底 × g）− 本列；2031–32 不折減")
+    drow("add0A", "未折減年新增（2029 以前＝年新增＋折減；2030–32＝未折減前年年底 × g）", "A", "",
+         lambda y: "=0" if y == 2023 else (f"={YC[y]}{_ra}+{YC[y]}{DR['pcut']}" if y <= 2029 else
+                                             f"=(Pipeline!{YC[y - 1]}{PA['yeD0']}+SUM($E$@@D_dl0@@:{YC[y - 1]}@@D_dl0@@))*{YC[y]}{_rg}"))
+    drow("dl0A", "未折減差額（相對 Pipeline 基準年新增）", "A", "", lambda y: "=0" if y == 2023 else f"={YC[y]}{DR['add0A']}-{YC[y]}${DR['pipeadd']}")
+    drow("addpollo", "年新增 IT GW 區間低端（折減比例取高值；只 2029、2030 年不同於基準）", "A", "",
+         lambda y: f"={YC[y]}{DR['naAD0']}+{YC[y]}{DR['pcut']}-CapexGW!{YC[y]}{PCUT_SX['_hi']}", fill=KEY, note="＝基準年新增＋基準折減 − 高折減；折減比例為 Assumed，區間只反映折減比例的低／高，不含其他不確定性")
+    drow("addpolhi", "年新增 IT GW 區間高端（折減比例取低值；負值＝比現行外推更高）", "A", "",
+         lambda y: f"={YC[y]}{DR['naAD0']}+{YC[y]}{DR['pcut']}-CapexGW!{YC[y]}{PCUT_SX['_lo']}", fill=KEY)
+    _dtok = {"pcut": DR["pcut"], "add0": DR["add0A"], "dl0": DR["dl0A"]}
+    import re as _re1
+    for _row in DP.iter_rows():
+        for _c in _row:
+            if isinstance(_c.value, str) and "@@D_" in _c.value:
+                _c.value = _re1.sub(r"@@D_([a-z0-9]+)@@", lambda m: str(_dtok[m.group(1)]), _c.value)
     DP_LAST = r + 1
     DP.column_dimensions["A"].width = 46
     for col in "BC": DP.column_dimensions[col].width = 6
@@ -1634,7 +1730,7 @@ def main():
                     on_ = lambda y, q=q: f"CapexGW!{YC[y]}{XRX[q]['main']}"
                     sh_ = lambda y, q=q: f"=CapexGW!{YC[y]}{XRX[q]['x']}"; how = "付款年 GW（SpaceX 模型資本支出推得，缺值以 甲 代入）"
                 else:
-                    on_ = (lambda y, q=q: f"CapexGW!{YC[y]}{XRX[q]['main']}") if q in XRX else (lambda y, q=q: f"Players!{YC[y]}{PR[q]['add']}")
+                    on_ = (lambda y, q=q: f"CapexGW!{YC[y]}{(XRX.get(q) or XRO[q])['main']}") if (q in XRX or q in XRO) else (lambda y, q=q: f"Players!{YC[y]}{PR[q]['add']}")
                     sh_ = lambda y, on_=on_: "=" + MIRR(on_(y), on_(y + 1)); how = "上線年鏡像式反推"
                 ONL[q] = on_
                 nrow(px + "sh_" + q, f"　{PN[q]}：出貨年 GW（{how}）", "GW", {y: sh_(y) for y in ys}, fmt="0.000")
@@ -1954,11 +2050,11 @@ def main():
 
     nrow("w1n_ye", "線 1 新雲（其他新雲；不含 CoreWeave、Nebius）：年底上線 IT GW", "GW", {y: f"=N(CapexGW!{YC[y]}{XRX['neo']['ye']})" for y in YEARS}, "2024、2025 為既有存量輸入（500 MW 2025，Assumed）；2026 起＝前年＋T2 納入列＋X6 補差額", "0.000")
     nrow("w1n_add", "　年新增 IT GW（基準）", "GW", {y: f"=CapexGW!{YC[y]}{XRX['neo']['main']}" for y in YEARS if y >= 2026}, "", "0.000")
-    nrow("w1n_asm", "　　其中 Assumed（X6：MAX 補差額；不計證據）", "GW", {y: f"={YC[y]}{NVR['x6n_asm']}" for y in EY}, "", "0.000")
+    nrow("w1n_asm", "　　其中 Assumed（X6：MAX 補差額；不計證據；v0.4.0 起先扣政治與融資折減）", "GW", {y: f"=MAX(0,{YC[y]}{NVR['x6n_asm']}-CapexGW!{YC[y]}{PCROW['neo']})" for y in EY}, "", "0.000")
     nrow("w1n_ev", "　　其中 有證據撐住（實績、已簽約、已確認站點）", "GW", {y: f"={YC[y]}{NVR['x6n_e']}" for y in EY}, "cp_w1_lmar26（63 MW；已扣 2025 年底已運轉 39 MW）、cp_w1_abern、cp_neo_twf1／twf2、cp_neo_lmar（CB-5）、cp_w1_lmar_cb4、cp_neo_barber（168）、cpx_neo_hut8（Anthropic；等級 2、3）", "0.000")
     nrow("w1s_ye", "線 2 主權（中國以外）：年底上線 IT GW", "GW", {y: f"=N(CapexGW!{YC[y]}{XRX['sov']['ye']})" for y in YEARS}, "無已簽約站點證據（HUMAIN＝目標／framework、Reliance＝指引、KDDI＝標題、Stargate UAE＝OpenAI 七家、Mistral 96 MW＝公司公告）→ E＝0，基準＝Assumed 年增（g4_b3）", "0.000")
     nrow("w1s_add", "　年新增 IT GW（基準）", "GW", {y: f"=CapexGW!{YC[y]}{XRX['sov']['main']}" for y in YEARS if y >= 2026}, "", "0.000")
-    nrow("w1s_asm", "　　其中 Assumed（X6）", "GW", {y: f"={YC[y]}{NVR['x6s_asm']}" for y in EY}, "", "0.000")
+    nrow("w1s_asm", "　　其中 Assumed（X6；v0.4.0 起先扣政治與融資折減）", "GW", {y: f"=MAX(0,{YC[y]}{NVR['x6s_asm']}-CapexGW!{YC[y]}{PCROW['sov']})" for y in EY}, "", "0.000")
     nrow("w1s_ev", "　　其中 有證據撐住", "GW", {y: f"={YC[y]}{NVR['x6s_e']}" for y in EY}, "", "0.000")
     nrow("w1_tot", "線 1＋線 2 年新增 IT GW（基準）", "GW", {y: f"={YC[y]}{NVR['w1n_add']}+{YC[y]}{NVR['w1s_add']}" for y in W1Y}, "", "0.000")
     kl = lambda keys, y, onlyinc=False: "+".join(f'SUMIFS(Pipeline!$L${CR0}:$L${CR1},Pipeline!$A${CR0}:$A${CR1},"{k_}",Pipeline!$N${CR0}:$N${CR1},{y}' + (f',Pipeline!$O${CR0}:$O${CR1},1' if onlyinc else '') + ')' for k_ in keys)
@@ -1971,7 +2067,7 @@ def main():
     nrow("w1_alt", "對照：若基準＝MAX（E ＋ T2 的 50% 未揭露客戶列, A）的年新增差（新雲；不入基準）", "GW", {y: f"=IF({YC[y]}{NVR['x6_on']}=0,0,MAX({YC[y]}{NVR['x6n_e']}+{YC[y]}{NVR['x6n_u']},{YC[y]}{NVR['x6n_a']}/{YC[y]}{NVR['x6_on']})-{YC[y]}{NVR['x6n_base']})" for y in W1Y},
          "r1 之前（v0.3.2 首版）基準＝T2 納入列（含 50% 未揭露客戶）；r1 改 MAX（E, A），本列顯示兩讀法差", "0.000")
     nrow("w1_lo", "七家以外年新增：低＝只有證據（E）", "GW", {y: f"={YC[y]}{NVR['x6n_e']}+{YC[y]}{NVR['x6s_e']}" for y in W1Y}, "", "0.000")
-    nrow("w1_hi", "七家以外年新增：高＝原區間高（MAX（E, A 高））", "GW", {y: f"={YC[y]}{NVR['w1_tot']}+{YC[y]}{NVR['x6n_hix']}+{YC[y]}{NVR['x6s_hix']}" for y in W1Y}, "Sens(a)(b) 是另一讀法（證據層級放寬），不加總；見上列", "0.000")
+    nrow("w1_hi", "七家以外年新增：高＝原區間高（MAX（E, A 高））；v0.4.0 起 2029 年已扣政治與融資折減", "GW", {y: f"={YC[y]}{NVR['w1_tot']}+{YC[y]}{NVR['x6n_hix']}+{YC[y]}{NVR['x6s_hix']}" for y in W1Y}, "Sens(a)(b) 是另一讀法（證據層級放寬），不加總；見上列", "0.000")
     nrow("w1_oem", "線 3 OEM 交叉檢核：AI 伺服器營收（Dell FY27 指引＋Supermicro FY27 中點＋HPE 年化；US$B；不入基準）", "US$B", {2026: "=oem_dell+oem_smci+oem_hpe"},
          "Supermicro 含非 AI、營收含銷給七家與新雲者；Dell／Supermicro／HPE 財年錯開（約 CY2026 至 2027H1）；只作上限交叉檢核（X1(3)）", "0.0")
     nrow("w1_oemgw", "　隱含 GW 上限＝營收 ÷ 每 IT GW IT capex（NVIDIA 世代加權；2026 值）", "GW", {2026: f"={YC[2026]}{NVR['w1_oem']}/CapexGW!{YC[2026]}{XIT}"},
@@ -2816,12 +2912,17 @@ def main():
         irow(f"WIF_MktGW_YE_{s}_{D}{nsfx}", f"年底上線（{vlab}；{BASE_LAB}；舊名）", "Deploy", DR[f"ye{s}{D}{sfx}"])
         irow(f"WIF_MktGW_Avg_{s}_{D}{nsfx}", f"年平均（{vlab}；{BASE_LAB}；舊名）", "Deploy", DR[f"avg{s}{D}{sfx}"])
         irow(f"WIF_MktGW_Add_{s}_{D}{nsfx}", f"年新增（毛額，未扣汰換；{vlab}；{BASE_LAB}；舊名）", "Deploy", DR[f"na{s}{D}{sfx}"])
+        if not sfx:   # v0.4.0：政治與融資折減的區間（只隨 In S16 低／高欄；Assumed）
+            irow("WIF_MktGW_AddPolLo", "年新增區間低端（主路徑；折減比例取高值；v0.4.0）", "Deploy", DR["addpollo"])
+            irow("WIF_MktGW_AddPolHi", "年新增區間高端（主路徑；折減比例取低值；v0.4.0）", "Deploy", DR["addpolhi"])
     IF.cell(r, 1, "C. 玩家年底上線 IT GW（主路徑：七家 2026 起＝甲2 上線年累加、xAI 2026 起＝模型資本支出推得、其他 2026 起隨市場；營運者口徑；空白＝未知）").font = BOLD; r += 1
     for p in PK:
         if p in XR:
             irow(f"WIF_PlayerGW_YE_{p}", PN[p] + "（主路徑）", "CapexGW", XR[p]["ye"])
         elif p in XRX:
             irow(f"WIF_PlayerGW_YE_{p}", PN[p] + "（主路徑；v0.1.8）", "CapexGW", XRX[p]["ye"])
+        elif p in XRO:
+            irow(f"WIF_PlayerGW_YE_{p}", PN[p] + "（主路徑；v0.4.0 起扣政治與融資折減）", "CapexGW", XRO[p]["ye"])
         else:
             irow(f"WIF_PlayerGW_YE_{p}", PN[p], "Players", PR[p]["tk"])
     IF.cell(r, 1, "C_SiteOnly. 玩家年底上線 IT GW（只有 甲）").font = BOLD; r += 1
@@ -3464,6 +3565,13 @@ def main():
     decisions += [
         {"id": "GL01-124", "cat": "工程", "item": "上游換讀：Siliconomics v0.22（原釘 v0.19）", "decision": "SIL_In 改讀 siliconomics/data/CURRENT_SNAPSHOT（v0.22；不再以 --sil-snapshot 固定 v0.19）。Siliconomics v0.21 把 2027 年 NVIDIA 顆數改為自建估計、每 GW NVIDIA 內容（SIF_NVContentGW_*）改 NVIDIA 認列營收口徑；v0.22 只是讀回本版換算值後 2028、2029 年基準依連續法變動，本庫讀的名稱對 v0.21 與 v0.22 算出的 WIF_ 逐值相同。本版沒有改任何 In 頁輸入與公式；既有 WIF_ 名稱 510 個改值、0 個新增或刪除：年新增 IT GW 2027 25.50→25.68、2028 29.31→29.47（世代組合與每 GW 成本比例隨 Siliconomics 顆數組合變動，其餘年份不變）；證據比例 2027 0.472→0.469、2028 0.518→0.515（2028 低值 0.4542→0.4522）；NVIDIA 資料中心營收對帳點（隱含 ÷ 實績或指引）2025 0.826→1.017、2026 0.939→0.998、2027 0.645→0.834，Checks N-K0 由 WARN 轉 OK（原因是每 GW 內容口徑校準，不是本庫 GW 被驗證）；Gap 逐年缺口變動 0.01% 以內。原定佔用 v0.3.8 的 C4b（xAI 前一年存量，草稿 PR #658）改排 v0.3.9", "date": "2026-11-19", "quote": QB38, "status": "執行"},
     ]
+    # ---- v0.4.0（2029、2030 年新增 GW 下修；Andy 2026-12-16 選「改基準點值」）----
+    decisions += [
+        {"id": "GL01-127", "cat": "判斷", "item": "2029、2030 年主路徑年新增 IT GW 扣「政治與融資折減」（2028 年不動、2031–32 年不動）",
+         "decision": "In S16 新增四個折減比例（Assumed；低／基準／高）：四大雲端 2029＝10%（−5%～20%）、2030＝5%（−10%～15%）；靠融資的買方（Oracle、OpenAI、xAI、CoreWeave、Nebius、WhiteFiber、其他新雲、主權、Anthropic）2029＝15%（0～40%）、2030＝15%（0～40%）。CapexGW 逐家：主路徑年新增＝折減前 − 折減前 × 比例（只作用 2029、2030 年）；中國與「其他」（企業、學研）不折減。Deploy：2029 年經主路徑調整進市場；2030 年＝未折減鏈（前年年底 × g）− 折減合計；g 與 2031–32 年走未折減鏈，數值不變。SiteOnly（只有站點證據）不折減。Gap 頁付款年資本支出金額仍讀個股模型，不隨 GW 折減（已知限制：2029–30 年資金需要未同步下修；只有融資租賃本金加回隨上線 GW 小幅下降，缺口相關名稱變動在 0.1 US$B 以內）。證據比例與覆蓋率 2029、2030 年上升只因分母變小，不是有新證據。區間輸出：Deploy 頁尾與 WIF_MktGW_AddPolLo／AddPolHi（折減取高／取低時的年新增）。",
+         "date": "2026-12-16", "quote": "Andy 2026-12-16 決定卡選「改基準點值」：「2028 年維持 29.5，2029 年改約 26.5、2030 年改約 28 GW，並標明區間；下游個股 2029 年營收會跟著降。」",
+         "status": "折減幅度為 Assumed，區間寬；2029、2030 年站點證據比例只有約兩成，其餘靠資本支出年增 10% 外推。待追蹤：德州議會會期（至 2027-05-31）、ERCOT 併網新時程、每季動工、大廠 2027-01 資本支出指引、新雲債券殖利率；任一明顯轉向即重估。對帳單與報告見 SRC_GL_353"},
+    ]
     # ---- v0.3.9（C4b：xAI 前一年存量；原草稿 #658 以 v0.3.8 為底重做；草稿 PR、待 Andy 確認）----
     QB39 = "工作單 20261118 三層對帳 watt PR 乙 C4b（原草稿 PR #658，版號原為 v0.3.8）；Andy 2026-11-19 18:11「把这些依序做完」（#658 以新版為底重做成 v0.3.9；Gap 頁修法 Andy 19:16 選定改讀實績、19:29 決定合併）"
     decisions += [
@@ -3580,6 +3688,8 @@ def main():
              "v0.3.2 W-1 證據（v0.3.5 由 SRC_GL_346 改號：原與 v0.3.3 SpaceX 424B4 撞號）"),
             ("SRC_GL_350", "Nscale 對 Microsoft：Nscale 新聞稿 2025-10-15（約 20 萬顆 GB300；Texas 約 104,000 顆、約 240 MW 園區、自 2026Q3 分期；Sines〔Start Campus〕約 12,600 顆、自 2026Q1；Loughton 自 2027Q1）；Nscale 新聞稿 2026-04-14（Narvik 230 MW 園區、2027 交付；W1#38）；AI Weekly 2026-11-05（Microsoft 退出 Loughton、放棄一項可使 Texas 容量合約加倍以上的選擇權）",
              "v0.3.5 ④：Nscale→Microsoft 記在出租方。Sines 合約（2026Q1 起、約 12,600 顆）與模型所取 Epoch 2027-09 增量 200 MW（Analogy，J#28）是不同來源，分開記"),
+            ("SRC_GL_353", "wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html（研究報告；外部來源 S1–S31 列於報告末）；對帳單另存專案 Drive（不公開）",
+             "v0.4.0：2029、2030 年政治與融資折減比例的出處。方向有證據（2026-11 期中選舉後各州暫停與併網審查、ERCOT 2026-12-10 稽核、Cleanview 每季動工、Bloomberg Intelligence 下修新雲支出、CoreWeave 債券殖利率）；幅度無實證基礎（Assumed），只給區間"),
             ("SRC_GL_352", "mag/extract/docs/2026Q3/spacex_424B4.pdf（text/spacex_424B4.txt）：MD&A 分部資本支出表 AI 2023／2024／2025＝463／5,633／12,727 US$M；合計 4,415／11,163／20,737＝現金流量表 PP&E 購置（S-1/A No.2 F-9，sec.gov/Archives/edgar/data/1181412/000162828026040364；經 WebFetch 摘要讀取，未逐字核對）",
              "v0.3.9 H1：xAI 歷史年 AI 資本支出實績（現金口徑；Verified：法定文件）。年底已入帳未付款 PP&E（全公司）505／2,481／7,088，不在本口徑內"),
             ("SRC_GL_351", f"{BS_DESC}；years.<年>.label／status、years.<年>.siliconomics.evidence_share",
@@ -3647,6 +3757,7 @@ def main():
         ("v0.3.7（2026-11-18）：由 #650 拆出的 PR 甲（草稿、待 Andy 確認；Wattonomics 單層，Siliconomics 快照仍釘 v0.19）——只含 C4a：2028–29 證據比例區間改走分母 ④ 軸 [Assumed]（Compare H2 evden_lo、evden_hi）；部署與市場 GW、Gap、Spend 不變。C4b（xAI 前一年存量）會連動 Gap 頁，另案 v0.3.8。Decisions GL01-123。報告 docs/verify/20261118_v0.3.7_build.md。", False),
         ("v0.3.8（2026-11-19）：上游換讀 Siliconomics v0.22（原釘 v0.19；Andy 2026-11-19 13:43「其他照預設。」、15:04「按預設繼續進行。」）——沒有改任何輸入與公式；Siliconomics v0.21 的 2027 年自建顆數與每 GW NVIDIA 內容（認列營收口徑）讀入後，既有 WIF_ 510 個改值：年新增 IT GW 2027 +0.7%、2028 +0.5%；證據比例 2027–28 各降約 0.003；NVIDIA 對帳點 2025 0.826→1.017（N-K0 轉 OK）、2026 0.998、2027 0.834。Decisions GL01-124。報告 docs/verify/20261119_v0.3.8_build.md；影響分析 docs/reports/20261118_三層對帳/watt-v038-impact/。", False),
         ("v0.3.9（2026-11-19；Andy 19:29 決定合併）：C4b——In mw_xai 2023＝0、2024＝300 MW（SpaceX 424B4），xAI 2025 新納入存量 0.8 → 年新增 0.5（2024 年新增 0.3）；部署與市場 GW 只動 2024–2025；H1——Gap 頁 2024–2025 AI 資本支出主讀法改讀實績（七家讀 CapexGW 曆年 AI 資本支出；xAI 讀 424B4 現金口徑 5.633／12.727，非 AI 讀同表 Space＋Connectivity 5.530／8.010，In S15；GW 推算保留為並列讀法 A；Andy 2026-11-19 19:16）。原草稿 #658（v0.3.8）以新版為底重做。Decisions GL01-125、GL01-126。報告 docs/verify/20261119_v0.3.9_build.md。", False),
+        ("v0.4.0（2026-12-16；Andy 決定卡選「改基準點值」）：2029、2030 年主路徑年新增 IT GW 扣「政治與融資折減」（In S16 四個比例，Assumed，附低／高）；2028 年以前與 2031–32 年不動；SiteOnly、中國、「其他」不折減；Gap 頁資本支出金額不隨 GW 折減（已知限制）。基準只改 Wattonomics 一層（協調橋接、狀態檔與直接讀本快照的個股同輪重建）。Decisions GL01-127；Sources SRC_GL_353。", False),
         ("v0.3.1（2026-11-14）：三層基準協調規則 v1.1 落地（工作單 20261114_Wattonomics_v0.3.1.md）——Z2 Compare H1 ④ 覆蓋缺口兩讀法（原值 4.81、實績下限 3.03；扣 Oracle 重疊另列；不入基準）；Z3 SIL_In 讀 Siliconomics v0.18、H3 逐年協調狀態（門檻 50%、對帳中）、H4 ④＋W2 調整後比值、F 節 NVIDIA 每 GW 營收區間與指引只作參照（W-3）、H5 五家資本支出與 Siliconomics 顆數並排（W-4）；Z4 新名稱 WIF_Evidence_2026–2030（規則 v1.1 全市場分母；舊 WIF_Coverage 保留）；Checks E-K1。Z1 財報季證據經未參與代理核對：IREN Childress H2–4 延至 2027-01 入基準（T2 擴為 150 MW、M＝1；mw_neo 2026 扣 150、總量不增），Nebius 延遲只追蹤；CoreWeave、Nebius Q1–Q3 實績入證據比例。Decisions GL01-84 至 GL01-92。報告 docs/verify/20261114_v0.3.1_build.md。", True),
         ("顏色：藍字＝輸入；黑字＝公式；綠字＝跨頁或外部鏡像；淡黃底＝關鍵輸出；亮黃底＝待證據或預設待決。", False),
         ("Excel 優先：要改輸入，直接改 In 頁藍字；builder 重建時讀回（--base）。公式頁不要手改。下游只讀 Interface 的 WIF_ 名稱（經快照）。", False),
