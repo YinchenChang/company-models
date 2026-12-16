@@ -1368,14 +1368,14 @@
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "Siliconomics 基準新增GW 2028",
-  "value": 36.193354162566,
+  "value": 34.4838856394092,
   "source": "baseline_status.json years.2028.sil_base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "Siliconomics 基準新增GW 2029",
-  "value": 36.4661008258112,
+  "value": 33.4966195485075,
   "source": "baseline_status.json years.2029.sil_base"
  },
  {
@@ -1396,14 +1396,14 @@
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "Wattonomics 換算值 2028",
-  "value": 28.265,
+  "value": 26.93,
   "source": "baseline_status.json years.2028.converted"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "Wattonomics 換算值 2029",
-  "value": 28.478,
+  "value": 26.159,
   "source": "baseline_status.json years.2029.converted"
  },
  {
@@ -1424,14 +1424,14 @@
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "兩層差距 2028",
-  "value": 0.28050076640955246,
+  "value": 0.2805007664095507,
   "source": "sil_base ÷ converted − 1"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "兩層差距 2029",
-  "value": 0.28050076640955135,
+  "value": 0.28050076640955335,
   "source": "sil_base ÷ converted − 1"
  },
  {
@@ -1480,14 +1480,14 @@
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "晶片直接推得對換算值差距 2028",
-  "value": 0.867756525428905,
+  "value": 0.9603467579371705,
   "source": "supply_side ÷ converted − 1"
  },
  {
   "page": "Siliconomics",
   "fig": "圖5",
   "label": "晶片直接推得對換算值差距 2029",
-  "value": 1.111756153385473,
+  "value": 1.2989637117669446,
   "source": "supply_side ÷ converted − 1"
  },
  {
@@ -2159,7 +2159,7 @@
   "page": "Siliconomics",
   "fig": "表5",
   "label": "W 證據比例 2029",
-  "value": 0.208,
+  "value": 0.229,
   "source": "baseline_status.json years.2029.wattonomics.evidence_share.base"
  },
  {

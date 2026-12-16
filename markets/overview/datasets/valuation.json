@@ -517,10 +517,10 @@
 "position": "情境 B：中段 → 中位數",
 "multiple": 22.8,
 "basis_label": "FY2027 EPS（B）",
-"basis": 1120.02,
-"implied_px": 25541.7,
-"vs_px": 0.002,
-"px_multiple": 22.77,
+"basis": 1110.59,
+"implied_px": 25326.6,
+"vs_px": -0.007,
+"px_multiple": 22.96,
 "fwd_pe": 37.7
 },
 {
@@ -583,10 +583,10 @@
 "position": "情境 B：中段 → 中位數",
 "multiple": 28.11,
 "basis_label": "FY2027 EPS（B）",
-"basis": 1809.56,
-"implied_px": 50867.0,
-"vs_px": 0.174,
-"px_multiple": 23.93,
+"basis": 1796.56,
+"implied_px": 50501.6,
+"vs_px": 0.166,
+"px_multiple": 24.11,
 "fwd_pe": 28.33
 },
 {
