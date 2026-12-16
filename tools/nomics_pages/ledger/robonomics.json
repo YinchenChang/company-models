@@ -1,0 +1,1850 @@
+[
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2026（低）",
+  "value": 28008.5915492958,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2026（基準）",
+  "value": 60798.1549295775,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2026（高）",
+  "value": 147470,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2028（低）",
+  "value": 49037.7158527357,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2028（基準）",
+  "value": 41058.2471050758,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2028（高）",
+  "value": 33583.3650507609,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2030（低）",
+  "value": 42183.8502264586,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2030（基準）",
+  "value": 30711.5288888298,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2030（高）",
+  "value": 21669.7677955836,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2035（低）",
+  "value": 31622.0496060468,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2035（基準）",
+  "value": 18316.1766910866,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形每台BOM 2035（高）",
+  "value": 9988.76716330266,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "回本門檻所需BOM（基準）",
+  "value": 47497.8664517708,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_REQ"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "2026 對美國工人回本期（年）（基準）",
+  "value": 3.9682280987817,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PAYBACK_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "2026 每台售價（基準）",
+  "value": 105238.935837246,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PRICE_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形回本期跨過門檻的年份（低）",
+  "value": 2028,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_CROSS_YEAR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形回本期跨過門檻的年份（基準）",
+  "value": 2027,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_CROSS_YEAR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "人形回本期跨過門檻的年份（高）",
+  "value": 2027,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_CROSS_YEAR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "跨過年份（低出貨情境）（低）",
+  "value": 2028,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_CROSS_YEAR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖1",
+  "label": "跨過年份（高出貨情境）（高）",
+  "value": 2027,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_CROSS_YEAR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2026（低）",
+  "value": 40000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2026（基準）",
+  "value": 55000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2026（高）",
+  "value": 75000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2027（低）",
+  "value": 59813.9512488488,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2027（基準）",
+  "value": 95502.4511385826,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2027（高）",
+  "value": 139201.35065489,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2028（低）",
+  "value": 89442.7190999916,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2028（基準）",
+  "value": 165831.23951777,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2028（高）",
+  "value": 258360.213655276,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2029（低）",
+  "value": 133748.060995284,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2029（基準）",
+  "value": 287950.724532662,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2029（高）",
+  "value": 479521.209284006,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2030（低）",
+  "value": 200000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2030（基準）",
+  "value": 500000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2030（高）",
+  "value": 890000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2031（低）",
+  "value": 275945.932292243,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2031（基準）",
+  "value": 715484.540552628,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2031（高）",
+  "value": 1324630.27448537,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2032（低）",
+  "value": 380730.787743176,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2032（基準）",
+  "value": 1023836.25553961,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2032（高）",
+  "value": 1971511.64503729,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2033（低）",
+  "value": 525305.560880753,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2033（基準）",
+  "value": 1465078.02579176,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖2",
+  "label": "全球人形出貨 2033（高）",
+  "value": 2934296.64215378,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜SHIP_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2026（基準）",
+  "value": 4.32581709001612,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2027（基準）",
+  "value": 4.06001155897475,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2028（基準）",
+  "value": 3.79420602793339,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2029（基準）",
+  "value": 3.52840049689203,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2030（基準）",
+  "value": 3.26259496585066,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2031（基準）",
+  "value": 3.07067761491827,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Robotaxi 每英里實收價格 2032（基準）",
+  "value": 2.87876026398588,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2026（基準）",
+  "value": 35.7225992201051,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2027（基準）",
+  "value": 17.8767856115431,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2028（基準）",
+  "value": 8.94614251980894,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2029（基準）",
+  "value": 6.72822548788693,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2030（基準）",
+  "value": 5.06017181322728,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2031（基準）",
+  "value": 3.80227223384174,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里全成本 2032（基準）",
+  "value": 2.85707179002352,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2026（基準）",
+  "value": 92.5916100465569,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2027（基準）",
+  "value": 23.158757583889,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2028（基準）",
+  "value": 5.7924044366402,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2029（基準）",
+  "value": 3.47036249067459,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2030（基準）",
+  "value": 2.07917384713329,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2031（基準）",
+  "value": 1.6380264058926,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla Model Y 每英里全成本 2032（基準）",
+  "value": 1.29047915358346,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "人類叫車每英里價格（基準）",
+  "value": 3.83834701864784,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_HUMAN"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "自有新車每英里全成本（基準）",
+  "value": 0.7718,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PRICE_OWN_AVG"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Waymo 每英里營運成本 2026（基準）",
+  "value": 2.66699711607787,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖3",
+  "label": "Tesla（Model Y）每英里營運成本 2026（基準）",
+  "value": 14.3137235494923,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_TSLA_MY_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2026（低）",
+  "value": 0.0102786659490398,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2026（基準）",
+  "value": 0.0102786659490397,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2026（高）",
+  "value": 0.0102786659490398,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2027（低）",
+  "value": 0.0139098392986993,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2027（基準）",
+  "value": 0.0206815593214795,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2027（高）",
+  "value": 0.0269235819357401,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2028（低）",
+  "value": 0.0185297122338011,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2028（基準）",
+  "value": 0.038885273317756,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2028（高）",
+  "value": 0.0621179840179517,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2029（低）",
+  "value": 0.0242764343214829,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2029（基準）",
+  "value": 0.068357972396292,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2029（高）",
+  "value": 0.12335930511761,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2030（低）",
+  "value": 0.0312473614950281,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2030（基準）",
+  "value": 0.111721302600853,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2030（高）",
+  "value": 0.219621000949027,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2031（低）",
+  "value": 0.0394735383493964,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2031（基準）",
+  "value": 0.1625,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2031（高）",
+  "value": 0.325737598987704,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2032（低）",
+  "value": 0.0488993369680643,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2032（基準）",
+  "value": 0.219658480299004,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2032（高）",
+  "value": 0.433683985615433,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2033（低）",
+  "value": 0.0604166666666667,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2033（基準）",
+  "value": 0.271182514748037,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2033（高）",
+  "value": 0.508783782759591,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2033"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2034（低）",
+  "value": 0.0730229834811114,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2034"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2034（基準）",
+  "value": 0.317084349162342,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2034"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2034（高）",
+  "value": 0.562374515976697,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2034"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2035（低）",
+  "value": 0.0864165974301929,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2035（基準）",
+  "value": 0.355879340114177,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖4",
+  "label": "Robotaxi 滲透率 2035（高）",
+  "value": 0.599164002152881,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_PEN_2035"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2026（低）",
+  "value": 1.92,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2026（基準）",
+  "value": 1.98,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2026（高）",
+  "value": 2.04,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2027（低）",
+  "value": 2.3165684481375,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2027（基準）",
+  "value": 3.01678411965,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2027（高）",
+  "value": 3.65083773198,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2028（低）",
+  "value": 2.61156354770351,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2028（基準）",
+  "value": 4.01973377576652,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2028（高）",
+  "value": 5.82345791863593,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2030（低）",
+  "value": 3.22805439002616,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2030（基準）",
+  "value": 6.86610530241136,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2030（高）",
+  "value": 10.6758078723832,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2032（低）",
+  "value": 3.6541190796346,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2032（基準）",
+  "value": 9.65085058014478,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 活躍數 2032（高）",
+  "value": 16.3122119149896,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 活躍數（年末，含早期買斷）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 採用率 2026（基準）",
+  "value": 0.188571428571429,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 採用率 2030（基準）",
+  "value": 0.397351620524519,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 年化營收 2026（基準）",
+  "value": 1.40184,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "圖5",
+  "label": "FSD 年化營收 2030（基準）",
+  "value": 5.8974287903149,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2026）（低）",
+  "value": 28008.5915492958,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2026）（基準）",
+  "value": 60798.1549295775,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2026）（高）",
+  "value": 147470,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台製造成本（基準）",
+  "value": 78929.2018779343,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_MFG_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台出廠售價（基準）",
+  "value": 105238.935837246,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PRICE_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "對美國工人的回本期（基準）",
+  "value": 3.9682280987817,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PAYBACK_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "達回本門檻所需的 BOM（基準）",
+  "value": 47497.8664517708,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_REQ"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "現價下達門檻所需的相對生產力（基準）",
+  "value": 0.369281694835054,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PROD_REQ"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "致動器占 BOM（比例，0.64＝64%）（低）",
+  "value": 0.546567703068978,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_ACT_SHARE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "致動器占 BOM（比例，0.64＝64%）（基準）",
+  "value": 0.643097721877679,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_ACT_SHARE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "致動器占 BOM（比例，0.64＝64%）（高）",
+  "value": 0.688750254289008,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_ACT_SHARE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2030）（低）",
+  "value": 42183.8502264586,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2030）（基準）",
+  "value": 30711.5288888298,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台 BOM（2030）（高）",
+  "value": 21669.7677955836,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_BOM_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台售價（2030）（低）",
+  "value": 73018.3919642365,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PRICE_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台售價（2030）（基準）",
+  "value": 53160.3076103043,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PRICE_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表1",
+  "label": "每台售價（2030）（高）",
+  "value": 37509.416285559,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜HUM_PRICE_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "諧波減速機 每台價值（低）",
+  "value": 5600,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_HARMONIC"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "諧波減速機 每台價值（基準）",
+  "value": 12800,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_HARMONIC"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "諧波減速機 每台價值（高）",
+  "value": 25500,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_HARMONIC"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "諧波減速機 占BOM",
+  "value": 0.2105327047313564,
+  "source": "V_HARMONIC ÷ HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "行星滾柱絲杠 每台價值（低）",
+  "value": 2298.59154929577,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_ROLLER_SCREW"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "行星滾柱絲杠 每台價值（基準）",
+  "value": 9859.15492957747,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_ROLLER_SCREW"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "行星滾柱絲杠 每台價值（高）",
+  "value": 37800,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_ROLLER_SCREW"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "行星滾柱絲杠 占BOM",
+  "value": 0.16216207450698675,
+  "source": "V_ROLLER_SCREW ÷ HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "無框力矩馬達 每台價值（低）",
+  "value": 3900,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_MOTOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "無框力矩馬達 每台價值（基準）",
+  "value": 7500,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_MOTOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "無框力矩馬達 每台價值（高）",
+  "value": 13950,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜V_MOTOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "無框力矩馬達 占BOM",
+  "value": 0.12335900667852914,
+  "source": "V_MOTOR ÷ HUM_BOM_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "靈巧手（每隻單價）（低）",
+  "value": 2100,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_HAND"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "靈巧手（每隻單價）（基準）",
+  "value": 4750,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_HAND"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "靈巧手（每隻單價）（高）",
+  "value": 6500,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_HAND"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "六維力感測器（每顆單價）（低）",
+  "value": 700,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_FT_SENSOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "六維力感測器（每顆單價）（基準）",
+  "value": 1000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_FT_SENSOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "六維力感測器（每顆單價）（高）",
+  "value": 4200,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_FT_SENSOR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "主控運算（低）",
+  "value": 3000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_COMPUTE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "主控運算（基準）",
+  "value": 4000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_COMPUTE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表2",
+  "label": "主控運算（高）",
+  "value": 6000,
+  "source": "20261202_人形機器人單位經濟_v0.4.xlsx｜下游取數｜P_COMPUTE"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2026（低）",
+  "value": 19.2182498180134,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2026（高）",
+  "value": 74.0388777846963,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2026（低）",
+  "value": 19.05155319845,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2026（高）",
+  "value": 465.269868210776,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2026（基準）",
+  "value": 2.66699711607787,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2027（低）",
+  "value": 8.4525352234967,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2027（高）",
+  "value": 46.4714251028862,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2027（低）",
+  "value": 5.24839962974477,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2027（高）",
+  "value": 121.620974900417,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2027（基準）",
+  "value": 2.14157398016077,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2027"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2028（低）",
+  "value": 3.71757846739437,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2028（高）",
+  "value": 29.168369587843,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2028（低）",
+  "value": 1.44585055016649,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2028（高）",
+  "value": 31.7915741945852,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2028（基準）",
+  "value": 1.71966406894597,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2029（低）",
+  "value": 2.7666211257984,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2029（高）",
+  "value": 22.8111321950731,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2029（低）",
+  "value": 0.918574569557805,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2029（高）",
+  "value": 20.6217235656084,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2029（基準）",
+  "value": 1.43965774304437,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2029"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2030（低）",
+  "value": 2.05891886905586,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2030（高）",
+  "value": 17.8394527830577,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2030（低）",
+  "value": 0.583586761260453,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2030（高）",
+  "value": 13.3763581574643,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2030（基準）",
+  "value": 1.2052437766976,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2031（低）",
+  "value": 1.58504218143212,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2031（高）",
+  "value": 13.8920102643804,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2031（低）",
+  "value": 0.545889919642584,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2031（高）",
+  "value": 10.5078229325367,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2031（基準）",
+  "value": 1.10962911334782,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2031"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2032（低）",
+  "value": 1.22023201335329,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 全成本 2032（高）",
+  "value": 10.8180419843894,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_WAYMO_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2032（低）",
+  "value": 0.51062810904717,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Tesla 全成本 2032（高）",
+  "value": 8.25443977215365,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_CPM_TSLA_MY_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表3",
+  "label": "Waymo 單位營運成本 2032（基準）",
+  "value": 1.02159977341912,
+  "source": "20261206_Robotaxi單位經濟_v0.2.1.xlsx｜下游取數｜RT_OPEX_WAYMO_2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2026（低）",
+  "value": 0.188,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2026（基準）",
+  "value": 0.214,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2026（高）",
+  "value": 0.24,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2028（低）",
+  "value": 0.294,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2028（基準）",
+  "value": 0.382,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2028（高）",
+  "value": 0.43,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2030（低）",
+  "value": 0.4,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2030（基準）",
+  "value": 0.55,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2030（高）",
+  "value": 0.62,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2032（低）",
+  "value": 0.5,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2032（基準）",
+  "value": 0.65,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國城市 NOA 滲透率 2032（高）",
+  "value": 0.75,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國城市 NOA 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2028（低）",
+  "value": 0.005,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2028（基準）",
+  "value": 0.02,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2028（高）",
+  "value": 0.05,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2030（低）",
+  "value": 0.01,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2030（基準）",
+  "value": 0.04,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2030（高）",
+  "value": 0.1,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2032（低）",
+  "value": 0.03,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2032（基準）",
+  "value": 0.08,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國 L3 滲透率 2032（高）",
+  "value": 0.15,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國 L3 滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2026（低）",
+  "value": 0.05,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2026（基準）",
+  "value": 0.05,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2026（高）",
+  "value": 0.05,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2028（低）",
+  "value": 0.1,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2028（基準）",
+  "value": 0.175,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2028（高）",
+  "value": 0.225,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2030（低）",
+  "value": 0.15,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2030（基準）",
+  "value": 0.3,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2030（高）",
+  "value": 0.4,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2032（低）",
+  "value": 0.25,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2032（基準）",
+  "value": 0.4,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "中國線控轉向（SBW）滲透率 2032（高）",
+  "value": 0.55,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜中國線控轉向（SBW）滲透率／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2026（低）",
+  "value": 180.677924504296,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2026（基準）",
+  "value": 273.770239279065,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2026（高）",
+  "value": 416.698760707444,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2028（低）",
+  "value": 231.888885864107,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2028（基準）",
+  "value": 501.965618883658,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2028（高）",
+  "value": 880.893010422169,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2030（低）",
+  "value": 245.74222374137,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2030（基準）",
+  "value": 638.813413489578,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2030（高）",
+  "value": 1230.22838239493,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2032（低）",
+  "value": 262.113514497103,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2032（基準）",
+  "value": 657.662094185656,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "每車智能內容（中國新車平均） 2032（高）",
+  "value": 1389.57527799976,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜每車智能內容（中國新車平均）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2026（低）",
+  "value": 0.188235294117647,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2026（基準）",
+  "value": 0.188571428571429,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2026（高）",
+  "value": 0.188888888888889,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2028（低）",
+  "value": 0.202756096478834,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2028（基準）",
+  "value": 0.291787427977645,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2028（高）",
+  "value": 0.397126974005573,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2030（低）",
+  "value": 0.212257480258567,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2030（基準）",
+  "value": 0.397351620524519,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2030（高）",
+  "value": 0.548413231650657,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2032（低）",
+  "value": 0.212252116892132,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2032（基準）",
+  "value": 0.458713681040839,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 採用率（活躍÷在用車隊） 2032（高）",
+  "value": 0.640980728300764,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 採用率（活躍÷在用車隊）／2032"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2026（低）",
+  "value": 1.09296,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2026（基準）",
+  "value": 1.40184,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2026（高）",
+  "value": 1.71072,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2026"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2028（低）",
+  "value": 1.59381302450915,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2028（基準）",
+  "value": 3.50041707517324,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2028（高）",
+  "value": 6.23369488733949,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2028"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2030（低）",
+  "value": 1.68678833761883,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2030（基準）",
+  "value": 5.8974287903149,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表4",
+  "label": "FSD 年末年化營收 2030（高）",
+  "value": 12.0253957279432,
+  "source": "20261202_智慧車單位經濟_v0.2.xlsx｜下游取數｜FSD 年末年化營收／2030"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "倉儲 AMR 回本期（低）",
+  "value": 6.55665144523597,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_AMR_PAYBACK"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "倉儲 AMR 回本期（基準）",
+  "value": 1.37097076533786,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_AMR_PAYBACK"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "倉儲 AMR 回本期（高）",
+  "value": 0.305875752818956,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_AMR_PAYBACK"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "人工揀貨每行成本（基準）",
+  "value": 0.35127,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_COST_MANUAL"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "AMR 每行成本（基準）",
+  "value": 0.204673797144262,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_COST_AMR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "人形每人工當量小時成本（基準）",
+  "value": 40,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_HUMANOID_COST_HR"
+ },
+ {
+  "page": "Robonomics",
+  "fig": "表5",
+  "label": "美國倉儲全負擔時薪（基準）",
+  "value": 35.127,
+  "source": "20261116_倉儲物流單位經濟_v0.1.xlsx｜下游取數｜WH_W_LOADED_US"
+ }
+]

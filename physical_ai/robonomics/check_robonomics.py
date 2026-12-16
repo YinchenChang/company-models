@@ -67,10 +67,10 @@ def main():
         if not isinstance(got, (int, float)) or abs(got - v) > 1e-9 * max(1, abs(v)):
             bad.append(f"獨立重算不符 {k}：活頁簿 {got}，重算 {v}")
 
-    # 展示頁
-    hs = glob.glob(os.path.join(HERE, "dist", "*_Robonomics_*.html"))
-    if len(xs) != 1 or len(hs) != 1 or os.path.splitext(os.path.basename(xs[0]))[0] != os.path.splitext(os.path.basename(hs[0]))[0]:
-        bad.append("dist/ 應剛好一個 xlsx 與一個同名 html（先跑 build_html.py）")
+    # 展示頁：2026-12-16 起由 tools/nomics_pages/ 產生（讀各線「下游取數」），本資料夾不再存 HTML
+    hs = []
+    if len(xs) != 1:
+        bad.append("dist/ 應剛好一個 xlsx")
 
     # 公開檔字樣
     texts = [(os.path.basename(p), open(p, encoding="utf-8").read()) for p in glob.glob(os.path.join(HERE, "*.py")) + glob.glob(os.path.join(HERE, "*.md")) + hs

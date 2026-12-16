@@ -1,0 +1,34 @@
+"""核對：從底層資料重新產生五張 Nomics 閱讀頁，逐位元組比對 repo 內的成品（dist/）與數字登錄清單（ledger/）。
+不一致＝底層資料或產生程式改了、成品沒跟著重產；處理方式見 README「資料改了之後」。
+另外提醒（不算失敗）：產生程式固定讀的快照版本落後於各層現行版本時印出警告。
+用法：python3 tools/nomics_pages/check.py"""
+import filecmp, json, os, re, sys, tempfile
+from pages import HERE, PAGES, ROOT, build
+
+tmp = tempfile.mkdtemp()
+build(os.path.join(tmp, "dist"), os.path.join(tmp, "ledger"))
+bad = []
+for name, folder in PAGES:
+    for a, b in ((os.path.join("dist", folder, "index.html"),) * 2, (os.path.join("ledger", name + ".json"),) * 2):
+        new, old = os.path.join(tmp, a), os.path.join(HERE, b)
+        if not os.path.exists(old):
+            bad.append(f"{b}：repo 內沒有這個檔")
+        elif not filecmp.cmp(new, old, shallow=False):
+            bad.append(f"{b}：重新產生的結果與 repo 內的成品不同")
+    n = len(json.load(open(os.path.join(tmp, "ledger", name + ".json"), encoding="utf-8")))
+    print(f"{name}：登錄數字 {n} 個")
+
+# 固定版本的快照是否落後於現行版本（只提醒）
+for layer, script in (("siliconomics", "siliconomics.py"), ("wattonomics", "wattonomics.py")):
+    pinned = re.search(layer + r"_snapshot_v[0-9.]+\.json", open(os.path.join(HERE, script), encoding="utf-8").read()).group(0)
+    current = open(os.path.join(ROOT, layer, "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().split()[0]
+    if os.path.basename(current) != pinned:
+        print(f"提醒：{layer} 閱讀頁讀的是 {pinned}，現行快照是 {current}；要不要更新閱讀頁見 README。")
+
+if bad:
+    print("未通過：")
+    for b in bad:
+        print("  " + b)
+    print("處理：python3 tools/nomics_pages/build.py 重產，依 README 做獨立核對後一併提交。")
+    sys.exit(1)
+print(f"通過：{len(PAGES)} 頁與登錄清單都與 repo 內的成品逐位元組相同。")

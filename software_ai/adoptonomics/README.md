@@ -8,7 +8,6 @@
 | 檔案 | 內容 |
 |---|---|
 | `dist/<日期>_Adoptonomics_<版本>.xlsx` | **唯一事實基礎。** 全部計算以 Excel 公式寫入並經 LibreOffice 重算。工作表：README、Ladder、Defs、In、Bridge、Closure、Velocity、Basket、Subst、TokCal、Axis、TS、Gaps、Decisions、Checks。 |
-| `dist/<同名>.html` | 展示頁。只呈現 xlsx 重算後的值，不做任何計算。發布為站上 `software_ai/adoptonomics/index.html`。 |
 | `data/indicators.csv` | 指標登錄與最新讀數（一列一個資料源；可用 Excel 開啟編輯）。 |
 | `data/bridge_inputs.csv` | 對帳橋與閉環檢驗的原始輸入。 |
 | `data/timeseries.csv` | 時間序列（長表）。 |
@@ -19,67 +18,11 @@
 | `data/occupations.csv` | 22 個職業與 FRED 代號對照（節省工時、輔助工時）；值在 `timeseries.csv` 的 `OCC_TS_xx`、`OCC_AS_xx`。 |
 | `data/tk_names.txt`、`data/tk_snapshot.json` | 取用的 Tokenomics 契約名稱與唯讀快照（`tools/tokenomics/import_tokenomics.py` 產生）。 |
 | `build_adoptonomics.py` | 讀 `data/` 產生 xlsx、重算、跑核對。 |
-| `build_html.py` | 讀 xlsx 產生展示頁。 |
 | `check_adoptonomics.py` | 核對：錯誤值、防空轉、Checks 頁、由輸入檔獨立重算關鍵輸出、公開檔字樣。CI 以 `python3 check_adoptonomics.py <xlsx>` 執行。 |
-| `publish_adoptonomics.sh` | 發布到 gh-pages `software_ai/adoptonomics/`（預設 dry run；`--push` 才發布；需專案負責人明確指示）。 |
 
-## 網頁開頭：五張圖＋五張表（2026-12-06 起五張圖；2026-12-15 起依規格 v2.0 加導讀、目錄、五張表）
+## 網頁（閱讀頁）
 
-規格：`docs/plan/nomics趨勢圖規格.md` v2.0（畫法沿用 v1.1）；共用畫圖、寫檔、檢查程式在 `tools/trend_charts/`（只呼叫，不複製改寫；要改經交流訊息向 AI供應鏈 提出）。同時適用 `docs/plan/高不確定性預估工作原則.md`：實績、公司自揭、本庫基準分開畫。
-
-| 檔 | 用途 |
-|---|---|
-| `trend/build_trend.py` | 從現行基準活頁簿（`dist/` 內唯一的 Adoptonomics xlsx）產生趨勢活頁簿並寫 `trend/CURRENT`；`--verify` 逐點、逐格對回基準儲存格，並重產比對全部圖卡、點、表、表列、數字格與導讀 |
-| `trend/<日期>_Adoptonomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿（`Trend_Charts` 每張圖一列、`Trend` 每一點一列、`Trend_Tables` 每張表一列、`Trend_TableRows` 表上每一列、`Trend_TableCells` 表上每個數字格的來源式子；README 有「導讀」列）；不含公式、不是基準，基準版號不因它而變。舊檔留著，`CURRENT` 只指向現行一份 |
-| `trend/CURRENT` | 現行趨勢活頁簿檔名；`build_html.py` 預設讀它 |
-
-沒有 `trend/seed_actuals.csv` 與 `trend/data/`：五張圖的每一點都已在基準活頁簿（TS、Basket、Subst、Velocity 頁）裡，不需要另外的實績種子檔或外部資料檔。日後要畫基準活頁簿沒有的外部序列時，原始資料放 `trend/data/` 並附 README（來源、授權、取得日）。
-
-| 圖 | 內容 | 畫法 |
-|---|---|---|
-| A1（P｜最重要） | 美國就業者的 AI 輔助工時、節省工時占總工時比（全體、電腦與數學職業） | 四條線（實績；TS 頁），各標最新一季 |
-| A2（A｜最重要） | 公司自揭的 AI 營收 ÷ 同口徑營收（Salesforce、Workday、Accenture） | 空心點連線（Basket 頁 K 欄）；口徑改變處換序列、線斷開；各標第一點與最後一點（推算值不標） |
-| A3（A｜最需追蹤） | AI 營收與全市場上線 IT GW，各換成自己第一點＝1 的倍數 | 需求：Salesforce、Adobe、Workday 的 AI 年化經常性營收（Basket 頁 H 欄相除）；供給：Velocity 頁抄自 Wattonomics 快照的年底值（2025 年底＝1，虛線） |
-| A4（I｜最需追蹤） | 軟體公司淨留存率（Snowflake、HubSpot 新舊口徑、CrowdStrike、Datadog） | 空心點連線（Subst 頁 B 段） |
-| A5（A｜最需追蹤） | Accenture、Cognizant 的營收與員工數，各換成 FY2022＝1 的倍數 | 四條線（Subst 頁 A 段 F、D 欄相除）；營收為實績、員工數為公司自揭（空心點） |
-
-固定做法：
-
-- 圖上每一點只來自基準活頁簿的一個儲存格，或同一欄兩個儲存格相除（換成同一序列基期的倍數，標 Derived，備註寫算式與原值）。「來源」欄＝`檔案路徑｜式子`，`--verify` 以同一份式子重算。儲存格依序列 ID 或公司名掃描定位，不寫死列號；表頭變動即停。
-- `build_trend.py` 不放手打數字：摘要、讀數、圖說裡的數值都由點值格式化（`trend_svg.fmt`，四位有效數字）。摘要對走勢的描述（例如「沒有高於一年前」「逐期上升」）逐句對點值斷言，新資料使描述不成立時程式停下，要求重寫。
-- 摘要上限 120 字（`build_trend.py` 與 `check_trend.py` [8] 都會擋），寫「看什麼、走勢如何、最重要的一個限制」，不放儲存格位址；公司自揭數字的限定詞（超過、接近）放圖說與各點備註。
-- 供給端（全市場上線 IT GW）權威在 AI供應鏈：A3 只讀 Velocity 頁的值並與 `wattonomics/data/` 現行快照的 `WIF_MktGW_YE_*` 交叉比對，註明 Wattonomics 版本，不另估。只畫 2025 年底到 2026 年底；2024 年底到 2025 年底含涵蓋範圍擴大（新納入存量），不畫。
-- A3 各線起點不同，只能比斜率，摘要第一句寫明；圖說列出相反的證據（人數與工時類指標比供給慢）。
-- A4、A5 的橫軸為了不讓標籤重疊：年度值放在會計年度結束所在的年底（或會計年度）那一格，A4 的最新一季放在該季中間月份所屬的日曆季（8–10 月的季度與 7–9 月的季度都放 Q3），實際期末月寫在各點備註與圖說。
-- 沒有畫 Google 每月 token（權威在 AI供應鏈，Tokenomics 首頁 T5 已畫）、Copilot 席位（供給端同源、公司已停止更新）、Ramp 企業付費率（第三方、授權不明，照規格不畫線）。
-- 公開檔不寫人名；`check_adoptonomics.py` 的公開檔字樣檢查涵蓋展示頁。
-
-五張表（v2.0；表補圖做不到的並列比較、拆解、錯配比、承重輸入、追蹤清單）：
-
-| 表 | 內容 | 取自基準活頁簿 |
-|---|---|---|
-| 表1（最重要） | 各家公司最新一次 AI 營收揭露：最新值、前一次、占同口徑營收、相鄰兩次的年化倍數（Salesforce 兩個口徑、Microsoft、Accenture、ServiceNow、Workday、Adobe、Snowflake） | Basket 頁 A 段 |
-| 表2（最重要） | 回報倍數的敏感度：實現率 25–100% × 三種投入口徑，加打平所需的實現率 | Closure 頁 B 段 |
-| 表3（最需追蹤） | 需求各指標的年化倍數、同期供給年化倍數、需求 ÷ 供給（依後者排序），加企業金額格與非金額計量的中位數 | Velocity 頁 B、C、D 段 |
-| 表4（最需追蹤） | 承重輸入與區間：節省工時占比、薪資總額、AI 投入、間接投入倍數、實現率、2025／2026 年供給倍數（低值＝敏感度） | Closure、In、Velocity 頁；Wattonomics 現行快照（只計站點的年底值） |
-| 表5（最需追蹤） | 追蹤清單：最新值、前值、下一個資料點、要看什麼（工時占比、三家 AI 營收、兩家淨留存率、兩家每人營收、Copilot 席位、歐盟企業使用率） | In、Basket、Subst、Gaps 頁 |
-
-- 表上每個數字格只來自基準活頁簿（或 Wattonomics 現行快照）的一格、兩格相除，或一格乘 100（換成百分比）；式子登錄在 `Trend_TableCells`（`檔案路徑｜式子`），`--verify` 依同一份式子重算。相除或換算的列標 Derived。網頁不做計算；數字在網頁上以四位有效數字顯示。
-- 文字格（公司名、期間、下一個資料點、要看什麼）由 `build_trend.py` 寫定；「下一個資料點」由最近一期與頻率推得，Gaps 頁的待補說明與重判條件變動時程式停下。摘要與導讀裡的數值由表上的值四捨五入而來，對走勢的描述逐句對值斷言。
-- 本庫沒有登錄的數字（軟體類股指數、以 AI 為理由的裁員統計等）不進表、不寫成結論。
-- 頁面的全域表格與 `nav` 樣式只套用在內頁與分頁列；`build_html.py` 對表卡（`#trend-band .tb-t`）另設樣式，目錄（`nav.tb-toc`）不受分頁列的黏頂樣式影響。
-
-改圖或基準升版後的流程：
-
-```
-python3 software_ai/adoptonomics/trend/build_trend.py --seq N    # 重產趨勢活頁簿（基準升版時 -t 序號從 1 起；同一基準重產時序號加 1）
-python3 software_ai/adoptonomics/trend/build_trend.py --verify   # 逐點對回
-python3 tools/trend_charts/check_trend.py software_ai/adoptonomics/trend/$(cat software_ai/adoptonomics/trend/CURRENT)   # 0 ERROR
-python3 software_ai/adoptonomics/build_html.py                   # 導讀、目錄、五張圖、五張表插在標題下方、分頁列之前
-# 發布前：未參與製作的代理逐點核對圖上數字與文字
-```
-
-`build_html.py` 的行為：預設讀 `trend/CURRENT`；檔不存在就不插入趨勢帶、不報錯；趨勢活頁簿有檢查 ERROR，或它記錄的基準活頁簿不是本次建頁的 xlsx（基準已升版而趨勢活頁簿還沒重產），也不插入，並在 stderr 提示。`--no-trend` 不插入（輸出與加入趨勢帶之前相同）。
+站上 `software_ai/adoptonomics/index.html`。五張 Nomics 閱讀頁（Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics）由 `tools/nomics_pages/` 產生、核對與發布，見 `tools/nomics_pages/README.md`。本頁直接讀 `data/*.csv`：改了 `data/` 之後，CI `nomics-pages-check` 會要求重產閱讀頁（做法見該 README「資料改了之後」）。2026-12-16 以前的展示頁（`build_html.py`、`dist/*.html`）、趨勢帶（`trend/`）與 `publish_adoptonomics.sh` 已退場，程式在 git 歷史。
 
 ## 更新流程（每次有新讀數）
 
@@ -89,9 +32,7 @@ python3 software_ai/adoptonomics/build_html.py                   # 導讀、目�
 python3 tools/tokenomics/import_tokenomics.py --tokenomics <Tokenomics clone> --names software_ai/adoptonomics/data/tk_names.txt --out software_ai/adoptonomics/data/tk_snapshot.json
 # 3. 重建（會自動重算並跑核對；未通過時結束代碼非 0）
 python3 software_ai/adoptonomics/build_adoptonomics.py
-python3 software_ai/adoptonomics/build_html.py
-# 4. 發布（需指示）
-bash software_ai/adoptonomics/publish_adoptonomics.sh --push
+# 4. 重產閱讀頁、獨立核對、發布（需指示）：見 tools/nomics_pages/README.md
 ```
 
 升版時改 `build_adoptonomics.py` 的 `VERSION` 與 `DATE`；`dist/` 只留現行版一份 xlsx 與一份 html。Ladder 頁的「現況判讀」與 Closure 頁各段的判讀文字是寫定的，讀數更新後要重寫。

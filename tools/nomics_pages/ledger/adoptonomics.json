@@ -1,0 +1,1493 @@
+[
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_JP 值（%）",
+  "value": 52.2,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_RPS_NW 值（%）",
+  "value": 49.49,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_PEW 值（%）",
+  "value": 49.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_KR 值（%）",
+  "value": 44.5,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_TW 值（%）",
+  "value": 43.19,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_EU 值（%）",
+  "value": 32.66,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C3_MSFT 值（%）",
+  "value": 18.8,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_PEW 值（%）",
+  "value": 49.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_PEW 前值（%）",
+  "value": 33.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "E1_BTOS 值（%）",
+  "value": 17.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "E1_EU 值（%）",
+  "value": 19.95,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_JP 值（%）",
+  "value": 52.2,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_KR 值（%）",
+  "value": 44.5,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖1",
+  "label": "C1_TW 值（%）",
+  "value": 43.19,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS 2025Q3",
+  "value": 5.73,
+  "source": "timeseries.csv E3_RPS_HRS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS 2025Q4",
+  "value": 5.59,
+  "source": "timeseries.csv E3_RPS_HRS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS 2026Q1",
+  "value": 5.97,
+  "source": "timeseries.csv E3_RPS_HRS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS 2026Q2",
+  "value": 6.27,
+  "source": "timeseries.csv E3_RPS_HRS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS 2026Q3",
+  "value": 5.31,
+  "source": "timeseries.csv E3_RPS_HRS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS 2025Q3",
+  "value": 1.76,
+  "source": "timeseries.csv R1_RPS_TS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS 2026Q1",
+  "value": 2.07,
+  "source": "timeseries.csv R1_RPS_TS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS 2026Q2",
+  "value": 2.17,
+  "source": "timeseries.csv R1_RPS_TS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS 2026Q3",
+  "value": 2.08,
+  "source": "timeseries.csv R1_RPS_TS"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2024Q4",
+  "value": 9.18,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2025Q1",
+  "value": 9.63,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2025Q2",
+  "value": 11.92,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2025Q3",
+  "value": 10.44,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2025Q4",
+  "value": 9.64,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2026Q1",
+  "value": 11.17,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2026Q2",
+  "value": 15.14,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "E3_RPS_HRS_CM 2026Q3",
+  "value": 11.57,
+  "source": "timeseries.csv E3_RPS_HRS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2024Q4",
+  "value": 2.64,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2025Q1",
+  "value": 3.47,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2025Q2",
+  "value": 3.8,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2025Q3",
+  "value": 3.48,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2025Q4",
+  "value": 4.32,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2026Q1",
+  "value": 3.81,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2026Q2",
+  "value": 4.83,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖2",
+  "label": "R1_RPS_TS_CM 2026Q3",
+  "value": 3.64,
+  "source": "timeseries.csv R1_RPS_TS_CM"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Salesforce AI營收占比 %（Agentforce ARR（FY27Q2 起擴大口徑），2026-07）",
+  "value": 3.465804066543438,
+  "source": "ai_rev_basket.csv B_CRM_AF2 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "ServiceNow AI營收占比 %（AI ACV（由 Now Assist ACV 改稱），2026-06）",
+  "value": 6.448284756254837,
+  "source": "ai_rev_basket.csv B_NOW_AI 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Adobe AI營收占比 %（AI-first ARR，2026-08）",
+  "value": 2.3636363636363638,
+  "source": "ai_rev_basket.csv B_ADBE_AIF 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Workday AI營收占比 %（AI ARR，2026-10）",
+  "value": 7.4052132701421804,
+  "source": "ai_rev_basket.csv B_WDAY_AI 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Accenture AI營收占比 %（advanced AI 當季營收，2025-11）",
+  "value": 5.882352941176471,
+  "source": "ai_rev_basket.csv B_ACN_REV2 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Snowflake AI營收占比 %（AI 營收年化，2025-10）",
+  "value": 2.1579628830384117,
+  "source": "ai_rev_basket.csv B_SNOW_AI 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "Microsoft AI營收占比 %（AI 業務年化營收，2026-03）",
+  "value": 11.158021712907116,
+  "source": "ai_rev_basket.csv B_MSFT_AI 值 ÷ 分母值"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖3",
+  "label": "非同源公司中位數 %",
+  "value": 4.674078503859954,
+  "source": "上列非同源公司占比的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖4",
+  "label": "UP_GOOGLE_TOK 2024-05",
+  "value": 9.7,
+  "source": "timeseries.csv UP_GOOGLE_TOK"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖4",
+  "label": "UP_GOOGLE_TOK 2025-05",
+  "value": 480.0,
+  "source": "timeseries.csv UP_GOOGLE_TOK"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖4",
+  "label": "UP_GOOGLE_TOK 2026-05",
+  "value": 3200.0,
+  "source": "timeseries.csv UP_GOOGLE_TOK"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖4",
+  "label": "E8_OR_AGENT 值（%）",
+  "value": 76.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖4",
+  "label": "E8_OR_AGENT 前值（%）",
+  "value": 8.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2022-01",
+  "value": 178.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2023-01",
+  "value": 158.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2024-01",
+  "value": 133.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2025-01",
+  "value": 126.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2025-10",
+  "value": 125.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2026-01",
+  "value": 125.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2026-01",
+  "value": 125.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2026-04",
+  "value": 126.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2026-07",
+  "value": 126.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "Snowflake 淨留存率 2026-10",
+  "value": 129.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2021-12",
+  "value": 115.2,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2022-12",
+  "value": 110.3,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2023-12",
+  "value": 103.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2024-12",
+  "value": 101.8,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2025-12",
+  "value": 103.5,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "HubSpot 淨留存率 2026-09",
+  "value": 101.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "CrowdStrike 淨留存率 2024-01",
+  "value": 119.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "CrowdStrike 淨留存率 2025-01",
+  "value": 112.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "圖5",
+  "label": "CrowdStrike 淨留存率 2026-01",
+  "value": 115.0,
+  "source": "subst_nrr.csv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "E1_BTOS 值（%）",
+  "value": 17.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "E3_RPS_HRS 值（%）",
+  "value": 5.31,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "E3_RPS_HRS 前值（%）",
+  "value": 6.27,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "E5_CRM 值（%）",
+  "value": 2.8301886792452833,
+  "source": "indicators.csv 算式 =BR_CrmAI/BR_CrmRev*100（bridge_inputs.csv 值）"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "E5_CRM 前值（%）",
+  "value": 1.288659793814433,
+  "source": "indicators.csv 算式 =BR_CrmAIPrev/BR_CrmRevPrev*100（bridge_inputs.csv 值）"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C1_PEW 值（%）",
+  "value": 49.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C1_PEW 前值（%）",
+  "value": 33.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C1_RPS_NW 值（%）",
+  "value": 49.49,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C1_RPS_NW 前值（%）",
+  "value": 41.58,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C4_PAID 值（%）",
+  "value": 5.555555555555555,
+  "source": "indicators.csv 算式 =BR_GptPaid/BR_GptWAU*100（bridge_inputs.csv 值）"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "C10_META 值（%）",
+  "value": 31.565656565656568,
+  "source": "indicators.csv 算式 =BR_MetaAdv/BR_MetaAds*100（bridge_inputs.csv 值）"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "R1_RPS_TS 值（%）",
+  "value": 2.08,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表1",
+  "label": "R1_RPS_TS 前值（%）",
+  "value": 2.17,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TOK 本期",
+  "value": 3200.0,
+  "source": "bridge_inputs.csv BR_GoogleTok"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TOK 前期",
+  "value": 480.0,
+  "source": "bridge_inputs.csv BR_GoogleTokPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TOK 本期÷前期",
+  "value": 6.666666666666667,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TOK 換算一年倍數",
+  "value": 6.666666666666667,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_MENLO 本期",
+  "value": 176.8,
+  "source": "bridge_inputs.csv BR_Menlo"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_MENLO 前期",
+  "value": 33.0,
+  "source": "bridge_inputs.csv BR_MenloPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_MENLO 本期÷前期",
+  "value": 5.357575757575758,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_MENLO 換算一年倍數",
+  "value": 3.8297873175682935,
+  "source": "(本期÷前期)^(12÷15 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_SEATS 本期",
+  "value": 30.0,
+  "source": "bridge_inputs.csv BR_CopilotSeats"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_SEATS 前期",
+  "value": 15.0,
+  "source": "timeseries.csv E4_SEATS 2025-12 季"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_SEATS 本期÷前期",
+  "value": 2.0,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_SEATS 換算一年倍數",
+  "value": 4.0,
+  "source": "(本期÷前期)^(12÷6 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_CRM 本期",
+  "value": 1.2,
+  "source": "ai_rev_basket.csv B_CRM_AF 2026-04"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_CRM 前期",
+  "value": 0.5,
+  "source": "ai_rev_basket.csv B_CRM_AF 2025-10"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_CRM 本期÷前期",
+  "value": 2.4,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_CRM 換算一年倍數",
+  "value": 5.76,
+  "source": "(本期÷前期)^(12÷6 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_ADBE 本期",
+  "value": 0.65,
+  "source": "ai_rev_basket.csv B_ADBE_AIF 2026-08"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_ADBE 前期",
+  "value": 0.25,
+  "source": "ai_rev_basket.csv B_ADBE_AIF 2025-08"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_ADBE 本期÷前期",
+  "value": 2.6,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_ADBE 換算一年倍數",
+  "value": 2.6,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_WDAY 本期",
+  "value": 0.75,
+  "source": "ai_rev_basket.csv B_WDAY_AI 2026-10"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_WDAY 前期",
+  "value": 0.5,
+  "source": "ai_rev_basket.csv B_WDAY_AI 2026-04"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_WDAY 本期÷前期",
+  "value": 1.5,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_BAS_WDAY 換算一年倍數",
+  "value": 2.25,
+  "source": "(本期÷前期)^(12÷6 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GPTPAID 本期",
+  "value": 0.5,
+  "source": "bridge_inputs.csv BR_GptPaid"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GPTPAID 前期",
+  "value": 0.35,
+  "source": "bridge_inputs.csv BR_GptPaidPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GPTPAID 本期÷前期",
+  "value": 1.4285714285714286,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GPTPAID 換算一年倍數",
+  "value": 1.8430886179017707,
+  "source": "(本期÷前期)^(12÷7 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_METAADV 本期",
+  "value": 75.0,
+  "source": "bridge_inputs.csv BR_MetaAdv"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_METAADV 前期",
+  "value": 60.0,
+  "source": "bridge_inputs.csv BR_MetaAdvPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_METAADV 本期÷前期",
+  "value": 1.25,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_METAADV 換算一年倍數",
+  "value": 1.3465216812699272,
+  "source": "(本期÷前期)^(12÷9 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_WAU 本期",
+  "value": 9.0,
+  "source": "bridge_inputs.csv BR_GptWAU"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_WAU 前期",
+  "value": 8.0,
+  "source": "bridge_inputs.csv BR_GptWAUPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_WAU 本期÷前期",
+  "value": 1.125,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_WAU 換算一年倍數",
+  "value": 1.423828125,
+  "source": "(本期÷前期)^(12÷4 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GEMINI 本期",
+  "value": 10.0,
+  "source": "bridge_inputs.csv BR_GeminiMAU"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GEMINI 前期",
+  "value": 6.5,
+  "source": "bridge_inputs.csv BR_GeminiMAUPrev"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GEMINI 本期÷前期",
+  "value": 1.5384615384615385,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_GEMINI 換算一年倍數",
+  "value": 1.5384615384615385,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_NW 本期",
+  "value": 49.49,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_NW 前期",
+  "value": 41.58,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_NW 本期÷前期",
+  "value": 1.1902356902356903,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_NW 換算一年倍數",
+  "value": 1.1902356902356903,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_PEW 本期",
+  "value": 49.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_PEW 前期",
+  "value": 33.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_PEW 本期÷前期",
+  "value": 1.4848484848484849,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_PEW 換算一年倍數",
+  "value": 1.301531729625264,
+  "source": "(本期÷前期)^(12÷18 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_EU 本期",
+  "value": 19.95,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_EU 前期",
+  "value": 13.48,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_EU 本期÷前期",
+  "value": 1.4799703264094954,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_EU 換算一年倍數",
+  "value": 1.4799703264094954,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_RAMP 本期",
+  "value": 56.8,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_RAMP 前期",
+  "value": 43.5,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_RAMP 本期÷前期",
+  "value": 1.3057471264367815,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_RAMP 換算一年倍數",
+  "value": 1.3057471264367815,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_HRS 本期",
+  "value": 5.31,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_HRS 前期",
+  "value": 5.73,
+  "source": "timeseries.csv E3_RPS_HRS 2025Q3"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_HRS 本期÷前期",
+  "value": 0.9267015706806281,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_HRS 換算一年倍數",
+  "value": 0.9267015706806281,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TS 本期",
+  "value": 2.08,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TS 前期",
+  "value": 1.76,
+  "source": "timeseries.csv R1_RPS_TS 2025Q3"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TS 本期÷前期",
+  "value": 1.1818181818181819,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_TS 換算一年倍數",
+  "value": 1.1818181818181819,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_AGENT 本期",
+  "value": 76.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_AGENT 前期",
+  "value": 8.0,
+  "source": "indicators.csv 值欄"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_AGENT 本期÷前期",
+  "value": 9.5,
+  "source": "本期 ÷ 前期"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "V_AGENT 換算一年倍數",
+  "value": 9.5,
+  "source": "(本期÷前期)^(12÷12 個月)"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "回報層 換算一年倍數中位數（1 項）",
+  "value": 1.1818181818181819,
+  "source": "表2 各列換算一年倍數的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "強度層 換算一年倍數中位數（2 項）",
+  "value": 5.213350785340314,
+  "source": "表2 各列換算一年倍數的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "用量層 換算一年倍數中位數（1 項）",
+  "value": 6.666666666666667,
+  "source": "表2 各列換算一年倍數的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "觸及層 換算一年倍數中位數（6 項）",
+  "value": 1.3647876257183906,
+  "source": "表2 各列換算一年倍數的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表2",
+  "label": "金額層 換算一年倍數中位數（7 項）",
+  "value": 2.6,
+  "source": "表2 各列換算一年倍數的中位數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Snowflake 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Datadog 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Palantir 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "CrowdStrike 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Palo Alto Networks 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Trend Micro 趨勢科技 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Salesforce 替代風險分數",
+  "value": 1.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "HubSpot 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Accenture 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Fujitsu 富士通 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "野村總研 NRI 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "AppLovin 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Naver 替代風險分數",
+  "value": 1.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "LY Corp 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Zscaler 替代風險分數",
+  "value": 1.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Fortinet 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Cloudflare 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "MongoDB 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Kakao 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "CyberAgent 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "快手 Kuaishou 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "NEC 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Samsung SDS 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Cognizant 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Adobe 替代風險分數",
+  "value": 2.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "ServiceNow 替代風險分數",
+  "value": 1.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "SAP 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Recruit 瑞可利 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Capcom 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表4",
+  "label": "Thomson Reuters 替代風險分數",
+  "value": 0.0,
+  "source": "subst_risk.csv 分數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2022 人均營收（千美元）",
+  "value": 85.4289944521498,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2022 員工數",
+  "value": 721000.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2023 人均營收（千美元）",
+  "value": 87.46486357435198,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2023 員工數",
+  "value": 733000.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2024 人均營收（千美元）",
+  "value": 83.84556072351421,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2024 員工數",
+  "value": 774000.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2025 人均營收（千美元）",
+  "value": 89.43899486521181,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2025 員工數",
+  "value": 779000.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2026 人均營收（千美元）",
+  "value": 91.13445331695331,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Accenture FY2026 員工數",
+  "value": 814000.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2022 人均營收（千美元）",
+  "value": 54.68055164649592,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2022 員工數",
+  "value": 355300.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2023 人均營收（千美元）",
+  "value": 55.66005176876618,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2023 員工數",
+  "value": 347700.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2024 人均營收（千美元）",
+  "value": 58.59857482185273,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2024 員工數",
+  "value": 336800.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2025 人均營收（千美元）",
+  "value": 60.034129692832764,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Cognizant FY2025 員工數",
+  "value": 351600.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2021 人均營收（千日圓）",
+  "value": 28875.821150254396,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2021 員工數",
+  "value": 124216.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2022 人均營收（千日圓）",
+  "value": 29936.45560436903,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2022 員工數",
+  "value": 124055.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2025 人均營收（千日圓）",
+  "value": 35311.13978407911,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "Fujitsu FY2025 員工數",
+  "value": 99203.0,
+  "source": "subst_it.csv 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "NRI FY2026 人均營收（千日圓）",
+  "value": 48224.69515804428,
+  "source": "subst_it.csv 營收 ÷ 員工數"
+ },
+ {
+  "page": "Adoptonomics",
+  "fig": "表5",
+  "label": "NRI FY2026 員工數",
+  "value": 16894.0,
+  "source": "subst_it.csv 員工數"
+ }
+]

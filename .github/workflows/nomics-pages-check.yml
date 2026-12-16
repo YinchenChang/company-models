@@ -1,0 +1,45 @@
+name: nomics-pages-check
+
+# 五張 Nomics 閱讀頁（tools/nomics_pages/）：從底層資料重新產生，與 repo 內的成品（dist/、ledger/）逐位元組比對。
+# 產生程式或它讀的資料有變動時執行；不一致的處理方式見 tools/nomics_pages/README.md「資料改了之後」。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/nomics_pages/**"
+      - "wattonomics/data/**"
+      - "siliconomics/data/**"
+      - "software_ai/adoptonomics/data/**"
+      - "physical_ai/lines/*/dist/**"
+      - "markets/invest_map/publish_pages.sh"
+      - ".github/workflows/nomics-pages-check.yml"
+  pull_request:
+    paths:
+      - "tools/nomics_pages/**"
+      - "wattonomics/data/**"
+      - "siliconomics/data/**"
+      - "software_ai/adoptonomics/data/**"
+      - "physical_ai/lines/*/dist/**"
+      - "markets/invest_map/publish_pages.sh"
+      - ".github/workflows/nomics-pages-check.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install openpyxl
+      - name: 重新產生並逐位元組比對
+        run: python3 tools/nomics_pages/check.py
+      - name: 發布腳本語法
+        run: bash -n tools/nomics_pages/publish_nomics_pages.sh && bash -n markets/invest_map/publish_pages.sh
