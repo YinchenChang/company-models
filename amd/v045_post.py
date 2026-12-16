@@ -283,7 +283,7 @@ def sens_tp(wb, SJ, V46):
 # ---------- Recon：同口徑註記、反解 ----------
 def recon(wb, SJ, V46):
     RC = wb["Recon"]; G = {}
-    r = lab(RC, "FY2027 資料中心非 GPU 年增 vs 公司伺服器 CPU")
+    r = lab(RC, "FY2027 資料中心非 GPU 年增 vs 公司伺服器")
     RC.cell(r, 10, str(RC.cell(r, 10).value or "") + "（原則 33：模型的非 GPU 含 DPU、FPGA 等，公司說法只指伺服器 CPU；口徑不同，差距只作方向參考）")
     r = RC.max_row + 2
     RC.cell(r, 1, "E. 反解：支持現價與評等翻轉所需的值（v0.4.5 起；原則 4、36）").font = BOLD; r += 1

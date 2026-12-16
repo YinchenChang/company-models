@@ -660,7 +660,7 @@ sech("A. FY2026 錨點與 FY2027–28 vs 公司說法與共識（校準時未使
 rec("FY2026 營收 vs 共識（S&P Global，stockanalysis）", "=cons_rev26", pl("rev", 2026), "stockanalysis（二手）", "另一來源 tickflow 47.15")
 rec("FY2026 EPS vs 共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（二手）", "tickflow 6.81", fmt="0.00")
 rec("FY2027 資料中心營收 vs 公司「逾一倍」（FY2026 錨點 × 2）", "=a26_dc*(1+g_dc27)", pl("dc", 2027), "公司 Q2 2026 法說（二手）", "")
-rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器 CPU 營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
+rec("FY2027 資料中心非 GPU 年增 vs 公司伺服器營收「翻倍」（百分點）", "=g_srv27", lambda s: f"=PL!E{PB[s]['cpu']}/PL!D{PB[s]['cpu']}-1", "公司 Q3 2026 法說（2026-11-03，逐字稿）", "非 GPU 含 DPU、FPGA；基準 65%（自建估計，v0.4.10）", fmt="0.0%", pt=True)
 rec("FY2027 營收 vs 共識（stockanalysis「Revenue Next Year」）", "=cons_rev27", pl("rev", 2027), "stockanalysis（二手）", "tickflow 四季合計 67.1")
 rec("FY2027 EPS vs 共識（stockanalysis 15.76）", "=cons_eps27", pl("eps", 2027), "stockanalysis（二手）", "差距超過 30% 的原因見 README", fmt="0.00")
 rec("FY2027 EPS vs 共識（tickflow 四季合計 11.23）", "=cons_eps27_lo", pl("eps", 2027), "tickflow（二手；可能較舊）", "", fmt="0.00")
