@@ -1,5 +1,24 @@
 # Siliconomics 變更紀錄
 
+## v0.22 r1（2026-12-16；**原地修補、不升版、不改任何既有數值**；`model/20261119_Siliconomics_v0.22.xlsx` 同檔名重建；決策 S60）
+
+- **依據**：Andy 2026-12-16「要補」（對報告《CPU 與 GPU 比例論點檢核》待決事項「Siliconomics 還沒有伺服器 CPU 顆數這一項」的回覆，經專案協調者轉達）。報告：Drive `02-AI供應鏈/報告與規劃/20261216_CPU與GPU比例論點檢核_v1.0.html`。
+- **In 頁新增 M33「伺服器 CPU 出貨顆數」九列**（百萬顆；輸入表 `data/inputs/in.csv`、列位置 `builder/seed/rows_added_v0.22.1.json`）：
+
+  | 鍵 | 2025 | 2026 | 2027 | 標記 |
+  |---|---|---|---|---|
+  | `scpu_gp_<年>` 一般伺服器 CPU | 24.639 | 28.695 | 35.279 | Interested-party |
+  | `scpu_ai_<年>` AI 伺服器 CPU | 3.793 | 5.349 | 9.845 | Interested-party |
+  | `scpu_tot_<年>` 合計 | 28.433 | 34.044（高 37.25） | 45.124（高 52.15） | 2025 Interested-party；2026–27 Derived（分項加總） |
+
+  來源：DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手）。合計的高值＝TrendForce 2026-10-22「2026 年 +31%、2027 年 +40% 以上」× 2025 年 28.433。同一報導的 2027 年合計 4,857.4 萬顆與分項加總 4,512.4 萬顆不符（原因未找到）；基準取分項加總，報導合計寫在說明欄。2028 年以後無外部預測，不填。
+- **Interface**：A 節新增 11 個名稱（`SIF_scpu_gp_25–27`、`SIF_scpu_ai_25–27`、`SIF_scpu_tot_25–27`、`SIF_scpu_tot_26_hi`、`SIF_scpu_tot_27_hi`）；既有名稱無刪除。
+- **沒有任何計算讀取這九列**：不進基準鏈、`crd_k`、Recon、Coord；個股（AMD、Intel、Arm、ABF 載板等）要讀時於各自改版處理。
+- **既有名稱的值**：1,948 個名稱中 1,945 個逐值相同；`SIF_AsmShare_wy`、`SIF_CapOnlineGW_CoWoS_Base`、`SIF_GpuAsicResid_Base` 各有一到三個元素在第 14–15 位有效數字不同（相對差 < 1e-13）。原因不是本次修補：現行活頁簿是 2026-11-19 由 LibreOffice 重算存檔，2026-12-12 起改由 `tools/textdb` 的程式計算，同一份未修改的建置程式以現行流程重建後匯出的快照，這三個名稱就是新值（已驗證：以 main 重建的快照與本版逐名稱相同）。
+- **下游**：以 CI `ai-semis-build` 同一流程重建全部 73 個目標，與成品逐格比對（容差 1e-9）全部相同，0 個重產。
+- **狀態檔**：`baseline_status.json` 只有 `source_sha256`、`generated` 改變；`tools/baseline_coordination/check.py` 0 項不符。Recon 快照未動。
+- **為何不升版**：同 v0.20 r1（決策 S51）。
+
 ## v0.22（2026-11-19；**會改值、正式升版**；`model/20261119_Siliconomics_v0.22.xlsx`；Tokenomics v22.0；Wattonomics v0.3.8；規則 v1.5.3；決策 S59；與 Wattonomics v0.3.8 同一個 PR）
 
 - **依據**：Andy 2026-11-19 13:43「其他照預設。」（全程整理第 2 節 D2）；看過影響分析（`docs/reports/20261118_三層對帳/watt-v038-impact/`）後 15:04「1. 我授權給你存取Github，合併PR。2. 按預設繼續進行。」

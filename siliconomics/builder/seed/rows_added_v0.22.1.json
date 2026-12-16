@@ -1,0 +1,107 @@
+[
+ {
+  "after_section_end": "M32.",
+  "section": "M33. 伺服器 CPU 出貨顆數（v0.22 r1；Andy 2026-12-16「要補」；決策 S60；只新增、不改既有數值；目前沒有任何基準或個股計算讀取）",
+  "rows": [
+   {
+    "id": "scpu_gp_25",
+    "label": "一般伺服器 CPU 出貨顆數 2025",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 24.639,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2025 年一般伺服器 CPU 2,463.9 萬顆",
+    "src2": "交叉參照：TrendForce 2026-10-22（https://www.trendforce.com/presscenter/news/20261022-13279.html）伺服器 CPU 出貨 2026 年 +31%、2027 年 +40% 以上，未給絕對顆數；Mercury Research（Tom's Hardware 2026-06-22 轉述）2025 年 AMD＋Intel 資料中心用 EPYC、Xeon SP 近 2,000 萬顆（只含 x86，口徑較窄）"
+   },
+   {
+    "id": "scpu_gp_26",
+    "label": "一般伺服器 CPU 出貨顆數 2026",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 28.695,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2026 年 2,869.5 萬顆（年增 16.1%）",
+    "src2": "Agent 沙箱等另購的 CPU 機櫃（非 GPU 伺服器內）多半計在本項，DIGITIMES 未拆分：未找到"
+   },
+   {
+    "id": "scpu_gp_27",
+    "label": "一般伺服器 CPU 出貨顆數 2027",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 35.279,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2027 年 3,527.9 萬顆（年增 23.3%）",
+    "src2": "同上"
+   },
+   {
+    "id": "scpu_ai_25",
+    "label": "AI 伺服器 CPU 出貨顆數 2025",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 3.793,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2025 年 AI 伺服器 CPU 379.3 萬顆",
+    "src2": "AI 伺服器 CPU＝加速器伺服器內的主機 CPU（DIGITIMES 口徑；定義細節未揭露）"
+   },
+   {
+    "id": "scpu_ai_26",
+    "label": "AI 伺服器 CPU 出貨顆數 2026",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 5.349,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2026 年 534.9 萬顆（年增 41%）",
+    "src2": "對照本庫加速器顆數 2026 年 15.20 百萬封裝：每 2.8 顆加速器配 1 顆 CPU（HGX 8:2、Trainium3 4:1、NVIDIA NVL72 72:36 的混合）"
+   },
+   {
+    "id": "scpu_ai_27",
+    "label": "AI 伺服器 CPU 出貨顆數 2027",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 9.845,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2027 年 984.5 萬顆（年增 84.1%）",
+    "src2": "對照本庫加速器顆數 2027 年 20.13 百萬封裝：每 2.0 顆加速器配 1 顆 CPU"
+   },
+   {
+    "id": "scpu_tot_25",
+    "label": "伺服器 CPU 出貨顆數合計 2025",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": 28.433,
+    "hi": null,
+    "tag": "Interested-party",
+    "src": "DIGITIMES 研究報告（經濟日報 2026-07-29 轉述，二手：https://udn.com/news/story/7240/9658461）：2025 年全球伺服器 CPU 2,843.3 萬顆（＝一般 2,463.9＋AI 379.3，差 0.1 為四捨五入）",
+    "src2": "交叉參照：TrendForce 2026-10-22（https://www.trendforce.com/presscenter/news/20261022-13279.html）伺服器 CPU 出貨 2026 年 +31%、2027 年 +40% 以上，未給絕對顆數；Mercury Research（Tom's Hardware 2026-06-22 轉述）2025 年 AMD＋Intel 資料中心用 EPYC、Xeon SP 近 2,000 萬顆（只含 x86，口徑較窄）"
+   },
+   {
+    "id": "scpu_tot_26",
+    "label": "伺服器 CPU 出貨顆數合計 2026",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": "=scpu_gp_26+scpu_ai_26",
+    "hi": 37.25,
+    "tag": "Derived",
+    "src": "＝一般 2,869.5 萬＋AI 534.9 萬＝3,404.4 萬顆（DIGITIMES 分項加總；報導未給 2026 合計）",
+    "src2": "高＝TrendForce 2026-10-22「2026 年 +31%」× 2025 年 2,843.3 萬＝3,725 萬顆（兩家口徑可能不同）"
+   },
+   {
+    "id": "scpu_tot_27",
+    "label": "伺服器 CPU 出貨顆數合計 2027",
+    "unit": "百萬顆",
+    "lo": null,
+    "base": "=scpu_gp_27+scpu_ai_27",
+    "hi": 52.15,
+    "tag": "Derived",
+    "src": "＝一般 3,527.9 萬＋AI 984.5 萬＝4,512.4 萬顆（DIGITIMES 分項加總）。同一報導的合計為 4,857.4 萬顆，與分項加總差 345 萬顆，原因未找到；基準取分項加總（可逐項核對）",
+    "src2": "高＝TrendForce「2026 年 +31%、2027 年 +40% 以上」× 2025 年 2,843.3 萬＝5,215 萬顆；DIGITIMES 報導合計 4,857.4 萬顆落在基準與高之間"
+   }
+  ]
+ }
+]
