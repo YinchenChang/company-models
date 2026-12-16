@@ -596,7 +596,7 @@ def main():
         co("s33", "現行係數（S33：2026–27＝1，2028–29＝um28_B／um29_B）", lambda y, col, yy: "=1" if y <= 2027 else f"=um{yy}_B", note="決策 S33；只作『維持現行』年份的係數與情境參照")
         co("cur", "舊取法（原始 × 情境 B 顆數係數；非基準）", lambda y, col, yy: f"={R_('sup', col)}*{R_('s33', col)}",
            note="v0.18 的基準取法（原始顆數 × S33 係數）；只供對照、中間估計 (ii)。現行基準只有 C 節 base（SIF_DeployGW_Base）。Interface：SIF_DeployGW_LegacyS33_<年>（語義明確的新名；v0.21 起相容別名 SIF_DeployGW_Current_<年> 已刪除，決策 S58）")
-        co("dem", "需求側讀數：Wattonomics 換算值（平滑法 x2）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.3.8；siliconomics/tools/baseline_bridge.py → docs/reports/20261119_協調橋接_v0.3.8.xlsx）")
+        co("dem", "需求側讀數：Wattonomics 換算值（平滑法 x2）", lambda y, col, yy: f"=crd_x2_{yy}", bold=True, note="In 頁 M30 crd_x2（Wattonomics v0.4.0；siliconomics/tools/baseline_bridge.py → docs/reports/20261216_協調橋接_v0.4.0.xlsx）")
         COROW["_r"] += 1
         CO.cell(COROW["_r"], 1, "B. 證據狀態（C3；只看狀態、不看數值高低）").font = BOLD; COROW["_r"] += 1
         co("ew", "Wattonomics 證據比例（WIF_Evidence 口徑）", lambda y, col, yy: f"=crd_ew_{yy}", "0.0%")
@@ -1967,6 +1967,7 @@ def main():
         ("v0.1 範圍：(1) Tokenomics v21.7 鏡像（22 個名稱）與下游舊快照差異；(2) 加速器顆數層、記憶體價格路徑、HBM 市場（由 markets/memory/market.py 逐字搬入，數值不變）；(3) 跨模型衝突登錄；(4) Interface、Checks、Decisions。網通、CoWoS、載板、組裝電源散熱、設備依規劃書分段併入。", False),
         ("v0.2：In 頁 Assumed 列全部補上區間、缺來源列補來源；新增 M5 節 2029 平台別顆數成長（單一來源，取代台積電、網通模型的寫死值與 NAND 模型的合計年增）與 Units 頁；Interface 新增 SIF_UnitsPlat_*、SIF_UnitsGrowth29。", False),
         ("v0.3：新增 M6 節（加速器每顆售價、ASIC 核心價、HBM 代購比例；原在 nvidia、avgo 模型）與 M7 節（ASIC 設計服務份額；原在 avgo、mrvl、mediatek、alchip 模型）、ShareTbl 頁（同一平台份額加總 ≤ 100%）；In 頁新增 J 欄第二來源。", False),
+        ("v0.23（2026-12-16；會改值；Andy 2026-12-16 在決定卡選「現在跟進」；決策 S61；對帳單 02-AI供應鏈/對帳/20261216_對帳單_Siliconomics跟進Wattonomics_v0.4.0.md）：讀回 Wattonomics v0.4.0 的換算值 crd_x2（21.052／23.782／26.930／26.159；原 21.052／23.782／28.265／28.478）與 2029 年證據比例 crd_ew_29（0.199／0.229／0.242）；2028、2029 年基準依連續法由 36.193／36.466 變 34.484／33.497（2026、2027 不變）；逐年狀態不變；沒有改任何顆數、單價、份額輸入。報告 docs/reports/20261216_v0.23_build.md。", False),
         ("v0.22 r1（2026-12-16；原地修補、不升版、不改任何既有數值；Andy 2026-12-16「要補」；決策 S60）：In 頁新增 M33 伺服器 CPU 出貨顆數（一般、AI、合計；2025–2027；DIGITIMES，經濟日報轉述），Interface 新增 SIF_scpu_*。目前沒有任何基準或個股計算讀取。", False),
         ("v0.22（2026-11-19；會改值；Andy 2026-11-19 13:43「其他照預設。」、15:04「按預設繼續進行。」；決策 S59；與 Wattonomics v0.3.8 同一個 PR）：讀回 Wattonomics v0.3.8 的換算值 crd_x2（21.052／23.782／28.265／28.478）與證據比例 crd_ew；2028、2029 年基準依連續法由 35.049／35.420 變 36.193／36.466（2026、2027 不變）；逐年狀態不變；沒有改任何顆數、單價、份額輸入。報告 docs/reports/20261119_v0.22_build.md。", False),
         ("v0.21（2026-11-18；會改值；Andy 2026-11-18 21:13／21:20「现在写进去」＋三個條件；決策 S54–S58）：(1) 2027 NVIDIA 加速器顆數改自建估計 6.13 百萬封裝（區間 4.00–8.39；rubin-price 報告），按 #662 修正後組合（Blackwell 2.4：Rubin 6.7：Rubin Ultra 0.3）等比例，券商原值逐字留在說明欄；HBM 截頂係數依 S48 重算＝1（非 NVIDIA 回到原始值）；2026、2028、2029 顆數輸入不動。(2) 2028 待定年份水準改連續法往前延一年（In 頁 M32 crd_pc_28＝1；#661）。(3) 每 GW NVIDIA 內容 GB200、VR200（含 2026）、Rubin Ultra 改＝每封裝 NVIDIA 資料中心營收（In 頁 M28b，NVIDIA 認列口徑）× Tokenomics 每 GW 封裝數（Rubin Ultra 維持對 VR200 的結構比）；Recon D1 的 Rubin、Rubin Ultra 每顆金額同步。(4) Coord 2027 標示加「2027 年 NVIDIA 顆數為自建估計（區間 400–839 萬封裝），2027 年 2 月重估」（Interface SIF_RecoNote_<年>）。(5) 刪除相容別名 SIF_DeployGW_Current_<年>（改讀 SIF_DeployGW_LegacyS33_<年>）。基準部署 GW 2026 不變；2027 39.16 → 30.46、2028 42.23 → 35.05、2029 42.68 → 35.42。", False),

@@ -76,24 +76,24 @@
 "year": 2028,
 "scenario": "B",
 "key": "SK 海力士 2028 B",
-"op_usd_b": 180.8,
-"opm": 0.726,
-"hbm_share": 0.223,
-"bvps": 1354496.81,
-"eps": 402361.69,
-"roe": 0.297
+"op_usd_b": 178.7,
+"opm": 0.725,
+"hbm_share": 0.215,
+"bvps": 1349677.96,
+"eps": 397135.72,
+"roe": 0.294
 },
 {
 "company": "SK 海力士",
 "year": 2029,
 "scenario": "B",
 "key": "SK 海力士 2029 B",
-"op_usd_b": 197.6,
-"opm": 0.721,
-"hbm_share": 0.233,
-"bvps": 1903841.41,
-"eps": 521755.45,
-"roe": 0.274
+"op_usd_b": 193.5,
+"opm": 0.719,
+"hbm_share": 0.218,
+"bvps": 1882952.67,
+"eps": 507598.89,
+"roe": 0.27
 },
 {
 "company": "SK 海力士",
@@ -208,24 +208,24 @@
 "year": 2028,
 "scenario": "B",
 "key": "三星電子 2028 B",
-"op_usd_b": 245.6,
+"op_usd_b": 243.6,
 "opm": 0.709,
-"hbm_share": 0.16,
-"bvps": 260815.87,
-"eps": 67646.43,
-"roe": 0.259
+"hbm_share": 0.154,
+"bvps": 260153.6,
+"eps": 67010.35,
+"roe": 0.258
 },
 {
 "company": "三星電子",
 "year": 2029,
 "scenario": "B",
 "key": "三星電子 2029 B",
-"op_usd_b": 268.8,
-"opm": 0.712,
-"hbm_share": 0.169,
-"bvps": 370347.53,
-"eps": 91629.43,
-"roe": 0.247
+"op_usd_b": 264.6,
+"opm": 0.711,
+"hbm_share": 0.158,
+"bvps": 367257.22,
+"eps": 89778.97,
+"roe": 0.244
 },
 {
 "company": "三星電子",
@@ -340,24 +340,24 @@
 "year": 2028,
 "scenario": "B",
 "key": "美光 2028 B",
-"op_usd_b": 141.3,
+"op_usd_b": 140.5,
 "opm": 0.741,
-"hbm_share": 0.149,
-"bvps": 301.35,
-"eps": 138.99,
-"roe": 0.461
+"hbm_share": 0.145,
+"bvps": 300.96,
+"eps": 138.12,
+"roe": 0.459
 },
 {
 "company": "美光",
 "year": 2029,
 "scenario": "B",
 "key": "美光 2029 B",
-"op_usd_b": 113.3,
-"opm": 0.661,
-"hbm_share": 0.18,
-"bvps": 382.98,
-"eps": 122.84,
-"roe": 0.321
+"op_usd_b": 111.5,
+"opm": 0.659,
+"hbm_share": 0.169,
+"bvps": 381.3,
+"eps": 120.53,
+"roe": 0.316
 },
 {
 "company": "美光",

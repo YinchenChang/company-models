@@ -149,7 +149,7 @@ for y, v in zip(Y4, rawd):
     reg(P, "圖5", f"晶片直接推得對換算值差距 {y}", v, "supply_side ÷ converted − 1")
 # 換算值（years.<年>.converted）是 Siliconomics 建置當時依某一版 Wattonomics 算出、存在 Siliconomics 活頁簿裡的值；
 # 狀態檔的 wattonomics_version 只是「現行 Wattonomics 版本」。兩者不同時（Wattonomics 先升版、Siliconomics 還沒跟進）頁上要說清楚。
-WAT_CONV_VER = "v0.3.9"   # Siliconomics v0.22 建置時讀的 Wattonomics 版本；Siliconomics 跟進新版後改這裡
+WAT_CONV_VER = "v0.4.0"   # Siliconomics v0.23 建置時讀的 Wattonomics 版本；Siliconomics 跟進新版後改這裡
 _wv = ST.get("wattonomics_version", "")
 WAT_CONV_LABEL = WAT_CONV_VER if _wv == WAT_CONV_VER else f"{WAT_CONV_VER}；現行 Wattonomics 已是 {_wv}，新版的換算值要等 Siliconomics 跟進後才會更新"
 cont = [y for y in Y4 if ST["years"][str(y)].get("pending_continuity") or ST["years"][str(y)].get("continuity")]

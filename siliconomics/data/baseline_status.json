@@ -1,15 +1,15 @@
 {
- "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261119_Siliconomics_v0.22.xlsx 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics v0.4.0（20261216_Wattonomics_v0.4.0.xlsx）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
- "source": "20261119_Siliconomics_v0.22.xlsx",
- "source_sha256": "e9cf1a34908e6518478bc2933ceabeb200d0556dbe90b31492ab06394681670d",
+ "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261216_Siliconomics_v0.23.xlsx 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics v0.4.0（20261216_Wattonomics_v0.4.0.xlsx）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
+ "source": "20261216_Siliconomics_v0.23.xlsx",
+ "source_sha256": "1df4b3581822fd78432860c96001e3f44980bfb9372cef2c62d20919faf0bc81",
  "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",
  "generated": "2026-12-16",
  "wattonomics_version": "v0.4.0",
  "wattonomics_source_sha256": "8932d44de6f59f6df62b743a586ca3545c70c7efc94ec8c99b8324f01a1ee9b6",
  "bridge": {
-  "file": "20261216_協調橋接_v0.4.0.xlsx",
-  "sha256": "26dda75a790235293dd168bf4507ab42e83b409a27b2d14086c5abb88e0bff28",
-  "in_title": "In — 輸入（藍字）。來源：20261119_Siliconomics_v0.22.xlsx、20261216_Wattonomics_v0.4.0.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-16。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261119_Siliconomics_v0.22.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
+  "file": "20261216_協調橋接_v0.4.0r1.xlsx",
+  "sha256": "1b0f8fdea912bca8233c8bc30dc1f710ce3e79345a9c8828157526a978ea84e5",
+  "in_title": "In — 輸入（藍字）。來源：20261216_Siliconomics_v0.23.xlsx、20261216_Wattonomics_v0.4.0.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-16。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261216_Siliconomics_v0.23.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
   "note": "timing_cum（GW）＝Bridge g2c、timing_cum_ratio＝g2p；橋接檔於建置當時讀「前一版」Siliconomics 基準（見 in_title），其輸出再餵進本版 In 頁 crd_x2，故來源標示版本落後一版屬設計"
  },
  "threshold": 0.5,
@@ -144,7 +144,7 @@
    "status": "待定",
    "lead": null,
    "label": "待定（水準＝連續法，對帳中）",
-   "converted": 28.265,
+   "converted": 26.93,
    "supply_side": 52.792138191248,
    "legacy_s33": 42.2337105529984,
    "note": null,
@@ -156,16 +156,16 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 36.193354162566,
+   "sil_base": 34.4838856394092,
    "timing_cum": 3.12835709911077,
-   "timing_cum_ratio": 0.0864345726306395,
+   "timing_cum_ratio": 0.0907193908431128,
    "observations": {
     "mid": {
-     "i": 35.9725960228156,
-     "ii": 32.6546347410221,
-     "iii": 40.528569095624,
-     "lo": 31.4640930284961,
-     "hi": 41.6277208071149
+     "i": 35.0571166619634,
+     "ii": 31.7391553801699,
+     "iii": 39.861069095624,
+     "lo": 30.4348327155515,
+     "hi": 41.0200470911029
     },
     "decay": {
      "0": null,
@@ -180,9 +180,9 @@
   "2029": {
    "wattonomics": {
     "evidence_share": {
-     "lo": 0.182,
-     "base": 0.208,
-     "hi": 0.218
+     "lo": 0.199,
+     "base": 0.229,
+     "hi": 0.242
     },
     "prev_has_evidence": false
    },
@@ -197,7 +197,7 @@
    "status": "丙",
    "lead": null,
    "label": "連續法（前一年待定，對帳中）",
-   "converted": 28.478,
+   "converted": 26.159,
    "supply_side": 60.1385917361115,
    "legacy_s33": 51.1178029756948,
    "note": null,
@@ -209,9 +209,9 @@
    "deadline": "2027-02-28",
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
-   "sil_base": 36.4661008258112,
+   "sil_base": 33.4966195485075,
    "timing_cum": 3.75539583961675,
-   "timing_cum_ratio": 0.10298320233236,
+   "timing_cum_ratio": 0.112112681525324,
    "observations": {
     "mid": {
      "i": null,
@@ -221,9 +221,9 @@
      "hi": null
     },
     "decay": {
-     "0": 28.478,
-     "0.5": 32.442177081283,
-     "1": 36.406354162566
+     "0": 26.159,
+     "0.5": 29.9359428197046,
+     "1": 33.7128856394092
     },
     "display_only": true,
     "rule": "v1.5",

@@ -68,27 +68,27 @@
 "key": "2028 B",
 "year": 2028,
 "scenario": "B",
-"ai_rev": 60.7,
-"rev": 227.7,
+"ai_rev": 57.8,
+"rev": 224.8,
 "non_ai_rev": 167.0,
-"ai_share": 0.266,
+"ai_share": 0.257,
 "gm": 0.58,
-"eps": 124.11,
+"eps": 122.55,
 "capex": 90,
-"pe_now": 16.2
+"pe_now": 16.4
 },
 {
 "key": "2029 B",
 "year": 2029,
 "scenario": "B",
-"ai_rev": 64.1,
-"rev": 236.4,
-"non_ai_rev": 172.3,
-"ai_share": 0.271,
+"ai_rev": 58.9,
+"rev": 231.1,
+"non_ai_rev": 172.2,
+"ai_share": 0.255,
 "gm": 0.56,
-"eps": 123.73,
+"eps": 121.0,
 "capex": 95,
-"pe_now": 16.2
+"pe_now": 16.6
 },
 {
 "key": "2027 C",

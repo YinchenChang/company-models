@@ -28,7 +28,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 @media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
 </style></head><body><div class="wrap">
 <header><h1>Siliconomics｜晶片與硬體供應鏈的量、價、瓶頸</h1><p class="sub">第 2 層：把全市場 GW 拆成晶片與零組件。版本 v0.22。這一層多加一張圖（記憶體價格）。讀法：先看圖，再看表；每張下方可展開看算法與來源。</p></header>
-<div class="lead"><h3>先講結論</h3><ol><li><b>量</b>：加速器基準出貨 2026 年 15 百萬顆、2027 年 20 百萬顆，之後回到約 18 百萬顆；NVIDIA 顆數占比 2026 年 50%、2027 年 30%、2029 年 35%（2028 年以後的平台比例是假設），自研晶片在搶量。</li><li><b>瓶頸</b>：2026 年最緊（HBM 售罄、ABF 缺 9%），依模型 2027 年後 CoWoS 與 HBM 都轉鬆。成長快過 GW 的環節是 AI 高速 PCB、AI 銅箔基板 CCL、HBM。</li><li><b>最該追蹤</b>：晶片出貨推得的 GW 比資料中心層高 11%（2026）到 111%（2029），還沒對上；2026 年 NVIDIA 上半年實績也比模型低 27%。這決定 62 檔硬體個股的營收預期是否偏高；另外每季對記憶體合約價。</li></ol></div>
+<div class="lead"><h3>先講結論</h3><ol><li><b>量</b>：加速器基準出貨 2026 年 15 百萬顆、2027 年 20 百萬顆，之後回到約 18 百萬顆；NVIDIA 顆數占比 2026 年 50%、2027 年 30%、2029 年 35%（2028 年以後的平台比例是假設），自研晶片在搶量。</li><li><b>瓶頸</b>：2026 年最緊（HBM 售罄、ABF 缺 9%），依模型 2027 年後 CoWoS 與 HBM 都轉鬆。成長快過 GW 的環節是 AI 高速 PCB、AI 銅箔基板 CCL、HBM。</li><li><b>最該追蹤</b>：晶片出貨推得的 GW 比資料中心層高 11%（2026）到 130%（2029），還沒對上；2026 年 NVIDIA 上半年實績也比模型低 27%。這決定 62 檔硬體個股的營收預期是否偏高；另外每季對記憶體合約價。</li></ol></div>
 <div class="tiles"><div class="tile"><div class="k">2027 加速器出貨</div><div class="v">20.1 <span class="u">百萬顆</span></div><div class="n">基準</div></div><div class="tile"><div class="k">NVIDIA 顆數占比 2027</div><div class="v">30% <span class="u"></span></div><div class="n">2026 年 50%</div></div><div class="tile"><div class="k">HBM 需求÷供給 2027</div><div class="v">87% <span class="u"></span></div><div class="n">2026 年 100%</div></div><div class="tile"><div class="k">兩層差距 2027</div><div class="v">28% <span class="u"></span></div><div class="n">晶片層高於資料中心層</div></div></div>
 <nav><a href="#c1">圖1 顆數</a><a href="#c1b">圖1b 金額</a><a href="#c2">圖2 環節成長</a><a href="#c3">圖3 瓶頸</a><a href="#c4">圖4 HBM</a><a href="#c5">圖5 對帳</a><a href="#c6">圖6 記憶體價格</a><a href="#t1">表1 顆數</a><a href="#t2">表2 市場</a><a href="#t3">表3 瓶頸</a><a href="#t4">表4 HBM</a><a href="#t5">表5 對帳</a></nav>
 <section class="card" id="c1">
@@ -269,7 +269,7 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <details><summary>怎麼算的、資料從哪來</summary><p>出貨＝基準加速器顆數 × 每顆 HBM 容量 × 1.15（毛需求係數，假設值）；供給：2026 年因三家記憶體廠都稱售罄，模型直接設成等於當年需求，2027 年起用成長率推算。1 EB＝10 億 GB。價格與市場金額見表 4。</p><p class="src">來源：Siliconomics v0.22 快照：SIF_HBM_SupplyEB、SIF_HBM_ShipEB_Base、SIF_HBM_Price_Base、SIF_HBM_Mkt_Base（五格＝2025–2029）。</p></details>
 </section><section class="card" id="c5">
 <div class="kind">圖 5｜上下兩層對不對得上</div><h2>從晶片出貨推的 GW，和從資料中心推的 GW 一樣嗎？</h2>
-<p class="take">不一樣。直接從晶片出貨推，2028 年是 <b>53 GW</b>，比資料中心那一層的 28 GW 高 <b>87%</b>（2026 年高 11%、2027 年 28%、2029 年 111%）。意思是：<b>供應鏈的出貨預期，比已經看得到的資料中心建設多，而且越遠差越多</b>。因為還沒對上，晶片層目前對 2028–2029 年採用折衷的基準（36 GW，比資料中心層高 28%）。硬體個股模型讀的是這個基準；如果最後是資料中心那一層對，硬體個股的營收預期還要下修。</p>
+<p class="take">不一樣。直接從晶片出貨推，2028 年是 <b>53 GW</b>，比資料中心那一層的 27 GW 高 <b>96%</b>（2026 年高 11%、2027 年 28%、2029 年 130%）。意思是：<b>供應鏈的出貨預期，比已經看得到的資料中心建設多，而且越遠差越多</b>。因為還沒對上，晶片層目前對 2028–2029 年採用折衷的基準（34 GW，比資料中心層高 28%）。硬體個股模型讀的是這個基準；如果最後是資料中心那一層對，硬體個股的營收預期還要下修。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="224.0" y="34" width="486.0" height="302" class="fc"/>
 <text x="230.0" y="47" class="fcl">預估 →</text>
@@ -302,21 +302,21 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 <text x="326.3" y="240.2" class="val" text-anchor="middle">23.8</text>
 <rect x="436.0" y="136.7" width="19.3" height="199.3" rx="2" fill="#c9d3df" data-tip="由晶片出貨直接推得｜2028｜52.8 年新增 IT GW"/>
 <text x="445.7" y="130.7" class="val" text-anchor="middle">52.8</text>
-<rect x="457.3" y="199.4" width="19.3" height="136.6" rx="2" fill="#257de0" data-tip="晶片層現行基準｜2028｜36.2 年新增 IT GW"/>
-<text x="467.0" y="193.4" class="val" text-anchor="middle">36.2</text>
-<rect x="478.7" y="229.3" width="19.3" height="106.7" rx="2" fill="#f47230" data-tip="資料中心層換算｜2028｜28.3 年新增 IT GW"/>
-<text x="488.3" y="223.3" class="val" text-anchor="middle">28.3</text>
+<rect x="457.3" y="205.8" width="19.3" height="130.2" rx="2" fill="#257de0" data-tip="晶片層現行基準｜2028｜34.5 年新增 IT GW"/>
+<text x="467.0" y="199.8" class="val" text-anchor="middle">34.5</text>
+<rect x="478.7" y="234.3" width="19.3" height="101.7" rx="2" fill="#f47230" data-tip="資料中心層換算｜2028｜26.9 年新增 IT GW"/>
+<text x="488.3" y="228.3" class="val" text-anchor="middle">26.9</text>
 <rect x="598.0" y="109.0" width="19.3" height="227.0" rx="2" fill="#c9d3df" data-tip="由晶片出貨直接推得｜2029｜60.1 年新增 IT GW"/>
 <text x="607.7" y="103.0" class="val" text-anchor="middle">60.1</text>
-<rect x="619.3" y="198.3" width="19.3" height="137.7" rx="2" fill="#257de0" data-tip="晶片層現行基準｜2029｜36.5 年新增 IT GW"/>
-<text x="629.0" y="192.3" class="val" text-anchor="middle">36.5</text>
-<rect x="640.7" y="228.5" width="19.3" height="107.5" rx="2" fill="#f47230" data-tip="資料中心層換算｜2029｜28.5 年新增 IT GW"/>
-<text x="650.3" y="222.5" class="val" text-anchor="middle">28.5</text>
+<rect x="619.3" y="209.6" width="19.3" height="126.4" rx="2" fill="#257de0" data-tip="晶片層現行基準｜2029｜33.5 年新增 IT GW"/>
+<text x="629.0" y="203.6" class="val" text-anchor="middle">33.5</text>
+<rect x="640.7" y="237.2" width="19.3" height="98.8" rx="2" fill="#f47230" data-tip="資料中心層換算｜2029｜26.2 年新增 IT GW"/>
+<text x="650.3" y="231.2" class="val" text-anchor="middle">26.2</text>
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#c9d3df"/><text x="733" y="48" class="lab">由晶片出貨直接推得</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="68" class="lab">晶片層現行基準</text>
 <rect x="718" y="79" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="88" class="lab">資料中心層換算</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>三根柱子：(1) 由晶片出貨直接推得＝加速器顆數與每顆功耗推得的年新增上線 GW；(2) 晶片層現行基準＝2026–2027 年等於 (1)，2028–2029 年因兩層還沒對上，改用「連續法」（前一年基準 × 資料中心層的成長率），所以這幾年與資料中心層的差距百分比固定相同，是算法的結果，不是獨立證據；(3) 資料中心層換算＝Wattonomics（v0.3.9；現行 Wattonomics 已是 v0.4.0，新版的換算值要等 Siliconomics 跟進後才會更新）的年新增 GW 調整成與晶片層相同口徑後的值。差距一律是「晶片層 ÷ 資料中心層 − 1」。</p><p class="src">來源：siliconomics/data/baseline_status.json：years.&lt;年&gt;.supply_side、sil_base、converted、label。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>三根柱子：(1) 由晶片出貨直接推得＝加速器顆數與每顆功耗推得的年新增上線 GW；(2) 晶片層現行基準＝2026–2027 年等於 (1)，2028–2029 年因兩層還沒對上，改用「連續法」（前一年基準 × 資料中心層的成長率），所以這幾年與資料中心層的差距百分比固定相同，是算法的結果，不是獨立證據；(3) 資料中心層換算＝Wattonomics（v0.4.0）的年新增 GW 調整成與晶片層相同口徑後的值。差距一律是「晶片層 ÷ 資料中心層 − 1」。</p><p class="src">來源：siliconomics/data/baseline_status.json：years.&lt;年&gt;.supply_side、sil_base、converted、label。</p></details>
 </section><section class="card" id="c6">
 <div class="kind">圖 6｜記憶體價格</div><h2>一般 DRAM 與 NAND 的合約價，漲到哪裡了？之後怎麼假設？</h2>
 <p class="take">以 2025 年第一季＝100，一般 DRAM 合約價到 2026 年底累計漲到（2026 年第四季是預估值，尚未實現） <b>658</b>（約 6.6 倍），NAND 漲到 597。2027 年以後是本層的假設路徑：DRAM 在 27Q2 見高點 705 後回落，28Q4 落到谷底 300（比高點低 57%），2029 年底回升到 351；NAND 到 2029 年底為 203。<b>記憶體個股的獲利對這條假設路徑最敏感</b>，每季要拿實際合約價來對。</p>
@@ -413,10 +413,10 @@ footer{color:var(--ink2);font-size:13px;margin-top:26px}
 </section><section class="card" id="t5">
 <div class="kind">表 5｜對帳狀態</div><h2>圖 5 的數字，加上每一年的證據比例與狀態</h2>
 <p class="take">有公司實績可對的有兩點。2025 年：資料中心層推得的 NVIDIA 營收是實績的 <b>1.08 倍</b>，檢查通過。2026 年：NVIDIA 上半年資料中心營收實績 $164B，比模型同期間的 $224B 低 <b>27%</b>，<b>檢查沒過</b>，已裁定暫時維持現行、2027-02-28 前（NVIDIA 年度財報後）重判。證據比例不到一半的年份：晶片層是 2027、2028、2029，資料中心層是 2027、2029。目前有 <b>62 檔</b>硬體個股模型的產業量讀自晶片層基準，都受這個判定影響。</p>
-<div class="tw"><table><thead><tr><th class="">年</th><th class="n">晶片層基準（GW）</th><th class="n">資料中心層換算（GW）</th><th class="n">差距</th><th class="n">資料中心層證據比例</th><th class="n">晶片層證據比例</th><th class="n">狀態</th><th class="n">重判期限</th></tr></thead><tbody><tr><td class="">2026</td><td class="n">23.4</td><td class="n">21.1</td><td class="n">11%</td><td class="n">86%</td><td class="n">79%</td><td class="n">有條件一致</td><td class="n">2027-02-28</td></tr><tr><td class="">2027</td><td class="n">30.5</td><td class="n">23.8</td><td class="n">28%</td><td class="n">47%</td><td class="n">45%</td><td class="n">待定（對帳中）</td><td class="n">2027-02-28</td></tr><tr><td class="">2028</td><td class="n">36.2</td><td class="n">28.3</td><td class="n">28%</td><td class="n">52%</td><td class="n">24%</td><td class="n">待定（水準＝連續法，對帳中）</td><td class="n">2027-02-28</td></tr><tr><td class="">2029</td><td class="n">36.5</td><td class="n">28.5</td><td class="n">28%</td><td class="n">21%</td><td class="n">8%</td><td class="n">連續法（前一年待定，對帳中）</td><td class="n">2027-02-28</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th class="">年</th><th class="n">晶片層基準（GW）</th><th class="n">資料中心層換算（GW）</th><th class="n">差距</th><th class="n">資料中心層證據比例</th><th class="n">晶片層證據比例</th><th class="n">狀態</th><th class="n">重判期限</th></tr></thead><tbody><tr><td class="">2026</td><td class="n">23.4</td><td class="n">21.1</td><td class="n">11%</td><td class="n">86%</td><td class="n">79%</td><td class="n">有條件一致</td><td class="n">2027-02-28</td></tr><tr><td class="">2027</td><td class="n">30.5</td><td class="n">23.8</td><td class="n">28%</td><td class="n">47%</td><td class="n">45%</td><td class="n">待定（對帳中）</td><td class="n">2027-02-28</td></tr><tr><td class="">2028</td><td class="n">34.5</td><td class="n">26.9</td><td class="n">28%</td><td class="n">52%</td><td class="n">24%</td><td class="n">待定（水準＝連續法，對帳中）</td><td class="n">2027-02-28</td></tr><tr><td class="">2029</td><td class="n">33.5</td><td class="n">26.2</td><td class="n">28%</td><td class="n">23%</td><td class="n">8%</td><td class="n">連續法（前一年待定，對帳中）</td><td class="n">2027-02-28</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>證據比例＝該年數字中有公司公布、合約或站點支撐的部分。狀態由三層基準協調規則判定（證據比例門檻為一半）。2028–2029 年的晶片層基準是連續法的值，見圖 5 說明。</p><p class="src">來源：siliconomics/data/baseline_status.json：years、c0_actuals、hardware_companies。</p></details>
 </section>
-<footer>資料：Siliconomics v0.22 快照（20261119_Siliconomics_v0.22.xlsx）與 baseline_status.json（產生日 2026-12-16）。圖 5 與表 5 的資料中心層數字出自 Wattonomics v0.3.9；現行 Wattonomics 已是 v0.4.0，新版的換算值要等 Siliconomics 跟進後才會更新。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現基準值。圖上灰底的「預估」區從 2027 年起；2026 年的值多數也是估計而不是全年實績。</footer></div><div id="tip"></div><script>
+<footer>資料：Siliconomics v0.22 快照（20261119_Siliconomics_v0.22.xlsx）與 baseline_status.json（產生日 2026-12-16）。圖 5 與表 5 的資料中心層數字出自 Wattonomics v0.4.0。本頁所有數字由程式自快照讀出或換算，未手寫。只呈現基準值。圖上灰底的「預估」區從 2027 年起；2026 年的值多數也是估計而不是全年實績。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
 tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
