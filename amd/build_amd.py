@@ -1065,6 +1065,8 @@ if not (os.environ.get("COORD_RUN") == "1" or os.environ.get("AMD_OVERRIDE")):  
     print(px1120_post.apply(wb))
     import v0410_post  # noqa: E402   # v0.4.10：FY2027 資料中心 CPU 成長基準依公司 Q3 2026 法說重新檢討
     print(v0410_post.apply(wb))
+    import v0411_post  # noqa: E402   # v0.4.11：FY2026 GPU／非 GPU 拆分與第四季分部假設對齊公司 Q3 2026 法說
+    print(v0411_post.apply(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amd")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMD_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
