@@ -34,6 +34,28 @@ def PC(v, d=1):
     return "—" if v is None else pct(v, d)
 
 
+def RR(sheet, prefix, col="A"):
+    """依 A 欄標籤（開頭相符、唯一）找列號：模型改版會插列（v5.0.9 Sens 頁多兩列，原寫死 C39 變成 KeyError），不寫死列號。"""
+    hits = [r for r in range(1, 600) if str(wb.raw(sheet, f"A{r}") or "").startswith(prefix)]
+    assert len(hits) == 1, (sheet, prefix, hits)
+    return hits[0]
+
+
+def C(sheet, prefix, col):
+    return f"{col}{RR(sheet, prefix)}"
+
+
+r_delay = RR("Sens", "融資受限：建置延後一年")
+r_k = RR("Sens", "定價倍數 k 調整")
+r_mult = RR("Sens", "Comparable 倍數 ±20%")
+r_claim = RR("Sens", "J4")
+r_altnd = RR("Sens", "同業淨負債改用 MarketScreener")
+r_snap = RR("Sens", "快照檢查：data/sens_v50.json")
+r_status = RR("Sens", "模型狀態")
+r_bid = RR("Sens", "build_id")
+c_wdcf = C("In", "w_dcf", "E")
+
+
 # ───────── 基本數字 ─────────
 px = N("橫幅", "現價", "Val", "C4")
 px_date = re.search(r"(\d{4}-\d{2}-\d{2}) 收盤", S("橫幅", "現價說明", "Val", "F4")).group(1)
@@ -46,15 +68,15 @@ gap_pt = N("橫幅", "距最近級距邊界（百分點，小數）", "Val", "C7
 tp_dcf = N("估值", "DCF 目標價", "Val", "C99")
 tp_cmp = N("估值", "Comparable 目標價", "Val", "C100")
 tp_cons = N("估值", "市場共識目標價", "Val", "C102")
-w_dcf = N("估值", "DCF 權重", "In", "E133")
+w_dcf = N("估值", "DCF 權重", "In", c_wdcf)
 mult = N("估值", "同業中位數倍數", "Val", "D45")
 mult_up = N("估值", "升一級所需同業倍數", "Val", "C89")
 mult_dn = N("估值", "降一級所需同業倍數", "Val", "C90")
 gate = row("收支", "收支關卡 FY2026–FY2030 自由現金流合計", "Fund", 5, "CDE", SC)
 tpS = row("估值", "情境目標價", "Val", 60, "CDE", SC)
 wacc = N("估值", "WACC", "Val", "C9")
-build_id = S("資料狀態", "build_id", "Sens", "D56")
-status = S("資料狀態", "模型狀態", "Sens", "D55")
+build_id = S("資料狀態", "build_id", "Sens", f"D{r_bid}")
+status = S("資料狀態", "模型狀態", "Sens", f"D{r_status}")
 ver = build_id.split("-")[0]
 bnd_dn = reg(P, "橫幅", "降一級的目標價邊界（現價 ×0.75）", px * 0.75, "本頁計算：Val!C4 × 0.75")
 bnd_up = reg(P, "橫幅", "升一級的目標價邊界（現價 ×1.25）", px * 1.25, "本頁計算：Val!C4 × 1.25")
@@ -83,17 +105,17 @@ def rspan(r):
 
 
 # ───────── 1 命題與核心問題 ─────────
-delay_tp = N("圖1", "建置延後一年的加權目標價", "Sens", "C39")
-delay_txt = S("圖1", "建置延後一年的路徑", "Sens", "B39")
+delay_tp = N("圖1", "建置延後一年的加權目標價", "Sens", f"C{r_delay}")
+delay_txt = S("圖1", "建置延後一年的路徑", "Sens", f"B{r_delay}")
 delay_mw = [float(x.replace(",", "")) for x in re.findall(r"[\d,]{4,}", delay_txt)]
 assert len(delay_mw) == 4
-k_lo = N("圖1", "每 MW 收入 ×0.9", "Sens", "C6"); k_hi = N("圖1", "每 MW 收入 ×1.2", "Sens", "E6")
-m_lo = N("圖1", "同業倍數 −20%", "Sens", "C38"); m_hi = N("圖1", "同業倍數 +20%", "Sens", "E38")
-claim_tp = N("圖1", "新增產能改用公司宣稱價格", "Sens", "E10")
+k_lo = N("圖1", "每 MW 收入 ×0.9", "Sens", f"C{r_k}"); k_hi = N("圖1", "每 MW 收入 ×1.2", "Sens", f"E{r_k}")
+m_lo = N("圖1", "同業倍數 −20%", "Sens", f"C{r_mult}"); m_hi = N("圖1", "同業倍數 +20%", "Sens", f"E{r_mult}")
+claim_tp = N("圖1", "新增產能改用公司宣稱價格", "Sens", f"E{r_claim}")
 wtxt = S("圖1", "情境權重說明", "Val", "F64")
 wS = [float(x) / 100 for x in re.search(r"情境 (\d+)%／(\d+)%／(\d+)%", wtxt).groups()]
 assert abs(sum(w * t for w, t in zip(wS, tpS)) - tp) < 1e-6
-delay_single = reg(P, "圖1", "基準情境延後一年的單一情境目標價（反推）", (delay_tp - wS[0] * tpS[0] - wS[2] * tpS[2]) / wS[1], "本頁計算：（Sens!C39 − 25% × Val!C60 − 25% × Val!E60）÷ 50%")
+delay_single = reg(P, "圖1", "基準情境延後一年的單一情境目標價（反推）", (delay_tp - wS[0] * tpS[0] - wS[2] * tpS[2]) / wS[1], f"本頁計算：（Sens!C{r_delay} − 25% × Val!C60 − 25% × Val!E60）÷ 50%")
 cases = [
     ("三情境加權＝模型目標價", tp),
     ("量：樂觀情境單獨（2030 年底 8 GW）", tpS[0]),
@@ -131,7 +153,7 @@ c1 = card("c1", "圖 1｜本頁最重要的一張", "把「量」換掉，評等
           hbar_chart([cases[i] for i in KEY1], "美元", colors=[RCOL[c_rate[i]] for i in KEY1], ref=(px, f"現價 {fmt(px, 2)}"), ml=300) +
           fold(table(["讀法", "目標價（美元）", "相對現價", "只看估值的評等", "套收支關卡後"], c_rows), "展開全部 11 種讀法與評等"),
           f"口徑：「單獨」＝只看那一個情境的目標價（模型同一次計算的情境值）；「三情境加權」＝樂觀 {pct(wS[0])}／基準 {pct(wS[1])}／保守 {pct(wS[2])} 加權，評等依加權值判定。價與倍數各列都是模型換掉該輸入後整本重算的三情境加權值。延後一年一案模型只後移基準情境的路徑、另兩個情境不動，只給了加權值 {fmt(delay_tp, 2)}；「單獨（反推）」是本頁用加權公式倒推的，模型沒有直接輸出。延後一年影響這麼大，是因為同業比較法用的是 FY2028 的 EBITDA，上線慢一年，那一年的 EBITDA 就少一截，而淨負債照扣。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。收支關卡：FY2026–FY2030 自由現金流合計為負就不能列買進；這裡每一案的基準情境合計都是負的（模型敏感度頁收支欄；「只看同業比較」一列沿用基準的 {fmt(gate[1], 1)} 十億美元），所以估值評等算出買進以上的，一律改列「收支不足」。顏色＝套關卡後的評等。量的三個情境共用同一組各世代單價與成本，只有在役 MW 路徑不同。另有一案沒有畫進圖：新增產能若照公司宣稱的每 MW 年收入計價，目標價 {fmt(claim_tp, 0)} 美元，尺度差太多，見表 5。",
-          "Val!C60:E60、C64、C100、C4；Sens!C6、E6、C38、E38、C39、E10；Fund!C5:E5。")
+          f"Val!C60:E60、C64、C100、C4；Sens!C{r_k}、E{r_k}、C{r_mult}、E{r_mult}、C{r_delay}、E{r_claim}；Fund!C5:E5。")
 
 c2 = card("c2", "圖 2", "資料中心層現在給 CoreWeave 的量，落在哪一個情境？",
           f"<b>比模型的基準情境低、上線也慢</b>：Wattonomics 主路徑讀 CoreWeave 2030 年底在役 {F(gwL[4], 2)} GW，比基準情境 {F(mwB[4] / 1000, 1)} GW 少 {pct(-layer_vs_B)}。四條模型路徑中它最接近「延後一年」：2029–2030 年幾乎重合，2027、2028 年比延後一年高 {pct(dl[0])}、{pct(dl[1])}。<b>推論</b>：單看這條路徑，目標價會落在延後一年（約 {fmt(delay_single, 1)} 美元）與基準情境（{fmt(tpS[1], 1)} 美元）之間，較靠近前者，偏向放空（邊界 {fmt(bnd_dn, 2)} 美元）；模型沒有照這條路徑重跑過。",
@@ -172,7 +194,7 @@ c3 = card("c3", "圖 3", "四個目標價各是多少，離現價多遠？",
           f"<b>現金流折現是 0 美元</b>（三個情境企業價值都是負的），同業比較 {fmt(tp_cmp, 2)} 美元，各占一半得加權目標價 {fmt(tp, 2)} 美元。上檔 {spct(up)}＝現金流折現貢獻 {spct(a_dcf)}＋同業比較貢獻 {spct(a_cmp)}。市場共識 {fmt(tp_cons, 0)} 美元是 {cons_date} 的數字，早於股價大跌，只能當歷史對照。",
           hbar_chart(four, "美元", colors=[C[0], C[1], "#191919", C[6]], ref=(px, f"現價 {fmt(px, 2)}（{px_date}）"), ml=260),
           f"① 三情境現金流折現的股權價值都是負值，依有限責任取 0。② 同業前瞻企業價值 ÷ EBITDA 中位數 {fmt(mult, 2)} 倍 × FY2028 調整後 EBITDA，扣淨負債、除以股數，折回目標價時點；樂觀 25%／基準 50%／保守 25% 加權。③＝① × {pct(w_dcf)}＋② × {pct(1 - w_dcf)}（權重為 Assumed）。④ 為賣方平均（Interested-party）。目標價時點＝現價日後 12 個月。",
-          "Val!C99:C102、C73、C74、D45；In!E133。")
+          f"Val!C99:C102、C73、C74、D45；In!{c_wdcf}。")
 
 fy = ["FY2026 第四季", "FY2027", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032"]
 dcf_rows = []
@@ -195,7 +217,7 @@ for r in (38, 39, 40):
 v = row("表3", "CoreWeave 自身", "Val", 44, "CDGHJ", ["企業價值", "倍數", "EBITDA 率", "淨負債÷EBITDA", "營收成長"])
 peers.append(["CoreWeave 自身（對照，不進中位數）", F(v[0], 1), F(v[1], 2), PC(v[2], 0), F(v[3], 2), PC(v[4], 0)])
 own_mult = v[1]
-alt_mult = N("表3", "替代口徑中位數", "Val", "D43"); alt_tp = N("表3", "替代口徑加權目標價", "Sens", "E37")
+alt_mult = N("表3", "替代口徑中位數", "Val", "D43"); alt_tp = N("表3", "替代口徑加權目標價", "Sens", f"E{r_altnd}")
 t3 = tcard("t3", "表 3", "同業比較法用了哪些同業、倍數多少？",
           f"三家同業，中位數 {fmt(mult, 2)} 倍<b>剛好就是 Nebius 一家的數字</b>；倍數降到 {fmt(mult_dn, 2)} 倍評等就降一級，升一級要 {fmt(mult_up, 2)} 倍。同業淨負債換一個口徑，中位數變 {fmt(alt_mult, 2)} 倍、加權目標價 {fmt(alt_tp, 2)} 美元。",
           table(["同業", "企業價值（十億美元）", "企業價值 ÷ 未來一年 EBITDA（倍）", "EBITDA 率", "淨負債 ÷ EBITDA（倍）", "下一年營收成長"], peers),
@@ -394,7 +416,7 @@ t12 = tcard("t12", "表 12", "模型讀了哪一版的上游資料？和公司�
 sec8 = sec("s8", "8　對帳", "") + t11 + t12
 
 # ───────── 9 資料狀態 ─────────
-chk = [("分部合計 − 合併營收（損益頁）", "PL", "J5"), ("加權上檔三段相加 − 上檔空間", "Val", "C76"), ("外部融資 − 三項合計（基準情境）", "Fund", "D17"), ("FY2030 累計自由現金流 − 收支關卡", "CF", "H114"), ("債務逐檔合計 − 10-Q 本金", "Debt", "E26"), ("敏感度快照基準 − 現值", "Sens", "C41"), ("反解快照基準 − 現值", "RevDCF", "C9"), ("營收前三季實績 − 命題頁實績", "Coord", "D54")]
+chk = [("分部合計 − 合併營收（損益頁）", "PL", "J5"), ("加權上檔三段相加 − 上檔空間", "Val", "C76"), ("外部融資 − 三項合計（基準情境）", "Fund", "D17"), ("FY2030 累計自由現金流 − 收支關卡", "CF", "H114"), ("債務逐檔合計 − 10-Q 本金", "Debt", "E26"), ("敏感度快照基準 − 現值", "Sens", f"C{r_snap}"), ("反解快照基準 − 現值", "RevDCF", "C9"), ("營收前三季實績 − 命題頁實績", "Coord", "D54")]
 chk_rows = []
 for nm, sh, ce in chk:
     v = N("表13", nm, sh, ce)
@@ -408,7 +430,7 @@ t13 = tcard("t13", "表 13", "模型自己的核對列都通過嗎？這份資�
            f"模型版本 {ver}，建置代號 {build_id}，狀態 <b>{status}</b>（＝敏感度快照與現行輸入一致）。數字核對列全數為 0；核對列中唯一不通過的是現金流折現有效性（三情境企業價值都不大於 0），另有槓桿警戒（表 9）。<b>股價停在 {px_date}</b>（{fmt(px, 2)} 美元）；{px2_date} 收盤是 {fmt(px2, 2)} 美元，若只換現價、其他不動，上檔 {spct(up2)}，離放空邊界更近。",
            table(["核對列（應為 0）", "值", "結果"], chk_rows) + table(["資料項", "資料日期"], dates, num_from=9),
            f"核對列取自模型各頁。「只換現價」是本頁的簡化計算：同業比較目標價用的同業股價也停在 {px_date}，同業股價變動後目標價也會變，所以這個數字只表示方向。",
-           "PL!J5；Val!C76、C80、F5、A102；Fund!D17；CF!H114；Debt!E26；Sens!C41、D55、D56；RevDCF!C9；Coord!D54；markets/prices/closes_latest.csv。")
+           f"PL!J5；Val!C76、C80、F5、A102；Fund!D17；CF!H114；Debt!E26；Sens!C{r_snap}、D{r_status}、D{r_bid}；RevDCF!C9；Coord!D54；markets/prices/closes_latest.csv。")
 inval = box("什麼情況會推翻「中立」（可觀察）", [
     f"<b>往下（放空）</b>：加權目標價跌破 {fmt(bnd_dn, 2)} 美元即降一級，現在只高出 {fmt(tp - bnd_dn, 2)} 美元。會造成的情況：同業倍數由 {fmt(mult, 2)} 倍降到 {fmt(mult_dn, 2)} 倍以下；每 MW 年收入比模型低 {pct(-wb.raw('RevDCF', 'I7'), 1)}；建置延後一年；或股價自己漲過 {fmt(reg(P, '失效', '使上檔＝−25% 的股價', tp / 0.75, '本頁計算：Val!C64 ÷ 0.75'), 2)} 美元而模型不變（{px2_date} 收盤 {fmt(px2, 2)} 美元，只差 {pct(reg(P, '失效', '最新收盤距該股價', tp / 0.75 / px2 - 1, '本頁計算'), 1)}，這是最近的觸發點）。",
     f"<b>往上</b>：估值評等升一級要同業倍數 {fmt(mult_up, 2)} 倍或 FY2030 每 MW 年收入 {fmt(wb.raw('RevDCF', 'G6'), 2)} 百萬美元；但<b>收支關卡不過，最多列「收支不足」，不會是買進</b>。要真正翻多，得先看到五年自由現金流轉正，敏感度頁沒有任何一案做得到。",

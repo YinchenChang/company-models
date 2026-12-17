@@ -30,5 +30,6 @@ python3 tools/segment_check/check_segments.py coreweave
 python3 coreweave/scripts/make_html_json.py "$WD/rowmap.json"
 python3 tools/company_html/build_company_html.py coreweave
 python3 tools/company_html/check_company_html.py coreweave
+python3 tools/model_governance/version_table.py coreweave --update   # repo README 版本表由成品產生（每週換價後現價、目標價會變；2026-12-17）
 python3 tools/model_governance/check_governance.py "coreweave/dist/$OUTNAME" --html "coreweave/dist/${OUTNAME%.xlsx}.html" --display coreweave
 python3 tools/model_governance/check_rating_gate.py "coreweave/dist/$OUTNAME" --strict        # 原則 63：收支關卡不通過不得為買進

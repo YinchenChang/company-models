@@ -1,5 +1,6 @@
 # Alphabet v0.3 成品核對：公式錯誤 0、Q 頁實績核對 0、PL 分部核對（三情境 × 全部年度）0、Seg 核對 0、敏感度未過期、固定列標籤存在。
 # 用法：python3 alphabet/check_v03.py <重算後的 xlsx>；失敗時非零結束。
+import re
 import sys
 import openpyxl
 
@@ -42,7 +43,8 @@ cf = wb["CF"]
 V = wb["Val"]
 need = ["目標價（DCF 與 Comparable 加權）", "上檔空間：加權目標價", "投資建議", "上檔空間級距", "DCF 目標價（情境加權）", "Comparable 目標價（市場主流同業法）",
         "價格帶（DCF 不如預期～順利）", "現價（2026-11-20 收盤）", "市場共識目標價"]
-labs = {V.cell(r, 1).value: r for r in range(1, V.max_row + 1)}
+# 每週換價會把「現價（2026-11-20 收盤）」的日期換成最新收盤日（tools/weekly_px）；比對列名時日期一律視同錨點日
+labs = {re.sub(r"現價（\d{4}-\d{2}-\d{2} 收盤）", "現價（2026-11-20 收盤）", str(V.cell(r, 1).value)) if V.cell(r, 1).value else None: r for r in range(1, V.max_row + 1)}
 for n in need:
     if n not in labs: fail.append(f"Val 缺列「{n}」")
 if "收支關卡：自由現金流扣股利（五年合計）" not in {cf.cell(r, 1).value for r in range(1, cf.max_row + 1)}:

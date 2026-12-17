@@ -1,0 +1,339 @@
+{
+ "folder": "alphabet",
+ "own_symbol": "GOOGL",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 alphabet_pre.xlsx → alphabet_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B48",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "GOOGL",
+   "anchor": 265.290009,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "H54",
+   "kind": "note",
+   "symbol": "META",
+   "anchor": 560.840027,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "In",
+   "cell": "H54",
+   "kind": "note",
+   "symbol": "PINS",
+   "anchor": 16.33,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "In",
+   "cell": "H55",
+   "kind": "note",
+   "symbol": "TTD",
+   "anchor": 13.38,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "In",
+   "cell": "H56",
+   "kind": "note",
+   "symbol": "APP",
+   "anchor": 348.290009,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "H57",
+   "kind": "note",
+   "symbol": "RDDT",
+   "anchor": 85.330002,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "In",
+   "cell": "H58",
+   "kind": "note",
+   "symbol": "SNAP",
+   "anchor": 4.55,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "In",
+   "cell": "H59",
+   "kind": "note",
+   "symbol": "NFLX",
+   "anchor": 56.73,
+   "anchor_close": 56.73
+  },
+  {
+   "sheet": "In",
+   "cell": "H60",
+   "kind": "note",
+   "symbol": "SPOT",
+   "anchor": 577.030029,
+   "anchor_close": 577.030029
+  },
+  {
+   "sheet": "In",
+   "cell": "H61",
+   "kind": "note",
+   "symbol": "DIS",
+   "anchor": 117.980003,
+   "anchor_close": 117.980003
+  },
+  {
+   "sheet": "In",
+   "cell": "H62",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "H63",
+   "kind": "note",
+   "symbol": "IBM",
+   "anchor": 224.440002,
+   "anchor_close": 224.440002
+  },
+  {
+   "sheet": "In",
+   "cell": "H64",
+   "kind": "note",
+   "symbol": "SAP",
+   "anchor": 198.929993,
+   "anchor_close": 198.929993
+  },
+  {
+   "sheet": "In",
+   "cell": "H65",
+   "kind": "note",
+   "symbol": "CRM",
+   "anchor": 180.619995,
+   "anchor_close": 180.619995
+  },
+  {
+   "sheet": "In",
+   "cell": "H66",
+   "kind": "note",
+   "symbol": "NOW",
+   "anchor": 87.610001,
+   "anchor_close": 87.610001
+  },
+  {
+   "sheet": "In",
+   "cell": "H67",
+   "kind": "note",
+   "symbol": "AKAM",
+   "anchor": 85.110001,
+   "anchor_close": 85.110001
+  },
+  {
+   "sheet": "In",
+   "cell": "H68",
+   "kind": "note",
+   "symbol": "EQIX",
+   "anchor": 968.219971,
+   "anchor_close": 968.219971
+  },
+  {
+   "sheet": "In",
+   "cell": "H69",
+   "kind": "note",
+   "symbol": "DOCN",
+   "anchor": 66.760002,
+   "anchor_close": 66.760002
+  },
+  {
+   "sheet": "In",
+   "cell": "E54",
+   "kind": "scale",
+   "symbol": "META",
+   "anchor": 8.39,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "In",
+   "cell": "E55",
+   "kind": "scale",
+   "symbol": "PINS",
+   "anchor": 5.5,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "In",
+   "cell": "E56",
+   "kind": "scale",
+   "symbol": "TTD",
+   "anchor": 7.08,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "In",
+   "cell": "E57",
+   "kind": "scale",
+   "symbol": "APP",
+   "anchor": 14.15,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "E58",
+   "kind": "scale",
+   "symbol": "RDDT",
+   "anchor": 7.62,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "In",
+   "cell": "E59",
+   "kind": "scale",
+   "symbol": "SNAP",
+   "anchor": 5.82,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "In",
+   "cell": "E60",
+   "kind": "scale",
+   "symbol": "NFLX",
+   "anchor": 12.54,
+   "anchor_close": 56.73
+  },
+  {
+   "sheet": "In",
+   "cell": "E61",
+   "kind": "scale",
+   "symbol": "SPOT",
+   "anchor": 35.96,
+   "anchor_close": 577.030029
+  },
+  {
+   "sheet": "In",
+   "cell": "E62",
+   "kind": "scale",
+   "symbol": "DIS",
+   "anchor": 11.92,
+   "anchor_close": 117.980003
+  },
+  {
+   "sheet": "In",
+   "cell": "E63",
+   "kind": "scale",
+   "symbol": "ORCL",
+   "anchor": 6.69,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "E64",
+   "kind": "scale",
+   "symbol": "IBM",
+   "anchor": 12.73,
+   "anchor_close": 224.440002
+  },
+  {
+   "sheet": "In",
+   "cell": "E65",
+   "kind": "scale",
+   "symbol": "SAP",
+   "anchor": 14.32,
+   "anchor_close": 198.929993
+  },
+  {
+   "sheet": "In",
+   "cell": "E66",
+   "kind": "scale",
+   "symbol": "CRM",
+   "anchor": 8.7,
+   "anchor_close": 180.619995
+  },
+  {
+   "sheet": "In",
+   "cell": "E67",
+   "kind": "scale",
+   "symbol": "NOW",
+   "anchor": 13.11,
+   "anchor_close": 87.610001
+  },
+  {
+   "sheet": "In",
+   "cell": "E68",
+   "kind": "scale",
+   "symbol": "AKAM",
+   "anchor": 7.89,
+   "anchor_close": 85.110001
+  },
+  {
+   "sheet": "In",
+   "cell": "E69",
+   "kind": "scale",
+   "symbol": "EQIX",
+   "anchor": 19.89,
+   "anchor_close": 968.219971
+  },
+  {
+   "sheet": "In",
+   "cell": "E70",
+   "kind": "scale",
+   "symbol": "DOCN",
+   "anchor": 12.85,
+   "anchor_close": 66.760002
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "GOOGL",
+   "anchor": 265.29,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "README",
+   "cell": "A45",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A52",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "GOOGL",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A9",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  }
+ ]
+}

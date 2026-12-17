@@ -30,5 +30,6 @@ python3 tools/segment_check/check_segments.py nebius
 python3 nebius/scripts/make_html_json.py "$WD/rowmap.json"
 python3 tools/company_html/build_company_html.py nebius
 python3 tools/company_html/check_company_html.py nebius
+python3 tools/model_governance/version_table.py nebius --update   # repo README 版本表由成品產生（每週換價後現價、目標價會變；2026-12-17）
 python3 tools/model_governance/check_governance.py "nebius/dist/$OUTNAME" --html "nebius/dist/${OUTNAME%.xlsx}.html" --display nebius
 python3 tools/model_governance/check_rating_gate.py "nebius/dist/$OUTNAME" --strict

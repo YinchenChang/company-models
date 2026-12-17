@@ -1602,5 +1602,6 @@ ROWMAP.update({"TR": TR, "SR": SR, "PR": PR_, "CR": CR_, "FS": FS, "FR": FR, "FU
                "QR": QR, "IR": IR, "SEGD": SEGD, "PLS": PLS, "CFC": CFC, "IN_LAST": IN_LAST, "GOV": {"fp": FPR, "fb": FBR, "tb": TBR, "st": STR, "bid": BIDR}, "BUILD_ID": BUILD_ID, "COORD": COORD_ROWS})
 if os.environ.get("CRWV_ROWMAP"):
     json.dump(ROWMAP, open(os.environ["CRWV_ROWMAP"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "coreweave")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("saved", sys.argv[1], BUILD_ID)

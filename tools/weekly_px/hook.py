@@ -150,3 +150,34 @@ def apply(wb, folder):
             for x in log:
                 f.write(folder + "\t" + "\t".join(map(str, x)) + "\n")
     return log
+
+
+# ---- 給「在建置程式裡用 Python 算好再寫入」的價格衍生數字（同業倍數中位數、市值法自身倍數）用（2026-12-17）----
+# 這類數字不是單一儲存格 × 單一收盤比（例：Microsoft 同業中位數、Alphabet 自身倍數），換價清單表達不了；
+# 建置程式改在算的時候讀最新收盤。最新收盤與錨點相差在 1e-6 以內時回傳錨點本身（建置結果與改造前相同）。
+ANCHOR = os.path.join(ROOT, "markets", "prices", "anchor_20261120.csv")
+_CACHE = {}
+
+
+def _anchor():
+    if "a" not in _CACHE:
+        _CACHE["a"] = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(ANCHOR, encoding="utf-8"))}
+    return _CACHE["a"]
+
+
+def latest(symbol):
+    """(收盤, 日期)：最新收盤；與錨點相同（或缺值）時回傳 (錨點收盤, "2026-11-20")。錨點日後有分割時報錯。"""
+    px, splits = _load()
+    if symbol in splits:
+        raise RuntimeError(f"{symbol} 在錨點日後有股票分割，需人工處理（tools/weekly_px/README.md「股票分割」）")
+    a = _anchor()[symbol]
+    if symbol not in px or same(px[symbol][0], a):
+        return a, "2026-11-20"
+    return px[symbol]
+
+
+def ratio(symbol):
+    """最新收盤 ÷ 錨點收盤（相同時剛好 1.0）。"""
+    now, _ = latest(symbol)
+    a = _anchor()[symbol]
+    return 1.0 if now == a else now / a
