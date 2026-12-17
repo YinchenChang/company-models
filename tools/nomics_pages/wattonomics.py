@@ -1,12 +1,12 @@
 """Wattonomics 閱讀頁：全市場要蓋多少 GW、誰在蓋、錢夠不夠。
-資料：company-models wattonomics/data/wattonomics_snapshot_v0.3.9.json（模型計算後匯出的快照）。"""
+資料：company-models wattonomics/data/wattonomics_snapshot_v0.4.0.json（模型計算後匯出的快照）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import json, sys
 from lib import *
 
 P = "Wattonomics"
-SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.3.9.json")
+SRC = os.path.join(ROOT, "wattonomics/data/wattonomics_snapshot_v0.4.0.json")
 D = json.load(open(SRC))
 N = D["names"]
 VER = D["source"]["version"]
@@ -37,7 +37,7 @@ site = S("圖1", "只計站點證據 年底GW", "WIF_MktGW_YE_A_D0_SiteOnly_Y", 
 cards.append(card("c1", "圖 1｜市場規模", "全球 AI 資料中心到每年年底會有多少 GW 上線？",
     f"基準路徑從 2025 年底 <b>{fmt(ye[1], 1)} GW</b> 增加到 2028 年底 <b>{fmt(ye[4], 0)} GW</b>、2030 年底 {fmt(ye[6], 0)} GW。但只算「已有具體站點證據」的部分，2028 年底只有 {fmt(site[4], 0)} GW、2030 年底 {fmt(site[6], 0)} GW：<b>兩條線的差距就是還沒有看到工地的部分</b>，越往後越大。",
     line_chart([str(y) for y in YA], [{"name": "基準路徑", "y": ye, "label_pts": [1, 2, 3, 4, 6]}, {"name": "只計站點證據", "y": site, "dash": True}], "年底上線 IT GW", split=2),
-    "GW＝IT 關鍵電力（設施電力約為 1.2 倍）。基準路徑＝公司公告時程加上已確認延遲；2027 年起主要七家雲端與新雲業者（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius）以資本支出換算 GW 為主路徑。「只計站點證據」只加總已查證的個別園區。2024–2025 年多數來自站點觀測與第三方推估，只有少數出自公司文件。",
+    "GW＝IT 關鍵電力（設施電力約為 1.2 倍）。基準路徑＝公司公告時程加上已確認延遲，2029、2030 年另扣模型假設的政治與融資折減（見圖 2 說明）；2027 年起主要七家雲端與新雲業者（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius）以資本支出換算 GW 為主路徑。「只計站點證據」只加總已查證的個別園區。2024–2025 年多數來自站點觀測與第三方推估，只有少數出自公司文件。",
     f"{SN}：WIF_MktGW_YE_&lt;年&gt;、WIF_MktGW_YE_A_D0_SiteOnly_&lt;年&gt;。"))
 
 # ---------- 圖2 年新增 GW：有證據 vs 推估
@@ -49,11 +49,25 @@ evp = [a * ev[y] for a, y in zip(a2, y2)]
 est = [a - e for a, e in zip(a2, evp)]
 for y, e in zip(y2, evp):
     reg(P, "圖2", f"有證據支撐的新增GW {y}", e, f"WIF_MktGW_Add_{y} × WIF_Evidence_{y}")
-peak = max(zip(add, YA))
+# 2029、2030 年的「政治與融資折減」（模型假設）：比例讀快照 In 列（低／基準／高），區間讀 WIF_MktGW_AddPolLo／Hi
+_ROW = {r.get("id"): r for r in D["rows"] if r.get("id")}
+pol = {k: reg(P, "圖2", f"折減比例 {k}", _ROW[k]["values"][1], f"In 列 {k}（基準；Assumed）") for k in ("pol_h_2029", "pol_h_2030", "pol_c_2029", "pol_c_2030")}
+plo = {y: R("圖2", f"年新增GW 區間低 {y}", f"WIF_MktGW_AddPolLo_{y}") for y in (2029, 2030)}
+phi = {y: R("圖2", f"年新增GW 區間高 {y}", f"WIF_MktGW_AddPolHi_{y}") for y in (2029, 2030)}
+polhi = {k: reg(P, "圖2", f"折減比例（高情境） {k}", _ROW[k]["values"][0], f"In 列 {k}（低值＝高情境；負值＝比現行外推多；Assumed）") for k in ("pol_h_2029", "pol_h_2030", "pol_c_2029", "pol_c_2030")}
+# 下面重點句的方向敘述由資料把關：換快照後若不成立，建置直接失敗，不會留下與數字矛盾的句子
+assert a2[3] < a2[2] and a2[4] < a2[2], "圖2：2029、2030 年基準不再低於 2028 年，重點句要改"
+assert phi[2029] > a2[2] and phi[2030] > a2[2], "圖2：高情境不再高於 2028 年，重點句要改"
+assert all(abs(v / a2[2] - 1) <= 0.10 for v in (a2[3], a2[4], phi[2029], phi[2030])), "圖2：基準或高情境偏離 2028 年超過一成，「高原」敘述要改"
+assert polhi["pol_h_2029"] < 0 and polhi["pol_h_2030"] < 0 and polhi["pol_c_2029"] == 0 and polhi["pol_c_2030"] == 0, "圖2：高情境的定義變了，說明要改"
+POLNOTE = (f"2029、2030 年的年新增已扣掉「政治與融資折減」。這是模型假設，不是觀察到的事實：四大雲端（Microsoft、Alphabet、Amazon、Meta）2029 年少 {pct(pol['pol_h_2029'])}、2030 年少 {pct(pol['pol_h_2030'])}，"
+           f"靠融資的買方（Oracle、OpenAI、SpaceX／xAI、CoreWeave、Nebius、其他新雲、主權 AI 等）2029 年少 {pct(pol['pol_c_2029'])}、2030 年少 {pct(pol['pol_c_2030'])}；中國與其他業者不扣。"
+           f"方向的依據是各州對資料中心的審查趨嚴與新雲融資成本上升，幅度沒有實證，模型給的區間是 2029 年 {fmt(plo[2029], 1)}–{fmt(phi[2029], 1)} GW、2030 年 {fmt(plo[2030], 1)}–{fmt(phi[2030], 1)} GW。"
+           f"區間高標不是「不扣」：它假設四大雲端比現行外推多 {pct(-polhi['pol_h_2029'])}（2029 年）、{pct(-polhi['pol_h_2030'])}（2030 年），靠融資的買方不扣；本頁沒有「完全不扣」的數字。")
 cards.append(card("c2", "圖 2｜成長速度與可信度", "每年新增多少 GW？其中多少有證據支撐？",
-    f"年新增量在 {peak[1]} 年前後見頂，約 <b>{fmt(peak[0], 0)} GW／年</b>，2027–2030 年大致持平在 {fmt(min(a2[1:]), 0)}–{fmt(max(a2[1:]), 0)} GW：<b>模型看到的是「高原」，不是持續加速</b>。當年新增 GW 中有證據支撐的比例（模型估計）從 2026 年的 {pct(ev[2026])} 降到 2027 年的 {pct(ev[2027])}、2029 年的 {pct(ev[2029])}，2029 年以後的數字主要是推估。",
+    f"年新增量 2028 年 <b>{fmt(a2[2], 1)} GW</b>；2029、2030 年扣掉模型假設的政治與融資折減後是 {fmt(a2[3], 1)}、{fmt(a2[4], 1)} GW，都低於 2028 年。高點落在 2028 年取決於這個假設：模型的高情境（{fmt(phi[2029], 1)}、{fmt(phi[2030], 1)} GW）就高於 2028 年。<b>基準與高情境都在 2028 年水準的上下一成內，是「高原」，不是持續加速</b>；低情境（{fmt(plo[2029], 1)}、{fmt(plo[2030], 1)} GW）則是明顯下滑。當年新增 GW 中有證據支撐的比例（模型估計）2026 年 {pct(ev[2026])}、2027 年 {pct(ev[2027])}、2028 年 {pct(ev[2028])}、2029 年 {pct(ev[2029])}，2029 年以後的數字主要是推估。",
     bar_chart([str(y) for y in y2], [{"name": "有證據支撐", "y": evp}, {"name": "推估（尚無證據）", "y": est, "color": "#c9d3df"}], "年新增 IT GW", stacked=True),
-    "年新增＝毛額，未扣汰換。有證據支撐＝年新增 × 證據比例；證據比例是模型對該年新增量中有站點、合約或資本支出指引支撐部分的估計（另有低、高區間，見表 1）。",
+    "年新增＝毛額，未扣汰換。有證據支撐＝年新增 × 證據比例；證據比例是模型對該年新增量中有站點、合約或資本支出指引支撐部分的估計（另有低、高區間，見表 1）。" + POLNOTE,
     f"{SN}：WIF_MktGW_Add_&lt;年&gt;、WIF_Evidence_&lt;年&gt;。"))
 
 # ---------- 圖3 錢夠不夠
@@ -69,7 +83,7 @@ cards.append(card("c3", "圖 3｜錢夠不夠（主指標）", "11 家主要玩�
     f"需要的資本支出從 2025 年 ${fmt(need[1], 0)}B 跳到 2026 年 <b>${fmt(need[2], 0)}B</b>、2028 年 ${fmt(need[4], 0)}B；營業現金流在 <b>{sy[0]}–{sy[-1]} 年不夠付</b>，缺口最大是 {YG[short.index(max(short))]} 年的 <b>${fmt(max(short), 0)}B</b>，要靠舉債、增資或租賃補上。依模型路徑，{sy[-1] + 1} 年起現金流重新超過支出。2024、2025 年的營業現金流線只涵蓋部分公司（各缺 {N['WIF_Gap_OCFMissing_2024']}、{N['WIF_Gap_OCFMissing_2025']} 家），不能和柱子直接比；2026 年起才是 11 家完整口徑。",
     bar_chart([str(y) for y in YG], [{"name": "AI 資料中心資本支出", "y": need_ai}, {"name": "非 AI 資本支出", "y": need_non, "color": "#c9d3df"}], "十億美元／年", stacked=True,
               line={"name": "營業現金流", "y": ocf, "color": C[1]}, split=2),
-    "把 11 家代表玩家（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius、WhiteFiber、SpaceX／xAI、OpenAI、Anthropic）當成一間公司：需要的錢＝AI 資料中心資本支出（2024–2025 年是財報現金實績；2026 年起由模型依各家新增 GW 與建置成本推算，只在擁有者計一次）＋非 AI 資本支出；錢的來源＝全公司營業現金流。不扣股票買回與股利（資金吃緊時可以減少）。中國與其他業者不在這張圖內。",
+    "把 11 家代表玩家（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius、WhiteFiber、SpaceX／xAI、OpenAI、Anthropic）當成一間公司：需要的錢＝AI 資料中心資本支出（2024–2025 年是財報現金實績；2026 年起由模型依各家新增 GW 與建置成本推算，只在擁有者計一次）＋非 AI 資本支出；錢的來源＝全公司營業現金流。不扣股票買回與股利（資金吃緊時可以減少）。中國與其他業者不在這張圖內。注意：2029、2030 年新增 GW 的政治與融資折減（見圖 2 說明）沒有反映在這張圖的資本支出，這張圖 2029、2030 年的資本支出與折減前相同，所以相對於折減後的 GW 可能偏高。",
     f"{SN}：WIF_Gap_NeedOwn_A_D0_&lt;年&gt;、WIF_Gap_NonAI_&lt;年&gt;、WIF_Gap_Need_A_D0_&lt;年&gt;、WIF_Gap_OCF_&lt;年&gt;、WIF_Gap_Short_A_D0_&lt;年&gt;。程式內檢查：兩段相加＝需要合計。"))
 
 # ---------- 圖4 誰缺錢（2027）
@@ -93,10 +107,11 @@ it = S("圖5", "IT設備支出", "WIF_Spend_it_sum_Y", YA)
 fac = S("圖5", "廠房支出", "WIF_Spend_fac_sum_Y", YA)
 gen = S("圖5", "自建發電支出", "WIF_Spend_self_gen_Y", YA)
 tot = [a + b + c for a, b, c in zip(it, fac, gen)]
+assert tot[5] < tot[4] and tot[6] < tot[4], "圖5：2029、2030 年建置支出不再低於 2028 年，重點句要改"
 cards.append(card("c5", "圖 5｜錢流向哪裡", "全市場蓋資料中心的錢，多少給晶片與伺服器、多少給廠房與電力？",
-    f"2027 年全市場建置支出約 <b>${fmt(tot[3], 0)}B</b>，其中 IT 設備（晶片、伺服器、網通）占 <b>{pct(it[3] / tot[3])}</b>、廠房與機電占 {pct(fac[3] / tot[3])}。這筆錢就是下游硬體供應鏈（Siliconomics 與個股）的營收來源；自建發電占 {pct(gen[3] / tot[3])}。2028–2030 年持平在 ${fmt(min(tot[4:7]), 0)}–{fmt(max(tot[4:7]), 0)}B，供應鏈的成長要靠每 GW 內容價值上升，不是靠 GW 數量。",
+    f"2027 年全市場建置支出約 <b>${fmt(tot[3], 0)}B</b>，其中 IT 設備（晶片、伺服器、網通）占 <b>{pct(it[3] / tot[3])}</b>、廠房與機電占 {pct(fac[3] / tot[3])}。這筆錢就是下游硬體供應鏈（Siliconomics 與個股）的營收來源；自建發電占 {pct(gen[3] / tot[3])}。2028 年 ${fmt(tot[4], 0)}B，2029 年 ${fmt(tot[5], 0)}B、2030 年 ${fmt(tot[6], 0)}B 都低於它；這兩年的年新增 GW 含折減假設（見圖 2）。（推論）依這條路徑，供應鏈 2028 年以後的成長要靠每 GW 內容價值上升，不是靠 GW 數量。",
     bar_chart([str(y) for y in YA], [{"name": "IT 設備", "y": it}, {"name": "廠房與機電", "y": fac, "color": C[2]}, {"name": "自建發電", "y": gen, "color": C[3]}], "十億美元／年", stacked=True, split=2),
-    "全市場（含中國與其他業者）年新增 GW × 每 GW 建置成本，依 Tokenomics 的每 GW 成本結構拆成 IT 設備與廠房；自建發電用本層自己的參數。",
+    "全市場（含中國與其他業者）年新增 GW × 每 GW 建置成本，依 Tokenomics 的每 GW 成本結構拆成 IT 設備與廠房；自建發電用本層自己的參數。2029、2030 年的年新增 GW 已扣政治與融資折減（模型假設，見圖 2 說明）。",
     f"{SN}：WIF_Spend_it_sum_&lt;年&gt;、WIF_Spend_fac_sum_&lt;年&gt;、WIF_Spend_self_gen_&lt;年&gt;。"))
 
 # ---------- 表1 市場 GW 逐年
@@ -178,8 +193,8 @@ cards.append(card("t5", "表 5｜已經發生的融資", "到目前為止，各�
     "金額單位：十億美元。這是財報與公告的實績（不是模型路徑）；各家「最新年度」涵蓋的期間不同（有的是完整財年，有的只到已公布的季度），不宜橫向比較。外部融資毛額未扣還款。",
     f"{SN}：WIF_Funding_&lt;玩家&gt;_&lt;年&gt;_capex／ocf／gross_ext／gross_ext_pct。"))
 
-lead = [f"<b>規模</b>：全球 AI 資料中心 2025 年底 {fmt(ye[1], 0)} GW，基準路徑 2028 年底 {fmt(ye[4], 0)} GW；年新增在 2027–2030 年持平於 {fmt(min(a2[1:]), 0)}–{fmt(max(a2[1:]), 0)} GW，是高原不是加速。",
-        f"<b>錢</b>：11 家主要玩家 {sy[0]}–{sy[-1]} 年營業現金流不夠付資本支出，單年缺口最高 ${fmt(max(short), 0)}B；缺口最大的是 {gs[0][0]}、{gs[1][0]}；大型雲端業者中 Alphabet、Amazon、Meta 也有缺口，但相對其現金流不大。",
+lead = [f"<b>規模</b>：全球 AI 資料中心 2025 年底 {fmt(ye[1], 0)} GW，基準路徑 2028 年底 {fmt(ye[4], 0)} GW；年新增 2028 年 {fmt(a2[2], 1)} GW，2029、2030 年扣掉模型假設的政治與融資折減後是 {fmt(a2[3], 1)}、{fmt(a2[4], 1)} GW（模型區間 {fmt(plo[2029], 1)}–{fmt(phi[2029], 1)}、{fmt(plo[2030], 1)}–{fmt(phi[2030], 1)} GW），基準是高原不是加速。",
+        f"<b>錢</b>：11 家主要玩家 {sy[0]}–{sy[-1]} 年營業現金流不夠付資本支出，單年缺口最高 ${fmt(max(short), 0)}B；2027 年缺口最大的是 {gs[0][0]}、{gs[1][0]}；大型雲端業者中 Alphabet、Amazon、Meta 也有缺口，但相對其現金流不大。",
         f"<b>最該追蹤</b>：當年新增的 GW 中有證據支撐的比例（模型估計），2027 年約一半（{pct(ev[2027])}），2029 年以後只剩約兩成（{pct(ev[2029])}）。每季看大廠資本支出指引與新站點公告，確認「推估」的部分有沒有變成「有證據」。"]
 tiles = [("2025 年底上線", fmt(ye[1], 1), "GW", "全市場"), ("2028 年底上線", fmt(ye[4], 0), "GW", "基準路徑"), ("2027 年資金缺口", f"${fmt(short[3], 0)}B", "", "11 家合計"), ("2027 證據比例", pct(ev[2027]), "", "新增 GW 中有證據的部分")]
 navs = [("c1", "圖1 規模"), ("c2", "圖2 新增與證據"), ("c3", "圖3 錢夠不夠"), ("c4", "圖4 誰缺錢"), ("c5", "圖5 錢流向"), ("t1", "表1 GW逐年"), ("t2", "表2 缺口逐年"), ("t3", "表3 11家"), ("t4", "表4 誰擁有"), ("t5", "表5 已發生融資")]
