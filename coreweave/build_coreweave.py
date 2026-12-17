@@ -11,8 +11,8 @@ from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.utils import get_column_letter as CL
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-VER = "v5.0.8"
-BUILT = "2026-12-07"
+VER = "v5.0.9"
+BUILT = "2026-12-17"
 OVR = json.loads(os.environ.get("SENS_OVR", "{}"))
 TKV = os.environ.get("CRWV_TKV", "v22.0")
 TKS = json.load(open(os.path.join(HERE, "data", f"tokenomics_snapshot_{TKV}.json"), encoding="utf-8"))
@@ -95,7 +95,7 @@ sec("A. 股價、股數、日期")
 inp("px", "現價（2026-11-20 收盤）", "US$", None, 39.51, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：39.51", "v5.0.5 為 2026-11-13 收盤 53.13；v5.0.4 為 2026-11-11 收盤 60.77；v4.13 為 2026-11-05 收盤 43.66")
 inp("px_date", "現價日（px 的收盤日）", "日期", None, "=DATE(2026,11,20)", None, "Verified", "同 px", "README、Val 與 tp_date 以本列組字（原則第 10 節第 26、41 條）")
 inp("cutoff", "資料截止日（Q3 新聞稿）", "日期", None, "=DATE(2026,11,10)", None, "Verified", PRQ3, "原則第 10 節第 41 條：三個日期分列")
-inp("built", "成品日", "日期", None, "=DATE(2026,12,7)", None, "Verified", "建置日", "—")
+inp("built", "成品日", "日期", None, "=DATE(2026,12,17)", None, "Verified", "建置日", "—")
 inp("sh_out", "普通股流通在外（期末流通：2026-10-30，10-Q 封面）", "十億股", None, "=0.465847732+0.090277992", None, "Verified", Q3Q + " 封面：As of October 30, 2026，A 類 465,847,732 股＋B 類 90,277,992 股＋C 類 0 股＝556,125,724 股（Gemini G-A01 第 19 批 A01-crwv-01）", "v5.0.6 以前用 Q3 基本加權 0.559（新聞稿）；ATM（Equity Distribution Agreement，2026-09-17）前三季 0 股出售、剩餘可售 35 百萬股（10-Q 附註 11），未計入。評價股數兩數並列（個股DCF標準規格第 3a 節，差距超過 1%）：(1) 11-09 規則＝期末流通 556.1＋RSU／選擇權／認股權證淨 55.8（rsu_net）＝611.9 百萬股（現行）；(2) 3Q26 稀釋加權 559 百萬股（虧損公司反稀釋排除，等於基本加權），差 9.5%。待 Andy 決定；預設用 11-09 規則（稀釋加權因反稀釋排除不反映潛在股數）（獨立核對 2026-12-06）")
 inp("rsu_net", "選擇權、未歸屬 RSU、認股權證淨股數（庫藏股法，以現價 px）", "十億股", 0.030, "=0.023*(1-1.85/px)+0.030+0.004*(1-1.5495/px)", 0.057, "Derived", Q3Q + " 附註 11：選擇權流通 23 百萬股（加權履約價 1.85）、未歸屬 RSU 30 百萬股；附註 13：認股權證 4 百萬股（履約價 1.5495，附註 11 Warrants 段）（Gemini G-A01 第 19 批 A01-crwv-01）", "公式＝選擇權 0.023 ×（1 − 1.85 ÷ px）＋RSU 0.030（全額）＋認股權證 0.004 ×（1 − 1.5495 ÷ px）；以 39.51 計＝0.021923＋0.030＋0.003843＝0.055766。未歸屬 RSA 約 1 百萬股已在流通股內，不重計；可轉債（附註 13 排除 100 百萬股）列負債。Sens 低 0.030（只計 RSU）／高 0.057（三項全額）")
 inp("val_date", "評價日（Q3 資產負債表日）", "日期", None, "=DATE(2026,9,30)", None, "Verified", PRQ3, "—")
@@ -145,12 +145,15 @@ inp("fac_life", "自建機房折舊年限", "年", None, 20, None, "Assumed", "�
 inp("p_long", "長約價格證據：IREN–Microsoft GB300 五年約（Analogy）", "US$M／MW·年", 8.9073, 9.70, 12.7247, "Analogy", "IREN 新聞稿 2025-11-03：$9.7bn ÷ 5 年 ÷ 200 MW（critical IT；全套 GPU 雲端服務；含 20% 預付）", "原則第 10 節第 61 條：他家合約換算一律標 Analogy；與 CoreWeave 差異：客戶（Microsoft 對 OpenAI／Meta 等）、世代同為 GB300、IREN 自有機房（含設施成本）、預付 20%；第二類比 IREN–NVIDIA 氣冷 Blackwell 11.33（同一供應商）。低／高沿用 v4.13 pricing.anchorMultiple")
 inp("p_spot", "現貨價格證據：H100 Silicon Data 指數", "US$／GPU-hr", None, 2.82, None, "Verified", "Silicon Data H100 Index（2026-10-06；沿用 v4.13 pricing.marketRefs）", "—")
 inp("gh_h100", "每 GPU 小時持有成本 IF_GPUhrEcon｜Hopper H100", "US$／GPU-hr", None, round(TK["IF_GPUhrEcon"]["values"]["Hopper H100"]["基準"], 5), None, "Derived", TKSRC, "—")
-inp("od_share", "隨需（現貨）占計費產能比例", "%", 0.0, 0.10, 0.20, "Assumed", "公司未揭露長約／隨需比例（找不到；10-K：已承諾合約加權年期約 5 年）", "v4.13 基準 0%（10%、20% 只作敏感度）；v5.0 起基準改 10%，此變更未列入 v4.13 驗收採用規劃書（2026-11-13 稽核指出，基準值待 Andy 決定；回到 0% 見 Sens 低值）")
+inp("od_share", "隨需（現貨）占計費產能比例", "%", 0.0, 0.10, 0.20, "Assumed", Q3Q + " 附註 2：承諾合約（committed contracts，含 3–6 個月短約）占營收 98%，隨需約 2%；承諾合約中短約與多年長約的比例未揭露（找不到）", "本鍵以現貨倍數 k_現貨 定價，涵蓋隨需與短約；10-Q 的隨需營收只有約 2%，基準 10% 是否下修待 Andy 決定（v5.0.9 只更正出處、不改值；低值 0% 見 Sens）。沿革：v4.13 基準 0%；v5.0 起基準改 10%（2026-11-13 稽核指出未列入驗收採用規劃書）")
 inp("k_long", "長約定價倍數 k_長約（＝長約價 ÷ GB300 持有成本）", "x", None, "=p_long/he_gb300", None, "Derived", "CLAUDE.md 第 14 條：每 MW 收入＝IF_HoldEcon × 公司因素 k；不以營收、ARR、RPO 反推 k", "—")
 inp("k_spot", "現貨定價倍數 k_現貨", "x", None, "=p_spot/gh_h100", None, "Derived", "H100 現貨指數 ÷ H100 每 GPU 小時持有成本", "—")
 inp("k_mix", "定價倍數 k（隨需占比加權；單一 k，CLAUDE.md 第 16(3) 條）", "x", None, "=od_share*k_spot+(1-od_share)*k_long", None, "Derived", "k＝隨需占比 × k_現貨＋（1 − 隨需占比）× k_長約", "J4：公司宣稱的新約價格不改基準 k")
 inp("k_adj", "k 調整係數（敏感度與反解用；基準 1）", "x", 0.9, 1.0, 1.2, "Assumed", "敏感度 ×0.9／×1.2", "RevDCF 以本鍵反解支持現價所需的每 MW 收入")
 inp("p_new_ovr", "新增產能每 MW 年收入改用公司宣稱值（0＝不用；J4 Sens）", "US$M／MW·年", None, 0, 22.5, "Assumed", "公司宣稱新約 4–5 年約每 MW 年收入 US$20–25m（Interested-party，K 節 p_claim_*）；高＝中點 22.5", "J4：只進 Sens、不改基準 k；作用於 2026-09-30 之後新增的在役 MW")
+inp("p_tier", "分批定價：2028 年起新增產能與到期續約的每 MW 年收入（0＝不用；Sens）", "US$M／MW·年", 15, 0, 22.5, "Assumed", "高＝公司宣稱新簽 4–5 年約中點 22.5（Interested-party，K 節 p_claim_*）；低 15＝他家已揭露 5–6 年約約 16–20 的下緣附近（Nscale–Anthropic 約 16.3、Lambda–Anthropic 16.7–20.0；媒體報導換算，Analogy）", "v5.0.9（Andy 2026-12-17「照預設」）：只進 Sens、不改基準 k。舊約價格不動；新價格只套用在 2027 年底在役量以上的新增 MW，加上 2027、2028 年到期續約的 MW（公司稱 2027 年底前產能大致售罄）。只改收入、成本不變")
+inp("ren27_mw", "2027 年到期續約的 MW（分批定價用）", "MW", None, "=(130000/718.048+130000/501.768)/2", None, "Derived", CALL + "：2027 年逾 13 萬顆 GPU 合約到期（Interested-party）；÷ 每 MW GPU 數（Tokenomics v22.6 IF_GPUsPerGW：Hopper 718.048、GB200 501.768 顆／MW）取兩端平均", "到期機種未揭露：全為 Hopper 約 181 MW、全為 GB200 約 259 MW；續約當年計半年")
+inp("ren28_mw", "2028 年到期續約的 MW（分批定價用）", "MW", None, "=(170000/718.048+170000/501.768)/2", None, "Derived", CALL + "：2028 年約 17 萬顆 GPU 合約到期（Interested-party）；換算同上", "全為 Hopper 約 237 MW、全為 GB200 約 339 MW")
 inp("lam", "成長型資本支出提前比例 λ（次年新增產能的設備在本年付款）", "%", 0.20, 0.35, 0.50, "Assumed", "沿用 v4.13 defaults.lambda", "可證偽指標：10-Q 在建工程 ÷ 次年新增產能資本支出")
 inp("own_share", "自建機房比例（其餘租賃）", "%", None, 0.15, None, "Derived", "1 − 承租比例 85%（legacy_v4/company.json leases.facts.share）", "—")
 inp("rent_mw", "租賃機房每 MW 年租金", "US$M／MW·年", 0.80, 1.00, 1.57, "Derived", "v4.13 站點檢查：FY2030 每 MW 年租金 1.00（Helios、Polaris 等租約總額 ÷ MW ÷ 年）", "高＝Q2 營業租賃費用 0.5 × 4 ÷（1,500 MW × 85%）＝1.57（含未通電站點的租金，A11 租金高案）；低＝0.80")
@@ -409,9 +412,13 @@ for s in SC:
     put(TH, rh, "每 MW 錨：在役世代加權 IF_HoldEcon", "US$M／MW·年", {**{c: "=" + mix(c, "he") for c in "CD"}, "E": f"=(C{rh}*C{rb}*0.75+D{rh}*D{rb}*0.25)/(C{rb}*0.75+D{rb}*0.25)", **{c: "=" + mix(c, "he") for c in FC}}, "0.00", f"期初＋期末存量平均加權（Tokenomics {TKV} 基準成本）")
     rpm = nr("pm")
     put(TH, rpm, "每 MW 年收入（錨 × k × k 調整）", "US$M／MW·年", {c: f"={c}{rh}*k_mix*k_adj" for c in "CDEFGHIJK"}, "0.00", "k：In 頁 k_mix（IREN 長約 Analogy＋H100 現貨）")
+    rts = nr("tsh")
+    REN = {"F": "0.5*ren27_mw", "G": "ren27_mw+0.5*ren28_mw", **{c: "ren27_mw+ren28_mw" for c in "HIJK"}}
+    put(TH, rts, "分批定價：適用新價格的 MW 占比（2027 年底在役量以上的新增＋已生效續約）", "%",
+        {c: f"=MIN(1,(MAX(0,{c}{rv}-$F{rc})+{REN[c]})/{c}{rv})" for c in FC}, "0.0%", "只在 p_tier＞0 時使用（Sens）；續約當年計半年；汰換換新的 MW 未另計（與續約重疊）")
     rpe = nr("pme")
-    put(TH, rpe, "每 MW 年收入（實際採用；p_new_ovr＞0 時新增 MW 改用公司宣稱值）", "US$M／MW·年",
-        {c: f"=IF(p_new_ovr>0,(MIN({c}{rv},mw_q3)*{c}{rpm}+MAX(0,{c}{rv}-mw_q3)*p_new_ovr)/{c}{rv},{c}{rpm})" for c in "DEFGHIJK"}, "0.00", "基準 p_new_ovr＝0（J4：公司宣稱只進 Sens）")
+    put(TH, rpe, "每 MW 年收入（實際採用；p_tier＞0 時分批定價；p_new_ovr＞0 時新增 MW 改用公司宣稱值）", "US$M／MW·年",
+        {c: (f"=IF(p_tier>0,{c}{rpm}*(1-{c}{rts})+p_tier*{c}{rts}," if c in FC else "=(") + f"IF(p_new_ovr>0,(MIN({c}{rv},mw_q3)*{c}{rpm}+MAX(0,{c}{rv}-mw_q3)*p_new_ovr)/{c}{rv},{c}{rpm}))" for c in "DEFGHIJK"}, "0.00", "基準 p_tier＝0、p_new_ovr＝0（J4：公司宣稱只進 Sens）")
     rr_ = nr("rev")
     put(TH, rr_, "AI 雲端營收（命題）", "US$B", {"C": "=rev9m", "D": f"=D{rb}*D{rpe}*D{R['L']}/1000", "E": f"=C{rr_}+D{rr_}", **{c: f"={c}{rb}*{c}{rpe}/1000" for c in FC}}, "#,##0.000", "9M＝實績（新聞稿）；其後＝計費 MW × 每 MW 年收入")
     put(TH, nr("revchk"), "  對照：9M 模型估計營收（計費 MW × 每 MW 年收入 × 0.75；只作公司實況驗證）", "US$B", {"C": f"=C{rb}*C{rpm}*0.75/1000"}, "#,##0.000", "與實績差距見 Recon C 節（CLAUDE.md 第 15 條）")
@@ -1214,7 +1221,7 @@ sgrow("bill", "計費 MW（平均在役 MW × 計費比例；FY2026 欄＝第四
 sgrow("anc", "每 MW 年持有成本（Tokenomics，在役世代加權）", "US$M／MW·年", {SGC[y]: f"=Thesis!{THC[y]}{TB_['anc']}" for y in SGC}, "0.00")
 sgrow("pl", "長約每 MW 年收入（持有成本 × 長約定價倍數 × k 調整）", "US$M／MW·年", {SGC[y]: f"={SGC[y]}{SEGD['anc']}*k_long*k_adj" for y in SGC}, "0.00", "長約定價倍數＝IREN–Microsoft 長約價 ÷ GB300 持有成本（Analogy）")
 sgrow("ps", "隨需每 MW 年收入（持有成本 × 隨需定價倍數 × k 調整）", "US$M／MW·年", {SGC[y]: f"={SGC[y]}{SEGD['anc']}*k_spot*k_adj" for y in SGC}, "0.00", "隨需定價倍數＝H100 現貨指數 ÷ H100 每 GPU 小時持有成本")
-sgrow("od", "隨需占計費產能比例", "%", {SGC[y]: "=od_share" for y in SGC}, "0.0%", "公司未揭露長約／隨需比例（Assumed）")
+sgrow("od", "隨需占計費產能比例", "%", {SGC[y]: "=od_share" for y in SGC}, "0.0%", "假設（Assumed）；10-Q：承諾合約占營收 98%、隨需約 2%，承諾合約中短約比例未揭露")
 sgrow("act", "實績（公司未揭露長約／隨需拆分）", "US$B", {"C": f"=C{SB_['seg']}", "D": "=rev9m"}, "#,##0.000", "FY2025＝10-K；FY2026＝9M 實績（Q3 新聞稿）")
 sgrow("long", "長約營收（計費 MW ×（1 − 隨需占比）× 長約每 MW 年收入）", "US$B", {SGC[y]: f"={SGC[y]}{SEGD['bill']}*(1-{SGC[y]}{SEGD['od']})*{SGC[y]}{SEGD['pl']}{LEN[y]}/1000" for y in SGC})
 sgrow("spot", "隨需營收（計費 MW × 隨需占比 × 隨需每 MW 年收入）", "US$B", {SGC[y]: f"={SGC[y]}{SEGD['bill']}*{SGC[y]}{SEGD['od']}*{SGC[y]}{SEGD['ps']}{LEN[y]}/1000" for y in SGC})
@@ -1568,13 +1575,14 @@ L13 = [
     ("pl13", '="口徑：GAAP。CoreWeave 財報的損益表與每股盈餘以 GAAP 為主，公司另揭露的調整後指標是調整後 EBITDA 與調整後營業利益（不是調整後 EPS），因此本表用 GAAP、EPS 為完全稀釋。"&"公司的營業成本不含折舊（折舊列在營業費用的技術與基礎設施項下），所以毛利率偏高，營業利益率才是可比的獲利指標。FY2023–FY2025 為 10-K 實績，FY2026 為前三季實績加第四季模型，FY2027 起為基準情境模型；預測期其他收入設為零。"&"FY2026 的營業成本是前三季公司口徑加第四季模型口徑（營運費用＋機房租金），毛利率的變動部分來自口徑差異。"&"歷史 EPS 以歸屬普通股東淨損計算（含優先股股利等調整），不等於淨利 ÷ 股數：例如 FY2024 淨利 "&TEXT(PL!D' + str(PLS["ni"]) + ',"0.000")&" ÷ 稀釋股數 "&TEXT(PL!D' + str(PLS["sh"]) + ',"0.000")&"＝"&TEXT(PL!D' + str(PLS["ni"]) + '/PL!D' + str(PLS["sh"]) + ',"0.00")&"，報導 EPS 為 "&TEXT(PL!D' + str(PLS["eps"]) + ',"0.00")&"。"'),
     ("plb13", '="FY2026 欄的淨利含前三季實際所得稅 "&TEXT(PL!K' + str(PLS["tax"]) + ',"0.000")&" 與其他收入 "&TEXT(PL!K' + str(PLS["oth"]) + ',"0.000")&"；本表的稅前利益與所得稅列只含模型項，所以 FY2026 稅前 − 所得稅 ≠ 淨利。完整對照見本章標準損益表。"'),
     ("drv13", "驅動主線：在役 MW（情境路徑）× 計費比例＝計費 MW；計費 MW × 每 MW 年收入（Tokenomics 每 MW 持有成本 × 定價倍數）＝營收；營運費用與機房租金依在役 MW 計，資本支出＝新增 MW × 每 MW 設備成本，折舊依會計年限攤提。下方先看分部營收推導，再看每 MW 年收入與 backlog 兩張圖，參數明細收在摺疊。"),
-    ("seg13", '="分部營收推導：CoreWeave 只有一個報導分部（AI 雲端平台），本模型依合約型態拆成長約與隨需。長約每 MW 年收入＝持有成本 × "&TEXT(k_long,"0.000")&"（IREN–Microsoft 長約類比），隨需＝持有成本 × "&TEXT(k_spot,"0.000")&"（H100 現貨指數），隨需占計費產能 "&TEXT(od_share,"0%")&"（假設，公司未揭露）；兩者各乘上計費 MW 後加總＝分部營收＝合併營收。FY2026 只拆第四季，前三季為未拆分實績。"'),
+    ("seg13", '="分部營收推導：CoreWeave 只有一個報導分部（AI 雲端平台），本模型依合約型態拆成長約與隨需。長約每 MW 年收入＝持有成本 × "&TEXT(k_long,"0.000")&"（IREN–Microsoft 長約類比），隨需＝持有成本 × "&TEXT(k_spot,"0.000")&"（H100 現貨指數），隨需占計費產能 "&TEXT(od_share,"0%")&"（假設；10-Q 揭露承諾合約占營收 98%，其中短約比例未揭露）；兩者各乘上計費 MW 後加總＝分部營收＝合併營收。FY2026 只拆第四季，前三季為未拆分實績。"'),
     ("px13", '="現價（"&TEXT(px_date,"yyyy-mm-dd")&" 收盤）"'),
     ("fund13", '="收支模組：基準情境 FY2026–FY2030 自由現金流合計 "&TEXT(Fund!D' + str(FS["gate"]) + ',"0.0")&" 十億美元；缺口依序以現金、投資級債（借款不超過 EBITDA 的 "&TEXT(lev_max,"0.0")&" 倍）、新股（每年不超過市值 "&TEXT(eq_cap,"0%")&"）、高息債補足。"'),
 ]
 for k, t in L13:
     RD.cell(r, 1, t); RL[k] = r; r += 1
 r += 1
+RD.cell(r, 1, '="v5.0.9（2026-12-17）：新增敏感度「分批定價」（In 頁 p_tier；Andy 2026-12-17「照預設」）——舊約價格不動，2027 年底在役量以上的新增產能與 2027、2028 年到期續約改用新長約價（低 15／高 22.5 百萬美元／MW·年），取代「新增產能一次全換成公司宣稱價」作為價格上行的主要參考；隨需占比的出處改為 10-Q（承諾合約占營收 98%），基準值未改。基準輸入與目標價不變：加權目標價 "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, '="v5.0.8（2026-12-07）：同步修正（承 v5.0.7 之 Gemini 第 19 批）——非營業投資加未合併 VIE 權益法投資 0.326（10-Q 附註 3）；同業 Nebius 淨負債改與 Nebius v0.6.6 同口徑（當前累加本金＋類債 − 非營業投資 1.604）；Debt 頁 2033 可轉債註明票面 2.875%。加權目標價 "&TEXT(' + VC("tp") + ',"0.00")&"；投資建議 "&' + VC("rec") + '&"。"'); r += 1
 RD.cell(r, 1, '="v5.0.7（2026-12-06）：依 Q3 10-Q 原文修正（Gemini G-A01 第 19 批 A01-crwv-01 至 05）——評價股數改期末流通 0.556126（10 月 30 日封面）＋選擇權、RSU、認股權證庫藏股法淨股數 "&TEXT(rsu_net,"0.000000")&"；"'
                 '&"借款改本金 47.505（附註 10，原帳面 46.873），Debt 頁逐檔與到期表更新到 Q3；淨負債扣非營業投資 0.418（有價證券 0.062＋非上市策略股權 0.356）；"'

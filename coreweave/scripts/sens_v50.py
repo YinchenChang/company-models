@@ -16,7 +16,8 @@ def one(k, lab, note=None):
 CASES = [
     ("he_all", "IF_HoldEcon 四世代同時（Tokenomics 低／高成本）", "Tokenomics 低成本／高成本", {f"he_{g}": RG[f"he_{g}"][0] for g in GEN}, {f"he_{g}": RG[f"he_{g}"][2] for g in GEN}),
     one("k_adj", "定價倍數 k 調整"), one("p_long", "長約價格證據（IREN–Microsoft，Analogy）"), one("od_share", "隨需占計費產能比例"), one("u_bill", "計費比例"),
-    one("p_new_ovr", "J4：新增 MW 每 MW 年收入改用公司宣稱中點（Interested-party）"), one("rent_mw", "每 MW 年租金（高＝Q2 實際租賃費用比率，A11）"),
+    one("p_tier", "分批定價：2028 年起新增產能與到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5）"),
+    one("p_new_ovr", "J4 上限對照：2026-09-30 後新增 MW 一次全換成公司宣稱中點（Interested-party）"), one("rent_mw", "每 MW 年租金（高＝Q2 實際租賃費用比率，A11）"),
     one("sga_r", "管銷費用率（扣 SBC）"), one("sbc_r", "股票薪酬 ÷ 營收"), one("lam", "成長型資本支出提前比例 λ"),
     one("life_ai", "AI 設備折舊年限（會計，Tokenomics）"),
     ("life_ai", "AI 設備經濟汰換壓力（低於 Tokenomics 區間；Assumed，待 Tokenomics 登錄）", "4 年／—", {"life_ai": 4}, None),
