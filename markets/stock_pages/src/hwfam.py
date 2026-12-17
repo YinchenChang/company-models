@@ -720,7 +720,7 @@ class M:
                    f"模型版本 {self.ver}，另一側讀數快照狀態 <b>{self.status}</b>；{fmt(n_chk, 0)} 格核對值{okt}。股價是 {self.px_date} 的；市場共識的日期見下表。",
                    table(["資料項", "資料日期或版本"], dates, num_from=9), "核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。", "各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。")
         return sec("s9", "9　資料狀態") + t8 + box(f"什麼情況會推翻「{self.rate}」（可觀察）", inval_items) + \
-            box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", pend_items, cls="pend") + box("模型的已知限制", limits)
+            box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", pend_items, cls="pend") + box("模型的已知限制", limits)
 
     def _rmtxt(self, own10, peer10, pd_):
         raw = self.calc("表3", "本公司十年倍數 ÷ 同業十年倍數（未設上下限）", own10 / peer10, "Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數")
@@ -774,6 +774,42 @@ class M:
                     f"基準情境 {ys[0][2:]}–{ys[-1][2:]} 年無槓桿自由現金流合計 <b>{fmt(tot, 1)} {self.munit}（{'正' if tot >= 0 else '負'}）</b>；" + (f"其中 {'、'.join(y[2:] for y in neg)} 年為負。" if neg else "每一年都是正的。"),
                     bar_chart([y[2:] for y in ys], [{"name": "無槓桿自由現金流", "y": v}], self.munit),
                     "無槓桿自由現金流＝稅後營業利益＋折舊攤銷 − 資本支出 − 營運資金增加（不含利息與籌資）。這是現金流折現用的口徑，不等於地圖「收支關卡」的口徑；模型本身沒有另列收支關卡。" + getattr(self, "fcf_note", ""), f"DCF!{cols[ys[0]]}{j}:{cols[ys[-1]]}{j}。")
+
+    def pos(self):
+        """現價落在三個情境現金流價值的哪裡（回傳一句話與括號內的距離）。"""
+        A_, B_, C_ = self.dcfS; px = self.px
+        d = lambda v, lab: (f"比{lab}情境" + ("低 " + pct(1 - px / v, 0) if px < v else "高 " + pct(px / v - 1, 0))) if v > 0 else f"{lab}情境的現金流價值是 0"
+        if px < C_: return "比保守情境的現金流價值還低", d(C_, "保守")
+        if px < B_: return "落在保守與基準情境的現金流價值之間", d(C_, "保守") + "、" + d(B_, "基準")
+        if px < A_: return "落在基準與樂觀情境的現金流價值之間", d(B_, "基準") + "、" + d(A_, "樂觀")
+        return "比樂觀情境的現金流價值還高", d(A_, "樂觀")
+
+    def core(self, sec1, banner, obs, why, watch, scen_note=""):
+        """v2.0 樣板：圖 1 改回答「現價相當於模型的哪一個情境」，舊圖 1（量換低）改叫圖 1b；重點觀察第 2 點改成看多／看空的理由，最後一點是最需要觀察。"""
+        un, px, U = self.unit, self.px, self.U
+        pos, pos2 = self.pos()
+        A_, B_, C_ = self.dcfS
+        both = "兩個方法都低於現價" if max(self.tp_dcf, self.tp_cadj) < px else "兩個方法都高於現價" if min(self.tp_dcf, self.tp_cadj) > px else "兩個方法一高一低"
+        ways = [("現金流折現：樂觀情境", A_), ("現金流折現：基準情境", B_), ("現金流折現：保守情境", C_), ("同業比較", self.tp_cadj), ("模型目標價（加權）", self.tp)]
+        c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，相當於模型的哪一個情境？",
+                  f"<b>現價 {fmt(px, self.pd)} {un}{pos}（{pos2}）。</b>同業比較是 {fmt(self.tp_cadj, self.pd)} {un}，{both}；加權目標價 {fmt(self.tp, self.pd)}（{spct(self.up)}），{self.rate}。{scen_note}",
+                  hbar_chart(ways, un, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(px, f"現價 {fmt(px, self.pd)}"), ml=260),
+                  "三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。", f"Val!B{self.dcfS_row}:D{self.dcfS_row}；Val 目標價區。")
+        if min(A_, B_, C_) == 0:
+            c0 = c0.replace("0.000", "0")
+        i = sec1.index('id="c1"'); ic = sec1.rfind("<", 0, i)
+        tail = re.sub(r">圖 1(｜本頁最重要的一張)?<", ">圖 1b<", sec1[ic:], count=1)
+        sec1 = sec1[:ic] + c0 + tail
+        wta = getattr(self, "tp_wta", None)
+        extra = f"三個情境的量都下修是 {fmt(wta, 0)} {un}（{rating(U(wta))}）。" if wta and not self.noalt and rating(U(wta)) != self.rate else ""
+        banner2, n = re.subn(r"把量換成資料中心層[^。]*。", f"現價{pos}。" + extra, banner, count=1)
+        self._core = True
+        if not n:
+            banner2 = banner.replace("</p>", f"現價{pos}。</p>", 1)
+        word = "看多" if self.up > 0.25 else "看空" if self.up < -0.25 else "中立"
+        o_why = f"<b>為什麼{word}：{why}</b>現價{pos}（{pos2}）；同業比較 {fmt(self.tp_cadj, self.pd)} {un}，{both}。"
+        keep = [o for o in obs[1:] if not o.startswith(("<b>量換低", "<b>這一檔沒有「量換低」", "<b>量。"))][:2]
+        return sec1, banner2, [obs[0], o_why] + keep + [f"<b>最需要觀察：</b>{watch}"]
 
     def std_banner(self, name, key=""):
         px = self.px
@@ -851,6 +887,8 @@ class M:
         foot = (f"資料：{self.wb.rel}（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
                 "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
         banner, body = self.yfix(banner), self.yfix(body); obs = [self.yfix(x) for x in obs]
+        if getattr(self, "_core", False):
+            body = body.replace("圖 1 列出", "圖 1b 列出").replace("圖 1 測過", "圖 1b 測過")
         if self.noalt:
             body = re.sub(r"「資料中心層讀數」＝[^。]*。", "", body).replace("Coord 兩讀數目標價；", "").replace("Coord 部署 GW 對照列；", "").replace("把量換低、把關鍵假設換掉，評等會變嗎？", "上游市場的量變了、關鍵假設換掉，評等會變嗎？" if getattr(self, "vol_txt", None) else "把關鍵假設換掉，評等會變嗎？")
         if self.noadj:

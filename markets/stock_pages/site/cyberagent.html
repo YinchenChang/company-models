@@ -1,0 +1,511 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberAgent（4751）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #00b894;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#00b894;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+.th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
+<header><h1>CyberAgent（4751）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.2｜最新收盤 2026-12-17｜價格單位：日圓</p></header>
+<div class="banner"><span class="rt">買進</span><p>CyberAgent 最新收盤 1,224.5 日圓，模型加權目標價 <b>1,655 日圓（+35.2%）</b>，買進（低信度）。市場的定價比公司偏保守的 FY2027 指引還低一點；模型認為利潤率守得住，過去兩年實績都比年初指引高很多。</p></div>
+<div class="tiles"><div class="tile"><div class="k">最新收盤</div><div class="v">1,224.5 <span class="u">日圓</span></div><div class="n">2026-12-17</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">1,655 <span class="u">日圓</span></div><div class="n">上檔 +35.2%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">2,387 <span class="u">日圓</span></div><div class="n">折現率 5.76%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">923 <span class="u">日圓</span></div><div class="n">分部股價營收比加總</div></div><div class="tile"><div class="k">FY2027 營業利益指引</div><div class="v">66.0 <span class="u">十億日圓</span></div><div class="n">模型 82.9</div></div><div class="tile"><div class="k">遊戲成長取低</div><div class="v">1,225 <span class="u">日圓</span></div><div class="n">中立</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：買進，信度低。</b>現金流折現 2,387、同業比較 923 日圓，兩個方法差很多；買進是兩者平均。</li><li><b>為什麼看多：市場的定價比公司的保守指引還低。</b>現價只要長期營業利益率約 5.8%（指引隱含 6.2%）；FY2026 實績 8.0%，模型 8.2%。</li><li><b>證據：公司年初指引過去兩年都偏低。</b>FY2025 約 42 對實際 71.7，FY2026 50–60 對實際 77.2 十億日圓。只有兩年，是這個結論最單薄的地方。</li><li><b>最弱的一環是遊戲。</b>FY2027 新作只有 1 款；2027 年遊戲成長取低，目標價 1,225，回到中立。</li><li><b>最需要觀察：</b>FY2027 上半年（2026-10～2027-03）遊戲與廣告的分部利潤率，是否不低於 FY2026；公司是否上修指引。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn"><b>命題：</b>CyberAgent 有三個事業：網路廣告（營收最大、利潤率約 4%）、遊戲（占分部營業利益六成以上）、Media&IP（ABEMA）。公司預想 FY2027 營業利益 −14.6%，現價（12-11 模型現價反解）只要長期營業利益率約 5.8% 就成立，比公司指引隱含的 6.2% 還低。模型的看法是利潤率守得住 FY2026 的 8.0%，因為遊戲的利潤率只是三年的中間值，而公司年初的指引過去兩年都偏低。<b>核心問題：FY2027 的利潤率是公司說的那樣，還是守得住？</b>會計年度 9 月制（FY2027＝2026-10～2027-09）。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>公司說 FY2027 營業利益會少 15%。過去兩年，它年初的說法準嗎？</h2>
+<p class="take"><b>都偏低很多。</b>FY2025 年初說約 42、實際 71.7；FY2026 年初說 50–60、實際 77.2 十億日圓。FY2027 年初說 66.0（−14.6%），市場的定價比這個數字還保守一點；模型讓各分部利潤率守在 FY2026，算出 82.9。看多的理由就是這一點：公司又在保守。只有兩年的紀錄，所以信度低。</p>
+<svg viewBox="0 0 860 258" role="img">
+<line x1="230.0" x2="230.0" y1="34" y2="214" class="grid zero"/>
+<text x="230.0" y="230" class="tick" text-anchor="middle">0</text>
+<line x1="342.0" x2="342.0" y1="34" y2="214" class="grid"/>
+<text x="342.0" y="230" class="tick" text-anchor="middle">20</text>
+<line x1="454.0" x2="454.0" y1="34" y2="214" class="grid"/>
+<text x="454.0" y="230" class="tick" text-anchor="middle">40</text>
+<line x1="566.0" x2="566.0" y1="34" y2="214" class="grid"/>
+<text x="566.0" y="230" class="tick" text-anchor="middle">60</text>
+<line x1="678.0" x2="678.0" y1="34" y2="214" class="grid"/>
+<text x="678.0" y="230" class="tick" text-anchor="middle">80</text>
+<line x1="790.0" x2="790.0" y1="34" y2="214" class="grid"/>
+<text x="790.0" y="230" class="tick" text-anchor="middle">100</text>
+<text x="790" y="250" class="unit" text-anchor="end">單位：十億日圓</text>
+<text x="222" y="53" class="lab" text-anchor="end">FY2025 初期指引</text>
+<rect x="230.0" y="39" width="235.2" height="20" rx="2" fill="#9aa0a6" data-tip="FY2025 初期指引｜42.0 十億日圓"/>
+<text x="471.2" y="53" class="val">42.0</text>
+<text x="222" y="83" class="lab" text-anchor="end">FY2025 實績</text>
+<rect x="230.0" y="69" width="401.5" height="20" rx="2" fill="#257de0" data-tip="FY2025 實績｜71.7 十億日圓"/>
+<text x="637.5" y="83" class="val">71.7</text>
+<text x="222" y="113" class="lab" text-anchor="end">FY2026 初期指引（中點）</text>
+<rect x="230.0" y="99" width="308.0" height="20" rx="2" fill="#9aa0a6" data-tip="FY2026 初期指引（中點）｜55.0 十億日圓"/>
+<text x="544.0" y="113" class="val">55.0</text>
+<text x="222" y="143" class="lab" text-anchor="end">FY2026 實績</text>
+<rect x="230.0" y="129" width="432.6" height="20" rx="2" fill="#257de0" data-tip="FY2026 實績｜77.2 十億日圓"/>
+<text x="668.6" y="143" class="val">77.2</text>
+<text x="222" y="173" class="lab" text-anchor="end">FY2027 初期指引</text>
+<rect x="230.0" y="159" width="369.6" height="20" rx="2" fill="#9aa0a6" data-tip="FY2027 初期指引｜66.0 十億日圓"/>
+<text x="605.6" y="173" class="val">66.0</text>
+<text x="222" y="203" class="lab" text-anchor="end">FY2027 模型</text>
+<rect x="230.0" y="189" width="464.1" height="20" rx="2" fill="#f47230" data-tip="FY2027 模型｜82.9 十億日圓"/>
+<text x="700.1" y="203" class="val">82.9</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>灰色＝公司年初的營業利益指引，藍色＝實績，橘色＝模型。FY2025 的初期指引取自第三方簡報轉載，沒有回到公司原檔核對 <span class="tg tg-i">Interested-party</span>。公司指引是公司自己的說法；模型沒有照指引調整輸入。</p><p class="src">來源：PL!D62、E62；Recon!B6、D6；模型研究包。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>看多的理由拆成四個命題：模型怎麼設、已公布的數字站在哪一邊？</h2>
+<p class="take"><b>這是一個「公司指引太保守」的看多，不是 AI 題材。</b>利潤率的實績站在模型這邊，公司指引站在市場那邊；5 個營運面的單項換法會讓評等回到中立，所以信度低。</p>
+<div class="tw"><table><thead><tr><th class="">命題</th><th class="">模型怎麼設</th><th class="">已公布的證據</th><th class="">判讀</th></tr></thead><tbody><tr><td class="">各分部的利潤率守得住 FY2026 的水準（上檔的主要來源）</td><td class="">全期持平在 FY2026 實績；FY2029–33 平均營業利益率 8.2%</td><td class="">FY2026 實績 8.0%；公司 FY2027 指引隱含約 6.2%，現價只要約 5.8%（整本反解；只看現金流折現是 4.5%） <span class="tg tg-v">Verified</span>／<span class="tg tg-i">Interested-party</span></td><td class="">正反都有：實績站在模型這邊，公司指引站在市場那邊。過去兩年指引都偏低（圖 1）</td></tr><tr><td class="">遊戲的利潤率不是高峰（占分部營業利益六成以上）</td><td class="">遊戲利潤率用 FY2026 的 21.6%</td><td class="">FY2024 15.6%、FY2025 27.7%、FY2026 21.6% <span class="tg tg-v">Verified</span></td><td class="">模型取的是三年的中間值，不是最好的一年。但遊戲靠新作命中，波動大</td></tr><tr><td class="">遊戲營收放慢但不衰退</td><td class="">FY2026 +28%，FY2027 起放慢到 +8%</td><td class="">FY2027 新作只有 1 款、FY2028 計畫 2 款 <span class="tg tg-i">Interested-party</span></td><td class=""><b>最弱的一環。</b>2027 年遊戲成長取低，目標價 1,225 日圓，回到中立</td></tr><tr><td class="">AI 對它的影響很小（不是一檔 AI 題材股）</td><td class="">FY2033 AI 對營業利益的淨效果 -0.3 十億日圓（基準）</td><td class="">公司只說自建 AI 代理、開始販售聊天介面廣告，沒有金額 <span class="tg tg-s">Assumed</span></td><td class="">沒有證據，但也不重要：廣告利潤率低，AI 分流或增量對利潤的影響都小。決定漲跌的是遊戲與利潤率</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>實績取自公司決算短信（2026-11-11）；指引與新作計畫是公司的說法，只作對照。</p><p class="src">來源：In 頁 om_game；PL；Recon；RevDCF!B9、B10；Val!C89；Sens。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
+<p class="take"><b>會。有 5 個營運面的單項換法會讓評等回到中立</b>（另有 2 個往上到強力買進），最大的是 2027 年遊戲成長取低：加權目標價 1,225 日圓（+0.1%）；遊戲分部利益率取低 1,348（+10.1%）。估值面 β 取高也到 1,411（中立）。以最新收盤算，會改評等的共 18 個。</p>
+<svg viewBox="0 0 860 468" role="img">
+<line x1="330.0" x2="330.0" y1="34" y2="424" class="grid zero"/>
+<text x="330.0" y="440" class="tick" text-anchor="middle">0</text>
+<line x1="422.0" x2="422.0" y1="34" y2="424" class="grid"/>
+<text x="422.0" y="440" class="tick" text-anchor="middle">1,000</text>
+<line x1="514.0" x2="514.0" y1="34" y2="424" class="grid"/>
+<text x="514.0" y="440" class="tick" text-anchor="middle">2,000</text>
+<line x1="606.0" x2="606.0" y1="34" y2="424" class="grid"/>
+<text x="606.0" y="440" class="tick" text-anchor="middle">3,000</text>
+<line x1="698.0" x2="698.0" y1="34" y2="424" class="grid"/>
+<text x="698.0" y="440" class="tick" text-anchor="middle">4,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="424" class="grid"/>
+<text x="790.0" y="440" class="tick" text-anchor="middle">5,000</text>
+<text x="790" y="460" class="unit" text-anchor="end">單位：日圓</text>
+<text x="322" y="53" class="lab" text-anchor="end">模型目標價（基準）</text>
+<rect x="330.0" y="39" width="152.3" height="20" rx="2" fill="#00b894" data-tip="模型目標價（基準）｜1,655 日圓"/>
+<text x="488.3" y="53" class="val">1,655</text>
+<text x="322" y="83" class="lab" text-anchor="end">2027 年遊戲成長取低</text>
+<rect x="330.0" y="69" width="112.7" height="20" rx="2" fill="#9aa0a6" data-tip="2027 年遊戲成長取低｜1,225 日圓"/>
+<text x="448.7" y="83" class="val">1,225</text>
+<text x="322" y="113" class="lab" text-anchor="end">遊戲分部營業利益率取低</text>
+<rect x="330.0" y="99" width="124.0" height="20" rx="2" fill="#9aa0a6" data-tip="遊戲分部營業利益率取低｜1,348 日圓"/>
+<text x="460.0" y="113" class="val">1,348</text>
+<text x="322" y="143" class="lab" text-anchor="end">β 取高（折現率升）</text>
+<rect x="330.0" y="129" width="129.8" height="20" rx="2" fill="#9aa0a6" data-tip="β 取高（折現率升）｜1,411 日圓"/>
+<text x="465.8" y="143" class="val">1,411</text>
+<text x="322" y="173" class="lab" text-anchor="end">現金流折現權重降低</text>
+<rect x="330.0" y="159" width="125.3" height="20" rx="2" fill="#9aa0a6" data-tip="現金流折現權重降低｜1,362 日圓"/>
+<text x="461.3" y="173" class="val">1,362</text>
+<text x="322" y="203" class="lab" text-anchor="end">廣告分部營業利益率取低</text>
+<rect x="330.0" y="189" width="139.3" height="20" rx="2" fill="#9aa0a6" data-tip="廣告分部營業利益率取低｜1,515 日圓"/>
+<text x="475.3" y="203" class="val">1,515</text>
+<text x="322" y="233" class="lab" text-anchor="end">搜尋型廣告占比取高（AI 分流多）</text>
+<rect x="330.0" y="219" width="150.3" height="20" rx="2" fill="#00b894" data-tip="搜尋型廣告占比取高（AI 分流多）｜1,634 日圓"/>
+<text x="486.3" y="233" class="val">1,634</text>
+<text x="322" y="263" class="lab" text-anchor="end">2027 年遊戲成長取高</text>
+<rect x="330.0" y="249" width="193.2" height="20" rx="2" fill="#008a17" data-tip="2027 年遊戲成長取高｜2,100 日圓"/>
+<text x="529.2" y="263" class="val">2,100</text>
+<text x="322" y="293" class="lab" text-anchor="end">分部相對倍數 1.00（組合案）</text>
+<rect x="330.0" y="279" width="371.0" height="20" rx="2" fill="#008a17" data-tip="分部相對倍數 1.00（組合案）｜4,033 日圓"/>
+<text x="707.0" y="293" class="val">4,033</text>
+<text x="322" y="323" class="lab" text-anchor="end">Media&amp;IP 與インターネット広告 相對倍數 1…（組合案）</text>
+<rect x="330.0" y="309" width="264.0" height="20" rx="2" fill="#008a17" data-tip="Media&amp;IP 與インターネット広告 相對倍數 1…（組合案）｜2,870 日圓"/>
+<text x="600.0" y="323" class="val">2,870</text>
+<text x="322" y="353" class="lab" text-anchor="end">ゲーム分部相對倍數 1.00（組合案）</text>
+<rect x="330.0" y="339" width="259.2" height="20" rx="2" fill="#008a17" data-tip="ゲーム分部相對倍數 1.00（組合案）｜2,818 日圓"/>
+<text x="595.2" y="353" class="val">2,818</text>
+<text x="322" y="383" class="lab" text-anchor="end">同業 股價營收比＝資料庫最近一季中位；其餘不變（組合案）</text>
+<rect x="330.0" y="369" width="189.3" height="20" rx="2" fill="#008a17" data-tip="同業 股價營收比＝資料庫最近一季中位；其餘不變（組合案）｜2,057 日圓"/>
+<text x="525.3" y="383" class="val">2,057</text>
+<text x="322" y="413" class="lab" text-anchor="end">全公司營業利益率調整（輸入調低）</text>
+<rect x="330.0" y="399" width="123.1" height="20" rx="2" fill="#9aa0a6" data-tip="全公司營業利益率調整（輸入調低）｜1,338 日圓"/>
+<text x="459.1" y="413" class="val">1,338</text>
+<line x1="442.7" x2="442.7" y1="28" y2="424" class="ref"/><text x="447.7" y="24" class="refl">最新收盤 1,225</text>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（日圓）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">1,655</td><td class="n">+35.2%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">2027 年遊戲成長取低</td><td class="n">1,225</td><td class="n">+0.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">遊戲分部營業利益率取低</td><td class="n">1,348</td><td class="n">+10.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">β 取高（折現率升）</td><td class="n">1,411</td><td class="n">+15.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">現金流折現權重降低</td><td class="n">1,362</td><td class="n">+11.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">廣告分部營業利益率取低</td><td class="n">1,515</td><td class="n">+23.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">搜尋型廣告占比取高（AI 分流多）</td><td class="n">1,634</td><td class="n">+33.4%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">2027 年遊戲成長取高</td><td class="n">2,100</td><td class="n">+71.5%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">分部相對倍數 1.00（組合案）</td><td class="n">4,033</td><td class="n">+229.3%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">Media&IP 與インターネット広告 相對倍數 1…（組合案）</td><td class="n">2,870</td><td class="n">+134.4%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">ゲーム分部相對倍數 1.00（組合案）</td><td class="n">2,818</td><td class="n">+130.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業 股價營收比＝資料庫最近一季中位；其餘不變（組合案）</td><td class="n">2,057</td><td class="n">+68.0%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">全公司營業利益率調整（輸入調低）</td><td class="n">1,338</td><td class="n">+9.2%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用最新收盤 1,224.5 日圓 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。CyberAgent 不在晶片與資料中心層的覆蓋內，沒有「量換低」的讀法。</p><p class="src">來源：Val!B8；Sens 頁各案。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對最新收盤，各在哪裡？</h2>
+<p class="take"><b>兩個方法差很大：現金流折現 2,387（+95%）、同業比較 923 日圓（−25%）</b>，各半 1,655（+35.2%，買進）。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="270.0" x2="270.0" y1="34" y2="154" class="grid zero"/>
+<text x="270.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="374.0" x2="374.0" y1="34" y2="154" class="grid"/>
+<text x="374.0" y="170" class="tick" text-anchor="middle">500</text>
+<line x1="478.0" x2="478.0" y1="34" y2="154" class="grid"/>
+<text x="478.0" y="170" class="tick" text-anchor="middle">1,000</text>
+<line x1="582.0" x2="582.0" y1="34" y2="154" class="grid"/>
+<text x="582.0" y="170" class="tick" text-anchor="middle">1,500</text>
+<line x1="686.0" x2="686.0" y1="34" y2="154" class="grid"/>
+<text x="686.0" y="170" class="tick" text-anchor="middle">2,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">2,500</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：日圓</text>
+<text x="262" y="53" class="lab" text-anchor="end">現金流折現</text>
+<rect x="270.0" y="39" width="496.4" height="20" rx="2" fill="#257de0" data-tip="現金流折現｜2,387 日圓"/>
+<text x="772.4" y="53" class="val">2,387</text>
+<text x="262" y="83" class="lab" text-anchor="end">同業比較（分部股價營收比加總）</text>
+<rect x="270.0" y="69" width="192.0" height="20" rx="2" fill="#f47230" data-tip="同業比較（分部股價營收比加總）｜923 日圓"/>
+<text x="468.0" y="83" class="val">923</text>
+<text x="262" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="270.0" y="99" width="344.2" height="20" rx="2" fill="#00b894" data-tip="兩法各半（主要目標價）｜1,655 日圓"/>
+<text x="620.2" y="113" class="val">1,655</text>
+<text x="262" y="143" class="lab" text-anchor="end">市場共識（10-22，只作對照）</text>
+<rect x="270.0" y="129" width="374.8" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（10-22，只作對照）｜1,802 日圓"/>
+<text x="650.8" y="143" class="val">1,802</text>
+<line x1="524.7" x2="524.7" y1="28" y2="154" class="ref"/><text x="529.7" y="24" class="refl">最新收盤 1,224.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價是 12 個月後的價值。現金流折現：折現率 5.76%、永續成長 2%。同業比較：每個分部用該組同業中位股價營收比 × 公司歷史相對倍數，加總後扣非控制權益。兩法落差 -1,474 日圓／股，其中倍數造成 -1,244。</p><p class="src">來源：Val!B6:B10、B93:B94。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境的目標價差多少？</h2>
+<p class="take">樂觀 1,739、基準 1,661、保守 1,560 日圓：三個情境差不多，因為情境只在 AI 相關驅動不同，而 AI 對利益影響小。基準終值占企業價值 76%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">現金流折現（每股，12 個月後）</td><td class="n">2,550</td><td class="n">2,398</td><td class="n">2,201</td></tr><tr><td class="">同業比較（每股）</td><td class="n">927</td><td class="n">924</td><td class="n">919</td></tr><tr><td class="">兩法各半</td><td class="n">1,739</td><td class="n">1,661</td><td class="n">1,560</td></tr><tr><td class="">相對最新收盤</td><td class="n">+42%</td><td class="n">+36%</td><td class="n">+27%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境權重 25%／50%／25%；情境只在搜尋分流比例、AI 優化預算增幅、聊天介面廣告回收比例、遊戲開發成本節省四項不同。</p><p class="src">來源：Val!B47:D47、B70:D70、B81:B83。各情境內兩法依權重加權，所以「兩法各半」是上兩列的平均。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？（全部輸入）</h2>
+<p class="take"><b>影響最大的三項：ゲーム成長：FY2027（−26.0%／+26.9%）、全公司營業利益率調整（−19.2%／+19.2%）、ゲーム 分部營業利益率（−18.5%／+9.4%）</b>；其中 0 項是估值面的設定（折現率、倍數、權重等），3 項是營運面。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="493.3" x2="493.3" y1="34" y2="274" class="grid"/>
+<text x="493.3" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="536.7" x2="536.7" y1="34" y2="274" class="grid"/>
+<text x="536.7" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="623.3" x2="623.3" y1="34" y2="274" class="grid"/>
+<text x="623.3" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="666.7" x2="666.7" y1="34" y2="274" class="grid"/>
+<text x="666.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+30</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="ゲーム成長：FY2027">ゲーム成長：FY2027</text>
+<rect x="580.0" y="39" width="116.6" height="20" rx="2" fill="#f47230" data-tip="ゲーム成長：FY2027｜高案｜+26.9%"/>
+<rect x="467.5" y="39" width="112.5" height="20" rx="2" fill="#257de0" data-tip="ゲーム成長：FY2027｜低案｜−26.0%"/>
+<text x="701.6" y="53" class="val">+26.9%</text>
+<text x="462.5" y="53" class="val" text-anchor="end">−26.0%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="全公司營業利益率調整">全公司營業利益率調整</text>
+<rect x="496.9" y="69" width="83.1" height="20" rx="2" fill="#257de0" data-tip="全公司營業利益率調整｜低案｜−19.2%"/>
+<rect x="580.0" y="69" width="83.1" height="20" rx="2" fill="#f47230" data-tip="全公司營業利益率調整｜高案｜+19.2%"/>
+<text x="491.9" y="83" class="val" text-anchor="end">−19.2%</text>
+<text x="668.1" y="83" class="val">+19.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="ゲーム 分部營業利益率">ゲーム 分部營業利益率</text>
+<rect x="499.7" y="99" width="80.3" height="20" rx="2" fill="#257de0" data-tip="ゲーム 分部營業利益率｜低案｜−18.5%"/>
+<rect x="580.0" y="99" width="40.7" height="20" rx="2" fill="#f47230" data-tip="ゲーム 分部營業利益率｜高案｜+9.4%"/>
+<text x="494.7" y="113" class="val" text-anchor="end">−18.5%</text>
+<text x="625.7" y="113" class="val">+9.4%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="加權目標價：現金流折現 權重">加權目標價：現金流折現 權重</text>
+<rect x="580.0" y="129" width="76.6" height="20" rx="2" fill="#f47230" data-tip="加權目標價：現金流折現 權重｜高案｜+17.7%"/>
+<rect x="503.4" y="129" width="76.6" height="20" rx="2" fill="#257de0" data-tip="加權目標價：現金流折現 權重｜低案｜−17.7%"/>
+<text x="661.6" y="143" class="val">+17.7%</text>
+<text x="498.4" y="143" class="val" text-anchor="end">−17.7%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="Game 組相對倍數 相對倍數">Game 組相對倍數 相對倍數</text>
+<rect x="580.0" y="159" width="67.8" height="20" rx="2" fill="#f47230" data-tip="Game 組相對倍數 相對倍數｜高案｜+15.6%"/>
+<rect x="552.7" y="159" width="27.3" height="20" rx="2" fill="#257de0" data-tip="Game 組相對倍數 相對倍數｜低案｜−6.3%"/>
+<text x="652.8" y="173" class="val">+15.6%</text>
+<text x="547.7" y="173" class="val" text-anchor="end">−6.3%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="β">β</text>
+<rect x="516.1" y="189" width="63.9" height="20" rx="2" fill="#f47230" data-tip="β｜高案｜−14.7%"/>
+<rect x="580.0" y="189" width="42.8" height="20" rx="2" fill="#257de0" data-tip="β｜低案｜+9.9%"/>
+<text x="511.1" y="203" class="val" text-anchor="end">−14.7%</text>
+<text x="627.8" y="203" class="val">+9.9%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="Media 組相對倍數 相對倍數">Media 組相對倍數 相對倍數</text>
+<rect x="580.0" y="219" width="52.3" height="20" rx="2" fill="#f47230" data-tip="Media 組相對倍數 相對倍數｜高案｜+12.1%"/>
+<rect x="557.0" y="219" width="23.0" height="20" rx="2" fill="#257de0" data-tip="Media 組相對倍數 相對倍數｜低案｜−5.3%"/>
+<text x="637.3" y="233" class="val">+12.1%</text>
+<text x="552.0" y="233" class="val" text-anchor="end">−5.3%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="インターネット広告 分部營業利益率">インターネット広告 分部營業利益率</text>
+<rect x="580.0" y="249" width="45.2" height="20" rx="2" fill="#f47230" data-tip="インターネット広告 分部營業利益率｜高案｜+10.4%"/>
+<rect x="543.2" y="249" width="36.8" height="20" rx="2" fill="#257de0" data-tip="インターネット広告 分部營業利益率｜低案｜−8.5%"/>
+<text x="630.2" y="263" class="val">+10.4%</text>
+<text x="538.2" y="263" class="val" text-anchor="end">−8.5%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 45 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>只看營運面的輸入，哪幾項最要緊？</h2>
+<p class="take"><b>營運面最大的三項：ゲーム成長：FY2027（−26.0%／+26.9%）、全公司營業利益率調整（−19.2%／+19.2%）、ゲーム 分部營業利益率（−18.5%／+9.4%）</b>。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="493.3" x2="493.3" y1="34" y2="274" class="grid"/>
+<text x="493.3" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="536.7" x2="536.7" y1="34" y2="274" class="grid"/>
+<text x="536.7" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="623.3" x2="623.3" y1="34" y2="274" class="grid"/>
+<text x="623.3" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="666.7" x2="666.7" y1="34" y2="274" class="grid"/>
+<text x="666.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+30</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="ゲーム成長：FY2027">ゲーム成長：FY2027</text>
+<rect x="580.0" y="39" width="116.6" height="20" rx="2" fill="#f47230" data-tip="ゲーム成長：FY2027｜高案｜+26.9%"/>
+<rect x="467.5" y="39" width="112.5" height="20" rx="2" fill="#257de0" data-tip="ゲーム成長：FY2027｜低案｜−26.0%"/>
+<text x="701.6" y="53" class="val">+26.9%</text>
+<text x="462.5" y="53" class="val" text-anchor="end">−26.0%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="全公司營業利益率調整">全公司營業利益率調整</text>
+<rect x="496.9" y="69" width="83.1" height="20" rx="2" fill="#257de0" data-tip="全公司營業利益率調整｜低案｜−19.2%"/>
+<rect x="580.0" y="69" width="83.1" height="20" rx="2" fill="#f47230" data-tip="全公司營業利益率調整｜高案｜+19.2%"/>
+<text x="491.9" y="83" class="val" text-anchor="end">−19.2%</text>
+<text x="668.1" y="83" class="val">+19.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="ゲーム 分部營業利益率">ゲーム 分部營業利益率</text>
+<rect x="499.7" y="99" width="80.3" height="20" rx="2" fill="#257de0" data-tip="ゲーム 分部營業利益率｜低案｜−18.5%"/>
+<rect x="580.0" y="99" width="40.7" height="20" rx="2" fill="#f47230" data-tip="ゲーム 分部營業利益率｜高案｜+9.4%"/>
+<text x="494.7" y="113" class="val" text-anchor="end">−18.5%</text>
+<text x="625.7" y="113" class="val">+9.4%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="インターネット広告 分部營業利益率">インターネット広告 分部營業利益率</text>
+<rect x="580.0" y="129" width="45.2" height="20" rx="2" fill="#f47230" data-tip="インターネット広告 分部營業利益率｜高案｜+10.4%"/>
+<rect x="543.2" y="129" width="36.8" height="20" rx="2" fill="#257de0" data-tip="インターネット広告 分部營業利益率｜低案｜−8.5%"/>
+<text x="630.2" y="143" class="val">+10.4%</text>
+<text x="538.2" y="143" class="val" text-anchor="end">−8.5%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="投資育成＋全社費用等 對合併營收比">投資育成＋全社費用等 對合併營收比</text>
+<rect x="544.9" y="159" width="35.1" height="20" rx="2" fill="#257de0" data-tip="投資育成＋全社費用等 對合併營收比｜低案｜−8.1%"/>
+<rect x="580.0" y="159" width="27.1" height="20" rx="2" fill="#f47230" data-tip="投資育成＋全社費用等 對合併營收比｜高案｜+6.3%"/>
+<text x="539.9" y="173" class="val" text-anchor="end">−8.1%</text>
+<text x="612.1" y="173" class="val">+6.3%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="Media&amp;IP 分部營業利益率">Media&amp;IP 分部營業利益率</text>
+<rect x="580.0" y="189" width="33.4" height="20" rx="2" fill="#f47230" data-tip="Media&amp;IP 分部營業利益率｜高案｜+7.7%"/>
+<rect x="548.4" y="189" width="31.6" height="20" rx="2" fill="#257de0" data-tip="Media&amp;IP 分部營業利益率｜低案｜−7.3%"/>
+<text x="618.4" y="203" class="val">+7.7%</text>
+<text x="543.4" y="203" class="val" text-anchor="end">−7.3%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="資本支出占營收">資本支出占營收</text>
+<rect x="580.0" y="219" width="31.9" height="20" rx="2" fill="#257de0" data-tip="資本支出占營收｜低案｜+7.4%"/>
+<rect x="570.7" y="219" width="9.3" height="20" rx="2" fill="#f47230" data-tip="資本支出占營收｜高案｜−2.1%"/>
+<text x="616.9" y="233" class="val">+7.4%</text>
+<text x="565.7" y="233" class="val" text-anchor="end">−2.1%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="ゲーム成長：FY2033">ゲーム成長：FY2033</text>
+<rect x="552.9" y="249" width="27.1" height="20" rx="2" fill="#257de0" data-tip="ゲーム成長：FY2033｜低案｜−6.2%"/>
+<rect x="580.0" y="249" width="22.2" height="20" rx="2" fill="#f47230" data-tip="ゲーム成長：FY2033｜高案｜+5.1%"/>
+<text x="547.9" y="263" class="val" text-anchor="end">−6.2%</text>
+<text x="607.2" y="263" class="val">+5.1%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
+<p class="take"><b>FY2029–FY2033 營業利益率只要 4.5%</b>（模型 8.2%）；或全公司利益率每年下調 2.4 個百分點。公司 FY2027 指引隱含的利益率約 6.2%，整本反解（兩法各半）對應約 5.8%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">要改的那一項</th><th class="n">模型</th><th class="n">現價成立要</th></tr></thead><tbody><tr><td class="">FY2029–33 營業利益率</td><td class="n">8.2%</td><td class="n">4.5%</td></tr><tr><td class="">全公司營業利益率調整（整本重算）</td><td class="n">0</td><td class="n">-2.39 個百分點</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>以模型現價 1,275.5 反解；最新收盤低 4%，所需利益率更低。</p><p class="src">來源：RevDCF!B9:B10；Recon!C19。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>營業利益與利益率怎麼走？公司指引在哪？</h2>
+<p class="take"><b>模型 FY2027 營業利益 82.9，公司指引 66.0 十億日圓。</b>模型讓利益率維持在約 8.1%，公司指引約 6.2%。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="216.8" y="34" width="619.2" height="302" class="fc"/>
+<text x="222.8" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="836" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="836" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">25</text>
+<line x1="62" x2="836" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="836" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">75</text>
+<line x1="62" x2="836" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="836" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">125</text>
+<text x="12" y="18" class="unit">十億日圓</text>
+<text x="100.7" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="178.1" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="255.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="332.9" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="410.3" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="487.7" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="565.1" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="642.5" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="719.9" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="797.3" y="354" class="tick" text-anchor="middle">FY2033</text>
+<rect x="76.2" y="239.2" width="49.1" height="96.8" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2024｜40.1 十億日圓"/>
+<text x="100.7" y="233.2" class="val" text-anchor="middle">40.1</text>
+<rect x="153.6" y="162.8" width="49.1" height="173.2" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2025｜71.7 十億日圓"/>
+<text x="178.1" y="156.8" class="val" text-anchor="middle">71.7</text>
+<rect x="231.0" y="149.4" width="49.1" height="186.6" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2026｜77.2 十億日圓"/>
+<text x="255.5" y="143.4" class="val" text-anchor="middle">77.2</text>
+<rect x="308.4" y="135.8" width="49.1" height="200.2" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2027｜82.9 十億日圓"/>
+<text x="332.9" y="129.8" class="val" text-anchor="middle">82.9</text>
+<rect x="385.8" y="123.1" width="49.1" height="212.9" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2028｜88.1 十億日圓"/>
+<text x="410.3" y="117.1" class="val" text-anchor="middle">88.1</text>
+<rect x="463.2" y="111.6" width="49.1" height="224.4" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2029｜92.9 十億日圓"/>
+<text x="487.7" y="105.6" class="val" text-anchor="middle">92.9</text>
+<rect x="540.6" y="101.7" width="49.1" height="234.3" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2030｜97.0 十億日圓"/>
+<text x="565.1" y="95.7" class="val" text-anchor="middle">97.0</text>
+<rect x="618.0" y="93.6" width="49.1" height="242.4" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2031｜100 十億日圓"/>
+<text x="642.5" y="87.6" class="val" text-anchor="middle">100</text>
+<rect x="695.4" y="87.7" width="49.1" height="248.3" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2032｜103 十億日圓"/>
+<text x="719.9" y="81.7" class="val" text-anchor="middle">103</text>
+<rect x="772.8" y="84.2" width="49.1" height="251.8" rx="2" fill="#257de0" data-tip="營業利益（模型基準）｜FY2033｜104 十億日圓"/>
+<text x="797.3" y="78.2" class="val" text-anchor="middle">104</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>FY2024–FY2026 是實績，之後是基準情境。公司指引只有 FY2027 一年（營業利益 66.0）。</p><p class="src">來源：PL 第 62、73 列；Recon!D6。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 5</div><h2>標準損益表（日本會計準則；FY2024–FY2026 實績，FY2027 起基準情境）</h2>
+<p class="take">營收 FY2026 971 → FY2031 1,214 十億日圓；毛利率約 30%（廣告代理按毛額認列）。</p>
+<div class="tw"><table><thead><tr><th class="">十億日圓</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th><th class="n">FY2031 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">801.2</td><td class="n">874.0</td><td class="n">970.6</td><td class="n">1,026.7</td><td class="n">1,080.0</td><td class="n">1,129.6</td><td class="n">1,174.6</td><td class="n">1,214.1</td></tr><tr><td class="">營業成本（COGS）</td><td class="n">582.5</td><td class="n">610.0</td><td class="n">678.0</td><td class="n">717.1</td><td class="n">754.4</td><td class="n">789.0</td><td class="n">820.5</td><td class="n">848.1</td></tr><tr><td class="">毛利</td><td class="n">218.8</td><td class="n">264.1</td><td class="n">292.7</td><td class="n">309.6</td><td class="n">325.6</td><td class="n">340.6</td><td class="n">354.1</td><td class="n">366.0</td></tr><tr><td class="">營業費用</td><td class="n">178.7</td><td class="n">192.4</td><td class="n">215.4</td><td class="n">226.7</td><td class="n">237.5</td><td class="n">247.7</td><td class="n">257.1</td><td class="n">265.7</td></tr><tr><td class="">營業利益</td><td class="n">40.1</td><td class="n">71.7</td><td class="n">77.2</td><td class="n">82.9</td><td class="n">88.1</td><td class="n">92.9</td><td class="n">97.0</td><td class="n">100.3</td></tr><tr><td class="">　營業利益率</td><td class="n">5.0%</td><td class="n">8.2%</td><td class="n">8.0%</td><td class="n">8.1%</td><td class="n">8.2%</td><td class="n">8.2%</td><td class="n">8.3%</td><td class="n">8.3%</td></tr><tr><td class="">其他收入（淨額，含特別損益）</td><td class="n">-8.9</td><td class="n">-5.5</td><td class="n">-0.7</td><td class="n">0.4</td><td class="n">0.4</td><td class="n">0.4</td><td class="n">0.4</td><td class="n">0.4</td></tr><tr><td class="">稅前利益</td><td class="n">31.2</td><td class="n">66.2</td><td class="n">76.6</td><td class="n">83.3</td><td class="n">88.5</td><td class="n">93.3</td><td class="n">97.4</td><td class="n">100.7</td></tr><tr><td class="">所得稅</td><td class="n">10.8</td><td class="n">24.3</td><td class="n">22.0</td><td class="n">26.6</td><td class="n">28.3</td><td class="n">29.8</td><td class="n">31.2</td><td class="n">32.2</td></tr><tr><td class="">稅後淨利（含非控制權益）</td><td class="n">20.4</td><td class="n">42.0</td><td class="n">54.6</td><td class="n">56.6</td><td class="n">60.2</td><td class="n">63.4</td><td class="n">66.2</td><td class="n">68.5</td></tr><tr><td class="">每股盈餘（日圓）</td><td class="n">31.6</td><td class="n">62.5</td><td class="n">84.8</td><td class="n">86.6</td><td class="n">92.1</td><td class="n">97.0</td><td class="n">101.3</td><td class="n">104.8</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>預測年的每股盈餘是稀釋口徑，實績是基本口徑。</p><p class="src">來源：PL!C110:J123。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？</h2>
+<p class="take">FY2026 網路廣告 488、遊戲 277、Media&IP 250 十億日圓。<b>營收最大的是廣告，賺錢最多的是遊戲。</b></p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="191.6" y="34" width="518.4" height="302" class="fc"/>
+<text x="197.6" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">500</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">1,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">1,500</text>
+<text x="12" y="18" class="unit">十億日圓</text>
+<text x="94.4" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="159.2" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="288.8" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="353.6" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="418.4" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="483.2" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="612.8" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="677.6" y="354" class="tick" text-anchor="middle">FY2033</text>
+<rect x="73.0" y="249.5" width="42.8" height="85.5" rx="2" fill="#257de0" data-tip="網路廣告｜FY2024｜435 十億日圓"/>
+<rect x="73.0" y="210.0" width="42.8" height="37.5" rx="2" fill="#f47230" data-tip="遊戲｜FY2024｜196 十億日圓"/>
+<rect x="73.0" y="169.8" width="42.8" height="38.3" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2024｜200 十億日圓"/>
+<text x="94.4" y="162.8" class="val" text-anchor="middle">831</text>
+<rect x="137.8" y="244.1" width="42.8" height="90.9" rx="2" fill="#257de0" data-tip="網路廣告｜FY2025｜461 十億日圓"/>
+<rect x="137.8" y="200.5" width="42.8" height="41.6" rx="2" fill="#f47230" data-tip="遊戲｜FY2025｜217 十億日圓"/>
+<rect x="137.8" y="153.9" width="42.8" height="44.6" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2025｜232 十億日圓"/>
+<text x="159.2" y="146.9" class="val" text-anchor="middle">909</text>
+<rect x="202.6" y="238.8" width="42.8" height="96.2" rx="2" fill="#257de0" data-tip="網路廣告｜FY2026｜488 十億日圓"/>
+<rect x="202.6" y="183.0" width="42.8" height="53.8" rx="2" fill="#f47230" data-tip="遊戲｜FY2026｜277 十億日圓"/>
+<rect x="202.6" y="132.7" width="42.8" height="48.3" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2026｜250 十億日圓"/>
+<text x="224.0" y="125.7" class="val" text-anchor="middle">1,015</text>
+<rect x="267.4" y="234.5" width="42.8" height="100.5" rx="2" fill="#257de0" data-tip="網路廣告｜FY2027｜509 十億日圓"/>
+<rect x="267.4" y="174.2" width="42.8" height="58.3" rx="2" fill="#f47230" data-tip="遊戲｜FY2027｜299 十億日圓"/>
+<rect x="267.4" y="120.8" width="42.8" height="51.4" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2027｜265 十億日圓"/>
+<text x="288.8" y="113.8" class="val" text-anchor="middle">1,074</text>
+<rect x="332.2" y="230.3" width="42.8" height="104.7" rx="2" fill="#257de0" data-tip="網路廣告｜FY2028｜530 十億日圓"/>
+<rect x="332.2" y="165.9" width="42.8" height="62.4" rx="2" fill="#f47230" data-tip="遊戲｜FY2028｜320 十億日圓"/>
+<rect x="332.2" y="109.6" width="42.8" height="54.3" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2028｜280 十億日圓"/>
+<text x="353.6" y="102.6" class="val" text-anchor="middle">1,129</text>
+<rect x="397.0" y="226.3" width="42.8" height="108.7" rx="2" fill="#257de0" data-tip="網路廣告｜FY2029｜550 十億日圓"/>
+<rect x="397.0" y="158.3" width="42.8" height="66.1" rx="2" fill="#f47230" data-tip="遊戲｜FY2029｜338 十億日圓"/>
+<rect x="397.0" y="99.2" width="42.8" height="57.1" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2029｜294 十億日圓"/>
+<text x="418.4" y="92.2" class="val" text-anchor="middle">1,181</text>
+<rect x="461.8" y="222.6" width="42.8" height="112.4" rx="2" fill="#257de0" data-tip="網路廣告｜FY2030｜568 十億日圓"/>
+<rect x="461.8" y="151.5" width="42.8" height="69.1" rx="2" fill="#f47230" data-tip="遊戲｜FY2030｜353 十億日圓"/>
+<rect x="461.8" y="89.7" width="42.8" height="59.8" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2030｜307 十億日圓"/>
+<text x="483.2" y="82.7" class="val" text-anchor="middle">1,228</text>
+<rect x="526.6" y="219.1" width="42.8" height="115.9" rx="2" fill="#257de0" data-tip="網路廣告｜FY2031｜586 十億日圓"/>
+<rect x="526.6" y="145.6" width="42.8" height="71.5" rx="2" fill="#f47230" data-tip="遊戲｜FY2031｜365 十億日圓"/>
+<rect x="526.6" y="81.4" width="42.8" height="62.2" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2031｜319 十億日圓"/>
+<text x="548.0" y="74.4" class="val" text-anchor="middle">1,270</text>
+<rect x="591.4" y="215.9" width="42.8" height="119.1" rx="2" fill="#257de0" data-tip="網路廣告｜FY2032｜601 十億日圓"/>
+<rect x="591.4" y="140.8" width="42.8" height="73.1" rx="2" fill="#f47230" data-tip="遊戲｜FY2032｜373 十億日圓"/>
+<rect x="591.4" y="74.4" width="42.8" height="64.5" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2032｜330 十億日圓"/>
+<text x="612.8" y="67.4" class="val" text-anchor="middle">1,305</text>
+<rect x="656.2" y="213.1" width="42.8" height="121.9" rx="2" fill="#257de0" data-tip="網路廣告｜FY2033｜616 十億日圓"/>
+<rect x="656.2" y="137.2" width="42.8" height="73.8" rx="2" fill="#f47230" data-tip="遊戲｜FY2033｜377 十億日圓"/>
+<rect x="656.2" y="68.8" width="42.8" height="66.5" rx="2" fill="#00b894" data-tip="Media&amp;IP（ABEMA 等）｜FY2033｜340 十億日圓"/>
+<text x="677.6" y="61.8" class="val" text-anchor="middle">1,332</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">網路廣告</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">遊戲</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">Media&amp;IP（ABEMA 等）</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>圖上不含投資育成與分部間消除（FY2026 合計 -44.3 十億日圓）。廣告分部＝無 AI 影響的基礎營收 ＋ AI 增量 ＋ AI 侵蝕。</p><p class="src">來源：PL 第 43、48、49 列（情境 B）。</p></details>
+</section><h2 class="sec" id="s7">7　專屬模組：AI 對廣告的增量與侵蝕</h2><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>AI 對廣告營收是加分還是減分？</h2>
+<p class="take">基準情境 FY2033：搜尋分流 -44.9、聊天介面廣告回收 +13.5、優化帶動預算 +5.4 十億日圓。<b>營收是減分，但廣告利益率低，對營業利益只有 -0.27</b>（樂觀 +6.9、保守 -9.4）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-60</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">-40</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">-20</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid zero"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">20</text>
+<text x="12" y="18" class="unit">十億日圓</text>
+<text x="108.3" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="200.9" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="293.4" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="478.6" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="571.1" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="663.7" y="354" class="tick" text-anchor="middle">FY2033</text>
+<rect x="77.7" y="110.5" width="61.1" height="17.3" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2027｜-5.12 十億日圓"/>
+<rect x="77.7" y="104.7" width="61.1" height="3.8" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2027｜1.54 十億日圓"/>
+<rect x="77.7" y="101.9" width="61.1" height="1.0" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2027｜0.746 十億日圓"/>
+<text x="108.3" y="94.9" class="val" text-anchor="middle">-2.84</text>
+<rect x="170.3" y="110.5" width="61.1" height="38.5" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2028｜-10.7 十億日圓"/>
+<rect x="170.3" y="98.4" width="61.1" height="10.1" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2028｜3.22 十億日圓"/>
+<rect x="170.3" y="92.6" width="61.1" height="3.7" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2028｜1.52 十億日圓"/>
+<text x="200.9" y="85.6" class="val" text-anchor="middle">-5.99</text>
+<rect x="262.9" y="110.5" width="61.1" height="61.3" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2029｜-16.8 十億日圓"/>
+<rect x="262.9" y="91.5" width="61.1" height="17.0" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2029｜5.03 十億日圓"/>
+<rect x="262.9" y="82.8" width="61.1" height="6.7" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2029｜2.30 十億日圓"/>
+<text x="293.4" y="75.8" class="val" text-anchor="middle">-9.44</text>
+<rect x="355.5" y="110.5" width="61.1" height="85.8" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2030｜-23.3 十億日圓"/>
+<rect x="355.5" y="84.2" width="61.1" height="24.3" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2030｜6.98 十億日圓"/>
+<rect x="355.5" y="72.5" width="61.1" height="9.7" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2030｜3.09 十億日圓"/>
+<text x="386.0" y="65.5" class="val" text-anchor="middle">-13.2</text>
+<rect x="448.0" y="110.5" width="61.1" height="111.8" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2031｜-30.1 十億日圓"/>
+<rect x="448.0" y="76.4" width="61.1" height="32.1" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2031｜9.04 十億日圓"/>
+<rect x="448.0" y="61.7" width="61.1" height="12.6" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2031｜3.87 十億日圓"/>
+<text x="478.6" y="54.7" class="val" text-anchor="middle">-17.2</text>
+<rect x="540.6" y="110.5" width="61.1" height="139.1" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2032｜-37.4 十億日圓"/>
+<rect x="540.6" y="68.2" width="61.1" height="40.3" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2032｜11.2 十億日圓"/>
+<rect x="540.6" y="50.6" width="61.1" height="15.5" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2032｜4.64 十億日圓"/>
+<text x="571.1" y="43.6" class="val" text-anchor="middle">-21.5</text>
+<rect x="633.2" y="110.5" width="61.1" height="167.5" rx="2" fill="#257de0" data-tip="AI 侵蝕（搜尋分流）｜FY2033｜-44.9 十億日圓"/>
+<rect x="633.2" y="59.6" width="61.1" height="48.9" rx="2" fill="#f47230" data-tip="聊天介面廣告回收｜FY2033｜13.5 十億日圓"/>
+<rect x="633.2" y="39.3" width="61.1" height="18.3" rx="2" fill="#00b894" data-tip="優化帶動預算｜FY2033｜5.39 十億日圓"/>
+<text x="663.7" y="32.3" class="val" text-anchor="middle">-26.0</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">AI 侵蝕（搜尋分流）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">聊天介面廣告回收</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">優化帶動預算</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>侵蝕＝搜尋型廣告占比 × 分流到聊天介面的比例；回收＝被分流的廣告中由聊天介面廣告接回的比例。代理商按毛額認列營收，營收變動只有毛利率扣變動費用那一段進營業利益。</p><p class="src">來源：PL 第 45–47 列（情境 B）；Val!B89:D89。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
+<div class="kind">表 8</div><h2>模型和公司指引對得上嗎？</h2>
+<p class="take"><b>營收比指引低 4.0%，營業利益卻比指引高 25.6%</b>：模型讓分部利益率持平於 FY2026 實績，公司指引利益率下降。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">模型（基準）</th><th class="n">公司指引</th><th class="n">差距</th></tr></thead><tbody><tr><td class="">FY2027 合併營收</td><td class="n">1,026.7</td><td class="n">1,070.0</td><td class="n">−4.0%</td></tr><tr><td class="">FY2027 合併營業利益</td><td class="n">82.9</td><td class="n">66.0</td><td class="n">+25.6%</td></tr><tr><td class="">FY2027 歸屬母公司淨利</td><td class="n">44.2</td><td class="n">35.0</td><td class="n">+26.2%</td></tr><tr><td class="">FY2027 EPS</td><td class="n">86.6</td><td class="n">69.0</td><td class="n">+25.5%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>公司指引為 FY2026 決算短信（2026-11-11）的 FY2027 預想，只有合併數字。賣方 FY2027 共識未取得。</p><p class="src">來源：Recon!C5:E8。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 9</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.2；31 格核對值全部為 0。本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.2</td></tr><tr><td class="">核對格</td><td class="n">31 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-11 收盤 1,275.5（模型評等 買進，低信度：兩法讀數仍差三級）</td></tr><tr><td class="">本頁用的現價</td><td class="n">2026-12-17 收盤 1,224.5（+35.2%，買進）</td></tr><tr><td class="">市場共識目標價</td><td class="n">10-22，決算前（逾期）</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。</p><p class="src">來源：各頁核對列；Val；Recon。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「買進」（可觀察）</h3><ul><li><b>利益率掉下來</b>：FY2027 上半年營業利益率明顯低於 FY2026 實績（8.0%），往公司指引的 6.2% 走。</li><li><b>遊戲失速</b>：FY2027 唯一新作表現不如預期，或既有熱門作品營收年減。</li><li><b>每季可觀察</b>：遊戲與廣告分部營收與利益、ABEMA 損益、公司是否上修指引。</li></ul></div><div class="box pend"><h3>之後要滾進模型的事項（本頁沒有改模型）</h3><ul><li><b>分部利益率</b>：模型持平於 FY2026 實績，公司 FY2027 指引利益率下降；模型維持三年中間值（理由見表 1）；上半年分部利潤率公布後再決定是否向指引收斂。</li><li><b>β 與同業</b>：β 只有單一來源；同業沒有日本廣告代理（電通、博報堂）。</li><li><b>已公告未入模型</b>：12 十億日圓自家股回購（2026-11-12 至 2027-01-29，模型說明頁）。</li></ul></div>
+<footer>資料：software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx（個股模型計算程式的輸出）；最新收盤取自 stockanalysis.com。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>
