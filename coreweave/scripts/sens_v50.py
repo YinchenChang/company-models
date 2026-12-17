@@ -16,7 +16,8 @@ def one(k, lab, note=None):
 CASES = [
     ("he_all", "IF_HoldEcon 四世代同時（Tokenomics 低／高成本）", "Tokenomics 低成本／高成本", {f"he_{g}": RG[f"he_{g}"][0] for g in GEN}, {f"he_{g}": RG[f"he_{g}"][2] for g in GEN}),
     one("k_adj", "定價倍數 k 調整"), one("p_long", "長約價格證據（IREN–Microsoft，Analogy）"), one("od_share", "隨需占計費產能比例"), one("u_bill", "計費比例"),
-    one("p_tier", "分批定價：2028 年起新增產能與到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5）"),
+    one("p_tier", "分批定價：2027 年底在役量以上的新增產能與 2027 年起到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5；兩案都高於基準）"),
+    ("p_tier", "分批定價對照：續約不加價（只有新增產能用新長約價）", "15／22.5，ren27_mw＝ren28_mw＝0", {"p_tier": 15, "ren27_mw": 0, "ren28_mw": 0}, {"p_tier": 22.5, "ren27_mw": 0, "ren28_mw": 0}),
     one("p_new_ovr", "J4 上限對照：2026-09-30 後新增 MW 一次全換成公司宣稱中點（Interested-party）"), one("rent_mw", "每 MW 年租金（高＝Q2 實際租賃費用比率，A11）"),
     one("sga_r", "管銷費用率（扣 SBC）"), one("sbc_r", "股票薪酬 ÷ 營收"), one("lam", "成長型資本支出提前比例 λ"),
     one("life_ai", "AI 設備折舊年限（會計，Tokenomics）"),

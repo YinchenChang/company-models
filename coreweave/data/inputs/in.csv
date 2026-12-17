@@ -29,8 +29,8 @@ k_spot,=p_spot/gh_h100,x,Derived,,,H100 現貨指數 ÷ H100 每 GPU 小時持�
 k_mix,=od_share*k_spot+(1-od_share)*k_long,x,Derived,,,k＝隨需占比 × k_現貨＋（1 − 隨需占比）× k_長約,,定價倍數 k（隨需占比加權；單一 k，CLAUDE.md 第 16(3) 條）,,
 k_adj,1.0,x,Assumed,0.9,1.2,敏感度 ×0.9／×1.2,,k 調整係數（敏感度與反解用；基準 1）,,
 p_new_ovr,0,US$M／MW·年,Assumed,,22.5,公司宣稱新約 4–5 年約每 MW 年收入 US$20–25m（Interested-party，K 節 p_claim_*）；高＝中點 22.5,,新增產能每 MW 年收入改用公司宣稱值（0＝不用；J4 Sens）,,
-p_tier,0,US$M／MW·年,Assumed,15,22.5,高＝公司宣稱新簽 4–5 年約中點 22.5（Interested-party，K 節 p_claim_*）；低 15＝他家已揭露 5–6 年約約 16–20 的下緣附近（Nscale–Anthropic 約 16.3、Lambda–Anthropic 16.7–20.0；媒體報導換算，Analogy）,,分批定價：2028 年起新增產能與到期續約的每 MW 年收入（0＝不用；Sens）,,
-ren27_mw,=(130000/718.048+130000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法說（2026-11-10；chat 端提供，新聞稿未見）：2027 年逾 13 萬顆 GPU 合約到期（Interested-party）；÷ 每 MW GPU 數（Tokenomics v22.6 IF_GPUsPerGW：Hopper 718.048、GB200 501.768 顆／MW）取兩端平均,,2027 年到期續約的 MW（分批定價用）,,source
+p_tier,0,US$M／MW·年,Assumed,15,22.5,高＝公司宣稱新簽 4–5 年約中點 22.5（Interested-party，K 節 p_claim_*）；低 15＝比他家 5–6 年約的媒體報導換算值（Nscale–Anthropic 約 16.3、Lambda–Anthropic 16.7–20.0；Analogy，非當事公司揭露）再低一些的保守值（Assumed）。低、高兩案都高於基準，這個鍵沒有下行案,,分批定價：2027 年底在役量以上的新增產能與 2027 年起到期續約的每 MW 年收入（0＝不用；Sens）,,
+ren27_mw,=(130000/718.048+130000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法說（2026-11-10；chat 端提供，新聞稿未見）：2027 年逾 13 萬顆 GPU 合約到期（Interested-party）；÷ 每 MW GPU 數（Tokenomics IF_GPUsPerGW，與本模型讀的快照同值：Hopper 718.048、GB200 501.768 顆／MW）取兩端平均；到期顆數是法說口頭說法，新聞稿未見,,2027 年到期續約的 MW（分批定價用）,,source
 ren28_mw,=(170000/718.048+170000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法說（2026-11-10；chat 端提供，新聞稿未見）：2028 年約 17 萬顆 GPU 合約到期（Interested-party）；換算同上,,2028 年到期續約的 MW（分批定價用）,,source
 lam,0.35,%,Assumed,0.2,0.5,沿用 v4.13 defaults.lambda,,成長型資本支出提前比例 λ（次年新增產能的設備在本年付款）,,
 own_share,0.15,%,Derived,,,1 − 承租比例 85%（legacy_v4/company.json leases.facts.share）,,自建機房比例（其餘租賃）,,
