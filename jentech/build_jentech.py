@@ -244,8 +244,8 @@ DAMO_C = "Damodaran「Country Default Spreads and Risk Premiums」2026-01-05 版
 SA_BS = "stockanalysis.com 健策（TPE:3653）資產負債表，2026-06-30 欄（https://stockanalysis.com/quote/tpe/3653/financials/balance-sheet/；2026-11-05 讀取；資料商轉載合併報表）"
 SA_CF = "stockanalysis.com 健策現金流量表（https://stockanalysis.com/quote/tpe/3653/financials/cash-flow-statement/；2026-11-05 讀取）"
 SA_IS = "stockanalysis.com 健策財務摘要（https://stockanalysis.com/quote/tpe/3653/financials/；2026-11-05 讀取）"
-NC_BS = "9.040793+0.025778-0-(0.033931+0.03163)-0.239124"
-NC_NOTE = "2026-09-30 資產負債表（NT$B；公開資訊觀測站）：現金 9.041＋長期投資 0.026 − 借款 0 − 租賃（0.034＋0.032）− 非控制權益 0.239"
+NC_BS = "9.040793-0.006463+0.025778-0-(0.033931+0.03163)-0.239124"
+NC_NOTE = "2026-09-30 資產負債表（NT$B；公開資訊觀測站）：現金 9.041 − 存入保證金 0.006＋長期投資 0.026 − 借款 0 − 租賃（0.034＋0.032）− 非控制權益 0.239"
 inp("beta_u", "產業無槓桿 β：自算 TW 散熱／電源同業中位數，Blume 調整（0.67β＋0.33）", "x", "=beta_u-beta_du", "=0.67*1.30+0.33", "=beta_u+beta_du", "Derived",
     BETA_SRC + "：TW 散熱／電源同業 6 家（3017 3324 3653 2308 2301 6223），對台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 1.30；Blume 調整 0.67 × 1.30＋0.33＝1.201",
     "Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。低／高（Analogy；第二輪修正起）：β_u ∓ beta_du（0.3）")
@@ -267,7 +267,7 @@ for _row in FD.in_rows(dict(
                "v0.2.9 起（Gemini G-A01 第 07 批 A01-jentech-01）：原式 1 − 歸母淨利 ÷ 稅前（stockanalysis）把非控制權益損益（FY2024 −12,615、FY2025 33,177 千元）混入，得 18.96%；NOPAT 各年亦用本稅率"),
         debt=(0, "Verified", MOPS_BS + "：無借款（短期借款、應付短期票券、長期借款、應付公司債皆無；無長期借款，故無一年內到期部分）", "2026-06-30：0（stockanalysis）；2023-12-31 尚有 740.78 百萬元借款，已清償"),
         lease=("=0.033931+0.03163", "Verified", MOPS_BS + "：租賃負債 流動 33,931＋非流動 31,630", "2026-06-30：37.81＋37.70（NT$M，stockanalysis）"),
-        cash=("=9.040793+0", "Verified", MOPS_BS + "：現金及約當現金 9,040,793＋FVTPL－流動 0（原口徑：現金及短期投資；06-30 至 09-30 間發放 FY2025 股利 31.9 億）", "2026-06-30：11,428（NT$M，stockanalysis）"),
+        cash=("=9.040793+0-0.006463", "Derived", MOPS_BS + "：現金及約當現金 9,040,793＋FVTPL－流動 0 − 存入保證金 6,463 千元（規格 3a 保證金列類債務；v0.2.10 起，Gemini G-A01R2 第 06 批 A02-jentech-01）（原口徑：現金及短期投資；06-30 至 09-30 間發放 FY2025 股利 31.9 億）", "2026-06-30：11,428（NT$M，stockanalysis）"),
         inv=("=0.007637+0.018141", "Verified", MOPS_BS + "：FVOCI－非流動 7,637＋採用權益法之投資 18,141（原口徑：長期投資）", "2026-06-30：25.72（NT$M）；帳面計入評價；Sens 測不計"),
         mi=(0.239124, "Verified", MOPS_BS + "：非控制權益 239,124", "2026-06-30：228.49（NT$M）"),
         dps=("=3.187141/sh_v", "Verified", "健策 115 年第三季合併財務報告（資誠，會計師核閱）附註六(十五)：114 年度（FY2025）盈餘分派現金股利總計 3,187,141 千元（原擬每股 22 元；可轉債轉換後實際每股 21.721 元）÷ 評價用股數 sh_v。規格 3a（Andy 2026-12-06 16:11 核可）：最近一次已發放年度現金股利總額 ÷ 評價用股數；v0.2.9 起取代原式（FY2025 發放率 22.0 ÷ 稀釋 EPS 36.14 × FY2026 錨點基本 EPS，口徑混用；Gemini G-A01 第 07 批 A01-jentech-01）",
@@ -301,7 +301,7 @@ for srow in rows:
     IN.cell(r, 7, tag); IN.cell(r, 8, nourl(s1)); IN.cell(r, 9, nourl(s2))
     if key in TP_KEYS:
         for j in range(1, 10): IN.cell(r, j).fill = KEY
-        IN.cell(r, 7, tag + "（Andy 可改）" if tag == "Assumed" else tag)
+        IN.cell(r, 7, tag)  # 2026-12-17 Gemini A02-gce-01：tag 只用五種受控標籤（原加「（Andy 可改）」）
     wb.defined_names[key] = DefinedName(key, attr_text=f"In!$E${r}")
     if lo is not None: wb.defined_names[key + "_lo"] = DefinedName(key + "_lo", attr_text=f"In!$D${r}")
     if hi is not None: wb.defined_names[key + "_hi"] = DefinedName(key + "_hi", attr_text=f"In!$F${r}")
@@ -1063,6 +1063,7 @@ if _CR:
 # v0.2.9（2026-12-07，Gemini G-A01 第 07 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.2.8', ver='v0.2.9', built="2026-12-07", note='依 114 年度合併財務報告（查核）與 115 年第三季合併財務報告（核閱）更正（Gemini G-A01 第 07 批 A01-jentech-01、02）——(1) WACC 與 NOPAT 稅率 18.96% → 19.45%：改用查核所得稅費用 ÷ 稅前（原 1 − 歸母淨利 ÷ 稅前混入非控制權益）；(2) 12 個月內股利改最近一次已發放年度：114 年度現金股利 3,187,141 千元 ÷ 評價用股數＝21.65 元（原 FY2025 發放率 × FY2026 錨點 EPS＝41.77 元，且分母用稀釋 EPS；規格 3a）；(3) 情境 B 顆數係數說明改讀 um28_B／um29_B；限制員工權利新股 471 千股、36.14 為稀釋 EPS 的說明改為已確認。以 12 月 4 日收盤 5,100 計加權目標價 4,004.82 → 4,006.95，中立不變', short='稅率改查核所得稅、股利改最近一次已發放年度（Gemini G-A01 第 07 批）'))
+print(_vn.apply(wb, prev='v0.2.9', ver='v0.2.10', built="2026-12-17", note='淨現金橋扣除存入保證金 6,463 千元（規格 3a 保證金列類債務；115 年第三季核閱財報資產負債表；Gemini G-A01R2 第 06 批 A02-jentech-01）。加權目標價 3,388.22 → 3,388.19，放空不變', short='現金扣存入保證金 0.006'))  # v0.2.10（2026-12-17 Gemini G-A01R2 第 06 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "jentech")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("JT_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
