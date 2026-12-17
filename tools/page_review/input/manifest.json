@@ -334,5 +334,63 @@
   "html": "鴻海.html",
   "ledger": "鴻海_登錄清單.json",
   "wb": "foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx"
+ },
+ {
+  "name": "Nomics-Tokenomics",
+  "ver": "現行版",
+  "html": "tools/nomics_pages/site/tokenomics/index.html",
+  "ledger": "tools/nomics_pages/ledger/tokenomics.json",
+  "sources": [
+   "tools/nomics_pages/data/tokenomics_names_snapshot_v22_6.json"
+  ]
+ },
+ {
+  "name": "Nomics-Wattonomics",
+  "ver": "現行版",
+  "html": "tools/nomics_pages/site/wattonomics/index.html",
+  "ledger": "tools/nomics_pages/ledger/wattonomics.json",
+  "sources": [
+   "wattonomics/data/wattonomics_snapshot_v0.3.9.json"
+  ]
+ },
+ {
+  "name": "Nomics-Siliconomics",
+  "ver": "現行版",
+  "html": "tools/nomics_pages/site/siliconomics/index.html",
+  "ledger": "tools/nomics_pages/ledger/siliconomics.json",
+  "sources": [
+   "siliconomics/data/siliconomics_snapshot_v0.22.json",
+   "siliconomics/data/baseline_status.json"
+  ]
+ },
+ {
+  "name": "Nomics-Adoptonomics",
+  "ver": "現行版",
+  "html": "tools/nomics_pages/site/software_ai/adoptonomics/index.html",
+  "ledger": "tools/nomics_pages/ledger/adoptonomics.json",
+  "sources": [
+   "software_ai/adoptonomics/data/indicators.csv",
+   "software_ai/adoptonomics/data/bridge_inputs.csv",
+   "software_ai/adoptonomics/data/timeseries.csv",
+   "software_ai/adoptonomics/data/ai_rev_basket.csv",
+   "software_ai/adoptonomics/data/subst_nrr.csv",
+   "software_ai/adoptonomics/data/velocity.csv",
+   "software_ai/adoptonomics/data/subst_risk.csv",
+   "software_ai/adoptonomics/data/subst_it.csv"
+  ]
+ },
+ {
+  "name": "Nomics-Robonomics",
+  "ver": "現行版",
+  "html": "tools/nomics_pages/site/physical_ai/robonomics/index.html",
+  "ledger": "tools/nomics_pages/ledger/robonomics.json",
+  "sources": [
+   "physical_ai/lines/components/dist/*.xlsx::下游取數",
+   "physical_ai/lines/humanoid/dist/*.xlsx::下游取數",
+   "physical_ai/lines/industrial_robot/dist/*.xlsx::下游取數",
+   "physical_ai/lines/robotaxi/dist/*.xlsx::下游取數",
+   "physical_ai/lines/smart_car/dist/*.xlsx::下游取數",
+   "physical_ai/lines/warehouse/dist/*.xlsx::下游取數"
+  ]
  }
 ]

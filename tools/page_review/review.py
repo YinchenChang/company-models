@@ -56,7 +56,42 @@ SYSTEM = """你是「未參與製作的獨立核對者」，做第二輪複核�
  "unchecked": ["無法核對的部分與原因"]}"""
 
 
+SYSTEM_SOURCES = SYSTEM.replace(
+    "對象是一頁給投資決策者閱讀的「個股閱讀頁」（由程式從個股模型活頁簿產生的 HTML，這裡給的是抽出的文字）。",
+    "對象是一頁給投資決策者閱讀的產業層「Nomics 閱讀頁」（由程式從底層資料檔產生的 HTML，這裡給的是抽出的文字）。").replace(
+    "<workbook> 模型活頁簿的儲存格（表名、列號、欄位＝值，大括號內是算式）。",
+    "<sources> 這一頁讀的底層資料檔（JSON、CSV 原樣；活頁簿則是指定工作表的儲存格）。").replace(
+    "已由程式確認：登錄清單的值與活頁簿儲存格逐格相等。所以你不必重做逐格比對，",
+    "已由程式確認：頁面與登錄清單可由這些資料檔重新產生、結果逐位元組相同。所以你不必懷疑數字是否出自這些檔，").replace(
+    "儲存格位置與驗算", "資料檔的鍵名或列與驗算").replace("表名與儲存格", "資料檔與鍵名")
+assert SYSTEM_SOURCES.count("Nomics") == 1 and "<sources>" in SYSTEM_SOURCES
+
+
 # ---------- 材料 ----------
+def _path(x):
+    a = os.path.join(HERE, "input", x)
+    return a if os.path.exists(a) else os.path.join(REPO, x)
+
+
+def sources_text(specs):
+    """specs：repo 相對路徑或萬用字元（取排序最後一個）；活頁簿可寫「路徑::工作表」只取該表。"""
+    import glob
+    parts = []
+    for spec in specs:
+        pat, _, sheet = spec.partition("::")
+        hits = sorted(glob.glob(os.path.join(REPO, pat)))
+        assert hits, spec
+        f = hits[-1]
+        rel = os.path.relpath(f, REPO)
+        if f.endswith(".xlsx"):
+            body = workbook_text(rel, set(), only=sheet or None)
+        elif f.endswith(".json"):
+            body = json.dumps(json.load(open(f, encoding="utf-8")), ensure_ascii=False, separators=(",", ":"))
+        else:
+            body = open(f, encoding="utf-8-sig").read()
+        parts.append(f"### 檔案 {rel}" + (f"（工作表 {sheet}）" if sheet else "") + f"\n{body}")
+    return "\n\n".join(parts)
+
 def page_text(path):
     t = open(path, encoding="utf-8").read()
     t = re.sub(r"(?s)<(style|script)\b.*?</\1>", "", t)
@@ -89,7 +124,7 @@ def ledger_text(path):
     return "圖表或節 | 名稱 | 值 | 來源\n" + "\n".join(rows), refs
 
 
-def workbook_text(relpath, refs):
+def workbook_text(relpath, refs, only=None):
     out = os.path.join("/tmp/page_review_cells", re.sub(r"\W+", "_", relpath))
     os.makedirs(out, exist_ok=True)
     subprocess.run([sys.executable, os.path.join(REPO, "tools/textdb/export_cells.py"), os.path.join(REPO, relpath), "--out", out],
@@ -97,7 +132,7 @@ def workbook_text(relpath, refs):
     sheets, order = {}, []
     for r in csv.DictReader(open(os.path.join(out, "cells.csv"), encoding="utf-8")):
         m = re.fullmatch(r"([A-Z]+)(\d+)", r["cell"])
-        if not m:
+        if not m or (only and r["sheet"] != only):
             continue
         if r["sheet"] not in sheets:
             sheets[r["sheet"]] = {}
@@ -132,7 +167,11 @@ def workbook_text(relpath, refs):
 
 
 def build(page):
-    lt, refs = ledger_text(os.path.join(HERE, "input", page["ledger"]))
+    lt, refs = ledger_text(_path(page["ledger"]))
+    if page.get("sources"):
+        return (f"頁名：{page['name']}（{page['ver']}）\n\n<page>\n{page_text(_path(page['html']))}\n</page>\n\n"
+                f"<ledger>\n{lt}\n</ledger>\n\n<sources>\n{sources_text(page['sources'])}\n</sources>\n\n"
+                "請依系統指示複核這一頁，只輸出 JSON 物件。")
     return (f"頁名：{page['name']}（{page['ver']}）；模型活頁簿：{page['wb']}\n\n"
             f"<page>\n{page_text(os.path.join(HERE, 'input', page['html']))}\n</page>\n\n"
             f"<ledger>\n{lt}\n</ledger>\n\n<workbook>\n{workbook_text(page['wb'], refs)}\n</workbook>\n\n"
@@ -215,8 +254,9 @@ def main():
         if m in collect:
             batches[m] = collect[m]
             continue
-        params = {"model": m, "max_tokens": 48000, "system": SYSTEM, "output_config": {"effort": effort}}
-        reqs = [{"custom_id": k, "params": {**params, "messages": [{"role": "user", "content": prompts[k]}]}} for k in ids]
+        params = {"model": m, "max_tokens": 48000, "output_config": {"effort": effort}}
+        reqs = [{"custom_id": k, "params": {**params, "system": SYSTEM_SOURCES if p.get("sources") else SYSTEM,
+                                            "messages": [{"role": "user", "content": prompts[k]}]}} for k, p in ids.items()]
         b = json.loads(api("messages/batches", {"requests": reqs}, "POST"))
         batches[m] = b["id"]
         print("已送出批次", m, b["id"], len(reqs), flush=True)

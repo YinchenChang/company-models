@@ -6,7 +6,7 @@
 
 - `review.py`：對每一頁組出材料（頁面文字、登錄清單、模型活頁簿的儲存格），用 Batch API 送出，取回後寫成每頁一份 Markdown 與 `summary.json`。
 - `request.json`：本次要複核哪些頁、用哪個模型、花費上限。改這個檔並 push 就會執行（`.github/workflows/page-review.yml`）。
-- `input/`：待複核的頁面、登錄清單與 `manifest.json`（頁名、版本、對應的活頁簿路徑）。
+- `input/`：待複核的頁面、登錄清單與 `manifest.json`（頁名、版本、對應的活頁簿路徑 `wb`；來源不是單一活頁簿的頁改用 `sources`：資料檔路徑或萬用字元的清單，活頁簿可寫「路徑::工作表」。Nomics 閱讀頁直接指向 `tools/nomics_pages/site/` 與 `ledger/`）。
 - `out/<run>/`：結果。`<頁名>_<模型>.md` 給人讀；`results_<模型>.jsonl` 給程式讀；`summary.json` 是花費與件數。
 
 結果只供參考：每一項「必修」都要由人或製作方對回材料確認後才改頁面；工具本身不改任何模型或頁面。
