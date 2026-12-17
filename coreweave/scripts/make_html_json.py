@@ -309,6 +309,8 @@ for _b in cfg["sections"]:
         for _x in _b["blocks"]:
             if _x.get("summary") == "展開：版本要點":
                 _x["items"].insert(0, f"@README!A{RL['v503']}")
+                if "vlatest" in RL:   # v5.0.9：最新一版的說明放最前（原清單只到 v5.0.3）
+                    _x["items"].insert(0, f"@README!A{RL['vlatest']}")
 
 # v5.0.3（版面 v1.3 G、H 位置；Andy 2026-11-14 12:47）：估值章第一個區塊＝四個目標價與現價圖，敏感度章前兩個區塊＝低案、高案主圖；章節說明放在圖下方
 def _move_intro_below(sec_id, n_lead):
