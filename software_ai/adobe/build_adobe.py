@@ -82,6 +82,9 @@ def tf(*parts):
         if isinstance(p, str):
             for i in range(0, len(p), 200):
                 out.append('"' + p[i:i + 200].replace('"', '""') + '"')
+        elif p[1] == "@":
+            # 文字格直接串接：LibreOffice 的 TEXT(…,"@") 會把「−25%」這類字串當數字轉成 -0.25
+            out.append(p[0])
         else:
             out.append(f'TEXT({p[0]},"{p[1]}")')
     return "=" + "&".join(out)
