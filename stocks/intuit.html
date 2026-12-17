@@ -1,0 +1,565 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intuit（INTU）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #00b894;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#00b894;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+.th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
+<header><h1>Intuit（INTU）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.0（從底層資料重做）｜模型 v0.1｜最新收盤 2026-12-16｜價格單位：美元</p></header>
+<div class="banner"><span class="rt">買進</span><p>Intuit 最新收盤 269.89 美元（2026-12-16），模型加權目標價 <b>392 美元（+45.2%）</b>，買進。但 Credit Karma 指引下修、管理層歸因 AI，論點關卡兩項不過，<b>不推薦、列觀察</b>；倍數停在現況只剩 +19%。</p></div>
+<div class="tiles"><div class="tile"><div class="k">最新收盤</div><div class="v">269.89 <span class="u">美元</span></div><div class="n">2026-12-16</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">392 <span class="u">美元</span></div><div class="n">上檔 +45.2%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">352 <span class="u">美元</span></div><div class="n">折現率 9.6%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">431 <span class="u">美元</span></div><div class="n">相對倍數 1.13</div></div><div class="tile"><div class="k">AI 淨效果 2033</div><div class="v">-816 <span class="u">百萬美元</span></div><div class="n">基準情境</div></div><div class="tile"><div class="k">倍數停在現況</div><div class="v">321 <span class="u">美元</span></div><div class="n">中立</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>模型評等：買進。</b>兩個方法都在現價之上（現金流折現 352、同業比較 431），連保守情境都高 37%。</li><li><b>市場與模型的分歧在營運面：</b>現價成立要 2028 年起費用以營收成長的 2.4 倍增加（模型 0.8；FY2025、FY2026 實際 0.81、0.73）。</li><li><b>AI 侵蝕真的有，但模型算出來不大：</b>基準 2033 年淨效果 -816 百萬美元；保守 -4,420。侵蝕速度是假設，公司沒揭露。</li><li><b>會改評等的是倍數：</b>股價營收比只有同業的 0.74 倍，停在現況是中立；營運面只有 1 項會改評等，而且是往上。</li><li><b>研究結論：不推薦、列觀察。</b>已公布的 Credit Karma 下修站在市場那邊；看 2027 年稅季件數與 Credit Karma。</li></ol></div>
+<nav><a href="#rec">推薦論述</a><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">AI 對 Intuit 是增量（代理取用費、QuickBooks 加深）還是侵蝕（通用模型取代自助報稅、代理繞過 Credit Karma 轉介）？會計年度 7 月制（FY2027＝2026-08～2027-07）。</p><div class="box th" id="rec"><h3>推薦論述：模型評等「買進」，研究結論看下方關卡</h3><p class="vd">研究結論：<b>模型買進（+45%），但論點關卡兩項不過 → 不推薦，列觀察。</b>再加入要先過營運條件：2027 年報稅季（2–4 月）聯邦件數止跌、Credit Karma 成長回到指引上緣。；營運條件過了之後，股價在 256 美元以下（即使倍數停在現況，上檔也有 +25%）才進場。</p><table class="gt"><tr><th>論點證據關卡</th><th>結果</th><th>理由</th></tr><tr><td>① 對上投資主軸</td><td class="ok">過</td><td>漲跌由 AI 對軟體的侵蝕決定，正是主軸本身。</td></tr><tr><td>② 市場定價有可驗證的錯位</td><td class="ng">不過</td><td>已公布的數字站在市場那邊：Credit Karma 2027 財年指引在 11-19 由 2,919–2,973 下修到 2,721–2,826 百萬美元，管理層把原因之一歸給消費者轉向 AI 體驗；TurboTax 聯邦件數 FY2026 −2%。</td></tr><tr><td>③ 承重假設取不利端，評等不翻</td><td class="ng">不過</td><td>最撐上檔的是「倍數回到歷史相對位置」；停在現況時只剩 +19%，回到中立。</td></tr></table><p class="thk">① 對上我們的投資主軸</p><ul><li>12-15 方向重評把軟體分兩類：在 AI 工作底下「計量或把關」的方向對但已經很貴；「按人頭收費、而且 AI 代理做的正是同一件事」的偏空。那份報告點名 Intuit 屬於模型說便宜、但論點說會被侵蝕的那一類；12-16 策略總結因此寫「侵蝕假設重審之前先不買」。</li><li>Intuit 的收費是按申報件數（TurboTax）與按企業訂閱（QuickBooks），不是典型的按人頭；但 TurboTax 自助報稅與 Credit Karma 比價推薦正是 AI 代理能做的同一件事，所以在主軸上它屬於偏空的那一邊。</li><li><b>模型仍算出買進：</b>模型把侵蝕量化之後，基準情境到 2033 年只吃掉營收的 2.5%，而 QuickBooks 這個成長引擎不在被取代的那一塊。<b>但已公布的數字開始站在市場那邊</b>（見②證據），所以主軸與模型的衝突沒有解開。</li></ul><p class="thk">② 市場怎麼定價（現價隱含的營運狀況）</p><ul><li>現價 269.89 美元，股價營收比只有同業中位的 0.74 倍，低於過去 20 季的最低 0.98 倍、歷史中位 1.14 倍。</li><li>換成營運語言：照模型的現金流，現價成立要 <b>2028 年起營業費用以營收成長的 2.4 倍速度增加</b>（模型 0.8），也就是利潤率由現在開始一路被壓縮；或 2033 年營業利益率只有 30.7%（模型 36.0%）、營收規模只有模型的 85%。（反解用模型現價 277.49。）</li><li>市場的擔心，模型說明寫的是「AI 侵蝕 TurboTax 與 Credit Karma」的結構改變；這是對市場的解讀 <span class="tg tg-s">Assumed</span>，沒有直接證據顯示市場確實在定價這件事。</li></ul><p class="thk">② 模型認為的營運現實</p><ul><li>AI 對 Intuit 是一邊加一邊減：基準情境 2033 年代理取用費 768、TurboTax 與 Credit Karma 被侵蝕 1,333、推論成本 251 百萬美元，<b>淨效果 -816 百萬美元，只占當年營收 2.5%</b>（樂觀 2,295、保守 -4,420）。</li><li>成長引擎是 QuickBooks Online：2025 年 4,120 → 2028 年 6,740 百萬美元；TurboTax 由 2026 年 5,296 幾乎持平到 2033 年 5,458。</li><li>費用只以營收成長的 0.8 倍增加，所以營業利益率由 2026 年 27.4% 升到 2033 年 36.0%。</li></ul><p class="thk">② 差在哪裡：造成上下檔空間的營運因果</p><ul><li><b>關鍵不是 AI 侵蝕有沒有，而是侵蝕多快、規模多大。</b>模型讓侵蝕每年把 TurboTax 自助型（約占 TurboTax 47%）縮 6%、Credit Karma 風險部分（40%）縮 4%，而 QuickBooks 的成長與費用紀律照常；現價等於說利潤率會被一路壓下來。</li><li>把 TurboTax 2027 年後三季成長調到 −50%，加權目標價仍比現價高約 55 美元（模型反解列）；能把目標價壓到現價的單項只有費用彈性與同業倍數。</li></ul><p class="thk">② 最主要的證據（可驗證）</p><ul><li>TurboTax 美國聯邦申報件數 FY2026 為 39.0M、年減 2%；TurboTax Live（專家協助）占 TurboTax 營收 53%；QuickBooks Online 在 Q1 FY2027 年增 18.9%（模型說明頁轉錄的公司揭露 <span class="tg tg-v">Verified</span>）。侵蝕若在發生，最先看得到的是件數與自助型占比。</li><li>2027 年公司指引營收 23,081–23,365 百萬美元，模型 23,327；<b>對模型不利：</b>Credit Karma 指引在 11-19 由 2,919–2,973 下修到 2,721–2,826，管理層說原因之一是消費者行為轉向 AI 體驗的影響比預期快 <span class="tg tg-i">Interested-party</span>（公司對自己不利的說法，2026-11-19 法說）。</li><li>費用彈性的歷史：FY2025 營業費用 +12.7% 對營收 +15.6%＝0.81；FY2026 +10.1% 對 +13.9%＝0.73（模型輸入頁依 10-K 計算 <span class="tg tg-d">Derived</span>）。現價要的 2.4 倍，等於費用成長速度是營收的兩倍多，過去沒有出現過。</li></ul><p class="thk">③ 上下檔空間，與它靠哪些沒有實證的假設</p><ul><li>最新收盤 269.89 美元 對加權目標價 392：上檔 +45.2%；保守情境也有 +37%，只看現金流折現 +31%。</li><li><b>倍數占了多少：</b>目標價 392 裡，假設同業比較的相對倍數由現況 0.76 倍回到 1.13 倍，貢獻 71 美元；倍數停在現況時加權目標價 321 美元，<b>只剩 +19%，是中立</b>。只看現金流折現（不用倍數）是 +31%。</li><li>能守住的營運論據：現價要費用以營收的 2.4 倍速度增加，過去兩年實際只有 0.81、0.73；公司 FY2027 GAAP 營業利益指引 7,408–7,490 百萬美元，隱含利益率約 32%，也不是利潤率被壓縮的走法 <span class="tg tg-i">Interested-party</span>。</li><li>TurboTax 與 Credit Karma 被取代的比例與年縮減率（三個情境 2%／6%／15%、1%／4%／10%）<span class="tg tg-s">Assumed</span>：公司沒有揭露。</li><li>代理取用費（2027 年 100 百萬美元起）與每任務 token <span class="tg tg-s">Assumed</span>：公司沒有揭露 AI 營收。</li><li>同業倍數回到歷史相對位置（1.13 倍）<span class="tg tg-s">Assumed</span>：這是評等的主要來源，也是現價與模型最大的分歧。</li></ul><p class="thk">為什麼選它、不選同類的其他檔</p><ul><li>同類（AI 代理能做同一件事、模型卻說便宜的軟體）有三檔：Intuit、Adobe、HubSpot。營運上的差別：Intuit 的成長引擎 QuickBooks（中小企業記帳與金流）是記錄系統，AI 代理要讀寫它而不是取代它，受侵蝕的只有自助報稅與比價推薦那一塊；HubSpot 的營運現金流撐不住現價（只看現金流折現 −45%），便宜只來自同業倍數；Adobe 的模型還沒滾入最新一季，營運數字過期，不能比。</li><li>所以如果這一類要選一檔，Intuit 是營運面最站得住的；但它自己的已公布數字（Credit Karma 下修）沒過論點關卡，所以這一類目前沒有可推薦的。</li><li>和 CrowdStrike 對照：同屬軟體層，CrowdStrike 是市場給高倍數、模型現金流撐不住；Intuit 是市場給低倍數、模型現金流撐得住，但市場的低倍數有已公布的數字支持。</li></ul><details class="fd"><summary>術語與證據標籤說明</summary><ul><li><b>證據標籤</b>：Verified＝已公布、可查證（財報、公司文件）；Interested-party＝有立場的一方說的（公司指引、賣方、資料商）；Derived＝由其他數字換算；Analogy＝拿可比公司類推；Assumed＝沒有直接證據的假設。</li><li><b>加權目標價</b>：現金流折現與同業比較兩種方法依權重平均，再把三個情境（樂觀、基準、保守）以 25%／50%／25% 平均，是 12 個月後的價值。</li><li><b>現金流折現</b>：把模型預估的未來自由現金流（扣掉股票薪酬等成本）用折現率換算成今天的價值。<b>同業比較</b>：同業的股價營收比或本益比中位數 × 本公司的營收或盈餘。</li><li><b>相對倍數</b>：本公司倍數 ÷ 同業中位倍數，取公司過去 20 季的歷史讀數（股價營收比讀數與成長調整讀數 PSG 的幾何平均）；「共用庫高值／低值」是這個歷史讀數區間的兩端。</li><li><b>反向 DCF</b>：把現價當答案，倒推模型某一項輸入要變成多少，股價才合理。<b>整本重算</b>：改一項輸入後，整本模型（含估值）重新計算。</li><li><b>FCFF</b>：無槓桿自由現金流＝稅後營業利益＋折舊攤銷 − 資本支出 − 營運資金增加。<b>RONIC</b>：永續期新投資的報酬率；設成等於折現率，代表成長不再創造額外價值。</li><li><b>論點證據關卡</b>：見推薦論述框頂端的三項測試；①過＝漲跌確實由我們研究的 AI 主軸決定，②過＝已公布的數字站在模型這邊，③過＝最撐結論的假設取不利端，評等仍不回到中立。三項都過才推薦。</li><li><b>折現率（WACC）</b>：股權成本與債務成本的加權；股權成本＝無風險利率 ＋ β × 股權風險溢酬。<b>β</b>：股價相對大盤的波動倍數。<b>終值</b>：明確預測期之後的價值，占企業價值的比例越高，結論越依賴遠期假設。</li><li><b>Tokenomics、Adoptonomics</b>：本庫的產業模型（推論 token 價格與用量、AI 對各類軟體的取代與受益）。<b>12-15 方向重評、12-16 策略總結</b>：本庫對 AI 供應鏈與軟體方向的兩份研究總結，本頁引用其結論。</li><li><b>收支關卡</b>：未來約五年自由現金流（各模型口徑略有不同：扣利息或股利、取基準或三情境最小值）合計要為正，否則買進以上的評等改為「收支不足」。<b>量換低</b>：算力層個股把資料中心年新增量換成下修後的讀數；本頁的公司不讀算力層，沒有這個讀法。</li></ul></details></div><section class="card" id="c1">
+<div class="kind">圖 1</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
+<p class="take"><b>有 1 個營運面換法會改評等：</b>線上產品成長逐年衰減係數。Intuit 現在的股價營收比只有同業的 0.74 倍（最新收盤），模型假設回到 1.13 倍；若停在現況（模型現價日的 0.76 倍），加權目標價 321 美元（+18.9%），是中立。敏感度表 109 個案例中，有 7 個以最新收盤算會改評等，6 個往上。</p>
+<svg viewBox="0 0 860 468" role="img">
+<line x1="330.0" x2="330.0" y1="34" y2="424" class="grid zero"/>
+<text x="330.0" y="440" class="tick" text-anchor="middle">0</text>
+<line x1="422.0" x2="422.0" y1="34" y2="424" class="grid"/>
+<text x="422.0" y="440" class="tick" text-anchor="middle">100</text>
+<line x1="514.0" x2="514.0" y1="34" y2="424" class="grid"/>
+<text x="514.0" y="440" class="tick" text-anchor="middle">200</text>
+<line x1="606.0" x2="606.0" y1="34" y2="424" class="grid"/>
+<text x="606.0" y="440" class="tick" text-anchor="middle">300</text>
+<line x1="698.0" x2="698.0" y1="34" y2="424" class="grid"/>
+<text x="698.0" y="440" class="tick" text-anchor="middle">400</text>
+<line x1="790.0" x2="790.0" y1="34" y2="424" class="grid"/>
+<text x="790.0" y="440" class="tick" text-anchor="middle">500</text>
+<text x="790" y="460" class="unit" text-anchor="end">單位：美元</text>
+<text x="322" y="53" class="lab" text-anchor="end">模型目標價（基準）</text>
+<rect x="330.0" y="39" width="360.4" height="20" rx="2" fill="#00b894" data-tip="模型目標價（基準）｜392 美元"/>
+<text x="696.4" y="53" class="val">392</text>
+<text x="322" y="83" class="lab" text-anchor="end">相對倍數取區間低值 0.92（基準 1.13）</text>
+<rect x="330.0" y="69" width="323.6" height="20" rx="2" fill="#00b894" data-tip="相對倍數取區間低值 0.92（基準 1.13）｜352 美元"/>
+<text x="659.6" y="83" class="val">352</text>
+<text x="322" y="113" class="lab" text-anchor="end">相對倍數取區間高值 1.56</text>
+<rect x="330.0" y="99" width="436.6" height="20" rx="2" fill="#008a17" data-tip="相對倍數取區間高值 1.56｜475 美元"/>
+<text x="772.6" y="113" class="val">475</text>
+<text x="322" y="143" class="lab" text-anchor="end">2028 年起費用彈性 1.0（費用跟營收同速）</text>
+<rect x="330.0" y="129" width="349.7" height="20" rx="2" fill="#00b894" data-tip="2028 年起費用彈性 1.0（費用跟營收同速）｜380 美元"/>
+<text x="685.7" y="143" class="val">380</text>
+<text x="322" y="173" class="lab" text-anchor="end">2028 年起費用彈性 0.6</text>
+<rect x="330.0" y="159" width="370.6" height="20" rx="2" fill="#00b894" data-tip="2028 年起費用彈性 0.6｜403 美元"/>
+<text x="706.6" y="173" class="val">403</text>
+<text x="322" y="203" class="lab" text-anchor="end">QuickBooks Online 2027 年後三季年增 12%（基準 16%）</text>
+<rect x="330.0" y="189" width="351.2" height="20" rx="2" fill="#00b894" data-tip="QuickBooks Online 2027 年後三季年增 12%（基準 16%）｜382 美元"/>
+<text x="687.2" y="203" class="val">382</text>
+<text x="322" y="233" class="lab" text-anchor="end">TurboTax 2027 年後三季年增 −2%（基準 +2%）</text>
+<rect x="330.0" y="219" width="356.3" height="20" rx="2" fill="#00b894" data-tip="TurboTax 2027 年後三季年增 −2%（基準 +2%）｜387 美元"/>
+<text x="692.3" y="233" class="val">387</text>
+<text x="322" y="263" class="lab" text-anchor="end">現金流折現權重 70%</text>
+<rect x="330.0" y="249" width="346.0" height="20" rx="2" fill="#00b894" data-tip="現金流折現權重 70%｜376 美元"/>
+<text x="682.0" y="263" class="val">376</text>
+<text x="322" y="293" class="lab" text-anchor="end">相對倍數＝現行相對值（組合案）</text>
+<rect x="330.0" y="279" width="295.2" height="20" rx="2" fill="#9aa0a6" data-tip="相對倍數＝現行相對值（組合案）｜321 美元"/>
+<text x="631.2" y="293" class="val">321</text>
+<text x="322" y="323" class="lab" text-anchor="end">終值改用 FCFF×(1＋g)（輸入調高）</text>
+<rect x="330.0" y="309" width="407.6" height="20" rx="2" fill="#008a17" data-tip="終值改用 FCFF×(1＋g)（輸入調高）｜443 美元"/>
+<text x="743.6" y="323" class="val">443</text>
+<text x="322" y="353" class="lab" text-anchor="end">折現率 加減（輸入調低）</text>
+<rect x="330.0" y="339" width="380.3" height="20" rx="2" fill="#008a17" data-tip="折現率 加減（輸入調低）｜413 美元"/>
+<text x="716.3" y="353" class="val">413</text>
+<text x="322" y="383" class="lab" text-anchor="end">股權風險溢酬（輸入調低）</text>
+<rect x="330.0" y="369" width="376.8" height="20" rx="2" fill="#008a17" data-tip="股權風險溢酬（輸入調低）｜410 美元"/>
+<text x="712.8" y="383" class="val">410</text>
+<text x="322" y="413" class="lab" text-anchor="end">現金流折現 權重（輸入調低）</text>
+<rect x="330.0" y="399" width="374.9" height="20" rx="2" fill="#008a17" data-tip="現金流折現 權重（輸入調低）｜407 美元"/>
+<text x="710.9" y="413" class="val">407</text>
+<line x1="578.3" x2="578.3" y1="28" y2="424" class="ref"/><text x="583.3" y="24" class="refl">最新收盤 269.89</text>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（美元）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">391.8</td><td class="n">+45.2%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">相對倍數取區間低值 0.92（基準 1.13）</td><td class="n">351.8</td><td class="n">+30.3%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">相對倍數取區間高值 1.56</td><td class="n">474.6</td><td class="n">+75.8%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">2028 年起費用彈性 1.0（費用跟營收同速）</td><td class="n">380.1</td><td class="n">+40.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">2028 年起費用彈性 0.6</td><td class="n">402.8</td><td class="n">+49.3%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">QuickBooks Online 2027 年後三季年增 12%（基準 16%）</td><td class="n">381.7</td><td class="n">+41.4%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">TurboTax 2027 年後三季年增 −2%（基準 +2%）</td><td class="n">387.2</td><td class="n">+43.5%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">現金流折現權重 70%</td><td class="n">376.0</td><td class="n">+39.3%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">相對倍數＝現行相對值（組合案）</td><td class="n">320.9</td><td class="n">+18.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">終值改用 FCFF×(1＋g)（輸入調高）</td><td class="n">443.0</td><td class="n">+64.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率 加減（輸入調低）</td><td class="n">413.4</td><td class="n">+53.2%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">股權風險溢酬（輸入調低）</td><td class="n">409.5</td><td class="n">+51.7%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">現金流折現 權重（輸入調低）</td><td class="n">407.5</td><td class="n">+51.0%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝該讀法照評等規則的評等，用最新收盤 269.89 美元 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。Intuit 不在晶片層與資料中心層的覆蓋內，沒有「量換低」的讀法；AI 的影響在模型裡是 TurboTax、Credit Karma 的侵蝕與代理取用費（圖 7、圖 8）。</p><p class="src">來源：Val!B10、B73、B76；Sens 頁各案；最新收盤見資料狀態。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對最新收盤，各在哪裡？</h2>
+<p class="take"><b>兩個方法都在現價之上：現金流折現 352、同業比較 431 美元</b>，各半 392（+45.2%，買進）。賣方平均 408 美元是財報與 Credit Karma 下修前的舊值。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="250.0" x2="250.0" y1="34" y2="154" class="grid zero"/>
+<text x="250.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="358.0" x2="358.0" y1="34" y2="154" class="grid"/>
+<text x="358.0" y="170" class="tick" text-anchor="middle">100</text>
+<line x1="466.0" x2="466.0" y1="34" y2="154" class="grid"/>
+<text x="466.0" y="170" class="tick" text-anchor="middle">200</text>
+<line x1="574.0" x2="574.0" y1="34" y2="154" class="grid"/>
+<text x="574.0" y="170" class="tick" text-anchor="middle">300</text>
+<line x1="682.0" x2="682.0" y1="34" y2="154" class="grid"/>
+<text x="682.0" y="170" class="tick" text-anchor="middle">400</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">500</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
+<text x="242" y="53" class="lab" text-anchor="end">現金流折現</text>
+<rect x="250.0" y="39" width="380.7" height="20" rx="2" fill="#257de0" data-tip="現金流折現｜352 美元"/>
+<text x="636.7" y="53" class="val">352</text>
+<text x="242" y="83" class="lab" text-anchor="end">同業比較（股價營收比）</text>
+<rect x="250.0" y="69" width="465.5" height="20" rx="2" fill="#f47230" data-tip="同業比較（股價營收比）｜431 美元"/>
+<text x="721.5" y="83" class="val">431</text>
+<text x="242" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="250.0" y="99" width="423.1" height="20" rx="2" fill="#00b894" data-tip="兩法各半（主要目標價）｜392 美元"/>
+<text x="679.1" y="113" class="val">392</text>
+<text x="242" y="143" class="lab" text-anchor="end">賣方平均（11 月，只作對照）</text>
+<rect x="250.0" y="129" width="440.5" height="20" rx="2" fill="#9aa0a6" data-tip="賣方平均（11 月，只作對照）｜408 美元"/>
+<text x="696.5" y="143" class="val">408</text>
+<line x1="541.5" x2="541.5" y1="28" y2="154" class="ref"/><text x="546.5" y="24" class="refl">最新收盤 269.89</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價都是 12 個月後的價值。現金流折現：折現率 9.6%、股票薪酬當成本。同業比較：6 家同業中位股價營收比 4.41 倍 × 相對倍數 1.13，乘 12 個月後的近四季營收。兩法各 50%。模型的評等用 277.49（12-11）算是買進。</p><p class="src">來源：Val!B8:B10；Recon!E18。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境的目標價差多少？</h2>
+<p class="take">樂觀 411、基準 392、保守 371 美元；<b>連保守情境都比最新收盤高 37%</b>。三個情境只在 AI 侵蝕與代理取用費不同，差距不大。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">現金流折現</td><td class="n">390</td><td class="n">353</td><td class="n">314</td></tr><tr><td class="">同業比較</td><td class="n">433</td><td class="n">431</td><td class="n">428</td></tr><tr><td class="">兩法各半</td><td class="n">411</td><td class="n">392</td><td class="n">371</td></tr><tr><td class="">相對最新收盤</td><td class="n">+52%</td><td class="n">+45%</td><td class="n">+37%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境權重 25%／50%／25%。基準情境永續價值占企業價值 57%。</p><p class="src">來源：Val!C44:E44、C54:E54、C59:E59、D45。</p></details>
+</section><section class="card" id="t3">
+<div class="kind">表 3</div><h2>同業比較用的倍數哪來？</h2>
+<p class="take">同業中位 4.41 倍；Intuit 現在 3.34 倍（模型現價），是同業的 0.76 倍。<b>模型假設相對位置回到 1.13 倍</b>（歷史讀數的幾何平均），等於把倍數往上重估 49%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">同業</th><th class="n">股價營收比（倍，近四季）</th></tr></thead><tbody><tr><td class="">SAP</td><td class="n">5.14</td></tr><tr><td class="">CRM</td><td class="n">3.08</td></tr><tr><td class="">NOW</td><td class="n">5.08</td></tr><tr><td class="">ADBE</td><td class="n">3.12</td></tr><tr><td class="">WDAY</td><td class="n">3.74</td></tr><tr><td class="">ADSK</td><td class="n">6.16</td></tr><tr><td class="">中位數</td><td class="n">4.41</td></tr><tr><td class="">Intuit（模型現價 12-11）</td><td class="n">3.34</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>同業 SAP、Salesforce、ServiceNow、Adobe、Workday、Autodesk，價格日 2026-12-11。</p><p class="src">來源：Val!A64:B75。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？（全部輸入）</h2>
+<p class="take"><b>影響最大的三項：相對倍數 相對倍數（−10.2%／+21.1%）、終值改用 FCFF×(1＋g)（—／+13.1%）、折現率 加減（+5.5%／−4.5%）</b>；其中 3 項是估值面的設定（折現率、倍數、權重等），0 項是營運面。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="502.0" x2="502.0" y1="34" y2="274" class="grid"/>
+<text x="502.0" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="554.0" x2="554.0" y1="34" y2="274" class="grid zero"/>
+<text x="554.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="606.0" x2="606.0" y1="34" y2="274" class="grid"/>
+<text x="606.0" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="658.0" x2="658.0" y1="34" y2="274" class="grid"/>
+<text x="658.0" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+30</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="相對倍數 相對倍數">相對倍數 相對倍數</text>
+<rect x="554.0" y="39" width="109.9" height="20" rx="2" fill="#f47230" data-tip="相對倍數 相對倍數｜高案｜+21.1%"/>
+<rect x="500.9" y="39" width="53.1" height="20" rx="2" fill="#257de0" data-tip="相對倍數 相對倍數｜低案｜−10.2%"/>
+<text x="668.9" y="53" class="val">+21.1%</text>
+<text x="495.9" y="53" class="val" text-anchor="end">−10.2%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="終值改用 FCFF×(1＋g)">終值改用 FCFF×(1＋g)</text>
+<rect x="554.0" y="69" width="68.0" height="20" rx="2" fill="#f47230" data-tip="終值改用 FCFF×(1＋g)｜高案｜+13.1%"/>
+<text x="627.0" y="83" class="val">+13.1%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="折現率 加減">折現率 加減</text>
+<rect x="554.0" y="99" width="28.7" height="20" rx="2" fill="#257de0" data-tip="折現率 加減｜低案｜+5.5%"/>
+<rect x="530.8" y="99" width="23.2" height="20" rx="2" fill="#f47230" data-tip="折現率 加減｜高案｜−4.5%"/>
+<text x="587.7" y="113" class="val">+5.5%</text>
+<text x="525.8" y="113" class="val" text-anchor="end">−4.5%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="股權風險溢酬">股權風險溢酬</text>
+<rect x="554.0" y="129" width="23.6" height="20" rx="2" fill="#257de0" data-tip="股權風險溢酬｜低案｜+4.5%"/>
+<rect x="534.6" y="129" width="19.4" height="20" rx="2" fill="#f47230" data-tip="股權風險溢酬｜高案｜−3.7%"/>
+<text x="582.6" y="143" class="val">+4.5%</text>
+<text x="529.6" y="143" class="val" text-anchor="end">−3.7%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="現金流折現 權重">現金流折現 權重</text>
+<rect x="533.2" y="159" width="20.8" height="20" rx="2" fill="#f47230" data-tip="現金流折現 權重｜高案｜−4.0%"/>
+<rect x="554.0" y="159" width="20.8" height="20" rx="2" fill="#257de0" data-tip="現金流折現 權重｜低案｜+4.0%"/>
+<text x="528.2" y="173" class="val" text-anchor="end">−4.0%</text>
+<text x="579.8" y="173" class="val">+4.0%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="線上產品成長逐年衰減係數">線上產品成長逐年衰減係數</text>
+<rect x="554.0" y="189" width="18.3" height="20" rx="2" fill="#f47230" data-tip="線上產品成長逐年衰減係數｜高案｜+3.5%"/>
+<rect x="540.3" y="189" width="13.7" height="20" rx="2" fill="#257de0" data-tip="線上產品成長逐年衰減係數｜低案｜−2.6%"/>
+<text x="577.3" y="203" class="val">+3.5%</text>
+<text x="535.3" y="203" class="val" text-anchor="end">−2.6%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="FY2027 代理取用費增量營收">FY2027 代理取用費增量營收</text>
+<rect x="554.0" y="219" width="17.3" height="20" rx="2" fill="#f47230" data-tip="FY2027 代理取用費增量營收｜高案｜+3.3%"/>
+<rect x="548.8" y="219" width="5.2" height="20" rx="2" fill="#257de0" data-tip="FY2027 代理取用費增量營收｜低案｜−1.0%"/>
+<text x="576.3" y="233" class="val">+3.3%</text>
+<text x="543.8" y="233" class="val" text-anchor="end">−1.0%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="新投資報酬率 減 折現率 的利差">新投資報酬率 減 折現率 的利差</text>
+<rect x="537.6" y="249" width="16.4" height="20" rx="2" fill="#257de0" data-tip="新投資報酬率 減 折現率 的利差｜低案｜−3.2%"/>
+<rect x="554.0" y="249" width="10.8" height="20" rx="2" fill="#f47230" data-tip="新投資報酬率 減 折現率 的利差｜高案｜+2.1%"/>
+<text x="532.6" y="263" class="val" text-anchor="end">−3.2%</text>
+<text x="569.8" y="263" class="val">+2.1%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 56 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>只看營運面的輸入，哪幾項最要緊？</h2>
+<p class="take"><b>營運面最大的三項：線上產品成長逐年衰減係數（−2.6%／+3.5%）、FY2027 代理取用費增量營收（−1.0%／+3.3%）、營業費用成長對營收成長的彈性（+2.8%／−3.0%）</b>。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-4</text>
+<line x1="515.0" x2="515.0" y1="34" y2="274" class="grid"/>
+<text x="515.0" y="290" class="tick" text-anchor="middle">-2</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="645.0" x2="645.0" y1="34" y2="274" class="grid"/>
+<text x="645.0" y="290" class="tick" text-anchor="middle">+2</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+4</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="線上產品成長逐年衰減係數">線上產品成長逐年衰減係數</text>
+<rect x="580.0" y="39" width="114.6" height="20" rx="2" fill="#f47230" data-tip="線上產品成長逐年衰減係數｜高案｜+3.5%"/>
+<rect x="494.2" y="39" width="85.8" height="20" rx="2" fill="#257de0" data-tip="線上產品成長逐年衰減係數｜低案｜−2.6%"/>
+<text x="699.6" y="53" class="val">+3.5%</text>
+<text x="489.2" y="53" class="val" text-anchor="end">−2.6%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="FY2027 代理取用費增量營收">FY2027 代理取用費增量營收</text>
+<rect x="580.0" y="69" width="108.4" height="20" rx="2" fill="#f47230" data-tip="FY2027 代理取用費增量營收｜高案｜+3.3%"/>
+<rect x="547.8" y="69" width="32.2" height="20" rx="2" fill="#257de0" data-tip="FY2027 代理取用費增量營收｜低案｜−1.0%"/>
+<text x="693.4" y="83" class="val">+3.3%</text>
+<text x="542.8" y="83" class="val" text-anchor="end">−1.0%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="營業費用成長對營收成長的彈性">營業費用成長對營收成長的彈性</text>
+<rect x="483.2" y="99" width="96.8" height="20" rx="2" fill="#f47230" data-tip="營業費用成長對營收成長的彈性｜高案｜−3.0%"/>
+<rect x="580.0" y="99" width="91.9" height="20" rx="2" fill="#257de0" data-tip="營業費用成長對營收成長的彈性｜低案｜+2.8%"/>
+<text x="478.2" y="113" class="val" text-anchor="end">−3.0%</text>
+<text x="676.9" y="113" class="val">+2.8%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="Cost of service 占營收比逐年變動">Cost of service 占營收比逐年變動</text>
+<rect x="484.7" y="129" width="95.3" height="20" rx="2" fill="#f47230" data-tip="Cost of service 占營收比逐年變動｜高案｜−2.9%"/>
+<rect x="580.0" y="129" width="95.3" height="20" rx="2" fill="#257de0" data-tip="Cost of service 占營收比逐年變動｜低案｜+2.9%"/>
+<text x="479.7" y="143" class="val" text-anchor="end">−2.9%</text>
+<text x="680.3" y="143" class="val">+2.9%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="Q2–Q4 FY2027 QuickBooks …">Q2–Q4 FY2027 QuickBooks …</text>
+<rect x="496.7" y="159" width="83.3" height="20" rx="2" fill="#257de0" data-tip="Q2–Q4 FY2027 QuickBooks …｜低案｜−2.6%"/>
+<rect x="580.0" y="159" width="67.0" height="20" rx="2" fill="#f47230" data-tip="Q2–Q4 FY2027 QuickBooks …｜高案｜+2.1%"/>
+<text x="491.7" y="173" class="val" text-anchor="end">−2.6%</text>
+<text x="652.0" y="173" class="val">+2.1%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="Q2–Q4 FY2027 Online Serv…">Q2–Q4 FY2027 Online Serv…</text>
+<rect x="580.0" y="189" width="66.8" height="20" rx="2" fill="#f47230" data-tip="Q2–Q4 FY2027 Online Serv…｜高案｜+2.1%"/>
+<rect x="518.3" y="189" width="61.7" height="20" rx="2" fill="#257de0" data-tip="Q2–Q4 FY2027 Online Serv…｜低案｜−1.9%"/>
+<text x="651.8" y="203" class="val">+2.1%</text>
+<text x="513.3" y="203" class="val" text-anchor="end">−1.9%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="每個計價任務相對基準聊天的 token 倍數">每個計價任務相對基準聊天的 token 倍數</text>
+<rect x="514.6" y="219" width="65.4" height="20" rx="2" fill="#f47230" data-tip="每個計價任務相對基準聊天的 token 倍數｜高案｜−2.0%"/>
+<rect x="580.0" y="219" width="18.7" height="20" rx="2" fill="#257de0" data-tip="每個計價任務相對基準聊天的 token 倍數｜低案｜+0.6%"/>
+<text x="509.6" y="233" class="val" text-anchor="end">−2.0%</text>
+<text x="603.7" y="233" class="val">+0.6%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="任務量成長逐年衰減係數">任務量成長逐年衰減係數</text>
+<rect x="580.0" y="249" width="58.1" height="20" rx="2" fill="#f47230" data-tip="任務量成長逐年衰減係數｜高案｜+1.8%"/>
+<rect x="556.7" y="249" width="23.3" height="20" rx="2" fill="#257de0" data-tip="任務量成長逐年衰減係數｜低案｜−0.7%"/>
+<text x="643.1" y="263" class="val">+1.8%</text>
+<text x="551.7" y="263" class="val" text-anchor="end">−0.7%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
+<p class="take">只動一項、讓加權目標價等於模型現價 277.49：<b>費用彈性要由 0.8 升到 2.42</b>，或相對倍數由 1.13 降到 0.53；只看現金流折現，2033 年營業利益率要由 36.0% 降到 30.7%。維持買進只要相對倍數至少 0.89。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">要改的那一項</th><th class="n">模型</th><th class="n">現價成立要</th></tr></thead><tbody><tr><td class="">2028 年起營業費用成長 ÷ 營收成長（整本重算）</td><td class="n">0.80</td><td class="n">2.42</td></tr><tr><td class="">相對倍數（整本重算）</td><td class="n">1.13</td><td class="n">0.53</td></tr><tr><td class="">2033 年營業利益率（只看現金流折現）</td><td class="n">36.0%</td><td class="n">30.7%</td></tr><tr><td class="">營收規模（只看現金流折現）</td><td class="n">1.00 倍</td><td class="n">0.85 倍</td></tr><tr><td class="">TurboTax 2027 年後三季年增（整本重算）</td><td class="n">+2%</td><td class="n">−50% 也不夠</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>前兩列與最後一列是模型整本重算的反解；中間兩列是現金流折現的封閉解，只看基準情境。反解以 12-11 模型現價為目標；最新收盤低 3%，所需變動略大。</p><p class="src">來源：Recon!B32:C36；RevDCF!B11、B14。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>每股盈餘往哪裡走？</h2>
+<p class="take">基準情境 2026 年 16.46 → 2027 年 21.15 → <b>2030 年 29.92 美元</b>；樂觀 31.6、保守 27.5。三個情境都還在成長，差在成長多快。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="247.1" y="34" width="462.9" height="302" class="fc"/>
+<text x="253.1" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">30</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">40</text>
+<text x="12" y="18" class="unit">美元／股</text>
+<text x="108.3" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="200.9" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="293.4" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="478.6" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="571.1" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="663.7" y="354" class="tick" text-anchor="middle">FY2030</text>
+<path d="M108.3,257.3 L200.9,232.8 L293.4,211.7 L386.0,176.3 L478.6,153.3 L571.1,126.5 L663.7,97.3" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="257.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2024｜10.4 美元／股"/>
+<circle cx="200.9" cy="232.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2025｜13.7 美元／股"/>
+<circle cx="293.4" cy="211.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜16.5 美元／股"/>
+<circle cx="386.0" cy="176.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜21.1 美元／股"/>
+<circle cx="478.6" cy="153.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜24.2 美元／股"/>
+<circle cx="571.1" cy="126.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜27.7 美元／股"/>
+<circle cx="663.7" cy="97.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜31.6 美元／股"/>
+<text x="663.7" y="88.3" class="val" text-anchor="middle">31.6</text>
+<path d="M108.3,257.3 L200.9,232.8 L293.4,211.7 L386.0,176.3 L478.6,156.1 L571.1,133.5 L663.7,110.1" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="108.3" cy="257.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2024｜10.4 美元／股"/>
+<circle cx="200.9" cy="232.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2025｜13.7 美元／股"/>
+<circle cx="293.4" cy="211.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜16.5 美元／股"/>
+<circle cx="386.0" cy="176.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜21.1 美元／股"/>
+<circle cx="478.6" cy="156.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜23.8 美元／股"/>
+<circle cx="571.1" cy="133.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜26.8 美元／股"/>
+<circle cx="663.7" cy="110.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜29.9 美元／股"/>
+<text x="108.3" y="248.3" class="val" text-anchor="middle">10.4</text>
+<text x="293.4" y="202.7" class="val" text-anchor="middle">16.5</text>
+<text x="386.0" y="167.3" class="val" text-anchor="middle">21.1</text>
+<text x="663.7" y="101.1" class="val" text-anchor="middle">29.9</text>
+<path d="M108.3,257.3 L200.9,232.8 L293.4,211.7 L386.0,176.3 L478.6,161.1 L571.1,144.4 L663.7,128.0" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="257.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2024｜10.4 美元／股"/>
+<circle cx="200.9" cy="232.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2025｜13.7 美元／股"/>
+<circle cx="293.4" cy="211.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜16.5 美元／股"/>
+<circle cx="386.0" cy="176.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜21.1 美元／股"/>
+<circle cx="478.6" cy="161.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜23.2 美元／股"/>
+<circle cx="571.1" cy="144.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜25.4 美元／股"/>
+<circle cx="663.7" cy="128.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜27.5 美元／股"/>
+<text x="663.7" y="119.0" class="val" text-anchor="middle">27.5</text>
+<circle cx="720" cy="97.3" r="4" fill="#f47230"/><text x="728" y="101.3" class="lab">樂觀 31.6</text>
+<circle cx="720" cy="111.3" r="4" fill="#257de0"/><text x="728" y="115.3" class="lab">基準 29.9</text>
+<circle cx="720" cy="128.0" r="4" fill="#00b894"/><text x="728" y="132.0" class="lab">保守 27.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>美國 GAAP 稀釋每股盈餘；股數因買回逐年減少（模型假設）。2024–2026 年是實績，2027 年含第一季實績。</p><p class="src">來源：PL 三情境 EPS 列。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 5</div><h2>標準損益表（美國 GAAP；FY2024–FY2026 實績，FY2027–FY2031 基準情境）</h2>
+<p class="take">營收 FY2026 21,448 → FY2031 29,839 百萬美元；營業利益率 27.4% → 34.8%。</p>
+<div class="tw"><table><thead><tr><th class="">百萬美元</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th><th class="n">FY2031 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">16,285</td><td class="n">18,831</td><td class="n">21,448</td><td class="n">23,327</td><td class="n">24,967</td><td class="n">26,623</td><td class="n">28,260</td><td class="n">29,839</td></tr><tr><td class="">營業成本</td><td class="n">3,319</td><td class="n">3,692</td><td class="n">4,079</td><td class="n">4,658</td><td class="n">4,989</td><td class="n">5,327</td><td class="n">5,667</td><td class="n">6,002</td></tr><tr><td class="">毛利</td><td class="n">12,966</td><td class="n">15,139</td><td class="n">17,369</td><td class="n">18,668</td><td class="n">19,978</td><td class="n">21,296</td><td class="n">22,592</td><td class="n">23,837</td></tr><tr><td class="">　毛利率</td><td class="n">79.6%</td><td class="n">80.4%</td><td class="n">81.0%</td><td class="n">80.0%</td><td class="n">80.0%</td><td class="n">80.0%</td><td class="n">79.9%</td><td class="n">79.9%</td></tr><tr><td class="">營業費用</td><td class="n">9,336</td><td class="n">10,216</td><td class="n">11,485</td><td class="n">11,274</td><td class="n">11,830</td><td class="n">12,405</td><td class="n">12,982</td><td class="n">13,452</td></tr><tr><td class="">營業利益</td><td class="n">3,630</td><td class="n">4,923</td><td class="n">5,884</td><td class="n">7,394</td><td class="n">8,148</td><td class="n">8,891</td><td class="n">9,610</td><td class="n">10,385</td></tr><tr><td class="">　營業利益率</td><td class="n">22.3%</td><td class="n">26.1%</td><td class="n">27.4%</td><td class="n">31.7%</td><td class="n">32.6%</td><td class="n">33.4%</td><td class="n">34.0%</td><td class="n">34.8%</td></tr><tr><td class="">其他收入</td><td class="n">-80</td><td class="n">-89</td><td class="n">133</td><td class="n">31</td><td class="n">-90</td><td class="n">-90</td><td class="n">-90</td><td class="n">-90</td></tr><tr><td class="">稅前利益</td><td class="n">3,550</td><td class="n">4,834</td><td class="n">6,017</td><td class="n">7,425</td><td class="n">8,058</td><td class="n">8,801</td><td class="n">9,520</td><td class="n">10,295</td></tr><tr><td class="">所得稅</td><td class="n">587</td><td class="n">965</td><td class="n">1,451</td><td class="n">1,821</td><td class="n">1,934</td><td class="n">2,112</td><td class="n">2,285</td><td class="n">2,471</td></tr><tr><td class="">稅後淨利</td><td class="n">2,963</td><td class="n">3,869</td><td class="n">4,566</td><td class="n">5,604</td><td class="n">6,124</td><td class="n">6,689</td><td class="n">7,235</td><td class="n">7,824</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">10.43</td><td class="n">13.67</td><td class="n">16.46</td><td class="n">21.15</td><td class="n">23.82</td><td class="n">26.83</td><td class="n">29.92</td><td class="n">33.35</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>營業費用含取得無形資產攤銷與重組；毛利不含取得無形資產攤銷。FY2027 為第一季實績加第二至四季預估。</p><p class="src">來源：PL!C6:J19。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？成長來自哪一塊？</h2>
+<p class="take">FY2026 到 FY2030（基準），<b>增加最多的是QuickBooks Online（+3,326）</b>，其次線上服務（不含 Mailchimp）（+2,564）；TurboTax 只增 132，Credit Karma 增 520 百萬美元。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">10,000</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">20,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">30,000</text>
+<text x="12" y="18" class="unit">百萬美元</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<rect x="84.0" y="295.5" width="64.0" height="39.5" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2025｜4,120 百萬美元"/>
+<rect x="84.0" y="266.4" width="64.0" height="27.1" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2025｜2,895 百萬美元"/>
+<rect x="84.0" y="238.4" width="64.0" height="25.9" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2025｜2,775 百萬美元"/>
+<rect x="84.0" y="188.8" width="64.0" height="47.7" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2025｜4,933 百萬美元"/>
+<rect x="84.0" y="166.6" width="64.0" height="20.1" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2025｜2,200 百萬美元"/>
+<rect x="84.0" y="160.4" width="64.0" height="4.3" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2025｜621 百萬美元"/>
+<rect x="84.0" y="147.4" width="64.0" height="11.0" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2025｜1,287 百萬美元"/>
+<text x="116.0" y="140.4" class="val" text-anchor="middle">18,831</text>
+<rect x="192.0" y="286.2" width="64.0" height="48.8" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2026｜5,051 百萬美元"/>
+<rect x="192.0" y="250.0" width="64.0" height="34.2" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2026｜3,595 百萬美元"/>
+<rect x="192.0" y="220.3" width="64.0" height="27.7" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2026｜2,946 百萬美元"/>
+<rect x="192.0" y="167.0" width="64.0" height="51.3" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2026｜5,296 百萬美元"/>
+<rect x="192.0" y="140.4" width="64.0" height="24.6" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2026｜2,641 百萬美元"/>
+<rect x="192.0" y="133.9" width="64.0" height="4.5" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2026｜647 百萬美元"/>
+<rect x="192.0" y="121.1" width="64.0" height="10.8" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2026｜1,272 百萬美元"/>
+<text x="224.0" y="114.1" class="val" text-anchor="middle">21,448</text>
+<rect x="300.0" y="277.7" width="64.0" height="57.3" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2027｜5,894 百萬美元"/>
+<rect x="300.0" y="235.0" width="64.0" height="40.6" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2027｜4,236 百萬美元"/>
+<rect x="300.0" y="204.8" width="64.0" height="28.2" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2027｜3,002 百萬美元"/>
+<rect x="300.0" y="203.8" width="64.0" height="1.0" rx="2" fill="#f2a600" data-tip="代理取用費（假設）｜FY2027｜100 百萬美元"/>
+<rect x="300.0" y="149.4" width="64.0" height="52.3" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2027｜5,399 百萬美元"/>
+<rect x="300.0" y="121.5" width="64.0" height="26.0" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2027｜2,778 百萬美元"/>
+<rect x="300.0" y="114.8" width="64.0" height="4.6" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2027｜659 百萬美元"/>
+<rect x="300.0" y="102.2" width="64.0" height="10.7" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2027｜1,258 百萬美元"/>
+<text x="332.0" y="95.2" class="val" text-anchor="middle">23,327</text>
+<rect x="408.0" y="269.1" width="64.0" height="65.9" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2028｜6,740 百萬美元"/>
+<rect x="408.0" y="220.0" width="64.0" height="47.2" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2028｜4,886 百萬美元"/>
+<rect x="408.0" y="190.3" width="64.0" height="27.6" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2028｜2,942 百萬美元"/>
+<rect x="408.0" y="188.5" width="64.0" height="1.0" rx="2" fill="#f2a600" data-tip="代理取用費（假設）｜FY2028｜184 百萬美元"/>
+<rect x="408.0" y="134.0" width="64.0" height="52.4" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2028｜5,409 百萬美元"/>
+<rect x="408.0" y="104.8" width="64.0" height="27.2" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2028｜2,900 百萬美元"/>
+<rect x="408.0" y="98.1" width="64.0" height="4.8" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2028｜672 百萬美元"/>
+<rect x="408.0" y="85.7" width="64.0" height="10.4" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2028｜1,233 百萬美元"/>
+<text x="440.0" y="78.7" class="val" text-anchor="middle">24,967</text>
+<rect x="516.0" y="260.8" width="64.0" height="74.2" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2029｜7,573 百萬美元"/>
+<rect x="516.0" y="205.1" width="64.0" height="53.7" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2029｜5,531 百萬美元"/>
+<rect x="516.0" y="176.1" width="64.0" height="27.0" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2029｜2,883 百萬美元"/>
+<rect x="516.0" y="173.1" width="64.0" height="1.0" rx="2" fill="#f2a600" data-tip="代理取用費（假設）｜FY2029｜296 百萬美元"/>
+<rect x="516.0" y="118.5" width="64.0" height="52.5" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2029｜5,418 百萬美元"/>
+<rect x="516.0" y="88.1" width="64.0" height="28.5" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2029｜3,027 百萬美元"/>
+<rect x="516.0" y="81.2" width="64.0" height="4.9" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2029｜686 百萬美元"/>
+<rect x="516.0" y="69.0" width="64.0" height="10.2" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2029｜1,209 百萬美元"/>
+<text x="548.0" y="62.0" class="val" text-anchor="middle">26,623</text>
+<rect x="624.0" y="252.7" width="64.0" height="82.3" rx="2" fill="#257de0" data-tip="QuickBooks Online｜FY2030｜8,377 百萬美元"/>
+<rect x="624.0" y="190.7" width="64.0" height="60.0" rx="2" fill="#f47230" data-tip="線上服務（不含 Mailchimp）｜FY2030｜6,159 百萬美元"/>
+<rect x="624.0" y="162.2" width="64.0" height="26.4" rx="2" fill="#00b894" data-tip="桌上型軟體｜FY2030｜2,826 百萬美元"/>
+<rect x="624.0" y="157.9" width="64.0" height="2.3" rx="2" fill="#f2a600" data-tip="代理取用費（假設）｜FY2030｜426 百萬美元"/>
+<rect x="624.0" y="103.3" width="64.0" height="52.6" rx="2" fill="#ee7fac" data-tip="TurboTax｜FY2030｜5,428 百萬美元"/>
+<rect x="624.0" y="71.5" width="64.0" height="29.8" rx="2" fill="#008a17" data-tip="Credit Karma｜FY2030｜3,161 百萬美元"/>
+<rect x="624.0" y="64.4" width="64.0" height="5.0" rx="2" fill="#6a4ce2" data-tip="ProTax｜FY2030｜699 百萬美元"/>
+<rect x="624.0" y="52.5" width="64.0" height="9.9" rx="2" fill="#ec4647" data-tip="Mailchimp｜FY2030｜1,184 百萬美元"/>
+<text x="656.0" y="45.5" class="val" text-anchor="middle">28,260</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">QuickBooks Online</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">線上服務（不含 Mailchimp）</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">桌上型軟體</text>
+<rect x="718" y="99" width="10" height="10" rx="2" fill="#f2a600"/><text x="733" y="108" class="lab">代理取用費（假設）</text>
+<rect x="718" y="119" width="10" height="10" rx="2" fill="#ee7fac"/><text x="733" y="128" class="lab">TurboTax</text>
+<rect x="718" y="139" width="10" height="10" rx="2" fill="#008a17"/><text x="733" y="148" class="lab">Credit Karma</text>
+<rect x="718" y="159" width="10" height="10" rx="2" fill="#6a4ce2"/><text x="733" y="168" class="lab">ProTax</text>
+<rect x="718" y="179" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="188" class="lab">Mailchimp</text>
+</svg><details class="fd"><summary>展開營收線明細</summary><div class="tw"><table><thead><tr><th class="">百萬美元</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027</th><th class="n">FY2028</th><th class="n">FY2029</th><th class="n">FY2030</th></tr></thead><tbody><tr><td class="">QuickBooks Online</td><td class="n">4,120</td><td class="n">5,051</td><td class="n">5,894</td><td class="n">6,740</td><td class="n">7,573</td><td class="n">8,377</td></tr><tr><td class="">線上服務（不含 Mailchimp）</td><td class="n">2,895</td><td class="n">3,595</td><td class="n">4,236</td><td class="n">4,886</td><td class="n">5,531</td><td class="n">6,159</td></tr><tr><td class="">桌上型軟體</td><td class="n">2,775</td><td class="n">2,946</td><td class="n">3,002</td><td class="n">2,942</td><td class="n">2,883</td><td class="n">2,826</td></tr><tr><td class="">代理取用費（假設）</td><td class="n">0</td><td class="n">0</td><td class="n">100</td><td class="n">184</td><td class="n">296</td><td class="n">426</td></tr><tr><td class="">TurboTax</td><td class="n">4,933</td><td class="n">5,296</td><td class="n">5,399</td><td class="n">5,409</td><td class="n">5,418</td><td class="n">5,428</td></tr><tr><td class="">Credit Karma</td><td class="n">2,200</td><td class="n">2,641</td><td class="n">2,778</td><td class="n">2,900</td><td class="n">3,027</td><td class="n">3,161</td></tr><tr><td class="">ProTax</td><td class="n">621</td><td class="n">647</td><td class="n">659</td><td class="n">672</td><td class="n">686</td><td class="n">699</td></tr><tr><td class="">Mailchimp</td><td class="n">1,287</td><td class="n">1,272</td><td class="n">1,258</td><td class="n">1,233</td><td class="n">1,209</td><td class="n">1,184</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>官方營運分部自 2026-08 起為企業（GBS）、消費者、Mailchimp 三個；TurboTax、Credit Karma、ProTax 是消費者分部的營收線。Mailchimp 已簽約出售（未交割），基準不建模。</p><p class="src">來源：PL!D24:I34（情境 B）。</p></details>
+</section><h2 class="sec" id="s7">7　專屬模組：AI 的增量與侵蝕</h2><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>AI 對 Intuit 是加分還是減分？（基準情境）</h2>
+<p class="take"><b>基準情境是小幅減分，而且越來越大：2027 年 80 → 2033 年 -816 百萬美元</b>（占當年營收 2.5%）。樂觀情境 2033 年 2,295、保守 -4,420 百萬美元。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-2,000</text>
+<line x1="62" x2="710" y1="285.7" y2="285.7" class="grid"/>
+<text x="54" y="289.7" class="tick" text-anchor="end">-1,500</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">-1,000</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">-500</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid zero"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="84.3" y2="84.3" class="grid"/>
+<text x="54" y="88.3" class="tick" text-anchor="end">500</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">1,000</text>
+<text x="12" y="18" class="unit">百萬美元</text>
+<text x="108.3" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="200.9" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="293.4" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="478.6" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="571.1" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="663.7" y="354" class="tick" text-anchor="middle">FY2033</text>
+<rect x="77.7" y="125.6" width="61.1" height="8.1" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2027｜100 百萬美元"/>
+<rect x="77.7" y="135.7" width="61.1" height="1.0" rx="2" fill="#00b894" data-tip="推論成本｜FY2027｜-19.8 百萬美元"/>
+<text x="108.3" y="118.6" class="val" text-anchor="middle">80.2</text>
+<rect x="170.3" y="117.1" width="61.1" height="16.5" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2028｜184 百萬美元"/>
+<rect x="170.3" y="135.7" width="61.1" height="17.8" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2028｜-197 百萬美元"/>
+<rect x="170.3" y="155.5" width="61.1" height="2.0" rx="2" fill="#00b894" data-tip="推論成本｜FY2028｜-39.7 百萬美元"/>
+<text x="200.9" y="110.1" class="val" text-anchor="middle">-52.4</text>
+<rect x="262.9" y="105.8" width="61.1" height="27.8" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2029｜296 百萬美元"/>
+<rect x="262.9" y="135.7" width="61.1" height="38.6" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2029｜-403 百萬美元"/>
+<rect x="262.9" y="176.2" width="61.1" height="5.0" rx="2" fill="#00b894" data-tip="推論成本｜FY2029｜-69.4 百萬美元"/>
+<text x="293.4" y="98.8" class="val" text-anchor="middle">-176</text>
+<rect x="355.5" y="92.8" width="61.1" height="40.9" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2030｜426 百萬美元"/>
+<rect x="355.5" y="135.7" width="61.1" height="60.3" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2030｜-619 百萬美元"/>
+<rect x="355.5" y="198.0" width="61.1" height="8.9" rx="2" fill="#00b894" data-tip="推論成本｜FY2030｜-108 百萬美元"/>
+<text x="386.0" y="85.8" class="val" text-anchor="middle">-302</text>
+<rect x="448.0" y="79.6" width="61.1" height="54.1" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2031｜557 百萬美元"/>
+<rect x="448.0" y="135.7" width="61.1" height="83.1" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2031｜-846 百萬美元"/>
+<rect x="448.0" y="220.8" width="61.1" height="13.5" rx="2" fill="#00b894" data-tip="推論成本｜FY2031｜-154 百萬美元"/>
+<text x="478.6" y="72.6" class="val" text-anchor="middle">-443</text>
+<rect x="540.6" y="67.8" width="61.1" height="65.9" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2032｜675 百萬美元"/>
+<rect x="540.6" y="135.7" width="61.1" height="107.1" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2032｜-1,083 百萬美元"/>
+<rect x="540.6" y="244.7" width="61.1" height="18.4" rx="2" fill="#00b894" data-tip="推論成本｜FY2032｜-203 百萬美元"/>
+<text x="571.1" y="60.8" class="val" text-anchor="middle">-612</text>
+<rect x="633.2" y="58.4" width="61.1" height="75.3" rx="2" fill="#257de0" data-tip="代理取用費（增量）｜FY2033｜768 百萬美元"/>
+<rect x="633.2" y="135.7" width="61.1" height="132.2" rx="2" fill="#f47230" data-tip="被侵蝕的營收（TurboTax、Credit Karma 等）｜FY2033｜-1,333 百萬美元"/>
+<rect x="633.2" y="269.8" width="61.1" height="23.3" rx="2" fill="#00b894" data-tip="推論成本｜FY2033｜-251 百萬美元"/>
+<text x="663.7" y="51.4" class="val" text-anchor="middle">-816</text>
+<path d="M108.3,126.6 L200.9,139.9 L293.4,152.4 L386.0,165.0 L478.6,179.2 L571.1,196.2 L663.7,216.8" fill="none" stroke="#191919" stroke-width="2.2"/>
+<circle cx="108.3" cy="126.6" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2027｜80.2 百萬美元"/>
+<circle cx="200.9" cy="139.9" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2028｜-52.4 百萬美元"/>
+<circle cx="293.4" cy="152.4" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2029｜-176 百萬美元"/>
+<circle cx="386.0" cy="165.0" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2030｜-302 百萬美元"/>
+<circle cx="478.6" cy="179.2" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2031｜-443 百萬美元"/>
+<circle cx="571.1" cy="196.2" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2032｜-612 百萬美元"/>
+<circle cx="663.7" cy="216.8" r="4" fill="#191919" stroke="#fff" stroke-width="1.5" data-tip="淨效果｜FY2033｜-816 百萬美元"/>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">代理取用費（增量）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">被侵蝕的營收（TurboTax、Credit Karma 等）</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">推論成本</text>
+<rect x="718" y="99" width="10" height="10" rx="2" fill="#191919"/><text x="733" y="108" class="lab">淨效果（線）</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>淨效果＝代理取用費 − 被侵蝕的營收 − 推論成本（被侵蝕的營收＝沒有 AI 替代的對照路徑減實際）。這是模型自己的拆分，公司沒有揭露 AI 營收、代理任務數與 token 用量；推論成本用 Tokenomics 市場價。</p><p class="src">來源：Seg 第 66–69 列（情境 B）；Seg!L38、L100。</p></details>
+</section><section class="card" id="c8">
+<div class="kind">圖 8</div><h2>被侵蝕的兩條線：TurboTax 與 Credit Karma 三個情境怎麼走？</h2>
+<p class="take">2033 年 TurboTax：樂觀 6,102、<b>基準 5,458</b>、保守 4,213；Credit Karma：3,852／<b>3,596</b>／3,128 百萬美元。保守情境 TurboTax 會萎縮。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">2,000</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">4,000</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">6,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">8,000</text>
+<text x="12" y="18" class="unit">百萬美元</text>
+<text x="108.3" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="200.9" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="293.4" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="478.6" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="571.1" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="663.7" y="354" class="tick" text-anchor="middle">FY2033</text>
+<path d="M108.3,132.2 L200.9,128.0 L293.4,123.7 L386.0,119.3 L478.6,114.9 L571.1,110.3 L663.7,105.7" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="132.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2027｜5,399 百萬美元"/>
+<circle cx="200.9" cy="128.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2028｜5,510 百萬美元"/>
+<circle cx="293.4" cy="123.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2029｜5,624 百萬美元"/>
+<circle cx="386.0" cy="119.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2030｜5,740 百萬美元"/>
+<circle cx="478.6" cy="114.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2031｜5,858 百萬美元"/>
+<circle cx="571.1" cy="110.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2032｜5,978 百萬美元"/>
+<circle cx="663.7" cy="105.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 樂觀｜FY2033｜6,102 百萬美元"/>
+<text x="663.7" y="96.7" class="val" text-anchor="middle">6,102</text>
+<path d="M108.3,132.2 L200.9,131.8 L293.4,131.5 L386.0,131.1 L478.6,130.7 L571.1,130.3 L663.7,130.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="108.3" cy="132.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2027｜5,399 百萬美元"/>
+<circle cx="200.9" cy="131.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2028｜5,409 百萬美元"/>
+<circle cx="293.4" cy="131.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2029｜5,418 百萬美元"/>
+<circle cx="386.0" cy="131.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2030｜5,428 百萬美元"/>
+<circle cx="478.6" cy="130.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2031｜5,438 百萬美元"/>
+<circle cx="571.1" cy="130.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2032｜5,448 百萬美元"/>
+<circle cx="663.7" cy="130.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 基準｜FY2033｜5,458 百萬美元"/>
+<text x="108.3" y="123.2" class="val" text-anchor="middle">5,399</text>
+<text x="663.7" y="121.0" class="val" text-anchor="middle">5,458</text>
+<path d="M108.3,132.2 L200.9,140.4 L293.4,148.4 L386.0,156.0 L478.6,163.3 L571.1,170.3 L663.7,177.0" fill="none" stroke="#ec4647" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="108.3" cy="132.2" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2027｜5,399 百萬美元"/>
+<circle cx="200.9" cy="140.4" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2028｜5,180 百萬美元"/>
+<circle cx="293.4" cy="148.4" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2029｜4,970 百萬美元"/>
+<circle cx="386.0" cy="156.0" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2030｜4,769 百萬美元"/>
+<circle cx="478.6" cy="163.3" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2031｜4,576 百萬美元"/>
+<circle cx="571.1" cy="170.3" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2032｜4,391 百萬美元"/>
+<circle cx="663.7" cy="177.0" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="TurboTax 保守｜FY2033｜4,213 百萬美元"/>
+<text x="663.7" y="168.0" class="val" text-anchor="middle">4,213</text>
+<path d="M108.3,231.1 L200.9,226.5 L293.4,221.7 L386.0,216.7 L478.6,211.4 L571.1,206.0 L663.7,200.2" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="108.3" cy="231.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2027｜2,778 百萬美元"/>
+<circle cx="200.9" cy="226.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2028｜2,900 百萬美元"/>
+<circle cx="293.4" cy="221.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2029｜3,027 百萬美元"/>
+<circle cx="386.0" cy="216.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2030｜3,161 百萬美元"/>
+<circle cx="478.6" cy="211.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2031｜3,300 百萬美元"/>
+<circle cx="571.1" cy="206.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2032｜3,445 百萬美元"/>
+<circle cx="663.7" cy="200.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="Credit Karma 基準｜FY2033｜3,596 百萬美元"/>
+<text x="108.3" y="222.1" class="val" text-anchor="middle">2,778</text>
+<text x="663.7" y="191.2" class="val" text-anchor="middle">3,596</text>
+<circle cx="720" cy="105.7" r="4" fill="#f47230"/><text x="728" y="109.7" class="lab">TurboTax 樂觀 6,102</text>
+<circle cx="720" cy="130.0" r="4" fill="#257de0"/><text x="728" y="134.0" class="lab">TurboTax 基準 5,458</text>
+<circle cx="720" cy="177.0" r="4" fill="#ec4647"/><text x="728" y="181.0" class="lab">TurboTax 保守 4,213</text>
+<circle cx="720" cy="200.2" r="4" fill="#00b894"/><text x="728" y="204.2" class="lab">Credit Karma 基準 3,596</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>侵蝕從 FY2028 起算：TurboTax 自助型（約占 47%）與 Credit Karma 風險部分（40%）每年縮減一個比例，三個情境的縮減率都是假設。</p><p class="src">來源：Seg 三情境 TurboTax、Credit Karma 列。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
+<div class="kind">表 8</div><h2>模型和公司 FY2027 指引對得上嗎？</h2>
+<p class="take">合併營收在公司指引區間內；各營收線與營業利益的位置見表（3 項在區間外）。每股盈餘高於區間（模型說明：業外與稅率差異未拆清）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">FY2027</th><th class="n">模型（基準）</th><th class="n">公司指引</th><th class="n">位置</th></tr></thead><tbody><tr><td class="">合併營收</td><td class="n">23,327</td><td class="n">23,081–23,365</td><td class="n">區間內</td></tr><tr><td class="">企業分部（GBS）</td><td class="n">13,233</td><td class="n">13,068–13,158</td><td class="n">高於區間</td></tr><tr><td class="">TurboTax</td><td class="n">5,399</td><td class="n">5,377–5,453</td><td class="n">區間內</td></tr><tr><td class="">Credit Karma</td><td class="n">2,778</td><td class="n">2,721–2,826</td><td class="n">區間內</td></tr><tr><td class="">GAAP 營業利益</td><td class="n">7,394</td><td class="n">7,408–7,490</td><td class="n">低於區間</td></tr><tr><td class="">GAAP 稀釋每股盈餘</td><td class="n">21.15</td><td class="n">20.12–20.36</td><td class="n">高於區間</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>指引為公司 2026-11-19 更新（Credit Karma 下修），不含 Mailchimp 出售。公司指引是利害關係人的說法，只作對照。</p><p class="src">來源：Recon!B4:D12。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 9</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.1；171 格核對值全部為 0。本頁的上檔與評等用最新收盤 269.89 美元；目標價是模型用 12-11 資料算的。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.1</td></tr><tr><td class="">核對格</td><td class="n">171 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-11 收盤 277.49 美元（模型評等 買進）</td></tr><tr><td class="">本頁用的現價</td><td class="n">2026-12-16 收盤 269.89 美元（上檔 +45.2%，買進）</td></tr><tr><td class="">無風險利率</td><td class="n">2026-12-02（模型標逾期）</td></tr><tr><td class="">賣方目標價</td><td class="n">2026-11-11 更新，財報前</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。目標價裡的折現率權重用模型現價的市值，最新收盤低 3%，影響很小，本頁沒有重算。</p><p class="src">來源：各頁核對列；Val；Recon；最新收盤檔。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「買進」（可觀察）</h3><ul><li><b>往下</b>：Intuit 的股價營收比相對同業長期停在現況（0.74 倍左右）而不回升；模型的讀法是同業倍數停在現況時只有中立。</li><li><b>營運面（模型說明的失效條件）</b>：TurboTax 美國聯邦申報件數連兩個稅季年減超過 4%；Credit Karma 營收年增轉負；QuickBooks Online 單季年增低於 12%；每任務推論成本占單價超過基準的兩倍。</li><li><b>每季可觀察</b>：QuickBooks Online 年增、營業費用年增對營收年增、TurboTax 稅季件數（2027 年 4 月）、Credit Karma 各垂直營收。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>Mailchimp 出售</b>（2026-11-19 簽約、約 36.8 億美元，未交割）：基準不建模；敏感度表的量化案目標價約低 1.8%，不改評等。預設：交割後再滾入。</li><li><b>現價</b>：模型用 12-11 收盤，本頁用 12-16；下次每週換價後模型會更新。</li><li><b>模型未做事前驗證</b>（v0.1）。</li></ul></div>
+<footer>資料：software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx（個股模型計算程式的輸出）；最新收盤取自專案的收盤檔（stockanalysis.com）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>
