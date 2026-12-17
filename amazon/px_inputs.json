@@ -1,0 +1,181 @@
+{
+ "folder": "amazon",
+ "own_symbol": "AMZN",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 amazon_pre.xlsx → amazon_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMZN"
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "AMZN",
+   "anchor": 246.82,
+   "anchor_close": 246.820007
+  },
+  {
+   "sheet": "README",
+   "cell": "A38",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMZN",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "README",
+   "cell": "A45",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMZN",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C42",
+   "kind": "scale",
+   "symbol": "WMT",
+   "anchor": 20.97,
+   "anchor_close": 127.949997
+  },
+  {
+   "sheet": "Val",
+   "cell": "C43",
+   "kind": "scale",
+   "symbol": "COST",
+   "anchor": 29.63,
+   "anchor_close": 1102.150024
+  },
+  {
+   "sheet": "Val",
+   "cell": "C44",
+   "kind": "scale",
+   "symbol": "TGT",
+   "anchor": 9.63,
+   "anchor_close": 165.830002
+  },
+  {
+   "sheet": "Val",
+   "cell": "C45",
+   "kind": "scale",
+   "symbol": "META",
+   "anchor": 8.39,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "Val",
+   "cell": "C46",
+   "kind": "scale",
+   "symbol": "PINS",
+   "anchor": 5.5,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "Val",
+   "cell": "C47",
+   "kind": "scale",
+   "symbol": "TTD",
+   "anchor": 7.08,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "Val",
+   "cell": "C48",
+   "kind": "scale",
+   "symbol": "APP",
+   "anchor": 14.15,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "Val",
+   "cell": "C49",
+   "kind": "scale",
+   "symbol": "RDDT",
+   "anchor": 7.62,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "Val",
+   "cell": "C50",
+   "kind": "scale",
+   "symbol": "SNAP",
+   "anchor": 5.82,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "Val",
+   "cell": "C51",
+   "kind": "scale",
+   "symbol": "ORCL",
+   "anchor": 6.69,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "Val",
+   "cell": "C52",
+   "kind": "scale",
+   "symbol": "IBM",
+   "anchor": 12.73,
+   "anchor_close": 224.440002
+  },
+  {
+   "sheet": "Val",
+   "cell": "C53",
+   "kind": "scale",
+   "symbol": "SAP",
+   "anchor": 14.32,
+   "anchor_close": 198.929993
+  },
+  {
+   "sheet": "Val",
+   "cell": "C54",
+   "kind": "scale",
+   "symbol": "CRM",
+   "anchor": 8.7,
+   "anchor_close": 180.619995
+  },
+  {
+   "sheet": "Val",
+   "cell": "C55",
+   "kind": "scale",
+   "symbol": "NOW",
+   "anchor": 13.11,
+   "anchor_close": 87.610001
+  },
+  {
+   "sheet": "Val",
+   "cell": "C56",
+   "kind": "scale",
+   "symbol": "AKAM",
+   "anchor": 7.89,
+   "anchor_close": 85.110001
+  },
+  {
+   "sheet": "Val",
+   "cell": "C57",
+   "kind": "scale",
+   "symbol": "EQIX",
+   "anchor": 19.89,
+   "anchor_close": 968.219971
+  },
+  {
+   "sheet": "Val",
+   "cell": "C58",
+   "kind": "scale",
+   "symbol": "DOCN",
+   "anchor": 12.85,
+   "anchor_close": 66.760002
+  }
+ ]
+}

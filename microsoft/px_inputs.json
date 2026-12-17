@@ -1,0 +1,83 @@
+{
+ "folder": "microsoft",
+ "own_symbol": "MSFT",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 microsoft_pre.xlsx → microsoft_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MSFT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "MSFT",
+   "anchor": 484.519989,
+   "anchor_close": 484.519989
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "CRM",
+   "anchor": 180.619995,
+   "anchor_close": 180.619995
+  },
+  {
+   "sheet": "In",
+   "cell": "H87",
+   "kind": "note",
+   "symbol": "NTDOY",
+   "anchor": 13.57,
+   "anchor_close": 13.57
+  },
+  {
+   "sheet": "In",
+   "cell": "I87",
+   "kind": "note",
+   "symbol": "CRM",
+   "anchor": 180.619995,
+   "anchor_close": 180.619995
+  },
+  {
+   "sheet": "In",
+   "cell": "I87",
+   "kind": "note",
+   "symbol": "NTDOY",
+   "anchor": 13.57,
+   "anchor_close": 13.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "MSFT",
+   "anchor": 484.52,
+   "anchor_close": 484.519989
+  },
+  {
+   "sheet": "README",
+   "cell": "A72",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MSFT",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Sources",
+   "cell": "B23",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A40",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  }
+ ]
+}

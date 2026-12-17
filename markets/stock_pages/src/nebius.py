@@ -15,6 +15,7 @@ V = lambda lab, **kw: r("Val", lab, **kw)
 px = N("橫幅", "現價（模型用）", "Val", "C4")
 px_date = re.search(r"(\d{4}-\d\d-\d\d) 收盤", S("橫幅", "現價說明", "Val", "F4")).group(1)
 px2, px2_date = latest_px(P, "NBIS")
+SAMEPX = px2_date == px_date   # 模型已接每週換價：現價就是最新收盤
 tp = N("橫幅", "加權目標價", "Val", f"C{V('目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("橫幅", "現金流折現目標價", "Val", f"C{V('DCF 目標價（情境加權）')}")
 tp_cmp = N("橫幅", "同業比較目標價", "Val", f"C{V('Comparable 目標價（情境加權）')}")
@@ -215,8 +216,8 @@ nchk, bad = k.checks()
 state = S("表7", "模型狀態", "Sens", f"D{r('Sens', '模型狀態')}")
 bad_txt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}＝{fmt(v, 2)}" for sh, c, a, v in bad[:3])
 t7 = tcard("t9", "表 7", "模型自己的核對列都通過嗎？這份資料多新？",
-           f"模型版本 {ver}，狀態 {state}；{fmt(nchk, 0)} 格核對值{bad_txt}。<b>股價是舊的：</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，{px2_date} 收盤是 {fmt(px2, 2)} {UN}；用新股價算上檔 {spct(up2)}，仍是{rate2}。",
-           table(["項目", "狀態"], [["模型版本與狀態", f"{ver}｜{state}"], ["核對格", f"{fmt(nchk, 0)} 格；{bad_txt}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["最新收盤", f"{px2_date} {fmt(px2, 2)} {UN}（上檔 {spct(up2)}，{rate2}）"], ["市場共識目標價", f"{cons_date}，財報前的舊資料"]]),
+           f"模型版本 {ver}，狀態 {state}；{fmt(nchk, 0)} 格核對值{bad_txt}。" + (f"股價是 {px_date} 收盤，模型已接上每週換價（2026-12-17 起）。" if SAMEPX else f"<b>股價是舊的：</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，{px2_date} 收盤是 {fmt(px2, 2)} {UN}；用新股價算上檔 {spct(up2)}，仍是{rate2}。"),
+           table(["項目", "狀態"], [["模型版本與狀態", f"{ver}｜{state}"], ["核對格", f"{fmt(nchk, 0)} 格；{bad_txt}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ] + ([] if SAMEPX else [["最新收盤", f"{px2_date} {fmt(px2, 2)} {UN}（上檔 {spct(up2)}，{rate2}）"]]) + [["市場共識目標價", f"{cons_date}，財報前的舊資料"]]),
            "核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。", "各頁核對列；Sens 模型狀態；Val；markets/prices/closes_latest.csv。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>往上（放空）</b>：加權目標價要到 {fmt(px * 0.5, 1)} {UN}，比現在多 {pct(need, 0)}；每 MW 年收入要到模型的 {fmt(N('表4', '升一級所需價格倍數（重列）', 'RevDCF', f'D{jr2}'), 2)} 倍，或同業倍數到 {fmt(mult_up, 2)} 倍。",
@@ -226,8 +227,7 @@ inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     "<b>每季可觀察</b>：季報的 AI 雲端營收、在役與已簽約電力、資本支出、遞延收入（客戶預付）、股數。"])
 pend = box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", [
     f"<b>每 MW 年收入要不要採用公司宣稱的新約價。</b>模型 2027 年 {fmt(pmw[1], 1)}、公司宣稱超過 {fmt(p_claim, 0)}；新增產能改用宣稱值，目標價 {fmt(c_new, 0)} {UN}。模型說明頁記載 Andy 已決定比照 CoreWeave、不改基準。預設：維持，等公司揭露在役 MW 後檢驗。",
-    f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)}，最新（{px2_date}）{fmt(px2, 2)} {UN}；評等不變。預設：下次換價時更新。",
-    f"<b>量的對照。</b>模型基準 2030 年底 {fmt(mw['基準'][4], 0)} MW，資料中心層 {fmt(w30, 0)} MW。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。",
+        f"<b>量的對照。</b>模型基準 2030 年底 {fmt(mw['基準'][4], 0)} MW，資料中心層 {fmt(w30, 0)} MW。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。",
     f"<b>現金流折現是 0 時，權重各半還合不合理。</b>現在的目標價等於同業比較打對折；同業只有三家。這是估值方法的判斷，屬 Andy 的決定。預設：維持。"], cls="pend")
 limits = box("模型的已知限制", [
     "公司未揭露 2026 年各季在役 MW；2026 年的在役量是假設，「每 MW 年收入」的實績回算因此也含假設。",
@@ -238,16 +238,16 @@ limits = box("模型的已知限制", [
 sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 
 # ───────── 橫幅、重點觀察 ─────────
-banner = (f"<p>Nebius 現價 {fmt(px, 2)} {UN}（{px_date}；最新 {fmt(px2, 2)}），模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。現金流折現三個情境都是 0，目標價全來自同業倍數。"
+banner = (f"<p>Nebius 現價 {fmt(px, 2)} {UN}（{px_date}" + ("" if SAMEPX else f"；最新 {fmt(px2, 2)}") + f"），模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。現金流折現三個情境都是 0，目標價全來自同業倍數。"
           f"五年自由現金流 {fmt(gate[1], 0)} {MU}。量換了評等不變；會翻盤的是每 MW 收多少錢。</p>")
 assert textlen(banner) <= 200, textlen(banner)
-obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 1)} {UN}，比現價低 {pct(-up, 1)}；用最新股價 {fmt(px2, 2)} {UN}算是 {spct(up2)}，也是{rate2}。",
+obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 1)} {UN}，比現價低 {pct(-up, 1)}" + ("" if SAMEPX else f"；用最新股價 {fmt(px2, 2)} {UN}算是 {spct(up2)}，也是{rate2}") + "。",
        f"<b>量換了，評等不變。</b>建得少 {fmt(tpS[2], 1)}、延後一年 {fmt(c_delay, 1)}、建得多 {fmt(tpS[0], 1)} {UN}，都是{rate}。照現金流折現，由基準到樂觀每多建 1 GW 企業價值少 {fmt(-dgw, 0)} {MU}。",
        f"<b>承重的是價格。</b>每 MW 年收入：2030 年模型 {fmt(p_base30, 1)}、現價成立要 {fmt(p_need, 1)}，公司宣稱新約超過 {fmt(p_claim, 0)} 百萬美元。新增產能用宣稱值，目標價 {fmt(c_new, 0)} {UN}，但收支仍為負。",
        f"<b>越做越虧、越做越缺錢。</b>基準情境 2028 年每股盈餘 {fmt(eps[3], 1)} {UN}；五年要對外籌 {fmt(extf[1], 0)} {MU}，股數增加 {pct(dil[1], 0)}。",
        f"<b>和公司指引差很多。</b>2027 年營收模型 {fmt(g27[1], 1)} 對指引 {fmt(g27[0], 1)} {MU}。"]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
-tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤；最新 {fmt(px2, 2)}"), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, "三情境企業價值皆為負"),
+tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤" + ("" if SAMEPX else f"；最新 {fmt(px2, 2)}")), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, "三情境企業價值皆為負"),
          ("同業比較", fmt(tp_cmp, 1), UN, f"中位數 {fmt(mult, 2)} 倍"), ("五年自由現金流", fmt(gate[1], 0), MU, "基準情境 2026–2030 年"), ("變成放空的目標價", fmt(px * 0.5, 1), UN, f"還差 {pct(need, 0)}")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
 sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元"

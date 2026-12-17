@@ -46,6 +46,51 @@ F.update({i["id"]: i for g in FQ1["groups"].values() for i in g})
 PXP = json.load(open(os.path.join(ROOT, "microsoft/data/peers_px1120_20261120.json"), encoding="utf-8"))
 PXC = json.load(open(os.path.join(ROOT, "microsoft/data/peers_cloud_20261120.json"), encoding="utf-8"))
 PXA = json.load(open(os.path.join(ROOT, "microsoft/data/peers_ads_20261120.json"), encoding="utf-8"))
+# 每週換價（tools/weekly_px/README.md；2026-12-17 接入）：上面三個 JSON 是 2026-11-20 錨點值。同業倍數與中位數在這裡以最新收盤重算
+# （markets/prices/closes_latest.csv；方法與 px1120_peers.py 相同：一般同業＝倍數 × 收盤比；ORCL、CRM 分離淨負債；Microsoft 自身市值法）。
+# 最新收盤與錨點相同時 ratio＝1，下列計算結果與錨點值逐位相同。
+sys.path.insert(0, os.path.join(ROOT, "tools", "weekly_px"))
+import hook as _wpx  # noqa: E402
+import statistics as _st  # noqa: E402
+_PX13 = json.load(open(os.path.join(ROOT, "microsoft/data/peers_px1113_20261113.json"), encoding="utf-8"))["items"]
+_EVSEP = {"val.peer.sw.orcl": (566120.0, 434050.0, _PX13["val.peer.sw.orcl"]["closeOld"]),          # px1120_peers.py SEP（10-07 EV、市值、收盤）
+          "val.peer.sw.crm": (214520.0, 823.0 * _PX13["val.peer.sw.crm"]["closeOld"], _PX13["val.peer.sw.crm"]["closeOld"])}
+_m13 = 3930000.0 * _PX13["val.msft.ownNtm"]["priceRatio"]
+_EVSEP["val.msft.ownNtm"] = (3990000.0 + (_m13 - 3930000.0), _m13, _PX13["val.msft.ownNtm"]["closeNew"])   # 11-13 EV、市值、收盤
+WPX_DATE = "2026-11-20"
+
+
+def _wfac(id_, t):
+    r = _wpx.ratio(t)
+    if r == 1.0:
+        return 1.0
+    if id_ in _EVSEP:
+        ev0, mc0, c0 = _EVSEP[id_]; c20 = _wpx._anchor()[t]; cn = c20 * r
+        return (ev0 + mc0 * (cn / c0 - 1)) / (ev0 + mc0 * (c20 / c0 - 1))
+    return r
+
+
+def _wmed(v): return round(_st.median(v), 2)
+
+
+for _j in (PXC, PXA):
+    if any(_wpx.ratio(p["ticker"]) != 1.0 for p in _j["peers"]):
+        for p in _j["peers"]:
+            p["ntmEvEbitda"] = round(p["ntmEvEbitda"] * _wpx.ratio(p["ticker"]), 2)
+        _j["median"]["value"] = _wmed(p["ntmEvEbitda"] for p in _j["peers"])
+for _id, _v in PXP["items"].items():
+    _f = _wfac(_id, _v["ticker"])
+    if _f != 1.0:
+        _v["new"] = round(_v["new"] * _f, 2)
+_GRP = {"sw": ("orcl", "sap", "crm", "adbe", "now"), "game": ("ttwo", "ntdoy", "ntes"), "pc": ("hpq", "dell", "0992.hk")}
+for _g, _ts in _GRP.items():
+    if any(_wfac(f"val.peer.{_g}.{t}", PXP["items"][f"val.peer.{_g}.{t}"]["ticker"]) != 1.0 for t in _ts):
+        PXP["medians"][_g] = _wmed(PXP["items"][f"val.peer.{_g}.{t}"]["new"] for t in _ts)
+_ds = sorted({_wpx.latest(t)[1] for t in {p["ticker"] for j in (PXC, PXA) for p in j["peers"]} | {v["ticker"] for v in PXP["items"].values()}})
+if _ds != ["2026-11-20"]:
+    WPX_DATE = _ds[-1]
+
+
 def PXN(i): return PXP["items"][i]["new"]
 def PXO(i): return PXP["items"][i]["old"]
 SNAP = json.load(open(os.path.join(ROOT, SNAP_F), encoding="utf-8"))
@@ -1590,6 +1635,7 @@ if not SETS and Q1ON and ARGS.snap == "v22.0":   # 外部稽核優化 W3-5（202
 
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "build", "raw", "microsoft.xlsx")
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "microsoft")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 
 # =====================================================================================

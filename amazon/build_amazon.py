@@ -1428,6 +1428,7 @@ if not ARGS.set and not ARGS.q3v03:
                                    BV={k: REG[(E_["B"]["V"], k)][1] for k in ("ev", "nd26", "hold", "ps", "dcf12", "df", "ufcf", "nopat", "sotp", "sev", "nd27", "e_ads", "e_rt", "e_awso", "e_ai")},
                                    CB=None, QR=QR, VR=VR, R1=_r1, SENS_LAST=SENS_LAST, HERE=HERE, tk=tk, SNAP=SNAP, FACTS=FACTS, TKV=TKV))
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amazon")  # 每週換價（tools/weekly_px/README.md）
 wb.save(OUT)
 ROWMAP = {"REG": {f"{a}|{b}": v for (a, b), v in REG.items()}, "INROW": INROW, "QR": QR, "VR": VR, "SENS_LAST": SENS_LAST, "SE_STALE": SE_STALE, "SE_BASE": SE_BASE,
           "SE_JOBS": SE_JOBS, "SE_ROWS": SE_ROWS, "V37": V37, "RECON_LAST": RECON_LAST, "JROWS": JROWS,
