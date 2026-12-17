@@ -316,6 +316,34 @@
  },
  {
   "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_h_2029",
+  "value": -0.05,
+  "source": "In 列 pol_h_2029（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_h_2030",
+  "value": -0.1,
+  "source": "In 列 pol_h_2030（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_c_2029",
+  "value": 0,
+  "source": "In 列 pol_c_2029（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_c_2030",
+  "value": 0,
+  "source": "In 列 pol_c_2030（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
   "fig": "圖3",
   "label": "11家AI資料中心資本支出 2024",
   "value": 197.594207023542,
