@@ -415,7 +415,7 @@ def build(out, ov=None, sens=None, kreq=None):
                      "ebitm": "營業利益率（GAAP）", "oth": "其他收入（淨利息與其他）", "pt": "稅前利益", "tax": "所得稅", "ni": "稅後淨利（GAAP）", "nim": "淨利率（GAAP）",
                      "eps": "EPS（GAAP 稀釋，US$）", "nig": "淨利年增率", "sh": "稀釋股數（百萬股；年平均）", "she": "期末稀釋股數（百萬股；EPS 口徑）",
                      "ngcogs": "非 GAAP 營業成本（含增量 AI 推論）", "ngopx": "非 GAAP 營業費用", "ngop": "非 GAAP 營業利益（公司口徑）", "ngopm": "非 GAAP 營業利益率",
-                     "sbc": "股票薪酬", "adj": "非 GAAP 調節其他項（收購攤銷、收購費用、SBC 雇主稅等）", "restr": "重組費用", "ngeps": "非 GAAP 稀釋 EPS（US$）",
+                     "sbc": "股票薪酬", "adj": "非 GAAP 調節其他項（收購攤銷、收購費用、SBC 雇主稅等）", "restr": "一次性項目（重組、商譽減損、或有損失、併購費）", "ngeps": "非 GAAP 稀釋 EPS（US$）",
                      "inf": "增量 AI 推論成本（已含於非 GAAP 營業成本）"}
         for k, lab in pl_labels.items():
             f_(P, f"A{R[k]}", lab)
@@ -461,14 +461,14 @@ def build(out, ov=None, sens=None, kreq=None):
                 f_(P, f"{c}{R['ni']}", f"={c}{R['pt']}-{c}{R['tax']}", "#,##0.0")
                 f_(P, f"{c}{R['she']}", "=sh_eps0", "#,##0.0")
                 f_(P, f"{c}{R['sh']}", "=AVERAGE(h_dsh_q126,h_dsh_q226,h_dsh_q326,sh_eps0)", "#,##0.0")
-                f_(P, f"{c}{R['eps']}", f"=h_eps_9m26+Q4E!B{Q4['eps']}", "0.00")
+                f_(P, f"{c}{R['eps']}", "=h_eps_ltm", "0.00")
                 f_(P, f"{c}{R['ngop']}", f"=h_ngoi_9m26+Q4E!B{Q4['ngop']}", "#,##0.0")
                 f_(P, f"{c}{R['ngcogs']}", f"=h_ngcogs_9m26+Q4E!B{Q4['ngcogs']}", "#,##0.0")
                 f_(P, f"{c}{R['ngopx']}", f"=h_ngopx_9m26+Q4E!B{Q4['ngopx']}", "#,##0.0")
                 f_(P, f"{c}{R['sbc']}", f"=h_sbc_9m26+Q4E!B{Q4['sbc']}", "#,##0.0")
                 f_(P, f"{c}{R['restr']}", f"=h_oneoff_9m26+Q4E!B{Q4['restr']}", "#,##0.0")
                 f_(P, f"{c}{R['adj']}", f"={c}{R['ngop']}-{c}{R['ebit']}-{c}{R['sbc']}-{c}{R['restr']}", "#,##0.0")
-                f_(P, f"{c}{R['ngeps']}", f"=h_ngeps_9m26+Q4E!B{Q4['ngeps']}", "0.00")
+                f_(P, f"{c}{R['ngeps']}", "=h_ngeps_ltm", "0.00")
                 f_(P, f"{c}{R['inf']}", 0, "#,##0.0")
             else:
                 n_ = f"Thesis!{c}{B_['n']}"
@@ -721,7 +721,7 @@ def build(out, ov=None, sens=None, kreq=None):
     for j, h in enumerate(["項目", "情境 A", "情境 B", "情境 C"], 1):
         f_(V, f"{L_(j)}{c0 + 1}", h, bold=True, fill=HDR)
     clab0 = {"rev26": ("FY2026A 營收（US$M）", "#,##0.0"), "rev27": ("FY2027E 營收（US$M）", "#,##0.0"), "wt": ("FY2026 權重＝(FY2026 結束日 − (目標時點 − 365 天)) ÷ 365", "0.000"),
-             "ttm": ("目標時點 TTM 營收（US$M；日期加權）", "#,##0.0"), "ps": ("採用 P/S（同業中位 P/S × 相對倍數係數）", "0.00"), "shs": ("稀釋股數（百萬股；評價股數）", "0.000"),
+             "ttm": ("目標時點 TTM 營收（US$M；日期加權；FY2027 扣第 53 週，因任何 365 天窗口只含約 52 週）", "#,##0.0"), "ps": ("採用 P/S（同業中位 P/S × 相對倍數係數）", "0.00"), "shs": ("稀釋股數（百萬股；評價股數）", "0.000"),
              "cmpps": ("主腿每股價值（目標時點，US$）", "0.00")}
     clab = {"eps27": ("FY2027E 非 GAAP EPS（US$）", "0.00"), "eps28": ("FY2028E 非 GAAP EPS（US$）", "0.00"),
             "w27": ("FY2027 權重＝(FY2027 結束日 − 目標時點) ÷ 365；FY2027 結束日＝FY2026 結束日 ＋ 371 天（2027-12-03，52／53 週年）", "0.000"), "ntm": ("目標時點 NTM 非 GAAP EPS（US$）", "0.00"),
@@ -739,7 +739,7 @@ def build(out, ov=None, sens=None, kreq=None):
         f_(V, f"{c}{cmpr['rev26']}", f"=PL!F{PB[s]['rev']}", "#,##0.0")
         f_(V, f"{c}{cmpr['rev27']}", f"=PL!G{PB[s]['rev']}", "#,##0.0")
         f_(V, f"{c}{cmpr['wt']}", "=MAX(0,fy_end-(tp_date-365))/365", "0.000")
-        f_(V, f"{c}{cmpr['ttm']}", f"={c}{cmpr['wt']}*{c}{cmpr['rev26']}+(1-{c}{cmpr['wt']})*{c}{cmpr['rev27']}", "#,##0.0")
+        f_(V, f"{c}{cmpr['ttm']}", f"={c}{cmpr['wt']}*{c}{cmpr['rev26']}+(1-{c}{cmpr['wt']})*({c}{cmpr['rev27']}-wk_extra)", "#,##0.0")
         f_(V, f"{c}{cmpr['ps']}", "=ps_peer*rel_mult", "0.00")
         f_(V, f"{c}{cmpr['shs']}", "=sh_val", "0.000")
         f_(V, f"{c}{cmpr['cmpps']}", f"={c}{cmpr['ps']}*{c}{cmpr['ttm']}/{c}{cmpr['shs']}", "0.00")
@@ -954,11 +954,11 @@ def recon(wb, RC, VR, kreq, keyrow):
     q = Q4
     sec("1. 公司指引對帳（Q4 與 FY2026 為實績對 2026-09-10 指引；FY2027 為模型對 2026-12-09 指引；只作對照）", ["項目", "模型（情境 B）或實績", "指引或共識", "差距（相對對照）", "說明"])
     for key, lab, fm, ref, nf, note in [
-        ("q4rev", "Q4 FY2026 營收（US$M）：實績 vs Q3 時的指引中點", f"=Q4E!B{q['rev']}", "=g_rev_q4", "#,##0.0", "指引 6,800–6,850；實績 6,866（8-K）；Adobe 歷史上實績高於指引約 1%"),
+        ("q4rev", "Q4 FY2026 營收（US$M）：實績 vs Q3 時的指引中點", f"=Q4E!B{q['rev']}", "=g_rev_q4", "#,##0.0", "指引 6,800–6,850；實績 6,866（8-K）"),
         ("q4ngopm", "Q4 FY2026 非 GAAP 營業利益率：實績 vs 指引", f"=Q4E!B{q['ngop']}/Q4E!B{q['rev']}", "=g_ngopm_q4", "0.0%", "指引約 44%；實績 3,046 ÷ 6,866"),
         ("fy26rev", "FY2026 營收（US$M）：實績 vs 指引", f"=PL!F{PBB['rev']}", "=g_rev26", "#,##0.0", "指引 26,576–26,626；實績 26,642"),
         ("fy26ngopm", "FY2026 非 GAAP 營業利益率：實績 vs 指引", f"=PL!F{PBB['ngopm']}", "=g_ngopm26", "0.0%", "指引約 45%"),
-        ("fy26eps", "FY2026 非 GAAP EPS（US$）：實績 vs 指引", f"=PL!F{PBB['ngeps']}", "=g_eps26", "0.00", "指引 24.45–24.50；實績 24.52（各季相加 24.53，四捨五入差）"),
+        ("fy26eps", "FY2026 非 GAAP EPS（US$）：實績 vs 指引", f"=PL!F{PBB['ngeps']}", "=g_eps26", "0.00", "指引 24.45–24.50；實績 24.52（新聞稿全年欄；每股數字不按季相加）"),
         ("fy27g", "FY2027 營收（US$M）：模型 vs 2026-12-09 指引中點", f"=PL!G{PBB['rev']}", "=g_rev27", "#,##0.0", "指引 27,900–28,100，含第 53 週約 520；模型席位與取代假設依 Q4 實績與新指引重設（In 頁 C 節），未直接對齊指引"),
         ("fy27gm", "FY2027 非 GAAP 營業利益率：模型 vs 指引", f"=PL!G{PBB['ngopm']}", "=g_ngopm27", "0.0%", "指引約 45%；模型以 FY2026 對 FY2025 增量利益率延伸"),
         ("fy27ge", "FY2027 非 GAAP EPS（US$）：模型 vs 指引中點", f"=PL!G{PBB['ngeps']}", "=g_eps27", "0.00", "指引 28.00–28.20、稀釋股數約 365；模型股數依回購推算"),
@@ -979,7 +979,7 @@ def recon(wb, RC, VR, kreq, keyrow):
         r += 1
     r += 1
     sec("2. Q4 實績對前次指引與 FY2027 指引的拆解", ["項目", "數值", "說明"])
-    row("q4gap", "Q4 營收：實績 − Q3 時的指引中點（US$M）", [f"=Q4E!B{q['rev']}-g_rev_q4"], ["+#,##0.0;-#,##0.0"], "實績高於指引中點；但年底 ARR 年增 9.5% 低於目標 10.2%（營收好、領先指標差）")
+    row("q4gap", "Q4 營收：實績 − Q3 時的指引中點（US$M）", [f"=Q4E!B{q['rev']}-g_rev_q4"], ["+#,##0.0;-#,##0.0"], "實績高於指引中點；但年底 ARR 年增 9.5%（公司口徑）低於目標 10.2%（營收好、領先指標差）")
     row("q4_implied", "Q3 時指引中點隱含的 Q4 營收年增", [f"=g_rev_q4/h_rev_q425-1"], ["0.0%"], "實績見下一列")
     row("q4_pct", "Q4 營收年增（實績）", [f"=Q4E!B{q['rev']}/h_rev_q425-1"], ["+0.0%;-0.0%"], "")
     row("m27", "FY2027 非 GAAP 營業利益率：模型（情境 B）vs FY2027 指引約 45%", [f"=PL!G{PBB['ngopm']}", "=g_ngopm27"], ["0.0%", "0.0%"], "FY2027 指引（2026-12-09）屬 Interested-party，只作對照；模型以 FY2026 對 FY2025 的增量利益率延伸，不採用管理層說法")

@@ -35,22 +35,22 @@ rm_psg_fwd,=rm_psg_med*co_g_fwd/peer_g,x,Derived,,,In 頁 rm_psg_med、co_g_fwd�
 g_osub,-0.04,%,Assumed,-0.08,0.0,"FY2023→FY2025 年均 −4%（10-K）；FY2026 實績 104（9M 79＋Q4 25，Q4 為推算：訂閱 6,675 − 兩客群 6,650）",,其他訂閱營收年增（Publishing & Advertising 訂閱；FY2023–FY2025：115、110、106）,,
 g_prod,-0.05,%,Assumed,-0.12,0.0,FY2026 實績 333（+2.5%）、FY2025 −16%,,產品營收年增（FY2023–FY2025：460、386、325；9M26 246 對 251）,,
 g_svc,-0.12,%,Assumed,-0.2,-0.04,FY2026 實績 438（−18.9%）、FY2025 −10%,,服務與其他營收年增（FY2023–FY2025：665、598、540；9M26 334 對 409）,,
-sg_c27,0.02,%,Assumed,0.0,0.04,公司未揭露席位數（未找到）。v0.3 由 4% 下修：FY2026 年底 Total Adobe ARR 年增 9.5%（目標 10.2%，未達）；FY2027 年底 ARR 年增目標約 3%、Creativity 訂閱營收目標約持平（含第 53 週約 2 個百分點，即扣第 53 週約 −2%）、CXO 低雙位數（Q4 8-K，Interested-party）；法說稱個人用戶獲取與企業擴約不如目標（第二來源轉述）,,CMP 席位淨成長：FY2027（體積；不含 AI 取代與價格）,,
+sg_c27,0.02,%,Assumed,0.0,0.04,公司未揭露席位數（未找到）。v0.3 由 4% 下修：FY2026 年底 Total Adobe ARR 年增 9.5%（目標 10.2%，未達）；FY2027 年底 ARR 年增目標約 3%、Creativity 訂閱營收目標約持平、CXO 低雙位數（Q4 8-K，Interested-party）；若第 53 週約 520 依訂閱占比分攤，Creativity 扣第 53 週約 −2%（Derived 推算）；法說稱個人用戶獲取與企業擴約不如目標（第二來源轉述）,,CMP 席位淨成長：FY2027（體積；不含 AI 取代與價格）,,
 sg_c32,0.01,%,Assumed,0.0,0.025,線性收斂假設，無直接證據；v0.3 由 2% 下修，與 FY2027 同步,,CMP 席位淨成長：FY2032,,
 pg_c,0.005,%,Assumed,0.0,0.02,v0.3 由 2.5% 下修：公司稱 FY2025、FY2026 有全面調價，FY2027 不假設全面調價（Q4 法說，第二來源轉述；Interested-party）；需求轉向用量、按成果計價與短期方案,,CMP 每席位單價年增（價格、方案組合、升級）,,
-sg_b27,0.05,%,Assumed,0.03,0.07,v0.3 由 8% 下修：BP&C（FY2027 起改名 Productivity）訂閱年增 Q4 14%、FY2026 15%；FY2027 目標高單位數（含第 53 週，Interested-party）；Acrobat＋Express 月活躍用戶逾 10 億、年增 40%（公司法說）,,BP&C 席位淨成長：FY2027,,
+sg_b27,0.05,%,Assumed,0.03,0.07,v0.3 由 8% 下修：BP&C（FY2027 起改名 Productivity）訂閱年增 Q4 14%、FY2026 15%；FY2027 目標高單位數（Interested-party；是否含第 53 週公司未分項說明）；Acrobat＋Express 月活躍用戶逾 10 億、年增 40%（公司法說）,,BP&C 席位淨成長：FY2027,,
 sg_b32,0.03,%,Assumed,0.015,0.045,線性收斂假設，無直接證據；v0.3 由 4% 下修,,BP&C 席位淨成長：FY2032,,
 pg_b,0.01,%,Assumed,0.0,0.025,無單價揭露（未找到）；v0.3 由 2% 下修（FY2027 不假設全面調價，同 pg_c）,,BP&C 每席位單價年增,,
-exp_c,0.65,%,Derived,0.5,0.75,"v0.3 由 0.5（Assumed）改為 Creativity 占 CMP：FY2026 Creativity 訂閱 11,890 ÷ CMP 18,280＝0.650（Q4 8-K 新揭露的三分類；CMP＝Creativity＋CXO）；CXO（AEM、Analytics、GenStudio 等）按合約或用量，不屬席位",,CMP 營收中按席位計價且可被生成式工具替代的占比,,
+exp_c,0.65,%,Assumed,0.5,0.75,"v0.3 由 0.5 改為 0.65，錨點是 Creativity 占 CMP（Derived）：FY2026 Creativity 訂閱 11,890 ÷ CMP 18,280＝0.650（Q4 8-K 新揭露的三分類；CMP＝Creativity＋CXO）；CXO（AEM、Analytics、GenStudio 等）按合約或用量，不屬席位",,CMP 營收中按席位計價且可被生成式工具替代的占比,,
 exp_b,0.3,%,Assumed,0.15,0.5,Acrobat 與 Express 多為個人或團隊席位；AI 工具對文件工作的取代未揭露,,BP&C 營收中按席位計價且可被取代的占比,,
 repl_A,0.02,%,Assumed,,,情境設定：取代慢（Adobe 以自有 Firefly 與合作模型吸收需求）；v0.3 由 1% 上調,,情境 A：每年被生成式工具取代的席位占比,,
-repl_B,0.04,%,Assumed,,,情境設定：中度；v0.3 由 3% 上調：FY2027 Creativity 目標約持平（扣第 53 週約 −2%），而同期 AI-first 營收目標近倍增，代表 Creativity 的席位營收在縮；公司不揭露席位流失（未找到），法說稱 AI 在部分 Creativity 領域是逆風（第二來源轉述）,,情境 B：每年被生成式工具取代的席位占比,,
+repl_B,0.04,%,Assumed,,,情境設定：中度；v0.3 由 3% 上調：FY2027 Creativity 目標約持平（扣第 53 週推算約 −2%，Derived），而 AI-first 營收由 FY2026 實績「超過 450」到 FY2027 目標「超過 850」（法說第二來源）；推論：AI 方案在長而 Creativity 整體持平，席位營收很可能在縮（AI-first 橫跨三類，無法直接分到 Creativity）；公司不揭露席位流失（未找到），法說稱 AI 在部分 Creativity 領域是逆風（第二來源轉述）,,情境 B：每年被生成式工具取代的席位占比,,
 repl_C,0.07,%,Assumed,,,情境設定：取代快（第三方生成模型與 Canva、Figma 類工具奪席）；v0.3 由 6% 上調,,情境 C：每年被生成式工具取代的席位占比,,
 sem_arr,480,US$M,Interested-party,400,520,https://www.sec.gov/Archives/edgar/data/0000796343/000079634326000109/adbeex991q226.htm（8-K 附件 99.1，Q2 FY2026 新聞稿，2026-06-11）：Total ARR 27.10B「包含約 4.8 億美元 Semrush」,,Semrush ARR（2026-05-29 季末 Total ARR 含約 480）,,source
 sem_mo,7.0,月,Derived,,,https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf（10-Q，季末 2026-08-28） Note 3（交割日 2026-04-28）；FY2026 結束日,,Semrush 計入 FY2026 的月數（2026-04-28 至 2026-11-27）,,source
 wk_extra,520,US$M,Interested-party,450,560,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09）：FY2027 為 53 週，多出的一週在 Q1，約貢獻 5.2 億美元營收,,FY2027 第 53 週的營收增量（只在 FY2027；FY2028 起回到 52 週）,,source
 ai_arr_26,650,US$M,Assumed,600,750,Q2 超過 500、Q3 超過 650（公司法說，Interested-party）；Q4 新聞稿與法說摘要未揭露年底 AI-first ARR（未找到）；FY2026 AI-first 營收「超過 450」,,AI-first ARR：FY2026 年底,,
-ai_rev_26,460,US$M,Interested-party,450,480,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09）：FY2026 AI-first 營收「超過 4.5 億美元」、年增逾兩倍,,AI-first 營收：FY2026（含於訂閱營收；實績）,,source
+ai_rev_26,460,US$M,Interested-party,450,480,https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm（8-K 附件 99.1，Q4 FY2026 新聞稿與 FY2027 目標，2026-12-09）：FY2026 AI-first 營收「超過 4.5 億美元」、年增逾三倍（more than triples）,,AI-first 營收：FY2026（含於訂閱營收；實績）,,source
 ai_sh_c,0.75,%,Assumed,0.6,0.9,Firefly 應用、點數包與 GenStudio 屬 CMP；Acrobat AI Assistant 屬 BP&C；占比未揭露（未找到）,,AI-first 營收中屬 CMP 客群的占比（其餘屬 BP&C）,,
 g_ai27_A,0.8,%,Assumed,,,情境設定：Q3 年增逾 150%、Q2→Q3 季增約 30%；樂觀＝高成長延續,,情境 A：AI-first ARR 年增 FY2027,,
 g_ai27_B,0.6,%,Assumed,,,情境設定：成長自 150% 逐年減速,,情境 B：AI-first ARR 年增 FY2027,,
