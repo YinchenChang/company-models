@@ -1,0 +1,27 @@
+{
+ "run": "pilot_20261217",
+ "effort": "high",
+ "models": {
+  "claude-opus-5-5": {
+   "batch": "msgbatch_012vuA9ASenUETYPg2gvTXqC",
+   "pages": 3,
+   "parsed": 3,
+   "findings": 24,
+   "must_fix": 6,
+   "cost_usd": 2.37,
+   "input_tokens": 834196,
+   "output_tokens": 70132
+  },
+  "claude-fable-5-2": {
+   "batch": "msgbatch_01LS4HxcNUpfSvLM7vji7AeG",
+   "pages": 3,
+   "parsed": 3,
+   "findings": 29,
+   "must_fix": 6,
+   "cost_usd": 5.13,
+   "input_tokens": 834196,
+   "output_tokens": 89522
+  }
+ },
+ "pending": {}
+}
