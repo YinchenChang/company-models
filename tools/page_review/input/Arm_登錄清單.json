@@ -1,0 +1,3124 @@
+[
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 156.949997,
+  "source": "In!E86"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B86"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 42.4748301252239,
+  "source": "Val!B44"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.729373488772836,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力放空",
+  "source": "Val!B50"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 15.1188025573271,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 69.8308576931208,
+  "source": "Val!B94"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 69.8308576931208,
+  "source": "Val!B36"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 273.4,
+  "source": "Val!B46"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis（S&P Global）43 位平均，2026-11-05（2Q27 財報後）",
+  "source": "Val!E46"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E93"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E89"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E90"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E91"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 21.8565903112501,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 13.4310608233075,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 9.23147526149141,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.144158381192421,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.0,
+  "source": "Val!B93"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 23.4149376181047,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 2.98232089412558,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Arm",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 41.0243357379259,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Arm",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0341495041421397,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Arm",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.738615249938961,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Arm",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "強力放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Arm",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Arm",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "升一級（到放空）的目標價邊界",
+  "value": 78.4749985,
+  "source": "本頁計算：In!E86 × 0.5"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金（情境 B） FY2025",
+  "value": 2.168,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金（情境 B） FY2026",
+  "value": 2.613,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金（情境 B） FY2027",
+  "value": 2.95261,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金（情境 B） FY2028",
+  "value": 3.3209326076172,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金（情境 B） FY2029",
+  "value": 3.63281135328593,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 4.007,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 4.92,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 6.02645,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 7.5371566076172,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 9.17065775328593,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.6340545625588,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 1.7687265917603,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.17678206712963,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.58671327276382,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.11208921603498,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.978287996006988,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.982113821138212,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.964615229529823,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.897281426425146,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.865195874650379,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金 ÷ 營收 FY2025（基準）",
+  "value": 0.5410531569752933,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金 ÷ 營收 FY2026（基準）",
+  "value": 0.5310975609756098,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金 ÷ 營收 FY2027（基準）",
+  "value": 0.48994183972322014,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金 ÷ 營收 FY2028（基準）",
+  "value": 0.44060814714411,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金 ÷ 營收 FY2029（基準）",
+  "value": 0.39613421970569784,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "權利金營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": 0.2709271364780712,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 72.10184215039908,
+  "source": "本頁計算：In!E86 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Arm",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": 0.4624720885716036,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入（低案）（相對基準）",
+  "value": -0.146546945021803,
+  "source": "Sens!B162"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入（低案） 的目標價",
+  "value": 36.2502735300523,
+  "source": "本頁計算：Val!B44 ×（1 ＋ Sens!B162）"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：Qualcomm 停付權利金的年數（低案）（相對基準）",
+  "value": -0.118670693494272,
+  "source": "Sens!B160"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：Qualcomm 停付權利金的年數（低案） 的目標價",
+  "value": 37.434312578212186,
+  "source": "本頁計算：Val!B44 ×（1 ＋ Sens!B160）"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 42.9319364222227,
+  "source": "Sens!C115"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 42.0795488744105,
+  "source": "Sens!E115"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 42.47483012522395,
+  "source": "本頁計算：In!E93 × Val!B24 ＋（1 − 權重）× Val!B36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.7293734887728357,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.7386152499389604,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入（ 上檔",
+  "value": -0.7690329772350852,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "營運單項：尾端：Qualcomm 停付權利金的年數（低案） 上檔",
+  "value": -0.7614889245380987,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.7264610561144343,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.7318920058698026,
+  "source": "本頁計算：目標價 ÷ In!E86 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 6.43675322994735,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 16.761561526248,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 8.81054994705008,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 4.84748110044334,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.627188318152228,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.562412090663244,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.446968928850935,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.8607416965337686,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.9144245869383005,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.9411820615613556,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.9036712147415518,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "高通（Qualcomm）",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 16.81692589813358,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "博通（Broadcom）",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 20.16687923961921,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "邁威爾（Marvell）",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 26.3682339550886,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "Rambus",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 22.20143370901081,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "新思科技（Synopsys）",
+  "source": "Val!A32"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 24.62844152719858,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業 33",
+  "value": "益華電腦（Cadence）",
+  "source": "Val!A33"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業前瞻本益比 33",
+  "value": 31.86542326575219,
+  "source": "Val!C33"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 16.874125,
+  "source": "Val!B89"
+ },
+ {
+  "page": "Arm",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 4.0,
+  "source": "Val!B88"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.20041937819752,
+  "source": "Sens!B138"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.207674622935907,
+  "source": "Sens!C138"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 低案",
+  "value": -0.644052665713931,
+  "source": "Sens!B139"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 高案",
+  "value": 0.644052665713931,
+  "source": "Sens!C139"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 營收 低案",
+  "value": -0.0159606659841148,
+  "source": "Sens!B140"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 營收 高案",
+  "value": 0.0159572606665843,
+  "source": "Sens!C140"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 權利金年增 低案",
+  "value": 0.000851450608747806,
+  "source": "Sens!B141"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 權利金年增 高案",
+  "value": -0.000851394424394414,
+  "source": "Sens!C141"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 授權及其他年增 低案",
+  "value": -0.031375587544429,
+  "source": "Sens!B142"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 授權及其他年增 高案",
+  "value": 0.0261362474278366,
+  "source": "Sens!C142"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 權利金年增 低案",
+  "value": -0.0136370827814668,
+  "source": "Sens!B143"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 權利金年增 高案",
+  "value": 0.00973857744299567,
+  "source": "Sens!C143"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 non-GAAP 營業費用 低案",
+  "value": 0.00563526458440711,
+  "source": "Sens!B144"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "3Q27 non-GAAP 營業費用 高案",
+  "value": -0.00563526458440566,
+  "source": "Sens!C144"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 non-GAAP 營業費用 低案",
+  "value": 0.00939210764067733,
+  "source": "Sens!B145"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "4Q27 non-GAAP 營業費用 高案",
+  "value": -0.0131489506969481,
+  "source": "Sens!C145"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "IP 營業成本 ÷ 營收 低案",
+  "value": 0.00860642919199339,
+  "source": "Sens!B146"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "IP 營業成本 ÷ 營收 高案",
+  "value": -0.0129096437879898,
+  "source": "Sens!C146"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "每季業外收益 低案",
+  "value": 0.0,
+  "source": "Sens!B147"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "每季業外收益 高案",
+  "value": 0.0,
+  "source": "Sens!C147"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "non-GAAP 有效稅率 低案",
+  "value": 0.0,
+  "source": "Sens!B148"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "non-GAAP 有效稅率 高案",
+  "value": 0.0,
+  "source": "Sens!C148"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "Arm AGI CPU 晶片營收 FY2027 低案",
+  "value": 0.0477323142552273,
+  "source": "Sens!B149"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "Arm AGI CPU 晶片營收 FY2027 高案",
+  "value": -0.0796230231934846,
+  "source": "Sens!C149"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 智慧型手機÷ 權利金 低案",
+  "value": -0.0027060795508953,
+  "source": "Sens!B150"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 智慧型手機÷ 權利金 高案",
+  "value": 0.00270702226191832,
+  "source": "Sens!C150"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 資料中心÷ 權利金 低案",
+  "value": -0.023563672315279,
+  "source": "Sens!B151"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 資料中心÷ 權利金 高案",
+  "value": 0.0295562155158533,
+  "source": "Sens!C151"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 車用 ÷ 權利金 低案",
+  "value": -0.00324374500300351,
+  "source": "Sens!B152"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 車用 ÷ 權利金 高案",
+  "value": 0.00324459614990524,
+  "source": "Sens!C152"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 智慧型手機出貨 低案",
+  "value": 0.0,
+  "source": "Sens!B153"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2026 智慧型手機出貨 高案",
+  "value": 0.0,
+  "source": "Sens!C153"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 手機權利金年增 低案",
+  "value": -0.00138537287299645,
+  "source": "Sens!B154"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 手機權利金年增 高案",
+  "value": 0.0020785224366644,
+  "source": "Sens!C154"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 資料中心權利金年增 低案",
+  "value": -0.00971153528571633,
+  "source": "Sens!B155"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 資料中心權利金年增 高案",
+  "value": 0.0121566654469172,
+  "source": "Sens!C155"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 車用權利金年增 低案",
+  "value": -0.000888588784332844,
+  "source": "Sens!B156"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "FY2027 車用權利金年增 高案",
+  "value": 0.00088865264445559,
+  "source": "Sens!C156"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "手機出貨年增 FY2028 低案",
+  "value": -0.0244218482769282,
+  "source": "Sens!B157"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "手機出貨年增 FY2028 高案",
+  "value": 0.0203461278836916,
+  "source": "Sens!C157"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "手機出貨年增 FY2029 低案",
+  "value": -0.0114361518797965,
+  "source": "Sens!B158"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "手機出貨年增 FY2029 高案",
+  "value": 0.00860419941788426,
+  "source": "Sens!C158"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "Qualcomm 相關手機權利金調整 低案",
+  "value": -0.0239333404517403,
+  "source": "Sens!B159"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "Qualcomm 相關手機權利金調整 高案",
+  "value": 0.00797625980407846,
+  "source": "Sens!C159"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：Qualcomm 停付權利金的年數 低案",
+  "value": -0.118670693494272,
+  "source": "Sens!B160"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：Qualcomm 停付權利金的年數 高案",
+  "value": -0.0349813300621666,
+  "source": "Sens!C160"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：Arm China 營收變動 低案",
+  "value": -0.0608783801344652,
+  "source": "Sens!B161"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：Arm China 營收變動 高案",
+  "value": 0.0608321650243318,
+  "source": "Sens!C161"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入 低案",
+  "value": -0.146546945021803,
+  "source": "Sens!B162"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "尾端：SoftBank 授權協議到期不續約，FY2029 起每年減少授權收入 高案",
+  "value": 0.0,
+  "source": "Sens!C162"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "每顆 NVIDIA 資料中心 GPU 搭配的 Arm CPU 低案",
+  "value": 0.0,
+  "source": "Sens!B163"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "每顆 NVIDIA 資料中心 GPU 搭配的 Arm CPU 高案",
+  "value": 0.0,
+  "source": "Sens!C163"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "獨立 CPU 機櫃的 Vera 顆數 ÷ GPU 機櫃內主機 CPU 顆數 FY2028 低案",
+  "value": -0.00530765990510307,
+  "source": "Sens!B164"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "獨立 CPU 機櫃的 Vera 顆數 ÷ GPU 機櫃內主機 CPU 顆數 FY2028 高案",
+  "value": 0.0106795590508812,
+  "source": "Sens!C164"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "獨立 CPU 機櫃的 Vera 顆數 ÷ GPU 機櫃內主機 CPU 顆數 FY2029 低案",
+  "value": -0.0261027344897067,
+  "source": "Sens!B165"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖3",
+  "label": "獨立 CPU 機櫃的 Vera 顆數 ÷ GPU 機櫃內主機 CPU 顆數 FY2029 高案",
+  "value": 0.0263334775547541,
+  "source": "Sens!C165"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27營收 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0162861354887139,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27營收 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0162861354887129,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.000523762117316418,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.000523762117317639,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27授權及其他年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0320120279166159,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27授權及其他年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0266766899305133,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0144646940956578,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0103319243540387,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27non-GAAP營業費用 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.00511630055664547,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "3Q27non-GAAP營業費用 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.00511630055664269,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27non-GAAP營業費用 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.00852716759440675,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "4Q27non-GAAP營業費用 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0119380346321694,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "IP營業成本÷營收 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.00789287504198666,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "IP營業成本÷營收 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0118393125629788,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "每季業外收益 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "每季業外收益 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP有效稅率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP有效稅率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "ArmAGICPU晶片營收FY2027 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0488584064661437,
+  "source": "Sens!H23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "ArmAGICPU晶片營收FY2027 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0814306774435718,
+  "source": "Sens!H24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 智慧型手機÷權利金 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00124268752249534,
+  "source": "Sens!H25"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 智慧型手機÷權利金 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00124268752249401,
+  "source": "Sens!H26"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 資料中心÷權利金 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0135633210805889,
+  "source": "Sens!H27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 資料中心÷權利金 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0169541513507352,
+  "source": "Sens!H28"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 車用÷權利金 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00195756091347388,
+  "source": "Sens!H29"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 車用÷權利金 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00195756091347277,
+  "source": "Sens!H30"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 智慧型手機出貨 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H31"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2026 智慧型手機出貨 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H32"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 手機權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.000636137660324554,
+  "source": "Sens!H33"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 手機權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.000954206490488385,
+  "source": "Sens!H34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 資料中心權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00558489691553665,
+  "source": "Sens!H35"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 資料中心權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00698112114441996,
+  "source": "Sens!H36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 車用權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.000536201467603914,
+  "source": "Sens!H37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 車用權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.000536201467602693,
+  "source": "Sens!H38"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "手機出貨年增FY2028 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0248173537441998,
+  "source": "Sens!H39"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "手機出貨年增FY2028 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0206811281201664,
+  "source": "Sens!H40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "手機出貨年增FY2029 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H41"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "手機出貨年增FY2029 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H42"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "Qualcomm相關手機權利金調整 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0243210066693158,
+  "source": "Sens!H43"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "Qualcomm相關手機權利金調整 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00810700222310579,
+  "source": "Sens!H44"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：Qualcomm停付權利金的年數 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.131118196261869,
+  "source": "Sens!H45"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：Qualcomm停付權利金的年數 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.131118196261869,
+  "source": "Sens!H46"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：ArmChina營收變動 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0619432833295114,
+  "source": "Sens!H47"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：ArmChina營收變動 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0619432833295102,
+  "source": "Sens!H48"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：SoftBank授權協議到期不續約，FY2029 起每年減少授權收入 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H49"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "尾端：SoftBank授權協議到期不續約，FY2029 起每年減少授權收入 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H50"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "每顆NVIDIA資料中心GPU搭配的ArmCPU 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H51"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "每顆NVIDIA資料中心GPU搭配的ArmCPU 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H52"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "獨立CPU機櫃的Vera顆數÷GPU機櫃內主機CPU顆數FY2028 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0190754688255514,
+  "source": "Sens!H53"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "獨立CPU機櫃的Vera顆數÷GPU機櫃內主機CPU顆數FY2028 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0381509376511031,
+  "source": "Sens!H54"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "獨立CPU機櫃的Vera顆數÷GPU機櫃內主機CPU顆數FY2029 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H55"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "獨立CPU機櫃的Vera顆數÷GPU機櫃內主機CPU顆數FY2029 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H56"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "NVIDIA資料中心GPU顆數CY2025 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H57"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "NVIDIA資料中心GPU顆數CY2025 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H58"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 資料中心權利金中NVIDIAGrace／Vera的比重 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.000649650355946996,
+  "source": "Sens!H59"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "FY2027 資料中心權利金中NVIDIAGrace／Vera的比重 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.000649650355947995,
+  "source": "Sens!H60"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "雲端自研ArmCPU顆數年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0180377605159862,
+  "source": "Sens!H61"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "雲端自研ArmCPU顆數年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0180377605159852,
+  "source": "Sens!H62"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "資料中心每顆權利金率年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0130356885117802,
+  "source": "Sens!H63"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "資料中心每顆權利金率年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0108630737598141,
+  "source": "Sens!H64"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "車用權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00560574261585378,
+  "source": "Sens!H65"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "車用權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00560574261585245,
+  "source": "Sens!H66"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "物聯網與其他權利金年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0142462176608551,
+  "source": "Sens!H67"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "物聯網與其他權利金年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00949747844057125,
+  "source": "Sens!H68"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "授權年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0692626245633778,
+  "source": "Sens!H69"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "授權年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0432891403521118,
+  "source": "Sens!H70"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "首代晶片毛利率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.015092332025499,
+  "source": "Sens!H71"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "首代晶片毛利率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0150923320254976,
+  "source": "Sens!H72"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "晶片毛利率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H73"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "晶片毛利率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H74"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP營業費用年增 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0479483388450059,
+  "source": "Sens!H75"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP營業費用年增 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.047948338845007,
+  "source": "Sens!H76"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "業外收益 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0181107984305975,
+  "source": "Sens!H77"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "業外收益 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0120738656203991,
+  "source": "Sens!H78"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP有效稅率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0235294117647074,
+  "source": "Sens!H79"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "non-GAAP有效稅率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0352941176470595,
+  "source": "Sens!H80"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "稀釋股數年變動 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.00800000000000134,
+  "source": "Sens!H81"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "稀釋股數年變動 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.00689655172413672,
+  "source": "Sens!H82"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "PL延伸期營收年增的收斂目標 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H83"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "PL延伸期營收年增的收斂目標 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H84"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "目標價中DCF的權重；其餘為Comparable 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H85"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "目標價中DCF的權重；其餘為Comparable 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H86"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "股權風險溢酬ERP 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H87"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "股權風險溢酬ERP 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H88"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "WACC調整 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H89"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "WACC調整 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H90"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "營運資金÷營收 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H91"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "營運資金÷營收 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H92"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "資本支出÷營收的額外加減 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H93"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "資本支出÷營收的額外加減 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H94"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "產業無槓桿β：自算US半導體 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H95"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "產業無槓桿β：自算US半導體 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H96"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "股票薪酬÷營收 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H97"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖4",
+  "label": "股票薪酬÷營收 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H98"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.035000000000332,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 2.20099444052796,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.14733736526339,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 17.6674605325719,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 16.3720352619319,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Arm",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -96.9051778818731,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 1.6340545625588,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 1.7687265917603,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 2.17678206712963,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 2.79138226133418,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 3.91703124418795,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.6340545625588,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 1.7687265917603,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.17678206712963,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.58671327276382,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.11208921603498,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 1.6340545625588,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 1.7687265917603,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 2.17678206712963,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 2.40200896807815,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 2.58136237042923,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 0.08241587049003685,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 0.23070579549732373,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.1883198193444957,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": 0.2031055968989608,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 3.233,
+  "source": "PL!C225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 4.007,
+  "source": "PL!D225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 4.92,
+  "source": "PL!E225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 6.02645,
+  "source": "PL!F225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 7.5371566076172,
+  "source": "PL!G225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 9.17065775328593,
+  "source": "PL!H225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 10.6179492162778,
+  "source": "PL!I225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 11.6681579856798,
+  "source": "PL!J225"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 0.102,
+  "source": "PL!C227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 0.0869999999999997,
+  "source": "PL!D227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 0.0879999999999996,
+  "source": "PL!E227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 0.21324455,
+  "source": "PL!F227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 0.774205975544727,
+  "source": "PL!G227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 1.23624249731243,
+  "source": "PL!H227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 1.43134335710703,
+  "source": "PL!I227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 1.57291583170077,
+  "source": "PL!J227"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 3.131,
+  "source": "PL!C228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 3.92,
+  "source": "PL!D228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 4.832,
+  "source": "PL!E228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 5.81320545,
+  "source": "PL!F228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 6.76295063207247,
+  "source": "PL!G228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 7.9344152559735,
+  "source": "PL!H228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 9.18660585917079,
+  "source": "PL!I228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 10.095242153979,
+  "source": "PL!J228"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.968450355706774,
+  "source": "PL!C229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.978287996006988,
+  "source": "PL!D229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.982113821138212,
+  "source": "PL!E229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.964615229529823,
+  "source": "PL!F229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.897281426425146,
+  "source": "PL!G229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.865195874650379,
+  "source": "PL!H229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.865195874650379,
+  "source": "PL!I229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.865195874650379,
+  "source": "PL!J229"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 1.723,
+  "source": "PL!C230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 2.049,
+  "source": "PL!D230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 2.717,
+  "source": "PL!E230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 3.177,
+  "source": "PL!F230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 3.59001,
+  "source": "PL!G230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 4.0567113,
+  "source": "PL!H230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 4.82989633978686,
+  "source": "PL!I230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 5.46416407264446,
+  "source": "PL!J230"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 1.408,
+  "source": "PL!C231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 1.871,
+  "source": "PL!D231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 2.115,
+  "source": "PL!E231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 2.63620545,
+  "source": "PL!F231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 3.17294063207247,
+  "source": "PL!G231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 3.8777039559735,
+  "source": "PL!H231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 4.35670951938393,
+  "source": "PL!I231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 4.63107808133458,
+  "source": "PL!J231"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.435508815341788,
+  "source": "PL!C232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.466932867481907,
+  "source": "PL!D232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.429878048780488,
+  "source": "PL!E232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.437439197205652,
+  "source": "PL!F232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.420973159674808,
+  "source": "PL!G232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.422838149704592,
+  "source": "PL!H232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.410315535574882,
+  "source": "PL!I232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.396898815307288,
+  "source": "PL!J232"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.121,
+  "source": "PL!C233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.126,
+  "source": "PL!D233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 0.107,
+  "source": "PL!E233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.129,
+  "source": "PL!F233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.14,
+  "source": "PL!G233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.14,
+  "source": "PL!H233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.14,
+  "source": "PL!I233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": 0.14,
+  "source": "PL!J233"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 1.529,
+  "source": "PL!C234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 1.997,
+  "source": "PL!D234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 2.222,
+  "source": "PL!E234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 2.76520545,
+  "source": "PL!F234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 3.31294063207247,
+  "source": "PL!G234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 4.0177039559735,
+  "source": "PL!H234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 4.49670951938393,
+  "source": "PL!I234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 4.77107808133458,
+  "source": "PL!J234"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 0.205,
+  "source": "PL!C235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 0.26,
+  "source": "PL!D235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 0.333,
+  "source": "PL!E235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 0.414280817500001,
+  "source": "PL!F235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 0.496941094810871,
+  "source": "PL!G235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 0.602655593396025,
+  "source": "PL!H235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 0.67450642790759,
+  "source": "PL!I235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 0.715661712200188,
+  "source": "PL!J235"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 1.324,
+  "source": "PL!C236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 1.737,
+  "source": "PL!D236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 1.889,
+  "source": "PL!E236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 2.3509246325,
+  "source": "PL!F236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 2.8159995372616,
+  "source": "PL!G236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 3.41504836257747,
+  "source": "PL!H236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 3.82220309147634,
+  "source": "PL!I236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 4.0554163691344,
+  "source": "PL!J236"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 1.044,
+  "source": "PL!C238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 1.063,
+  "source": "PL!D238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 1.068,
+  "source": "PL!E238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 1.08,
+  "source": "PL!F238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 1.08864,
+  "source": "PL!G238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 1.09734912,
+  "source": "PL!H238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 1.10612791296,
+  "source": "PL!I238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "股數（十億股） FY2031",
+  "value": 1.11497693626368,
+  "source": "PL!J238"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 1.27,
+  "source": "PL!C239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 1.63,
+  "source": "PL!D239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 1.77,
+  "source": "PL!E239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 2.17678206712963,
+  "source": "PL!F239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 2.58671327276382,
+  "source": "PL!G239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 3.11208921603498,
+  "source": "PL!H239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 3.4554801905759,
+  "source": "PL!I239"
+ },
+ {
+  "page": "Arm",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 3.6372199614498,
+  "source": "PL!J239"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 4.007,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 4.92,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 6.02645,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 7.5371566076172,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 9.17065775328593,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金（情境 B） FY2025",
+  "value": 2.168,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金（情境 B） FY2026",
+  "value": 2.613,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金（情境 B） FY2027",
+  "value": 2.95261,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金（情境 B） FY2028",
+  "value": 3.3209326076172,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金（情境 B） FY2029",
+  "value": 3.63281135328593,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他（情境 B） FY2025",
+  "value": 1.839,
+  "source": "PL!C22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他（情境 B） FY2026",
+  "value": 2.307,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他（情境 B） FY2027",
+  "value": 3.07384,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他（情境 B） FY2028",
+  "value": 4.216224,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他（情境 B） FY2029",
+  "value": 5.5378464,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金 營收變動 FY2026→FY2028（基準）",
+  "value": 0.7079326076172001,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他 營收變動 FY2026→FY2028（基準）",
+  "value": 1.9092240000000005,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": 2.6171566076171997,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "權利金 占營收（2028，基準）",
+  "value": 0.44060814714411,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖6",
+  "label": "授權及其他 占營收（2028，基準）",
+  "value": 0.5593918528558901,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 A） FY2025",
+  "value": 0.30352,
+  "source": "PL!C8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 A） FY2026",
+  "value": 0.36582,
+  "source": "PL!D8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 A） FY2027",
+  "value": 0.621894,
+  "source": "PL!E8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 A） FY2028",
+  "value": 0.894584706703388,
+  "source": "PL!F8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 A） FY2029",
+  "value": 1.38969494314256,
+  "source": "PL!G8"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 B） FY2025",
+  "value": 0.30352,
+  "source": "PL!C21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 B） FY2026",
+  "value": 0.36582,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 B） FY2027",
+  "value": 0.621894,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 B） FY2028",
+  "value": 0.807086448377198,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 B） FY2029",
+  "value": 0.873181379066264,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 C） FY2025",
+  "value": 0.30352,
+  "source": "PL!C34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 C） FY2026",
+  "value": 0.36582,
+  "source": "PL!D34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 C） FY2027",
+  "value": 0.621894,
+  "source": "PL!E34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 C） FY2028",
+  "value": 0.79366365742311,
+  "source": "PL!F34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 8",
+  "label": "其中資料中心（情境 C） FY2029",
+  "value": 0.833816965885535,
+  "source": "PL!G34"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 A） FY2025",
+  "value": 0.0,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 A） FY2026",
+  "value": 0.0,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 A） FY2027",
+  "value": 0.15,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 A） FY2028",
+  "value": 1.4,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 A） FY2029",
+  "value": 3.0,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 B） FY2025",
+  "value": 0.0,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 B） FY2026",
+  "value": 0.0,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 B） FY2027",
+  "value": 0.15,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 B） FY2028",
+  "value": 1.0,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 B） FY2029",
+  "value": 2.0,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 C） FY2025",
+  "value": 0.0,
+  "source": "PL!C36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 C） FY2026",
+  "value": 0.0,
+  "source": "PL!D36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 C） FY2027",
+  "value": 0.15,
+  "source": "PL!E36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 C） FY2028",
+  "value": 0.5,
+  "source": "PL!F36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 9",
+  "label": "其中 AGI CPU 晶片（情境 C） FY2029",
+  "value": 0.8,
+  "source": "PL!G36"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.978287996006988,
+  "source": "PL!C11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.982113821138212,
+  "source": "PL!D11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.964615229529823,
+  "source": "PL!E11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.871419488206321,
+  "source": "PL!F11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.833106278136683,
+  "source": "PL!G11"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.978287996006988,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.982113821138212,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.964615229529823,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.897281426425146,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.865195874650379,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.978287996006988,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.982113821138212,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.964615229529823,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.935763157883116,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.926696348265097,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：樂觀（Siliconomics 情境 A 顆數；晶片與手機費率最有利）",
+  "source": "PL!A60"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：基準（Siliconomics 情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85）",
+  "source": "PL!A101"
+ },
+ {
+  "page": "Arm",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：保守（Siliconomics 情境 C：CY2028–29 ×0.6；Qualcomm 判決壓抑手機費率、晶片放量慢）",
+  "source": "PL!A142"
+ },
+ {
+  "page": "Arm",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 14.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Arm",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 1.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Arm",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.9036712147415518,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

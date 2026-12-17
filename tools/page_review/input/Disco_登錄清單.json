@@ -1,0 +1,2571 @@
+[
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 43310.0,
+  "source": "In!E123"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B123"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 30927.9396997499,
+  "source": "Val!B107"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.285893795895869,
+  "source": "Val!B110"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B119"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 18304.9167795023,
+  "source": "Val!B92"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 43550.9626199975,
+  "source": "Val!B139"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 34416.2182320278,
+  "source": "Val!B103"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 81575.0,
+  "source": "Val!B109"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：21 位分析師平均 ¥81,575（中位數 78,850；區間 63,000–105,000），資料更新 2026-10-07",
+  "source": "Val!E109"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E167"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E128"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E129"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E130"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 21975.7084915214,
+  "source": "Val!B89"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 17461.8355354169,
+  "source": "Val!C89"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 14906.4323216872,
+  "source": "Val!D89"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.123321,
+  "source": "Val!B78"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.02817,
+  "source": "Val!B79"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.26541976013706,
+  "source": "Val!B138"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 20.5052112167529,
+  "source": "Val!B101"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 1678.4132515499,
+  "source": "Val!B102"
+ },
+ {
+  "page": "Disco",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 29465.8915798409,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Disco",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0472727292571916,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Disco",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.319651545143364,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Disco",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Disco",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Disco",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 32482.5,
+  "source": "本頁計算：In!E123 × 0.75"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 21655.0,
+  "source": "本頁計算：In!E123 × 0.5"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置（情境 B） FY2025",
+  "value": 36.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置（情境 B） FY2026",
+  "value": 49.2309659486729,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置（情境 B） FY2027",
+  "value": 54.2860557955056,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置（情境 B） FY2028",
+  "value": 15.3102652306822,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置（情境 B） FY2029",
+  "value": 17.7421933379784,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 436.889,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 535.1862,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 577.666500683198,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 480.629805309361,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 517.88326577946,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1249.84,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 1548.28555816522,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 1796.56027470966,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 1418.81802335213,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 1562.23130359315,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.701498549974936,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.70639056761927,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.734247352628576,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.713314829866888,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.721812224882074,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置 ÷ 營收 FY2025（基準）",
+  "value": 0.08240079287874036,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置 ÷ 營收 FY2026（基準）",
+  "value": 0.09198848166988033,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置 ÷ 營收 FY2027（基準）",
+  "value": 0.09397473409190639,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置 ÷ 營收 FY2028（基準）",
+  "value": 0.0318545896687111,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置 ÷ 營收 FY2029（基準）",
+  "value": 0.034259058962399246,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "HBM 裝置營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": -0.6890114801597771,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 24.107178929468024,
+  "source": "本頁計算：In!E123 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Disco",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": -0.08361993311267091,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：非 AI 裝置營收年增 12%（相對基準）",
+  "value": 0.0692535250183,
+  "source": "Sens!C2550"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：非 AI 裝置營收年增 12% 的目標價",
+  "value": 33069.808545511,
+  "source": "本頁計算：Val!B107 ×（1 ＋ Sens!C2550）"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：市占 FY2029 下滑 10 個百分點（低案）（相對基準）",
+  "value": -0.0640034556439855,
+  "source": "Sens!B2553"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：市占 FY2029 下滑 10 個百分點（低案） 的目標價",
+  "value": 28948.4446830171,
+  "source": "本頁計算：Val!B107 ×（1 ＋ Sens!B2553）"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 31624.1655176099,
+  "source": "Sens!C2453"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 30339.471546712,
+  "source": "Sens!E2453"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "改用美元利率折現的目標價",
+  "value": 29916.9757691486,
+  "source": "Sens!C2462"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 26360.56750576505,
+  "source": "本頁計算：In!E167 × Val!B92 ＋（1 − 權重）× Val!B103"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.2858937958958694,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.31965154514336414,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：非 AI 裝置營收年增 12% 上檔",
+  "value": -0.2364394240242208,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "營運單項：市占 FY2029 下滑 10 個百分點（低案） 上檔",
+  "value": -0.33159906065534284,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.26981839026529897,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.2994811464624336,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.39135147758566036,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": -0.3092363017975387,
+  "source": "本頁計算：目標價 ÷ In!E123 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.6375827420751103,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 1818.64789817642,
+  "source": "Val!B83"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 1382.73606620649,
+  "source": "Val!C83"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 1135.95674672823,
+  "source": "Val!D83"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.556043339325839,
+  "source": "Val!B90"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.523545257092943,
+  "source": "Val!C90"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.471196715099453,
+  "source": "Val!D90"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.4925950475289448,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.5968174662799146,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.6558200803120018,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.5773512634610414,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業 96",
+  "value": "東京威力科創（Tokyo Electron）",
+  "source": "Val!A96"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業前瞻本益比 96",
+  "value": 20.50521121675292,
+  "source": "Val!C96"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業 97",
+  "value": "Advantest",
+  "source": "Val!A97"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業前瞻本益比 97",
+  "value": 27.91280148423006,
+  "source": "Val!C97"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業 98",
+  "value": "Lasertec",
+  "source": "Val!A98"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業前瞻本益比 98",
+  "value": 32.51365289256199,
+  "source": "Val!C98"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業 99",
+  "value": "Kokusai Electric",
+  "source": "Val!A99"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業前瞻本益比 99",
+  "value": 16.72195221564223,
+  "source": "Val!C99"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業 100",
+  "value": "東京精密（Accretech）",
+  "source": "Val!A100"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業前瞻本益比 100",
+  "value": 14.25838176128744,
+  "source": "Val!C100"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D96"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 26.589,
+  "source": "Val!B132"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 21.012,
+  "source": "Val!B134"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 4.0,
+  "source": "Val!B133"
+ },
+ {
+  "page": "Disco",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 1.2654197601370645,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "生成 AI 出貨錨點 FY2025 −10%／＋10% 低案",
+  "value": 0.00226984584804635,
+  "source": "Sens!B2544"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "生成 AI 出貨錨點 FY2025 −10%／＋10% 高案",
+  "value": -0.00157295105656496,
+  "source": "Sens!C2544"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "AI 出貨中 HBM 比重 45%／52% 低案",
+  "value": -0.000253457747386276,
+  "source": "Sens!B2545"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "AI 出貨中 HBM 比重 45%／52% 高案",
+  "value": 0.000341338564317173,
+  "source": "Sens!C2545"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "已裝機產能汰換比例 5%／15% 低案",
+  "value": -0.0193664104477527,
+  "source": "Sens!B2546"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "已裝機產能汰換比例 5%／15% 高案",
+  "value": 0.0168185866151378,
+  "source": "Sens!C2546"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "混合鍵合對每道 HBM 工序裝置支出 −20%／＋30% 低案",
+  "value": -0.0116192759141116,
+  "source": "Sens!B2547"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "混合鍵合對每道 HBM 工序裝置支出 −20%／＋30% 高案",
+  "value": 0.007806208908266,
+  "source": "Sens!C2547"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "每個堆疊額外研削／切割工序 2／4 低案",
+  "value": 0.00209845241133944,
+  "source": "Sens!B2548"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "每個堆疊額外研削／切割工序 2／4 高案",
+  "value": -0.00184643009863539,
+  "source": "Sens!C2548"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "CY2030–31 研削需求年增 0%／20% 低案",
+  "value": -0.0249237700108207,
+  "source": "Sens!B2549"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "CY2030–31 研削需求年增 0%／20% 高案",
+  "value": 0.0357268157956359,
+  "source": "Sens!C2549"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "非 AI 裝置營收年增 0%／12% 低案",
+  "value": -0.0627518968299234,
+  "source": "Sens!B2550"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "非 AI 裝置營收年增 0%／12% 高案",
+  "value": 0.0692535250183,
+  "source": "Sens!C2550"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "非 AI 消耗品年增 0%／10% 低案",
+  "value": -0.0209139856557833,
+  "source": "Sens!B2551"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "非 AI 消耗品年增 0%／10% 高案",
+  "value": 0.0236103738384521,
+  "source": "Sens!C2551"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "消耗品中 AI 工序比例 10%／40% 低案",
+  "value": -0.0345579189206271,
+  "source": "Sens!B2552"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "消耗品中 AI 工序比例 10%／40% 高案",
+  "value": 0.0259092123047298,
+  "source": "Sens!C2552"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "市占 FY2029 下滑 10 個百分點 低案",
+  "value": -0.0640034556439855,
+  "source": "Sens!B2553"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "稅前 ÷ 營業利益 0.97／1.00 低案",
+  "value": -0.0142236669368847,
+  "source": "Sens!B2554"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "稅前 ÷ 營業利益 0.97／1.00 高案",
+  "value": 0.00711183346844413,
+  "source": "Sens!C2554"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "FY2026 第四季營收 ÷ 第三季 持平／＋22% 低案",
+  "value": -0.02085576562013,
+  "source": "Sens!B2555"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "FY2026 第四季營收 ÷ 第三季 持平／＋22% 高案",
+  "value": 0.0251203375318041,
+  "source": "Sens!C2555"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.108773799691494,
+  "source": "Sens!B2556"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.166686494369659,
+  "source": "Sens!C2556"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0225112252745889,
+  "source": "Sens!B2557"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0190270725677437,
+  "source": "Sens!C2557"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.037457396581366,
+  "source": "Sens!B2558"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0275247679374591,
+  "source": "Sens!C2558"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0334671353223679,
+  "source": "Sens!B2559"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0253074129936889,
+  "source": "Sens!C2559"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00125759411534621,
+  "source": "Sens!B2560"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.0,
+  "source": "Sens!C2560"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0110432710727666,
+  "source": "Sens!C2561"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00444687679636879,
+  "source": "Sens!B2562"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0044468767963689,
+  "source": "Sens!C2562"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00220996808731,
+  "source": "Sens!B2563"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0012984824603075,
+  "source": "Sens!C2563"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.000660247240911294,
+  "source": "Sens!B2564"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0204274845317263,
+  "source": "Sens!C2565"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0326877231531044,
+  "source": "Sens!B2566"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.163257210700649,
+  "source": "Sens!B2567"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.163257210700649,
+  "source": "Sens!C2567"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0455833427217169,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.23507309273366,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.41954394983376,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 3.04518164011401,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.80525993255403,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Disco",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": 7.10060703568161e-08,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 1249.84,
+  "source": "PL!C17"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 1548.28555816522,
+  "source": "PL!D17"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 1922.44386539124,
+  "source": "PL!E17"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 1942.77365806427,
+  "source": "PL!F17"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 1994.92752230345,
+  "source": "PL!G17"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1249.84,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 1548.28555816522,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 1796.56027470966,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 1418.81802335213,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 1562.23130359315,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 1249.84,
+  "source": "PL!C53"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 1548.28555816522,
+  "source": "PL!D53"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 1831.07735668248,
+  "source": "PL!E53"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 1349.37672384852,
+  "source": "PL!F53"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 1408.67787384377,
+  "source": "PL!G53"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 0.23878701126961865,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 0.1603546033450416,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": -0.21025860177086264,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": 0.10107940403956017,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 307.554,
+  "source": "PL!C286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 393.313,
+  "source": "PL!D286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 436.889,
+  "source": "PL!E286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 535.1862,
+  "source": "PL!F286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 577.666500683198,
+  "source": "PL!G286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 480.629805309361,
+  "source": "PL!H286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 517.88326577946,
+  "source": "PL!I286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 551.549018736402,
+  "source": "PL!J286"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 98.912,
+  "source": "PL!C288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 115.743,
+  "source": "PL!D288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 130.412,
+  "source": "PL!E288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 157.1357164,
+  "source": "PL!F288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 153.516401854347,
+  "source": "PL!G288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 137.789437506159,
+  "source": "PL!H288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 144.068793477993,
+  "source": "PL!I288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 153.434194390755,
+  "source": "PL!J288"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 208.642,
+  "source": "PL!C289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 277.57,
+  "source": "PL!D289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 306.477,
+  "source": "PL!E289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 378.0504836,
+  "source": "PL!F289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 424.150098828852,
+  "source": "PL!G289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 342.840367803202,
+  "source": "PL!H289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 373.814472301466,
+  "source": "PL!I289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 398.114824345647,
+  "source": "PL!J289"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.67839143695091,
+  "source": "PL!C290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.705722922964662,
+  "source": "PL!D290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.701498549974936,
+  "source": "PL!E290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.70639056761927,
+  "source": "PL!F290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.734247352628576,
+  "source": "PL!G290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.713314829866888,
+  "source": "PL!H290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.721812224882074,
+  "source": "PL!I290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.721812224882074,
+  "source": "PL!J290"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 87.151,
+  "source": "PL!C291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 110.736,
+  "source": "PL!D291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 121.487,
+  "source": "PL!E291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 139.4833836,
+  "source": "PL!F291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 153.907323811697,
+  "source": "PL!G291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 129.418460799833,
+  "source": "PL!H291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 138.820006129211,
+  "source": "PL!I291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 156.186556084216,
+  "source": "PL!J291"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 121.49,
+  "source": "PL!C292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 166.834,
+  "source": "PL!D292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 184.989,
+  "source": "PL!E292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 238.5671,
+  "source": "PL!F292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 270.242775017154,
+  "source": "PL!G292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 213.421907003369,
+  "source": "PL!H292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 234.994466172256,
+  "source": "PL!I292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 241.928268261431,
+  "source": "PL!J292"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.395020061517652,
+  "source": "PL!C293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.42417616503904,
+  "source": "PL!D293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.423423340940147,
+  "source": "PL!E293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.445764670314743,
+  "source": "PL!F293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.467817979227706,
+  "source": "PL!G293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.444046342207177,
+  "source": "PL!H293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.453759527870762,
+  "source": "PL!I293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.438634210275069,
+  "source": "PL!J293"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": -6.914,
+  "source": "PL!C294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 1.31199999999998,
+  "source": "PL!D294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -1.178,
+  "source": "PL!E294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -7.99935243755317,
+  "source": "PL!F294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -2.70242775017152,
+  "source": "PL!G294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -2.13421907003368,
+  "source": "PL!H294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -2.34994466172256,
+  "source": "PL!I294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -2.41928268261429,
+  "source": "PL!J294"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 114.576,
+  "source": "PL!C295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 168.146,
+  "source": "PL!D295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 183.811,
+  "source": "PL!E295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 230.567747562447,
+  "source": "PL!F295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 267.540347266983,
+  "source": "PL!G295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 211.287687933336,
+  "source": "PL!H295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 232.644521510533,
+  "source": "PL!I295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 239.508985578817,
+  "source": "PL!J295"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 30.364,
+  "source": "PL!C296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 44.07,
+  "source": "PL!D296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 48.207,
+  "source": "PL!E296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 62.6083661731068,
+  "source": "PL!F296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 72.6479058968765,
+  "source": "PL!G296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 57.373058781418,
+  "source": "PL!H296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 63.1722933709702,
+  "source": "PL!I296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 65.0362699440719,
+  "source": "PL!J296"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2023",
+  "value": 84.205,
+  "source": "PL!C297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2024",
+  "value": 123.891,
+  "source": "PL!D297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2025",
+  "value": 135.521,
+  "source": "PL!E297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2026",
+  "value": 167.95938138934,
+  "source": "PL!F297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2027",
+  "value": 194.892441370106,
+  "source": "PL!G297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2028",
+  "value": 153.914629151918,
+  "source": "PL!H297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2029",
+  "value": 169.472228139563,
+  "source": "PL!I297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2030",
+  "value": 174.472715634745,
+  "source": "PL!J297"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2023",
+  "value": 108.331510761749,
+  "source": "PL!C299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2024",
+  "value": 108.366425834893,
+  "source": "PL!D299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2025",
+  "value": 108.431323,
+  "source": "PL!E299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2026",
+  "value": 108.480881,
+  "source": "PL!F299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2027",
+  "value": 108.480881,
+  "source": "PL!G299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2028",
+  "value": 108.480881,
+  "source": "PL!H299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2029",
+  "value": 108.480881,
+  "source": "PL!I299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2030",
+  "value": 108.480881,
+  "source": "PL!J299"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2023",
+  "value": 777.29,
+  "source": "PL!C300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2024",
+  "value": 1143.26,
+  "source": "PL!D300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2025",
+  "value": 1249.84,
+  "source": "PL!E300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2026",
+  "value": 1548.28555816522,
+  "source": "PL!F300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2027",
+  "value": 1796.56027470966,
+  "source": "PL!G300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2028",
+  "value": 1418.81802335213,
+  "source": "PL!H300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2029",
+  "value": 1562.23130359315,
+  "source": "PL!I300"
+ },
+ {
+  "page": "Disco",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2030",
+  "value": 1608.32686853589,
+  "source": "PL!J300"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 436.889,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 535.1862,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 577.666500683198,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 480.629805309361,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 517.88326577946,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置（情境 B） FY2025",
+  "value": 36.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置（情境 B） FY2026",
+  "value": 49.2309659486729,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置（情境 B） FY2027",
+  "value": 54.2860557955056,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置（情境 B） FY2028",
+  "value": 15.3102652306822,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置（情境 B） FY2029",
+  "value": 17.7421933379784,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置（情境 B） FY2025",
+  "value": 39.0,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置（情境 B） FY2026",
+  "value": 59.2712414972339,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置（情境 B） FY2027",
+  "value": 61.8710921862467,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置（情境 B） FY2028",
+  "value": 15.054839113996,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置（情境 B） FY2029",
+  "value": 24.4016194941465,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置（情境 B） FY2025",
+  "value": 195.87118,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置（情境 B） FY2026",
+  "value": 219.54915798762,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置（情境 B） FY2027",
+  "value": 232.722107466877,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置（情境 B） FY2028",
+  "value": 232.722107466877,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置（情境 B） FY2029",
+  "value": 246.68543391489,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品（情境 B） FY2025",
+  "value": 91.74669,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品（情境 B） FY2026",
+  "value": 116.153180566473,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品（情境 B） FY2027",
+  "value": 130.583940118425,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品（情境 B） FY2028",
+  "value": 135.835526595214,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品（情境 B） FY2029",
+  "value": 141.013863849937,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "その他（情境 B） FY2025",
+  "value": 74.27113,
+  "source": "PL!C28"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "その他（情境 B） FY2026",
+  "value": 90.981654,
+  "source": "PL!D28"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "その他（情境 B） FY2027",
+  "value": 98.2033051161437,
+  "source": "PL!E28"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "その他（情境 B） FY2028",
+  "value": 81.7070669025914,
+  "source": "PL!F28"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "その他（情境 B） FY2029",
+  "value": 88.0401551825082,
+  "source": "PL!G28"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置 營收變動 FY2026→FY2028（基準）",
+  "value": -33.920700717990705,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置 營收變動 FY2026→FY2028（基準）",
+  "value": -44.216402383237906,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置 營收變動 FY2026→FY2028（基準）",
+  "value": 13.172949479257,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品 營收變動 FY2026→FY2028（基準）",
+  "value": 19.682346028740994,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "其他 營收變動 FY2026→FY2028（基準）",
+  "value": -9.274587097408613,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": -54.55639469063897,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "HBM 裝置 占營收（2028，基準）",
+  "value": 0.0318545896687111,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "先進封裝裝置 占營收（2028，基準）",
+  "value": 0.031323149225641216,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "非 AI 裝置 占營收（2028，基準）",
+  "value": 0.4842024046284097,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "消耗品 占營收（2028，基準）",
+  "value": 0.28261985647723703,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖6",
+  "label": "其他 占營收（2028，基準）",
+  "value": 0.17000000000000004,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 A） FY2025",
+  "value": 36.0,
+  "source": "PL!C6"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 A） FY2026",
+  "value": 49.2309659486729,
+  "source": "PL!D6"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 A） FY2027",
+  "value": 65.2841373417308,
+  "source": "PL!E6"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 A） FY2028",
+  "value": 51.2300457248019,
+  "source": "PL!F6"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 A） FY2029",
+  "value": 31.1372113702068,
+  "source": "PL!G6"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 B） FY2025",
+  "value": 36.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 B） FY2026",
+  "value": 49.2309659486729,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 B） FY2027",
+  "value": 54.2860557955056,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 B） FY2028",
+  "value": 15.3102652306822,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 B） FY2029",
+  "value": 17.7421933379784,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 C） FY2025",
+  "value": 36.0,
+  "source": "PL!C42"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 C） FY2026",
+  "value": 49.2309659486729,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 C） FY2027",
+  "value": 58.6846410923888,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 C） FY2028",
+  "value": 28.8052385536409,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 8",
+  "label": "HBM 裝置（情境 C） FY2029",
+  "value": 19.112206593457,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 A） FY2025",
+  "value": 39.0,
+  "source": "PL!C7"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 A） FY2026",
+  "value": 59.2712414972339,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 A） FY2027",
+  "value": 70.4542470593207,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 A） FY2028",
+  "value": 45.537997771734,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 A） FY2029",
+  "value": 43.8097650520619,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 B） FY2025",
+  "value": 39.0,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 B） FY2026",
+  "value": 59.2712414972339,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 B） FY2027",
+  "value": 61.8710921862467,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 B） FY2028",
+  "value": 15.054839113996,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 B） FY2029",
+  "value": 24.4016194941465,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 C） FY2025",
+  "value": 39.0,
+  "source": "PL!C43"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 C） FY2026",
+  "value": 59.2712414972339,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 C） FY2027",
+  "value": 65.8072218296607,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 C） FY2028",
+  "value": 27.3227986630404,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 9",
+  "label": "先進封裝裝置（情境 C） FY2029",
+  "value": 26.2858590312372,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2025",
+  "value": 0.423425629851061,
+  "source": "PL!C15"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2026",
+  "value": 0.445764670314743,
+  "source": "PL!D15"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2027",
+  "value": 0.474614710924391,
+  "source": "PL!E15"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2028",
+  "value": 0.475669582669431,
+  "source": "PL!F15"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2029",
+  "value": 0.478325060433404,
+  "source": "PL!G15"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2025",
+  "value": 0.423425629851061,
+  "source": "PL!C33"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2026",
+  "value": 0.445764670314743,
+  "source": "PL!D33"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2027",
+  "value": 0.467817979227706,
+  "source": "PL!E33"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2028",
+  "value": 0.444046342207177,
+  "source": "PL!F33"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2029",
+  "value": 0.453759527870762,
+  "source": "PL!G33"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2025",
+  "value": 0.423425629851061,
+  "source": "PL!C51"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2026",
+  "value": 0.445764670314743,
+  "source": "PL!D51"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2027",
+  "value": 0.469728885950886,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2028",
+  "value": 0.43129227785298,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2029",
+  "value": 0.435613875570572,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：基準（加速器顆數續增）",
+  "source": "PL!A70"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：2028 顆數 ×0.65、2029 ×0.56；非 AI FY2028 持平",
+  "source": "PL!A131"
+ },
+ {
+  "page": "Disco",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：2028–29 顆數 ×0.6；非 AI FY2028 −12%、毛利率下調",
+  "source": "PL!A192"
+ },
+ {
+  "page": "Disco",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘對照 上半實績 × 2",
+  "value": 1481.68,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Disco",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘 模型基準 上半實績 × 2",
+  "value": 1548.28555816522,
+  "source": "Recon!E10"
+ },
+ {
+  "page": "Disco",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘差距（基準）上半實績 × 2",
+  "value": 0.0449527280959598,
+  "source": "Recon!F10"
+ },
+ {
+  "page": "Disco",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 54.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Disco",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Disco",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.5773512634610414,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

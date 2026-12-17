@@ -1,0 +1,4832 @@
+[
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "股價",
+  "value": 345.82,
+  "source": "Val!C12"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "股價日",
+  "value": "2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；前版 2026-11-13 收盤 390.22",
+  "source": "README!B16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 83.4526723550989,
+  "source": "Val!C11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.758681764053268,
+  "source": "Val!C13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力放空",
+  "source": "Val!C17"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "估值評等",
+  "value": "強力放空",
+  "source": "Val!C14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "DCF 目標價（情境加權）",
+  "value": 37.0034601637518,
+  "source": "Val!C9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "分部加總目標價（情境加權）",
+  "value": 129.901884546446,
+  "source": "Val!C10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 412.48,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "共識日期",
+  "value": "2026-11-14（財報後；對照值，v0.3.1 起未更新）",
+  "source": "README!B20"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "DCF 樂觀（A）",
+  "value": 105.558411575742,
+  "source": "Val!C4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "DCF 基準（B）",
+  "value": 21.2277145396326,
+  "source": "Val!D4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "DCF 保守（C）",
+  "value": 0.0,
+  "source": "Val!E4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "分部加總 樂觀（A）",
+  "value": 190.725561268723,
+  "source": "Val!C5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "分部加總 基準（B）",
+  "value": 118.224053523716,
+  "source": "Val!D5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "分部加總 保守（C）",
+  "value": 92.4338698696294,
+  "source": "Val!E5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.25,
+  "source": "Val!C6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "Val!D6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.25,
+  "source": "Val!E6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境目標價 樂觀（A）",
+  "value": 148.141986422232,
+  "source": "Val!C7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境目標價 基準（B）",
+  "value": 69.7258840316744,
+  "source": "Val!D7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "情境目標價 保守（C）",
+  "value": 46.2169349348147,
+  "source": "Val!E7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "FY2026–FY2030 自由現金流合計 樂觀（A）",
+  "value": -28553.1561567844,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "FY2026–FY2030 自由現金流合計 基準（B）",
+  "value": -46290.4303098809,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "FY2026–FY2030 自由現金流合計 保守（C）",
+  "value": -49193.2562346756,
+  "source": "Val!E15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "收支關卡判定",
+  "value": "不通過",
+  "source": "Val!D16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "升一級所需目標價",
+  "value": 172.91,
+  "source": "Val!C20"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "評價日淨現金與投資",
+  "value": 39134.0,
+  "source": "Val!C33"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "股權市值（股價 × 稀釋股數）",
+  "value": 1224548.62,
+  "source": "DCF!C6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "評價股數",
+  "value": 3541.0,
+  "source": "SOTP!D20"
+ },
+ {
+  "page": "Tesla",
+  "fig": "資料狀態",
+  "label": "模型標題",
+  "value": "Tesla（TSLA）個股模型 v0.5｜build_id v0.5-08103ec776｜資料截止日 2026-11-16（股價 2026-11-20）｜成品日 2026-12-02｜股價基準日 2026-11-20",
+  "source": "README!A1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "資料狀態",
+  "label": "模型狀態",
+  "value": "build_id v0.5-08103ec776；模型狀態 CURRENT",
+  "source": "README!B13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Optimus 份額 ×0.25 的加權目標價",
+  "value": 65.3369689521578,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Optimus 份額 ×2 的加權目標價",
+  "value": 108.658446389753,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "FSD 營收 ×0.6 的加權目標價",
+  "value": 69.1214776871547,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "FSD 營收 ×1.4 的加權目標價",
+  "value": 97.9471384820128,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Robotaxi 營收 ×0.5 的加權目標價",
+  "value": 76.0894987304442,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Robotaxi 營收 ×1.5 的加權目標價",
+  "value": 90.8158459797537,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.7586817640532679,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "量：Optimus 市占加倍 上檔",
+  "value": -0.6857947880696518,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "量：FSD 營收多四成 上檔",
+  "value": -0.7167684388351951,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "量：Robotaxi 營收多五成 上檔",
+  "value": -0.7373898387029272,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "量：Optimus 市占只剩四分之一 上檔",
+  "value": -0.8110665405350824,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "只看樂觀情境 上檔",
+  "value": -0.571621113809982,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "樂觀情境、只用分部加總（算過的最高值） 上檔",
+  "value": -0.44848313784997107,
+  "source": "本頁計算：目標價 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "情境與方法區間最高",
+  "value": 190.725561268723,
+  "source": "Val!C27"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "敏感度表有評等的格數",
+  "value": 61.0,
+  "source": "本頁計算：Sens!H5:I37 非空格數"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "2035 年價值 車輛業務（不含 FSD、Robotaxi）（基準）",
+  "value": 255099.309261281,
+  "source": "SOTP!D5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "2035 年價值 FSD（基準）",
+  "value": 669739.082442121,
+  "source": "SOTP!D8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "2035 年價值 能源與服務（基準）",
+  "value": 155942.290927527,
+  "source": "SOTP!D10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "2035 年價值 Optimus（基準）",
+  "value": 394462.901439645,
+  "source": "SOTP!D13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "2035 年價值合計（不含 Robotaxi，基準）",
+  "value": 1475243.58407057,
+  "source": "SOTP!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "FSD 占 2035 年價值",
+  "value": 0.4539854229320839,
+  "source": "本頁計算：SOTP!D8 ÷ SOTP!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "Optimus 占 2035 年價值",
+  "value": 0.267388318579378,
+  "source": "本頁計算：SOTP!D13 ÷ SOTP!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "Robotaxi 分部價值現值 樂觀（A）",
+  "value": 164108.110785864,
+  "source": "SOTP!C16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "Robotaxi 分部價值現值 基準（B）",
+  "value": -630.370458410168,
+  "source": "SOTP!D16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "Robotaxi 分部價值現值 保守（C）",
+  "value": -6912.81259008888,
+  "source": "SOTP!E16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "支持現價所需 Robotaxi 價值增加（十億美元）",
+  "value": 1615.72644728799,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "升一級所需 Robotaxi 價值增加（十億美元）",
+  "value": 550.901560331469,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "命題",
+  "label": "Robotaxi 分部價值占加權目標價",
+  "value": 0.0758549715494434,
+  "source": "Val!C25"
+ },
+ {
+  "page": "Tesla",
+  "fig": "收支",
+  "label": "基準情境最低單年自由現金流",
+  "value": -15800.4752841221,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "上檔歸因：現金流折現",
+  "value": -0.446498958759251,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "上檔歸因：分部加總",
+  "value": -0.312182805294017,
+  "source": "Val!C23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "折現率（WACC）",
+  "value": 0.127164884138629,
+  "source": "DCF!C9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "DCF!C10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "分部加總折現率",
+  "value": 0.15,
+  "source": "In!E114"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E156"
+ },
+ {
+  "page": "Tesla",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 4.942681742351631,
+  "source": "本頁計算：Recon!C4 ÷ Val!C11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 292290.612756374,
+  "source": "DCF!C33"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 27515.2320789845,
+  "source": "DCF!C62"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": -64991.8937742985,
+  "source": "DCF!C91"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "明確期自由現金流現值 樂觀（A）",
+  "value": 45692.7252151697,
+  "source": "DCF!C30"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "明確期自由現金流現值 基準（B）",
+  "value": -48970.1631525817,
+  "source": "DCF!C59"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "明確期自由現金流現值 保守（C）",
+  "value": -79219.1154583121,
+  "source": "DCF!C88"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "情境目標價相對現價 0",
+  "value": -0.571621113809982,
+  "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "情境目標價相對現價 1",
+  "value": -0.7983752124467226,
+  "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表2",
+  "label": "情境目標價相對現價 2",
+  "value": -0.8663555175096446,
+  "source": "本頁計算：Val!C7:E7 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "汽車毛利率 ±3 個百分點 低案相對基準",
+  "value": -0.035352111050477864,
+  "source": "本頁計算：Sens!D12 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "汽車毛利率 ±3 個百分點 高案相對基準",
+  "value": 0.035352111050479085,
+  "source": "本頁計算：Sens!E12 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "FSD 營收 ×0.6／×1.4 低案相對基準",
+  "value": -0.17172840921095534,
+  "source": "本頁計算：Sens!D13 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "FSD 營收 ×0.6／×1.4 高案相對基準",
+  "value": 0.17368486494043722,
+  "source": "本頁計算：Sens!E13 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Robotaxi 營收 ×0.5／×1.5 低案相對基準",
+  "value": -0.08823172963621462,
+  "source": "本頁計算：Sens!D14 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Robotaxi 營收 ×0.5／×1.5 高案相對基準",
+  "value": 0.08823172963621606,
+  "source": "本頁計算：Sens!E14 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 市占 ×0.25／×2 低案相對基準",
+  "value": -0.21707757093574054,
+  "source": "本頁計算：Sens!D15 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 市占 ×0.25／×2 高案相對基準",
+  "value": 0.30203675117078554,
+  "source": "本頁計算：Sens!E15 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 2027 年售價 3 萬／6 萬美元 低案相對基準",
+  "value": 0.06180567953596339,
+  "source": "本頁計算：Sens!D16 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 2027 年售價 3 萬／6 萬美元 高案相對基準",
+  "value": -0.10634612509692454,
+  "source": "本頁計算：Sens!E16 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 2035 年售價 1.8 萬／3.5 萬美元 低案相對基準",
+  "value": -0.15982119606167278,
+  "source": "本頁計算：Sens!D17 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 2035 年售價 1.8 萬／3.5 萬美元 高案相對基準",
+  "value": 0.24106801127876554,
+  "source": "本頁計算：Sens!E17 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 每台材料成本 3.5 萬／6.5 萬美元 低案相對基準",
+  "value": 0.0249767458474055,
+  "source": "本頁計算：Sens!D18 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 每台材料成本 3.5 萬／6.5 萬美元 高案相對基準",
+  "value": -0.012488372923702085,
+  "source": "本頁計算：Sens!E18 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 成本學習率 10%／25% 低案相對基準",
+  "value": -0.06522133585417456,
+  "source": "本頁計算：Sens!D19 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 成本學習率 10%／25% 高案相對基準",
+  "value": 0.05229089944572962,
+  "source": "本頁計算：Sens!E19 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 製造附加成本 低案相對基準",
+  "value": 0.005723837590030367,
+  "source": "本頁計算：Sens!D20 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 製造附加成本 高案相對基準",
+  "value": -0.011447675180059402,
+  "source": "本頁計算：Sens!E20 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 銷售服務費用 低案相對基準",
+  "value": 0.005574025566393859,
+  "source": "本頁計算：Sens!D21 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 銷售服務費用 高案相對基準",
+  "value": -0.007432034088523665,
+  "source": "本頁計算：Sens!E21 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 每台產能的資本支出 低案相對基準",
+  "value": 0.0016854500498726388,
+  "source": "本頁計算：Sens!D22 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "Optimus 每台產能的資本支出 高案相對基準",
+  "value": -0.00421362512468082,
+  "source": "本頁計算：Sens!E22 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2026 年資本支出 190／220 億美元 低案相對基準",
+  "value": 0.0007544694361780735,
+  "source": "本頁計算：Sens!D23 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2026 年資本支出 190／220 億美元 高案相對基準",
+  "value": -0.0015089388723534825,
+  "source": "本頁計算：Sens!E23 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2027 年資本支出占營收 18%／32% 低案相對基準",
+  "value": 0.03184153440333959,
+  "source": "本頁計算：Sens!D24 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2027 年資本支出占營收 18%／32% 高案相對基準",
+  "value": -0.031841534403338256,
+  "source": "本頁計算：Sens!E24 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2035 年資本支出占營收 6%／10% 低案相對基準",
+  "value": 0.012707753431698388,
+  "source": "本頁計算：Sens!D25 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "2035 年資本支出占營收 6%／10% 高案相對基準",
+  "value": -0.012707753431697055,
+  "source": "本頁計算：Sens!E25 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "設備折舊年限 6／10 年 低案相對基準",
+  "value": 0.0249746513969622,
+  "source": "本頁計算：Sens!D26 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "設備折舊年限 6／10 年 高案相對基準",
+  "value": -0.017483724163112946,
+  "source": "本頁計算：Sens!E26 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "營運資金 低案相對基準",
+  "value": 0.010687596440060565,
+  "source": "本頁計算：Sens!D27 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "營運資金 高案相對基準",
+  "value": -0.0213751928801188,
+  "source": "本頁計算：Sens!E27 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖3",
+  "label": "晶片廠額外資本支出（每年 150 億美元，兩年） 高案相對基準",
+  "value": -0.021784018123459425,
+  "source": "本頁計算：Sens!E28 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "β 1.26／1.86 低案相對基準",
+  "value": 0.053934871835426446,
+  "source": "本頁計算：Sens!D5 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "β 1.26／1.86 高案相對基準",
+  "value": -0.040794859702448893,
+  "source": "本頁計算：Sens!E5 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "股權風險溢酬 4%／6% 低案相對基準",
+  "value": 0.05627942452307377,
+  "source": "本頁計算：Sens!D6 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "股權風險溢酬 4%／6% 高案相對基準",
+  "value": -0.04212229413893087,
+  "source": "本頁計算：Sens!E6 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "折現率 ±1 個百分點 低案相對基準",
+  "value": 0.03677590233604522,
+  "source": "本頁計算：Sens!D7 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "折現率 ±1 個百分點 高案相對基準",
+  "value": -0.03029272866165955,
+  "source": "本頁計算：Sens!E7 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "永續成長率 2%／4% 低案相對基準",
+  "value": -0.0018506831275014735,
+  "source": "本頁計算：Sens!D8 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "永續成長率 2%／4% 高案相對基準",
+  "value": 0.0018506831275029167,
+  "source": "本頁計算：Sens!E8 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "新投資報酬率高於折現率 5 個百分點 高案相對基準",
+  "value": 0.01661015050523207,
+  "source": "本頁計算：Sens!E9 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "終值改用另一種算法 高案相對基準",
+  "value": 0.031203909905436422,
+  "source": "本頁計算：Sens!E10 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "稅率 20% 低案相對基準",
+  "value": 0.020310973068983218,
+  "source": "本頁計算：Sens!D11 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "執行長獎酬股數 低案相對基準",
+  "value": 0.0,
+  "source": "本頁計算：Sens!D29 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "執行長獎酬股數 高案相對基準",
+  "value": 0.0,
+  "source": "本頁計算：Sens!E29 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "分部加總折現率 12%／18% 低案相對基準",
+  "value": 0.18668400682402986,
+  "source": "本頁計算：Sens!D30 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "分部加總折現率 12%／18% 高案相對基準",
+  "value": -0.14333771345182966,
+  "source": "本頁計算：Sens!E30 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "分部加總折現年數 9 年 低案相對基準",
+  "value": 0.1053662642519686,
+  "source": "本頁計算：Sens!D31 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "車輛業務本益比 8／16 倍 低案相對基準",
+  "value": -0.0408988685826831,
+  "source": "本頁計算：Sens!D32 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "車輛業務本益比 8／16 倍 高案相對基準",
+  "value": 0.04089886858268432,
+  "source": "本頁計算：Sens!E32 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "車輛業務淨利率 8%／14% 低案相對基準",
+  "value": -0.0408988685826831,
+  "source": "本頁計算：Sens!D33 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "車輛業務淨利率 8%／14% 高案相對基準",
+  "value": 0.02044943429134216,
+  "source": "本頁計算：Sens!E33 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "能源與服務本益比 10／20 倍 低案相對基準",
+  "value": -0.025001491699825906,
+  "source": "本頁計算：Sens!D34 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "能源與服務本益比 10／20 倍 高案相對基準",
+  "value": 0.025001491699827127,
+  "source": "本頁計算：Sens!E34 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "能源與服務淨利率 10%／18% 低案相對基準",
+  "value": -0.025001491699825906,
+  "source": "本頁計算：Sens!D35 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "能源與服務淨利率 10%／18% 高案相對基準",
+  "value": 0.015000895019896987,
+  "source": "本頁計算：Sens!E35 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "成長業務市銷率係數 0.5／1.0 低案相對基準",
+  "value": -0.18927775531209678,
+  "source": "本頁計算：Sens!D36 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "成長業務市銷率係數 0.5／1.0 高案相對基準",
+  "value": 0.12618517020806586,
+  "source": "本頁計算：Sens!E36 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "現金流折現權重 30%／70% 低案相對基準",
+  "value": 0.22263738658338972,
+  "source": "本頁計算：Sens!D37 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "現金流折現權重 30%／70% 高案相對基準",
+  "value": -0.22263738658338583,
+  "source": "本頁計算：Sens!E37 ÷ Val!C11 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "權重 30% 的目標價",
+  "value": 102.032357231638,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖4",
+  "label": "權重 70% 的目標價",
+  "value": 64.8729874785601,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "支持現價所需基準情境 Robotaxi 價值",
+  "value": 1615.09607682958,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "反向",
+  "label": "升一級所需基準情境 Robotaxi 價值",
+  "value": 550.271189873059,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表3",
+  "label": "所需價值 ÷ 市值",
+  "value": 1.3194465461795954,
+  "source": "本頁計算：Recon!C15 × 1000 ÷ DCF!C6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表3",
+  "label": "升一級所需價值 ÷ 市值",
+  "value": 0.4498813287882918,
+  "source": "本頁計算：Recon!C16 × 1000 ÷ DCF!C6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2025",
+  "value": 94826.6903888117,
+  "source": "PL!C43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2026",
+  "value": 105343.423046191,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2027",
+  "value": 110920.90043789,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2028",
+  "value": 125334.647196457,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2029",
+  "value": 141242.504683367,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 rev FY2030",
+  "value": 164128.938696329,
+  "source": "PL!H43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2025",
+  "value": 17093.6903888117,
+  "source": "PL!C45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2026",
+  "value": 19806.3301787245,
+  "source": "PL!D45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2027",
+  "value": 20599.3215772416,
+  "source": "PL!E45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2028",
+  "value": 24599.6593249639,
+  "source": "PL!F45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2029",
+  "value": 29822.6235266815,
+  "source": "PL!G45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 gp FY2030",
+  "value": 38371.9230575411,
+  "source": "PL!H45"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2025",
+  "value": 12739.0,
+  "source": "PL!C47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2026",
+  "value": 17635.0262870859,
+  "source": "PL!D47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2027",
+  "value": 21738.7401429018,
+  "source": "PL!E47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2028",
+  "value": 25852.5685929857,
+  "source": "PL!F47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2029",
+  "value": 29553.2203996484,
+  "source": "PL!G47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 opex FY2030",
+  "value": 34726.1097199145,
+  "source": "PL!H47"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2025",
+  "value": 4354.69038881165,
+  "source": "PL!C48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2026",
+  "value": 2171.30389163855,
+  "source": "PL!D48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2027",
+  "value": -1139.41856566023,
+  "source": "PL!E48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2028",
+  "value": -1252.90926802182,
+  "source": "PL!F48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2029",
+  "value": 269.403127033056,
+  "source": "PL!G48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ebit FY2030",
+  "value": 3645.81333762665,
+  "source": "PL!H48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2025",
+  "value": 923.0,
+  "source": "PL!C49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2026",
+  "value": 1331.0,
+  "source": "PL!D49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2027",
+  "value": 1420.0,
+  "source": "PL!E49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2028",
+  "value": 1420.0,
+  "source": "PL!F49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2029",
+  "value": 1420.0,
+  "source": "PL!G49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 non FY2030",
+  "value": 1420.0,
+  "source": "PL!H49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2025",
+  "value": 5277.69038881165,
+  "source": "PL!C50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2026",
+  "value": 3502.30389163855,
+  "source": "PL!D50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2027",
+  "value": 280.581434339772,
+  "source": "PL!E50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2028",
+  "value": 167.09073197818,
+  "source": "PL!F50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2029",
+  "value": 1689.40312703306,
+  "source": "PL!G50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 pbt FY2030",
+  "value": 5065.81333762665,
+  "source": "PL!H50"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2025",
+  "value": 1423.0,
+  "source": "PL!C51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2026",
+  "value": 727.326420348212,
+  "source": "PL!D51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2027",
+  "value": 70.1453585849431,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2028",
+  "value": 41.772682994545,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2029",
+  "value": 422.350781758264,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 tax FY2030",
+  "value": 1266.45333440666,
+  "source": "PL!H51"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2025",
+  "value": 61.0,
+  "source": "PL!C52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2026",
+  "value": 52.4423475594015,
+  "source": "PL!D52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2027",
+  "value": 4.44951901471654,
+  "source": "PL!E52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2028",
+  "value": 2.64975974219129,
+  "source": "PL!F52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2029",
+  "value": 26.7909077980988,
+  "source": "PL!G52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 mi FY2030",
+  "value": 80.3347264362435,
+  "source": "PL!H52"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2025",
+  "value": 3793.69038881165,
+  "source": "PL!C53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2026",
+  "value": 2722.53512373093,
+  "source": "PL!D53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2027",
+  "value": 205.986556740113,
+  "source": "PL!E53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2028",
+  "value": 122.668289241444,
+  "source": "PL!F53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2029",
+  "value": 1240.26143747669,
+  "source": "PL!G53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 ni FY2030",
+  "value": 3719.02527678374,
+  "source": "PL!H53"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2025",
+  "value": 3526.25,
+  "source": "PL!C54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2026",
+  "value": 3540.0,
+  "source": "PL!D54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2027",
+  "value": 3541.0,
+  "source": "PL!E54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2028",
+  "value": 3541.0,
+  "source": "PL!F54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2029",
+  "value": 3541.0,
+  "source": "PL!G54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 sh FY2030",
+  "value": 3541.0,
+  "source": "PL!H54"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2025",
+  "value": 1.07584271926598,
+  "source": "PL!C55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2026",
+  "value": 0.76907771856806,
+  "source": "PL!D55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2027",
+  "value": 0.0581718601355868,
+  "source": "PL!E55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2028",
+  "value": 0.0346422731548838,
+  "source": "PL!F55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2029",
+  "value": 0.350257395503161,
+  "source": "PL!G55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "基準 eps FY2030",
+  "value": 1.05027542411289,
+  "source": "PL!H55"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 rev（四季合計）",
+  "value": 96750.803951599,
+  "source": "本頁計算：Non-GAAP!V2:Y2 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 gp（四季合計）",
+  "value": 17637.80395159899,
+  "source": "本頁計算：Non-GAAP!V4:Y4 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 opex（四季合計）",
+  "value": 8769.0,
+  "source": "本頁計算：Non-GAAP!V5:Y5 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 ebit（四季合計）",
+  "value": 8868.80395159899,
+  "source": "本頁計算：Non-GAAP!V6:Y6 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 non（四季合計）",
+  "value": 1082.0,
+  "source": "本頁計算：Non-GAAP!V7:Y7 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 pbt（四季合計）",
+  "value": 9950.80395159899,
+  "source": "本頁計算：Non-GAAP!V8:Y8 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 tax（四季合計）",
+  "value": -5001.0,
+  "source": "本頁計算：Non-GAAP!V9:Y9 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 mi（四季合計）",
+  "value": -23.0,
+  "source": "本頁計算：Non-GAAP!V11:Y11 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 ni（四季合計）",
+  "value": 14974.80395159899,
+  "source": "本頁計算：Non-GAAP!V12:Y12 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 rev（四季合計）",
+  "value": 97790.5464061727,
+  "source": "本頁計算：Non-GAAP!Z2:AC2 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 gp（四季合計）",
+  "value": 17550.54640617266,
+  "source": "本頁計算：Non-GAAP!Z4:AC4 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 opex（四季合計）",
+  "value": 10374.0,
+  "source": "本頁計算：Non-GAAP!Z5:AC5 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 ebit（四季合計）",
+  "value": 7176.54640617266,
+  "source": "本頁計算：Non-GAAP!Z6:AC6 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 non（四季合計）",
+  "value": 1914.0,
+  "source": "本頁計算：Non-GAAP!Z7:AC7 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 pbt（四季合計）",
+  "value": 9090.54640617266,
+  "source": "本頁計算：Non-GAAP!Z8:AC8 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 tax（四季合計）",
+  "value": 1837.0,
+  "source": "本頁計算：Non-GAAP!Z9:AC9 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 mi（四季合計）",
+  "value": 62.0,
+  "source": "本頁計算：Non-GAAP!Z11:AC11 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 ni（四季合計）",
+  "value": 7191.54640617266,
+  "source": "本頁計算：Non-GAAP!Z12:AC12 合計"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 稀釋股數（四季平均）",
+  "value": 3482.75,
+  "source": "本頁計算：Non-GAAP!V34:Y34 平均"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2023 每股盈餘",
+  "value": 4.299706826961163,
+  "source": "本頁計算：淨利 ÷ 四季平均稀釋股數"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 稀釋股數（四季平均）",
+  "value": 3494.75,
+  "source": "本頁計算：Non-GAAP!Z34:AC34 平均"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 每股盈餘",
+  "value": 2.05781426601979,
+  "source": "本頁計算：淨利 ÷ 四季平均稀釋股數"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2023",
+  "value": 0.09166646259638048,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2024",
+  "value": 0.07338691386757262,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2025",
+  "value": 0.045922623376988034,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2026",
+  "value": 0.020611670181692084,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2027",
+  "value": -0.010272352290344467,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2028",
+  "value": -0.009996511707237149,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2029",
+  "value": 0.0019073799890266423,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "營業利益率 FY2030",
+  "value": 0.022213104931922616,
+  "source": "本頁計算：營業利益 ÷ 營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2025",
+  "value": 1.07584271926598,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2026",
+  "value": 0.76907771856806,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2027",
+  "value": 0.062220692201989,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2028",
+  "value": 0.46812362895804,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2029",
+  "value": 2.16907797976487,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 樂觀 FY2030",
+  "value": 6.27891539405341,
+  "source": "PL!H26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2025",
+  "value": 1.07584271926598,
+  "source": "PL!C84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2026",
+  "value": 0.76907771856806,
+  "source": "PL!D84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2027",
+  "value": 0.0599167047982418,
+  "source": "PL!E84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2028",
+  "value": -0.00419591397368312,
+  "source": "PL!F84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2029",
+  "value": 0.126140423859801,
+  "source": "PL!G84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "每股盈餘 保守 FY2030",
+  "value": 0.269749399994477,
+  "source": "PL!H84"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖5",
+  "label": "現價 ÷ 2030 樂觀每股盈餘",
+  "value": 55.07639111167459,
+  "source": "本頁計算：Val!C12 ÷ PL!H26"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表4",
+  "label": "FY2024 年報營收",
+  "value": 97690.0,
+  "source": "Hist!F48"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2025",
+  "value": 64736.2588,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2026",
+  "value": 72639.4830750472,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2027",
+  "value": 79618.3734058404,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2028",
+  "value": 88096.1301782004,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2029",
+  "value": 98185.024007377,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2030",
+  "value": 108347.06551656,
+  "source": "PL!H35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2031",
+  "value": 119484.214817064,
+  "source": "PL!I35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2032",
+  "value": 131767.194249475,
+  "source": "PL!J35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2033",
+  "value": 145206.726968611,
+  "source": "PL!K35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2034",
+  "value": 160018.300456371,
+  "source": "PL!L35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第35列 FY2035",
+  "value": 176342.086631679,
+  "source": "PL!M35"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2025",
+  "value": 1993.0,
+  "source": "PL!C38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2026",
+  "value": 785.872901678657,
+  "source": "PL!D38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2027",
+  "value": 628.698321342926,
+  "source": "PL!E38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2028",
+  "value": 502.958657074341,
+  "source": "PL!F38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2029",
+  "value": 402.366925659473,
+  "source": "PL!G38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2030",
+  "value": 321.893540527578,
+  "source": "PL!H38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2031",
+  "value": 257.514832422062,
+  "source": "PL!I38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2032",
+  "value": 206.01186593765,
+  "source": "PL!J38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2033",
+  "value": 164.80949275012,
+  "source": "PL!K38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2034",
+  "value": 131.847594200096,
+  "source": "PL!L38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第38列 FY2035",
+  "value": 105.478075360077,
+  "source": "PL!M38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2025",
+  "value": 1712.0,
+  "source": "PL!C39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2026",
+  "value": 1427.96037296037,
+  "source": "PL!D39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2027",
+  "value": 1174.9883721562,
+  "source": "PL!E39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2028",
+  "value": 966.831923942052,
+  "source": "PL!F39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2029",
+  "value": 795.551676343926,
+  "source": "PL!G39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2030",
+  "value": 779.640642817047,
+  "source": "PL!H39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2031",
+  "value": 764.047829960706,
+  "source": "PL!I39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2032",
+  "value": 748.766873361492,
+  "source": "PL!J39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2033",
+  "value": 733.791535894262,
+  "source": "PL!K39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2034",
+  "value": 719.115705176377,
+  "source": "PL!L39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 車輛銷售、碳權、租賃 第39列 FY2035",
+  "value": 704.73339107285,
+  "source": "PL!M39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2025",
+  "value": 12530.0,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2026",
+  "value": 17150.622757903,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2027",
+  "value": 14172.4012177875,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2028",
+  "value": 16047.3474679369,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2029",
+  "value": 16476.1373445878,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2030",
+  "value": 19560.5986596729,
+  "source": "PL!H40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2031",
+  "value": 23756.0920684918,
+  "source": "PL!I40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2032",
+  "value": 28605.9806153682,
+  "source": "PL!J40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2033",
+  "value": 33776.0166841795,
+  "source": "PL!K40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2034",
+  "value": 39869.1895949812,
+  "source": "PL!L40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 服務及其他 第40列 FY2035",
+  "value": 46952.0724153358,
+  "source": "PL!M40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2025",
+  "value": 12770.6903888117,
+  "source": "PL!C41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2026",
+  "value": 12043.3987893772,
+  "source": "PL!D41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2027",
+  "value": 13579.6755562622,
+  "source": "PL!E41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2028",
+  "value": 15837.4157573887,
+  "source": "PL!F41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2029",
+  "value": 17228.2644532481,
+  "source": "PL!G41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2030",
+  "value": 18747.9519341288,
+  "source": "PL!H41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2031",
+  "value": 19554.7386893686,
+  "source": "PL!I41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2032",
+  "value": 20397.9230262986,
+  "source": "PL!J41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2033",
+  "value": 21279.1426056507,
+  "source": "PL!K41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2034",
+  "value": 21810.443169734,
+  "source": "PL!L41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 能源 第41列 FY2035",
+  "value": 22355.6124413427,
+  "source": "PL!M41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2025",
+  "value": 1084.05,
+  "source": "PL!C36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2026",
+  "value": 1279.592253225,
+  "source": "PL!D36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2027",
+  "value": 1611.849388446,
+  "source": "PL!E36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2028",
+  "value": 2924.28628035477,
+  "source": "PL!F36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2029",
+  "value": 4707.47849873438,
+  "source": "PL!G36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2030",
+  "value": 6996.24602339799,
+  "source": "PL!H36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2031",
+  "value": 9883.91708329394,
+  "source": "PL!I36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2032",
+  "value": 13478.2863151103,
+  "source": "PL!J36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2033",
+  "value": 17903.5958873978,
+  "source": "PL!K36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2034",
+  "value": 23302.7578066917,
+  "source": "PL!L36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 FSD 第36列 FY2035",
+  "value": 29840.3652892647,
+  "source": "PL!M36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2025",
+  "value": 0.6912,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2026",
+  "value": 16.492896,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2027",
+  "value": 54.9141760551646,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2028",
+  "value": 197.176931559772,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2029",
+  "value": 547.681777415932,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2030",
+  "value": 2500.54237922539,
+  "source": "PL!H37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2031",
+  "value": 8649.55215590085,
+  "source": "PL!I37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2032",
+  "value": 17283.8986872734,
+  "source": "PL!J37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2033",
+  "value": 22280.9831430782,
+  "source": "PL!K37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2034",
+  "value": 26392.9056443217,
+  "source": "PL!L37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Robotaxi 第37列 FY2035",
+  "value": 29777.8880099794,
+  "source": "PL!M37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2025",
+  "value": 0.0,
+  "source": "PL!C42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2026",
+  "value": 0.0,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2027",
+  "value": 80.0,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2028",
+  "value": 762.5,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2029",
+  "value": 2900.0,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2030",
+  "value": 6875.0,
+  "source": "PL!H42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2031",
+  "value": 11375.0,
+  "source": "PL!I42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2032",
+  "value": 16843.75,
+  "source": "PL!J42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2033",
+  "value": 23000.0,
+  "source": "PL!K42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2034",
+  "value": 28218.75,
+  "source": "PL!L42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 Optimus 第42列 FY2035",
+  "value": 32500.0,
+  "source": "PL!M42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2025",
+  "value": 94826.6903888117,
+  "source": "PL!C43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2026",
+  "value": 105343.423046191,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2027",
+  "value": 110920.90043789,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2028",
+  "value": 125334.647196457,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2029",
+  "value": 141242.504683367,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2030",
+  "value": 164128.938696329,
+  "source": "PL!H43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2031",
+  "value": 193725.077476502,
+  "source": "PL!I43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2032",
+  "value": 229331.811632824,
+  "source": "PL!J43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2033",
+  "value": 264345.066317562,
+  "source": "PL!K43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2034",
+  "value": 300463.309971476,
+  "source": "PL!L43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖6",
+  "label": "基準 合併營收 FY2035",
+  "value": 338578.236254034,
+  "source": "PL!M43"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2025",
+  "value": 0.011439197082090563,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2026",
+  "value": 0.012303427321292686,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2027",
+  "value": 0.015747830729874596,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2028",
+  "value": 0.030988743326708267,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2029",
+  "value": 0.05773871183063691,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2030",
+  "value": 0.09974955381216732,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2031",
+  "value": 0.1543861519055144,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2032",
+  "value": 0.20758539630168743,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2033",
+  "value": 0.23902310684539632,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2034",
+  "value": 0.2593142352668953,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 基準 FY2035",
+  "value": 0.27207375854521293,
+  "source": "本頁計算：（PL 第 36、37、42 列）÷ 第 43 列"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2025",
+  "value": 1084.05,
+  "source": "PL!C7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2026",
+  "value": 1279.592253225,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2027",
+  "value": 1611.849388446,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2028",
+  "value": 2924.28628035477,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2029",
+  "value": 4707.47849873438,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2030",
+  "value": 6996.24602339799,
+  "source": "PL!H7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2031",
+  "value": 9883.91708329394,
+  "source": "PL!I7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2032",
+  "value": 13478.2863151103,
+  "source": "PL!J7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2033",
+  "value": 17903.5958873978,
+  "source": "PL!K7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2034",
+  "value": 23302.7578066917,
+  "source": "PL!L7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第7列 FY2035",
+  "value": 29840.3652892647,
+  "source": "PL!M7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2025",
+  "value": 0.6912,
+  "source": "PL!C8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2026",
+  "value": 16.492896,
+  "source": "PL!D8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2027",
+  "value": 98.4721190958122,
+  "source": "PL!E8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2028",
+  "value": 3736.88950583289,
+  "source": "PL!F8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2029",
+  "value": 14993.1916096683,
+  "source": "PL!G8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2030",
+  "value": 44178.4037286053,
+  "source": "PL!H8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2031",
+  "value": 73631.9463385462,
+  "source": "PL!I8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2032",
+  "value": 97758.0192541581,
+  "source": "PL!J8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2033",
+  "value": 124214.084183285,
+  "source": "PL!K8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2034",
+  "value": 144019.614566959,
+  "source": "PL!L8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第8列 FY2035",
+  "value": 158174.043787286,
+  "source": "PL!M8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2025",
+  "value": 0.0,
+  "source": "PL!C13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2026",
+  "value": 0.0,
+  "source": "PL!D13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2027",
+  "value": 128.0,
+  "source": "PL!E13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2028",
+  "value": 1220.0,
+  "source": "PL!F13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2029",
+  "value": 4640.0,
+  "source": "PL!G13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2030",
+  "value": 11000.0,
+  "source": "PL!H13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2031",
+  "value": 18200.0,
+  "source": "PL!I13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2032",
+  "value": 26950.0,
+  "source": "PL!J13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2033",
+  "value": 36800.0,
+  "source": "PL!K13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2034",
+  "value": 45150.0,
+  "source": "PL!L13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 第13列 FY2035",
+  "value": 52000.0,
+  "source": "PL!M13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2025",
+  "value": 94826.6903888117,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2026",
+  "value": 105343.423046191,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2027",
+  "value": 111012.458380931,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2028",
+  "value": 129331.85977073,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2029",
+  "value": 157428.014515619,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2030",
+  "value": 209931.800045709,
+  "source": "PL!H14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2031",
+  "value": 265532.471659148,
+  "source": "PL!I14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2032",
+  "value": 319912.182199709,
+  "source": "PL!J14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2033",
+  "value": 380078.167357769,
+  "source": "PL!K14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2034",
+  "value": 435021.268894113,
+  "source": "PL!L14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "樂觀 合併營收 FY2035",
+  "value": 486474.392031341,
+  "source": "PL!M14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2025",
+  "value": 0.011439197082090563,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2026",
+  "value": 0.012303427321292686,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2027",
+  "value": 0.016559596412447225,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2028",
+  "value": 0.06093762047618295,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2029",
+  "value": 0.15461460390830092,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2030",
+  "value": 0.2961659440754847,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2031",
+  "value": 0.383063746540228,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2032",
+  "value": 0.4319507454173907,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2033",
+  "value": 0.47073916745727445,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2034",
+  "value": 0.4884183546100773,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 樂觀 FY2035",
+  "value": 0.49337521770537074,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2025",
+  "value": 1084.05,
+  "source": "PL!C65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2026",
+  "value": 1279.592253225,
+  "source": "PL!D65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2027",
+  "value": 1611.849388446,
+  "source": "PL!E65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2028",
+  "value": 2924.28628035477,
+  "source": "PL!F65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2029",
+  "value": 4707.47849873438,
+  "source": "PL!G65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2030",
+  "value": 6996.24602339799,
+  "source": "PL!H65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2031",
+  "value": 9883.91708329394,
+  "source": "PL!I65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2032",
+  "value": 13478.2863151103,
+  "source": "PL!J65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2033",
+  "value": 17903.5958873978,
+  "source": "PL!K65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2034",
+  "value": 23302.7578066917,
+  "source": "PL!L65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第65列 FY2035",
+  "value": 29840.3652892647,
+  "source": "PL!M65"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2025",
+  "value": 0.6912,
+  "source": "PL!C66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2026",
+  "value": 16.492896,
+  "source": "PL!D66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2027",
+  "value": 26.5795256841113,
+  "source": "PL!E66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2028",
+  "value": 52.8019051520839,
+  "source": "PL!F66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2029",
+  "value": 97.7333654567204,
+  "source": "PL!G66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2030",
+  "value": 166.250197579489,
+  "source": "PL!H66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2031",
+  "value": 231.835240760907,
+  "source": "PL!I66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2032",
+  "value": 315.195497409555,
+  "source": "PL!J66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2033",
+  "value": 438.175391362766,
+  "source": "PL!K66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2034",
+  "value": 593.07285257084,
+  "source": "PL!L66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第66列 FY2035",
+  "value": 782.579704845312,
+  "source": "PL!M66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2025",
+  "value": 0.0,
+  "source": "PL!C71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2026",
+  "value": 0.0,
+  "source": "PL!D71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2027",
+  "value": 20.0,
+  "source": "PL!E71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2028",
+  "value": 190.625,
+  "source": "PL!F71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2029",
+  "value": 725.0,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2030",
+  "value": 1718.75,
+  "source": "PL!H71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2031",
+  "value": 2843.75,
+  "source": "PL!I71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2032",
+  "value": 4210.9375,
+  "source": "PL!J71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2033",
+  "value": 5750.0,
+  "source": "PL!K71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2034",
+  "value": 7054.6875,
+  "source": "PL!L71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 第71列 FY2035",
+  "value": 8125.0,
+  "source": "PL!M71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2025",
+  "value": 94826.6903888117,
+  "source": "PL!C72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2026",
+  "value": 105343.423046191,
+  "source": "PL!D72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2027",
+  "value": 110832.565787519,
+  "source": "PL!E72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2028",
+  "value": 124618.397170049,
+  "source": "PL!F72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2029",
+  "value": 138617.556271407,
+  "source": "PL!G72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2030",
+  "value": 156638.396514683,
+  "source": "PL!H72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2031",
+  "value": 176776.110561362,
+  "source": "PL!I72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2032",
+  "value": 199730.29594296,
+  "source": "PL!J72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2033",
+  "value": 225252.258565847,
+  "source": "PL!K72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2034",
+  "value": 253499.414679725,
+  "source": "PL!L72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "保守 合併營收 FY2035",
+  "value": 285207.9279489,
+  "source": "PL!M72"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2025",
+  "value": 0.011439197082090563,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2026",
+  "value": 0.012303427321292686,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2027",
+  "value": 0.014963372022890309,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2028",
+  "value": 0.025419306117252707,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2029",
+  "value": 0.03989546499696757,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2030",
+  "value": 0.056699036881068726,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2031",
+  "value": 0.07331025828603907,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2032",
+  "value": 0.090143657112798,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2033",
+  "value": 0.10695462692427532,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2034",
+  "value": 0.12209305571125635,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖7",
+  "label": "新業務占營收 保守 FY2035",
+  "value": 0.13585858314938704,
+  "source": "本頁計算：FSD＋Robotaxi＋Optimus ÷ 合併營收"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 車輛業務（不含 FSD、Robotaxi）（樂觀）",
+  "value": 255099.309261281,
+  "source": "SOTP!C5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 FSD（樂觀）",
+  "value": 669739.082442121,
+  "source": "SOTP!C8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 能源與服務（樂觀）",
+  "value": 155942.290927527,
+  "source": "SOTP!C10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 Optimus（樂觀）",
+  "value": 631140.642303433,
+  "source": "SOTP!C13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 車輛業務（不含 FSD、Robotaxi）（保守）",
+  "value": 255099.309261281,
+  "source": "SOTP!E5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 FSD（保守）",
+  "value": 669739.082442121,
+  "source": "SOTP!E8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 能源與服務（保守）",
+  "value": 155942.290927527,
+  "source": "SOTP!E10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值 Optimus（保守）",
+  "value": 98615.7253599112,
+  "source": "SOTP!E13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "FSD 市銷率",
+  "value": 22.4440644727317,
+  "source": "SOTP!D7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "Optimus 市銷率",
+  "value": 12.1373200442968,
+  "source": "SOTP!D12"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "FSD 2035 年營收",
+  "value": 29840.3652892647,
+  "source": "SOTP!D6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "Optimus 2035 年營收（基準）",
+  "value": 32500.0,
+  "source": "SOTP!D11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "折回現值（基準）",
+  "value": 364657.651786653,
+  "source": "SOTP!D15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值合計 樂觀（A）",
+  "value": 1711921.32493436,
+  "source": "SOTP!C14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值合計 基準（B）",
+  "value": 1475243.58407057,
+  "source": "SOTP!D14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "2035 年價值合計 保守（C）",
+  "value": 1179396.40799084,
+  "source": "SOTP!E14"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "折回現值 樂觀（A）",
+  "value": 423160.769607655,
+  "source": "SOTP!C15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "折回現值 基準（B）",
+  "value": 364657.651786653,
+  "source": "SOTP!D15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "折回現值 保守（C）",
+  "value": 291528.7545104,
+  "source": "SOTP!E15"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖8",
+  "label": "市銷率係數",
+  "value": 0.8,
+  "source": "In!E120"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2027",
+  "value": 3200.0,
+  "source": "Optimus!E9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2028",
+  "value": 32000.0,
+  "source": "Optimus!F9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2029",
+  "value": 128000.0,
+  "source": "Optimus!G9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2030",
+  "value": 320000.0,
+  "source": "Optimus!H9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2031",
+  "value": 560000.0,
+  "source": "Optimus!I9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2032",
+  "value": 880000.0,
+  "source": "Optimus!J9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2033",
+  "value": 1280000.0,
+  "source": "Optimus!K9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2034",
+  "value": 1680000.0,
+  "source": "Optimus!L9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 樂觀（A） FY2035",
+  "value": 2080000.0,
+  "source": "Optimus!M9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2027",
+  "value": 2000.0,
+  "source": "Optimus!E23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2028",
+  "value": 20000.0,
+  "source": "Optimus!F23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2029",
+  "value": 80000.0,
+  "source": "Optimus!G23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2030",
+  "value": 200000.0,
+  "source": "Optimus!H23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2031",
+  "value": 350000.0,
+  "source": "Optimus!I23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2032",
+  "value": 550000.0,
+  "source": "Optimus!J23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2033",
+  "value": 800000.0,
+  "source": "Optimus!K23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2034",
+  "value": 1050000.0,
+  "source": "Optimus!L23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 基準（B） FY2035",
+  "value": 1300000.0,
+  "source": "Optimus!M23"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2027",
+  "value": 500.0,
+  "source": "Optimus!E37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2028",
+  "value": 5000.0,
+  "source": "Optimus!F37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2029",
+  "value": 20000.0,
+  "source": "Optimus!G37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2030",
+  "value": 50000.0,
+  "source": "Optimus!H37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2031",
+  "value": 87500.0,
+  "source": "Optimus!I37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2032",
+  "value": 137500.0,
+  "source": "Optimus!J37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2033",
+  "value": 200000.0,
+  "source": "Optimus!K37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2034",
+  "value": 262500.0,
+  "source": "Optimus!L37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 對外交付 保守（C） FY2035",
+  "value": 325000.0,
+  "source": "Optimus!M37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2027",
+  "value": 0.0209418708751027,
+  "source": "Optimus!E22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2028",
+  "value": 0.120604537831105,
+  "source": "Optimus!F22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2029",
+  "value": 0.277825312403149,
+  "source": "Optimus!G22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2030",
+  "value": 0.4,
+  "source": "Optimus!H22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2031",
+  "value": 0.489178983140105,
+  "source": "Optimus!I22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2032",
+  "value": 0.537195276123645,
+  "source": "Optimus!J22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2033",
+  "value": 0.546046002954459,
+  "source": "Optimus!K22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2034",
+  "value": 0.500839178386839,
+  "source": "Optimus!L22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Tesla 占全球人形出貨（基準） FY2035",
+  "value": 0.433333333333333,
+  "source": "Optimus!M22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "2035 年每台材料成本（基準，千美元）",
+  "value": 7.71288004046239,
+  "source": "Recon!B22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "券商估計材料成本中點（千美元）",
+  "value": 15.0,
+  "source": "Recon!C22"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "Optimus 2027 年毛利率（基準）",
+  "value": -0.4025,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "售價 2027（千美元）",
+  "value": 40.0,
+  "source": "Optimus!E4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖9",
+  "label": "售價 2035（千美元）",
+  "value": 25.0,
+  "source": "Optimus!M4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2025",
+  "value": 6220.0,
+  "source": "PL!C60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2026",
+  "value": -2044.80003098708,
+  "source": "PL!D60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2027",
+  "value": -15800.4752841221,
+  "source": "PL!E60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2028",
+  "value": -13546.7878624146,
+  "source": "PL!F60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2029",
+  "value": -9798.77948940655,
+  "source": "PL!G60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2030",
+  "value": -5099.58764295056,
+  "source": "PL!H60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2031",
+  "value": 1385.04799137251,
+  "source": "PL!I60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2032",
+  "value": 9935.75506924345,
+  "source": "PL!J60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2033",
+  "value": 19244.1829664537,
+  "source": "PL!K60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2034",
+  "value": 29049.3161358922,
+  "source": "PL!L60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "自由現金流（基準） FY2035",
+  "value": 39200.0295644935,
+  "source": "PL!M60"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2025",
+  "value": 8527.0,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2026",
+  "value": 20000.0,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2027",
+  "value": 27720.2251094726,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2028",
+  "value": 28585.8786711895,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2029",
+  "value": 29006.0697217986,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2030",
+  "value": 29888.5460821913,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2031",
+  "value": 30837.7627836229,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2032",
+  "value": 31545.1588597185,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2033",
+  "value": 30814.7706239013,
+  "source": "PL!K58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2034",
+  "value": 28814.761697112,
+  "source": "PL!L58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "資本支出（基準） FY2035",
+  "value": 25736.2589003227,
+  "source": "PL!M58"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "核心資本支出占營收 2027",
+  "value": 0.25,
+  "source": "DCF!D49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖10",
+  "label": "核心資本支出占營收 2035",
+  "value": 0.08,
+  "source": "DCF!L49"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2025",
+  "value": 0.6912,
+  "source": "PL!C8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2026",
+  "value": 16.492896,
+  "source": "PL!D8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2027",
+  "value": 98.4721190958122,
+  "source": "PL!E8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2028",
+  "value": 3736.88950583289,
+  "source": "PL!F8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2029",
+  "value": 14993.1916096683,
+  "source": "PL!G8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2030",
+  "value": 44178.4037286053,
+  "source": "PL!H8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2031",
+  "value": 73631.9463385462,
+  "source": "PL!I8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2032",
+  "value": 97758.0192541581,
+  "source": "PL!J8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2033",
+  "value": 124214.084183285,
+  "source": "PL!K8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2034",
+  "value": 144019.614566959,
+  "source": "PL!L8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 樂觀（A） FY2035",
+  "value": 158174.043787286,
+  "source": "PL!M8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2025",
+  "value": 0.6912,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2026",
+  "value": 16.492896,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2027",
+  "value": 54.9141760551646,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2028",
+  "value": 197.176931559772,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2029",
+  "value": 547.681777415932,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2030",
+  "value": 2500.54237922539,
+  "source": "PL!H37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2031",
+  "value": 8649.55215590085,
+  "source": "PL!I37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2032",
+  "value": 17283.8986872734,
+  "source": "PL!J37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2033",
+  "value": 22280.9831430782,
+  "source": "PL!K37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2034",
+  "value": 26392.9056443217,
+  "source": "PL!L37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 基準（B） FY2035",
+  "value": 29777.8880099794,
+  "source": "PL!M37"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2025",
+  "value": 0.6912,
+  "source": "PL!C66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2026",
+  "value": 16.492896,
+  "source": "PL!D66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2027",
+  "value": 26.5795256841113,
+  "source": "PL!E66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2028",
+  "value": 52.8019051520839,
+  "source": "PL!F66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2029",
+  "value": 97.7333654567204,
+  "source": "PL!G66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2030",
+  "value": 166.250197579489,
+  "source": "PL!H66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2031",
+  "value": 231.835240760907,
+  "source": "PL!I66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2032",
+  "value": 315.195497409555,
+  "source": "PL!J66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2033",
+  "value": 438.175391362766,
+  "source": "PL!K66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2034",
+  "value": 593.07285257084,
+  "source": "PL!L66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表5",
+  "label": "Robotaxi 營收 保守（C） FY2035",
+  "value": 782.579704845312,
+  "source": "PL!M66"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2027",
+  "value": 1611.849388446,
+  "source": "對帳!C36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2028",
+  "value": 2924.28628035477,
+  "source": "對帳!D36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2029",
+  "value": 4707.47849873438,
+  "source": "對帳!E36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2030",
+  "value": 6996.24602339799,
+  "source": "對帳!F36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2031",
+  "value": 9883.91708329394,
+  "source": "對帳!G36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2032",
+  "value": 13478.2863151103,
+  "source": "對帳!H36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2033",
+  "value": 17903.5958873978,
+  "source": "對帳!I36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2034",
+  "value": 23302.7578066917,
+  "source": "對帳!J36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 FSD 營收 FY2035",
+  "value": 29840.3652892647,
+  "source": "對帳!K36"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2027",
+  "value": 1280.04453108565,
+  "source": "對帳!C39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2028",
+  "value": 1527.47369789451,
+  "source": "對帳!D39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2029",
+  "value": 1671.5423810804,
+  "source": "對帳!E39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2030",
+  "value": 1714.76406826204,
+  "source": "對帳!F39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2031",
+  "value": 1777.52046104007,
+  "source": "對帳!G39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2032",
+  "value": 1949.73923912466,
+  "source": "對帳!H39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2033",
+  "value": 2104.2809074072,
+  "source": "對帳!I39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2034",
+  "value": 2242.69444762215,
+  "source": "對帳!J39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 低 FY2035",
+  "value": 2366.37975656953,
+  "source": "對帳!K39"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2027",
+  "value": 1980.88059336709,
+  "source": "對帳!C40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2028",
+  "value": 3029.67986484836,
+  "source": "對帳!D40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2029",
+  "value": 4177.7449342203,
+  "source": "對帳!E40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2030",
+  "value": 5375.35497781157,
+  "source": "對帳!F40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2031",
+  "value": 6573.4305179189,
+  "source": "對帳!G40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2032",
+  "value": 7927.24217363719,
+  "source": "對帳!H40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2033",
+  "value": 9287.40065564437,
+  "source": "對帳!I40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2034",
+  "value": 10659.256993986,
+  "source": "對帳!J40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 基準 FY2035",
+  "value": 12047.9609186992,
+  "source": "對帳!K40"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2027",
+  "value": 2674.68561279612,
+  "source": "對帳!C41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2028",
+  "value": 4936.17305646586,
+  "source": "對帳!D41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2029",
+  "value": 7625.17999421841,
+  "source": "對帳!E41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2030",
+  "value": 10521.0304145203,
+  "source": "對帳!F41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2031",
+  "value": 13640.6781148807,
+  "source": "對帳!G41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2032",
+  "value": 17001.719903873,
+  "source": "對帳!H41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2033",
+  "value": 20645.0290862407,
+  "source": "對帳!I41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2034",
+  "value": 24615.2533324694,
+  "source": "對帳!J41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "線自估 FSD 營收 高 FY2035",
+  "value": 28961.3763192599,
+  "source": "對帳!K41"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2027",
+  "value": -0.18629654213221,
+  "source": "對帳!C42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2028",
+  "value": -0.034787036649123,
+  "source": "對帳!D42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2029",
+  "value": 0.126798924504697,
+  "source": "對帳!E42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2030",
+  "value": 0.301541210260001,
+  "source": "對帳!F42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2031",
+  "value": 0.503616271040029,
+  "source": "對帳!G42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2032",
+  "value": 0.700249092923343,
+  "source": "對帳!H42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2033",
+  "value": 0.927729463950388,
+  "source": "對帳!I42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2034",
+  "value": 1.18615216987818,
+  "source": "對帳!J42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖11",
+  "label": "本模型 ÷ 線自估基準 − 1 FY2035",
+  "value": 1.4767979818851,
+  "source": "對帳!K42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "原始分析檔未來一年目標價",
+  "value": 284.69394840766,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "原始分析檔 Robotaxi 價值（十億美元）",
+  "value": 626.697997480944,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "本模型 Robotaxi 價值（十億美元）",
+  "value": -0.630370458410168,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Optimus 市占對線 樂觀（A）",
+  "value": "OK",
+  "source": "對帳!L28"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Optimus 市占對線 基準（B）",
+  "value": "OK",
+  "source": "對帳!L30"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Optimus 市占對線 保守（C）",
+  "value": "OK",
+  "source": "對帳!L32"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Robotaxi 價值下修折合每股（12 個月後）",
+  "value": 203.7355614601122,
+  "source": "本頁計算：（Recon!C8 − B8）× 1000 ÷ SOTP!D20 ×（1＋In!E114）"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "原始檔目標價 對 本版基準分部加總 的差",
+  "value": -166.469894883944,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Optimus 分部價值每股（基準）",
+  "value": 31.666471568367,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表6",
+  "label": "Robotaxi 價值若回到原始檔水準的加權目標價（線性近似）",
+  "value": 185.320453085155,
+  "source": "本頁計算：Val!C11 ＋ 每股差 ×（1 − In!E156）"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "分部合計 − 合併營收（2030 年基準）",
+  "value": 0.0,
+  "source": "PL!H44"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "現金流折現各列加總（樂觀）",
+  "value": 0.0,
+  "source": "DCF!C42"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "現金流折現各列加總（基準）",
+  "value": 0.0,
+  "source": "DCF!C71"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "現金流折現各列加總（保守）",
+  "value": 0.0,
+  "source": "DCF!C100"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "FSD 營收：讀線 − 引擎（2030 年）",
+  "value": 0.0,
+  "source": "對帳!F38"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "基準落在情境與方法區間內",
+  "value": "通過",
+  "source": "Val!C28"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "股價日",
+  "value": "2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；前版 2026-11-13 收盤 390.22",
+  "source": "README!B16"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "財報",
+  "value": "3Q26 10-Q（2026-09-30；2026-10-22 申報）",
+  "source": "README!B17"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "無風險利率日",
+  "value": "2026-10-23（逾期：早於股價日 >2 個交易日；跨模型一致）",
+  "source": "README!B18"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "共識日",
+  "value": "2026-11-14（財報後；對照值，v0.3.1 起未更新）",
+  "source": "README!B20"
+ },
+ {
+  "page": "Tesla",
+  "fig": "表7",
+  "label": "評等升一級的股價（目標價 ÷ 0.5）",
+  "value": 166.9053447101978,
+  "source": "本頁計算：Val!C11 ÷ 0.5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 4",
+  "value": "Terafab 與 AI 算力資本支出超支（與 SpaceX 分攤未定）",
+  "source": "風險登錄!A4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 4",
+  "value": "Sens（tail_tfab）",
+  "source": "風險登錄!B4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 4",
+  "value": "2026Q4 法說 2027 資本支出指引；10-K 購買承諾",
+  "source": "風險登錄!D4"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 5",
+  "value": "EU FSD 表決（2026-12）未過",
+  "source": "風險登錄!A5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 5",
+  "value": "部分（fsd_k 低）",
+  "source": "風險登錄!B5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 5",
+  "value": "EU TCMV 表決結果、RDW 公告",
+  "source": "風險登錄!D5"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 6",
+  "value": "中國 FSD 與資料不出境限制",
+  "source": "風險登錄!A6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 6",
+  "value": "否",
+  "source": "風險登錄!B6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 6",
+  "value": "中國工信部核准、Tesla 中國 FSD 推送",
+  "source": "風險登錄!D6"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 7",
+  "value": "Robotaxi 事故與責任（NHTSA 調查、召回）",
+  "source": "風險登錄!A7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 7",
+  "value": "部分（rt_rev_<年>_C、rt_val_C）",
+  "source": "風險登錄!B7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 7",
+  "value": "NHTSA SGO 事故資料、德州／加州許可",
+  "source": "風險登錄!D7"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 8",
+  "value": "關鍵人物（CEO 注意力分散至 SpaceX、xAI）與關係人交易",
+  "source": "風險登錄!A8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 8",
+  "value": "否",
+  "source": "風險登錄!B8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 8",
+  "value": "董事會關係人交易揭露、CEO 獎酬歸屬",
+  "source": "風險登錄!D8"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 9",
+  "value": "2025 CEO 獎酬稀釋",
+  "source": "風險登錄!A9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 9",
+  "value": "是（市值閘門；Sens 0%／100%）",
+  "source": "風險登錄!B9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 9",
+  "value": "市值、FSD 1,000 萬訂閱、100 萬台 Robotaxi／機器人、EBITDA 4,000 億",
+  "source": "風險登錄!D9"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 10",
+  "value": "碳權收入消失（美國政策）",
+  "source": "風險登錄!A10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 10",
+  "value": "部分（原檔每年遞減 20%）",
+  "source": "風險登錄!B10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 10",
+  "value": "碳權季營收（3Q26 113，年減 73%）",
+  "source": "風險登錄!D10"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 11",
+  "value": "Cybertruck 停產與車款老化",
+  "source": "風險登錄!A11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 11",
+  "value": "是（2027 年中停產）",
+  "source": "風險登錄!B11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 11",
+  "value": "Giga Texas 產線公告、季度 Other models 交車",
+  "source": "風險登錄!D11"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 12",
+  "value": "Optimus 壽命與可靠度（MTBF）",
+  "source": "風險登錄!A12"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 12",
+  "value": "否（以情境 C 量倍數代表）",
+  "source": "風險登錄!B12"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 12",
+  "value": "首批客戶部署揭露、Tesla 法說",
+  "source": "風險登錄!D12"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "風險 13",
+  "value": "SpaceX 股權公允價值波動（2026-12 解禁）",
+  "source": "風險登錄!A13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "是否建模 13",
+  "value": "是（計入淨現金與投資 2,865）",
+  "source": "風險登錄!B13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "風險",
+  "label": "觀察指標 13",
+  "value": "SpaceX 估值、Tesla 10-K 公允價值",
+  "source": "風險登錄!D13"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.8929979175185015,
+  "source": "本頁計算：Val!C9 ÷ Val!C12 − 1"
+ },
+ {
+  "page": "Tesla",
+  "fig": "橫幅",
+  "label": "分部加總相對現價",
+  "value": -0.6243656105880342,
+  "source": "本頁計算：Val!C10 ÷ Val!C12 − 1"
+ }
+]

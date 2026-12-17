@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla（TSLA）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #ec4647;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#ec4647;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+</style></head><body><div class="wrap">
+<header><h1>Tesla（TSLA）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.1（從底層資料重做）｜模型 v0.5｜現價日 2026-11-20｜讀 Tesla Robotaxi 分部 v0.3、人形機器人線 v0.4、智慧車線 v0.2｜單位：美元</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>加權目標價 <b>83 美元</b>，比 2026-11-20 收盤 346 美元低 75.9%，強力放空。現金流折現 37 美元、分部加總 130 美元，各占一半。把 Robotaxi、Optimus、FSD 的量調高，加權後的目標價都到不了升一級所需的 173 美元。2026–2030 年自由現金流合計 -46 十億美元，收支不過。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">346 <span class="u">美元</span></div><div class="n">2026-11-20 收盤（逾期）</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">83 <span class="u">美元</span></div><div class="n">上檔 −75.9%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">37 <span class="u">美元</span></div><div class="n">−89%</div></div><div class="tile"><div class="k">分部加總</div><div class="v">130 <span class="u">美元</span></div><div class="n">−62%</div></div><div class="tile"><div class="k">升一級所需目標價</div><div class="v">173 <span class="u">美元</span></div><div class="n">強力放空 → 放空</div></div><div class="tile"><div class="k">2026–2030 現金收支</div><div class="v">-46 <span class="u">十億美元</span></div><div class="n">收支關卡不通過</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>量調高也不改評等。</b>Optimus 市占加倍 109 美元、FSD 營收多四成 98 美元、只看樂觀情境 148 美元，都低於升一級的 173 美元。</li><li><b>股價要成立，Robotaxi 的價值得比模型多 1,616 十億美元</b>，是現在整家公司市值的 1.3 倍。模型基準情境給 -0.6、樂觀給 164 十億美元。</li><li><b>分部加總（基準情境的 2035 年價值，不含 Robotaxi）約七成押在 FSD 與 Optimus</b>（45% 與 27%），兩條路徑都是假設；FSD 路徑到 2035 年是智慧車線自估基準的 2.5 倍。</li><li><b>公司整體這幾年賺得少、現金流出。</b>每股盈餘 2025 年 1.08 → 2027 年 0.06 → 2030 年 1.05 美元；2026–2030 年自由現金流合計 -46.3 十億美元，超過淨現金與投資 39.1。</li><li><b>共識目標價 412 美元是模型的 4.9 倍。</b>推論：Robotaxi 價值即使回到原始分析檔的 627 十億美元，目標價約 185 美元，仍是放空。股價資料停在 2026-11-20。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Tesla 的市值主要押在三個還沒有分部揭露的業務（FSD、Robotaxi、Optimus），不是汽車與能源本業。會計年度＝日曆年；金額為美元。</p><section class="card" id="c1">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>把 Robotaxi、Optimus、FSD 的「量」調高，評等會變嗎？</h2>
+<p class="take">不會。Optimus 市占加倍，目標價 109 美元；FSD 營收多四成，98 美元；只看樂觀情境也只有 148 美元（比現價低 57%）。<b>敏感度表 61 個單項案例全部低於升一級所需的 173 美元</b>（最高 109）。唯一超過的是「樂觀情境、只用分部加總」的 191 美元，那時評等升一級到放空，仍比現價低 45%。</p>
+<svg viewBox="0 0 860 288" role="img">
+<line x1="320.0" x2="320.0" y1="34" y2="244" class="grid zero"/>
+<text x="320.0" y="260" class="tick" text-anchor="middle">0</text>
+<line x1="437.5" x2="437.5" y1="34" y2="244" class="grid"/>
+<text x="437.5" y="260" class="tick" text-anchor="middle">100</text>
+<line x1="555.0" x2="555.0" y1="34" y2="244" class="grid"/>
+<text x="555.0" y="260" class="tick" text-anchor="middle">200</text>
+<line x1="672.5" x2="672.5" y1="34" y2="244" class="grid"/>
+<text x="672.5" y="260" class="tick" text-anchor="middle">300</text>
+<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
+<text x="790.0" y="260" class="tick" text-anchor="middle">400</text>
+<text x="790" y="280" class="unit" text-anchor="end">單位：美元</text>
+<text x="312" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="320.0" y="39" width="98.1" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（三情境加權）｜83.5 美元"/>
+<text x="424.1" y="53" class="val">83.5</text>
+<text x="312" y="83" class="lab" text-anchor="end">量：Optimus 市占加倍</text>
+<rect x="320.0" y="69" width="127.7" height="20" rx="2" fill="#ec4647" data-tip="量：Optimus 市占加倍｜109 美元"/>
+<text x="453.7" y="83" class="val">109</text>
+<text x="312" y="113" class="lab" text-anchor="end">量：FSD 營收多四成</text>
+<rect x="320.0" y="99" width="115.1" height="20" rx="2" fill="#ec4647" data-tip="量：FSD 營收多四成｜97.9 美元"/>
+<text x="441.1" y="113" class="val">97.9</text>
+<text x="312" y="143" class="lab" text-anchor="end">量：Robotaxi 營收多五成</text>
+<rect x="320.0" y="129" width="106.7" height="20" rx="2" fill="#ec4647" data-tip="量：Robotaxi 營收多五成｜90.8 美元"/>
+<text x="432.7" y="143" class="val">90.8</text>
+<text x="312" y="173" class="lab" text-anchor="end">量：Optimus 市占只剩四分之一</text>
+<rect x="320.0" y="159" width="76.8" height="20" rx="2" fill="#ec4647" data-tip="量：Optimus 市占只剩四分之一｜65.3 美元"/>
+<text x="402.8" y="173" class="val">65.3</text>
+<text x="312" y="203" class="lab" text-anchor="end">只看樂觀情境</text>
+<rect x="320.0" y="189" width="174.1" height="20" rx="2" fill="#ec4647" data-tip="只看樂觀情境｜148 美元"/>
+<text x="500.1" y="203" class="val">148</text>
+<text x="312" y="233" class="lab" text-anchor="end">樂觀情境、只用分部加總（算過的最高值）</text>
+<rect x="320.0" y="219" width="224.1" height="20" rx="2" fill="#f47230" data-tip="樂觀情境、只用分部加總（算過的最高值）｜191 美元"/>
+<text x="550.1" y="233" class="val">191</text>
+<line x1="726.3" x2="726.3" y1="28" y2="244" class="ref"/><text x="731.3" y="24" class="refl">現價 346</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（美元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">83.5</td><td class="n">−75.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：Optimus 市占加倍</td><td class="n">108.7</td><td class="n">−68.6%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：FSD 營收多四成</td><td class="n">97.9</td><td class="n">−71.7%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：Robotaxi 營收多五成</td><td class="n">90.8</td><td class="n">−73.7%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：Optimus 市占只剩四分之一</td><td class="n">65.3</td><td class="n">−81.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看樂觀情境</td><td class="n">148.1</td><td class="n">−57.2%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">樂觀情境、只用分部加總（算過的最高值）</td><td class="n">190.7</td><td class="n">−44.8%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>標「量」的四列是模型換掉該項輸入後重算的加權目標價（敏感度表共 61 格有評等，全部是強力放空）；最後兩列是模型內單一情境的值，不是重算。Optimus 市占加倍的案例在基準情境 2032–2034 年碰到 100% 上限，不是完整的加倍。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。Robotaxi 營收的倍數只動現金流折現那一半，分部加總裡的 Robotaxi 價值不跟著動。Tesla 的「量」是車隊、機器人台數與訂閱數，不是資料中心 GW。</p><p class="src">來源：Val!C7、C5、C11、C12、C20、C27；Sens!D13:E15、H5:I37。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>模型問的三件事，現在各自的答案是什麼？</h2>
+<p class="take"><b>股價要成立，需要的新業務價值遠大於模型給的</b>；而這幾年本業賺得少、資本支出大，現金是流出的。</p>
+<div class="tw"><table><thead><tr><th class="">模型問的三件事</th><th class="">模型現在的答案</th><th class="">判讀</th></tr></thead><tbody><tr><td class="">Tesla 的價值有多少來自 FSD、Robotaxi、Optimus，而不是汽車與能源本業</td><td class="">分部加總法（基準情境）2035 年價值 1,475 十億美元：FSD 占 45%、Optimus 占 27%；Robotaxi 另計，現值 -0.6 十億美元（樂觀 164、保守 -6.9）</td><td class="">分部加總的價值約七成來自 FSD 與 Optimus，兩條路徑都以假設為主。Robotaxi 在基準情境幾乎沒有價值，占加權目標價 8%（來自樂觀情境）</td></tr><tr><td class="">現在的股價需要什麼才撐得住</td><td class="">Robotaxi 的價值要比模型多 1,616 十億美元，目標價才等於現價；升一級（到放空）也要多 551 十億美元</td><td class="">所需的數字比現在整家公司的市值（1,225 十億美元）還大，見表 3</td></tr><tr><td class="">這幾年的現金夠不夠</td><td class="">2026–2030 年自由現金流合計 -46.3 十億美元（樂觀 -28.6、保守 -49.2）；手上淨現金與投資 39.1 十億美元</td><td class="">三個情境都是淨流出，收支關卡不通過。基準情境的流出超過手上的淨現金</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>分部加總法：各業務 2035 年價值（營收 × 淨利率 × 本益比，或營收 × 市銷率）折回現值；Robotaxi 的價值另外讀 Tesla Robotaxi 分部模型。</p><p class="src">來源：SOTP!D5、D8、D10、D13、D14、C16:E16；Recon!C15、C16；Val!C15:E15、C25、C33；DCF!C6。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
+<p class="take">模型的兩個方法都遠低於現價 346 美元：現金流折現 37、分部加總 130，各半得 <b>83 美元（−75.9%）</b>。賣方共識 412 美元，是模型的 4.9 倍。這個模型沒有做同業比較，第二個方法用分部加總代替。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
+<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="366.0" x2="366.0" y1="34" y2="154" class="grid"/>
+<text x="366.0" y="170" class="tick" text-anchor="middle">100</text>
+<line x1="472.0" x2="472.0" y1="34" y2="154" class="grid"/>
+<text x="472.0" y="170" class="tick" text-anchor="middle">200</text>
+<line x1="578.0" x2="578.0" y1="34" y2="154" class="grid"/>
+<text x="578.0" y="170" class="tick" text-anchor="middle">300</text>
+<line x1="684.0" x2="684.0" y1="34" y2="154" class="grid"/>
+<text x="684.0" y="170" class="tick" text-anchor="middle">400</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">500</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現（DCF）</text>
+<rect x="260.0" y="39" width="39.2" height="20" rx="2" fill="#257de0" data-tip="現金流折現（DCF）｜37.0 美元"/>
+<text x="305.2" y="53" class="val">37.0</text>
+<text x="252" y="83" class="lab" text-anchor="end">分部加總（代替同業比較）</text>
+<rect x="260.0" y="69" width="137.7" height="20" rx="2" fill="#f47230" data-tip="分部加總（代替同業比較）｜130 美元"/>
+<text x="403.7" y="83" class="val">130</text>
+<text x="252" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="260.0" y="99" width="88.5" height="20" rx="2" fill="#ec4647" data-tip="兩法各半（主要目標價）｜83.5 美元"/>
+<text x="354.5" y="113" class="val">83.5</text>
+<text x="252" y="143" class="lab" text-anchor="end">市場共識（2026-11-14）</text>
+<rect x="260.0" y="129" width="437.2" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（2026-11-14）｜412 美元"/>
+<text x="703.2" y="143" class="val">412</text>
+<line x1="626.6" x2="626.6" y1="28" y2="154" class="ref"/><text x="631.6" y="24" class="refl">現價 346</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價都是 12 個月後的價值。現金流折現：折現率 12.7%、永續成長率 3%，預估到 2035 年。分部加總：各業務 2035 年價值以 15% 折回 10 年。權重各 50% 是假設。上檔 −75.9% 之中，現金流折現那一半貢獻 −44.6%、分部加總那一半 −31.2%。共識是 44 位分析師平均，擷取後沒有更新，只作對照。</p><p class="src">來源：Val!C9、C10、C11、C12、C13、C22、C23；Recon!C4；DCF!C9、C10；In!E114、E115、E156。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境各算出多少？</h2>
+<p class="take">樂觀情境 148 美元、基準 70、保守 46，<b>三個情境都低於現價的一半</b>。保守情境的現金流折現是 0：企業價值為負（-65.0 十億美元），加上淨現金後股權價值仍為負，每股以 0 計。基準情境 2035 年以前的現金流現值是負的（-49.0 十億美元），價值全靠 2035 年以後。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th><th class="n">加權</th></tr></thead><tbody><tr><td class="">現金流折現（美元）</td><td class="n">105.6</td><td class="n">21.2</td><td class="n">0.0</td><td class="n">37.0</td></tr><tr><td class="">分部加總（美元）</td><td class="n">190.7</td><td class="n">118.2</td><td class="n">92.4</td><td class="n">129.9</td></tr><tr><td class="">兩法各半（美元）</td><td class="n">148.1</td><td class="n">69.7</td><td class="n">46.2</td><td class="n">83.5</td></tr><tr><td class="">相對現價</td><td class="n">−57%</td><td class="n">−80%</td><td class="n">−87%</td><td class="n">−75.9%</td></tr><tr><td class="">情境權重</td><td class="n">25%</td><td class="n">50%</td><td class="n">25%</td><td class="n">100%</td></tr><tr><td class="">2035 年以前自由現金流的現值（十億美元）</td><td class="n">45.7</td><td class="n">-49.0</td><td class="n">-79.2</td><td class="n">—</td></tr><tr><td class="">企業價值（十億美元）</td><td class="n">292.3</td><td class="n">27.5</td><td class="n">-65.0</td><td class="n">—</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>各情境不同的地方是 Robotaxi 營收與價值、Optimus 台數與市占；車輛、FSD、能源三個情境相同。</p><p class="src">來源：Val!C4:E7、C9:C11；DCF!C30、C33、C59、C62、C88、C91。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">兩張圖都是加權目標價相對基準的變動。所有低高案的評等都是強力放空。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>營運假設裡，哪幾項最能推動目標價？</h2>
+<p class="take"><b>Optimus 市占</b>最大：加倍 +30.2%、只剩四分之一 −21.7%。其次是 Optimus 2035 年售價與 FSD 營收。即使取最有利的一項，目標價也只到 109 美元，離升一級的 173 美元還很遠。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="487.1" x2="487.1" y1="34" y2="274" class="grid"/>
+<text x="487.1" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="524.3" x2="524.3" y1="34" y2="274" class="grid"/>
+<text x="524.3" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="561.4" x2="561.4" y1="34" y2="274" class="grid zero"/>
+<text x="561.4" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="598.6" x2="598.6" y1="34" y2="274" class="grid"/>
+<text x="598.6" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="635.7" x2="635.7" y1="34" y2="274" class="grid"/>
+<text x="635.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="672.9" x2="672.9" y1="34" y2="274" class="grid"/>
+<text x="672.9" y="290" class="tick" text-anchor="middle">+30</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+40</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="Optimus 市占 ×0.25／×2">Optimus 市占 ×0.25／×2</text>
+<rect x="561.4" y="39" width="112.2" height="20" rx="2" fill="#f47230" data-tip="Optimus 市占 ×0.25／×2｜高案｜+30.2%"/>
+<rect x="480.8" y="39" width="80.6" height="20" rx="2" fill="#257de0" data-tip="Optimus 市占 ×0.25／×2｜低案｜−21.7%"/>
+<text x="678.6" y="53" class="val">+30.2%</text>
+<text x="475.8" y="53" class="val" text-anchor="end">−21.7%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="Optimus 2035 年售價 1.8 萬／3.5 萬美元">Optimus 2035 年售價 1.8 萬／3.5 萬美元</text>
+<rect x="561.4" y="69" width="89.5" height="20" rx="2" fill="#f47230" data-tip="Optimus 2035 年售價 1.8 萬／3.5 萬美元｜高案｜+24.1%"/>
+<rect x="502.1" y="69" width="59.4" height="20" rx="2" fill="#257de0" data-tip="Optimus 2035 年售價 1.8 萬／3.5 萬美元｜低案｜−16.0%"/>
+<text x="656.0" y="83" class="val">+24.1%</text>
+<text x="497.1" y="83" class="val" text-anchor="end">−16.0%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="FSD 營收 ×0.6／×1.4">FSD 營收 ×0.6／×1.4</text>
+<rect x="561.4" y="99" width="64.5" height="20" rx="2" fill="#f47230" data-tip="FSD 營收 ×0.6／×1.4｜高案｜+17.4%"/>
+<rect x="497.6" y="99" width="63.8" height="20" rx="2" fill="#257de0" data-tip="FSD 營收 ×0.6／×1.4｜低案｜−17.2%"/>
+<text x="630.9" y="113" class="val">+17.4%</text>
+<text x="492.6" y="113" class="val" text-anchor="end">−17.2%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="Optimus 2027 年售價 3 萬／6 萬美元">Optimus 2027 年售價 3 萬／6 萬美元</text>
+<rect x="521.9" y="129" width="39.5" height="20" rx="2" fill="#f47230" data-tip="Optimus 2027 年售價 3 萬／6 萬美元｜高案｜−10.6%"/>
+<rect x="561.4" y="129" width="23.0" height="20" rx="2" fill="#257de0" data-tip="Optimus 2027 年售價 3 萬／6 萬美元｜低案｜+6.2%"/>
+<text x="516.9" y="143" class="val" text-anchor="end">−10.6%</text>
+<text x="589.4" y="143" class="val">+6.2%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="Robotaxi 營收 ×0.5／×1.5">Robotaxi 營收 ×0.5／×1.5</text>
+<rect x="561.4" y="159" width="32.8" height="20" rx="2" fill="#f47230" data-tip="Robotaxi 營收 ×0.5／×1.5｜高案｜+8.8%"/>
+<rect x="528.7" y="159" width="32.8" height="20" rx="2" fill="#257de0" data-tip="Robotaxi 營收 ×0.5／×1.5｜低案｜−8.8%"/>
+<text x="599.2" y="173" class="val">+8.8%</text>
+<text x="523.7" y="173" class="val" text-anchor="end">−8.8%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="Optimus 成本學習率 10%／25%">Optimus 成本學習率 10%／25%</text>
+<rect x="537.2" y="189" width="24.2" height="20" rx="2" fill="#257de0" data-tip="Optimus 成本學習率 10%／25%｜低案｜−6.5%"/>
+<rect x="561.4" y="189" width="19.4" height="20" rx="2" fill="#f47230" data-tip="Optimus 成本學習率 10%／25%｜高案｜+5.2%"/>
+<text x="532.2" y="203" class="val" text-anchor="end">−6.5%</text>
+<text x="585.9" y="203" class="val">+5.2%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="汽車毛利率 ±3 個百分點">汽車毛利率 ±3 個百分點</text>
+<rect x="561.4" y="219" width="13.1" height="20" rx="2" fill="#f47230" data-tip="汽車毛利率 ±3 個百分點｜高案｜+3.5%"/>
+<rect x="548.3" y="219" width="13.1" height="20" rx="2" fill="#257de0" data-tip="汽車毛利率 ±3 個百分點｜低案｜−3.5%"/>
+<text x="579.6" y="233" class="val">+3.5%</text>
+<text x="543.3" y="233" class="val" text-anchor="end">−3.5%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="2027 年資本支出占營收 18%／32%">2027 年資本支出占營收 18%／32%</text>
+<rect x="561.4" y="249" width="11.8" height="20" rx="2" fill="#257de0" data-tip="2027 年資本支出占營收 18%／32%｜低案｜+3.2%"/>
+<rect x="549.6" y="249" width="11.8" height="20" rx="2" fill="#f47230" data-tip="2027 年資本支出占營收 18%／32%｜高案｜−3.2%"/>
+<text x="578.3" y="263" class="val">+3.2%</text>
+<text x="544.6" y="263" class="val" text-anchor="end">−3.2%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本模型重算。圖上是影響最大的 8 項（共 17 項）。「低案／高案」指輸入值的低與高，不代表對目標價不利或有利，例如售價、成本要逐項看方向。</p><p class="src">來源：Sens!D12:E28；Val!C11。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>估值方法的設定裡，哪幾項最能推動目標價？</h2>
+<p class="take">三項影響最大：<b>成長業務的市銷率係數、兩個方法的權重、分部加總的折現率</b>，每一項的低高案相差至少 31.5%；和營運假設裡的 Optimus 市占同一量級。這三項都是假設，沒有外部依據。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="493.3" x2="493.3" y1="34" y2="274" class="grid"/>
+<text x="493.3" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="536.7" x2="536.7" y1="34" y2="274" class="grid"/>
+<text x="536.7" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="623.3" x2="623.3" y1="34" y2="274" class="grid"/>
+<text x="623.3" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="666.7" x2="666.7" y1="34" y2="274" class="grid"/>
+<text x="666.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+30</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="現金流折現權重 30%／70%">現金流折現權重 30%／70%</text>
+<rect x="580.0" y="39" width="96.5" height="20" rx="2" fill="#257de0" data-tip="現金流折現權重 30%／70%｜低案｜+22.3%"/>
+<rect x="483.5" y="39" width="96.5" height="20" rx="2" fill="#f47230" data-tip="現金流折現權重 30%／70%｜高案｜−22.3%"/>
+<text x="681.5" y="53" class="val">+22.3%</text>
+<text x="478.5" y="53" class="val" text-anchor="end">−22.3%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="成長業務市銷率係數 0.5／1.0">成長業務市銷率係數 0.5／1.0</text>
+<rect x="498.0" y="69" width="82.0" height="20" rx="2" fill="#257de0" data-tip="成長業務市銷率係數 0.5／1.0｜低案｜−18.9%"/>
+<rect x="580.0" y="69" width="54.7" height="20" rx="2" fill="#f47230" data-tip="成長業務市銷率係數 0.5／1.0｜高案｜+12.6%"/>
+<text x="493.0" y="83" class="val" text-anchor="end">−18.9%</text>
+<text x="639.7" y="83" class="val">+12.6%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="分部加總折現率 12%／18%">分部加總折現率 12%／18%</text>
+<rect x="580.0" y="99" width="80.9" height="20" rx="2" fill="#257de0" data-tip="分部加總折現率 12%／18%｜低案｜+18.7%"/>
+<rect x="517.9" y="99" width="62.1" height="20" rx="2" fill="#f47230" data-tip="分部加總折現率 12%／18%｜高案｜−14.3%"/>
+<text x="665.9" y="113" class="val">+18.7%</text>
+<text x="512.9" y="113" class="val" text-anchor="end">−14.3%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="分部加總折現年數 9 年">分部加總折現年數 9 年</text>
+<rect x="580.0" y="129" width="45.7" height="20" rx="2" fill="#257de0" data-tip="分部加總折現年數 9 年｜低案｜+10.5%"/>
+<text x="630.7" y="143" class="val">+10.5%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="股權風險溢酬 4%／6%">股權風險溢酬 4%／6%</text>
+<rect x="580.0" y="159" width="24.4" height="20" rx="2" fill="#257de0" data-tip="股權風險溢酬 4%／6%｜低案｜+5.6%"/>
+<rect x="561.7" y="159" width="18.3" height="20" rx="2" fill="#f47230" data-tip="股權風險溢酬 4%／6%｜高案｜−4.2%"/>
+<text x="609.4" y="173" class="val">+5.6%</text>
+<text x="556.7" y="173" class="val" text-anchor="end">−4.2%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="β 1.26／1.86">β 1.26／1.86</text>
+<rect x="580.0" y="189" width="23.4" height="20" rx="2" fill="#257de0" data-tip="β 1.26／1.86｜低案｜+5.4%"/>
+<rect x="562.3" y="189" width="17.7" height="20" rx="2" fill="#f47230" data-tip="β 1.26／1.86｜高案｜−4.1%"/>
+<text x="608.4" y="203" class="val">+5.4%</text>
+<text x="557.3" y="203" class="val" text-anchor="end">−4.1%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="車輛業務本益比 8／16 倍">車輛業務本益比 8／16 倍</text>
+<rect x="580.0" y="219" width="17.7" height="20" rx="2" fill="#f47230" data-tip="車輛業務本益比 8／16 倍｜高案｜+4.1%"/>
+<rect x="562.3" y="219" width="17.7" height="20" rx="2" fill="#257de0" data-tip="車輛業務本益比 8／16 倍｜低案｜−4.1%"/>
+<text x="602.7" y="233" class="val">+4.1%</text>
+<text x="557.3" y="233" class="val" text-anchor="end">−4.1%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="車輛業務淨利率 8%／14%">車輛業務淨利率 8%／14%</text>
+<rect x="562.3" y="249" width="17.7" height="20" rx="2" fill="#257de0" data-tip="車輛業務淨利率 8%／14%｜低案｜−4.1%"/>
+<rect x="580.0" y="249" width="8.9" height="20" rx="2" fill="#f47230" data-tip="車輛業務淨利率 8%／14%｜高案｜+2.0%"/>
+<text x="557.3" y="263" class="val" text-anchor="end">−4.1%</text>
+<text x="593.9" y="263" class="val">+2.0%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>圖上是影響最大的 8 項（共 16 項）。現金流折現權重降到 30%（多看分部加總）時目標價 102 美元，升到 70% 時 65 美元。</p><p class="src">來源：Sens!D5:E11、D29:E37；Val!C11。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t3">
+<div class="kind">表 3</div><h2>股價要成立，Robotaxi 得值多少？</h2>
+<p class="take">要比模型多 <b>1,616 十億美元</b>，是現在整家公司市值（1,225 十億美元）的 1.3 倍；模型樂觀情境只給 164 十億美元。數字這麼大的原因之一：Robotaxi 的價值只進分部加總那一半，要補兩倍才補得回來。</p>
+<div class="tw"><table><thead><tr><th class="">目標</th><th class="n">目標價（美元）</th><th class="n">Robotaxi 價值要多加（十億美元）</th><th class="n">基準情境 Robotaxi 價值變成（十億美元）</th><th class="n">多加的金額是現在市值的</th></tr></thead><tbody><tr><td class="">目標價等於現價</td><td class="n">346</td><td class="n">1,616</td><td class="n">1,615</td><td class="n">1.32 倍</td></tr><tr><td class="">升一級（強力放空 → 放空）</td><td class="n">173</td><td class="n">551</td><td class="n">550</td><td class="n">0.45 倍</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>模型的反解：三個情境的 Robotaxi 分部價值同時加一個金額，求加權目標價等於目標值。是線性近似，股數固定。這裡只反解 Robotaxi 一項，表示「如果差距全由 Robotaxi 補」需要多少；實際上也可能由 Optimus 或 FSD 補，模型沒有算那兩種。</p><p class="src">來源：Recon!C15:D16；DCF!C6；SOTP!C16、D20；In!E114、E156。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>每股盈餘往哪裡走？</h2>
+<p class="take">往下，2027–2028 年接近零：基準情境 2025 年 1.08 美元 → 2026 年 0.77 → 2027 年 0.06 → 2028 年 0.03，2030 年回到 1.05 美元。樂觀情境 2030 年 6.28 美元。<b>以現價計，是 2030 年樂觀情境盈餘的 55 倍</b>。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="305.0" y="34" width="405.0" height="302" class="fc"/>
+<text x="311.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-2</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid zero"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">2</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">4</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">6</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">8</text>
+<text x="12" y="18" class="unit">美元／股</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">FY2023</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">FY2030</text>
+<path d="M345.5,252.4 L426.5,273.7 L507.5,261.5 L588.5,210.1 L669.5,86.0" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="345.5" cy="252.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜0.769 美元／股"/>
+<circle cx="426.5" cy="273.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜0.062 美元／股"/>
+<circle cx="507.5" cy="261.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜0.468 美元／股"/>
+<circle cx="588.5" cy="210.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜2.17 美元／股"/>
+<circle cx="669.5" cy="86.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜6.28 美元／股"/>
+<text x="669.5" y="77.0" class="val" text-anchor="middle">6.28</text>
+<path d="M102.5,145.7 L183.5,213.5 L264.5,243.1 L345.5,252.4 L426.5,273.8 L507.5,274.6 L588.5,265.0 L669.5,243.9" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="102.5" cy="145.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2023｜4.30 美元／股"/>
+<circle cx="183.5" cy="213.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2024｜2.06 美元／股"/>
+<circle cx="264.5" cy="243.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2025｜1.08 美元／股"/>
+<circle cx="345.5" cy="252.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜0.769 美元／股"/>
+<circle cx="426.5" cy="273.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜0.058 美元／股"/>
+<circle cx="507.5" cy="274.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜0.035 美元／股"/>
+<circle cx="588.5" cy="265.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜0.350 美元／股"/>
+<circle cx="669.5" cy="243.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜1.05 美元／股"/>
+<text x="102.5" y="136.7" class="val" text-anchor="middle">4.30</text>
+<text x="264.5" y="234.1" class="val" text-anchor="middle">1.08</text>
+<text x="426.5" y="264.8" class="val" text-anchor="middle">0.058</text>
+<text x="669.5" y="234.9" class="val" text-anchor="middle">1.05</text>
+<path d="M345.5,252.4 L426.5,273.8 L507.5,275.7 L588.5,271.8 L669.5,267.5" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="345.5" cy="252.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜0.769 美元／股"/>
+<circle cx="426.5" cy="273.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜0.060 美元／股"/>
+<circle cx="507.5" cy="275.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜-0.004 美元／股"/>
+<circle cx="588.5" cy="271.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜0.126 美元／股"/>
+<circle cx="669.5" cy="267.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜0.270 美元／股"/>
+<text x="669.5" y="258.5" class="val" text-anchor="middle">0.270</text>
+<circle cx="720" cy="86.0" r="4" fill="#f47230"/><text x="728" y="90.0" class="lab">樂觀 6.28</text>
+<circle cx="720" cy="243.9" r="4" fill="#257de0"/><text x="728" y="247.9" class="lab">基準 1.05</text>
+<circle cx="720" cy="267.5" r="4" fill="#00b894"/><text x="728" y="271.5" class="lab">保守 0.270</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一般公認會計原則（GAAP）稀釋每股盈餘。2023 年偏高是因為當年所得稅為負（-5.0 十億美元；模型沒有註明原因）。2026 年＝前三季實績加第四季預估。獲利下滑的來源：營業費用由 2025 年 12.7 增到 2027 年 21.7 十億美元，毛利只由 17.1 增到 20.6 十億美元。</p><p class="src">來源：PL!C55:H55、C26:H26、C84:H84、C45:E47；Non-GAAP 第 9、12、34 列 V:AC 欄。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 4</div><h2>標準損益表（GAAP；2023–2025 年實績，2026–2030 年基準情境預估）</h2>
+<p class="take">營收由 2025 年 95 增到 2030 年 164 十億美元，但<b>營業利益率由 4.6% 掉到 2027 年 -1.0%</b>，2030 年才回到 2.2%。</p>
+<div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">FY2023</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026 預估</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">96.8</td><td class="n">97.8</td><td class="n">94.8</td><td class="n">105.3</td><td class="n">110.9</td><td class="n">125.3</td><td class="n">141.2</td><td class="n">164.1</td></tr><tr><td class="">毛利</td><td class="n">17.6</td><td class="n">17.6</td><td class="n">17.1</td><td class="n">19.8</td><td class="n">20.6</td><td class="n">24.6</td><td class="n">29.8</td><td class="n">38.4</td></tr><tr><td class="">　毛利率</td><td class="n">18.2%</td><td class="n">17.9%</td><td class="n">18.0%</td><td class="n">18.8%</td><td class="n">18.6%</td><td class="n">19.6%</td><td class="n">21.1%</td><td class="n">23.4%</td></tr><tr><td class="">營業費用</td><td class="n">8.8</td><td class="n">10.4</td><td class="n">12.7</td><td class="n">17.6</td><td class="n">21.7</td><td class="n">25.9</td><td class="n">29.6</td><td class="n">34.7</td></tr><tr><td class="">營業利益</td><td class="n">8.9</td><td class="n">7.2</td><td class="n">4.4</td><td class="n">2.2</td><td class="n">-1.1</td><td class="n">-1.3</td><td class="n">0.3</td><td class="n">3.6</td></tr><tr><td class="">　營業利益率</td><td class="n">9.2%</td><td class="n">7.3%</td><td class="n">4.6%</td><td class="n">2.1%</td><td class="n">-1.0%</td><td class="n">-1.0%</td><td class="n">0.2%</td><td class="n">2.2%</td></tr><tr><td class="">業外</td><td class="n">1.1</td><td class="n">1.9</td><td class="n">0.9</td><td class="n">1.3</td><td class="n">1.4</td><td class="n">1.4</td><td class="n">1.4</td><td class="n">1.4</td></tr><tr><td class="">稅前淨利</td><td class="n">10.0</td><td class="n">9.1</td><td class="n">5.3</td><td class="n">3.5</td><td class="n">0.3</td><td class="n">0.2</td><td class="n">1.7</td><td class="n">5.1</td></tr><tr><td class="">所得稅</td><td class="n">-5.0</td><td class="n">1.8</td><td class="n">1.4</td><td class="n">0.7</td><td class="n">0.1</td><td class="n">0.0</td><td class="n">0.4</td><td class="n">1.3</td></tr><tr><td class="">少數股權</td><td class="n">-0.02</td><td class="n">0.06</td><td class="n">0.06</td><td class="n">0.05</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.03</td><td class="n">0.08</td></tr><tr><td class="">淨利</td><td class="n">15.0</td><td class="n">7.2</td><td class="n">3.8</td><td class="n">2.7</td><td class="n">0.2</td><td class="n">0.1</td><td class="n">1.2</td><td class="n">3.7</td></tr><tr><td class="">稀釋股數（百萬股）</td><td class="n">3,483</td><td class="n">3,495</td><td class="n">3,526</td><td class="n">3,540</td><td class="n">3,541</td><td class="n">3,541</td><td class="n">3,541</td><td class="n">3,541</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">4.30</td><td class="n">2.06</td><td class="n">1.08</td><td class="n">0.77</td><td class="n">0.06</td><td class="n">0.03</td><td class="n">0.35</td><td class="n">1.05</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>2023、2024 年由模型內的季度引擎四季加總（本頁計算），2025 年起取模型損益頁。2026 年含前三季實績。2024 年營收四季加總 97.8 十億美元，比模型記錄的年報數 97.7 十億美元多約 1 億美元（模型已註記），表內用四季加總。</p><p class="src">來源：PL!C43:H55；Non-GAAP 第 2–12、34 列 V:AC 欄。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪些業務組成，成長從哪裡來？</h2>
+<p class="take">到 2030 年為止主要還是賣車：基準情境 2030 年營收 164 十億美元，FSD、Robotaxi、Optimus 合計只占 10%。<b>三個新業務要到 2031 年以後才放大</b>，2035 年占 27%。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="179.8" y="34" width="530.2" height="302" class="fc"/>
+<text x="185.8" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">200</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">300</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">400</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="91.5" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="150.4" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="209.3" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="268.2" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="327.1" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="444.9" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="503.8" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="562.7" y="354" class="tick" text-anchor="middle">FY2033</text>
+<text x="621.6" y="354" class="tick" text-anchor="middle">FY2034</text>
+<text x="680.5" y="354" class="tick" text-anchor="middle">FY2035</text>
+<rect x="72.0" y="285.3" width="38.9" height="49.7" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2025｜68.4 十億美元"/>
+<rect x="72.0" y="275.9" width="38.9" height="7.5" rx="2" fill="#f47230" data-tip="服務及其他｜FY2025｜12.5 十億美元"/>
+<rect x="72.0" y="266.2" width="38.9" height="7.6" rx="2" fill="#00b894" data-tip="能源｜FY2025｜12.8 十億美元"/>
+<rect x="72.0" y="265.4" width="38.9" height="1.0" rx="2" fill="#f2a600" data-tip="FSD｜FY2025｜1.08 十億美元"/>
+<rect x="72.0" y="265.4" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2025｜0.001 十億美元"/>
+<rect x="130.9" y="280.5" width="38.9" height="54.5" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2026｜74.9 十億美元"/>
+<rect x="130.9" y="267.5" width="38.9" height="10.9" rx="2" fill="#f47230" data-tip="服務及其他｜FY2026｜17.2 十億美元"/>
+<rect x="130.9" y="258.4" width="38.9" height="7.1" rx="2" fill="#00b894" data-tip="能源｜FY2026｜12.0 十億美元"/>
+<rect x="130.9" y="257.5" width="38.9" height="1.0" rx="2" fill="#f2a600" data-tip="FSD｜FY2026｜1.28 十億美元"/>
+<rect x="130.9" y="257.5" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2026｜0.016 十億美元"/>
+<rect x="189.8" y="275.5" width="38.9" height="59.5" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2027｜81.4 十億美元"/>
+<rect x="189.8" y="264.8" width="38.9" height="8.7" rx="2" fill="#f47230" data-tip="服務及其他｜FY2027｜14.2 十億美元"/>
+<rect x="189.8" y="254.6" width="38.9" height="8.3" rx="2" fill="#00b894" data-tip="能源｜FY2027｜13.6 十億美元"/>
+<rect x="189.8" y="253.4" width="38.9" height="1.0" rx="2" fill="#f2a600" data-tip="FSD｜FY2027｜1.61 十億美元"/>
+<rect x="189.8" y="253.3" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2027｜0.055 十億美元"/>
+<rect x="189.8" y="253.3" width="38.9" height="1.0" rx="2" fill="#008a17" data-tip="Optimus｜FY2027｜0.080 十億美元"/>
+<rect x="248.7" y="269.4" width="38.9" height="65.6" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2028｜89.6 十億美元"/>
+<rect x="248.7" y="257.3" width="38.9" height="10.1" rx="2" fill="#f47230" data-tip="服務及其他｜FY2028｜16.0 十億美元"/>
+<rect x="248.7" y="245.3" width="38.9" height="10.0" rx="2" fill="#00b894" data-tip="能源｜FY2028｜15.8 十億美元"/>
+<rect x="248.7" y="243.1" width="38.9" height="1.0" rx="2" fill="#f2a600" data-tip="FSD｜FY2028｜2.92 十億美元"/>
+<rect x="248.7" y="242.9" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2028｜0.197 十億美元"/>
+<rect x="248.7" y="242.4" width="38.9" height="1.0" rx="2" fill="#008a17" data-tip="Optimus｜FY2028｜0.763 十億美元"/>
+<rect x="307.7" y="262.0" width="38.9" height="73.0" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2029｜99.4 十億美元"/>
+<rect x="307.7" y="249.5" width="38.9" height="10.4" rx="2" fill="#f47230" data-tip="服務及其他｜FY2029｜16.5 十億美元"/>
+<rect x="307.7" y="236.5" width="38.9" height="11.0" rx="2" fill="#00b894" data-tip="能源｜FY2029｜17.2 十億美元"/>
+<rect x="307.7" y="233.0" width="38.9" height="1.6" rx="2" fill="#f2a600" data-tip="FSD｜FY2029｜4.71 十億美元"/>
+<rect x="307.7" y="232.6" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2029｜0.548 十億美元"/>
+<rect x="307.7" y="230.4" width="38.9" height="1.0" rx="2" fill="#008a17" data-tip="Optimus｜FY2029｜2.90 十億美元"/>
+<rect x="366.6" y="254.4" width="38.9" height="80.6" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2030｜109 十億美元"/>
+<rect x="366.6" y="239.6" width="38.9" height="12.8" rx="2" fill="#f47230" data-tip="服務及其他｜FY2030｜19.6 十億美元"/>
+<rect x="366.6" y="225.4" width="38.9" height="12.2" rx="2" fill="#00b894" data-tip="能源｜FY2030｜18.7 十億美元"/>
+<rect x="366.6" y="220.2" width="38.9" height="3.3" rx="2" fill="#f2a600" data-tip="FSD｜FY2030｜7.00 十億美元"/>
+<rect x="366.6" y="218.3" width="38.9" height="1.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2030｜2.50 十億美元"/>
+<rect x="366.6" y="213.1" width="38.9" height="3.2" rx="2" fill="#008a17" data-tip="Optimus｜FY2030｜6.88 十億美元"/>
+<rect x="425.5" y="246.0" width="38.9" height="89.0" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2031｜121 十億美元"/>
+<rect x="425.5" y="228.1" width="38.9" height="15.9" rx="2" fill="#f47230" data-tip="服務及其他｜FY2031｜23.8 十億美元"/>
+<rect x="425.5" y="213.3" width="38.9" height="12.8" rx="2" fill="#00b894" data-tip="能源｜FY2031｜19.6 十億美元"/>
+<rect x="425.5" y="205.9" width="38.9" height="5.5" rx="2" fill="#f2a600" data-tip="FSD｜FY2031｜9.88 十億美元"/>
+<rect x="425.5" y="199.3" width="38.9" height="4.5" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2031｜8.65 十億美元"/>
+<rect x="425.5" y="190.7" width="38.9" height="6.6" rx="2" fill="#008a17" data-tip="Optimus｜FY2031｜11.4 十億美元"/>
+<rect x="484.4" y="236.8" width="38.9" height="98.2" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2032｜133 十億美元"/>
+<rect x="484.4" y="215.2" width="38.9" height="19.6" rx="2" fill="#f47230" data-tip="服務及其他｜FY2032｜28.6 十億美元"/>
+<rect x="484.4" y="199.8" width="38.9" height="13.4" rx="2" fill="#00b894" data-tip="能源｜FY2032｜20.4 十億美元"/>
+<rect x="484.4" y="189.6" width="38.9" height="8.2" rx="2" fill="#f2a600" data-tip="FSD｜FY2032｜13.5 十億美元"/>
+<rect x="484.4" y="176.6" width="38.9" height="11.0" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2032｜17.3 十億美元"/>
+<rect x="484.4" y="163.9" width="38.9" height="10.7" rx="2" fill="#008a17" data-tip="Optimus｜FY2032｜16.8 十億美元"/>
+<rect x="543.3" y="226.7" width="38.9" height="108.3" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2033｜146 十億美元"/>
+<rect x="543.3" y="201.2" width="38.9" height="23.5" rx="2" fill="#f47230" data-tip="服務及其他｜FY2033｜33.8 十億美元"/>
+<rect x="543.3" y="185.1" width="38.9" height="14.1" rx="2" fill="#00b894" data-tip="能源｜FY2033｜21.3 十億美元"/>
+<rect x="543.3" y="171.6" width="38.9" height="11.5" rx="2" fill="#f2a600" data-tip="FSD｜FY2033｜17.9 十億美元"/>
+<rect x="543.3" y="154.8" width="38.9" height="14.8" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2033｜22.3 十億美元"/>
+<rect x="543.3" y="137.4" width="38.9" height="15.4" rx="2" fill="#008a17" data-tip="Optimus｜FY2033｜23.0 十億美元"/>
+<rect x="602.2" y="215.5" width="38.9" height="119.5" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2034｜161 十億美元"/>
+<rect x="602.2" y="185.4" width="38.9" height="28.1" rx="2" fill="#f47230" data-tip="服務及其他｜FY2034｜39.9 十億美元"/>
+<rect x="602.2" y="169.0" width="38.9" height="14.5" rx="2" fill="#00b894" data-tip="能源｜FY2034｜21.8 十億美元"/>
+<rect x="602.2" y="151.4" width="38.9" height="15.6" rx="2" fill="#f2a600" data-tip="FSD｜FY2034｜23.3 十億美元"/>
+<rect x="602.2" y="131.5" width="38.9" height="17.9" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2034｜26.4 十億美元"/>
+<rect x="602.2" y="110.2" width="38.9" height="19.3" rx="2" fill="#008a17" data-tip="Optimus｜FY2034｜28.2 十億美元"/>
+<rect x="661.1" y="203.3" width="38.9" height="131.7" rx="2" fill="#257de0" data-tip="車輛銷售、碳權、租賃｜FY2035｜177 十億美元"/>
+<rect x="661.1" y="167.8" width="38.9" height="33.4" rx="2" fill="#f47230" data-tip="服務及其他｜FY2035｜47.0 十億美元"/>
+<rect x="661.1" y="150.9" width="38.9" height="14.9" rx="2" fill="#00b894" data-tip="能源｜FY2035｜22.4 十億美元"/>
+<rect x="661.1" y="128.4" width="38.9" height="20.5" rx="2" fill="#f2a600" data-tip="FSD｜FY2035｜29.8 十億美元"/>
+<rect x="661.1" y="105.9" width="38.9" height="20.5" rx="2" fill="#ee7fac" data-tip="Robotaxi｜FY2035｜29.8 十億美元"/>
+<rect x="661.1" y="81.4" width="38.9" height="22.5" rx="2" fill="#008a17" data-tip="Optimus｜FY2035｜32.5 十億美元"/>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">車輛銷售、碳權、租賃</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">服務及其他</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">能源</text>
+<rect x="718" y="99" width="10" height="10" rx="2" fill="#f2a600"/><text x="733" y="108" class="lab">FSD</text>
+<rect x="718" y="119" width="10" height="10" rx="2" fill="#ee7fac"/><text x="733" y="128" class="lab">Robotaxi</text>
+<rect x="718" y="139" width="10" height="10" rx="2" fill="#008a17"/><text x="733" y="148" class="lab">Optimus</text>
+</svg><details class="fd"><summary>展開分部營收推導表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027</th><th class="n">FY2028</th><th class="n">FY2030</th><th class="n">FY2032</th><th class="n">FY2035</th></tr></thead><tbody><tr><td class="">車輛銷售、碳權、租賃</td><td class="n">68.4</td><td class="n">74.9</td><td class="n">81.4</td><td class="n">89.6</td><td class="n">109.4</td><td class="n">132.7</td><td class="n">177.2</td></tr><tr><td class="">服務及其他</td><td class="n">12.5</td><td class="n">17.2</td><td class="n">14.2</td><td class="n">16.0</td><td class="n">19.6</td><td class="n">28.6</td><td class="n">47.0</td></tr><tr><td class="">能源</td><td class="n">12.8</td><td class="n">12.0</td><td class="n">13.6</td><td class="n">15.8</td><td class="n">18.7</td><td class="n">20.4</td><td class="n">22.4</td></tr><tr><td class="">FSD</td><td class="n">1.1</td><td class="n">1.3</td><td class="n">1.6</td><td class="n">2.9</td><td class="n">7.0</td><td class="n">13.5</td><td class="n">29.8</td></tr><tr><td class="">Robotaxi</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.1</td><td class="n">0.2</td><td class="n">2.5</td><td class="n">17.3</td><td class="n">29.8</td></tr><tr><td class="">Optimus</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.1</td><td class="n">0.8</td><td class="n">6.9</td><td class="n">16.8</td><td class="n">32.5</td></tr><tr><td class="">合併營收</td><td class="n">94.8</td><td class="n">105.3</td><td class="n">110.9</td><td class="n">125.3</td><td class="n">164.1</td><td class="n">229.3</td><td class="n">338.6</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>官方分部只有汽車（含 FSD、Robotaxi、碳權、租賃、服務及其他）與能源；Optimus 還沒有列報，是模型另加的一列。車輛、FSD、能源三個情境相同；Robotaxi 讀 Tesla Robotaxi 分部模型，Optimus＝全球人形機器人出貨 × Tesla 市占 × 售價。</p><p class="src">來源：PL!C35:M43。</p></details>
+</section><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>三個新業務占營收多少？三個情境差多少？</h2>
+<p class="take">2030 年：樂觀 30%、基準 10%、保守 6%。2035 年：樂觀 49%、基準 27%、保守 14%。<b>情境之間差在 Robotaxi 與 Optimus</b>，FSD 三個情境用同一條路徑。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="179.8" y="34" width="530.2" height="302" class="fc"/>
+<text x="185.8" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">30</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">40</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">50</text>
+<text x="12" y="18" class="unit">% 的合併營收</text>
+<text x="91.5" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="150.4" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="209.3" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="268.2" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="327.1" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="444.9" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="503.8" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="562.7" y="354" class="tick" text-anchor="middle">FY2033</text>
+<text x="621.6" y="354" class="tick" text-anchor="middle">FY2034</text>
+<text x="680.5" y="354" class="tick" text-anchor="middle">FY2035</text>
+<path d="M91.5,329.1 L150.4,328.6 L209.3,326.0 L268.2,299.2 L327.1,242.6 L386.0,157.1 L444.9,104.6 L503.8,75.1 L562.7,51.7 L621.6,41.0 L680.5,38.0" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="91.5" cy="329.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2025｜1.14 % 的合併營收"/>
+<circle cx="150.4" cy="328.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜1.23 % 的合併營收"/>
+<circle cx="209.3" cy="326.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜1.66 % 的合併營收"/>
+<circle cx="268.2" cy="299.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜6.09 % 的合併營收"/>
+<circle cx="327.1" cy="242.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜15.5 % 的合併營收"/>
+<circle cx="386.0" cy="157.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜29.6 % 的合併營收"/>
+<circle cx="444.9" cy="104.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜38.3 % 的合併營收"/>
+<circle cx="503.8" cy="75.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜43.2 % 的合併營收"/>
+<circle cx="562.7" cy="51.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2033｜47.1 % 的合併營收"/>
+<circle cx="621.6" cy="41.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2034｜48.8 % 的合併營收"/>
+<circle cx="680.5" cy="38.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2035｜49.3 % 的合併營收"/>
+<text x="386.0" y="148.1" class="val" text-anchor="middle">29.6</text>
+<text x="680.5" y="29.0" class="val" text-anchor="middle">49.3</text>
+<path d="M91.5,329.1 L150.4,328.6 L209.3,326.5 L268.2,317.3 L327.1,301.1 L386.0,275.8 L444.9,242.8 L503.8,210.6 L562.7,191.6 L621.6,179.4 L680.5,171.7" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="91.5" cy="329.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2025｜1.14 % 的合併營收"/>
+<circle cx="150.4" cy="328.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜1.23 % 的合併營收"/>
+<circle cx="209.3" cy="326.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜1.57 % 的合併營收"/>
+<circle cx="268.2" cy="317.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜3.10 % 的合併營收"/>
+<circle cx="327.1" cy="301.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜5.77 % 的合併營收"/>
+<circle cx="386.0" cy="275.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜9.97 % 的合併營收"/>
+<circle cx="444.9" cy="242.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜15.4 % 的合併營收"/>
+<circle cx="503.8" cy="210.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜20.8 % 的合併營收"/>
+<circle cx="562.7" cy="191.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2033｜23.9 % 的合併營收"/>
+<circle cx="621.6" cy="179.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2034｜25.9 % 的合併營收"/>
+<circle cx="680.5" cy="171.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2035｜27.2 % 的合併營收"/>
+<text x="386.0" y="266.8" class="val" text-anchor="middle">9.97</text>
+<text x="680.5" y="162.7" class="val" text-anchor="middle">27.2</text>
+<path d="M91.5,329.1 L150.4,328.6 L209.3,327.0 L268.2,320.6 L327.1,311.9 L386.0,301.8 L444.9,291.7 L503.8,281.6 L562.7,271.4 L621.6,262.3 L680.5,253.9" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="91.5" cy="329.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2025｜1.14 % 的合併營收"/>
+<circle cx="150.4" cy="328.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜1.23 % 的合併營收"/>
+<circle cx="209.3" cy="327.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜1.50 % 的合併營收"/>
+<circle cx="268.2" cy="320.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜2.54 % 的合併營收"/>
+<circle cx="327.1" cy="311.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜3.99 % 的合併營收"/>
+<circle cx="386.0" cy="301.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜5.67 % 的合併營收"/>
+<circle cx="444.9" cy="291.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜7.33 % 的合併營收"/>
+<circle cx="503.8" cy="281.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜9.01 % 的合併營收"/>
+<circle cx="562.7" cy="271.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2033｜10.7 % 的合併營收"/>
+<circle cx="621.6" cy="262.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2034｜12.2 % 的合併營收"/>
+<circle cx="680.5" cy="253.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2035｜13.6 % 的合併營收"/>
+<text x="386.0" y="292.8" class="val" text-anchor="middle">5.67</text>
+<text x="680.5" y="244.9" class="val" text-anchor="middle">13.6</text>
+<circle cx="720" cy="38.0" r="4" fill="#f47230"/><text x="728" y="42.0" class="lab">樂觀 49.3</text>
+<circle cx="720" cy="171.7" r="4" fill="#257de0"/><text x="728" y="175.7" class="lab">基準 27.2</text>
+<circle cx="720" cy="253.9" r="4" fill="#00b894"/><text x="728" y="257.9" class="lab">保守 13.6</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>新業務＝FSD＋Robotaxi＋Optimus 的營收 ÷ 合併營收。</p><p class="src">來源：PL 第 7、8、13、14、36、37、42、43、65、66、71、72 列 C:M 欄。</p></details>
+</section><h2 class="sec" id="s7">7　Tesla 專屬：分部加總、Optimus、現金收支、Robotaxi</h2><section class="card" id="c8">
+<div class="kind">圖 8</div><h2>分部加總（基準情境，每股 118 美元）裡，各業務值多少？</h2>
+<p class="take"><b>最大的一塊是 FSD</b>：2035 年價值 670 十億美元（2035 年營收 29.8 十億美元 × 市銷率 22.4 倍），其次 Optimus 394（營收 32.5 × 12.1 倍）。車輛本業 255、能源與服務 156。Robotaxi 在基準情境是 -0.6 十億美元。三情境加權的 130 美元另含樂觀情境較高的 Optimus 與 Robotaxi。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
+<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="154" class="grid"/>
+<text x="392.5" y="170" class="tick" text-anchor="middle">200</text>
+<line x1="525.0" x2="525.0" y1="34" y2="154" class="grid"/>
+<text x="525.0" y="170" class="tick" text-anchor="middle">400</text>
+<line x1="657.5" x2="657.5" y1="34" y2="154" class="grid"/>
+<text x="657.5" y="170" class="tick" text-anchor="middle">600</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">800</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：十億美元（2035 年價值，基準情境）</text>
+<text x="252" y="53" class="lab" text-anchor="end">車輛業務（不含 FSD、Robotaxi）</text>
+<rect x="260.0" y="39" width="169.0" height="20" rx="2" fill="#257de0" data-tip="車輛業務（不含 FSD、Robotaxi）｜255 十億美元（2035 年價值，基準情境）"/>
+<text x="435.0" y="53" class="val">255</text>
+<text x="252" y="83" class="lab" text-anchor="end">FSD</text>
+<rect x="260.0" y="69" width="443.7" height="20" rx="2" fill="#257de0" data-tip="FSD｜670 十億美元（2035 年價值，基準情境）"/>
+<text x="709.7" y="83" class="val">670</text>
+<text x="252" y="113" class="lab" text-anchor="end">能源與服務</text>
+<rect x="260.0" y="99" width="103.3" height="20" rx="2" fill="#257de0" data-tip="能源與服務｜156 十億美元（2035 年價值，基準情境）"/>
+<text x="369.3" y="113" class="val">156</text>
+<text x="252" y="143" class="lab" text-anchor="end">Optimus</text>
+<rect x="260.0" y="129" width="261.3" height="20" rx="2" fill="#257de0" data-tip="Optimus｜394 十億美元（2035 年價值，基準情境）"/>
+<text x="527.3" y="143" class="val">394</text>
+</svg><details class="fd"><summary>展開三情境的分部加總</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">車輛業務（不含 FSD、Robotaxi）</td><td class="n">255</td><td class="n">255</td><td class="n">255</td></tr><tr><td class="">FSD</td><td class="n">670</td><td class="n">670</td><td class="n">670</td></tr><tr><td class="">能源與服務</td><td class="n">156</td><td class="n">156</td><td class="n">156</td></tr><tr><td class="">Optimus</td><td class="n">631</td><td class="n">394</td><td class="n">99</td></tr><tr><td class="">合計（2035 年價值）</td><td class="n">1,712</td><td class="n">1,475</td><td class="n">1,179</td></tr><tr><td class="">折回現值</td><td class="n">423</td><td class="n">365</td><td class="n">292</td></tr><tr><td class="">Robotaxi 分部價值（現值）</td><td class="n">164.1</td><td class="n">-0.6</td><td class="n">-6.9</td></tr><tr><td class="">每股（12 個月後，美元）</td><td class="n">190.7</td><td class="n">118.2</td><td class="n">92.4</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>2035 年價值合計以 15% 折回 10 年得現值 365 十億美元（基準），再加 Robotaxi 分部價值、除以股數、往後推 12 個月。圖上是折現前的 2035 年價值，Robotaxi 的數字是現值，兩者口徑不同，所以 Robotaxi 不畫在圖上。市銷率＝2035 年營收年增率 × 100 × 係數 0.8，是假設。</p><p class="src">來源：SOTP!C5:E16、D6、D7、D11、D12；Val!C5:E5；In!E114。</p></details>
+</section><section class="card" id="c9">
+<div class="kind">圖 9</div><h2>Optimus 每年交多少台？</h2>
+<p class="take">基準情境 2027 年 2,000 台、2030 年 20 萬台、2035 年 130 萬台；樂觀 2035 年 208 萬台、保守 32.5 萬台。基準情境假設 Tesla 2030 年拿下全球人形機器人出貨的 40%。<b>整條路徑都是假設，公司還沒有對外交付</b>。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">150</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">200</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">250</text>
+<text x="12" y="18" class="unit">萬台／年</text>
+<text x="98.0" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="170.0" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="242.0" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="314.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="458.0" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="530.0" y="354" class="tick" text-anchor="middle">FY2033</text>
+<text x="602.0" y="354" class="tick" text-anchor="middle">FY2034</text>
+<text x="674.0" y="354" class="tick" text-anchor="middle">FY2035</text>
+<path d="M98.0,335.6 L170.0,332.1 L242.0,320.5 L314.0,297.3 L386.0,268.4 L458.0,229.7 L530.0,181.4 L602.0,133.1 L674.0,84.7" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="98.0" cy="335.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜0.320 萬台／年"/>
+<circle cx="170.0" cy="332.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜3.20 萬台／年"/>
+<circle cx="242.0" cy="320.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜12.8 萬台／年"/>
+<circle cx="314.0" cy="297.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜32.0 萬台／年"/>
+<circle cx="386.0" cy="268.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2031｜56.0 萬台／年"/>
+<circle cx="458.0" cy="229.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2032｜88.0 萬台／年"/>
+<circle cx="530.0" cy="181.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2033｜128 萬台／年"/>
+<circle cx="602.0" cy="133.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2034｜168 萬台／年"/>
+<circle cx="674.0" cy="84.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2035｜208 萬台／年"/>
+<text x="314.0" y="288.3" class="val" text-anchor="middle">32.0</text>
+<text x="674.0" y="75.7" class="val" text-anchor="middle">208</text>
+<path d="M98.0,335.8 L170.0,333.6 L242.0,326.3 L314.0,311.8 L386.0,293.7 L458.0,269.6 L530.0,239.4 L602.0,209.2 L674.0,179.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="98.0" cy="335.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜0.200 萬台／年"/>
+<circle cx="170.0" cy="333.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜2.00 萬台／年"/>
+<circle cx="242.0" cy="326.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜8.00 萬台／年"/>
+<circle cx="314.0" cy="311.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜20.0 萬台／年"/>
+<circle cx="386.0" cy="293.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2031｜35.0 萬台／年"/>
+<circle cx="458.0" cy="269.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2032｜55.0 萬台／年"/>
+<circle cx="530.0" cy="239.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2033｜80.0 萬台／年"/>
+<circle cx="602.0" cy="209.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2034｜105 萬台／年"/>
+<circle cx="674.0" cy="179.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2035｜130 萬台／年"/>
+<text x="314.0" y="302.8" class="val" text-anchor="middle">20.0</text>
+<text x="674.0" y="170.0" class="val" text-anchor="middle">130</text>
+<path d="M98.0,335.9 L170.0,335.4 L242.0,333.6 L314.0,330.0 L386.0,325.4 L458.0,319.4 L530.0,311.8 L602.0,304.3 L674.0,296.7" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="98.0" cy="335.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜0.050 萬台／年"/>
+<circle cx="170.0" cy="335.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜0.500 萬台／年"/>
+<circle cx="242.0" cy="333.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜2.00 萬台／年"/>
+<circle cx="314.0" cy="330.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜5.00 萬台／年"/>
+<circle cx="386.0" cy="325.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2031｜8.75 萬台／年"/>
+<circle cx="458.0" cy="319.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2032｜13.8 萬台／年"/>
+<circle cx="530.0" cy="311.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2033｜20.0 萬台／年"/>
+<circle cx="602.0" cy="304.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2034｜26.3 萬台／年"/>
+<circle cx="674.0" cy="296.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2035｜32.5 萬台／年"/>
+<text x="314.0" y="321.0" class="val" text-anchor="middle">5.00</text>
+<text x="674.0" y="287.7" class="val" text-anchor="middle">32.5</text>
+<circle cx="720" cy="84.7" r="4" fill="#f47230"/><text x="728" y="88.7" class="lab">樂觀 208</text>
+<circle cx="720" cy="179.0" r="4" fill="#257de0"/><text x="728" y="183.0" class="lab">基準 130</text>
+<circle cx="720" cy="296.7" r="4" fill="#00b894"/><text x="728" y="300.7" class="lab">保守 32.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>交付量＝全球人形機器人出貨（讀人形機器人線）× Tesla 市占（本模型的假設）。售價由 2027 年 4 萬美元降到 2035 年 2.5 萬美元。模型算出 2035 年每台材料成本 7.7 千美元，低於券商估計的中點 15 千美元；2027 年毛利率 -40%。</p><p class="src">來源：Optimus!E9:M9、E22:M22、E23:M23、E37:M37；Recon!B21、B22、C22。</p></details>
+</section><section class="card" id="c10">
+<div class="kind">圖 10</div><h2>這幾年的現金夠用嗎？</h2>
+<p class="take">基準情境 2026–2030 年每年都是流出，合計 <b>-46.3 十億美元</b>，超過手上的淨現金與投資 39.1 十億美元；2031 年才轉正。原因是資本支出：2025 年 8.5 十億美元，2026 年 20、2027 年 27.7。收支關卡不通過。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="202.7" y="34" width="633.3" height="302" class="fc"/>
+<text x="208.7" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="836" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-20</text>
+<line x1="62" x2="836" y1="235.3" y2="235.3" class="grid zero"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="836" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="836" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">40</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="97.2" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="167.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="237.9" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="308.3" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="378.6" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="449.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="519.4" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="589.7" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="660.1" y="354" class="tick" text-anchor="middle">FY2033</text>
+<text x="730.5" y="354" class="tick" text-anchor="middle">FY2034</text>
+<text x="800.8" y="354" class="tick" text-anchor="middle">FY2035</text>
+<rect x="75.0" y="204.0" width="44.4" height="31.3" rx="2" fill="#257de0" data-tip="自由現金流｜FY2025｜6.22 十億美元"/>
+<text x="97.2" y="198.0" class="val" text-anchor="middle">6.22</text>
+<rect x="145.3" y="235.3" width="44.4" height="10.3" rx="2" fill="#257de0" data-tip="自由現金流｜FY2026｜-2.04 十億美元"/>
+<text x="167.5" y="259.6" class="val" text-anchor="middle">-2.04</text>
+<rect x="215.7" y="235.3" width="44.4" height="79.5" rx="2" fill="#257de0" data-tip="自由現金流｜FY2027｜-15.8 十億美元"/>
+<text x="237.9" y="328.9" class="val" text-anchor="middle">-15.8</text>
+<rect x="286.1" y="235.3" width="44.4" height="68.2" rx="2" fill="#257de0" data-tip="自由現金流｜FY2028｜-13.5 十億美元"/>
+<text x="308.3" y="317.5" class="val" text-anchor="middle">-13.5</text>
+<rect x="356.4" y="235.3" width="44.4" height="49.3" rx="2" fill="#257de0" data-tip="自由現金流｜FY2029｜-9.80 十億美元"/>
+<text x="378.6" y="298.7" class="val" text-anchor="middle">-9.80</text>
+<rect x="426.8" y="235.3" width="44.4" height="25.7" rx="2" fill="#257de0" data-tip="自由現金流｜FY2030｜-5.10 十億美元"/>
+<text x="449.0" y="275.0" class="val" text-anchor="middle">-5.10</text>
+<rect x="497.1" y="228.4" width="44.4" height="7.0" rx="2" fill="#257de0" data-tip="自由現金流｜FY2031｜1.39 十億美元"/>
+<text x="519.4" y="222.4" class="val" text-anchor="middle">1.39</text>
+<rect x="567.5" y="185.3" width="44.4" height="50.0" rx="2" fill="#257de0" data-tip="自由現金流｜FY2032｜9.94 十億美元"/>
+<text x="589.7" y="179.3" class="val" text-anchor="middle">9.94</text>
+<rect x="637.9" y="138.5" width="44.4" height="96.9" rx="2" fill="#257de0" data-tip="自由現金流｜FY2033｜19.2 十億美元"/>
+<text x="660.1" y="132.5" class="val" text-anchor="middle">19.2</text>
+<rect x="708.2" y="89.1" width="44.4" height="146.2" rx="2" fill="#257de0" data-tip="自由現金流｜FY2034｜29.0 十億美元"/>
+<text x="730.5" y="83.1" class="val" text-anchor="middle">29.0</text>
+<rect x="778.6" y="38.0" width="44.4" height="197.3" rx="2" fill="#257de0" data-tip="自由現金流｜FY2035｜39.2 十億美元"/>
+<text x="800.8" y="32.0" class="val" text-anchor="middle">39.2</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝淨利＋折舊＋股票薪酬 − 資本支出。樂觀情境 2026–2030 年合計 -28.6、保守 -49.2 十億美元。最低單年 -15.8 十億美元。2027 年起的資本支出占營收比（25% 逐年降到 2035 年 8%）是假設，公司還沒有給 2027 年指引。本檔已是強力放空，收支關卡不改變評等。</p><p class="src">來源：PL!C58:M58、C60:M60；Val!C15:E15、C32、C33。</p></details>
+</section><section class="card" id="t5">
+<div class="kind">表 5</div><h2>Robotaxi 三個情境差多少？</h2>
+<p class="take">差距極大：2035 年營收樂觀 158、基準 30、保守 0.8 十億美元；分部價值 164、-0.6、-6.9 十億美元。<b>基準情境有 30 十億美元營收但價值接近零</b>。推論：分部模型算出來的成本幾乎吃掉收入。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">Robotaxi 營收 FY2028（十億美元）</td><td class="n">3.7</td><td class="n">0.2</td><td class="n">0.1</td></tr><tr><td class="">Robotaxi 營收 FY2030（十億美元）</td><td class="n">44.2</td><td class="n">2.5</td><td class="n">0.2</td></tr><tr><td class="">Robotaxi 營收 FY2035（十億美元）</td><td class="n">158.2</td><td class="n">29.8</td><td class="n">0.8</td></tr><tr><td class="">Robotaxi 分部價值（現值，十億美元）</td><td class="n">164.1</td><td class="n">-0.6</td><td class="n">-6.9</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>營收與價值都讀 Tesla Robotaxi 分部模型 v0.3（自有車隊全額加車主車輛抽成）。</p><p class="src">來源：PL!C8:M8、C37:M37、C66:M66；SOTP!C16:E16。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="c11">
+<div class="kind">圖 11</div><h2>FSD 的營收路徑，和智慧車線自己估的差多少？</h2>
+<p class="take">2027–2028 年模型比較低，之後越拉越開：2030 年模型 7.0 十億美元、線自估基準 5.4（高 +30%）；2035 年 29.8 對 12.0（高 +148%），還略高於線自估的高情境 29.0。<b>FSD 是分部加總裡最大的一塊，而它用的是偏高的那條路徑</b>。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">30</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="98.0" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="170.0" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="242.0" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="314.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="458.0" y="354" class="tick" text-anchor="middle">FY2032</text>
+<text x="530.0" y="354" class="tick" text-anchor="middle">FY2033</text>
+<text x="602.0" y="354" class="tick" text-anchor="middle">FY2034</text>
+<text x="674.0" y="354" class="tick" text-anchor="middle">FY2035</text>
+<path d="M98.0,319.8 L170.0,306.6 L242.0,288.6 L314.0,265.6 L386.0,236.5 L458.0,200.3 L530.0,155.8 L602.0,101.4 L674.0,35.6" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="98.0" cy="319.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2027｜1.61 十億美元"/>
+<circle cx="170.0" cy="306.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2028｜2.92 十億美元"/>
+<circle cx="242.0" cy="288.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2029｜4.71 十億美元"/>
+<circle cx="314.0" cy="265.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2030｜7.00 十億美元"/>
+<circle cx="386.0" cy="236.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2031｜9.88 十億美元"/>
+<circle cx="458.0" cy="200.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2032｜13.5 十億美元"/>
+<circle cx="530.0" cy="155.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2033｜17.9 十億美元"/>
+<circle cx="602.0" cy="101.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2034｜23.3 十億美元"/>
+<circle cx="674.0" cy="35.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="本模型｜FY2035｜29.8 十億美元"/>
+<text x="314.0" y="256.6" class="val" text-anchor="middle">7.00</text>
+<text x="674.0" y="26.6" class="val" text-anchor="middle">29.8</text>
+<path d="M98.0,309.1 L170.0,286.3 L242.0,259.2 L314.0,230.1 L386.0,198.7 L458.0,164.8 L530.0,128.2 L602.0,88.2 L674.0,44.5" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="98.0" cy="309.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2027｜2.67 十億美元"/>
+<circle cx="170.0" cy="286.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2028｜4.94 十億美元"/>
+<circle cx="242.0" cy="259.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2029｜7.63 十億美元"/>
+<circle cx="314.0" cy="230.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2030｜10.5 十億美元"/>
+<circle cx="386.0" cy="198.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2031｜13.6 十億美元"/>
+<circle cx="458.0" cy="164.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2032｜17.0 十億美元"/>
+<circle cx="530.0" cy="128.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2033｜20.6 十億美元"/>
+<circle cx="602.0" cy="88.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2034｜24.6 十億美元"/>
+<circle cx="674.0" cy="44.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="線自估：高｜FY2035｜29.0 十億美元"/>
+<text x="674.0" y="35.5" class="val" text-anchor="middle">29.0</text>
+<path d="M98.0,316.1 L170.0,305.5 L242.0,293.9 L314.0,281.9 L386.0,269.8 L458.0,256.2 L530.0,242.5 L602.0,228.7 L674.0,214.7" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="98.0" cy="316.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2027｜1.98 十億美元"/>
+<circle cx="170.0" cy="305.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2028｜3.03 十億美元"/>
+<circle cx="242.0" cy="293.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2029｜4.18 十億美元"/>
+<circle cx="314.0" cy="281.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2030｜5.38 十億美元"/>
+<circle cx="386.0" cy="269.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2031｜6.57 十億美元"/>
+<circle cx="458.0" cy="256.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2032｜7.93 十億美元"/>
+<circle cx="530.0" cy="242.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2033｜9.29 十億美元"/>
+<circle cx="602.0" cy="228.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2034｜10.7 十億美元"/>
+<circle cx="674.0" cy="214.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="線自估：基準｜FY2035｜12.0 十億美元"/>
+<text x="314.0" y="272.9" class="val" text-anchor="middle">5.38</text>
+<text x="674.0" y="205.7" class="val" text-anchor="middle">12.0</text>
+<path d="M98.0,323.1 L170.0,320.6 L242.0,319.2 L314.0,318.7 L386.0,318.1 L458.0,316.4 L530.0,314.8 L602.0,313.4 L674.0,312.2" fill="none" stroke="#9aa0a6" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="98.0" cy="323.1" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2027｜1.28 十億美元"/>
+<circle cx="170.0" cy="320.6" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2028｜1.53 十億美元"/>
+<circle cx="242.0" cy="319.2" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2029｜1.67 十億美元"/>
+<circle cx="314.0" cy="318.7" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2030｜1.71 十億美元"/>
+<circle cx="386.0" cy="318.1" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2031｜1.78 十億美元"/>
+<circle cx="458.0" cy="316.4" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2032｜1.95 十億美元"/>
+<circle cx="530.0" cy="314.8" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2033｜2.10 十億美元"/>
+<circle cx="602.0" cy="313.4" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2034｜2.24 十億美元"/>
+<circle cx="674.0" cy="312.2" r="4" fill="#9aa0a6" stroke="#fff" stroke-width="1.5" data-tip="線自估：低｜FY2035｜2.37 十億美元"/>
+<text x="674.0" y="303.2" class="val" text-anchor="middle">2.37</text>
+<circle cx="720" cy="35.6" r="4" fill="#257de0"/><text x="728" y="39.6" class="lab">本模型 29.8</text>
+<circle cx="720" cy="49.6" r="4" fill="#f47230"/><text x="728" y="53.6" class="lab">線自估：高 29.0</text>
+<circle cx="720" cy="214.7" r="4" fill="#00b894"/><text x="728" y="218.7" class="lab">線自估：基準 12.0</text>
+<circle cx="720" cy="312.2" r="4" fill="#9aa0a6"/><text x="728" y="316.2" class="lab">線自估：低 2.37</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>模型的 FSD 路徑沿用原始分析檔的假設（滲透率每年加 5 個百分點到 60%）。模型的說明：兩條路徑的輸入都以假設為主，線自估沒有更強的證據，所以基準沿用原路徑。推論（未重跑）：若改用線自估基準，分部加總與目標價會更低，評等不變。</p><p class="src">來源：對帳!C36:K36、C39:K42。</p></details>
+</section><section class="card" id="t7">
+<div class="kind">表 6</div><h2>模型和外面、和各線對得起來嗎？</h2>
+<p class="take"><b>和市場差最多</b>：共識目標價 412 美元對模型 83 美元。和原始分析檔的 285 美元比，最大差異是 Robotaxi 的價值由 627 十億美元降到接近零。這檔不受資料中心 GW 下修影響。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">加權目標價 對 市場共識</td><td class="">83.5 美元</td><td class="">412.5 美元</td><td class="">共識是模型的 4.9 倍。推論：市場對 Robotaxi、Optimus 給的價值遠高於模型；模型沒有共識的分部拆解可以驗證</td></tr><tr><td class="">加權目標價 對 原始分析檔</td><td class="">83.5 美元</td><td class="">284.7 美元</td><td class="">差異來自加入現金流折現、Robotaxi 改讀分部模型、加入 Optimus</td></tr><tr><td class="">Robotaxi 價值（基準）對 原始分析檔</td><td class="">-0.6 十億美元</td><td class="">627 十億美元</td><td class="">原始分析檔用 2035 年營收 × 市銷率；分部模型逐年算成本後接近零。在分部加總、基準情境的口徑下，這一項等於每股少 204 美元（本頁計算）。原始檔 285 美元降到本版基準情境分部加總 118 美元，差 166 美元，其中新加的 Optimus 補回 32 美元。加權目標價再低到 83 美元，是因為另一半用現金流折現（37 美元）</td></tr><tr><td class="">Optimus 市占 對 人形機器人線</td><td class="">三情境一致</td><td class="">一致</td><td class="">模型的市占就是線的龍頭占比，沒有獨立估計</td></tr><tr><td class="">FSD 營收 對 智慧車線自估</td><td class="">2035 年 29.8 十億美元</td><td class="">12.0 十億美元</td><td class="">見圖 11</td></tr><tr><td class="">Robotaxi 毛利率（現金流折現用）</td><td class="">55%（假設）</td><td class="">分部模型的每英里成本</td><td class="">兩邊口徑不同，模型列為待對帳</td></tr><tr><td class="">資料中心新增 GW（Wattonomics）</td><td class="">沒有使用</td><td class="">—</td><td class="">Tesla 的訓練算力資本支出沒有單獨建模，資料中心放慢的新證據不會直接改變這檔的數字</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>對照值取自模型的對帳頁與反解頁。Optimus 市占的「一致」不是獨立驗證：線上的占比就是配合本模型設定的。</p><p class="src">來源：Recon!B4:C8；對帳!C36:K42、L28:L32。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t8">
+<div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.5，狀態 <b>CURRENT</b>；核對列全數為 0，區間檢查通過。<b>股價是 2026-11-20 的，已經將近四週沒更新</b>；無風險利率、共識目標價也是逾期資料。Tesla 不在每週換價的價格檔裡（本頁在價格檔找不到 TSLA）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">核對列（應為 0）</th><th class="n">值</th><th class="n">結果</th></tr></thead><tbody><tr><td class="">分部合計 − 合併營收（2030 年基準）</td><td class="n">0</td><td class=""><span class="good">通過</span></td></tr><tr><td class="">現金流折現各列加總（樂觀）</td><td class="n">0</td><td class=""><span class="good">通過</span></td></tr><tr><td class="">現金流折現各列加總（基準）</td><td class="n">0</td><td class=""><span class="good">通過</span></td></tr><tr><td class="">現金流折現各列加總（保守）</td><td class="n">0</td><td class=""><span class="good">通過</span></td></tr><tr><td class="">FSD 營收：讀線 − 引擎（2030 年）</td><td class="n">0</td><td class=""><span class="good">通過</span></td></tr></tbody></table></div><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-11-20 收盤</td></tr><tr><td class="">財報</td><td class="">3Q26 10-Q（2026-09-30；2026-10-22 申報）</td></tr><tr><td class="">無風險利率</td><td class="">2026-10-23（逾期：早於股價日 >2 個交易日；跨模型一致）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-11-14（財報後；對照值，v0.3.1 起未更新）</td></tr><tr><td class="">上游</td><td class="">Tesla Robotaxi 分部模型 v0.3、人形機器人線 v0.4、智慧車線 v0.2</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對列取自模型各頁。股價逾期會直接影響「相對現價」的每一個百分比，但要到股價跌破約 167 美元，評等才會升到放空。</p><p class="src">來源：PL!H44；DCF!C42、C71、C100；對帳!F38；Val!C28；README!B13、B16:B20。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>評等升一級的門檻</b>：目標價達到 173 美元，或股價跌破約 167 美元。模型內沒有一個單項案例做得到前者。</li><li><b>模型自己列的失效條件</b>：2027 年 Tesla 揭露每車每日付費英里超過 100、且無安全員的城市達 10 個以上（代表 Robotaxi 成本應下修）；Optimus 2027 年底沒有開始對外交付；非 FSD 的汽車毛利率連兩季低於 15%；2027 年資本支出指引高於 350 億美元。</li><li><b>下一個檢驗點</b>：2026 年第四季法說（推論：依往年時程約在 2027 年 1 月下旬）的 2027 年資本支出指引、Robotaxi 車隊與付費趟數、FSD 訂閱數；歐盟對 FSD 的表決結果（2026 年 12 月）。</li><li><b>最該檢查模型的地方</b>：共識目標價是模型的 4.9 倍。Robotaxi 基準情境價值接近零，是與原始分析檔最大的單項差異。推論（線性近似）：即使回到原始檔的 627 十億美元，加權目標價約 185 美元，仍是放空；上檔 −75.9% 之中，現金流折現那一半就占 −44.6%。</li></ul></div><div class="box pend"><h3>要請 Andy 判斷或可能要改模型輸入的地方（先列出；本頁沒有改模型）</h3><ul><li><b>兩個方法的權重。</b>現金流折現 37 美元、分部加總 130 美元，各半是假設。兩法對 2035 年後成長的假設相反。預設：維持各半；評等在 30%～70% 之間都不變。</li><li><b>Robotaxi 基準情境的價值接近零，要不要重新檢查分部模型。</b>這是與原始分析檔最大的單項差異，原始分析檔 6,267 億美元在此下修到接近零。預設：下次更新時優先檢查 Tesla Robotaxi 分部模型的每英里成本，並把現金流折現用的 55% 毛利率與分部模型對齊。</li><li><b>FSD 路徑偏高。</b>模型用的路徑到 2035 年是智慧車線自估基準的 2.5 倍。預設：維持（兩邊都是假設），但在頁上並列。</li><li><b>資料逾期。</b>股價、無風險利率、共識目標價都停在 11 月。預設：下次全面更新時一併更新，並把 Tesla 加進每週換價（依您 12-15 的常設授權，由我決定並回報）。</li><li><b>沒有做同業比較。</b>模型以分部加總代替，頁上的「四個目標價」第二個因此不是同業比較法。預設：維持（我的判斷：Tesla 沒有合適的單一同業組；模型只寫同業組未建）。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>Optimus 全部是假設（公司沒有揭露），市占路徑不是獨立估計。</li><li>Robotaxi 在現金流折現裡用的毛利率（55%）和分部模型的每英里成本還沒對齊。</li><li>分部加總沿用原始分析檔的口徑，沒有加回淨現金。</li><li>訓練算力（AI 晶片、自建晶片廠）的資本支出沒有單獨建模，只用占營收比率與一項敏感度涵蓋。</li><li>模型沒有 2023、2024 年的年度損益表，本頁由季度引擎加總。</li></ul></div><details class="fd"><summary>展開風險登錄（10 項）</summary><div class="tw"><table><thead><tr><th class="">未建模或只在敏感度呈現的風險</th><th class="">是否建模</th><th class="">觀察指標</th></tr></thead><tbody><tr><td class="">Terafab 與 AI 算力資本支出超支（與 SpaceX 分攤未定）</td><td class="">Sens</td><td class="">2026Q4 法說 2027 資本支出指引；10-K 購買承諾</td></tr><tr><td class="">EU FSD 表決（2026-12）未過</td><td class="">部分</td><td class="">EU TCMV 表決結果、RDW 公告</td></tr><tr><td class="">中國 FSD 與資料不出境限制</td><td class="">否</td><td class="">中國工信部核准、Tesla 中國 FSD 推送</td></tr><tr><td class="">Robotaxi 事故與責任（NHTSA 調查、召回）</td><td class="">部分</td><td class="">NHTSA SGO 事故資料、德州／加州許可</td></tr><tr><td class="">關鍵人物（CEO 注意力分散至 SpaceX、xAI）與關係人交易</td><td class="">否</td><td class="">董事會關係人交易揭露、CEO 獎酬歸屬</td></tr><tr><td class="">2025 CEO 獎酬稀釋</td><td class="">是</td><td class="">市值、FSD 1,000 萬訂閱、100 萬台 Robotaxi／機器人、EBITDA 4,000 億</td></tr><tr><td class="">碳權收入消失（美國政策）</td><td class="">部分（原檔每年遞減 20%）</td><td class="">碳權季營收（3Q26 113，年減 73%）</td></tr><tr><td class="">Cybertruck 停產與車款老化</td><td class="">是（2027 年中停產）</td><td class="">Giga Texas 產線公告、季度 Other models 交車</td></tr><tr><td class="">Optimus 壽命與可靠度（MTBF）</td><td class="">否（以情境 C 量倍數代表）</td><td class="">首批客戶部署揭露、Tesla 法說</td></tr><tr><td class="">SpaceX 股權公允價值波動（2026-12 解禁）</td><td class="">是（計入淨現金與投資 2,865 百萬美元）</td><td class="">SpaceX 估值、Tesla 10-K 公允價值</td></tr></tbody></table></div></details>
+<footer>資料：physical_ai/tesla/dist/20261202_Tesla個股模型_v0.5.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

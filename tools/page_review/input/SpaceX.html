@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpaceX（SPCX，含 xAI）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #ec4647;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#ec4647;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+</style></head><body><div class="wrap">
+<header><h1>SpaceX（SPCX，含 xAI）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.1（從底層資料重做；12-16 改讀 Wattonomics v0.4.0 下修後的資料）｜模型 v0.2.13｜現價日 2026-11-20｜金額：美元</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>SpaceX 現價 127.79 美元（2026-11-20；最新 144.76），模型加權目標價 <b>32.9 美元（−74.3%）</b>，強力放空。現金流折現 22.6、分部加總 43.2，連樂觀情境 51.1 都遠低於現價。五年自由現金流 -249 十億美元，要舉債。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">127.79 <span class="u">美元</span></div><div class="n">2026-11-20 收盤；最新 144.76</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">32.9 <span class="u">美元</span></div><div class="n">上檔 −74.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">22.6 <span class="u">美元</span></div><div class="n">−82%</div></div><div class="tile"><div class="k">分部加總</div><div class="v">43.2 <span class="u">美元</span></div><div class="n">−66%</div></div><div class="tile"><div class="k">五年自由現金流</div><div class="v">-249 <span class="u">十億美元</span></div><div class="n">基準情境 2026–2030 年</div></div><div class="tile"><div class="k">變成放空的目標價</div><div class="v">63.9 <span class="u">美元</span></div><div class="n">還差 94%</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 32.9 美元，比現價低 74.3%；用最新股價 144.76 美元算是 −77.3%，也是強力放空。</li><li><b>量換了，評等不變。</b>算力建得慢（32.1、27.7 美元）或建得快（43.8 美元）都是強力放空；建得快資金缺口更大（五年 -384 十億美元）。</li><li><b>承重的是租金。</b>模型假設租金相對成本的倍數由 1.87 降到 2030 年 1.25；不下降是 64.6 美元（放空）；照公司營收指引校準且不下降是 237 美元（強力買進）。</li><li><b>錢不夠。</b>基準情境 2026–2030 年自由現金流合計 -249 十億美元，2027 年起舉債；三個情境都需要舉債。</li><li><b>股價要成立。</b>2028–2032 年營收與營業利益要是模型的 6.2 倍，或折現率只有 3.4%。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：SpaceX 合併了 xAI。xAI（財報的 SI 分部）大舉投資算力，一部分出租給外部客戶、一部分自用（訓練 Grok 等）；Starlink（Connectivity 分部）是現金來源。三個問題：算力投資能不能由租金回本；Starlink 的現金與上市募得的資金能撐多久；把新增折舊與收購獎酬算進去後，每股值多少。會計年度＝日曆年；金額為美元。</p><section class="card" id="c1">
+<div class="kind">圖 1</div><h2>把量換掉、把租金假設換掉，評等會變嗎？</h2>
+<p class="take"><b>量怎麼換都不變：建得慢（新增速度低案 32.1、建置減半 27.7 美元）或照管理層說的建得快（43.8 美元），都是強力放空。</b>會改變評等的是租金：租金：相對成本的倍數不下降是 64.6 美元（−49.4%，放空）；租金：照指引校準且倍數不下降是 236.8 美元（+85.3%，強力買進）。</p>
+<svg viewBox="0 0 860 318" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
+<text x="300.0" y="290" class="tick" text-anchor="middle">0</text>
+<line x1="398.0" x2="398.0" y1="34" y2="274" class="grid"/>
+<text x="398.0" y="290" class="tick" text-anchor="middle">50</text>
+<line x1="496.0" x2="496.0" y1="34" y2="274" class="grid"/>
+<text x="496.0" y="290" class="tick" text-anchor="middle">100</text>
+<line x1="594.0" x2="594.0" y1="34" y2="274" class="grid"/>
+<text x="594.0" y="290" class="tick" text-anchor="middle">150</text>
+<line x1="692.0" x2="692.0" y1="34" y2="274" class="grid"/>
+<text x="692.0" y="290" class="tick" text-anchor="middle">200</text>
+<line x1="790.0" x2="790.0" y1="34" y2="274" class="grid"/>
+<text x="790.0" y="290" class="tick" text-anchor="middle">250</text>
+<text x="790" y="310" class="unit" text-anchor="end">單位：美元</text>
+<text x="292" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="300.0" y="39" width="64.4" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（三情境加權）｜32.9 美元"/>
+<text x="370.4" y="53" class="val">32.9</text>
+<text x="292" y="83" class="lab" text-anchor="end">量：算力新增速度低案</text>
+<rect x="300.0" y="69" width="63.0" height="20" rx="2" fill="#ec4647" data-tip="量：算力新增速度低案｜32.1 美元"/>
+<text x="369.0" y="83" class="val">32.1</text>
+<text x="292" y="113" class="lab" text-anchor="end">量：融資受限，2027 年起建置速度減半</text>
+<rect x="300.0" y="99" width="54.3" height="20" rx="2" fill="#ec4647" data-tip="量：融資受限，2027 年起建置速度減半｜27.7 美元"/>
+<text x="360.3" y="113" class="val">27.7</text>
+<text x="292" y="143" class="lab" text-anchor="end">量：管理層路徑（2027 年底 13 GW）</text>
+<rect x="300.0" y="129" width="85.9" height="20" rx="2" fill="#ec4647" data-tip="量：管理層路徑（2027 年底 13 GW）｜43.8 美元"/>
+<text x="391.9" y="143" class="val">43.8</text>
+<text x="292" y="173" class="lab" text-anchor="end">租金：相對成本的倍數不下降</text>
+<rect x="300.0" y="159" width="126.7" height="20" rx="2" fill="#f47230" data-tip="租金：相對成本的倍數不下降｜64.6 美元"/>
+<text x="432.7" y="173" class="val">64.6</text>
+<text x="292" y="203" class="lab" text-anchor="end">租金：照 2027 年第一季營收指引校準</text>
+<rect x="300.0" y="189" width="90.8" height="20" rx="2" fill="#ec4647" data-tip="租金：照 2027 年第一季營收指引校準｜46.3 美元"/>
+<text x="396.8" y="203" class="val">46.3</text>
+<text x="292" y="233" class="lab" text-anchor="end">租金：照指引校準且倍數不下降</text>
+<rect x="300.0" y="219" width="464.2" height="20" rx="2" fill="#008a17" data-tip="租金：照指引校準且倍數不下降｜237 美元"/>
+<text x="770.2" y="233" class="val">237</text>
+<text x="292" y="263" class="lab" text-anchor="end">自用算力只計成本、不計價值</text>
+<rect x="300.0" y="249" width="42.0" height="20" rx="2" fill="#ec4647" data-tip="自用算力只計成本、不計價值｜21.5 美元"/>
+<text x="348.0" y="263" class="val">21.5</text>
+<line x1="550.5" x2="550.5" y1="28" y2="274" class="ref"/><text x="555.5" y="24" class="refl">現價 127.79</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（美元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">32.9</td><td class="n">−74.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：算力新增速度低案</td><td class="n">32.1</td><td class="n">−74.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：融資受限，2027 年起建置速度減半</td><td class="n">27.7</td><td class="n">−78.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">量：管理層路徑（2027 年底 13 GW）</td><td class="n">43.8</td><td class="n">−65.7%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">租金：相對成本的倍數不下降</td><td class="n">64.6</td><td class="n">−49.4%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">租金：照 2027 年第一季營收指引校準</td><td class="n">46.3</td><td class="n">−63.8%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">租金：照指引校準且倍數不下降</td><td class="n">236.8</td><td class="n">+85.3%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">自用算力只計成本、不計價值</td><td class="n">21.5</td><td class="n">−83.2%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列都是模型換掉該項輸入後整本重算的結果（長條顏色＝該讀法的評等；相對 2026-11-20 收盤 127.79 美元）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。「租金相對成本的倍數」＝對外出租每 GW 年營收 ÷ 每 GW 年持有成本（持有成本讀自 Tokenomics，已含折舊與資金成本）；模型假設這個倍數由 2026 年第三季校準的 1.87 倍逐年下降（圖 8）。建得快目標價較高、但錢更不夠：管理層路徑下基準情境五年自由現金流 -384 十億美元（模型基準 -249；建置減半 -86）。</p><p class="src">來源：Val 結論各列；Sens 案例表 D、H 欄。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
+<p class="take">核心問題：xAI 每 GW 算力的租金，比持有成本高多少、能維持多久。<b>基準情境假設這個倍數由 1.87 降到 2030 年的 1.25</b>；三個情境的差別主要就在這條路徑與 Starlink 的訂戶增長。</p>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">xAI 的算力（量）</td><td class="">2026 年底 2.75 GW → 2027 年底 6.0 → 2028 年底 9.2 → 2030 年底 13.5 GW</td><td class="">2026 年底用公司指引中值；之後按第四季投資速度年化（假設）。三情境共用同一條量的路徑</td></tr><tr><td class="">租金相對成本的倍數</td><td class="">2026 年第四季 1.87 → 2028 年 1.56 → 2030 年 1.25</td><td class="">起點由 2026 年第三季實績校準；往成本靠攏的路徑是假設（樂觀到 1.60、保守到 1.00）</td></tr><tr><td class="">合併營收</td><td class="">2026 年 45 → 2027 年 106 → 2028 年 159 十億美元</td><td class="">2028 年 xAI 分部占 72%</td></tr><tr><td class="">資金</td><td class="">2026–2030 年自由現金流合計 -249 十億美元，新增舉債 138 十億美元</td><td class="">收支關卡口徑（扣融資租賃本金與以融資取得的設備）</td></tr><tr><td class="">自用算力</td><td class="">假設自用算力創造的價值剛好等於它的資金成本（不賺不賠）</td><td class="">判斷題；若只計成本不計價值，目標價 21.5 美元</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：Thesis、Seg、PL、CF 的情境 B 各列。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
+<p class="take">模型的兩個方法都遠低於現價 127.79 美元：現金流折現 22.6、分部加總 43.2，各半得 <b>32.9 美元（−74.3%）</b>。市場共識目標價 245 美元是模型的 7.5 倍。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
+<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="366.0" x2="366.0" y1="34" y2="154" class="grid"/>
+<text x="366.0" y="170" class="tick" text-anchor="middle">50</text>
+<line x1="472.0" x2="472.0" y1="34" y2="154" class="grid"/>
+<text x="472.0" y="170" class="tick" text-anchor="middle">100</text>
+<line x1="578.0" x2="578.0" y1="34" y2="154" class="grid"/>
+<text x="578.0" y="170" class="tick" text-anchor="middle">150</text>
+<line x1="684.0" x2="684.0" y1="34" y2="154" class="grid"/>
+<text x="684.0" y="170" class="tick" text-anchor="middle">200</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">250</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現（DCF）</text>
+<rect x="260.0" y="39" width="47.8" height="20" rx="2" fill="#257de0" data-tip="現金流折現（DCF）｜22.6 美元"/>
+<text x="313.8" y="53" class="val">22.6</text>
+<text x="252" y="83" class="lab" text-anchor="end">分部加總</text>
+<rect x="260.0" y="69" width="91.6" height="20" rx="2" fill="#f47230" data-tip="分部加總｜43.2 美元"/>
+<text x="357.6" y="83" class="val">43.2</text>
+<text x="252" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="260.0" y="99" width="69.7" height="20" rx="2" fill="#ec4647" data-tip="兩法各半（主要目標價）｜32.9 美元"/>
+<text x="335.7" y="113" class="val">32.9</text>
+<text x="252" y="143" class="lab" text-anchor="end">市場共識</text>
+<rect x="260.0" y="129" width="519.3" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識｜245 美元"/>
+<text x="785.3" y="143" class="val">245</text>
+<line x1="530.9" x2="530.9" y1="28" y2="154" class="ref"/><text x="535.9" y="24" class="refl">現價 127.79</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價是模型目標日的價值（模型註明：現價日到目標日不足 12 個月）。現金流折現：折現率 11.4%，明確期到 2032 年。分部加總：Starlink 與其他業務用同業倍數，xAI 對外出租用它自己的現金流折現。權重各 50% 是假設。共識只作對照，日期見模型。</p><p class="src">來源：Val 結論各列；In 權重。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境各值多少？</h2>
+<p class="take">樂觀 51.1 美元（−60%）、<b>基準 31.5 美元（−75%）</b>、保守 17.3 美元（−86%）；連樂觀情境都比現價低一半以上。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀</th><th class="n">基準</th><th class="n">保守</th></tr></thead><tbody><tr><td class="">情境目標價（美元）</td><td class="n">51.1</td><td class="n">31.5</td><td class="n">17.3</td></tr><tr><td class="">相對現價</td><td class="n">−60%</td><td class="n">−75%</td><td class="n">−86%</td></tr><tr><td class="">　現金流折現（美元）</td><td class="n">40.1</td><td class="n">21.3</td><td class="n">7.6</td></tr><tr><td class="">　分部加總（美元）</td><td class="n">62.1</td><td class="n">41.8</td><td class="n">27.1</td></tr><tr><td class="">情境權重</td><td class="n">25%</td><td class="n">50%</td><td class="n">25%</td></tr><tr><td class="">五年自由現金流（十億美元）</td><td class="n">-177</td><td class="n">-249</td><td class="n">-301</td></tr><tr><td class="">現金流折現：終值占企業價值</td><td class="n">101%</td><td class="n">141%</td><td class="n">449%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境目標價＝該情境的現金流折現與分部加總各半。終值占比超過 100% 表示明確期（到 2032 年）的現金流現值合計是負的，價值全靠 2032 年以後。</p><p class="src">來源：Val 結論與 DCF 彙總、分部加總各列；CF 收支關卡。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
+<p class="take">最大的一項不在圖上：<b>照營收指引校準且租金倍數不下降，目標價是基準的 7.2 倍</b>（圖 1）。其餘各項裡最大的是 四個晶片世代的持有成本同時取低／高（−54.2%／+113.4%）、租金倍數不下降（+96.6%）、持有成本、營運費用與投資成本一致取低／高（−16.1%／+53.1%）。目標價要多 94% 才會由強力放空升到放空。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-100</text>
+<line x1="502.0" x2="502.0" y1="34" y2="274" class="grid"/>
+<text x="502.0" y="290" class="tick" text-anchor="middle">-50</text>
+<line x1="554.0" x2="554.0" y1="34" y2="274" class="grid zero"/>
+<text x="554.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="606.0" x2="606.0" y1="34" y2="274" class="grid"/>
+<text x="606.0" y="290" class="tick" text-anchor="middle">+50</text>
+<line x1="658.0" x2="658.0" y1="34" y2="274" class="grid"/>
+<text x="658.0" y="290" class="tick" text-anchor="middle">+100</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+150</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="四個晶片世代的持有成本同時取低／高">四個晶片世代的持有成本同時取低／高</text>
+<rect x="554.0" y="39" width="117.9" height="20" rx="2" fill="#f47230" data-tip="四個晶片世代的持有成本同時取低／高｜高案｜+113.4%"/>
+<rect x="497.6" y="39" width="56.4" height="20" rx="2" fill="#257de0" data-tip="四個晶片世代的持有成本同時取低／高｜低案｜−54.2%"/>
+<text x="676.9" y="53" class="val">+113.4%</text>
+<text x="492.6" y="53" class="val" text-anchor="end">−54.2%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="租金倍數不下降">租金倍數不下降</text>
+<rect x="554.0" y="69" width="100.5" height="20" rx="2" fill="#f47230" data-tip="租金倍數不下降｜高案｜+96.6%"/>
+<text x="659.5" y="83" class="val">+96.6%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="持有成本、營運費用與投資成本一致取低／高">持有成本、營運費用與投資成本一致取低／高</text>
+<rect x="554.0" y="99" width="55.2" height="20" rx="2" fill="#f47230" data-tip="持有成本、營運費用與投資成本一致取低／高｜高案｜+53.1%"/>
+<rect x="537.3" y="99" width="16.7" height="20" rx="2" fill="#257de0" data-tip="持有成本、營運費用與投資成本一致取低／高｜低案｜−16.1%"/>
+<text x="614.2" y="113" class="val">+53.1%</text>
+<text x="532.3" y="113" class="val" text-anchor="end">−16.1%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="租金起點照 2027 年第一季營收指引校準">租金起點照 2027 年第一季營收指引校準</text>
+<rect x="554.0" y="129" width="42.5" height="20" rx="2" fill="#f47230" data-tip="租金起點照 2027 年第一季營收指引校準｜高案｜+40.8%"/>
+<text x="601.5" y="143" class="val">+40.8%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="自用 AI 讀法 1">自用 AI 讀法 1</text>
+<rect x="517.9" y="159" width="36.1" height="20" rx="2" fill="#257de0" data-tip="自用 AI 讀法 1｜低案｜−34.7%"/>
+<text x="512.9" y="173" class="val" text-anchor="end">−34.7%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="管理層路徑：2027 年底 13 GW">管理層路徑：2027 年底 13 GW</text>
+<rect x="554.0" y="189" width="34.7" height="20" rx="2" fill="#f47230" data-tip="管理層路徑：2027 年底 13 GW｜高案｜+33.4%"/>
+<text x="593.7" y="203" class="val">+33.4%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="DCF 加回股權報酬">DCF 加回股權報酬</text>
+<rect x="554.0" y="219" width="21.3" height="20" rx="2" fill="#f47230" data-tip="DCF 加回股權報酬｜高案｜+20.5%"/>
+<text x="580.3" y="233" class="val">+20.5%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="基準情境 2030 年的租金倍數">基準情境 2030 年的租金倍數</text>
+<rect x="532.8" y="249" width="21.2" height="20" rx="2" fill="#257de0" data-tip="基準情境 2030 年的租金倍數｜低案｜−20.4%"/>
+<rect x="554.0" y="249" width="21.2" height="20" rx="2" fill="#f47230" data-tip="基準情境 2030 年的租金倍數｜高案｜+20.4%"/>
+<text x="527.8" y="263" class="val" text-anchor="end">−20.4%</text>
+<text x="580.2" y="263" class="val">+20.4%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動，整本重算；共 55 項，圖上是扣掉最大一項後影響最大的 8 項。括號內依序是輸入取低值／取高值的結果，不代表目標價的低與高。模型沒有另列對每股盈餘的敏感度表。</p><p class="src">來源：Sens「加權目標價相對基準」表。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，什麼必須是真的？</h2>
+<p class="take">現價隱含的企業價值是基準情境現金流折現的 <b>7.2 倍</b>。只動一項：營業利益率要超過 100%（做不到）；或 2028–2032 年營收與營業利益都是模型的 <b>6.2 倍</b>（2028 年營收 990 對模型 159 十億美元）；或折現率只有 3.4%（模型 11.4%；模型判讀這幾乎等於永續成長率，不具經濟意義）。</p>
+<div class="tw"><table><thead><tr><th class="">一次只動一項</th><th class="n">模型基準</th><th class="n">現價隱含</th></tr></thead><tbody><tr><td class="">2028–2032 年營業利益率（等效）</td><td class="n">16.1%</td><td class="n">101%（做不到）</td></tr><tr><td class="">2028–2032 年營收與營業利益的倍數</td><td class="n">1 倍</td><td class="n">6.2 倍</td></tr><tr><td class="">折現率</td><td class="n">11.4%</td><td class="n">3.4%</td></tr><tr><td class="">分部加總：企業價值 ÷ 未來 12 個月調整後 EBITDA</td><td class="n">6.6 倍</td><td class="n">18.6 倍</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>前三列把基準情境的現金流折現倒推到等於現價，一次只動一項。最後一列只看分部加總那一半：整體倍數要到多少，分部加總才等於現價。</p><p class="src">來源：RevDCF 各列；Val 折現率。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>每股盈餘往哪裡走？</h2>
+<p class="take">基準情境：2026 年 0.21 → 2027 年 1.61 → 2028 年 <b>1.93 美元</b> → 2030 年 1.44；2028 年以後不再成長（2029 年 1.94）。2029 年營業利益仍在增加（2028 年 37.2 → 2029 年 43.0 十億美元），但其他收入淨額（主要是利息）由 -6.9 變為 -12.3 十億美元，把增加的部分抵掉（2030 年的下滑本頁沒有拆解）；新增 AI 折舊也由 2027 年 13 增到 2030 年 71 十億美元。現價是 2027 年每股盈餘的 80 倍。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-1</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid zero"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">1</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">2</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">3</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">4</text>
+<text x="12" y="18" class="unit">美元／股</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2030</text>
+<path d="M126.8,262.9 L256.4,166.8 L386.0,117.0 L515.6,71.4 L645.2,48.1" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="262.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2026｜0.211 美元／股"/>
+<circle cx="256.4" cy="166.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2027｜1.80 美元／股"/>
+<circle cx="386.0" cy="117.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2028｜2.63 美元／股"/>
+<circle cx="515.6" cy="71.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2029｜3.38 美元／股"/>
+<circle cx="645.2" cy="48.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2030｜3.77 美元／股"/>
+<text x="386.0" y="108.0" class="val" text-anchor="middle">2.63</text>
+<text x="645.2" y="39.1" class="val" text-anchor="middle">3.77</text>
+<path d="M126.8,262.9 L256.4,178.6 L386.0,159.1 L515.6,158.7 L645.2,188.4" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="262.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2026｜0.211 美元／股"/>
+<circle cx="256.4" cy="178.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2027｜1.61 美元／股"/>
+<circle cx="386.0" cy="159.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2028｜1.93 美元／股"/>
+<circle cx="515.6" cy="158.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2029｜1.94 美元／股"/>
+<circle cx="645.2" cy="188.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2030｜1.44 美元／股"/>
+<text x="126.8" y="253.9" class="val" text-anchor="middle">0.211</text>
+<text x="256.4" y="169.6" class="val" text-anchor="middle">1.61</text>
+<text x="386.0" y="150.1" class="val" text-anchor="middle">1.93</text>
+<text x="515.6" y="149.7" class="val" text-anchor="middle">1.94</text>
+<text x="645.2" y="179.4" class="val" text-anchor="middle">1.44</text>
+<path d="M126.8,262.9 L256.4,187.6 L386.0,190.4 L515.6,223.0 L645.2,291.9" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="262.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2026｜0.211 美元／股"/>
+<circle cx="256.4" cy="187.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2027｜1.46 美元／股"/>
+<circle cx="386.0" cy="190.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2028｜1.41 美元／股"/>
+<circle cx="515.6" cy="223.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2029｜0.870 美元／股"/>
+<circle cx="645.2" cy="291.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2030｜-0.269 美元／股"/>
+<text x="386.0" y="181.4" class="val" text-anchor="middle">1.41</text>
+<text x="645.2" y="282.9" class="val" text-anchor="middle">-0.269</text>
+<circle cx="720" cy="48.1" r="4" fill="#f47230"/><text x="728" y="52.1" class="lab">樂觀 3.77</text>
+<circle cx="720" cy="188.4" r="4" fill="#257de0"/><text x="728" y="192.4" class="lab">基準 1.44</text>
+<circle cx="720" cy="291.9" r="4" fill="#00b894"/><text x="728" y="295.9" class="lab">保守 -0.269</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>美國一般公認會計原則（GAAP）稀釋每股盈餘。2026 年＝前三季實績＋第四季模型估計；2027 年起是模型預估。2025 年以前是上市前的股本，每股盈餘不可直接相比，圖上不畫。</p><p class="src">來源：PL 三情境的 EPS（GAAP 稀釋）列。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 5</div><h2>簡明損益表（GAAP；2023–2025 年實績，2026 年含前三季實績，2027–2030 年基準情境預估）</h2>
+<p class="take">營收 2025 年 18.7 → 2026 年 44.8 → 2027 年 106 → 2028 年 159 十億美元；營業利益率 2027 年 24.1%、2028 年 23.5%、2030 年 17.0%。</p>
+<div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026 預估</th><th class="n">2027 預估</th><th class="n">2028 預估</th><th class="n">2029 預估</th><th class="n">2030 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">10.4</td><td class="n">14.0</td><td class="n">18.7</td><td class="n">44.8</td><td class="n">106.2</td><td class="n">158.7</td><td class="n">197.8</td><td class="n">217.3</td></tr><tr><td class="">營業成本</td><td class="n">6.1</td><td class="n">8.0</td><td class="n">9.5</td><td class="n">17.6</td><td class="n">34.7</td><td class="n">52.3</td><td class="n">66.7</td><td class="n">77.7</td></tr><tr><td class="">毛利</td><td class="n">4.3</td><td class="n">6.0</td><td class="n">9.2</td><td class="n">27.2</td><td class="n">71.5</td><td class="n">106.4</td><td class="n">131.1</td><td class="n">139.6</td></tr><tr><td class="">營業費用</td><td class="n">7.8</td><td class="n">5.6</td><td class="n">11.8</td><td class="n">23.3</td><td class="n">45.9</td><td class="n">69.1</td><td class="n">88.1</td><td class="n">102.7</td></tr><tr><td class="">營業利益</td><td class="n">-3.5</td><td class="n">0.5</td><td class="n">-2.6</td><td class="n">3.9</td><td class="n">25.6</td><td class="n">37.2</td><td class="n">43.0</td><td class="n">36.9</td></tr><tr><td class="">　營業利益率</td><td class="n">-33.7%</td><td class="n">3.3%</td><td class="n">-13.9%</td><td class="n">8.7%</td><td class="n">24.1%</td><td class="n">23.5%</td><td class="n">21.7%</td><td class="n">17.0%</td></tr><tr><td class="">其他收入淨額（含利息收支）</td><td class="n">-1.5</td><td class="n">-0.2</td><td class="n">-1.6</td><td class="n">-1.3</td><td class="n">-0.6</td><td class="n">-6.9</td><td class="n">-12.3</td><td class="n">-13.7</td></tr><tr><td class="">稅後淨利</td><td class="n">-4.6</td><td class="n">0.8</td><td class="n">-4.9</td><td class="n">2.5</td><td class="n">22.0</td><td class="n">26.7</td><td class="n">27.0</td><td class="n">20.4</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">-1.68</td><td class="n">0.00</td><td class="n">-1.69</td><td class="n">0.21</td><td class="n">1.61</td><td class="n">1.93</td><td class="n">1.94</td><td class="n">1.44</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>取自模型的標準損益表（情境 B）。預測年的營業成本與營業費用是模型由分部調整後 EBITDA 往下推導的拆分，不是逐項預估。2023–2025 年是上市前的股本，每股盈餘不能和 2026 年以後直接相比（模型註明）。</p><p class="src">來源：PL 標準損益表（第 203–218 列）。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？變動來自哪一塊？</h2>
+<p class="take">基準情境營收 2026 年 45 → 2028 年 159 十億美元（增加 114），其中 <b>xAI 分部增加 93</b>。2028 年 xAI 分部 115 十億美元裡，對外出租算力占 83%。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">150</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">200</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">250</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="84.0" y="333.1" width="64.0" height="1.9" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2025｜3.20 十億美元"/>
+<rect x="84.0" y="319.4" width="64.0" height="11.8" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2025｜11.4 十億美元"/>
+<rect x="84.0" y="314.4" width="64.0" height="2.9" rx="2" fill="#00b894" data-tip="發射（Space）｜2025｜4.09 十億美元"/>
+<text x="116.0" y="307.4" class="val" text-anchor="middle">18.7</text>
+<rect x="192.0" y="311.1" width="64.0" height="23.9" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2026｜21.4 十億美元"/>
+<rect x="192.0" y="288.5" width="64.0" height="20.6" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2026｜18.7 十億美元"/>
+<rect x="192.0" y="282.9" width="64.0" height="3.6" rx="2" fill="#00b894" data-tip="發射（Space）｜2026｜4.64 十億美元"/>
+<text x="224.0" y="275.9" class="val" text-anchor="middle">44.8</text>
+<rect x="300.0" y="249.9" width="64.0" height="85.1" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2027｜72.1 十億美元"/>
+<rect x="300.0" y="215.1" width="64.0" height="32.8" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2027｜28.8 十億美元"/>
+<rect x="300.0" y="208.7" width="64.0" height="4.4" rx="2" fill="#00b894" data-tip="發射（Space）｜2027｜5.30 十億美元"/>
+<text x="332.0" y="201.7" class="val" text-anchor="middle">106</text>
+<rect x="408.0" y="198.2" width="64.0" height="136.8" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2028｜115 十億美元"/>
+<rect x="408.0" y="152.2" width="64.0" height="44.0" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2028｜38.1 十億美元"/>
+<rect x="408.0" y="145.3" width="64.0" height="4.9" rx="2" fill="#00b894" data-tip="發射（Space）｜2028｜5.68 十億美元"/>
+<text x="440.0" y="138.3" class="val" text-anchor="middle">159</text>
+<rect x="516.0" y="161.1" width="64.0" height="173.9" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2029｜146 十億美元"/>
+<rect x="516.0" y="105.4" width="64.0" height="53.6" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2029｜46.0 十億美元"/>
+<rect x="516.0" y="98.1" width="64.0" height="5.4" rx="2" fill="#00b894" data-tip="發射（Space）｜2029｜6.11 十億美元"/>
+<text x="548.0" y="91.1" class="val" text-anchor="middle">198</text>
+<rect x="624.0" y="144.5" width="64.0" height="190.5" rx="2" fill="#257de0" data-tip="xAI（SI 分部）｜2030｜159 十億美元"/>
+<rect x="624.0" y="82.5" width="64.0" height="60.1" rx="2" fill="#f47230" data-tip="Starlink（Connectivity）｜2030｜51.4 十億美元"/>
+<rect x="624.0" y="74.5" width="64.0" height="6.0" rx="2" fill="#00b894" data-tip="發射（Space）｜2030｜6.60 十億美元"/>
+<text x="656.0" y="67.5" class="val" text-anchor="middle">217</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">xAI（SI 分部）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">Starlink（Connectivity）</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">發射（Space）</text>
+</svg><details class="fd"><summary>展開分部營收表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2025</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th></tr></thead><tbody><tr><td class="">xAI（SI 分部）</td><td class="n">3.2</td><td class="n">21.4</td><td class="n">72.1</td><td class="n">114.9</td><td class="n">145.6</td><td class="n">159.3</td></tr><tr><td class="">　其中：對外出租算力</td><td class="n">—</td><td class="n">14.1</td><td class="n">57.5</td><td class="n">95.4</td><td class="n">121.3</td><td class="n">131.6</td></tr><tr><td class="">Starlink（Connectivity）</td><td class="n">11.4</td><td class="n">18.7</td><td class="n">28.8</td><td class="n">38.1</td><td class="n">46.0</td><td class="n">51.4</td></tr><tr><td class="">發射（Space）</td><td class="n">4.1</td><td class="n">4.6</td><td class="n">5.3</td><td class="n">5.7</td><td class="n">6.1</td><td class="n">6.6</td></tr><tr><td class="">合併營收</td><td class="n">18.7</td><td class="n">44.8</td><td class="n">106.2</td><td class="n">158.7</td><td class="n">197.8</td><td class="n">217.3</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>分部是公司財報的三個分部。對外出租營收＝對外出租的平均在役 GW × 每 GW 年營收（＝租金倍數 × 持有成本）；出租與自用的比例由單一客戶資料推估（假設）。Starlink＝訂戶 × 每戶月費，加企業與政府。2026 年＝前三季實績＋第四季估計。</p><p class="src">來源：PL 情境 B 分部營收列。</p></details>
+</section><h2 class="sec" id="s7">7　SpaceX 專屬：量、租金、資金</h2><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>「量」：xAI 的算力建得多快？</h2>
+<p class="take">模型：2026 年 9 月底 1.7 GW → 年底 2.75 → 2027 年底 6.0 → 2028 年底 <b>9.2 GW</b> → 2030 年底 13.5 GW。資料中心層對 2026 年底的讀數是 2.41 GW，模型高 14%（模型協調頁註明這個層級值與個股模型同源，不是獨立對照）；2027 年以後資料中心層沒有 xAI 單獨的讀數可對。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="836" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="836" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">5</text>
+<line x1="62" x2="836" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="836" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">15</text>
+<text x="12" y="18" class="unit">GW</text>
+<text x="139.4" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="294.2" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="449.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="603.8" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="758.6" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="108.4" y="280.6" width="62.0" height="55.4" rx="2" fill="#257de0" data-tip="年底名目算力｜2026｜2.75 GW"/>
+<text x="139.4" y="274.6" class="val" text-anchor="middle">2.75</text>
+<rect x="263.2" y="215.6" width="62.0" height="120.4" rx="2" fill="#257de0" data-tip="年底名目算力｜2027｜5.98 GW"/>
+<text x="294.2" y="209.6" class="val" text-anchor="middle">5.98</text>
+<rect x="418.0" y="150.6" width="62.0" height="185.4" rx="2" fill="#257de0" data-tip="年底名目算力｜2028｜9.21 GW"/>
+<text x="449.0" y="144.6" class="val" text-anchor="middle">9.21</text>
+<rect x="572.8" y="100.4" width="62.0" height="235.6" rx="2" fill="#257de0" data-tip="年底名目算力｜2029｜11.7 GW"/>
+<text x="603.8" y="94.4" class="val" text-anchor="middle">11.7</text>
+<rect x="727.6" y="64.3" width="62.0" height="271.7" rx="2" fill="#257de0" data-tip="年底名目算力｜2030｜13.5 GW"/>
+<text x="758.6" y="58.3" class="val" text-anchor="middle">13.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>量是 xAI 自己的名目算力（IT 口徑），不讀上游的產業總量。2026 年底＝公司指引中值；2027、2028 年按 2026 年第四季的投資速度年化；2029 年起新增量逐年收斂。三情境共用這條路徑。資料中心層讀數取自模型協調頁記載的 Wattonomics v0.3.3 快照值（模型不讀入）。量的高低對目標價的影響見圖 1：建得快目標價較高、資金缺口也較大。</p><p class="src">來源：Thesis 期末 SI 名目算力；Coord 資料中心層快照列。</p></details>
+</section><section class="card" id="c8">
+<div class="kind">圖 8</div><h2>租金相對成本的倍數：三個情境怎麼走？</h2>
+<p class="take">2026 年第四季三情境都是 1.87 倍（第三季實績校準）；到 2030 年樂觀 1.60、<b>基準 1.25</b>、保守 1.00 倍（保守＝租金只夠付持有成本）。這條路徑是全模型最承重的假設：倍數不下降，目標價是 64.6 美元（放空）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0.75</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">1</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">1.25</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">1.5</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">1.75</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">2</text>
+<text x="12" y="18" class="unit">倍</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2026Q4</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2030</text>
+<path d="M126.8,66.2 L256.4,82.3 L386.0,98.4 L515.6,114.5 L645.2,130.6" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="66.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2026Q4｜1.87 倍"/>
+<circle cx="256.4" cy="82.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2027｜1.80 倍"/>
+<circle cx="386.0" cy="98.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2028｜1.73 倍"/>
+<circle cx="515.6" cy="114.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2029｜1.67 倍"/>
+<circle cx="645.2" cy="130.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2030｜1.60 倍"/>
+<text x="645.2" y="121.6" class="val" text-anchor="middle">1.60</text>
+<path d="M126.8,66.2 L256.4,103.5 L386.0,140.7 L515.6,178.0 L645.2,215.2" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="66.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2026Q4｜1.87 倍"/>
+<circle cx="256.4" cy="103.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2027｜1.71 倍"/>
+<circle cx="386.0" cy="140.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2028｜1.56 倍"/>
+<circle cx="515.6" cy="178.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2029｜1.40 倍"/>
+<circle cx="645.2" cy="215.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2030｜1.25 倍"/>
+<text x="126.8" y="57.2" class="val" text-anchor="middle">1.87</text>
+<text x="386.0" y="131.7" class="val" text-anchor="middle">1.56</text>
+<text x="645.2" y="206.2" class="val" text-anchor="middle">1.25</text>
+<path d="M126.8,66.2 L256.4,118.6 L386.0,170.9 L515.6,223.3 L645.2,275.6" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="66.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2026Q4｜1.87 倍"/>
+<circle cx="256.4" cy="118.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2027｜1.65 倍"/>
+<circle cx="386.0" cy="170.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2028｜1.43 倍"/>
+<circle cx="515.6" cy="223.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2029｜1.22 倍"/>
+<circle cx="645.2" cy="275.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2030｜1.00 倍"/>
+<text x="645.2" y="266.6" class="val" text-anchor="middle">1.00</text>
+<circle cx="720" cy="130.6" r="4" fill="#f47230"/><text x="728" y="134.6" class="lab">樂觀 1.60</text>
+<circle cx="720" cy="215.2" r="4" fill="#257de0"/><text x="728" y="219.2" class="lab">基準 1.25</text>
+<circle cx="720" cy="275.6" r="4" fill="#00b894"/><text x="728" y="279.6" class="lab">保守 1.00</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>倍數＝對外出租每 GW 年營收 ÷ 在役機隊每 GW 年持有成本（Tokenomics 口徑，已含折舊與資金成本）；1 倍＝剛好打平。起點是 2026 年第三季實績校準，之後逐年線性走到各情境 2030 年的設定值（假設）。</p><p class="src">來源：Seg 三情境的 k 列。</p></details>
+</section><section class="card" id="c9">
+<div class="kind">圖 9</div><h2>錢夠不夠？每年要再借多少？</h2>
+<p class="take">不夠。基準情境 2026–2030 年自由現金流合計 <b>-249 十億美元</b>（樂觀 -177、保守 -301），2027–2029 年新增舉債 62／64／13 十億美元，2029 年底債務本金 209 十億美元。xAI 一年的投資（2027 年 150）就超過全公司當年營收（106）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-100</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">-50</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid zero"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">100</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="95.8" y="185.0" width="30.0" height="104.4" rx="2" fill="#ec4647" data-tip="自由現金流（收支關卡口徑）｜2026｜-69.2 十億美元"/>
+<text x="110.8" y="303.4" class="val" text-anchor="middle">-69.2</text>
+<rect x="127.8" y="185.0" width="30.0" height="1.0" rx="2" fill="#f2a600" data-tip="新增舉債｜2026｜0.000 十億美元"/>
+<text x="142.8" y="179.0" class="val" text-anchor="middle">0.000</text>
+<rect x="225.4" y="185.0" width="30.0" height="144.3" rx="2" fill="#ec4647" data-tip="自由現金流（收支關卡口徑）｜2027｜-95.5 十億美元"/>
+<text x="240.4" y="343.3" class="val" text-anchor="middle">-95.5</text>
+<rect x="257.4" y="92.0" width="30.0" height="93.0" rx="2" fill="#f2a600" data-tip="新增舉債｜2027｜61.6 十億美元"/>
+<text x="272.4" y="86.0" class="val" text-anchor="middle">61.6</text>
+<rect x="355.0" y="185.0" width="30.0" height="113.6" rx="2" fill="#ec4647" data-tip="自由現金流（收支關卡口徑）｜2028｜-75.2 十億美元"/>
+<text x="370.0" y="312.6" class="val" text-anchor="middle">-75.2</text>
+<rect x="387.0" y="88.4" width="30.0" height="96.6" rx="2" fill="#f2a600" data-tip="新增舉債｜2028｜63.9 十億美元"/>
+<text x="402.0" y="82.4" class="val" text-anchor="middle">63.9</text>
+<rect x="484.6" y="185.0" width="30.0" height="30.4" rx="2" fill="#ec4647" data-tip="自由現金流（收支關卡口徑）｜2029｜-20.1 十億美元"/>
+<text x="499.6" y="229.4" class="val" text-anchor="middle">-20.1</text>
+<rect x="516.6" y="165.9" width="30.0" height="19.1" rx="2" fill="#f2a600" data-tip="新增舉債｜2029｜12.7 十億美元"/>
+<text x="531.6" y="159.9" class="val" text-anchor="middle">12.7</text>
+<rect x="614.2" y="167.6" width="30.0" height="17.4" rx="2" fill="#ec4647" data-tip="自由現金流（收支關卡口徑）｜2030｜11.5 十億美元"/>
+<text x="629.2" y="161.6" class="val" text-anchor="middle">11.5</text>
+<rect x="646.2" y="185.0" width="30.0" height="1.0" rx="2" fill="#f2a600" data-tip="新增舉債｜2030｜0.000 十億美元"/>
+<text x="661.2" y="179.0" class="val" text-anchor="middle">0.000</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="48" class="lab">自由現金流（收支關卡口徑）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f2a600"/><text x="733" y="68" class="lab">新增舉債</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>收支關卡口徑＝營運現金 − 現金資本支出 − 融資租賃本金 − 以融資取得的設備；公司口徑（只扣現金資本支出）五年合計是 -193 十億美元。新增舉債＝現金低於模型設定的最低現金時補足。三個情境都需要舉債。照 Andy 定的收支關卡規則（不在這本模型內），收支不過的個股不列買進。</p><p class="src">來源：CF 收支關卡與情境 B 各列；Thesis SI 投資合計。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
+<div class="kind">表 6</div><h2>模型和公司指引、和資料中心層對得起來嗎？</h2>
+<p class="take"><b>營收對不上公司指引：</b>2027 年第一季營收，模型 20.8 對公司指引中值 35 十億美元（模型低 40%；模型判讀：低於下緣）。照指引校準租金起點，目標價 46.3 美元，仍是強力放空；再加上倍數不下降才會到 237 美元。量：2026 年底模型 2.75 GW 對資料中心層 2.41 GW。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">2027 年第一季合併營收（十億美元）</td><td class="">20.8</td><td class="">35</td><td class="">公司法說指引中值；模型只拿來檢查、沒有硬套</td></tr><tr><td class="">2026 年底 xAI 名目算力（GW）</td><td class="">2.75</td><td class="">2.41</td><td class="">資料中心層（Wattonomics v0.3.3）讀數；模型用公司指引中值</td></tr><tr><td class="">加權目標價（美元）</td><td class="">32.9</td><td class="">245</td><td class="">市場共識目標價；只作對照</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>公司指引是公司自己的說法（有利害關係）。模型選擇不把營收指引套進基準，而是列為檢查與敏感度案例；這是模型的判斷，是否改採指引校準屬 Andy 的決定（見第 9 節）。</p><p class="src">來源：Recon 第 5 節；Coord 資料中心層快照列；Sens 案例表。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.2.13，狀態 CURRENT；566 格核對值全部為 0。<b>股價是舊的：</b>模型用 2026-11-20 收盤 127.79 美元，2026-12-11 收盤是 144.76 美元；用新股價算，上檔是 −77.3%，仍是強力放空。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本與狀態</td><td class="n">v0.2.13｜CURRENT</td></tr><tr><td class="">核對格</td><td class="n">566 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-11-20 收盤 127.79 美元</td></tr><tr><td class="">最新收盤</td><td class="n">2026-12-11 144.76 美元（上檔 −77.3%，強力放空）</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的列（不含標明應為 1 的權重合計）。</p><p class="src">來源：各頁核對列；Sens 模型狀態；Val 現價；markets/prices/closes_latest.csv。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 63.9 美元，比現在多 94%。圖 1 列出的讀法裡會過線的：租金：相對成本的倍數不下降、租金：照指引校準且倍數不下降。</li><li><b>租金</b>：xAI 對外出租每 GW 年營收相對持有成本的倍數，是否由 1.87 倍往下走。每季可由 SI 分部營收 ÷ 平均在役算力觀察。</li><li><b>營收指引</b>：公司 2027 年第一季營收是否達到指引；若達到，推論是租金起點或上線 GW 至少一項高於模型（模型對帳頁：兩者任一放大都可補足）。</li><li><b>資金</b>：新債的利率與額度、是否再發股；建置速度是否因資金受限而放慢。</li><li><b>每季可觀察</b>：季報的分部營收與調整後 EBITDA、資本支出、名目算力、Starlink 訂戶數。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>現價過期。</b>模型用 2026-11-20 收盤 127.79 美元，最新（2026-12-11）144.76 美元；評等不變。預設：下次換價時更新。</li><li><b>租金起點要不要照公司營收指引校準。</b>照指引校準，目標價 46.3 美元（強力放空）；模型現在只列為檢查。預設：維持，等 2027 年第一季實績。</li><li><b>自用算力的價值。</b>基準假設不賺不賠；只計成本是 21.5 美元。這是判斷題，屬 Andy 的決定。預設：維持。</li><li><b>量的對照。</b>模型的資料中心層讀數是 Wattonomics v0.3.3 的舊快照。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司 2026 年才上市；2023–2025 年實績是上市前的股本，每股盈餘不能與之後直接相比。</li><li>租金倍數的下降路徑、出租與自用的比例、自用算力的價值都是假設。</li><li>持有成本、每 GW 投資讀自 Tokenomics；持有成本取低值或高值（低約少三成、高約多五成）對目標價的影響很大（敏感度表）。</li><li>Starlink 與其他業務的同業倍數是判斷；與特斯拉的合併案不在模型內。</li><li>市場共識目標價與部分共識數字日期較舊，只作對照。</li></ul></div>
+<footer>資料：spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

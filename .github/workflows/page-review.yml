@@ -1,0 +1,33 @@
+# 閱讀頁獨立複核（API 版，Batch API；說明見 tools/page_review/README.md）。
+# 觸發：push 到 claude/project-thread-vuu3o3 且 tools/page_review/request.json 有變動。
+# 驗證：Workload Identity Federation（不存金鑰；tools/anthropic_auth.py）。結果 commit 回同一分支的 tools/page_review/out/，不寫 main。
+name: page-review
+on:
+  push:
+    branches: [claude/project-thread-vuu3o3]
+    paths: ['tools/page_review/request.json']
+permissions:
+  id-token: write
+  contents: write
+concurrency:
+  group: page-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q openpyxl
+      - name: Review
+        run: python3 tools/page_review/review.py
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/page_review/out || exit 0
+          git commit -q -m "page-review：結果 $(date -u +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 5; done

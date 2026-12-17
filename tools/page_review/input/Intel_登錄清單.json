@@ -1,0 +1,2872 @@
+[
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 54.650002,
+  "source": "In!E130"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B130"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 14.3910529606726,
+  "source": "Val!B39"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.736668756925706,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力放空",
+  "source": "Val!B135"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 14.3687285400432,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 14.4133773813021,
+  "source": "Val!B153"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 20.9032974280054,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 90.65,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "repo docs/workorders/20261117_新增五家_Yahoo基本面快照.md（Yahoo Finance 2026-11-17 擷取；第三方彙整）：目標價均值 90.65（43 家）；stockanalysis 2026-11-13 頁面 49 家、均值 90.65（Hold）",
+  "source": "Val!E41"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E141"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E137"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E138"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E139"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 25.4964196911571,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 12.1102216717302,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 3.32345898415458,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.140477280795989,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.689526493652223,
+  "source": "Val!B152"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 14.7758206565252,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 1.41469620631692,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Intel",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 13.7715242469986,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Intel",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0430495749940657,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Intel",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.748005055022714,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Intel",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "強力放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Intel",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Intel",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "升一級（到放空）的目標價邊界",
+  "value": 27.325001,
+  "source": "本頁計算：In!E130 × 0.5"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "DCAI 營收（情境 B） FY2025",
+  "value": 16.919,
+  "source": "PL!C28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "DCAI 營收（情境 B） FY2026",
+  "value": 25.482,
+  "source": "PL!D28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "DCAI 營收（情境 B） FY2027",
+  "value": 28.208574,
+  "source": "PL!E28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "DCAI 營收（情境 B） FY2028",
+  "value": 27.7669889663212,
+  "source": "PL!F28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "DCAI 營收（情境 B） FY2029",
+  "value": 30.2698597720697,
+  "source": "PL!G28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 52.853,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 61.718,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 65.957224,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 67.4271180663212,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 72.3472025410697,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": -0.0589403973509934,
+  "source": "PL!C39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": -2.10579395221384,
+  "source": "PL!D39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 1.16754020856569,
+  "source": "PL!E39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 1.37718102337278,
+  "source": "PL!F39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 1.74930244798415,
+  "source": "PL!G39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.347662384349044,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.400247901746654,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.434367159032988,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.453186204519948,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.463331266954803,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI） ÷ 營收 FY2025（基準）",
+  "value": 0.3201142792272908,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI） ÷ 營收 FY2026（基準）",
+  "value": 0.41287792864318346,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI） ÷ 營收 FY2027（基準）",
+  "value": 0.4276798247300402,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI） ÷ 營收 FY2028（基準）",
+  "value": 0.41180744131774455,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI） ÷ 營收 FY2029（基準）",
+  "value": 0.41839710049446976,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "資料中心與 AI（DCAI）營收 2028 ÷ 2026 − 1（基準）",
+  "value": 0.08967070741390781,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 46.80781149896063,
+  "source": "本頁計算：In!E130 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Intel",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": -1.6539960958311886,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：Foundry 營業利益率 ±5 個百分點（高案）（相對基準）",
+  "value": 0.164451767336955,
+  "source": "Sens!C3874"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：Foundry 營業利益率 ±5 個百分點（高案） 的目標價",
+  "value": 16.757687053894927,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C3874）"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：DCAI 中 AI 相關營收 ±30%（高案）（相對基準）",
+  "value": 0.130308027429696,
+  "source": "Sens!C3872"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：DCAI 中 AI 相關營收 ±30%（高案） 的目標價",
+  "value": 16.26632268461413,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C3872）"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價（相對基準）",
+  "value": 0.0507329197080744,
+  "source": "Sens!B3885"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 15.121153095041048,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B3885）"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價（相對基準）",
+  "value": -0.0434952230383733,
+  "source": "Sens!C3885"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 13.765110902391102,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C3885）"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 17.636012984024298,
+  "source": "本頁計算：In!E141 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "量：三情境都乘資料中心層錨定係數的加權目標價",
+  "value": 12.8276880960104,
+  "source": "Sens!I3723"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.736668756925707,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.7480050550227134,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "量：三個情境都乘資料中心層錨定係數 上檔",
+  "value": -0.7652756152504734,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：Foundry 營業利益率 ±5 個百分點（高案） 上檔",
+  "value": -0.6933634686071022,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "營運單項：DCAI 中 AI 相關營收 ±30%（高案） 上檔",
+  "value": -0.702354582080086,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.7233091941141915,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.7481224080761955,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.6772916314984894,
+  "source": "本頁計算：目標價 ÷ In!E130 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 6.29905262997262,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 121.320693931546,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 59.9573851152547,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 19.6782235855456,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.659493816017391,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.598164816856185,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.539636614919421,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.5334598580406804,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.7784040031374528,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.9391864801001365,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.7370772550009568,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "台積電（TSMC，ADR）",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 14.7699516995165,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "超微（AMD）",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 26.1900211250052,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "聯電（UMC，ADR）",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 13.9911268855368,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "格芯（GlobalFoundries）",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 14.7758206565252,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "高塔半導體（Tower）",
+  "source": "Val!A32"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 19.7789555606723,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 13.2115,
+  "source": "Val!B146"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 19.16025,
+  "source": "Val!B148"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 3.0,
+  "source": "Val!B147"
+ },
+ {
+  "page": "Intel",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.6895264936522226,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "DCAI 中 AI 相關營收 ±30% 低案",
+  "value": -0.129639065301114,
+  "source": "Sens!B3872"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "DCAI 中 AI 相關營收 ±30% 高案",
+  "value": 0.130308027429696,
+  "source": "Sens!C3872"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "外部代工營收 ±50% 低案",
+  "value": 0.0333713366747499,
+  "source": "Sens!B3873"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "外部代工營收 ±50% 高案",
+  "value": -0.0339673165711358,
+  "source": "Sens!C3873"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "Foundry 營業利益率 ±5 個百分點 低案",
+  "value": -0.164451767336954,
+  "source": "Sens!B3874"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "Foundry 營業利益率 ±5 個百分點 高案",
+  "value": 0.164451767336955,
+  "source": "Sens!C3874"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "DCAI 營業利益率 ±3 個百分點 低案",
+  "value": -0.102241157086069,
+  "source": "Sens!B3875"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "DCAI 營業利益率 ±3 個百分點 高案",
+  "value": 0.102241157086069,
+  "source": "Sens!C3875"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "CCPG 營業利益率 ±3 個百分點 低案",
+  "value": -0.109682294536888,
+  "source": "Sens!B3876"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "CCPG 營業利益率 ±3 個百分點 高案",
+  "value": 0.109682294536888,
+  "source": "Sens!C3876"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "CCPG 營收年增 ±3 個百分點 低案",
+  "value": -0.0433498769531512,
+  "source": "Sens!B3877"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "CCPG 營收年增 ±3 個百分點 高案",
+  "value": 0.0458189427165296,
+  "source": "Sens!C3877"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "總資本支出 ±10% 低案",
+  "value": 0.0372529080962976,
+  "source": "Sens!B3878"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "總資本支出 ±10% 高案",
+  "value": -0.0378347514366068,
+  "source": "Sens!C3878"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營業費用 ±5% 低案",
+  "value": 0.0,
+  "source": "Sens!B3879"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營業費用 ±5% 高案",
+  "value": 0.0,
+  "source": "Sens!C3879"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營業外淨額 低案",
+  "value": -0.0477699792705235,
+  "source": "Sens!B3880"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營業外淨額 高案",
+  "value": 0.0417987318617083,
+  "source": "Sens!C3880"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "有效稅率 10%／20% 低案",
+  "value": 0.0421670247290209,
+  "source": "Sens!B3881"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "有效稅率 10%／20% 高案",
+  "value": -0.098389724367715,
+  "source": "Sens!C3881"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "非控制權益報酬率 3%／7% 低案",
+  "value": 0.0252751960989228,
+  "source": "Sens!B3882"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "非控制權益報酬率 3%／7% 高案",
+  "value": -0.0252751960989223,
+  "source": "Sens!C3882"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "Corporate Unallocated −4.8／−3.2 十億美元 低案",
+  "value": -0.0872252627749943,
+  "source": "Sens!B3883"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "Corporate Unallocated −4.8／−3.2 十億美元 高案",
+  "value": 0.0872252627749948,
+  "source": "Sens!C3883"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "折舊年增 2%／6% 低案",
+  "value": -0.0125213663105529,
+  "source": "Sens!B3884"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "折舊年增 2%／6% 高案",
+  "value": 0.0125692865961409,
+  "source": "Sens!C3884"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 低案",
+  "value": 0.0507329197080744,
+  "source": "Sens!B3885"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 高案",
+  "value": -0.0434952230383733,
+  "source": "Sens!C3885"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "β 低案",
+  "value": 0.0690638213272823,
+  "source": "Sens!B3886"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "β 高案",
+  "value": -0.0553789867394444,
+  "source": "Sens!C3886"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 低案",
+  "value": 0.0895529409474254,
+  "source": "Sens!B3887"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 高案",
+  "value": -0.0678225936047538,
+  "source": "Sens!C3887"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00324208368104817,
+  "source": "Sens!B3888"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00324208368104872,
+  "source": "Sens!C3888"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "永續期新投資報酬率高於折現率 高案",
+  "value": 0.0238032657380323,
+  "source": "Sens!C3889"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.0242172808703354,
+  "source": "Sens!B3890"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0242172808703348,
+  "source": "Sens!C3890"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0086986455991549,
+  "source": "Sens!B3891"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0148191566338045,
+  "source": "Sens!C3891"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.0666821917744529,
+  "source": "Sens!B3892"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 低案",
+  "value": -0.0805799710854611,
+  "source": "Sens!B3893"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.000620508330849256,
+  "source": "Sens!B3894"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.000620508330848812,
+  "source": "Sens!C3894"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖3",
+  "label": "AI 相關營收依 Wattonomics 錨定 低案",
+  "value": -0.108634501515248,
+  "source": "Sens!B3895"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCAI 中 AI 相關營收係數：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.120619450624276,
+  "source": "Sens!F5"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCAI 中 AI 相關營收係數：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.120619450624275,
+  "source": "Sens!F6"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "外部代工營收係數：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0264802753298976,
+  "source": "Sens!F7"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "外部代工營收係數：低／高 後者 2028 年每股盈餘相對基準",
+  "value": -0.0264802753298976,
+  "source": "Sens!F8"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "Foundry 營業利益率調整：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.115816457459858,
+  "source": "Sens!F9"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "Foundry 營業利益率調整：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.115816457459858,
+  "source": "Sens!F10"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCAI 營業利益率調整：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.0741081901084534,
+  "source": "Sens!F11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCAI 營業利益率調整：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0741081901084533,
+  "source": "Sens!F12"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "CCPG 營業利益率調整：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.072311623860988,
+  "source": "Sens!F13"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "CCPG 營業利益率調整：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0723116238609876,
+  "source": "Sens!F14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "CCPG 營收年增調整：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.0293857204843961,
+  "source": "Sens!F15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "CCPG 營收年增調整：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0302457903522317,
+  "source": "Sens!F16"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "總資本支出係數：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F17"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "總資本支出係數：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F18"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營業費用係數：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營業費用係數：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F20"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營業外淨額：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.0550239487374495,
+  "source": "Sens!F21"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營業外淨額：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0481459551452681,
+  "source": "Sens!F22"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "稅率：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0370237724246025,
+  "source": "Sens!F23"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "稅率：低／高 後者 2028 年每股盈餘相對基準",
+  "value": -0.0863888023240724,
+  "source": "Sens!F24"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "非控制權益報酬率：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.029475760125389,
+  "source": "Sens!F25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "非控制權益報酬率：低／高 後者 2028 年每股盈餘相對基準",
+  "value": -0.0294757601253888,
+  "source": "Sens!F26"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "Corporate Unallocated（FY2027 起每年）：低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.0550239487374495,
+  "source": "Sens!F27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "Corporate Unallocated（FY2027 起每年）：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0550239487374498,
+  "source": "Sens!F28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "折舊年增（FY2027 起）：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F29"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "折舊年增（FY2027 起）：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "WACC −1pt／＋1pt 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "WACC −1pt／＋1pt 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F32"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "β：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F33"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "β：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "ERP：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "ERP：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F36"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "永續成長率 g：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F37"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "永續成長率 g：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F38"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "RONIC＝WACC＋5pt 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "資本支出 ÷ 營收 −1pt／＋1pt 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F40"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "資本支出 ÷ 營收 −1pt／＋1pt 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F41"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營運資金 ÷ 營收：低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F42"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "營運資金 ÷ 營收：低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F43"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "淨現金不含權益投資 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F44"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "終值改用 FCFF ×（1＋g） 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F45"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCF 權重 0.3／0.7 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F46"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖4",
+  "label": "DCF 權重 0.3／0.7 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!F47"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.039441727420125,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.579621394472947,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.149580146437278,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 4.40160086053634,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 4.25240098021206,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Intel",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -1.02680530744692e-10,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": -0.0589403973509934,
+  "source": "PL!C19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": -2.10579395221384,
+  "source": "PL!D19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 1.5782584332252,
+  "source": "PL!E19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 2.33649927469057,
+  "source": "PL!F19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 3.26009410221036,
+  "source": "PL!G19"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": -0.0589403973509934,
+  "source": "PL!C39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": -2.10579395221384,
+  "source": "PL!D39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 1.16754020856569,
+  "source": "PL!E39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 1.37718102337278,
+  "source": "PL!F39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 1.74930244798415,
+  "source": "PL!G39"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": -0.0589403973509934,
+  "source": "PL!C59"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": -2.10579395221384,
+  "source": "PL!D59"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 0.463288857530603,
+  "source": "PL!E59"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 0.390570361677212,
+  "source": "PL!F59"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 0.501448938206631,
+  "source": "PL!G59"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 34.72751536902132,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": -1.5544418091514816,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 0.17955768312650333,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.2702051642419727,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 54.228,
+  "source": "PL!C235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 53.101,
+  "source": "PL!D235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 52.853,
+  "source": "PL!E235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 61.718,
+  "source": "PL!F235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 65.957224,
+  "source": "PL!G235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 67.4271180663212,
+  "source": "PL!H235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 72.3472025410697,
+  "source": "PL!I235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 76.8312304156095,
+  "source": "PL!J235"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 32.517,
+  "source": "PL!C237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 35.756,
+  "source": "PL!D237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 34.478,
+  "source": "PL!E237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 37.0155,
+  "source": "PL!F237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 37.3075719934176,
+  "source": "PL!G237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 36.8700783481267,
+  "source": "PL!H237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 38.8264815270801,
+  "source": "PL!I237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 41.2329190854487,
+  "source": "PL!J237"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 21.711,
+  "source": "PL!C238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 17.345,
+  "source": "PL!D238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 18.375,
+  "source": "PL!E238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 24.7025,
+  "source": "PL!F238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 28.6496520065824,
+  "source": "PL!G238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 30.5570397181945,
+  "source": "PL!H238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 33.5207210139896,
+  "source": "PL!I238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 35.5983113301608,
+  "source": "PL!J238"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.400365125027661,
+  "source": "PL!C239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.326641682830832,
+  "source": "PL!D239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.347662384349044,
+  "source": "PL!E239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.400247901746654,
+  "source": "PL!F239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.434367159032988,
+  "source": "PL!G239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.453186204519948,
+  "source": "PL!H239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.463331266954803,
+  "source": "PL!I239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.463331266954803,
+  "source": "PL!J239"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 21.618,
+  "source": "PL!C240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 29.023,
+  "source": "PL!D240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 20.589,
+  "source": "PL!E240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 22.67,
+  "source": "PL!F240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 20.8,
+  "source": "PL!G240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 21.216,
+  "source": "PL!H240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 21.64032,
+  "source": "PL!I240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 23.4256879626297,
+  "source": "PL!J240"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 0.093,
+  "source": "PL!C241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": -11.678,
+  "source": "PL!D241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -2.214,
+  "source": "PL!E241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 2.0325,
+  "source": "PL!F241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 7.84965200658242,
+  "source": "PL!G241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 9.34103971819451,
+  "source": "PL!H241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 11.8804010139896,
+  "source": "PL!I241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 12.1726233675311,
+  "source": "PL!J241"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.00171498119052888,
+  "source": "PL!C242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": -0.219920528803601,
+  "source": "PL!D242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.0418897697387092,
+  "source": "PL!E242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0329320457565054,
+  "source": "PL!F242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.119011255030721,
+  "source": "PL!G242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.138535354707088,
+  "source": "PL!H242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.164213688943196,
+  "source": "PL!I242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.158433273835193,
+  "source": "PL!J242"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": 0.669,
+  "source": "PL!C243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.468,
+  "source": "PL!D243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 3.771,
+  "source": "PL!E243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -11.815,
+  "source": "PL!F243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.300000000000001,
+  "source": "PL!G243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.300000000000001,
+  "source": "PL!H243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.300000000000001,
+  "source": "PL!I243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.300000000000001,
+  "source": "PL!J243"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 0.762,
+  "source": "PL!C244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": -11.21,
+  "source": "PL!D244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 1.557,
+  "source": "PL!E244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": -9.7825,
+  "source": "PL!F244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 8.14965200658242,
+  "source": "PL!G244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 9.64103971819451,
+  "source": "PL!H244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 12.1804010139896,
+  "source": "PL!I244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 12.4726233675311,
+  "source": "PL!J244"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": -0.913,
+  "source": "PL!C245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 8.023,
+  "source": "PL!D245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 1.531,
+  "source": "PL!E245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 1.136155,
+  "source": "PL!F245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 1.05945476085571,
+  "source": "PL!G245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 1.25333516336529,
+  "source": "PL!H245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 1.58345213181865,
+  "source": "PL!I245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 1.62144103777904,
+  "source": "PL!J245"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2023",
+  "value": -0.014,
+  "source": "PL!C246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2024",
+  "value": -0.477,
+  "source": "PL!D246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2025",
+  "value": 0.293,
+  "source": "PL!E246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2026",
+  "value": 0.032,
+  "source": "PL!F246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2027",
+  "value": 0.8321,
+  "source": "PL!G246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2028",
+  "value": 0.9321,
+  "source": "PL!H246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2029",
+  "value": 1.0321,
+  "source": "PL!I246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "非控制權益 FY2030",
+  "value": 1.0321,
+  "source": "PL!J246"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 1.689,
+  "source": "PL!C247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": -18.756,
+  "source": "PL!D247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": -0.267,
+  "source": "PL!E247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": -10.950655,
+  "source": "PL!F247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 6.2580972457267,
+  "source": "PL!G247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 7.45560455482922,
+  "source": "PL!H247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 9.56484888217095,
+  "source": "PL!I247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 9.81908232975203,
+  "source": "PL!J247"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2023",
+  "value": 4.212,
+  "source": "PL!C249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 4.28,
+  "source": "PL!D249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 4.53,
+  "source": "PL!E249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 5.20025,
+  "source": "PL!F249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 5.36007,
+  "source": "PL!G249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 5.4136707,
+  "source": "PL!H249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 5.467807407,
+  "source": "PL!I249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 5.52248548107,
+  "source": "PL!J249"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2023",
+  "value": 0.4,
+  "source": "PL!C250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": -4.38,
+  "source": "PL!D250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": -0.06,
+  "source": "PL!E250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": -2.10579395221384,
+  "source": "PL!F250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 1.16754020856569,
+  "source": "PL!G250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 1.37718102337278,
+  "source": "PL!H250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 1.74930244798415,
+  "source": "PL!I250"
+ },
+ {
+  "page": "Intel",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 1.77801867717171,
+  "source": "PL!J250"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 52.853,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 61.718,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 65.957224,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 67.4271180663212,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 72.3472025410697,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "CCPG 營收（情境 B） FY2025",
+  "value": 32.228,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "CCPG 營收（情境 B） FY2026",
+  "value": 32.401,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "CCPG 營收（情境 B） FY2027",
+  "value": 33.04902,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "CCPG 營收（情境 B） FY2028",
+  "value": 33.3795102,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "CCPG 營收（情境 B） FY2029",
+  "value": 33.713305302,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "DCAI 營收（情境 B） FY2025",
+  "value": 16.919,
+  "source": "PL!C28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "DCAI 營收（情境 B） FY2026",
+  "value": 25.482,
+  "source": "PL!D28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "DCAI 營收（情境 B） FY2027",
+  "value": 28.208574,
+  "source": "PL!E28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "DCAI 營收（情境 B） FY2028",
+  "value": 27.7669889663212,
+  "source": "PL!F28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "DCAI 營收（情境 B） FY2029",
+  "value": 30.2698597720697,
+  "source": "PL!G28"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "All Other 營收（情境 B） FY2025",
+  "value": 3.563,
+  "source": "PL!C30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "All Other 營收（情境 B） FY2026",
+  "value": 2.621,
+  "source": "PL!D30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "All Other 營收（情境 B） FY2027",
+  "value": 2.69963,
+  "source": "PL!E30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "All Other 營收（情境 B） FY2028",
+  "value": 2.7806189,
+  "source": "PL!F30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "All Other 營收（情境 B） FY2029",
+  "value": 2.864037467,
+  "source": "PL!G30"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工營收（情境 B） FY2025",
+  "value": 0.143000000000001,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工營收（情境 B） FY2026",
+  "value": 1.214,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工營收（情境 B） FY2027",
+  "value": 2.0,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工營收（情境 B） FY2028",
+  "value": 3.5,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工營收（情境 B） FY2029",
+  "value": 5.5,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "個人電腦（CCPG） 營收變動 2026→2028（基準）",
+  "value": 0.9785101999999952,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "資料中心與 AI（DCAI） 營收變動 2026→2028（基準）",
+  "value": 2.284988966321201,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "其他（All Other） 營收變動 2026→2028（基準）",
+  "value": 0.1596188999999999,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工 營收變動 2026→2028（基準）",
+  "value": 2.286,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 5.709118066321196,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "個人電腦（CCPG） 占營收（2028，基準）",
+  "value": 0.4950457791651123,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "資料中心與 AI（DCAI） 占營收（2028，基準）",
+  "value": 0.41180744131774455,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "其他（All Other） 占營收（2028，基準）",
+  "value": 0.04123888102803071,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖6",
+  "label": "外部代工 占營收（2028，基準）",
+  "value": 0.05190789848911244,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 A） FY2025",
+  "value": 0.143000000000001,
+  "source": "PL!C11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 A） FY2026",
+  "value": 1.214,
+  "source": "PL!D11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 A） FY2027",
+  "value": 2.5,
+  "source": "PL!E11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 A） FY2028",
+  "value": 5.5,
+  "source": "PL!F11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 A） FY2029",
+  "value": 9.0,
+  "source": "PL!G11"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 B） FY2025",
+  "value": 0.143000000000001,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 B） FY2026",
+  "value": 1.214,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 B） FY2027",
+  "value": 2.0,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 B） FY2028",
+  "value": 3.5,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 B） FY2029",
+  "value": 5.5,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 C） FY2025",
+  "value": 0.143000000000001,
+  "source": "PL!C51"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 C） FY2026",
+  "value": 1.214,
+  "source": "PL!D51"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 C） FY2027",
+  "value": 1.5,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 C） FY2028",
+  "value": 2.0,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 8",
+  "label": "外部代工營收（情境 C） FY2029",
+  "value": 2.5,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 A） FY2025",
+  "value": -0.578817457646135,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 A） FY2026",
+  "value": -0.350393619439221,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 A） FY2027",
+  "value": -0.24,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 A） FY2028",
+  "value": -0.14,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 A） FY2029",
+  "value": -0.05,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 B） FY2025",
+  "value": -0.578817457646135,
+  "source": "PL!C34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 B） FY2026",
+  "value": -0.350393619439221,
+  "source": "PL!D34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 B） FY2027",
+  "value": -0.27,
+  "source": "PL!E34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 B） FY2028",
+  "value": -0.2,
+  "source": "PL!F34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 B） FY2029",
+  "value": -0.13,
+  "source": "PL!G34"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 C） FY2025",
+  "value": -0.578817457646135,
+  "source": "PL!C54"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 C） FY2026",
+  "value": -0.350393619439221,
+  "source": "PL!D54"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 C） FY2027",
+  "value": -0.32,
+  "source": "PL!E54"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 C） FY2028",
+  "value": -0.28,
+  "source": "PL!F54"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 9",
+  "label": "Foundry 營業利益率（情境 C） FY2029",
+  "value": -0.24,
+  "source": "PL!G54"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.347662384349044,
+  "source": "PL!C15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.400247901746654,
+  "source": "PL!D15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.452278945564474,
+  "source": "PL!E15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.460953749187314,
+  "source": "PL!F15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.468633145272719,
+  "source": "PL!G15"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.347662384349044,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.400247901746654,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.434367159032988,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.453186204519948,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.463331266954803,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.347662384349044,
+  "source": "PL!C55"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.400247901746654,
+  "source": "PL!D55"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.393224664908246,
+  "source": "PL!E55"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.405372338176496,
+  "source": "PL!F55"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.402812540832474,
+  "source": "PL!G55"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A（樂觀）：18A／14A 外部客戶與先進封裝放量（外部代工營收 FY2027–29 25／55／90 億美元）、Foundry 營業利益率 −24%／−14%／−5%；DCAI AI 相關年增 +40% 再乘顆數係數；CCPG 穩定成長、營業利益率 27%；資本支出 FY2027–29 180／190／190 億美元",
+  "source": "PL!A90"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B（基準）：外部代工營收 20／35／55 億美元、Foundry 營業利益率 −27%／−20%／−13%；DCAI AI 相關 +25% 再乘顆數係數（Siliconomics 基準係數，見 In 頁 um28_B、um29_B）；CCPG +2%／+1%／+1%、營業利益率 25%；資本支出 160／160／150 億美元",
+  "source": "PL!A137"
+ },
+ {
+  "page": "Intel",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C（保守）：外部代工營收 15／20／25 億美元、Foundry 營業利益率 −32%／−28%／−24%（良率與客戶延遲）；DCAI AI 相關 +8% 再乘顆數係數（0.6）；CCPG −3%／−2%／−1%、營業利益率 22%／21%／20%；資本支出 140／130／120 億美元",
+  "source": "PL!A184"
+ },
+ {
+  "page": "Intel",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 100.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Intel",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Intel",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.7370772550009568,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

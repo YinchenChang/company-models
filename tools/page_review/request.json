@@ -1,0 +1,7 @@
+{
+ "run": "pilot_20261217",
+ "models": ["claude-opus-5-5", "claude-fable-5-2"],
+ "effort": "high",
+ "pages": ["台光電", "NVIDIA", "Arista"],
+ "max_usd": 15
+}
