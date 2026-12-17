@@ -9,7 +9,7 @@
   "models_note": "38／38 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-11",
   "relmult_date": "2026-11-30",
-  "extract_date": "2026-12-15"
+  "extract_date": "2026-12-17"
  },
  "kpis": [
   {
@@ -8607,125 +8607,125 @@
    "price": {
     "value": 207.889999,
     "cell": "Val!B9",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "現價",
     "date": "2026-12-11"
    },
    "dcf": {
-    "value": 275.577663562785,
+    "value": 232.805829241376,
     "cell": "Val!B6",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 351.69282701846,
+    "value": 176.497445475497,
     "cell": "Val!B7",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 313.635245290623,
+    "value": 204.651637358436,
     "cell": "Val!B8",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.508659612291511,
+    "value": -0.0155772844155126,
     "cell": "Val!B11",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
-    "value": "強力買進",
+    "value": "中立",
     "cell": "Val!B15",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "估值評等（依加權目標價上檔空間；五級）"
    },
    "rec": {
-    "value": "強力買進",
+    "value": "中立",
     "cell": "Val!B18",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     328.686049923661,
-     313.81513736754,
-     298.224656503751
+     217.489520715654,
+     204.820037134534,
+     191.476954449023
     ],
     "cells": [
      "Val!B25",
      "Val!C25",
      "Val!D25"
     ],
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 332.697899180133,
+    "value": 281.63083684375,
     "cell": "Val!B35",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
    },
    "sbc_abc": null,
    "ai_net": {
     "values": [
-     7633.12245781867,
-     2075.36836166132,
-     -3251.3508058946
+     4986.32476234156,
+     156.979167857592,
+     -4572.00094813917
     ],
     "cells": [
      "Thesis!L48",
      "Thesis!L88",
      "Thesis!L128"
     ],
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "AI 淨效果（US$M）＝AI-first 營收 − 席位取代損失 − 增量推論成本｜FY2032E，情境 A／B／C"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A111",
-    "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+    "cell": "In!A114",
+    "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "zero": false,
-    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2026 單季；FY2027 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（FY2026 實績；只作對照；FY2027 起依增量 sbc_inc）｜%｜Derived｜FY2026 現金流量表 SBC ÷ 營收（Hist 頁）｜v0.3 起 Q4 為實績，本列不再進 Q4E"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_Adobe個股模型_v0.2.xlsx",
+   "version": "v0.3",
+   "date": "2026-12-18",
+   "xlsx": "20261218_Adobe個股模型_v0.3.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
-     "value": 58426.7408047584,
+     "value": 53589.6338171516,
      "cell": "Val!B16",
-     "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
      "label": "入不敷出判定用：收支關卡（情境 B；FY2026–FY2030 自由現金流減股利合計，US$M）"
     },
     "abc": {
      "values": [
-      60395.9210461908,
-      58426.7408047584,
-      56023.6018185101
+      55542.4446870947,
+      53589.6338171516,
+      51152.0541691443
      ],
      "cells": [
       "Val!B20",
       "Val!C20",
       "Val!D20"
      ],
-     "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
      "label": "收支關卡：FY2026–FY2030 自由現金流減股利合計（US$M；情境 A／B／C）"
     },
     "verdict": {
      "value": "通過（FY2026–FY2030 自由現金流減股利合計為正）",
      "cell": "Val!B17",
-     "file": "software_ai/adobe/dist/20261203_Adobe個股模型_v0.2.xlsx",
+     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
      "label": "收支關卡判定"
     },
     "status": "通過",
     "derived": false
    },
    "link": "models/adobe.html",
-   "tier": "強力買進",
+   "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/adobe.json",
     "generated": "2026-11-30",
@@ -15073,7 +15073,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261203_Palo Alto Networks個股模型_v0.3.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261203_Accenture個股模型_v0.3.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261203_SamsungSDS個股模型_v0.2.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261203_Adobe個股模型_v0.2.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261203_Palo Alto Networks個股模型_v0.3.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261203_Accenture個股模型_v0.3.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261203_SamsungSDS個股模型_v0.2.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -15081,7 +15081,7 @@
   },
   {
    "k": "抽數",
-   "v": "software_ai/map/extract_models.py（2026-12-15）；每個數字在 data/models_extract.json 記檔名與儲存格"
+   "v": "software_ai/map/extract_models.py（2026-12-17）；每個數字在 data/models_extract.json 記檔名與儲存格"
   },
   {
    "k": "公司檔案",
