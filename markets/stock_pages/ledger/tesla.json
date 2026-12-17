@@ -428,6 +428,41 @@
  },
  {
   "page": "Tesla",
+  "fig": "圖1",
+  "label": "股權市值（十億美元）",
+  "value": 1224.54862,
+  "source": "本頁計算：DCF!C6 ÷ 1000"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "現價成立所需增加的 Robotaxi 價值 ÷ 市值",
+  "value": 1.3194465461795954,
+  "source": "本頁計算：Recon!C15 ÷（DCF!C6 ÷ 1000）"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Robotaxi 分部價值現值 樂觀（A）（十億美元）",
+  "value": 164.108110785864,
+  "source": "本頁計算：SOTP 第 16 列 ÷ 1000"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Robotaxi 分部價值現值 基準（B）（十億美元）",
+  "value": -0.630370458410168,
+  "source": "本頁計算：SOTP 第 16 列 ÷ 1000"
+ },
+ {
+  "page": "Tesla",
+  "fig": "圖1",
+  "label": "Robotaxi 分部價值現值 保守（C）（十億美元）",
+  "value": -6.91281259008888,
+  "source": "本頁計算：SOTP 第 16 列 ÷ 1000"
+ },
+ {
+  "page": "Tesla",
   "fig": "估值",
   "label": "上檔歸因：現金流折現",
   "value": -0.446498958759251,

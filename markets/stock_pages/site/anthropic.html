@@ -38,13 +38,41 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>Anthropic 個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 v0.2.6｜現價日 2026-11-20｜金額：十億美元；股價：美元</p></header>
+<header><h1>Anthropic 個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 v0.2.6｜現價日 2026-11-20｜金額：十億美元；股價：美元</p></header>
 <div class="banner"><span class="rt">中立</span><p>Anthropic 現價 88.91 美元（2026-11-20），模型加權目標價 <b>76 美元（−14.0%）</b>，中立。但量一換就翻：API 需求取高端 146（強力買進）、取低端 12（強力放空）。基準情境營收 2030 年起付得起全成本，模型期間內不需再募資。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">88.91 <span class="u">美元</span></div><div class="n">2026-11-20 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">76 <span class="u">美元</span></div><div class="n">上檔 −14.0%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">50 <span class="u">美元</span></div><div class="n">−44%</div></div><div class="tile"><div class="k">同業比較（調整後）</div><div class="v">103 <span class="u">美元</span></div><div class="n">+16%</div></div><div class="tile"><div class="k">樂觀／保守情境</div><div class="v">146／12 <span class="u">美元</span></div><div class="n">主要差在 API 需求</div></div><div class="tile"><div class="k">2030 年覆蓋率</div><div class="v">1.28 <span class="u">倍</span></div><div class="n">營收 ÷ 全成本</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立。</b>加權目標價 76 美元，相對現價 −14.0%。往上到買進要 111（多 45%），往下到放空是 67（少 13%）。</li><li><b>量一換，評等就翻。</b>樂觀情境 146（強力買進）、基準 74、保守 12 美元（強力放空）；三個情境主要差在 API 需求成長（另有 2026 年第四季營收的讀法）。</li><li><b>方法也差很多。</b>現金流折現 50（放空）、同業比較打折後 103、不打折 143 美元。</li><li><b>收支。</b>覆蓋率 2027 年 0.62 → 2030 年 1.28 倍；2027、2028 年共燒 80 十億美元，手上現金夠，最低仍有 142。</li><li><b>股價要成立。</b>照現金流折現，營收要是模型的 4.1 倍，或 2033 年營業利益率 96%（模型 22%）。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立。</b>加權目標價 76 美元，相對現價 −14.0%。往上到買進要 111（多 45%），往下到放空是 67（少 13%）。</li><li><b>為什麼中立：現價落在基準與樂觀情境之間。</b>樂觀 146（強力買進）、基準 74、保守 12 美元（強力放空）；三個情境主要差在 API 需求成長，量一換評等就翻。</li><li><b>方法也差很多。</b>現金流折現 50（放空）、同業比較打折後 103、不打折 143 美元。照現金流折現，營收要是模型的 4.1 倍股價才成立。</li><li><b>收支。</b>覆蓋率 2027 年 0.62 → 2030 年 1.28 倍；2027、2028 年共燒 80 十億美元，手上現金夠，最低仍有 142。</li><li><b>最需要觀察：</b>每季營收年增率（落在哪個情境的路徑上）；算力合約的實付金額；毛利率。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（和 OpenAI 模型同一句）：Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口要多少外部資金、由誰以什麼條件提供。模型另有估值頁（現金流折現＋同業比較）。金額為十億美元；會計年度＝日曆年；歷史數字取自公開說明書。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>量變了、關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（和 OpenAI 模型同一句）：Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口要多少外部資金、由誰以什麼條件提供。模型另有估值頁（現金流折現＋同業比較）。金額為十億美元；會計年度＝日曆年；歷史數字取自公開說明書。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>落在基準與樂觀之間：比基準情境的 74 美元高 21%，比樂觀情境的 146 低 39%。</b>所以是中立：照模型，現價對應的是比基準好、但不到樂觀的路徑。三個情境差在 API 需求成長多快，保守情境只有 12 美元。要看多，得相信需求成長走高端；要看空，得相信走低端。兩端差 12 倍，這一檔的評等主要由需求假設決定。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="154" class="grid zero"/>
+<text x="300.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="463.3" x2="463.3" y1="34" y2="154" class="grid"/>
+<text x="463.3" y="170" class="tick" text-anchor="middle">50</text>
+<line x1="626.7" x2="626.7" y1="34" y2="154" class="grid"/>
+<text x="626.7" y="170" class="tick" text-anchor="middle">100</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">150</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
+<text x="292" y="53" class="lab" text-anchor="end">樂觀情境（API 需求成長取高端）</text>
+<rect x="300.0" y="39" width="477.4" height="20" rx="2" fill="#008a17" data-tip="樂觀情境（API 需求成長取高端）｜146 美元"/>
+<text x="783.4" y="53" class="val">146</text>
+<text x="292" y="83" class="lab" text-anchor="end">基準情境</text>
+<rect x="300.0" y="69" width="240.4" height="20" rx="2" fill="#9aa0a6" data-tip="基準情境｜73.6 美元"/>
+<text x="546.4" y="83" class="val">73.6</text>
+<text x="292" y="113" class="lab" text-anchor="end">保守情境（API 需求成長取低端）</text>
+<rect x="300.0" y="99" width="40.4" height="20" rx="2" fill="#ec4647" data-tip="保守情境（API 需求成長取低端）｜12.4 美元"/>
+<text x="346.4" y="113" class="val">12.4</text>
+<text x="292" y="143" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="300.0" y="129" width="249.6" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜76.4 美元"/>
+<text x="555.6" y="143" class="val">76.4</text>
+<line x1="590.4" x2="590.4" y1="28" y2="154" class="ref"/><text x="595.4" y="24" class="refl">現價 89</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>每個情境的目標價＝該情境的現金流折現與調整後同業比較各半。長條顏色＝該數字對現價的評等（相對 2026-11-20 收盤 88.91 美元）。保守情境另外假設 2026 年第四季營收停在較低的讀法。</p><p class="src">來源：Val 情境目標價列、結論各列。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>量變了、關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>會，而且兩頭都翻。</b>模型目標價 76 美元（−14.0%，中立）是三個情境的加權；量（API 任務數成長）取高端是 146（強力買進），取低端是 12（強力放空）。只看現金流折現 50（放空）。「中立」是很寬的兩端平均出來的。</p>
 <svg viewBox="0 0 860 288" role="img">
 <line x1="320.0" x2="320.0" y1="34" y2="244" class="grid zero"/>
@@ -425,7 +453,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="48" class="lab">自由現金流</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="68" class="lab">年底現金</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝營收淨額 − 算力成本 − 非算力成本（股權報酬不付現）。五年合計略為負值，照 Andy 定的收支關卡規則不列買進（目前評等不是買進，沒有影響）。模型期間內不需外部資金；2030 年後還有合約剩餘承諾 393 十億美元。</p><p class="src">來源：Funding 第一至四節。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝營收淨額 − 算力成本 − 非算力成本（股權報酬不付現）。五年合計略為負值，照本專案的收支關卡規則不列買進（目前評等不是買進，沒有影響）。模型期間內不需外部資金；2030 年後還有合約剩餘承諾 393 十億美元。</p><p class="src">來源：Funding 第一至四節。</p></details>
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t6">
 <div class="kind">表 6</div><h2>模型和實績、和各層對得起來嗎？</h2>
 <p class="take">營收：模型 2026 年 53.5 十億美元，比用年底年化營收推的里程碑值 59.1 低 9%。層級由 GW 推出的前九月營收是 51.7，公司實績 33.2（差 −36%；兩邊口徑不同，模型判為時差、只當量級檢驗，不開對帳單）。量：資料中心層配置給 Anthropic 的 2026 年底算力 2.0 GW，第三方報導的目標值 5 GW（不是實績）；同用年底口徑，模型 2026 年底約 6.6 GW（本年與次年年均供給的平均），<b>比報導目標高 33%</b>，模型檢查頁也列為提示；模型 2026 年平均供給 3.0 GW，對資料中心層年平均 1.3 GW。</p>
@@ -436,7 +464,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.2.6（2026-12-13）；檢查頁錯誤 0 項、提示 4 項。<b>股價是 2026-11-20 的 88.91 美元</b>；每週換價的價格檔裡沒有這一檔，本頁沒有更新的股價。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.2.6</td></tr><tr><td class="">檢查頁</td><td class="n">錯誤 0／提示 4</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-11-20 收盤 88.91 美元</td></tr><tr><td class="">最新收盤</td><td class="n">價格檔沒有這一檔</td></tr><tr><td class="">資料中心層快照</td><td class="n">v0.3.5｜20261115_Wattonomics_v0.3.5.xlsx</td></tr><tr><td class="">實績</td><td class="n">到 2026 年前九月</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>提示（WARN）不計入錯誤數。</p><p class="src">來源：Checks；Val；Coord；markets/prices/closes_latest.csv。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>評等邊界</b>：往上到買進要 111 美元（目標價多 45.4%）；往下到放空是 67 美元（少 12.7%）。表上的單項沒有一項單獨過線。</li><li><b>量（API 任務數成長）</b>：走樂觀情境是 146 美元（強力買進），走保守情境是 12（強力放空）。最直接的訊號是每季營收：2027 年基準 89 十億美元。</li><li><b>市場用哪種算法</b>：照軟體同業的營收倍數不打折是 143 美元；只照現金流是 50。</li><li><b>每季可觀察</b>：季報營收與年化營收、雲端平台抽成、算力合約的新簽與付款時程、自由現金流。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>股價。</b>模型用 2026-11-20 的 88.91 美元，價格檔沒有這一檔。預設：下次更新時補上股價來源。</li><li><b>2026 年營收。</b>模型比里程碑推估低 9%；第四季實績出來後可對準。預設：等年報。</li><li><b>同業比較怎麼打折。</b>依 2030 年自由現金流率對同業打折是判斷題，屬 Andy 的決定；不打折的話加權目標價是 96 美元。預設：維持。</li><li><b>量的對照。</b>Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2027 年以後的任務數成長、token 量、價格與合約付款時程都是假設；三個情境差在需求（與 2026 年第四季營收的讀法），算力供給相同。</li><li>研發算力是餘額：模型假設簽下的算力都會用掉。</li><li>估值頁的營業利益用現金口徑（合約實付），不是財報的折舊口徑；永續價值占基準企業價值九成以上。</li><li>剛上市，沒有市場共識與歷史倍數可對；同業是五家軟體公司，不是模型公司。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>評等邊界</b>：往上到買進要 111 美元（目標價多 45.4%）；往下到放空是 67 美元（少 12.7%）。表上的單項沒有一項單獨過線。</li><li><b>量（API 任務數成長）</b>：走樂觀情境是 146 美元（強力買進），走保守情境是 12（強力放空）。最直接的訊號是每季營收：2027 年基準 89 十億美元。</li><li><b>市場用哪種算法</b>：照軟體同業的營收倍數不打折是 143 美元；只照現金流是 50。</li><li><b>每季可觀察</b>：季報營收與年化營收、雲端平台抽成、算力合約的新簽與付款時程、自由現金流。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>股價。</b>模型用 2026-11-20 的 88.91 美元，價格檔沒有這一檔。預設：下次更新時補上股價來源。</li><li><b>2026 年營收。</b>模型比里程碑推估低 9%；第四季實績出來後可對準。預設：等年報。</li><li><b>同業比較怎麼打折。</b>依 2030 年自由現金流率對同業打折是判斷題，尚未決定；不打折的話加權目標價是 96 美元。預設：維持。</li><li><b>量的對照。</b>Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2027 年以後的任務數成長、token 量、價格與合約付款時程都是假設；三個情境差在需求（與 2026 年第四季營收的讀法），算力供給相同。</li><li>研發算力是餘額：模型假設簽下的算力都會用掉。</li><li>估值頁的營業利益用現金口徑（合約實付），不是財報的折舊口徑；永續價值占基準企業價值九成以上。</li><li>剛上市，沒有市場共識與歷史倍數可對；同業是五家軟體公司，不是模型公司。</li></ul></div>
 <footer>資料：anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx（收支模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

@@ -666,6 +666,27 @@
  },
  {
   "page": "CoreWeave",
+  "fig": "圖1",
+  "label": "2026 年第三季每 MW 年營收實績（營收 × 4 ÷ 平均在役 MW）",
+  "value": 9.1525,
+  "source": "Recon!B26"
+ },
+ {
+  "page": "CoreWeave",
+  "fig": "圖1",
+  "label": "支撐現價所需 ÷ 模型 − 1",
+  "value": 0.04458796248247965,
+  "source": "本頁計算：RevDCF!G5 ÷ RevDCF!H5 − 1"
+ },
+ {
+  "page": "CoreWeave",
+  "fig": "圖1",
+  "label": "公司宣稱 ÷ 模型 FY2030",
+  "value": 2.0047775827931784,
+  "source": "本頁計算：RevDCF!J5 ÷ RevDCF!H5"
+ },
+ {
+  "page": "CoreWeave",
   "fig": "圖3",
   "label": "上檔歸因：DCF",
   "value": -0.5,

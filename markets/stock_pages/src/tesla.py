@@ -74,7 +74,7 @@ sens_rates = [wb.raw("Sens", f"{c}{r}") for r in range(5, 38) for c in "HI"]
 sens_rates = [x for x in sens_rates if isinstance(x, str) and x]
 assert sens_rates and all(x == "強力放空" for x in sens_rates), set(sens_rates)
 n_sens = calc("圖1", "敏感度表有評等的格數", float(len(sens_rates)), "Sens!H5:I37 非空格數")
-c1 = card("c1", "圖 1｜本頁最重要的一張", "把 Robotaxi、Optimus、FSD 的「量」調高，評等會變嗎？",
+c1 = card("c1", "圖 1b", "把 Robotaxi、Optimus、FSD 的「量」調高，評等會變嗎？",
           f"不會。Optimus 市占加倍，目標價 {fmt(opt_hi, 0)} 美元；FSD 營收多四成，{fmt(fsd_hi, 0)} 美元；只看樂觀情境也只有 {fmt(tpS[0], 0)} 美元（比現價低 {pct(-c_up[5], 0)}）。<b>敏感度表 {fmt(n_sens, 0)} 個單項案例全部低於升一級所需的 {fmt(tp_upg, 0)} 美元</b>（最高 {fmt(opt_hi, 0)}）。唯一超過的是「樂觀情境、只用分部加總」的 {fmt(sotpS[0], 0)} 美元，那時評等升一級到放空，仍比現價低 {pct(-c_up[6], 0)}。",
           hbar_chart(cases, "美元", colors=[RCOL[r] for r in c_rate], ref=(px, f"現價 {fmt(px, 0)}"), ml=320) +
           fold(table(["讀法", "目標價（美元）", "相對現價", "照評等規則"], c_rows), "展開各讀法的目標價與評等"),
@@ -102,7 +102,16 @@ props = table(["模型問的三件事", "模型現在的答案", "判讀"], num_
      f"2026–2030 年自由現金流合計 {B(gate[1], 1)} 十億美元（樂觀 {B(gate[0], 1)}、保守 {B(gate[2], 1)}）；手上淨現金與投資 {B(netcash, 1)} 十億美元",
      "三個情境都是淨流出，收支關卡不通過。基準情境的流出超過手上的淨現金"],
 ])
-sec1 = sec("s1", "1　命題與核心問題", "模型的命題：Tesla 的市值主要押在三個還沒有分部揭露的業務（FSD、Robotaxi、Optimus），不是汽車與能源本業。會計年度＝日曆年；金額為美元。") + c1 + \
+mcap_b = calc("圖1", "股權市值（十億美元）", mcap / 1000, "DCF!C6 ÷ 1000")
+need_x = calc("圖1", "現價成立所需增加的 Robotaxi 價值 ÷ 市值", need_px / mcap_b, "Recon!C15 ÷（DCF!C6 ÷ 1000）")
+rt_b = [calc("圖1", f"Robotaxi 分部價值現值 {s}（十億美元）", v / 1000, "SOTP 第 16 列 ÷ 1000") for s, v in zip(SC, rtv)]
+ways0 = [("模型給 Robotaxi 的價值：基準情境", rt_b[1]), ("模型給 Robotaxi 的價值：樂觀情境", rt_b[0]), ("升一級（到放空）要多加的價值", need_up), ("現價成立要多加的價值", need_px), ("對照：現在整家公司的市值", mcap_b)]
+c0 = card("c0", "圖 1｜本頁最重要的一張", "股價要成立，Robotaxi 得值多少？",
+          f"<b>要比模型多 {fmt(need_px, 0)} 十億美元，是現在整家公司市值的 {fmt(need_x, 1)} 倍；模型樂觀情境只給 {fmt(rt_b[0], 0)}。</b>看空的理由：模型把汽車與能源本業、FSD、Optimus 與 Robotaxi 全部算進去，是每股 {fmt(tp, 0)} 美元（現金流折現 {fmt(tp_dcf, 0)}、分部加總 {fmt(tp_sotp, 0)}），現價 {fmt(px, 0)} 美元其餘的部分要靠 Robotaxi 或更大的 FSD、Optimus 來填，而模型逐年算成本後，Robotaxi 在基準情境接近零。",
+          hbar_chart(ways0, "十億美元", colors=["#9aa0a6", "#9aa0a6", RCOL["放空"], "#191919", "#8e44ad"], ml=320),
+          "「要多加的價值」＝其他輸入不變，三個情境的 Robotaxi 分部價值各加同一金額，反解加權目標價等於現價（或升一級邊界）時的金額，取自模型對帳頁。這是把全部差距都歸給 Robotaxi 的讀法；差距也可以由 FSD、Optimus 的更高路徑來填，圖 1b 列出模型試過的幾種，都不夠。Robotaxi、FSD、Optimus 都沒有分部財報可對，路徑是假設。",
+          "Recon!C15、C16；SOTP!C16:E16；DCF!C6；Val!C9:C12。")
+sec1 = sec("s1", "1　命題與核心問題", "模型的命題：Tesla 的市值主要押在三個還沒有分部揭露的業務（FSD、Robotaxi、Optimus），不是汽車與能源本業。<b>核心問題：這三個新業務要值多少，現價才說得通？</b>會計年度＝日曆年；金額為美元。") + c0 + c1 + \
     tcard("t1", "表 1", "模型問的三件事，現在各自的答案是什麼？", f"<b>股價要成立，需要的新業務價值遠大於模型給的</b>；而這幾年本業賺得少、資本支出大，現金是流出的。", props,
           "分部加總法：各業務 2035 年價值（營收 × 淨利率 × 本益比，或營收 × 市銷率）折回現值；Robotaxi 的價值另外讀 Tesla Robotaxi 分部模型。", "SOTP!D5、D8、D10、D13、D14、C16:E16；Recon!C15、C16；Val!C15:E15、C25、C33；DCF!C6。")
 
@@ -362,8 +371,8 @@ pend = box("待判斷或可能要改模型輸入的地方（先列出；本頁�
     f"<b>兩個方法的權重。</b>現金流折現 {fmt(tp_dcf, 0)} 美元、分部加總 {fmt(tp_sotp, 0)} 美元，各半是假設。兩法對 2035 年後成長的假設相反。預設：維持各半；評等在 30%～70% 之間都不變。",
     "<b>Robotaxi 基準情境的價值接近零，要不要重新檢查分部模型。</b>這是與原始分析檔最大的單項差異，原始分析檔 6,267 億美元在此下修到接近零。預設：下次更新時優先檢查 Tesla Robotaxi 分部模型的每英里成本，並把現金流折現用的 55% 毛利率與分部模型對齊。".replace("6,267 億", f"{fmt(orig_rt * 10, 0)} 億"),
     "<b>FSD 路徑偏高。</b>模型用的路徑到 2035 年是智慧車線自估基準的 2.5 倍。預設：維持（兩邊都是假設），但在頁上並列。".replace("2.5 倍", f"{fmt(1 + fsd_gap[8], 1)} 倍"),
-    "<b>資料逾期。</b>股價、無風險利率、共識目標價都停在 11 月。預設：下次全面更新時一併更新，並把 Tesla 加進每週換價（依您 12-15 的常設授權，由我決定並回報）。",
-    "<b>沒有做同業比較。</b>模型以分部加總代替，頁上的「四個目標價」第二個因此不是同業比較法。預設：維持（我的判斷：Tesla 沒有合適的單一同業組；模型只寫同業組未建）。",
+    "<b>資料逾期。</b>股價、無風險利率、共識目標價都停在 11 月。預設：下次全面更新時一併更新，並把 Tesla 加進每週換價。",
+    "<b>沒有做同業比較。</b>模型以分部加總代替，頁上的「四個目標價」第二個因此不是同業比較法。預設：維持（推論：Tesla 沒有合適的單一同業組；模型只寫同業組未建）。",
 ], cls="pend")
 risk_rows = [[S("風險", f"風險 {r}", "風險登錄", f"A{r}"), S("風險", f"是否建模 {r}", "風險登錄", f"B{r}"), S("風險", f"觀察指標 {r}", "風險登錄", f"D{r}")] for r in range(4, 14)]
 for r_ in risk_rows:
@@ -382,11 +391,11 @@ banner = (f"<p>加權目標價 <b>{fmt(tp, 0)} 美元</b>，比 {px_date} 收盤
           f"2026–2030 年自由現金流合計 {B(gate[1], 0)} 十億美元，收支不過。</p>")
 assert textlen(banner) <= 200, textlen(banner)
 obs = [
-    f"<b>量調高也不改評等。</b>Optimus 市占加倍 {fmt(opt_hi, 0)} 美元、FSD 營收多四成 {fmt(fsd_hi, 0)} 美元、只看樂觀情境 {fmt(tpS[0], 0)} 美元，都低於升一級的 {fmt(tp_upg, 0)} 美元。",
-    f"<b>股價要成立，Robotaxi 的價值得比模型多 {fmt(need_px, 0)} 十億美元</b>，是現在整家公司市值的 {fmt(need_px * 1000 / mcap, 1)} 倍。模型基準情境給 {B(rtv[1], 1)}、樂觀給 {B(rtv[0], 0)} 十億美元。",
+    f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} 美元，比現價低 {pct(-up, 1)}；現金流折現 {fmt(tp_dcf, 0)}、分部加總 {fmt(tp_sotp, 0)} 美元。升一級要 {fmt(tp_upg, 0)} 美元，敏感度表的單項案例都到不了。",
+    f"<b>為什麼看空：股價要成立，若差距全由 Robotaxi 來填，它的價值得比模型多 {fmt(need_px, 0)} 十億美元</b>，是現在整家公司市值的 {fmt(need_px * 1000 / mcap, 1)} 倍。模型基準情境給 {B(rtv[1], 1)}、樂觀給 {B(rtv[0], 0)} 十億美元。",
     f"<b>分部加總（基準情境的 2035 年價值，不含 Robotaxi）約七成押在 FSD 與 Optimus</b>（{pct(sh_fsd, 0)} 與 {pct(sh_opt, 0)}），兩條路徑都是假設；FSD 路徑到 2035 年是智慧車線自估基準的 {fmt(1 + fsd_gap[8], 1)} 倍。",
-    f"<b>公司整體這幾年賺得少、現金流出。</b>每股盈餘 2025 年 {fmt(epsB[0], 2)} → 2027 年 {fmt(epsB[2], 2)} → 2030 年 {fmt(epsB[5], 2)} 美元；2026–2030 年自由現金流合計 {B(gate[1], 1)} 十億美元，超過淨現金與投資 {B(netcash, 1)}。",
-    f"<b>共識目標價 {fmt(tp_cons, 0)} 美元是模型的 {fmt(tp_cons / tp, 1)} 倍。</b>推論（線性近似，三個情境各加）：Robotaxi 價值回到原始分析檔的 {fmt(orig_rt, 0)} 十億美元，目標價約 {fmt(rt_tp, 0)} 美元，評等會由{rate}升到{rating(U(rt_tp))}。股價資料停在 {px_date}。",
+    f"<b>本業這幾年賺得少、現金流出。</b>每股盈餘 2025 年 {fmt(epsB[0], 2)} → 2027 年 {fmt(epsB[2], 2)} 美元；2026–2030 年自由現金流合計 {B(gate[1], 1)} 十億美元，超過淨現金與投資 {B(netcash, 1)}。",
+    f"<b>最需要觀察：</b>Robotaxi 無人營運的城市數、車隊規模與每英里成本（模型的價值卡在成本）；FSD 訂閱數；Optimus 對外出貨。共識目標價 {fmt(tp_cons, 0)} 美元是模型的 {fmt(tp_cons / tp, 1)} 倍。股價資料停在 {px_date}。",
 ]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 tiles = [
@@ -398,7 +407,7 @@ tiles = [
     ("2026–2030 現金收支", B(gate[1], 0), "十億美元", "收支關卡不通過"),
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v1.1（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜讀 Tesla Robotaxi 分部 v0.3、人形機器人線 v0.4、智慧車線 v0.2｜單位：美元"
+sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜讀 Tesla Robotaxi 分部 v0.3、人形機器人線 v0.4、智慧車線 v0.2｜單位：美元"
 foot = (f"資料：{wb.rel}（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
         "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 out = page("Tesla（TSLA）個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)

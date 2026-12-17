@@ -94,7 +94,15 @@ g27 = calc("表1", "營收總額年增 2027", gross[2] / gross[1] - 1, "Revenue 
 intro = ("模型的命題（和 OpenAI 模型同一句）：Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口要多少外部資金、由誰以什麼條件提供。"
          "模型另有估值頁（現金流折現＋同業比較）。金額為十億美元；會計年度＝日曆年；歷史數字取自公開說明書。")
 flips = [(nm, v, u, rt) for (nm, v), u, rt in zip(cases[1:], c_up[1:], c_rate[1:]) if rt != rate]
-c1 = card("c1", "圖 1", "量變了、關鍵假設換掉，評等會變嗎？",
+gapB = calc("圖1", "現價 ÷ 基準情境目標價 − 1", px / tpS[1] - 1, "現價 ÷ 情境目標價（基準）− 1"); gapA = calc("圖1", "1 − 現價 ÷ 樂觀情境目標價", 1 - px / tpS[0], "1 − 現價 ÷ 情境目標價（樂觀）")
+assert tpS[2] < tpS[1] < px < tpS[0]
+ways0 = [("樂觀情境（API 需求成長取高端）", tpS[0]), ("基準情境", tpS[1]), ("保守情境（API 需求成長取低端）", tpS[2]), ("模型目標價（三情境加權）", tp)]
+c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，相當於模型的哪一個情境？",
+          f"<b>落在基準與樂觀之間：比基準情境的 {fmt(tpS[1], 0)} {UN}高 {pct(gapB, 0)}，比樂觀情境的 {fmt(tpS[0], 0)} 低 {pct(gapA, 0)}。</b>所以是{rate}：照模型，現價對應的是比基準好、但不到樂觀的路徑。三個情境差在 API 需求成長多快，保守情境只有 {fmt(tpS[2], 0)} {UN}。要看多，得相信需求成長走高端；要看空，得相信走低端。兩端差 {fmt(calc('圖1', '樂觀 ÷ 保守情境目標價', tpS[0] / tpS[2], '情境目標價 樂觀 ÷ 保守'), 0)} 倍，這一檔的評等主要由需求假設決定。",
+          hbar_chart(ways0, UN, colors=[RCOL[rating(U(v))] for _, v in ways0], ref=(px, f"現價 {fmt(px, 0)}"), ml=300),
+          f"每個情境的目標價＝該情境的現金流折現與調整後同業比較各半。長條顏色＝該數字對現價的評等（相對 {px_date} 收盤 {fmt(px, 2)} {UN}）。保守情境另外假設 2026 年第四季營收停在較低的讀法。",
+          "Val 情境目標價列、結論各列。")
+c1 = card("c1", "圖 1b", "量變了、關鍵假設換掉，評等會變嗎？",
           f"<b>會，而且兩頭都翻。</b>模型目標價 {fmt(tp, 0)} {UN}（{spct(up)}，{rate}）是三個情境的加權；量（API 任務數成長）取高端是 {fmt(tpS[0], 0)}（{c_rate[1]}），取低端是 {fmt(tpS[2], 0)}（{c_rate[2]}）。只看現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）。「中立」是很寬的兩端平均出來的。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 0)}"), ml=320)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
@@ -108,7 +116,7 @@ props = [["營收", f"⁠2025 年 {fmt(gross[0], 1)} → 2026 年 {fmt(gross[1],
 t1 = tcard("t1", "表 1", "模型的命題拆成哪幾項？每一項怎麼設？",
            f"核心問題的答案：<b>基準情境要到 {YX} 年才付得起</b>（覆蓋率 2027 年 {fmt(cov[2], 2)}、2029 年 {fmt(cov[4], 2)}、2030 年 {fmt(cov[5], 2)} 倍）；中間的缺口由 2026 年募到的錢支應，模型期間內不需再募。",
            table(["命題的一項", "基準情境怎麼設", "依據與疑點"], props, num_from=9), "標「假設」的項目沒有公司揭露的對應數字。", "Funding、Cost、Revenue、Val 各列。")
-sec1 = sec("s1", "1　命題與核心問題", intro) + c1 + t1
+sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + c1 + t1
 
 # ───────── 2 估值 ─────────
 four = [("現金流折現", tp_dcf), ("同業比較（調整後）", tp_cmp), ("加權（主要目標價）", tp), ("同業比較（未調整，市場常用）", tp_raw)]
@@ -233,15 +241,15 @@ banner = (f"<p>Anthropic 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權�
           f"基準情境營收 {YX} 年起付得起全成本，模型期間內不需再募資。</p>")
 assert textlen(banner) <= 200, textlen(banner)
 obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}。往上到買進要 {fmt(up_buy, 0)}（多 {pct(need_up, 0)}），往下到放空是 {fmt(dn_short, 0)}（少 {pct(-need_dn, 0)}）。",
-       f"<b>量一換，評等就翻。</b>樂觀情境 {fmt(tpS[0], 0)}（{c_rate[1]}）、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}（{c_rate[2]}）；三個情境主要差在 API 需求成長（另有 2026 年第四季營收的讀法）。",
-       f"<b>方法也差很多。</b>現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）、同業比較打折後 {fmt(tp_cmp, 0)}、不打折 {fmt(tp_raw, 0)} {UN}。",
+       f"<b>為什麼中立：現價落在基準與樂觀情境之間。</b>樂觀 {fmt(tpS[0], 0)}（{c_rate[1]}）、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}（{c_rate[2]}）；三個情境主要差在 API 需求成長，量一換評等就翻。",
+       f"<b>方法也差很多。</b>現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）、同業比較打折後 {fmt(tp_cmp, 0)}、不打折 {fmt(tp_raw, 0)} {UN}。照現金流折現，營收要是模型的 {fmt(i_s, 1)} 倍股價才成立。",
        f"<b>收支。</b>覆蓋率 2027 年 {fmt(cov[2], 2)} → 2030 年 {fmt(cov[5], 2)} 倍；2027、2028 年共燒 {fmt(-fcf[2] - fcf[3], 0)} {MU}，手上現金夠，最低仍有 {fmt(trough, 0)}。",
-       f"<b>股價要成立。</b>照現金流折現，營收要是模型的 {fmt(i_s, 1)} 倍，或 2033 年營業利益率 {pct(i_m, 0)}（模型 {pct(m_m, 0)}）。"]
+       "<b>最需要觀察：</b>每季營收年增率（落在哪個情境的路徑上）；算力合約的實付金額；毛利率。"]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, spct(U(tp_dcf), 0)),
          ("同業比較（調整後）", fmt(tp_cmp, 0), UN, spct(U(tp_cmp), 0)), ("樂觀／保守情境", f"{fmt(tpS[0], 0)}／{fmt(tpS[2], 0)}", UN, "主要差在 API 需求"), ("2030 年覆蓋率", fmt(cov[5], 2), "倍", "營收 ÷ 全成本")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：美元"
+sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：美元"
 foot = (f"資料：{k.wb.rel}（收支模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")
