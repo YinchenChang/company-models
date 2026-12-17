@@ -5292,7 +5292,7 @@
    "link": "models/palantir.html",
    "read": {
     "name": "Palantir",
-    "ver": "v1.0",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.3",
     "px_date": "2026-12-16",
@@ -5449,7 +5449,7 @@
    "link": "models/crowdstrike.html",
    "read": {
     "name": "CrowdStrike",
-    "ver": "v1.0",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.3",
     "px_date": "2026-12-16",
@@ -7951,7 +7951,7 @@
    "link": "models/cyberagent.html",
    "read": {
     "name": "CyberAgent",
-    "ver": "v1.0",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.2",
     "px_date": "2026-12-17",

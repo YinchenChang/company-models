@@ -331,6 +331,13 @@
  {
   "page": "CyberAgent",
   "fig": "命題",
+  "label": "整本反解：現價成立的長期營業利益率",
+  "value": 0.05840061797437619,
+  "source": "本頁計算：RevDCF!B10 + Recon!C19"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "命題",
   "label": "FY2027 指引隱含營業利益率",
   "value": 0.0616822429906542,
   "source": "本頁計算：Recon!D6 ÷ Recon!D5"
@@ -2301,6 +2308,48 @@
   "label": "敏感度相對基準：轉換公司債視為轉換（價內假設；現價價外）：債務扣除、股數加 26.54 百萬股",
   "value": -0.0298084259177656,
   "source": "Sens!E101"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "圖1",
+  "label": "FY2025 初期營業利益指引（約）",
+  "value": 42.0,
+  "source": "研究包（公司決算短信；FY2025 初期指引取自第三方簡報轉載，未回原檔）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "圖1",
+  "label": "FY2025 營業利益實績",
+  "value": 71.7,
+  "source": "研究包（公司決算短信；FY2025 初期指引取自第三方簡報轉載，未回原檔）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "圖1",
+  "label": "FY2026 初期營業利益指引中點（50–60）",
+  "value": 55.0,
+  "source": "研究包（公司決算短信；FY2025 初期指引取自第三方簡報轉載，未回原檔）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "命題",
+  "label": "遊戲分部營業利益率 FY2024",
+  "value": 0.156,
+  "source": "模型 In 頁 om_game 說明（分部營業利益 ÷ 分部營收）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "命題",
+  "label": "遊戲分部營業利益率 FY2025",
+  "value": 0.277,
+  "source": "模型 In 頁 om_game 說明（分部營業利益 ÷ 分部營收）"
+ },
+ {
+  "page": "CyberAgent",
+  "fig": "命題",
+  "label": "遊戲分部營業利益率 FY2026",
+  "value": 0.216,
+  "source": "模型 In 頁 om_game 說明（分部營業利益 ÷ 分部營收）"
  },
  {
   "page": "CyberAgent",

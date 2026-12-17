@@ -841,27 +841,6 @@
  },
  {
   "page": "Novanta",
-  "fig": "為什麼",
-  "label": "Ouster 加權目標價",
-  "value": 10.3462639950983,
-  "source": "physical_ai/ouster/dist/20261129_Ouster個股模型_v0.1.xlsx Val!B9"
- },
- {
-  "page": "Novanta",
-  "fig": "為什麼",
-  "label": "Ouster 最新收盤（2026-12-16）",
-  "value": 26.370001,
-  "source": "physical_ai/map/data/prices.csv OUST"
- },
- {
-  "page": "Novanta",
-  "fig": "為什麼",
-  "label": "Ouster 上檔（最新收盤）",
-  "value": -0.6076502236348682,
-  "source": "本頁計算：Val!B9 ÷ 最新收盤 − 1"
- },
- {
-  "page": "Novanta",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司指引（低）",
   "value": 51.6546766295744,
@@ -2053,9 +2032,16 @@
  {
   "page": "Novanta",
   "fig": "命題",
-  "label": "FY2027 業外淨額",
-  "value": -42.0,
-  "source": "PL!G56"
+  "label": "ATI 人形份額（基準）",
+  "value": 0.05,
+  "source": "In!E50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "ATI 人形份額（高）",
+  "value": 0.12,
+  "source": "In!F50"
  },
  {
   "page": "Novanta",
@@ -2077,6 +2063,27 @@
   "label": "市值（最新收盤 × 稀釋股數）",
   "value": 5524.40915,
   "source": "本頁計算：最新收盤 × PL!G61"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "企業價值 ÷ FY2027 FCFF",
+  "value": 37.12813172989625,
+  "source": "本頁計算：（市值 − 淨債務格）÷ PL!G71"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "FY2027 營收年增（基準）",
+  "value": 0.154780534743868,
+  "source": "本頁計算：PL!G45 ÷ F45 − 1"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "Q3 營收年增",
+  "value": 0.23068480769541133,
+  "source": "本頁計算：Q!C6 ÷ B6 − 1"
  },
  {
   "page": "Novanta",

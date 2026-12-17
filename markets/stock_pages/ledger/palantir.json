@@ -1877,6 +1877,13 @@
  },
  {
   "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2032 營收年增（基準）",
+  "value": 0.0974668880160181,
+  "source": "本頁計算：PL!L25 ÷ PL!K25 − 1"
+ },
+ {
+  "page": "Palantir",
   "fig": "表5",
   "label": "合併營收 FY2023",
   "value": 2225.012,
