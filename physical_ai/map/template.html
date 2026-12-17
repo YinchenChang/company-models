@@ -104,10 +104,10 @@ function mpdTop(rows){const c={};rows.forEach(r=>{if(r.v.mpd)c[r.v.mpd]=(c[r.v.m
 function lead(){const best={}; D.positions.forEach(p=>{if(p.val_key&&(!best[p.val_key]||p.score>best[p.val_key].score))best[p.val_key]=p;});
   const vs=Object.entries(D.valuation), n=t=>vs.filter(([k,v])=>v.tier===t).length;
   const top=t=>{const b=vs.filter(([k,v])=>v.tier===t&&best[k]).sort((a,c)=>best[c[0]].score-best[a[0]].score); const cut=b.length>3?best[b[2][0]].score:-1e9; return b.filter(([k],i)=>i<3||best[k].score===cut).map(([k])=>esc(short(best[k].name))).join("、");};
-  const dates=[...new Set(vs.map(([k,v])=>v.close_date))].sort(), nr=Object.values(MD).filter(m=>m.read).length;
+  const dates=[...new Set(vs.map(([k,v])=>v.close_date))].sort(), last=dates[dates.length-1], old=vs.filter(([k,v])=>(new Date(last)-new Date(v.close_date))/864e5>7).map(([k,v])=>esc(short(best[k]?best[k].name:k))+" "+esc(v.close_date)), nr=Object.values(MD).filter(m=>m.read).length;
   $("#lead").innerHTML=`<h3>先講結論</h3><ol>
   <li><b>評等</b>：有估值的 ${vs.length} 家中強力買進 ${n("強力買進")}、買進 ${n("買進")}、中立 ${n("中立")}、放空 ${n("放空")}、強力放空 ${n("強力放空")}、收支不足 ${n("收支不足")}。強力買進裡產業地位最高的是 ${top("強力買進")}；強力放空裡是 ${top("強力放空")}。</li>
-  <li><b>股價日</b>：上檔空間用各代號最新收盤計算（最近 ${esc(dates[dates.length-1])}${dates.length>1?`；${dates.length} 個收盤日，最早 ${esc(dates[0])}`:""}），每週換價；目標價是最新一份模型的值${(Date.now()-new Date(dates[dates.length-1]))/864e5>14?"。最新收盤距今已超過兩週，每週換價可能沒跑成，評等可能已跟現價脫節":""}。</li>
+  <li><b>股價日</b>：上檔空間用各代號最新收盤計算（最近 ${esc(last)}），每週換價${old.length?`；${old.length} 家沿用較早的收盤（${old.join("、")}；缺值、股票分割、單週變動過大或人工來源，待確認後再換）`:""}；目標價是最新一份模型的值${(Date.now()-new Date(last))/864e5>14?"。最新收盤距今已超過兩週，每週換價可能沒跑成，評等可能已跟現價脫節":""}。</li>
   <li><b>個股閱讀頁</b>：${nr} 家已接上閱讀頁（含跨圖公司）。點公司，在「個股模型」分頁先看結論、目標價與敏感度。</li></ol>`;}
 function metStrip(L,lab){ if(!L)return ""; return `<div class="lmet">${lab?`<div class="lab">${esc(lab)}</div>`:""}${L.metrics.map(m=>`<div><div class="k">${esc(m.lab)}</div><div class="v">${V(fmtv(m.base,m.fmt),m.src)} <span class="u">${esc(m.unit)}</span></div><div class="rg">${(m.lo!==null&&m.lo!==undefined&&m.hi!==null&&m.hi!==undefined)?"低～高 "+fmtv(m.lo,m.fmt)+"～"+fmtv(m.hi,m.fmt):"只有基準值"}</div></div>`).join("")}</div>`;}
 function segCard(code){const s=SEG[code]; const ps=D.positions.filter(p=>p.seg===code).sort((a,b)=>b.score-a.score);
@@ -186,7 +186,7 @@ function vInvest(){
   <div class="callouts">
    <div class="callout"><b>總結：上市 ${listed.length} 家有個股模型，未上市分部 ${all.length-listed.length} 個</b>${INV_T.filter(t=>cnt(t)).map(t=>`${t} ${cnt(t)}：${names(t)}`).join("；")}。其餘公司本專案未建立個股模型（產業地位頁標「未估值」）。</div>
    <div class="callout"><b>收支關卡：入不敷出 ${neg.length} 家</b>${neg.length?neg.map(r=>esc(short(r.p.name))+"（"+esc(r.tier)+"）").join("、")+"。":"本專案模型的上市公司，FY2026–FY2030 情境 B 自由現金流扣股利合計皆不為負。"}評價買進以上且入不敷出者改列收支不足；中立、放空、強力放空維持原評價。跨圖公司的收支關卡依主圖（AI 算力地圖）的口徑。</div>
-   <div class="callout"><b>模型現價與收盤同日：本專案 ${same.length}／${own.length} 家</b>${same.length*2>own.length?`本專案個股模型的現價已換成 ${esc(D.meta.close_date)} 收盤並重算，目標價為重算後的值${own.length-same.length?`；另有 ${own.length-same.length} 家模型現價日不同（${own.filter(r=>r.v.mpd!==r.v.close_date).map(r=>esc(short(r.p.name))+" "+esc(r.v.mpd)).join("、")}），上檔空間仍以 ${esc(D.meta.close_date)} 收盤計算`:""}`:`本專案個股模型每週只換收盤、不重算：目標價仍是最新一份模型的值（模型現價日${esc(mpdTop(own))}），上檔空間以各代號最新收盤（最近 ${esc(D.meta.close_date)}）計算`}。跨圖 ${listed.length-own.length} 家讀 AI 算力地圖模型（該圖每週以新收盤重算模型）。</div>
+   <div class="callout"><b>模型現價與收盤同日：本專案 ${same.length}／${own.length} 家</b>${same.length*2>own.length?`本專案個股模型的現價已換成 ${esc(D.meta.close_date)} 收盤並重算，目標價為重算後的值${own.length-same.length?`；另有 ${own.length-same.length} 家模型現價日不同（${own.filter(r=>r.v.mpd!==r.v.close_date).map(r=>esc(short(r.p.name))+" "+esc(r.v.mpd)).join("、")}），上檔空間仍以 ${esc(D.meta.close_date)} 收盤計算`:""}`:`本專案個股模型每週只換收盤、不重算：目標價仍是最新一份模型的值（模型現價日${esc(mpdTop(own))}），上檔空間以各代號最新收盤（最近 ${esc(D.meta.close_date)}）計算`}。跨圖 ${listed.length-own.length} 家讀 AI 算力地圖模型（其中硬體供應鏈模型每週以新收盤重算）。</div>
    <div class="callout"><b>未上市分部只給價值區間</b>Waymo、Tesla Robotaxi 視同未上市公司，以分部 DCF 估值，列低／基準／高三個情境，不給目標價與評等；重點是滲透與每英里經濟。</div>
   </div>
   <div class="panel"><div class="ph"><h3>地位 × 可投資性</h3><span class="note">橫軸：地位分數；縱軸：上檔空間。右上：產業位置強、現價仍低於模型目標價。超出 +150% 以三角形標在上緣。點圓點開公司檔案。同一公司有多列時取地位分數最高的一列。</span></div><div class="pb chart">${scatter(all)}</div></div>

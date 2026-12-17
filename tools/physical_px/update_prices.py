@@ -9,10 +9,11 @@
   2. physical_ai/map/build_xlsx.py：VERSION 小版號 +1、DATE＝今天（台北）
   3. physical_ai/map/build_html.py：CLOSE_DATE＝本次最新收盤日、BUILT＝今天
 不換、沿用原值並列在 out/held.csv 的情況（不臆造）：收盤檔沒有該代號；原收盤日之後有股票分割；
-單週（相對原收盤）變動超過 ±50%（疑似資料錯誤，人工確認後再換）。沿用超過一成就整份停下（結束碼 2）。
+單週（相對原收盤）變動超過 ±50%（疑似資料錯誤，人工確認後再換）；新收盤日早於原收盤日；出處不是 Yahoo 的列（人工更新，不計入門檻）。
+沿用超過一成就整份停下（結束碼 2）。
 收盤日與價格都沒變時不做任何事、結束碼 3。
 個股模型本身不重算：目標價仍是最新一份模型的值，只有收盤（上檔空間的分母）換新；跨圖公司的目標價讀 AI 算力地圖
-（該圖每週已重算模型）。
+（其中硬體供應鏈模型每週以新收盤重算）。
 """
 import csv
 import datetime as dt
@@ -29,7 +30,7 @@ MAX_MOVE = 0.5
 
 
 def today_tpe():
-    return (dt.datetime.utcnow() + dt.timedelta(hours=8)).date()
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
 
 
 def prune():
@@ -47,14 +48,18 @@ def main():
     rows = list(csv.DictReader(open(PRICES, encoding="utf-8")))
     fields = list(rows[0].keys())
     run = today_tpe().isoformat()
-    held, changed = [], 0
+    held, changed, manual = [], 0, 0
     for r in rows:
         s = r["yahoo"]
+        if not r["source"].startswith("Yahoo"):
+            held.append((r["tk"], s, "非 Yahoo 來源，人工更新")); manual += 1; continue
         if s not in new:
             held.append((r["tk"], s, "收盤檔沒有")); continue
         if s in split:
             held.append((r["tk"], s, "原收盤日後有股票分割")); continue
         n = new[s]
+        if n["date"] < r["date"]:
+            held.append((r["tk"], s, f"新收盤日 {n['date']} 早於原收盤日 {r['date']}")); continue
         move = float(n["close"]) / float(r["close"]) - 1
         if abs(move) > MAX_MOVE:
             held.append((r["tk"], s, f"變動 {move:+.1%} 超過 ±{MAX_MOVE:.0%}")); continue
@@ -68,12 +73,12 @@ def main():
         w = csv.writer(f); w.writerow(["tk", "yahoo", "原因"]); w.writerows(held)
     for h in held:
         print("沿用原值", *h)
-    if len(held) > len(rows) / 10:
-        print(f"停止：沿用 {len(held)}／{len(rows)} 檔，超過一成"); return 2
+    if len(held) - manual > len(rows) / 10:
+        print(f"停止：沿用 {len(held) - manual}／{len(rows)} 檔（不含人工更新），超過一成"); return 2
     if not changed:
         print("收盤沒變"); return 3
     with open(PRICES, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n"); w.writeheader(); w.writerows(rows)
     close_date = max(r["date"] for r in rows)
     ymd = today_tpe().strftime("%Y%m%d")
     p = os.path.join(MAP, "build_xlsx.py"); s = open(p, encoding="utf-8").read()

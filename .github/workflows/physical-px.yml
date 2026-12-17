@@ -24,6 +24,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   px:
+    # 由 weekly-px 觸發時，只在它成功時跑（它失敗或只試跑時不推、不發布）
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -41,9 +43,8 @@ jobs:
           echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
       - name: 抓收盤
         run: |
+          # 迄日空白時，程式取「UTC 現在減 22 小時」的日期（美股收盤約 21:00 UTC，避免盤中價）
           END="${{ github.event.inputs.end }}"
-          # 由 weekly-px 觸發時（台北週六清晨）取當天 UTC 日期＝美股週五
-          if [ -z "$END" ] && [ "${{ github.event_name }}" = "workflow_run" ]; then END=$(date -u +%F); fi
           python3 -u tools/physical_px/fetch_closes.py "$END"
       - name: 換價與重建
         id: build
@@ -66,10 +67,15 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A physical_ai/map
           git commit -m "實體 AI 地圖每週換價：收盤 $(grep -o 'CLOSE_DATE = "[^"]*"' physical_ai/map/build_html.py | cut -d'"' -f2)（tools/physical_px）"
+          # 淺層 checkout 要加深歷史，rebase 才找得到共同祖先（同 weekly-px S01-729-03）
+          ok=no
           for i in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && break
+            git fetch origin main --depth=50 && git rebase origin/main && git push origin HEAD:main && { ok=yes; break; }
+            git rebase --abort 2>/dev/null || true
             sleep 20
           done
+          # 三次都沒推上 main 就失敗，不發布（網頁版本必須在 main 上）
+          test "$ok" = yes
       - name: 發布地圖
         if: ${{ steps.build.outputs.changed == 'yes' && github.event.inputs.publish != 'no' }}
         run: bash physical_ai/map/publish_physical_map.sh

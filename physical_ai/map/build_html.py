@@ -72,7 +72,7 @@ def table(ws):
 
 
 def main():
-    book = sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")))[-1]
+    book = sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")), key=lambda p: [int(x) for x in re.search(r"_v([\d.]+)\.xlsx$", p).group(1).split(".")])[-1]   # 版號用數字排序（v0.8.10 > v0.8.9）
     calc, tmp = recalc(book)
     wb = openpyxl.load_workbook(calc, data_only=True)
     shutil.rmtree(tmp, ignore_errors=True)
