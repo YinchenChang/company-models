@@ -84,7 +84,7 @@ th_chart = {"type": "theme", "title": "營收（百萬美元，依營收線堆�
             "fmt": "n0", "fmt_r": "p0", "stack": True, "pad": 1.3, "total": f"@PL!C{PB['B']['rev']}:L{PB['B']['rev']}",
             "bars": [{"name": [f"@PL!A{PB['B'][k_]}"], "y": f"@PL!C{PB['B'][k_]}:L{PB['B'][k_]}", "color": c_} for k_, c_ in (("cmp", "#6fa8dc"), ("bpc", "#c29a2b"), ("osub", "#9aa5b1"), ("prod", "#b4a7d6"), ("svc", "#d9a08f"))],
             "lines": [{"name": [f"@PL!A{PB['B']['ngopm']}"], "y": f"@PL!G{PB['B']['ngopm']}:L{PB['B']['ngopm']}", "axis": "r", "color": "#3b3838", "labels": True}],
-            "caption": "長條＝CMP、BP&C、其他訂閱、產品、服務與其他營收；折線＝非 GAAP 營業利益率（右軸，公司自訂口徑；歷史年度公司只揭露營業利益，未列率）。FY2026E 起為情境 B。"}
+            "caption": "長條＝CMP、BP&C、其他訂閱、產品、服務與其他營收；折線＝非 GAAP 營業利益率（右軸，公司自訂口徑；歷史年度公司只揭露營業利益，未列率）。FY2027E 起為情境 B（FY2027 多一週）。"}
 S.append({"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "note", "parts": ["@README!A5"]}, th_chart,
     {"type": "h3", "text": "重點觀察"},
@@ -164,7 +164,7 @@ pl_chart = {"type": "theme", "title": "營收（百萬美元）與毛利率、�
             "lines": [{"name": [f"@PL!A{SIS['gm']}"], "y": f"@PL!C{SIS['gm']}:L{SIS['gm']}", "axis": "r", "color": "#0b7a80", "labels": True},
                       {"name": [f"@PL!A{SIS['ebitm']}"], "y": f"@PL!C{SIS['ebitm']}:L{SIS['ebitm']}", "axis": "r", "color": "#c29a2b"},
                       {"name": [f"@PL!A{SIS['nim']}"], "y": f"@PL!C{SIS['nim']}:L{SIS['nim']}", "axis": "r", "color": "#6f6bae", "dash": True}],
-            "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸，GAAP；股票薪酬費用化）。FY2026E 含第四季重組費用。"}
+            "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸，GAAP；股票薪酬費用化）。FY2026 為實績（含第四季重組費用）。"}
 chk_r = [PB[s]["chk"] for s in SC] if (SC := "ABC") else []
 S.append({"id": "pl", "title": "損益（標準損益表）", "intro": "@PL!A2", "blocks": [
     pl_chart,
@@ -200,7 +200,7 @@ S.append({"id": "drivers", "title": "驅動因子 → 推導量", "intro": "@The
      "rows": [[f"@In!B{SCN[k]}", f"@In!D{SCN[k]}|p1", f"@In!E{SCN[k]}|p1", f"@In!F{SCN[k]}|p1", f"@In!C{SCN[k]}", f"@In!G{SCN[k]}|tag"] for k in ("scn_repl", "scn_ai27", "scn_ai32", "scn_dp", "scn_w")]},
     {"type": "table", "caption": "單一參數區間（基準進主模型；低／高只用於敏感度頁、不進目標價；三情境共用）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!C3", "@In!G3"],
      "rows": [[f"@In!B{inkey(k)}", f"@In!D{inkey(k)}|{pfmt(k)}", f"@In!E{inkey(k)}|{pfmt(k)}", f"@In!F{inkey(k)}|{pfmt(k)}", f"@In!C{inkey(k)}", f"@In!G{inkey(k)}|tag"] for k in param_keys]},
-    {"type": "table", "collapse": True, "summary": "展開：第四季預測（第一期現金流）", "head": ["項目", "@Q4E!B4"],
+    {"type": "table", "collapse": True, "summary": "展開：第四季實績（第一期現金流）", "head": ["項目", "@Q4E!B4"],
      "rows": [[f"@Q4E!A{Q4[k]}", f"@Q4E!B{Q4[k]}|{f}"] for k, f in (("cmp", "n1"), ("bpc", "n1"), ("rev", "n1"), ("ngop", "n1"), ("sbc", "n1"), ("restr", "n1"), ("ebit", "n1"), ("fcff", "n1"), ("fcf", "n1"), ("ngeps", "n2"))]}]})
 # ───────── 7. 對帳 ─────────
 R = RCA
