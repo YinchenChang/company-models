@@ -38,13 +38,46 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>Broadcom（AVGO）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.3（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.5.9｜現價日 2026-12-11｜金額：美元；會計年度到 10 月底或 11 月初（模型把 FY 直接對照同一個日曆年）</p></header>
-<div class="banner"><span class="rt">強力放空</span><p>Broadcom現價 351 美元（2026-12-11），模型加權目標價 <b>153 美元（−56.4%）</b>，強力放空。現金流折現 127、同業比較 179，都低於現價。把量換成資料中心層較低的讀數是 141 美元，仍強力放空。基準每股盈餘 FY2026 11.62 → FY2028 15.67 美元。</p></div>
+<header><h1>Broadcom（AVGO）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.5.9｜現價日 2026-12-11｜金額：美元；會計年度到 10 月底或 11 月初（模型把 FY 直接對照同一個日曆年）</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>Broadcom現價 351 美元（2026-12-11），模型加權目標價 <b>153 美元（−56.4%）</b>，強力放空。現金流折現 127、同業比較 179，都低於現價。現價比樂觀情境的現金流價值還高。基準每股盈餘 FY2026 11.62 → FY2028 15.67 美元。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">351 <span class="u">美元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">153 <span class="u">美元</span></div><div class="n">上檔 −56.4%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">127 <span class="u">美元</span></div><div class="n">−64%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">179 <span class="u">美元</span></div><div class="n">不調整 288 美元</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">141 <span class="u">美元</span></div><div class="n">−59.9%｜強力放空</div></div><div class="tile"><div class="k">變成放空的目標價</div><div class="v">175 <span class="u">美元</span></div><div class="n">還差 14.6%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 153 美元，比現價低 56.4%。評等邊界：往上到放空要 175 美元（比現在的目標價多 14.6%）。</li><li><b>量換低，評等不變。</b>改用資料中心層讀數，目標價 141 美元（−8.1%），比現價低 59.9%，仍是強力放空。</li><li><b>AI 半導體的比重。</b>AI 半導體占營收 FY2026 54% → FY2028 62%；AI 半導體營收兩年 +57%。</li><li><b>每股盈餘。</b>基準情境 FY2026 11.62 → FY2027 17.43 → FY2028 15.67 美元；現價是 FY2027 的 20.1 倍。</li><li><b>毛利率。</b>FY2025 實績 78.6% → 基準情境 FY2027 67.6% → FY2028 70.6%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 153 美元，比現價低 56.4%。評等邊界：往上到放空要 175 美元（比現在的目標價多 14.6%）。</li><li><b>為什麼看空：AI 半導體的成長已在模型內，但 FY2028 每股盈餘回落；現價要的成長比樂觀情境還多。</b>現價比樂觀情境的現金流價值還高（比樂觀情境高 97%）；同業比較 179 美元，兩個方法都低於現價。</li><li><b>AI 半導體的比重。</b>AI 半導體占營收 FY2026 54% → FY2028 62%；AI 半導體營收兩年 +57%。</li><li><b>每股盈餘。</b>基準情境 FY2026 11.62 → FY2027 17.43 → FY2028 15.67 美元；現價是 FY2027 的 20.1 倍。</li><li><b>最需要觀察：</b>季報與法說的 AI 半導體營收指引、主要 XPU 客戶的部署與融資進度。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Broadcom 的 AI 營收＝各 XPU 平台的顆數 × Broadcom 份額 × 每顆售價（核心＋代購 HBM），再加 AI 網通；基礎架構軟體與非 AI 半導體另推。顆數讀自上游晶片層。會計年度到 10 月底或 11 月初（模型把 FY 直接對照同一個日曆年）；金額為美元。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Broadcom 的 AI 營收＝各 XPU 平台的顆數 × Broadcom 份額 × 每顆售價（核心＋代購 HBM），再加 AI 網通；基礎架構軟體與非 AI 半導體另推。顆數讀自上游晶片層。會計年度到 10 月底或 11 月初（模型把 FY 直接對照同一個日曆年）；金額為美元。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>現價 351 美元比樂觀情境的現金流價值還高（比樂觀情境高 97%）。</b>同業比較是 179 美元，兩個方法都低於現價；加權目標價 153（−56.4%），強力放空。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="184" class="grid"/>
+<text x="392.5" y="200" class="tick" text-anchor="middle">100</text>
+<line x1="525.0" x2="525.0" y1="34" y2="184" class="grid"/>
+<text x="525.0" y="200" class="tick" text-anchor="middle">200</text>
+<line x1="657.5" x2="657.5" y1="34" y2="184" class="grid"/>
+<text x="657.5" y="200" class="tick" text-anchor="middle">300</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">400</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：美元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="235.6" height="20" rx="2" fill="#f47230" data-tip="現金流折現：樂觀情境｜178 美元"/>
+<text x="501.6" y="53" class="val">178</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="140.2" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：基準情境｜106 美元"/>
+<text x="406.2" y="83" class="val">106</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="138.6" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：保守情境｜105 美元"/>
+<text x="404.6" y="113" class="val">105</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
+<rect x="260.0" y="129" width="236.9" height="20" rx="2" fill="#f47230" data-tip="同業比較｜179 美元"/>
+<text x="502.9" y="143" class="val">179</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
+<rect x="260.0" y="159" width="202.7" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（加權）｜153 美元"/>
+<text x="468.7" y="173" class="val">153</text>
+<line x1="724.8" x2="724.8" y1="28" y2="184" class="ref"/><text x="729.8" y="24" class="refl">現價 351</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B20:D20；Val 目標價區。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>量換低不會變：改用資料中心層較低的讀數，目標價 153 → 141 美元（−8.1%），比現價低 59.9%，仍是強力放空。</b>圖上測過的讀法裡會改變評等的：同業比較不加歷史倍數調整是 207 美元（−40.9%，放空）。</p>
 <svg viewBox="0 0 860 288" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="244" class="grid zero"/>
@@ -85,7 +118,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
 <p class="take">核心問題：照市場層的量往前推，Broadcom能賺多少、現價反映了多少。<b>基準情境每股盈餘 FY2026 11.62 → FY2028 15.67 美元（+35%）</b>；現價是 FY2027 的 20.1 倍。</p>
-<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">AI 半導體營收</td><td class="">FY2026 57.6 → FY2027 115.6 → FY2028 90.4 十億美元（兩年 +57%）</td><td class="">推導見上方的模型命題；份額與單位金額含假設</td></tr><tr><td class="">AI 半導體占營收</td><td class="">FY2026 54% → FY2027 69% → FY2028 62%</td><td class="">由上一項與總營收算出</td></tr><tr><td class="">毛利率</td><td class="">FY2025 78.6% → FY2026 75.1% → FY2027 67.6% → FY2028 70.6%</td><td class="">FY2025 是實績；之後是模型推估（含假設）</td></tr><tr><td class="">資料中心部署量（量）</td><td class="">資料中心層換算值是模型基準的 0.78 倍（日曆年 2028 年）</td><td class="">模型基準讀晶片層；換成較低讀數的結果見圖 1</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 FY2027 每股盈餘的 20.1 倍</td><td class="">同業比較法按十年歷史倍數乘上 0.62（表 3）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">AI 半導體營收</td><td class="">FY2026 57.6 → FY2027 115.6 → FY2028 90.4 十億美元（兩年 +57%）</td><td class="">推導見上方的模型命題；份額與單位金額含假設</td></tr><tr><td class="">AI 半導體占營收</td><td class="">FY2026 54% → FY2027 69% → FY2028 62%</td><td class="">由上一項與總營收算出</td></tr><tr><td class="">毛利率</td><td class="">FY2025 78.6% → FY2026 75.1% → FY2027 67.6% → FY2028 70.6%</td><td class="">FY2025 是實績；之後是模型推估（含假設）</td></tr><tr><td class="">資料中心部署量（量）</td><td class="">資料中心層換算值是模型基準的 0.78 倍（日曆年 2028 年）</td><td class="">模型基準讀晶片層；換成較低讀數的結果見圖 1b</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 FY2027 每股盈餘的 20.1 倍</td><td class="">同業比較法按十年歷史倍數乘上 0.62（表 3）</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B 推導區塊；Recon 對照列；Val。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
@@ -542,7 +575,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.5.9，另一側讀數快照狀態 <b>CURRENT</b>；20 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-10-25</td></tr><tr><td class="">上游</td><td class="">Siliconomics</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 175 美元，比現在多 14.6%。圖 1 列出的讀法裡，同業比較不加歷史倍數調整會過線。圖 3 的單項敏感度裡會過線的有：同業比較法的歷史折價係數 夾值下限 0.50／不調整 1.00（高案 +35.6%）。權重類的情境權重 全押保守情境 C／全押樂觀情境 A（高案 +29.9%）、DCF 在加權中的權重 0%／100%（低案 +16.9%）也會過線。</li><li><b>營運面</b>：XPU 主要客戶（含靠融資部署的客戶）的實際拉貨、Broadcom 在各平台的份額與每顆售價。</li><li><b>每季可觀察</b>：季報與法說的 AI 半導體營收指引、主要 XPU 客戶的部署與融資進度。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從日曆年 2029 年起的顆數係數低於保守情境原本的設定，所以日曆年 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 153 → 141 美元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修日曆年 2028 年與日曆年 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（17.1 美元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>每個 XPU 平台的份額、核心售價與 HBM 代購金額是模型的假設（公司不逐平台揭露）。</li><li>本頁損益是非 GAAP 口徑；同業倍數各家口徑不一（模型註記）；現金流折現的營業利益另扣股票薪酬。</li><li>量讀自上游；上游兩層（晶片層、資料中心層）的量還在對帳。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 175 美元，比現在多 14.6%。圖 1b 列出的讀法裡，同業比較不加歷史倍數調整會過線。圖 3 的單項敏感度裡會過線的有：同業比較法的歷史折價係數 夾值下限 0.50／不調整 1.00（高案 +35.6%）。權重類的情境權重 全押保守情境 C／全押樂觀情境 A（高案 +29.9%）、DCF 在加權中的權重 0%／100%（低案 +16.9%）也會過線。</li><li><b>營運面</b>：XPU 主要客戶（含靠融資部署的客戶）的實際拉貨、Broadcom 在各平台的份額與每顆售價。</li><li><b>每季可觀察</b>：季報與法說的 AI 半導體營收指引、主要 XPU 客戶的部署與融資進度。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從日曆年 2029 年起的顆數係數低於保守情境原本的設定，所以日曆年 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 153 → 141 美元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修日曆年 2028 年與日曆年 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（17.1 美元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>每個 XPU 平台的份額、核心售價與 HBM 代購金額是模型的假設（公司不逐平台揭露）。</li><li>本頁損益是非 GAAP 口徑；同業倍數各家口徑不一（模型註記）；現金流折現的營業利益另扣股票薪酬。</li><li>量讀自上游；上游兩層（晶片層、資料中心層）的量還在對帳。</li></ul></div>
 <footer>資料：avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

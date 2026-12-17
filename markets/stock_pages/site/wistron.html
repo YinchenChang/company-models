@@ -38,13 +38,46 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>緯創資通（3231）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.4.9｜現價日 2026-12-11｜金額：新台幣</p></header>
-<div class="banner"><span class="rt">強力買進</span><p>緯創現價 149 元（2026-12-11），模型加權目標價 <b>333 元（+123.3%）</b>，強力買進。現金流折現 436、同業比較 230，都高於現價。把量換成資料中心層較低的讀數是 295 元，仍強力買進。基準每股盈餘 2026 年 18.8 → 2028 年 25.8 元。</p></div>
+<header><h1>緯創資通（3231）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.4.9｜現價日 2026-12-11｜金額：新台幣</p></header>
+<div class="banner"><span class="rt">強力買進</span><p>緯創現價 149 元（2026-12-11），模型加權目標價 <b>333 元（+123.3%）</b>，強力買進。現金流折現 436、同業比較 230，都高於現價。現價比保守情境的現金流價值還低。基準每股盈餘 2026 年 18.8 → 2028 年 25.8 元。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">149 <span class="u">元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">333 <span class="u">元</span></div><div class="n">上檔 +123.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">436 <span class="u">元</span></div><div class="n">+192%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">230 <span class="u">元</span></div><div class="n">不調整 258 元</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">295 <span class="u">元</span></div><div class="n">+98.3%｜強力買進</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 333 元，比現價高 123.3%。評等邊界：往下到買進是 224 元（少 32.8%）。</li><li><b>量換低，評等不變。</b>改用資料中心層讀數，目標價 295 元（−11.2%），比現價高 98.3%，仍是強力買進。</li><li><b>本體 AI 系統的比重。</b>本體 AI 系統占營收 2026 年 43% → 2028 年 39%；基準每股盈餘 2026 年 18.8 → 2027 年 24.6 → 2028 年 25.8 元。</li><li><b>2027 年起的份額與客供比例是假設。</b>有效份額 2026 年 8.8% → 2028 年 8.3%；客供比例 2026 年 0% → 2028 年 20%。</li><li><b>毛利率。</b>2025 年實績 6.1% → 基準情境 2026 年 5.7% → 2027 年 6.0% → 2028 年 6.2%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 333 元，比現價高 123.3%。評等邊界：往下到買進是 224 元（少 32.8%）。</li><li><b>為什麼看多：現價對模型獲利的本益比低，連保守情境的現金流價值都不到；現金流折現遠高於現價，同業比較也高出五成左右。</b>現價比保守情境的現金流價值還低（比保守情境低 49%）；同業比較 230 元，兩個方法都高於現價。</li><li><b>本體 AI 系統的比重。</b>本體 AI 系統占營收 2026 年 43% → 2028 年 39%；基準每股盈餘 2026 年 18.8 → 2027 年 24.6 → 2028 年 25.8 元。</li><li><b>2027 年起的份額與客供比例是假設。</b>有效份額 2026 年 8.8% → 2028 年 8.3%；客供比例 2026 年 0% → 2028 年 20%。</li><li><b>最需要觀察：</b>AI 伺服器出貨量與機櫃比重、毛利率、主要雲端客戶的資本支出指引。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：緯創的 本體 AI 系統營收＝資料中心部署量 × 每 GW 的整櫃組裝價值 × 緯創的有效份額 ×（1 − 客供比例），合併營收另含 GPU 基板與運算板、子公司緯穎（併表）與非伺服器事業。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：緯創的 本體 AI 系統營收＝資料中心部署量 × 每 GW 的整櫃組裝價值 × 緯創的有效份額 ×（1 − 客供比例），合併營收另含 GPU 基板與運算板、子公司緯穎（併表）與非伺服器事業。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>現價 149 元比保守情境的現金流價值還低（比保守情境低 49%）。</b>同業比較是 230 元，兩個方法都高於現價；加權目標價 333（+123.3%），強力買進。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="184" class="grid"/>
+<text x="392.5" y="200" class="tick" text-anchor="middle">200</text>
+<line x1="525.0" x2="525.0" y1="34" y2="184" class="grid"/>
+<text x="525.0" y="200" class="tick" text-anchor="middle">400</text>
+<line x1="657.5" x2="657.5" y1="34" y2="184" class="grid"/>
+<text x="657.5" y="200" class="tick" text-anchor="middle">600</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">800</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="487.3" height="20" rx="2" fill="#008a17" data-tip="現金流折現：樂觀情境｜736 元"/>
+<text x="753.3" y="53" class="val">736</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="207.3" height="20" rx="2" fill="#008a17" data-tip="現金流折現：基準情境｜313 元"/>
+<text x="473.3" y="83" class="val">313</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="194.0" height="20" rx="2" fill="#008a17" data-tip="現金流折現：保守情境｜293 元"/>
+<text x="460.0" y="113" class="val">293</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
+<rect x="260.0" y="129" width="152.3" height="20" rx="2" fill="#008a17" data-tip="同業比較｜230 元"/>
+<text x="418.3" y="143" class="val">230</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
+<rect x="260.0" y="159" width="220.5" height="20" rx="2" fill="#008a17" data-tip="模型目標價（加權）｜333 元"/>
+<text x="486.5" y="173" class="val">333</text>
+<line x1="358.7" x2="358.7" y1="28" y2="184" class="ref"/><text x="363.7" y="24" class="refl">現價 149</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B21:D21；Val 目標價區。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>不會變：改用資料中心層較低的讀數，目標價 333 → 295 元（−11.2%），比現價高 98.3%，仍是強力買進。</b>圖上列出的其他讀法都不改變評等（單項敏感度見圖 3 與第 9 節）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
@@ -90,7 +123,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
 <p class="take">核心問題：照市場層的部署量與每 GW 價值往前推，緯創能賺多少、現價反映了多少。<b>基準情境每股盈餘 2026 年 18.8 → 2028 年 25.8 元（+37%）</b>；現價是 2027 年的 6.0 倍。</p>
-<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">資料中心部署量</td><td class="">2026 年 23.4 → 2027 年 30.5 → 2028 年 34.5 GW</td><td class="">讀自上游 Siliconomics；資料中心層換算值較低（圖 1、圖 7）</td></tr><tr><td class="">每 GW 的整櫃組裝價值</td><td class="">2026 年 27.1 → 2028 年 27.4（US$B/GW）</td><td class="">＝每 GW 的機櫃數 × 每櫃代工價格（模型自建，參考法人說法）；2028 年起相對 2027 年持平是假設</td></tr><tr><td class="">緯創本體 AI 系統有效份額</td><td class="">2026 年 8.8% → 2027 年 8.8% → 2028 年 8.3%</td><td class="">2026 年用公司營收與 AI 占比校準（AI 占比含假設）；之後的變動是假設</td></tr><tr><td class="">客供比例（客戶自己買零件的部分不認營收）</td><td class="">2026 年 0% → 2027 年 10% → 2028 年 20%</td><td class="">假設；2026 年的客供已含在校準份額內、記為 0，表上是 2027 年起新增的部分</td></tr><tr><td class="">本體 AI 系統占營收</td><td class="">2026 年 43% → 2027 年 40% → 2028 年 39%</td><td class="">2026 年的占比是模型輸入（含假設，份額由它反推）；2027 年起由上面幾項算出</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 2027 年每股盈餘的 6.0 倍</td><td class="">同業比較法按十年歷史倍數乘上 0.89（表 3）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">資料中心部署量</td><td class="">2026 年 23.4 → 2027 年 30.5 → 2028 年 34.5 GW</td><td class="">讀自上游 Siliconomics；資料中心層換算值較低（圖 1b、圖 7）</td></tr><tr><td class="">每 GW 的整櫃組裝價值</td><td class="">2026 年 27.1 → 2028 年 27.4（US$B/GW）</td><td class="">＝每 GW 的機櫃數 × 每櫃代工價格（模型自建，參考法人說法）；2028 年起相對 2027 年持平是假設</td></tr><tr><td class="">緯創本體 AI 系統有效份額</td><td class="">2026 年 8.8% → 2027 年 8.8% → 2028 年 8.3%</td><td class="">2026 年用公司營收與 AI 占比校準（AI 占比含假設）；之後的變動是假設</td></tr><tr><td class="">客供比例（客戶自己買零件的部分不認營收）</td><td class="">2026 年 0% → 2027 年 10% → 2028 年 20%</td><td class="">假設；2026 年的客供已含在校準份額內、記為 0，表上是 2027 年起新增的部分</td></tr><tr><td class="">本體 AI 系統占營收</td><td class="">2026 年 43% → 2027 年 40% → 2028 年 39%</td><td class="">2026 年的占比是模型輸入（含假設，份額由它反推）；2027 年起由上面幾項算出</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 2027 年每股盈餘的 6.0 倍</td><td class="">同業比較法按十年歷史倍數乘上 0.89（表 3）</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B 推導區塊；Recon 對照列；Val。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
@@ -396,7 +429,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <circle cx="720" cy="199.8" r="4" fill="#00b894"/><text x="728" y="203.8" class="lab">保守 36.1</text>
 <circle cx="720" cy="213.8" r="4" fill="#257de0"/><text x="728" y="217.8" class="lab">基準 33.5</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>部署量讀自上游 Siliconomics（含情境係數）。資料中心層換算的量是 Siliconomics 基準的 0.78 倍（2028 年），換進去後的目標價見圖 1。</p><p class="src">來源：PL 三情境推導區塊的「部署 GW」列。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>部署量讀自上游 Siliconomics（含情境係數）。資料中心層換算的量是 Siliconomics 基準的 0.78 倍（2028 年），換進去後的目標價見圖 1b。</p><p class="src">來源：PL 三情境推導區塊的「部署 GW」列。</p></details>
 </section><h2 class="sec" id="s7">7　緯創專屬：份額、AI 伺服器營收與毛利率</h2><section class="card" id="c8">
 <div class="kind">圖 8</div><h2>緯創的份額與客供比例：模型怎麼設？</h2>
 <p class="take">基準情境有效份額 2026 年 8.8% → 2028 年 <b>8.3%</b>；客供比例 2026 年 0% → 2028 年 <b>20%</b>。三個情境的份額與客供比例都相同。</p>
@@ -549,7 +582,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.4.9，另一側讀數快照狀態 <b>CURRENT</b>；11 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-09-16</td></tr><tr><td class="">上游</td><td class="">Siliconomics</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 224 元 以下，比現在少 32.8%。圖 1 列出的讀法都不會跌破。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>營運面</b>：緯創在主要客戶機櫃的份額、客供比例（客戶自購零件）是否上升、AI 伺服器毛利率。</li><li><b>每季可觀察</b>：月營收、法說的 AI 伺服器比重與毛利率、主要雲端客戶的資本支出指引。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從 2029 年起的顆數係數低於保守情境原本的設定，所以 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 333 → 295 元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（28.1 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li><li><b>模型的一格公式待修。</b>獨立核對發現標準損益表 FY2030 的股數取錯欄（PL!J291），表 5 該格照模型原值顯示；不影響目標價與 2026–2029 年數字。需要改模型，等您決定。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司沒有揭露 AI 伺服器的營收金額與份額；2026 年的 AI 占比含假設，份額由它校準，之後的變動是假設。</li><li>客供比例與 AI 伺服器毛利率是假設；兩者都直接影響營收與獲利。</li><li>部署量讀自上游，上游兩層（晶片層、資料中心層）的量還在對帳；每 GW 整櫃價值是模型自建（機櫃數 × 每櫃價格）。</li><li>緯穎是併表子公司：合併營收與營業利益全數計入，歸少數股東的部分在表 5 的「少數股權損益」扣除。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 224 元 以下，比現在少 32.8%。圖 1b 列出的讀法都不會跌破。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>營運面</b>：緯創在主要客戶機櫃的份額、客供比例（客戶自購零件）是否上升、AI 伺服器毛利率。</li><li><b>每季可觀察</b>：月營收、法說的 AI 伺服器比重與毛利率、主要雲端客戶的資本支出指引。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>保守情境沒有跟著下修。</b>這次下修後，基準情境從 2029 年起的顆數係數低於保守情境原本的設定，所以 2029 年以後有些數字基準低於保守；保守情境目前不是每一項都較低的下檔情境（見圖 5 與各圖說明）。預設：請模型端把保守情境的顆數係數一併調整；本頁沒有改模型。</li><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 333 → 295 元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（28.1 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li><li><b>模型的一格公式待修。</b>獨立核對發現標準損益表 FY2030 的股數取錯欄（PL!J291），表 5 該格照模型原值顯示；不影響目標價與 2026–2029 年數字。需要改模型，等您決定。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司沒有揭露 AI 伺服器的營收金額與份額；2026 年的 AI 占比含假設，份額由它校準，之後的變動是假設。</li><li>客供比例與 AI 伺服器毛利率是假設；兩者都直接影響營收與獲利。</li><li>部署量讀自上游，上游兩層（晶片層、資料中心層）的量還在對帳；每 GW 整櫃價值是模型自建（機櫃數 × 每櫃價格）。</li><li>緯穎是併表子公司：合併營收與營業利益全數計入，歸少數股東的部分在表 5 的「少數股權損益」扣除。</li></ul></div>
 <footer>資料：wistron/dist/20261121_緯創個股模型_v0.4.9.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
