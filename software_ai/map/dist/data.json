@@ -5290,6 +5290,15 @@
     "derived": true
    },
    "link": "models/palantir.html",
+   "read": {
+    "name": "Palantir",
+    "ver": "v1.0",
+    "date": "2026-12-17",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-16",
+    "page": "stocks/palantir.html",
+    "url": "../stocks/palantir.html"
+   },
    "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/palantir.json",
@@ -5438,6 +5447,15 @@
     "derived": false
    },
    "link": "models/crowdstrike.html",
+   "read": {
+    "name": "CrowdStrike",
+    "ver": "v1.0",
+    "date": "2026-12-17",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-16",
+    "page": "stocks/crowdstrike.html",
+    "url": "../stocks/crowdstrike.html"
+   },
    "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/crowdstrike.json",
@@ -7931,6 +7949,15 @@
     "derived": false
    },
    "link": "models/cyberagent.html",
+   "read": {
+    "name": "CyberAgent",
+    "ver": "v1.0",
+    "date": "2026-12-17",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-17",
+    "page": "stocks/cyberagent.html",
+    "url": "../stocks/cyberagent.html"
+   },
    "tier": "買進",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/cyberagent.json",
@@ -10452,6 +10479,15 @@
     "derived": false
    },
    "link": "models/intuit.html",
+   "read": {
+    "name": "Intuit",
+    "ver": "v1.0",
+    "date": "2026-12-17",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/intuit.html",
+    "url": "../stocks/intuit.html"
+   },
    "tier": "買進",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/intuit.json",

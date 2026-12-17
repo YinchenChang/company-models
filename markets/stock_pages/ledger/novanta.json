@@ -1,0 +1,2690 @@
+[
+ {
+  "page": "Novanta",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 129.35,
+  "source": "Yahoo Finance 日線 NOVT（physical_ai/map/data/prices.csv，每週換價 2026-12-17 抓取；stockanalysis.com 同值）"
+ },
+ {
+  "page": "Novanta",
+  "fig": "橫幅",
+  "label": "模型現價（2026-11-20）",
+  "value": 101.99,
+  "source": "Val!B12"
+ },
+ {
+  "page": "Novanta",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 53.0310578234503,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 38.8481569275575,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "估值",
+  "label": "同業比較目標價（前瞻本益比）",
+  "value": 67.213958719343,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Novanta",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "放空",
+  "source": "Val!B18"
+ },
+ {
+  "page": "Novanta",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B17"
+ },
+ {
+  "page": "Novanta",
+  "fig": "對帳",
+  "label": "FY2026–30 自由現金流扣稅後利息（B）",
+  "value": 805.777392369021,
+  "source": "Val!B16"
+ },
+ {
+  "page": "Novanta",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.5900188803753359,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "11-20 以來股價變動",
+  "value": 0.26826159427394836,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 71.6497395186983,
+  "source": "Val!B7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 51.5501425015509,
+  "source": "Val!C7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 37.374206772001,
+  "source": "Val!D7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 59.4754886174368,
+  "source": "Val!B4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 36.897807919913,
+  "source": "Val!C4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 22.1215232529674,
+  "source": "Val!D4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "同業比較 樂觀（A）",
+  "value": 83.8239904199599,
+  "source": "Val!B5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "同業比較 基準（B）",
+  "value": 66.2024770831888,
+  "source": "Val!C5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表2",
+  "label": "同業比較 保守（C）",
+  "value": 52.6268902910347,
+  "source": "Val!D5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "估值",
+  "label": "折現率／股權成本／永續成長／RONIC",
+  "value": "10.36%／11.37%／3.00%／10.36%",
+  "source": "Val!B28"
+ },
+ {
+  "page": "Novanta",
+  "fig": "估值",
+  "label": "現價 ÷ FY2027 調整後 EPS（模型現價）",
+  "value": 25.784078118052,
+  "source": "Val!B30"
+ },
+ {
+  "page": "Novanta",
+  "fig": "估值",
+  "label": "現價 ÷ FY2027 GAAP EPS（模型現價）",
+  "value": 53.1466414116074,
+  "source": "Val!B32"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "人形六維力占 FY2030 營收（基準）",
+  "value": 0.0229129512869282,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "現價成立要的 FY2027 調整後 EBITDA 率",
+  "value": 0.5262315017901481,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "FY2027 調整後 EBITDA 率（基準）",
+  "value": 0.253,
+  "source": "Recon!D13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "現價成立要的同業前瞻本益比",
+  "value": 37.18130833519652,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "同業前瞻本益比中位（基準）",
+  "value": 15.1339855298334,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "AET 2027 年增反解",
+  "value": "區間 -0.40～+1.50 內無解",
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "淨債務（2026-10-02）",
+  "value": -680.6,
+  "source": "DCF!B10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2024",
+  "value": 490.6,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2025",
+  "value": 500.8,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2026",
+  "value": 555.888,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2027",
+  "value": 600.35904,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2028",
+  "value": 642.3841728,
+  "source": "PL!H42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2029",
+  "value": 680.927223168,
+  "source": "PL!I42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2030",
+  "value": 721.78285655808,
+  "source": "PL!J42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2031",
+  "value": 757.871999385984,
+  "source": "PL!K42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "AET FY2032",
+  "value": 795.765599355283,
+  "source": "PL!L42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2024",
+  "value": 458.6,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2025",
+  "value": 479.8,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2026",
+  "value": 581.612,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2027",
+  "value": 709.56664,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2028",
+  "value": 752.1406384,
+  "source": "PL!H43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2029",
+  "value": 789.74767032,
+  "source": "PL!I43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2030",
+  "value": 829.235053836,
+  "source": "PL!J43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2031",
+  "value": 862.40445598944,
+  "source": "PL!K43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "Medical FY2032",
+  "value": 896.900634229018,
+  "source": "PL!L43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2024",
+  "value": 0.0,
+  "source": "PL!D44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2025",
+  "value": 0.0,
+  "source": "PL!E44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2026",
+  "value": 0.0,
+  "source": "PL!F44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2027",
+  "value": 3.63717827115,
+  "source": "PL!G44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2028",
+  "value": 14.5487130846,
+  "source": "PL!H44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2029",
+  "value": 25.46024789805,
+  "source": "PL!I44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2030",
+  "value": 36.3717827115,
+  "source": "PL!J44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2031",
+  "value": 36.3717827115,
+  "source": "PL!K44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖6",
+  "label": "人形六維力 FY2032",
+  "value": 36.3717827115,
+  "source": "PL!L44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 949.2,
+  "source": "PL!D45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 980.6,
+  "source": "PL!E45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 1137.5,
+  "source": "PL!F45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 1313.56285827115,
+  "source": "PL!G45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 1409.0735242846,
+  "source": "PL!H45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 1496.13514138605,
+  "source": "PL!I45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 1587.38969310558,
+  "source": "PL!J45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 1656.64823808692,
+  "source": "PL!K45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收 FY2032",
+  "value": 1729.0380162958,
+  "source": "PL!L45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 110.6,
+  "source": "PL!D52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 94.0,
+  "source": "PL!E52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 101.5,
+  "source": "PL!F52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 147.076734433521,
+  "source": "PL!G52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 178.815852254136,
+  "source": "PL!H52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 194.970514369889,
+  "source": "PL!I52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 212.234557034781,
+  "source": "PL!J52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 226.90069804643,
+  "source": "PL!K52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 242.439550379187,
+  "source": "PL!L52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.116519174041298,
+  "source": "PL!D53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0958596777483174,
+  "source": "PL!E53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0892307692307692,
+  "source": "PL!F53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.111967793172149,
+  "source": "PL!G53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.126903138248178,
+  "source": "PL!H53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.13031611181144,
+  "source": "PL!I53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.133700349672527,
+  "source": "PL!J53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.136963715549206,
+  "source": "PL!K53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.140216437171565,
+  "source": "PL!L53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2024",
+  "value": 0.221028234302571,
+  "source": "PL!D55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2025",
+  "value": 0.225372221089129,
+  "source": "PL!E55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2026",
+  "value": 0.242197802197802,
+  "source": "PL!F55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2027",
+  "value": 0.253,
+  "source": "PL!G55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2028",
+  "value": 0.256,
+  "source": "PL!H55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2029",
+  "value": 0.259,
+  "source": "PL!I55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2030",
+  "value": 0.262,
+  "source": "PL!J55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2031",
+  "value": 0.265,
+  "source": "PL!K55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EBITDA 率 FY2032",
+  "value": 0.268,
+  "source": "PL!L55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2024",
+  "value": 1.77,
+  "source": "PL!D62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2025",
+  "value": 1.47,
+  "source": "PL!E62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2026",
+  "value": 1.31625,
+  "source": "PL!F62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2027",
+  "value": 1.91903001377101,
+  "source": "PL!G62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2028",
+  "value": 2.49868563436808,
+  "source": "PL!H62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2029",
+  "value": 2.7937203214431,
+  "source": "PL!I62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2030",
+  "value": 3.10901576920858,
+  "source": "PL!J62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2031",
+  "value": 3.37686540251974,
+  "source": "PL!K62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "GAAP EPS FY2032",
+  "value": 3.66065347574904,
+  "source": "PL!L62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2024",
+  "value": 3.07476635514019,
+  "source": "PL!D63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2025",
+  "value": 3.29,
+  "source": "PL!E63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2026",
+  "value": 3.632475,
+  "source": "PL!F63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2027",
+  "value": 3.95554184768757,
+  "source": "PL!G63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2028",
+  "value": 4.37442449992336,
+  "source": "PL!H63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2029",
+  "value": 4.77241171808724,
+  "source": "PL!I63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2030",
+  "value": 5.19554036029384,
+  "source": "PL!J63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2031",
+  "value": 5.54486499899278,
+  "source": "PL!K63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "調整後 EPS FY2032",
+  "value": 5.91376254010213,
+  "source": "PL!L63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 調整後 EPS",
+  "value": 32.70095602088464,
+  "source": "本頁計算：最新收盤 ÷ PL!G63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 GAAP EPS",
+  "value": 67.40384416699114,
+  "source": "本頁計算：最新收盤 ÷ PL!G62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "合併營收 Q3'25",
+  "value": 247.836,
+  "source": "Q!B6"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "合併營收 Q3'26",
+  "value": 305.008,
+  "source": "Q!C6"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "GAAP 營業利益 Q3'25",
+  "value": 21.848,
+  "source": "Q!B10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "GAAP 營業利益 Q3'26",
+  "value": 13.911,
+  "source": "Q!C10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "GAAP EPS Q3'25",
+  "value": 0.3,
+  "source": "Q!B13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "GAAP EPS Q3'26",
+  "value": 0.05,
+  "source": "Q!C13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "調整後 EPS Q3'25",
+  "value": 0.87,
+  "source": "Q!B12"
+ },
+ {
+  "page": "Novanta",
+  "fig": "證據",
+  "label": "調整後 EPS Q3'26",
+  "value": 1.05,
+  "source": "Q!C12"
+ },
+ {
+  "page": "Novanta",
+  "fig": "為什麼",
+  "label": "Ouster 加權目標價",
+  "value": 10.3462639950983,
+  "source": "physical_ai/ouster/dist/20261129_Ouster個股模型_v0.1.xlsx Val!B9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "為什麼",
+  "label": "Ouster 最新收盤（2026-12-16）",
+  "value": 26.370001,
+  "source": "physical_ai/map/data/prices.csv OUST"
+ },
+ {
+  "page": "Novanta",
+  "fig": "為什麼",
+  "label": "Ouster 上檔（最新收盤）",
+  "value": -0.6076502236348682,
+  "source": "本頁計算：Val!B9 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對公司指引（低）",
+  "value": 51.6546766295744,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對公司指引（低）",
+  "value": -0.02595424738571328,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對公司指引（高）",
+  "value": 54.4074390173262,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對公司指引（高）",
+  "value": 0.02595424738571328,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET FY2026 年增（分部拆分）（低）",
+  "value": 53.1214353277857,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET FY2026 年增（分部拆分）（低）",
+  "value": 0.001704237253502994,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET FY2026 年增（分部拆分）（高）",
+  "value": 52.9406803191149,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET FY2026 年增（分部拆分）（高）",
+  "value": -0.001704237253503105,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2027（情境 B）（低）",
+  "value": 52.2080860095751,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2027（情境 B）（低）",
+  "value": -0.01551867618056979,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2027（情境 B）（高）",
+  "value": 53.5797056993671,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2027（情境 B）（高）",
+  "value": 0.01034578412038001,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2028（情境 B）（低）",
+  "value": 52.0980458201982,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2028（情境 B）（低）",
+  "value": -0.01759369021749968,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2028（情境 B）（高）",
+  "value": 53.4309201105583,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2028（情境 B）（高）",
+  "value": 0.00754015295035626,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2029–30（情境 B）（低）",
+  "value": 52.7740407855415,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2029–30（情境 B）（低）",
+  "value": -0.004846538018616342,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2029–30（情境 B）（高）",
+  "value": 53.2062624360248,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2029–30（情境 B）（高）",
+  "value": 0.00330381138460023,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2031–32（情境 B）（低）",
+  "value": 52.8962398280405,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2031–32（情境 B）（低）",
+  "value": -0.002542246014752947,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 年增 FY2031–32（情境 B）（高）",
+  "value": 53.099370503875,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 年增 FY2031–32（情境 B）（高）",
+  "value": 0.001288163638977879,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2027（情境 B）（低）",
+  "value": 52.1865535818979,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2027（情境 B）（低）",
+  "value": -0.01592471046615551,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2027（情境 B）（高）",
+  "value": 53.4533099442265,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2027（情境 B）（高）",
+  "value": 0.007962355233077867,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2028（情境 B）（低）",
+  "value": 52.563525220579,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2028（情境 B）（低）",
+  "value": -0.008816203599554706,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2028（情境 B）（高）",
+  "value": 53.3427462253645,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2028（情境 B）（高）",
+  "value": 0.005877469066369878,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2029–30（情境 B）（低）",
+  "value": 52.8342766225228,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2029–30（情境 B）（低）",
+  "value": -0.003710678402505496,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2029–30（情境 B）（高）",
+  "value": 53.2313981130334,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2029–30（情境 B）（高）",
+  "value": 0.003777791690485754,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2031–32（情境 B）（低）",
+  "value": 52.9539596839305,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2031–32（情境 B）（低）",
+  "value": -0.001453829938231177,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 年增 FY2031–32（情境 B）（高）",
+  "value": 53.1873305313826,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 年增 FY2031–32（情境 B）（高）",
+  "value": 0.002946814835422806,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：ATI 人形六維力份額（情境 B）（低）",
+  "value": 52.6808786816103,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ATI 人形六維力份額（情境 B）（低）",
+  "value": -0.006603284117126296,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：ATI 人形六維力份額（情境 B）（高）",
+  "value": 53.6438713216702,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ATI 人形六維力份額（情境 B）（高）",
+  "value": 0.01155574720496921,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：人形營收爬坡 FY2027（低）",
+  "value": 52.7560600003231,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形營收爬坡 FY2027（低）",
+  "value": -0.005185599428220167,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：人形營收爬坡 FY2027（高）",
+  "value": 53.4435545581411,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形營收爬坡 FY2027（高）",
+  "value": 0.007778399142330583,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 毛利率（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 毛利率（低）",
+  "value": 0.0,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：AET 毛利率（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AET 毛利率（高）",
+  "value": 0.0,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 毛利率（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 毛利率（低）",
+  "value": 0.0,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：Medical 毛利率（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Medical 毛利率（高）",
+  "value": 0.0,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（低）",
+  "value": 0.0,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（高）",
+  "value": 0.0,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 調整後 EBITDA 率（情境 B）（低）",
+  "value": 50.7016549393569,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 調整後 EBITDA 率（情境 B）（低）",
+  "value": -0.04392525775835721,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 調整後 EBITDA 率（情境 B）（高）",
+  "value": 55.1812758703057,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 調整後 EBITDA 率（情境 B）（高）",
+  "value": 0.04054639177694419,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：EBITDA 率年改善（情境 B）（低）",
+  "value": 51.7702359137357,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：EBITDA 率年改善（情境 B）（低）",
+  "value": -0.02377516047128625,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：EBITDA 率年改善（情境 B）（高）",
+  "value": 54.2918797331648,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：EBITDA 率年改善（情境 B）（高）",
+  "value": 0.02377516047128458,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：GAAP 與調整後毛利率差（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：GAAP 與調整後毛利率差（低）",
+  "value": 0.0,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：GAAP 與調整後毛利率差（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：GAAP 與調整後毛利率差（高）",
+  "value": 0.0,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 折舊攤銷（低）",
+  "value": 53.0268140313908,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 折舊攤銷（低）",
+  "value": -8.00246541117211e-05,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 折舊攤銷（高）",
+  "value": 53.0338870181566,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 折舊攤銷（高）",
+  "value": 5.334976940729597e-05,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 股票報酬（低）",
+  "value": 53.0461039952975,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 股票報酬（低）",
+  "value": 0.0002837237736665887,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 股票報酬（高）",
+  "value": 53.0210270422188,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 股票報酬（高）",
+  "value": -0.0001891491824450586,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 其他調整項（低）",
+  "value": 53.0686732530684,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 其他調整項（低）",
+  "value": 0.0007093094341683592,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 其他調整項（高）",
+  "value": 52.9934423938321,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 其他調整項（高）",
+  "value": -0.0007093094341702466,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 業外淨額（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 業外淨額（低）",
+  "value": 0.0,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 業外淨額（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 業外淨額（高）",
+  "value": 0.0,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 平均股數（低）",
+  "value": 53.0310578234503,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 平均股數（低）",
+  "value": 0.0,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 平均股數（高）",
+  "value": 53.0310578234503,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 平均股數（高）",
+  "value": 0.0,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷 ÷ 營收（低）",
+  "value": 55.9916035527073,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷 ÷ 營收（低）",
+  "value": 0.05582663915762698,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷 ÷ 營收（高）",
+  "value": 52.0442092470313,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷 ÷ 營收（高）",
+  "value": -0.01860887971920888,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：折舊占折舊攤銷比例（低）",
+  "value": 54.7846349843224,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊占折舊攤銷比例（低）",
+  "value": 0.03306698438319056,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：折舊占折舊攤銷比例（高）",
+  "value": 51.2774806625781,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊占折舊攤銷比例（高）",
+  "value": -0.03306698438319222,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：股票報酬 ÷ 營收（低）",
+  "value": 53.7184993057804,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票報酬 ÷ 營收（低）",
+  "value": 0.01296299773273835,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：股票報酬 ÷ 營收（高）",
+  "value": 52.3436163411202,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票報酬 ÷ 營收（高）",
+  "value": -0.01296299773273824,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 其他調整項（低）",
+  "value": 53.1762696057697,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 其他調整項（低）",
+  "value": 0.002738240349699161,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 其他調整項（高）",
+  "value": 52.8858460411308,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 其他調整項（高）",
+  "value": -0.002738240349701049,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起其他調整項（低）",
+  "value": 53.4925003830553,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起其他調整項（低）",
+  "value": 0.0087013644182099,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起其他調整項（高）",
+  "value": 52.1081727042402,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起其他調整項（高）",
+  "value": -0.01740272883642158,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：業外淨額（FY2027 起）（低）",
+  "value": 52.2125065444712,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外淨額（FY2027 起）（低）",
+  "value": -0.01543531870897608,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：業外淨額（FY2027 起）（高）",
+  "value": 54.395309955082,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外淨額（FY2027 起）（高）",
+  "value": 0.02572553118162446,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 54.1387144081336,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.02088694116513556,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 51.9140011747618,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.02106419699202255,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：調整後稅率（低）",
+  "value": 54.3404206556453,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後稅率（低）",
+  "value": 0.02469049055280226,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：調整後稅率（高）",
+  "value": 52.1581492686536,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後稅率（高）",
+  "value": -0.01646032703520195,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：評價日股數（低）",
+  "value": 53.9628811287759,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：評價日股數（低）",
+  "value": 0.01757127508992573,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：評價日股數（高）",
+  "value": 52.0285654027194,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：評價日股數（高）",
+  "value": -0.01890387372751212,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（低）",
+  "value": 53.9450158170189,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
+  "value": 0.01723439114888725,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（高）",
+  "value": 52.1170998298816,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
+  "value": -0.01723439114888903,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（低）",
+  "value": 53.3970513176753,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
+  "value": 0.006901493374758871,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（高）",
+  "value": 52.2990708350002,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
+  "value": -0.01380298674951963,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：β（低）",
+  "value": 56.330092937365,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.06220949099106732,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：β（高）",
+  "value": 50.4180982046784,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.04927225150723746,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（低）",
+  "value": 55.7317803858481,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（低）",
+  "value": 0.05092718631766657,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（高）",
+  "value": 50.8081391446706,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（高）",
+  "value": -0.04191729846649839,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 52.8930593390051,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.00260222009722344,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 53.1690563078954,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.002602220097221553,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 54.9153525937467,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.03553190993416622,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（低）",
+  "value": 55.817087892054,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（低）",
+  "value": 0.05253581925291551,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（高）",
+  "value": 50.7291950519438,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（高）",
+  "value": -0.04340593731261788,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（低）",
+  "value": 58.7042181818074,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（低）",
+  "value": 0.1069780726842005,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）",
+  "value": 47.3578974650932,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（高）",
+  "value": -0.1069780726842003,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：同業前瞻 P/E 中位數（低）",
+  "value": 46.7378250845283,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業前瞻 P/E 中位數（低）",
+  "value": -0.1186706997222886,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：同業前瞻 P/E 中位數（高）",
+  "value": 66.3903988726286,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業前瞻 P/E 中位數（高）",
+  "value": 0.2519154170685014,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 71.6497395186983,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.3510901433879154,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 51.5501425015509,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": -0.02792543431491834,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 37.374206772001,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.2952392747580804,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 68.5959802117898,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.2935057874982969,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "FY2027 業外淨額",
+  "value": -42.0,
+  "source": "PL!G56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "FY2027 FCFF（基準）",
+  "value": 167.124195613743,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "稀釋股數",
+  "value": 42.709,
+  "source": "PL!G61"
+ },
+ {
+  "page": "Novanta",
+  "fig": "命題",
+  "label": "市值（最新收盤 × 稀釋股數）",
+  "value": 5524.40915,
+  "source": "本頁計算：最新收盤 × PL!G61"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表4",
+  "label": "AET 2027 年增（基準）",
+  "value": 0.08,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2024",
+  "value": 949.2,
+  "source": "PL!D45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2025",
+  "value": 980.6,
+  "source": "PL!E45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2026",
+  "value": 1137.5,
+  "source": "PL!F45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2027",
+  "value": 1313.56285827115,
+  "source": "PL!G45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2028",
+  "value": 1409.0735242846,
+  "source": "PL!H45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2029",
+  "value": 1496.13514138605,
+  "source": "PL!I45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營收（合併） FY2030",
+  "value": 1587.38969310558,
+  "source": "PL!J45"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 527.7,
+  "source": "PL!D48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 545.3,
+  "source": "PL!E48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 633.5875,
+  "source": "PL!F48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 727.210241026931,
+  "source": "PL!G48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 779.274787219723,
+  "source": "PL!H48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 826.625536728755,
+  "source": "PL!I48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 876.262949863558,
+  "source": "PL!J48"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 421.5,
+  "source": "PL!D49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 435.3,
+  "source": "PL!E49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 503.9125,
+  "source": "PL!F49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 586.352617244219,
+  "source": "PL!G49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 629.798737064877,
+  "source": "PL!H49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 669.509604657295,
+  "source": "PL!I49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 711.126743242022,
+  "source": "PL!J49"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 310.9,
+  "source": "PL!D51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 341.3,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 402.4125,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 439.275882810699,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 450.982884810741,
+  "source": "PL!H51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 474.539090287406,
+  "source": "PL!I51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 498.892186207241,
+  "source": "PL!J51"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 110.6,
+  "source": "PL!D52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 94.0,
+  "source": "PL!E52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 101.5,
+  "source": "PL!F52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 147.076734433521,
+  "source": "PL!G52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 178.815852254136,
+  "source": "PL!H52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 194.970514369889,
+  "source": "PL!I52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 212.234557034781,
+  "source": "PL!J52"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2024",
+  "value": -31.5,
+  "source": "PL!D56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2025",
+  "value": -24.4,
+  "source": "PL!E56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2026",
+  "value": -34.0,
+  "source": "PL!F56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2027",
+  "value": -42.0,
+  "source": "PL!G56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2028",
+  "value": -42.0,
+  "source": "PL!H56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2029",
+  "value": -42.0,
+  "source": "PL!I56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "業外：利息淨額與其他 FY2030",
+  "value": -42.0,
+  "source": "PL!J56"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 79.1,
+  "source": "PL!D57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 69.6,
+  "source": "PL!E57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 67.5,
+  "source": "PL!F57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 105.076734433521,
+  "source": "PL!G57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 136.815852254136,
+  "source": "PL!H57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 152.970514369889,
+  "source": "PL!I57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 170.234557034781,
+  "source": "PL!J57"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 15.0,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 15.8,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 14.85,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 23.1168815753745,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 30.09948749591,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 33.6535131613755,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 37.4516025476519,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 64.1,
+  "source": "PL!D59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 53.8,
+  "source": "PL!E59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 52.65,
+  "source": "PL!F59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 81.9598528581461,
+  "source": "PL!G59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 106.716364758226,
+  "source": "PL!H59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 119.317001208513,
+  "source": "PL!I59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 132.782954487129,
+  "source": "PL!J59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表5",
+  "label": "稅後淨利（重列） FY2026",
+  "value": 52.65,
+  "source": "PL!F59"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖7",
+  "label": "人形份額三情境 低",
+  "value": 0.01,
+  "source": "In!D50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖7",
+  "label": "人形份額三情境 基準",
+  "value": 0.05,
+  "source": "In!E50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "圖7",
+  "label": "人形份額三情境 高",
+  "value": 0.12,
+  "source": "In!F50"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 營收 模型",
+  "value": 1137.5,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 營收 對照",
+  "value": 1137.5,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 營收 差",
+  "value": 0.0,
+  "source": "Recon!D3"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBITDA 模型",
+  "value": 275.5,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBITDA 對照",
+  "value": 275.5,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBITDA 差",
+  "value": 0.0,
+  "source": "Recon!D4"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EPS 模型",
+  "value": 3.632475,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EPS 對照",
+  "value": 3.685,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2026 調整後 EPS 差",
+  "value": -0.0525249999999997,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 營收年增 vs 框架下限 模型",
+  "value": 0.154780534743868,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 營收年增 vs 框架下限 對照",
+  "value": 0.15,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 營收年增 vs 框架下限 差",
+  "value": 0.004780534743868,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBITDA 年增 vs 框架下限 模型",
+  "value": 0.206284584909622,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBITDA 年增 vs 框架下限 對照",
+  "value": 0.2,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBITDA 年增 vs 框架下限 差",
+  "value": 0.00628458490962241,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS vs 資料商前瞻 模型",
+  "value": 3.95554184768757,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS vs 資料商前瞻 對照",
+  "value": 4.00674081563869,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS vs 資料商前瞻 差",
+  "value": -0.0511989679511249,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "Novanta",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 49.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

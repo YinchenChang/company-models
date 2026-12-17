@@ -1,0 +1,2858 @@
+[
+ {
+  "page": "CrowdStrike",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 235.13,
+  "source": "stockanalysis.com 歷史頁 CRWD 收盤（2026-12-17 抓取）"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "橫幅",
+  "label": "模型現價（2026-12-11）",
+  "value": 231.399994,
+  "source": "Val!B9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 78.4601566986574,
+  "source": "Val!B8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 14.8906747402006,
+  "source": "Val!B6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "同業比較目標價",
+  "value": 142.029638657114,
+  "source": "Val!B7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "賣方平均目標價（11-03，財報前）",
+  "value": 249.68,
+  "source": "Val!B10"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "強力放空",
+  "source": "Val!B14"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B27"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "對帳",
+  "label": "五年自由現金流（三情境最小）",
+  "value": 10315.6729124642,
+  "source": "Val!B16"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.6663115863621937,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "現行股價營收比 ÷ 同業中位",
+  "value": 3.58040716357367,
+  "source": "Val!B19"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "現行相對倍數（最新收盤）",
+  "value": 3.6381208219524717,
+  "source": "本頁計算：Val!B19 × 最新收盤 ÷ 模型現價"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 85.4036760319694,
+  "source": "Val!B67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 77.8121015808437,
+  "source": "Val!C67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 72.8127476009728,
+  "source": "Val!D67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 樂觀（A）",
+  "value": 17.3274002434503,
+  "source": "Val!B55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 基準（B）",
+  "value": 14.7629056599118,
+  "source": "Val!C55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 保守（C）",
+  "value": 12.7094873975283,
+  "source": "Val!D55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "同業比較每股 樂觀（A）",
+  "value": 153.479951820489,
+  "source": "Val!B64"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "同業比較每股 基準（B）",
+  "value": 140.861297501776,
+  "source": "Val!C64"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "同業比較每股 保守（C）",
+  "value": 132.916007804417,
+  "source": "Val!D64"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表2",
+  "label": "終值占企業價值（基準）",
+  "value": 0.59539330731126,
+  "source": "Val!B18"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.107146388826639,
+  "source": "Val!B39"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "現價股價營收比",
+  "value": 42.3782362491325,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "同業中位股價營收比",
+  "value": 11.83615,
+  "source": "RevDCF!B17"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "模型相對倍數",
+  "value": 1.70820512653832,
+  "source": "RevDCF!B19"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "現價要成立的現金流倍數",
+  "value": 25.1707668197302,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "現價要成立的相對倍數（整本重算）",
+  "value": 5.38705155042879,
+  "source": "RevDCF!C29"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "支持現價所需的股價營收比（目標時點營收）",
+  "value": 33.2140733300505,
+  "source": "RevDCF!B21"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表4",
+  "label": "人類端單位年增反解",
+  "value": "未找到可行解",
+  "source": "RevDCF!C30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 79.2127658827092,
+  "source": "Sens!D4"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.00959224676216675,
+  "source": "Sens!E4"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 77.8697633479185,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.00752475365307326,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務利差（相對 rf）：低",
+  "value": 78.4607971927736,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務利差（相對 rf）：低",
+  "value": 8.16330406583354e-06,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務利差（相對 rf）：高",
+  "value": 78.4595163347117,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務利差（相對 rf）：高",
+  "value": -8.16164500128114e-06,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（預測期，GAAP 稅前為正時適用）：低",
+  "value": 78.6119713828946,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（預測期，GAAP 稅前為正時適用）：低",
+  "value": 0.00193492710982279,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（預測期，GAAP 稅前為正時適用）：高",
+  "value": 78.3083162465158,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（預測期，GAAP 稅前為正時適用）：高",
+  "value": -0.00193525553007479,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：低",
+  "value": 78.2946183035317,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.0021098402309021,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：高",
+  "value": 78.6301785233664,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.00216698298681695,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 78.827478983779,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.00468164098285406,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重（其餘＝Comparable）：低",
+  "value": 103.88794948204,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝Comparable）：低",
+  "value": 0.324085419317264,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重（其餘＝Comparable）：高",
+  "value": 53.0323639152747,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝Comparable）：高",
+  "value": -0.324085419317265,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整（只用於敏感度；基準 0）：低",
+  "value": 79.2003262706977,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整（只用於敏感度；基準 0）：低",
+  "value": 0.00943369989538856,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整（只用於敏感度；基準 0）：高",
+  "value": 77.8607651147493,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整（只用於敏感度；基準 0）：高",
+  "value": -0.00763943903668463,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）：高",
+  "value": 79.7074779013857,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）：高",
+  "value": 0.0158975109815149,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
+  "value": 78.4601566986574,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
+  "value": 0.0,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：DCF 是否加回股票薪酬（0＝不加回；1＝加回）：高",
+  "value": 86.9894263726068,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 是否加回股票薪酬（0＝不加回；1＝加回）：高",
+  "value": 0.108708292626891,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S 中位數（Comparable 主腿；現價日口徑）：低",
+  "value": 53.4039908221728,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S 中位數（Comparable 主腿；現價日口徑）：低",
+  "value": -0.319348914541658,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：低",
+  "value": 52.8745911512998,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：低",
+  "value": -0.326096284074786,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：高",
+  "value": 151.847541852359,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數（本公司 PS ÷ 同業中位；共用庫 geo_base）：高",
+  "value": 0.935345890724653,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：事件尾端：營收認列與 ARR 報告方式資訊請求（DOJ／SEC）→ 重編下修訂閱營收比例：高",
+  "value": 70.7712077920742,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：事件尾端：營收認列與 ARR 報告方式資訊請求（DOJ／SEC）→ 重編下修訂閱營收比例：高",
+  "value": -0.0979981334489839,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：事件尾端：Delta 案一次性現金負擔（US$M）：高",
+  "value": 77.956424249071,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：事件尾端：Delta 案一次性現金負擔（US$M）：高",
+  "value": -0.00642023252032364,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數（端點＋身分；FY2026 年底）：低",
+  "value": 78.8686059494893,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數（端點＋身分；FY2026 年底）：低",
+  "value": 0.00520581742400306,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數（端點＋身分；FY2026 年底）：高",
+  "value": 77.905714508682,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數（端點＋身分；FY2026 年底）：高",
+  "value": -0.00706654451513356,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位平均模組數（FY2026 年底）：低",
+  "value": 79.3424515310478,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位平均模組數（FY2026 年底）：低",
+  "value": 0.0112451321729961,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位平均模組數（FY2026 年底）：高",
+  "value": 77.8304333343638,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位平均模組數（FY2026 年底）：高",
+  "value": -0.00802602735949398,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：人類端受保護單位年增：FY2027：低",
+  "value": 74.483979526789,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人類端受保護單位年增：FY2027：低",
+  "value": -0.050677660345999,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：人類端受保護單位年增：FY2027：高",
+  "value": 82.562618952863,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人類端受保護單位年增：FY2027：高",
+  "value": 0.0522872044464804,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：人類端受保護單位年增：FY2032：低",
+  "value": 77.6005041881376,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人類端受保護單位年增：FY2032：低",
+  "value": -0.0109565484787583,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：人類端受保護單位年增：FY2032：高",
+  "value": 79.3934704904869,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人類端受保護單位年增：FY2032：高",
+  "value": 0.0118953852643207,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位模組數年增率：FY2027：低",
+  "value": 74.4573888558944,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位模組數年增率：FY2027：低",
+  "value": -0.0510165670218642,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位模組數年增率：FY2027：高",
+  "value": 82.5963841502984,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位模組數年增率：FY2027：高",
+  "value": 0.0527175527768449,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位模組數年增率：FY2032：低",
+  "value": 78.0224180289913,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位模組數年增率：FY2032：低",
+  "value": -0.00557912051268705,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每單位模組數年增率：FY2032：高",
+  "value": 78.9164844348414,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每單位模組數年增率：FY2032：高",
+  "value": 0.00581604416030679,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每個 AI 代理單位的模組數：低",
+  "value": 76.2583567333778,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個 AI 代理單位的模組數：低",
+  "value": -0.0280626506232468,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每個 AI 代理單位的模組數：高",
+  "value": 80.6671034939927,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個 AI 代理單位的模組數：高",
+  "value": 0.0281282486321246,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：專業服務營收 ÷ 訂閱營收：低",
+  "value": 77.9767064062273,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務營收 ÷ 訂閱營收：低",
+  "value": -0.00616172988650676,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：專業服務營收 ÷ 訂閱營收：高",
+  "value": 79.0602936836499,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務營收 ÷ 訂閱營收：高",
+  "value": 0.00764893941389189,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：低",
+  "value": 78.4016084175869,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：低",
+  "value": -0.000746216723672699,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：高",
+  "value": 78.5187049797279,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 輔助分析任務數／受保護單位／年（FY2026 基期，已含在基期毛利中）：高",
+  "value": 0.000746216723672255,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：低",
+  "value": 79.2927033431176,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：低",
+  "value": 0.0106110754743678,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：高",
+  "value": 75.3103093119284,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務總 token 數（新鮮輸入＋快取輸入＋輸出；Workload 任務 3，0.5 小時級）：高",
+  "value": -0.0401458207485699,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：低",
+  "value": 79.4211070846135,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：低",
+  "value": 0.0122476225690806,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：高",
+  "value": 77.3479121024925,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價：Terra 參考請求混合（IF_PriceRef_Terra）：高",
+  "value": -0.0141759160695628,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：低",
+  "value": 76.9997490695689,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：低",
+  "value": -0.0186133662044228,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：高",
+  "value": 79.5318879151101,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 訂閱毛利率（不含增量 AI 推論成本）：高",
+  "value": 0.0136595599798366,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 專業服務毛利率：低",
+  "value": 78.2307627604499,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 專業服務毛利率：低",
+  "value": -0.00292369972046502,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 專業服務毛利率：高",
+  "value": 78.5578428089404,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 專業服務毛利率：高",
+  "value": 0.00124504097867373,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：低",
+  "value": 79.3549646087668,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：低",
+  "value": 0.0114046153839087,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：高",
+  "value": 76.6723826227757,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業費用率（S&M＋R&D＋G&A）：FY2027：高",
+  "value": -0.0227857571422911,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：低",
+  "value": 77.3547601788361,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：低",
+  "value": -0.0140886351281048,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：高",
+  "value": 79.537303853114,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 固定成本（US$M；規模經濟：營運成本＝固定＋變動 × 營收）：高",
+  "value": 0.0137285878563,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：低",
+  "value": 79.000721914324,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：低",
+  "value": 0.0068896780023362,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：高",
+  "value": 77.4994301758294,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC（現金流量表口徑，不含雇主薪資稅）占營收：FY2027：高",
+  "value": -0.012244769361319,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：SBC（現金流量表口徑）固定部分（US$M）：低",
+  "value": 78.4601566986574,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC（現金流量表口徑）固定部分（US$M）：低",
+  "value": 0.0,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：SBC（現金流量表口徑）固定部分（US$M）：高",
+  "value": 79.2103684807699,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC（現金流量表口徑）固定部分（US$M）：高",
+  "value": 0.00956169110130412,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
+  "value": 78.7243913593828,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
+  "value": 0.0033677559648555,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
+  "value": 78.1222998297382,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 與 GAAP 營業利益的其他調整（攤銷、併購費用、7 月 19 日事件等）占營收：",
+  "value": -0.00430609475095534,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：低",
+  "value": 78.4601566986574,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：低",
+  "value": 0.0,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：高",
+  "value": 78.4601566986574,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：GAAP 與 non-GAAP 毛利率差（成本中的 SBC 與攤銷）：高",
+  "value": 0.0,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：低",
+  "value": 77.3610997793138,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：低",
+  "value": -0.0140078348755378,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：高",
+  "value": 81.3909751502405,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）GAAP 營業利益率相對 FY2032 的變動：高",
+  "value": 0.0373542263347688,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：低",
+  "value": 79.742389771225,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：低",
+  "value": 0.0163424740214613,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：高",
+  "value": 77.1779236260898,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收：高",
+  "value": -0.0163424740214617,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，",
+  "value": 74.1945035365692,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY2032 占比，",
+  "value": -0.0543671251954204,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，",
+  "value": 76.3594006163767,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全數改發現金，",
+  "value": -0.0267748137484495,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：低",
+  "value": 77.809982330866,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：低",
+  "value": -0.0082866819943852,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：高",
+  "value": 78.756052028878,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷 ÷ 前一年資本支出（資本支出以固定比例轉為折舊攤銷）：高",
+  "value": 0.00377128140792582,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（含資本化軟體）：FY2027：低",
+  "value": 78.6091362010177,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（含資本化軟體）：FY2027：低",
+  "value": 0.00189879180247465,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（含資本化軟體）：FY2027：高",
+  "value": 78.2898944102457,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（含資本化軟體）：FY2027：高",
+  "value": -0.00217004777425633,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：資本支出固定部分（US$M；含資本化軟體）：低",
+  "value": 78.3512158961321,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出固定部分（US$M；含資本化軟體）：低",
+  "value": -0.00138848566086502,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：資本支出固定部分（US$M；含資本化軟體）：高",
+  "value": 78.6122030431247,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出固定部分（US$M；含資本化軟體）：高",
+  "value": 0.00193787969416426,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：低",
+  "value": 77.6876770301831,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：低",
+  "value": -0.00984550249423011,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：高",
+  "value": 78.9751431443069,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量（遞延收入為主，含遞延取得成本攤銷加回）：高",
+  "value": 0.00656366832948607,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：現金利率（利息收入 ÷ 期初現金）：低",
+  "value": 78.4601566986574,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金利率（利息收入 ÷ 期初現金）：低",
+  "value": 0.0,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：現金利率（利息收入 ÷ 期初現金）：高",
+  "value": 78.4601566986574,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金利率（利息收入 ÷ 期初現金）：高",
+  "value": 0.0,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：稀釋股數年增（SBC 稀釋，不含回購）：低",
+  "value": 78.4601566986574,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稀釋股數年增（SBC 稀釋，不含回購）：低",
+  "value": 0.0,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：稀釋股數年增（SBC 稀釋，不含回購）：高",
+  "value": 78.4601566986574,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稀釋股數年增（SBC 稀釋，不含回購）：高",
+  "value": 0.0,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：聯動：token 價格取高案（Sol）且成本轉嫁客戶（情境 B 價格保留率取情境 A 值）：聯動",
+  "value": 78.3160537735418,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：聯動：token 價格取高案（Sol）且成本轉嫁客戶（情境 B 價格保留率取情境 A 值）：聯動",
+  "value": -0.00183663825282776,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：模型組合：任務路由到便宜模型（Luna 與 Terra 價各半，Analogy）：聯動",
+  "value": 78.9481345779516,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合：任務路由到便宜模型（Luna 與 Terra 價各半，Analogy）：聯動",
+  "value": 0.00621943544120573,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：聯動：token 價格取低案（Luna）且客戶端同步壓價（情境 B 價格保留率取情境 C 值）：聯動",
+  "value": 78.6087568985319,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：聯動：token 價格取低案（Luna）且客戶端同步壓價（情境 B 價格保留率取情境 C 值）：聯動",
+  "value": 0.00189395746997056,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數：只用 PS 讀數（共用庫 ps_only）：聯動",
+  "value": 89.0116979765209,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數：只用 PS 讀數（共用庫 ps_only）：聯動",
+  "value": 0.134482796387839,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數：只用 PSG 讀數（共用庫 psg_only）：聯動",
+  "value": 69.2735779189453,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數：只用 PSG 讀數（共用庫 psg_only）：聯動",
+  "value": -0.117085909157626,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S 中位數不含 Zscaler（Zscaler 為全股票收購對象，股價與本公司連動）：聯動",
+  "value": 74.1957816410777,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S 中位數不含 Zscaler（Zscaler 為全股票收購對象，股價與本公司連動）：聯動",
+  "value": -0.0543508353412795,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 3055.555,
+  "source": "PL!C42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 3953.624,
+  "source": "PL!D42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 4812.005,
+  "source": "PL!E42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 6031.98617780125,
+  "source": "PL!F42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 7541.43184052158,
+  "source": "PL!G42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 9139.98769306069,
+  "source": "PL!H42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 10746.520615064,
+  "source": "PL!I42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 12264.1815658238,
+  "source": "PL!J42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2032",
+  "value": 13589.4202732839,
+  "source": "PL!K42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2024",
+  "value": -0.000652909209619856,
+  "source": "PL!C54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2025",
+  "value": -0.0294413429299296,
+  "source": "PL!D54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2026",
+  "value": -0.0609500613569603,
+  "source": "PL!E54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2027",
+  "value": -0.00754537555038055,
+  "source": "PL!F54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2028",
+  "value": -0.0037526635174239,
+  "source": "PL!G54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2029",
+  "value": -0.00169050954418674,
+  "source": "PL!H54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2030",
+  "value": -0.000876374016139908,
+  "source": "PL!I54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2031",
+  "value": -0.00102442340118936,
+  "source": "PL!J54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2032",
+  "value": -0.00197354406538221,
+  "source": "PL!K54"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2024",
+  "value": 0.216096584744834,
+  "source": "PL!C66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2025",
+  "value": 0.222552271030326,
+  "source": "PL!D66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2026",
+  "value": 0.217470056660373,
+  "source": "PL!E66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2027",
+  "value": 0.241496320995678,
+  "source": "PL!F66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2028",
+  "value": 0.245289033028634,
+  "source": "PL!G66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2029",
+  "value": 0.247351187001872,
+  "source": "PL!H66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2030",
+  "value": 0.248165322529918,
+  "source": "PL!I66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2031",
+  "value": 0.248017273144869,
+  "source": "PL!J66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益率 FY2032",
+  "value": 0.247068152480676,
+  "source": "PL!K66"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2024",
+  "value": 648.665,
+  "source": "PL!C67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2025",
+  "value": 861.391,
+  "source": "PL!D67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2026",
+  "value": 1096.679,
+  "source": "PL!E67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2027",
+  "value": 1385.17870748642,
+  "source": "PL!F67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2028",
+  "value": 1731.80615829237,
+  "source": "PL!G67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2029",
+  "value": 2098.89677561075,
+  "source": "PL!H67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2030",
+  "value": 2467.81923843478,
+  "source": "PL!I67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2031",
+  "value": 2816.3332389994,
+  "source": "PL!J67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "股票薪酬 FY2032",
+  "value": 3120.6596061032,
+  "source": "PL!K67"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2024",
+  "value": 0.2122904022346186,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2025",
+  "value": 0.2178737785889604,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2026",
+  "value": 0.22790479228512855,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2027",
+  "value": 0.22963890610096502,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2028",
+  "value": 0.22963890610096596,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2029",
+  "value": 0.22963890610096616,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2030",
+  "value": 0.22963890610096624,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2031",
+  "value": 0.2296389061009652,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖8",
+  "label": "股票薪酬占營收 FY2032",
+  "value": 0.22963890610096563,
+  "source": "本頁計算：PL 股票薪酬 ÷ 營收"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "FY2026 公司口徑自由現金流",
+  "value": 1235.274,
+  "source": "Hist!F29"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "FY2026 股票薪酬",
+  "value": 1096.679,
+  "source": "Hist!F22"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 AI 代理防護增量營收（基準）",
+  "value": 1291.20016981266,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 定價侵蝕（基準）",
+  "value": -663.850943470163,
+  "source": "Recon!C22"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 增量推論成本（基準）",
+  "value": 216.896957323189,
+  "source": "Recon!C23"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 AI 淨效果（基準）",
+  "value": 410.452269019304,
+  "source": "Recon!C24"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 AI 淨效果（樂觀）",
+  "value": 3837.94452427838,
+  "source": "Recon!B24"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "FY2032 AI 淨效果（保守）",
+  "value": -1797.55070432419,
+  "source": "Recon!D24"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2026",
+  "value": 5252.751,
+  "source": "Thesis!E48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2027",
+  "value": 6684.59839509,
+  "source": "Thesis!F48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2028",
+  "value": 8239.95616554032,
+  "source": "Thesis!G48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2029",
+  "value": 9848.15334645119,
+  "source": "Thesis!H48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2030",
+  "value": 11419.2978018401,
+  "source": "Thesis!I48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2031",
+  "value": 12851.6166334158,
+  "source": "Thesis!J48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "期末 ARR FY2032",
+  "value": 14041.9559141993,
+  "source": "Thesis!K48"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2026",
+  "value": 0.0,
+  "source": "Thesis!E47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2027",
+  "value": 166.118250375,
+  "source": "Thesis!F47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2028",
+  "value": 372.33080166051,
+  "source": "Thesis!G47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2029",
+  "value": 615.943121878965,
+  "source": "Thesis!H47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2030",
+  "value": 891.097233284736,
+  "source": "Thesis!I47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2031",
+  "value": 1188.74598663267,
+  "source": "Thesis!J47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "AI 代理防護 ARR FY2032",
+  "value": 1496.96404604679,
+  "source": "Thesis!K47"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2026",
+  "value": 0.238319568074028,
+  "source": "Thesis!E50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2027",
+  "value": 0.27259,
+  "source": "Thesis!F50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2028",
+  "value": 0.232677818250497,
+  "source": "Thesis!G50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2029",
+  "value": 0.195170599042309,
+  "source": "Thesis!H50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2030",
+  "value": 0.159536960901926,
+  "source": "Thesis!I50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2031",
+  "value": 0.125429676713118,
+  "source": "Thesis!J50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "ARR 年增率 FY2032",
+  "value": 0.0926217545027392,
+  "source": "Thesis!K50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "對帳",
+  "label": "FY2027 期末 ARR 指引中點",
+  "value": 6714.2,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "評價用稀釋股數（拆股後）",
+  "value": 1052.189,
+  "source": "In!E10"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "市值（最新收盤 × FY2026 稀釋股數）",
+  "value": 247401.19957000003,
+  "source": "本頁計算：最新收盤 × In!E10"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "市值 ÷ FY2026 公司口徑自由現金流",
+  "value": 200.28042326641705,
+  "source": "本頁計算：市值 ÷ Hist!F29"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "命題",
+  "label": "FY2026 公司口徑自由現金流率",
+  "value": 0.25670671580765186,
+  "source": "本頁計算：Hist!F29 ÷ PL!E42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "為什麼",
+  "label": "Palantir FY2026 GAAP 營業利益率",
+  "value": 0.4681851184364184,
+  "source": "software_ai/palantir/dist Palantir 個股模型 v0.3 PL!F30 ÷ PL!F25"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 3055.555,
+  "source": "PL!C42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 3953.624,
+  "source": "PL!D42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 4812.005,
+  "source": "PL!E42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 6031.98617780125,
+  "source": "PL!F42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 7541.43184052158,
+  "source": "PL!G42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 9139.98769306069,
+  "source": "PL!H42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 10746.520615064,
+  "source": "PL!I42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 12264.1815658238,
+  "source": "PL!J42"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2024",
+  "value": 755.723,
+  "source": "PL!C49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2025",
+  "value": 990.172,
+  "source": "PL!D49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2026",
+  "value": 1218.929,
+  "source": "PL!E49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2027",
+  "value": 1505.94342852264,
+  "source": "PL!F49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2028",
+  "value": 1903.82630027106,
+  "source": "PL!G49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2029",
+  "value": 2330.57830845059,
+  "source": "PL!H49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2030",
+  "value": 2766.3399573013,
+  "source": "PL!I49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業成本（GAAP） FY2031",
+  "value": 3186.84091292632,
+  "source": "PL!J49"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2024",
+  "value": 2299.832,
+  "source": "PL!C50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2025",
+  "value": 2963.452,
+  "source": "PL!D50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2026",
+  "value": 3593.076,
+  "source": "PL!E50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2027",
+  "value": 4526.04274927862,
+  "source": "PL!F50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2028",
+  "value": 5637.60554025052,
+  "source": "PL!G50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2029",
+  "value": 6809.4093846101,
+  "source": "PL!H50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2030",
+  "value": 7980.18065776272,
+  "source": "PL!I50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "毛利（GAAP） FY2031",
+  "value": 9077.34065289747,
+  "source": "PL!J50"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2024",
+  "value": 2301.827,
+  "source": "PL!C52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2025",
+  "value": 3079.852,
+  "source": "PL!D52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2026",
+  "value": 3886.368,
+  "source": "PL!E52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2027",
+  "value": 4571.55635030483,
+  "source": "PL!F52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2028",
+  "value": 5665.90599638758,
+  "source": "PL!G52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2029",
+  "value": 6824.86062103897,
+  "source": "PL!H52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2030",
+  "value": 7989.59862919368,
+  "source": "PL!I52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業費用（GAAP） FY2031",
+  "value": 9089.90436748994,
+  "source": "PL!J52"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2024",
+  "value": -1.995,
+  "source": "PL!C53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2025",
+  "value": -116.4,
+  "source": "PL!D53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2026",
+  "value": -293.292,
+  "source": "PL!E53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2027",
+  "value": -45.513601026215,
+  "source": "PL!F53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2028",
+  "value": -28.3004561370643,
+  "source": "PL!G53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2029",
+  "value": -15.4512364288685,
+  "source": "PL!H53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2030",
+  "value": -9.41797143095397,
+  "source": "PL!I53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2031",
+  "value": -12.563714592465,
+  "source": "PL!J53"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2024",
+  "value": 124.812,
+  "source": "PL!C55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2025",
+  "value": 174.964,
+  "source": "PL!D55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2026",
+  "value": 166.303,
+  "source": "PL!E55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2027",
+  "value": 181.205,
+  "source": "PL!F55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2028",
+  "value": 248.61876991502,
+  "source": "PL!G55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2029",
+  "value": 341.778602330999,
+  "source": "PL!H55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2030",
+  "value": 453.81596802055,
+  "source": "PL!I55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "其他收入（淨利息與其他） FY2031",
+  "value": 584.076843591835,
+  "source": "PL!J55"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 122.817,
+  "source": "PL!C56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 58.564,
+  "source": "PL!D56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": -126.989,
+  "source": "PL!E56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 135.691398973785,
+  "source": "PL!F56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 220.318313777956,
+  "source": "PL!G56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 326.327365902131,
+  "source": "PL!H56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 444.397996589596,
+  "source": "PL!I56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 571.51312899937,
+  "source": "PL!J56"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 32.232,
+  "source": "PL!C57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 71.13,
+  "source": "PL!D57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 34.176,
+  "source": "PL!E57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 28.4951937844948,
+  "source": "PL!F57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 46.2668458933707,
+  "source": "PL!G57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 68.5287468394475,
+  "source": "PL!H57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 93.3235792838152,
+  "source": "PL!I57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 120.017757089868,
+  "source": "PL!J57"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2024",
+  "value": 89.327,
+  "source": "PL!C58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2025",
+  "value": -15.241,
+  "source": "PL!D58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2026",
+  "value": -162.502,
+  "source": "PL!E58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2027",
+  "value": 107.19620518929,
+  "source": "PL!F58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2028",
+  "value": 174.051467884585,
+  "source": "PL!G58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2029",
+  "value": 257.798619062683,
+  "source": "PL!H58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2030",
+  "value": 351.074417305781,
+  "source": "PL!I58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "稅後淨利（GAAP，歸屬 CrowdStrike） FY2031",
+  "value": 451.495371909502,
+  "source": "PL!J58"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2024",
+  "value": 0.091660680936647,
+  "source": "PL!C60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2025",
+  "value": -0.0155679264555669,
+  "source": "PL!D60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2026",
+  "value": -0.16212845603729,
+  "source": "PL!E60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2027",
+  "value": 0.101879230052101,
+  "source": "PL!F60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2028",
+  "value": 0.16297383711864,
+  "source": "PL!G60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2029",
+  "value": 0.237823488344967,
+  "source": "PL!H60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2030",
+  "value": 0.319085669340058,
+  "source": "PL!I60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "EPS GAAP FY2031",
+  "value": 0.404292213148562,
+  "source": "PL!J60"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2024",
+  "value": 660.295,
+  "source": "PL!C65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2025",
+  "value": 879.888,
+  "source": "PL!D65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2026",
+  "value": 1046.467,
+  "source": "PL!E65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2027",
+  "value": 1456.70247023578,
+  "source": "PL!F65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2028",
+  "value": 1849.83052381289,
+  "source": "PL!G65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2029",
+  "value": 2260.78680506106,
+  "source": "PL!H65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2030",
+  "value": 2666.91375451178,
+  "source": "PL!I65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表5",
+  "label": "Non-GAAP 營業利益 FY2031",
+  "value": 3041.72886930919,
+  "source": "PL!J65"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2026",
+  "value": 5252.751,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2027",
+  "value": 6518.480144715,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2028",
+  "value": 7867.62536387981,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2029",
+  "value": 9232.210224572225,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2030",
+  "value": 10528.200568555365,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2031",
+  "value": 11662.87064678313,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖6",
+  "label": "核心 ARR FY2032",
+  "value": 12544.991868152509,
+  "source": "本頁計算：合計 ARR − AI 代理防護 ARR"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2027",
+  "value": 221.986533705902,
+  "source": "Thesis!F30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2028",
+  "value": 752.017309205397,
+  "source": "Thesis!G30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2029",
+  "value": 1394.8389651884,
+  "source": "Thesis!H30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2030",
+  "value": 2138.77686246907,
+  "source": "Thesis!I30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2031",
+  "value": 2963.01553517523,
+  "source": "Thesis!J30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2032",
+  "value": 3837.94452427838,
+  "source": "Thesis!K30"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2027",
+  "value": 28.6381663749102,
+  "source": "Thesis!F62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2028",
+  "value": 104.909907287427,
+  "source": "Thesis!G62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2029",
+  "value": 184.11796876393,
+  "source": "Thesis!H62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2030",
+  "value": 262.806939154702,
+  "source": "Thesis!I62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2031",
+  "value": 338.562621914872,
+  "source": "Thesis!J62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2032",
+  "value": 410.452269019304,
+  "source": "Thesis!K62"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2027",
+  "value": -92.1539509066187,
+  "source": "Thesis!F94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2028",
+  "value": -304.622796389851,
+  "source": "Thesis!G94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2029",
+  "value": -590.331180215193,
+  "source": "Thesis!H94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2030",
+  "value": -945.301902512452,
+  "source": "Thesis!I94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2031",
+  "value": -1355.67915719718,
+  "source": "Thesis!J94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2032",
+  "value": -1797.55070432419,
+  "source": "Thesis!K94"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 模型",
+  "value": 6031.98617780125,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 對照",
+  "value": 6081.1,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 差距",
+  "value": -0.00807647007922052,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 期末 ARR 模型",
+  "value": 6684.59839509,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 期末 ARR 對照",
+  "value": 6714.2,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 期末 ARR 差距",
+  "value": -0.00440880595007598,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑營業利益 模型",
+  "value": 1456.70247023578,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑營業利益 對照",
+  "value": 1542.6,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑營業利益 差距",
+  "value": -0.0556836054480856,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑每股盈餘 模型",
+  "value": 1.22976661178388,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑每股盈餘 對照",
+  "value": 1.28,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 公司口徑每股盈餘 差距",
+  "value": -0.039244834543844,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 賣方 模型",
+  "value": 6031.98617780125,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 賣方 對照",
+  "value": 6000.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 賣方 差距",
+  "value": 0.00533102963354204,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2028 營收 vs 賣方 模型",
+  "value": 7541.43184052158,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2028 營收 vs 賣方 對照",
+  "value": 7380.0,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表8",
+  "label": "FY2028 營收 vs 賣方 差距",
+  "value": 0.0218742331330051,
+  "source": "Recon!D11"
+ },
+ {
+  "page": "CrowdStrike",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 78.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

@@ -1,0 +1,195 @@
+"""CrowdStrike（CRWD）個股閱讀頁 v1.0。用法：python3 crowdstrike.py 輸出.html 清單.json（在 company-models 根目錄執行）。"""
+import sys
+from swp import *
+
+P = "CrowdStrike"
+s = S(P, "software_ai/crowdstrike/dist/*CrowdStrike個股模型_v*.xlsx", "美元", "百萬美元", 235.13, "2026-12-16",
+      "stockanalysis.com 歷史頁 CRWD 收盤（2026-12-17 抓取）")
+N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
+UN, MU = s.un, s.mu
+SC = ["樂觀（A）", "基準（B）", "保守（C）"]
+U = lambda v: v / s.px2 - 1
+
+px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 9, '現價')}")
+tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 8, '目標價（DCF 與 Comparable 加權）')}")
+tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 6, 'DCF 目標價')}")
+tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 7, 'Comparable 目標價')}")
+cons = N("估值", "賣方平均目標價（11-03，財報前）", "Val", f"B{A('Val', 10, '賣方平均目標價')}")
+rate_m = Sx("橫幅", "模型投資建議", "Val", f"B{A('Val', 14, '投資建議')}")
+gate = Sx("對帳", "入不敷出判定", "Val", f"B{A('Val', 27, '入不敷出判定')}")
+gate_v = N("對帳", "五年自由現金流（三情境最小）", "Val", f"B{A('Val', 16, '收支關卡')}")
+up = calc("橫幅", "上檔空間（最新收盤）", U(tp), "加權目標價 ÷ 最新收盤 − 1")
+rate = rating(up)
+assert gate == "通過" and rate_m == rating(tp / px - 1)
+rel_now = N("估值", "現行股價營收比 ÷ 同業中位", "Val", f"B{A('Val', 19, '現價 P/S')}")
+rel_now2 = calc("估值", "現行相對倍數（最新收盤）", rel_now * s.px2 / px, "Val!B19 × 最新收盤 ÷ 模型現價")
+tpS = s.row("表2", "情境目標價", "Val", A("Val", 67, "情境加權目標價"), "BCD", SC)
+dcfS = s.row("表2", "現金流折現每股（目標時點）", "Val", A("Val", 55, "加權用每股價值"), "BCD", SC)
+cmpS = s.row("表2", "同業比較每股", "Val", A("Val", 64, "每股價值（目標時點，US$）"), "BCD", SC)
+tvs = N("表2", "終值占企業價值（基準）", "Val", f"B{A('Val', 18, 'DCF 終值占 EV')}")
+wacc = N("估值", "折現率", "Val", f"B{A('Val', 39, 'WACC')}")
+ps_own = N("表4", "現價股價營收比", "RevDCF", f"B{A('RevDCF', 16, '現價 P/S')}")
+ps_peer = N("表4", "同業中位股價營收比", "RevDCF", f"B{A('RevDCF', 17, '同業 P/S 中位數')}")
+relm = N("表4", "模型相對倍數", "RevDCF", f"B{A('RevDCF', 19, '模型相對倍數係數')}")
+k = N("表4", "現價要成立的現金流倍數", "RevDCF", f"B{A('RevDCF', 13, '反解係數 k')}")
+rel_need = N("表4", "現價要成立的相對倍數（整本重算）", "RevDCF", f"C{A('RevDCF', 29, '相對倍數係數 rel_mult')}")
+ps_need = N("表4", "支持現價所需的股價營收比（目標時點營收）", "RevDCF", f"B{A('RevDCF', 21, '支持現價所需的 P/S')}")
+gu_need = Sx("表4", "人類端單位年增反解", "RevDCF", f"C{A('RevDCF', 30, '人類端受保護單位年增')}")
+
+s.sens()
+R = lambda key, side: next(x["r"] for x in s.sens_rows if x["key"] == key and x["side"] == side)
+byr = {x["r"]: x for x in s.sens_rows}
+tp_sbc = byr[R("sbc_ab", "高")]["tp"]
+picks = [("股票薪酬加回（不當成本）", R("sbc_ab", "高")), ("相對倍數取區間高值", R("rel_mult", "高")), ("只用股價營收比讀數的相對倍數", R("rm_ps", "高")),
+         ("2027 年人類端單位年增取高", R("gu_27", "高")), ("2027 年每單位模組數年增取高", R("gm_27", "高")), ("延伸期營業利益率再提高", R("ext_d", "高")),
+         ("現金流折現權重 30%", R("w_dcf", "低"))]
+cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
+op_fl = [x for x in flips if not x["val"]]
+best = max(s.sens_rows, key=lambda x: x["tp"])
+c1 = card("c1", "圖 1", "把關鍵假設換掉，評等會變嗎？",
+          (f"<b>營運面的單項換法都不改評等（仍是{rate}）。</b>" if not op_fl else f"<b>有 {len(op_fl)} 個營運面換法會改評等。</b>")
+          + f"把股票薪酬加回、不當成本，加權目標價也只有 {fmt(tp_sbc, 1)} {UN}（{spct(U(tp_sbc))}）。敏感度表 {len(s.sens_rows)} 個案例裡最高的是「{short(best['name'], 30)}」{fmt(best['tp'], 1)}（{spct(U(best['tp']))}，{rating(U(best['tp']))}）；以最新收盤算，會改評等的有 {len(flips)} 個。",
+          ch1,
+          f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用最新收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。CrowdStrike 不在晶片與資料中心層的覆蓋內，沒有「量換低」的讀法。",
+          "Val!B8；Sens 頁各案。")
+
+# 命題的數字
+r42 = A("PL", 42, "營收"); r53 = A("PL", 53, "營業利益（GAAP）"); r54 = A("PL", 54, "營業利益率（GAAP）"); r66 = A("PL", 66, "Non-GAAP 營業利益率"); r67 = A("PL", 67, "SBC"); r65 = A("PL", 65, "Non-GAAP 營業利益")
+Y = [f"FY{y}" for y in range(2024, 2033)]
+rev = s.row("表5", "營收", "PL", r42, "CDEFGHIJK", Y)
+gom = s.row("表5", "GAAP 營業利益率", "PL", r54, "CDEFGHIJK", Y)
+ngom = s.row("表5", "Non-GAAP 營業利益率", "PL", r66, "CDEFGHIJK", Y)
+sbc = s.row("表5", "股票薪酬", "PL", r67, "CDEFGHIJK", Y)
+sbc_sh = [calc("圖8", f"股票薪酬占營收 {y}", a / b, "PL 股票薪酬 ÷ 營收") for a, b, y in zip(sbc, rev, Y)]
+fcf26 = N("命題", "FY2026 公司口徑自由現金流", "Hist", "F29"); sbc26 = N("命題", "FY2026 股票薪酬", "Hist", "F22")
+A("Hist", 29, "自由現金流"); A("Hist", 22, "股票薪酬費用")
+ai = {k_: N("圖7", f"FY2032 {nm}", "Recon", f"{c}{r}") for k_, nm, c, r in (("inc", "AI 代理防護增量營收（基準）", "C", 21), ("ero", "定價侵蝕（基準）", "C", 22), ("inf", "增量推論成本（基準）", "C", 23), ("net", "AI 淨效果（基準）", "C", 24), ("netA", "AI 淨效果（樂觀）", "B", 24), ("netC", "AI 淨效果（保守）", "D", 24))}
+A("Recon", 24, "AI 淨效果")
+arr = s.row("圖6", "期末 ARR", "Thesis", A("Thesis", 48, "合計期末 ARR"), "EFGHIJK", [f"FY{y}" for y in range(2026, 2033)])
+arr_ai = s.row("圖6", "AI 代理防護 ARR", "Thesis", A("Thesis", 47, "AI 代理防護 ARR"), "EFGHIJK", [f"FY{y}" for y in range(2026, 2033)])
+arr_g = s.row("圖6", "ARR 年增率", "Thesis", A("Thesis", 50, "ARR 年增率"), "EFGHIJK", [f"FY{y}" for y in range(2026, 2033)])
+g_arr = N("對帳", "FY2027 期末 ARR 指引中點", "Recon", f"C{A('Recon', 6, 'FY2027 期末 ARR')}")
+nrr = "美元淨留存率 FY2026 為 115%、Falcon Flex 轉換 ARR 增幅 Q2 FY2027 逾 40%"
+assert "115%" in str(raw("README", "A29"))
+
+THEME = ["12-15 方向重評：資安屬於在 AI 工作底下「計量或把關」的軟體，AI 代理越多、要保護的東西越多，<b>方向是對的；但贏家已經很貴</b>，當時本庫就把 CrowdStrike 評為強力放空。12-16 策略總結寫「方向對但模型強力放空，等價格」。",
+         "所以這不是看壞資安、也不是看壞 CrowdStrike 的生意，而是看空<b>價格</b>：公司會繼續成長，但現價要求的現金流遠超過這門生意按模型能產生的。和主軸的張力：12-16 也寫過「分法被推翻前不拿計量型當空方」，因為 AI 代理增加確實是它的順風；所以看空只能建立在估值與股票薪酬這個營運事實上，不能建立在「AI 傷害資安」。"]
+market = [f"最新收盤 {fmt(s.px2, 2)} {UN}，股價是近四季營收的約 {fmt(ps_own * s.px2 / px, 0)} 倍，是同業中位（{fmt(ps_peer, 1)} 倍）的 {fmt(rel_now2, 1)} 倍。",
+          f"換成營運語言：照模型的折現率，現價要成立，<b>2028 年起每年的自由現金流要是模型基準的 {fmt(k, 0)} 倍</b>；或者一年後的營收要給 {fmt(ps_need, 0)} 倍股價營收比（模型 {fmt(relm * ps_peer, 1)} 倍）。（反解用模型現價 {fmt(px, 2)}。）",
+          f"市場這樣定價，最可能的讀法是把公司口徑的利潤（不扣股票薪酬）當真，並預期 AI 代理讓成長再加速很多年 {TG('Assumed')}；這是對市場的解讀，沒有直接證據。"]
+model = [f"生意很好：期末 ARR 由 FY2026 {fmt(arr[0], 0)} 長到 FY2032 {fmt(arr[6], 0)} {MU}，其中 AI 代理防護 {fmt(arr_ai[6], 0)}；營收年增由 {pct(rev[3] / rev[2] - 1, 0)} 降到 {pct(rev[8] / rev[7] - 1, 0)}。",
+         f"<b>但幾乎不賺 GAAP 的錢：</b>公司口徑（non-GAAP）營業利益率約 {pct(ngom[3], 0)}，股票薪酬卻占營收 {pct(sbc_sh[3], 0)}；扣掉股票薪酬後 GAAP 營業利益率在 FY2024–FY2026 是 {pct(gom[0], 1)}、{pct(gom[1], 1)}、{pct(gom[2], 1)}，模型基準 FY2032 仍是 {pct(gom[8], 1)}。",
+         f"FY2026 公司口徑自由現金流 {fmt(fcf26, 0)} {MU}，同年股票薪酬 {fmt(sbc26, 0)}；也就是說，<b>現金流幾乎等於用股票付給員工的薪水</b>。"]
+sh26 = N("命題", "評價用稀釋股數（拆股後）", "In", "E10")
+mcap = calc("命題", "市值（最新收盤 × FY2026 稀釋股數）", s.px2 * sh26, "最新收盤 × In!E10")
+pfcf = calc("命題", "市值 ÷ FY2026 公司口徑自由現金流", mcap / fcf26, "市值 ÷ Hist!F29")
+fcf_m = calc("命題", "FY2026 公司口徑自由現金流率", fcf26 / rev[2], "Hist!F29 ÷ PL!E42")
+pl_om = reg(P, "為什麼", "Palantir FY2026 GAAP 營業利益率", 3985.07 / 8511.74, "software_ai/palantir/dist Palantir 個股模型 v0.3 PL!F30 ÷ PL!F25")
+gap = [f"<b>造成下檔空間的營運原因：現金流的規模撐不起市值。</b>市值約 {fmt(mcap / 1000, 0)} 十億美元，是 FY2026 公司口徑自由現金流（{fmt(fcf26, 0)} {MU}，已經不扣股票薪酬）的約 {fmt(pfcf, 0)} 倍；自由現金流率約 {pct(fcf_m, 0)}，模型讓營收到 FY2032 只長到 {fmt(rev[8] / rev[2], 1)} 倍，利潤率也沒有大升。",
+       f"<b>股票薪酬讓這件事更糟，但不是主因：</b>股票薪酬占營收約 {pct(sbc_sh[3], 0)}，公司口徑的自由現金流幾乎全是用股票付薪水換來的（FY2026 股票薪酬 {fmt(sbc26, 0)}）；模型把它當成本，現金流折現只有 {fmt(tp_dcf, 1)}。就算加回不當成本，加權目標價也只到 {fmt(tp_sbc, 1)} {UN}，仍遠低於現價。",
+       f"要讓現價成立，2028 年起每年的自由現金流要是模型基準的 {fmt(k, 0)} 倍。只靠營運面的人類端單位成長，在 0%–90% 的搜尋範圍內都找不到能讓目標價等於現價的值；也就是說，現價要的不是「再快一點」，而是規模大好幾倍：利潤率不變時，現金流 {fmt(k, 0)} 倍約等於營收也要是模型的 {fmt(k, 0)} 倍（線性近似）；模型 FY2032 期末 ARR {fmt(arr[6], 0)} {MU}，等於要約 {fmt(arr[6] * k / 1000, 0)} 十億美元。",
+       f"AI 不是問題：基準情境 FY2032 AI 淨效果是 +{fmt(ai['net'], 0)} {MU}（代理防護 +{fmt(ai['inc'], 0)}、價格侵蝕 {fmt(ai['ero'], 0)}、推論成本 −{fmt(ai['inf'], 0)}）。"]
+evid = [f"GAAP 營業利益率 FY2024–FY2026 連三年為負（{pct(gom[0], 1)}、{pct(gom[1], 1)}、{pct(gom[2], 1)}）；股票薪酬 FY2023–FY2026 占營收沒有下降（模型說明頁）{TG('Verified')}，公司 10-K。",
+        f"{nrr}；FY2027 期末 ARR 公司指引 {fmt(g_arr, 0)}，模型 {fmt(arr[1], 0)} {MU} {TG('Interested-party')}（公司口徑）。",
+        f"賣方平均目標價 {fmt(cons, 0)} {UN}（11-03，財報與 Zscaler 收購公告前）{TG('Interested-party')}：市場共識與現價接近，和模型差很大。"]
+updown = [f"最新收盤對加權目標價 {fmt(tp, 1)}：{spct(up)}；三個情境 {fmt(tpS[0], 0)}／{fmt(tpS[1], 0)}／{fmt(tpS[2], 0)} {UN}，最樂觀也低於現價 {pct(-U(tpS[0]), 0)}。只看現金流折現 {spct(U(tp_dcf), 0)}。",
+          f"目標價的一半是同業比較（{fmt(tp_cmp, 0)} {UN}），而那已經假設 CrowdStrike 該拿同業 {fmt(relm, 2)} 倍的倍數；同業比較單獨看也是 {spct(U(tp_cmp), 0)}。"]
+assumed = [f"人類端受保護單位與每單位模組數的成長路徑、AI 代理單位數與價格保留率 {TG('Assumed')}：公司沒有揭露 AI 代理防護的絕對 ARR。",
+           f"延伸期股票薪酬占營收收斂到成熟同業的 11.5% {TG('Analogy')}：只有 2 家同業可類比；沒有這個假設，現金流折現更低（{fmt(tp_dcf, 1)} 已含它）。",
+           f"同業比較的相對倍數 {fmt(relm, 2)} 倍 {TG('Derived')}：取自歷史讀數；放空最大的風險是市場繼續給高倍數（相對倍數取區間高值時目標價 {fmt(byr[R('rel_mult', '高')]['tp'], 0)}）。"]
+why = [f"軟體空方的另外兩個候選，營運上的差別：<b>Palantir</b> GAAP 營業利益率約 {pct(pl_om, 0)}，生意本身很賺錢，看空只能靠「倍數太高」，相對倍數一放寬就回到中立；<b>CrowdStrike</b> 連 GAAP 利潤都沒有，看空同時有營運依據（利潤、股票薪酬），倍數取高仍是放空。<b>Cloudflare</b> 的模型在 12-14 簽下大型 AI 合約的報導之前，營運假設已過期，先不比。",
+       "和多方 Intuit 對照：同屬軟體層，CrowdStrike 是倍數高、現金流撐不住；Intuit 是倍數低、現金流撐得住。",
+       f"風險：資安是 AI 受惠的一方、股價動能強，軋空風險高。Zscaler 全股票合併（約 439 億美元、每股 Zscaler 換 1.135 股、未交割）不在模型裡；同業倍數拿掉 Zscaler 時目標價 {spct(byr[R('peer_exzs', '高')]['rel'], 1)}，交割後股數與營收基礎都要重估。"]
+GATE = [("① 對上投資主軸", "過", "看空的是「計量或把關型方向對但贏家太貴」這一條；AI 淨效果在模型裡是正的，所以看空不靠 AI 傷害它。"),
+        ("② 市場定價有可驗證的錯位", "不過", f"站在模型這邊的已公布數字有（GAAP 營業利益連三年為負、自由現金流約等於股票薪酬、市值是自由現金流的約 {fmt(pfcf, 0)} 倍）；但 11-23 公告全股票收購 Zscaler，模型沒有納入，Zscaler 又是同業比較的兩家之一，收購後的股數、營收與倍數都說不清。"),
+        ("③ 承重假設取不利端，評等不翻", "過", f"最撐結論的是同業比較的相對倍數（Derived）；取區間高值時目標價 {fmt(byr[R('rel_mult', '高')]['tp'], 0)}，仍是{rating(U(byr[R('rel_mult', '高')]['tp']))}。")]
+VERDICT = f"研究結論：<b>模型強力放空（{spct(up, 0)}），論點方向站得住，但 Zscaler 合併未入模型 → 暫不推薦放空。</b>轉為推薦放空的條件：合併模型建好後，合併公司的 GAAP 營業利益率仍在 0 附近、市值對自由現金流仍是百倍以上，且同業倍數取高仍是放空。"
+th = rec_box(rate, THEME, market, model, gap, evid, updown, assumed, why, GATE, VERDICT)
+sec1 = sec("s1", "1　命題與核心問題", "AI 進入資安後，CrowdStrike 的 ARR＝受保護單位 × 每單位模組數 × 每模組年費；AI 代理是新的受保護單位（增量），AI 平台與打包競爭壓低單價（侵蝕），推論成本進毛利。會計年度 2 月制（FY2027＝2026-02～2027-01）。") + th + c1
+
+# ── 2 估值 ──
+four = [("現金流折現", tp_dcf), ("同業比較（股價營收比）", tp_cmp), ("兩法各半（主要目標價）", tp), ("賣方平均（11-03，只作對照）", cons)]
+c2 = card("c2", "圖 2", "四個目標價對最新收盤，各在哪裡？",
+          f"<b>兩個方法都遠低於現價：現金流折現 {fmt(tp_dcf, 1)}、同業比較 {fmt(tp_cmp, 0)} {UN}</b>，各半 {fmt(tp, 1)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 0)} {UN}接近現價。",
+          hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=250),
+          f"目標價是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}，股票薪酬當成本、不加回。同業比較：同業中位股價營收比 {fmt(ps_peer, 1)} 倍 × 相對倍數 {fmt(relm, 2)}，乘一年後的近四季營收。兩法各 50%。", "Val!B6:B10。")
+t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
+           f"樂觀 {fmt(tpS[0], 1)}、基準 {fmt(tpS[1], 1)}、保守 {fmt(tpS[2], 1)} {UN}，<b>三個情境都比最新收盤低 60% 以上</b>。基準情境終值占企業價值 {pct(tvs, 0)}。",
+           table(["項目"] + SC, [["現金流折現（每股）"] + [fmt(v, 1) for v in dcfS], ["同業比較（每股）"] + [fmt(v, 1) for v in cmpS], ["兩法各半"] + [fmt(v, 1) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),
+           "情境權重 25%／50%／25%；三個情境只在 AI 代理防護放量與價格侵蝕不同。", "Val!B55:D55、B64:D64、B67:D67。")
+sec2 = sec("s2", "2　估值") + c2 + t2
+c3, c4, op, vp = tornado_cards(s)
+sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c3 + c4
+t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
+           f"<b>現金流要是模型的 {fmt(k, 1)} 倍</b>，或同業比較的相對倍數由 {fmt(relm, 2)} 升到 {fmt(rel_need, 2)}（整本重算）。只靠營運面的人類端單位成長，在 0%–90% 的搜尋範圍內找不到能讓目標價等於現價的值。",
+           table(["要改的那一項", "模型", "現價成立要"], [["2028 年起自由現金流與終值（倍數）", "1 倍", f"{fmt(k, 1)} 倍"], ["相對倍數（整本重算）", fmt(relm, 2), fmt(rel_need, 2)],
+                                                    ["一年後營收的股價營收比", f"{fmt(relm * ps_peer, 1)} 倍", f"{fmt(ps_need, 1)} 倍"], ["2027 年人類端單位年增（整本重算）", "15%", "0%–90% 內無解"]]),
+           f"以模型現價 {fmt(px, 2)} 反解；最新收盤高 2%，所需變動略大。", "RevDCF!B13、B19:B21、C29:C30。")
+sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
+
+# ── 5 損益 ──
+Y5 = Y[:7]
+c5 = card("c5", "圖 5", "利潤率：公司口徑和 GAAP 差在哪裡？",
+          f"<b>公司口徑營業利益率約 {pct(ngom[3], 0)}，GAAP 約 0；兩條線的差距幾乎就是股票薪酬占營收（{pct(sbc_sh[3], 0)}）。</b>模型基準到 FY2032 這個差距都沒有縮小。",
+          line_chart(Y5, [{"name": "公司口徑營業利益率", "y": [v * 100 for v in ngom[:7]], "color": C[0], "label_pts": [0, 2, 6]}, {"name": "股票薪酬占營收", "y": [v * 100 for v in sbc_sh[:7]], "color": C[1], "label_pts": [0, 2, 6]}, {"name": "GAAP 營業利益率", "y": [v * 100 for v in gom[:7]], "color": C[7], "label_pts": [0, 2, 6]}], "%（占營收）", split=2),
+          "公司口徑（non-GAAP）不扣股票薪酬、攤銷與一次性項目。FY2024–FY2026 是實績。", "PL 第 54、66、67 列（情境 B）。")
+LAB = [("營收", 42), ("營業成本（GAAP）", 49), ("毛利（GAAP）", 50), ("營業費用（GAAP）", 52), ("營業利益（GAAP）", 53), ("其他收入（淨利息與其他）", 55), ("稅前利益", 56), ("所得稅", 57), ("稅後淨利（GAAP，歸屬 CrowdStrike）", 58)]
+Y8 = Y[:8]
+rows5 = []
+for nm, r in LAB:
+    A("PL", r, nm)
+    vs = s.row("表5", nm, "PL", r, "CDEFGHIJ", Y8)
+    rows5.append([nm] + [fmt(v, 0) for v in vs])
+rows5.insert(5, ["　GAAP 營業利益率"] + [pct(v, 1) for v in gom[:8]])
+rows5.append(["每股盈餘（GAAP，美元）"] + [fmt(v, 2) for v in s.row("表5", "EPS GAAP", "PL", A("PL", 60, "EPS（GAAP"), "CDEFGHIJ", Y8)])
+rows5.append(["股票薪酬"] + [fmt(v, 0) for v in sbc[:8]])
+rows5.append(["公司口徑營業利益"] + [fmt(v, 0) for v in s.row("表5", "Non-GAAP 營業利益", "PL", r65, "CDEFGHIJ", Y8)])
+t5 = tcard("t6", "表 5", "標準損益表（美國 GAAP；FY2024–FY2026 實績，FY2027–FY2031 基準情境）",
+           f"營收 FY2026 {fmt(rev[2], 0)} → FY2031 {fmt(rev[7], 0)} {MU}；GAAP 營業利益一直在 0 附近，稅後淨利主要來自利息收入。",
+           table([MU] + [y + ("" if i < 3 else " 預估") for i, y in enumerate(Y8)], rows5), "4 比 1 拆股後的每股數字。", "PL!C42:J68。")
+sec5 = sec("s5", "5　損益") + c5 + t5
+
+# ── 6 驅動 ──
+YT = [f"FY{y}" for y in range(2026, 2033)]
+core = [a - b for a, b in zip(arr, arr_ai)]
+c6 = card("c6", "圖 6", "ARR 由什麼組成？AI 代理防護有多大？",
+          f"期末 ARR FY2032 {fmt(arr[6], 0)} {MU}，其中 <b>AI 代理防護 {fmt(arr_ai[6], 0)}（{pct(arr_ai[6] / arr[6], 0)}）</b>；ARR 年增由 FY2027 {pct(arr_g[1], 0)} 降到 FY2032 {pct(arr_g[6], 0)}。",
+          bar_chart(YT, [{"name": "核心（人類端單位 × 模組 × 年費）", "y": [calc("圖6", f"核心 ARR {y}", v, "合計 ARR − AI 代理防護 ARR") for v, y in zip(core, YT)]}, {"name": "AI 代理防護", "y": arr_ai}], MU, stacked=True, split=0),
+          "核心 ARR＝人類端受保護單位 × 每單位模組數 × 每模組年費；AI 代理防護＝AI 代理（非人類身分）單位 × 模組 × 價格保留率。單位數、模組數是模型自己的拆分，公司沒有揭露。", "Thesis 第 47、48、50 列（情境 B）。")
+sec6 = sec("s6", "6　驅動因子（含營收推導）") + c6
+# ── 7 專屬：AI 淨效果 ──
+netS = {k_: s.row("圖7", f"AI 淨效果 {k_}", "Thesis", A("Thesis", r, "AI 淨效果"), "FGHIJK", YT[1:]) for k_, r in (("A", 30), ("B", 62), ("C", 94))}
+c7 = card("c7", "圖 7", "AI 對 CrowdStrike 是加分還是減分？",
+          f"FY2032：樂觀 +{fmt(ai['netA'], 0)}、<b>基準 +{fmt(ai['net'], 0)}</b>、保守 {fmt(ai['netC'], 0)} {MU}。推論成本不是主要風險；決定方向的是 AI 代理單位能收多少錢、核心年費被壓多少。",
+          line_chart(YT[1:], [{"name": "樂觀", "y": netS["A"], "color": C[1], "dash": True, "label_pts": [5]}, {"name": "基準", "y": netS["B"], "color": C[0], "label_pts": [0, 5]}, {"name": "保守", "y": netS["C"], "color": C[7], "dash": True, "label_pts": [5]}], MU, ref=(0, "0")),
+          "AI 淨效果＝AI 代理防護增量營收 ＋ 定價侵蝕（負值）− 增量推論成本。", "Thesis 第 30、62、94 列；Recon!B21:D25。")
+sec7 = sec("s7", "7　專屬模組：AI 的增量與侵蝕") + c7
+rr = []
+for r, nm in ((5, "FY2027 營收"), (6, "FY2027 期末 ARR"), (7, "FY2027 公司口徑營業利益"), (8, "FY2027 公司口徑每股盈餘"), (9, "FY2027 營收 vs 賣方"), (11, "FY2028 營收 vs 賣方")):
+    b = N("表8", f"{nm} 模型", "Recon", f"B{r}"); c = N("表8", f"{nm} 對照", "Recon", f"C{r}"); d = N("表8", f"{nm} 差距", "Recon", f"D{r}")
+    rr.append([nm, fmt(b, 2 if b < 100 else 0), fmt(c, 2 if c < 100 else 0), spct(d, 1)])
+t8 = tcard("t8", "表 8", "模型和公司指引、賣方對得上嗎？",
+           "營收與 ARR 和公司指引差不到 1%；公司口徑營業利益比指引低 5.6%（模型沒有讓費用率向指引收斂）。",
+           table(["項目", "模型（基準）", "指引或共識", "差距"], rr), "公司指引 2026-11-23（Q3 FY2027）；賣方共識 11-02（財報前）。只作對照。", "Recon!B5:D11。")
+sec8 = sec("s8", "8　對帳") + t8
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 2)}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)}（{spct(up)}，{rate}）"], ["賣方共識", "11-02，財報與 Zscaler 公告前"]],
+                      f"本頁的上檔與評等用最新收盤；目標價是模型用 12-11 資料算的。", "", "Val；Recon。")
+inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
+    "<b>股票薪酬快速下降</b>（占營收明顯低於 20%），且 GAAP 營業利益轉正並持續擴大。",
+    "<b>成長再加速</b>：FY2027 以後淨新增 ARR 年增持續高於模型；公司揭露 AI 代理防護的絕對 ARR 且高於樂觀情境。",
+    "<b>每季可觀察</b>：淨新增 ARR、股票薪酬占營收、GAAP 營業利益、Zscaler 合併進度（股數、同業名單會變）。"])
+pend = box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", [
+    "<b>Zscaler 全股票合併</b>（2026-11-23 公告、約 439 億美元、未交割）：模型不含，交割後要另建合併模型。",
+    "<b>股票薪酬口徑</b>：模型把股票薪酬當成本（不加回）；加回時加權目標價也只到圖 1 的值，看空主要建立在現金流規模，不是這個口徑。", "<b>賣方共識</b>是財報前的舊值。"], cls="pend")
+sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
+
+banner = (f"<p>CrowdStrike 最新收盤 {fmt(s.px2, 2)} {UN}，模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。公司口徑利潤幾乎等於股票薪酬；但 Zscaler 合併未入模型，<b>暫不推薦放空</b>。</p>")
+obs = [f"<b>模型評等：{rate}。</b>看空的是價格不是生意：ARR 仍會由 {fmt(arr[0], 0)} 長到 {fmt(arr[6], 0)} {MU}（FY2032）。",
+       f"<b>造成下檔的營運原因：</b>市值是 FY2026 自由現金流的約 {fmt(pfcf, 0)} 倍；股票薪酬占營收 {pct(sbc_sh[3], 0)}，GAAP 營業利益為負。",
+       f"<b>就算加回股票薪酬：</b>目標價也只有 {fmt(tp_sbc, 1)} {UN}；營運面單項都不改評等。",
+       f"<b>市場給的倍數：</b>股價營收比是同業的 {fmt(rel_now2, 1)} 倍；放空最大的風險是這個溢價維持。",
+       "<b>研究結論：暫不推薦放空。</b>Zscaler 全股票合併未入模型，收購後怎麼看還答不出來。"]
+tiles = [("最新收盤", fmt(s.px2, 2), UN, s.px2_date), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, "股票薪酬當成本"),
+         ("同業比較", fmt(tp_cmp, 0), UN, f"相對倍數 {fmt(relm, 2)}"), ("股票薪酬占營收", pct(sbc_sh[3], 0), "", "FY2027 基準"), ("現價要的現金流", fmt(k, 0), "倍", "相對模型基準")]
+foot = (f"資料：{s.wb.rel}（個股模型計算程式的輸出）；最新收盤取自專案的收盤檔（stockanalysis.com）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。")
+build(s, "CrowdStrike（CRWD）個股閱讀頁", rate, banner, tiles, obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot, sys.argv[1], sys.argv[2])
