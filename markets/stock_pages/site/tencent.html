@@ -38,13 +38,46 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>騰訊控股（0700）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.0（從底層資料重做）｜模型 v0.1｜現價日 2026-12-11｜財報：人民幣；股價與目標價：港元</p></header>
+<header><h1>騰訊控股（0700）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.1｜現價日 2026-12-11｜財報：人民幣；股價與目標價：港元</p></header>
 <div class="banner"><span class="rt">中立</span><p>騰訊現價 347.2 港元（2026-12-11），模型加權目標價 <b>426 港元（+22.7%）</b>，中立，離買進只差 1.8%。現金流折現 667、同業比較 185，一高一低，權重怎麼放就決定評等。基準每股盈餘 2026 年 25.3 → 2028 年 18.8 人民幣，同期折舊多 72 十億人民幣。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">347.2 <span class="u">港元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">426 <span class="u">港元</span></div><div class="n">上檔 +22.7%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">667 <span class="u">港元</span></div><div class="n">+92%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">185 <span class="u">港元</span></div><div class="n">−47%</div></div><div class="tile"><div class="k">變成買進的目標價</div><div class="v">434 <span class="u">港元</span></div><div class="n">還差 1.8%</div></div><div class="tile"><div class="k">市場共識目標價</div><div class="v">566 <span class="u">港元</span></div><div class="n">2026-12-12</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立，但離買進只差 1.8%。</b>加權目標價 426 港元（+22.7%），買進要 434 港元。圖 1 的 8 種換法有 5 種變成買進以上；模型自己把方向標為「未定」。</li><li><b>兩個方法差 3.6 倍。</b>現金流折現 667、同業比較 185 港元。現金流折現 70% 是 523（強力買進），30% 是 330（中立）。</li><li><b>現金流折現高，因為折現率 5.1%。</b>永續價值占 82%；β 調到 1.2，加權目標價 360 港元。<b>同業比較低，因為同業中位只有 1.79 倍營收</b>，騰訊現在 3.38 倍。</li><li><b>投資先壓獲利。</b>資本開支 2025 年 79 → 2027 年 260 十億人民幣；基準每股盈餘 2026 年 25.3 → 2028 年 18.8 人民幣，同期折舊多 72、業外少 17 十億人民幣（業外是模型不預測投資收益的設定）。</li><li><b>AI 的淨效果只有樂觀情境轉正。</b>2032 年樂觀 +55、基準 −6、保守 −84 十億人民幣（不含折舊）。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立，但離買進只差 1.8%。</b>加權目標價 426 港元（+22.7%），買進要 434 港元。圖 1b 的 8 種換法有 5 種變成買進以上；模型自己把方向標為「未定」。</li><li><b>為什麼中立：兩個方法一高一低，現金流折現是同業比較的 3.6 倍。</b>現金流折現 667、同業比較 185 港元。現金流折現 70% 是 523（強力買進），30% 是 330（中立）。</li><li><b>現金流折現高，原因之一是折現率只有 5.1%。</b>永續價值占 82%；β 調到 1.2，加權目標價 360 港元。<b>同業比較低，因為同業中位只有 1.79 倍營收</b>，騰訊現在 3.38 倍。</li><li><b>投資先壓獲利。</b>資本開支 2025 年 79 → 2027 年 260 十億人民幣；基準每股盈餘 2026 年 25.3 → 2028 年 18.8 人民幣，同期折舊多 72、業外少 17 十億人民幣（業外是模型不預測投資收益的設定）。</li><li><b>最需要觀察：</b>資本開支占營收與折舊的走勢；AI 淨效果能否轉正（2032 年樂觀 +55、基準 −6、保守 −84 十億人民幣，不含折舊）；同業營收倍數。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：AI 進入騰訊後四件事同時發生：廣告因 AI 推薦而增減、用戶被其他 AI 入口分流、雲端因 AI 增加、新 AI 產品以虧損補貼用量；同時資本開支大增、折舊跟著上升。會計年度＝日曆年；財報為人民幣，股價與目標價為港元。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：AI 進入騰訊後四件事同時發生：廣告因 AI 推薦而增減、用戶被其他 AI 入口分流、雲端因 AI 增加、新 AI 產品以虧損補貼用量；同時資本開支大增、折舊跟著上升。會計年度＝日曆年；財報為人民幣，股價與目標價為港元。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，站在哪一邊：現金流折現，還是同業比較？</h2>
+<p class="take"><b>夾在中間，所以是中立。</b>現金流折現三個情境是 585～739 港元，都比現價高；同業比較只有 185 港元，比現價低。兩法各半得 426 港元（+22.7%）。現金流折現高，折現率低是原因之一（另一半是模型的營業利益率比現價隱含的高，見第 4 節）；同業比較低是因為同業的營收倍數低。只看現金流折現是強力買進，只看同業比較是放空。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="184" class="grid"/>
+<text x="392.5" y="200" class="tick" text-anchor="middle">200</text>
+<line x1="525.0" x2="525.0" y1="34" y2="184" class="grid"/>
+<text x="525.0" y="200" class="tick" text-anchor="middle">400</text>
+<line x1="657.5" x2="657.5" y1="34" y2="184" class="grid"/>
+<text x="657.5" y="200" class="tick" text-anchor="middle">600</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">800</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：港元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="489.4" height="20" rx="2" fill="#008a17" data-tip="現金流折現：樂觀情境｜739 港元"/>
+<text x="755.4" y="53" class="val">739</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="445.2" height="20" rx="2" fill="#008a17" data-tip="現金流折現：基準情境｜672 港元"/>
+<text x="711.2" y="83" class="val">672</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="387.8" height="20" rx="2" fill="#008a17" data-tip="現金流折現：保守情境｜585 港元"/>
+<text x="653.8" y="113" class="val">585</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較（營收倍數）</text>
+<rect x="260.0" y="129" width="122.8" height="20" rx="2" fill="#f47230" data-tip="同業比較（營收倍數）｜185 港元"/>
+<text x="388.8" y="143" class="val">185</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（兩法各半）</text>
+<rect x="260.0" y="159" width="282.3" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（兩法各半）｜426 港元"/>
+<text x="548.3" y="173" class="val">426</text>
+<line x1="490.0" x2="490.0" y1="28" y2="184" class="ref"/><text x="495.0" y="24" class="refl">現價 347</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境推到 12 個月後的每股價值；同業比較是同業營收倍數中位數（再乘歷史相對倍數）乘上騰訊的營收再換成每股。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val 第 55 列；Val!B6:B8。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>會。模型的中立離買進只差 1.8%</b>（目標價 426、買進要 434 港元）。圖上 8 種換法有 5 種改變評等，其中 5 種往上：現金流折現權重 70%（同業比較 30%） → 523（強力買進）；同業倍數用資料庫最近一季中位（3.8 倍） → 536（強力買進）；歷史相對倍數只用營收倍數讀數 → 475（買進）；股權風險溢酬 4% → 471（買進）；2028 年起資本開支占營收 10% → 461（買進）。圖上沒有一種換法掉到放空。</p>
 <svg viewBox="0 0 860 348" role="img">
 <line x1="320.0" x2="320.0" y1="34" y2="304" class="grid zero"/>
@@ -125,7 +158,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <div class="kind">表 2</div><h2>現金流折現為什麼這麼高？</h2>
 <p class="take"><b>折現率只有 5.1%，永續價值占企業價值 82%（基準）。</b>三個情境 12 個月後每股：樂觀 739、基準 672、保守 585 港元，連保守情境都比現價高 69%。其中現金、投資等非營運資產每股 100 港元。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">每股價值（12 個月後，港元）</td><td class="n">739</td><td class="n">672</td><td class="n">585</td></tr><tr><td class="">相對現價</td><td class="n">+113%</td><td class="n">+94%</td><td class="n">+69%</td></tr><tr><td class="">永續價值占企業價值</td><td class="n">82%</td><td class="n">82%</td><td class="n">81%</td></tr><tr><td class="">情境目標價（兩法各半，港元）</td><td class="n">462</td><td class="n">429</td><td class="n">385</td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>明確期到 2032 年，之後用永續成長。折現率的組成：無風險利率取中國十年期公債 1.56%（騰訊的現金流是人民幣）、β 0.83、股權風險溢酬 5%；β 調到 1.2 的目標價見圖 1。</p><p class="src">來源：Val!B30、B41:D41、B54:D55、B104:B106。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>明確期到 2032 年，之後用永續成長。折現率的組成：無風險利率取中國十年期公債 1.56%（騰訊的現金流是人民幣）、β 0.83、股權風險溢酬 5%；β 調到 1.2 的目標價見圖 1b。</p><p class="src">來源：Val!B30、B41:D41、B54:D55、B104:B106。</p></details>
 </section><section class="card" id="t3">
 <div class="kind">表 3</div><h2>同業比較為什麼這麼低？</h2>
 <p class="take"><b>同業中位股價營收比 1.79 倍，騰訊現在是 3.38 倍（是同業中位的 1.88 倍）</b>；模型給的目標是 1.88 倍營收，等於假設倍數由 3.38 倍回落。現金流折現的價值換算成股價營收比是 6.4 倍。9 家同業最高是 Meta（META） 的 7.29 倍、最低是 快手（1024） 的 0.56 倍。</p>
@@ -477,7 +510,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <circle cx="720" cy="182.3" r="4" fill="#257de0"/><text x="728" y="186.3" class="lab">折舊攤銷 153</text>
 <circle cx="720" cy="196.3" r="4" fill="#f47230"/><text x="728" y="200.3" class="lab">資本開支 139</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>資本開支都不含媒體內容與租賃付款（模型算現金流時另加這兩項，約占營收 3%）。2026 年＝前三季實績＋第四季估計；2027 年是模型假設的絕對金額；2028 年起按營收的 15%（假設）。公司只有定性說法：資本開支高峰持續到 2027 年、之後下降。資料中心投資若放慢，在這個模型裡反映為資本開支與折舊變少（圖 1 的資本開支兩案）。</p><p class="src">來源：PL!D93:J93、D94:E94；In!E110:E112；PL!H81:J81。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>資本開支都不含媒體內容與租賃付款（模型算現金流時另加這兩項，約占營收 3%）。2026 年＝前三季實績＋第四季估計；2027 年是模型假設的絕對金額；2028 年起按營收的 15%（假設）。公司只有定性說法：資本開支高峰持續到 2027 年、之後下降。資料中心投資若放慢，在這個模型裡反映為資本開支與折舊變少（圖 1b 的資本開支兩案）。</p><p class="src">來源：PL!D93:J93、D94:E94；In!E110:E112；PL!H81:J81。</p></details>
 </section><section class="card" id="c9">
 <div class="kind">圖 9</div><h2>新 AI 產品的虧損：三個情境怎麼走？</h2>
 <p class="take">2026 年虧損 50 十億人民幣（前三季由公司兩個數字相減推得，第四季設為與第三季持平）。2032 年：樂觀轉為獲利 20、<b>基準虧損 15</b>、保守虧損 60 十億人民幣。</p>
@@ -608,7 +641,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型 v0.1（第一版，2026-12-15 建），狀態 CURRENT；本頁抽看的 3 個核對值都通過。股價是 2026-12-11 收盤（單一來源）；無風險利率模型自己標為逾期；已含 2026 年第三季財報。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">值</th></tr></thead><tbody><tr><td class="">兩法落差分項合計 − 落差（應為 0）</td><td class="n">0.000</td></tr><tr><td class="">整本反解後的目標價 − 現價（應為 0）</td><td class="n">0.000</td></tr><tr><td class="">敏感度重跑的基準目標價 − 基準目標價（應為 0）</td><td class="n">0.000</td></tr><tr><td class="">股價日</td><td class="n">2026-12-11</td></tr><tr><td class="">同業倍數日</td><td class="n">2026-12-11</td></tr><tr><td class="">共識目標價日</td><td class="n">2026-12-12</td></tr><tr><td class="">無風險利率</td><td class="n">逾期（取值日 2026-12-02）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>本頁只抽看這三個核對值，不是模型全部的核對列。</p><p class="src">來源：Val!B100、B21；Recon!C32；Sens!D137、D140。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上（買進）</b>：加權目標價到 434 港元，只比現在多 1.8%。圖 1 有 5 種換法會過線。</li><li><b>往下（放空）</b>：加權目標價跌破 260 港元，比現在少 39%；圖 1 的換法都到不了。</li><li><b>營運面</b>：2027 年資本開支指引與折舊年限；公司若開始揭露新 AI 產品的營收或虧損；2026 年第四季廣告與本土遊戲年增是否明顯低於第三季。</li><li><b>每季可觀察</b>：資本開支金額、新 AI 產品虧損（公司兩個非 IFRS 數字相減）、雲端年增、上市投資市值。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>兩個方法各半的權重。</b>現金流折現是同業比較的 3.6 倍，權重直接決定評等：現金流折現 70% 是 523 港元（強力買進），30% 是 330 港元（中立）。預設：維持各半。</li><li><b>折現率 5.1% 是否偏低。</b>無風險利率取中國公債 1.56%；β 調到 1.2，目標價 360 港元（中立）。預設：照模型規則保留，在頁面上並列。</li><li><b>同業組合。</b>9 家同業的股價營收比由 0.56 到 7.29 倍，中位數 1.79 倍取決於納入哪幾家；用資料庫最近一季中位是 536 港元（強力買進）。預設：下次改版時檢討同業組合。</li><li><b>無風險利率逾期。</b>模型自己標示取值日 2026-12-02、早於股價日。預設：下次更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>這是第一版模型（2026-12-15），還沒有經過驗收。</li><li>公司沒有揭露：新 AI 產品的營收與成本、雲端營收金額、AI 帶動的廣告占比、折舊年限、精確股數；這些都用假設或推得值。</li><li>2027 年各事業設為維持 2026 年第三季水準，營收因此幾乎不成長；模型自己註明這對廣告偏保守。</li><li>三個情境只在 AI 相關項目不同，核心事業（遊戲、社交、金融科技）的風險只放在敏感度。</li><li>財報原文無法直接讀公司網站，模型讀的是新聞稿的逐字轉載頁。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往上（買進）</b>：加權目標價到 434 港元，只比現在多 1.8%。圖 1b 有 5 種換法會過線。</li><li><b>往下（放空）</b>：加權目標價跌破 260 港元，比現在少 39%；圖 1b 的換法都到不了。</li><li><b>營運面</b>：2027 年資本開支指引與折舊年限；公司若開始揭露新 AI 產品的營收或虧損；2026 年第四季廣告與本土遊戲年增是否明顯低於第三季。</li><li><b>每季可觀察</b>：資本開支金額、新 AI 產品虧損（公司兩個非 IFRS 數字相減）、雲端年增、上市投資市值。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>兩個方法各半的權重。</b>現金流折現是同業比較的 3.6 倍，權重直接決定評等：現金流折現 70% 是 523 港元（強力買進），30% 是 330 港元（中立）。預設：維持各半。</li><li><b>折現率 5.1% 是否偏低。</b>無風險利率取中國公債 1.56%；β 調到 1.2，目標價 360 港元（中立）。預設：照模型規則保留，在頁面上並列。</li><li><b>同業組合。</b>9 家同業的股價營收比由 0.56 到 7.29 倍，中位數 1.79 倍取決於納入哪幾家；用資料庫最近一季中位是 536 港元（強力買進）。預設：下次改版時檢討同業組合。</li><li><b>無風險利率逾期。</b>模型自己標示取值日 2026-12-02、早於股價日。預設：下次更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>這是第一版模型（2026-12-15），還沒有經過驗收。</li><li>公司沒有揭露：新 AI 產品的營收與成本、雲端營收金額、AI 帶動的廣告占比、折舊年限、精確股數；這些都用假設或推得值。</li><li>2027 年各事業設為維持 2026 年第三季水準，營收因此幾乎不成長；模型自己註明這對廣告偏保守。</li><li>三個情境只在 AI 相關項目不同，核心事業（遊戲、社交、金融科技）的風險只放在敏感度。</li><li>財報原文無法直接讀公司網站，模型讀的是新聞稿的逐字轉載頁。</li></ul></div>
 <footer>資料：software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
