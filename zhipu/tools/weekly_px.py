@@ -9,7 +9,8 @@ Tokenomics 固定在 v0.1.9 建置用的提交 f2907cf、OpenAI 固定 v0.6.2、
   1. 以現行 model/CURRENT 為 --base 重建（換價）
   2. tools/val_snapshots.py scen → 重建（情境 A／C 快照寫入 Val）
   3. tools/val_snapshots.py sens → 重建（敏感度快照寫入 Val）
-  4. 覆寫 model/<CURRENT>，tools/build_html_v13.py 重產 dist（xlsx 與兩份 HTML）
+  4. 覆寫 model/<CURRENT>，換過的 SRC_ZP 價格列的值回寫 data/zhipu_src.yaml（Excel 優先，
+     tests/parity/test_builder.py 要求兩者一致），tools/build_html_v13.py 重產 dist（xlsx 與兩份 HTML）
 最新收盤與錨點相同時，結果與現行檔只差 Coord 頁的 Wattonomics 對照快照標籤（本模型不讀 Wattonomics）。
 
 用法（repo 根目錄或 zhipu/ 皆可）：python3 zhipu/tools/weekly_px.py
@@ -17,7 +18,9 @@ Tokenomics 固定在 v0.1.9 建置用的提交 f2907cf、OpenAI 固定 v0.6.2、
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -47,6 +50,27 @@ def tokenomics():
     return d
 
 
+def writeback_yaml(model):
+    """把換過價的 SRC_ZP 列（px_inputs.json 的 value 項）的值回寫 yaml，只改 value 那一行。
+    期間（H 欄）不回寫：builder 由 yaml 寫入 H 欄，hook 要在那裡找到 2026-11-20 錨點日期再換成最新日；
+    值（D 欄）則由 builder 的 _weekly_px 每次先放回錨點，所以 yaml 的值換成最新收盤不影響下次建置。"""
+    import openpyxl
+    ws = openpyxl.load_workbook(model)["SRC_ZP"]
+    man = json.load(open(Z / "px_inputs.json", encoding="utf-8"))
+    yp = Z / "data" / "zhipu_src.yaml"
+    y = yp.read_text(encoding="utf-8")
+    for it in man["items"]:
+        if it["sheet"] != "SRC_ZP" or it["kind"] != "value":
+            continue
+        r = int(re.sub(r"\D", "", it["cell"]))
+        sid, val = ws.cell(r, 1).value, ws.cell(r, 4).value
+        pat = re.compile(rf"(- id: {sid}\n(?:  .*\n)*?  value: )[^\n]*")
+        y, n = pat.subn(lambda m: f"{m.group(1)}{val!r}", y, count=1)
+        if n != 1:
+            sys.exit(f"yaml 找不到 {sid}")
+    yp.write_text(y, encoding="utf-8")
+
+
 def main():
     cur = (Z / "model" / "CURRENT").read_text(encoding="utf-8").strip()
     model = Z / "model" / cur
@@ -61,6 +85,7 @@ def main():
         run(build + ["--base", base, "--out", out])
         base = out
     shutil.copyfile(base, model)
+    writeback_yaml(model)
     run([sys.executable, "tools/build_html_v13.py"])
     print("zhipu weekly_px OK", model)
 

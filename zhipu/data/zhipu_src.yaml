@@ -19043,7 +19043,7 @@ items:
   key: price_20261105
   group: F
   metric: 收盤價
-  value: 334.0
+  value: 417.399994
   lo: null
   hi: null
   unit: HKD／股
@@ -19061,7 +19061,7 @@ items:
   key: peer_mmx_price_20261105
   group: F
   metric: MiniMax（00100.HK）收盤價
-  value: 102.4
+  value: 155.399994
   lo: null
   hi: null
   unit: HKD／股
