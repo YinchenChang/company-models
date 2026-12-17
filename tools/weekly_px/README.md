@@ -45,4 +45,4 @@
 ## 改模型時要注意
 - 模型改版（列號位移、同業換人）後重跑 `make_manifest.py`；若該版本身也換了錨點，先更新 `anchor_*.csv` 與本 README。
 - 尚未接入：算力買賣方 13 家（Alphabet、Amazon、Microsoft、Meta、Oracle、CoreWeave、Nebius、WhiteFiber、OpenAI、Anthropic、智譜、MiniMax、SpaceX）建置流程不同，下一批接入；接入前地圖上檔空間仍以最新收盤計。
-- 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。
+- 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。 實體 AI 地圖的收盤自 2026-12-17 起由 `tools/physical_px`（workflow physical-px，在本流程之後）每週換價，模型不重算。

@@ -46,7 +46,7 @@ ib = {v["tk"]: v for v in inv["valuation"]}
 CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
 TIERS = {"強力買進", "買進", "中立", "放空", "強力放空"}
 rec5 = lambda u: "強力買進" if u > 0.5 else "買進" if u > 0.25 else "中立" if u >= -0.25 else "放空" if u >= -0.5 else "強力放空"
-book = openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")))[-1], data_only=False)
+book = openpyxl.load_workbook(sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")), key=lambda p: [int(x) for x in re.search(r"_v([\d.]+)\.xlsx$", p).group(1).split(".")])[-1], data_only=False)
 Vb = {r[0].value: [c.value for c in r] for r in book["估值"].iter_rows(min_row=2) if r[0].value}
 for tk, v in D["valuation"].items():
     tp = Vb[tk][4]
@@ -115,8 +115,10 @@ for k, itk in CROSS.items():
     if not m or not m["url"].startswith("../models/") or inv["models"][itk]["file"] != m["file"]:
         fail.append(f"跨圖 {k} 模型連結與 AI 算力地圖 data.json 不符")
 for tk, v in D["valuation"].items():
-    if v["map"] == "實體 AI 地圖" and (v["mpd"] != v["close_date"] or not close(v["mpx"], v["close"], 1e-6)):
-        fail.append(f"{tk} 模型現價（{v['mpx']}，{v['mpd']}）與收盤（{v['close']}，{v['close_date']}）不同日或不同值")
+    # 同日必須同值；每週換價（tools/physical_px）只換收盤、不重算模型，收盤日可晚於模型現價日，但不可早於
+    if v["map"] == "實體 AI 地圖" and ((v["mpd"] == v["close_date"] and not close(v["mpx"], v["close"], 1e-6))
+                                     or str(v["mpd"]) > str(v["close_date"])):
+        fail.append(f"{tk} 模型現價（{v['mpx']}，{v['mpd']}）與收盤（{v['close']}，{v['close_date']}）同日不同值，或收盤早於模型現價日")
 for need in ('function scatter(', 'data-if=', '["個股模型","MODEL"]', 'class="mframe"'):
     if need not in html_txt:
         fail.append(f"index.html 缺 {need}")
