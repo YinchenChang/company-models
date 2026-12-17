@@ -186,7 +186,7 @@ def build(key, argv):
     core = S("表1", "核心問題（原文）", "README", f"A{r('README', '核心問題：')}").split("：", 1)[1]
     intro = f"模型的命題（模型原文）：{esc(thesis)} 核心問題：{esc(core)} " + ("會計年度到 6 月底（FY2027＝2026 年 7 月至 2027 年 6 月）；" if c["fy"] else "會計年度＝日曆年；") + "金額為美元。"
     vtxt = "、".join(f"{nm.replace('量：', '')} {fmt(v, 0)} {UN}（{rt}）" for (nm, v), _, rt in vol)
-    c1 = card("c1", "圖 1", "量變了、關鍵假設換掉，評等會變嗎？",
+    c1 = card("c1", "圖 1b", "量變了、關鍵假設換掉，評等會變嗎？",
               (f"<b>量怎麼換都不變：{vtxt}。</b>" if vol_same else f"<b>量會影響評等：{vtxt}。</b>") + flip_txt,
               hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 2)}"), ml=300)
               + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
@@ -202,7 +202,16 @@ def build(key, argv):
     t1 = tcard("t1", "表 1", "模型的命題拆成哪幾項？每一項怎麼設？",
                f"{c['biz']}。<b>基準情境每股盈餘 {yl(2026)} {fmt(e[YE.index(2026)], 2)} → {yl(2028)} {fmt(e[YE.index(2028)], 2)} {UN}</b>；現價是 {yl(2027)}每股盈餘的 {fmt(pe27, 1)} 倍。",
                table(["命題的一項", "基準情境怎麼設", "依據與疑點"], props, num_from=9), "標「推估」「假設」「判斷」的項目沒有公司揭露的對應數字。", "Seg、PL、CF 的情境 B 各列；Val。")
-    sec1 = sec("s1", "1　命題與核心問題", intro) + c1 + t1
+    ways0 = [("現金流折現：樂觀情境", dcfS[0]), ("現金流折現：基準情境", dcfS[1]), ("現金流折現：保守情境", dcfS[2]), ("分部加總（情境加權）", tp_sotp), ("模型目標價（兩法各半）", tp)]
+    _A, _B, _C = dcfS
+    pos0 = ("比保守情境的現金流價值還低" if px < _C else "落在保守與基準情境的現金流價值之間" if px < _B else "落在基準與樂觀情境的現金流價值之間" if px < _A else "比樂觀情境的現金流價值還高")
+    sotp_side = "高於" if tp_sotp > px else "低於"
+    c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，相當於模型的哪一個情境？",
+              f"<b>現價 {fmt(px, 2)} {UN}{pos0}。</b>現金流折現三個情境是 {fmt(_C, 0)}～{fmt(_A, 0)} {UN}；分部加總 {fmt(tp_sotp, 0)} {UN}，{sotp_side}現價。兩法各半得 {fmt(tp, 0)} {UN}（{spct(up)}），{rate}。只看現金流折現是{rating(U(tp_dcf))}，只看分部加總是{rating(U(tp_sotp))}。",
+              hbar_chart(ways0, UN, colors=[RCOL[rating(U(v))] for _, v in ways0], ref=(px, f"現價 {fmt(px, 2)}"), ml=260),
+              "三個情境的現金流折現是各情境推到 12 個月後的每股價值；分部加總是各事業用同業倍數估值後加總（情境加權）。長條顏色＝該數字對現價的評等。",
+              "Val 的現金流折現情境列、分部加總與目標價區。")
+    sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + c1 + t1
 
     # ───────── 2 估值 ─────────
     c2 = card("c2", "圖 2", "四個目標價對現價，各在哪裡？",
@@ -352,15 +361,15 @@ def build(key, argv):
               + ("AI 容量建得快或慢都不改變評等。" if vol_same else "AI 容量的新增速度會影響評等。") + (f"只把分母換成最新收盤是 {spct(up2)}（目標價未隨新股價重算，不構成評等變更）。" if px2 and rate2 != rate else "") + f"{gate_span} 自由現金流扣股利 {fmt(gate[1], 0)} {MU}。</p>")
     assert textlen(banner) <= 200, textlen(banner)
     obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}" + (f"；只把分母換成最新收盤 {fmt(px2, 2)} {UN}是 {spct(up2)}" + (f"（照門檻是{rate2}，但目標價是用舊股價與同業報價算的，沒有隨新股價重算，所以不構成評等變更）。" if rate2 != rate else "。") if px2 else "。") + edge_txt,
-           (f"<b>量換了，評等不變。</b>{vtxt}。" if vol_same else f"<b>量會影響評等。</b>{vtxt}。"),
+           f"<b>為什麼{'看多' if up > 0.25 else '看空' if up < -0.25 else '中立'}：</b>現價{pos0}，分部加總{sotp_side}現價；兩法各半是 {spct(up)}，{rate}。只看現金流折現、基準情境，現價要成立，{YP}2028–{YP}2032 等效營業利益率要由模型的 {pct(mm_, 1)} 變成 {pct(im, 1)}，或營收是模型的 {fmt(ir, 2)} 倍。",
            f"<b>方法決定高低。</b>現金流折現 {fmt(tp_dcf, 0)}（{rating(U(tp_dcf))}）、分部加總 {fmt(tp_sotp, 0)} {UN}（{rating(U(tp_sotp))}）；自用 AI 只計成本是 {fmt(tp_r1, 0)} {UN}（{rating(U(tp_r1))}）。",
            f"<b>資本支出。</b>基準情境 {yl(2027)} {fmt(capex[j27c], 0)} {MU}，是營運現金流的 {pct(cx_ocf[j27c], 0)}；{gate_span} 自由現金流扣股利合計 {fmt(gate[1], 0)} {MU}。",
-           f"<b>股價要成立</b>（只看現金流折現、基準情境）<b>。</b>{YP}2028–{YP}2032 等效營業利益率要由 {pct(mm_, 1)} 升到 {pct(im, 1)}，或營收是模型的 {fmt(ir, 2)} 倍。"]
+           "<b>最需要觀察：</b>資本支出占營運現金流的比率、雲端營收成長與營業利益率、自用 AI 有沒有帶來可辨認的營收（廣告、訂閱）。" + ("AI 容量新增速度換了評等不變。" if vol_same else "AI 容量新增速度會影響評等（圖 1b）。")]
     assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
     tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤" + (f"；最新 {fmt(px2, 2)}" if px2 else "")), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "現金流折現目標價 ÷ 現價 − 1"), 0)),
              ("分部加總", fmt(tp_sotp, 0), UN, spct(calc("橫幅", "分部加總相對現價", U(tp_sotp), "分部加總目標價 ÷ 現價 − 1"), 0)), ("自用 AI 只計成本", fmt(tp_r1, 0), UN, rating(U(tp_r1))), ("五年自由現金流扣股利", fmt(gate[1], 0), MU, f"基準情境 {gate_span}（收支關卡）")]
     navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-    sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元" + ("；會計年度到 6 月底" if c["fy"] else "")
+    sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元" + ("；會計年度到 6 月底" if c["fy"] else "")
     foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
             "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
     out = page(f"{c['title']}個股閱讀頁", sub, rate, banner, tiles, obs, navs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, foot)

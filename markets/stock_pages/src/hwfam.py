@@ -778,7 +778,7 @@ class M:
     def pos(self):
         """現價落在三個情境現金流價值的哪裡（回傳一句話與括號內的距離）。"""
         A_, B_, C_ = self.dcfS; px = self.px
-        d = lambda v, lab: (f"比{lab}情境" + ("低 " + pct(1 - px / v, 0) if px < v else "高 " + pct(px / v - 1, 0))) if v > 0 else f"{lab}情境的現金流價值是 0"
+        d = lambda v, lab: (f"約等於{lab}情境" if abs(px / v - 1) < 0.005 else f"比{lab}情境" + ("低 " + pct(1 - px / v, 0) if px < v else "高 " + pct(px / v - 1, 0))) if v > 0 else f"{lab}情境的現金流價值是 0"
         if px < C_: return "比保守情境的現金流價值還低", d(C_, "保守")
         if px < B_: return "落在保守與基準情境的現金流價值之間", d(C_, "保守") + "、" + d(B_, "基準")
         if px < A_: return "落在基準與樂觀情境的現金流價值之間", d(B_, "基準") + "、" + d(A_, "樂觀")
@@ -888,7 +888,7 @@ class M:
                 "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
         banner, body = self.yfix(banner), self.yfix(body); obs = [self.yfix(x) for x in obs]
         if getattr(self, "_core", False):
-            body = body.replace("圖 1 列出", "圖 1b 列出").replace("圖 1 測過", "圖 1b 測過")
+            body = re.sub(r"圖 1(?![\dbｂ｜])", "圖 1b", body)
         if self.noalt:
             body = re.sub(r"「資料中心層讀數」＝[^。]*。", "", body).replace("Coord 兩讀數目標價；", "").replace("Coord 部署 GW 對照列；", "").replace("把量換低、把關鍵假設換掉，評等會變嗎？", "上游市場的量變了、關鍵假設換掉，評等會變嗎？" if getattr(self, "vol_txt", None) else "把關鍵假設換掉，評等會變嗎？")
         if self.noadj:

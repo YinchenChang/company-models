@@ -38,13 +38,44 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>大聯大（3702）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；這個模型不讀上游的產業量，Wattonomics 下修不影響本頁）｜模型 v0.1.0｜現價日 2026-12-11｜金額：新台幣</p></header>
-<div class="banner"><span class="rt">強力買進</span><p>大聯大現價 79.8 元（2026-12-11），模型加權目標價 <b>154.7 元（+93.8%）</b>，強力買進。現金流折現 220.9、同業比較 88.4，都高於現價。基準每股盈餘 2026 年 19.6 → 2028 年 12.6 元。</p></div>
+<header><h1>大聯大（3702）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；這個模型不讀上游的產業量，Wattonomics 下修不影響本頁）｜模型 v0.1.0｜現價日 2026-12-11｜金額：新台幣</p></header>
+<div class="banner"><span class="rt">強力買進</span><p>大聯大現價 79.8 元（2026-12-11），模型加權目標價 <b>154.7 元（+93.8%）</b>，強力買進。現金流折現 220.9、同業比較 88.4，都高於現價。基準每股盈餘 2026 年 19.6 → 2028 年 12.6 元。現價比保守情境的現金流價值還低。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">79.8 <span class="u">元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">154.7 <span class="u">元</span></div><div class="n">上檔 +93.8%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">220.9 <span class="u">元</span></div><div class="n">+177%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">88.4 <span class="u">元</span></div><div class="n">沒有歷史倍數調整</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 154.7 元，比現價高 93.8%。評等邊界：往下到買進是 119.7 元（少 22.6%）。</li><li><b>這一檔沒有「量換低」的讀法。</b>模型不讀上游的產業量（通路商的營收是零組件轉手量，沒有對應的上游市場值），量的換讀不適用。</li><li><b>記憶體的比重。</b>記憶體占營收 2026 年 54% → 2028 年 39%；記憶體營收兩年 −41%。</li><li><b>每股盈餘。</b>基準情境 2026 年 19.6 → 2027 年 13.8 → 2028 年 12.6 元；現價是 2027 年的 5.8 倍。</li><li><b>毛利率。</b>2025 年實績 4.0% → 基準情境 2027 年 4.2% → 2028 年 4.2%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 154.7 元，比現價高 93.8%。評等邊界：往下到買進是 119.7 元（少 22.6%）。</li><li><b>為什麼看多：模型讓記憶體營收與每股盈餘回落，但現價對回落後獲利的本益比仍只有個位數，低於保守情境的現金流價值。上檔多來自現金流折現，同業比較只略高於現價。</b>現價比保守情境的現金流價值還低（比保守情境低 44%）；同業比較 88.4 元，兩個方法都高於現價。</li><li><b>記憶體的比重。</b>記憶體占營收 2026 年 54% → 2028 年 39%；記憶體營收兩年 −41%。</li><li><b>每股盈餘。</b>基準情境 2026 年 19.6 → 2027 年 13.8 → 2028 年 12.6 元；現價是 2027 年的 5.8 倍。</li><li><b>最需要觀察：</b>月營收、記憶體合約價、應收帳款與短期借款、季報的營業利益率。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：大聯大是亞洲最大的電子零組件通路商，毛利率約 4%。2026 年記憶體缺貨把營收與每股盈餘推到高點，同時應收帳款與短期借款跟著放大。模型假設 2027 年起記憶體正常化、營業利益率回到長期 2.1%。AI 伺服器拉貨對通路商是轉手量，增加的是營收與營運資金，不是單位利潤。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：大聯大是亞洲最大的電子零組件通路商，毛利率約 4%。2026 年記憶體缺貨把營收與每股盈餘推到高點，同時應收帳款與短期借款跟著放大。模型假設 2027 年起記憶體正常化、營業利益率回到長期 2.1%。AI 伺服器拉貨對通路商是轉手量，增加的是營收與營運資金，不是單位利潤。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>現價 79.8 元比保守情境的現金流價值還低（比保守情境低 44%）。</b>同業比較是 88.4 元，兩個方法都高於現價；加權目標價 154.7（+93.8%），強力買進。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="436.7" x2="436.7" y1="34" y2="184" class="grid"/>
+<text x="436.7" y="200" class="tick" text-anchor="middle">100</text>
+<line x1="613.3" x2="613.3" y1="34" y2="184" class="grid"/>
+<text x="613.3" y="200" class="tick" text-anchor="middle">200</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">300</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="480.9" height="20" rx="2" fill="#008a17" data-tip="現金流折現：樂觀情境｜272 元"/>
+<text x="746.9" y="53" class="val">272</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="391.5" height="20" rx="2" fill="#008a17" data-tip="現金流折現：基準情境｜222 元"/>
+<text x="657.5" y="83" class="val">222</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="251.5" height="20" rx="2" fill="#008a17" data-tip="現金流折現：保守情境｜142 元"/>
+<text x="517.5" y="113" class="val">142</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
+<rect x="260.0" y="129" width="156.1" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較｜88.4 元"/>
+<text x="422.1" y="143" class="val">88.4</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
+<rect x="260.0" y="159" width="273.2" height="20" rx="2" fill="#008a17" data-tip="模型目標價（加權）｜155 元"/>
+<text x="539.2" y="173" class="val">155</text>
+<line x1="401.0" x2="401.0" y1="28" y2="184" class="ref"/><text x="406.0" y="24" class="refl">現價 79.8</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B7:D7；Val 目標價區。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>模型不讀上游的產業量（通路商的營收是零組件轉手量，沒有對應的上游市場值），量的換讀不適用。</b>圖上測過的讀法裡會改變評等的：只看同業比較法（不計現金流折現）是 88.4 元（+10.7%，中立）；三情境權重全給保守情境是 106.6 元（+33.6%，買進）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
@@ -455,7 +486,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.1.0，另一側讀數快照狀態 <b>不適用</b>；36 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">摩根士丹利目標價</td><td class="">2026-11-23</td></tr><tr><td class="">上游</td><td class="">不適用（模型不讀上游的量）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 119.7 元 以下，比現在少 22.6%。圖 1 列出的讀法裡，只看同業比較法（不計現金流折現）、三情境權重全給保守情境會過線。圖 3 的單項裡只有權重類的情境權重：全給保守 C／全給樂觀 A（低案 −31.1%）會過線。</li><li><b>營運面</b>：記憶體價格與缺貨何時反轉、營業利益率能否守在 2% 以上、價格反轉時的庫存跌價與客戶信用、借款利率。</li><li><b>每季可觀察</b>：月營收、記憶體合約價、應收帳款與短期借款、季報的營業利益率。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（12.6 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>模型是 v0.1.0 初版。</li><li>折現率只有 5% 上下，因為按市值算負債約占資本七成；模型說明頁把這列為待決的方法題（負債比重是循環高點）。</li><li>現金流折現約是同業比較的 2.5 倍，評等主要取決於兩法的權重。</li><li>本公司歷史倍數沒有做調整（係數 1）。</li><li>2026 年＝前三季實績＋第四季公司財測中點。</li><li>2025 年每股盈餘用四季加總 5.40 元；另一個資料來源是 5.77 元（模型對帳頁記載）。</li><li>特別股是否已贖回未查到，模型按未贖回扣除。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 119.7 元 以下，比現在少 22.6%。圖 1b 列出的讀法裡，只看同業比較法（不計現金流折現）、三情境權重全給保守情境會過線。圖 3 的單項裡只有權重類的情境權重：全給保守 C／全給樂觀 A（低案 −31.1%）會過線。</li><li><b>營運面</b>：記憶體價格與缺貨何時反轉、營業利益率能否守在 2% 以上、價格反轉時的庫存跌價與客戶信用、借款利率。</li><li><b>每季可觀察</b>：月營收、記憶體合約價、應收帳款與短期借款、季報的營業利益率。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（12.6 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>模型是 v0.1.0 初版。</li><li>折現率只有 5% 上下，因為按市值算負債約占資本七成；模型說明頁把這列為待決的方法題（負債比重是循環高點）。</li><li>現金流折現約是同業比較的 2.5 倍，評等主要取決於兩法的權重。</li><li>本公司歷史倍數沒有做調整（係數 1）。</li><li>2026 年＝前三季實績＋第四季公司財測中點。</li><li>2025 年每股盈餘用四季加總 5.40 元；另一個資料來源是 5.77 元（模型對帳頁記載）。</li><li>特別股是否已贖回未查到，模型按未贖回扣除。</li></ul></div>
 <footer>資料：wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

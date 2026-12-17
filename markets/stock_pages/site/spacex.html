@@ -38,14 +38,52 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>SpaceX（SPCX，含 xAI）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 v0.2.13｜現價日 2026-11-20｜金額：美元</p></header>
+<header><h1>SpaceX（SPCX，含 xAI）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 v0.2.13｜現價日 2026-11-20｜金額：美元</p></header>
 <div class="banner"><span class="rt">強力放空</span><p>SpaceX 現價 127.79 美元（2026-11-20；最新 144.76），模型加權目標價 <b>32.9 美元（−74.3%）</b>，強力放空。現金流折現 22.6、分部加總 43.2，連樂觀情境 51.1 都遠低於現價。五年自由現金流 -249 十億美元，要舉債。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">127.79 <span class="u">美元</span></div><div class="n">2026-11-20 收盤；最新 144.76</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">32.9 <span class="u">美元</span></div><div class="n">上檔 −74.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">22.6 <span class="u">美元</span></div><div class="n">−82%</div></div><div class="tile"><div class="k">分部加總</div><div class="v">43.2 <span class="u">美元</span></div><div class="n">−66%</div></div><div class="tile"><div class="k">五年自由現金流</div><div class="v">-249 <span class="u">十億美元</span></div><div class="n">基準情境 2026–2030 年</div></div><div class="tile"><div class="k">變成放空的目標價</div><div class="v">63.9 <span class="u">美元</span></div><div class="n">還差 94%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 32.9 美元，比現價低 74.3%；用最新股價 144.76 美元算是 −77.3%，也是強力放空。</li><li><b>量換了，評等不變。</b>算力建得慢（32.1、27.7 美元）或建得快（43.8 美元）都是強力放空；建得快資金缺口更大（五年 -384 十億美元）。</li><li><b>承重的是租金。</b>模型假設租金相對成本的倍數由 1.87 降到 2030 年 1.25；不下降是 64.6 美元（對模型現價放空、對最新收盤強力放空）；照公司營收指引校準且不下降是 237 美元（強力買進）。</li><li><b>錢不夠。</b>基準情境 2026–2030 年自由現金流合計 -249 十億美元，2027 年起舉債；三個情境都需要舉債。</li><li><b>股價要成立。</b>2028–2032 年營收與營業利益要是模型的 6.2 倍，或折現率只有 3.4%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 32.9 美元，比現價低 74.3%；用最新股價 144.76 美元算是 −77.3%，也是強力放空。連樂觀情境 51.1 都遠低於現價。</li><li><b>為什麼看空：模型假設算力租金會往成本靠攏。</b>租金相對成本的倍數由 1.87 降到 2030 年 1.25；不下降是 64.6 美元（對模型現價放空、對最新收盤強力放空）；照公司營收指引校準且不下降是 237 美元（強力買進）。</li><li><b>量換了，評等不變。</b>算力建得慢（32.1、27.7 美元）或建得快（43.8 美元）都是強力放空；建得快資金缺口更大（五年 -384 十億美元）。</li><li><b>錢不夠。</b>基準情境 2026–2030 年自由現金流合計 -249 十億美元，2027 年起舉債；三個情境都需要舉債。股價要成立，2028–2032 年營收與營業利益要是模型的 6.2 倍。</li><li><b>最需要觀察：</b>xAI 分部每季營收對算力投資的比例（租金有沒有往成本靠）；2027 年第一季營收對公司指引；Starlink 訂戶與現金流；新增舉債的金額。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：SpaceX 合併了 xAI。xAI（財報的 SI 分部）大舉投資算力，一部分出租給外部客戶、一部分自用（訓練 Grok 等）；Starlink（Connectivity 分部）是現金來源。三個問題：算力投資能不能由租金回本；Starlink 的現金與上市募得的資金能撐多久；把新增折舊與收購獎酬算進去後，每股值多少。會計年度＝日曆年；金額為美元。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把量換掉、把租金假設換掉，評等會變嗎？</h2>
-<p class="take"><b>量怎麼換都不變：建得慢（新增速度低案 32.1、建置減半 27.7 美元）或照管理層說的建得快（43.8 美元），都是強力放空。</b>會改變評等的是租金：租金：相對成本的倍數不下降是 64.6 美元（−49.4%，放空）；租金：照指引校準且倍數不下降是 236.8 美元（+85.3%，強力買進）。<b>但模型現價已過期</b>：用最新收盤 144.76 美元算，會過線的只剩租金：照指引校準且倍數不下降（放空門檻由 63.9 變成 72.4 美元）。</p>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：SpaceX 合併了 xAI。xAI（財報的 SI 分部）大舉投資算力，一部分出租給外部客戶、一部分自用（訓練 Grok 等）；Starlink（Connectivity 分部）是現金來源。三個問題：算力投資能不能由租金回本；Starlink 的現金與上市募得的資金能撐多久；把新增折舊與收購獎酬算進去後，每股值多少。會計年度＝日曆年；金額為美元。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現價要成立，得相信什麼？</h2>
+<p class="take"><b>得相信 xAI 的算力租金相對持有成本的倍數不但不下降，還要維持在 2.95 倍；現在是 1.87 倍，公司營收指引反解是 4.82 倍。</b>照指引校準且不下降，模型算出 237 美元，高於現價。模型的三個情境 17.3／31.5／51.1 美元（保守／基準／樂觀）都遠低於現價 128，所以是強力放空。看空的理由：模型假設租金相對持有成本的倍數由 1.87 降到 2030 年的 1.25（算力供給增加後租金往成本靠攏，這是假設）；光是倍數不下降也只有 64.6 美元。</p>
+<svg viewBox="0 0 860 258" role="img">
+<line x1="330.0" x2="330.0" y1="34" y2="214" class="grid zero"/>
+<text x="330.0" y="230" class="tick" text-anchor="middle">0</text>
+<line x1="422.0" x2="422.0" y1="34" y2="214" class="grid"/>
+<text x="422.0" y="230" class="tick" text-anchor="middle">50</text>
+<line x1="514.0" x2="514.0" y1="34" y2="214" class="grid"/>
+<text x="514.0" y="230" class="tick" text-anchor="middle">100</text>
+<line x1="606.0" x2="606.0" y1="34" y2="214" class="grid"/>
+<text x="606.0" y="230" class="tick" text-anchor="middle">150</text>
+<line x1="698.0" x2="698.0" y1="34" y2="214" class="grid"/>
+<text x="698.0" y="230" class="tick" text-anchor="middle">200</text>
+<line x1="790.0" x2="790.0" y1="34" y2="214" class="grid"/>
+<text x="790.0" y="230" class="tick" text-anchor="middle">250</text>
+<text x="790" y="250" class="unit" text-anchor="end">單位：美元</text>
+<text x="322" y="53" class="lab" text-anchor="end">保守情境</text>
+<rect x="330.0" y="39" width="31.9" height="20" rx="2" fill="#ec4647" data-tip="保守情境｜17.3 美元"/>
+<text x="367.9" y="53" class="val">17.3</text>
+<text x="322" y="83" class="lab" text-anchor="end">基準情境</text>
+<rect x="330.0" y="69" width="58.0" height="20" rx="2" fill="#ec4647" data-tip="基準情境｜31.5 美元"/>
+<text x="394.0" y="83" class="val">31.5</text>
+<text x="322" y="113" class="lab" text-anchor="end">樂觀情境</text>
+<rect x="330.0" y="99" width="94.0" height="20" rx="2" fill="#ec4647" data-tip="樂觀情境｜51.1 美元"/>
+<text x="430.0" y="113" class="val">51.1</text>
+<text x="322" y="143" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="330.0" y="129" width="60.5" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（三情境加權）｜32.9 美元"/>
+<text x="396.5" y="143" class="val">32.9</text>
+<text x="322" y="173" class="lab" text-anchor="end">租金相對成本的倍數不下降</text>
+<rect x="330.0" y="159" width="119.0" height="20" rx="2" fill="#f47230" data-tip="租金相對成本的倍數不下降｜64.6 美元"/>
+<text x="455.0" y="173" class="val">64.6</text>
+<text x="322" y="203" class="lab" text-anchor="end">租金照公司營收指引校準、且倍數不下降</text>
+<rect x="330.0" y="189" width="435.8" height="20" rx="2" fill="#008a17" data-tip="租金照公司營收指引校準、且倍數不下降｜237 美元"/>
+<text x="771.8" y="203" class="val">237</text>
+<line x1="565.1" x2="565.1" y1="28" y2="214" class="ref"/><text x="570.1" y="24" class="refl">現價 128</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境目標價＝該情境的現金流折現與分部加總加權。後兩列是模型換掉租金假設後整本重算的加權目標價。長條顏色＝該數字對模型用現價（2026-11-20 收盤 127.79 美元）的評等；最新收盤是 144.76。公司營收指引是公司自己的說法（有利害關係），模型只列為敏感度案例。</p><p class="src">來源：Val 情境目標價列、結論各列；Sens 租金案例；Seg 租金 ÷ 持有成本列；Recon!B77、D79。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把量換掉、把租金假設換掉，評等會變嗎？</h2>
+<p class="take"><b>量怎麼換都不變：建得慢（新增速度低案 32.1、建置減半 27.7 美元）或照管理層說的建得快（43.8 美元），都是強力放空。</b>會改變評等的是租金假設：租金：相對成本的倍數不下降是 64.6 美元（−49.4%，放空）；租金：照指引校準且倍數不下降是 236.8 美元（+85.3%，強力買進）。<b>但模型現價已過期</b>：用最新收盤 144.76 美元算，會過線的只剩租金：照指引校準且倍數不下降（放空門檻由 63.9 變成 72.4 美元）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
 <text x="300.0" y="290" class="tick" text-anchor="middle">0</text>
@@ -131,7 +169,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>情境目標價＝該情境的現金流折現與分部加總各半。終值占比超過 100% 表示明確期（到 2032 年）的現金流現值合計是負的，價值全靠 2032 年以後。</p><p class="src">來源：Val 結論與 DCF 彙總、分部加總各列；CF 收支關卡。</p></details>
 </section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
-<p class="take">最大的一項不在圖上：<b>照營收指引校準且租金倍數不下降，目標價是基準的 7.2 倍</b>（圖 1）。其餘各項裡最大的是 四個晶片世代的持有成本同時取低／高（−54.2%／+113.4%）、租金倍數不下降（+96.6%）、持有成本、營運費用與投資成本一致取低／高（−16.1%／+53.1%）。目標價要多 94% 才會由強力放空升到放空。</p>
+<p class="take">最大的一項不在圖上：<b>照營收指引校準且租金倍數不下降，目標價是基準的 7.2 倍</b>（圖 1b）。其餘各項裡最大的是 四個晶片世代的持有成本同時取低／高（−54.2%／+113.4%）、租金倍數不下降（+96.6%）、持有成本、營運費用與投資成本一致取低／高（−16.1%／+53.1%）。目標價要多 94% 才會由強力放空升到放空。</p>
 <svg viewBox="0 0 860 324" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
 <text x="450.0" y="290" class="tick" text-anchor="middle">-100</text>
@@ -327,7 +365,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="727.6" y="64.3" width="62.0" height="271.7" rx="2" fill="#257de0" data-tip="年底名目算力｜2030｜13.5 GW"/>
 <text x="758.6" y="58.3" class="val" text-anchor="middle">13.5</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>量是 xAI 自己的名目算力（IT 口徑），不讀上游的產業總量。2026 年底＝公司指引中值；2027、2028 年按 2026 年第四季的投資速度年化；2029 年起新增量逐年收斂。三情境共用這條路徑。資料中心層讀數取自模型協調頁記載的 Wattonomics v0.3.3 快照值（模型不讀入）。量的高低對目標價的影響見圖 1：建得快目標價較高、資金缺口也較大。</p><p class="src">來源：Thesis 期末 SI 名目算力；Coord 資料中心層快照列。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>量是 xAI 自己的名目算力（IT 口徑），不讀上游的產業總量。2026 年底＝公司指引中值；2027、2028 年按 2026 年第四季的投資速度年化；2029 年起新增量逐年收斂。三情境共用這條路徑。資料中心層讀數取自模型協調頁記載的 Wattonomics v0.3.3 快照值（模型不讀入）。量的高低對目標價的影響見圖 1b：建得快目標價較高、資金缺口也較大。</p><p class="src">來源：Thesis 期末 SI 名目算力；Coord 資料中心層快照列。</p></details>
 </section><section class="card" id="c8">
 <div class="kind">圖 8</div><h2>租金相對成本的倍數：三個情境怎麼走？</h2>
 <p class="take">2026 年第四季三情境都是 1.87 倍（第三季實績校準）；到 2030 年樂觀 1.60、<b>基準 1.25</b>、保守 1.00 倍（保守＝租金只夠付持有成本）。這條路徑是全模型最承重的假設：倍數不下降，目標價是 64.6 美元：對模型現價 −49.4%（放空），對最新收盤 −55.3%（強力放空）。</p>
@@ -421,18 +459,18 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="48" class="lab">自由現金流（收支關卡口徑）</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#f2a600"/><text x="733" y="68" class="lab">新增舉債</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>收支關卡口徑＝營運現金 − 現金資本支出 − 融資租賃本金 − 以融資取得的設備；公司口徑（只扣現金資本支出）五年合計是 -193 十億美元。新增舉債＝現金低於模型設定的最低現金時補足。三個情境都需要舉債。照 Andy 定的收支關卡規則（不在這本模型內），收支不過的個股不列買進。</p><p class="src">來源：CF 收支關卡與情境 B 各列；Thesis SI 投資合計。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>收支關卡口徑＝營運現金 − 現金資本支出 − 融資租賃本金 − 以融資取得的設備；公司口徑（只扣現金資本支出）五年合計是 -193 十億美元。新增舉債＝現金低於模型設定的最低現金時補足。三個情境都需要舉債。照本專案的收支關卡規則（不在這本模型內），收支不過的個股不列買進。</p><p class="src">來源：CF 收支關卡與情境 B 各列；Thesis SI 投資合計。</p></details>
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
 <div class="kind">表 6</div><h2>模型和公司指引、和資料中心層對得起來嗎？</h2>
 <p class="take"><b>營收對不上公司指引：</b>2027 年第一季營收，模型 20.8 對公司指引中值 35 十億美元（模型低 40%；模型判讀：低於下緣）。照指引校準租金起點，目標價 46.3 美元，仍是強力放空；再加上倍數不下降才會到 237 美元。量：2026 年底模型 2.75 GW 對資料中心層 2.41 GW。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">2027 年第一季合併營收（十億美元）</td><td class="">20.8</td><td class="">35</td><td class="">公司法說指引中值；模型只拿來檢查、沒有硬套</td></tr><tr><td class="">2026 年底 xAI 名目算力（GW）</td><td class="">2.75</td><td class="">2.41</td><td class="">資料中心層（Wattonomics v0.3.3）讀數；模型用公司指引中值</td></tr><tr><td class="">加權目標價（美元）</td><td class="">32.9</td><td class="">245</td><td class="">市場共識目標價；只作對照</td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>公司指引是公司自己的說法（有利害關係）。模型選擇不把營收指引套進基準，而是列為檢查與敏感度案例；這是模型的判斷，是否改採指引校準屬 Andy 的決定（見第 9 節）。</p><p class="src">來源：Recon 第 5 節；Coord 資料中心層快照列；Sens 案例表。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>公司指引是公司自己的說法（有利害關係）。模型選擇不把營收指引套進基準，而是列為檢查與敏感度案例；這是模型的判斷，是否改採指引校準尚未決定（見第 9 節）。</p><p class="src">來源：Recon 第 5 節；Coord 資料中心層快照列；Sens 案例表。</p></details>
 </section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
 <div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
 <p class="take">模型版本 v0.2.13，狀態 CURRENT；566 格核對值全部為 0。<b>股價是舊的：</b>模型用 2026-11-20 收盤 127.79 美元，2026-12-11 收盤是 144.76 美元；用新股價算，上檔是 −77.3%，仍是強力放空。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本與狀態</td><td class="n">v0.2.13｜CURRENT</td></tr><tr><td class="">核對格</td><td class="n">566 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-11-20 收盤 127.79 美元</td></tr><tr><td class="">最新收盤</td><td class="n">2026-12-11 144.76 美元（上檔 −77.3%，強力放空）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的列（不含標明應為 1 的權重合計）。</p><p class="src">來源：各頁核對列；Sens 模型狀態；Val 現價；markets/prices/closes_latest.csv。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 63.9 美元（對最新收盤是 72.4），比現在多 94%。圖 1 列出的讀法裡，對模型現價會過線的：租金：相對成本的倍數不下降、租金：照指引校準且倍數不下降；對最新收盤只剩租金：照指引校準且倍數不下降。</li><li><b>租金</b>：xAI 對外出租每 GW 年營收相對持有成本的倍數，是否由 1.87 倍往下走。每季可由 SI 分部營收 ÷ 平均在役算力觀察。</li><li><b>營收指引</b>：公司 2027 年第一季營收是否達到指引；若達到，推論是租金起點或上線 GW 至少一項高於模型（模型對帳頁：兩者任一放大都可補足）。</li><li><b>資金</b>：新債的利率與額度、是否再發股；建置速度是否因資金受限而放慢。</li><li><b>每季可觀察</b>：季報的分部營收與調整後 EBITDA、資本支出、名目算力、Starlink 訂戶數。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>現價過期。</b>模型用 2026-11-20 收盤 127.79 美元，最新（2026-12-11）144.76 美元；評等不變。預設：下次換價時更新。</li><li><b>租金起點要不要照公司營收指引校準。</b>照指引校準，目標價 46.3 美元（強力放空）；模型現在只列為檢查。預設：維持，等 2027 年第一季實績。</li><li><b>自用算力的價值。</b>基準假設不賺不賠；只計成本是 21.5 美元。這是判斷題，屬 Andy 的決定。預設：維持。</li><li><b>量的對照。</b>模型的資料中心層讀數是 Wattonomics v0.3.3 的舊快照。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司 2026 年才上市；2023–2025 年實績是上市前的股本，每股盈餘不能與之後直接相比。</li><li>租金倍數的下降路徑、出租與自用的比例、自用算力的價值都是假設。</li><li>持有成本、每 GW 投資讀自 Tokenomics；持有成本取低值或高值（低約少三成、高約多五成）對目標價的影響很大（敏感度表）。</li><li>Starlink 與其他業務的同業倍數是判斷；與特斯拉的合併案不在模型內。</li><li>市場共識目標價與部分共識數字日期較舊，只作對照。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 63.9 美元（對最新收盤是 72.4），比現在多 94%。圖 1b 列出的讀法裡，對模型現價會過線的：租金：相對成本的倍數不下降、租金：照指引校準且倍數不下降；對最新收盤只剩租金：照指引校準且倍數不下降。</li><li><b>租金</b>：xAI 對外出租每 GW 年營收相對持有成本的倍數，是否由 1.87 倍往下走。每季可由 SI 分部營收 ÷ 平均在役算力觀察。</li><li><b>營收指引</b>：公司 2027 年第一季營收是否達到指引；若達到，推論是租金起點或上線 GW 至少一項高於模型（模型對帳頁：兩者任一放大都可補足）。</li><li><b>資金</b>：新債的利率與額度、是否再發股；建置速度是否因資金受限而放慢。</li><li><b>每季可觀察</b>：季報的分部營收與調整後 EBITDA、資本支出、名目算力、Starlink 訂戶數。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>現價過期。</b>模型用 2026-11-20 收盤 127.79 美元，最新（2026-12-11）144.76 美元；評等不變。預設：下次換價時更新。</li><li><b>租金起點要不要照公司營收指引校準。</b>照指引校準，目標價 46.3 美元（強力放空）；模型現在只列為檢查。預設：維持，等 2027 年第一季實績。</li><li><b>自用算力的價值。</b>基準假設不賺不賠；只計成本是 21.5 美元。這是判斷題，尚未決定。預設：維持。</li><li><b>量的對照。</b>模型的資料中心層讀數是 Wattonomics v0.3.3 的舊快照。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司 2026 年才上市；2023–2025 年實績是上市前的股本，每股盈餘不能與之後直接相比。</li><li>租金倍數的下降路徑、出租與自用的比例、自用算力的價值都是假設。</li><li>持有成本、每 GW 投資讀自 Tokenomics；持有成本取低值或高值（低約少三成、高約多五成）對目標價的影響很大（敏感度表）。</li><li>Starlink 與其他業務的同業倍數是判斷；與特斯拉的合併案不在模型內。</li><li>市場共識目標價與部分共識數字日期較舊，只作對照。</li></ul></div>
 <footer>資料：spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

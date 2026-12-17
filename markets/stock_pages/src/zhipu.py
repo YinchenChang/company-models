@@ -74,7 +74,7 @@ g26 = calc("表1", "營收年增 2026", rev[1] / rev[0] - 1, "Funding 營收淨�
 # ───────── 1 命題 ─────────
 intro = ("模型的命題（和 OpenAI 模型同一句）：智譜每 GW 算力一年帶來的營收，能不能付得起每 GW 一年的全部成本；不能的話，缺口要多少外部資金。智譜的算力是租來的；營收來自程式開發訂閱（Coding Plan）、API 按量計費與企業本地化部署。"
          "金額為人民幣億元；股價與目標價為港元；會計年度＝日曆年。")
-c1 = card("c1", "圖 1", "把量換掉、把關鍵假設換掉，評等會變嗎？",
+c1 = card("c1", "圖 1b", "把量換掉、把關鍵假設換掉，評等會變嗎？",
           f"<b>不會。圖上每一種讀法都落在 {fmt(min(v for _, v in cases), 0)}～{fmt(max(v for _, v in cases), 0)} {UN}，都是{rate}。</b>原因：三個情境的現金流折現都是負的，模型以帳上淨現金（每股約 {fmt(ncps_hk, 0)} {UN}）當下限；需求多一點少一點，只動到同業比較那一半。升到放空要 {fmt(tp_up, 0)} {UN}（多 {pct(need, 0)}）。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 0)}"), ml=300)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
@@ -88,7 +88,7 @@ props = [["營收", f"⁠2025 年 {fmt(rev[0], 1)} → 2026 年 {fmt(rev[1], 1)}
 t1 = tcard("t1", "表 1", "模型的命題拆成哪幾項？每一項怎麼設？",
            f"核心問題的答案：<b>不能。營收對全成本的覆蓋率 2026 年 {fmt(cov[1], 2)} 倍，最高 {fmt(max(cov), 2)} 倍，到 2030 年都不到 1 倍</b>；但 2026 年已募得 {fmt(raised, 0)} {MU}，模型期間內現金夠用。",
            table(["命題的一項", "基準情境怎麼設", "依據與疑點"], props, num_from=9), "標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。", "Funding、Cost、Val 各列。")
-sec1 = sec("s1", "1　命題與核心問題", intro) + c1 + t1
+sec1 = sec("s1", "1　命題與核心問題", intro) + "@@C0@@" + c1 + t1
 
 # ───────── 2 估值 ─────────
 ratio = calc("圖2", "共識 ÷ 模型目標價", tp_cons / tp, "市場共識目標價 ÷ 加權目標價")
@@ -201,20 +201,28 @@ limits = box("模型的已知限制", [
     "歷史年度的稅前利益、所得稅與每股盈餘公司未以經調整口徑揭露。"])
 sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 
+cash_sh = calc("圖1", "每股淨現金 ÷ 現價", ncps_hk / px, "淨現金每股（港元）÷ 現價")
+ways0 = [("同業（MiniMax）的營收倍數", mult), ("現價對共識營收的倍數", c_mult), ("現價對本模型營收的倍數", i_mult)]
+c0 = card("c0", "圖 1｜本頁最重要的一張", "現價要成立，營收倍數要幾倍？",
+          f"<b>以本模型的營收算要 {fmt(i_mult, 1)} 倍，以市場共識營收算也要 {fmt(c_mult, 1)} 倍；模型採用的同業只有 MiniMax 一家，是 {fmt(mult, 2)} 倍（以共識營收計）。</b>同口徑比，現價是同業的 {fmt(c_rel, 1)} 倍。看空的理由：現價 {fmt(px, 0)} {UN}裡只有約 {fmt(ncps_hk, 0)} {UN}是帳上淨現金（{pct(cash_sh, 0)}），其餘都要靠未來（淨現金以股權成本推到 12 個月後是 {fmt(tp_dcf, 0)} {UN}）；而模型裡營收到 2030 年都付不起全成本（覆蓋率最高 {fmt(max(cov), 2)} 倍），現金流折現是負的。照同業倍數算，同業比較每股 {fmt(tp_cmp, 0)} {UN}，和現金流折現（負值，改取上述淨現金下限）各半得 {fmt(tp, 0)} {UN}。",
+          hbar_chart(ways0, "倍（企業價值 ÷ 未來 12 個月營收）", colors=["#9aa0a6", RCOL[rate], "#191919"], ml=260),
+          f"企業價值＝市值減淨現金。未來 12 個月營收：本模型 {fmt(n_mod, 0)}、共識 {fmt(c_ntm, 0)} {MU}。同業只有 {fmt(npeer, 0)} 家（MiniMax），倍數的代表性有限。本模型的未來 12 個月營收不到共識的一半，這是模型與市場最大的分歧；即使照共識營收，倍數仍高於同業。",
+          "Val 同業倍數列、C153:C155；RevDCF 現價隱含倍數列；Val 淨現金每股。")
+sec1 = sec1.replace("@@C0@@", c0)
 # ───────── 橫幅、重點觀察 ─────────
 banner = (f"<p>智譜現價 {fmt(px, 0)} {UN}（{px_date}" + ("" if SAMEPX else f"；最新 {fmt(px2, 0)}") + f"），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。現金流折現三個情境都是負的，取淨現金當下限；營收到 2030 年都付不起全成本（覆蓋率最高 {fmt(max(cov), 2)} 倍）。"
           f"已募得的現金夠用到 2030 年。</p>")
 assert textlen(banner) <= 200, textlen(banner)
-obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，比現價低 {pct(-up, 1)}" + ("" if SAMEPX else f"；用最新股價 {fmt(px2, 0)} {UN}算是 {spct(up2)}，也是{rate2}") + "。",
-       f"<b>量換了，評等不變。</b>這一檔的量是 token 需求，不是資料中心 GW。需求取低端 {fmt(c_dlo, 0)}、高端 {fmt(c_dhi, 0)} {UN}，都是{rate}。",
-       f"<b>目標價大半是帳上現金。</b>每股淨現金約 {fmt(ncps_hk, 0)} {UN}；現金流折現是負的，取它當下限，所以敏感度幾乎推不動目標價。",
+obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，比現價低 {pct(-up, 1)}" + ("" if SAMEPX else f"；用最新股價 {fmt(px2, 0)} {UN}算是 {spct(up2)}，也是{rate2}") + f"。升到放空要 {fmt(tp_up, 0)} {UN}。",
+       f"<b>為什麼看空：現價要的營收倍數高於同業，而模型的營收又比共識低。</b>以共識營收計 {fmt(c_mult, 1)} 倍，同業 {fmt(mult, 2)} 倍（同口徑，{fmt(c_rel, 1)} 倍）；以本模型營收計 {fmt(i_mult, 1)} 倍。現價裡每股淨現金只有約 {fmt(ncps_hk, 0)} {UN}。",
        f"<b>營收付不起成本。</b>覆蓋率 2026 年 {fmt(cov[1], 2)}、2028 年 {fmt(cov[3], 2)}、2030 年 {fmt(cov[5], 2)} 倍；經調整淨損 2026 年 {fmt(-p_ni[3], 0)} → 2030 年 {fmt(-p_ni[7], 0)} {MU}。",
-       f"<b>但短期不缺錢。</b>2026 年到位 {fmt(raised, 0)} {MU}，2030 年底還剩 {fmt(cash[5], 0)}。股價要成立，營收倍數以共識營收計是 {fmt(c_mult, 1)} 倍（同業 {fmt(mult, 2)} 倍）；以本模型營收計是 {fmt(i_mult, 1)} 倍。"]
+       f"<b>量換了評等不變，短期也不缺錢。</b>需求取低端 {fmt(c_dlo, 0)}、高端 {fmt(c_dhi, 0)} {UN}，都是{rate}。2026 年到位 {fmt(raised, 0)} {MU}，2030 年底還剩 {fmt(cash[5], 0)}。",
+       f"<b>最需要觀察：</b>半年報的營收（模型未來 12 個月 {fmt(n_mod, 0)}、共識 {fmt(c_ntm, 0)} {MU}，哪一邊對）與毛利率；Coding Plan 訂閱數與 API 單價；有沒有新的上市同業可以比倍數。"]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 tiles = [("現價（模型用）", fmt(px, 0), UN, f"{px_date} 收盤" + ("" if SAMEPX else f"；最新 {fmt(px2, 0)}")), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, "取淨現金下限"),
          ("同業比較", fmt(tp_cmp, 0), UN, f"營收倍數 {fmt(mult, 2)} 倍"), ("2030 年覆蓋率", fmt(cov[5], 2), "倍", "營收 ÷ 全成本"), ("變成放空的目標價", fmt(tp_up, 0), UN, f"還差 {pct(need, 0)}")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：人民幣億元；股價：港元"
+sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：人民幣億元；股價：港元"
 foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")
