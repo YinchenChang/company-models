@@ -1322,7 +1322,13 @@ def main():
 
 if __name__ == "__main__":
     sys.setrecursionlimit(1000000)
-    threading.stack_size(512 * 1024 * 1024)
+    # 2026-12-17 Gemini S01-804-01：Windows 的 Python 可能拒絕 512 MB 堆疊（ValueError），依序退到 128、64 MB
+    for _mb in (512, 128, 64):
+        try:
+            threading.stack_size(_mb * 1024 * 1024)
+            break
+        except (ValueError, RuntimeError):
+            continue
     rc = []
     t = threading.Thread(target=lambda: rc.append(main()))
     t.start()

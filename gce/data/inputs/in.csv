@@ -41,14 +41,14 @@ fpe,19.57,x,Interested-party,,,https://stockanalysis.com/quote/tpe/2368/,,前瞻
 cons_feps,=px/fpe,NT$,Derived,,,stockanalysis 前瞻 P/E 19.57（2026-10-22）,,共識前瞻 12 月 EPS（現價 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
 cons_tp,1554,NT$,Interested-party,,,"https://stockanalysis.com/quote/tpe/2368/forecast/：9 位分析師（S&P Global）平均 1,554、中位數 1,610、區間 850–1,955（頁面時間 2026-09-04）",,市場共識目標價（賣方平均）,"外資 1,310（technews 2026-05-13）",source
 nim_avg,=PL!G39*0.8,%,Assumed,,,工作單 2026-10-25：找不到十年平均時用最後一年 × 0.8；本值＝情境 C FY2029 淨利率 × 0.8（公式於建置時連結）,,十年平均淨利率替代值（2016–2020 營收與淨利未找到；依工作單以情境最後一年 × 0.8）,參考：FY2021–25 五年平均 13.4%（stockanalysis：11.0%、13.9%、11.7%、14.4%、16.0%）,value
-tp_g,0.04,%,Assumed（Andy 可改）,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,tag
-tp_w_dcf,0.5,%,Assumed（Andy 可改）,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,tag
-fade_gA,=tp_g+0.02,%,Assumed（Andy 可改）,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,tag
-fade_gB,=tp_g,%,Assumed（Andy 可改）,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,tag
-fade_gC,=tp_g-0.02,%,Assumed（Andy 可改）,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,tag
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.3 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
 fade_mA,=PL!G13,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
-fade_mB,=(PL!G26+nim_avg)/2,%,Assumed（Andy 可改）,,,PL 頁情境 B FY2029、In 頁 nim_avg（十年平均未找到）,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均替代值的中點）,—,value;tag
-fade_mC,=nim_avg,%,Assumed（Andy 可改）,,,In 頁 nim_avg（十年平均未找到，用情境 C FY2029 × 0.8）,,情境 C：FY2032 淨利率收斂目標（＝十年平均替代值 nim_avg）,—,tag
+fade_mB,=(PL!G26+nim_avg)/2,%,Assumed,,,PL 頁情境 B FY2029、In 頁 nim_avg（十年平均未找到）,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均替代值的中點）,—,value
+fade_mC,=nim_avg,%,Assumed,,,In 頁 nim_avg（十年平均未找到，用情境 C FY2029 × 0.8）,,情境 C：FY2032 淨利率收斂目標（＝十年平均替代值 nim_avg）,—,
 beta_u,1.683,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定，取代 Damodaran 表）：TW PCB／載板／CCL 同業 10 家（3037 8046 3189 2383 6274 2368 2313 3044 4958 6213），對 台灣加權指數 ^TWII 迴歸、Hamada 去槓桿、現金修正後中位數 2.02；Blume 調整 0.67 × 2.02＋0.33＝1.683,,產業無槓桿 β：自算 TW PCB／載板／CCL 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。v0.3.1 起 Sens 低／高＝β_u ∓ beta_du（取代中位數 × 0.8 再 Blume／Blume 前中位數）,source
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
