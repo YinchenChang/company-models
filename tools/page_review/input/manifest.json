@@ -1,315 +1,315 @@
 [
  {
   "name": "AMD",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "AMD.html",
   "ledger": "AMD_登錄清單.json",
   "wb": "amd/dist/20261216_AMD模型_v0.4.11.xlsx"
  },
  {
   "name": "ASML",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "ASML.html",
   "ledger": "ASML_登錄清單.json",
   "wb": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx"
  },
  {
   "name": "Advantest",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Advantest.html",
   "ledger": "Advantest_登錄清單.json",
   "wb": "advantest/dist/20261207_Advantest個股模型_v0.7.8.xlsx"
  },
  {
   "name": "Alphabet",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Alphabet.html",
   "ledger": "Alphabet_登錄清單.json",
   "wb": "alphabet/dist/20261206_Alphabet個股模型_v0.3.13.xlsx"
  },
  {
   "name": "Amazon",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Amazon.html",
   "ledger": "Amazon_登錄清單.json",
   "wb": "amazon/dist/20261206_Amazon個股模型_v0.3.11.xlsx"
  },
  {
   "name": "Anthropic",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Anthropic.html",
   "ledger": "Anthropic_登錄清單.json",
   "wb": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
  },
  {
   "name": "Arista",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Arista.html",
   "ledger": "Arista_登錄清單.json",
   "wb": "arista/dist/20261121_Arista個股模型_v0.5.7.xlsx"
  },
  {
   "name": "Arm",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Arm.html",
   "ledger": "Arm_登錄清單.json",
   "wb": "arm/dist/20261216_Arm個股模型_v0.3.9.xlsx"
  },
  {
   "name": "Broadcom",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Broadcom.html",
   "ledger": "Broadcom_登錄清單.json",
   "wb": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
  },
  {
   "name": "CoreWeave",
-  "ver": "v1.2",
+  "ver": "v1.3",
   "html": "CoreWeave.html",
   "ledger": "CoreWeave_登錄清單.json",
   "wb": "coreweave/dist/20261207_CoreWeave個股模型_v5.0.8.xlsx"
  },
  {
   "name": "Credo",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Credo.html",
   "ledger": "Credo_登錄清單.json",
   "wb": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
  },
  {
   "name": "Disco",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Disco.html",
   "ledger": "Disco_登錄清單.json",
   "wb": "disco/dist/20261207_Disco模型_v0.3.8.xlsx"
  },
  {
   "name": "Intel",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Intel.html",
   "ledger": "Intel_登錄清單.json",
   "wb": "intc/dist/20261121_英特爾個股模型_v0.1.1.xlsx"
  },
  {
   "name": "Kioxia",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Kioxia.html",
   "ledger": "Kioxia_登錄清單.json",
   "wb": "kioxia/dist/20261207_Kioxia個股模型_v0.5.8.xlsx"
  },
  {
   "name": "Marvell",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Marvell.html",
   "ledger": "Marvell_登錄清單.json",
   "wb": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
  },
  {
   "name": "Microsoft",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Microsoft.html",
   "ledger": "Microsoft_登錄清單.json",
   "wb": "microsoft/dist/20261206_Microsoft個股模型_v0.3.12.xlsx"
  },
  {
   "name": "NVIDIA",
-  "ver": "v1.2",
+  "ver": "v1.3",
   "html": "NVIDIA.html",
   "ledger": "NVIDIA_登錄清單.json",
   "wb": "nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx"
  },
  {
   "name": "Nebius",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Nebius.html",
   "ledger": "Nebius_登錄清單.json",
   "wb": "nebius/dist/20261207_Nebius個股模型_v0.6.6.xlsx"
  },
  {
   "name": "OpenAI",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "OpenAI.html",
   "ledger": "OpenAI_登錄清單.json",
   "wb": "openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx"
  },
  {
   "name": "SK海力士",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "SK海力士.html",
   "ledger": "SK海力士_登錄清單.json",
   "wb": "skhynix/dist/20261121_SK海力士個股模型_v0.7.9.xlsx"
  },
  {
   "name": "SpaceX",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "SpaceX.html",
   "ledger": "SpaceX_登錄清單.json",
   "wb": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
  },
  {
   "name": "Supermicro",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Supermicro.html",
   "ledger": "Supermicro_登錄清單.json",
   "wb": "smci/dist/20261206_美超微個股模型_v0.3.10.xlsx"
  },
  {
   "name": "Tesla",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Tesla.html",
   "ledger": "Tesla_登錄清單.json",
   "wb": "physical_ai/tesla/dist/20261202_Tesla個股模型_v0.5.xlsx"
  },
  {
   "name": "Vertiv",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "Vertiv.html",
   "ledger": "Vertiv_登錄清單.json",
   "wb": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
  },
  {
   "name": "三星電子",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "三星電子.html",
   "ledger": "三星電子_登錄清單.json",
   "wb": "samsung/dist/20261121_三星電子個股模型_v0.5.7.xlsx"
  },
  {
   "name": "世界先進",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "世界先進.html",
   "ledger": "世界先進_登錄清單.json",
   "wb": "vis/dist/20261205_世界先進個股模型_v0.3.4.xlsx"
  },
  {
   "name": "中際旭創",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "中際旭創.html",
   "ledger": "中際旭創_登錄清單.json",
   "wb": "innolight/dist/20261207_中際旭創個股模型_v0.4.8.xlsx"
  },
  {
   "name": "創意",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "創意.html",
   "ledger": "創意_登錄清單.json",
   "wb": "guc/dist/20261121_創意個股模型_v0.3.7.xlsx"
  },
  {
   "name": "台光電",
-  "ver": "v1.2",
+  "ver": "v1.3",
   "html": "台光電.html",
   "ledger": "台光電_登錄清單.json",
   "wb": "emc/dist/20261206_台光電個股模型_v0.5.7.xlsx"
  },
  {
   "name": "台燿",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "台燿.html",
   "ledger": "台燿_登錄清單.json",
   "wb": "tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx"
  },
  {
   "name": "台積電",
-  "ver": "v1.2",
+  "ver": "v1.3",
   "html": "台積電.html",
   "ledger": "台積電_登錄清單.json",
   "wb": "tsmc/dist/20261121_台積電個股模型_v0.5.7.xlsx"
  },
  {
   "name": "大聯大",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "大聯大.html",
   "ledger": "大聯大_登錄清單.json",
   "wb": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
  },
  {
   "name": "奇鋐",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "奇鋐.html",
   "ledger": "奇鋐_登錄清單.json",
   "wb": "avc/dist/20261206_奇鋐個股模型_v0.3.10.xlsx"
  },
  {
   "name": "廣達",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "廣達.html",
   "ledger": "廣達_登錄清單.json",
   "wb": "quanta/dist/20261121_廣達個股模型_v0.4.11.xlsx"
  },
  {
   "name": "應用材料",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "應用材料.html",
   "ledger": "應用材料_登錄清單.json",
   "wb": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
  },
  {
   "name": "日月光",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "日月光.html",
   "ledger": "日月光_登錄清單.json",
   "wb": "ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx"
  },
  {
   "name": "旺矽",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "旺矽.html",
   "ledger": "旺矽_登錄清單.json",
   "wb": "mpi/dist/20261207_旺矽個股模型_v0.2.9.xlsx"
  },
  {
   "name": "智譜",
-  "ver": "v1.0",
+  "ver": "v1.1",
   "html": "智譜.html",
   "ledger": "智譜_登錄清單.json",
   "wb": "zhipu/dist/20261213_智譜個股模型_v0_1_9.xlsx"
  },
  {
   "name": "緯創",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "緯創.html",
   "ledger": "緯創_登錄清單.json",
   "wb": "wistron/dist/20261121_緯創個股模型_v0.4.9.xlsx"
  },
  {
   "name": "緯穎",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "緯穎.html",
   "ledger": "緯穎_登錄清單.json",
   "wb": "wiwynn/dist/20261207_緯穎個股模型_v0.2.10.xlsx"
  },
  {
   "name": "美光",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "美光.html",
   "ledger": "美光_登錄清單.json",
   "wb": "micron/dist/20261204_美光個股模型_v0.5.8.xlsx"
  },
  {
   "name": "聯發科",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "聯發科.html",
   "ledger": "聯發科_登錄清單.json",
   "wb": "mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx"
  },
  {
   "name": "金像電",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "金像電.html",
   "ledger": "金像電_登錄清單.json",
   "wb": "gce/dist/20261206_金像電個股模型_v0.3.8.xlsx"
  },
  {
   "name": "雙鴻",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "雙鴻.html",
   "ledger": "雙鴻_登錄清單.json",
   "wb": "auras/dist/20261206_雙鴻個股模型_v0.2.10.xlsx"
  },
  {
   "name": "韓美半導體",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "韓美半導體.html",
   "ledger": "韓美半導體_登錄清單.json",
   "wb": "hanmi/dist/20261207_韓美半導體個股模型_v0.4.8.xlsx"
@@ -323,14 +323,14 @@
  },
  {
   "name": "高力",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "高力.html",
   "ledger": "高力_登錄清單.json",
   "wb": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
  },
  {
   "name": "鴻海",
-  "ver": "v1.1",
+  "ver": "v1.2",
   "html": "鴻海.html",
   "ledger": "鴻海_登錄清單.json",
   "wb": "foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx"

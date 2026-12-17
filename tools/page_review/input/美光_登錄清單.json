@@ -681,6 +681,195 @@
  {
   "page": "美光",
   "fig": "表1",
+  "label": "Path 季指數 N5",
+  "value": 5.5104813532213,
+  "source": "Path!N5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 O5",
+  "value": 4.13286101491598,
+  "source": "Path!O5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 P5",
+  "value": 3.51293186267858,
+  "source": "Path!P5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 Q5",
+  "value": 3.16163867641072,
+  "source": "Path!Q5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 J5",
+  "value": 6.57950639293213,
+  "source": "Path!J5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 K5",
+  "value": 6.90848171257874,
+  "source": "Path!K5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 L5",
+  "value": 7.04665134683031,
+  "source": "Path!L5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 M5",
+  "value": 6.48291923908389,
+  "source": "Path!M5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "一般 DRAM 會計年度均價比 FY2028 − 1",
+  "value": -0.3960256330485694,
+  "source": "本頁計算：AVERAGE(Path!N5:Q5) ÷ AVERAGE(Path!J5:M5) − 1"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 N9",
+  "value": 4.60024219413281,
+  "source": "Path!N9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 O9",
+  "value": 3.22016953589297,
+  "source": "Path!O9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 P9",
+  "value": 2.41512715191973,
+  "source": "Path!P9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 Q9",
+  "value": 1.93210172153578,
+  "source": "Path!Q9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 J9",
+  "value": 5.96566318359375,
+  "source": "Path!J9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 K9",
+  "value": 6.26394634277344,
+  "source": "Path!K9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 L9",
+  "value": 6.38922526962891,
+  "source": "Path!L9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 M9",
+  "value": 5.75030274266602,
+  "source": "Path!M9"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "NAND 會計年度均價比 FY2028 − 1",
+  "value": -0.5006946559279298,
+  "source": "本頁計算：AVERAGE(Path!N9:Q9) ÷ AVERAGE(Path!J9:M9) − 1"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 J5",
+  "value": 6.57950639293213,
+  "source": "Path!J5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 K5",
+  "value": 6.90848171257874,
+  "source": "Path!K5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 L5",
+  "value": 7.04665134683031,
+  "source": "Path!L5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 M5",
+  "value": 6.48291923908389,
+  "source": "Path!M5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 F5",
+  "value": 1.617890625,
+  "source": "Path!F5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 G5",
+  "value": 3.15488671875,
+  "source": "Path!G5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 H5",
+  "value": 5.06359318359375,
+  "source": "Path!H5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "Path 季指數 I5",
+  "value": 5.84845012705078,
+  "source": "Path!I5"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
+  "label": "一般 DRAM 會計年度均價比 FY2027 − 1",
+  "value": 0.7225290162215126,
+  "source": "本頁計算：AVERAGE(Path!J5:M5) ÷ AVERAGE(Path!F5:I5) − 1"
+ },
+ {
+  "page": "美光",
+  "fig": "表1",
   "label": "基準每股盈餘 2028 ÷ 2027 − 1",
   "value": -0.3093547887515712,
   "source": "本頁計算：PL EPS（情境 B）"

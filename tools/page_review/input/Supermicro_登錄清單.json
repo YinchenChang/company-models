@@ -2164,6 +2164,76 @@
  },
  {
   "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 21.972,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 39.063,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 82.0,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 119.568203860058,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 155.531178490045,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 21.972,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 39.063,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 72.0,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 70.8195034114364,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Supermicro",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 71.2843543242105,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Supermicro",
   "fig": "圖 8",
   "label": "AI GPU 平台營收（情境 A） FY2025",
   "value": 15.3804,

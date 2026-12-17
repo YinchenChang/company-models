@@ -2375,6 +2375,20 @@
  {
   "page": "Anthropic",
   "fig": "表6",
+  "label": "模型 2026 年底 GW 近似（本年＋次年年均供給）÷ 2",
+  "value": 6.64216095811476,
+  "source": "Compute!E173"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表6",
+  "label": "資料中心層配置（2026 年平均）",
+  "value": 1.3315,
+  "source": "Coord!D39"
+ },
+ {
+  "page": "Anthropic",
+  "fig": "表6",
   "label": "Wattonomics 快照版本",
   "value": "v0.3.5｜20261115_Wattonomics_v0.3.5.xlsx",
   "source": "Coord!C18"

@@ -38,26 +38,26 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>Kioxia（鎧俠）（285A JP）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.1（從底層資料重做；12-16 改讀 Wattonomics v0.4.0 下修後的資料）｜模型 v0.5.8｜現價日 2026-12-11｜金額：日圓；會計年度是 4 月到隔年 3 月（FY2026＝2026年4月至2027年3月）</p></header>
+<header><h1>Kioxia（鎧俠）（285A JP）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.5.8｜現價日 2026-12-11｜金額：日圓；會計年度是 4 月到隔年 3 月（FY2026＝2026年4月至2027年3月）</p></header>
 <div class="banner"><span class="rt">強力買進</span><p>Kioxia現價 8,750 日圓（2026-12-11），模型加權目標價 <b>13,675 日圓（+56.3%）</b>，強力買進。現金流折現 14,264、同業比較 13,086，都高於現價。把量換成資料中心層較低的讀數是 13,109 日圓，變成買進。基準每股盈餘 FY2026 3,549 → FY2028 1,265 日圓。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">8,750 <span class="u">日圓</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">13,675 <span class="u">日圓</span></div><div class="n">上檔 +56.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">14,264 <span class="u">日圓</span></div><div class="n">+63%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">13,086 <span class="u">日圓</span></div><div class="n">沒有歷史倍數調整</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">13,109 <span class="u">日圓</span></div><div class="n">+49.8%｜買進</div></div></div>
 <div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 13,675 日圓，比現價高 56.3%。評等邊界：往下到買進是 13,125 日圓（少 4.0%）。</li><li><b>量換低，評等會變。</b>改用資料中心層讀數，目標價 13,109 日圓（−4.1%），比現價高 49.8%，由強力買進變成買進。</li><li><b>AI 相關 SSD的比重。</b>AI 相關 SSD占營收 FY2026 38% → FY2028 44%；AI 相關 SSD營收兩年 −50%。</li><li><b>每股盈餘。</b>基準情境 FY2026 3,549 → FY2027 4,168 → FY2028 1,265 日圓；現價是 FY2027 的 2.1 倍。</li><li><b>毛利率。</b>FY2025 實績 43.3% → 基準情境 FY2027 83.3% → FY2028 63.1%。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
 <h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Kioxia 是 NAND 快閃記憶體廠；盈餘由 NAND 合約價的循環、AI 推論帶動的企業級 SSD 位元與日圓匯率決定（營收以美元計、成本以日圓計）。量與價讀自記憶體市場層。會計年度是 4 月到隔年 3 月（FY2026＝2026年4月至2027年3月）；金額為日圓。</p><section class="card" id="c1">
 <div class="kind">圖 1</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
-<p class="take"><b>會變：改用資料中心層較低的讀數，目標價 13,675 → 13,109 日圓（−4.1%），比現價高 49.8%，由強力買進變成買進。</b>圖上測過的讀法裡會改變評等的：量：改用資料中心層讀數（基準、保守下修）是 13,109 日圓（+49.8%，買進）。</p>
-<svg viewBox="0 0 860 288" role="img">
-<line x1="300.0" x2="300.0" y1="34" y2="244" class="grid zero"/>
-<text x="300.0" y="260" class="tick" text-anchor="middle">0</text>
-<line x1="422.5" x2="422.5" y1="34" y2="244" class="grid"/>
-<text x="422.5" y="260" class="tick" text-anchor="middle">5,000</text>
-<line x1="545.0" x2="545.0" y1="34" y2="244" class="grid"/>
-<text x="545.0" y="260" class="tick" text-anchor="middle">10,000</text>
-<line x1="667.5" x2="667.5" y1="34" y2="244" class="grid"/>
-<text x="667.5" y="260" class="tick" text-anchor="middle">15,000</text>
-<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
-<text x="790.0" y="260" class="tick" text-anchor="middle">20,000</text>
-<text x="790" y="280" class="unit" text-anchor="end">單位：日圓</text>
+<p class="take"><b>會變：改用資料中心層較低的讀數，目標價 13,675 → 13,109 日圓（−4.1%），比現價高 49.8%，由強力買進變成買進。</b>圖上測過的讀法裡會改變評等的：量：改用資料中心層讀數（基準、保守下修）是 13,109 日圓（+49.8%，買進）；營運單項：NAND 價格（低案）是 10,590 日圓（+21.0%，中立）；營運單項：Kioxia 份額 ×0.9是 12,111 日圓（+38.4%，買進）。</p>
+<svg viewBox="0 0 860 318" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
+<text x="300.0" y="290" class="tick" text-anchor="middle">0</text>
+<line x1="422.5" x2="422.5" y1="34" y2="274" class="grid"/>
+<text x="422.5" y="290" class="tick" text-anchor="middle">5,000</text>
+<line x1="545.0" x2="545.0" y1="34" y2="274" class="grid"/>
+<text x="545.0" y="290" class="tick" text-anchor="middle">10,000</text>
+<line x1="667.5" x2="667.5" y1="34" y2="274" class="grid"/>
+<text x="667.5" y="290" class="tick" text-anchor="middle">15,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="274" class="grid"/>
+<text x="790.0" y="290" class="tick" text-anchor="middle">20,000</text>
+<text x="790" y="310" class="unit" text-anchor="end">單位：日圓</text>
 <text x="292" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
 <rect x="300.0" y="39" width="335.0" height="20" rx="2" fill="#008a17" data-tip="模型目標價（三情境加權）｜13,675 日圓"/>
 <text x="641.0" y="53" class="val">13,675</text>
@@ -70,18 +70,21 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="292" y="143" class="lab" text-anchor="end">營運單項：Kioxia 份額 ×1.1</text>
 <rect x="300.0" y="129" width="374.5" height="20" rx="2" fill="#008a17" data-tip="營運單項：Kioxia 份額 ×1.1｜15,286 日圓"/>
 <text x="680.5" y="143" class="val">15,286</text>
-<text x="292" y="173" class="lab" text-anchor="end">折現率低一個百分點</text>
-<rect x="300.0" y="159" width="342.5" height="20" rx="2" fill="#008a17" data-tip="折現率低一個百分點｜13,981 日圓"/>
-<text x="648.5" y="173" class="val">13,981</text>
-<text x="292" y="203" class="lab" text-anchor="end">折現率高一個百分點</text>
-<rect x="300.0" y="189" width="328.4" height="20" rx="2" fill="#008a17" data-tip="折現率高一個百分點｜13,406 日圓"/>
-<text x="634.4" y="203" class="val">13,406</text>
-<text x="292" y="233" class="lab" text-anchor="end">改用美元利率折現</text>
-<rect x="300.0" y="219" width="325.4" height="20" rx="2" fill="#008a17" data-tip="改用美元利率折現｜13,280 日圓"/>
-<text x="631.4" y="233" class="val">13,280</text>
-<line x1="514.4" x2="514.4" y1="28" y2="244" class="ref"/><text x="519.4" y="24" class="refl">現價 8,750</text>
-</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（日圓）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">13,675</td><td class="n">+56.3%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">量：改用資料中心層讀數（基準、保守下修）</td><td class="n">13,109</td><td class="n">+49.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">營運單項：NAND 價格（高案）</td><td class="n">16,948</td><td class="n">+93.7%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">營運單項：Kioxia 份額 ×1.1</td><td class="n">15,286</td><td class="n">+74.7%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率低一個百分點</td><td class="n">13,981</td><td class="n">+59.8%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率高一個百分點</td><td class="n">13,406</td><td class="n">+53.2%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">改用美元利率折現</td><td class="n">13,280</td><td class="n">+51.8%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
-<details><summary>怎麼算的、資料從哪來</summary><p>每一列都是換掉該項輸入後的結果（多數取自模型的重算；「同業比較不加歷史倍數調整」是本頁用模型的未調整值、照同樣權重算出）（長條顏色＝該讀法的評等）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。「資料中心層讀數」＝把日曆年 2027–2029 年的產業部署量由 Siliconomics 基準換成 Wattonomics 換算值（日曆年 2028 年為基準的 0.78 倍），只下修基準與保守情境，樂觀情境不變，其餘不動。「營運單項」取自模型的目標價敏感度表（一次只改一項；低案、高案指輸入值的低與高，圖上取影響較大的一側）。</p><p class="src">來源：Val!B49、Val!B24、Val!B34；Coord 兩讀數目標價；Sens 目標價參數表與「加權目標價相對基準」表；In!E74、In!E94。</p></details>
+<text x="292" y="173" class="lab" text-anchor="end">營運單項：NAND 價格（低案）</text>
+<rect x="300.0" y="159" width="259.5" height="20" rx="2" fill="#9aa0a6" data-tip="營運單項：NAND 價格（低案）｜10,590 日圓"/>
+<text x="565.5" y="173" class="val">10,590</text>
+<text x="292" y="203" class="lab" text-anchor="end">營運單項：Kioxia 份額 ×0.9</text>
+<rect x="300.0" y="189" width="296.7" height="20" rx="2" fill="#00b894" data-tip="營運單項：Kioxia 份額 ×0.9｜12,111 日圓"/>
+<text x="602.7" y="203" class="val">12,111</text>
+<text x="292" y="233" class="lab" text-anchor="end">折現率低一個百分點</text>
+<rect x="300.0" y="219" width="342.5" height="20" rx="2" fill="#008a17" data-tip="折現率低一個百分點｜13,981 日圓"/>
+<text x="648.5" y="233" class="val">13,981</text>
+<text x="292" y="263" class="lab" text-anchor="end">折現率高一個百分點</text>
+<rect x="300.0" y="249" width="328.4" height="20" rx="2" fill="#008a17" data-tip="折現率高一個百分點｜13,406 日圓"/>
+<text x="634.4" y="263" class="val">13,406</text>
+<line x1="514.4" x2="514.4" y1="28" y2="274" class="ref"/><text x="519.4" y="24" class="refl">現價 8,750</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（日圓）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">13,675</td><td class="n">+56.3%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">量：改用資料中心層讀數（基準、保守下修）</td><td class="n">13,109</td><td class="n">+49.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">營運單項：NAND 價格（高案）</td><td class="n">16,948</td><td class="n">+93.7%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">營運單項：Kioxia 份額 ×1.1</td><td class="n">15,286</td><td class="n">+74.7%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">營運單項：NAND 價格（低案）</td><td class="n">10,590</td><td class="n">+21.0%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營運單項：Kioxia 份額 ×0.9</td><td class="n">12,111</td><td class="n">+38.4%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">折現率低一個百分點</td><td class="n">13,981</td><td class="n">+59.8%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率高一個百分點</td><td class="n">13,406</td><td class="n">+53.2%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列都是換掉該項輸入後的結果（多數取自模型的重算；「同業比較不加歷史倍數調整」是本頁用模型的未調整值、照同樣權重算出）（長條顏色＝該讀法的評等）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。「資料中心層讀數」＝把日曆年 2027–2029 年的產業部署量由 Siliconomics 基準換成 Wattonomics 換算值（日曆年 2028 年為基準的 0.78 倍），只下修基準與保守情境，樂觀情境不變，其餘不動。「營運單項」取自模型的目標價敏感度表（一次只改一項；低案、高案是模型輸入頁的兩個設定（多數是輸入值的低與高，少數是兩種設定，不代表目標價的低與高）；圖上每項取影響較大的一側，同一項的另一側若會改變評等也一併列出；其餘單項見圖 3）。</p><p class="src">來源：Val!B49、Val!B24、Val!B34；Coord 兩讀數目標價；Sens 目標價參數表與「加權目標價相對基準」表；In!E74、In!E94。</p></details>
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
 <p class="take">核心問題：照記憶體市場層的量與價往前推，Kioxia能賺多少、現價反映了多少。<b>基準情境每股盈餘 FY2026 3,549 → FY2028 1,265 日圓（−64%）</b>；現價是 FY2027 的 2.1 倍。</p>
@@ -127,7 +130,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">4 家同業前瞻股價淨值比中位數 <b>1.41 倍</b>；Kioxia的歷史倍數有效年數不足，模型<b>不做歷史倍數調整</b>（係數 1），同業比較法是 13,086 日圓。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">公司</th><th class="n">前瞻股價淨值比（倍）</th></tr></thead><tbody><tr><td class="">美光</td><td class="n">2.89</td></tr><tr><td class="">SK 海力士</td><td class="n">1.23</td></tr><tr><td class="">三星電子</td><td class="n">1.03</td></tr><tr><td class="">SanDisk</td><td class="n">1.58</td></tr><tr><td class="">中位數</td><td class="n">1.41</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>同業資料日 2026-12-11；倍數＝股價 ÷ 下一個會計年度末的共識每股淨值（個別來源見模型）。</p><p class="src">來源：Val 同業表、相對倍數調整各列。</p></details>
-</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">圖 3 是加權目標價相對基準的變動；圖 4 是 FY2028 每股盈餘的變動。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
 <p class="take">影響最大的是<b>情境權重</b>（−30.6%／+50.7%），其次NAND 價格（−22.6%／+23.9%）、Kioxia 份額 ×0.9／×1.1（−11.4%／+11.8%）。量（改用資料中心層讀數）是 −4.1%（不在這張表內，取自對帳頁）。評等邊界：往下到買進是 13,125 日圓（少 4.0%）。</p>
 <svg viewBox="0 0 860 324" role="img">
@@ -188,6 +191,57 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="542.5" y="263" class="val" text-anchor="end">−2.5%</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>除權重類（同時改多個權重）外，一次只改一項、其餘不動。圖上是影響最大的 8 項（共 21 項）；括號內兩個數字依序是低案／高案。只有一個方向的項目只畫一條，顏色不代表低或高。「低案／高案」指輸入值或項目名稱中前後兩個設定，不代表目標價的低與高（例如折現率越低目標價越高）。</p><p class="src">來源：Sens!B889:C909。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>營運假設裡，哪幾項最能推動 FY2028 每股盈餘？</h2>
+<p class="take">相對樂觀情境的 FY2028 每股盈餘，影響最大的是<b>股東回饋 ÷ FCF 50%</b>（+107.4%），其次 市場層營收 +20%（價格）（+34.8%）與 市場層營收 −20%（價格；第三季起）（−29.7%）。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-50</text>
+<line x1="487.1" x2="487.1" y1="34" y2="274" class="grid"/>
+<text x="487.1" y="290" class="tick" text-anchor="middle">-25</text>
+<line x1="524.3" x2="524.3" y1="34" y2="274" class="grid zero"/>
+<text x="524.3" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="561.4" x2="561.4" y1="34" y2="274" class="grid"/>
+<text x="561.4" y="290" class="tick" text-anchor="middle">+25</text>
+<line x1="598.6" x2="598.6" y1="34" y2="274" class="grid"/>
+<text x="598.6" y="290" class="tick" text-anchor="middle">+50</text>
+<line x1="635.7" x2="635.7" y1="34" y2="274" class="grid"/>
+<text x="635.7" y="290" class="tick" text-anchor="middle">+75</text>
+<line x1="672.9" x2="672.9" y1="34" y2="274" class="grid"/>
+<text x="672.9" y="290" class="tick" text-anchor="middle">+100</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+125</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：FY2028 每股盈餘相對樂觀情境的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">前者</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">後者</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="股東回饋 ÷ FCF 50%">股東回饋 ÷ FCF 50%</text>
+<rect x="524.3" y="39" width="159.5" height="20" rx="2" fill="#257de0" data-tip="股東回饋 ÷ FCF 50%｜前者｜+107.4%"/>
+<text x="688.8" y="53" class="val">+107.4%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="市場層營收 +20%（價格）">市場層營收 +20%（價格）</text>
+<rect x="524.3" y="69" width="51.7" height="20" rx="2" fill="#257de0" data-tip="市場層營收 +20%（價格）｜前者｜+34.8%"/>
+<text x="581.0" y="83" class="val">+34.8%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="市場層營收 −20%（價格；第三季起）">市場層營收 −20%（價格；第三季起）</text>
+<rect x="480.2" y="99" width="44.1" height="20" rx="2" fill="#257de0" data-tip="市場層營收 −20%（價格；第三季起）｜前者｜−29.7%"/>
+<text x="475.2" y="113" class="val" text-anchor="end">−29.7%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="股東回饋 0">股東回饋 0</text>
+<rect x="486.2" y="129" width="38.1" height="20" rx="2" fill="#257de0" data-tip="股東回饋 0｜前者｜−25.6%"/>
+<text x="481.2" y="143" class="val" text-anchor="end">−25.6%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="份額 ×1.1">份額 ×1.1</text>
+<rect x="524.3" y="159" width="24.8" height="20" rx="2" fill="#257de0" data-tip="份額 ×1.1｜前者｜+16.7%"/>
+<text x="554.1" y="173" class="val">+16.7%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="份額 ×0.9（營收與位元）">份額 ×0.9（營收與位元）</text>
+<rect x="501.4" y="189" width="22.9" height="20" rx="2" fill="#257de0" data-tip="份額 ×0.9（營收與位元）｜前者｜−15.4%"/>
+<text x="496.4" y="203" class="val" text-anchor="end">−15.4%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="匯率 145 日圓／170 日圓">匯率 145 日圓／170 日圓</text>
+<rect x="502.8" y="219" width="21.5" height="20" rx="2" fill="#257de0" data-tip="匯率 145 日圓／170 日圓｜前者｜−14.5%"/>
+<rect x="524.3" y="219" width="15.3" height="20" rx="2" fill="#f47230" data-tip="匯率 145 日圓／170 日圓｜後者｜+10.3%"/>
+<text x="497.8" y="233" class="val" text-anchor="end">−14.5%</text>
+<text x="544.5" y="233" class="val">+10.3%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="Wattonomics 錨定（情境 B 為底）">Wattonomics 錨定（情境 B 為底）</text>
+<rect x="507.8" y="249" width="16.5" height="20" rx="2" fill="#257de0" data-tip="Wattonomics 錨定（情境 B 為底）｜前者｜−11.1%"/>
+<text x="502.8" y="263" class="val" text-anchor="end">−11.1%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>這張圖的比較基準是樂觀情境，單位是 FY2028 每股盈餘，不是目標價。每一條的名稱寫「前者／後者」兩個設定，藍色是前者、橘色是後者；只有一個設定的只畫一條。不含模型標為「讀法」（校準口徑）與整組情境的列，也不含對每股盈餘沒有影響的估值參數。</p><p class="src">來源：Sens!H5:H22。</p></details>
 </section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
 <div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
 <p class="take">現價比基準情境的現金流折現低。以基準情境倒推，三選一：折現率由 13.7% 升到 <b>23.0%</b>，或等效營業利益率由 32.4% 降到 18.9%，或 FY2028–FY2032 每年營收是模型的 <b>0.64 倍</b>（模型的做法是把這幾年的自由現金流與終值等比例放大，近似於營收倍數）。也就是企業價值要是模型的 0.78 倍。</p>
@@ -252,8 +306,8 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <div class="tw"><table><thead><tr><th class="">十億日圓</th><th class="n">FY2023</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026 預估</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">—</td><td class="n">1,706.5</td><td class="n">2,337.6</td><td class="n">9,881.1</td><td class="n">10,494.9</td><td class="n">4,270.9</td><td class="n">4,643.9</td><td class="n">4,976.3</td></tr><tr><td class="">營業成本</td><td class="n">—</td><td class="n">—</td><td class="n">1,324.8</td><td class="n">1,652.5</td><td class="n">1,747.9</td><td class="n">1,575.6</td><td class="n">1,507.3</td><td class="n">1,615.2</td></tr><tr><td class="">毛利</td><td class="n">—</td><td class="n">—</td><td class="n">1,012.8</td><td class="n">8,228.6</td><td class="n">8,747.0</td><td class="n">2,695.3</td><td class="n">3,136.7</td><td class="n">3,361.1</td></tr><tr><td class="">　毛利率</td><td class="n">—</td><td class="n">—</td><td class="n">43.3%</td><td class="n">83.3%</td><td class="n">83.3%</td><td class="n">63.1%</td><td class="n">67.5%</td><td class="n">67.5%</td></tr><tr><td class="">營業費用</td><td class="n">—</td><td class="n">—</td><td class="n">142.4</td><td class="n">294.7</td><td class="n">254.8</td><td class="n">207.6</td><td class="n">227.8</td><td class="n">947.7</td></tr><tr><td class="">營業利益</td><td class="n">—</td><td class="n">—</td><td class="n">870.4</td><td class="n">7,933.9</td><td class="n">8,492.2</td><td class="n">2,487.7</td><td class="n">2,908.8</td><td class="n">2,413.5</td></tr><tr><td class="">　營業利益率</td><td class="n">—</td><td class="n">—</td><td class="n">37.2%</td><td class="n">80.3%</td><td class="n">80.9%</td><td class="n">58.2%</td><td class="n">62.6%</td><td class="n">48.5%</td></tr><tr><td class="">業外</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">-61.71</td><td class="n">-31.13</td><td class="n">13.70</td><td class="n">26.11</td><td class="n">40.87</td></tr><tr><td class="">稅前利益</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">7,872.2</td><td class="n">8,461.0</td><td class="n">2,501.4</td><td class="n">2,934.9</td><td class="n">2,454.3</td></tr><tr><td class="">所得稅</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">2,519.1</td><td class="n">2,707.5</td><td class="n">800.4</td><td class="n">939.2</td><td class="n">785.4</td></tr><tr><td class="">歸屬母公司淨利</td><td class="n">—</td><td class="n">272.3</td><td class="n">554.5</td><td class="n">5,353.1</td><td class="n">5,753.5</td><td class="n">1,701.0</td><td class="n">1,995.8</td><td class="n">1,668.9</td></tr><tr><td class="">股數（百萬股）</td><td class="n">—</td><td class="n">—</td><td class="n">1,624</td><td class="n">1,509</td><td class="n">1,380</td><td class="n">1,345</td><td class="n">1,303</td><td class="n">1,303</td></tr><tr><td class="">每股盈餘（日圓）</td><td class="n">—</td><td class="n">—</td><td class="n">341</td><td class="n">3,549</td><td class="n">4,168</td><td class="n">1,265</td><td class="n">1,532</td><td class="n">1,281</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>FY2030 是收斂法延伸，不是由量推導。模型把日曆年 2027 年以後標為「對帳中」（上游兩層的量還沒對齊）。</p><p class="src">來源：PL!C226:J243。</p></details>
 </section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
-<div class="kind">圖 6</div><h2>營收由哪幾塊組成？變動來自哪一塊？</h2>
-<p class="take">基準情境營收 FY2026 9,881 → FY2028 4,271 十億日圓（減少 5,610），這兩年變動最大的一塊是<b>SSD 與儲存（減少 3,540）</b>。FY2028 占營收最大的是SSD 與儲存（70%）。</p>
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？（分部占比是模型假設）</h2>
+<p class="take">基準情境營收 FY2026 9,881 → FY2028 4,271 十億日圓（減少 5,610）。<b>各塊的金額＝總營收 × 模型假設的占比</b>（FY2028SSD 與儲存占 70%），所以各塊的增減只是占比假設的結果，不能讀成營收變動來自哪一塊。營收的增減來自記憶體市場層的 NAND 營收（量與價）乘上 Kioxia 的份額與匯率。</p>
 <svg viewBox="0 0 860 380" role="img">
 <rect x="191.6" y="34" width="518.4" height="302" class="fc"/>
 <text x="197.6" y="47" class="fcl">預估 →</text>
@@ -302,7 +356,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>FY2025 的分部營收是實績；其中「AI 相關」是模型的拆分；FY2026 是錨點年（已公布各季實績＋其餘季度的指引、估計或推導），FY2027 起是基準情境預估。</p><p class="src">來源：PL 情境 B 的分部營收列與營收列。</p></details>
 </section><section class="card" id="c7">
 <div class="kind">圖 7</div><h2>「量」：換成資料中心層較低的讀數，目標價差多少？</h2>
-<p class="take">會變：改用資料中心層較低的讀數，目標價 13,675 → 13,109 日圓（−4.1%），比現價高 49.8%，由強力買進變成買進。</p>
+<p class="take">目標價少 566 日圓（13,675 → 13,109，−4.1%），上檔由 +56.3% 降到 +49.8%；評等由強力買進變成買進。</p>
 <svg viewBox="0 0 860 138" role="img">
 <line x1="260.0" x2="260.0" y1="34" y2="94" class="grid zero"/>
 <text x="260.0" y="110" class="tick" text-anchor="middle">0</text>
@@ -488,7 +542,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.5.8，另一側讀數快照狀態 <b>CURRENT</b>；30 格核對值全數在容許內（標「應為 0」的為 0；標「應接近 0」的最大 0.04，容許 5）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻股價淨值比</td><td class="">2026-12-11（用較早的前瞻每股淨值按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-10-16</td></tr><tr><td class="">上游</td><td class="">Siliconomics</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 13,125 日圓 以下，比現在少 4.0%。圖 1 列出的讀法裡，量：改用資料中心層讀數（基準、保守下修）會過線。圖 3 的單項敏感度裡會過線的有：NAND 價格（低案 −22.6%）、Kioxia 份額 ×0.9／×1.1（低案 −11.4%）、匯率 145／170 日圓（低案 −10.7%）。權重類的情境權重（低案 −30.6%）也會過線。</li><li><b>營運面</b>：NAND 合約價的走勢與持續時間、日圓匯率、企業級 SSD 的位元成長。</li><li><b>每季可觀察</b>：每季初的 NAND 合約價、日圓匯率、企業級 SSD 的出貨與同業（SanDisk 等）財報。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 13,675 → 13,109 日圓，評等由強力買進變成買進。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修日曆年 2028 年與日曆年 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股淨值按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>模型把 FY2026–FY2027 的高價當基準，FY2028 起價格回落的幅度與時點是假設，是全頁最大的不確定來源。</li><li>同業比較法用股價淨值比；每股淨值的成長來自模型自己的獲利預估。</li><li>量讀自上游；上游兩層（晶片層、資料中心層）的量還在對帳。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 13,125 日圓 以下，比現在少 4.0%。圖 1 列出的讀法裡，量：改用資料中心層讀數（基準、保守下修）、營運單項：NAND 價格（低案）、營運單項：Kioxia 份額 ×0.9會過線。圖 3 的單項敏感度裡會過線的有：NAND 價格（低案 −22.6%）、Kioxia 份額 ×0.9／×1.1（低案 −11.4%）、匯率 145／170 日圓（低案 −10.7%）。權重類的情境權重（低案 −30.6%）也會過線。</li><li><b>營運面</b>：NAND 合約價的走勢與持續時間、日圓匯率、企業級 SSD 的位元成長。</li><li><b>每季可觀察</b>：每季初的 NAND 合約價、日圓匯率、企業級 SSD 的出貨與同業（SanDisk 等）財報。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 13,675 → 13,109 日圓，評等由強力買進變成買進。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修日曆年 2028 年與日曆年 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股淨值按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>模型把 FY2026–FY2027 的高價當基準，FY2028 起價格回落的幅度與時點是假設，是全頁最大的不確定來源。</li><li>同業比較法用股價淨值比；每股淨值的成長來自模型自己的獲利預估。</li><li>量讀自上游；上游兩層（晶片層、資料中心層）的量還在對帳。</li></ul></div>
 <footer>資料：kioxia/dist/20261207_Kioxia個股模型_v0.5.8.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

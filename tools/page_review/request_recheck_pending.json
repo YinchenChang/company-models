@@ -1,0 +1,38 @@
+{
+ "run": "recheck_opus",
+ "models": [
+  "claude-opus-5-5"
+ ],
+ "effort": "high",
+ "pages": [
+  "Alphabet",
+  "Amazon",
+  "Anthropic",
+  "Arista",
+  "Arm",
+  "Broadcom",
+  "CoreWeave",
+  "Credo",
+  "Kioxia",
+  "Microsoft",
+  "NVIDIA",
+  "Nebius",
+  "OpenAI",
+  "SpaceX",
+  "Supermicro",
+  "Tesla",
+  "世界先進",
+  "中際旭創",
+  "創意",
+  "台光電",
+  "台燿",
+  "台積電",
+  "大聯大",
+  "奇鋐",
+  "智譜",
+  "美光",
+  "雙鴻",
+  "韓美半導體"
+ ],
+ "max_usd": 30
+}

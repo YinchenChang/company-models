@@ -2164,6 +2164,20 @@
  },
  {
   "page": "Broadcom",
+  "fig": "圖8",
+  "label": "基準情境代購 HBM 營收 FY2027",
+  "value": 27.8610082873947,
+  "source": "PL!E148"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "基準情境代購 HBM 營收 FY2028",
+  "value": 18.822110370086,
+  "source": "PL!F148"
+ },
+ {
+  "page": "Broadcom",
   "fig": "圖 8",
   "label": "AI 半導體（情境 A） FY2025",
   "value": 20.2797202797203,

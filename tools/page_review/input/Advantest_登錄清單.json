@@ -995,6 +995,146 @@
  },
  {
   "page": "Advantest",
+  "fig": "圖4",
+  "label": "市占 −5 個百分點／+5 個百分點 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0714333537408224,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "市占 −5 個百分點／+5 個百分點 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0714333537408227,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "平行測試效率每年 −5%（Assumed）／−10%（Assumed） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0840110693333929,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "平行測試效率每年 −5%（Assumed）／−10%（Assumed） 後者 FY2028 每股盈餘相對基準",
+  "value": -0.162255532648402,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "每顆測試時間係數 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.033628204497991,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "每顆測試時間係數 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.039571384087937,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "營業費用變動比例 低（35%）／高（75%） 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0330826915649647,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "營業費用變動比例 低（35%）／高（75%） 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0570649218288851,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "CY2026 SoC 市場 低（10.5）／高（11.5） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0530791019464275,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "CY2026 SoC 市場 低（10.5）／高（11.5） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0530791019464276,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "非 AI SoC 低（3.7）／高（4.9） 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0280695571740539,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "非 AI SoC 低（3.7）／高（4.9） 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0280695571740535,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "記憶體市占 −5pt／+5pt 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00325825225638932,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "記憶體市占 −5pt／+5pt 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00325825225638954,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "記憶體 HBM 比重 低（30%）／高（70%） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00420282638187108,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "記憶體 HBM 比重 低（30%）／高（70%） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00420282638187164,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "匯率 ¥140／¥160 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0701723156352569,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "匯率 ¥140／¥160 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0701723156352574,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 低（0.72） FY2028 每股盈餘相對基準",
+  "value": -0.0427490676611612,
+  "source": "Sens!H23"
+ },
+ {
+  "page": "Advantest",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 0.780（指引隱含） FY2028 每股盈餘相對基準",
+  "value": 0.0194782924411827,
+  "source": "Sens!H24"
+ },
+ {
+  "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的折現率",
   "value": 0.0435370800073862,

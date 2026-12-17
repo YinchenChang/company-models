@@ -1122,6 +1122,76 @@
  {
   "page": "Credo",
   "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 0.436775,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 1.335116,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 3.77416055127972,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 4.99308270642744,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 0.436775,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 1.335116,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 3.18180219683267,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 3.13442772642797,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
   "label": "營收 FY2024",
   "value": 0.19297,
   "source": "PL!C169"
@@ -2007,6 +2077,76 @@
   "label": "其他晶片與矽智財 占營收（2028，基準）",
   "value": 0.03796981260208815,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 0.436775,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 1.335116,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 3.77416055127972,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 4.99308270642744,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 0.436775,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 1.335116,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 3.18180219683267,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 3.13442772642797,
+  "source": "PL!G31"
  },
  {
   "page": "Credo",

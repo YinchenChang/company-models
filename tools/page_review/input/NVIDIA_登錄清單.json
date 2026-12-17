@@ -435,6 +435,27 @@
  },
  {
   "page": "NVIDIA",
+  "fig": "圖5",
+  "label": "基準情境顆數係數 2028",
+  "value": 0.65320115496148,
+  "source": "In!E39"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖5",
+  "label": "基準情境顆數係數 2029",
+  "value": 0.556990421316994,
+  "source": "In!E40"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖5",
+  "label": "保守情境顆數係數 2029",
+  "value": 0.6,
+  "source": "In!E42"
+ },
+ {
+  "page": "NVIDIA",
   "fig": "命題",
   "label": "顆數持平案 FY2030 EPS 年增",
   "value": 0.0171874423253466,
