@@ -19,6 +19,9 @@ SRC = {
     "K25": ("https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm", "Adobe 10-K FY2025（會計年度結束 2025-11-28）", V, "FY2023–FY2025 財報、客群、分部、員工"),
     "Q3Q": ("https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/adbe-10q-q326-final.pdf", "Adobe 10-Q Q3 FY2026（季末 2026-08-28）", V, "9M26、Q3、資產負債表、債務、股數、RSU、減損、成本科目"),
     "PR_Q3": (S + "000079634326000147/adbeex991q326.htm", "8-K 附件 99.1：Q3 FY2026 新聞稿（2026-09-10）", V, "Q3 與指引、非 GAAP 調節、AI-first ARR（公司說法）"),
+    "PR_Q4": ("https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/adbeex991q426.htm", "8-K 附件 99.1：Q4 FY2026 新聞稿與 FY2027 目標（2026-12-09）", V, "Q4 與 FY2026 實績、新三分類（Creativity／Productivity／CXO）、FY2027 目標、非 GAAP 調節"),
+    "CALL4": ("https://ppc.land/adobes-recurring-revenue-growth-to-slow-to-3-as-ai-reroutes-its-buyers/", "PPC Land：Adobe Q4 FY2026 法說摘要（第二來源，轉述法說；2026-12-16 讀取）", I, "AI-first 營收 FY2027 目標、ARR 未達原因、調價"),
+    "EDG4": ("https://data.sec.gov/submissions/CIK0000796343.json", "SEC EDGAR 申報清單（Adobe；2026-12-17 讀取）", V, "季度實績查核：2026-12-09 8-K（Item 2.02，Q4 FY2026）；10-K 尚未申報"),
     "PR_Q2": (S + "000079634326000109/adbeex991q226.htm", "8-K 附件 99.1：Q2 FY2026 新聞稿（2026-06-11）", V, "Q2 與 Total ARR 含 Semrush"),
     "FFX": ("https://www.adobe.com/products/firefly/plans.html", "Adobe Firefly 方案頁", V, "Firefly 點數與價格"),
     "NASD": ("https://www.nasdaq.com/articles/adobe-q3-earnings-call-highlights", "Nasdaq：Adobe Q3 FY2026 法說摘要（第二來源，轉述法說）", I, "AI-first ARR、免費增值、調價遞延"),
@@ -50,8 +53,8 @@ def f(metric, val, unit, period, basis, key, loc, tag, inc="", asof=ASOF):
 # ---------------- Hist 頁數字展開（來源依欄）----------------
 COLSRC = {"C": ("K25", "合併損益表／現金流量表（FY2023 為 10-K FY2025 比較欄）"), "D": ("K25", "同上（FY2024 比較欄）"), "E": ("K25", "同上（FY2025）"),
           "F": ("Q3Q", "合併損益表（9M25 比較欄）"), "G": ("Q3Q", "合併損益表（9M26）"), "H": ("K25", "FY2025 減 9M25（Q4 FY2025 推算；Q4 新聞稿未保存網址）"),
-          "I": ("Q3Q", "近四季＝Q4 FY2025＋9M26（Derived）"), "J": ("PR_Q2", "Q1 FY2026：新聞稿未保存網址；與 10-Q 9M26 減 Q2 減 Q3 一致（Derived 核對）"),
-          "K": ("PR_Q2", "Q2 FY2026 新聞稿"), "L": ("PR_Q3", "Q3 FY2026 新聞稿／10-Q")}
+          "I": ("PR_Q4", "FY2026＝9M26＋Q4 FY2026（Derived；與新聞稿全年欄核對）"), "J": ("PR_Q2", "Q1 FY2026：新聞稿未保存網址；與 10-Q 9M26 減 Q2 減 Q3 一致（Derived 核對）"),
+          "K": ("PR_Q2", "Q2 FY2026 新聞稿"), "L": ("PR_Q3", "Q3 FY2026 新聞稿／10-Q"), "M": ("PR_Q4", "Q4 FY2026 新聞稿（兩客群訂閱營收為新聞稿 4.70B／1.95B，四捨五入到 1,000 萬美元；其他訂閱＝訂閱合計 − 兩客群）")}
 PER = dict(zip(AI.HCOLS, AI.HLAB))
 for key, lab, vals, tag in AI.HIST:
     unit = "US$" if key in ("eps", "ngeps") else ("百萬股" if key == "dsh" else "人" if key == "emp" else "US$M")
@@ -121,6 +124,26 @@ f("相對倍數 geo_base", AI.RMJ["geo_base"], "x", "窗口 2021-12-31 至 2026-
 f("同業中位 P/S（v0.1，2026-11-27）", 4.46, "x", "2026-11-27", "7 家（ADSK、INTU、CRM、NOW、WDAY、TEAM、DOCU）；4 家資料日早於 11-27", "PSD", "peer_median_ps", D)
 f("ADBE 現行 P/S（v0.1）", 3.51, "x", "2026-11-27", "市值 91,127（以 234.14 計）÷TTM 營收 25,970；以 234.79 計為 3.52（模型 rel_ps_now 以現價重算）", "PSD", "own_ps", D)
 
+# ---------------- Q4 FY2026 財報（2026-12-09）：v0.3 滾入 ----------------
+A4 = "2026-12-17"
+f("Total Adobe ARR（FY2026 年底）", 28100, "US$M", "2026-11-27", "公司自訂指標；年增 9.5%（目標 10.2%，未達）", "PR_Q4", "Financial highlights", I, asof=A4)
+f("新三分類訂閱營收 FY2026：Creativity／Productivity／CXO", "11,890（+9%）／7,490（+15%）／6,390（+18%）", "US$M", "FY2026", "公司揭露；Productivity＝原 BP&C；Creativity＋CXO＝原 CMP 18,280", "PR_Q4", "Additional FY2026 highlights", I, asof=A4)
+f("新三分類訂閱營收 Q4 FY2026：Creativity／Productivity／CXO", "3,010（+6%）／1,950（+14%）／1,690（+20%）", "US$M", "Q4 FY2026", "公司揭露", "PR_Q4", "Additional Q4 highlights", I, asof=A4)
+f("AI-first 營收 FY2026", "超過 450 百萬美元；年增逾兩倍", "文字", "FY2026", "公司自訂指標：AI 原生產品的訂閱、點數方案與企業授權營收", "PR_Q4", "Highlights", I, asof=A4)
+f("RPO（FY2026 年底）", 23360, "US$M", "2026-11-27", "其中 66% 為 12 個月內（cRPO）", "PR_Q4", "Q4 highlights", V, asof=A4)
+f("現金與短期投資（FY2026 年底）", 5947, "US$M", "2026-11-27", "現金約當 4,726＋短期投資 1,221", "PR_Q4", "資產負債表", V, asof=A4)
+f("債務帳面（FY2026 年底）", 6092, "US$M", "2026-11-27", "流動 1,349＋非流動 4,743；Q4 償還 250（商業本票）", "PR_Q4", "資產負債表／現金流量表", V, asof=A4)
+f("Q4 回購", 2024, "US$M", "Q4 FY2026", "約 8.2 百萬股；FY2026 合計約 34.2 百萬股", "PR_Q4", "現金流量表", V, asof=A4)
+f("Q4 併購現金支出", 296, "US$M", "Q4 FY2026", "新聞稿未寫標的（推測為 Topaz Labs，未核）", "PR_Q4", "現金流量表", V, asof=A4)
+f("指引：FY2027 營收", "27,900–28,100（含第 53 週約 520）", "US$M", "FY2027", "公司指引（2026-12-09）", "PR_Q4", "Financial targets", I, asof=A4)
+f("指引：FY2027 非 GAAP EPS", "28.00–28.20（稀釋股數約 365；非 GAAP 營業利益率約 45%）", "US$", "FY2027", "公司指引", "PR_Q4", "Financial targets", I, asof=A4)
+f("指引：FY2027 年底 ARR 年增", 0.03, "比率", "FY2027", "公司指引（約）", "PR_Q4", "Financial targets", I, asof=A4)
+f("指引：FY2027 三分類訂閱營收", "Creativity 約持平；Productivity 高單位數成長；CXO 低雙位數成長", "文字", "FY2027", "公司指引", "PR_Q4", "Financial targets", I, asof=A4)
+f("指引：Q1 FY2027 營收", "7,300–7,350", "US$M", "Q1 FY2027", "公司指引（含第 53 週）", "PR_Q4", "Financial targets", I, asof=A4)
+f("指引：FY2027 AI-first 營收", "超過 850 百萬美元", "文字", "FY2027", "法說（第二來源轉述）", "CALL4", "Q4 call", I, asof=A4)
+f("ARR 未達原因（法說）", "個人用戶獲取不如目標（流量轉向社群、行動與 AI 管道，轉換較慢）；企業擴約金額較小、合約期間較短；FY2025–FY2026 有全面調價，FY2027 不假設全面調價", "文字", "Q4 FY2026", "管理層說法（第二來源轉述）", "CALL4", "Q4 call", I, asof=A4)
+f("季度實績查核（v0.3）", "2026-12-09 8-K（Item 2.02、9.01）為 Q4 FY2026 財報；10-K 尚未申報（公司稱預計 2027-01）", "文字", "Q4 FY2026", "EDGAR 申報清單", "EDG4", "filings.recent", V, asof=A4)
+
 # ---------------- 市場輸入更新（工作單 G14，2026-12-03）：讀 software_ai/data 的共用資料檔 ----------------
 f("ADBE 收盤價（G14 現價）", AI.PXC["close"], "US$", AI.PXC["date"], "收盤（Yahoo Finance 日線，未還原股利）", "PX14", "代號 ADBE", V, asof="2026-12-03")
 f("美國 10 年期公債殖利率（G14）", AI.PXR["value"], "比率", AI.PXR["date"], "CBOE ^TNX 收盤 5.076（現價日同日）；FRED 至 2026-11-30 為 4.93（12-01、12-02 擷取時尚未公布），公布後應複核", "RF14", "rf.US", V, asof="2026-12-03")
@@ -131,20 +154,22 @@ f("季度實績查核（G14）", "截至 2026-12-02 無新季度實績", "文字
 
 NOT_FOUND = [
     "席位數與每席位年費（Adobe 不揭露；以席位指數×單價指數拆分，無法由公開資料單獨驗證；待 unit_economics 擴充）",
-    "AI-first 營收（美元）與 AI-first ARR 精確值（公司只說「超過 500／650 百萬美元」；以區間平均估營收）",
+    "AI-first ARR 精確值與 FY2026 年底值（公司只說 Q2「超過 500」、Q3「超過 650」；Q4 只揭露 FY2026 AI-first 營收「超過 450」）",
     "圖像與影片生成的 token 量與推論成本（Adobe 未揭露；Tokenomics 無生成式媒體登錄，待 AI供應鏈 登錄）",
     "AI 推論成本占營收比（10-Q 只載訂閱成本科目含 AI inferencing 與年增拆分，未單獨揭露金額）",
     "選擇權餘額與履約價（10-Q 摘錄未見選擇權表；基準以 0 計）",
     "完整營運資金變動分項（取得的現金流量表摘錄只含遞延營收變動；其他營運資產負債變動 9M26 約 −345 未入模型）",
     "融資租賃負債（未找到；視為 0）",
     "ADBE 的交易所官方收盤價（v0.1 取兩個資料商同值 234.79；v0.2 取 Yahoo Finance 日線 222.81，皆非交易所官方值）",
-    "非 GAAP 稅率（公司未在取得的文件中直接列示；以 Q3 非 GAAP EPS 反推）",
+    "非 GAAP 稅率（Q4 新聞稿列示 18.0%；模型以 Q4 非 GAAP EPS 反推，與之相符）",
     "Q4 FY2025 與 Q1 FY2026 新聞稿的網址（數字已以 10-K 與 10-Q 相減核對一致，但來源網址未保存）",
     "MNDY（monday.com）2026-11-27 前後的價格（只有 10-26／10-27 的舊值，因此排除於同業之外）",
     "Semrush 歸屬客群（假設全屬 CMP；公司未明說）",
     "FTC／DOJ ROSCA 和解金額（公司未揭露）",
     "同業 ADSK、CRM、DOCU 的最新季 TTM 營收（資料商頁面快照早於其最近財報；P/S 偏高估，不影響方向判讀）",
-    "Topaz Labs 併購完成後的營收貢獻（未交割，不入模型）",
+    "Topaz Labs 併購完成後的營收貢獻（Q4 有併購現金支出 296，標的未寫；不入模型）",
+    "FY2026 年底流通股數（10-K 預計 2027-01 申報；故評價日仍為 Q3 資產負債表日）",
+    "Q4 FY2026 兩客群訂閱營收的百萬美元精確值（新聞稿四捨五入到 1,000 萬美元；投資人資料表在 Adobe 官網，未讀）",
 ]
 
 if __name__ == "__main__":
