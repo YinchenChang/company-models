@@ -38,13 +38,39 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>智譜（02513.HK）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-17 模型接上每週換價、以 12-11 收盤重算；資料中心層讀數只作對照、仍是舊快照，Wattonomics 下修未納入）｜模型 v0.1.9｜現價日 2026-12-11｜金額：人民幣億元；股價：港元</p></header>
+<header><h1>智譜（02513.HK）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-17 模型接上每週換價、以 12-11 收盤重算；資料中心層讀數只作對照、仍是舊快照，Wattonomics 下修未納入）｜模型 v0.1.9｜現價日 2026-12-11｜金額：人民幣億元；股價：港元</p></header>
 <div class="banner"><span class="rt">強力放空</span><p>智譜現價 417 港元（2026-12-11），模型加權目標價 <b>151 港元（−63.9%）</b>，強力放空。現金流折現三個情境都是負的，取淨現金當下限；營收到 2030 年都付不起全成本（覆蓋率最高 0.77 倍）。已募得的現金夠用到 2030 年。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價（模型用）</div><div class="v">417 <span class="u">港元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">151 <span class="u">港元</span></div><div class="n">上檔 −63.9%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">115 <span class="u">港元</span></div><div class="n">取淨現金下限</div></div><div class="tile"><div class="k">同業比較</div><div class="v">186 <span class="u">港元</span></div><div class="n">營收倍數 4.94 倍</div></div><div class="tile"><div class="k">2030 年覆蓋率</div><div class="v">0.74 <span class="u">倍</span></div><div class="n">營收 ÷ 全成本</div></div><div class="tile"><div class="k">變成放空的目標價</div><div class="v">209 <span class="u">港元</span></div><div class="n">還差 39%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 151 港元，比現價低 63.9%。</li><li><b>量換了，評等不變。</b>這一檔的量是 token 需求，不是資料中心 GW。需求取低端 147、高端 154 港元，都是強力放空。</li><li><b>目標價大半是帳上現金。</b>每股淨現金約 100 港元；現金流折現是負的，取它當下限，所以敏感度幾乎推不動目標價。</li><li><b>營收付不起成本。</b>覆蓋率 2026 年 0.49、2028 年 0.76、2030 年 0.74 倍；經調整淨損 2026 年 41 → 2030 年 94 人民幣億元。</li><li><b>但短期不缺錢。</b>2026 年到位 665 人民幣億元，2030 年底還剩 188。股價要成立，營收倍數以共識營收計是 8.2 倍（同業 4.94 倍）；以本模型營收計是 17.9 倍。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 151 港元，比現價低 63.9%。升到放空要 209 港元。</li><li><b>為什麼看空：現價要的營收倍數高於同業，而模型的營收又比共識低。</b>以共識營收計 8.2 倍，同業 4.94 倍（同口徑，1.7 倍）；以本模型營收計 17.9 倍。現價裡每股淨現金只有約 100 港元。</li><li><b>營收付不起成本。</b>覆蓋率 2026 年 0.49、2028 年 0.76、2030 年 0.74 倍；經調整淨損 2026 年 41 → 2030 年 94 人民幣億元。</li><li><b>量換了評等不變，短期也不缺錢。</b>需求取低端 147、高端 154 港元，都是強力放空。2026 年到位 665 人民幣億元，2030 年底還剩 188。</li><li><b>最需要觀察：</b>半年報的營收（模型未來 12 個月 74、共識 162 人民幣億元，哪一邊對）與毛利率；Coding Plan 訂閱數與 API 單價；有沒有新的上市同業可以比倍數。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（和 OpenAI 模型同一句）：智譜每 GW 算力一年帶來的營收，能不能付得起每 GW 一年的全部成本；不能的話，缺口要多少外部資金。智譜的算力是租來的；營收來自程式開發訂閱（Coding Plan）、API 按量計費與企業本地化部署。金額為人民幣億元；股價與目標價為港元；會計年度＝日曆年。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>把量換掉、把關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（和 OpenAI 模型同一句）：智譜每 GW 算力一年帶來的營收，能不能付得起每 GW 一年的全部成本；不能的話，缺口要多少外部資金。智譜的算力是租來的；營收來自程式開發訂閱（Coding Plan）、API 按量計費與企業本地化部署。金額為人民幣億元；股價與目標價為港元；會計年度＝日曆年。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現價要成立，營收倍數要幾倍？</h2>
+<p class="take"><b>以本模型的營收算要 17.9 倍，以市場共識營收算也要 8.2 倍；模型採用的同業只有 MiniMax 一家，是 4.94 倍（以共識營收計）。</b>同口徑比，現價是同業的 1.7 倍。看空的理由：現價 417 港元裡只有約 100 港元是帳上淨現金（24%），其餘都要靠未來（淨現金以股權成本推到 12 個月後是 115 港元）；而模型裡營收到 2030 年都付不起全成本（覆蓋率最高 0.77 倍），現金流折現是負的。照同業倍數算，同業比較每股 186 港元，和現金流折現（負值，改取上述淨現金下限）各半得 151 港元。</p>
+<svg viewBox="0 0 860 168" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="124" class="grid zero"/>
+<text x="260.0" y="140" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="124" class="grid"/>
+<text x="392.5" y="140" class="tick" text-anchor="middle">5</text>
+<line x1="525.0" x2="525.0" y1="34" y2="124" class="grid"/>
+<text x="525.0" y="140" class="tick" text-anchor="middle">10</text>
+<line x1="657.5" x2="657.5" y1="34" y2="124" class="grid"/>
+<text x="657.5" y="140" class="tick" text-anchor="middle">15</text>
+<line x1="790.0" x2="790.0" y1="34" y2="124" class="grid"/>
+<text x="790.0" y="140" class="tick" text-anchor="middle">20</text>
+<text x="790" y="160" class="unit" text-anchor="end">單位：倍（企業價值 ÷ 未來 12 個月營收）</text>
+<text x="252" y="53" class="lab" text-anchor="end">同業（MiniMax）的營收倍數</text>
+<rect x="260.0" y="39" width="130.8" height="20" rx="2" fill="#9aa0a6" data-tip="同業（MiniMax）的營收倍數｜4.94 倍（企業價值 ÷ 未來 12 個月營收）"/>
+<text x="396.8" y="53" class="val">4.94</text>
+<text x="252" y="83" class="lab" text-anchor="end">現價對共識營收的倍數</text>
+<rect x="260.0" y="69" width="218.0" height="20" rx="2" fill="#ec4647" data-tip="現價對共識營收的倍數｜8.23 倍（企業價值 ÷ 未來 12 個月營收）"/>
+<text x="484.0" y="83" class="val">8.23</text>
+<text x="252" y="113" class="lab" text-anchor="end">現價對本模型營收的倍數</text>
+<rect x="260.0" y="99" width="475.5" height="20" rx="2" fill="#191919" data-tip="現價對本模型營收的倍數｜17.9 倍（企業價值 ÷ 未來 12 個月營收）"/>
+<text x="741.5" y="113" class="val">17.9</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>企業價值＝市值減淨現金。未來 12 個月營收：本模型 74、共識 162 人民幣億元。同業只有 1 家（MiniMax），倍數的代表性有限。本模型的未來 12 個月營收不到共識的一半，這是模型與市場最大的分歧；即使照共識營收，倍數仍高於同業。</p><p class="src">來源：Val 同業倍數列、C153:C155；RevDCF 現價隱含倍數列；Val 淨現金每股。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把量換掉、把關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>不會。圖上每一種讀法都落在 136～169 港元，都是強力放空。</b>原因：三個情境的現金流折現都是負的，模型以帳上淨現金（每股約 100 港元）當下限；需求多一點少一點，只動到同業比較那一半。升到放空要 209 港元（多 39%）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
@@ -377,7 +403,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="718" y="39" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="48" class="lab">自由現金流</text>
 <rect x="718" y="59" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="68" class="lab">年底現金</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝營收 − 全部現金成本（股權報酬加回）＋其他收益 − 利息。2026–2030 年合計 -272 人民幣億元。照 Andy 定的收支關卡規則，屬於收支不過（不列買進）。最低現金是模型的設定（與成本掛勾）。可換股債券基準按到期還現金處理。</p><p class="src">來源：Funding 各列；Val 收支關卡。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝營收 − 全部現金成本（股權報酬加回）＋其他收益 − 利息。2026–2030 年合計 -272 人民幣億元。照本專案的收支關卡規則，屬於收支不過（不列買進）。最低現金是模型的設定（與成本掛勾）。可換股債券基準按到期還現金處理。</p><p class="src">來源：Funding 各列；Val 收支關卡。</p></details>
 </section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
 <div class="kind">表 6</div><h2>模型和資料中心層、和市場對得起來嗎？</h2>
 <p class="take">量：模型推出智譜 2026 年用的算力約 0.11 GW，是資料中心層「中國合計」11.7 GW 的 0.9%（只列對照，兩邊都不是公司揭露的數字）。市場：共識目標價 1,567 港元是模型的 10 倍；現價隱含的營收倍數以共識營收計 8.2 倍（以本模型營收計 17.9 倍），模型用同業 4.94 倍（共識營收口徑）。</p>
@@ -388,7 +414,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.1.9；檢查頁錯誤數 0；敏感度與情境快照狀態 CURRENT／CURRENT。股價是 2026-12-11 收盤，模型已接上每週換價（2026-12-17 起）。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.1.9</td></tr><tr><td class="">檢查頁錯誤數</td><td class="n">0</td></tr><tr><td class="">敏感度／情境快照</td><td class="n">CURRENT／CURRENT</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-11 收盤 417 港元</td></tr><tr><td class="">市場共識目標價</td><td class="n">2026-10-03 的資料</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>檢查頁的提示（WARN）與資訊列不計入錯誤數。</p><p class="src">來源：Checks；Val 第 7 節；markets/prices/closes_latest.csv。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 209 港元，比現在多 39%。模型的單項敏感度沒有一項做得到。</li><li><b>覆蓋率</b>：營收對全成本的覆蓋率若比模型快很多接近 1 倍（例如訂閱與 API 價格撐住、算力租金下降），現金流折現才會離開淨現金下限。</li><li><b>同業倍數</b>：模型只有 MiniMax 一家同業（4.94 倍）；市場現在給智譜 8.2 倍（同樣以共識營收計，約為同業的 1.7 倍）。同業名單或倍數改變，同業比較那一半就會變。</li><li><b>每半年可觀察</b>：中期與年度業績的營收組成（訂閱、API、本地化部署）、算力服務費、現金餘額、有無新的配售。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>同業只有一家。</b>同業比較全靠 MiniMax 的營收倍數。這是估值方法的判斷，屬 Andy 的決定。預設：維持，有新的上市同業再加。</li><li><b>現金流折現失效時用淨現金當下限。</b>三個情境都觸及下限，敏感度因此幾乎都是 0。預設：維持（模型規格），並在頁面標明。</li><li><b>量。</b>這一檔不讀資料中心層的 GW；Wattonomics 新數字出來後不需要重對，除非中國合計大幅改變晶片供給的假設。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2026 年下半年以後的任務數、訂閱人數、價格、每 GW 算力價格與國產晶片比重都是假設。</li><li>損益表不計所得稅（估值頁對正的營業利益才計稅）；2031–2033 年的延伸期沿用 2030 年的營業利益率（仍是虧損）。</li><li>同業只有一家；市場共識目標價日期較舊，只作對照。</li><li>歷史年度的稅前利益、所得稅與每股盈餘公司未以經調整口徑揭露。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 209 港元，比現在多 39%。模型的單項敏感度沒有一項做得到。</li><li><b>覆蓋率</b>：營收對全成本的覆蓋率若比模型快很多接近 1 倍（例如訂閱與 API 價格撐住、算力租金下降），現金流折現才會離開淨現金下限。</li><li><b>同業倍數</b>：模型只有 MiniMax 一家同業（4.94 倍）；市場現在給智譜 8.2 倍（同樣以共識營收計，約為同業的 1.7 倍）。同業名單或倍數改變，同業比較那一半就會變。</li><li><b>每半年可觀察</b>：中期與年度業績的營收組成（訂閱、API、本地化部署）、算力服務費、現金餘額、有無新的配售。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>同業只有一家。</b>同業比較全靠 MiniMax 的營收倍數。這是估值方法的判斷，尚未決定。預設：維持，有新的上市同業再加。</li><li><b>現金流折現失效時用淨現金當下限。</b>三個情境都觸及下限，敏感度因此幾乎都是 0。預設：維持（模型規格），並在頁面標明。</li><li><b>量。</b>這一檔不讀資料中心層的 GW；Wattonomics 新數字出來後不需要重對，除非中國合計大幅改變晶片供給的假設。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>2026 年下半年以後的任務數、訂閱人數、價格、每 GW 算力價格與國產晶片比重都是假設。</li><li>損益表不計所得稅（估值頁對正的營業利益才計稅）；2031–2033 年的延伸期沿用 2030 年的營業利益率（仍是虧損）。</li><li>同業只有一家；市場共識目標價日期較舊，只作對照。</li><li>歷史年度的稅前利益、所得稅與每股盈餘公司未以經調整口徑揭露。</li></ul></div>
 <footer>資料：zhipu/dist/20261213_智譜個股模型_v0_1_9.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
