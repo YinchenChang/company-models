@@ -6,9 +6,9 @@ name: invest-map-check
 on:
   push:
     branches: [main]
-    paths: ['markets/invest_map/**', '.github/workflows/invest-map-check.yml']
+    paths: ['markets/invest_map/**', 'markets/stock_pages/**', 'physical_ai/map/**', 'software_ai/map/**', '.github/workflows/invest-map-check.yml']
   pull_request:
-    paths: ['markets/invest_map/**', '.github/workflows/invest-map-check.yml']
+    paths: ['markets/invest_map/**', 'markets/stock_pages/**', 'physical_ai/map/**', 'software_ai/map/**', '.github/workflows/invest-map-check.yml']
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
@@ -25,3 +25,5 @@ jobs:
           python-version: "3.11"
       - name: 檢查
         run: python3 markets/invest_map/check_profiles.py
+      - name: 個股閱讀頁與三張地圖接線、Nomics 風格一致
+        run: python3 markets/stock_pages/check.py

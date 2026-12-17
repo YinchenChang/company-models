@@ -39,6 +39,12 @@ python3 markets/invest_map/build_html.py
 - `build_xlsx.py --inputs <CSV>` 指定另一份輸入表；`--inputs-from-xlsx` 是舊行為（由既有活頁簿黃底格讀回），只給歷史腳本用，預設不走。
 - 搬家 PR 不改任何數值：以 CSV 建置與舊路徑（讀回活頁簿）建置的活頁簿逐格相同。每週換價（`tools/weekly_px/`）不寫黃底輸入，流程不變。
 
+## 個股閱讀頁與 Nomics 風格（2026-12-17 起）
+
+- Andy 2026-12-17 要求：三張地圖裡的個股模型換成個股的 HTML 閱讀版（做好的先換），地圖頁面風格改得跟 Nomics 閱讀頁一樣。
+- 做法：公司檔案「個股模型」分頁，有閱讀頁者（`markets/stock_pages/manifest.csv`）改嵌閱讀頁 `stocks/<資料夾>.html`、附模型 Excel 下載；沒有的維持原模型 HTML。發布：先 `markets/stock_pages/publish_stock_pages.sh`，再 `publish_map_only.sh`（不動 `stocks/`）。
+- 風格：`template.html` 的 `<style>` 最後一段「Nomics 閱讀頁風格」覆寫色票、字體、卡片與分頁按鈕；頁首加「先講結論」三點（由資料即時計算，不寫死數字），版本與資料日收合。實體 AI 地圖沿用本檔樣式，AI 軟體地圖放同一段（`markets/stock_pages/check.py` 核對一致）。
+
 ## 舊名對照
 
 **AI 投資地圖＝AI 算力地圖（2026-11-16 起）**。Andy 2026-11-16 22:06（經 AI實體應用 專案轉來）：「我們本來的 AI 投資地圖，我想要改成 AI 算力地圖。那這個 AI 實體的這個，我們就把它做成實體 AI 地圖……不然那個 AI 投資地圖感覺上就會包含著這個實體 AI 嘛。」英文名稱維持 AI Compute Investment Map。

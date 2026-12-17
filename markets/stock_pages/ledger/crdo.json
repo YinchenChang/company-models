@@ -1,0 +1,2508 @@
+[
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 88.389999,
+  "source": "In!E100"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B100"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 134.184024898818,
+  "source": "Val!B39"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": 0.518090580573693,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力買進",
+  "source": "Val!B130"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 51.9700686288128,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 216.397981168823,
+  "source": "Val!B149"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 216.397981168823,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 279.09,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "In 頁 tp_street：20 家平均 279.09（2026-10-05）；10-23 為 284.05",
+  "source": "Val!E41"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E105"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E96"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E97"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E98"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 79.8483443520064,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 41.2066952109781,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 37.0610885886094,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.144193059108692,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.0,
+  "source": "Val!B148"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 26.9975061267312,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 8.01548039856022,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Credo",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 116.428963548282,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Credo",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.132318741846687,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Credo",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": 0.317218744942872,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Credo",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "買進",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Credo",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Credo",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "降一級（到買進）的目標價邊界",
+  "value": 132.5849985,
+  "source": "本頁計算：In!E100 × 1.5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "AEC 營收（情境 B） FY2026",
+  "value": 1.09165788,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "AEC 營收（情境 B） FY2027",
+  "value": 1.762487762,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "AEC 營收（情境 B） FY2028",
+  "value": 2.25120243233064,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "AEC 營收（情境 B） FY2029",
+  "value": 2.07649188417039,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 0.436775,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 1.335116,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 3.25517444595454,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 3.20539693931724,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 0.703656766534521,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 3.45893985025306,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 6.45175141798995,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 7.44529155344051,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.97658749812498,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.650456184534371,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.681414199215649,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.680029538884889,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.67,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.66,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "主動式銅纜 ÷ 營收 FY2026（基準）",
+  "value": 0.8176502116670012,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "主動式銅纜 ÷ 營收 FY2027（基準）",
+  "value": 0.7135680252259485,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "主動式銅纜 ÷ 營收 FY2028（基準）",
+  "value": 0.6915765866644674,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "主動式銅纜 ÷ 營收 FY2029（基準）",
+  "value": 0.6478111520917249,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "主動式銅纜營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": 1.0621867652626111,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 13.700155705555376,
+  "source": "本頁計算：In!E100 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Credo",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": 1.152477890847337,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：AEC 有效份額相對值 低（相對基準）",
+  "value": -0.232042532815666,
+  "source": "Sens!B566"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：AEC 有效份額相對值 低 的目標價",
+  "value": 103.04762389789587,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B566）"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：最大客戶流失（低案）（相對基準）",
+  "value": -0.22792328280429,
+  "source": "Sens!B567"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：最大客戶流失（低案） 的目標價",
+  "value": 103.60036144398681,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B567）"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 136.135802306963,
+  "source": "Sens!C497"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 132.496290380962,
+  "source": "Sens!E497"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 134.1840248988179,
+  "source": "本頁計算：In!E105 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": 0.5180905805736913,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": 0.31721874494287516,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：AEC 有效份額相對值 低 上檔",
+  "value": 0.16582899721376698,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "營運單項：最大客戶流失（低案） 上檔",
+  "value": 0.17208239185506513,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": 0.5401720086789796,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": 0.4989964009498631,
+  "source": "本頁計算：目標價 ÷ In!E100 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.079904818851938,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 12.8918413533333,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 6.22245037416436,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 5.50693558571678,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.649739215330681,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.524823246605264,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.493056635359124,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.09663598534483075,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.5338081719971726,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.5807094806211119,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.41203677772625846,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "Astera Labs",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 33.2952022880308,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "Marvell",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 26.3441356633845,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Broadcom",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 20.1965175881621,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "MACOM",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 27.6508765900779,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 25.391,
+  "source": "Val!B144"
+ },
+ {
+  "page": "Credo",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 3.0,
+  "source": "Val!B143"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.153986550309043,
+  "source": "Sens!B564"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.30439539205835,
+  "source": "Sens!C564"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 低案",
+  "value": -0.612695559937176,
+  "source": "Sens!B565"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 高案",
+  "value": 0.612695559937176,
+  "source": "Sens!C565"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "AEC 有效份額相對值 低／高 低案",
+  "value": -0.232042532815666,
+  "source": "Sens!B566"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "AEC 有效份額相對值 低／高 高案",
+  "value": 0.159919277992531,
+  "source": "Sens!C566"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "最大客戶流失 低案",
+  "value": -0.22792328280429,
+  "source": "Sens!B567"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "光學有效份額相對值 低／高 低案",
+  "value": -0.0967142820453246,
+  "source": "Sens!B568"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "光學有效份額相對值 低／高 高案",
+  "value": 0.136602453601862,
+  "source": "Sens!C568"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "毛利率 低／高 低案",
+  "value": -0.0978974105487267,
+  "source": "Sens!B569"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "毛利率 低／高 高案",
+  "value": 0.0489487052743616,
+  "source": "Sens!C569"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "non-GAAP 稅率 17%／5% 低案",
+  "value": -0.0394051965454923,
+  "source": "Sens!B570"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "non-GAAP 稅率 17%／5% 高案",
+  "value": 0.0992355177701345,
+  "source": "Sens!C570"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "AI 銅纜市場 ×0.8／×1.2 低案",
+  "value": -0.137951563137291,
+  "source": "Sens!B571"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "AI 銅纜市場 ×0.8／×1.2 高案",
+  "value": 0.137924881866432,
+  "source": "Sens!C571"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "營業費用彈性 0.9 低案",
+  "value": -0.0321293977448065,
+  "source": "Sens!B572"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "營業費用額外占營收 ＋2 個百分點 低案",
+  "value": -0.0378025463664553,
+  "source": "Sens!B573"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0145455273801516,
+  "source": "Sens!B574"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0125777604236353,
+  "source": "Sens!C574"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0198558527484689,
+  "source": "Sens!B575"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0159403015973212,
+  "source": "Sens!C575"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0257401123074557,
+  "source": "Sens!B576"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.019523434900637,
+  "source": "Sens!C576"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.000982793378700331,
+  "source": "Sens!B577"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000982793378700109,
+  "source": "Sens!C577"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.00684726750640507,
+  "source": "Sens!C578"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00336612719520657,
+  "source": "Sens!B579"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00336612719520668,
+  "source": "Sens!C579"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0110117401070218,
+  "source": "Sens!B580"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00229801118096384,
+  "source": "Sens!C580"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B581"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0100497819245757,
+  "source": "Sens!C582"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "AEC 份額流失（低）／份額上升（高） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.187788499335432,
+  "source": "Sens!G5"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "AEC 份額流失（低）／份額上升（高） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.11267309960126,
+  "source": "Sens!G6"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "最大客戶流失 FY2028 每股盈餘相對基準",
+  "value": -0.24788081912277,
+  "source": "Sens!G7"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "光學份額 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.070417255294314,
+  "source": "Sens!G8"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "光學份額 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0938896737257522,
+  "source": "Sens!G9"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "毛利率 低（價格戰） FY2028 每股盈餘相對基準",
+  "value": -0.0745131876793393,
+  "source": "Sens!G10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "毛利率 高 FY2028 每股盈餘相對基準",
+  "value": 0.0372565938396694,
+  "source": "Sens!G11"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "稅率 17%／5% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0459770114942529,
+  "source": "Sens!G12"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "稅率 17%／5% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0919540229885056,
+  "source": "Sens!G13"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "AI 銅纜市場 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
+  "value": -0.150230799468345,
+  "source": "Sens!G14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "AI 銅纜市場 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
+  "value": 0.150230799468346,
+  "source": "Sens!G15"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "營業費用彈性 0.9 FY2028 每股盈餘相對基準",
+  "value": -0.0330220665026165,
+  "source": "Sens!G16"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖4",
+  "label": "營業費用率 +2pt FY2028 每股盈餘相對基準",
+  "value": -0.0372565938396695,
+  "source": "Sens!G17"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0642194394650005,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.738591739260539,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.331855905114252,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.56439557125064,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.30875221669063,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Credo",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": 5.64313040740672e-11,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 0.703656766534521,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 3.45893985025306,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 6.45175141798995,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 8.72664588528342,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 11.2907366026622,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 0.703656766534521,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 3.45893985025306,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 6.45175141798995,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 7.44529155344051,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.97658749812498,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 0.703656766534521,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 3.45893985025306,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 6.45175141798995,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 7.26413863184069,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 6.80989399292945,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 3.915663452350765,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 0.8652395523784355,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.1539954147458611,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": -0.06295308275724132,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 0.436775,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 1.335116,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 3.77416055127972,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 4.99308270642744,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 0.436775,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 1.335116,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 3.18180219683267,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 3.13442772642797,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 0.19297,
+  "source": "PL!C169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 0.436775,
+  "source": "PL!D169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 1.335116,
+  "source": "PL!E169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 2.4699646,
+  "source": "PL!F169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 3.25517444595454,
+  "source": "PL!G169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 3.20539693931724,
+  "source": "PL!H169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 3.2154580195069,
+  "source": "PL!I169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 3.28481350982016,
+  "source": "PL!J169"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 0.072408,
+  "source": "PL!C171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 0.152672,
+  "source": "PL!D171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 0.425349,
+  "source": "PL!E171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 0.790315712,
+  "source": "PL!F171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 1.074207567165,
+  "source": "PL!G171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 1.08983495936786,
+  "source": "PL!H171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 1.09325572663235,
+  "source": "PL!I171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 1.11683659333885,
+  "source": "PL!J171"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 0.120562,
+  "source": "PL!C172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 0.284103,
+  "source": "PL!D172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 0.909767,
+  "source": "PL!E172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 1.679648888,
+  "source": "PL!F172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 2.18096687878954,
+  "source": "PL!G172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 2.11556197994938,
+  "source": "PL!H172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 2.12220229287455,
+  "source": "PL!I172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 2.16797691648131,
+  "source": "PL!J172"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.62477068974452,
+  "source": "PL!C173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.650456184534371,
+  "source": "PL!D173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.681414199215649,
+  "source": "PL!E173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.680029538884889,
+  "source": "PL!F173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.67,
+  "source": "PL!G173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.66,
+  "source": "PL!H173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.66,
+  "source": "PL!I173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.66,
+  "source": "PL!J173"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 0.117833,
+  "source": "PL!C174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 0.168751,
+  "source": "PL!D174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 0.270945,
+  "source": "PL!E174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 0.4064175,
+  "source": "PL!F174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 0.482418356465771,
+  "source": "PL!G174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 0.482418356465771,
+  "source": "PL!H174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 0.539450534034399,
+  "source": "PL!I174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 0.607250724528426,
+  "source": "PL!J174"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 0.002729,
+  "source": "PL!C175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 0.115352,
+  "source": "PL!D175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 0.638822,
+  "source": "PL!E175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 1.273231388,
+  "source": "PL!F175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 1.69854852232377,
+  "source": "PL!G175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 1.63314362348361,
+  "source": "PL!H175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 1.58275175884015,
+  "source": "PL!I175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 1.56072619195288,
+  "source": "PL!J175"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0141420946261077,
+  "source": "PL!C176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.264099364661439,
+  "source": "PL!D176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.478476776549753,
+  "source": "PL!E176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.515485682669298,
+  "source": "PL!F176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.521799538096857,
+  "source": "PL!G176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.509498091625268,
+  "source": "PL!H176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.492232132790486,
+  "source": "PL!I176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.475133881204211,
+  "source": "PL!J176"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.014313,
+  "source": "PL!C177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.017746,
+  "source": "PL!D177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 0.03043,
+  "source": "PL!E177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.02914,
+  "source": "PL!F177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.03,
+  "source": "PL!G177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.03,
+  "source": "PL!H177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.03,
+  "source": "PL!I177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": 0.03,
+  "source": "PL!J177"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 0.017042,
+  "source": "PL!C178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 0.133098,
+  "source": "PL!D178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 0.669252,
+  "source": "PL!E178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 1.302371388,
+  "source": "PL!F178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 1.72854852232377,
+  "source": "PL!G178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 1.66314362348361,
+  "source": "PL!H178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 1.61275175884015,
+  "source": "PL!I178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 1.59072619195288,
+  "source": "PL!J178"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 0.002472,
+  "source": "PL!C179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 0.00317199999999998,
+  "source": "PL!D179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 0.00770899999999997,
+  "source": "PL!E179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 0.01847285582,
+  "source": "PL!F179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 0.22471130790209,
+  "source": "PL!G179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 0.232840107287706,
+  "source": "PL!H179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 0.225785246237622,
+  "source": "PL!I179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 0.222701666873403,
+  "source": "PL!J179"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 0.01457,
+  "source": "PL!C180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 0.129926,
+  "source": "PL!D180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 0.661543,
+  "source": "PL!E180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 1.28389853218,
+  "source": "PL!F180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 1.50383721442168,
+  "source": "PL!G180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 1.43030351619591,
+  "source": "PL!H180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 1.38696651260253,
+  "source": "PL!I180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 1.36802452507948,
+  "source": "PL!J180"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 0.170143,
+  "source": "PL!C182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 0.184644,
+  "source": "PL!D182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 0.191256,
+  "source": "PL!E182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 0.199,
+  "source": "PL!F182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 0.201985,
+  "source": "PL!G182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 0.205014775,
+  "source": "PL!H182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 0.208089996625,
+  "source": "PL!I182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "股數（十億股） FY2031",
+  "value": 0.211211346574375,
+  "source": "PL!J182"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 0.09,
+  "source": "PL!C183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 0.7,
+  "source": "PL!D183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 3.46,
+  "source": "PL!E183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 6.45175141798995,
+  "source": "PL!F183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 7.44529155344051,
+  "source": "PL!G183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 6.97658749812498,
+  "source": "PL!H183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 6.66522435051019,
+  "source": "PL!I183"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 6.47704087525311,
+  "source": "PL!J183"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 1.335116,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 3.25517444595454,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 3.20539693931724,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "AEC 營收（情境 B） FY2026",
+  "value": 1.09165788,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "AEC 營收（情境 B） FY2027",
+  "value": 1.762487762,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "AEC 營收（情境 B） FY2028",
+  "value": 2.25120243233064,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "AEC 營收（情境 B） FY2029",
+  "value": 2.07649188417039,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學營收（情境 B） FY2026",
+  "value": 0.15,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學營收（情境 B） FY2027",
+  "value": 0.6,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學營收（情境 B） FY2028",
+  "value": 0.880373649923901,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學營收（情境 B） FY2029",
+  "value": 0.986766936891858,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他 IC 與 IP（情境 B） FY2026",
+  "value": 0.09345812,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他 IC 與 IP（情境 B） FY2027",
+  "value": 0.107476838,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他 IC 與 IP（情境 B） FY2028",
+  "value": 0.1235983637,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他 IC 與 IP（情境 B） FY2029",
+  "value": 0.142138118255,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "主動式銅纜（AEC） 營收變動 FY2026→FY2028（基準）",
+  "value": 1.1595445523306398,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學 營收變動 FY2026→FY2028（基準）",
+  "value": 0.730373649923901,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他晶片與矽智財 營收變動 FY2026→FY2028（基準）",
+  "value": 0.0301402437,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": 1.9200584459545402,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "主動式銅纜（AEC） 占營收（2028，基準）",
+  "value": 0.6915765866644674,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "光學 占營收（2028，基準）",
+  "value": 0.2704536007334446,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖6",
+  "label": "其他晶片與矽智財 占營收（2028，基準）",
+  "value": 0.03796981260208815,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 0.436775,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 1.335116,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 3.77416055127972,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 4.99308270642744,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 0.436775,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 1.335116,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 2.4699646,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 3.18180219683267,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Credo",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 3.13442772642797,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 A） FY2026",
+  "value": 1.09165788,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 A） FY2027",
+  "value": 1.762487762,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 A） FY2028",
+  "value": 2.65498960671612,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 A） FY2029",
+  "value": 3.34593275415271,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 B） FY2026",
+  "value": 1.09165788,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 B） FY2027",
+  "value": 1.762487762,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 B） FY2028",
+  "value": 2.25120243233064,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 B） FY2029",
+  "value": 2.07649188417039,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 C） FY2026",
+  "value": 1.09165788,
+  "source": "PL!D33"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 C） FY2027",
+  "value": 1.762487762,
+  "source": "PL!E33"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 C） FY2028",
+  "value": 2.18925890413476,
+  "source": "PL!F33"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 8",
+  "label": "AEC 營收（情境 C） FY2029",
+  "value": 2.00755965249162,
+  "source": "PL!G33"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 A） FY2026",
+  "value": 0.15,
+  "source": "PL!D8"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 A） FY2027",
+  "value": 0.6,
+  "source": "PL!E8"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 A） FY2028",
+  "value": 0.995572580863607,
+  "source": "PL!F8"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 A） FY2029",
+  "value": 1.50501183401974,
+  "source": "PL!G8"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 B） FY2026",
+  "value": 0.15,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 B） FY2027",
+  "value": 0.6,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 B） FY2028",
+  "value": 0.880373649923901,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 B） FY2029",
+  "value": 0.986766936891858,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 C） FY2026",
+  "value": 0.15,
+  "source": "PL!D34"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 C） FY2027",
+  "value": 0.6,
+  "source": "PL!E34"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 C） FY2028",
+  "value": 0.868944928997905,
+  "source": "PL!F34"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 9",
+  "label": "光學營收（情境 C） FY2029",
+  "value": 0.984729955681344,
+  "source": "PL!G34"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.650456184534371,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.681414199215649,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.680029538884889,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.67,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.66,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.650456184534371,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.681414199215649,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.680029538884889,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.67,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.66,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.650456184534371,
+  "source": "PL!C36"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.681414199215649,
+  "source": "PL!D36"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.680029538884889,
+  "source": "PL!E36"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.67,
+  "source": "PL!F36"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.66,
+  "source": "PL!G36"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）",
+  "source": "PL!A60"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85；網通 CPO 情境 B",
+  "source": "PL!A95"
+ },
+ {
+  "page": "Credo",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：CY2028–29 顆數 ×0.6；網通 CPO 情境 C（替代慢）",
+  "source": "PL!A130"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘對照 共識",
+  "value": 6.31,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘 模型基準 共識",
+  "value": 6.45175141798995,
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘差距（基準）共識",
+  "value": 0.0224645670348573,
+  "source": "Recon!F7"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘對照 共識",
+  "value": 9.69,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘 模型基準 共識",
+  "value": 7.44529155344051,
+  "source": "Recon!E10"
+ },
+ {
+  "page": "Credo",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘差距（基準）共識",
+  "value": -0.231652058468472,
+  "source": "Recon!F10"
+ },
+ {
+  "page": "Credo",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 15.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Credo",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Credo",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.41203677772625846,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

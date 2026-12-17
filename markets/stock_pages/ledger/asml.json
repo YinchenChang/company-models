@@ -1,0 +1,2438 @@
+[
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 1214.800049,
+  "source": "In!E139"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（Euronext Amsterdam，2026-12-11 收盤）",
+  "source": "In!B139"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 1192.14515230437,
+  "source": "Val!B115"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.0186490745652198,
+  "source": "Val!B118"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "中立",
+  "source": "Val!B126"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 533.485282675037,
+  "source": "Val!B100"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 1850.8050219337,
+  "source": "Val!B146"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 1098.25471579802,
+  "source": "Val!B111"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 2108.0,
+  "source": "Val!B117"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis（AMS:ASML）：41 位分析師平均 €2,108（中位數 2,100；區間 1,288–2,600），資料更新 2026-10-21",
+  "source": "Val!E117"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E189"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E146"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E147"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E148"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 738.404362388208,
+  "source": "Val!B97"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 483.549183254263,
+  "source": "Val!C97"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 350.946911657213,
+  "source": "Val!D97"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.124790832082249,
+  "source": "Val!B86"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B87"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.68522383315135,
+  "source": "Val!B145"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 20.5052112167529,
+  "source": "Val!B109"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 53.5597855681067,
+  "source": "Val!B110"
+ },
+ {
+  "page": "ASML",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 1095.02755994319,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "ASML",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0814645701267602,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "ASML",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.0985944058492653,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "ASML",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "中立",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "ASML",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "ASML",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "升一級（到買進）的目標價邊界",
+  "value": 1518.5000612499998,
+  "source": "本頁計算：In!E139 × 1.25"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "降一級（到放空）的目標價邊界",
+  "value": 911.10003675,
+  "source": "本頁計算：In!E139 × 0.75"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收（情境 B） FY2025",
+  "value": 24.4743,
+  "source": "PL!C17"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收（情境 B） FY2026",
+  "value": 32.2174,
+  "source": "PL!D17"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收（情境 B） FY2027",
+  "value": 37.8675429281696,
+  "source": "PL!E17"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收（情境 B） FY2028",
+  "value": 38.2496820560147,
+  "source": "PL!F17"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收（情境 B） FY2029",
+  "value": 37.0176052160104,
+  "source": "PL!G17"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 32.6673,
+  "source": "PL!C16"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 44.4554,
+  "source": "PL!D16"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 51.0845829281696,
+  "source": "PL!E16"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 52.5240852560147,
+  "source": "PL!F16"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 52.4339606720104,
+  "source": "PL!G16"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 24.73,
+  "source": "PL!C24"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 42.7466235849661,
+  "source": "PL!D24"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 51.2943111771692,
+  "source": "PL!E24"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 53.920633449558,
+  "source": "PL!F24"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 54.3317130348745,
+  "source": "PL!G24"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.528298941142978,
+  "source": "PL!C20"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.556944713128214,
+  "source": "PL!D20"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.569867476088304,
+  "source": "PL!E20"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.572451082390134,
+  "source": "PL!F20"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.572291417380562,
+  "source": "PL!G20"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統 ÷ 營收 FY2025（基準）",
+  "value": 0.7491987400244281,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統 ÷ 營收 FY2026（基準）",
+  "value": 0.7247128582804339,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統 ÷ 營收 FY2027（基準）",
+  "value": 0.7412714513381742,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統 ÷ 營收 FY2028（基準）",
+  "value": 0.7282312841732852,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統 ÷ 營收 FY2029（基準）",
+  "value": 0.7059852954379364,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "系統營收 2028 ÷ 2026 − 1（基準）",
+  "value": 0.18723677441428244,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 23.68293912368006,
+  "source": "本頁計算：In!E139 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "ASML",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": 0.2614009932827015,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 ＋15%（相對基準）",
+  "value": 0.131705097355043,
+  "source": "Sens!C827"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 ＋15% 的目標價",
+  "value": 1349.1567456499595,
+  "source": "本頁計算：Val!B115 ×（1 ＋ Sens!C827）"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：微影強度與價格每年 6%（相對基準）",
+  "value": 0.0552003656883291,
+  "source": "Sens!C828"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：微影強度與價格每年 6% 的目標價",
+  "value": 1257.9520006651398,
+  "source": "本頁計算：Val!B115 ×（1 ＋ Sens!C828）"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 1213.28284214572,
+  "source": "Sens!C766"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 1174.20740545285,
+  "source": "Sens!E766"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "改用美元利率折現的目標價",
+  "value": 1167.91418705897,
+  "source": "Sens!C775"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 815.8699992365284,
+  "source": "本頁計算：In!E189 × Val!B100 ＋（1 − 權重）× Val!B111"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.018649074565216806,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.09859440584926249,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 ＋15% 上檔",
+  "value": 0.11059984460863292,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "營運單項：微影強度與價格每年 6% 上檔",
+  "value": 0.0355218553873633,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.0012489354569329425,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.03341508224383516,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.32839153249282715,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": -0.0385955384012584,
+  "source": "本頁計算：目標價 ÷ In!E139 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 1.7682410534701403,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 236.068719931288,
+  "source": "Val!B91"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 149.22128441088,
+  "source": "Val!C91"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 104.03418139999,
+  "source": "Val!D91"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.546328009015714,
+  "source": "Val!B98"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.485589769462168,
+  "source": "Val!C98"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.450148308391262,
+  "source": "Val!D98"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.3921597525485381,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.601951626811086,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.7111072625111385,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.5608451916723318,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業 104",
+  "value": "應用材料（Applied Materials）",
+  "source": "Val!A104"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業前瞻本益比 104",
+  "value": 17.58076769073179,
+  "source": "Val!C104"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業 105",
+  "value": "科林研發（Lam Research）",
+  "source": "Val!A105"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業前瞻本益比 105",
+  "value": 17.72103629691632,
+  "source": "Val!C105"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業 106",
+  "value": "科磊（KLA）",
+  "source": "Val!A106"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業前瞻本益比 106",
+  "value": 26.00742540630349,
+  "source": "Val!C106"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業 107",
+  "value": "東京威力科創（Tokyo Electron）",
+  "source": "Val!A107"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業前瞻本益比 107",
+  "value": 20.50521121675292,
+  "source": "Val!C107"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業 108",
+  "value": "ASM International",
+  "source": "Val!A108"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業前瞻本益比 108",
+  "value": 22.69577949530957,
+  "source": "Val!C108"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D104"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 30.48275,
+  "source": "Val!B139"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 18.08825,
+  "source": "Val!B141"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B140"
+ },
+ {
+  "page": "ASML",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 1.6852238331513552,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "晶圓前段設備市場 −15%／＋15% 低案",
+  "value": -0.130216764092646,
+  "source": "Sens!B827"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "晶圓前段設備市場 −15%／＋15% 高案",
+  "value": 0.131705097355043,
+  "source": "Sens!C827"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "微影強度與價格每年 0%／6% 低案",
+  "value": -0.0526744012448473,
+  "source": "Sens!B828"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "微影強度與價格每年 0%／6% 高案",
+  "value": 0.0552003656883291,
+  "source": "Sens!C828"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "毛利率對營收規模的斜率 ×0.5／×1.5 低案",
+  "value": -0.0174914468473349,
+  "source": "Sens!B829"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "毛利率對營收規模的斜率 ×0.5／×1.5 高案",
+  "value": 0.0174914468473266,
+  "source": "Sens!C829"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "營業費用變動比例 0%／40% 低案",
+  "value": 0.00673011614517871,
+  "source": "Sens!B830"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "營業費用變動比例 0%／40% 高案",
+  "value": -0.0119246425407938,
+  "source": "Sens!C830"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "中國系統營收年成長 低／高 低案",
+  "value": -0.0312990305868505,
+  "source": "Sens!B831"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "中國系統營收年成長 低／高 高案",
+  "value": 0.0366917786006669,
+  "source": "Sens!C831"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "FY2026 中國占系統營收 17%／23% 低案",
+  "value": 0.0118813381756837,
+  "source": "Sens!B832"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "FY2026 中國占系統營收 17%／23% 高案",
+  "value": -0.0118656393672928,
+  "source": "Sens!C832"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "裝機基礎管理年成長 −4／＋4 個百分點 低案",
+  "value": -0.0293187756324711,
+  "source": "Sens!B833"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "裝機基礎管理年成長 −4／＋4 個百分點 高案",
+  "value": 0.0309470620777399,
+  "source": "Sens!C833"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "2027 產能成長 20%／35% 低案",
+  "value": 0.0,
+  "source": "Sens!B834"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "2027 產能成長 20%／35% 高案",
+  "value": 0.0,
+  "source": "Sens!C834"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 0.80／0.87 低案",
+  "value": -0.0435308433834242,
+  "source": "Sens!B835"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 0.80／0.87 高案",
+  "value": 0.0171608274222439,
+  "source": "Sens!C835"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "買回 0%／2%／年 低案",
+  "value": -0.0142198455074637,
+  "source": "Sens!B836"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "買回 0%／2%／年 高案",
+  "value": 0.0146445184661479,
+  "source": "Sens!C836"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.249071701278173,
+  "source": "Sens!B837"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.202811008329672,
+  "source": "Sens!C837"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0177308021598701,
+  "source": "Sens!B838"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.015046613088051,
+  "source": "Sens!C838"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0243866188162196,
+  "source": "Sens!B839"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0189744976571118,
+  "source": "Sens!C839"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0305878700867508,
+  "source": "Sens!B840"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0225283051336479,
+  "source": "Sens!C840"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.0010071725049523,
+  "source": "Sens!B841"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000372653826832048,
+  "source": "Sens!C841"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.00939176808353759,
+  "source": "Sens!C842"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00290208836204764,
+  "source": "Sens!B843"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00290208836204775,
+  "source": "Sens!C843"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00134758100490795,
+  "source": "Sens!B844"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00329250159079308,
+  "source": "Sens!C844"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.00414597592926558,
+  "source": "Sens!B845"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0285660860675159,
+  "source": "Sens!C846"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0203255158975867,
+  "source": "Sens!B847"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.220999890275498,
+  "source": "Sens!B848"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.220999890275498,
+  "source": "Sens!C848"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "微影強度與價格 0%／年／+6%／年 前者 2028 年每股盈餘相對基準",
+  "value": -0.0500203446147741,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "微影強度與價格 0%／年／+6%／年 後者 2028 年每股盈餘相對基準",
+  "value": 0.0517673003091377,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "中國占 FY2026 系統 17%／23% 前者 2028 年每股盈餘相對基準",
+  "value": 0.0100118056150531,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "中國占 FY2026 系統 17%／23% 後者 2028 年每股盈餘相對基準",
+  "value": -0.010001571472141,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "中國年成長 −10%／+10% 前者 2028 年每股盈餘相對基準",
+  "value": -0.0287799435737641,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "中國年成長 −10%／+10% 後者 2028 年每股盈餘相對基準",
+  "value": 0.0319081290345291,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "IBM 年成長 +8%／+16% 前者 2028 年每股盈餘相對基準",
+  "value": -0.025321362562878,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "IBM 年成長 +8%／+16% 後者 2028 年每股盈餘相對基準",
+  "value": 0.0263114563282596,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "毛利率斜率 ×0.5／×1.5 前者 2028 年每股盈餘相對基準",
+  "value": -0.0276548355705026,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "毛利率斜率 ×0.5／×1.5 後者 2028 年每股盈餘相對基準",
+  "value": 0.0276548355705024,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "營業費用全固定（phi＝0） 2028 年每股盈餘相對基準",
+  "value": 0.0104250586490295,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "營業費用變動比例 40% 2028 年每股盈餘相對基準",
+  "value": -0.0184714639650742,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "2027 產能 +20%／2028 產能 0% 前者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "2027 產能 +20%／2028 產能 0% 後者 2028 年每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 0.80／0.87 前者 2028 年每股盈餘相對基準",
+  "value": -0.0591212770828564,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 0.80／0.87 後者 2028 年每股盈餘相對基準",
+  "value": 0.0232056111723935,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "買回 0%／年／2%／年 前者 2028 年每股盈餘相對基準",
+  "value": -0.0199000000000001,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "買回 0%／年／2%／年 後者 2028 年每股盈餘相對基準",
+  "value": 0.020512286547272,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖4",
+  "label": "Wattonomics 錨定（情境 B 為底） 2028 年每股盈餘相對基準",
+  "value": -0.116892346760634,
+  "source": "Sens!H25"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0458874414155844,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.1297608273453,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.399030834696459,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.8897017225657,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.66993341381726,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "ASML",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": 4.17117007600609e-09,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 24.73,
+  "source": "PL!C13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 42.7466235849661,
+  "source": "PL!D13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 52.9375935846031,
+  "source": "PL!E13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 63.3604232063474,
+  "source": "PL!F13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 71.7219296424786,
+  "source": "PL!G13"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 24.73,
+  "source": "PL!C24"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 42.7466235849661,
+  "source": "PL!D24"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 51.2943111771692,
+  "source": "PL!E24"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 53.920633449558,
+  "source": "PL!F24"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 54.3317130348745,
+  "source": "PL!G24"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 24.73,
+  "source": "PL!C35"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 42.7466235849661,
+  "source": "PL!D35"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 49.0155463333462,
+  "source": "PL!E35"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 40.1849520445893,
+  "source": "PL!F35"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 40.988576469599,
+  "source": "PL!G35"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 0.728533100888237,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": 0.19996170165845095,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 0.0512010437827608,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.007623789985721441,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 27.5585,
+  "source": "PL!C181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 28.2629,
+  "source": "PL!D181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 32.6673,
+  "source": "PL!E181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 44.4554,
+  "source": "PL!F181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 51.0845829281696,
+  "source": "PL!G181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 52.5240852560147,
+  "source": "PL!H181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 52.4339606720104,
+  "source": "PL!I181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 53.0731001864413,
+  "source": "PL!J181"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 13.4224,
+  "source": "PL!C183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 13.7709,
+  "source": "PL!D183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 15.4093,
+  "source": "PL!E183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 19.6962,
+  "source": "PL!F183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 21.9731405878699,
+  "source": "PL!G183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 22.4566157996574,
+  "source": "PL!H183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 22.4264550001489,
+  "source": "PL!I183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 22.6998204559622,
+  "source": "PL!J183"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 14.1361,
+  "source": "PL!C184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 14.492,
+  "source": "PL!D184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 17.258,
+  "source": "PL!E184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 24.7592,
+  "source": "PL!F184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 29.1114423402997,
+  "source": "PL!G184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 30.0674694563573,
+  "source": "PL!H184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 30.0075056718615,
+  "source": "PL!I184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 30.3732797304791,
+  "source": "PL!J184"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.512948817969048,
+  "source": "PL!C185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.512757006535069,
+  "source": "PL!D185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.528295879977837,
+  "source": "PL!E185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.556944713128214,
+  "source": "PL!F185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.569867476088304,
+  "source": "PL!G185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.572451082390134,
+  "source": "PL!H185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.572291417380562,
+  "source": "PL!I185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.572291417380562,
+  "source": "PL!J185"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 5.0938,
+  "source": "PL!C186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 5.4694,
+  "source": "PL!D186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 5.9566,
+  "source": "PL!E186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 6.1935,
+  "source": "PL!F186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 6.32677986308024,
+  "source": "PL!G186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 6.35572108784923,
+  "source": "PL!H186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 6.3539091311803,
+  "source": "PL!I186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 7.72153575965363,
+  "source": "PL!J186"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 9.0423,
+  "source": "PL!C187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 9.0226,
+  "source": "PL!D187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 11.3014,
+  "source": "PL!E187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 18.5657,
+  "source": "PL!F187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 22.7846624772194,
+  "source": "PL!G187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 23.7117483685081,
+  "source": "PL!H187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 23.6535965406812,
+  "source": "PL!I187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 22.6517439708254,
+  "source": "PL!J187"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.328112923417457,
+  "source": "PL!C188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.319238294725594,
+  "source": "PL!D188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.34595451720834,
+  "source": "PL!E188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.417625305362228,
+  "source": "PL!F188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.4460183713207,
+  "source": "PL!G188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.451445241795863,
+  "source": "PL!H188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.451112146355704,
+  "source": "PL!I188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.426802728524465,
+  "source": "PL!J188"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": 0.0412000000000017,
+  "source": "PL!C189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.0198,
+  "source": "PL!D189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.104700000000001,
+  "source": "PL!E189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 1.1917379190152,
+  "source": "PL!F189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.556412121514477,
+  "source": "PL!G189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.579051992880302,
+  "source": "PL!H189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.577631898028187,
+  "source": "PL!I189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.553166189378981,
+  "source": "PL!J189"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 9.0835,
+  "source": "PL!C190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 9.0424,
+  "source": "PL!D190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 11.4061,
+  "source": "PL!E190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 19.7574379190152,
+  "source": "PL!F190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 23.3410745987339,
+  "source": "PL!G190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 24.2908003613884,
+  "source": "PL!H190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 24.2312284387094,
+  "source": "PL!I190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 23.2049101602044,
+  "source": "PL!J190"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 1.4358,
+  "source": "PL!C191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 1.6806,
+  "source": "PL!D191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 2.0134,
+  "source": "PL!E191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 3.35876444623258,
+  "source": "PL!F191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 3.96798268178476,
+  "source": "PL!G191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 4.12943606143602,
+  "source": "PL!H191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 4.1193088345806,
+  "source": "PL!I191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 3.94483472723475,
+  "source": "PL!J191"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 7.839,
+  "source": "PL!C193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 7.5716,
+  "source": "PL!D193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 9.6094,
+  "source": "PL!E193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 16.3986734727826,
+  "source": "PL!F193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 19.3730919169491,
+  "source": "PL!G193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 20.1613642999524,
+  "source": "PL!H193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 20.1119196041288,
+  "source": "PL!I193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 19.2600754329697,
+  "source": "PL!J193"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2023",
+  "value": 19.91,
+  "source": "PL!C196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2024",
+  "value": 19.25,
+  "source": "PL!D196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2025",
+  "value": 24.73,
+  "source": "PL!E196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2026",
+  "value": 42.7466235849661,
+  "source": "PL!F196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2027",
+  "value": 51.2943111771692,
+  "source": "PL!G196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2028",
+  "value": 53.920633449558,
+  "source": "PL!H196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2029",
+  "value": 54.3317130348745,
+  "source": "PL!I196"
+ },
+ {
+  "page": "ASML",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2030",
+  "value": 52.030483019598,
+  "source": "PL!J196"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 32.6673,
+  "source": "PL!C16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 44.4554,
+  "source": "PL!D16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 51.0845829281696,
+  "source": "PL!E16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 52.5240852560147,
+  "source": "PL!F16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 52.4339606720104,
+  "source": "PL!G16"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統營收（情境 B） FY2025",
+  "value": 24.4743,
+  "source": "PL!C17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統營收（情境 B） FY2026",
+  "value": 32.2174,
+  "source": "PL!D17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統營收（情境 B） FY2027",
+  "value": 37.8675429281696,
+  "source": "PL!E17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統營收（情境 B） FY2028",
+  "value": 38.2496820560147,
+  "source": "PL!F17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統營收（情境 B） FY2029",
+  "value": 37.0176052160104,
+  "source": "PL!G17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（IBM）（情境 B） FY2025",
+  "value": 8.193,
+  "source": "PL!C18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（IBM）（情境 B） FY2026",
+  "value": 12.238,
+  "source": "PL!D18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（IBM）（情境 B） FY2027",
+  "value": 13.21704,
+  "source": "PL!E18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（IBM）（情境 B） FY2028",
+  "value": 14.2744032,
+  "source": "PL!F18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（IBM）（情境 B） FY2029",
+  "value": 15.416355456,
+  "source": "PL!G18"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統 營收變動 2026→2028（基準）",
+  "value": 6.032282056014701,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（服務） 營收變動 2026→2028（基準）",
+  "value": 2.0364032000000005,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 8.068685256014703,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "系統 占營收（2028，基準）",
+  "value": 0.7282312841732852,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖6",
+  "label": "裝機基礎管理（服務） 占營收（2028，基準）",
+  "value": 0.2717687158267148,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 A） FY2025",
+  "value": 24.4743,
+  "source": "PL!C6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 A） FY2026",
+  "value": 32.2174,
+  "source": "PL!D6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 A） FY2027",
+  "value": 38.5118909281696,
+  "source": "PL!E6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 A） FY2028",
+  "value": 43.551816622878,
+  "source": "PL!F6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 A） FY2029",
+  "value": 46.8038785916555,
+  "source": "PL!G6"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 B） FY2025",
+  "value": 24.4743,
+  "source": "PL!C17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 B） FY2026",
+  "value": 32.2174,
+  "source": "PL!D17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 B） FY2027",
+  "value": 37.8675429281696,
+  "source": "PL!E17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 B） FY2028",
+  "value": 38.2496820560147,
+  "source": "PL!F17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 B） FY2029",
+  "value": 37.0176052160104,
+  "source": "PL!G17"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 C） FY2025",
+  "value": 24.4743,
+  "source": "PL!C28"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 C） FY2026",
+  "value": 32.2174,
+  "source": "PL!D28"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 C） FY2027",
+  "value": 36.9010209281696,
+  "source": "PL!E28"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 C） FY2028",
+  "value": 30.0488281048118,
+  "source": "PL!F28"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 8",
+  "label": "系統營收（情境 C） FY2029",
+  "value": 29.9354448479561,
+  "source": "PL!G28"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 A） FY2026",
+  "value": 0.2,
+  "source": "PL!D8"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 A） FY2027",
+  "value": 0.167311441861373,
+  "source": "PL!E8"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 A） FY2028",
+  "value": 0.147949741242601,
+  "source": "PL!F8"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 A） FY2029",
+  "value": 0.137669787075056,
+  "source": "PL!G8"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 B） FY2026",
+  "value": 0.2,
+  "source": "PL!D19"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 B） FY2027",
+  "value": 0.153142547722209,
+  "source": "PL!E19"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 B） FY2028",
+  "value": 0.1364512989247,
+  "source": "PL!F19"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 B） FY2029",
+  "value": 0.126893592726749,
+  "source": "PL!G19"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 C） FY2026",
+  "value": 0.2,
+  "source": "PL!D30"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 C） FY2027",
+  "value": 0.130961417284552,
+  "source": "PL!E30"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 C） FY2028",
+  "value": 0.120618930207784,
+  "source": "PL!F30"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 9",
+  "label": "中國占系統營收（情境 C） FY2029",
+  "value": 0.0908068391435846,
+  "source": "PL!G30"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.528298941142978,
+  "source": "PL!C9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.556944713128214,
+  "source": "PL!D9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.57190850413279,
+  "source": "PL!E9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.583107807954031,
+  "source": "PL!F9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.590819597854311,
+  "source": "PL!G9"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.528298941142978,
+  "source": "PL!C20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.556944713128214,
+  "source": "PL!D20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.569867476088304,
+  "source": "PL!E20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.572451082390134,
+  "source": "PL!F20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.572291417380562,
+  "source": "PL!G20"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.528298941142978,
+  "source": "PL!C31"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.556944713128214,
+  "source": "PL!D31"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.566949492384188,
+  "source": "PL!E31"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.553919444443234,
+  "source": "PL!F31"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.554514093354632,
+  "source": "PL!G31"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：基準（設備支出續增；中國持平；IBM +12%）",
+  "source": "PL!A50"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：設備支出 2028 持平、2029 −5%；中國每年 −10%；IBM +8%",
+  "source": "PL!A84"
+ },
+ {
+  "page": "ASML",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：設備支出 2028 −20%；中國每年 −25%（管制擴大）；IBM +3%",
+  "source": "PL!A118"
+ },
+ {
+  "page": "ASML",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 11.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "ASML",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "ASML",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.5608451916723318,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金像電子（2368）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #008a17;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#008a17;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+</style></head><body><div class="wrap">
+<header><h1>金像電子（2368）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.3（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.3.8｜現價日 2026-12-11｜金額：新台幣</p></header>
+<div class="banner"><span class="rt">強力買進</span><p>金像電現價 648 元（2026-12-11），模型加權目標價 <b>1,110 元（+71.3%）</b>，強力買進。現金流折現 662、同業比較 1,559，都高於現價。把量換成資料中心層較低的讀數是 1,003 元，仍強力買進。基準每股盈餘 2026 年 39.6 → 2028 年 70.0 元。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">648 <span class="u">元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">1,110 <span class="u">元</span></div><div class="n">上檔 +71.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">662 <span class="u">元</span></div><div class="n">+2%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">1,559 <span class="u">元</span></div><div class="n">不調整 924 元</div></div><div class="tile"><div class="k">量換低後的目標價</div><div class="v">1,003 <span class="u">元</span></div><div class="n">+54.8%｜強力買進</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>加權目標價 1,110 元，比現價高 71.3%。評等邊界：往下到買進是 972 元（少 12.5%）。</li><li><b>量換低，評等不變。</b>改用資料中心層讀數，目標價 1,003 元（−9.7%），比現價高 54.8%，仍是強力買進。</li><li><b>AI 相關的比重。</b>AI 相關占營收 2026 年 52% → 2028 年 70%；AI 相關營收兩年 +129%。</li><li><b>每股盈餘。</b>基準情境 2026 年 39.6 → 2027 年 59.9 → 2028 年 70.0 元；現價是 2027 年的 10.8 倍。</li><li><b>毛利率。</b>2025 年實績 32.8% → 基準情境 2027 年 37.9% → 2028 年 37.5%。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：金像電的 AI 營收＝資料中心部署量 × 每 GW 可參與的 AI 高速電路板金額 × 金像電份額 × 價格指數，但受產能限制（全產全銷）；非 AI（一般伺服器、網通、筆電）另設成長率。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c1">
+<div class="kind">圖 1</div><h2>把量換低、把關鍵假設換掉，評等會變嗎？</h2>
+<p class="take"><b>量換低不會變：改用資料中心層較低的讀數，目標價 1,110 → 1,003 元（−9.7%），比現價高 54.8%，仍是強力買進。</b>圖上測過的讀法裡會改變評等的：同業比較不加歷史倍數調整是 793 元（+22.4%，中立）。</p>
+<svg viewBox="0 0 860 258" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="214" class="grid zero"/>
+<text x="300.0" y="230" class="tick" text-anchor="middle">0</text>
+<line x1="398.0" x2="398.0" y1="34" y2="214" class="grid"/>
+<text x="398.0" y="230" class="tick" text-anchor="middle">250</text>
+<line x1="496.0" x2="496.0" y1="34" y2="214" class="grid"/>
+<text x="496.0" y="230" class="tick" text-anchor="middle">500</text>
+<line x1="594.0" x2="594.0" y1="34" y2="214" class="grid"/>
+<text x="594.0" y="230" class="tick" text-anchor="middle">750</text>
+<line x1="692.0" x2="692.0" y1="34" y2="214" class="grid"/>
+<text x="692.0" y="230" class="tick" text-anchor="middle">1,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="214" class="grid"/>
+<text x="790.0" y="230" class="tick" text-anchor="middle">1,250</text>
+<text x="790" y="250" class="unit" text-anchor="end">單位：元</text>
+<text x="292" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="300.0" y="39" width="435.3" height="20" rx="2" fill="#008a17" data-tip="模型目標價（三情境加權）｜1,110 元"/>
+<text x="741.3" y="53" class="val">1,110</text>
+<text x="292" y="83" class="lab" text-anchor="end">量：改用資料中心層讀數（基準、保守下修）</text>
+<rect x="300.0" y="69" width="393.1" height="20" rx="2" fill="#008a17" data-tip="量：改用資料中心層讀數（基準、保守下修）｜1,003 元"/>
+<text x="699.1" y="83" class="val">1,003</text>
+<text x="292" y="113" class="lab" text-anchor="end">折現率低一個百分點</text>
+<rect x="300.0" y="99" width="449.6" height="20" rx="2" fill="#008a17" data-tip="折現率低一個百分點｜1,147 元"/>
+<text x="755.6" y="113" class="val">1,147</text>
+<text x="292" y="143" class="lab" text-anchor="end">折現率高一個百分點</text>
+<rect x="300.0" y="129" width="423.3" height="20" rx="2" fill="#008a17" data-tip="折現率高一個百分點｜1,080 元"/>
+<text x="729.3" y="143" class="val">1,080</text>
+<text x="292" y="173" class="lab" text-anchor="end">同業比較不加歷史倍數調整</text>
+<rect x="300.0" y="159" width="310.9" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較不加歷史倍數調整｜793 元"/>
+<text x="616.9" y="173" class="val">793</text>
+<text x="292" y="203" class="lab" text-anchor="end">改用美元利率折現</text>
+<rect x="300.0" y="189" width="408.7" height="20" rx="2" fill="#008a17" data-tip="改用美元利率折現｜1,043 元"/>
+<text x="714.7" y="203" class="val">1,043</text>
+<line x1="554.0" x2="554.0" y1="28" y2="214" class="ref"/><text x="559.0" y="24" class="refl">現價 648</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（元）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">1,110</td><td class="n">+71.3%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">量：改用資料中心層讀數（基準、保守下修）</td><td class="n">1,003</td><td class="n">+54.8%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率低一個百分點</td><td class="n">1,147</td><td class="n">+77.0%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">折現率高一個百分點</td><td class="n">1,080</td><td class="n">+66.6%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業比較不加歷史倍數調整</td><td class="n">793</td><td class="n">+22.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">改用美元利率折現</td><td class="n">1,043</td><td class="n">+60.9%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列都是換掉該項輸入後的結果（多數取自模型的重算；「同業比較不加歷史倍數調整」是本頁用模型的未調整值、照同樣權重算出）（長條顏色＝該讀法的評等）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。「資料中心層讀數」＝把 2027–2029 年的產業部署量由 Siliconomics 基準換成 Wattonomics 換算值（2028 年為基準的 0.78 倍），只下修基準與保守情境，樂觀情境不變，其餘不動。</p><p class="src">來源：Val!B40、Val!B24、Val!B36；Coord 兩讀數目標價；Sens 目標價參數表與「加權目標價相對基準」表；In!E116、In!E127。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
+<p class="take">核心問題：照市場層的量往前推，金像電能賺多少、現價反映了多少。<b>基準情境每股盈餘 2026 年 39.6 → 2028 年 70.0 元（+77%）</b>；現價是 2027 年的 10.8 倍。</p>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">AI 相關營收</td><td class="">2026 年 54.7 → 2027 年 99.5 → 2028 年 125.3 十億元（兩年 +129%）</td><td class="">推導見上方的模型命題；份額與單位金額含假設</td></tr><tr><td class="">AI 相關占營收</td><td class="">2026 年 52% → 2027 年 65% → 2028 年 70%</td><td class="">由上一項與總營收算出</td></tr><tr><td class="">毛利率</td><td class="">2025 年 32.8% → 2026 年 35.9% → 2027 年 37.9% → 2028 年 37.5%</td><td class="">2025 年是實績；之後是模型推估（含假設）</td></tr><tr><td class="">資料中心部署量（量）</td><td class="">資料中心層換算值是模型基準的 0.78 倍（2028 年）</td><td class="">模型基準讀晶片層；換成較低讀數的結果見圖 1</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 2027 年每股盈餘的 10.8 倍</td><td class="">同業比較法按十年歷史倍數乘上 1.69（表 3）</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B 推導區塊；Recon 對照列；Val。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
+<p class="take">模型的兩個方法都高於現價 648 元：現金流折現 662、同業比較 1,559，各半得 <b>1,110 元（+71.3%）</b>。市場共識目標價 1,554 元是模型的 1.40 倍；那是 2026-09-04 的資料，當時股價與現在不同，只能粗略對照。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
+<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="154" class="grid"/>
+<text x="392.5" y="170" class="tick" text-anchor="middle">500</text>
+<line x1="525.0" x2="525.0" y1="34" y2="154" class="grid"/>
+<text x="525.0" y="170" class="tick" text-anchor="middle">1,000</text>
+<line x1="657.5" x2="657.5" y1="34" y2="154" class="grid"/>
+<text x="657.5" y="170" class="tick" text-anchor="middle">1,500</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">2,000</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現（DCF）</text>
+<rect x="260.0" y="39" width="175.4" height="20" rx="2" fill="#257de0" data-tip="現金流折現（DCF）｜662 元"/>
+<text x="441.4" y="53" class="val">662</text>
+<text x="252" y="83" class="lab" text-anchor="end">同業比較（加歷史倍數調整）</text>
+<rect x="260.0" y="69" width="413.1" height="20" rx="2" fill="#f47230" data-tip="同業比較（加歷史倍數調整）｜1,559 元"/>
+<text x="679.1" y="83" class="val">1,559</text>
+<text x="252" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="260.0" y="99" width="294.2" height="20" rx="2" fill="#008a17" data-tip="兩法各半（主要目標價）｜1,110 元"/>
+<text x="560.2" y="113" class="val">1,110</text>
+<text x="252" y="143" class="lab" text-anchor="end">市場共識（2026-09-04）</text>
+<rect x="260.0" y="129" width="411.8" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（2026-09-04）｜1,554 元"/>
+<text x="677.8" y="143" class="val">1,554</text>
+<line x1="431.7" x2="431.7" y1="28" y2="154" class="ref"/><text x="436.7" y="24" class="refl">現價 648</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價都是 12 個月後的價值。目標倍數＝同業中位數 × 歷史倍數調整（本公司十年倍數 ÷ 同業十年倍數）。現金流折現：折現率 11.6%、永續成長率 2.0%。同業比較：同業前瞻本益比中位數 13.4 倍 × 歷史倍數調整 1.69 × 12 個月後的前瞻每股盈餘 69.1 元；不調整是 924 元。權重各 50% 是假設。共識只作對照。</p><p class="src">來源：Val 目標價彙總各列；In 權重。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>現金流折現：三個情境各值多少？</h2>
+<p class="take">樂觀 1,096 元（+69.1%）、<b>基準 521 元（−19.5%）</b>、保守 362 元（−44.1%）；括號是相對現價。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th><th class="n">加權</th></tr></thead><tbody><tr><td class="">每股價值（12 個月後，元）</td><td class="n">1,096</td><td class="n">521</td><td class="n">362</td><td class="n">662</td></tr><tr><td class="">相對現價</td><td class="n">+69.1%</td><td class="n">−19.5%</td><td class="n">−44.1%</td><td class="n">+2.2%</td></tr><tr><td class="">情境權重</td><td class="n">30%</td><td class="n">50%</td><td class="n">20%</td><td class="n">100%</td></tr><tr><td class="">企業價值（十億元）</td><td class="n">511</td><td class="n">240</td><td class="n">166</td><td class="n">—</td></tr><tr><td class="">終值占企業價值</td><td class="n">69%</td><td class="n">61%</td><td class="n">63%</td><td class="n">—</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>明確期到 2032 年，之後用永續成長。</p><p class="src">來源：Val!B21:D21 與企業價值、終值占比列；In 情境權重。</p></details>
+</section><section class="card" id="t3">
+<div class="kind">表 3</div><h2>同業比較：同業現在幾倍？</h2>
+<p class="take">5 家同業前瞻本益比中位數 <b>13.4 倍</b>；金像電十年來的倍數是同業的 1.69 倍（17.4 對 10.3），所以目標倍數加成。<b>這個加成讓同業比較法由 924 變成 1,559 元</b>。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">公司</th><th class="n">前瞻本益比（倍）</th></tr></thead><tbody><tr><td class="">健鼎</td><td class="n">13.4</td></tr><tr><td class="">華通</td><td class="n">19.4</td></tr><tr><td class="">臻鼎-KY</td><td class="n">15.6</td></tr><tr><td class="">博智</td><td class="n">9.0</td></tr><tr><td class="">TTM Technologies</td><td class="n">7.9</td></tr><tr><td class="">中位數</td><td class="n">13.4</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>同業資料日 2026-12-11（倍數是用較早的前瞻每股盈餘按股價變動換算，假設共識每股盈餘不變）。同業比較用的每股盈餘是 12 個月後起算的一年，同業倍數是現在起算的一年，兩者差一年。</p><p class="src">來源：Val 同業表、相對倍數調整各列。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">圖 3 是加權目標價相對基準的變動；圖 4 是 2028 年每股盈餘的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
+<p class="take">在估值設定與量這 13 項裡，影響最大的是<b>同業比較不加歷史倍數調整</b>（−28.6%），其次現金流折現權重 30%／70%（+16.2%／−16.2%）、改用資料中心層讀數（−9.7%）。量（改用資料中心層讀數）是 −9.7%，排第 3。評等邊界：往下到買進是 972 元（少 12.5%）。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="502.0" x2="502.0" y1="34" y2="274" class="grid"/>
+<text x="502.0" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="554.0" x2="554.0" y1="34" y2="274" class="grid"/>
+<text x="554.0" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="606.0" x2="606.0" y1="34" y2="274" class="grid zero"/>
+<text x="606.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="658.0" x2="658.0" y1="34" y2="274" class="grid"/>
+<text x="658.0" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+20</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="同業比較不加歷史倍數調整">同業比較不加歷史倍數調整</text>
+<rect x="457.5" y="39" width="148.5" height="20" rx="2" fill="#257de0" data-tip="同業比較不加歷史倍數調整｜低案｜−28.6%"/>
+<text x="452.5" y="53" class="val" text-anchor="end">−28.6%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="現金流折現權重 30%／70%">現金流折現權重 30%／70%</text>
+<rect x="606.0" y="69" width="84.0" height="20" rx="2" fill="#257de0" data-tip="現金流折現權重 30%／70%｜低案｜+16.2%"/>
+<rect x="522.0" y="69" width="84.0" height="20" rx="2" fill="#f47230" data-tip="現金流折現權重 30%／70%｜高案｜−16.2%"/>
+<text x="695.0" y="83" class="val">+16.2%</text>
+<text x="517.0" y="83" class="val" text-anchor="end">−16.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="量：改用資料中心層讀數">量：改用資料中心層讀數</text>
+<rect x="555.7" y="99" width="50.3" height="20" rx="2" fill="#257de0" data-tip="量：改用資料中心層讀數｜低案｜−9.7%"/>
+<text x="550.7" y="113" class="val" text-anchor="end">−9.7%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="改用美元利率折現">改用美元利率折現</text>
+<rect x="574.2" y="129" width="31.8" height="20" rx="2" fill="#257de0" data-tip="改用美元利率折現｜低案｜−6.1%"/>
+<text x="569.2" y="143" class="val" text-anchor="end">−6.1%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="β 低／高">β 低／高</text>
+<rect x="606.0" y="159" width="28.5" height="20" rx="2" fill="#257de0" data-tip="β 低／高｜低案｜+5.5%"/>
+<rect x="585.1" y="159" width="20.9" height="20" rx="2" fill="#f47230" data-tip="β 低／高｜高案｜−4.0%"/>
+<text x="639.5" y="173" class="val">+5.5%</text>
+<text x="580.1" y="173" class="val" text-anchor="end">−4.0%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="股權風險溢酬 4%／6%">股權風險溢酬 4%／6%</text>
+<rect x="606.0" y="189" width="27.5" height="20" rx="2" fill="#257de0" data-tip="股權風險溢酬 4%／6%｜低案｜+5.3%"/>
+<rect x="585.6" y="189" width="20.4" height="20" rx="2" fill="#f47230" data-tip="股權風險溢酬 4%／6%｜高案｜−3.9%"/>
+<text x="638.5" y="203" class="val">+5.3%</text>
+<text x="580.6" y="203" class="val" text-anchor="end">−3.9%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="折現率低／高一個百分點">折現率低／高一個百分點</text>
+<rect x="606.0" y="219" width="17.1" height="20" rx="2" fill="#257de0" data-tip="折現率低／高一個百分點｜低案｜+3.3%"/>
+<rect x="591.7" y="219" width="14.3" height="20" rx="2" fill="#f47230" data-tip="折現率低／高一個百分點｜高案｜−2.7%"/>
+<text x="628.1" y="233" class="val">+3.3%</text>
+<text x="586.7" y="233" class="val" text-anchor="end">−2.7%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="終值改用另一種算法">終值改用另一種算法</text>
+<rect x="606.0" y="249" width="9.8" height="20" rx="2" fill="#f47230" data-tip="終值改用另一種算法｜高案｜+1.9%"/>
+<text x="620.8" y="263" class="val">+1.9%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>除權重類（同時改多個權重）外，一次只改一項、其餘不動。圖上是影響最大的 8 項（共 13 項）；括號內兩個數字依序是低案／高案。只有一個方向的項目只畫一條，顏色不代表低或高。「低案／高案」指輸入值或項目名稱中前後兩個設定，不代表目標價的低與高（例如折現率越低目標價越高）。這張表只有估值設定與量；模型沒有營運假設對目標價的敏感度，營運假設對每股盈餘的影響見圖 4。</p><p class="src">來源：Sens!B1251:C1263。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>營運假設裡，哪幾項最能推動 2028 年每股盈餘？</h2>
+<p class="take">相對基準情境的 2028 年每股盈餘，影響最大的是<b>份額流失（低）／份額提升（高）</b>（前者 −17.2%、後者 +9.1%），其次 AI 部署 ×0.8／×1.2（前者 −16.3%、後者 +9.1%）與 價格延續（+11.4%）。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="487.1" x2="487.1" y1="34" y2="274" class="grid"/>
+<text x="487.1" y="290" class="tick" text-anchor="middle">-15</text>
+<line x1="524.3" x2="524.3" y1="34" y2="274" class="grid"/>
+<text x="524.3" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="561.4" x2="561.4" y1="34" y2="274" class="grid"/>
+<text x="561.4" y="290" class="tick" text-anchor="middle">-5</text>
+<line x1="598.6" x2="598.6" y1="34" y2="274" class="grid zero"/>
+<text x="598.6" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="635.7" x2="635.7" y1="34" y2="274" class="grid"/>
+<text x="635.7" y="290" class="tick" text-anchor="middle">+5</text>
+<line x1="672.9" x2="672.9" y1="34" y2="274" class="grid"/>
+<text x="672.9" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+15</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：2028 年每股盈餘相對基準情境的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">前者</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">後者</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="份額流失（低）／份額提升（高）">份額流失（低）／份額提升（高）</text>
+<rect x="471.0" y="39" width="127.6" height="20" rx="2" fill="#257de0" data-tip="份額流失（低）／份額提升（高）｜前者｜−17.2%"/>
+<rect x="598.6" y="39" width="67.5" height="20" rx="2" fill="#f47230" data-tip="份額流失（低）／份額提升（高）｜後者｜+9.1%"/>
+<text x="466.0" y="53" class="val" text-anchor="end">−17.2%</text>
+<text x="671.1" y="53" class="val">+9.1%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="AI 部署 ×0.8／×1.2">AI 部署 ×0.8／×1.2</text>
+<rect x="477.6" y="69" width="120.9" height="20" rx="2" fill="#257de0" data-tip="AI 部署 ×0.8／×1.2｜前者｜−16.3%"/>
+<rect x="598.6" y="69" width="67.5" height="20" rx="2" fill="#f47230" data-tip="AI 部署 ×0.8／×1.2｜後者｜+9.1%"/>
+<text x="472.6" y="83" class="val" text-anchor="end">−16.3%</text>
+<text x="671.1" y="83" class="val">+9.1%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="價格延續">價格延續</text>
+<rect x="598.6" y="99" width="84.5" height="20" rx="2" fill="#257de0" data-tip="價格延續｜前者｜+11.4%"/>
+<text x="688.1" y="113" class="val">+11.4%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="價格回落快">價格回落快</text>
+<rect x="514.2" y="129" width="84.4" height="20" rx="2" fill="#257de0" data-tip="價格回落快｜前者｜−11.4%"/>
+<text x="509.2" y="143" class="val" text-anchor="end">−11.4%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="擴產延遲">擴產延遲</text>
+<rect x="518.1" y="159" width="80.5" height="20" rx="2" fill="#257de0" data-tip="擴產延遲｜前者｜−10.8%"/>
+<text x="513.1" y="173" class="val" text-anchor="end">−10.8%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="每 GW 金額成長 低／高">每 GW 金額成長 低／高</text>
+<rect x="524.4" y="189" width="74.2" height="20" rx="2" fill="#257de0" data-tip="每 GW 金額成長 低／高｜前者｜−10.0%"/>
+<rect x="598.6" y="189" width="67.5" height="20" rx="2" fill="#f47230" data-tip="每 GW 金額成長 低／高｜後者｜+9.1%"/>
+<text x="519.4" y="203" class="val" text-anchor="end">−10.0%</text>
+<text x="671.1" y="203" class="val">+9.1%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="淨利 ÷ 稅前 0.65／0.75">淨利 ÷ 稅前 0.65／0.75</text>
+<rect x="598.6" y="219" width="70.5" height="20" rx="2" fill="#f47230" data-tip="淨利 ÷ 稅前 0.65／0.75｜後者｜+9.5%"/>
+<rect x="560.6" y="219" width="38.0" height="20" rx="2" fill="#257de0" data-tip="淨利 ÷ 稅前 0.65／0.75｜前者｜−5.1%"/>
+<text x="674.1" y="233" class="val">+9.5%</text>
+<text x="555.6" y="233" class="val" text-anchor="end">−5.1%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="AI 毛利率未改善">AI 毛利率未改善</text>
+<rect x="556.3" y="249" width="42.3" height="20" rx="2" fill="#257de0" data-tip="AI 毛利率未改善｜前者｜−5.7%"/>
+<text x="551.3" y="263" class="val" text-anchor="end">−5.7%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>這張圖的比較基準是基準情境，單位是 2028 年每股盈餘，不是目標價。每一條的名稱寫「前者／後者」兩個設定，藍色是前者、橘色是後者；只有一個設定的只畫一條。不含模型標為「讀法」（校準口徑）與整組情境的列，也不含對每股盈餘沒有影響的估值參數。</p><p class="src">來源：Sens!L5:L27。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
+<p class="take">現價比基準情境的現金流折現高。以基準情境倒推，三選一：折現率由 11.6% 降到 <b>9.5%</b>，或等效營業利益率由 26.3% 升到 31.5%，或 2027–2032 年每年營收是模型的 <b>1.28 倍</b>。也就是企業價值要是模型的 1.25 倍。</p>
+<div class="tw"><table><thead><tr><th class="">要改的那一項</th><th class="n">模型</th><th class="n">現價隱含</th></tr></thead><tbody><tr><td class="">折現率</td><td class="n">11.6%</td><td class="n">9.5%</td></tr><tr><td class="">2027–2032 年等效營業利益率（按現值貢獻加權）</td><td class="n">26.3%</td><td class="n">31.5%</td></tr><tr><td class="">2027–2032 年營收</td><td class="n">1 倍</td><td class="n">1.28 倍</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>每次只改一項，求基準情境的現金流折現每股價值等於現價（折回評價日）；營業利益率與營收只調整 2027–2032 年，之前的年度不動。這是只看現金流折現那一半、而且只看基準情境。</p><p class="src">來源：RevDCF 各反解列；Val 折現率。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>每股盈餘往哪裡走？</h2>
+<p class="take">基準情境：2025 年 19.5 → 2026 年 39.6（+104%）→ 2027 年 59.9（+51%）→ 2028 年 <b>70.0 元</b>（+17%）→ 2029 年 66.6（−5%）。2028 年樂觀 89.5、保守 45.8 元。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="339.7" y="34" width="370.3" height="302" class="fc"/>
+<text x="345.7" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">25</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">75</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">125</text>
+<text x="12" y="18" class="unit">元／股</text>
+<text x="108.3" y="354" class="tick" text-anchor="middle">FY2023</text>
+<text x="200.9" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="293.4" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="478.6" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="571.1" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="663.7" y="354" class="tick" text-anchor="middle">FY2029</text>
+<path d="M386.0,240.2 L478.6,177.1 L571.1,119.8 L663.7,78.9" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="386.0" cy="240.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜39.6 元／股"/>
+<circle cx="478.6" cy="177.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜65.8 元／股"/>
+<circle cx="571.1" cy="119.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜89.5 元／股"/>
+<circle cx="663.7" cy="78.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜106 元／股"/>
+<text x="571.1" y="110.8" class="val" text-anchor="middle">89.5</text>
+<text x="663.7" y="69.9" class="val" text-anchor="middle">106</text>
+<path d="M108.3,318.5 L200.9,308.1 L293.4,289.0 L386.0,240.2 L478.6,191.2 L571.1,166.8 L663.7,175.1" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="108.3" cy="318.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2023｜7.25 元／股"/>
+<circle cx="200.9" cy="308.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2024｜11.5 元／股"/>
+<circle cx="293.4" cy="289.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2025｜19.5 元／股"/>
+<circle cx="386.0" cy="240.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜39.6 元／股"/>
+<circle cx="478.6" cy="191.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜59.9 元／股"/>
+<circle cx="571.1" cy="166.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜70.0 元／股"/>
+<circle cx="663.7" cy="175.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜66.6 元／股"/>
+<text x="293.4" y="280.0" class="val" text-anchor="middle">19.5</text>
+<text x="386.0" y="231.2" class="val" text-anchor="middle">39.6</text>
+<text x="478.6" y="182.2" class="val" text-anchor="middle">59.9</text>
+<text x="571.1" y="157.8" class="val" text-anchor="middle">70.0</text>
+<text x="663.7" y="166.1" class="val" text-anchor="middle">66.6</text>
+<path d="M386.0,240.2 L478.6,218.1 L571.1,225.3 L663.7,224.2" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="386.0" cy="240.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜39.6 元／股"/>
+<circle cx="478.6" cy="218.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜48.8 元／股"/>
+<circle cx="571.1" cy="225.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜45.8 元／股"/>
+<circle cx="663.7" cy="224.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜46.3 元／股"/>
+<text x="663.7" y="215.2" class="val" text-anchor="middle">46.3</text>
+<circle cx="720" cy="78.9" r="4" fill="#f47230"/><text x="728" y="82.9" class="lab">樂觀 106</text>
+<circle cx="720" cy="175.1" r="4" fill="#257de0"/><text x="728" y="179.1" class="lab">基準 66.6</text>
+<circle cx="720" cy="224.2" r="4" fill="#00b894"/><text x="728" y="228.2" class="lab">保守 46.3</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>台灣採用的國際財務報導準則（IFRS）合併財報，歸屬母公司。2026 年含已公布各季實績與第四季估計。</p><p class="src">來源：PL 上方三情境摘要的 EPS 列；標準損益表 EPS 列。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 5</div><h2>標準損益表（IFRS；2023–2025 年實績，2026–2030 年基準情境預估）</h2>
+<p class="take">營收 2025 年 60 → 2026 年 105 → 2027 年 152 → 2028 年 180 十億元；營業利益率 2025 年 23.4%、2027 年 30.6%、2029 年 29.5%。</p>
+<div class="tw"><table><thead><tr><th class="">十億元</th><th class="n">FY2023</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026 預估</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">30.0</td><td class="n">39.0</td><td class="n">60.0</td><td class="n">105.1</td><td class="n">152.4</td><td class="n">179.8</td><td class="n">179.2</td><td class="n">181.2</td></tr><tr><td class="">營業成本</td><td class="n">22.3</td><td class="n">27.6</td><td class="n">40.3</td><td class="n">67.3</td><td class="n">94.6</td><td class="n">112.5</td><td class="n">114.0</td><td class="n">115.3</td></tr><tr><td class="">毛利</td><td class="n">7.7</td><td class="n">11.4</td><td class="n">19.7</td><td class="n">37.8</td><td class="n">57.8</td><td class="n">67.4</td><td class="n">65.2</td><td class="n">65.9</td></tr><tr><td class="">　毛利率</td><td class="n">25.7%</td><td class="n">29.3%</td><td class="n">32.8%</td><td class="n">35.9%</td><td class="n">37.9%</td><td class="n">37.5%</td><td class="n">36.4%</td><td class="n">36.4%</td></tr><tr><td class="">營業費用</td><td class="n">2.6</td><td class="n">3.3</td><td class="n">5.6</td><td class="n">8.8</td><td class="n">11.1</td><td class="n">12.4</td><td class="n">12.4</td><td class="n">15.6</td></tr><tr><td class="">營業利益</td><td class="n">5.1</td><td class="n">8.1</td><td class="n">14.0</td><td class="n">29.0</td><td class="n">46.6</td><td class="n">55.0</td><td class="n">52.8</td><td class="n">50.3</td></tr><tr><td class="">　營業利益率</td><td class="n">17.1%</td><td class="n">20.7%</td><td class="n">23.4%</td><td class="n">27.6%</td><td class="n">30.6%</td><td class="n">30.6%</td><td class="n">29.5%</td><td class="n">27.8%</td></tr><tr><td class="">業外</td><td class="n">0.08</td><td class="n">0.42</td><td class="n">0.13</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr><tr><td class="">稅前利益</td><td class="n">5.2</td><td class="n">8.5</td><td class="n">14.2</td><td class="n">29.0</td><td class="n">46.6</td><td class="n">55.0</td><td class="n">52.8</td><td class="n">50.3</td></tr><tr><td class="">所得稅</td><td class="n">1.7</td><td class="n">2.9</td><td class="n">4.6</td><td class="n">9.1</td><td class="n">14.7</td><td class="n">17.3</td><td class="n">16.6</td><td class="n">15.8</td></tr><tr><td class="">非控制權益</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">-0.7</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td><td class="n">0.0</td></tr><tr><td class="">歸屬母公司淨利</td><td class="n">3.5</td><td class="n">5.6</td><td class="n">9.6</td><td class="n">20.6</td><td class="n">31.9</td><td class="n">37.7</td><td class="n">36.2</td><td class="n">34.5</td></tr><tr><td class="">股數（十億股）</td><td class="n">0.49</td><td class="n">0.49</td><td class="n">0.49</td><td class="n">0.52</td><td class="n">0.53</td><td class="n">0.54</td><td class="n">0.54</td><td class="n">0.55</td></tr><tr><td class="">每股盈餘（元）</td><td class="n">7.3</td><td class="n">11.5</td><td class="n">19.5</td><td class="n">39.6</td><td class="n">59.9</td><td class="n">70.0</td><td class="n">66.6</td><td class="n">62.8</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>2030 年是收斂法延伸，不是由量推導。模型把 2027 年以後標為「對帳中」（上游兩層的量還沒對齊）。</p><p class="src">來源：PL!C226:J243。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含分部營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？變動來自哪一塊？</h2>
+<p class="take">基準情境營收 2026 年 105 → 2028 年 180 十億元（增加 75），這兩年變動最大的一塊是<b>AI 相關（增加 71）</b>。2028 年占營收最大的是AI 相關（70%）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="191.6" y="34" width="518.4" height="302" class="fc"/>
+<text x="197.6" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">150</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">200</text>
+<text x="12" y="18" class="unit">十億元</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">FY2029</text>
+<rect x="94.8" y="309.8" width="64.0" height="25.2" rx="2" fill="#257de0" data-tip="AI 相關｜FY2025｜18.0 十億元"/>
+<rect x="94.8" y="246.4" width="64.0" height="61.4" rx="2" fill="#f47230" data-tip="非 AI｜FY2025｜42.0 十億元"/>
+<text x="126.8" y="239.4" class="val" text-anchor="middle">60.0</text>
+<rect x="224.4" y="254.4" width="64.0" height="80.6" rx="2" fill="#257de0" data-tip="AI 相關｜FY2026｜54.7 十億元"/>
+<rect x="224.4" y="178.3" width="64.0" height="74.1" rx="2" fill="#f47230" data-tip="非 AI｜FY2026｜50.4 十億元"/>
+<text x="256.4" y="171.3" class="val" text-anchor="middle">105</text>
+<rect x="354.0" y="186.8" width="64.0" height="148.2" rx="2" fill="#257de0" data-tip="AI 相關｜FY2027｜99.5 十億元"/>
+<rect x="354.0" y="106.9" width="64.0" height="77.9" rx="2" fill="#f47230" data-tip="非 AI｜FY2027｜52.9 十億元"/>
+<text x="386.0" y="99.9" class="val" text-anchor="middle">152</text>
+<rect x="483.6" y="147.8" width="64.0" height="187.2" rx="2" fill="#257de0" data-tip="AI 相關｜FY2028｜125 十億元"/>
+<rect x="483.6" y="65.5" width="64.0" height="80.3" rx="2" fill="#f47230" data-tip="非 AI｜FY2028｜54.5 十億元"/>
+<text x="515.6" y="58.5" class="val" text-anchor="middle">180</text>
+<rect x="613.2" y="151.2" width="64.0" height="183.8" rx="2" fill="#257de0" data-tip="AI 相關｜FY2029｜123 十億元"/>
+<rect x="613.2" y="66.4" width="64.0" height="82.8" rx="2" fill="#f47230" data-tip="非 AI｜FY2029｜56.1 十億元"/>
+<text x="645.2" y="59.4" class="val" text-anchor="middle">179</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">AI 相關</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">非 AI</text>
+</svg><details class="fd"><summary>展開分部營收表</summary><div class="tw"><table><thead><tr><th class="">十億元</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027</th><th class="n">FY2028</th><th class="n">FY2029</th></tr></thead><tbody><tr><td class="">AI 相關</td><td class="n">18.0</td><td class="n">54.7</td><td class="n">99.5</td><td class="n">125.3</td><td class="n">123.0</td></tr><tr><td class="">非 AI</td><td class="n">42.0</td><td class="n">50.4</td><td class="n">52.9</td><td class="n">54.5</td><td class="n">56.1</td></tr><tr><td class="">營收合計</td><td class="n">60.0</td><td class="n">105.1</td><td class="n">152.4</td><td class="n">179.8</td><td class="n">179.2</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>2025 年的營收合計是實績，分部拆分含模型假設（公司沒有按這幾塊完整揭露）；2026 年含已公布各季與第四季估計，2027 年起是基準情境預估。</p><p class="src">來源：PL 情境 B 的分部營收列與營收列。</p></details>
+</section><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>「量」：換成資料中心層較低的讀數，目標價差多少？</h2>
+<p class="take">目標價少 107 元（1,110 → 1,003，−9.7%），上檔由 +71.3% 降到 +54.8%；評等不變，仍是強力買進。</p>
+<svg viewBox="0 0 860 138" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="94" class="grid zero"/>
+<text x="260.0" y="110" class="tick" text-anchor="middle">0</text>
+<line x1="366.0" x2="366.0" y1="34" y2="94" class="grid"/>
+<text x="366.0" y="110" class="tick" text-anchor="middle">250</text>
+<line x1="472.0" x2="472.0" y1="34" y2="94" class="grid"/>
+<text x="472.0" y="110" class="tick" text-anchor="middle">500</text>
+<line x1="578.0" x2="578.0" y1="34" y2="94" class="grid"/>
+<text x="578.0" y="110" class="tick" text-anchor="middle">750</text>
+<line x1="684.0" x2="684.0" y1="34" y2="94" class="grid"/>
+<text x="684.0" y="110" class="tick" text-anchor="middle">1,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="94" class="grid"/>
+<text x="790.0" y="110" class="tick" text-anchor="middle">1,250</text>
+<text x="790" y="130" class="unit" text-anchor="end">單位：元</text>
+<text x="252" y="53" class="lab" text-anchor="end">模型基準（讀晶片層的量）</text>
+<rect x="260.0" y="39" width="470.8" height="20" rx="2" fill="#008a17" data-tip="模型基準（讀晶片層的量）｜1,110 元"/>
+<text x="736.8" y="53" class="val">1,110</text>
+<text x="252" y="83" class="lab" text-anchor="end">改用資料中心層讀數</text>
+<rect x="260.0" y="69" width="425.2" height="20" rx="2" fill="#008a17" data-tip="改用資料中心層讀數｜1,003 元"/>
+<text x="691.2" y="83" class="val">1,003</text>
+<line x1="534.8" x2="534.8" y1="28" y2="94" class="ref"/><text x="539.8" y="24" class="refl">現價 648</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>模型的量（資料中心部署量或加速器顆數）讀自上游 Siliconomics。另一側讀數＝2027–2029 年把產業量換成資料中心層換算值（2028 年為基準的 0.78 倍），只下修基準與保守情境，樂觀情境不變，整本重算。</p><p class="src">來源：Coord 兩讀數的加權目標價。</p></details>
+</section><h2 class="sec" id="s7">7　金像電 專屬</h2><section class="card" id="c8">
+<div class="kind">圖 8</div><h2>AI 相關營收：三個情境差多少？</h2>
+<p class="take">2028 年：樂觀 149、<b>基準 125</b>、保守 86 十億元。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">150</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">200</text>
+<text x="12" y="18" class="unit">十億元</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2029</text>
+<path d="M126.8,308.8 L256.4,253.4 L386.0,178.9 L515.6,110.8 L645.2,55.8" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="308.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2025｜18.0 十億元"/>
+<circle cx="256.4" cy="253.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2026｜54.7 十億元"/>
+<circle cx="386.0" cy="178.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2027｜104 十億元"/>
+<circle cx="515.6" cy="110.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2028｜149 十億元"/>
+<circle cx="645.2" cy="55.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2029｜186 十億元"/>
+<text x="515.6" y="101.8" class="val" text-anchor="middle">149</text>
+<text x="645.2" y="46.8" class="val" text-anchor="middle">186</text>
+<path d="M126.8,308.8 L256.4,253.4 L386.0,185.8 L515.6,146.8 L645.2,150.2" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="308.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2025｜18.0 十億元"/>
+<circle cx="256.4" cy="253.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2026｜54.7 十億元"/>
+<circle cx="386.0" cy="185.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2027｜99.5 十億元"/>
+<circle cx="515.6" cy="146.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2028｜125 十億元"/>
+<circle cx="645.2" cy="150.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2029｜123 十億元"/>
+<text x="126.8" y="299.8" class="val" text-anchor="middle">18.0</text>
+<text x="256.4" y="244.4" class="val" text-anchor="middle">54.7</text>
+<text x="386.0" y="176.8" class="val" text-anchor="middle">99.5</text>
+<text x="515.6" y="137.8" class="val" text-anchor="middle">125</text>
+<text x="645.2" y="141.2" class="val" text-anchor="middle">123</text>
+<path d="M126.8,308.8 L256.4,253.4 L386.0,205.6 L515.6,205.9 L645.2,190.3" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="308.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2025｜18.0 十億元"/>
+<circle cx="256.4" cy="253.4" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2026｜54.7 十億元"/>
+<circle cx="386.0" cy="205.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2027｜86.4 十億元"/>
+<circle cx="515.6" cy="205.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2028｜86.2 十億元"/>
+<circle cx="645.2" cy="190.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2029｜96.5 十億元"/>
+<text x="515.6" y="196.9" class="val" text-anchor="middle">86.2</text>
+<text x="645.2" y="181.3" class="val" text-anchor="middle">96.5</text>
+<circle cx="720" cy="55.8" r="4" fill="#f47230"/><text x="728" y="59.8" class="lab">樂觀 186</text>
+<circle cx="720" cy="150.2" r="4" fill="#257de0"/><text x="728" y="154.2" class="lab">基準 123</text>
+<circle cx="720" cy="190.3" r="4" fill="#00b894"/><text x="728" y="194.3" class="lab">保守 96.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>AI 相關營收＝部署量 × 每 GW 可參與的電路板金額 × 份額 × 價格指數，並受產能上限限制（見下一張圖）。份額與價格指數是假設。 2025、2026 年的產品別拆分不是公司揭露，含券商說法或模型假設。</p><p class="src">來源：PL 三情境摘要的「AI 相關營收」列。</p></details>
+</section><section class="card" id="c9">
+<div class="kind">圖 9</div><h2>需求有沒有超過產能？（需求面 ÷ 產能上限）</h2>
+<p class="take">2028 年：樂觀 139、<b>基準 93</b>、保守 77 %。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">150</text>
+<text x="12" y="18" class="unit">%</text>
+<text x="143.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="305.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="467.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="629.0" y="354" class="tick" text-anchor="middle">2029</text>
+<path d="M143.0,134.7 L305.0,117.1 L467.0,55.4 L629.0,60.9" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="143.0" cy="134.7" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2026｜100 %"/>
+<circle cx="305.0" cy="117.1" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2027｜109 %"/>
+<circle cx="467.0" cy="55.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2028｜139 %"/>
+<circle cx="629.0" cy="60.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2029｜137 %"/>
+<text x="467.0" y="46.4" class="val" text-anchor="middle">139</text>
+<text x="629.0" y="51.9" class="val" text-anchor="middle">137</text>
+<path d="M143.0,134.7 L305.0,126.2 L467.0,149.1 L629.0,177.2" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="143.0" cy="134.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2026｜100 %"/>
+<circle cx="305.0" cy="126.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2027｜104 %"/>
+<circle cx="467.0" cy="149.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2028｜92.8 %"/>
+<circle cx="629.0" cy="177.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2029｜78.9 %"/>
+<text x="143.0" y="125.7" class="val" text-anchor="middle">100</text>
+<text x="305.0" y="117.2" class="val" text-anchor="middle">104</text>
+<text x="467.0" y="140.1" class="val" text-anchor="middle">92.8</text>
+<text x="629.0" y="168.2" class="val" text-anchor="middle">78.9</text>
+<path d="M143.0,134.7 L305.0,144.3 L467.0,181.8 L629.0,191.5" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="143.0" cy="134.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2026｜100 %"/>
+<circle cx="305.0" cy="144.3" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2027｜95.2 %"/>
+<circle cx="467.0" cy="181.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2028｜76.6 %"/>
+<circle cx="629.0" cy="191.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2029｜71.8 %"/>
+<text x="467.0" y="172.8" class="val" text-anchor="middle">76.6</text>
+<text x="629.0" y="182.5" class="val" text-anchor="middle">71.8</text>
+<circle cx="720" cy="60.9" r="4" fill="#f47230"/><text x="728" y="64.9" class="lab">樂觀 137</text>
+<circle cx="720" cy="177.2" r="4" fill="#257de0"/><text x="728" y="181.2" class="lab">基準 78.9</text>
+<circle cx="720" cy="191.5" r="4" fill="#00b894"/><text x="728" y="195.5" class="lab">保守 71.8</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>大於 100% 表示需求面算出的營收超過產能上限，營收以產能為準；小於 100% 表示產能有餘。</p><p class="src">來源：PL 三情境摘要的「需求面 ÷ 產能上限」列。</p></details>
+</section><section class="card" id="c10">
+<div class="kind">圖 10</div><h2>毛利率往哪裡走？</h2>
+<p class="take">2028 年：樂觀 41.1、<b>基準 37.5</b>、保守 33.1 %。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">30</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">40</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">50</text>
+<text x="12" y="18" class="unit">%</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2029</text>
+<path d="M126.8,137.9 L256.4,119.0 L386.0,95.5 L515.6,87.8 L645.2,87.8" fill="none" stroke="#f47230" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="137.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2025｜32.8 %"/>
+<circle cx="256.4" cy="119.0" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2026｜35.9 %"/>
+<circle cx="386.0" cy="95.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2027｜39.8 %"/>
+<circle cx="515.6" cy="87.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2028｜41.1 %"/>
+<circle cx="645.2" cy="87.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜2029｜41.1 %"/>
+<text x="515.6" y="78.8" class="val" text-anchor="middle">41.1</text>
+<text x="645.2" y="78.8" class="val" text-anchor="middle">41.1</text>
+<path d="M126.8,137.9 L256.4,119.0 L386.0,107.1 L515.6,109.8 L645.2,116.4" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="137.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2025｜32.8 %"/>
+<circle cx="256.4" cy="119.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2026｜35.9 %"/>
+<circle cx="386.0" cy="107.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2027｜37.9 %"/>
+<circle cx="515.6" cy="109.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2028｜37.5 %"/>
+<circle cx="645.2" cy="116.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜2029｜36.4 %"/>
+<text x="126.8" y="128.9" class="val" text-anchor="middle">32.8</text>
+<text x="256.4" y="110.0" class="val" text-anchor="middle">35.9</text>
+<text x="386.0" y="98.1" class="val" text-anchor="middle">37.9</text>
+<text x="515.6" y="100.8" class="val" text-anchor="middle">37.5</text>
+<text x="645.2" y="107.4" class="val" text-anchor="middle">36.4</text>
+<path d="M126.8,137.9 L256.4,119.0 L386.0,126.0 L515.6,136.2 L645.2,146.9" fill="none" stroke="#00b894" stroke-width="2.2" stroke-dasharray="6 4"/>
+<circle cx="126.8" cy="137.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2025｜32.8 %"/>
+<circle cx="256.4" cy="119.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2026｜35.9 %"/>
+<circle cx="386.0" cy="126.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2027｜34.8 %"/>
+<circle cx="515.6" cy="136.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2028｜33.1 %"/>
+<circle cx="645.2" cy="146.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="保守｜2029｜31.3 %"/>
+<text x="515.6" y="127.2" class="val" text-anchor="middle">33.1</text>
+<text x="645.2" y="137.9" class="val" text-anchor="middle">31.3</text>
+<circle cx="720" cy="87.8" r="4" fill="#f47230"/><text x="728" y="91.8" class="lab">樂觀 41.1</text>
+<circle cx="720" cy="116.4" r="4" fill="#257de0"/><text x="728" y="120.4" class="lab">基準 36.4</text>
+<circle cx="720" cy="146.9" r="4" fill="#00b894"/><text x="728" y="150.9" class="lab">保守 31.3</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>毛利率是模型各產品毛利率的加權（假設）。 2025 年是實績。</p><p class="src">來源：PL 三情境摘要的「毛利率」列。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
+<div class="kind">表 6</div><h2>模型和各層、和外部預估對得起來嗎？</h2>
+<p class="take">量讀自 Siliconomics；<b>資料中心層換算的量是它的 0.78 倍</b>（還在對帳）。和外部預估比：2027 年每股盈餘模型基準相對 3 個來源是 −13%～−5%（負＝模型較低）。另外：2026 年每股盈餘比共識低 4%、2026 年每股盈餘比FactSet 中位數低 5%、2028 年每股盈餘比共識低 27%、2028 年每股盈餘比FactSet 中位數低 26%。市場共識目標價 1,554 元是模型的 1.40 倍（不同日期，粗略對照）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">產業部署量：資料中心層換算 ÷ 模型基準（2028 年）</td><td class="">1</td><td class="">0.78</td><td class="">兩層之間的差距還在對帳。換成較低讀數後目標價 1,003 元，強力買進</td></tr><tr><td class="">2026 年每股盈餘（基準）對 共識（MarketScreener）</td><td class="">39.6 元</td><td class="">41.2 元</td><td class="">模型低 4%</td></tr><tr><td class="">2026 年每股盈餘（基準）對 FactSet 中位數（2026-09）</td><td class="">39.6 元</td><td class="">41.6 元</td><td class="">模型低 5%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 共識（MarketScreener）</td><td class="">59.9 元</td><td class="">62.8 元</td><td class="">模型低 5%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 FactSet 中位數</td><td class="">59.9 元</td><td class="">69.1 元</td><td class="">模型低 13%</td></tr><tr><td class="">2027 年每股盈餘（基準）對 外資（2026-05-13）</td><td class="">59.9 元</td><td class="">65.4 元</td><td class="">模型低 8%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 共識（MarketScreener）</td><td class="">70.0 元</td><td class="">95.4 元</td><td class="">模型低 27%</td></tr><tr><td class="">2028 年每股盈餘（基準）對 FactSet 中位數</td><td class="">70.0 元</td><td class="">95.1 元</td><td class="">模型低 26%</td></tr><tr><td class="">加權目標價 對 市場共識目標價</td><td class="">1,110 元</td><td class="">1,554 元</td><td class="">共識資料是 2026-09-04 的，時點與現價日不同，只能粗略對照</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>外部預估多為單一來源、日期與現價日不同，只作對照。</p><p class="src">來源：Coord 部署 GW 對照列；Recon 對照列；Val 共識目標價。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.3.8，另一側讀數快照狀態 <b>CURRENT</b>；14 格核對值全數在容許內（標「應為 0」的為 0；標「應接近 0」的最大 0.22，容許 5）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-09-04</td></tr><tr><td class="">上游</td><td class="">Siliconomics</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「強力買進」（可觀察）</h3><ul><li><b>往下（買進）</b>：加權目標價跌到 972 元 以下，比現在少 12.5%。圖 1 列出的讀法裡，同業比較不加歷史倍數調整會過線。圖 3 的單項敏感度裡會過線的有：同業比較不加歷史倍數調整（低案 −28.6%）。權重類的現金流折現權重 30%／70%（高案 −16.2%）也會過線。</li><li><b>營運面</b>：AI 伺服器主板的份額與單價、擴產進度與稼動率。</li><li><b>每季可觀察</b>：月營收或季報、法說的產品比重與毛利率、主要雲端客戶的資本支出指引。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>基準要不要改用資料中心層讀數。</b>以現有讀數計，加權目標價 1,110 → 1,003 元，評等不變。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是重建後的模型；兩層之間仍有差距，所以另一側讀數照舊並列。</li><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（69.1 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司沒有揭露 AI 相關營收的金額；拆分與份額含模型假設。</li><li>產能上限由公司擴產計畫推得，時程是假設。</li><li>量讀自上游；上游兩層（晶片層、資料中心層）的量還在對帳。</li></ul></div>
+<footer>資料：gce/dist/20261206_金像電個股模型_v0.3.8.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

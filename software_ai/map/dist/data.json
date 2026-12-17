@@ -1,7 +1,7 @@
 {
  "meta": {
-  "version": "v0.2",
-  "built": "2026-11-23",
+  "version": "v0.2.1",
+  "built": "2026-12-17",
   "position_book": "AI軟體地圖_產業地位_v0.2.xlsx",
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
@@ -10776,6 +10776,15 @@
     "derived": false
    },
    "link": "models/tencent.html",
+   "read": {
+    "name": "騰訊",
+    "ver": "v1.0",
+    "date": "2026-12-16",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-11",
+    "page": "stocks/tencent.html",
+    "url": "../stocks/tencent.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/tencent.json",
