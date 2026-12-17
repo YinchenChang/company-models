@@ -41,10 +41,6 @@ def RR(sheet, prefix, col="A"):
     return hits[0]
 
 
-def C(sheet, prefix, col):
-    return f"{col}{RR(sheet, prefix)}"
-
-
 r_delay = RR("Sens", "融資受限：建置延後一年")
 r_k = RR("Sens", "定價倍數 k 調整")
 r_mult = RR("Sens", "Comparable 倍數 ±20%")
@@ -53,7 +49,14 @@ r_altnd = RR("Sens", "同業淨負債改用 MarketScreener")
 r_snap = RR("Sens", "快照檢查：data/sens_v50.json")
 r_status = RR("Sens", "模型狀態")
 r_bid = RR("Sens", "build_id")
-c_wdcf = C("In", "w_dcf", "E")
+def KR(key):
+    """In 頁依 A 欄鍵（完全相同）找列號。"""
+    hits = [r for r in range(1, 600) if wb.raw("In", f"A{r}") == key]
+    assert len(hits) == 1, (key, hits)
+    return hits[0]
+
+
+c_wdcf = f"E{KR('w_dcf')}"
 
 
 # ───────── 基本數字 ─────────
@@ -88,6 +91,7 @@ for r in csv.DictReader(open(REPO + "/markets/prices/closes_latest.csv")):
         px2 = reg(P, "資料狀態", "最新收盤（模型未採用）", float(r["close"]), "markets/prices/closes_latest.csv CRWV")
         px2_date = r["date"]
 up2 = reg(P, "資料狀態", "以最新收盤計的上檔空間", tp / px2 - 1, "本頁計算：Val!C64 ÷ 最新收盤 − 1")
+SAMEPX = px2_date == px_date and abs(px2 - px) < 1e-6   # 模型已接每週換價（2026-12-17 起）：現價就是最新收盤
 
 
 def U(v):
@@ -135,12 +139,14 @@ c_rate = [RG(u) for u in c_up]
 c_rows = [[esc(nm), fmt(v, 2), spct(u), rspan(rating(u)), rspan(r)] for (nm, v), u, r in zip(cases, c_up, c_rate)]
 
 yrs5 = ["2026", "2027", "2028", "2029", "2030"]
-mwA = row("圖2", "在役 MW A", "Thesis", 6, "EFGHI", yrs5)
-mwB = row("圖2", "在役 MW B", "Thesis", 41, "EFGHI", yrs5)
-mwC = row("圖2", "在役 MW C", "Thesis", 76, "EFGHI", yrs5)
+_mw = [r for r in range(1, 400) if wb.raw("Thesis", f"A{r}") == "在役 MW（期末）"]   # 三個情境區塊各一列（A、B、C）；v5.0.9 插列後不寫死列號
+assert len(_mw) == 3, _mw
+mwA = row("圖2", "在役 MW A", "Thesis", _mw[0], "EFGHI", yrs5)
+mwB = row("圖2", "在役 MW B", "Thesis", _mw[1], "EFGHI", yrs5)
+mwC = row("圖2", "在役 MW C", "Thesis", _mw[2], "EFGHI", yrs5)
 gwL = [W("圖2", f"Wattonomics v0.4.0 CoreWeave 年底在役 GW {y}", f"WIF_PlayerGW_YE_crwv_{y}") for y in yrs5]
 gwSite = W("圖2", "Wattonomics v0.4.0 只看站點讀數 2030", "WIF_PlayerGW_YE_crwv_SiteOnly_2030")
-gwD = [mwB[0] / 1000] + [reg(P, "圖2", f"建置延後一年路徑 {y}", v / 1000, "Sens!B39（字串內的 MW）÷ 1000") for y, v in zip(yrs5[1:], delay_mw)]
+gwD = [mwB[0] / 1000] + [reg(P, "圖2", f"建置延後一年路徑 {y}", v / 1000, f"Sens!B{r_delay}（字串內的 MW）÷ 1000") for y, v in zip(yrs5[1:], delay_mw)]
 g = lambda arr: [v / 1000 for v in arr]
 dl = [reg(P, "圖2", f"層級讀數 ÷ 延後一年路徑 − 1｜{y}", gwL[i] / gwD[i] - 1, "本頁計算") for i, y in enumerate(yrs5) if i > 0]
 j49 = S("圖2", "模型對帳頁對主路徑讀數的註記", "Coord", "J49")
@@ -165,9 +171,9 @@ c2 = card("c2", "圖 2", "資料中心層現在給 CoreWeave 的量，落在哪�
               {"name": "Wattonomics 主路徑", "y": gwL, "color": "#191919", "label_pts": [1, 2, 3, 4]},
           ], "GW（年底在役，IT 口徑）", split=0),
           f"三個情境與延後路徑取自模型（情境的 2030 年底值是假設）。資料中心層對 CoreWeave 有兩個讀數：「只看站點」2030 年底 {F(gwSite, 0)} GW（＝公司目標上緣），與「主路徑」{F(gwL[4], 2)} GW（圖上黑線，取自 Wattonomics v0.4.0 快照）。模型的對帳頁對照的是前者（{F(old_layer30 / 1000, 0)} GW）；主路徑讀數在模型建立時已是 {fmt(reg(P, '圖2', '模型建立時的主路徑讀數 2030', old_main, 'Coord!J49（字串內數字）'), 2)} GW，模型把它列為參考、沒有用來設情境。所以這不是版本新舊的問題，而是模型選了哪一個讀數來對照。同業比較法取 FY2028 的 EBITDA，所以 2027–2028 年的差距比 2030 年的終點更要緊。2026 年底：模型 {F(mwB[0] / 1000, 2)} GW（公司年底目標）、層級 {F(gwL[0], 2)} GW（公司 9 月底實績）。圖上的資料中心層讀數已是 Wattonomics v0.4.0（2026-12-16）。",
-          f"Thesis!E6:I6、E41:I41、E76:I76；Sens!B39；{WSNAP} 的 CoreWeave 年底在役 GW（主路徑 2026～2030、只看站點 2030）；Coord!E11、J49。")
+          f"Thesis!E{_mw[0]}:I{_mw[0]}、E{_mw[1]}:I{_mw[1]}、E{_mw[2]}:I{_mw[2]}；Sens!B{r_delay}；{WSNAP} 的 CoreWeave 年底在役 GW（主路徑 2026～2030、只看站點 2030）；Coord!E11、J49。")
 
-roicB = N("命題", "FY2029 稅後 ROIC B", "Thesis", "D115")
+roicB = N("命題", "FY2029 稅後 ROIC B", "Thesis", f"D{RR('Thesis', '稅後 ROIC FY2029')}")
 ext = row("命題", "Q4 2026–FY2030 外部融資合計", "Fund", 6, "CDE", SC)
 ig = N("命題", "新增投資級債 B", "Fund", "D7"); eq = N("命題", "新股 B", "Fund", "D8"); hy = N("命題", "高息債 B", "Fund", "D9")
 dil = row("命題", "累計稀釋", "Fund", 16, "CDE", SC)
@@ -183,7 +189,7 @@ props = table(["模型的三個命題", "模型現在的答案", "判讀"], num_
 ])
 sec1 = sec("s1", "1　命題與核心問題", "模型的命題：已簽約的訂單能不能以高於資金成本的報酬轉成營收與現金，同時不讓資金缺口失控。營收＝在役 MW × 計費比例 × 每 MW 年收入。會計年度＝日曆年。") + c1 + c2 + \
     tcard("t1", "表 1", "模型的三個命題，現在各自的答案是什麼？", f"三題的答案都偏負面：<b>報酬率 {pct(roicB, 1)} 遠低於資金成本 {pct(wacc, 1)}</b>，到 FY2030 要對外籌 {fmt(ext[1], 0)} 十億美元，而現價並不需要公司宣稱的高價格成立。", props,
-         "「公司宣稱」為公司說法（Interested-party），模型只拿來對照與做敏感度，不進基準。", "Thesis!D115；Val!C9、C81、C82；Fund!C5:E9、C16:E16；RevDCF!G5、H5、J5。")
+         "「公司宣稱」為公司說法（Interested-party），模型只拿來對照與做敏感度，不進基準。", f"Thesis!D{RR('Thesis', '稅後 ROIC FY2029')}；Val!C9、C81、C82；Fund!C5:E9、C16:E16；RevDCF!G5、H5、J5。")
 
 # ───────── 2 估值 ─────────
 four = [("① 現金流折現（DCF，情境加權）", tp_dcf), ("② 同業比較（情境加權）", tp_cmp), ("③ 加權目標價（評等依此）", tp), ("④ 市場共識目標價", tp_cons)]
@@ -222,13 +228,18 @@ t3 = tcard("t3", "表 3", "同業比較法用了哪些同業、倍數多少？",
           f"三家同業，中位數 {fmt(mult, 2)} 倍<b>剛好就是 Nebius 一家的數字</b>；倍數降到 {fmt(mult_dn, 2)} 倍評等就降一級，升一級要 {fmt(mult_up, 2)} 倍。同業淨負債換一個口徑，中位數變 {fmt(alt_mult, 2)} 倍、加權目標價 {fmt(alt_tp, 2)} 美元。",
           table(["同業", "企業價值（十億美元）", "企業價值 ÷ 未來一年 EBITDA（倍）", "EBITDA 率", "淨負債 ÷ EBITDA（倍）", "下一年營收成長"], peers),
           f"同業估值日 {px_date}，共識數字擷取於 2026-11-13、股價換成 {px_date} 收盤。Oracle 是混合業務（雲端以外的軟體占多數），可比性有限。「替代口徑」＝同業淨負債改用資料商的年底預估值（時點不一致），只作敏感度。CoreWeave 自身一列：企業價值＝現價市值＋淨負債，倍數的分母是財報前的 2027 年共識 EBITDA；後三欄為模型基準情境 FY2027。模型沒有 CoreWeave 的十年歷史倍數，所以不做歷史溢價調整。",
-          "Val!A38:J40、C44:J44、D43、D45、C89、C90；Sens!E37。")
+          f"Val!A38:J40、C44:J44、D43、D45、C89、C90；Sens!E{r_altnd}。")
 sec2 = sec("s2", "2　估值") + c3 + t2 + t3
 
 # ───────── 3 敏感度 ─────────
-VAL_ROWS = {4, 28, 31, 32, 33, 34, 35, 36, 37, 38}
+# v5.0.8 的 Sens 列號 → 現行成品的列號（依 A 欄標籤開頭找；v5.0.9 在第 10 列前插入兩列分批定價案例）
+SENS_LAB = {4: '相對倍數係數', 5: 'IF_HoldEcon 四世代', 6: '定價倍數 k 調整', 7: '長約價格證據', 8: '隨需占計費', 9: '計費比例', 10: 'J4', 11: '每 MW 年租金', 12: '管銷費用率', 13: '股票薪酬 ÷ 營收', 14: '成長型資本支出提前', 15: 'AI 設備折舊年限', 16: 'AI 設備經濟汰換', 17: '2026-06-30 世代占比：H100', 18: '2026-06-30 世代占比：GB200', 19: '2027 年新增 GB300', 20: '2028 年起新增 GB300', 21: 'J5：', 22: 'Q4 額外客戶預付', 23: '客戶預付覆蓋比', 24: '營運資金增加', 25: '每年新股上限', 26: '高息債利率', 27: '投資級債上限', 28: '稅前債務成本', 29: '長期現金稅率', 30: '選擇權、RSU', 31: '無槓桿 β', 32: '股權風險溢酬', 33: 'WACC ±1pt', 34: 'RONIC − WACC', 35: '永續成長率 g', 36: 'DCF 權重', 37: '同業淨負債改用 MarketScreener', 38: 'Comparable 倍數 ±20%', 39: '融資受限：建置延後一年'}
+M = {k: RR("Sens", v) for k, v in SENS_LAB.items()}
+# v5.0.9 新增的分批定價兩案（新長約價套到新增產能與續約；與 J4 同屬「價格改用新約」、尺度大），不進龍捲風圖
+NEWP = {r for r in range(1, 100) if str(wb.raw("Sens", f"A{r}") or "").startswith("分批定價")}
+VAL_ROWS = {M[x] for x in (4, 28, 31, 32, 33, 34, 35, 36, 37, 38)}
 biz, par, sens_all = [], [], {}
-for r in range(4, 40):
+for r in range(4, M[39] + 1):
     nm = wb.raw("Sens", f"O{r}") or wb.raw("Sens", f"A{r}")
     if not isinstance(nm, str):
         continue
@@ -238,7 +249,7 @@ for r in range(4, 40):
     if a is None and b is None:
         continue
     sens_all[r] = (nm, a, b)
-    if r == 10:
+    if r == M[10] or r in NEWP:
         continue                                     # 公司宣稱價格案（+673%）尺度過大，另列表 5
     (par if r in VAL_ROWS else biz).append((nm, a, b))
 mag = lambda t: max(abs(x) for x in t[1:] if x is not None)
@@ -249,33 +260,33 @@ NAMES = {"每 MW 年持有成本（Tokenomics） 四世代同時（Tokenomics �
 ren = lambda t: (NAMES.get(t[0], t[0]),) + t[1:]
 biz_top = [ren(t) for t in sorted(biz, key=mag, reverse=True)[:8]]
 par_s = [ren(t) for t in sorted(par, key=mag, reverse=True) if mag(t) > 0]
-n_zero = sum(1 for r in VAL_ROWS if r != 4 and r in sens_all and mag(sens_all[r]) == 0)
+n_zero = sum(1 for r in VAL_ROWS if r != M[4] and r in sens_all and mag(sens_all[r]) == 0)
 c4 = card("c4", "圖 4", "哪些業務假設最能撼動目標價？",
-          f"前幾名都是<b>價格</b>：長約價格（{spct(sens_all[7][1])}／{spct(sens_all[7][2])}）、每 MW 年收入 ×0.9／×1.2（{spct(sens_all[6][1])}／{spct(sens_all[6][2])}）、隨需占比、持有成本。在役量的項目只有建置延後一年（{spct(sens_all[39][1])}；這是只後移基準情境的加權值）。目標價對價格這麼敏感，是因為負債很重：EBITDA 每動一點，扣掉固定的淨負債後，股權價值動得更多。",
+          f"前幾名都是<b>價格</b>：長約價格（{spct(sens_all[M[7]][1])}／{spct(sens_all[M[7]][2])}）、每 MW 年收入 ×0.9／×1.2（{spct(sens_all[M[6]][1])}／{spct(sens_all[M[6]][2])}）、隨需占比、持有成本。在役量的項目只有建置延後一年（{spct(sens_all[M[39]][1])}；這是只後移基準情境的加權值）。目標價對價格這麼敏感，是因為負債很重：EBITDA 每動一點，扣掉固定的淨負債後，股權價值動得更多。",
           tornado(biz_top),
           "每一項都是把該輸入換成低值或高值後整本重算的加權目標價，除以基準。只列影響最大的 8 項。「低案／高案」指輸入的低值與高值，不是目標價的高低（例如機房租金高案使目標價下降）。持有成本歸在價格，是因為模型的價格＝持有成本 × 定價倍數：成本低，推出來的價格也低，所以低成本案目標價反而下降。長約價格的依據是另一家公司（IREN 與 Microsoft）的合約換算，屬類比；隨需占比公司沒有揭露，是假設。公司宣稱價格一案（新增產能每 MW 年收入改用公司說法）不在圖內，見表 5。",
-          "Sens!A5:F39（模型敏感度頁「低／高：相對基準」兩欄）。")
+          f"Sens!A5:F{M[39]}（模型敏感度頁「低／高：相對基準」兩欄；分批定價兩案 {sorted(NEWP)} 與 J4 不列）。")
 c5 = card("c5", "圖 5", "折現率、權重這些估值參數影響多大？",
-          f"影響大的只有三項：同業淨負債口徑（{spct(sens_all[37][2])}）、同業倍數 ±20%（{spct(sens_all[38][1])}／{spct(sens_all[38][2])}）、<b>現金流折現的權重</b>（30% 時 {spct(sens_all[36][1])}、70% 時 {spct(sens_all[36][2])}）。整體折現率 ±1 個百分點、永續成長率、永續期報酬率、債務成本這 {n_zero} 項完全不動目標價，因為現金流折現已經是 0，再怎麼調還是 0；β 與股權風險溢酬只動 {pct(abs(sens_all[32][1]), 1)}～{pct(abs(sens_all[31][1]), 1)}。",
+          f"影響大的只有三項：同業淨負債口徑（{spct(sens_all[M[37]][2])}）、同業倍數 ±20%（{spct(sens_all[M[38]][1])}／{spct(sens_all[M[38]][2])}）、<b>現金流折現的權重</b>（30% 時 {spct(sens_all[M[36]][1])}、70% 時 {spct(sens_all[M[36]][2])}）。整體折現率 ±1 個百分點、永續成長率、永續期報酬率、債務成本這 {n_zero} 項完全不動目標價，因為現金流折現已經是 0，再怎麼調還是 0；β 與股權風險溢酬只動 {pct(abs(sens_all[M[32]][1]), 1)}～{pct(abs(sens_all[M[31]][1]), 1)}。",
           tornado(par_s),
           "β 與股權風險溢酬的小幅影響來自同業比較目標價折回目標價時點的那一小段折現。現金流折現權重影響這麼大的原因：現金流折現每股是 0，權重等於直接決定同業比較目標價要打幾折。權重 50% 為 Assumed。",
-          "Sens!A4:F38。")
+          f"Sens!A{M[4]}:F{M[38]}。")
 t4rows = []
-for r in (6, 7, 8, 5, 9, 11, 23, 39, 38, 36, 37, 10):
+for r in [M[x] for x in (6, 7, 8, 5, 9, 11, 23, 39, 38, 36, 37, 10)]:
     nm = NAMES.get(sens_all[r][0], sens_all[r][0])
     lo_tp, hi_tp = wb.raw("Sens", f"C{r}"), wb.raw("Sens", f"E{r}")
     lo_g, hi_g = wb.raw("Sens", f"J{r}"), wb.raw("Sens", f"K{r}")
     cell = lambda tpv, gv, c: "—" if not isinstance(tpv, float) else f"{fmt(reg(P, '表4', f'{nm} 目標價 {c}', tpv, f'Sens!{c}{r}'), 2)}｜{rspan(RG(U(tpv)))}"
     gc = lambda gv, c: "—" if not isinstance(gv, float) else fmt(reg(P, "表4", f"{nm} 收支 {c}", gv, f"Sens!{c}{r}"), 1)
-    if r == 10:
+    if r == M[10]:
         nm = "新增產能每 MW 年收入改用公司宣稱中點"
     t4rows.append([esc(nm), esc(str(wb.raw("Sens", f"B{r}")).replace("Tokenomics ", "上游").replace("B 路徑", "基準路徑（MW）")), cell(lo_tp, lo_g, "C"), cell(hi_tp, hi_g, "E"), gc(lo_g, "J"), gc(hi_g, "K")])
 n34 = S("表4", "評等脆弱點說明", "Val", "C95")
 t4 = tcard("t4", "表 4", "各項假設變動時，評等與收支關卡會怎樣？",
-          f"<b>沒有任何一案能讓五年自由現金流轉正</b>：連公司宣稱價格成立，合計仍是 {fmt(wb.raw('Sens', 'K10'), 1)} 十億美元。所以即使估值算出買進以上（如每 MW 年收入高兩成），照規則也只能列「收支不足」。往下則很容易：每 MW 年收入低一成就到強力放空。",
+          f"<b>沒有任何一案能讓五年自由現金流轉正</b>：連公司宣稱價格成立，合計仍是 {fmt(wb.raw('Sens', f'K{M[10]}'), 1)} 十億美元。所以即使估值算出買進以上（如每 MW 年收入高兩成），照規則也只能列「收支不足」。往下則很容易：每 MW 年收入低一成就到強力放空。",
           table(["假設", "低／高設定", "低案：目標價（美元）｜評等", "高案：目標價（美元）｜評等", "低案：五年自由現金流合計（十億美元）", "高案：五年自由現金流合計（十億美元）"], t4rows, num_from=4),
           "目標價為三情境加權值；五年自由現金流合計＝基準情境 FY2026–FY2030。「低／高設定」的單位：長約價格與公司宣稱中點為百萬美元／MW·年，租金為百萬美元／MW·年，其餘為比例或倍數。評等欄已套收支關卡（估值評等為買進以上而收支為負者列「收支不足」）。",
-          "Sens!B、C、E、J、K 欄第 5–11、23、36–39 列。")
+          f"Sens!B、C、E、J、K 欄第 {'、'.join(str(M[x]) for x in (5, 6, 7, 8, 9, 10, 11, 23, 36, 37, 38, 39))} 列。")
 sec3 = sec("s3", "3　敏感度") + c4 + c5 + t4
 
 # ───────── 4 反向 DCF ─────────
@@ -287,7 +298,7 @@ sec4 = sec("s4", "4　反向 DCF：現價隱含什麼") + tcard("t5", "表 5", "
     f"只要比模型高 {pct(rv and wb.raw('RevDCF', 'I5'), 1)}（FY2030 每 MW 年收入 {fmt(p_need, 2)} 對模型 {fmt(p_model, 2)} 百萬美元）就能支撐現價；<b>降一級的邊界只比模型低 {pct(-wb.raw('RevDCF', 'I7'), 1)}</b>。評等對價格假設非常敏感，而公司宣稱的 {fmt(p_claim, 1)} 遠在這個區間之外：若新增產能真的照公司宣稱計價，目標價是 {fmt(claim_tp, 0)} 美元。",
     table(["反解目標", "目標加權目標價（美元）", "所需價格係數（基準＝1）", "FY2030 每 MW 年收入（百萬美元）", "模型基準（百萬美元）", "相對基準"], rv),
     "做法：其他輸入不變，只動每 MW 年收入的調整係數，整本重算，反解加權目標價等於目標值時的係數。因為現金流折現是 0，這張表實際上是在反解同業比較法。反解值是「現價隱含什麼」，不是評等門檻的依據。公司宣稱值為公司說法（Interested-party）；公司沒有說明分母是 IT 還是設施 MW。",
-    "RevDCF!C5:I7、J5；Sens!E10。")
+    f"RevDCF!C5:I7、J5；Sens!E{M[10]}。")
 
 # ───────── 5 損益 ─────────
 ys8 = ["FY2025A", "FY2026E", "FY2027E", "FY2028E", "FY2029E", "FY2030E", "FY2031E", "FY2032E"]
@@ -347,7 +358,7 @@ c9 = card("c9", "圖 9", "每 MW 年收入：模型、公司說法、現價隱�
           f"模型＝Tokenomics 每 MW 年持有成本 × 定價倍數（長約與隨需加權）。模型的值有實績支持：2026 年第三季每 MW 年營收（營收 × 4 ÷ 平均在役 MW）{fmt(N('圖9', 'Q3 每 MW 年營收實績', 'Recon', 'B26'), 2)} 百萬美元，模型同口徑 {fmt(N('圖9', '模型同口徑', 'Recon', 'E26'), 2)}。公司宣稱值為公司說法（Interested-party），分母口徑未說明。",
           "Recon!C43:H46、B26、E26。")
 drv = []
-for key_row, nm, note in [(28, "2030 年底在役 MW（基準情境）", "三情境 8,000／5,600／4,600；樂觀＝公司目標上緣"), (35, "計費比例", "公司未揭露計費 MW"), (53, "每 MW 年持有成本（GB300）", "百萬美元／MW·年；讀 Tokenomics v22.0"), (66, "長約價格證據（每 MW 年）", "百萬美元／MW·年；IREN 與 Microsoft 五年約換算；IREN 自有機房、規模 200 MW，與 CoreWeave 不同"), (69, "隨需占計費產能比例", "公司未揭露"), (72, "定價倍數（長約與隨需加權）", "倍；＝收入 ÷ 持有成本；小於 1 表示價格低於持有成本"), (64, "AI 設備折舊年限（年）", "會計年限，不等於經濟壽命"), (77, "租賃機房每 MW 年租金", "百萬美元／MW·年"), (119, "客戶預付覆蓋比（預付 ÷ 資本支出）", "沿用舊版設定"), (133, "現金流折現的權重", "其餘為同業比較")]:
+for key_row, nm, note in [(KR('mwB_30'), "2030 年底在役 MW（基準情境）", "三情境 8,000／5,600／4,600；樂觀＝公司目標上緣"), (KR('u_bill'), "計費比例", "公司未揭露計費 MW"), (KR('he_gb300'), "每 MW 年持有成本（GB300）", "百萬美元／MW·年；讀 Tokenomics v22.0"), (KR('p_long'), "長約價格證據（每 MW 年）", "百萬美元／MW·年；IREN 與 Microsoft 五年約換算；IREN 自有機房、規模 200 MW，與 CoreWeave 不同"), (KR('od_share'), "隨需占計費產能比例", "公司未揭露"), (KR('k_mix'), "定價倍數（長約與隨需加權）", "倍；＝收入 ÷ 持有成本；小於 1 表示價格低於持有成本"), (KR('life_ai'), "AI 設備折舊年限（年）", "會計年限，不等於經濟壽命"), (KR('rent_mw'), "租賃機房每 MW 年租金", "百萬美元／MW·年"), (KR('prepay_cov'), "客戶預付覆蓋比（預付 ÷ 資本支出）", "沿用舊版設定"), (KR('w_dcf'), "現金流折現的權重", "其餘為同業比較")]:
     v = row("表8", nm, "In", key_row, "DEF", ["低", "基準", "高"])
     t = S("表8", f"{nm} 標記", "In", f"G{key_row}")
     f2 = lambda x: "—" if x is None else (pct(x, 0) if key_row in (35, 69, 119, 133) else fmt(x, 0) if x > 100 or key_row == 64 else fmt(x, 2))
@@ -355,7 +366,7 @@ for key_row, nm, note in [(28, "2030 年底在役 MW（基準情境）", "三情
 t8 = tcard("t8", "表 8", "主要驅動因子的來源等級", "量（在役 MW）、計費比例、隨需占比、預付比例、權重都是<b>假設</b>；價格靠一份他家合約的<b>類比</b>；只有持有成本與折舊年限有上游模型可讀。沒有一項是直接量到的事實。",
            table(["驅動因子", "基準", "敏感度低～高", "來源等級", "說明"], drv, num_from=9),
            "來源等級取自模型輸入頁每列的單一主要標記。Derived＝由其他數字換算，強度取決於換算；Analogy＝由可比對象類推；Assumed＝沒有實證基礎；本頁其他地方的 Interested-party＝來源有利害關係（如公司自己的說法）。數值單位見各列名稱與說明欄。",
-           "In!D:G 欄第 28、35、53、64、66、69、72、77、119、133 列。")
+           "In!D:G 欄 mwB_30、u_bill、he_gb300、life_ai、p_long、od_share、k_mix、rent_mw、prepay_cov、w_dcf 各列。")
 sec6 = sec("s6", "6　驅動因子", "營收＝在役 MW × 計費比例 × 每 MW 年收入；以下只列基準情境。") + c8 + t7 + c9 + t8
 
 # ───────── 7 專屬模組：資金缺口與融資 ─────────
@@ -425,7 +436,7 @@ dcf_ok = S("表13", "DCF 有效性", "Val", "C80")
 chk_rows.append(["現金流折現有效性（企業價值須大於 0）", "—", f'<span class="bad">{esc(dcf_ok.replace("有情境 DCF 失效：A B C", "三個情境都失效"))}</span>'])
 rf_txt = S("表13", "ke 說明", "Val", "F5")
 rf_date = re.search(r"美債 10 年期 (\d{4}-\d{2}-\d{2})", rf_txt).group(1)
-dates = [["股價與同業股價（模型採用）", px_date], [f"最新收盤（模型未採用）：{fmt(px2, 2)} 美元", px2_date], ["財報", "2026 年第三季（新聞稿 2026-11-10、10-Q 2026-11-12）"], ["同業共識擷取日", "2026-11-13"], ["無風險利率", rf_date], ["市場共識目標價", cons_date], ["上游版本", "Tokenomics v22.0、Wattonomics v0.3.5"]]
+dates = [["股價與同業股價（模型採用）", px_date], ] + ([] if SAMEPX else [[f"最新收盤（模型未採用）：{fmt(px2, 2)} 美元", px2_date]]) + [["財報", "2026 年第三季（新聞稿 2026-11-10、10-Q 2026-11-12）"], ["同業共識擷取日", "2026-11-13"], ["無風險利率", rf_date], ["市場共識目標價", cons_date], ["上游版本", "Tokenomics v22.0、Wattonomics v0.3.5"]]
 t13 = tcard("t13", "表 13", "模型自己的核對列都通過嗎？這份資料多新？",
            f"模型版本 {ver}，建置代號 {build_id}，狀態 <b>{status}</b>（＝敏感度快照與現行輸入一致）。數字核對列全數為 0；核對列中唯一不通過的是現金流折現有效性（三情境企業價值都不大於 0），另有槓桿警戒（表 9）。<b>股價停在 {px_date}</b>（{fmt(px, 2)} 美元）；{px2_date} 收盤是 {fmt(px2, 2)} 美元，若只換現價、其他不動，上檔 {spct(up2)}，離放空邊界更近。",
            table(["核對列（應為 0）", "值", "結果"], chk_rows) + table(["資料項", "資料日期"], dates, num_from=9),
@@ -440,8 +451,8 @@ inval = box("什麼情況會推翻「中立」（可觀察）", [
 ])
 pend = box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", [
     f"<b>基準情境的量，要不要改對照資料中心層的主路徑讀數。</b>模型對帳頁對照的是公司目標讀數（2030 年底 {F(old_layer30 / 1000, 0)} GW）；主路徑讀數是 {F(gwL[4], 2)} GW，比基準情境低 {pct(-layer_vs_B)}，2027–2028 年上線也較慢。推論：基準若改照這條路徑，單一情境目標價介於約 {fmt(delay_single, 1)} 與 {fmt(tpS[1], 1)} 美元之間，偏向放空。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），本頁的資料中心層讀數已改讀 v0.4.0；個股模型本身還沒重讀。建議模型端更新時把這條路徑做成正式情境重跑。",
-    f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)} 美元，這檔不在每週換價名單。{px2_date} 收盤 {fmt(px2, 2)} 美元。預設：加入每週換價（同業股價一併更新）。",
-    f"<b>現金流折現是 0 時，權重 50% 還合不合理。</b>現在的加權目標價等於同業比較目標價直接打對折。權重 30% 時目標價 {fmt(wb.raw('Sens', 'C36'), 2)} 美元、70% 時 {fmt(wb.raw('Sens', 'E36'), 2)} 美元。這是估值方法的判斷，屬 Andy 的決定。預設：維持 50%，並列兩個數字。",
+] + ([] if SAMEPX else [f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)} 美元，{px2_date} 收盤 {fmt(px2, 2)} 美元。預設：下次每週換價更新。"]) + [
+    f"<b>現金流折現是 0 時，權重 50% 還合不合理。</b>現在的加權目標價等於同業比較目標價直接打對折。權重 30% 時目標價 {fmt(wb.raw('Sens', f'C{M[36]}'), 2)} 美元、70% 時 {fmt(wb.raw('Sens', f'E{M[36]}'), 2)} 美元。這是估值方法的判斷，屬 Andy 的決定。預設：維持 50%，並列兩個數字。",
     f"<b>市場共識目標價過期。</b>{fmt(tp_cons, 0)} 美元是 {cons_date} 的數字，當時股價遠高於現在。預設：下次改版更新（只影響對照，不影響目標價）。",
     f"<b>同業中位數只靠一家。</b>三家同業中 Oracle 是混合業務，中位數等於 Nebius 的倍數；而評等離邊界只有 {fmt(gap_pt * 100, 1)} 個百分點。預設：維持，下次改版檢查有沒有更合適的同業。",
     f"<b>模型說明頁有三處過期或筆誤</b>（不影響目標價）：失效條件第 2 條「低估」應為高估；風險登錄的利息少算金額寫 1.1，對帳頁現值是 {fmt(wb.raw('Recon', 'E16'), 1)} 十億美元；已知限制仍寫舊的估值日與中位數同業。預設：下次改版更正。",
@@ -469,7 +480,7 @@ obs = [
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 
 tiles = [
-    ("現價", fmt(px, 2), "美元", f"{px_date} 收盤（最新 {fmt(px2, 2)}）"),
+    ("現價", fmt(px, 2), "美元", f"{px_date} 收盤" + ("（每週換價）" if SAMEPX else f"（最新 {fmt(px2, 2)}）")),
     ("加權目標價", fmt(tp, 2), "美元", f"上檔 {spct(up)}"),
     ("現金流折現", fmt(tp_dcf, 0), "美元", "三情境企業價值皆為負"),
     ("同業比較", fmt(tp_cmp, 2), "美元", f"中位數 {fmt(mult, 2)} 倍"),

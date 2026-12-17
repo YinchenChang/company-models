@@ -103,6 +103,8 @@ def build(key, argv):
     px = N("橫幅", "現價（模型用）", "Val", f"B{jp}")
     px_date = re.search(r"(\d{4}-\d\d-\d\d)", S("橫幅", "現價日", "Val", f"A{jp}")).group(1)
     px2, px2_date = latest_px(P, c["code"])
+    if px2_date == px_date:   # 模型已接每週換價（2026-12-17 起）：現價就是最新收盤，不另列「最新」
+        px2 = None
     tp = N("橫幅", "加權目標價", "Val", f"B{r('Val', '目標價（DCF 與 Comparable 加權）')}")
     tp_dcf = N("橫幅", "現金流折現目標價", "Val", f"B{r('Val', 'DCF 目標價（情境加權）')}")
     tp_sotp = N("橫幅", "分部加總目標價", "Val", f"B{r('Val', 'Comparable 目標價')}")
@@ -341,7 +343,7 @@ def build(key, argv):
     pend = box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", [
         f"<b>自用 AI 的價值。</b>基準假設價值中性；只計成本是 {fmt(tp_r1, 0)} {UN}（{rating(U(tp_r1))}）。這是判斷題，屬 Andy 的決定。預設：維持。",
         "<b>量的對照。</b>Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。",
-        f"<b>股價日期。</b>模型用 {px_date} 的股價" + (f"，最新是 {fmt(px2, 2)} {UN}（{px2_date}）。" if px2 else "。") + "預設：下次更新時換價。"], cls="pend")
+        ] + ([] if not px2 else [f"<b>股價日期。</b>模型用 {px_date} 的股價，最新是 {fmt(px2, 2)} {UN}（{px2_date}）。預設：下次更新時換價。"]), cls="pend")
     limits = box("模型的已知限制", c["limits"] + ["市場共識數字的日期與現價日不同，只作對照。"])
     sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 
