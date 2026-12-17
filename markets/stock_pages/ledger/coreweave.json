@@ -177,14 +177,14 @@
  {
   "page": "CoreWeave",
   "fig": "資料狀態",
-  "label": "最新收盤（模型未採用）",
+  "label": "最新收盤（closes_latest）",
   "value": 40.75,
   "source": "markets/prices/closes_latest.csv CRWV"
  },
  {
   "page": "CoreWeave",
   "fig": "資料狀態",
-  "label": "以最新收盤計的上檔空間",
+  "label": "以 closes_latest 收盤計的上檔空間",
   "value": -0.16014785817394606,
   "source": "本頁計算：Val!C64 ÷ 最新收盤 − 1"
  },
