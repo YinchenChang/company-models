@@ -99,5 +99,129 @@
     }
    ]
   }
+ ],
+ "nebius": [
+  {
+   "sheet": "In",
+   "cell": "E151",
+   "kind": "value",
+   "symbol": "CRWV",
+   "anchor": 39.51,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "B151",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWV"
+  },
+  {
+   "sheet": "In",
+   "cell": "H151",
+   "kind": "note",
+   "symbol": "CRWV",
+   "anchor": 39.509998,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "E164",
+   "kind": "value",
+   "symbol": "ORCL",
+   "anchor": 101.19,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "B164",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ORCL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H164",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "RevDCF",
+   "cell": "C5",
+   "kind": "skip",
+   "note": "反解目標＝現價，由 scripts/reverse_v50.py 的快照寫入（快照重跑時已用最新收盤；2026-12-17）"
+  }
+ ],
+ "coreweave": [
+  {
+   "sheet": "In",
+   "cell": "E140",
+   "kind": "value",
+   "symbol": "NBIS",
+   "anchor": 81.31,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "B140",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NBIS"
+  },
+  {
+   "sheet": "In",
+   "cell": "H140",
+   "kind": "note",
+   "symbol": "NBIS",
+   "anchor": 81.309998,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "E151",
+   "kind": "value",
+   "symbol": "ORCL",
+   "anchor": 101.19,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "B151",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ORCL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H151",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "RevDCF",
+   "cell": "C5",
+   "kind": "skip",
+   "note": "反解目標＝現價，由 scripts/reverse_v50.py 的快照寫入（快照重跑時已用最新收盤；2026-12-17）"
+  }
+ ],
+ "microsoft": [
+  {
+   "sheet": "In",
+   "cell": "E89",
+   "kind": "skip",
+   "note": "m_game：同業中位數由 build_microsoft.py 以最新收盤重算（2026-12-17）"
+  }
+ ],
+ "zhipu": [
+  {
+   "sheet": "_Defaults",
+   "cell": "D3164",
+   "kind": "skip",
+   "note": "_Defaults 記的是 builder 預設值（preserve.py 用），不換價（2026-12-17）"
+  }
  ]
 }

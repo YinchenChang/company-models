@@ -44,5 +44,10 @@
 
 ## 改模型時要注意
 - 模型改版（列號位移、同業換人）後重跑 `make_manifest.py`；若該版本身也換了錨點，先更新 `anchor_*.csv` 與本 README。
-- 尚未接入：算力買賣方 13 家（Alphabet、Amazon、Microsoft、Meta、Oracle、CoreWeave、Nebius、WhiteFiber、OpenAI、Anthropic、智譜、MiniMax、SpaceX）建置流程不同，下一批接入；接入前地圖上檔空間仍以最新收盤計。
+- 算力買賣方（2026-12-17 接入 6 家上市股：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜）：建置流程不同，不走 cascade，由 `run_buyers.sh` 先重跑各家敏感度（與反向 DCF）快照、再以 `WEEKLY_PX_STRICT=1` 跑各家 make 腳本（建置、核對、HTML）；workflow 的 `buyers` 工作與硬體股快照並行，成品交給 `weekly` 一起核對與推 main。
+  - 換價清單同樣由 `make_manifest.py` 比對 px1120 前後成品產生；人工補列（`manual_items.json`）：Nebius、CoreWeave 互為同業的股價與 Oracle 股價（列名寫公司名、不寫代號，比對抓不到）。`kind: skip`＝該格不列：Microsoft 遊戲倍數（同業中位數）、智譜 `_Defaults`（preserve 用的 builder 預設值紀錄）。
+  - 在建置程式裡用 Python 算好再寫入的價格衍生數字，換價清單表達不了，改在建置時讀 `hook.latest()`／`hook.ratio()`：Microsoft 五組同業倍數與中位數（一般同業倍數 × 收盤比；ORCL、CRM 分離淨負債；自身市值法，同 `microsoft/px1120_peers.py`）、Alphabet 自身倍數（市值法）與說明文字裡的 META 倍數。最新收盤等於錨點時結果與錨點版逐位相同。`verify.py` 不核這些中位數（只核清單內的格）。
+  - Microsoft 的 C10 重解與變動拆解（`attrib_v031.py`）是重播舊版本，不隨換價重跑（px1113、px1120 同樣沿用）。
+  - 智譜（Excel 是事實來源）：`zhipu/tools/weekly_px.py`，以現行 model 為 `--base` 重建三次（換價 → 情境快照 → 敏感度快照）再重產 dist；builder 在存檔前把清單內價格格放回錨點、再呼叫 `hook.apply`。Tokenomics 固定 f2907cf、OpenAI 固定 v0.6.2（v0.1.9 的建置輸入），換這兩個屬模型改版。
+  - 未接：Meta、Oracle、WhiteFiber、MiniMax（下一批）；OpenAI、Anthropic、SpaceX 未上市。Tesla（實體 AI）建置程式讀 repo 外的原始活頁簿（`/mnt/user-data/uploads/…`），在 GitHub Actions 無法重建，代號也不在錨點清單；要接入需先把原始檔的輸入搬進 repo（文字資料庫），屬模型改版。
 - 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。 實體 AI 地圖的收盤自 2026-12-17 起由 `tools/physical_px`（workflow physical-px，在本流程之後）每週換價，模型不重算。
