@@ -60,10 +60,11 @@ limits = ["公司沒有揭露 ASIC 客戶、每顆單價與 HBM 採購方式；�
 pend = m.std_pend()
 pend.insert(1, f"<b>第二顆 ASIC 的單價。</b>模型基準不加價；賣方說新世代單價是數倍。單價 ×2 時加權目標價 {fmt(x2, 0)} {un}（{spct(U(x2))}，{rating(U(x2))}）。預設：維持基準，等公司或上游有數字再改。")
 sec9 = m.sec_data(inval, pend, limits)
-banner = m.std_banner("聯發科", f"第二顆 ASIC 單價翻倍是 {fmt(x2, 0)} {un}（{rating(U(x2))}）。")
+banner = m.std_banner("聯發科", f"評等貼邊：折現率低一個百分點就變放空；第二顆 ASIC 單價翻倍是 {fmt(x2, 0)} {un}（{rating(U(x2))}）。")
 k19 = m.rr
 obs = m.std_obs([
     f"<b>2028 年模型與賣方差在 ASIC。</b>ASIC 營收基準 {fmt(asicB[2], 1)} 十億美元，凱基估 {fmt(kgi, 0)}；2028 年每股盈餘基準 {fmt(epsB_[3], 1)} {un}，凱基 {fmt(k19['2028 年每股盈餘（基準）對 凱基'][0], 1)} {un}。",
     f"<b>差距主要在顆數口徑。</b>凱基假設 {fmt(kgi_ch, 0)} 百萬顆；本專案市場層 2028 年 TPU 顆數 {fmt(tpu[2], 2)} 百萬顆、聯發科份額 {pct(shr[2], 0)}。模型另測第二顆 ASIC 單價 ×2，目標價 {fmt(x2, 0)} {un}，評等{rating(U(x2))}。",
     f"<b>ASIC 變大，毛利率下降。</b>基準情境毛利率 2025 年 {pct(B10[0], 1)} → 2027 年 {pct(B10[2], 1)}，模型的設定是 ASIC 含低毛利的代購 HBM（毛利率與代購比例都是假設）。"])
+sec1, banner, obs = m.core(sec1, banner, obs, "市場看起來照賣方對 ASIC 的預期定價（推論）；模型照 Google TPU 顆數 × 份額算，小很多。", "Google TPU 實際顆數與聯發科拿到的份額、第二顆 ASIC 的單價與時程、ASIC 毛利率。", "情境差在 TPU 顆數、聯發科份額與每顆營收。")
 m.finish("聯發科（2454）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
