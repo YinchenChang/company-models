@@ -17,7 +17,7 @@ VAL = {"erp", "kd_sp", "kd", "g_tv", "ronic_sp", "w_dcf", "wacc_adj", "tv_alt", 
        "beta", "beta_raw", "rm_ps", "rm_psg", "peer_exzs", "pe_med", "int_y", "sh_g", "ps_peer", "gth", "gcap", "w_A", "w_B", "w_C", "tax",
        "tax_L", "tax_w", "tax_adj", "yld", "dps_sw", "rsu_vest", "inv_lt_hc", "sec_in", "lease_in", "gap_sw", "nci_mult", "nci_sh", "ivs_pct",
        "opt_n", "fx", "cb_conv", "dps_g", "sbc_pct_only", "bb", "sh27", "sh_26", "sh_v", "rel_media", "rel_game", "psm_media", "psm_game",
-       "link_pass", "dep_sh", "fin_26", "nonop", "mc_sale", "ev_hc", "ev_delta"}
+       "beta_y", "beta_fx", "link_pass", "dep_sh", "fin_26", "nonop", "mc_sale", "ev_hc", "ev_delta"}
 
 
 def is_val(key):
@@ -152,7 +152,7 @@ def checks_card(s, cid, kind, extra_rows, take_extra, how_extra, src_extra):
     for sh in sorted(s.idx):
         for j, d in sorted(s.idx[sh].items()):
             a = d.get("A")
-            if isinstance(a, str) and a.strip().startswith(("檢查", "核對")) and "應為 1" not in a:
+            if isinstance(a, str) and a.strip().startswith(("檢查", "核對")) and "應為 1" not in a and "反解值代入" not in a:
                 for c, v in sorted(d.items()):
                     if c != "A" and isinstance(v, float):
                         n += 1

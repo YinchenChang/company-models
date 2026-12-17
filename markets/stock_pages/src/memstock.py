@@ -77,6 +77,41 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
     sec1 = m.sec1(f"模型的命題：{name}的獲利跟著記憶體合約價走。模型的路徑是合約價 2026、2027 年上漲（2027 年是預估）、2028 年回落；HBM（高頻寬記憶體，AI 加速器用）占營收 2026 年 {pct(hshr[0], 0)}、2028 年 {pct(hshr[2], 0)}，受資料中心部署量影響的是這一塊。" + fy_txt + "金額為" + cur.split("；")[0] + "。", props,
                   f"核心問題：合約價回落以後還能賺多少、現價已經反映了多少。<b>基準情境每股盈餘 2027 年 {fmt(eB[2], 0)} → 2028 年 {fmt(eB[3], 0)} {un}（{spct(e28, 0)}）</b>；現價是 2027 年的 {fmt(pe27, 1)} 倍、2028 年的 {fmt(pe28, 1)} 倍。",
                   extra=extra, c1_more=("" if rating(cons_up) != m.rate else cons_txt) + "圖上兩個「營運單項」畫的是影響較大的那一側；另一側見圖 3。", t1_how="表上的路徑是模型的情境設定；模型說明頁註明基準路徑參照券商與研究機構的預估（利害關係方的資料），不是公司揭露。")
+    # v2.0：論述併入命題與核心問題（圖 1＝現價相當於哪個情境；表 1＝看多／看空的理由與證據）
+    A_, B_, C_ = m.dcfS
+    if px < C_: pos, pos2 = "比保守情境的現金流價值還低", f"比保守情境低 {pct(1 - px / C_, 0)}"
+    elif px < B_: pos, pos2 = "落在保守與基準情境之間", f"比保守情境高 {pct(px / C_ - 1, 0)}、比基準情境低 {pct(1 - px / B_, 0)}"
+    elif px < A_: pos, pos2 = "落在基準與樂觀情境之間", f"比基準情境高 {pct(px / B_ - 1, 0)}、比樂觀情境低 {pct(1 - px / A_, 0)}"
+    else: pos, pos2 = "比樂觀情境的現金流價值還高", f"比樂觀情境高 {pct(px / A_ - 1, 0)}"
+    bull = m.up > 0
+    pb_own = calc("表1", "現價 ÷ 12 個月後前瞻每股淨值（模型）", px / m.eps_ntm, f"{m.px_cell} ÷ Val 12 個月後的前瞻每股淨值")
+    jp = r("Val", "同業前瞻 P/B 中位數"); pb_peer = N("表1", "同業前瞻股價淨值比中位數", "Val", f"B{jp}")
+    jq = r("Q", "記憶體營業利益")
+    qcols = [c for c in "BCDEFGHI" if isinstance(m.raw("Q", f"{c}3"), str) and not m.raw("Q", f"{c}3").endswith("E") and "合計" not in m.raw("Q", f"{c}3") and isinstance(m.raw("Q", f"{c}{jq}"), (int, float))]
+    qc = qcols[-1]; qp = "BCDEFGHI"["BCDEFGHI".index(qc) - 4]
+    qn, qn0 = S("表1", "最近實績季", "Q", f"{qc}3"), S("表1", "一年前同季", "Q", f"{qp}3")
+    op1, op0 = N("表1", f"記憶體營業利益 {qn}", "Q", f"{qc}{jq}"), N("表1", f"記憶體營業利益 {qn0}", "Q", f"{qp}{jq}")
+    opm1 = N("表1", f"記憶體營業利益率 {qn}", "Q", f"{qc}{jq + 1}")
+    est = "（公司不揭露記憶體營業利益，這是模型由部門數字推算）" if any("不揭露記憶體營業利益" in str(m.raw("Q", f"A{k}")) for k in range(16, 20)) else ""
+    hm27 = calc("表1", "HBM 市場出貨 2027 ÷ 2026", hbit[1] / hbit[0], "PL 分部推導 HBM 出貨位元")
+    ways = [("現金流折現：樂觀情境", A_), ("現金流折現：基準情境", B_), ("現金流折現：保守情境", C_), ("同業比較（股價淨值比）", m.tp_cadj), ("模型目標價（加權）", tp)]
+    c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，相當於模型的哪一個情境？",
+              f"<b>現價 {fmt(px, m.pd)} {un}{pos}（{pos2}）。</b>三個情境都已經假設合約價在 2028 年回落（基準：一般 DRAM {spct(fd28 if fyq else d28, 0)}），差別在回落多深、HBM 賣多少。" + (("所以看多不需要價格一直漲，只需要回落不比保守情境更糟。" if px < C_ else "所以看多不需要價格一直漲；但保守情境成真的話，現價就沒有便宜可言，上檔來自基準與樂觀情境。") if bull else "所以現價要成立，需要接近樂觀情境的價格與 HBM 路徑。"),
+              hbar_chart(ways, un, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(px, f"現價 {fmt(px, m.pd)}"), ml=260),
+              "三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較＝同業前瞻股價淨值比中位數 × 歷史相對倍數 × 12 個月後前瞻每股淨值。長條顏色＝該數字對現價的評等。", f"Val!B{m.dcfS_row}:D{m.dcfS_row}；Val 目標價區。")
+    T1 = [["① 方向：AI 加速器要用 HBM，只要 AI 建置持續就會成長", f"HBM 市場出貨 2026 → 2027 年 {fmt(hm27, 2)} 倍；{name} HBM 營收市占 2027 年 {pct(hsh[1], 0)}；HBM 占營收 2028 年 {pct(hshr[2], 0)}", "顆數與市占讀自上游 Siliconomics（券商與研究機構預估）；量換成資料中心層較低的讀數，目標價只變動 " + spct(m.alt_d), "成立，但 HBM 只是營收的一部分"],
+          ["② 現在賺多少：已公布的獲利", f"2027 年基準每股盈餘 {fmt(eB[2], 0)} {un}；現價是它的 {fmt(pe27, 1)} 倍", f"{qn} 記憶體營業利益 {fmt(op1, 1)} {m.munit}（一年前 {fmt(op0, 1)}），利益率 {pct(opm1, 0)}{est}", "已公布的數字支持模型的 2026–2027 年"],
+          ["③ 之後會掉多少：模型已假設 2028 年回落", f"一般 DRAM 合約價指數 {spct(fd28 if fyq else d28, 0)}、NAND {spct(fn28 if fyq else n28, 0)}；每股盈餘 2028 年 {spct(e28, 0)}", "沒有可對照的遠期價格；路徑是模型參照券商預估設的情境", "承重假設，沒有實證；看圖 1 的保守情境"],
+          ["④ 市場怎麼定價", f"現價{pos}；現價是模型 12 個月後前瞻每股淨值的 {fmt(pb_own, 2)} 倍", f"記憶體同業前瞻股價淨值比中位數 {fmt(pb_peer, 2)} 倍（同業用各自的共識淨值，口徑和左欄不同，只看方向）", ("市場比模型的保守情境還悲觀" if px < C_ else "市場定價接近模型的保守情境" if px < B_ else "市場定價已接近樂觀情境" if px < A_ else "市場定價已超過樂觀情境")]]
+    t1n = tcard("t1", "表 1", ("看多" if bull else "看空") + "的理由拆成四個命題：模型怎麼設、已公布的數字站在哪一邊？",
+                f"<b>{'看多不是賭合約價繼續漲' if bull else '看空的是價格，不是生意'}。</b>①②有已公布或上游的數字；③是承重假設；④是市場現在的定價。",
+                table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9), "季度獲利取自模型的季度頁（轉錄公司財報）；合約價路徑是情境設定。", f"Q!{qp}{jq}:{qc}{jq + 1}；PL 分部推導；Val!B{jp}；Coord。")
+    assert 'id="c1"' in sec1 and "表 1" in sec1
+    k1 = sec1.index('<div', sec1.index("</p>")) if "</p>" in sec1[:sec1.index('id="c1"')] else None
+    ic = sec1.rfind("<", 0, sec1.index('id="c1"'))
+    sec1 = sec1[:ic] + c0 + t1n + sec1[ic:]
+    sec1 = sec1.replace('id="t1"', 'id="t1b"', 2).replace('id="t1b"', 'id="t1"', 1)
+    sec1 = sec1.replace(">圖 1<", ">圖 1b<", 1).replace(">表 1<", ">表 1X<", 2).replace(">表 1X<", ">表 1<", 1).replace(">表 1X<", ">表 1b<", 1)
     sec2 = m.sec_val(); sec3 = m.sec_sens(); sec4 = m.sec_rev().replace("2027–2032 年", "2028–2032 年").replace("或每年營收是模型的", "或 2028–2032 年每年營收是模型的").replace("只剩兩條路：", "測過的另外兩項："); sec5 = m.sec_pl(m.eps_take(), gaap=gaap)
 
     # 圖 6 分部營收（基準，2026–2029；模型只有基準情境的分部推導）
@@ -89,7 +124,7 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
     c6 = card("c6", "圖 6", "營收由哪幾塊組成？2028 年少的是哪一塊？",
               f"基準情境營收 2027 年 {fmt(rev[1], 0)} → 2028 年 {fmt(rev[2], 0)} {m.munit}（{spct(r28, 0)}）。<b>少的是{ds[0][0]}（{sg(ds[0][1])}）與{ds[1][0]}（{sg(ds[1][1])}）</b>，原因是合約價指數回落；HBM {sg(dict(dd)['HBM'])}。HBM 占營收 2026 年 {pct(hshr[0], 0)} → 2028 年 {pct(hshr[2], 0)}。",
               bar_chart(Y, [{"name": nm, "y": ys} for nm, ys in SEG], m.munit, stacked=True) + fold(table([m.munit] + Y, rows6), "展開分部營收表"),
-              "一般 DRAM 與 NAND＝前一年營收 ×（1＋位元成長）× 年均合約價指數比" + ("（年均＝會計年度平均，與表 1、圖 8 的日曆年指數不同）" if fyq else "") + "；HBM＝市場出貨位元 × 單價 × 本公司營收市占 × 匯率。模型的損益頁只對基準情境列出分部推導；2026 年含已公布各季與第四季估計。" + ("非記憶體事業是固定輸入（假設）。" if has_non else ""),
+              "一般 DRAM 與 NAND＝前一年營收 ×（1＋位元成長）× 年均合約價指數比" + ("（年均＝會計年度平均，與表 1b、圖 8 的日曆年指數不同）" if fyq else "") + "；HBM＝市場出貨位元 × 單價 × 本公司營收市占 × 匯率。模型的損益頁只對基準情境列出分部推導；2026 年含已公布各季與第四季估計。" + ("非記憶體事業是固定輸入（假設）。" if has_non else ""),
               "PL 分部營收推導（情境 B）各營收列與合併營收列。")
     # 圖 7 量：HBM 出貨，模型基準 對 資料中心層錨定
     jb = r("Coord", "現行基準讀數：情境 B 出貨位元"); jw = r("Coord", "另一側讀數：情境 B 出貨位元")
@@ -131,12 +166,14 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
     limits = [sh_txt, "合約價路徑是模型假設，沒有可對照的遠期市場價格；基準情境 2028 年營收減少的主要是一般 DRAM 與 NAND 兩塊（圖 6）。", "模型的損益頁只對基準情境列出分部推導；樂觀與保守情境在該頁只有營收、淨利、每股盈餘。",
               f"同業比較用股價淨值比，乘上 12 個月後的前瞻每股淨值 {fmt(m.eps_ntm, 0)} {un}（模型取 2028 年底、情境加權，含模型預估的 2027、2028 年獲利累積）。" + ("模型註明：三星是集團公司，純記憶體同業的倍數沒有扣集團折價。" if "集團折價" in str(m.raw("Val", f"E{r('Val', '同業前瞻 P/B 中位數')}")) else ""), "模型把 2027 年以後的量標為「對帳中」（上游兩層還沒對齊）。"]
     pend = m.std_pend()
-    sec9 = m.sec_data(inval, pend, limits)
-    banner = m.std_banner(name, f"獲利跟著合約價：基準情境每股盈餘 2027 年 {fmt(eB[2], 0)} → 2028 年 {fmt(eB[3], 0)} {un}。")
-    obs = m.std_obs([
-        f"<b>量只動到 HBM 這一塊；2028 年的下滑來自合約價假設。</b>HBM 占營收 {pct(hshr[2], 0)}（2028 年）。模型假設一般 DRAM 合約價指數 {"FY2028（會計年度平均）" if fyq else "2028 年"} {spct(fd28 if fyq else d28, 0)}、NAND {spct(fn28 if fyq else n28, 0)}，基準營收 {spct(r28, 0)}，減少的主要是這兩塊（圖 6）。",
-        f"<b>基準情境每股盈餘 2027 年是高點。</b>2027 年 {fmt(eB[2], 0)} → 2028 年 {fmt(eB[3], 0)} → 2029 年 {fmt(eB[4], 0)} {un}；現價是 2027 年的 {fmt(pe27, 1)} 倍、2028 年的 {fmt(pe28, 1)} 倍。股數由 2026 年 {fmt(shn[3], 0)} 降到 2028 年 {fmt(shn[5], 0)} 百萬股也墊高了每股盈餘。",
-        f"<b>保守情境。</b>{cons_txt}"])
+    sec9 = m.sec_data(inval, pend, limits).replace("圖 1 列出", "圖 1b 列出")
+    why = "看多" if bull else "看空"
+    banner = (f"<p>{name}現價 {fmt(px, m.pd)} {un}（{m.px_date}），模型加權目標價 <b>{fmt(tp, m.pd)} {un}（{spct(m.up)}）</b>，{m.rate}。現價{pos}，而模型三個情境都已經假設合約價在 2028 年回落。</p>")
+    obs = [m.std_obs([])[0],
+           f"<b>為什麼{why}：現價{pos}。</b>現金流折現樂觀 {fmt(A_, m.pd)}、基準 {fmt(B_, m.pd)}、保守 {fmt(C_, m.pd)} {un}；" + ("看多不需要合約價繼續漲。" if bull else "現價要接近樂觀情境才成立。"),
+           f"<b>證據：</b>{qn} 記憶體營業利益 {fmt(op1, 1)} {m.munit}（一年前 {fmt(op0, 1)}）{est}；現價是 2027 年基準每股盈餘的 {fmt(pe27, 1)} 倍。",
+           f"<b>承重假設是 2028 年回落多深。</b>基準：一般 DRAM 合約價 {spct(fd28 if fyq else d28, 0)}、每股盈餘 {spct(e28, 0)}；沒有實證。量（HBM）換低，目標價只變動 {spct(m.alt_d)}。",
+           "<b>最需要觀察：</b>每季合約價報價是否比模型路徑更早、更深回落；HBM 單價與市占；公司法說的位元出貨與售價。"]
     body = sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9
     for x, y in repl:
         assert x in body, x

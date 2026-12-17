@@ -8752,6 +8752,15 @@
     "derived": false
    },
    "link": "models/adobe.html",
+   "read": {
+    "name": "Adobe",
+    "ver": "v1.0",
+    "date": "2026-12-17",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-16",
+    "page": "stocks/adobe.html",
+    "url": "../stocks/adobe.html"
+   },
    "tier": "強力買進",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/adobe.json",

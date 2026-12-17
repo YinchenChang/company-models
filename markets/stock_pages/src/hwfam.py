@@ -720,7 +720,7 @@ class M:
                    f"模型版本 {self.ver}，另一側讀數快照狀態 <b>{self.status}</b>；{fmt(n_chk, 0)} 格核對值{okt}。股價是 {self.px_date} 的；市場共識的日期見下表。",
                    table(["資料項", "資料日期或版本"], dates, num_from=9), "核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。", "各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。")
         return sec("s9", "9　資料狀態") + t8 + box(f"什麼情況會推翻「{self.rate}」（可觀察）", inval_items) + \
-            box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", pend_items, cls="pend") + box("模型的已知限制", limits)
+            box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", pend_items, cls="pend") + box("模型的已知限制", limits)
 
     def _rmtxt(self, own10, peer10, pd_):
         raw = self.calc("表3", "本公司十年倍數 ÷ 同業十年倍數（未設上下限）", own10 / peer10, "Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數")
