@@ -22,6 +22,41 @@ concurrency:
   group: weekly-px
   cancel-in-progress: false
 jobs:
+  # GPU 時租每週讀數（CoreWeave 每 MW 年收入追蹤指標；Andy 2026-12-17；說明見 tools/gpu_rent/README.md）。
+  # 獨立工作：不依賴、也不擋下面的換價流程（continue-on-error）；只動 markets/gpu_rent/ 三個檔，直接推 main。
+  # 燈號和上週不同時開一張 issue 提醒；沒變就只多一列讀數。
+  gpu_rent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 讀數
+        run: python3 -u tools/gpu_rent/track.py
+      - name: 推 main
+        if: ${{ github.event.inputs.publish != 'no' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A markets/gpu_rent
+          git commit -m "GPU 時租每週讀數 $(date -u +%F)（tools/gpu_rent）" || { echo "無變動"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 20
+          done
+      - name: 跨過門檻才提醒
+        if: ${{ github.event.inputs.publish != 'no' && hashFiles('markets/gpu_rent/alert.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/issues" \
+            -f title="GPU 時租追蹤指標跨過門檻（$(date -u +%F)）" \
+            -F body=@markets/gpu_rent/alert.md
   prices:
     runs-on: ubuntu-latest
     timeout-minutes: 20

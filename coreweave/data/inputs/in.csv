@@ -2,7 +2,7 @@ name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 px,39.51,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_20261109_20261120.csv）：39.51,,現價（2026-11-20 收盤）,,
 px_date,"=DATE(2026,11,20)",日期,Verified,,,同 px,,現價日（px 的收盤日）,,
 cutoff,"=DATE(2026,11,10)",日期,Verified,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）,,資料截止日（Q3 新聞稿）,,source
-built,"=DATE(2026,12,7)",日期,Verified,,,建置日,,成品日,,
+built,"=DATE(2026,12,17)",日期,Verified,,,建置日,,成品日,,
 sh_out,=0.465847732+0.090277992,十億股,Verified,,,"CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 封面：As of October 30, 2026，A 類 465,847,732 股＋B 類 90,277,992 股＋C 類 0 股＝556,125,724 股（Gemini G-A01 第 19 批 A01-crwv-01）",,普通股流通在外（期末流通：2026-10-30，10-Q 封面）,,source
 rsu_net,=0.023*(1-1.85/px)+0.030+0.004*(1-1.5495/px),十億股,Derived,0.03,0.057,CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 11：選擇權流通 23 百萬股（加權履約價 1.85）、未歸屬 RSU 30 百萬股；附註 13：認股權證 4 百萬股（履約價 1.5495，附註 11 Warrants 段）（Gemini G-A01 第 19 批 A01-crwv-01）,,選擇權、未歸屬 RSU、認股權證淨股數（庫藏股法，以現價 px）,,source
 val_date,"=DATE(2026,9,30)",日期,Verified,,,CoreWeave Q3 2026 新聞稿（2026-11-10；8-K 附件 99.1，investors.coreweave.com）,,評價日（Q3 資產負債表日）,,source
@@ -23,12 +23,15 @@ life_ai,6,年,Derived,5,7,Tokenomics IF_DeprLifeIT｜GB300 基準 6（高成本 
 fac_life,20,年,Assumed,,,一般廠房 15–25 年（判斷）,,自建機房折舊年限,,
 p_long,9.7,US$M／MW·年,Analogy,8.9073,12.7247,IREN 新聞稿 2025-11-03：$9.7bn ÷ 5 年 ÷ 200 MW（critical IT；全套 GPU 雲端服務；含 20% 預付）,,長約價格證據：IREN–Microsoft GB300 五年約（Analogy）,,
 p_spot,2.82,US$／GPU-hr,Verified,,,Silicon Data H100 Index（2026-10-06；沿用 v4.13 pricing.marketRefs）,,現貨價格證據：H100 Silicon Data 指數,,
-od_share,0.1,%,Assumed,0.0,0.2,公司未揭露長約／隨需比例（找不到；10-K：已承諾合約加權年期約 5 年）,,隨需（現貨）占計費產能比例,,
+od_share,0.1,%,Assumed,0.0,0.2,CoreWeave Q3 2026 10-Q（2026-11-12 申報，期間截至 2026-09-30） 附註 2：承諾合約（committed contracts，含 3–6 個月短約）占營收 98%，餘下約 2% 推得為隨需（Derived）；承諾合約中短約與多年長約的比例未揭露（找不到）,,隨需（現貨）占計費產能比例,,source
 k_long,=p_long/he_gb300,x,Derived,,,CLAUDE.md 第 14 條：每 MW 收入＝IF_HoldEcon × 公司因素 k；不以營收、ARR、RPO 反推 k,,長約定價倍數 k_長約（＝長約價 ÷ GB300 持有成本）,,
 k_spot,=p_spot/gh_h100,x,Derived,,,H100 現貨指數 ÷ H100 每 GPU 小時持有成本,,現貨定價倍數 k_現貨,,
 k_mix,=od_share*k_spot+(1-od_share)*k_long,x,Derived,,,k＝隨需占比 × k_現貨＋（1 − 隨需占比）× k_長約,,定價倍數 k（隨需占比加權；單一 k，CLAUDE.md 第 16(3) 條）,,
 k_adj,1.0,x,Assumed,0.9,1.2,敏感度 ×0.9／×1.2,,k 調整係數（敏感度與反解用；基準 1）,,
 p_new_ovr,0,US$M／MW·年,Assumed,,22.5,公司宣稱新約 4–5 年約每 MW 年收入 US$20–25m（Interested-party，K 節 p_claim_*）；高＝中點 22.5,,新增產能每 MW 年收入改用公司宣稱值（0＝不用；J4 Sens）,,
+p_tier,0,US$M／MW·年,Assumed,15,22.5,高＝公司宣稱新簽 4–5 年約中點 22.5（Interested-party，K 節 p_claim_*）；低 15＝比他家 5–6 年約的媒體報導換算值（Nscale–Anthropic 約 16.3、Lambda–Anthropic 16.7–20.0；Analogy，非當事公司揭露）再低一些的保守值（Assumed）。低、高兩案都高於基準，這個鍵沒有下行案,,分批定價：2027 年底在役量以上的新增產能與 2027、2028 年到期續約的每 MW 年收入（0＝不用；Sens）,,
+ren27_mw,=(130000/718.048+130000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法說（2026-11-10；chat 端提供，新聞稿未見）：2027 年逾 13 萬顆 GPU 合約到期（Interested-party）；÷ 每 MW GPU 數（Tokenomics IF_GPUsPerGW，與本模型讀的快照同值：Hopper 718.048、GB200 501.768 顆／MW）取兩端平均（到期機種未揭露，取平均屬 Assumed）；到期顆數是法說口頭說法（Interested-party），新聞稿未見,,2027 年到期續約的 MW（分批定價用）,,source
+ren28_mw,=(170000/718.048+170000/501.768)/2,MW,Derived,,,CoreWeave Q3 2026 法說（2026-11-10；chat 端提供，新聞稿未見）：2028 年約 17 萬顆 GPU 合約到期（Interested-party）；換算同上,,2028 年到期續約的 MW（分批定價用）,,source
 lam,0.35,%,Assumed,0.2,0.5,沿用 v4.13 defaults.lambda,,成長型資本支出提前比例 λ（次年新增產能的設備在本年付款）,,
 own_share,0.15,%,Derived,,,1 − 承租比例 85%（legacy_v4/company.json leases.facts.share）,,自建機房比例（其餘租賃）,,
 rent_mw,1.0,US$M／MW·年,Derived,0.8,1.57,v4.13 站點檢查：FY2030 每 MW 年租金 1.00（Helios、Polaris 等租約總額 ÷ MW ÷ 年）,,租賃機房每 MW 年租金,,

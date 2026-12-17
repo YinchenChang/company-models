@@ -1,0 +1,24 @@
+# GPU 時租讀數試抓（雲端工作環境連不到資料來源，改在 GitHub Actions 試；說明見 tools/gpu_rent/README.md）。
+# 觸發：push 到 claude/** 且 tools/gpu_rent/request.txt 有變動；試抓結果（只留命中處前後文字）提交回同一分支 tools/gpu_rent/out/。
+# 正式的每週讀數在 weekly-px.yml 的 gpu_rent 工作，不在這裡。
+name: gpu-rent-test
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/gpu_rent/request.txt']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 tools/gpu_rent/track.py --selftest
+      - run: python3 -u tools/gpu_rent/track.py --probe tools/gpu_rent/out
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/gpu_rent/out
+          git commit -m "gpu rent probe: $(head -c 60 tools/gpu_rent/request.txt)" || echo "no change"
+          git push
