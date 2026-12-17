@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 SW = os.path.join(ROOT, "software_ai")
 sys.path.insert(0, os.path.join(ROOT, "markets", "invest_map"))   # 公司檔案解析程式沿用 AI 算力地圖的 profiles_md.py（唯讀引用，不複製）
 from profiles_md import load_all  # noqa: E402
-BUILT = "2026-11-23"          # 頁首日期集中在此維護
-VERSION = "v0.2"
+BUILT = "2026-12-17"          # 頁首日期集中在此維護
+VERSION = "v0.2.1"
 
 RATING_BANDS = [   # 個股模型原則第 24 條（各模型 Val 頁同文）；這是規則常數，不是模型輸出
     {"name": "強力買進", "rule": "加權目標價上檔空間 > +50%"},
@@ -140,6 +140,9 @@ def main():
         for c in s["companies"]:
             if c["tk"] in ext["models"] and c["tk"] not in order:
                 order.append(c["tk"])
+    sys.path.insert(0, os.path.join(ROOT, "markets", "stock_pages"))
+    from pages import reading_pages
+    RP = reading_pages()
     for tk, m in ext["models"].items():
         if tk not in pos_by_tk:
             raise SystemExit(f"個股模型 {tk} 不在地位活頁簿")
@@ -172,6 +175,8 @@ def main():
             else:
                 rec["link"] = None
                 rec["html_note"] = "尚無 HTML 成品"
+        if m["folder"] in RP:          # 2026-12-17：有個股閱讀頁者，個股模型分頁改嵌閱讀頁（markets/stock_pages）
+            rec["read"] = dict(RP[m["folder"]], url="../" + RP[m["folder"]]["page"])
         if m["status"] == "ok":
             rec["tier"] = (rec.get("rec") or {}).get("value") or "未估值"      # 分級＝模型的投資建議（已含收支關卡）
         rec["relmult"] = ({k: rm[k] for k in ("file", "generated", "ps_reading", "psg_reading", "geo_base", "divergence", "divergence_gt_30pct", "valid_points", "gaps", "peers")} if rm else None)

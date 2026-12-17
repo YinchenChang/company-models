@@ -1,0 +1,2536 @@
+[
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 1165000.0,
+  "source": "In!E6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 1862054.59467684,
+  "source": "Val!B161"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": 0.598330124186127,
+  "source": "Val!B164"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力買進",
+  "source": "Val!B185"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 2028611.63871042,
+  "source": "Val!B146"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 1695497.55064325,
+  "source": "Val!B204"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 1759279.09197704,
+  "source": "Val!B156"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 3096288.0,
+  "source": "Val!B163"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "MarketScreener 共識頁：39 位分析師平均 3,096,288（最低 1,535,000、最高 4,700,000），2026-10-25 擷取",
+  "source": "Val!E163"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E248"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E244"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E245"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E246"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 3127228.18167428,
+  "source": "Val!B143"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 1723058.11762051,
+  "source": "Val!C143"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 1144570.62698943,
+  "source": "Val!D143"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.146122288502366,
+  "source": "Val!B132"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B133"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.963745637844126,
+  "source": "Val!B203"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "同業前瞻股價淨值比中位數",
+  "value": 1.16900092991128,
+  "source": "Val!B154"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股淨值（情境加權）",
+  "value": 1504942.42302319,
+  "source": "Val!B155"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 1821410.91461654,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0218273299700708,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": 0.563442845164408,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "強力買進",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "降一級（到買進）的目標價邊界",
+  "value": 1747500.0,
+  "source": "本頁計算：In!E6 × 1.5"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "一般 DRAM 年均合約價指數（基準） FY2026",
+  "value": 5.16160910558166,
+  "source": "PL!D52"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "一般 DRAM 年均合約價指數（基準） FY2027",
+  "value": 6.48713341292856,
+  "source": "PL!E52"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "一般 DRAM 年均合約價指數（基準） FY2028",
+  "value": 3.45274707414887,
+  "source": "PL!F52"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "一般 DRAM 年均合約價指數（基準） FY2029",
+  "value": 3.34725167569952,
+  "source": "PL!G52"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "NAND 年均合約價指數（基準） FY2026",
+  "value": 4.61465310058594,
+  "source": "PL!D64"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "NAND 年均合約價指數（基準） FY2027",
+  "value": 5.75092913730029,
+  "source": "PL!E64"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "NAND 年均合約價指數（基準） FY2028",
+  "value": 2.32657248968267,
+  "source": "PL!F64"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "NAND 年均合約價指數（基準） FY2029",
+  "value": 1.93787171389007,
+  "source": "PL!G64"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 出貨位元（基準） FY2026",
+  "value": 3.782695,
+  "source": "PL!D56"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 出貨位元（基準） FY2027",
+  "value": 5.8335884768,
+  "source": "PL!E56"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 出貨位元（基準） FY2028",
+  "value": 6.71405871150256,
+  "source": "PL!F56"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 出貨位元（基準） FY2029",
+  "value": 7.44267867666828,
+  "source": "PL!G56"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 單價（基準） FY2026",
+  "value": 14.6,
+  "source": "PL!D57"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 單價（基準） FY2027",
+  "value": 26.28,
+  "source": "PL!E57"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 單價（基準） FY2028",
+  "value": 19.71,
+  "source": "PL!F57"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "HBM 單價（基準） FY2029",
+  "value": 19.71,
+  "source": "PL!G57"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "本公司 HBM 營收市占（基準） FY2026",
+  "value": 0.52,
+  "source": "PL!D59"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "本公司 HBM 營收市占（基準） FY2027",
+  "value": 0.42,
+  "source": "PL!E59"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "本公司 HBM 營收市占（基準） FY2028",
+  "value": 0.4,
+  "source": "PL!F59"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "本公司 HBM 營收市占（基準） FY2029",
+  "value": 0.4,
+  "source": "PL!G59"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "一般 DRAM 營收（基準） FY2026",
+  "value": 245.8507359752,
+  "source": "PL!D54"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "一般 DRAM 營收（基準） FY2027",
+  "value": 339.884935190937,
+  "source": "PL!E54"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "一般 DRAM 營收（基準） FY2028",
+  "value": 208.037531672669,
+  "source": "PL!F54"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "一般 DRAM 營收（基準） FY2029",
+  "value": 231.933314481803,
+  "source": "PL!G54"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM 營收（基準） FY2026",
+  "value": 40.7798730248,
+  "source": "PL!D61"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM 營收（基準） FY2027",
+  "value": 91.4321189635693,
+  "source": "PL!E61"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM 營收（基準） FY2028",
+  "value": 75.1657672117104,
+  "source": "PL!F61"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM 營收（基準） FY2029",
+  "value": 83.3228717353309,
+  "source": "PL!G61"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "NAND 營收（基準） FY2026",
+  "value": 89.76854557,
+  "source": "PL!D66"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "NAND 營收（基準） FY2027",
+  "value": 134.246938977762,
+  "source": "PL!E66"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "NAND 營收（基準） FY2028",
+  "value": 65.1724744143985,
+  "source": "PL!F66"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "NAND 營收（基準） FY2029",
+  "value": 65.1409205182064,
+  "source": "PL!G66"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "非記憶體事業營收（基準） FY2026",
+  "value": 0.0,
+  "source": "PL!D69"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "非記憶體事業營收（基準） FY2027",
+  "value": 0.0,
+  "source": "PL!E69"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "非記憶體事業營收（基準） FY2028",
+  "value": 0.0,
+  "source": "PL!F69"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "非記憶體事業營收（基準） FY2029",
+  "value": 0.0,
+  "source": "PL!G69"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "合併營收（基準） FY2026",
+  "value": 377.16718657,
+  "source": "PL!D71"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "合併營收（基準） FY2027",
+  "value": 567.163993132268,
+  "source": "PL!E71"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "合併營收（基準） FY2028",
+  "value": 349.975773298778,
+  "source": "PL!F71"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "合併營收（基準） FY2029",
+  "value": 381.99710673534,
+  "source": "PL!G71"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM ÷ 營收（基準） FY2026",
+  "value": 0.108121476302477,
+  "source": "PL!D73"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM ÷ 營收（基準） FY2027",
+  "value": 0.161209315243407,
+  "source": "PL!E73"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM ÷ 營收（基準） FY2028",
+  "value": 0.214774201377478,
+  "source": "PL!F73"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM ÷ 營收（基準） FY2029",
+  "value": 0.218124352949772,
+  "source": "PL!G73"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS 實績 FY2025",
+  "value": 60377.79,
+  "source": "PL!E20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 379082.513692167,
+  "source": "PL!D43"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 658819.309270862,
+  "source": "PL!E43"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 1039520.2925046,
+  "source": "PL!F43"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 2044838.84349033,
+  "source": "PL!G43"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS 實績 FY2025",
+  "value": 60377.79,
+  "source": "PL!E20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 379082.513692167,
+  "source": "PL!D44"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 638603.736544297,
+  "source": "PL!E44"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 397135.717673167,
+  "source": "PL!F44"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 507598.891775794,
+  "source": "PL!G44"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS 實績 FY2025",
+  "value": 60377.79,
+  "source": "PL!E20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 379082.513692167,
+  "source": "PL!D45"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 638603.736544297,
+  "source": "PL!E45"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 242147.105296075,
+  "source": "PL!F45"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 215282.733423794,
+  "source": "PL!G45"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "其他營收（基準） FY2026",
+  "value": 0.768031999999996,
+  "source": "PL!D68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "其他營收（基準） FY2027",
+  "value": 1.6,
+  "source": "PL!E68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "其他營收（基準） FY2028",
+  "value": 1.6,
+  "source": "PL!F68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "其他營收（基準） FY2029",
+  "value": 1.6,
+  "source": "PL!G68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 1.8242924889607022,
+  "source": "本頁計算：In!E6 ÷ PL EPS（情境 B）FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "現價 ÷ 2028 年每股盈餘（基準）",
+  "value": 2.933505973287365,
+  "source": "本頁計算：In!E6 ÷ PL EPS（情境 B）FY2028"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "一般 DRAM 合約價指數 2028 ÷ 2027 − 1",
+  "value": -0.46775457596298187,
+  "source": "本頁計算：PL 分部推導 一般 DRAM 年均合約價指數"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "NAND 合約價指數 2028 ÷ 2027 − 1",
+  "value": -0.5954440692734995,
+  "source": "本頁計算：PL 分部推導 NAND 年均合約價指數"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2027 − 1",
+  "value": -0.37811870656723046,
+  "source": "本頁計算：PL EPS（情境 B）"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "基準營收 2028 ÷ 2027 − 1",
+  "value": -0.3829372500077587,
+  "source": "本頁計算：PL 分部推導 合併營收"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：HBM 2027 年單價變動（高案）（相對基準）",
+  "value": 0.0573367166144618,
+  "source": "Sens!C125"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：HBM 2027 年單價變動（高案） 的目標價",
+  "value": 1968818.6912924824,
+  "source": "本頁計算：Val!B161 ×（1 ＋ Sens!C125）"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：一般 DRAM 位元成長（高案）（相對基準）",
+  "value": 0.0550805608332081,
+  "source": "Sens!C126"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：一般 DRAM 位元成長（高案） 的目標價",
+  "value": 1964617.6060536923,
+  "source": "本頁計算：Val!B161 ×（1 ＋ Sens!C126）"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "保守情境現金流折現相對現價",
+  "value": -0.017535942498343338,
+  "source": "本頁計算：Val 保守情境現金流折現 ÷ 現價 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 1908831.25293559,
+  "source": "Sens!C40"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 1820851.15115119,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "改用美元利率折現的目標價",
+  "value": 1834489.40075172,
+  "source": "Sens!C49"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 1893945.36534373,
+  "source": "本頁計算：In!E248 × Val!B146 ＋（1 − 權重）× Val!B156"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": 0.5983301241861287,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": 0.563442845164412,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：HBM 2027 年單價變動（高案） 上檔",
+  "value": 0.6899731255729462,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "營運單項：一般 DRAM 位元成長（高案） 上檔",
+  "value": 0.6863670438229119,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "只看保守情境的現金流折現（不加同業比較） 上檔",
+  "value": -0.017535942498343338,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": 0.638481762176472,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": 0.5629623615031674,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": 0.6257041762607125,
+  "source": "本頁計算：目標價 ÷ In!E6 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 1.6628341665445967,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 1806.7102359207,
+  "source": "Val!B137"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 955.535192433795,
+  "source": "Val!C137"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 604.869608827048,
+  "source": "Val!D137"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.323458895436604,
+  "source": "Val!B144"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.25060045225693,
+  "source": "Val!C144"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.145934633745806,
+  "source": "Val!D144"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": 1.6843160357719142,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": 0.4790198434510815,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.017535942498343338,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": 0.7412975439574421,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業 150",
+  "value": "三星電子",
+  "source": "Val!A150"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業前瞻股價淨值比 150",
+  "value": 1.02846403712297,
+  "source": "Val!C150"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業 151",
+  "value": "美光",
+  "source": "Val!A151"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業前瞻股價淨值比 151",
+  "value": 2.88885248703778,
+  "source": "Val!C151"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業 152",
+  "value": "鎧俠（Kioxia）",
+  "source": "Val!A152"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業前瞻股價淨值比 152",
+  "value": 1.12064549180328,
+  "source": "Val!C152"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業 153",
+  "value": "南亞科",
+  "source": "Val!A153"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業前瞻股價淨值比 153",
+  "value": 1.21735636801928,
+  "source": "Val!C153"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D150"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "本公司十年前瞻股價淨值比中位數",
+  "value": 1.24275,
+  "source": "Val!B197"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 1.2895,
+  "source": "Val!B199"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 3.0,
+  "source": "Val!B198"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.9637456378441256,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 低案",
+  "value": 0.0251209918293869,
+  "source": "Sens!B114"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 高案",
+  "value": -0.0221279460030014,
+  "source": "Sens!C114"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.035445221518581,
+  "source": "Sens!B115"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0280921830973641,
+  "source": "Sens!C115"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 低案",
+  "value": 0.039646608449343,
+  "source": "Sens!B116"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 高案",
+  "value": -0.030667847277472,
+  "source": "Sens!C116"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00134484387828382,
+  "source": "Sens!B117"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00134484387828415,
+  "source": "Sens!C117"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "永續期新投資報酬率高於折現率 高案",
+  "value": 0.00912342309807124,
+  "source": "Sens!C118"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00900500706808161,
+  "source": "Sens!B119"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00900500706808149,
+  "source": "Sens!C119"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00896467320014915,
+  "source": "Sens!B120"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00809698048539786,
+  "source": "Sens!C120"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B121"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0095939305994297,
+  "source": "Sens!C122"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0148036443205922,
+  "source": "Sens!B123"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": -0.0357791967023379,
+  "source": "Sens!B124"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": 0.035779196702338,
+  "source": "Sens!C124"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2027 年單價變動 低案",
+  "value": -0.0569409343684034,
+  "source": "Sens!B125"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2027 年單價變動 高案",
+  "value": 0.0573367166144618,
+  "source": "Sens!C125"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "一般 DRAM 位元成長 低案",
+  "value": -0.0534176177347584,
+  "source": "Sens!B126"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "一般 DRAM 位元成長 高案",
+  "value": 0.0550805608332081,
+  "source": "Sens!C126"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "股東回饋占自由現金流比例 低案",
+  "value": -0.0252855571863665,
+  "source": "Sens!B127"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "股東回饋占自由現金流比例 高案",
+  "value": 0.0411648530392608,
+  "source": "Sens!C127"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 位元供給成長 低案",
+  "value": -0.0388935744900845,
+  "source": "Sens!B128"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 位元供給成長 高案",
+  "value": 0.00264670992470428,
+  "source": "Sens!C128"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "有效稅率 低案",
+  "value": 0.0372148903103986,
+  "source": "Sens!B129"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "有效稅率 高案",
+  "value": -0.0242303960675053,
+  "source": "Sens!C129"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2029 一般 DRAM 合約價季增（三情境一起） 低案",
+  "value": -0.0233917285979024,
+  "source": "Sens!B130"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2029 一般 DRAM 合約價季增（三情境一起） 高案",
+  "value": 0.0352596820691053,
+  "source": "Sens!C130"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2027–2028 一般 DRAM 合約價路徑（保守情境） 低案",
+  "value": -0.020359866356597,
+  "source": "Sens!B131"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2027–2028 一般 DRAM 合約價路徑（保守情境） 高案",
+  "value": 0.0350807687887471,
+  "source": "Sens!C131"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2028 年單價變動（三情境一起） 低案",
+  "value": -0.0243789193985884,
+  "source": "Sens!B132"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2028 年單價變動（三情境一起） 高案",
+  "value": 0.0291520001585739,
+  "source": "Sens!C132"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 營收市占 低案",
+  "value": -0.0189446107457016,
+  "source": "Sens!B133"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 營收市占 高案",
+  "value": 0.022363410301409,
+  "source": "Sens!C133"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "資本支出 低案",
+  "value": 0.017658916432318,
+  "source": "Sens!B134"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "資本支出 高案",
+  "value": -0.0213086931956009,
+  "source": "Sens!C134"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2026 年混合單價 低案",
+  "value": -0.0197433697578121,
+  "source": "Sens!B135"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2026 年混合單價 高案",
+  "value": 0.013270195557505,
+  "source": "Sens!C135"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "NAND 位元成長 低案",
+  "value": -0.0167199035259871,
+  "source": "Sens!B136"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "NAND 位元成長 高案",
+  "value": 0.0179466569290907,
+  "source": "Sens!C136"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季一般 DRAM 價格季增 低案",
+  "value": -0.0171061621200993,
+  "source": "Sens!B137"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季一般 DRAM 價格季增 高案",
+  "value": 0.0172650201191289,
+  "source": "Sens!C137"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "營業費用變動率 低案",
+  "value": 0.00842902249906707,
+  "source": "Sens!B138"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "營業費用變動率 高案",
+  "value": -0.0155185253608435,
+  "source": "Sens!C138"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2029 年單價變動（三情境一起） 低案",
+  "value": -0.0144551736540351,
+  "source": "Sens!B139"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2029 年單價變動（三情境一起） 高案",
+  "value": 0.0142897707427962,
+  "source": "Sens!C139"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季一般 DRAM 位元季增 低案",
+  "value": -0.0137879853467795,
+  "source": "Sens!B140"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季一般 DRAM 位元季增 高案",
+  "value": 0.00832216576211153,
+  "source": "Sens!C140"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2029 NAND 合約價季增（三情境一起） 低案",
+  "value": -0.00738923768189814,
+  "source": "Sens!B141"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "2029 NAND 合約價季增（三情境一起） 高案",
+  "value": 0.013046275729111,
+  "source": "Sens!C141"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "單位成本年降 低案",
+  "value": -0.0104193869735302,
+  "source": "Sens!B142"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "單位成本年降 高案",
+  "value": 0.00981956412513019,
+  "source": "Sens!C142"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "美元兌韓元匯率 低案",
+  "value": -0.00678820406465663,
+  "source": "Sens!B143"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "美元兌韓元匯率 高案",
+  "value": 0.00778598331455393,
+  "source": "Sens!C143"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季 NAND 價格季增 低案",
+  "value": -0.00686287956609866,
+  "source": "Sens!B144"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "第四季 NAND 價格季增 高案",
+  "value": 0.00229369836993598,
+  "source": "Sens!C144"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "情境 B 基準顆數係數 K1 低案",
+  "value": -0.00571433192735915,
+  "source": "Sens!B145"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "情境 B 基準顆數係數 K1 高案",
+  "value": 0.00572789244051863,
+  "source": "Sens!C145"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2026 年位元供給 低案",
+  "value": -0.000694979766016179,
+  "source": "Sens!B146"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "HBM 2026 年位元供給 高案",
+  "value": 0.00264670992470428,
+  "source": "Sens!C146"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "基準年第四季資本支出 低案",
+  "value": 0.00201100274005239,
+  "source": "Sens!B147"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "基準年第四季資本支出 高案",
+  "value": -0.00236070675844535,
+  "source": "Sens!C147"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "單位成本季降 低案",
+  "value": -0.000846640832322887,
+  "source": "Sens!B148"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "單位成本季降 高案",
+  "value": 0.000847026321994626,
+  "source": "Sens!C148"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "新增資本支出轉折舊的年數 低案",
+  "value": -0.000636501724796901,
+  "source": "Sens!B149"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "新增資本支出轉折舊的年數 高案",
+  "value": 0.000403911406100743,
+  "source": "Sens!C149"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "下半年每季業外淨收益 低案",
+  "value": -0.000243164830715514,
+  "source": "Sens!B150"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖3",
+  "label": "下半年每季業外淨收益 高案",
+  "value": 0.000486346339270138,
+  "source": "Sens!C150"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.304191037227952,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.207321682471407,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.372320200265088,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 0.38756466159427,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 0.64597664398565,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -3.39467078447342e-07,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 5.278509261305639,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": 0.6846035189659883,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": -0.37811870656723046,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.2781496833118784,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 32.765719,
+  "source": "PL!C6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 66.19296,
+  "source": "PL!D6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 97.146675,
+  "source": "PL!E6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 377.16718657,
+  "source": "PL!F6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 567.163993132268,
+  "source": "PL!G6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 349.975773298778,
+  "source": "PL!H6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 381.99710673534,
+  "source": "PL!I6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 410.391170020784,
+  "source": "PL!J6"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 33.299167,
+  "source": "PL!C8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 34.364814,
+  "source": "PL!D8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 38.455885,
+  "source": "PL!E8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 56.202991408,
+  "source": "PL!F8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 64.0840660465869,
+  "source": "PL!G8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 72.503640571868,
+  "source": "PL!H8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 81.3084162386372,
+  "source": "PL!I8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 87.3521172918982,
+  "source": "PL!J8"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": -0.533448,
+  "source": "PL!C9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 31.828146,
+  "source": "PL!D9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 58.69079,
+  "source": "PL!E9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 320.964195162,
+  "source": "PL!F9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 503.079927085681,
+  "source": "PL!G9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 277.47213272691,
+  "source": "PL!H9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 300.688690496703,
+  "source": "PL!I9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 323.039052728885,
+  "source": "PL!J9"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": -0.0162806743230631,
+  "source": "PL!C10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.480838838450494,
+  "source": "PL!D10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.604146153226552,
+  "source": "PL!E10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.850986529557048,
+  "source": "PL!F10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.887009635973767,
+  "source": "PL!G10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.792832401258898,
+  "source": "PL!H10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.78714913070017,
+  "source": "PL!I10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.78714913070017,
+  "source": "PL!J10"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 7.196865,
+  "source": "PL!C11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 8.360827,
+  "source": "PL!D11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 11.484471,
+  "source": "PL!E11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 23.75417876879,
+  "source": "PL!F11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 33.2567076772166,
+  "source": "PL!G11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 23.7088613450426,
+  "source": "PL!H11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 25.939864016561,
+  "source": "PL!I11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 97.0548614395449,
+  "source": "PL!J11"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": -7.730313,
+  "source": "PL!C12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 23.467319,
+  "source": "PL!D12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 47.206319,
+  "source": "PL!E12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 297.21001639321,
+  "source": "PL!F12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 469.823219408465,
+  "source": "PL!G12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 253.763271381867,
+  "source": "PL!H12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 274.748826480142,
+  "source": "PL!I12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 225.98419128934,
+  "source": "PL!J12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": -0.235926853917047,
+  "source": "PL!C13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.3545289257347,
+  "source": "PL!D13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.485928303773649,
+  "source": "PL!E13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.788006027502208,
+  "source": "PL!F13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.828372790052801,
+  "source": "PL!G13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.725088108213785,
+  "source": "PL!H13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.71924321319663,
+  "source": "PL!I13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.550655588612922,
+  "source": "PL!J13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": -3.927503,
+  "source": "PL!C14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.418030999999999,
+  "source": "PL!D14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 3.259233,
+  "source": "PL!E14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 45.5454675324675,
+  "source": "PL!F14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 2.88961625245537,
+  "source": "PL!G14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 6.13793708704452,
+  "source": "PL!H14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 7.73692199225513,
+  "source": "PL!I14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 9.55225873549259,
+  "source": "PL!J14"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": -11.657816,
+  "source": "PL!C15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 23.88535,
+  "source": "PL!D15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 50.465552,
+  "source": "PL!E15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 342.755483925678,
+  "source": "PL!F15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 472.71283566092,
+  "source": "PL!G15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 259.901208468912,
+  "source": "PL!H15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 282.485748472397,
+  "source": "PL!I15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 235.536450024833,
+  "source": "PL!J15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": -2.520269,
+  "source": "PL!C16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 4.088448,
+  "source": "PL!D16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 7.51765,
+  "source": "PL!E16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 78.8337613029058,
+  "source": "PL!F16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 108.723952202012,
+  "source": "PL!G16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 59.7772779478497,
+  "source": "PL!H16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 64.9717221486513,
+  "source": "PL!I16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 54.1733835057116,
+  "source": "PL!J16"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": -9.137547,
+  "source": "PL!C17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 19.796902,
+  "source": "PL!D17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 42.947902,
+  "source": "PL!E17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 263.921722622772,
+  "source": "PL!F17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 363.988883458909,
+  "source": "PL!G17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 200.123930521062,
+  "source": "PL!H17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 217.514026323746,
+  "source": "PL!I17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 181.363066519121,
+  "source": "PL!J17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2023",
+  "value": 688.041981274539,
+  "source": "PL!C19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2024",
+  "value": 696.327025975187,
+  "source": "PL!D19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2025",
+  "value": 710.845610612777,
+  "source": "PL!E19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2026",
+  "value": 696.211809012876,
+  "source": "PL!F19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2027",
+  "value": 569.976125458609,
+  "source": "PL!G19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2028",
+  "value": 503.918236550456,
+  "source": "PL!H19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2029",
+  "value": 428.515565829528,
+  "source": "PL!I19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2030",
+  "value": 428.515565829528,
+  "source": "PL!J19"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2023",
+  "value": -13244.0,
+  "source": "PL!C20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2024",
+  "value": 28418.66,
+  "source": "PL!D20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2025",
+  "value": 60377.79,
+  "source": "PL!E20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2026",
+  "value": 379082.513692167,
+  "source": "PL!F20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2027",
+  "value": 638603.736544297,
+  "source": "PL!G20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2028",
+  "value": 397135.717673167,
+  "source": "PL!H20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2029",
+  "value": 507598.891775794,
+  "source": "PL!I20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表5",
+  "label": "每股盈餘（韓元） FY2030",
+  "value": 423235.655787755,
+  "source": "PL!J20"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "一般 DRAM 營收變動 2027→2028（基準）",
+  "value": -131.84740351826798,
+  "source": "本頁計算：PL 分部推導 FY2028 − FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "HBM 營收變動 2027→2028（基準）",
+  "value": -16.266351751858892,
+  "source": "本頁計算：PL 分部推導 FY2028 − FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "NAND 營收變動 2027→2028（基準）",
+  "value": -69.0744645633635,
+  "source": "本頁計算：PL 分部推導 FY2028 − FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "其他 營收變動 2027→2028（基準）",
+  "value": 0.0,
+  "source": "本頁計算：PL 分部推導 FY2028 − FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖6",
+  "label": "營收變動 2027→2028（基準）",
+  "value": -217.18821983349005,
+  "source": "本頁計算：PL 分部推導 合併營收 FY2028 − FY2027"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（模型基準） 2026",
+  "value": 3.782695,
+  "source": "Coord!C67"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（模型基準） 2027",
+  "value": 5.8335884768,
+  "source": "Coord!D67"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（模型基準） 2028",
+  "value": 6.71405871150256,
+  "source": "Coord!E67"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（模型基準） 2029",
+  "value": 7.44267867666828,
+  "source": "Coord!F67"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（資料中心層讀數） 2026",
+  "value": 3.782695,
+  "source": "Coord!C68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（資料中心層讀數） 2027",
+  "value": 4.55570869602604,
+  "source": "Coord!D68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（資料中心層讀數） 2028",
+  "value": 5.24330706207103,
+  "source": "Coord!E68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "HBM 出貨（資料中心層讀數） 2029",
+  "value": 5.81231879894701,
+  "source": "Coord!F68"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖7",
+  "label": "資料中心層讀數 ÷ 基準（2028）",
+  "value": 0.7809444759677435,
+  "source": "本頁計算：Coord 另一側讀數出貨 ÷ 現行基準出貨 CY2028"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 A） FY2025",
+  "value": 97.146675,
+  "source": "PL!C37"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 A） FY2026",
+  "value": 377.16718657,
+  "source": "PL!D37"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 A） FY2027",
+  "value": 579.404949488704,
+  "source": "PL!E37"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 A） FY2028",
+  "value": 657.054651103131,
+  "source": "PL!F37"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 A） FY2029",
+  "value": 719.971642124494,
+  "source": "PL!G37"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 B） FY2025",
+  "value": 97.146675,
+  "source": "PL!C38"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 B） FY2026",
+  "value": 377.16718657,
+  "source": "PL!D38"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 B） FY2027",
+  "value": 567.163993132268,
+  "source": "PL!E38"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 B） FY2028",
+  "value": 349.975773298778,
+  "source": "PL!F38"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 B） FY2029",
+  "value": 381.99710673534,
+  "source": "PL!G38"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 C） FY2025",
+  "value": 97.146675,
+  "source": "PL!C39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 C） FY2026",
+  "value": 377.16718657,
+  "source": "PL!D39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 C） FY2027",
+  "value": 567.163993132268,
+  "source": "PL!E39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 C） FY2028",
+  "value": 252.468539103717,
+  "source": "PL!F39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖 9",
+  "label": "營收（情境 C） FY2029",
+  "value": 235.903948828134,
+  "source": "PL!G39"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "2028 基準營業利益",
+  "value": 253.763271381867,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "收入線變動標籤 1",
+  "value": "一般 DRAM 收入 −20%",
+  "source": "Sens!B13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "營業利益相對基準：一般 DRAM 收入 −20%",
+  "value": -0.156255683972255,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "收入線變動標籤 3",
+  "value": "HBM 收入 −30%（價格或份額）",
+  "source": "Sens!B15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "營業利益相對基準：HBM 收入 −30%（價格或份額）",
+  "value": -0.0846848037889993,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "收入線變動標籤 5",
+  "value": "NAND 收入 −30%",
+  "source": "Sens!B17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "圖10",
+  "label": "營業利益相對基準：NAND 收入 −30%",
+  "value": -0.0734259545662838,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 22.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "SK 海力士",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": 0.7412975439574421,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

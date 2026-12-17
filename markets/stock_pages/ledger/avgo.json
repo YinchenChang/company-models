@@ -1,0 +1,2557 @@
+[
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 350.799988,
+  "source": "In!E127"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B127"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 152.994742349113,
+  "source": "Val!B40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.563869020573875,
+  "source": "Val!B43"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "強力放空",
+  "source": "Val!B113"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 127.171035860645,
+  "source": "Val!B23"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 178.818448837581,
+  "source": "Val!B133"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 287.789261694267,
+  "source": "Val!B36"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 529.1,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis.com：51 位分析師平均目標價（2026-10-25 頁面）；Interested-party",
+  "source": "Val!E42"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E145"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E139"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E140"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E141"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 177.787152461809,
+  "source": "Val!B20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 105.821049747906,
+  "source": "Val!C20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 104.621826240746,
+  "source": "Val!D20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.1433679666336,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.621352053877358,
+  "source": "Val!B132"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 16.8169258981336,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 17.113071879933,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 140.543757471985,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0813817827067325,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.599362137173205,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "強力放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "升一級（到放空）的目標價邊界",
+  "value": 175.399994,
+  "source": "本頁計算：In!E127 × 0.5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體（情境 B） FY2026",
+  "value": 57.6,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體（情境 B） FY2027",
+  "value": 115.572091341008,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體（情境 B） FY2028",
+  "value": 90.4195554811046,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體（情境 B） FY2029",
+  "value": 89.3849811057109,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 63.887,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 105.889,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 168.138101341008,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 146.322401781105,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 148.865557274711,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 6.82338660732349,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 11.6152766258724,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 17.4252408574065,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 15.6742320621721,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 16.1525756328075,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.786466730320722,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.751466157957862,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.676268788504518,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.705786339273167,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.711213913423628,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體 ÷ 營收 FY2026（基準）",
+  "value": 0.5439658510326852,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體 ÷ 營收 FY2027（基準）",
+  "value": 0.6873640799988062,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體 ÷ 營收 FY2028（基準）",
+  "value": 0.6179474528881108,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體 ÷ 營收 FY2029（基準）",
+  "value": 0.6004409800499599,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "AI 半導體營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": 0.5697839493247325,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 20.13171530142118,
+  "source": "本頁計算：In!E127 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": 0.34944974338868495,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：XPU 核心售價 ×1.2（相對基準）",
+  "value": 0.0789414138126687,
+  "source": "Sens!C1100"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：XPU 核心售價 ×1.2 的目標價",
+  "value": 165.07236361605698,
+  "source": "本頁計算：Val!B40 ×（1 ＋ Sens!C1100）"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：Broadcom 占 Google TPU 顆數份額 −15（相對基準）",
+  "value": -0.0576913757910597,
+  "source": "Sens!B1098"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：Broadcom 占 Google TPU 顆數份額 −15 的目標價",
+  "value": 144.16826517419398,
+  "source": "本頁計算：Val!B40 ×（1 ＋ Sens!B1098）"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 157.970872799144,
+  "source": "Sens!C29"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 148.681346909684,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 207.480148777456,
+  "source": "本頁計算：In!E145 × Val!B23 ＋（1 − 權重）× Val!B36"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.5638690205738747,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.5993621371732059,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：XPU 核心售價 ×1.2 上檔",
+  "value": -0.5294402244504723,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "營運單項：Broadcom 占 Google TPU 顆數份額 −15 上檔",
+  "value": -0.5890300168020701,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.5496839275856988,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.5761649030909202,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.40855143707286556,
+  "source": "本頁計算：目標價 ÷ In!E127 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 3.4582887743466793,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 794.559230207311,
+  "source": "Val!B14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 484.81136116409,
+  "source": "Val!C14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 479.649807156834,
+  "source": "Val!D14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.510886368604536,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.443515352652264,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.432934075823703,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.49319510107335296,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.6983436335011903,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.7017621726921325,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.6374827816110273,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業 27",
+  "value": "NVIDIA",
+  "source": "Val!A27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業前瞻本益比 27",
+  "value": 10.54537879523125,
+  "source": "Val!C27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "AMD",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 37.53295647660325,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "Marvell",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 26.3682339550886,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Qualcomm",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 16.81692589813358,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "台積電 ADR",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 15.53547536876558,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 15.77675,
+  "source": "Val!B126"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 25.391,
+  "source": "Val!B128"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B127"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.6213520538773581,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "同業比較法的歷史折價係數 夾值下限 0.50／不調整 1.00 低案",
+  "value": -0.114134046223485,
+  "source": "Sens!B1094"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "同業比較法的歷史折價係數 夾值下限 0.50／不調整 1.00 高案",
+  "value": 0.35612600532386,
+  "source": "Sens!C1094"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.15172611394598,
+  "source": "Sens!B1095"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.299331607239699,
+  "source": "Sens!C1095"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 低案",
+  "value": 0.168788195541661,
+  "source": "Sens!B1096"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 高案",
+  "value": -0.168788195541661,
+  "source": "Sens!C1096"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom XPU 顆數 ×0.9／×1.1 低案",
+  "value": -0.0403421581483373,
+  "source": "Sens!B1097"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom XPU 顆數 ×0.9／×1.1 高案",
+  "value": 0.0403436485524546,
+  "source": "Sens!C1097"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom 占 Google TPU 顆數份額 −15／＋10 個百分點 低案",
+  "value": -0.0576913757910597,
+  "source": "Sens!B1098"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom 占 Google TPU 顆數份額 −15／＋10 個百分點 高案",
+  "value": 0.0384624789710761,
+  "source": "Sens!C1098"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom 占其他 ASIC 顆數份額 −15／＋15 個百分點 低案",
+  "value": -0.0311768855325811,
+  "source": "Sens!B1099"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "Broadcom 占其他 ASIC 顆數份額 −15／＋15 個百分點 高案",
+  "value": 0.0311780171490423,
+  "source": "Sens!C1099"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "XPU 核心售價 ×0.8／×1.2 低案",
+  "value": -0.0789349716926077,
+  "source": "Sens!B1100"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "XPU 核心售價 ×0.8／×1.2 高案",
+  "value": 0.0789414138126687,
+  "source": "Sens!C1100"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "代購 HBM 比例 30%／100% 低案",
+  "value": -0.0021614702888707,
+  "source": "Sens!B1101"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "代購 HBM 比例 30%／100% 高案",
+  "value": 0.00242119261574802,
+  "source": "Sens!C1101"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "代購 HBM 毛利率 0%／20% 低案",
+  "value": -0.0166141544392017,
+  "source": "Sens!B1102"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "代購 HBM 毛利率 0%／20% 高案",
+  "value": 0.0166141544392011,
+  "source": "Sens!C1102"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "AI 網通營收 ×0.8／×1.2 低案",
+  "value": -0.0498490660097984,
+  "source": "Sens!B1103"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "AI 網通營收 ×0.8／×1.2 高案",
+  "value": 0.0498577067281567,
+  "source": "Sens!C1103"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "基礎架構軟體成長 低／高 低案",
+  "value": -0.0321498250112943,
+  "source": "Sens!B1104"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "基礎架構軟體成長 低／高 高案",
+  "value": 0.0411485867139112,
+  "source": "Sens!C1104"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "營業費用額外占營收比 −2／＋2 個百分點 低案",
+  "value": 0.0364686676358477,
+  "source": "Sens!B1105"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "營業費用額外占營收比 −2／＋2 個百分點 高案",
+  "value": -0.0364686676358482,
+  "source": "Sens!C1105"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0325248461066439,
+  "source": "Sens!B1106"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0281930958750641,
+  "source": "Sens!C1106"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0440222979441023,
+  "source": "Sens!B1107"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0355530325075305,
+  "source": "Sens!C1107"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0570241937604132,
+  "source": "Sens!B1108"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0435777923507423,
+  "source": "Sens!C1108"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00199644799273402,
+  "source": "Sens!B1109"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00199644799273435,
+  "source": "Sens!C1109"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0140705669671979,
+  "source": "Sens!C1110"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00551832226002724,
+  "source": "Sens!B1111"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0055183222600268,
+  "source": "Sens!C1111"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00220488137473129,
+  "source": "Sens!B1112"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00319106235366629,
+  "source": "Sens!C1112"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B1113"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0516856080250354,
+  "source": "Sens!C1114"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "XPU 顆數係數 ×0.9／×1.1 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0445142401380837,
+  "source": "Sens!L5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "XPU 顆數係數 ×0.9／×1.1 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0445142401380836,
+  "source": "Sens!L6"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "TPU 份額 −15pt／+10pt 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0637801996096489,
+  "source": "Sens!L7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "TPU 份額 −15pt／+10pt 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0425201330730991,
+  "source": "Sens!L8"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "其他 ASIC 份額 −15pt／+15pt 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0344984191788106,
+  "source": "Sens!L9"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "其他 ASIC 份額 −15pt／+15pt 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0344984191788105,
+  "source": "Sens!L10"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "核心售價 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0825188648291173,
+  "source": "Sens!L11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "核心售價 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0825188648291169,
+  "source": "Sens!L12"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "HBM 代購比例 0.3／1.0 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0100461537381291,
+  "source": "Sens!L13"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "HBM 代購比例 0.3／1.0 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0109566106108108,
+  "source": "Sens!L14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "代購 HBM 毛利率 0%／20% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.023334226460191,
+  "source": "Sens!L15"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "代購 HBM 毛利率 0%／20% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0233342264601908,
+  "source": "Sens!L16"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "AI 網通 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
+  "value": -0.052195210597207,
+  "source": "Sens!L17"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "AI 網通 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
+  "value": 0.052195210597207,
+  "source": "Sens!L18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "軟體成長 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0205166539913125,
+  "source": "Sens!L19"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "軟體成長 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0265778692872796,
+  "source": "Sens!L20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖4",
+  "label": "營業費用率 +2pt FY2028 每股盈餘相對基準",
+  "value": -0.0339070137242153,
+  "source": "Sens!L21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0438401612743337,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.70657308133014,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.494879433330666,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 3.486741658963,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 3.17488502195235,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -1.94552285393002e-09,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 6.82338660732349,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 11.6152766258724,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 17.4252408574065,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 21.0345284828404,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 24.0216534930584,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 6.82338660732349,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 11.6152766258724,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 17.4252408574065,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 15.6742320621721,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 16.1525756328075,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 6.82338660732349,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 11.6152766258724,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 17.4252408574065,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 14.8279865199742,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 16.8398433519091,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 0.7022744414636877,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 0.500200246509215,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": -0.10048692064363307,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": 0.030517831351356994,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 35.819,
+  "source": "PL!C280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 51.574,
+  "source": "PL!D280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 63.887,
+  "source": "PL!E280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 105.889,
+  "source": "PL!F280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 168.138101341008,
+  "source": "PL!G280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 146.322401781105,
+  "source": "PL!H280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 148.865557274711,
+  "source": "PL!I280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 152.57533589844,
+  "source": "PL!J280"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 9.062,
+  "source": "PL!C282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 12.115,
+  "source": "PL!D282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 13.642,
+  "source": "PL!E282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 26.317,
+  "source": "PL!F282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 54.4315512456745,
+  "source": "PL!G282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 43.0500494743613,
+  "source": "PL!H282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 42.9903017113745,
+  "source": "PL!I282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 44.0616341621859,
+  "source": "PL!J282"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 26.757,
+  "source": "PL!C283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 39.459,
+  "source": "PL!D283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 50.245,
+  "source": "PL!E283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 79.572,
+  "source": "PL!F283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 113.706550095333,
+  "source": "PL!G283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 103.272352306743,
+  "source": "PL!H283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 105.875255563336,
+  "source": "PL!I283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 108.513701736254,
+  "source": "PL!J283"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.747005779055808,
+  "source": "PL!C284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.76509481521697,
+  "source": "PL!D284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.786466730320722,
+  "source": "PL!E284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.751466157957862,
+  "source": "PL!F284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.676268788504518,
+  "source": "PL!G284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.705786339273167,
+  "source": "PL!H284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.711213913423628,
+  "source": "PL!I284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.711213913423628,
+  "source": "PL!J284"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 4.632,
+  "source": "PL!C285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 8.723,
+  "source": "PL!D285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 8.248,
+  "source": "PL!E285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 8.755,
+  "source": "PL!F285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 9.26968130045663,
+  "source": "PL!G285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 9.54777173947032,
+  "source": "PL!H285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 9.83420489165443,
+  "source": "PL!I285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 13.3382391805258,
+  "source": "PL!J285"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 22.125,
+  "source": "PL!C286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 30.736,
+  "source": "PL!D286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 41.997,
+  "source": "PL!E286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 70.817,
+  "source": "PL!F286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 104.436868794876,
+  "source": "PL!G286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 93.724580567273,
+  "source": "PL!H286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 96.041050671682,
+  "source": "PL!I286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 95.1754625557281,
+  "source": "PL!J286"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.617688936039532,
+  "source": "PL!C287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.595959204250204,
+  "source": "PL!D287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.657363782929234,
+  "source": "PL!E287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.66878523737121,
+  "source": "PL!F287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.621137433823306,
+  "source": "PL!G287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.640534733071721,
+  "source": "PL!H287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.64515293147663,
+  "source": "PL!I287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.623793236274313,
+  "source": "PL!J287"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": -1.122,
+  "source": "PL!C288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -3.378,
+  "source": "PL!D288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -2.778,
+  "source": "PL!E288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -2.46,
+  "source": "PL!F288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -2.4,
+  "source": "PL!G288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -2.4,
+  "source": "PL!H288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -2.4,
+  "source": "PL!I288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -2.4,
+  "source": "PL!J288"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 21.003,
+  "source": "PL!C289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 27.358,
+  "source": "PL!D289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 39.219,
+  "source": "PL!E289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 68.357,
+  "source": "PL!F289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 102.036868794876,
+  "source": "PL!G289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 91.3245805672729,
+  "source": "PL!H289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 93.641050671682,
+  "source": "PL!I289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 92.7754625557281,
+  "source": "PL!J289"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 2.625,
+  "source": "PL!C290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 3.625,
+  "source": "PL!D290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 5.491,
+  "source": "PL!E290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 10.93688,
+  "source": "PL!F290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 16.3258990071802,
+  "source": "PL!G290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 14.6119328907637,
+  "source": "PL!H290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 14.9825681074691,
+  "source": "PL!I290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 14.8440740089165,
+  "source": "PL!J290"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 18.378,
+  "source": "PL!C291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 23.733,
+  "source": "PL!D291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 33.728,
+  "source": "PL!E291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 57.42012,
+  "source": "PL!F291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 85.7109697876963,
+  "source": "PL!G291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 76.7126476765093,
+  "source": "PL!H291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 78.6584825642128,
+  "source": "PL!I291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 77.9313885468116,
+  "source": "PL!J291"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2023",
+  "value": 4.353,
+  "source": "PL!C293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 4.877,
+  "source": "PL!D293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 4.943,
+  "source": "PL!E293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 4.9435,
+  "source": "PL!F293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 4.9187825,
+  "source": "PL!G293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 4.8941885875,
+  "source": "PL!H293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 4.8697176445625,
+  "source": "PL!I293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 4.84536905633969,
+  "source": "PL!J293"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2023",
+  "value": 4.22191592005513,
+  "source": "PL!C294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 4.86631125692024,
+  "source": "PL!D294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 6.82338660732349,
+  "source": "PL!E294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 11.6152766258724,
+  "source": "PL!F294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 17.4252408574065,
+  "source": "PL!G294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 15.6742320621721,
+  "source": "PL!H294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 16.1525756328075,
+  "source": "PL!I294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 16.0836847803876,
+  "source": "PL!J294"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 105.889,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 168.138101341008,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 146.322401781105,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 148.865557274711,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（情境 B） FY2026",
+  "value": 40.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（情境 B） FY2027",
+  "value": 83.3061646528166,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（情境 B） FY2028",
+  "value": 61.1534820031017,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（情境 B） FY2029",
+  "value": 59.9680342942828,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通（情境 B） FY2026",
+  "value": 17.6,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通（情境 B） FY2027",
+  "value": 32.2659266881909,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通（情境 B） FY2028",
+  "value": 29.2660734780029,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通（情境 B） FY2029",
+  "value": 29.4169468114281,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體（情境 B） FY2026",
+  "value": 31.426,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體（情境 B） FY2027",
+  "value": 35.19712,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體（情境 B） FY2028",
+  "value": 38.0128896,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體（情境 B） FY2029",
+  "value": 41.053920768,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 FY2026（基準）",
+  "value": 16.863,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 FY2027（基準）",
+  "value": 17.368890000000476,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 FY2028（基準）",
+  "value": 17.88995670000037,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 FY2029（基準）",
+  "value": 18.42665540100009,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（客製加速器） 營收變動 FY2026→FY2028（基準）",
+  "value": 21.1534820031017,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通 營收變動 FY2026→FY2028（基準）",
+  "value": 11.6660734780029,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體 營收變動 FY2026→FY2028（基準）",
+  "value": 6.586889600000003,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 營收變動 FY2026→FY2028（基準）",
+  "value": 1.026956700000369,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": 40.43340178110499,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "XPU（客製加速器） 占營收（2028，基準）",
+  "value": 0.41793656513775607,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "AI 網通 占營收（2028，基準）",
+  "value": 0.20001088775035478,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "基礎架構軟體 占營收（2028，基準）",
+  "value": 0.2597885842310491,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖6",
+  "label": "非 AI 半導體 占營收（2028，基準）",
+  "value": 0.12226396288083995,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "基準情境代購 HBM 營收 FY2027",
+  "value": 27.8610082873947,
+  "source": "PL!E148"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "基準情境代購 HBM 營收 FY2028",
+  "value": 18.822110370086,
+  "source": "PL!F148"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 A） FY2025",
+  "value": 20.2797202797203,
+  "source": "PL!C7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 A） FY2026",
+  "value": 57.6,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 A） FY2027",
+  "value": 115.572091341008,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 A） FY2028",
+  "value": 151.872369229039,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 A） FY2029",
+  "value": 173.512556298147,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 B） FY2025",
+  "value": 20.2797202797203,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 B） FY2026",
+  "value": 57.6,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 B） FY2027",
+  "value": 115.572091341008,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 B） FY2028",
+  "value": 90.4195554811046,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 B） FY2029",
+  "value": 89.3849811057109,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 C） FY2025",
+  "value": 20.2797202797203,
+  "source": "PL!C33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 C） FY2026",
+  "value": 57.6,
+  "source": "PL!D33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 C） FY2027",
+  "value": 115.572091341008,
+  "source": "PL!E33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 C） FY2028",
+  "value": 79.5973486105034,
+  "source": "PL!F33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 8",
+  "label": "AI 半導體（情境 C） FY2029",
+  "value": 93.1058971701428,
+  "source": "PL!G33"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 A） FY2026",
+  "value": 40.0,
+  "source": "PL!D8"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 A） FY2027",
+  "value": 83.3061646528166,
+  "source": "PL!E8"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 A） FY2028",
+  "value": 107.06829431933,
+  "source": "PL!F8"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 A） FY2029",
+  "value": 120.698458091803,
+  "source": "PL!G8"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 B） FY2026",
+  "value": 40.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 B） FY2027",
+  "value": 83.3061646528166,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 B） FY2028",
+  "value": 61.1534820031017,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 B） FY2029",
+  "value": 59.9680342942828,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 C） FY2026",
+  "value": 40.0,
+  "source": "PL!D34"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 C） FY2027",
+  "value": 83.3061646528166,
+  "source": "PL!E34"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 C） FY2028",
+  "value": 52.7149036646778,
+  "source": "PL!F34"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 9",
+  "label": "XPU（情境 C） FY2029",
+  "value": 61.4174382463369,
+  "source": "PL!G34"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.786466730320722,
+  "source": "PL!C11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.751466157957862,
+  "source": "PL!D11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.676268788504518,
+  "source": "PL!E11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.647351818908384,
+  "source": "PL!F11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.650210263956653,
+  "source": "PL!G11"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.786466730320722,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.751466157957862,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.676268788504518,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.705786339273167,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.711213913423628,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.786466730320722,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.751466157957862,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.676268788504518,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.7257685102486,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.719982175103,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）",
+  "source": "PL!A70"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85",
+  "source": "PL!A127"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：CY2028–29 顆數 ×0.6",
+  "source": "PL!A184"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘對照 共識",
+  "value": 11.66,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘 模型基準 共識",
+  "value": 11.6152766258724,
+  "source": "Recon!E15"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘差距（基準）共識",
+  "value": -0.00383562385314251,
+  "source": "Recon!F15"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘對照 共識",
+  "value": 19.4,
+  "source": "Recon!B17"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘 模型基準 共識",
+  "value": 17.4252408574065,
+  "source": "Recon!E17"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘差距（基準）共識",
+  "value": -0.101791708381106,
+  "source": "Recon!F17"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 20.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.6374827816110273,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

@@ -1,0 +1,2305 @@
+[
+ {
+  "page": "OpenAI",
+  "fig": "橫幅",
+  "label": "模型版本",
+  "value": "OpenAI 收支模型 v0.6.8（2026-12-13）",
+  "source": "README!A1"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2025",
+  "value": 10.456,
+  "source": "Funding!D8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2026",
+  "value": 27.3630251439569,
+  "source": "Funding!E8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2027",
+  "value": 43.8365225906617,
+  "source": "Funding!F8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2028",
+  "value": 62.7392712020847,
+  "source": "Funding!G8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2029",
+  "value": 97.6120791148627,
+  "source": "Funding!H8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "營收淨額（扣 Microsoft 分成） 2030",
+  "value": 126.38309270298,
+  "source": "Funding!I8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2025",
+  "value": 14.7552380952381,
+  "source": "Funding!D9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2026",
+  "value": 53.2406349206349,
+  "source": "Funding!E9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2027",
+  "value": 141.726031746032,
+  "source": "Funding!F9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2028",
+  "value": 175.211428571429,
+  "source": "Funding!G9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2029",
+  "value": 208.696825396825,
+  "source": "Funding!H9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "算力成本（現金口徑） 2030",
+  "value": 228.222222222222,
+  "source": "Funding!I9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2025",
+  "value": 8.48,
+  "source": "Funding!D10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2026",
+  "value": 13.53832,
+  "source": "Funding!E10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2027",
+  "value": 18.12781048,
+  "source": "Funding!F10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2028",
+  "value": 22.40597375328,
+  "source": "Funding!G10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2029",
+  "value": 26.5398759107602,
+  "source": "Funding!H10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "非算力成本（不含股權報酬） 2030",
+  "value": 30.0696794068913,
+  "source": "Funding!I10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2025",
+  "value": 6.0,
+  "source": "Funding!D11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2026",
+  "value": 9.3,
+  "source": "Funding!E11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2027",
+  "value": 12.09,
+  "source": "Funding!F11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2028",
+  "value": 14.508,
+  "source": "Funding!G11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2029",
+  "value": 16.6842,
+  "source": "Funding!H11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "股權報酬 2030",
+  "value": 18.35262,
+  "source": "Funding!I11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2025",
+  "value": -18.7792380952381,
+  "source": "Funding!D12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2026",
+  "value": -48.715929776678,
+  "source": "Funding!E12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2027",
+  "value": -128.10731963537,
+  "source": "Funding!F12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2028",
+  "value": -149.386131122624,
+  "source": "Funding!G12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2029",
+  "value": -154.308822192723,
+  "source": "Funding!H12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "差額（營收 − 全成本） 2030",
+  "value": -150.261428926133,
+  "source": "Funding!I12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2025",
+  "value": -12.7792380952381,
+  "source": "Funding!D13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2026",
+  "value": -39.415929776678,
+  "source": "Funding!E13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2027",
+  "value": -116.01731963537,
+  "source": "Funding!F13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2028",
+  "value": -134.878131122624,
+  "source": "Funding!G13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2029",
+  "value": -137.624622192723,
+  "source": "Funding!H13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "自由現金流 2030",
+  "value": -131.908808926133,
+  "source": "Funding!I13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2025",
+  "value": 29.2352380952381,
+  "source": "Cost!D87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2026",
+  "value": 76.0789549206349,
+  "source": "Cost!E87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2027",
+  "value": 171.943842226032,
+  "source": "Cost!F87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2028",
+  "value": 212.125402324709,
+  "source": "Cost!G87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2029",
+  "value": 251.920901307586,
+  "source": "Cost!H87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "全成本（含股權報酬） 2030",
+  "value": 276.644521629114,
+  "source": "Cost!I87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2025",
+  "value": 0.357650584747695,
+  "source": "Cost!D98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2026",
+  "value": 0.359666154359005,
+  "source": "Cost!E98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2027",
+  "value": 0.254946743210703,
+  "source": "Cost!F98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2028",
+  "value": 0.295765007465006,
+  "source": "Cost!G98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2029",
+  "value": 0.387471141172531,
+  "source": "Cost!H98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "覆蓋率（營收 ÷ 全成本） 2030",
+  "value": 0.456842925927943,
+  "source": "Cost!I98"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2025",
+  "value": 31.6632647550588,
+  "source": "Cost!D90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2026",
+  "value": 21.8873821916803,
+  "source": "Cost!E90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2027",
+  "value": 7.32377860612628,
+  "source": "Cost!F90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2028",
+  "value": 6.88118364907694,
+  "source": "Cost!G90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2029",
+  "value": 7.95507556222872,
+  "source": "Cost!H90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 營收 2030",
+  "value": 8.43414700869186,
+  "source": "Cost!I90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2025",
+  "value": 88.5312819421103,
+  "source": "Cost!D94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2026",
+  "value": 60.8547174272982,
+  "source": "Cost!E94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2027",
+  "value": 28.7266999919018,
+  "source": "Cost!F94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2028",
+  "value": 23.2657125603039,
+  "source": "Cost!G94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2029",
+  "value": 20.5307562729853,
+  "source": "Cost!H94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 全成本 2030",
+  "value": 18.4618093660099,
+  "source": "Cost!I94"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2025",
+  "value": 44.6823843088613,
+  "source": "Cost!D91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2026",
+  "value": 42.5865970047179,
+  "source": "Cost!E91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2027",
+  "value": 23.6782029661695,
+  "source": "Cost!F91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2028",
+  "value": 19.2170229955917,
+  "source": "Cost!G91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2029",
+  "value": 17.0081308653963,
+  "source": "Cost!H91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖2",
+  "label": "每 VR 等值 GW 算力成本 2030",
+  "value": 15.230358204608,
+  "source": "Cost!I91"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2025",
+  "value": -18.7792380952381,
+  "source": "Cost!D103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2026",
+  "value": -28.715929776678,
+  "source": "Cost!E103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2027",
+  "value": -102.20328441307,
+  "source": "Cost!F103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2028",
+  "value": -115.142800575219,
+  "source": "Cost!G103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2029",
+  "value": -115.266099498599,
+  "source": "Cost!H103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "經濟口徑差額 2030",
+  "value": -115.396206229976,
+  "source": "Cost!I103"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2025",
+  "value": 13.07,
+  "source": "Revenue!D38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2026",
+  "value": 34.2037814299461,
+  "source": "Revenue!E38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2027",
+  "value": 54.7956532383272,
+  "source": "Revenue!F38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2028",
+  "value": 78.4240890026059,
+  "source": "Revenue!G38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2029",
+  "value": 102.127374380687,
+  "source": "Revenue!H38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "營收總額 2030",
+  "value": 126.38309270298,
+  "source": "Revenue!I38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2025",
+  "value": 8.92141935483871,
+  "source": "Revenue!D27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2026",
+  "value": 16.9365290322581,
+  "source": "Revenue!E27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2027",
+  "value": 25.3829520336606,
+  "source": "Revenue!F27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2028",
+  "value": 33.851418513324,
+  "source": "Revenue!G27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2029",
+  "value": 40.6852316970547,
+  "source": "Revenue!H27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "訂閱營收 2030",
+  "value": 46.5651399719495,
+  "source": "Revenue!I27"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2025",
+  "value": 4.14858064516129,
+  "source": "Revenue!D34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2026",
+  "value": 16.5243023976881,
+  "source": "Revenue!E34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2027",
+  "value": 27.5542742481448,
+  "source": "Revenue!F34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2028",
+  "value": 41.662062663195,
+  "source": "Revenue!G34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2029",
+  "value": 57.2853361618931,
+  "source": "Revenue!H34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 營收 2030",
+  "value": 74.2417956658134,
+  "source": "Revenue!I34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2025",
+  "value": 0.0,
+  "source": "Revenue!D30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2026",
+  "value": 0.74295,
+  "source": "Revenue!E30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2027",
+  "value": 1.85842695652174,
+  "source": "Revenue!F30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2028",
+  "value": 2.91060782608696,
+  "source": "Revenue!G30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2029",
+  "value": 4.15680652173913,
+  "source": "Revenue!H30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "廣告營收 2030",
+  "value": 5.57615706521739,
+  "source": "Revenue!I30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2025",
+  "value": 1.08,
+  "source": "Revenue!D26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2026",
+  "value": 5.04,
+  "source": "Revenue!E26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2027",
+  "value": 9.36,
+  "source": "Revenue!F26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2028",
+  "value": 13.68,
+  "source": "Revenue!G26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2029",
+  "value": 17.28,
+  "source": "Revenue!H26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業席位訂閱 2030",
+  "value": 20.16,
+  "source": "Revenue!I26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2025",
+  "value": 2.614,
+  "source": "Revenue!D39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2026",
+  "value": 6.84075628598922,
+  "source": "Revenue!E39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2027",
+  "value": 10.9591306476654,
+  "source": "Revenue!F39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2028",
+  "value": 15.6848178005212,
+  "source": "Revenue!G39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2029",
+  "value": 4.51529526582416,
+  "source": "Revenue!H39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成 2030",
+  "value": 0.0,
+  "source": "Revenue!I39"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2025",
+  "value": 0.400044425796579,
+  "source": "Revenue!D44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2026",
+  "value": 0.630465448443313,
+  "source": "Revenue!E44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2027",
+  "value": 0.673671579159584,
+  "source": "Revenue!F44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2028",
+  "value": 0.705676831787693,
+  "source": "Revenue!G44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2029",
+  "value": 0.730120955464356,
+  "source": "Revenue!H44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "企業端占比 2030",
+  "value": 0.746949561423316,
+  "source": "Revenue!I44"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2025",
+  "value": 13.07,
+  "source": "Reverse!D8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2026",
+  "value": 36.0,
+  "source": "Reverse!E8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2027",
+  "value": 75.1,
+  "source": "Reverse!F8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2028",
+  "value": 141.5,
+  "source": "Reverse!G8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2029",
+  "value": 237.4,
+  "source": "Reverse!H8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層營收目標 2030",
+  "value": 350.0,
+  "source": "Reverse!I8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2025",
+  "value": 1.7,
+  "source": "Compute!D73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2026",
+  "value": 2.55078571428571,
+  "source": "Compute!E73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2027",
+  "value": 8.40309225191219,
+  "source": "Compute!F73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2028",
+  "value": 10.3844806297805,
+  "source": "Compute!G73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2029",
+  "value": 12.6344917680114,
+  "source": "Compute!H73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "總需求 GW 2030",
+  "value": 14.4811256666051,
+  "source": "Compute!I73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2025",
+  "value": 1.0,
+  "source": "Compute!D72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2026",
+  "value": 1.79928873984976,
+  "source": "Compute!E72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2027",
+  "value": 7.209114619117,
+  "source": "Compute!F72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2028",
+  "value": 8.29311255884611,
+  "source": "Compute!G72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2029",
+  "value": 8.83946698622803,
+  "source": "Compute!H72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發 GW 2030",
+  "value": 7.68651517269429,
+  "source": "Compute!I72"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2025",
+  "value": 0.7,
+  "source": "Compute!D92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2026",
+  "value": 0.751496974435954,
+  "source": "Compute!E92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2027",
+  "value": 1.19397763279519,
+  "source": "Compute!F92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2028",
+  "value": 2.09136807093435,
+  "source": "Compute!G92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2029",
+  "value": 3.79502478178342,
+  "source": "Compute!H92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論 GW（截頂後） 2030",
+  "value": 6.79461049391086,
+  "source": "Compute!I92"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2025",
+  "value": 1.22960317460317,
+  "source": "Compute!D87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2026",
+  "value": 2.83420634920635,
+  "source": "Compute!E87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2027",
+  "value": 9.33676916879132,
+  "source": "Compute!F87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2028",
+  "value": 11.5383118108672,
+  "source": "Compute!G87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2029",
+  "value": 14.0383241866794,
+  "source": "Compute!H87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給 GW 合計 2030",
+  "value": 16.0901396295613,
+  "source": "Compute!I87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2025",
+  "value": 0.0,
+  "source": "Compute!D90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2026",
+  "value": 0.283420634920635,
+  "source": "Compute!E90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2027",
+  "value": 0.933676916879132,
+  "source": "Compute!F90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2028",
+  "value": 1.15383118108672,
+  "source": "Compute!G90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2029",
+  "value": 1.40383241866794,
+  "source": "Compute!H90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "閒置 GW 2030",
+  "value": 1.60901396295613,
+  "source": "Compute!I90"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2025",
+  "value": 0.992063492063492,
+  "source": "Compute!D79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2026",
+  "value": 1.98412698412698,
+  "source": "Compute!E79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2027",
+  "value": 2.97619047619048,
+  "source": "Compute!F79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2028",
+  "value": 3.96825396825397,
+  "source": "Compute!G79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2029",
+  "value": 4.96031746031746,
+  "source": "Compute!H79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Microsoft Azure 2030",
+  "value": 5.95238095238095,
+  "source": "Compute!I79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2025",
+  "value": 0.0,
+  "source": "Compute!D80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2026",
+  "value": 0.0,
+  "source": "Compute!E80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2027",
+  "value": 4.5,
+  "source": "Compute!F80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2028",
+  "value": 4.5,
+  "source": "Compute!G80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2029",
+  "value": 4.5,
+  "source": "Compute!H80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "供給：Oracle 2030",
+  "value": 4.5,
+  "source": "Compute!I80"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2025",
+  "value": 12.0,
+  "source": "Cost!D73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2026",
+  "value": 33.7996825608606,
+  "source": "Cost!E73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2027",
+  "value": 109.42963126741,
+  "source": "Cost!F73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2028",
+  "value": 125.93246937308,
+  "source": "Cost!G73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2029",
+  "value": 131.409466948789,
+  "source": "Cost!H73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發算力成本 2030",
+  "value": 109.025379160426,
+  "source": "Cost!I73"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2025",
+  "value": 8.4,
+  "source": "Cost!D74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2026",
+  "value": 14.1168888677108,
+  "source": "Cost!E74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2027",
+  "value": 18.1237973040185,
+  "source": "Cost!F74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2028",
+  "value": 31.7578163412054,
+  "source": "Cost!G74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2029",
+  "value": 56.4176759083537,
+  "source": "Cost!H74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "推論算力成本 2030",
+  "value": 96.3746208395737,
+  "source": "Cost!I74"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2025",
+  "value": 0.464588930001521,
+  "source": "Cost!D79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2026",
+  "value": 0.532509214829168,
+  "source": "Cost!E79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2027",
+  "value": 0.688704054402516,
+  "source": "Cost!F79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2028",
+  "value": 0.646045274706254,
+  "source": "Cost!G79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2029",
+  "value": 0.573868354282152,
+  "source": "Cost!H79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占全部營運成本 2030",
+  "value": 0.447995933608034,
+  "source": "Cost!I79"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2025",
+  "value": 14.7552380952381,
+  "source": "Cost!D23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2026",
+  "value": 33.2406349206349,
+  "source": "Cost!E23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2027",
+  "value": 111.726031746032,
+  "source": "Cost!F23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2028",
+  "value": 130.211428571429,
+  "source": "Cost!G23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2029",
+  "value": 148.696825396825,
+  "source": "Cost!H23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付合計 2030",
+  "value": 158.222222222222,
+  "source": "Cost!I23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2025",
+  "value": 0.0,
+  "source": "Cost!D26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2026",
+  "value": 20.0,
+  "source": "Cost!E26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2027",
+  "value": 30.0,
+  "source": "Cost!F26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2028",
+  "value": 45.0,
+  "source": "Cost!G26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2029",
+  "value": 60.0,
+  "source": "Cost!H26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "自有資本支出 2030",
+  "value": 70.0,
+  "source": "Cost!I26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2025",
+  "value": 0.0,
+  "source": "Cost!D18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2026",
+  "value": 0.0,
+  "source": "Cost!E18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2027",
+  "value": 60.0,
+  "source": "Cost!F18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2028",
+  "value": 60.0,
+  "source": "Cost!G18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2029",
+  "value": 60.0,
+  "source": "Cost!H18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Oracle 2030",
+  "value": 60.0,
+  "source": "Cost!I18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2025",
+  "value": 11.9047619047619,
+  "source": "Cost!D17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2026",
+  "value": 23.8095238095238,
+  "source": "Cost!E17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2027",
+  "value": 35.7142857142857,
+  "source": "Cost!F17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2028",
+  "value": 47.6190476190476,
+  "source": "Cost!G17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2029",
+  "value": 59.5238095238095,
+  "source": "Cost!H17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "合約實付：Microsoft Azure 2030",
+  "value": 71.4285714285714,
+  "source": "Cost!I17"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "當年外部資金需求 2026",
+  "value": 0.0,
+  "source": "Funding!E29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "當年外部資金需求 2027",
+  "value": 38.4332494120481,
+  "source": "Funding!F29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "當年外部資金需求 2028",
+  "value": 134.878131122624,
+  "source": "Funding!G29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "當年外部資金需求 2029",
+  "value": 137.624622192723,
+  "source": "Funding!H29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "當年外部資金需求 2030",
+  "value": 131.908808926133,
+  "source": "Funding!I29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "累計外部資金需求 2026",
+  "value": 0.0,
+  "source": "Funding!E31"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "累計外部資金需求 2027",
+  "value": 38.4332494120481,
+  "source": "Funding!F31"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "累計外部資金需求 2028",
+  "value": 173.311380534672,
+  "source": "Funding!G31"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "累計外部資金需求 2029",
+  "value": 310.936002727395,
+  "source": "Funding!H31"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "累計外部資金需求 2030",
+  "value": 442.844811653528,
+  "source": "Funding!I31"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（計入 Amazon 條件式） 2026",
+  "value": 0.0,
+  "source": "Funding!E43"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（計入 Amazon 條件式） 2027",
+  "value": 3.43324941204808,
+  "source": "Funding!F43"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（計入 Amazon 條件式） 2028",
+  "value": 138.311380534672,
+  "source": "Funding!G43"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（計入 Amazon 條件式） 2029",
+  "value": 275.936002727395,
+  "source": "Funding!H43"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（計入 Amazon 條件式） 2030",
+  "value": 407.844811653528,
+  "source": "Funding!I43"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（管理層目標達成） 2026",
+  "value": 0.0,
+  "source": "Reverse!E53"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（管理層目標達成） 2027",
+  "value": 20.7527971466667,
+  "source": "Reverse!F53"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（管理層目標達成） 2028",
+  "value": 92.6501994713753,
+  "source": "Reverse!G53"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（管理層目標達成） 2029",
+  "value": 92.6501994713753,
+  "source": "Reverse!H53"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "累計外部資金需求（管理層目標達成） 2030",
+  "value": 92.6501994713753,
+  "source": "Reverse!I53"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2025",
+  "value": -12.7792380952381,
+  "source": "Reverse!D47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2026",
+  "value": -37.9789549206349,
+  "source": "Reverse!E47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2027",
+  "value": -99.7738422260318,
+  "source": "Reverse!F47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2028",
+  "value": -71.8974023247086,
+  "source": "Reverse!G47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2029",
+  "value": 2.16329869241444,
+  "source": "Reverse!H47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "自由現金流（管理層目標達成） 2030",
+  "value": 91.7080983708865,
+  "source": "Reverse!I47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2025",
+  "value": 40.0,
+  "source": "Funding!D30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2026",
+  "value": 87.584070223322,
+  "source": "Funding!E30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2027",
+  "value": 10.0,
+  "source": "Funding!F30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2028",
+  "value": 10.0,
+  "source": "Funding!G30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2029",
+  "value": 10.0,
+  "source": "Funding!H30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "年底現金 2030",
+  "value": 10.0,
+  "source": "Funding!I30"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "2026 年已到位融資合計",
+  "value": 87.0,
+  "source": "Funding!E21"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "Amazon 條件式流入",
+  "value": 35.0,
+  "source": "Funding!E38"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "或有負債合計",
+  "value": 600.0,
+  "source": "Funding!D47"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖8",
+  "label": "表外承諾存量",
+  "value": 665.0,
+  "source": "Funding!D48"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "只靠 API 的所需倍數 2030",
+  "value": 4.01200833427565,
+  "source": "Reverse!I21"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "只靠訂閱的所需倍數 2030",
+  "value": 5.80223848638112,
+  "source": "Reverse!I22"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "兩線等比例的所需倍數 2030",
+  "value": 2.85102706327665,
+  "source": "Reverse!I23"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "模型 2030 付費用戶（百萬）",
+  "value": 283.661290322581,
+  "source": "Reverse!I26"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "只靠訂閱所需付費用戶（百萬）",
+  "value": 1645.87045580621,
+  "source": "Reverse!I28"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "2030 週用戶數計畫（百萬）",
+  "value": 2750.0,
+  "source": "Reverse!I29"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "橋接：廣告提高到內部路徑",
+  "value": 94.4238429347826,
+  "source": "Reverse!I34"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "橋接：用戶提高至計畫",
+  "value": 13.4510095001633,
+  "source": "Reverse!I35"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "橋接：核心殘差",
+  "value": 115.742054862074,
+  "source": "Reverse!I36"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "舊版 2030 目標",
+  "value": 280.0,
+  "source": "Reverse!I11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "五年自由現金流合計（管理層目標達成）",
+  "value": -115.778802408074,
+  "source": "Reverse!D57"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "五年自由現金流合計（管理層簡報）",
+  "value": -278.0,
+  "source": "Reverse!D58"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "五年自由現金流合計（模型基準）",
+  "value": -559.844811653528,
+  "source": "Reverse!D62"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "反向讀法 − 簡報（五年自由現金流）",
+  "value": 162.221197591926,
+  "source": "Reverse!D59"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "差異其中：算力",
+  "value": 48.9028571428571,
+  "source": "Reverse!D60"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "差異其中：其餘",
+  "value": 113.318340449069,
+  "source": "Reverse!D61"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "2026–2030 差額合計",
+  "value": -630.779631653528,
+  "source": "本頁計算：Funding 差額 2026–2030 相加"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖3",
+  "label": "2026–2030 經濟口徑差額合計",
+  "value": -476.724320493542,
+  "source": "本頁計算：Cost 經濟口徑差額 2026–2030 相加"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表4",
+  "label": "管理層目標 ÷ 模型 2030 營收總額",
+  "value": 2.769357771791158,
+  "source": "本頁計算：Reverse 管理層營收目標 ÷ Revenue 總額（2030）"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2025",
+  "value": 0.5882352941176471,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2026",
+  "value": 0.7053860815406088,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2027",
+  "value": 0.8579121117558253,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2028",
+  "value": 0.7986063872143218,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2029",
+  "value": 0.6996298029658944,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖7",
+  "label": "研發占總需求 GW 2030",
+  "value": 0.5307954194762738,
+  "source": "本頁計算：研發 GW ÷ 總需求 GW"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖1",
+  "label": "2030 年算力成本 ÷ 營收淨額",
+  "value": 1.8057970994473118,
+  "source": "本頁計算：Funding 算力成本 ÷ 營收淨額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "FY2026 實績推估",
+  "value": 34.903640776699,
+  "source": "Revenue!E87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "FY2026 實績推估（低）",
+  "value": 34.4310679611651,
+  "source": "Revenue!F87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "FY2026 實績推估（高）",
+  "value": 35.331213592233,
+  "source": "Revenue!G87"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "模型 2026 總額 − 實績推估",
+  "value": -0.699859346752916,
+  "source": "Revenue!E88"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "2026 年底使用算力：報導值",
+  "value": 5.0,
+  "source": "Coord!C61"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "2026 年底使用算力：資料中心層配置",
+  "value": 0.824,
+  "source": "Coord!D61"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "報導值 ÷ 配置",
+  "value": 6.06796116504854,
+  "source": "Coord!E61"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "Wattonomics 快照版本",
+  "value": "v0.3.9｜20261119_Wattonomics_v0.3.9.xlsx",
+  "source": "Coord!C18"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表6",
+  "label": "2025 實際算力支出",
+  "value": 20.4,
+  "source": "Cost!D28"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2024",
+  "value": 3.7,
+  "source": "PL!D6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2025",
+  "value": 13.07,
+  "source": "PL!E6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2026",
+  "value": 34.2037814299461,
+  "source": "PL!F6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2027",
+  "value": 54.7956532383272,
+  "source": "PL!G6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2028",
+  "value": 78.4240890026059,
+  "source": "PL!H6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2029",
+  "value": 102.127374380687,
+  "source": "PL!I6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營收 2030",
+  "value": 126.38309270298,
+  "source": "PL!J6"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2025",
+  "value": 7.5,
+  "source": "PL!E8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2026",
+  "value": 14.1168888677108,
+  "source": "PL!F8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2027",
+  "value": 18.1237973040185,
+  "source": "PL!G8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2028",
+  "value": 31.7578163412054,
+  "source": "PL!H8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2029",
+  "value": 56.4176759083537,
+  "source": "PL!I8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業成本 2030",
+  "value": 96.3746208395737,
+  "source": "PL!J8"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2025",
+  "value": 5.57,
+  "source": "PL!E9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2026",
+  "value": 20.0868925622353,
+  "source": "PL!F9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2027",
+  "value": 36.6718559343087,
+  "source": "PL!G9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2028",
+  "value": 46.6662726614005,
+  "source": "PL!H9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2029",
+  "value": 45.7096984723332,
+  "source": "PL!I9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利 2030",
+  "value": 30.0084718634066,
+  "source": "PL!J9"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2025",
+  "value": 0.426166794185157,
+  "source": "PL!E10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2026",
+  "value": 0.587271106365124,
+  "source": "PL!F10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2027",
+  "value": 0.669247536384115,
+  "source": "PL!G10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2028",
+  "value": 0.595050235902006,
+  "source": "PL!H10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2029",
+  "value": 0.447575380739224,
+  "source": "PL!I10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "毛利率 2030",
+  "value": 0.237440556498575,
+  "source": "PL!J10"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2025",
+  "value": 26.48,
+  "source": "PL!E11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2026",
+  "value": 68.8028223389134,
+  "source": "PL!F11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2027",
+  "value": 164.779175569679,
+  "source": "PL!G11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2028",
+  "value": 196.052403784024,
+  "source": "PL!H11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2029",
+  "value": 200.018520665056,
+  "source": "PL!I11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業費用 2030",
+  "value": 180.26990078954,
+  "source": "PL!J11"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2025",
+  "value": -20.91,
+  "source": "PL!E12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2026",
+  "value": -48.715929776678,
+  "source": "PL!F12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2027",
+  "value": -128.10731963537,
+  "source": "PL!G12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2028",
+  "value": -149.386131122624,
+  "source": "PL!H12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2029",
+  "value": -154.308822192723,
+  "source": "PL!I12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益 2030",
+  "value": -150.261428926133,
+  "source": "PL!J12"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2025",
+  "value": -1.59984697781178,
+  "source": "PL!E13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2026",
+  "value": -1.42428491061594,
+  "source": "PL!F13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2027",
+  "value": -2.33791025500111,
+  "source": "PL!G13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2028",
+  "value": -1.90485006612777,
+  "source": "PL!H13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2029",
+  "value": -1.51094476998425,
+  "source": "PL!I13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表5",
+  "label": "營業利益率 2030",
+  "value": -1.18893615999152,
+  "source": "PL!J13"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2025",
+  "value": 0.31741244415924175,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2026",
+  "value": 0.48311331983956435,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2027",
+  "value": 0.5028551102092123,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2028",
+  "value": 0.5312406327322545,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2029",
+  "value": 0.5609204829682389,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "API 占營收總額 2030",
+  "value": 0.5874345537681469,
+  "source": "本頁計算：API 營收 ÷ 營收總額"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "圖6",
+  "label": "Microsoft 分成累計上限（2029 年起）",
+  "value": 38.0,
+  "source": "Revenue!I40"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表7",
+  "label": "檢查頁 OK 項數",
+  "value": 83.0,
+  "source": "本頁計算：Checks E 欄計數"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表7",
+  "label": "檢查頁 ERR 項數",
+  "value": 0.0,
+  "source": "本頁計算：Checks E 欄計數"
+ },
+ {
+  "page": "OpenAI",
+  "fig": "表7",
+  "label": "檢查頁 WARN 項數",
+  "value": 3.0,
+  "source": "本頁計算：Checks E 欄計數"
+ }
+]
