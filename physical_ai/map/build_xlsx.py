@@ -12,7 +12,7 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VERSION = "v0.8.2"
+VERSION = "v0.8.4"
 DATE = "20261217"
 OUT = os.path.join(HERE, "dist", f"{DATE}_實體AI地圖_資料_{VERSION}.xlsx")
 YEL = PatternFill("solid", fgColor="FFF2CC")
@@ -201,7 +201,7 @@ def main():
              "黃底＝判斷輸入（可改）；其餘為抄錄值或公式；每列出處欄寫明檔案｜工作表!儲存格。",
              "產業地位抄錄自 AI實體應用 專案產業地位活頁簿（data/SOURCE.md）；六條線數字只讀 physical_ai/lines/*/dist 成品；個股估值只讀個股模型成品。",
              "跨圖個股：主圖＝持有個股模型的專案所屬地圖；目標價只讀主圖模型（AI 算力地圖 data.json 所引模型儲存格）。",
-             "上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1；收盤一律同一日（data/prices.csv）。五級：> +50% 強力買進；+25%～+50% 買進；−25%～+25% 中立；−50%～−25% 放空；< −50% 強力放空。",
+             "上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1；收盤取各代號最近一個交易日（data/prices.csv；每週換價 tools/physical_px，個股模型不重算）。五級：> +50% 強力買進；+25%～+50% 買進；−25%～+25% 中立；−50%～−25% 放空；< −50% 強力放空。",
              "收支關卡：評價為買進以上且收支關卡（模型 FY2026–FY2030 自由現金流扣股利，情境 B 合計）< 0 者，最終分級改列「收支不足」；放空、強力放空、中立維持。"]
     for i, t in enumerate(notes, 1):
         ws.cell(i, 1, t)

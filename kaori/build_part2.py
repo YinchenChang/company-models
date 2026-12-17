@@ -238,7 +238,8 @@ hdr(CO, 4, ["讀取的層級與用途", "層級", "版本", "用在哪裡"])
 CO["A5"] = "機房設施支出：冷卻（機櫃外）"; CO["B5"] = "Wattonomics"; CO["C5"] = "v0.4.0"; CO["D5"] = "Units 頁冷卻市場 → PL 頁液冷營收（FY2027–FY2029）"
 CO["A6"] = "自建發電設備支出（表後發電）"; CO["B6"] = "Wattonomics"; CO["C6"] = "v0.4.0"; CO["D6"] = "Units 頁自建發電市場 → PL 頁燃料電池營收（FY2027–FY2029）"
 CO["A7"] = "快照檔"; CO["B7"] = "wattonomics/data/wattonomics_snapshot_v0.4.0.json"; CO["C7"] = WSHA; CO["D7"] = "names.WIF_Spend_fac_cool_<年>、names.WIF_Spend_self_gen_<年>"
-CO["A8"] = "AI 液冷市場（機櫃內）"; CO["B8"] = "Siliconomics"; CO["C8"] = "v0.22（names.SIF_LiqMkt_Base）"; CO["D8"] = "只用成長指數，且只在機櫃內占比 lc_in＞0 時進輸出（基準 lc_in＝0；Sens 10%／20%／30%）；占比未揭露，Assumed"
+# 2026-12-17 Gemini S01-851-01：C8 的 Siliconomics 版號改讀快照（SILV），不再寫死
+CO["A8"] = "AI 液冷市場（機櫃內）"; CO["B8"] = "Siliconomics"; CO["C8"] = f"{SILV}（names.SIF_LiqMkt_Base）"; CO["D8"] = "只用成長指數，且只在機櫃內占比 lc_in＞0 時進輸出（基準 lc_in＝0；Sens 10%／20%／30%）；占比未揭露，Assumed"
 hdr(CO, 10, ["公司實績對層級隱含值", "FY2025", "FY2026", "說明", "", "單位／口徑", "來源與等級"])
 CO["A11"] = "高力液冷營收（推導）"; CO["B11"] = "=Units!C9"; CO["C11"] = "=Units!D9"; CO["F11"] = "US$B；營收 × 熱能產品占比 × 液冷占熱能產品（Assumed）"; CO["G11"] = "Q 頁營收（Verified）× In 頁 phe、lcs（Assumed）÷ fx"
 CO["A12"] = "Wattonomics 設施冷卻市場"; CO["B12"] = "=Units!C4"; CO["C12"] = "=Units!D4"; CO["F12"] = "US$B；機櫃外冷卻"; CO["G12"] = "Wattonomics v0.4.0（Derived）"

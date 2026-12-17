@@ -1,87 +1,87 @@
 tk,yahoo,ccy,close,date,source
-TSLA,TSLA,USD,345.82,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/TSLA/history/；physical_ai/data/closes_20261109_20261120.csv）
-6324,6324.T,JPY,3722,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6324.T/history/；physical_ai/data/closes_20261109_20261120.csv）
-6268,6268.T,JPY,3105,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6268.T/history/；physical_ai/data/closes_20261109_20261120.csv）
-2049,2049.TW,TWD,242.50,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2049.TW/history/；physical_ai/data/closes_20261109_20261120.csv）
-6954,6954.T,JPY,5047,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6954.T/history/；physical_ai/data/closes_20261109_20261120.csv）
-6506,6506.T,JPY,3180,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6506.T/history/；physical_ai/data/closes_20261109_20261120.csv）
-NVDA,NVDA,USD,125.53,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/NVDA/history/；physical_ai/data/closes_20261109_20261120.csv）
-AMZN,AMZN,USD,246.82,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/AMZN/history/；physical_ai/data/closes_20261109_20261120.csv）
-TER,TER,USD,204.78,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/TER/history/；physical_ai/data/closes_20261109_20261120.csv）
-2330,2330.TW,TWD,2000,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2330.TW/history/；physical_ai/data/closes_20261109_20261120.csv）
-2308,2308.TW,TWD,900,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2308.TW/history/；physical_ai/data/closes_20261109_20261120.csv）
-2317,2317.TW,TWD,210,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2317.TW/history/；physical_ai/data/closes_20261109_20261120.csv）
-MBLY,MBLY,USD,4.57,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/MBLY/history/；physical_ai/data/closes2_20261109_20261120.csv）
-9660,9660.HK,HKD,3.12,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/9660.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-PONY,PONY,USD,3.31,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/PONY/history/；physical_ai/data/closes2_20261109_20261120.csv）
-9880,9880.HK,HKD,57.9,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/9880.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
+TSLA,TSLA,USD,363.559998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/TSLA/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6324,6324.T,JPY,5413.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6324.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6268,6268.T,JPY,3980.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6268.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2049,2049.TW,TWD,291.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2049.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6954,6954.T,JPY,5575.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6954.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6506,6506.T,JPY,3841.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6506.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+NVDA,NVDA,USD,123.279999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/NVDA/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+AMZN,AMZN,USD,250.289993,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/AMZN/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+TER,TER,USD,237.690002,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/TER/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2330,2330.TW,TWD,2020.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2330.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2308,2308.TW,TWD,971.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2308.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2317,2317.TW,TWD,212.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2317.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+MBLY,MBLY,USD,4.42,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/MBLY/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+9660,9660.HK,HKD,3.39,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/9660.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+PONY,PONY,USD,2.71,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/PONY/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+9880,9880.HK,HKD,70.800003,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/9880.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
 UNITREE,688836.SS,CNY,590,2026-11-20,單一來源、未經交易所資料複核：etnet 經濟通 688836 報價頁（2026-11-23 讀取）；Yahoo 收盤檔無此代號
-2590,2590.HK,HKD,5.405,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2590.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-SYM,SYM,USD,31.1,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/SYM/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1316,1316.HK,HKD,4.18,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1316.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6481,6481.T,JPY,4249,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6481.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-688017,688017.SS,CNY,230.8,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/688017.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6273,6273.T,JPY,55300,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6273.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6861,6861.T,JPY,14025,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6861.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6383,6383.T,JPY,4129,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6383.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-003021,003021.SZ,CNY,76.83,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/003021.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-WRD,WRD,USD,2.985,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/WRD/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6471,6471.T,JPY,892.5,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6471.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-NOVT,NOVT,USD,101.99,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/NOVT/history/；physical_ai/data/closes2_20261109_20261120.csv）
-AUTO,AUTO.OL,NOK,14.79,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/AUTO.OL/history/；physical_ai/data/closes2_20261109_20261120.csv）
-KGX,KGX.DE,EUR,29.2,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/KGX.DE/history/；physical_ai/data/closes2_20261109_20261120.csv）
-300124,300124.SZ,CNY,52.66,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/300124.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-601100,601100.SS,CNY,88.82,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/601100.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-RRX,RRX,USD,152.35,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/RRX/history/；physical_ai/data/closes2_20261109_20261120.csv）
-603501,603501.SS,CNY,83.91,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603501.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-2382.HK,2382.HK,HKD,58.5,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2382.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
+2590,2590.HK,HKD,5.835,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2590.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+SYM,SYM,USD,31.41,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/SYM/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+1316,1316.HK,HKD,4.74,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1316.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6481,6481.T,JPY,4949.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6481.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+688017,688017.SS,CNY,301.980011,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/688017.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6273,6273.T,JPY,63230.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6273.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6861,6861.T,JPY,14485.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6861.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6383,6383.T,JPY,4573.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6383.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+003021,003021.SZ,CNY,109.870003,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/003021.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+WRD,WRD,USD,2.71,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/WRD/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6471,6471.T,JPY,1014.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6471.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+NOVT,NOVT,USD,129.350006,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/NOVT/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+AUTO,AUTO.OL,NOK,17.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/AUTO.OL/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+KGX,KGX.DE,EUR,29.02,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/KGX.DE/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+300124,300124.SZ,CNY,57.880001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/300124.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+601100,601100.SS,CNY,112.889999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/601100.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+RRX,RRX,USD,164.539993,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/RRX/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+603501,603501.SS,CNY,79.199997,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/603501.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2382.HK,2382.HK,HKD,65.699997,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2382.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
 603667,603667.SS,CNY,41.6,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603667.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-603728,603728.SS,CNY,44.52,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603728.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-002050,002050.SZ,CNY,31.4,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/002050.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-601689,601689.SS,CNY,48.11,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/601689.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-002747,002747.SZ,CNY,24.25,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/002747.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-2498,2498.HK,HKD,13.32,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2498.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-HSAI,HSAI,USD,11.83,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/HSAI/history/；physical_ai/data/closes2_20261109_20261120.csv）
-SHA0,SHA0.DE,EUR,4.83,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/SHA0.DE/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6594,6594.T,JPY,1644,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6594.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-688322,688322.SS,CNY,85.09,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/688322.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-002472,002472.SZ,CNY,35.45,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/002472.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-9868,9868.HK,HKD,36.62,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/9868.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-2015,2015.HK,HKD,43.62,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2015.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-011070,011070.KS,KRW,267500,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/011070.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-277810,277810.KQ,KRW,408000,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/277810.KQ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-3665,3665.TW,TWD,1300,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/3665.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-603596,603596.SS,CNY,17.66,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603596.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-603662,603662.SS,CNY,43.81,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603662.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
+603728,603728.SS,CNY,60.450001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/603728.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+002050,002050.SZ,CNY,35.790001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/002050.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+601689,601689.SS,CNY,54.189999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/601689.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+002747,002747.SZ,CNY,29.129999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/002747.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2498,2498.HK,HKD,13.53,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2498.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+HSAI,HSAI,USD,14.38,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/HSAI/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+SHA0,SHA0.DE,EUR,4.99,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/SHA0.DE/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6594,6594.T,JPY,1880.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6594.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+688322,688322.SS,CNY,112.349998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/688322.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+002472,002472.SZ,CNY,49.779999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/002472.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+9868,9868.HK,HKD,34.880001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/9868.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2015,2015.HK,HKD,44.919998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2015.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+011070,011070.KS,KRW,314000.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/011070.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+277810,277810.KQ,KRW,560000.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/277810.KQ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+3665,3665.TW,TWD,1260.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/3665.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+603596,603596.SS,CNY,19.700001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/603596.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+603662,603662.SS,CNY,64.989998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/603662.SS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
 6474,6474.T,JPY,4495,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6474.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-4585,4585.TW,TWD,171,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/4585.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-454910,454910.KS,KRW,47500,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/454910.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-2432,2432.HK,HKD,14.4,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2432.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-2464,2464.TW,TWD,117.5,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/2464.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
+4585,4585.TW,TWD,212.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/4585.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+454910,454910.KS,KRW,54800.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/454910.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2432,2432.HK,HKD,17.93,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2432.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+2464,2464.TW,TWD,164.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/2464.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
 4576,4576.TW,TWD,147.5,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/4576.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1504,1504.TW,TWD,51.9,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1504.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-012330,012330.KS,KRW,323000,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/012330.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-7012,7012.T,JPY,1529,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/7012.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-006400,006400.KS,KRW,402500,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/006400.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-373220,373220.KS,KRW,299500,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/373220.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-OCDO,OCDO.L,GBp,310.2,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/OCDO.L/history/；physical_ai/data/closes2_20261109_20261120.csv）
-OUST,OUST,USD,23.8,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/OUST/history/；physical_ai/data/closes2_20261109_20261120.csv）
-3008,3008.TW,TWD,3670,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/3008.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-3406,3406.TW,TWD,648,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/3406.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1536,1536.TW,TWD,29.75,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1536.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1597,1597.TW,TWD,85.7,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1597.TW/history/；physical_ai/data/closes2_20261109_20261120.csv）
-002896,002896.SZ,CNY,48.36,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/002896.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
+1504,1504.TW,TWD,55.200001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1504.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+012330,012330.KS,KRW,382000.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/012330.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+7012,7012.T,JPY,1771.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/7012.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+006400,006400.KS,KRW,485500.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/006400.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+373220,373220.KS,KRW,359500.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/373220.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+OCDO,OCDO.L,GBp,288.200012,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/OCDO.L/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+OUST,OUST,USD,26.370001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/OUST/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+3008,3008.TW,TWD,4050.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/3008.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+3406,3406.TW,TWD,624.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/3406.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+1536,1536.TW,TWD,34.349998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1536.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+1597,1597.TW,TWD,105.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1597.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+002896,002896.SZ,CNY,58.73,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/002896.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
 603009,603009.SS,CNY,41.1,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/603009.SS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-300580,300580.SZ,CNY,14.0,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/300580.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-300007,300007.SZ,CNY,30.08,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/300007.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6758,6758.T,JPY,4312,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6758.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-BIDU,BIDU,USD,61.9,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/BIDU/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1211,1211.HK,HKD,62.35,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1211.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-005380,005380.KS,KRW,255000,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/005380.KS/history/；physical_ai/data/closes2_20261109_20261120.csv）
-300750,300750.SZ,CNY,227.78,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/300750.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-000333,000333.SZ,CNY,94.82,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/000333.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6902,6902.T,JPY,1900,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6902.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-1810,1810.HK,HKD,27.64,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/1810.HK/history/；physical_ai/data/closes2_20261109_20261120.csv）
-002475,002475.SZ,CNY,45.7,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/002475.SZ/history/；physical_ai/data/closes2_20261109_20261120.csv）
-6752,6752.T,JPY,2687,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/6752.T/history/；physical_ai/data/closes2_20261109_20261120.csv）
-UBER,UBER,USD,63.47,2026-11-20,Yahoo Finance 日線（https://finance.yahoo.com/quote/UBER/history/；physical_ai/data/closes2_20261109_20261120.csv）
+300580,300580.SZ,CNY,18.120001,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/300580.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+300007,300007.SZ,CNY,42.049999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/300007.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6758,6758.T,JPY,4020.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6758.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+BIDU,BIDU,USD,61.439999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/BIDU/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+1211,1211.HK,HKD,55.549999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1211.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+005380,005380.KS,KRW,266000.0,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/005380.KS/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+300750,300750.SZ,CNY,206.160004,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/300750.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+000333,000333.SZ,CNY,92.620003,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/000333.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6902,6902.T,JPY,1951.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6902.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+1810,1810.HK,HKD,24.639999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/1810.HK/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+002475,002475.SZ,CNY,47.419998,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/002475.SZ/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+6752,6752.T,JPY,2854.5,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/6752.T/history/；每週換價 tools/physical_px，2026-12-17 抓取）
+UBER,UBER,USD,58.299999,2026-12-16,Yahoo Finance 日線（https://finance.yahoo.com/quote/UBER/history/；每週換價 tools/physical_px，2026-12-17 抓取）

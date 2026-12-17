@@ -50,4 +50,4 @@
   - Microsoft 的 C10 重解與變動拆解（`attrib_v031.py`）是重播舊版本，不隨換價重跑（px1113、px1120 同樣沿用）。
   - 智譜（Excel 是事實來源）：`zhipu/tools/weekly_px.py`，以現行 model 為 `--base` 重建三次（換價 → 情境快照 → 敏感度快照）再重產 dist；builder 在存檔前把清單內價格格放回錨點、再呼叫 `hook.apply`。Tokenomics 固定 f2907cf、OpenAI 固定 v0.6.2（v0.1.9 的建置輸入），換這兩個屬模型改版。
   - 未接：Meta、Oracle、WhiteFiber、MiniMax（下一批）；OpenAI、Anthropic、SpaceX 未上市。Tesla（實體 AI）建置程式讀 repo 外的原始活頁簿（`/mnt/user-data/uploads/…`），在 GitHub Actions 無法重建，代號也不在錨點清單；要接入需先把原始檔的輸入搬進 repo（文字資料庫），屬模型改版。
-- 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。
+- 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。 實體 AI 地圖的收盤自 2026-12-17 起由 `tools/physical_px`（workflow physical-px，在本流程之後）每週換價，模型不重算。
