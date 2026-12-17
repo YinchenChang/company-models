@@ -612,7 +612,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "Novanta",
-    "ver": "v1.0",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.1",
     "px_date": "2026-12-16",
@@ -1302,10 +1302,10 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "Amazon",
-    "ver": "v1.2",
+    "ver": "v1.3",
     "date": "2026-12-17",
     "model_ver": "v0.3.11",
-    "px_date": "2026-11-20",
+    "px_date": "2026-12-11",
     "page": "stocks/amazon.html",
     "url": "../stocks/amazon.html",
     "local": "../../../markets/stock_pages/site/amazon.html"
