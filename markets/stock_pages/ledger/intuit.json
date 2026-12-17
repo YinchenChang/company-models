@@ -2081,23 +2081,247 @@
  {
   "page": "Intuit",
   "fig": "命題",
-  "label": "FY2027 GAAP 營業利益指引上緣",
-  "value": 7490.0,
-  "source": "Recon!D11"
+  "label": "FY2026 合併營收",
+  "value": 21448.0,
+  "source": "Q!D4"
  },
  {
   "page": "Intuit",
   "fig": "命題",
-  "label": "FY2027 營收指引上緣",
-  "value": 23365.0,
-  "source": "Recon!D4"
+  "label": "FY2026 TurboTax 營收",
+  "value": 5296.0,
+  "source": "Q!D15"
  },
  {
   "page": "Intuit",
   "fig": "命題",
-  "label": "倍數停在現況仍有 +25% 的股價",
-  "value": 256,
-  "source": "本頁計算：Val!B76 ÷ 1.25，取整數位無條件捨去"
+  "label": "FY2025 TurboTax 營收",
+  "value": 4933.0,
+  "source": "Q!C15"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "FY2026 Credit Karma 營收",
+  "value": 2641.0,
+  "source": "Q!D16"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "FY2026 企業分部營收（不含 Mailchimp）",
+  "value": 11592.0,
+  "source": "Q!D14"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online Q1 FY2027",
+  "value": 1434.0,
+  "source": "Q!F7"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online Q1 FY2026",
+  "value": 1206.0,
+  "source": "Q!E7"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online 第一季年增（FY2027 Q1）",
+  "value": 0.18905472636815923,
+  "source": "本頁計算：Q!F7 ÷ Q!E7 − 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online FY2026",
+  "value": 5051.0,
+  "source": "Q!D7"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online FY2025",
+  "value": 4120.0,
+  "source": "Q!C7"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "QuickBooks Online FY2026 年增",
+  "value": 0.22597087378640768,
+  "source": "本頁計算：Q!D7 ÷ Q!C7 − 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "TurboTax FY2026 營收年增",
+  "value": 0.07358605311169675,
+  "source": "本頁計算：Q!D15 ÷ Q!C15 − 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "第一季營業費用年增（銷售、研發、管理）",
+  "value": -0.018321261184490845,
+  "source": "本頁計算：Q!F22:F24 合計 ÷ Q!E22:E24 合計 − 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "第一季營收年增",
+  "value": 0.12072072072072082,
+  "source": "本頁計算：Q!F4 ÷ Q!E4 − 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "會被通用 AI 直接取代的營收（FY2026 口徑）",
+  "value": 3545.52,
+  "source": "本頁計算：In!E83 × Q!D15 ＋ In!E84 × Q!D16"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "會被取代的營收占合併營收",
+  "value": 0.165307720999627,
+  "source": "本頁計算：上列 ÷ Q!D4"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "企業分部占合併營收（FY2026，不含 Mailchimp）",
+  "value": 0.5404699738903395,
+  "source": "本頁計算：Q!D14 ÷ Q!D4"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "Credit Karma 占合併營收（FY2026）",
+  "value": 0.12313502424468482,
+  "source": "本頁計算：Q!D16 ÷ Q!D4"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "現金流價值（評價日每股） 樂觀（A）",
+  "value": 358.404669756733,
+  "source": "Val!C43"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "現金流價值（評價日每股） 基準（B）",
+  "value": 325.515991867551,
+  "source": "Val!D43"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "現金流價值（評價日每股） 保守（C）",
+  "value": 289.317299527787,
+  "source": "Val!E43"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "企業價值 樂觀（A）",
+  "value": 100070.807957991,
+  "source": "Val!C41"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "企業價值 基準（B）",
+  "value": 90988.5666702162,
+  "source": "Val!D41"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "企業價值 保守（C）",
+  "value": 80992.261581898,
+  "source": "Val!E41"
+ },
+ {
+  "page": "Intuit",
+  "fig": "圖1b",
+  "label": "現價隱含的企業價值",
+  "value": 77726.13822849,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Intuit",
+  "fig": "對帳",
+  "label": "企業分部 FY2027（模型）",
+  "value": 13232.71,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Intuit",
+  "fig": "對帳",
+  "label": "企業分部 FY2027 指引上緣",
+  "value": 13158.0,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "Intuit",
+  "fig": "橫幅",
+  "label": "上檔歸因：現金流折現",
+  "value": 0.135130904000426,
+  "source": "Val!B90"
+ },
+ {
+  "page": "Intuit",
+  "fig": "橫幅",
+  "label": "上檔歸因：同業倍數回到同業中位",
+  "value": 0.188169537162385,
+  "source": "Val!B91"
+ },
+ {
+  "page": "Intuit",
+  "fig": "橫幅",
+  "label": "上檔歸因：歷史相對倍數",
+  "value": 0.0884768929280323,
+  "source": "Val!B92"
+ },
+ {
+  "page": "Intuit",
+  "fig": "橫幅",
+  "label": "維持買進所需的相對倍數（最新收盤）",
+  "value": 0.8437363767392221,
+  "source": "本頁計算：加權目標價對相對倍數線性：由 Val!B76、B10、B73 與 Recon!B32 內插到最新收盤 × 1.25"
+ },
+ {
+  "page": "Intuit",
+  "fig": "對帳",
+  "label": "Credit Karma FY2027 指引下緣",
+  "value": 2721.0,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "Credit Karma 指引中點下修幅度",
+  "value": -0.05855397148676167,
+  "source": "本頁計算：新指引中點 ÷ 舊指引中點（2,919–2,973）− 1"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "TurboTax 保守情境 FY2027",
+  "value": 5398.96,
+  "source": "Seg!F91"
+ },
+ {
+  "page": "Intuit",
+  "fig": "命題",
+  "label": "TurboTax 保守情境 FY2033",
+  "value": 4212.88868653723,
+  "source": "Seg!L91"
  },
  {
   "page": "Intuit",
@@ -2112,13 +2336,6 @@
   "label": "FY2033 推論成本（基準）",
   "value": 251.198841833174,
   "source": "Seg!L68"
- },
- {
-  "page": "Intuit",
-  "fig": "對帳",
-  "label": "FY2027 營收（模型）",
-  "value": 23326.74,
-  "source": "Recon!B4"
  },
  {
   "page": "Intuit",

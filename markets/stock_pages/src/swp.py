@@ -202,10 +202,11 @@ GATE_NOTE = "論點證據關卡（2026-12-17 起每檔都要過）：① 這檔�
 CSS3 = ".th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}"
 
 
-def build(s, title, rate, banner, tiles, obs, body, foot, out_html, out_json, ver="v1.0"):
+def build(s, title, rate, banner, tiles, obs, body, foot, out_html, out_json, ver="v1.0", rec=True):
     assert textlen(banner) <= 200, textlen(banner)
     assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
     navs = [("rec", "推薦論述"), ("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
+    navs = navs if rec else navs[1:]
     sub = f"個股閱讀頁 {ver}（從底層資料重做）｜模型 {s.ver}｜最新收盤 {s.px2_date}｜價格單位：{s.un}"
     html_s = page(title, sub, rate, banner, tiles, obs, navs, body, foot).replace("</style>", CSS3 + "</style>", 1)
     open(out_html, "w").write(html_s)
