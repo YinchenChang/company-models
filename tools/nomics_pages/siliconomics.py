@@ -1,5 +1,5 @@
 """Siliconomics 閱讀頁：每年出多少顆晶片、各環節市場多大、哪裡是瓶頸。
-資料：company-models siliconomics/data/siliconomics_snapshot_v0.22.json 與 baseline_status.json（模型計算後匯出）。"""
+資料：company-models siliconomics/data/siliconomics_snapshot_v0.23.json 與 baseline_status.json（模型計算後匯出）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import json, re, sys
@@ -7,7 +7,7 @@ from lib import *
 
 P = "Siliconomics"
 B = os.path.join(ROOT, "siliconomics/data/")
-D = json.load(open(B + "siliconomics_snapshot_v0.22.json"))
+D = json.load(open(B + "siliconomics_snapshot_v0.23.json"))
 ST = json.load(open(B + "baseline_status.json"))
 N = D["names"]
 ROWS = {r["id"]: r for r in D["rows"] if "id" in r}
@@ -53,9 +53,9 @@ nvsh = [grp["NVIDIA"][i] / tot_base[i] for i in range(4)]
 for y, v in zip(Y4, nvsh):
     reg(P, "圖1", f"NVIDIA 顆數占比 {y}", v, "NVIDIA 基準顆數 ÷ SIF_UnitsPlat_Total_Base")
 cards.append(card("c1", "圖 1｜晶片數量與份額", "每年出貨多少顆 AI 加速器？NVIDIA 還占多少？",
-    f"基準出貨量 2026 年 <b>{fmt(tot_base[0], 1)} 百萬顆</b>、2027 年 {fmt(tot_base[1], 1)} 百萬顆，2028–2029 年回到約 {fmt(tot_base[2], 0)} 百萬顆。以顆數計，NVIDIA 占比從 2026 年的 <b>{pct(nvsh[0])}</b> 降到 2027 年的 <b>{pct(nvsh[1])}</b>：自研晶片（TPU、Trainium、其他 ASIC）顆數成長比 NVIDIA 快。注意這是顆數，NVIDIA 單顆價值高得多，金額占比仍遠高於此。",
+    f"基準出貨量 2026 年 <b>{fmt(tot_base[0], 1)} 百萬顆</b>、2027 年 {fmt(tot_base[1], 1)} 百萬顆，2028–2029 年回落到約 {fmt(tot_base[2], 0)} 百萬顆。以顆數計，NVIDIA 占比從 2026 年的 <b>{pct(nvsh[0])}</b> 降到 2027 年的 <b>{pct(nvsh[1])}</b>：自研晶片（TPU、Trainium、其他 ASIC）顆數成長比 NVIDIA 快。注意這是顆數，NVIDIA 單顆價值高得多，金額占比仍遠高於此。",
     bar_chart([str(y) for y in Y4], [{"name": g, "y": arr} for g, arr in grp.items()], "百萬顆／年", stacked=True, split=1),
-    "顆數＝封裝數。2026–2027 年取各平台的估計值（2027 年 NVIDIA 顆數是本層自建估計，區間很寬，所以占比的降幅不確定性大）；2028–2029 年各平台原始顆數等比例縮放到本層基準總量（基準總量受上游 Wattonomics 的 GW 路徑約束，所以持平）。平台之間的比例在 2028 年以後是假設。",
+    "顆數＝封裝數。2026–2027 年取各平台的估計值（2027 年 NVIDIA 顆數是本層自建估計，區間很寬，所以占比的降幅不確定性大）；2028–2029 年各平台原始顆數等比例縮放到本層基準總量（基準 GW 跟著上游 Wattonomics 的路徑走：2028 年基準 GW 仍比 2027 年多 " + pct(reg(P, "圖1", "基準部署GW 2028÷2027−1", N["SIF_DeployGW_Base"][2] / N["SIF_DeployGW_Base"][1] - 1, "SIF_DeployGW_Base［第3格÷第2格−1］")) + "，但每顆晶片對應的 GW 上升得更多，所以顆數低於 2027 年。Wattonomics 的 2029、2030 年新增 GW 含一項「政治與融資折減」的模型假設，本層 2028、2029 年的基準跟著它下修）。平台之間的比例在 2028 年以後是假設。",
     f"{SN}：SIF_UnitsPlat_&lt;平台&gt;、SIF_UnitsPlat_Total、SIF_UnitsPlat_Total_Base（五格＝2025–2029，2025 空白）。平台別基準顆數為本頁換算（Derived）。"))
 
 # ---------- 圖1b 加速器金額（平台別）：與圖1 的顆數占比對照
@@ -121,8 +121,11 @@ cards.append(card("c2", "圖 2｜哪個環節長得最快", "2026 到 2029 年�
 # ---------- 圖3 瓶頸鬆緊
 cw = V4("圖3", "CoWoS 需求÷產能", "SIF_CoWoSUtil_Base")
 hb = V4("圖3", "HBM 需求÷供給", "SIF_HBMUtil_Base")
+_sh5, _su5 = N["SIF_HBM_ShipEB_Base"], N["SIF_HBM_SupplyEB"]   # 五格＝2025–2029
+_hg = [reg(P, "圖3", f"HBM 基準出貨年增 {y}", _sh5[i] / _sh5[i - 1] - 1, f"SIF_HBM_ShipEB_Base［第{i + 1}格÷第{i}格−1］") for i, y in ((3, 2028), (4, 2029))]
+_sg = [reg(P, "圖3", f"HBM 供給年增 {y}", _su5[i] / _su5[i - 1] - 1, f"SIF_HBM_SupplyEB［第{i + 1}格÷第{i}格−1］") for i, y in ((3, 2028), (4, 2029))]
 cards.append(card("c3", "圖 3｜瓶頸鬆緊（主指標）", "先進封裝與 HBM 還缺不缺？",
-    f"以基準需求計，CoWoS 的需求占產能從 2026 年 <b>{pct(cw[0])}</b> 降到 2028 年 {pct(cw[2])}；HBM 從 2026 年的 <b>{pct(hb[0])}</b>（模型把 2026 年供給設成等於需求，所以是 100%）降到 2028 年 {pct(hb[2])}。<b>兩個最受關注的瓶頸，依模型在 2027 年後都轉鬆</b>：基準顆數在 2028 年後持平、需求成長放慢，而供給擴產更快。這個結論高度依賴基準採用了較低的出貨量：若用晶片廠原始的出貨預期，HBM 需求 2028 年是 {fmt(N['SIF_HBM_DemandGrossEB'][3], 1)} EB，高於供給 {fmt(N['SIF_HBM_SupplyEB'][3], 1)} EB，仍然吃緊（見圖 5 的對帳）。",
+    f"以基準需求計，CoWoS 的需求占產能從 2026 年 <b>{pct(cw[0])}</b> 降到 2028 年 {pct(cw[2])}；HBM 從 2026 年的 <b>{pct(hb[0])}</b>（模型把 2026 年供給設成等於需求，所以是 100%）降到 2028 年 {pct(hb[2])}。<b>兩個最受關注的瓶頸，依模型在 2027 年後都轉鬆</b>：基準顆數 2028、2029 年低於 2027 年，需求成長放慢（HBM 基準出貨 2028 年增 {pct(_hg[0])}、2029 年增 {pct(_hg[1])}），供給擴產更快（同兩年增 {pct(_sg[0])}、{pct(_sg[1])}）。這個結論高度依賴基準採用了較低的出貨量：若用券商與研調的原始出貨估計，HBM 需求 2028 年是 {fmt(N['SIF_HBM_DemandGrossEB'][3], 1)} EB，高於供給 {fmt(N['SIF_HBM_SupplyEB'][3], 1)} EB，仍然吃緊（見圖 5 的對帳）。",
     line_chart([str(y) for y in Y4], [{"name": "CoWoS 需求 ÷ 產能", "y": [x * 100 for x in cw], "label_pts": [0, 1, 2, 3]}, {"name": "HBM 需求 ÷ 供給", "y": [x * 100 for x in hb], "label_pts": [0, 1, 2, 3]}], "%", ref=(100, "100%＝供給剛好用完"), ymin=0, split=1),
     "比值＝本層基準加速器顆數所需的 CoWoS 晶圓（或 HBM 位元）÷ 當年產能（或供給）。高於 100% 代表供給不足、是硬瓶頸；低於 100% 代表有餘裕、議價力轉弱。供給上限是本層自己由擴產計畫推得，只作檢查用。",
     f"{SN}：SIF_CoWoSUtil_Base、SIF_HBMUtil_Base（四格＝2026–2029）。"))
@@ -154,7 +157,7 @@ _wv = ST.get("wattonomics_version", "")
 WAT_CONV_LABEL = WAT_CONV_VER if _wv == WAT_CONV_VER else f"{WAT_CONV_VER}；現行 Wattonomics 已是 {_wv}，新版的換算值要等 Siliconomics 跟進後才會更新"
 cont = [y for y in Y4 if ST["years"][str(y)].get("pending_continuity") or ST["years"][str(y)].get("continuity")]
 cards.append(card("c5", "圖 5｜上下兩層對不對得上", "從晶片出貨推的 GW，和從資料中心推的 GW 一樣嗎？",
-    f"不一樣。直接從晶片出貨推，2028 年是 <b>{fmt(raw[2], 0)} GW</b>，比資料中心那一層的 {fmt(conv[2], 0)} GW 高 <b>{pct(rawd[2])}</b>（2026 年高 {pct(rawd[0])}、2027 年 {pct(rawd[1])}、2029 年 {pct(rawd[3])}）。意思是：<b>供應鏈的出貨預期，比已經看得到的資料中心建設多，而且越遠差越多</b>。因為還沒對上，晶片層目前對 {cont[0]}–{cont[-1]} 年採用折衷的基準（{fmt(sil[2], 0)} GW，比資料中心層高 {pct(diff[2])}）。硬體個股模型讀的是這個基準；如果最後是資料中心那一層對，硬體個股的營收預期還要下修。",
+    f"不一樣。直接從晶片出貨推，2028 年是 <b>{fmt(raw[2], 0)} GW</b>，比資料中心那一層的 {fmt(conv[2], 0)} GW 高 <b>{pct(rawd[2])}</b>（2026 年高 {pct(rawd[0])}、2027 年 {pct(rawd[1])}、2029 年 {pct(rawd[3])}）。（推論）意思是：<b>依券商與研調估計推得的晶片出貨，比資料中心層的基準路徑多，而且越遠差越多</b>；資料中心層的 2028–2029 年含折減假設，2029 年有證據的比例只有約兩成（見表 5），差距有一部分來自該假設。因為還沒對上，晶片層目前對 {cont[0]}–{cont[-1]} 年採用折衷的基準（{fmt(sil[2], 0)} GW，比資料中心層高 {pct(diff[2])}）。硬體個股模型讀的是這個基準；如果最後是資料中心那一層對，硬體個股的營收預期還要下修。",
     bar_chart([str(y) for y in Y4], [{"name": "由晶片出貨直接推得", "y": raw, "color": "#c9d3df"}, {"name": "晶片層現行基準", "y": sil, "color": C[0]}, {"name": "資料中心層換算", "y": conv, "color": C[1]}], "年新增 IT GW", split=1),
     f"三根柱子：(1) 由晶片出貨直接推得＝加速器顆數與每顆功耗推得的年新增上線 GW；(2) 晶片層現行基準＝2026–2027 年等於 (1)，{cont[0]}–{cont[-1]} 年因兩層還沒對上，改用「連續法」（前一年基準 × 資料中心層的成長率），所以這幾年與資料中心層的差距百分比固定相同，是算法的結果，不是獨立證據；(3) 資料中心層換算＝Wattonomics（{WAT_CONV_LABEL}）的年新增 GW 調整成與晶片層相同口徑後的值。差距一律是「晶片層 ÷ 資料中心層 − 1」。",
     "siliconomics/data/baseline_status.json：years.&lt;年&gt;.supply_side、sil_base、converted、label。"))
@@ -264,7 +267,7 @@ cards.append(card("t5", "表 5｜對帳狀態", "圖 5 的數字，加上每一�
     "證據比例＝該年數字中有公司公布、合約或站點支撐的部分。狀態由三層基準協調規則判定（證據比例門檻為一半）。2028–2029 年的晶片層基準是連續法的值，見圖 5 說明。",
     "siliconomics/data/baseline_status.json：years、c0_actuals、hardware_companies。"))
 
-lead = [f"<b>量</b>：加速器基準出貨 2026 年 {fmt(tot_base[0], 0)} 百萬顆、2027 年 {fmt(tot_base[1], 0)} 百萬顆，之後回到約 {fmt(tot_base[2], 0)} 百萬顆；NVIDIA 顆數占比 2026 年 {pct(nvsh[0])}、2027 年 {pct(nvsh[1])}、2029 年 {pct(nvsh[3])}（2028 年以後的平台比例是假設），自研晶片在搶量。",
+lead = [f"<b>量</b>：加速器基準出貨 2026 年 {fmt(tot_base[0], 0)} 百萬顆、2027 年 {fmt(tot_base[1], 0)} 百萬顆，之後回落到約 {fmt(tot_base[2], 0)} 百萬顆；NVIDIA 顆數占比 2026 年 {pct(nvsh[0])}、2027 年 {pct(nvsh[1])}、2029 年 {pct(nvsh[3])}（2028 年以後的平台比例是假設），自研晶片在搶量。",
         f"<b>瓶頸</b>：2026 年最緊（HBM 售罄、ABF 缺 {pct(abf[0], 0)}），依模型 2027 年後 CoWoS 與 HBM 都轉鬆。成長快過 GW 的環節是 {'、'.join(fast[:3])}。",
         f"<b>最該追蹤</b>：晶片出貨推得的 GW 比資料中心層高 {pct(rawd[0])}（2026）到 {pct(rawd[3])}（2029），還沒對上；2026 年 NVIDIA 上半年實績也比模型低 {pct(-nv26)}。這決定 {nh} 檔硬體個股的營收預期是否偏高；另外每季對記憶體合約價。"]
 tiles = [("2027 加速器出貨", fmt(tot_base[1], 1), "百萬顆", "基準"), ("NVIDIA 顆數占比 2027", pct(nvsh[1]), "", f"2026 年 {pct(nvsh[0])}"), ("HBM 需求÷供給 2027", pct(hb[1]), "", f"2026 年 {pct(hb[0])}"), ("兩層差距 2027", pct(diff[1]), "", "晶片層高於資料中心層")]
