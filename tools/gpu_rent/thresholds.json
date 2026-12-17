@@ -1,0 +1,19 @@
+{
+  "_說明": "CoreWeave 每 MW 年收入追蹤門檻。2026-12-17 定案採用；2027 年看完兩季財報（2026 年第四季、2027 年第一季）後校準一次。出處：報告〈GPU 時租作為每 MW 年收入代理指標〉v1.0 表 4。每週自動讀的只有前兩項，其餘在財報或新合約公布時人工更新。",
+  "adopted": "2026-12-17",
+  "recalibrate_after": "CoreWeave 2027 年第一季財報（預計 2027 年 5 月）",
+  "sources": {
+    "ornn": "https://data.ornn.com",
+    "coreweave_pricing": "https://www.coreweave.com/pricing"
+  },
+  "usd_m_per_mw_per_usd_hr": {"GB200": 4.4, "GB300": 4.27, "VR200": 2.56, "H100": 6.29},
+  "ornn_b200": {"單位": "美元／GPU 小時", "green_at_or_above": 7.6, "red_below": 5.0, "red_consecutive_weeks": 4},
+  "cw_gb200_list": {"規則": "牌價調漲＝綠、不變＝黃、調降＝紅"},
+  "manual": {
+    "forward_b200_dec2027": {"單位": "美元／GPU 小時", "green_at_or_above": 7.6, "red_below": 5.0, "頻率": "每月"},
+    "new_long_contract_per_mw": {"單位": "百萬美元／MW·年", "green_at_or_above": 20, "red_below": 13.3, "頻率": "有新 4–5 年約公布時"},
+    "cw_incremental_per_active_mw": {"單位": "百萬美元／在役 MW·年", "green_at_or_above": 15.4, "green_consecutive_quarters": 2, "red_below": 12.3, "頻率": "每季"},
+    "cw_fleet_per_active_mw": {"單位": "百萬美元／在役 MW·年", "green_at_or_above": 10.0, "red_below": 9.5, "頻率": "每季（看 2027 年內）"},
+    "renewal_uplift_vs_claim": {"單位": "實際加價占公司宣稱的比例", "green_at_or_above": 0.7, "red_below": 0.3, "頻率": "每季"}
+  }
+}
