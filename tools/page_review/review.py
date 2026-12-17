@@ -203,7 +203,7 @@ def main():
     if len(collect) < len(models):
         prompts = {k: build(p) for k, p in ids.items()}
         chars = sum(len(x) for x in prompts.values())
-        est_tok = chars / 1.6      # 中文與數字混合，粗估每 token 1.6 字（偏保守、估高）
+        est_tok = chars / 1.4      # 試跑實測：每 token 約 1.41 字
         est = sum((est_tok * PRICE[m][0] + len(prompts) * 25_000 * PRICE[m][1]) / 1e6 * BATCH_DISCOUNT for m in models if m not in collect)
         print(f"{len(prompts)} 頁、材料 {chars:,} 字、粗估輸入 {est_tok:,.0f} token；預估花費 {est:.1f} 美元（上限 {req['max_usd']}）", flush=True)
         for k, p in ids.items():
