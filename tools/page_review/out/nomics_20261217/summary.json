@@ -1,0 +1,27 @@
+{
+ "run": "nomics_20261217",
+ "effort": "high",
+ "models": {
+  "claude-opus-5-5": {
+   "batch": "msgbatch_01EP3iTGbh8jKKk1xA32bVcT",
+   "pages": 5,
+   "parsed": 5,
+   "findings": 40,
+   "must_fix": 6,
+   "cost_usd": 2.73,
+   "input_tokens": 898392,
+   "output_tokens": 92957
+  },
+  "claude-fable-5-2": {
+   "batch": "msgbatch_01XWRsKkyBzFHDkh5dBJD7LW",
+   "pages": 5,
+   "parsed": 5,
+   "findings": 53,
+   "must_fix": 11,
+   "cost_usd": 6.77,
+   "input_tokens": 898392,
+   "output_tokens": 158698
+  }
+ },
+ "pending": {}
+}
