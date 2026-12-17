@@ -75,4 +75,5 @@ obs = m.std_obs([
     f"<b>其他單項假設換掉，評等大致不變，但很貼邊。</b>{fmt(n_cases, 0)} 個單項案例（含匯率與估值設定）裡目標價最低約 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}" + (f"，離邊界只差約 {fmt(gap_w, 0)} {un}" if gap_w is not None else "") + "（按舊基準的變動率換算，近似；要模型重跑敏感度表才能確認）。" if worst_rate == m.rate else f"<b>單項假設換掉，評等會變。</b>營運單項案例裡目標價最低是 {fmt(worst, 0)} {un}（{spct(U(worst))}），{worst_rate}。",
     f"<b>產能愈來愈有餘。</b>基準情境需求 ÷ 產能上限 2027 年 {pct(B8[1], 0)} → 2028 年 {pct(B8[2], 0)} → 2029 年 {pct(B8[3], 0)}；月產能 2029 年是 2026 年的 {fmt(capB[3] / capB[0], 2)} 倍。",
     f"<b>現價對獲利的倍數低。</b>現價是基準情境 2027 年每股盈餘的 {fmt(pe27, 1)} 倍；同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍（兩者期間不同，粗略對照）。"])
+sec1, banner, obs = m.core(sec1, banner, obs, "現價對模型獲利的本益比很低（市場看起來在擔心產能過剩，這是推論）；模型已把產能有餘放進去，獲利仍高。", "高速材料的售價與稼動率（需求 ÷ 產能）、台燿在新平台的份額、同業擴產進度。", "情境差在部署量、每 GW 金額、份額與售價。")
 m.finish("台燿（6274）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)

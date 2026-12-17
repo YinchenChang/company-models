@@ -254,6 +254,41 @@
  {
   "page": "NVIDIA",
   "fig": "圖1",
+  "label": "現金流折現 樂觀 情境每股（12 個月後）",
+  "value": 205.339898620967,
+  "source": "Val!B20"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖1",
+  "label": "現金流折現 基準 情境每股（12 個月後）",
+  "value": 105.910141964102,
+  "source": "Val!C20"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖1",
+  "label": "現金流折現 保守 情境每股（12 個月後）",
+  "value": 95.0125995689749,
+  "source": "Val!D20"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖1",
+  "label": "同業比較：與同業同倍數",
+  "value": 317.51131146108736,
+  "source": "本頁計算：Val!B33 × Val!B35"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖1",
+  "label": "同業比較：倍數比停在現況",
+  "value": 127.52999899999998,
+  "source": "本頁計算：Val!B33 × Val!B205 × Val!B35"
+ },
+ {
+  "page": "NVIDIA",
+  "fig": "圖1",
   "label": "另一側÷現行 CY2027",
   "value": 0.780944475967743,
   "source": "Coord!D7"

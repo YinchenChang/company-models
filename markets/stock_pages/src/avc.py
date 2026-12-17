@@ -112,17 +112,18 @@ limits = ["2026 年液冷占營收只有券商說法（30–35%），公司沒�
           f"模型列的限制：十年本益比資料含 2016–2022 年 AI 之前的低倍數。歷史倍數折扣 {fmt(m.rm, 2)} 用的也是十年資料，可能有同樣偏低的問題（這一句是推論）。",
           "稅前利益與 2025 年各季營收為推導值。"]
 pend = m.std_pend()
-pend.insert(1, f"<b>歷史倍數折扣要不要用。</b>折扣 {fmt(m.rm, 2)} 讓同業比較法由 {fmt(m.tp_craw, 0)} 變成 {fmt(m.tp_cadj, 0)} {un}；不用的話加權目標價 {fmt(m.norm, 0)} {un}（{spct(U(m.norm))}），評等是{rating(U(m.norm))}。圖 1 測過的讀法裡只有這一項會改變評等。預設：照模型規則保留，在頁上標明。")
+pend.insert(1, f"<b>歷史倍數折扣要不要用。</b>折扣 {fmt(m.rm, 2)} 讓同業比較法由 {fmt(m.tp_craw, 0)} 變成 {fmt(m.tp_cadj, 0)} {un}；不用的話加權目標價 {fmt(m.norm, 0)} {un}（{spct(U(m.norm))}），評等是{rating(U(m.norm))}。{'圖 1b 測過的讀法裡只有這一項會改變評等。' if rating(U(m.norm)) != m.rate else '評等不變，但這是圖 1b 裡讓目標價變動最大的一項。'}預設：照模型規則保留，在頁上標明。")
 sec9 = m.sec_data(inval, pend, limits)
 
 # ───────── 橫幅、重點 ─────────
 both = "一高一低" if (m.tp_dcf - px) * (m.tp_cadj - px) < 0 else "同方向"
 banner = (f"<p>奇鋐現價 {fmt(px, 0)} 元（{m.px_date}），模型加權目標價 <b>{fmt(tp, 0)} 元（{spct(m.up)}）</b>，{m.rate}。現金流折現 {fmt(m.tp_dcf, 0)}、同業比較 {fmt(m.tp_cadj, 0)}，{both}。"
-          f"把量換成資料中心層較低的讀數是 {fmt(m.tp_alt, 0)} 元，{'仍' if m.rate_alt == m.rate else '變成'}{m.rate_alt}。測過的讀法裡，會改變評等的是同業比較要不要按歷史倍數打折：不打折，加權目標價是 {fmt(m.norm, 0)} 元（{spct(U(m.norm))}，{rating(U(m.norm))}）。</p>")
+          f"把量換成資料中心層較低的讀數是 {fmt(m.tp_alt, 0)} 元，{'仍' if m.rate_alt == m.rate else '變成'}{m.rate_alt}。{'測過的讀法裡，會改變評等的是同業比較要不要按歷史倍數打折' if rating(U(m.norm)) != m.rate else '測過的讀法都不改變評等；目標價變動最大的是同業比較不按歷史倍數打折'}：不打折，加權目標價是 {fmt(m.norm, 0)} 元（{spct(U(m.norm))}，{rating(U(m.norm))}）。</p>")
 e27 = m.e27
 obs = [f"<b>評等：{m.rate}。</b>加權目標價 {fmt(tp, 0)} 元，比現價{'低' if m.up < 0 else '高'} {pct(abs(m.up), 1)}。{m.boundary_sentence()}",
        f"<b>量換低，評等不變。</b>改用資料中心層讀數，目標價 {fmt(m.tp_alt, 0)} 元（{spct(m.alt_d)}），比現價低 {pct(abs(m.up_alt), 1)}，仍在中立範圍。" if m.rate_alt == m.rate else f"<b>量換低，評等會變。</b>{m.vol_sentence()}",
-       f"<b>評等的關鍵是歷史倍數折扣。</b>同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍，模型按十年歷史乘上 {fmt(m.rm, 2)}；不乘，加權目標價 {fmt(m.norm, 0)} 元、{rating(U(m.norm))}。",
+       f"<b>{'評等的關鍵是歷史倍數折扣。' if rating(U(m.norm)) != m.rate else '目標價最敏感的是歷史倍數折扣。'}</b>同業前瞻本益比中位數 {fmt(m.pe_peer, 1)} 倍，模型按十年歷史乘上 {fmt(m.rm, 2)}；不乘，加權目標價 {fmt(m.norm, 0)} 元、{rating(U(m.norm))}。",
        f"<b>成長靠液冷。</b>基準情境液冷營收 2026 → 2028 年是 {fmt(f_lc, 2)} 倍，來自部署量（{fmt(f_gw, 2)} 倍）與滲透率（{fmt(f_pen, 2)} 倍）；份額是減項（{fmt(f_shr, 2)} 倍）。滲透率與份額是模型假設，公司沒有揭露。",
        f"<b>模型比券商保守。</b>2027 年每股盈餘基準 {fmt(epsB[2], 1)} 元，相對 {len(e27)} 個券商來源是 {spct(min(d for _, _, d in e27), 0)}～{spct(max(d for _, _, d in e27), 0)}；2028 年基準 {fmt(epsB[3], 1)} 元，比高盛 {fmt(gs28, 1)} 元低 {pct(abs(d28), 0)}。券商數字是 8–10 月的。"]
+sec1, banner, obs = m.core(sec1, banner, obs, "液冷的成長是真的，但價格已經反映。", "液冷滲透率與奇鋐份額（公司不揭露，是模型假設）、每季液冷營收占比；券商是否續上修 2028 年獲利。", "情境差在產業部署量、液冷滲透率與奇鋐份額。")
 m.finish("奇鋐（3017）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)

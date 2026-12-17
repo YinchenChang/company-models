@@ -1,4 +1,4 @@
-"""NVIDIA 個股閱讀頁 v1.0（從底層資料重做）。
+"""NVIDIA 個股閱讀頁 v2.0（從底層資料重做）。
 資料：company-models nvidia/dist 的個股模型活頁簿（計算程式輸出），與 siliconomics/data/baseline_status.json。
 不讀任何舊 HTML、html.json、版面程式。用法：python3 nvidia.py 輸出.html 清單.json"""
 import json, sys, statistics
@@ -58,7 +58,17 @@ c1_items = [(nm, v) for nm, v, _ in cases]
 c1_rates = [rating(U(v)) for _, v, _ in cases]
 c1_rows = [[esc(nm), fmt(v, 2), spct(reg(P, "圖1", f"{nm} 上檔", U(v), "本頁計算：目標價 ÷ Val!B57 − 1")), f'<span style="color:{RCOL[r]};font-weight:650">{r}</span>'] for (nm, v, _), r in zip(cases, c1_rates)]
 units_dn = N("圖1", "另一側讀數顆數相對現行 FY2028", "Coord", "D14")
-c1 = card("c1", "圖 1｜本頁最重要的一張", "把「量」換低，評等會變嗎？",
+dS = [N("圖1", f"現金流折現 {n} 情境每股（12 個月後）", "Val", f"{c}20") for n, c in zip(["樂觀", "基準", "保守"], "BCD")]
+cmp_raw = reg(P, "圖1", "同業比較：與同業同倍數", pe_peer * eps_ntm, "本頁計算：Val!B33 × Val!B35")
+cmp_now = reg(P, "圖1", "同業比較：倍數比停在現況", pe_peer * rm_now * eps_ntm, "本頁計算：Val!B33 × Val!B205 × Val!B35")
+ways0 = [("現金流折現：樂觀情境", dS[0]), ("現金流折現：基準情境", dS[1]), ("現金流折現：保守情境", dS[2]), ("同業比較：倍數比停在現況", cmp_now), ("同業比較：與同業同倍數", cmp_raw), ("同業比較：回到歷史溢價（模型採用）", tp_cadj), ("模型目標價（兩法加權）", tp)]
+n_dcf_up = sum(1 for v in dS if v > px)
+c0 = card("c0", "圖 1｜本頁最重要的一張", f"{rate}靠的是什麼：獲利，還是倍數？",
+          f"<b>靠倍數。</b>用模型 12 個月後起算的每股盈餘算，現價只有同業本益比的 {fmt(rm_now, 2)} 倍：同業比較法單獨看，與同業同價是 {fmt(cmp_raw, 0)} 美元，回到歷史溢價 {fmt(rm, 2)} 倍是 {fmt(tp_cadj, 0)} 美元。但現金流折現三個情境只有 {n_dcf_up} 個高於現價，基準只有 {fmt(dS[1], 0)} 美元（{spct(U(dS[1]), 0)}）。市場給低倍數，像是在定價獲利見頂或要求較高的折現率（推論）；現金流折現（折現率 {pct(wb.raw('Val', 'B9'), 1)}）站在市場這邊，同業比較不是。兩法加權得 {fmt(tp, 0)} 美元。",
+          hbar_chart(ways0, "美元", colors=[RCOL[rating(U(v))] for _, v in ways0], ref=(px, f"現價 {fmt(px, 2)}"), ml=300),
+          f"現金流折現是各情境推到 12 個月後的每股價值（折現率 {pct(wb.raw('Val', 'B9'), 1)}）。同業比較＝同業前瞻本益比中位數 {fmt(pe_peer, 1)} 倍 × 倍數比 × 12 個月後前瞻每股盈餘；倍數比分別取 1（與同業同價）、{fmt(rm_now, 2)}（現況，用模型自己的每股盈餘）、{fmt(rm, 2)}（模型採用的十年中位數；兩種口徑不能直接相除）。長條顏色＝該數字對現價的評等。",
+          "Val!B20:D20、B33、B35、B205、B198、B215、B40；現價 Val!B57。")
+c1 = card("c1", "圖 1b", "把「量」換低，評等會變嗎？",
           f"不會。出貨量改用資料中心層較低的讀數（FY2028 起顆數少 {pct(-units_dn)}），加權目標價 {fmt(tp_alt, 0)} 美元、仍是<b>{rating(up_alt)}</b>；要降一級，目標價得跌破 {fmt(flip, 0)} 美元。<b>評等真正靠的是同業比較法裡的倍數重估</b>：NVIDIA 對同業的倍數比若停在現況（{fmt(rm_now, 2)}），目標價 {fmt(cases[6][1], 0)} 美元，是{c1_rates[6]}。",
           hbar_chart(c1_items, "美元", colors=[RCOL[r] for r in c1_rates], ref=(px, f"現價 {fmt(px, 2)}"), ml=300) +
           fold(table(["讀法", "目標價（美元）", "相對現價", "照評等規則"], c1_rows), "展開各讀法的目標價與評等"),
@@ -87,7 +97,7 @@ props = table(["命題（模型建立時設定）", "模型現在的答案", "�
     ["加速器顆數 2028 年持平以後，EPS 還能不能成長", f"基準情境 EPS：FY2029 {fmt(epsB[3], 2)} → FY2030 {fmt(epsB[4], 2)} 美元（{spct(epsB[4] / epsB[3] - 1)}）；樂觀情境下把 2029 年顆數壓成與 2028 年持平時，FY2030 EPS 年增 {spct(flat_g)}", "能，但幅度很小：顆數不增，EPS 幾乎不動"],
     [f"現價約為 2027 年 EPS 的 {fmt(thesis_pe, 1)} 倍", f"同口徑（現價 ÷ FY2028 EPS，基準情境）＝{fmt(N('命題', '現價 ÷ FY2028 EPS B', 'Val', 'C58'), 1)} 倍。另一個口徑：現價 ÷ 12 個月後的前瞻 EPS（2027 年 11 月～2028 年 10 月，情境加權 {fmt(eps_ntm, 2)} 美元）＝{fmt(pe_now, 1)} 倍，同業中位數 {fmt(pe_peer, 1)} 倍", "比命題設定時更便宜。注意兩邊 EPS 期間不同：NVIDIA 用 12 個月後起算的一年，同業用現在起算的一年（見資料狀態的待決定事項）"],
 ])
-sec1 = sec("s1", "1　命題與核心問題", "模型的命題：NVIDIA 營收＝加速器顆數 × 每顆售價＋網通附掛；ASIC 競爭與 HBM 漲價壓縮份額與毛利。核心問題：加速器顆數在 2028 年持平以後，EPS 還能不能成長。會計年度 FY2028＝2027 年 2 月～2028 年 1 月。") + c1 + \
+sec1 = sec("s1", "1　命題與核心問題", "模型的命題：NVIDIA 營收＝加速器顆數 × 每顆售價＋網通附掛；ASIC 競爭與 HBM 漲價壓縮份額與毛利。<b>核心問題：強力買進靠的是獲利還是倍數；加速器顆數在 2028 年持平以後，每股盈餘還能不能成長。</b>會計年度 FY2028＝2027 年 2 月～2028 年 1 月。") + c0 + c1 + \
     tcard("t1", "表 1", "模型建立時的四個命題，現在各自的答案是什麼？", "四題裡與「量」直接相關的是第三題：<b>顆數不成長，EPS 就幾乎不成長</b>；其餘三題講份額、毛利與估值。", props,
          "金額份額＝NVIDIA 各世代顆數 × 模組售價 ÷ 全部加速器金額（ASIC 每顆金額讀 Siliconomics）。HBM 單項＝HBM 價格效果加上吸收比例效果中屬於 HBM 的份額（模型 Recon 頁 G 節整本重算）。",
          "Units!D32；PL!D171、E171、F316、G316；Recon!B65；Sens!N18；Val!B61、B204、B33、B35。")
@@ -359,11 +369,11 @@ inval = box("什麼情況會推翻「強力買進」（可觀察）", [
     f"<b>毛利率</b>：FY2028 實際毛利率是否達公司指引下緣 72%；模型基準情境 {pct(gm28B, 1)}。",
     f"<b>只剩現金流折現</b>：完全不採同業比較法時，目標價 {fmt(tp_dcf, 0)} 美元已是{rating(U(tp_dcf))}；量再換成資料中心層讀數為 {fmt(dcf_alt, 0)} 美元（{spct(U(dcf_alt))}），仍是{rating(U(dcf_alt))}。",
 ])
-pend = box("新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）", [
+pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
     f"<b>基準要不要改用資料中心層讀數。</b>模型基準目前採 Siliconomics 基準（2028 年 {fmt(gw_base[2], 1)} GW），Wattonomics 換算值（{fmt(gw_alt[2], 1)} GW）只放在另一側讀數。Wattonomics v0.4.0 的新 GW 已出來，Siliconomics v0.23 已跟著下修 2028 年與 2029 年的基準（2026-12-16），本頁讀的是下修後重建的模型（與層級現行檔逐年相同，見圖 9）；兩層之間仍有差距，所以另一側讀數照舊並列。若個股基準改用較低讀數，以現有讀數計，NVIDIA 加權目標價約 {fmt(tp_alt, 0)} 美元、評等不變。預設：維持，不在個股單獨改基準。",
     f"<b>公司 FY2028 成長說法。</b>模型對照用的是第二季法說的約 {pct(wb.raw('Recon', 'B6'))}；第三季法說口述已是約 {pct(wb.raw('Hist', 'C107'))}（二手）。只影響對帳，不影響目標價。預設：下次改版更新。",
     "<b>逾期的市場資料。</b>同業共識 EPS、無風險利率、共識目標價停在 10 月下旬；資產負債表停在 7 月底那一季。預設：下次改版一併更新（會改值）。",
-    f"<b>歷史溢價係數要不要打折。</b>最近 {n_below} 年 NVIDIA 對同業的逐年倍數比都低於模型採用的 {fmt(rm, 2)}（圖 8）。這是估值方法的判斷，屬 Andy 的決定；不加溢價時目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元。預設：維持現行規則，本頁把兩個數字並列。",
+    f"<b>歷史溢價係數要不要打折。</b>最近 {n_below} 年 NVIDIA 對同業的逐年倍數比都低於模型採用的 {fmt(rm, 2)}（圖 8）。這是估值方法的判斷，尚未決定；不加溢價時目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元。預設：維持現行規則，本頁把兩個數字並列。",
     f"<b>NVIDIA 與同業的 EPS 期間差一年。</b>模型算「現價是同業倍數的 {fmt(rm_now, 2)} 倍」時，NVIDIA 用 12 個月後起算的一年 EPS（{fmt(eps_ntm, 2)} 美元），同業用現在起算的一年。若 NVIDIA 改用 FY2028 EPS（基準情境 {fmt(wb.raw('PL', 'E316'), 2)} 美元），現價是 {fmt(wb.raw('Val', 'C58'), 1)} 倍、約為同業的 {fmt(reg(P, '待決定', 'FY2028 EPS 口徑的倍數比', wb.raw('Val', 'C58') / pe_peer, '本頁計算：Val!C58 ÷ Val!B33'), 2)} 倍。這是獨立核對者指出的口徑疑點，會影響「現價相對同業多便宜」的讀法與同業比較目標價。預設：交方法與規格線檢查後再決定要不要改。",
 ], cls="pend")
 risk = box("沒有進目標價的風險（模型風險登錄）", [
@@ -375,14 +385,14 @@ risk = box("沒有進目標價的風險（模型風險登錄）", [
 sec9 = sec("s9", "9　資料狀態") + t13 + inval + pend + risk
 
 # ───────── 橫幅、重點觀察 ─────────
-banner = f"<p>加權目標價 <b>{fmt(tp, 0)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元高 {pct(up)}。上檔幾乎都來自同業比較法：不加歷史溢價是 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}），加了溢價才到這個數；只看現金流折現是 {fmt(tp_dcf, 0)} 美元（{spct(U(tp_dcf), 0)}，{rating(U(tp_dcf))}）。把出貨量換成資料中心層較低的讀數，目標價 {fmt(tp_alt, 0)} 美元，評等不變。</p>"
+banner = f"<p>加權目標價 <b>{fmt(tp, 0)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元高 {pct(up)}。上檔幾乎都來自同業比較法：不加歷史溢價，加權目標價是 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}），加了溢價才到這個數；只看現金流折現是 {fmt(tp_dcf, 0)} 美元（{spct(U(tp_dcf), 0)}，{rating(U(tp_dcf))}）。把出貨量換成資料中心層較低的讀數，目標價 {fmt(tp_alt, 0)} 美元，評等不變。</p>"
 assert textlen(banner) <= 200, textlen(banner)
 obs = [
-    f"<b>量不是這檔評等的關鍵。</b>出貨量少一成，目標價 {spct(wb.raw('Sens', 'D996'))}；改用資料中心層讀數，{spct(wb.raw('Coord', 'D32'))}。兩者都還是強力買進；要降級，目標價得跌破 {fmt(flip, 0)} 美元。",
-    f"<b>關鍵是倍數。</b>現價是同業本益比的 {fmt(rm_now, 2)} 倍（用模型自己的 EPS），模型假設回到 {fmt(rm, 2)} 倍（市場共識口徑的十年中位數；同口徑最近一年是 {fmt(ratio[9], 2)}，兩種口徑不能直接相除）。與同業同價時目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}）；停在現況則是 {fmt(cases[6][1], 0)} 美元、{c1_rates[6]}。",
+    f"<b>評等：{rate}（{spct(up, 0)}）；量不是關鍵。</b>出貨量少一成，目標價 {spct(wb.raw('Sens', 'D996'))}；改用資料中心層讀數，{spct(wb.raw('Coord', 'D32'))}。兩者都還是強力買進；要降級，目標價得跌破 {fmt(flip, 0)} 美元。",
+    f"<b>為什麼看多：關鍵是倍數，不是量。</b>現價是同業本益比的 {fmt(rm_now, 2)} 倍（用模型自己的 EPS），模型假設回到 {fmt(rm, 2)} 倍（市場共識口徑的十年中位數；同口徑最近一年是 {fmt(ratio[9], 2)}，兩種口徑不能直接相除）。與同業同價時加權目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}）；停在現況則是 {fmt(cases[6][1], 0)} 美元、{c1_rates[6]}。",
     f"<b>兩個方法訊號相反。</b>現金流折現三情境 {fmt(wb.raw('Val', 'D20'), 0)}～{fmt(wb.raw('Val', 'B20'), 0)} 美元，折現率 {pct(wacc, 1)}，只有樂觀情境高於現價；同業比較卻給 {fmt(tp_cadj, 0)} 美元。",
-    f"<b>量影響的是 FY2029 以後的獲利。</b>基準情境 FY2029 EPS {fmt(epsB[3], 2)} 美元，樂觀 {fmt(epsA[3], 2)}；FY2028 兩者只差 {pct(epsA[2] / epsB[2] - 1)}。模型 FY2028 EPS 比共識低 {pct(-wb.raw('Recon', 'F10'))}。",
-    f"<b>下一個檢驗點：2027 年 2 月的第四季財報。</b>看營收（指引 {fmt(wb.raw('Hist', 'C105'), 0)} 十億美元）與年底存貨；已簽的 FY2028 到期採購承諾是基準情境銷貨成本的 {fmt(wb.raw('Recon', 'C91'), 2)} 倍。",
+    f"<b>量影響的是 FY2029 以後的獲利。</b>基準情境 FY2029 EPS {fmt(epsB[3], 2)} 美元，樂觀 {fmt(epsA[3], 2)}；FY2028 兩者只差 {pct(epsA[2] / epsB[2] - 1)}。基準情境 FY2028 EPS 比共識低 {pct(-wb.raw('Recon', 'F10'))}。",
+    f"<b>最需要觀察：</b>NVIDIA 對同業的本益比倍數比有沒有回升；2027 年 2 月第四季財報的營收（指引 {fmt(wb.raw('Hist', 'C105'), 0)} 十億美元）與年底存貨；已簽的 FY2028 到期採購承諾是基準情境銷貨成本的 {fmt(wb.raw('Recon', 'C91'), 2)} 倍。",
 ]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 
@@ -395,7 +405,7 @@ tiles = [
     ("市場共識目標價", fmt(tp_cons, 0), "美元", "賣方平均，只對照"),
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v1.1（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜讀 Siliconomics v0.23｜金額單位：十億美元；每股：美元"
+sub = f"個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 {ver}｜現價日 {px_date}｜讀 Siliconomics v0.23｜金額單位：十億美元；每股：美元"
 foot = (f"資料：{wb.rel}（個股模型計算程式的輸出，建置代號 {build_id}）與 siliconomics/data/baseline_status.json（產生日 {ST['generated']}）。"
         "本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含借券、流通量與時點的判斷。")
