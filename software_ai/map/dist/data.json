@@ -8754,9 +8754,9 @@
    "link": "models/adobe.html",
    "read": {
     "name": "Adobe",
-    "ver": "v1.0",
-    "date": "2026-12-17",
-    "model_ver": "v0.2",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.3",
     "px_date": "2026-12-16",
     "page": "stocks/adobe.html",
     "url": "../stocks/adobe.html"
