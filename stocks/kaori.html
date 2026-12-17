@@ -38,13 +38,48 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>高力熱處理（8996）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.1.1｜現價日 2026-12-11｜金額：新台幣</p></header>
-<div class="banner"><span class="rt">強力放空</span><p>高力現價 1,215 元（2026-12-11），模型加權目標價 <b>547 元（−55.0%）</b>，強力放空。現金流折現 300、同業比較 794，都低於現價。基準每股盈餘 2026 年 21.4 → 2028 年 41.6 元。</p></div>
+<header><h1>高力熱處理（8996）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.1.1｜現價日 2026-12-11｜金額：新台幣</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>高力現價 1,215 元（2026-12-11），模型加權目標價 <b>547 元（−55.0%）</b>，強力放空。現金流折現 300、同業比較 794，都低於現價。基準每股盈餘 2026 年 21.4 → 2028 年 41.6 元。現價比樂觀情境的現金流價值還高。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">1,215 <span class="u">元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">547 <span class="u">元</span></div><div class="n">上檔 −55.0%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">300 <span class="u">元</span></div><div class="n">−75%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">794 <span class="u">元</span></div><div class="n">沒有歷史倍數調整</div></div><div class="tile"><div class="k">變成放空的目標價</div><div class="v">608 <span class="u">元</span></div><div class="n">還差 11.0%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 547 元，比現價低 55.0%。評等邊界：往上到放空要 608 元（比現在的目標價多 11.0%）。</li><li><b>量。</b>量往下，評等不變：設施冷卻市場 2028–2029 年低 15%，目標價 505 元（強力放空）；自建發電市場 2028–2029 年低 25%，目標價 487 元（強力放空）。量往上：設施冷卻市場 2028–2029 年高 15%，588 元（強力放空）；自建發電市場 2028–2029 年高 25%，606 元（強力放空）。</li><li><b>液冷的比重。</b>液冷占營收 2026 年 44% → 2028 年 49%；液冷營收兩年 +99%。</li><li><b>每股盈餘。</b>基準情境 2026 年 21.4 → 2027 年 33.6 → 2028 年 41.6 元；現價是 2027 年的 36.2 倍。</li><li><b>毛利率。</b>2025 年實績 27.3% → 基準情境 2027 年 28.0% → 2028 年 28.0%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>加權目標價 547 元，比現價低 55.0%。評等邊界：往上到放空要 608 元（比現在的目標價多 11.0%）。</li><li><b>為什麼看空：液冷與燃料電池零件的成長已在模型內，每股盈餘兩年近倍增，但現價對 2027 年獲利的本益比仍高，比樂觀情境的現金流價值還貴。</b>現價比樂觀情境的現金流價值還高（比樂觀情境高 186%）；同業比較 794 元，兩個方法都低於現價。</li><li><b>液冷的比重。</b>液冷占營收 2026 年 44% → 2028 年 49%；液冷營收兩年 +99%。</li><li><b>每股盈餘。</b>基準情境 2026 年 21.4 → 2027 年 33.6 → 2028 年 41.6 元；現價是 2027 年的 36.2 倍。</li><li><b>最需要觀察：</b>月營收、Bloom Energy 的出貨與訂單、橋科與新液冷廠的投產進度、毛利率。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：高力的熱能產品營收＝上游市場 × 高力份額：液冷讀資料中心層（Wattonomics）的機櫃外冷卻支出，燃料電池熱組件（供應 Bloom Energy 的熱核心模組）讀自建發電設備支出；板式熱交換器是本業。2026 年營收預估年增 115%（含第四季估計），高於上游市場，所以模型推導的份額上升（份額還取決於液冷與燃料電池的拆分假設）；之後的份額是假設。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>上游市場的量變了、關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：高力的熱能產品營收＝上游市場 × 高力份額：液冷讀資料中心層（Wattonomics）的機櫃外冷卻支出，燃料電池熱組件（供應 Bloom Energy 的熱核心模組）讀自建發電設備支出；板式熱交換器是本業。2026 年營收預估年增 115%（含第四季估計），高於上游市場，所以模型推導的份額上升（份額還取決於液冷與燃料電池的拆分假設）；之後的份額是假設。會計年度＝日曆年；金額為新台幣。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>現價 1,215 元比樂觀情境的現金流價值還高（比樂觀情境高 186%）。</b>同業比較是 794 元，兩個方法都低於現價；加權目標價 547（−55.0%），強力放空。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="366.0" x2="366.0" y1="34" y2="184" class="grid"/>
+<text x="366.0" y="200" class="tick" text-anchor="middle">250</text>
+<line x1="472.0" x2="472.0" y1="34" y2="184" class="grid"/>
+<text x="472.0" y="200" class="tick" text-anchor="middle">500</text>
+<line x1="578.0" x2="578.0" y1="34" y2="184" class="grid"/>
+<text x="578.0" y="200" class="tick" text-anchor="middle">750</text>
+<line x1="684.0" x2="684.0" y1="34" y2="184" class="grid"/>
+<text x="684.0" y="200" class="tick" text-anchor="middle">1,000</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">1,250</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="180.4" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：樂觀情境｜425 元"/>
+<text x="446.4" y="53" class="val">425</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="129.2" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：基準情境｜305 元"/>
+<text x="395.2" y="83" class="val">305</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="42.9" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：保守情境｜101 元"/>
+<text x="308.9" y="113" class="val">101</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
+<rect x="260.0" y="129" width="336.7" height="20" rx="2" fill="#f47230" data-tip="同業比較｜794 元"/>
+<text x="602.7" y="143" class="val">794</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
+<rect x="260.0" y="159" width="232.0" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（加權）｜547 元"/>
+<text x="498.0" y="173" class="val">547</text>
+<line x1="775.2" x2="775.2" y1="28" y2="184" class="ref"/><text x="780.2" y="24" class="refl">現價 1,215</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B30:D30；Val 目標價區。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>上游市場的量變了、關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>量往下，評等不變：設施冷卻市場 2028–2029 年低 15%，目標價 505 元（強力放空）；自建發電市場 2028–2029 年低 25%，目標價 487 元（強力放空）。量往上：設施冷卻市場 2028–2029 年高 15%，588 元（強力放空）；自建發電市場 2028–2029 年高 25%，606 元（強力放空）。這兩項一次只動一項，是模型自訂的測試幅度（假設）。</b>圖上列出的其他讀法都不改變評等（單項敏感度見圖 3 與第 9 節）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
@@ -90,7 +125,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 </section><section class="card" id="t1">
 <div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
 <p class="take">核心問題：照資料中心層的冷卻與自建發電支出往前推，高力能賺多少、現價反映了多少。<b>基準情境每股盈餘 2026 年 21.4 → 2028 年 41.6 元（+94%）</b>；現價是 2027 年的 36.2 倍。</p>
-<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">液冷營收</td><td class="">2026 年 6.3 → 2027 年 10.4 → 2028 年 12.4 十億元（兩年 +99%）</td><td class="">資料中心層的機櫃外冷卻支出 × 高力份額；份額與液冷、燃料電池的拆分都是假設</td></tr><tr><td class="">液冷占營收</td><td class="">2026 年 44% → 2027 年 49% → 2028 年 49%</td><td class="">由上一項與總營收算出</td></tr><tr><td class="">毛利率</td><td class="">2025 年 27.3% → 2026 年 28.0% → 2027 年 28.0% → 2028 年 28.0%</td><td class="">2025 年是實績；之後是模型推估（含假設）</td></tr><tr><td class="">上游市場的量</td><td class="">2028–2029 年的冷卻市場與自建發電市場，基準用上游原值</td><td class="">模型自訂的測試幅度；結果見圖 1</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 2027 年每股盈餘的 36.2 倍</td><td class="">同業比較法沒有做歷史倍數調整（表 3）</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">液冷營收</td><td class="">2026 年 6.3 → 2027 年 10.4 → 2028 年 12.4 十億元（兩年 +99%）</td><td class="">資料中心層的機櫃外冷卻支出 × 高力份額；份額與液冷、燃料電池的拆分都是假設</td></tr><tr><td class="">液冷占營收</td><td class="">2026 年 44% → 2027 年 49% → 2028 年 49%</td><td class="">由上一項與總營收算出</td></tr><tr><td class="">毛利率</td><td class="">2025 年 27.3% → 2026 年 28.0% → 2027 年 28.0% → 2028 年 28.0%</td><td class="">2025 年是實績；之後是模型推估（含假設）</td></tr><tr><td class="">上游市場的量</td><td class="">2028–2029 年的冷卻市場與自建發電市場，基準用上游原值</td><td class="">模型自訂的測試幅度；結果見圖 1b</td></tr><tr><td class="">估值</td><td class="">現價是基準情境 2027 年每股盈餘的 36.2 倍</td><td class="">同業比較法沒有做歷史倍數調整（表 3）</td></tr></tbody></table></div>
 <details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B 推導區塊；Recon 對照列；Val。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
@@ -467,7 +502,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.1.1，另一側讀數快照狀態 <b>不適用</b>；37 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-10-02</td></tr><tr><td class="">上游</td><td class="">Wattonomics（資料中心層；版本見模型協調頁）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 608 元，比現在多 11.0%。圖 1 列出的讀法都到不了。圖 3 的單項敏感度裡會過線的有：營業費用額外占營收比（低案 +11.7%）。權重類的DCF 權重 0.3／0.7（低案 +18.0%）也會過線。</li><li><b>營運面</b>：Bloom Energy 的出貨與高力的供應比重、液冷新平台客戶與新廠投產、毛利率能否守住 28% 上下、擴產期的資本支出。</li><li><b>每季可觀察</b>：月營收、Bloom Energy 的出貨與訂單、橋科與新液冷廠的投產進度、毛利率。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（39.3 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司只揭露「板式熱交換器」與「熱能產品」兩組比重；液冷與燃料電池的金額是模型假設。</li><li>模型是 v0.1.0 初版；公司簡報與年報原文未全文取得，法說內容取自媒體與摘要（模型說明頁記載）。</li><li>本公司歷史倍數沒有做調整（同業比較法係數 1；沒有本公司的歷史前瞻倍數資料）。</li><li>2026 年＝前三季實績＋第四季假設（營收季增 25%）。</li><li>可轉換公司債 40 億元按價外、列為債務處理；轉換價是假設。</li><li>稅後淨利以合併數近似歸屬母公司（非控制權益不到 1%）。</li><li>上游資料中心層 2030 年起新增容量下降，模型 2030 年起不讀市場、改用收斂法（年增率線性收斂到 3%）。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>往上（放空）</b>：加權目標價要到 608 元，比現在多 11.0%。圖 1b 列出的讀法都到不了。圖 3 的單項敏感度裡會過線的有：營業費用額外占營收比（低案 +11.7%）。權重類的DCF 權重 0.3／0.7（低案 +18.0%）也會過線。</li><li><b>營運面</b>：Bloom Energy 的出貨與高力的供應比重、液冷新平台客戶與新廠投產、毛利率能否守住 28% 上下、擴產期的資本支出。</li><li><b>每季可觀察</b>：月營收、Bloom Energy 的出貨與訂單、橋科與新液冷廠的投產進度、毛利率。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（39.3 元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>公司只揭露「板式熱交換器」與「熱能產品」兩組比重；液冷與燃料電池的金額是模型假設。</li><li>模型是 v0.1.0 初版；公司簡報與年報原文未全文取得，法說內容取自媒體與摘要（模型說明頁記載）。</li><li>本公司歷史倍數沒有做調整（同業比較法係數 1；沒有本公司的歷史前瞻倍數資料）。</li><li>2026 年＝前三季實績＋第四季假設（營收季增 25%）。</li><li>可轉換公司債 40 億元按價外、列為債務處理；轉換價是假設。</li><li>稅後淨利以合併數近似歸屬母公司（非控制權益不到 1%）。</li><li>上游資料中心層 2030 年起新增容量下降，模型 2030 年起不讀市場、改用收斂法（年增率線性收斂到 3%）。</li></ul></div>
 <footer>資料：kaori/dist/20261216_高力個股模型_v0.1.1.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}

@@ -38,13 +38,46 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 </style></head><body><div class="wrap">
-<header><h1>Vertiv（VRT）個股閱讀頁</h1><p class="sub">個股閱讀頁 v1.2（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.1.3｜現價日 2026-12-11｜金額：美元</p></header>
-<div class="banner"><span class="rt">放空</span><p>Vertiv現價 172 美元（2026-12-11），模型加權目標價 <b>117 美元（−32.3%）</b>，放空。現金流折現 70、同業比較 163，都低於現價。基準每股盈餘 2026 年 6.26 → 2028 年 9.33 美元。</p></div>
+<header><h1>Vertiv（VRT）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 v0.1.3｜現價日 2026-12-11｜金額：美元</p></header>
+<div class="banner"><span class="rt">放空</span><p>Vertiv現價 172 美元（2026-12-11），模型加權目標價 <b>117 美元（−32.3%）</b>，放空。現金流折現 70、同業比較 163，都低於現價。基準每股盈餘 2026 年 6.26 → 2028 年 9.33 美元。現價比樂觀情境的現金流價值還高。</p></div>
 <div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">172 <span class="u">美元</span></div><div class="n">2026-12-11 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">117 <span class="u">美元</span></div><div class="n">上檔 −32.3%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">70 <span class="u">美元</span></div><div class="n">−59%</div></div><div class="tile"><div class="k">同業比較（加調整）</div><div class="v">163 <span class="u">美元</span></div><div class="n">不調整 168 美元</div></div><div class="tile"><div class="k">變成中立的目標價</div><div class="v">129 <span class="u">美元</span></div><div class="n">還差 10.9%</div></div></div>
-<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：放空。</b>加權目標價 117 美元，比現價低 32.3%。評等邊界：往上到中立要 129 美元（比現在的目標價多 10.9%）；往下到強力放空是 86 美元（少 26.1%）。</li><li><b>量。</b>量往下，評等不變：設施市場 2028–2029 年低 15%，目標價 102 美元（放空）。量往上：設施市場 2028–2029 年高 15%，130 美元（中立）。</li><li><b>資料中心設施產品的比重。</b>資料中心設施產品占營收 2026 年 72% → 2028 年 78%；資料中心設施產品營收兩年 +56%。</li><li><b>每股盈餘。</b>基準情境 2026 年 6.26 → 2027 年 8.21 → 2028 年 9.33 美元；現價是 2027 年的 21.0 倍。</li><li><b>毛利率。</b>2025 年實績 36.3% → 基準情境 2027 年 38.1% → 2028 年 38.1%。</li></ol></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：放空。</b>加權目標價 117 美元，比現價低 32.3%。評等邊界：往上到中立要 129 美元（比現在的目標價多 10.9%）；往下到強力放空是 86 美元（少 26.1%）。</li><li><b>為什麼看空：資料中心設施產品的成長已在模型內，現價仍比樂觀情境的現金流價值高出許多，同業比較也略低於現價。</b>現價比樂觀情境的現金流價值還高（比樂觀情境高 95%）；同業比較 163 美元，兩個方法都低於現價。</li><li><b>資料中心設施產品的比重。</b>資料中心設施產品占營收 2026 年 72% → 2028 年 78%；資料中心設施產品營收兩年 +56%。</li><li><b>每股盈餘。</b>基準情境 2026 年 6.26 → 2027 年 8.21 → 2028 年 9.33 美元；現價是 2027 年的 21.0 倍。</li><li><b>最需要觀察：</b>季報、訂單與積壓訂單、主要雲端客戶的資本支出指引。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
-<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Vertiv 做機房電力（不斷電系統、配電）、熱管理（含液冷）與服務。資料中心設施產品營收＝資料中心層（Wattonomics）的機房設施可及市場 × Vertiv 份額；2026 年的份額由公司營收反推，之後的相對值參考積壓訂單（假設）；其餘營收（服務、備品、非資料中心）另依成長率推。會計年度＝日曆年；金額為美元。</p><section class="card" id="c1">
-<div class="kind">圖 1</div><h2>上游市場的量變了、關鍵假設換掉，評等會變嗎？</h2>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：Vertiv 做機房電力（不斷電系統、配電）、熱管理（含液冷）與服務。資料中心設施產品營收＝資料中心層（Wattonomics）的機房設施可及市場 × Vertiv 份額；2026 年的份額由公司營收反推，之後的相對值參考積壓訂單（假設）；其餘營收（服務、備品、非資料中心）另依成長率推。會計年度＝日曆年；金額為美元。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現在的股價，相當於模型的哪一個情境？</h2>
+<p class="take"><b>現價 172 美元比樂觀情境的現金流價值還高（比樂觀情境高 95%）。</b>同業比較是 163 美元，兩個方法都低於現價；加權目標價 117（−32.3%），放空。</p>
+<svg viewBox="0 0 860 228" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="184" class="grid zero"/>
+<text x="260.0" y="200" class="tick" text-anchor="middle">0</text>
+<line x1="392.5" x2="392.5" y1="34" y2="184" class="grid"/>
+<text x="392.5" y="200" class="tick" text-anchor="middle">50</text>
+<line x1="525.0" x2="525.0" y1="34" y2="184" class="grid"/>
+<text x="525.0" y="200" class="tick" text-anchor="middle">100</text>
+<line x1="657.5" x2="657.5" y1="34" y2="184" class="grid"/>
+<text x="657.5" y="200" class="tick" text-anchor="middle">150</text>
+<line x1="790.0" x2="790.0" y1="34" y2="184" class="grid"/>
+<text x="790.0" y="200" class="tick" text-anchor="middle">200</text>
+<text x="790" y="220" class="unit" text-anchor="end">單位：美元</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現：樂觀情境</text>
+<rect x="260.0" y="39" width="234.6" height="20" rx="2" fill="#f47230" data-tip="現金流折現：樂觀情境｜88.5 美元"/>
+<text x="500.6" y="53" class="val">88.5</text>
+<text x="252" y="83" class="lab" text-anchor="end">現金流折現：基準情境</text>
+<rect x="260.0" y="69" width="187.6" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：基準情境｜70.8 美元"/>
+<text x="453.6" y="83" class="val">70.8</text>
+<text x="252" y="113" class="lab" text-anchor="end">現金流折現：保守情境</text>
+<rect x="260.0" y="99" width="105.3" height="20" rx="2" fill="#ec4647" data-tip="現金流折現：保守情境｜39.7 美元"/>
+<text x="371.3" y="113" class="val">39.7</text>
+<text x="252" y="143" class="lab" text-anchor="end">同業比較</text>
+<rect x="260.0" y="129" width="432.5" height="20" rx="2" fill="#9aa0a6" data-tip="同業比較｜163 美元"/>
+<text x="698.5" y="143" class="val">163</text>
+<text x="252" y="173" class="lab" text-anchor="end">模型目標價（加權）</text>
+<rect x="260.0" y="159" width="308.9" height="20" rx="2" fill="#f47230" data-tip="模型目標價（加權）｜117 美元"/>
+<text x="574.9" y="173" class="val">117</text>
+<line x1="716.6" x2="716.6" y1="28" y2="184" class="ref"/><text x="721.6" y="24" class="refl">現價 172</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的現金流折現是各情境 12 個月後的每股價值；同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值。長條顏色＝該數字對現價的評等。</p><p class="src">來源：Val!B30:D30；Val 目標價區。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>上游市場的量變了、關鍵假設換掉，評等會變嗎？</h2>
 <p class="take"><b>量往下，評等不變：設施市場 2028–2029 年低 15%，目標價 102 美元（放空）。量往上：設施市場 2028–2029 年高 15%，130 美元（中立）。這兩項一次只動一項，是模型自訂的測試幅度（假設）。</b>圖上測過的讀法裡會改變評等的：量：設施市場 2028–2029 年高 15%是 130 美元（−24.4%，中立）；營運單項：份額隨認列落後回升到 FY2025 水準（組合案例）是 158 美元（−8.3%，中立）。</p>
 <svg viewBox="0 0 860 318" role="img">
 <line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
@@ -467,7 +500,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <p class="take">模型版本 v0.1.3，另一側讀數快照狀態 <b>不適用</b>；21 格核對值全數通過（為 0，或只有 0.01 以內的進位差）。股價是 2026-12-11 的；市場共識的日期見下表。</p>
 <details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">資料項</th><th class="">資料日期或版本</th></tr></thead><tbody><tr><td class="">股價</td><td class="">2026-12-11</td></tr><tr><td class="">同業前瞻本益比</td><td class="">2026-12-11（用較早的前瞻每股盈餘按股價變動換算）</td></tr><tr><td class="">市場共識目標價</td><td class="">2026-11-17</td></tr><tr><td class="">上游</td><td class="">Wattonomics（資料中心層；版本見模型協調頁）</td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「核對／檢查」開頭並標明應為 0 的列。</p><p class="src">來源：各頁核對列；Coord 快照狀態；In 現價；Val 同業與共識。</p></details>
-</section><div class="box "><h3>什麼情況會推翻「放空」（可觀察）</h3><ul><li><b>往上（中立）</b>：加權目標價要到 129 美元，比現在多 10.9%。圖 1 列出的讀法裡，量：設施市場 2028–2029 年高 15%、營運單項：份額隨認列落後回升到 FY2025 水準（組合案例）會過線。圖 3 的單項敏感度裡會過線的有：份額隨認列落後回升到 FY2025 水準（FY2028–29 約 15%；基準不改）［組合案例：多個輸入同時改，不分低高］（低案 +35.5%）、設施市場 2028–2029 倍數（Wattonomics 風險）（高案 +11.7%）。權重類的DCF 權重 0.3／0.7（低案 +16.0%）也會過線。</li><li><b>往下（強力放空）</b>：加權目標價跌到 86 美元 以下，比現在少 26.1%。圖 1 列出的讀法都不會跌破。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>營運面</b>：資料中心機房設施支出的走向、Vertiv 的份額（訂單與積壓訂單）、毛利率。</li><li><b>每季可觀察</b>：季報、訂單與積壓訂單、主要雲端客戶的資本支出指引。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，等 Andy 決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（9.0 美元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>資料中心設施產品占營收的比重是模型假設，公司沒有這樣揭露。</li><li>對帳表的共識每股盈餘是非 GAAP 口徑，模型是 GAAP，口徑差沒有剔除（模型對帳頁註明），所以「模型比共識低」的幅度偏大。</li><li>模型是 v0.1 版。</li><li>上游資料中心層 2030 年起的讀數模型不直接採用，2030 年起改用收斂法。</li></ul></div>
+</section><div class="box "><h3>什麼情況會推翻「放空」（可觀察）</h3><ul><li><b>往上（中立）</b>：加權目標價要到 129 美元，比現在多 10.9%。圖 1b 列出的讀法裡，量：設施市場 2028–2029 年高 15%、營運單項：份額隨認列落後回升到 FY2025 水準（組合案例）會過線。圖 3 的單項敏感度裡會過線的有：份額隨認列落後回升到 FY2025 水準（FY2028–29 約 15%；基準不改）［組合案例：多個輸入同時改，不分低高］（低案 +35.5%）、設施市場 2028–2029 倍數（Wattonomics 風險）（高案 +11.7%）。權重類的DCF 權重 0.3／0.7（低案 +16.0%）也會過線。</li><li><b>往下（強力放空）</b>：加權目標價跌到 86 美元 以下，比現在少 26.1%。圖 1b 列出的讀法都不會跌破。圖 3 的單項敏感度（含權重列）沒有一項單獨過線。</li><li><b>營運面</b>：資料中心機房設施支出的走向、Vertiv 的份額（訂單與積壓訂單）、毛利率。</li><li><b>每季可觀察</b>：季報、訂單與積壓訂單、主要雲端客戶的資本支出指引。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>同業比較法的每股盈餘期間。</b>各檔個股共通的口徑疑點：用 12 個月後起算的一年每股盈餘（9.0 美元），同業倍數用現在起算的一年。預設：一併交方法與規格線檢查。</li><li><b>對照資料偏舊。</b>共識目標價與外部預估不是現價日的資料；同業倍數是用較早的前瞻每股盈餘按股價變動換算。預設：下次全面更新時重抓。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>資料中心設施產品占營收的比重是模型假設，公司沒有這樣揭露。</li><li>對帳表的共識每股盈餘是非 GAAP 口徑，模型是 GAAP，口徑差沒有剔除（模型對帳頁註明），所以「模型比共識低」的幅度偏大。</li><li>模型是 v0.1 版。</li><li>上游資料中心層 2030 年起的讀數模型不直接採用，2030 年起改用收斂法。</li></ul></div>
 <footer>資料：vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
