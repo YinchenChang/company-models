@@ -128,7 +128,7 @@ def main():
             continue
         seen.add(key); tiers[p["tier"]] = tiers.get(p["tier"], 0) + 1
     data = dict(meta=dict(version=ver, book=os.path.basename(book), built=BUILT, close_date=CLOSE_DATE,
-                          price_note=f"上市公司一律用 {CLOSE_DATE} 收盤（Yahoo Finance 日線，data/prices.csv）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
+                          price_note=f"上市公司用各代號最近一個交易日收盤（最新 {CLOSE_DATE}；Yahoo Finance 日線，data/prices.csv，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
                           tiers=tiers, n_pos=len(pos), n_cross=sum(p["cross"] for p in pos), n_prof=len(profiles), n_prof_need=len(need)),
                 lines=list(lines.values()), models=model_files(), groups=groups, pkey=PKEY, profiles=profiles, segments=segs, positions=pos, valuation=vals, segvals=segv, watch=watch)
     js = json.dumps(data, ensure_ascii=False, default=str)

@@ -115,8 +115,10 @@ for k, itk in CROSS.items():
     if not m or not m["url"].startswith("../models/") or inv["models"][itk]["file"] != m["file"]:
         fail.append(f"跨圖 {k} 模型連結與 AI 算力地圖 data.json 不符")
 for tk, v in D["valuation"].items():
-    if v["map"] == "實體 AI 地圖" and (v["mpd"] != v["close_date"] or not close(v["mpx"], v["close"], 1e-6)):
-        fail.append(f"{tk} 模型現價（{v['mpx']}，{v['mpd']}）與收盤（{v['close']}，{v['close_date']}）不同日或不同值")
+    # 同日必須同值；每週換價（tools/physical_px）只換收盤、不重算模型，收盤日可晚於模型現價日，但不可早於
+    if v["map"] == "實體 AI 地圖" and ((v["mpd"] == v["close_date"] and not close(v["mpx"], v["close"], 1e-6))
+                                     or str(v["mpd"]) > str(v["close_date"])):
+        fail.append(f"{tk} 模型現價（{v['mpx']}，{v['mpd']}）與收盤（{v['close']}，{v['close_date']}）同日不同值，或收盤早於模型現價日")
 for need in ('function scatter(', 'data-if=', '["個股模型","MODEL"]', 'class="mframe"'):
     if need not in html_txt:
         fail.append(f"index.html 缺 {need}")
