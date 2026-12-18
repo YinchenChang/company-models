@@ -84,7 +84,7 @@ SPEC = {
   [GS, [
     ["其他營收", ["oth_s", "g_oth"]]]],
   [CO, [
-    ["FY2027 錨點（第一季實績＋第二季指引＋下半年假設）", ["q1_rev", "q1_gp", "q1_opx", "q1_ninc", "q1_ni", "q1_sh", "q1_eps", "q2_rev", "q2_gm", "q2_opx", "g27", "gm_h2", "g_opx27", "q_oth", "tx27", "sh_27"]],
+    ["FY2027 錨點（第一、二季實績＋第三季指引＋下半年假設）", ["q1_rev", "q1_gp", "q1_opx", "q1_ninc", "q1_ni", "q1_sh", "q1_eps", "q2_rev", "q2_gm", "q2_opx", "q2_ninc", "q2_ni", "q2_sh", "q2_eps", "q3_rev", "q3_gm", "q3_opx", "g27", "gm_h2", "g_opx27", "q_oth", "tx27", "sh_27"]],
     ["FY2025、FY2026 實績（non-GAAP）", ["a25_rev_in", "a25_gp_in", "a25_opx_in", "a25_ninc_in", "a25_ni_in", "a25_sh_in", "a25_eps_in", "a26_rev_in", "a26_gp_in", "a26_opx_in", "a26_ninc_in", "a26_ni_in", "a26_sh_in", "a26_eps_in"]],
     ["營業費用、毛利率、稅率、股數（FY2028 起）", ["phi", "opx_adj", "gm_28", "gm_29", "oth_f", "tx_28", "tx_29", "sh_g", "mf", "g2n"]],
     ["股價", ["px", "px_hi", "sh_out"]],
@@ -256,7 +256,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.0"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note

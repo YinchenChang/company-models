@@ -3,7 +3,7 @@
 # 會計年度：FY(t) 於 t 年 4 月底／5 月初結束（52／53 週；FY2026：2025-05-04～2026-05-02；FY2027：2026-05-03～2027-05-01）。
 #   FY(t) 有 8 個月落在日曆年 t−1（5–12 月）、4 個月落在 t（1–4 月）。上游市場層是日曆年，FY(t) 市場＝8/12 × CY(t−1)＋4/12 × CY(t)（月數加權）。
 # 金額：十億美元（US$B）；EPS：美元；口徑：公司 non-GAAP（排除股票薪酬、併購攤銷與整合費用）；十年 P/E 規則值用 GAAP 換算 EPS。
-# FY2026 為完整實績；FY2027 錨點＝1Q27 實績＋2Q27 指引＋2H27（全年指引「年增逾 85%」減 1H）。2Q27 財報約 2026-12 初公布。
+# FY2026 為完整實績；FY2027 錨點＝1Q27、2Q27 實績＋2H27（全年指引「年增逾 85%」減 1H）。v0.4.0（2026-12-18）滾入 2Q27。
 import sys, os, glob
 import openpyxl
 from openpyxl.styles import Font, PatternFill
@@ -62,6 +62,10 @@ hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源
 rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
 PR4 = "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026039474/credoq42026ex-991.htm"
 PR1 = "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026059795/credoq12027ex-991.htm"
+PR2 = "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026076473/credoq22027ex-991.htm"
+Q10 = "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026076748/crdo-20261031.htm"
+WS247 = "https://247wallst.com/investing/2026/12/15/credo-stock-price-prediction-wall-street-sees-more-upside-ahead-in-2027/"
+QTR = "https://quartr.com/events/credo-technology-group-holding-ltd-crdo-q2-2027_Fktv9rdE"
 K10 = "https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm"
 LDS = "https://letsdatascience.com/news/credo-raises-guidance-as-optical-ramp-accelerates-30d77185"
 TIG = "https://www.itiger.com/news/1122940235"
@@ -93,7 +97,7 @@ sec("B. AEC 份額（本專案為權威：Credo 在 AI 銅纜的份額，規則�
 inp("rel_a_28", "AEC 有效份額 FY2028 ÷ FY2027（相對值；＝AEC 滲透率變化 × Credo 份額變化）", "x", 0.75, 1.00, 1.15, "Assumed", JEF + "：Jefferies（2026-04）AEC 2026 年 860 萬條、2027 年 1,230 萬條；Credo 份額樂觀情境約 70%（Interested-party）", "1.6T 使被動 DAC 距離更短（AEC 滲透率上推）vs Astera Labs、Marvell、Broadcom 與線纜廠競爭（10-K 列名競爭者）")
 inp("rel_a_29", "AEC 有效份額 FY2029 ÷ FY2027", "x", 0.60, 0.95, 1.20, "Assumed", "同上；ZeroFlap 主動光纜（ALC，2027 年出貨）可能部分自我替代 AEC", TK + "：ALC 50 公尺、每端約 12 瓦（公司在 OCP 2026-10 發表）")
 inp("cr_aec_sh", "Credo 占 AEC 市場（Units 拆分用；不進損益）", "%", 0.60, 0.75, 0.90, "Assumed", JEF + "：樂觀情境 2027 年約 70%", "第一手 AEC 市場份額：未找到")
-inp("cust_top", "最大終端客戶占營收（Sens「最大客戶流失」用）", "%", None, 0.33, None, "Interested-party", ZAC + "：1Q27 前四大終端客戶 33%、28%、13%、10%（Zacks 轉述法說）", K10 + "：FY2026 終端客戶 D 33%（FY2025 63%）、B 32%、E 19%（公司，未具名）")
+inp("cust_top", "最大終端客戶占營收（Sens「最大客戶流失」用；2Q27）", "%", None, 0.51, None, "Verified", Q10 + "：2Q27 依終端客戶 Customer A 51%、D 12%、E 12%（上半年 A 40%；公司未具名）", ZAC + "：1Q27 前四大終端客戶 33%、28%、13%、10%（Zacks 轉述法說）；2Q27 法說：一家大客戶加速拉貨、約占營收一半")
 inp("cl_28", "最大客戶流失情境：AEC 有效份額 FY2028 ÷ FY2027（Sens 用）", "x", None, "=rel_a_28*(1-cust_top)", None, "Derived", "AEC 份額相對值 ×（1 − 最大客戶占比）；假設流失的客戶全是 AEC", "客戶名稱：Amazon、xAI、Microsoft（Needham 等券商，Benzinga 2025-03；Interested-party）；公司未具名")
 inp("cl_29", "最大客戶流失情境：AEC 有效份額 FY2029 ÷ FY2027（Sens 用）", "x", None, "=rel_a_29*(1-cust_top)", None, "Derived", "同上", BZ + "：Amazon 曾占單季營收 86%（FY2025 Q3）")
 
@@ -107,7 +111,7 @@ sec("D. 其他營收（線卡 PHY、PCIe 重定時器、SerDes IP 授權與小�
 inp("oth_s", "其他 IC 與 IP ÷ 總營收（FY2026）", "%", 0.04, 0.07, 0.10, "Assumed", "公司不揭露產品與 IP 授權拆分：未找到", K10 + "：未滿足履約義務約 3,190 萬美元，預計下一會計年度認列（IP 授權）")
 inp("g_oth", "其他 IC 與 IP 年增（FY2027 起）", "%", 0.0, 0.15, 0.30, "Assumed", "無", "—")
 
-sec("E. FY2027 錨點（1Q27 實績＋2Q27 指引＋2H27 依全年指引推導）")
+sec("E. FY2027 錨點（1Q27、2Q27 實績＋2H27 依全年指引推導；3Q27 指引見本節與 L 節）")
 inp("q1_rev", "1Q27 營收（截至 2026-08-01）", "US$B", None, 0.479003, None, "Verified", PR1 + "：479,003 千美元（年增 114.7%）", "https://pulse2.com/credo-reports-q1-fiscal-2027-revenue-of-479-million-up-115-year-over-year/：同值")
 inp("q1_gp", "1Q27 non-GAAP 毛利（＝營業利益＋營業費用）", "US$B", None, "=0.230641+0.095154", None, "Verified", PR1 + "：non-GAAP 營業利益 230,641、營業費用 95,154 千美元；毛利率 68.0%", "GAAP 毛利率 64.5%（併購攤銷）")
 inp("q1_opx", "1Q27 non-GAAP 營業費用", "US$B", None, 0.095154, None, "Verified", PR1, "GAAP 188.4（含股票薪酬 82.3）")
@@ -115,15 +119,15 @@ inp("q1_ninc", "1Q27 其他收益（淨）", "US$B", None, 0.00814, None, "Verif
 inp("q1_ni", "1Q27 non-GAAP 淨利", "US$B", None, 0.236262, None, "Verified", PR1 + "：236,262 千美元", TIG + "：同值（淨利率 49.3%）")
 inp("q1_sh", "1Q27 non-GAAP 稀釋股數", "十億股", None, 0.197505, None, "Verified", PR1 + "：197,505 千股", "GAAP 稀釋 194,378 千股")
 inp("q1_eps", "1Q27 non-GAAP 稀釋 EPS", "US$", None, 1.20, None, "Verified", PR1 + "：1.20（GAAP 0.67）", ZAC + "：同值；共識 1.17")
-inp("q2_rev", "2Q27 營收指引（中點；截至 2026-10-31）", "US$B", 0.525, 0.530, 0.535, "Interested-party", PR1 + "：5.25–5.35 億美元", TIG + "：同值")
-inp("q2_gm", "2Q27 non-GAAP 毛利率指引（中點）", "%", 0.67, 0.68, 0.69, "Interested-party", PR1 + "：67.0–69.0%", "GAAP 62.9–64.9%")
-inp("q2_opx", "2Q27 non-GAAP 營業費用指引（中點）", "US$B", 0.100, 0.1025, 0.105, "Interested-party", PR1 + "：1.00–1.05 億美元", "GAAP 1.99–2.04 億美元")
-inp("g27", "FY2027 營收年增（公司「逾 85%」；取下緣）", "%", 0.85, 0.85, 0.95, "Interested-party", TIG + "：1Q27 法說：全年年增逾 85%（4Q26 法說時為逾 80%）", "https://www.trefis.com/articles/618478/does-the-drop-in-credo-stock-change-anything/2026-10-13：同（逾 85%）")
-inp("gm_h2", "2H27 non-GAAP 毛利率", "%", 0.66, 0.68, 0.69, "Assumed", TIG + "：FY2027 non-GAAP 毛利率約與 FY2026 持平（68.1%）（公司）", "光學占比上升可能下壓：未找到量化")
-inp("g_opx27", "FY2027 non-GAAP 營業費用年增（公司「約 50%」）", "%", 0.45, 0.50, 0.60, "Interested-party", LDS + "：FY2027 non-GAAP 營業費用年增約 50%（4Q26 法說）", TK + "：同（約 50%）")
-inp("q_oth", "2Q27 起每季其他收益", "US$B", 0.005, 0.007, 0.009, "Assumed", "1Q27 0.0081；現金自 14.4 億降至 7.64 億美元（DustPhotonics）", "—")
-inp("tx27", "FY2027 non-GAAP 有效稅率（2Q27 起）", "%", 0.01, 0.015, 0.04, "Assumed", "1Q27：1 − 236.262 ÷（230.641＋8.140）＝1.05%；FY2026 1.15%（推導）", K10 + "：開曼群島法定稅率 0；FY2026 GAAP 有效稅率 1%")
-inp("sh_27", "FY2027 non-GAAP 稀釋股數（全年平均）", "十億股", 0.198, 0.199, 0.201, "Assumed", "1Q27 197.5 百萬股；4Q26→1Q27 季增約 1.6 百萬股（含 DustPhotonics 約 80 萬股）", K10 + "：DustPhotonics 或有對價最多約 280 萬股")
+inp("q2_rev", "2Q27 營收（截至 2026-10-31）", "US$B", None, 0.540189, None, "Verified", PR2 + "：540,189 千美元（季增 12.8%、年增 101.5%）", "前一版用指引中點 0.530（5.25–5.35 億美元，1Q27 新聞稿）")
+inp("q2_gm", "2Q27 non-GAAP 毛利率（＝non-GAAP 毛利 ÷ 營收）", "%", None, "=0.365183/0.540189", None, "Verified", PR2 + "：non-GAAP 毛利 365,183 千美元、毛利率 67.6%", "GAAP 63.9%；前一版用指引中點 68.0%")
+inp("q2_opx", "2Q27 non-GAAP 營業費用", "US$B", None, 0.102777, None, "Verified", PR2 + "：102,777 千美元", "GAAP 200.9（含股票薪酬 96.0）；前一版用指引中點 0.1025")
+inp("g27", "FY2027 營收年增（公司「逾 85%」；取下緣）", "%", 0.85, 0.85, 0.95, "Interested-party", QTR + "：2Q27 法說（2026-12-01）重申全年年增逾 85%；3Q27 營收指引 6.45–6.55 億美元（新聞稿）", TIG + "：1Q27 法說同（逾 85%；4Q26 法說時為逾 80%）；本值隱含 4Q27 約 8.0 億美元（＝全年 − 上半年 10.19 − 3Q 指引中點 6.50）")
+inp("gm_h2", "2H27 non-GAAP 毛利率", "%", 0.65, 0.66, 0.67, "Assumed", PR2 + "：3Q27 non-GAAP 毛利率指引 65.0–67.0%（中點 66%，較 2Q27 67.6% 低 1.6 個百分點）；4Q27 假設同 3Q", QTR + "：2Q27 法說：ZeroFlap／ZR 光學占比上升使 3Q、4Q 毛利率承壓（未量化）；前一版 68%")
+inp("g_opx27", "FY2027 non-GAAP 營業費用年增（公司「約 50%」）", "%", 0.45, 0.50, 0.60, "Interested-party", LDS + "：FY2027 non-GAAP 營業費用年增約 50%（4Q26 法說）", TK + "：同（約 50%）；隱含 2H27 0.2085（3Q27 指引 1.00–1.05 億美元，4Q27 約 1.06 億美元）")
+inp("q_oth", "3Q27 起每季其他收益（non-GAAP）", "US$B", 0.005, 0.0075, 0.009, "Assumed", "1Q27 0.0081、2Q27 0.0074（non-GAAP：其他收益 21.8 扣未實現投資利得 14.4）；現金與短期投資 8.73 億美元", "前一版 0.007（2Q27 起）")
+inp("tx27", "FY2027 non-GAAP 有效稅率（2H27）", "%", 0.0, 0.015, 0.04, "Assumed", "1Q27：1 − 236.262 ÷（230.641＋8.140）＝1.05%；2Q27：1 − 271.079 ÷（262.406＋7.405）＝−0.47%（稅務利益）；FY2026 1.15%（推導）", K10 + "：開曼群島法定稅率 0；FY2026 GAAP 有效稅率 1%")
+inp("sh_27", "FY2027 non-GAAP 稀釋股數（全年平均）", "十億股", 0.199, 0.200, 0.202, "Assumed", "1Q27 197.5、2Q27 199.3 百萬股（上半年平均 198.7）；每季約增 1.8 百萬股", K10 + "：DustPhotonics 或有對價最多約 280 萬股；前一版 0.199")
 
 sec("F. FY2025、FY2026 實績（non-GAAP）")
 for y, rv, gp, opx, ninc, ni, sh, eps, src2 in (
@@ -150,15 +154,15 @@ inp("mf", "AI 銅纜市場係數（Sens 用；FY2028 起）", "x", 0.8, 1.0, 1.2
 inp("g2n", "GAAP EPS ÷ non-GAAP EPS（規則值換算用）", "x", 0.56, 0.70, 0.75, "Assumed", PR4 + "：FY2026 GAAP 2.51 ÷ non-GAAP 3.46 ＝ 0.725；1Q27 0.67 ÷ 1.20 ＝ 0.56（含 DustPhotonics 攤銷與整合費用）", TK + "：FY2027 共識 GAAP 約 4.40 ÷ 調整後約 6.30 ＝ 0.70（Interested-party）")
 
 sec("H. 共識、市場資料（只作 Recon 對帳，不作校準）")
-inp("cons_q2", "共識 2Q27 營收", "US$B", None, 0.53165, None, "Interested-party", YH + "（17 家，2026-10-01 收盤時）", "—")
-inp("cons_rev27", "共識 FY2027 營收", "US$B", None, 2.50, None, "Interested-party", YH + "（19 家；2.47–2.58）", SAF + "：2.5（19 家）")
-inp("cons_eps27", "共識 FY2027 non-GAAP EPS", "US$", None, 6.31, None, "Interested-party", YH + "（20 家；5.98–6.64）", SAF + "：6.31（19 家）")
-inp("cons_rev28", "共識 FY2028 營收", "US$B", None, 3.87, None, "Interested-party", YH + "（19 家；3.59–4.41）", "第二來源：未找到（StockAnalysis 需付費）")
-inp("cons_eps28", "共識 FY2028 non-GAAP EPS", "US$", None, 9.69, None, "Interested-party", YH + "（20 家；8.69–11.31）", "第二來源：未找到")
+inp("cons_q2", "共識 2Q27 營收（財報前）", "US$B", None, 0.53195, None, "Interested-party", YH + "（17 家；5.30–5.51 億美元，財報前）", "實績 5.40 億美元高於共識 1.5%")
+inp("cons_rev27", "共識 FY2027 營收", "US$B", None, 2.50, None, "Interested-party", SAF + "（20 家；2.5–2.6；2026-12-14 讀取，2Q27 財報後）", YH + "：2.5（19 家；2.47–2.58，財報前）")
+inp("cons_eps27", "共識 FY2027 non-GAAP EPS", "US$", None, 6.32, None, "Interested-party", SAF + "（20 家；6.03–6.50；2026-12-14 讀取，2Q27 財報後）", YH + "：6.31（20 家，財報前）")
+inp("cons_rev28", "共識 FY2028 營收", "US$B", None, 3.98, None, "Interested-party", WS247 + "：FY2028 營收「近 40 億美元」、較 FY2027 共識高 59%（2.5 × 1.59 ＝ 3.98；2026-12-15）", YH + "：3.88（19 家；3.59–4.41，財報前）")
+inp("cons_eps28", "共識 FY2028 non-GAAP EPS", "US$", None, 9.92, None, "Interested-party", WS247 + "：FY2028 EPS 共識 9.9191（90 天前 9.6157；2026-12-15）", YH + "：9.71（20 家；8.69–11.31，財報前）")
 inp("jef_aec", "Jefferies 引述 AEC 營收共識（期間未明示）", "US$B", None, 2.3, None, "Interested-party", JEF + "：共識 23 億美元、Jefferies 樂觀情境約 30 億美元（2026-04）", "期間：未找到（推測為 CY2027 或 FY2028）")
 inp("jef_u26", "Jefferies：AEC 市場 2026 年（條）", "百萬條", None, 8.6, None, "Interested-party", JEF, "樂觀 9.5")
 inp("jef_u27", "Jefferies：AEC 市場 2027 年（條）", "百萬條", None, 12.3, None, "Interested-party", JEF, "樂觀 14.6")
-inp("tp_street", "賣方平均目標價", "US$", None, 279.09, None, "Interested-party", SAF + "（20 家，2026-10-05；185–315）", TK + "：約 279")
+inp("tp_street", "賣方平均目標價", "US$", None, 201.11, None, "Interested-party", SAF + "（21 家，2026-12-14 讀取；105–310；中位數 200）", WS247 + "：一年目標價共識 202.86（2026-12-15）；前一版 279.09（2026-10-05）")
 inp("tp_wA", "目標價情境權重 A", "%", None, 0.3, None, "Assumed", "Andy 可改（工作單 2026-10-25 預設 A 0.3／B 0.5／C 0.2）", "三者合計應為 100%（Val 頁第 0 節列示）")
 inp("tp_wB", "目標價情境權重 B", "%", None, 0.5, None, "Assumed", "Andy 可改", "—")
 inp("tp_wC", "目標價情境權重 C", "%", None, 0.2, None, "Assumed", "Andy 可改", "—")
@@ -169,7 +173,7 @@ inp("px_hi", "52 週高點", "US$", None, 308.67, None, "Interested-party", SA +
 inp("sh_out", "流通股數（2026-10）", "十億股", None, 0.18795, None, "Interested-party", SA + "：187.95 百萬股", K10 + "：186,477,898 股（2026-06-08，公司）")
 
 import re
-NAMES = {PR4: "公司 4Q26 新聞稿", PR1: "公司 1Q27 新聞稿", K10: "公司 FY2026 10-K", LDS: "Let's Data Science", TIG: "老虎證券新聞", ZAC: "Zacks 轉載",
+NAMES = {PR4: "公司 4Q26 新聞稿", PR1: "公司 1Q27 新聞稿", PR2: "公司 2Q27 新聞稿", Q10: "公司 2Q27 10-Q", WS247: "24/7 Wall St.", QTR: "Quartr", K10: "公司 FY2026 10-K", LDS: "Let's Data Science", TIG: "老虎證券新聞", ZAC: "Zacks 轉載",
          JEF: "Invezz 轉述 Jefferies", BZ: "Benzinga", YH: "Yahoo Finance", SA: "StockAnalysis", SAF: "StockAnalysis 預估", TK: "TIKR", CMC: "companiesmarketcap"}
 def strip_url(t):   # 含「未找到」的列會被 HTML 掃描列出：網址改寫為來源名稱（網址見 Sources）
     if not isinstance(t, str): return t
@@ -184,10 +188,10 @@ inp("fade_gC", "收斂法：情境 C 於 FY2032 的營收年增（＝tp_g−2pt�
 inp("fade_mA", "收斂法：情境 A 的中段淨利率（＝情境 A FY2029 淨利率）", "%", None, None, None, "Derived", "PL 頁情境 A FY2029（公式於建置時連結）", "—")
 inp("fade_mB", "收斂法：情境 B 的中段淨利率（＝FY2029 與十年平均的中點；十年平均以 FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率（2016–2025，與本模型同口徑）：未找到，依工作單以 FY2029 × 0.8 代替；本列＝（FY2029＋FY2029 × 0.8）÷ 2", "Andy 可改")
 inp("fade_mC", "收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）", "%", None, None, None, "Assumed", "十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替", "Andy 可改")
-inp("cons_tp", "市場共識目標價（賣方平均）", 'US$', None, '=tp_street', None, "Interested-party", '賣方平均目標價（In 頁 tp_street：stockanalysis 20 家 279.09，2026-10-05）', 'stockanalysis 統計頁 2026-10-23：20 位平均 284.05')
-inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'Yahoo FY2028 non-GAAP 共識 9.69（In 頁 cons_eps28）；本模型前瞻 EPS 含 6／12 的 FY2029', "共識只放 Recon 與本列，不作校準")
+inp("cons_tp", "市場共識目標價（賣方平均）", 'US$', None, '=tp_street', None, "Interested-party", '賣方平均目標價（In 頁 tp_street：stockanalysis 21 家 201.11，2026-12-14）', '247wallst 2026-12-15：202.86')
+inp("cons_feps", '共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）', 'US$', None, '=cons_eps28', None, "Derived", 'FY2028 non-GAAP 共識 9.92（In 頁 cons_eps28；247wallst 2026-12-15）；本模型前瞻 EPS 含 6／12 的 FY2029', "共識只放 Recon 與本列，不作校準")
 # v0.3：標準版 DCF（無槓桿自由現金流 FCFF＋WACC；tools/fcff_dcf.py；docs/plan/個股DCF標準規格.md v1.0）。評價日沿用 v0.2 DCF 基準日 2026-12-31（FY2027 只計 2027-01～04 四個月）；資產負債為 1Q27（2026-08-01）
-SA_BS = "stockanalysis（S&P Global）Credo 季資產負債表 1Q FY27（2026-08-01，US$ 百萬）（2026-11-05 讀取）"
+SA_BS = "公司 2Q27 新聞稿與 10-Q 資產負債表（2026-10-31，千美元）"
 SA_CF = "stockanalysis（S&P Global）Credo 年度現金流量表 FY2024–FY2026（US$ 百萬）（2026-11-05 讀取）"
 SA_IS = "stockanalysis（S&P Global）Credo 年度損益表 FY2024–FY2026（GAAP，US$ 百萬）（2026-11-05 讀取）"
 SA_BY = "stockanalysis（S&P Global）Credo 年度資產負債表 FY2024–FY2026（2026-11-05 讀取）"
@@ -201,15 +205,15 @@ _FD = FD.in_rows(dict(
     kd=("=rf+0.02", "Assumed", "無金融負債（只有租賃）；kd＝rf＋2pt（Assumed）", "負債占資本約 0.1%，對 WACC 影響可忽略"),
     tax_w=(0.15, "Assumed", "OECD 全球最低稅 15%（公司預期 FY2028 起適用；In 頁 tx_28）", "只用於債務稅盾；NOPAT 用 PL 頁各年有效稅率"),
     debt=(0.0, "Verified", SA_BS + "：總債務 26.21＝租賃（流動 5.47＋非流動 20.74），無借款", NO2),
-    lease=("=0.00547+0.02074", "Verified", SA_BS + "：租賃負債 流動 5.47＋非流動 20.74", NO2),
-    cash=(0.76426, "Verified", SA_BS + "：現金 466.87＋短期投資 297.39＝764.26", "1Q27 財報：現金自 14.4 億降至 7.64 億美元（DustPhotonics 收購）"),
+    lease=("=0.005602+0.019392", "Verified", Q10 + "：營業租賃負債 流動 5,602＋非流動 19,392 千美元", "前一版 1Q27（stockanalysis）流動 5.47＋非流動 20.74 百萬美元"),
+    cash=(0.872576, "Verified", PR2 + "：現金 548,863＋短期投資 323,713＝872,576 千美元", "前一版 1Q27 0.76426（stockanalysis）"),
     inv=(0.0, "Verified", SA_BS + "：未列長期投資", NO2),
     mi=(0.0, "Verified", SA_BS + "：未列非控制權益", NO2),
-    stub=dict(bs_date="2026-08-01", val_date="2026-12-31", bs_src=SA_BS + "（2Q FY27 於 2026-10-31 前後結束、財報約 12 月初公布；2026-11-05 最新為 1Q FY27）",
+    stub=dict(bs_date="2026-10-31", val_date="2026-12-31", bs_src=SA_BS + "（v0.4.0 起由 1Q27 改 2Q27）",
               div=("=0", "Derived", "不配息（stockanalysis 統計頁）",
                    "買回無已宣告金額，不扣")),
     dps=(0, "Verified", "不配息（stockanalysis 統計頁）", "—"),
-    sh=("=q1_sh", "Verified", "＝In 頁 q1_sh（1Q27 non-GAAP 稀釋股數 197.505 百萬股）", "流通股數 187.77 百萬股（1Q27 資產負債表）"),
+    sh=("=q2_sh", "Verified", "＝In 頁 q2_sh（2Q27 non-GAAP 稀釋股數 199.295 百萬股）", "前一版 q1_sh 197.505；GAAP 稀釋 195.283 百萬股"),
     fc_da=("=0.03464/1.335", "=(0.01377/0.19297+0.02194/0.43678+0.03464/1.335)/3", "=0.01377/0.19297", "Derived",
            SA_CF + "：折舊攤銷 13.77／21.94／34.64 ÷ 營收 192.97／436.78／1,335（" + SA_IS + "）近三年平均", "低＝FY2026（營收大增使比例下降）、高＝FY2024"),
     fc_cx=("=0.0573/1.335", "=(0.01565/0.19297+0.03606/0.43678+0.0573/1.335)/3", "=0.03606/0.43678", "Derived",
@@ -227,6 +231,14 @@ inp("beta_u", "產業無槓桿 β（採用）：自算 US 半導體 同業中位
 inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "=(debt_v+lease_v)/(px*sh_v)", None, "Derived", "＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v)", "與 WACC 權重同一口徑")
 inp("beta_du", "β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）", "x", None, 0.3, None, "Assumed", "工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3", "取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數")
 inp("gaap_k", "GAAP 營業利益 ÷ non-GAAP 營業利益（FY2026；EBIT 換成 GAAP 口徑，股權報酬視為費用）", "x", None, "=0.44501/(a26_gp_in-a26_opx_in)", None, "Derived", SA_IS + "：FY2026 GAAP 營業利益 445.01 ÷ 公司 non-GAAP 營業利益（In 頁 a26_gp_in − a26_opx_in）", "差額主要為股權報酬（FY2026 182.64）與併購攤銷；各年沿用 FY2026 比例")
+sec("L. 2Q27 實績補列與 3Q27 指引（v0.4.0 新增；接在 In 頁末段，不移動既有列）")
+inp("q2_ninc", "2Q27 其他收益（淨；non-GAAP，扣未實現投資利得）", "US$B", None, "=0.021828-0.014423", None, "Verified", PR2 + "：其他收益 21,828 千美元，其中未實現非上市股權投資利得 14,423 千美元由公司排除於 non-GAAP", "non-GAAP 稅前＝營業利益 262,406＋7,405")
+inp("q2_ni", "2Q27 non-GAAP 淨利", "US$B", None, 0.271079, None, "Verified", PR2 + "：271,079 千美元（淨利率 50.2%）", "GAAP 156,977 千美元")
+inp("q2_sh", "2Q27 non-GAAP 稀釋股數", "十億股", None, 0.199295, None, "Verified", PR2 + "：199,295 千股", "GAAP 稀釋 195,283 千股")
+inp("q2_eps", "2Q27 non-GAAP 稀釋 EPS", "US$", None, 1.36, None, "Verified", PR2 + "：1.36（GAAP 0.80）", WS247 + "：共識 1.28")
+inp("q3_rev", "3Q27 營收指引（中點；截至 2027-01-30）", "US$B", 0.645, 0.650, 0.655, "Interested-party", PR2 + "：6.45–6.55 億美元（季增約 20%）", QTR + "：同值")
+inp("q3_gm", "3Q27 non-GAAP 毛利率指引（中點）", "%", 0.65, 0.66, 0.67, "Interested-party", PR2 + "：65.0–67.0%（GAAP 62.0–64.0%）", "只作參考；2H27 毛利率見 gm_h2")
+inp("q3_opx", "3Q27 non-GAAP 營業費用指引（中點）", "US$B", 0.100, 0.1025, 0.105, "Interested-party", PR2 + "：1.00–1.05 億美元（GAAP 2.04–2.09 億美元）", "只作參考；2H27 營業費用見 g_opx27")
 
 r = 4
 import os as _tdb_os, sys as _tdb_sys; _tdb_sys.path.insert(0, _tdb_os.path.join(_tdb_os.path.dirname(_tdb_os.path.dirname(_tdb_os.path.abspath(__file__))), "tools", "textdb")); import textdb_inputs as _tdb
@@ -254,27 +266,27 @@ def defname(name, ref):
 # ---------------- Q：實績與 FY2027 錨點 ----------------
 Q = wb.create_sheet("Q")
 Q["A1"] = "Q — 實績與 FY2027 錨點（十億美元；EPS 為美元；股數為十億股；non-GAAP）。藍字＝輸入；黑字＝公式。FY2027＝2026-05-03～2027-05-01"
-Q["A2"] = "FY2027 錨點＝1Q27 實績＋2Q27 指引中點＋2H27（全年營收＝FY2026 ×（1＋85%）減 1H；毛利率 gm_h2；營業費用＝FY2026 ×（1＋50%）減 1H）。產品線拆分（光學、其他 IC 與 IP）為假設，AEC 為殘差。2Q27 財報（約 2026-12 初）公布後以實績取代 2Q"
-hdr(Q, 3, ["項目", "FY2025A", "FY2026A", "1Q27（實績）", "2Q27（指引）", "2H27（推導）", "FY2027 錨點", "標記", "說明"])
+Q["A2"] = "FY2027 錨點＝1Q27、2Q27 實績＋2H27（全年營收＝FY2026 ×（1＋85%）減 1H；毛利率 gm_h2；營業費用＝FY2026 ×（1＋50%）減 1H）。產品線拆分（光學、其他 IC 與 IP）為假設，AEC 為殘差。v0.4.0（2026-12-18）起 2Q27 為實績（8-K 2026-12-01）；3Q27 指引（營收 6.45–6.55 億美元）列於 In 頁 L 節與本頁第 33 列"
+hdr(Q, 3, ["項目", "FY2025A", "FY2026A", "1Q27（實績）", "2Q27（實績）", "2H27（推導）", "FY2027 錨點", "標記", "說明"])
 def qrow(r, label, vals, fmt="#,##0.000", tag="Verified", note=""):
     Q.cell(r, 1, label)
     for col, v in vals.items():
         c = Q[f"{col}{r}"]; c.value = v; c.number_format = fmt
     Q.cell(r, 8, tag); Q.cell(r, 9, note)
-qrow(4, "營收", {"B": "=a25_rev_in", "C": "=a26_rev_in", "D": "=q1_rev", "E": "=q2_rev", "F": "=G4-D4-E4", "G": "=C4*(1+g27)"}, tag="Verified／Interested-party（指引）", note="2H27＝全年指引 − 1Q27 − 2Q27")
+qrow(4, "營收", {"B": "=a25_rev_in", "C": "=a26_rev_in", "D": "=q1_rev", "E": "=q2_rev", "F": "=G4-D4-E4", "G": "=C4*(1+g27)"}, tag="Verified／Interested-party（指引）", note="2H27＝全年指引 − 1Q27 − 2Q27（2Q27 為實績）")
 qrow(5, "毛利（non-GAAP）", {"B": "=a25_gp_in", "C": "=a26_gp_in", "D": "=q1_gp", "E": "=E4*q2_gm", "F": "=F4*gm_h2", "G": "=D5+E5+F5"}, tag="Verified／Derived")
 qrow(6, "毛利率", {c: f"={c}5/{c}4" for c in "BCDEFG"}, fmt="0.0%", tag="Derived")
 qrow(7, "營業費用（non-GAAP）", {"B": "=a25_opx_in", "C": "=a26_opx_in", "D": "=q1_opx", "E": "=q2_opx", "F": "=G7-D7-E7", "G": "=C7*(1+g_opx27)"}, tag="Verified／Interested-party（指引）", note="2H27＝全年（年增約 50%）− 1H")
 qrow(8, "營業費用率", {c: f"={c}7/{c}4" for c in "BCDEFG"}, fmt="0.0%", tag="Derived")
 qrow(9, "營業利益（non-GAAP）", {c: f"={c}5-{c}7" for c in "BCDEFG"}, tag="Derived")
-qrow(10, "其他收益（淨）", {"B": "=a25_ninc_in", "C": "=a26_ninc_in", "D": "=q1_ninc", "E": "=q_oth", "F": "=2*q_oth", "G": "=D10+E10+F10"}, tag="Verified／Assumed")
+qrow(10, "其他收益（淨）", {"B": "=a25_ninc_in", "C": "=a26_ninc_in", "D": "=q1_ninc", "E": "=q2_ninc", "F": "=2*q_oth", "G": "=D10+E10+F10"}, tag="Verified／Assumed")
 qrow(11, "稅前利益", {c: f"={c}9+{c}10" for c in "BCDEFG"}, tag="Derived")
-qrow(12, "所得稅（non-GAAP）", {"B": "=B11-a25_ni_in", "C": "=C11-a26_ni_in", "D": "=D11-q1_ni", "E": "=E11*tx27", "F": "=F11*tx27", "G": "=D12+E12+F12"}, tag="Derived", note="實績＝稅前 − 淨利（推導）")
+qrow(12, "所得稅（non-GAAP）", {"B": "=B11-a25_ni_in", "C": "=C11-a26_ni_in", "D": "=D11-q1_ni", "E": "=E11-q2_ni", "F": "=F11*tx27", "G": "=D12+E12+F12"}, tag="Derived", note="實績＝稅前 − 淨利（推導）")
 qrow(13, "有效稅率", {c: f"={c}12/{c}11" for c in "BCDEFG"}, fmt="0.0%", tag="Derived")
 qrow(14, "淨利（non-GAAP）", {"B": "=a25_ni_in", "C": "=a26_ni_in", "D": "=q1_ni", "E": "=E11-E12", "F": "=F11-F12", "G": "=D14+E14+F14"}, tag="Verified／Derived")
 qrow(15, "淨利率", {c: f"={c}14/{c}4" for c in "BCDEFG"}, fmt="0.0%", tag="Derived", note="公司 FY2027 non-GAAP 淨利率目標約 50%")
-qrow(16, "稀釋股數（non-GAAP）", {"B": "=a25_sh_in", "C": "=a26_sh_in", "D": "=q1_sh", "G": "=sh_27"}, tag="Verified／Assumed")
-qrow(17, "EPS（non-GAAP）", {"B": "=B14/B16", "C": "=C14/C16", "D": "=D14/D16", "G": "=G14/G16"}, fmt="0.00", tag="Derived", note="公司揭露：FY2025 0.70、FY2026 3.46、1Q27 1.20")
+qrow(16, "稀釋股數（non-GAAP）", {"B": "=a25_sh_in", "C": "=a26_sh_in", "D": "=q1_sh", "E": "=q2_sh", "G": "=sh_27"}, tag="Verified／Assumed")
+qrow(17, "EPS（non-GAAP）", {"B": "=B14/B16", "C": "=C14/C16", "D": "=D14/D16", "E": "=E14/E16", "G": "=G14/G16"}, fmt="0.00", tag="Derived", note="公司揭露：FY2025 0.70、FY2026 3.46、1Q27 1.20、2Q27 1.36")
 qrow(18, "光學營收（光 DSP、矽光 PIC、ZeroFlap 光學）", {"C": "=opt_26", "G": "=opt_27"}, tag="Assumed／Interested-party")
 qrow(19, "其他 IC 與 IP（＝FY2026 營收 × oth_s × 成長）", {"C": "=C4*oth_s", "G": "=C19*(1+g_oth)"}, tag="Assumed")
 qrow(20, "AEC（＝營收 − 光學 − 其他；殘差）", {"C": "=C4-C18-C19", "G": "=G4-G18-G19"}, tag="Derived")
@@ -288,7 +300,10 @@ Q.cell(28, 1, "營業費用彈性（營業費用年增 ÷ 營收年增；In 頁 
 Q.cell(29, 1, "1Q27 EPS（模型）vs 公司揭露 1.20"); Q["B29"] = "=D17/q1_eps-1"
 Q.cell(30, 1, "FY2027 AEC 年增"); Q["B30"] = "=G20/C20-1"
 Q.cell(31, 1, "2H27 每季平均營收 ÷ 2Q27 − 1"); Q["B31"] = "=F4/2/E4-1"
-for rr in range(24, 32): Q[f"B{rr}"].number_format = "0.0%" if rr != 28 else "0.00"
+Q.cell(32, 1, "2Q27 EPS（模型）vs 公司揭露 1.36"); Q["B32"] = "=E17/q2_eps-1"
+Q.cell(33, 1, "4Q27 隱含營收（＝2H27 − 3Q27 指引中點；十億美元）"); Q["B33"] = "=F4-q3_rev"
+for rr in range(24, 33): Q[f"B{rr}"].number_format = "0.0%" if rr != 28 else "0.00"
+Q["B33"].number_format = "#,##0.000"
 for nm, rr in (("rev", 4), ("gp", 5), ("opx", 7), ("ninc", 10), ("tx", 13), ("ni", 14), ("sh", 16), ("eps", 17)):
     for y, col in ((25, "B"), (26, "C"), (27, "G")):
         defname(f"a{y}_{nm}", f"Q!${col}${rr}")
@@ -374,7 +389,7 @@ def engine(ws, r0, title, **over):
 
 # ---------------- PL ----------------
 PL = wb.create_sheet("PL")
-PL["A1"] = "PL — Credo 損益（US$B；non-GAAP）。FY2025A、FY2026A 實績、FY2027 錨點（1Q27 實績＋2Q27 指引＋2H27 依全年指引），FY2028 起為模型。FY(t) 截至 t 年 4 月底／5 月初。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2027 三情境相同；FY2028 起光學可插拔市場讀同字母網通 CPO 情境，FY2028 只有 4/12 落在 CY2028，顆數情境 B、C 的差異主要在 FY2029"
+PL["A1"] = "PL — Credo 損益（US$B；non-GAAP）。FY2025A、FY2026A 實績、FY2027 錨點（1Q27、2Q27 實績＋2H27 依全年指引），FY2028 起為模型。FY(t) 截至 t 年 4 月底／5 月初。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2027 三情境相同；FY2028 起光學可插拔市場讀同字母網通 CPO 情境，FY2028 只有 4/12 落在 CY2028，顆數情境 B、C 的差異主要在 FY2029"
 PB = {}; r0 = 60
 SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85；網通 CPO 情境 B", "C": "情境 C：CY2028–29 顆數 ×0.6；網通 CPO 情境 C（替代慢）"}
 for s in SC:
@@ -581,7 +596,7 @@ def rec(label, ref, getter, src, note="", fmt="#,##0.00", pt=False, gap=True):
     RC.cell(rr_, 9, src); RC.cell(rr_, 10, note); rr_ += 1
 pl = lambda key, y: (lambda s: f"=PL!{FC[y]}{PB[s][key]}")
 RC.cell(rr_, 1, "A. 共識與指引（校準未使用共識）").font = BOLD; rr_ += 1
-rec("2Q27 營收（指引中點）vs 共識", "=cons_q2", lambda s: "=Q!E4", "Yahoo（17 家）", "指引 5.25–5.35")
+rec("2Q27 營收（實績）vs 財報前共識", "=cons_q2", lambda s: "=Q!E4", "Yahoo（17 家）", "實績 5.40；指引 5.25–5.35")
 rec("FY2027 營收 vs 共識", "=cons_rev27", pl("rev", 2027), "Yahoo（19 家；2.47–2.58）", "錨點＝公司「年增逾 85%」下緣")
 rec("FY2027 EPS vs 共識", "=cons_eps27", pl("eps", 2027), "Yahoo（20 家；5.98–6.64）", "")
 rec("FY2027 淨利率 vs 公司目標約 50%", 0.5, pl("nim", 2027), "公司 1Q27 法說", "", fmt="0.0%", pt=True)
@@ -600,7 +615,7 @@ rec("FY2026 EPS（模型）vs 公司揭露 3.46", "=a26_eps_in", pl("eps", 2026)
 rec("FY2027 營業費用彈性（Derived）", None, lambda s: "=Q!B28", "Q 頁", "", fmt="0.00")
 RC.cell(rr_, 1, "D. 預留").font = BOLD; rr_ += 1
 RC.cell(rr_, 1, "R4 產業部署路徑（markets/deploy_path/，尚未建立）：上線後以 Credo 營收 ÷ 部署 GW 計算每 GW 營收"); RC.cell(rr_, 10, "預留列：本版無數值"); rr_ += 1
-RC.cell(rr_, 1, "2Q27 財報（約 2026-12 初）：公布後以實績取代 Q 頁 2Q 指引，並更新全年指引"); RC.cell(rr_, 10, "預留列：本版無數值"); rr_ += 1
+RC.cell(rr_, 1, "2Q27 財報（2026-12-01）已滾入（v0.4.0）：Q 頁 2Q 改實績；全年說法仍為年增逾 85%；3Q27 指引 6.45–6.55 億美元"); RC.cell(rr_, 10, "已處理：本列無數值"); rr_ += 1
 RECON_END = rr_ - 1
 RC.column_dimensions["A"].width = 70
 for c in "BCDEFGH": RC.column_dimensions[c].width = 12
@@ -623,8 +638,10 @@ srcs = [("公司：4Q26 與 FY2026 實績、1Q27 指引（8-K 附件 99.1）", P
         ("資料商：companiesmarketcap 年底 P/E", CMC),
         ("資料商：StockAnalysis 會計年度末 P/E", "https://stockanalysis.com/stocks/crdo/financials/ratios/"),
         ("市場層：markets/network、tsmc 成品（本 repo，唯讀）", ""),
-        ("待補（人工）：2Q27 財報；產品線營收拆分（AEC、光學、IC、IP）；客戶名稱第一手出處；AEC 市場份額第一手來源；共識 FY2028 是否含 OECD 最低稅；P/E 第二來源；前瞻 P/E 歷史（Bloomberg）", "未找到"),
-        ("SemiAnalysis", "未使用")]
+        ("待補（人工）：產品線營收拆分（AEC、光學、IC、IP）；客戶名稱第一手出處；AEC 市場份額第一手來源；共識 FY2028 是否含 OECD 最低稅；P/E 第二來源；前瞻 P/E 歷史（Bloomberg）", "未找到"),
+        ("SemiAnalysis", "未使用"),
+        ("公司：2Q27 實績、3Q27 指引（8-K 附件 99.1，2026-12-01；v0.4.0 新增）", PR2), ("公司：2Q27 10-Q（終端客戶占比、租賃負債；v0.4.0 新增）", Q10),
+        ("二手：2Q27 法說摘要（Quartr；全年年增逾 85%、ZR 光學占比壓毛利率；v0.4.0 新增）", QTR), ("共識：24/7 Wall St.（FY2028 營收與 EPS 共識、目標價，2026-12-15；v0.4.0 新增）", WS247)]
 for i, (a, b) in enumerate(srcs, 2): SO.cell(i, 1, a); SO.cell(i, 2, b)
 SO.column_dimensions["A"].width = 90; SO.column_dimensions["B"].width = 140
 
@@ -638,7 +655,7 @@ lines = [("Credo（CRDO）收支與估值模型 v0.2.2（AI 半導體 Project：
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("AEC：markets/network 的 AI 銅纜市場（FY 加權）× 情境顆數係數 × Credo AEC 有效份額（FY2027 錨點校準）× 份額相對值（Assumed）。光學：可插拔光模組市場 × 光學有效份額（FY2027 以公司目標逾 6 億美元校準）× 相對值（Assumed）。", False),
  ("其他 IC 與 IP：FY2026 營收 × 7%（Assumed）× 成長率。毛利率：FY2028 起為輸入路徑（Assumed）。營業費用：彈性 phi（FY2027 錨點 Derived）。稅率：FY2028 起 13–14%（Assumed，OECD 最低稅）。", False),
- ("校準：FY2027 ＝ 1Q27 實績（營收 4.79 億美元、non-GAAP EPS 1.20）＋ 2Q27 指引中點（5.30 億美元）＋ 2H27（全年年增 85% 下緣減 1H）。產品線拆分公司未揭露：光學 FY2026 為假設、FY2027 用公司目標，AEC 為殘差。不用共識（只在 Recon 對帳）。", False),
+ ("校準：FY2027 ＝ 1Q27 實績（營收 4.79 億美元、non-GAAP EPS 1.20）＋ 2Q27 實績（營收 5.40 億美元、non-GAAP EPS 1.36）＋ 2H27（全年年增 85% 下緣減 1H）。產品線拆分公司未揭露：光學 FY2026 為假設、FY2027 用公司目標，AEC 為殘差。不用共識（只在 Recon 對帳）。", False),
  ("估值：目標價（Val 第 0 節）＝0.5 × DCF（v0.3 標準版：無槓桿自由現金流 FCFF 以 WACC 折現，FY2027–FY2032 明確期＋終值，EBIT 換成 GAAP 口徑；情境權重 0.3／0.5／0.2；明細見 DCF 頁）＋0.5 × Comparable（美股高速連接晶片同業前瞻 P/E 中位數 × 12 個月後前瞻 EPS，non-GAAP）。舊法規則值情境加權保留參考（不是目標價）；市場隱含 FY2028 EPS（Val 第 4 節）；十年 P/E 規則值（只有 2025 年一個正值）× 2027 年底近 12 月 GAAP 換算 EPS；循環位置以本模型營收最高年判定。Val 第 0 節為情境加權目標價。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。客戶名稱（Amazon、xAI、Microsoft）只有券商與媒體來源；公司 10-K 只揭露未具名的客戶占比。", False),
  ("", False),
@@ -843,9 +860,9 @@ def _dpath(name, label, R, pre=""):
                 ebit={y: eb(y) for y in FY_X}, tax={y: tx(y) for y in FY_X}, ebit_note="× gaap_k；FY2030 起由淨利還原")
 DPATHS = [_dpath(s_, f"情境 {s_}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s_] }）", PB[s_], "PL!") for s_ in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 4 / 12, title="三情境 FCFF 明細（US$B；FY2027＝2026-05～2027-04，評價日後只計 2027-01～04）", stub=True,
-                      note="淨現金滾到評價日（v0.3.2）：資產負債表日 2026-08-01 → 評價日 2026-12-31；stub FCFF＝各情境 FY2027（2026-05～2027-04，含 stub 期）FCFF × stub_frac（模組預設），再扣已宣告股利 stub_div")
+                      note="淨現金滾到評價日（v0.3.2）：資產負債表日 2026-10-31（v0.4.0 起；前版 2026-08-01）→ 評價日 2026-12-31；stub FCFF＝各情境 FY2027（2026-05～2027-04，含 stub 期）FCFF × stub_frac（模組預設），再扣已宣告股利 stub_div")
 RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="0.76426-0-(0.00547+0.02074)-0",
-                             nc_note="1Q27 資產負債表（US$B）：現金及短期投資 0.764 − 租賃 0.026（無借款、無非控制權益）") + 1
+                             nc_note="2Q27 資產負債表（US$B）：現金及短期投資 0.873 − 租賃 0.025（無借款、無非控制權益）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 for _rr in range(5, 25):
@@ -1150,6 +1167,8 @@ if _CR:
         print(px1113_post.apply(wb))
         import px1120_post  # noqa: E402   v0.3.8：現價與同業報價改 2026-11-20 收盤（工作單 px1120）
         print(px1120_post.apply(wb))
+        import v040_post  # noqa: E402   v0.4.0：滾入 2Q27 實績與 3Q27 指引（2026-12-18）
+        print(v040_post.apply(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass
