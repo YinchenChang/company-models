@@ -710,7 +710,7 @@ class M:
                         if c != "A" and isinstance(v, float):
                             n += 1
                             near_max = max(near_max, abs(v) if abs(v) <= 5 else 0.0)
-                            if abs(v) > (5 if ("應接近 0" in a or "應約 0" in a) else 0.01):
+                            if abs(v) > (5 if ("應接近 0" in a or "應約 0" in a or "約為 0" in a) else 0.01):
                                 bad.append(f"{sh}!{c}{j}")
         n_chk = self.calc("表7", "核對格數", float(n), "各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數")
         n_bad = self.calc("表7", "不為 0 的核對格數", float(len(bad)), "同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數")
