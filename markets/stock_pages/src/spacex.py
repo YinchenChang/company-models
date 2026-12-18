@@ -14,6 +14,7 @@ jp = r("Val", "現價（")
 px = N("橫幅", "現價（模型用）", "Val", f"B{jp}")
 px_date = re.search(r"(\d{4}-\d\d-\d\d)", S("橫幅", "現價日", "Val", f"A{jp}")).group(1)
 px2, px2_date = latest_px(P, "SPCX")
+SAMEPX = px2_date == px_date and abs(px2 - px) < 1e-6   # 模型已接每週換價（2026-12-18 起）：現價就是最新收盤
 tp = N("橫幅", "加權目標價", "Val", f"B{r('Val', '目標價（DCF 與 Comparable 加權）')}")
 tp_dcf = N("橫幅", "現金流折現目標價", "Val", f"B{r('Val', 'DCF 目標價（情境加權）')}")
 tp_sotp = N("橫幅", "分部加總目標價", "Val", f"B{r('Val', 'Comparable 目標價')}")
@@ -88,13 +89,14 @@ ways0 = [("保守情境", tpS[2]), ("基準情境", tpS[1]), ("樂觀情境", tp
 c0 = card("c0", "圖 1｜本頁最重要的一張", "現價要成立，得相信什麼？",
           f"<b>得相信 xAI 的算力租金相對持有成本的倍數不但不下降，還要維持在 {fmt(k_px, 2)} 倍；現在是 {fmt(kB[0], 2)} 倍，公司營收指引反解是 {fmt(k_g2, 2)} 倍。</b>照指引校準且不下降，模型算出 {fmt(c_g2flat, 0)} {UN}，高於現價。模型的三個情境 {fmt(tpS[2], 1)}／{fmt(tpS[1], 1)}／{fmt(tpS[0], 1)} {UN}（保守／基準／樂觀）都遠低於現價 {fmt(px, 0)}，所以是{rate}。看空的理由：模型假設租金相對持有成本的倍數由 {fmt(kB[0], 2)} 降到 2030 年的 {fmt(kB[4], 2)}（算力供給增加後租金往成本靠攏，這是假設）；光是倍數不下降也只有 {fmt(c_kflat, 1)} {UN}。",
           hbar_chart(ways0, UN, colors=[RCOL[rating(U(v))] for _, v in ways0], ref=(px, f"現價 {fmt(px, 0)}"), ml=330),
-          f"情境目標價＝該情境的現金流折現與分部加總加權。後兩列是模型換掉租金假設後整本重算的加權目標價。長條顏色＝該數字對模型用現價（{px_date} 收盤 {fmt(px, 2)} {UN}）的評等；最新收盤是 {fmt(px2, 2)}。公司營收指引是公司自己的說法（有利害關係），模型只列為敏感度案例。",
+          f"情境目標價＝該情境的現金流折現與分部加總加權。後兩列是模型換掉租金假設後整本重算的加權目標價。長條顏色＝該數字對模型用現價（{px_date} 收盤 {fmt(px, 2)} {UN}）的評等" + ("（模型已接每週換價，就是最新收盤）。" if SAMEPX else f"；最新收盤是 {fmt(px2, 2)}。") + f"公司營收指引是公司自己的說法（有利害關係），模型只列為敏感度案例。",
           "Val 情境目標價列、結論各列；Sens 租金案例；Seg 租金 ÷ 持有成本列；Recon!B77、D79。")
 c1 = card("c1", "圖 1b", "把量換掉、把租金假設換掉，評等會變嗎？",
           f"<b>量怎麼換都不變：建得慢（新增速度低案 {fmt(c_pace_lo, 1)}、建置減半 {fmt(c_half, 1)} {UN}）或照管理層說的建得快（{fmt(c_mgmt, 1)} {UN}），都是{rate}。</b>"
-          f"會改變評等的是租金假設：{flip_txt}。<b>但模型現價已過期</b>：用最新收盤 {fmt(px2, 2)} {UN}算，會過線的只剩" + ("、".join(flips2) if flips2 else "（沒有）") + f"（放空門檻由 {fmt(px * 0.5, 1)} 變成 {fmt(px2 * 0.5, 1)} {UN}）。",
+          f"會改變評等的是租金假設：{flip_txt}。" + ("" if SAMEPX else f"<b>但模型現價已過期</b>：用最新收盤 {fmt(px2, 2)} {UN}算，會過線的只剩" + ("、".join(flips2) if flips2 else "（沒有）") + f"（放空門檻由 {fmt(px * 0.5, 1)} 變成 {fmt(px2 * 0.5, 1)} {UN}）。"),
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 2)}"), ml=300)
-          + fold(table(["讀法", f"目標價（{UN}）", f"相對模型現價 {fmt(px, 2)}", "照評等規則", f"相對最新收盤 {fmt(px2, 2)}", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt), spct(u2), rspan(rt2)] for (nm, v), u, rt, u2, rt2 in zip(cases, c_up, c_rate, c_up2, c_rate2)]), "展開各讀法的目標價與評等"),
+          + fold(table(["讀法", f"目標價（{UN}）", f"相對現價 {fmt(px, 2)}", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]) if SAMEPX else
+                 table(["讀法", f"目標價（{UN}）", f"相對模型現價 {fmt(px, 2)}", "照評等規則", f"相對最新收盤 {fmt(px2, 2)}", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt), spct(u2), rspan(rt2)] for (nm, v), u, rt, u2, rt2 in zip(cases, c_up, c_rate, c_up2, c_rate2)]), "展開各讀法的目標價與評等"),
           f"每一列都是模型換掉該項輸入後整本重算的結果（長條顏色＝該讀法的評等；相對 {px_date} 收盤 {fmt(px, 2)} {UN}）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。"
           f"「租金相對成本的倍數」＝對外出租每 GW 年營收 ÷ 每 GW 年持有成本（持有成本讀自 Tokenomics，已含折舊與資金成本）；模型假設這個倍數由 ⁠2026 年第三季校準的 {fmt(kB[0], 2)} 倍逐年下降（圖 8）。"
           f"建得快目標價較高、但錢更不夠：管理層路徑下基準情境五年自由現金流 {fmt(gate_mgmt, 0)} {MU}（模型基準 {fmt(gate[1], 0)}；建置減半 {fmt(gate_half, 0)}）。",
@@ -214,7 +216,7 @@ c7 = card("c7", "圖 7", "「量」：xAI 的算力建得多快？",
           bar_chart(YL[1:], [{"name": "年底名目算力", "y": gwB, "color": C[0]}], "GW"),
           f"量是 xAI 自己的名目算力（IT 口徑），不讀上游的產業總量。2026 年底＝公司指引中值；2027、2028 年按 2026 年第四季的投資速度年化；2029 年起新增量逐年收斂。三情境共用這條路徑。資料中心層讀數取自模型協調頁記載的 Wattonomics {w_ver} 快照值（模型不讀入）。量的高低對目標價的影響見圖 1b：建得快目標價較高、資金缺口也較大。", "Thesis 期末 SI 名目算力；Coord 資料中心層快照列。")
 c8 = card("c8", "圖 8", "租金相對成本的倍數：三個情境怎麼走？",
-          f"2026 年第四季三情境都是 {fmt(kB[0], 2)} 倍（第三季實績校準）；到 2030 年樂觀 {fmt(kA[4], 2)}、<b>基準 {fmt(kB[4], 2)}</b>、保守 {fmt(kC[4], 2)} 倍（保守＝租金只夠付持有成本）。這條路徑是全模型最承重的假設：倍數不下降，目標價是 {fmt(c_kflat, 1)} {UN}：對模型現價 {spct(c_up[4])}（{c_rate[4]}），對最新收盤 {spct(c_up2[4])}（{c_rate2[4]}）。",
+          f"2026 年第四季三情境都是 {fmt(kB[0], 2)} 倍（第三季實績校準）；到 2030 年樂觀 {fmt(kA[4], 2)}、<b>基準 {fmt(kB[4], 2)}</b>、保守 {fmt(kC[4], 2)} 倍（保守＝租金只夠付持有成本）。這條路徑是全模型最承重的假設：倍數不下降，目標價是 {fmt(c_kflat, 1)} {UN}：" + (f"對現價 {spct(c_up[4])}（{c_rate[4]}）。" if SAMEPX else f"對模型現價 {spct(c_up[4])}（{c_rate[4]}），對最新收盤 {spct(c_up2[4])}（{c_rate2[4]}）。"),
           line_chart(["2026Q4", "2027", "2028", "2029", "2030"], [{"name": "樂觀", "y": kA, "color": C[1], "dash": True, "label_pts": [4]}, {"name": "基準", "y": kB, "color": C[0], "label_pts": [0, 2, 4]}, {"name": "保守", "y": kC, "color": C[2], "dash": True, "label_pts": [4]}], "倍", ymin=0.8),
           "倍數＝對外出租每 GW 年營收 ÷ 在役機隊每 GW 年持有成本（Tokenomics 口徑，已含折舊與資金成本）；1 倍＝剛好打平。起點是 2026 年第三季實績校準，之後逐年線性走到各情境 2030 年的設定值（假設）。", "Seg 三情境的 k 列。")
 c9 = card("c9", "圖 9", "錢夠不夠？每年要再借多少？",
@@ -240,17 +242,18 @@ nchk, bad = k.checks()
 state = S("表7", "模型狀態", "Sens", f"D{r('Sens', '模型狀態')}")
 bad_txt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}（{a[:28]}…）＝{fmt(v, 2)}" for sh, c, a, v in bad[:3])
 t7 = tcard("t9", "表 7", "模型自己的核對列都通過嗎？這份資料多新？",
-           f"模型版本 {ver}，狀態 {state}；{fmt(nchk, 0)} 格核對值{bad_txt}。<b>股價是舊的：</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，{px2_date} 收盤是 {fmt(px2, 2)} {UN}；用新股價算，上檔是 {spct(up2)}，仍是{rate2}。",
-           table(["項目", "狀態"], [["模型版本與狀態", f"{ver}｜{state}"], ["核對格", f"{fmt(nchk, 0)} 格；{bad_txt}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["最新收盤", f"{px2_date} {fmt(px2, 2)} {UN}（上檔 {spct(up2)}，{rate2}）"]]),
+           f"模型版本 {ver}，狀態 {state}；{fmt(nchk, 0)} 格核對值{bad_txt}。" + (f"股價是 {px_date} 收盤 {fmt(px, 2)} {UN}，模型已接上每週換價（2026-12-18 起），同業股價也一起換。" if SAMEPX else f"<b>股價是舊的：</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，{px2_date} 收盤是 {fmt(px2, 2)} {UN}；用新股價算，上檔是 {spct(up2)}，仍是{rate2}。"),
+           table(["項目", "狀態"], [["模型版本與狀態", f"{ver}｜{state}"], ["核對格", f"{fmt(nchk, 0)} 格；{bad_txt}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}" + ("（每週換價）" if SAMEPX else "")]] + ([] if SAMEPX else [["最新收盤", f"{px2_date} {fmt(px2, 2)} {UN}（上檔 {spct(up2)}，{rate2}）"]])),
            "核對格＝模型各頁以「檢查／核對」開頭的列（不含標明應為 1 的權重合計）。", "各頁核對列；Sens 模型狀態；Val 現價；markets/prices/closes_latest.csv。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
-    f"<b>往上（放空）</b>：加權目標價要到 {fmt(px * 0.5, 1)} {UN}（對最新收盤是 {fmt(px2 * 0.5, 1)}），比現在多 {pct(need, 0)}。圖 1b 列出的讀法裡，對模型現價會過線的：" + "、".join(nm for nm, _, _, _ in flips) + "；對最新收盤只剩" + ("、".join(flips2) if flips2 else "（沒有）") + "。",
+    (f"<b>往上（放空）</b>：加權目標價要到 {fmt(px * 0.5, 1)} {UN}，比現在多 {pct(need, 0)}。圖 1b 列出的讀法裡會過線的：" + ("、".join(nm for nm, _, _, _ in flips) or "（沒有）") + "。") if SAMEPX else
+    (f"<b>往上（放空）</b>：加權目標價要到 {fmt(px * 0.5, 1)} {UN}（對最新收盤是 {fmt(px2 * 0.5, 1)}），比現在多 {pct(need, 0)}。圖 1b 列出的讀法裡，對模型現價會過線的：" + "、".join(nm for nm, _, _, _ in flips) + "；對最新收盤只剩" + ("、".join(flips2) if flips2 else "（沒有）") + "。"),
     f"<b>租金</b>：xAI 對外出租每 GW 年營收相對持有成本的倍數，是否由 {fmt(kB[0], 2)} 倍往下走。每季可由 SI 分部營收 ÷ 平均在役算力觀察。",
     "<b>營收指引</b>：公司 2027 年第一季營收是否達到指引；若達到，推論是租金起點或上線 GW 至少一項高於模型（模型對帳頁：兩者任一放大都可補足）。",
     "<b>資金</b>：新債的利率與額度、是否再發股；建置速度是否因資金受限而放慢。",
     "<b>每季可觀察</b>：季報的分部營收與調整後 EBITDA、資本支出、名目算力、Starlink 訂戶數。"])
-pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
-    f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，最新（{px2_date}）{fmt(px2, 2)} {UN}；評等不變。預設：下次換價時更新。",
+pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", ([] if SAMEPX else [
+    f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)} {UN}，最新（{px2_date}）{fmt(px2, 2)} {UN}；評等不變。預設：下次換價時更新。"]) + [
     f"<b>租金起點要不要照公司營收指引校準。</b>照指引校準，目標價 {fmt(c_g2, 1)} {UN}（{c_rate[5]}）；模型現在只列為檢查。預設：維持，等 2027 年第一季實績。",
     f"<b>自用算力的價值。</b>基準假設不賺不賠；只計成本是 {fmt(tp_r1, 1)} {UN}。這是判斷題，尚未決定。預設：維持。",
     f"<b>量的對照。</b>模型的資料中心層讀數是 Wattonomics {w_ver} 的舊快照。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。"], cls="pend")
@@ -263,19 +266,19 @@ limits = box("模型的已知限制", [
 sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 
 # ───────── 橫幅、重點觀察 ─────────
-banner = (f"<p>SpaceX 現價 {fmt(px, 2)} {UN}（{px_date}；最新 {fmt(px2, 2)}），模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 1)}、分部加總 {fmt(tp_sotp, 1)}，連樂觀情境 {fmt(tpS[0], 1)} 都遠低於現價。"
+banner = (f"<p>SpaceX 現價 {fmt(px, 2)} {UN}（{px_date}" + ("" if SAMEPX else f"；最新 {fmt(px2, 2)}") + f"），模型加權目標價 <b>{fmt(tp, 1)} {UN}（{spct(up)}）</b>，{rate}。現金流折現 {fmt(tp_dcf, 1)}、分部加總 {fmt(tp_sotp, 1)}，連樂觀情境 {fmt(tpS[0], 1)} 都遠低於現價。"
           f"五年自由現金流 {fmt(gate[1], 0)} {MU}，要舉債。</p>")
 assert textlen(banner) <= 200, textlen(banner)
-obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 1)} {UN}，比現價低 {pct(-up, 1)}；用最新股價 {fmt(px2, 2)} {UN}算是 {spct(up2)}，也是{rate2}。連樂觀情境 {fmt(tpS[0], 1)} 都遠低於現價。",
-       f"<b>為什麼看空：模型假設算力租金會往成本靠攏。</b>租金相對成本的倍數由 {fmt(kB[0], 2)} 降到 2030 年 {fmt(kB[4], 2)}；不下降是 {fmt(c_kflat, 1)} {UN}（對模型現價{c_rate[4]}、對最新收盤{c_rate2[4]}）；照公司營收指引校準且不下降是 {fmt(c_g2flat, 0)} {UN}（{c_rate[6]}）。",
+obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 1)} {UN}，比現價低 {pct(-up, 1)}" + ("" if SAMEPX else f"；用最新股價 {fmt(px2, 2)} {UN}算是 {spct(up2)}，也是{rate2}") + f"。連樂觀情境 {fmt(tpS[0], 1)} 都遠低於現價。",
+       f"<b>為什麼看空：模型假設算力租金會往成本靠攏。</b>租金相對成本的倍數由 {fmt(kB[0], 2)} 降到 2030 年 {fmt(kB[4], 2)}；不下降是 {fmt(c_kflat, 1)} {UN}（" + (c_rate[4] if SAMEPX else f"對模型現價{c_rate[4]}、對最新收盤{c_rate2[4]}") + f"）；照公司營收指引校準且不下降是 {fmt(c_g2flat, 0)} {UN}（{c_rate[6]}）。",
        f"<b>量換了，評等不變。</b>算力建得慢（{fmt(c_pace_lo, 1)}、{fmt(c_half, 1)} {UN}）或建得快（{fmt(c_mgmt, 1)} {UN}）都是{rate}；建得快資金缺口更大（五年 {fmt(gate_mgmt, 0)} {MU}）。",
        f"<b>錢不夠。</b>基準情境 2026–2030 年自由現金流合計 {fmt(gate[1], 0)} {MU}，2027 年起舉債；三個情境都需要舉債。股價要成立，2028–2032 年營收與營業利益要是模型的 {fmt(ir, 1)} 倍。",
        "<b>最需要觀察：</b>xAI 分部每季營收對算力投資的比例（租金有沒有往成本靠）；2027 年第一季營收對公司指引；Starlink 訂戶與現金流；新增舉債的金額。"]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
-tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤；最新 {fmt(px2, 2)}"), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "現金流折現目標價 ÷ 現價 − 1"), 0)),
+tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤" + ("（每週換價）" if SAMEPX else f"；最新 {fmt(px2, 2)}")), ("加權目標價", fmt(tp, 1), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 1), UN, spct(calc("橫幅", "現金流折現相對現價", U(tp_dcf), "現金流折現目標價 ÷ 現價 − 1"), 0)),
          ("分部加總", fmt(tp_sotp, 1), UN, spct(calc("橫幅", "分部加總相對現價", U(tp_sotp), "分部加總目標價 ÷ 現價 − 1"), 0)), ("五年自由現金流", fmt(gate[1], 0), MU, "基準情境 2026–2030 年"), ("變成放空的目標價", fmt(px * 0.5, 1), UN, f"還差 {pct(need, 0)}")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：美元"
+sub = f"個股閱讀頁 v2.1（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修；12-18 起現價接上每週換價）｜模型 {ver}｜現價日 {px_date}｜金額：美元"
 foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")

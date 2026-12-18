@@ -3,14 +3,14 @@
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "現價（模型用）",
-  "value": 127.79,
+  "value": 144.759995,
   "source": "Val!B9"
  },
  {
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "現價日",
-  "value": "現價（2026-11-20 收盤）",
+  "value": "現價（2026-12-11 收盤）",
   "source": "Val!A9"
  },
  {
@@ -24,21 +24,21 @@
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 32.8761007086035,
+  "value": 32.7059956148284,
   "source": "Val!B8"
  },
  {
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "現金流折現目標價",
-  "value": 22.5669729167369,
+  "value": 22.5589736473437,
   "source": "Val!B6"
  },
  {
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "分部加總目標價",
-  "value": 43.18522850047,
+  "value": 42.8530175823131,
   "source": "Val!B7"
  },
  {
@@ -52,14 +52,14 @@
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "上檔（對模型用現價）",
-  "value": -0.7427333851740864,
+  "value": -0.7740674444287705,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "上檔（對最新收盤）",
-  "value": -0.7728923608445586,
+  "value": -0.7740674444287705,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -73,70 +73,70 @@
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "SpaceX（Nasdaq: SPCX，含 xAI）個股模型 v0.2.13（2026-12-07；build_id spacex-v0.2.13-3ac3524ae6；v0.2.13 Gemini G-A01 第 20 批〔會改值〕：淨現金橋加計非營業投資 0.950〔10-Q 附註 7、8〕、Apollo GPU 融資租賃 8-K 寫入 r_debt 說明並新增新債利率 8.28% 敏感度；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 v22.0，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表",
+  "value": "SpaceX（Nasdaq: SPCX，含 xAI）個股模型 v0.2.13（2026-12-07；build_id spacex-v0.2.13-827f574875；v0.2.13 Gemini G-A01 第 20 批〔會改值〕：淨現金橋加計非營業投資 0.950〔10-Q 附註 7、8〕、Apollo GPU 融資租賃 8-K 寫入 r_debt 說明並新增新債利率 8.28% 敏感度；v0.2.12 外部稽核優化第三波〔會改值〕：同業 EV／EBITDA 換價改為分離淨負債〔W3-7〕、Tokenomics 快照 v21.10 → v22.0〔W3-5，所讀名稱數值相同〕，現價不變；v0.2.11 只換現價與同業倍數為 2026-11-20 收盤〔工作單 px1120〕；v0.2.10 只換現價與同業倍數為 2026-11-13 收盤〔工作單 px1113〕；v0.2.9 只改 Coord 頁：改讀 Wattonomics v0.3.3〔xai 2025 年底 GW 吸收公司揭露 0.8 GW〕，名目算力 C0 改「無可比實績（層級值吸收公司揭露）」，對帳中 1→0〔估值不讀層級 GW，數值不變〕；v0.2.8 只改展示層與新增頁〔版面 v1.3、RevDCF、Coord 三層協調；數值不變〕；v0.2.7 依驗收報告：評價股數計入 RSU 與選擇權〔庫藏股法〕、同業統一為 2026-11-06 NTM 口徑、Sens 加融資受限案〔目標價會變〕；v0.2.6 補治理與揭露〔數值不變〕；v0.2.5 只換現價為 2026-11-05 收盤 123.62，目標價不變；v0.2.4 只改展示層：README 頁新增命題分項、白話重點、命題回覆，供 HTML 新版面；v0.2.2／v0.2.3 換 Tokenomics 快照 v21.9／v21.10、外部稽核優化 W3-5〔2026-11-23〕換 v22.0，基準數值同 v0.2.1；2026Q3＋424B4 原文＋2026Q3 法說指引）— 命題模組＋官方營收分部 → 損益表",
   "source": "README!A1"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價 樂觀",
-  "value": 51.0975257108039,
+  "value": 50.913054341345,
   "source": "Val!B20"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價 基準",
-  "value": 31.5334421110085,
+  "value": 31.363812740735,
   "source": "Val!C20"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價 保守",
-  "value": 17.3399929015928,
+  "value": 17.1833026364985,
   "source": "Val!D20"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 樂觀",
-  "value": 40.0679797659245,
+  "value": 40.0537769499167,
   "source": "Val!B132"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 基準",
-  "value": 21.2976334183734,
+  "value": 21.2900840891931,
   "source": "Val!C132"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "現金流折現每股（12 個月後） 保守",
-  "value": 7.60464506427651,
+  "value": 7.60194946107207,
   "source": "Val!D132"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "分部加總每股 樂觀",
-  "value": 62.1270716556834,
+  "value": 61.7723317327734,
   "source": "Val!B158"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "分部加總每股 基準",
-  "value": 41.7692508036437,
+  "value": 41.437541392277,
   "source": "Val!C158"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "分部加總每股 保守",
-  "value": 27.0753407389091,
+  "value": 26.764655811925,
   "source": "Val!D158"
  },
  {
@@ -241,84 +241,84 @@
   "page": "SpaceX",
   "fig": "圖1",
   "label": "自用 AI 只計成本的目標價",
-  "value": 21.4516946504386,
+  "value": 21.2704270474373,
   "source": "Val!B24"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：SI 名目算力新增速度（只動 pace，不動 Q4）：低 的加權目標價",
-  "value": 32.1174123221718,
+  "value": 31.9475760091725,
   "source": "Sens!D15"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：融資受限：FY2027 起建置速度減半 的加權目標價",
-  "value": 27.7065597231724,
+  "value": 27.538286044325,
   "source": "Sens!D97"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：管理層路徑：2027 年底 13 GW 的加權目標價",
-  "value": 43.8495307504529,
+  "value": 43.6755378808075,
   "source": "Sens!D9"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：k 不收斂（三情境 k 維持 2026Q3 校準值 k0）：高 的加權目標價",
-  "value": 64.649270157511,
+  "value": 64.4679073669154,
   "source": "Sens!D71"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：G2 校準：k0 使 2027Q1 合併營收＝35 的加權目標價",
-  "value": 46.3014711681317,
+  "value": 46.1266092637829,
   "source": "Sens!D11"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：G2 校準＋k 不收斂 的加權目標價",
-  "value": 236.834412394609,
+  "value": 236.59204189342,
   "source": "Sens!D12"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：Tokenomics IF_HoldEcon 四世代同時：高 的加權目標價",
-  "value": 70.1469821411295,
+  "value": 69.9636706702952,
   "source": "Sens!D66"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：Tokenomics IF_HoldEcon 四世代同時：低 的加權目標價",
-  "value": 15.0450684647801,
+  "value": 14.8812813706913,
   "source": "Sens!D65"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：WACC：低 的加權目標價",
-  "value": 36.6017850767243,
+  "value": 36.4303598154185,
   "source": "Sens!D49"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "敏感度：WACC：高 的加權目標價",
-  "value": 29.789535065463,
+  "value": 29.6205236698957,
   "source": "Sens!D50"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "建置減半的五年自由現金流（基準）",
-  "value": -86.1408409713088,
+  "value": -86.1408409713087,
   "source": "Sens!H97"
  },
  {
@@ -332,112 +332,112 @@
   "page": "SpaceX",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.7427333851740864,
+  "value": -0.7740674444287705,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：算力新增速度低案 上檔",
-  "value": -0.748670378572879,
+  "value": -0.7793065963481658,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：融資受限，2027 年起建置速度減半 上檔",
-  "value": -0.783186792994973,
+  "value": -0.8097659091220264,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：管理層路徑（2027 年底 13 GW） 上檔",
-  "value": -0.6568625811843423,
+  "value": -0.6982900014551154,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：相對成本的倍數不下降 上檔",
-  "value": -0.4940975807378434,
+  "value": -0.5546566068414454,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：照 2027 年第一季營收指引校準 上檔",
-  "value": -0.6376753175668542,
+  "value": -0.6813580349751815,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：照指引校準且倍數不下降 上檔",
-  "value": 0.8533094326207762,
+  "value": 0.6343744823521167,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "自用算力只計成本、不計價值 上檔",
-  "value": -0.8321332291224774,
+  "value": -0.853064190507624,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔（對最新收盤）",
-  "value": -0.7728923608445586,
+  "value": -0.7740674444287705,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：算力新增速度低案 上檔（對最新收盤）",
-  "value": -0.7781333694977552,
+  "value": -0.7793065963481658,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：融資受限，2027 年起建置速度減半 上檔（對最新收盤）",
-  "value": -0.8086034769262571,
+  "value": -0.8097659091220264,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "量：管理層路徑（2027 年底 13 GW） 上檔（對最新收盤）",
-  "value": -0.6970880611701258,
+  "value": -0.6982900014551154,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：相對成本的倍數不下降 上檔（對最新收盤）",
-  "value": -0.5534037552466688,
+  "value": -0.5546566068414454,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：照 2027 年第一季營收指引校準 上檔（對最新收盤）",
-  "value": -0.6801500914107403,
+  "value": -0.6813580349751815,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "租金：照指引校準且倍數不下降 上檔（對最新收盤）",
-  "value": 0.6360487743496328,
+  "value": 0.6343744823521167,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "圖1",
   "label": "自用算力只計成本、不計價值 上檔（對最新收盤）",
-  "value": -0.8518119964674038,
+  "value": -0.853064190507624,
   "source": "本頁計算：目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -934,7 +934,7 @@
   "page": "SpaceX",
   "fig": "圖1",
   "label": "現價成立所需的租金倍數（不下降、維持同一值）",
-  "value": 2.950617320869683,
+  "value": 3.245561704137158,
   "source": "Recon!B77"
  },
  {
@@ -948,28 +948,28 @@
   "page": "SpaceX",
   "fig": "圖2",
   "label": "共識 ÷ 模型目標價",
-  "value": 7.451309453371173,
+  "value": 7.49006398964153,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價相對現價 樂觀",
-  "value": -0.6001445675655067,
+  "value": -0.6482933400118935,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價相對現價 基準",
-  "value": -0.7532401431175484,
+  "value": -0.7833392247579519,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "表2",
   "label": "情境目標價相對現價 保守",
-  "value": -0.8643086868957446,
+  "value": -0.8812979881872854,
   "source": "本頁計算：情境目標價 ÷ 現價 − 1"
  },
  {
@@ -997,413 +997,413 @@
   "page": "SpaceX",
   "fig": "圖3",
   "label": "自用 AI 讀法 1（只計成本） 低",
-  "value": -0.347498815611523,
+  "value": -0.349647468374465,
   "source": "Sens!B110"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "2026Q4 合併資本支出指引（G1；同時動 FY2027–28 pace） 低",
-  "value": -0.0156834617505361,
+  "value": -0.0157594475082582,
   "source": "Sens!B111"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "2026Q4 合併資本支出指引（G1；同時動 FY2027–28 pace） 高",
-  "value": 0.0156834617505359,
+  "value": 0.0157594475082576,
   "source": "Sens!C111"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "2026 年底名目算力指引（G1） 低",
-  "value": -0.0335905413360794,
+  "value": -0.0337532828375572,
   "source": "Sens!B112"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "2026 年底名目算力指引（G1） 高",
-  "value": 0.0320974239605885,
+  "value": 0.0322529317183462,
   "source": "Sens!C112"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "管理層路徑：2027 年底 13 GW（G3） 高",
-  "value": 0.333781373256889,
+  "value": 0.335398512100505,
   "source": "Sens!C113"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "k0 以 2026Q2 校準（G4） 低",
-  "value": -0.153793279389891,
+  "value": -0.154538389246577,
   "source": "Sens!B114"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "G2 校準：k0 使 2027Q1 合併營收＝35（情境 B） 高",
-  "value": 0.408362615096106,
+  "value": 0.41034108262614,
   "source": "Sens!C115"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "G2 校準後 k 不收斂（每 GW 年營收相對持有成本的倍數不下降） 高",
-  "value": 6.20384739339331,
+  "value": 6.233904287144,
   "source": "Sens!C116"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "對外出租占比 低",
-  "value": 0.0118422814971137,
+  "value": 0.0118996491474344,
   "source": "Sens!B117"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "對外出租占比 高",
-  "value": -0.0170035402024231,
+  "value": -0.0170859124567196,
   "source": "Sens!C117"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 名目算力新增速度（只動 pace，不動 Q4） 低",
-  "value": -0.0230772010694416,
+  "value": -0.0231890083576007,
   "source": "Sens!B118"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 名目算力新增速度（只動 pace，不動 Q4） 高",
-  "value": 0.0230774751404599,
+  "value": 0.0231892837564722,
   "source": "Sens!C118"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "自建機房比例 低",
-  "value": 0.0606211064599307,
+  "value": 0.0609148074690233,
   "source": "Sens!B119"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "自建機房比例 高",
-  "value": -0.0377523304870384,
+  "value": -0.0379352353889846,
   "source": "Sens!C119"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "情境 B 的 FY2030 k 低",
-  "value": -0.204199793870863,
+  "value": -0.205189117295187,
   "source": "Sens!B120"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "情境 B 的 FY2030 k 高",
-  "value": 0.204199793870863,
+  "value": 0.205189117295187,
   "source": "Sens!C120"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他 EBITDA 率 低",
-  "value": -0.029263842728161,
+  "value": -0.0294056184953493,
   "source": "Sens!B121"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他 EBITDA 率 高",
-  "value": 0.0292638427281608,
+  "value": 0.0294056184953486,
   "source": "Sens!C121"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他收入 FY2027 年增 低",
-  "value": -0.0226214557514763,
+  "value": -0.0227310558829539,
   "source": "Sens!B122"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他收入 FY2027 年增 高",
-  "value": 0.0298940804877494,
+  "value": 0.0300389160937928,
   "source": "Sens!C122"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他收入長期成長 低",
-  "value": -0.00411359449524262,
+  "value": -0.0041335241184377,
   "source": "Sens!B123"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他收入長期成長 高",
-  "value": 0.00678275275694085,
+  "value": 0.00681561388504637,
   "source": "Sens!C123"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "在建工程屬 SI 比例（折舊） 低",
-  "value": 0.00868601719665363,
+  "value": 0.00872809874813174,
   "source": "Sens!B124"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "在建工程屬 SI 比例（折舊） 高",
-  "value": -0.00153282656411458,
+  "value": -0.00154025272025871,
   "source": "Sens!C124"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "AI IT 折舊年限 低",
-  "value": -0.0317039897862031,
+  "value": -0.0318575909022232,
   "source": "Sens!B125"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "AI IT 折舊年限 高",
-  "value": 0.0759810600563786,
+  "value": 0.0763491768039788,
   "source": "Sens!C125"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "情境 B 的 Starlink FY2027 淨增 低",
-  "value": -0.0116629286463072,
+  "value": -0.0115985058555877,
   "source": "Sens!B126"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "情境 B 的 Starlink FY2027 淨增 高",
-  "value": 0.0116629286463101,
+  "value": 0.011598505855587,
   "source": "Sens!C126"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "ARPU 年變動 低",
-  "value": -0.0195447970027753,
+  "value": -0.0195032273740998,
   "source": "Sens!B127"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "ARPU 年變動 高",
-  "value": 0.0143909743491155,
+  "value": 0.0143682495818145,
   "source": "Sens!C127"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 調整後 EBITDA 率 低",
-  "value": -0.0455239882175957,
+  "value": -0.0452937887838637,
   "source": "Sens!B128"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 調整後 EBITDA 率 高",
-  "value": 0.046294162347059,
+  "value": 0.0460600684028647,
   "source": "Sens!C128"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 資本支出占營收 低",
-  "value": 0.0393651380514772,
+  "value": 0.0395558529255853,
   "source": "Sens!B129"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 資本支出占營收 高",
-  "value": -0.0330772837855364,
+  "value": -0.033237535478414,
   "source": "Sens!C129"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "企業與政府長期成長 低",
-  "value": -0.0146355409351371,
+  "value": -0.0146582327107588,
   "source": "Sens!B130"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "企業與政府長期成長 高",
-  "value": 0.0168455581168243,
+  "value": 0.0168784422988826,
   "source": "Sens!C130"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space FY2030 調整後 EBITDA 率 低",
-  "value": -0.0084928467260591,
+  "value": -0.00853399229075191,
   "source": "Sens!B131"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space FY2030 調整後 EBITDA 率 高",
-  "value": 0.00566189781737503,
+  "value": 0.00568932819383505,
   "source": "Sens!C131"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space FY2030 資本支出占營收 低",
-  "value": 0.00357552833756181,
+  "value": 0.00359285083155259,
   "source": "Sens!B132"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space FY2030 資本支出占營收 高",
-  "value": -0.00715105667512539,
+  "value": -0.00718570166310595,
   "source": "Sens!C132"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "FY2027 客戶發射次數 低",
-  "value": 0.000760922702515154,
+  "value": 0.000764608734110883,
   "source": "Sens!B133"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "FY2027 客戶發射次數 高",
-  "value": -0.00114138405377351,
+  "value": -0.00114691310116555,
   "source": "Sens!C133"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "有效稅率 低",
-  "value": 0.0449217397535335,
+  "value": 0.0451393793854189,
   "source": "Sens!B134"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "有效稅率 高",
-  "value": -0.0577546412754224,
+  "value": -0.0580344545445133,
   "source": "Sens!C134"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "WACC 低",
-  "value": 0.113325007766078,
+  "value": 0.113874050631301,
   "source": "Sens!B135"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "WACC 高",
-  "value": -0.0938847848927753,
+  "value": -0.09433964283704,
   "source": "Sens!C135"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "β 低",
-  "value": 0.107054287503098,
+  "value": 0.107572950157039,
   "source": "Sens!B136"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "β 高",
-  "value": -0.128851381807085,
+  "value": -0.129475648281509,
   "source": "Sens!C136"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "股權風險溢酬 低",
-  "value": 0.143375521772165,
+  "value": 0.14407015558793,
   "source": "Sens!B137"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "股權風險溢酬 高",
-  "value": -0.113475696171343,
+  "value": -0.114025469651005,
   "source": "Sens!C137"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "永續成長 g 低",
-  "value": -0.00520321165415127,
+  "value": -0.005228420848989,
   "source": "Sens!B138"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "永續成長 g 高",
-  "value": 0.00539583492457552,
+  "value": 0.00542197736025463,
   "source": "Sens!C138"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高",
-  "value": 0.0749007934681574,
+  "value": 0.0752636770654598,
   "source": "Sens!C139"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 倍數：同業區間下緣／上緣 低",
-  "value": -0.0312462656796165,
+  "value": -0.0225892490052449,
   "source": "Sens!B140"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 倍數：同業區間下緣／上緣 高",
-  "value": 0.129587102864269,
+  "value": 0.153053371596789,
   "source": "Sens!C140"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 倍數 ±30%（成長型對照無依據） 低",
-  "value": -0.047607311853147,
+  "value": -0.0463844948772971,
   "source": "Sens!B141"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Connectivity 倍數 ±30%（成長型對照無依據） 高",
-  "value": 0.0476073118531499,
+  "value": 0.0463844948772965,
   "source": "Sens!C141"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "SI 其他 EV／NTM 營收（區間上緣；下緣 5×＝基準） 高",
-  "value": 0.0594752966659959,
+  "value": 0.0597634555420961,
   "source": "Sens!C142"
  },
  {
@@ -1424,259 +1424,259 @@
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Tokenomics 四個 GPU 世代的每 MW 年持有成本同時取低／高 低",
-  "value": -0.542370654046485,
+  "value": -0.544998368313107,
   "source": "Sens!B144"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Tokenomics 四個 GPU 世代的每 MW 年持有成本同時取低／高 高",
-  "value": 1.13367706720683,
+  "value": 1.1391695728894,
   "source": "Sens!C144"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Tokenomics 一致低／高成本（持有成本、營運費用、IT 與機房資本支出、IT 折舊同動） 低",
-  "value": -0.16051396719978,
+  "value": -0.161291632595744,
   "source": "Sens!B145"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Tokenomics 一致低／高成本（持有成本、營運費用、IT 與機房資本支出、IT 折舊同動） 高",
-  "value": 0.530712613595249,
+  "value": 0.533283838529384,
   "source": "Sens!C145"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "k 收斂年數 低",
-  "value": -0.0587552082298725,
+  "value": -0.0590398701383194,
   "source": "Sens!B146"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "k 收斂年數 高",
-  "value": 0.0745323913518585,
+  "value": 0.074893491817789,
   "source": "Sens!C146"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "k 不收斂（三情境 k 維持 2026Q3 校準值 k0） 高",
-  "value": 0.966451883406986,
+  "value": 0.971134226462337,
   "source": "Sens!C147"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "終值期稅率 12% 永續（舊口徑） 低",
-  "value": 0.0778741469302704,
+  "value": 0.0782514359984701,
   "source": "Sens!B148"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "終值改用 FY2032 自由現金流 高",
-  "value": 0.095700902763967,
+  "value": 0.0961645473611701,
   "source": "Sens!C149"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "機房折舊年限 低",
-  "value": -0.0175751182513912,
+  "value": -0.0176602670413474,
   "source": "Sens!B150"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "機房折舊年限 高",
-  "value": 0.0105450709508359,
+  "value": 0.0105961602248081,
   "source": "Sens!C150"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "資本支出當期折舊比例 低",
-  "value": 0.0152105693878009,
+  "value": 0.0152842621329268,
   "source": "Sens!B151"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "資本支出當期折舊比例 高",
-  "value": -0.0152105693878012,
+  "value": -0.0152842621329273,
   "source": "Sens!C151"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "X 廣告長期成長 低",
-  "value": -0.000549425978048634,
+  "value": -0.000552087903641807,
   "source": "Sens!B152"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "X 廣告長期成長 高",
-  "value": 0.000492297654965279,
+  "value": 0.000494682793158896,
   "source": "Sens!C152"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "客戶發射次數年增 低",
-  "value": 6.04568861819477e-05,
+  "value": 6.07496404141372e-05,
   "source": "Sens!B153"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "客戶發射次數年增 高",
-  "value": -6.0475926168313e-05,
+  "value": -6.07687726438266e-05,
   "source": "Sens!C153"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "每次客戶發射收入年增 低",
-  "value": 0.000169201670072061,
+  "value": 0.000170021245776253,
   "source": "Sens!B154"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "每次客戶發射收入年增 高",
-  "value": -0.000171397755180824,
+  "value": -0.000172227965225202,
   "source": "Sens!C154"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "發射與開發長期成長 低",
-  "value": 9.22405661645254e-05,
+  "value": 9.26873718167798e-05,
   "source": "Sens!B155"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "發射與開發長期成長 高",
-  "value": -7.39252399242218e-05,
+  "value": -7.42833204934179e-05,
   "source": "Sens!C155"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "股數年稀釋 低",
-  "value": 0.00787454322745162,
+  "value": 0.00785179221180954,
   "source": "Sens!B156"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "股數年稀釋 高",
-  "value": -0.00772047988956703,
+  "value": -0.00769823873122988,
   "source": "Sens!C156"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收增量 低",
-  "value": -0.00841374748116541,
+  "value": -0.00845451042639245,
   "source": "Sens!B157"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收增量 高",
-  "value": 0.0216353506658533,
+  "value": 0.0217401696678641,
   "source": "Sens!C157"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space EV／營收 低",
-  "value": -0.00594453552426344,
+  "value": -0.0059733369051983,
   "source": "Sens!B158"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "Space EV／營收 高",
-  "value": 0.0178336065727898,
+  "value": 0.0179200107155999,
   "source": "Sens!C158"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "DCF 權重 低",
-  "value": 0.125430054899045,
+  "value": 0.124099838903962,
   "source": "Sens!B159"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "DCF 權重 高",
-  "value": -0.125430054899042,
+  "value": -0.124099838903963,
   "source": "Sens!C159"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "新債利率改 Apollo GPU 融資租賃加權利率（8-K 2026-12-04） 高",
-  "value": -0.000557230780317552,
+  "value": -0.000559930573414857,
   "source": "Sens!C160"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "評價股數加入全部潛在稀釋（績效獎酬、選擇權、RSU、EchoStar 全額） 高",
-  "value": -0.104791167919363,
+  "value": -0.104485429723707,
   "source": "Sens!C161"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "評價股數不計 RSU 與選擇權（v0.2.6 口徑） 低",
-  "value": 0.0419716110011992,
+  "value": 0.0423305099439288,
   "source": "Sens!B162"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "融資受限：FY2027 起算力建置速度減半（驗收 B4） 高",
-  "value": -0.157243130237712,
+  "value": -0.158004961272619,
   "source": "Sens!C163"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "DCF 加回股權報酬 高",
-  "value": 0.204795107676106,
+  "value": 0.205787283742006,
   "source": "Sens!C164"
  },
  {
   "page": "SpaceX",
   "fig": "圖3",
   "label": "升到放空所需的目標價變動",
-  "value": 0.9435090726340005,
+  "value": 1.213049813630624,
   "source": "本頁計算：現價 × 0.5 ÷ 加權目標價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "表4",
   "label": "企業價值需放大倍數",
-  "value": 7.24048601229336,
+  "value": 8.23794104208445,
   "source": "RevDCF!B12"
  },
  {
   "page": "SpaceX",
   "fig": "表4",
   "label": "現價隱含營業利益率",
-  "value": 1.00625418667586,
+  "value": 1.14130603971461,
   "source": "RevDCF!B27"
  },
  {
@@ -1690,14 +1690,14 @@
   "page": "SpaceX",
   "fig": "表4",
   "label": "現價隱含營收倍數",
-  "value": 6.23783545734854,
+  "value": 7.07503071936154,
   "source": "RevDCF!B32"
  },
  {
   "page": "SpaceX",
   "fig": "表4",
   "label": "現價隱含 2028 營收",
-  "value": 989.809130114702,
+  "value": 1122.65385160427,
   "source": "RevDCF!B33"
  },
  {
@@ -1711,21 +1711,21 @@
   "page": "SpaceX",
   "fig": "表4",
   "label": "現價隱含折現率",
-  "value": 0.0339061759537569,
+  "value": 0.0305659652751096,
   "source": "RevDCF!B80"
  },
  {
   "page": "SpaceX",
   "fig": "表4",
   "label": "現價隱含分部加總倍數",
-  "value": 18.5935877747076,
+  "value": 20.9765266545985,
   "source": "RevDCF!B90"
  },
  {
   "page": "SpaceX",
   "fig": "表4",
   "label": "模型分部加總倍數",
-  "value": 6.55088936481475,
+  "value": 6.50650620777738,
   "source": "RevDCF!C90"
  },
  {
@@ -2033,7 +2033,7 @@
   "page": "SpaceX",
   "fig": "圖5",
   "label": "現價 ÷ 2027 年每股盈餘（基準）",
-  "value": 79.60804421842481,
+  "value": 90.17967042036899,
   "source": "本頁計算：現價 ÷ PL EPS FY2027"
  },
  {
@@ -2628,14 +2628,14 @@
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.8234057992273504,
+  "value": -0.8441629288026453,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
   "page": "SpaceX",
   "fig": "橫幅",
   "label": "分部加總相對現價",
-  "value": -0.6620609711208233,
+  "value": -0.7039719600548957,
   "source": "本頁計算：分部加總目標價 ÷ 現價 − 1"
  }
 ]
