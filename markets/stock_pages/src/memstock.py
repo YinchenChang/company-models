@@ -28,7 +28,7 @@ class MM(M):
         return self.row(fig, f"{label}（基準）", "PL", j, cols, [f"FY{2026 + i}" for i in range(len(cols))])
 
 
-def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cur="韓元", gaap="K-IFRS", fy_txt="會計年度＝日曆年；", repl=(), cal_tag="", fyq=False):
+def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cur="韓元", gaap="K-IFRS", fy_txt="會計年度＝日曆年；", repl=(), cal_tag="", fyq=False, hook=None):
     m = MM(name, relglob, unit=unit, munit=munit)
     m.tor_n = 45
     N, S, r, calc, U = m.N, m.S, m.r, m.calc, m.U
@@ -103,9 +103,11 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
           ["② 現在賺多少：已公布的獲利", f"2027 年基準每股盈餘 {fmt(eB[2], 0)} {un}；現價是它的 {fmt(pe27, 1)} 倍", f"{qn} 記憶體營業利益 {fmt(op1, 1)} {m.munit}（一年前 {fmt(op0, 1)}），利益率 {pct(opm1, 0)}{est}", "已公布的數字支持模型的 2026–2027 年"],
           ["③ 之後會掉多少：模型已假設 2028 年回落", f"一般 DRAM 合約價指數 {spct(fd28 if fyq else d28, 0)}、NAND {spct(fn28 if fyq else n28, 0)}；每股盈餘 2028 年 {spct(e28, 0)}", "沒有可對照的遠期價格；路徑是模型參照券商預估設的情境", "承重假設，沒有實證；看圖 1 的保守情境"],
           ["④ 市場怎麼定價", f"現價{pos}；現價是模型 12 個月後前瞻每股淨值的 {fmt(pb_own, 2)} 倍", f"記憶體同業前瞻股價淨值比中位數 {fmt(pb_peer, 2)} 倍（同業用各自的共識淨值，口徑和左欄不同，只看方向）", ("市場比模型的保守情境還悲觀" if px < C_ else "市場定價接近模型的保守情境" if px < B_ else "市場定價已接近樂觀情境" if px < A_ else "市場定價已超過樂觀情境")]]
+    HK = hook(m, dict(px=px, A=A_, B=B_, C=C_, pos=pos, pos2=pos2, bull=bull, fd28=(fd28 if fyq else d28), fn28=(fn28 if fyq else n28), e28=e28, eB=eB, pe27=pe27, hsh=hsh, hshr=hshr, hm27=hm27, T1=T1, alt_d=m.alt_d)) if hook else {}   # 公司專屬論述（v2.1；三星、SK 海力士不用）
+    T1 = HK.get("T1", T1)
     t1n = tcard("t1", "表 1", ("看多" if bull else "看空") + "的理由拆成四個命題：模型怎麼設、已公布的數字站在哪一邊？",
-                f"<b>{'看多不是賭合約價繼續漲' if bull else '看空的是價格，不是生意'}。</b>①②有已公布或上游的數字；③是承重假設；④是市場現在的定價。",
-                table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9), "季度獲利取自模型的季度頁（轉錄公司財報）；合約價路徑是情境設定。", f"Q!{qp}{jq}:{qc}{jq + 1}；PL 分部推導；Val!B{jp}；Coord。")
+                HK.get("t1_lead") or f"<b>{'看多不是賭合約價繼續漲' if bull else '看空的是價格，不是生意'}。</b>①②有已公布或上游的數字；③是承重假設；④是市場現在的定價。",
+                table(["命題", "模型怎麼設", "已公布的證據", "判讀"], T1, num_from=9), HK.get("t1_how") or "季度獲利取自模型的季度頁（轉錄公司財報）；合約價路徑是情境設定。", HK.get("t1_src") or f"Q!{qp}{jq}:{qc}{jq + 1}；PL 分部推導；Val!B{jp}；Coord。")
     assert 'id="c1"' in sec1 and "表 1" in sec1
     k1 = sec1.index('<div', sec1.index("</p>")) if "</p>" in sec1[:sec1.index('id="c1"')] else None
     ic = sec1.rfind("<", 0, sec1.index('id="c1"'))
@@ -174,6 +176,9 @@ def build(name, relglob, title, code, argv, unit="韓元", munit="兆韓元", cu
            f"<b>證據：</b>{qn} 記憶體營業利益 {fmt(op1, 1)} {m.munit}（一年前 {fmt(op0, 1)}）{est}；現價是 2027 年基準每股盈餘的 {fmt(pe27, 1)} 倍。",
            f"<b>承重假設是 2028 年回落多深。</b>基準：一般 DRAM 合約價 {spct(fd28 if fyq else d28, 0)}、每股盈餘 {spct(e28, 0)}；沒有實證。量（HBM）換低，目標價只變動 {spct(m.alt_d)}。",
            "<b>最需要觀察：</b>每季合約價報價是否比模型路徑更早、更深回落；HBM 單價與市占；公司法說的位元出貨與售價。"]
+    if HK.get("banner"): banner = HK["banner"]
+    if HK.get("obs"): obs = [obs[0]] + HK["obs"]
+    if HK.get("c0_add"): c0x = HK["c0_add"]; sec1 = sec1.replace("所以現價要成立，需要接近樂觀情境的價格與 HBM 路徑。", c0x, 1) if "所以現價要成立，需要接近樂觀情境的價格與 HBM 路徑。" in sec1 else sec1
     body = sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9
     for x, y in repl:
         assert x in body, x
