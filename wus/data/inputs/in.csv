@@ -24,15 +24,15 @@ ms_rk_vr,116.7,US$K,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP2026052418
 px,106.96,RMB,Interested-party,,,stockanalysis（2026-10-22 收盤 106.96；與勝宏模型同業列同日）,,股價（2026-10-22 收盤，深交所 A 股）,之後由後處理換到 11-20 收盤錨點，再由每週換價換到最新收盤,
 pe_ttm,41.12,x,Interested-party,,,https://stockanalysis.com/quote/she/002463/,,近 12 月 P/E（stockanalysis，10-22）,近 12 月 EPS 2.60,source
 fpe,20.66,x,Interested-party,,,https://stockanalysis.com/quote/she/002463/,,前瞻 P/E（stockanalysis，10-22）,勝宏模型同業列同值（002463.SZ 20.66，2026-10-22）,source
-cons_feps,=106.96/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 20.66（2026-10-22）,,共識前瞻 12 月 EPS（10-22 股價 106.96 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
+cons_feps,=px/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 20.66（2026-10-22）,,共識前瞻 12 月 EPS（10-22 股價 106.96 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,value
 cons_tp,147.52,RMB,Interested-party,,,https://stockanalysis.com/quote/she/002463/：11 位分析師平均 147.52（2026-10-22 擷取）,,市場共識目標價（賣方平均）,華泰證券 2026-11-14 目標價 121.22（原 142.56；同花順研報列表）,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；DCF 永續成長率見 M2 節 g_tv）,與勝宏模型相同,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
 fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
 fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
-fade_mA,0,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,
-fade_mB,0,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與九年平均的中點）,—,
+fade_mA,=PL!G13,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
+fade_mB,=(PL!G26+nim_avg)/2,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與九年平均的中點）,—,value
 fade_mC,=nim_avg,%,Derived,,,In 頁 nim_avg,,情境 C：FY2032 淨利率收斂目標（＝九年平均淨利率）,—,
 beta_u,1.67,x,Derived,,,自算產業 β 表（2026-11-05 22:50 計算；Yahoo Finance 含股利調整月收盤價 2021-11～2026-10，60 個月；Andy 2026-11-05 22:55 選定；與勝宏模型同一張表，滬電 002463 在樣本內）：CN PCB 同業 5 家（300476 002463 002916 002938 688183），對 上證綜指 000001.SS 迴歸、Hamada 去槓桿、現金修正後中位數 2.00；Blume 調整 0.67 × 2.00＋0.33＝1.670,,產業無槓桿 β：自算 CN PCB 同業中位數，Blume 調整（0.67β＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）。Sens 低／高＝β_u ∓ beta_du,source
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
