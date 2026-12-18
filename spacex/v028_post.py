@@ -596,7 +596,7 @@ def readme13(wb, C, RVA, PLA, CRD):
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
     put("hero", T("加權目標價 "), f'TEXT({tp},"0")', T(" 美元，比現價 "), 'TEXT(px,"0.00")', f'IF({up}<0," 低 "," 高 ")', f'TEXT(ABS({up}),"0%")', T("，評等"), rec, T("：現金流折現 "), f'TEXT({dcf},"0")',
         T(" 與分部加總 "), f'TEXT({cmpv},"0")', T(" 各占一半。xAI 算力出租撐起營收，但 AI 資本支出使五年自由現金流合計 "), f'TEXT({G_},"0")', T(" 十億美元。"))
-    put("rec", T("投資建議「"), rec, T("」的前提：自用 AI 採價值中性（讀法 2）；改為只計成本（讀法 1）時加權目標價 "), f'TEXT(Val!B{VR["tp_r1"]},"0")', T(" 美元；每 GW 年營收相對持有成本的倍數依情境路徑收斂；現價 "), 'TEXT(px,"0.00")', T(" 美元為 2026-11-20 收盤。"))
+    put("rec", T("投資建議「"), rec, T("」的前提：自用 AI 採價值中性（讀法 2）；改為只計成本（讀法 1）時加權目標價 "), f'TEXT(Val!B{VR["tp_r1"]},"0")', T(" 美元；每 GW 年營收相對持有成本的倍數依情境路徑收斂；現價 "), 'TEXT(px,"0.00")', T(f" 美元為 {_px_date()} 收盤。"))
     put("o1", T("目標價 "), f'TEXT({tp},"0")', T("＝現金流折現 "), f'TEXT({dcf},"0")', T("、分部加總 "), f'TEXT({cmpv},"0")', T(" 各半，比現價 "), f'IF({up}<0,"低 ","高 ")', f'TEXT(ABS({up}),"0%")',
         T("；市場共識 "), f'TEXT({cons},"0")', T("。三個情境（"), f'TEXT({vb("scen")},"0")', T("／"), f'TEXT({vb("scen", "C")},"0")', T("／"), f'TEXT({vb("scen", "D")},"0")', T("）都低於現價。"))
     put("o2", T("反向推算（情境 B）：要支持現價，企業價值須放大 "), f'TEXT({rv("evx")},"0.0")', T(" 倍，或 FY2028 起營收與營業利益全面放大 "), f'TEXT({rv("s1")},"0.0")', T(" 倍；分部加總隱含 "),
@@ -613,7 +613,7 @@ def readme13(wb, C, RVA, PLA, CRD):
     put("drv", T("營收推導（情境 B）：Space＝客戶發射 × 每次收入＋發射與開發；Connectivity＝平均訂戶 × ARPU ×（含 Kits 的調整）＋企業與政府；SI＝對外雲端服務（在役 GW × 對外比例 × 每 GW 年營收）＋Grok／Cursor／X 訂閱、資料授權與 API＋廣告，加總為合併營收。FY2028 Space "),
         f'TEXT(PL!I{PRB["space"]},"0.0")', T("、Connectivity "), f'TEXT(PL!I{PRB["conn"]},"0")', T("、SI "), f'TEXT(PL!I{PRB["si"]},"0")', T("，合計 "), f'TEXT(PL!I{PRB["rev"]},"0")', T(" 十億美元。"))
     # v0.2.13（2026-12-07；Gemini G-A01 第 20 批，會改值）；v0.2.12 列凍結為固定文字
-    RD.cell(r, 1, F(T("v0.2.13（2026-12-07）：Gemini G-A01 第 20 批修正（會改值；現價不變，2026-11-20 收盤 "), 'TEXT(px,"0.00")',
+    RD.cell(r, 1, F(T("v0.2.13（2026-12-07）：Gemini G-A01 第 20 批修正（會改值；現價不變，2026-11-20 收盤 127.79"),   # 歷史紀錄：固定為當時現價（每週換價後 px 會變）
                     T("）。(1) 淨現金橋加計非營業投資 "), 'TEXT(inv_nop,"0.000")',
                     T(" 十億美元（A01-spacex-01：10-Q 附註 7 Other assets 內長期政府與公司債券 0.297、附註 8 未合併關聯企業權益法投資 0.653，含 The Boring Company；個股 DCF 標準規格 v1.1.3 第 3a 節）；DCF 與分部加總兩邊都加。"
                       "(2) Apollo GPU 設備融資租賃（A01-spacex-02：8-K 2026-10-26 承諾約 40；8-K 2026-12-04 正式簽約上限約 51.3、加權利率約 8.28%）寫入 In 頁 r_debt 說明，Sens 新增新債利率 8.28% 案；基準新債利率維持 2026Q3 實績 "),
@@ -632,6 +632,14 @@ def readme13(wb, C, RVA, PLA, CRD):
                   "既有數值格不變（新增列與新增頁以外逐格比對 0 差異），目標價與評等不變")
     r += 1
     return out
+
+
+def _px_date():
+    """現價日：每週換價（tools/weekly_px，2026-12-18 起）後為 SPCX 最新收盤日，否則為錨點 2026-11-20。"""
+    import os as _o, sys as _s
+    _s.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px"))
+    import hook as _h
+    return _h.latest("SPCX")[1]
 
 
 def apply(wb, C):

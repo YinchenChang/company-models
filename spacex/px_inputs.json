@@ -2,7 +2,7 @@
  "folder": "spacex",
  "own_symbol": "SPCX",
  "anchor_file": "markets/prices/anchor_20261120.csv",
- "source": "make_manifest.py：比對 spx_pre.xlsx → spx_post.xlsx（px1120）並以現行成品驗證；同業列（In 第 55–62 列、Recon 第 7 節、Val 同業中位數列）不列：由 build_spacex.py 以 hook.latest／ratio 重算倍數與說明（2026-12-18）",
+ "source": "make_manifest.py：比對 spx_pre.xlsx → spx_post.xlsx（px1120）並以現行成品驗證；同業列（In 第 55–62 列、Recon 第 7 節、Val 同業中位數列）不列：由 build_spacex.py 以 hook.latest／ratio 重算倍數與說明（2026-12-18）；README!A72（v0.2.13 改版紀錄）不列：歷史紀錄保留原文",
  "items": [
   {
    "sheet": "In",
@@ -30,14 +30,6 @@
   {
    "sheet": "README",
    "cell": "A5",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "SPCX",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A72",
    "kind": "date",
    "anchor": "2026-11-20",
    "symbol": "SPCX",
