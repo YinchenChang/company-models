@@ -323,7 +323,7 @@ def engine(ws, r0, title, **over):
     _wx = lambda y: (f"*{P['wta'][y]}" if P["wta"] and y in P["wta"] else "")   # Wattonomics 錨定（Sens 案例；預設 None＝不乘）
     ws.cell(r0, 1, title).font = BOLD
     R = {}; r = r0 + 1
-    hdr(ws, r, ["項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"]); r += 1
+    hdr(ws, r, ["項目", "單位", "FY2025A", "FY2026A（錨點）", "FY2027", "FY2028", "FY2029", "說明"]); r += 1
     def row(key, label, unit, fs, fmt="#,##0.0", note=""):
         nonlocal r
         ws.cell(r, 1, label); ws.cell(r, 2, unit)
@@ -401,7 +401,7 @@ SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基�
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s)
     r0 = PB[s]["end"] + 2
-hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
+hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026A（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
 sr = 4; SUMR = {}
 for s in SC:
     PL.cell(sr, 1, f"情境 {s}").font = BOLD; sr += 1

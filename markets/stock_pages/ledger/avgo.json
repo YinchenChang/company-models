@@ -1234,6 +1234,76 @@
  {
   "page": "Broadcom",
   "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 63.887,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 106.531,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 168.9487638108,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 208.439880043829,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 233.345678481524,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 63.887,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 106.531,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 168.9487638108,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 135.349558565474,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 152.049804055838,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
   "label": "營收 FY2023",
   "value": 35.819,
   "source": "PL!C280"
@@ -2161,6 +2231,76 @@
   "label": "非 AI 半導體 占營收（2028，基準）",
   "value": 0.1141297948479463,
   "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 63.887,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 106.531,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 168.9487638108,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 208.439880043829,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 233.345678481524,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 63.887,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 106.531,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 168.9487638108,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 135.349558565474,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Broadcom",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 152.049804055838,
+  "source": "PL!G31"
  },
  {
   "page": "Broadcom",

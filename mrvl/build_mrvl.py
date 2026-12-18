@@ -247,7 +247,7 @@ for _row in FD.in_rows(dict(
         kd=("=0.1768*4/3/4.9999", "Derived", Q10 + "：前三季利息費用 176.8（US$M）年化 ÷ 債務本金 4,999.9", "負債占資本約 2.5%，對 WACC 影響小"),
         tax_w=("=tx_f", "Derived", "＝In 頁 tx_f（non-GAAP 稅率 13%，公司 FY2028 說法）", "NOPAT 用 PL 頁各年稅率"),
         debt=(4.9999, "Verified", XB + "：DebtInstrumentCarryingAmount 2026-10-31 為 4,999.9（US$M；帳面長期債務 4,964.7）", "Q3 FY27 新聞稿資產負債表：Long-term debt 4,964.7（" + Q3PR + "）"),
-        lease=(0.3197, "Verified", XB + "：OperatingLeaseLiability 2026-01-31 為 319.7（季報未標記，取最近年報）", "Marvell FY2026 10-K 租賃附註"),
+        lease=("=0.0618+0.2698", "Verified", XB + "：Q3 FY27 10-Q（2026-10-31）營業租賃負債 流動 61.8＋非流動 269.8（US$M）", "前一版取 FY2026 10-K（2026-01-31）319.7"),
         cash=(3.922, "Verified", XB + "：CashAndCashEquivalentsAtCarryingValue 2026-10-31 為 3,922.0", "Q3 FY27 新聞稿資產負債表（" + Q3PR + "）"),
         inv=(0.0, "Assumed", "非營業投資未單獨揭露，不計", "—"),
         mi=(0.0, "Verified", "無少數股權", "—"),
@@ -791,7 +791,7 @@ TPL, TPN = TP.add_tp_section(wb, V,
            ("Astera Labs", "ALAB", 32.11, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 47.95（2026-10-27 頁面，價格 269.24）→ 前瞻 EPS 5.615；P/E＝v0.3.6 倍數 39.50（2026-11-13 收盤基準；其前為 2026-11-05 基準，v0.3.5）× Yahoo Finance 日線收盤 2026-11-20 180.35 ÷ 2026-11-13 收盤 221.83（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）"),
            ("Credo", "CRDO", 13.69, "2026-11-20", "stockanalysis.com 統計頁 Forward PE 20.7（2026-10-30 頁面，價格 150.99）→ 前瞻 EPS 7.294；P/E＝v0.3.6 倍數 18.03（2026-11-13 收盤基準；其前為 2026-11-05 基準，v0.3.5）× Yahoo Finance 日線收盤 2026-11-20 99.86 ÷ 2026-11-13 收盤 131.51（共識 EPS 不變；工作單 px1120；closes_20261109_20261120.csv）", "Interested-party（資料商彙整賣方預估）")],
     peer_note="券商常用的客製 ASIC 與 AI 互連同業（Broadcom 為直接競爭者；Astera Labs、Credo 為互連）；不含 A 股（Andy 11:53）。前瞻 P/E 口徑為資料商的未來 12 個月共識 EPS，各家 GAAP／non-GAAP 口徑不一",
-    cons_tp="cons_tp", cons_note="stockanalysis.com：46 位分析師平均目標價（2026-10-25 頁面）；Interested-party",
+    cons_tp="cons_tp", cons_note="stockanalysis.com：42 位分析師平均目標價（2026-12-10 頁面）；Interested-party",
     cons_fwd="cons_eps28", cons_fwd_note="共識 FY2028 non-GAAP EPS（In 頁 cons_eps28；FY2029 共識未找到，故 EPS 因素以 FY2028 同年度比較：B＝情境加權 FY2028 EPS ÷ 共識 − 1）",
     ours=lambda L: f"(tp_wA*PL!{XC[2028]}{XR[('A', 'eps')]}+tp_wB*PL!{XC[2028]}{XR[('B', 'eps')]}+tp_wC*PL!{XC[2028]}{XR[('C', 'eps')]})",
     eps28={s: f"PL!{XC[2028]}{XR[(s, 'eps')]}" for s in SC}, hist=f"B{_h + 2}:B{_h + 11}", fmt="#,##0.00",
@@ -813,8 +813,8 @@ def _tax(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '樂觀', 'B': '基準', 'C': '保守'}[s] }）", rev={y: f"PL!{XC[y]}{XR[(s, 'rev')]}" for y in FY_X}, rev0=f"PL!{XC[2026]}{XR[(s, 'rev')]}",
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: _tax(s, y) for y in FY_X}, ebit_note="non-GAAP 營業利益 − sbc_rev × 營收；FY2031 起營業利益＝淨利 ÷（1 − tx_f）＋int_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1 / 12, title="三情境 FCFF 明細（US$B；FY2027＝2026-02～2027-01，評價日後只計 2027-01）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.922-4.9647-0.0352-0.3197",
-                             nc_note="2026-10-31 資產負債表（US$B；Q3 FY27 新聞稿與 SEC XBRL）：現金 3.922 − 長期債務帳面 4.9647 − 未攤銷折價與發行成本 0.0352（＝本金 4.9999 − 帳面） − 營業租賃 0.3197（FY2026 年報）") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.922-4.9647-0.0352-(0.0618+0.2698)",
+                             nc_note="2026-10-31 資產負債表（US$B；Q3 FY27 新聞稿與 SEC XBRL）：現金 3.922 − 長期債務帳面 4.9647 − 未攤銷折價與發行成本 0.0352（＝本金 4.9999 − 帳面） − 營業租賃 0.3316（Q3 FY27 10-Q：流動 0.0618＋非流動 0.2698）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = TPL["eps_h"] - 2, TPL["dcf"]            # 舊 0.1 節（標題列～DCF 目標價列）整段改寫；列數不變，0.2、0.3 節位置不動
