@@ -5628,6 +5628,15 @@
     "derived": false
    },
    "link": "models/paloalto.html",
+   "read": {
+    "name": "Palo Alto Networks",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-11",
+    "page": "stocks/paloalto.html",
+    "url": "../stocks/paloalto.html"
+   },
    "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/paloalto.json",
@@ -6077,6 +6086,15 @@
     "derived": true
    },
    "link": "models/hubspot.html",
+   "read": {
+    "name": "HubSpot",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-16",
+    "page": "stocks/hubspot.html",
+    "url": "../stocks/hubspot.html"
+   },
    "tier": "強力買進",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/hubspot.json",
@@ -7483,6 +7501,15 @@
     "derived": false
    },
    "link": "models/cloudflare.html",
+   "read": {
+    "name": "Cloudflare",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-11",
+    "page": "stocks/cloudflare.html",
+    "url": "../stocks/cloudflare.html"
+   },
    "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/cloudflare.json",
