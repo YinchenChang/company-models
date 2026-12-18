@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.81",
-  "book": "20261218_AI算力地圖_資料_v0.6.81.xlsx",
+  "version": "v0.6.82",
+  "book": "20261218_AI算力地圖_資料_v0.6.82.xlsx",
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "779fbf7de",
+  "cm_commit": "a0d5782cf",
   "built": "2026-12-17",
   "price_date": "上市公司一律用 2026-12-11 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-11",
@@ -751,7 +751,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 33.25,
-   "rank": 78
+   "rank": 79
   },
   {
    "tk": "OpenAI",
@@ -1126,7 +1126,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 79
+   "rank": 80
   },
   {
    "tk": "2802",
@@ -1151,6 +1151,21 @@
    "imp": 2,
    "posn": 4,
    "basis": "NVIDIA 加速卡 PCB 主要供應商之一（媒體）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 7 換算）",
+   "tag": "[判斷]",
+   "irr_s": 60,
+   "pos_s": 25,
+   "vc_s": 25,
+   "score": 39,
+   "rank": 75
+  },
+  {
+   "tk": "002463",
+   "name": "滬電股份",
+   "layer": "L3 IT 設備",
+   "seg": "載板與 PCB",
+   "imp": 2,
+   "posn": 4,
+   "basis": "高速交換器與路由板主要供應商之一（公司 2025 年報分產品營收：交換器與路由 81.69 億元；本專案個股模型 v0.1.0）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 10 換算）",
    "tag": "[判斷]",
    "irr_s": 60,
    "pos_s": 25,
@@ -1366,7 +1381,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 27,
-   "rank": 81
+   "rank": 82
   },
   {
    "tk": "3017",
@@ -1426,7 +1441,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 79
+   "rank": 80
   },
   {
    "tk": "ARM",
@@ -3926,6 +3941,52 @@
    "recsrc": "上檔空間＝模型加權目標價 victory_giant/dist/20261207_勝宏科技個股模型_v0.4.7.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +28.0%（victory_giant/dist/20261207_勝宏科技個股模型_v0.4.7.xlsx Val!B42）、模型日投資建議 買進（victory_giant/dist/20261207_勝宏科技個股模型_v0.4.7.xlsx Val!B119）"
   },
   {
+   "tk": "002463",
+   "name": "滬電股份",
+   "layer": "L3 IT 設備",
+   "seg": "載板與 PCB",
+   "method": "加權目標價（DCF 50%＋Comparable 50%）",
+   "ccy": "CNY",
+   "price": 78,
+   "price_date": "2026-12-11",
+   "price_src": "Yahoo Finance 日線收盤（002463.SZ；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
+   "price_n": "1",
+   "model_px": 78,
+   "model_date": "2026-12-11",
+   "move": 0,
+   "flag": "",
+   "last": 78,
+   "last_date": "2026-12-11",
+   "status": "新建模型 v0.1.0（2026-12-18）；滾入 3Q26；模型現價為 12-11 收盤（每週換價）",
+   "mup": 0.6658614800558462,
+   "mtier": "強力買進",
+   "center": 129.937195444356,
+   "bear": 64.1788492009812,
+   "cu": 0.665861480055846,
+   "bu": -0.177194241013061,
+   "tier": "強力買進",
+   "vtier": "強力買進",
+   "mfolder": "wus",
+   "mfile": "20261218_滬電股份個股模型_v0.1.0.html",
+   "gate": "通過（淨利）",
+   "gbasis": "淨利",
+   "glabel": "PL 頁各情境模型年度淨利（不含實績）",
+   "gseries": "14 個情境年度淨利（不含實績），全部為正",
+   "gsum": 251.2999120586106,
+   "gmin": 8.70961085413534,
+   "gsrc": "[Derived] wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx PL!D12…PL!J38",
+   "alt": null,
+   "altlbl": "",
+   "pe28": "8.7 ／ 8.7 ／ 8.7",
+   "note": "DCF 目標價 85.2（Val!B24）；Comparable 目標價（未調整，不進加權）159.3（Val!B40）、相對倍數調整後（進加權）174.7（Val!B138）；市場共識目標價 147.5（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 64.2～107.2",
+   "c1src": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx Val!B39",
+   "c2src": "",
+   "b1src": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx Val!D21",
+   "b2src": "",
+   "tier6": "大於 50%",
+   "recsrc": "上檔空間＝模型加權目標價 wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +66.6%（wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx Val!B42）、模型日投資建議 強力買進（wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx Val!B119）"
+  },
+  {
    "tk": "ASML",
    "name": "ASML",
    "layer": "L2 半導體製造與設備",
@@ -6170,6 +6231,18 @@
    "status": "有模型"
   },
   {
+   "seg": "載板與 PCB",
+   "order": "10",
+   "name": "滬電股份",
+   "tk": "002463",
+   "listing": "中",
+   "role": "AI 交換器與伺服器高多層 PCB",
+   "imp": "2",
+   "pos": "高速交換器與路由板主要供應商之一（公司 2025 年報分產品營收：交換器與路由 81.69 億元；本專案個股模型 v0.1.0）",
+   "tag": "[判斷]",
+   "status": "有模型"
+  },
+  {
    "seg": "AI 雲端平台",
    "order": null,
    "name": "Amazon",
@@ -6598,6 +6671,71 @@
      "本專案：20261207_MiniMax收支模型_v0_2_7.xlsx Funding!F15",
      "Derived；本專案：20261207_MiniMax收支模型_v0_2_7.xlsx Valuation!I21–I22；Valuation!E7",
      "本專案：minimax/data/research/20261022_v0.2_update.md §2"
+    ]
+   },
+   "missing": []
+  },
+  "002463": {
+   "meta": {
+    "ticker": "002463",
+    "name": "滬電股份",
+    "name_full": "滬士電子股份有限公司（WUS Printed Circuit (Kunshan) Co., Ltd.）",
+    "listing": "深圳證券交易所主板｜002463",
+    "hq": "中國江蘇省昆山市<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "本專案未建立",
+    "employees": "本專案未建立",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-18"
+   },
+   "oneliner": "中國的高速交換器、路由器與 AI 伺服器高多層電路板主要廠；營收跟著每 GW 用多少 AI 高速 PCB 走，但 2027–2029 年先受自身產能限制<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：wus/README.md 開頭；20261218_滬電股份個股模型_v0.1.0.xlsx Units!D19:F19\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>產品是 PCB（印刷電路板），以高多層、高速板為主，用在資料中心交換器與路由器、AI 伺服器與一般伺服器、汽車電子<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H45\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司稱 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H34，Interested-party\">1.6T</span> 交換器產品已批量出貨、224Gbps 小批量、<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H34，Interested-party\">3.2T</span> 與 448Gbps 預研。</li><li>本專案把 AI 用 PCB 拆成三塊：加速器卡／運算板、交換器板、中板／背板／其他；每 GW 金額讀 Siliconomics，本模型以三項合計校準份額<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!C5:C8\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>AI 相關（交換器與路由＋AI 伺服器與 HPC）</td><td>資料中心交換器、路由器、AI 伺服器板</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E45，經券商轉引年報\">59.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E45，經券商轉引年報\">81.69</span>＋<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E45，經券商轉引年報\">30.06 億</span> ÷ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E45，經券商轉引年報\">189.45 億</span>）</td><td>FY2025</td></tr><tr><td>非 AI</td><td>一般伺服器、汽車、無線及其他</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!B18 ÷ Q!B4，Derived\">41.0%</span></td><td>FY2025</td></tr><tr><td>AI 相關（模型）</td><td>同上</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!F17 ÷ Q!F4，Derived\">72%</span></td><td>FY2026</td></tr></tbody></table></div><ul><li>「交換器與路由」含企業與電信交換器，AI 與非 AI 未拆分（未找到），AI 占比偏高估<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：wus/README.md 已知限制\" aria-label=\"出處\">ⓘ</sup>。</li><li>毛利率 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!B6、D6\">34.3%</span> → 3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!B6、D6\">46.4%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本專案以 FY2026 AI 營收校準出有效份額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!C12、C13，Derived\">34%</span>（AI 高速 PCB 市場 2026 年約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!C12、C13，Derived\">10.5B</span>）。</li><li>擴產：已公告昆山青淞 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">43 億</span>、黃石 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">36 億</span>、2026 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">1</span>–4 月再 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">176 億</span>元；模型產值產能指數 2027／2028／2029 ＝ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">1.45</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">1.80</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43\">2.15</span>（Assumed）。</li><li>2027 年起需求面高於產能上限（情境 A 2027 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!D19\">1.14 倍</span>），營收由擴產進度決定。</li><li>客戶集中度：本專案未建立。</li></ul>",
+    "管理層與經營風格": "<ul><li>本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>勝宏科技</td><td>AI 加速卡、交換器 PCB</td><td>本專案模型 FY2026 有效份額約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：victory_giant/README.md\">23%</span></td></tr><tr><td>深南电路、生益电子、鹏鼎控股</td><td>PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Val!A29:A31\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>金像電、TTM 等臺美廠</td><td>伺服器、交換器 PCB</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!I34\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>本專案假設滬電份額相對 2026 年逐年下滑：2027／2028／2029 ＝ <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E34:E36\">0.95</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E34:E36\">0.90</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E34:E36\">0.85</span>（Assumed）。</li></ul>",
+    "主要客戶": "<ul><li>前五大客戶占比與個別比例：未找到。</li></ul>",
+    "前十大股東": "<ul><li>本專案未建立。</li></ul>",
+    "近期重大事件": "<ul><li>2026-10｜3Q26 季報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6\">95.36 億</span>元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6\">90%</span>）、歸母淨利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6\">26.99 億</span>元（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6\">161%</span>）、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6\">46.4%</span></li><li>2026-11｜投資者調研：產能維持高位、訂單充沛<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H58，Interested-party\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>4Q26 營收與毛利率｜模型假設季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E58、E59\">8%</span>、毛利率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E58、E59\">45%</span>｜2026 年年報</li><li>擴產進度｜產能指數為假設，新廠量產時程未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：wus/README.md 已知限制\" aria-label=\"出處\">ⓘ</sup>｜昆山青淞、黃石、泰國量產消息</li><li>份額與價格｜勝宏、深南與臺美廠擴產後的交換器板份額<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!I34\" aria-label=\"出處\">ⓘ</sup>｜1.6T 交換器供應商名單</li></ul>",
+    "來源": "<ol><li>本專案：`wus/README.md`；`wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx`（In、Q、Units、Val、Sources 頁）</li><li>本專案：`markets/invest_map/data/universe_ai_semis_v0.2.7.csv`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核",
+     "本專案：wus/README.md 開頭；20261218_滬電股份個股模型_v0.1.0.xlsx Units!D19:F19"
+    ],
+    "公司在做什麼": [
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H45",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H34，Interested-party",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!C5:C8"
+    ],
+    "主要產品與營收占比": [
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E45，經券商轉引年報",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!B18 ÷ Q!B4，Derived",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!F17 ÷ Q!F4，Derived",
+     "本專案：wus/README.md 已知限制",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!B6、D6"
+    ],
+    "市場定位與產業位置": [
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!C12、C13，Derived",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H41、E41:E43",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Units!D19"
+    ],
+    "同業與競爭態勢": [
+     "本專案：victory_giant/README.md",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Val!A29:A31",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!I34",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E34:E36"
+    ],
+    "近期重大事件": [
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx Q!D4、D12、D6",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!H58，Interested-party"
+    ],
+    "需要觀察的事項": [
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!E58、E59",
+     "本專案：wus/README.md 已知限制",
+     "本專案：20261218_滬電股份個股模型_v0.1.0.xlsx In!I34"
     ]
    },
    "missing": []
@@ -14344,6 +14482,22 @@
    "date": "2026-12-07",
    "ver": "v0.4.7",
    "xlsx": "20261207_勝宏科技個股模型_v0.4.7.xlsx"
+  },
+  "002463": {
+   "folder": "wus",
+   "file": "20261218_滬電股份個股模型_v0.1.0.html",
+   "title": "滬電股份個股模型",
+   "date": "2026-12-18",
+   "ver": "v0.1.0",
+   "xlsx": "20261218_滬電股份個股模型_v0.1.0.xlsx",
+   "read": {
+    "name": "滬電股份",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.1.0",
+    "px_date": "2026-12-11",
+    "page": "stocks/wus.html"
+   }
   },
   "ASML": {
    "folder": "asml",
