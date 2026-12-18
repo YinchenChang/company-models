@@ -29,11 +29,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VER = "v0.5"
 DATE_TAG = "20261202"
 OUT_NAME = f"{DATE_TAG}_Tesla個股模型_{VER}.xlsx"
-BASE = "/mnt/user-data/uploads/03-AI實體應用/個股模型/_原始資料/20261028_TeslaTSLA.US_post_3Q26.xlsx"
+# 底稿：原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 在 repo 外；2026-12-18 起預設讀 repo 內由成品還原的底稿（make_base.py；可公開、與原檔重建逐格相同）
+BASE = os.path.join(HERE, "data", "base_post3Q26.xlsx")
 args = sys.argv[1:]
 if "--base" in args:
     BASE = args[args.index("--base") + 1]
 DO_SENS = "--nosens" not in args
+# 每週換價（tools/weekly_px，2026-12-18 接入）：建置程式寫的價格是錨點（2026-11-20 收盤 345.82），存檔前 hook.apply 依 px_inputs.json 換到最新收盤
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools", "weekly_px")); import hook as _wpx  # noqa: E402
+PX_NOW, PX_DATE = _wpx.latest("TSLA")
+# 由成品還原的底稿已清過個人字樣，scrub() 只找得到文件屬性；改版紀錄沿用原檔清除時的儲存格清單（make_base.py 存下）
+_SL = os.path.join(HERE, "data", "base_post3Q26_scrubbed.txt")
+SCRUB_LIST = open(_SL, encoding="utf-8").read().strip() if os.path.abspath(BASE) == os.path.join(HERE, "data", "base_post3Q26.xlsx") and os.path.exists(_SL) else None
 
 # ------------------------------------------------------------------ 讀 Robotaxi 分部 v0.3 成品（權威：physical_ai/tesla_robotaxi/dist）
 SEG_GLOB = os.path.join(HERE, "..", "tesla_robotaxi", "dist", "*TeslaRobotaxi個股模型_v0.3.xlsx")
@@ -926,7 +933,7 @@ def build(path_out):
 
     # ---------------- 改版紀錄
     CH = wb.create_sheet("改版紀錄_v0.5", 10)
-    CH["A1"] = "改版紀錄（v0.4 → v0.5：2026-12-02；v0.3.1 → v0.4：2026-12-02；v0.3 → v0.3.1：2026-11-23；v0.2 → v0.3：2026-11-17；v0.1 → v0.2：2026-11-16）；v0.1 列為相對原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 的變更；v0.3 個人字樣改動儲存格：" + ("、".join(SCRUBBED) or "無")
+    CH["A1"] = "改版紀錄（v0.4 → v0.5：2026-12-02；v0.3.1 → v0.4：2026-12-02；v0.3 → v0.3.1：2026-11-23；v0.2 → v0.3：2026-11-17；v0.1 → v0.2：2026-11-16）；v0.1 列為相對原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 的變更；v0.3 個人字樣改動儲存格：" + (SCRUB_LIST if SCRUB_LIST is not None else ("、".join(SCRUBBED) or "無"))
     hdr(CH, 3, ["#", "變更", "位置", "原值", "新值／說明"])
     r = 4
     items = [("v0.5 改", "FY2027 起 FSD 營收改讀線 1b v0.2 的 FSD_REV_FY 基準路徑（In fsd_rev_<年>）× fsd_k；線 1b 的基準路徑選「Tesla 模型路徑」，數值與前版相同", "In 第 C 節、PL FSD 列", "原檔第 129 列 × fsd_k", "fsd_rev_<年>（Derived）× fsd_k"),
@@ -968,6 +975,7 @@ def build(path_out):
     wb._tesla = dict(keyrow=keyrow, IN_LAST=IN_LAST, vrow=vrow, prow=prow, srow=srow, drow_s=drow_s, rcon=rcon)
     # README（內容於 finalize 填）
     RD = wb.create_sheet("README", 0)
+    _wpx.apply(wb, "physical_ai/tesla")  # 每週換價：現價、股價日等依 px_inputs.json 換到最新收盤（與錨點相同時不動任何格）
     wb.save(path_out)
     return wb._tesla
 
@@ -1080,7 +1088,7 @@ def finalize(stage1, meta, base_vals, fp_base, cases, res, build_id, out):
     # README 頁
     RD = wb["README"]
     vr = meta["vrow"]; pr = meta["prow"]
-    RD["A1"] = f'="Tesla（TSLA）個股模型 {VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 2026-11-16（股價 2026-11-20）｜成品日 2026-12-02｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
+    RD["A1"] = f'="Tesla（TSLA）個股模型 {VER}｜build_id "&Sens!D{SE_BID}&"｜資料截止日 2026-11-16（股價 {PX_DATE}）｜成品日 2026-12-02｜股價基準日 "&TEXT(px_date,"yyyy-mm-dd")'
     lines = [
         ("命題", "Tesla 的價值有多少來自「AI 進入實體世界」（FSD、Robotaxi、Optimus），而不是汽車與能源本業？本業在 3Q26 營業利益率僅 2.6%，市值主要押在三個尚未有分部揭露的業務。"),
         ("命題回覆", f'="模型輸出（非獨立證據）：Robotaxi 分部價值（SOTP 腿，讀分部 v0.3）占加權目標價 "&TEXT(Val!C{vr["rtsh"]},"0%")&"；DCF 目標價 "&TEXT(Val!C{vr["dcf_w"]},"0.0")&"、分部加總 "&TEXT(Val!C{vr["sotp_w"]},"0.0")&"，支持現價所需的 Robotaxi 分部價值（情境 B）約 "&TEXT(Recon!D{meta["rcon"]["req_px"]},"#,##0")&" 十億美元（分部 v0.3 值 "&TEXT(rt_val_B,"#,##0")&"；見 Recon 反解）。"'),
@@ -1099,7 +1107,9 @@ def finalize(stage1, meta, base_vals, fp_base, cases, res, build_id, out):
         RD.cell(r, 1, a).font = BOLD; RD.cell(r, 2, b); RD.cell(r, 2).alignment = Alignment(wrap_text=True, vertical="top"); r += 1
     r += 1
     RD.cell(r, 1, "資料基準日").font = BOLD; r += 1
-    for a, b in [("股價", "2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；前版 2026-11-13 收盤 390.22"), ("財報", "3Q26 10-Q（2026-09-30；2026-10-22 申報）"), ("rf", "2026-10-23（逾期：早於股價日 >2 個交易日；跨模型一致）"),
+    _px_txt = ("2026-11-20 收盤（Yahoo Finance 日線，physical_ai/data/closes_20261109_20261120.csv）；前版 2026-11-13 收盤 390.22" if PX_DATE == "2026-11-20" else
+               f"{PX_DATE} 收盤 {PX_NOW}（Yahoo Finance 日線，markets/prices/closes_latest.csv；每週換價 tools/weekly_px）；錨點 2026-11-20 收盤 345.82")
+    for a, b in [("股價", _px_txt), ("財報", "3Q26 10-Q（2026-09-30；2026-10-22 申報）"), ("rf", "2026-10-23（逾期：早於股價日 >2 個交易日；跨模型一致）"),
                  ("β", "Yahoo 2026-11-16、stockanalysis 2026-11-14 擷取"), ("共識目標價", "2026-11-14（財報後；對照值，v0.3.1 起未更新）")]:
         RD.cell(r, 1, a); RD.cell(r, 2, b); r += 1
     RD.column_dimensions["A"].width = 24; RD.column_dimensions["B"].width = 140

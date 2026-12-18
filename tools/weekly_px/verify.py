@@ -46,7 +46,7 @@ def main():
     stale = [s for s, r in latest.items() if (_dt.date.fromisoformat(last) - _dt.date.fromisoformat(r["date"])).days >= 7]
     if stale:
         print(f"警告：收盤日期早於 {last} 7 天以上（沿用舊收盤）：{', '.join(stale)}")
-    for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json"))):
+    for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json")) + glob.glob(os.path.join(ROOT, "physical_ai", "*", "px_inputs.json"))):   # physical_ai/tesla：2026-12-18 接入
         m = json.load(open(man, encoding="utf-8"))
         f = m["folder"]
         xs = glob.glob(os.path.join(ROOT, f, "dist", "*.xlsx"))

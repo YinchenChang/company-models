@@ -1,0 +1,64 @@
+{
+ "folder": "spacex",
+ "own_symbol": "SPCX",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 spx_pre.xlsx → spx_post.xlsx（px1120）並以現行成品驗證；同業列（In 第 55–62 列、Recon 第 7 節、Val 同業中位數列）不列：由 build_spacex.py 以 hook.latest／ratio 重算倍數與說明（2026-12-18）；README!A72（v0.2.13 改版紀錄）不列：歷史紀錄保留原文",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SPCX"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "SPCX",
+   "anchor": 127.790001,
+   "anchor_close": 127.790001
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "SPCX",
+   "anchor": 127.79,
+   "anchor_close": 127.790001
+  },
+  {
+   "sheet": "README",
+   "cell": "A5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SPCX",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Sources",
+   "cell": "C16",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A14",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A9",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "B14",
+   "kind": "datefn",
+   "symbol": "SPCX",
+   "anchor": "2026-11-20"
+  }
+ ]
+}
