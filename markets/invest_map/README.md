@@ -126,6 +126,7 @@ python3 markets/invest_map/build_html.py
 
 ## 版本
 
+- v0.6.80（2026-12-18）：**用現行模型重抽（`extract_models.py`）並接上三頁新閱讀頁**。起因：12-17 重建的奇鋐 v0.3.11、雙鴻 v0.2.11、健策 v0.2.10、光寶 v0.4.9 改了檔名，`models_extract.json` 仍指向舊檔，重跑 `build_html.py` 會漏掉這四家。重抽後 81 檔中 10 檔的目標價或上檔空間有變（Microsoft、Amazon、Alphabet、CoreWeave、Nebius、智譜、奇鋐、光寶、雙鴻、健策；多為模型日後更新的成品），**評等 0 改變**（`data.json` 逐家比對 v0.6.79）。新增閱讀頁：聯電、欣興、Teradyne（`markets/stock_pages/`，58 頁）；實體 AI 地圖同步重跑 `build_html.py`，只多接 Teradyne 閱讀頁與閱讀頁版本字。黃底判斷讀 `data/inputs/judgement.csv`，未改。舊活頁簿移 `dist/_待刪除/`。
 - v0.6.79（2026-12-17）：Tokenomics 快照改讀 v22.6（`data/tokenomics_snapshot_v22.6.json`，取自 `tools/nomics_pages/data/tokenomics_names_snapshot_v22_6.json` 的同一組 31 個名稱）。與 v22.0 只有 `L1_M` 不同（本地圖未使用），地圖上的每 GW 數字、估值與評等都不變。
 - v0.6.78（2026-12-17）：個股模型分頁改嵌個股閱讀頁（`markets/stock_pages/`），版面改 Nomics 閱讀頁風格；用最新模型重建。
 - v0.6.77（2026-12-13）：**每週換價（自動）**：收盤改 2026-12-11（`markets/prices/closes_latest.csv`，79 檔更新）；各模型依 `tools/weekly_px/` 以新收盤重算後重抽。Andy 2026-11-30 常設授權每週自動發布（限價格與近期重點）。

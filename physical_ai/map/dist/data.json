@@ -338,7 +338,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "Tesla",
-    "ver": "v1.3",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.5",
     "px_date": "2026-11-20",
@@ -1260,7 +1260,7 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "NVIDIA",
-    "ver": "v1.3",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.3.16",
     "px_date": "2026-12-11",
@@ -1281,7 +1281,7 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "台積電",
-    "ver": "v1.3",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.5.7",
     "px_date": "2026-12-11",
@@ -1302,7 +1302,7 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "Amazon",
-    "ver": "v1.3",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.3.11",
     "px_date": "2026-12-11",
@@ -1320,7 +1320,17 @@
    "ver": "v0.4.7",
    "url": "../models/ter/20261121_泰瑞達個股模型_v0.4.7.html",
    "local": "../../../ter/dist/20261121_泰瑞達個股模型_v0.4.7.html",
-   "home": "AI 算力地圖"
+   "home": "AI 算力地圖",
+   "read": {
+    "name": "Teradyne",
+    "ver": "v2.0",
+    "date": "2026-12-18",
+    "model_ver": "v0.4.7",
+    "px_date": "2026-12-11",
+    "page": "stocks/ter.html",
+    "url": "../stocks/ter.html",
+    "local": "../../../markets/stock_pages/site/ter.html"
+   }
   },
   "2308": {
    "folder": "delta",
@@ -1345,7 +1355,7 @@
    "home": "AI 算力地圖",
    "read": {
     "name": "鴻海",
-    "ver": "v1.2",
+    "ver": "v2.0",
     "date": "2026-12-17",
     "model_ver": "v0.4.9",
     "px_date": "2026-12-11",
@@ -12462,7 +12472,7 @@
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/NVDA/history/；每週換價 tools/physical_px，2026-12-17 抓取）",
    "up": 1.81475887042784,
    "vtier": "強力買進",
-   "gate": 5392.61499334971,
+   "gate": 5392.614993349708,
    "gate_src": "AI 算力地圖 v0.6.79 data.json：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "強力買進",
    "mpx": null,
@@ -12481,7 +12491,7 @@
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/2330.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）",
    "up": 0.0381198349064209,
    "vtier": "中立",
-   "gate": 2109.4869221132,
+   "gate": 2109.486922113204,
    "gate_src": "AI 算力地圖 v0.6.79 data.json：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "中立",
    "mpx": null,
@@ -12519,7 +12529,7 @@
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/TER/history/；每週換價 tools/physical_px，2026-12-17 抓取）",
    "up": 0.251883337247361,
    "vtier": "買進",
-   "gate": 21990.0608229242,
+   "gate": 21990.06082292417,
    "gate_src": "AI 算力地圖 v0.6.79 data.json：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "買進",
    "mpx": null,
@@ -12538,7 +12548,7 @@
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/2308.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）",
    "up": -0.10652417257068,
    "vtier": "中立",
-   "gate": 1225.31327471548,
+   "gate": 1225.313274715482,
    "gate_src": "AI 算力地圖 v0.6.79 data.json：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "中立",
    "mpx": null,
@@ -12557,7 +12567,7 @@
    "close_src": "Yahoo Finance 日線（https://finance.yahoo.com/quote/2317.TW/history/；每週換價 tools/physical_px，2026-12-17 抓取）",
    "up": 0.787617459429896,
    "vtier": "強力買進",
-   "gate": 2906.35635167919,
+   "gate": 2906.356351679188,
    "gate_src": "AI 算力地圖 v0.6.79 data.json：通過（淨利）；PL 頁各情境模型年度淨利（不含實績）",
    "tier": "強力買進",
    "mpx": null,
