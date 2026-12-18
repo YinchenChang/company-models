@@ -319,7 +319,7 @@ assert flags == [0, 1, 1, 1]
 c9 = card("c9", "圖 9", "模型讀的「量」是哪一個？三種讀數差多少？",
           f"每年新增的資料中心 GW 有三種讀數。模型的基準情境用中間那條（Siliconomics 基準，2028 年 {fmt(gw_base[2], 1)} GW）；由晶片出貨直接推得的是 {fmt(gw_sup[2], 1)} GW；<b>由資料中心層（Wattonomics）換算的最低，只有 {fmt(gw_alt[2], 1)} GW</b>。2027–2029 三年都標為「對帳中」。圖例由上到下：晶片出貨推得（即樂觀情境的讀數）、Siliconomics 基準（模型採用）、Wattonomics 換算。",
           line_chart(cy, [{"name": "晶片出貨推得", "y": gw_sup, "color": C[2], "label_pts": [2, 3]}, {"name": "Siliconomics 基準", "y": gw_base, "color": C[0], "label_pts": [0, 1, 2, 3]}, {"name": "Wattonomics 換算", "y": gw_alt, "color": C[1], "label_pts": [0, 1, 2, 3]}], "GW（每年新增，日曆年）", ymin=0),
-          f"模型讀 Siliconomics v0.23。與層級現行檔 baseline_status.json（產生日 {ST['generated']}，換算值取自 Wattonomics {ST['wattonomics_version']}）逐年比對：{'四年的基準與換算值都相同，所以這張圖、下表與另一側讀數的目標價，讀的都已是 2026-12-16 下修後的值' if same else '有差異，模型讀數已過期'}。模型協調頁把換算值標成「Wattonomics v0.3.8 換算值」，是模型裡的標示文字沒有跟著更新，數值是新的（本頁依逐年比對判斷）。",
+          f"模型讀 Siliconomics v0.24。與層級現行檔 baseline_status.json（產生日 {ST['generated']}，換算值取自 Wattonomics {ST['wattonomics_version']}）逐年比對：{'四年的基準與換算值都相同，所以這張圖、下表與另一側讀數的目標價，讀的都已是 2026-12-16 下修後的值' if same else '有差異，模型讀數已過期'}。模型協調頁把換算值標成「Wattonomics v0.3.8 換算值」，是模型裡的標示文字沒有跟著更新，數值是新的（本頁依逐年比對判斷）。",
           "Coord!B6:C9、I6:I9；siliconomics/data/baseline_status.json。")
 two = []
 for lab, r, d in [("NVIDIA 認列顆數 FY2028（百萬顆，基準情境）", 14, 2), ("NVIDIA 認列顆數 FY2029（百萬顆）", 15, 2), ("營收 FY2028（十億美元，基準情境）", 17, 0), ("營收 FY2029（十億美元）", 18, 0), ("EPS FY2028（美元，基準情境）", 23, 2), ("EPS FY2029（美元）", 24, 2), ("12 個月後前瞻 EPS（美元，情境加權）", 29, 2), ("DCF 目標價（美元）", 30, 2), ("同業比較目標價（美元）", 31, 2), ("加權目標價（美元）", 32, 2)]:
@@ -405,7 +405,7 @@ tiles = [
     ("市場共識目標價", fmt(tp_cons, 0), "美元", "賣方平均，只對照"),
 ]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.0（從底層資料重做；12-16 改讀 Siliconomics v0.23 下修後重建的模型，下修依據 Wattonomics v0.4.0）｜模型 {ver}｜現價日 {px_date}｜讀 Siliconomics v0.23｜金額單位：十億美元；每股：美元"
+sub = f"個股閱讀頁 v2.1（從底層資料重做；12-18 改讀 Siliconomics v0.24（HBM 2027 單價與一般 DRAM 2028 路徑上修）後重建的模型）｜模型 {ver}｜現價日 {px_date}｜讀 Siliconomics v0.24｜金額單位：十億美元；每股：美元"
 foot = (f"資料：{wb.rel}（個股模型計算程式的輸出，建置代號 {build_id}）與 siliconomics/data/baseline_status.json（產生日 {ST['generated']}）。"
         "本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含借券、流通量與時點的判斷。")
