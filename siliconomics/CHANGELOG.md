@@ -1,5 +1,15 @@
 # Siliconomics 變更紀錄
 
+## v0.24（2026-12-18；**會改值、正式升版**；`model/20261218_Siliconomics_v0.24.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0；規則 v1.5.3；決策 S62）
+
+- **依據**：美光 v0.6.0（PR #870）發現 HBM 2027 TAM（美光約 2,000 億美元 vs 本庫 1,533 億）與 2028 DRAM（美光：比 2026 更緊 vs 本庫基準年均 −47%）兩項衝突；依 Andy 常設規則（提出建議附預設時直接執行、事後回報）改值。公司說法為 Interested-party，只作對照。對帳單：Drive `02-AI供應鏈/對帳/20261218_對帳單_HBM2027市場與DRAM2028價格.md`。報告 `docs/reports/20261218_v0.24_build.md`。
+- **HBM 2027 單價年增** `hbm_p27` 0.80 → **1.00**（區間 0.54–1.21；TrendForce +121%、Goldman Sachs 超過一倍為較新來源）。2027 HBM 市場 153.3 → **170.3**（出貨位元 5.83 EB 不變）。
+- **一般 DRAM 情境 B 季價** `cqB_8–19`：2027 同情境 A（+3%、0、−2%、−3%）、2028 −8%、−7%、−7%、−5%、2029 −6%、−5%、−3%、−2%（2029 Assumed，給區間）。年均 2027 +26% → +29%、2028 −47% → **−19.5%**、2029 −3% → −19%；依據 Omdia（2026-12-15）、Goldman Sachs（2026-11-22）；GF Securities、Bernstein 的減半路徑列為反證。
+- **HBM 單價** `hbm_p28_B` −0.25 → **−0.10**、`hbm_p29_B` 0 → **−0.10**（Assumed）。HBM 市場 2028／2029 132.3／146.7 → **176.4／176.0**。
+- **Interface**：55 個名稱改值、0 個新增或刪除。基準部署 GW、顆數、份額、逐年狀態不變；`SIF_GpuAsicResid_Base` 2027–2029 下降（已建模個股的 HBM 金額變大）。
+- **下游**：cascade 收斂；目標價變動 8 家：SK 海力士 +9.7%、三星 +8.6%、美光 +8.7%（仍放空）、AMD −3.5%（**中立 → 放空**，−22.8% → −25.5%，在門檻邊）、NVIDIA −1.5%、Marvell −0.3%、聯發科 +0.3%、Broadcom +0.03%。閱讀頁重出 SK 海力士、三星、美光、AMD；Siliconomics 閱讀頁改讀 v0.24；AI 算力地圖 v0.6.83、實體 AI 地圖 v0.8.7 重抽。
+- **沒有做**：NAND 情境 B 2028（仍 Bernstein −68.8%）；2027 HBM 自建供給比 TrendForce 高約 14%；2026 HBM 市場基數。見報告第 7 節。
+
 ## v0.23（2026-12-16；**會改值、正式升版**；`model/20261216_Siliconomics_v0.23.xlsx`；Tokenomics v22.0；Wattonomics v0.4.0；規則 v1.5.3；決策 S61）
 
 - **依據**：Andy 2026-12-16 在決定卡「決定 Siliconomics 要不要現在跟著 Wattonomics 下修 2028、2029 年」選「現在跟進」。對帳單：Drive `02-AI供應鏈/對帳/20261216_對帳單_Siliconomics跟進Wattonomics_v0.4.0.md`。只改 Siliconomics 一層；Wattonomics 維持 v0.4.0。

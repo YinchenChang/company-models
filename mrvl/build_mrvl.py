@@ -139,7 +139,7 @@ inp("uk", "Marvell XPU 顆數係數（Sens 用；CY2027 起）", "x", 0.8, 1.0, 
 sec("C. 記憶體價格路徑（讀 Broadcom 模型成品，其來源為 skhynix 成品；唯讀；情境別）")
 for s in SC:
     for y in (26, 27, 28, 29):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +80%" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +100%" if (s == "A" and y == 26) else "同上")
 
 sec("D. 光互連：AI 後端可插拔光模組（讀 markets/network 成品；情境 A（原始顆數），B／C 依顆數係數縮放）× 每模組晶片組金額 × Marvell 份額")
 for j, y in enumerate((26, 27, 28, 29)):

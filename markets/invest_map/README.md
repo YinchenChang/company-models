@@ -126,6 +126,7 @@ python3 markets/invest_map/build_html.py
 
 ## 版本
 
+- v0.6.83（2026-12-18）：**Siliconomics v0.24 後重抽**（HBM 2027 單價年增 +80% → +100%、情境 B 一般 DRAM 2028 年均 −47% → 約 −19.5%、HBM 2028／2029 單價較高；決策 S62）。地圖只重抽模型欄位、判斷輸入不變；目標價變動 8 家（SK 海力士、三星、美光、AMD、NVIDIA、Marvell、Broadcom、聯發科），評等改變 1 家（AMD 中立 → 放空，上檔 −22.8% → −25.5%，離邊界不到 1 個百分點）。SK 海力士、三星、美光、AMD 閱讀頁重出。
 - v0.6.82（2026-12-18）：**新增滬電股份（002463，載板與 PCB）**：新建個股模型 `wus/` v0.1.0（Work 回執 12-18 請求；新個股加入地圖與每週換價依 Andy 2026-12-15 常設授權）。地圖改動：`universe_ai_semis_v0.2.7.csv` 一列、`judgement.csv` 地位兩鍵（公司重要性 2、市場位置 4，依次產業內優先序 10 換算，同勝宏、金像電）、`model_status.csv`、`prices.csv`、`extract_models.py` SEMIS_V2、`profiles/002463.md`。重抽後 82 檔；滬電強力買進（加權目標價 129.94 元人民幣，對 12-11 收盤 78.00 上檔 +66.6%）；**其他 81 檔目標價、上檔空間與評等 0 改變**（`data.json` 逐家比對 v0.6.81）。舊活頁簿移 `dist/_待刪除/`。
 - v0.6.81（2026-12-18）：**Credo v0.4.0、Broadcom v0.6.0、Marvell v0.4.0 滾入最新一季財報後重抽**（`extract_models.py`）。三家目標價變動：Credo 134.18 → 133.44（強力買進不變）、Broadcom 152.99 → 152.50（強力放空不變）、Marvell 66.94 → 76.23（強力放空 → 放空）。三頁閱讀頁改 v2.1；同輪併入 main 的 SpaceX 換價後成品（評等不變）。黃底判斷讀 `data/inputs/judgement.csv`，未改。舊活頁簿移 `dist/_待刪除/`。
 - v0.6.80（2026-12-18）：**用現行模型重抽（`extract_models.py`）並接上三頁新閱讀頁**。起因：12-17 重建的奇鋐 v0.3.11、雙鴻 v0.2.11、健策 v0.2.10、光寶 v0.4.9 改了檔名，`models_extract.json` 仍指向舊檔，重跑 `build_html.py` 會漏掉這四家。重抽後 81 檔中 10 檔的目標價或上檔空間有變（Microsoft、Amazon、Alphabet、CoreWeave、Nebius、智譜、奇鋐、光寶、雙鴻、健策；多為模型日後更新的成品），**評等 0 改變**（`data.json` 逐家比對 v0.6.79）。新增閱讀頁：聯電、欣興、Teradyne（`markets/stock_pages/`，58 頁）；實體 AI 地圖同步重跑 `build_html.py`，只多接 Teradyne 閱讀頁與閱讀頁版本字。黃底判斷讀 `data/inputs/judgement.csv`，未改。舊活頁簿移 `dist/_待刪除/`。

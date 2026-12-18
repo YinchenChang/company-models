@@ -1,5 +1,5 @@
 """Siliconomics 閱讀頁：每年出多少顆晶片、各環節市場多大、哪裡是瓶頸。
-資料：company-models siliconomics/data/siliconomics_snapshot_v0.23.json 與 baseline_status.json（模型計算後匯出）。"""
+資料：company-models siliconomics/data/siliconomics_snapshot_v0.24.json 與 baseline_status.json（模型計算後匯出）。"""
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo 根目錄
 import json, re, sys
@@ -7,7 +7,7 @@ from lib import *
 
 P = "Siliconomics"
 B = os.path.join(ROOT, "siliconomics/data/")
-D = json.load(open(B + "siliconomics_snapshot_v0.23.json"))
+D = json.load(open(B + "siliconomics_snapshot_v0.24.json"))
 ST = json.load(open(B + "baseline_status.json"))
 N = D["names"]
 ROWS = {r["id"]: r for r in D["rows"] if "id" in r}
@@ -174,10 +174,11 @@ def price_index(prefix):
     return labs, idx
 ql, dram = price_index("cq")
 ql2, nand = price_index("nq")
+_ya = lambda xs, yy: sum(x for q_, x in zip(ql, xs) if q_.startswith(yy)) / sum(1 for q_ in ql if q_.startswith(yy))   # 該年四季平均
 assert ql == ql2
 last_act = ql.index("26Q4")
 cards.append(card("c6", "圖 6｜記憶體價格", "一般 DRAM 與 NAND 的合約價，漲到哪裡了？之後怎麼假設？",
-    f"以 2025 年第一季＝100，一般 DRAM 合約價到 2026 年底累計漲到（2026 年第四季是預估值，尚未實現） <b>{fmt(dram[last_act], 0)}</b>（約 {fmt(dram[last_act] / 100, 1)} 倍），NAND 漲到 {fmt(nand[last_act], 0)}。2027 年以後是本層的假設路徑：DRAM 在 {ql[dram.index(max(dram))]} 見高點 {fmt(max(dram), 0)} 後回落，{ql[dram.index(min(dram[dram.index(max(dram)):]))]} 落到谷底 {fmt(min(dram[dram.index(max(dram)):]), 0)}（比高點低 {pct(1 - min(dram[dram.index(max(dram)):]) / max(dram))}），2029 年底回升到 {fmt(dram[-1], 0)}；NAND 到 2029 年底為 {fmt(nand[-1], 0)}。<b>記憶體個股的獲利對這條假設路徑最敏感</b>，每季要拿實際合約價來對。",
+    f"以 2025 年第一季＝100，一般 DRAM 合約價到 2026 年底累計漲到（2026 年第四季是預估值，尚未實現） <b>{fmt(dram[last_act], 0)}</b>（約 {fmt(dram[last_act] / 100, 1)} 倍），NAND 漲到 {fmt(nand[last_act], 0)}。2027 年以後是本層的假設路徑：DRAM 在 {ql[dram.index(max(dram))]} 見高點 {fmt(max(dram), 0)} 後回落，{(f"{ql[dram.index(min(dram[dram.index(max(dram)):]))]} 落到谷底 {fmt(min(dram[dram.index(max(dram)):]), 0)}（比高點低 {pct(1 - min(dram[dram.index(max(dram)):]) / max(dram))}），2029 年底回升到 {fmt(dram[-1], 0)}" if dram[-1] > min(dram[dram.index(max(dram)):]) else f"一路下跌到 2029 年底的 {fmt(dram[-1], 0)}（比高點低 {pct(1 - dram[-1] / max(dram))}；2028 年均比 2027 年均低 {pct(1 - _ya(dram, "28") / _ya(dram, "27"))}，仍比 2026 年均高 {pct(_ya(dram, "28") / _ya(dram, "26") - 1)}）")}；NAND 到 2029 年底為 {fmt(nand[-1], 0)}。<b>記憶體個股的獲利對這條假設路徑最敏感</b>，每季要拿實際合約價來對。",
     line_chart(ql, [{"name": "一般 DRAM", "y": dram, "label_pts": [last_act]}, {"name": "NAND", "y": nand, "label_pts": [last_act]}], "指數（2025Q1＝100）", split=last_act + 1),
     "把每季合約價季增率連乘成指數。2026 年第四季以前是研調機構公布的合約價變動（部分為實際值、部分為預估區間的中點）；2027 年起是本層基準假設。",
     f"{SN} rows：cq_1–cq_7、cqB_8–cqB_19（DRAM）；nq_1–nq_7、nqB_8–nqB_19（NAND）的 base 欄。"))

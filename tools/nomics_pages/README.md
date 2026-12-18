@@ -26,7 +26,7 @@ Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 各一張給
 |---|---|---|
 | Tokenomics | `data/tokenomics_names_snapshot_v22_6.json`（Tokenomics repo 的名稱快照副本） | 固定版本；Tokenomics 升版後照 `data/SOURCE.md` 更新 |
 | Wattonomics | `wattonomics/data/wattonomics_snapshot_v0.4.0.json` | 固定版本（檔名寫在程式裡）；現行快照換版時 `check.py` 印提醒 |
-| Siliconomics | `siliconomics/data/siliconomics_snapshot_v0.23.json`、`siliconomics/data/baseline_status.json` | 快照固定版本，換版時 `check.py` 印提醒；`baseline_status.json` 一改，核對就不過 |
+| Siliconomics | `siliconomics/data/siliconomics_snapshot_v0.24.json`、`siliconomics/data/baseline_status.json` | 快照固定版本，換版時 `check.py` 印提醒；`baseline_status.json` 一改，核對就不過 |
 | Adoptonomics | `software_ai/adoptonomics/data/*.csv` | 直接讀現行檔；資料一改，核對就不過 |
 | Robonomics | `physical_ai/lines/*/dist/` 各線最新成品 xlsx 的「下游取數」表 | 直接讀現行檔；各線升版，核對就不過 |
 

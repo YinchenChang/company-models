@@ -1095,21 +1095,21 @@
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2027",
-  "value": 153.306705170304,
+  "value": 170.34078352256,
   "source": "SIF_HBM_Mkt_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2028",
-  "value": 132.334097203716,
+  "value": 176.445462938287,
   "source": "SIF_HBM_Mkt_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖2",
   "label": "HBM 市場（十億美元） 2029",
-  "value": 146.695196717132,
+  "value": 176.034236060558,
   "source": "SIF_HBM_Mkt_Base［第5格］"
  },
  {
@@ -1143,6 +1143,13 @@
  {
   "page": "Siliconomics",
   "fig": "圖2",
+  "label": "HBM 2029÷2026",
+  "value": 3.187446901270814,
+  "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
+ },
+ {
+  "page": "Siliconomics",
+  "fig": "圖2",
   "label": "AI 高速 PCB 2029÷2026",
   "value": 2.7898495062625686,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
@@ -1152,13 +1159,6 @@
   "fig": "圖2",
   "label": "AI 銅箔基板 CCL 2029÷2026",
   "value": 2.709639628781667,
-  "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
- },
- {
-  "page": "Siliconomics",
-  "fig": "圖2",
-  "label": "HBM 2029÷2026",
-  "value": 2.656205751059018,
   "source": "該序列的 2029 年值 ÷ 2026 年值（四格序列為第 4 ÷ 第 1 格；五格序列為第 5 ÷ 第 2 格）"
  },
  {
@@ -1368,21 +1368,21 @@
   "page": "Siliconomics",
   "fig": "圖4",
   "label": "HBM 價格 $/GB 2027",
-  "value": 26.28,
+  "value": 29.2,
   "source": "SIF_HBM_Price_Base［第3格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖4",
   "label": "HBM 價格 $/GB 2028",
-  "value": 19.71,
+  "value": 26.28,
   "source": "SIF_HBM_Price_Base［第4格］"
  },
  {
   "page": "Siliconomics",
   "fig": "圖4",
   "label": "HBM 價格 $/GB 2029",
-  "value": 19.71,
+  "value": 23.652,
   "source": "SIF_HBM_Price_Base［第5格］"
  },
  {
@@ -1578,49 +1578,49 @@
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2027Q1（B）",
-  "value": 0.05,
+  "value": 0.03,
   "source": "快照 rows cqB_8.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2027Q2（B）",
-  "value": 0.02,
+  "value": 0,
   "source": "快照 rows cqB_9.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2027Q3（B）",
-  "value": -0.08,
+  "value": -0.02,
   "source": "快照 rows cqB_10.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2027Q4（B）",
-  "value": -0.15,
+  "value": -0.03,
   "source": "快照 rows cqB_11.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2028Q1（B）",
-  "value": -0.25,
+  "value": -0.08,
   "source": "快照 rows cqB_12.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2028Q2（B）",
-  "value": -0.15,
+  "value": -0.07,
   "source": "快照 rows cqB_13.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2028Q3（B）",
-  "value": -0.1,
+  "value": -0.07,
   "source": "快照 rows cqB_14.base"
  },
  {
@@ -1634,28 +1634,28 @@
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2029Q1（B）",
-  "value": 0.05,
+  "value": -0.06,
   "source": "快照 rows cqB_16.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2029Q2（B）",
-  "value": 0.05,
+  "value": -0.05,
   "source": "快照 rows cqB_17.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2029Q3（B）",
-  "value": 0.03,
+  "value": -0.03,
   "source": "快照 rows cqB_18.base"
  },
  {
   "page": "Siliconomics",
   "fig": "圖6",
   "label": "一般 DRAM 合約價季增 2029Q4（B）",
-  "value": 0.03,
+  "value": -0.02,
   "source": "快照 rows cqB_19.base"
  },
  {

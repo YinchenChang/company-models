@@ -638,7 +638,7 @@ def c0_actuals(wb, C, r, lay):
             for c in "ABC": C[f"{c}{r}"].font = BOLD
         r += 1; return r - 1
     a_rev = row2("　公司實績：AI 伺服器營收（主：1Q–2Q FY27 累計；第二：2Q FY27 × 4）", f"=B{cum}", f"=B{q3}*4", "#,##0.00", "US$B；主讀數為 6 個月累計、第二讀數為年化", VERIF, True)
-    l_mk = row2("　層級：商用 GPU 系統市場 CY2026（Siliconomics 基準層）", f"=B{lay['l_mk']}", f"=B{lay['l_mk']}", "#,##0.0", "US$B；連到下方「讀取層級」第 (1) 項的 Siliconomics 層列", "Siliconomics v0.23（商用 GPU 系統市場基準值）；Derived")
+    l_mk = row2("　層級：商用 GPU 系統市場 CY2026（Siliconomics 基準層）", f"=B{lay['l_mk']}", f"=B{lay['l_mk']}", "#,##0.0", "US$B；連到下方「讀取層級」第 (1) 項的 Siliconomics 層列", "Siliconomics v0.24（商用 GPU 系統市場基準值）；Derived")
     l_sh = row2("　× Dell 有效份額（FY2027 校準）", f"=PL!D{lay['sh0']}", f"=PL!D{lay['sh0']}", "0.00%", "＝公司 FY2027 AI 伺服器營收指引 ÷ 市場（同源）", "Derived（由本模型 FY2027 錨點校準）")
     l_fy = row2("　＝ 層級隱含 CY2026 全年 AI 伺服器營收", f"=B{l_mk}*B{l_sh}", f"=C{l_mk}*C{l_sh}", "#,##0.00", "US$B；全年（≈ Dell FY2027）", "Derived", True)
     l_tf = row2("　× 期間係數（主：已公布月數 ÷ 12；第二：1）", "=6/12", "=1", "0.000", "線性時差近似（層級值為日曆年）", "Derived")
@@ -659,7 +659,7 @@ def c0_actuals(wb, C, r, lay):
     C.cell(r, 1, "　實際檢驗 (b)：指引隱含下半年 AI 伺服器營收 ÷ 上半年實績 − 1"); C[f"B{r}"] = f"=(B{g_ai}-B{cum})/B{cum}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"
     C.cell(r, 4, "比；公司稱季末在手訂單大增（10-Q MD&A），下半年需較上半年成長才能達成指引"); C.cell(r, 5, "Derived"); out["ref_b"] = r; r += 1
     C.cell(r, 1, "　參考（口徑不同，不判定）：Siliconomics 組裝市場 CY2026 未建模殘差（1 − 已建模 ODM 份額；含 Dell、Supermicro 等）"); C[f"B{r}"] = f"={lay['res']}"; C[f"B{r}"].number_format = "#,##0.0"
-    C.cell(r, 4, "US$B；ODM 整櫃價口徑（Dell 為品牌出貨價，口徑不同）；只作量級參考"); C.cell(r, 5, "Siliconomics v0.23（整櫃組裝市場基準值 ×（1 − 已建模 ODM 份額合計））；Derived"); out["ref_res"] = r; r += 1
+    C.cell(r, 4, "US$B；ODM 整櫃價口徑（Dell 為品牌出貨價，口徑不同）；只作量級參考"); C.cell(r, 5, "Siliconomics v0.24（整櫃組裝市場基準值 ×（1 − 已建模 ODM 份額合計））；Derived"); out["ref_res"] = r; r += 1
     out["ck"] = (ck1,); out["end"] = r
     C.column_dimensions["A"].width = max(C.column_dimensions["A"].width or 0, 60)
     return out

@@ -165,7 +165,7 @@ inp("abs_mem", "HBM／LPDDR 漲價由 NVIDIA 吸收的比例（其餘轉嫁到�
 sec("C. 記憶體價格路徑（讀 skhynix 成品；唯讀；情境別）")
 for s in SC:
     for j, y in enumerate((26, 27, 28, 29)):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, HBMP[s][0][j + 1], None, "Derived", HBMP[s][1], "markets/memory：2026 BofA $14.6/GB；2027 +80% 三情境相同；2028–29 依情境" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, HBMP[s][0][j + 1], None, "Derived", HBMP[s][1], "markets/memory：2026 BofA $14.6/GB；2027 +100% 三情境相同；2028–29 依情境" if (s == "A" and y == 26) else "同上")
 for s in SC:
     for j, y in enumerate((26, 27, 28, 29)):
         inp(f"cdx_{s}_{y}", f"一般 DRAM 合約價年均指數 20{y}（{s}；2025Q1＝1）", "x", None, CDX[s][0][j + 1], None, "Derived", CDX[s][1], "LPDDR 成本隨一般 DRAM 合約價（Analogy）" if (s == "A" and y == 26) else "同上")

@@ -113,7 +113,7 @@ inp("pfc", "2027 年起 XPU 核心售價係數（Sens 用；基準 1）", "x", 0
 sec("C. 記憶體價格路徑（讀 skhynix 成品；唯讀；情境別）")
 for s in SC:
     for j, y in enumerate((26, 27, 28, 29)):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, HBMP[s][0][j + 1], None, "Derived", HBMP[s][1], "markets/memory：2026 BofA $14.6/GB；2027 +80% 三情境相同；2028–29 依情境" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, HBMP[s][0][j + 1], None, "Derived", HBMP[s][1], "markets/memory：2026 BofA $14.6/GB；2027 +100% 三情境相同；2028–29 依情境" if (s == "A" and y == 26) else "同上")
 
 sec("D. AI 網通（讀 markets/network 成品；情境 A（原始顆數），B／C 依顆數係數縮放）")
 for j, y in enumerate((26, 27, 28, 29)):

@@ -118,7 +118,7 @@ inp("hf26", "CY2026 TPU 每顆營收中代購 HBM 的比例（Q 頁第四季毛�
 sec("C. 記憶體價格路徑（讀 Broadcom 模型成品，其來源為 skhynix 成品；唯讀；情境別）")
 for s in SC:
     for y in (26, 27, 28, 29):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +80%" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +100%" if (s == "A" and y == 26) else "同上")
 
 sec("D. 手機、智慧邊緣平台（不含 ASIC）、電源 IC：簡化成長率（FY2027 起；情境別）")
 GR = {"mob": ("手機", {"A": (0.05, 0.04), "B": (0.0, 0.02), "C": (-0.08, -0.03)}, (-0.12, 0.08),
