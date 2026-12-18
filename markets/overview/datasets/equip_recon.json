@@ -56,7 +56,7 @@
 "source": "SEMI 2026-07（+21.8%）",
 "value": 0.218,
 "model_a": 0.2,
-"gap_a": -0.013,
+"gap_a": -0.016,
 "model_c": 0.2
 },
 {
@@ -65,9 +65,9 @@
 "year": 2027,
 "source": "SEMI 2026-07（由 2026 值連乘年增）",
 "value": 175.2702,
-"model_a": 192.8,
-"gap_a": 0.1,
-"model_c": 192.8
+"model_a": 192.3,
+"gap_a": 0.097,
+"model_c": 192.3
 },
 {
 "key": "晶圓前段 2028 SEMI 2026-07（連乘）",
@@ -75,9 +75,9 @@
 "year": 2028,
 "source": "SEMI 2026-07（連乘）",
 "value": 199.9832982,
-"model_a": 216.6,
-"gap_a": 0.083,
-"model_c": 154.2
+"model_a": 216.7,
+"gap_a": 0.084,
+"model_c": 153.9
 },
 {
 "key": "設備合計 2028 SEMI 2026-07",
@@ -85,9 +85,9 @@
 "year": 2028,
 "source": "SEMI 2026-07",
 "value": 229.5,
-"model_a": 246.0,
+"model_a": 246.1,
 "gap_a": 0.072,
-"model_c": 174.6
+"model_c": 174.2
 },
 {
 "key": "晶圓前段 2026 Lam Research（低 150B）",
@@ -115,9 +115,9 @@
 "year": 2027,
 "source": "KLA 規劃（約 190B）",
 "value": 190,
-"model_a": 192.8,
-"gap_a": 0.015,
-"model_c": 192.8
+"model_a": 192.3,
+"gap_a": 0.012,
+"model_c": 192.3
 },
 {
 "key": "晶圓前段 2027 Lam Research（>200B；額外對照）",
@@ -125,9 +125,9 @@
 "year": 2027,
 "source": "Lam Research（>200B；額外對照）",
 "value": 200,
-"model_a": 192.8,
-"gap_a": -0.036,
-"model_c": 192.8
+"model_a": 192.3,
+"gap_a": -0.038,
+"model_c": 192.3
 },
 {
 "key": "晶圓前段 2027 Morgan Stanley（itiger 二手轉述）",
@@ -135,9 +135,9 @@
 "year": 2027,
 "source": "Morgan Stanley（itiger 二手轉述）",
 "value": 202,
-"model_a": 192.8,
-"gap_a": -0.046,
-"model_c": 192.8
+"model_a": 192.3,
+"gap_a": -0.048,
+"model_c": 192.3
 },
 {
 "key": "晶圓前段 2028 Morgan Stanley（itiger 二手轉述）",
@@ -145,9 +145,9 @@
 "year": 2028,
 "source": "Morgan Stanley（itiger 二手轉述）",
 "value": 227,
-"model_a": 216.6,
-"gap_a": -0.046,
-"model_c": 154.2
+"model_a": 216.7,
+"gap_a": -0.045,
+"model_c": 153.9
 },
 {
 "key": "晶圓前段 2026 Goldman Sachs",
@@ -165,9 +165,9 @@
 "year": 2027,
 "source": "Goldman Sachs",
 "value": 218,
-"model_a": 192.8,
-"gap_a": -0.116,
-"model_c": 192.8
+"model_a": 192.3,
+"gap_a": -0.118,
+"model_c": 192.3
 },
 {
 "key": "晶圓前段 2028 Goldman Sachs",
@@ -175,8 +175,8 @@
 "year": 2028,
 "source": "Goldman Sachs",
 "value": 281,
-"model_a": 216.6,
+"model_a": 216.7,
 "gap_a": -0.229,
-"model_c": 154.2
+"model_c": 153.9
 }
 ]
