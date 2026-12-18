@@ -106,7 +106,7 @@ for k in ("pm_bw", "pm_rb", "pm_ru", "pm_hp", "pa_amd", "pa_tpu", "pa_trn", "pa_
 sec("C. HBM 價格路徑（情境別；讀 NVIDIA 成品 In 頁，原始來源 skhynix 成品 Mkt 頁；唯讀）")
 for s in SC:
     for y in (26, 27, 28, 29):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, NV[f"hbm_{s}_{y}"][0][1], None, "Derived", NV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +80% 三情境相同；2028–29 依情境" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 20{y}（{s}）", "US$/GB", None, NV[f"hbm_{s}_{y}"][0][1], None, "Derived", NV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +100% 三情境相同（Siliconomics v0.24；v0.23 以前 +80%）；2028–29 依情境" if (s == "A" and y == 26) else "同上")
 
 sec("D. AMD 資料中心 GPU（Instinct）：公司不拆分 GPU 與 CPU，拆分比例為 Assumed")
 inp("gpu25", "FY2025 資料中心 GPU 營收（歷史對照；不進預測）", "US$B", 5.9, 6.5, 7.5, "Assumed", "公司不揭露。Next Platform 估 Q4 2025 Instinct 2.65（含中國 MI308 0.39）；Wells Fargo 估 Q4 約 2.5–2.6（二手）；Q2 2025 有 MI308 出口管制費用 $0.8B（公司）", "2024 Instinct 逾 $5B（公司 2025-01 法說，二手）。各季拆分：未找到")
@@ -667,7 +667,7 @@ rec("FY2027 EPS vs 共識（tickflow 四季合計 11.23）", "=cons_eps27_lo", p
 rec("FY2028 EPS vs 共識約 $20（Motley Fool，二手）", "=cons_eps28", pl("eps", 2028), "ts2.tech 轉述（二手）", "tickflow 四季合計 14.41", fmt="0.00")
 rec("FY2029 EPS vs 公司策略期間 EPS 逾 $20", "=lt_eps", pl("eps", 2029), "公司 2025-11 分析師日（二手）", "公司 Q2 2026 稱將顯著超過", fmt="0.00")
 rec("FY2027 資料中心 GPU 營收 vs 公司「2027 年資料中心 AI 數百億美元」（下限 20）", 20, pl("gpu", 2027), "公司分析師日（二手）", "")
-rec("FY2027 毛利率 vs FY2026 錨點（百分點）", "=a26_gp/a26_rev", pl("gm", 2027), "Q 頁", "HBM 漲價（2027 +80%，三情境相同）× 吸收比例 0.5 壓 GPU 毛利率", fmt="0.0%", pt=True)
+rec("FY2027 毛利率 vs FY2026 錨點（百分點）", "=a26_gp/a26_rev", pl("gm", 2027), "Q 頁", "HBM 漲價（2027 +100%，三情境相同）× 吸收比例 0.5 壓 GPU 毛利率", fmt="0.0%", pt=True)
 sech("B. 認列係數 k_rec 與每顆售價")
 rec("k_rec（Derived）", None, lambda s: "=k_rec", "錨點 GPU ÷ 市場層顆數 × pa_amd", "FY2027 起沿用", fmt="0.000")
 rec("FY2026 隱含每顆認列售價 vs HSBC MI355X（US$K）", "=p355", lambda s: "=p_real26", "HSBC（finviz 轉述，Interested-party）", "若 k_rec 全歸售價層；與 MI355X 價接近＝2026 的水準差主要是售價（MI355X 為主）", fmt="0.0")
@@ -721,7 +721,7 @@ lines = [("AMD（AMD）收支與估值模型 v0.3（AI 半導體 Project：運�
  ("會計年度：AMD 會計年度約在 12 月最後一個週六結束，等於日曆年（FY2026＝CY2026），上游市場層直接對照，不平移。預測期 FY2027–FY2029；FY2026 為錨點（v0.3：Q1–Q3 實績＋Q4 指引；Q4 分部為假設）。", False), ("", False),
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("資料中心 GPU：加速器市場金額（Units 頁，markets/memory UNITS × 情境係數 × NVIDIA 模型同一套每顆價）× AMD 金額份額 × k_rec（FY2026 校準）× 世代售價係數（基準 1.0）；HBM 漲價依吸收比例轉嫁或壓毛利率。資料中心非 GPU（EPYC CPU 等）、Client、Gaming、Embedded：FY2026 錨點 × 簡化成長率（Assumed）。", False),
- ("毛利率：GPU 毛利率（Assumed 50%）＋非 GPU 毛利率（FY2026 校準到錨點，Derived）；FY2027 起變化來自 GPU 占比上升與 HBM 價格（markets/memory 2027 +80%）。營業費用彈性（FY2026 推得）、稅率 13%（公司）、股數＋OpenAI／Meta 認股權證（各 160M 股，依 GW 線性歸屬，Assumed）。", False),
+ ("毛利率：GPU 毛利率（Assumed 50%）＋非 GPU 毛利率（FY2026 校準到錨點，Derived）；FY2027 起變化來自 GPU 占比上升與 HBM 價格（markets/memory 2027 +100%）。營業費用彈性（FY2026 推得）、稅率 13%（公司）、股數＋OpenAI／Meta 認股權證（各 160M 股，依 GW 線性歸屬，Assumed）。", False),
  ("EPS 口徑：non-GAAP（公司口徑，排除股票薪酬與併購攤銷）；共識同口徑。", False),
  ("校準：k_rec＝FY2026 錨點 GPU 營收 ÷（AMD 市場層 CY2026 顆數 × pa_amd）；錨點 GPU 本身含 Assumed 拆分（公司不揭露）。不用共識、不用公司對 2027 的說法；後者只在 Recon 對帳。", False),
  ("估值：目標價＝十年 non-GAAP P/E 中位數 × FY2027 EPS（各情境），權重 A 0.3／B 0.5／C 0.2（Andy 可改）；依循環位置取分位的規則值不適用（落後倍數含高成長期溢價，比照 NVIDIA），保留計算。循環位置（共用規則，不平移）：見頂年度 " + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + "、".join(f"{s_} {CP.classify(2027, PEAK[s_])}" for s_ in SC) + "。本版未做先驗，無 Andy 合理 P/E 對照。", False), ("", False),

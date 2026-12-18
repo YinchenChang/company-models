@@ -1,7 +1,7 @@
 {
  "_說明": "三層協調 C4 兩讀數整本重建快照（tools/coord/alt_run.py）；建檔程式以 tools/coord/coord.py add_sheet 寫入 Coord 頁",
  "folder": "lrcx",
- "snapshot": "Siliconomics v0.23（siliconomics_snapshot_v0.23.json）",
+ "snapshot": "Siliconomics v0.24（siliconomics_snapshot_v0.24.json）",
  "ratio": {
   "2027": 0.780944475967743,
   "2028": 0.780944475967743,
@@ -9,8 +9,8 @@
  },
  "base": {
   "tp": 139.865820059095,
-  "dcf": 89.5537034027144,
-  "comp": 202.252488369307,
+  "dcf": 89.5537034027143,
+  "comp": 202.252488369306,
   "up": -0.232139310094653,
   "rec": "中立"
  },
@@ -18,7 +18,7 @@
   "tp": 130.852101167939,
   "dcf": 85.0292181818491,
   "comp": 187.8922223834,
-  "up": -0.28162445523913,
+  "up": -0.281624455239129,
   "rec": "放空"
  }
 }

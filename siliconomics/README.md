@@ -4,7 +4,7 @@ AI 半導體 Project 的「唯一事實」Excel：加速器顆數、記憶體與
 
 | 項目 | 內容 |
 |---|---|
-| 現行版本 | 見 `model/CURRENT`（v0.23，2026-12-16；會改值：讀回 Wattonomics v0.4.0 的換算值，2028、2029 年基準依連續法由 36.19／36.47 變 34.48／33.50；v0.22：讀回 Wattonomics v0.3.8 的換算值；v0.21：2027 NVIDIA 顆數改自建估計、2028 連續法、每 GW NVIDIA 內容改認列口徑；Wattonomics v0.4.0、Tokenomics v22.0、規則 v1.5.3） |
+| 現行版本 | 見 `model/CURRENT`（v0.24，2026-12-18；會改值：HBM 2027 單價年增 +80% → +100%、情境 B 一般 DRAM 2028 年均 −47% → 約 −19.5%、HBM 2028／2029 單價 −25%／0 → −10%／−10%，決策 S62；v0.23，2026-12-16；會改值：讀回 Wattonomics v0.4.0 的換算值，2028、2029 年基準依連續法由 36.19／36.47 變 34.48／33.50；v0.22：讀回 Wattonomics v0.3.8 的換算值；v0.21：2027 NVIDIA 顆數改自建估計、2028 連續法、每 GW NVIDIA 內容改認列口徑；Wattonomics v0.4.0、Tokenomics v22.0、規則 v1.5.3） |
 | 伺服器 CPU 出貨顆數（v0.22 r1，2026-12-16） | In 頁 M33、`SIF_scpu_gp／ai／tot_<年>`（2025–2027；DIGITIMES，二手）。只是登錄，沒有任何基準或個股計算讀取；原地修補、未升版（決策 S60） |
 | **2027 年基準註記** | **2027 年 NVIDIA 顆數為自建估計（區間 400–839 萬封裝），2027 年 2 月重估**（Andy 2026-11-18；決策 S56；`SIF_RecoNote_2027`） |
 | 下游快照 | `data/CURRENT_SNAPSHOT` 指向的 `data/siliconomics_snapshot_v*.json`（由 `tools/export_snapshot.py` 產生） |

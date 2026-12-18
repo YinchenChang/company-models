@@ -1,7 +1,7 @@
 {
  "_說明": "三層協調 C4 兩讀數整本重建快照（tools/coord/alt_run.py）；建檔程式以 tools/coord/coord.py add_sheet 寫入 Coord 頁",
  "folder": "liteon",
- "snapshot": "Siliconomics v0.23（siliconomics_snapshot_v0.23.json）",
+ "snapshot": "Siliconomics v0.24（siliconomics_snapshot_v0.24.json）",
  "ratio": {
   "2027": 0.780944475967743,
   "2028": 0.780944475967743,
