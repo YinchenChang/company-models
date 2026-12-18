@@ -12861,17 +12861,17 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 32.8761007086035,
+   "value": 32.7059956148284,
    "cell": "Val!B8",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "tp_dcf": {
-   "value": 22.5669729167369,
+   "value": 22.5589736473437,
    "cell": "Val!B6",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "tp_comp": {
-   "value": 43.18522850047,
+   "value": 42.8530175823131,
    "cell": "Val!B7",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
@@ -12881,12 +12881,12 @@
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "up": {
-   "value": -0.742733385174087,
+   "value": -0.774067444428771,
    "cell": "Val!B11",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "up_comp": {
-   "value": -0.662060971120824,
+   "value": -0.703971960054896,
    "cell": "Val!B12",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
@@ -12901,20 +12901,20 @@
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "dcf_A": {
-   "value": 40.0679797659245,
+   "value": 40.0537769499167,
    "cell": "Val!B132",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "dcf_C": {
-   "value": 7.60464506427651,
+   "value": 7.60194946107207,
    "cell": "Val!D132",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "model_px": {
-   "value": 127.79,
+   "value": 144.759995,
    "cell": "Val!B9",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-11"
   },
   "cash": {
    "basis": "現金流",
