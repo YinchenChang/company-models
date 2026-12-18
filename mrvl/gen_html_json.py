@@ -161,7 +161,7 @@ SPEC = {
  "main": {"DCF 彙總": ["明確期 FCFF 現值", "終值現值", "企業價值 EV", "＋淨現金與投資", "＋Stub 期 FCFF", "淨現金滾到評價日", "DCF 情境價值推到 12 個月後", "DCF 目標價（情境加權）"],
           "DCF 折現率": ["股權成本", "稅後債務成本", "權益占資本", "WACC", "永續成長率", "永續期 RONIC"],
           "Comparable 彙總": ["同業前瞻 P/E 中位數", "各情境 12 個月後的前瞻 EPS", "12 個月後的前瞻 EPS（情境加權）", "Comparable 目標價"],
-          "對帳要點": ["FY2028 營收 vs 投資人日", "FY2028 資料中心 vs 投資人日", "FY2029 客製 vs 投資人日", "FY2028 EPS vs 共識", "FY2028：所需資料中心倍數", "FY2030 毛利率 vs 公司 FY2031 目標"]},
+          "對帳要點": ["FY2028 營收 vs 公司展望", "FY2028 資料中心 vs 公司展望", "FY2029 客製 vs 公司展望", "FY2028 EPS vs 共識", "FY2028：所需資料中心倍數", "FY2030 毛利率 vs 公司 FY2031 目標"]},
 }
 old_thesis_kv = [b for b in SEC["thesis"]["blocks"] if b["type"] == "kv"]
 cfg = relayout(cfg, X, SPEC)
@@ -212,7 +212,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.7"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.0"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note
@@ -220,12 +220,12 @@ def _v13():
     # ---- 1. 命題：置頂對照圖（FY2028 營收、資料中心對投資人日展望，EPS 對共識）、投資建議條件式、重點觀察 5 點 ----
     th = S["thesis"]["blocks"]
     rr = lambda p: find("Recon", p)
-    r28, rdc, rep = rr("FY2028 營收 vs 投資人日"), rr("FY2028 資料中心 vs 投資人日"), rr("FY2028 EPS vs 共識")
+    r28, rdc, rep = rr("FY2028 營收 vs 公司展望"), rr("FY2028 資料中心 vs 公司展望"), rr("FY2028 EPS vs 共識")
     grp = lambda nm, r, fmt, ref: {"name": [nm], "fmt": fmt, "items": [{"name": [ref], "v": f"@Recon!B{r}", "ref": True},
                                                                       {"name": ["模型 情境 A"], "v": f"@Recon!C{r}"}, {"name": ["模型 情境 B"], "v": f"@Recon!E{r}"}, {"name": ["模型 情境 C"], "v": f"@Recon!G{r}"}]}
     cmp_ = {"type": "compare", "title": "回答命題：模型的 FY2028 營收、資料中心與 EPS 對公司展望與市場共識",
-            "groups": [grp("FY2028 營收（US$B）", r28, "n1", "投資人日展望"), grp("FY2028 資料中心（US$B）", rdc, "n1", "投資人日展望"), grp("FY2028 EPS（US$）", rep, "n2", "市場共識")],
-            "caption": "灰色＝公司投資人日展望或市場共識；青綠＝本模型三情境（FY2028 只差在網通 CPO 情境，顆數情境自 FY2029 起分歧）。對照只作事後檢查，校準時未使用。"}
+            "groups": [grp("FY2028 營收（US$B）", r28, "n1", "公司最新展望"), grp("FY2028 資料中心（US$B）", rdc, "n1", "公司最新展望"), grp("FY2028 EPS（US$）", rep, "n2", "市場共識")],
+            "caption": "灰色＝公司展望或市場共識；青綠＝本模型三情境（FY2028 只差在網通 CPO 情境，顆數情境自 FY2029 起分歧）。對照只作事後檢查，校準時未使用。"}
     i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
     th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
     th.insert(0, {"type": "note", "parts": [f"@README!A{RM['rec']}"]})
