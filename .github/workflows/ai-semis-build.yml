@@ -74,6 +74,7 @@ on:
       - 'ajinomoto/**'
       - 'kinsus/**'
       - 'victory_giant/**'
+      - 'wus/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -163,6 +164,7 @@ on:
       - 'ajinomoto/**'
       - 'kinsus/**'
       - 'victory_giant/**'
+      - 'wus/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -256,6 +258,7 @@ jobs:
             "gce|python3 gce/build_gce.py|gce/dist"
             "mediatek|python3 mediatek/build_mediatek.py|mediatek/dist"
             "victory_giant|python3 victory_giant/build_victory_giant.py|victory_giant/dist"
+            "wus|python3 wus/build_wus.py|wus/dist"
             "unimicron|python3 unimicron/build_unimicron.py|unimicron/dist"
             "ajinomoto|python3 ajinomoto/build_ajinomoto.py|ajinomoto/dist"
             "kinsus|python3 kinsus/build_kinsus.py|kinsus/dist"
