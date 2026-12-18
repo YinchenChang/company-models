@@ -112,7 +112,7 @@ jobs:
           if grep -E 'FAIL' /tmp/snap.txt; then exit 1; fi
           mkdir -p /tmp/snapout
           # 快照程式改過的檔（sens.json、coord_alt.json、sens_snapshot.json 等）原樣帶到下一個 job
-          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
+          git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
       - uses: actions/upload-artifact@v4
         with:
           name: snap-${{ matrix.shard }}
@@ -147,7 +147,7 @@ jobs:
           bash tools/weekly_px/run_buyers.sh /tmp/wbuy | tee /tmp/buyers.txt
           if grep -E 'BUYERS_FAIL' /tmp/buyers.txt; then for f in /tmp/wbuy/log/*.txt; do echo "::group::$f"; tail -40 "$f"; echo "::endgroup::"; done; exit 1; fi
           mkdir -p /tmp/buyout
-          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/buyout/$(dirname "$j")"; cp "$j" "/tmp/buyout/$j"; done
+          git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/buyout/$(dirname "$j")"; cp "$j" "/tmp/buyout/$j"; done
       - uses: actions/upload-artifact@v4
         with:
           name: buyers
