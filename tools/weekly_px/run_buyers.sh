@@ -1,5 +1,5 @@
 #!/bin/bash
-# 每週換價：算力買賣方的上市個股（2026-12-17 接入：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜）。
+# 每週換價：算力買賣方的上市個股（2026-12-17 接入：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜；2026-12-18 加 SpaceX、Tesla）。
 # 這幾家的建置流程和硬體供應鏈不同（各自的 make 腳本：建置 → 重算 → 核對 → HTML；敏感度與反向 DCF 是另跑的整本重算快照），
 # 不在 ai-semis-build 的 cascade 清單裡，所以另用本腳本：
 #   1. 快照重跑（不設 WEEKLY_PX_STRICT：敏感度案例會改輸入，換價清單對不上的格依設計略過）
@@ -13,7 +13,7 @@ cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
 W=${1:?需要工作資料夾}; shift
 mkdir -p "$W/log"
-ALL="alphabet amazon microsoft nebius coreweave zhipu"
+ALL="alphabet amazon microsoft nebius coreweave zhipu spacex tesla"
 LIST=${*:-$ALL}
 
 snap() {
@@ -25,6 +25,9 @@ snap() {
     nebius)    python3 nebius/scripts/sens_v50.py --jobs "${JOBS:-2}" && python3 nebius/scripts/reverse_v50.py --jobs "${JOBS:-2}" ;;
     coreweave) python3 coreweave/scripts/sens_v50.py --jobs "${JOBS:-2}" && python3 coreweave/scripts/reverse_v50.py --jobs "${JOBS:-2}" ;;
     zhipu)     true ;;   # 智譜的快照在 zhipu/tools/weekly_px.py 內
+    # SpaceX（2026-12-18 接入）：支持現價所需 k 的反解與敏感度都是整本重算快照，隨現價重跑
+    spacex)    python3 spacex/kreq_v02.py "$W/kreq_spacex" spacex/data/kreq_0213.json && python3 spacex/sens_v02.py "$W/sens_spacex" spacex/data/sens_v0213_20261207.json ;;
+    tesla)     true ;;   # Tesla（2026-12-18 接入）：Sens 快照在 build_tesla.py 內整本重算
   esac
 }
 build() {
@@ -35,6 +38,8 @@ build() {
     nebius)    bash nebius/make_v1.sh ;;
     coreweave) bash coreweave/make_v5.sh ;;
     zhipu)     python3 zhipu/tools/weekly_px.py ;;
+    spacex)    bash spacex/make_v02.sh ;;
+    tesla)     bash physical_ai/tesla/make_tesla.sh ;;
   esac
 }
 for f in $LIST; do
