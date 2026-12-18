@@ -861,7 +861,7 @@ def _dpath(name, label, R, pre=""):
 DPATHS = [_dpath(s_, f"情境 {s_}（{ {'A': '順利', 'B': '平平', 'C': '不如預期'}[s_] }）", PB[s_], "PL!") for s_ in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 4 / 12, title="三情境 FCFF 明細（US$B；FY2027＝2026-05～2027-04，評價日後只計 2027-01～04）", stub=True,
                       note="淨現金滾到評價日（v0.3.2）：資產負債表日 2026-10-31（v0.4.0 起；前版 2026-08-01）→ 評價日 2026-12-31；stub FCFF＝各情境 FY2027（2026-05～2027-04，含 stub 期）FCFF × stub_frac（模組預設），再扣已宣告股利 stub_div")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="0.76426-0-(0.00547+0.02074)-0",
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="0.872576-0-(0.005602+0.019392)-0",
                              nc_note="2Q27 資產負債表（US$B）：現金及短期投資 0.873 − 租賃 0.025（無借款、無非控制權益）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
