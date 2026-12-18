@@ -1,0 +1,50 @@
+{
+ "folder": "physical_ai/tesla",
+ "own_symbol": "TSLA",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 tsla_pre.xlsx → tsla_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "A4",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "TSLA"
+  },
+  {
+   "sheet": "In",
+   "cell": "I10",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "symbol": "TSLA",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "TSLA",
+   "anchor": 345.820007,
+   "anchor_close": 345.820007
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "TSLA",
+   "anchor": 345.82,
+   "anchor_close": 345.820007
+  }
+ ]
+}

@@ -45,7 +45,11 @@ V = wb["Val"]
 need = ["目標價（DCF 與 Comparable 加權）", "上檔空間：加權目標價", "投資建議", "上檔空間級距", "DCF 目標價（情境加權）", "Comparable 目標價（市場主流同業法）",
         "價格帶（DCF 不如預期～順利）", "現價（2026-11-20 收盤）", "市場共識目標價"]
 labs = {V.cell(r, 1).value: r for r in range(1, V.max_row + 1)}
+import re as _re
 for n in need:
+    if n.startswith("現價（"):   # 每週換價（2026-12-18）：現價列名的日期隨最新收盤改變
+        if not any(isinstance(k, str) and _re.fullmatch(r"現價（\d{4}-\d{2}-\d{2} 收盤）", k) for k in labs): fail.append(f"Val 缺列「{n}」")
+        continue
     if n not in labs: fail.append(f"Val 缺列「{n}」")
 cf = wb["CF"]
 if "收支關卡：自由現金流（收支關卡口徑，五年合計）" not in {cf.cell(r, 1).value for r in range(1, cf.max_row + 1)}:

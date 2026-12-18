@@ -1096,6 +1096,16 @@
        "series": 0
       },
       {
+       "label": "@Sens!A26",
+       "value": "@Sens!D26",
+       "series": 0
+      },
+      {
+       "label": "@Sens!A18",
+       "value": "@Sens!D18",
+       "series": 0
+      },
+      {
        "label": "@Sens!A34",
        "value": "@Sens!D34",
        "series": 1
@@ -1104,16 +1114,6 @@
        "label": "@Sens!A35",
        "value": "@Sens!D35",
        "series": 1
-      },
-      {
-       "label": "@Sens!A18",
-       "value": "@Sens!D18",
-       "series": 0
-      },
-      {
-       "label": "@Sens!A26",
-       "value": "@Sens!D26",
-       "series": 0
       },
       {
        "label": "@Sens!A11",
@@ -1184,14 +1184,14 @@
        "series": 1
       },
       {
-       "label": "@Sens!A32",
-       "value": "@Sens!E32",
-       "series": 0
-      },
-      {
        "label": "@Sens!A5",
        "value": "@Sens!E5",
        "series": 1
+      },
+      {
+       "label": "@Sens!A32",
+       "value": "@Sens!E32",
+       "series": 0
       },
       {
        "label": "@Sens!A12",

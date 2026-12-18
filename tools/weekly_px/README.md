@@ -49,5 +49,9 @@
   - 在建置程式裡用 Python 算好再寫入的價格衍生數字，換價清單表達不了，改在建置時讀 `hook.latest()`／`hook.ratio()`：Microsoft 五組同業倍數與中位數（一般同業倍數 × 收盤比；ORCL、CRM 分離淨負債；自身市值法，同 `microsoft/px1120_peers.py`）、Alphabet 自身倍數（市值法）與說明文字裡的 META 倍數。最新收盤等於錨點時結果與錨點版逐位相同。`verify.py` 不核這些中位數（只核清單內的格）。
   - Microsoft 的 C10 重解與變動拆解（`attrib_v031.py`）是重播舊版本，不隨換價重跑（px1113、px1120 同樣沿用）。
   - 智譜（Excel 是事實來源）：`zhipu/tools/weekly_px.py`，以現行 model 為 `--base` 重建三次（換價 → 情境快照 → 敏感度快照）再重產 dist；builder 在存檔前把清單內價格格放回錨點、再呼叫 `hook.apply`。Tokenomics 固定 f2907cf、OpenAI 固定 v0.6.2（v0.1.9 的建置輸入），換這兩個屬模型改版。
-  - 未接：Meta、Oracle、WhiteFiber、MiniMax（下一批）；OpenAI、Anthropic、SpaceX 未上市。Tesla（實體 AI）建置程式讀 repo 外的原始活頁簿（`/mnt/user-data/uploads/…`），在 GitHub Actions 無法重建，代號也不在錨點清單；要接入需先把原始檔的輸入搬進 repo（文字資料庫），屬模型改版。
+  - 2026-12-18 加 SpaceX、Tesla：
+    - SpaceX（SPCX）：`spacex/px_inputs.json` 只列現價、日期格；同業 8 家的 EV／NTM EBITDA 在 `build_spacex.py` 載入同業檔後以 `hook.latest()`／`ratio()` 重算（分離淨負債，同 `px1120_peers.py`：EV 新＝淨負債＋11-20 市值 × 收盤比），In、Recon、Val 的同業列與說明跟著換。快照：`kreq_v02.py`（支持現價所需 k）與 `sens_v02.py`。`check_v02.py` 的現價列名接受換價後日期。
+    - Tesla（TSLA，實體 AI）：原底稿在 repo 外，改用 `physical_ai/tesla/make_base.py` 由成品還原的 `data/base_post3Q26.xlsx`（拿掉建置新增的工作表與具名範圍、Non-GAAP 改回原式；錨點價重建與原成品逐格相同，只差 build_id 與 LibreOffice／替身的公式引號寫法）。TSLA 加入錨點清單（2026-11-20 收盤 345.820007）。建置：`physical_ai/tesla/make_tesla.sh`（Sens 在建置內整本重算）。`verify.py` 另掃 `physical_ai/*/px_inputs.json`。
+    - 接入當天（12-18）TSLA 用 physical-px 抓到的 2026-12-16 收盤（363.56），其他代號仍是 12-11；下次排程起同一天。
+  - 未接：Meta、Oracle、WhiteFiber、MiniMax（下一批）；OpenAI、Anthropic 未上市。
 - 實體 AI、軟體 AI 兩專案的模型與地圖屬其他專案（docs/OWNERSHIP.md），可直接採用本工具。 實體 AI 地圖的收盤自 2026-12-17 起由 `tools/physical_px`（workflow physical-px，在本流程之後）每週換價，模型不重算。
