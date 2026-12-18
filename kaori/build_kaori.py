@@ -39,6 +39,15 @@ assert open(os.path.join(ROOT, "wattonomics", "data", "CURRENT_SNAPSHOT"), encod
 LIQ = SIL.NAMES["SIF_LiqMkt_Base"]   # AI 液冷市場（機櫃內；US$B）2026–2029
 assert len(LIQ) == 4 and SIL.NAMES["SIF_LiqPen_Base"][0] == 0.55, LIQ
 SILV = SIL.VERSION
+# 情境重算（tools/coord/scen_run.py；2026-12-18）：SIL_SCEN_RATIO＝"r27,r28,r29" 時，產業量（液冷市場、Wattonomics 冷卻／自建發電／設施支出）
+# 自 2027 起 × 比值（三情境同乘；本模型沒有情境 A 供給側讀數）。只供情境目標價，正式建置不受影響。
+if SIL.SCEN_RATIO:
+    _sr = dict(zip((2027, 2028, 2029), (float(x) for x in SIL.SCEN_RATIO.split(","))))
+    LIQ = [v * _sr.get(2026 + i, 1) for i, v in enumerate(LIQ)]
+    WN = dict(WN)
+    for _y, _m in _sr.items():
+        for _k in ("WIF_Spend_fac_cool", "WIF_Spend_self_gen", "WIF_Spend_fac_sum"):
+            WN[f"{_k}_{_y}"] *= _m
 PXFILES = ("markets/invest_map/data/closes_extra_20261207_new2.csv", "markets/prices/anchor_20261120.csv", "markets/invest_map/data/closes_20261109_20261120.csv")
 def px_of(tk, day="2026-11-20"):
     out = None
