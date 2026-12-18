@@ -108,7 +108,7 @@ def hist_sheet(wb):
 
 
 # ---------- PL：標準損益表 ----------
-YEARS = ["FY2023A", "FY2024A", "FY2025A", "FY2026E", "FY2027E", "FY2028E", "FY2029E", "FY2030E", "FY2031E", "FY2032E"]
+YEARS = ["FY2023A", "FY2024A", "FY2025A", "FY2026A", "FY2027E", "FY2028E", "FY2029E", "FY2030E", "FY2031E", "FY2032E"]
 COLS = "CDEFGHIJKL"      # 本表欄；Hist C–E＝FY2023–FY2025；預測欄 F–I＝PL 情境 B 區塊 D–G；J–L＝PL 延伸表 H–J
 
 
@@ -122,12 +122,12 @@ def pl_standard(wb):
     X = dict(rev=lab(P, "營收", xb, exact=True), ni=lab(P, "淨利（延伸表）", xb, exact=True), sh=lab(P, "稀釋股數", xb, exact=True), eps=lab(P, "EPS（延伸表）", xb, exact=True))
     r = P.max_row + 3
     s0 = r
-    P.cell(r, 1, "標準損益表（v0.5.6 起；個股 HTML 版面規格 v1.3 D 節）：歷史三年（FY2023–FY2025 實績）＋未來七年（FY2026E 錨點、FY2027E–FY2032E，情境 B 基準）。US$B；EPS 美元。"
+    P.cell(r, 1, "標準損益表（v0.5.6 起；個股 HTML 版面規格 v1.3 D 節）：歷史三年（FY2023–FY2025 實績）＋FY2026A（錨點，v0.6.0 起為全年實績）＋未來六年（FY2027E–FY2032E，情境 B 基準）。US$B；EPS 美元。"
                  "只引用本頁上方與 Hist、Q 頁，不回饋任何計算").font = BOLD; r += 1
     P.cell(r, 1, "口徑：Non-GAAP（本模型口徑）。Broadcom 的財測、指引與市場共識 EPS 皆以 non-GAAP 為主（排除股票薪酬、無形資產攤銷、重組與一次性稅務項目），故本表用 Non-GAAP。"
                  "其他收入（淨額）＝其他收益 − 利息費用（Broadcom 的利息費用大，列入淨額）。GAAP 合計列在本表下方對照（只列實績）。")
     r_note = r; r += 1
-    P.cell(r, 1, "FY2026E＝錨點（第一至第三季實績＋第四季指引）；FY2027E–FY2029E＝情境 B 由下而上；FY2030E–FY2032E＝延伸期（收斂法只推營收與淨利，營業利益＝淨利 ÷（1 − 稅率）＋利息費用 − 其他收益，同 DCF 頁）。"
+    P.cell(r, 1, "FY2026A＝錨點（第一至第四季實績；v0.5.9 以前第四季為指引）；FY2027E–FY2029E＝情境 B 由下而上；FY2030E–FY2032E＝延伸期（收斂法只推營收與淨利，營業利益＝淨利 ÷（1 − 稅率）＋利息費用 − 其他收益，同 DCF 頁）。"
                  "延伸期毛利率沿用 FY2029（v0.5.6 決定），據以算出營業成本與毛利；營業費用＝毛利 − 營業利益（殘差，不是假設；外部稽核優化 W3-2）；隱含營業費用率見表末揭露列（目標價用延伸期淨利，不受影響）")
     r_note2 = r; r += 1
     for j, h in enumerate(["項目", "單位"] + YEARS + ["說明"], 1):
@@ -599,7 +599,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
         RD.cell(r, 1, F(*parts)); out[key] = r; r += 1
     put("hero", T("現金流折現 "), f'TEXT({dcf},"0")', T(" 美元與同業比較法 "), f'TEXT({cadj},"0")', T(" 美元都低於現價 "), 'TEXT(px,"0")',
         T(" 美元；後者已含 Broadcom 過去十年相對同業的折價（"), f'TEXT({coef},"0.00")', T(" 倍）。不採折價時加權目標價 "), f'TEXT({noadj},"0")', T(" 美元（"),
-        f'TEXT({noadj}/px-1,"+0%;-0%")', T("），評等為"), REC5(f"({noadj}/px-1)"), T("。基準情境 FY2028 營收年增只有 "), f'TEXT(PL!F{rev_b}/PL!E{rev_b}-1,"0.0%")', T("。"))
+        f'TEXT({noadj}/px-1,"+0%;-0%")', T("），評等為"), REC5(f"({noadj}/px-1)"), T("。基準情境 FY2028 營收年增 "), f'TEXT(PL!F{rev_b}/PL!E{rev_b}-1,"0.0%")', T("。"))
     put("rec", T("投資建議「"), rec, T("」成立的前提：同業比較法採用 Broadcom 過去十年相對同業的本益比折價；基準情境的顆數在 2028 年先減（係數 0.8）；FY2028 的 AI 營收展望（"),
         'TEXT(co_ai28,"0")', T(" 十億美元）無法由市場層顆數支持。不採折價時評等為"), REC5(f"({noadj}/px-1)"), T("（"), f'TEXT({noadj}/px-1,"+0.0%;-0.0%")',
         T("）；現金流折現權重降到三成時為"), REC5(f"((0.3*{dcf}+0.7*{cadj})/px-1)"), T("。"))
