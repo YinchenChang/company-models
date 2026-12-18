@@ -68,9 +68,11 @@ class S:
         hdr = next(i for i in range(1, 40) if cells.get(f"A{i}") == "驅動")
         cols = {cells.get(f"{c}{hdr}"): c for c in "ABCDEFGHIJKL" if f"{c}{hdr}" in cells}
         kc = cols["鍵"]
+        # 有「輸入值」欄的版面（如 Ouster）：目標價、相對基準往右移一欄，依表頭找欄；其餘照舊用 D、E 欄。
+        tc, rc = (cols["加權目標價"], cols["相對基準"]) if "輸入值" in cols else ("D", "E")
         rows = []
         for i in range(hdr + 1, 400):
-            a, d, e = cells.get(f"A{i}"), cells.get(f"D{i}"), cells.get(f"E{i}")
+            a, d, e = cells.get(f"A{i}"), cells.get(f"{tc}{i}"), cells.get(f"{rc}{i}")
             if not isinstance(a, str) or not isinstance(d, float) or not isinstance(e, float):
                 continue
             key = cells.get(f"{kc}{i}")
@@ -82,8 +84,8 @@ class S:
                 side = m.group(1) if m else "組合"
             nm = re.sub(r"[：（](低|高)）?$", "", a.strip()) if m else a.strip()
             nm = re.sub(r"（sens\.(low|high)）$", "", nm).strip()
-            tp = self.N("圖1", f"敏感度：{a[:50]}", "Sens", f"D{i}")
-            rel = self.N("圖3", f"敏感度相對基準：{a[:50]}", "Sens", f"E{i}")
+            tp = self.N("圖1", f"敏感度：{a[:50]}", "Sens", f"{tc}{i}")
+            rel = self.N("圖3", f"敏感度相對基準：{a[:50]}", "Sens", f"{rc}{i}")
             rows.append(dict(r=i, key=str(key), side=side, label=a.strip(), name=nm, tp=tp, rel=rel, val=is_val(key)))
         self.sens_rows = rows
         pairs = {}
@@ -159,7 +161,7 @@ def checks_card(s, cid, kind, extra_rows, take_extra, how_extra, src_extra):
                         if abs(v) > 0.01:
                             bad.append((sh, f"{c}{j}", a.strip(), v))
     n = s.calc(kind, "核對格數", float(n), "各頁以「檢查／核對」開頭的列，數值格計數")
-    bt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}＝{fmt(v, 2)}" for sh, c, a, v in bad[:4])
+    bt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}＝{fmt(v, 2)}" for sh, c, a, v in bad[:8]) + ("等" if len(bad) > 8 else "")
     rows = [["模型版本", s.ver], ["核對格", f"{fmt(n, 0)} 格；{bt}"]] + extra_rows
     return tcard(cid, kind, "模型自己的核對列都通過嗎？這份資料多新？", f"模型版本 {s.ver}；{fmt(n, 0)} 格核對值{bt}。" + take_extra,
                  table(["項目", "狀態"], rows), "核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。" + how_extra, "各頁核對列；" + src_extra), bad
@@ -202,13 +204,47 @@ GATE_NOTE = "論點證據關卡（2026-12-17 起每檔都要過）：① 這檔�
 CSS3 = ".th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}"
 
 
-def build(s, title, rate, banner, tiles, obs, body, foot, out_html, out_json, ver="v1.0", rec=True):
+def build(s, title, rate, banner, tiles, obs, body, foot, out_html, out_json, ver="v1.0", rec=True, navs=None):
     assert textlen(banner) <= 200, textlen(banner)
     assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
-    navs = [("rec", "推薦論述"), ("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-    navs = navs if rec else navs[1:]
+    navs_all = [("rec", "推薦論述"), ("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
+    navs_all = navs_all if rec else navs_all[1:]
+    navs = navs_all if navs is None else navs
     sub = f"個股閱讀頁 {ver}（從底層資料重做）｜模型 {s.ver}｜最新收盤 {s.px2_date}｜價格單位：{s.un}"
     html_s = page(title, sub, rate, banner, tiles, obs, navs, body, foot).replace("</style>", CSS3 + "</style>", 1)
     open(out_html, "w").write(html_s)
     lib.write_ledger(out_json)
     print("ok", out_html, len(html_s), "bytes;", len(lib.LEDGER), "numbers; banner", textlen(banner), "obs", sum(textlen(x) for x in obs))
+
+
+def sens_wide(s, hdr_first="案例", lo_col="D", hi_col="E", key_col="C", extra_val=(), base_col="D"):
+    """寬表格式的敏感度頁（一列一個輸入，低案、高案目標價分兩欄；Palo Alto、Cloudflare 等）→ 與 S.sens() 相同的 sens_rows／pairs。
+    相對基準＝案例目標價 ÷ 基準加權目標價 − 1（本頁計算）。"""
+    cells = {c: v for (sh, c), v in s.wb.cells.items() if sh == "Sens"}
+    hdr = next(i for i in range(1, 60) if cells.get(f"A{i}") == hdr_first)
+    base = None
+    for i in range(1, hdr):
+        if str(cells.get(f"A{i}", "")).startswith("基準加權目標價（敏感度重算時記錄）"):
+            base = s.N("圖1", "敏感度基準加權目標價", "Sens", f"{base_col}{i}")
+    assert base is not None
+    rows = []
+    for i in range(hdr + 1, hdr + 200):
+        a, key = cells.get(f"A{i}"), cells.get(f"{key_col}{i}")
+        if not isinstance(a, str) or key is None:
+            if isinstance(a, str) and "相對基準" in a:
+                break
+            continue
+        for side, col in (("低", lo_col), ("高", hi_col)):
+            v = cells.get(f"{col}{i}")
+            if not isinstance(v, float):
+                continue
+            tp = s.N("圖1", f"敏感度：{a[:40]}（{side}案）", "Sens", f"{col}{i}")
+            rel = s.calc("圖3", f"敏感度相對基準：{a[:40]}（{side}案）", tp / base - 1, f"Sens!{col}{i} ÷ 基準 − 1")
+            rows.append(dict(r=(i, side), key=str(key), side=side, label=f"{a.strip()}（{side}案）", name=a.strip(), tp=tp, rel=rel, val=is_val(key) or str(key) in extra_val))
+    s.sens_rows = rows
+    pairs = {}
+    for x in rows:
+        p = pairs.setdefault(x["key"], {"name": x["name"], "lo": None, "hi": None, "val": x["val"]})
+        p[{"低": "lo", "高": "hi"}[x["side"]]] = x["rel"]
+    s.pairs = sorted(pairs.items(), key=lambda t: -max(abs(t[1]["lo"] or 0), abs(t[1]["hi"] or 0)))
+    return rows

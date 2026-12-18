@@ -60,7 +60,7 @@ def prow_in(k, f): return [il(k), f"@In!D{inr(k)}|{f}", iv(k, f), f"@In!F{inr(k)
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（全部股數 × 現價；US$B）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（2026-06-27）＝現金 − 借款 ＋ Exol × inv_k − TRA × tra_k").items()}
+                                       nc="淨現金與投資（2026-09-26）＝現金 − 借款 ＋ Exol × inv_k − TRA × tra_k").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
@@ -124,7 +124,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
     {"type": "list", "ordered": True, "items": [
         ["估值：加權目標價 ", vv("tp", "B", "n2"), " 美元（DCF ", vv("dcf", "B", "n2"), "、Comparable ", vv("cmp", "B", "n2"), "），對現價 ", iv("px", "n2"), " 美元上檔 ", vv("up", "B", "sp1"),
          "，估值評等", vv("rt"), "、投資建議", vv("rec"), "。"],
-        ["在手訂單不是現金：在手訂單 ", iv("rpo0", "n1"), " 十億美元，公司揭露未來十二個月只認列約 ", iv("r12", "p0"), "；情境 B 下 FY2032 年末既有 Systems 在手訂單仍剩 ",
+        ["在手訂單不是現金：在手訂單 ", iv("rpo0", "n1"), " 十億美元，公司揭露 FY2027 只認列約 ", iv("r12", "p0"), "；情境 B 下 FY2032 年末既有 Systems 在手訂單仍剩 ",
          f"@Recon!B{find(RC, 'FY2032 年末既有 Systems backlog 剩餘')}|n1", " 十億美元。已預收的現金（遞延收入）只在評價日加一次，其回吐在現金流扣除。"],
         ["客戶集中：Walmart 占營收前三季 ", f"@Q!G{find(wb['Q'], '9M FY2026')}|p1", "、第三季 ", f"@Q!G{find(wb['Q'], 'Q3 FY2026')}|p1",
          "；Walmart 以外的新訂單與門市後場四百套系統，是在手訂單之外的主要變數，尾端情境見敏感度。"],
@@ -170,7 +170,7 @@ revdcf = {"id": "revdcf", "title": "反向檢驗：現價隱含什麼（整本�
 
 def plrow(k, f): return [f"@PL!A{B[k]}"] + [f"@PL!{c}{B[k]}|{f}" for c in STD]
 pl_sec = {"id": "pl", "title": "損益（標準損益表）", "blocks": [
-    {"type": "table", "caption": "標準損益表（GAAP 架構；十億美元，EPS 為美元）：FY2023–FY2025 實績、FY2026 前三季實績＋第四季指引、FY2027 起情境 B",
+    {"type": "table", "caption": "標準損益表（GAAP 架構；十億美元，EPS 為美元）：FY2023–FY2025 實績、FY2026 實績、FY2027 起情境 B",
      "head": [f"@PL!A{B['hdr']}"] + [f"@PL!{c}{B['hdr']}" for c in STD],
      "rows": [plrow("rev", "n3"), plrow("gr", "p1"), plrow("cogs", "n3"), plrow("gp", "n3"), plrow("gm", "p1"), plrow("opx", "n3"), plrow("op", "n3"), plrow("opm", "p1"),
               plrow("oi", "n3"), plrow("pbt", "n3"), plrow("tax", "n3"), plrow("eqm", "n3"), plrow("ni", "n3"), plrow("nci", "n3"), plrow("nia", "n3"),
@@ -206,16 +206,16 @@ drivers = {"id": "drivers", "title": "驅動因子：在手訂單與新訂單 �
     {"type": "h3", "text": "一、在手訂單轉換與新訂單（Systems；命題模組）"},
     {"type": "table", "caption": "有敏感度區間的參數（基準進主模型；低／高只用於敏感度頁）", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [prow_in(k, f) for k, f in (("r12", "p0"), ("sys_sh", "p0"), ("n_rem", "n0"), ("bk_cut", "p0"), ("o27_B", "n2"), ("go_B", "p1"), ("apd_B", "n2"), ("apd_L", "n0"),
-                                          ("L_new", "n0"), ("wmt_no", "p0"), ("wmt_tail", "n0"), ("gms_B", "p0"), ("g_anc", "p0"), ("g4_gm", "p1"), ("g4_opx", "p0"))]},
+                                          ("L_new", "n0"), ("wmt_no", "p0"), ("wmt_tail", "n0"), ("gms_B", "p0"), ("emaa_B", "n2"))]},
     {"type": "h3", "text": "二、軟體維護與營運服務"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
      "rows": [prow_in(k, f) for k, f in (("comp_B", "n0"), ("ops_26", "n0"), ("sw_rate", "n4"), ("svc_r", "p1"), ("gm_sw", "p0"), ("gm_svc", "p0"))]},
     {"type": "h3", "text": "三、全公司（營業費用、損益下半段、現金流、折現）"},
     {"type": "table", "caption": "有敏感度區間的參數", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [prow_in(k, f) for k, f in (("g_opx", "p0"), ("g4_oi", "n3"), ("oi", "n2"), ("eqm", "n2"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("nwc_lt", "p0"), ("q4_fcf", "n2"),
+     "rows": [prow_in(k, f) for k, f in (("g_opx", "p0"), ("oi", "n2"), ("eqm", "n2"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("nwc_lt", "p0"), ("q4_fcf", "n2"),
                                           ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("inv_k", "p0"), ("tra_k", "n0"), ("rsu", "n1"), ("w_dcf", "p0"))]},
     {"type": "table", "collapse": True, "summary": "展開：固定輸入（公司指引、股數、資產負債表）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("g4_rev", "n3"), ("g4_ebitda", "n3"), ("g4_eqm", "n3"), ("rpo0", "n1"), ("nci_sh", "p1"), ("sbc_r", "p1"),
+     "rows": [[il(k), iv(k, f), f"@In!G{inr(k)}|tag"] for k, f in (("g4_rev", "n3"), ("g4_ebitda", "n3"), ("g1_rev", "n3"), ("rpo0", "n1"), ("nci_sh", "p1"), ("sbc_r", "p1"),
                                                                     ("nwc_26", "p1"), ("sh_a", "n2"), ("sh_v1", "n2"), ("sh_v3", "n2"), ("sh_tot", "n2"), ("war_n", "n2"), ("war_k", "n2"),
                                                                     ("war_tsm", "n2"), ("sh_v", "n2"), ("cash_v", "n3"), ("debt_v", "n3"), ("inv_v", "n3"), ("tra_v", "n3"), ("rf", "p2"))]}]}
 
