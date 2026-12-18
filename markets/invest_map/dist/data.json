@@ -5,7 +5,7 @@
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "6c60442",
+  "cm_commit": "c502101",
   "built": "2026-12-17",
   "price_date": "上市公司一律用 2026-12-11 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-11",
@@ -13860,8 +13860,8 @@
    "xlsx": "20261125_NVIDIA個股模型_v0.3.16.xlsx",
    "read": {
     "name": "NVIDIA",
-    "ver": "v2.0",
-    "date": "2026-12-17",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.3.16",
     "px_date": "2026-12-11",
     "page": "stocks/nvidia.html"
@@ -13876,7 +13876,7 @@
    "xlsx": "20261218_Broadcom個股模型_v0.6.0.xlsx",
    "read": {
     "name": "Broadcom",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-18",
     "model_ver": "v0.6.0",
     "px_date": "2026-12-11",
@@ -14252,8 +14252,8 @@
    "xlsx": "20261207_聯發科個股模型_v0.3.8.xlsx",
    "read": {
     "name": "聯發科",
-    "ver": "v2.0",
-    "date": "2026-12-17",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.3.8",
     "px_date": "2026-12-11",
     "page": "stocks/mediatek.html"
@@ -14268,7 +14268,7 @@
    "xlsx": "20261218_邁威爾個股模型_v0.4.0.xlsx",
    "read": {
     "name": "Marvell",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-18",
     "model_ver": "v0.4.0",
     "px_date": "2026-12-11",
