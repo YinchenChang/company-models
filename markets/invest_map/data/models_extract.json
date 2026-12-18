@@ -183,112 +183,112 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "AVGO": {
-  "model": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx",
+  "model": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 152.994742349113,
+   "value": 152.499928638697,
    "cell": "Val!B40",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tp_dcf": {
-   "value": 127.171035860645,
+   "value": 125.908577369753,
    "cell": "Val!B23",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tp_comp": {
-   "value": 287.789261694267,
+   "value": 288.228354264023,
    "cell": "Val!B41",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tp_cons": {
-   "value": 529.1,
+   "value": 503.98,
    "cell": "Val!B42",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "up": {
-   "value": -0.563869020573875,
+   "value": -0.565279550013277,
    "cell": "Val!B43",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "up_comp": {
-   "value": -0.179620092534704,
+   "value": -0.17836840329646,
    "cell": "Val!B44",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tp_comp_adj": {
-   "value": 178.818448837581,
+   "value": 179.091279907641,
    "cell": "Val!B133",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "old_rule": {
-   "value": 623.997875103728,
+   "value": 627.166113700076,
    "cell": "Val!B104",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tier6": {
    "value": "小於 −50%",
    "cell": "Val!B112",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "rec": {
    "value": "強力放空",
    "cell": "Val!B113",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "dcf_A": {
-   "value": 177.787152461809,
+   "value": 176.737111989376,
    "cell": "Val!B20",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "dcf_C": {
-   "value": 104.621826240746,
+   "value": 103.347903650878,
    "cell": "Val!D20",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "model_px": {
    "value": 350.799988,
    "cell": "Val!B57",
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx",
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx",
    "date": "2026-12-11"
   },
   "coord": {
    "rec_cur": {
     "value": "強力放空",
     "cell": "Coord!B15",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    "rec_alt": {
     "value": "強力放空",
     "cell": "Coord!C15",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    "tp_cur": {
-    "value": 152.994742349113,
+    "value": 152.499928638697,
     "cell": "Coord!B11",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    "tp_alt": {
-    "value": 140.543757471985,
+    "value": 139.967262882648,
     "cell": "Coord!C11",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    "differ": false
   },
   "pe_fy28": [
    {
-    "value": 16.6773402259136,
+    "value": 16.6368997423879,
     "cell": "Val!B60",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    {
-    "value": 22.3806810189198,
+    "value": 22.3564490783182,
     "cell": "Val!C60",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    },
    {
-    "value": 23.6579651274603,
+    "value": 23.6398179555152,
     "cell": "Val!D60",
-    "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+    "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
    }
   ],
   "cash": {
@@ -296,47 +296,42 @@
    "label": "PL 頁各情境模型年度淨利（不含實績）",
    "values": [
     [
-     "FY2026（錨點）",
-     57.42012,
-     "PL!D13"
-    ],
-    [
      "FY2027",
-     85.7109697876963,
+     86.1112997513175,
      "PL!E13"
     ],
     [
      "FY2028",
-     102.946949244161,
+     103.155438983379,
      "PL!F13"
     ],
     [
      "FY2029",
-     116.978669866713,
+     116.97697499169,
      "PL!G13"
     ],
     [
      "FY2028",
-     76.7126476765093,
+     76.7647263765556,
      "PL!F26"
     ],
     [
      "FY2029",
-     78.6584825642128,
+     78.435481261297,
      "PL!G26"
     ],
     [
      "FY2028",
-     72.5709624016614,
+     72.5972890094998,
      "PL!F39"
     ],
     [
      "FY2029",
-     82.0052823024603,
+     81.7981638044042,
      "PL!G39"
     ]
    ],
-   "file": "avgo/dist/20261121_Broadcom個股模型_v0.5.9.xlsx"
+   "file": "avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -717,112 +712,112 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "MRVL": {
-  "model": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx",
+  "model": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 66.9441172214078,
+   "value": 76.226749699107,
    "cell": "Val!B40",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tp_dcf": {
-   "value": 39.4427282427452,
+   "value": 45.6533747278569,
    "cell": "Val!B23",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tp_comp": {
-   "value": 125.799323818004,
+   "value": 142.255402165438,
    "cell": "Val!B41",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tp_cons": {
-   "value": 341.44,
+   "value": 254.33,
    "cell": "Val!B42",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "up": {
-   "value": -0.550288077578289,
+   "value": -0.48792993962759,
    "cell": "Val!B43",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "up_comp": {
-   "value": -0.154915202385336,
+   "value": -0.0443678542939261,
    "cell": "Val!B44",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tp_comp_adj": {
-   "value": 94.4455062000704,
+   "value": 106.800124670357,
    "cell": "Val!B171",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "old_rule": {
-   "value": 174.802654027424,
+   "value": 197.372378541778,
    "cell": "Val!B57",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tier6": {
-   "value": "小於 −50%",
+   "value": "−25%～−50%",
    "cell": "Val!B150",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "rec": {
-   "value": "強力放空",
+   "value": "放空",
    "cell": "Val!B151",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "dcf_A": {
-   "value": 58.7628461243163,
+   "value": 68.998258321087,
    "cell": "Val!B20",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "dcf_C": {
-   "value": 30.5640655934014,
+   "value": 34.8499366127317,
    "cell": "Val!D20",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "model_px": {
    "value": 148.860001,
    "cell": "Val!B68",
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx",
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx",
    "date": "2026-12-11"
   },
   "coord": {
    "rec_cur": {
-    "value": "強力放空",
+    "value": "放空",
     "cell": "Coord!B15",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
    "rec_alt": {
     "value": "強力放空",
     "cell": "Coord!C15",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
    "tp_cur": {
-    "value": 66.9441172214078,
+    "value": 76.226749699107,
     "cell": "Coord!B11",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
    "tp_alt": {
-    "value": 59.0139191187268,
+    "value": 66.8819582220763,
     "cell": "Coord!C11",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
-   "differ": false
+   "differ": true
   },
   "pe_fy28": [
    {
-    "value": 26.7581942337396,
+    "value": 23.6854502753379,
     "cell": "Val!B71",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
    {
-    "value": 26.4628587076449,
+    "value": 23.4412395310307,
     "cell": "Val!C71",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    },
    {
-    "value": 26.3176222848289,
+    "value": 23.3210129391429,
     "cell": "Val!D71",
-    "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+    "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
    }
   ],
   "cash": {
@@ -831,56 +826,56 @@
    "values": [
     [
      "FY2027（錨點）",
-     3.83971098,
+     3.964327,
      "PL!D13"
     ],
     [
      "FY2028",
-     5.11643778205983,
+     5.7775154172078,
      "PL!E13"
     ],
     [
      "FY2029",
-     7.73892314831645,
+     8.82122454895413,
      "PL!F13"
     ],
     [
      "FY2030",
-     9.42958699283306,
+     10.8613214107716,
      "PL!G13"
     ],
     [
      "FY2028",
-     5.17353916557961,
+     5.83770555085729,
      "PL!E26"
     ],
     [
      "FY2029",
-     5.32434175290885,
+     5.99976728408196,
      "PL!F26"
     ],
     [
      "FY2030",
-     5.54056813417303,
+     6.30112410466285,
      "PL!G26"
     ],
     [
      "FY2028",
-     5.2020898573395,
+     5.86780061768204,
      "PL!E39"
     ],
     [
      "FY2029",
-     4.87222157176164,
+     5.45673342829551,
      "PL!F39"
     ],
     [
      "FY2030",
-     5.98319298002651,
+     6.7732376796471,
      "PL!G39"
     ]
    ],
-   "file": "mrvl/dist/20261121_邁威爾個股模型_v0.3.7.xlsx"
+   "file": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -3717,112 +3712,112 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "CRDO": {
-  "model": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx",
+  "model": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 134.184024898818,
+   "value": 133.438150857413,
    "cell": "Val!B39",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tp_dcf": {
-   "value": 51.9700686288128,
+   "value": 51.5603104518476,
    "cell": "Val!B24",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tp_comp": {
-   "value": 216.397981168823,
+   "value": 215.315991262979,
    "cell": "Val!B40",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tp_cons": {
-   "value": 279.09,
+   "value": 201.11,
    "cell": "Val!B41",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "up": {
-   "value": 0.518090580573693,
+   "value": 0.509652136746981,
    "cell": "Val!B42",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "up_comp": {
-   "value": 1.44821793887364,
+   "value": 1.43597684917928,
    "cell": "Val!B43",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tp_comp_adj": {
-   "value": 216.397981168823,
+   "value": 215.315991262979,
    "cell": "Val!B149",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "old_rule": {
-   "value": 588.327531759197,
+   "value": 580.431036578171,
    "cell": "Val!B53",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tier6": {
    "value": "大於 50%",
    "cell": "Val!B129",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "rec": {
    "value": "強力買進",
    "cell": "Val!B130",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "dcf_A": {
-   "value": 79.8483443520064,
+   "value": 79.1879312415255,
    "cell": "Val!B21",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "dcf_C": {
-   "value": 37.0610885886094,
+   "value": 36.7853777693776,
    "cell": "Val!D21",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "model_px": {
    "value": 88.389999,
    "cell": "Val!B63",
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx",
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx",
    "date": "2026-12-11"
   },
   "coord": {
    "rec_cur": {
     "value": "強力買進",
     "cell": "Coord!B15",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    "rec_alt": {
     "value": "買進",
     "cell": "Coord!C15",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    "tp_cur": {
-    "value": 134.184024898818,
+    "value": 133.438150857413,
     "cell": "Coord!B11",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    "tp_alt": {
-    "value": 116.428963548282,
+    "value": 115.781420858898,
     "cell": "Coord!C11",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    "differ": true
   },
   "pe_fy28": [
    {
-    "value": 10.1287482226202,
+    "value": 10.1796464548946,
     "cell": "Val!B66",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    {
-    "value": 11.8719325315279,
+    "value": 11.9315904839476,
     "cell": "Val!C66",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    },
    {
-    "value": 12.1679945110853,
+    "value": 12.229140212146,
     "cell": "Val!D66",
-    "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+    "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
    }
   ],
   "cash": {
@@ -3831,7 +3826,7 @@
    "values": [
     [
      "FY2027（錨點）",
-     1.28389853218,
+     1.25990406476,
      "PL!E13"
     ],
     [
@@ -3910,7 +3905,7 @@
      "PL!J39"
     ]
    ],
-   "file": "crdo/dist/20261121_Credo個股模型_v0.3.8.xlsx"
+   "file": "crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12866,17 +12861,17 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 32.8761007086035,
+   "value": 32.7059956148284,
    "cell": "Val!B8",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "tp_dcf": {
-   "value": 22.5669729167369,
+   "value": 22.5589736473437,
    "cell": "Val!B6",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "tp_comp": {
-   "value": 43.18522850047,
+   "value": 42.8530175823131,
    "cell": "Val!B7",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
@@ -12886,12 +12881,12 @@
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "up": {
-   "value": -0.742733385174087,
+   "value": -0.774067444428771,
    "cell": "Val!B11",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "up_comp": {
-   "value": -0.662060971120824,
+   "value": -0.703971960054896,
    "cell": "Val!B12",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
@@ -12906,20 +12901,20 @@
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "dcf_A": {
-   "value": 40.0679797659245,
+   "value": 40.0537769499167,
    "cell": "Val!B132",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "dcf_C": {
-   "value": 7.60464506427651,
+   "value": 7.60194946107207,
    "cell": "Val!D132",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx"
   },
   "model_px": {
-   "value": 127.79,
+   "value": 144.759995,
    "cell": "Val!B9",
    "file": "spacex/dist/20261207_SpaceX個股模型_v0.2.13.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-11"
   },
   "cash": {
    "basis": "現金流",

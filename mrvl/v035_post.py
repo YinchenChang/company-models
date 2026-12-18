@@ -19,6 +19,7 @@ SRC = {"FY2025": E8K + "000183563225000051/q425_8kx212025ex-991.htm（Marvell 8-
        "FY2024": E8K + "000183563224000004/q424_8kx232024ex-991.htm（Marvell 8-K 2024-03-07：Q4 與 FY2024 新聞稿；FY2023 為比較欄，只用營收與 non-GAAP 淨利作年增率基期）"}
 SRC_Q = {"Q1": E8K + "000183563226000014/q127_8kx522026ex-991.htm（8-K 2026-05-27 EX-99.1，Q1 FY27 新聞稿：Data center 1,832.7 百萬美元）",
          "Q2": E8K + "000183563226000022/q227_8kx812026ex-991.htm（8-K 2026-08-27 EX-99.1，Q2 FY27 新聞稿：Data center 2,171.5 百萬美元）",
+         "Q3": E8K + "000110465926133339/tm2630963d1_ex99-1.htm（8-K 2026-12-01 EX-99.1，Q3 FY27 新聞稿：Data center 2,650.4 百萬美元）",
          "PRE": E8K + "000119312526442714/d81187dex991.htm（8-K 2026-11-02 EX-99.1：與 Lumentum 合併新聞稿，含 Q3 FY27 初步營收）"}
 
 
@@ -515,8 +516,8 @@ def coord(wb, SIL):
     C.cell(r, 1, "方法：個股側＝Marvell 8-K 已公布的資料中心營收（終端市場別揭露，Verified）。層級側＝Siliconomics 現行版隱含的 Marvell 客製 XPU 營收（CY2026）＝各 ASIC 平台顆數 × Marvell 顆數份額 ×"
                  "（每顆核心售價＋代購比例 × HBM 金額），即 PL 情境 B 區塊 FY2027 欄「XPU 營收（未校準）」（未乘本模型校準係數）。口徑：資料中心＝客製 XPU＋attach＋光互連 DSP＋交換器＋AEC＋儲存；"
                  "Marvell 不在財報揭露客製（XPU）營收（只在法說口述年度金額），層級也沒有光晶片組份額、交換器等（光晶片組份額為本模型假設），兩側沒有同口徑量：C0 結論為「無可比實績」。"
-                 "時差：Marvell FY2027 Q1–Q2＝2026-02～2026-07（6 個月，Q3 FY27 正式財報 2026-12 公布；2026-11-02 合併新聞稿只有 Q3 初步總營收，不含資料中心，不用）。"
-                 "下列只作參考、不判定：(1) 上限檢驗——層級 XPU 隱含應不超過資料中心實績；主讀數＝已公布 6 個月累計 vs 層級 × 6 ÷ 12，第二讀數＝最近一季（Q2，2026-05～07）× 4 vs 層級全年，約等於 2026-06 中旬的年化速率；"
+                 "時差：Marvell FY2027 Q1–Q3＝2026-02～2026-10（9 個月；Q3 FY27 正式財報 2026-12-01 公布）。"
+                 "下列只作參考、不判定：(1) 上限檢驗——層級 XPU 隱含應不超過資料中心實績；主讀數＝已公布 9 個月累計 vs 層級 × 9 ÷ 12，第二讀數＝最近一季（Q3，2026-08～10）× 4 vs 層級全年，約等於 2026-09 中旬的年化速率；"
                  "(2) 本模型 FY2027 XPU 錨點（由法說口述的客製營收推得，Interested-party）對層級隱含。")
     C.cell(r, 1).alignment = Alignment(wrap_text=True, vertical="top"); j_note = r; r += 2
     for j, h in enumerate(["輸入", "值", "單位", "期間／口徑", "出處", "等級", "網址／名稱"], 1):
@@ -530,12 +531,13 @@ def coord(wb, SIL):
         if font: C.cell(r, 2).font = font
         C.cell(r, 3, unit); C.cell(r, 4, period); C.cell(r, 5, src); C.cell(r, 6, ev); C.cell(r, 7, url); IN[key] = r; r += 1
     rdc = lab(Q, "資料中心", 3)
-    assert str(Q.cell(3, 3).value).startswith("FY27 Q1") and str(Q.cell(3, 4).value).startswith("FY27 Q2"), (Q.cell(3, 3).value, Q.cell(3, 4).value)
+    assert str(Q.cell(3, 3).value).startswith("FY27 Q1") and str(Q.cell(3, 4).value).startswith("FY27 Q2") and str(Q.cell(3, 5).value).startswith("FY27 Q3（～"), (Q.cell(3, 3).value, Q.cell(3, 4).value, Q.cell(3, 5).value)
     rbB = lab(P, "情境 B：")
     rx, rxc, rcus = lab(P, "XPU 營收（未校準）", rbB, exact=True), lab(P, "XPU 營收", rbB, exact=True), lab(P, "客製合計（XPU＋attach）", rbB, exact=True)
     inp("q1", "資料中心營收：FY2027 Q1（公司 8-K）", f"=Q!C{rdc}", "US$B", "2026-02～2026-05-02（Q1 FY27）", f"Q 頁 C{rdc}；Marvell 8-K 2026-05-27 新聞稿（Q1 FY27）", "Verified", GREEN, url=SRC_Q["Q1"])
     inp("q2", "資料中心營收：FY2027 Q2（公司 8-K）", f"=Q!D{rdc}", "US$B", "2026-05-03～2026-08-01（Q2 FY27）", f"Q 頁 D{rdc}；Marvell 8-K 2026-08-27 新聞稿（Q2 FY27）", "Verified", GREEN, url=SRC_Q["Q2"])
-    inp("mo", "已公布月數（FY2027 Q1–Q2，日曆 2026 年內）", 6, "月", "2026-02～2026-07", "會計年度 FY2027 起於 2026-02；兩季＝6 個月，全在 2026 年內", "Derived", BLUE, fmt="0")
+    inp("q3", "資料中心營收：FY2027 Q3（公司 8-K）", f"=Q!E{rdc}", "US$B", "2026-08-02～2026-10-31（Q3 FY27）", f"Q 頁 E{rdc}；Marvell 8-K 2026-12-01 新聞稿（Q3 FY27）", "Verified", GREEN, url=SRC_Q["Q3"])
+    inp("mo", "已公布月數（FY2027 Q1–Q3，日曆 2026 年內）", 9, "月", "2026-02～2026-10", "會計年度 FY2027 起於 2026-02；三季＝9 個月，全在 2026 年內", "Derived", BLUE, fmt="0")
     inp("L", "層級隱含：Marvell 客製 XPU 營收 CY2026（顆數 × 份額 × 每顆售價，未乘校準係數）", f"=PL!D{rx}", "US$B", "CY2026（＝FY2027 欄）",
         f"PL 情境 B 區塊 D{rx}（顆數讀台積電成品、份額讀 Siliconomics {SIL.VERSION}、核心售價讀 Broadcom 成品；皆為層級值）", "Assumed（層）", GREEN, url="PL!D" + str(rx))
     inp("a", "參考：本模型 FY2027 XPU 錨點（法說口述客製營收 × 年增 − attach）", f"=PL!D{rxc}", "US$B", "FY2027（≈CY2026）",
@@ -554,23 +556,23 @@ def coord(wb, SIL):
     C.cell(r, 8, "—")
     C.cell(r, 9, "不用法說口述金額、模型拆分或同源值補位；公司日後在財報揭露客製營收時改以實績判定")
     rv = r; r += 1
-    C.cell(r, 1, "參考（上限檢驗，不判定）：主讀數——資料中心 FY2027 Q1–Q2 累計實績 vs 層級客製 XPU 隱含 × 6 ÷ 12")
-    C.cell(r, 2, f"=B{b['q1']}+B{b['q2']}").number_format = "#,##0.000"
+    C.cell(r, 1, "參考（上限檢驗，不判定）：主讀數——資料中心 FY2027 Q1–Q3 累計實績 vs 層級客製 XPU 隱含 × 9 ÷ 12")
+    C.cell(r, 2, f"=B{b['q1']}+B{b['q2']}+B{b['q3']}").number_format = "#,##0.000"
     C.cell(r, 3, f"=B{b['L']}*B{b['mo']}/12").number_format = "#,##0.000"
     C.cell(r, 4, f"=B{r}/C{r}-1").number_format = pct
     C.cell(r, 5, f'=IF(C{r}<=B{r},"參考：層級 XPU 隱含未超過資料中心實績（上限檢驗通過）","參考：層級 XPU 隱含超過資料中心實績（上限檢驗不通過）")')
-    C.cell(r, 6, "US$B；公司實績＝資料中心（含光互連等）；層級＝客製 XPU 一項 CY2026 × 6 ÷ 12；差距＝實績 ÷ 層級 − 1（資料中心大於 XPU 為正常）")
+    C.cell(r, 6, "US$B；公司實績＝資料中心（含光互連等）；層級＝客製 XPU 一項 CY2026 × 9 ÷ 12；差距＝實績 ÷ 層級 − 1（資料中心大於 XPU 為正常）")
     C.cell(r, 7, "公司：Marvell 8-K；層級：Siliconomics " + SIL.VERSION); C.cell(r, 8, "Verified（公司）／Assumed（層）／Derived（線性時差）")
     C.cell(r, 9, f'="層級 XPU 隱含占資料中心實績 "&TEXT(C{r}/B{r},"0%")&"；本模型同期 XPU 錨點（口述推得）占 "&TEXT(B{b["a"]}*B{b["mo"]}/12/B{r},"0%")&"。上限檢驗只排除層級值過大，無法檢驗份額或售價"')
     rb1 = r; r += 1
-    C.cell(r, 1, "參考（上限檢驗，不判定）：第二讀數——資料中心 FY2027 Q2 × 4 vs 層級客製 XPU 隱含 CY2026")
-    C.cell(r, 2, f"=B{b['q2']}*4").number_format = "#,##0.000"
+    C.cell(r, 1, "參考（上限檢驗，不判定）：第二讀數——資料中心 FY2027 Q3 × 4 vs 層級客製 XPU 隱含 CY2026")
+    C.cell(r, 2, f"=B{b['q3']}*4").number_format = "#,##0.000"
     C.cell(r, 3, f"=B{b['L']}").number_format = "#,##0.000"
     C.cell(r, 4, f"=B{r}/C{r}-1").number_format = pct
     C.cell(r, 5, f'=IF(C{r}<=B{r},"參考：層級 XPU 隱含未超過資料中心實績（上限檢驗通過）","參考：層級 XPU 隱含超過資料中心實績（上限檢驗不通過）")')
-    C.cell(r, 6, "US$B；Q2 單季 × 4（年化，約等於 2026-06 中旬的速率）；層級＝客製 XPU 一項 CY2026 全年")
-    C.cell(r, 7, "公司：Marvell 8-K（Q 頁 D 欄）；層級同上"); C.cell(r, 8, "Verified（公司）／Assumed（層）／Derived（年化）")
-    C.cell(r, 9, "Q2 中點在年中附近，年化值大致無偏；上限檢驗不受影響")
+    C.cell(r, 6, "US$B；Q3 單季 × 4（年化，約等於 2026-09 中旬的速率）；層級＝客製 XPU 一項 CY2026 全年")
+    C.cell(r, 7, "公司：Marvell 8-K（Q 頁 E 欄）；層級同上"); C.cell(r, 8, "Verified（公司）／Assumed（層）／Derived（年化）")
+    C.cell(r, 9, "Q3 在成長期，年化值高於日曆年平均（偏高方向）；上限檢驗不受影響")
     rb2 = r; r += 1
     C.cell(r, 1, "參考（法說口述推得，不判定）：本模型 FY2027 XPU 錨點 vs 層級客製 XPU 隱含 CY2026")
     C.cell(r, 2, f"=B{b['a']}").number_format = "#,##0.000"
@@ -603,7 +605,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
     rb = lab(P, "情境 B："); rcB = lab(P, "D. 報告值", rb)
     pr = lambda lbl, s=rb: lab(P, lbl, s, exact=True)
     rev_b, cus_b, ic_b, sw_b, aec_b, sto_b, co_b = pr("營收", rcB), pr("客製合計（XPU＋attach）"), pr("光互連營收"), pr("交換器"), pr("AEC 與 retimer"), pr("儲存與其他資料中心"), pr("通訊與其他")
-    rr28, rdc28, reps28, rneed = lab(RC, "FY2028 營收 vs 投資人日"), lab(RC, "FY2028 資料中心 vs 投資人日"), lab(RC, "FY2028 EPS vs 共識"), lab(RC, "FY2028：所需資料中心倍數")
+    rr28, rdc28, reps28, rneed = lab(RC, "FY2028 營收 vs 公司展望"), lab(RC, "FY2028 資料中心 vs 公司展望"), lab(RC, "FY2028 EPS vs 共識"), lab(RC, "FY2028：所需資料中心倍數")
     rgm = lab(RC, "FY2028 毛利率 vs FY2027 錨點")
     rv = lambda k: f"RevDCF!B{RVA[k]}"
     SB = lambda lbl, col: f"Sens!{col}{lab(SE, lbl, SEN['first'])}"
@@ -627,7 +629,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
         f'TEXT({rv("s1")},"0.00")', T(" 倍（FY2028 營收 "), f'TEXT({rv("rv1")},"0.0")', T("，模型 "), f'TEXT({rv("rv0")},"0.0")', T(" 十億美元）。"))
     put("o3", T("盈餘低於共識：FY2028 EPS 基準情境 "), f'TEXT(Recon!E{reps28},"0.00")', T(" 美元，比共識 "), f'TEXT(Recon!B{reps28},"0.00")', T(" 低 "), f'TEXT(-Recon!F{reps28},"0.0%")',
         T("；毛利率 "), f'TEXT(Recon!E{rgm},"0.0%")', T("，比 FY2027 錨點低 "), f'TEXT(-Recon!F{rgm}*100,"0.0")', T(" 個百分點，來自客製占比上升與代購 HBM（毛利率為假設）。"))
-    put("o4", T("核心問題：公司投資人日說 FY2028 營收約 "), f'TEXT(Recon!B{rr28},"0")', T(" 十億美元（資料中心約 "), f'TEXT(Recon!B{rdc28},"0")', T("）；模型基準情境 "),
+    put("o4", T("核心問題：公司（Q3 FY27 法說）說 FY2028 營收超過 "), f'TEXT(Recon!B{rr28},"0")', T(" 十億美元（資料中心約 "), f'TEXT(Recon!B{rdc28},"0")', T("）；模型基準情境 "),
         f'TEXT(Recon!E{rr28},"0.0")', T("（差 "), f'TEXT(Recon!F{rr28},"+0.0%;-0.0%")', T("）。要達到展望，FY2028 資料中心須為模型的 "), f'TEXT(Recon!E{rneed},"0.00")', T(" 倍（其他條件不變的反推，不是預測）。"))
     put("o5", T("框架假設的影響大於單一營運輸入：只看現金流折現時加權目標價 "), f'TEXT({SB("DCF 在加權中的權重", "D")},"0")', T(" 美元（"), f'TEXT({SB("DCF 在加權中的權重", "B")},"+0%;-0%")',
         T("），情境全押樂觀 "), f'TEXT({SB("情境權重", "C")},"+0%;-0%")', T("、全押保守 "), f'TEXT({SB("情境權重", "B")},"+0%;-0%")', T("。營運輸入中光互連影響最大：每模組光晶片組金額 ×0.8 時 "),
@@ -635,7 +637,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
     put("drv", T("分部營收推導（情境 B）：資料中心＝客製（XPU：ASIC 顆數 × Marvell 份額 × 每顆售價 × 校準係數，加 attach）＋光互連（可插拔光模組市場 ÷ 單價 × 每模組晶片組金額 × Marvell 份額 × 校準係數，加相干 DSP）"
                  "＋交換器、AEC、儲存；再加通訊與其他。FY2028：客製 "), f'TEXT(PL!E{cus_b},"0.0")', T("、光互連 "), f'TEXT(PL!E{ic_b},"0.0")',
         T("、交換器＋AEC＋儲存 "), f'TEXT(PL!E{sw_b}+PL!E{aec_b}+PL!E{sto_b},"0.0")', T("、通訊與其他 "), f'TEXT(PL!E{co_b},"0.0")', T("，合計 "), f'TEXT(PL!E{rev_b},"0.0")', T(" 十億美元。"))
-    put("coord", T("三層協調：本模型的 ASIC 顆數、Marvell 份額、每顆售價與對帳中旗標讀 Siliconomics "), f"Coord!C{CO['F1'] + 1}", T("（Coord 頁 F 節）。C0 以公司實績對層級隱含（J 節）：Marvell 只揭露資料中心合計（FY2027 上半 "),
+    put("coord", T("三層協調：本模型的 ASIC 顆數、Marvell 份額、每顆售價與對帳中旗標讀 Siliconomics "), f"Coord!C{CO['F1'] + 1}", T("（Coord 頁 F 節）。C0 以公司實績對層級隱含（J 節）：Marvell 只揭露資料中心合計（FY2027 前三季 "),
         f'TEXT(Coord!B{CO["rb1"]},"0.00")', T(" 十億美元），客製 XPU 營收只在法說口述，層級也沒有光晶片組份額，結論「"), f"Coord!E{CO['rv']}", T("」，對帳中項目 "),
         f'TEXT(Coord!B{CO["cnt"]},"0")', T(" 項。參考：層級 XPU 隱含依月數折算 "), f'TEXT(Coord!C{CO["rb1"]},"0.00")', T("，未超過資料中心實績；本模型 XPU 錨點（口述推得）對層級差 "),
         f'TEXT(Coord!D{CO["ra1"]},"+0%;-0%")', T("。產業部署 GW 兩層差距另列參考；對帳中年份 CY2027–CY2029（FY2028–FY2030）依 C4 並列兩讀數目標價。"))

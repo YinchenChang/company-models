@@ -17,56 +17,56 @@
   "page": "Marvell",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 66.9441172214078,
+  "value": 76.226749699107,
   "source": "Val!B40"
  },
  {
   "page": "Marvell",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.550288077578289,
+  "value": -0.48792993962759,
   "source": "Val!B43"
  },
  {
   "page": "Marvell",
   "fig": "橫幅",
   "label": "投資建議",
-  "value": "強力放空",
+  "value": "放空",
   "source": "Val!B151"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 39.4427282427452,
+  "value": 45.6533747278569,
   "source": "Val!B23"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 94.4455062000704,
+  "value": 106.800124670357,
   "source": "Val!B171"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 125.799323818004,
+  "value": 142.255402165438,
   "source": "Val!B36"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "市場共識目標價",
-  "value": 341.44,
+  "value": 254.33,
   "source": "Val!B42"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "共識說明",
-  "value": "stockanalysis.com：46 位分析師平均目標價（2026-10-25 頁面）；Interested-party",
+  "value": "stockanalysis.com：42 位分析師平均目標價（2026-12-10 頁面）；Interested-party",
   "source": "Val!E42"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Marvell",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 58.7628461243163,
+  "value": 68.998258321087,
   "source": "Val!B20"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 31.40212257354,
+  "value": 35.967819817969,
   "source": "Val!C20"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 30.5640655934014,
+  "value": 34.8499366127317,
   "source": "Val!D20"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.143362229543812,
+  "value": 0.143406487094268,
   "source": "Val!B9"
  },
  {
@@ -150,28 +150,28 @@
   "page": "Marvell",
   "fig": "估值",
   "label": "12 個月後前瞻每股盈餘（情境加權）",
-  "value": 6.23791724655455,
+  "value": 7.05391253030206,
   "source": "Val!B35"
  },
  {
   "page": "Marvell",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 59.0139191187268,
+  "value": 66.8819582220763,
   "source": "Coord!C11"
  },
  {
   "page": "Marvell",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.118459969775283,
+  "value": -0.122592023324067,
   "source": "Coord!D11"
  },
  {
   "page": "Marvell",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.60356093831595,
+  "value": -0.55070564441232,
   "source": "Coord!C14"
  },
  {
@@ -198,7 +198,14 @@
  {
   "page": "Marvell",
   "fig": "橫幅",
-  "label": "升一級（到放空）的目標價邊界",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 111.64500075000001,
+  "source": "本頁計算：In!E150 × 0.75"
+ },
+ {
+  "page": "Marvell",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
   "value": 74.4300005,
   "source": "本頁計算：In!E150 × 0.5"
  },
@@ -213,28 +220,28 @@
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心（情境 B） FY2027",
-  "value": 9.76048,
+  "value": 10.0471941,
   "source": "PL!D20"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心（情境 B） FY2028",
-  "value": 14.3976892051076,
+  "value": 15.8376098938661,
   "source": "PL!E20"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心（情境 B） FY2029",
-  "value": 16.318280437147,
+  "value": 17.601324789202,
   "source": "PL!F20"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心（情境 B） FY2030",
-  "value": 16.8971348614233,
+  "value": 18.3665064997139,
   "source": "PL!G20"
  },
  {
@@ -248,28 +255,28 @@
   "page": "Marvell",
   "fig": "表1",
   "label": "營收（情境 B） FY2027",
-  "value": 12.0,
+  "value": 12.2123,
   "source": "PL!D18"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "營收（情境 B） FY2028",
-  "value": 16.7043948051076,
+  "value": 18.0676689708661,
   "source": "PL!E18"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "營收（情境 B） FY2029",
-  "value": 18.694187205147,
+  "value": 19.898285638512,
   "source": "PL!F18"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "營收（情境 B） FY2030",
-  "value": 19.3443188324633,
+  "value": 20.7323761745032,
   "source": "PL!G18"
  },
  {
@@ -283,28 +290,28 @@
   "page": "Marvell",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "PL!D27"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 5.6252426332532,
+  "value": 6.35034682372253,
   "source": "PL!E27"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 5.76040979689077,
+  "value": 6.49416924952579,
   "source": "PL!F27"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "EPS（情境 B） FY2030",
-  "value": 5.96452268624727,
+  "value": 6.78642680000628,
   "source": "PL!G27"
  },
  {
@@ -318,28 +325,28 @@
   "page": "Marvell",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2027",
-  "value": 0.583890166666667,
+  "value": 0.589675982411176,
   "source": "PL!D24"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2028",
-  "value": 0.547546846012738,
+  "value": 0.558593627236789,
   "source": "PL!E24"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2029",
-  "value": 0.508255334904724,
+  "value": 0.524794958931878,
   "source": "PL!F24"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "毛利率（情境 B） FY2030",
-  "value": 0.512374248039118,
+  "value": 0.528579977534982,
   "source": "PL!G24"
  },
  {
@@ -353,224 +360,224 @@
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心 ÷ 營收 FY2027（基準）",
-  "value": 0.8133733333333333,
+  "value": 0.8227110454214194,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心 ÷ 營收 FY2028（基準）",
-  "value": 0.8619102561384209,
+  "value": 0.8765718432966674,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心 ÷ 營收 FY2029（基準）",
-  "value": 0.8729066558536521,
+  "value": 0.8845648870943754,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心 ÷ 營收 FY2030（基準）",
-  "value": 0.8734934017457787,
+  "value": 0.885885262023228,
   "source": "本頁計算：PL 摘要 該列 ÷ 營收"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "資料中心營收 FY2029 ÷ FY2027 − 1（基準）",
-  "value": 0.6718727395729513,
+  "value": 0.7518647110840626,
   "source": "本頁計算：PL 摘要 FY2029 ÷ FY2027 − 1"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "現價 ÷ FY2028 每股盈餘（基準）",
-  "value": 26.46285870764494,
+  "value": 23.44123953103073,
   "source": "本頁計算：In!E150 ÷ PL 摘要 EPS FY2028"
  },
  {
   "page": "Marvell",
   "fig": "表1",
   "label": "基準每股盈餘 FY2029 ÷ FY2027 − 1",
-  "value": 0.37288849156549553,
+  "value": 0.49841741423985364,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2027 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：每模組光晶片組金額 ×0.8（低案）（相對基準）",
-  "value": -0.0916585759396252,
+  "value": -0.0846445755287347,
   "source": "Sens!B1605"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：每模組光晶片組金額 ×0.8（低案） 的目標價",
-  "value": 60.80811476935821,
+  "value": 69.77456882689098,
   "source": "本頁計算：Val!B40 ×（1 ＋ Sens!B1605）"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：Marvell AI 光晶片組 ×1.2（高案）（相對基準）",
-  "value": 0.0911988450565326,
+  "value": 0.0826706574235805,
   "source": "Sens!C1607"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：Marvell AI 光晶片組 ×1.2（高案） 的目標價",
-  "value": 73.04934339532932,
+  "value": 82.52846520999489,
   "source": "本頁計算：Val!B40 ×（1 ＋ Sens!C1607）"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 68.5527358499628,
+  "value": 78.1136249609653,
   "source": "Sens!C1482"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 65.5526301811315,
+  "value": 74.5943786370761,
   "source": "Sens!E1482"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 82.6210260303746,
+  "value": 93.95438844664744,
   "source": "本頁計算：In!E163 × Val!B23 ＋（1 − 權重）× Val!B36"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.5502880775782892,
+  "value": -0.4879299396275901,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.6035609383159497,
+  "value": -0.5507056444123206,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：每模組光晶片組金額 ×0.8（低案） 上檔",
-  "value": -0.5915080319705345,
+  "value": -0.5312738925287863,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "營運單項：Marvell AI 光晶片組 ×1.2（高案） 上檔",
-  "value": -0.5092748696452762,
+  "value": -0.44559677108967044,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.5394818259475707,
+  "value": -0.475254437483409,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.5596356997127019,
+  "value": -0.49889575348668647,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.44497497329470936,
+  "value": -0.3688406031473328,
   "source": "本頁計算：目標價 ÷ In!E150 − 1"
  },
  {
   "page": "Marvell",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 5.100373478236147,
+  "value": 3.336492779817155,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 47.8365485648069,
+  "value": 56.6594860120559,
   "source": "Val!B14"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 25.8693570367304,
+  "value": 30.1086424612786,
   "source": "Val!C14"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 25.196503551698,
+  "value": 29.2100548725158,
   "source": "Val!D14"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.617170717040545,
+  "value": 0.616455021618665,
   "source": "Val!B21"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.530876496453647,
+  "value": 0.531795452184104,
   "source": "Val!C21"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.520352896969484,
+  "value": 0.52185704504222,
   "source": "Val!D21"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.6052475767193076,
+  "value": -0.5364889301519823,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.7890492922034845,
+  "value": -0.7583782105579255,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.7946791254327521,
+  "value": -0.7658878383808979,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Marvell",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.7350347442040848,
+  "value": -0.6933133520007373,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -682,273 +689,273 @@
   "page": "Marvell",
   "fig": "圖3",
   "label": "同業比較法的相對倍數係數 夾值下限 0.50／不調整 1.00 低案",
-  "value": -0.23561326670972,
+  "value": -0.233988880074575,
   "source": "Sens!B1595"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "同業比較法的相對倍數係數 夾值下限 0.50／不調整 1.00 高案",
-  "value": 0.234179035584525,
+  "value": 0.232564536957402,
   "source": "Sens!C1595"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
-  "value": -0.164741904309471,
+  "value": -0.172991996340078,
   "source": "Sens!B1596"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
-  "value": 0.306284805954818,
+  "value": 0.319814005391142,
   "source": "Sens!C1596"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 低案",
-  "value": -0.410811138007927,
+  "value": -0.401084594213102,
   "source": "Sens!B1597"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "DCF 在加權中的權重 100%／0% 高案",
-  "value": 0.410811138007927,
+  "value": 0.401084594213102,
   "source": "Sens!C1597"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell XPU 顆數係數 ×0.8／×1.2 低案",
-  "value": -0.0454150527783843,
+  "value": -0.0478252121873042,
   "source": "Sens!B1598"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell XPU 顆數係數 ×0.8／×1.2 高案",
-  "value": 0.0444492008818105,
+  "value": 0.0454135660340353,
   "source": "Sens!C1598"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell 占其他 ASIC 份額 −3／＋6 個百分點 低案",
-  "value": -0.0243131791903785,
+  "value": -0.0248806377097505,
   "source": "Sens!B1599"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell 占其他 ASIC 份額 −3／＋6 個百分點 高案",
-  "value": 0.0454601971987798,
+  "value": 0.0456265504367508,
   "source": "Sens!C1599"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell 占 AWS Trainium 份額 −5 個百分點 低案",
-  "value": -0.0264748704849948,
+  "value": -0.0270110098042726,
   "source": "Sens!B1600"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell 占 Google TPU 份額 ＋5 個百分點 高案",
-  "value": 0.0717438864459778,
+  "value": 0.0724938482425235,
   "source": "Sens!C1601"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "XPU 核心售價 ×0.8／×1.2 低案",
-  "value": -0.0480697472595488,
+  "value": -0.0501789954858383,
   "source": "Sens!B1602"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "XPU 核心售價 ×0.8／×1.2 高案",
-  "value": 0.0479427302146329,
+  "value": 0.0485062586946508,
   "source": "Sens!C1602"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "HBM 代購比例 低／高 低案",
-  "value": 0.00587427535592111,
+  "value": 0.00399834775235797,
   "source": "Sens!B1603"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "HBM 代購比例 低／高 高案",
-  "value": -0.00649886014628409,
+  "value": -0.005733101403394,
   "source": "Sens!C1603"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "光晶片組份額 −10／＋5 個百分點 低案",
-  "value": -0.0765279195787019,
+  "value": -0.0707143397781943,
   "source": "Sens!B1604"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "光晶片組份額 −10／＋5 個百分點 高案",
-  "value": 0.0382056782766691,
+  "value": 0.0347901182076067,
   "source": "Sens!C1604"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "每模組光晶片組金額 ×0.8 低案",
-  "value": -0.0916585759396252,
+  "value": -0.0846445755287347,
   "source": "Sens!B1605"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "線性直驅占比 ＋10 個百分點 低案",
-  "value": -0.051447708660148,
+  "value": -0.0475493361140804,
   "source": "Sens!B1606"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "Marvell AI 光晶片組 ×1.2 高案",
-  "value": 0.0911988450565326,
+  "value": 0.0826706574235805,
   "source": "Sens!C1607"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "XPU attach FY2028 低／高 低案",
-  "value": -0.0332713203842192,
+  "value": -0.0292237659113126,
   "source": "Sens!B1608"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "XPU attach FY2028 低／高 高案",
-  "value": 0.0332917426138861,
+  "value": 0.0291142248611551,
   "source": "Sens!C1608"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "交換器 FY2028 年增 低 低案",
-  "value": -0.0222668695628582,
+  "value": -0.0732706197106454,
   "source": "Sens!B1609"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "通訊與其他 FY2028 年增 低 低案",
-  "value": -0.0133079777065668,
+  "value": -0.0112607214659735,
   "source": "Sens!B1610"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "營業費用額外占營收 ＋2 個百分點 低案",
-  "value": -0.0692395204083416,
+  "value": -0.0652128247220994,
   "source": "Sens!B1611"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0240292753915139,
+  "value": 0.0247534529454085,
   "source": "Sens!B1612"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0207858001275031,
+  "value": -0.0214146748808578,
   "source": "Sens!C1612"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0327865482177163,
+  "value": 0.0338310467762986,
   "source": "Sens!B1613"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0264248758738153,
+  "value": -0.0272833161316222,
   "source": "Sens!C1613"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0424814757322149,
+  "value": 0.0438312855883682,
   "source": "Sens!B1614"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.032381100675966,
+  "value": -0.0334355615534342,
   "source": "Sens!C1614"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00165696393000847,
+  "value": -0.00170594235351473,
   "source": "Sens!B1615"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 高案",
-  "value": 0.00165696393000836,
+  "value": 0.00170594235351462,
   "source": "Sens!C1615"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0116788885608223,
+  "value": 0.0120166635233259,
   "source": "Sens!C1616"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00787306112616837,
+  "value": 0.0071556799612702,
   "source": "Sens!B1617"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00787306112616859,
+  "value": -0.00715567996127009,
   "source": "Sens!C1617"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00428099668327109,
+  "value": 0.00394409797816753,
   "source": "Sens!B1618"
  },
  {
   "page": "Marvell",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00788864714550441,
+  "value": -0.00726783960815625,
   "source": "Sens!C1618"
  },
  {
@@ -962,189 +969,189 @@
   "page": "Marvell",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0152517978620961,
+  "value": 0.0181479533691458,
   "source": "Sens!C1620"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "XPU 顆數係數 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0287341827560263,
+  "value": -0.0288985721542672,
   "source": "Sens!G5"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "XPU 顆數係數 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0287341827560259,
+  "value": 0.0288985721542674,
   "source": "Sens!G6"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "其他 ASIC 份額 −3pt／+6pt 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0360991444025101,
+  "value": -0.0363085287708242,
   "source": "Sens!G7"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "其他 ASIC 份額 −3pt／+6pt 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0721982888050197,
+  "value": 0.0726170575416485,
   "source": "Sens!G8"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "Trainium 份額 −5pt FY2028 每股盈餘相對基準",
-  "value": -0.0357363124875556,
+  "value": -0.0359379016148439,
   "source": "Sens!G9"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "TPU 份額 +5pt FY2028 每股盈餘相對基準",
-  "value": 0.0981087212793954,
+  "value": 0.0986747589986865,
   "source": "Sens!G10"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "核心售價 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0289763478507583,
+  "value": -0.0291302884845591,
   "source": "Sens!G11"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "核心售價 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0289763478507588,
+  "value": 0.0291302884845597,
   "source": "Sens!G12"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "HBM 代購比例 低／高 前者 FY2028 每股盈餘相對基準",
-  "value": 0.000351872869470693,
+  "value": 0.000336690513276894,
   "source": "Sens!G13"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "HBM 代購比例 低／高 後者 FY2028 每股盈餘相對基準",
-  "value": -0.000398774076327824,
+  "value": -0.00038156806076628,
   "source": "Sens!G14"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "光晶片組份額 −10pt／+5pt 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0841457128288355,
+  "value": -0.0785483840314115,
   "source": "Sens!G15"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "光晶片組份額 −10pt／+5pt 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0420728564144179,
+  "value": 0.039274192015706,
   "source": "Sens!G16"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "每模組晶片組 ×0.8 FY2028 每股盈餘相對基準",
-  "value": -0.106023598164333,
+  "value": -0.0989709638795787,
   "source": "Sens!G17"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "線性直驅 +10pt FY2028 每股盈餘相對基準",
-  "value": -0.056395530938475,
+  "value": -0.0526441297231801,
   "source": "Sens!G18"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "光互連 ×1.2 FY2028 每股盈餘相對基準",
-  "value": 0.106023598164333,
+  "value": 0.0989709638795788,
   "source": "Sens!G19"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "XPU attach FY2028 低／高 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0301821319007284,
+  "value": -0.026698318433929,
   "source": "Sens!G20"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "XPU attach FY2028 低／高 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0301821319007283,
+  "value": 0.0266983184339293,
   "source": "Sens!G21"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "交換器 FY2028 年增 低 FY2028 每股盈餘相對基準",
-  "value": -0.0218289080718648,
+  "value": -0.0724181095250513,
   "source": "Sens!G22"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "通訊與其他 FY2028 −5% FY2028 每股盈餘相對基準",
-  "value": -0.0144326377267645,
+  "value": -0.0123434088461181,
   "source": "Sens!G23"
  },
  {
   "page": "Marvell",
   "fig": "圖4",
   "label": "營業費用率 +2pt FY2028 每股盈餘相對基準",
-  "value": -0.0563821939152277,
+  "value": -0.0540157451808646,
   "source": "Sens!G24"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.035000000000332,
+  "value": 0.036690739087594,
   "source": "RevDCF!B87"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.976125875859358,
+  "value": 0.915267864005705,
   "source": "RevDCF!B32"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.222605462862556,
+  "value": 0.240298871169048,
   "source": "RevDCF!B31"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 4.8133999191828,
+  "value": 4.13507302419521,
   "source": "RevDCF!B39"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 4.64538561850385,
+  "value": 4.01395437684453,
   "source": "RevDCF!B12"
  },
  {
   "page": "Marvell",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": -12.414429308544,
+  "value": -4.79644768347498e-10,
   "source": "RevDCF!B90"
  },
  {
@@ -1158,28 +1165,28 @@
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "PL!D14"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 5.56315570847833,
+  "value": 6.28487106090603,
   "source": "PL!E14"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 8.37274742865478,
+  "value": 9.54812453492443,
   "source": "PL!F14"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2030",
-  "value": 10.151122444249,
+  "value": 11.6978433500456,
   "source": "PL!G14"
  },
  {
@@ -1193,28 +1200,28 @@
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "PL!D27"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 5.6252426332532,
+  "value": 6.35034682372253,
   "source": "PL!E27"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 5.76040979689077,
+  "value": 6.49416924952579,
   "source": "PL!F27"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2030",
-  "value": 5.96452268624727,
+  "value": 6.78642680000628,
   "source": "PL!G27"
  },
  {
@@ -1228,56 +1235,56 @@
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "PL!D40"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 5.65628609564064,
+  "value": 6.38308470513078,
   "source": "PL!E40"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 5.27126059465755,
+  "value": 5.90638749054721,
   "source": "PL!F40"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2030",
-  "value": 6.44101640867016,
+  "value": 7.29490182203432,
   "source": "PL!G40"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 0.47998706235703414,
+  "value": 0.5287293172648613,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": 0.340673866228296,
+  "value": 0.4652328729842403,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": 0.024028681507627825,
+  "value": 0.022647963929464776,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
   "page": "Marvell",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2030 增",
-  "value": 0.03543374456912285,
+  "value": 0.04500306956148892,
   "source": "本頁計算：PL 摘要 EPS FY2030 ÷ FY2029 − 1"
  },
  {
@@ -1305,35 +1312,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "營收 FY2027",
-  "value": 12.0,
+  "value": 12.2123,
   "source": "PL!F321"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營收 FY2028",
-  "value": 16.7043948051076,
+  "value": 18.0676689708661,
   "source": "PL!G321"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營收 FY2029",
-  "value": 18.694187205147,
+  "value": 19.898285638512,
   "source": "PL!H321"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營收 FY2030",
-  "value": 19.3443188324633,
+  "value": 20.7323761745032,
   "source": "PL!I321"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營收 FY2031",
-  "value": 20.0675759040207,
+  "value": 21.5815505479419,
   "source": "PL!J321"
  },
  {
@@ -1361,35 +1368,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "營業成本 FY2027",
-  "value": 4.993318,
+  "value": 5.011,
   "source": "PL!F323"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業成本 FY2028",
-  "value": 7.55795611501937,
+  "value": 7.97518422471643,
   "source": "PL!G323"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業成本 FY2029",
-  "value": 9.19276682642342,
+  "value": 9.45576564403432,
   "source": "PL!H323"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業成本 FY2030",
-  "value": 9.43278801685097,
+  "value": 9.77365724193751,
   "source": "PL!I323"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業成本 FY2031",
-  "value": 9.78546679023015,
+  "value": 10.1739750441407,
   "source": "PL!J323"
  },
  {
@@ -1417,35 +1424,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利 FY2027",
-  "value": 7.006682,
+  "value": 7.2013,
   "source": "PL!F324"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利 FY2028",
-  "value": 9.14643869008821,
+  "value": 10.0924847461497,
   "source": "PL!G324"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利 FY2029",
-  "value": 9.50142037872359,
+  "value": 10.4425199944777,
   "source": "PL!H324"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利 FY2030",
-  "value": 9.91153081561235,
+  "value": 10.9587189325657,
   "source": "PL!I324"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利 FY2031",
-  "value": 10.2821091137905,
+  "value": 11.4075755038012,
   "source": "PL!J324"
  },
  {
@@ -1473,35 +1480,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利率 FY2027",
-  "value": 0.583890166666667,
+  "value": 0.589675982411176,
   "source": "PL!F325"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利率 FY2028",
-  "value": 0.547546846012738,
+  "value": 0.558593627236789,
   "source": "PL!G325"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利率 FY2029",
-  "value": 0.508255334904724,
+  "value": 0.524794958931878,
   "source": "PL!H325"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利率 FY2030",
-  "value": 0.512374248039118,
+  "value": 0.528579977534982,
   "source": "PL!I325"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "毛利率 FY2031",
-  "value": 0.512374248039118,
+  "value": 0.528579977534982,
   "source": "PL!J325"
  },
  {
@@ -1529,35 +1536,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "營業費用 FY2027",
-  "value": 2.55,
+  "value": 2.6074,
   "source": "PL!F326"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業費用 FY2028",
-  "value": 3.04984194804268,
+  "value": 3.23247836585395,
   "source": "PL!G326"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業費用 FY2029",
-  "value": 3.23148732940308,
+  "value": 3.3962357599007,
   "source": "PL!H326"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業費用 FY2030",
-  "value": 3.39306169587323,
+  "value": 3.56604754789574,
   "source": "PL!I326"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業費用 FY2031",
-  "value": 3.85586069007297,
+  "value": 4.09521874300286,
   "source": "PL!J326"
  },
  {
@@ -1585,35 +1592,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 4.456682,
+  "value": 4.5939,
   "source": "PL!F327"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 6.09659674204553,
+  "value": 6.86000638029573,
   "source": "PL!G327"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 6.26993304932052,
+  "value": 7.04628423457697,
   "source": "PL!H327"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 6.51846911973912,
+  "value": 7.39267138466995,
   "source": "PL!I327"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 6.42624842371755,
+  "value": 7.31235676079835,
   "source": "PL!J327"
  },
  {
@@ -1641,35 +1648,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.371390166666667,
+  "value": 0.37616992704077,
   "source": "PL!F328"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.364969627045777,
+  "value": 0.37968408605213,
   "source": "PL!G328"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.335394793072054,
+  "value": 0.354115141504416,
   "source": "PL!H328"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.33697072386958,
+  "value": 0.356576174503408,
   "source": "PL!I328"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.320230428152013,
+  "value": 0.338824439168745,
   "source": "PL!J328"
  },
  {
@@ -1697,7 +1704,7 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "業外 FY2027",
-  "value": -0.1424,
+  "value": -0.1396,
   "source": "PL!F329"
  },
  {
@@ -1753,35 +1760,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "稅前利益 FY2027",
-  "value": 4.314282,
+  "value": 4.4543,
   "source": "PL!F330"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅前利益 FY2028",
-  "value": 5.94659674204553,
+  "value": 6.71000638029573,
   "source": "PL!G330"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅前利益 FY2029",
-  "value": 6.11993304932052,
+  "value": 6.89628423457697,
   "source": "PL!H330"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅前利益 FY2030",
-  "value": 6.36846911973912,
+  "value": 7.24267138466995,
   "source": "PL!I330"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅前利益 FY2031",
-  "value": 6.27624842371755,
+  "value": 7.16235676079835,
   "source": "PL!J330"
  },
  {
@@ -1809,35 +1816,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "所得稅 FY2027",
-  "value": 0.47457102,
+  "value": 0.489973,
   "source": "PL!F331"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "所得稅 FY2028",
-  "value": 0.773057576465919,
+  "value": 0.872300829438445,
   "source": "PL!G331"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "所得稅 FY2029",
-  "value": 0.795591296411668,
+  "value": 0.896516950495006,
   "source": "PL!H331"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "所得稅 FY2030",
-  "value": 0.827900985566085,
+  "value": 0.941547280007093,
   "source": "PL!I331"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "所得稅 FY2031",
-  "value": 0.815912295083282,
+  "value": 0.931106378903785,
   "source": "PL!J331"
  },
  {
@@ -1865,35 +1872,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 3.83971098,
+  "value": 3.964327,
   "source": "PL!F332"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 5.17353916557961,
+  "value": 5.83770555085729,
   "source": "PL!G332"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 5.32434175290885,
+  "value": 5.99976728408196,
   "source": "PL!H332"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 5.54056813417303,
+  "value": 6.30112410466285,
   "source": "PL!I332"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 5.46033612863427,
+  "value": 6.23125038189457,
   "source": "PL!J332"
  },
  {
@@ -1921,35 +1928,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "股數（十億股） FY2027",
-  "value": 0.915125,
+  "value": 0.9147,
   "source": "PL!F334"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "股數（十億股） FY2028",
-  "value": 0.919700625,
+  "value": 0.9192735,
   "source": "PL!G334"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "股數（十億股） FY2029",
-  "value": 0.924299128125,
+  "value": 0.9238698675,
   "source": "PL!H334"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "股數（十億股） FY2030",
-  "value": 0.928920623765625,
+  "value": 0.9284892168375,
   "source": "PL!I334"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "股數（十億股） FY2031",
-  "value": 0.933565226884453,
+  "value": 0.933131662921687,
   "source": "PL!J334"
  },
  {
@@ -1977,35 +1984,35 @@
   "page": "Marvell",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2027",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "PL!F335"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2028",
-  "value": 5.6252426332532,
+  "value": 6.35034682372253,
   "source": "PL!G335"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2029",
-  "value": 5.76040979689077,
+  "value": 6.49416924952579,
   "source": "PL!H335"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2030",
-  "value": 5.96452268624727,
+  "value": 6.78642680000628,
   "source": "PL!I335"
  },
  {
   "page": "Marvell",
   "fig": "表5",
   "label": "每股盈餘（美元） FY2031",
-  "value": 5.84890693375204,
+  "value": 6.6777825997075,
   "source": "PL!J335"
  },
  {
@@ -2019,28 +2026,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2027",
-  "value": 9.76048,
+  "value": 10.0471941,
   "source": "PL!D20"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2028",
-  "value": 14.3976892051076,
+  "value": 15.8376098938661,
   "source": "PL!E20"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2029",
-  "value": 16.318280437147,
+  "value": 17.601324789202,
   "source": "PL!F20"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心（情境 B） FY2030",
-  "value": 16.8971348614233,
+  "value": 18.3665064997139,
   "source": "PL!G20"
  },
  {
@@ -2089,28 +2096,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2027",
-  "value": 6.10298,
+  "value": 6.3896941,
   "source": "PL!D22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2028",
-  "value": 7.11278147358931,
+  "value": 7.44770216234784,
   "source": "PL!E22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2029",
-  "value": 6.13605292830551,
+  "value": 6.40859509363509,
   "source": "PL!F22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2030",
-  "value": 6.14218769304024,
+  "value": 6.40522947684248,
   "source": "PL!G22"
  },
  {
@@ -2124,28 +2131,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 FY2027（基準）",
-  "value": 1.7824999999999998,
+  "value": 1.7825000000000006,
   "source": "本頁計算：PL 摘要「資料中心」− 已列子項"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 FY2028（基準）",
-  "value": 2.5616250000000207,
+  "value": 3.666624999999991,
   "source": "本頁計算：PL 摘要「資料中心」− 已列子項"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 FY2029（基準）",
-  "value": 2.4837659112253903,
+  "value": 3.49426809795081,
   "source": "本頁計算：PL 摘要「資料中心」− 已列子項"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 FY2030（基準）",
-  "value": 2.9132986990393093,
+  "value": 4.11962855352767,
   "source": "本頁計算：PL 摘要「資料中心」− 已列子項"
  },
  {
@@ -2159,28 +2166,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "營收（情境 B） FY2027",
-  "value": 12.0,
+  "value": 12.2123,
   "source": "PL!D18"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "營收（情境 B） FY2028",
-  "value": 16.7043948051076,
+  "value": 18.0676689708661,
   "source": "PL!E18"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "營收（情境 B） FY2029",
-  "value": 18.694187205147,
+  "value": 19.898285638512,
   "source": "PL!F18"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "營收（情境 B） FY2030",
-  "value": 19.3443188324633,
+  "value": 20.7323761745032,
   "source": "PL!G18"
  },
  {
@@ -2229,28 +2236,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2027",
-  "value": 6.10298,
+  "value": 6.3896941,
   "source": "PL!D22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2028",
-  "value": 7.11278147358931,
+  "value": 7.44770216234784,
   "source": "PL!E22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2029",
-  "value": 6.13605292830551,
+  "value": 6.40859509363509,
   "source": "PL!F22"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連（情境 B） FY2030",
-  "value": 6.14218769304024,
+  "value": 6.40522947684248,
   "source": "PL!G22"
  },
  {
@@ -2264,28 +2271,28 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他（情境 B） FY2027",
-  "value": 2.23952,
+  "value": 2.1651059,
   "source": "PL!D23"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他（情境 B） FY2028",
-  "value": 2.3067056,
+  "value": 2.230059077,
   "source": "PL!E23"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他（情境 B） FY2029",
-  "value": 2.375906768,
+  "value": 2.29696084931,
   "source": "PL!F23"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他（情境 B） FY2030",
-  "value": 2.44718397104,
+  "value": 2.3658696747893,
   "source": "PL!G23"
  },
  {
@@ -2299,56 +2306,56 @@
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連 營收變動 FY2027→FY2029（基準）",
-  "value": 0.03307292830551045,
+  "value": 0.018900993635090124,
   "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 營收變動 FY2027→FY2029（基準）",
-  "value": 0.7012659112253905,
+  "value": 1.7117680979508094,
   "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他 營收變動 FY2027→FY2029（基準）",
-  "value": 0.13638676799999994,
+  "value": 0.13185494931000008,
   "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "營收變動 FY2027→FY2029（基準）",
-  "value": 6.694187205146999,
+  "value": 7.685985638511999,
   "source": "本頁計算：PL 摘要 營收 FY2029 − FY2027"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "客製（XPU 與附掛） 占營收（2028，基準）",
-  "value": 0.4118104474473494,
+  "value": 0.38689069689079975,
   "source": "本頁計算：該分部 ÷ 營收 FY2029"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "光互連 占營收（2028，基準）",
-  "value": 0.32823320216971474,
+  "value": 0.32206770020587194,
   "source": "本頁計算：該分部 ÷ 營收 FY2029"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "資料中心其他 占營收（2028，基準）",
-  "value": 0.13286300623658806,
+  "value": 0.17560648999770376,
   "source": "本頁計算：該分部 ÷ 營收 FY2029"
  },
  {
   "page": "Marvell",
   "fig": "圖6",
   "label": "通訊與其他 占營收（2028，基準）",
-  "value": 0.12709334414634785,
+  "value": 0.11543511290562454,
   "source": "本頁計算：該分部 ÷ 營收 FY2029"
  },
  {
@@ -2362,28 +2369,28 @@
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2027",
-  "value": 9.76048,
+  "value": 10.0471941,
   "source": "PL!D7"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2028",
-  "value": 14.2723741231779,
+  "value": 15.7053892307249,
   "source": "PL!E7"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2029",
-  "value": 25.0421366179058,
+  "value": 26.9844173654632,
   "source": "PL!F7"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 A） FY2030",
-  "value": 29.4249674043712,
+  "value": 32.0278251885216,
   "source": "PL!G7"
  },
  {
@@ -2397,28 +2404,28 @@
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2027",
-  "value": 9.76048,
+  "value": 10.0471941,
   "source": "PL!D20"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2028",
-  "value": 14.3976892051076,
+  "value": 15.8376098938661,
   "source": "PL!E20"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2029",
-  "value": 16.318280437147,
+  "value": 17.601324789202,
   "source": "PL!F20"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 B） FY2030",
-  "value": 16.8971348614233,
+  "value": 18.3665064997139,
   "source": "PL!G20"
  },
  {
@@ -2432,28 +2439,28 @@
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2027",
-  "value": 9.76048,
+  "value": 10.0471941,
   "source": "PL!D33"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2028",
-  "value": 14.4603467460724,
+  "value": 15.9037202254367,
   "source": "PL!E33"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2029",
-  "value": 14.8599203540006,
+  "value": 16.0437352374211,
   "source": "PL!F33"
  },
  {
   "page": "Marvell",
   "fig": "圖 8",
   "label": "資料中心（情境 C） FY2030",
-  "value": 17.8264014043525,
+  "value": 19.4171541813657,
   "source": "PL!G33"
  },
  {
@@ -2572,28 +2579,28 @@
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 A） FY2027",
-  "value": 6.10298,
+  "value": 6.3896941,
   "source": "PL!D9"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 A） FY2028",
-  "value": 6.98746639165964,
+  "value": 7.31548149920664,
   "source": "PL!E9"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 A） FY2029",
-  "value": 8.36338108747118,
+  "value": 8.7586618350286,
   "source": "PL!F9"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 A） FY2030",
-  "value": 9.30004344373978,
+  "value": 9.73710122789021,
   "source": "PL!G9"
  },
  {
@@ -2607,28 +2614,28 @@
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 B） FY2027",
-  "value": 6.10298,
+  "value": 6.3896941,
   "source": "PL!D22"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 B） FY2028",
-  "value": 7.11278147358931,
+  "value": 7.44770216234784,
   "source": "PL!E22"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 B） FY2029",
-  "value": 6.13605292830551,
+  "value": 6.40859509363509,
   "source": "PL!F22"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 B） FY2030",
-  "value": 6.14218769304024,
+  "value": 6.40522947684248,
   "source": "PL!G22"
  },
  {
@@ -2642,28 +2649,28 @@
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 C） FY2027",
-  "value": 6.10298,
+  "value": 6.3896941,
   "source": "PL!D35"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 C） FY2028",
-  "value": 7.17543901455415,
+  "value": 7.51381249391843,
   "source": "PL!E35"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 C） FY2029",
-  "value": 5.82887476989803,
+  "value": 6.0844896533185,
   "source": "PL!F35"
  },
  {
   "page": "Marvell",
   "fig": "圖 10",
   "label": "光互連（情境 C） FY2030",
-  "value": 6.65449348147763,
+  "value": 6.9457662584908,
   "source": "PL!G35"
  },
  {
@@ -2690,85 +2697,85 @@
  {
   "page": "Marvell",
   "fig": "表6",
-  "label": "FY2028 每股盈餘對照 公司 3 月說法「遠高於 $5」",
-  "value": 5.0,
+  "label": "FY2028 每股盈餘對照 公司 12 月說法「接近 $9」",
+  "value": 9.0,
   "source": "Recon!B10"
  },
  {
   "page": "Marvell",
   "fig": "表6",
-  "label": "FY2028 每股盈餘 模型基準 公司 3 月說法「遠高於 $5」",
-  "value": 5.6252426332532,
+  "label": "FY2028 每股盈餘 模型基準 公司 12 月說法「接近 $9」",
+  "value": 6.35034682372253,
   "source": "Recon!E10"
  },
  {
   "page": "Marvell",
   "fig": "表6",
-  "label": "FY2028 每股盈餘差距（基準）公司 3 月說法「遠高於 $5」",
-  "value": 0.12504852665064,
+  "label": "FY2028 每股盈餘差距（基準）公司 12 月說法「接近 $9」",
+  "value": -0.294405908475275,
   "source": "Recon!F10"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2027 每股盈餘對照 共識",
-  "value": 4.22,
+  "value": 4.34,
   "source": "Recon!B17"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2027 每股盈餘 模型基準 共識",
-  "value": 4.19583224149706,
+  "value": 4.33401880397945,
   "source": "Recon!E17"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2027 每股盈餘差距（基準）共識",
-  "value": -0.00572695699121739,
+  "value": -0.00137815576510436,
   "source": "Recon!F17"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2028 每股盈餘對照 共識",
-  "value": 7.33,
+  "value": 8.66,
   "source": "Recon!B19"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2028 每股盈餘 模型基準 共識",
-  "value": 5.6252426332532,
+  "value": 6.35034682372253,
   "source": "Recon!E19"
  },
  {
   "page": "Marvell",
   "fig": "表6",
   "label": "FY2028 每股盈餘差距（基準）共識",
-  "value": -0.232572628478417,
+  "value": -0.266703600032041,
   "source": "Recon!F19"
  },
  {
   "page": "Marvell",
   "fig": "表7",
   "label": "核對格數",
-  "value": 17.0,
+  "value": 18.0,
   "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
  },
  {
   "page": "Marvell",
   "fig": "表7",
   "label": "不為 0 的核對格數",
-  "value": 1.0,
+  "value": 0.0,
   "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
  },
  {
   "page": "Marvell",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.7350347442040848,
+  "value": -0.6933133520007373,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]
