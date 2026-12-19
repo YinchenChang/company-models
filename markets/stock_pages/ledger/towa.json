@@ -1,0 +1,2606 @@
+[
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 2315.0,
+  "source": "In!E145"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-18 收盤）",
+  "source": "In!B145"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 1296.19872239232,
+  "source": "Val!B39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.440086944970922,
+  "source": "Val!B42"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B125"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 1262.35017372401,
+  "source": "Val!B24"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 1330.04727106062,
+  "source": "Val!B145"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 1853.97109281113,
+  "source": "Val!B35"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 3300.0,
+  "source": "Val!B41"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：6 位分析師平均 ¥3,300（中位數 3,300；區間 2,600–4,000），2026-09-17 更新",
+  "source": "Val!E41"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E153"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E149"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E150"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E151"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 1564.83080236388,
+  "source": "Val!B21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 1163.85022465697,
+  "source": "Val!C21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 1054.87910343181,
+  "source": "Val!D21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.120110727659943,
+  "source": "Val!B10"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.02817,
+  "source": "Val!B11"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.71740453571145,
+  "source": "Val!B144"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 16.2302037489813,
+  "source": "Val!B33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 114.229686914898,
+  "source": "Val!B34"
+ },
+ {
+  "page": "TOWA",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 1282.21453098493,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "TOWA",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0107886168731716,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "TOWA",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.446127632403917,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "TOWA",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "TOWA",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 1736.25,
+  "source": "本頁計算：In!E145 × 0.75"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 1157.5,
+  "source": "本頁計算：In!E145 × 0.5"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠（HBM（情境 B） FY2025",
+  "value": 10.0,
+  "source": "PL!C23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠（HBM（情境 B） FY2026",
+  "value": 11.9002261522828,
+  "source": "PL!D23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠（HBM（情境 B） FY2027",
+  "value": 3.38685152760704,
+  "source": "PL!E23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠（HBM（情境 B） FY2028",
+  "value": 3.85168757929846,
+  "source": "PL!F23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠（HBM（情境 B） FY2029",
+  "value": 6.13843089665765,
+  "source": "PL!G23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 54.365,
+  "source": "PL!C21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 71.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 63.8307428879379,
+  "source": "PL!E21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 64.5605523835775,
+  "source": "PL!F21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 66.3517829980047,
+  "source": "PL!G21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 61.22,
+  "source": "PL!C33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 102.326368915139,
+  "source": "PL!E33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 104.120626360293,
+  "source": "PL!F33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 108.524417877295,
+  "source": "PL!G33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2025",
+  "value": 0.127232594500138,
+  "source": "PL!C31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2026",
+  "value": 0.185211267605634,
+  "source": "PL!D31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2027",
+  "value": 0.175741864261986,
+  "source": "PL!E31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2028",
+  "value": 0.176801969744396,
+  "source": "PL!F31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2029",
+  "value": 0.179305013118364,
+  "source": "PL!G31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠 ÷ 營收 FY2025（基準）",
+  "value": 0.1839418743676998,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠 ÷ 營收 FY2026（基準）",
+  "value": 0.16760881904623662,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠 ÷ 營收 FY2027（基準）",
+  "value": 0.053059879524714935,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠 ÷ 營收 FY2028（基準）",
+  "value": 0.0596600778198767,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠 ÷ 營收 FY2029（基準）",
+  "value": 0.09251342796383094,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "AI 封膠營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": -0.6763349259073033,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 22.62368951955941,
+  "source": "本頁計算：In!E145 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": -0.13198229435720332,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：FY2025 AI 相關封膠營收錨點 7（相對基準）",
+  "value": 0.0451959358848364,
+  "source": "Sens!B1760"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：FY2025 AI 相關封膠營收錨點 7 的目標價",
+  "value": 1354.78163674357,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1760）"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：CY2030–31 HBM 堆疊與 CoWoS 片數年增 20%（相對基準）",
+  "value": 0.0345588751868418,
+  "source": "Sens!C1763"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：CY2030–31 HBM 堆疊與 CoWoS 片數年增 20% 的目標價",
+  "value": 1340.99389225682,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C1763）"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 1349.53721149432,
+  "source": "Sens!C1683"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 1251.39212467802,
+  "source": "Sens!E1683"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "改用美元利率折現的目標價",
+  "value": 1226.09069586356,
+  "source": "Sens!C1692"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 1558.16063326757,
+  "source": "本頁計算：In!E153 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.44008694497092016,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.44612763240391795,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：FY2025 AI 相關封膠營收錨點 7 上檔",
+  "value": -0.41478115043474295,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "營運單項：CY2030–31 HBM 堆疊與 CoWoS 片數年增 20% 上檔",
+  "value": -0.4207369795866869,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.41704656090958103,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.459441846791352,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.32692845215223765,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": -0.4703711896917667,
+  "source": "本頁計算：目標價 ÷ In!E145 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.545905919355775,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 93.4043835255851,
+  "source": "Val!B15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 66.8040147839118,
+  "source": "Val!C15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 59.575056156141,
+  "source": "Val!D15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.61852897142676,
+  "source": "Val!B22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.534474742987118,
+  "source": "Val!C22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.463734413626491,
+  "source": "Val!D22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.3240471696052355,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.49725692239439734,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.5443286810229762,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.45470834828336504,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "Disco",
+  "source": "Val!A28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 24.6063359707851,
+  "source": "Val!C28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "東京精密（Accretech）",
+  "source": "Val!A29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 16.2302037489813,
+  "source": "Val!C29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "ASMPT（封膠與鍵合競爭者）",
+  "source": "Val!A30"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 15.2273280162573,
+  "source": "Val!C30"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "BE Semiconductor（BESI）",
+  "source": "Val!A31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 23.821427136163,
+  "source": "Val!C31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "Kulicke & Soffa",
+  "source": "Val!A32"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 10.5570897760141,
+  "source": "Val!C32"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-18",
+  "source": "Val!D28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 13.555,
+  "source": "Val!B138"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 18.8945,
+  "source": "Val!B140"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B139"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.7174045357114504,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "FY2025 AI 相關封膠營收錨點 7／13 十億日圓 低案",
+  "value": 0.0451959358848364,
+  "source": "Sens!B1760"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "FY2025 AI 相關封膠營收錨點 7／13 十億日圓 高案",
+  "value": -0.0430633150335149,
+  "source": "Sens!C1760"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "AI 相關中 HBM 比重 35%／65% 低案",
+  "value": -0.00314047377137272,
+  "source": "Sens!B1761"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "AI 相關中 HBM 比重 35%／65% 高案",
+  "value": 0.00315817416224173,
+  "source": "Sens!C1761"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "已裝機封膠產能汰換比例 5%／15% 低案",
+  "value": -0.019806195702521,
+  "source": "Sens!B1762"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "已裝機封膠產能汰換比例 5%／15% 高案",
+  "value": 0.016725905493624,
+  "source": "Sens!C1762"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "CY2030–31 HBM 堆疊與 CoWoS 片數年增 0%／20% 低案",
+  "value": -0.0317422244960421,
+  "source": "Sens!B1763"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "CY2030–31 HBM 堆疊與 CoWoS 片數年增 0%／20% 高案",
+  "value": 0.0345588751868418,
+  "source": "Sens!C1763"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "CY2030 非 AI 封裝設備年增 0%／10% 低案",
+  "value": -0.00392464608586474,
+  "source": "Sens!B1764"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "CY2030 非 AI 封裝設備年增 0%／10% 高案",
+  "value": 0.0039664183903616,
+  "source": "Sens!C1764"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "新事業年增 0%／6% 低案",
+  "value": -0.0121410158895657,
+  "source": "Sens!B1765"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "新事業年增 0%／6% 高案",
+  "value": 0.0132207803311222,
+  "source": "Sens!C1765"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "AI 封膠市占流失 低／高 低案",
+  "value": 0.00211078933337516,
+  "source": "Sens!B1766"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "AI 封膠市占流失 低／高 高案",
+  "value": -0.00230466011735175,
+  "source": "Sens!C1766"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "增量營益率調整 低／高 低案",
+  "value": 0.00289185919443868,
+  "source": "Sens!B1767"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "增量營益率調整 低／高 高案",
+  "value": -0.00289185919444646,
+  "source": "Sens!C1767"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "增量營益率±5 個百分點 低案",
+  "value": 0.00425752684240788,
+  "source": "Sens!B1768"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "增量營益率±5 個百分點 高案",
+  "value": -0.00425752684241554,
+  "source": "Sens!C1768"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 0.65／0.72 低案",
+  "value": -0.0204785584520317,
+  "source": "Sens!B1769"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 0.65／0.72 高案",
+  "value": 0.0217146513853306,
+  "source": "Sens!C1769"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "FY2026 下半錨點相對公司下半指引 −5%／＋8% 低案",
+  "value": -0.0209648092061497,
+  "source": "Sens!B1770"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "FY2026 下半錨點相對公司下半指引 −5%／＋8% 高案",
+  "value": 0.0335436655080348,
+  "source": "Sens!C1770"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.153921419764348,
+  "source": "Sens!B1771"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.247210731479593,
+  "source": "Sens!C1771"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0411499318588759,
+  "source": "Sens!B1772"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0345676916203118,
+  "source": "Sens!C1772"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0661063491874958,
+  "source": "Sens!B1773"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0486719938197258,
+  "source": "Sens!C1773"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0590577955604097,
+  "source": "Sens!B1774"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0447402563460135,
+  "source": "Sens!C1774"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00230234007265806,
+  "source": "Sens!B1775"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.0,
+  "source": "Sens!C1775"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0213182530376694,
+  "source": "Sens!C1776"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.0195988078501936,
+  "source": "Sens!B1777"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0195988078501936,
+  "source": "Sens!C1777"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0131121025982497,
+  "source": "Sens!B1778"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0078024835336733,
+  "source": "Sens!C1778"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B1779"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": -0.0148519597230652,
+  "source": "Sens!C1780"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0540874059799699,
+  "source": "Sens!B1781"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.0104454812625738,
+  "source": "Sens!B1782"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.0104454812625738,
+  "source": "Sens!C1782"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "AI 錨點 7.0（−30%）／13.0（+30%） 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0378216769954047,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "AI 錨點 7.0（−30%）／13.0（+30%） 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0351124391647167,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "HBM 比重 35%／65% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0069612879067158,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "HBM 比重 35%／65% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0069836909526797,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "汰換／升級比例 5%／15% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.027356293022862,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "汰換／升級比例 5%／15% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0231525342095418,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "晶粒容量 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0212464776950996,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "晶粒容量 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0296183569724915,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "堆疊層數 低（同位元更多堆疊） FY2028 每股盈餘相對基準",
+  "value": 0.0627670881411773,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "堆疊層數 高 FY2028 每股盈餘相對基準",
+  "value": 0.045147625711871,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "CY2030–31 需求年增 0%／20% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0262902443600062,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "CY2030–31 需求年增 0%／20% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0262902443600062,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "CoWoS 2025 600 千片 FY2028 每股盈餘相對基準",
+  "value": 0.00293351088297134,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "CY2030 封裝設備年增 0%／10% 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "CY2030 封裝設備年增 0%／10% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "新事業年增 0%／6% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0129523390932288,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "新事業年增 0%／6% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0139506001200664,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "AI 封膠市占流失 8pt（C 的值） FY2028 每股盈餘相對基準",
+  "value": -0.0127114240603022,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "AI 封膠市占流失 12pt FY2028 每股盈餘相對基準",
+  "value": -0.0190228831169239,
+  "source": "Sens!H23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "增量營益率 −5pt／+5pt 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0286074494273755,
+  "source": "Sens!H24"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "增量營益率 −5pt／+5pt 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0286074494273754,
+  "source": "Sens!H25"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "增量營益率調整取 C 的 −5pt FY2028 每股盈餘相對基準",
+  "value": -0.0457719190838006,
+  "source": "Sens!H26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 0.65／0.72 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0502777777777776,
+  "source": "Sens!H27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "淨利÷營業利益 0.65／0.72 後者 FY2028 每股盈餘相對基準",
+  "value": 0.052,
+  "source": "Sens!H28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "FY2026 錨點 −5%（下半指引）／+8%（下半指引） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0219448968332402,
+  "source": "Sens!H29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "FY2026 錨點 −5%（下半指引）／+8%（下半指引） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.035111834933184,
+  "source": "Sens!H30"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "錨點差額不延續到 FY2027 FY2028 每股盈餘相對基準",
+  "value": -0.143376369104978,
+  "source": "Sens!H31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖4",
+  "label": "Wattonomics 錨定（情境 B 為底） FY2028 每股盈餘相對基準",
+  "value": -0.0112812975603976,
+  "source": "Sens!H34"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0574999785839911,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.373247395443228,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.168745098640392,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.34068280315407,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.14312464877435,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": 2.40470399148762e-09,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 61.22,
+  "source": "PL!C17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 141.23654622208,
+  "source": "PL!E17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 144.759777597288,
+  "source": "PL!F17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 153.725478546001,
+  "source": "PL!G17"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 61.22,
+  "source": "PL!C33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 102.326368915139,
+  "source": "PL!E33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 104.120626360293,
+  "source": "PL!F33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 108.524417877295,
+  "source": "PL!G33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 61.22,
+  "source": "PL!C49"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D49"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 102.136249425146,
+  "source": "PL!E49"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 94.6653762266635,
+  "source": "PL!F49"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 96.2731057664322,
+  "source": "PL!G49"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 0.9593628202289122,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": -0.1469403990605479,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.017534653718065618,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": 0.04229509244175467,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 50.471,
+  "source": "PL!C242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 53.479,
+  "source": "PL!D242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 54.365,
+  "source": "PL!E242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 71.0,
+  "source": "PL!F242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 63.8307428879379,
+  "source": "PL!G242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 64.5605523835775,
+  "source": "PL!H242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 66.3517829980047,
+  "source": "PL!I242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 68.4637589411722,
+  "source": "PL!J242"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 35.993,
+  "source": "PL!E244"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 18.372,
+  "source": "PL!E245"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.337938011588338,
+  "source": "PL!E246"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 11.455,
+  "source": "PL!E247"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 8.661,
+  "source": "PL!C248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 8.88,
+  "source": "PL!D248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 6.917,
+  "source": "PL!E248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 13.15,
+  "source": "PL!F248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 11.2177337523537,
+  "source": "PL!G248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 11.4144328292028,
+  "source": "PL!H248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 11.8972073208841,
+  "source": "PL!I248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 11.9533291379836,
+  "source": "PL!J248"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.171603495076381,
+  "source": "PL!C249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.166046485536379,
+  "source": "PL!D249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.127232594500138,
+  "source": "PL!E249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.185211267605634,
+  "source": "PL!F249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.175741864261986,
+  "source": "PL!G249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.176801969744396,
+  "source": "PL!H249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.179305013118364,
+  "source": "PL!I249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.174593526894346,
+  "source": "PL!J249"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -0.212042112057183,
+  "source": "PL!F250"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -0.180884559493858,
+  "source": "PL!G250"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -0.184056307607529,
+  "source": "PL!H250"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -0.191840986152277,
+  "source": "PL!I250"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -0.192745943462564,
+  "source": "PL!J250"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 12.9379578879428,
+  "source": "PL!F251"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 11.0368491928598,
+  "source": "PL!G251"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 11.2303765215952,
+  "source": "PL!H251"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 11.7053663347318,
+  "source": "PL!I251"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 11.760583194521,
+  "source": "PL!J251"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 3.93795788794282,
+  "source": "PL!F252"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 3.35931278440484,
+  "source": "PL!G252"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 3.41821717081008,
+  "source": "PL!H252"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 3.56279098203547,
+  "source": "PL!I252"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 3.57959747270716,
+  "source": "PL!J252"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2023",
+  "value": 6.444,
+  "source": "PL!C253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2024",
+  "value": 8.121,
+  "source": "PL!D253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2025",
+  "value": 4.593,
+  "source": "PL!E253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2026",
+  "value": 9.0,
+  "source": "PL!F253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2027",
+  "value": 7.67753640845501,
+  "source": "PL!G253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2028",
+  "value": 7.81215935078517,
+  "source": "PL!H253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2029",
+  "value": 8.14257535269632,
+  "source": "PL!I253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2030",
+  "value": 8.18098572181385,
+  "source": "PL!J253"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2023",
+  "value": 75.0174621653085,
+  "source": "PL!C255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2024",
+  "value": 75.0,
+  "source": "PL!D255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2025",
+  "value": 75.020506,
+  "source": "PL!E255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2026",
+  "value": 75.029892,
+  "source": "PL!F255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2027",
+  "value": 75.029892,
+  "source": "PL!G255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2028",
+  "value": 75.029892,
+  "source": "PL!H255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2029",
+  "value": 75.029892,
+  "source": "PL!I255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2030",
+  "value": 75.029892,
+  "source": "PL!J255"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2023",
+  "value": 85.9,
+  "source": "PL!C256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2024",
+  "value": 108.28,
+  "source": "PL!D256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2025",
+  "value": 61.22,
+  "source": "PL!E256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!F256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2027",
+  "value": 102.326368915139,
+  "source": "PL!G256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2028",
+  "value": 104.120626360293,
+  "source": "PL!H256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2029",
+  "value": 108.524417877295,
+  "source": "PL!I256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表5",
+  "label": "每股盈餘（日圓） FY2030",
+  "value": 109.036352095693,
+  "source": "PL!J256"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 54.365,
+  "source": "PL!C21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 71.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 63.8307428879379,
+  "source": "PL!E21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 64.5605523835775,
+  "source": "PL!F21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 66.3517829980047,
+  "source": "PL!G21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置事業（情境 B） FY2025",
+  "value": 40.39,
+  "source": "PL!C22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置事業（情境 B） FY2026",
+  "value": 53.119676974172,
+  "source": "PL!D22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置事業（情境 B） FY2027",
+  "value": 46.2071796119168,
+  "source": "PL!E22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置事業（情境 B） FY2028",
+  "value": 46.5505381774916,
+  "source": "PL!F22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置事業（情境 B） FY2029",
+  "value": 47.9864011244168,
+  "source": "PL!G22"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（情境 B） FY2025",
+  "value": 9.47,
+  "source": "PL!C26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（情境 B） FY2026",
+  "value": 11.6932178410933,
+  "source": "PL!D26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（情境 B） FY2027",
+  "value": 11.3135704858728,
+  "source": "PL!E26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（情境 B） FY2028",
+  "value": 11.652977600449,
+  "source": "PL!F26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（情境 B） FY2029",
+  "value": 12.0025669284625,
+  "source": "PL!G26"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材（情境 B） FY2025",
+  "value": 2.48,
+  "source": "PL!C27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材（情境 B） FY2026",
+  "value": 3.06221544307407,
+  "source": "PL!D27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材（情境 B） FY2027",
+  "value": 2.96279353801104,
+  "source": "PL!E27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材（情境 B） FY2028",
+  "value": 3.05167734415137,
+  "source": "PL!F27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材（情境 B） FY2029",
+  "value": 3.14322766447591,
+  "source": "PL!G27"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射（情境 B） FY2025",
+  "value": 2.0,
+  "source": "PL!C28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射（情境 B） FY2026",
+  "value": 3.12488974166065,
+  "source": "PL!D28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射（情境 B） FY2027",
+  "value": 3.34719925213724,
+  "source": "PL!E28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射（情境 B） FY2028",
+  "value": 3.30535926148552,
+  "source": "PL!F28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射（情境 B） FY2029",
+  "value": 3.21958728064951,
+  "source": "PL!G28"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置 營收變動 FY2026→FY2028（基準）",
+  "value": -6.569138796680399,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（TSS 等） 營收變動 FY2026→FY2028（基準）",
+  "value": -0.040240240644299874,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材 營收變動 FY2026→FY2028（基準）",
+  "value": -0.01053809892270019,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射 營收變動 FY2026→FY2028（基準）",
+  "value": 0.18046951982487025,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": -6.439447616422498,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "半導體製造裝置 占營收（2028，基準）",
+  "value": 0.7210368632058487,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "新事業（TSS 等） 占營收（2028，基準）",
+  "value": 0.18049686953132715,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "醫療器材 占營收（2028，基準）",
+  "value": 0.04726845157736965,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖6",
+  "label": "雷射 占營收（2028，基準）",
+  "value": 0.051197815685454326,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 A） FY2025",
+  "value": 10.0,
+  "source": "PL!C7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 A） FY2026",
+  "value": 15.484501908304,
+  "source": "PL!D7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 A） FY2027",
+  "value": 16.9341208276604,
+  "source": "PL!E7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 A） FY2028",
+  "value": 12.2389676129218,
+  "source": "PL!F7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 A） FY2029",
+  "value": 11.4221139292071,
+  "source": "PL!G7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 B） FY2025",
+  "value": 10.0,
+  "source": "PL!C23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 B） FY2026",
+  "value": 11.9002261522828,
+  "source": "PL!D23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 B） FY2027",
+  "value": 3.38685152760704,
+  "source": "PL!E23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 B） FY2028",
+  "value": 3.85168757929846,
+  "source": "PL!F23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 B） FY2029",
+  "value": 6.13843089665765,
+  "source": "PL!G23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 C） FY2025",
+  "value": 10.0,
+  "source": "PL!C39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 C） FY2026",
+  "value": 11.64137897846,
+  "source": "PL!D39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 C） FY2027",
+  "value": 3.98407095533491,
+  "source": "PL!E39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 C） FY2028",
+  "value": 6.39541493830162,
+  "source": "PL!F39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 8",
+  "label": "AI 封膠（HBM（情境 C） FY2029",
+  "value": 6.07744105837335,
+  "source": "PL!G39"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 A） FY2025",
+  "value": 0.1839418743677,
+  "source": "PL!C13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 A） FY2026",
+  "value": 0.218091576173296,
+  "source": "PL!D13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 A） FY2027",
+  "value": 0.21492664314964,
+  "source": "PL!E13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 A） FY2028",
+  "value": 0.1528347094816,
+  "source": "PL!F13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 A） FY2029",
+  "value": 0.137019416877329,
+  "source": "PL!G13"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 B） FY2025",
+  "value": 0.1839418743677,
+  "source": "PL!C29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 B） FY2026",
+  "value": 0.167608819046236,
+  "source": "PL!D29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 B） FY2027",
+  "value": 0.053059879524715,
+  "source": "PL!E29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 B） FY2028",
+  "value": 0.0596600778198767,
+  "source": "PL!F29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 B） FY2029",
+  "value": 0.092513427963831,
+  "source": "PL!G29"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 C） FY2025",
+  "value": 0.1839418743677,
+  "source": "PL!C45"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 C） FY2026",
+  "value": 0.163963084203662,
+  "source": "PL!D45"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 C） FY2027",
+  "value": 0.064152769382494,
+  "source": "PL!E45"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 C） FY2028",
+  "value": 0.109563104333552,
+  "source": "PL!F45"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 9",
+  "label": "AI 封膠占營收（情境 C） FY2029",
+  "value": 0.102703086200968,
+  "source": "PL!G45"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2025",
+  "value": 0.127232594500138,
+  "source": "PL!C15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2026",
+  "value": 0.185211267605634,
+  "source": "PL!D15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2027",
+  "value": 0.196513438599839,
+  "source": "PL!E15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2028",
+  "value": 0.198172177830993,
+  "source": "PL!F15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2029",
+  "value": 0.202161776645732,
+  "source": "PL!G15"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2025",
+  "value": 0.127232594500138,
+  "source": "PL!C31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2026",
+  "value": 0.185211267605634,
+  "source": "PL!D31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2027",
+  "value": 0.175741864261986,
+  "source": "PL!E31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2028",
+  "value": 0.176801969744396,
+  "source": "PL!F31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2029",
+  "value": 0.179305013118364,
+  "source": "PL!G31"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2025",
+  "value": 0.127232594500138,
+  "source": "PL!C47"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2026",
+  "value": 0.185211267605634,
+  "source": "PL!D47"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2027",
+  "value": 0.180295885194358,
+  "source": "PL!E47"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2028",
+  "value": 0.177788772670092,
+  "source": "PL!F47"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2029",
+  "value": 0.178354998721262,
+  "source": "PL!G47"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A（樂觀）：上游 A（HBM 位元 A、顆數係數 A、設備市場 A）；AI 封膠市占不流失；增量營益率 +3pt",
+  "source": "PL!A60"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B（基準）：上游 B（2028 顆數 ×0.65、2029 ×0.56；設備市場 B 2028 見頂）；市占流失 3pt；增量營益率＝迴歸",
+  "source": "PL!A111"
+ },
+ {
+  "page": "TOWA",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C（保守）：上游 C（2028–29 顆數 ×0.6；設備市場 C 2027 見頂）；市占流失 8pt；增量營益率 −5pt",
+  "source": "PL!A162"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘對照 公司指引",
+  "value": 119.95,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘 模型基準 公司指引",
+  "value": 119.952191854414,
+  "source": "Recon!E7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘差距（基準）公司指引",
+  "value": 1.82730672320108e-05,
+  "source": "Recon!F7"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 45.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "TOWA",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "AI 封膠（HBM（情境 B） FY2025",
+  "value": 10.0,
+  "source": "PL!C23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "AI 封膠（HBM（情境 B） FY2026",
+  "value": 11.9002261522828,
+  "source": "PL!D23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "AI 封膠（HBM（情境 B） FY2027",
+  "value": 3.38685152760704,
+  "source": "PL!E23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "AI 封膠（HBM（情境 B） FY2028",
+  "value": 3.85168757929846,
+  "source": "PL!F23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "AI 封膠（HBM（情境 B） FY2029",
+  "value": 6.13843089665765,
+  "source": "PL!G23"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 61.22,
+  "source": "PL!C33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 102.326368915139,
+  "source": "PL!E33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 104.120626360293,
+  "source": "PL!F33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 108.524417877295,
+  "source": "PL!G33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2025",
+  "value": 54.365,
+  "source": "PL!C21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2026",
+  "value": 71.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2027",
+  "value": 63.8307428879379,
+  "source": "PL!E21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2028",
+  "value": 64.5605523835775,
+  "source": "PL!F21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "營收（情境 B） FY2029",
+  "value": 66.3517829980047,
+  "source": "PL!G21"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 61.22,
+  "source": "PL!C33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 119.952191854414,
+  "source": "PL!D33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 102.326368915139,
+  "source": "PL!E33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 104.120626360293,
+  "source": "PL!F33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 108.524417877295,
+  "source": "PL!G33"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
+  "value": 22.62368951955941,
+  "source": "本頁計算：In!E145 ÷ PL 摘要 EPS"
+ },
+ {
+  "page": "TOWA",
+  "fig": "重點觀察",
+  "label": "圖 3 最有利一項（情境權重 高案）的目標價",
+  "value": 1616.6329566978393,
+  "source": "本頁計算：Val!B39 ×（1＋Sens 該列高案）"
+ },
+ {
+  "page": "TOWA",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.45470834828336504,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

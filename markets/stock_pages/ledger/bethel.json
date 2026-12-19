@@ -2,9 +2,9 @@
  {
   "page": "伯特利",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 19.700001,
-  "source": "Yahoo Finance 日線 603596.SS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 19.66,
+  "source": "Yahoo Finance 日線 603596.SS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "伯特利",
@@ -122,14 +122,14 @@
   "page": "伯特利",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.3963600125018927,
+  "value": 0.39920110084675975,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "伯特利",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.1155153454133635,
+  "value": 0.11325028312570784,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -1669,7 +1669,7 @@
   "page": "伯特利",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 16.103220857507072,
+  "value": 16.07052314660233,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {

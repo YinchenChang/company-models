@@ -1,4 +1,4 @@
-C = dict(name='KION', title='KION（Dematic）', code='KGX', tk='KGX', un="歐元", mu="十億歐元", gaap="IFRS",
+C = dict(model_note="（其中「市場把它當堆高機公司定價」是推論。）", name='KION', title='KION（Dematic）', code='KGX', tk='KGX', un="歐元", mu="十億歐元", gaap="IFRS",
     lede="市場把它當堆高機公司定價，Dematic 倉儲自動化只獲得部分估值（推論）；最新收盤只是模型 FY2027 每股盈餘的 {pe27} 倍。",
     thesis="KION 對上主軸的是倉儲自動化：旗下 Dematic（IAS）是系統整合商，靠專案與售後服務賺錢，盈餘約三成來自這裡，七成仍是堆高機（ITS）循環。市場把它當堆高機公司定價，倉儲自動化的成長只獲得部分估值（推論）。模型認為的營運現實是 FY2026 照公司下修後的指引中點，IAS 與 ITS 調整後 EBIT 率到 FY2029 分別回到 7.5%、9.0% [Assumed]，每股盈餘由 FY2026 的 3.18 升到 FY2030 的 4.48 歐元。現金流折現 {dcf} 與同業比較 {cmp} 歐元幾乎相同；承重的是 ITS 利潤率回升與 ITS 適用本益比 8.0 倍 [Analogy]。",
     core="IAS 訂單減速會不會傳導到營收？ITS 的利潤率能否回到 9%？",

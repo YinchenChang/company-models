@@ -3,28 +3,28 @@
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "現價",
-  "value": 40.75,
+  "value": 55.509998,
   "source": "Val!C4"
  },
  {
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "現價說明",
-  "value": "In 頁 px（2026-12-11 收盤）；v5.0.5 為 2026-11-13 收盤 53.13；v5.0.4 為 2026-11-11 收盤 60.77；v4.13 為 2026-11-05 收盤 43.66",
+  "value": "In 頁 px（2026-12-18 收盤）；v5.0.5 為 2026-11-13 收盤 53.13；v5.0.4 為 2026-11-11 收盤 60.77；v4.13 為 2026-11-05 收盤 43.66",
   "source": "Val!F4"
  },
  {
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 34.2239747794117,
+  "value": 53.3370887179764,
   "source": "Val!C64"
  },
  {
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.160147858173946,
+  "value": -0.0391444669485236,
   "source": "Val!C66"
  },
  {
@@ -45,7 +45,7 @@
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "距最近級距邊界（百分點，小數）",
-  "value": 0.0898521418260537,
+  "value": 0.210855533051476,
   "source": "Val!C72"
  },
  {
@@ -59,7 +59,7 @@
   "page": "CoreWeave",
   "fig": "估值",
   "label": "Comparable 目標價",
-  "value": 68.4479495588234,
+  "value": 106.674177435953,
   "source": "Val!C100"
  },
  {
@@ -80,70 +80,70 @@
   "page": "CoreWeave",
   "fig": "估值",
   "label": "同業中位數倍數",
-  "value": 5.45721164474859,
+  "value": 6.62918284018584,
   "source": "Val!D45"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "升一級所需同業倍數",
-  "value": 6.57714957896576,
+  "value": 7.70024049518476,
   "source": "Val!C89"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "降一級所需同業倍數",
-  "value": 5.21186397293658,
+  "value": 5.84812541530395,
   "source": "Val!C90"
  },
  {
   "page": "CoreWeave",
   "fig": "收支",
   "label": "收支關卡 FY2026–FY2030 自由現金流合計 樂觀（A）",
-  "value": -177.156843916277,
+  "value": -175.552196136547,
   "source": "Fund!C5"
  },
  {
   "page": "CoreWeave",
   "fig": "收支",
   "label": "收支關卡 FY2026–FY2030 自由現金流合計 基準（B）",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Fund!D5"
  },
  {
   "page": "CoreWeave",
   "fig": "收支",
   "label": "收支關卡 FY2026–FY2030 自由現金流合計 保守（C）",
-  "value": -58.5753586501856,
+  "value": -57.6262300502162,
   "source": "Fund!E5"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "情境目標價 樂觀（A）",
-  "value": 36.9175520326374,
+  "value": 57.4574939263428,
   "source": "Val!C60"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "情境目標價 基準（B）",
-  "value": 33.6852593287665,
+  "value": 52.5130076763031,
   "source": "Val!D60"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "情境目標價 保守（C）",
-  "value": 32.6078284274763,
+  "value": 50.8648455929565,
   "source": "Val!E60"
  },
  {
   "page": "CoreWeave",
   "fig": "估值",
   "label": "WACC",
-  "value": 0.124040838436661,
+  "value": 0.123143923998398,
   "source": "Val!C9"
  },
  {
@@ -164,35 +164,35 @@
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "降一級的目標價邊界（現價 ×0.75）",
-  "value": 30.5625,
+  "value": 41.632498500000004,
   "source": "本頁計算：Val!C4 × 0.75"
  },
  {
   "page": "CoreWeave",
   "fig": "橫幅",
   "label": "升一級的目標價邊界（現價 ×1.25）",
-  "value": 50.9375,
+  "value": 69.38749750000001,
   "source": "本頁計算：Val!C4 × 1.25"
  },
  {
   "page": "CoreWeave",
   "fig": "資料狀態",
   "label": "最新收盤（closes_latest）",
-  "value": 40.75,
+  "value": 55.509998,
   "source": "markets/prices/closes_latest.csv CRWV"
  },
  {
   "page": "CoreWeave",
   "fig": "資料狀態",
   "label": "以 closes_latest 收盤計的上檔空間",
-  "value": -0.16014785817394606,
+  "value": -0.03914446694852347,
   "source": "本頁計算：Val!C64 ÷ 最新收盤 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "建置延後一年的加權目標價",
-  "value": 30.4895399129981,
+  "value": 48.1236066194647,
   "source": "Sens!C41"
  },
  {
@@ -206,35 +206,35 @@
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "每 MW 收入 ×0.9",
-  "value": 20.8638382214062,
+  "value": 37.3977261319928,
   "source": "Sens!C6"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "每 MW 收入 ×1.2",
-  "value": 72.1459162015096,
+  "value": 101.006189141451,
   "source": "Sens!E6"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "同業倍數 −20%",
-  "value": 17.9357070688714,
+  "value": 33.4686728620873,
   "source": "Sens!C40"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "同業倍數 +20%",
-  "value": 50.512242489952,
+  "value": 73.2055045738654,
   "source": "Sens!E40"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "新增產能改用公司宣稱價格",
-  "value": 250.536850023627,
+  "value": 290.861731864163,
   "source": "Sens!E12"
  },
  {
@@ -248,84 +248,84 @@
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "基準情境延後一年的單一情境目標價（反推）",
-  "value": 26.21638959593935,
+  "value": 42.08604347927975,
   "source": "本頁計算：（Sens!C41 − 25% × Val!C60 − 25% × Val!E60）÷ 50%"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "三情境加權＝模型目標價 上檔",
-  "value": -0.16014785817394606,
+  "value": -0.03914446694852347,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "量：樂觀情境單獨（2030 年底 8 GW） 上檔",
-  "value": -0.09404780288006376,
+  "value": 0.035083696568369405,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "量：基準情境單獨（5.6 GW） 上檔",
-  "value": -0.17336786923272396,
+  "value": -0.05399009965190249,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "量：保守情境單獨（4.6 GW，只做已簽約） 上檔",
-  "value": -0.19980789135027488,
+  "value": -0.0836813650586603,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "量：基準情境延後一年，單獨（反推） 上檔",
-  "value": -0.3566530160505681,
+  "value": -0.24182949026084,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "量：基準情境延後一年，三情境加權 上檔",
-  "value": -0.25179043158286873,
+  "value": -0.13306416225299267,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "價：每 MW 年收入高兩成 上檔",
-  "value": 0.770451931325389,
+  "value": 0.8196035449587118,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "價：每 MW 年收入低一成 上檔",
-  "value": -0.4880039700268417,
+  "value": -0.32628846190927996,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "倍數：同業倍數高兩成 上檔",
-  "value": 0.2395642328822578,
+  "value": 0.31878052984014515,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "倍數：同業倍數低兩成 上檔",
-  "value": -0.5598599492301497,
+  "value": -0.39706946373719376,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "只看同業比較（不放現金流折現） 上檔",
-  "value": 0.6797042836521079,
+  "value": 0.9217110661029566,
   "source": "本頁計算：目標價 ÷ Val!C4 − 1"
  },
  {
@@ -570,42 +570,42 @@
   "page": "CoreWeave",
   "fig": "命題",
   "label": "Q4 2026–FY2030 外部融資合計 樂觀（A）",
-  "value": 157.114843916277,
+  "value": 155.510196136547,
   "source": "Fund!C6"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "Q4 2026–FY2030 外部融資合計 基準（B）",
-  "value": 77.3372467482532,
+  "value": 76.3881181482838,
   "source": "Fund!D6"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "Q4 2026–FY2030 外部融資合計 保守（C）",
-  "value": 48.4633348451653,
+  "value": 47.8421130266011,
   "source": "Fund!E6"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "新增投資級債 B",
-  "value": 63.0508732168433,
+  "value": 62.5614158330172,
   "source": "Fund!D7"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "新股 B",
-  "value": 5.91733218272778,
+  "value": 8.06064043260257,
   "source": "Fund!D8"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "高息債 B",
-  "value": 8.36904134868212,
+  "value": 5.76606188266396,
   "source": "Fund!D9"
  },
  {
@@ -633,7 +633,7 @@
   "page": "CoreWeave",
   "fig": "命題",
   "label": "支持現價所需 FY2030 每 MW 年收入",
-  "value": 11.72360932084529,
+  "value": 11.36891302558147,
   "source": "RevDCF!G5"
  },
  {
@@ -654,14 +654,14 @@
   "page": "CoreWeave",
   "fig": "命題",
   "label": "每多 1 GW 的 DCF 企業價值 A 對 B",
-  "value": -22.7535721968785,
+  "value": -22.7953000770184,
   "source": "Val!C81"
  },
  {
   "page": "CoreWeave",
   "fig": "命題",
   "label": "每多 1 GW 的 DCF 企業價值 B 對 C",
-  "value": -37.1839074902061,
+  "value": -37.3103037053459,
   "source": "Val!C82"
  },
  {
@@ -675,7 +675,7 @@
   "page": "CoreWeave",
   "fig": "圖1",
   "label": "支撐現價所需 ÷ 模型 − 1",
-  "value": 0.04458796248247965,
+  "value": 0.012984087751604312,
   "source": "本頁計算：RevDCF!G5 ÷ RevDCF!H5 − 1"
  },
  {
@@ -696,7 +696,7 @@
   "page": "CoreWeave",
   "fig": "圖3",
   "label": "上檔歸因：同業比較",
-  "value": 0.339852141826054,
+  "value": 0.460855533051476,
   "source": "Val!C74"
  },
  {
@@ -857,63 +857,63 @@
   "page": "CoreWeave",
   "fig": "表2",
   "label": "永續價值，FY2032 年底（十億美元） 樂觀（A）",
-  "value": 3.94749255379783,
+  "value": 3.97624397694139,
   "source": "Val!C27"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "永續價值，FY2032 年底（十億美元） 基準（B）",
-  "value": 3.51395326250469,
+  "value": 3.53954701747195,
   "source": "Val!D27"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "永續價值，FY2032 年底（十億美元） 保守（C）",
-  "value": 7.90836731946052,
+  "value": 7.96596763461696,
   "source": "Val!E27"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "企業價值，評價日（十億美元） 樂觀（A）",
-  "value": -115.084400537426,
+  "value": -115.267554357094,
   "source": "Val!C28"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "企業價值，評價日（十億美元） 基準（B）",
-  "value": -60.4758272649175,
+  "value": -60.5588341722495,
   "source": "Val!D28"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "企業價值，評價日（十億美元） 保守（C）",
-  "value": -23.2919197747113,
+  "value": -23.2485304669036,
   "source": "Val!E28"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "股權價值＝企業價值 − 淨負債＋稅盾（十億美元） 樂觀（A）",
-  "value": -157.780930137357,
+  "value": -157.962665825068,
   "source": "Val!C32"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "股權價值＝企業價值 − 淨負債＋稅盾（十億美元） 基準（B）",
-  "value": -103.172356864849,
+  "value": -103.253945640224,
   "source": "Val!D32"
  },
  {
   "page": "CoreWeave",
   "fig": "表2",
   "label": "股權價值＝企業價值 − 淨負債＋稅盾（十億美元） 保守（C）",
-  "value": -65.9884493746427,
+  "value": -65.9436419348779,
   "source": "Val!E32"
  },
  {
@@ -941,7 +941,7 @@
   "page": "CoreWeave",
   "fig": "表2",
   "label": "股權成本",
-  "value": 0.216739793692385,
+  "value": 0.189888233554645,
   "source": "Val!C5"
  },
  {
@@ -962,7 +962,7 @@
   "page": "CoreWeave",
   "fig": "表2",
   "label": "股權市值",
-  "value": 24.936125253,
+  "value": 33.9858597129886,
   "source": "Val!C7"
  },
  {
@@ -976,7 +976,7 @@
   "page": "CoreWeave",
   "fig": "表2",
   "label": "企業價值 B",
-  "value": -60.4758272649175,
+  "value": -60.5588341722495,
   "source": "Val!D28"
  },
  {
@@ -990,14 +990,14 @@
   "page": "CoreWeave",
   "fig": "表3",
   "label": "Nebius 企業價值",
-  "value": 31.9879917768583,
+  "value": 38.8576181360333,
   "source": "Val!C38"
  },
  {
   "page": "CoreWeave",
   "fig": "表3",
   "label": "Nebius 倍數",
-  "value": 5.45721164474859,
+  "value": 6.62918284018584,
   "source": "Val!D38"
  },
  {
@@ -1032,14 +1032,14 @@
   "page": "CoreWeave",
   "fig": "表3",
   "label": "Oracle（混合業務） 企業價值",
-  "value": 390.18686344,
+  "value": 462.767102562292,
   "source": "Val!C39"
  },
  {
   "page": "CoreWeave",
   "fig": "表3",
   "label": "Oracle（混合業務） 倍數",
-  "value": 6.29170269397786,
+  "value": 7.46204779988248,
   "source": "Val!D39"
  },
  {
@@ -1074,14 +1074,14 @@
   "page": "CoreWeave",
   "fig": "表3",
   "label": "IREN 企業價值",
-  "value": 11.80374542,
+  "value": 12.70338226,
   "source": "Val!C40"
  },
  {
   "page": "CoreWeave",
   "fig": "表3",
   "label": "IREN 倍數",
-  "value": 4.27372568249294,
+  "value": 4.59945289290111,
   "source": "Val!D40"
  },
  {
@@ -1102,14 +1102,14 @@
   "page": "CoreWeave",
   "fig": "表3",
   "label": "CoreWeave 自身 企業價值",
-  "value": 68.224125253,
+  "value": 77.2738597129886,
   "source": "Val!C44"
  },
  {
   "page": "CoreWeave",
   "fig": "表3",
   "label": "CoreWeave 自身 倍數",
-  "value": 4.09606899933958,
+  "value": 4.63940079929086,
   "source": "Val!D44"
  },
  {
@@ -1137,14 +1137,14 @@
   "page": "CoreWeave",
   "fig": "表3",
   "label": "替代口徑中位數",
-  "value": 6.84512620732536,
+  "value": 8.01709740276261,
   "source": "Val!D43"
  },
  {
   "page": "CoreWeave",
   "fig": "表3",
   "label": "替代口徑加權目標價",
-  "value": 54.9366806686565,
+  "value": 74.1357786670279,
   "source": "Sens!E39"
  },
  {
@@ -1158,133 +1158,133 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每 MW 年持有成本（Tokenomics） 四世代同時（Tokenomics 低／高成本） 低案",
-  "value": -0.2494671207520612,
+  "value": -0.1908328310320172,
   "source": "Sens!D5"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每 MW 年持有成本（Tokenomics） 四世代同時（Tokenomics 低／高成本） 高案",
-  "value": 0.4220306399715119,
+  "value": 0.3583356800612127,
   "source": "Sens!F5"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "定價倍數 k 調整 低案",
-  "value": -0.3903736092641883,
+  "value": -0.2988420059869428,
   "source": "Sens!D6"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "定價倍數 k 調整 高案",
-  "value": 1.108051933374811,
+  "value": 0.8937327021264381,
   "source": "Sens!F6"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "長約價格證據（IREN–Microsoft，Analogy） 低案",
-  "value": -0.2597957376068122,
+  "value": -0.1988809630846112,
   "source": "Sens!D7"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "長約價格證據（IREN–Microsoft，Analogy） 高案",
-  "value": 1.372878256243463,
+  "value": 1.09659341071075,
   "source": "Sens!F7"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "隨需占計費產能比例 低案",
-  "value": -0.3714783311430765,
+  "value": -0.2843771377597147,
   "source": "Sens!D8"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "隨需占計費產能比例 高案",
-  "value": 0.5326621523104913,
+  "value": 0.4434672830274959,
   "source": "Sens!F8"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "計費比例 低案",
-  "value": -0.1697276562018215,
+  "value": -0.1299313069508442,
   "source": "Sens!D9"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "計費比例 高案",
-  "value": 0.1827969727579999,
+  "value": 0.1606073787300311,
   "source": "Sens!F9"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "分批定價：2027 年底在役量以上的新增產能與 2027、2028 年到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5；兩案都高於基準） 低案",
-  "value": 0.3361953439698211,
+  "value": 0.265499941242874,
   "source": "Sens!D10"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "分批定價：2027 年底在役量以上的新增產能與 2027、2028 年到期續約改用新長約價（舊約不動；低 15／高＝公司宣稱中點 22.5；兩案都高於基準） 高案",
-  "value": 2.919252690597112,
+  "value": 2.054723195532813,
   "source": "Sens!F10"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "分批定價對照：續約不加價（只有新增產能用新長約價） 低案",
-  "value": 0.1894840468478594,
+  "value": 0.148307165416812,
   "source": "Sens!D11"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "分批定價對照：續約不加價（只有新增產能用新長約價） 高案",
-  "value": 1.702091226664925,
+  "value": 1.172665230894526,
   "source": "Sens!F11"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "J4 上限對照：2026-09-30 後新增 MW 一次全換成公司宣稱中點（Interested-party） 高案",
-  "value": 6.320507090086561,
+  "value": 4.453273488587179,
   "source": "Sens!F12"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每 MW 年租金（高＝Q2 實際租賃費用比率，A11） 低案",
-  "value": 0.07206030417545195,
+  "value": 0.05750269871197733,
   "source": "Sens!D13"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每 MW 年租金（高＝Q2 實際租賃費用比率，A11） 高案",
-  "value": -0.2048273308485531,
+  "value": -0.1565920205734165,
   "source": "Sens!F13"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "管銷費用率（扣 SBC） 低案",
-  "value": 0.04182231677075254,
+  "value": 0.03200459564417457,
   "source": "Sens!D14"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "管銷費用率（扣 SBC） 高案",
-  "value": -0.0409941520822239,
+  "value": -0.03137084127498435,
   "source": "Sens!F14"
  },
  {
@@ -1305,14 +1305,14 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "成長型資本支出提前比例 λ 低案",
-  "value": 0.002930515864900007,
+  "value": 0.001888184200832699,
   "source": "Sens!D16"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "成長型資本支出提前比例 λ 高案",
-  "value": -0.002930515864899785,
+  "value": -0.001888184200834697,
   "source": "Sens!F16"
  },
  {
@@ -1340,119 +1340,119 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2026-06-30 世代占比：H100（差額由 GB300 吸收） 低案",
-  "value": 0.005631729615624526,
+  "value": 0.004262111366154953,
   "source": "Sens!D19"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2026-06-30 世代占比：H100（差額由 GB300 吸收） 高案",
-  "value": -0.00642396069305351,
+  "value": -0.004861674432954266,
   "source": "Sens!F19"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2026-06-30 世代占比：GB200（差額由 GB300 吸收） 低案",
-  "value": 0.02810203431756486,
+  "value": 0.02126376223307536,
   "source": "Sens!D20"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2026-06-30 世代占比：GB200（差額由 GB300 吸收） 高案",
-  "value": -0.03783193046394184,
+  "value": -0.02863132964221971,
   "source": "Sens!F20"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2027 年新增 GB300 占比 低案",
-  "value": 0.01152991025882777,
+  "value": 0.01108243958333399,
   "source": "Sens!D21"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2027 年新增 GB300 占比 高案",
-  "value": -0.01729486538823855,
+  "value": -0.0166236593750001,
   "source": "Sens!F21"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "2028 年起新增 GB300 占比 高案",
-  "value": -0.006183757296315262,
+  "value": -0.006176412632768469,
   "source": "Sens!F22"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "J5：Q4 資本支出改用指引隱含值 高案",
-  "value": -0.005156610269589801,
+  "value": -0.003322496956088439,
   "source": "Sens!F23"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "Q4 額外客戶預付（公司稱約 9） 高案",
-  "value": 0.1831282783875385,
+  "value": 0.1507512403403044,
   "source": "Sens!F24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "客戶預付覆蓋比 低案",
-  "value": -0.07538766329316904,
+  "value": -0.04857363049042684,
   "source": "Sens!D25"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "客戶預付覆蓋比 高案",
-  "value": 0.0659642053815237,
+  "value": 0.04792638889766687,
   "source": "Sens!F25"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "營運資金增加 ÷ 營收增量（A12） 低案",
-  "value": 0.004287170465365309,
+  "value": 0.002762301216638008,
   "source": "Sens!D26"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "營運資金增加 ÷ 營收增量（A12） 高案",
-  "value": -0.004287170465365087,
+  "value": -0.002762301216638008,
   "source": "Sens!F26"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每年新股上限占市值（A12、原則 62） 低案",
-  "value": 0.05461582025802136,
+  "value": 0.06246893101519113,
   "source": "Sens!D27"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "每年新股上限占市值（A12、原則 62） 高案",
-  "value": -0.0457998008831938,
+  "value": -0.04383762813847314,
   "source": "Sens!F27"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "高息債利率（A12） 低案",
-  "value": -0.001138467767687223,
+  "value": -0.0005852522664755444,
   "source": "Sens!D28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "高息債利率（A12） 高案",
-  "value": -0.002276935535374336,
+  "value": -0.001170504532951089,
   "source": "Sens!F28"
  },
  {
@@ -1466,7 +1466,7 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "投資級債上限（借款 ÷ EBITDA） 高案",
-  "value": 0.03292251757676978,
+  "value": 0.0523060192733209,
   "source": "Sens!F29"
  },
  {
@@ -1487,49 +1487,49 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "長期現金稅率（B3） 高案",
-  "value": 0.0002302871592678724,
+  "value": 0.0001122409806308955,
   "source": "Sens!F31"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "選擇權、RSU、認股權證淨股數（低＝只計 RSU、高＝三項全額） 低案",
-  "value": 0.03431510033048801,
+  "value": 0.0348450025574476,
   "source": "Sens!D32"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "選擇權、RSU、認股權證淨股數（低＝只計 RSU、高＝三項全額） 高案",
-  "value": -0.001535787398356692,
+  "value": -0.001130748597194753,
   "source": "Sens!F32"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "無槓桿 β（自算產業 β ±0.3） 低案",
-  "value": 0.001733477429377794,
+  "value": 0.0009643059727642012,
   "source": "Sens!D33"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "無槓桿 β（自算產業 β ±0.3） 高案",
-  "value": -0.001677460871632341,
+  "value": -0.0009379868086227816,
   "source": "Sens!F33"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "股權風險溢酬 低案",
-  "value": 0.001524722148001034,
+  "value": 0.0008484509067467894,
   "source": "Sens!D34"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "股權風險溢酬 高案",
-  "value": -0.001481216302718691,
+  "value": -0.0008280092152970209,
   "source": "Sens!F34"
  },
  {
@@ -1571,63 +1571,63 @@
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "DCF 權重（A1） 低案",
-  "value": 0.4000000000000006,
+  "value": 0.399999999999999,
   "source": "Sens!D38"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "DCF 權重（A1） 高案",
-  "value": -0.4000000000000006,
+  "value": -0.4000000000000008,
   "source": "Sens!F38"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "同業淨負債改用 MarketScreener 當年度預估（替代口徑） 高案",
-  "value": 0.6052104123716529,
+  "value": 0.3899479789574951,
   "source": "Sens!F39"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "Comparable 倍數 ±20% 低案",
-  "value": -0.4759315016892461,
+  "value": -0.3725065678208411,
   "source": "Sens!D40"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "Comparable 倍數 ±20% 高案",
-  "value": 0.4759315016892463,
+  "value": 0.3725065678208392,
   "source": "Sens!F40"
  },
  {
   "page": "CoreWeave",
   "fig": "圖4-5",
   "label": "融資受限：建置延後一年（情境 B 路徑後移；原則 9） 低案",
-  "value": -0.1091175087196518,
+  "value": -0.09774590671940031,
   "source": "Sens!D41"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年收入（×0.9／×1.2） 目標價 C",
-  "value": 20.8638382214062,
+  "value": 37.3977261319928,
   "source": "Sens!C6"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年收入（×0.9／×1.2） 目標價 E",
-  "value": 72.1459162015096,
+  "value": 101.006189141451,
   "source": "Sens!E6"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年收入（×0.9／×1.2） 收支 J",
-  "value": -114.425390991784,
+  "value": -112.820743212054,
   "source": "Sens!J6"
  },
  {
@@ -1641,21 +1641,21 @@
   "page": "CoreWeave",
   "fig": "表4",
   "label": "長約價格（類比他家合約） 目標價 C",
-  "value": 25.3327320077575,
+  "value": 42.7293571456159,
   "source": "Sens!C7"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "長約價格（類比他家合約） 目標價 E",
-  "value": 81.2093255962907,
+  "value": 111.826188752604,
   "source": "Sens!E7"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "長約價格（類比他家合約） 收支 J",
-  "value": -108.686180613944,
+  "value": -108.234483812707,
   "source": "Sens!J7"
  },
  {
@@ -1669,21 +1669,21 @@
   "page": "CoreWeave",
   "fig": "表4",
   "label": "隨需占計費產能比例 目標價 C",
-  "value": 21.5105097432731,
+  "value": 38.1692400919223,
   "source": "Sens!C8"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "隨需占計費產能比例 目標價 E",
-  "value": 52.4537908460331,
+  "value": 76.9903425363339,
   "source": "Sens!E8"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "隨需占計費產能比例 收支 J",
-  "value": -113.502998400321,
+  "value": -112.155385547472,
   "source": "Sens!J8"
  },
  {
@@ -1697,21 +1697,21 @@
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年持有成本（上游低／高成本情境） 目標價 C",
-  "value": 25.6862183305007,
+  "value": 43.1586210789191,
   "source": "Sens!C5"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年持有成本（上游低／高成本情境） 目標價 E",
-  "value": 48.6675407579357,
+  "value": 72.4496706762177,
   "source": "Sens!E5"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "每 MW 年持有成本（上游低／高成本情境） 收支 J",
-  "value": -108.316242629204,
+  "value": -107.864545827966,
   "source": "Sens!J5"
  },
  {
@@ -1725,175 +1725,175 @@
   "page": "CoreWeave",
   "fig": "表4",
   "label": "計費比例 目標價 C",
-  "value": 28.4152197541919,
+  "value": 46.4069310718966,
   "source": "Sens!C9"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "計費比例 目標價 E",
-  "value": 40.4800137648343,
+  "value": 61.9034187260617,
   "source": "Sens!E9"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "計費比例 收支 J",
-  "value": -105.204183547954,
+  "value": -104.255054947984,
   "source": "Sens!J9"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "計費比例 收支 K",
-  "value": -89.4628806342402,
+  "value": -89.0308353941683,
   "source": "Sens!K9"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "機房每 MW 年租金 目標價 C",
-  "value": 36.6901648121091,
+  "value": 56.4041152607002,
   "source": "Sens!C13"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "機房每 MW 年租金 目標價 E",
-  "value": 27.2139693743166,
+  "value": 44.9849262241249,
   "source": "Sens!E13"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "機房每 MW 年租金 收支 J",
-  "value": -94.0425993276584,
+  "value": -93.093470727689,
   "source": "Sens!J13"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "機房每 MW 年租金 收支 K",
-  "value": -106.677152730475,
+  "value": -105.802819284553,
   "source": "Sens!K13"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "客戶預付覆蓋比 目標價 C",
-  "value": 31.6439092921875,
+  "value": 50.7463126791543,
   "source": "Sens!C25"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "客戶預付覆蓋比 目標價 E",
-  "value": 36.4815320807329,
+  "value": 55.8933427745435,
   "source": "Sens!E25"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "客戶預付覆蓋比 收支 J",
-  "value": -107.964839051966,
+  "value": -107.015710451997,
   "source": "Sens!J25"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "客戶預付覆蓋比 收支 K",
-  "value": -88.1168534825045,
+  "value": -87.1677248825351,
   "source": "Sens!K25"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "融資受限：建置延後一年 目標價 C",
-  "value": 30.4895399129981,
+  "value": 48.1236066194647,
   "source": "Sens!C41"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "融資受限：建置延後一年 收支 J",
-  "value": -87.8340229643658,
+  "value": -87.7797220757648,
   "source": "Sens!J41"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業倍數 ±20% 目標價 C",
-  "value": 17.9357070688714,
+  "value": 33.4686728620873,
   "source": "Sens!C40"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業倍數 ±20% 目標價 E",
-  "value": 50.512242489952,
+  "value": 73.2055045738654,
   "source": "Sens!E40"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業倍數 ±20% 收支 J",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Sens!J40"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業倍數 ±20% 收支 K",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Sens!K40"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "現金流折現的權重（30%／70%） 目標價 C",
-  "value": 47.9135646911764,
+  "value": 74.6719242051669,
   "source": "Sens!C38"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "現金流折現的權重（30%／70%） 目標價 E",
-  "value": 20.534384867647,
+  "value": 32.0022532307858,
   "source": "Sens!E38"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "現金流折現的權重（30%／70%） 收支 J",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Sens!J38"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "現金流折現的權重（30%／70%） 收支 K",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Sens!K38"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業淨負債改用年底預估（替代口徑） 目標價 E",
-  "value": 54.9366806686565,
+  "value": 74.1357786670279,
   "source": "Sens!E39"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "同業淨負債改用年底預估（替代口徑） 收支 K",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Sens!K39"
  },
  {
   "page": "CoreWeave",
   "fig": "表4",
   "label": "新增產能每 MW 年收入改用公司宣稱中點 目標價 E",
-  "value": 250.536850023627,
+  "value": 290.861731864163,
   "source": "Sens!E12"
  },
  {
@@ -1914,21 +1914,21 @@
   "page": "CoreWeave",
   "fig": "表5",
   "label": "加權目標價＝現價 目標加權目標價",
-  "value": 40.75,
+  "value": 55.509998,
   "source": "RevDCF!C5"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "加權目標價＝現價 價格係數",
-  "value": 1.04458796248248,
+  "value": 1.012984087751605,
   "source": "RevDCF!D5"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "加權目標價＝現價 FY2030 每 MW 年收入",
-  "value": 11.72360932084529,
+  "value": 11.36891302558147,
   "source": "RevDCF!G5"
  },
  {
@@ -1942,28 +1942,28 @@
   "page": "CoreWeave",
   "fig": "表5",
   "label": "加權目標價＝現價 相對基準",
-  "value": 0.0445879624824794,
+  "value": 0.0129840877516041,
   "source": "RevDCF!I5"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "升一級（上檔 +25%） 目標加權目標價",
-  "value": 50.9375,
+  "value": 69.38749750000001,
   "source": "RevDCF!C6"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "升一級（上檔 +25%） 價格係數",
-  "value": 1.089044063537774,
+  "value": 1.069226157809507,
   "source": "RevDCF!D6"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "升一級（上檔 +25%） FY2030 每 MW 年收入",
-  "value": 12.22254859586976,
+  "value": 12.00012847170578,
   "source": "RevDCF!G6"
  },
  {
@@ -1977,28 +1977,28 @@
   "page": "CoreWeave",
   "fig": "表5",
   "label": "升一級（上檔 +25%） 相對基準",
-  "value": 0.0890440635377745,
+  "value": 0.0692261578095068,
   "source": "RevDCF!I6"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "降一級（上檔 −25%） 目標加權目標價",
-  "value": 30.5625,
+  "value": 41.6324985,
   "source": "RevDCF!C7"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "降一級（上檔 −25%） 價格係數",
-  "value": 0.9725940317786818,
+  "value": 0.9265680157858452,
   "source": "RevDCF!D7"
  },
  {
   "page": "CoreWeave",
   "fig": "表5",
   "label": "降一級（上檔 −25%） FY2030 每 MW 年收入",
-  "value": 10.91560774763408,
+  "value": 10.39904901876203,
   "source": "RevDCF!G7"
  },
  {
@@ -2012,7 +2012,7 @@
   "page": "CoreWeave",
   "fig": "表5",
   "label": "降一級（上檔 −25%） 相對基準",
-  "value": -0.0274059682213185,
+  "value": -0.0734319842141552,
   "source": "RevDCF!I7"
  },
  {
@@ -2292,42 +2292,42 @@
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2027E",
-  "value": 3.62763522265712,
+  "value": 3.57838473521318,
   "source": "PL!E48"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2028E",
-  "value": 6.20002745523025,
+  "value": 5.92717291444539,
   "source": "PL!F48"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2029E",
-  "value": 7.90916268325639,
+  "value": 7.61004589292099,
   "source": "PL!G48"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2030E",
-  "value": 9.20944817528049,
+  "value": 8.8815413938753,
   "source": "PL!H48"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2031E",
-  "value": 10.456931508963,
+  "value": 10.0974636998476,
   "source": "PL!I48"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "利息費用 B FY2032E",
-  "value": 11.2972279027132,
+  "value": 10.9031613169704,
   "source": "PL!J48"
  },
  {
@@ -2341,42 +2341,42 @@
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2027E",
-  "value": -3.45224017858977,
+  "value": -3.40298969114584,
   "source": "PL!E54"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2028E",
-  "value": -5.08686339321312,
+  "value": -4.81400885242826,
   "source": "PL!F54"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2029E",
-  "value": -6.07416350811406,
+  "value": -5.77504671777866,
   "source": "PL!G54"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2030E",
-  "value": -6.09551035286996,
+  "value": -5.76760357146477,
   "source": "PL!H54"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2031E",
-  "value": -6.21563478789635,
+  "value": -5.85616697878092,
   "source": "PL!I54"
  },
  {
   "page": "CoreWeave",
   "fig": "圖7",
   "label": "淨利 B FY2032E",
-  "value": -6.56141594907809,
+  "value": -6.16734936333529,
   "source": "PL!J54"
  },
  {
@@ -2852,28 +2852,28 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "利息費用淨額 FY2027E",
-  "value": -3.62763522265712,
+  "value": -3.57838473521318,
   "source": "PL!G94"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "利息費用淨額 FY2028E",
-  "value": -6.20002745523025,
+  "value": -5.92717291444539,
   "source": "PL!H94"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "利息費用淨額 FY2029E",
-  "value": -7.90916268325639,
+  "value": -7.61004589292099,
   "source": "PL!I94"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "利息費用淨額 FY2030E",
-  "value": -9.20944817528049,
+  "value": -8.8815413938753,
   "source": "PL!J94"
  },
  {
@@ -2964,28 +2964,28 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅前利益 FY2027E",
-  "value": -3.45224017858977,
+  "value": -3.40298969114584,
   "source": "PL!G96"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅前利益 FY2028E",
-  "value": -5.08686339321312,
+  "value": -4.81400885242826,
   "source": "PL!H96"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅前利益 FY2029E",
-  "value": -6.07416350811406,
+  "value": -5.77504671777866,
   "source": "PL!I96"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅前利益 FY2030E",
-  "value": -6.09551035286996,
+  "value": -5.76760357146477,
   "source": "PL!J96"
  },
  {
@@ -3076,28 +3076,28 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅後淨利 FY2027E",
-  "value": -3.45224017858977,
+  "value": -3.40298969114584,
   "source": "PL!G98"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅後淨利 FY2028E",
-  "value": -5.08686339321312,
+  "value": -4.81400885242826,
   "source": "PL!H98"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅後淨利 FY2029E",
-  "value": -6.07416350811406,
+  "value": -5.77504671777866,
   "source": "PL!I98"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "稅後淨利 FY2030E",
-  "value": -6.09551035286996,
+  "value": -5.76760357146477,
   "source": "PL!J98"
  },
  {
@@ -3132,28 +3132,28 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "淨利率 FY2027E",
-  "value": -0.147542069358947,
+  "value": -0.145437198765215,
   "source": "PL!G99"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "淨利率 FY2028E",
-  "value": -0.145648654290756,
+  "value": -0.137836198242603,
   "source": "PL!H99"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "淨利率 FY2029E",
-  "value": -0.136744266621024,
+  "value": -0.130010416589854,
   "source": "PL!I99"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "淨利率 FY2030E",
-  "value": -0.113527894008895,
+  "value": -0.107420683263754,
   "source": "PL!J99"
  },
  {
@@ -3181,35 +3181,35 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "每股盈餘（完全稀釋） FY2026E",
-  "value": -4.85065968389589,
+  "value": -4.84815537924447,
   "source": "PL!F100"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "每股盈餘（完全稀釋） FY2027E",
-  "value": -4.87570146809331,
+  "value": -4.80398538790544,
   "source": "PL!G100"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "每股盈餘（完全稀釋） FY2028E",
-  "value": -6.57834045056762,
+  "value": -6.22292469675439,
   "source": "PL!H100"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "每股盈餘（完全稀釋） FY2029E",
-  "value": -7.85511864975579,
+  "value": -7.46522948890044,
   "source": "PL!I100"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "每股盈餘（完全稀釋） FY2030E",
-  "value": -7.88272442594728,
+  "value": -7.45560795715048,
   "source": "PL!J100"
  },
  {
@@ -3237,35 +3237,35 @@
   "page": "CoreWeave",
   "fig": "表6",
   "label": "完全稀釋加權股數 FY2026E",
-  "value": 0.615791438255794,
+  "value": 0.616109524051833,
   "source": "PL!F101"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "完全稀釋加權股數 FY2027E",
-  "value": 0.708049949567523,
+  "value": 0.708368035363561,
   "source": "PL!G101"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "完全稀釋加權股數 FY2028E",
-  "value": 0.77327457151814,
+  "value": 0.773592657314179,
   "source": "PL!H101"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "完全稀釋加權股數 FY2029E",
-  "value": 0.77327457151814,
+  "value": 0.773592657314179,
   "source": "PL!I101"
  },
  {
   "page": "CoreWeave",
   "fig": "表6",
   "label": "完全稀釋加權股數 FY2030E",
-  "value": 0.77327457151814,
+  "value": 0.773592657314179,
   "source": "PL!J101"
  },
  {
@@ -3825,42 +3825,42 @@
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2027",
-  "value": 10.7341366218884,
+  "value": 10.4093766961316,
   "source": "Recon!C46"
  },
  {
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2028",
-  "value": 11.1704954239082,
+  "value": 10.8325335186034,
   "source": "Recon!D46"
  },
  {
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2029",
-  "value": 11.4625664136375,
+  "value": 11.1157679380261,
   "source": "Recon!E46"
  },
  {
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2030",
-  "value": 11.7236093208453,
+  "value": 11.3689130255815,
   "source": "Recon!F46"
  },
  {
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2031",
-  "value": 12.0074328753181,
+  "value": 11.6441495348428,
   "source": "Recon!G46"
  },
  {
   "page": "CoreWeave",
   "fig": "圖9",
   "label": "支撐現價所需 FY2032",
-  "value": 12.3031538924581,
+  "value": 11.9309235505653,
   "source": "Recon!H46"
  },
  {
@@ -4147,28 +4147,28 @@
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 樂觀（A） 2027",
-  "value": -60.4133646440166,
+  "value": -60.3641141565726,
   "source": "CF!E111"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 樂觀（A） 2028",
-  "value": -102.405806346692,
+  "value": -102.083701318463,
   "source": "CF!F111"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 樂觀（A） 2029",
-  "value": -144.198968656749,
+  "value": -143.265036436391,
   "source": "CF!G111"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 樂觀（A） 2030",
-  "value": -177.156843916277,
+  "value": -175.552196136547,
   "source": "CF!H111"
  },
  {
@@ -4182,28 +4182,28 @@
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 基準（B） 2027",
-  "value": -53.1516721640166,
+  "value": -53.1024216765726,
   "source": "CF!E112"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 基準（B） 2028",
-  "value": -70.9089212863661,
+  "value": -70.5868162581373,
   "source": "CF!F112"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 基準（B） 2029",
-  "value": -84.4183809437593,
+  "value": -83.7971591251951,
   "source": "CF!G112"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 基準（B） 2030",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "CF!H112"
  },
  {
@@ -4217,35 +4217,35 @@
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 保守（C） 2027",
-  "value": -50.7311080040166,
+  "value": -50.6818575165726,
   "source": "CF!E113"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 保守（C） 2028",
-  "value": -64.0408058395909,
+  "value": -63.7187008113621,
   "source": "CF!F113"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 保守（C） 2029",
-  "value": -68.5053348451653,
+  "value": -67.8841130266011,
   "source": "CF!G113"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "累計自由現金流 保守（C） 2030",
-  "value": -58.5753586501856,
+  "value": -57.6262300502162,
   "source": "CF!H113"
  },
  {
   "page": "CoreWeave",
   "fig": "圖10",
   "label": "基準缺口 ÷ 市值",
-  "value": 3.9051474822271257,
+  "value": 2.8373599774329223,
   "source": "本頁計算：−Fund!D5 ÷ Val!C7"
  },
  {
@@ -4259,56 +4259,56 @@
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2027",
-  "value": 18.8232986326067,
+  "value": 19.2337193613061,
   "source": "Fund!E24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2028",
-  "value": 17.7572491223495,
+  "value": 17.4843945815647,
   "source": "Fund!F24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2029",
-  "value": 13.5094596573932,
+  "value": 13.2103428670578,
   "source": "Fund!G24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2030",
-  "value": 12.9608658044938,
+  "value": 12.6329590230886,
   "source": "Fund!H24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2031",
-  "value": 8.73035214285909,
+  "value": 8.37088433374366,
   "source": "Fund!I24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新增投資級債 FY2032",
-  "value": 22.7197472412904,
+  "value": 22.3256806555476,
   "source": "Fund!J24"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新股 FY2026（第四季）",
-  "value": 1.13310616265,
+  "value": 1.54352689134943,
   "source": "Fund!D25"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "新股 FY2027",
-  "value": 4.78422602007778,
+  "value": 6.51711354125314,
   "source": "Fund!E25"
  },
  {
@@ -4350,14 +4350,14 @@
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "高息債 FY2026（第四季）",
-  "value": 2.03029352214263,
+  "value": 1.6198727934432,
   "source": "Fund!D26"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "高息債 FY2027",
-  "value": 6.33874782653949,
+  "value": 4.14618908922076,
   "source": "Fund!E26"
  },
  {
@@ -4399,98 +4399,98 @@
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2026（第四季）",
-  "value": 49.5352935221426,
+  "value": 49.1248727934432,
   "source": "Fund!D28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2027",
-  "value": 74.6973399812888,
+  "value": 72.5047812439701,
   "source": "Fund!E28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2028",
-  "value": 92.4545891036383,
+  "value": 89.9891758255347,
   "source": "Fund!F28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2029",
-  "value": 105.964048761032,
+  "value": 103.199518692593,
   "source": "Fund!G28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2030",
-  "value": 118.924914565525,
+  "value": 115.832477715681,
   "source": "Fund!H28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2031",
-  "value": 127.655266708384,
+  "value": 124.203362049425,
   "source": "Fund!I28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "借款合計 FY2032",
-  "value": 150.375013949675,
+  "value": 146.529042704972,
   "source": "Fund!J28"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2026（第四季）",
-  "value": 4.65523440004879,
+  "value": 4.61558237746893,
   "source": "Fund!D29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2027",
-  "value": 4.82834007418727,
+  "value": 4.68400541182912,
   "source": "Fund!E29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2028",
-  "value": 3.96908897458724,
+  "value": 3.86167888508144,
   "source": "Fund!F29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2029",
-  "value": 3.55643370505587,
+  "value": 3.46245051624263,
   "source": "Fund!G29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2030",
-  "value": 3.28567842228115,
+  "value": 3.19925829186916,
   "source": "Fund!H29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2031",
-  "value": 3.04312145933733,
+  "value": 2.95995273181113,
   "source": "Fund!I29"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "淨負債÷EBITDA FY2032",
-  "value": 3.20731269088071,
+  "value": 3.12453923675766,
   "source": "Fund!J29"
  },
  {
@@ -4504,42 +4504,42 @@
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2027",
-  "value": 4.18752088460654,
+  "value": 4.24515511345818,
   "source": "Fund!E30"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2028",
-  "value": 3.70212466883217,
+  "value": 3.8725501888943,
   "source": "Fund!F30"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2029",
-  "value": 3.71912378090925,
+  "value": 3.86530586494116,
   "source": "Fund!G30"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2030",
-  "value": 3.88554831947363,
+  "value": 4.02900288292491,
   "source": "Fund!H30"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2031",
-  "value": 3.96912221549249,
+  "value": 4.11042222006057,
   "source": "Fund!I30"
  },
  {
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "利息保障倍數 FY2032",
-  "value": 4.11285183311276,
+  "value": 4.26150023263869,
   "source": "Fund!J30"
  },
  {
@@ -4595,154 +4595,154 @@
   "page": "CoreWeave",
   "fig": "圖11",
   "label": "FY2027 外部融資需求",
-  "value": 29.9462724792239,
+  "value": 29.89702199178,
   "source": "Fund!E23"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "FY2026–FY2030 自由現金流合計（十億美元） 樂觀（A）",
-  "value": -177.156843916277,
+  "value": -175.552196136547,
   "source": "Fund!C5"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "FY2026–FY2030 自由現金流合計（十億美元） 基準（B）",
-  "value": -97.3792467482532,
+  "value": -96.4301181482838,
   "source": "Fund!D5"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "FY2026–FY2030 自由現金流合計（十億美元） 保守（C）",
-  "value": -58.5753586501856,
+  "value": -57.6262300502162,
   "source": "Fund!E5"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "外部融資合計（十億美元） 樂觀（A）",
-  "value": 157.114843916277,
+  "value": 155.510196136547,
   "source": "Fund!C6"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "外部融資合計（十億美元） 基準（B）",
-  "value": 77.3372467482532,
+  "value": 76.3881181482838,
   "source": "Fund!D6"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "外部融資合計（十億美元） 保守（C）",
-  "value": 48.4633348451653,
+  "value": 47.8421130266011,
   "source": "Fund!E6"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　投資級債 樂觀（A）",
-  "value": 125.059603830567,
+  "value": 126.380040545084,
   "source": "Fund!C7"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　投資級債 基準（B）",
-  "value": 63.0508732168433,
+  "value": 62.5614158330172,
   "source": "Fund!D7"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　投資級債 保守（C）",
-  "value": 36.5975254737554,
+  "value": 36.4359748713346,
   "source": "Fund!E7"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　新股 樂觀（A）",
-  "value": 11.7647195406006,
+  "value": 16.0260014274675,
   "source": "Fund!C8"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　新股 基準（B）",
-  "value": 5.91733218272778,
+  "value": 8.06064043260257,
   "source": "Fund!D8"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　新股 保守（C）",
-  "value": 5.91733218272778,
+  "value": 8.06064043260257,
   "source": "Fund!E8"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　高息債 樂觀（A）",
-  "value": 20.2905205451087,
+  "value": 13.1041541639948,
   "source": "Fund!C9"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　高息債 基準（B）",
-  "value": 8.36904134868212,
+  "value": 5.76606188266396,
   "source": "Fund!D9"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "　高息債 保守（C）",
-  "value": 5.94847718868212,
+  "value": 3.34549772266397,
   "source": "Fund!E9"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "最大單年新增舉債（十億美元） 樂觀（A）",
-  "value": 41.7931623100579,
+  "value": 41.1813351179285,
   "source": "Fund!C10"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "最大單年新增舉債（十億美元） 基準（B）",
-  "value": 25.1620464591462,
+  "value": 23.3799084505269,
   "source": "Fund!D10"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "最大單年新增舉債（十億美元） 保守（C）",
-  "value": 22.7414822991462,
+  "value": 20.9593442905269,
   "source": "Fund!E10"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債 ÷ 調整後 EBITDA，最差年（倍；警戒 4.5） 樂觀（A）",
-  "value": 5.30637239068122,
+  "value": 5.16203772832307,
   "source": "Fund!C12"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債 ÷ 調整後 EBITDA，最差年（倍；警戒 4.5） 基準（B）",
-  "value": 4.82834007418727,
+  "value": 4.68400541182912,
   "source": "Fund!D12"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債 ÷ 調整後 EBITDA，最差年（倍；警戒 4.5） 保守（C）",
-  "value": 4.66899596868929,
+  "value": 4.61558237746893,
   "source": "Fund!E12"
  },
  {
@@ -4791,21 +4791,21 @@
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債÷EBITDA 最差年 樂觀（A）",
-  "value": 5.30637239068122,
+  "value": 5.16203772832307,
   "source": "Fund!C12"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債÷EBITDA 最差年 基準（B）",
-  "value": 4.82834007418727,
+  "value": 4.68400541182912,
   "source": "Fund!D12"
  },
  {
   "page": "CoreWeave",
   "fig": "表9",
   "label": "淨負債÷EBITDA 最差年 保守（C）",
-  "value": 4.66899596868929,
+  "value": 4.61558237746893,
   "source": "Fund!E12"
  },
  {
@@ -5533,21 +5533,21 @@
   "page": "CoreWeave",
   "fig": "表13",
   "label": "ke 說明",
-  "value": "rf 4.98%（美債 10 年期 2026-11-10）、β 3.34（自算產業 β 1.322 依市值 D/E 重新加槓桿）、ERP 5%",
+  "value": "rf 4.98%（美債 10 年期 2026-11-10）、β 2.80（自算產業 β 1.322 依市值 D/E 重新加槓桿）、ERP 5%",
   "source": "Val!F5"
  },
  {
   "page": "CoreWeave",
   "fig": "失效",
   "label": "使上檔＝−25% 的股價",
-  "value": 45.63196637254893,
+  "value": 71.1161182906352,
   "source": "本頁計算：Val!C64 ÷ 0.75"
  },
  {
   "page": "CoreWeave",
   "fig": "失效",
   "label": "最新收盤距該股價",
-  "value": 0.11980285576807193,
+  "value": 0.2811407107353021,
   "source": "本頁計算"
  },
  {
@@ -5559,9 +5559,23 @@
  },
  {
   "page": "CoreWeave",
+  "fig": "資料狀態",
+  "label": "共識目標價日（2026-11-11）收盤",
+  "value": 60.77,
+  "source": "markets/invest_map/data/closes_20261020_20261113.csv CRWV 2026-11-11"
+ },
+ {
+  "page": "CoreWeave",
+  "fig": "資料狀態",
+  "label": "共識目標價日收盤相對現價",
+  "value": 0.0947577407587008,
+  "source": "本頁計算：該日收盤 ÷ Val!C4 − 1"
+ },
+ {
+  "page": "CoreWeave",
   "fig": "風險",
   "label": "未計的半年利息 B",
-  "value": 1.28619611628657,
+  "value": 1.1743940896161,
   "source": "Recon!E16"
  }
 ]

@@ -3,56 +3,56 @@
   "page": "Kioxia",
   "fig": "橫幅",
   "label": "現價",
-  "value": 8750.0,
+  "value": 9623.0,
   "source": "In!E74"
  },
  {
   "page": "Kioxia",
   "fig": "橫幅",
   "label": "現價標籤",
-  "value": "股價（2026-12-11 收盤）",
+  "value": "股價（2026-12-18 收盤）",
   "source": "In!B74"
  },
  {
   "page": "Kioxia",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 13674.8490527975,
+  "value": 13955.3576367988,
   "source": "Val!B49"
  },
  {
   "page": "Kioxia",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": 0.562839891748285,
+  "value": 0.450208628992913,
   "source": "Val!B52"
  },
  {
   "page": "Kioxia",
   "fig": "橫幅",
   "label": "投資建議",
-  "value": "強力買進",
+  "value": "買進",
   "source": "Val!B55"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 14263.9295856784,
+  "value": 14250.9127821089,
   "source": "Val!B24"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "同業比較目標價（加歷史倍數調整）",
-  "value": 13085.7685199166,
+  "value": 13659.8024914887,
   "source": "Val!B180"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "同業比較目標價（不調整）",
-  "value": 13085.7685199166,
+  "value": 13659.8024914887,
   "source": "Val!B34"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Kioxia",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 23657.9806221334,
+  "value": 23633.3138526098,
   "source": "Val!B21"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 10935.6419946887,
+  "value": 10926.7457394956,
   "source": "Val!C21"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 8493.57200847018,
+  "value": 8487.72878289064,
   "source": "Val!D21"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.136851702339877,
+  "value": 0.136994602287264,
   "source": "Val!B10"
  },
  {
@@ -143,35 +143,35 @@
   "page": "Kioxia",
   "fig": "估值",
   "label": "同業前瞻股價淨值比中位數",
-  "value": 1.40564759698845,
+  "value": 1.49946894681298,
   "source": "Val!B32"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "12 個月後前瞻每股淨值（情境加權）",
-  "value": 9309.42332057651,
+  "value": 9109.76017244089,
   "source": "Val!B33"
  },
  {
   "page": "Kioxia",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 13109.2202160341,
+  "value": 13381.2661307709,
   "source": "Coord!C11"
  },
  {
   "page": "Kioxia",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0413627115428876,
+  "value": -0.0411377136272083,
   "source": "Coord!D11"
  },
  {
   "page": "Kioxia",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": 0.498196596118177,
+  "value": 0.390550361713693,
   "source": "Coord!C14"
  },
  {
@@ -198,9 +198,16 @@
  {
   "page": "Kioxia",
   "fig": "橫幅",
-  "label": "降一級（到買進）的目標價邊界",
-  "value": 13125.0,
+  "label": "升一級（到強力買進）的目標價邊界",
+  "value": 14434.5,
   "source": "本頁計算：In!E74 × 1.5"
+ },
+ {
+  "page": "Kioxia",
+  "fig": "橫幅",
+  "label": "降一級（到中立）的目標價邊界",
+  "value": 12028.75,
+  "source": "本頁計算：In!E74 × 1.25"
  },
  {
   "page": "Kioxia",
@@ -283,28 +290,28 @@
   "page": "Kioxia",
   "fig": "表1",
   "label": "EPS（情境 B） FY2026",
-  "value": 3548.50672102244,
+  "value": 3527.10946781181,
   "source": "PL!D28"
  },
  {
   "page": "Kioxia",
   "fig": "表1",
   "label": "EPS（情境 B） FY2027",
-  "value": 4167.79519666011,
+  "value": 4106.01444487109,
   "source": "PL!E28"
  },
  {
   "page": "Kioxia",
   "fig": "表1",
   "label": "EPS（情境 B） FY2028",
-  "value": 1264.63569026943,
+  "value": 1242.47725299871,
   "source": "PL!F28"
  },
  {
   "page": "Kioxia",
   "fig": "表1",
   "label": "EPS（情境 B） FY2029",
-  "value": 1531.86905326412,
+  "value": 1499.84828618183,
   "source": "PL!G28"
  },
  {
@@ -388,252 +395,238 @@
   "page": "Kioxia",
   "fig": "表1",
   "label": "現價 ÷ FY2027 每股盈餘（基準）",
-  "value": 2.0994313748938214,
+  "value": 2.3436352037242085,
   "source": "本頁計算：In!E74 ÷ PL 摘要 EPS FY2027"
  },
  {
   "page": "Kioxia",
   "fig": "表1",
   "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
-  "value": -0.6436146836703617,
+  "value": -0.6477349897026211,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案）（相對基準）",
-  "value": 0.239346949868783,
+  "value": 0.235658373500343,
   "source": "Sens!C889"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 的目標價",
-  "value": 16947.8824635006,
+  "value": 17244.054519102396,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C889）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：Kioxia 份額 ×1.1（相對基準）",
-  "value": 0.117785039270199,
+  "value": 0.116186225921727,
   "source": "Sens!C890"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：Kioxia 份額 ×1.1 的目標價",
-  "value": 15285.541685495295,
+  "value": 15576.777972006405,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C890）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（低案）（相對基準）",
-  "value": -0.225584507990275,
+  "value": -0.22355146123882,
   "source": "Sens!B889"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（低案） 的目標價",
-  "value": 10590.014957380898,
+  "value": 10835.617044982104,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B889）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
-  "label": "營運單項：Kioxia 份額 ×0.9（相對基準）",
-  "value": -0.11435549470188,
-  "source": "Sens!B890"
- },
- {
-  "page": "Kioxia",
-  "fig": "圖1",
-  "label": "營運單項：Kioxia 份額 ×0.9 的目標價",
-  "value": 12111.054924391306,
-  "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B890）"
- },
- {
-  "page": "Kioxia",
-  "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
-  "value": 0.0223941068359363,
+  "value": 0.0218943353626935,
   "source": "Sens!B899"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 13981.08508345115,
+  "value": 14260.9009170052,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B899）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
-  "value": -0.0196812371190088,
+  "value": -0.0192450487974131,
   "source": "Sens!C899"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 13405.711106022738,
+  "value": 13686.786098093256,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!C899）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "改用美元利率折現的目標價（相對基準）",
-  "value": -0.0288430420317695,
+  "value": -0.0283576688660306,
   "source": "Sens!B908"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "改用美元利率折現的目標價",
-  "value": 13280.424806789559,
+  "value": 13559.616226027429,
   "source": "本頁計算：Val!B49 ×（1 ＋ Sens!B908）"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 13674.849052797501,
+  "value": 13955.357636798799,
   "source": "本頁計算：In!E94 × Val!B24 ＋（1 − 權重）× Val!B34"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": 0.5628398917482855,
+  "value": 0.4502086289929128,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": 0.4981965961181829,
+  "value": 0.3905503617136965,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（高案） 上檔",
-  "value": 0.9369008529714971,
+  "value": 0.791962435737545,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：Kioxia 份額 ×1.1 上檔",
-  "value": 0.7469190497708909,
+  "value": 0.6187028963947214,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "營運單項：NAND 價格（低案） 上檔",
-  "value": 0.210287423700674,
-  "source": "本頁計算：目標價 ÷ In!E74 − 1"
- },
- {
-  "page": "Kioxia",
-  "fig": "圖1",
-  "label": "營運單項：Kioxia 份額 ×0.9 上檔",
-  "value": 0.3841205627875779,
+  "value": 0.12601237088040151,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": 0.59783829525156,
+  "value": 0.48195998306195564,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": 0.5320812692597414,
+  "value": 0.4222992931615148,
+  "source": "本頁計算：目標價 ÷ In!E74 − 1"
+ },
+ {
+  "page": "Kioxia",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": 0.4090840929052717,
   "source": "本頁計算：目標價 ÷ In!E74 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 2.7005219478049955,
+  "value": 2.6462403158068506,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 32049.094055329,
+  "value": 32025.6592761814,
   "source": "Val!B15"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 14130.564131406,
+  "value": 14123.2617089043,
   "source": "Val!C15"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 10694.5321710001,
+  "value": 10690.3628054084,
   "source": "Val!D15"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.278404955754625,
+  "value": 0.278099509614691,
   "source": "Val!B22"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.184461208679831,
+  "value": 0.184219299354682,
   "source": "Val!C22"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.128444449571912,
+  "value": 0.128259715253704,
   "source": "Val!D22"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": 1.7037692139581027,
+  "value": 1.4559195523859296,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": 0.24978765653585144,
+  "value": 0.1354822549616128,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.029306056174836503,
+  "value": -0.11797477056108918,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": 0.6301633812203884,
+  "value": 0.4809220390843709,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -647,7 +640,7 @@
   "page": "Kioxia",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 28",
-  "value": 2.88885248703778,
+  "value": 3.0782741533246,
   "source": "Val!C28"
  },
  {
@@ -661,7 +654,7 @@
   "page": "Kioxia",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 29",
-  "value": 1.23159749412686,
+  "value": 1.29502740798747,
   "source": "Val!C29"
  },
  {
@@ -675,7 +668,7 @@
   "page": "Kioxia",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 30",
-  "value": 1.02846403712297,
+  "value": 1.04132714617169,
   "source": "Val!C30"
  },
  {
@@ -689,14 +682,14 @@
   "page": "Kioxia",
   "fig": "表3",
   "label": "同業前瞻股價淨值比 31",
-  "value": 1.57969769985004,
+  "value": 1.70391048563848,
   "source": "Val!C31"
  },
  {
   "page": "Kioxia",
   "fig": "表3",
   "label": "同業資料日",
-  "value": "2026-12-11",
+  "value": "2026-12-18",
   "source": "Val!D28"
  },
  {
@@ -717,189 +710,189 @@
   "page": "Kioxia",
   "fig": "圖3",
   "label": "NAND 價格 低案",
-  "value": -0.225584507990275,
+  "value": -0.22355146123882,
   "source": "Sens!B889"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "NAND 價格 高案",
-  "value": 0.239346949868783,
+  "value": 0.235658373500343,
   "source": "Sens!C889"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "Kioxia 份額 ×0.9／×1.1 低案",
-  "value": -0.11435549470188,
+  "value": -0.113167017820804,
   "source": "Sens!B890"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "Kioxia 份額 ×0.9／×1.1 高案",
-  "value": 0.117785039270199,
+  "value": 0.116186225921727,
   "source": "Sens!C890"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "匯率 145／170 日圓 低案",
-  "value": -0.107302817305667,
+  "value": -0.106177917709438,
   "source": "Sens!B891"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "匯率 145／170 日圓 高案",
-  "value": 0.0731927621759703,
+  "value": 0.0722463597347816,
   "source": "Sens!C891"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 低案",
-  "value": -0.0159898686365951,
+  "value": -0.015774901222682,
   "source": "Sens!B892"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "每位元成本年降 −4／+4 個百分點 高案",
-  "value": 0.0151657626724131,
+  "value": 0.0149610815415184,
   "source": "Sens!C892"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 低案",
-  "value": -0.00159648664463563,
+  "value": -0.00157871183880709,
   "source": "Sens!B893"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "營業費用變動率 0.5%／2% 高案",
-  "value": 0.00319472950258004,
+  "value": 0.00315900175684147,
   "source": "Sens!C893"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "有效稅率 28%／35% 低案",
-  "value": 0.0503856008690018,
+  "value": 0.0498341264601248,
   "source": "Sens!B894"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "有效稅率 28%／35% 高案",
-  "value": -0.0373130203217794,
+  "value": -0.0369606951602079,
   "source": "Sens!C894"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "折舊攤銷 2,800／3,800 億日圓／年 低案",
-  "value": -0.00368959912208155,
+  "value": -0.00351722747074357,
   "source": "Sens!B895"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "折舊攤銷 2,800／3,800 億日圓／年 高案",
-  "value": 0.0055352770900543,
+  "value": 0.00527599026765535,
   "source": "Sens!C895"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00790455370717869,
+  "value": 0.00758592214933618,
   "source": "Sens!B896"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.0069821548009823,
+  "value": -0.00666689858229552,
   "source": "Sens!C896"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "股東回饋 0／50% 自由現金流 低案",
-  "value": -0.0130511005343191,
+  "value": -0.00273662279030351,
   "source": "Sens!B897"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "股東回饋 0／50% 自由現金流 高案",
-  "value": 0.0575015200770892,
+  "value": 0.0188493832350498,
   "source": "Sens!C897"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.305707598163186,
+  "value": -0.300948866856675,
   "source": "Sens!B898"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.507451548721747,
+  "value": 0.499073671801752,
   "source": "Sens!C898"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.0223941068359363,
+  "value": 0.0218943353626935,
   "source": "Sens!B899"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0196812371190088,
+  "value": -0.0192450487974131,
   "source": "Sens!C899"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0320993345971552,
+  "value": 0.0314638312963185,
   "source": "Sens!B900"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0249672056982855,
+  "value": -0.0244736664130956,
   "source": "Sens!C900"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0340595451121146,
+  "value": 0.0333852315831593,
   "source": "Sens!B901"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0261371690272133,
+  "value": -0.0256205376549421,
   "source": "Sens!C901"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00107437184669112,
+  "value": -0.00105049574017568,
   "source": "Sens!B902"
  },
  {
@@ -913,224 +906,224 @@
   "page": "Kioxia",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.00766166056048245,
+  "value": 0.00747583858357248,
   "source": "Sens!C903"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00975341953018183,
+  "value": 0.00955126488217162,
   "source": "Sens!B904"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.00975341953018205,
+  "value": -0.00955126488217184,
   "source": "Sens!C904"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00902637341939139,
+  "value": 0.00884265918693261,
   "source": "Sens!B905"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00762378545010234,
+  "value": -0.00746861816116806,
   "source": "Sens!C905"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.00224282261999675,
+  "value": -0.00219699476077273,
   "source": "Sens!B906"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.00932355470835011,
+  "value": 0.00908469578072313,
   "source": "Sens!C907"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "改用美元利率折現 低案",
-  "value": -0.0288430420317695,
+  "value": -0.0283576688660306,
   "source": "Sens!B908"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": -0.017231065018897,
+  "value": -0.00847144596368421,
   "source": "Sens!B909"
  },
  {
   "page": "Kioxia",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": 0.0172310650188969,
+  "value": 0.00847144596368432,
   "source": "Sens!C909"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "市場層營收 −20%（價格；第三季起） FY2028 每股盈餘相對基準",
-  "value": -0.296940314056852,
+  "value": -0.290790067167528,
   "source": "Sens!H5"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "市場層營收 +20%（價格） FY2028 每股盈餘相對基準",
-  "value": 0.34785772222806,
+  "value": 0.334302565389812,
   "source": "Sens!H6"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "份額 ×0.9（營收與位元） FY2028 每股盈餘相對基準",
-  "value": -0.154109574830088,
+  "value": -0.15028528022377,
   "source": "Sens!H7"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "份額 ×1.1 FY2028 每股盈餘相對基準",
-  "value": 0.16677930161274,
+  "value": 0.161123824306294,
   "source": "Sens!H8"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "匯率 145 日圓／170 日圓 前者 FY2028 每股盈餘相對基準",
-  "value": -0.144821528282744,
+  "value": -0.141189249486507,
   "source": "Sens!H9"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "匯率 145 日圓／170 日圓 後者 FY2028 每股盈餘相對基準",
-  "value": 0.102654658811249,
+  "value": 0.0993588143833797,
   "source": "Sens!H10"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "每位元成本年降 10%（C 的值） FY2028 每股盈餘相對基準",
-  "value": -0.0226299312986369,
+  "value": -0.0221754834398009,
   "source": "Sens!H11"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "每位元成本年降 18% FY2028 每股盈餘相對基準",
-  "value": 0.0216736087989244,
+  "value": 0.0212122081479538,
   "source": "Sens!H12"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "第二季營業費用 50（校準） FY2028 每股盈餘相對基準",
-  "value": 0.000455720798991699,
+  "value": 0.000444664969779351,
   "source": "Sens!H13"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "第二季營業費用 70 FY2028 每股盈餘相對基準",
-  "value": -0.000622388162165199,
+  "value": -0.000607304843970091,
   "source": "Sens!H14"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "營業費用變動率 2% FY2028 每股盈餘相對基準",
-  "value": -0.000641940134785246,
+  "value": -0.000608098186646533,
   "source": "Sens!H15"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "稅率 35%／28% 前者 FY2028 每股盈餘相對基準",
-  "value": -0.0581717728968888,
+  "value": -0.0565664490314362,
   "source": "Sens!H16"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "稅率 35%／28% 後者 FY2028 每股盈餘相對基準",
-  "value": 0.0803093681866196,
+  "value": 0.077778248277794,
   "source": "Sens!H17"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "股東回饋 ÷ FCF 50% FY2028 每股盈餘相對基準",
-  "value": 1.07371571771946,
+  "value": 0.838348452092315,
   "source": "Sens!H18"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "股東回饋 0 FY2028 每股盈餘相對基準",
-  "value": -0.256128239775942,
+  "value": -0.232694019091343,
   "source": "Sens!H19"
  },
  {
   "page": "Kioxia",
   "fig": "圖4",
   "label": "Wattonomics 錨定（情境 B 為底） FY2028 每股盈餘相對基準",
-  "value": -0.111075889605234,
+  "value": -0.10999248094105,
   "source": "Sens!H22"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.229525456902504,
+  "value": 0.182893882540881,
   "source": "RevDCF!B87"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 0.189208253775613,
+  "value": 0.243480849326353,
   "source": "RevDCF!B32"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.323778758544163,
+  "value": 0.323877031105484,
   "source": "RevDCF!B31"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 0.642146672602366,
+  "value": 0.786296614851899,
   "source": "RevDCF!B39"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 0.782166092758845,
+  "value": 0.86994970928056,
   "source": "RevDCF!B12"
  },
  {
   "page": "Kioxia",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": 2.89674062514678e-09,
+  "value": -6.22821971774101e-09,
   "source": "RevDCF!B90"
  },
  {
@@ -1144,28 +1137,28 @@
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2026",
-  "value": 3539.91497070071,
+  "value": 3518.63101406338,
   "source": "PL!D14"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2027",
-  "value": 5189.69874443676,
+  "value": 5101.53191282261,
   "source": "PL!E14"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2028",
-  "value": 5886.0943898844,
+  "value": 5706.32772790741,
   "source": "PL!F14"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 A） FY2029",
-  "value": 7250.02462189987,
+  "value": 6895.92254477025,
   "source": "PL!G14"
  },
  {
@@ -1179,28 +1172,28 @@
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2026",
-  "value": 3548.50672102244,
+  "value": 3527.10946781181,
   "source": "PL!D28"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2027",
-  "value": 4167.79519666011,
+  "value": 4106.01444487109,
   "source": "PL!E28"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2028",
-  "value": 1264.63569026943,
+  "value": 1242.47725299871,
   "source": "PL!F28"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 B） FY2029",
-  "value": 1531.86905326412,
+  "value": 1499.84828618183,
   "source": "PL!G28"
  },
  {
@@ -1214,56 +1207,56 @@
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2026",
-  "value": 3529.64177050032,
+  "value": 3508.49289415603,
   "source": "PL!D42"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2027",
-  "value": 3999.39180878169,
+  "value": 3941.71368131091,
   "source": "PL!E42"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2028",
-  "value": 582.168452007627,
+  "value": 573.129509820462,
   "source": "PL!F42"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "EPS（情境 C） FY2029",
-  "value": 688.52014572736,
+  "value": 676.892946863817,
   "source": "PL!G42"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2026 增",
-  "value": 9.393985708911659,
+  "value": 9.331310684861776,
   "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2027 增",
-  "value": 0.1745208687273483,
+  "value": 0.16413014178956775,
   "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2028 增",
-  "value": -0.6965696176043261,
+  "value": -0.6974006619604773,
   "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
  },
  {
   "page": "Kioxia",
   "fig": "圖5",
   "label": "基準每股盈餘 FY2029 增",
-  "value": 0.21131252664374545,
+  "value": 0.2071434568012871,
   "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
  },
  {
@@ -1732,35 +1725,35 @@
   "page": "Kioxia",
   "fig": "表5",
   "label": "股數（百萬股） FY2026",
-  "value": 1508.54712260456,
+  "value": 1517.69874238192,
   "source": "PL!F239"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "股數（百萬股） FY2027",
-  "value": 1380.46703406254,
+  "value": 1401.23809863852,
   "source": "PL!G239"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "股數（百萬股） FY2028",
-  "value": 1345.01661097135,
+  "value": 1369.00374323502,
   "source": "PL!H239"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "股數（百萬股） FY2029",
-  "value": 1302.82777551877,
+  "value": 1330.6422852479,
   "source": "PL!I239"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "股數（百萬股） FY2030",
-  "value": 1302.82777551877,
+  "value": 1330.6422852479,
   "source": "PL!J239"
  },
  {
@@ -1774,35 +1767,35 @@
   "page": "Kioxia",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2026",
-  "value": 3548.50672102244,
+  "value": 3527.10946781181,
   "source": "PL!F240"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2027",
-  "value": 4167.79519666011,
+  "value": 4106.01444487109,
   "source": "PL!G240"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2028",
-  "value": 1264.63569026943,
+  "value": 1242.47725299871,
   "source": "PL!H240"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2029",
-  "value": 1531.86905326412,
+  "value": 1499.84828618183,
   "source": "PL!I240"
  },
  {
   "page": "Kioxia",
   "fig": "表5",
   "label": "每股盈餘（日圓） FY2030",
-  "value": 1281.01953423491,
+  "value": 1254.24229237719,
   "source": "PL!J240"
  },
  {
@@ -2341,14 +2334,14 @@
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2026 每股盈餘 模型基準 共識",
-  "value": 3548.50672102244,
+  "value": 3527.10946781181,
   "source": "Recon!E12"
  },
  {
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2026 每股盈餘差距（基準）共識",
-  "value": 0.0179307862944464,
+  "value": 0.0117927331646046,
   "source": "Recon!F12"
  },
  {
@@ -2362,14 +2355,14 @@
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2027 每股盈餘 模型基準 共識",
-  "value": 4167.79519666011,
+  "value": 4106.01444487109,
   "source": "Recon!E14"
  },
  {
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2027 每股盈餘差距（基準）共識",
-  "value": -0.144365592966513,
+  "value": -0.15704897456968,
   "source": "Recon!F14"
  },
  {
@@ -2383,14 +2376,14 @@
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2028 每股盈餘 模型基準 共識",
-  "value": 1264.63569026943,
+  "value": 1242.47725299871,
   "source": "Recon!E15"
  },
  {
   "page": "Kioxia",
   "fig": "表6",
   "label": "FY2028 每股盈餘差距（基準）共識",
-  "value": -0.768678307980715,
+  "value": -0.772731433510388,
   "source": "Recon!F15"
  },
  {
@@ -2409,9 +2402,16 @@
  },
  {
   "page": "Kioxia",
+  "fig": "重點觀察",
+  "label": "到強力買進邊界的目標價變動",
+  "value": 0.03433393651895744,
+  "source": "本頁計算：強力買進邊界目標價 ÷ Val!B49 − 1"
+ },
+ {
+  "page": "Kioxia",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": 0.6301633812203884,
+  "value": 0.4809220390843709,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

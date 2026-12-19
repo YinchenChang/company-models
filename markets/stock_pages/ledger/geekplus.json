@@ -2,9 +2,9 @@
  {
   "page": "極智嘉",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 5.835,
-  "source": "Yahoo Finance 日線 2590.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 6.02,
+  "source": "Yahoo Finance 日線 2590.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "極智嘉",
@@ -122,14 +122,14 @@
   "page": "極智嘉",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.7442770139041819,
+  "value": 0.6906738166330402,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "極智嘉",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.07955596669750231,
+  "value": 0.11378353376503214,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {

@@ -300,7 +300,7 @@ t3c = wb.raw("Sens", "C1077")
 ceo_all = [wb.raw('Sens', f'{c}{r}') for r in (991, 993, 995) for c in 'CE'] + [t3c]
 ceo.append(["三項同時成立（溢價保留 50%、折現率加 1 個百分點、權重 15／55／30）", f"{fmt(t3c, 0)}（{rating(U(t3c))}）", "—", tag("Assumed")])
 t10 = tcard("t10", "表 10｜模組三：執行長異動", "執行長異動如果讓市場少給溢價，目標價掉到哪？",
-           f"三組保守假設各自或同時成立，加權目標價落在 {fmt(min(ceo_all), 0)}～{fmt(max(ceo_all), 0)} 美元，<b>評等都還是強力買進</b>。這些設定值沒有跨公司實證，模型只放在敏感度，基準不採。",
+           f"三組保守假設各自或同時成立，加權目標價落在 {fmt(min(ceo_all), 0)}～{fmt(max(ceo_all), 0)} 美元，<b>" + (f"評等都還是{rating(U(min(ceo_all)))}" if rating(U(min(ceo_all))) == rating(U(max(ceo_all))) == rate else f"評等落在{rating(U(min(ceo_all)))}～{rating(U(max(ceo_all)))}") + "</b>。這些設定值沒有跨公司實證，模型只放在敏感度，基準不採。",
            table(["假設", "較保守的一端（美元）", "較溫和的一端（美元）", "標記"], ceo, num_from=9),
            "「相對倍數溢價保留」＝歷史溢價係數超過 1 的部分只留幾成；「情境權重」＝樂觀／基準／保守的權重（基準為 30／50／20）；「治理風險溢酬」＝折現率單向加點。事件本身的一手來源模型沒有收錄。",
            "Sens!A991:E995、C1077。")
@@ -364,7 +364,7 @@ t13 = tcard("t13", "表 13", "模型自己的核對列都通過嗎？這份資�
            "核對列取自模型 DCF、Val、Coord 頁。資料日期取自模型 README 頁的資料基準日表（股價一列改列每週換價後的實際收盤日）。",
            "DCF!C63、C95、C96；Val!B51；Coord!B70:B73、E124；README!A76:B81；Sens!D983:D984。")
 inval = box("什麼情況會推翻「強力買進」（可觀察）", [
-    f"<b>相對倍數</b>：NVIDIA 對同業的前瞻本益比倍數比目前 {fmt(rm_now, 2)}。模型要它回到 {fmt(rm, 2)}；其他不變時，只要市場願意給到 {fmt(wb.raw('Recon', 'B51'), 2)} 以上，評等就維持。三個刻度：回到 1（與同業同價）時加權目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元，仍是強力買進；低於 {fmt(wb.raw('Recon', 'B51'), 2)} 降一級；<b>停在現況 {fmt(rm_now, 2)} 時約 {fmt(cases[6][1], 0)} 美元，是{c1_rates[6]}</b>。這裡的 {fmt(rm_now, 2)} 與 {fmt(wb.raw('Recon', 'B51'), 2)} 都以模型自己的前瞻 EPS 計。可觀察：現價 ÷ 模型 12 個月後起算的 EPS ÷ 同業前瞻本益比中位數；不能直接拿市場共識口徑的每月倍數比（最近一年 {fmt(ratio[9], 2)}）去對這個門檻。",
+    f"<b>相對倍數</b>：NVIDIA 對同業的前瞻本益比倍數比目前 {fmt(rm_now, 2)}。模型要它回到 {fmt(rm, 2)}；其他不變時，只要市場願意給到 {fmt(wb.raw('Recon', 'B51'), 2)} 以上，評等就維持。三個刻度：回到 1（與同業同價）時加權目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元，{'仍是' if rating(U(wb.raw('Sens', 'C990'))) == rate else '變成'}{rating(U(wb.raw('Sens', 'C990')))}；低於 {fmt(wb.raw('Recon', 'B51'), 2)} 降一級；<b>停在現況 {fmt(rm_now, 2)} 時約 {fmt(cases[6][1], 0)} 美元，是{c1_rates[6]}</b>。這裡的 {fmt(rm_now, 2)} 與 {fmt(wb.raw('Recon', 'B51'), 2)} 都以模型自己的前瞻 EPS 計。可觀察：現價 ÷ 模型 12 個月後起算的 EPS ÷ 同業前瞻本益比中位數；不能直接拿市場共識口徑的每月倍數比（最近一年 {fmt(ratio[9], 2)}）去對這個門檻。",
     f"<b>量</b>：FY2027 第四季財報（約 2027 年 2 月）營收對照公司指引 {fmt(N('失效', 'Q4 指引', 'Hist', 'C105'), 0)} 十億美元；年底存貨對照 {fmt(wb.raw('Recon', 'B85'), 0)}～{fmt(wb.raw('Recon', 'B84'), 0)} 十億美元。存貨偏高＝承諾多於需求。",
     f"<b>毛利率</b>：FY2028 實際毛利率是否達公司指引下緣 72%；模型基準情境 {pct(gm28B, 1)}。",
     f"<b>只剩現金流折現</b>：完全不採同業比較法時，目標價 {fmt(tp_dcf, 0)} 美元已是{rating(U(tp_dcf))}；量再換成資料中心層讀數為 {fmt(dcf_alt, 0)} 美元（{spct(U(dcf_alt))}），仍是{rating(U(dcf_alt))}。",
@@ -388,7 +388,7 @@ sec9 = sec("s9", "9　資料狀態") + t13 + inval + pend + risk
 banner = f"<p>加權目標價 <b>{fmt(tp, 0)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元高 {pct(up)}。上檔幾乎都來自同業比較法：不加歷史溢價，加權目標價是 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}），加了溢價才到這個數；只看現金流折現是 {fmt(tp_dcf, 0)} 美元（{spct(U(tp_dcf), 0)}，{rating(U(tp_dcf))}）。把出貨量換成資料中心層較低的讀數，目標價 {fmt(tp_alt, 0)} 美元，評等不變。</p>"
 assert textlen(banner) <= 200, textlen(banner)
 obs = [
-    f"<b>評等：{rate}（{spct(up, 0)}）；量不是關鍵。</b>出貨量少一成，目標價 {spct(wb.raw('Sens', 'D996'))}；改用資料中心層讀數，{spct(wb.raw('Coord', 'D32'))}。兩者都還是強力買進；要降級，目標價得跌破 {fmt(flip, 0)} 美元。",
+    f"<b>評等：{rate}（{spct(up, 0)}）；量不是關鍵。</b>出貨量少一成，目標價 {spct(wb.raw('Sens', 'D996'))}；改用資料中心層讀數，{spct(wb.raw('Coord', 'D32'))}。" + (f"兩者都還是{rate}" if rating(U(tp * (1 + wb.raw('Sens', 'D996')))) == rating(up_alt) == rate else f"評等分別是{rating(U(tp * (1 + wb.raw('Sens', 'D996'))))}、{rating(up_alt)}") + f"；要降級，目標價得跌破 {fmt(flip, 0)} 美元。",
     f"<b>為什麼看多：關鍵是倍數，不是量。</b>現價是同業本益比的 {fmt(rm_now, 2)} 倍（用模型自己的 EPS），模型假設回到 {fmt(rm, 2)} 倍（市場共識口徑的十年中位數；同口徑最近一年是 {fmt(ratio[9], 2)}，兩種口徑不能直接相除）。與同業同價時加權目標價 {fmt(wb.raw('Sens', 'C990'), 0)} 美元（{spct(U(wb.raw('Sens', 'C990')), 0)}）；停在現況則是 {fmt(cases[6][1], 0)} 美元、{c1_rates[6]}。",
     f"<b>兩個方法訊號相反。</b>現金流折現三情境 {fmt(wb.raw('Val', 'D20'), 0)}～{fmt(wb.raw('Val', 'B20'), 0)} 美元，折現率 {pct(wacc, 1)}，只有樂觀情境高於現價；同業比較卻給 {fmt(tp_cadj, 0)} 美元。",
     f"<b>量影響的是 FY2029 以後的獲利。</b>基準情境 FY2029 EPS {fmt(epsB[3], 2)} 美元，樂觀 {fmt(epsA[3], 2)}；FY2028 兩者只差 {pct(epsA[2] / epsB[2] - 1)}。基準情境 FY2028 EPS 比共識低 {pct(-wb.raw('Recon', 'F10'))}。",

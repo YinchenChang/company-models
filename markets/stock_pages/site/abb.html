@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABB（ABBN.SW）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #9aa0a6;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#9aa0a6;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+</style></head><body><div class="wrap">
+<header><h1>ABB（ABBN.SW）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.1.3｜現價日 2026-12-17｜金額：十億美元；股價：瑞士法郎</p></header>
+<div class="banner"><span class="rt">中立</span><p>ABB 現價 68.52 瑞士法郎（2026-12-17），模型加權目標價 <b>51.79 瑞士法郎（−24.4%）</b>，中立，離放空界線只差 0.8%。資料中心最多占營收 16%；現價是 2027 年每股盈餘的 23.0 倍，同業 18.9 倍。</p></div>
+<div class="tiles"><div class="tile"><div class="k">現價</div><div class="v">68.52 <span class="u">瑞士法郎</span></div><div class="n">2026-12-17 收盤</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">51.79 <span class="u">瑞士法郎</span></div><div class="n">上檔 −24.4%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">41.88 <span class="u">瑞士法郎</span></div><div class="n">WACC 10.0%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">61.70 <span class="u">瑞士法郎</span></div><div class="n">本益比 18.9 倍</div></div><div class="tile"><div class="k">資料中心占營收（最高）</div><div class="v">16% <span class="u"></span></div><div class="n">2028 年</div></div><div class="tile"><div class="k">放空界線</div><div class="v">51.39 <span class="u">瑞士法郎</span></div><div class="n">只差 0.8%</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：中立（貼近放空）。</b>加權目標價 51.79 瑞士法郎，比現價低 24.4%；低於 51.39 瑞士法郎就是放空。</li><li><b>為什麼中立偏空：現價已高於模型每一種估值。</b>三情境現金流折現 33.3～47.6 瑞士法郎，同業本益比法 61.7 瑞士法郎；現價對 2027 年每股盈餘 23.0 倍，同業 18.9 倍。</li><li><b>AI 暴露有限。</b>資料中心營收 2026 年占 12%、2028 年最高 16%，之後隨 Wattonomics 設施支出回落；Wattonomics 打八折只讓目標價變 −3.1%。</li><li><b>跨界線容易。</b>12 種讀法 5 種是放空；反向 DCF 要 WACC 降到 6.1% 或利潤率到 34% 才撐得住現價。</li><li><b>最需要觀察：</b>電氣化的資料中心訂單與 Operational EBITA 率（模型 2028 年集團 21.3%）、Wattonomics 下一版配電與 UPS 支出、股價是否再漲約 1%（就跨進放空）。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題：ABB 的 AI 資料中心暴露有多大，現價是否已經把它算進去。ABB 有三個分部：電氣化（Electrification，含資料中心的配電與不斷電系統）、馬達驅動（Motion）、自動化（Automation）。資料中心營收 ABB 不揭露，模型用 Wattonomics 的「配電＋UPS 設施支出」乘上 ABB 的份額推估 [Assumed]。財報金額為十億美元，股價與目標價為瑞士法郎（每美元 0.8359 瑞士法郎）；會計年度＝日曆年。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現價相當於模型的哪一種讀法？</h2>
+<p class="take"><b>哪一種都不是：現價 68.52 瑞士法郎高於三個情境的現金流折現（33.3～47.6），也高於照同業本益比算的 61.7；只有賣方的共識目標價 83.7 在現價之上。</b>看空的理由：資料中心最多只占營收 16%，其餘是成長個位數的電網、工業與馬達事業，現價卻是模型 2027 年每股盈餘的 23.0 倍（同業 18.9 倍）。為什麼還是中立：加權目標價只比放空界線高 0.8%，貼著邊界。</p>
+<svg viewBox="0 0 860 288" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="244" class="grid zero"/>
+<text x="300.0" y="260" class="tick" text-anchor="middle">0</text>
+<line x1="398.0" x2="398.0" y1="34" y2="244" class="grid"/>
+<text x="398.0" y="260" class="tick" text-anchor="middle">20</text>
+<line x1="496.0" x2="496.0" y1="34" y2="244" class="grid"/>
+<text x="496.0" y="260" class="tick" text-anchor="middle">40</text>
+<line x1="594.0" x2="594.0" y1="34" y2="244" class="grid"/>
+<text x="594.0" y="260" class="tick" text-anchor="middle">60</text>
+<line x1="692.0" x2="692.0" y1="34" y2="244" class="grid"/>
+<text x="692.0" y="260" class="tick" text-anchor="middle">80</text>
+<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
+<text x="790.0" y="260" class="tick" text-anchor="middle">100</text>
+<text x="790" y="280" class="unit" text-anchor="end">單位：瑞士法郎</text>
+<text x="292" y="53" class="lab" text-anchor="end">現金流折現：不如預期（C）</text>
+<rect x="300.0" y="39" width="163.3" height="20" rx="2" fill="#9aa0a6" data-tip="現金流折現：不如預期（C）｜33.3 瑞士法郎"/>
+<text x="469.3" y="53" class="val">33.3</text>
+<text x="292" y="83" class="lab" text-anchor="end">現金流折現：基準（B）</text>
+<rect x="300.0" y="69" width="205.2" height="20" rx="2" fill="#257de0" data-tip="現金流折現：基準（B）｜41.9 瑞士法郎"/>
+<text x="511.2" y="83" class="val">41.9</text>
+<text x="292" y="113" class="lab" text-anchor="end">現金流折現：順利（A）</text>
+<rect x="300.0" y="99" width="233.2" height="20" rx="2" fill="#f47230" data-tip="現金流折現：順利（A）｜47.6 瑞士法郎"/>
+<text x="539.2" y="113" class="val">47.6</text>
+<text x="292" y="143" class="lab" text-anchor="end">加權目標價</text>
+<rect x="300.0" y="129" width="253.8" height="20" rx="2" fill="#9aa0a6" data-tip="加權目標價｜51.8 瑞士法郎"/>
+<text x="559.8" y="143" class="val">51.8</text>
+<text x="292" y="173" class="lab" text-anchor="end">同業比較（前瞻本益比 18.9 倍）</text>
+<rect x="300.0" y="159" width="302.3" height="20" rx="2" fill="#00b894" data-tip="同業比較（前瞻本益比 18.9 倍）｜61.7 瑞士法郎"/>
+<text x="608.3" y="173" class="val">61.7</text>
+<text x="292" y="203" class="lab" text-anchor="end">現價（2026-12-17）</text>
+<rect x="300.0" y="189" width="335.7" height="20" rx="2" fill="#191919" data-tip="現價（2026-12-17）｜68.5 瑞士法郎"/>
+<text x="641.7" y="203" class="val">68.5</text>
+<text x="292" y="233" class="lab" text-anchor="end">市場共識目標價</text>
+<rect x="300.0" y="219" width="410.2" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識目標價｜83.7 瑞士法郎"/>
+<text x="716.2" y="233" class="val">83.7</text>
+<line x1="635.7" x2="635.7" y1="28" y2="244" class="ref"/><text x="640.7" y="24" class="refl">現價 68.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>現金流折現是以股權成本推到 12 個月後的情境價值；同業比較＝同業中位數 × 2028 年每股盈餘（情境加權）；兩者各半得加權目標價。共識目標價為 Yahoo 彙整的 27 家賣方平均（Interested-party）。</p><p class="src">來源：Val 第 0、0.1、0.2 節；In A 節。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把量換掉、把關鍵假設換掉，評等會變嗎？</h2>
+<p class="take"><b>會，而且多半往下：12 種讀法裡 5 種變成放空，7 種仍是中立；最高的 57.8 瑞士法郎也低於現價。</b>模型目標價離放空界線（51.4 瑞士法郎）只有 0.8%，Wattonomics 設施支出打八折、ABB 份額取低、電氣化利潤率取低，任一項就跨過界線。</p>
+<svg viewBox="0 0 860 438" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="394" class="grid zero"/>
+<text x="300.0" y="410" class="tick" text-anchor="middle">0</text>
+<line x1="422.5" x2="422.5" y1="34" y2="394" class="grid"/>
+<text x="422.5" y="410" class="tick" text-anchor="middle">20</text>
+<line x1="545.0" x2="545.0" y1="34" y2="394" class="grid"/>
+<text x="545.0" y="410" class="tick" text-anchor="middle">40</text>
+<line x1="667.5" x2="667.5" y1="34" y2="394" class="grid"/>
+<text x="667.5" y="410" class="tick" text-anchor="middle">60</text>
+<line x1="790.0" x2="790.0" y1="34" y2="394" class="grid"/>
+<text x="790.0" y="410" class="tick" text-anchor="middle">80</text>
+<text x="790" y="430" class="unit" text-anchor="end">單位：瑞士法郎</text>
+<text x="292" y="53" class="lab" text-anchor="end">模型目標價（三情境加權）</text>
+<rect x="300.0" y="39" width="317.2" height="20" rx="2" fill="#9aa0a6" data-tip="模型目標價（三情境加權）｜51.8 瑞士法郎"/>
+<text x="623.2" y="53" class="val">51.8</text>
+<text x="292" y="83" class="lab" text-anchor="end">量：Wattonomics 設施支出 ×0.8</text>
+<rect x="300.0" y="69" width="307.5" height="20" rx="2" fill="#f47230" data-tip="量：Wattonomics 設施支出 ×0.8｜50.2 瑞士法郎"/>
+<text x="613.5" y="83" class="val">50.2</text>
+<text x="292" y="113" class="lab" text-anchor="end">量：Wattonomics 設施支出 ×1.2</text>
+<rect x="300.0" y="99" width="327.0" height="20" rx="2" fill="#9aa0a6" data-tip="量：Wattonomics 設施支出 ×1.2｜53.4 瑞士法郎"/>
+<text x="633.0" y="113" class="val">53.4</text>
+<text x="292" y="143" class="lab" text-anchor="end">量：ABB 份額取低</text>
+<rect x="300.0" y="129" width="306.1" height="20" rx="2" fill="#f47230" data-tip="量：ABB 份額取低｜50.0 瑞士法郎"/>
+<text x="612.1" y="143" class="val">50.0</text>
+<text x="292" y="173" class="lab" text-anchor="end">量：ABB 份額取高</text>
+<rect x="300.0" y="159" width="328.3" height="20" rx="2" fill="#9aa0a6" data-tip="量：ABB 份額取高｜53.6 瑞士法郎"/>
+<text x="634.3" y="173" class="val">53.6</text>
+<text x="292" y="203" class="lab" text-anchor="end">電氣化非資料中心成長取低</text>
+<rect x="300.0" y="189" width="306.0" height="20" rx="2" fill="#f47230" data-tip="電氣化非資料中心成長取低｜50.0 瑞士法郎"/>
+<text x="612.0" y="203" class="val">50.0</text>
+<text x="292" y="233" class="lab" text-anchor="end">電氣化利潤率取低</text>
+<rect x="300.0" y="219" width="302.2" height="20" rx="2" fill="#f47230" data-tip="電氣化利潤率取低｜49.3 瑞士法郎"/>
+<text x="608.2" y="233" class="val">49.3</text>
+<text x="292" y="263" class="lab" text-anchor="end">電氣化利潤率取高</text>
+<rect x="300.0" y="249" width="327.8" height="20" rx="2" fill="#9aa0a6" data-tip="電氣化利潤率取高｜53.5 瑞士法郎"/>
+<text x="633.8" y="263" class="val">53.5</text>
+<text x="292" y="293" class="lab" text-anchor="end">WACC 低 1 個百分點</text>
+<rect x="300.0" y="279" width="331.1" height="20" rx="2" fill="#9aa0a6" data-tip="WACC 低 1 個百分點｜54.1 瑞士法郎"/>
+<text x="637.1" y="293" class="val">54.1</text>
+<text x="292" y="323" class="lab" text-anchor="end">同業本益比中位數加 2 倍</text>
+<rect x="300.0" y="309" width="337.2" height="20" rx="2" fill="#9aa0a6" data-tip="同業本益比中位數加 2 倍｜55.0 瑞士法郎"/>
+<text x="643.2" y="323" class="val">55.0</text>
+<text x="292" y="353" class="lab" text-anchor="end">全給保守情境</text>
+<rect x="300.0" y="339" width="260.7" height="20" rx="2" fill="#f47230" data-tip="全給保守情境｜42.6 瑞士法郎"/>
+<text x="566.7" y="353" class="val">42.6</text>
+<text x="292" y="383" class="lab" text-anchor="end">全給樂觀情境</text>
+<rect x="300.0" y="369" width="353.8" height="20" rx="2" fill="#9aa0a6" data-tip="全給樂觀情境｜57.8 瑞士法郎"/>
+<text x="659.8" y="383" class="val">57.8</text>
+<line x1="719.7" x2="719.7" y1="28" y2="394" class="ref"/><text x="724.7" y="24" class="refl">現價 68.5</text>
+</svg><details class="fd"><summary>展開各讀法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">讀法</th><th class="n">目標價（瑞士法郎）</th><th class="n">相對現價</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（三情境加權）</td><td class="n">51.79</td><td class="n">−24.4%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：Wattonomics 設施支出 ×0.8</td><td class="n">50.20</td><td class="n">−26.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">量：Wattonomics 設施支出 ×1.2</td><td class="n">53.38</td><td class="n">−22.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">量：ABB 份額取低</td><td class="n">49.98</td><td class="n">−27.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">量：ABB 份額取高</td><td class="n">53.60</td><td class="n">−21.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">電氣化非資料中心成長取低</td><td class="n">49.95</td><td class="n">−27.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">電氣化利潤率取低</td><td class="n">49.34</td><td class="n">−28.0%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">電氣化利潤率取高</td><td class="n">53.52</td><td class="n">−21.9%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">WACC 低 1 個百分點</td><td class="n">54.06</td><td class="n">−21.1%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">同業本益比中位數加 2 倍</td><td class="n">55.05</td><td class="n">−19.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">全給保守情境</td><td class="n">42.56</td><td class="n">−37.9%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">全給樂觀情境</td><td class="n">57.76</td><td class="n">−15.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>相對 2026-12-17 收盤 68.52 瑞士法郎。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。這一檔的「量」是資料中心的配電與 UPS 支出（讀 Wattonomics）。各讀法是模型一次改一項後的加權目標價（模型以美元計，本頁乘匯率換成瑞士法郎）。</p><p class="src">來源：Sens 兩段；Val 第 0 節。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
+<p class="take">核心問題的答案：<b>AI 暴露有限，現價已經算進去還有餘。</b>資料中心最多只占集團營收 16%；現價是模型 2027 年每股盈餘的 23.0 倍，高於同業中位數 18.9 倍。</p>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準情境怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">資料中心營收</td><td class="">2026 年 4.6 → 2028 年高峰 7.2 → 2032 年 4.3 十億美元；占集團 2026 年 12%、2028 年 16%、2032 年 8%</td><td class="">ABB 不揭露；Wattonomics 設施支出 × 份額（份額 [Assumed]）</td></tr><tr><td class="">其他事業</td><td class="">電氣化非資料中心、馬達驅動、自動化每年成長約 6%～9%（2027 年）</td><td class="">2027 年與 2032 年兩端設定、中間線性 [Assumed]</td></tr><tr><td class="">利潤率</td><td class="">集團 Operational EBITA 率 2026 年 21.1%、2028 年 21.3%、2032 年 21.6%</td><td class="">Operational EBITA 是 ABB 的調整後指標</td></tr><tr><td class="">每股盈餘</td><td class="">2026 年 2.98 → 2028 年 3.91 → 2032 年 4.67 美元（年複合 7.8%）</td><td class="">共識 2027 年 3.73 美元（Yahoo，Interested-party）</td></tr><tr><td class="">估值</td><td class="">現金流折現（WACC 10.0%）與同業前瞻本益比 18.9 倍各半</td><td class="">同業 4 家，倍數為 Yahoo 彙整（Interested-party）</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>標 [Assumed] 的項目在模型裡沒有公司揭露或第三方數字可對。</p><p class="src">來源：PL 情境 B、In、Val。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對現價，各在哪裡？</h2>
+<p class="take">模型的兩個方法都低於現價 68.52 瑞士法郎：現金流折現 41.88、同業比較 61.70，加權 <b>51.79 瑞士法郎（−24.4%）</b>。只有市場共識目標價 83.71 瑞士法郎高於現價（賣方平均，屬 Interested-party）。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="260.0" x2="260.0" y1="34" y2="154" class="grid zero"/>
+<text x="260.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="366.0" x2="366.0" y1="34" y2="154" class="grid"/>
+<text x="366.0" y="170" class="tick" text-anchor="middle">20</text>
+<line x1="472.0" x2="472.0" y1="34" y2="154" class="grid"/>
+<text x="472.0" y="170" class="tick" text-anchor="middle">40</text>
+<line x1="578.0" x2="578.0" y1="34" y2="154" class="grid"/>
+<text x="578.0" y="170" class="tick" text-anchor="middle">60</text>
+<line x1="684.0" x2="684.0" y1="34" y2="154" class="grid"/>
+<text x="684.0" y="170" class="tick" text-anchor="middle">80</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">100</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：瑞士法郎</text>
+<text x="252" y="53" class="lab" text-anchor="end">現金流折現（三情境加權）</text>
+<rect x="260.0" y="39" width="222.0" height="20" rx="2" fill="#257de0" data-tip="現金流折現（三情境加權）｜41.9 瑞士法郎"/>
+<text x="488.0" y="53" class="val">41.9</text>
+<text x="252" y="83" class="lab" text-anchor="end">同業比較（前瞻本益比）</text>
+<rect x="260.0" y="69" width="327.0" height="20" rx="2" fill="#f47230" data-tip="同業比較（前瞻本益比）｜61.7 瑞士法郎"/>
+<text x="593.0" y="83" class="val">61.7</text>
+<text x="252" y="113" class="lab" text-anchor="end">加權（主要目標價）</text>
+<rect x="260.0" y="99" width="274.5" height="20" rx="2" fill="#9aa0a6" data-tip="加權（主要目標價）｜51.8 瑞士法郎"/>
+<text x="540.5" y="113" class="val">51.8</text>
+<text x="252" y="143" class="lab" text-anchor="end">市場共識（Yahoo 賣方平均）</text>
+<rect x="260.0" y="129" width="443.7" height="20" rx="2" fill="#9aa0a6" data-tip="市場共識（Yahoo 賣方平均）｜83.7 瑞士法郎"/>
+<text x="709.7" y="143" class="val">83.7</text>
+<line x1="623.2" x2="623.2" y1="28" y2="154" class="ref"/><text x="628.2" y="24" class="refl">現價 68.5</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>現金流折現：無槓桿自由現金流、WACC 10.03%、永續成長 3.0%，情境價值以股權成本推到 12 個月後；情境權重 A／B／C＝30%／50%／20%。同業比較：同業前瞻本益比中位數 18.94 倍 × 12 個月後的前瞻每股盈餘（2028 年，情境加權）3.90 美元。現金流折現權重 50%。美元價值乘每美元 0.8359 瑞士法郎。</p><p class="src">來源：Val 第 0、0.1、0.2 節。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境的現金流折現各值多少？同業倍數是多少？</h2>
+<p class="take">順利 47.6、<b>基準 41.9</b>、不如預期 33.3 瑞士法郎，三個都低於現價；終值占企業價值約 59%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">順利（A）</th><th class="n">基準（B）</th><th class="n">不如預期（C）</th></tr></thead><tbody><tr><td class="">現金流折現價值（瑞士法郎，12 個月後）</td><td class="n">47.60</td><td class="n">41.87</td><td class="n">33.32</td></tr><tr><td class="">相對現價</td><td class="n">−31%</td><td class="n">−39%</td><td class="n">−51%</td></tr><tr><td class="">企業價值（十億美元）</td><td class="n">89.7</td><td class="n">78.4</td><td class="n">61.6</td></tr><tr><td class="">終值占企業價值</td><td class="n">60%</td><td class="n">59%</td><td class="n">57%</td></tr><tr><td class="">現價 ÷ 2027 年每股盈餘（倍）</td><td class="n">21.3</td><td class="n">23.0</td><td class="n">26.8</td></tr><tr><td class="">現價 ÷ 2028 年每股盈餘（倍）</td><td class="n">19.1</td><td class="n">21.0</td><td class="n">25.0</td></tr></tbody></table></div><div class="tw"><table><thead><tr><th class="">同業</th><th class="n">前瞻本益比（倍）</th></tr></thead><tbody><tr><td class="">Eaton（ETN）</td><td class="n">20.39</td></tr><tr><td class="">Schneider Electric（SU.PA）</td><td class="n">18.62</td></tr><tr><td class="">nVent Electric（NVT）</td><td class="n">17.20</td></tr><tr><td class="">Vertiv（VRT）</td><td class="n">19.25</td></tr><tr><td class="">中位數</td><td class="n">18.94</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>同業倍數為 Yahoo 彙整的賣方預估換算（Interested-party）。現價對共識 2027 年每股盈餘是 22.0 倍（股價與每股盈餘同用美元）。</p><p class="src">來源：Val 第 0.1、0.2、3 節。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？</h2>
+<p class="take">32 項裡 31 項會讓目標價變動，但都不大：最大的是情境權重：全給保守 C／全給樂觀 A（−17.8%／+11.5%），其次是終值改用 FCFF ×（1＋g）（0.0%／+9.2%）與DCF 權重 0.3／0.7（+7.7%／−7.7%）。要升到買進得多 65%，沒有一項做得到；要跌到放空只差 0.8%，很多項都做得到。</p>
+<svg viewBox="0 0 860 504" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="454" class="grid"/>
+<text x="450.0" y="470" class="tick" text-anchor="middle">-20</text>
+<line x1="487.1" x2="487.1" y1="34" y2="454" class="grid"/>
+<text x="487.1" y="470" class="tick" text-anchor="middle">-15</text>
+<line x1="524.3" x2="524.3" y1="34" y2="454" class="grid"/>
+<text x="524.3" y="470" class="tick" text-anchor="middle">-10</text>
+<line x1="561.4" x2="561.4" y1="34" y2="454" class="grid"/>
+<text x="561.4" y="470" class="tick" text-anchor="middle">-5</text>
+<line x1="598.6" x2="598.6" y1="34" y2="454" class="grid zero"/>
+<text x="598.6" y="470" class="tick" text-anchor="middle">+0</text>
+<line x1="635.7" x2="635.7" y1="34" y2="454" class="grid"/>
+<text x="635.7" y="470" class="tick" text-anchor="middle">+5</text>
+<line x1="672.9" x2="672.9" y1="34" y2="454" class="grid"/>
+<text x="672.9" y="470" class="tick" text-anchor="middle">+10</text>
+<line x1="710.0" x2="710.0" y1="34" y2="454" class="grid"/>
+<text x="710.0" y="470" class="tick" text-anchor="middle">+15</text>
+<text x="800" y="492" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="情境權重：全給保守 C／全給樂觀 A">情境權重：全給保守 C／全給樂觀 A</text>
+<rect x="466.2" y="39" width="132.4" height="20" rx="2" fill="#257de0" data-tip="情境權重：全給保守 C／全給樂觀 A｜低案｜−17.8%"/>
+<rect x="598.6" y="39" width="85.6" height="20" rx="2" fill="#f47230" data-tip="情境權重：全給保守 C／全給樂觀 A｜高案｜+11.5%"/>
+<text x="461.2" y="53" class="val" text-anchor="end">−17.8%</text>
+<text x="689.2" y="53" class="val">+11.5%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="終值改用 FCFF ×（1＋g）">終值改用 最後一年自由現金流 ×（1＋成長率）</text>
+<rect x="598.6" y="69" width="68.6" height="20" rx="2" fill="#f47230" data-tip="終值改用 FCFF ×（1＋g）｜高案｜+9.2%"/>
+<rect x="598.6" y="69" width="1.0" height="20" rx="2" fill="#257de0" data-tip="終值改用 FCFF ×（1＋g）｜低案｜0.0%"/>
+<text x="672.1" y="83" class="val">+9.2%</text>
+<text x="603.6" y="83" class="val">0.0%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="DCF 權重 0.3／0.7">DCF 權重 0.3／0.7</text>
+<rect x="598.6" y="99" width="56.9" height="20" rx="2" fill="#257de0" data-tip="DCF 權重 0.3／0.7｜低案｜+7.7%"/>
+<rect x="541.7" y="99" width="56.9" height="20" rx="2" fill="#f47230" data-tip="DCF 權重 0.3／0.7｜高案｜−7.7%"/>
+<text x="660.4" y="113" class="val">+7.7%</text>
+<text x="536.7" y="113" class="val" text-anchor="end">−7.7%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="同業前瞻 P/E 中位數 ±2 倍">同業前瞻 P/E 中位數 ±2 倍</text>
+<rect x="551.8" y="129" width="46.7" height="20" rx="2" fill="#257de0" data-tip="同業前瞻 P/E 中位數 ±2 倍｜低案｜−6.3%"/>
+<rect x="598.6" y="129" width="46.7" height="20" rx="2" fill="#f47230" data-tip="同業前瞻 P/E 中位數 ±2 倍｜高案｜+6.3%"/>
+<text x="546.8" y="143" class="val" text-anchor="end">−6.3%</text>
+<text x="650.3" y="143" class="val">+6.3%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="β 低／高">β 低／高</text>
+<rect x="598.6" y="159" width="45.9" height="20" rx="2" fill="#257de0" data-tip="β 低／高｜低案｜+6.2%"/>
+<rect x="564.7" y="159" width="33.9" height="20" rx="2" fill="#f47230" data-tip="β 低／高｜高案｜−4.6%"/>
+<text x="649.5" y="173" class="val">+6.2%</text>
+<text x="559.7" y="173" class="val" text-anchor="end">−4.6%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="Electrification Operational EBITA 率 低／高">Electrification Operational EBITA 率 低／高</text>
+<rect x="563.4" y="189" width="35.1" height="20" rx="2" fill="#257de0" data-tip="Electrification Operational EBITA 率 低／高｜低案｜−4.7%"/>
+<rect x="598.6" y="189" width="24.9" height="20" rx="2" fill="#f47230" data-tip="Electrification Operational EBITA 率 低／高｜高案｜+3.3%"/>
+<text x="558.4" y="203" class="val" text-anchor="end">−4.7%</text>
+<text x="628.4" y="203" class="val">+3.3%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="WACC ±1pt">折現率 ±1pt</text>
+<rect x="598.6" y="219" width="32.5" height="20" rx="2" fill="#257de0" data-tip="WACC ±1pt｜低案｜+4.4%"/>
+<rect x="572.1" y="219" width="26.5" height="20" rx="2" fill="#f47230" data-tip="WACC ±1pt｜高案｜−3.6%"/>
+<text x="636.1" y="233" class="val">+4.4%</text>
+<text x="567.1" y="233" class="val" text-anchor="end">−3.6%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="ERP 低／高">股權風險溢酬 低／高</text>
+<rect x="598.6" y="249" width="29.1" height="20" rx="2" fill="#257de0" data-tip="ERP 低／高｜低案｜+3.9%"/>
+<rect x="574.8" y="249" width="23.8" height="20" rx="2" fill="#f47230" data-tip="ERP 低／高｜高案｜−3.2%"/>
+<text x="632.7" y="263" class="val">+3.9%</text>
+<text x="569.8" y="263" class="val" text-anchor="end">−3.2%</text>
+<text x="292" y="293" class="lab" text-anchor="end" data-tip="Electrification 非資料中心成長 低／高">Electrification 非資料中心成長 低／高</text>
+<rect x="572.2" y="279" width="26.3" height="20" rx="2" fill="#257de0" data-tip="Electrification 非資料中心成長 低／高｜低案｜−3.5%"/>
+<rect x="598.6" y="279" width="20.4" height="20" rx="2" fill="#f47230" data-tip="Electrification 非資料中心成長 低／高｜高案｜+2.8%"/>
+<text x="567.2" y="293" class="val" text-anchor="end">−3.5%</text>
+<text x="624.0" y="293" class="val">+2.8%</text>
+<text x="292" y="323" class="lab" text-anchor="end" data-tip="ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高">ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高</text>
+<rect x="572.6" y="309" width="26.0" height="20" rx="2" fill="#257de0" data-tip="ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高｜低案｜−3.5%"/>
+<rect x="598.6" y="309" width="26.0" height="20" rx="2" fill="#f47230" data-tip="ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高｜高案｜+3.5%"/>
+<text x="567.6" y="323" class="val" text-anchor="end">−3.5%</text>
+<text x="629.5" y="323" class="val">+3.5%</text>
+<text x="292" y="353" class="lab" text-anchor="end" data-tip="RONIC＝WACC＋5pt">新投資報酬率＝折現率＋5pt</text>
+<rect x="598.6" y="339" width="24.1" height="20" rx="2" fill="#f47230" data-tip="RONIC＝WACC＋5pt｜高案｜+3.2%"/>
+<rect x="598.6" y="339" width="1.0" height="20" rx="2" fill="#257de0" data-tip="RONIC＝WACC＋5pt｜低案｜0.0%"/>
+<text x="627.6" y="353" class="val">+3.2%</text>
+<text x="603.6" y="353" class="val">0.0%</text>
+<text x="292" y="383" class="lab" text-anchor="end" data-tip="資料中心占 Electrification 的校準（FY2025、FY2026）低／高">資料中心占 Electrification 的校準低／高</text>
+<rect x="598.6" y="369" width="23.3" height="20" rx="2" fill="#257de0" data-tip="資料中心占 Electrification 的校準（FY2025、FY2026）低／高｜低案｜+3.1%"/>
+<rect x="575.3" y="369" width="23.3" height="20" rx="2" fill="#f47230" data-tip="資料中心占 Electrification 的校準（FY2025、FY2026）低／高｜高案｜−3.1%"/>
+<text x="626.8" y="383" class="val">+3.1%</text>
+<text x="570.3" y="383" class="val" text-anchor="end">−3.1%</text>
+<text x="292" y="413" class="lab" text-anchor="end" data-tip="Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2">Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2</text>
+<rect x="598.6" y="399" width="22.8" height="20" rx="2" fill="#f47230" data-tip="Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2｜高案｜+3.1%"/>
+<rect x="575.8" y="399" width="22.8" height="20" rx="2" fill="#257de0" data-tip="Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2｜低案｜−3.1%"/>
+<text x="626.4" y="413" class="val">+3.1%</text>
+<text x="570.8" y="413" class="val" text-anchor="end">−3.1%</text>
+<text x="292" y="443" class="lab" text-anchor="end" data-tip="公司與其他成本、沖銷 低／高">公司與其他成本、沖銷 低／高</text>
+<rect x="598.6" y="429" width="18.6" height="20" rx="2" fill="#f47230" data-tip="公司與其他成本、沖銷 低／高｜高案｜+2.5%"/>
+<rect x="580.0" y="429" width="18.6" height="20" rx="2" fill="#257de0" data-tip="公司與其他成本、沖銷 低／高｜低案｜−2.5%"/>
+<text x="622.1" y="443" class="val">+2.5%</text>
+<text x="575.0" y="443" class="val" text-anchor="end">−2.5%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項、其餘不動。上段（DCF 參數與權重）是閉式公式，下段（經營輸入）是整本重算的快照。圖上列變動最大的 14 項；括號內依序是低／高設定的結果，「0」代表該項只有單邊。</p><p class="src">來源：Sens 兩段。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，什麼必須是真的？</h2>
+<p class="take">現金流折現要成立，企業價值要放大到模型的 <b>1.67 倍</b>：等於 2027–2032 年平均營業利益率由 20.2% 提高到 33.6%，或 2027 年營收由 42.6 放大到 70.1 十億美元，或 WACC 由 10.0% 降到 6.1%。同業比較：現價是 12 個月後前瞻每股盈餘的 21.0 倍，同業中位數 18.9 倍。</p>
+<div class="tw"><table><thead><tr><th class="">一次只動一項</th><th class="n">模型基準</th><th class="n">現價隱含</th></tr></thead><tbody><tr><td class="">2027–2032 年平均營業利益率</td><td class="n">20.2%</td><td class="n">33.6%</td></tr><tr><td class="">2027 年營收（十億美元）</td><td class="n">42.6</td><td class="n">70.1</td></tr><tr><td class="">WACC</td><td class="n">10.0%</td><td class="n">6.1%</td></tr><tr><td class="">前瞻本益比（倍）</td><td class="n">18.9（同業）</td><td class="n">21.0</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>前三列是反解「基準情境現金流折現價值＝現價」，一次只動一項；第四列只看同業比較。</p><p class="src">來源：RevDCF 各節。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="t6">
+<div class="kind">表 5</div><h2>標準損益表（美國會計準則；2023–2025 年實績，2026–2032 年基準情境預估）</h2>
+<p class="take">營收 2025 年 33.2 → 2026 年 38.3 → 2028 年 45.9 → 2032 年 52.1 十億美元；營業利益率約 20% 上下持平。每股盈餘 2026 年 2.98、2028 年 3.91、2032 年 4.67 美元。</p>
+<div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026 預估</th><th class="n">2027 預估</th><th class="n">2028 預估</th><th class="n">2029 預估</th><th class="n">2030 預估</th><th class="n">2031 預估</th><th class="n">2032 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">32.2</td><td class="n">30.6</td><td class="n">33.2</td><td class="n">38.3</td><td class="n">42.6</td><td class="n">45.9</td><td class="n">47.6</td><td class="n">50.2</td><td class="n">51.9</td><td class="n">52.1</td></tr><tr><td class="">　電氣化</td><td class="n">—</td><td class="n">15.4</td><td class="n">17.4</td><td class="n">20.9</td><td class="n">24.1</td><td class="n">26.4</td><td class="n">27.0</td><td class="n">28.6</td><td class="n">29.4</td><td class="n">28.7</td></tr><tr><td class="">　　其中資料中心</td><td class="n">—</td><td class="n">—</td><td class="n">2.4</td><td class="n">4.6</td><td class="n">6.4</td><td class="n">7.2</td><td class="n">6.4</td><td class="n">6.7</td><td class="n">6.2</td><td class="n">4.3</td></tr><tr><td class="">　馬達驅動</td><td class="n">—</td><td class="n">7.8</td><td class="n">8.2</td><td class="n">9.2</td><td class="n">9.7</td><td class="n">10.3</td><td class="n">10.8</td><td class="n">11.3</td><td class="n">11.8</td><td class="n">12.3</td></tr><tr><td class="">　自動化</td><td class="n">—</td><td class="n">7.7</td><td class="n">8.1</td><td class="n">8.8</td><td class="n">9.4</td><td class="n">9.9</td><td class="n">10.4</td><td class="n">10.9</td><td class="n">11.4</td><td class="n">11.8</td></tr><tr><td class="">　毛利率</td><td class="n">34.8%</td><td class="n">39.2%</td><td class="n">41.1%</td><td class="n">40.2%</td><td class="n">40.5%</td><td class="n">40.5%</td><td class="n">40.5%</td><td class="n">40.5%</td><td class="n">40.5%</td><td class="n">40.5%</td></tr><tr><td class="">營業利益</td><td class="n">—</td><td class="n">4.7</td><td class="n">6.0</td><td class="n">7.4</td><td class="n">8.5</td><td class="n">9.3</td><td class="n">9.6</td><td class="n">10.2</td><td class="n">10.6</td><td class="n">10.6</td></tr><tr><td class="">　營業利益率</td><td class="n">—</td><td class="n">15.5%</td><td class="n">18.2%</td><td class="n">19.2%</td><td class="n">19.9%</td><td class="n">20.1%</td><td class="n">20.2%</td><td class="n">20.3%</td><td class="n">20.4%</td><td class="n">20.4%</td></tr><tr><td class="">稅後淨利（歸屬 ABB）</td><td class="n">3.75</td><td class="n">3.94</td><td class="n">4.73</td><td class="n">5.40</td><td class="n">6.38</td><td class="n">6.93</td><td class="n">7.20</td><td class="n">7.64</td><td class="n">7.93</td><td class="n">7.95</td></tr><tr><td class="">每股盈餘（美元）</td><td class="n">2.01</td><td class="n">2.13</td><td class="n">2.59</td><td class="n">2.98</td><td class="n">3.56</td><td class="n">3.91</td><td class="n">4.10</td><td class="n">4.40</td><td class="n">4.61</td><td class="n">4.67</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>「—」＝未拆分或未重編。資料中心營收是模型拆分（ABB 不揭露）。2026 年起不含 Robotics（停業單位）。</p><p class="src">來源：PL 情境 B。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（資料中心暴露）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>資料中心這塊有多大？之後往哪裡走？</h2>
+<p class="take">跟著 Wattonomics 走：配電＋UPS 設施支出 2028 年最高 97.3 十億美元，2032 年較高峰 −37%；ABB 份額約 7.5%，資料中心營收 2028 年最高 7.2、2032 年 −40%。<b>本庫對 AI 硬體年新增量偏空（Wattonomics 已下修），模型讀的正是下修後的 Wattonomics v0.4.0；對 ABB 的影響有限</b>：設施支出 ×0.8 只讓目標價變 −3.1%，但已足以跨過放空界線。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="143.0" y="34" width="567.0" height="302" class="fc"/>
+<text x="149.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">40</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">60</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">2030</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">2031</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">2032</text>
+<rect x="75.8" y="324.8" width="53.5" height="10.2" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2025｜2.43 十億美元"/>
+<rect x="75.8" y="169.8" width="53.5" height="153.0" rx="2" fill="#00b894" data-tip="其餘營收｜2025｜30.8 十億美元"/>
+<text x="102.5" y="162.8" class="val" text-anchor="middle">33.2</text>
+<rect x="156.8" y="313.9" width="53.5" height="21.1" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2026｜4.59 十億美元"/>
+<rect x="156.8" y="144.3" width="53.5" height="167.6" rx="2" fill="#00b894" data-tip="其餘營收｜2026｜33.7 十億美元"/>
+<text x="183.5" y="137.3" class="val" text-anchor="middle">38.3</text>
+<rect x="237.8" y="305.0" width="53.5" height="30.0" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2027｜6.36 十億美元"/>
+<rect x="237.8" y="122.5" width="53.5" height="180.5" rx="2" fill="#00b894" data-tip="其餘營收｜2027｜36.3 十億美元"/>
+<text x="264.5" y="115.5" class="val" text-anchor="middle">42.6</text>
+<rect x="318.8" y="300.8" width="53.5" height="34.2" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2028｜7.20 十億美元"/>
+<rect x="318.8" y="105.8" width="53.5" height="193.0" rx="2" fill="#00b894" data-tip="其餘營收｜2028｜38.7 十億美元"/>
+<text x="345.5" y="98.8" class="val" text-anchor="middle">45.9</text>
+<rect x="399.8" y="304.7" width="53.5" height="30.3" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2029｜6.42 十億美元"/>
+<rect x="399.8" y="97.4" width="53.5" height="205.3" rx="2" fill="#00b894" data-tip="其餘營收｜2029｜41.2 十億美元"/>
+<text x="426.5" y="90.4" class="val" text-anchor="middle">47.6</text>
+<rect x="480.8" y="303.5" width="53.5" height="31.5" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2030｜6.66 十億美元"/>
+<rect x="480.8" y="84.4" width="53.5" height="217.1" rx="2" fill="#00b894" data-tip="其餘營收｜2030｜43.5 十億美元"/>
+<text x="507.5" y="77.4" class="val" text-anchor="middle">50.2</text>
+<rect x="561.8" y="305.9" width="53.5" height="29.1" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2031｜6.17 十億美元"/>
+<rect x="561.8" y="75.6" width="53.5" height="228.3" rx="2" fill="#00b894" data-tip="其餘營收｜2031｜45.8 十億美元"/>
+<text x="588.5" y="68.6" class="val" text-anchor="middle">51.9</text>
+<rect x="642.8" y="315.4" width="53.5" height="19.6" rx="2" fill="#257de0" data-tip="ABB 資料中心營收｜2032｜4.29 十億美元"/>
+<rect x="642.8" y="74.6" width="53.5" height="238.8" rx="2" fill="#00b894" data-tip="其餘營收｜2032｜47.8 十億美元"/>
+<text x="669.5" y="67.6" class="val" text-anchor="middle">52.1</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">ABB 資料中心營收</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="68" class="lab">其餘營收</text>
+</svg><details class="fd"><summary>展開資料中心推導表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2025</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th><th class="n">2031</th><th class="n">2032</th></tr></thead><tbody><tr><td class="">Wattonomics 配電＋UPS 設施支出</td><td class="n">31.5</td><td class="n">63.7</td><td class="n">84.7</td><td class="n">97.3</td><td class="n">87.9</td><td class="n">92.4</td><td class="n">86.9</td><td class="n">61.3</td></tr><tr><td class="">ABB 份額</td><td class="n">7.7%</td><td class="n">7.2%</td><td class="n">7.5%</td><td class="n">7.4%</td><td class="n">7.3%</td><td class="n">7.2%</td><td class="n">7.1%</td><td class="n">7.0%</td></tr><tr><td class="">ABB 資料中心營收</td><td class="n">2.4</td><td class="n">4.6</td><td class="n">6.4</td><td class="n">7.2</td><td class="n">6.4</td><td class="n">6.7</td><td class="n">6.2</td><td class="n">4.3</td></tr><tr><td class="">占集團營收</td><td class="n">7.3%</td><td class="n">12.0%</td><td class="n">14.9%</td><td class="n">15.7%</td><td class="n">13.5%</td><td class="n">13.3%</td><td class="n">11.9%</td><td class="n">8.2%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>資料中心營收＝Wattonomics 配電＋UPS 設施支出（機櫃外的電力設備）× ABB 份額；2025、2026 年以資料中心占電氣化營收的比例校準 [Assumed]。Wattonomics 快照版本 Wattonomics v0.4.0。</p><p class="src">來源：PL 情境 B 第 80–83 列；In C 節。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 7</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.1.3；敏感度快照狀態 CURRENT；閉式公式核對差 0。股價是 2026-12-17 收盤，與價格檔最新一筆相同。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.1.3</td></tr><tr><td class="">敏感度快照</td><td class="n">CURRENT</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-17 收盤 68.52 瑞士法郎</td></tr><tr><td class="">匯率</td><td class="n">每美元 0.8359 瑞士法郎（模型註明不隨股價更新）</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>敏感度下段是建置時的快照，改輸入後須重跑。</p><p class="src">來源：README；Sens；In A 節；markets/prices/closes_latest.csv。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「中立」（可觀察）</h3><ul><li><b>往下（放空）</b>：加權目標價低於 51.39 瑞士法郎即是，只差 0.8%；股價再漲約 0.8% 也會變成放空。</li><li><b>往上（買進）</b>：加權目標價要到 85.65 瑞士法郎；單項敏感度都做不到。</li><li><b>每季可觀察</b>：電氣化在手訂單與資料中心訂單的說法、Operational EBITA 率、Wattonomics 對配電與 UPS 支出的下一版數字。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>匯率</b>沿用 2026-11-13 的每美元兌瑞士法郎；股價已換到最新，匯率未換。</li><li><b>資料中心占電氣化的校準</b>是假設；ABB 若揭露資料中心營收，應直接校準。</li><li><b>Wattonomics 快照</b>：模型讀的是 Wattonomics v0.4.0；Wattonomics 再改版時，資料中心營收與份額要一起重對。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>資料中心營收 ABB 不揭露，整塊是模型拆分。</li><li>同業本益比來自單一資料商彙整的賣方預估。</li><li>Robotics（停業單位）以估計價值另計，不在損益表內。</li></ul></div>
+<footer>資料：abb/dist/20261216_ABB個股模型_v0.1.3.xlsx（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

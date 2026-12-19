@@ -1,0 +1,2935 @@
+[
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 691.190002,
+  "source": "In!E110"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-18 收盤）",
+  "source": "In!B110"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 425.103201760472,
+  "source": "Val!B39"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.384969110475542,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B50"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 222.768268444361,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 627.438135076583,
+  "source": "Val!B150"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 764.245855958102,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 1165.03,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：27 位分析師平均 1,165.03（2026-10-23）",
+  "source": "Val!E41"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E121"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E116"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E117"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E118"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 368.190004050723,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 166.613217814095,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 145.023291610483,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.122205615985634,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.820989908136291,
+  "source": "Val!B149"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 28.1806926823831,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 27.1194844133787,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 376.34739305444,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.114691699578174,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.455508048488178,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 518.3925015,
+  "source": "本頁計算：In!E110 × 0.75"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 345.595001,
+  "source": "本頁計算：In!E110 × 0.5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收（Components）（情境 B） FY2025",
+  "value": 1.1163,
+  "source": "PL!C146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收（Components）（情境 B） FY2026",
+  "value": 2.0056,
+  "source": "PL!D146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收（Components）（情境 B） FY2027",
+  "value": 3.97772255203182,
+  "source": "PL!E146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收（Components）（情境 B） FY2028",
+  "value": 4.43563704748609,
+  "source": "PL!F146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收（Components）（情境 B） FY2029",
+  "value": 4.32957279105016,
+  "source": "PL!G146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 1.645,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 3.014,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 6.26344507870823,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 7.08319074444822,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 6.95574001006781,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 2.06,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 8.67,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 22.4876567875697,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 25.0248575222489,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 23.1228540246062,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.347,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.46,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.52,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.51,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.49,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件 ÷ 營收 FY2025（基準）",
+  "value": 0.6786018237082068,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件 ÷ 營收 FY2026（基準）",
+  "value": 0.66542800265428,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件 ÷ 營收 FY2027（基準）",
+  "value": 0.6350694389503905,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件 ÷ 營收 FY2028（基準）",
+  "value": 0.626220189109368,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件 ÷ 營收 FY2029（基準）",
+  "value": 0.622446035185831,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "元件營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": 1.2116259710241772,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 30.736417250109533,
+  "source": "本頁計算：In!E110 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": 1.886373416637705,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42%（相對基準）",
+  "value": -0.152816045884297,
+  "source": "Sens!B1057"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42% 的目標價",
+  "value": 360.1406113746822,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1057）"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：AI 光學市場 CY2027 起 ×1.2（相對基準）",
+  "value": 0.124014448398104,
+  "source": "Sens!C1058"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：AI 光學市場 CY2027 起 ×1.2 的目標價",
+  "value": 477.8221408390649,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C1058）"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 435.922445449016,
+  "source": "Sens!C29"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 415.985963990622,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 493.5070622012315,
+  "source": "本頁計算：In!E121 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.38496911047554183,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.4555080484881783,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：non-GAAP 毛利率 FY2027–FY2029 49／46／42% 上檔",
+  "value": -0.4789556991093714,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "營運單項：AI 光學市場 CY2027 起 ×1.2 上檔",
+  "value": -0.3086963939633709,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.3693160430740491,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.39815974943656385,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.28600376050978893,
+  "source": "本頁計算：目標價 ÷ In!E110 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.7405815697818383,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 32.3865882416306,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 14.2687601593875,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 12.3283860562345,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.687076880117591,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.585563837666383,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.556730885365783,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.46730999727232314,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.7589472976576779,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.7901831751170455,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.677703283033945,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "Coherent",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 31.2735187206578,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "Fabrinet",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 21.2434047640185,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Applied Optoelectronics",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 15.3849216216857,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "Ciena",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 28.1806926823831,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "Corning",
+  "source": "Val!A32"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 29.6805069016897,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-18",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 14.0535,
+  "source": "Val!B143"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 17.11775,
+  "source": "Val!B145"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B144"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.8209899081362912,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 低案",
+  "value": -0.288536061457092,
+  "source": "Sens!B1047"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "同業比較法的相對倍數調整係數 夾值下限 0.5／上限 2.0 高案",
+  "value": 1.05980568142995,
+  "source": "Sens!C1047"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.192968914217243,
+  "source": "Sens!B1048"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.362480856907217,
+  "source": "Sens!C1048"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 低案",
+  "value": 0.475966618172211,
+  "source": "Sens!B1049"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 高案",
+  "value": -0.475966618172211,
+  "source": "Sens!C1049"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "Lumentum 雷射有效份額 CY2027–CY2029 相對值 0.85／0.80／ 低案",
+  "value": -0.0669183430971025,
+  "source": "Sens!B1050"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "Lumentum 雷射有效份額 CY2027–CY2029 相對值 0.85／0.80／ 高案",
+  "value": 0.0455663375973074,
+  "source": "Sens!C1050"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "每模組雷射數 CY2027–CY2029 4.5／4.0／3.5 對 6 低案",
+  "value": -0.0873336623490122,
+  "source": "Sens!B1051"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "每模組雷射數 CY2027–CY2029 4.5／4.0／3.5 對 6 高案",
+  "value": 0.0778076403649837,
+  "source": "Sens!C1051"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "雷射平均單價 CY2027–CY2029 12／11／10 對 17／18／18 美元 低案",
+  "value": -0.104002307704136,
+  "source": "Sens!B1052"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "雷射平均單價 CY2027–CY2029 12／11／10 對 17／18／18 美元 高案",
+  "value": 0.0854849223887191,
+  "source": "Sens!C1052"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "光模組平均單價 CY2026–CY2029 低／高 低案",
+  "value": 0.00651218944824072,
+  "source": "Sens!B1053"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "光模組平均單價 CY2026–CY2029 低／高 高案",
+  "value": -0.0195158216135188,
+  "source": "Sens!C1053"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "光模組份額 CY2027–CY2029 相對值 0.80／0.70／0.60 對 1.2 低案",
+  "value": -0.0694152792418674,
+  "source": "Sens!B1054"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "光模組份額 CY2027–CY2029 相對值 0.80／0.70／0.60 對 1.2 高案",
+  "value": 0.0619210554461849,
+  "source": "Sens!C1054"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "OCS 每顆 TPU 營收 CY2027–CY2029 相對值 1.2／1.2／1.0  低案",
+  "value": -0.0607813220092821,
+  "source": "Sens!B1055"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "OCS 每顆 TPU 營收 CY2027–CY2029 相對值 1.2／1.2／1.0  高案",
+  "value": 0.0545938101648,
+  "source": "Sens!C1055"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "Lumentum 占 CPO 光學金額 CY2027–CY2029 10% 對 35／3 低案",
+  "value": -0.0647802730090392,
+  "source": "Sens!B1056"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "Lumentum 占 CPO 光學金額 CY2027–CY2029 10% 對 35／3 高案",
+  "value": 0.0520131610900487,
+  "source": "Sens!C1056"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "non-GAAP 毛利率 FY2027–FY2029 49／46／42% 對 54／54 低案",
+  "value": -0.152816045884297,
+  "source": "Sens!B1057"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "non-GAAP 毛利率 FY2027–FY2029 49／46／42% 對 54／54 高案",
+  "value": 0.0891711498061474,
+  "source": "Sens!C1057"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "AI 光學市場 CY2027 起 ×0.8／×1.2 低案",
+  "value": -0.123843221084573,
+  "source": "Sens!B1058"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "AI 光學市場 CY2027 起 ×0.8／×1.2 高案",
+  "value": 0.124014448398104,
+  "source": "Sens!C1058"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "日曆年上半年占全年 44%／50% 低案",
+  "value": -0.00244090913485695,
+  "source": "Sens!B1059"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "日曆年上半年占全年 44%／50% 高案",
+  "value": 0.00234676009214829,
+  "source": "Sens!C1059"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "電信與 DCI 營收年增 CY2027–CY2029 低／高 低案",
+  "value": -0.0370576768941662,
+  "source": "Sens!B1060"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "電信與 DCI 營收年增 CY2027–CY2029 低／高 高案",
+  "value": 0.0415111920023412,
+  "source": "Sens!C1060"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "工業雷射與 3D 感測年增 −5%／＋10% 低案",
+  "value": -0.00684021832199111,
+  "source": "Sens!B1061"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "工業雷射與 3D 感測年增 −5%／＋10% 高案",
+  "value": 0.00659687288347222,
+  "source": "Sens!C1061"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業費用成長對營收成長的彈性 0.1／0.6 低案",
+  "value": 0.0289651381493072,
+  "source": "Sens!B1062"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業費用成長對營收成長的彈性 0.1／0.6 高案",
+  "value": -0.0924473708451903,
+  "source": "Sens!C1062"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業費用額外占營收比 −1／＋2 個百分點 低案",
+  "value": 0.0255262537279974,
+  "source": "Sens!B1063"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業費用額外占營收比 −1／＋2 個百分點 高案",
+  "value": -0.0510525074559954,
+  "source": "Sens!C1063"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "non-GAAP 稅率 14%／19% 低案",
+  "value": 0.015810018600958,
+  "source": "Sens!B1064"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "non-GAAP 稅率 14%／19% 高案",
+  "value": -0.0158184068645054,
+  "source": "Sens!C1064"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業外淨收入 每年 0／0.08 十億美元 低案",
+  "value": -0.0166798441652913,
+  "source": "Sens!B1065"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營業外淨收入 每年 0／0.08 十億美元 高案",
+  "value": 0.00147168701940625,
+  "source": "Sens!C1065"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0254508637990456,
+  "source": "Sens!B1066"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0214471162110593,
+  "source": "Sens!C1066"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0357800751245667,
+  "source": "Sens!B1067"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0277157992513253,
+  "source": "Sens!C1067"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0343919944879578,
+  "source": "Sens!B1068"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.02687553048396,
+  "source": "Sens!C1068"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00155327304959352,
+  "source": "Sens!B1069"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00155327304959374,
+  "source": "Sens!C1069"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0151137281609799,
+  "source": "Sens!C1070"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00467308695065261,
+  "source": "Sens!B1071"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00467308695065249,
+  "source": "Sens!C1071"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0078812412019218,
+  "source": "Sens!B1072"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.005708025950108,
+  "source": "Sens!C1072"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B1073"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0157602625965865,
+  "source": "Sens!C1074"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "雷射份額流失（低） FY2028 每股盈餘相對基準",
+  "value": -0.0558909761936464,
+  "source": "Sens!L5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "雷射份額 高 FY2028 每股盈餘相對基準",
+  "value": 0.0337839625326768,
+  "source": "Sens!L6"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "每模組雷射數 低（矽光替代） FY2028 每股盈餘相對基準",
+  "value": -0.0804432823516178,
+  "source": "Sens!L7"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "雷射單價 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0987921798817423,
+  "source": "Sens!L8"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "雷射單價 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0708523989341143,
+  "source": "Sens!L9"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "光模組單價 高（模組數少） FY2028 每股盈餘相對基準",
+  "value": -0.0828744612813379,
+  "source": "Sens!L10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "光模組份額 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0528150648999993,
+  "source": "Sens!L11"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "光模組份額 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0528502220067495,
+  "source": "Sens!L12"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "OCS 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0510218965130628,
+  "source": "Sens!L13"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "OCS 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.051055165068782,
+  "source": "Sens!L14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "CPO 份額 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0785815394200818,
+  "source": "Sens!L15"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "CPO 份額 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0524274582093958,
+  "source": "Sens!L16"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "毛利率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.113054112175356,
+  "source": "Sens!L17"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "毛利率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0678324673052133,
+  "source": "Sens!L18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "AI 市場 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
+  "value": -0.125296144503217,
+  "source": "Sens!L19"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "AI 市場 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
+  "value": 0.125495537151317,
+  "source": "Sens!L20"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "上半年占比 44% FY2028 每股盈餘相對基準",
+  "value": -0.0106923177796667,
+  "source": "Sens!L21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖4",
+  "label": "營業費用率 +2pt FY2028 每股盈餘相對基準",
+  "value": -0.0452216448701421,
+  "source": "Sens!L22"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.035000000000332,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.28258833528608,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.316536080190971,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 4.77886517901831,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 4.30443321976561,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -84.4292823867161,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 2.06,
+  "source": "PL!C14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 8.67,
+  "source": "PL!D14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 22.7206058363854,
+  "source": "PL!E14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 31.6952150217134,
+  "source": "PL!F14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 39.0729710396768,
+  "source": "PL!G14"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 2.06,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 8.67,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 22.4876567875697,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 25.0248575222489,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 23.1228540246062,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 2.06,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 8.67,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 22.3711822631619,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 23.8335390102054,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 22.4986638828539,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 3.20873786407767,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 1.5937320400887778,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.11282637220262393,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": -0.0760045684956121,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 1.645,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 3.014,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 6.32180173137513,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 8.75520529297241,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 11.133934745505,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 1.645,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 3.014,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 6.23426675237478,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 6.78395829270926,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 6.78414309682372,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 1.3592,
+  "source": "PL!C220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 1.645,
+  "source": "PL!D220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 3.014,
+  "source": "PL!E220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 6.26344507870823,
+  "source": "PL!F220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 7.08319074444822,
+  "source": "PL!G220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 6.95574001006781,
+  "source": "PL!H220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 6.96504490257803,
+  "source": "PL!I220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 7.10900447059522,
+  "source": "PL!J220"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 0.9491,
+  "source": "PL!C222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 1.0735,
+  "source": "PL!D222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 1.6273,
+  "source": "PL!E222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 3.00645363777995,
+  "source": "PL!F222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 3.47076346477963,
+  "source": "PL!G222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 3.54742740513458,
+  "source": "PL!H222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 3.55217290031479,
+  "source": "PL!I222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 3.62559228000356,
+  "source": "PL!J222"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 0.4101,
+  "source": "PL!C223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 0.5715,
+  "source": "PL!D223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 1.3867,
+  "source": "PL!E223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 3.25699144092828,
+  "source": "PL!F223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 3.61242727966859,
+  "source": "PL!G223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 3.40831260493323,
+  "source": "PL!H223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 3.41287200226323,
+  "source": "PL!I223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 3.48341219059166,
+  "source": "PL!J223"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.30172160094173,
+  "source": "PL!C224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.34741641337386,
+  "source": "PL!D224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.460086264100863,
+  "source": "PL!E224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.52,
+  "source": "PL!F224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.51,
+  "source": "PL!G224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.49,
+  "source": "PL!H224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.49,
+  "source": "PL!I224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.49,
+  "source": "PL!J224"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 0.4177,
+  "source": "PL!C225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 0.4114,
+  "source": "PL!D225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 0.4897,
+  "source": "PL!E225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 0.610441338479722,
+  "source": "PL!F225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 0.628712649914568,
+  "source": "PL!G225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 0.628712649914568,
+  "source": "PL!H225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 0.724686369323889,
+  "source": "PL!I225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 0.835344698257483,
+  "source": "PL!J225"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": -0.0076,
+  "source": "PL!C226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 0.1601,
+  "source": "PL!D226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 0.897,
+  "source": "PL!E226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 2.64655010244856,
+  "source": "PL!F226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 2.98371462975402,
+  "source": "PL!G226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 2.77959995501866,
+  "source": "PL!H226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 2.68818563293935,
+  "source": "PL!I226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 2.64806749233418,
+  "source": "PL!J226"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": -0.00559152442613302,
+  "source": "PL!C227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0973252279635258,
+  "source": "PL!D227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.297611147976111,
+  "source": "PL!E227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.422539045076832,
+  "source": "PL!F227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.421238780290175,
+  "source": "PL!G227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.399612399398977,
+  "source": "PL!H227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.385953812292631,
+  "source": "PL!I227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.372494841336407,
+  "source": "PL!J227"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.0425,
+  "source": "PL!C228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.0152,
+  "source": "PL!D228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 0.0399,
+  "source": "PL!E228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.07351377245509,
+  "source": "PL!F228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.07351377245509,
+  "source": "PL!G228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.07351377245509,
+  "source": "PL!H228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.07351377245509,
+  "source": "PL!I228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": 0.07351377245509,
+  "source": "PL!J228"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 0.0349,
+  "source": "PL!C229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 0.1753,
+  "source": "PL!D229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 0.9369,
+  "source": "PL!E229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 2.72006387490365,
+  "source": "PL!F229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 3.05722840220911,
+  "source": "PL!G229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 2.85311372747375,
+  "source": "PL!H229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 2.76169940539444,
+  "source": "PL!I229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 2.72158126478927,
+  "source": "PL!J229"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 0.0051,
+  "source": "PL!C230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 0.0289,
+  "source": "PL!D230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 0.1546,
+  "source": "PL!E230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 0.448810539359102,
+  "source": "PL!F230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 0.504442686364504,
+  "source": "PL!G230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 0.470763765033169,
+  "source": "PL!H230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 0.455680401890082,
+  "source": "PL!I230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 0.449060908690229,
+  "source": "PL!J230"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 0.0298,
+  "source": "PL!C231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 0.1464,
+  "source": "PL!D231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 0.7823,
+  "source": "PL!E231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 2.27125333554454,
+  "source": "PL!F231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 2.55278571584461,
+  "source": "PL!G231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 2.38234996244058,
+  "source": "PL!H231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 2.30601900350435,
+  "source": "PL!I231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 2.27252035609904,
+  "source": "PL!J231"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2024",
+  "value": 67.7,
+  "source": "PL!C233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2025",
+  "value": 71.2,
+  "source": "PL!D233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2026",
+  "value": 90.2,
+  "source": "PL!E233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2027",
+  "value": 101.0,
+  "source": "PL!F233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2028",
+  "value": 102.01,
+  "source": "PL!G233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2029",
+  "value": 103.0301,
+  "source": "PL!H233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2030",
+  "value": 104.060401,
+  "source": "PL!I233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2031",
+  "value": 105.10100501,
+  "source": "PL!J233"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 0.44,
+  "source": "PL!C234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 2.06,
+  "source": "PL!D234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 8.67,
+  "source": "PL!E234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 22.4876567875697,
+  "source": "PL!F234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 25.0248575222489,
+  "source": "PL!G234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 23.1228540246062,
+  "source": "PL!H234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 22.1603893637153,
+  "source": "PL!I234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 21.622251432161,
+  "source": "PL!J234"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 1.645,
+  "source": "PL!C18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 3.014,
+  "source": "PL!D18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 6.26344507870823,
+  "source": "PL!E18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 7.08319074444822,
+  "source": "PL!F18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 6.95574001006781,
+  "source": "PL!G18"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件營收（Components）（情境 B） FY2025",
+  "value": 1.1163,
+  "source": "PL!C146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件營收（Components）（情境 B） FY2026",
+  "value": 2.0056,
+  "source": "PL!D146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件營收（Components）（情境 B） FY2027",
+  "value": 3.97772255203182,
+  "source": "PL!E146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件營收（Components）（情境 B） FY2028",
+  "value": 4.43563704748609,
+  "source": "PL!F146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件營收（Components）（情境 B） FY2029",
+  "value": 4.32957279105016,
+  "source": "PL!G146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統營收（Systems）（情境 B） FY2025",
+  "value": 0.5287,
+  "source": "PL!C147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統營收（Systems）（情境 B） FY2026",
+  "value": 1.0084,
+  "source": "PL!D147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統營收（Systems）（情境 B） FY2027",
+  "value": 2.28572252667641,
+  "source": "PL!E147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統營收（Systems）（情境 B） FY2028",
+  "value": 2.64755369696213,
+  "source": "PL!F147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統營收（Systems）（情境 B） FY2029",
+  "value": 2.62616721901765,
+  "source": "PL!G147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件（雷射晶片等） 營收變動 FY2026→FY2028（基準）",
+  "value": 2.4300370474860897,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統（光模組、OCS 等） 營收變動 FY2026→FY2028（基準）",
+  "value": 1.63915369696213,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": 4.069190744448219,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "元件（雷射晶片等） 占營收（2028，基準）",
+  "value": 0.626220189109368,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖6",
+  "label": "系統（光模組、OCS 等） 占營收（2028，基準）",
+  "value": 0.37377981089063195,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 1.645,
+  "source": "PL!C5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 3.014,
+  "source": "PL!D5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 6.32180173137513,
+  "source": "PL!E5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 8.75520529297241,
+  "source": "PL!F5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 11.133934745505,
+  "source": "PL!G5"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 1.645,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 3.014,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 6.23426675237478,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 6.78395829270926,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 6.78414309682372,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 A） FY2025",
+  "value": 1.1163,
+  "source": "PL!C94"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 A） FY2026",
+  "value": 2.0056,
+  "source": "PL!D94"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 A） FY2027",
+  "value": 4.04981388663285,
+  "source": "PL!E94"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 A） FY2028",
+  "value": 5.57197169171061,
+  "source": "PL!F94"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 A） FY2029",
+  "value": 7.03569511988746,
+  "source": "PL!G94"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 B） FY2025",
+  "value": 1.1163,
+  "source": "PL!C146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 B） FY2026",
+  "value": 2.0056,
+  "source": "PL!D146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 B） FY2027",
+  "value": 3.97772255203182,
+  "source": "PL!E146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 B） FY2028",
+  "value": 4.43563704748609,
+  "source": "PL!F146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 B） FY2029",
+  "value": 4.32957279105016,
+  "source": "PL!G146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 C） FY2025",
+  "value": 1.1163,
+  "source": "PL!C198"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 C） FY2026",
+  "value": 2.0056,
+  "source": "PL!D198"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 C） FY2027",
+  "value": 3.94167688473131,
+  "source": "PL!E198"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 C） FY2028",
+  "value": 4.20880627291402,
+  "source": "PL!F198"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 8",
+  "label": "元件營收（Components）（情境 C） FY2029",
+  "value": 4.13589366317903,
+  "source": "PL!G198"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 A） FY2025",
+  "value": 0.5287,
+  "source": "PL!C95"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 A） FY2026",
+  "value": 1.0084,
+  "source": "PL!D95"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 A） FY2027",
+  "value": 2.27198784474228,
+  "source": "PL!E95"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 A） FY2028",
+  "value": 3.1832336012618,
+  "source": "PL!F95"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 A） FY2029",
+  "value": 4.09823962561759,
+  "source": "PL!G95"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 B） FY2025",
+  "value": 0.5287,
+  "source": "PL!C147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 B） FY2026",
+  "value": 1.0084,
+  "source": "PL!D147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 B） FY2027",
+  "value": 2.28572252667641,
+  "source": "PL!E147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 B） FY2028",
+  "value": 2.64755369696213,
+  "source": "PL!F147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 B） FY2029",
+  "value": 2.62616721901765,
+  "source": "PL!G147"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 C） FY2025",
+  "value": 0.5287,
+  "source": "PL!C199"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 C） FY2026",
+  "value": 1.0084,
+  "source": "PL!D199"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 C） FY2027",
+  "value": 2.29258986764347,
+  "source": "PL!E199"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 C） FY2028",
+  "value": 2.57515201979523,
+  "source": "PL!F199"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 9",
+  "label": "系統營收（Systems）（情境 C） FY2029",
+  "value": 2.64824943364469,
+  "source": "PL!G199"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.347,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.46,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.52,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.51,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.49,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.347,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.46,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.52,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.51,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.49,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.347,
+  "source": "PL!C36"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.46,
+  "source": "PL!D36"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.52,
+  "source": "PL!E36"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.51,
+  "source": "PL!F36"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.49,
+  "source": "PL!G36"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）",
+  "source": "PL!A60"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85；網通 CPO 情境 B",
+  "source": "PL!A112"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：CY2028–29 顆數 ×0.6；網通 CPO 情境 C（替代慢）",
+  "source": "PL!A164"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘對照 共識",
+  "value": 21.79,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘 模型基準 共識",
+  "value": 22.4876567875697,
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘差距（基準）共識",
+  "value": 0.0320172917654773,
+  "source": "Recon!F6"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘對照 共識（單一來源）",
+  "value": 23.6,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘 模型基準 共識（單一來源）",
+  "value": 25.0248575222489,
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘差距（基準）共識（單一來源）",
+  "value": 0.0603753187393601,
+  "source": "Recon!F7"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘對照 公司揭露 8.67",
+  "value": 8.67,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘 模型基準 公司揭露 8.67",
+  "value": 8.67,
+  "source": "Recon!E21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表6",
+  "label": "FY2026 每股盈餘差距（基準）公司揭露 8.67",
+  "value": 0.0,
+  "source": "Recon!F21"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 13.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 1.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "元件營收（Components）（情境 B） FY2025",
+  "value": 1.1163,
+  "source": "PL!C146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "元件營收（Components）（情境 B） FY2026",
+  "value": 2.0056,
+  "source": "PL!D146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "元件營收（Components）（情境 B） FY2027",
+  "value": 3.97772255203182,
+  "source": "PL!E146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "元件營收（Components）（情境 B） FY2028",
+  "value": 4.43563704748609,
+  "source": "PL!F146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "元件營收（Components）（情境 B） FY2029",
+  "value": 4.32957279105016,
+  "source": "PL!G146"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2025",
+  "value": 2.06,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2026",
+  "value": 8.67,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2027",
+  "value": 22.4876567875697,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2028",
+  "value": 25.0248575222489,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2029",
+  "value": 23.1228540246062,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "AI 相關營收（情境 B） FY2027",
+  "value": 5.03496933597203,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "AI 相關營收（情境 B） FY2028",
+  "value": 5.76624009444822,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "AI 相關營收（情境 B） FY2029",
+  "value": 5.50418552806781,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "Marvell 現價",
+  "value": 175.199997,
+  "source": "mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx In!E150"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "合併條件換算的每股價值（4.5 股 Marvell）",
+  "value": 788.3999865,
+  "source": "本頁計算：4.5 × Marvell 現價"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2025",
+  "value": 2.06,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2026",
+  "value": 8.67,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2027",
+  "value": 22.4876567875697,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2028",
+  "value": 25.0248575222489,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "EPS（non-GAAP）（情境 B） FY2029",
+  "value": 23.1228540246062,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
+  "value": 30.736417250109533,
+  "source": "本頁計算：In!E110 ÷ PL 摘要 EPS"
+ },
+ {
+  "page": "Lumentum",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.677703283033945,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

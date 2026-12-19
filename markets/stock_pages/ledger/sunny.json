@@ -2,9 +2,9 @@
  {
   "page": "舜宇光學",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 65.699997,
-  "source": "Yahoo Finance 日線 2382.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 66.699997,
+  "source": "Yahoo Finance 日線 2382.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "舜宇光學",
@@ -122,14 +122,14 @@
   "page": "舜宇光學",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.5533851472014832,
+  "value": 0.5300960135122945,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "舜宇光學",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.12307687179487181,
+  "value": 0.14017088888888884,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {

@@ -2,9 +2,9 @@
  {
   "page": "Samsung SDI",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 485500.0,
-  "source": "Yahoo Finance 日線 006400.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 470000.0,
+  "source": "Yahoo Finance 日線 006400.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "Samsung SDI",
@@ -122,14 +122,14 @@
   "page": "Samsung SDI",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.41705746789554266,
+  "value": -0.39783276736869355,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Samsung SDI",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.20621118012422368,
+  "value": 0.16770186335403725,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -1970,7 +1970,7 @@
   "page": "Samsung SDI",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 24.503939194878747,
+  "value": 23.72163011656645,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
