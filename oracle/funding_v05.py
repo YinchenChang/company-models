@@ -10,9 +10,10 @@ from openpyxl.styles import Font, PatternFill
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7")
-PER = ["FY27 Q2–Q4", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032"]     # 欄 D..I（與 CF 頁瀑布同欄）
+PER = ["FY27 Q3–Q4", "FY2028", "FY2029", "FY2030", "FY2031", "FY2032"]     # 欄 D..I（與 CF 頁瀑布同欄；v0.6.0 首期改 Q3–Q4）
+PER_DEBT = ["FY27 剩餘（Q1 10-Q 口徑：2026-09～2027-05）"] + PER[1:]   # v0.6.0：債務到期表仍為 Q1 10-Q 快照（待 Q2 10-Q）
 PC = "DEFGHI"
-# 各期起訖日（會計年度 6 月～5 月；首期自評價日次日起）
+# 各期起訖日（會計年度 6 月～5 月；首期自 Q1 評價日次日起——只用於 Debt 頁到期表，仍為 Q1 10-Q 口徑）
 PDATE = [((2026, 9, 1), (2027, 5, 31))] + [((y - 1, 6, 1), (y, 5, 31)) for y in range(2028, 2033)]
 
 
@@ -34,7 +35,8 @@ def add_funding_sheets(ctx):
     F = json.load(open(os.path.join(HERE, "data", "funding_facts_v05.json"), encoding="utf-8"))
     rev = ctx.get("REV5")
     out = {}
-    thc = lambda i: "D" if i == 0 else tc(2027 + i)          # Thesis 欄：D＝FY27 Q2–Q4；F..J＝FY2028..FY2032
+    thc = lambda i: "D" if i == 0 else tc(2027 + i)          # Thesis 欄：D＝FY27 Q3–Q4；F..J＝FY2028..FY2032
+    F2 = json.load(open(os.path.join(HERE, "data", "oracle_facts_20261215.json"), encoding="utf-8"))   # v0.6.0：Q2 RPO 分桶
     QREV = _find(wb["Q"], "合併營收（公司揭露）")
 
     NCOL = {"Debt": 11, "Lease": 11, "RPO": 11, "Sites": 7, "Fund": 10}
@@ -49,7 +51,7 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ Debt
     D = wb.create_sheet("Debt")
-    D["A1"] = "Debt — 債務逐檔、到期表與再融資備忘（收支模組）。藍字＝申報數字；黑字＝公式。金額十億美元。資料截至 FY27Q1 10-Q（2026-08-31）＋2026-11-04 交割的五檔新票據（In 頁 I2 節）。"
+    D["A1"] = "Debt — 債務逐檔、到期表與再融資備忘（收支模組）。藍字＝申報數字；黑字＝公式。金額十億美元。逐檔與到期表仍為 FY27Q1 10-Q（2026-08-31）口徑＋2026-11-04 交割的五檔新票據（In 頁 I2 節）；Q2 10-Q 逐檔明細尚未補入（面額合計 134.9 已記入事實總帳 debt.face.fy27q2，待下版）。CF 頁借款改用 Q2 新聞稿帳面 debt_q2。"
     D["A2"] = "基準口徑（v0.4.7 起不變）：到期借款以原利率展延，所以排程還本不進 CF 頁的融資需求。本頁列出逐檔到期與「若以新債利率 r_new 再融資」的增額利息，作為再融資壓力的備忘；是否改進基準為判斷題。"
     _hdr(D, 4, ["工具", "類別", "到期（月底）", "票面／有效利率", "本金（2026-08-31）", "年化利息", "來源與標記"])
     r0 = 5; ins = F["debt"]["instruments"]
@@ -68,10 +70,10 @@ def add_funding_sheets(ctx):
     put(D, rT, "合計（2026-08-31 面額）", None, {"E": f"=SUM(E{r0}:E{r1})", "F": f"=SUM(F{r0}:F{r1})"}, bold=True)
     D.cell(rT, 7, F["debt"]["note"])
     put(D, rT + 1, "加權有效利率", None, {"D": f"=F{rT}/E{rT}"}, "0.000%")
-    put(D, rT + 2, "對照：In 頁借款本金 debt_q1（CF 頁利息與槓桿用）", None, {"E": "=debt_q1"})
-    put(D, rT + 3, "差異：逐檔合計 − debt_q1（面額與 In 頁取值的差；不影響基準）", None, {"E": f"=E{rT}-E{rT+2}"})
-    put(D, rT + 4, "對照：In 頁既有借款平均利率 r_old（Q1 利息費用年化 ÷ 本金）", None, {"D": "=r_old"}, "0.000%",
-        note="逐檔票面加權高於 r_old（一年約差 0.3）：Q1 利息費用是損益口徑，可能扣除資本化利息並含其他項目；基準利息用 r_old（v0.4.7 起），本頁不改基準 [Derived]")
+    put(D, rT + 2, "對照：In 頁 Q2 末借款帳面扣 2026-11 新票據（debt_q2 − ex_nt_par；CF 頁利息與槓桿用）", None, {"E": "=debt_q2-ex_nt_par"})
+    put(D, rT + 3, "差異：逐檔合計（Q1 面額）− 上列（Q2 帳面；含 Q2 還款與短期融資變動；不影響基準）", None, {"E": f"=E{rT}-E{rT+2}"})
+    put(D, rT + 4, "對照：In 頁既有借款平均利率 r_old（Q2 利息費用扣新票據 26 天後年化 ÷ 既有借款）", None, {"D": "=r_old"}, "0.000%",
+        note="逐檔票面加權高於 r_old：利息費用是損益口徑，可能扣除資本化利息並含其他項目；基準利息用 r_old（v0.4.7 起；v0.6.0 改以 Q2 計），本頁不改基準 [Derived]")
     # 新票據
     rn = rT + 7
     D.cell(rn - 1, 1, "2026-11-04 交割的五檔優先無擔保票據（In 頁 I2 節；到期月日找不到，暫列各到期年的 11 月 [Assumed]）").font = BOLD
@@ -90,6 +92,7 @@ def add_funding_sheets(ctx):
     put(D, n1 + 2, "檢查：新票據合計 − In 頁 ex_nt_par（應為 0）", None, {"E": f"=E{n1+1}-ex_nt_par"})
     # 強制轉換特別股
     rm = n1 + 5
+    D.cell(rm - 2, 1, "備忘（v0.6.0）：供應商融資約 25（Q2 新聞稿「遞延前期現金支出約 110」中的一項；類負債，不進淨借款、槓桿與瀑布，判斷題 J4）"); c = D.cell(rm - 2, 5, "=fd_vf"); c.number_format = "#,##0.0"
     D.cell(rm - 1, 1, "強制轉換特別股（權益，不列入借款；股數已在 In 頁 mcps_sh、股利在 pref27–pref29）").font = BOLD
     _hdr(D, rm, ["工具", "清算價", "股利率", "強制轉換日", "轉換價下限", "", "來源與標記"])
     for i, cv in enumerate(F["debt"]["mcps"]):
@@ -99,7 +102,7 @@ def add_funding_sheets(ctx):
     # 到期表
     rl = rm + 5
     D.cell(rl - 1, 1, "到期表（會計年度）：逐檔推得 vs 10-Q 申報").font = BOLD
-    _hdr(D, rl, ["項目", "單位", ""] + PER + ["FY2033 以後", "說明"])
+    _hdr(D, rl, ["項目", "單位", ""] + PER_DEBT + ["FY2033 以後", "說明"])
     def sumifs(col, lo, hi, a, b):
         return f'SUMIFS({col}{a}:{col}{b},C{a}:C{b},">="&DATE({lo[0]},{lo[1]},{lo[2]}),C{a}:C{b},"<="&DATE({hi[0]},{hi[1]},{hi[2]}))'
     L = {}
@@ -127,7 +130,7 @@ def add_funding_sheets(ctx):
         note="到 FY2032 年底，利息費用每年比基準多這個金額（稅前）")
     rs = L["cum"] + 2
     S = {"mat5": rs, "cum32": rs + 1, "eps": rs + 2}
-    put(D, S["mat5"], "FY27 Q2–Q4 至 FY2031 排程還本合計", "US$B", {"D": f"=SUM(D{L['tot']}:H{L['tot']})"}, bold=True)
+    put(D, S["mat5"], "FY27 剩餘（Q1 口徑）至 FY2031 排程還本合計", "US$B", {"D": f"=SUM(D{L['tot']}:H{L['tot']})"}, bold=True)
     put(D, S["cum32"], "FY2032 年底累計新增年化利息（稅前）", "US$B", {"D": f"=I{L['cum']}"})
     put(D, S["eps"], "　折合情境 B 的 FY2032 每股稅後影響", "US$／股", {"D": f"=-I{L['cum']}*(1-etr)/CF!I{CR['B']['shd']}"}, "0.00",
         note="＝−累計新增年化利息 ×（1 − 有效稅率）÷ 情境 B FY2032 稀釋股數；只是量級備忘，未進 EPS 與目標價")
@@ -138,27 +141,28 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ Lease
     Ls = wb.create_sheet("Lease")
-    Ls["A1"] = "Lease — 租賃到期表與未起租承諾（收支模組）。藍字＝申報數字（10-Q FY27Q1 附註 6；v0.3.1 事實總帳）。金額十億美元、未折現。"
-    Ls["A2"] = "在帳租賃付款表依 10-Q 的會計年度分欄（v0.3.1 標成曆年；債務到期表已逐檔確認為會計年度，租賃表無逐筆資料可驗證 [Derived]）。未起租 288 的起租路徑三情境相同（合約性，不隨 MW 縮放）；FY2030 起情境 A、B 的租金另含超過已簽範圍的新租約，所以「尚未支付」列 A、B 混入新租約，純 288 部分以情境 C 為準。融資租賃本金償還在 GAAP 屬融資活動，模型的自由現金流與 Fund 頁用途未單獨扣除（v0.4.7 起的設計）。"
+    Ls["A1"] = "Lease — 租賃到期表與未起租承諾（收支模組）。藍字＝申報數字（v0.6.2 起為 10-Q FY27Q2〔2026-11-30〕附註 Leases；data/funding_facts_v05.json，Q1 值保留為 *_fy27q1）。金額十億美元、未折現。"
+    Ls["A2"] = "在帳租賃付款表依 10-Q 的會計年度分欄（v0.3.1 標成曆年；債務到期表已逐檔確認為會計年度，租賃表無逐筆資料可驗證 [Derived]）。Q2 已起租 lease_c2（288 → 263 的淨減少）與未起租 263（FY27Q3 起）的起租路徑三情境相同（合約性，不隨 MW 縮放）；FY2030 起情境 A、B 的租金另含超過已簽範圍的新租約，所以「尚未支付」列 A、B 混入新租約，純已簽部分以情境 C 為準。融資租賃本金償還在 GAAP 屬融資活動，模型的自由現金流與 Fund 頁用途未單獨扣除（v0.4.7 起的設計）。"
     _hdr(Ls, 4, ["項目", "單位", ""] + PER[:5] + ["其後", "", "說明"])
     op, fn = F["leases"]["operating"], F["leases"]["finance"]
     put(Ls, 5, "在帳營業租賃付款", "US$B", {c: op[i] for i, c in enumerate("DEFGHI")}, blue=True, note="I 欄＝FY2032 以後合計")
     put(Ls, 6, "在帳融資租賃付款", "US$B", {c: fn[i] for i, c in enumerate("DEFGHI")}, blue=True)
     put(Ls, 7, "在帳租賃付款合計（未折現）", "US$B", {c: f"={c}5+{c}6" for c in "DEFGHI"}, bold=True)
-    put(Ls, 8, "在帳租賃未折現付款總額", "US$B", {"D": "=SUM(D7:I7)"}, note="對照 10-Q 揭露 63.245")
-    put(Ls, 9, "檢查：付款總額 − 申報 63.245（應為 0）", "US$B", {"D": f"=D8-{F['leases']['facts']['onBal']}"})
-    put(Ls, 10, "在帳租賃負債（現值，FY27Q1 末；In 頁 lease_on）", "US$B", {"D": "=lease_on"})
+    put(Ls, 8, "在帳租賃未折現付款總額", "US$B", {"D": "=SUM(D7:I7)"}, note="對照 10-Q 揭露 " + str(F["leases"]["facts"]["onBal"]) + "（Q2 10-Q；Q1 為 63.245）")
+    put(Ls, 9, "檢查：付款總額 − 申報 " + str(F["leases"]["facts"]["onBal"]) + "（應為 0）", "US$B", {"D": f"=D8-{F['leases']['facts']['onBal']}"})
+    put(Ls, 10, "在帳租賃負債（現值，FY27Q2 末；In 頁 lease_on）", "US$B", {"D": "=lease_on"})
     put(Ls, 12, "未起租租賃承諾（未折現；In 頁 lease_unc）", "US$B", {"D": "=lease_unc"}, bold=True, note=F["leases"]["uncommenced_note"])
+    put(Ls, 13, "Q2 已起租（288 → 263 淨減少；In 頁 lease_c2）", "US$B", {"D": "=lease_c2"}, note="淨額推論：Q2 起租額 − Q2 新簽未起租額，視為下限（判斷題 L1）")
     _hdr(Ls, 14, ["未起租租約的現金租金路徑（Thesis 頁「AI 機房租金」）", "單位", ""] + PER + ["", "說明"])
     LR = {}
     r = 15
     for s in SC:
         T = TR[s]
         LR[s] = {"rent": r, "sum": r + 1, "tail": r + 2, "ratio": r + 3, "liab": r + 4, "permw": r + 5}
-        put(Ls, r, f"情境 {s}：AI 機房租金（未起租 288 依序起租＋超過已簽範圍的新租約）", "US$B", {c: f"=Thesis!{thc(i)}{T['rent']}" for i, c in enumerate(PC)}, bold=True)
-        put(Ls, r + 1, "　FY27 Q2–Q4 至 FY2032 合計", "US$B", {"D": f"=SUM(D{r}:I{r})"})
-        put(Ls, r + 2, "　模型期後尚未支付（288 − 合計；負值＝已含新租約）", "US$B", {"D": f"=lease_unc-D{r+1}"})
-        put(Ls, r + 3, "　模型期內支付 ÷ 承諾總額", "%", {"D": f"=D{r+1}/lease_unc"}, "0.0%")
+        put(Ls, r, f"情境 {s}：AI 機房租金（Q2 已起租＋未起租 263 自 FY27Q3 依序起租＋超過已簽範圍的新租約）", "US$B", {c: f"=Thesis!{thc(i)}{T['rent']}" for i, c in enumerate(PC)}, bold=True)
+        put(Ls, r + 1, "　FY27 Q3–Q4 至 FY2032 合計", "US$B", {"D": f"=SUM(D{r}:I{r})"})
+        put(Ls, r + 2, "　模型期後尚未支付（已簽 lease_unc＋lease_c2 − H1 租金 − 合計；負值＝已含新租約）", "US$B", {"D": f"=lease_unc+lease_c2-Thesis!C{T['rent']}-D{r+1}"})
+        put(Ls, r + 3, "　模型期內支付 ÷ 承諾總額（lease_unc＋lease_c2）", "%", {"D": f"=D{r+1}/(lease_unc+lease_c2)"}, "0.0%")
         put(Ls, r + 4, "　租賃負債（在帳＋已起租的未起租租約現值，期末；CF 頁）", "US$B", {c: f"=CF!{c}{CR[s]['lease']}" for c in PC}, "#,##0.0")
         put(Ls, r + 5, "　模型每 MW 年租金（（在帳年租金＋AI 機房租金）÷ 平均已連網 MW）", "US$M／MW·年",
             {c: f"=(rent_on*CF!{c}{CR[s]['L']}+{c}{r})/Thesis!{thc(i)}{T['avg']}/CF!{c}{CR[s]['L']}*1000" for i, c in enumerate(PC)}, "0.00",
@@ -197,11 +201,11 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ RPO
     Rp = wb.create_sheet("RPO")
-    Rp["A1"] = "RPO — 合約排程 vs 模型交付（收支模組）。RPO 664（FY27Q1 末）含全公司合約（OCI、SaaS、支援等），所以先與模型合併營收比，再扣掉非 OCI 營收推出「須由 OCI 認列」的下限，與模型 OCI 營收比。"
-    Rp["A2"] = "與 v0.3.1 的差別：v0.3.1 直接拿全部排程 RPO 對算力容量上限，瓶頸金額偏高；本頁改為同口徑比較。排程權重沿用 v0.3.1（10-Q 分桶：≤12 個月 13%、13–36 個月 37%、37–60 個月 34%、其後 16%，桶內平均分攤 [Derived]）。RPO 排程不驅動營收（營收由 MW 驅動），本頁是命題的檢查。"
+    Rp["A1"] = "RPO — 合約排程 vs 模型交付（收支模組）。RPO 638（FY27Q2 末；Q1 末 664）含全公司合約（OCI、SaaS、支援等），所以先與模型合併營收比，再扣掉非 OCI 營收推出「須由 OCI 認列」的下限，與模型 OCI 營收比。"
+    Rp["A2"] = "與 v0.3.1 的差別：v0.3.1 直接拿全部排程 RPO 對算力容量上限，瓶頸金額偏高；本頁改為同口徑比較。排程權重（v0.6.1）：Q2 10-Q 四段 ≤12 個月 15%、13–36 個月 39%、37–60 個月 33%、其後 13%，桶內平均分攤 [Derived]。RPO 排程不驅動營收（營收由 MW 驅動），本頁是命題的檢查。"
     _hdr(Rp, 4, ["項目", "單位", ""] + PER[:5] + ["", "", "說明"])
-    w = F["rpo"]["bucketWeights"]
-    put(Rp, 5, "排程權重（占 FY27Q1 末 RPO）", "%", {c: w[i] for i, c in enumerate("DEFGH")}, "0.000%", blue=True, note="FY27 Q2–Q4＝≤12 個月桶 × 9/12；其餘依桶內月數平均（v0.3.1 rpo.bucketWeights）")
+    w = F2["rpo"]["bucketWeights"]
+    put(Rp, 5, "排程權重（占 FY27Q2 末 RPO）", "%", {c: w[i] for i, c in enumerate("DEFGH")}, "0.000%", blue=True, note=F2["rpo"]["weightNote"])
     put(Rp, 6, "排程 RPO 認列（全公司合約）", "US$B", {c: f"=rpo*{c}5" for c in "DEFGH"}, bold=True)
     put(Rp, 7, "五期合計 ÷ RPO", "%", {"D": "=SUM(D6:H6)/rpo"}, "0.0%", note="其餘在 FY2032 以後認列")
     RR = {}
@@ -212,7 +216,7 @@ def add_funding_sheets(ctx):
         k = {n: r + 1 + i for i, n in enumerate(["rev", "oci", "ai", "non", "cov", "impl", "gap", "gaphi", "cum", "b0", "b1", "dbl"])}
         RR[s] = k
         pl = lambda i: "DEFGH"[i]
-        put(Rp, k["rev"], "模型合併營收（期間）", "US$B", {"D": f"=PL!D{P['rev']}-Q!I{QREV}", **{c: f"=PL!{c}{P['rev']}" for c in "EFGH"}}, note="FY27 Q2–Q4＝全年 − Q1 實績")
+        put(Rp, k["rev"], "模型合併營收（期間）", "US$B", {"D": f"=PL!D{P['rev']}-Q!H{QREV}-Q!I{QREV}", **{c: f"=PL!{c}{P['rev']}" for c in "EFGH"}}, note="FY27 Q3–Q4＝全年 − H1 實績")
         put(Rp, k["oci"], "　其中 OCI 營收（含非 AI）", "US$B", {c: f"=Thesis!{thc(i)}{T['oci']}" for i, c in enumerate("DEFGH")})
         put(Rp, k["ai"], "　　其中 OCI AI 算力營收（MW 驅動）", "US$B", {c: f"=Thesis!{thc(i)}{T['rev']}" for i, c in enumerate("DEFGH")})
         put(Rp, k["non"], "　非 OCI 營收（SaaS、授權、支援、硬體、服務）", "US$B", {c: f"={c}{k['rev']}-{c}{k['oci']}" for c in "DEFGH"})
@@ -234,19 +238,19 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ Fund
     Fu = wb.create_sheet("Fund")
-    Fu["A1"] = "Fund — 資金來源、用途與融資瀑布（收支模組；收支型個股的主頁）。全部引用 CF 頁，同一組現金數字換成「來源／用途／缺口／融資」的排法；首期 FY27 Q2–Q4 自 Q1 末（2026-08-31）現金起算。金額十億美元。"
+    Fu["A1"] = "Fund — 資金來源、用途與融資瀑布（收支模組；收支型個股的主頁）。全部引用 CF 頁，同一組現金數字換成「來源／用途／缺口／融資」的排法；首期 FY27 Q3–Q4 自 Q2 末（2026-11-30）現金起算（v0.6.0）。金額十億美元。"
     Fu["A2"] = "讀法：營運來源 − 用途（資本支出、股利）＝融資前現金流；累加到期初現金上就是「不做任何新融資的累積現金」，低於最低現金的部分要靠外部融資。排程還本列為備忘（基準假設展延）。"
     _hdr(Fu, 3, ["項目", "單位", "情境 A", "情境 B", "情境 C", "說明"])
     SUMR = {n: 4 + i for i, n in enumerate(["trough", "tyear", "short", "exf", "wf", "ext", "mat", "tot", "lev", "chk"])}
     labs = {"trough": ("融資前累積現金谷底（不做任何新融資）", "US$B"), "tyear": ("　谷底出現的期間", "—"), "short": ("　低於最低現金的缺口（最低現金 − 谷底；負值＝不需融資）", "US$B"),
-            "exf": ("已發生增資淨額（2026-11-04 交割）", "US$B"), "wf": ("瀑布另需外部融資（投資級債＋新股＋高息債，五期合計）", "US$B"), "ext": ("外部融資合計（已發生＋瀑布）", "US$B"),
-            "mat": ("備忘：排程還本（FY27 Q2–Q4 至 FY2031；基準假設展延）", "US$B"), "tot": ("備忘：含再融資的資本市場總需求", "US$B"),
+            "exf": ("已發生增資淨額（2026-11-04 交割；v0.6.0 起已在 Q2 末現金內，本列為 0）", "US$B"), "wf": ("瀑布另需外部融資（投資級債＋新股＋高息債，五期合計）", "US$B"), "ext": ("外部融資合計（已發生＋瀑布）", "US$B"),
+            "mat": ("備忘：排程還本（FY27 剩餘〔Q1 口徑〕至 FY2031；基準假設展延）", "US$B"), "tot": ("備忘：含再融資的資本市場總需求", "US$B"),
             "lev": ("調整後槓桿峰值（投資級上限 lev_max）", "x"), "chk": ("檢查：現金橋差異絕對值合計（應為 0）", "US$B")}
     for n, (lab, u) in labs.items():
         Fu.cell(SUMR[n], 1, lab).font = Font(bold=n in ("trough", "ext")); Fu.cell(SUMR[n], 2, u)
-    Fu.cell(SUMR["trough"], 6, "＝MIN（各期末「融資前累積現金」）；五期＝FY27 Q2–Q4 至 FY2031")
+    Fu.cell(SUMR["trough"], 6, "＝MIN（各期末「融資前累積現金」）；五期＝FY27 Q3–Q4 至 FY2031")
     Fu.cell(SUMR["mat"], 6, "Debt 頁到期表；公司的融資上限 20 也不含既有債再融資")
-    Fu.cell(SUMR["ext"], 6, "本頁以增資淨額 19.9、五期到 FY2031 計；CF 頁對照公司上限的那一列以毛額 20.0、到 FY2030 計，兩者口徑不同")
+    Fu.cell(SUMR["ext"], 6, "v0.6.0：2026-11 增資已在 Q2 末現金內，本頁「已發生」為 0、五期到 FY2031 計；CF 頁對照公司上限的那一列仍以毛額 20.0、到 FY2030 計，兩者口徑不同")
     FR = {}
     r = SUMR["chk"] + 3
     FUH = r
@@ -263,22 +267,22 @@ def add_funding_sheets(ctx):
         for n, t in (("h_src", "一、營運來源"), ("h_use", "二、用途"), ("h_gap", "三、缺口"), ("h_cum", "四、現金橋與融資瀑布"), ("h_memo", "五、備忘（已含在營運現金或基準不計）")):
             Fu.cell(k[n], 1, t).font = BOLD
         put(Fu, k["L"], "期間長度", "年", {c: "=" + cf("L", c) for c in PC}, "0.00")
-        put(Fu, k["ocf"], "營運現金流（期間）", "US$B", {"D": f"={cf('cfo','D')}-cfo_q1", **{c: "=" + cf("cfo", c) for c in "EFGHI"}}, bold=True, note="FY27 Q2–Q4＝全年 − Q1 實績 23.103")
+        put(Fu, k["ocf"], "營運現金流（期間）", "US$B", {"D": f"={cf('cfo','D')}-cfo_h1", **{c: "=" + cf("cfo", c) for c in "EFGHI"}}, bold=True, note="FY27 Q3–Q4＝全年 − H1 實績 29.510")
         put(Fu, k["pp"], "　客戶預付淨額（流入 − 認列）", "US$B", {c: f"={cf('ppin',c)}-{cf('pprec',c)}" for c in PC}, note="客戶出資：AI 資本支出 × 覆蓋比，扣掉已收現、本期只認列營收的部分")
         put(Fu, k["nwc"], "　營運資金變動（負值＝占用現金）", "US$B", {c: f"=-{cf('nwc',c)}" for c in PC})
         put(Fu, k["core"], "　本業營運現金（淨利＋折舊攤銷＋SBC；已扣利息、租金、稅）", "US$B", {c: f"={c}{k['ocf']}-{c}{k['pp']}-{c}{k['nwc']}" for c in PC})
         put(Fu, k["cxai"], "　AI 資本支出（Thesis）", "US$B", {c: f"=Thesis!{thc(i)}{T['cx']}" for i, c in enumerate(PC)})
-        put(Fu, k["cx"], "資本支出合計", "US$B", {"D": f"={cf('cx','D')}-capex_q1", **{c: "=" + cf("cx", c) for c in "EFGHI"}}, note="FY27 Q2–Q4＝指引中點 92.5 − Q1 實績 28.499")
+        put(Fu, k["cx"], "資本支出合計", "US$B", {"D": f"={cf('cx','D')}-capex_h1", **{c: "=" + cf("cx", c) for c in "EFGHI"}}, note="FY27 Q3–Q4＝指引中點 92.5 − H1 實績 59.324")
         put(Fu, k["cxna"], "　非 AI 資本支出", "US$B", {c: f"={c}{k['cx']}-{c}{k['cxai']}" for c in PC})
-        put(Fu, k["div"], "股利（普通股＋特別股）", "US$B", {"D": f"={cf('div','D')}-div_q1", **{c: "=" + cf("div", c) for c in "EFGHI"}})
+        put(Fu, k["div"], "股利（普通股＋特別股）", "US$B", {"D": f"={cf('div','D')}-div_h1", **{c: "=" + cf("div", c) for c in "EFGHI"}})
         put(Fu, k["use"], "用途合計", "US$B", {c: f"={c}{k['cx']}+{c}{k['div']}" for c in PC}, bold=True)
         put(Fu, k["opgap"], "自由現金流（營運現金流 − 資本支出）", "US$B", {c: f"={c}{k['ocf']}-{c}{k['cx']}" for c in PC})
         put(Fu, k["flow"], "融資前現金流（營運來源 − 用途）", "US$B", {c: f"={c}{k['ocf']}-{c}{k['use']}" for c in PC}, bold=True, note="負值＝當期要動用現金或外部融資")
         put(Fu, k["chk1"], "　檢查：與 CF 頁「融資前現金流」差異（應為 0）", "US$B", {c: f"={c}{k['flow']}-{cf('flow',c)}" for c in PC})
-        put(Fu, k["cash0"], "期初現金（首期＝FY27Q1 末）", "US$B", {c: "=" + cf("cash0", c) for c in PC})
-        put(Fu, k["cumx"], "融資前累積現金（不做任何新融資，期末）", "US$B", {c: "=cash_q1+" + "+".join(f"{x}{k['flow']}" for x in PC[: i + 1]) for i, c in enumerate(PC)}, bold=True,
-            note="＝Q1 末現金＋累計融資前現金流（不加已發生增資與瀑布融資的本金）。注意：營運現金流已含這些融資的利息支出與增資款的利息收入，所以不是完全乾淨的「沒有融資」反事實（新票據利息約每年 0.78）")
-        put(Fu, k["exf"], "＋ 已發生增資淨額（新股 9.9＋票據 10.0）", "US$B", {c: "=" + cf("exf", c) for c in PC})
+        put(Fu, k["cash0"], "期初現金（首期＝FY27Q2 末）", "US$B", {c: "=" + cf("cash0", c) for c in PC})
+        put(Fu, k["cumx"], "融資前累積現金（不做任何新融資，期末）", "US$B", {c: "=cash_q2+" + "+".join(f"{x}{k['flow']}" for x in PC[: i + 1]) for i, c in enumerate(PC)}, bold=True,
+            note="＝Q2 末現金（已含 2026-11 增資）＋累計融資前現金流（不加瀑布融資的本金）。注意：營運現金流已含這些融資的利息支出與增資款的利息收入，所以不是完全乾淨的「沒有融資」反事實（新票據利息約每年 0.78）")
+        put(Fu, k["exf"], "＋ 已發生增資淨額（v0.6.0 起為 0：已在期初現金內）", "US$B", {c: "=" + cf("exf", c) for c in PC})
         put(Fu, k["need"], "外部融資需求（補足到最低現金）", "US$B", {c: "=" + cf("need", c) for c in PC})
         put(Fu, k["ig"], "＋ 瀑布：新增投資級債", "US$B", {c: "=" + cf("ig", c) for c in PC})
         put(Fu, k["eq"], "＋ 瀑布：新股", "US$B", {c: "=" + cf("eq", c) for c in PC})
@@ -287,7 +291,7 @@ def add_funding_sheets(ctx):
         put(Fu, k["chk2"], "　檢查：期初＋融資前現金流＋增資＋瀑布 − 期末（應為 0）", "US$B",
             {c: f"={c}{k['cash0']}+{c}{k['flow']}+{c}{k['exf']}+{c}{k['ig']}+{c}{k['eq']}+{c}{k['hy']}-{c}{k['cash1']}" for c in PC})
         put(Fu, k["rent"], "現金租金（在帳年租金＋AI 機房租金；已含在營運現金流）", "US$B", {c: f"=rent_on*{c}{k['L']}+Thesis!{thc(i)}{T['rent']}" for i, c in enumerate(PC)})
-        put(Fu, k["int"], "利息費用（已含在營運現金流）", "US$B", {"D": f"={cf('int','D')}-int_q1", **{c: "=" + cf("int", c) for c in "EFGHI"}})
+        put(Fu, k["int"], "利息費用（已含在營運現金流）", "US$B", {"D": f"={cf('int','D')}-Q!H26-Q!I26", **{c: "=" + cf("int", c) for c in "EFGHI"}})
         put(Fu, k["mat"], "排程還本（Debt 頁；基準假設展延，不計入需求）", "US$B", {c: f"=Debt!{c}{DL['tot']}" for c in PC})
         put(Fu, k["lev"], "調整後槓桿（借款＋租賃負債）÷（EBITDA＋租金）", "x", {c: "=" + cf("lev", c) for c in PC}, "0.00")
         put(Fu, k["debt"], "借款合計（期末）", "US$B", {c: "=" + cf("debt", c) for c in PC}, "#,##0.0")
@@ -312,7 +316,7 @@ def add_funding_sheets(ctx):
         r += 1
         mets = [("wf", "瀑布另需外部融資（五期合計，十億美元）", "#,##0.0"), ("trough", "融資前累積現金谷底（十億美元）", "#,##0.0"),
                 ("eqhy", "其中新股＋高息債（十億美元；其餘為投資級債）", "#,##0.0"),
-                ("lev", "調整後槓桿峰值（倍；投資級上限 4.5；峰值多在 FY27 Q2–Q4、瀑布動用前，所以同一延誤下各覆蓋比相同）", "0.00"),
+                ("lev", "調整後槓桿峰值（倍；投資級上限 4.5；峰值多在 FY27 Q3–Q4、瀑布動用前，所以同一延誤下各覆蓋比相同）", "0.00"),
                 ("tp", "加權目標價（美元；三情境加權；延誤只動情境 B，覆蓋比三情境共用）", "0.0")]
         for mk, ml, mf in mets:
             _hdr(Fu, r, [ml, "", ""] + [f"覆蓋比 {c:.1%}" + ("（基準）" if abs(c - 0.243) < 1e-9 else "（客戶不出資）" if c == 0 else "") for c in ST["cov"]])

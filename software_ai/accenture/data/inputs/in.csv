@@ -1,11 +1,11 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
-sh_basic,590.737,M股,Verified,,,"10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm 封面：Class A 流通 668,722,814 股含 77,985,339 股庫藏股，相減 590,737,475",,Class A 流通股數（庫藏股已扣；2026-10-02）,,tag;source
-sh_x,0.301,M股,Verified,,,"10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm 資產負債表：Class X 300,673 股",,Class X 普通股（可交換股；2026-08-31）,,tag;source
+sh_basic,589.789,M股,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 封面：Class A 流通 670,964,297 股含 81,174,983 股庫藏股，相減 589,789,314（v0.3：10-K 封面 2026-10-02 為 590.737）",,Class A 流通股數（庫藏股已扣；2026-12-03）,,tag;source
+sh_x,0.301,M股,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 資產負債表：Class X 300,673 股（與 2026-08-31 相同）",,Class X 普通股（可交換股；2026-11-30）,,tag;source
 rsu,21.11,M股,Verified,,,"10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm Note 股份獎酬 F-40：Nonvested balance 21,109,630",,未歸屬 RSU（2026-08-31；績效型以最高績效計）,,tag;source
 rsu_fx,0.08,比例,Derived,0.0,0.15,"FY2026 沒收 2,370,134 ÷（期初 15,985,074＋新授予 14,289,753）＝7.8%（10-K F-40；Derived）",,RSU 預期沒收比例（以全額計入評價股數再扣沒收）,,tag
-cash,12831.471,US$M,Verified,,,10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm 資產負債表,,現金及約當現金（2026-08-31）,,tag;source
-debt,10111.758,US$M,Verified,,,10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm 資產負債表；營業租賃負債不計入淨債務（原則：只計債務本金與融資租賃）；融資租賃未另列（未找到）,,"債務本金（長期債務 9,998.689＋一年內到期 113.069；不含營業租賃）",,tag;source
-nci,1689.86,US$M,Verified,,,10-K FY2026（SEC 0001467373-26-000049，申報 2026-10-16）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000049/acn-20260831.htm 資產負債表；自企業價值扣除,,"非控制權益（1,157.098）＋可贖回非控制權益（532.762）",,tag;source
+cash,7388.785,US$M,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 資產負債表（v0.3：2026-08-31 為 12,831.471；短期投資 5.945 未計，同前版）",,現金及約當現金（2026-11-30）,,tag;source
+debt,11064.124,US$M,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm Note 9 借款：一年內到期 3.90% 2027 票據面額 1,100.000＋商業本票面額 1,000.000（帳面 997.414＋未攤銷折價 2.586）＋其他 13.305；長期票據本金 8,900.000＋其他 50.819（附註：其他主要為融資租賃負債）。依 DCF 標準規格 3a 改用本金（v0.3 用帳面 10,111.758）；營業租賃負債不計入淨債務",,"債務本金（2026-11-30；票據本金 10,000＋商業本票面額 1,000＋其他（主要為融資租賃）64.124；不含營業租賃）",,tag;source
+nci,1883.066,US$M,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 資產負債表；自企業價值扣除（v0.3：2026-08-31 為 1,689.860）",,"非控制權益（1,209.044）＋可贖回非控制權益（674.022）（2026-11-30）",,tag;source
 dps,6.48,US$/股,Derived,,,FY2026 股利 4.0B（公司揭露：回購 7.5B＋股利 4.0B；8-K 2026-10-01）÷ 稀釋加權股數 617.5M,,每股股利（年）,,tag
 beta_raw,1.1,—,Verified,0.9,1.3,StockAnalysis ACN statistics 頁 Beta (5Y) 1.10（2026-10-31 版；本次只取得一個來源，規格要兩來源，未找到第二來源）,,Beta（5 年，單一來源；Blume 調整後用）,,tag
 erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
@@ -33,8 +33,14 @@ d_ap,0.0,百分點/年,Assumed,-0.003,0.003,持平於 FY2026（14.39%）,,Asia P
 da_pct,0.02105,比例,Derived,0.019,0.023,"FY2026 1,561.81÷74,183.445＝2.11%（10-K Note 16 分部附註 D&A；持平）",,折舊與攤銷占營收,,tag
 capex_pct,0.0115,比例,Assumed,0.009,0.014,"FY2026 1.0%（742.7÷74,183）；公司 FY2027 指引約 0.9B（Q4 FY26 法說）≈ 1.2%",,資本支出占營收,,tag
 wc_k,-0.02,比例,Derived,-0.05,0.05,"歷史：營業現金流減（淨利＋折舊＋股票薪酬）FY2025 約 +23M、FY2026 約 +178M（流入），除以營收增量 4,776／4,510＝約 −0.5%／−3.9%，平均約 −2%（Derived；第 23 條，注意正負號）",,營運資金增加占營收增量比例（負值＝流入）,,tag
-acq27,5000,US$M,Interested-party,3000,5000,法說口述：FY2027 預計約 $5B（Q4 FY26 法說；FY2026 實際 4.94B）；另有約 3B（Dragos 相關）由 FY2026Q4 移到 FY2027Q1,,FY2027 併購現金支出（FCFF 內）,,tag
+acq27,8000,US$M,Interested-party,6000,9000,"CFO 法說口述：FY2027 預計約 $8B、最多 20 件（Q1 FY27 法說 2026-12-17；Q4 FY26 法說為約 $5B＋約 3B 由 FY2026Q4 移到 FY2027Q1）；Q1 已付 4,587.379（10-Q 現金流量表），低端 6,000＝下半年放慢；v0.3 基準 5,000",,FY2027 併購現金支出（全年；FCFF 內）,,tag
 acq_run,3500,US$M,Assumed,1500,5000,FY2023–FY2026 併購與投資現金 2.53B／6.58B／1.47B／4.94B（Derived，平均 3.9B）；與 hg 的人力併入配套,,FY2028 起每年併購現金支出（FCFF 內）,,tag
+q1_ocf,1021.722,US$M,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 現金流量表（Q1 FY26 為 1,664.097）",,FY2027 Q1 營業現金流,,tag;source
+q1_sbc,601.179,US$M,Verified,,,10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 現金流量表,,FY2027 Q1 股票薪酬費用（現金流量表加回）,,tag;source
+q1_capex,238.895,US$M,Verified,,,10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 現金流量表,,FY2027 Q1 資本支出,,tag;source
+q1_acq,4587.379,US$M,Verified,,,"10-Q FY2027 Q1（截至 2026-11-30；SEC 0001467373-26-000057，申報 2026-12-17）https://www.sec.gov/Archives/edgar/data/1467373/000146737326000057/acn-20261130.htm 現金流量表 Purchases of businesses and investments, net of cash acquired（Note 5：當季收購對價 4,544.971）",,FY2027 Q1 併購與投資現金（淨額）,,tag;source
+q1_oth,-91.581,US$M,Verified,,,8-K 2026-12-17 Q1 FY27 財報新聞稿（SEC 0001467373-26-000056 Ex.99，https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/q1fy27earnings8-kexhibit.htm） 損益表：86.643－133.999－44.225,,FY2027 Q1 業外淨額（利息收入－利息費用＋其他）,,tag;source
+fx27,-0.02,比例,Interested-party,,,8-K 2026-12-17 Q1 FY27 財報新聞稿（SEC 0001467373-26-000056 Ex.99，https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/q1fy27earnings8-kexhibit.htm） Business Outlook：約 −2%（2026-10-01 指引為持平）；只用於 Recon 把當地幣指引換成美元,,FY2027 匯率對營收的影響（美元相對當地幣）,,tag;source
 oth_net,-30,US$M,Assumed,-150,100,FY2026：363.2－303.4－93.6＝−33.7（10-K 損益表，Derived）；債務增加使利息費用上升,,業外淨額（利息收入－利息費用＋其他）,,tag
 nci_pct,0.0183,比例,Derived,0.015,0.022,"FY2026 NCI 155.8÷淨利 8,522.9＝1.83%（10-K）",,非控制權益占淨利比例,,tag
 sh27,600,M股,Assumed,590,615,流通 590.7M＋RSU 稀釋；FY2026 加權稀釋 617.5M（Verified）但年末流通已降至約 591M；僅影響 EPS 顯示,,FY2027 加權稀釋股數（僅 EPS 顯示）,,tag

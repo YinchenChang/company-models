@@ -28,8 +28,10 @@ d = F["Debt"]
 for c in "DEFGHJ": zero("Debt", f"{c}{d['L']['chk']}", "逐檔到期 − 10-Q 申報到期表", 5e-4)
 zero("Debt", f"E{d['n1'] + 2}", "新票據合計 − ex_nt_par")
 zero("Lease", "D9", "在帳租賃付款總額 − 申報", 5e-4)
+import os
+_SS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "oracle_facts_20261215.json"), encoding="utf-8"))["rpo"]["scheduledShare"]   # v0.6.0：Q2 分桶（v0.5.x 為 0.7975）
 v = wb["RPO"]["D7"].value; n += 1
-if not isinstance(v, (int, float)) or abs(v - 0.7975) > 1e-9: bad.append(f"RPO!D7 排程權重合計＝{v}（應為 0.7975）")
+if not isinstance(v, (int, float)) or abs(v - _SS) > 1e-9: bad.append(f"RPO!D7 排程權重合計＝{v}（應為 {_SS}）")
 r = F["RevDCF"]["R"]
 if "_chk" in r: zero("RevDCF", f"D{r['_chk']}", "反向 DCF 快照")
 else: bad.append("RevDCF 未求解（REV=1 bash oracle/make_v05.sh）")

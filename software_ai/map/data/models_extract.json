@@ -1347,66 +1347,66 @@
    "ticker": "ACN",
    "status": "ok",
    "html": {
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.html",
-    "name": "20261203_Accenture個股模型_v0.3.html",
-    "date": "20261203",
-    "version": "v0.3",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.html",
+    "name": "20261219_Accenture個股模型_v0.4.html",
+    "date": "20261219",
+    "version": "v0.4",
     "title": "Accenture個股模型"
    },
-   "xlsx": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
-   "date": "2026-12-03",
-   "version": "v0.3",
+   "xlsx": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
+   "date": "2026-12-19",
+   "version": "v0.4",
    "title": "Accenture個股模型",
    "html_matches": true,
    "recalculated": false,
    "price": {
     "value": 222.149994,
     "cell": "Val!B5",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "現價（US$）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 175.0380132429,
+    "value": 166.33859417797,
     "cell": "Val!B8",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 280.010933259975,
+    "value": 280.129461622916,
     "cell": "Val!B9",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 227.524473251437,
+    "value": 223.234027900443,
     "cell": "Val!B10",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.0241930200161842,
+    "value": 0.00487973859879154,
     "cell": "Val!B11",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "上檔空間（相對現價）"
    },
    "rating": {
     "value": "中立",
     "cell": "Val!B12",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
    },
    "rec": {
     "value": "中立",
     "cell": "Val!B14",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "gate": {
     "basis": {
-     "value": 17012.032093676,
+     "value": 14012.032093676,
      "cell": "Val!B13",
-     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+     "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
      "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）"
     },
     "abc": null,
@@ -1414,36 +1414,36 @@
    },
    "scen": {
     "values": [
-     248.380500814677,
-     232.152496005911,
-     197.41240017925
+     244.204959464389,
+     227.888651754104,
+     192.953848629176
     ],
     "cells": [
      "Val!C79",
      "Val!D79",
      "Val!E79"
     ],
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 222.371442650573,
+    "value": 212.907266311907,
     "cell": "Val!B106",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     265.476860879562,
-     231.903447817415,
-     160.202014087899
+     256.259484152076,
+     222.495416424136,
+     150.37874824728
     ],
     "cells": [
      "Val!C106",
      "Val!D106",
      "Val!E106"
     ],
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_note": null,
@@ -1458,13 +1458,13 @@
      "Seg!K44",
      "Seg!K70"
     ],
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
     "cell": "In!A27",
-    "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
+    "file": "software_ai/accenture/dist/20261219_Accenture個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜FY2026 股票薪酬 2,100.433÷營收 74,183.445＝2.83%（10-K FY2026 現金流量表；Derived）；預測期持平；對照讀數不進加權目標價"
    },
@@ -6455,7 +6455,7 @@
       "cell": "L!D25"
      },
      "2030": {
-      "value": 0.386553752684349,
+      "value": 0.38655375268435,
       "cell": "L!H25"
      },
      "2032": {
@@ -6662,7 +6662,7 @@
       "cell": "A!D26"
      },
      "2030": {
-      "value": 0.0343602605209826,
+      "value": 0.0343602605209827,
       "cell": "A!H26"
      },
      "2032": {
@@ -6895,7 +6895,7 @@
     "erosr_label": "　侵蝕 ÷ R0",
     "infr": {
      "2026": {
-      "value": 0.00273869781612278,
+      "value": 0.00273869781612279,
       "cell": "P!D32"
      },
      "2030": {
@@ -7014,7 +7014,7 @@
     "net_unit": "$B",
     "xfer": {
      "2026": {
-      "value": 0.577613500984899,
+      "value": 0.5776135009849,
       "cell": "次產業!D26"
      },
      "2030": {
@@ -7124,7 +7124,7 @@
       "cell": "次產業!H41"
      },
      "2032": {
-      "value": 285.177901555384,
+      "value": 285.177901555385,
       "cell": "次產業!J41"
      }
     },

@@ -1,15 +1,15 @@
 {
- "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261218_Siliconomics_v0.24.xlsx 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics v0.4.0（20261216_Wattonomics_v0.4.0.xlsx）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
+ "_note": "由 siliconomics/tools/export_baseline_status.py 自 20261218_Siliconomics_v0.24.xlsx 匯出；換算值與 Wattonomics 證據比例（含 v0.3.6 起的低／高區間）取自 Wattonomics v0.4.1（20261219_Wattonomics_v0.4.1.xlsx）；continuity＝規則 v1.4 連續法（基準＝前一年基準 × 換算值成長率，非換算值本身）",
  "source": "20261218_Siliconomics_v0.24.xlsx",
  "source_sha256": "fc785de4c62265ed8e877288cc4c964b4eac1e8fe0027af9868745f938b4c36e",
  "method": "export_baseline_status.py：只讀 Siliconomics Interface 的 SIF_ 名稱（Coord 頁推導）、Wattonomics 快照 WIF_Recon_NV_*、協調橋接檔 Bridge 頁 g2c／g2p；判斷類欄位讀 builder/seed/coord_meta_v*.json；本程式不做判定或計算（規則 v1.4.3 C3）",
- "generated": "2026-12-18",
- "wattonomics_version": "v0.4.0",
- "wattonomics_source_sha256": "8932d44de6f59f6df62b743a586ca3545c70c7efc94ec8c99b8324f01a1ee9b6",
+ "generated": "2026-12-19",
+ "wattonomics_version": "v0.4.1",
+ "wattonomics_source_sha256": "28b6f6dd9850ca137bc51730521f24c8552ec3960ba25990a661a02f9b2f70c5",
  "bridge": {
-  "file": "20261216_協調橋接_v0.4.0r1.xlsx",
-  "sha256": "1b0f8fdea912bca8233c8bc30dc1f710ce3e79345a9c8828157526a978ea84e5",
-  "in_title": "In — 輸入（藍字）。來源：20261216_Siliconomics_v0.23.xlsx、20261216_Wattonomics_v0.4.0.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-16。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261216_Siliconomics_v0.23.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
+  "file": "20261219_協調橋接_v0.4.1.xlsx",
+  "sha256": "3752f502c5b6843204b8aa41a5de3e8bdb97de7839f652071efa1d5cd88e9b57",
+  "in_title": "In — 輸入（藍字）。來源：20261218_Siliconomics_v0.24.xlsx、20261219_Wattonomics_v0.4.1.xlsx、R4 橋接（siliconomics/tools/r4_bridge.py）。產生日 2026-12-19。注意：本檔讀的 Siliconomics 是執行當時 model/CURRENT 指向的版本（20261218_Siliconomics_v0.24.xlsx，通常是「前一版」）；本檔換算值 x2 再被下一版的 In 頁 crd_x2 讀入，所以來源版本落後一版是設計，不是標錯（三層對帳工作單 A8）",
   "note": "timing_cum（GW）＝Bridge g2c、timing_cum_ratio＝g2p；橋接檔於建置當時讀「前一版」Siliconomics 基準（見 in_title），其輸出再餵進本版 In 頁 crd_x2，故來源標示版本落後一版屬設計"
  },
  "threshold": 0.5,
@@ -51,8 +51,8 @@
    "c0_recon_doc": "Drive 02-AI供應鏈/對帳/20261116_對帳單_NVIDIA資料中心營收實績對兩層_合併.md；2026-11-18 已裁定：證據打平，維持現行；下次重判 NVIDIA FY2027 第四季公布後（裁定紀錄 docs/reports/20261118_三層對帳/adjudication/20261118_裁定紀錄_2026年對帳單.md）",
    "c0_deadline": "2027-02-28",
    "c0_point": "NVIDIA 資料中心營收純實績（Recon F 節）：FY27 Q1＋Q2 164.2 vs 層級同期間 224.18（−26.8%）；第二讀數 Q2 × 4 對層級全年 −20.6%",
-   "timing_cum": 2.85915684757562,
-   "timing_cum_ratio": 0.122188602289322,
+   "timing_cum": 2.85899253040746,
+   "timing_cum_ratio": 0.122181580049488,
    "observations": {
     "mid": {
      "i": null,
@@ -104,8 +104,8 @@
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
    "sil_base": 30.452869226752,
-   "timing_cum": 4.41872227784146,
-   "timing_cum_ratio": 0.145100359671848,
+   "timing_cum": 4.41877495690373,
+   "timing_cum_ratio": 0.145102089527313,
    "observations": {
     "mid": {
      "i": 27.0410506145964,
@@ -157,8 +157,8 @@
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
    "sil_base": 34.4838856394092,
-   "timing_cum": 3.12835709911077,
-   "timing_cum_ratio": 0.0907193908431128,
+   "timing_cum": 3.12857994981039,
+   "timing_cum_ratio": 0.0907258533021858,
    "observations": {
     "mid": {
      "i": 35.0571166619634,
@@ -210,8 +210,8 @@
    "c0_fail": false,
    "supply_cap_check_only": "供給上限非獨立（SIF_CapOnlineGW_Base＝本庫自身推得），依規則 v1.1 只作檢查、不封頂；故不填 supply_cap",
    "sil_base": 33.4966195485075,
-   "timing_cum": 3.75539583961675,
-   "timing_cum_ratio": 0.112112681525324,
+   "timing_cum": 3.75563527916938,
+   "timing_cum_ratio": 0.112119829695971,
    "observations": {
     "mid": {
      "i": null,
@@ -235,9 +235,9 @@
   "2025": {
    "layer": "wattonomics",
    "point": "Wattonomics 2025 NVIDIA 對帳點（WIF_Recon_NV_ImpliedRev_2025 ÷ WIF_Recon_NV_ActualRev_2025）",
-   "implied": 209.133874292285,
+   "implied": 209.133631264713,
    "actual": 193.7,
-   "ratio": 1.07967926841654,
+   "ratio": 1.07967801375691,
    "c0_fail": false
   }
  },
