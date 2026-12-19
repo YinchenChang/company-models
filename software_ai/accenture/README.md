@@ -1,20 +1,20 @@
-# software_ai/accenture/ — Accenture（ACN）個股模型 v0.3（原型 L：按人力計價）
+# software_ai/accenture/ — Accenture（ACN）個股模型 v0.4（原型 L：按人力計價）
 
 **本版未做事前驗證**（專案負責人 2026-11-16 23:27 指示）。工作單：`software_ai/docs/workorders/20261116_第一批_研究包與單位經濟.md` C 節與 G、G2、G3、G4、G5 節。
 
-**建置：** `bash software_ai/accenture/make_v03.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261203_Accenture個股模型_v0.3.xlsx`／`.html`。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
+**建置：** `bash software_ai/accenture/make_v04.sh`（`SENS=1` 重跑敏感度與反解；`WD=<暫存目錄>` 指定暫存與 LibreOffice 設定檔位置，`JOBS=1` 敏感度並行數）。成品 `dist/20261219_Accenture個股模型_v0.4.xlsx`／`.html`（v0.3 移至 `dist/_待刪除/`）。投資建議、目標價與各數字見成品 README 頁與 HTML（由公式組字，本檔不手寫）。
 
 **版本表（由建置成品產生，不手寫）：**
 
-<!-- version-table: dist/_待刪除/20261117_Accenture個股模型_v0.2.3.xlsx｜dist/20261203_Accenture個股模型_v0.3.xlsx -->
-| 項目 | v0.2.3 | v0.3 |
+<!-- version-table: dist/_待刪除/20261203_Accenture個股模型_v0.3.xlsx｜dist/20261219_Accenture個股模型_v0.4.xlsx -->
+| 項目 | v0.3 | v0.4 |
 |---|---|---|
-| 現價 | 250.49 | 222.15 |
-| DCF 目標價 | 172.21 | 175.04 |
-| Comparable（P/S 主腿）目標價 | 261.83 | 280.01 |
-| 加權目標價（上檔空間） | 217.02（-13.4%） | 227.52（+2.4%） |
+| 現價 | 222.15 | 222.15 |
+| DCF 目標價 | 175.04 | 166.34 |
+| Comparable（P/S 主腿）目標價 | 280.01 | 280.13 |
+| 加權目標價（上檔空間） | 227.52（+2.4%） | 223.23（+0.5%） |
 | 投資建議 | 中立 | 中立 |
-| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 21,454.5／17,012.0／7,718.5 | 21,454.5／17,012.0／7,718.5 |
+| 收支關卡 A／B／C（FY2027–FY2031，US$M） | 21,454.5／17,012.0／7,718.5 | 18,454.5／14,012.0／4,718.5 |
 <!-- /version-table -->
 
 **命題：** AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。AI 前營收 R0＝交付人力 × 利用率 × 可用工時 × 時薪；AI 後營收＝R0 −（被自動化工時 × 時薪 ×（1−價格保留率））＋ R0 × 新專案占比；推論成本＝被自動化工時 ÷ 任務長度 × 每成功任務成本，只讀 Tokenomics v22.0 快照（`data/tokenomics_snapshot_v22.0.json`，任務 5）。變數名稱沿用 `software_ai/unit_economics`（L_util、L_hrs、L_rate、a、r、n），該模型 v0.1 完成前在本模型 In 頁自建（v0.2 改讀 unit_economics）。
@@ -23,7 +23,7 @@
 
 **情境：** A 樂觀／B 基準／C 保守，在 AI 淨效果上分化（自動化比例 `a32`、價格保留率 `r`、新專案占比 `n32`），依據與標記見 In 頁。
 
-**檔案：** `build_accenture.py`、`sens_accenture.py`（敏感度與反解，整本重算）、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v03.sh`、`data/`（研究包、事實總帳、Tokenomics 快照、`sens_v03_20261203.json`、`rev_solve_v03.json`；舊版敏感度與反解、舊同業 P/S 與相對倍數副本在 `data/_待刪除/`）、`dist/`。
+**檔案：** `build_accenture.py`、`sens_accenture.py`（敏感度與反解，整本重算）、`gen_html_json.py`、`segments.json`、`html.json`、`display_check.json`、`make_v04.sh`、`data/`（研究包、事實總帳、Tokenomics 快照、`sens_v04_20261219.json`、`rev_solve_v04.json`；舊版敏感度與反解、舊同業 P/S 與相對倍數副本在 `data/_待刪除/`）、`dist/`。
 
 ## v0.2 改版（G5，2026-11-17）
 - Comparable 相對倍數（rel_mult／cm_adj）改讀 `software_ai/data/relmult_hist/out/accenture.json` 的 `geo_base`（Derived；副本 `data/relmult_hist_accenture.json`）；Sens 加 `ps_only`／`psg_only`（缺者寫明）與 `sens.low`／`sens.high`（即 cm_adj 低高端）。倍數為 EV／EBIT，以 PS／PSG 相對值近似套用。
@@ -93,3 +93,24 @@
 **逾期標示：** rf 與同業 P/S 與現價日同日，未逾期；EV／EBIT 對照列同業日期 2026-10-21 至 10-27，逾期 3 家（只作對照）。
 
 **Excel 相容：** make 腳本在最後一次重算存檔後執行 `tools/model_governance/excel_names.py --fix`／`--check`。
+
+## v0.4（2026-12-19，FY2027 Q1 財報滾入）
+依專案負責人「AI 供應鏈模型全面更新」指示滾入 FY2027 Q1（2026-09-01～11-30；8-K Ex.99 與 10-Q 皆 2026-12-17 申報）；無獨立工作單。報告：`docs/reports/20261219_accenture_v0.4_Q1FY27滾入.md`。
+
+**改了什麼：**
+- 資產負債表日 2026-08-31 → 2026-11-30：現金 12,831.5 → 7,388.8；債務 10,111.8（帳面）→ 11,064.1（**本金**，依 DCF 標準規格 3a；含商業本票 1,000 與融資租賃 64.1）；非控制權益（含可贖回）1,689.9 → 1,883.1；Class A 流通股 590.737 → 589.789 百萬股（10-Q 封面 2026-12-03）。未歸屬 RSU 10-Q 未列，沿用 10-K 的 21.11 百萬股。
+- DCF 的 FY2027 改為「全年 FCFF − Q1 已實現 FCFF」（In 頁 `q1_ocf`、`q1_sbc`、`q1_capex`、`q1_acq`、`q1_oth`；口徑同 FCFF：股票薪酬費用化、含併購、無槓桿；做法同 crowdstrike v0.3）。Q1 已實現為 −4,337（Q1 併購 4,587）。
+- 併購 `acq27` 5,000 → 8,000（低 6,000、高 9,000）：CFO 在 Q1 法說稱 FY2027 約 80 億美元、最多 20 件（Interested-party）。
+- Recon：營收指引換美元（`fx27`＝−2%）；EPS 指引 14.39–14.81 → 14.11–14.53（只因匯率）；新增公司口徑 FCF 指引 11.0–11.8B、Q2 營收指引 17.85–18.50B；共識 EPS 14.63。Q 頁新增 Q1 單季實績（地區、產業、工作類型、新簽約、分部營業利益、人力）與四條核對列。
+- 年度預測參數（人力、價格、AI 命題、費用率、稅率）未改。
+
+**影響拆解（整本重算；現價 222.15，2026-12-18）：**
+
+| 步驟 | DCF | Comparable | 加權 | 上檔空間 | 評等 |
+|---|---|---|---|---|---|
+| v0.3 成品（已換價至 2026-12-18） | 175.04 | 280.01 | 227.52 | +2.4% | 中立 |
+| ＋資產負債表日、股數、Q1 已實現 FCFF（債務仍用帳面 11,009.0） | 171.67 | 280.13 | 225.90 | +1.7% | 中立 |
+| ＋債務改本金 11,064.1 | 171.61 | 280.13 | 225.87 | +1.7% | 中立 |
+| ＋FY2027 併購 5,000 → 8,000＝v0.4 | 166.34 | 280.13 | 223.23 | +0.5% | 中立 |
+
+**回復方式：** `--set acq27=5000` 回到前一版併購假設（加權 225.87）；資產負債表項目回前版值需把 `bs_date` 改回 2026-08-31 並還原 cash／debt／nci／sh_basic（v0.3 值寫在各列來源欄）。
