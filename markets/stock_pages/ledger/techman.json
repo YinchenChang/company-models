@@ -2418,8 +2418,8 @@
   "page": "達明機器人",
   "fig": "表8",
   "label": "FY2026 營收年增（情境 B） 說明",
-  "value": "Interested-party",
-  "source": "Recon!E4"
+  "value": "公司上市時稱 2026 年至少成長 2–3 成（對照值取下緣）；1–10 月實績年增 11.4%，模型採實績",
+  "source": "Recon!G4"
  },
  {
   "page": "達明機器人",
@@ -2439,8 +2439,8 @@
   "page": "達明機器人",
   "fig": "表8",
   "label": "4Q26 營收年增（假設） 說明",
-  "value": "Verified",
-  "source": "Recon!E5"
+  "value": "對照值＝10 月單月年增",
+  "source": "Recon!G5"
  },
  {
   "page": "達明機器人",
@@ -2460,8 +2460,8 @@
   "page": "達明機器人",
   "fig": "表8",
   "label": "毛利率（基準） 說明",
-  "value": "Interested-party",
-  "source": "Recon!E6"
+  "value": "法人預期維持 50% 高檔",
+  "source": "Recon!G6"
  },
  {
   "page": "達明機器人",
@@ -2481,92 +2481,8 @@
   "page": "達明機器人",
   "fig": "表8",
   "label": "全球協作裝機 2026–2032 年複合成長（線 2a 基準） 說明",
-  "value": "Interested-party",
-  "source": "Recon!E7"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "營收年複合成長 FY2026–FY2032（情境 B） 模型",
-  "value": 0.153330906867194,
-  "source": "Recon!B8"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "營收年複合成長 FY2026–FY2032（情境 B） 對照",
-  "value": 0.113723394991917,
-  "source": "Recon!C8"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "營收年複合成長 FY2026–FY2032（情境 B） 說明",
-  "value": "Derived",
-  "source": "Recon!E8"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "OMRON 集團占營收（9M26） 模型",
-  "value": 0.186417427897638,
-  "source": "Recon!B9"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "OMRON 集團占營收（9M26） 對照",
-  "value": 0.2238,
-  "source": "Recon!C9"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "OMRON 集團占營收（9M26） 說明",
-  "value": "Verified",
-  "source": "Recon!E9"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "現價隱含核心 EV ÷ 近四季營收 模型",
-  "value": 5.7323183728153,
-  "source": "Recon!B10"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "現價隱含核心 EV ÷ 近四季營收 對照",
-  "value": 5.31977956626888,
-  "source": "Recon!C10"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "現價隱含核心 EV ÷ 近四季營收 說明",
-  "value": "Derived",
-  "source": "Recon!E10"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "FY2025→FY2026E 每台全球裝機對應手臂營收變化 模型",
-  "value": -0.00571596594583324,
-  "source": "Recon!B11"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "FY2025→FY2026E 每台全球裝機對應手臂營收變化 對照",
-  "value": 0.0,
-  "source": "Recon!C11"
- },
- {
-  "page": "達明機器人",
-  "fig": "表8",
-  "label": "FY2025→FY2026E 每台全球裝機對應手臂營收變化 說明",
-  "value": "Derived",
-  "source": "Recon!E11"
+  "value": "對照值為研調機構的市場金額成長率（口徑不同：金額對台數；研調傾向高估）",
+  "source": "Recon!G7"
  },
  {
   "page": "達明機器人",

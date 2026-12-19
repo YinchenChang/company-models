@@ -158,7 +158,7 @@ def checks_card(s, cid, kind, extra_rows, take_extra, how_extra, src_extra):
                 for c, v in sorted(d.items()):
                     if c != "A" and isinstance(v, float):
                         n += 1
-                        if abs(v) > 0.01:
+                        if (v <= 0) if ("應大於 0" in a or "應 > 0" in a) else (abs(v) > 0.01):
                             bad.append((sh, f"{c}{j}", a.strip(), v))
     n = s.calc(kind, "核對格數", float(n), "各頁以「檢查／核對」開頭的列，數值格計數")
     bt = "全部為 0" if not bad else f"{len(bad)} 格不為 0：" + "；".join(f"{sh}!{c}＝{fmt(v, 2)}" for sh, c, a, v in bad[:8]) + ("等" if len(bad) > 8 else "")
