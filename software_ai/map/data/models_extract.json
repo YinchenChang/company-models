@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-19",
  "models": {
   "SNOW": {
    "folder": "snowflake",
@@ -19,32 +19,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 265,
+    "value": 294.880005,
     "cell": "Val!B5",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 35.9801792680959,
+    "value": 35.9198109243375,
     "cell": "Val!B8",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 325.18842125295,
+    "value": 381.341047877418,
     "cell": "Val!B9",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（情境加權；US$）"
    },
    "tp": {
-    "value": 180.584300260523,
+    "value": 208.630429400878,
     "cell": "Val!B10",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.318549810337649,
+    "value": -0.292490416904064,
     "cell": "Val!B11",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "上檔空間（相對現價）"
@@ -72,7 +72,7 @@
      "values": [
       12345.5361208357,
       11215.6774670762,
-      9751.94300776099
+      9751.943007761
      ],
      "cells": [
       "Val!C13",
@@ -91,9 +91,9 @@
    },
    "scen": {
     "values": [
-     195.654817238242,
-     181.056437007508,
-     164.569509788836
+     224.771065873493,
+     209.14124096518,
+     191.468169799658
     ],
     "cells": [
      "Val!C55",
@@ -104,16 +104,16 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 86.1178827545239,
+    "value": 85.9137946709044,
     "cell": "Recon!B37",
     "file": "software_ai/snowflake/dist/20261203_Snowflake個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；SBC 加回；US$）"
    },
    "sbc_abc": {
     "values": [
-     109.228526722519,
-     86.6786030792691,
-     61.8857981370386
+     108.981496649686,
+     86.4736810626519,
+     61.7263199086273
     ],
     "cells": [
      "Recon!B36",
@@ -206,44 +206,44 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 165.350006,
+    "value": 203.119995,
     "cell": "Val!B11",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 21.4766992791691,
+    "value": 21.5023661759421,
     "cell": "Val!B6",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 152.390612366036,
+    "value": 163.872806513283,
     "cell": "Val!B9",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 86.9336558226027,
+    "value": 92.6875863446128,
     "cell": "Val!B10",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.474244616461624,
+    "value": -0.54368063890208,
     "cell": "Val!B13",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
-    "value": "放空",
+    "value": "強力放空",
     "cell": "Val!B16",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "估值評等（依加權目標價上檔空間，不含收支關卡）"
    },
    "rec": {
-    "value": "放空",
+    "value": "強力放空",
     "cell": "Val!B19",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "投資建議"
@@ -265,9 +265,9 @@
    },
    "scen": {
     "values": [
-     92.6043894239372,
-     87.3997614932676,
-     80.3307108799387
+     98.798897085498,
+     93.1967588921591,
+     85.5579305086349
     ],
     "cells": [
      "Val!B20",
@@ -278,7 +278,7 @@
     "label": "情境目標價 A／B／C（DCF 與 Comparable 加權）"
    },
    "sbc_dcf": {
-    "value": 58.1872923497285,
+    "value": 58.226047398802,
     "cell": "Val!B8",
     "file": "software_ai/datadog/dist/20261203_Datadog個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；只作對照）"
@@ -364,32 +364,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 179.830002,
+    "value": 204.259995,
     "cell": "Val!B5",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 39.8502927677748,
+    "value": 39.8968561624524,
     "cell": "Val!B8",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 95.8197111519352,
+    "value": 102.355860461425,
     "cell": "Val!B9",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 67.835001959855,
+    "value": 71.1263583119387,
     "cell": "Val!B10",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.622782621334481,
+    "value": -0.651785175496853,
     "cell": "Val!B13",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -418,9 +418,9 @@
    },
    "scen": {
     "values": [
-     78.6613186056365,
-     68.0795678768465,
-     56.5195534800905
+     82.374941879168,
+     71.3978502900837,
+     59.3347907884192
     ],
     "cells": [
      "Val!B11",
@@ -431,7 +431,7 @@
     "label": "情境加權目標價（各情境，B／C／D＝情境 A／B／C；各情境內 DCF 與 Comparable 依 In 頁權重加權，"
    },
    "sbc_dcf": {
-    "value": 50.3161711145742,
+    "value": 50.3749634488722,
     "cell": "Val!B16",
     "file": "software_ai/palantir/dist/20261203_Palantir個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；只作對照，不進加權目標價）"
@@ -523,32 +523,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 231.399994,
+    "value": 255.139999,
     "cell": "Val!B9",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "現價（拆股後）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 14.8906747402006,
+    "value": 14.9175248699834,
     "cell": "Val!B6",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 142.029638657114,
+    "value": 160.087914534615,
     "cell": "Val!B7",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 股權口徑；單一分部）"
    },
    "tp": {
-    "value": 78.4601566986574,
+    "value": 87.5027197022993,
     "cell": "Val!B8",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.660932762605614,
+    "value": -0.657040369815556,
     "cell": "Val!B11",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -582,9 +582,9 @@
    },
    "scen": {
     "values": [
-     85.4036760319694,
-     77.8121015808437,
-     72.8127476009728
+     95.2455185769902,
+     86.7732677888668,
+     81.2188246544734
     ],
     "cells": [
      "Val!B67",
@@ -595,7 +595,7 @@
     "label": "情境加權目標價（各情境：DCF 權重 × 該情境加權用每股價值 ＋ Comparable 權重 × 該情境 Compar"
    },
    "sbc_dcf": {
-    "value": 31.9492140880994,
+    "value": 32.0082235307349,
     "cell": "Recon!B39",
     "file": "software_ai/crowdstrike/dist/20261203_CrowdStrike個股模型_v0.3.xlsx",
     "label": "DCF 目標價（目標時點，三情境加權），股票薪酬加回"
@@ -682,32 +682,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 439.820007,
+    "value": 487.450012,
     "cell": "Val!B15",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 48.3290260056084,
+    "value": 48.4064508485338,
     "cell": "Val!B17",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 294.817016949887,
+    "value": 325.786930203365,
     "cell": "Val!B18",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 171.573021477748,
+    "value": 187.096690525949,
     "cell": "Val!B16",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.6099017353757,
+    "value": -0.616172559400923,
     "cell": "Val!B20",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
     "label": "加權目標價上檔空間"
@@ -754,9 +754,9 @@
    },
    "scen": {
     "values": [
-     176.408866745195,
-     172.501212500816,
-     164.880794164163
+     192.261463899919,
+     188.034969992153,
+     180.055358219573
     ],
     "cells": [
      "Val!B29",
@@ -767,16 +767,16 @@
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 81.2443043318795,
+    "value": 81.3733503136989,
     "cell": "Val!B32",
     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     88.5314881964365,
-     83.0362402517917,
-     70.3732486274981
+     88.6715490266236,
+     83.1679809208355,
+     70.485890386501
     ],
     "cells": [
      "Val!B33",
@@ -864,32 +864,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 7755,
+    "value": 7844,
     "cell": "Val!B29",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 9530.93176312304,
+    "value": 9542.65185299214,
     "cell": "Val!B25",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 7671.32527808018,
+    "value": 7949.2248623179,
     "cell": "Val!B26",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 8601.12852060161,
+    "value": 8745.93835765502,
     "cell": "Val!B27",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": 0.109107481702335,
+    "value": 0.114984492306861,
     "cell": "Val!B30",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -923,9 +923,9 @@
    },
    "scen": {
     "values": [
-     10745.4093995224,
-     8865.61684104391,
-     5927.87100079621
+     10895.6281078925,
+     9011.16919089663,
+     6065.7869409343
     ],
     "cells": [
      "Val!B23",
@@ -936,7 +936,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 9563.89481833154,
+    "value": 9575.65475034375,
     "cell": "Val!B41",
     "file": "software_ai/trendmicro/dist/20261203_趨勢科技個股模型_v0.3.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
@@ -1021,32 +1021,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 164.550003,
+    "value": 157.660004,
     "cell": "Val!B5",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 137.808459369546,
+    "value": 138.509552871832,
     "cell": "Val!B8",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 148.08879376836,
+    "value": 148.362354835198,
     "cell": "Val!B9",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 142.948626568953,
+    "value": 143.435953853515,
     "cell": "Val!B10",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.131275454495414,
+    "value": -0.0902197753748956,
     "cell": "Val!B11",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "上檔空間（相對現價）"
@@ -1088,9 +1088,9 @@
    },
    "scen": {
     "values": [
-     151.340914470992,
-     142.89678491449,
-     134.66002197584
+     151.905400291616,
+     143.385183679598,
+     135.068047763247
     ],
     "cells": [
      "Val!C58",
@@ -1101,7 +1101,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 209.731375988507,
+    "value": 210.808364676637,
     "cell": "Val!B97",
     "file": "software_ai/salesforce/dist/20261203_Salesforce個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
@@ -1188,32 +1188,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 167.279999,
+    "value": 160.559998,
     "cell": "Val!B9",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "現價",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 91.5179922633192,
+    "value": 91.6981744910834,
     "cell": "Val!B6",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 436.617805727456,
+    "value": 446.374451336524,
     "cell": "Val!B7",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 264.067898995388,
+    "value": 269.036312913804,
     "cell": "Val!B8",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.578598162206992,
+    "value": 0.675612333489214,
     "cell": "Val!B11",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -1255,9 +1255,9 @@
    },
    "scen": {
     "values": [
-     271.403943386806,
-     264.522628283175,
-     255.822396028393
+     276.485727317144,
+     269.500943051131,
+     260.657638235807
     ],
     "cells": [
      "Val!B40",
@@ -1268,7 +1268,7 @@
     "label": "情境加權目標價（各情境 A／B／C；DCF 與 Comparable 依權重加權，US$；不是情境機率加權）"
    },
    "sbc_dcf": {
-    "value": 209.12146656049,
+    "value": 209.533188570407,
     "cell": "Val!B31",
     "file": "software_ai/hubspot/dist/20261203_HubSpot個股模型_v0.3.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
@@ -1360,32 +1360,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 238.929993,
+    "value": 222.149994,
     "cell": "Val!B5",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 174.187289636233,
+    "value": 175.0380132429,
     "cell": "Val!B8",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 283.571855729143,
+    "value": 280.010933259975,
     "cell": "Val!B9",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 228.879572682688,
+    "value": 227.524473251437,
     "cell": "Val!B10",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.0420642891715667,
+    "value": 0.0241930200161842,
     "cell": "Val!B11",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "上檔空間（相對現價）"
@@ -1414,9 +1414,9 @@
    },
    "scen": {
     "values": [
-     249.59742225742,
-     233.47833791107,
-     198.96419265119
+     248.380500814677,
+     232.152496005911,
+     197.41240017925
     ],
     "cells": [
      "Val!C79",
@@ -1427,16 +1427,16 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 221.311218697703,
+    "value": 222.371442650573,
     "cell": "Val!B106",
     "file": "software_ai/accenture/dist/20261203_Accenture個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     264.200862812504,
-     230.795067948413,
-     159.45387608148
+     265.476860879562,
+     231.903447817415,
+     160.202014087899
     ],
     "cells": [
      "Val!C106",
@@ -1524,32 +1524,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 3955,
+    "value": 3878,
     "cell": "Val!B5",
     "file": "software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx",
     "label": "現價（¥）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 3247.57969944796,
+    "value": 3252.06497166802,
     "cell": "Val!B8",
     "file": "software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；¥）"
    },
    "comp": {
-    "value": 4498.33078523951,
+    "value": 4680.00014526012,
     "cell": "Val!B9",
     "file": "software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；¥）"
    },
    "tp": {
-    "value": 3872.95524234373,
+    "value": 3966.03255846407,
     "cell": "Val!B10",
     "file": "software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；¥）"
    },
    "upside": {
-    "value": -0.020744565779081,
+    "value": 0.0227005050191003,
     "cell": "Val!B11",
     "file": "software_ai/fujitsu/dist/20261203_Fujitsu個股模型_v0.3.xlsx",
     "label": "上檔空間（相對現價）"
@@ -1578,9 +1578,9 @@
    },
    "scen": {
     "values": [
-     4320.65665972418,
-     3974.81723379985,
-     3221.52984205106
+     4415.95295899337,
+     4068.2677635531,
+     3311.6417477567
     ],
     "cells": [
      "Val!C81",
@@ -1673,32 +1673,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 7191,
+    "value": 7142,
     "cell": "Val!B68",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "現價（日圓）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 5661.69318376008,
+    "value": 5669.29048115379,
     "cell": "Val!B69",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 6399.42669501019,
+    "value": 6148.5352922076,
     "cell": "Val!B80",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（相對倍數調整後）"
    },
    "tp": {
-    "value": 6030.55993938514,
+    "value": 5908.9128866807,
     "cell": "Val!B81",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.161373948076049,
+    "value": -0.172652914214408,
     "cell": "Val!B82",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -1732,9 +1732,9 @@
    },
    "scen": {
     "values": [
-     6604.29795892514,
-     6039.64855254229,
-     5438.64469353083
+     6483.08899845989,
+     5917.99074504561,
+     5316.58105817169
     ],
     "cells": [
      "Val!B90",
@@ -1745,16 +1745,16 @@
     "label": "情境目標價 A／B／C（加權＝w×DCF＋(1−w)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 5661.69318376008,
+    "value": 5669.29048115379,
     "cell": "Recon!E28",
     "file": "software_ai/nri/dist/20261203_野村總研個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，日圓）"
    },
    "sbc_abc": {
     "values": [
-     6765.18667157146,
-     5676.80185998588,
-     4527.98234349713
+     6774.26489540578,
+     5684.41983909479,
+     4534.0573510198
     ],
     "cells": [
      "Recon!B28",
@@ -1850,44 +1850,44 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 448.529999,
+    "value": 491.709991,
     "cell": "Val!B12",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "現價（股價基準日收盤）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 264.05140575645,
+    "value": 264.360032768786,
     "cell": "Val!B9",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權；12 個月後）"
    },
    "comp": {
-    "value": 431.047060421624,
+    "value": 471.813793332691,
     "cell": "Val!B10",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（情境加權；同業 P/S 法）"
    },
    "tp": {
-    "value": 347.549233089037,
+    "value": 368.086913050739,
     "cell": "Val!B3",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.225137150549797,
+    "value": -0.251414614736314,
     "cell": "Val!B4",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
-    "value": "中立",
+    "value": "放空",
     "cell": "Val!B6",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "估值評等（五級）"
    },
    "rec": {
-    "value": "中立",
+    "value": "放空",
     "cell": "Val!B8",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "投資建議"
@@ -1904,9 +1904,9 @@
    },
    "scen": {
     "values": [
-     404.848369895297,
-     349.844313672815,
-     285.65993511522
+     427.452254243753,
+     370.542360866111,
+     303.810676226981
     ],
     "cells": [
      "Val!B77",
@@ -1917,7 +1917,7 @@
     "label": "情境目標價＝DCF 權重×DCF＋(1−DCF 權重)×Comparable"
    },
    "sbc_dcf": {
-    "value": 271.548379090456,
+    "value": 271.873120567899,
     "cell": "Val!B70",
     "file": "software_ai/applovin/dist/20261203_AppLovin個股模型_v0.3.xlsx",
     "label": "DCF 目標價（加回；情境加權）"
@@ -2004,32 +2004,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 159000,
+    "value": 150900,
     "cell": "Val!B9",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 201742.035519498,
+    "value": 202742.453678214,
     "cell": "Val!B6",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 141086.399468472,
+    "value": 136067.873617258,
     "cell": "Val!B7",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 171414.217493985,
+    "value": 169405.163647736,
     "cell": "Val!B8",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.0780768395848104,
+    "value": 0.122631965856435,
     "cell": "Val!B11",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2048,7 +2048,7 @@
    },
    "gate": {
     "basis": {
-     "value": 3296.47903095566,
+     "value": 3296.05621178954,
      "cell": "Val!B15",
      "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
      "label": "入不敷出判定用收支合計（十億韓元，FY2026–FY2030）"
@@ -2058,9 +2058,9 @@
    },
    "scen": {
     "values": [
-     181093.403344989,
-     172390.898961345,
-     159781.66870826
+     179134.918621796,
+     170387.839902897,
+     157710.056163353
     ],
     "cells": [
      "Val!B109",
@@ -2071,7 +2071,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 201742.035519498,
+    "value": 202742.453678214,
     "cell": "Recon!B39",
     "file": "software_ai/naver/dist/20261203_Naver個股模型_v0.3.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
@@ -2080,9 +2080,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     247.640390207364,
-     -127.43889568492,
-     -672.480070580133
+     247.151800812286,
+     -127.796064164859,
+     -672.808669295911
     ],
     "cells": [
      "Val!B117",
@@ -2157,32 +2157,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 512.700012,
+    "value": 524.599976,
     "cell": "Val!B9",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 753.579129818455,
+    "value": 748.604287726773,
     "cell": "Val!B6",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 519.002121858234,
+    "value": 533.621290951618,
     "cell": "Val!B7",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 636.290625838344,
+    "value": 641.112789339195,
     "cell": "Val!B8",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.241058340053919,
+    "value": 0.222098396243913,
     "cell": "Val!B11",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -2201,7 +2201,7 @@
    },
    "gate": {
     "basis": {
-     "value": 918.616469315025,
+     "value": 918.617642595168,
      "cell": "Val!B18",
      "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
      "label": "入不敷出判定用：基準情境 B 收支關卡合計（十億日圓）"
@@ -2216,9 +2216,9 @@
    },
    "scen": {
     "values": [
-     675.920702938106,
-     636.831949366998,
-     595.577901681275
+     680.60794699959,
+     641.653053998103,
+     600.537102360987
     ],
     "cells": [
      "Val!B77",
@@ -2229,7 +2229,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 757.066460796796,
+    "value": 752.075185110637,
     "cell": "Val!B124",
     "file": "software_ai/lycorp/dist/20261203_LY個股模型_v0.3.xlsx",
     "label": "DCF 目標價（SBC 加回；三情境加權）"
@@ -2238,9 +2238,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     52.2576029101322,
-     10.3657966445162,
-     -33.472224830213
+     52.2583138654542,
+     10.3664590695709,
+     -33.4716352005593
     ],
     "cells": [
      "Val!B85",
@@ -2324,32 +2324,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 257.980011,
+    "value": 284.450012,
     "cell": "Val!B15",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 44.5430500587204,
+    "value": 44.5178335224171,
     "cell": "Val!B17",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 399.044116978137,
+    "value": 438.960507212463,
     "cell": "Val!B18",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 221.793583518429,
+    "value": 241.73917036744,
     "cell": "Val!B16",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.140268338392975,
+    "value": -0.150152363616564,
     "cell": "Val!B20",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
     "label": "加權目標價上檔空間"
@@ -2396,9 +2396,9 @@
    },
    "scen": {
     "values": [
-     233.536521073001,
-     224.233782280842,
-     205.170248439029
+     254.163118928494,
+     244.196972864855,
+     224.399616811556
     ],
     "cells": [
      "Val!B29",
@@ -2409,16 +2409,16 @@
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 132.073508676389,
+    "value": 132.064400842852,
     "cell": "Val!B32",
     "file": "software_ai/zscaler/dist/20261203_Zscaler個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     157.394693420432,
-     136.953368937623,
-     96.9926034098771
+     157.372761899663,
+     136.942358639837,
+     97.0001241920722
     ],
     "cells": [
      "Val!B33",
@@ -2510,32 +2510,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 173.110001,
+    "value": 189.820007,
     "cell": "Val!B15",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 61.3146346042085,
+    "value": 61.4049862983399,
     "cell": "Val!B17",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 190.445752249461,
+    "value": 211.078702927024,
     "cell": "Val!B18",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 125.880193426835,
+    "value": 136.241844612682,
     "cell": "Val!B16",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.272831189996731,
+    "value": -0.282257720005868,
     "cell": "Val!B20",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
     "label": "加權目標價上檔空間"
@@ -2582,9 +2582,9 @@
    },
    "scen": {
     "values": [
-     130.560182309936,
-     126.446638676284,
-     120.067314044836
+     141.150884488348,
+     136.815105885471,
+     130.186282191439
     ],
     "cells": [
      "Val!B29",
@@ -2595,16 +2595,16 @@
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 65.5854454605839,
+    "value": 65.6821382888422,
     "cell": "Val!B32",
     "file": "software_ai/fortinet/dist/20261203_Fortinet個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     71.8185380629797,
-     66.6338255496493,
-     57.2555926800575
+     71.9241135377073,
+     66.73200936138,
+     57.3404208949016
     ],
     "cells": [
      "Val!B33",
@@ -2693,32 +2693,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 309.429993,
+    "value": 374.829987,
     "cell": "Val!B15",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 2.71428590382961,
+    "value": 2.70902654280029,
     "cell": "Val!B17",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
-    "value": 284.061650624421,
+    "value": 350.536331468824,
     "cell": "Val!B18",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 143.387968264125,
+    "value": 176.622679005812,
     "cell": "Val!B16",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.536606109595442,
+    "value": -0.528792558942697,
     "cell": "Val!B20",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
     "label": "加權目標價上檔空間"
@@ -2765,9 +2765,9 @@
    },
    "scen": {
     "values": [
-     149.365311390811,
-     143.079674648713,
-     138.027212368262
+     183.8089315758,
+     176.337887800415,
+     170.006008846619
     ],
     "cells": [
      "Val!B29",
@@ -2778,16 +2778,16 @@
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 35.1288760148157,
+    "value": 35.0653518494994,
     "cell": "Val!B32",
     "file": "software_ai/cloudflare/dist/20261203_Cloudflare個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     47.5815878482355,
-     36.8853785333218,
-     19.163159144384
+     47.4881512415062,
+     36.8185281316937,
+     19.136199893104
     ],
     "cells": [
      "Val!B33",
@@ -2879,32 +2879,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 252.279999,
+    "value": 270.380005,
     "cell": "Val!B5",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 75.7096386671141,
+    "value": 75.841872159407,
     "cell": "Val!B8",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 481.990741212867,
+    "value": 594.132324981647,
     "cell": "Val!B9",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（情境加權；US$）"
    },
    "tp": {
-    "value": 278.850189939991,
+    "value": 334.987098570527,
     "cell": "Val!B10",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.105320243559976,
+    "value": 0.238949228403657,
     "cell": "Val!B11",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
@@ -2951,9 +2951,9 @@
    },
    "scen": {
     "values": [
-     294.914274910721,
-     280.393209158619,
-     259.700066532004
+     352.645860159662,
+     336.53429844215,
+     314.233937238145
     ],
     "cells": [
      "Val!C54",
@@ -2964,16 +2964,16 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 147.657717627316,
+    "value": 147.828419391913,
     "cell": "Recon!B39",
     "file": "software_ai/mongodb/dist/20261203_MongoDB個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；SBC 加回；US$）"
    },
    "sbc_abc": {
     "values": [
-     166.121873304584,
-     147.666734802634,
-     129.175527599411
+     166.333301885546,
+     147.837456456625,
+     129.305462768858
     ],
     "cells": [
      "Recon!B38",
@@ -3063,32 +3063,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 30350,
+    "value": 29250,
     "cell": "Val!B9",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 34205.4094511632,
+    "value": 34317.1964399995,
     "cell": "Val!B6",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 25710.8908600922,
+    "value": 24373.7156254901,
     "cell": "Val!B7",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 29958.1501556277,
+    "value": 29345.4560327448,
     "cell": "Val!B8",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.0129110327635027,
+    "value": 0.00326345411093332,
     "cell": "Val!B11",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3107,7 +3107,7 @@
    },
    "gate": {
     "basis": {
-     "value": 1971.99230123066,
+     "value": 1971.75534693173,
      "cell": "Val!B15",
      "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
      "label": "入不敷出判定用收支合計（十億韓元，FY2026–FY2030）"
@@ -3122,9 +3122,9 @@
    },
    "scen": {
     "values": [
-     30289.8070105434,
-     30030.3574833795,
-     29482.0786452083
+     29675.8275599042,
+     29418.3400291889,
+     28869.3165126971
     ],
     "cells": [
      "Val!B96",
@@ -3135,7 +3135,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 35834.2796267483,
+    "value": 35952.5298890496,
     "cell": "Recon!B35",
     "file": "software_ai/kakao/dist/20261203_Kakao個股模型_v0.2.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
@@ -3144,9 +3144,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     -16.9473239790694,
-     -30.2302844538804,
-     -70.71143281982
+     -17.3778093857487,
+     -30.4283359778462,
+     -70.9025803670715
     ],
     "cells": [
      "Val!B104",
@@ -3220,32 +3220,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 1275.5,
+    "value": 1226,
     "cell": "Val!B9",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 2386.77050970065,
+    "value": 2399.28275537982,
     "cell": "Val!B6",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 923.149118546803,
+    "value": 913.077339519459,
     "cell": "Val!B7",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（分部 P/S 加總，情境加權）"
    },
    "tp": {
-    "value": 1654.95981412373,
+    "value": 1656.18004744964,
     "cell": "Val!B8",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.297498874263995,
+    "value": 0.350880952242772,
     "cell": "Val!B11",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3264,7 +3264,7 @@
    },
    "gate": {
     "basis": {
-     "value": 169.202814219322,
+     "value": 169.202861798996,
      "cell": "Val!B16",
      "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
      "label": "入不敷出判定用：基準情境 B 收支關卡合計（十億日圓）"
@@ -3279,9 +3279,9 @@
    },
    "scen": {
     "values": [
-     1738.50512606834,
-     1660.6681528605,
-     1559.99782470556
+     1740.24662316,
+     1661.92411172633,
+     1560.6253431859
     ],
     "cells": [
      "Val!B81",
@@ -3292,7 +3292,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 2386.77050970065,
+    "value": 2399.28275537982,
     "cell": "Val!B123",
     "file": "software_ai/cyberagent/dist/20261203_CyberAgent個股模型_v0.2.xlsx",
     "label": "DCF 目標價（SBC 加回；三情境加權）"
@@ -3301,9 +3301,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     6.86792667734032,
-     -0.267330393811407,
-     -9.4403298913351
+     6.86795933005729,
+     -0.267297741094441,
+     -9.44029723861813
     ],
     "cells": [
      "Val!B89",
@@ -3382,32 +3382,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 21.34,
+    "value": 21.32,
     "cell": "Val!B9",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 32.5562028325006,
+    "value": 32.4558592026203,
     "cell": "Val!B6",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 7.55295649287111,
+    "value": 7.21460675602199,
     "cell": "Val!B7",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 20.0545796626858,
+    "value": 19.8352329793211,
     "cell": "Val!B8",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.060235254794478,
+    "value": -0.0696419803320292,
     "cell": "Val!B11",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3426,7 +3426,7 @@
    },
    "gate": {
     "basis": {
-     "value": -40778.0990319684,
+     "value": -40827.6136802342,
      "cell": "Val!B15",
      "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
      "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
@@ -3441,9 +3441,9 @@
    },
    "scen": {
     "values": [
-     34.9308796387942,
-     15.1237524180391,
-     15.0399341758709
+     34.6687854390463,
+     14.9183867831151,
+     14.8353729120082
     ],
     "cells": [
      "Val!B99",
@@ -3454,7 +3454,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 45.3525204441216,
+    "value": 45.2158182766147,
     "cell": "Recon!B41",
     "file": "software_ai/kuaishou/dist/20261203_快手個股模型_v0.2.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
@@ -3463,9 +3463,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     13843.2348708,
-     -68.1302878968373,
-     -7646.19918247562
+     13842.9516676618,
+     -68.3204180395761,
+     -7646.3726924406
     ],
     "cells": [
      "Val!B107",
@@ -3541,32 +3541,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 5367,
+    "value": 5389,
     "cell": "Val!B69",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "現價（日圓）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 5200.90083134158,
+    "value": 5205.29443359069,
     "cell": "Val!B70",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 3325.46667598676,
+    "value": 3281.51374025963,
     "cell": "Val!B76",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（相對倍數調整後）"
    },
    "tp": {
-    "value": 4263.18375366417,
+    "value": 4243.40408692516,
     "cell": "Val!B77",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.205667271536395,
+    "value": -0.212580425510269,
     "cell": "Val!B78",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3600,9 +3600,9 @@
    },
    "scen": {
     "values": [
-     5014.14450544907,
-     4299.63332891897,
-     3439.32385136965
+     4995.10528553538,
+     4279.89212568168,
+     3418.7268108019
     ],
     "cells": [
      "Val!B86",
@@ -3613,16 +3613,16 @@
     "label": "情境目標價 A／B／C（加權＝w×DCF＋(1−w)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 5315.57692936991,
+    "value": 5320.0464584288,
     "cell": "Recon!E46",
     "file": "software_ai/nec/dist/20261203_NEC個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，日圓）"
    },
    "sbc_abc": {
     "values": [
-     6802.70540084338,
-     5387.4440078728,
-     3684.71430089066
+     6808.39608199015,
+     5391.97234243075,
+     3687.84506686355
     ],
     "cells": [
      "Recon!B46",
@@ -3713,32 +3713,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 277000,
+    "value": 284500,
     "cell": "Val!B77",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "現價（韓元）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 219396.083528987,
+    "value": 219792.080282696,
     "cell": "Val!B78",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 152254.864537908,
+    "value": 146661.342951246,
     "cell": "Val!B93",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（相對倍數調整後）"
    },
    "tp": {
-    "value": 185825.474033448,
+    "value": 183226.711616971,
     "cell": "Val!B94",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.329149913236651,
+    "value": -0.355969379202211,
     "cell": "Val!B95",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -3757,7 +3757,7 @@
    },
    "gate": {
     "basis": {
-     "value": 1992.0762864644,
+     "value": 1991.98034598996,
      "cell": "Val!B99",
      "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
      "label": "入不敷出判定用：收支關卡合計（情境 B，₩B）"
@@ -3772,9 +3772,9 @@
    },
    "scen": {
     "values": [
-     195927.102380935,
-     185010.853680474,
-     177353.086391909
+     193339.504119491,
+     182411.134348681,
+     174745.073651031
     ],
     "cells": [
      "Val!B103",
@@ -3785,16 +3785,16 @@
     "label": "情境目標價 A／B／C（加權＝w×DCF＋(1−w)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 219396.083528987,
+    "value": 219792.080282696,
     "cell": "Recon!E29",
     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，韓元）"
    },
    "sbc_abc": {
     "values": [
-     238864.888511398,
-     217802.494335733,
-     203114.456933085
+     239295.420771258,
+     218195.984701125,
+     203480.930957275
     ],
     "cells": [
      "Recon!B29",
@@ -3807,9 +3807,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     1390.05461401666,
-     475.046292979147,
-     -174.358288895302
+     1389.97632149272,
+     474.981049209198,
+     -174.423532665251
     ],
     "cells": [
      "Thesis!N61",
@@ -3887,32 +3887,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 61.419998,
+    "value": 59.709999,
     "cell": "Val!B5",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 77.2452871676536,
+    "value": 77.4422204142627,
     "cell": "Val!B8",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 51.4661397819122,
+    "value": 49.1643699808859,
     "cell": "Val!B9",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 64.3557134747829,
+    "value": 63.3032951975743,
     "cell": "Val!B10",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.0477973879905194,
+    "value": 0.0601791367903775,
     "cell": "Val!B11",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
@@ -3946,9 +3946,9 @@
    },
    "scen": {
     "values": [
-     71.5541428359285,
-     66.0126780145301,
-     53.843355034143
+     70.5190284347248,
+     64.9645742976196,
+     52.7650037603331
     ],
     "cells": [
      "Val!C80",
@@ -3959,16 +3959,16 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 83.2439795412709,
+    "value": 83.4555138147023,
     "cell": "Val!B101",
     "file": "software_ai/cognizant/dist/20261203_Cognizant個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
    },
    "sbc_abc": {
     "values": [
-     97.9955860990577,
-     86.623832790021,
-     61.7326664859838
+     98.2471767688815,
+     86.8445186973688,
+     61.88584109519
     ],
     "cells": [
      "Val!C101",
@@ -4057,32 +4057,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 207.889999,
+    "value": 205.089996,
     "cell": "Val!B9",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "現價",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 232.805829241376,
+    "value": 233.423985858226,
     "cell": "Val!B6",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 176.497445475497,
+    "value": 177.899507627917,
     "cell": "Val!B7",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 204.651637358436,
+    "value": 205.661746743072,
     "cell": "Val!B8",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.0155772844155126,
+    "value": 0.00278780415536128,
     "cell": "Val!B11",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
@@ -4129,9 +4129,9 @@
    },
    "scen": {
     "values": [
-     217.489520715654,
-     204.820037134534,
-     191.476954449023
+     218.541989695568,
+     205.831256691403,
+     192.442483893913
     ],
     "cells": [
      "Val!B25",
@@ -4142,7 +4142,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 281.63083684375,
+    "value": 282.379356312958,
     "cell": "Val!B35",
     "file": "software_ai/adobe/dist/20261218_Adobe個股模型_v0.3.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
@@ -4230,32 +4230,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 75.550003,
+    "value": 79.489998,
     "cell": "Val!B9",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "現價",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 69.0963244634644,
+    "value": 69.0221809340157,
     "cell": "Val!B6",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 102.412274297601,
+    "value": 102.804235670118,
     "cell": "Val!B7",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 85.7542993805329,
+    "value": 85.9132083020667,
     "cell": "Val!B8",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.135066789878656,
+    "value": 0.080805264356236,
     "cell": "Val!B11",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -4302,9 +4302,9 @@
    },
    "scen": {
     "values": [
-     90.5797645996399,
-     85.5316224660541,
-     81.3741879903834
+     90.744800161351,
+     85.6919284679781,
+     81.5241761109595
     ],
     "cells": [
      "Val!B25",
@@ -4315,7 +4315,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 101.590961314526,
+    "value": 101.481212526393,
     "cell": "Val!B33",
     "file": "software_ai/servicenow/dist/20261203_ServiceNow個股模型_v0.2.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
@@ -4403,32 +4403,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 183.119995,
+    "value": 183.339996,
     "cell": "Val!B5",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "現價（EUR；Xetra）",
-    "date": "2026-12-11"
+    "date": "2026-12-17"
    },
    "dcf": {
-    "value": 203.843415441976,
+    "value": 203.931315104458,
     "cell": "Val!B8",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；EUR）"
    },
    "comp": {
-    "value": 86.5644756403879,
+    "value": 86.7939361072011,
     "cell": "Val!B9",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；EUR）"
    },
    "tp": {
-    "value": 145.203945541182,
+    "value": 145.362625605829,
     "cell": "Val!B10",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；EUR）"
    },
    "upside": {
-    "value": -0.207055758486768,
+    "value": -0.207141765150745,
     "cell": "Val!B11",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
@@ -4447,16 +4447,16 @@
    },
    "gate": {
     "basis": {
-     "value": 50977.9042759839,
+     "value": 50976.7579672029,
      "cell": "Val!B14",
      "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
      "label": "入不敷出判定用（情境 B 收支合計；EUR M）"
     },
     "abc": {
      "values": [
-      54214.9095968779,
-      50977.9042759839,
-      47015.6632930343
+      54213.1038434979,
+      50976.7579672029,
+      47015.0592082991
      ],
      "cells": [
       "Val!C13",
@@ -4475,9 +4475,9 @@
    },
    "scen": {
     "values": [
-     156.650278004903,
-     145.470755051299,
-     133.223994057227
+     156.818860376885,
+     145.629973677695,
+     133.371694691043
     ],
     "cells": [
      "Val!C56",
@@ -4488,7 +4488,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；EUR）"
    },
    "sbc_dcf": {
-    "value": 238.964827395667,
+    "value": 239.065583109607,
     "cell": "Val!B92",
     "file": "software_ai/sap/dist/20261203_SAP個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；EUR；不進加權目標價）"
@@ -4497,9 +4497,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     3652.96691102096,
-     -1797.33938549019,
-     -8141.55519975444
+     3651.33927973148,
+     -1798.16477619042,
+     -8141.85405056879
     ],
     "cells": [
      "Seg!L34",
@@ -4574,32 +4574,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 16080,
+    "value": 16600,
     "cell": "Val!B9",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 11006.3875943616,
+    "value": 11008.3778890539,
     "cell": "Val!B6",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 7897.17794733143,
+    "value": 7798.98322383772,
     "cell": "Val!B7",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 9451.78277084652,
+    "value": 9403.68055644579,
     "cell": "Val!B8",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.412202564002082,
+    "value": -0.433513219491217,
     "cell": "Val!B11",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
     "label": "上檔空間：加權目標價"
@@ -4633,9 +4633,9 @@
    },
    "scen": {
     "values": [
-     10826.8745992446,
-     9575.90844332163,
-     7828.43959749821
+     10778.0650175813,
+     9527.78906509358,
+     7781.07907801469
     ],
     "cells": [
      "Val!B64",
@@ -4646,7 +4646,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 11703.2669496019,
+    "value": 11705.2691162764,
     "cell": "Val!B110",
     "file": "software_ai/recruit/dist/20261203_Recruit個股模型_v0.2.xlsx",
     "label": "DCF 目標價（SBC 加回；三情境加權）"
@@ -4743,32 +4743,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 4543,
+    "value": 4560,
     "cell": "Val!B31",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 3367.76407286317,
+    "value": 3371.57909145384,
     "cell": "Val!B27",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 3084.32099622958,
+    "value": 3043.45814009964,
     "cell": "Val!B28",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 3226.04253454637,
+    "value": 3207.51861577674,
     "cell": "Val!B29",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": -0.289887181477796,
+    "value": -0.296596794785802,
     "cell": "Val!B32",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -4802,9 +4802,9 @@
    },
    "scen": {
     "values": [
-     3406.82710499582,
-     3249.95001564389,
-     2997.44300190188
+     3388.61693447138,
+     3231.48227820715,
+     2978.49297222128
     ],
     "cells": [
      "Val!B25",
@@ -4815,7 +4815,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 3384.75803649351,
+    "value": 3388.59194923351,
     "cell": "Val!B43",
     "file": "software_ai/capcom/dist/20261203_Capcom個股模型_v0.2.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
@@ -4906,32 +4906,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 105,
+    "value": 100.230003,
     "cell": "Val!B5",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 77.0967142922325,
+    "value": 77.2303416373884,
     "cell": "Val!B8",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 125.496532795533,
+    "value": 125.144182965105,
     "cell": "Val!B9",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 101.296623543883,
+    "value": 101.187262301247,
     "cell": "Val!B10",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.03527025196302,
+    "value": 0.00955062628549386,
     "cell": "Val!B11",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "上檔空間（相對現價）"
@@ -4978,9 +4978,9 @@
    },
    "scen": {
     "values": [
-     105.989792635899,
-     102.148453161714,
-     94.8997952162044
+     105.909125062437,
+     102.044276251238,
+     94.751371640075
     ],
     "cells": [
      "Val!C55",
@@ -4991,7 +4991,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 84.2787085982957,
+    "value": 84.4244964766498,
     "cell": "Val!B90",
     "file": "software_ai/thomsonreuters/dist/20261203_ThomsonReuters個股模型_v0.2.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
@@ -5087,32 +5087,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 8763,
+    "value": 9000,
     "cell": "Val!B32",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 3148.60549129318,
+    "value": 3151.8126100749,
     "cell": "Val!B28",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 11945.0347551184,
+    "value": 10816.6124099046,
     "cell": "Val!B29",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 7546.82012320581,
+    "value": 6984.21250998977,
     "cell": "Val!B30",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": -0.138785789888644,
+    "value": -0.223976387778915,
     "cell": "Val!B33",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -5131,7 +5131,7 @@
    },
    "gate": {
     "basis": {
-     "value": 711.233502931847,
+     "value": 711.233502931846,
      "cell": "Val!B37",
      "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
      "label": "入不敷出判定用（基準情境 B；FY2027–FY2031 自由現金流扣股利合計，¥B）"
@@ -5146,9 +5146,9 @@
    },
    "scen": {
     "values": [
-     7853.34568771136,
-     7597.14660566778,
-     7139.64159377632
+     7289.42635086204,
+     7034.15405837955,
+     6579.11557233792
     ],
     "cells": [
      "Val!B26",
@@ -5159,7 +5159,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 3186.35703325673,
+    "value": 3189.60002744432,
     "cell": "Val!B44",
     "file": "software_ai/nintendo/dist/20261207_任天堂個股模型_v0.1.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
@@ -5247,32 +5247,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 3366,
+    "value": 3316,
     "cell": "Val!B35",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 2610.0526704815,
+    "value": 2611.35362314106,
     "cell": "Val!B31",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 4761.97626905889,
+    "value": 4291.85306214767,
     "cell": "Val!B32",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 3686.01446977019,
+    "value": 3451.60334264437,
     "cell": "Val!B33",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": 0.0950726291652384,
+    "value": 0.0408936497721255,
     "cell": "Val!B36",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -5291,7 +5291,7 @@
    },
    "gate": {
     "basis": {
-     "value": 240.757844871557,
+     "value": 240.32251705434,
      "cell": "Val!B40",
      "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
      "label": "入不敷出判定用（基準情境 B；FY2027–FY2031 自由現金流扣股利合計，¥B）"
@@ -5306,9 +5306,9 @@
    },
    "scen": {
     "values": [
-     4091.06182275739,
-     3709.89838009125,
-     3233.19929614087
+     3851.0943725136,
+     3474.93830685506,
+     3005.44238435375
     ],
     "cells": [
      "Val!B29",
@@ -5319,7 +5319,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 2766.52037958055,
+    "value": 2767.13481598862,
     "cell": "Val!B47",
     "file": "software_ai/nexon/dist/20261207_Nexon個股模型_v0.1.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
@@ -5328,9 +5328,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     64.1916267169668,
-     1.33311278886531,
-     -72.1022137496697
+     63.7124918514906,
+     1.26870737810781,
+     -71.7063289912805
     ],
     "cells": [
      "PL!L49",
@@ -5410,32 +5410,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 7088,
+    "value": 7162,
     "cell": "Val!B31",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 6882.34205791116,
+    "value": 6888.66213497943,
     "cell": "Val!B27",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 4583.63957215403,
+    "value": 4150.89489915469,
     "cell": "Val!B28",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（情境加權）"
    },
    "tp": {
-    "value": 5732.9908150326,
+    "value": 5519.77851706706,
     "cell": "Val!B29",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；目標時點 12 個月）"
    },
    "upside": {
-    "value": -0.191169467405108,
+    "value": -0.229296493009347,
     "cell": "Val!B32",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
     "label": "加權目標價上檔空間（持有期間 12 個月，非年化）"
@@ -5454,7 +5454,7 @@
    },
    "gate": {
     "basis": {
-     "value": 586.097213267015,
+     "value": 586.097240354061,
      "cell": "Val!B36",
      "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
      "label": "入不敷出判定用（基準情境 B；FY2027–FY2031 自由現金流扣股利合計，¥B）"
@@ -5469,9 +5469,9 @@
    },
    "scen": {
     "values": [
-     6071.8485975703,
-     5782.42325912302,
-     5295.26814431403
+     5858.51950843382,
+     5569.14137117175,
+     5082.31181749092
     ],
     "cells": [
      "Val!B25",
@@ -5482,7 +5482,7 @@
     "label": "各情境加權目標價（w_dcf×DCF＋(1−w_dcf)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 6950.22169915708,
+    "value": 6956.60316311171,
     "cell": "Val!B43",
     "file": "software_ai/bandainamco/dist/20261207_萬代南夢宮個股模型_v0.1.xlsx",
     "label": "DCF 目標價（股票薪酬加回；情境加權；對照，不進加權目標價）"
@@ -5491,9 +5491,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     21.15926606334,
-     -4.82557809061431,
-     -48.3418035990024
+     21.1592775088966,
+     -4.8255666450577,
+     -48.3417921534458
     ],
     "cells": [
      "PL!L33",
@@ -5573,32 +5573,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 163.990005,
+    "value": 164.009995,
     "cell": "Val!B9",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "現價",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 125.076824205799,
+    "value": 125.30953240739,
     "cell": "Val!B6",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 109.258300671768,
+    "value": 109.563516186434,
     "cell": "Val!B7",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 117.167562438783,
+    "value": 117.436524296912,
     "cell": "Val!B8",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.285520099601293,
+    "value": -0.28396727103789,
     "cell": "Val!B11",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -5645,9 +5645,9 @@
    },
    "scen": {
     "values": [
-     127.596493017434,
-     116.464946585774,
-     108.143863566152
+     127.89709894748,
+     116.733309705818,
+     108.382378828532
     ],
     "cells": [
      "Val!B25",
@@ -5658,7 +5658,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 202.741409660933,
+    "value": 203.118643185478,
     "cell": "Val!B33",
     "file": "software_ai/workday/dist/20261207_Workday個股模型_v0.1.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
@@ -5746,32 +5746,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 122.230003,
+    "value": 127.690002,
     "cell": "Val!B9",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "現價",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 65.6483257831364,
+    "value": 65.7102108723709,
     "cell": "Val!B6",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 166.655644444239,
+    "value": 164.266400939129,
     "cell": "Val!B7",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 116.151985113688,
+    "value": 114.98830590575,
     "cell": "Val!B8",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.0497260716447198,
+    "value": -0.0994729101362994,
     "cell": "Val!B11",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -5818,9 +5818,9 @@
    },
    "scen": {
     "values": [
-     125.138271417499,
-     114.981375810707,
-     109.506917415838
+     123.991785938648,
+     113.818686398624,
+     108.324064887105
     ],
     "cells": [
      "Val!B25",
@@ -5831,7 +5831,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
    },
    "sbc_dcf": {
-    "value": 113.043339862774,
+    "value": 113.18253029226,
     "cell": "Val!B33",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
@@ -5919,32 +5919,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 277.48999,
+    "value": 277.76001,
     "cell": "Val!B5",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "現價（US$）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 352.484936399539,
+    "value": 352.528315145956,
     "cell": "Val!B8",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 431.023220238651,
+    "value": 438.687633393461,
     "cell": "Val!B9",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 391.754078319095,
+    "value": 395.607974269708,
     "cell": "Val!B10",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.411777334090843,
+    "value": 0.424279810004716,
     "cell": "Val!B11",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "上檔空間（相對現價）"
@@ -5991,9 +5991,9 @@
    },
    "scen": {
     "values": [
-     411.424191727977,
-     392.388965414427,
-     370.814190719548
+     415.38781965268,
+     396.256209143879,
+     374.531659138394
     ],
     "cells": [
      "Val!C59",
@@ -6004,7 +6004,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 463.750616014407,
+    "value": 463.833225174773,
     "cell": "Val!B102",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
@@ -6091,32 +6091,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 41.790001,
+    "value": 41.18,
     "cell": "Val!B5",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "現價（US$／ADR；1 ADR＝1 普通股）",
-    "date": "2026-12-11"
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 29.5012905091474,
+    "value": 29.2589296546243,
     "cell": "Val!B9",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 33.6663737041897,
+    "value": 32.8335763407291,
     "cell": "Val!B10",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 31.5838321066685,
+    "value": 31.0462529976767,
     "cell": "Val!B11",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": -0.244225141160716,
+    "value": -0.246084191411446,
     "cell": "Val!B12",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "上檔空間（相對現價）"
@@ -6163,9 +6163,9 @@
    },
    "scen": {
     "values": [
-     32.5411266643252,
-     31.781379840189,
-     30.2314420819709
+     31.9968303500714,
+     31.2424128895658,
+     29.7033558615037
     ],
     "cells": [
      "Val!C57",
@@ -6176,7 +6176,7 @@
     "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
    },
    "sbc_dcf": {
-    "value": 30.5261443276216,
+    "value": 30.2752539906836,
     "cell": "Val!B92",
     "file": "software_ai/relx/dist/20261207_RELX個股模型_v0.1.xlsx",
     "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
@@ -6278,32 +6278,32 @@
    "html_matches": true,
    "recalculated": false,
    "price": {
-    "value": 347.200012,
+    "value": 341,
     "cell": "Val!B9",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
-    "label": "現價（2026-12-11 收盤）",
-    "date": "2026-12-11"
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
    },
    "dcf": {
-    "value": 667.043567230533,
+    "value": 665.891908271868,
     "cell": "Val!B6",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 185.294707547778,
+    "value": 174.590611501562,
     "cell": "Val!B7",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 426.169137389156,
+    "value": 420.241259886715,
     "cell": "Val!B8",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.227445629780553,
+    "value": 0.232379061251363,
     "cell": "Val!B11",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -6322,7 +6322,7 @@
    },
    "gate": {
     "basis": {
-     "value": 241116.661641964,
+     "value": 240136.307803089,
      "cell": "Val!B15",
      "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
      "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
@@ -6337,9 +6337,9 @@
    },
    "scen": {
     "values": [
-     462.336496101074,
-     428.702004443179,
-     384.936044569191
+     456.350727812557,
+     422.7702032155,
+     379.073905303303
     ],
     "cells": [
      "Val!B104",
@@ -6350,7 +6350,7 @@
     "label": "情境 A／B／C 目標價"
    },
    "sbc_dcf": {
-    "value": 758.412925133034,
+    "value": 757.130956761269,
     "cell": "Recon!B41",
     "file": "software_ai/tencent/dist/20261215_騰訊個股模型_v0.1.xlsx",
     "label": "DCF 目標價（股票薪酬加回，情境加權）"
@@ -6359,9 +6359,9 @@
    "sbc_note": null,
    "ai_net": {
     "values": [
-     61039.9951484111,
-     25942.8882837321,
-     -19548.2903687725
+     61038.6650790931,
+     25941.9151205162,
+     -19549.1870521093
     ],
     "cells": [
      "Val!B112",
@@ -6455,7 +6455,7 @@
       "cell": "L!D25"
      },
      "2030": {
-      "value": 0.38655375268435,
+      "value": 0.386553752684349,
       "cell": "L!H25"
      },
      "2032": {
@@ -6662,7 +6662,7 @@
       "cell": "A!D26"
      },
      "2030": {
-      "value": 0.0343602605209827,
+      "value": 0.0343602605209826,
       "cell": "A!H26"
      },
      "2032": {
@@ -6895,7 +6895,7 @@
     "erosr_label": "　侵蝕 ÷ R0",
     "infr": {
      "2026": {
-      "value": 0.00273869781612279,
+      "value": 0.00273869781612278,
       "cell": "P!D32"
      },
      "2030": {
@@ -7014,7 +7014,7 @@
     "net_unit": "$B",
     "xfer": {
      "2026": {
-      "value": 0.5776135009849,
+      "value": 0.577613500984899,
       "cell": "次產業!D26"
      },
      "2030": {
@@ -7124,7 +7124,7 @@
       "cell": "次產業!H41"
      },
      "2032": {
-      "value": 285.177901555385,
+      "value": 285.177901555384,
       "cell": "次產業!J41"
      }
     },

@@ -2677,12 +2677,12 @@
  },
  {
   "id": "xc.capcom.sh",
-  "metric": "Capcom 流通股數（peer_fundamentals_20261211.csv；418.32 百萬股）",
+  "metric": "Capcom 流通股數（peer_fundamentals_20261218.csv；418.32 百萬股）",
   "value": 418.32,
   "unit": "百萬股",
   "period": "2026-09-30",
   "basis": "共用資料檔",
-  "source": "software_ai/data/px/peer_fundamentals_20261211.csv",
+  "source": "software_ai/data/px/peer_fundamentals_20261218.csv",
   "date": "2026-12-07",
   "tag": "Verified",
   "incentive": ""

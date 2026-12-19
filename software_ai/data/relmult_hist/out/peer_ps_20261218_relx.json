@@ -1,0 +1,38 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/relx.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "relx": {
+   "ticker": "RELX",
+   "own_ps": 5.5864,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.8606,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 1,
+     "stale": [
+      "WKL(2026-12-17)"
+     ],
+     "peers": {
+      "TRI": 5.5113,
+      "WKL": 3.4168,
+      "VRSK": 8.3473,
+      "FDS": 4.3137,
+      "SPGI": 8.2099,
+      "MCO": 9.9335
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.54,
+      "n_peers": 5
+     },
+     "change_vs_db": 0.511145374449339,
+     "note": ""
+    }
+   }
+  }
+ }
+}
