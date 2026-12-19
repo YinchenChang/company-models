@@ -56,6 +56,22 @@
    "second_source": null,
    "tag": "Interested-party",
    "note": "非官方收盤，單一來源（未取得英格蘭銀行或 DMO 數據）；2026-12-07 為 RELX 新增（工作單 G16；獨立核對 M3）。每週換價沿用前一份，全批更新時換。"
+  },
+  "FR": {
+   "value": 0.0452,
+   "date": "2026-12-18",
+   "source": "Trading Economics 法國 10 年期公債頁（4.5226；敘述句「eased to 4.52% on December 18, 2026」；前值 4.54）https://tradingeconomics.com/france/government-bond-yield ，2026-12-19 擷取",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤，單一來源；2026-12-19 為 Teleperformance 新增。每週換價沿用前一份，全批更新時換。"
+  },
+  "IN": {
+   "value": 0.0724,
+   "date": "2026-12-18",
+   "source": "Trading Economics 印度 10 年期公債頁（7.2410；敘述句「rose to 7.24% on December 18, 2026」；前值 7.23）https://tradingeconomics.com/india/government-bond-yield ，2026-12-19 擷取",
+   "second_source": null,
+   "tag": "Interested-party",
+   "note": "非官方收盤，單一來源；2026-12-19 為 Tata Consultancy Services 新增。每週換價沿用前一份，全批更新時換。"
   }
  }
 }
