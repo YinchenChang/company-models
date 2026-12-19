@@ -73,9 +73,9 @@ EPSR = [("eps_b", "EPS 基本（GAAP，公司公告值）", (7.49, 8.16, 8.68, 8
 def hist_is(wb):
     H = wb.create_sheet("Hist")
     H["A1"] = ("Hist — 損益表歷史（v0.4.5 起；PL 頁「標準損益表」的歷史三年與 FY2023 年增率用）。會計年度約 11 月到隔年 10 月（52／53 週）：FY2023＝2022-10-31～2023-10-29、FY2025＝2024-10-28～2025-10-26、FY2026＝2025-10-27～2026-10-25。"
-               "金額：百萬美元；EPS：美元。US GAAP。FY2026 實績於 2026-11-12 公布（G 欄，只作對照；模型的 FY2026 仍為前三季實績加第四季指引的錨點，未滾入）")
+               "金額：百萬美元；EPS：美元。US GAAP。FY2026 實績於 2026-11-12 公布（G 欄；v0.4.9 起模型 FY2026 錨點即四季實績，口徑為 Non-GAAP，見 Q 頁）")
     H["A1"].font = BOLD
-    for j, h in enumerate(["鍵", "項目", "FY2022", "FY2023", "FY2024", "FY2025", "FY2026（實績；對照）", "標記", "來源"], 1):
+    for j, h in enumerate(["鍵", "項目", "FY2022", "FY2023", "FY2024", "FY2025", "FY2026（實績）", "標記", "來源"], 1):
         c = H.cell(3, j, h); c.font = BOLD; c.fill = HDR
     r = 4; R = {}
     for k, labl, *vals in HIS:
@@ -117,7 +117,7 @@ def hist_is(wb):
         r += 1
     H.cell(r, 2, "核對：FY2025 營收（本頁）− Q 頁 FY2025 營收（應為 0）"); H[f"F{r}"] = f"=F{R['rev']}-a25_rev"; H[f"F{r}"].number_format = "0"; R["chk1"] = r; r += 1
     H.cell(r, 2, "核對：FY2025 GAAP 稅後淨利（本頁）− Q 頁 FY2025 GAAP 淨利（第 17 列四季合計，應為 0）"); H[f"F{r}"] = f"=F{R['ni']}-Q!F17"; H[f"F{r}"].number_format = "0"; R["chk2"] = r; r += 1
-    H.cell(r, 2, "對照：FY2026 實績（G 欄）− 模型 FY2026 錨點（營收、non-GAAP EPS；錨點＝前三季實績＋第四季指引，模型未滾入第四季實績）")
+    H.cell(r, 2, "核對：FY2026 實績（G 欄）− 模型 FY2026 錨點（營收、non-GAAP EPS；v0.4.9 起錨點＝四季實績，應為 0）")
     H[f"F{r}"] = f"=G{R['rev']}-an_rev"; H[f"G{r}"] = f"=G{R['ngeps']}-an_eps"; H[f"F{r}"].number_format = "#,##0"; H[f"G{r}"].number_format = "0.00"
     R["chk3"] = r
     H.column_dimensions["A"].width = 12; H.column_dimensions["B"].width = 66
@@ -127,7 +127,7 @@ def hist_is(wb):
 
 
 # ---------- PL：標準損益表 ----------
-YEARS = ["FY2023A", "FY2024A", "FY2025A", "FY2026E", "FY2027E", "FY2028E", "FY2029E", "FY2030E", "FY2031E", "FY2032E"]
+YEARS = ["FY2023A", "FY2024A", "FY2025A", "FY2026A", "FY2027E", "FY2028E", "FY2029E", "FY2030E", "FY2031E", "FY2032E"]
 COLS = "CDEFGHIJKL"
 HC = {"C": "D", "D": "E", "E": "F"}   # 標準損益表歷史欄 → Hist 欄（FY2023→D … FY2025→F；FY2022 在 C）
 FLAGY = {"F": 2026, "G": 2027, "H": 2028, "I": 2029, "J": 2029, "K": 2029, "L": 2029}   # FY(t)＝2/12×CY(t−1)＋10/12×CY(t)：比值只乘 CY(t)，FY2027 依賴 CY2027；FY2030–32 延伸期沿用 CY2029
@@ -143,13 +143,13 @@ def pl_standard(wb, HR, CR, PB):
     X = dict(rev=lab(P, "營收", xs, exact=True), ni=lab(P, "淨利（收斂法延伸）", xs), eps=lab(P, "EPS（延伸）", xs))
     D = wb["DCF"]; dbr = lab(D, "情境 B（基準）", exact=True); d_ebit = lab(D, "營業利益 EBIT", dbr)
     r = P.max_row + 3; s0 = r
-    P.cell(r, 1, "標準損益表（v0.4.5 起；個股 HTML 版面規格 v1.3 D 節）：歷史三年（FY2023–FY2025 GAAP 實績）＋未來七年（FY2026–FY2032，情境 B 基準，Non-GAAP 模型口徑；FY2026E 為前三季實績加第四季指引的錨點）。US$M；EPS 美元。"
+    P.cell(r, 1, "標準損益表（v0.4.5 起；個股 HTML 版面規格 v1.3 D 節）：歷史三年（FY2023–FY2025 GAAP 實績）＋FY2026A（四季實績，Non-GAAP，v0.4.9 起）＋未來六年（FY2027–FY2032，情境 B 基準，Non-GAAP 模型口徑）。US$M；EPS 美元。"
                  "只引用本頁上方、Hist、DCF 頁與 In 頁，不回饋任何計算").font = BOLD; r += 1
     P.cell(r, 1, "口徑：歷史欄為 GAAP（美國會計準則，公司新聞稿合併損益表）；預測欄為 Non-GAAP（本模型與公司指引、共識 EPS 的口徑：排除法律和解、重組、投資損益等）。FY2025 兩種口徑對照：GAAP 稀釋 EPS 8.66、Non-GAAP 9.42（下方對照列），"
-                 "故 FY2026E 的年增率跨口徑、偏高。預測期模型只推毛利、營業費用（固定＋變動）、營業利益與淨利（淨利＝營業利益 × 淨利÷營業利益比）；稅前利益＝淨利 ÷（1 − WACC 用稅率），所得稅＝稅前利益 − 淨利，"
+                 "故 FY2026A 的年增率跨口徑（GAAP → Non-GAAP）、偏高。預測期模型只推毛利、營業費用（固定＋變動）、營業利益與淨利（淨利＝營業利益 × 淨利÷營業利益比）；稅前利益＝淨利 ÷（1 − WACC 用稅率），所得稅＝稅前利益 − 淨利，"
                  "其他收入淨額＝稅前利益 − 營業利益，三者為由模型淨利反推的 Derived 列，不進 EPS、現金流與目標價。")
     r_note = r; r += 1
-    P.cell(r, 1, "FY2030E–FY2032E（收斂法延伸期，只推營收與淨利）：營業利益取 DCF 頁情境 B 的 EBIT（＝淨利 ÷ 淨利÷營業利益比），毛利率沿用 FY2029，營業費用＝毛利 − 營業利益（推算）。FY2026 實績（2026-11-12 公布）見 Hist 頁 G 欄，模型錨點未滾入。")
+    P.cell(r, 1, "FY2030E–FY2032E（收斂法延伸期，只推營收與淨利）：營業利益取 DCF 頁情境 B 的 EBIT（＝淨利 ÷ 淨利÷營業利益比），毛利率沿用 FY2029，營業費用＝毛利 − 營業利益（推算）。FY2026 GAAP 實績（2026-11-12 公布）見 Hist 頁 G 欄；本表 FY2026A 為 Non-GAAP 實績（Q 頁）。")
     r_note2 = r; r += 1
     for j, h in enumerate(["項目", "單位"] + YEARS + ["說明"], 1):
         c = P.cell(r, j, h); c.font = BOLD; c.fill = HDR
@@ -170,14 +170,14 @@ def pl_standard(wb, HR, CR, PB):
     M = "#,##0"; PCT = "0.0%"
     hh = lambda k: [f"=Hist!{HC[c]}{HR[k]}" for c in "CDE"]
     row("rev", "營收", "US$M", hh("rev") + [f"=PL!{PC4[c]}{R['rev']}" for c in "FGHI"] + [f"=PL!{EC[c]}{X['rev']}" for c in "JKL"], M,
-        "FY2026E＝錨點；FY2027E–FY2029E 為驅動因子推導（PL 情境 B）；FY2030E–FY2032E 為收斂法")
+        "FY2026A＝四季實績（Non-GAAP）；FY2027E–FY2029E 為驅動因子推導（PL 情境 B）；FY2030E–FY2032E 為收斂法")
     row("yoy", "營收年增率（YoY）", "%", ["=C{rev}/Hist!C{h}-1".format(rev=L["rev"], h=HR["rev"])] + [f"={c}{L['rev']}/{p}{L['rev']}-1" for p, c in zip(COLS, COLS[1:])], PCT)
     rc = r
     row("cogs", "營業成本（COGS）", "US$M", hh("cogs") + [f"={c}{L['rev']}-{c}{rc + 1}" for c in "FGHIJKL"], M, "預測期＝營收 − 毛利")
-    row("gp", "毛利（歷史 GAAP；預測 Non-GAAP）", "US$M", hh("gp") + [f"=PL!{PC4[c]}{R['gp']}" for c in "FGHI"] + [f"={c}{L['rev']}*{c}{rc + 2}" for c in "JKL"], M, "FY2026E–FY2029E 取 PL 情境 B；FY2030E 起＝營收 × 毛利率")
+    row("gp", "毛利（歷史 GAAP；預測 Non-GAAP）", "US$M", hh("gp") + [f"=PL!{PC4[c]}{R['gp']}" for c in "FGHI"] + [f"={c}{L['rev']}*{c}{rc + 2}" for c in "JKL"], M, "FY2026A–FY2029E 取 PL 情境 B；FY2030E 起＝營收 × 毛利率")
     row("gm", "毛利率", "%", [f"={c}{rc + 1}/{c}{L['rev']}" for c in "CDEFGHI"] + [f"={p}{rc + 2}" for p in "IJK"], PCT, "FY2030E–FY2032E 沿用前一年")
     row("opx", "營業費用（研發、行銷、管理；歷史含法律和解與重組）", "US$M", hh("opx") + [f"=PL!{PC4[c]}{R['opx']}" for c in "FGHI"] + [f"={c}{rc + 1}-{c}{rc + 4}" for c in "JKL"], M,
-        "FY2026E–FY2029E 為模型固定＋變動；FY2030E 起＝毛利 − 營業利益（推算）")
+        "FY2026A 實績、FY2027E–FY2029E 為模型固定＋變動；FY2030E 起＝毛利 − 營業利益（推算）")
     assert L["opx"] == rc + 3
     row("oi", "營業利益", "US$M", hh("oi") + [f"=PL!{PC4[c]}{R['oi']}" for c in "FGHI"] + [f"=DCF!{DCOL[c]}{d_ebit}" for c in "JKL"], M, "FY2030E 起＝DCF 頁情境 B 的 EBIT（淨利 ÷ nioi）")
     assert L["oi"] == rc + 4
@@ -188,7 +188,7 @@ def pl_standard(wb, HR, CR, PB):
     row("ni", "稅後淨利（歷史 GAAP；預測 Non-GAAP）", "US$M", hh("ni") + [f"=PL!{PC4[c]}{R['ni']}" for c in "FGHI"] + [f"=PL!{EC[c]}{X['ni']}" for c in "JKL"], M)
     row("nm", "淨利率", "%", [f"={c}{L['ni']}/{c}{L['rev']}" for c in COLS], PCT)
     row("sh", "稀釋加權平均股數（百萬股）", "百萬股", [f"=Hist!{HC[c]}{HR['sh_d']}" for c in "CDE"] + [f"=PL!{PC4[c]}{R['sh']}" for c in "FGHI"] + [f"={c}{L['ni']}/{c}{r + 1}" for c in "JKL"], "#,##0.0",
-        "FY2026E–FY2029E＝PL 情境 B 股數；FY2030E 起＝淨利 ÷ EPS（延伸區塊）")
+        "FY2026A–FY2029E＝PL 情境 B 股數；FY2030E 起＝淨利 ÷ EPS（延伸區塊）")
     row("eps", "EPS（稀釋；歷史 GAAP，預測 Non-GAAP）", "US$", [f"=Hist!{HC[c]}{HR['eps_d']}" for c in "CDE"] + [f"=PL!{PC4[c]}{R['eps']}" for c in "FGHI"] + [f"=PL!{EC[c]}{X['eps']}" for c in "JKL"], "0.00",
         "預測期為 Non-GAAP 稀釋 EPS（公司指引與共識同口徑）")
     row("ngeps", "對照：Non-GAAP 稀釋 EPS（FY2025A 公司公告；預測期＝上列）", "US$", [None, None, "=a25_eps"] + [f"={c}{r - 1}" for c in "FGHIJKL"], "0.00", "FY2025A Non-GAAP 9.42 vs GAAP 8.66；FY2023A、FY2024A Non-GAAP 本版未列")
@@ -198,14 +198,14 @@ def pl_standard(wb, HR, CR, PB):
     row("r_opm", "營業利益率", "%", [f"={c}{L['opm']}" for c in COLS], PCT)
     row("r_nm", "淨利率", "%", [f"={c}{L['nm']}" for c in COLS], PCT)
     row("r_tax", "有效稅率（所得稅 ÷ 稅前利益）", "%", [f"={c}{L['tax']}/{c}{L['pti']}" for c in COLS], PCT, "預測期＝In 頁 tax_w")
-    row("r_niy", "淨利年增率（YoY）", "%", ["=C{ni}/Hist!C{h}-1".format(ni=L["ni"], h=HR["ni"])] + [f"={c}{L['ni']}/{p}{L['ni']}-1" for p, c in zip(COLS, COLS[1:])], PCT, "FY2023 的基期＝FY2022 淨利（Hist 頁）；FY2026E 跨口徑")
+    row("r_niy", "淨利年增率（YoY）", "%", ["=C{ni}/Hist!C{h}-1".format(ni=L["ni"], h=HR["ni"])] + [f"={c}{L['ni']}/{p}{L['ni']}-1" for p, c in zip(COLS, COLS[1:])], PCT, "FY2023 的基期＝FY2022 淨利（Hist 頁）；FY2026A 跨口徑")
     P.cell(r, 1, "核對（應為 0；歷史欄為新聞稿整數）").font = BOLD; r_chk = r; r += 1
     row("c1", "核對：營收 − 營業成本 − 毛利", "US$M", [f"={c}{L['rev']}-{c}{L['cogs']}-{c}{L['gp']}" for c in COLS], "0.000")
     row("c2", "核對：毛利 − 營業費用 − 營業利益", "US$M", [f"={c}{L['gp']}-{c}{L['opx']}-{c}{L['oi']}" for c in COLS], "0.000")
     row("c3", "核對：稅前利益 − 所得稅 − 稅後淨利", "US$M", [f"={c}{L['pti']}-{c}{L['tax']}-{c}{L['ni']}" for c in COLS], "0.000")
     row("c4", "核對：營業利益 − DCF 頁情境 B 的 EBIT（FY2027E–FY2032E）", "US$M", [None] * 4 + [f"={c}{L['oi']}-DCF!{DCOL[c]}{d_ebit}" for c in "GHIJKL"], "0.000")
-    row("c5", "核對：稅後淨利 − PL 情境 B（FY2026E–FY2029E）／延伸表（FY2030E–FY2032E）", "US$M", [None] * 3 + [f"={c}{L['ni']}-PL!{PC4[c]}{R['ni']}" for c in "FGHI"] + [f"={c}{L['ni']}-PL!{EC[c]}{X['ni']}" for c in "JKL"], "0.000")
-    row("c6", "核對：營收 − PL 情境 B（FY2026E–FY2029E）／延伸表（FY2030E–FY2032E）", "US$M", [None] * 3 + [f"={c}{L['rev']}-PL!{PC4[c]}{R['rev']}" for c in "FGHI"] + [f"={c}{L['rev']}-PL!{EC[c]}{X['rev']}" for c in "JKL"], "0.000")
+    row("c5", "核對：稅後淨利 − PL 情境 B（FY2026A–FY2029E）／延伸表（FY2030E–FY2032E）", "US$M", [None] * 3 + [f"={c}{L['ni']}-PL!{PC4[c]}{R['ni']}" for c in "FGHI"] + [f"={c}{L['ni']}-PL!{EC[c]}{X['ni']}" for c in "JKL"], "0.000")
+    row("c6", "核對：營收 − PL 情境 B（FY2026A–FY2029E）／延伸表（FY2030E–FY2032E）", "US$M", [None] * 3 + [f"={c}{L['rev']}-PL!{PC4[c]}{R['rev']}" for c in "FGHI"] + [f"={c}{L['rev']}-PL!{EC[c]}{X['rev']}" for c in "JKL"], "0.000")
     r += 1
     P.cell(r, 1, "年度與對帳中：本模型會計年度約 11 月到隔年 10 月，FY(t)＝2/12×CY(t−1)＋10/12×CY(t)；兩讀數比值只乘 CY(t) 部分，故 FY2027–FY2029 依賴 CY2027–CY2029，標題「（對帳中）」依 Coord 頁各日曆年旗標；FY2026 的 10/12 為 CY2026（非對帳中），FY2030E–FY2032E 由 FY2029 之後的路徑收斂推得，沿用 CY2029 旗標。")
     L["ycaveat"] = r; r += 1
@@ -453,7 +453,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     rd = [("硬體股基準：Siliconomics 現行基準", f"{SIL.VERSION}", f"siliconomics/data/{SIL.FILE}（讀 SIF_WTAnchor_Base、SIF_RecoFlag_<年>、SIF_DeployGW_AltRatio_<年>；SEMI 分項 SIF_SEMI_* 與 In 頁 semi_*26 同值；不讀 Wattonomics 覆蓋 Siliconomics；C4）", SIL.VERSION, "本模型屬硬體供應鏈個股（半導體設備），讀 Siliconomics"),
           ("晶圓廠設備市場（CY，三情境；分項先進邏輯、其他代工與邏輯、其他前段、DRAM 含 HBM、NAND）", "唯讀上游", f"{eqf}（Mkt 頁；行業輸入已移到 Siliconomics M20，三大記憶體廠與台積電資本支出屬公司變數留在設備市場模型）", eq_ver, "Units 頁日曆年 → 會計年度；PL 半導體系統需求指數"),
           ("Wattonomics 現行版本（另一側讀數來源）", wat_ver, "wattonomics/model/CURRENT；經 Siliconomics SIF_DeployGW_AltRatio_<年> 換算成另一側讀數", wat_ver, "只用於兩讀數（本頁上方）與 Sens 頁敏感度案例；不改基準"),
-          ("半導體系統 ÷ 會計年度晶圓前段市場（FY2026，模型推得）", f"=PL!D{RB['shr']}", "本模型自算：FY2026 錨點半導體系統（前三季實績＋第四季指引）÷ FY2026 晶圓前段市場；非 Siliconomics 輸入，層級沒有應用材料份額", "v0.4.5", "PL 檢驗列與 C0 同源說明；不回饋設備市場")]
+          ("半導體系統 ÷ 會計年度晶圓前段市場（FY2026，模型推得）", f"=PL!D{RB['shr']}", "本模型自算：FY2026 半導體系統實績（四季，v0.4.9 起）÷ FY2026 晶圓前段市場；非 Siliconomics 輸入，層級沒有應用材料份額", "v0.4.5", "PL 檢驗列與 C0 同源說明；不回饋設備市場")]
     for y in (2027, 2028, 2029):
         rd.append((f"Wattonomics 錨定係數 CY{y}（敏感度案例用）", f"=wta_{y % 100}", "Siliconomics SIF_WTAnchor_Base（R4 比值：Wattonomics ÷ 本庫推得上線 GW）", SIL.VERSION, "Sens 頁「Wattonomics 錨定」案例；基準不乘"))
     rd.append(("對帳中旗標與另一側讀數比值（CY2026–CY2029）", "見本頁上方", "Siliconomics SIF_RecoFlag_<年>、SIF_DeployGW_AltRatio_<年>", SIL.VERSION, "兩讀數目標價（C4）"))
@@ -549,18 +549,18 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
         inp[key] = r; r += 1
     put("q2", "半導體系統營收：FY2026 Q2", "US$M", "2026-01-26～2026-04-26", "=Q!H4", "Verified", "Q 頁 H4（連格）；Q2 FY2026 新聞稿（8-K Ex.99.1，2026-05）", "#,##0")
     put("q3", "半導體系統營收：FY2026 Q3", "US$M", "2026-04-27～2026-07-26", "=Q!I4", "Verified", "Q 頁 I4（連格）；Q3 FY2026 新聞稿（2026-08-13）", "#,##0")
-    put("q4", "半導體系統營收：FY2026 Q4（最近一季）", "US$M", "2026-07-27～2026-10-25", Q4SS, "Verified", "Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）分部表 Semiconductor Systems 7,996（網址見 Sources 頁）；模型 Q 頁仍為指引 7,900", "#,##0")
+    put("q4", "半導體系統營收：FY2026 Q4（最近一季）", "US$M", "2026-07-27～2026-10-25", "=Q!J4", "Verified", "Q 頁 J4（連格；v0.4.9 起為實績）；Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）分部表 Semiconductor Systems 7,996（網址見 Sources 頁）", "#,##0")
     put("ytd", "半導體系統營收：FY2026 Q2–Q4 累計（CY2026 已公布期間）", "US$M", "2026-01-26～2026-10-25", f"=D{r - 3}+D{r - 2}+D{r - 1}", "Verified（三季相加）", "Q2＋Q3＋Q4", "#,##0")
     put("mo", "已公布月數", "月", "2026-01-26～2026-10-25", 9, "Derived", "主讀數時差換算：層級 × 月數 ÷ 12（三季約九個月）", "0")
     put("wfc", "層級值：晶圓前段設備市場 CY2026（情境 B，五分項合計）", "US$B", "CY2026", "=" + WSUM(26), "Derived（層級值）", f"In 頁 laB_26＋loB_26＋ofB_26＋drB_26＋ndB_26（{eqf} Mkt 頁情境 B；2025–2027 三情境相同）；SEMI 2026 預測 143.9 只作對照", "#,##0.000")
     put("wff", "層級值：晶圓前段設備市場 FY2026（會計年度換算）", "US$B", "FY2026", f"=fyw*({WSUM(25)})+(1-fyw)*D{r - 1}", "Derived", "＝fyw × CY2025 ＋（1 − fyw）× CY2026（Units 頁同式）", "#,##0.000")
     put("sh", "半導體系統 ÷ FY 晶圓前段市場 FY2026（模型推得；同源）", "%", "FY2026", f"=PL!D{RB['shr']}", "Derived（本模型；同源）", "PL 頁情境 B「半導體系統 ÷ FY 晶圓前段市場（隱含份額）」FY2026 欄＝錨點 ÷ FY2026 市場", "0.00%")
     put("lay", "層級隱含 半導體系統營收（模型份額）", "US$M", "CY2026", f"=D{inp['wfc']}*D{inp['sh']}*1000", "Derived", "CY2026 市場（US$B）× 份額 × 1,000；連到上列各格", "#,##0")
-    put("idc", "核對：層級隱含 − 錨點 × CY2026 ÷ FY2026 市場（應為 0：份額由錨點推得）", "US$M", "CY2026", f"=D{inp['lay']}-an_ss*D{inp['wfc']}/D{inp['wff']}", "Derived", "證明層級隱含值＝應用材料自己的錨點（前三季實績＋第四季指引）× 日曆年與會計年度市場比（同源）", "0.000")
+    put("idc", "核對：層級隱含 − 錨點 × CY2026 ÷ FY2026 市場（應為 0：份額由錨點推得）", "US$M", "CY2026", f"=D{inp['lay']}-an_ss*D{inp['wfc']}/D{inp['wff']}", "Derived", "證明層級隱含值＝應用材料自己的錨點（FY2026 四季實績）× 日曆年與會計年度市場比（同源）", "0.000")
     put("a25", "參考：半導體系統 FY2025 Q2–Q4＋FY2026 Q1（約 CY2025，2025-01-27～2026-01-25）", "US$M", "2025-01-27～2026-01-25", f"=Q!C4+Q!D4+{Q4SS25}+Q!G4", "Verified", "Q 頁 C4、D4、G4（重編後）＋Q4 FY2025 重編值 4,879（Q4 FY2026 新聞稿比較欄；Q 頁 E4 以指引反推為 4,876.5）", "#,##0")
     put("wf25", "參考：晶圓前段設備 CY2025（SEMI 實績，設備市場模型校準年）", "US$B", "CY2025", "=" + WSUM(25), "Verified", "In 頁五分項 CY2025 合計＝SEMI 2025 實績 116.9（Siliconomics SIF_SEMI_WFE 首年同值）", "#,##0.000")
     put("ref", "參考：層級隱含 半導體系統營收（份額沿用 CY2025 實績）", "US$M", "CY2026", f"=D{inp['a25']}*D{inp['wfc']}/D{inp['wf25']}", "Derived（份額為假設）", "＝約 CY2025 實績 × 設備市場 CY2026 ÷ CY2025；份額不變為假設（非層級值）", "#,##0")
-    put("fy26", "參考：FY2026 半導體系統（實績，四季）vs 模型錨點", "US$M", "FY2026", 26142, "Verified", "Q4 FY2026 新聞稿：FY2026 Semiconductor Systems 26,142；模型錨點 an_ss（第四季為指引）見下方進度列", "#,##0")
+    put("fy26", "參考：FY2026 半導體系統（實績，四季）vs 模型錨點", "US$M", "FY2026", 26142, "Verified", "Q4 FY2026 新聞稿：FY2026 Semiconductor Systems 26,142；模型錨點 an_ss（v0.4.9 起＝四季實績）見下方進度列", "#,##0")
     r += 1
     for j, h in enumerate(["讀數", "單位", "期間", "公司實績", "層級隱含", "差距（實績 ÷ 層級 − 1）", "判定（±15%）", "口徑與說明"], 1):
         c = CW.cell(r, j, h); c.font = BOLD; c.fill = HDR
@@ -588,7 +588,7 @@ def coord_c0(wb, SIL, CR, HR, PB, EQ_F):
     CW.cell(r, 1, "參考：已公布期間實績占模型 FY2026 半導體系統（錨點；個股自身）"); CW.cell(r, 2, "US$M"); CW.cell(r, 3, "FY2026 實績 vs 錨點")
     CW.cell(r, 4, f"=D{inp['fy26']}").number_format = "#,##0"; CW.cell(r, 5, "=an_ss").number_format = "#,##0"
     CW.cell(r, 6, f"=D{r}/E{r}").number_format = "0.0%"
-    CW.cell(r, 7, "參考（不判定）"); CW.cell(r, 8, "本列的比值是 FY2026 四季實績 ÷ 錨點（錨點第四季為公司指引 7,900，實績 7,996），不是差距；錨點非實績")
+    CW.cell(r, 7, "參考（不判定）"); CW.cell(r, 8, "本列的比值是 FY2026 四季實績 ÷ 錨點；v0.4.9 起錨點即四季實績（v0.4.8 以前第四季為指引 7,900），應為 100%，不是差距")
     ROW["prog"] = r; r += 1
     CW.cell(r, 1, "讀法：公司實績是新聞稿原文、獨立；層級沒有應用材料份額，用模型份額換算時只剩日曆年與會計年度的市場比（同源），用 CY2025 實績份額換算時份額不變是假設，兩者都不能判定。結論：無可比實績，數字僅供參考。")
     ROW["read"] = r; r += 1
@@ -653,7 +653,7 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
         T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 美元（"), f"Coord!C{CR['rec']}", T("），現行基準讀數 "), TX(f"Coord!B{CR['tp']}", "#,##0"), T("（"), f"Coord!B{CR['rec']}", T("）"),
         f'IF(Coord!B{CR["rec"]}=Coord!C{CR["rec"]},"，評等相同","，評等不同")', T("。個股不裁決。公司實績（半導體系統 FY2026 Q2–Q4）對層級隱含值：無可比實績（層級無應用材料份額；標參考）。"))
     put("o5", T("進度：FY2026 實績（2026-11-12 公布）營收 "), TX(f"Hist!G{HR['rev']}", "#,##0"), T(" 百萬美元、Non-GAAP 稀釋 EPS "), TX(f"Hist!G{HR['ngeps']}", "0.00"),
-        T(" 美元，模型錨點（第四季為指引）為 "), TX("an_rev", "#,##0"), T(" 與 "), TX("an_eps", "0.00"), T("；半導體系統 FY2026 Q4 "), TX(f"Coord!D{CO['q4r']}", "#,##0"), T("，第四季指引 "), TX("g_ss_q4", "#,##0"), T("。錨點尚未滾入第四季實績。"))
+        T(" 美元，模型錨點（v0.4.9 起四季實績，Non-GAAP）為 "), TX("an_rev", "#,##0"), T(" 與 "), TX("an_eps", "0.00"), T("；半導體系統 FY2026 Q4 "), TX(f"Coord!D{CO['q4r']}", "#,##0"), T("（第四季指引 "), TX("g_ss_q4", "#,##0"), T("）。FY2027 第一季指引：營收 "), TX("g27q1_rev", "#,##0"), T("、半導體系統 "), TX("g27q1_ss", "#,##0"), T("（14 週季）。"))
     put("drv", T("半導體系統推導（情境 B）：FY2027 起＝FY2026 錨點 × 需求指數（代工邏輯、DRAM、NAND 會計年度市場以 FY2026 終端權重加權）× 份額係數；AGS、其他逐年成長；三項相加為合併營收。FY2028 半導體系統 "),
         TX(f"PL!F{rb['ss']}", "#,##0"), T("、AGS "), TX(f"PL!F{rb['ags']}", "#,##0"), T("、其他 "), TX(f"PL!F{rb['oth']}", "#,##0"), T("，合計 "), TX(f"PL!F{rb['rev']}", "#,##0"),
         T(" 百萬美元；半導體系統占會計年度晶圓前段市場 "), TX(f"PL!F{rb['shr']}", "0.0%"), T("。"))
