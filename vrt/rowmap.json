@@ -54,6 +54,20 @@
   "hi": 73,
   "fac": 74,
   "adj": 75,
+  "marked": {
+   "comp": [
+    [
+     49,
+     "appended"
+    ]
+   ],
+   "upc": [
+    [
+     54,
+     "written"
+    ]
+   ]
+  },
   "head": 62,
   "first": 63,
   "last": 66,

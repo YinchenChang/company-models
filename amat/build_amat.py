@@ -74,9 +74,9 @@ inp("ai_inc27", "設備市場模型：AI 相關設備占 2025→2027 增量（�
 inp("co_ai27", "公司說法：先進代工邏輯、DRAM、先進封裝占 CY2026–27 晶圓廠設備成長約 80%", "%", None, 0.80, None, "Interested-party", "AMAT Q3 FY26 法說（2026-08-13；MarketBeat 法說重點）", "Nasdaq 法說重點（可能同一來源轉載）；只用於 Recon")
 
 sec("B. 半導體系統（Semiconductor Systems）：FY2026 錨點 × 各終端市場設備指數 × 份額係數")
-inp("q4_dr", "FY2026 第四季半導體系統中 DRAM 占比（公司未給）", "%", 0.26, 0.30, 0.34, "Assumed", "公司：DRAM 營收 2H CY2026「very significant increase」（Q3 FY26 法說，MarketBeat）；Q3 26%、Q1 34%", "低＝Q3 的 26%、高＝Q1 的 34%")
-inp("q4_nd", "FY2026 第四季半導體系統中 NAND（Flash）占比", "%", 0.04, 0.06, 0.08, "Assumed", "Q1 4%、Q2 4%、Q3 7%（公司新聞稿）", "—")
-inp("m_dr", "FY2026 半導體系統 DRAM 權重（前三季實績＋第四季假設，金額加權）", "%", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr_lo*Q!J4)/an_ss", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr*Q!J4)/an_ss", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr_hi*Q!J4)/an_ss", "Derived", "Q 頁：各季營收 × 終端市場占比", "低／高對應 q4_dr 低／高")
+inp("q4_dr", "FY2026 第四季半導體系統中 DRAM 占比（實績）", "%", 0.29, 0.33, 0.37, "Verified", "AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）分部表：Q4 DRAM 33%（FY2026 全年 30%）；v0.4.8 以前為假設 30%（26%～34%）", "低／高（±4 個百分點）只供敏感度（Assumed）：FY2026 終端權重的不確定性")
+inp("q4_nd", "FY2026 第四季半導體系統中 NAND（Flash）占比（實績）", "%", 0.07, 0.09, 0.11, "Verified", "AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）分部表：Q4 Flash memory 9%（FY2026 全年 7%）；v0.4.8 以前為假設 6%", "低／高只作區間（Assumed）")
+inp("m_dr", "FY2026 半導體系統 DRAM 權重（四季實績，金額加權）", "%", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr_lo*Q!J4)/an_ss", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr*Q!J4)/an_ss", "=(SUMPRODUCT(Q!G19:I19,Q!G4:I4)+q4_dr_hi*Q!J4)/an_ss", "Derived", "Q 頁：各季營收 × 終端市場占比（FY2026 全年公司公布 30%）", "低／高對應 q4_dr 低／高（敏感度）")
 inp("m_nd", "FY2026 半導體系統 NAND 權重", "%", None, "=(SUMPRODUCT(Q!G20:I20,Q!G4:I4)+q4_nd*Q!J4)/an_ss", None, "Derived", "同上", "—")
 inp("m_fl", "FY2026 半導體系統 晶圓代工、邏輯與其他 權重（＝1 − DRAM − NAND）", "%", "=1-m_dr_lo-m_nd", "=1-m_dr-m_nd", "=1-m_dr_hi-m_nd", "Derived", "同上；公司「Foundry, logic and other」含 ICAPS（成熟製程、功率、類比等），故對應設備市場的先進邏輯＋其他代工邏輯＋其他前段", "低／高與 m_dr 對沖")
 inp("sf", "份額係數（FY2027 起 AMAT 半導體系統營收 ÷ 依市場指數推得的營收）", "x", 0.95, 1.00, 1.05, "Assumed", "無：基準假設 AMAT 在三個終端市場的份額維持 FY2026 水準", "上方＝環繞式閘極、背面供電、先進封裝的份額提升；下方＝中國國產替代、競爭（Lam、TEL、KLA）")
@@ -84,30 +84,30 @@ inp("sf", "份額係數（FY2027 起 AMAT 半導體系統營收 ÷ 依市場指�
 sec("C. 出口管制與中國")
 inp("aff_hit", "BIS「關係企業規則」恢復時的年營收影響", "US$M", 300, 600, 900, "Interested-party", "AMAT 8-K（2025-09-29）：該規則將使 FY2026 營收減少約 US$600M（Q4 FY25 約 US$110M）", "Reuters（Yahoo Finance 2025-11-14）：規則暫停後約 US$600M 營收可恢復；Skadden：暫停至 2026-11-09，除非 BIS 延長。低／高 Assumed（±50%）")
 for s, v in (("A", 0), ("B", 0), ("C", 1)):
-    inp(f"aff_{s}", f"情境 {s}：關係企業規則於 FY2027 起恢復（1＝是）", "0/1", None, v, None, "Assumed", "暫停期至 2026-11-09（Skadden 2025-11）；是否延長未知" if s == "A" else "同上", "A、B 假設延長；C 假設恢復（與設備市場下修同向的保守組合）")
-inp("cn_sh", "中國占營收（FY2026 前三季，Derived）", "%", None, "=SUM(Q!G21:I21)/SUM(Q!G7:I7)", None, "Derived", "Q 頁：前三季中國營收 ÷ 營收（公司新聞稿；Q3 為 28%）", "公司：Q3 中國占半導體系統＋AGS 的 26%；預期 CY2026 中國營收增加（28nm 代工邏輯帶動）")
+    inp(f"aff_{s}", f"情境 {s}：關係企業規則於 FY2027 起恢復（1＝是）", "0/1", None, v, None, "Assumed", "暫停期原至 2026-11-09；BIS 2026-11 再延長至 2027-01-10（Skadden 2026-11「BIS Extends Suspension of Affiliates Rule Through January 10, 2027」；Thompson Hine 同）；之後是否再延長未知" if s == "A" else "同上", "A、B 假設延長；C 假設恢復（與設備市場下修同向的保守組合）")
+inp("cn_sh", "中國占營收（FY2026 四季，Derived）", "%", None, "=SUM(Q!G21:J21)/SUM(Q!G7:J7)", None, "Derived", "Q 頁：FY2026 中國營收 9,330 ÷ 營收 34,446（AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）；Q4 為 25%）。公司 Q4 法說：2027 年中國出貨占比可能低於 25%", "公司：Q3 中國占半導體系統＋AGS 的 26%；預期 CY2026 中國營收增加（28nm 代工邏輯帶動）")
 inp("cn_cut", "敏感度：中國營收下修比例（國產替代或新管制）", "%", 0.0, 0.0, 0.40, "Assumed", "無；基準 0（市場層的「其他代工邏輯」已含中國擴產的成長假設）", "Sens 用高值 20%、40%（只對半導體系統＋AGS）")
 
 sec("D. AGS 服務與其他（含顯示器）：前一年 × 成長率")
 for s, g in (("A", 0.15), ("B", 0.11), ("C", 0.07)):
     inp(f"g_ags_{s}", f"AGS FY2027–29 年成長（{s}）", "%", g - 0.04, g, g + 0.04, "Interested-party" if s == "A" else "Assumed",
-        "AMAT Q3 FY26 法說：AGS 長期年成長 mid-teens；CY2026 >20%（MarketBeat、Nasdaq 法說重點）" if s == "A" else "無：裝機量與稼動隨設備市場放緩（B／C 為 Assumed）", "區間 ±4 個百分點（Assumed）")
+        "AMAT Q4 FY26 法說（2026-11-12，stockanalysis 逐字稿）：AGS 2027 年成長約 15%；Q3 FY26 法說：長期 mid-teens（MarketBeat）" if s == "A" else "無：裝機量與稼動隨設備市場放緩（B／C 為 Assumed）", "區間 ±4 個百分點（Assumed）")
 for s, g in (("A", 0.0), ("B", -0.05), ("C", -0.10)):
-    inp(f"g_oth_{s}", f"其他（主要為顯示器）FY2027–29 年成長（{s}）", "%", g - 0.10, g, g + 0.10, "Assumed", "無：顯示器設備隨面板廠投資起伏；Q4 FY26 指引約 US$510M 高於前三季（280–312）", "FY2026 為 1.4% 營收以下的小項；區間 ±10 個百分點")
+    inp(f"g_oth_{s}", f"其他（主要為顯示器）FY2027–29 年成長（{s}）", "%", g - 0.10, g, g + 0.10, "Assumed", "無：顯示器設備隨面板廠投資起伏；Q4 FY26 實績 517（前三季 280–312）；公司 Q4 法說：顯示器每季約 400（FY2027 Q1 指引其他約 400）", "FY2026 為 1.4% 營收以下的小項；區間 ±10 個百分點")
 
 sec("E. 毛利、營業費用、淨利、股數（兩點推導：FY2025 實績與 FY2026 錨點；non-GAAP；不寫死利益率）")
 inp("cogs25", "營業成本 FY2025（營收 − non-GAAP 毛利）", "US$M", None, "=a25_rev-a25_gp", None, "Derived", "Q 頁", "—")
-inp("cogs26", "營業成本 FY2026 錨點", "US$M", None, "=an_rev-an_gp", None, "Derived", "Q 頁（前三季實績＋第四季指引毛利率 50.4%）", "—")
+inp("cogs26", "營業成本 FY2026 錨點", "US$M", None, "=an_rev-an_gp", None, "Derived", "Q 頁（四季實績；FY2026 non-GAAP 毛利率 50.1%）", "—")
 inp("cv", "營業成本變動部分占營收（兩點斜率）", "%", None, "=(cogs26-cogs25)/(an_rev-a25_rev)", None, "Derived", "（FY2026 − FY2025 營業成本）÷ 營收差", "隱含毛利率隨營收上升而遞增、但趨緩")
 inp("cF", "營業成本固定部分", "US$M", None, "=cogs25-cv*a25_rev", None, "Derived", "FY2025 營業成本 − 變動部分", "—")
 inp("phic", "營業成本中變動部分占比（FY2025；Sens 用）", "%", 0.75, "=cv*a25_rev/cogs25", 0.95, "Derived", "基準＝兩點推導值；低／高 Assumed", "低＝固定成本較多（營收增加時毛利率升得更快）")
 inp("opex25", "營業費用 FY2025（non-GAAP 毛利 − non-GAAP 營業利益）", "US$M", None, "=a25_gp-a25_oi", None, "Derived", "Q 頁", "—")
-inp("opex26", "營業費用 FY2026 錨點（前三季＋第四季指引 US$1,580M）", "US$M", None, "=an_opx", None, "Derived", "Q 頁", "公司：FY2027 Q1 為 14 週，營業費用增幅大於往常（Q3 FY26 法說）")
+inp("opex26", "營業費用 FY2026 錨點（四季實績；Q4 1,587）", "US$M", None, "=an_opx", None, "Derived", "Q 頁", "公司：FY2027 Q1 為 14 週，營業費用指引約 1,700（Q4 FY26 法說）")
 inp("ov", "營業費用變動部分占營收（兩點斜率）", "%", None, "=(opex26-opex25)/(an_rev-a25_rev)", None, "Derived", "（FY2026 − FY2025 營業費用）÷ 營收差", "—")
 inp("oF", "營業費用固定部分", "US$M", None, "=opex25-ov*a25_rev", None, "Derived", "FY2025 營業費用 − 變動部分", "—")
 inp("phi", "營業費用中變動部分占比（FY2025；Sens 用）", "%", 0.35, "=ov*a25_rev/opex25", 0.75, "Derived", "基準＝兩點推導值；低／高 Assumed", "公司：產能 2028 年前倍增、Q3 增聘逾 1,500 人（費用前置的風險）")
 inp("nioi", "non-GAAP 淨利 ÷ non-GAAP 營業利益", "x", 0.85, "=a25_ni/a25_oi", "=an_ni/an_oi", "Derived", "基準＝FY2025 實績 0.888；高＝FY2026 錨點隱含（含公司內部無形資產移轉的稅務利益，Q1／Q2 指引各 US$0.04／股）", "低 0.85（Assumed：全球最低稅負等稅率上升）")
-inp("sh_q4", "FY2026 第四季稀釋股數（公司未給）", "百萬股", 793, 796, 800, "Assumed", "Q3 稀釋 800M；10-Q 封面流通股 793.6M（2026-07-26）；Q3 回購 US$440M", "只影響 FY2026 錨點淨利（＝第四季指引 EPS × 股數）")
+inp("sh_q4", "FY2026 第四季稀釋加權股數（實績）", "百萬股", None, 798, None, "Verified", "AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）：Q4 稀釋加權 798（FY2026 全年 799）；v0.4.8 以前為假設 796", "Q4 回購 US$2.0B（八年多來單季最大）")
 inp("bb", "FY2027 起稀釋股數年減幅（淨回購）", "%", 0.0, 0.01, 0.025, "Assumed", "FY2025 稀釋股數 808M → FY2026 前三季 799M（約 −1.1%）；回購授權餘額 US$12.8B（Q3 FY26 法說）", "—")
 
 sec("F. 公司指引、共識、股價、循環位置")
@@ -122,8 +122,8 @@ inp("q4g_ss", "第四季半導體系統指引年增（用於反推 FY2025 Q4 重
 inp("q4g_ags", "第四季 AGS 指引年增", "%", None, 0.22, None, "Interested-party", "同上（約 22%）", "同上")
 inp("cons_rev26", "共識營收 FY2026", "US$M", None, 34260, None, "Interested-party", "stockanalysis.com（資料更新 2026-10-16；34 位分析師）", "第二來源：tickflow 31,430（明顯過時，低於前三季實績＋指引，未採）")
 inp("cons_eps26", "共識 non-GAAP EPS FY2026", "US$", None, 12.79, None, "Interested-party", "同上", "同上：tickflow 11.05（過時，未採）")
-inp("cons_rev27", "共識營收 FY2027", "US$M", None, 46370, None, "Interested-party", "stockanalysis.com（Next Year 摘要框）", "第二來源：未找到（tickflow 37,670 過時，未採）")
-inp("cons_eps27", "共識 non-GAAP EPS FY2027", "US$", None, 18.49, None, "Interested-party", "同上", "第二來源：未找到。FY2028 共識：未找到（stockanalysis 需付費）")
+inp("cons_rev27", "共識營收 FY2027", "US$M", None, 48200, None, "Interested-party", "stockanalysis.com 預測頁（資料更新 2026-12-11；35 位分析師；Q4 FY2026 財報後）：FY2027 營收平均 48.20B（低 45.8B、高 55.7B）", "v0.4.8 以前 46,370（2026-10-16，財報前）；第二來源：未找到")
+inp("cons_eps27", "共識 non-GAAP EPS FY2027", "US$", None, 19.40, None, "Interested-party", "stockanalysis.com 預測頁（資料更新 2026-12-11；35 位分析師；Q4 FY2026 財報後）：FY2027 EPS 平均 19.40（低 18.30、高 23.93）", "v0.4.8 以前 18.49（財報前）；第二來源：未找到。FY2028 共識：未找到（stockanalysis 需付費）")
 for s in SC:
     inp(f"pk_{s}", f"情境 {s}：設備市場見頂年度（日曆年；循環位置規則用）", "年", None, PEAK[s], None, "Derived", PEAK_SRC[s], "設備股共用規則（tools/cycle_position.py）：FY(t) 早於見頂年＝中段、等於＝見頂、晚於＝谷底；AMAT 的 FY(t) 有 10/12 落在日曆年 t，直接對照 t（不平移）" if s == "A" else "同上")
 inp("px", "股價（stockanalysis 2026-10-23 收盤）", "US$", None, 377.24, None, "Interested-party", "stockanalysis.com：2026-10-23 收盤 377.24、市值 299.38B、流通股 793.60M", "statmuse 最新價 377.24（未標日期）")
@@ -144,25 +144,25 @@ SA = "stockanalysis.com AMAT 財報（US$M，2026-11-05 讀取）"
 SAQ = "stockanalysis.com AMAT 季度資產負債表（Q3 FY2026，2026-07-26；US$M；2026-11-05 讀取）https://stockanalysis.com/stocks/amat/financials/balance-sheet/?p=quarterly"
 RELEV = "*(1+(1-tax_w)*(debt_v+lease_v)/(px*sh_v))"
 for _row in FD.in_rows(dict(
-        date="2026-12-31（v0.4.1 起；FY2027 只計 2027-01～10 共 10 個月；淨現金為 Q3 FY2026 資產負債表 2026-07-26）", amt="US$M", shu="百萬股", ccy="US$",
+        date="2026-12-31（v0.4.1 起；FY2027 只計 2027-01～10 共 10 個月；淨現金為 FY2026 年底資產負債表 2026-10-25，v0.4.9 起）", amt="US$M", shu="百萬股", ccy="US$",
         rf=(0.0500,) + UST10,
-        stub=dict(bs_date="2026-07-26", val_date="2026-12-31", bs_src=SAQ + "；AMAT 10-Q（Q3 FY2026）。最新已公布一季：Q4 FY2026（2026-10-25 季底）財報預定 2026-11 中旬，建置日 2026-11-05 尚未公布",
-                  div=("=2*0.53*sh_v", "Verified", "公司新聞稿：2026-06-09 宣告每股 0.53 美元（2026-09-10 發放）、2026-09-10 宣告每股 0.53 美元（2026-12-10 發放），兩次皆落在 2026-07-26～2026-12-31；× 評價用股數 sh_v（https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-cash-dividend-68、-69）",
+        stub=dict(bs_date="2026-10-25", val_date="2026-12-31", bs_src="AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 合併資產負債表；Q4 FY2026 新聞稿（2026-11-12）資產負債表同值。v0.4.8 以前為 Q3 FY2026（2026-07-26）",
+                  div=("=0.53*sh_v", "Verified", "公司新聞稿：2026-09-10 宣告每股 0.53 美元、2026-12-10 發放，落在 2026-10-25～2026-12-31（AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm）：應付股利 419）；× 評價用股數 sh_v（https://ir.appliedmaterials.com/news-releases/news-release-details/applied-materials-announces-cash-dividend-69）。v0.4.8 以前 stub 期自 2026-07-26 起，含兩次（2×0.53）",
                        "買回無已宣告的 stub 期金額，不扣（股數沿用評價用稀釋股數，與 FCFF 一致）")),
         beta_fixed=("=(beta_u-beta_du)*(1+(1-tax_w)*beta_de)", "=beta_u*(1+(1-tax_w)*beta_de)", "=(beta_u+beta_du)*(1+(1-tax_w)*beta_de)", "Derived") + DAM_US,
         crp=CRP_US,
         kd=("=rf+0.007", "Assumed", "rf ＋ 0.7 個百分點信用利差（應用材料長期債評等 A 級）", "負債占資本約 2%，對 WACC 影響可忽略"),
-        tax_w=("=(860/7716+976/8153+2273/9271)/3", "Derived", SA + "：近三年 GAAP 有效稅率 FY2023 11.1%、FY2024 12.0%、FY2025 24.5%（稅前淨利由稅前利益率推得，近似值）",
+        tax_w=("=(976/8153+2273/9271+1449/11537)/3", "Derived", SA + "：近三年 GAAP 有效稅率 FY2024 12.0%、FY2025 24.5%、FY2026 12.6%（FY2026＝AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）所得稅 1,449 ÷ 稅前淨利 11,537；v0.4.9 起窗口由 FY2023–25 移到 FY2024–26）",
                "NOPAT 各年也用本稅率；FY2025 含一次性稅負，偏保守（non-GAAP 淨利 ÷ 營業利益 nioi 隱含稅率較低）"),
-        debt=("=100+1200+5300", "Verified", "AMAT 10-Q（Q3 FY2026，2026-07-26）附註 9 Borrowing Facilities and Debt：商業本票 100＋3.300% 2027 年到期票據本金 1,200（一年內到期）＋長期票據本金 5,300（US$M；規格 3a 債務用本金）", "資產負債表帳面：短期債務 1,299（含商業本票 100）＋長期債務 5,245（扣未攤銷折價 11、發行成本 29＋1、利率交換公允價值 15）；v0.4.7 以前用帳面 1,199＋5,245＝6,444、漏計商業本票（Gemini G-A01 第 15 批 A01-amat-01）"),
-        lease=("=120+682", "Verified", SAQ + "：租賃負債 流動 120＋非流動 682", "AMAT 10-Q（Q3 FY2026）"),
-        cash=("=7037+2196", "Verified", SAQ + "：現金及約當現金 7,037＋短期投資 2,196", "AMAT 10-Q（Q3 FY2026）"),
-        inv=(5268, "Verified", SAQ + "：長期投資 5,268（長期債務證券與權益投資）", "帳面價值計入；Sens 測不計"),
+        debt=("=100+1200+5300", "Verified", "AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 附註 8 Borrowing Facilities and Debt（2026-10-25）：商業本票 100（MD&A：At October 25, 2026, $100 million of commercial paper）＋3.300% 2027 年到期票據本金 1,200（一年內到期）＋長期票據本金 5,300（US$M；規格 3a 債務用本金）；與 Q3 10-Q 相同", "資產負債表帳面：短期債務 1,299（含商業本票 100）＋長期債務 5,233（扣未攤銷折價 10、發行成本 28、利率交換公允價值 29）；v0.4.7 以前用帳面 1,199＋5,245＝6,444、漏計商業本票（Gemini G-A01 第 15 批 A01-amat-01）"),
+        lease=("=126+649", "Verified", "AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 附註（資產負債表補充資訊）：營業租賃負債 流動 126＋非流動 649", "v0.4.8 以前為 Q3 FY2026 120＋682（stockanalysis 季度表）；10-K MD&A 營業租賃未折現義務 888"),
+        cash=("=7239+2100", "Verified", "AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 合併資產負債表：現金及約當現金 7,239＋短期投資 2,100", "AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）資產負債表同值；v0.4.8 以前為 Q3 7,037＋2,196"),
+        inv=(4756, "Verified", "AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 合併資產負債表：長期投資 4,756（長期債務證券與權益投資，含 Besi 持股）", "帳面價值計入；Sens 測不計。v0.4.8 以前為 Q3 5,268；Q4 認列策略投資未實現損失 653"),
         mi=(0, "Verified", SAQ + "：無少數股權", "—"),
-        dps=("=1571/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：FY2026（2026-10-25 止）已付股利 1,571（US$M；AMAT Q4 FY2026 新聞稿 8-K Ex.99.1，2026-11-12，合併現金流量表 Payments of dividends to stockholders 十二個月）÷ sh_v。v0.4.7 以前用 FY2025 已付 1,384 ÷ FY2025 稀釋股數 808（Gemini G-A01 第 15 批 A01-amat-02）", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設同此水準（Assumed；公司近年每年調升股利，偏低）；FY2026 10-K 發布後核對"),
-        sh=("=sh_q4", "Derived", "＝In 頁 sh_q4（FY2026 第四季稀釋股數假設 796 百萬股；Q3 實際 800）", "回購由 FCFF 支應，評價用最近一季稀釋股數，不另推未來股數"),
-        fc_da=(None, "=(515/26517+392/27176+435/28368)/3", None, "Derived", SA + "：近三年折舊攤銷 ÷ 營收：FY2023 515／26,517、FY2024 392／27,176、FY2025 435／28,368（平均 1.6%）", "公司 10-K 現金流量表（第二來源：未逐年核對）"),
-        fc_cx=(None, "=(1106/26517+1190/27176+2260/28368)/3", None, "Derived", SA + "：近三年資本支出 ÷ 營收：FY2023 4.2%、FY2024 4.4%、FY2025 8.0%（EPIC 研發中心興建）", "Sens 用 fc_cx_d ±1pt"),
+        dps=("=1571/sh_v", "Derived", "最近一次已發放的年度現金股利總額 ÷ 評價用股數（規格 3a）：FY2026（2026-10-25 止）已付股利 1,571（US$M；AMAT Q4 FY2026 新聞稿 8-K Ex.99.1，2026-11-12，合併現金流量表 Payments of dividends to stockholders 十二個月）÷ sh_v。v0.4.7 以前用 FY2025 已付 1,384 ÷ FY2025 稀釋股數 808（Gemini G-A01 第 15 批 A01-amat-02）", "評價日 2026-12-31 到目標時點 2027-12-31 之間假設同此水準（Assumed；公司近年每年調升股利，偏低）；AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 現金流量表已付股利 1,571，核對相同"),
+        sh=("=787.127571+7", "Verified", "規格 3 評價日股數（11-09 規則）：AMAT 10-K FY2026（2026-10-25 止；2026-12-11 申報，https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm） 封面流通股 787,127,571（2026-12-04）＋未既得 RSU、限制股、績效股 7 百萬股（10-K 股權報酬附註，2026-10-25，預期既得 7）；績效條件另可多得 0.6 百萬股，不計", "Q4 稀釋加權 798（sh_q4）與本值差 0.5%（<1%），依規格 3a 用 11-09 規則組成；v0.4.8 以前＝sh_q4 假設 796"),
+        fc_da=(None, "=(392/27176+435/28368+571/34446)/3", None, "Derived", SA + "：近三年折舊攤銷 ÷ 營收：FY2024 392／27,176、FY2025 435／28,368、FY2026 571／34,446（AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）現金流量表；平均 1.5%；v0.4.9 起窗口移到 FY2024–26）", "公司 10-K 現金流量表（第二來源：FY2026 已核對）"),
+        fc_cx=(None, "=(1190/27176+2260/28368+2672/34446)/3", None, "Derived", SA + "：近三年資本支出 ÷ 營收：FY2024 4.4%、FY2025 8.0%、FY2026 7.8%（2,672／34,446，AMAT Q4 FY2026 新聞稿（8-K Ex.99.1，2026-11-12）；EPIC 研發中心興建與產能擴充；v0.4.9 起窗口移到 FY2024–26）", "Sens 用 fc_cx_d ±1pt"),
         fc_cx_ss=("=(1106/26517+1190/27176)/2", "Assumed", "長期穩態＝FY2023–FY2024 平均 4.3%（EPIC 中心完工後回到擴廠前水準）", "一致性檢查：FY2032 資本支出 ≥ 折舊 ×（1＋g）（DCF 頁）"),
         fc_wc=(0.10, "=((5165+5725+412-1478-1024-2975)/26517+(5234+5421+120-1570-1188-2849)/27176+(5185+5915+148-1978-1221-2566)/28368)/3", 0.30, "Derived",
                "近三年營運資金 ÷ 營收平均：營運資金＝應收＋存貨＋其他流動資產 − 應付 − 應計費用 − 預收款；FY2023 22.0%、FY2024 19.0%、FY2025 19.3%（" + SA + "資產負債表）", "Sens 低／高 10%／30%（Assumed）"),
@@ -210,8 +210,8 @@ IN.freeze_panes = "D4"
 # ---------------- Q：實績（FY2025 四季重編、FY2026 前三季）與 FY2026 錨點 ----------------
 Q = wb.create_sheet("Q")
 Q["A1"] = "Q — 實績（百萬美元；EPS 為美元）。會計年度約 11 月～隔年 10 月：FY2026＝2025-10-27～2026-10-25。藍字＝輸入；黑字＝公式。損益為 non-GAAP（公司揭露），GAAP EPS 另列。分部自 FY2026 起重編（200mm 設備移入半導體系統、公司費用全數分攤），FY2025 Q1–Q3 用 FY2026 新聞稿的重編比較數"
-Q["A2"] = "FY2026 第四季（2026-07-27～2026-10-25）已結束、尚未公布：預定 2026-11-12 公布（stockanalysis）。本版 FY2026＝前三季實績＋第四季公司指引（錨點）。公布後更新 J 欄"
-hdr(Q, 3, ["項目", "FY25 Q1（11–1月）", "FY25 Q2（2–4月）", "FY25 Q3（5–7月）", "FY25 Q4（8–10月）", "FY2025 全年", "FY26 Q1", "FY26 Q2", "FY26 Q3", "FY26 Q4（指引）", "FY2026 錨點", "標記", "來源1（公司）", "來源2／說明"])
+Q["A2"] = "FY2026 第四季（2026-07-27～2026-10-25）實績已於 2026-11-12 公布（8-K Ex.99.1）：v0.4.9 起 J 欄由公司指引改為實績，FY2026（K 欄）＝四季實績；第四季指引保留在 In 頁 g_*_q4 列作對照。FY2027 第一季指引見本頁下方"
+hdr(Q, 3, ["項目", "FY25 Q1（11–1月）", "FY25 Q2（2–4月）", "FY25 Q3（5–7月）", "FY25 Q4（8–10月）", "FY2025 全年", "FY26 Q1", "FY26 Q2", "FY26 Q3", "FY26 Q4（實績）", "FY2026 實績", "標記", "來源1（公司）", "來源2／說明"])
 QR = {}
 def qrow(r, key, label, vals, tag, s1, s2, fmt="#,##0"):
     QR[key] = r
@@ -222,49 +222,69 @@ def qrow(r, key, label, vals, tag, s1, s2, fmt="#,##0"):
         if not (isinstance(v, str) and v.startswith("=")): c.font = BLUE
     Q.cell(r, 12, tag); Q.cell(r, 13, s1); Q.cell(r, 14, s2)
 R1 = "AMAT 各季新聞稿（ir.appliedmaterials.com；SEC 8-K 附件 99.1）"
-qrow(4, "ss", "半導體系統（重編後）", [5597, 5401, 5564, "=J4/(1+q4g_ss)", "=SUM(B4:E4)", 5141, 5965, 7040, "=g_ss_q4", "=SUM(G4:J4)"], "Verified／Derived",
-     R1 + "：FY25 Q1–Q3 為 FY26 各季新聞稿的重編比較數；FY25 Q4 由 FY26 Q4 指引 ÷ (1＋62%) 反推（Derived）", "FY2025 舊口徑 20,798（FY25 Q4 新聞稿）；重編差額主要為 200mm 設備由 AGS 移入")
-qrow(5, "ags", "AGS 服務（重編後）", [1353, 1420, 1463, "=J5/(1+q4g_ags)", "=SUM(B5:E5)", 1559, 1665, 1781, "=g_ags_q4", "=SUM(G5:J5)"], "Verified／Derived",
-     R1 + "：同上；FY25 Q4 由指引 ÷ (1＋22%) 反推", "FY2025 舊口徑 6,385")
-qrow(6, "oth", "其他（含顯示器）", [216, 279, 275, "=E7-E4-E5", "=SUM(B6:E6)", 312, 280, 294, "=g_oth_q4", "=SUM(G6:J6)"], "Verified／Derived",
-     R1 + "；FY25 Q4＝營收 − 半導體系統 − AGS（Derived）", "FY2025 舊口徑顯示器 1,060（另含於公司與其他）")
-qrow(7, "rev", "營收", [7166, 7100, 7302, 6800, 28368, 7012, 7910, 9115, "=g_rev_q4", "=SUM(G7:J7)"], "Verified",
-     R1 + "：FY2025 28,368；FY26 前三季 24,037", "stockanalysis 季報表（逐季相同）")
+qrow(4, "ss", "半導體系統（重編後）", [5597, 5401, 5564, 4879, "=SUM(B4:E4)", 5141, 5965, 7040, 7996, "=SUM(G4:J4)"], "Verified",
+     R1 + "：FY25 各季為 FY26 各季新聞稿的重編比較數（FY25 Q4 4,879、FY26 Q4 7,996、FY2026 26,142、FY2025 21,441：Q4 FY2026 新聞稿；v0.4.8 以前 FY25 Q4 由指引年增率反推 4,876.5）", "FY2025 舊口徑 20,798（FY25 Q4 新聞稿）；重編差額主要為 200mm 設備由 AGS 移入")
+qrow(5, "ags", "AGS 服務（重編後）", [1353, 1420, 1463, 1506, "=SUM(B5:E5)", 1559, 1665, 1781, 1896, "=SUM(G5:J5)"], "Verified",
+     R1 + "：同上（FY25 Q4 1,506、FY26 Q4 1,896、FY2026 6,901、FY2025 5,742：Q4 FY2026 新聞稿）", "FY2025 舊口徑 6,385")
+qrow(6, "oth", "其他（含顯示器）", [216, 279, 275, "=E7-E4-E5", "=SUM(B6:E6)", 312, 280, 294, 517, "=SUM(G6:J6)"], "Verified／Derived",
+     R1 + "；FY25 Q4＝營收 − 半導體系統 − AGS（Derived；＝新聞稿 415）；FY26 Q4 517（FY2026 1,403）", "FY2025 舊口徑顯示器 1,060（另含於公司與其他）")
+qrow(7, "rev", "營收", [7166, 7100, 7302, 6800, 28368, 7012, 7910, 9115, 10409, "=SUM(G7:J7)"], "Verified",
+     R1 + "：FY2025 28,368；FY2026 34,446（Q4 10,409）", "stockanalysis 季報表（逐季相同）")
 qrow(8, "chk1", "檢查：分部合計 − 營收（應為 0）", [f"={c}4+{c}5+{c}6-{c}7" for c in "BCDEFGHIJK"], "—", "—", "FY25 Q1–Q3 與 FY26 各季：公司分部表加總＝營收", "0")
-qrow(9, "gmr", "non-GAAP 毛利率", [0.489, 0.492, 0.489, 0.481, "=F10/F7", 0.491, 0.500, 0.504, "=g_gm_q4", "=K10/K7"], "Verified",
-     R1 + "：FY2025 全年 48.8%（四季加權 48.8%，見 F 欄）", "GAAP 毛利率：stockanalysis 季報表毛利 ÷ 營收（差 0.1 個百分點內）", "0.0%")
+qrow(9, "gmr", "non-GAAP 毛利率", [0.489, 0.492, 0.489, 0.481, "=F10/F7", 0.491, 0.500, 0.504, "=5263/J7", "=K10/K7"], "Verified",
+     R1 + "：FY2025 全年 48.8%（四季加權 48.8%，見 F 欄）；FY26 Q4＝non-GAAP 毛利 5,263 ÷ 營收（50.6%；FY2026 全年 50.1%）", "GAAP 毛利率：stockanalysis 季報表毛利 ÷ 營收（差 0.1 個百分點內）", "0.0%")
 qrow(10, "gp", "non-GAAP 毛利", [f"={c}7*{c}9" for c in "BCDE"] + ["=SUM(B10:E10)"] + [f"={c}7*{c}9" for c in "GHIJ"] + ["=SUM(G10:J10)"], "Derived", "營收 × 毛利率（毛利率為公司公布的一位小數）", "—")
-qrow(11, "oi", "non-GAAP 營業利益", [2190, 2180, 2245, 1947, "=SUM(B11:E11)", 2107, 2536, 3096, "=J10-J12", "=SUM(G11:J11)"], "Verified／Derived",
-     R1 + "：FY2025 8,562；FY26 Q4＝指引毛利 − 指引營業費用", "GAAP 營業利益（stockanalysis）：FY26 Q1 2,096 不含 BIS 和解金 253")
-qrow(12, "opx", "non-GAAP 營業費用（毛利 − 營業利益）", [f"={c}10-{c}11" for c in "BCDEFGHI"] + ["=g_opx_q4", "=SUM(G12:J12)"], "Derived", "—", "FY26 Q4 為公司指引約 1,580")
-qrow(13, "ni", "non-GAAP 淨利", [1946, 1940, 1989, 1732, "=SUM(B13:E13)", 1899, 2286, 2795, "=J15*J14", "=SUM(G13:J13)"], "Verified／Derived",
-     R1 + "：FY2025 7,607；FY26 Q4＝指引 EPS × 假設股數", "—")
-qrow(14, "sh", "稀釋加權股數（百萬股）", [819, 812, 802, 798, 808, 799, 799, 800, "=sh_q4", "=K13/K15"], "Verified／Derived", R1, "FY2026 錨點＝淨利 ÷ EPS（Derived）")
-qrow(15, "eps", "non-GAAP 稀釋 EPS（美元）", [2.38, 2.39, 2.48, 2.17, 9.42, 2.38, 2.86, 3.50, "=g_eps_q4", "=SUM(G15:J15)"], "Verified",
-     R1 + "：FY2025 9.42（四季合計 9.42）", "共識 FY2026 12.79（stockanalysis）", "0.00")
-qrow(16, "geps", "GAAP 稀釋 EPS（美元；參考）", [1.45, 2.63, 2.22, 2.38, 8.66, 2.54, 3.51, 3.17, None, None], "Verified",
+qrow(11, "oi", "non-GAAP 營業利益", [2190, 2180, 2245, 1947, "=SUM(B11:E11)", 2107, 2536, 3096, 3676, "=SUM(G11:J11)"], "Verified",
+     R1 + "：FY2025 8,562；FY2026 11,415（Q4 3,676）", "GAAP 營業利益（stockanalysis）：FY26 Q1 2,096 不含 BIS 和解金 253")
+qrow(12, "opx", "non-GAAP 營業費用（毛利 − 營業利益）", [f"={c}10-{c}11" for c in "BCDEFGHIJ"] + ["=SUM(G12:J12)"], "Derived", "—", "FY26 Q4 實績 1,587（指引約 1,580）")
+qrow(13, "ni", "non-GAAP 淨利", [1946, 1940, 1989, 1732, "=SUM(B13:E13)", 1899, 2286, 2795, 3321, "=SUM(G13:J13)"], "Verified",
+     R1 + "：FY2025 7,607；FY2026 10,301（Q4 3,321）", "—")
+qrow(14, "sh", "稀釋加權股數（百萬股）", [819, 812, 802, 798, 808, 799, 799, 800, "=sh_q4", "=K13/K15"], "Verified／Derived", R1, "FY2026＝淨利 ÷ 公布 EPS（Derived；公司公布全年稀釋 799）")
+qrow(15, "eps", "non-GAAP 稀釋 EPS（美元）", [2.38, 2.39, 2.48, 2.17, 9.42, 2.38, 2.86, 3.50, 4.16, 12.89], "Verified",
+     R1 + "：FY2025 9.42（四季合計 9.42）；FY2026 公布 12.89（四季合計 12.90，差為四捨五入；K 欄用公布值）", "財報前共識 FY2026 12.79（stockanalysis）", "0.00")
+qrow(16, "geps", "GAAP 稀釋 EPS（美元；參考）", [1.45, 2.63, 2.22, 2.38, 8.66, 2.54, 3.51, 3.17, 3.40, 12.62], "Verified",
      R1 + "：FY2025 8.66（FY2024 8.61）", "stockanalysis 季報表（逐季相同）；FY26 Q1 含 BIS 和解金 253（每股 0.32）、Q2 含投資評價益", "0.00")
-qrow(17, "gni", "GAAP 淨利（參考）", [1185, 2137, 1779, 1897, 6998, 2026, 2806, 2538, None, None], "Verified", R1, "stockanalysis 季報表")
-qrow(18, "mfl", "半導體系統：晶圓代工、邏輯與其他 占比", [0.69, 0.66, 0.69, 0.65, None, 0.62, 0.67, 0.67, "=1-J19-J20", "=SUMPRODUCT(G18:J18,G4:J4)/K4"], "Verified／Assumed",
-     R1 + "（FY25 Q4 為舊口徑：FY25 Q4 新聞稿；FY2025 全年 67%）", "FY26 Q4 為 Assumed（In 頁 q4_dr、q4_nd）", "0%")
-qrow(19, "mdr", "半導體系統：DRAM 占比", [0.27, 0.27, 0.22, 0.29, None, 0.34, 0.29, 0.26, "=q4_dr", "=SUMPRODUCT(G19:J19,G4:J4)/K4"], "Verified／Assumed", R1 + "（FY2025 全年 26%）", "Q3 FY26 DRAM（含 HBM 封裝）年增 52%（法說）", "0%")
-qrow(20, "mnd", "半導體系統：Flash（NAND）占比", [0.04, 0.07, 0.09, 0.06, None, 0.04, 0.04, 0.07, "=q4_nd", "=SUMPRODUCT(G20:J20,G4:J4)/K4"], "Verified／Assumed", R1 + "（FY2025 全年 7%）", "—", "0%")
-qrow(21, "cn", "中國營收", [2243, 1774, 2548, 1964, "=SUM(B21:E21)", 2095, 2087, 2506, None, None], "Verified", R1 + "：FY2025 8,529（30%；FY2024 10,117、37%）", "Reuters：中國占比降至約 25%（Yahoo Finance 2025-11-14）")
-qrow(22, "cnp", "中國占營收", [f"={c}21/{c}7" for c in "BCDEFGHI"], "Derived", "公司：Q1 30%、Q2 27%、Q3 28%", "—", "0.0%")
+qrow(17, "gni", "GAAP 淨利（參考）", [1185, 2137, 1779, 1897, 6998, 2026, 2806, 2538, 2718, 10088], "Verified", R1, "stockanalysis 季報表")
+qrow(18, "mfl", "半導體系統：晶圓代工、邏輯與其他 占比", [0.69, 0.66, 0.69, 0.65, None, 0.62, 0.67, 0.67, "=1-J19-J20", "=SUMPRODUCT(G18:J18,G4:J4)/K4"], "Verified",
+     R1 + "（FY25 Q4 為舊口徑：FY25 Q4 新聞稿；FY2025 全年 67%）", "FY26 Q4＝1 − DRAM − Flash＝58%（Q4 FY2026 新聞稿 Foundry and logic 58%；FY2026 全年 63%）", "0%")
+qrow(19, "mdr", "半導體系統：DRAM 占比", [0.27, 0.27, 0.22, 0.29, None, 0.34, 0.29, 0.26, "=q4_dr", "=SUMPRODUCT(G19:J19,G4:J4)/K4"], "Verified", R1 + "（FY2025 全年 26%；FY26 Q4 33%＝In 頁 q4_dr，Q4 FY2026 新聞稿；FY2026 全年 30%）", "Q3 FY26 DRAM（含 HBM 封裝）年增 52%（法說）", "0%")
+qrow(20, "mnd", "半導體系統：Flash（NAND）占比", [0.04, 0.07, 0.09, 0.06, None, 0.04, 0.04, 0.07, "=q4_nd", "=SUMPRODUCT(G20:J20,G4:J4)/K4"], "Verified", R1 + "（FY2025 全年 7%；FY26 Q4 9%＝In 頁 q4_nd；FY2026 全年 7%）", "—", "0%")
+qrow(21, "cn", "中國營收", [2243, 1774, 2548, 1964, "=SUM(B21:E21)", 2095, 2087, 2506, 2642, "=SUM(G21:J21)"], "Verified", R1 + "：FY2025 8,529（30%；FY2024 10,117、37%）", "Reuters：中國占比降至約 25%（Yahoo Finance 2025-11-14）")
+qrow(22, "cnp", "中國占營收", [f"={c}21/{c}7" for c in "BCDEFGHIJK"], "Derived", "公司：Q1 30%、Q2 27%、Q3 28%、Q4 25%；FY2026 27%", "公司 Q4 法說：2027 年中國出貨占比可能低於 25%", "0.0%")
 qrow(23, "ck2", "檢查：四季合計 − 全年公布值（營收、毛利率、營業利益、淨利、EPS、中國 依序在 B–G 欄）", ["=SUM(B7:E7)-F7", "=F9-0.488", "=F11-8562", "=F13-7607", "=SUM(B15:E15)-F15", "=F21-8529"], "—", "—", "毛利率差為四捨五入（公司公布 48.8%）", "0.000")
 for nm, rr in (("ss", 4), ("ags", 5), ("oth", 6), ("rev", 7), ("gp", 10), ("oi", 11), ("ni", 13), ("sh", 14), ("eps", 15)):
     defname(f"a25_{nm}", f"Q!$F${rr}")
 for nm, rr in (("ss", 4), ("ags", 5), ("oth", 6), ("rev", 7), ("gp", 10), ("oi", 11), ("opx", 12), ("ni", 13), ("sh", 14), ("eps", 15)):
     defname(f"an_{nm}", f"Q!$K${rr}")
-Q.cell(26, 1, "FY2026 錨點的組成（前三季實績＋第四季指引）").font = BOLD
-hdr(Q, 27, ["項目", "前三季實績", "第四季指引", "FY2026 錨點", "FY2025", "年增", "第四季 × 4（年化）"])
+Q.cell(26, 1, "FY2026 的組成（前三季＋第四季，皆實績；v0.4.8 以前第四季為指引）").font = BOLD
+hdr(Q, 27, ["項目", "前三季實績", "第四季實績", "FY2026 實績", "FY2025", "年增", "第四季 × 4（年化）"])
 for i, (lab, rr, fmt) in enumerate((("營收", 7, "#,##0"), ("半導體系統", 4, "#,##0"), ("AGS", 5, "#,##0"), ("其他", 6, "#,##0"), ("non-GAAP 營業利益", 11, "#,##0"), ("non-GAAP EPS", 15, "0.00")), 28):
     Q.cell(i, 1, lab)
     Q.cell(i, 2, f"=SUM(G{rr}:I{rr})").number_format = fmt; Q.cell(i, 3, f"=J{rr}").number_format = fmt; Q.cell(i, 4, f"=K{rr}").number_format = fmt
     Q.cell(i, 5, f"=F{rr}").number_format = fmt; Q.cell(i, 6, f"=D{i}/E{i}-1").number_format = "0.0%"; Q.cell(i, 7, f"=C{i}*4").number_format = fmt
 Q.cell(35, 1, "non-GAAP 營業利益率：FY2025"); Q.cell(35, 2, "=a25_oi/a25_rev").number_format = "0.0%"
-Q.cell(36, 1, "non-GAAP 營業利益率：FY2026 錨點"); Q.cell(36, 2, "=an_oi/an_rev").number_format = "0.0%"
-Q.cell(37, 1, "共識 FY2026 營收、EPS（stockanalysis；只作對照）"); Q.cell(37, 2, "=cons_rev26").number_format = "#,##0"; Q.cell(37, 3, "=cons_eps26").number_format = "0.00"
+Q.cell(36, 1, "non-GAAP 營業利益率：FY2026 實績"); Q.cell(36, 2, "=an_oi/an_rev").number_format = "0.0%"
+Q.cell(37, 1, "財報前共識 FY2026 營收、EPS（stockanalysis 2026-10-16；只作歷史對照）"); Q.cell(37, 2, "=cons_rev26").number_format = "#,##0"; Q.cell(37, 3, "=cons_eps26").number_format = "0.00"
+Q.cell(39, 1, "FY2027 第一季公司指引（Q4 FY2026 新聞稿與法說，2026-11-12；14 週季，比一般季多一週；只作 Recon 對照，不進模型推導）").font = BOLD
+hdr(Q, 40, ["項目", "指引（中點）", "低", "高", "單位", "標記", "來源"])
+_G1 = "AMAT Q4 FY2026 新聞稿 Business Outlook（8-K Ex.99.1，2026-11-12）"
+_G2 = "AMAT Q4 FY2026 法說（2026-11-12；stockanalysis 逐字稿 673413-q4-2026）"
+for i_, (k_, lab_, v_, lo_, hi_, u_, src_, fm_) in enumerate((
+        ("g27q1_rev", "營收", 11100, 10600, 11600, "US$M", _G1 + "：11,100 ± 500（年增 58%）", "#,##0"),
+        ("g27q1_eps", "non-GAAP 稀釋 EPS", 4.35, 4.15, 4.55, "US$", _G1 + "：4.35 ± 0.20（含公司內部無形資產移轉稅務利益每股 0.04）", "0.00"),
+        ("g27q1_ss", "半導體系統", 8700, None, None, "US$M", _G2 + "：約 8.7B（年增 69%）", "#,##0"),
+        ("g27q1_ags", "AGS 服務", 2000, None, None, "US$M", _G2 + "：約 2.0B（年增 28%；14 週有利服務營收）", "#,##0"),
+        ("g27q1_oth", "其他（含顯示器）", 400, None, None, "US$M", _G2 + "：約 400（顯示器每季約 400）", "#,##0"),
+        ("g27q1_gm", "non-GAAP 毛利率", 0.508, None, None, "%", _G2 + "：約 50.8%", "0.0%"),
+        ("g27q1_opx", "non-GAAP 營業費用", 1700, None, None, "US$M", _G2 + "：約 1.7B", "#,##0"),
+        ("g27q1_tax", "non-GAAP 稅率", 0.13, None, None, "%", _G2 + "：約 13%", "0.0%")), 41):
+    Q.cell(i_, 1, lab_)
+    for j_, v2_ in ((2, v_), (3, lo_), (4, hi_)):
+        if v2_ is not None:
+            Q.cell(i_, j_, v2_).font = BLUE; Q.cell(i_, j_).number_format = fm_
+    Q.cell(i_, 5, u_); Q.cell(i_, 6, "Interested-party"); Q.cell(i_, 7, src_)
+    defname(k_, f"Q!$B${i_}")
+Q.cell(49, 1, "公司 Q4 法說其他說法（Interested-party，只作敘述）：2027 年晶圓廠設備需求年增 30% 以上；CY2026 半導體系統成長逾 40%、先進封裝約 +90%；2027 年先進 DRAM 與先進封裝成長最強、先進代工邏輯強（組合與 2026 相近）、NAND 不遠、ICAPS 恢復成長；HBM 2027 仍很強；AGS 2027 約 +15%；中國出貨 2027 年可能低於 25%；無塵室空間是產業可裝機量的限制")
 Q.column_dimensions["A"].width = 56
 for c in "BCDEFGHIJK": Q.column_dimensions[c].width = 13
 Q.column_dimensions["L"].width = 18; Q.column_dimensions["M"].width = 90; Q.column_dimensions["N"].width = 70
@@ -330,7 +350,7 @@ def engine(ws, r0, title, **over):
     row("idx", "半導體系統需求指數（FY2026＝1；以 FY2026 終端市場權重加權）", "x",
         {col[y]: f"={P['mfl']}*{col[y]}{R['fl_f']}/$D{R['fl_f']}+{P['mdr']}*{col[y]}{R['dr_f']}/$D{R['dr_f']}+{P['mnd']}*{col[y]}{R['nd_f']}/$D{R['nd_f']}" for y in range(2026, 2030)},
         "0.000", "Σ 權重 × FY 市場 ÷ FY2026 市場")
-    ws.cell(r, 1, "C. 損益（US$M；FY2025 實績、FY2026 錨點＝前三季實績＋第四季指引、FY2027 起模型）").font = BOLD; r += 1
+    ws.cell(r, 1, "C. 損益（US$M；FY2025 實績、FY2026 實績（v0.4.9 起四季實績；作為推導錨點）、FY2027 起模型）").font = BOLD; r += 1
     row("ss0", "半導體系統：需求推導（調整前）", "US$M", {"C": "=a25_ss", "D": "=an_ss", **{col[y]: f"=$D{r}*{col[y]}{R['idx']}*{P['sf']}" for y in range(2027, 2030)}}, note="FY2027 起＝FY2026 錨點 × 需求指數 × 份額係數")
     row("ags0", "AGS：成長路徑（調整前）", "US$M", {"C": "=a25_ags", "D": "=an_ags", **{col[y]: f"={col[y-1]}{r}*(1+{gags})" for y in range(2027, 2030)}})
     row("adj", "出口管制與中國調整（依半導體系統、AGS 營收比例分攤到兩分部）", "US$M", {"C": 0, "D": 0, **{col[y]: f"=-{P['affv']}*{aff}-{P['cn']}*cn_sh*({col[y]}{R['ss0']}+{col[y]}{R['ags0']})" for y in range(2027, 2030)}},
@@ -348,7 +368,7 @@ def engine(ws, r0, title, **over):
     row("ni", "non-GAAP 淨利", "US$M", {"C": "=a25_ni", "D": "=an_ni", **{col[y]: f"={col[y]}{R['oi']}*{P['nioi']}" for y in range(2027, 2030)}})
     row("sh", "稀釋股數", "百萬股", {"C": "=a25_sh", "D": "=an_sh", **{col[y]: f"=$D{r}*(1-{P['bb']})^{y-2026}" for y in range(2027, 2030)}}, "#,##0.0")
     row("eps", "non-GAAP 稀釋 EPS", "US$", {"C": "=a25_eps", "D": "=an_eps", **{col[y]: f"={col[y]}{R['ni']}/{col[y]}{R['sh']}" for y in range(2027, 2030)}}, "0.00",
-        "FY2026＝前三季實績 EPS 合計＋第四季指引 EPS")
+        "FY2026＝公司公布全年 non-GAAP 稀釋 EPS 12.89（v0.4.9 起；四季實績）")
     row("shr", "半導體系統 ÷ FY 晶圓前段市場（隱含份額）", "%", {col[y]: f"={col[y]}{R['ss0']}/1000/({col[y]}{R['fl_f']}+{col[y]}{R['dr_f']}+{col[y]}{R['nd_f']})" for y in range(2026, 2030)}, "0.0%",
         "檢驗用；FY2027 起等於 FY2026 份額 × 份額係數 × 組合效果")
     R["end"] = r
@@ -356,7 +376,7 @@ def engine(ws, r0, title, **over):
 
 # ---------------- PL：三情境 ----------------
 PL = wb.create_sheet("PL")
-PL["A1"] = "PL — Applied Materials 損益（US$M；non-GAAP；FY2025 為實績，FY2026 為錨點（前三季實績＋第四季指引），FY2027–FY2029 為模型）。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
+PL["A1"] = "PL — Applied Materials 損益（US$M；non-GAAP；FY2025、FY2026 為實績（FY2026 為推導錨點；v0.4.9 起四季實績），FY2027–FY2029 為模型）。三情境各一個完整推導區塊（見下方），本頁頂端為摘要"
 PB = {}; r0 = 40
 TITLES = {"A": "情境 A：設備市場續增（2028 +12.7%、2029 +5.9%；markets/equipment）",
           "B": "情境 B：設備市場 2028 持平、2029 −5%；AGS 成長放緩",
@@ -364,7 +384,7 @@ TITLES = {"A": "情境 A：設備市場續增（2028 +12.7%、2029 +5.9%；marke
 for s in SC:
     PB[s] = engine(PL, r0, TITLES[s], scn=s)
     r0 = PB[s]["end"] + 2
-hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026（錨點）", "FY2027", "FY2028", "FY2029", "說明"])
+hdr(PL, 3, ["情境／項目", "單位", "FY2025A", "FY2026A", "FY2027", "FY2028", "FY2029", "說明"])
 sr = 4; SUMR = {}
 for s in SC:
     PL.cell(sr, 1, f"情境 {s}").font = BOLD; sr += 1
@@ -463,9 +483,9 @@ hdr(V, vr + 2, ["項目", "A", "B", "C", "備註"])
 fr = vr + 3; FR = {}
 for key, nm, f, fm, note in (("px", "現價（stockanalysis 2026-10-23 收盤）", "=px", "0.00", ""),
                              ("sa", "遠期 P/E：stockanalysis", "=sa_fpe", "0.0", "stockanalysis 顯示 21.39x"),
-                             ("cons", "現價 ÷ 共識 FY2027 EPS（18.49）", "=px/cons_eps27", "0.0", "與 stockanalysis 遠期 P/E 接近（其遠期 EPS 為未來 12 月或 FY2027 共識）"),
-                             ("ttm", "現價 ÷ 近 12 月 non-GAAP EPS（FY25 Q4＋FY26 Q1–Q3）", "=px/(Q!E15+SUM(Q!G15:I15))", "0.0", "stockanalysis TTM P/E 32.54 為 GAAP 口徑"),
-                             ("e26", "現價 ÷ FY2026 EPS（錨點）", None, "0.0", "三情境相同"),
+                             ("cons", "現價 ÷ 共識 FY2027 EPS（19.40，2026-12-11）", "=px/cons_eps27", "0.0", "與 stockanalysis 遠期 P/E 接近（其遠期 EPS 為未來 12 月或 FY2027 共識）"),
+                             ("ttm", "現價 ÷ 近 12 月 non-GAAP EPS（FY26 Q1–Q4，v0.4.9 起）", "=px/SUM(Q!G15:J15)", "0.0", "GAAP 口徑另見 Hist 頁（FY2026 GAAP EPS 12.62）"),
+                             ("e26", "現價 ÷ FY2026 EPS（實績）", None, "0.0", "三情境相同"),
                              ("e27", "現價 ÷ FY2027 EPS（模型）", None, "0.0", ""),
                              ("e28", "現價 ÷ FY2028 EPS（模型）", None, "0.0", ""),
                              ("rat", "現價 ÷ FY2027 EPS（A）÷ 規則倍數（A）", None, "0.00", ">1＝現價高於規則給的倍數")):
@@ -513,7 +533,7 @@ SE = wb.create_sheet("Sens")
 SE["A1"] = "Sens — 一次動一個輸入（情境 A）：對 FY2027、FY2028 營收與 EPS 的影響。每個案例是一個完整的推導區塊（本頁下方，與 PL 同一引擎）"
 hdr(SE, 3, ["案例", "設定", "FY2027 營收 US$M", "FY2027 EPS US$", "相對基準", "FY2028 營收 US$M", "FY2028 EPS US$", "相對基準"])
 cases = [("份額係數 0.95", "AMAT 份額 −5%（中國國產替代、競爭）", dict(sf="sf_lo")), ("份額係數 1.05", "份額 +5%（環繞式閘極、背面供電、先進封裝）", dict(sf="sf_hi")),
-         ("第四季 DRAM 占比 26%", "FY2026 終端權重偏向代工邏輯", dict(mdr="m_dr_lo", mfl="m_fl_lo")), ("第四季 DRAM 占比 34%", "權重偏向 DRAM", dict(mdr="m_dr_hi", mfl="m_fl_hi")),
+         ("第四季 DRAM 占比 29%", "FY2026 終端權重偏向代工邏輯（實績 33% −4 個百分點）", dict(mdr="m_dr_lo", mfl="m_fl_lo")), ("第四季 DRAM 占比 37%", "權重偏向 DRAM（+4 個百分點）", dict(mdr="m_dr_hi", mfl="m_fl_hi")),
          ("會計年度權重 1/12", "FY 幾乎等於日曆年", dict(fyw="fyw_lo")), ("會計年度權重 3/12", "設備出貨領先一季", dict(fyw="fyw_hi")),
          ("營業成本變動比例 75%", "固定成本較多 → 毛利率對營收更敏感", dict(cF="(1-phic_lo)*cogs25", cv="phic_lo*cogs25/a25_rev")),
          ("營業成本變動比例 95%", "幾乎全變動 → 毛利率接近持平", dict(cF="(1-phic_hi)*cogs25", cv="phic_hi*cogs25/a25_rev")),
@@ -551,7 +571,7 @@ for c in "CDEFGH": SE.column_dimensions[c].width = 15
 
 # ---------------- Recon ----------------
 RC = wb.create_sheet("Recon")
-RC["A1"] = "Recon — 本模型 vs 共識、公司說法、SEMI、第四季年化。只作事後對照，不為對上數字而調整參數。差距 > 10% 的原因見 README"
+RC["A1"] = "Recon — 本模型 vs 共識、公司說法、SEMI、FY2027 第一季指引年化。只作事後對照，不為對上數字而調整參數。差距 > 10% 的原因見 README"
 hdr(RC, 3, ["項目", "對照值", "模型 A", "差距 A", "模型 B", "差距 B", "模型 C", "差距 C", "對照來源", "說明"])
 rr_ = 4
 def rec(label, ref, getter, src, note="", fmt="#,##0", pt=False):
@@ -564,23 +584,23 @@ def rec(label, ref, getter, src, note="", fmt="#,##0", pt=False):
         RC.cell(rr_, cd, f"={L}{rr_}-B{rr_}" if pt else f"={L}{rr_}/B{rr_}-1").number_format = "0.0%"
     RC.cell(rr_, 9, src); RC.cell(rr_, 10, note); rr_ += 1
 pl = lambda key, y: (lambda s: f"=PL!{FYC[y]}{SUMR[(s, key)]}")
-RC.cell(rr_, 1, "A. 共識（stockanalysis，資料更新 2026-10-16；只作對照）").font = BOLD; rr_ += 1
-rec("FY2026 營收（錨點）", "=cons_rev26", pl("rev", 2026), "stockanalysis", "錨點＝前三季實績＋第四季指引中點，非模型預測")
-rec("FY2026 non-GAAP EPS（錨點）", "=cons_eps26", pl("eps", 2026), "stockanalysis", "", "0.00")
-rec("FY2027 營收", "=cons_rev27", pl("rev", 2027), "stockanalysis", "")
-rec("FY2027 non-GAAP EPS", "=cons_eps27", pl("eps", 2027), "stockanalysis", "", "0.00")
-RC.cell(rr_, 1, "B. 第四季年化（FY2026 Q4 指引 × 4）vs FY2027 模型").font = BOLD; rr_ += 1
-rec("半導體系統", "=g_ss_q4*4", pl("ss", 2027), "公司 Q4 指引", "FY2027 模型若接近第四季年化，代表 FY2027 各季大致持平於第四季水準")
-rec("營收", "=g_rev_q4*4", pl("rev", 2027), "公司 Q4 指引", "")
+RC.cell(rr_, 1, "A. 共識（stockanalysis；FY2026 為財報前 2026-10-16、FY2027 為 2026-12-11；只作對照）").font = BOLD; rr_ += 1
+rec("FY2026 營收（實績）vs 財報前共識", "=cons_rev26", pl("rev", 2026), "stockanalysis（2026-10-16，財報前）", "v0.4.9 起 FY2026＝四季實績（2026-11-12 公布），非模型預測；共識為財報前，只作歷史對照")
+rec("FY2026 non-GAAP EPS（實績）vs 財報前共識", "=cons_eps26", pl("eps", 2026), "stockanalysis（2026-10-16，財報前）", "公司公布 12.89", "0.00")
+rec("FY2027 營收", "=cons_rev27", pl("rev", 2027), "stockanalysis（2026-12-11，財報後）", "")
+rec("FY2027 non-GAAP EPS", "=cons_eps27", pl("eps", 2027), "stockanalysis（2026-12-11，財報後）", "", "0.00")
+RC.cell(rr_, 1, "B. FY2027 第一季指引年化（× 4 × 13/14：Q1 為 14 週）vs FY2027 模型（v0.4.8 以前為 FY2026 Q4 指引 × 4）").font = BOLD; rr_ += 1
+rec("半導體系統", "=g27q1_ss*4*13/14", pl("ss", 2027), "公司 FY2027 Q1 指引（Q 頁）", "模型 FY2027 若高於第一季年化，代表模型假設 FY2027 後續各季比第一季（13 週換算）再成長")
+rec("營收", "=g27q1_rev*4*13/14", pl("rev", 2027), "公司 FY2027 Q1 指引（Q 頁）", "")
 RC.cell(rr_, 1, "C. 市場與公司說法").font = BOLD; rr_ += 1
 rec("AGS FY2026 年增（重編口徑）vs 公司 CY2026「>20%」", 0.20, lambda s: f"=PL!D{PB[s]['ags']}/PL!C{PB[s]['ags']}-1", "公司 Q3 FY26 法說", "FY 與 CY 口徑差一季", fmt="0.0%", pt=True)
 rec("AI 相關占 2025→2027 設備增量：設備市場模型 vs 公司「約 80%」", "=co_ai27", lambda s: "=ai_inc27", "公司 Q3 FY26 法說；markets/equipment",
     "公司口徑含先進封裝與先進代工邏輯、DRAM；模型 63% 較低，代表公司看的成長更集中在 AI 相關（只作對照，不改上游）", fmt="0.0%", pt=True)
 RC.cell(rr_, 1, "D. 其他資訊（非對帳）").font = BOLD; rr_ += 1
 RC.cell(rr_, 1, "AMAT 半導體系統 FY2026 ÷ SEMI 晶圓前段 CY2026（隱含份額）"); RC.cell(rr_, 2, "=semi_wfe26").number_format = "0.0"; RC.cell(rr_, 3, f"=PL!D{PB['A']['ss']}/1000/semi_wfe26").number_format = "0.0%"; RC.cell(rr_, 9, "SEMI 2026-07（equipment 成品）"); RC.cell(rr_, 10, "對設備市場模型的 FY 口徑為 17.4%（Units 頁）；SEMI 較低，故對 SEMI 的份額較高；AMAT 半導體系統另含先進封裝等"); rr_ += 1
-RC.cell(rr_, 1, "FY2026 前三季營收 ÷ FY2026 錨點"); RC.cell(rr_, 3, "=SUM(Q!G7:I7)/an_rev").number_format = "0.0%"; RC.cell(rr_, 10, "第四季指引占全年 30%：AI 需求逐季上升"); rr_ += 1
+RC.cell(rr_, 1, "FY2026 前三季營收 ÷ FY2026 實績"); RC.cell(rr_, 3, "=SUM(Q!G7:I7)/an_rev").number_format = "0.0%"; RC.cell(rr_, 10, "第四季實績占全年 30%：AI 需求逐季上升"); rr_ += 1
 RC.cell(rr_, 1, "FY2027 營收年增（情境 A）"); RC.cell(rr_, 3, f"=PL!E{SUMR[('A','rev')]}/PL!D{SUMR[('A','rev')]}-1").number_format = "0.0%"; RC.cell(rr_, 10, "共識隱含 FY2027 年增見下一列"); rr_ += 1
-RC.cell(rr_, 1, "共識隱含 FY2027 營收年增"); RC.cell(rr_, 3, "=cons_rev27/cons_rev26-1").number_format = "0.0%"; rr_ += 1
+RC.cell(rr_, 1, "共識隱含 FY2027 營收年增（對 FY2026 實績）"); RC.cell(rr_, 3, "=cons_rev27/an_rev-1").number_format = "0.0%"; rr_ += 1
 RECON_LAST = rr_ - 1
 RC.column_dimensions["A"].width = 64
 for c in "BCDEFGH": RC.column_dimensions[c].width = 12
@@ -605,7 +625,12 @@ srcs = [("公司：Q3 FY2026 新聞稿（2026-08-13）", "https://ir.appliedmate
  ("Skadden：BIS 暫停關係企業規則一年（2025-11-10～2026-11-09）", "https://www.skadden.com/insights/publications/2025/11/bis-suspends-affiliates-rule-for-one-year-as-part-of-the-us-china-trade-deal"),
  ("Reuters（Yahoo Finance 2025-11-14）：中國占比降至約 25%、暫停後約 US$600M 可恢復", "https://finance.yahoo.com/news/applied-materials-shares-drop-stringent-111350305.html"),
  ("stockanalysis：股價、市值、遠期 P/E（2026-10-23）", "https://stockanalysis.com/stocks/amat/"),
- ("stockanalysis：共識（2026-10-16）", "https://stockanalysis.com/stocks/amat/forecast/"),
+ ("stockanalysis：共識（2026-10-16；v0.4.9 起 FY2027 共識與共識目標價改用 2026-12-11 更新值）", "https://stockanalysis.com/stocks/amat/forecast/"),
+ ("公司：Q4 FY2026 新聞稿（SEC 8-K 附件 99.1，2026-11-12；第四季實績、FY2027 Q1 指引）", "https://www.sec.gov/Archives/edgar/data/6951/000162828026073360/exhibit991q42026earningsre.htm"),
+ ("公司：10-K FY2026（2026-12-11 申報；資產負債、債務本金、租賃、股數封面 787,127,571、RSU）", "https://www.sec.gov/Archives/edgar/data/6951/000162828026078645/amat-20261025.htm"),
+ ("Q4 FY2026 法說逐字稿（stockanalysis；2027 WFE、Q1 分部指引、中國、AGS）", "https://stockanalysis.com/stocks/amat/transcripts/673413-q4-2026/"),
+ ("Futurum：Q4 FY2026 摘要（第二來源：2027 WFE +30% 以上、Q1 分部指引）", "https://futurumgroup.com/insights/applied-materials-q4-fy-2026-ai-chip-demand-lifts-equipment-sales/"),
+ ("Skadden：BIS 延長關係企業規則暫停至 2027-01-10（2026-11）", "https://www.skadden.com/insights/publications/2026/11/bis-extends-suspension-of-affiliates-rule"),
  ("stockanalysis：年度與季度財報（GAAP 對照）", "https://stockanalysis.com/stocks/amat/financials/?p=quarterly"),
  ("tickflow：共識（過時，未採）", "https://www.tickflow.io/stock/AMAT/forecast"),
  ("macrotrends：GAAP EPS 歷史（第二來源）", "https://www.macrotrends.net/stocks/charts/AMAT/applied-materials/eps-earnings-per-share-diluted"),
@@ -621,14 +646,14 @@ SO.column_dimensions["A"].width = 70; SO.column_dimensions["B"].width = 130
 RD = wb.create_sheet("README", 0)
 lines = [("Applied Materials（AMAT）收支與估值模型 v0.2（AI 半導體 Project 步驟 5：設備與材料）　2026-10-25", True),
  ("模型命題：AMAT 的營收約四分之三來自半導體系統，跟著晶圓廠設備支出走；成長集中在先進代工邏輯、DRAM／HBM 與先進封裝，中國約占三成。股價取決於 2028 年設備支出會不會見頂，以及出口管制會不會再收緊。", False), ("", False),
- ("會計年度：約 11 月到隔年 10 月底（52／53 週；FY2026＝2025-10-27～2026-10-25）。FY(t) 有 10/12 落在日曆年 t：日曆年轉會計年度用 FY(t)＝2/12×CY(t−1)＋10/12×CY(t)；循環位置把 FY(t) 直接對照日曆年 t。FY2026 已結束但第四季尚未公布（預定 2026-11-12），本版 FY2026＝前三季實績＋第四季公司指引（錨點）。金額為百萬美元；EPS 為 non-GAAP 稀釋（與指引、共識同口徑）。", False), ("", False),
+ ("會計年度：約 11 月到隔年 10 月底（52／53 週；FY2026＝2025-10-27～2026-10-25）。FY(t) 有 10/12 落在日曆年 t：日曆年轉會計年度用 FY(t)＝2/12×CY(t−1)＋10/12×CY(t)；循環位置把 FY(t) 直接對照日曆年 t。FY2026 已於 2026-11-12 公布，v0.4.9 起 FY2026＝四季實績（推導錨點）；FY2027 第一季指引見 Q 頁。金額為百萬美元；EPS 為 non-GAAP 稀釋（與指引、共識同口徑）。", False), ("", False),
  ("驅動因子 → 推導量", True),
  ("半導體系統＝FY2026 錨點 × Σ（FY2026 終端市場權重 × 各終端市場設備支出的會計年度指數）× 份額係數。設備支出讀 markets/equipment 的三情境（晶圓代工邏輯＝先進邏輯＋其他代工邏輯＋其他前段；DRAM 含 HBM；NAND）。", False),
  ("AGS 服務、其他（含顯示器）：前一年 × 成長率（A 取公司長期 mid-teens）。出口管制：情境 C 假設 BIS 關係企業規則在暫停期（至 2026-11-09）後恢復，每年少 US$600M（公司 2025-09 估計）。", False),
  ("毛利率：營業成本＝固定＋變動 × 營收；營業費用＝固定＋變動 × 營收（兩者都用 FY2025 實績與 FY2026 錨點兩點推導）；淨利＝營業利益 × FY2025 的 non-GAAP 淨利 ÷ 營業利益。不寫死利益率。", False),
  ("Val：P/E 規則——10 年（2016–2025 年底）non-GAAP P/E 分位，見頂年 25 分位、中段中位數、谷底 75 分位；循環位置依設備股共用規則（各情境見頂年度讀設備市場模型：" + "、".join(f"{s_} {PEAK[s_]}" for s_ in SC) + " → FY2027：" + CP.fy2027_text(PEAK) + "）。本版未做先驗，無 Andy 合理 P/E 對照。Recon：共識、第四季年化、SEMI、公司說法。Sens：份額、終端權重、會計年度權重、成本與費用的固定／變動拆分、AGS、出口管制、中國", False), ("", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。", False),
- ("已知限制：(1) 半導體系統只用終端市場設備指數 × 份額係數，份額變化（環繞式閘極、背面供電、先進封裝、中國國產替代）只在 Sens；(2) FY2025 Q4 的重編分部由 FY2026 Q4 指引年增率（整數百分比）反推；(3) 毛利率與營業費用只有兩點；(4) 第四季終端市場組合、股數為 Assumed；(5) 中國約三成營收，出口管制只以單一金額（公司 2025-09 估計）建模；(6) 設備市場模型 2026 年以後高於 SEMI 約 7–10%，本模型只用成長指數；(7) FY2028 共識未找到。", False)]
+ ("已知限制：(1) 半導體系統只用終端市場設備指數 × 份額係數，份額變化（環繞式閘極、背面供電、先進封裝、中國國產替代）只在 Sens；(2) FY2025 Q4 重編分部 v0.4.9 起改用 Q4 FY2026 新聞稿比較數；(3) 毛利率與營業費用只有兩點；(4) FY2026 只有一年實績錨點，FY2027 第一季指引只作對帳；(5) 中國約三成營收，出口管制只以單一金額（公司 2025-09 估計）建模；(6) 設備市場模型 2026 年以後高於 SEMI 約 7–10%，本模型只用成長指數；(7) FY2028 共識未找到。", False)]
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170
 
@@ -641,8 +666,8 @@ CFG_V2 = dict(cols=FYC, scn={"A": "順利", "B": "平平", "C": "不如預期"},
     band_fmt='0.00',
     roe=('FY2023–FY2025', [0.4804, 0.4061, 0.3551], 'stockanalysis 比率頁（2026-10-25 讀取）：FY2023 48.04%、FY2024 40.61%、FY2025 35.51%', '單一來源；近 12 月 41.07%（同站）'),
     nim=('FY2016–FY2025，GAAP', [(10.82, 1.72), (14.7, 3.52), (16.7, 3.04), (14.61, 2.71), (17.2, 3.62), (23.06, 5.89), (25.79, 6.53), (26.52, 6.86), (27.18, 7.18), (28.37, 7.0)], 'vcpscanner.com 年度損益（US$B）', '第二來源：stockanalysis 財報頁 FY2021–25 營收與淨利相同；模型淨利為 non-GAAP，十年平均為 GAAP（略低）'),
-    cons_tp=(627.83, 'stockanalysis：40 位分析師平均 US$627.83（中位數 607.50；區間 358–900），資料更新 2026-10-16', '第二來源：未找到'),
-    cons_feps=('=cons_eps27', '共識前瞻 EPS＝共識 FY2027 non-GAAP EPS（In 頁 cons_eps27，stockanalysis 18.49）；本模型前瞻 EPS 為 FY2028，晚一年，EPS 因素偏大', 'Derived'),
+    cons_tp=(555.57, 'stockanalysis：40 位分析師平均 US$555.57（中位數 560；區間 370–900），資料更新 2026-12-11（Q4 FY2026 財報後；v0.4.8 以前 627.83，2026-10-16）', '第二來源：未找到'),
+    cons_feps=('=cons_eps27', '共識前瞻 EPS＝共識 FY2027 non-GAAP EPS（In 頁 cons_eps27，stockanalysis 19.40，2026-12-11）；本模型前瞻 EPS 為 FY2028，晚一年，EPS 因素偏大', 'Derived'),
     peer_note='前段設備同業：科林研發、科磊、ASML、東京威力科創',
     dcf_note='；會計年度 11–10 月，FY2027 大致對齊 t＝1',
     pe10='E20:E29',
@@ -879,17 +904,17 @@ def _ebit(s_, y):
 # 第三輪修正（2026-11-06）：stub 期 2026-07-26 → 12-31 跨兩個會計年度——FY2026 第四季（3 個月，公司指引：營收 10,250、non-GAAP 毛利率 50.4%、營業費用 1,580）
 #   ＋ FY2027 前 2 個月（2026-10-26～12-31；與 DCF 第一年只計 10/12 互補）。原本用 FY2027 全年 FCFF × stub_frac（0.433 年）。
 #   第四季 FCFF＝營業利益 ×（1 − tax_w）＋營收 ×（fc_da − fc_cx）− fc_wc ×（FY2026 錨點營收 − FY2025 營收）÷ 4；FY2027 兩個月＝各情境 FY2027 FCFF × 2/12
-R3_STUB = "(Q!$J$11*(1-tax_w)+Q!$J$7*(fc_da-fc_cx)-fc_wc*(Q!$K$7-Q!$F$7)/4)"
+# v0.4.9（2026-12-19）：資產負債表日改為 FY2026 年底 2026-10-25，stub 期只剩 FY2027 前 2 個月（2026-10-26～12-31）；FY2026 第四季已在資產負債表內，不再另加
 R3_FCFF0 = 31   # DCF 頁第一條路徑的 FCFF 列（write_detail r0＝14；每路徑 28 列；建好後 assert）
 DPATHS = [dict(name=s_, label=f"情境 {s_}（{CFG_V2['scn'][s_]}）", rev={y: f"PL!{_EXTC[y]}{V2EXT[s_]['rev']}" for y in FY_X}, rev0=f"PL!{_EXTC[2026]}{V2EXT[s_]['rev']}",
               ebit={y: _ebit(s_, y) for y in FY_X}, tax={y: "tax_w" for y in FY_X}, ebit_note="non-GAAP 營業利益；FY2030 起＝淨利 ÷ nioi（PL 延伸區塊只有淨利）",
-              stub_fcff=R3_STUB + f"+DCF!$C${R3_FCFF0 + 28 * _k}*2/12") for _k, s_ in enumerate(SC)]
+              stub_fcff=f"DCF!$C${R3_FCFF0 + 28 * _k}*2/12") for _k, s_ in enumerate(SC)]
 V2T = dcf_v03(V2T, DPATHS, FY_X, 10 / 12, "v0.4",
               "DCF — 標準版（v0.4）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（v0.4.1 起；原 FY2026 年底 2026-10-25；期中慣例）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2027–FY2029 取 PL 推導區塊「non-GAAP 營業利益」（公司 non-GAAP 不排除股票薪酬）；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷ nioi（與 FY2027–29 同一比例）。稅率：近三年 GAAP 有效稅率平均 tax_w。"
               "利息收益不進 NOPAT，現金與投資另在評價時加入。折舊、資本支出：近三年占營收比例（In 頁 fc_da、fc_cx），FY2028 起資本支出線性收斂到長期穩態 fc_cx_ss；營運資金：近三年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7037+2196+5268-(100+1200+5300)-(120+682)",
-              nc_note="Q3 FY2026 資產負債表（US$M）：現金 7,037＋短期投資 2,196＋長期投資 5,268 − 債務本金（商業本票 100＋票據 1,200＋5,300；10-Q 附註 9）− 租賃（120＋682）",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="7239+2100+4756-(100+1200+5300)-(126+649)",
+              nc_note="FY2026 年底資產負債表（2026-10-25，10-K；US$M）：現金 7,239＋短期投資 2,100＋長期投資 4,756 − 債務本金（商業本票 100＋票據 1,200＋5,300；10-K 附註 8）− 租賃（126＋649）",
               detail_title="三情境 FCFF 明細（US$M；FY2027＝2026-10～2027-10，評價日 2026-12-31 後只計 10 個月）")
 for _k, s_ in enumerate(SC):   # 第三輪修正：stub_fcff 引用的 FCFF 列號核對
     assert V2T["R"]["paths"][s_]["fcff"] == R3_FCFF0 + 28 * _k, (s_, V2T["R"]["paths"][s_])
@@ -1216,9 +1241,9 @@ _r3_fix(wb, "v0.4.3",
         "(2) README 舊「重點觀察」三列（v0.3 前舊法數字）刪除。(3) 情境名稱統一為 情境 A（順利）／B（平平）／C（不如預期）（In 情境權重與情境驅動對照表頭、Val 舊法隱含價列）。"
         "(4) Val「上檔空間級距」列名改「上檔空間級距（六級，供分組）」，註明投資建議依五級規則。(5) Sens「永續成長率 g ±1pt」在 g＋1pt 受 rf 上限時列名改「g −1pt／上限 rf」（公式判斷）。"
         "(6) 現價與 Comparable 同業前瞻 P/E 統一為 2026-11-04 收盤（同業 P/E＝原 P/E × 11-04 收盤 ÷ 原報價日收盤）。(7) HTML：DCF 彙總主表直接顯示「＋Stub 期 FCFF」「淨現金滾到評價日」；折現率主表直接顯示股權成本、稅後債務成本、WACC、永續成長率、RONIC，rf／β／ERP／CRP 與權益占資本摺疊；橫幅標示幣別（美元）。模組 tools/fcff_dcf.py v2 不變。",
-        stub_note="FY2026 第四季指引 FCFF ＋ 各情境 FY2027 FCFF × 2/12",
-        stub_frac_note="第三輪修正：stub FCFF＝FY2026 第四季指引 FCFF（3 個月）＋ 各情境 FY2027 FCFF × 2/12（2026-10-26～12-31）；本值只作期間長度說明",
-        stub_pt='（FY2026 第四季指引 FCFF＋FY2027 前 2 個月）')
+        stub_note="各情境 FY2027 FCFF × 2/12（2026-10-26～12-31；v0.4.9 起資產負債表日 2026-10-25，FY2026 第四季已在資產負債表內）",
+        stub_frac_note="v0.4.9 起：stub FCFF＝各情境 FY2027 FCFF × 2/12（2026-10-26～12-31，與 DCF 第一年只計 10/12 互補）；本值只作期間長度說明（v0.4.3～v0.4.8 另含 FY2026 第四季指引 FCFF）",
+        stub_pt='（FY2027 前 2 個月；資產負債表日 2026-10-25）')
 FD.yellow(IN)   # v0.4：M2 節判斷參數黃底
 # ---------------- vv0.4.4（2026-11-06）：現價與同業報價改 2026-11-05 收盤；情境名稱改回樂觀／基準／保守 ----------------
 # 工作單 px1105（Andy 2026-11-06 07:28 價格、03:14 情境名稱）：只改報價與說明文字；rf、共識 EPS、預測用匯率、模型假設不改。
@@ -1312,6 +1337,8 @@ print(px1120_post.apply(wb))
 # v0.4.8（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.4.7', ver='v0.4.8', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-amat-01、02）——(1) 債務改本金 6,600 百萬美元（商業本票 100＋票據 1,200＋5,300；10-Q 附註 9），原帳面 1,199＋5,245＝6,444 且漏計商業本票；(2) 12 個月內股利改 FY2026 已付 1,571 百萬美元 ÷ 評價用股數 796 百萬股（每股 1.97；Q4 FY2026 新聞稿現金流量表），原 FY2025 已付 1,384 ÷ 808。以 12 月 4 日收盤 321.60 計加權目標價 233.21 → 232.97，放空不變', short='債務改本金、股利改 FY2026 已付（Gemini G-A01 第 15 批）'))
+# v0.4.9（2026-12-19）：滾入 FY2026 第四季實績、FY2026 10-K 資產負債表與股數、FY2027 第一季指引、財報後共識（tools/ver_note.py）
+print(_vn.apply(wb, prev='v0.4.8', ver='v0.4.9', built="2026-12-19", note='滾入 FY2026 第四季實績（2026 年 11 月 12 日公布；營收 10,409、non-GAAP EPS 4.16）與 FY2026 10-K——FY2026 錨點改為四季實績（營收 34,446、EPS 12.89）；資產負債表日改 10 月 25 日（現金與投資 14,095、債務本金 6,600、租賃 775），stub 期只剩 FY2027 前 2 個月；評價用股數改 10-K 封面 787.13＋RSU 7＝794.13 百萬股；FY2027 第一季指引（營收 11,100、半導體系統 8,700）進 Q 頁與 Recon；財報後共識 FY2027 EPS 19.40、共識目標價 555.57；稅率、折舊、資本支出近三年窗口移到 FY2024–FY2026', short='滾入 FY2026 第四季實績與 10-K、FY2027 第一季指引'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amat")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 print("PB", {s: (PB[s]["ss"], PB[s]["rev"], PB[s]["eps"], PB[s]["idx"]) for s in SC}, "SUMR", SUMR[("A", "rev")], SUMR[("C", "eps")], "VAL", VAL, "FR", FR, "SENS_LAST", SENS_LAST, "RECON_LAST", RECON_LAST)

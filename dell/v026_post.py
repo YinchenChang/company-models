@@ -18,6 +18,7 @@ PR426 = "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000003/exhi
 PR425 = "https://www.sec.gov/Archives/edgar/data/1571996/000157199625000014/exhibit991earnings8kq4fy25.htm"
 PR424 = "https://www.sec.gov/Archives/edgar/data/1571996/000157199624000008/exhibit991earnings8kq4fy24.htm"
 Q10_227 = "https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000046/dell-20260731.htm"
+Q10_327 = "https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm"   # v0.3.0：10-Q 3Q FY27
 SP = ("公司 8-K 新聞稿 non-GAAP 調節表（SEC EDGAR）：FY2026、FY2025 取 4Q FY26 新聞稿 " + PR426 + "；FY2024 取 4Q FY25 新聞稿（修正後數字，Exhibit A）" + PR425 + "；FY2023 營收與 non-GAAP 淨利取 4Q FY24 新聞稿 " + PR424 + "。"
       "百萬美元換算為十億美元。稅前利益＝non-GAAP 營業利益＋GAAP 利息及其他淨額（公司未列 non-GAAP 值）；所得稅＝稅前利益 − non-GAAP 淨利（隱含）；稀釋股數＝non-GAAP 淨利 ÷ non-GAAP 稀釋 EPS（推得）")
 K = dict(
@@ -44,7 +45,7 @@ K = dict(
     nci_mode="none", ext_mode="inblock", DCFX="GH", OIDIV="/gaap_k", LAST_A=2026, DEP=(2028, 2029, 2030, 2031, 2032), FY_LAG=1,   # FY_LAG：會計年度對應（FY 減 CY），寫入 Coord 頁具名格 co_fy_lag 供 check_layout_v13 判讀
     HIST_A1="會計年度：FY(t)＝t−1 年 2 月～t 年 1 月（≈ CY(t−1)）。來源為公司 8-K 新聞稿（SEC EDGAR）的 non-GAAP 調節表；FY2024 為公司修正後數字；稅前利益、所得稅與股數為推得值（見各列）。FY2026 營業利益為公司揭露 non-GAAP 值，模型 Q 頁用分部營業利益合計（差 0.047）",
     HIST_TAG="Verified（公司 8-K）／Derived（推得列）",
-    PXL="現價（2026-11-20 收盤）", ANCH="1H FY27 實績＋公司全年指引＋2H 假設",
+    PXL="現價（2026-11-20 收盤）", ANCH="9M FY27 實績＋公司全年指引＋4Q 假設",
     EPSL="EPS（non-GAAP 稀釋；美元）", EPSN="歷史＝公司列示 non-GAAP 稀釋 EPS；預測＝non-GAAP 淨利 ÷ 模型稀釋股數",
     EPSDL="EPS（GAAP 稀釋；公司列示值，對照）", DILH="GAAP 稀釋 EPS 對照（歷史；預測不估 GAAP）", SHN="歷史與預測皆為稀釋股數",
     GAAP_NOTE=("口徑：Non-GAAP（公司 8-K 新聞稿口徑，排除攤銷、股權報酬等；與本模型 PL、Q 頁及市場共識一致）。會計年度 FY(t)≈CY(t−1)（2 月～隔年 1 月）。"
@@ -558,7 +559,7 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
     put("o1", F(T("1｜目標價 "), f'TEXT({TPW},"0")', T(" 美元、上檔 "), f'TEXT({UP},"+0%;-0%")', T("：DCF "), f'TEXT({DCF},"0")', T(" 美元、Comparable（調整後）"), f'TEXT({CMP},"0")',
                 T(" 美元各占一半；現價為本模型未來 12 個月 EPS 的 "), f'TEXT({NTM12},"0.0")', T(" 倍。只看市場主流同業法的 Comparable 為 "), f'TEXT({CMP0},"0")', T(" 美元。")))
     put("o2", F(T("2｜AI 伺服器份額與部署量是最大的兩個假設：份額相對值降到 0.75／0.65／0.55 時 FY2028 EPS "), f'TEXT({sv("份額流失（低）", "F")},"+0%;-0%")',
-                T("；商用 GPU 顆數 ×0.8 時 "), f'TEXT({sv("AI 部署 ×0.8", "F")},"+0%;-0%")', T("。份額以公司 FY2027 AI 伺服器營收指引（740 億美元）反推。")))
+                T("；商用 GPU 顆數 ×0.8 時 "), f'TEXT({sv("AI 部署 ×0.8", "F")},"+0%;-0%")', T("。份額以公司 FY2027 AI 伺服器營收指引（780 億美元，3Q 財報上修）反推。")))
     put("o3", F(T("3｜三情境從 FY2029 才分開：FY2029 EPS（non-GAAP）樂觀、基準、保守約 "), f'TEXT({eps(ra, "F")},"0.00")', T("、"), f'TEXT({eps(rb_, "F")},"0.00")', T("、"), f'TEXT({eps(rc_, "F")},"0.00")',
                 T(" 美元；FY2028 EPS 三情境相同，比法人共識 "), f'TEXT({e28},"+0%;-0%")', T("。")))
     put("o4", F(T("4｜DCF 為標準版（無槓桿自由現金流折現，EBIT 換成 GAAP 口徑）：折現率 "), 'TEXT(wacc,"0.0%")', T("、永續成長率 "), 'TEXT(g_tv,"0.00%")', T("，終值現值占情境 B 企業價值 "),
@@ -583,8 +584,9 @@ def readme13(wb, SIL, PLA, RVA, coord_rows):
 
 # ---------- Coord：C0（實績）——公司實績 vs 層級隱含值（規則 v1.4.2 C0 第 2 點；v0.2.6 新增） ----------
 QTRS = [   # (季, AI 伺服器營收 US$B, 來源, 說明)
-    ("1Q FY27（2026-02～04）", "=Q!C4-{q2}", Q10_227, "＝上半年 32.533 − 2Q 16.401（10-Q 2Q FY27：六個月與三個月 AI-optimized servers）"),
+    ("1Q FY27（2026-02～04）", "=32.533-{q2}", Q10_227, "＝上半年 32.533 − 2Q 16.401（10-Q 2Q FY27：六個月與三個月 AI-optimized servers）"),
     ("2Q FY27（2026-05～07）", 16.401, Q10_227, "AI-optimized servers 16,401 百萬美元（10-Q 2Q FY27 ISG 營收表；去年同期 8,208）"),
+    ("3Q FY27（2026-08～10）", 22.031, Q10_327, "AI-optimized servers 22,031 百萬美元（10-Q 3Q FY27 ISG 營收表；去年同期 5,641；v0.3.0 新增）"),
 ]
 VERIF = "Verified（公司 10-Q，SEC EDGAR）"
 
@@ -594,15 +596,15 @@ def c0_actuals(wb, C, r, lay):
     C.cell(r, 1, "4. C0（實績）：公司實績 vs 層級隱含值（規則 v1.4.2 C0 第 2 點；v0.2.6 新增）。結論：無可比實績（層級值同源）——層級沒有 Dell 份額的獨立來源，Dell 有效份額由本模型以公司 FY2027 AI 伺服器營收指引校準；下表只作參考，不判定、不計對帳中").font = BOLD; r += 1
     C.cell(r, 1, ("方法：公司實績側＝公司揭露的 AI-optimized servers 營收（10-Q ISG 營收表，每季揭露）。"
                   "層級側＝商用 GPU 系統市場（Siliconomics 基準層，CY2026）× Dell 有效份額＝CY2026 全年隱含 AI 伺服器營收（Dell FY2027＝2026-02～2027-01 ≈ CY2026）。"
-                  "主讀數＝FY2027 已公布期間（1Q–2Q，2026-02～07，6 個月）累計 vs 層級 × 6 ÷ 12（線性時差近似，Derived）；第二讀數＝最近一季（2Q FY27，2026-05～07）× 4 vs 層級全年。"
-                  "2Q FY27 季中點（6 月中）接近年中，第二讀數大致無偏；成長年主讀數偏低。"))
+                  "主讀數＝FY2027 已公布期間（1Q–3Q，2026-02～10，9 個月）累計 vs 層級 × 9 ÷ 12（線性時差近似，Derived）；第二讀數＝最近一季（3Q FY27，2026-08～10）× 4 vs 層級全年。"
+                  "3Q FY27 季中點（9 月中）晚於年中，成長年第二讀數偏高、主讀數偏低。"))
     r += 1
-    C.cell(r, 1, ("為什麼不判定：Dell 有效份額＝公司 FY2027 AI 伺服器營收指引（740 億美元，Interested-party）÷ 商用 GPU 系統市場，所以層級全年隱含值恆等於公司指引（見下方核對列），"
+    C.cell(r, 1, ("為什麼不判定：Dell 有效份額＝公司 FY2027 AI 伺服器營收指引（780 億美元，3Q FY27 財報上修，Interested-party）÷ 商用 GPU 系統市場，所以層級全年隱含值恆等於公司指引（見下方核對列），"
                   "GPU 顆數與每顆系統價值在比式中消去；本表不檢驗 Siliconomics 的 GPU 系統市場，也不得讀成層級獲得獨立驗證。"
-                  "本表實際檢驗的是錨點（公司指引）：(a) 上半年 AI 伺服器營收占全年指引的比例；(b) 指引隱含下半年 AI 伺服器營收對上半年的成長。"
-                  "3Q FY27 財報（約 11 月下旬）尚未公布。"))
+                  "本表實際檢驗的是錨點（公司指引）：(a) 1Q–3Q AI 伺服器營收占全年指引的比例；(b) 指引隱含 4Q AI 伺服器營收對 3Q 的成長。"
+                  "v0.3.0 起含 3Q FY27（10-Q，2026-12-08 申報）。"))
     r += 1
-    for j, h in enumerate(["項目", "主讀數（1Q–2Q FY27 累計）", "第二讀數（2Q FY27 × 4）", "單位與口徑", "來源與證據等級", "出處網址（只在 xlsx）"], 1):
+    for j, h in enumerate(["項目", "主讀數（1Q–3Q FY27 累計）", "第二讀數（3Q FY27 × 4）", "單位與口徑", "來源與證據等級", "出處網址（只在 xlsx）"], 1):
         c = C.cell(r, j, h); c.font = BOLD; c.fill = HDR
     out["head"] = r; r += 1
     C.cell(r, 1, "4.1 公司實績：AI-optimized servers 營收（US$B）").font = BOLD; r += 1
@@ -615,17 +617,17 @@ def c0_actuals(wb, C, r, lay):
         r += 1
     m1 = r - 1
     out["m0"], out["m1"] = m0, m1
-    C.cell(r, 1, "　1Q–2Q FY27 累計（主讀數用）"); C[f"B{r}"] = f"=SUM(B{m0}:B{m1})"; C[f"B{r}"].number_format = "#,##0.000"
-    C.cell(r, 4, "US$B；10-Q 六個月 AI-optimized servers 32,533 百萬美元"); C.cell(r, 5, "Verified（加總）"); cum = r; r += 1
-    C.cell(r, 1, "　核對：上半年合計 − Q 頁 1H FY27 AI 伺服器（32.533）"); C[f"B{r}"] = f"=B{cum}-Q!C4"; C[f"B{r}"].number_format = "0.000"
+    C.cell(r, 1, "　1Q–3Q FY27 累計（主讀數用）"); C[f"B{r}"] = f"=SUM(B{m0}:B{m1})"; C[f"B{r}"].number_format = "#,##0.000"
+    C.cell(r, 4, "US$B；10-Q 3Q FY27 九個月 AI-optimized servers 54,564 百萬美元"); C.cell(r, 5, "Verified（加總）"); cum = r; r += 1
+    C.cell(r, 1, "　核對：9 個月合計 − Q 頁 9M FY27 AI 伺服器（54.564）"); C[f"B{r}"] = f"=B{cum}-Q!C4"; C[f"B{r}"].number_format = "0.000"
     C.cell(r, 4, "US$B；應為 0"); C.cell(r, 5, "核對列"); ck1 = r; r += 1
     q3 = m1
     out["cum"], out["q3"] = cum, q3
     C.cell(r, 1, "4.2 口徑換算參數（公司揭露與指引；參考）").font = BOLD; r += 1
     C.cell(r, 1, "　參考：公司 FY2027 AI 伺服器營收指引（In 頁 g_ai，本模型錨點）"); C[f"B{r}"] = "=g_ai"; C[f"B{r}"].number_format = "#,##0.0"
     C.cell(r, 4, "US$B；公司指引（非實績）；為 Dell 份額的校準值"); C.cell(r, 5, "Interested-party"); g_ai = r; r += 1
-    C.cell(r, 1, "　參考：2Q FY27 ISG 營收（公司揭露）"); C[f"B{r}"] = 31.782; C[f"B{r}"].font = BLUE; C[f"B{r}"].number_format = "#,##0.000"
-    C.cell(r, 4, "US$B；10-Q：AI 16,401＋傳統伺服器與網通 10,531＋儲存 4,850 百萬美元"); C.cell(r, 5, VERIF); C.cell(r, 6, Q10_227); r += 1
+    C.cell(r, 1, "　參考：3Q FY27 ISG 營收（公司揭露）"); C[f"B{r}"] = 41.974; C[f"B{r}"].font = BLUE; C[f"B{r}"].number_format = "#,##0.000"
+    C.cell(r, 4, "US$B；10-Q：AI 22,031＋傳統伺服器與網通 15,013＋儲存 4,930 百萬美元（v0.2.9 以前列 2Q 31.782）"); C.cell(r, 5, VERIF); C.cell(r, 6, Q10_327); r += 1
     C.cell(r, 1, "4.3 對帳（實績側 vs 層級隱含）").font = BOLD; r += 1
 
     def row2(label, fb, fc, fmt, unit, src, bold=False):
@@ -637,11 +639,11 @@ def c0_actuals(wb, C, r, lay):
         if bold:
             for c in "ABC": C[f"{c}{r}"].font = BOLD
         r += 1; return r - 1
-    a_rev = row2("　公司實績：AI 伺服器營收（主：1Q–2Q FY27 累計；第二：2Q FY27 × 4）", f"=B{cum}", f"=B{q3}*4", "#,##0.00", "US$B；主讀數為 6 個月累計、第二讀數為年化", VERIF, True)
+    a_rev = row2("　公司實績：AI 伺服器營收（主：1Q–3Q FY27 累計；第二：3Q FY27 × 4）", f"=B{cum}", f"=B{q3}*4", "#,##0.00", "US$B；主讀數為 9 個月累計、第二讀數為年化", VERIF, True)
     l_mk = row2("　層級：商用 GPU 系統市場 CY2026（Siliconomics 基準層）", f"=B{lay['l_mk']}", f"=B{lay['l_mk']}", "#,##0.0", "US$B；連到下方「讀取層級」第 (1) 項的 Siliconomics 層列", "Siliconomics v0.24（商用 GPU 系統市場基準值）；Derived")
     l_sh = row2("　× Dell 有效份額（FY2027 校準）", f"=PL!D{lay['sh0']}", f"=PL!D{lay['sh0']}", "0.00%", "＝公司 FY2027 AI 伺服器營收指引 ÷ 市場（同源）", "Derived（由本模型 FY2027 錨點校準）")
     l_fy = row2("　＝ 層級隱含 CY2026 全年 AI 伺服器營收", f"=B{l_mk}*B{l_sh}", f"=C{l_mk}*C{l_sh}", "#,##0.00", "US$B；全年（≈ Dell FY2027）", "Derived", True)
-    l_tf = row2("　× 期間係數（主：已公布月數 ÷ 12；第二：1）", "=6/12", "=1", "0.000", "線性時差近似（層級值為日曆年）", "Derived")
+    l_tf = row2("　× 期間係數（主：已公布月數 ÷ 12；第二：1）", "=9/12", "=1", "0.000", "線性時差近似（層級值為日曆年）", "Derived")
     l_pd = row2("　＝ 層級側同期隱含 AI 伺服器營收", f"=B{l_fy}*B{l_tf}", f"=C{l_fy}*C{l_tf}", "#,##0.00", "US$B", "Derived", True)
     out["fy"] = l_fy
     C.cell(r, 1, "　差距（實績側 ÷ 層級側 − 1）"); C[f"B{r}"] = f"=B{a_rev}/B{l_pd}-1"; C[f"C{r}"] = f"=C{a_rev}/C{l_pd}-1"
@@ -654,10 +656,10 @@ def c0_actuals(wb, C, r, lay):
     C.cell(r, 4, "描述用；層級側恆等於公司指引（見下方核對列）"); out["ref_in"] = r; r += 1
     C.cell(r, 1, "　核對：層級隱含 CY2026 全年 AI 伺服器營收 − 公司 FY2027 指引（應為 0）"); C[f"B{r}"] = f"=B{l_fy}-B{g_ai}"; C[f"B{r}"].number_format = "0.000000"
     C.cell(r, 4, "US$B；為 0＝層級隱含值與本模型錨點同源（GPU 系統市場消去）"); C.cell(r, 5, "核對列"); out["ck_same"] = r; r += 1
-    C.cell(r, 1, "　實際檢驗 (a)：上半年 AI 伺服器營收 ÷ 公司全年指引"); C[f"B{r}"] = f"=B{cum}/B{g_ai}"; C[f"B{r}"].number_format = "0.0%"
-    C.cell(r, 4, "比；6 個月線性＝50%"); C.cell(r, 5, "Derived"); out["ref_a"] = r; r += 1
-    C.cell(r, 1, "　實際檢驗 (b)：指引隱含下半年 AI 伺服器營收 ÷ 上半年實績 − 1"); C[f"B{r}"] = f"=(B{g_ai}-B{cum})/B{cum}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"
-    C.cell(r, 4, "比；公司稱季末在手訂單大增（10-Q MD&A），下半年需較上半年成長才能達成指引"); C.cell(r, 5, "Derived"); out["ref_b"] = r; r += 1
+    C.cell(r, 1, "　實際檢驗 (a)：1Q–3Q AI 伺服器營收 ÷ 公司全年指引"); C[f"B{r}"] = f"=B{cum}/B{g_ai}"; C[f"B{r}"].number_format = "0.0%"
+    C.cell(r, 4, "比；9 個月線性＝75%"); C.cell(r, 5, "Derived"); out["ref_a"] = r; r += 1
+    C.cell(r, 1, "　實際檢驗 (b)：指引隱含 4Q AI 伺服器營收 ÷ 3Q 實績 − 1"); C[f"B{r}"] = f"=(B{g_ai}-B{cum})/B{q3}-1"; C[f"B{r}"].number_format = "+0.0%;-0.0%"
+    C.cell(r, 4, "比；3Q 季末 AI 在手訂單 1,323 億美元（8-K），指引隱含 4Q 只比 3Q 小幅成長"); C.cell(r, 5, "Derived"); out["ref_b"] = r; r += 1
     C.cell(r, 1, "　參考（口徑不同，不判定）：Siliconomics 組裝市場 CY2026 未建模殘差（1 − 已建模 ODM 份額；含 Dell、Supermicro 等）"); C[f"B{r}"] = f"={lay['res']}"; C[f"B{r}"].number_format = "#,##0.0"
     C.cell(r, 4, "US$B；ODM 整櫃價口徑（Dell 為品牌出貨價，口徑不同）；只作量級參考"); C.cell(r, 5, "Siliconomics v0.24（整櫃組裝市場基準值 ×（1 − 已建模 ODM 份額合計））；Derived"); out["ref_res"] = r; r += 1
     out["ck"] = (ck1,); out["end"] = r
@@ -682,10 +684,12 @@ def coord_c0(wb, SIL, R):
     flg = "／".join(str(SIL.RECO_FLAG[y]) for y in (2026, 2027, 2028, 2029)); alt = "／".join(f"{SIL.ALT_RATIO[y]:.2f}" for y in (2026, 2027, 2028, 2029))
     wt = "／".join(f"{N['SIF_WTAnchor_Base'][i]:.2f}" for i in (1, 2, 3))
     _TV, _WV = _cur_vers()
+    import glob; _bf = glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "markets", "chip_bridge", "dist", "*.xlsx")); assert len(_bf) == 1, _bf
+    _BV = "v" + re.search(r"_v(\d+(?:\.\d+)+)\.xlsx$", _bf[0]).group(1)   # 2026-12-19 文字更正：原寫死 v0.2.3，改讀 repo 現行成品
     for a, b, c, d, e in (
         ("硬體股讀哪一層", "Siliconomics（零組件層；基準）", ver, "商用 GPU 顆數、情境顆數係數、Wattonomics 錨定、對帳中旗標；每顆系統價值讀 markets/chip_bridge", "下游只註明版本、不自行重估（專案規則第 3 條）"),
         ("商用 GPU 顆數（GB300 級、VR200 級）", "In 頁 ug_26–ug_29、uv_26–uv_29", f"tsmc {_TV}（In 頁；Siliconomics {SIL.VERSION} 平台顆數）", "PL 商用 GPU 系統市場", "情境 B 的系統市場＝Siliconomics SIF_GPUSysMkt_Base（見第 2 節）"),
-        ("每顆系統價值（GB300、VR200 NVL72 機架價 ÷ 72）", "59.7／116.7 US$K／顆", "markets/chip_bridge v0.2.3（橋接表）", "In 頁 v_gb、v_vr", "唯讀"),
+        ("每顆系統價值（GB300、VR200 NVL72 機架價 ÷ 72）", "59.7／116.7 US$K／顆", f"markets/chip_bridge {_BV}（橋接表）", "In 頁 v_gb、v_vr", "唯讀"),
         ("情境顆數係數（2028、2029）", f"A 1.0／1.0；B {SIL.COEF_B_TXT}；C 0.6／0.6", f"tsmc {_TV}（In!E37:E42；Siliconomics {SIL.VERSION} 基準係數）", "In 頁 um28_A–um29_C（FY(t) 用 CY(t−1)）", "情境 B＝Siliconomics 基準"),
         ("Wattonomics 錨定 SIF_WTAnchor_Base（wta_27–29）", wt, ver, "只用於 Sens「Wattonomics 錨定」案例，不進目標價", f"Wattonomics 現行版本 {_WV}（wattonomics/model/CURRENT；本模型不直接讀）"),
         ("對帳中旗標 SIF_RecoFlag_<yyyy>、SIF_DeployGW_AltRatio_<yyyy>", f"旗標 {flg}；比值 {alt}", ver, "C4 兩讀數（本頁上方）", "另一側讀數＝Wattonomics 換算的產業 GW；本模型 FY2028–FY2030 的 GPU 顆數同乘 CY2027–CY2029 比值")):
@@ -745,10 +749,10 @@ def coord_c0(wb, SIL, R):
     A4 = c0_actuals(wb, C, r, lay)
     C[f"B{n_other}"] = f'=IF(B{A4["judge"]}="對帳中",1,0)'
     C[f"B{c0_concl}"] = F(T("C0（實績）：無可比實績（層級值同源）——層級沒有 Dell 份額的獨立來源，不判定、不計對帳中（對帳中項目數 0）。"
-                          "Dell 有效份額是本模型以公司 FY2027 AI 伺服器營收指引（740 億美元）反推，層級隱含值恆等於指引，GPU 系統市場在比式中消去，不得讀成層級獲得獨立驗證。"
-                          "第 4 節表實際檢驗的是錨點：上半年 AI 伺服器營收已達全年指引的 "), f'TEXT(B{A4["ref_a"]},"0.0%")',
-                          T("；指引隱含下半年比上半年 "), f'TEXT(B{A4["ref_b"]},"+0.0%;-0.0%")',
-                          T("。（描述：上半年累計對層級同期隱含值 "), f'TEXT(B{A4["d"]},"+0.0%;-0.0%")', T("、最近一季年化對全年 "), f'TEXT(C{A4["d"]},"+0.0%;-0.0%")', T("。）"
+                          "Dell 有效份額是本模型以公司 FY2027 AI 伺服器營收指引（780 億美元）反推，層級隱含值恆等於指引，GPU 系統市場在比式中消去，不得讀成層級獲得獨立驗證。"
+                          "第 4 節表實際檢驗的是錨點：1Q–3Q AI 伺服器營收已達全年指引的 "), f'TEXT(B{A4["ref_a"]},"0.0%")',
+                          T("；指引隱含 4Q 比 3Q "), f'TEXT(B{A4["ref_b"]},"+0.0%;-0.0%")',
+                          T("。（描述：1Q–3Q 累計對層級同期隱含值 "), f'TEXT(B{A4["d"]},"+0.0%;-0.0%")', T("、最近一季年化對全年 "), f'TEXT(C{A4["d"]},"+0.0%;-0.0%")', T("。）"
                           "本模型自層級讀入的同源值（第 2 節）不判定。Siliconomics 基準部署 GW 與 Wattonomics 換算的需求側讀數在 CY2027–CY2029 差距 "),
                           f'TEXT(C{d5},"+0%")', T("、"), f'TEXT(D{d5},"+0%")', T("、"), f'TEXT(E{d5},"+0%")',
                           T("：這是兩層之間的差距（見「層級之間」小節），已由 Siliconomics 對帳單 r3 處理，不計入本公司 C0；本模型依 C4 並列兩讀數目標價（上方），不改上游值，不裁決哪一側正確。"))
@@ -784,7 +788,7 @@ def apply(wb, SIL, here, coord_rows):
     if coord_rows:
         version(wb, here, coord_rows)
     SO = wb["Sources"]; rs = SO.max_row + 1
-    SO.cell(rs, 1, "[Verified] Dell 10-Q 2Q FY27（2026-07-31 季）：ISG AI-optimized servers 三個月 16,401、六個月 32,533 百萬美元（C0〔實績〕用）")
+    SO.cell(rs, 1, "[Verified] Dell 10-Q 2Q FY27（2026-07-31 季）：ISG AI-optimized servers 三個月 16,401、六個月 32,533 百萬美元；10-Q 3Q FY27（2026-10-30 季）三個月 22,031、九個月 54,564 百萬美元（C0〔實績〕用）")
     SO.cell(rs, 2, Q10_227)
     SO.cell(rs + 1, 1, "[Verified] Dell non-GAAP 損益表歷史 FY2023–FY2026（Hist 頁；4Q FY24、4Q FY25、4Q FY26 新聞稿調節表；推得列標 Derived）")
     SO.cell(rs + 1, 2, PR426)

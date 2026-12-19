@@ -17,7 +17,7 @@ ROOT = os.path.dirname(GL)
 EXTRACT = os.path.join(ROOT, "markets", "invest_map", "data", "models_extract.json")
 # v0.1.8：models_extract.json 尚未更新的個股（Wattonomics 不改 markets/ 檔案），在此逐家覆寫為 main 上的現行版；
 # 覆寫只換檔案路徑，列位核對規則不變（工作單 20261102 E7：Anthropic v0.1.7 已合併 #289，dist 只剩 v0_1_7）
-MODEL_OVERRIDE = {}   # v0.3.5：models_extract.json 已指向各家現行 dist（Anthropic v0_2_2），覆寫清空；舊值 Anthropic v0_1_9 已不在 repo   # v0.2.1 W4：Anthropic v0.1.8；2026-11-05 改指 v0.1.9（#327 移除 v0_1_8；F07／F03 逐位相同，種子與成品不重建）
+MODEL_OVERRIDE = {"ORCL": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"}   # v0.4.1：models_extract.json 仍指 Oracle v0.5.6（AI 算力地圖下次例行重抽才更新）；此處覆寫為現行 v0.6.1。原值 {}   # v0.3.5：models_extract.json 已指向各家現行 dist（Anthropic v0_2_2），覆寫清空；舊值 Anthropic v0_1_9 已不在 repo   # v0.2.1 W4：Anthropic v0.1.8；2026-11-05 改指 v0.1.9（#327 移除 v0_1_8；F07／F03 逐位相同，種子與成品不重建）
 
 # 欄位 → 財年。MAG 型：C=FY2024A、D=FY2025A、E=9M26A、F=Q4 26E、G=FY2026E、H..M=FY2027E..FY2032E（Amazon、Alphabet、Meta）
 MAG7 = {"C": 2024, "D": 2025, "G": 2026, "H": 2027, "I": 2028, "J": 2029, "K": 2030, "L": 2031, "M": 2032}
@@ -88,7 +88,7 @@ CONF = {
                      cap=dict(cells=[(65, "資本支出合計")], cols={"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}),
                      bb=dict(cells=[(67, "股利（普通股＋特別股）")], cols={"C": 2026, "D": 2027, "E": 2028, "F": 2029, "G": 2030, "H": 2031, "I": 2032}, note="只有股利；模型無回購列"),
                  ),
-                 cash=dict(cell="D70", label="期初現金（FY2027＝Q1 末）", asof="2026-08-31（FY2027 Q1 末；模型無 2025-12-31）")),
+                 cash=dict(cell="D70", label="期初現金（FY2027＝Q2 末）", asof="2026-11-30（FY2027 Q2 末；模型無 2025-12-31）")),   # v0.4.1：Oracle v0.6.1 錨點季滾到 Q2（舊：Q1 末 2026-08-31）
     "xai": dict(ticker="SPCX", family="MAG 型（CF 頁）", fye=12, unit="US$B", scale=1, sheet="CF",
                 tag="Derived（SpaceX 個股模型基準情境 B，合併 xAI；FY2026E 含 9M 實績）",
                 block=("A45", "情境 B"), header=(46, {"C": "FY2025A", "G": "FY2026E", "H": "FY2027E", "M": "FY2032E"}),

@@ -1,0 +1,103 @@
+{
+ "asOf": "2026-12-18",
+ "priceSource": "markets/prices/anchor_20261120.csv → markets/prices/closes_latest.csv（2026-12-18）",
+ "peers": {
+  "MSFT": {
+   "old": 14.28,
+   "new": 13.34,
+   "newScaled": 13.34,
+   "refDate": "2026-11-20",
+   "closeOld": 484.519989,
+   "closeNew": 452.149994,
+   "priceRatio": 0.933192,
+   "method": "EV 新＝EV（11-20）＋市值（11-20）×（價格比−1）；EV、市值 11-20 值由 10-07 的 3,990,000、3,930,000 M 依 11-13、11-20 價格比推得（3,654,389、3,594,389）；EBITDA 不變",
+   "separated": true,
+   "tag": "[Derived]",
+   "old1007": 15.59,
+   "old1120": 14.28
+  },
+  "SAP": {
+   "old": 14.22,
+   "new": 14.28,
+   "newScaled": 14.28,
+   "refDate": "2026-11-20",
+   "closeOld": 198.929993,
+   "closeNew": 199.820007,
+   "priceRatio": 1.004474,
+   "method": "倍數 × 收盤比——仍為整體縮放（近似）：repo 內沒有市值或淨負債，等於假設淨負債隨股價等比例變動",
+   "separated": false,
+   "tag": "[Derived]（近似）",
+   "old1007": 15.02,
+   "old1120": 14.22
+  },
+  "CRM": {
+   "old": 8.98,
+   "new": 8.03,
+   "newScaled": 7.84,
+   "refDate": "2026-11-20",
+   "closeOld": 180.619995,
+   "closeNew": 157.660004,
+   "priceRatio": 0.872882,
+   "method": "分離淨負債（W3-7）：EV 新＝EV（10-07）214,520＋市值（10-07）184,813（823.0 百萬股 × 224.56）×（157.660004 ÷ 224.56 − 1）＝159,461；淨負債 29,707 與 EBITDA 不變；倍數＝10-07 原值 10.8 × EV 新 ÷ EV 舊",
+   "separated": true,
+   "tag": "[Derived]",
+   "old1007": 10.8,
+   "old1120": 8.98
+  },
+  "ADBE": {
+   "old": 6.17,
+   "new": 5.81,
+   "newScaled": 5.81,
+   "refDate": "2026-11-20",
+   "closeOld": 217.710007,
+   "closeNew": 205.089996,
+   "priceRatio": 0.942033,
+   "method": "倍數 × 收盤比——仍為整體縮放（近似）：repo 內沒有市值或淨負債，等於假設淨負債隨股價等比例變動",
+   "separated": false,
+   "tag": "[Derived]（近似）",
+   "old1007": 6.6,
+   "old1120": 6.17
+  },
+  "NOW": {
+   "old": 13.12,
+   "new": 11.9,
+   "newScaled": 11.9,
+   "refDate": "2026-11-20",
+   "closeOld": 87.610001,
+   "closeNew": 79.489998,
+   "priceRatio": 0.907316,
+   "method": "倍數 × 收盤比——仍為整體縮放（近似）：repo 內沒有市值或淨負債，等於假設淨負債隨股價等比例變動",
+   "separated": false,
+   "tag": "[Derived]（近似）",
+   "old1007": 20.65,
+   "old1120": 13.12
+  }
+ },
+ "neocloud": {
+  "CRWV": {
+   "evOld": 67.82,
+   "evNew": 76.64,
+   "mcOld": 21.79,
+   "closeOld": 39.509998,
+   "closeNew": 55.509998
+  },
+  "NBIS": {
+   "evOld": 24.25,
+   "evNew": 31.01,
+   "mcOld": 22.1,
+   "closeOld": 81.309998,
+   "closeNew": 106.169998
+  }
+ },
+ "median": 11.9,
+ "medianOld": 13.12,
+ "lo": 8.03,
+ "hi": 13.34,
+ "loOld": 8.98,
+ "hiOld": 14.28,
+ "medianScaled": 11.9,
+ "loScaled": 7.84,
+ "legacyMedianScaled": 6.82,
+ "legacyMedian": 6.92,
+ "legacyMedianOld": 7.58
+}
