@@ -12887,73 +12887,73 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "ORCL": {
-  "model": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx",
+  "model": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 60.8270201082265,
+   "value": 60.4590525187264,
    "cell": "Val!C75",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_dcf": {
-   "value": 40.0758609987889,
+   "value": 39.7130444799763,
    "cell": "Val!C73",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_comp": {
-   "value": 81.5781792176641,
+   "value": 81.2050605574766,
    "cell": "Val!C74",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_cons": {
-   "value": 237.36,
+   "value": 204.36,
    "cell": "Val!C77",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up": {
-   "value": -0.495043826887077,
+   "value": -0.49809851385831,
    "cell": "Val!C78",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up_comp": {
-   "value": -0.322777852441589,
+   "value": -0.325875301082506,
    "cell": "Val!C79",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!C80",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!C81",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_A": {
-   "value": 51.3732812146521,
+   "value": 51.0160836313585,
    "cell": "Val!C30",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_C": {
-   "value": 23.0527157616651,
+   "value": 22.6758624459114,
    "cell": "Val!E30",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "model_px": {
    "value": 120.459999,
    "cell": "Val!C76",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx",
-   "date": "2026-12-14"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
+   "date": "2026-12-18"
   },
   "cash": {
    "basis": "現金流",
-   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.1.xlsx",
-   "label": "自由現金流扣股利五年合計（基準情境 B；A 82.4、C 16.0）",
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
+   "label": "自由現金流扣股利五年合計（基準情境 B；A 82.5、C 16.1）",
    "values": [
     [
      "情境 B 五年合計",
-     51.6755825761789,
+     51.783682246677,
      "CF!D4"
     ]
    ]
