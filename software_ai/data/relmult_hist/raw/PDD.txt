@@ -1,0 +1,21 @@
+# PDD USD millions; FY Dec; ADS (1 ADS = 4 ordinary shares); reports RMB, stockanalysis converts to USD; source https://stockanalysis.com/stocks/pdd/financials/ratios/?period=quarterly ; fetched 2026-12-19 (page last checked 2026-12-15) ; 'Current' 2026-12-18 snapshot excluded ; series currency USD vs report CNY not in relmult_hist.py FX_CONV
+2026-09-30,110940,1.65
+2026-06-30,108577,1.64
+2026-03-31,145059,2.26
+2025-12-31,160974,2.61
+2025-09-30,187635,3.19
+2025-06-30,148580,2.60
+2025-03-31,164361,2.96
+2024-12-31,134697,2.50
+2024-09-30,187220,3.53
+2024-06-30,184637,3.93
+2024-03-31,154448,3.76
+2023-12-31,194386,5.57
+2023-09-30,130295,4.79
+2023-06-30,91859,4.03
+2023-03-31,95967,4.57
+2022-12-31,103111,5.45
+2022-09-30,79125,4.77
+2022-06-30,78139,5.04
+2022-03-31,50269,3.34
+2021-12-31,73067,4.94

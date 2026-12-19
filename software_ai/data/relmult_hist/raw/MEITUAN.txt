@@ -1,0 +1,22 @@
+# MEITUAN HKD millions; FY Dec; 3690.HK; reports RMB, stockanalysis converts to HKD; source https://stockanalysis.com/quote/hkg/3690/financials/ratios/?period=quarterly ; fetched 2026-12-19 ; 2026-09-30 row from page last checked 2026-12-18, earlier rows from ?p=quarterly stored copy 2026-10-03 (2026-06-30 and 2026-03-31 identical in both) ; 'Current' snapshots excluded ; series currency HKD vs report CNY not in relmult_hist.py FX_CONV (YoY includes HKD/CNY move)
+2026-09-30,442521,0.94
+2026-06-30,422771,0.96
+2026-03-31,512166,1.22
+2025-12-31,630964,1.56
+2025-09-30,638294,1.62
+2025-06-30,765191,1.94
+2025-03-31,951890,2.53
+2024-12-31,917187,2.55
+2024-09-30,1019891,2.85
+2024-06-30,684635,2.08
+2024-03-31,603503,1.91
+2023-12-31,511414,1.68
+2023-09-30,715578,2.53
+2023-06-30,763409,2.83
+2023-03-31,895647,3.37
+2022-12-31,1081912,4.35
+2022-09-30,1024881,4.44
+2022-06-30,1201067,5.24
+2022-03-31,961962,4.13
+2021-12-31,1383042,6.29
+2021-09-30,1512568,7.45
