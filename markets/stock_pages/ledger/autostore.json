@@ -2,8 +2,8 @@
  {
   "page": "AutoStore",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-17）",
-  "value": 17.370001,
+  "label": "最新收盤（2026-12-18）",
+  "value": 17.389999,
   "source": "Yahoo Finance 日線 AUTO.OL（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
@@ -122,14 +122,14 @@
   "page": "AutoStore",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5985937185157617,
+  "value": -0.5990553242247167,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "AutoStore",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.17444225828262327,
+  "value": 0.17579438810006764,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
