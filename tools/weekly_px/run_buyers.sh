@@ -4,7 +4,10 @@
 # 不在 ai-semis-build 的 cascade 清單裡，所以另用本腳本：
 #   1. 快照重跑（不設 WEEKLY_PX_STRICT：敏感度案例會改輸入，換價清單對不上的格依設計略過）
 #   2. 正式建置（WEEKLY_PX_STRICT=1：錨點對不上就報錯，不猜）＋該家 make 腳本內建的全部核對與 HTML
-# 一家失敗只印 BUYERS_FAIL <資料夾>，由 workflow 決定（目前與硬體股相同：任何 FAIL 整週不推 main）。
+# 一家失敗只隔離那一家（2026-12-19）：印 BUYERS_FAIL <資料夾>，把該家這次改過的檔還原（沿用上週版本），
+#   並把資料夾記入 build/weekly_skip/buyers.csv；其他家照常。整週要不要停由 workflow 的 weekly 工作依隔離家數決定。
+#   做法：每家開始前把工作樹 git add -A 存成檢查點；失敗時 git checkout -- . 與 git clean -fdq 回到檢查點，
+#   所以前面成功的幾家不受影響。
 # 用法：bash tools/weekly_px/run_buyers.sh <工作資料夾> [資料夾 …]（省略＝全部）
 # 需要：python3＋openpyxl、numpy、python-docx、bs4、pyyaml；soffice（CI 用 tools/textdb/bin 的替身）；
 #       智譜另需 Tokenomics 與 OpenAI 的固定版本（見 zhipu/tools/weekly_px.py）。
@@ -42,10 +45,20 @@ build() {
     tesla)     bash physical_ai/tesla/make_tesla.sh ;;
   esac
 }
+folder() { case $1 in tesla) echo physical_ai/tesla ;; *) echo "$1" ;; esac; }
+SKIP=build/weekly_skip/buyers.csv
+mkdir -p build/weekly_skip; : > "$SKIP"
+fail() {   # $1＝代號、$2＝階段、$3＝紀錄檔：還原到檢查點、記入隔離清單
+  git checkout -q -- . && git clean -fdq -e build/
+  echo "$(folder "$1"),$2,$3" >> "$SKIP"
+  echo "BUYERS_FAIL $1（$2；$3）"
+}
 for f in $LIST; do
   s=$(date +%s)
-  if ! (unset WEEKLY_PX_STRICT; snap "$f") > "$W/log/$f.snap.txt" 2>&1; then echo "BUYERS_FAIL $f（快照；$W/log/$f.snap.txt）"; continue; fi
-  if ! (export WEEKLY_PX_STRICT=1 SENS=0 REV=0; build "$f") > "$W/log/$f.build.txt" 2>&1; then echo "BUYERS_FAIL $f（建置或核對；$W/log/$f.build.txt）"; continue; fi
+  git add -A -- . ':!build'   # 檢查點
+  if ! (unset WEEKLY_PX_STRICT; snap "$f") > "$W/log/$f.snap.txt" 2>&1; then fail "$f" 快照 "$W/log/$f.snap.txt"; continue; fi
+  if ! (export WEEKLY_PX_STRICT=1 SENS=0 REV=0; build "$f") > "$W/log/$f.build.txt" 2>&1; then fail "$f" 建置或核對 "$W/log/$f.build.txt"; continue; fi
   echo "BUYERS_OK $f $(( $(date +%s) - s ))s"
 done
+git reset -q   # 檢查點只是暫存，不留在索引（workflow 用 git status 收集變動檔）
 echo DONE
