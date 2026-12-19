@@ -9,6 +9,7 @@
   E. 收盤隔離：screen.py 隔離的代號（單週變動超過 ±40% 未放行、或缺值）必須沿用上週收盤；只列出、不擋發布
      （Andy 2026-11-30：一檔有問題只隔離那一檔，整週停下只限系統性問題）；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
+  F. 模型隔離（skip_report.py 寫的 markets/prices/model_skipped.csv；2026-12-19）：換價失敗而沿用上週版本的模型不核 A、B、D，只列出。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
 import csv
@@ -46,9 +47,16 @@ def main():
     stale = [s for s, r in latest.items() if (_dt.date.fromisoformat(last) - _dt.date.fromisoformat(r["date"])).days >= 7]
     if stale:
         print(f"警告：收盤日期早於 {last} 7 天以上（沿用舊收盤）：{', '.join(stale)}")
+    # F. 模型隔離：換價失敗、資料夾已還原成上週版本者不核（只列出）
+    sp = os.path.join(ROOT, "markets/prices/model_skipped.csv")
+    skipped = {r["folder"] for r in (csv.DictReader(open(sp, encoding="utf-8")) if os.path.exists(sp) else [])}
+    for d in sorted(skipped):
+        print(f"模型隔離中（沿用上週版本，不核）：{d}")
     for man in sorted(glob.glob(os.path.join(ROOT, "*", "px_inputs.json")) + glob.glob(os.path.join(ROOT, "physical_ai", "*", "px_inputs.json"))):   # physical_ai/tesla：2026-12-18 接入
         m = json.load(open(man, encoding="utf-8"))
         f = m["folder"]
+        if f in skipped:
+            continue
         xs = glob.glob(os.path.join(ROOT, f, "dist", "*.xlsx"))
         if len(xs) != 1:
             bad.append(f"{f}：dist 應有一個 xlsx"); continue
