@@ -89,6 +89,8 @@ main{padding-block:26px 56px}
 .xmap.xlink{cursor:pointer;text-decoration:none} .xmap.xlink:hover,.xmap.xlink:focus-visible{background:var(--brass);color:var(--surface)}
 .dh .xmap{border-color:var(--brass);color:var(--navy-ink)} .dh .xmap i{color:var(--navy-muted)}
 .dh .xnote{font-size:12px;color:var(--navy-muted)}
+/* 觀察名單標記（markets/prices/observe_list.csv；2026-12-19） */
+.obs{display:inline-block;font-size:10.5px;font-weight:600;line-height:1.5;padding:0 6px;border:1px dashed var(--muted);color:var(--muted);border-radius:2px;white-space:nowrap;vertical-align:1px;margin-left:4px}
 
 /* flow ribbon */
 .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--rule)}
@@ -404,6 +406,7 @@ const xmapTag=tk=>{const x=XM[tk]; if(!x) return ""; const st=x.status?`<i>· ${
   return x.url?` <span class="xmap xlink" role="link" tabindex="0" data-xurl="${esc(x.url)}" title="${tip}">另見${esc(x.map)}（跨圖）↗${st}</span>`:` <span class="xmap" title="${tip}">另見${esc(x.map)}（跨圖）${st}</span>`;};
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-xurl]"); if(a){e.preventDefault();e.stopPropagation();location.href=a.dataset.xurl;}},true);
 document.addEventListener("keydown",e=>{const a=e.target.closest&&e.target.closest("[data-xurl]"); if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopPropagation();location.href=a.dataset.xurl;}},true);
+const obsTag=x=>x&&x.obs?` <span class="obs" title="${esc(x.obs)}">觀察</span>`:"";
 const G=k=>D.pergw[k];
 
 /* meta + kpis */
@@ -433,7 +436,7 @@ $("#kpis").innerHTML=[
 function chip(n){
   const v=V[n.tk];
   if(v){return `<a class="chip r" href="#profiles" data-open="${esc(n.tk)}" title="${esc((n.role||"")+"｜"+(n.pos||""))}"><span class="d ${esc(v.tier)}"></span>${esc(n.name)}<span class="t">${esc(n.tk)}</span></a>`;}
-  return `<span class="chip" title="${esc((n.role||"")+"｜"+(n.pos||"")+"｜"+(n.status||""))}">${esc(n.name)}${n.tk?`<span class="t">${esc(n.tk)}</span>`:""}</span>`;
+  return `<span class="chip" title="${esc((n.role||"")+"｜"+(n.pos||"")+"｜"+(n.status||""))}">${esc(n.name)}${n.tk?`<span class="t">${esc(n.tk)}</span>`:""}${n.tk&&(D.observe||{})[n.tk]?`<span class="obs" title="${esc(D.observe[n.tk])}">觀察</span>`:""}</span>`;
 }
 function segCard(s){
   const nodes=D.nodes.filter(n=>n.seg===s.name||(s.name==="運算"&&n.seg==="運算")).sort((a,b)=>(+a.order||99)-(+b.order||99));
@@ -463,7 +466,7 @@ function renderMap(){
     <div class="st"><div class="t">模型商營收（每 GW · 年）</div><div class="v">$${rev.base.toFixed(1)}B <small>2027 VR200</small></div><div class="r">以 OpenAI 2026 Q2 實收校準；校準前模型值 ${PQ.toFixed(1)}（模型 token 量約為實收的 ${KCAL.toFixed(2)} 倍）</div></div>
     <div class="st"><div class="t">每 GW 年營收 ÷ 年成本（2027 VR200）</div><div class="v">${R27.base.toFixed(2)} <small>${RS.lo.toFixed(2)}–${RS.hi.toFixed(2)}</small></div><div class="r">區間＝單因子敏感度（價格趨勢、持有成本、校準營收與 GW、機隊組合、VR200 產能）；6 年壽命期平均 ${RL.toFixed(2)}（價格逐年下跌）；&gt;1 代表營收可負擔持有成本</div></div>
   </div>
-  <div class="legend"><span><span class="chip r" style="pointer-events:none">公司名</span>深色實框＝有模型，點選開公司檔案</span>
+  <div class="legend"><span><span class="chip r" style="pointer-events:none">公司名</span>深色實框＝有模型，點選開公司檔案</span><span><span class="obs">觀察</span>觀察名單：停止每週換價與季報滾入（列保留）</span>
    <span><span class="chip" style="pointer-events:none">公司名</span>淺色框＝候選母體、尚未建模</span>
    <span style="color:var(--muted)">圓點顏色＝可投資性：</span>
    <span><span class="d 買進" style="width:8px;height:8px;border-radius:50%;display:inline-block"></span>強力買進／買進</span>
@@ -572,7 +575,7 @@ function renderInvest(){
    <div class="filters">${["全部",...Object.keys(order).filter(t=>cnt(t))].map(l=>`<button class="fbtn" data-if="${l}" aria-pressed="${l===invFilter}">${l}</button>`).join("")}</div></div>
   <div class="tbl"><table><thead><tr><th>公司</th><th>分級</th><th>收支關卡</th><th class="n">現價</th><th class="n">中心價</th><th class="n">中心空間</th><th class="n">悲觀情境空間</th><th>悲觀情境 ～ 中心（−100% ～ +150%）</th><th>方法 · 依據</th></tr></thead>
   <tbody>${list.map(v=>`<tr id="r-${esc(v.tk)}">
-   <td class="co"><button class="linkish" data-open="${esc(v.tk)}"><b>${esc(v.name)}</b></button><span class="t">${esc(v.tk)}</span><span class="s">${esc(v.seg)}</span>${XM[v.tk]?`<span>${xmapTag(v.tk)}</span>`:""}</td>
+   <td class="co"><button class="linkish" data-open="${esc(v.tk)}"><b>${esc(v.name)}</b></button>${obsTag(v)}<span class="t">${esc(v.tk)}</span><span class="s">${esc(v.seg)}</span>${XM[v.tk]?`<span>${xmapTag(v.tk)}</span>`:""}</td>
    <td><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span>${v.mtier&&v.mtier!==v.vtier?`<span class="co"><span class="s">模型日評價：${esc(v.mtier)}（${pct(v.mup)}）</span></span>`:""}${v.tier==="收支不足"&&v.vtier&&v.vtier!=="未估值"?`<span class="co"><span class="s">評價：${esc(v.vtier)}</span></span>`:(v.gate==="不通過"&&v.tier!=="未上市"&&v.tier!=="收支不足"?`<span class="co"><span class="s">另：入不敷出</span></span>`:"")}</td>
    <td><span class="gate ${v.gate==="不通過"?"no":"ok"}">${esc(v.gate)}</span><span class="co"><span class="s">${v.gbasis==="淨利"?"淨利（無現金流）":"合計 "+(v.gsum==null?"—":v.gsum.toLocaleString("en-US",{maximumFractionDigits:1}))}</span></span></td>
    <td class="n">${v.tier==="未上市"?"—":`${CCY[v.ccy]||""}${px(v.price,v.ccy)}<span class="co"><span class="s">${esc(v.price_date)}</span></span>`}</td>
@@ -601,7 +604,7 @@ function renderProfiles(){
   layers.forEach(L=>{
     const list=D.position.filter(p=>p.layer===L).sort((a,b)=>b.score-a.score);
     h+=`<div class="grp">${esc(L)}</div><div class="pgrid">${list.map(p=>{const v=V[p.tk],pf=PF[p.tk];
-      return `<button class="pcard" data-open="${esc(p.tk)}"><span class="top"><b>${esc(p.name)} <span class="t">${esc(p.tk)}</span></b><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></span>
+      return `<button class="pcard" data-open="${esc(p.tk)}"><span class="top"><b>${esc(p.name)}${obsTag(p)} <span class="t">${esc(p.tk)}</span></b><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></span>
       <span class="co"><span class="s">${esc(p.seg)} · 地位 ${f1(p.score)}</span>${XM[p.tk]?`<span>${xmapTag(p.tk)}</span>`:""}</span><p>${pf?pf.oneliner:"（撰寫中）"}</p></button>`}).join("")}</div>`;
   });
   $("#v-profiles").innerHTML=h;
@@ -668,7 +671,7 @@ function openDrawer(tk,tab){
   curTk=tk; lastFocus=document.activeElement; track("profile",tk);
   const m=pf?pf.meta:{};
   const stats=[["產業位置",`${esc(p.seg)}`],["地位分數",`${f1(p.score)} · 第 ${p.rank} 名`],["可投資性",`<span class="pill ${esc(v.tier)}">${esc(v.tier)}</span> <span class="gate ${v.gate==="不通過"?"no":"ok"}">收支${v.gate==="不通過"?"不通過":"通過"}</span>`],["中心空間",v.cu==null?"—":`<span class="${cls(v.cu)}">${pct(v.cu)}</span>`]];
-  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.layer)} · ${m.listing||esc(p.tk)}</div><h2 id="dname">${esc(p.name)}</h2>${XM[tk]?`<div class="xnote">${xmapTag(tk)} 該圖列於「${esc(XM[tk].seg)}」；主圖為本地圖（持有個股模型），公司檔案、目標價與評等以本頁為準。</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
+  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.layer)} · ${m.listing||esc(p.tk)}</div><h2 id="dname">${esc(p.name)}</h2>${p.obs?`<div class="xnote"><span class="obs">觀察</span> ${esc(p.obs)}。閱讀頁與本列保留，評等不再隨每週收盤與新財報更新。</div>`:""}${XM[tk]?`<div class="xnote">${xmapTag(tk)} 該圖列於「${esc(XM[tk].seg)}」；主圖為本地圖（持有個股模型），公司檔案、目標價與評等以本頁為準。</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
    <div class="one">${pf?pf.oneliner:"公司檔案撰寫中。"}</div>
    ${pf?`<div class="dmeta" style="color:var(--navy-muted)">${["name_full","hq","founded","employees","fiscal_year_end","asof"].filter(k=>m[k]).map(k=>`<span class="mi"><span>${{name_full:"全名",hq:"總部",founded:"成立",employees:"員工",fiscal_year_end:"會計年度結束",asof:"資料日"}[k]}</span><b style="color:var(--navy-ink)">${m[k]}</b></span>`).join("")}</div>`:""}</div>
    <div class="dstats">${stats.map(([k,x])=>`<div><div class="k">${k}</div><div class="v">${x}</div></div>`).join("")}</div>

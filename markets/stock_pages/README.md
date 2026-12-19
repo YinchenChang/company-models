@@ -27,3 +27,7 @@
 ## 樣式
 
 閱讀頁沿用 Nomics 閱讀頁（`tools/nomics_pages/lib.py`）的色票與元件。三張地圖 2026-12-17 起也改成同一套風格：覆寫段在 `markets/invest_map/template.html` 的 `<style>` 最後（實體 AI 地圖的 `build_html.py` 取用同一段），AI 軟體地圖的 `template.html` 放逐字相同的一段，由 `check.py` 核對。
+
+## 觀察名單（2026-12-19 起）
+
+`markets/prices/observe_list.csv` 的 9 家閱讀頁升 v2.1：頁首下方加「觀察名單」說明框（停止每週換價與季報滾入，頁上數字停在現價日與模型版本），其餘內容與 v2.0 相同；兩張地圖的列與公司檔案標「觀察」。

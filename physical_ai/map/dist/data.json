@@ -1431,7 +1431,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "越疆 Dobot",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -1473,7 +1473,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "大銀微系統 Hiwin Mikrosystem",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-11-20",
@@ -1494,7 +1494,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "東元電機 TECO",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -1662,7 +1662,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "玉晶光電 Genius Electronic Optical",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -1767,7 +1767,7 @@
    "home": "實體 AI 地圖",
    "read": {
     "name": "貝斯特 Wuxi Best",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -9053,6 +9053,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高（純 Robotaxi）",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": "WAYMO",
    "grp": "1"
@@ -9080,6 +9081,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高（純 Robotaxi）",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": "TSLA-RT",
    "grp": "1"
@@ -9107,6 +9109,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "買進",
+   "obs": "",
    "val_key": "BIDU",
    "seg_key": null,
    "grp": "1"
@@ -9134,6 +9137,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "AMZN",
    "seg_key": null,
    "grp": "1"
@@ -9161,6 +9165,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "收支不足",
+   "obs": "",
    "val_key": "PONY",
    "seg_key": null,
    "grp": "1"
@@ -9188,6 +9193,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "收支不足",
+   "obs": "",
    "val_key": "WRD",
    "seg_key": null,
    "grp": "1"
@@ -9215,6 +9221,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "UBER",
    "seg_key": null,
    "grp": "1"
@@ -9242,6 +9249,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高",
    "tier": "買進",
+   "obs": "",
    "val_key": "MBLY",
    "seg_key": null,
    "grp": "2"
@@ -9269,6 +9277,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "9660",
    "seg_key": null,
    "grp": "2"
@@ -9296,6 +9305,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "收支不足",
+   "obs": "",
    "val_key": "9868",
    "seg_key": null,
    "grp": "2"
@@ -9323,6 +9333,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "TSLA",
    "seg_key": null,
    "grp": "2"
@@ -9350,6 +9361,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "1211",
    "seg_key": null,
    "grp": "2"
@@ -9377,6 +9389,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "1810",
    "seg_key": null,
    "grp": "2"
@@ -9404,6 +9417,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "收支不足",
+   "obs": "",
    "val_key": "2015",
    "seg_key": null,
    "grp": "2"
@@ -9431,6 +9445,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "6273",
    "seg_key": null,
    "grp": "6C"
@@ -9458,6 +9473,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "6861",
    "seg_key": null,
    "grp": "6B"
@@ -9485,6 +9501,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "買進",
+   "obs": "",
    "val_key": "012330",
    "seg_key": null,
    "grp": "2"
@@ -9512,6 +9529,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "買進",
+   "obs": "",
    "val_key": "1316",
    "seg_key": null,
    "grp": "2"
@@ -9539,6 +9557,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "買進",
+   "obs": "",
    "val_key": "603596",
    "seg_key": null,
    "grp": "2"
@@ -9566,6 +9585,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "2"
@@ -9593,6 +9613,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "買進",
+   "obs": "",
    "val_key": "6902",
    "seg_key": null,
    "grp": "2"
@@ -9620,6 +9641,7 @@
    "tag": "[判斷]",
    "exp": "—",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "2"
@@ -9647,6 +9669,7 @@
    "tag": "[判斷]",
    "exp": "中（車仍為主）",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "TSLA",
    "seg_key": null,
    "grp": "4"
@@ -9674,6 +9697,7 @@
    "tag": "[Interested-party：公司與媒體]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "UNITREE",
    "seg_key": null,
    "grp": "4"
@@ -9701,6 +9725,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "高",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "4"
@@ -9728,6 +9753,7 @@
    "tag": "[Interested-party：公司公告]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "9880",
    "seg_key": null,
    "grp": "4"
@@ -9755,6 +9781,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "4"
@@ -9782,6 +9809,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "005380",
    "seg_key": null,
    "grp": "4"
@@ -9809,6 +9837,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "1810",
    "seg_key": null,
    "grp": "4"
@@ -9836,6 +9865,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "277810",
    "seg_key": null,
    "grp": "4"
@@ -9863,6 +9893,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "放空",
+   "obs": "",
    "val_key": "6954",
    "seg_key": null,
    "grp": "3"
@@ -9890,6 +9921,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "放空",
+   "obs": "",
    "val_key": "6506",
    "seg_key": null,
    "grp": "3"
@@ -9917,6 +9949,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "000333",
    "seg_key": null,
    "grp": "3"
@@ -9944,6 +9977,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "300124",
    "seg_key": null,
    "grp": "3"
@@ -9971,6 +10005,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "002747",
    "seg_key": null,
    "grp": "3"
@@ -9998,6 +10033,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "7012",
    "seg_key": null,
    "grp": "3"
@@ -10025,6 +10061,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "6474",
    "seg_key": null,
    "grp": "3"
@@ -10052,6 +10089,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "買進",
+   "obs": "",
    "val_key": "TER",
    "seg_key": null,
    "grp": "3"
@@ -10079,6 +10117,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "放空",
+   "obs": "",
    "val_key": "4585",
    "seg_key": null,
    "grp": "3"
@@ -10106,6 +10145,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "454910",
    "seg_key": null,
    "grp": "3"
@@ -10133,6 +10173,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "中立",
+   "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）",
    "val_key": "2432",
    "seg_key": null,
    "grp": "3"
@@ -10160,6 +10201,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "6383",
    "seg_key": null,
    "grp": "5"
@@ -10187,6 +10229,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "SYM",
    "seg_key": null,
    "grp": "5"
@@ -10214,6 +10257,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "AUTO",
    "seg_key": null,
    "grp": "5"
@@ -10241,6 +10285,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "2590",
    "seg_key": null,
    "grp": "5"
@@ -10268,6 +10313,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "KGX",
    "seg_key": null,
    "grp": "5"
@@ -10295,6 +10341,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "OCDO",
    "seg_key": null,
    "grp": "5"
@@ -10322,6 +10369,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "2464",
    "seg_key": null,
    "grp": "5"
@@ -10349,6 +10397,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "6324",
    "seg_key": null,
    "grp": "6A"
@@ -10376,6 +10425,7 @@
    "tag": "[Interested-party：產業報告]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "6268",
    "seg_key": null,
    "grp": "6A"
@@ -10403,6 +10453,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "688017",
    "seg_key": null,
    "grp": "6A"
@@ -10430,6 +10481,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "002472",
    "seg_key": null,
    "grp": "6A"
@@ -10457,6 +10509,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "002896",
    "seg_key": null,
    "grp": "6A"
@@ -10484,6 +10537,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "放空",
+   "obs": "",
    "val_key": "1536",
    "seg_key": null,
    "grp": "6A"
@@ -10511,6 +10565,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "6481",
    "seg_key": null,
    "grp": "6A"
@@ -10538,6 +10593,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "放空",
+   "obs": "",
    "val_key": "2049",
    "seg_key": null,
    "grp": "6A"
@@ -10565,6 +10621,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "6471",
    "seg_key": null,
    "grp": "6A"
@@ -10592,6 +10649,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "SHA0",
    "seg_key": null,
    "grp": "6A"
@@ -10619,6 +10677,7 @@
    "tag": "[Interested-party：公司公告]",
    "exp": "低",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "601100",
    "seg_key": null,
    "grp": "6A"
@@ -10646,6 +10705,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "603667",
    "seg_key": null,
    "grp": "6A"
@@ -10673,6 +10733,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "603009",
    "seg_key": null,
    "grp": "6A"
@@ -10700,6 +10761,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）",
    "val_key": "300580",
    "seg_key": null,
    "grp": "6A"
@@ -10727,6 +10789,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "1597",
    "seg_key": null,
    "grp": "6A"
@@ -10754,6 +10817,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "6A"
@@ -10781,6 +10845,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "RRX",
    "seg_key": null,
    "grp": "6A"
@@ -10808,6 +10873,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "6594",
    "seg_key": null,
    "grp": "6A"
@@ -10835,6 +10901,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "300124",
    "seg_key": null,
    "grp": "6A"
@@ -10862,6 +10929,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "2308",
    "seg_key": null,
    "grp": "6A"
@@ -10889,6 +10957,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "603728",
    "seg_key": null,
    "grp": "6A"
@@ -10916,6 +10985,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-11-20 收盤）",
    "val_key": "4576",
    "seg_key": null,
    "grp": "6A"
@@ -10943,6 +11013,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）",
    "val_key": "1504",
    "seg_key": null,
    "grp": "6A"
@@ -10970,6 +11041,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "002050",
    "seg_key": null,
    "grp": "6A"
@@ -10997,6 +11069,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "601689",
    "seg_key": null,
    "grp": "6A"
@@ -11024,6 +11097,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "高",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "6C"
@@ -11051,6 +11125,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "003021",
    "seg_key": null,
    "grp": "6C"
@@ -11078,6 +11153,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "6758",
    "seg_key": null,
    "grp": "6B"
@@ -11105,6 +11181,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "中立",
+   "obs": "",
    "val_key": "603501",
    "seg_key": null,
    "grp": "6B"
@@ -11132,6 +11209,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "2382.HK",
    "seg_key": null,
    "grp": "6B"
@@ -11159,6 +11237,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "011070",
    "seg_key": null,
    "grp": "6B"
@@ -11186,6 +11265,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "放空",
+   "obs": "",
    "val_key": "3008",
    "seg_key": null,
    "grp": "6B"
@@ -11213,6 +11293,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）",
    "val_key": "3406",
    "seg_key": null,
    "grp": "6B"
@@ -11240,6 +11321,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "688322",
    "seg_key": null,
    "grp": "6B"
@@ -11267,6 +11349,7 @@
    "tag": "[Interested-party：產業報告]",
    "exp": "高",
    "tier": "中立",
+   "obs": "",
    "val_key": "HSAI",
    "seg_key": null,
    "grp": "6B"
@@ -11294,6 +11377,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "高",
    "tier": "中立",
+   "obs": "",
    "val_key": "2498",
    "seg_key": null,
    "grp": "6B"
@@ -11321,6 +11405,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "OUST",
    "seg_key": null,
    "grp": "6B"
@@ -11348,6 +11433,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "NOVT",
    "seg_key": null,
    "grp": "6B"
@@ -11375,6 +11461,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "放空",
+   "obs": "",
    "val_key": "603662",
    "seg_key": null,
    "grp": "6B"
@@ -11402,6 +11489,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "300007",
    "seg_key": null,
    "grp": "6B"
@@ -11429,6 +11517,7 @@
    "tag": "[判斷]",
    "exp": "高",
    "tier": "未上市",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "6B"
@@ -11456,6 +11545,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "NVDA-C",
    "seg_key": null,
    "grp": "6D"
@@ -11483,6 +11573,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "未估值",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "6D"
@@ -11510,6 +11601,7 @@
    "tag": "[判斷]",
    "exp": "中",
    "tier": "未估值",
+   "obs": "",
    "val_key": null,
    "seg_key": null,
    "grp": "6D"
@@ -11537,6 +11629,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "2330",
    "seg_key": null,
    "grp": "6D"
@@ -11564,6 +11657,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "300750",
    "seg_key": null,
    "grp": "6D"
@@ -11591,6 +11685,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "373220",
    "seg_key": null,
    "grp": "6D"
@@ -11618,6 +11713,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "中立",
+   "obs": "",
    "val_key": "6752",
    "seg_key": null,
    "grp": "6D"
@@ -11645,6 +11741,7 @@
    "tag": "[判斷]",
    "exp": "低",
    "tier": "放空",
+   "obs": "",
    "val_key": "006400",
    "seg_key": null,
    "grp": "6D"
@@ -11672,6 +11769,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "3665",
    "seg_key": null,
    "grp": "6D"
@@ -11699,6 +11797,7 @@
    "tag": "[Interested-party：公司揭露]",
    "exp": "低",
    "tier": "強力買進",
+   "obs": "",
    "val_key": "2317",
    "seg_key": null,
    "grp": "4"
@@ -11726,6 +11825,7 @@
    "tag": "[Interested-party：媒體]",
    "exp": "低",
    "tier": "強力放空",
+   "obs": "",
    "val_key": "002475",
    "seg_key": null,
    "grp": "4"

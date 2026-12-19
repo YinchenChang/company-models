@@ -14,3 +14,4 @@
 - 跨圖公司（NVIDIA、台積電、Amazon、Teradyne、台達電、鴻海）的目標價讀 AI 算力地圖 data.json；其中硬體供應鏈模型與 Amazon（2026-12-17 起）每週以新收盤重算。
 - check_map.py：模型現價日與收盤同日時必須同值；收盤日不可早於模型現價日。
 - 要讓模型本身也隨收盤重算，需比照 `tools/weekly_px` 為各模型做 `px_inputs.json` 與 hook（屬實體 AI 專案的模型，未做）。
+- 觀察名單（`markets/prices/observe_list.csv`，2026-12-19 起）：名單代號的收盤不換、不計入一成門檻；說明見 `tools/weekly_px/README.md`「觀察名單」。

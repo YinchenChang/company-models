@@ -15,6 +15,14 @@
 - 12-19：買賣方 8 家 12-17、12-18 接入後一次都沒在 GitHub 上跑過（本機 Python 3.12、runner 3.11，7 家 SyntaxError）；Tesla 的建置腳本掃 physical_ai 全部成品，12-18 合併的 Symbotic 有不相容名稱 r12，Tesla 失敗、整週停下。
 對策：(1) 模型失敗只隔離該檔（上一節）；(2) **PR 試跑**：weekly-px 也在 PR 觸發，`preflight_scope.py` 判斷改到有換價清單的模型、上游或換價工具時，在同一 workflow、同一環境用已提交收盤跑一遍（快照、買賣方重建、cascade、核對；不推 main、不發布），任何模型會被隔離就讓 PR 失敗；(3) Tesla 只查自己的成品，physical_ai 全部成品的名稱檢查移到 PR 階段（zero-rows-check）。
 
+## 觀察名單（2026-12-19 起）
+- 名單：`markets/prices/observe_list.csv`（資料夾、地圖代號、列入日、凍結收盤）。依據：2026-12-19〈200 檔重新檢視：股票池與地圖去留 v1.0〉建議的第 2 項：次產業追隨者＋公司重要性 3＋評等中立的 9 檔（GlobalFoundries、BESI、東京精密、WhiteFiber、貝斯特、越疆、大銀微、東元、玉晶光）。
+- 做法：**閱讀頁與地圖列保留並標「觀察」；停止每週換價與季報滾入。**
+  - 有換價清單的模型（gfs、besi、accretech）：`hook.apply` 改讀 `frozen_closes`（`closes_frozen_20261219.csv`，列入當週的收盤檔原樣複本），上游改版時照常重建，但價格停在列入當週；凍結日之後的分割不影響這些模型。`hook.latest()`／`ratio()` 不看名單（名單內的模型都沒用到；之後加入用到的模型要先改）。
+  - 地圖：`update_map.py`（AI 算力地圖）與 `tools/physical_px/update_prices.py`（實體 AI 地圖）跳過名單代號，收盤維持 `map_close`／`map_close_date`；實體 AI 地圖這幾列不計入「沿用超過一成」門檻。
+  - `verify.py` H 項：名單模型對凍結檔核；兩張地圖該列收盤必須等於凍結值。
+  - 季報滾入：不再為名單內公司開滾入工作；要重新納入時，先從名單移除該列（模型改回讀最新收盤），再滾入最新財報、重出閱讀頁。
+
 ## 做法
 1. **錨點**：2026-11-20 收盤（`markets/prices/anchor_20261120.csv`）。各公司建置程式裡寫的價格就是錨點，**之後不再逐週改寫建置程式**。
 2. **換價清單** `<公司>/px_inputs.json`：哪些格隨收盤變動。由 `make_manifest.py` 比對 px1120（PR #711）換價前後的成品自動產生，再併入 `manual_items.json`（比對抓不到的：px1120 前後收盤相同、單位不同）：
