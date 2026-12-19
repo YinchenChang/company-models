@@ -1,5 +1,5 @@
 #!/bin/bash
-# Oracle 個股模型 v0.5.0（v0.5.0：收支模組六頁＋反向 DCF＋資金缺口壓力表；REV=1 重跑反向 DCF、STRESS=1 重跑壓力表；v0.4.7：v0.4.6 驗收報告採用項；v0.4.5：Tokenomics 快照 v21.10；v0.4.4：2026-11-02 股債增資納入；v0.4.3：Tokenomics 快照 v21.9）：一次跑完 （敏感度）→ 建置 → LibreOffice 重算 → 核對（In 版面、敏感度覆蓋、segment_check）→ HTML。
+# Oracle 個股模型 v0.6.1（v0.6.1：Q2 10-Q 補入、現價與同業 12-18；v0.6.0：FY27 Q2 財報滾入，錨點季 Q1 → Q2；v0.5.0：收支模組六頁＋反向 DCF＋資金缺口壓力表；REV=1 重跑反向 DCF、STRESS=1 重跑壓力表；v0.4.7：v0.4.6 驗收報告採用項；v0.4.5：Tokenomics 快照 v21.10；v0.4.4：2026-11-02 股債增資納入；v0.4.3：Tokenomics 快照 v21.9）：一次跑完 （敏感度）→ 建置 → LibreOffice 重算 → 核對（In 版面、敏感度覆蓋、segment_check）→ HTML。
 #   bash oracle/make_v05.sh            # 沿用已提交的敏感度結果 oracle/data/sens_v04.json
 #   SENS=1 bash oracle/make_v05.sh     # 重跑敏感度（約 100 次整本重算；JOBS＝平行數，預設 4）
 # v0.4.2 起新增本腳本（原 README「建置」各步驟）；敏感度覆蓋核對依個股模型原則第 9 節（--require-keycol）。
@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 WD="${WD:-$(mktemp -d)}"; mkdir -p "$WD"
-OUTNAME="20261206_Oracle個股模型_v0.5.6.xlsx"
+OUTNAME="20261219_Oracle個股模型_v0.6.1.xlsx"
 if [ "${SENS:-0}" = "1" ]; then python3 oracle/scripts/sens_v04.py --jobs "${JOBS:-4}"; fi
 if [ "${REV:-0}" = "1" ]; then python3 oracle/scripts/reverse_v05.py --jobs "${JOBS:-4}"; fi
 if [ "${STRESS:-0}" = "1" ]; then python3 oracle/scripts/stress_v05.py --jobs "${JOBS:-4}"; fi
