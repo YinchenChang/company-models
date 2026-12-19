@@ -4,7 +4,7 @@
 # 用法：python3 software_ai/samsungsds/facts_samsungsds.py  → 寫 software_ai/samsungsds/data/facts_samsungsds.csv
 import csv, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-EXT = "2026-11-29"
+EXT = "2026-11-29"   # v0.3 新增列（BS3Q、CF3Q、IR3Q）擷取日 2026-12-19，寫在各列口徑
 SRC = {
  "PR3Q": "https://www.samsungsds.com/en/news/fr-261030.html｜Samsung SDS 3Q26 Financial Results 新聞稿（2026-10-30；2026-10-28 預告式公告）",
  "PR3QK": "https://www.samsungsds.com/kr/news/ss-261029.html｜삼성SDS 3분기 잠정실적 보도자료（2026-10-29）",
@@ -22,6 +22,9 @@ SRC = {
  "SACF": "https://stockanalysis.com/quote/krx/018260/financials/cash-flow-statement/｜StockAnalysis（S&P Global）年度現金流量表（更新 2026-08-14）",
  "SAQ": "https://stockanalysis.com/quote/krx/018260/financials/?p=quarterly｜StockAnalysis（S&P Global）季損益（更新 2026-08-14）",
  "SABS": "https://stockanalysis.com/quote/krx/018260/financials/balance-sheet/?p=quarterly｜StockAnalysis（S&P Global）季資產負債表（更新 2026-08-14）",
+ "SABS3": "https://stockanalysis.com/quote/krx/018260/financials/balance-sheet/?p=quarterly｜StockAnalysis（S&P Global）季資產負債表（2026-09-30 欄；擷取 2026-12-19）",
+ "SACF3": "https://stockanalysis.com/quote/krx/018260/financials/cash-flow-statement/?period=quarterly｜StockAnalysis（S&P Global）季現金流量表（Q3 2026 欄；擷取 2026-12-19）",
+ "IR3Q": "https://image.samsungsds.com/en/investor/ir_events/ear_rele/__icsFiles/afieldfile/2026/10/29/Samsung%20SDS%203Q26%20Earnings%20Release_1.pdf｜Samsung SDS 3Q26 Earnings Release（公司 IR 簡報，2026-10-29；擷取 2026-12-19）",
  "SAST": "https://stockanalysis.com/quote/krx/018260/statistics/｜StockAnalysis 統計頁（價格日 2026-09-18）",
  "SART": "https://stockanalysis.com/quote/krx/018260/financials/ratios/?p=quarterly｜StockAnalysis 季比率（市值、P/S）",
  "ALPHA": "https://alphasquare.co.kr/home/stock/stock-summary?code=018260｜AlphaSquare 個股摘要（2026-11-27 資料；季損益含非控制權益）",
@@ -76,7 +79,7 @@ QTR = {
  "rev": [3536803, 3352918, 3717774, 3772513],
  "oi": [226100, 78341, 231805, 240978],
  "nit": [187906, 91784, 184053, 180690],        # AlphaSquare：含非控制權益
- "ni": [182285, 92381, 179068, None],           # SAQ：歸屬母公司（3Q26 未找到）
+ "ni": [182285, 92381, 179068, 176514],         # SAQ：歸屬母公司（3Q26 176,514：S&P 經 StockAnalysis；公司 3Q26 IR 簡報 177，互證；v0.3 補）
  "it": [1669000, 1610500, 1762500, 1681000],
  "cloud": [687500, 690900, 779400, 796100],
  "log": [1867800, 1742400, 1955300, 2091500],
@@ -91,6 +94,13 @@ Q2_26 = {"it_margin": 0.115, "log_margin": 0.015}
 # 2026-06-30 資產負債表（SABS，百萬韓元；2026-09-30 資產負債表未取得）
 BS26 = {"cash": 1556549, "sti": 6078899, "lti": 371638, "lease_cur": 283456, "lease_lt": 556187, "ltdebt": 1092678, "nci": 332538, "eq_common": 10310805, "apic": 1426017,
         "sh_out": 77.35, "sh_issued": 77.3778}
+# 2026-09-30 資產負債表（v0.3 補；SABS3＝S&P Global 經 StockAnalysis 季表，擷取 2026-12-19；與公司 3Q26 IR 簡報互證：
+#   現金＋短期金融商品 2,115,277＋5,164,589＝7,279,866 對簡報 Cash 7,280；總資產 14,750,271 對簡報 14,750）
+BS3Q = {"cash": 2115277, "sti": 5164589, "lti": 452880, "lease_cur": 253587, "lease_lt": 490854, "ltdebt": 1097556, "nci": 332565, "eq_common": 10068307,
+        "sh_out": 77.35, "sh_issued": 77.3778, "assets": 14750271}
+# 3Q26 現金流（SACF3＝S&P Global 經 StockAnalysis 季現金流量表，擷取 2026-12-19）與 IR 簡報損益（IR3Q），百萬韓元
+CF3Q = {"ocf": 277692, "cx_p": 97156, "cx_i": 10614, "lease": 66971, "fcf_sa": 180536, "da_sa": 168925, "inv_sec": 589408}
+IR3Q = {"gp": 521000, "sga": 280000, "nonop": 10000, "pbt": 251000, "tax": 71000, "nit": 181000, "ni": 177000, "capex": 107000, "da": 103000, "cash_sti": 7280000, "assets": 14750000, "eq": 10401000}
 BS25 = {"cash": 1558981, "sti": 4821251, "lease": 817092, "nci": 346793, "eq_common": 9916107}
 CB = {"face": 1220000, "coupon": 0.025, "conv_px": 180000, "conv_sh": 6.777777, "maturity": "2032-04-30", "carry_0630": 1092678}
 OTHER = {"px": 201500.0, "px_alt": 201000.0, "rf": 0.0378, "beta_raw": 1.28, "tp_daol": 270000, "tp_im": 270000, "tp_kis_jul": 290000, "tp_alphad": 245000,
@@ -147,6 +157,12 @@ def rows():
     a("3Q26 營業利益共識（財報前）", OTHER["c3q_oi"], "百萬韓元", "3Q26", "同上", "ZD3Q", "Interested-party", "賣方分析師")
     for k, v in BS26.items():
         a(f"資產負債表／股數 {k}", v, "百萬股" if k.startswith("sh_") else "百萬韓元", "2026-06-30", "K-IFRS 合併（2026-09-30 資產負債表未取得）", "SABS", "Verified", "資料商第二來源：未與 DART 逐格核對；股數 77.35 為資料商「申報日股數」，封面股數未取得")
+    for k, v in BS3Q.items():
+        a(f"資產負債表／股數 {k}（2026-09-30）", v, "百萬股" if k.startswith("sh_") else "百萬韓元", "2026-09-30", "K-IFRS 合併（資料商季表；現金＋短期金融商品與總資產已與公司 IR 簡報互證）", "SABS3", "Verified", "資料商第二來源：未與 DART 逐格核對；股數 77.35 為資料商「申報日股數」")
+    for k, v in CF3Q.items():
+        a(f"3Q26 現金流 {k}", v, "百萬韓元", "3Q26（2026-07～09）", "K-IFRS 合併（資料商季現金流量表；lease＝債務償還，無有息借款，視為租賃本金）", "SACF3", "Verified", "資料商第二來源：未與 DART 逐格核對")
+    for k, v in IR3Q.items():
+        a(f"3Q26 IR 簡報 {k}", v, "百萬韓元", "3Q26（2026-07～09；cash_sti、assets、eq 為 2026-09-30）", "公司 IR 簡報（十億韓元取整；Cash 列＝現金＋短期金融商品，6-30 欄 7,635 等於資料商 1,556.5＋6,078.9）", "IR3Q", "Verified", "")
     a("可轉換債券（KKR）面額", CB["face"], "百萬韓元", "發行 2026-04（到期 2032-04-30）", "第 24 回無記名無擔保私募可轉債，票面與到期利率各 2.5%；無重設（refixing）、六年鎖定", "KKR", "Verified", "媒體引公司公告：條件以公司公告為準，未取得公告原文")
     a("可轉換債券轉換價", CB["conv_px"], "韓元", "2026-04", "基準股價的 118.265%", "KKR", "Verified")
     a("可轉換債券轉換股數", 6.777777, "百萬股", "2026-04", "占發行前已發行股數 8.76%", "KKR", "Verified")
@@ -179,7 +195,7 @@ def rows():
     a("FY2025 資本支出（媒體口徑）", OTHER["capex25_media"], "百萬韓元", "FY2025", "Daum 轉述；與 SACF 有形＋無形 358.9 十億不同口徑", "DAUM", "Interested-party", "媒體轉述")
     a("token 量、代理任務量、FabriX／Brity 營收與付費用戶數", "未找到", "—", "—", "公司僅揭露 Brity Works 累計公部門用戶 33 萬、FabriX 集團用戶約 9 萬（口頭）", "ZDCALL", "Derived", "")
     a("SI／ITO 年度營收（FY2025 以前）", "未找到", "—", "—", "公司新聞稿只列 IT 服務與雲端；SI、ITO 僅 1Q26、3Q26 找到", "PRFY25", "Derived", "")
-    a("DART 法定申報（事業報告書、季報）", "未取得", "—", "—", "DART 與 KIND 頁面於本環境無法讀取（機器人規則／限流）", "—", "Derived", "")
+    a("DART 法定申報（事業報告書、季報）", "未取得", "—", "—", "DART 首頁可讀，但搜尋與文件頁未能以本環境工具取得；v0.3 改以公司 IR 簡報與資料商季表互證（現金＋短期金融商品、總資產一致）", "—", "Derived", "")
     return out
 
 if __name__ == "__main__":

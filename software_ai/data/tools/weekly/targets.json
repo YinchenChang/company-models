@@ -118,7 +118,7 @@
    "code": "CRM"
   },
   "samsungsds": {
-   "make": "make_v02.sh",
+   "make": "make_v03.sh",
    "code": "SAMSUNGSDS"
   },
   "sap": {
