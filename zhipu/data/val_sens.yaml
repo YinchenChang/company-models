@@ -1,6 +1,6 @@
 note: tools/val_snapshots.py sens 產生；值＝改寫 Inputs 後整本 LibreOffice 重算的加權目標價（港元）；勿手改
 model: 1_20261213_Zhipu_v0.1.9.xlsx
-date: '2026-12-17'
+date: '2026-12-19'
 base_tp: 150.684615490932
 cases:
 - key: wacc
@@ -72,7 +72,7 @@ cases:
   name: 延伸期營業利益率加碼 0／+50pt（val_ext_m_add）
   plain: 2031–2033 營業利益率改善
   tp_lo: 150.684615490932
-  tp_hi: 161.3144718075
+  tp_hi: 160.78343427874
   lo_label: 維持 FY2030
   hi_label: +50pt（2033 年約 +14%）
   lo_plain: 利益率維持 2030 年水準
