@@ -1,0 +1,2466 @@
+[
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 144.350006,
+  "source": "In!E117"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-17 收盤）",
+  "source": "In!B117"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 140.618099036141,
+  "source": "Val!B112"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.0258531819102175,
+  "source": "Val!B115"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "中立",
+  "source": "Val!B124"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 73.9673676282991,
+  "source": "Val!B97"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 207.268830443983,
+  "source": "Val!B144"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 158.321511837962,
+  "source": "Val!B108"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 270.57,
+  "source": "Val!B114"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis（S&P Global）：23 位分析師平均 €270.57（中位數 255；區間 159–400），2026-10-23 頁面",
+  "source": "Val!E114"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E134"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E118"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E119"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E120"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 123.60728905705,
+  "source": "Val!B94"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 58.6864180347859,
+  "source": "Val!C94"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 37.7098594689561,
+  "source": "Val!D94"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.12459525674971,
+  "source": "Val!B83"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B84"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.30916404244621,
+  "source": "Val!B143"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 23.9361246070306,
+  "source": "Val!B106"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 6.61433354133942,
+  "source": "Val!B107"
+ },
+ {
+  "page": "BESI",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 135.405520916123,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "BESI",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0370690412951629,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "BESI",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.0619638705375394,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "BESI",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "中立",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "BESI",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "BESI",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "升一級（到買進）的目標價邊界",
+  "value": 180.4375075,
+  "source": "本頁計算：In!E117 × 1.25"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "降一級（到放空）的目標價邊界",
+  "value": 108.2625045,
+  "source": "本頁計算：In!E117 × 0.75"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合（情境 B） FY2025",
+  "value": 120.0,
+  "source": "PL!C16"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合（情境 B） FY2026",
+  "value": 250.4,
+  "source": "PL!D16"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合（情境 B） FY2027",
+  "value": 225.296112533223,
+  "source": "PL!E16"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合（情境 B） FY2028",
+  "value": 285.356891119961,
+  "source": "PL!F16"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合（情境 B） FY2029",
+  "value": 418.809338886673,
+  "source": "PL!G16"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 591.3,
+  "source": "PL!C15"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 1001.6,
+  "source": "PL!D15"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 1123.91291286584,
+  "source": "PL!E15"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 1183.97369145257,
+  "source": "PL!F15"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 1272.49529920266,
+  "source": "PL!G15"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.66,
+  "source": "PL!C22"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D22"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.0255150847239,
+  "source": "PL!E22"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.42355135679133,
+  "source": "PL!F22"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.04877907529939,
+  "source": "PL!G22"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.633012007441231,
+  "source": "PL!C18"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.646641373801917,
+  "source": "PL!D18"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.642677926809124,
+  "source": "PL!E18"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.645922673255108,
+  "source": "PL!F18"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.652971331273609,
+  "source": "PL!G18"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合 ÷ 營收 FY2025（基準）",
+  "value": 0.20294266869609337,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合 ÷ 營收 FY2026（基準）",
+  "value": 0.25,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合 ÷ 營收 FY2027（基準）",
+  "value": 0.20045691259009166,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合 ÷ 營收 FY2028（基準）",
+  "value": 0.2410162431648866,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合 ÷ 營收 FY2029（基準）",
+  "value": 0.32912446839614823,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "混合鍵合營收 2028 ÷ 2026 − 1（基準）",
+  "value": 0.1396041977634226,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 28.723425075129494,
+  "source": "本頁計算：In!E117 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "BESI",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": 0.2506950260355547,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：邏輯混合鍵合導入比例 ×1.3（相對基準）",
+  "value": 0.136316725576658,
+  "source": "Sens!C1328"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：邏輯混合鍵合導入比例 ×1.3 的目標價",
+  "value": 159.78669785356195,
+  "source": "本頁計算：Val!B112 ×（1 ＋ Sens!C1328）"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：主流業務對設備市場年增的彈性 1.5（相對基準）",
+  "value": 0.0611610022506461,
+  "source": "Sens!C1335"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：主流業務對設備市場年增的彈性 1.5 的目標價",
+  "value": 149.218442907772,
+  "source": "本頁計算：Val!B112 ×（1 ＋ Sens!C1335）"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 143.879613013577,
+  "source": "Sens!C1267"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 137.854972105017,
+  "source": "Sens!E1267"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "改用美元利率折現的目標價",
+  "value": 136.901382381256,
+  "source": "Sens!C1276"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 116.14443973313055,
+  "source": "本頁計算：In!E134 × Val!B97 ＋（1 − 權重）× Val!B108"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.025853181910217682,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.061963870537539156,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：邏輯混合鍵合導入比例 ×1.3 上檔",
+  "value": 0.10693932256270178,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "營運單項：主流業務對設備市場年增的彈性 1.5 上檔",
+  "value": 0.03372661382343112,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.0032586973804697994,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.044995037235973534,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.19539705642180194,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖1",
+  "label": "改用美元利率折現 上檔",
+  "value": -0.0516011313414424,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 1.924147758038312,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 8614.11412589943,
+  "source": "Val!B88"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 3972.07652082395,
+  "source": "Val!C88"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 2472.18947133786,
+  "source": "Val!D88"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.573797815474341,
+  "source": "Val!B95"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.521991738093365,
+  "source": "Val!C95"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.474826538220711,
+  "source": "Val!D95"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.14369737499664537,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.5934436051579666,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.7387609428367041,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.48758320364531815,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業 101",
+  "value": "ASM International",
+  "source": "Val!A101"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業前瞻本益比 101",
+  "value": 23.9361246070306,
+  "source": "Val!C101"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業 102",
+  "value": "ASMPT",
+  "source": "Val!A102"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業前瞻本益比 102",
+  "value": 15.2273280162573,
+  "source": "Val!C102"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業 103",
+  "value": "Kulicke & Soffa",
+  "source": "Val!A103"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業前瞻本益比 103",
+  "value": 10.5570897760141,
+  "source": "Val!C103"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業 104",
+  "value": "Disco",
+  "source": "Val!A104"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業前瞻本益比 104",
+  "value": 24.6063359707851,
+  "source": "Val!C104"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業 105",
+  "value": "韓美半導體 Hanmi",
+  "source": "Val!A105"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業前瞻本益比 105",
+  "value": 44.3846323529412,
+  "source": "Val!C105"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-17",
+  "source": "Val!D101"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 24.736,
+  "source": "Val!B137"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 18.8945,
+  "source": "Val!B139"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B138"
+ },
+ {
+  "page": "BESI",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 1.3091640424462145,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "邏輯混合鍵合導入比例 ×0.7／×1.3 低案",
+  "value": -0.132242344830359,
+  "source": "Sens!B1328"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "邏輯混合鍵合導入比例 ×0.7／×1.3 高案",
+  "value": 0.136316725576658,
+  "source": "Sens!C1328"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "FY2026 混合鍵合占營收 18%／35% 低案",
+  "value": -0.0331129279670624,
+  "source": "Sens!B1329"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "FY2026 混合鍵合占營收 18%／35% 高案",
+  "value": 0.0466569372297003,
+  "source": "Sens!C1329"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "HBM 混合鍵合機單價 €2.0M／€3.5M 低案",
+  "value": -0.0141329204524463,
+  "source": "Sens!B1330"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "HBM 混合鍵合機單價 €2.0M／€3.5M 高案",
+  "value": 0.0282757004452896,
+  "source": "Sens!C1330"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "BESI 占 HBM 混合鍵合機採購 −10／＋10 個百分點 低案",
+  "value": -0.0128030630982451,
+  "source": "Sens!B1331"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "BESI 占 HBM 混合鍵合機採購 −10／＋10 個百分點 高案",
+  "value": 0.0128055418690605,
+  "source": "Sens!C1331"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "邏輯混合鍵合相對份額 −0.1／＋0.1 低案",
+  "value": -0.0412251396229092,
+  "source": "Sens!B1332"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "邏輯混合鍵合相對份額 −0.1／＋0.1 高案",
+  "value": 0.0412551827863923,
+  "source": "Sens!C1332"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "混合鍵合機有效產出 600／1,500 顆／時 低案",
+  "value": 0.0471329505655853,
+  "source": "Sens!B1333"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "混合鍵合機有效產出 600／1,500 顆／時 高案",
+  "value": -0.0235529212004691,
+  "source": "Sens!C1333"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "已裝機產能汰換比例 5%／15% 低案",
+  "value": -0.0221954140336147,
+  "source": "Sens!B1334"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "已裝機產能汰換比例 5%／15% 高案",
+  "value": 0.0207251873405712,
+  "source": "Sens!C1334"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "主流業務對設備市場年增的彈性 0.5／1.5 低案",
+  "value": -0.0604695889402797,
+  "source": "Sens!B1335"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "主流業務對設備市場年增的彈性 0.5／1.5 高案",
+  "value": 0.0611610022506461,
+  "source": "Sens!C1335"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "混合鍵合毛利率溢價 0／15 個百分點 低案",
+  "value": -0.0183461880496191,
+  "source": "Sens!B1336"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "混合鍵合毛利率溢價 0／15 個百分點 高案",
+  "value": 0.0160529145434176,
+  "source": "Sens!C1336"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "營業費用變動比例 25%／60% 低案",
+  "value": 0.0203992609560861,
+  "source": "Sens!B1337"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "營業費用變動比例 25%／60% 高案",
+  "value": -0.0271990146081195,
+  "source": "Sens!C1337"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "第四季營收相對第三季 −5%／＋5% 低案",
+  "value": -0.0179061391368038,
+  "source": "Sens!B1338"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "第四季營收相對第三季 −5%／＋5% 高案",
+  "value": 0.0179025342376731,
+  "source": "Sens!C1338"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.473091023110007,
+  "source": "Sens!B1339"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.639406983693402,
+  "source": "Sens!C1339"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0231941265014366,
+  "source": "Sens!B1340"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0196498669094761,
+  "source": "Sens!C1340"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0320938791294731,
+  "source": "Sens!B1341"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0250011303159771,
+  "source": "Sens!C1341"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0402521902992217,
+  "source": "Sens!B1342"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0296888519979108,
+  "source": "Sens!C1342"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.0013297739282272,
+  "source": "Sens!B1343"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000478718614161933,
+  "source": "Sens!C1343"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0124395450231465,
+  "source": "Sens!C1344"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00318959121125095,
+  "source": "Sens!B1345"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00318959121125095,
+  "source": "Sens!C1345"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00478804201400962,
+  "source": "Sens!B1346"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00241345370119095,
+  "source": "Sens!C1346"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B1347"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0336914664329648,
+  "source": "Sens!C1348"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "改用美元利率折現 低案",
+  "value": -0.0264312821774773,
+  "source": "Sens!B1349"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.189593606696992,
+  "source": "Sens!B1350"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.189593606696992,
+  "source": "Sens!C1350"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "HBM 混合鍵合 Disco 基準 2028 年每股盈餘相對基準",
+  "value": -0.0458485412919574,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "HBM 混合鍵合 Disco 低值 2028 年每股盈餘相對基準",
+  "value": -0.0830721094695857,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "邏輯導入 低（×0.7）／高（×1.3） 前者 2028 年每股盈餘相對基準",
+  "value": -0.152868396445882,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "邏輯導入 低（×0.7）／高（×1.3） 後者 2028 年每股盈餘相對基準",
+  "value": 0.152868396445882,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "邏輯導入 取情境 B 路徑 2028 年每股盈餘相對基準",
+  "value": -0.156209635696562,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "FY2026 混合鍵合占比 18%／35% 前者 2028 年每股盈餘相對基準",
+  "value": -0.0831000091385596,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "FY2026 混合鍵合占比 18%／35% 後者 2028 年每股盈餘相對基準",
+  "value": 0.116004788967214,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "機台有效產出 600／時／1,500／時 前者 2028 年每股盈餘相對基準",
+  "value": 0.0744471363552568,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "機台有效產出 600／時／1,500／時 後者 2028 年每股盈餘相對基準",
+  "value": -0.0372235681776285,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "HBM 機台單價 €2.0M／€3.5M 前者 2028 年每股盈餘相對基準",
+  "value": -0.022334140906577,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "HBM 機台單價 €2.0M／€3.5M 後者 2028 年每股盈餘相對基準",
+  "value": 0.0446682818131541,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "BESI HBM 份額 −10pt／+10pt 前者 2028 年每股盈餘相對基準",
+  "value": -0.0186117840888144,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "BESI HBM 份額 −10pt／+10pt 後者 2028 年每股盈餘相對基準",
+  "value": 0.0186117840888143,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "邏輯相對份額 0.9 2028 年每股盈餘相對基準",
+  "value": -0.0509561321486275,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "晶粒容量 低／高 前者 2028 年每股盈餘相對基準",
+  "value": 0.016411892160868,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "晶粒容量 低／高 後者 2028 年每股盈餘相對基準",
+  "value": -0.00323436491787343,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "汰換比例 5%／15% 前者 2028 年每股盈餘相對基準",
+  "value": -0.0158762617887231,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "汰換比例 5%／15% 後者 2028 年每股盈餘相對基準",
+  "value": 0.0148625601844772,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "主流業務彈性 0.5／1.5 前者 2028 年每股盈餘相對基準",
+  "value": -0.0711303101026416,
+  "source": "Sens!H23"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "主流業務彈性 0.5／1.5 後者 2028 年每股盈餘相對基準",
+  "value": 0.0761101316842849,
+  "source": "Sens!H24"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "混合鍵合毛利溢價 0 2028 年每股盈餘相對基準",
+  "value": -0.0407343502321378,
+  "source": "Sens!H25"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "混合鍵合毛利溢價 15pt 2028 年每股盈餘相對基準",
+  "value": 0.0356425564531202,
+  "source": "Sens!H26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "營業費用變動比例 25%／60% 前者 2028 年每股盈餘相對基準",
+  "value": 0.0340656142185407,
+  "source": "Sens!H27"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "營業費用變動比例 25%／60% 後者 2028 年每股盈餘相對基準",
+  "value": -0.0454208189580547,
+  "source": "Sens!H28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "第四季營收 −5%／+5% 前者 2028 年每股盈餘相對基準",
+  "value": 0.00353259155308971,
+  "source": "Sens!H29"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "第四季營收 −5%／+5% 後者 2028 年每股盈餘相對基準",
+  "value": -0.00348577364425351,
+  "source": "Sens!H30"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "稅率 16% 2028 年每股盈餘相對基準",
+  "value": -0.0289017341040463,
+  "source": "Sens!H31"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖4",
+  "label": "Wattonomics 錨定（情境 B 為底） 2028 年每股盈餘相對基準",
+  "value": -0.11164739222567,
+  "source": "Sens!H34"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0500937113955943,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.08613242480655,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.411692997403699,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.69021405268117,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.5420660309176,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "BESI",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -4.7694470595161e-10,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 1.66,
+  "source": "PL!C12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 9.0811166751457,
+  "source": "PL!E12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 11.1062908529995,
+  "source": "PL!F12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 12.1685231693387,
+  "source": "PL!G12"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.66,
+  "source": "PL!C22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.0255150847239,
+  "source": "PL!E22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.42355135679133,
+  "source": "PL!F22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.04877907529939,
+  "source": "PL!G22"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 1.66,
+  "source": "PL!C32"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D32"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 3.81130180396113,
+  "source": "PL!E32"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 3.46833367086104,
+  "source": "PL!F32"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 3.57743597935668,
+  "source": "PL!G32"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 1.6123071928104218,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": 0.15890609422557023,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 0.0792030797554153,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.11528013240349533,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 579.0,
+  "source": "PL!C174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 607.5,
+  "source": "PL!D174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 591.3,
+  "source": "PL!E174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 1001.6,
+  "source": "PL!F174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 1123.91291286584,
+  "source": "PL!G174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 1183.97369145257,
+  "source": "PL!H174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 1272.49529920266,
+  "source": "PL!I174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 1352.88861081402,
+  "source": "PL!J174"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 211.6,
+  "source": "PL!D176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 217.0,
+  "source": "PL!E176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 353.924,
+  "source": "PL!F176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 401.598892111217,
+  "source": "PL!G176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 419.218239605809,
+  "source": "PL!H176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 441.592349642888,
+  "source": "PL!I176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 469.491133545885,
+  "source": "PL!J176"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 395.9,
+  "source": "PL!D177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 374.3,
+  "source": "PL!E177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 647.676,
+  "source": "PL!F177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 722.31402075462,
+  "source": "PL!G177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 764.755451846765,
+  "source": "PL!H177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 830.902949559767,
+  "source": "PL!I177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 883.397477268132,
+  "source": "PL!J177"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.651687242798354,
+  "source": "PL!D178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.633012007441231,
+  "source": "PL!E178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.646641373801917,
+  "source": "PL!F178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.642677926809124,
+  "source": "PL!G178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.645922673255108,
+  "source": "PL!H178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.652971331273609,
+  "source": "PL!I178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.652971331273609,
+  "source": "PL!J178"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 200.3,
+  "source": "PL!D179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 201.2,
+  "source": "PL!E179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 223.1325,
+  "source": "PL!F179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 234.031855443305,
+  "source": "PL!G179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 239.383896848259,
+  "source": "PL!H179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 247.272094788074,
+  "source": "PL!I179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 291.225279797295,
+  "source": "PL!J179"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 195.6,
+  "source": "PL!D180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 173.1,
+  "source": "PL!E180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 424.5435,
+  "source": "PL!F180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 488.282165311315,
+  "source": "PL!G180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 525.371554998505,
+  "source": "PL!H180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 583.630854771693,
+  "source": "PL!I180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 592.172197470837,
+  "source": "PL!J180"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.321975308641975,
+  "source": "PL!D181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.292744799594115,
+  "source": "PL!E181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.423865315495208,
+  "source": "PL!F181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.434448398734255,
+  "source": "PL!G181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.443735835341025,
+  "source": "PL!H181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.458650696106615,
+  "source": "PL!I181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.437709500055983,
+  "source": "PL!J181"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -7.1,
+  "source": "PL!D182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -19.1,
+  "source": "PL!E182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -23.5552479815455,
+  "source": "PL!F182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -20.0,
+  "source": "PL!G182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -20.0,
+  "source": "PL!H182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -20.0,
+  "source": "PL!I182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -20.0,
+  "source": "PL!J182"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 188.5,
+  "source": "PL!D183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 154.0,
+  "source": "PL!E183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 400.988252018454,
+  "source": "PL!F183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 468.282165311315,
+  "source": "PL!G183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 505.371554998505,
+  "source": "PL!H183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 563.630854771693,
+  "source": "PL!I183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 572.172197470837,
+  "source": "PL!J183"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 6.5,
+  "source": "PL!D184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 22.4,
+  "source": "PL!E184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 52.7241245184543,
+  "source": "PL!F184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 63.2180923170275,
+  "source": "PL!G184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 68.2251599247982,
+  "source": "PL!H184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 76.0901653941786,
+  "source": "PL!I184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 77.2432466585631,
+  "source": "PL!J184"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 182.0,
+  "source": "PL!D185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 131.6,
+  "source": "PL!E185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 348.2641275,
+  "source": "PL!F185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 405.064072994287,
+  "source": "PL!G185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 437.146395073707,
+  "source": "PL!H185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 487.540689377515,
+  "source": "PL!I185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 494.928950812274,
+  "source": "PL!J185"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2024",
+  "value": 2.31,
+  "source": "PL!D188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2025",
+  "value": 1.66,
+  "source": "PL!E188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!F188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2027",
+  "value": 5.0255150847239,
+  "source": "PL!G188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2028",
+  "value": 5.42355135679133,
+  "source": "PL!H188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2029",
+  "value": 6.04877907529939,
+  "source": "PL!I188"
+ },
+ {
+  "page": "BESI",
+  "fig": "表5",
+  "label": "每股盈餘（歐元） FY2030",
+  "value": 6.14044313974183,
+  "source": "PL!J188"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 591.3,
+  "source": "PL!C15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 1001.6,
+  "source": "PL!D15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 1123.91291286584,
+  "source": "PL!E15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 1183.97369145257,
+  "source": "PL!F15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 1272.49529920266,
+  "source": "PL!G15"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合（情境 B） FY2025",
+  "value": 120.0,
+  "source": "PL!C16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合（情境 B） FY2026",
+  "value": 250.4,
+  "source": "PL!D16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合（情境 B） FY2027",
+  "value": 225.296112533223,
+  "source": "PL!E16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合（情境 B） FY2028",
+  "value": 285.356891119961,
+  "source": "PL!F16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合（情境 B） FY2029",
+  "value": 418.809338886673,
+  "source": "PL!G16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務（情境 B） FY2025",
+  "value": 471.3,
+  "source": "PL!C17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務（情境 B） FY2026",
+  "value": 751.2,
+  "source": "PL!D17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務（情境 B） FY2027",
+  "value": 898.616800332613,
+  "source": "PL!E17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務（情境 B） FY2028",
+  "value": 898.616800332613,
+  "source": "PL!F17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務（情境 B） FY2029",
+  "value": 853.685960315983,
+  "source": "PL!G17"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合 營收變動 2026→2028（基準）",
+  "value": 34.956891119961,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務 營收變動 2026→2028（基準）",
+  "value": 147.41680033261298,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 182.37369145256991,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "混合鍵合 占營收（2028，基準）",
+  "value": 0.2410162431648866,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖6",
+  "label": "主流業務 占營收（2028，基準）",
+  "value": 0.7589837568351169,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 A） FY2025",
+  "value": 120.0,
+  "source": "PL!C6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 A） FY2026",
+  "value": 250.4,
+  "source": "PL!D6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 A） FY2027",
+  "value": 837.256896642565,
+  "source": "PL!E6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 A） FY2028",
+  "value": 1041.09698062433,
+  "source": "PL!F6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 A） FY2029",
+  "value": 1148.84150325738,
+  "source": "PL!G6"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 B） FY2025",
+  "value": 120.0,
+  "source": "PL!C16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 B） FY2026",
+  "value": 250.4,
+  "source": "PL!D16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 B） FY2027",
+  "value": 225.296112533223,
+  "source": "PL!E16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 B） FY2028",
+  "value": 285.356891119961,
+  "source": "PL!F16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 B） FY2029",
+  "value": 418.809338886673,
+  "source": "PL!G16"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 C） FY2025",
+  "value": 120.0,
+  "source": "PL!C26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 C） FY2026",
+  "value": 250.4,
+  "source": "PL!D26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 C） FY2027",
+  "value": 42.0801592881022,
+  "source": "PL!E26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 C） FY2028",
+  "value": 175.743948850964,
+  "source": "PL!F26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 8",
+  "label": "混合鍵合（情境 C） FY2029",
+  "value": 192.757719393747,
+  "source": "PL!G26"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.633012007441231,
+  "source": "PL!C8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.646641373801917,
+  "source": "PL!D8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.665227448265814,
+  "source": "PL!E8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.667139162207356,
+  "source": "PL!F8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.667953557448236,
+  "source": "PL!G8"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.633012007441231,
+  "source": "PL!C18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.646641373801917,
+  "source": "PL!D18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.642677926809124,
+  "source": "PL!E18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.645922673255108,
+  "source": "PL!F18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.652971331273609,
+  "source": "PL!G18"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.633012007441231,
+  "source": "PL!C28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.646641373801917,
+  "source": "PL!D28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.630220010586717,
+  "source": "PL!E28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.622356697215745,
+  "source": "PL!F28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.623556415688392,
+  "source": "PL!G28"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A（樂觀）：markets/memory、台積電顆數係數、markets/equipment 皆取 A；HBM 混合鍵合取 Disco 高值；邏輯導入快；份額守住",
+  "source": "PL!A40"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B（基準）：上游皆取 B（2028 顆數 ×0.8、2029 ×0.85；設備 2028 見頂）；HBM 混合鍵合取 Disco 基準；份額小降",
+  "source": "PL!A75"
+ },
+ {
+  "page": "BESI",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C（保守）：上游皆取 C（2028–29 顆數 ×0.6；設備 2027 見頂、2028 −20%）；HBM 混合鍵合取 Disco 低值；邏輯導入慢、份額流失、毛利率下調",
+  "source": "PL!A110"
+ },
+ {
+  "page": "BESI",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 10.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "BESI",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "混合鍵合（情境 B） FY2025",
+  "value": 120.0,
+  "source": "PL!C16"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "混合鍵合（情境 B） FY2026",
+  "value": 250.4,
+  "source": "PL!D16"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "混合鍵合（情境 B） FY2027",
+  "value": 225.296112533223,
+  "source": "PL!E16"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "混合鍵合（情境 B） FY2028",
+  "value": 285.356891119961,
+  "source": "PL!F16"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "混合鍵合（情境 B） FY2029",
+  "value": 418.809338886673,
+  "source": "PL!G16"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.66,
+  "source": "PL!C22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.0255150847239,
+  "source": "PL!E22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.42355135679133,
+  "source": "PL!F22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.04877907529939,
+  "source": "PL!G22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.66,
+  "source": "PL!C22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 4.3364299400653,
+  "source": "PL!D22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.0255150847239,
+  "source": "PL!E22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.42355135679133,
+  "source": "PL!F22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.04877907529939,
+  "source": "PL!G22"
+ },
+ {
+  "page": "BESI",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
+  "value": 28.723425075129494,
+  "source": "本頁計算：In!E117 ÷ PL 摘要 EPS"
+ },
+ {
+  "page": "BESI",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.48758320364531815,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

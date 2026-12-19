@@ -17,14 +17,14 @@
   "page": "Advantest",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 21609.3283461812,
+  "value": 21601.9188560145,
   "source": "Val!B146"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "上檔空間",
-  "value": -0.262102497996203,
+  "value": -0.262355511148556,
   "source": "Val!B149"
  },
  {
@@ -38,7 +38,7 @@
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現目標價",
-  "value": 11937.4704254188,
+  "value": 11922.6514450855,
   "source": "Val!B131"
  },
  {
@@ -101,28 +101,28 @@
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 樂觀（A）",
-  "value": 17880.2335940677,
+  "value": 17866.4487978509,
   "source": "Val!B128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 基準（B）",
-  "value": 10169.5136513015,
+  "value": 10154.3841307543,
   "source": "Val!C128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "現金流折現 保守（C）",
-  "value": 7443.21760773852,
+  "value": 7427.62370176526,
   "source": "Val!D128"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "折現率",
-  "value": 0.123182210922542,
+  "value": 0.123168679922262,
   "source": "Val!B117"
  },
  {
@@ -157,21 +157,21 @@
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數加權目標價",
-  "value": 19748.9457873144,
+  "value": 19741.4910750814,
   "source": "Coord!C11"
  },
  {
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數相對現行",
-  "value": -0.0860916419549694,
+  "value": -0.0861232649438988,
   "source": "Coord!D11"
  },
  {
   "page": "Advantest",
   "fig": "對帳",
   "label": "另一側讀數上檔空間",
-  "value": -0.325629305538181,
+  "value": -0.325883862896315,
   "source": "Coord!C14"
  },
  {
@@ -409,203 +409,203 @@
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案）（相對基準）",
-  "value": -0.0643572149597036,
+  "value": -0.06438147619992,
   "source": "Sens!B753"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案） 的目標價",
-  "value": 20218.6121566712,
+  "value": 20211.1554313134,
   "source": "本頁計算：Val!B146 ×（1 ＋ Sens!B753）"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：每顆測試時間係數 高（相對基準）",
-  "value": 0.0347960331701971,
+  "value": 0.0348092036850669,
   "source": "Sens!C758"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：每顆測試時間係數 高 的目標價",
-  "value": 22361.2472521006,
+  "value": 22353.8644494618,
   "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C758）"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案）（相對基準）",
-  "value": 0.0643520152842902,
+  "value": 0.064376273808431,
   "source": "Sens!C753"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案） 的目標價",
-  "value": 22999.932174197897,
+  "value": 22992.5698990768,
   "source": "本頁計算：Val!B146 ×（1 ＋ Sens!C753）"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
-  "value": 22080.149927865,
+  "value": 22072.8654148881,
   "source": "Sens!C691"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
-  "value": 21210.5439863544,
+  "value": 21203.0358349003,
   "source": "Sens!E691"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "改用美元利率折現的目標價",
-  "value": 20919.3626646199,
+  "value": 20911.9529566834,
   "source": "Sens!C700"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整的加權目標價",
-  "value": 20938.22596640745,
+  "value": 20930.816476240798,
   "source": "本頁計算：In!E179 × Val!B131 ＋（1 − 權重）× Val!B142"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.2621024979962029,
+  "value": -0.26235551114855726,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
-  "value": -0.32562930553818004,
+  "value": -0.32588386289631543,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（低案） 上檔",
-  "value": -0.3095915261508896,
+  "value": -0.30984615225154855,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：每顆測試時間係數 高 上檔",
-  "value": -0.23642659204027328,
+  "value": -0.23667869388896023,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "營運單項：Advantest SoC 市占 ±5 個百分點（高案） 上檔",
-  "value": -0.21461730666901502,
+  "value": -0.21486870756097665,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率低一個百分點 上檔",
-  "value": -0.2460252713722042,
+  "value": -0.2462740169066724,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "折現率高一個百分點 上檔",
-  "value": -0.27571985704782653,
+  "value": -0.27597623920436054,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "圖1",
   "label": "同業比較不加歷史倍數調整 上檔",
-  "value": -0.28501874794579296,
+  "value": -0.2852717610981459,
   "source": "本頁計算：目標價 ÷ In!E137 − 1"
  },
  {
   "page": "Advantest",
   "fig": "估值",
   "label": "共識 ÷ 模型目標價",
-  "value": 1.9753506132245646,
+  "value": 1.9760281614110025,
   "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 樂觀（A）",
-  "value": 10702.3619906225,
+  "value": 10703.6573084191,
   "source": "Val!B122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 5748.33220986789,
+  "value": 5748.91936279883,
   "source": "Val!C122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "企業價值 保守（C）",
-  "value": 3996.72511076229,
+  "value": 3997.06898947792,
   "source": "Val!D122"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 樂觀（A）",
-  "value": 0.563887393623846,
+  "value": 0.563923552417349,
   "source": "Val!B129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.456511995136472,
+  "value": 0.45654989077317,
   "source": "Val!C129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "終值占企業價值 保守（C）",
-  "value": 0.366458025157413,
+  "value": 0.366494346377406,
   "source": "Val!D129"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 樂觀（A）",
-  "value": -0.3894405465573604,
+  "value": -0.38991125839675944,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 基準（B）",
-  "value": -0.6527398445859143,
+  "value": -0.6532564749614376,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現相對現價 保守（C）",
-  "value": -0.7458351508369978,
+  "value": -0.746367638662617,
   "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
  },
  {
   "page": "Advantest",
   "fig": "表2",
   "label": "現金流折現加權相對現價",
-  "value": -0.5923691164275636,
+  "value": -0.5928751427322692,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  },
  {
@@ -717,217 +717,217 @@
   "page": "Advantest",
   "fig": "圖3",
   "label": "SoC 測試機市場 CY2026 取 11.0／12.0 十億美元 低案",
-  "value": -0.00820027821795366,
+  "value": -0.00820337522686154,
   "source": "Sens!B751"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "SoC 測試機市場 CY2026 取 11.0／12.0 十億美元 高案",
-  "value": 0.00783091589687968,
+  "value": 0.00783387091645249,
   "source": "Sens!C751"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場 3.7／4.9 十億美元 低案",
-  "value": 0.013984559576536,
+  "value": 0.0139899404056856,
   "source": "Sens!B752"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場 3.7／4.9 十億美元 高案",
-  "value": -0.0139814932310559,
+  "value": -0.013986872433417,
   "source": "Sens!C752"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest SoC 市占 ±5 個百分點 低案",
-  "value": -0.0643572149597036,
+  "value": -0.06438147619992,
   "source": "Sens!B753"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest SoC 市占 ±5 個百分點 高案",
-  "value": 0.0643520152842902,
+  "value": 0.064376273808431,
   "source": "Sens!C753"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest 記憶體測試機市占 ±5 個百分點 低案",
-  "value": -0.00346442005702263,
+  "value": -0.00346582046030397,
   "source": "Sens!B754"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "Advantest 記憶體測試機市占 ±5 個百分點 高案",
-  "value": 0.00346222877624158,
+  "value": 0.0034636280417315,
   "source": "Sens!C754"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "記憶體 HBM 比重 30%／70% 低案",
-  "value": -0.00389233230244124,
+  "value": -0.00389406563986705,
   "source": "Sens!B755"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "記憶體 HBM 比重 30%／70% 高案",
-  "value": 0.00387507156875144,
+  "value": 0.00387679606629865,
   "source": "Sens!C755"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "匯率 ¥140／¥160 低案",
-  "value": -0.00559754365083609,
+  "value": -0.00559960837330542,
   "source": "Sens!B756"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "匯率 ¥140／¥160 高案",
-  "value": 0.00559744035456688,
+  "value": 0.00559950503968398,
   "source": "Sens!C756"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "淨利÷營業利益 0.72／指引隱含 0.78 低案",
-  "value": -0.0294305965722386,
+  "value": -0.0294404038964962,
   "source": "Sens!B757"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "淨利÷營業利益 0.72／指引隱含 0.78 高案",
-  "value": 0.0134518461803774,
+  "value": 0.0134563372190042,
   "source": "Sens!C757"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "每顆測試時間係數 低／高 低案",
-  "value": -0.0290652552985893,
+  "value": -0.0290762689909893,
   "source": "Sens!B758"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "每顆測試時間係數 低／高 高案",
-  "value": 0.0347960331701971,
+  "value": 0.0348092036850669,
   "source": "Sens!C758"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場年增 0%／8% 低案",
-  "value": -0.024798425938037,
+  "value": -0.0248082490939963,
   "source": "Sens!B759"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "非 AI SoC 市場年增 0%／8% 高案",
-  "value": 0.026369148277952,
+  "value": 0.0263796596780492,
   "source": "Sens!C759"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "其他系統與服務成長 低／高 低案",
-  "value": -0.00314954067125484,
+  "value": -0.00315098347137577,
   "source": "Sens!B760"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "其他系統與服務成長 低／高 高案",
-  "value": 0.0034031335065301,
+  "value": 0.00340470616574495,
   "source": "Sens!C760"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "FY2030 顆數與記憶體變化 −10%／+10% 低案",
-  "value": -0.0057853416227438,
+  "value": -0.00578837859638504,
   "source": "Sens!B761"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "FY2030 顆數與記憶體變化 −10%／+10% 高案",
-  "value": 0.00589659964799982,
+  "value": 0.00589969626131226,
   "source": "Sens!C761"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "情境權重 低案",
-  "value": -0.228523547703299,
+  "value": -0.228619868118784,
   "source": "Sens!B762"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "情境權重 高案",
-  "value": 0.288546563618374,
+  "value": 0.28866947283777,
   "source": "Sens!C762"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "WACC ±1pt 低案",
-  "value": 0.021787885960233,
+  "value": 0.0218011447044406,
   "source": "Sens!B763"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "WACC ±1pt 高案",
-  "value": -0.0184542690748292,
+  "value": -0.0184651661629227,
   "source": "Sens!C763"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "β 低／高 低案",
-  "value": 0.0364050852434323,
+  "value": 0.0364265214714217,
   "source": "Sens!B764"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "β 低／高 高案",
-  "value": -0.0269459687052557,
+  "value": -0.0269634930760811,
   "source": "Sens!C764"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "ERP 低／高 低案",
-  "value": 0.0325379231211245,
+  "value": 0.0325571759009038,
   "source": "Sens!B765"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "ERP 低／高 高案",
-  "value": -0.0247671115316834,
+  "value": -0.0247831496876105,
   "source": "Sens!C765"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
-  "value": -0.00119633795319007,
+  "value": -0.00119700753100493,
   "source": "Sens!B766"
  },
  {
@@ -941,70 +941,70 @@
   "page": "Advantest",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高案",
-  "value": 0.0105291413495028,
+  "value": 0.0105373582425181,
   "source": "Sens!C767"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
-  "value": 0.00390520936728089,
+  "value": 0.00390680339245875,
   "source": "Sens!B768"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
-  "value": -0.003905209367281,
+  "value": -0.00390680339245864,
   "source": "Sens!C768"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
-  "value": 0.00449012250555403,
+  "value": 0.00449188923711152,
   "source": "Sens!B769"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
-  "value": -0.00431734994724331,
+  "value": -0.0043190486978647,
   "source": "Sens!C769"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低案",
-  "value": -0.0155789259314689,
+  "value": -0.0155847595734481,
   "source": "Sens!B770"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "終值改用另一種算法 高案",
-  "value": 0.0250686323795657,
+  "value": 0.0250874888227381,
   "source": "Sens!C771"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "改用美元利率折現 低案",
-  "value": -0.0319290664896204,
+  "value": -0.0319400282877685,
   "source": "Sens!B772"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 低案",
-  "value": 0.179031162205865,
+  "value": 0.179229770752224,
   "source": "Sens!B773"
  },
  {
   "page": "Advantest",
   "fig": "圖3",
   "label": "現金流折現權重 30%／70% 高案",
-  "value": -0.179031162205865,
+  "value": -0.179229770752224,
   "source": "Sens!C773"
  },
  {
@@ -1151,42 +1151,42 @@
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的折現率",
-  "value": 0.0375590737463958,
+  "value": 0.0375380760703007,
   "source": "RevDCF!B87"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的營業利益率",
-  "value": 1.39739725274537,
+  "value": 1.39802479381498,
   "source": "RevDCF!B32"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "模型的等效營業利益率",
-  "value": 0.405783547196562,
+  "value": 0.405780482992743,
   "source": "RevDCF!B31"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "現價隱含的營收倍數",
-  "value": 3.48438787096784,
+  "value": 3.48598393158422,
   "source": "RevDCF!B39"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "企業價值需為模型的倍數",
-  "value": 3.13652105155939,
+  "value": 3.1379264561642,
   "source": "RevDCF!B12"
  },
  {
   "page": "Advantest",
   "fig": "表4",
   "label": "隱含折現率下的每股價值 − 支持現價所需值",
-  "value": 9.35688149183989e-08,
+  "value": -8.75697878655046e-08,
   "source": "RevDCF!B90"
  },
  {
@@ -2593,28 +2593,28 @@
   "page": "Advantest",
   "fig": "重點觀察",
   "label": "現金流折現 ÷ 現價",
-  "value": 0.4076308835724364,
+  "value": 0.4071248572677309,
   "source": "本頁計算：現金流折現目標價 ÷ 現價"
  },
  {
   "page": "Advantest",
   "fig": "重點觀察",
   "label": "到中立邊界的目標價變動",
-  "value": 0.01640132669285088,
+  "value": 0.016749953853509414,
   "source": "本頁計算：中立邊界目標價 ÷ Val!B146 − 1"
  },
  {
   "page": "Advantest",
   "fig": "重點觀察",
   "label": "到強力放空邊界的目標價變動",
-  "value": 0.3223991155380994,
+  "value": 0.3221666974309937,
   "source": "本頁計算：強力放空邊界目標價 ÷ Val!B146 − 1"
  },
  {
   "page": "Advantest",
   "fig": "橫幅",
   "label": "現金流折現相對現價",
-  "value": -0.5923691164275636,
+  "value": -0.5928751427322692,
   "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
  }
 ]

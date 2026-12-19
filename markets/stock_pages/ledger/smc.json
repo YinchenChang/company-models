@@ -1,0 +1,2214 @@
+[
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 65500.0,
+  "source": "Yahoo Finance 日線 6273.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
+ },
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 62709.7670478481,
+  "source": "Val!B10"
+ },
+ {
+  "page": "SMC",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 65896.8543106684,
+  "source": "Val!B11"
+ },
+ {
+  "page": "SMC",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 59522.6797850279,
+  "source": "Val!B12"
+ },
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 55300.0,
+  "source": "In!E47"
+ },
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B15"
+ },
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B19"
+ },
+ {
+  "page": "SMC",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B18"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 75961.5994035667,
+  "source": "Val!B8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 63023.9951883331,
+  "source": "Val!C8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 48829.4784111597,
+  "source": "Val!D8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 81142.588900955,
+  "source": "Val!B5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 65674.5816868223,
+  "source": "Val!C5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 51095.6649680738,
+  "source": "Val!D5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 70780.6099061783,
+  "source": "Val!B6"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 60373.4086898438,
+  "source": "Val!C6"
+ },
+ {
+  "page": "SMC",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 46563.2918542456,
+  "source": "Val!D6"
+ },
+ {
+  "page": "SMC",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.04259897636873122,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "SMC",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.1844484629294756,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "SMC",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：SMC 的股價由工廠自動化設備投資循環（現由半導體與資料中心帶動）決定——營收＝銷售量 × 價格（單一報告分部，地區子列），毛利率與營業費用彈性決定利潤槓桿；機器人（實體 AI）只占需求一小部分，另列曝險、不主導目標價",
+  "source": "README!A3"
+ },
+ {
+  "page": "SMC",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：受注指數（FY2025＝100）連兩個月低於 FY2026 營收指數 127；半導體／電機受注指數跌破 150；單季毛利率跌破 45%；季營收年增轉負",
+  "source": "README!A6"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023",
+  "value": 776.873,
+  "source": "PL!C13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024",
+  "value": 792.108,
+  "source": "PL!D13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025",
+  "value": 842.541,
+  "source": "PL!E13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 1073.0,
+  "source": "PL!F13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 1252.45925,
+  "source": "PL!G13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 1372.94582985,
+  "source": "PL!H13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 1505.02321868157,
+  "source": "PL!I13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 1619.2544809795,
+  "source": "PL!J13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 1742.15589608584,
+  "source": "PL!K13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 1874.38552859876,
+  "source": "PL!L13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023",
+  "value": 776.873,
+  "source": "PL!C51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024",
+  "value": 792.108,
+  "source": "PL!D51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025",
+  "value": 842.541,
+  "source": "PL!E51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 1073.0,
+  "source": "PL!F51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 1143.0669,
+  "source": "PL!G51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 1206.221346225,
+  "source": "PL!H51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 1272.86507560393,
+  "source": "PL!I51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 1330.39857702123,
+  "source": "PL!J51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 1390.53259270259,
+  "source": "PL!K51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 1453.38466589275,
+  "source": "PL!L51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023",
+  "value": 776.873,
+  "source": "PL!C89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024",
+  "value": 792.108,
+  "source": "PL!D89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025",
+  "value": 842.541,
+  "source": "PL!E89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 1073.0,
+  "source": "PL!F89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 965.7,
+  "source": "PL!G89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 985.014,
+  "source": "PL!H89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 1004.71428,
+  "source": "PL!I89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 1024.8085656,
+  "source": "PL!J89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 1045.304736912,
+  "source": "PL!K89"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 1066.21083165024,
+  "source": "PL!L89"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 196.226,
+  "source": "PL!C59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 190.246,
+  "source": "PL!D59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 190.558,
+  "source": "PL!E59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 294.0,
+  "source": "PL!F59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 304.5842465,
+  "source": "PL!G59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 323.920233694225,
+  "source": "PL!H59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 344.43537485575,
+  "source": "PL!I59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 362.240773642343,
+  "source": "PL!J59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 380.931863475616,
+  "source": "PL!K59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 400.551602465579,
+  "source": "PL!L59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 178.353,
+  "source": "PL!C64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 156.459,
+  "source": "PL!D64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 167.312,
+  "source": "PL!E64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 238.0,
+  "source": "PL!F64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 235.14065748,
+  "source": "PL!G64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 249.062568259842,
+  "source": "PL!H64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 263.83346989614,
+  "source": "PL!I64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 276.653357022487,
+  "source": "PL!J64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 290.110941702444,
+  "source": "PL!K64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 304.237153775217,
+  "source": "PL!L64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2023",
+  "value": 2766.94,
+  "source": "PL!C70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": 2444.63,
+  "source": "PL!D70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": 2640.04,
+  "source": "PL!E70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 3789.21,
+  "source": "PL!F70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 3827.72146808688,
+  "source": "PL!G70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 4054.3483617083,
+  "source": "PL!H70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 4294.79549621148,
+  "source": "PL!I70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 4503.48317148576,
+  "source": "PL!J70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 4722.55156374136,
+  "source": "PL!K70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 4952.5041622974,
+  "source": "PL!L70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.467356955383956,
+  "source": "PL!C56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.45832007756518,
+  "source": "PL!D56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.452739985353829,
+  "source": "PL!E56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.475,
+  "source": "PL!F56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.465,
+  "source": "PL!G56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.465,
+  "source": "PL!H56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.465,
+  "source": "PL!I56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.465,
+  "source": "PL!J56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.465,
+  "source": "PL!K56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.465,
+  "source": "PL!L56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.252584399251873,
+  "source": "PL!C60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.2401768445717,
+  "source": "PL!D60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.226170595852309,
+  "source": "PL!E60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.273998136067102,
+  "source": "PL!F60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.266462309861304,
+  "source": "PL!G60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.268541287805898,
+  "source": "PL!H60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.27059849583219,
+  "source": "PL!I60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.272279886568582,
+  "source": "PL!J60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.273946734851609,
+  "source": "PL!K60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.275599166459858,
+  "source": "PL!L60"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對指引（低）",
+  "value": 60997.8019874448,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對指引（低）",
+  "value": -0.0272998153397233,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對指引（高）",
+  "value": 65563.0421485204,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對指引（高）",
+  "value": 0.0454996922328734,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 銷售量年增（情境 B）（低）",
+  "value": 61091.8546295643,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 銷售量年增（情境 B）（低）",
+  "value": -0.0258000068322584,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 銷售量年增（情境 B）（高）",
+  "value": 64327.6794661319,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 銷售量年增（情境 B）（高）",
+  "value": 0.0258000068322579,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2028–29 銷售量年增（情境 B）（低）",
+  "value": 61772.4587574897,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028–29 銷售量年增（情境 B）（低）",
+  "value": -0.0149467672179876,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2028–29 銷售量年增（情境 B）（高）",
+  "value": 63666.8543587957,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028–29 銷售量年增（情境 B）（高）",
+  "value": 0.0152621729597133,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2030–32 銷售量年增（情境 B）（低）",
+  "value": 62178.8604612511,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2030–32 銷售量年增（情境 B）（低）",
+  "value": -0.00846609087531669,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2030–32 銷售量年增（情境 B）（高）",
+  "value": 63263.0296335648,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2030–32 銷售量年增（情境 B）（高）",
+  "value": 0.00882259035174759,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：每年價格變化（情境 B）（低）",
+  "value": 62266.6977682728,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每年價格變化（情境 B）（低）",
+  "value": -0.00706539508011961,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：每年價格變化（情境 B）（高）",
+  "value": 63621.9892795904,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每年價格變化（情境 B）（高）",
+  "value": 0.0145467329044016,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（低）",
+  "value": 61122.7130864252,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（低）",
+  "value": -0.0253079230897474,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（高）",
+  "value": 63767.80302213,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（高）",
+  "value": 0.0168719487264972,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：營業費用彈性（低）",
+  "value": 64773.2628245047,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業費用彈性（低）",
+  "value": 0.0329054926177945,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：營業費用彈性（高）",
+  "value": 59697.6762132731,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業費用彈性（高）",
+  "value": -0.0480322440406573,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：業外損益（低）",
+  "value": 61820.5494964692,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外損益（低）",
+  "value": -0.0141798892459677,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：業外損益（高）",
+  "value": 63598.984599227,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外損益（高）",
+  "value": 0.014179889245967,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 64348.577290972,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.0261332535627736,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 61070.9568047242,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.0261332535627742,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（低）",
+  "value": 62289.2020968123,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（低）",
+  "value": -0.00670653027167067,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（高）",
+  "value": 63071.7446270922,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（高）",
+  "value": 0.00577226796214836,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 設備投資（低）",
+  "value": 62833.2415690023,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 設備投資（低）",
+  "value": 0.00196898389145606,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 設備投資（高）",
+  "value": 62668.60887413,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 設備投資（高）",
+  "value": -0.000656327963819647,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（低）",
+  "value": 63567.7686123922,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
+  "value": 0.0136821041591404,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（高）",
+  "value": 61422.7647010319,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
+  "value": -0.0205231562387119,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（低）",
+  "value": 63234.6763258749,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
+  "value": 0.00837045491854993,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（高）",
+  "value": 62316.085089328,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
+  "value": -0.00627784118891295,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：下半年營運資金增加（低）",
+  "value": 62966.7970278653,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：下半年營運資金增加（低）",
+  "value": 0.00409872324706728,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：下半年營運資金增加（高）",
+  "value": 62452.737067831,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：下半年營運資金增加（高）",
+  "value": -0.00409872324706606,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：尚待買回金額（低）",
+  "value": 62214.900315745,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：尚待買回金額（低）",
+  "value": -0.00789138208288243,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：投資有價證券計入比例（低）",
+  "value": 62512.7895523622,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：投資有價證券計入比例（低）",
+  "value": -0.0031410975476216,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：β（低）",
+  "value": 70334.5110299983,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.121587821819406,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：β（高）",
+  "value": 57843.2877190759,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.0776032117143578,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：ERP（低）",
+  "value": 66251.8364640538,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ERP（低）",
+  "value": 0.0564835365040195,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：ERP（高）",
+  "value": 59906.0134392681,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ERP（高）",
+  "value": -0.0447099987860061,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 62558.375129126,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.00241416809293205,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 62709.7670478481,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.0,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 66360.4119015584,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.0582149324669761,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（低）",
+  "value": 66762.9635805087,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（低）",
+  "value": 0.0646342144688237,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（高）",
+  "value": 59549.6962537036,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（高）",
+  "value": -0.050392003397706,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（低）",
+  "value": 61434.93214272,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（低）",
+  "value": -0.0203291283821132,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）",
+  "value": 63984.6019529762,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（高）",
+  "value": 0.0203291283821128,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 75961.5994035667,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.211320069896087,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 63023.9951883331,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": 0.00501083252701662,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 48829.4784111597,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.221341734950118,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 65894.9454952368,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "SMC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.0507923820695804,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "SMC",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 17.112007899764276,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 15.17,
+  "source": "Recon!D25"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "同業前瞻 P/E 中位數（倍；三情境同動，只影響 Comparable 腿）；驗證：重算上檔 +0.00% vs 目標 +0%",
+  "source": "Recon!E25"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 11.39589751942356,
+  "source": "Recon!C25"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +25%）",
+  "value": 15.17,
+  "source": "Recon!D26"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +25%）",
+  "value": "同業前瞻 P/E 中位數（倍；三情境同動，只影響 Comparable 腿）；驗證：重算上檔 +25.00% vs 目標 +25%",
+  "source": "Recon!E26"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": 18.44454167081846,
+  "source": "Recon!C26"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -25%）",
+  "value": 15.17,
+  "source": "Recon!D27"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -25%）",
+  "value": "同業前瞻 P/E 中位數（倍；三情境同動，只影響 Comparable 腿）",
+  "source": "Recon!E27"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -25%）",
+  "value": "區間 5～35 倍 內無解",
+  "source": "Recon!C27"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": -0.01,
+  "source": "Recon!D28"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B 的 FY2027 起毛利率調整（pt；其他不變，整本重算；情境 A／C 不動）；驗證：重算上檔 +0.00% vs 目標 +0%",
+  "source": "Recon!E28"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": -0.08003322408651652,
+  "source": "Recon!C28"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +25%）",
+  "value": -0.01,
+  "source": "Recon!D29"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +25%）",
+  "value": "情境 B 的 FY2027 起毛利率調整（pt；其他不變，整本重算；情境 A／C 不動）；驗證：重算上檔 +25.00% vs 目標 +25%",
+  "source": "Recon!E29"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": 0.05063341047081008,
+  "source": "Recon!C29"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -25%）",
+  "value": -0.01,
+  "source": "Recon!D30"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -25%）",
+  "value": "情境 B 的 FY2027 起毛利率調整（pt；其他不變，整本重算；情境 A／C 不動）",
+  "source": "Recon!E30"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -25%）",
+  "value": "區間 -15%～+6% 內無解",
+  "source": "Recon!C30"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.0,
+  "source": "Recon!D31"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "WACC 加減（三情境同動；只影響 DCF 腿）；驗證：重算上檔 -0.18% vs 目標 +0%",
+  "source": "Recon!E31"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 0.02872463760372424,
+  "source": "Recon!C31"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +25%）",
+  "value": 0.0,
+  "source": "Recon!D32"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +25%）",
+  "value": "WACC 加減（三情境同動；只影響 DCF 腿）；驗證：重算上檔 +24.31% vs 目標 +25%",
+  "source": "Recon!E32"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +25%）",
+  "value": -0.01404153397927969,
+  "source": "Recon!C32"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -25%）",
+  "value": 0.0,
+  "source": "Recon!D33"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -25%）",
+  "value": "WACC 加減（三情境同動；只影響 DCF 腿）",
+  "source": "Recon!E33"
+ },
+ {
+  "page": "SMC",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -25%）",
+  "value": "區間 -4%～+8% 內無解",
+  "source": "Recon!C33"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 776.873,
+  "source": "PL!C51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 792.108,
+  "source": "PL!D51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 842.541,
+  "source": "PL!E51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 1073.0,
+  "source": "PL!F51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 1143.0669,
+  "source": "PL!G51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 1206.221346225,
+  "source": "PL!H51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 1272.86507560393,
+  "source": "PL!I51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 1330.39857702123,
+  "source": "PL!J51"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.467356955383956,
+  "source": "PL!C56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.45832007756518,
+  "source": "PL!D56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.452739985353829,
+  "source": "PL!E56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.475,
+  "source": "PL!F56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.465,
+  "source": "PL!G56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.465,
+  "source": "PL!H56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.465,
+  "source": "PL!I56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.465,
+  "source": "PL!J56"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 196.226,
+  "source": "PL!C59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 190.246,
+  "source": "PL!D59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 190.558,
+  "source": "PL!E59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 294.0,
+  "source": "PL!F59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 304.5842465,
+  "source": "PL!G59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 323.920233694225,
+  "source": "PL!H59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 344.43537485575,
+  "source": "PL!I59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 362.240773642343,
+  "source": "PL!J59"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.252584399251873,
+  "source": "PL!C60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.2401768445717,
+  "source": "PL!D60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.226170595852309,
+  "source": "PL!E60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.273998136067102,
+  "source": "PL!F60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.266462309861304,
+  "source": "PL!G60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.268541287805898,
+  "source": "PL!H60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.27059849583219,
+  "source": "PL!I60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.272279886568582,
+  "source": "PL!J60"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023",
+  "value": 178.353,
+  "source": "PL!C64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024",
+  "value": 156.459,
+  "source": "PL!D64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025",
+  "value": 167.312,
+  "source": "PL!E64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 238.0,
+  "source": "PL!F64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 235.14065748,
+  "source": "PL!G64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 249.062568259842,
+  "source": "PL!H64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 263.83346989614,
+  "source": "PL!I64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 276.653357022487,
+  "source": "PL!J64"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2023",
+  "value": 2766.94,
+  "source": "PL!C70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2024",
+  "value": 2444.63,
+  "source": "PL!D70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2025",
+  "value": 2640.04,
+  "source": "PL!E70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2026",
+  "value": 3789.21,
+  "source": "PL!F70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2027",
+  "value": 3827.72146808688,
+  "source": "PL!G70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2028",
+  "value": 4054.3483617083,
+  "source": "PL!H70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2029",
+  "value": 4294.79549621148,
+  "source": "PL!I70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2030",
+  "value": 4503.48317148576,
+  "source": "PL!J70"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 模型",
+  "value": 1073.0,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 對照",
+  "value": 1073.0,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 說明",
+  "value": "公司指引（Interested-party）；基準 g_anc＝0，與指引相同",
+  "source": "Recon!E3"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營業利益 模型",
+  "value": 294.0,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營業利益 對照",
+  "value": 294.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營業利益 說明",
+  "value": "公司指引",
+  "source": "Recon!E4"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 模型",
+  "value": 238.0,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 對照",
+  "value": 238.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 說明",
+  "value": "公司指引（模型含上半特別損益，稅率由指引反推）",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 EPS 模型",
+  "value": 3789.21,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 EPS 對照",
+  "value": 3789.21,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 EPS 說明",
+  "value": "公司指引",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 中間決算前共識 模型",
+  "value": 1073.0,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 中間決算前共識 對照",
+  "value": 1070.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 中間決算前共識 說明",
+  "value": "資料商共識（2026-09-02 頁面，財報前，只作歷史對照）",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "10 月受注指數 ÷ FY2026 營收指數（FY2025＝100） 模型",
+  "value": 1.51,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "10 月受注指數 ÷ FY2026 營收指數（FY2025＝100） 對照",
+  "value": 1.27352852858199,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "10 月受注指數 ÷ FY2026 營收指數（FY2025＝100） 說明",
+  "value": "受注 151（公司簡報，Interested-party）÷ 指引營收指數；口徑：受注為單月、營收為全年，只看方向",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 模型",
+  "value": 62709.7670478481,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 對照",
+  "value": 88154.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 說明",
+  "value": "賣方 13 位平均（2026-08-13，財報前；Interested-party）",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2026（百萬美元；9/12 × CY2026＋3/12 × CY2027 以 CY2026 代） 模型",
+  "value": 117.18,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2026（百萬美元；9/12 × CY2026＋3/12 × CY2027 以 CY2026 代） 對照",
+  "value": 313.09,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2026（百萬美元；9/12 × CY2026＋3/12 × CY2027 以 CY2026 代） 說明",
+  "value": "線 6 情境!D44:D46（CY2026）；會計年度錯開 3 個月，CY2027 未讀，以 CY2026 代（差約 1–2%）",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2030（百萬美元；9/12 × CY2030＋3/12 × CY2031） 模型",
+  "value": 136.689661238597,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2030（百萬美元；9/12 × CY2030＋3/12 × CY2031） 對照",
+  "value": 393.697119242033,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "機器人拉動的氣動市場 FY2030（百萬美元；9/12 × CY2030＋3/12 × CY2031） 說明",
+  "value": "線 6 情境!H44:I46；原則第 10 節第 49 條月數加權",
+  "source": "Recon!E14"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 份額（低／基準／高） 模型",
+  "value": 0.25,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 份額（低／基準／高） 對照",
+  "value": 0.36,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 份額（低／基準／高） 說明",
+  "value": "Assumed；全球氣動份額 36% 為公司自稱",
+  "source": "Recon!E15"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2026（¥B） 模型",
+  "value": 4.62861,
+  "source": "Recon!B16"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2026（¥B） 對照",
+  "value": 17.8085592,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2026（¥B） 說明",
+  "value": "市場 × 份額 × 158 日圓",
+  "source": "Recon!E16"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2030（¥B） 模型",
+  "value": 5.39924161892459,
+  "source": "Recon!B17"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2030（¥B） 對照",
+  "value": 22.3934921424869,
+  "source": "Recon!C17"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "SMC 機器人用氣動營收 FY2030（¥B） 說明",
+  "value": "匯率固定 158",
+  "source": "Recon!E17"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2026 合併營收（情境 B） 模型",
+  "value": 0.00431370922646785,
+  "source": "Recon!B18"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2026 合併營收（情境 B） 對照",
+  "value": 0.0165969796831314,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2026 合併營收（情境 B） 說明",
+  "value": "實體 AI（機器人）曝險占比",
+  "source": "Recon!E18"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2030 合併營收（情境 B） 模型",
+  "value": 0.00405836394609917,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2030 合併營收（情境 B） 對照",
+  "value": 0.0168321678399762,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "占 FY2030 合併營收（情境 B） 說明",
+  "value": "人形、AMR、車用的氣動內容在線模型基準為 0，未計",
+  "source": "Recon!E19"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：全球工業機器人裝機 CY2025 → CY2026 → CY2032（台；線 3） 模型",
+  "value": 603307.0,
+  "source": "Recon!B20"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：全球工業機器人裝機 CY2025 → CY2026 → CY2032（台；線 3） 對照",
+  "value": 655010.4099,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：全球工業機器人裝機 CY2025 → CY2026 → CY2032（台；線 3） 說明",
+  "value": "線 3 下游取數 IR.inst.global.*.base",
+  "source": "Recon!E20"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：機器人裝機 CY2026→CY2032 年複合（線 3）vs 本模型 FY2027–FY2032 營收年複合（情境 B） 模型",
+  "value": 0.0657842183106296,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：機器人裝機 CY2026→CY2032 年複合（線 3）vs 本模型 FY2027–FY2032 營收年複合（情境 B） 對照",
+  "value": 0.0518734062723165,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "SMC",
+  "fig": "表8",
+  "label": "對照：機器人裝機 CY2026→CY2032 年複合（線 3）vs 本模型 FY2027–FY2032 營收年複合（情境 B） 說明",
+  "value": "SMC 量的路徑不讀機器人裝機（機器人占需求小）；差異列出、不校準",
+  "source": "Recon!E21"
+ },
+ {
+  "page": "SMC",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 53.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

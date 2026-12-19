@@ -1,0 +1,2123 @@
+[
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 142.520004,
+  "source": "In!E91"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-18 收盤）",
+  "source": "In!B91"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 102.918290310012,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.277867755953666,
+  "source": "Val!B44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B53"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 32.5139805161351,
+  "source": "Val!B23"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 173.32260010389,
+  "source": "Val!B66"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 173.32260010389,
+  "source": "Val!B37"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 282.55,
+  "source": "Val!B43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis.com：11 位分析師平均（分析師資料 2026-10-05 更新，股價當時約 165–200）；Interested-party",
+  "source": "Val!E43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E95"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E92"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E93"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E94"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 75.5838859388364,
+  "source": "Val!B20"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 19.6776294689684,
+  "source": "Val!C20"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 0.0,
+  "source": "Val!D20"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.143774414436275,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.0,
+  "source": "Val!B65"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "同業前瞻股價淨值比中位數",
+  "value": 9.90344759435786,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股淨值（情境加權）",
+  "value": 5.31612172142857,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 106.89000300000001,
+  "source": "本頁計算：In!E91 × 0.75"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 71.260002,
+  "source": "本頁計算：In!E91 × 0.5"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "評價用稀釋股數（十億股）",
+  "value": 0.3037568836484,
+  "source": "Val!B36"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股營收（情境加權）",
+  "value": 17.50123868001624,
+  "source": "本頁計算：Val 12 個月後的前瞻營收（情境加權）÷ 評價用稀釋股數"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端核心營收（情境 B） FY2026",
+  "value": 0.587442,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端核心營收（情境 B） FY2027",
+  "value": 2.43809523809524,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端核心營收（情境 B） FY2028",
+  "value": 4.97371428571429,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端核心營收（情境 B） FY2029",
+  "value": 6.31954285714286,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心營收合計（情境 B） FY2025",
+  "value": 0.51,
+  "source": "PL!C44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心營收合計（情境 B） FY2026",
+  "value": 0.952142,
+  "source": "PL!D44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心營收合計（情境 B） FY2027",
+  "value": 2.82103023809524,
+  "source": "PL!E44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心營收合計（情境 B） FY2028",
+  "value": 5.37579603571429,
+  "source": "PL!F44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心營收合計（情境 B） FY2029",
+  "value": 6.74172869464286,
+  "source": "PL!G44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2026",
+  "value": -1.11943800553865,
+  "source": "PL!D64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2027",
+  "value": 0.615670522684116,
+  "source": "PL!E64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2028",
+  "value": 1.67426302446347,
+  "source": "PL!F64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2029",
+  "value": 1.62730959198834,
+  "source": "PL!G64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心毛利率（情境 B） FY2025",
+  "value": 0.390392156862745,
+  "source": "PL!C51"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心毛利率（情境 B） FY2026",
+  "value": 0.443683820270506,
+  "source": "PL!D51"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心毛利率（情境 B） FY2027",
+  "value": 0.433881019535252,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心毛利率（情境 B） FY2028",
+  "value": 0.43944007817221,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "核心毛利率（情境 B） FY2029",
+  "value": 0.407513282965153,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端 ÷ 營收 FY2026（基準）",
+  "value": 0.6169688974963818,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端 ÷ 營收 FY2027（基準）",
+  "value": 0.8642570381455543,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端 ÷ 營收 FY2028（基準）",
+  "value": 0.9252051701127133,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端 ÷ 營收 FY2029（基準）",
+  "value": 0.9373772133791918,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "雲端營收 2028 ÷ 2026 − 1（基準）",
+  "value": 7.466732521192373,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 231.48745757497176,
+  "source": "本頁計算：In!E91 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": -2.4956281778711364,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（低案）（相對基準）",
+  "value": -0.166142189204493,
+  "source": "Sens!B798"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（低案） 的目標價",
+  "value": 85.81922024872304,
+  "source": "本頁計算：Val!B41 ×（1 ＋ Sens!B798）"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：平均計費 MW 係數 ×1.2（相對基準）",
+  "value": 0.0936881189988679,
+  "source": "Sens!C797"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：平均計費 MW 係數 ×1.2 的目標價",
+  "value": 112.56051133973644,
+  "source": "本頁計算：Val!B41 ×（1 ＋ Sens!C797）"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（高案）（相對基準）",
+  "value": 0.100306237371008,
+  "source": "Sens!C798"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（高案） 的目標價",
+  "value": 113.24163676766636,
+  "source": "本頁計算：Val!B41 ×（1 ＋ Sens!C798）"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 104.37439695123,
+  "source": "Sens!C30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 101.67788967987,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 102.91829031001255,
+  "source": "本頁計算：In!E95 × Val!B23 ＋（1 − 權重）× Val!B37"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.2778677559536695,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（低案） 上檔",
+  "value": -0.3978443878746801,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：平均計費 MW 係數 ×1.2 上檔",
+  "value": -0.21021254434053738,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "營運單項：每 MW 年營收（高案） 上檔",
+  "value": -0.2054333876690997,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.26765089796636554,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.2865711000129497,
+  "source": "本頁計算：目標價 ÷ In!E91 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.745381789270874,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 14.7327336479925,
+  "source": "Val!B14"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": -0.0742877221455851,
+  "source": "Val!C14"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": -6.4143059903942,
+  "source": "Val!D14"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.959168659843999,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.4696612137420625,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.8619307541629847,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -1.0,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.7718637412041113,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "NVIDIA",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業前瞻股價營收比 28",
+  "value": 6.33310870322546,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "AMD",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業前瞻股價營收比 29",
+  "value": 10.0046290676109,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Broadcom",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業前瞻股價營收比 30",
+  "value": 11.8637181827097,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "Marvell",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業前瞻股價營收比 31",
+  "value": 9.80226612110482,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-18",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.50209028741147,
+  "source": "Sens!B795"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.422909897961227,
+  "source": "Sens!C795"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 低案",
+  "value": -0.684079667295328,
+  "source": "Sens!B796"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 高案",
+  "value": 0.684079667295328,
+  "source": "Sens!C796"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "平均計費 MW 係數 ×0.8／×1.2 低案",
+  "value": -0.0933784700897757,
+  "source": "Sens!B797"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "平均計費 MW 係數 ×0.8／×1.2 高案",
+  "value": 0.0936881189988679,
+  "source": "Sens!C797"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "每 MW 年營收 低案",
+  "value": -0.166142189204493,
+  "source": "Sens!B798"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "每 MW 年營收 高案",
+  "value": 0.100306237371008,
+  "source": "Sens!C798"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "雲端現金毛利率 −5pt／＋5pt 低案",
+  "value": -0.0183061933965798,
+  "source": "Sens!B799"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "雲端現金毛利率 −5pt／＋5pt 高案",
+  "value": 0.0183061933965798,
+  "source": "Sens!C799"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "每 MW 資本支出 7／Tokenomics 隱含 低案",
+  "value": 0.0291661459219144,
+  "source": "Sens!B800"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "每 MW 資本支出 7／Tokenomics 隱含 高案",
+  "value": -0.0477991555478018,
+  "source": "Sens!C800"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "硬體毛利率 35%／45% 低案",
+  "value": -0.00134020695666037,
+  "source": "Sens!B801"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "硬體毛利率 35%／45% 高案",
+  "value": 0.00134020695666037,
+  "source": "Sens!C801"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營業費用彈性 0.4／0.8 低案",
+  "value": 0.0131660579236659,
+  "source": "Sens!B802"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營業費用彈性 0.4／0.8 高案",
+  "value": -0.00858661812632633,
+  "source": "Sens!C802"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營業費用年增上限 40%／80% 低案",
+  "value": 0.0170742571127991,
+  "source": "Sens!B803"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營業費用年增上限 40%／80% 高案",
+  "value": -0.0106794112532862,
+  "source": "Sens!C803"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "長期股票薪酬率 4%／8% 低案",
+  "value": 0.00637307939858056,
+  "source": "Sens!B804"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "長期股票薪酬率 4%／8% 高案",
+  "value": -0.00637307939858056,
+  "source": "Sens!C804"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "FY2027 股票薪酬率 10%／18% 低案",
+  "value": 0.00402573925614291,
+  "source": "Sens!B805"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "FY2027 股票薪酬率 10%／18% 高案",
+  "value": -0.00402573925614291,
+  "source": "Sens!C805"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "FY2029 起稅率 10%／21% 低案",
+  "value": 0.00220384774055638,
+  "source": "Sens!B806"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "FY2029 起稅率 10%／21% 高案",
+  "value": -0.00264461728866749,
+  "source": "Sens!C806"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "其他資本支出 2%／5% 低案",
+  "value": 0.00127243941001143,
+  "source": "Sens!B807"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "其他資本支出 2%／5% 高案",
+  "value": -0.00254487882002297,
+  "source": "Sens!C807"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.014148181405184,
+  "source": "Sens!B808"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0120522856180945,
+  "source": "Sens!C808"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0196231138084069,
+  "source": "Sens!B809"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0154536188847133,
+  "source": "Sens!C809"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0255014549534702,
+  "source": "Sens!B810"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0188811698129101,
+  "source": "Sens!C810"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.000979694391254227,
+  "source": "Sens!B811"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000979694391254116,
+  "source": "Sens!C811"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.00686559314098134,
+  "source": "Sens!C812"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.0046206640805655,
+  "source": "Sens!B813"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00462066408056561,
+  "source": "Sens!C813"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0059771063179046,
+  "source": "Sens!B814"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0119542126358093,
+  "source": "Sens!C814"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B815"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": -0.00992776541022711,
+  "source": "Sens!C816"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "現價隱含的折現率（搜尋下限）",
+  "value": 0.035000000000332,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.859152385770393,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.103915852738211,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 23.2428916264325,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "現價隱含的 2028 年營收",
+  "value": 124.949044663913,
+  "source": "RevDCF!B40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "模型 2028 年營收（基準）",
+  "value": 5.37579603571429,
+  "source": "RevDCF!B41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "模型企業價值（基準）",
+  "value": -0.0742877221455851,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "支持現價所需的企業價值",
+  "value": 32.4610630541998,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表4",
+  "label": "只看同業比較：支持現價所需的股價營收比",
+  "value": 8.14342382306551,
+  "source": "RevDCF!B96"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 A） FY2026",
+  "value": -1.11943800553865,
+  "source": "PL!D30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 A） FY2027",
+  "value": 0.936944208323052,
+  "source": "PL!E30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 A） FY2028",
+  "value": 3.97528959548717,
+  "source": "PL!F30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 A） FY2029",
+  "value": 6.59037596497541,
+  "source": "PL!G30"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2026",
+  "value": -1.11943800553865,
+  "source": "PL!D64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2027",
+  "value": 0.615670522684116,
+  "source": "PL!E64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2028",
+  "value": 1.67426302446347,
+  "source": "PL!F64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 B） FY2029",
+  "value": 1.62730959198834,
+  "source": "PL!G64"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 C） FY2026",
+  "value": -1.11943800553865,
+  "source": "PL!D98"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 C） FY2027",
+  "value": -0.293833206220339,
+  "source": "PL!E98"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 C） FY2028",
+  "value": -0.802013996730807,
+  "source": "PL!F98"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "EPS（同 EBIT 口徑）（情境 C） FY2029",
+  "value": -1.48126638811342,
+  "source": "PL!G98"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 1.719413976755371,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": -0.02804423904074249,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 0.2903,
+  "source": "PL!C111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 0.51,
+  "source": "PL!D111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 0.952142,
+  "source": "PL!E111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 2.82103023809524,
+  "source": "PL!F111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 5.37579603571429,
+  "source": "PL!G111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 6.74172869464286,
+  "source": "PL!H111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 7.521183129375,
+  "source": "PL!I111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 8.23091414870089,
+  "source": "PL!J111"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 0.1676,
+  "source": "PL!C113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 0.3109,
+  "source": "PL!D113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 0.529692,
+  "source": "PL!E113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 1.5970387622507,
+  "source": "PL!F113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 3.01345580554214,
+  "source": "PL!G113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 3.99438470142857,
+  "source": "PL!H113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 4.597887625125,
+  "source": "PL!I113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 5.11495900837768,
+  "source": "PL!J113"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 0.1227,
+  "source": "PL!C114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 0.1991,
+  "source": "PL!D114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 0.42245,
+  "source": "PL!E114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 1.22399147584454,
+  "source": "PL!F114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 2.36234023017214,
+  "source": "PL!G114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 2.74734399321429,
+  "source": "PL!H114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 2.92329550425,
+  "source": "PL!I114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 3.11595514032321,
+  "source": "PL!J114"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.422666207371684,
+  "source": "PL!C115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.390392156862745,
+  "source": "PL!D115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.443683820270506,
+  "source": "PL!E115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.433881019535252,
+  "source": "PL!F115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.43944007817221,
+  "source": "PL!G115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.407513282965153,
+  "source": "PL!H115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.38867495365625,
+  "source": "PL!I115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.378567323632578,
+  "source": "PL!J115"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 0.2241,
+  "source": "PL!C116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 0.345,
+  "source": "PL!D116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 0.915894,
+  "source": "PL!E116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 1.18323703333333,
+  "source": "PL!F116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 1.88322512713713,
+  "source": "PL!G116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 2.13021222608778,
+  "source": "PL!H116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 2.19131821519749,
+  "source": "PL!I116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 2.20981098770891,
+  "source": "PL!J116"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": -0.1014,
+  "source": "PL!C117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -0.1459,
+  "source": "PL!D117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": -0.493444,
+  "source": "PL!E117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 0.0407544425112026,
+  "source": "PL!F117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 0.479115103035008,
+  "source": "PL!G117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 0.61713176712651,
+  "source": "PL!H117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 0.731977289052512,
+  "source": "PL!I117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 0.906144152614301,
+  "source": "PL!J117"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": -0.349293833964864,
+  "source": "PL!C118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.286078431372549,
+  "source": "PL!D118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": -0.5182462279786,
+  "source": "PL!E118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0144466521346897,
+  "source": "PL!F118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.089124494279915,
+  "source": "PL!G118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0915390985129523,
+  "source": "PL!H118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0973220936734907,
+  "source": "PL!I118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.110090341879865,
+  "source": "PL!J118"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -0.3802,
+  "source": "PL!C119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.3837,
+  "source": "PL!D119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 0.153407,
+  "source": "PL!E119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.15,
+  "source": "PL!F119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.05,
+  "source": "PL!G119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.0,
+  "source": "PL!H119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.0,
+  "source": "PL!I119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": 0.0,
+  "source": "PL!J119"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": -0.340037,
+  "source": "PL!E120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 0.190754442511203,
+  "source": "PL!F120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 0.529115103035008,
+  "source": "PL!G120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 0.61713176712651,
+  "source": "PL!H120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 0.731977289052512,
+  "source": "PL!I120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 0.906144152614301,
+  "source": "PL!J120"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 0.0,
+  "source": "PL!E121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 0.0,
+  "source": "PL!F121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 0.0,
+  "source": "PL!G121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 0.0925697650689764,
+  "source": "PL!H121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 0.109796593357877,
+  "source": "PL!I121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 0.135921622892145,
+  "source": "PL!J121"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": -0.4816,
+  "source": "PL!C122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 0.2378,
+  "source": "PL!D122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": -0.340037,
+  "source": "PL!E122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 0.190754442511203,
+  "source": "PL!F122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 0.529115103035008,
+  "source": "PL!G122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 0.524562002057533,
+  "source": "PL!H122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 0.622180695694635,
+  "source": "PL!I122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 0.770222529722156,
+  "source": "PL!J122"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 0.3037568836484,
+  "source": "PL!E124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 0.309832021321368,
+  "source": "PL!F124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 0.316028661747795,
+  "source": "PL!G124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 0.322349234982751,
+  "source": "PL!H124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 0.328796219682406,
+  "source": "PL!I124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "股數（十億股） FY2031",
+  "value": 0.335372144076054,
+  "source": "PL!J124"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": -1.11943800553865,
+  "source": "PL!E125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 0.615670522684116,
+  "source": "PL!F125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 1.67426302446347,
+  "source": "PL!G125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 1.62730959198834,
+  "source": "PL!H125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 1.89229881139028,
+  "source": "PL!I125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 2.29662046573399,
+  "source": "PL!J125"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "核心營收合計（情境 B） FY2026",
+  "value": 0.952142,
+  "source": "PL!D44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "核心營收合計（情境 B） FY2027",
+  "value": 2.82103023809524,
+  "source": "PL!E44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "核心營收合計（情境 B） FY2028",
+  "value": 5.37579603571429,
+  "source": "PL!F44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "核心營收合計（情境 B） FY2029",
+  "value": 6.74172869464286,
+  "source": "PL!G44"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "雲端核心營收（情境 B） FY2026",
+  "value": 0.587442,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "雲端核心營收（情境 B） FY2027",
+  "value": 2.43809523809524,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "雲端核心營收（情境 B） FY2028",
+  "value": 4.97371428571429,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "雲端核心營收（情境 B） FY2029",
+  "value": 6.31954285714286,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "硬體核心營收（情境 B） FY2026",
+  "value": 0.3647,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "硬體核心營收（情境 B） FY2027",
+  "value": 0.382935,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "硬體核心營收（情境 B） FY2028",
+  "value": 0.40208175,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "硬體核心營收（情境 B） FY2029",
+  "value": 0.4221858375,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "推論雲端 營收變動 2026→2028（基準）",
+  "value": 4.3862722857142895,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "系統銷售（硬體） 營收變動 2026→2028（基準）",
+  "value": 0.03738174999999999,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 4.42365403571429,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "推論雲端 占營收（2028，基準）",
+  "value": 0.9252051701127133,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖6",
+  "label": "系統銷售（硬體） 占營收（2028，基準）",
+  "value": 0.0747948298872866,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 A） FY2026",
+  "value": 77.1017625,
+  "source": "PL!D6"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 A） FY2027",
+  "value": 330.0,
+  "source": "PL!E6"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 A） FY2028",
+  "value": 800.0,
+  "source": "PL!F6"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 A） FY2029",
+  "value": 1300.0,
+  "source": "PL!G6"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 B） FY2026",
+  "value": 77.1017625,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 B） FY2027",
+  "value": 320.0,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 B） FY2028",
+  "value": 680.0,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 B） FY2029",
+  "value": 900.0,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 C） FY2026",
+  "value": 77.1017625,
+  "source": "PL!D74"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 C） FY2027",
+  "value": 250.0,
+  "source": "PL!E74"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 C） FY2028",
+  "value": 420.0,
+  "source": "PL!F74"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 8",
+  "label": "平均計費 MW（情境 C） FY2029",
+  "value": 520.0,
+  "source": "PL!G74"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 A） FY2026",
+  "value": 7.61904761904762,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 A） FY2027",
+  "value": 7.61904761904762,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 A） FY2028",
+  "value": 7.61904761904762,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 A） FY2029",
+  "value": 7.61904761904762,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 B） FY2026",
+  "value": 7.61904761904762,
+  "source": "PL!D41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 B） FY2027",
+  "value": 7.61904761904762,
+  "source": "PL!E41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 B） FY2028",
+  "value": 7.31428571428571,
+  "source": "PL!F41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 B） FY2029",
+  "value": 7.02171428571429,
+  "source": "PL!G41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 C） FY2026",
+  "value": 7.61904761904762,
+  "source": "PL!D75"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 C） FY2027",
+  "value": 7.61904761904762,
+  "source": "PL!E75"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 C） FY2028",
+  "value": 6.85714285714286,
+  "source": "PL!F75"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖 9",
+  "label": "每 MW 年營收（情境 C） FY2029",
+  "value": 6.17142857142857,
+  "source": "PL!G75"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A（樂觀）：OpenAI 750 MW 2028 全數上線、選擇權部分執行（FY2032 平均計費 2,200 MW）；每 MW 年營收持平；雲端現金毛利率 72%；硬體年增 25%",
+  "source": "PL!A4"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B（基準）：OpenAI 750 MW 分批上線（接近 RPO 認列時程）、其他客戶溫和成長（FY2032 平均計費 1,300 MW）；每 MW 年營收年降 4%；雲端現金毛利率 66%；硬體年增 5%",
+  "source": "PL!A38"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C（保守）：OpenAI 上線延後、不續約擴大（FY2032 平均計費 600 MW）；每 MW 年營收年降 10%；雲端現金毛利率 58%；硬體年減 15%",
+  "source": "PL!A72"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 31.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 1.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "平均計費 MW（情境 B） FY2026",
+  "value": 77.1017625,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "平均計費 MW（情境 B） FY2027",
+  "value": 320.0,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "平均計費 MW（情境 B） FY2028",
+  "value": 680.0,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "平均計費 MW（情境 B） FY2029",
+  "value": 900.0,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "雲端核心營收（情境 B） FY2026",
+  "value": 0.587442,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "雲端核心營收（情境 B） FY2027",
+  "value": 2.43809523809524,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "雲端核心營收（情境 B） FY2028",
+  "value": 4.97371428571429,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "雲端核心營收（情境 B） FY2029",
+  "value": 6.31954285714286,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "每 MW 年營收（情境 B） FY2026",
+  "value": 7.61904761904762,
+  "source": "PL!D41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "每 MW 年營收（情境 B） FY2027",
+  "value": 7.61904761904762,
+  "source": "PL!E41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "每 MW 年營收（情境 B） FY2028",
+  "value": 7.31428571428571,
+  "source": "PL!F41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "重點觀察",
+  "label": "每 MW 年營收（情境 B） FY2029",
+  "value": 7.02171428571429,
+  "source": "PL!G41"
+ },
+ {
+  "page": "Cerebras",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.7718637412041113,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

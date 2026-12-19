@@ -1,0 +1,2837 @@
+[
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 33.150002,
+  "source": "In!E117"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-18 收盤，Nasdaq）",
+  "source": "In!B117"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 33.0972628118688,
+  "source": "Val!B39"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.00159092563949847,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "中立",
+  "source": "Val!B50"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 19.7560425374846,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 46.4384830862529,
+  "source": "Val!B152"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 36.143446889847,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 76.4,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：11 位分析師平均 76.40（中位數 73.50），2026-10-23 擷取；stocksguide 13 位 71.40",
+  "source": "Val!E41"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E128"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E124"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E125"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E126"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 33.8688162315746,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 15.1144036075099,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 10.1909793212864,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.113920981612949,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 1.2848382509776,
+  "source": "Val!B151"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 12.875,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 2.8072580108619,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Amkor",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 30.6903504921819,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Amkor",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0727223980233117,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Amkor",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.0741976277352298,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Amkor",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "中立",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Amkor",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Amkor",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "升一級（到買進）的目標價邊界",
+  "value": 41.4375025,
+  "source": "本頁計算：In!E117 × 1.25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "降一級（到放空）的目標價邊界",
+  "value": 24.8625015,
+  "source": "本頁計算：In!E117 × 0.75"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝（情境 B） FY2025",
+  "value": 261.557576847291,
+  "source": "PL!C22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝（情境 B） FY2026",
+  "value": 784.672730541872,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝（情境 B） FY2027",
+  "value": 1240.8737627078,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝（情境 B） FY2028",
+  "value": 1354.90959588335,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝（情境 B） FY2029",
+  "value": 1351.50415687668,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 6708.0,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 7515.8415763,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 8200.70552865467,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 8750.37010496863,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 9405.34565041052,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.43899001773094,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.66735673833973,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.04665473398267,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.139922480620155,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.170370561116307,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.16685961712915,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.169048255503092,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.174396943604061,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝 ÷ 營收 FY2025（基準）",
+  "value": 0.038991886828755366,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝 ÷ 營收 FY2026（基準）",
+  "value": 0.10440251069370748,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝 ÷ 營收 FY2027（基準）",
+  "value": 0.1513130496360313,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝 ÷ 營收 FY2028（基準）",
+  "value": 0.15484026156950847,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝 ÷ 營收 FY2029（基準）",
+  "value": 0.14369532041788283,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "AI 先進封裝營收 2028 ÷ 2026 − 1（基準）",
+  "value": 0.7267193610101488,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 13.591692364055007,
+  "source": "本頁計算：In!E117 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": 0.07137538138390753,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：現金流通率 30%（相對基準）",
+  "value": -0.167873512577313,
+  "source": "Sens!B1082"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：現金流通率 30% 的目標價",
+  "value": 27.541109046945913,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1082）"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：Amkor 占委外後段份額 低（相對基準）",
+  "value": -0.151325498441727,
+  "source": "Sens!B1077"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：Amkor 占委外後段份額 低 的目標價",
+  "value": 28.088803019805923,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B1077）"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 34.9254069505381,
+  "source": "Sens!C33"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 31.5806947573199,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 27.9497447136658,
+  "source": "本頁計算：In!E128 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.0015909256394976978,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.07419762773522909,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：現金流通率 30% 上檔",
+  "value": -0.1691973639414588,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "營運單項：Amkor 占委外後段份額 低 上檔",
+  "value": -0.1526756764658439,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": 0.05355670719229799,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.047339582141808,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.15687049691080557,
+  "source": "本頁計算：目標價 ÷ In!E117 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.3083479873931654,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 8791.68629537437,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 4664.81696434231,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 3581.42773228483,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.801773532467773,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.839616949212636,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.885317557479669,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": 0.021683685918770124,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.5440602505088868,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.6925798278598474,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.40404098505078223,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "日月光投控（ASE Technology）",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 22.0131804281346,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "力成（Powertech）",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 12.875,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "京元電子（KYEC）",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 14.9940604026846,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "矽格（Sigurd）",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 12.3060194174757,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "南茂（ChipMOS）",
+  "source": "Val!A32"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 10.5225,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-18",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 14.457,
+  "source": "Val!B145"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 11.252,
+  "source": "Val!B147"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B146"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 1.284838250977604,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "AI 部署顆數 ×0.8／×1.2 低案",
+  "value": -0.122484662973946,
+  "source": "Sens!B1075"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "AI 部署顆數 ×0.8／×1.2 高案",
+  "value": 0.122554526486452,
+  "source": "Sens!C1075"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "AI 後段委外比例 低／高 低案",
+  "value": -0.149520495579995,
+  "source": "Sens!B1076"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "AI 後段委外比例 低／高 高案",
+  "value": 0.12332079153201,
+  "source": "Sens!C1076"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "Amkor 占委外後段份額 低／高 低案",
+  "value": -0.151325498441727,
+  "source": "Sens!B1077"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "Amkor 占委外後段份額 低／高 高案",
+  "value": 0.120963600157148,
+  "source": "Sens!C1077"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "每顆封測金額對封裝面積的彈性 0.3／1.0 低案",
+  "value": -0.0403726733529668,
+  "source": "Sens!B1078"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "每顆封測金額對封裝面積的彈性 0.3／1.0 高案",
+  "value": 0.114282329665241,
+  "source": "Sens!C1078"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "FY2026 AI 先進封裝營收為 FY2025 的 2.5 倍／3.2 倍 低案",
+  "value": 0.0310828535737404,
+  "source": "Sens!B1079"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "FY2026 AI 先進封裝營收為 FY2025 的 2.5 倍／3.2 倍 高案",
+  "value": -0.00852659766664055,
+  "source": "Sens!C1079"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "通訊走保守情境路徑 低案",
+  "value": -0.108423059871783,
+  "source": "Sens!B1080"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "車用與工業年增 +4%／+14% 低案",
+  "value": -0.0916583852690229,
+  "source": "Sens!B1081"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "車用與工業年增 +4%／+14% 高案",
+  "value": 0.0655714052834204,
+  "source": "Sens!C1081"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "現金流通率 30%／50% 低案",
+  "value": -0.167873512577313,
+  "source": "Sens!B1082"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "現金流通率 30%／50% 高案",
+  "value": 0.167873512577311,
+  "source": "Sens!C1082"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "本業資本支出占營收 10%／18% 低案",
+  "value": 0.122918359032906,
+  "source": "Sens!B1083"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "本業資本支出占營收 10%／18% 高案",
+  "value": -0.12452407615735,
+  "source": "Sens!C1083"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "本業折舊年限 5 年／9 年 低案",
+  "value": -0.0385578952360508,
+  "source": "Sens!B1084"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "本業折舊年限 5 年／9 年 高案",
+  "value": 0.0227490249928923,
+  "source": "Sens!C1084"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那固定現金成本 低／高 低案",
+  "value": 0.0377190448717513,
+  "source": "Sens!B1085"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那固定現金成本 低／高 高案",
+  "value": -0.0597756425224629,
+  "source": "Sens!C1085"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那補助與抵減占投資 20%／40% 低案",
+  "value": -0.0207891892813877,
+  "source": "Sens!B1086"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那補助與抵減占投資 20%／40% 高案",
+  "value": 0.00692972976046158,
+  "source": "Sens!C1086"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那邊際貢獻率 45%／60% 低案",
+  "value": -0.0205785019130232,
+  "source": "Sens!B1087"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "亞利桑那邊際貢獻率 45%／60% 高案",
+  "value": 0.0102892509565111,
+  "source": "Sens!C1087"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營業費用對營收成長的彈性 0.3／1.0 低案",
+  "value": 0.0275803814344213,
+  "source": "Sens!B1088"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營業費用對營收成長的彈性 0.3／1.0 高案",
+  "value": -0.0721125829436018,
+  "source": "Sens!C1088"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "有效稅率 15%／25% 低案",
+  "value": 0.0632139326391745,
+  "source": "Sens!B1089"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "有效稅率 15%／25% 高案",
+  "value": -0.0632139326391759,
+  "source": "Sens!C1089"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營業外淨額 低／高 低案",
+  "value": -0.0421927784851198,
+  "source": "Sens!B1090"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營業外淨額 低／高 高案",
+  "value": 0.0421927784851184,
+  "source": "Sens!C1090"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "同業比較法不做相對倍數調整 低案",
+  "value": -0.155527003168282,
+  "source": "Sens!B1091"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 低案",
+  "value": 0.403091347771512,
+  "source": "Sens!B1092"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 0%／100% 高案",
+  "value": -0.403091347771513,
+  "source": "Sens!C1092"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.303600390052126,
+  "source": "Sens!B1093"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.393391504098017,
+  "source": "Sens!C1093"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 低案",
+  "value": 0.0552355084183498,
+  "source": "Sens!B1094"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 高案",
+  "value": -0.0458215551893004,
+  "source": "Sens!C1094"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "股權 β 低／高 低案",
+  "value": 0.0758500779842157,
+  "source": "Sens!B1095"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "股權 β 低／高 高案",
+  "value": -0.0589922753190638,
+  "source": "Sens!C1095"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 低案",
+  "value": 0.0676260361002567,
+  "source": "Sens!B1096"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 高案",
+  "value": -0.0538945880711392,
+  "source": "Sens!C1096"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00313748528798674,
+  "source": "Sens!B1097"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00313748528798685,
+  "source": "Sens!C1097"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "永續期新投資報酬率高於折現率 高案",
+  "value": 0.0352374993280904,
+  "source": "Sens!C1098"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "每年資本支出占營收 −1／＋1 個百分點 低案",
+  "value": 0.0295973085337846,
+  "source": "Sens!B1099"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "每年資本支出占營收 −1／＋1 個百分點 高案",
+  "value": -0.0295973085337847,
+  "source": "Sens!C1099"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0141474768184635,
+  "source": "Sens!B1100"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0168049938550904,
+  "source": "Sens!C1100"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B1101"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0213224669547336,
+  "source": "Sens!C1102"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "AI 部署 ×0.8／×1.2 前者 2028 年每股盈餘相對基準",
+  "value": -0.125875694098199,
+  "source": "Sens!J5"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "AI 部署 ×0.8／×1.2 後者 2028 年每股盈餘相對基準",
+  "value": 0.125984920096103,
+  "source": "Sens!J6"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "委外比例 低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.158691753343222,
+  "source": "Sens!J7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "委外比例 低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.104668419231781,
+  "source": "Sens!J8"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "Amkor 份額 低／高 前者 2028 年每股盈餘相對基準",
+  "value": -0.153939692976658,
+  "source": "Sens!J9"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "Amkor 份額 低／高 後者 2028 年每股盈餘相對基準",
+  "value": 0.137701046002575,
+  "source": "Sens!J10"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "每顆金額彈性 0.3／1.0 前者 2028 年每股盈餘相對基準",
+  "value": -0.0440900329350093,
+  "source": "Sens!J11"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "每顆金額彈性 0.3／1.0 後者 2028 年每股盈餘相對基準",
+  "value": 0.125214143140824,
+  "source": "Sens!J12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "AI 三倍 → 2.5 倍 2028 年每股盈餘相對基準",
+  "value": 0.0403722017990569,
+  "source": "Sens!J13"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "通訊 情境 C 路徑 2028 年每股盈餘相對基準",
+  "value": -0.116997638700083,
+  "source": "Sens!J14"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "車用與工業 +4%／+14% 前者 2028 年每股盈餘相對基準",
+  "value": -0.0646374589589658,
+  "source": "Sens!J15"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "車用與工業 +4%／+14% 後者 2028 年每股盈餘相對基準",
+  "value": 0.0451753198833782,
+  "source": "Sens!J16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "現金流通率 30%／50% 前者 2028 年每股盈餘相對基準",
+  "value": -0.169740961239981,
+  "source": "Sens!J17"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "現金流通率 30%／50% 後者 2028 年每股盈餘相對基準",
+  "value": 0.169740961239981,
+  "source": "Sens!J18"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "本業資本支出率 18% 2028 年每股盈餘相對基準",
+  "value": -0.0406989543788928,
+  "source": "Sens!J19"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "本業折舊年限 5 年 2028 年每股盈餘相對基準",
+  "value": -0.0356827832958909,
+  "source": "Sens!J20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "亞利桑那固定成本 高 2028 年每股盈餘相對基準",
+  "value": -0.0429610053856427,
+  "source": "Sens!J21"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "亞利桑那補助 20% 2028 年每股盈餘相對基準",
+  "value": -0.0187954398562187,
+  "source": "Sens!J22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "營業費用彈性 1.0 2028 年每股盈餘相對基準",
+  "value": -0.069719253724834,
+  "source": "Sens!J23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "稅率 25% 2028 年每股盈餘相對基準",
+  "value": -0.0627013797127453,
+  "source": "Sens!J24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖4",
+  "label": "營業外 −40 2028 年每股盈餘相對基準",
+  "value": -0.0343688043085142,
+  "source": "Sens!J25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0730698861383507,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.15015769500294,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.0971143131553607,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.03878195100099,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 1.8507720219012,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": 1.92596161241454e-10,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 2.54189314636224,
+  "source": "PL!E16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 3.72557432177273,
+  "source": "PL!F16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 4.59719795048933,
+  "source": "PL!G16"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.43899001773094,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.66735673833973,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.04665473398267,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C46"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D46"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 2.23318376046836,
+  "source": "PL!E46"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 2.15809503179516,
+  "source": "PL!F46"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 2.53748293118562,
+  "source": "PL!G46"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 0.6546660959367689,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": -0.020350812893324854,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 0.09363167497554836,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.14219995030699573,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 6503.065,
+  "source": "PL!C202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 6317.692,
+  "source": "PL!D202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 6708.0,
+  "source": "PL!E202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 7515.8415763,
+  "source": "PL!F202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 8200.70552865467,
+  "source": "PL!G202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 8750.37010496863,
+  "source": "PL!H202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 9405.34565041052,
+  "source": "PL!I202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 10000.0844185562,
+  "source": "PL!J202"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 5559.912,
+  "source": "PL!C204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 5384.48,
+  "source": "PL!D204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 5769.4,
+  "source": "PL!E204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 6235.3634296845,
+  "source": "PL!F204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 6832.33894395444,
+  "source": "PL!G204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 7271.13530371727,
+  "source": "PL!H204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 7765.08211543917,
+  "source": "PL!I204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 8256.10026017743,
+  "source": "PL!J204"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 943.153,
+  "source": "PL!C205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 933.212,
+  "source": "PL!D205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 938.6,
+  "source": "PL!E205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 1280.4781466155,
+  "source": "PL!F205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 1368.36658470023,
+  "source": "PL!G205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 1479.23480125135,
+  "source": "PL!H205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 1640.26353497135,
+  "source": "PL!I205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 1743.98415837881,
+  "source": "PL!J205"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.145032073337726,
+  "source": "PL!C206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.147714070264901,
+  "source": "PL!D206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.139922480620155,
+  "source": "PL!E206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.170370561116307,
+  "source": "PL!F206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.16685961712915,
+  "source": "PL!G206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.169048255503092,
+  "source": "PL!H206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.174396943604061,
+  "source": "PL!I206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.174396943604061,
+  "source": "PL!J206"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 472.866,
+  "source": "PL!C207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 494.757,
+  "source": "PL!D207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 471.2,
+  "source": "PL!E207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 536.3,
+  "source": "PL!F207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 582.691346848689,
+  "source": "PL!G207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 602.219227173635,
+  "source": "PL!H207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 624.757637667249,
+  "source": "PL!I207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 709.750468197996,
+  "source": "PL!J207"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 470.287,
+  "source": "PL!C208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 438.455,
+  "source": "PL!D208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 467.4,
+  "source": "PL!E208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 744.1781466155,
+  "source": "PL!F208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 785.675237851536,
+  "source": "PL!G208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 877.015574077718,
+  "source": "PL!H208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 1015.5058973041,
+  "source": "PL!I208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 1034.23369018081,
+  "source": "PL!J208"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.072317745555365,
+  "source": "PL!C209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0694011357312132,
+  "source": "PL!D209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0696779964221825,
+  "source": "PL!E209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0990146132087385,
+  "source": "PL!F209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0958058102569654,
+  "source": "PL!G209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.100226111988078,
+  "source": "PL!H209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.107971140567256,
+  "source": "PL!I209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.103422495940302,
+  "source": "PL!J209"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": -26.446,
+  "source": "PL!C210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -7.439,
+  "source": "PL!D210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -22.7,
+  "source": "PL!E210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 4.50000000000001,
+  "source": "PL!F210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -20.0,
+  "source": "PL!G210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -40.0,
+  "source": "PL!H210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -60.0,
+  "source": "PL!I210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -60.0,
+  "source": "PL!J210"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 443.841,
+  "source": "PL!C211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 431.016,
+  "source": "PL!D211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 444.7,
+  "source": "PL!E211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 748.6781466155,
+  "source": "PL!F211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 765.675237851536,
+  "source": "PL!G211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 837.015574077718,
+  "source": "PL!H211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 955.5058973041,
+  "source": "PL!I211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 974.23369018081,
+  "source": "PL!J211"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 81.71,
+  "source": "PL!C212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 75.481,
+  "source": "PL!D212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 68.5,
+  "source": "PL!E212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 123.4756293231,
+  "source": "PL!F212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 153.135047570307,
+  "source": "PL!G212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 167.403114815544,
+  "source": "PL!H212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 191.10117946082,
+  "source": "PL!I212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 194.846738036162,
+  "source": "PL!J212"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2023",
+  "value": 2.318,
+  "source": "PL!C214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2024",
+  "value": 1.523,
+  "source": "PL!D214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2025",
+  "value": 2.30000000000007,
+  "source": "PL!E214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2026",
+  "value": 3.00000000000001,
+  "source": "PL!F214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2027",
+  "value": 3.0,
+  "source": "PL!G214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2028",
+  "value": 3.0,
+  "source": "PL!H214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2029",
+  "value": 3.0,
+  "source": "PL!I214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "非控制權益 FY2030",
+  "value": 3.0,
+  "source": "PL!J214"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2023",
+  "value": 359.813,
+  "source": "PL!C215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2024",
+  "value": 354.012,
+  "source": "PL!D215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2025",
+  "value": 373.9,
+  "source": "PL!E215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2026",
+  "value": 622.2025172924,
+  "source": "PL!F215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2027",
+  "value": 609.540190281229,
+  "source": "PL!G215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2028",
+  "value": 666.612459262175,
+  "source": "PL!H215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2029",
+  "value": 761.40471784328,
+  "source": "PL!I215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2030",
+  "value": 776.386952144648,
+  "source": "PL!J215"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2023",
+  "value": 247.176,
+  "source": "PL!C217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2024",
+  "value": 247.818,
+  "source": "PL!D217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2025",
+  "value": 248.5,
+  "source": "PL!E217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2026",
+  "value": 249.915,
+  "source": "PL!F217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2027",
+  "value": 249.915,
+  "source": "PL!G217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2028",
+  "value": 249.915,
+  "source": "PL!H217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2029",
+  "value": 249.915,
+  "source": "PL!I217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "股數（百萬股） FY2030",
+  "value": 249.915,
+  "source": "PL!J217"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2023",
+  "value": 1.46,
+  "source": "PL!C218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 1.43,
+  "source": "PL!D218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!E218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!F218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 2.43899001773094,
+  "source": "PL!G218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 2.66735673833973,
+  "source": "PL!H218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 3.04665473398267,
+  "source": "PL!I218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 3.10660405395694,
+  "source": "PL!J218"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 6708.0,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 7515.8415763,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 8200.70552865467,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 8750.37010496863,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 9405.34565041052,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算合計（情境 B） FY2025",
+  "value": 1341.6,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算合計（情境 B） FY2026",
+  "value": 1832.313881,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算合計（情境 B） FY2027",
+  "value": 2319.94414767967,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算合計（情境 B） FY2028",
+  "value": 2466.35209240438,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算合計（情境 B） FY2029",
+  "value": 2496.28992829334,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊（情境 B） FY2025",
+  "value": 3085.68,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊（情境 B） FY2026",
+  "value": 2952.5196928,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊（情境 B） FY2027",
+  "value": 2952.5196928,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊（情境 B） FY2028",
+  "value": 3041.095283584,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊（情境 B） FY2029",
+  "value": 3132.32814209152,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他（情境 B） FY2025",
+  "value": 1274.52,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他（情境 B） FY2026",
+  "value": 1647.19208,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他（情境 B） FY2027",
+  "value": 1811.911288,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他（情境 B） FY2028",
+  "value": 1993.1024168,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他（情境 B） FY2029",
+  "value": 2192.41265848,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 FY2025（基準）",
+  "value": 1006.2000000000007,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 FY2026（基準）",
+  "value": 1083.8159225,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 FY2027（基準）",
+  "value": 1116.3304001749993,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 FY2028（基準）",
+  "value": 1249.8203121802499,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 FY2029（基準）",
+  "value": 1584.3149215456597,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算（含 AI 先進封裝） 營收變動 2026→2028（基準）",
+  "value": 634.03821140438,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊 營收變動 2026→2028（基準）",
+  "value": 88.57559078399981,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他 營收變動 2026→2028（基準）",
+  "value": 345.91033679999987,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 營收變動 2026→2028（基準）",
+  "value": 166.00438968024991,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 1234.5285286686294,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "運算（含 AI 先進封裝） 占營收（2028，基準）",
+  "value": 0.2818568886593651,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "通訊 占營收（2028，基準）",
+  "value": 0.3475390465892645,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "車用、工業與其他 占營收（2028，基準）",
+  "value": 0.2277734990510033,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖6",
+  "label": "其他 占營收（2028，基準）",
+  "value": 0.1428305657003671,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 A） FY2025",
+  "value": 261.557576847291,
+  "source": "PL!C7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 A） FY2026",
+  "value": 784.672730541872,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 A） FY2027",
+  "value": 1240.8737627078,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 A） FY2028",
+  "value": 2074.26086985907,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 A） FY2029",
+  "value": 2426.44057267821,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 B） FY2025",
+  "value": 261.557576847291,
+  "source": "PL!C22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 B） FY2026",
+  "value": 784.672730541872,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 B） FY2027",
+  "value": 1240.8737627078,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 B） FY2028",
+  "value": 1354.90959588335,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 B） FY2029",
+  "value": 1351.50415687668,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 C） FY2025",
+  "value": 261.557576847291,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 C） FY2026",
+  "value": 784.672730541872,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 C） FY2027",
+  "value": 1240.8737627078,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 C） FY2028",
+  "value": 1244.55652191544,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 8",
+  "label": "AI 先進封裝（情境 C） FY2029",
+  "value": 1455.86434360693,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.139922480620155,
+  "source": "PL!C12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.170370561116307,
+  "source": "PL!D12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.169350852116943,
+  "source": "PL!E12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.190985538585159,
+  "source": "PL!F12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.202070134264405,
+  "source": "PL!G12"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.139922480620155,
+  "source": "PL!C27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.170370561116307,
+  "source": "PL!D27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.16685961712915,
+  "source": "PL!E27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.169048255503092,
+  "source": "PL!F27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.174396943604061,
+  "source": "PL!G27"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.139922480620155,
+  "source": "PL!C42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.170370561116307,
+  "source": "PL!D42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.161712136036587,
+  "source": "PL!E42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.156751608342711,
+  "source": "PL!F42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖 9",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.162981627830474,
+  "source": "PL!G42"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：顆數基準；通訊 FY2027 +3%、之後 +4%；亞利桑那 FY2028 營收 150、FY2029 500",
+  "source": "PL!A60"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：CY2028 顆數 ×0.653、CY2029 ×0.557；通訊 FY2027 0%、之後 +3%；亞利桑那 100／400",
+  "source": "PL!A106"
+ },
+ {
+  "page": "Amkor",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：CY2028–29 顆數 ×0.6；通訊 FY2027 −6%、之後 0%（Apple 分散供應）；亞利桑那 50／250",
+  "source": "PL!A152"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2026 年每股盈餘對照 共識（non-GAAP）",
+  "value": 2.57,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2026 年每股盈餘 模型基準 共識（non-GAAP）",
+  "value": 2.48965655239742,
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2026 年每股盈餘差距（基準）共識（non-GAAP）",
+  "value": -0.0312620418687101,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2027 年每股盈餘對照 共識（MarketBeat，年度標示不明）",
+  "value": 2.72,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2027 年每股盈餘 模型基準 共識（MarketBeat，年度標示不明）",
+  "value": 2.43899001773094,
+  "source": "Recon!E9"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2027 年每股盈餘差距（基準）共識（MarketBeat，年度標示不明）",
+  "value": -0.103312493481271,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2028 年每股盈餘對照 目標 2.50（±0.25）",
+  "value": 2.5,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2028 年每股盈餘 模型基準 目標 2.50（±0.25）",
+  "value": 2.66735673833973,
+  "source": "Recon!E14"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2028 年每股盈餘差距（基準）目標 2.50（±0.25）",
+  "value": 0.0669426953358934,
+  "source": "Recon!F14"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2029 年每股盈餘對照 2030 目標 5.0",
+  "value": 5.0,
+  "source": "Recon!B17"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2029 年每股盈餘 模型基準 2030 目標 5.0",
+  "value": 3.04665473398267,
+  "source": "Recon!E17"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表6",
+  "label": "2029 年每股盈餘差距（基準）2030 目標 5.0",
+  "value": -0.390669053203465,
+  "source": "Recon!F17"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 11.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Amkor",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "AI 先進封裝（情境 B） FY2025",
+  "value": 261.557576847291,
+  "source": "PL!C22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "AI 先進封裝（情境 B） FY2026",
+  "value": 784.672730541872,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "AI 先進封裝（情境 B） FY2027",
+  "value": 1240.8737627078,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "AI 先進封裝（情境 B） FY2028",
+  "value": 1354.90959588335,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "AI 先進封裝（情境 B） FY2029",
+  "value": 1351.50415687668,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.43899001773094,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.66735673833973,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.04665473398267,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2025",
+  "value": 1.5046277665996,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2026",
+  "value": 2.48965655239742,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2027",
+  "value": 2.43899001773094,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2028",
+  "value": 2.66735673833973,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "EPS（情境 B） FY2029",
+  "value": 3.04665473398267,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Amkor",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
+  "value": 13.591692364055007,
+  "source": "本頁計算：In!E117 ÷ PL 摘要 EPS"
+ },
+ {
+  "page": "Amkor",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.40404098505078223,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]
