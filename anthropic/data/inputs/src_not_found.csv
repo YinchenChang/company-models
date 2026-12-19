@@ -1,0 +1,48 @@
+item,tried,verdict,note,_file
+2024 年認列營收（直接揭露值）,"Reuters／Fortune／PYMNTS／Khaleej Times 招股書報導；查詢 ""Anthropic 2024 revenue prospectus""",找不到,"報導僅給 2025 年成長率（+1,088%／12 倍），2024 值以 rev_2024_recognized_derived 推算",revenue_pricing_users
+2025 實際毛利率與營業成本（招股書口徑）,"Fortune 損益表報導、PYMNTS、Digital Applied、Reuters 轉載；查詢 ""Anthropic prospectus gross margin cost of revenue""",找不到,招股書草稿應有，但外流報導未引用；僅有 2025-12 公司預測 40%（The Information）與 2026-09 「扣分潤前 >80%」,revenue_pricing_users
+2025 推論成本金額,"The Information（付費牆）、華爾街見聞、WebProNews；查詢 ""Anthropic inference cost 2025 billion""",可能未揭露,僅知超支 23%；招股書報導只給算力與基礎設施支出 $7.33B（含訓練，屬 A1-F／A1-C 範圍）,revenue_pricing_users
+各雲端夥伴（AWS／Google／Microsoft）合約分潤比例,"Forbes、Reuters 招股書報導、Redmond Mag（Foundry GA）；查詢 ""Anthropic revenue share Bedrock percentage""",可能未揭露,只有 Reuters 依招股書推算之平均 16%（$351M）；Microsoft Foundry 未見任何比例,revenue_pricing_users
+Claude Code 2026-02 以後的官方 run-rate,"Anthropic Series H、Google/Broadcom、Amazon 新聞稿；查詢 ""Claude Code run-rate billion 2026""",可能未揭露,僅 FourWeekMBA 稱 2026-05 約 $8B（引 Sacra，Sacra 頁未見），列為 Analogy,revenue_pricing_users
+年化 >$100k 大客戶絕對數,Series F／G 新聞稿、Reuters,可能未揭露,公司只給年增倍數（約 7x）,revenue_pricing_users
+2025-10 以後的企業客戶總數,Anthropic 新聞稿（Series G／H、Google/Broadcom、Amazon）、Reuters 招股書報導,找不到,,revenue_pricing_users
+消費者付費訂閱絕對數,"TechCrunch 2026-03、eMarketer、Tech Buzz；查詢 ""Claude million paid subscribers""",可能未揭露,Anthropic 明言不揭露，只說年初至 3 月翻倍以上,revenue_pricing_users
+公司官方 MAU／WAU,"Anthropic 新聞稿、TechCrunch、Similarweb 部落格；查詢 ""Claude weekly active users million""",可能未揭露,只有 Sensor Tower（App 56M MAU）、Similarweb（訪問量）等第三方,revenue_pricing_users
+Anthropic token 處理量,"Anthropic 新聞稿、Madrona、OpenRouter；查詢 ""Anthropic tokens per day trillion""",可能未揭露,,revenue_pricing_users
+2026-07 之後的 run-rate（8–10 月）,"CNBC、TechCrunch、Axios、Fortune、FT 轉述；查詢 ""Anthropic run-rate September 2026""",找不到,最新為 2026-07 底 >$65B；投資人預期年底 $100–120B（FT）,revenue_pricing_users
+官方定價頁（platform／docs.claude.com pricing、claude.com/pricing）原文,WebFetch 與 curl 皆被權限或代理擋下,找不到,本次無法開啟；快取倍數與批次折扣改用第三方（Morph、Finout，稱已對照官方頁）並標 Analogy；各模型輸入／輸出價則以 anthropic.com 發表文為準,revenue_pricing_users
+Opus 4.6 fast mode 價格、Mythos 5.1 價格,anthropic.com 發表文、claudefa.st、hassannazir.dev,找不到,Mythos 5.1 僅限 trusted-access，claudefa.st 稱 $10/$50 但無一手來源,revenue_pricing_users
+Enterprise 大單之席位價格與合約金額（Deloitte、Cognizant 等）,Anthropic 新聞稿、Cognizant 新聞稿、Horses for Sources,可能未揭露,,revenue_pricing_users
+晶片組合占比（TPU／Trainium／GPU 各占算力或支出比例）,anthropic.com/news（Google、Amazon、Broadcom、SpaceX 各稿）、Data Center Frontier、招股書草稿報導（Reuters／InvestmentNews／Implicator）；查詢詞「Anthropic share of compute TPU Trainium GPU percentage」,可能未揭露,,compute
+招股書草稿中各年度（2026–2036）付款排程,Reuters（Business Day 轉載）、InvestmentNews、Implicator、Investing.com、BigGo；招股書尚未公開於 EDGAR,可能未揭露,,compute
+2027–2030 逐年算力（訓練＋推論）支出預測,The Information（經 DCD、Tiger、MarketScreener 轉述，原文付費牆）、WSJ 外流文件（SaaStr 轉述）、Dow Jones（Tiger）,找不到,,compute
+2025 推論成本實際金額,招股書草稿報導（只給算力與基礎設施合計 $7.33B）、The Information（只給超支 23%）、Ed Zitron AWS 帳單（只到 2025-09、不含 Google）,找不到,,compute
+2025-10 Google Cloud TPU 合約期間與年度金額,Anthropic 與 Google Cloud 新聞稿、CNBC（403 無法開啟）、DCD,可能未揭露,,compute
+各大合約 GW 為 IT 或設施口徑（Google、Broadcom、Amazon、Microsoft/NVIDIA、AMD）,各公司新聞稿與 Broadcom 8-K；只有 TeraWulf 明示 critical IT、New Carlisle 2.2 GW 為用電,可能未揭露,,compute
+CoreWeave 合約金額、MW、晶片,CoreWeave 新聞稿、HPCwire、Measured AI（稱與 Akamai 合計約 250MW，屬推估）,可能未揭露,,compute
+Fluidstack $50B 計畫的 GW 總量與確定站點,Anthropic 新聞稿、Fluidstack 新聞稿標題、DCD（只推測 Abernathy、Cipher、Lake Mariner）,可能未揭露,,compute
+Trainium3 晶片數量與 Project Rainier 後續站點規模,Anthropic〈Anthropic and Amazon expand compute collaboration〉、Converge Digest、Epoch AI；aboutamazon.com 需授權無法開啟,找不到,,compute
+Microsoft／NVIDIA 1 GW 上線時程與 Azure 合約期間（2025-11 公告時）,Anthropic 新聞稿；blogs.microsoft.com 需授權無法開啟；後由招股書報導補到 2026-11 至 2033-05,可能未揭露,,compute
+SpaceX／xAI 合約對應 GW 或 GPU 總數（Colossus II 部分）,Anthropic 新聞稿（只給 Colossus 1 >300MW、>220k GPU）、SpaceX S-1 報導、AIbase（Reuters）,可能未揭露,,compute
+股權報酬（SBC）年度金額 2023–2026,Reuters/Fortune/TNW/PYMNTS/ZeroHedge 招股書草稿報導；搜尋 'Anthropic stock-based compensation billion'、'prospectus share-based compensation',可能未揭露,,finance
+研發、銷售行銷、一般管理費用細項（2024、2025）,招股書草稿各轉述（TNW、PYMNTS、ZeroHedge、36Kr、ChainCatcher、Fortune、Wolf Street）；僅有總營費 $12.65B 與算力 $7.33B,可能未揭露,,finance
+2025 實際現金燃燒、營業現金流、自由現金流,招股書草稿轉述、The Information、WSJ、Wolf Street；搜尋 'Anthropic burned in 2025'、'cash flow from operations 2025',可能未揭露,,finance
+2026 年中以後現金餘額（Series H 到位後）,搜尋 'Anthropic cash balance 2026'；招股書草稿轉述僅 2025-12-31,找不到,,finance
+NVIDIA 最高 $10B 承諾之已到位金額,Anthropic Series G 新聞稿（僅稱 a portion）；NVIDIA 10-Q（2026-04-26）未點名；Yahoo/BofA、Crowdfund Insider,可能未揭露,,finance
+Microsoft 與 NVIDIA 於 Series G 之各自金額,Anthropic 與 GIC 新聞稿、Yahoo Finance 轉述,可能未揭露,,finance
+Google 2023–2025 各筆投資官方金額與 2026 累計已到位,DCD 轉述 NYT 法院文件（>$3B+$750M）；TechCrunch 2026-04（$10B 即時）；Alphabet 未在可得文件逐筆揭露,找不到,,finance
+2026 全年營收公司正式指引與 2027、2028 最新（2026 下半年）基準／樂觀預測,CNBC（403）、TechCrunch、NYT 經 Bloomberg（robots 擋）、FT 經 Dealroom、PYMNTS,找不到,,finance
+2026 下半年後的算力支出逐年預測（公司版）,WSJ 2026-04（直接網址未授權開啟）、SaaStr 轉述、aiafterhours 轉述；招股書草稿僅有 $518B 十年承諾（屬 D 組）,找不到,,finance
+公司官方員工人數時間序列（2023–2025）,"Anthropic 新聞稿、高層訪談、招股書草稿轉述；僅得 Daniela Amodei 2026-06 約 3,500 人與 Revelio 第三方估計",可能未揭露,,finance
+Series H、Series G 投前估值官方數字,Anthropic 新聞稿僅揭露投後；投前以投後減募資額推算,可能未揭露,,finance
+2026 員工股份出售實際成交金額,Bloomberg（付費）、Benzinga、Tech Insider,找不到,,finance
+公開版 S-1（EDGAR）,Anthropic 新聞稿（僅 2026-06-01 秘密遞交）、Empower 2026-09-22（public filing pending）、Barchart 2026-10-02,找不到,,finance
+2026-06-30 現金與短期投資（草擬 S-1 資產負債表）,TradingKey、CoinCentral、RuntimeWire、Crypto Briefing、National Herald、Implicator（H1 與 Q3 兩篇）、Yahoo Finance、Dealroom、Investing.com、Trending Topics（皆為 WSJ 所見草擬 S-1 的轉載，均未提現金餘額）；wsj.com 原文被擋無法開啟,找不到,不是「不存在」：草擬 S-1 應有 2026-06-30 資產負債表；待公開版 S-1（EDGAR）。U8：Funding 不加對照列［v0.1.6：正式 S-1 已揭露，見 SRC_ANT_444］,v0.1.1
+WSJ 原文中「雲端夥伴不願出售其所需全部算力」的逐字措辭,wsj.com 直連（被擋）；各轉載（TradingKey、CoinCentral、Implicator、Yahoo Finance、Investing.com、Dealroom、Trending Topics、National Herald）皆為二手轉述，措辭各異,找不到,最接近：Yahoo Finance 'have been unwilling to provide the totality of the capacity it requires'；Implicator 'sought more computing capacity than its cloud partners were willing to provide'。已登 SRC_ANT 為二手轉述,v0.1.1
+SemiAnalysis 約 74 的第二獨立來源（2026-10 年化營收）,Euronews、Implicator（轉引 Euronews）、Axios、Fortune；搜尋 'Anthropic annualized revenue run rate October 2026 $74 billion'（只得 YipitData 2026-07 的 79.5，時點不同）,找不到,依共同規則第 4 節僅登為「單一來源，未採用」,v0.1.1
+草擬 S-1 的逐年付款排程、股權報酬金額、2026 上半年營業費用明細,全部上列轉載；僅有加總（上半年算力近 9、承諾加總、逐家總額）,找不到,待公開版 S-1；影響 D13、D22 的校準,v0.1.1
+2026 Q3 營收（正式 S-1）,正式 S-1（sec.gov，WebFetch 前約 13 萬字）、Kepler、sec-api.io、Tunguz、thevccorner、Daloopa,不存在,v0.1.6：S-1 財報只到 2026-06-30；Daloopa、Kepler 的約 16.7–17 為以人均營收推算，非申報值。U1 的 Q3 實際仍為投資人簡報 16.8（SRC_ANT_384）,v0.1.6
+正式 S-1 的承諾總額、2030 年底前／2031–2045／未來 12 個月付款時程,正式 S-1 Prospectus Summary 與 Risk Factors（WebFetch 讀到「more than $［空白］」）；Kepler、Tunguz、xenospectrum,不存在,v0.1.6：定價前版本留白；登 SRC 列 cmt_s1f_total_blank（值空），不填推論值,v0.1.6
+正式 S-1 的短期承諾金額（短期算力承諾與尚未起租之短期租賃）,Kepler、sec-api.io（只有 SpaceXAI 短期約每月 3.1）、Tunguz、AlphaSense,不存在,v0.1.6：S-1 只說承諾總額含短期承諾，未單獨揭露金額,v0.1.6
+正式 S-1 季度、Note 8、承諾章節原文（一手直讀）,sec.gov 直連（403：未宣告的自動工具；不得在請求中使用使用者 email，故未改 User-Agent）；WebFetch 同一網址（只讀到前約 13 萬字，止於 Risk Factors）；搜尋 EDGAR 索引與 R 頁（無結果）,找不到,v0.1.6：季度數、Note 8 營收成本、營業現金流、承諾三段、逐家金額、集中度改取二手轉載（Kepler、sec-api.io、Tunguz、AlphaSense、xenospectrum、Daloopa、thevccorner），標 Interested-party（二手），報告列為缺口；待 chat 端以瀏覽器核對 S-1 第 157–171 頁與 Note 8、Note 16［v0.1.7.1：chat 端 2026-11-02 以瀏覽器核對原文，46 列一致、改 Verified；SRC_ANT_421 為轉載者捨入，只對照（docs/reports/20261102_S1原文核對.md）］,v0.1.6
+正式 S-1 的 2026 上半年股權報酬金額,Kepler、sec-api.io、Tunguz、Daloopa、thevccorner,找不到,"v0.1.6：本版未取得；D13 股權報酬仍為 Inputs 假設［v0.1.7：已由二手轉載取得 2.2（SRC_ANT_467）與調整數 2.311（SRC_ANT_465 − 435）；一手原文仍未直讀；v0.1.7.1：chat 端 2026-11-02 瀏覽器核對原文第 161 頁：2026Q1 924＋Q2 1,261＝2.185，調整後 − GAAP 的 2.311＝股權報酬 2.185＋非現金捐贈配對 0.126（2026Q1）］",v0.1.6

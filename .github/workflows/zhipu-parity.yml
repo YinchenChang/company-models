@@ -10,9 +10,9 @@ name: zhipu-parity
 on:
   push:
     branches: [main]
-    paths: ['zhipu/**', '.github/workflows/zhipu-parity.yml']
+    paths: ['zhipu/**', '.github/workflows/zhipu-parity.yml', 'tools/textdb/rows_csv.py']
   pull_request:
-    paths: ['zhipu/**', '.github/workflows/zhipu-parity.yml']
+    paths: ['zhipu/**', '.github/workflows/zhipu-parity.yml', 'tools/textdb/rows_csv.py']
 
 # 智譜 v0.1（Z2 起）：由 openai-parity.yml 改寫；所有指令在 zhipu/ 子資料夾執行。
 defaults:
@@ -230,8 +230,8 @@ jobs:
           git fetch --depth 1 origin claude/openai-s6-release
           git show FETCH_HEAD:openai/model/20261008_OpenAI_v0.6.xlsx > build_out/oai.xlsx
           sha256sum build_out/oai.xlsx
-      - name: 以現行檔為底稿重建（Excel 優先；冪等）
-        run: python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --oai-xlsx build_out/oai.xlsx --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)"
+      - name: 由輸入表（data/inputs/*.csv）重建（不讀前一版 xlsx）
+        run: python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --oai-xlsx build_out/oai.xlsx --out build_out/$(cat model/CURRENT) --date "$(date -u +%F)"
       - uses: actions/upload-artifact@v4
         with:
           name: rebuilt-model

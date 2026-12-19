@@ -803,6 +803,9 @@ def build_map(data=None, write_registry=False) -> Recorder:
 
     R.traced = source_rules.trace_sources(R.src_rows)      # H2：「同上」追溯為實際出處
     finalize_ids(R, write_registry)
+    if data is None:                                        # 2026-12-19：每列內容改由輸入表（data/inputs/*.csv）擁有
+        import inputs_csv
+        inputs_csv.own(R)
     return R
 
 

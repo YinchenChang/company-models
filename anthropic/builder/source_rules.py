@@ -1,6 +1,6 @@
 """來源四欄（等級、立場、立場說明、一手／二手）的機械初評規則（Anthropic 版；改寫自 OpenAI v0.6 V10）。
 
-依據 data/anthropic_src.yaml 每列的 tag（標記）、party（利害方與誘因）與 source（來源文字）判定；標「CC 初評」。
+依據 data/inputs/src.csv 每列的 tag（標記）、party（利害方與誘因）與 source（來源文字）判定；標「CC 初評」。
 規則是分類邏輯，不含任何數值參數；無法判定者填「未評」。
 """
 UNRATED = "未評"

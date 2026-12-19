@@ -3,11 +3,11 @@
 
 用法（在 zhipu/ 內）：
   python3 builder/build.py --tk-dir <Tokenomics checkout（v0.1.9 起讀 data/results/names_snapshot.json；--tk-source xlsx 才讀 model/CURRENT）> [--tk-source snapshot|snapshot-baseline|xlsx] --oai-xlsx <OpenAI CURRENT xlsx> --out model/20261008_Zhipu_v0.1.xlsx \
-      [--base <前一版>] [--date 2026-10-08] [--oai-ref main@<提交>]
-  --base：前一版 xlsx；依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
-輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫在 build_out/（restore_log.txt、build_summary.json）。
+      [--date 2026-10-08] [--oai-ref main@<提交>]
+  輸入只讀 data/inputs/*.csv（2026-12-19 起；不再讀前一版 xlsx，原 --base／Excel 優先已移除）。
+輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫在 build_out/（build_summary.json）。
 
-Python 只產生結構：每格公式文字在此組裝；所有數值來自 data/zhipu_src.yaml（SRC_ZP）、data/zhipu_inputs.yaml（Inputs）、
+Python 只產生結構：每格公式文字在此組裝；所有數值來自 data/inputs/src.csv（SRC_ZP）、data/inputs/inp.csv（Inputs）、
 Tokenomics 快照（TK_Link）與 OpenAI v0.6 快照（OAI_Link）。
 """
 from __future__ import annotations
@@ -21,7 +21,6 @@ import tempfile
 from pathlib import Path
 
 import openpyxl
-import yaml
 from openpyxl.utils import get_column_letter as L
 from openpyxl.workbook.defined_name import DefinedName
 
@@ -29,6 +28,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import preserve  # noqa: E402
+sys.path.append(str(ROOT.parent / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 import source_rules  # noqa: E402
 from common import F_BOLD, F_CALC, F_IN, F_NOTE, header, lo_recalc, put, title  # noqa: E402
 from oai_link import read_oai  # noqa: E402
@@ -41,8 +42,10 @@ import z6  # noqa: E402
 
 VERSION = "v0.1.9"
 VERSION_DATE = "2026-12-13"   # v0.1.9：TK 改讀文字資料庫名稱快照；v0.1.8：只換價（工作單 px1120）；v0.1.7：只換價（工作單 px1113）；v0.1.6：估值頁； v0.1.4：只換現價；v0.1.3：README A1 顯示版本日期（--date 仍為 Tokenomics／OpenAI 快照讀取日）
-SRC_YAML = ROOT / "data" / "zhipu_src.yaml"
-INP_YAML = ROOT / "data" / "zhipu_inputs.yaml"
+# 輸入表（2026-12-19 起由 CSV 擁有；原 data/zhipu_src.yaml、zhipu_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
+SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
+SRC_NF_CSV = ROOT / "data" / "inputs" / "src_not_found.csv"
+INP_CSV = ROOT / "data" / "inputs" / "inp.csv"
 REGISTRY_PATH = HERE / "id_registry.json"
 SRC = preserve.SRC_SHEET
 SRC_COLS = ["SRC_ID", "鍵（key）", "項目", "值", "低", "高", "單位", "期間", "來源", "網址", "文件日期", "擷取日", "標記", "利害方與誘因", "口徑（basis）",
@@ -66,8 +69,8 @@ class Data:
     """SRC_ZP 與 Inputs 的列、穩定 ID 與查找函式（S：SRC 鍵→名稱；I：Inputs 鍵→名稱）。"""
 
     def __init__(self, write_registry=True):
-        self.src = yaml.safe_load(SRC_YAML.read_text(encoding="utf-8"))["items"]
-        self.inp = yaml.safe_load(INP_YAML.read_text(encoding="utf-8"))["items"]
+        self.src = rows_csv.load(SRC_CSV, sparse=("supersedes",))
+        self.inp = rows_csv.load(INP_CSV)
         reg = json.loads(REGISTRY_PATH.read_text(encoding="utf-8")) if REGISTRY_PATH.exists() else {}
         sreg = reg.setdefault("SRC", {})
         for r in self.src:                         # SRC_ZP ID 由 Z1 發出：只核對、不改號
@@ -124,11 +127,11 @@ def sheet_readme(wb, D, snap, oai, date, summary):
                      "Compute（算力）、Cost（成本與命題表）、Funding（融資，命題 2）、Reverse（反向模式，只對照）、Checks。v0.1.2：Revenue 第七節官方分部（部署方式）對帳列＋Checks C100–C103（既有數值不變）。v0.1.3：文件與核對小修（命名改「個股模型」、README A1 版本日期、parity k2 情境加 C101），數值不變。v0.1.4：股價改 2026-11-05 收盤 HK$476（SRC_ZP_1055，Andy 2026-11-06 要求），只影響 Reverse 市值與 Funding 可換股債券價內比。"),
         ("幣別與單位", "公司金額一律人民幣億元（RMB 億），與財報一致。港幣、美元數據以 Inputs 匯率（USD/CNY、HKD/CNY，2026-09-28 中間價；定義常數，區間 ±5%）換算後才進計算頁。"
                      "API 牌價：人民幣元／百萬 token；token：兆（T）；Coding Plan 訂閱者：萬人；智譜清言用戶：百萬人。OAI_Link 為美元（$B），不換算、不參與計算。"),
-        ("Excel 為唯一計算引擎", "藍字＝輸入（Excel 擁有）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構，重建時保留 Excel 內已改過的藍字（隱藏頁 _Defaults）。公式不含常數（E6）：單位換算、天數、月數為 Inputs 的定義常數。"),
+        ("輸入與計算", "藍字＝輸入（由輸入表 data/inputs/*.csv 擁有；本活頁簿是成品，改輸入一律改 CSV）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構，重算由 repo 內程式執行（tools/textdb）；隱藏頁 _Defaults 記錄本次寫入的輸入值。公式不含常數（E6）：單位換算、天數、月數為 Inputs 的定義常數。"),
         ("SRC_ZP", f"{summary['src']} 列（SRC_ZP_001–{summary['src']:03d}，Z1 發出、穩定不改號）；有數值者具名 SRC_ZP_nnn，有低／高者另具名 _Lo／_Hi。來源四欄為 CC 初評（builder/source_rules.py）。"),
         ("TK_Link", f"Tokenomics {snap['version']}（{snap['file']}），Tokenomics 提交 {snap['sha'][:7]}，讀取日 {summary['tk_date']}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 的 63 名＋智譜 Z3b 的逐 token 類型單位成本 9 名＋Z5b 的 IF_OpexGW、IF_DeprLifeIT＋v0.1.1 的 RNG_ 區間與時效旗標 3 名）＋{summary['tk_table']} 列以列標籤讀表（狀態『{TABLE_NOTE}』，只供對照）。"),
         ("OAI_Link", f"OpenAI Excel（{oai['file']}，{oai['ref']}；SHA-256 {oai['sha'][:16]}…）的命題輸出逐年值（美元）；只被 Checks 與 HTML 引用（規格 D26）。"),
-        ("Inputs", f"{summary['inp']} 列（INP_001 起，依 data/zhipu_inputs.yaml 的鍵發號）；每列附標記、依據、區間理由；Analogy／Assumed 一律給區間。"),
+        ("Inputs", f"{summary['inp']} 列（INP_001 起，依 data/inputs/inp.csv 的鍵發號）；每列附標記、依據、區間理由；Analogy／Assumed 一律給區間。"),
         ("Demand", "需求：①API 按量計費 token（2025、1H26＝營收 ÷ 有效單價倒推；2H26 起任務數 × 每任務 token × 價格反應）②GLM Coding Plan 訂閱者（方案別）× 每訂閱者 token ③智譜清言（免費）用戶 × 任務 × 每任務 token；"
                    "輸出 DEM_Tok_*（層級 Sol／Luna × 付費／免費）。本地化部署不耗智譜算力，不進 Demand（D4）。"),
         ("Revenue", "營收：①開放平台及 API（按量計費：層級 × 輸入／快取／輸出 × 有效價；Coding Plan 子列：方案別訂閱）②企業級智能體 ③企業級通用大模型 ④技術服務及其他（②③④＝本地化部署分部，規格 D2r）；"
@@ -165,7 +168,7 @@ def sheet_readme(wb, D, snap, oai, date, summary):
 def sheet_src(wb, D, final):
     ws = wb.create_sheet(SRC)
     title(ws, "SRC_ZP — 第 0 層 Source：智譜公司財務原始數據（財報、分部、牌價、用戶、算力採購、融資、股本與市值）",
-          "只存已取得的原始訊息（非計算、非假設）。藍字＝原始值，由本活頁簿擁有；來源 data/zhipu_src.yaml（Z1）。AI 技術與算力的物理數據不在此登錄（取自 TK_Link）。",
+          "只存已取得的原始訊息（非計算、非假設）。藍字＝原始值，由輸入表 data/inputs/src.csv 擁有（Z1；本活頁簿是成品）。AI 技術與算力的物理數據不在此登錄（取自 TK_Link）。",
           "來源等級（1 一手已讀原文／2 二手或轉載／3 待查核）、立場、立場說明、一手／二手：builder/source_rules.py 機械初評（欄 X 標『CC 初評』）。無數值列＝日期、事件或找不到數值的說明列（另見 Checks）。")
     header(ws, 4, SRC_COLS)
     for i, r in enumerate(D.src):
@@ -196,7 +199,7 @@ def sheet_src(wb, D, final):
 def sheet_inputs(wb, D, final):
     ws = wb.create_sheet("Inputs")
     title(ws, "Inputs — 假設輸入（藍字）：值、低、高、標記、依據、區間理由；匯率與單位換算定義常數（D23、E6）",
-          "長表格式：一列一個參數（× 索引）。來源 data/zhipu_inputs.yaml；INP_nnn 由 builder/id_registry.json 依鍵發出，穩定不重用。",
+          "長表格式：一列一個參數（× 索引）。來源 data/inputs/inp.csv；INP_nnn 由 builder/id_registry.json 依鍵發出，穩定不重用。",
           "Analogy 寫明參照（如『OpenAI v0.6 INP_nnn』）與差異；Assumed 寫明依據；兩者一律給區間。Decision＝定義常數或規格決策（低＝值＝高）。")
     header(ws, 4, INP_COLS)
     for i, r in enumerate(D.inp):
@@ -378,8 +381,8 @@ def oai_refs(wb):
 
 def _weekly_px(wb):
     """每週換價（../tools/weekly_px/README.md；2026-12-17 接入）：現價與同業 MiniMax 報價換成 markets/prices/closes_latest.csv 的最新收盤。
-    換價清單 px_inputs.json 的價格格先放回 2026-11-20 錨點（--base 可能帶著上週換過的價），再由 hook.apply 換上最新收盤與日期；
-    最新收盤與錨點相同時什麼都不動。價格是 SRC_ZP 藍字輸入（Excel 擁有），這裡只是代 Excel 改值，不在 Python 另算。"""
+    換價清單 px_inputs.json 的價格格先放回 2026-11-20 錨點（輸入表的值可能是上週換過的價），再由 hook.apply 換上最新收盤與日期；
+    最新收盤與錨點相同時什麼都不動。價格是 SRC_ZP 藍字輸入（輸入表擁有），這裡只是換成最新收盤，不在 Python 另算。"""
     sys.path.insert(0, str(ROOT.parent / "tools" / "weekly_px"))
     import hook  # noqa: E402
     man = json.load(open(ROOT / "px_inputs.json", encoding="utf-8"))
@@ -398,7 +401,6 @@ def main():
     ap.add_argument("--oai-ref", default="main@f645e19")
     ap.add_argument("--tk-sha", default="", help="覆寫 TK_Link 記錄的 Tokenomics 提交（tk-dir 非 git checkout、僅放舊版快照檔時使用）")
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--base", type=Path)
     ap.add_argument("--date", default="2026-10-08", help="OpenAI 快照（OAI_Link）讀取日；TK 讀取日見 --tk-date")
     ap.add_argument("--tk-date", default=None, help="TK_Link 的讀取日期（預設同 --date）；v0.1.9 起與 OpenAI 讀取日分開")
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（僅供除錯；需在報告註明）")
@@ -417,12 +419,8 @@ def main():
     for r in D.inp:
         for col, k in zip("FGH", ("value", "lo", "hi")):
             defaults[("Inputs", r["id"], col)] = r[k]
-    if a.base:
-        final, matched, kept, unmatched = preserve.merge(defaults, a.base, outdir / "restore_log.txt")
-    else:
-        final, matched, kept, unmatched = dict(defaults), 0, 0, []
-        (outdir / "restore_log.txt").write_text("matched: 0; Excel value kept over code default: 0; unmatched: 0\n（首次建置，無底稿）\n", encoding="utf-8")
-    print(f"restore: matched {matched}, Excel kept over code {kept}, unmatched {len(unmatched)}")
+    # 2026-12-19 起不再讀前一版 xlsx（原 --base／Excel 優先）：輸入只由 data/inputs/*.csv 決定
+    final = dict(defaults)
 
     wb = openpyxl.Workbook()
     summary = dict(src=len(D.src), inp=len(D.inp), tk_ok=len(snap["rows"]), tk_table=sum(r["status"] == TABLE_NOTE for r in snap["table"]),

@@ -1,5 +1,11 @@
 # Anthropic 收支模型 — 建置代理工作規範（v0.1；以 `openai/CLAUDE.md`（v0.6）改寫）
 
+> **2026-12-19 輸入改由 CSV 擁有、不再讀前一版 xlsx（優先於本檔其餘各節）**
+> - 依據：規則檔《範圍_AI供應鏈》第 28 條（資料以 CSV 儲存、計算由程式執行；Excel 只是成品）。
+> - 輸入的唯一來源：data/inputs/src.csv（SRC_ANT）、data/inputs/src_not_found.csv、data/inputs/inp.csv（Inputs）；原 `data/anthropic_src.yaml`、`anthropic_inputs.yaml` 已刪除（git 歷史可查）。格式見 `../tools/textdb/rows_csv.py`。改輸入一律改 CSV。
+> - `builder/build.py` 的 `--base` 與「Excel 優先」（preserve.merge、restore_log）已移除：重建只讀輸入表、Tokenomics 快照（與上游模型成品），不讀本模型前一版 xlsx。隱藏頁 `_Defaults` 保留，只記錄本次寫入的輸入值。
+> - 本檔其餘各節說「Excel 是唯一事實來源」「藍字由 Excel 擁有」「--base」之處，一律以此取代。重算由 `../tools/textdb` 的程式執行（`soffice` 替身）。
+
 > 本檔所有路徑相對於 `anthropic/`；指令一律在 `anthropic/` 內執行。預設分支 `main`；本版建置分支 `claude/anthropic-v0.1`（單一分支、單一 PR，分段 commit）。
 > 流程＝自主建置：chat 端寫工作單（`docs/workorders/`）→ 建置代理執行 → chat 端審查並合併；Andy 只在里程碑（v0.1 完成）審查。開工前必讀 `docs/workorders/20261008_anthropic_共同規則.md` 與規格 `docs/plan/20261008_Anthropic_v0.1_規格.md`。
 > 判斷類不停下來等：依序套用該張工作單的預設 → 規格第 3 節 D1–D20 → 共同規則第 5 節（最保守且最常見的口徑），並在報告「已套用的預設」逐項列出。停止條件只有共同規則第 6 節所列。

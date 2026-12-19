@@ -1,5 +1,11 @@
 # 智譜（智譜華章，02513.HK）個股模型
 
+> **2026-12-19 輸入改由 CSV 擁有、不再讀前一版 xlsx（優先於本檔其餘各節）**
+> - 依據：規則檔《範圍_AI供應鏈》第 28 條（資料以 CSV 儲存、計算由程式執行；Excel 只是成品）。
+> - 輸入的唯一來源：data/inputs/src.csv（SRC_ZP）、data/inputs/src_not_found.csv、data/inputs/inp.csv（Inputs）；原 `data/zhipu_src.yaml`、`zhipu_inputs.yaml` 已刪除（git 歷史可查）；每週換價回寫的是 data/inputs/src.csv。格式見 `../tools/textdb/rows_csv.py`。改輸入一律改 CSV。
+> - `builder/build.py` 的 `--base` 與「Excel 優先」（preserve.merge、restore_log）已移除：重建只讀輸入表、Tokenomics 快照（與上游模型成品），不讀本模型前一版 xlsx。隱藏頁 `_Defaults` 保留，只記錄本次寫入的輸入值。
+> - 本檔其餘各節說「Excel 是唯一事實來源」「藍字由 Excel 擁有」「--base」之處，一律以此取代。重算由 `../tools/textdb` 的程式執行（`soffice` 替身）。
+
 智譜每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口由誰、以什麼條件融資（FY2025–FY2030）。架構比照 `openai/`（v0.6），算力物理取自 Tokenomics；金額單位人民幣億元，命題另列美元口徑與 OpenAI 並排。
 
 - 現行版本：**v0.1.9**（`model/20261213_Zhipu_v0.1.9.xlsx`；成品 `dist/20261213_智譜個股模型_v0_1_9.html`〔版面 v1.3〕、`dist/20261213_智譜收支模型_v0_1_9.html`〔一頁摘要〕、`dist/20261213_智譜個股模型_v0_1_9.xlsx`；v0.1.9 只換 Tokenomics 來源，見下方 v0.1.9 節；前一版 v0.1.8 見其節）

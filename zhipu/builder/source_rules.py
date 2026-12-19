@@ -1,6 +1,6 @@
 """來源四欄（來源等級、立場、立場說明、一手／二手）的機械初評規則（沿用 OpenAI v0.6 V10 精神；智譜 Z2 改寫）。
 
-智譜的 data/zhipu_src.yaml 每列已有標記（tag）與利害方（party），本模組只依這兩欄與出處、網址做分類，
+智譜的 data/inputs/src.csv 每列已有標記（tag）與利害方（party），本模組只依這兩欄與出處、網址做分類，
 不含任何數值參數。規則無法判定者填「未評」，欄 X 標「CC 初評」。
 
 - 一手：港交所披露易（HKEXnews）招股章程、年度／中期業績公告、配售與併購公告；公司 IR 網站轉載的同一份公告；
@@ -23,7 +23,7 @@ DERIVED_WHY = "由其他 SRC 列推算（見備註）；立場同其來源"
 
 
 def classify(row: dict) -> dict:
-    """回傳 grade／stance／why／hand。row 為 zhipu_src.yaml 的一列。"""
+    """回傳 grade／stance／why／hand。row 為 輸入表 data/inputs/src.csv 的一列。"""
     src = f"{row.get('source') or ''} {row.get('url') or ''}"
     note = f"{row.get('basis') or ''} {row.get('note') or ''}"
     tag = str(row.get("tag") or "")

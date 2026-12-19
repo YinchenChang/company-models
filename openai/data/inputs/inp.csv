@@ -1,0 +1,310 @@
+id,name,index,unit,value,lo,hi,tag,decision,v05,note,status
+INP_001,基準年,—,年,2025,',',Decision,—,tokenRevenue/meta/baseYear,',v0.6 沿用
+INP_002,校準年（第 1 個）,—,年,2025,',',Decision,—,tokenRevenue/meta/calibrationYears/0,v0.5：2025、2026 為校準年；2026 為預測校準（見 demandGrowthExPrice 註記）,v0.6 沿用
+INP_003,校準年（第 2 個）,—,年,2026,',',Decision,—,tokenRevenue/meta/calibrationYears/1,',v0.6 沿用
+INP_004,彈性起算年,—,年,2027,',',Decision,—,tokenRevenue/meta/elasticityFromYear,',v0.6 沿用
+INP_005,模型年度,第 1 年,年,2025,',',Decision,D10→FY2030,tokenRevenue/meta/years/0,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_006,模型年度,第 2 年,年,2026,',',Decision,D10→FY2030,tokenRevenue/meta/years/1,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_007,模型年度,第 3 年,年,2027,',',Decision,D10→FY2030,tokenRevenue/meta/years/2,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_008,模型年度,第 4 年,年,2028,',',Decision,D10→FY2030,tokenRevenue/meta/years/3,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_009,模型年度,第 5 年,年,2029,',',Decision,D10→FY2030,tokenRevenue/meta/years/4,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_010,模型年度,第 6 年,年,2030,',',Decision,D10→FY2030,tokenRevenue/meta/years/5,曆年制；2025 為實際校準年（工作單第 0 節）,v0.6 沿用
+INP_011,分成上限起算年,—,年,2026,',',Assumed,N2a,tokenRevenue/msShare/capCountFromYear,起算點未揭露；Andy 2026-09-29 決定 N2a（v0.5 無區間，待 Project 補）,v0.6 沿用
+INP_012,T4 遷移幅度（占公司計畫）— 低,—,比例,0.0,',',Decision,T4,tokenRevenue/subscription/migration/planFraction,情境值：Plus→Go 遷移與 Go 額外新增的幅度比例,v0.6 沿用
+INP_013,T4 遷移幅度（占公司計畫）— 基準,—,比例,0.3,',',Decision,T4,tokenRevenue/subscription/migration/planFraction,Andy 2026-09-29 採預設,v0.6 沿用
+INP_014,T4 遷移幅度（占公司計畫）— 高,—,比例,0.8,',',Decision,T4,tokenRevenue/subscription/migration/planFraction,',v0.6 沿用
+INP_015,FY 平均牌價（輸入）：top 層,'2025,$/M tokens,2.5,1.5,4.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/in/top,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_016,FY 平均牌價（輸入）：mid 層,'2025,$/M tokens,1.5,1.0,2.5,Analogy,—,tokenRevenue/api/listPriceFYAvg/in/mid,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_017,FY 平均牌價（輸入）：low 層,'2025,$/M tokens,0.2,0.1,0.4,Analogy,—,tokenRevenue/api/listPriceFYAvg/in/low,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_018,FY 平均牌價（輸出）：top 層,'2025,$/M tokens,14.0,8.0,20.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/top,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_019,FY 平均牌價（輸出）：mid 層,'2025,$/M tokens,8.0,5.0,10.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/mid,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_020,FY 平均牌價（輸出）：low 層,'2025,$/M tokens,1.0,0.5,2.0,Analogy,—,tokenRevenue/api/listPriceFYAvg/out/low,2025 為 Analogy（v0.5 標 Analogy/Derived 混合；2025 屬 Analogy）,v0.6 沿用
+INP_021,牌價年變動率：top 層,—,比例/年,-0.3,-0.45,-0.15,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/top,2027 起每年；情境軸之一,v0.6 沿用
+INP_022,牌價年變動率：mid 層,—,比例/年,-0.4,-0.6,-0.2,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/mid,2027 起每年；情境軸之一,v0.6 沿用
+INP_023,牌價年變動率：low 層,—,比例/年,-0.4,-0.6,-0.2,Assumed,D11,tokenRevenue/api/listPriceAnnualChange/low,2027 起每年；情境軸之一,v0.6 沿用
+INP_024,API token 層級占比：top 層,陣列[0],比例,0.4,0.25,0.5,Assumed,—,tokenRevenue/api/tokenMix/top,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
+INP_025,API token 層級占比：top 層,陣列[1],比例,0.15,0.08,0.25,Assumed,—,tokenRevenue/api/tokenMix/top,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
+INP_026,API token 層級占比：mid 層,陣列[0],比例,0.4,0.3,0.5,Assumed,—,tokenRevenue/api/tokenMix/mid,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
+INP_027,API token 層級占比：mid 層,陣列[1],比例,0.45,0.35,0.55,Assumed,—,tokenRevenue/api/tokenMix/mid,v0.5 陣列兩位（年份對應待 P2 確認：占比 top 0.40→0.15 判斷為 2025→2026）,v0.6 沿用
+INP_028,輸出 token 占比（API）,—,比例,0.2,0.1,0.35,Analogy,—,tokenRevenue/api/outputShare,',v0.6 沿用
+INP_029,快取命中率（API）,—,比例,0.55,0.3,0.75,Assumed,—,tokenRevenue/api/cacheHitRate,',v0.6 沿用
+INP_030,加權折扣率（Batch/Flex／企業）,—,比例,0.2,0.1,0.3,Assumed,—,tokenRevenue/api/discountRate,',v0.6 沿用
+INP_031,基準每任務 token（層級正規化）,—,K tok/task,10,5,30,Assumed,—,tokenRevenue/api/tokensPerTaskBase,只影響 N 與 k 的水準拆分，不影響營收,v0.6 沿用
+INP_032,任務數成長率（不含價格）,'2025,比例/年,0,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,2025 欄為 0（基準年）,v0.6 沿用
+INP_033,任務數成長率（不含價格）,'2026,比例/年,1.34,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,',v0.6 沿用
+INP_034,任務數成長率（不含價格）,'2027,比例/年,0.45,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,',v0.6 沿用
+INP_035,任務數成長率（不含價格）,'2028,比例/年,0.35,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,',v0.6 沿用
+INP_036,任務數成長率（不含價格）,'2029,比例/年,0.25,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,',v0.6 沿用
+INP_037,任務數成長率（不含價格）,'2030,比例/年,0.2,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,',v0.6 沿用
+INP_038,任務數成長率（不含價格）：低情境倍數,—,倍,0.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,區間＝基準 × 倍數,v0.6 沿用
+INP_039,任務數成長率（不含價格）：高情境倍數,—,倍,1.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tasks,區間＝基準 × 倍數,v0.6 沿用
+INP_040,每任務 token 成長率（不含價格）,'2025,比例/年,0,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,2025 欄為 0（基準年）,v0.6 沿用
+INP_041,每任務 token 成長率（不含價格）,'2026,比例/年,0.2,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
+INP_042,每任務 token 成長率（不含價格）,'2027,比例/年,0.15,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
+INP_043,每任務 token 成長率（不含價格）,'2028,比例/年,0.12,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
+INP_044,每任務 token 成長率（不含價格）,'2029,比例/年,0.1,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
+INP_045,每任務 token 成長率（不含價格）,'2030,比例/年,0.08,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,',v0.6 沿用
+INP_046,每任務 token 成長率（不含價格）：低情境倍數,—,倍,0.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,區間＝基準 × 倍數,v0.6 沿用
+INP_047,每任務 token 成長率（不含價格）：高情境倍數,—,倍,1.5,',',Assumed,—,tokenRevenue/api/demandGrowthExPrice/tokensPerTask,區間＝基準 × 倍數,v0.6 沿用
+INP_048,價格彈性：任務數,—,彈性,-0.7,-1.05,-0.35,Assumed,D11,tokenRevenue/api/elasticity/tasks,無法由公開資料分離（價格與能力同時變動）,v0.6 沿用
+INP_049,價格彈性：每任務 token,—,彈性,-0.3,-0.45,-0.15,Assumed,D11,tokenRevenue/api/elasticity/tokensPerTask,',v0.6 沿用
+INP_050,價格基準（開關）,—,文字（tierRole）,tierRole,',',Decision,N3a,tokenRevenue/api/priceBasis,新旗艦上市視為該層價格上升，不另立層級（Decision 標記 → Inputs 開關；補充 1 第 3 點）,v0.6 沿用
+INP_051,方案對應 API 層級：free,free,文字,low,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
+INP_052,方案對應 API 層級：go,go,文字,low,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
+INP_053,方案對應 API 層級：plus,plus,文字,mid,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
+INP_054,方案對應 API 層級：pro,pro,文字,top,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
+INP_055,方案對應 API 層級：seats,seats,文字,mid,',',Assumed,—,tokenRevenue/subscription/apiEquivalentTier,2026-09 各方案預設模型（定價頁說明）,v0.6 沿用
+INP_056,FY 平均用戶數：free,'2025,M,600,',',Analogy,—,tokenRevenue/subscription/subsFYAvg/free,；2025 元素 Analogy（v0.5 標記）,v0.6 沿用
+INP_058,FY 平均用戶數：free,'2027,M,1250,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_059,FY 平均用戶數：free,'2028,M,1500,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_060,FY 平均用戶數：free,'2029,M,1700,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_061,FY 平均用戶數：free,'2030,M,1850,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_062,FY 平均用戶數：free：低情境倍數,—,倍,0.8,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_063,FY 平均用戶數：free：高情境倍數,—,倍,1.2,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/free,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_064,FY 平均用戶數：go,'2025,M,2,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,',v0.6 沿用
+INP_065,FY 平均用戶數：go,'2026,M,10,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_066,FY 平均用戶數：go,'2027,M,22,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_067,FY 平均用戶數：go,'2028,M,35,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_068,FY 平均用戶數：go,'2029,M,45,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_069,FY 平均用戶數：go,'2030,M,55,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_070,FY 平均用戶數：go：低情境倍數,—,倍,0.6,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_071,FY 平均用戶數：go：高情境倍數,—,倍,1.5,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/go,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_073,FY 平均用戶數：plus,'2026,M,46,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_074,FY 平均用戶數：plus,'2027,M,52,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_075,FY 平均用戶數：plus,'2028,M,57,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_076,FY 平均用戶數：plus,'2029,M,61,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_077,FY 平均用戶數：plus,'2030,M,64,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_078,FY 平均用戶數：plus：低情境倍數,—,倍,0.85,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_079,FY 平均用戶數：plus：高情境倍數,—,倍,1.15,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/plus,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_088,FY 平均用戶數：seats,'2025,M,3,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,',v0.6 沿用
+INP_089,FY 平均用戶數：seats,'2026,M,14,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_090,FY 平均用戶數：seats,'2027,M,26,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_091,FY 平均用戶數：seats,'2028,M,38,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_092,FY 平均用戶數：seats,'2029,M,48,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_093,FY 平均用戶數：seats,'2030,M,56,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,V9：2026+ 為 Assumed（無遷移基準）,v0.6 沿用
+INP_094,FY 平均用戶數：seats：低情境倍數,—,倍,0.7,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_095,FY 平均用戶數：seats：高情境倍數,—,倍,1.3,',',Assumed,—,tokenRevenue/subscription/subsFYAvg/seats,區間＝基準 × 倍數（適用 Inputs 內的年份）,v0.6 沿用
+INP_096,ARPU（實收）：go,全期,$/月,6,4,8,Assumed,—,tokenRevenue/subscription/arpu/go,',v0.6 沿用
+INP_097,ARPU（實收）：plus,'2025,$/月,19.5,18,20,Assumed,—,tokenRevenue/subscription/arpu/plus,',v0.6 沿用
+INP_098,ARPU（實收）：plus,2026 起（v0.5 未標年份；待 P2 確認）,$/月,19,17,20,Assumed,—,tokenRevenue/subscription/arpu/plus,',v0.6 沿用
+INP_099,ARPU（實收）：pro,'2025,$/月,200,200,200,Assumed,—,tokenRevenue/subscription/arpu/pro,',v0.6 沿用
+INP_100,ARPU（實收）：pro,2026 起（v0.5 未標年份；待 P2 確認）,$/月,150,120,190,Assumed,—,tokenRevenue/subscription/arpu/pro,',v0.6 沿用
+INP_101,ARPU（實收）：seats,全期,$/月,30,22,45,Assumed,—,tokenRevenue/subscription/arpu/seats,',v0.6 沿用
+INP_102,每日任務數：free,'2025,任務/日,1.7,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/free,2027 起年增（見成長率）,v0.6 沿用
+INP_103,每日任務數：free,'2026,任務/日,1.7,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/free,2027 起年增（見成長率）,v0.6 沿用
+INP_104,每日任務數：go,'2025,任務/日,5.3,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/go,2027 起年增（見成長率）,v0.6 沿用
+INP_105,每日任務數：go,'2026,任務/日,5.7,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/go,2027 起年增（見成長率）,v0.6 沿用
+INP_106,每日任務數：plus,'2025,任務/日,13.4,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/plus,2027 起年增（見成長率）,v0.6 沿用
+INP_107,每日任務數：plus,'2026,任務/日,17.9,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/plus,2027 起年增（見成長率）,v0.6 沿用
+INP_108,每日任務數：pro,'2025,任務/日,41,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/pro,2027 起年增（見成長率）,v0.6 沿用
+INP_109,每日任務數：pro,'2026,任務/日,51.4,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/pro,2027 起年增（見成長率）,v0.6 沿用
+INP_110,每日任務數：seats,'2025,任務/日,10.7,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/seats,2027 起年增（見成長率）,v0.6 沿用
+INP_111,每日任務數：seats,'2026,任務/日,14.3,',',Assumed,—,tokenRevenue/subscription/tasksPerDay/seats,2027 起年增（見成長率）,v0.6 沿用
+INP_112,每任務 token：free,'2025,K tok/task,2.0,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/free,2027 起年增（見成長率）,v0.6 沿用
+INP_113,每任務 token：free,'2026,K tok/task,2.94,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/free,2027 起年增（見成長率）,v0.6 沿用
+INP_114,每任務 token：go,'2025,K tok/task,3.0,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/go,2027 起年增（見成長率）,v0.6 沿用
+INP_115,每任務 token：go,'2026,K tok/task,4.39,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/go,2027 起年增（見成長率）,v0.6 沿用
+INP_116,每任務 token：plus,'2025,K tok/task,4.0,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/plus,2027 起年增（見成長率）,v0.6 沿用
+INP_117,每任務 token：plus,'2026,K tok/task,6.15,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/plus,2027 起年增（見成長率）,v0.6 沿用
+INP_118,每任務 token：pro,'2025,K tok/task,10.0,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/pro,2027 起年增（見成長率）,v0.6 沿用
+INP_119,每任務 token：pro,'2026,K tok/task,15.6,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/pro,2027 起年增（見成長率）,v0.6 沿用
+INP_120,每任務 token：seats,'2025,K tok/task,4.0,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/seats,2027 起年增（見成長率）,v0.6 沿用
+INP_121,每任務 token：seats,'2026,K tok/task,5.94,',',Assumed,—,tokenRevenue/subscription/tokensPerTask/seats,2027 起年增（見成長率）,v0.6 沿用
+INP_122,每日任務數年增率（2027 起）,—,比例/年,0.1,0.05,0.2,Assumed,—,tokenRevenue/subscription/tasksPerDayGrowth,',v0.6 沿用
+INP_123,每任務 token 年增率（2027 起）,—,比例/年,0.15,0.1,0.25,Assumed,D11,tokenRevenue/subscription/tokensPerTaskGrowth,情境軸,v0.6 沿用
+INP_124,廣告曝光占比,'2025,比例,0,0,0,Assumed,N1b,tokenRevenue/other/ads/exposureShare,Andy 2026-09-29：商業模式未成熟，2027→2030 不宜 8 倍；核心分析排除廣告,v0.6 沿用
+INP_125,廣告曝光占比,'2026,比例,0.25,0.15,0.35,Assumed,N1b,tokenRevenue/other/ads/exposureShare,',v0.6 沿用
+INP_126,廣告曝光占比,'2027,比例,0.35,0.25,0.5,Assumed,N1b,tokenRevenue/other/ads/exposureShare,',v0.6 沿用
+INP_127,廣告曝光占比,'2028,比例,0.4,0.3,0.6,Assumed,N1b,tokenRevenue/other/ads/exposureShare,',v0.6 沿用
+INP_128,廣告曝光占比,'2029,比例,0.45,0.3,0.65,Assumed,N1b,tokenRevenue/other/ads/exposureShare,',v0.6 沿用
+INP_129,廣告曝光占比,'2030,比例,0.5,0.35,0.7,Assumed,N1b,tokenRevenue/other/ads/exposureShare,',v0.6 沿用
+INP_130,每曝光用戶年廣告收入,'2025,$/用戶/年,0,0,0,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,上限參照 Meta FY2025 全球 ARPP $57.03（10-K）,v0.6 沿用
+INP_131,每曝光用戶年廣告收入,'2026,$/用戶/年,3,1.5,5,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,',v0.6 沿用
+INP_132,每曝光用戶年廣告收入,'2027,$/用戶/年,4,2,6,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,',v0.6 沿用
+INP_133,每曝光用戶年廣告收入,'2028,$/用戶/年,4.5,2.5,7.5,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,',v0.6 沿用
+INP_134,每曝光用戶年廣告收入,'2029,$/用戶/年,5,3,9,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,',v0.6 沿用
+INP_135,每曝光用戶年廣告收入,'2030,$/用戶/年,5.5,3.5,11,Analogy,N1b,tokenRevenue/other/ads/arpuPerExposedUserYear,',v0.6 沿用
+INP_136,其他營收（授權、一次性交易）,—,$B,0,',',Assumed,—,tokenRevenue/other/residual,維持 0,v0.6 沿用
+INP_137,情境 low：價格彈性：任務數,—,彈性,-0.35,',',Decision,D11,tokenRevenue/scenarios/low/elasticity.tasks,情境軸（D11）,v0.6 沿用
+INP_138,情境 low：價格彈性：每任務 token,—,彈性,-0.15,',',Decision,D11,tokenRevenue/scenarios/low/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
+INP_139,情境 low：每任務 token 年增率,—,比例/年,0.25,',',Decision,D11,tokenRevenue/scenarios/low/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
+INP_140,情境 low：牌價年變動率 top 層,—,比例/年,-0.45,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
+INP_141,情境 low：牌價年變動率 mid 層,—,比例/年,-0.6,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
+INP_142,情境 low：牌價年變動率 low 層,—,比例/年,-0.6,',',Decision,D11,tokenRevenue/scenarios/low/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_143,情境 base：價格彈性：任務數,—,彈性,-0.7,',',Decision,D11,tokenRevenue/scenarios/base/elasticity.tasks,情境軸（D11）,v0.6 沿用
+INP_144,情境 base：價格彈性：每任務 token,—,彈性,-0.3,',',Decision,D11,tokenRevenue/scenarios/base/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
+INP_145,情境 base：每任務 token 年增率,—,比例/年,0.15,',',Decision,D11,tokenRevenue/scenarios/base/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
+INP_146,情境 base：牌價年變動率 top 層,—,比例/年,-0.3,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
+INP_147,情境 base：牌價年變動率 mid 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
+INP_148,情境 base：牌價年變動率 low 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/base/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_149,情境 high：價格彈性：任務數,—,彈性,-1.05,',',Decision,D11,tokenRevenue/scenarios/high/elasticity.tasks,情境軸（D11）,v0.6 沿用
+INP_150,情境 high：價格彈性：每任務 token,—,彈性,-0.45,',',Decision,D11,tokenRevenue/scenarios/high/elasticity.tokensPerTask,情境軸（D11）,v0.6 沿用
+INP_151,情境 high：每任務 token 年增率,—,比例/年,0.1,',',Decision,D11,tokenRevenue/scenarios/high/tokensPerTaskGrowth,情境軸（D11）,v0.6 沿用
+INP_152,情境 high：牌價年變動率 top 層,—,比例/年,-0.3,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/top,情境軸（D11）,v0.6 沿用
+INP_153,情境 high：牌價年變動率 mid 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/mid,情境軸（D11）,v0.6 沿用
+INP_154,情境 high：牌價年變動率 low 層,—,比例/年,-0.4,',',Decision,D11,tokenRevenue/scenarios/high/listPriceAnnualChange/low,情境軸（D11）,v0.6 沿用
+INP_155,方案模型組合：free,luna 占比,比例,0.9,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_156,方案模型組合：free,sol 占比,比例,0.1,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_157,方案模型組合：free,astra 占比,比例,0.0,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_158,方案模型組合：free,輸出占比（含思考）,比例,0.25,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_159,方案模型組合：free,快取命中,比例,0.4,',',Assumed,—,tokenRevenue/inferenceCost/usage/free,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_160,方案模型組合：go,luna 占比,比例,0.85,',',Assumed,—,tokenRevenue/inferenceCost/usage/go,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_161,方案模型組合：go,sol 占比,比例,0.15,',',Assumed,—,tokenRevenue/inferenceCost/usage/go,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_162,方案模型組合：go,astra 占比,比例,0.0,',',Assumed,—,tokenRevenue/inferenceCost/usage/go,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_163,方案模型組合：go,輸出占比（含思考）,比例,0.25,',',Assumed,—,tokenRevenue/inferenceCost/usage/go,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_164,方案模型組合：go,快取命中,比例,0.4,',',Assumed,—,tokenRevenue/inferenceCost/usage/go,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_165,方案模型組合：plus,luna 占比,比例,0.35,',',Assumed,—,tokenRevenue/inferenceCost/usage/plus,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_166,方案模型組合：plus,sol 占比,比例,0.6,',',Assumed,—,tokenRevenue/inferenceCost/usage/plus,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_167,方案模型組合：plus,astra 占比,比例,0.05,',',Assumed,—,tokenRevenue/inferenceCost/usage/plus,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_168,方案模型組合：plus,輸出占比（含思考）,比例,0.4,',',Assumed,—,tokenRevenue/inferenceCost/usage/plus,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_169,方案模型組合：plus,快取命中,比例,0.5,',',Assumed,—,tokenRevenue/inferenceCost/usage/plus,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_170,方案模型組合：pro,luna 占比,比例,0.1,',',Assumed,—,tokenRevenue/inferenceCost/usage/pro,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_171,方案模型組合：pro,sol 占比,比例,0.5,',',Assumed,—,tokenRevenue/inferenceCost/usage/pro,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_172,方案模型組合：pro,astra 占比,比例,0.4,',',Assumed,—,tokenRevenue/inferenceCost/usage/pro,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_173,方案模型組合：pro,輸出占比（含思考）,比例,0.5,',',Assumed,—,tokenRevenue/inferenceCost/usage/pro,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_174,方案模型組合：pro,快取命中,比例,0.6,',',Assumed,—,tokenRevenue/inferenceCost/usage/pro,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_175,方案模型組合：seats,luna 占比,比例,0.3,',',Assumed,—,tokenRevenue/inferenceCost/usage/seats,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_176,方案模型組合：seats,sol 占比,比例,0.65,',',Assumed,—,tokenRevenue/inferenceCost/usage/seats,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_177,方案模型組合：seats,astra 占比,比例,0.05,',',Assumed,—,tokenRevenue/inferenceCost/usage/seats,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_178,方案模型組合：seats,輸出占比（含思考）,比例,0.35,',',Assumed,—,tokenRevenue/inferenceCost/usage/seats,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_179,方案模型組合：seats,快取命中,比例,0.55,',',Assumed,—,tokenRevenue/inferenceCost/usage/seats,',待 Project 判斷（v0.5 分層成本假設；P3 起產能取自 TK_Link）
+INP_180,API 毛利率（2025 校準）,—,比例,0.5,0.3,0.65,Assumed,T5,tokenRevenue/inferenceCost/calibration2025/apiMargin,',v0.6 沿用
+INP_181,未揭露時程合約的攤提方式,—,文字（even／ramp）,ramp,',',Decision,N4(b),spending/unscheduledProfile,期間內線性爬升（Andy 2026-09-29）；2026 算力現金 $53B 符合證詞 $50B,v0.6 沿用
+INP_182,合約期間起：Microsoft Azure,—,年,2025,2025,2026,Analogy,V16,spending/contracts/microsoftAzure,2025-10 公告；實際付款可能延至 2026（V16）,v0.6 沿用
+INP_183,合約期間迄：Microsoft Azure,—,年,2030,2029,2032,Assumed,V13,spending/contracts/microsoftAzure,V13：終點 2030、區間 2029–2032、Assumed,v0.6 沿用
+INP_184,合約總額（估計）：Cerebras,—,$B,20,20,25,Assumed,V13,spending/contracts/cerebras,V13：總額 20、區間 20–25、Assumed（SRC_OAI 另有觀測『逾 $20B』）；上限 25 為 v0.5 hi 葉節點,v0.6 沿用
+INP_185,合約期間迄：Cerebras,—,年,2031,2029,2032,Assumed,V13,spending/contracts/cerebras,V13：終點 2031、區間 2029–2032、Assumed（v0.5：期間終點為推估，每批 3–4 年）,v0.6 沿用
+INP_186,自有資本支出,'2025,$B,0,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_187,自有資本支出,'2026,$B,20,',',Assumed,—,spending/ownedCapex,例：Project Camellia $20B（TechCrunch 2026-07-22）,v0.6 沿用
+INP_188,自有資本支出,'2027,$B,30,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_189,自有資本支出,'2028,$B,45,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_190,自有資本支出,'2029,$B,60,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_191,自有資本支出,'2030,$B,70,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_192,自有資本支出：低情境倍數,—,倍,0.6,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_193,自有資本支出：高情境倍數,—,倍,1.5,',',Assumed,—,spending/ownedCapex,',v0.6 沿用
+INP_194,合作方出資占比（S3 槓桿）,—,比例,0.0,0.0,0.3,Assumed,S3,spending/partnerFinancedShare,沿用 v4 槓桿；情境軸,v0.6 沿用
+INP_196,非算力營運費用占營收比（v0.5）,'2026,比例,0.33,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代（V4：人數×每人成本）；v0.5 值暫留作暫代
+INP_197,非算力營運費用占營收比（v0.5）,'2027,比例,0.265,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代（V4：人數×每人成本）；v0.5 值暫留作暫代
+INP_198,非算力營運費用占營收比（v0.5）,'2028,比例,0.22,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代（V4：人數×每人成本）；v0.5 值暫留作暫代
+INP_199,非算力營運費用占營收比（v0.5）,'2029,比例,0.18,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代（V4：人數×每人成本）；v0.5 值暫留作暫代
+INP_200,非算力營運費用占營收比（v0.5）,'2030,比例,0.14,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代（V4：人數×每人成本）；v0.5 值暫留作暫代
+INP_201,非算力營運費用占營收比：低情境倍數,—,倍,0.8,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代
+INP_202,非算力營運費用占營收比：高情境倍數,—,倍,1.3,',',Assumed,S5a,spending/opexExComputePctRevenue,',P4 將取代
+INP_203,最低現金,—,$B,10,5,20,Assumed,S7,funding/minCash,',v0.6 沿用
+INP_204,世代產能係數：自研／其他（相對 VR200）,—,倍,0.6,0.4,1.0,Assumed,—,computeMW/genFactor/custom,Cerebras、Broadcom、AMD、Trainium,P3 沿用（自研／其他產能＝VR200 × 此係數）
+INP_205,實體 GW 世代占比：Hopper,'2025,比例,0.6,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_206,實體 GW 世代占比：Hopper,'2026,比例,0.35,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_207,實體 GW 世代占比：Hopper,'2027,比例,0.15,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_208,實體 GW 世代占比：Hopper,'2028,比例,0.05,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_209,實體 GW 世代占比：Hopper,'2029,比例,0,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_210,實體 GW 世代占比：Hopper,'2030,比例,0,',',Assumed,V1,computeMW/fleetMix/hopper,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_211,實體 GW 世代占比：Blackwell,'2025,比例,0.4,',',Assumed,V1,computeMW/fleetMix/blackwell,P3 將 Blackwell 拆為 GB200／GB300（2025：GB200 100%；2026 起 50／50；工作單 P3-2）,P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_212,實體 GW 世代占比：Blackwell,'2026,比例,0.55,',',Assumed,V1,computeMW/fleetMix/blackwell,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_213,實體 GW 世代占比：Blackwell,'2027,比例,0.45,',',Assumed,V1,computeMW/fleetMix/blackwell,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_214,實體 GW 世代占比：Blackwell,'2028,比例,0.3,',',Assumed,V1,computeMW/fleetMix/blackwell,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_215,實體 GW 世代占比：Blackwell,'2029,比例,0.2,',',Assumed,V1,computeMW/fleetMix/blackwell,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_216,實體 GW 世代占比：Blackwell,'2030,比例,0.1,',',Assumed,V1,computeMW/fleetMix/blackwell,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_217,實體 GW 世代占比：Vera Rubin,'2025,比例,0,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_218,實體 GW 世代占比：Vera Rubin,'2026,比例,0.05,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_219,實體 GW 世代占比：Vera Rubin,'2027,比例,0.3,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_220,實體 GW 世代占比：Vera Rubin,'2028,比例,0.45,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_221,實體 GW 世代占比：Vera Rubin,'2029,比例,0.5,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_222,實體 GW 世代占比：Vera Rubin,'2030,比例,0.45,',',Assumed,V1,computeMW/fleetMix/veraRubin,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_223,實體 GW 世代占比：下一代,'2025,比例,0,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_224,實體 GW 世代占比：下一代,'2026,比例,0,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_225,實體 GW 世代占比：下一代,'2027,比例,0,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_226,實體 GW 世代占比：下一代,'2028,比例,0.05,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_227,實體 GW 世代占比：下一代,'2029,比例,0.1,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_228,實體 GW 世代占比：下一代,'2030,比例,0.2,',',Assumed,V1,computeMW/fleetMix/nextGen,',P1 照 v0.5 遷入；P3 依 V1 改世代拆分
+INP_229,每 GW 年合約價（leasePricePerGWyr）,—,$B/GW/年,12,8,20,Analogy,V8,computeMW/leasePricePerGWyr,基準 12、區間 8–20（v0.5 上限 16 依 V8 放寬為 20）。可比：Oracle 遠期合約隱含 13.3；差異：交付年份與世代；另參 2025 合約現金÷平均 GW≈11.8,V8：本模型唯一的合約價參數（P3 V2 使用）
+INP_230,2025 其他雲端研發算力支出（訓練支出的非 Microsoft 部分）,—,$B,1.41,0,2.91,Assumed,V6,r1/新增/其他雲端,訓練支出 12.0＝SRC_OAI 10.59＋本列 1.41；區間 0–2.91（＝13.50−10.59）,V6 新增
+INP_232,閒置保留比例,—,比例,0.1,',',Assumed,—,computeMW/idleReserve,',v0.6 沿用
+INP_233,訓練最低占比,—,比例,0.3,',',Assumed,V1a,computeMW/minTrainingShare,V1a 容量上限：推論可用＝VR-eq 供給×(1−閒置)×(1−訓練最低占比),v0.6 沿用
+INP_234,換算係數：free FY2026 平均 ÷ 2026-02 WAU,—,倍,1.0555555555555556,0.8444444444444444,1.2666666666666666,Assumed,E6,tokenRevenue/subscription/subsFYAvg/free/r3換算係數,由 v0.5 值 950 ÷ WAU 900 還原；區間取 v0.5 free 的低／高倍數 0.8／1.2（出處無其他區間）。P2 可改為 WAU 成長路徑,v0.6 沿用
+INP_235,換算係數：Plus FY2025 平均 ÷ 2025-07 Plus＋Pro 付費訂閱,—,倍,0.8571428571428571,0.8,0.9428571428571428,Assumed,E6,tokenRevenue/subscription/subsFYAvg/plus/r3換算係數,由 v0.5 值 30 ÷ 35 還原；區間取 v0.5 出處文字『FY 平均 28–33M』÷ 35,v0.6 沿用
+INP_236,Pro 占付費訂閱總數比例（2026）,—,比例,0.008,0.005,0.01,Assumed,V12,tokenRevenue/subscription/subsFYAvg/pro/r3比例,V12：0.8%（0.5–1.0%）；2026 pro＝比例×付費總數（含席位）；須低於 SRC_OAI 上限 1%,v0.6 沿用
+INP_237,API FY2025 平均每分鐘 token（驅動值）,—,B tok/min,5,3.8,6.1,Assumed,E8a,r3/E8a/每分鐘 token,E8a：FY 平均每分鐘 5B token，區間 3.8–6.1（v0.5 出處：workbook 列 242 估計；DevDay 2025-10 揭露 6.0 見 SRC_OAI）,v0.6 沿用
+INP_238,每年分鐘數（定義常數）,—,分,525600,525600,525600,Decision,E6,r3/E8a/每年分鐘數,來源：定義常數（365×24×60）；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs,v0.6 沿用
+INP_239,單位換算：B token → T token 的除數（定義常數）,—,B／T,1000,1000,1000,Decision,E6,r3/E8a/單位換算,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs,v0.6 沿用
+INP_240,Pro 占付費訂閱總數比例（2027+ 逐年）,'2027,比例,0.008,0.005,0.02,Assumed,V15,tokenRevenue/subscription/subsFYAvg/pro/r3比例,<1% 約束只是 2026 內部預測，2027+ 無來源，上限放寬至 2.0% 以保留 $100／$200 兩檔擴大客群的可能,v0.6 沿用
+INP_241,Pro 占付費訂閱總數比例（2027+ 逐年）,'2028,比例,0.008,0.005,0.02,Assumed,V15,tokenRevenue/subscription/subsFYAvg/pro/r3比例,<1% 約束只是 2026 內部預測，2027+ 無來源，上限放寬至 2.0% 以保留 $100／$200 兩檔擴大客群的可能,v0.6 沿用
+INP_242,Pro 占付費訂閱總數比例（2027+ 逐年）,'2029,比例,0.008,0.005,0.02,Assumed,V15,tokenRevenue/subscription/subsFYAvg/pro/r3比例,<1% 約束只是 2026 內部預測，2027+ 無來源，上限放寬至 2.0% 以保留 $100／$200 兩檔擴大客群的可能,v0.6 沿用
+INP_243,Pro 占付費訂閱總數比例（2027+ 逐年）,'2030,比例,0.008,0.005,0.02,Assumed,V15,tokenRevenue/subscription/subsFYAvg/pro/r3比例,<1% 約束只是 2026 內部預測，2027+ 無來源，上限放寬至 2.0% 以保留 $100／$200 兩檔擴大客群的可能,v0.6 沿用
+INP_244,合約容量（採用值）：AWS（Trainium）,—,GW,2,2,5,Assumed,E8g,spending/contracts/awsTrainium/r3採用值,E8g：維持 2，區間 2–5（上緣 5＝WSJ 推論 3＋訓練 2，Checks 公式驗證）,v0.6 沿用
+INP_245,Nvidia $30B 現金比例,—,比例,1,0,1,Assumed,S4b,funding/r3Nvidia現金,E8j：Nvidia $30B 以現金計的比例 1（0–1）；沿用 v0.5 S4b（另有報導稱多為算力）,v0.6 沿用
+INP_246,價格事件 2（07-30）生效日偏移,—,天,0,-91,91,Assumed,E8c,r5/E8c/價格事件時點,基準 0＝SRC_OAI 公告日（Verified）；區間 ±91 天（±1 季，Assumed；S2 工作單預設）。偏移後日期限於 FY2026 內,P2 新增（E8c）
+INP_247,價格事件 3（08-22）生效日偏移,—,天,0,-91,91,Assumed,E8c,r5/E8c/價格事件時點,基準 0＝SRC_OAI 公告日（Verified）；區間 ±91 天（±1 季，Assumed；S2 工作單預設）。偏移後日期限於 FY2026 內,P2 新增（E8c）
+INP_248,價格事件 4（09-03）生效日偏移,—,天,0,-91,91,Assumed,E8c,r5/E8c/價格事件時點,基準 0＝SRC_OAI 公告日（Verified）；區間 ±91 天（±1 季，Assumed；S2 工作單預設）。偏移後日期限於 FY2026 內,P2 新增（E8c）
+INP_249,價格事件 5（09-22）生效日偏移,—,天,0,-91,91,Assumed,E8c,r5/E8c/價格事件時點,基準 0＝SRC_OAI 公告日（Verified）；區間 ±91 天（±1 季，Assumed；S2 工作單預設）。偏移後日期限於 FY2026 內,P2 新增（E8c）
+INP_250,FY2026 起日（定義常數；Excel 日期序列值）,—,日期序列值,46023,46023,46023,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：46023＝2026-01-01；價格事件天數加權的年度起點,P2 新增（E6）
+INP_251,每年天數（定義常數）,—,天,365,365,365,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：每日→年換算與 FY2026 天數加權的分母（2026 為 365 天）,P2 新增（E6）
+INP_252,每年月數（定義常數）,—,月,12,12,12,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：月 ARPU → 年營收,P2 新增（E6）
+INP_253,單位換算：$M → $B 的除數（定義常數）,—,$M／$B,1000,1000,1000,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：人數（M）× $ → $M；T token × $/M token → $M,P2 新增（E6）
+INP_254,單位換算：T token → M token 的乘數（定義常數）,—,M／T,1000000,1000000,1000000,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：與 Tokenomics IF_AllocDemand（M tok/年）並列,P2 新增（E6）
+INP_255,FY2026 獨立推估：下半年月數（定義常數）,—,月,6,6,6,Decision,E6,r5/E6/P2 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數，故進 Inputs。用途：v0.5 fy2026Independent：Q1＋Q2＋下半年以 2026-08 ARR 外推,P2 新增（E6）
+INP_256,GB300 占 Blackwell 比例,'2025,比例,0,0,0.8,Assumed,V1,r6/P3-2/Blackwell 拆分,r6 P3-2：2025 GB200 100%；區間 GB300 占 Blackwell 0–80%（Assumed，r6 P3-2）。GB200＝Blackwell×(1−本列),P3 新增（V1、r6 P3-2）
+INP_257,GB300 占 Blackwell 比例,2026 起,比例,0.5,0,0.8,Assumed,V1,r6/P3-2/Blackwell 拆分,r6 P3-2：2026 起 GB200 50%／GB300 50%；區間 GB300 占 Blackwell 0–80%（Assumed，r6 P3-2）。GB200＝Blackwell×(1−本列),P3 新增（V1、r6 P3-2）
+INP_258,η 逐年路徑開關（0＝沿用 2025 η；1＝線性回升至目標）,—,開關,0,0,1,Decision,V2,r6/P3-3/η 路徑,S3 工作單預設：基準沿用 2025 的 η（0）；情境 1＝自 2025 線性回升至目標年的目標值（r6 P3-3 待判斷事項，Andy 2026-10-07 授權依預設）,P3 新增（V2）
+INP_259,η 回升情境：目標值,—,倍,1,1,1,Decision,V2,r6/P3-3/η 路徑,S3 工作單預設：回升到 1（模型產能完全兌現）,P3 新增（V2）
+INP_260,η 回升情境：目標年,—,年,2030,2030,2030,Decision,V2,r6/P3-3/η 路徑,S3 工作單預設：2030 年,P3 新增（V2）
+INP_261,線性爬升付款：等差級數和 n(n+1)/2 的除數（定義常數）,—,—,2,2,2,Decision,E6,r5/E6/P3 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數。用途：N4(b) 期間內線性爬升的付款權重（年序 ÷ Σ年序）,P3 新增（E6）
+INP_262,自建 GW 投產落後年數,—,年,1,1,2,Assumed,v0.5 算力MW 第 11 列,r6/P4-1/自建 GW,v0.5：自建 GW＝累計自有資本支出（至前一年）÷ 每 GW 資本支出；區間 1–2 年（Assumed）,P4 新增（S4 預設：自建 GW 計入供給）
+INP_263,員工人數年增率（年均人數）,'2026,比例,0.55,0.3,0.8,Assumed,V4,r6/P4-2/人數成長,"2026：FT 2026-03 約 4,500、年底目標約 8,000（SRC_OAI）隱含年均約 +56%，取 0.55；Assumed；不以公司目標反推（共同規則第 4 節）",P4 新增（V4；S4 預設：成長路徑用 Inputs）
+INP_264,員工人數年增率（年均人數）,'2027,比例,0.3,0.1,0.5,Assumed,V4,r6/P4-2/人數成長,Assumed；不以公司目標反推（共同規則第 4 節）,P4 新增（V4；S4 預設：成長路徑用 Inputs）
+INP_265,員工人數年增率（年均人數）,'2028,比例,0.2,0.05,0.35,Assumed,V4,r6/P4-2/人數成長,Assumed；不以公司目標反推（共同規則第 4 節）,P4 新增（V4；S4 預設：成長路徑用 Inputs）
+INP_266,員工人數年增率（年均人數）,'2029,比例,0.15,0,0.3,Assumed,V4,r6/P4-2/人數成長,Assumed；不以公司目標反推（共同規則第 4 節）,P4 新增（V4；S4 預設：成長路徑用 Inputs）
+INP_267,員工人數年增率（年均人數）,'2030,比例,0.1,0,0.25,Assumed,V4,r6/P4-2/人數成長,Assumed；不以公司目標反推（共同規則第 4 節）,P4 新增（V4；S4 預設：成長路徑用 Inputs）
+INP_268,每人年成本（不含股權報酬）年變動率,2026 起,比例,0.03,0,0.08,Assumed,V4,r6/P4-2/每人成本,2025 值由財報推得（Derived：非算力營運費用不含股權報酬 ÷ 人數）；之後每年變動率 0.03（0–0.08；薪資與非人事費用成長，Assumed）,P4 新增（V4）
+INP_269,每人股權報酬年變動率,2026 起,比例,0,-0.2,0.2,Assumed,V4,r6/P4-2/股權報酬,2025 值 $1.5M（SRC_OAI，WSJ）；之後每人不變（0；−0.2–0.2，Assumed）；WSJ『每年約 +$3B』只作對照,P4 新增（V4）
+INP_270,單位換算：$ → $B 的除數（定義常數）,—,$／$B,1000000000,1000000000,1000000000,Decision,E6,r5/E6/P4 定義常數,來源：定義常數；區間不適用（低＝高）；E6：公式內不得含常數。用途：TK $/M token × M tok/GW/年 → $B/GW/年,P4 新增（E6）
+INP_271,管理層營收目標擬合值（反向模式）,'2027,$B,75.1,75.1,75.1,Decision,R1,reverse/targetRevenue,Derived 擬合值（Tokenomics v4 FT_Sep2026 列 24：成長率線性遞減，閉合 2026 $36B→2030 $350B 且 2026–30 合計 $840B；v0.5 沿用）。只驅動 Reverse 頁（R1），不回饋基準。替代擬合：二次式 77.0／143.0（2029 殘差 234.0）,P5 新增（反向模式；S5）
+INP_272,管理層營收目標擬合值（反向模式）,'2028,$B,141.5,141.5,141.5,Decision,R1,reverse/targetRevenue,Derived 擬合值（Tokenomics v4 FT_Sep2026 列 24：成長率線性遞減，閉合 2026 $36B→2030 $350B 且 2026–30 合計 $840B；v0.5 沿用）。只驅動 Reverse 頁（R1），不回饋基準。替代擬合：二次式 77.0／143.0（2029 殘差 234.0）,P5 新增（反向模式；S5）
+INP_273,2026-03 融資輪無條件部分的現金到位年,—,年,2026,2026,2027,Decision,S7,r6/P5-1/融資,v0.5 資金第 10 列：無條件部分全額計入 2026 股權流入；SoftBank 三期的實際分期未揭露（區間上限 2027）,P5 新增（S7）
+INP_274,計入 Amazon 條件式 $35B（1＝是；0＝否）,—,開關,0,0,1,Decision,S7,r6/P5-1/融資,v0.5 輸入第 7 列（base 不計入）；Funding 第四節另列計入情境，不受本開關影響,P5 新增（S5 預設：不計入基準，列情境）
+INP_275,Amazon 條件式 $35B 到位年,—,年,2026,2026,2027,Assumed,S7,r6/P5-1/融資,條件為 IPO 或 AGI 里程碑（SRC_OAI_082）；v0.5 計入時與無條件部分同在 2026；區間 2026–2027（OpenAI 2026-06 已機密遞交 S-1 草稿，上市時點未定）,P5 新增（S5）
+INP_276,2025 平均上線 GW 主值選擇（0＝指數內插；1＝線性內插）,—,開關,0,0,1,Decision,工作單 20261022 判斷題 5,v0.6.1/PxQ/2025 GW 主值,兩種內插（端點 TK_SRC_DEM_008／009）並列顯示；本開關只決定『主值』（PxQ 頁頂部讀法句、持平 GW 主值列）。基準＝指數,v0.6.1 新增（P×Q）
+INP_277,口徑二：2026 全年平均上線 GW：基準,—,GW,3.0,2.5,3.8,Assumed,工作單 20261025 J3（原 20261022 第 2 節）,v0.6.1/PxQ/2026 GW,Andy『約 3 GW』；官方未公布 2026 年平均上線 GW（Assumed）；v0.6.3 起區間 2.5–3.8（Tokenomics A 段 J1：現值未被推翻，區間上緣 3.8）。v0.6.3：本列改為口徑二（FY2026 營收 ÷ 全年平均 GW）專用，ID 不變。電力口徑未明（Tokenomics SRC_DEM_008／009 端點亦未明；CLAUDE.md 第 7 節）,v0.6.1 新增（P×Q）；v0.6.3 改為口徑二專用
+INP_278,口徑二：2026 全年平均上線 GW：低情境,—,GW,2.5,2.5,2.5,Assumed,工作單 20261025 J3（原 20261022 第 2 節）,v0.6.1/PxQ/2026 GW,三欄情境之低端（＝基準列區間下緣；情境值，低＝高＝值）。v0.6.3：本列改為口徑二（FY2026 營收 ÷ 全年平均 GW）專用，ID 不變。電力口徑未明（Tokenomics SRC_DEM_008／009 端點亦未明；CLAUDE.md 第 7 節）,v0.6.1 新增（P×Q）；v0.6.3 改為口徑二專用
+INP_279,口徑二：2026 全年平均上線 GW：高情境,—,GW,3.8,3.8,3.8,Assumed,工作單 20261025 J3（原 20261022 第 2 節）,v0.6.1/PxQ/2026 GW,三欄情境之高端（＝基準列區間上緣 3.8；v0.6.3 由 3.5 改，A 段上緣；情境值，低＝高＝值）。v0.6.3：本列改為口徑二（FY2026 營收 ÷ 全年平均 GW）專用，ID 不變。電力口徑未明（Tokenomics SRC_DEM_008／009 端點亦未明；CLAUDE.md 第 7 節）,v0.6.1 新增（P×Q）；v0.6.3 改為口徑二專用
+INP_280,世代組合來源（0＝OpenAI v0.6 自有 V1 組合；1＝交接檔組合）,—,開關,0,0,1,Decision,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,基準 0：沿用 Compute 頁 CMP_Share_*（2025、2026 欄；自研＝VR200 × 世代產能係數 INP_204）。1：2026 欄改用下列交接檔組合（2025 兩者相同：Hopper 0.6／GB200 0.4）,v0.6.1 新增（P×Q）
+INP_281,交接檔 2026 世代組合：Hopper,'2026,比例,0.25,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_282,交接檔 2026 世代組合：GB200,'2026,比例,0.45,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_283,交接檔 2026 世代組合：GB300,'2026,比例,0.25,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_284,交接檔 2026 世代組合：VR200,'2026,比例,0.05,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_285,交接檔 2026 世代組合：Rubin Ultra,'2026,比例,0,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_286,交接檔 2026 世代組合：自研／其他,'2026,比例,0,',',Assumed,工作單 20261022 判斷題 4,v0.6.1/PxQ/世代組合,交接檔第 4 節（Tokenomics Cap_In D211:F214 同值，Assumed）；Tokenomics 與交接檔均無區間，本列不補值；合計須為 1（Checks）,v0.6.1 新增（P×Q）
+INP_287,生產折減讀法（0＝Tokenomics v19.0 讀法：VR200 用重解比、其他世代用 IF_ProdDerate；1＝一律 IF_ProdDerate）,—,開關,0,0,1,Decision,工作單 20261022 判斷題 6,v0.6.1/PxQ/生產折減,基準 0（Tokenomics README v19.0 讀法）；1 為交接檔讀法（一律 0.85），預覽對帳用,v0.6.1 新增（P×Q）
+INP_288,預覽值對帳容許相對誤差,—,比例,0.005,0.005,0.005,Decision,工作單 20261022 第 5 節第 1 點,v0.6.1/PxQ/對帳容許誤差,工作單：誤差 >0.5% 須說明；PxQ 頁對帳表用此值標示『差異』；區間不適用（低＝高）,v0.6.1 新增（P×Q）
+INP_289,口徑一：2026 Q2 季平均上線 GW：基準,—,GW,2.26,2.17,2.35,Derived,工作單 20261025 J2；20261029 W1,v0.6.3/PxQ/口徑一 GW,B 段 Fairwater 占比 f＝0.4／0.65／0.9（判斷區間，Assumed；其他站沿用 J7 低占比、Epoch 晚日期）→ 2.17／2.26／2.35（完整值 2.261 為中心；B 段 README 表）；C 段（Microsoft FY27 Q1，10-29）確認不改。舊值 2.34（J7 中占比＋晚）、2.21、3.3（A 段六情境上緣）見 v0.6.3 與本頁 J7 列。出處：Tokenomics `docs/evidence/20261025_決定變數_B段/決定變數_B段.xlsx`『Fairwater』頁（PR #168）、`20261029_決定變數_C段/`（PR #187；master 8309fdb）。電力口徑：IT（Epoch 假設 Friar 報 IT）。,v0.6.3 新增（P×Q）；v0.6.4 W1 改值
+INP_290,口徑一：2026 Q2 季平均上線 GW：低情境,—,GW,2.17,2.17,2.17,Derived,工作單 20261025 J2；20261029 W1,v0.6.3/PxQ/口徑一 GW,三欄情境之低端（＝基準列區間下緣；f＝0.4，取兩位小數 2.17；情境值，低＝高＝值）。B 段 Fairwater 占比 f＝0.4／0.65／0.9（判斷區間，Assumed；其他站沿用 J7 低占比、Epoch 晚日期）→ 2.17／2.26／2.35（完整值 2.261 為中心；B 段 README 表）；C 段（Microsoft FY27 Q1，10-29）確認不改。舊值 2.34（J7 中占比＋晚）、2.21、3.3（A 段六情境上緣）見 v0.6.3 與本頁 J7 列。出處：Tokenomics `docs/evidence/20261025_決定變數_B段/決定變數_B段.xlsx`『Fairwater』頁（PR #168）、`20261029_決定變數_C段/`（PR #187；master 8309fdb）。,v0.6.3 新增（P×Q）；v0.6.4 W1 改值
+INP_291,口徑一：2026 Q2 季平均上線 GW：高情境,—,GW,2.35,2.35,2.35,Derived,工作單 20261025 J2；20261029 W1,v0.6.3/PxQ/口徑一 GW,三欄情境之高端（＝基準列區間上緣；f＝0.9，取兩位小數 2.35；情境值，低＝高＝值）。B 段 Fairwater 占比 f＝0.4／0.65／0.9（判斷區間，Assumed；其他站沿用 J7 低占比、Epoch 晚日期）→ 2.17／2.26／2.35（完整值 2.261 為中心；B 段 README 表）；C 段（Microsoft FY27 Q1，10-29）確認不改。舊值 2.34（J7 中占比＋晚）、2.21、3.3（A 段六情境上緣）見 v0.6.3 與本頁 J7 列。出處：Tokenomics `docs/evidence/20261025_決定變數_B段/決定變數_B段.xlsx`『Fairwater』頁（PR #168）、`20261029_決定變數_C段/`（PR #187；master 8309fdb）。,v0.6.3 新增（P×Q）；v0.6.4 W1 改值
+INP_292,口徑三：2026 年底上線 GW：基準,—,GW,4.6,3.5,5.7,Assumed,工作單 20261025 J4,v0.6.3/PxQ/口徑三 GW,A 段三情境：基準 4.6＝以 2027『low double-digit』11 GW（OpenAI 投資人備忘錄，Bloomberg 2026-04-09）做幾何插值（4.57）；低 3.5＝OpenAI 對 Anthropic 2026 年底的估計中點（Analogy）；高 5.7＝Friar 3 倍／年延續。出處：Tokenomics docs/evidence/20261024_OpenAI2026GW_A段/OpenAI2026GW_A段.xlsx（PR #160；master 693792f）『換算』B7、B17、B19。年底時點、非平均；年底世代組合暫用 2026 年組合（待 Project 判斷）,v0.6.3 新增（P×Q）
+INP_293,口徑三：2026 年底上線 GW：低情境,—,GW,3.5,3.5,3.5,Assumed,工作單 20261025 J4,v0.6.3/PxQ/口徑三 GW,三欄情境之低端（＝基準列區間下緣；情境值，低＝高＝值）,v0.6.3 新增（P×Q）
+INP_294,口徑三：2026 年底上線 GW：高情境,—,GW,5.7,5.7,5.7,Assumed,工作單 20261025 J4,v0.6.3/PxQ/口徑三 GW,三欄情境之高端（＝基準列區間上緣；情境值，低＝高＝值）,v0.6.3 新增（P×Q）
+INP_295,J7 Q2 季平均上線 GW：低占比＋晚日期,—,GW,2.21,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B9（完整值 2.2055，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_296,J7 Q2 季平均上線 GW：低占比＋早日期,—,GW,2.39,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B10（完整值 2.3904，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_297,J7 Q2 季平均上線 GW：中占比＋晚日期,—,GW,2.34,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B11（完整值 2.3401，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_298,J7 Q2 季平均上線 GW：中占比＋早日期,—,GW,2.59,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B12（完整值 2.5876，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_299,J7 Q2 季平均上線 GW：高占比＋晚日期,—,GW,2.53,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B13（完整值 2.5283，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_300,J7 Q2 季平均上線 GW：高占比＋早日期,—,GW,2.85,',',Derived,工作單 20261025 W2-6,v0.6.3/PxQ/J7 Q2 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B14（完整值 2.8477，取兩位小數）；Epoch 追蹤 21 個 OpenAI 相關站點的 2026 增量（IT 電力）加在 1.9 GW 上；占比＝OpenAI 對 likely／speculative 站（含 Microsoft Fairwater）的使用占比假設；晚＝Epoch 日期，早＝證據未排除的最早日期。Epoch 未涵蓋的增量只會使 GW 更高,v0.6.3 新增（P×Q）
+INP_301,J7 2025 平均上線 GW（站點分布估）：低占比,—,GW,1.11,',',Derived,工作單 20261025 J6,v0.6.3/PxQ/J7 2025 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B19（完整值 1.1143，取兩位小數）；同一批站點的 2025 時間分布估 2025 平均 GW，低於 TK 內插 1.128 與線性 1.25；只作對照列，不進主序列、不改 INP_276 開關（J6）,v0.6.3 新增（P×Q）
+INP_302,J7 2025 平均上線 GW（站點分布估）：高占比,—,GW,1.06,',',Derived,工作單 20261025 J6,v0.6.3/PxQ/J7 2025 GW,取自 Tokenomics docs/evidence/20261024_J7_OpenAI站點MW/J7_站點MW.xlsx『結果』頁（PR #162；master 693792f） B21（完整值 1.0601，取兩位小數）；同一批站點的 2025 時間分布估 2025 平均 GW，低於 TK 內插 1.128 與線性 1.25；只作對照列，不進主序列、不改 INP_276 開關（J6）,v0.6.3 新增（P×Q）
+INP_303,2025 回本比值：上緣情境（A 段表 E）,—,倍,1.397,1.397,1.397,Derived,工作單 20261025 W2-5；20261029 W3,v0.6.3/PxQ/2025 比值上緣,＝1 ÷ Tokenomics `L1_LReqFleet_Full_Lo`（v21.4／v21.7 皆 0.7156），即 2025 平均 GW 取低端 1.0 時的比值（13.07 ÷（1.0 × 9.353））；A 段『比值』E57 點名該名稱。本模型不得讀 `L1_`，故為手抄 Derived；TK 改值時不會自動跟著動，換 TK 快照時以 check 確認。1.118、1.239 為本頁 2025 線性／指數內插計得；只用於持平門檻表。出處：Tokenomics docs/evidence/20261024_OpenAI2026GW_A段/OpenAI2026GW_A段.xlsx（PR #160；master 693792f）『比值』D57,v0.6.3 新增（P×Q）；v0.6.4 W3 改註記
+INP_304,ChatGPT 每日則數：2026 Q2,—,B 則/日,3.6,3.2,3.8,Assumed,工作單 20261025 J7,v0.6.3/PxQ/需求面 token,＝SRC_OAI_100（2.5B 則／日，2025-07）× 週活 1.0B ÷ 0.7B（Tokenomics Cap_In E197 Derived，區間 3.2–3.8）；2026 官方新值與 3.6 的出處：已搜尋，未找到（A 段 T05）；照 Tokenomics Cap_In D197:F197 抄錄，本模型不讀 TK 的 Cap_In,v0.6.3 新增（P×Q）
+INP_305,ChatGPT 每則提示 token 數,—,tok,4000,2000,11000,Assumed,工作單 20261025 J7,v0.6.3/PxQ/需求面 token,"＝Tokenomics Alloc_In C15（AL_TokPerPrompt）4,000，區間 2,000–11,000（含輸入、上下文、推理與輸出 token）；照 TK 原紀錄抄錄，本模型不讀 TK 的 AL_",v0.6.3 新增（P×Q）
+INP_306,ChatGPT token 中免費用戶占比,—,比例,0.6,0.4,0.8,Assumed,工作單 20261025 J7,v0.6.3/PxQ/需求面 token,＝Tokenomics Alloc_In C16（AL_FreeShare）0.6，區間 0.4–0.8；只量 ChatGPT token 的免費占比（非支出口徑 TK_IF_FreeShare 0.46）；照 TK 原紀錄抄錄,v0.6.3 新增（P×Q）
+INP_307,證據對帳容許相對誤差（A 段／J7／token 帳）,—,比例,0.01,0.01,0.01,Decision,工作單 20261025 W3、W4,v0.6.3/PxQ/證據對帳容許誤差,工作單：W3 對帳 2.10／1.99 容差 1%；W4 新增對帳列容差 1%；PxQ 第六節 6B 與第八節用此值標示『差異』；區間不適用（低＝高）,v0.6.3 新增（P×Q）
+INP_308,組織用戶占 ChatGPT token 的比例 w：基準,—,比例,0.2,0.1,0.3,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 w,B 段 token帳『輸入』B53–B55（低 0.1／基準 0.2／高 0.3）；無來源（企業收入占比 >40%〔OpenAI 2026-04-08〕不等於 token 占比）。出處：Tokenomics docs/evidence/20261025_決定變數_B段/（決定變數_B段.xlsx『token帳』『輸入』頁；PR #168）,v0.6.4 新增（P×Q 8.4）
+INP_309,組織用戶占 ChatGPT token 的比例 w：低情境,—,比例,0.1,0.1,0.1,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 w,三欄情境之低端（＝基準列區間下緣；情境值，低＝高＝值）,v0.6.4 新增（P×Q 8.4）
+INP_310,組織用戶占 ChatGPT token 的比例 w：高情境,—,比例,0.3,0.3,0.3,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 w,三欄情境之高端（＝基準列區間上緣；情境值，低＝高＝值）,v0.6.4 新增（P×Q 8.4）
+INP_311,Codex 用量時點比：Q2 平均 ÷ 截至 06-11 的 28 天窗口,—,比例,0.7,0.7,0.7,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 時點比,B 段 token帳『輸入』B56＝0.7（Codex 週活 4/8 逾 300 萬 → 4/21 逾 400 萬 → 6/2 逾 500 萬〔OpenAI〕；月增約 70% 時 Q2 平均低於 06-11 窗口）。B 段未給區間，低＝高＝值（不自行補值）。出處：Tokenomics docs/evidence/20261025_決定變數_B段/（決定變數_B段.xlsx『token帳』『輸入』頁；PR #168）,v0.6.4 新增（P×Q 8.4）
+INP_312,Codex 輸入／輸出比相對 ChatGPT 的倍數 k：基準,—,倍,1,1,2,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 k,B 段 token帳『輸入』B57＝1（份額以輸出 token 計；k＝1 即總 token 比＝輸出 token 比）；敏感度 2（代理式編碼上下文重複讀入，k 可能 >1）。出處：Tokenomics docs/evidence/20261025_決定變數_B段/（決定變數_B段.xlsx『token帳』『輸入』頁；PR #168）,v0.6.4 新增（P×Q 8.4）
+INP_313,Codex 輸入／輸出比相對 ChatGPT 的倍數 k：敏感度,—,倍,2,2,2,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 k,B 段 token帳『輸入』B58＝2；敏感度情境值（＝基準列區間上緣；低＝高＝值）,v0.6.4 新增（P×Q 8.4）
+INP_314,A 段候選 D3 每則 token（第 8.4 節第 6 列用）,—,tok,6000,4000,11000,Assumed,工作單 20261029 W2,v0.6.4/PxQ/D2 D3,"A 段 token帳缺口『輸入』B31：D3 每則 token 低 4,000／基準 6,000／高 11,000；A 段基準組合用 6,000。D2 以 TK 每則 token（INP_305）為底，與 D3 不是獨立因子，不可疊加。出處：Tokenomics docs/evidence/20261024_token帳缺口_A段/token帳缺口_A段.xlsx『輸入』頁（PR #164；master 693792f）",v0.6.4 新增（P×Q 8.4）
+INP_315,廣告營收年化：2026 Q2,—,$B,0.5,0.3,0.8,Assumed,工作單 20261029 W4,v0.6.4/PxQ/W4,＝Tokenomics Cap_In E186（Assumed，區間 0.3–0.8）；照 Tokenomics 原紀錄抄錄，本模型不讀 TK 的 Cap_In。廣告為假設，非原始訊息，故自 SRC_OAI 移入 Inputs。,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_316,廣告營收：FY2026,—,$B,1.0,0.5,1.5,Assumed,工作單 20261029 W4,v0.6.4/PxQ/W4,＝Tokenomics Cap_In F186（Assumed，區間 0.5–1.5）；照 Tokenomics 原紀錄抄錄，本模型不讀 TK 的 Cap_In。,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_317,每年季數（定義常數）,—,季,4,4,4,Decision,工作單 20261029 W4；E6,v0.6.4/PxQ/W4,定義常數（E6：公式內不得有常數 4）；區間不適用（低＝高）,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_318,營收：2026 Q2 年化（含廣告；對照）,—,$B,=SRC_OAI_005*INP_317,=INP_318,=INP_318,Derived,工作單 20261029 W4,v0.6.4/PxQ/W4,＝SRC_OAI『營收：2026 Q2』（WSJ 2026-08-18 報導 Q2 營收 $6.7B；知情人士轉述、未經公司確認）× 每年季數＝26.8（含廣告；對照，原 SRC_OAI_142）。低＝高＝值。出處：WSJ 2026-08-18 經 Crypto Briefing https://cryptobriefing.com/openai-revenue-6-7-billion-q2-2026/ ：『OpenAI generated $6.7 billion in revenue during the second quarter of 2026』（people familiar，未經公司確認）；FutureSearch https://futuresearch.ai/openai-financial-forecast/ 。證據：Tokenomics docs/evidence/20261024_OpenAI2026GW_A段/OpenAI2026GW_A段.xlsx（PR #160；master 693792f）『證據表』R01、『比值』B7,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_319,營收：2026 Q2 年化（不含廣告）,—,$B,=INP_318-INP_315,=INP_318-Inputs!$G$307,=INP_318-Inputs!$F$307,Derived,工作單 20261029 W4,v0.6.4/PxQ/W4,＝上一列（含廣告）− 廣告年化 Q2＝26.3；即 Tokenomics Cap_In E187『m 分子營收』Q2 年化（原 SRC_OAI_141）。低＝含廣告 − 廣告高端（0.8）、高＝含廣告 − 廣告低端（0.3），即 26.0–26.5（廣告區間反向帶出）。PxQ 口徑一營收,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_320,營收：FY2026 預測（不含廣告）,—,$B,=SRC_OAI_043-INP_316,=SRC_OAI_043-Inputs!$G$308,=SRC_OAI_043-Inputs!$F$308,Derived,工作單 20261029 W4,v0.6.4/PxQ/W4,＝SRC_OAI『管理層營收目標：2026』（FT 2026-09-18，7 月投資人簡報，含廣告 36）− 廣告 FY2026＝35；即 Tokenomics Cap_In F187『m 分子營收』FY2026 預測（原 SRC_OAI_143）。低＝36 − 廣告高端（1.5）、高＝36 − 廣告低端（0.5），即 34.5–35.5。管理層預測，非實績。PxQ 口徑二營收,v0.6.4 新增（W4：自 SRC_OAI_141–143 移入）
+INP_321,2026-12 月營收月增率（對 2026-11）,—,比例,0.03,0,0.06,Assumed,工作單 20261212 W2,v0.6.7/Q3實績/W2,基準沿用 11 月實際月增（SRC_OAI『總營收月增率：2026-11 對 2026-10』0.03）；低＝持平（0）；高＝回到消費端 11 月的月增（0.06）。GPT-6.3 Astra 2026-12-11 上市，成效未知。只供 Revenue 第九節對照列使用，不進任何計算頁基準,v0.6.7 新增

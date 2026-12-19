@@ -1,5 +1,11 @@
 # Anthropic 收支模型
 
+> **2026-12-19 輸入改由 CSV 擁有、不再讀前一版 xlsx（優先於本檔其餘各節）**
+> - 依據：規則檔《範圍_AI供應鏈》第 28 條（資料以 CSV 儲存、計算由程式執行；Excel 只是成品）。
+> - 輸入的唯一來源：data/inputs/src.csv（SRC_ANT）、data/inputs/src_not_found.csv、data/inputs/inp.csv（Inputs）；原 `data/anthropic_src.yaml`、`anthropic_inputs.yaml` 已刪除（git 歷史可查）。格式見 `../tools/textdb/rows_csv.py`。改輸入一律改 CSV。
+> - `builder/build.py` 的 `--base` 與「Excel 優先」（preserve.merge、restore_log）已移除：重建只讀輸入表、Tokenomics 快照（與上游模型成品），不讀本模型前一版 xlsx。隱藏頁 `_Defaults` 保留，只記錄本次寫入的輸入值。
+> - 本檔其餘各節說「Excel 是唯一事實來源」「藍字由 Excel 擁有」「--base」之處，一律以此取代。重算由 `../tools/textdb` 的程式執行（`soffice` 替身）。
+
 Anthropic 每 VR 等值 GW 的年營收能否覆蓋每 GW 年全成本；若不能，缺口由誰、以什麼條件融資（FY2025–FY2030）。架構比照 `openai/`（v0.6），算力物理取自 Tokenomics。
 
 - 規格：`docs/plan/20261008_Anthropic_v0.1_規格.md`

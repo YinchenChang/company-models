@@ -25,6 +25,8 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 from build_html import Locator, load_scenarios, resolve_overrides  # noqa: E402
 from engine import Engine, current_model_path, resolve_key  # noqa: E402
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 
 YEARS = [2025, 2026, 2027, 2028, 2029, 2030]
 KEY = [("FND_Committed", "已到位融資（$B）"), ("FND_FCF", "營運自由現金流（$B）"), ("FND_CashNoExt", "只靠已到位融資的年底現金（$B）"), ("FND_MinCash", "最低現金（$B）"),
@@ -112,7 +114,7 @@ def main():
     old = openpyxl.load_workbook(REPO / "model" / "archive" / "20261031_Anthropic_v0.1.7.xlsx", data_only=True)
     # ① 新增與變動列
     ws = sheet("①新增與變動列", ["頁", "列 ID", "列名／項目", "值（D 或 E）", "低／F", "高／G", "v0.1.7 值", "標記", "來源／說明"])
-    srcy = {r["id"]: r for r in yaml.safe_load((REPO / "data" / "anthropic_src.yaml").read_text(encoding="utf-8"))["rows"]}
+    srcy = {r["id"]: r for r in rows_csv.load(REPO / "data" / "inputs" / "src.csv")}
     oldy = {}
     wo = old["SRC_ANT"]
     for r in range(5, wo.max_row + 1):
