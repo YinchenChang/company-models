@@ -1,0 +1,2704 @@
+[
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 284.450012,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 241.73917036744,
+  "source": "Val!B16"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 44.5178335224171,
+  "source": "Val!B17"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 438.960507212463,
+  "source": "Val!B18"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 284.450012,
+  "source": "In!E9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B24"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B28"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B27"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 254.163118928494,
+  "source": "Val!B29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 244.196972864855,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 224.399616811556,
+  "source": "Val!D29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.15015236361656403,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 讓零信任與資安的受保護範圍從人與端點擴大到代理（非人類流量），ARR ＝ 受保護單位 × 每單位營收；問的是 AI 帶來的營收增量，能否大於定價侵蝕與推論成本。",
+  "source": "README!A6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 2167.771,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 2673.115,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026A",
+  "value": 3352.523,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 4054.66181833744,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 4792.2081698669,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 5574.51744408443,
+  "source": "PL!H10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 6380.69626426566,
+  "source": "PL!I10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 7184.77212112948,
+  "source": "PL!J10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 7956.70352762196,
+  "source": "PL!K10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": -121.477,
+  "source": "PL!C131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": -128.46,
+  "source": "PL!D131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": -133.267,
+  "source": "PL!E131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": -152.52171537451,
+  "source": "PL!F131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": -90.697386687545,
+  "source": "PL!G131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": -45.8183170864245,
+  "source": "PL!H131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 21.604841320039,
+  "source": "PL!I131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 151.079031458789,
+  "source": "PL!J131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 279.972275800244,
+  "source": "PL!K131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": -57.706,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": -41.478,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026A",
+  "value": -63.179,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": -93.6954477014017,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": -9.93317022780414,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 63.4256433144804,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 165.996349585195,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 338.298139508387,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 496.049850129298,
+  "source": "PL!K58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": -0.39,
+  "source": "PL!C138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": -0.27,
+  "source": "PL!D138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2026A",
+  "value": -0.39,
+  "source": "PL!E138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": -0.555503733895126,
+  "source": "PL!F138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": -0.0573996189257657,
+  "source": "PL!G138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 0.357222372954732,
+  "source": "PL!H138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 0.911223574620603,
+  "source": "PL!I138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 1.81000034647917,
+  "source": "PL!J138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 2.58676520542447,
+  "source": "PL!K138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.77989879927354,
+  "source": "PL!C129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.768742459639784,
+  "source": "PL!D129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.768046632342269,
+  "source": "PL!E129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.768522891234581,
+  "source": "PL!F129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.772692441209351,
+  "source": "PL!G129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.775080965228015,
+  "source": "PL!H129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.777669919266204,
+  "source": "PL!I129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.781605526305075,
+  "source": "PL!J129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.784764259198065,
+  "source": "PL!K129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": -0.0560377456843919,
+  "source": "PL!C132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": -0.048056293874375,
+  "source": "PL!D132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": -0.039751255994366,
+  "source": "PL!E132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": -0.0376163838583829,
+  "source": "PL!F132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": -0.0189260114487189,
+  "source": "PL!G132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": -0.0082192436468283,
+  "source": "PL!H132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.00338596924618311,
+  "source": "PL!I132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0210276719862117,
+  "source": "PL!J132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.0351869684258451,
+  "source": "PL!K132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：PSA 計入比例（高案）",
+  "value": 240.210686899379,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PSA 計入比例（高案）",
+  "value": -0.0063228622226912945,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整後兩來源中位數）（低案）",
+  "value": 242.186054435271,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（低案）",
+  "value": 0.0018486208385330993,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整後兩來源中位數）（高案）",
+  "value": 241.309434984415,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整後兩來源中位數）（高案）",
+  "value": -0.0017776820461981035,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（低案）",
+  "value": 244.452389460498,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（低案）",
+  "value": 0.011223746192782658,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（高案）",
+  "value": 239.555078349913,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（高案）",
+  "value": -0.009034911529675616,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（低案）",
+  "value": 241.614548575797,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（低案）",
+  "value": -0.000515521714803624,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（高案）",
+  "value": 241.866054785327,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（高案）",
+  "value": 0.0005248814980796102,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：WACC 加減（Sens 用）（低案）",
+  "value": 245.145791798216,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 加減（Sens 用）（低案）",
+  "value": 0.014092136684336287,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：WACC 加減（Sens 用）（高案）",
+  "value": 239.072126934017,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 加減（Sens 用）（高案）",
+  "value": -0.011032731804982765,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 高於 WACC 的幅度（高案）",
+  "value": 244.437691186025,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 高於 WACC 的幅度（高案）",
+  "value": 0.011162943988279883,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
+  "value": 241.73917036744,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值改用 FCFF×(1＋g) 的替代法（0＝NOPAT 法）（高案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：永續價值折現時點（1＝最後一個預測年度年底，折現年數＝評價日到該年度年底：ext_on＝（低案）",
+  "value": 242.396348966942,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續價值折現時點（1＝最後一個預測年度年底，折現年數＝評價日到該年度年底：ext_on＝（低案）",
+  "value": 0.0027185441172115077,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回（低案）",
+  "value": 241.73917036744,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回（低案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每受保護單位模組數（低案）",
+  "value": 237.491383843526,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每受保護單位模組數（低案）",
+  "value": -0.01757177588331027,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每受保護單位模組數（高案）",
+  "value": 243.532348547859,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每受保護單位模組數（高案）",
+  "value": 0.007417822182864908,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每模組每受保護單位年價（低案）",
+  "value": 235.337918889901,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每模組每受保護單位年價（低案）",
+  "value": -0.026479992745111147,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每模組每受保護單位年價（高案）",
+  "value": 243.830707413223,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每模組每受保護單位年價（高案）",
+  "value": 0.008652040306930342,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：代理（非人類流量）單價 ÷ AI 前單位單價（低案）",
+  "value": 237.607823616152,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理（非人類流量）單價 ÷ AI 前單位單價（低案）",
+  "value": -0.017090100644460815,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：代理（非人類流量）單價 ÷ AI 前單位單價（高案）",
+  "value": 252.030117539507,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理（非人類流量）單價 ÷ AI 前單位單價（高案）",
+  "value": 0.04257045788824754,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護代理單位數（每 1 個 AI 前單位）FY2026（低案）",
+  "value": 241.926461322162,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護代理單位數（每 1 個 AI 前單位）FY2026（低案）",
+  "value": 0.000774764612773815,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護代理單位數（每 1 個 AI 前單位）FY2026（高案）",
+  "value": 241.122985273329,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護代理單位數（每 1 個 AI 前單位）FY2026（高案）",
+  "value": -0.0025489666948654843,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（低案）",
+  "value": 243.009653712725,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（低案）",
+  "value": 0.005255595704055205,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：模組加購（占 AI 前單位營收）FY2026（高案）",
+  "value": 239.926891058497,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模組加購（占 AI 前單位營收）FY2026（高案）",
+  "value": -0.0074968376295342365,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
+  "value": 239.791524765718,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（低案）",
+  "value": -0.008056806014356765,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
+  "value": 245.759468715689,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 原生競爭造成的價格侵蝕 FY2026（高案）",
+  "value": 0.0166307278300748,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（低案）",
+  "value": 241.179481774771,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（低案）",
+  "value": -0.0023152581843409736,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：AI 資安分析次數（每單位每年）FY2026（高案）",
+  "value": 242.857035750166,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資安分析次數（每單位每年）FY2026（高案）",
+  "value": 0.004624262509989041,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
+  "value": 245.375157322792,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（低案）",
+  "value": 0.015040950747970738,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
+  "value": 237.715459863491,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：分析使用的模型層級（1 Luna／2 Terra／3 Sol／4 Astra）（高案）",
+  "value": -0.016644842860315312,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
+  "value": 246.071985686677,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（低案）",
+  "value": 0.017923513647586375,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
+  "value": 226.233330420231,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型 API 市場單價年變化｜待 AI供應鏈 登錄（高案）",
+  "value": -0.06414285249527563,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每任務 token 數年變化（低案）",
+  "value": 244.826169568162,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務 token 數年變化（低案）",
+  "value": 0.012769958612953713,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：每任務 token 數年變化（高案）",
+  "value": 230.043846836649,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務 token 數年變化（高案）",
+  "value": -0.04837992747726516,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
+  "value": 244.52324707605,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（低案）",
+  "value": 0.011516862179919984,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
+  "value": 234.61140919443,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：實際工作負載 token ÷ Tokenomics 參考工作負載（高案）",
+  "value": -0.029485338111221004,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數年增 FY2027（低案）",
+  "value": 232.615420624565,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數年增 FY2027（低案）",
+  "value": -0.037742123996731936,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數年增 FY2027（高案）",
+  "value": 251.167624419249,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數年增 FY2027（高案）",
+  "value": 0.03900259125353123,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數年增 FY2032（低案）",
+  "value": 239.123829098905,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數年增 FY2032（低案）",
+  "value": -0.01081885597836596,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：受保護單位數年增 FY2032（高案）",
+  "value": 244.604637385943,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：受保護單位數年增 FY2032（高案）",
+  "value": 0.01185354865803312,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：營收轉換率（營收 ÷ 年初年末 ARR 平均 × 1,000）（低案）",
+  "value": 233.817709304349,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營收轉換率（營收 ÷ 年初年末 ARR 平均 × 1,000）（低案）",
+  "value": -0.03276862848106288,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：營收轉換率（營收 ÷ 年初年末 ARR 平均 × 1,000）（高案）",
+  "value": 246.594259406109,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營收轉換率（營收 ÷ 年初年末 ARR 平均 × 1,000）（高案）",
+  "value": 0.020083998101297906,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：通路集中事件（FY2028 一次性損失受保護單位比例）（高案）",
+  "value": 234.633648959332,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：通路集中事件（FY2028 一次性損失受保護單位比例）（高案）",
+  "value": -0.029393339098945925,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（低案）",
+  "value": 234.782760346451,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（低案）",
+  "value": -0.0287765115203108,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（高案）",
+  "value": 246.837060197533,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業利益率（扣 AI 增量後的核心率）（高案）",
+  "value": 0.021088389698468157,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業利益率每年改善（低案）",
+  "value": 227.717105843288,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（低案）",
+  "value": -0.058004933593668984,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 營業利益率每年改善（高案）",
+  "value": 251.066603801042,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 營業利益率每年改善（高案）",
+  "value": 0.038584700276022454,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收（低案）",
+  "value": 246.608357980109,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收（低案）",
+  "value": 0.02014231953087231,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收（高案）",
+  "value": 238.580490881444,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬（SBC；現金流量表口徑，不含雇主薪資稅）占營收（高案）",
+  "value": -0.013066477729673953,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金支出，留在 Non-GAAP 成本之外（低案）",
+  "value": 243.11140372397,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金支出，留在 Non-GAAP 成本之外（低案）",
+  "value": 0.005676503954424206,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金支出，留在 Non-GAAP 成本之外（高案）",
+  "value": 240.77575384135,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：雇主薪資稅占營收（隨股票薪酬發放的雇主負擔稅；現金支出，留在 Non-GAAP 成本之外（高案）",
+  "value": -0.003985355474769081,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：SBC 占營收每年下降（低案）",
+  "value": 240.026524754444,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC 占營收每年下降（低案）",
+  "value": -0.00708468391941941,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：SBC 占營收每年下降（高案）",
+  "value": 244.203059492269,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC 占營收每年下降（高案）",
+  "value": 0.010192345415448889,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬終端年常態化（1＝SBC 依 FY2022–FY2026 五年「固定＋變動」回歸（高案）",
+  "value": 243.165861135048,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬終端年常態化（1＝SBC 依 FY2022–FY2026 五年「固定＋變動」回歸（高案）",
+  "value": 0.005901777380303841,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值直接接 FY2032 年（低案）",
+  "value": 228.645490767919,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037（1＝設；0＝撤回，終值直接接 FY2032 年（低案）",
+  "value": -0.05416449299308346,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收（低案）",
+  "value": 246.307782783773,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收（低案）",
+  "value": 0.018898933132718065,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收（高案）",
+  "value": 237.170557951107,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點（FY2037）與終值期 SBC（現金流量表口徑，不含雇主薪資稅）占營收（高案）",
+  "value": -0.018898933132718065,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY20（低案）",
+  "value": 229.137797077144,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占營收是否向 sbc_term 收斂（1＝收斂；0＝撤回，維持 FY20（低案）",
+  "value": -0.052127974424426515,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全（高案）",
+  "value": 234.807956262331,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占比下降部分改發現金薪酬的比例（0＝全數變成 GAAP 營業利益；1＝全（高案）",
+  "value": -0.028672283827952505,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：延伸期資本支出占營收是否由 FY2032 比率走向終值隱含再投資水準 c37（1＝走向 （低案）",
+  "value": 241.382126646262,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期資本支出占營收是否由 FY2032 比率走向終值隱含再投資水準 c37（1＝走向 （低案）",
+  "value": -0.0014769791781584773,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：收購無形資產年攤銷（年化最近一季）（低案）",
+  "value": 241.750243838828,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（低案）",
+  "value": 4.580751795901783e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：收購無形資產年攤銷（年化最近一季）（高案）",
+  "value": 241.719776529808,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收購無形資產年攤銷（年化最近一季）（高案）",
+  "value": -8.022629349857535e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：重組費用 FY2027（2026-09-01 承諾，縮編約 3%）（低案）",
+  "value": 241.743798613145,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：重組費用 FY2027（2026-09-01 承諾，縮編約 3%）（低案）",
+  "value": 1.9145617559335193e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：重組費用 FY2027（2026-09-01 承諾，縮編約 3%）（高案）",
+  "value": 241.734542121735,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：重組費用 FY2027（2026-09-01 承諾，縮編約 3%）（高案）",
+  "value": -1.9145617559557238e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：併購相關費用 FY2027（不含 CrowdStrike 交易費用）（低案）",
+  "value": 241.754597853123,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：併購相關費用 FY2027（不含 CrowdStrike 交易費用）（低案）",
+  "value": 6.381872519667375e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：併購相關費用 FY2027（不含 CrowdStrike 交易費用）（高案）",
+  "value": 241.69288791039,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：併購相關費用 FY2027（不含 CrowdStrike 交易費用）（高案）",
+  "value": -0.00019145617559479522,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：併購相關費用 FY2028（高案）",
+  "value": 241.711002629673,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：併購相關費用 FY2028（高案）",
+  "value": -0.00011652119813343464,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資淨利息收益率（占期初餘額；利息收入減利息費用與其他）（低案）",
+  "value": 241.73917036744,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與投資淨利息收益率（占期初餘額；利息收入減利息費用與其他）（低案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資淨利息收益率（占期初餘額；利息收入減利息費用與其他）（高案）",
+  "value": 241.73917036744,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與投資淨利息收益率（占期初餘額；利息收入減利息費用與其他）（高案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 稅率（預測 non-GAAP 淨利用）（低案）",
+  "value": 241.721875669203,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 稅率（預測 non-GAAP 淨利用）（低案）",
+  "value": -7.154280462995377e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：Non-GAAP 稅率（預測 non-GAAP 淨利用）（高案）",
+  "value": 241.762267908676,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Non-GAAP 稅率（預測 non-GAAP 淨利用）（高案）",
+  "value": 9.55473670274376e-05,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：DCF 現金稅率（NOPAT 用；GAAP EBIT 為負時不計稅負益）（低案）",
+  "value": 244.278083267727,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用；GAAP EBIT 為負時不計稅負益）（低案）",
+  "value": 0.01050269551445826,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：DCF 現金稅率（NOPAT 用；GAAP EBIT 為負時不計稅負益）（高案）",
+  "value": 240.81592931279,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 現金稅率（NOPAT 用；GAAP EBIT 為負時不計稅負益）（高案）",
+  "value": -0.0038191620052584474,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：折舊（不含收購無形資產攤銷）占營收（低案）",
+  "value": 240.657217952508,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊（不含收購無形資產攤銷）占營收（低案）",
+  "value": -0.0044757016965328855,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：折舊（不含收購無形資產攤銷）占營收（高案）",
+  "value": 243.563154157395,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊（不含收購無形資產攤銷）占營收（高案）",
+  "value": 0.007545255438671905,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（含資本化內部使用軟體；FY2024–FY2026 平均）（低案）",
+  "value": 243.536792837411,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（含資本化內部使用軟體；FY2024–FY2026 平均）（低案）",
+  "value": 0.007436206830852665,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（含資本化內部使用軟體；FY2024–FY2026 平均）（高案）",
+  "value": 240.630856632523,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（含資本化內部使用軟體；FY2024–FY2026 平均）（高案）",
+  "value": -0.004584750304356455,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
+  "value": 239.596120639602,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（低案）",
+  "value": -0.008865132301813627,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
+  "value": 243.882220095278,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金淨流入 ÷ 營收增量（含遞延收入）（高案）",
+  "value": 0.008865132301813405,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：年度買回（占用現金，不計入 DCF）（高案）",
+  "value": 241.73917036744,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：年度買回（占用現金，不計入 DCF）（高案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：年度淨發行（股票薪酬與併購股票對價）占股數（低案）",
+  "value": 241.73917036744,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：年度淨發行（股票薪酬與併購股票對價）占股數（低案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：年度淨發行（股票薪酬與併購股票對價）占股數（高案）",
+  "value": 241.73917036744,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：年度淨發行（股票薪酬與併購股票對價）占股數（高案）",
+  "value": 0.0,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
+  "value": 320.627705105449,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（低案）",
+  "value": 0.32633740993691496,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
+  "value": 162.850635629431,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重（其餘＝同業 P/S 的 Comparable）（高案）",
+  "value": -0.32633740993691507,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（低案）",
+  "value": 113.701476275215,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（低案）",
+  "value": -0.529652244183719,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（高案）",
+  "value": 357.620918208064,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數調整係數（本公司 ÷ 同業中位數的歷史相對倍數；套用於同業 P/S 主腿）（高案）",
+  "value": 0.47936686332002143,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
+  "value": 244.196972864855,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：三情境 AI 參數同時取情境 B（情境分化歸零）（低案）",
+  "value": 0.010167166924909932,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：最樂觀疊加（費用率改善、折現率下調、終值替代法同時取）（高案）",
+  "value": 258.343312717031,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：最樂觀疊加（費用率改善、折現率下調、終值替代法同時取）（高案）",
+  "value": 0.06868618902080659,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：只加延伸期、資本支出維持 FY2032 比率（拆解用）（高案）",
+  "value": 228.03517166622,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只加延伸期、資本支出維持 FY2032 比率（拆解用）（高案）",
+  "value": -0.05668919389600835,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：端點疊加：股票薪酬終點取高（15%）且改發現金一半（高案）",
+  "value": 232.868555300911,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：端點疊加：股票薪酬終點取高（15%）且改發現金一半（高案）",
+  "value": -0.03669498432151397,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：端點疊加：改發現金一半且資本支出不收斂（高案）",
+  "value": 234.049364894302,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：端點疊加：改發現金一半且資本支出不收斂（高案）",
+  "value": -0.03181034112696601,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）（低案）",
+  "value": 207.677890863883,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）（低案）",
+  "value": -0.1409009530883405,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S 排除 CRWD（6 家中位；CRWD 為併購買方）（低案）",
+  "value": 211.006750572857,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S 排除 CRWD（6 家中位；CRWD 為併購買方）（低案）",
+  "value": -0.12713049253817743,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
+  "value": 309.39181613413,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：PS 單獨（共用庫 ps_only）（高案）",
+  "value": 0.27985802079099953,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
+  "value": 190.026462132217,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：PSG 單獨（共用庫 psg_only）（高案）",
+  "value": -0.2139194411754638,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動（路由到便宜模型）（低案）",
+  "value": 245.924919273422,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（低案）",
+  "value": 0.017315145491811457,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動（路由到便宜模型）（高案）",
+  "value": 225.128830430638,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動（路由到便宜模型）（高案）",
+  "value": -0.06871182651762453,
+  "source": "本頁計算：Sens 該案加權目標價 ÷ 模型加權目標價 − 1"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價",
+  "value": 284.450012,
+  "source": "RevDCF!B4"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價折回評價日的每股價值（以 ke 折現）",
+  "value": 274.515438943137,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：評價日股數（百萬）",
+  "value": 176.014968397809,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含企業價值 EV（US$M）",
+  "value": 46569.675310287,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型 EV（情境 B）",
+  "value": 5852.20000961505,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：每 1 個百分點核心率對 EV 的影響（明確期；EBIT 為正的年度扣稅）",
+  "value": 242.709186853216,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：每 1 個百分點核心率對 EV 的影響（終值；ext_on＝1 時為 FY2037 年底終值，折 1",
+  "value": 347.143549955608,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型核心 Non-GAAP 營業利益率",
+  "value": 0.228815432437003,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含核心 Non-GAAP 營業利益率起點（改善路徑不動）",
+  "value": 0.778388677270516,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：明確期 FCFF 現值（情境 B；US$M）",
+  "value": 8.29897144487021,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價所需終值（ext_on＝1 為 FY2037 年底，0 為 FY2032 年底；US$M）",
+  "value": 123822.25915224,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型終值（同上年底，US$M）",
+  "value": 12882.8602517114,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：所需終值 × (WACC − g) ÷ 終端年 NOPAT（＜1 才有 RONIC 解）",
+  "value": 6.58897910744436,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：隱含 Non-GAAP 營業利益率 − 模型",
+  "value": 0.549573244833513,
+  "source": "RevDCF!B18"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 EV ÷ FY2027E 營收（情境 B）",
+  "value": 11.4854647309112,
+  "source": "RevDCF!B19"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型 EV ÷ FY2027E 營收",
+  "value": 1.44332629250315,
+  "source": "RevDCF!B20"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型永續價值占 EV",
+  "value": 0.807956852044418,
+  "source": "RevDCF!B21"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：對照：FY2032 SBC 占營收（模型）",
+  "value": 0.22116550669451,
+  "source": "RevDCF!B22"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：每 1 個百分點核心率對 EV 的影響（延伸期 FY2033–FY2037；ext_on＝0 時為 ",
+  "value": 151.039868197936,
+  "source": "RevDCF!B23"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：延伸期 FCFF 現值（情境 B；US$M；ext_on＝0 時為 0）",
+  "value": 1115.57594086729,
+  "source": "RevDCF!B24"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：對照：FY2037 SBC 占營收（模型；延伸期終點）",
+  "value": 0.115,
+  "source": "RevDCF!B25"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：整本重算反解（靜態值；只在 ext_on＝1 時有效）：使情境 B 模型 EV＝現價隱含 EV 的核",
+  "value": 0.7980907494043283,
+  "source": "RevDCF!B26"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：整本重算反解（靜態值；只在 ext_on＝1 時有效）：上列利益率下的情境 B 模型 EV（US$M",
+  "value": 46569.675310287,
+  "source": "RevDCF!B27"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：封閉解 − 整本重算反解（百分點；封閉解把各年稅負區間固定在基準，跨過 EBIT 為零的年度會有偏差",
+  "value": -1.97020721338121,
+  "source": "RevDCF!B28"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：標題用：現價隱含核心 Non-GAAP 營業利益率起點（ext_on＝1 時取整本重算反解，否則取封",
+  "value": 0.798090749404328,
+  "source": "RevDCF!B29"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2033 起（延伸期＋永續價值）現值占 EV（情境 B；與「永續價值占 EV」並列看，後者",
+  "value": 0.998581905705336,
+  "source": "RevDCF!B30"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：成立條件三：歷史相對倍數（rel_adj）低於此值（精確值往不利方向取到 0.001：回到 −25%",
+  "value": 0.876,
+  "source": "RevDCF!B36"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：上列條件的整本重算驗證：精確值下的加權目標價（US$；應等於現價 × 0.75）",
+  "value": 213.337509,
+  "source": "RevDCF!B37"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：成立條件四：現價（px）高於此值（精確值往不利方向取到 0.01：回到 −25% 之上時無條件捨去，",
+  "value": 322.22,
+  "source": "RevDCF!B38"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：上列條件的整本重算驗證：精確值下的加權目標價（US$；應等於現價 × 0.75）",
+  "value": 241.664034494016,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表4",
+  "label": "RevDCF：上列目標價下緣（基準現價 × 0.75；US$；成立條件一至三的目標）",
+  "value": 213.337509,
+  "source": "RevDCF!B40"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 2167.771,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 2673.115,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2026A",
+  "value": 3352.523,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 4054.66181833744,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 4792.2081698669,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 5574.51744408443,
+  "source": "PL!H10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 6380.69626426566,
+  "source": "PL!I10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 7184.77212112948,
+  "source": "PL!J10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.77989879927354,
+  "source": "PL!C129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.768742459639784,
+  "source": "PL!D129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.768046632342269,
+  "source": "PL!E129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.768522891234581,
+  "source": "PL!F129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.772692441209351,
+  "source": "PL!G129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.775080965228015,
+  "source": "PL!H129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.777669919266204,
+  "source": "PL!I129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.781605526305075,
+  "source": "PL!J129"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": -121.477,
+  "source": "PL!C131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": -128.46,
+  "source": "PL!D131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": -133.267,
+  "source": "PL!E131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": -152.52171537451,
+  "source": "PL!F131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": -90.697386687545,
+  "source": "PL!G131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": -45.8183170864245,
+  "source": "PL!H131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 21.604841320039,
+  "source": "PL!I131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 151.079031458789,
+  "source": "PL!J131"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": -0.0560377456843919,
+  "source": "PL!C132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": -0.048056293874375,
+  "source": "PL!D132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": -0.039751255994366,
+  "source": "PL!E132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": -0.0376163838583829,
+  "source": "PL!F132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": -0.0189260114487189,
+  "source": "PL!G132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": -0.0082192436468283,
+  "source": "PL!H132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.00338596924618311,
+  "source": "PL!I132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0210276719862117,
+  "source": "PL!J132"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": -57.706,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": -41.478,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026A",
+  "value": -63.179,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": -93.6954477014017,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": -9.93317022780414,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 63.4256433144804,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 165.996349585195,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 338.298139508387,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2024A",
+  "value": -0.39,
+  "source": "PL!C138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2025A",
+  "value": -0.27,
+  "source": "PL!D138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2026A",
+  "value": -0.39,
+  "source": "PL!E138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2027",
+  "value": -0.555503733895126,
+  "source": "PL!F138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2028",
+  "value": -0.0573996189257657,
+  "source": "PL!G138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2029",
+  "value": 0.357222372954732,
+  "source": "PL!H138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2030",
+  "value": 0.911223574620603,
+  "source": "PL!I138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表5",
+  "label": "EPS（完全稀釋，GAAP） FY2031",
+  "value": 1.81000034647917,
+  "source": "PL!J138"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 2167.771,
+  "source": "PL_A!C10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 2673.115,
+  "source": "PL_A!D10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 3352.523,
+  "source": "PL_A!E10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 4118.62596616995,
+  "source": "PL_A!F10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 5003.54571430552,
+  "source": "PL_A!G10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 5972.57298831753,
+  "source": "PL_A!H10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 7004.39344756161,
+  "source": "PL_A!I10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 8069.75029325409,
+  "source": "PL_A!J10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 9132.17088892413,
+  "source": "PL_A!K10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 2167.771,
+  "source": "PL_C!C10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 2673.115,
+  "source": "PL_C!D10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 3352.523,
+  "source": "PL_C!E10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 3983.59054296798,
+  "source": "PL_C!F10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 4557.38867604621,
+  "source": "PL_C!G10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 5132.23350604765,
+  "source": "PL_C!H10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 5687.69939393683,
+  "source": "PL_C!I10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 6201.46304099102,
+  "source": "PL_C!J10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 6650.62868173065,
+  "source": "PL_C!K10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M） 模型",
+  "value": 4054.66181833744,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M） 對照",
+  "value": 3908.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M） 對照上緣",
+  "value": 3938.0,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M） 說明",
+  "value": "指引 2026-09-03（FY2026 Q4 財報）；共識 44 家 2026-11-26；模型不向指引收斂；指引不含 CrowdStrike 併購",
+  "source": "Recon!G5"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 年底 ARR（US$B；模型）對指引（US$M 換算） 模型",
+  "value": 4.49538495073892,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 年底 ARR（US$B；模型）對指引（US$M 換算） 對照",
+  "value": 4.396,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 年底 ARR（US$B；模型）對指引（US$M 換算） 對照上緣",
+  "value": 4.426,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 年底 ARR（US$B；模型）對指引（US$M 換算） 說明",
+  "value": "ARR 為公司自訂指標；單位成長為 Assumed，不以指引校準",
+  "source": "Recon!G6"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益（US$M） 模型",
+  "value": 936.094980509538,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益（US$M） 對照",
+  "value": 924.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益（US$M） 對照上緣",
+  "value": 932.0,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益（US$M） 說明",
+  "value": "指引約 23.7% 營業利益率；模型基準為 FY2026 實績起點加每年改善，扣 AI 增量成本",
+  "source": "Recon!G7"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益率（指引為中點營業利益 ÷ 中點營收） 模型",
+  "value": 0.230868817783026,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益率（指引為中點營業利益 ÷ 中點營收） 對照",
+  "value": 0.236553657914861,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益率（指引為中點營業利益 ÷ 中點營收） 對照上緣",
+  "value": 0.236553657914861,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP 營業利益率（指引為中點營業利益 ÷ 中點營收） 說明",
+  "value": "Derived",
+  "source": "Recon!G8"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP EPS（US$） 模型",
+  "value": 4.92078624823465,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP EPS（US$） 對照",
+  "value": 4.86,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP EPS（US$） 對照上緣",
+  "value": 4.9,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 Non-GAAP EPS（US$） 說明",
+  "value": "共識 44 家；模型股數另依淨發行推算（指引股數約 173 百萬含可轉債 if-converted）",
+  "source": "Recon!G9"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 稀釋加權股數（百萬） 模型",
+  "value": 168.667539,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 稀釋加權股數（百萬） 對照",
+  "value": 173.0,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 稀釋加權股數（百萬） 對照上緣",
+  "value": 173.0,
+  "source": "Recon!D10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 稀釋加權股數（百萬） 說明",
+  "value": "指引約 173；模型 GAAP 式滾動起點為 Non-GAAP 稀釋股數 166.5（含 if-converted 3.9）",
+  "source": "Recon!G10"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型；與公司定義同：OCF − 資本支出 − 資本化軟體） 模型",
+  "value": 0.239943441912546,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型；與公司定義同：OCF − 資本支出 − 資本化軟體） 對照",
+  "value": 0.23,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型；與公司定義同：OCF − 資本支出 − 資本化軟體） 對照上緣",
+  "value": 0.235,
+  "source": "Recon!D11"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型；與公司定義同：OCF − 資本支出 − 資本化軟體） 說明",
+  "value": "口徑相同；模型現金稅與營運資金為 Assumed",
+  "source": "Recon!G11"
+ },
+ {
+  "page": "Zscaler",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 79.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

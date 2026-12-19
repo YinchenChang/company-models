@@ -1,0 +1,2718 @@
+[
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 3878.0,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 3966.03255846407,
+  "source": "Val!B10"
+ },
+ {
+  "page": "富士通",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 3252.06497166802,
+  "source": "Val!B8"
+ },
+ {
+  "page": "富士通",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 4680.00014526012,
+  "source": "Val!B9"
+ },
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 3878.0,
+  "source": "Val!B5"
+ },
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B12"
+ },
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B14"
+ },
+ {
+  "page": "富士通",
+  "fig": "對帳",
+  "label": "入不敷出判定用合計（情境 B）",
+  "value": 1152885.32870175,
+  "source": "Val!B13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 4415.95295899337,
+  "source": "Val!C81"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 4068.2677635531,
+  "source": "Val!D81"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 3311.6417477567,
+  "source": "Val!E81"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 4097.39922182599,
+  "source": "Val!C43"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 3449.27158233252,
+  "source": "Val!D43"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 2012.31750018104,
+  "source": "Val!E43"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 4734.50669616075,
+  "source": "Val!C55"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 4687.26394477369,
+  "source": "Val!D55"
+ },
+ {
+  "page": "富士通",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 4610.96599533236,
+  "source": "Val!E55"
+ },
+ {
+  "page": "富士通",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": 0.022700505019100037,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "富士通",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "富士通",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 進入按人力計價的 IT 服務後，每單位營收＝AI 新專案增量 − 定價侵蝕 − 推論成本。本模型把原型 L 套用於 Service Solutions（人力 × 利用率 × 可用工時 × 時薪），Hardware 與 Ubiquitous 為獨立分部。情境 B 在 FY2032 的 Service AI 淨效果為 -32 十億日圓（新專案 248 − 定價侵蝕 279 − 推論成本 0.62），AI 後所需 Service 交付人力 72.7 千人（AI 前 82.6 千人）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 3550116.0,
+  "source": "PL!C28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 3502971.0,
+  "source": "PL!D28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 3521533.46314476,
+  "source": "PL!E28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 3611713.34594189,
+  "source": "PL!F28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 3705267.31221135,
+  "source": "PL!G28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 3802320.81330304,
+  "source": "PL!H28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 3903003.9305328,
+  "source": "PL!I28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 4007451.54454885,
+  "source": "PL!J28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 4115803.51082704,
+  "source": "PL!K28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 265089.0,
+  "source": "PL!C110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 348329.0,
+  "source": "PL!D110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 371614.441712755,
+  "source": "PL!E110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 389229.388175739,
+  "source": "PL!F110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 407643.687259861,
+  "source": "PL!G110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 426893.181377012,
+  "source": "PL!H110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 447015.303470674,
+  "source": "PL!I110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 468049.147000457,
+  "source": "PL!J110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 490035.53898456,
+  "source": "PL!K110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 219807.0,
+  "source": "PL!C125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 449408.0,
+  "source": "PL!D125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 274587.375098088,
+  "source": "PL!E125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 286913.226029193,
+  "source": "PL!F125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 299798.414524578,
+  "source": "PL!G125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 313268.020889024,
+  "source": "PL!H125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 327348.238383023,
+  "source": "PL!I125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 342066.422193635,
+  "source": "PL!J125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 357451.140545086,
+  "source": "PL!K125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 120.66,
+  "source": "PL!C19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 254.05,
+  "source": "PL!D19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 159.181087013384,
+  "source": "PL!E19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 169.720926370419,
+  "source": "PL!F19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 180.962288976561,
+  "source": "PL!G19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 192.951756698674,
+  "source": "PL!H19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 205.738991158147,
+  "source": "PL!I19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 219.376936438151,
+  "source": "PL!J19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 233.922035077839,
+  "source": "PL!K19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.32899713699496,
+  "source": "PL!C10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.355945567348402,
+  "source": "PL!D10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.3532839930384,
+  "source": "PL!E10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.353260396506311,
+  "source": "PL!F10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.353237307837101,
+  "source": "PL!G10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.353214738536669,
+  "source": "PL!H10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.353192698957101,
+  "source": "PL!I10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.353171198304551,
+  "source": "PL!J10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.353150244651239,
+  "source": "PL!K10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0746705178084322,
+  "source": "PL!C13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.099438162633947,
+  "source": "PL!D13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.105526312784459,
+  "source": "PL!E13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.107768626935212,
+  "source": "PL!F13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.110017349063157,
+  "source": "PL!G13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.112271742006476,
+  "source": "PL!H13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.114531092314235,
+  "source": "PL!I13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.116794711501159,
+  "source": "PL!J13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.119061937163781,
+  "source": "PL!K13"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：潛在稀釋股（股票報酬等）",
+  "value": 3942.93391334663,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：潛在稀釋股（股票報酬等）",
+  "value": -0.00582411888378087,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非營運投資計入企業價值外資產的比例",
+  "value": 3942.56280099282,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非營運投資計入企業價值外資產的比例",
+  "value": -0.00591769157849265,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非營運投資計入企業價值外資產的比例",
+  "value": 3981.67906344491,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非營運投資計入企業價值外資產的比例",
+  "value": 0.00394512771899658,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（10 年日債）",
+  "value": 4013.07193042472,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（10 年日債）",
+  "value": 0.0118605612201192,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（10 年日債）",
+  "value": 3824.90253611017,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（10 年日債）",
+  "value": -0.0355846857718577,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
+  "value": 4066.82487750918,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
+  "value": 0.025413890975253,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
+  "value": 3811.6233760301,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
+  "value": -0.038932908431233,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 4154.09467991914,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.0474181990901004,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 3818.76410569819,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0371324366592979,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務信用利差（相對 rf）",
+  "value": 3966.90437206813,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
+  "value": 0.000219820082464794,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務信用利差（相對 rf）",
+  "value": 3963.42328641448,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
+  "value": -0.000657904848517132,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（日圓名目）",
+  "value": 3961.13137481528,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（日圓名目）",
+  "value": -0.00123579006892682,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（日圓名目）",
+  "value": 3975.83492576165,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（日圓名目）",
+  "value": 0.00247158013785342,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 3847.28767690592,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": -0.0299404706864376,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 4030.61694661976,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": 0.016284381735056,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：稅率（NOPAT 與損益）",
+  "value": 4042.40887266157,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
+  "value": 0.0192576114975409,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：稅率（NOPAT 與損益）",
+  "value": 3918.52944224229,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
+  "value": -0.0119774902302308,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 4251.61959318249,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": 0.0720082426224506,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 3680.44552374565,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": -0.0720082426224509,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 3424.66972591803,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": -0.136499845769217,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 4826.80639093528,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 0.217036501789225,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware／Ubiquitous 倍數相對 Service 倍數",
+  "value": 3966.03255846407,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware／Ubiquitous 倍數相對 Service 倍數",
+  "value": 0.0,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware／Ubiquitous 倍數相對 Service 倍數",
+  "value": 3966.03255846407,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware／Ubiquitous 倍數相對 Service 倍數",
+  "value": 0.0,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Service Solutions 占連結員工比例",
+  "value": 3966.40193210582,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Service Solutions 占連結員工比例",
+  "value": 9.31342938577107e-05,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Service Solutions 占連結員工比例",
+  "value": 3965.78630936957,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Service Solutions 占連結員工比例",
+  "value": -6.20895292386958e-05,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：利用率（Service 交付人員）",
+  "value": 3966.26341699017,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（Service 交付人員）",
+  "value": 5.82089336627067e-05,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：利用率（Service 交付人員）",
+  "value": 3965.84787164319,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（Service 交付人員）",
+  "value": -4.65671469302986e-05,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：每人年可用工時",
+  "value": 3966.11114860061,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年可用工時",
+  "value": 1.98158072028942e-05,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：每人年可用工時",
+  "value": 3965.95396832753,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年可用工時",
+  "value": -1.98158072032273e-05,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 前 Service 淨人力成長",
+  "value": 3796.28073590495,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 前 Service 淨人力成長",
+  "value": -0.0428014193168552,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 前 Service 淨人力成長",
+  "value": 4147.25668781869,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 前 Service 淨人力成長",
+  "value": 0.0456940599158375,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 前每工時價格與組合成長",
+  "value": 3797.71390822983,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 前每工時價格與組合成長",
+  "value": -0.042440057602408,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 前每工時價格與組合成長",
+  "value": 4145.61561945558,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 前每工時價格與組合成長",
+  "value": 0.0452802790557667,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）",
+  "value": 3980.59207037039,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）",
+  "value": 0.0036710520379486,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）",
+  "value": 3944.1932906046,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期的增量；情境共同）",
+  "value": -0.00550657805692045,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）",
+  "value": 3940.88241285822,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）",
+  "value": -0.00634138657086325,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）",
+  "value": 4007.94946780715,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營收占 AI 前 Service 營收 FY2026（情境共同）",
+  "value": 0.0105689776181044,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）",
+  "value": 3966.15568301132,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）",
+  "value": 3.10447646192369e-05,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）",
+  "value": 3965.84787164319,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：匯率（¥/US$；僅用於把 Tokenomics 美元成本換成日圓）",
+  "value": -4.65671469302986e-05,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：每成功任務推論成本（US$；Sol 層級市場價；Terra 為低、Astra 為高）",
+  "value": 3966.84480811091,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每成功任務推論成本（US$；Sol 層級市場價；Terra 為低、Astra 為高）",
+  "value": 0.000204801557946332,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：每成功任務推論成本（US$；Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本",
+  "value": 3959.39213895118,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每成功任務推論成本（US$；Sol 層級市場價；Terra 為低、Astra 為高）（上界：只動成本",
+  "value": -0.00167432299533665,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：每件推論成本逐年變動（FY2027 起）",
+  "value": 3967.47815900641,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每件推論成本逐年變動（FY2027 起）",
+  "value": 0.00036449537945793,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：自動化工時省下的 Service 成本比例（成本含銷管費）",
+  "value": 3578.55721851875,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化工時省下的 Service 成本比例（成本含銷管費）",
+  "value": -0.0976984768111381,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：自動化工時省下的 Service 成本比例（成本含銷管費）",
+  "value": 4431.00296639846,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化工時省下的 Service 成本比例（成本含銷管費）",
+  "value": 0.117238172173367,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware Solutions 營收 FY2026 年增",
+  "value": 3923.97478243538,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware Solutions 營收 FY2026 年增",
+  "value": -0.0106044959058477,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware Solutions 營收 FY2026 年增",
+  "value": 4016.50188969849,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware Solutions 營收 FY2026 年增",
+  "value": 0.0127253950870148,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware Solutions 營收 FY2027 起年增",
+  "value": 3927.70851454672,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware Solutions 營收 FY2027 起年增",
+  "value": -0.00966306840713183,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Hardware Solutions 營收 FY2027 起年增",
+  "value": 3993.58392169836,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Hardware Solutions 營收 FY2027 起年增",
+  "value": 0.00694683233890525,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Ubiquitous Solutions 營收 FY2026 年增",
+  "value": 3939.8634484695,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ubiquitous Solutions 營收 FY2026 年增",
+  "value": -0.00659830942101625,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Ubiquitous Solutions 營收 FY2026 年增",
+  "value": 4005.28622345593,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ubiquitous Solutions 營收 FY2026 年增",
+  "value": 0.00989746413152526,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Ubiquitous Solutions 營收 FY2027 起年增",
+  "value": 3943.48588692017,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ubiquitous Solutions 營收 FY2027 起年增",
+  "value": -0.0056849436336025,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：Ubiquitous Solutions 營收 FY2027 起年增",
+  "value": 3981.80552209565,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Ubiquitous Solutions 營收 FY2027 起年增",
+  "value": 0.00397701314829546,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：全社費用（Corporate）相對 LTM 的調整",
+  "value": 3999.7814028543,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：全社費用（Corporate）相對 LTM 的調整",
+  "value": 0.00850947234868382,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：全社費用（Corporate）相對 LTM 的調整",
+  "value": 3922.15906075677,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：全社費用（Corporate）相對 LTM 的調整",
+  "value": -0.0110623140532894,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非常態與調整項目（調整後營業利益 − IFRS 營業利益）",
+  "value": 4008.89359083967,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非常態與調整項目（調整後營業利益 − IFRS 營業利益）",
+  "value": 0.0108070298828304,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非常態與調整項目（調整後營業利益 − IFRS 營業利益）",
+  "value": 3907.64705766897,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非常態與調整項目（調整後營業利益 − IFRS 營業利益）",
+  "value": -0.0147213871632238,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷與減損占營收",
+  "value": 3932.7270374395,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷與減損占營收",
+  "value": -0.00839769228658804,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷與減損占營收",
+  "value": 3995.56764314624,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷與減損占營收",
+  "value": 0.00744701014093718,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 3997.45286131744,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": 0.0079223512137625,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 3903.19195275733,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": -0.0158447024275254,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加占營收增量比例",
+  "value": 3972.95490315004,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加占營收增量比例",
+  "value": 0.00174540793196365,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加占營收增量比例",
+  "value": 3959.1102137781,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加占營收增量比例",
+  "value": -0.00174540793196398,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：業外淨額（金融損益＋持分法損益）",
+  "value": 3966.03255846407,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外淨額（金融損益＋持分法損益）",
+  "value": 0.0,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：業外淨額（金融損益＋持分法損益）",
+  "value": 3966.03255846407,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外淨額（金融損益＋持分法損益）",
+  "value": 0.0,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益占淨利比例",
+  "value": 3966.03255846407,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益占淨利比例",
+  "value": 0.0,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益占淨利比例",
+  "value": 3966.03255846407,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益占淨利比例",
+  "value": 0.0,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：毛利率（標準損益表用；持平於 LTM）",
+  "value": 3966.03255846407,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率（標準損益表用；持平於 LTM）",
+  "value": 0.0,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：毛利率（標準損益表用；持平於 LTM）",
+  "value": 3966.03255846407,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率（標準損益表用；持平於 LTM）",
+  "value": 0.0,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 3966.03255846407,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 3966.03255846407,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 加權稀釋股數（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 3966.03255846407,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 3966.03255846407,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 3966.03255846407,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 0.0,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": 3452.01465930257,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": -0.12960506288949,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 4052.93385708439,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 0.0219113931464985,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖1",
+  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": 3921.93711633423,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": -0.0111182753746524,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "富士通",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 22.849274293590614,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 每股價值（評價日；¥）",
+  "value": 3279.52568700225,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價（¥）",
+  "value": 3878.0,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；¥百萬）",
+  "value": 1033336.52135955,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（¥百萬）",
+  "value": 437166.828776262,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
+  "value": 2.36371209648296,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：情境 B FY2032E 營業利益率（IFRS）",
+  "value": 0.119061937163781,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 FY2032 營業利益率",
+  "value": 0.142699058128611,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 企業價值（¥百萬）",
+  "value": 5193212.88264045,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的企業價值（¥百萬）",
+  "value": 6226549.404,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
+  "value": 1.19897827119965,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 EV／TTM 營業利益倍數（情境 B；目標日 TTM）",
+  "value": 16.2040601927424,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "富士通",
+  "fig": "表4",
+  "label": "RevDCF：同業中位數 EV／EBIT",
+  "value": 15.055,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 3550116.0,
+  "source": "PL!C28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 3502971.0,
+  "source": "PL!D28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 3521533.46314476,
+  "source": "PL!E28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 3611713.34594189,
+  "source": "PL!F28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 3705267.31221135,
+  "source": "PL!G28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 3802320.81330304,
+  "source": "PL!H28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 3903003.9305328,
+  "source": "PL!I28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 4007451.54454885,
+  "source": "PL!J28"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.32899713699496,
+  "source": "PL!C10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.355945567348402,
+  "source": "PL!D10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.3532839930384,
+  "source": "PL!E10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.353260396506311,
+  "source": "PL!F10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.353237307837101,
+  "source": "PL!G10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.353214738536669,
+  "source": "PL!H10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.353192698957101,
+  "source": "PL!I10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.353171198304551,
+  "source": "PL!J10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 265089.0,
+  "source": "PL!C110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 348329.0,
+  "source": "PL!D110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 371614.441712755,
+  "source": "PL!E110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 389229.388175739,
+  "source": "PL!F110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 407643.687259861,
+  "source": "PL!G110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 426893.181377012,
+  "source": "PL!H110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 447015.303470674,
+  "source": "PL!I110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 468049.147000457,
+  "source": "PL!J110"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0746705178084322,
+  "source": "PL!C13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.099438162633947,
+  "source": "PL!D13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.105526312784459,
+  "source": "PL!E13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.107768626935212,
+  "source": "PL!F13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.110017349063157,
+  "source": "PL!G13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.112271742006476,
+  "source": "PL!H13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.114531092314235,
+  "source": "PL!I13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.116794711501159,
+  "source": "PL!J13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 219807.0,
+  "source": "PL!C125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 449408.0,
+  "source": "PL!D125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 274587.375098088,
+  "source": "PL!E125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 286913.226029193,
+  "source": "PL!F125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 299798.414524578,
+  "source": "PL!G125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 313268.020889024,
+  "source": "PL!H125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 327348.238383023,
+  "source": "PL!I125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 342066.422193635,
+  "source": "PL!J125"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2024A",
+  "value": 120.66,
+  "source": "PL!C19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2025A",
+  "value": 254.05,
+  "source": "PL!D19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2026",
+  "value": 159.181087013384,
+  "source": "PL!E19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2027",
+  "value": 169.720926370419,
+  "source": "PL!F19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2028",
+  "value": 180.962288976561,
+  "source": "PL!G19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2029",
+  "value": 192.951756698674,
+  "source": "PL!H19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2030",
+  "value": 205.738991158147,
+  "source": "PL!I19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表5",
+  "label": "EPS（IFRS 稀釋，日圓） FY2031",
+  "value": 219.376936438151,
+  "source": "PL!J19"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2024A",
+  "value": 2245996.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2025A",
+  "value": 2346932.0,
+  "source": "PL!D24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2026",
+  "value": 2456339.515777,
+  "source": "PL!E24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2027",
+  "value": 2548740.1634913,
+  "source": "PL!F24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2028",
+  "value": 2644597.98467507,
+  "source": "PL!G24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2029",
+  "value": 2744041.52003636,
+  "source": "PL!H24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2030",
+  "value": 2847204.05426646,
+  "source": "PL!I24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Service Solutions FY2031",
+  "value": 2954223.78957714,
+  "source": "PL!J24"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2024A",
+  "value": 1119938.0,
+  "source": "PL!C25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2025A",
+  "value": 1009857.0,
+  "source": "PL!D25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2026",
+  "value": 979561.29,
+  "source": "PL!E25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2027",
+  "value": 979561.29,
+  "source": "PL!F25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2028",
+  "value": 979561.29,
+  "source": "PL!G25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2029",
+  "value": 979561.29,
+  "source": "PL!H25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2030",
+  "value": 979561.29,
+  "source": "PL!I25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Hardware Solutions FY2031",
+  "value": 979561.29,
+  "source": "PL!J25"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2024A",
+  "value": 251746.0,
+  "source": "PL!C26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2025A",
+  "value": 229805.0,
+  "source": "PL!D26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2026",
+  "value": 172353.75,
+  "source": "PL!E26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2027",
+  "value": 172353.75,
+  "source": "PL!F26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2028",
+  "value": 172353.75,
+  "source": "PL!G26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2029",
+  "value": 172353.75,
+  "source": "PL!H26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2030",
+  "value": 172353.75,
+  "source": "PL!I26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Ubiquitous Solutions FY2031",
+  "value": 172353.75,
+  "source": "PL!J26"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2024A",
+  "value": -67564.0,
+  "source": "PL!C27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2025A",
+  "value": -83623.0,
+  "source": "PL!D27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2026",
+  "value": -86721.0926322376,
+  "source": "PL!E27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2027",
+  "value": -88941.8575494138,
+  "source": "PL!F27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2028",
+  "value": -91245.7124637222,
+  "source": "PL!G27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2029",
+  "value": -93635.7467333211,
+  "source": "PL!H27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2030",
+  "value": -96115.1637336602,
+  "source": "PL!I27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖6",
+  "label": "Elimination/Corporate FY2031",
+  "value": -98687.2850282889,
+  "source": "PL!J27"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 3550116.0,
+  "source": "PL!C72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 3502971.0,
+  "source": "PL!D72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 3531065.4855934,
+  "source": "PL!E72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 3658198.7108872,
+  "source": "PL!F72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 3791674.46352291,
+  "source": "PL!G72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 3931797.65754805,
+  "source": "PL!H72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 4078887.489608,
+  "source": "PL!I72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 4233278.09521298,
+  "source": "PL!J72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 4395319.23471598,
+  "source": "PL!K72"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 3550116.0,
+  "source": "PL!C134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 3502971.0,
+  "source": "PL!D134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 3509618.43508397,
+  "source": "PL!E134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 3535270.7458096,
+  "source": "PL!F134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 3559105.96173409,
+  "source": "PL!G134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 3580935.53557841,
+  "source": "PL!H134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 3600558.65699078,
+  "source": "PL!I134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 3617761.56966219,
+  "source": "PL!J134"
+ },
+ {
+  "page": "富士通",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 3632316.8532894,
+  "source": "PL!K134"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收年增率 模型",
+  "value": 0.00529906275123637,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收年增率 對照",
+  "value": 0.0020065824124722,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收年增率 對照上緣",
+  "value": 0.0020065824124722,
+  "source": "Recon!D4"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收年增率 說明",
+  "value": "本模型 FY2026 營收 3.522 兆日圓（年增 0.5%），公司指引 3.51 兆；分部差異：Service 2,456 十億（指引 2,470）、Hardware 980（960）、Ubiquitous 172（160）。",
+  "source": "Recon!F4"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收（¥百萬） 模型",
+  "value": 3521533.46314476,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收（¥百萬） 對照",
+  "value": 3510000.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營收（¥百萬） 對照上緣",
+  "value": 3510000.0,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益率 模型",
+  "value": 0.109132696234429,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益率 對照",
+  "value": 0.121082621082621,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益率 對照上緣",
+  "value": 0.121082621082621,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益率 說明",
+  "value": "本模型 10.9%，指引 12.1%；落差 -1.2 點，主因是分部利益率持平於 LTM（Service 15.6%，指引約 17.4%）與 Corporate 持平 LTM，公司指引隱含下半年毛利率回升與 AI 驅動生產力（口述 43% 目標）。",
+  "source": "Recon!F6"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益（¥百萬） 模型",
+  "value": 384314.441712755,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益（¥百萬） 對照",
+  "value": 425000.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益（¥百萬） 對照上緣",
+  "value": 425000.0,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "調整後營業利益（¥百萬） 說明",
+  "value": "本模型調整後營業利益 384 十億，指引 425 十億；2026 上半年實績 114 十億，需下半年 311 十億才達指引。",
+  "source": "Recon!F7"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營業利益（IFRS；¥百萬） 模型",
+  "value": 371614.441712755,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營業利益（IFRS；¥百萬） 對照",
+  "value": 415000.0,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營業利益（IFRS；¥百萬） 對照上緣",
+  "value": 415000.0,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "營業利益（IFRS；¥百萬） 說明",
+  "value": "公司指引 IFRS 營業利益 415,000（決算短信 2026Q2 封面）",
+  "source": "Recon!F8"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "歸屬母公司當期利益（¥百萬） 模型",
+  "value": 274587.375098088,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "歸屬母公司當期利益（¥百萬） 對照",
+  "value": 310000.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "歸屬母公司當期利益（¥百萬） 對照上緣",
+  "value": 310000.0,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "歸屬母公司當期利益（¥百萬） 說明",
+  "value": "公司指引 310,000（決算短信 2026Q2）；本模型稅率與業外淨額為假設",
+  "source": "Recon!F9"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 營收（¥百萬） 模型",
+  "value": 2456339.515777,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 營收（¥百萬） 對照",
+  "value": 2470000.0,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 營收（¥百萬） 對照上緣",
+  "value": 2470000.0,
+  "source": "Recon!D10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 營收（¥百萬） 說明",
+  "value": "公司分部指引 2,470,000／調整後營業利益 430,000（決算短信 FY2025，2026-04-28；2026Q2 是否修正未逐項核對）",
+  "source": "Recon!F10"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 調整後營業利益（¥百萬） 模型",
+  "value": 384858.496889068,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 調整後營業利益（¥百萬） 對照",
+  "value": 430000.0,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Service Solutions 調整後營業利益（¥百萬） 對照上緣",
+  "value": 430000.0,
+  "source": "Recon!D11"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Hardware Solutions 營收（¥百萬） 模型",
+  "value": 979561.29,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Hardware Solutions 營收（¥百萬） 對照",
+  "value": 960000.0,
+  "source": "Recon!C12"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Hardware Solutions 營收（¥百萬） 對照上緣",
+  "value": 960000.0,
+  "source": "Recon!D12"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Hardware Solutions 營收（¥百萬） 說明",
+  "value": "分部指引 960,000／62,000",
+  "source": "Recon!F12"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Ubiquitous Solutions 營收（¥百萬） 模型",
+  "value": 172353.75,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Ubiquitous Solutions 營收（¥百萬） 對照",
+  "value": 160000.0,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Ubiquitous Solutions 營收（¥百萬） 對照上緣",
+  "value": 160000.0,
+  "source": "Recon!D13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "Ubiquitous Solutions 營收（¥百萬） 說明",
+  "value": "分部指引 160,000／28,000",
+  "source": "Recon!F13"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年營收占模型 FY2026 全年比例（對 2025 上半年占 FY2025 比例） 模型",
+  "value": 0.461832328734326,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年營收占模型 FY2026 全年比例（對 2025 上半年占 FY2025 比例） 對照",
+  "value": 0.44720381641755,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年營收占模型 FY2026 全年比例（對 2025 上半年占 FY2025 比例） 說明",
+  "value": "2025 上半年占全年 44.7%（Derived）；下半年占比偏高為季節性",
+  "source": "Recon!F15"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年調整後營業利益占模型 FY2026 全年比例（對 2025 上半年占比） 模型",
+  "value": 0.296530620842963,
+  "source": "Recon!B16"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年調整後營業利益占模型 FY2026 全年比例（對 2025 上半年占比） 對照",
+  "value": 0.310625747268868,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "2026 上半年調整後營業利益占模型 FY2026 全年比例（對 2025 上半年占比） 說明",
+  "value": "下半年利益占比高為季節性",
+  "source": "Recon!F16"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "FY2026 營收共識（¥百萬） 模型",
+  "value": 3521533.46314476,
+  "source": "Recon!B18"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "FY2026 營收共識（¥百萬） 對照",
+  "value": 3560000.0,
+  "source": "Recon!E18"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "FY2026 營收共識（¥百萬） 說明",
+  "value": "共識 3.56 兆日圓（範圍 3.5–3.6 兆；StockAnalysis 預測頁，2026-09）",
+  "source": "Recon!F18"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "賣方平均目標價（¥） 模型",
+  "value": 3966.03255846407,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "賣方平均目標價（¥） 對照",
+  "value": 4802.0,
+  "source": "Recon!E19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表8",
+  "label": "賣方平均目標價（¥） 說明",
+  "value": "平均 4,802 日圓（13 位；2026-09）；2026-10-29 決算後的更新未找到；決算後股價較 2026-10-23（4,477）明顯為低，目標價可能已下修，未取得",
+  "source": "Recon!F19"
+ },
+ {
+  "page": "富士通",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 86.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

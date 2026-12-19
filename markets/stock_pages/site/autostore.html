@@ -38,14 +38,14 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 .th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
-<header><h1>AutoStore（AUTO）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.1（12-19 以 12-18 收盤重出；從底層資料重做）｜模型 v0.1｜最新收盤 2026-12-18｜價格單位：挪威克朗</p></header>
+<header><h1>AutoStore（AUTO）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.2（12-19 產生程式修正後重出（敏感度圖分類、核對文字等）；從底層資料重做）｜模型 v0.1｜最新收盤 2026-12-18｜價格單位：挪威克朗</p></header>
 <div class="banner"><span class="rt">強力放空</span><p>AutoStore 最新收盤 17.39 挪威克朗，模型加權目標價 <b>6.97 挪威克朗（−59.9%）</b>，強力放空。生意很好：毛利率七成、第 3 季營收年增 38%；但倉儲自動化市場成長溫和，現價要的份額增速遠超模型基準。</p></div>
 <div class="tiles"><div class="tile"><div class="k">最新收盤</div><div class="v">17.39 <span class="u">挪威克朗</span></div><div class="n">2026-12-18</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">6.97 <span class="u">挪威克朗</span></div><div class="n">上檔 −59.9%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">6.40 <span class="u">挪威克朗</span></div><div class="n">−63%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">7.55 <span class="u">挪威克朗</span></div><div class="n">−57%</div></div><div class="tile"><div class="k">三情境（樂觀／保守）</div><div class="v">9.97／3.95 <span class="u">挪威克朗</span></div><div class="n">25%／50%／25% 加權</div></div><div class="tile"><div class="k">11-20 以來股價</div><div class="v">+18% <span class="u"></span></div><div class="n">模型現價日起</div></div></div>
 <div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>11-20 以來股價 +18%，最新收盤 17.39 挪威克朗，加權目標價 6.97（−59.9%）。只看樂觀情境 9.97 仍低於現價（−43%）；收支關卡通過，看空的是價格不是生意。</li><li><b>為什麼看空：</b>營收＝AS/RS 市場 × 份額。市場溫和成長、份額基準持平，FY2027 營收 813.5 百萬美元（FY2026 750）；毛利率 72% 已在高檔，利潤率再擴張的空間有限，股價卻需要份額持續擴大。</li><li><b>證據：</b>2026-11-05 第 3 季：營收 1.92 億美元、年增 38%，接單 1.78 億美元、年增 17%，全年營收指引上調至約 7.5 億美元（公司公告）；模型 FY2026 直接採用指引。同日宣布收購 Logiqs（最高 3,000 萬歐元）。</li><li><b>風險：</b>份額若每年明顯擴大（情境 A 每年 +0.3 個百分點以上），或同業前瞻 P/E 重估（高案目標價 12.72 挪威克朗），評等會鬆動；Logiqs 帶來的棧板層級市場未進模型。</li><li><b>最需要觀察：</b>Q4 2026 財報（約 2027-02）的接單 ÷ 營收（連兩季低於 80% 為失效條件）、季度毛利率是否守住 68%、FY2027 公司營收指引是否高於 FY2026。</li></ol></div>
 <nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
 <h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn"><b>模型命題（模型原文）：</b>AutoStore 是立方格 AS/RS 的核心設備與軟體供應商，毛利率 70% 以上、資本支出輕；股價由倉儲自動化資本支出循環（市場規模）與其市場份額，加上高折現率（高 β）下的現金流決定。<br><b>我們怎麼看：</b>① 對上主軸：AutoStore 屬倉儲物流自動化線，結論不靠人形；本庫的 AS/RS 市場 2026 年 10.69、2030 年 14.8 十億美元，成長溫和。② 市場把它當高毛利、輕資本的自動化平台定價（推論）：11-20 的現價是情境 B FY2028 EPS 0.58 挪威克朗的 25.4 倍，高於同業中位數；模型的營運現實是份額持平約 7.0%，營收由 FY2026 750 升到 FY2030 1,038 百萬美元，營業利益率約 30–32%。③ 上檔靠份額與倍數：份額每年要增加 2.7 個百分點才支持 11-20 股價；β 1.66 拉高折現率，是估值面的承重項。<br><b>核心問題：</b>AutoStore 的份額能否在 AS/RS 市場溫和成長中逐年擴大，撐起高於同業的倍數？ 會計年度＝日曆年。</p><section class="card" id="c0">
 <div class="kind">圖 1｜本頁最重要的一張</div><h2>用哪一種算法，AutoStore才值現在的股價？</h2>
-<p class="take"><b>沒有任何一種算法到得了現價。</b>最高的是「所有換法裡最高」12.72 挪威克朗，最新收盤 17.39；現金流折現 6.40、同業比較 7.55。</p>
+<p class="take"><b>沒有任何一種算法到得了現價。</b>最高的是「所有換法裡最高：同業前瞻 P/E 中位數（輸入調高）」12.72 挪威克朗，最新收盤 17.39；現金流折現 6.40、同業比較 7.55。</p>
 <svg viewBox="0 0 860 288" role="img">
 <line x1="250.0" x2="250.0" y1="34" y2="244" class="grid zero"/>
 <text x="250.0" y="260" class="tick" text-anchor="middle">0</text>
@@ -73,11 +73,11 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="242" y="173" class="lab" text-anchor="end">只看保守（C）情境</text>
 <rect x="250.0" y="159" width="106.6" height="20" rx="2" fill="#ec4647" data-tip="只看保守（C）情境｜3.95 挪威克朗"/>
 <text x="362.6" y="173" class="val">3.95</text>
-<text x="242" y="203" class="lab" text-anchor="end">所有換法裡最高</text>
-<rect x="250.0" y="189" width="343.4" height="20" rx="2" fill="#f47230" data-tip="所有換法裡最高｜12.7 挪威克朗"/>
+<text x="242" y="203" class="lab" text-anchor="end">所有換法裡最高：同業前瞻 P/E 中位數（輸入調高）</text>
+<rect x="250.0" y="189" width="343.4" height="20" rx="2" fill="#f47230" data-tip="所有換法裡最高：同業前瞻 P/E 中位數（輸入調高）｜12.7 挪威克朗"/>
 <text x="599.4" y="203" class="val">12.7</text>
-<text x="242" y="233" class="lab" text-anchor="end">所有換法裡最低</text>
-<rect x="250.0" y="219" width="106.6" height="20" rx="2" fill="#ec4647" data-tip="所有換法裡最低｜3.95 挪威克朗"/>
+<text x="242" y="233" class="lab" text-anchor="end">所有換法裡最低：只看情境 C（對照）</text>
+<rect x="250.0" y="219" width="106.6" height="20" rx="2" fill="#ec4647" data-tip="所有換法裡最低：只看情境 C（對照）｜3.95 挪威克朗"/>
 <text x="362.6" y="233" class="val">3.95</text>
 <line x1="719.5" x2="719.5" y1="28" y2="244" class="ref"/><text x="724.5" y="24" class="refl">最新收盤 17.39</text>
 </svg>
@@ -109,20 +109,20 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="322" y="143" class="lab" text-anchor="end">FY2026 營業利益率（輸入調低）</text>
 <rect x="330.0" y="129" width="144.5" height="20" rx="2" fill="#ec4647" data-tip="FY2026 營業利益率（輸入調低）｜6.28 挪威克朗"/>
 <text x="480.5" y="143" class="val">6.28</text>
-<text x="322" y="173" class="lab" text-anchor="end">AutoStore 份額每年變動（輸入調高）</text>
-<rect x="330.0" y="159" width="172.9" height="20" rx="2" fill="#ec4647" data-tip="AutoStore 份額每年變動（輸入調高）｜7.52 挪威克朗"/>
-<text x="508.9" y="173" class="val">7.52</text>
+<text x="322" y="173" class="lab" text-anchor="end">美元兌挪威克朗（輸入調低）</text>
+<rect x="330.0" y="159" width="147.7" height="20" rx="2" fill="#ec4647" data-tip="美元兌挪威克朗（輸入調低）｜6.42 挪威克朗"/>
+<text x="483.7" y="173" class="val">6.42</text>
 <text x="322" y="203" class="lab" text-anchor="end">同業前瞻 P/E 中位數（輸入調高）</text>
 <rect x="330.0" y="189" width="292.5" height="20" rx="2" fill="#f47230" data-tip="同業前瞻 P/E 中位數（輸入調高）｜12.7 挪威克朗"/>
 <text x="628.5" y="203" class="val">12.7</text>
-<text x="322" y="233" class="lab" text-anchor="end">美元兌挪威克朗（輸入調低）</text>
-<rect x="330.0" y="219" width="147.7" height="20" rx="2" fill="#ec4647" data-tip="美元兌挪威克朗（輸入調低）｜6.42 挪威克朗"/>
-<text x="483.7" y="233" class="val">6.42</text>
-<text x="322" y="263" class="lab" text-anchor="end">只看情境 A（組合案）</text>
-<rect x="330.0" y="249" width="229.3" height="20" rx="2" fill="#f47230" data-tip="只看情境 A（組合案）｜9.97 挪威克朗"/>
+<text x="322" y="233" class="lab" text-anchor="end">股權風險溢酬（輸入調低）</text>
+<rect x="330.0" y="219" width="170.7" height="20" rx="2" fill="#ec4647" data-tip="股權風險溢酬（輸入調低）｜7.42 挪威克朗"/>
+<text x="506.7" y="233" class="val">7.42</text>
+<text x="322" y="263" class="lab" text-anchor="end">只看情境 A（對照）</text>
+<rect x="330.0" y="249" width="229.3" height="20" rx="2" fill="#f47230" data-tip="只看情境 A（對照）｜9.97 挪威克朗"/>
 <text x="565.3" y="263" class="val">9.97</text>
 <line x1="730.0" x2="730.0" y1="28" y2="274" class="ref"/><text x="735.0" y="24" class="refl">最新收盤 17.39</text>
-</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（挪威克朗）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">7.0</td><td class="n">−59.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用基本年增（輸入調高）</td><td class="n">6.1</td><td class="n">−65.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用彈性（輸入調高）</td><td class="n">6.2</td><td class="n">−64.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">FY2026 營業利益率（輸入調低）</td><td class="n">6.3</td><td class="n">−63.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">AutoStore 份額每年變動（輸入調高）</td><td class="n">7.5</td><td class="n">−56.8%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">同業前瞻 P/E 中位數（輸入調高）</td><td class="n">12.7</td><td class="n">−26.9%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">美元兌挪威克朗（輸入調低）</td><td class="n">6.4</td><td class="n">−63.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看情境 A（組合案）</td><td class="n">10.0</td><td class="n">−42.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（挪威克朗）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">7.0</td><td class="n">−59.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用基本年增（輸入調高）</td><td class="n">6.1</td><td class="n">−65.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用彈性（輸入調高）</td><td class="n">6.2</td><td class="n">−64.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">FY2026 營業利益率（輸入調低）</td><td class="n">6.3</td><td class="n">−63.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">美元兌挪威克朗（輸入調低）</td><td class="n">6.4</td><td class="n">−63.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">同業前瞻 P/E 中位數（輸入調高）</td><td class="n">12.7</td><td class="n">−26.9%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">股權風險溢酬（輸入調低）</td><td class="n">7.4</td><td class="n">−57.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看情境 A（對照）</td><td class="n">10.0</td><td class="n">−42.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 17.39 挪威克朗（2026-12-18）照評等規則算的評等。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。</p><p class="src">來源：Val；Sens 頁各案。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>三個目標價對最新收盤，各在哪裡？</h2>
@@ -257,31 +257,31 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="580.0" y="99" width="85.6" height="20" rx="2" fill="#f47230" data-tip="FY2026 營業利益率｜高案｜+9.9%"/>
 <text x="489.4" y="113" class="val" text-anchor="end">−9.9%</text>
 <text x="670.6" y="113" class="val">+9.9%</text>
-<text x="292" y="143" class="lab" text-anchor="end" data-tip="AutoStore 份額每年變動">AutoStore 份額每年變動</text>
-<rect x="580.0" y="129" width="67.5" height="20" rx="2" fill="#f47230" data-tip="AutoStore 份額每年變動｜高案｜+7.8%"/>
-<rect x="513.8" y="129" width="66.2" height="20" rx="2" fill="#257de0" data-tip="AutoStore 份額每年變動｜低案｜−7.6%"/>
-<text x="652.5" y="143" class="val">+7.8%</text>
-<text x="508.8" y="143" class="val" text-anchor="end">−7.6%</text>
-<text x="292" y="173" class="lab" text-anchor="end" data-tip="FY2027 起毛利率">FY2027 起毛利率</text>
-<rect x="550.7" y="159" width="29.3" height="20" rx="2" fill="#257de0" data-tip="FY2027 起毛利率｜低案｜−3.4%"/>
-<rect x="580.0" y="159" width="29.3" height="20" rx="2" fill="#f47230" data-tip="FY2027 起毛利率｜高案｜+3.4%"/>
-<text x="545.7" y="173" class="val" text-anchor="end">−3.4%</text>
-<text x="614.3" y="173" class="val">+3.4%</text>
-<text x="292" y="203" class="lab" text-anchor="end" data-tip="FY2026 毛利率">FY2026 毛利率</text>
-<rect x="551.8" y="189" width="28.2" height="20" rx="2" fill="#f47230" data-tip="FY2026 毛利率｜高案｜−3.3%"/>
-<rect x="580.0" y="189" width="28.2" height="20" rx="2" fill="#257de0" data-tip="FY2026 毛利率｜低案｜+3.3%"/>
-<text x="546.8" y="203" class="val" text-anchor="end">−3.3%</text>
-<text x="613.2" y="203" class="val">+3.3%</text>
-<text x="292" y="233" class="lab" text-anchor="end" data-tip="FY2026 實績相對公司指引">FY2026 實績相對公司指引</text>
-<rect x="580.0" y="219" width="26.6" height="20" rx="2" fill="#f47230" data-tip="FY2026 實績相對公司指引｜高案｜+3.1%"/>
-<rect x="553.4" y="219" width="26.6" height="20" rx="2" fill="#257de0" data-tip="FY2026 實績相對公司指引｜低案｜−3.1%"/>
-<text x="611.6" y="233" class="val">+3.1%</text>
-<text x="548.4" y="233" class="val" text-anchor="end">−3.1%</text>
-<text x="292" y="263" class="lab" text-anchor="end" data-tip="折舊 ÷ 營收">折舊 ÷ 營收</text>
-<rect x="558.4" y="249" width="21.6" height="20" rx="2" fill="#257de0" data-tip="折舊 ÷ 營收｜低案｜−2.5%"/>
-<rect x="580.0" y="249" width="12.9" height="20" rx="2" fill="#f47230" data-tip="折舊 ÷ 營收｜高案｜+1.5%"/>
-<text x="553.4" y="263" class="val" text-anchor="end">−2.5%</text>
-<text x="597.9" y="263" class="val">+1.5%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="美元兌挪威克朗">美元兌挪威克朗</text>
+<rect x="511.5" y="129" width="68.5" height="20" rx="2" fill="#257de0" data-tip="美元兌挪威克朗｜低案｜−7.9%"/>
+<rect x="580.0" y="129" width="64.9" height="20" rx="2" fill="#f47230" data-tip="美元兌挪威克朗｜高案｜+7.5%"/>
+<text x="506.5" y="143" class="val" text-anchor="end">−7.9%</text>
+<text x="649.9" y="143" class="val">+7.5%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="AutoStore 份額每年變動">AutoStore 份額每年變動</text>
+<rect x="580.0" y="159" width="67.5" height="20" rx="2" fill="#f47230" data-tip="AutoStore 份額每年變動｜高案｜+7.8%"/>
+<rect x="513.8" y="159" width="66.2" height="20" rx="2" fill="#257de0" data-tip="AutoStore 份額每年變動｜低案｜−7.6%"/>
+<text x="652.5" y="173" class="val">+7.8%</text>
+<text x="508.8" y="173" class="val" text-anchor="end">−7.6%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="FY2027 起毛利率">FY2027 起毛利率</text>
+<rect x="550.7" y="189" width="29.3" height="20" rx="2" fill="#257de0" data-tip="FY2027 起毛利率｜低案｜−3.4%"/>
+<rect x="580.0" y="189" width="29.3" height="20" rx="2" fill="#f47230" data-tip="FY2027 起毛利率｜高案｜+3.4%"/>
+<text x="545.7" y="203" class="val" text-anchor="end">−3.4%</text>
+<text x="614.3" y="203" class="val">+3.4%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="FY2026 毛利率">FY2026 毛利率</text>
+<rect x="551.8" y="219" width="28.2" height="20" rx="2" fill="#f47230" data-tip="FY2026 毛利率｜高案｜−3.3%"/>
+<rect x="580.0" y="219" width="28.2" height="20" rx="2" fill="#257de0" data-tip="FY2026 毛利率｜低案｜+3.3%"/>
+<text x="546.8" y="233" class="val" text-anchor="end">−3.3%</text>
+<text x="613.2" y="233" class="val">+3.3%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="FY2026 實績相對公司指引">FY2026 實績相對公司指引</text>
+<rect x="580.0" y="249" width="26.6" height="20" rx="2" fill="#f47230" data-tip="FY2026 實績相對公司指引｜高案｜+3.1%"/>
+<rect x="553.4" y="249" width="26.6" height="20" rx="2" fill="#257de0" data-tip="FY2026 實績相對公司指引｜低案｜−3.1%"/>
+<text x="611.6" y="263" class="val">+3.1%</text>
+<text x="548.4" y="263" class="val" text-anchor="end">−3.1%</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
 </section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">

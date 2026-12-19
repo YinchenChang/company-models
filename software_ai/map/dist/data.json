@@ -5004,7 +5004,7 @@
    "link": "models/snowflake.html",
    "read": {
     "name": "Snowflake",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.3",
     "px_date": "2026-12-18",
@@ -5161,7 +5161,7 @@
    "link": "models/datadog.html",
    "read": {
     "name": "Datadog",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.3",
     "px_date": "2026-12-18",
@@ -5648,10 +5648,10 @@
    "link": "models/paloalto.html",
    "read": {
     "name": "Palo Alto Networks",
-    "ver": "v2.0",
-    "date": "2026-12-18",
-    "model_ver": "v0.3",
-    "px_date": "2026-12-11",
+    "ver": "v2.1",
+    "date": "2026-12-19",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-18",
     "page": "stocks/paloalto.html",
     "url": "../stocks/paloalto.html"
    },
@@ -5798,6 +5798,15 @@
     "derived": false
    },
    "link": "models/trendmicro.html",
+   "read": {
+    "name": "趨勢科技 Trend Micro",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/trendmicro.html",
+    "url": "../stocks/trendmicro.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/trendmicro.json",
@@ -5950,6 +5959,15 @@
     "derived": true
    },
    "link": "models/salesforce.html",
+   "read": {
+    "name": "Salesforce",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-18",
+    "page": "stocks/salesforce.html",
+    "url": "../stocks/salesforce.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/salesforce.json",
@@ -6272,6 +6290,15 @@
     "derived": true
    },
    "link": "models/accenture.html",
+   "read": {
+    "name": "Accenture 埃森哲",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.4",
+    "px_date": "2026-12-18",
+    "page": "stocks/accenture.html",
+    "url": "../stocks/accenture.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/accenture.json",
@@ -6407,6 +6434,15 @@
     "derived": true
    },
    "link": "models/fujitsu.html",
+   "read": {
+    "name": "富士通 Fujitsu",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/fujitsu.html",
+    "url": "../stocks/fujitsu.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/fujitsu.json",
@@ -6568,6 +6604,15 @@
     "derived": false
    },
    "link": "models/nri.html",
+   "read": {
+    "name": "野村總合研究所 NRI",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/nri.html",
+    "url": "../stocks/nri.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nri.json",
@@ -6716,7 +6761,7 @@
    "link": "models/applovin.html",
    "read": {
     "name": "AppLovin",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.3",
     "px_date": "2026-12-18",
@@ -6864,6 +6909,15 @@
     "derived": true
    },
    "link": "models/naver.html",
+   "read": {
+    "name": "Naver",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/naver.html",
+    "url": "../stocks/naver.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/naver.json",
@@ -7009,6 +7063,15 @@
     "derived": false
    },
    "link": "models/lycorp.html",
+   "read": {
+    "name": "LY Corporation",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/lycorp.html",
+    "url": "../stocks/lycorp.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/lycorp.json",
@@ -7185,6 +7248,15 @@
     "derived": false
    },
    "link": "models/zscaler.html",
+   "read": {
+    "name": "Zscaler",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/zscaler.html",
+    "url": "../stocks/zscaler.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/zscaler.json",
@@ -7360,7 +7432,7 @@
    "link": "models/fortinet.html",
    "read": {
     "name": "Fortinet",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.2",
     "px_date": "2026-12-18",
@@ -7719,6 +7791,15 @@
     "derived": false
    },
    "link": "models/mongodb.html",
+   "read": {
+    "name": "MongoDB",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/mongodb.html",
+    "url": "../stocks/mongodb.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/mongodb.json",
@@ -7864,6 +7945,15 @@
     "derived": false
    },
    "link": "models/kakao.html",
+   "read": {
+    "name": "Kakao",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/kakao.html",
+    "url": "../stocks/kakao.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/kakao.json",
@@ -8167,6 +8257,15 @@
     "derived": false
    },
    "link": "models/kuaishou.html",
+   "read": {
+    "name": "快手 Kuaishou",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/kuaishou.html",
+    "url": "../stocks/kuaishou.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/kuaishou.json",
@@ -8326,6 +8425,15 @@
     "derived": false
    },
    "link": "models/nec.html",
+   "read": {
+    "name": "NEC",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/nec.html",
+    "url": "../stocks/nec.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nec.json",
@@ -8491,9 +8599,9 @@
    "link": "models/samsungsds.html",
    "read": {
     "name": "三星 SDS",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
-    "model_ver": "v0.2",
+    "model_ver": "v0.3",
     "px_date": "2026-12-18",
     "page": "stocks/samsungsds.html",
     "url": "../stocks/samsungsds.html"
@@ -8663,6 +8771,15 @@
     "derived": false
    },
    "link": "models/cognizant.html",
+   "read": {
+    "name": "Cognizant 高知特",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/cognizant.html",
+    "url": "../stocks/cognizant.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/cognizant.json",
@@ -8993,6 +9110,15 @@
     "derived": false
    },
    "link": "models/servicenow.html",
+   "read": {
+    "name": "ServiceNow",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/servicenow.html",
+    "url": "../stocks/servicenow.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/servicenow.json",
@@ -9153,6 +9279,15 @@
     "derived": false
    },
    "link": "models/sap.html",
+   "read": {
+    "name": "SAP",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-17",
+    "page": "stocks/sap.html",
+    "url": "../stocks/sap.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/sap.json",
@@ -9300,7 +9435,7 @@
    "link": "models/recruit.html",
    "read": {
     "name": "瑞可利",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.2",
     "px_date": "2026-12-18",
@@ -9465,7 +9600,7 @@
    "link": "models/capcom.html",
    "read": {
     "name": "卡普空",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.2",
     "px_date": "2026-12-18",
@@ -9635,6 +9770,15 @@
     "derived": false
    },
    "link": "models/thomsonreuters.html",
+   "read": {
+    "name": "Thomson Reuters 湯森路透",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/thomsonreuters.html",
+    "url": "../stocks/thomsonreuters.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/thomsonreuters.json",
@@ -9794,6 +9938,15 @@
     "derived": false
    },
    "link": "models/nintendo.html",
+   "read": {
+    "name": "任天堂 Nintendo",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/nintendo.html",
+    "url": "../stocks/nintendo.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nintendo.json",
@@ -9945,6 +10098,15 @@
     "derived": false
    },
    "link": "models/nexon.html",
+   "read": {
+    "name": "Nexon",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/nexon.html",
+    "url": "../stocks/nexon.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/nexon.json",
@@ -10095,6 +10257,15 @@
     "derived": false
    },
    "link": "models/bandainamco.html",
+   "read": {
+    "name": "萬代南夢宮 Bandai Namco",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/bandainamco.html",
+    "url": "../stocks/bandainamco.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/bandainamco.json",
@@ -10260,7 +10431,7 @@
    "link": "models/workday.html",
    "read": {
     "name": "Workday",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
@@ -10427,6 +10598,15 @@
     "derived": false
    },
    "link": "models/atlassian.html",
+   "read": {
+    "name": "Atlassian",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/atlassian.html",
+    "url": "../stocks/atlassian.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/atlassian.json",
@@ -10755,6 +10935,15 @@
     "derived": false
    },
    "link": "models/relx.html",
+   "read": {
+    "name": "RELX",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/relx.html",
+    "url": "../stocks/relx.html"
+   },
    "tier": "中立",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/relx.json",
