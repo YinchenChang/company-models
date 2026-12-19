@@ -1,0 +1,36 @@
+{
+ "company": "美團",
+ "ticker": "3690",
+ "model_sheet": "PL",
+ "note": "官方營運分部（IFRS 8）：核心本地商業（外賣、美團閃購、到店酒旅）與新業務（Keeta 海外、小象超市、快驢、美團優選等）；另有未分配項目（股票薪酬、收購無形資產攤銷、其他利得等）。2026 年起公告另按收入類型分列（配送服務、商家服務、商品銷售、其他），Q 頁並列、不入推導。命題模組在核心本地商業內：營收＝基礎營收 x（1 − 第三方 AI 代理下單占比 λ x 流失比 k）＋ AI 增量；經營利潤＝補貼戰後利潤率路徑 x 營收 ＋ AI 淨效果。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "核心本地商業",
+   "label": "核心本地商業營收（分部）",
+   "period": "FY2025",
+   "value": 260826,
+   "unit": "百萬人民幣",
+   "source": "美團 2025 年度業績公告（2026-03-26，分部資料）；data/facts_meituan.csv",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf"
+  },
+  {
+   "name": "新業務",
+   "label": "新業務營收（分部）",
+   "period": "FY2025",
+   "value": 104029,
+   "unit": "百萬人民幣",
+   "source": "美團 2025 年度業績公告（2026-03-26，分部資料）；data/facts_meituan.csv",
+   "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 364855,
+  "operatingIncome": -25041,
+  "check": "核心本地商業＋新業務－合併營收：FY2025 差 0（260,826＋104,029＝364,855，公司揭露 364,855）；FY2024 250,247＋87,344＝337,592，差 0。經營利潤 FY2025：−6,904 −10,082 未分配 −8,055＝−25,041。百萬人民幣"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收"
+ ]
+}

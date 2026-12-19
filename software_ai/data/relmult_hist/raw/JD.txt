@@ -1,0 +1,21 @@
+# JD USD millions; FY Dec; ADS (1 ADS = 2 Class A ordinary shares); reports RMB, stockanalysis converts to USD; source https://stockanalysis.com/stocks/jd/financials/ratios/?period=quarterly ; fetched 2026-12-19 (page last checked 2026-12-19) ; 'Current' 2026-12-18 snapshot excluded ; series currency USD vs report CNY not in relmult_hist.py FX_CONV
+2026-09-30,35750,0.18
+2026-06-30,34411,0.18
+2026-03-31,40540,0.21
+2025-12-31,40697,0.22
+2025-09-30,49602,0.27
+2025-06-30,47051,0.27
+2025-03-31,59686,0.36
+2024-12-31,50254,0.32
+2024-09-30,58560,0.37
+2024-06-30,39456,0.26
+2024-03-31,42975,0.28
+2023-12-31,45458,0.30
+2023-09-30,45821,0.31
+2023-06-30,53465,0.36
+2023-03-31,68820,0.45
+2022-12-31,87872,0.58
+2022-09-30,78543,0.54
+2022-06-30,98606,0.66
+2022-03-31,88896,0.57
+2021-12-31,107637,0.72

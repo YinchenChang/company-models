@@ -1,0 +1,11 @@
+# PUB EUR millions; FY Dec; PUB.PA (Euronext Paris); semiannual data only; source https://stockanalysis.com/quote/epa/PUB/financials/ratios/?period=quarterly ; fetched 2026-12-19 ; 'Current' 2026-12-18 snapshot excluded
+2026-06-30,21511,1.22
+2025-12-31,22228,1.28
+2025-06-30,23883,1.42
+2024-12-31,25852,1.61
+2024-06-30,24860,1.62
+2023-12-31,21042,1.42
+2023-06-30,18324,1.24
+2022-12-31,14964,1.05
+2022-06-30,11827,0.93
+2021-12-31,14760,1.26

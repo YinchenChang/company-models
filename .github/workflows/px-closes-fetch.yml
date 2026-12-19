@@ -1,10 +1,10 @@
 # px 工作單收盤價擷取（2026-11-21 起）：雲端工作環境連不到 Yahoo，改在 GitHub Actions 抓。
-# 觸發：push 到 claude/px*-prices 且 tools/px_closes/request.txt 有變動；結果提交回同一分支。
+# 觸發：push 到 claude/px*-prices 或 claude/project-thread-*（2026-12-19 起，專案工作串分支）且 tools/px_closes/request.txt 有變動；結果提交回同一分支。
 # request.txt 一行：<起日> <迄日> <輸出路徑> [額外代號…]
 name: px-closes-fetch
 on:
   push:
-    branches: ['claude/px*-prices']
+    branches: ['claude/px*-prices', 'claude/project-thread-*']
     paths: ['tools/px_closes/**']
 permissions:
   contents: write

@@ -73,6 +73,10 @@
    "make": "make_lycorp.sh",
    "code": "LYCORP"
   },
+  "meituan": {
+   "make": "make_v01.sh",
+   "code": "MEITUAN"
+  },
   "mongodb": {
    "make": "make_v02.sh",
    "code": "MDB"
@@ -96,6 +100,10 @@
   "nri": {
    "make": "make_nri.sh",
    "code": "NRI"
+  },
+  "omnicom": {
+   "make": "make_v01.sh",
+   "code": "OMC"
   },
   "palantir": {
    "make": "make_v03.sh",
@@ -132,6 +140,14 @@
   "snowflake": {
    "make": "make_v03.sh",
    "code": "SNOW"
+  },
+  "tcs": {
+   "make": "make_v01.sh",
+   "code": "TCS"
+  },
+  "teleperformance": {
+   "make": "make_v01.sh",
+   "code": "TEP"
   },
   "tencent": {
    "make": "make_v01.sh",

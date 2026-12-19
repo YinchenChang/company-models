@@ -1,0 +1,28 @@
+{
+ "company": "Teleperformance",
+ "ticker": "TEP",
+ "fiscal_year_end": "12 月 31 日（曆年）",
+ "model_sheet": "PL",
+ "note": "公司報告分部：Core Services 分兩個地區（Americas；Europe, MEA & Asia-Pacific），加 Specialized Services（LanguageLine 口譯、簽證服務 TLScontact、催收等）；另有控股（Holdings）EBITA，不屬任何分部。FY2024 起為現行口徑（含 Majorel 與 ZP 併入後重編）；FY2023 舊口徑同口徑分部 EBITA 未找到。分部營收合計等於合併營收；分部 EBITA＋控股等於合併經常性 EBITA（FY2024–FY2025 差 0）。金額 EUR M。",
+ "official_segments": [
+  {"name": "Core Services：Americas", "label": "Core Services：Americas", "period": "FY2025", "value": 4026, "unit": "EUR M", "operatingIncome": 498, "source": "FY2025 年度業績新聞稿（2026-02-26）分部表；分部利益為經常性 EBITA", "date": "2026-02-26"},
+  {"name": "Core Services：Europe, MEA & Asia-Pacific", "label": "Core Services：Europe, MEA & Asia-Pacific", "period": "FY2025", "value": 4698, "unit": "EUR M", "operatingIncome": 510, "source": "同上", "date": "2026-02-26"},
+  {"name": "Specialized Services", "label": "Specialized Services", "period": "FY2025", "value": 1485, "unit": "EUR M", "operatingIncome": 437, "source": "同上", "date": "2026-02-26"}
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 10209,
+  "unit": "EUR M",
+  "operatingIncome": 1485,
+  "source": "FY2025 年度業績新聞稿（2026-02-26）",
+  "check": "三分部營收合計 4,026＋4,698＋1,485＝10,209＝合併營收；分部 EBITA 498＋510＋437＋控股 40＝1,485＝合併經常性 EBITA（差 0）"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部營收合計 − 合併營收",
+  "檢查：分部 EBITA 合計 − 合併 EBITA",
+  "檢查：分部營收合計 − 公司揭露合併營收（歷史年度）",
+  "檢查：EBITA − 股票薪酬 − 攤銷 − 非經常 − 營業利益（歷史年度）",
+  "檢查：三情境分部營收合計 − 合併營收"
+ ]
+}

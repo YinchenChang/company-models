@@ -1,0 +1,81 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(@px_date@,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_b,5596.360975,百萬股,Verified,,,"https://pdf.dfcfw.com/pdf/H2_AN202612041832387742_1.pdf；HKEX 證券變動月報表（2026-12-04 申報）：月內期權行使發行 2,200 股；回購待註銷 2,924,800 股（2026-06-29、06-30）",,已發行 B 類股份（2026-11 月底，HKEX 月報表）,,source
+sh_a,579.152986,百萬股,Verified,,,"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf；2025 年報：A 類（不同投票權）股份合計；A 類只會轉為 B 類，總股數不變（2025-12-31 為 579,439,171）",,A 類股份（2025 年報最後實際可行日期；只會轉為 B 類，總數不變）,,source
+bb_pend,2.9248,百萬股,Verified,,,"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800435.pdf；2026-06 回購 2,924,800 股（總價約 199.76 百萬港元），截至 2026-11 月底仍待註銷",,回購待註銷 B 類股份（2026-06 回購）,,source
+dil,0.016,%,Derived,0.01,0.025,"FY2024 攤薄 6,225.689 − 基本 6,125.058＝100.6（1.64%，https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf）；1H25 93.6 ÷ 6,061.0＝1.54%（https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800435.pdf）；1H26 與 FY2025 為虧損期、攤薄＝基本，不可用。低＝1.0%、高＝2.5%",,稀釋係數（最近一個獲利期攤薄調整股數 ÷ 加權基本股數；公司庫藏股法結果）,,source
+sh_out,=@sh_b@+@sh_a@-@bb_pend@,百萬股,Derived,,,上列三項；StockAnalysis 統計頁 6.17B 一致,,流通股數（B 類＋A 類 − 回購待註銷）,,
+sh_val,=@sh_out@*(1+@dil@),百萬股,Derived,,,流通股 x（1＋稀釋係數）,,評價日完全稀釋股數,,
+cash_c,104143.179,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf；簡明合併財務狀況表,,現金及現金等價物（2026-09-30）,,source
+st_inv,53384.193,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,短期理財投資,,source
+lt_inv,76.995,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,長期理財投資,,source
+cash_like,=@cash_c@+@st_inv@+@lt_inv@,百萬人民幣,Derived,,,上列三項相加；受限制現金（多為支付業務客戶備付金）依 DCF 規格 3a 排除,,"類現金合計（現金＋短期與長期理財投資；不含受限制現金 27,156）",,
+fvtpl,28306.102,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,其他金融投資（以公允價值計量且變動計入損益，非流動）,,source
+fvoci,24991.866,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,其他金融投資（以公允價值計量且變動計入其他綜合收益）,,source
+eqinv,14543.557,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,按權益法入賬之投資（帳面）,,source
+inv_v,=@fvtpl@+@fvoci@+@eqinv@,百萬人民幣,Derived,,,DCF 規格 3a：非營業權益投資計入；組成見上列,,非營業投資合計（上列三項）,,
+fv_hc,0.8,倍,Assumed,0.6,1.0,上市部分以公允價值、非上市為第三層與權益法帳面；變現折價無揭露,,非營業投資估值係數（相對帳面）,,
+bor,33751.65,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,"借款（非流動 25,091.1＋流動 8,660.6）",,source
+notes,46128.921,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf；同上；帳面值。2025-11 發行 2.55% 人民幣 2030、3.10% 人民幣 2035、4.500% 美元 2031、4.750% 美元 2032、5.125% 美元 2035 等（2025 年報）,,"應付票據（非流動 45,544.9＋流動 584.0）",,source
+debt0,=@bor@+@notes@,百萬人民幣,Derived,,,上列兩項,,有息負債（借款＋應付票據）,,
+lease,8086.964,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,租賃負債（IFRS 16，流動＋非流動）,,source
+lease_in,1,旗標,Assumed,0,,DCF 規格 3a 預設全額計入；低案＝不計,,租賃負債是否列入淨債務（0＝否；1＝是）,,
+nci_v,-57.314,百萬人民幣,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf,,非控制性權益（帳面，2026-09-30；負值）,,source
+clc_g27,0.1,%,Assumed,0.06,0.14,FY2024 +20.9%、FY2025 +4.2%（補貼自營收扣除）、9M26 +9.1%、3Q26 +16.8%（Q 頁、Hist 頁）；共識 FY2027 合併營收 472.45 十億（Interested-party，只作參照）,,核心本地商業營收年增：FY2027,,
+clc_g32,0.06,%,Assumed,0.03,0.08,無證據；中國名目消費成長約中個位數,,核心本地商業營收年增：FY2032（FY2027 起線性）,,
+ni_g27,0.2,%,Assumed,0.12,0.28,FY2024 +25.1%、FY2025 +19.1%、3Q26 +32.9%（小象超市擴到 85 城、Keeta 沙烏地與巴西）,,新業務營收年增：FY2027,,
+ni_g32,0.08,%,Assumed,0.04,0.12,無證據,,新業務營收年增：FY2032（FY2027 起線性）,,
+mc27_A,0.12,%,Assumed,,,無證據；A＝競爭者補貼持續退坡（阿里 9 月季銷售及市場費用年減 37.8%、京東新業務虧損 9.6 十億 vs 上年 15.7 十億），利潤率快速回升,,情境 A：核心本地商業經營利潤率 FY2027,,
+mc27_B,0.09,%,Assumed,,,同上；基準＝較 2Q26／3Q26（7.9%／7.3%）溫和回升,,情境 B：同上,,
+mc27_C,0.06,%,Assumed,,,同上；C＝補貼戰再起或騎手社保成本未轉嫁,,情境 C：同上,,
+mcT_A,0.18,%,Assumed,,,補貼戰前 FY2023 18.7%、FY2024 20.9%（Hist 頁）；A＝回到戰前約 9 成（騎手社保與職業傷害保險為永久成本，金額未揭露）,,情境 A：核心本地商業經營利潤率 FY2029 起（長期）,,
+mcT_B,0.14,%,Assumed,,,同上；基準＝戰前約 2/3：阿里目標 FY2029（2028-04 至 2029-03）即時零售轉盈、明年虧損減半（Interested-party）→ 競爭不歸零,,情境 B：同上,,
+mcT_C,0.09,%,Assumed,,,同上；C＝三強長期分食、利潤率停在 2Q26／3Q26 水準略上,,情境 C：同上,,
+mc_adj,0.0,pt,Assumed,-0.03,0.03,首要承重變數的單一參數敏感度；基準 0,,核心本地商業長期利潤率平移（三情境 FY2027 起同加；敏感度與反解用）,,
+mn27_A,0.0,%,Assumed,,,無證據；沙烏地 Keeta 3Q26 全季獲利（Interested-party）,,情境 A：新業務經營利潤率 FY2027,,
+mn27_B,-0.02,%,Assumed,,,同上；基準,,情境 B：同上,,
+mn27_C,-0.05,%,Assumed,,,同上；C＝巴西與新市場投入擴大,,情境 C：同上,,
+mnT_A,0.06,%,Assumed,,,無證據；FY2023 −28.9%、FY2024 −8.3%、FY2025 −9.7%（Hist 頁）,,情境 A：新業務經營利潤率 FY2030 起,,
+mnT_B,0.03,%,Assumed,,,同上；基準,,情境 B：同上,,
+mnT_C,-0.01,%,Assumed,,,同上,,情境 C：同上,,
+s26,0.1,%,Assumed,0.05,0.2,AI 商家經營工作台服務逾 200 萬商家（3Q26 電話會議，Interested-party）；消耗金額未揭露（未找到）,,FY2026 經 AI 商家工具（CatPaw／妙手、小團）帶動的營銷消耗占比,,
+sai_A,0.5,%,Assumed,,,無證據,,情境 A：FY2032 AI 工具帶動營銷消耗占比,,
+sai_B,0.4,%,Assumed,,,同上；基準,,情境 B：同上,,
+sai_C,0.3,%,Assumed,,,同上,,情境 C：同上,,
+rai_A,1.1,倍,Assumed,,,無證據；R＞1＝AI 投放與素材提高商家出價（增量）,,情境 A：AI 帶動消耗的單位營收相對值 R（相對非 AI）,,
+rai_B,1.04,倍,Assumed,,,同上；基準近 1,,情境 B：同上,,
+rai_C,1.0,倍,Assumed,,,同上；C＝AI 只是改變買量方式、不增加預算,,情境 C：同上,,
+lam_A,0.02,%,Assumed,,,無證據；美團自有小團代理與商家供給為護城河,,情境 A：FY2032 經第三方 AI 代理下單的核心本地商業訂單占比,,
+lam_B,0.06,%,Assumed,,,同上；基準,,情境 B：同上,,
+lam_C,0.15,%,Assumed,,,同上；C＝阿里把千問與淘寶閃購打通、代理成主要入口,,情境 C：同上,,
+kl,0.3,%,Assumed,0.15,0.5,在線營銷約占核心本地商業營收 20%（mk）＋代理平台分成或抽成讓步；無證據,,代理下單訂單的營收流失比（相對經 App 下單）,,
+sav_A,0.015,%,Assumed,,,無人機累計訂單逾 100 萬單（2026-06，Interested-party）相對全年訂單量仍極小；調度與客服 AI 節省未揭露,,情境 A：FY2032 自用 AI 與無人配送降低的成本占核心本地商業營收,,
+sav_B,0.008,%,Assumed,,,同上；基準,,情境 B：同上,,
+sav_C,0.002,%,Assumed,,,同上,,情境 C：同上,,
+ses_A,30.0,十億次,Assumed,,,公司未揭露呼叫量（未找到）；小團十一假期使用者較五一增逾 60%（Interested-party，無基數）,,情境 A：FY2032 美團自有 AI 代理（小團等）年對話次數,,
+ses_B,20.0,十億次,Assumed,,,同上,,情境 B：同上,,
+ses_C,10.0,十億次,Assumed,,,同上；C＝自有代理不普及（第三方代理分流高）,,情境 C：同上,,
+ptok_idx,2,級,Analogy,1,3,選擇哪一層 token 價格屬類比（G2 第 1 條）,,採用的單價級距（1／2／3）,,
+m_inc,0.75,%,Assumed,0.5,0.9,廣告增量邊際利益高；無揭露,,AI 增量營收的流入經營利潤比（邊際）,,
+m_lost,0.8,%,Assumed,0.6,0.95,流失的廣告與抽成收入，履約成本不減；無揭露,,AI 侵蝕（流失營收）的流出經營利潤比（邊際）,,
+og_f,0.0,百萬人民幣,Assumed,,3000.0,"近四季 6,256（含 2Q26 3,494 一次性投資利得）；公允價值變動不可預測，基準 0",,其他利得淨額（年，FY2027 起；只進損益表、不進 DCF）,,
+tax,0.15,%,Assumed,0.06,0.25,"中國法定 25%、高新技術企業 15%；FY2024 有效稅率 5.7%（2,177 ÷ 37,985）；近四季為虧損與抵免，不可用",,稅率（NOPAT 與預測期損益）,,
+da_g_q4,0.03,%,Assumed,0.0,0.08,"1Q26 2,856、2Q26 3,011、3Q26 3,188（Q 頁）",,Q4 26E 折舊攤銷相對 3Q26 季增,,
+capex_q4,5500,百萬人民幣,Assumed,4000,7500,9M26 推估約 15.2 十億（季均約 5.1）；管理層稱明年 AI 相關資本開支低於今年（Interested-party，無金額）,,資本開支 Q4 26E（DCF stub 用）,,
+capex26,=@capex_9m@+@capex_q4@,百萬人民幣,Derived,,,公式；區間由 capex_q4 帶動,,資本開支 FY2026E（＝9M26 推估＋Q4 26E）,,
+capex_pct,0.05,%,Assumed,0.035,0.065,FY2025 19.19 十億（占營收 5.3%；賣方轉引現金流量表，Interested-party）；FY2026E 約 4.9%,,資本開支占營收（FY2027 起，持平）,,
+capex25,19190.0,百萬人民幣,Interested-party,,,https://pdf.dfcfw.com/pdf/H3_AP202604041821024930_1.pdf；東吳證券 2025 年報點評引現金流量表「資本開支 191.9 億元」；年報現金流量表本次未讀到（WebFetch 截斷）,,資本開支 FY2025,,source
+life,4,年,Assumed,3,6,公司未揭露加權年限（未找到）；FY2025 折舊 9.9 十億 ÷ 期初物業廠房設備帳面約 4 年,,折舊年限（伺服器、騎手設備、無人配送與門店）,,
+wc_k,0.0,%,Assumed,-0.05,0.03,"平台代收代付為負營運資金（應付商家款項 28,927、交易用戶預付款 12,647）；歷史比率未計算",,營運資金增加占營收增量,,
+dps0,0.0,港元,Verified,,,https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf：2024、2025 年度均未派付或宣派股息,,每股股利（港元；未派息）,,source
+dps_g,0.0,%,Assumed,,,無股利政策,,每股股利年增,,
+beta,=(0.67*1.27+0.33+0.67*0.75+0.33)/2,倍,Analogy,0.8,1.3,software_ai/kuaishou/data/inputs/in.csv beta 列（StockAnalysis 1.27，Blume 1.18）；software_ai/tencent/data/inputs/in.csv beta 列（StockAnalysis 0.75，Blume 0.83）；兩家中位數＝平均（2026-12-19 依獨立核對，專案預設）,2026-12-19,β（港股同業快手、騰訊 Blume β 的中位數；資料商對美國大盤的美團 β 0.24 不用）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%,,股權風險溢酬,,
+kd_sp,0.015,%,Assumed,0.008,0.03,2025-11 發行 2.55% 人民幣 2030、3.10% 人民幣 2035 與 4.5%–5.125% 美元票據（2025 年報）；人民幣票息減 CN 利率約 1.0%，美元票據利差另計，混合取 1.5%（Derived＋判斷）,,負債成本相對無風險利率的利差,,
+g_tv,0.02,%,Assumed,0.015,0.025,2026-12-19 依獨立核對，專案預設：人民幣名目永續成長不宜高於人民幣長期無風險利率（中國 10 年期約 1.6%）太多，基準 2.0%、區間 1.5%–2.5%；DCF 標準規格預設 3% 為美元口徑；RONIC＝WACC 時 g 只經 (1+g) 影響,2026-12-19,永續成長率（人民幣名目）,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9 第 1 條（原則第 56 條）；比照快手,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+w_dcf,0.5,%,Assumed,0.3,0.7,預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）,,加權目標價：DCF 權重,,
+tpw_A,0.25,%,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A（樂觀）,,
+tpw_B,0.5,%,Assumed,,,同上,,情境權重 B（基準）,,
+tpw_C,0.25,%,Assumed,,,同上,,情境權重 C（保守）,,
+cons_tp,110.45,港元,Interested-party,,,https://stockanalysis.com/quote/hkg/3690/forecast/；StockAnalysis 預測頁，分析師資料更新 2026-09-07（3Q26 財報前；頁面幣別標示 $，股票以港元交易）；中位 110.86、低 63.49、高 153.57,,市場共識平均目標價（3Q26 財報前，港元；已過時）,,source

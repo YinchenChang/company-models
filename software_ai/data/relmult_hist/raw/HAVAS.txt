@@ -1,0 +1,5 @@
+# HAVAS EUR millions; FY Dec; HAVAS.AS (Euronext Amsterdam; listed 2024-12 after spin-off from Vivendi); semiannual data only; source https://stockanalysis.com/quote/ams/HAVAS/financials/ratios/?period=quarterly ; fetched 2026-12-19 ; 'Current' 2026-12-18 snapshot excluded ; earlier periods blank on source (not listed)
+2026-06-30,1670,0.57
+2025-12-31,1660,0.57
+2025-06-30,1446,0.50
+2024-12-31,1609,0.56

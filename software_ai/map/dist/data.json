@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "38／38 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "42／42 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-19"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "38／38",
+   "v": "42／42",
    "s": "個股模型現行成品"
   },
   {
@@ -67,7 +67,7 @@
     "BPO"
    ],
    "n_cov": 27,
-   "n_model": 6
+   "n_model": 8
   },
   {
    "code": "S4",
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 62,
-   "n_model": 11
+   "n_model": 13
   },
   {
    "code": "S5",
@@ -11147,6 +11147,665 @@
      "TTWO"
     ]
    }
+  },
+  "TEP": {
+   "tk": "TEP",
+   "score": 86,
+   "rank_all": 8,
+   "folder": "teleperformance",
+   "name": "Teleperformance",
+   "sub": "BPO",
+   "sub_name": "業務流程外包與客服中心",
+   "layer": "S3 服務層",
+   "status": "ok",
+   "ccy": "EUR",
+   "price": {
+    "value": 60.98,
+    "cell": "Val!B5",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "現價（EUR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 131.330121588352,
+    "cell": "Val!B8",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；EUR）"
+   },
+   "comp": {
+    "value": 100.784566446736,
+    "cell": "Val!B9",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；EUR）"
+   },
+   "tp": {
+    "value": 116.057344017544,
+    "cell": "Val!B10",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；EUR）"
+   },
+   "upside": {
+    "value": 0.903203411242108,
+    "cell": "Val!B11",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B12",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     170.871301464299,
+     125.274083566949,
+     42.8099074719775
+    ],
+    "cells": [
+     "Val!C81",
+     "Val!D81",
+     "Val!E81"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；EUR）"
+   },
+   "sbc_dcf": {
+    "value": 145.988421557092,
+    "cell": "Val!B103",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     257.251051005775,
+     164.985979877132,
+     -3.2693245316698
+    ],
+    "cells": [
+     "Val!C103",
+     "Val!D103",
+     "Val!E103"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "ai_net": {
+    "values": [
+     -54.216883947773,
+     -1981.41073304744,
+     -5681.30186032045
+    ],
+    "cells": [
+     "Seg!L19",
+     "Seg!L49",
+     "Seg!L79"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A62",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（EBITA 不含、營業利益內扣除）｜比例｜Derived｜FY2025 77÷10,209＝0.75%；FY2024 91÷10,280＝0.89%；2026 上半年 15÷4,883＝0.31%（Derived）"
+   },
+   "version": "v0.1",
+   "date": "2026-12-19",
+   "xlsx": "20261219_Teleperformance個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 2316.06059912298,
+     "cell": "Val!B13",
+     "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（EUR M）"
+    },
+    "abc": null,
+    "verdict": null,
+    "status": "通過",
+    "derived": true
+   },
+   "link": "models/teleperformance.html",
+   "read": {
+    "name": "Teleperformance",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/teleperformance.html",
+    "url": "../stocks/teleperformance.html"
+   },
+   "tier": "強力買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/teleperformance.json",
+    "generated": "2026-11-30",
+    "ps_reading": 0.7775954766893001,
+    "psg_reading": null,
+    "geo_base": 0.7775954766893001,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "peers": [
+     "CNXC",
+     "G",
+     "EXLS",
+     "TTEC"
+    ]
+   }
+  },
+  "TCS": {
+   "tk": "TCS",
+   "score": 77.3,
+   "rank_all": 38,
+   "folder": "tcs",
+   "name": "Tata Consultancy Services",
+   "sub": "ITS",
+   "sub_name": "IT 服務、顧問與外包",
+   "layer": "S3 服務層",
+   "status": "ok",
+   "ccy": "INR",
+   "price": {
+    "value": 2540,
+    "cell": "Val!B5",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "現價（INR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 1529.91180023737,
+    "cell": "Val!B8",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；INR）"
+   },
+   "comp": {
+    "value": 3305.73816479803,
+    "cell": "Val!B9",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；INR）"
+   },
+   "tp": {
+    "value": 2417.8249825177,
+    "cell": "Val!B10",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；INR）"
+   },
+   "upside": {
+    "value": -0.0481004005835812,
+    "cell": "Val!B11",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B15",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     2582.37154117119,
+     2437.77937207048,
+     2213.36964475865
+    ],
+    "cells": [
+     "Val!C82",
+     "Val!D82",
+     "Val!E82"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；INR）"
+   },
+   "sbc_dcf": {
+    "value": 1529.91180023737,
+    "cell": "Val!B103",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（INR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     1792.5766499252,
+     1564.57171056218,
+     1197.92712989992
+    ],
+    "cells": [
+     "Val!C103",
+     "Val!D103",
+     "Val!E103"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（INR；12 個月後）"
+   },
+   "ai_net": {
+    "values": [
+     1289.01446888482,
+     -2409.50390362488,
+     -7584.38187779402
+    ],
+    "cells": [
+     "Seg!K18",
+     "Seg!K52",
+     "Seg!K86"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；US$M）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A31",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜TCS 財報未列股份基礎給付費用（TCS FY26 Ind AS 合併財報（2026-04-09）tcs.com 投資人關係（Investor Relations → Financial Statements） 2025-26/q4/IND"
+   },
+   "version": "v0.1",
+   "date": "2026-12-19",
+   "xlsx": "20261219_TCS個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 52307.895920241,
+     "cell": "Val!B13",
+     "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（INR crore）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流扣股利合計為正）",
+     "cell": "Val!B14",
+     "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/tcs.html",
+   "read": {
+    "name": "TCS 塔塔顧問服務",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/tcs.html",
+    "url": "../stocks/tcs.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/tcs.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.8619888954654487,
+    "psg_reading": 2.514655651455955,
+    "geo_base": 2.163853252633002,
+    "divergence": 0.3505212934298174,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "INFY",
+     "WIT",
+     "HCLTECH",
+     "ACN",
+     "CTSH",
+     "GIB"
+    ]
+   }
+  },
+  "OMC": {
+   "tk": "OMC",
+   "score": 73.5,
+   "rank_all": 62,
+   "folder": "omnicom",
+   "name": "Omnicom",
+   "sub": "AGY",
+   "sub_name": "廣告代理與行銷服務",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 86.290001,
+    "cell": "Val!B5",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "現價（US$）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 148.518878731206,
+    "cell": "Val!B8",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；US$）"
+   },
+   "comp": {
+    "value": 51.8326063123034,
+    "cell": "Val!B9",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
+   },
+   "tp": {
+    "value": 100.175742521755,
+    "cell": "Val!B10",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；US$）"
+   },
+   "upside": {
+    "value": 0.160919473413317,
+    "cell": "Val!B11",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     115.661275801934,
+     102.879244411178,
+     79.2832054627276
+    ],
+    "cells": [
+     "Val!C76",
+     "Val!D76",
+     "Val!E76"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
+   },
+   "sbc_dcf": {
+    "value": 154.982566002004,
+    "cell": "Val!B96",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     186.561476435835,
+     160.484258548505,
+     112.40027047517
+    ],
+    "cells": [
+     "Val!C96",
+     "Val!D96",
+     "Val!E96"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
+   },
+   "ai_net": {
+    "values": [
+     1302.47413493815,
+     434.158044979384,
+     -868.316089958769
+    ],
+    "cells": [
+     "Seg!K10",
+     "Seg!K46",
+     "Seg!K82"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "AI 淨效果之四：媒體與商務毛額增量（rm0 × u）｜FY2032E，情境 A／B／C（US$M）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A25",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜2026 前三季股票薪酬 83.3 ÷ 營收 19,228.2＝0.43%（10-Q 現金流量表；FY2025 100.8÷17,271.9＝0.58%）；低於 15%，G13 延伸期收斂不適用"
+   },
+   "version": "v0.1",
+   "date": "2026-12-19",
+   "xlsx": "20261219_Omnicom個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 10351.3254376496,
+     "cell": "Val!B13",
+     "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）"
+    },
+    "abc": null,
+    "verdict": null,
+    "status": "通過",
+    "derived": true
+   },
+   "link": "models/omnicom.html",
+   "read": {
+    "name": "Omnicom 宏盟",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/omnicom.html",
+    "url": "../stocks/omnicom.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/omnicom.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.5546166162604518,
+    "psg_reading": null,
+    "geo_base": 1.0,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "peers": [
+     "WPP_L",
+     "PUB",
+     "DENTSU",
+     "HAVAS"
+    ]
+   }
+  },
+  "3690": {
+   "tk": "3690",
+   "score": 83.3,
+   "rank_all": 24,
+   "folder": "meituan",
+   "name": "美團",
+   "sub": "ECM",
+   "sub_name": "電商、旅遊與本地服務平台",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "HKD",
+   "price": {
+    "value": 67.349998,
+    "cell": "Val!B9",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 136.71439309801,
+    "cell": "Val!B6",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 151.342873910638,
+    "cell": "Val!B7",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 144.028633504324,
+    "cell": "Val!B8",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 1.13850984085143,
+    "cell": "Val!B11",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B17",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     195.669984177052,
+     146.253709455638,
+     87.9371309289673
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 174.334071421884,
+    "cell": "Recon!B42",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     7359.16323693853,
+     -2311.35201787285,
+     -15747.4107687539
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A100",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（在未分配項目內）；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "version": "v0.1",
+   "date": "2026-12-19",
+   "xlsx": "20261219_美團個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 27269.2064637787,
+     "cell": "Val!B15",
+     "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/meituan.html",
+   "read": {
+    "name": "美團 Meituan",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/meituan.html",
+    "url": "../stocks/meituan.html"
+   },
+   "tier": "強力買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/meituan.json",
+    "generated": "2026-11-30",
+    "ps_reading": 0.8967674928046636,
+    "psg_reading": 1.3043004429553622,
+    "geo_base": 1.081505542331195,
+    "divergence": 0.454446613442832,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [
+     "同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）",
+     "同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "peers": [
+     "BABA",
+     "PDD",
+     "JD",
+     "TCOM",
+     "TENCENT",
+     "KUAISHOU"
+    ]
+   }
   }
  },
  "profiles": {
@@ -11656,6 +12315,101 @@
      "本專案：data/research_nexon.md (2)",
      "本專案：data/research_nexon.md (3)(4)",
      "本專案：data/research_nexon.md (8)"
+    ]
+   },
+   "missing": []
+  },
+  "3690": {
+   "meta": {
+    "ticker": "3690",
+    "name": "美團",
+    "name_full": "美團（Meituan）",
+    "listing": "香港交易所｜3690",
+    "hq": "中國北京<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "2010<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：meituan/data/facts_meituan.csv 全職員工列\">111,298</span>（2025-12-31，全職）",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-19"
+   },
+   "oneliner": "位在電商與本地服務平台層：經營中國最大的外賣、即時零售（美團閃購）與到店酒旅平台，靠配送服務費、商家佣金與在線營銷（廣告）賺錢；爭點是 2025 年起阿里、京東的補貼戰退坡後利潤率能回到哪裡，AI 是第二個問題：第三方 AI 代理會不會繞過美團 App 代使用者下單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：meituan/README.md 命題；data/research_meituan.md (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>外賣：使用者在美團 App 點餐，美團的騎手（多為外包或眾包）送達；美團向商家收佣金與營銷費，向使用者收配送費<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>美團閃購（即時零售）：超市、便利店、藥局商品 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)\">30</span> 分鐘左右送達，是阿里淘寶閃購與京東主攻的戰場。</li><li>到店酒旅：餐廳、休閒娛樂、飯店與旅遊的團購與預訂，與攜程、抖音競爭<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：meituan/README.md 同業\" aria-label=\"出處\">ⓘ</sup>。</li><li>新業務：小象超市（自營生鮮）、Keeta（海外外賣，含香港與中東）、快驢等，仍在虧損<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (2)(3)\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 與自動化：AI 商家經營工作台服務逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (5)，Interested-party\">200 萬</span>商家、消費者 AI 助手「小團」、無人機累計配送逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (5)，Interested-party\">100 萬</span>單；都沒有金額揭露。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv；segments.json\">364,855M</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>核心本地商業</td><td>外賣、美團閃購、到店酒旅</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝260,826÷364,855，換算\">71.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝260,826÷364,855，換算\">260,826M</span>）</td><td>FY2025</td></tr><tr><td>新業務</td><td>小象超市、Keeta 海外、快驢等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">28.5%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">104,029M</span>）</td><td>FY2025</td></tr><tr><td>合計</td><td>IFRS 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json\">100%</span>（RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json\">364,855M</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>核心本地商業經營利潤率：FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx README!A3\">20.9%</span> → FY2025 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx README!A3\">2.6%</span>（補貼戰）→ 3Q26 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx README!A3\">7.3%</span>。</li><li>3Q26 營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">115,556M</span>、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">21.6%</span>；核心本地商業經營利潤 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">5,704M</span>，新業務虧損 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">1,312M</span>。</li><li>2026 年起公告另按收入類型分列（配送服務、商家服務、商品銷售、其他）；3Q26 配送服務 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv\">29,826M</span>、商家服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv\">46,353M</span>、商品銷售 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv\">31,131M</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本地圖把美團歸在電商與本地服務平台次產業（ECM），AI 方向標為「分歧」：可能被第三方 AI 代理繞過，也可能用 AI 降本<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：meituan/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。</li><li>護城河是騎手網路與商家密度帶來的配送效率；2025 年阿里與京東以補貼進場，證明這道護城河可以用錢暫時攻破，但攻方也付出高額虧損（京東新業務 3Q26 季虧 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)\">9,642M</span>）。</li><li>定價權：補貼戰期間大幅下降，3Q26 銷售及營銷開支年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">20.1%</span>，代表補貼正在退坡。</li><li>資產負債：現金與理財 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (6)\">157,604M</span>（不含受限制現金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (6)\">27,156M</span>）、借款與票據 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (6)\">79,881M</span>、金融與權益法投資 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (6)\">67,842M</span>（含智譜、宇樹等 AI 公司持股）。</li><li>股票薪酬近四季占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (6)\">1.63%</span>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>創辦人、董事長兼執行長</td><td>王興（Wang Xing）</td><td>創辦 2010</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報董事及高級管理層一節，2026-04-24\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同創辦人、執行董事、高級副總裁</td><td>穆榮均（Mu Rongjun）</td><td>創辦</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>首席財務官、高級副總裁</td><td>陳少暉（Chen Shaohui）</td><td>2014-11 加入（擔任財務長的起始年年報未列）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>核心本地商業首席執行官</td><td>王莆中（Wang Puzhong）</td><td>2015 加入</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>股權結構：同股不同權（A 類一股十票）；創辦人王興持 A 類股約占非保留事項表決權 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\">45.30%</span>，穆榮均約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\">5.56%</span>（2026-03-26）。</li><li>資本配置：2026-06 回購 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv 回購、應付票據列\">2,924,800</span> 股（約 HK$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv 回購、應付票據列\">199.76M</span>，截至 2026-11 月底待註銷）；2025-11 發行人民幣與美元票據多檔（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv 回購、應付票據列\">2.55%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv 回購、應付票據列\">5.125%</span>）。</li><li>管理層稱明年 AI 相關資本開支低於今年（無金額）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (5)，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>阿里巴巴（淘寶閃購、餓了麼）</td><td>外賣與即時零售</td><td>9 月季中國即時零售收入 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">58,757M</span>（年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">22%</span>）；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">1.31 倍</span></td></tr><tr><td>京東（京東外賣）</td><td>外賣、即時零售</td><td>3Q26 新業務營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">7,831M</span>、經營虧損 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">9,642M</span>；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json\">0.18 倍</span></td></tr><tr><td>攜程（TCOM）</td><td>飯店與旅遊預訂</td><td>本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_meituan.json\">2.69 倍</span></td></tr><tr><td>拼多多、騰訊、快手</td><td>平台電商與網路平台（估值同業組）</td><td>本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_meituan.json\">1.85</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_meituan.json\">3.27</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_meituan.json\">0.56 倍</span></td></tr></tbody></table></div><ul><li>競爭格局：三家都在減少補貼；阿里目標即時零售明年虧損減半、FY2029 轉盈，京東新業務虧損由上年同期 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)，阿里為 Interested-party\">15,736M</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)，阿里為 Interested-party\">9,642M</span>。</li><li>替代路徑：通用 AI 代理（含阿里千問與淘寶閃購的串接）若能直接代使用者下單，平台的流量入口與廣告位價值會被分走；目前沒有任何占比揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；客戶為數百萬商家與數億使用者，年報未列單一客戶占比<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (9)\" aria-label=\"出處\">ⓘ</sup>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>平台型業務，公司不列客戶清單<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報，2026-04-24\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>未找到：交易用戶數、活躍商家數（年報與季報未給數字）。查過：2025 年報、3Q26 業績公告與電話會議。</li></ul>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>王興（經信託與控股公司持 A 類股 515,869,783 股）</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31；Derived：÷6,111,665,005\">8.4%</span>（占全部已發行股份，換算）</td></tr><tr><td>2</td><td>BlackRock, Inc.</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31\">6.25%</span>（B 類股，好倉）</td></tr><tr><td>3</td><td>JPMorgan Chase &amp; Co.</td><td>各身分合計約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31\">5.0%</span>（B 類股，好倉；其中借出代理人 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31\">2.58%</span>）</td></tr><tr><td>4</td><td>穆榮均（經信託持 A 類股 63,569,388 股）</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31；Derived\">1.0%</span>（換算）</td></tr><tr><td>5–10</td><td>未找到</td><td>未找到<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：年報只列 5% 以上的主要股東，2025-12-31\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>口徑：港交所權益披露（年報主要股東權益表，2025-12-31，分母 6,111,665,005 股）；A 類股比例在年報是占 A 類的 84.50%／10.97%，本表換算為占全部股份。騰訊已於 2023 年把所持美團股份以實物股息分派，不再是主要股東<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：一般公開資訊，未於 2026-12 重新查證\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-27｜3Q26 財報：營收 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)(4)\">115,556M</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)(4)\">21.6%</span>）、經營利潤 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)(4)\">2,741M</span>，核心本地商業利潤率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)(4)\">7.3%</span>；管理層稱外賣單位經濟 4Q 較 2Q、3Q 明顯改善</li><li>2026-11-20｜阿里 9 月季財報：銷售及市場費用年減 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)，Interested-party\">37.8%</span>，目標即時零售 FY2029 轉盈</li><li>2026-11｜京東 3Q26 財報：新業務虧損 RMB <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)\">9,642M</span>，較上年同期收窄</li><li>2026-08-28｜2026 中期業績：2Q26 核心本地商業利潤率回到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\">7.9%</span>，經營利潤轉正</li><li>2026-06-30｜無人機累計配送訂單逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (5)，Interested-party\">100 萬</span>單</li><li>2026-06｜回購 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_meituan.csv\">2,924,800</span> 股</li></ul>",
+    "需要觀察的事項": "<ul><li>核心本地商業經營利潤率｜模型首要承重變數；情境 B 假設 FY2029E 起 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx RevDCF 頁\">14%</span>，現價隱含約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx RevDCF 頁\">8.4%</span>｜4Q26 財報（約 2027-03 下旬）</li><li>銷售及營銷開支占營收｜補貼退坡的直接指標<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (3)\" aria-label=\"出處\">ⓘ</sup>｜同上</li><li>阿里即時零售與京東新業務虧損｜競爭者是否繼續退坡<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (4)\" aria-label=\"出處\">ⓘ</sup>｜阿里 12 月季（約 2027-02）、京東 4Q26</li><li>第三方 AI 代理下單占比｜AI 侵蝕的唯一直接量，目前沒有揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：meituan/README.md 命題\" aria-label=\"出處\">ⓘ</sup>｜公司或代理平台揭露時</li><li>騎手社保成本｜長期利潤率低於戰前的主要理由之一，金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/research_meituan.md (9)\" aria-label=\"出處\">ⓘ</sup>｜年報</li><li>折現率輸入｜美團自身的資料商 β <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁\">0.24</span> 是對美國大盤的口徑，模型改用港股同業（快手、騰訊）β 中位約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁\">1.01</span>，WACC 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁\">5.8%</span>；目標價對它敏感（β <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁\">1.30</span> 時約 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁\">7%</span>）｜找到對恒生指數迴歸的美團 β 時重建</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/meituan/data/research_meituan.md`；`software_ai/meituan/data/facts_meituan.csv`；`software_ai/meituan/README.md`；`software_ai/meituan/segments.json`；`software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx`；`software_ai/data/relmult_hist/out/peer_ps_20261218_meituan.json`</li><li><a href=\"https://www.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700341.pdf\" target=\"_blank\" rel=\"noopener\">美團 3Q26 業績公告</a>（2026-11-27）</li><li><a href=\"https://www.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf\" target=\"_blank\" rel=\"noopener\">美團 2025 年報</a>（2026-04-24）</li><li><a href=\"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600964.pdf\" target=\"_blank\" rel=\"noopener\">美團 2025 年度業績公告</a>（2026-03-26）</li><li><a href=\"https://finviz.com/news/423748/jdcom-announces-third-quarter-2026-results\" target=\"_blank\" rel=\"noopener\">JD.com 3Q26 業績</a>（2026-11）</li><li><a href=\"https://stockanalysis.com/quote/hkg/3690/transcripts/740598-q3-2026/\" target=\"_blank\" rel=\"noopener\">美團 3Q26 電話會議逐字稿（StockAnalysis）</a>（2026-11-27）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核：公司公開資料，未於 2026-12 重新查證",
+     "本專案：meituan/data/facts_meituan.csv 全職員工列",
+     "本專案：meituan/README.md 命題；data/research_meituan.md (1)"
+    ],
+    "公司在做什麼": [
+     "本專案：data/research_meituan.md (1)(2)",
+     "本專案：data/research_meituan.md (4)",
+     "本專案：meituan/README.md 同業",
+     "本專案：data/research_meituan.md (2)(3)",
+     "本專案：data/research_meituan.md (5)，Interested-party"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_meituan.csv；segments.json",
+     "本專案：segments.json；占比＝260,826÷364,855，換算",
+     "本專案：segments.json；換算",
+     "本專案：segments.json",
+     "本專案：20261219_美團個股模型_v0.1.xlsx README!A3",
+     "本專案：data/research_meituan.md (3)",
+     "本專案：data/facts_meituan.csv"
+    ],
+    "市場定位與產業位置": [
+     "本專案：meituan/README.md 命題",
+     "本專案：data/research_meituan.md (4)",
+     "本專案：data/research_meituan.md (3)",
+     "本專案：data/research_meituan.md (6)"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：2025 年報董事及高級管理層一節，2026-04-24",
+     "外部・未經本專案檢核：2025 年報，2026-04-24",
+     "本專案：data/facts_meituan.csv 回購、應付票據列",
+     "本專案：data/research_meituan.md (5)，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：data/research_meituan.md (4)；peer_ps_20261218_meituan.json",
+     "本專案：peer_ps_20261218_meituan.json",
+     "本專案：data/research_meituan.md (4)，阿里為 Interested-party",
+     "本專案：data/research_meituan.md (5)"
+    ],
+    "主要客戶": [
+     "本專案：data/research_meituan.md (9)",
+     "外部・未經本專案檢核：2025 年報，2026-04-24"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31；Derived：÷6,111,665,005",
+     "外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31",
+     "外部・未經本專案檢核：2025 年報權益披露，資料日 2025-12-31；Derived",
+     "外部・未經本專案檢核：年報只列 5% 以上的主要股東，2025-12-31",
+     "外部・未經本專案檢核：一般公開資訊，未於 2026-12 重新查證"
+    ],
+    "近期重大事件": [
+     "本專案：data/research_meituan.md (3)(4)",
+     "本專案：data/research_meituan.md (4)，Interested-party",
+     "本專案：data/research_meituan.md (4)",
+     "本專案：data/research_meituan.md (3)",
+     "本專案：data/research_meituan.md (5)，Interested-party",
+     "本專案：data/facts_meituan.csv"
+    ],
+    "需要觀察的事項": [
+     "本專案：20261219_美團個股模型_v0.1.xlsx RevDCF 頁",
+     "本專案：data/research_meituan.md (3)",
+     "本專案：data/research_meituan.md (4)",
+     "本專案：meituan/README.md 命題",
+     "本專案：data/research_meituan.md (9)",
+     "本專案：20261219_美團個股模型_v0.1.xlsx Val、Sens 頁"
     ]
    },
    "missing": []
@@ -13687,6 +14441,93 @@
    },
    "missing": []
   },
+  "OMC": {
+   "meta": {
+    "ticker": "OMC",
+    "name": "Omnicom",
+    "name_full": "Omnicom Group Inc.",
+    "listing": "NYSE｜OMC",
+    "hq": "美國紐約州紐約市<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1986（紐約州公司）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)\">120,000</span>（2025-12-31，含 IPG）",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-19"
+   },
+   "oneliner": "全球最大的廣告與行銷傳播集團（2025-11-26 併入 Interpublic），位在 AI 軟體地圖的「廣告代理與行銷服務」次產業。收入有兩條腿：按人力投入計價的創意、公關與顧問服務費，以及媒體企劃購買、自營媒體與電商的毛額。AI 的爭點是：平台自動投放與 AI 生成內容侵蝕人力服務費的速度，能不能被資料與規模帶來的媒體與商務營收補回<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：omnicom/README.md 命題；map/dist/data.json AGY\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>替大型品牌規劃並購買媒體版面，也就是決定廣告費放在哪個平台、哪個時段、給哪些受眾，並代為下單。這一塊歸在 Integrated Media，含效果媒體、電商（Flywheel）與資料和身分服務（Acxiom）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>做廣告創意與製作（BBDO、TBWA、McCann）、公關、醫療行銷與活動體驗<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>旗下所有代理商共用 Omni 平台（整合身分資料、各項能力與 AI 的作業系統）；新一代 Omni 在 2026-01 推出<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司當主理人（principal）替客戶採購媒體或製作時，供應商成本計入營收（第三方服務成本）。所以報告營收裡有一部分是轉手的毛額，不全是服務費<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司不自建算力；AI 推論向模型商購買，用在交付工作上<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：omnicom/README.md\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>2026 前三季報告營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a\">19,228.2M</span>（含 IPG 全期）。官方只有一個報告分部，下表是公司揭露的五大業務線。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Integrated Media</td><td>媒體企劃購買、效果媒體、電商、資料與身分</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived：÷報告營收\">49.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived：÷報告營收\">9,493.8M</span>）</td><td>2026 前三季</td></tr><tr><td>Advertising</td><td>廣告創意與製作</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">16.4%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">3,150.8M</span>）</td><td>2026 前三季</td></tr><tr><td>Experiential &amp; Other</td><td>活動體驗、其他</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">14.2%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">2,728.7M</span>）</td><td>2026 前三季</td></tr><tr><td>Public Relations</td><td>公關</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">10.9%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">2,095.4M</span>）</td><td>2026 前三季</td></tr><tr><td>Health</td><td>醫療與製藥行銷</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">9.2%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b；Derived\">1,759.5M</span>）</td><td>2026 前三季</td></tr></tbody></table></div><ul><li>扣除已處分與待售業務後的「核心業務」為 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b，公司口徑 Interested-party\">17,621.4M</span>，其中 Integrated Media 占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3b，公司口徑 Interested-party\">52.4%</span>。</li><li>核心有機成長 2026 Q1／Q2／Q3 為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3c，Interested-party\">3.9%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3c，Interested-party\">6.1%</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3c，Interested-party\">7.2%</span>；核心調整後 EBITA 率由 2025 前三季（合併口徑）的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3c，Interested-party\">14.9%</span> 升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3c，Interested-party\">17.0%</span>。</li><li>第三方服務成本占營收 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)\">21.3%</span>、FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)\">23.8%</span>、2026 前三季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)\">22.9%</span>，代表毛額型的媒體與製作比重。</li><li>AI 營收、自營媒體毛利率、計費工時都未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (9)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在地圖「廣告代理與行銷服務」次產業中，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json AGY\">5</span> 家覆蓋公司裡地位分數最高（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json AGY\">73.5</span>，與 Publicis 並列）。</li><li>該次產業的計價是佣金加人力；AI 對它的方向在地圖上標為「侵蝕」，依據是平台自動投放（Advantage+、PMax）直接替代代理商的工作<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json AGY，Analogy\" aria-label=\"出處\">ⓘ</sup>。</li><li>規模與資料是主要防線：Acxiom 的身分資料、Flywheel 的電商、Omni 平台，讓它在平台 AI 投放時代仍能做跨平台調度<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (8) 多方\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶分散：最大客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)\">1.8%</span>，前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)\">100</span> 大客戶約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)\">52.7%</span>（截至 2026-09-30 的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)\">12</span> 個月）。</li><li>本專案模型的推論成本只占營收約 0.02%。AI 的影響在人力服務定價與媒體份額，不在算力成本<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A8\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長兼執行長</td><td>John D. Wren</td><td>本檔未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025，2026-02-20\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總裁兼共同營運長</td><td>Daryl Simm</td><td>2025-11（2021-11 起任總裁兼營運長）</td><td>曾任 Omnicom Media Group 執行長逾 20 年<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>共同總裁兼共同營運長</td><td>Philippe Krakowsky</td><td>2025-11</td><td>併購前任 IPG 執行長約五年<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行副總裁兼財務長</td><td>Philip J. Angelastro</td><td>本檔未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：10-K FY2025\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置（本專案記錄）：</li><li>換 IPG 發行 124.4M 股，對價 US$8,893.5M；</li><li>2026 前三季回購 US$3,210.3M（含 25 億美元加速回購），股利 US$703.3M；</li><li>季股利由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)\">0.70</span> 調到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)\">0.80 美元</span>。</li><li>合併綜效目標 2026／2027／2028 為 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)，Interested-party\">900M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)，Interested-party\">1,300M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)，Interested-party\">1,500M</span>，以人力為主。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Publicis（PUB）</td><td>媒體、創意、資料（Epsilon）</td><td>TTM 營收約 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_omnicom.json；research_omnicom.md (10)\">18.1B</span>；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_omnicom.json；research_omnicom.md (10)\">1.41 倍</span></td></tr><tr><td>WPP（WPP）</td><td>媒體、創意、公關</td><td>TTM 營收約 £<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">13.3B</span>；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.33 倍</span></td></tr><tr><td>Dentsu（4324）</td><td>日本與國際廣告</td><td>TTM 營收約 ¥<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">1.49 兆</span>；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.59 倍</span></td></tr><tr><td>Havas（HAVAS）</td><td>創意、媒體</td><td>TTM 營收約 €<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.0B</span>；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.60 倍</span></td></tr><tr><td>Omnicom 自身</td><td>—</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">0.95 倍</span></td></tr></tbody></table></div><ul><li>同業分化明顯：</li><li>Publicis 2026 前三季淨營收有機 +4.8%；</li><li>WPP 淨營收 LFL −3.9%；</li><li>Dentsu Q3 有機 −3.7%；</li><li>Havas Q3 有機 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (10)\">2.4%</span>。</li><li>另一股競爭力量來自兩方面：Meta、Google 的 AI 投放工具讓廣告主自助下單；客戶用生成式 AI 自製內容<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (8) 空方\" aria-label=\"出處\">ⓘ</sup>。</li><li>各家 P/S 分母都是毛額營收，毛額對淨營收的差距不同，倍數只能近似比較<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：omnicom/README.md\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露：最大客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)，原文出自 10-Q 2026 Q3\">1.8%</span>；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)，原文出自 10-Q 2026 Q3\">100</span> 大客戶約占 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)，原文出自 10-Q 2026 Q3\">52.7%</span>；沒有單一產業超過營收的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (1)，原文出自 10-Q 2026 Q3\">19%</span>（2026 前三季）。</li><li>具名客戶：未找到（本檔未查；公司不在財報列出客戶名單）。</li></ul>",
+    "前十大股東": "<ul><li>未找到：本檔未查機構持股資料庫或委託書的 5% 以上股東表（2026-12-19 修正時未補查）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-10-22｜2026 Q3 財報：營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、3c\">6,422.8M</span>，核心有機 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、3c\">7.2%</span>，季股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、3c\">0.80 美元</span>｜合併後第三個季度，有機成長逐季加速</li><li>2026-05｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)\">25 億</span>美元加速回購結算，另收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)\">7.5M</span> 股｜合併增發後的股數回收</li><li>2026-02-18｜FY2025 財報與 2026–2028 綜效目標（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、(6)\">900M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、(6)\">1,300M</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、(6)\">1,500M</span>）｜FY2025 含重組費用 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、(6)\">1,247.0M</span>、處分損失 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md 3a、(6)\">547.1M</span></li><li>2026-01｜推出新一代 Omni 平台｜AI 與身分資料整合為代理商作業系統<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (5)\" aria-label=\"出處\">ⓘ</sup></li><li>2025-11-26｜完成併購 IPG，發行 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (6)\">124.4M</span> 股｜成為全球最大廣告集團，FY2025 報告數只含 IPG 一個月</li></ul>",
+    "需要觀察的事項": "<ul><li><b>成本結構：</b> 第三方服務成本占營收與薪資成本占營收。</li><li>為什麼重要：自營媒體取代人力服務的速度，對應模型的媒體淨效果 u 與自動化比例 a。2026 前三季分別為 22.9% 與約 46%。</li><li>下一個時點：FY2026 財報（2027-02，日期未確認）。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (4)；20261219_Omnicom個股模型_v0.1.xlsx In 頁\" aria-label=\"出處\">ⓘ</sup></li><li><b>員工數與核心營收：</b> 員工數下降而核心營收持平，是命題的可證偽指標。</li><li>下一個時點：同上。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A4\" aria-label=\"出處\">ⓘ</sup></li><li><b>Advertising 業務線成長：</b> 創意與製作最直接受 AI 生成內容影響。</li><li>下一個時點：每季 10-Q 營收分解。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README!A4\" aria-label=\"出處\">ⓘ</sup></li><li><b>合併綜效：</b> 2027 增量是否見於利益率；模型只計增量的 75%（Assumed）。</li><li>下一個時點：2027 各季。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：omnicom/README.md IPG 併購的處理\" aria-label=\"出處\">ⓘ</sup></li><li><b>同業淨營收：</b> WPP 淨營收能否止跌，是平台分流壓力的同業訊號。</li><li>下一個時點：WPP FY2026 財報。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_omnicom.md (10)\" aria-label=\"出處\">ⓘ</sup></li><li><b>AI 淨效果情境：</b> 情境 B 的 FY2032 淨效果為 −US$1.99B（新服務 1.25、定價侵蝕 −2.03、自製流失 −1.25、媒體淨增量 0.04）。</li><li>下一個時點：每季更新研究包。</li><li>依據：<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A3\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/omnicom/data/research_omnicom.md`；`software_ai/omnicom/data/facts_omnicom.csv`；`software_ai/omnicom/README.md`；`software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx`（README、In）；`software_ai/data/relmult_hist/out/peer_ps_20261218_omnicom.json`；`software_ai/map/dist/data.json`</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm\" target=\"_blank\" rel=\"noopener\">Omnicom 10-Q 2026 Q3（SEC）</a>（2026-10-23）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm\" target=\"_blank\" rel=\"noopener\">Omnicom 10-K FY2025（SEC）</a>（2026-02-20）</li><li>Omnicom 8-K 2026-10-22（SEC 0000029989-26-000024）：Q3 2026 新聞稿與法說簡報</li><li>Omnicom 8-K 2026-02-18（SEC 0000029989-26-000002）：Q4 2025 新聞稿與法說簡報</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核：10-K FY2025",
+     "本專案：research_omnicom.md (4)",
+     "本專案：omnicom/README.md 命題；map/dist/data.json AGY"
+    ],
+    "公司在做什麼": [
+     "本專案：research_omnicom.md (2)",
+     "本專案：research_omnicom.md (1)",
+     "本專案：research_omnicom.md (5)",
+     "本專案：research_omnicom.md (4)",
+     "本專案：omnicom/README.md"
+    ],
+    "主要產品與營收占比": [
+     "本專案：research_omnicom.md 3a",
+     "本專案：research_omnicom.md 3b；Derived：÷報告營收",
+     "本專案：research_omnicom.md 3b；Derived",
+     "本專案：research_omnicom.md 3b，公司口徑 Interested-party",
+     "本專案：research_omnicom.md 3c，Interested-party",
+     "本專案：research_omnicom.md (4)",
+     "本專案：research_omnicom.md (9)"
+    ],
+    "市場定位與產業位置": [
+     "本專案：map/dist/data.json AGY",
+     "本專案：map/dist/data.json AGY，Analogy",
+     "本專案：research_omnicom.md (8) 多方",
+     "本專案：research_omnicom.md (1)",
+     "本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A8"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：10-K FY2025，2026-02-20",
+     "外部・未經本專案檢核：10-K FY2025",
+     "本專案：research_omnicom.md (6)",
+     "本專案：research_omnicom.md (6)，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：peer_ps_20261218_omnicom.json；research_omnicom.md (10)",
+     "本專案：同上",
+     "本專案：research_omnicom.md (10)",
+     "本專案：research_omnicom.md (8) 空方",
+     "本專案：omnicom/README.md"
+    ],
+    "主要客戶": [
+     "本專案：research_omnicom.md (1)，原文出自 10-Q 2026 Q3"
+    ],
+    "近期重大事件": [
+     "本專案：research_omnicom.md 3a、3c",
+     "本專案：research_omnicom.md (6)",
+     "本專案：research_omnicom.md 3a、(6)",
+     "本專案：research_omnicom.md (5)"
+    ],
+    "需要觀察的事項": [
+     "本專案：research_omnicom.md (4)；20261219_Omnicom個股模型_v0.1.xlsx In 頁",
+     "本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A4",
+     "本專案：README!A4",
+     "本專案：omnicom/README.md IPG 併購的處理",
+     "本專案：research_omnicom.md (10)",
+     "本專案：20261219_Omnicom個股模型_v0.1.xlsx README!A3"
+    ]
+   },
+   "missing": []
+  },
   "PANW": {
    "meta": {
     "ticker": "PANW",
@@ -14141,6 +14982,99 @@
    },
    "missing": []
   },
+  "TCS": {
+   "meta": {
+    "ticker": "TCS",
+    "name": "Tata Consultancy Services",
+    "name_full": "Tata Consultancy Services Limited",
+    "listing": "NSE｜TCS；BSE｜532540",
+    "hq": "印度孟買<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1968（2004 年上市）<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)\">598,056</span>（FY2027 第二季期末，2026-09-30）",
+    "fiscal_year_end": "3 月底",
+    "asof": "2026-12-19"
+   },
+   "oneliner": "印度最大的 IT 服務公司，位在軟體價值鏈的「服務層」：以印度離岸交付中心的大量工程師，替全球大型企業開發、整合與代管系統，收入主要按人力投入與固定價格專案認列；AI 的爭點是自動化讓每個專案需要的人力變少，侵蝕按人力計價的營收，AI 新專案與資料中心等新業務能補回多少<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tcs/README.md 命題；research_tcs.md (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>替銀行、保險、零售、製造、電信等大型企業做應用程式開發與維運、系統整合、雲端搬遷與營運託管（把客戶的 IT 或後台作業長期包下來做）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (1)(2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>交付人力多數在印度（離岸交付：在成本較低的國家完成工作，再遠端交給海外客戶），營收主要以美元等外幣計、成本主要以盧比計<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tcs/README.md 與 Accenture 樣板的差異\" aria-label=\"出處\">ⓘ</sup>。</li><li>它不做基礎模型、不自建模型算力；AI 推論向模型商購買，用在交付工作上<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tcs/README.md 不適用與未做\" aria-label=\"出處\">ⓘ</sup>。</li><li>新業務：資料中心子公司 HyperVault，由 TCS 與私募基金 TPG 共同出資，在海德拉巴規劃大型 AI 資料中心園區<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司揭露「年化 AI 營收」，口徑含既有工作的 AI 轉型，不全是新增營收<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2026 合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx PL!E6；research_tcs.md (4)\">267,021</span> 千萬盧比（2025-04-01～2026-03-31），美元營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx PL!E6；research_tcs.md (4)\">30,017</span> 百萬美元。六個報告分部依產業別，加總等於合併營收。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>BFSI</td><td>銀行、金融服務與保險客戶</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx Seg!E23、E29\">38.7%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx Seg!E23、E29\">103,363</span> 千萬盧比）</td><td>FY2026</td></tr><tr><td>Consumer Business</td><td>零售、消費品、旅遊等客戶</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E25、E31\">15.9%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E25、E31\">42,432</span>）</td><td>FY2026</td></tr><tr><td>Communication, Media and Technology</td><td>電信、媒體、科技客戶</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E26、E32\">14.8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E26、E32\">39,474</span>）</td><td>FY2026</td></tr><tr><td>Life Sciences and Healthcare</td><td>製藥、醫療客戶</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E27、E33\">10.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E27、E33\">27,745</span>）</td><td>FY2026</td></tr><tr><td>Others</td><td>印度、日本、中東非等區域市場與其他</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E28、E34\">10.3%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E28、E34\">27,393</span>）</td><td>FY2026</td></tr><tr><td>Manufacturing</td><td>製造業客戶</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E24、E30\">10.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上 Seg!E24、E30\">26,614</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>營業利益率（新聞稿口徑，例外項目前）FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx PL!E13；research_tcs.md (6)\">25.0%</span>，FY2027 第二季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx PL!E13；research_tcs.md (6)\">24.0%</span>。</li><li>年化 AI 營收：FY2026 第四季超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)\">23 億</span>美元、FY2027 第一季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)\">26 億</span>美元、第二季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)\">31 億</span>美元（公司稱已逾營收一成）。</li><li>地區別與服務別比重公司另行揭露，本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (2)\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司不揭露利用率（2026 年起）、計費工時、時薪、價量拆分<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4) 揭露邊界\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在地圖「IT 服務、顧問與外包」次產業中地位分數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json ITS\">77.3</span>，次產業排名第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json ITS\">2</span>（僅次於 Accenture）。</li><li>該次產業屬按人力計價（原型 L）；AI 對它的方向在地圖上標為「侵蝕」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json ITS\" aria-label=\"出處\">ⓘ</sup>。</li><li>規模與成本優勢：FY2026 期末員工 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(6)\">584,519</span> 人，多數在印度；人力成本以盧比計，盧比貶值會墊高盧比營收與利益率。</li><li>需求偏弱：FY2026 美元營收 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv\">0.5%</span>、員工 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv\">3.9%</span>；FY2027 第二季美元營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv\">2.4%</span>（固定匯率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv\">2.8%</span>）。</li><li>資產負債表沒有借款，現金與投資約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\">54,898</span> 千萬盧比（2026-09-30）；FY2026 每股股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\">110</span> 盧比。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長（非執行）</td><td>Natarajan Chandrasekaran</td><td>董事任期約 19 年（資料庫口徑）</td><td>亦為母公司 Tata Sons 董事長<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>執行長兼董事總經理</td><td>K. Krithivasan</td><td>約 2023 年中（資料庫任期 3.5 年）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>總裁兼營運長</td><td>Aarthi Subramanian</td><td>約 2025 年（資料庫任期 1.6 年）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Samir Seksaria</td><td>約 2021 年（資料庫任期 5.6 年）</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>技術長</td><td>Harrick Vin</td><td>本檔未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>本專案記錄到：FY2026 股利支付 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\">39,437</span> 千萬盧比，接近營業現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\">52,094</span> 的八成；無借款。</li><li>併購規模小：FY2026 併購現金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (7)\">6,750</span> 千萬盧比（Coastal Cloud、ListEngage）；2026-08 宣布收購德國顧問公司 MHP，待核准。</li><li>2025 年裁員約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv 例外項目\">2%</span> 員工，重組費用 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)；facts_tcs.csv 例外項目\">1,388</span> 千萬盧比列為例外項目。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Infosys（INFY）</td><td>印度離岸 IT 服務</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">2.39 倍</span></td></tr><tr><td>HCL Technologies（HCLTECH）</td><td>印度離岸 IT 服務、工程服務</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">2.76 倍</span></td></tr><tr><td>Wipro（WIT）</td><td>印度離岸 IT 服務</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">2.05 倍</span></td></tr><tr><td>Accenture（ACN）</td><td>全球顧問與系統整合</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">1.77 倍</span></td></tr><tr><td>Cognizant（CTSH）</td><td>美國掛牌、印度交付的 IT 服務</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">1.22 倍</span></td></tr><tr><td>CGI（GIB）</td><td>顧問與系統整合</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json\">1.46 倍</span></td></tr></tbody></table></div><ul><li>TCS 自身 P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json\">3.24 倍</span>，約為同業中位數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json\">1.91 倍</span>的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json\">1.70 倍</span>；過去 20 季 TCS 對同業的相對 P/S 大致在 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json\">1.6</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json\">2.1 倍</span>。</li><li>印度廠商自稱每年有 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json ITS basis\">2</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json ITS basis\">3%</span> 的 AI 通縮（把 AI 帶來的生產力回饋給客戶），是同業共同的定價壓力。</li><li>另一股競爭力量是客戶與軟體廠自己用 AI 完成開發與維運，讓外包工時需求下降<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tcs/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到（查過 FY2027 第一、二季新聞稿與財報；公司按營收級距揭露客戶家數，本版未擷取）。</li><li>具名客戶：</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Agfa-Gevaert（比利時）</td><td>多年期 IT 營運託管，涵蓋 85 個以上據點</td><td>2026-12-10 公告，金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Angel One，2026-12-15\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>BSNL（印度國營電信）</td><td>4G 網路建置；2025-05 另獲約 2,903 crore 的擴建預購單（媒體報導引公司向交易所的公告）</td><td>Business Standard 2025-05-21</td></tr></tbody></table></div><ul><li>未找到：個別客戶占營收比例（公司未揭露）。</li></ul>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Tata Sons Private Limited（母公司）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">71.74%</span></td></tr><tr><td>2</td><td>Life Insurance Corporation of India</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">5.52%</span></td></tr><tr><td>3</td><td>SBI Funds Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">1.25%</span></td></tr><tr><td>4</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">1.09%</span></td></tr><tr><td>5</td><td>ICICI Prudential Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">1.06%</span></td></tr><tr><td>6</td><td>Vanguard Capital Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">0.80%</span></td></tr><tr><td>7</td><td>NPS Trust</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">0.79%</span></td></tr><tr><td>8</td><td>PPFAS Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">0.50%</span></td></tr><tr><td>9</td><td>Nippon Life India Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">0.50%</span></td></tr><tr><td>10</td><td>UTI Asset Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18\">0.49%</span></td></tr></tbody></table></div><ul><li>口徑：持股資料庫彙整（非公司向交易所申報的持股結構表原文）；母公司 Tata Sons 持有逾七成，自由流通股比例低。未取得 2026-09 季交易所持股結構表原文<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，2026-12-18\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-10｜與比利時 Agfa 簽多年期 IT 營運託管合約，用 AI 平台做預測式維運｜屬「AI 驅動託管」新案型，金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Angel One\" aria-label=\"出處\">ⓘ</sup></li><li>2026-10-08｜FY2027 第二季財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">73,188</span> 千萬盧比，美元營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">7,642</span> 百萬、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">2.4%</span>；營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">24.0%</span>；員工 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">598,056</span> 人、季增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">4</span> 千人；年化 AI 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (4)(5)；facts_tcs.csv\">31 億</span>美元</li><li>2026-09-05｜HyperVault 宣布在海德拉巴設 AI 資料中心園區，容量上限 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：TCS 新聞稿；本專案：research_tcs.md (7)\">1 GW</span>，與夥伴投資上限 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：TCS 新聞稿；本專案：research_tcs.md (7)\">70,000</span> 千萬盧比，分期開發｜模型基準視為價值中性</li><li>2026-08-24｜宣布收購德國顧問公司 MHP（媒體報導約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：媒體報導；本專案：research_tcs.md (7)\">3.2 億</span>歐元，待核准）</li><li>2026-07-13｜大幅調整事業單位：BFSI 美洲拆成兩個群組，新設旅運、能源、ServiceNow、自主營運（Autonomous Business Operations）等單位<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Business Today\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-09｜FY2027 第一季財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)；facts_tcs.csv\">72,275</span> 千萬盧比，美元營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)；facts_tcs.csv\">7,624</span> 百萬；年化 AI 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)；facts_tcs.csv\">26 億</span>美元（季增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)；facts_tcs.csv\">13.6%</span>）；法律訴訟和解 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_tcs.md (5)；facts_tcs.csv\">668</span> 千萬盧比列例外項目</li></ul>",
+    "需要觀察的事項": "<ul><li>員工數與美元營收的相對走勢｜模型命題的可證偽指標：員工數再降而美元營收持平或成長，代表自動化快於模型；FY2026 員工 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A4、A22\">3.9%</span>、美元營收 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A4、A22\">0.5%</span>｜FY2027 第三季財報（2027-01）</li><li>固定匯率營收年增｜跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">0</span> 是模型的失效條件之一；第二季 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">2.8%</span>｜同上</li><li>年化 AI 營收與季度新簽合約｜AI 營收停止成長、或季度新簽合約跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">80 億</span>美元，代表新專案補不回侵蝕；第二季分別為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">31 億</span>與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">96 億</span>美元｜同上</li><li>AI 淨效果情境｜基準情境 FY2032 淨效果 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">2.41</span> 十億美元（新專案 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">2.71</span> − 定價侵蝕 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">5.07</span> − 推論成本 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">0.04</span>）；樂觀／保守為 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">1.29</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10\">7.58</span>｜每季更新</li><li>營業利益率與盧比匯率｜利益率跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22；tcs/README.md\">23%</span> 是失效條件；盧比貶值目前墊高盧比營收｜同上</li><li>HyperVault 投資進度｜基準價值中性，若資本支出擴大而回報落後，會拖累現金流<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：tcs/README.md 不適用與未做\" aria-label=\"出處\">ⓘ</sup>｜公司公告</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/tcs/data/research_tcs.md`；`software_ai/tcs/data/facts_tcs.csv`；`software_ai/tcs/README.md`；`software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx`（README、PL、Seg）；`software_ai/data/relmult_hist/out/peer_ps_20261218_tcs.json`、`tcs.json`；`software_ai/map/dist/data.json`</li><li><a href=\"https://www.tcs.com/investor-relations/financial-statements\" target=\"_blank\" rel=\"noopener\">TCS 投資人關係：財務報表</a>（FY2026 至 FY2027 第二季）</li><li><a href=\"https://www.tcs.com/who-we-are/newsroom/press-release/tcs-hypervault-establish-large-scale-ai-data-center-campus-telangana\" target=\"_blank\" rel=\"noopener\">TCS and HyperVault to establish large-scale AI data center campus in Telangana</a>（2026-09-05）</li><li><a href=\"https://www.tcs.com/who-we-are/newsroom/press-release/tcs-secures-1bn-investment-from-tpg-accelerate-ai-data-center-business-hypervault\" target=\"_blank\" rel=\"noopener\">TCS secures investment from TPG for HyperVault</a>（2025-11-20）</li><li><a href=\"https://www.angelone.in/news/stocks/tcs-signs-multi-year-agreement-with-agfa-for-ai-led-it-operations\" target=\"_blank\" rel=\"noopener\">TCS signs multi-year agreement with Agfa（Angel One）</a>（2026-12-10）</li><li><a href=\"https://www.businesstoday.in/technology/news/story/tcs-announces-major-leadership-rejig-across-bfsi-cyber-security-and-global-markets-542463-2026-07-13\" target=\"_blank\" rel=\"noopener\">TCS announces major leadership rejig（Business Today）</a>（2026-07-13）</li><li><a href=\"https://simplywall.st/stocks/in/software/nse-tcs/tata-consultancy-services-shares/ownership\" target=\"_blank\" rel=\"noopener\">TCS 持股（Simply Wall St）</a>（2026-12-18）</li><li><a href=\"https://simplywall.st/stocks/in/software/nse-tcs/tata-consultancy-services-shares/management\" target=\"_blank\" rel=\"noopener\">TCS 管理層（Simply Wall St）</a>（2026-12-15）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核",
+     "本專案：research_tcs.md (4)",
+     "本專案：tcs/README.md 命題；research_tcs.md (1)"
+    ],
+    "公司在做什麼": [
+     "本專案：research_tcs.md (1)(2)",
+     "本專案：tcs/README.md 與 Accenture 樣板的差異",
+     "本專案：tcs/README.md 不適用與未做",
+     "本專案：research_tcs.md (7)",
+     "本專案：research_tcs.md (5)"
+    ],
+    "主要產品與營收占比": [
+     "本專案：20261219_TCS個股模型_v0.1.xlsx PL!E6；research_tcs.md (4)",
+     "本專案：20261219_TCS個股模型_v0.1.xlsx Seg!E23、E29",
+     "本專案：同上 Seg!E25、E31",
+     "本專案：同上 Seg!E26、E32",
+     "本專案：同上 Seg!E27、E33",
+     "本專案：同上 Seg!E28、E34",
+     "本專案：同上 Seg!E24、E30",
+     "本專案：20261219_TCS個股模型_v0.1.xlsx PL!E13；research_tcs.md (6)",
+     "本專案：research_tcs.md (5)",
+     "本專案：research_tcs.md (2)",
+     "本專案：research_tcs.md (4) 揭露邊界"
+    ],
+    "市場定位與產業位置": [
+     "本專案：map/dist/data.json ITS",
+     "本專案：research_tcs.md (4)(6)",
+     "本專案：research_tcs.md (4)；facts_tcs.csv",
+     "本專案：research_tcs.md (7)"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：Simply Wall St，2026-12-15",
+     "本專案：research_tcs.md (7)",
+     "本專案：research_tcs.md (4)；facts_tcs.csv 例外項目"
+    ],
+    "同業與競爭態勢": [
+     "本專案：peer_ps_20261218_tcs.json",
+     "本專案：peer_ps_20261218_tcs.json；relmult_hist/out/tcs.json",
+     "本專案：map/dist/data.json ITS basis",
+     "本專案：tcs/README.md 命題"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核：Angel One，2026-12-15"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：Simply Wall St，資料日期 2026-12-18",
+     "外部・未經本專案檢核：Simply Wall St，2026-12-18"
+    ],
+    "近期重大事件": [
+     "外部新聞：Angel One",
+     "本專案：research_tcs.md (4)(5)；facts_tcs.csv",
+     "外部新聞：TCS 新聞稿；本專案：research_tcs.md (7)",
+     "外部新聞：媒體報導；本專案：research_tcs.md (7)",
+     "外部新聞：Business Today",
+     "本專案：research_tcs.md (5)；facts_tcs.csv"
+    ],
+    "需要觀察的事項": [
+     "本專案：20261219_TCS個股模型_v0.1.xlsx README!A4、A22",
+     "本專案：README!A22",
+     "本專案：20261219_TCS個股模型_v0.1.xlsx README!A3、A10",
+     "本專案：README!A22；tcs/README.md",
+     "本專案：tcs/README.md 不適用與未做"
+    ]
+   },
+   "missing": []
+  },
   "TEAM": {
    "meta": {
     "ticker": "TEAM",
@@ -14222,6 +15156,94 @@
      "本專案：data/research_atlassian.md (4)",
      "本專案：data/research_atlassian.md (8)",
      "本專案：data/research_atlassian.md (9)"
+    ]
+   },
+   "missing": []
+  },
+  "TEP": {
+   "meta": {
+    "ticker": "TEP",
+    "name": "Teleperformance",
+    "name_full": "Teleperformance SE（品牌 TP）",
+    "listing": "Euronext Paris｜TEP",
+    "hq": "法國巴黎<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1978<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">485,500</span>（2025-12-31；Core Services <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">468,230</span>、Specialized Services <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">17,266</span>）",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-19"
+   },
+   "oneliner": "全球最大的外包客服中心與業務流程外包（BPO）公司之一，位在軟體價值鏈的「服務層」：替企業接聽客服、技術支援、內容審核與口譯，收入主要按坐席工時或交易計價；AI 的爭點是客服代理會直接拿走坐席工時，還是新服務能把營收補回來<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>Core Services：替品牌企業經營多語客服中心（電話、文字、社群），包括技術支援、銷售與催收，以及信任與安全（T&amp;S，社群平台的內容審核）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (1)\" aria-label=\"出處\">ⓘ</sup>。</li><li>Specialized Services：LanguageLine 電話與視訊口譯（醫療、政府為主）、TLScontact 簽證申請服務等，利益率遠高於 Core<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (1)、(3)\" aria-label=\"出處\">ⓘ</sup>。</li><li>計價多半按坐席工時或按通數、工單；公司不揭露計費工時、時薪與價量拆分<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\" aria-label=\"出處\">ⓘ</sup>。</li><li>它自己不做基礎模型、不自建算力；AI 是向模型與平台商購買，包成 TP.ai 方案賣給客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 不適用與未做；research_teleperformance.md (5)\" aria-label=\"出處\">ⓘ</sup>。</li><li>2023 年底併入 Majorel，規模大幅擴大；2024 年底再併入美國公部門服務外包的 ZP<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 與樣板的差異 第 4 點\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)\">10,209</span> 百萬歐元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Core Services：Europe, MEA &amp; Asia-Pacific</td><td>歐洲、中東非與亞太的客服中心</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived：÷合併營收\">46.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived：÷合併營收\">4,698</span>）</td><td>FY2025</td></tr><tr><td>Core Services：Americas</td><td>美洲的客服中心</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">39.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">4,026</span>）</td><td>FY2025</td></tr><tr><td>Specialized Services</td><td>口譯（LanguageLine）、簽證服務等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">14.5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">1,485</span>）</td><td>FY2025</td></tr></tbody></table></div><ul><li>經常性 EBITA 率 FY2025 14.6%；分部 EBITA：Americas 498、EMEA-APAC 510、Specialized 437、控股 40（百萬歐元）。Specialized 利益率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">29%</span>，Core 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)；Derived\">12%</span>。</li><li>信任與安全約占 Core 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)、(5)\">9%</span>（FY2025），是 2026 年同口徑營收轉負的主因之一。</li><li>AI 營收金額未揭露；公司稱約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (5)\">1,400</span> 個 AI 專案、逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (5)\">35%</span> 客戶採用 TP.ai。</li></ul>",
+    "市場定位與產業位置": "<ul><li>在 AI 軟體地圖「業務流程外包與客服中心」次產業 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json BPO\">5</span> 家覆蓋公司中地位分數最高（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json BPO\">86</span>）。</li><li>該次產業按人力時數計價，AI 方向標為「侵蝕」，次產業提問是「客服與後台人力被代理替代的速度」<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json BPO\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶集中度中等：前十大客戶占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">31%</span>（FY2025）。</li><li>上游依賴：AI 平台與模型商；推論成本占營收比例很小（情境 B FY2032 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A8\">0.7%</span>，模型推估），AI 的影響在工時被取代與定價，不在算力成本。</li><li>槓桿偏高：2026-06-30 淨債務含租賃 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (6)\">4,013</span> 百萬歐元。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>執行長</td><td>Jorge Amar</td><td>2026-03-16</td><td>原 McKinsey 合夥人，曾帶領其數位客戶服務業務，加入前已擔任 TP 的 AI 顧問約九個月<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Bloomberg Law、ABC Bourse，2026-02-27\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>董事長</td><td>Moulay Hafid Elalamy</td><td>本檔未查證任職起</td><td>主持 2026-05-21 股東會<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP 股東會公告，2026-05-21\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長</td><td>Benoit Gabelle</td><td>代理 2026-03；正式 2026-09-24</td><td>2022 年加入 TP，曾在 KPMG、EY 從事國際稅務<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP 公告，2026-09-24\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>首席獨立董事</td><td>Sheikha Hanadi Al-Thani</td><td>2026-05-21</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP 股東會公告，2026-05-21\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>近期人事：創辦人兼執行長 Daniel Julien 與兩位副執行長 Thomas Mackenbrock、Olivier Rigaudy 於 2026-03-15 卸任<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Bloomberg Law，2026-02-27\" aria-label=\"出處\">ⓘ</sup>；2026-05-21 股東會追認 Jorge Amar、Thomas Mackenbrock 等人為董事<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP 股東會公告，2026-05-21\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案記錄到：FY2025 每股股利 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (6)\">4.50</span> 歐元（2026-05 股東會通過）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Concentrix（CNXC）</td><td>客服中心與客戶體驗外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_teleperformance.json\">0.18 倍</span></td></tr><tr><td>TTEC（TTEC）</td><td>客服中心外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_teleperformance.json\">0.10 倍</span></td></tr><tr><td>Genpact（G）</td><td>數位營運與後台流程外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_teleperformance.json\">1.34 倍</span></td></tr><tr><td>ExlService（EXLS）</td><td>數據分析與流程外包</td><td>規模本專案未建立；P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_teleperformance.json\">2.87 倍</span></td></tr><tr><td>Teleperformance 自身</td><td>—</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps_20261218_teleperformance.json\">0.35 倍</span></td></tr></tbody></table></div><ul><li>地圖上同次產業另有 Firstsource、Transcosmos<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：map/dist/data.json BPO\" aria-label=\"出處\">ⓘ</sup>；市占本專案未建立。</li><li>同業 P/S 分成兩群：純客服中心（CNXC、TTEC）遠低於數位營運與分析（G、EXLS），市場對「被 AI 直接替代」的業務給了更低的倍數<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 同業選擇\" aria-label=\"出處\">ⓘ</sup>。</li><li>另一股競爭力量是客戶自己導入 AI 客服代理，或由 AI 平台商直接承接，跳過外包商<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (8)\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露：前十大客戶占 FY2025 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">31%</span>。</li><li>具名客戶：本專案未建立；公司未在本專案查閱的新聞稿中列出個別客戶占比<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：TP FY2025 年度業績新聞稿，2026-02-26\" aria-label=\"出處\">ⓘ</sup>。</li><li>未找到：個別客戶名稱與占營收比例（查過年度業績新聞稿、2026 上半年報告；未揭露）。</li></ul>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>Moulay Elalamy</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">15.32%</span></td></tr><tr><td>2</td><td>Fidelity International</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">10.32%</span></td></tr><tr><td>3</td><td>Pzena Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">9.46%</span></td></tr><tr><td>4</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">8.27%</span></td></tr><tr><td>5</td><td>Norges Bank Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">5.12%</span></td></tr><tr><td>6</td><td>Morgan Stanley</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">5.02%</span></td></tr><tr><td>7</td><td>Goldman Sachs Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">4.47%</span></td></tr><tr><td>8</td><td>Bertelsmann</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.96%</span></td></tr><tr><td>9</td><td>Saham Group</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.96%</span></td></tr><tr><td>10</td><td>State Street Investment Management</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18\">3.46%</span></td></tr></tbody></table></div><ul><li>口徑：持股資料庫彙整（非公司年報）；頁面未標個別資料基準日。Moulay Elalamy 與 Saham Group 可能有部分重疊（Saham 為其集團，Majorel 交易對價的一部分為 TP 股票），本檔未核對；另一資料庫（MarketScreener）未標日期的清單差異很大。未取得公司年報（URD）股東結構表，官方口徑未找到。</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-07｜TP ICAP Midcap 維持「持有」、目標價 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">62</span> 歐元（11-06 由 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">65</span> 下調），論點是 AI 讓可計費工時下降、公司在「自己為自己的通縮買單」；估計信任與安全營收由 2024 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">10.6 億</span>降到 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Option Finance 引 Zonebourse\">5.7 億</span>歐元｜賣方對侵蝕速度的看法</li><li>2026-11-05｜第三季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance\">2,532</span> 百萬歐元、同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance\">1.2%</span>（扣除信任與安全 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance\">2.0%</span>）；全年指引下修為同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance\">1.5%</span>～−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance\">2.5%</span>，2028 目標將於 2027 上半年更新；公告後股價大跌近兩成｜指引一年內下修</li><li>2026-09-24｜Benoit Gabelle 由代理財務長轉正｜新管理團隊成形<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：TP 公告\" aria-label=\"出處\">ⓘ</sup></li><li>2026-07-30｜2026 上半年業績：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)\">4,883</span> 百萬歐元（同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)\">1.7%</span>）、經常性 EBITA 率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)\">13.6%</span>、淨自由現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (3)、(6)\">243</span> 百萬歐元｜營收轉負但利益率守住</li></ul>",
+    "需要觀察的事項": "<ul><li>經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">0.85</span>，區間 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">0.65</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">1.0</span>；2026 年利益率持平含效率計畫節省，與 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">0.67</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">0.95</span> 都相容）；跌破 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22\">13%</span> 代表成本留在公司，模型需重估｜2027-02-25 年度業績</li><li>Core 扣除信任與安全的同口徑成長｜轉負代表 AI 侵蝕擴散到一般客服量；2026 第三季 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README!A22\">2.9%</span>｜同上</li><li>2027 指引與 2028 目標｜同口徑是否回正、2028 目標（同口徑 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">4%</span>～+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">6%</span>、EBITA 率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (4)\">15.5%</span>）下修幅度｜2027 上半年</li><li>Specialized 口譯量｜機器口譯替代 LanguageLine 的速度，前九月同口徑 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md；facts_teleperformance.csv\">3.6%</span>｜每季營收公告</li><li>AI 淨效果情境｜基準情境 FY2032 淨效果 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">2.0</span> 十億歐元（新服務 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">0.6</span>、定價侵蝕 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">2.5</span>、推論成本 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">0.07</span>）；樂觀／保守為 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">0.1</span>／−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10\">5.7</span>｜每半年更新</li><li>槓桿｜淨債務含租賃約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_teleperformance.md (6)\">40 億</span>歐元，高於股權市值｜2026 年度業績</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/teleperformance/data/research_teleperformance.md`；`software_ai/teleperformance/data/facts_teleperformance.csv`；`software_ai/teleperformance/README.md`；`software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx`（README）；`software_ai/data/relmult_hist/out/peer_ps_20261218_teleperformance.json`；`software_ai/map/dist/data.json`</li><li><a href=\"https://news.bloomberglaw.com/artificial-intelligence/teleperformance-replaces-ceos-with-mckinsey-ai-consultant-2\" target=\"_blank\" rel=\"noopener\">Teleperformance Replaces CEOs With McKinsey AI Consultant（Bloomberg Law）</a>（2026-02-27）</li><li><a href=\"https://www.abcbourse.com/marches/tp-teleperformance-charge-jorge-amar-de-relancer-le-groupe-grace-a-l-ia_690374\" target=\"_blank\" rel=\"noopener\">TP : Teleperformance charge Jorge Amar de relancer le groupe grâce à l'IA（ABC Bourse）</a>（2026-02）</li><li><a href=\"https://www.businesswire.com/news/home/20260521438821/en/TP-Combined-Shareholders-Meeting-of-May-21-2026\" target=\"_blank\" rel=\"noopener\">TP Combined Shareholders Meeting of May 21 2026（Business Wire）</a>（2026-05-21）</li><li><a href=\"https://webdisclosure.com/article/teleperformance-epa-rcf-benoit-gabelle-appointed-as-tps-group-chief-financial-officer-TaF3K77mPsD\" target=\"_blank\" rel=\"noopener\">Benoit Gabelle appointed as TP's Group Chief Financial Officer（Webdisclosure）</a>（2026-09-24）</li><li><a href=\"https://www.optionfinance.fr/info-financiere-en-continu/d/2026-12-07-teleperformance-finance-sa-propre-deflation-selon-tp-icap-midcap.html\" target=\"_blank\" rel=\"noopener\">Teleperformance finance sa propre déflation selon TP ICAP Midcap（Option Finance）</a>（2026-12-07）</li><li><a href=\"https://www.morningstar.com/news/business-wire/20261105230586/tp-q3-2026-revenue\" target=\"_blank\" rel=\"noopener\">TP: Q3 2026 Revenue（Morningstar／Business Wire）</a>（2026-11-05）</li><li><a href=\"https://simplywall.st/stocks/fr/commercial-services/epa-tep/teleperformance-shares/ownership\" target=\"_blank\" rel=\"noopener\">Teleperformance 持股（Simply Wall St）</a>（2026-12-18）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核",
+     "本專案：research_teleperformance.md (4)",
+     "本專案：teleperformance/README.md 命題"
+    ],
+    "公司在做什麼": [
+     "本專案：research_teleperformance.md (1)",
+     "本專案：research_teleperformance.md (1)、(3)",
+     "本專案：research_teleperformance.md (4)",
+     "本專案：teleperformance/README.md 不適用與未做；research_teleperformance.md (5)",
+     "本專案：teleperformance/README.md 與樣板的差異 第 4 點"
+    ],
+    "主要產品與營收占比": [
+     "本專案：research_teleperformance.md (3)",
+     "本專案：research_teleperformance.md (3)；Derived：÷合併營收",
+     "本專案：research_teleperformance.md (3)；Derived",
+     "本專案：research_teleperformance.md (4)、(5)",
+     "本專案：research_teleperformance.md (5)"
+    ],
+    "市場定位與產業位置": [
+     "本專案：map/dist/data.json BPO",
+     "本專案：research_teleperformance.md (4)",
+     "本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A8",
+     "本專案：research_teleperformance.md (6)"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：Bloomberg Law、ABC Bourse，2026-02-27",
+     "外部・未經本專案檢核：TP 股東會公告，2026-05-21",
+     "外部・未經本專案檢核：TP 公告，2026-09-24",
+     "外部・未經本專案檢核：Bloomberg Law，2026-02-27",
+     "本專案：research_teleperformance.md (6)"
+    ],
+    "同業與競爭態勢": [
+     "本專案：peer_ps_20261218_teleperformance.json",
+     "本專案：map/dist/data.json BPO",
+     "本專案：teleperformance/README.md 同業選擇",
+     "本專案：research_teleperformance.md (8)"
+    ],
+    "主要客戶": [
+     "本專案：research_teleperformance.md (4)",
+     "外部・未經本專案檢核：TP FY2025 年度業績新聞稿，2026-02-26"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：Simply Wall St，頁面 2026-12-18"
+    ],
+    "近期重大事件": [
+     "外部新聞：Option Finance 引 Zonebourse",
+     "本專案：research_teleperformance.md (3)、(6)；外部新聞：Option Finance",
+     "外部新聞：TP 公告",
+     "本專案：research_teleperformance.md (3)、(6)"
+    ],
+    "需要觀察的事項": [
+     "本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22",
+     "本專案：README!A22",
+     "本專案：research_teleperformance.md (4)",
+     "本專案：research_teleperformance.md；facts_teleperformance.csv",
+     "本專案：20261219_Teleperformance個股模型_v0.1.xlsx README!A3、A10",
+     "本專案：research_teleperformance.md (6)"
     ]
    },
    "missing": []
@@ -14518,16 +15540,20 @@
   "TRI",
   "ACN",
   "6702",
+  "TCS",
   "6701",
   "4307",
   "CTSH",
   "018260",
+  "TEP",
   "APP",
   "4689",
   "035420",
   "4751",
   "035720",
   "1024.HK",
+  "OMC",
+  "3690",
   "7974",
   "0700-GAM",
   "9697",
@@ -15389,7 +16415,10 @@
   "任天堂（7974）相對倍數庫註記：NINTENDO 2025-06-30：隱含 TTM 營收單季變動 +28%（重編／併購／資料錯誤，使用前核對）；PSG 有效點 8 < 12；同業 CAPCOM 2025-03-31：隱含 TTM 營收單季變動 +26%（重編／併購／資料錯誤，使用前核對）",
   "Nexon（3659）相對倍數庫註記：同業 CAPCOM 2025-03-31：隱含 TTM 營收單季變動 +26%（重編／併購／資料錯誤，使用前核對）；同業 NINTENDO 2025-06-30：隱含 TTM 營收單季變動 +28%（重編／併購／資料錯誤，使用前核對）",
   "萬代南夢宮（7832）相對倍數庫註記：同業 CAPCOM 2025-03-31：隱含 TTM 營收單季變動 +26%（重編／併購／資料錯誤，使用前核對）；同業 NINTENDO 2025-06-30：隱含 TTM 營收單季變動 +28%（重編／併購／資料錯誤，使用前核對）",
-  "RELX（RELX）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12；同業 SPGI 2025-06-30：PS 缺（資料商未提供）；同業 SPGI 2026-06-30：PS 缺（資料商未提供）；同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+  "RELX（RELX）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12；同業 SPGI 2025-06-30：PS 缺（資料商未提供）；同業 SPGI 2026-06-30：PS 缺（資料商未提供）；同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+  "Teleperformance（TEP）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
+  "Omnicom（OMC）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
+  "美團（3690）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
  ],
  "sources": [
   {
@@ -15406,7 +16435,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -15418,7 +16447,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，38 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，42 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

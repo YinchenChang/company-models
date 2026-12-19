@@ -1,0 +1,50 @@
+﻿指標,數值,單位,期間,口徑,出處,擷取日,標記,來源誘因
+營收,15689.1,US$M,FY2024,GAAP；OMC 單獨,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+營收,17271.9,US$M,FY2025,GAAP；含 IPG 2025-11-26 起,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+營收,19228.2,US$M,2026 前三季,GAAP；合併後,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+營收,6422.8,US$M,2026 Q3,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+營業利益,2274.6,US$M,FY2024,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+營業利益,444.7,US$M,FY2025,"GAAP；含重組 1,247.0、處分損失 547.1",https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+營業利益,2560.4,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+薪資與相關成本,8894.9,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+第三方服務成本,4396.1,US$M,2026 前三季,GAAP；主理人時的供應商成本,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+第三方代墊費用,648.3,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+辦公室與其他成本,1531.0,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+重組費用,135.8,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+整合費用（SG&A 內）,139.9,US$M,2026 前三季,GAAP,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.22,2026-12-18,Verified,
+處分與待售淨利益,72.5,US$M,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+無形資產攤銷,355.2,US$M,2026 前三季,GAAP,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024）,2026-12-18,Verified,
+稀釋 EPS,5.77,US$/股,2026 前三季,GAAP,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+核心業務營收,17621.4,US$M,2026 前三季,公司口徑：扣處分與待售,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.14,2026-12-18,Interested-party,公司自編切分
+合併核心營收（OMC＋IPG）,16459.9,US$M,2025 前三季,算術加總，未依 S-X Article 11,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.14、p.16,2026-12-18,Interested-party,公司自編比較基期
+合併核心營收（OMC＋IPG）,6338.1,US$M,2025 Q4,算術加總，未依 S-X Article 11,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.33,2026-12-18,Interested-party,公司自編比較基期
+核心有機成長,0.058,比例,2026 前三季,公司口徑,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.3,2026-12-18,Interested-party,公司自訂指標
+核心調整後 EBITA 率,0.17,比例,2026 前三季,非 GAAP,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.14,2026-12-18,Interested-party,公司自訂調整
+已處分與待售業務營收,1606.8,US$M,2026 前三季,公司口徑,8-K 2026-10-22 Ex.99.2 Q3 2026 法說簡報（SEC 0000029989-26-000024） p.14,2026-12-18,Interested-party,公司自編切分
+Integrated Media 營收,9493.8,US$M,2026 前三季,GAAP 營收分解,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 2,2026-12-18,Verified,
+Advertising 營收,3150.8,US$M,2026 前三季,GAAP 營收分解,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 2,2026-12-18,Verified,
+Public Relations 營收,2095.4,US$M,2026 前三季,GAAP 營收分解,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 2,2026-12-18,Verified,
+Health 營收,1759.5,US$M,2026 前三季,GAAP 營收分解,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 2,2026-12-18,Verified,
+Experiential & Other 營收,2728.7,US$M,2026 前三季,GAAP 營收分解,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 2,2026-12-18,Verified,
+現金及約當現金,3796.4,US$M,2026-09-30,資產負債表,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+長期債務面額,10182.6,US$M,2026-09-30,"帳面 9,957.8",https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23） Note 6,2026-12-18,Verified,
+短期借款,60.5,US$M,2026-09-30,,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+非控制權益＋可贖回非控制權益,642.0,US$M,2026-09-30,375.1＋266.9,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+流通股數,272.847468,M股,2026-10-20,封面,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+營業現金流,37.8,US$M,2026 前三季,"營運資金 −2,315.4",https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+資本支出,172.8,US$M,2026 前三季,,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+股票薪酬,83.3,US$M,2026 前三季,,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+回購,3210.3,US$M,2026 前三季,含 ASR,https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm（10-Q 2026 Q3，申報 2026-10-23）,2026-12-18,Verified,
+IPG 換股發行股數,124.352188,M股,2025-11-26,,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+IPG 對價,8893.5,US$M,2025-11-26,,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20）,2026-12-18,Verified,
+員工數,120000,人,2025-12-31,約數,https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm（10-K FY2025，申報 2026-02-20） Item 1,2026-12-18,Interested-party,公司自述約數
+合併綜效目標,900,US$M,2026,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
+合併綜效目標,1300,US$M,2027,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
+合併綜效目標,1500,US$M,2028,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
+Beta,0.69,—,2026-12-18,期間未載明,Fox Business OMC 報價頁 Key Data,2026-12-18,Verified,第一來源
+Beta,0.70,—,2026-10-26,5 年（Beta (5Y)）,https://stockanalysis.com/stocks/omc/statistics/,2026-12-19,Verified,第二來源
+賣方共識 FY2026 營收,26000,US$M,FY2026,平均（25.8B–26.2B）,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2026 EPS,10.18,US$/股,FY2026,9 家平均；多為調整後 EPS,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2027 營收,25190,US$M,FY2027,摘要欄,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2027 EPS,11.20,US$/股,FY2027,摘要欄；調整後口徑,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方平均目標價,101.17,US$/股,2026-10-26,13 家平均（中位 100、77–130）,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估

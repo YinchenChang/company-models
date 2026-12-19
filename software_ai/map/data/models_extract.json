@@ -6421,6 +6421,673 @@
     "gaps": [],
     "groups": []
    }
+  },
+  "TEP": {
+   "folder": "teleperformance",
+   "ticker": "TEP",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.html",
+    "name": "20261219_Teleperformance個股模型_v0.1.html",
+    "date": "20261219",
+    "version": "v0.1",
+    "title": "Teleperformance個股模型"
+   },
+   "xlsx": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+   "date": "2026-12-19",
+   "version": "v0.1",
+   "title": "Teleperformance個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 60.98,
+    "cell": "Val!B5",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "現價（EUR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 131.330121588352,
+    "cell": "Val!B8",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；EUR）"
+   },
+   "comp": {
+    "value": 100.784566446736,
+    "cell": "Val!B9",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；EUR）"
+   },
+   "tp": {
+    "value": 116.057344017544,
+    "cell": "Val!B10",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；EUR）"
+   },
+   "upside": {
+    "value": 0.903203411242108,
+    "cell": "Val!B11",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B12",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 2316.06059912298,
+     "cell": "Val!B13",
+     "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（EUR M）"
+    },
+    "abc": null,
+    "verdict": null
+   },
+   "scen": {
+    "values": [
+     170.871301464299,
+     125.274083566949,
+     42.8099074719775
+    ],
+    "cells": [
+     "Val!C81",
+     "Val!D81",
+     "Val!E81"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；EUR）"
+   },
+   "sbc_dcf": {
+    "value": 145.988421557092,
+    "cell": "Val!B103",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     257.251051005775,
+     164.985979877132,
+     -3.2693245316698
+    ],
+    "cells": [
+     "Val!C103",
+     "Val!D103",
+     "Val!E103"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（EUR；12 個月後）"
+   },
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     -54.216883947773,
+     -1981.41073304744,
+     -5681.30186032045
+    ],
+    "cells": [
+     "Seg!L19",
+     "Seg!L49",
+     "Seg!L79"
+    ],
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A62",
+    "file": "software_ai/teleperformance/dist/20261219_Teleperformance個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（EBITA 不含、營業利益內扣除）｜比例｜Derived｜FY2025 77÷10,209＝0.75%；FY2024 91÷10,280＝0.89%；2026 上半年 15÷4,883＝0.31%（Derived）"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/teleperformance.json",
+    "generated": "2026-11-30",
+    "ccy": "EUR",
+    "peers": [
+     "CNXC",
+     "G",
+     "EXLS",
+     "TTEC"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.7775954766893001,
+    "psg_reading": null,
+    "geo_base": 0.7775954766893001,
+    "base_source": "只有 PS（PSG 讀數無法計：成長比取不到）",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 10,
+     "min_required": 12,
+     "meets_12": false,
+     "semiannual": true,
+     "ps_valid": true,
+     "psg_valid": false,
+     "ps_cover_years": 4.9955509924709105,
+     "psg_cover_years": 0.0
+    },
+    "sens": {
+     "low": 0.3846153846153846,
+     "high": 1.4896551724137934,
+     "ps_only": 0.7775954766893001,
+     "psg_only": null
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "groups": []
+   }
+  },
+  "TCS": {
+   "folder": "tcs",
+   "ticker": "TCS",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.html",
+    "name": "20261219_TCS個股模型_v0.1.html",
+    "date": "20261219",
+    "version": "v0.1",
+    "title": "TCS個股模型"
+   },
+   "xlsx": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+   "date": "2026-12-19",
+   "version": "v0.1",
+   "title": "TCS個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 2540,
+    "cell": "Val!B5",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "現價（INR）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 1529.91180023737,
+    "cell": "Val!B8",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；INR）"
+   },
+   "comp": {
+    "value": 3305.73816479803,
+    "cell": "Val!B9",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；INR）"
+   },
+   "tp": {
+    "value": 2417.8249825177,
+    "cell": "Val!B10",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；INR）"
+   },
+   "upside": {
+    "value": -0.0481004005835812,
+    "cell": "Val!B11",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B15",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 52307.895920241,
+     "cell": "Val!B13",
+     "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（INR crore）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流扣股利合計為正）",
+     "cell": "Val!B14",
+     "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    }
+   },
+   "scen": {
+    "values": [
+     2582.37154117119,
+     2437.77937207048,
+     2213.36964475865
+    ],
+    "cells": [
+     "Val!C82",
+     "Val!D82",
+     "Val!E82"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；INR）"
+   },
+   "sbc_dcf": {
+    "value": 1529.91180023737,
+    "cell": "Val!B103",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（INR；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     1792.5766499252,
+     1564.57171056218,
+     1197.92712989992
+    ],
+    "cells": [
+     "Val!C103",
+     "Val!D103",
+     "Val!E103"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（INR；12 個月後）"
+   },
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     1289.01446888482,
+     -2409.50390362488,
+     -7584.38187779402
+    ],
+    "cells": [
+     "Seg!K18",
+     "Seg!K52",
+     "Seg!K86"
+    ],
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（增量 − 侵蝕 − 推論成本；US$M）｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A31",
+    "file": "software_ai/tcs/dist/20261219_TCS個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜TCS 財報未列股份基礎給付費用（TCS FY26 Ind AS 合併財報（2026-04-09）tcs.com 投資人關係（Investor Relations → Financial Statements） 2025-26/q4/IND"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/tcs.json",
+    "generated": "2026-11-30",
+    "ccy": "INR",
+    "peers": [
+     "INFY",
+     "WIT",
+     "HCLTECH",
+     "ACN",
+     "CTSH",
+     "GIB"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.8619888954654487,
+    "psg_reading": 2.514655651455955,
+    "geo_base": 2.163853252633002,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.3505212934298174,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 1.3058134599099231,
+     "high": 3.8376920669393324,
+     "ps_only": 1.8619888954654487,
+     "psg_only": 2.514655651455955,
+     "ps_low": 1.5880597014925373,
+     "ps_high": 2.146690518783542,
+     "psg_low": 1.073730912307227,
+     "psg_high": 6.860737619969033
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "OMC": {
+   "folder": "omnicom",
+   "ticker": "OMC",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.html",
+    "name": "20261219_Omnicom個股模型_v0.1.html",
+    "date": "20261219",
+    "version": "v0.1",
+    "title": "Omnicom個股模型"
+   },
+   "xlsx": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+   "date": "2026-12-19",
+   "version": "v0.1",
+   "title": "Omnicom個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 86.290001,
+    "cell": "Val!B5",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "現價（US$）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 148.518878731206,
+    "cell": "Val!B8",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；US$）"
+   },
+   "comp": {
+    "value": 51.8326063123034,
+    "cell": "Val!B9",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿；情境加權；US$）"
+   },
+   "tp": {
+    "value": 100.175742521755,
+    "cell": "Val!B10",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；US$）"
+   },
+   "upside": {
+    "value": 0.160919473413317,
+    "cell": "Val!B11",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "估值評等（DCF 與 Comparable 加權，只看上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 10351.3254376496,
+     "cell": "Val!B13",
+     "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：基準情境 FY2027–FY2031 收支合計（US$M）"
+    },
+    "abc": null,
+    "verdict": null
+   },
+   "scen": {
+    "values": [
+     115.661275801934,
+     102.879244411178,
+     79.2832054627276
+    ],
+    "cells": [
+     "Val!C76",
+     "Val!D76",
+     "Val!E76"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
+   },
+   "sbc_dcf": {
+    "value": 154.982566002004,
+    "cell": "Val!B96",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
+   },
+   "sbc_abc": {
+    "values": [
+     186.561476435835,
+     160.484258548505,
+     112.40027047517
+    ],
+    "cells": [
+     "Val!C96",
+     "Val!D96",
+     "Val!E96"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）情境目標價（US$；12 個月後）"
+   },
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     1302.47413493815,
+     434.158044979384,
+     -868.316089958769
+    ],
+    "cells": [
+     "Seg!K10",
+     "Seg!K46",
+     "Seg!K82"
+    ],
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "label": "AI 淨效果之四：媒體與商務毛額增量（rm0 × u）｜FY2032E，情境 A／B／C（US$M）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A25",
+    "file": "software_ai/omnicom/dist/20261219_Omnicom個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）｜比例｜Derived｜2026 前三季股票薪酬 83.3 ÷ 營收 19,228.2＝0.43%（10-Q 現金流量表；FY2025 100.8÷17,271.9＝0.58%）；低於 15%，G13 延伸期收斂不適用"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/omnicom.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "WPP_L",
+     "PUB",
+     "DENTSU",
+     "HAVAS"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.5546166162604518,
+    "psg_reading": null,
+    "geo_base": 1.0,
+    "base_source": "兩條都取不到：1.00，列承重輸入",
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 10,
+     "psg": 0,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "sens": {
+     "low": null,
+     "high": null,
+     "ps_only": null,
+     "psg_only": null
+    },
+    "gaps": [
+     "PS 有效點 10 < 12",
+     "PSG 有效點 0 < 12"
+    ],
+    "groups": []
+   }
+  },
+  "3690": {
+   "folder": "meituan",
+   "ticker": "3690",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.html",
+    "name": "20261219_美團個股模型_v0.1.html",
+    "date": "20261219",
+    "version": "v0.1",
+    "title": "美團個股模型"
+   },
+   "xlsx": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+   "date": "2026-12-19",
+   "version": "v0.1",
+   "title": "美團個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 67.349998,
+    "cell": "Val!B9",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 136.71439309801,
+    "cell": "Val!B6",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 151.342873910638,
+    "cell": "Val!B7",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 144.028633504324,
+    "cell": "Val!B8",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 1.13850984085143,
+    "cell": "Val!B11",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "強力買進",
+    "cell": "Val!B14",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "強力買進",
+    "cell": "Val!B17",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 27269.2064637787,
+     "cell": "Val!B15",
+     "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬人民幣，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     195.669984177052,
+     146.253709455638,
+     87.9371309289673
+    ],
+    "cells": [
+     "Val!B99",
+     "Val!B100",
+     "Val!B101"
+    ],
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 174.334071421884,
+    "cell": "Recon!B42",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     7359.16323693853,
+     -2311.35201787285,
+     -15747.4107687539
+    ],
+    "cells": [
+     "Val!B107",
+     "Val!C107",
+     "Val!D107"
+    ],
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（經營利潤層，相對 FY2026）FY2032E：A／B／C（百萬人民幣）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A100",
+    "file": "software_ai/meituan/dist/20261219_美團個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（近四季；DCF 加回對照用，不進主模型）｜%｜Derived｜近四季股票薪酬 ÷ 營收（Q 頁）｜主模型已把股票薪酬計為費用（在未分配項目內）；Recon 並列加回讀數（G4 第 2 條）"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/meituan.json",
+    "generated": "2026-11-30",
+    "ccy": "HKD",
+    "peers": [
+     "BABA",
+     "PDD",
+     "JD",
+     "TCOM",
+     "TENCENT",
+     "KUAISHOU"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.8967674928046636,
+    "psg_reading": 1.3043004429553622,
+    "geo_base": 1.081505542331195,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.454446613442832,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.4941699590178358,
+     "high": 1.6953987010951637,
+     "ps_only": 0.8967674928046636,
+     "psg_only": 1.3043004429553622,
+     "ps_low": 0.5302782324058921,
+     "ps_high": 1.5725,
+     "psg_low": 0.4605204088573033,
+     "psg_high": 1.8279025473292008
+    },
+    "gaps": [
+     "同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）",
+     "同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "groups": []
+   }
   }
  },
  "unit_econ": {

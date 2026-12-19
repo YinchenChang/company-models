@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/meituan.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "meituan": {
+   "ticker": "MEITUAN",
+   "own_ps": 0.8822,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.57805,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "BABA": 1.3072,
+      "PDD": 1.8489,
+      "JD": 0.1797,
+      "TCOM": 2.6902,
+      "TENCENT": 3.2671,
+      "KUAISHOU": 0.559
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.665,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.05222222222222228,
+     "note": ""
+    }
+   }
+  }
+ }
+}

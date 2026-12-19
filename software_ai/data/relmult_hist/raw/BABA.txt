@@ -1,0 +1,21 @@
+# BABA USD millions; FY Mar (Apr-Mar); ADS (1 ADS = 8 ordinary shares); reports RMB, stockanalysis converts to USD; source https://stockanalysis.com/stocks/baba/financials/ratios/?period=quarterly ; fetched 2026-12-19 (page last checked 2026-12-15) ; 'Current' 2026-12-18 snapshot excluded ; series currency USD vs report CNY not in relmult_hist.py FX_CONV
+2026-09-30,267304,1.68
+2026-06-30,223745,1.45
+2026-03-31,291546,1.96
+2025-12-31,340625,2.34
+2025-09-30,415328,2.92
+2025-06-30,263697,1.89
+2025-03-31,305356,2.22
+2024-12-31,199855,1.49
+2024-09-30,251025,1.83
+2024-06-30,174109,1.33
+2024-03-31,181395,1.39
+2023-12-31,197141,1.51
+2023-09-30,220617,1.76
+2023-06-30,213855,1.73
+2023-03-31,262169,2.07
+2022-12-31,233221,1.86
+2022-09-30,211776,1.75
+2022-06-30,305515,2.40
+2022-03-31,292400,2.17
+2021-12-31,322029,2.45

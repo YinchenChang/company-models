@@ -94,6 +94,24 @@ ZM,ZM,USD,2026-12-18,88.0,Yahoo Finance 日線收盤（未還原股利、交易�
 ZOZO,3092.T,JPY,2026-12-18,1172.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 ZS,ZS,USD,2026-12-18,284.450012,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,
 SAP_DE,SAP.DE,EUR,2026-12-17,183.339996,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,報價中繼資料的最近成交價（日線缺當日，取 regularMarketPrice）
+TEP,TEP.PA,EUR,2026-12-18,60.98,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+TCS,TCS.NS,INR,2026-12-18,2540.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+OMC,OMC,USD,2026-12-18,86.290001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+MEITUAN,3690.HK,HKD,2026-12-18,67.349998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+CNXC,CNXC,USD,2026-12-18,29.16,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+G,G,USD,2026-12-18,42.880001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,Genpact
+EXLS,EXLS,USD,2026-12-18,44.59,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+TTEC,TTEC,USD,2026-12-18,3.94,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+WPP,WPP,USD,2026-12-18,25.440001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,美國 ADR；1 ADR＝5 股倫敦普通股（股數須以 ADR 等值計，營收換美元）
+WPP_L,WPP.L,GBp,2026-12-18,406.399994,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,倫敦普通股，單位便士（GBp）；P/S 計算須除以 100 換英鎊
+PUB,PUB.PA,EUR,2026-12-18,101.699997,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,Publicis Groupe
+DENTSU,4324.T,JPY,2026-12-18,3367.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,電通集團
+HAVAS,HAVAS.AS,EUR,2026-12-18,18.1,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+HCLTECH,HCLTECH.NS,INR,2026-12-18,1446.099976,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,
+BABA,BABA,USD,2026-12-18,83.639999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,美國 ADS；1 ADS＝8 股普通股
+PDD,PDD,USD,2026-12-18,87.510002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,美國 ADS；1 ADS＝4 股普通股
+JD,JD,USD,2026-12-18,26.27,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,美國 ADS；1 ADS＝2 股 A 類普通股
+TCOM,TCOM,USD,2026-12-18,42.43,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列）,美國 ADS；1 ADS＝1 股普通股
 FX_EURUSD,EURUSD=X,USD per EUR,2026-12-18,1.073065,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
 FX_USDJPY,JPY=X,JPY per USD,2026-12-18,161.496002,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
 FX_USDKRW,KRW=X,KRW per USD,2026-12-18,1338.800049,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562）,匯率
