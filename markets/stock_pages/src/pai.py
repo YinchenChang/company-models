@@ -798,7 +798,14 @@ def make(key, out_html, out_json):
                 continue
             v = N("表4", f"RevDCF：{a[:50]}", "RevDCF", f"B{j}")
             isp = bool(re.search(r"率|成長|年增|÷ 現價|重估|占|WACC", a)) and "百分點" not in a and abs(v) < 5 and "倍" not in a and "P/S（TTM" not in a and "÷ 同業" not in a
-            rrv.append([esc(short(a, 70)), pct(v, 1) if isp else fmt(v, 2 if abs(v) < 100 else 0) + (" 個百分點" if "百分點" in a else "")])
+            # 單位跟列名最後的括號走（2026-12-19 核對：「平移 1 個百分點對股權價值的影響（US$M）」是金額，不是百分點）
+            pp = a.rstrip().endswith(("（百分點）", "(百分點)"))
+            lp = (re.findall(r"（([^）]*)）", a) or [""])[-1]
+            un4 = lp.split("；")[-1].strip() if re.search(r"crore|US\$|EUR|€|HK\$|港元|港幣|人民幣|RMB|百萬|億|INR|JPY|KRW", lp) else ""
+            lb4 = short(a, 70)
+            if "股權價值" in lp:   # 「現價與 DCF 每股價值之差（股權價值；US$M）」是股權價值差，不是每股差
+                lb4 = lb4.replace("每股價值之差", "股權價值之差")
+            rrv.append([esc(lb4), pct(v, 1) if isp else fmt(v, 2 if abs(v) < 100 else 0) + (" 個百分點" if pp else (f" {un4}" if un4 and "每股" not in lp else ""))])
         if rrv:
             imp = [r for r in rrv if r[0].startswith("現價隱含")][:3]
             txt4 = (f"<b>以模型現價 {F(px)}（{pxd}）反推：</b>" + "；".join(f"{r[0]} {r[1]}" for r in imp) + "。") if imp else "模型 RevDCF 頁的反推結果見下表。"
@@ -877,7 +884,7 @@ def make(key, out_html, out_json):
     # ── 8 對帳 ──
     rr8 = []
     H8 = {"m": "B", "cs": ["C"], "c2": {}, "n": "E"}   # 預設版式：項目｜模型｜對照｜差距｜說明
-    HW = r"^(本模型|模型|情境 ?B|情境 ?A|年度|指引|公司|共識|對照|差|說明|實績|市場|標記|來源)"
+    HW = r"^(本模型|模型|情境 ?B|情境 ?A|年度|指引|參照|公司|共識|對照|差|說明|實績|市場|標記|來源)"
     for j in range(3, max(s.idx["Recon"]) + 1):
         a = lab(s, "Recon", j)
         if a and (a.startswith("反解") or re.match(r"^\d+[.．、]\s*反解", a)):
@@ -886,9 +893,9 @@ def make(key, out_html, out_json):
         hs = {cc: str(v).strip() for cc, v in row.items() if cc in "BCDEFGH" and isinstance(v, str) and re.match(HW, str(v).strip())}
         if len(hs) >= 2:   # 表頭列：依欄名找模型、對照、說明欄
             g = lambda pat: next((cc for cc, h in sorted(hs.items()) if re.match(pat, h)), None)
-            cs = [cc for pat in (r"^(指引低|指引下緣)", r"^(指引|公司)", r"^共識(?!口徑)", r"^(對照|實績|市場)") for cc, h in sorted(hs.items()) if re.match(pat, h)]
-            hi = g(r"^(指引高|指引上緣)")
-            H8 = {"m": g(r"^(本模型|模型|情境 ?B)"), "cs": list(dict.fromkeys(cs)), "c2": {cc: hi for cc in cs if re.match(r"^(指引低|指引下緣)", hs[cc])} if hi else {}, "n": g(r"^說明")}
+            cs = [cc for pat in (r"^(指引低|指引下緣|參照低)", r"^(指引|參照|公司)", r"^共識(?!口徑)", r"^(對照|實績|市場)") for cc, h in sorted(hs.items()) if re.match(pat, h)]
+            hi = g(r"^(指引高|指引上緣|參照高)")
+            H8 = {"m": g(r"^(本模型|模型|情境 ?B)"), "cs": list(dict.fromkeys(cs)), "c2": {cc: hi for cc in cs if re.match(r"^(指引低|指引下緣|參照低)", hs[cc])} if hi else {}, "n": g(r"^說明")}
             continue
         if not a or (notp and "目標價" in a) or not H8["m"] or not H8["cs"]:
             continue

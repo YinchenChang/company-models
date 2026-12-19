@@ -41,4 +41,10 @@ IPG 對價,8893.5,US$M,2025-11-26,,https://www.sec.gov/Archives/edgar/data/29989
 合併綜效目標,900,US$M,2026,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
 合併綜效目標,1300,US$M,2027,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
 合併綜效目標,1500,US$M,2028,公司目標,8-K 2026-02-18 Ex.99.2 Q4 2025 法說簡報（SEC 0000029989-26-000002） p.5,2026-12-18,Interested-party,公司目標
-Beta,0.69,—,2026-12-18,期間未載明,Fox Business OMC 報價頁 Key Data,2026-12-18,Verified,單一來源
+Beta,0.69,—,2026-12-18,期間未載明,Fox Business OMC 報價頁 Key Data,2026-12-18,Verified,第一來源
+Beta,0.70,—,2026-10-26,5 年（Beta (5Y)）,https://stockanalysis.com/stocks/omc/statistics/,2026-12-19,Verified,第二來源
+賣方共識 FY2026 營收,26000,US$M,FY2026,平均（25.8B–26.2B）,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2026 EPS,10.18,US$/股,FY2026,9 家平均；多為調整後 EPS,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2027 營收,25190,US$M,FY2027,摘要欄,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方共識 FY2027 EPS,11.20,US$/股,FY2027,摘要欄；調整後口徑,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估
+賣方平均目標價,101.17,US$/股,2026-10-26,13 家平均（中位 100、77–130）,https://stockanalysis.com/stocks/omc/forecast/（S&P Global；頁面更新 2026-10-26）,2026-12-19,Interested-party,賣方預估

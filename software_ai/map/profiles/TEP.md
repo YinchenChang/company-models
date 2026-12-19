@@ -93,7 +93,7 @@ FY2025 合併營收 10,209 百萬歐元 [本專案：research_teleperformance.md
 - 2026-07-30｜2026 上半年業績：營收 4,883 百萬歐元（同口徑 −1.7%）、經常性 EBITA 率 13.6%、淨自由現金流 243 百萬歐元｜營收轉負但利益率守住 [本專案：research_teleperformance.md (3)、(6)]
 
 ## 需要觀察的事項
-- 經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性 0.95）；跌破 13% 代表成本留在公司，模型需重估 [本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx README!A22]｜2027-02-25 年度業績
+- 經常性 EBITA 率｜模型最承重的假設是被替代工時的成本能一起消失（成本彈性基準 0.85，區間 0.65–1.0；2026 年利益率持平含效率計畫節省，與 0.67–0.95 都相容）；跌破 13% 代表成本留在公司，模型需重估 [本專案：teleperformance/README.md 合理性關卡；20261219_Teleperformance個股模型_v0.1.xlsx In 頁 cs、README!A22]｜2027-02-25 年度業績
 - Core 扣除信任與安全的同口徑成長｜轉負代表 AI 侵蝕擴散到一般客服量；2026 第三季 +2.9% [本專案：README!A22]｜同上
 - 2027 指引與 2028 目標｜同口徑是否回正、2028 目標（同口徑 +4%～+6%、EBITA 率約 15.5%）下修幅度 [本專案：research_teleperformance.md (4)]｜2027 上半年
 - Specialized 口譯量｜機器口譯替代 LanguageLine 的速度，前九月同口徑 −3.6% [本專案：research_teleperformance.md；facts_teleperformance.csv]｜每季營收公告

@@ -10,14 +10,14 @@
   "page": "Teleperformance",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 157.638638487047,
+  "value": 116.057344017544,
   "source": "Val!B10"
  },
  {
   "page": "Teleperformance",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 214.492710527358,
+  "value": 131.330121588352,
   "source": "Val!B8"
  },
  {
@@ -52,77 +52,77 @@
   "page": "Teleperformance",
   "fig": "對帳",
   "label": "入不敷出判定用合計（情境 B）",
-  "value": 2886.72541955011,
+  "value": 2316.06059912298,
   "source": "Val!B13"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 216.484654016003,
-  "source": "Val!C77"
+  "value": 170.871301464299,
+  "source": "Val!C81"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 171.734435373711,
-  "source": "Val!D77"
+  "value": 125.274083566949,
+  "source": "Val!D81"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 70.6010291847623,
-  "source": "Val!E77"
+  "value": 42.8099074719775,
+  "source": "Val!E81"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 329.042957614621,
-  "source": "Val!C44"
+  "value": 237.816252511214,
+  "source": "Val!C47"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 242.288254041375,
-  "source": "Val!D44"
+  "value": 149.367550427851,
+  "source": "Val!D47"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 44.3513764120593,
-  "source": "Val!E44"
+  "value": -11.2308670135102,
+  "source": "Val!E47"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
   "value": 103.926350417385,
-  "source": "Val!C51"
+  "source": "Val!C54"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
   "value": 101.180616706047,
-  "source": "Val!D51"
+  "source": "Val!D54"
  },
  {
   "page": "Teleperformance",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
   "value": 96.8506819574653,
-  "source": "Val!E51"
+  "source": "Val!E54"
  },
  {
   "page": "Teleperformance",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 1.5850875448843391,
+  "value": 0.9032034112421121,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -234,49 +234,49 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 1003.31700791002,
+  "value": 958.76721797602,
   "source": "PL!F127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1121.58165926192,
+  "value": 1041.13220130103,
   "source": "PL!G127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1147.09566989979,
+  "value": 1028.68998826299,
   "source": "PL!H127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1180.91506834403,
+  "value": 1022.40616694773,
   "source": "PL!I127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1224.1249368658,
+  "value": 1023.27180497057,
   "source": "PL!J127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2031",
-  "value": 1277.84403109919,
+  "value": 1032.30793578119,
   "source": "PL!K127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2032",
-  "value": 1343.22929995024,
+  "value": 1050.56994047203,
   "source": "PL!L127"
  },
  {
@@ -304,49 +304,49 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2026",
-  "value": 527.755075616115,
+  "value": 496.124724762974,
   "source": "PL!F139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2027",
-  "value": 611.722978075966,
+  "value": 554.60386292373,
   "source": "PL!G139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2028",
-  "value": 629.837925628849,
+  "value": 545.76989166672,
   "source": "PL!H139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2029",
-  "value": 653.849698524258,
+  "value": 541.308378532888,
   "source": "PL!I139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2030",
-  "value": 684.528705174721,
+  "value": 541.922981529102,
   "source": "PL!J139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2031",
-  "value": 722.669262080424,
+  "value": 548.338634404647,
   "source": "PL!K139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利 FY2032",
-  "value": 769.092802964673,
+  "value": 561.304657735144,
   "source": "PL!L139"
  },
  {
@@ -374,49 +374,49 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2026",
-  "value": 9.036901979728,
+  "value": 8.49528638292764,
   "source": "PL!F24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2027",
-  "value": 10.5805136653516,
+  "value": 9.59256716002023,
   "source": "PL!G24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2028",
-  "value": 11.0038730607034,
+  "value": 9.53512382135175,
   "source": "PL!H24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2029",
-  "value": 11.5387694737187,
+  "value": 9.55270394431743,
   "source": "PL!I24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2030",
-  "value": 12.2021971941392,
+  "value": 9.66015162646265,
   "source": "PL!J24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2031",
-  "value": 13.0122009868157,
+  "value": 9.87324754780462,
   "source": "PL!K24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS FY2032",
-  "value": 13.9879713018036,
+  "value": 10.2087984879095,
   "source": "PL!L24"
  },
  {
@@ -444,1281 +444,1435 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.100797207342697,
+  "value": 0.0963215586916244,
   "source": "PL!F18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.112316621052635,
+  "value": 0.104260309495588,
   "source": "PL!G18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.114338057626108,
+  "value": 0.10253583745782,
   "source": "PL!H18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.116979878482432,
+  "value": 0.101278197200878,
   "source": "PL!I18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.120307179634203,
+  "value": 0.100567304159661,
   "source": "PL!J18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2031",
-  "value": 0.12437667322391,
+  "value": 0.100477854628833,
   "source": "PL!K18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2032",
-  "value": 0.129235156090149,
+  "value": 0.101077731289476,
   "source": "PL!L18"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
   "label": "敏感度：評價股數（2026 上半年稀釋加權；淨利 216 ÷ 稀釋 EPS 3.70）",
-  "value": 158.428289427992,
+  "value": 116.582860236248,
   "source": "Sens!D10"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：評價股數（2026 上半年稀釋加權；淨利 216 ÷ 稀釋 EPS 3.70）",
-  "value": 0.00500924740611786,
+  "value": 0.00452807379966225,
   "source": "Sens!E10"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
   "label": "敏感度：評價股數（2026 上半年稀釋加權；淨利 216 ÷ 稀釋 EPS 3.70）",
-  "value": 153.067525231849,
+  "value": 113.010327331936,
   "source": "Sens!D11"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：評價股數（2026 上半年稀釋加權；淨利 216 ÷ 稀釋 EPS 3.70）",
-  "value": -0.0289974164904592,
+  "value": -0.0262544064867378,
   "source": "Sens!E11"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
   "label": "敏感度：無風險利率（法國 10 年期公債）",
-  "value": 178.585347543925,
+  "value": 127.595953812433,
   "source": "Sens!D12"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（法國 10 年期公債）",
-  "value": 0.13287801301709,
+  "value": 0.099421625512514,
   "source": "Sens!E12"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
   "label": "敏感度：無風險利率（法國 10 年期公債）",
-  "value": 142.531976155162,
+  "value": 107.290739962595,
   "source": "Sens!D13"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：無風險利率（法國 10 年期公債）",
-  "value": -0.0958309617291331,
+  "value": -0.0755368316340546,
   "source": "Sens!E13"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 164.042425537679,
+  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後再依現行槓桿重新加槓桿）",
+  "value": 121.475208273772,
   "source": "Sens!D14"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 0.0406232070518573,
+  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後再依現行槓桿重新加槓桿）",
+  "value": 0.0466826490136569,
   "source": "Sens!E14"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": 148.236625961751,
+  "label": "敏感度：Beta（5 年，單一來源；Blume 調整後再依現行槓桿重新加槓桿）",
+  "value": 111.891309911124,
   "source": "Sens!D15"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後用）",
-  "value": -0.0596428173671925,
+  "label": "敏感度相對基準：Beta（5 年，單一來源；Blume 調整後再依現行槓桿重新加槓桿）",
+  "value": -0.0358963419479081,
   "source": "Sens!E15"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬",
-  "value": 164.180937034771,
+  "label": "敏感度：β 回歸期間的代表性 D/E（去槓桿用；債務 ÷ 股權市值）",
+  "value": 113.130397240817,
   "source": "Sens!D16"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬",
-  "value": 0.0415018716890387,
+  "label": "敏感度相對基準：β 回歸期間的代表性 D/E（去槓桿用；債務 ÷ 股權市值）",
+  "value": -0.0252198325018045,
   "source": "Sens!E16"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：股權風險溢酬",
-  "value": 151.749935324588,
+  "label": "敏感度：β 回歸期間的代表性 D/E（去槓桿用；債務 ÷ 股權市值）",
+  "value": 118.592702668968,
   "source": "Sens!D17"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：股權風險溢酬",
-  "value": -0.0373557093551192,
+  "label": "敏感度相對基準：β 回歸期間的代表性 D/E（去槓桿用；債務 ÷ 股權市值）",
+  "value": 0.0218457407662285,
   "source": "Sens!E17"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 167.67384806878,
+  "label": "敏感度：β 是否依現行 D/E 重新加槓桿（1＝Hamada 重新加槓桿；0＝只用 Blume 調整，v0.",
+  "value": 125.445202289333,
   "source": "Sens!D18"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": 0.0636595804052049,
+  "label": "敏感度相對基準：β 是否依現行 D/E 重新加槓桿（1＝Hamada 重新加槓桿；0＝只用 Blume 調整，v0.",
+  "value": 0.0808898252089081,
   "source": "Sens!E18"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：稅前債務信用利差（相對 rf）",
-  "value": 141.354085592826,
+  "label": "敏感度：股權風險溢酬",
+  "value": 121.593760423931,
   "source": "Sens!D19"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
-  "value": -0.103303054698477,
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.047704145336553,
   "source": "Sens!E19"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
-  "value": 184.691229632878,
+  "label": "敏感度：股權風險溢酬",
+  "value": 111.179357070708,
   "source": "Sens!D20"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
-  "value": 0.171611423477589,
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0420308338789692,
   "source": "Sens!E20"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
-  "value": 138.562347822667,
+  "label": "敏感度：稅前債務信用利差（相對 rf）",
+  "value": 121.700952056763,
   "source": "Sens!D21"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
-  "value": -0.12101278498385,
+  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
+  "value": 0.0486277545552494,
   "source": "Sens!E21"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：永續價值改用 FCFF×(1+g)÷(WACC−g) 替代法（1＝替代法；0＝規格 NOPAT 法）",
-  "value": 157.638638487047,
+  "label": "敏感度：稅前債務信用利差（相對 rf）",
+  "value": 111.048479098541,
   "source": "Sens!D22"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務信用利差（相對 rf）",
+  "value": -0.0431585347864379,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
+  "value": 130.938625851198,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
+  "value": 0.12822352570299,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
+  "value": 104.903270253184,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 平移（敏感度 ±1 個百分點；DCF 規格第 4 節）",
+  "value": -0.0961082976590749,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：永續價值改用 FCFF×(1+g)÷(WACC−g) 替代法（1＝替代法；0＝規格 NOPAT 法）",
+  "value": 116.057344017544,
+  "source": "Sens!D25"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：永續價值改用 FCFF×(1+g)÷(WACC−g) 替代法（1＝替代法；0＝規格 NOPAT 法）",
   "value": 0.0,
-  "source": "Sens!E22"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：是否設延伸期 FY2033–FY2037（1＝設；0＝終值直接接 FY2032 年底）",
-  "value": 166.249052502767,
-  "source": "Sens!D23"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037（1＝設；0＝終值直接接 FY2032 年底）",
-  "value": 0.054621215321063,
-  "source": "Sens!E23"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：延伸期 AI 自動化與口譯侵蝕是否依 FY2026–FY2032 斜率持續（1＝持續；0＝停在 FY",
-  "value": 177.999593340595,
-  "source": "Sens!D24"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：延伸期 AI 自動化與口譯侵蝕是否依 FY2026–FY2032 斜率持續（1＝持續；0＝停在 FY",
-  "value": 0.129162209525308,
-  "source": "Sens!E24"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：延伸期資本支出是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 比率）",
-  "value": 167.241803911336,
-  "source": "Sens!D25"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：延伸期資本支出是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 比率）",
-  "value": 0.0609188554053535,
   "source": "Sens!E25"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：永續成長率",
-  "value": 159.370440086786,
+  "label": "敏感度：是否設延伸期 FY2033–FY2037（1＝設；0＝終值直接接 FY2032 年底）",
+  "value": 116.287817539106,
   "source": "Sens!D26"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率",
-  "value": 0.0109858954401048,
+  "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037（1＝設；0＝終值直接接 FY2032 年底）",
+  "value": 0.00198585900369563,
   "source": "Sens!E26"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：永續成長率",
-  "value": 155.906836887308,
+  "label": "敏感度：延伸期 AI 自動化與口譯侵蝕是否依 FY2026–FY2032 斜率持續（1＝持續；0＝停在 FY",
+  "value": 124.358639375523,
   "source": "Sens!D27"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：永續成長率",
-  "value": -0.0109858954401025,
+  "label": "敏感度相對基準：延伸期 AI 自動化與口譯侵蝕是否依 FY2026–FY2032 斜率持續（1＝持續；0＝停在 FY",
+  "value": 0.0715275317408985,
   "source": "Sens!E27"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 109.216489038502,
+  "label": "敏感度：延伸期自動化是否一路走到上限 a_max（1＝FY2037 線性走到 a_max 再接永續；0＝依 ",
+  "value": 90.9146581938719,
   "source": "Sens!D28"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": -0.307171832447181,
+  "label": "敏感度相對基準：延伸期自動化是否一路走到上限 a_max（1＝FY2037 線性走到 a_max 再接永續；0＝依 ",
+  "value": -0.216640196589982,
   "source": "Sens!E28"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：RONIC 減 WACC 的利差",
-  "value": 180.981696829038,
+  "label": "敏感度：延伸期資本支出是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 比率）",
+  "value": 122.589293921532,
   "source": "Sens!D29"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
-  "value": 0.148079548047538,
+  "label": "敏感度相對基準：延伸期資本支出是否走到終值隱含再投資水準（1＝是；0＝維持 FY2032 比率）",
+  "value": 0.0562820901967294,
   "source": "Sens!E29"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 161.196432070518,
+  "label": "敏感度：永續成長率",
+  "value": 117.111408931013,
   "source": "Sens!D30"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": 0.0225692991110396,
+  "label": "敏感度相對基準：永續成長率",
+  "value": 0.00908227671753292,
   "source": "Sens!E30"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：稅率（NOPAT 與損益）",
-  "value": 151.465795966845,
+  "label": "敏感度：永續成長率",
+  "value": 115.003279104075,
   "source": "Sens!D31"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
-  "value": -0.0391581821528422,
+  "label": "敏感度相對基準：永續成長率",
+  "value": -0.00908227671752859,
   "source": "Sens!E31"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 134.897009670922,
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 99.8712906522626,
   "source": "Sens!D32"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": -0.144264306228409,
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": -0.139465998488078,
   "source": "Sens!E32"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：DCF 權重（其餘為 Comparable）",
-  "value": 180.380267303171,
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 124.958429746085,
   "source": "Sens!D33"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
-  "value": 0.144264306228405,
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": 0.076695583583196,
   "source": "Sens!E33"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 132.171458321277,
+  "label": "敏感度：稅率（NOPAT 與損益）",
+  "value": 118.369512490707,
   "source": "Sens!D34"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": -0.161554174853283,
+  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
+  "value": 0.0199226381814641,
   "source": "Sens!E34"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 203.783857864694,
+  "label": "敏感度：稅率（NOPAT 與損益）",
+  "value": 112.050733071604,
   "source": "Sens!D35"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
-  "value": 0.292727847820374,
+  "label": "敏感度相對基準：稅率（NOPAT 與損益）",
+  "value": -0.0345226834187598,
   "source": "Sens!E35"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：坐席計費利用率（計費工時占可用工時）",
-  "value": 158.400591156776,
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 109.948232989221,
   "source": "Sens!D36"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：坐席計費利用率（計費工時占可用工時）",
-  "value": 0.00483354003207648,
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": -0.0526387285530098,
   "source": "Sens!E36"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：坐席計費利用率（計費工時占可用工時）",
-  "value": 157.105271618237,
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 122.166455045867,
   "source": "Sens!D37"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：坐席計費利用率（計費工時占可用工時）",
-  "value": -0.00338347802244976,
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": 0.0526387285530139,
   "source": "Sens!E37"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每人年可用工時",
-  "value": 157.97951204982,
+  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 90.5901638517741,
   "source": "Sens!D38"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每人年可用工時",
-  "value": 0.00216237317224222,
+  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": -0.21943617942799,
   "source": "Sens!E38"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每人年可用工時",
-  "value": 157.297764924273,
+  "label": "敏感度：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 162.202563395191,
   "source": "Sens!D39"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每人年可用工時",
-  "value": -0.00216237317224632,
+  "label": "敏感度相對基準：Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）",
+  "value": 0.397607060270755,
   "source": "Sens!E39"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 前坐席工時年增（客戶外包量）",
-  "value": 142.991491776191,
+  "label": "敏感度：坐席計費利用率（計費工時占可用工時）",
+  "value": 116.66454987815,
   "source": "Sens!D40"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前坐席工時年增（客戶外包量）",
-  "value": -0.0929159681372114,
+  "label": "敏感度相對基準：坐席計費利用率（計費工時占可用工時）",
+  "value": 0.00523194689441153,
   "source": "Sens!E40"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 前坐席工時年增（客戶外包量）",
-  "value": 174.322232934163,
+  "label": "敏感度：坐席計費利用率（計費工時占可用工時）",
+  "value": 115.632299915119,
   "source": "Sens!D41"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前坐席工時年增（客戶外包量）",
-  "value": 0.105834423636481,
+  "label": "敏感度相對基準：坐席計費利用率（計費工時占可用工時）",
+  "value": -0.00366236282609134,
   "source": "Sens!E41"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 前每工時價格成長（含工資轉嫁）",
-  "value": 142.426828806429,
+  "label": "敏感度：每人年可用工時",
+  "value": 116.328988744657,
   "source": "Sens!D42"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前每工時價格成長（含工資轉嫁）",
-  "value": -0.096497976807049,
+  "label": "敏感度相對基準：每人年可用工時",
+  "value": 0.00234060782118339,
   "source": "Sens!E42"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 前每工時價格成長（含工資轉嫁）",
-  "value": 174.995291383571,
+  "label": "敏感度：每人年可用工時",
+  "value": 115.78569929043,
   "source": "Sens!D43"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 前每工時價格成長（含工資轉嫁）",
-  "value": 0.110104052300289,
+  "label": "敏感度相對基準：每人年可用工時",
+  "value": -0.00234060782118783,
   "source": "Sens!E43"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
-  "value": 156.037008632056,
+  "label": "敏感度：AI 前坐席工時年增（客戶外包量）",
+  "value": 106.560393299315,
   "source": "Sens!D44"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
-  "value": -0.0101601350427956,
+  "label": "敏感度相對基準：AI 前坐席工時年增（客戶外包量）",
+  "value": -0.0818298126553125,
   "source": "Sens!E44"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
-  "value": 160.041083269533,
+  "label": "敏感度：AI 前坐席工時年增（客戶外包量）",
+  "value": 126.77202829212,
   "source": "Sens!D45"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
-  "value": 0.0152402025641929,
+  "label": "敏感度相對基準：AI 前坐席工時年增（客戶外包量）",
+  "value": 0.0923223288046,
   "source": "Sens!E45"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
-  "value": 157.293397878583,
+  "label": "敏感度：AI 前每工時價格成長（含工資轉嫁）",
+  "value": 106.117263004745,
   "source": "Sens!D46"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
-  "value": -0.00219007606115673,
+  "label": "敏感度相對基準：AI 前每工時價格成長（含工資轉嫁）",
+  "value": -0.0856480138929956,
   "source": "Sens!E46"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
-  "value": 157.97716712684,
+  "label": "敏感度：AI 前每工時價格成長（含工資轉嫁）",
+  "value": 127.293016652577,
   "source": "Sens!D47"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
-  "value": 0.00214749786627344,
+  "label": "敏感度相對基準：AI 前每工時價格成長（含工資轉嫁）",
+  "value": 0.0968113886298725,
   "source": "Sens!E47"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：價格保留率 FY2026（情境共同）",
-  "value": 155.907818234502,
+  "label": "敏感度：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
+  "value": 114.813376594776,
   "source": "Sens!D48"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格保留率 FY2026（情境共同）",
-  "value": -0.0109796701440493,
+  "label": "敏感度相對基準：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
+  "value": -0.0107185584272866,
   "source": "Sens!E48"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：價格保留率 FY2026（情境共同）",
-  "value": 160.234868865864,
+  "label": "敏感度：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
+  "value": 117.923295151695,
   "source": "Sens!D49"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格保留率 FY2026（情境共同）",
-  "value": 0.0164695052160737,
+  "label": "敏感度相對基準：FY2026 匯率與範圍對報表營收的影響（只在 FY2026）",
+  "value": 0.0160778376409267,
   "source": "Sens!E49"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
-  "value": 157.341163545095,
+  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
+  "value": 116.769835196937,
   "source": "Sens!D50"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
-  "value": -0.00188706870857858,
+  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
+  "value": 0.00613913049126413,
   "source": "Sens!E50"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
-  "value": 158.23358837095,
+  "label": "敏感度：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
+  "value": 115.337487042945,
   "source": "Sens!D51"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
-  "value": 0.00377413741715404,
+  "label": "敏感度相對基準：AI 自動化工時占比 FY2026（相對 FY2025 基期；情境共同）",
+  "value": -0.00620259735127093,
   "source": "Sens!E51"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Specialized Services AI 前年增",
-  "value": 151.971476912017,
+  "label": "敏感度：價格保留率 FY2026（情境共同）",
+  "value": 114.337557822601,
   "source": "Sens!D52"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Specialized Services AI 前年增",
-  "value": -0.03595033317606,
+  "label": "敏感度相對基準：價格保留率 FY2026（情境共同）",
+  "value": -0.0148184176494922,
   "source": "Sens!E52"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Specialized Services AI 前年增",
-  "value": 164.260195602919,
+  "label": "敏感度：價格保留率 FY2026（情境共同）",
+  "value": 118.637023309959,
   "source": "Sens!D53"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Specialized Services AI 前年增",
-  "value": 0.0420046581182334,
+  "label": "敏感度相對基準：價格保留率 FY2026（情境共同）",
+  "value": 0.0222276264742478,
   "source": "Sens!E53"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
-  "value": 157.730023429123,
+  "label": "敏感度：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
+  "value": 115.761108265226,
   "source": "Sens!D54"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
-  "value": 0.000579711566613739,
+  "label": "敏感度相對基準：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
+  "value": -0.00255249467257301,
   "source": "Sens!E54"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
-  "value": 157.546918638152,
+  "label": "敏感度：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
+  "value": 116.64981552218,
   "source": "Sens!D55"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
-  "value": -0.000581836089014187,
+  "label": "敏感度相對基準：AI 新服務營收占 AI 前營收 FY2026（情境共同）",
+  "value": 0.00510498934515247,
   "source": "Sens!E55"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）",
-  "value": 160.848835919331,
+  "label": "敏感度：Specialized Services AI 前年增",
+  "value": 111.823318472403,
   "source": "Sens!D56"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）",
-  "value": 0.0203642803762731,
+  "label": "敏感度相對基準：Specialized Services AI 前年增",
+  "value": -0.0364821854315459,
   "source": "Sens!E56"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）（上界：只動成本一",
-  "value": 132.698183914442,
+  "label": "敏感度：Specialized Services AI 前年增",
+  "value": 120.935472282016,
   "source": "Sens!D57"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）（上界：只動成本一",
-  "value": -0.158212826575854,
+  "label": "敏感度相對基準：Specialized Services AI 前年增",
+  "value": 0.0420320515325152,
   "source": "Sens!E57"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每件推論成本逐年變動（FY2027 起）",
-  "value": 162.617612189449,
+  "label": "敏感度：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
+  "value": 116.378934091716,
   "source": "Sens!D58"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每件推論成本逐年變動（FY2027 起）",
-  "value": 0.031584729164045,
+  "label": "敏感度相對基準：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
+  "value": 0.0027709584162432,
   "source": "Sens!E58"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
-  "value": 170.086039593973,
+  "label": "敏感度：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
+  "value": 115.735385591485,
   "source": "Sens!D59"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
-  "value": 0.0789616126248705,
+  "label": "敏感度相對基準：Specialized AI 侵蝕占比 FY2026（機器口譯替代；情境共同）",
+  "value": -0.00277413229454992,
   "source": "Sens!E59"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
-  "value": 138.967536826658,
+  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）",
+  "value": 118.558641985694,
   "source": "Sens!D60"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
-  "value": -0.118442418937303,
+  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）",
+  "value": 0.0215522592673854,
   "source": "Sens!E60"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 120.569583402786,
+  "label": "敏感度：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）（上界：只動成本一",
+  "value": 95.6169811159572,
   "source": "Sens!D61"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": -0.235152088599819,
+  "label": "敏感度相對基準：每成功任務推論成本（Sol 層級市場價；Terra 為低、Astra 為高；美元）（上界：只動成本一",
+  "value": -0.176122959512986,
   "source": "Sens!E61"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 170.530962180765,
+  "label": "敏感度：每件推論成本逐年變動（FY2027 起）",
+  "value": 119.829613946022,
   "source": "Sens!D62"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
-  "value": 0.0817840335177567,
+  "label": "敏感度相對基準：每件推論成本逐年變動（FY2027 起）",
+  "value": 0.03250350040673,
   "source": "Sens!E62"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Core 成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 173.806754361747,
+  "label": "敏感度：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
+  "value": 126.191779482827,
   "source": "Sens!D63"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Core 成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 0.102564422211936,
+  "label": "敏感度相對基準：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
+  "value": 0.0873226554603153,
   "source": "Sens!E63"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Core 成本率（不含推論）逐年變動（FY2027 起）",
-  "value": 141.470522612347,
+  "label": "敏感度：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
+  "value": 100.778664936641,
   "source": "Sens!D64"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Core 成本率（不含推論）逐年變動（FY2027 起）",
-  "value": -0.102564422211934,
+  "label": "敏感度相對基準：AI 方案交付成本占保留營收比例（AI 平台授權、整合與監管人力；不含推論）",
+  "value": -0.131647671332141,
   "source": "Sens!E64"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：控股（Holdings）EBITA（每年）",
-  "value": 155.46974212518,
+  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": 76.6840589099866,
   "source": "Sens!D65"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：控股（Holdings）EBITA（每年）",
-  "value": -0.0137586595690182,
+  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": -0.339257161542533,
   "source": "Sens!E65"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：控股（Holdings）EBITA（每年）",
-  "value": 159.807534848914,
+  "label": "敏感度：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": 148.320512779159,
   "source": "Sens!D66"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：控股（Holdings）EBITA（每年）",
-  "value": 0.0137586595690207,
+  "label": "敏感度相對基準：自動化工時省下的交付成本比例（相對交付成本全額）",
+  "value": 0.277993340574279,
   "source": "Sens!E66"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Core 中 EMEA-APAC 營收占比逐年變動",
-  "value": 157.638638487047,
+  "label": "敏感度：Core 成本率（不含推論）逐年變動（FY2027 起）",
+  "value": 129.604858762606,
   "source": "Sens!D67"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：Core 中 EMEA-APAC 營收占比逐年變動",
-  "value": 0.0,
+  "label": "敏感度相對基準：Core 成本率（不含推論）逐年變動（FY2027 起）",
+  "value": 0.116731214726182,
   "source": "Sens!E67"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：Core 中 EMEA-APAC 營收占比逐年變動",
-  "value": 157.638638487047,
+  "label": "敏感度：Core 成本率（不含推論）逐年變動（FY2027 起）",
+  "value": 102.395186138172,
   "source": "Sens!D68"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Core 成本率（不含推論）逐年變動（FY2027 起）",
+  "value": -0.117719029286992,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：控股（Holdings）EBITA（每年）",
+  "value": 114.223208392793,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：控股（Holdings）EBITA（每年）",
+  "value": -0.0158037015259759,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：控股（Holdings）EBITA（每年）",
+  "value": 117.889424182263,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：控股（Holdings）EBITA（每年）",
+  "value": 0.015785990798155,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：Core 中 EMEA-APAC 營收占比逐年變動",
+  "value": 116.057344017544,
+  "source": "Sens!D71"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
   "label": "敏感度相對基準：Core 中 EMEA-APAC 營收占比逐年變動",
   "value": 0.0,
-  "source": "Sens!E68"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
-  "value": 162.660951491563,
-  "source": "Sens!D69"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
-  "value": 0.0318596573322274,
-  "source": "Sens!E69"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
-  "value": 155.964534152208,
-  "source": "Sens!D70"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
-  "value": -0.0106198857774098,
-  "source": "Sens!E70"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖1",
-  "label": "敏感度：收購無形資產攤銷逐年遞減（FY2027 起）",
-  "value": 148.524851545828,
-  "source": "Sens!D71"
- },
- {
-  "page": "Teleperformance",
-  "fig": "圖3",
-  "label": "敏感度相對基準：收購無形資產攤銷逐年遞減（FY2027 起）",
-  "value": -0.0578144230925193,
   "source": "Sens!E71"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：收購無形資產攤銷逐年遞減（FY2027 起）",
-  "value": 160.252923784336,
+  "label": "敏感度：Core 中 EMEA-APAC 營收占比逐年變動",
+  "value": 116.057344017544,
   "source": "Sens!D72"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：收購無形資產攤銷逐年遞減（FY2027 起）",
-  "value": 0.0165840388015277,
+  "label": "敏感度相對基準：Core 中 EMEA-APAC 營收占比逐年變動",
+  "value": 0.0,
   "source": "Sens!E72"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 非經常費用（重組，Future Forward）",
-  "value": 157.7703259742,
+  "label": "敏感度：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
+  "value": 120.317156206469,
   "source": "Sens!D73"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 非經常費用（重組，Future Forward）",
-  "value": 0.000835375694798302,
+  "label": "敏感度相對基準：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
+  "value": 0.0367043742469353,
   "source": "Sens!E73"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 非經常費用（重組，Future Forward）",
-  "value": 157.506950999894,
+  "label": "敏感度：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
+  "value": 114.633710634785,
   "source": "Sens!D74"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 非經常費用（重組，Future Forward）",
-  "value": -0.000835375694796081,
+  "label": "敏感度相對基準：股票薪酬占營收（EBITA 不含、營業利益內扣除）",
+  "value": -0.0122666376247896,
   "source": "Sens!E74"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年非經常費用（重組與其他）",
-  "value": 162.088161337947,
+  "label": "敏感度：收購無形資產攤銷逐年遞減（FY2027 起）",
+  "value": 110.367236998704,
   "source": "Sens!D75"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年非經常費用（重組與其他）",
-  "value": 0.0282260928767526,
+  "label": "敏感度相對基準：收購無形資產攤銷逐年遞減（FY2027 起）",
+  "value": -0.0490284097659482,
   "source": "Sens!E75"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年非經常費用（重組與其他）",
-  "value": 150.964354210696,
+  "label": "敏感度：收購無形資產攤銷逐年遞減（FY2027 起）",
+  "value": 117.515155108989,
   "source": "Sens!D76"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年非經常費用（重組與其他）",
-  "value": -0.0423391393151321,
+  "label": "敏感度相對基準：收購無形資產攤銷逐年遞減（FY2027 起）",
+  "value": 0.0125611274649271,
   "source": "Sens!E76"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
-  "value": 154.716920762246,
+  "label": "敏感度：FY2026 非經常費用（重組，Future Forward）",
+  "value": 116.191230659008,
   "source": "Sens!D77"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
-  "value": -0.0185342740386641,
+  "label": "敏感度相對基準：FY2026 非經常費用（重組，Future Forward）",
+  "value": 0.00115362489636173,
   "source": "Sens!E77"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
-  "value": 160.152674668852,
+  "label": "敏感度：FY2026 非經常費用（重組，Future Forward）",
+  "value": 115.923457376079,
   "source": "Sens!D78"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
-  "value": 0.0159480962658261,
+  "label": "敏感度相對基準：FY2026 非經常費用（重組，Future Forward）",
+  "value": -0.00115362489636606,
   "source": "Sens!E78"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：資本支出（淨額）占營收",
-  "value": 161.715453917001,
+  "label": "敏感度：FY2027 起每年非經常費用（重組與其他）",
+  "value": 119.500601746564,
   "source": "Sens!D79"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出（淨額）占營收",
-  "value": 0.0258617777283656,
+  "label": "敏感度相對基準：FY2027 起每年非經常費用（重組與其他）",
+  "value": 0.0296685897662774,
   "source": "Sens!E79"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：資本支出（淨額）占營收",
-  "value": 153.561823057093,
+  "label": "敏感度：FY2027 起每年非經常費用（重組與其他）",
+  "value": 110.844347701379,
   "source": "Sens!D80"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：資本支出（淨額）占營收",
-  "value": -0.0258617777283633,
+  "label": "敏感度相對基準：FY2027 起每年非經常費用（重組與其他）",
+  "value": -0.04491741871481,
   "source": "Sens!E80"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 157.481625292281,
+  "label": "敏感度：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
+  "value": 113.190583405372,
   "source": "Sens!D81"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": -0.000996032421193061,
+  "label": "敏感度相對基準：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
+  "value": -0.0247012426179459,
   "source": "Sens!E81"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 157.818082138208,
+  "label": "敏感度：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
+  "value": 118.524091521041,
   "source": "Sens!D82"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
-  "value": 0.00113832276707937,
+  "label": "敏感度相對基準：折舊與攤銷（不含使用權資產與收購無形資產）占營收",
+  "value": 0.0212545576014935,
   "source": "Sens!E82"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：每年併購現金支出（FCFF 內）",
-  "value": 132.022827884078,
+  "label": "敏感度：資本支出（淨額）占營收",
+  "value": 120.057475104295,
   "source": "Sens!D83"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：每年併購現金支出（FCFF 內）",
-  "value": -0.162497030225706,
+  "label": "敏感度相對基準：資本支出（淨額）占營收",
+  "value": 0.0344668501645753,
   "source": "Sens!E83"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：財務收支淨額（含租賃利息）",
-  "value": 157.638638487047,
+  "label": "敏感度：資本支出（淨額）占營收",
+  "value": 112.057212930792,
   "source": "Sens!D84"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：財務收支淨額（含租賃利息）",
-  "value": 0.0,
+  "label": "敏感度相對基準：資本支出（淨額）占營收",
+  "value": -0.0344668501645796,
   "source": "Sens!E84"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：財務收支淨額（含租賃利息）",
-  "value": 157.638638487047,
+  "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
+  "value": 115.895944593331,
   "source": "Sens!D85"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：財務收支淨額（含租賃利息）",
-  "value": 0.0,
+  "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
+  "value": -0.00139068686759158,
   "source": "Sens!E85"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 稀釋加權股數（僅 EPS 顯示）",
-  "value": 157.638638487047,
+  "label": "敏感度：營運資金增加占營收增量比例（負值＝流入）",
+  "value": 116.241800502359,
   "source": "Sens!D86"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 稀釋加權股數（僅 EPS 顯示）",
-  "value": 0.0,
+  "label": "敏感度相對基準：營運資金增加占營收增量比例（負值＝流入）",
+  "value": 0.00158935642011038,
   "source": "Sens!E86"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2026 稀釋加權股數（僅 EPS 顯示）",
-  "value": 157.638638487047,
+  "label": "敏感度：每年併購現金支出（FCFF 內）",
+  "value": 91.2347059934367,
   "source": "Sens!D87"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2026 稀釋加權股數（僅 EPS 顯示）",
-  "value": 0.0,
+  "label": "敏感度相對基準：每年併購現金支出（FCFF 內）",
+  "value": -0.213882527075191,
   "source": "Sens!E87"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 157.638638487047,
+  "label": "敏感度：財務收支淨額（含租賃利息）",
+  "value": 116.057344017544,
   "source": "Sens!D88"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "label": "敏感度相對基準：財務收支淨額（含租賃利息）",
   "value": 0.0,
   "source": "Sens!E88"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
-  "value": 157.638638487047,
+  "label": "敏感度：財務收支淨額（含租賃利息）",
+  "value": 116.057344017544,
   "source": "Sens!D89"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "label": "敏感度相對基準：財務收支淨額（含租賃利息）",
   "value": 0.0,
   "source": "Sens!E89"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
-  "value": 157.638638487047,
+  "label": "敏感度：FY2026 稀釋加權股數（僅 EPS 顯示）",
+  "value": 116.057344017544,
   "source": "Sens!D90"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "label": "敏感度相對基準：FY2026 稀釋加權股數（僅 EPS 顯示）",
   "value": 0.0,
   "source": "Sens!E90"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": 142.351389580694,
+  "label": "敏感度：FY2026 稀釋加權股數（僅 EPS 顯示）",
+  "value": 116.057344017544,
   "source": "Sens!D91"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
-  "value": -0.0969765347701159,
+  "label": "敏感度相對基準：FY2026 稀釋加權股數（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E91"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 167.273570227878,
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 116.057344017544,
   "source": "Sens!D92"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
-  "value": 0.061120368922895,
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E92"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": 153.709210178109,
+  "label": "敏感度：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 116.057344017544,
   "source": "Sens!D93"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
-  "value": -0.0249268094843429,
+  "label": "敏感度相對基準：FY2027 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
   "source": "Sens!E93"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：相對倍數＝1.00（與同業中位同價）",
-  "value": 172.051623213434,
+  "label": "敏感度：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 116.057344017544,
   "source": "Sens!D94"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數＝1.00（與同業中位同價）",
-  "value": 0.0914305329246516,
+  "label": "敏感度相對基準：歷史相對倍數：只用 PS 讀數（Comparable 倍數調整係數 cm_adj）",
+  "value": 0.0,
   "source": "Sens!E94"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位）",
-  "value": 137.434298167719,
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": 100.770095111191,
   "source": "Sens!D95"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位）",
-  "value": -0.128168706056085,
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）",
+  "value": -0.131721512634667,
   "source": "Sens!E95"
  },
  {
   "page": "Teleperformance",
   "fig": "圖1",
-  "label": "敏感度：AI 自動化照 FY2026 實測速度線性延伸（FY2032＝a26×7，三情境同值）",
-  "value": 157.455005591559,
+  "label": "敏感度：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 130.822349445409,
   "source": "Sens!D96"
  },
  {
   "page": "Teleperformance",
   "fig": "圖3",
-  "label": "敏感度相對基準：AI 自動化照 FY2026 實測速度線性延伸（FY2032＝a26×7，三情境同值）",
-  "value": -0.00116489775127626,
+  "label": "敏感度相對基準：價格與用量聯動：token 價格取高端（Astra 層級）且自動化比例減半（貴則少用）",
+  "value": 0.127221638172534,
   "source": "Sens!E96"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": 109.115546302767,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型路由：多數任務路由到便宜模型（Terra 層級成本）且自動化比例乘 1.25（便宜則多用）",
+  "value": -0.0598135152371521,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝1.00（與同業中位同價）",
+  "value": 130.470328743931,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝1.00（與同業中位同價）",
+  "value": 0.124188476381197,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位）",
+  "value": 95.8530036982155,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位）",
+  "value": -0.174089287415315,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：AI 自動化照 FY2026 實測速度線性延伸（FY2032＝a26×7，三情境同值）",
+  "value": 110.323406157894,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 自動化照 FY2026 實測速度線性延伸（FY2032＝a26×7，三情境同值）",
+  "value": -0.0494060751449128,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：折現率照 v0.1 建置原設定：β 不重新加槓桿且信用利差 1%",
+  "value": 132.46598410506,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折現率照 v0.1 建置原設定：β 不重新加槓桿且信用利差 1%",
+  "value": 0.141383901436137,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：成本彈性 0.82 且加回效率計畫節省（2026 年內約 80、FY2027 起每年 160）",
+  "value": 124.042092769491,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本彈性 0.82 且加回效率計畫節省（2026 年內約 80、FY2027 起每年 160）",
+  "value": 0.0688000300156813,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：成本彈性 0.67 且加回效率計畫節省（2026 年內全額 160）",
+  "value": 93.587460705079,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本彈性 0.67 且加回效率計畫節省（2026 年內全額 160）",
+  "value": -0.193610180404164,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：成本彈性 0.8 且 AI 保留營收交付成本 0.8",
+  "value": 90.4784890089244,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本彈性 0.8 且 AI 保留營收交付成本 0.8",
+  "value": -0.220398417912724,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：成本彈性 0.8、AI 保留營收交付成本 0.8 且相對倍數維持現行值",
+  "value": 70.2724995965525,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本彈性 0.8、AI 保留營收交付成本 0.8 且相對倍數維持現行值",
+  "value": -0.394501914623087,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：成本彈性 0.67 加回效率節省且相對倍數維持現行值",
+  "value": 73.3814712927072,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本彈性 0.67 加回效率節省且相對倍數維持現行值",
+  "value": -0.367713677114526,
+  "source": "Sens!E106"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖1",
+  "label": "敏感度：AI 保留營收交付成本 0.8 且相對倍數維持現行值",
+  "value": 80.5726755242692,
+  "source": "Sens!D107"
+ },
+ {
+  "page": "Teleperformance",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 保留營收交付成本 0.8 且相對倍數維持現行值",
+  "value": -0.305751168042503,
+  "source": "Sens!E107"
  },
  {
   "page": "Teleperformance",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 5.763425286212092,
+  "value": 6.357005271138638,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：情境 B 每股價值（評價日；EUR）",
-  "value": 227.915694923255,
+  "value": 139.766809170287,
   "source": "RevDCF!B5"
  },
  {
@@ -1732,42 +1886,42 @@
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；EUR M）",
-  "value": -9745.70586961964,
+  "value": -4599.57391936136,
   "source": "RevDCF!B7"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（EUR M）",
-  "value": 1317.44515159204,
+  "value": 1104.32574778238,
   "source": "RevDCF!B8"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
-  "value": -7.397428164537,
+  "value": -4.16505177806265,
   "source": "RevDCF!B9"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：情境 B FY2032E 營業利益率",
-  "value": 0.129235156090149,
+  "value": 0.101077731289476,
   "source": "RevDCF!B10"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：現價隱含的 FY2032 營業利益率",
-  "value": 0.0552608744447792,
+  "value": 0.0594272135088497,
   "source": "RevDCF!B11"
  },
  {
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：情境 B 企業價值（EUR M）",
-  "value": 17325.7182696196,
+  "value": 12179.5863193614,
   "source": "RevDCF!B12"
  },
  {
@@ -1781,7 +1935,7 @@
   "page": "Teleperformance",
   "fig": "表4",
   "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B）",
-  "value": 0.437500615099544,
+  "value": 0.622353846940629,
   "source": "RevDCF!B14"
  },
  {
@@ -1879,35 +2033,35 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2026",
-  "value": 1003.31700791002,
+  "value": 958.76721797602,
   "source": "PL!F127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2027",
-  "value": 1121.58165926192,
+  "value": 1041.13220130103,
   "source": "PL!G127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2028",
-  "value": 1147.09566989979,
+  "value": 1028.68998826299,
   "source": "PL!H127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2029",
-  "value": 1180.91506834403,
+  "value": 1022.40616694773,
   "source": "PL!I127"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益 FY2030",
-  "value": 1224.1249368658,
+  "value": 1023.27180497057,
   "source": "PL!J127"
  },
  {
@@ -1935,35 +2089,35 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2026",
-  "value": 0.100797207342697,
+  "value": 0.0963215586916244,
   "source": "PL!F18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2027",
-  "value": 0.112316621052635,
+  "value": 0.104260309495588,
   "source": "PL!G18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2028",
-  "value": 0.114338057626108,
+  "value": 0.10253583745782,
   "source": "PL!H18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2029",
-  "value": 0.116979878482432,
+  "value": 0.101278197200878,
   "source": "PL!I18"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "營業利益率 FY2030",
-  "value": 0.120307179634203,
+  "value": 0.100567304159661,
   "source": "PL!J18"
  },
  {
@@ -1991,35 +2145,35 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2026",
-  "value": 527.755075616115,
+  "value": 496.124724762974,
   "source": "PL!F139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2027",
-  "value": 611.722978075966,
+  "value": 554.60386292373,
   "source": "PL!G139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2028",
-  "value": 629.837925628849,
+  "value": 545.76989166672,
   "source": "PL!H139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2029",
-  "value": 653.849698524258,
+  "value": 541.308378532888,
   "source": "PL!I139"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "稅後淨利（歸屬母公司） FY2030",
-  "value": 684.528705174721,
+  "value": 541.922981529102,
   "source": "PL!J139"
  },
  {
@@ -2047,35 +2201,35 @@
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS（稀釋，歐元） FY2026",
-  "value": 9.036901979728,
+  "value": 8.49528638292764,
   "source": "PL!F24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS（稀釋，歐元） FY2027",
-  "value": 10.5805136653516,
+  "value": 9.59256716002023,
   "source": "PL!G24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS（稀釋，歐元） FY2028",
-  "value": 11.0038730607034,
+  "value": 9.53512382135175,
   "source": "PL!H24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS（稀釋，歐元） FY2029",
-  "value": 11.5387694737187,
+  "value": 9.55270394431743,
   "source": "PL!I24"
  },
  {
   "page": "Teleperformance",
   "fig": "表5",
   "label": "EPS（稀釋，歐元） FY2030",
-  "value": 12.2021971941392,
+  "value": 9.66015162646265,
   "source": "PL!J24"
  },
  {
@@ -2418,7 +2572,7 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "經常性 EBITA 率 模型",
-  "value": 0.143660523926494,
+  "value": 0.139184875275421,
   "source": "Recon!B5"
  },
  {
@@ -2439,7 +2593,7 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "經常性 EBITA 率 說明",
-  "value": "本模型 14.4%，指引約 14.6%；落差 -0.23 點：本模型成本率持平於 FY2025、自動化工時只省 95% 的交付成本，公司指引含效率計畫節省（年化 150–170，約一半在 2026）。",
+  "value": "本模型 13.9%，指引約 14.6%；落差 -0.68 點：本模型成本率持平於 FY2025、自動化工時只省 85% 的交付成本；公司指引含效率計畫節省（年化 150–170，約一半在 2026），本模型不另加（eff_on＝0），cs 由含節省的實績校準。",
   "source": "Recon!F5"
  },
  {
@@ -2474,7 +2628,7 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "公司口徑淨自由現金流（不含非經常現金支出；EUR M） 模型",
-  "value": 892.670754101557,
+  "value": 861.040403248416,
   "source": "Recon!B7"
  },
  {
@@ -2551,14 +2705,14 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "FY2028 營收年增率 說明",
-  "value": "2028 目標 LFL +4%～+6%（2026-02 發布；Q3 公告稱將於 2027 上半年更新，視同撤回中）",
+  "value": "視同撤回中：2028 目標 LFL +4%～+6% 將於 2027 上半年更新（Q3 公告；2026-02 發布）",
   "source": "Recon!F10"
  },
  {
   "page": "Teleperformance",
   "fig": "表8",
   "label": "FY2028 經常性 EBITA 率 模型",
-  "value": 0.142941487963976,
+  "value": 0.131139267795688,
   "source": "Recon!B11"
  },
  {
@@ -2579,14 +2733,14 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "FY2028 經常性 EBITA 率 說明",
-  "value": "2028 目標約 15.5%（同上，待更新）",
+  "value": "視同撤回中：2028 目標約 15.5% 將於 2027 上半年更新",
   "source": "Recon!F11"
  },
  {
   "page": "Teleperformance",
   "fig": "表8",
   "label": "FY2026–FY2028 累計公司口徑淨自由現金流（EUR M） 模型",
-  "value": 2590.15298094185,
+  "value": 2417.33548097435,
   "source": "Recon!B12"
  },
  {
@@ -2607,7 +2761,7 @@
   "page": "Teleperformance",
   "fig": "表8",
   "label": "FY2026–FY2028 累計公司口徑淨自由現金流（EUR M） 說明",
-  "value": "目標約 30 億（同上，待更新）",
+  "value": "視同撤回中：2028 目標累計約 30 億將於 2027 上半年更新",
   "source": "Recon!F12"
  },
  {

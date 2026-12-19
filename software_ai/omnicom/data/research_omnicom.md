@@ -119,7 +119,13 @@ Omnicom 是全球最大的廣告與行銷傳播控股公司，2025-11-26 完成�
 
 ## (7) 市場共識
 
-未找到。StockAnalysis 與資料商頁本次經權限擋下（proxy 403；網頁擷取工具也被拒絕），未取得賣方共識 EPS、營收與目標價。
+StockAnalysis 預測頁 https://stockanalysis.com/stocks/omc/forecast/（S&P Global 共識；頁面更新 2026-10-26，2026-12-19 讀取存檔；Interested-party）：
+
+- FY2026：營收平均 26.0B（25.8B–26.2B）、EPS 平均 10.18（9.83–10.33；9 家，多為調整後 EPS，與 GAAP 不可比）。
+- FY2027（摘要欄）：營收 25.19B、EPS 11.20。
+- 目標價：13 家平均 101.17、中位 100、低 77、高 130；共識評等 Buy。
+
+初版建置時 StockAnalysis 經權限擋下；2026-12-19 修正時已取得（同日統計頁亦取得 Beta 第二來源，見 (9)）。
 
 ## (8) 爭議（多方／空方各 3 點）
 
@@ -138,13 +144,13 @@ Omnicom 是全球最大的廣告與行銷傳播控股公司，2025-11-26 完成�
 ## (9) 未找到清單
 
 - 營收與利益率指引：公司不提供，只給綜效目標。
-- 賣方共識 EPS、營收、目標價與家數：StockAnalysis 經權限擋下。
-- Beta 第二來源：只取得 Fox Business 0.69（2026-12-18）。
+- 賣方 GAAP EPS 共識：資料商只列調整後口徑；個別賣方目標價未逐家列（共識見 (7)）。
+- Beta：已有兩來源：Fox Business 0.69（2026-12-18，期間未載明）、StockAnalysis 統計頁 Beta (5Y) 0.70（https://stockanalysis.com/stocks/omc/statistics/，頁面更新 2026-10-26）。
 - 自營媒體（principal media）毛利率與毛額。
 - AI 相關營收與成本、代理任務量、token 用量。
 - 員工計費工時與利用率。
 - 客戶自製或改用平台 AI 工具造成的流失金額。
-- OMC 與同業的 rel_mult 歷史季度 P/S 序列：StockAnalysis 經權限擋下，raw 檔未建立。
+- OMC 與同業的 rel_mult 歷史季度 P/S 序列：已建立（raw 檔 OMC、WPP_L、PUB、DENTSU、HAVAS，2026-12-19）；PS 有效點 10 < 12（三家同業只有半年資料），依規格用退路值 1.00，參考讀數 1.55，併購前 8 點中位 1.43。
 
 ## (10) 同業（P/S 分母皆為毛額營收；peer_fundamentals_20261218.csv）
 

@@ -20,8 +20,12 @@
       "DENTSU": 0.587,
       "HAVAS": 0.596
      },
-     "db_last_quarter": null,
-     "change_vs_db": null,
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 0.56,
+      "n_peers": 4
+     },
+     "change_vs_db": 0.05624999999999969,
      "note": ""
     }
    }

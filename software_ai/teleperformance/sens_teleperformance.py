@@ -48,8 +48,22 @@ cases.append(dict(key="cm_adj:own_now", side="相對倍數", label="相對倍數
 # AI 侵蝕照 FY2026 實測速度線性延伸到 FY2032（a26 × 7），三情境同值
 cases.append(dict(key="a32:linear26", side="命題", label="AI 自動化照 FY2026 實測速度線性延伸（FY2032＝a26×7，三情境同值）", setting=f"a32_A/B/C＝{base['a26']*7:g}",
                   sets=[(k, base["a26"] * 7) for k in a_keys]))
+# 2026-12-19 依獨立核對（專案預設）：評等的脆弱性組合讀數與折現率對照讀數（組合案鍵以 joint: 開頭）
+_own_r = round(_own, 4)
+for key, lab, sets in (
+    ("joint:v01_wacc", "折現率照 v0.1 建置原設定：β 不重新加槓桿且信用利差 1%", [("beta_relev", 0), ("kd_sp", 0.01)]),
+    ("joint:cs082+eff", "成本彈性 0.82 且加回效率計畫節省（2026 年內約 80、FY2027 起每年 160）", [("cs", 0.82), ("eff_on", 1)]),
+    ("joint:cs067+eff", "成本彈性 0.67 且加回效率計畫節省（2026 年內全額 160）", [("cs", 0.67), ("eff_on", 1), ("eff_ph26", 1.0)]),
+    ("joint:cs08+kai08", "成本彈性 0.8 且 AI 保留營收交付成本 0.8", [("cs", 0.8), ("k_ai", 0.8)]),
+    ("joint:cs08+kai08+own", "成本彈性 0.8、AI 保留營收交付成本 0.8 且相對倍數維持現行值", [("cs", 0.8), ("k_ai", 0.8), ("cm_adj", _own_r)]),
+    ("joint:cs067+eff+own", "成本彈性 0.67 加回效率節省且相對倍數維持現行值", [("cs", 0.67), ("eff_on", 1), ("eff_ph26", 1.0), ("cm_adj", _own_r)]),
+    ("joint:kai08+own", "AI 保留營收交付成本 0.8 且相對倍數維持現行值", [("k_ai", 0.8), ("cm_adj", _own_r)])):
+    cases.append(dict(key=key, side="組合", label=lab, setting="；".join(f"{k}＝{v:g}" for k, v in sets), sets=sets))
 os.makedirs(os.path.join(tempfile.gettempdir(), "scratch", SLUG), exist_ok=True)
 WD = tempfile.mkdtemp(prefix=f"{SLUG}sens_", dir=os.path.join(tempfile.gettempdir(), "scratch", SLUG))
+
+
+EXTRA = {}
 
 
 def recalc(path, prof):
@@ -63,6 +77,7 @@ def recalc(path, prof):
         raise RuntimeError("soffice 重算失敗：" + path)
     wb = openpyxl.load_workbook(os.path.join(out, os.path.basename(path)), data_only=True)
     V = wb["Val"]
+    EXTRA[path] = (V.cell(VR["wacc"], 2).value, wb["RevDCF"].cell(rm["RV"]["m_imp"], 2).value)
     return V.cell(VR["tp"], 2).value, V.cell(VR["dcf_tp"], 2).value, V.cell(VR["rec"], 2).value
 
 
@@ -84,19 +99,19 @@ res = {}
 def worker(g):
     for i in groups[g]:
         tp, dcf, rec = run(f"c{i}", cases[i]["sets"], os.path.join(WD, f"lo{g}"))
-        res[i] = (tp, dcf, rec)
+        res[i] = (tp, dcf, rec) + EXTRA[os.path.join(WD, f"c{i}", "case.xlsx")]
 
 
 if os.environ.get("REV_ONLY") == "1":   # 只重跑反解：沿用已寫出的敏感度結果（輸入與公式未變時）
     _old = json.load(open(OUT, encoding="utf-8"))
     assert _old["fingerprint"] == rm["FP"], "敏感度檔與建置指紋不符，須整套重跑"
-    for i, c in enumerate(_old["cases"]): res[i] = (c["tp"], c["dcf"], c["rec"])
+    for i, c in enumerate(_old["cases"]): res[i] = (c["tp"], c["dcf"], c["rec"], c.get("wacc"), c.get("m_imp"))
 else:
     with ThreadPoolExecutor(JOBS) as ex: list(ex.map(worker, range(JOBS)))
 out_cases = []
 for i, c in enumerate(cases):
-    tp, dcf, rec = res[i]
-    out_cases.append({"key": c["key"], "side": c["side"], "label": c["label"], "setting": c["setting"], "tp": tp, "dcf": dcf, "rec": rec})
+    tp, dcf, rec, wacc, mimp = res[i]
+    out_cases.append({"key": c["key"], "side": c["side"], "label": c["label"], "setting": c["setting"], "tp": tp, "dcf": dcf, "rec": rec, "wacc": wacc, "m_imp": mimp})
 json.dump({"fingerprint": rm["FP"], "build_id": rm["BUILD_ID"], "base_tp": base_tp, "base_dcf": base_dcf, "base_rec": base_rec, "cases": out_cases}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 # ---- 反解：三情境 FY2032 自動化工時占比同加 δ（只動 a32_B 到不了現價：情境 A、C 已各自貢獻固定權重）
 px = openpyxl.load_workbook(RAW, data_only=False)["In"].cell(IR["px"], 5).value

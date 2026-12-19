@@ -27,15 +27,30 @@ PXF = "closes_%s.csv" % PX.DATE; PPF = "peer_ps_%s_omnicom.json" % PX.DATE
 PP = json.load(open(os.path.join(DATA, "relmult_hist", "out", PPF), encoding="utf-8"))
 PPC = PP["companies"]["omnicom"]["groups"]["all"]
 RM = json.load(open(os.path.join(DATA, "relmult_hist", "out", "omnicom.json"), encoding="utf-8"))
-# 歷史相對倍數：本次未取得 raw 序列時（out/omnicom.json 沒有 geo_base），依規格第 2 節第 6 條用 1.00 並列承重輸入
-RM_OK = RM.get("geo_base") is not None
+# 歷史相對倍數：序列已建立，但有效點未達 12 點（valid_points.meets_12＝false）時，依規格第 1 節與第 2 節第 6 條用退路值 1.00 並列承重輸入（Assumed）；
+# 讀數只作參考。2026-12-19 依獨立核對，專案預設：RM_OK 看 meets_12，不看 geo_base 有沒有值（geo_base 1.00 是退路值，不是推導值）。
+RM_VP = RM.get("valid_points") or {}
+RM_OK = bool(RM_VP.get("meets_12")) and RM.get("geo_base") is not None
 RM_BASE = RM["geo_base"] if RM_OK else 1.0
 RM_LO = (RM.get("sens") or {}).get("low") if RM_OK else None
 RM_HI = (RM.get("sens") or {}).get("high") if RM_OK else None
-RM_LO = RM_LO if RM_LO is not None else 0.75
-RM_HI = RM_HI if RM_HI is not None else 1.25
+IPG_Q = "2025-12-31"   # IPG 於 2025-11-26 併入：這一季起市值含換股新股、TTM 營收只部分含 IPG，相對值失真
+RM_PTS = [(p["q"], p["rel"]) for p in RM["groups"]["all"]["ps_series"] if p.get("rel") is not None]
+RM_PRE = sorted(v for q, v in RM_PTS if q < IPG_Q)
+RM_PRE_MED = (RM_PRE[len(RM_PRE) // 2] + RM_PRE[(len(RM_PRE) - 1) // 2]) / 2 if RM_PRE else None
+RM_IPGPT = next((v for q, v in RM_PTS if q == IPG_Q), None)
+RM_PSR = RM.get("ps_reading")
+RM_NPS = RM_VP.get("ps", 0)
+# 敏感度區間（實測範圍）：低端＝退路值 1.00（實測最低 %.2f）；高端＝併購前序列最高點
+RM_LO = RM_LO if RM_LO is not None else RM_BASE
+RM_HI = RM_HI if RM_HI is not None else (round(max(RM_PRE), 2) if RM_PRE else 1.25)
+RM_TXT = ("序列已建立（%s～%s），PS 有效點 %d < 12（WPP_L、PUB、HAVAS 只有半年資料，Q1／Q3 同業中位不足 2 家）、PSG %d 點，依規格用退路值 1.00 並列承重；"
+          "參考讀數 %.2f（不進基準）；%s 一點 %.2f 含 IPG 換股市值、TTM 營收只含 IPG 一個月，失真；併購前 %d 點中位 %.2f（%.2f–%.2f）" % (
+          RM["window"]["first"], RM["window"]["last"], RM_NPS, RM_VP.get("psg", 0), RM_PSR or float("nan"), IPG_Q, RM_IPGPT or float("nan"),
+          len(RM_PRE), RM_PRE_MED or float("nan"), min(RM_PRE or [float("nan")]), max(RM_PRE or [float("nan")])))
 RM_METHOD = (RM.get("method_version") or "v2").split("（")[0]
 OWN_REL = PP["companies"]["omnicom"]["own_ps"] / PPC["peer_median_ps"]
+# 備考 TTM：報告 TTM（2026 前三季 19,228.2＋2025 Q4 報告 5,528.8，後者只含 IPG 一個月）換成 2025 Q4 合併報告 7,228.5；OWN_REL_PF 在 In 頁 r4c_25 讀入後計算
 PXS = PXD.isoformat()
 TK = json.load(open(os.path.join(HERE, "data", "tokenomics_snapshot_v22.0.json"), encoding="utf-8"))
 TKI = TK["items"]
@@ -61,6 +76,7 @@ Q3PR = "8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-00002
 Q3IP = "8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm）"
 Q4IP = "8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm）"
 RES = "software_ai/omnicom/data/research_omnicom.md、facts_omnicom.csv"
+CS = "StockAnalysis 預測頁 https://stockanalysis.com/stocks/omc/forecast/（S&P Global 共識；頁面更新 2026-10-26，Q3 財報後）"
 INP = []
 
 # 2026-12-12：寫死的輸入改由 data/inputs/in.csv 擁有（規則檔《範圍_AI供應鏈》第 28 條；tools/textdb/textdb_inputs.py）
@@ -84,7 +100,7 @@ add("nci", "非控制權益（375.1）＋可贖回非控制權益（266.9）（2
 add("dps", "每股股利（年；2026 Q3 宣告 0.80×4）", "US$/股", None, 3.20, None, D0, Q3PR + " Dividends Declared Per Common Share 0.80（2025 Q3 為 0.70）")
 add("rf_date", "無風險利率基準日", "日期", None, RFD, None, D0, "software_ai/data/market_params_%s.json（px.rf(\"US\")；全批統一，G14）" % PX.DATE)
 add("rf", "無風險利率（10 年美債）", "比例", 0.045, RFC["value"], 0.055, RFC["tag"], "software_ai/data/market_params_%s.json：%s；第二來源：%s" % (PX.DATE, RFC["source"], RFC["second_source"]))
-add("beta_raw", "Beta（單一來源；Blume 調整後用）", "—", 0.6, 0.69, 1.0, D0, "Fox Business OMC 報價頁 Key Data Beta 0.69（頁面更新 2026-12-18；期間定義未載明；單一來源，規格要兩來源，StockAnalysis 被權限擋下、未取得第二來源）")
+add("beta_raw", "Beta（Blume 調整後用；兩來源 0.69／0.70）", "—", 0.6, 0.69, 1.0, D0, "Fox Business OMC 報價頁 Key Data Beta 0.69（頁面更新 2026-12-18；期間定義未載明）；第二來源 StockAnalysis 統計頁 Beta (5Y) 0.70（https://stockanalysis.com/stocks/omc/statistics/，頁面更新 2026-10-26）；兩者相差 0.01，基準取 0.69")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）")
 add("kd_sp", "稅前債務信用利差（相對 rf）", "比例", 0.005, 0.009, 0.015, AS, "票面利率 0.8%–5.4%，美元 2033–2036 年新票據 5.0%–5.3%（10-Q Note 6，Verified）；以利差假設（BBB+ 級）")
 add("g_tv", "永續成長率", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格預設 3%（2–4%）")
@@ -92,8 +108,10 @@ add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF
 add("tax", "稅率（NOPAT 與損益）", "比例", 0.24, 0.255, 0.27, AS, "2026 前三季 GAAP 有效稅率 26.0%、調整後 25.7%（Q3 簡報 p.31）；Q3 單季 24.3% 含不確定稅務和解；基準 25.5%")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
 add("cm_adj", "Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）", "倍", RM_LO, RM_BASE, RM_HI, DE if RM_OK else AS,
-    ("software_ai/data/relmult_hist/out/omnicom.json geo_base（方法 %s；PS 讀數 %s、PSG 讀數 %s）" % (RM_METHOD, RM.get("ps_reading"), RM.get("psg_reading"))) if RM_OK else
-    "software_ai/data/relmult_hist/out/omnicom.json 沒有讀數（gaps：本公司資料未取得）：本次 StockAnalysis 季度比率頁經權限擋下，OMC 與 WPP_L、PUB、DENTSU、HAVAS 的 raw 序列都未建立；依規格第 2 節第 6 條用 1.00 並列承重輸入；低高 0.75／1.25 為假設區間；本公司現行 P/S 相對值 %.2f 另列 Sens 案" % OWN_REL)
+    ("software_ai/data/relmult_hist/out/omnicom.json geo_base（方法 %s；PS 讀數 %.2f）" % (RM_METHOD, RM_PSR)) if RM_OK else
+    ("software_ai/data/relmult_hist/out/omnicom.json（方法 %s）：PS 有效點 %d < 12（同業三家只有半年資料）；參考讀數 %.2f；%s 那點含 IPG 換股市值、營收只含一個月，失真；併購前 %d 點中位 %.2f。"
+     "依規格第 1 節與第 2 節第 6 條用退路值 1.00 並列承重（半年報例外只適用本公司是半年報，不擴大；2026-12-19 依獨立核對，專案預設）；敏感度低高 %.2f／%.2f＝實測範圍（低端取退路值，實測最低 %.2f；高端＝併購前最高點）；"
+     "評等由中立升為買進的 cm_adj 分界見 Val 頁「評等分界」列（Sens 另列併購前中位、PS 參考讀數與現行 P/S 相對值案）" % (RM_METHOD, RM_NPS, RM_PSR, IPG_Q[:7], len(RM_PRE), RM_PRE_MED, RM_LO, RM_HI, min(RM_PRE))))
 add("sbc_pct", "股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）", "比例", None, 0.0043, None, DE, "2026 前三季股票薪酬 83.3 ÷ 營收 19,228.2＝0.43%（10-Q 現金流量表；FY2025 100.8÷17,271.9＝0.58%）；低於 15%，G13 延伸期收斂不適用")
 # ---------------- FY2026 基期（2026 前三季實績＋第四季估計；核心業務＝扣除已處分與待售業務）
 add("c9_26", "2026 前三季核心業務營收（扣處分與待售）", "US$M", None, 17621.4, None, D0, Q3IP + " p.14／p.16：Core Operations 17,621.4（合併報告 19,228.2 減處分與待售 1,606.8）")
@@ -111,7 +129,7 @@ add("im_hea", "Health 核心營收（2026 前三季）", "US$M", None, 1658.0, N
 add("im_pr", "Public Relations 核心營收（2026 前三季）", "US$M", None, 2017.2, None, D0, Q3IP + " p.17")
 add("im_exp", "Experiential & Other 核心營收（2026 前三季）", "US$M", None, 1896.2, None, D0, Q3IP + " p.17")
 # ---------------- 命題（原型 L＋A）
-add("k_pm", "自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×（1＋加成））", "比例", 0.05, 0.10, 0.20, AS, "公司不揭露自營（principal）媒體的毛利；第三方服務成本 FY2023→FY2025 2,917.9→3,348.6→4,113.7（10-K，Verified）；加成為假設，決定媒體腿的利潤貢獻")
+add("k_pm", "自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×〔1＋加成〕）", "比例", 0.05, 0.10, 0.20, AS, "公司不揭露自營（principal）媒體的毛利；第三方服務成本 FY2023→FY2025 2,917.9→3,348.6→4,113.7（10-K，Verified）；加成為假設，決定媒體腿的利潤貢獻")
 add("hc26", "員工數（2025-12-31，OMC＋IPG）", "千人", None, 120, None, IP, K25 + " Item 1 Human Capital：約 120,000 人（含後來待售業務人員）", "公司自揭約數")
 add("hrs", "每人年可計費工時", "小時/年", 1400, 1600, 1800, AS, "公司不揭露；廣告代理業無利用率揭露，取低於 IT 服務（1,880×利用率）的值；只影響時薪與代理任務數（推論成本），不影響營收")
 add("hg", "AI 前人力服務量成長（不含併購）", "比例/年", 0.0, 0.01, 0.02, AS, "OMC 薪資相關成本 FY2024 +3.2%、FY2025 +4.5%（10-K MD&A，含併購與匯率，Derived）；IPG 併入後公司整併人力，基準 1%")
@@ -131,6 +149,7 @@ add("sal9", "2026 前三季薪資與相關成本", "US$M", None, 8894.9, None, D
 add("occ_pct", "辦公室與其他成本占營收（2026 前三季）", "比例", None, 0.07962, None, DE, Q3PR + "：1,531.0 ÷ 19,228.2（FY2025 7.9%）")
 add("sga_pct", "銷售與一般管理費用占營收（不含整合與併購費用；2026 前三季）", "比例", None, 0.02572, None, DE, Q3IP + " p.31：494.5 ÷ 19,228.2")
 add("dep_pct", "折舊與其他占營收（不含無形資產攤銷）", "比例", None, 0.00752, None, DE, Q3IP + " p.27：Depreciation and other 144.6 ÷ 19,228.2")
+add("m_opx", "自營媒體與商務毛額的增量營業費用（銷管；占該毛額；辦公室與折舊不隨毛額增加）", "比例", 0.0, 0.01, 0.02, AS, "公司不揭露自營媒體的費用；自營媒體多為程式化採購與商務交易，主要成本是第三方服務成本本身（k_pm 決定）；辦公室、銷管、折舊改按服務費（營收扣自營媒體毛額）比例攤，媒體腿只負擔 1%（0–2%）的增量銷管。2026-12-19 依獨立核對，專案預設")
 add("am26", "FY2026 無形資產攤銷（前三季 355.2＋第四季約 120）", "US$M", None, 475.2, None, DE, Q3PR + "：前三季 355.2、Q3 單季 120.1；第四季以 Q3 單季計")
 add("am_run", "FY2027 起每年無形資產攤銷", "US$M", 380, 440, 480, AS, "取得的無形資產淨額 4,682.8（10-Q Note 4，Verified）；季攤銷約 113–120，逐年遞減")
 add("occ_dr", "辦公室與其他成本率逐年變動（FY2027 起）", "百分點/年", -0.002, 0.0, 0.002, AS, "規則：比率無證據時持平；不動產綜效另列在合併綜效")
@@ -156,6 +175,8 @@ add("acq26", "FY2026 併購與買回非控制權益現金（前三季 303.5＋�
 add("acq_run", "FY2027 起每年併購與買回非控制權益現金", "US$M", 100, 250, 600, AS, "FY2023／FY2024 併購淨額 93.3／902.1（10-K；2024 含 Flywheel）、買回非控制權益 87.6／53.6；整合期以小型併購為主")
 add("disp26", "FY2026 處分業務收現（前三季 413.9；第四季假設 0）", "US$M", None, 413.9, None, D0, Q10Q + " 現金流量表 Proceeds from assets held for sale and dispositions 413.9；待售資產 490.8 對待售負債 684.7，剩餘處分收現不大，第四季假設 0")
 add("q_ocf", "2026 前三季營業現金流（含營運資金季節性流出 2,315.4）", "US$M", None, 37.8, None, D0, Q10Q + " 現金流量表")
+add("q_wc9", "2026 前三季營運資金季節性流出（營業現金流量表 Changes in operating capital）", "US$M", None, 2315.4, None, D0, Q10Q + " 現金流量表")
+add("wc_q4r", "前三季營運資金流出在第四季回流的比例（FY2026 FCFF 的季節性承重假設）", "比例", 0.5, 1.0, 1.0, AS, "DCF 的 FY2026 第四季 FCFF＝全年 FCFF − 前三季已實現，基準隱含前三季流出 2,315.4 在第四季全數回流（代理商應付媒體款在年底集中收付；年度營運資金變動 FY2023 −462.9、FY2024 −231.2 流入、FY2025 +712.1 含 IPG 併入，10-K，Derived）；資產負債表日用季節性低點現金 3,796.4，口徑一致；低案只回流一半")
 add("q_sbc", "2026 前三季股票薪酬（現金流量表加回）", "US$M", None, 83.3, None, D0, Q10Q + " 現金流量表")
 add("q_capex", "2026 前三季資本支出", "US$M", None, 172.8, None, D0, Q10Q + " 現金流量表")
 add("q_acq", "2026 前三季併購與買回非控制權益現金", "US$M", None, 303.5, None, D0, Q3IP + " p.20")
@@ -164,6 +185,12 @@ add("oth26", "FY2026 業外淨額（前三季 −266.8＋第四季約 −105）"
 add("oth_net", "FY2027 起業外淨額（利息淨額＋權益法投資）", "US$M", -450, -380, -300, AS, "2026 Q3 利息淨額 −104.2（年化約 −417）；債務本金 10,243 加權票面約 3.7%（Derived）；現金季節性波動使利息收入不穩")
 add("nci_pct", "非控制權益占淨利比例", "比例", 0.025, 0.031, 0.04, DE, "2026 前三季 52.8 ÷ 1,698.8＝3.1%（10-Q）；FY2024 93.4÷1,574.0＝5.9%（OMC 單獨），併入 IPG 後下降")
 add("sh26", "FY2026 加權稀釋股數（四季平均；僅 EPS 顯示）", "M股", None, 282.4, None, DE, "Q1／Q2／Q3 299.2／281.0／275.4（Q3 簡報 p.30）＋Q4 約 274 的平均")
+add("cons_eps26", "賣方共識 FY2026 EPS（9 家；多為調整後 EPS，與 GAAP 不可比；僅 Recon 對照）", "US$/股", None, 10.18, None, IP, CS + "：平均 10.18（9.83–10.33）", "賣方預估；調整後口徑")
+add("cons_rev26", "賣方共識 FY2026 營收（僅 Recon 對照）", "US$M", None, 26000, None, IP, CS + "：平均 26.0B（25.8B–26.2B）", "賣方預估")
+add("cons_eps27", "賣方共識 FY2027 EPS（調整後口徑；僅 Recon 對照）", "US$/股", None, 11.20, None, IP, CS + "：摘要欄 next year EPS 11.20", "賣方預估；調整後口徑")
+add("cons_rev27", "賣方共識 FY2027 營收（僅 Recon 對照）", "US$M", None, 25190, None, IP, CS + "：摘要欄 next year revenue 25.19B（含處分業務退出）", "賣方預估")
+add("cons_tp", "賣方平均目標價（13 家；僅 Recon 對照）", "US$/股", None, 101.17, None, IP, CS + "：平均 101.17、中位 100、低 77、高 130；共識評等 Buy", "賣方預估")
+add("r4c_25", "OMC＋IPG 2025 Q4 合併報告營收（備考 TTM 用；僅 Sens 對照案）", "US$M", None, 7228.5, None, IP, Q3IP + " p.33 FOURTH QUARTER - 2025 合併報告營收 7,228.5（未依 S-X Article 11 編製）", "公司自編的合併比較數")
 add("bb", "FY2027 起每年股數淨減少（僅 EPS 顯示）", "比例/年", 0.0, 0.02, 0.04, AS, "50 億美元回購授權已用 32 億（10-Q Item 2），2026 另計畫 5–10 億（Q4 2025 簡報 p.6，Interested-party）；僅影響 EPS 顯示")
 SC = {
  "a32": ("AI 自動化工時占比 FY2032（占 AI 前工時；線性自 a27）", "比例", 0.10, 0.15, 0.25, AS, "三情境分化依據：創意與製作的自動化強度。unit_economics L_a32 區間 0.15–0.60（Assumed）；廣告代理的媒體購買已高度程式化，人力集中在創意、策略與客服，取區間下段", ""),
@@ -303,6 +330,10 @@ for key, lab, a, b2, unit, src, tag, inc in q9data:
     Q.cell(rr, 1, lab); Q.cell(rr, 2, a).font = BLUE; Q.cell(rr, 3, b2).font = BLUE
     Q.cell(rr, 8, f"=C{rr}/B{rr}-1"); Q.cell(rr, 4, unit); Q.cell(rr, 5, src); Q.cell(rr, 6, tag); Q.cell(rr, 7, inc)
     rr += 1
+_qv = {k: (x, y_) for k, _l, x, y_, *_ in qdata}; _q9v = {k: (x, y_) for k, _l, x, y_, *_ in q9data}; _inv = {row[0]: row[4] for row in INP}
+_ttm_rep = _q9v["q9_rev"][1] + _qv["rev"][1] - _q9v["q9_rev"][0]          # 19,228.2 ＋（17,271.9 − 11,743.1）＝24,757.0
+_ttm_pf = _q9v["q9_rev"][1] + _inv["r4c_25"]                               # 19,228.2 ＋ 7,228.5＝26,456.7
+OWN_REL_PF = PP["companies"]["omnicom"]["own_ps"] * _ttm_rep / _ttm_pf / PPC["peer_median_ps"]
 Q.cell(rr, 1, "核對：2026 前三季核心＋處分與待售－報告營收（應為 0）"); Q.cell(rr, 3, f"=ROUND(C{Q9R['q9_core']}+C{Q9R['q9_dis']}-C{Q9R['q9_rev']},3)"); CHKQ.append(rr); rr += 1
 Q.cell(rr, 1, "核對：2026 前三季五大業務線合計－報告營收（應為 0）"); Q.cell(rr, 3, "=ROUND(" + "+".join(f"C{Q9R[k]}" for k in ("q9_im", "q9_adv", "q9_pr", "q9_hea", "q9_exp")) + f"-C{Q9R['q9_rev']},3)"); CHKQ.append(rr); rr += 1
 Q.cell(rr, 1, "核心有機成長（公司口徑；2026 前三季 5.8%：Q1 3.9%、Q2 6.1%、Q3 7.2%；匯率 +1.3%）"); Q.cell(rr, 3, 0.058).font = BLUE; Q.cell(rr, 4, "比例"); Q.cell(rr, 5, Q3IP + " p.3、p.16"); Q.cell(rr, 6, IP); Q.cell(rr, 7, "公司自算，以合併算術加總為基期"); Q9R["q9_org"] = rr; rr += 1
@@ -408,7 +439,7 @@ S.cell(SEG_END, 1, "註：推論成本取 Tokenomics 市場價（有效牌價）
 # ---------------- PL 頁
 P = SH["PL"]
 P["A1"] = "損益表：單一報告分部（四個代理網路合併為一個報告分部；10-Q Segment Reporting）；營收另依五大業務線（Integrated Media、Advertising、Health、Public Relations、Experiential & Other）揭露。US$M。"
-P["A2"] = "FY2024A–FY2025A 取自 Q 頁（OMC 單獨報告數）；FY2026E＝前三季實績（含已處分與待售業務）＋第四季估計：營收為第四季核心＋處分業務，薪資、第三方服務與代墊按第四季核心營收比例，辦公室、銷管與折舊按前三季平均季額（固定成本不隨季節營收放大）；FY2027E 起只有核心業務，成本率取 2026 前三季（已含 IPG），合併綜效增量另列。"
+P["A2"] = "FY2024A–FY2025A 取自 Q 頁（OMC 單獨報告數）；FY2026E＝前三季實績（含已處分與待售業務）＋第四季估計：營收為第四季核心＋處分業務，薪資、第三方服務與代墊按第四季核心營收比例，辦公室、銷管與折舊按前三季平均季額（固定成本不隨季節營收放大）；FY2027E 起只有核心業務，成本率取 2026 前三季（已含 IPG）；辦公室、銷管、折舊按服務費（營收扣自營媒體毛額）比例攤，自營媒體毛額只負擔第三方服務成本與增量銷管（In 頁「自營媒體與商務毛額的增量營業費用」列）（2026-12-19 依獨立核對修正：原按含媒體毛額的總營收攤，使媒體多做一元營業利益反而減少）；合併綜效增量另列。"
 PLB = ["core", "disr", "rev", "sal", "tpsc", "incc", "occ", "sga", "syn", "integ", "disc", "dep", "am", "ebit", "ebita", "nopat", "da", "capex", "dwc", "acq", "dsp", "fcff", "oth", "ebt", "taxx", "ni", "nci", "ni_own", "shs", "eps", "gate"]
 PLL = {"core": "核心業務營收", "disr": "已處分與待售業務營收", "rev": "營收", "sal": "薪資與相關成本（人力服務；扣自動化節省）", "tpsc": "第三方服務成本（自營媒體與製作）", "incc": "第三方代墊費用",
        "occ": "辦公室與其他成本", "sga": "銷售與一般管理費用（不含整合費用）", "syn": "合併綜效增量（相對 2026；負值＝費用減少）", "integ": "重組與整合費用（FY2026 減處分淨利益）", "disc": "已處分與待售業務成本",
@@ -418,6 +449,8 @@ PLL = {"core": "核心業務營收", "disr": "已處分與待售業務營收", "
        "ni": "淨利（含非控制權益）", "nci": "非控制權益", "ni_own": "歸屬 Omnicom 淨利", "shs": "稀釋股數（M）", "eps": "EPS（GAAP 稀釋，美元）", "gate": "收支（FCFF＋稅後業外淨額−股利）"}
 PR = {}
 BASE0 = 70
+MEDR = f"({I('tps_pct')}*(1+{I('k_pm')}))"   # 2026 前三季自營媒體毛額占營收
+SVCR = f"(1-{MEDR})"                            # 2026 前三季服務費（營收扣自營媒體毛額）占營收
 SALR = f"({I('sal9')}/({Q9('q9_rev')}-{Q9('q9_rev')}*{I('tps_pct')}*(1+{I('k_pm')})-{Q9('q9_rev')}*{I('inc_pct')}))"   # 薪資÷人力服務營收（2026 前三季）
 for si, s in enumerate("ABC"):
     r0 = BASE0 + si * (len(PLB) + 4)
@@ -458,18 +491,19 @@ for si, s in enumerate("ABC"):
             P[R("sal")] = f"={SALR}*(Seg!{c}{sr['rl0']}*(1-{I('cs')}*Seg!{c}{sr['a']}-Seg!{c}{sr['d']})+Seg!{c}{sr['incr']})"
             P[R("tpsc")] = f"=Seg!{c}{sr['rm']}/(1+{I('k_pm')})"
             P[R("incc")] = f"=Seg!{c}{sr['rinc']}"
-            P[R("occ")] = f"={R('core')}*({I('occ_pct')}+{I('occ_dr')}*Seg!{c}{sr['t']})"
-            P[R("sga")] = f"={R('core')}*{I('sga_pct')}"
+            # 辦公室、銷管、折舊按服務費（核心營收扣自營媒體毛額）比例攤：比率＝前三季占營收比 ÷ 前三季服務費占營收比；媒體腿只負擔 m_opx 增量銷管
+            P[R("occ")] = f"=(Seg!{c}{sr['rl']}+Seg!{c}{sr['rinc']})*({I('occ_pct')}/{SVCR}+{I('occ_dr')}*Seg!{c}{sr['t']})"
+            P[R("sga")] = f"=(Seg!{c}{sr['rl']}+Seg!{c}{sr['rinc']})*({I('sga_pct')}-{I('m_opx')}*{MEDR})/{SVCR}+Seg!{c}{sr['rm']}*{I('m_opx')}"
         P[R("syn")] = "=0" if y == "FY2026" else (f"=-({I('syn27')}-{I('syn26')})*{I('syn_r')}" if y == "FY2027" else f"=-({I('syn28')}-{I('syn26')})*{I('syn_r')}")
         P[R("integ")] = {"FY2026": f"={I('int9')}+{I('int4')}-{I('gain9')}", "FY2027": f"={I('int27')}", "FY2028": f"={I('int28')}"}.get(y, "=0")
         P[R("disc")] = f"={I('dis4')}*(1-{I('dis_m')})" if y == "FY2026" else f"={R('disr')}*(1-{I('dis_m')})"
-        P[R("dep")] = f"={I('dep9')}*(1+1/3)" if y == "FY2026" else f"={R('core')}*{I('dep_pct')}"
+        P[R("dep")] = f"={I('dep9')}*(1+1/3)" if y == "FY2026" else f"=(Seg!{c}{sr['rl']}+Seg!{c}{sr['rinc']})*{I('dep_pct')}/{SVCR}"
         P[R("am")] = f"={I('am26')}" if y == "FY2026" else f"={I('am_run')}"
         P[R("ebit")] = f"={R('rev')}-{R('sal')}-{R('tpsc')}-{R('incc')}-{R('occ')}-{R('sga')}-{R('syn')}-{R('integ')}-{R('disc')}-{R('dep')}-{R('am')}"
         P[R("ebita")] = f"={R('ebit')}+{R('am')}"
         P[R("nopat")] = f"=MAX(0,{R('ebit')})*(1-{I('tax')})+MIN(0,{R('ebit')})"
         P[R("da")] = f"={R('dep')}+{R('am')}"; P[R("capex")] = f"={R('rev')}*{I('capex_pct')}"
-        P[R("dwc")] = f"={I('wc_k')}*({R('rev')}-{Pv('rev')})" if y != "FY2026" else "=0"
+        P[R("dwc")] = f"={I('wc_k')}*({R('rev')}-{Pv('rev')})" if y != "FY2026" else f"=(1-{I('wc_q4r')})*{I('q_wc9')}"
         P[R("acq")] = f"={I('acq26')}" if y == "FY2026" else f"={I('acq_run')}"
         P[R("dsp")] = f"={I('disp26')}" if y == "FY2026" else "=0"
         P[R("fcff")] = f"={R('nopat')}+{R('da')}-{R('capex')}-{R('dwc')}-{R('acq')}+{R('dsp')}"
@@ -530,7 +564,7 @@ P.cell(CK + 5, 1, "註：FY2024–FY2025 為合併前舊分類（Media & Adverti
 
 # ---------------- DCF 頁
 Dp = SH["DCF"]
-Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝NOPAT(FY2033)×(1−g÷RONIC)÷(WACC−g)；期中折現。現金流自資產負債表日（2026-09-30）起算：FY2026 只計全年 FCFF 減前三季已實現（In 頁 q_*；含營運資金季節性流出，第四季回流），折現到股價基準日；三情境各算一次。"
+Dp["A1"] = "DCF（FCFF 標準規格）：FY2026E～FY2032E；永續價值＝NOPAT(FY2033)×(1−g÷RONIC)÷(WACC−g)；期中折現。現金流自資產負債表日（2026-09-30）起算：FY2026 只計全年 FCFF 減前三季已實現（In 頁 q_*；含營運資金季節性流出 2,315.4；第四季回流比例 wc_q4r 基準 100%，Sens 另列只回流一半），折現到股價基準日；三情境各算一次。"
 Dp["A2"] = "WACC 由 Val 頁推出（讀 In 頁基準欄）。年度起訖日：FY(y)＝y-01-01～y-12-31。"
 DR = {}
 KEYS = ["start", "end", "fcff", "ytd", "frac", "t", "df", "pv"]
@@ -575,10 +609,10 @@ vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
-         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note"]
+         "sp9", "sbch", "sbc_pv", "sbc_tv", "sbc_ev", "sbc_vps", "sbc_dcf12", "sbc_cmp", "sbc_w", "sbc_note", "sp11", "cm_be"]
 for i, k in enumerate(vrows): VR[k] = 1 + i
 V.cell(VR["intro"], 1, "估值：DCF（FCFF）與 Comparable（P/S 主腿：同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）加權；目標價為 12 個月後（股價基準日＋12 個月）。三情境 25／50／25。上檔空間不是年化報酬。")
-V.cell(VR["hint"], 1, "同業 4 家（WPP、Publicis、Dentsu、Havas；少於 8 家，不做迴歸）；P/S 分母皆為毛額營收（含自營媒體與代墊），各家毛額與淨營收的差距不同（WPP 2026 前三季毛額 9,647 對淨營收 7,156 百萬英鎊），P/S 口徑只近似可比。rel_mult 歷史序列本次未取得，用 1.00（承重輸入，見 In 頁 cm_adj）。")
+V.cell(VR["hint"], 1, "同業 4 家（WPP、Publicis、Dentsu、Havas；少於 8 家，不做迴歸）；P/S 分母皆為毛額營收（含自營媒體與代墊），各家毛額與淨營收的差距不同（WPP 2026 前三季毛額 9,647 對淨營收 7,156 百萬英鎊），P/S 口徑只近似可比。rel_mult：" + RM_TXT + "（承重輸入，見 In 頁 cm_adj；評等升為買進的分界見本頁「評等分界」列）。")
 V.cell(VR["cap"], 1, "結論（情境加權）").font = BOLD
 
 
@@ -680,8 +714,10 @@ for i, tk in enumerate(PPC["peers"]):
     V.cell(rw, 5, f'=IF(NETWORKDAYS(MIN(C{rw},{I("px_date")}),MAX(C{rw},{I("px_date")}))-1>2,"逾期","")')
 vrow("ps_med", "同業中位數 P/S（現價日同業 P/S）", f"=MEDIAN(B{VR['ps1']}:B{VR['ps4']})")
 vrow("ps_n", "家數", f"=COUNT(B{VR['ps1']}:B{VR['ps4']})")
-V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（逾期家數 %d／%d）；WPP 擇倫敦普通股（便士）並把 TTM 營收換成便士，不用美國 ADR 列（1 ADR＝5 股、需換匯）；資料庫最近一季中位未取得（歷史序列未建立）。Omnicom 自身 P/S %.4f。rel_mult：%s。" % (
-    PP["as_of"], PPC["n_stale"], PPC["n_listed"], PP["companies"]["omnicom"]["own_ps"], ("geo_base（方法 %s，Derived）" % RM_METHOD) if RM_OK else "歷史序列未取得，用 1.00（承重）"))
+V.cell(VR["ps_note"], 1, "G14：同業 P/S 取 %s 現價日（逾期家數 %d／%d）；WPP 擇倫敦普通股（便士）並把 TTM 營收換成便士，不用美國 ADR 列（1 ADR＝5 股、需換匯）；%s。Omnicom 自身 P/S %.4f。rel_mult：%s。" % (
+    PP["as_of"], PPC["n_stale"], PPC["n_listed"],
+    ("資料庫最近一季（%s）同業中位 %.2f（%d 家），現價日中位相對它 %+.1f%%" % (PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["median"], PPC["db_last_quarter"]["n_peers"], PPC["change_vs_db"] * 100)) if PPC.get("db_last_quarter") else "資料庫最近一季中位無資料",
+    PP["companies"]["omnicom"]["own_ps"], ("geo_base（方法 %s，Derived）" % RM_METHOD) if RM_OK else "PS 有效點 %d < 12，用退路值 1.00（Assumed，承重）；參考讀數 %.2f" % (RM_NPS, RM_PSR)))
 
 V.cell(VR["sbch"], 1, "股票薪酬加回 DCF 對照讀數（G5 第 3 條；只作對照，不進加權目標價；FCFF 與永續價值的營業利潤基礎各加回股票薪酬＝營收 × 股票薪酬占營收）").font = BOLD
 for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['sbch']}"] = lab
@@ -698,6 +734,8 @@ vrow("sbc_vps", "每股價值（股票薪酬加回；評價日；US$）")
 vrow("sbc_dcf12", "DCF（股票薪酬加回）情境目標價（US$；12 個月後）", f"={wr('A')}*C{VR['sbc_dcf12']}+{wr('B')}*D{VR['sbc_dcf12']}+{wr('C')}*E{VR['sbc_dcf12']}")
 vrow("sbc_cmp", "對照：DCF（股票薪酬加回；情境加權）相對標準 DCF 目標價的差距", f"=B{VR['sbc_dcf12']}/B{VR['dcf_tp']}-1")
 vrow("sbc_w", "對照：若 DCF 改用加回讀數，加權目標價（US$）與上檔空間", f"={I('w_dcf')}*B{VR['sbc_dcf12']}+(1-{I('w_dcf')})*B{VR['comp_tp']}", f"=B{VR['sbc_w']}/B{VR['px']}-1")
+vrow("cm_be", "評等分界：加權上檔達 +25%（買進）所需的 Comparable 倍數調整係數 cm_adj（其他輸入不變；Comparable 對 cm_adj 為線性）",
+     f"=((1.25*B{VR['px']}-{I('w_dcf')}*B{VR['dcf_tp']})/(1-{I('w_dcf')})*B{VR['sh']}+B{VR['nciv']})/(B{VR['ps_med']}*({wr('A')}*C{VR['ttm_rev']}+{wr('B')}*D{VR['ttm_rev']}+{wr('C')}*E{VR['ttm_rev']}))")
 V.cell(VR["sbc_note"], 1, "標準 DCF 把股票薪酬當費用（營業利益已扣）；加回讀數未計入加回後的稀釋，因此高估，只作與標準讀數對照；不進加權目標價、不改評等。Omnicom 股票薪酬占營收不到 1%，兩讀數差距小。")
 
 for s in "ABC":
@@ -747,16 +785,16 @@ RCR = {}
 rec_rows = [
  ("h1", "1. 合併層：FY2026（情境 B）", None),
  ("g27", "核心營收年增率（本模型對 FY2025 合併可比基期；公司前三季核心成長 7.1%）", (f"=Seg!E{SR['B']['rev']}/Seg!D{SR['B']['core']}-1", f"={Q9('q9_core')}/{Q9('q9_core','B')}-1", f"={Q9('q9_core')}/{Q9('q9_core','B')}-1", "未找到", "")),
- ("rev27", "營收（報告數；US$M）", (f"=PL!E{STR['營收']}", None, None, "未找到", "")),
+ ("rev27", "營收（報告數；US$M）", (f"=PL!E{STR['營收']}", None, None, f"={I('cons_rev26')}", "")),
  ("om27", "GAAP 營業利益率", (f"=PL!E{STR['營業利益率']}", f"={Q9('q9_ebit')}/{Q9('q9_rev')}", f"={I('om9_adj')}", "未找到", "")),
  ("syn", "合併成本綜效（US$M；2026／2027／2028 目標 900／1,300／1,500）", ("=-PL!G%d+%s" % (b_["syn"], I("syn26")), f"={I('syn26')}", f"={I('syn28')}", "未找到", "本模型列 FY2028 計入的綜效＝2026 目標＋增量 × 實現比例；指引低高欄為 2026 與 2028 目標（Q4 2025 簡報 p.5，Interested-party）")),
- ("eps27", "GAAP 稀釋 EPS（US$）", (f"=PL!E{STR['EPS（GAAP 稀釋，美元）']}", f"={Q9('q9_eps')}", None, "未找到", "前三季 GAAP EPS 5.77（調整後 7.25）；共識未取得（StockAnalysis 經權限擋下）")),
+ ("eps27", "GAAP 稀釋 EPS（US$）", (f"=PL!E{STR['EPS（GAAP 稀釋，美元）']}", f"={Q9('q9_eps')}", None, f"={I('cons_eps26')}", "前三季 GAAP EPS 5.77（調整後 7.25）；共識 10.18 為 StockAnalysis 預測頁 9 家平均（2026-10-26），多為調整後 EPS，與本模型 GAAP 不可比")),
  ("capex27", "資本支出（US$M）", (f"=PL!E{b_['capex']}", f"={I('q_capex')}", None, "未找到", "指引低欄為前三季實績")),
  ("h2", "2. FY2027（情境 B）", None),
- ("eps28", "GAAP 稀釋 EPS（US$）", (f"=PL!F{STR['EPS（GAAP 稀釋，美元）']}", None, None, "未找到", "共識未取得")),
- ("rev28", "營收（US$M）", (f"=PL!F{STR['營收']}", None, None, "未找到", "共識未取得")),
+ ("eps28", "GAAP 稀釋 EPS（US$）", (f"=PL!F{STR['EPS（GAAP 稀釋，美元）']}", None, None, f"={I('cons_eps27')}", "共識 11.20 為 StockAnalysis 預測頁摘要（2026-10-26；調整後口徑，與 GAAP 不可比）")),
+ ("rev28", "營收（US$M）", (f"=PL!F{STR['營收']}", None, None, f"={I('cons_rev27')}", "共識 25.19B 為 StockAnalysis 預測頁摘要（2026-10-26；含處分業務退出）")),
  ("h3", "3. 賣方目標價（個別，Interested-party）", None),
- ("tp1", "個別賣方目標價（US$）", ("=Val!B%d" % VR["tp"], None, None, "未找到", "平均目標價與家數未找到（本次未取得資料商頁）")),
+ ("tp1", "賣方平均目標價（US$；本模型欄為加權目標價）", ("=Val!B%d" % VR["tp"], None, None, f"={I('cons_tp')}", "StockAnalysis 預測頁：13 家平均 101.17、中位 100、低 77、高 130，共識評等 Buy（2026-10-26；S&P Global）；個別賣方目標價未逐家列")),
 ]
 r = 3
 for k, lab, spec in rec_rows:
@@ -769,9 +807,11 @@ for k, lab, spec in rec_rows:
             if v is not None and v != "": Rc.cell(r, j, v)
     r += 1
 # FY2026 營收參照區間：前三季實績 ÷ 前三季占全年比（OMC 2024 單獨 與 OMC＋IPG 2024Q4–2025Q3 合併兩種季節比）
-Rc[f"C{RCR['rev27']}"] = f"={Q9('q9_rev')}/(({QH('rev','FY2024')}-{I('rq4_24')})/{QH('rev','FY2024')})"
-Rc[f"D{RCR['rev27']}"] = f"={Q9('q9_rev')}/({I('r9_cmb')}/({I('r9_cmb')}+{I('r4_cmb')}))"
-Rc[f"F{RCR['rev27']}"] = (f'="參照區間＝2026 前三季報告營收 19,228.2 ÷ 前三季占全年比（OMC 2024 單獨 72.5%：Q4 2024 4,322.2；OMC＋IPG 2025 前三季 19,096.5 對 Q4 2024 7,179.2 為 72.7%；Q4 2025 簡報 p.22）；公司無營收指引。本模型 "&TEXT(B{RCR["rev27"]},"#,##0")&"，第四季處分業務減少使本模型低於參照。"')
+_rv1 = f"{Q9('q9_rev')}/(({QH('rev','FY2024')}-{I('rq4_24')})/{QH('rev','FY2024')})"
+_rv2 = f"{Q9('q9_rev')}/({I('r9_cmb')}/({I('r9_cmb')}+{I('r4_cmb')}))"
+Rc[f"C{RCR['rev27']}"] = f"=MIN({_rv1},{_rv2})"   # 參照低＝兩個季節比推算值較小者（2026-12-19 依獨立核對排序）
+Rc[f"D{RCR['rev27']}"] = f"=MAX({_rv1},{_rv2})"
+Rc[f"F{RCR['rev27']}"] = (f'="參照區間＝2026 前三季報告營收 19,228.2 ÷ 前三季占全年比（OMC 2024 單獨 72.5%：Q4 2024 4,322.2；OMC＋IPG 2025 前三季 19,096.5 對 Q4 2024 7,179.2 為 72.7%；Q4 2025 簡報 p.22）；公司無營收指引。本模型 "&TEXT(B{RCR["rev27"]},"#,##0")&"，低於參照低 "&TEXT(B{RCR["rev27"]}/C{RCR["rev27"]}-1,"0.0%")&"（第四季處分業務減少）；StockAnalysis 共識 26.0B（25.8B–26.2B，2026-10-26）。"')
 Rc[f"F{RCR['om27']}"] = (f'="本模型 FY2026 GAAP 營業利益率 "&TEXT(B{RCR["om27"]},"0.0%")&"；參照低欄＝前三季 GAAP 13.3%、高欄＝前三季調整後 14.4%（Q3 簡報 p.31；第四季季節性較高）。"')
 Rc[f"F{RCR['g27']}"] = (f'="本模型 FY2026 核心營收 "&TEXT(Seg!E{SR["B"]["rev"]},"#,##0")&"（FY2025 合併可比基期 "&TEXT(Seg!D{SR["B"]["core"]},"#,##0")&"，第四季核心年增假設 "&TEXT({I("g4q")},"0%")&"）；公司前三季核心有機 5.8%＋匯率 1.3%。"')
 assert RCR["rev27"] == RCR_REV27 and RCR["om27"] == RCR_OM27
@@ -787,9 +827,9 @@ else:
     Rc.cell(RC_REV, 2, "未解（尚未跑反解）")
 r = RC_REV + 5
 Rc.cell(r, 1, "5. 口徑與未找到").font = BOLD
-Rc.cell(r + 1, 1, "同業 P/S 取自 %s（現價日 %s；逾期 %d 家）；分母為各家毛額營收，股數與 TTM 營收取公司公告（Dentsu 股數為第三方研究報告值）；歷史相對倍數未取得（StockAnalysis 經權限擋下），rel_mult 用 1.00。" % (PPF, PP["as_of"], PPC["n_stale"]))
+Rc.cell(r + 1, 1, "同業 P/S 取自 %s（現價日 %s；逾期 %d 家）；分母為各家毛額營收，股數與 TTM 營收取公司公告（Dentsu 股數為第三方研究報告值）；歷史相對倍數：%s；rel_mult 用 1.00。" % (PPF, PP["as_of"], PPC["n_stale"], RM_TXT))
 Rc.cell(r + 2, 1, "2026 Q3（截至 2026-09-30）已滾入：資產負債表日 2026-09-30（現金、債務本金、非控制權益、股數）；DCF 的 FY2026 只計全年 FCFF 減前三季已實現。FY2025 合併可比基期為公司自編的 OMC＋IPG 算術加總（未依 S-X Article 11），第四季核心營收為推估。")
-Rc.cell(r + 3, 1, "未找到：營收與利益率指引（公司不提供）、賣方共識 EPS 與目標價、Beta 第二來源、自營媒體毛利率、AI 相關營收、客戶自製或改用平台工具的流失金額、員工利用率與計費工時；詳見 research_omnicom.md。")
+Rc.cell(r + 3, 1, "未找到：營收與利益率指引（公司不提供）、賣方 GAAP EPS 共識（資料商只列調整後口徑）、個別賣方目標價、自營媒體毛利率、AI 相關營收、客戶自製或改用平台工具的流失金額、員工利用率與計費工時；詳見 research_omnicom.md。")
 RC_END = r + 3
 
 r = RC_END + 2
@@ -805,7 +845,7 @@ RC_END2 = RC_SBC + 3
 # ---------------- Sens 頁
 Se = SH["Sens"]
 Se["A1"] = "敏感度：In 頁每個有「敏感度低／高」區間的輸入，一次動一個、整本 LibreOffice 重算；表中為加權目標價相對基準。情境專屬列與情境權重不列（三情境本身就是情境分析）。"
-Se["A2"] = "token 價格高案（cps 高）只動成本一邊，標「上界」；另列價格與自動化量聯動、模型路由（改用便宜模型）的組合案（原則第 44 條），以及 rel_mult＝本公司現行 P/S 相對值的對照案。群組 IF_HoldEcon 不適用。"
+Se["A2"] = "token 價格高案（cps 高）只動成本一邊，標「上界」；另列價格與自動化量聯動、模型路由（改用便宜模型）的組合案（原則第 44 條），以及 rel_mult 的對照案（併購前中位、PS 參考讀數、本公司現行 P/S 相對值：報告 TTM 與備考 TTM），與 FY2026 第四季營運資金只回流一半的案。群組 IF_HoldEcon 不適用。"
 fp = hashlib.sha256(json.dumps([(k, str(wb["In"].cell(IR[k], 5).value)) for k in sorted(IR)], ensure_ascii=False).encode()).hexdigest()[:12]
 BUILD_ID = f"omnicom-v{VER}-{fp}"
 sens = json.load(open(SENS, encoding="utf-8")) if SENS and os.path.exists(SENS) else None
@@ -832,8 +872,8 @@ So["A1"] = "來源與版本"; So.cell(2, 1, "項目"); So.cell(2, 2, "內容")
 src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_TaskLen、IF_TaskTokFresh／Cached／Dec、IF_PriceFresh／Cached／Out_Terra／Sol／Astra、IF_TaskSucc_Terra／Sol／Astra（data/tokenomics_snapshot_v22.0.json）"),
             ("研究包", RES), ("公司申報", "10-Q 2026 Q3（SEC 0000029989-26-000026，2026-10-23）；8-K 2026-10-22 Q3 2026 新聞稿與法說簡報（0000029989-26-000024）；10-K FY2025（0000029989-26-000006，2026-02-20）；8-K 2026-02-18 Q4 2025 新聞稿與簡報（0000029989-26-000002）"),
             ("同業", "WPP：SEC 6-K（2026-10-29 Q3 Trading Update、2026-12-01 Total Voting Rights）與 20-F FY2025 XBRL；Publicis：FY2025 新聞稿（publicisgroupe.com）、Q3 2026 新聞稿（menafn 轉載）；Dentsu：決算短信 2026-02-13（group.dentsu.com）、Q3 FY2026（medianews4u 轉載）、股數取 Edison 2026-05-20；Havas：FY2025 與 H1 2026 新聞稿（havas.com）、Q3 2026（medianews4u 轉載）"),
-            ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/%s（價格日 %s）" % (PPF, PP["as_of"])), ("歷史相對倍數", "software_ai/data/relmult_hist/out/omnicom.json：%s" % ("geo_base %.4f" % RM_BASE if RM_OK else "未取得（raw 序列未建立），用 1.00")),
-            ("市場資料", "software_ai/data/px/%s（OMC 收盤 %s）；software_ai/data/market_params_%s.json（美 10 年期 rf %s）；Beta：Fox Business OMC 報價頁（2026-12-18）" % (PXF, PXS, PX.DATE, RFD.isoformat())),
+            ("同業倍數", "同業 P/S：software_ai/data/relmult_hist/out/%s（價格日 %s）" % (PPF, PP["as_of"])), ("歷史相對倍數", "software_ai/data/relmult_hist/out/omnicom.json：%s" % ("geo_base %.4f" % RM_BASE if RM_OK else "geo_base 1.00 為退路值（Assumed）：" + RM_TXT)),
+            ("市場資料", "software_ai/data/px/%s（OMC 收盤 %s）；software_ai/data/market_params_%s.json（美 10 年期 rf %s）；Beta：Fox Business OMC 報價頁（2026-12-18）與 StockAnalysis 統計頁（2026-10-26）；賣方共識：StockAnalysis 預測頁（2026-10-26）" % (PXF, PXS, PX.DATE, RFD.isoformat())),
             ("本版事前驗證", "未做")]
 for i, (a, b2) in enumerate(src_rows, 3): So.cell(i, 1, a); So.cell(i, 2, b2)
 
@@ -856,9 +896,9 @@ Rm["A13"] = (f'="Omnicom："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"
 Rm["A14"] = "本版要點"
 Rm["A15"] = "單一報告分部（四個代理網路合併）；營收依公司揭露的五大業務線（Integrated Media、Advertising、Health、Public Relations、Experiential & Other）呈現，合計與合併營收差 0；FY2026 另列已處分與待售業務。"
 Rm["A16"] = "命題模組為原型 L＋A：人力服務營收（時薪由 FY2026 營收、員工數與假設工時反推，Derived）＋自營媒體與商務毛額（第三方服務成本 ×（1＋加成），加成為 Assumed）＋代墊；自動化比例、價格保留率、新服務、客戶自製流失與媒體淨效果為 Assumed，情境分化依據見 In 頁。"
-Rm["A17"] = "IPG 併購：FY2025 報告數只含 IPG 一個月，不可比；可比基期用公司自編的 OMC＋IPG 算術加總（扣處分與待售）。合併綜效 2026／2027／2028 目標 900／1,300／1,500 百萬美元（公司目標），本模型只計 2026 之後增量的一部分（syn_r）；整合費用 FY2026／FY2027／FY2028 分列；發行約 124.4 百萬股換 IPG，之後回購 32 億美元。Comparable 主腿為 P/S（同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）；rel_mult 歷史序列未取得，用 1.00（承重輸入）。"
+Rm["A17"] = "IPG 併購：FY2025 報告數只含 IPG 一個月，不可比；可比基期用公司自編的 OMC＋IPG 算術加總（扣處分與待售）。合併綜效 2026／2027／2028 目標 900／1,300／1,500 百萬美元（公司目標），本模型只計 2026 之後增量的一部分（syn_r）；整合費用 FY2026／FY2027／FY2028 分列；發行約 124.4 百萬股換 IPG，之後回購 32 億美元。Comparable 主腿為 P/S（同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）；rel_mult：" + RM_TXT + "；評等升為買進的 cm_adj 分界見 Val 頁「評等分界」列與 README 合理性關卡列。"
 Rm["A18"] = "未做事項：股票薪酬加回 DCF 只作對照（不進加權目標價；股票薪酬占營收 0.4%，G13 不適用）；事前驗證；三層基準協調不適用（非 Siliconomics 覆蓋）；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：Omnicom 不自建算力。"
-Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"0.0")&" 十億美元、FY2026 營收對參照區間中點差 "&TEXT({VB("g3_rev")},"0.0%")&"、營業利益率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。診斷：兩法落差主要在倍數項（同業 P/S 中位數低、rel_mult 用 1.00），見 Val 的落差分解與現行 P/S÷同業中位數；恆等式核對皆為 0。"')
+Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"0.0")&" 十億美元、FY2026 營收對參照區間中點差 "&TEXT({VB("g3_rev")},"0.0%")&"、營業利益率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。診斷：兩法落差主要在倍數項（同業 P/S 中位數低、rel_mult 用退路值 1.00；併購前歷史相對倍數中位 {RM_PRE_MED:.2f}），見 Val 的落差分解與現行 P/S÷同業中位數；cm_adj 達 "&TEXT({VB("cm_be")},"0.00")&" 時評等升為買進；恆等式核對皆為 0。"')
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率 "&TEXT({I("rf_date")},"yyyy-mm-dd")&"（與現價日相差 "&TEXT({VB("stale_rf")},"0")&" 個交易日，"&{VB("stale_rf","C")}&"）；同業 P/S 價格日 {PP["as_of"]}（逾期 {PPC["n_stale"]} 家）；無風險利率取 {RFC["source"].split("（")[0]}（全批統一，G14）。2026 Q3（截至 2026-09-30，2026-10-22 公布）已滾入。"')
 Rm["A22"] = "主要失效條件（可觀察）：核心有機成長跌回 3% 以下（2026 Q1／Q2／Q3 為 3.9%／6.1%／7.2%，公司口徑）、第三方服務成本占營收持續上升而薪資成本占比下降（自營媒體取代人力服務）、員工數下降而核心營收持平、同業 WPP 淨營收 LFL 持續衰退（2026 前三季 −3.9%）、2027 綜效增量未見於利益率。"
@@ -872,7 +912,7 @@ for i, rk in enumerate(risks, 25):
 Rm.cell(31, 1, "工作表：README、In、Q、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
 Rm["A33"] = "頁"; Rm["B33"] = "輸入"; Rm["C33"] = "推導量"; Rm["D33"] = "因果方向"
 mp = [("Seg", "c9_26、g4q、tps_pct、inc_pct、k_pm、hc26、hrs、hg、rg、gm、a27、a32_A/B/C、r_A/B/C、n27、n32_A/B/C、d27、d32_A/B/C、u27、u32_A/B/C、tlen、cps、px_dec", "人力服務營收、自營媒體毛額、定價侵蝕、自製流失、新服務、推論成本、AI 後人力、五大業務線營收", "人力 × 工時 × 時薪 → 人力服務；第三方服務 ×（1＋加成）→ 媒體毛額；自動化與流失 → 侵蝕"),
-      ("PL", "sal9、occ9、sga9、dep9、gain9、cs、occ_pct、sga_pct、dep_pct、am26、am_run、syn26–28、syn_r、int9、int4、int27、int28、dis9、dis4、dis_m、capex_pct、wc_k、acq26、acq_run、disp26、tax、oth26、oth_net、nci_pct", "營業利益、EBITA、FCFF、淨利、EPS", "營收 − 成本 − 綜效 − 整合 → 營業利益 → NOPAT → FCFF"),
+      ("PL", "sal9、occ9、sga9、dep9、gain9、cs、occ_pct、sga_pct、dep_pct、m_opx、q_wc9、wc_q4r、am26、am_run、syn26–28、syn_r、int9、int4、int27、int28、dis9、dis4、dis_m、capex_pct、wc_k、acq26、acq_run、disp26、tax、oth26、oth_net、nci_pct", "營業利益、EBITA、FCFF、淨利、EPS", "營收 − 成本 − 綜效 − 整合 → 營業利益 → NOPAT → FCFF"),
       ("Val", "rf、beta_raw、erp、kd_sp、g_tv、ronic_sp、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × TTM 營收 → 加權"),
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
@@ -885,6 +925,6 @@ wb["In"].column_dimensions["B"].width = 60; wb["In"].column_dimensions["H"].widt
 wb.defined_names["PL_hdr"] = DefinedName("PL_hdr", attr_text="PL!$C$5:$K$5")
 wb.save(OUT)
 rowmap = {"IR": IR, "SR": SR, "PR": PR, "STR": STR, "SPR": SPR, "VR": VR, "DR": DR, "RV": RV, "RCR": RCR, "CK": CK, "QR": QR, "Q9R": Q9R, "SE_ROWS": SE_ROWS, "SE_END": SE_END, "SCN_H": SCN_H, "SCN_ROWS": SCN_ROWS,
-          "BUILD_ID": BUILD_ID, "FP": fp, "HDR_R": hdr_r, "GATE": GATE, "TVC": TVC, "TV_END": TV_END, "RC_REV": RC_REV, "RC_END": RC_END, "RC_SBC": RC_SBC, "RC_END2": RC_END2, "CPS": CPS, "OWN_REL": OWN_REL, "RM_OK": RM_OK}
+          "BUILD_ID": BUILD_ID, "FP": fp, "HDR_R": hdr_r, "GATE": GATE, "TVC": TVC, "TV_END": TV_END, "RC_REV": RC_REV, "RC_END": RC_END, "RC_SBC": RC_SBC, "RC_END2": RC_END2, "CPS": CPS, "OWN_REL": OWN_REL, "RM_OK": RM_OK, "OWN_REL_PF": OWN_REL_PF, "RM_PRE_MED": RM_PRE_MED, "RM_PSR": RM_PSR}
 if ROWMAP: json.dump(rowmap, open(ROWMAP, "w"), ensure_ascii=False, indent=1)
 print("built", OUT, BUILD_ID)

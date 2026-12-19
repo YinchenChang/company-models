@@ -27,9 +27,14 @@ _rm = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".
 for _k, _lab in (("ps_only", "只用 PS 讀數"), ("psg_only", "只用 PSG 讀數")):
     if (_rm.get("sens") or {}).get(_k) is not None:
         cases.append(dict(key=f"cm_adj:{_k}", side="相對倍數", label=f"歷史相對倍數：{_lab}（Comparable 倍數調整係數 cm_adj）", setting=f"cm_adj＝{_rm['sens'][_k]:g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _rm["sens"][_k])]))
-# 歷史序列未取得時的對照案：cm_adj＝本公司現行 P/S ÷ 同業中位（市場目前給的相對倍數）
-if rm.get("OWN_REL"):
-    cases.append(dict(key="cm_adj:own_rel", side="相對倍數", label="Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（歷史序列未取得時的對照）", setting=f"cm_adj＝{rm['OWN_REL']:.4g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", rm["OWN_REL"])]))
+# 歷史相對倍數的對照案（有效點未達 12 點、基準用退路值 1.00 時；2026-12-19 依獨立核對，專案預設）：
+#   併購前中位、PS 參考讀數、本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG 一個月，分母偏小）與備考 TTM 版
+for _key, _v, _lab in (("cm_adj:pre_med", rm.get("RM_PRE_MED"), "Comparable 倍數調整係數改用併購前歷史相對倍數中位（2021-12～2025-06 共 8 點）"),
+                       ("cm_adj:ps_reading", rm.get("RM_PSR"), "Comparable 倍數調整係數改用 PS 參考讀數（10 點中位，含 IPG 併入後失真點）"),
+                       ("cm_adj:own_rel", rm.get("OWN_REL"), "Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（報告 TTM 只含 IPG 一個月，分母偏小）"),
+                       ("cm_adj:own_rel_pf", rm.get("OWN_REL_PF"), "Comparable 倍數調整係數改用本公司現行 P/S ÷ 同業中位（備考 TTM：2025 Q4 換成 OMC＋IPG 合併 7,228.5）")):
+    if _v:
+        cases.append(dict(key=_key, side="相對倍數", label=_lab, setting=f"cm_adj＝{_v:.4g}（基準 {base['cm_adj']:g}）", sets=[("cm_adj", _v)]))
 if "ps_use_db" in IR:
     cases.append(dict(key="ps_use_db:db_quarter", side="同業 P/S", label="同業 P/S＝資料庫最近一季中位（對照：v0.2／v0.2.1 的值）", setting="ps_use_db＝1（ps_med_db＝%g）" % base["ps_med_db"], sets=[("ps_use_db", 1)]))
 # 聯動與模型路由（原則第 44 條）
