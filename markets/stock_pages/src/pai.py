@@ -5,6 +5,7 @@
 用法（在 company-models 根目錄）：python3 markets/stock_pages/src/pai.py <資料夾> 輸出.html 清單.json"""
 import sys, re, csv, os, itertools
 from swp import *
+RCOL["收支不足"] = "#8e6bbf"
 import glob as _g, importlib.util as _iu
 CFG = {}
 for _f in sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pai_cfg", "*.py"))):
@@ -431,6 +432,22 @@ def make(key, out_html, out_json):
     tp_raw = tp
     tp_dcf, _ = vn("估值", "現金流折現目標價（情境加權）", [r"^DCF 目標價（情境加權", r"^DCF 目標價"])
     tp_cmp, r_cmp = vn("估值", "同業比較目標價（情境加權）", [r"^Comparable 目標價（相對倍數調整後", r"^Comparable 目標價（情境加權", r"^Comparable 目標價（EV", r"^Comparable 目標價（", r"^分部加總目標價"])
+    if tp_dcf is None and tp_cmp is None:   # 情境表右側另有「加權」欄、沒有單獨的情境加權目標價列（發那科：DCF 情境目標價 E 欄、Comparable 相對倍數調整後 E 欄）
+        def wcell(pats):
+            for j in vj:
+                a = lab(s, "Val", j)
+                if a and any(re.match(p_, a) for p_ in pats):
+                    cs = scen_cols(j); wc = chr(ord(cs[-1]) + 1)
+                    hj = next((i for i in range(j, 0, -1) if isinstance(s.idx["Val"].get(i, {}).get(cs[0]), str) and re.match(r"情境 ?A", s.idx["Val"][i][cs[0]].strip())), None)
+                    if hj and str(s.idx["Val"][hj].get(wc, "")).strip() == "加權" and isinstance(raw("Val", f"{wc}{j}"), float):
+                        return wc, j
+            return None, None
+        wc, j = wcell([r"^DCF 情境目標價"])
+        if wc:
+            tp_dcf = N("估值", "現金流折現目標價（情境加權）", "Val", f"{wc}{j}")
+        wc, j = wcell([r"^Comparable（相對倍數調整後"])
+        if wc:
+            tp_cmp, r_cmp = N("估值", "同業比較目標價（情境加權）", "Val", f"{wc}{j}"), j
     cmp_lab = lab(s, "Val", r_cmp) if r_cmp else ""
     CMPN = "分部加總（倍數為假設）" if cmp_lab.startswith("分部加總") else "同業比較"
     import openpyxl as _ox
@@ -462,8 +479,25 @@ def make(key, out_html, out_json):
         wv, _ = vn("表2", "DCF 權重", [r"^DCF 權重"])
         if wv is not None:
             tpS = [calc("表2", f"情境目標價 {SC[i]}", wv * dcfS[i] + (1 - wv) * cmpS[i], "DCF 權重 × DCF ＋（1 − 權重）× 分部加總") for i in range(3)]
-    up = calc("橫幅", "上檔空間（最新收盤）", U(tp), "加權目標價 ÷ 最新收盤 − 1")
-    rate = rating(up)
+        elif "w_dcf" in _wb.defined_names:   # Val 頁沒有「DCF 權重」列、權重只在 In 頁具名範圍 w_dcf（發那科）
+            wsh, wref = named("w_dcf")
+            wv = N("表2", "DCF 權重（In 頁 w_dcf）", wsh, wref)
+            tpS = [calc("表2", f"情境目標價 {SC[i]}", wv * dcfS[i] + (1 - wv) * cmpS[i], "w_dcf × DCF 情境目標價 ＋（1 − w_dcf）× 同業比較情境目標價") for i in range(3)]
+            r_sc = None
+    up =calc("橫幅", "上檔空間（最新收盤）", U(tp), "加權目標價 ÷ 最新收盤 − 1")
+    vrate = rating(up)   # 估值評等（只看上檔）
+    # 收支關卡（與實體 AI 地圖 valuation 的 tier 同一規則）：關卡判定為不通過、且估值評等為買進以上者，頁面評等列「收支不足」
+    gate_fail = str(gate).strip().startswith("不通過")
+    rate = "收支不足" if gate_fail and vrate in ("強力買進", "買進") else vrate
+    GF = rate != vrate
+    gate_why = re.sub(r"^不通過[（(]?", "", str(gate).strip()).rstrip("）)").strip("：: ")
+    if GF and not gate_why:   # 判定格只有「不通過」：補上判定用的合計與期間（Val 頁「入不敷出判定用」列；期間取「收支關卡：」列標籤）
+        gv_, _ = vn("對帳", "入不敷出判定用合計（情境 B）", [r"^入不敷出判定用"])
+        jl = next((j for j in vj if (lab(s, "Val", j) or "").startswith("收支關卡：")), None)
+        per = re.sub(r"（.*$", "", lab(s, "Val", jl)[5:]) if jl else "五年自由現金流合計"
+        if gv_ is not None:
+            gate_why = f"情境 B {per} {fmt(gv_, 0).replace('-', '−')} {MU}"
+    rate_lbl = f"估值面{vrate}，收支關卡不通過，評等為收支不足" if GF else rate   # 括號裡「（上檔，評等）」用
     if rate_m in ("強力買進", "買進", "中立", "放空", "強力放空"):
         assert rate_m == rating(tp / px - 1), (rate_m, tp / px - 1)
     mv = calc("命題", "模型現價日以來股價變動", s.px2 / px - 1, "最新收盤 ÷ 模型現價 − 1")
@@ -486,7 +520,12 @@ def make(key, out_html, out_json):
         cmpS = cmpS and [Z(f"同業比較{i}", v) for i, v in enumerate(cmpS)]
         s.px2 = 100.0; s.un = UN = "指數（最新收盤＝100）"; d0 = 0
         F = lambda v: "—" if v is None else fmt(v, 0)
-    rj = lambda pre: next((f"A{j}" for j in sorted(s.idx["README"]) if lab(s, "README", j).startswith(pre)), None)
+    def rj(pre):
+        j = next((j for j in sorted(s.idx["README"]) if lab(s, "README", j).startswith(pre)), None)
+        if j is None:
+            return None
+        b = s.idx["README"][j].get("B")   # A 欄只有標題（「命題」「失效條件」）、內文在 B 欄（發那科）
+        return f"B{j}" if str(s.idx["README"][j].get("A", "")).strip() == pre and isinstance(b, str) and len(b) > len(pre) else f"A{j}"
     r_th = rj("命題：") or rj("命題")   # 先找「命題：」開頭的列；「命題、結論與重點觀察的數字由公式…」是說明列
     thesis_model = Sx("命題", "模型命題（模型原文）", "README", r_th) if r_th else ""
     inval_model = Sx("資料狀態", "模型失效條件（模型原文）", "README", rj("失效條件")) if rj("失效條件") else ""
@@ -527,7 +566,7 @@ def make(key, out_html, out_json):
     cand = []
     for j in range(j0, j_rev["B"]):
         a = re.sub(r"（情境 [ABC]）$", "", lab(s, "PL", j))
-        if not a or any(x in a for x in ("年增", "檢查", "尾端", "參考", "份額", "比例", "占比", "售價", "銷量", "出貨", "每台", "毛利", "係數", "指數", "命題模組")):
+        if not a or any(x in a for x in ("年增", "檢查", "尾端", "參考", "份額", "比例", "占比", "售價", "銷量", "出貨", "每台", "毛利", "係數", "指數", "命題模組", "÷")):
             continue
         if "營收" not in a and not a.startswith("用途："):
             continue
@@ -602,32 +641,32 @@ def make(key, out_html, out_json):
             continue
         x = max(cands, key=lambda x: abs(x["rel"]))
         picks.append((short(x["name"], 22) + {"低": "（輸入調低）", "高": "（輸入調高）"}[x["side"]], x["r"]))
-    cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
+    cases, rates, flips, up_fl, ch1 = fig1(s, tp, vrate, picks)
     to_mid = [x for x in rows_ if rating(U(x["tp"])) == "中立"]
     ttl = {"強力買進": "把關鍵假設換掉，強力買進撐得住嗎？", "買進": "把關鍵假設換掉，買進撐得住嗎？", "中立": "把關鍵假設換掉，評等會離開中立嗎？",
-           "放空": "把關鍵假設換掉，放空撐得住嗎？", "強力放空": "把關鍵假設換掉，強力放空撐得住嗎？"}[rate]
-    n_same = sum(1 for x in rows_ if rating(U(x["tp"])) == rate)
+           "放空": "把關鍵假設換掉，放空撐得住嗎？", "強力放空": "把關鍵假設換掉，強力放空撐得住嗎？"}[vrate] if not GF else f"把關鍵假設換掉，估值面的{vrate}撐得住嗎？"
+    n_same = sum(1 for x in rows_ if rating(U(x["tp"])) == vrate)
     same_bw = short(best["name"], 22) == short(worst["name"], 22)   # 最高、最低是同一項的高案與低案時，標明哪一案
     bw_sd = lambda x: ({"組合": "（組合案）", "診斷": "（診斷案）"}.get(x.get("kind")) or SIDE.get(x["side"])) or ("（輸入調低）" if re.search(r"sens\.low|低案|取低", x["label"]) else "（輸入調高）" if re.search(r"sens\.high|高案|取高", x["label"]) else "")
     bw_nm = lambda x: short(x["name"], 22) + (bw_sd(x) if same_bw else "")
     c1 = card("c1", "圖 1b", ttl,
-              f"<b>模型一共試了 {len(rows_)} 個換法，{n_same} 個維持{rate}。</b>目標價最高的換法是「{esc(bw_nm(best))}」{F(best['tp'])} {UN}（{rating(U(best['tp']))}），最低的是「{esc(bw_nm(worst))}」{F(worst['tp'])}（{rating(U(worst['tp']))}）；改變評等的有 {len(flips)} 個（往上 {up_fl} 個）。",
-              ch1, f"每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 {F(s.px2)} {UN}（{px2d}）照評等規則算的評等。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。",
+              f"<b>模型一共試了 {len(rows_)} 個換法，{n_same} 個{'估值面' if GF else ''}維持{vrate}。</b>目標價最高的換法是「{esc(bw_nm(best))}」{F(best['tp'])} {UN}（{rating(U(best['tp']))}），最低的是「{esc(bw_nm(worst))}」{F(worst['tp'])}（{rating(U(worst['tp']))}）；改變{'估值' if GF else ''}評等的有 {len(flips)} 個（往上 {up_fl} 個）。" + (f"收支關卡不通過（{esc(gate_why)}），估值面買進以上的換法，頁面評等都列收支不足。" if GF else ""),
+              ch1, f"每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 {F(s.px2)} {UN}（{px2d}）照評等規則算的{'估值' if GF else ''}評等{'（未套收支關卡）' if GF else ''}。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。",
               "Val；Sens 頁各案。")
 
     # 圖 1：現價對各算法
     M2 = "分部加總（本模型沒有單獨的現金流折現與同業比較）" if (tp_dcf is None and tp_cmp is None) else f"現金流折現 {F(tp_dcf)}、{CMPN} {F(tp_cmp)}、兩法"
-    ways = [("現金流折現（情境加權）", tp_dcf), (f"{CMPN}（情境加權）", tp_cmp), ("模型目標價（兩法加權）", tp)] + [(f"只看{SC[i]}情境", tpS[i]) for i in (0, 2)] + [(f"所有換法裡最高：{short(best['name'], 16)}{case_sfx(best)}", best["tp"]), (f"所有換法裡最低：{short(worst['name'], 16)}{case_sfx(worst)}", worst["tp"])]
+    ways = [("現金流折現（情境加權）", tp_dcf), (f"{CMPN}（情境加權）", tp_cmp), ("模型目標價（分部加總）" if (tp_dcf is None and tp_cmp is None) else "模型目標價（兩法加權）", tp)] + [(f"只看{SC[i]}情境", tpS[i]) for i in (0, 2)] + [(f"所有換法裡最高：{short(best['name'], 16)}{case_sfx(best)}", best["tp"]), (f"所有換法裡最低：{short(worst['name'], 16)}{case_sfx(worst)}", worst["tp"])]
     ways = [w for w in ways if w[1] is not None]
     hi_w = max(ways, key=lambda t: t[1])
     above = [nm for nm, v in ways if v >= s.px2]
-    if rate in ("強力買進", "買進"):
+    if vrate in ("強力買進", "買進"):
         t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
         q0 = f"現價相當於模型的哪一種算法？{P}的上檔靠什麼？"
-    elif rate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
+    elif vrate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
         t0 = (f"<b>沒有任何一種算法到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
         q0 = f"現價相當於模型的哪一種算法？"
-    elif rate == "中立":
+    elif vrate == "中立":
         t0 = f"<b>現價落在模型的算法之間。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}；高於現價的有 {len(above)} 種。"
         q0 = f"現價相當於模型的哪一種算法？"
     else:
@@ -635,7 +674,7 @@ def make(key, out_html, out_json):
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),
-              "每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。" + (f"{CMPN}的口徑：{esc(short(cmp_lab, 60))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), "Val；Sens 頁各案。")
+              "每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。" + (f"顏色是估值評等；收支關卡不通過（{esc(gate_why)}），頁面評等為收支不足。" if GF else "") + (f"{CMPN}的口徑：{esc(short(cmp_lab, 60))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), "Val；Sens 頁各案。")
 
     i27 = iy.get("FY2027")
     pe_ok = (not c.get("no_pe")) and eps and i27 is not None and eps[i27] and eps[i27] > 0
@@ -650,20 +689,31 @@ def make(key, out_html, out_json):
         pe27 = calc("命題", "最新收盤 ÷ FY2027 每股盈餘（基準）", px_real / eps[i27], "最新收盤 ÷ PL 該列 FY2027") if pe_ok else None
     # ── 文字代號 ──
     V = dict(px=F(s.px2), px_date=px2d, tp=F(tp), up=spct(up), rate=rate, dcf=F(tp_dcf), cmp=F(tp_cmp), tpA=F(tpS[0]), tpB=F(tpS[1]), tpC=F(tpS[2]),
-             mpx=F(px), mpx_date=pxd, mv=spct(mv, 0), un=UN, mu=MU, upA=sp(U(tpS[0]), 0), upC=sp(U(tpS[2]), 0), up_dcf=sp(U(tp_dcf), 0), up_cmp=sp(U(tp_cmp), 0), pe27=fmt(pe27, 1) if pe27 else "—", nsens=str(len(s.sens_rows)), nfl=str(sum(1 for x in s.sens_rows if rating(U(x["tp"])) != rate)),
-             upB=sp(U(tpS[1]), 0), rateA=rating(U(tpS[0])), rateB=rating(U(tpS[1])), rateC=rating(U(tpS[2])), fl_sum=fl_sum(s.sens_rows, U, rate))
+             mpx=F(px), mpx_date=pxd, mv=spct(mv, 0), un=UN, mu=MU, upA=sp(U(tpS[0]), 0), upC=sp(U(tpS[2]), 0), up_dcf=sp(U(tp_dcf), 0), up_cmp=sp(U(tp_cmp), 0), pe27=fmt(pe27, 1) if pe27 else "—", nsens=str(len(s.sens_rows)), nfl=str(sum(1 for x in s.sens_rows if rating(U(x["tp"])) != vrate)), vrate=vrate,
+             upB=sp(U(tpS[1]), 0), rateA=rating(U(tpS[0])), rateB=rating(U(tpS[1])), rateC=rating(U(tpS[2])), fl_sum=fl_sum(s.sens_rows, U, vrate))
     # 文字欄也可以是函式 f(K)：需要依最新收盤判斷評等或讀敏感度列時用（K.sx(標籤) 取 Sens 一列；K.F／K.U／K.rating 同本頁）
-    K = type("K", (), dict(s=s, V=V, F=staticmethod(F), U=staticmethod(U), rating=staticmethod(rating), rate=rate, tp=tp, px2=s.px2,
+    K = type("K", (), dict(s=s, V=V, F=staticmethod(F), U=staticmethod(U), rating=staticmethod(rating), rate=rate, vrate=vrate, tp=tp, px2=s.px2,
                             sx=staticmethod(lambda lab_: next(x for x in s.sens_rows if x["label"] == lab_))))
-    T = lambda t: t(K) if callable(t) else t.format(**V)
+    # 本益比與同業倍數的口徑說明（核對 Q 的 S1）：文字在同一句裡把 {pe27} 與同業倍數並列時，句末自動補上期間與報價日的差
+    fy_m = re.search(r"FY(\d{4})＝(\d{4}) 年 (.+?)至 (\d{4}) 年 ([^）]+)）", c.get("fy", ""))
+    if fy_m:
+        sh_ = 2027 - int(fy_m.group(1))
+        pe_note = f"（口徑不同：同業是模型現價日 {pxd} 報價的未來 12 個月前瞻本益比，FY2027 是 {int(fy_m.group(2)) + sh_} 年 {fy_m.group(3).strip()}至 {int(fy_m.group(4)) + sh_} 年 {fy_m.group(5).strip()}）"
+    elif pxd != px2d:   # 日曆年：期間大致相同，只差報價日
+        pe_note = f"（同業倍數是模型現價日 {pxd} 的前瞻報價，本公司用 {px2d} 收盤）"
+    else:
+        pe_note = ""
+    pe_fix = lambda t: re.sub(r"(\{pe27\} 倍[^。；]*?同業[^。；]*?)([。；])", lambda mm: mm.group(1) + pe_note.replace("{", "{{").replace("}", "}}") + mm.group(2), t, count=1)
+    T = lambda t: t(K) if callable(t) else pe_fix(t).format(**V)
 
     sec1 = sec("s1", "1　命題與核心問題",
                f"<b>模型命題（模型原文）：</b>{esc(thesis_model.replace('命題：', '').rstrip('。'))}。{c.get('model_note', '')}<br><b>我們怎麼看：</b>{T(c['thesis'])}<br><b>核心問題：</b>{T(c['core'])}" + (f" {c['fy']}" if c.get("fy") else " 會計年度＝日曆年。")) + c0 + c1
 
     # ── 2 估值 ──
-    c2 = card("c2", "圖 2", "三個目標價對最新收盤，各在哪裡？",
-              (f"<b>本模型採分部加總</b>，沒有單獨的現金流折現與同業比較；加權目標價 {F(tp)} {UN}（{spct(up)}，{rate}）。" if (tp_dcf is None and tp_cmp is None) else f"<b>現金流折現 {F(tp_dcf)}（{sp(U(tp_dcf), 0)}）、{CMPN} {F(tp_cmp)}（{sp(U(tp_cmp), 0)}）</b>，兩法加權 {F(tp)} {UN}（{spct(up)}，{rate}）。"),
-              hbar_chart([w for w in [("現金流折現", tp_dcf), (CMPN, tp_cmp), ("兩法加權（主要目標價）", tp)] if w[1] is not None], UN, colors=[C[0], C[1], RCOL[rate]], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=230),
+    SOTP = tp_dcf is None and tp_cmp is None   # 分部加總模型：只有一個目標價（核對 Q 的 S4）
+    c2 = card("c2", "圖 2", "分部加總的目標價對最新收盤，在哪裡？" if SOTP else "三個目標價對最新收盤，各在哪裡？",
+              (f"<b>本模型採分部加總</b>，沒有單獨的現金流折現與同業比較；加權目標價 {F(tp)} {UN}（{spct(up)}，{rate_lbl}）。" if (tp_dcf is None and tp_cmp is None) else f"<b>現金流折現 {F(tp_dcf)}（{sp(U(tp_dcf), 0)}）、{CMPN} {F(tp_cmp)}（{sp(U(tp_cmp), 0)}）</b>，兩法加權 {F(tp)} {UN}（{spct(up)}，{rate_lbl}）。"),
+              hbar_chart([w for w in [("現金流折現", tp_dcf), (CMPN, tp_cmp), ("分部加總（加權目標價）" if SOTP else "兩法加權（主要目標價）", tp)] if w[1] is not None], UN, colors=[C[0], C[1], RCOL[vrate]], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=230),
               "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + (f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
     t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
                f"樂觀 {F(tpS[0])}、基準 {F(tpS[1])}、保守 {F(tpS[2])} {UN}；相對最新收盤 {sp(U(tpS[0]), 0)}／{sp(U(tpS[1]), 0)}／{sp(U(tpS[2]), 0)}。",
@@ -861,7 +911,7 @@ def make(key, out_html, out_json):
     sec8 = sec("s8", "8　對帳") + t8
 
     # ── 9 資料狀態 ──
-    t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{pxd} 收盤 {F(px)}（模型評等 {rate_m}，投資建議 {rec_m}）"], ["本頁用的現價", f"{px2d} 收盤 {F(s.px2)}（{spct(up)}，{rate}）"],
+    t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{pxd} 收盤 {F(px)}（模型評等 {rate_m}，投資建議 {rec_m}）"], ["本頁用的現價", f"{px2d} 收盤 {F(s.px2)}（{spct(up)}，{rate_lbl}）"],
                                           ["收支關卡", esc(gate)], ["模型資料截止", f"{pxd}；之後股價 {spct(mv, 0)}，目標價仍是模型當時的計算"]],
                           "本頁的上檔與評等用最新收盤；目標價是模型用當時資料（含同業倍數）算的。", "", "Val；README。")
     inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [esc(inval_model.replace("失效條件（可觀察）：", "模型列的失效條件：")), T(c["watch"])])
@@ -875,9 +925,10 @@ def make(key, out_html, out_json):
                      top_sens=[(v["name"], v["lo"], v["hi"], "估值面" if v["val"] else "營運面") for k_, v in s.pairs[:10]],
                      flips=[(x["label"], x["tp"]) for x in flips][:10], flips_all=[(x["label"], x["key"], x["side"], "估值面" if x["val"] else "營運面", round(U(x["tp"]), 4), rating(U(x["tp"]))) for x in flips], reverse=rr, recon=rr8, segments=[x[1] for x in segs] if segs else None,
                      pl_rows=[[str(x) for x in r] for r in rows5], years=Y7), open(os.environ["FACTS"], "w"), ensure_ascii=False, indent=1)
-    banner = (f"<p>{P} 最新收盤 {fmt(px_real, 2)} {c['un']}，模型上檔空間 <b>{spct(up)}</b>（台股不公開目標價；本頁價格以最新收盤＝100 的指數表示），{rate}。" if notp else f"<p>{P} 最新收盤 {F(s.px2)} {UN}，模型加權目標價 <b>{F(tp)} {UN}（{spct(up)}）</b>，{rate}。") + f"{T(c['lede'])}</p>"
-    obs = [f"<b>評等：{rate}。</b>{T(c['rate_note'])}",
-           f"<b>為什麼{ {'強力買進': '看多', '買進': '看多', '中立': '中立', '放空': '看空', '強力放空': '看空'}[rate] }：</b>{T(c['why'])}",
+    banner = (f"<p>{P} 最新收盤 {fmt(px_real, 2)} {c['un']}，模型上檔空間 <b>{spct(up)}</b>（台股不公開目標價；本頁價格以最新收盤＝100 的指數表示），{rate_lbl}。" if notp else f"<p>{P} 最新收盤 {F(s.px2)} {UN}，模型加權目標價 <b>{F(tp)} {UN}（{spct(up)}）</b>，{rate_lbl}。") + f"{T(c['lede'])}</p>"
+    gate_auto = f"依上檔 {spct(up)} 是{vrate}，但收支關卡不通過（{gate_why}），評等為收支不足。" if GF else ""
+    obs = [f"<b>評等：{rate}。</b>{gate_auto}{T(c['rate_note'])}",
+           f"<b>為什麼{ {'強力買進': '看多', '買進': '看多', '中立': '中立', '放空': '看空', '強力放空': '看空', '收支不足': '不列買進'}[rate] }：</b>{T(c['why'])}",
            f"<b>證據：</b>{T(c['evid'])}",
            f"<b>風險：</b>{T(c['risk'])}",
            f"<b>最需要觀察：</b>{T(c['watch'])}"]

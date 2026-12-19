@@ -5,7 +5,7 @@
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "f8c95a44",
+  "cm_commit": "3fcc6c76",
   "built": "2026-12-19",
   "price_date": "上市公司一律用 2026-12-18 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04）、ABBN（2026-12-17）、ASML（2026-12-17）、BESI（2026-12-17） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-18",
@@ -13889,7 +13889,15 @@
    "title": "Cerebras個股模型",
    "date": "2026-12-06",
    "ver": "v0.1.6",
-   "xlsx": "20261206_Cerebras個股模型_v0.1.6.xlsx"
+   "xlsx": "20261206_Cerebras個股模型_v0.1.6.xlsx",
+   "read": {
+    "name": "Cerebras Systems",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1.6",
+    "px_date": "2026-12-18",
+    "page": "stocks/cbrs.html"
+   }
   },
   "000660": {
    "folder": "skhynix",
@@ -13993,7 +14001,15 @@
    "title": "台達電個股模型",
    "date": "2026-11-21",
    "ver": "v0.5.9",
-   "xlsx": "20261121_台達電個股模型_v0.5.9.xlsx"
+   "xlsx": "20261121_台達電個股模型_v0.5.9.xlsx",
+   "read": {
+    "name": "台達電子",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.5.9",
+    "px_date": "2026-12-18",
+    "page": "stocks/delta.html"
+   }
   },
   "2382": {
    "folder": "quanta",
@@ -14036,9 +14052,9 @@
    "xlsx": "20261219_Advantest個股模型_v0.7.9.xlsx",
    "read": {
     "name": "Advantest",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-19",
-    "model_ver": "v0.7.8",
+    "model_ver": "v0.7.9",
     "px_date": "2026-12-18",
     "page": "stocks/advantest.html"
    }
@@ -14129,7 +14145,15 @@
    "title": "Meta個股模型",
    "date": "2026-12-06",
    "ver": "v0.2.4",
-   "xlsx": "20261206_Meta個股模型_v0.2.4.xlsx"
+   "xlsx": "20261206_Meta個股模型_v0.2.4.xlsx",
+   "read": {
+    "name": "Meta Platforms",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2.4",
+    "px_date": "2026-12-18",
+    "page": "stocks/meta.html"
+   }
   },
   "SPCX": {
    "folder": "spacex",
@@ -14185,7 +14209,15 @@
    "title": "WhiteFiber個股模型",
    "date": "2026-12-07",
    "ver": "v0.4.6",
-   "xlsx": "20261207_WhiteFiber個股模型_v0.4.6.xlsx"
+   "xlsx": "20261207_WhiteFiber個股模型_v0.4.6.xlsx",
+   "read": {
+    "name": "WhiteFiber",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.4.6",
+    "px_date": "2026-12-18（模型用 2026-11-20）",
+    "page": "stocks/whitefiber.html"
+   }
   },
   "00100": {
    "folder": "minimax",
@@ -14353,7 +14385,15 @@
    "title": "SanDisk個股模型",
    "date": "2026-12-04",
    "ver": "v0.5.8",
-   "xlsx": "20261204_SanDisk個股模型_v0.5.8.xlsx"
+   "xlsx": "20261204_SanDisk個股模型_v0.5.8.xlsx",
+   "read": {
+    "name": "SanDisk",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.5.8",
+    "px_date": "2026-12-18",
+    "page": "stocks/sndk.html"
+   }
   },
   "COHR": {
    "folder": "cohr",
@@ -14361,7 +14401,15 @@
    "title": "Coherent個股模型",
    "date": "2026-12-05",
    "ver": "v0.4.9",
-   "xlsx": "20261205_Coherent個股模型_v0.4.9.xlsx"
+   "xlsx": "20261205_Coherent個股模型_v0.4.9.xlsx",
+   "read": {
+    "name": "Coherent",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.4.9",
+    "px_date": "2026-12-18",
+    "page": "stocks/cohr.html"
+   }
   },
   "LITE": {
    "folder": "lite",
@@ -14417,7 +14465,15 @@
    "title": "Fabrinet個股模型",
    "date": "2026-12-05",
    "ver": "v0.3.8",
-   "xlsx": "20261205_Fabrinet個股模型_v0.3.8.xlsx"
+   "xlsx": "20261205_Fabrinet個股模型_v0.3.8.xlsx",
+   "read": {
+    "name": "Fabrinet",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3.8",
+    "px_date": "2026-12-18",
+    "page": "stocks/fabrinet.html"
+   }
   },
   "CRDO": {
    "folder": "crdo",
@@ -14473,7 +14529,15 @@
    "title": "艾克爾個股模型",
    "date": "2026-12-06",
    "ver": "v0.4.7",
-   "xlsx": "20261206_艾克爾個股模型_v0.4.7.xlsx"
+   "xlsx": "20261206_艾克爾個股模型_v0.4.7.xlsx",
+   "read": {
+    "name": "Amkor Technology",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.4.7",
+    "px_date": "2026-12-18",
+    "page": "stocks/amkr.html"
+   }
   },
   "2383": {
    "folder": "emc",
@@ -14513,7 +14577,15 @@
    "title": "南電個股模型",
    "date": "2026-12-07",
    "ver": "v0.3.9",
-   "xlsx": "20261207_南電個股模型_v0.3.9.xlsx"
+   "xlsx": "20261207_南電個股模型_v0.3.9.xlsx",
+   "read": {
+    "name": "南亞電路板",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3.9",
+    "px_date": "2026-12-18",
+    "page": "stocks/nanya_pcb.html"
+   }
   },
   "2368": {
    "folder": "gce",
@@ -14553,7 +14625,15 @@
    "title": "味之素個股模型",
    "date": "2026-12-19",
    "ver": "v0.3.10",
-   "xlsx": "20261219_味之素個股模型_v0.3.10.xlsx"
+   "xlsx": "20261219_味之素個股模型_v0.3.10.xlsx",
+   "read": {
+    "name": "味之素",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3.10",
+    "px_date": "2026-12-18",
+    "page": "stocks/ajinomoto.html"
+   }
   },
   "300476": {
    "folder": "victory_giant",
@@ -14625,7 +14705,15 @@
    "title": "科林研發模型",
    "date": "2026-12-06",
    "ver": "v0.3.8",
-   "xlsx": "20261206_科林研發模型_v0.3.8.xlsx"
+   "xlsx": "20261206_科林研發模型_v0.3.8.xlsx",
+   "read": {
+    "name": "Lam Research",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3.8",
+    "px_date": "2026-12-18",
+    "page": "stocks/lrcx.html"
+   }
   },
   "KLAC": {
    "folder": "klac",
@@ -14681,7 +14769,15 @@
    "title": "BESI模型",
    "date": "2026-12-06",
    "ver": "v0.2.7",
-   "xlsx": "20261206_BESI模型_v0.2.7.xlsx"
+   "xlsx": "20261206_BESI模型_v0.2.7.xlsx",
+   "read": {
+    "name": "BE Semiconductor Industries",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2.7",
+    "px_date": "2026-12-17",
+    "page": "stocks/besi.html"
+   }
   },
   "6315": {
    "folder": "towa",
@@ -14692,9 +14788,9 @@
    "xlsx": "20261219_TOWA個股模型_v0.3.10.xlsx",
    "read": {
     "name": "TOWA",
-    "ver": "v2.0",
+    "ver": "v2.1",
     "date": "2026-12-19",
-    "model_ver": "v0.3.9",
+    "model_ver": "v0.3.10",
     "px_date": "2026-12-18",
     "page": "stocks/towa.html"
    }
@@ -14705,7 +14801,15 @@
    "title": "東京精密個股模型",
    "date": "2026-12-07",
    "ver": "v0.3.9",
-   "xlsx": "20261207_東京精密個股模型_v0.3.9.xlsx"
+   "xlsx": "20261207_東京精密個股模型_v0.3.9.xlsx",
+   "read": {
+    "name": "東京精密",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3.9",
+    "px_date": "2026-12-18",
+    "page": "stocks/accretech.html"
+   }
   },
   "2317": {
    "folder": "foxconn",
@@ -14940,9 +15044,9 @@
    "xlsx": "20261219_旺矽個股模型_v0.2.10.xlsx",
    "read": {
     "name": "旺矽",
-    "ver": "v2.1",
+    "ver": "v2.2",
     "date": "2026-12-19",
-    "model_ver": "v0.2.9",
+    "model_ver": "v0.2.10",
     "px_date": "2026-12-18",
     "page": "stocks/mpi.html"
    }
@@ -14985,7 +15089,15 @@
    "title": "東京威力科創個股模型",
    "date": "2026-12-07",
    "ver": "v0.1.2",
-   "xlsx": "20261207_東京威力科創個股模型_v0.1.2.xlsx"
+   "xlsx": "20261207_東京威力科創個股模型_v0.1.2.xlsx",
+   "read": {
+    "name": "東京威力科創",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/tel.html"
+   }
   },
   "VRT": {
    "folder": "vrt",
