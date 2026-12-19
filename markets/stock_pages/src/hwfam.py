@@ -509,7 +509,7 @@ class M:
             a = a.strip()
             if dircol:
                 a = re.sub(r"（[^）]*）", "", re.sub(r"[：:](低|高)$", "", a)).strip().replace(" ", "") + " " + str(self.idx["Sens"][j].get(dircol, ""))
-            if not (a.startswith("情境") or "讀法" in a or a.startswith("顆數情境")):
+            if not (a.startswith("情境") or "讀法" in a or a.startswith("顆數情境") or any(s_ in a for s_ in getattr(self, "te_skip", ()))):
                 items.append((a, j))
             j += 1
         norm_ = lambda x: re.sub(r"[\d.,+＋−\-×x%低高]", "", x)

@@ -38,28 +38,28 @@
   "page": "ABB",
   "fig": "橫幅",
   "label": "加權目標價（瑞士法郎）",
-  "value": 51.7898687830792,
+  "value": 51.7897575969319,
   "source": "Val!B10"
  },
  {
   "page": "ABB",
   "fig": "橫幅",
   "label": "加權目標價（美元）",
-  "value": 61.9547914096625,
+  "value": 61.9546584007416,
   "source": "Val!B18"
  },
  {
   "page": "ABB",
   "fig": "橫幅",
   "label": "現金流折現目標價",
-  "value": 41.8801412078264,
+  "value": 41.8800837545233,
   "source": "Val!B8"
  },
  {
   "page": "ABB",
   "fig": "橫幅",
   "label": "同業比較目標價",
-  "value": 61.6995963583319,
+  "value": 61.6994314393405,
   "source": "Val!B9"
  },
  {
@@ -73,7 +73,7 @@
   "page": "ABB",
   "fig": "橫幅",
   "label": "上檔",
-  "value": -0.24416417030667414,
+  "value": -0.24416579298840457,
   "source": "本頁計算：加權目標價 ÷ 現價 − 1（瑞士法郎）"
  },
  {
@@ -87,7 +87,7 @@
   "page": "ABB",
   "fig": "橫幅",
   "label": "模型版本",
-  "value": "ABB（ABBN）個股模型 v0.1.3　成品日 2026-12-16；股價基準日 2026-11-20（收盤）；build_id abb-v0.1.3-8660229604。AI 供應鏈 Project：電源與散熱；v0.1.3（2026-12-16）改讀 Wattonomics v0.4.0（2029、2030 年新增 GW 扣政治與融資折減）；v0.1.2（2026-12-04）改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表。",
+  "value": "ABB（ABBN）個股模型 v0.1.4　成品日 2026-12-19；股價基準日 2026-11-20（收盤）；build_id abb-v0.1.4-d0398342fb。AI 供應鏈 Project：電源與散熱；v0.1.4（2026-12-19）改讀 Wattonomics v0.4.1（Oracle 寫回值換新；配電＋UPS 設施支出變動 0.05% 以內）；v0.1.3（2026-12-16）改讀 Wattonomics v0.4.0（2029、2030 年新增 GW 扣政治與融資折減）；v0.1.2（2026-12-04）改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表。",
   "source": "README!A1"
  },
  {
@@ -129,7 +129,7 @@
   "page": "ABB",
   "fig": "圖1",
   "label": "離放空界線",
-  "value": 0.007781106257767734,
+  "value": 0.007778942682127088,
   "source": "本頁計算：加權目標價 ÷ 放空界線 − 1"
  },
  {
@@ -143,63 +143,63 @@
   "page": "ABB",
   "fig": "表2",
   "label": "DCF 情境價值推到 12 個月後（瑞士法郎） 順利（A）",
-  "value": 47.5976529245049,
+  "value": 47.5975851742923,
   "source": "Val!B7"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "DCF 情境價值推到 12 個月後（瑞士法郎） 基準（B）",
-  "value": 41.8731384881987,
+  "value": 41.8730810042777,
   "source": "Val!C7"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "DCF 情境價值推到 12 個月後（瑞士法郎） 不如預期（C）",
-  "value": 33.3213804318778,
+  "value": 33.3213385004839,
   "source": "Val!D7"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "企業價值 順利（A）",
-  "value": 89.6873299721595,
+  "value": 89.6871967410343,
   "source": "Val!B40"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "企業價值 基準（B）",
-  "value": 78.4300442626034,
+  "value": 78.4299312201907,
   "source": "Val!C40"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "企業價值 不如預期（C）",
-  "value": 61.6129701106997,
+  "value": 61.6128876524081,
   "source": "Val!D40"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "終值占企業價值 順利（A）",
-  "value": 0.603387567198949,
+  "value": 0.603387777502212,
   "source": "Val!B47"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "終值占企業價值 基準（B）",
-  "value": 0.592060952777106,
+  "value": 0.592061141813121,
   "source": "Val!C47"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "終值占企業價值 不如預期（C）",
-  "value": 0.574005051418222,
+  "value": 0.574005204996469,
   "source": "Val!D47"
  },
  {
@@ -227,7 +227,7 @@
   "page": "ABB",
   "fig": "表2",
   "label": "12 個月後的前瞻 EPS（美元，FY2028）",
-  "value": 3.89792899197796,
+  "value": 3.89791857306835,
   "source": "Val!B60"
  },
  {
@@ -262,42 +262,42 @@
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2027 EPS（模型） 順利（A）",
-  "value": 21.307348185149,
+  "value": 21.3074982299861,
   "source": "Val!B68"
  },
  {
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2027 EPS（模型） 基準（B）",
-  "value": 23.0064289761627,
+  "value": 23.0065782468655,
   "source": "Val!C68"
  },
  {
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2027 EPS（模型） 不如預期（C）",
-  "value": 26.8377716820711,
+  "value": 26.8379217459825,
   "source": "Val!D68"
  },
  {
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2028 EPS（模型） 順利（A）",
-  "value": 19.1037650035459,
+  "value": 19.1038194786095,
   "source": "Val!B69"
  },
  {
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2028 EPS（模型） 基準（B）",
-  "value": 20.9502828535533,
+  "value": 20.9503386779775,
   "source": "Val!C69"
  },
  {
   "page": "ABB",
   "fig": "表3",
   "label": "現價 ÷ FY2028 EPS（模型） 不如預期（C）",
-  "value": 25.0494652506744,
+  "value": 25.0495240309396,
   "source": "Val!D69"
  },
  {
@@ -311,364 +311,364 @@
   "page": "ABB",
   "fig": "表4",
   "label": "EV 需放大為模型的倍數",
-  "value": 1.66812633373958,
+  "value": 1.66812873803884,
   "source": "RevDCF!B11"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "現價隱含的平均營業利益率",
-  "value": 0.335806731089757,
+  "value": 0.335807125114937,
   "source": "RevDCF!B18"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "模型：FY2027–FY2032 平均營業利益率",
-  "value": 0.202348911517221,
+  "value": 0.202348850556061,
   "source": "RevDCF!B17"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "現價隱含的 FY2027 營收",
-  "value": 70.0650021066886,
+  "value": 70.0647139711875,
   "source": "RevDCF!B24"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "模型 FY2027 營收",
-  "value": 42.6148931494499,
+  "value": 42.6146586833608,
   "source": "RevDCF!B23"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "現價隱含的 WACC",
-  "value": 0.060958730026386,
+  "value": 0.060958648071891,
   "source": "RevDCF!B30"
  },
  {
   "page": "ABB",
   "fig": "表4",
   "label": "現價隱含的前瞻 P/E",
-  "value": 21.0287520542971,
+  "value": 21.0288082629282,
   "source": "RevDCF!B34"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "WACC ±1pt 低：相對基準",
-  "value": 0.0437774669997859,
+  "value": 0.0437775122292201,
   "source": "Sens!D8"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "WACC ±1pt 高：相對基準",
-  "value": -0.0357000898913599,
+  "value": -0.0357001267642222,
   "source": "Sens!F8"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "β 低／高 低：相對基準",
-  "value": 0.0618033982380481,
+  "value": 0.0618034635716036,
   "source": "Sens!D9"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "β 低／高 高：相對基準",
-  "value": -0.0455790945825867,
+  "value": -0.0455791431298321,
   "source": "Sens!F9"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "ERP 低／高 低：相對基準",
-  "value": 0.0391959965662263,
+  "value": 0.0391960380553735,
   "source": "Sens!D10"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "ERP 低／高 高：相對基準",
-  "value": -0.0319769208068701,
+  "value": -0.0319769548262502,
   "source": "Sens!F10"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "永續成長率 g ±1pt 低：相對基準",
-  "value": -0.00221761731060865,
+  "value": -0.00221761958903755,
   "source": "Sens!D11"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "永續成長率 g ±1pt 高：相對基準",
-  "value": 0.00221761731060877,
+  "value": 0.00221761958903755,
   "source": "Sens!F11"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "RONIC＝WACC＋5pt 高：相對基準",
-  "value": 0.0324111954807345,
+  "value": 0.0324112287807103,
   "source": "Sens!F12"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "資本支出 ÷ 營收 ±1pt 低：相對基準",
-  "value": 0.0107362728587919,
+  "value": 0.0107362778525548,
   "source": "Sens!D13"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "資本支出 ÷ 營收 ±1pt 高：相對基準",
-  "value": -0.0107362728587916,
+  "value": -0.0107362778525552,
   "source": "Sens!F13"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收 低／高 低：相對基準",
-  "value": 0.00170086122243696,
+  "value": 0.0017008560606937,
   "source": "Sens!D14"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "營運資金 ÷ 營收 低／高 高：相對基準",
-  "value": -0.00170086122243684,
+  "value": -0.0017008560606937,
   "source": "Sens!F14"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "淨現金不含權益投資 低：相對基準",
-  "value": -0.0245470984444254,
+  "value": -0.0245471511439828,
   "source": "Sens!D15"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "終值改用 FCFF ×（1＋g） 高：相對基準",
-  "value": 0.0923007975587764,
+  "value": 0.0923009982809029,
   "source": "Sens!F16"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "DCF 權重 0.3／0.7 低：相對基準",
-  "value": 0.076537962409285,
+  "value": 0.0765377117192427,
   "source": "Sens!D17"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "DCF 權重 0.3／0.7 高：相對基準",
-  "value": -0.0765379624092847,
+  "value": -0.0765377117192427,
   "source": "Sens!F17"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "同業前瞻 P/E 中位數 ±2 倍 低：相對基準",
-  "value": -0.0629156987423904,
+  "value": -0.0629156656446304,
   "source": "Sens!D19"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "同業前瞻 P/E 中位數 ±2 倍 高：相對基準",
-  "value": 0.0629156987423904,
+  "value": 0.0629156656446304,
   "source": "Sens!F19"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Electrification 非資料中心成長 低／高 低：相對基準",
-  "value": -0.0354499126110229,
+  "value": -0.0354499887175617,
   "source": "Sens!D23"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Electrification 非資料中心成長 低／高 高：相對基準",
-  "value": 0.0275228984298763,
+  "value": 0.0275229575181051,
   "source": "Sens!F23"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Motion 成長 低／高 低：相對基準",
-  "value": -0.00983614995719362,
+  "value": -0.00983617107418,
   "source": "Sens!D24"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Motion 成長 低／高 高：相對基準",
-  "value": 0.0103621678373738,
+  "value": 0.0103621900836555,
   "source": "Sens!F24"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Automation 成長 低／高 低：相對基準",
-  "value": -0.00721065423824208,
+  "value": -0.00721066971861684,
   "source": "Sens!D25"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Automation 成長 低／高 高：相對基準",
-  "value": 0.00759743832755611,
+  "value": 0.00759745463830841,
   "source": "Sens!F25"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的成長差距（加幅、減幅）低／高 低：相對基準",
-  "value": -0.00385741744335721,
+  "value": -0.0038574257247509,
   "source": "Sens!D26"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的成長差距（加幅、減幅）低／高 高：相對基準",
-  "value": 0.00422107442794517,
+  "value": 0.004221083490064,
   "source": "Sens!F26"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高 低：相對基準",
-  "value": -0.0349454254862946,
+  "value": -0.0349450220580889,
   "source": "Sens!D27"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "ABB 占 Wattonomics 配電＋UPS 設施支出的份額 低／高 高：相對基準",
-  "value": 0.0349454254862933,
+  "value": 0.0349450220580896,
   "source": "Sens!F27"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的份額差距 低／高 低：相對基準",
-  "value": -0.00131767909311942,
+  "value": -0.00131766356520024,
   "source": "Sens!D28"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的份額差距 低／高 高：相對基準",
-  "value": 0.00131767909311975,
+  "value": 0.0013176635652008,
   "source": "Sens!F28"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "資料中心占 Electrification 的校準（FY2025、FY2026）低／高 低：相對基準",
-  "value": 0.0313300773116312,
+  "value": 0.031330144573398,
   "source": "Sens!D29"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "資料中心占 Electrification 的校準（FY2025、FY2026）低／高 高：相對基準",
-  "value": -0.0313300773116308,
+  "value": -0.0313301445733973,
   "source": "Sens!F29"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2 低：相對基準",
-  "value": -0.0306975021777117,
+  "value": -0.0306971387063739,
   "source": "Sens!D30"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Wattonomics 配電＋UPS 設施支出係數 ×0.8／×1.2 高：相對基準",
-  "value": 0.0306975021777121,
+  "value": 0.0306971387063746,
   "source": "Sens!F30"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Electrification Operational EBITA 率 低／高 低：相對基準",
-  "value": -0.047280378867894,
+  "value": -0.0472803292354996,
   "source": "Sens!D31"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Electrification Operational EBITA 率 低／高 高：相對基準",
-  "value": 0.0334688199657664,
+  "value": 0.033468786649554,
   "source": "Sens!F31"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Motion Operational EBITA 率 低／高 低：相對基準",
-  "value": -0.0168001422278351,
+  "value": -0.0168001782956441,
   "source": "Sens!D32"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Motion Operational EBITA 率 低／高 高：相對基準",
-  "value": 0.0132757341163565,
+  "value": 0.0132757626177014,
   "source": "Sens!F32"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Automation Operational EBITA 率 低／高 低：相對基準",
-  "value": -0.014175170548653,
+  "value": -0.0141752009809752,
   "source": "Sens!D33"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Automation Operational EBITA 率 低／高 高：相對基準",
-  "value": 0.0147745463001405,
+  "value": 0.0147745780192481,
   "source": "Sens!F33"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的利潤率差距 低／高 低：相對基準",
-  "value": -0.00103010665504621,
+  "value": -0.00103010511573121,
   "source": "Sens!D34"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境 A／C 的利潤率差距 低／高 高：相對基準",
-  "value": 0.00103010665504644,
+  "value": 0.00103010511573176,
   "source": "Sens!F34"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "公司與其他成本、沖銷 低／高 低：相對基準",
-  "value": -0.0249896253329703,
+  "value": -0.0249896324634153,
   "source": "Sens!D35"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "公司與其他成本、沖銷 低／高 高：相對基準",
-  "value": 0.0249896253329704,
+  "value": 0.024989632463416,
   "source": "Sens!F35"
  },
  {
@@ -689,70 +689,70 @@
   "page": "ABB",
   "fig": "圖3",
   "label": "Operational EBITA → 營業利益的橋 −1.7%／−0.7%（占營收） 低：相對基準",
-  "value": -0.0243222017215924,
+  "value": -0.0243222086139974,
   "source": "Sens!D37"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Operational EBITA → 營業利益的橋 −1.7%／−0.7%（占營收） 高：相對基準",
-  "value": 0.0243222017215927,
+  "value": 0.024322208613998,
   "source": "Sens!F37"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "業外淨額、非控制權益、股數變動 低／高 低：相對基準",
-  "value": 0.00135845811843183,
+  "value": 0.0013584366232744,
   "source": "Sens!D38"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "業外淨額、非控制權益、股數變動 低／高 高：相對基準",
-  "value": -0.0128591776418594,
+  "value": -0.0128591576405954,
   "source": "Sens!F38"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "有效稅率 23%／26% 低：相對基準",
-  "value": 0.0195861929646133,
+  "value": 0.0195861920348737,
   "source": "Sens!D39"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "有效稅率 23%／26% 高：相對基準",
-  "value": -0.019593491344882,
+  "value": -0.0195934904227822,
   "source": "Sens!F39"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "FY2026 第四季假設 低／高（全部 Q4 輸入） 低：相對基準",
-  "value": -0.00917927054885048,
+  "value": -0.00917929025559883,
   "source": "Sens!D40"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "FY2026 第四季假設 低／高（全部 Q4 輸入） 高：相對基準",
-  "value": 0.00865242565412316,
+  "value": 0.00865244422980149,
   "source": "Sens!F40"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Robotics 價值（出售淨款或保留事業）35／54 億美元 低：相對基準",
-  "value": -0.00736412953332832,
+  "value": -0.00736414534319541,
   "source": "Sens!D41"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "Robotics 價值（出售淨款或保留事業）35／54 億美元 高：相對基準",
-  "value": 0.00196376787555352,
+  "value": 0.00196377209151821,
   "source": "Sens!F41"
  },
  {
@@ -766,259 +766,259 @@
   "page": "ABB",
   "fig": "圖3",
   "label": "非控制權益 低／高 高：相對基準",
-  "value": -0.0123570093569243,
+  "value": -0.0123570358858813,
   "source": "Sens!F42"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境權重：全給保守 C／全給樂觀 A 低：相對基準",
-  "value": -0.178241626941122,
+  "value": -0.178241440977247,
   "source": "Sens!D43"
  },
  {
   "page": "ABB",
   "fig": "圖3",
   "label": "情境權重：全給保守 C／全給樂觀 A 高：相對基準",
-  "value": 0.115221948374449,
+  "value": 0.115221818790901,
   "source": "Sens!F43"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "Wattonomics 設施支出 ×0.8（美元）",
-  "value": 60.0529340654447,
+  "value": 60.052827658308,
   "source": "Sens!C30"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "Wattonomics 設施支出 ×0.8（瑞士法郎）",
-  "value": 50.20004917332719,
+  "value": 50.1999602244094,
   "source": "本頁計算：Sens!C30 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "Wattonomics 設施支出 ×1.2（美元）",
-  "value": 63.8566487538803,
+  "value": 63.8564891431752,
   "source": "Sens!E30"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "Wattonomics 設施支出 ×1.2（瑞士法郎）",
-  "value": 53.379688392831156,
+  "value": 53.379554969454446,
   "source": "本頁計算：Sens!E30 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "ABB 份額取低（美元）",
-  "value": 59.7897548629372,
+  "value": 59.7896514963263,
   "source": "Sens!C27"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "ABB 份額取低（瑞士法郎）",
-  "value": 49.980049782575094,
+  "value": 49.97996337532404,
   "source": "本頁計算：Sens!C27 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "ABB 份額取高（美元）",
-  "value": 64.1198279563877,
+  "value": 64.1196653051569,
   "source": "Sens!E27"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "ABB 份額取高（瑞士法郎）",
-  "value": 53.599687783583164,
+  "value": 53.5995518185398,
   "source": "本頁計算：Sens!E27 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化非資料中心成長取低（美元）",
-  "value": 59.7584994683558,
+  "value": 59.7583664594349,
   "source": "Sens!C23"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化非資料中心成長取低（瑞士法郎）",
-  "value": 49.95392246058266,
+  "value": 49.95381127443542,
   "source": "本頁計算：Sens!C23 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取低（美元）",
-  "value": 59.0255453991323,
+  "value": 59.0254217538816,
   "source": "Sens!C31"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取低（瑞士法郎）",
-  "value": 49.34122416549666,
+  "value": 49.341120806722245,
   "source": "本頁計算：Sens!C31 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取高（美元）",
-  "value": 64.0283451693691,
+  "value": 64.028205644702,
   "source": "Sens!E31"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取高（瑞士法郎）",
-  "value": 53.523214577430714,
+  "value": 53.52309794457574,
   "source": "本頁計算：Sens!E31 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給保守情境（美元）",
-  "value": 50.9118685920064,
+  "value": 50.9117708121403,
   "source": "Sens!C43"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給保守情境（瑞士法郎）",
-  "value": 42.558758312115906,
+  "value": 42.55867657499243,
   "source": "本頁計算：Sens!C43 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給樂觀情境（美元）",
-  "value": 69.0933431870164,
+  "value": 69.093186824244,
   "source": "Sens!E43"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給樂觀情境（瑞士法郎）",
-  "value": 57.75719837032262,
+  "value": 57.757067661990284,
   "source": "本頁計算：Sens!E43 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "WACC 低 1 個百分點（美元）",
-  "value": 64.6670152460776,
+  "value": 64.6668792165372,
   "source": "Sens!C8"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "WACC 低 1 個百分點（瑞士法郎）",
-  "value": 54.05709805465364,
+  "value": 54.05698434347993,
   "source": "本頁計算：Sens!C8 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "同業本益比中位數加 2 倍（美元）",
-  "value": 65.8527204016405,
+  "value": 65.8525769738099,
   "source": "Sens!E19"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "同業本益比中位數加 2 倍（瑞士法郎）",
-  "value": 55.04826456534334,
+  "value": 55.04814466971691,
   "source": "本頁計算：Sens!E19 × 每美元兌瑞士法郎"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "模型目標價（三情境加權） 上檔",
-  "value": -0.24416417030667414,
+  "value": -0.24416579298840457,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "量：Wattonomics 設施支出 ×0.8 上檔",
-  "value": -0.2673664423346781,
+  "value": -0.2673677404800616,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "量：Wattonomics 設施支出 ×1.2 上檔",
-  "value": -0.22096189827867108,
+  "value": -0.22096384549674686,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "量：ABB 份額取低 上檔",
-  "value": -0.2705771749730945,
+  "value": -0.2705784360246829,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "量：ABB 份額取高 上檔",
-  "value": -0.21775116564025587,
+  "value": -0.2177531499521257,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化非資料中心成長取低 上檔",
-  "value": -0.2709584844175831,
+  "value": -0.27096010709931273,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取低 上檔",
-  "value": -0.2799003746965042,
+  "value": -0.2799018831433655,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "電氣化利潤率取高 上檔",
-  "value": -0.21886723699899302,
+  "value": -0.21886893917149852,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "WACC 低 1 個百分點 上檔",
-  "value": -0.21107559221501948,
+  "value": -0.21107725174769154,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "同業本益比中位數加 2 倍 上檔",
-  "value": -0.19661023094698415,
+  "value": -0.19661198073728892,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給保守情境 上檔",
-  "value": -0.37888557829160585,
+  "value": -0.3788867711860462,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖1b",
   "label": "全給樂觀情境 上檔",
-  "value": -0.15707529335819126,
+  "value": -0.15707720095215005,
   "source": "本頁計算：目標價 ÷ 現價 − 1"
  },
  {
@@ -1053,42 +1053,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2027",
-  "value": 42.6148931494499,
+  "value": 42.6146586833608,
   "source": "PL!G54"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2028",
-  "value": 45.9354075624032,
+  "value": 45.9353033204865,
   "source": "PL!H54"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2029",
-  "value": 47.6019393001394,
+  "value": 47.6019253343544,
   "source": "PL!I54"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2030",
-  "value": 50.1852269471519,
+  "value": 50.1852217076097,
   "source": "PL!J54"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2031",
-  "value": 51.9314497336775,
+  "value": 51.9314339801458,
   "source": "PL!K54"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營收 2032",
-  "value": 52.1405207497545,
+  "value": 52.1404717774099,
   "source": "PL!L54"
  },
  {
@@ -1186,42 +1186,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2027",
-  "value": 8.49903816555318,
+  "value": 8.49898224372636,
   "source": "PL!G60"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2028",
-  "value": 9.25029623308179,
+  "value": 9.25027126492258,
   "source": "PL!H60"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2029",
-  "value": 9.61287721519553,
+  "value": 9.61287385592851,
   "source": "PL!I60"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2030",
-  "value": 10.2035158653165,
+  "value": 10.2035145997067,
   "source": "PL!J60"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2031",
-  "value": 10.6003973894796,
+  "value": 10.6003935682416,
   "source": "PL!K60"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益 2032",
-  "value": 10.6312492726877,
+  "value": 10.6312373440974,
   "source": "PL!L60"
  },
  {
@@ -1249,42 +1249,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2027",
-  "value": 0.199438213672088,
+  "value": 0.199437998714861,
   "source": "PL!G61"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2028",
-  "value": 0.201376165445256,
+  "value": 0.201376078881732,
   "source": "PL!H61"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2029",
-  "value": 0.201942974520103,
+  "value": 0.201942963197559,
   "source": "PL!I61"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2030",
-  "value": 0.203317121113379,
+  "value": 0.203317117121742,
   "source": "PL!J61"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2031",
-  "value": 0.204122885916763,
+  "value": 0.204122874255586,
   "source": "PL!K61"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "營業利益率 2032",
-  "value": 0.203896108435736,
+  "value": 0.203896071164883,
   "source": "PL!L61"
  },
  {
@@ -1319,42 +1319,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2027",
-  "value": 6.3772263386928,
+  "value": 6.37718496213313,
   "source": "PL!G66"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2028",
-  "value": 6.93308218285721,
+  "value": 6.93306370891622,
   "source": "PL!H66"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2029",
-  "value": 7.20135585152317,
+  "value": 7.2013533660015,
   "source": "PL!I66"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2030",
-  "value": 7.63836938874766,
+  "value": 7.63836845232296,
   "source": "PL!J66"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2031",
-  "value": 7.93202202847593,
+  "value": 7.93201920114194,
   "source": "PL!K66"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "稅後淨利（歸屬 ABB） 2032",
-  "value": 7.95484933686162,
+  "value": 7.95484051089763,
   "source": "PL!L66"
  },
  {
@@ -1389,42 +1389,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2027",
-  "value": 3.56285551236524,
+  "value": 3.56283239593565,
   "source": "PL!G69"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2028",
-  "value": 3.91252866944745,
+  "value": 3.91251824409523,
   "source": "PL!H69"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2029",
-  "value": 4.10497259384335,
+  "value": 4.10497117702706,
   "source": "PL!I69"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2030",
-  "value": 4.39806306301392,
+  "value": 4.39806252383406,
   "source": "PL!J69"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2031",
-  "value": 4.61327679079902,
+  "value": 4.61327514641702,
   "source": "PL!K69"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS（基本；美元） 2032",
-  "value": 4.6732860506389,
+  "value": 4.67328086559358,
   "source": "PL!L69"
  },
  {
@@ -1452,42 +1452,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2027",
-  "value": 0.211438213672088,
+  "value": 0.211437998714861,
   "source": "PL!G77"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2028",
-  "value": 0.213376165445256,
+  "value": 0.213376078881732,
   "source": "PL!H77"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2029",
-  "value": 0.213942974520103,
+  "value": 0.213942963197559,
   "source": "PL!I77"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2030",
-  "value": 0.215317121113379,
+  "value": 0.215317117121742,
   "source": "PL!J77"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2031",
-  "value": 0.216122885916763,
+  "value": 0.216122874255586,
   "source": "PL!K77"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "集團 Operational EBITA 率 2032",
-  "value": 0.215896108435736,
+  "value": 0.215896071164883,
   "source": "PL!L77"
  },
  {
@@ -1515,42 +1515,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2027",
-  "value": 24.1069219682048,
+  "value": 24.1066841729826,
   "source": "PL!G50"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2028",
-  "value": 26.404252799828,
+  "value": 26.404147077803,
   "source": "PL!H50"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2029",
-  "value": 27.044911414477,
+  "value": 27.044897250395,
   "source": "PL!I50"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2030",
-  "value": 28.6456985625807,
+  "value": 28.6456932486434,
   "source": "PL!J50"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2031",
-  "value": 29.4376232961405,
+  "value": 29.4376073189278,
   "source": "PL!K50"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化營收 2032",
-  "value": 28.7204152733511,
+  "value": 28.7203656056588,
   "source": "PL!L50"
  },
  {
@@ -1697,42 +1697,42 @@
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2027",
-  "value": 6.35525608820477,
+  "value": 6.35501829298256,
   "source": "PL!G49"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2028",
-  "value": 7.19695031766801,
+  "value": 7.19684459564298,
   "source": "PL!H49"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2029",
-  "value": 6.4162685486372,
+  "value": 6.41625438455511,
   "source": "PL!I49"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2030",
-  "value": 6.65556526759543,
+  "value": 6.65555995365811,
   "source": "PL!J49"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2031",
-  "value": 6.17206227004609,
+  "value": 6.17204629283342,
   "source": "PL!K49"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "電氣化：資料中心營收 2032",
-  "value": 4.29157619595198,
+  "value": 4.29152652825966,
   "source": "PL!L49"
  },
  {
@@ -1746,49 +1746,49 @@
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2026",
-  "value": 63.670522716664,
+  "value": 63.6685628001521,
   "source": "PL!F80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2027",
-  "value": 84.7367478427302,
+  "value": 84.7335772397674,
   "source": "PL!G80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2028",
-  "value": 97.256085373892,
+  "value": 97.2546566978781,
   "source": "PL!H80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2029",
-  "value": 87.8940897073589,
+  "value": 87.8938956788371,
   "source": "PL!I80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2030",
-  "value": 92.4384064943809,
+  "value": 92.4383326896959,
   "source": "PL!J80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2031",
-  "value": 86.9304545076914,
+  "value": 86.930229476527,
   "source": "PL!K80"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "Wattonomics 配電＋UPS 設施支出 2032",
-  "value": 61.3082313707425,
+  "value": 61.3075218322808,
   "source": "PL!L80"
  },
  {
@@ -1802,7 +1802,7 @@
   "page": "ABB",
   "fig": "表5",
   "label": "ABB 份額 2026",
-  "value": 0.0721443425310185,
+  "value": 0.0721465633584088,
   "source": "PL!F81"
  },
  {
@@ -1865,63 +1865,63 @@
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2027",
-  "value": 0.149132277908499,
+  "value": 0.149127518307777,
   "source": "PL!G83"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2028",
-  "value": 0.156675442748406,
+  "value": 0.156673496753276,
   "source": "PL!H83"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2029",
-  "value": 0.134790066181577,
+  "value": 0.134789808174513,
   "source": "PL!I83"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2030",
-  "value": 0.132620009362599,
+  "value": 0.132619917322173,
   "source": "PL!J83"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2031",
-  "value": 0.118850182340346,
+  "value": 0.118849910734086,
   "source": "PL!K83"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "資料中心占集團營收 2032",
-  "value": 0.0823078890322011,
+  "value": 0.0823070137642863,
   "source": "PL!L83"
  },
  {
   "page": "ABB",
   "fig": "圖6",
   "label": "Wattonomics 設施支出 2032 相對高峰",
-  "value": -0.3696206141235411,
+  "value": -0.36961864949322887,
   "source": "本頁計算：PL 2032 ÷ 高峰年 − 1"
  },
  {
   "page": "ABB",
   "fig": "圖6",
   "label": "資料中心營收 2032 相對高峰",
-  "value": -0.4036951755222681,
+  "value": -0.4036933170881888,
   "source": "本頁計算：PL 2032 ÷ 高峰年 − 1"
  },
  {
   "page": "ABB",
   "fig": "表5",
   "label": "EPS 年複合成長 2026–2032",
-  "value": 0.07787485285057771,
+  "value": 0.0778746535321364,
   "source": "本頁計算：(EPS 2032 ÷ 2026)^(1/6) − 1"
  },
  {
@@ -1942,7 +1942,7 @@
   "page": "ABB",
   "fig": "圖6",
   "label": "Wattonomics 快照",
-  "value": "Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 wattonomics/data/wattonomics_snapshot_v0.4.0.json（v0.4.0；sha256 前 8 碼 8932d44d）。",
+  "value": "Wat — Wattonomics 讀數（設施電力：機櫃外的配電與 UPS；機櫃內屬 IT，不在此）。快照 wattonomics/data/wattonomics_snapshot_v0.4.1.json（v0.4.1；sha256 前 8 碼 28b6f6dd）。",
   "source": "Wat!A1"
  },
  {
@@ -1963,21 +1963,21 @@
   "page": "ABB",
   "fig": "表2",
   "label": "情境價值相對現價 順利（A）",
-  "value": -0.3053465410323223,
+  "value": -0.3053475297978735,
   "source": "本頁計算：情境價值 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "情境價值相對現價 基準（B）",
-  "value": -0.38889170575709897,
+  "value": -0.3888925446935192,
   "source": "本頁計算：情境價值 ÷ 現價 − 1"
  },
  {
   "page": "ABB",
   "fig": "表2",
   "label": "情境價值相對現價 不如預期（C）",
-  "value": -0.5136984546003731,
+  "value": -0.5136990665588632,
   "source": "本頁計算：情境價值 ÷ 現價 − 1"
  },
  {
