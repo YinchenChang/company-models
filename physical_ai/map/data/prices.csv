@@ -28,8 +28,8 @@ SYM,SYM,USD,34.060001,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.co
 WRD,WRD,USD,3.08,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/WRD/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 6471,6471.T,JPY,1023.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/6471.T/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 NOVT,NOVT,USD,131.160004,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/NOVT/history/；每週換價 tools/physical_px，2026-12-19 抓取）
-AUTO,AUTO.OL,NOK,17.370001,2026-12-17,Yahoo Finance 日線（https://finance.yahoo.com/quote/AUTO.OL/history/；每週換價 tools/physical_px，2026-12-19 抓取）
-KGX,KGX.DE,EUR,29.77,2026-12-17,Yahoo Finance 日線（https://finance.yahoo.com/quote/KGX.DE/history/；每週換價 tools/physical_px，2026-12-19 抓取）
+AUTO,AUTO.OL,NOK,17.389999,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/AUTO.OL/history/；每週換價 tools/physical_px，2026-12-19 抓取）
+KGX,KGX.DE,EUR,29.66,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/KGX.DE/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 300124,300124.SZ,CNY,56.619999,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/300124.SZ/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 601100,601100.SS,CNY,111.980003,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/601100.SS/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 RRX,RRX,USD,168.869995,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/RRX/history/；每週換價 tools/physical_px，2026-12-19 抓取）
@@ -42,7 +42,7 @@ RRX,RRX,USD,168.869995,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.c
 002747,002747.SZ,CNY,27.389999,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/002747.SZ/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 2498,2498.HK,HKD,13.95,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/2498.HK/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 HSAI,HSAI,USD,15.99,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/HSAI/history/；每週換價 tools/physical_px，2026-12-19 抓取）
-SHA0,SHA0.DE,EUR,5.09,2026-12-17,Yahoo Finance 日線（https://finance.yahoo.com/quote/SHA0.DE/history/；每週換價 tools/physical_px，2026-12-19 抓取）
+SHA0,SHA0.DE,EUR,5.08,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/SHA0.DE/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 6594,6594.T,JPY,2105.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/6594.T/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 688322,688322.SS,CNY,104.080002,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/688322.SS/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 002472,002472.SZ,CNY,47.66,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/002472.SZ/history/；每週換價 tools/physical_px，2026-12-19 抓取）
@@ -64,7 +64,7 @@ SHA0,SHA0.DE,EUR,5.09,2026-12-17,Yahoo Finance 日線（https://finance.yahoo.co
 7012,7012.T,JPY,1786.5,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/7012.T/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 006400,006400.KS,KRW,470000.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/006400.KS/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 373220,373220.KS,KRW,352500.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/373220.KS/history/；每週換價 tools/physical_px，2026-12-19 抓取）
-OCDO,OCDO.L,GBp,295.200012,2026-12-17,Yahoo Finance 日線（https://finance.yahoo.com/quote/OCDO.L/history/；每週換價 tools/physical_px，2026-12-19 抓取）
+OCDO,OCDO.L,GBp,291.399994,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/OCDO.L/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 OUST,OUST,USD,30.15,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/OUST/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 3008,3008.TW,TWD,4030.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/3008.TW/history/；每週換價 tools/physical_px，2026-12-19 抓取）
 3406,3406.TW,TWD,676.0,2026-12-18,Yahoo Finance 日線（https://finance.yahoo.com/quote/3406.TW/history/；每週換價 tools/physical_px，2026-12-19 抓取）
