@@ -286,7 +286,7 @@ def _v13(cfg):
     fx_ = lambda ws, p, start=1: next(r for r in range(start, ws.max_row + 1) if str(ws.cell(r, 1).value or "").strip() == p)
     r13 = fnd(RD, "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.4.9"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     fmt_u = lambda u: {"%": "p1", "US$B": "n1", "US$M": "n0", "百萬股": "n1", "US$": "n2", "x": "n3"}.get(str(u).strip(), "n0")
     # ---- 橫幅：白話說明＋對帳中揭露句；評等規則與歸因移到估值章 ----
@@ -393,7 +393,7 @@ def _v13(cfg):
     rowx = lambda r: [f"@PL!A{r}"] + [f"@PL!{c}{r}|{fmt_u(PLW.cell(r, 2).value)}" for c in PC]
     r_ratio = plr("比率"); r_chk = next(r for r in range(r_ratio, PLW.max_row + 1) if str(PLW.cell(r, 1).value or "").startswith("核對（應為 0"))
     r_ycav = next(r for r in range(r_chk, PLW.max_row + 1) if str(PLW.cell(r, 1).value or "").startswith("年度與對帳中"))
-    is_tbl = {"type": "table", "caption": "標準損益表（百萬美元；EPS 為美元）：FY2023A–FY2025A 實績（GAAP＝美國會計準則）、FY2026E–FY2032E 情境 B（基準；Non-GAAP＝模型與公司指引口徑）",
+    is_tbl = {"type": "table", "caption": "標準損益表（百萬美元；EPS 為美元）：FY2023A–FY2025A 實績（GAAP＝美國會計準則）、FY2026A 實績（Non-GAAP）、FY2027E–FY2032E 情境 B（基準；Non-GAAP＝模型與公司指引口徑）",
               "head": [f"@PL!A{ph}"] + [f"@PL!{c}{ph}" for c in PC],
               "rows": [rowx(plr(k)) for k in keys] + [{"sub": f"@PL!A{r_ratio}"}] + [rowx(r) for r in range(r_ratio + 1, r_chk)]}
     chk_tbl = {"type": "table", "caption": f"@PL!A{r_chk}", "head": [f"@PL!A{ph}"] + [f"@PL!{c}{ph}" for c in PC], "collapse": True,
@@ -406,7 +406,7 @@ def _v13(cfg):
                 "lines": [{"name": f"@PL!A{gm_}", "y": f"@PL!C{gm_}:L{gm_}", "axis": "r", "color": "#0b7a80", "labels": True},
                           {"name": f"@PL!A{opm_}", "y": f"@PL!C{opm_}:L{opm_}", "axis": "r", "color": "#c29a2b"},
                           {"name": f"@PL!A{nm_}", "y": f"@PL!C{nm_}:L{nm_}", "axis": "r", "color": "#6f6bae", "dash": True}],
-                "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸；歷史 GAAP、預測 Non-GAAP）。FY2026E 為錨點、FY2027E 起為情境推導；FY2030E–FY2032E 為收斂法延伸期（只推營收與淨利，營業利益由淨利還原）。"}
+                "caption": "長條＝營收；三條線＝毛利率、營業利益率、淨利率（右軸；歷史 GAAP、預測 Non-GAAP）。FY2026A 為四季實績（Non-GAAP）、FY2027E 起為情境推導；FY2030E–FY2032E 為收斂法延伸期（只推營收與淨利，營業利益由淨利還原）。"}
     old_pl = S["pl"]["blocks"]
     pls = [b for b in old_pl if b["type"] == "pl"]
     assert len(pls) == 2, [b["type"] for b in old_pl]
@@ -504,7 +504,7 @@ SPEC = {
     ["設備市場：先進邏輯、其他代工與邏輯、其他前段（設備市場模型，三情境）", _eq("la") + _eq("lo") + _eq("of")],
     ["設備市場：DRAM（含 HBM）與 NAND（設備市場模型，三情境）", _eq("dr") + _eq("nd")],
     ["會計年度換算與見頂年度", ["fyw", "pk_A", "pk_B", "pk_C"]],
-    ["終端市場權重與份額係數（FY2026 錨點拆分）", ["q4_dr", "q4_nd", "m_dr", "m_nd", "m_fl", "sf"]],
+    ["終端市場權重與份額係數（FY2026 實績拆分）", ["q4_dr", "q4_nd", "m_dr", "m_nd", "m_fl", "sf"]],
     ["第四季指引（半導體系統）", ["g_ss_q4", "q4g_ss"]],
     ["對帳用：SEMI 與公司說法（不進盈餘）", ["semi_wfe26", "semi_fl26", "semi_dr26", "semi_nd26", "ai_inc27", "co_ai27"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
@@ -514,7 +514,7 @@ SPEC = {
     ["AGS 服務", ["g_ags_A", "g_ags_B", "g_ags_C", "g_ags_q4", "q4g_ags"]],
     ["其他（主要為顯示器）", ["g_oth_A", "g_oth_B", "g_oth_C", "g_oth_q4"]]]],
   ["全公司（指引、成本費用、股價與目標價規則）", [
-    ["FY2026 第四季公司指引（錨點）", ["g_rev_q4", "g_eps_q4", "g_gm_q4", "g_opx_q4"]],
+    ["FY2026 第四季公司指引（已由實績取代，只作對照）", ["g_rev_q4", "g_eps_q4", "g_gm_q4", "g_opx_q4"]],
     ["營業成本與營業費用（兩點推導）", ["cogs25", "cogs26", "cv", "cF", "phic", "opex25", "opex26", "ov", "oF", "phi"]],
     ["淨利、股數與回購", ["nioi", "sh_q4", "bb"]],
     ["共識與股價", ["cons_rev26", "cons_eps26", "cons_rev27", "cons_eps27", "px", "sa_fpe"]],
