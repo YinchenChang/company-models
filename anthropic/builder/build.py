@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """產生 Anthropic 收支模型 Excel（v0.1；分段 A2→A4）。
 
-用法：python3 builder/build.py --tk-dir <Tokenomics checkout> [--tk-source snapshot|snapshot-baseline|xlsx] --oai-xlsx <OpenAI v0.6 xlsx> --out model/YYYYMMDD_Anthropic_v0.1.xlsx [--base <前一版>] [--date YYYY-MM-DD]
-  --base：前一版 xlsx；有給時依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
-輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫到 build_out/（restore_log.txt、build_summary.json）。
+用法：python3 builder/build.py --tk-dir <Tokenomics checkout> [--tk-source snapshot|snapshot-baseline|xlsx] --oai-xlsx <OpenAI v0.6 xlsx> --out model/YYYYMMDD_Anthropic_v0.1.xlsx [--date YYYY-MM-DD]
+  輸入只讀 data/inputs/*.csv（2026-12-19 起；不再讀前一版 xlsx，原 --base／Excel 優先已移除）。
+輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔寫到 build_out/（build_summary.json）。
 
 分段設計：共用頁（README、SRC_ANT、TK_Link、OAI_Link、Inputs、Checks、_Defaults）由本檔產生；各段的計算頁由同目錄的模組產生，
 依序載入存在者：a2.py（Demand、Revenue）、a3.py（Compute、Cost）、a4.py（Funding、Reverse）。每個模組提供
   build(ctx)   → 建立該段的工作表（ctx.wb）並把列位置存入 ctx.P[模組名]
   checks(ctx)  → 回傳該段的檢查列 [(穩定鍵, 檢查項, 公式, 期望, 種類, 說明)]；種類 eq／tol／warn／info
-Python 只產生結構（公式文字）；參數一律來自 data/*.yaml 或 Tokenomics 快照（CLAUDE.md 第 1 節）。
+Python 只產生結構（公式文字）；參數一律來自 data/inputs/*.csv 或 Tokenomics 快照（CLAUDE.md 第 1 節）。
 """
 from __future__ import annotations
 
@@ -24,12 +24,13 @@ import tempfile
 from pathlib import Path
 
 import openpyxl
-import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import preserve  # noqa: E402
+sys.path.append(str(ROOT.parent / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 import source_rules  # noqa: E402
 from common import F_BOLD, F_CALC, F_IN, F_NOTE, e6_violations, header, lo_recalc, nm, put, title  # noqa: E402
 from oai_link import read_oai  # noqa: E402
@@ -38,8 +39,10 @@ from tk_link import NONNV_STATUS, PENDING_NOTE, V17_NAMES, V19B_NAMES, read_nonn
 VERSION = "v0.2.6"
 STAGE = "v0.2.6"
 REGISTRY_PATH = HERE / "id_registry.json"
-SRC_YAML = ROOT / "data" / "anthropic_src.yaml"
-INP_YAML = ROOT / "data" / "anthropic_inputs.yaml"
+# 輸入表（2026-12-19 起由 CSV 擁有；原 data/anthropic_src.yaml、anthropic_inputs.yaml 搬家而來，格式見 tools/textdb/rows_csv.py）
+SRC_CSV = ROOT / "data" / "inputs" / "src.csv"
+SRC_NF_CSV = ROOT / "data" / "inputs" / "src_not_found.csv"
+INP_CSV = ROOT / "data" / "inputs" / "inp.csv"
 STAGE_MODULES = ("a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11", "a12", "a13")
 CALC_SHEETS = ("Demand", "Revenue", "Compute", "Cost", "Funding", "Reverse")      # E6 掃描與 OAI_Link 隔離的對象
 SRC_COLS = ["SRC_ID", "key", "分組", "項目", "值", "低", "高", "單位", "期間", "日期（序列值）", "口徑", "來源", "網址", "文件日期", "擷取日", "標記",
@@ -50,7 +53,7 @@ INP_COLS = ["INP_ID", "參數", "索引", "單位", "值", "低", "高", "標記
 SRC_FIRST, INP_FIRST, TK_FIRST, TK_VCOL0 = 5, 5, 10, 10
 EXCEL_EPOCH = dt.date(1899, 12, 30)
 
-# 規格與 yaml 檔頭：標記 Derived 的 SRC 列改為公式（由其他 SRC 列推得）；公式中的常數改引用 SRC 新列或 Inputs 定義常數。
+# 規格與輸入表規則（原 yaml 檔頭）：標記 Derived 的 SRC 列改為公式（由其他 SRC 列推得）；公式中的常數改引用 SRC 新列或 Inputs 定義常數。
 # 值為公式樣板：{SRC:key} 代 SRC 具名範圍、{INP:key} 代 Inputs 具名範圍；None＝保留報導值（報導者自行計算後公布的數字，視同觀測值）。
 DERIVED = {
     "rev_2024_recognized_derived": "={SRC:rev_2025_recognized_b}/(1+{SRC:rev_2025_growth_reported})",
@@ -84,7 +87,7 @@ def blank(v):
 
 
 def s(v):
-    """yaml 的日期／整數期間一律轉文字寫入。"""
+    """輸入表的日期／整數期間一律轉文字寫入。"""
     if v is None:
         return None
     return v.isoformat() if isinstance(v, (dt.date, dt.datetime)) else str(v)
@@ -107,18 +110,16 @@ class Data:
         self.reg = reg
         for k in ("SRC", "INP", "CHK"):
             reg.setdefault(k, {})
-        src = yaml.safe_load(SRC_YAML.read_text(encoding="utf-8"))
-        self.src_rows = src["rows"]
-        self.not_found = src.get("not_found", [])
-        for r in self.src_rows:                       # SRC_ANT id 由 A1 發出、寫在 yaml；registry 只核對不改號
+        self.src_rows = rows_csv.load(SRC_CSV)
+        self.not_found = rows_csv.load(SRC_NF_CSV, sparse=("note",))
+        for r in self.src_rows:                       # SRC_ANT id 由 A1 發出、寫在輸入表；registry 只核對不改號
             old = reg["SRC"].get(r["key"])
             if old and old != r["id"]:
-                sys.exit(f"SRC_ANT 穩定 ID 衝突：{r['key']} registry {old} ≠ yaml {r['id']}")
+                sys.exit(f"SRC_ANT 穩定 ID 衝突：{r['key']} registry {old} ≠ 輸入表 {r['id']}")
             if r["id"] in set(reg["SRC"].values()) - {old}:
                 sys.exit(f"SRC_ANT ID 重複使用：{r['id']}")
             reg["SRC"][r["key"]] = r["id"]
-        inp = yaml.safe_load(INP_YAML.read_text(encoding="utf-8"))
-        self.inp_rows = inp["rows"]
+        self.inp_rows = rows_csv.load(INP_CSV)
         keys = [r["key"] for r in self.inp_rows]
         if len(keys) != len(set(keys)):
             sys.exit("Inputs key 重複")
@@ -206,7 +207,7 @@ def sheet_readme(ctx, summary):
         ("Funding", "自由現金流＝營收淨額（截頂後）− 算力成本（現金）− 非算力成本（不含股權報酬）；來源順序（D16 r1）：2025 年底現金 → 2026 已交割股權（v0.1.7.1 起依正式 S-1：Series G 30.2、Series G-2 15.0〔Amazon 5、Google 10〕、Series H 65.2＝110.4；v0.1.7 為 100）→ 外部資金（補足至最低現金＝次年非算力 6 個月，D17）；"
                     "條件式（Amazon 15、Google 20〔v0.1.7.1 起依正式 S-1；v0.1.7 為 30〕、NVIDIA 10、AMD 5）與 IPO 約 100 只列情境；或有負債只列示；情境 S1–S7（IPO、條件式、逐家錨定招股書、機房租金、D22、合併）；回流對照（D18）。"),
         ("Reverse", "管理層營收目標（2026 18、2027 55、2028 70、2029 148；2030 無目標取正向）→ 只靠 API／只靠訂閱／兩線等比例的所需倍數 → 反向資金（同一支出）；只被 Checks 引用（D19）。"),
-        ("Excel 為唯一計算引擎", "藍字＝輸入（Excel 擁有，重建時保留已改過的值）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構（data/*.yaml → SRC_ANT／Inputs；Tokenomics → TK_Link；OpenAI → OAI_Link）。"),
+        ("輸入與計算", "藍字＝輸入（由輸入表 data/inputs/*.csv 擁有；本活頁簿是成品，改輸入一律改 CSV）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構（data/inputs/*.csv → SRC_ANT／Inputs；Tokenomics → TK_Link；OpenAI → OAI_Link），重算由 repo 內程式執行（tools/textdb）。"),
         ("SRC_ANT", f"{summary['src']} 列：公司財務原始數據（A1 蒐集 376 列＋A2 新增 3 列供 Derived 列公式化＋v0.1.1 新增 30 列〔草擬 S-1 經 WSJ 轉述、Q3 投資人簡報〕＋v0.1.6 新增 55 列〔正式公開 S-1〕＋v0.1.7 新增 7 列＋v0.1.7.1 新增 16 列〔SRC_ANT_472–487，正式 S-1 原文：各輪融資、條件式額度、信用額度條款、受限現金〕＋v0.1.8 新增 34 列〔SRC_ANT_488–521，S-1/A 第 1 號修訂：Q3 實績、承諾總額與付款表、9-30 現金〕；v0.1.7.1 起 S-1 二手轉載 46 列經 chat 端瀏覽器核對原文改 Verified）。標記 Derived 的 14 列：13 列改為公式、1 列（Reuters 自行計算後公布的通路費）保留報導值。"),
         ("TK_Link", f"Tokenomics {sn['version']}（{sn['file']}），Tokenomics 提交 {sn['sha'][:7]}；{summary['tk_ok']} 個具名範圍（OpenAI v0.6 同一組 63 名＋A2 新增任務 token 5 名＋v0.1.2 新增 v18.0 對照名稱 14 個，只對照）＋ 讀表（非具名）{summary['tk_nnv']} 格：NonNV 18 格（規格 D6）與 PUE 3 格（A3；Tokenomics Inputs 頁）。"),
         ("OAI_Link", f"OpenAI 命題輸出快照（{oa['file']}；SHA-256 {oa['sha256'][:12]}…；v0.1.7 起為 OpenAI v0.6.4，v0.1.6 以前為 v0.6）；只被 Checks 引用（規格 D20）。"),
@@ -386,7 +387,7 @@ def sheet_inputs(ctx, final):
     D, wb = ctx.D, ctx.wb
     ws = wb.create_sheet("Inputs")
     title(ws, "Inputs — 假設輸入（藍字）：值、低、高、標記、依據、區間理由",
-          "長表格式：一列一個（參數 × 索引）。Analogy／Assumed 一律附區間（M 欄檢查）；Decision 為定義常數或開關（低＝高＝值）。來源 data/anthropic_inputs.yaml；ID 由 builder/id_registry.json 固定。",
+          "長表格式：一列一個（參數 × 索引）。Analogy／Assumed 一律附區間（M 欄檢查）；Decision 為定義常數或開關（低＝高＝值）。來源 data/inputs/inp.csv；ID 由 builder/id_registry.json 固定。",
           "引用 OpenAI v0.6 同類參數作 Analogy 者，依據欄寫明「OpenAI v0.6 INP_nnn」與差異。")
     header(ws, 4, INP_COLS)
     for i, r in enumerate(D.inp_rows):
@@ -417,7 +418,7 @@ def base_checks(ctx, n_src, n_inp):
         ("src_missing", "SRC_ANT 缺值列數", "=SUM(SRC_ANT!$X$5:$X$800)", 0, "eq", "值、低、高皆空且非定性／文字／日期列"),
         ("src_nosource", "SRC_ANT 缺出處或網址列數", "=SUM(SRC_ANT!$Y$5:$Y$800)", 0, "eq", ""),
         ("src_order", "SRC_ANT 區間順序異常列數", "=SUM(SRC_ANT!$Z$5:$Z$800)", 0, "eq", "低 ≤ 值 ≤ 高"),
-        ("src_derived", "SRC_ANT 標記 Derived 但未處理（仍為觀測）列數", "=SUM(SRC_ANT!$AA$5:$AA$800)", 0, "eq", "yaml 檔頭：Derived 列改公式或移入 Inputs"),
+        ("src_derived", "SRC_ANT 標記 Derived 但未處理（仍為觀測）列數", "=SUM(SRC_ANT!$AA$5:$AA$800)", 0, "eq", "規則（原 yaml 檔頭）：Derived 列改公式或移入 Inputs"),
         ("inp_rows", "Inputs 列數", "=SUMPRODUCT(--(LEN(Inputs!$A$5:$A$600)>0))", n_inp, "eq", ""),
         ("inp_order", "Inputs 區間順序異常列數", "=SUM(Inputs!$L$5:$L$600)", 0, "eq", "低 ≤ 值 ≤ 高（有三值者）"),
         ("inp_norange", "Inputs Analogy／Assumed 缺區間列數", "=SUM(Inputs!$M$5:$M$600)", 0, "eq", "共同規則第 4 節：Analogy／Assumed 一律給區間"),
@@ -524,7 +525,6 @@ def main():
                     help="TK_Link 來源：snapshot＝Tokenomics 文字資料庫名稱快照（現行；預設）；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法（讀 model/CURRENT 活頁簿）")
     ap.add_argument("--oai-xlsx", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--base", type=Path)
     ap.add_argument("--date", default=dt.date.today().isoformat())
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（輸出無快取值；僅供除錯）")
     a = ap.parse_args()
@@ -545,12 +545,8 @@ def main():
     for r in D.inp_rows:
         for col, k in zip("EFG", ("value", "lo", "hi")):
             defaults[("Inputs", r["id"], col)] = blank(r.get(k))
-    if a.base:
-        final, matched, kept, unmatched = preserve.merge(defaults, a.base, outdir / "restore_log.txt")
-    else:
-        final, matched, kept, unmatched = dict(defaults), 0, 0, []
-        (outdir / "restore_log.txt").write_text("matched: 0; Excel value kept over code default: 0; unmatched: 0\n（首次建置，無底稿）\n", encoding="utf-8")
-    print(f"restore: matched {matched}, Excel kept over code {kept}, unmatched {len(unmatched)}")
+    # 2026-12-19 起不再讀前一版 xlsx（原 --base／Excel 優先）：輸入只由 data/inputs/*.csv 決定
+    final = dict(defaults)
 
     wb = openpyxl.Workbook()
     ctx = Ctx(wb, D, snap, oai, a.date)

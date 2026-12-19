@@ -1,5 +1,11 @@
 # OpenAI 收支模型 — Claude Code 工作規範（v0.6；以 Tokenomics CLAUDE.md 修訂四為底改寫）
 
+> **2026-12-19 輸入改由 CSV 擁有、不再讀前一版 xlsx（優先於本檔其餘各節）**
+> - 依據：規則檔《範圍_AI供應鏈》第 28 條（資料以 CSV 儲存、計算由程式執行；Excel 只是成品）。
+> - 輸入的唯一來源：data/inputs/src.csv（SRC_OAI）、data/inputs/inp.csv（Inputs）；`builder/inputs_csv.py` 在 `v05_map.build_map()` 最後把每一列換成輸入表內容。格式見 `../tools/textdb/rows_csv.py`。改輸入一律改 CSV。
+> - `builder/build.py` 的 `--base` 與「Excel 優先」（preserve.merge、restore_log）已移除：重建只讀輸入表、Tokenomics 快照（與上游模型成品），不讀本模型前一版 xlsx。隱藏頁 `_Defaults` 保留，只記錄本次寫入的輸入值。
+> - 本檔其餘各節說「Excel 是唯一事實來源」「藍字由 Excel 擁有」「--base」之處，一律以此取代。重算由 `../tools/textdb` 的程式執行（`soffice` 替身）。
+
 > **2026-10-07 搬遷與流程更新（優先於本檔其餘各節）**
 > - 本模型已由 `YinchenChang/openai-model`（停用）搬入 `YinchenChang/company-models` 的 `openai/` 資料夾（來源 `main@13c16f0`）。本檔所有路徑都相對於 `openai/`；指令一律在 `openai/` 內執行。預設分支 `main`；CI＝repo 根目錄 `.github/workflows/openai-parity.yml`（合併門檻 job 名稱 `parity`）。
 > - 流程改為自主建置：chat 端寫工作單（`docs/workorders/`）→ 建置代理執行 → chat 端審查並合併；Andy 只在里程碑審查。開工前必讀 `docs/workorders/20261007_openai_共同規則.md`。

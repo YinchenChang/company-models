@@ -10,9 +10,9 @@ name: anthropic-parity
 on:
   push:
     branches: [main]
-    paths: ['anthropic/**', '.github/workflows/anthropic-parity.yml']
+    paths: ['anthropic/**', '.github/workflows/anthropic-parity.yml', 'tools/textdb/rows_csv.py']
   pull_request:
-    paths: ['anthropic/**', '.github/workflows/anthropic-parity.yml']
+    paths: ['anthropic/**', '.github/workflows/anthropic-parity.yml', 'tools/textdb/rows_csv.py']
 
 # Anthropic v0.1（A2；由 openai-parity.yml 改寫）：所有指令在 anthropic/ 子資料夾執行。
 defaults:
@@ -231,10 +231,10 @@ jobs:
         run: |
           if git fetch --depth 1 origin claude/openai-s6-release && git show FETCH_HEAD:openai/model/20261008_OpenAI_v0.6.xlsx > build_out_oai.xlsx; then echo "OpenAI v0.6（s6-release）";
           else git fetch --depth 1 origin main && git show FETCH_HEAD:openai/model/$(git show FETCH_HEAD:openai/model/CURRENT) > build_out_oai.xlsx; fi
-      - name: 以現行檔為底稿重建（Excel 優先；冪等）
+      - name: 由輸入表（data/inputs/*.csv）重建（不讀前一版 xlsx）
         run: |
           set -o pipefail
-          python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --oai-xlsx build_out_oai.xlsx --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
+          python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --oai-xlsx build_out_oai.xlsx --out build_out/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
       - name: 失敗診斷（把錯誤最後 60 行寫成註記；Actions 紀錄經代理讀不到，註記可讀）
         if: failure()
         run: |

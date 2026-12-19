@@ -1,0 +1,284 @@
+key,name,index,unit,value,lo,hi,tag,basis,range_why,note
+year_2025,模型年度,第 1 年,年,2025,2025,2025,Decision,曆年制；2025 為實際校準年（規格 D1、D14）,定義值,Demand／Revenue 第 6 列年度
+year_2026,模型年度,第 2 年,年,2026,2026,2026,Decision,2026 為半校準年（規格 D15 r1）,定義值,'
+year_2027,模型年度,第 3 年,年,2027,2027,2027,Decision,曆年制,定義值,'
+year_2028,模型年度,第 4 年,年,2028,2028,2028,Decision,曆年制,定義值,'
+year_2029,模型年度,第 5 年,年,2029,2029,2029,Decision,曆年制,定義值,'
+year_2030,模型年度,第 6 年,年,2030,2030,2030,Decision,曆年制,定義值,'
+days_per_year,每年天數（定義常數）,—,天,365,365,365,Decision,定義常數,不適用,每日任務 × 天數 → 年 token
+months_per_year,每年月數（定義常數）,—,月,12,12,12,Decision,定義常數,不適用,月費 × 12 → 年營收
+h2_months,下半年月數（定義常數）,—,月,6,6,6,Decision,定義常數；規格 D15 r1「下半年＝最新年化營收 ÷ 2」＝年化 × 6 ÷ 12,不適用,2026 半校準
+fy_start_month,年度起始月（定義常數）,—,月,1,1,1,Decision,曆年制,不適用,DATE(年度
+fy_start_day,年度起始日（定義常數）,—,日,1,1,1,Decision,曆年制,不適用,同上
+m_to_b,單位換算：$M → $B 的除數（定義常數）,—,$M／$B,1000,1000,1000,Decision,定義常數,不適用,人數（M）× 月費 × 12＝$M；T token × $/M token＝$M
+b_to_t,單位換算：B token → T token 的除數（定義常數）,—,B／T,1000,1000,1000,Decision,定義常數,不適用,人數（M）× 任務 × 每任務 K token＝B token
+spacex_term_months,SpaceX 月費合約期間（月）,—,月,36,36,36,Decision,SRC_ANT_227 期間「2026-05 至 2029-05」＝36 個月（定義值）,由揭露期間換算，不另設區間,SRC_ANT_230（Derived）＝月費 × 本列
+elasticity_start_year,價格彈性起算年,—,年,2027,2027,2027,Decision,2025 校準年、2026 半校準年（D14、D15 r1）不套彈性；同 OpenAI v0.6 INP_004,定義值,Demand API 第三節
+ads_revenue,廣告營收（D3）,—,$B/年,0,0,0,Decision,規格 D3：Anthropic 公開承諾 Claude 不放廣告，不設驅動,公司公開立場；若反轉再加驅動,Revenue 第八節
+runrate_warn_threshold,2026 年營收對里程碑推估差距的 WARN 門檻,—,比例,0.25,0.25,0.25,Decision,工作單 A2 第 6 步：2026 run-rate 對照差距 >25% 立 WARN（規格 D15）,工作單定值,Checks
+u1_switch,U1 D15 r2 半校準開關（1＝2026 營收基準＝上半年實際＋Q3 實際＋Q4；0＝v0.1 的 r1＝Q1＋Q2＋2026-07 年化 × 6／12）,—,開關,1,0,1,Decision,工作單 20261021 U1；規格 D15 r2（S-1 草稿與 Q3 投資人簡報已給上半年與 Q3 實際）,開關,設 0 可逐位元重現 v0.1 的 2026 基準（回歸測試）
+q4_growth,U1 2026 Q4 營收相對 Q3 的成長率（0＝持平，保守）,2026,比例,0,0,0.45,Decision,工作單 U1 預設：Q4＝Q3 持平（保守；Decision）；替代 Q4＝Q3 ×（Q3／Q2）＝＋44.8%（16.8／11.6 − 1）即區間上緣；替代『最新年化 ÷ 4』在 Q3 年化口徑下亦等於持平,下緣＝持平；上緣＝Q3 季增幅（Q3／Q2 − 1）延續一季,Revenue 營收總額基準（2026）
+u2_switch,U2 Nscale＋Lambda 錨定 WSJ『最高 $86B』開關（1＝兩約合計 86，依既有 GW 比例分攤、皆為金額型；0＝v0.1 各自公告值 45／35，Lambda 為 GW 型）,—,開關,1,0,1,Decision,工作單 20261021 U2；SRC_ANT 的 cmp_s1_nscale_lambda_86,開關,設 0 可重現 v0.1 的兩約口徑
+spend_warn_threshold,U4 2026 算力支出對照（報導 vs 模型）差距的 WARN 門檻,—,比例,0.25,0.25,0.25,Decision,工作單 20261021 U4：差距 >25% 立 WARN（沿用 D15 與共同規則的 25%）,門檻,Checks
+pro_annual_share,Pro 年付占比,—,比例,0.3,0.1,0.5,Assumed,工作單 A2 判斷類預設（年付占比 0.3）；Pro 年付月均 $17（SRC_ANT_142）vs 月付 $20（SRC_ANT_141）,工作單預設區間 0.1–0.5,Pro 實收月費＝月付 ×（1−占比）＋年付月均 × 占比
+team_annual_share,Team 年付占比（標準與 Premium 席位）,—,比例,0.3,0.1,0.5,Assumed,同 Pro 年付占比（工作單預設）；Team 年付 $20／$100 vs 月付 $25／$125（SRC_ANT_146–149）,同上,'
+cons_mix_pro_2025,個人付費方案組合：Pro 占付費人數,2025,比例,0.85,0.75,0.95,Assumed,方案別人數未揭露（A1 找不到）；Max 方案 2025-04 才上市（SRC_ANT_145），2025 年均以 Pro 為主,Max 上市後占比未知，給 ±0.1,Max 20x＝1 − Pro − Max 5x
+cons_mix_max5_2025,個人付費方案組合：Max 5x 占付費人數,2025,比例,0.1,0.03,0.15,Assumed,同上；Max 5x（$100）多於 Max 20x（$200）,上市首年占比低,'
+cons_mix_pro_2026,個人付費方案組合：Pro 占付費人數,2026 起,比例,0.7,0.55,0.85,Assumed,Claude Code 帶動 Max 需求（Claude Code 年化營收 2025-08 $0.5B → 2026-02 $2.5B，SRC_ANT_055、058；企業占一半 SRC_ANT_059）,Max 占比可能更高或回落,2027 起沿用
+cons_mix_max5_2026,個人付費方案組合：Max 5x 占付費人數,2026 起,比例,0.18,0.1,0.25,Assumed,同上,同上,'
+seat_mix_std_2025,企業席位組合：Team 標準席位占席位數,2025,比例,0.5,0.3,0.7,Assumed,席位別數量未揭露；大單（Deloitte 47 萬、Cognizant 35 萬，SRC_ANT_174、175）多為 Enterprise,±0.2,Enterprise＝1 − 標準 − Premium
+seat_mix_prem_2025,企業席位組合：Team Premium 席位占席位數,2025,比例,0.15,0.05,0.3,Assumed,Premium（含 Claude Code）以開發者為主,同上,'
+seat_mix_std_2026,企業席位組合：Team 標準席位占席位數,2026 起,比例,0.35,0.2,0.5,Assumed,2026 大型企業部署（TCS、TELUS、Barclays，SRC_ANT_178–180）使 Enterprise 占比上升,±0.15,2027 起沿用
+seat_mix_prem_2026,企業席位組合：Team Premium 席位占席位數,2026 起,比例,0.2,0.1,0.35,Assumed,同上,同上,'
+paid_conv_2025,個人付費轉換率（付費 ÷ 月活；只用於 2025 未校準對照）,2025,比例,0.05,0.03,0.08,Analogy,OpenAI ChatGPT 付費約占週活 4–5%（OpenAI v0.6 SRC_OAI 35M 付費 ÷ 約 700–800M 週活）；Anthropic 付費人數不揭露（SRC_ANT not_found）,消費 AI 訂閱常見 3–8%,只進 Revenue 第十一節未校準列，不進基準
+g_cons_2026,個人付費人數年增率,2026,比例/年,3.0,1.5,5.0,Assumed,「付費訂閱今年以來已翻倍以上」（2026-03，SRC_ANT_169）；App 月活年增 640%（SRC_ANT_171）。FY 平均 ÷ FY 平均，年初 3 個月已 ×2,下限＝全年只再小幅成長；上限＝App 月活增速,2026 只影響訂閱與 API 的拆分（總額由 D15 r1 半校準決定）
+g_cons_2027,個人付費人數年增率,2027,比例/年,0.6,0.3,1.0,Assumed,成長遞減；不以公司目標反推,±0.3–0.4,'
+g_cons_2028,個人付費人數年增率,2028,比例/年,0.4,0.2,0.7,Assumed,同上,同上,'
+g_cons_2029,個人付費人數年增率,2029,比例/年,0.3,0.1,0.5,Assumed,同上,同上,'
+g_cons_2030,個人付費人數年增率,2030,比例/年,0.2,0.05,0.4,Assumed,同上,同上,'
+g_free_2026,免費人數年增率,2026,比例/年,1.0,0.5,2.0,Assumed,消費者用戶 1,第三方估計分歧大,免費只產生 token（A3 算力），不產生營收
+g_free_2027,免費人數年增率,2027,比例/年,0.5,0.2,0.8,Assumed,成長遞減,±0.3,'
+g_free_2028,免費人數年增率,2028,比例/年,0.3,0.1,0.5,Assumed,同上,±0.2,'
+g_free_2029,免費人數年增率,2029,比例/年,0.2,0.05,0.4,Assumed,同上,同上,'
+g_free_2030,免費人數年增率,2030,比例/年,0.15,0.05,0.3,Assumed,同上,同上,'
+g_seats_2026,企業席位數年增率,2026,比例/年,3.0,1.0,5.0,Assumed,2025-10 起大單陸續部署（Deloitte 47 萬、Cognizant 35 萬、TCS 5 萬、TELUS 5.7 萬，SRC_ANT_174–179）；2025 倒推席位約 16 萬,大單部署時程與計費方式（席位 vs 用量）不明,Enterprise 2026 起改「$20 席位費＋用量按 API 計價」（SRC_ANT_152），用量落在 API 營收
+g_seats_2027,企業席位數年增率,2027,比例/年,1.0,0.5,1.5,Assumed,成長遞減；不以公司目標反推,±0.5,'
+g_seats_2028,企業席位數年增率,2028,比例/年,0.5,0.25,0.8,Assumed,同上,同上,'
+g_seats_2029,企業席位數年增率,2029,比例/年,0.35,0.15,0.5,Assumed,同上,同上,'
+g_seats_2030,企業席位數年增率,2030,比例/年,0.25,0.1,0.4,Assumed,同上,同上,'
+tasks_free,每人每日任務數：Free,2025,任務/日,2,1,4,Analogy,OpenAI v0.6 INP_102（free 1.7）,×0.5–×2,2026 起 ×（1＋每日任務數年增率）
+tasks_pro,每人每日任務數：Pro,2025,任務/日,8,4,15,Analogy,OpenAI v0.6 INP_106（plus 13.4）；Pro 有用量上限（五小時窗）,×0.5–×2,'
+tasks_max5,每人每日任務數：Max 5x,2025,任務/日,20,10,40,Analogy,OpenAI v0.6 INP_108（pro 41）；Max 5x 用量上限為 Pro 的 5 倍,×0.5–×2,'
+tasks_max20,每人每日任務數：Max 20x,2025,任務/日,40,20,80,Analogy,同上；Max 20x 用量上限為 Pro 的 20 倍,×0.5–×2,'
+tasks_team_std,每席每日任務數：Team 標準,2025,任務/日,6,3,12,Analogy,OpenAI v0.6 INP_110（seats 10.7）；企業席位使用率不均,×0.5–×2,'
+tasks_team_prem,每席每日任務數：Team Premium,2025,任務/日,15,8,30,Assumed,Premium 含 Claude Code，開發者用量高於標準席位,×0.5–×2,'
+tasks_ent,每席每日任務數：Enterprise,2025,任務/日,8,4,15,Analogy,OpenAI v0.6 INP_110（seats 10.7）,×0.5–×2,'
+g_tasks,每人每日任務數年增率,2026 起,比例/年,0.1,0.05,0.2,Analogy,OpenAI v0.6 INP_122（0.1；0.05–0.2）,同 OpenAI,全部方案同一年增率
+cat_chat_free,任務類別占比：對話,Free,比例,0.95,0.85,1.0,Assumed,免費方案不含 Claude Code,±0.1,其他代理＝1 − 對話 − 程式代理
+cat_code_free,任務類別占比：程式代理,Free,比例,0,0,0.05,Assumed,免費方案不含 Claude Code,網頁版偶有程式任務,'
+cat_chat_pro,任務類別占比：對話,Pro,比例,0.65,0.5,0.8,Assumed,Pro 含 Claude Code（有用量上限）,±0.15,'
+cat_code_pro,任務類別占比：程式代理,Pro,比例,0.25,0.1,0.4,Assumed,同上,±0.15,'
+cat_chat_max5,任務類別占比：對話,Max 5x,比例,0.3,0.15,0.5,Assumed,Max 用戶以 Claude Code 為主（D4：Claude Code 營收落在 Max 與 Team Premium）,±0.15–0.2,'
+cat_code_max5,任務類別占比：程式代理,Max 5x,比例,0.6,0.4,0.75,Assumed,同上,同上,'
+cat_chat_max20,任務類別占比：對話,Max 20x,比例,0.2,0.1,0.35,Assumed,同上,同上,'
+cat_code_max20,任務類別占比：程式代理,Max 20x,比例,0.7,0.5,0.85,Assumed,同上,同上,'
+cat_chat_team_std,任務類別占比：對話,Team 標準,比例,0.75,0.6,0.9,Assumed,標準席位以對話與文件為主,±0.15,'
+cat_code_team_std,任務類別占比：程式代理,Team 標準,比例,0.15,0.05,0.3,Assumed,同上,同上,'
+cat_chat_team_prem,任務類別占比：對話,Team Premium,比例,0.3,0.15,0.5,Assumed,Premium 席位含 Claude Code,同上,'
+cat_code_team_prem,任務類別占比：程式代理,Team Premium,比例,0.6,0.4,0.75,Assumed,同上,同上,'
+cat_chat_ent,任務類別占比：對話,Enterprise,比例,0.55,0.4,0.7,Assumed,企業部署含開發者與一般員工,±0.15,'
+cat_code_ent,任務類別占比：程式代理,Enterprise,比例,0.3,0.15,0.45,Assumed,同上,同上,'
+tk_task_chat,任務類別對應的 Tokenomics 任務：對話,對話,文字（TK_IF_HdrTask 的鍵）,一般聊天,一般聊天,一般聊天,Decision,每任務 token 屬 AI 技術資料，取自 Tokenomics Interface（IF_TaskTokFresh＋Cached＋Dec；v5.26 一般聊天 3,對應關係，不設區間,SUMIFS 的鍵；Tokenomics 改名時 Checks 轉 ERR
+tk_task_code,任務類別對應的 Tokenomics 任務：程式代理,程式代理,文字（TK_IF_HdrTask 的鍵）,Coding agent（長程）,Coding agent（長程）,Coding agent（長程）,Decision,Tokenomics「Coding agent（長程）」每次嘗試約 149 萬 token（任務長度 8 小時，IF_TaskLen）,同上,'
+tk_task_other,任務類別對應的 Tokenomics 任務：其他代理,其他代理,文字（TK_IF_HdrTask 的鍵）,單代理（工具迴圈）,單代理（工具迴圈）,單代理（工具迴圈）,Decision,Tokenomics「單代理（工具迴圈）」每次嘗試約 2.8 萬 token（0.5 小時）,同上,'
+k_ratio_chat,每任務 token 相對 Tokenomics 任務的倍數：對話,2025,倍,1.0,0.5,2.0,Assumed,Claude 對話與 Tokenomics 標準一般聊天同量級（OpenAI v0.6 INP_116 plus 4K 為對照）,×0.5–×2,2026 起每任務 token ×（1＋年增率）
+k_ratio_code,每任務 token 相對 Tokenomics 任務的倍數：程式代理,2025,倍,0.15,0.05,0.4,Assumed,訂閱方案的程式代理任務（Claude Code 一次工作階段）多為 1 小時上下，約為 Tokenomics 長程任務（8 小時）的 1/8；取 0.15（約 22 萬 token）,0.05（短任務）–0.4（3 小時以上長任務）,Anthropic token 量未揭露（SRC_ANT not_found）
+k_ratio_other,每任務 token 相對 Tokenomics 任務的倍數：其他代理,2025,倍,1.0,0.5,4.0,Assumed,研究、瀏覽、文件代理與 Tokenomics 單代理（工具迴圈）同量級；多代理研究約為其 4 倍（Tokenomics 多代理研究）,上限＝多代理研究量級,'
+tok_per_k,單位換算：token → K token 的除數（定義常數）,—,tok／K,1000,1000,1000,Decision,定義常數,不適用,Tokenomics 每任務 token（tok）→ 本模型 K token
+g_k,每任務 token 年增率（訂閱與席位）,2026 起,比例/年,0.15,0.05,0.3,Analogy,OpenAI v0.6 INP_123（0.15；0.1–0.25）；Anthropic 下限放寬,OpenAI 區間放寬,'
+tier_haiku_chat,層級組合：Haiku（低層）占 token,對話,比例,0.3,0.15,0.5,Assumed,對話以 Sonnet 為預設、Haiku 為輕量；A1 未取得 OpenRouter 模型別份額（資料缺口）,±0.15–0.2,Opus＝1 − Haiku − Sonnet
+tier_sonnet_chat,層級組合：Sonnet（中層）占 token,對話,比例,0.65,0.45,0.8,Assumed,同上,同上,'
+tier_haiku_code,層級組合：Haiku（低層）占 token,程式代理,比例,0.05,0,0.15,Assumed,程式代理以 Sonnet／Opus 為主（Opus 4.5 降價後 Opus 占比上升，SRC_ANT_157）,同上,'
+tier_sonnet_code,層級組合：Sonnet（中層）占 token,程式代理,比例,0.6,0.4,0.8,Assumed,同上,同上,'
+tier_haiku_other,層級組合：Haiku（低層）占 token,其他代理,比例,0.25,0.1,0.4,Assumed,代理子任務常用輕量模型,同上,'
+tier_sonnet_other,層級組合：Sonnet（中層）占 token,其他代理,比例,0.6,0.4,0.75,Assumed,同上,同上,'
+api_mix_haiku_2025,API token 層級組合：Haiku（低層）,2025,比例,0.2,0.1,0.35,Assumed,層級別用量未揭露（資料缺口；OpenRouter 只給公司份額 SRC_ANT_181）,±0.1–0.15,Opus＝1 − Haiku − Sonnet
+api_mix_sonnet_2025,API token 層級組合：Sonnet（中層）,2025,比例,0.65,0.5,0.8,Assumed,2025 程式代理（Cursor、GitHub Copilot 合計約 $1.2B 年化，SRC_ANT_040）以 Sonnet 為主,±0.15,'
+api_mix_haiku_2026,API token 層級組合：Haiku（低層）,2026 起,比例,0.15,0.05,0.3,Assumed,同上,同上,2027 起沿用
+api_mix_sonnet_2026,API token 層級組合：Sonnet（中層）,2026 起,比例,0.5,0.35,0.65,Assumed,Opus 4.5 起 Opus 降價 2/3（SRC_ANT_157），頂層占比上升,±0.15,'
+api_out_share,API 輸出 token 占比（含思考）,—,比例,0.2,0.1,0.35,Analogy,OpenAI v0.6 INP_028（0.2；0.1–0.35）,同 OpenAI,有效單價＝（1−輸出占比）× 輸入價 × 快取倍數 ＋ 輸出占比 × 輸出價
+api_cache_hit,API 快取命中（讀取）占輸入 token,—,比例,0.6,0.3,0.85,Analogy,OpenAI v0.6 INP_029（0.55；0.3–0.75）；差異：Anthropic 程式代理比重高、長上下文重複讀取多，上限放寬至 0.85,OpenAI 區間上限放寬,讀取價＝輸入價 × SRC_ANT_137（0.1）
+api_cache_write,API 快取寫入占輸入 token,—,比例,0.05,0,0.15,Assumed,快取寫入價＝輸入價 × 1.25（SRC_ANT_135，5 分鐘 TTL）,0–0.15,'
+api_batch_share,API Batch 占 token,—,比例,0.05,0,0.2,Assumed,Batch 折扣 50%（SRC_ANT_138）；即時程式代理為主，批次占比低,0–0.2,'
+api_neg_disc,API 企業議價與承諾用量折扣,—,比例,0.1,0,0.25,Assumed,OpenAI v0.6 INP_030 加權折扣 0.2（含 Batch）；本模型 Batch 另列，議價部分取 0.1,0–0.25,'
+api_k_base,API 基準每任務 token（層級正規化）,2025,K tok/任務,50,10,200,Assumed,同 OpenAI v0.6 INP_031：只影響任務數與每任務 token 的水準拆分，不影響營收與 token 總量,正規化值,'
+api_gk_2026,API 每任務 token 成長率（不含價格）,2026,比例/年,0.2,0.1,0.3,Analogy,OpenAI v0.6 INP_041（0.2）；區間 ×0.5–×1.5（同 OpenAI 情境倍數 INP_046、047）,同 OpenAI,2026 只影響任務數與每任務 token 的拆分（總量由半校準決定）
+api_gk_2027,API 每任務 token 成長率（不含價格）,2027,比例/年,0.15,0.075,0.225,Analogy,OpenAI v0.6 INP_042,×0.5–×1.5,'
+api_gk_2028,API 每任務 token 成長率（不含價格）,2028,比例/年,0.12,0.06,0.18,Analogy,OpenAI v0.6 INP_043,×0.5–×1.5,'
+api_gk_2029,API 每任務 token 成長率（不含價格）,2029,比例/年,0.1,0.05,0.15,Analogy,OpenAI v0.6 INP_044,×0.5–×1.5,'
+api_gk_2030,API 每任務 token 成長率（不含價格）,2030,比例/年,0.08,0.04,0.12,Analogy,OpenAI v0.6 INP_045,×0.5–×1.5,'
+api_gn_2027,API 任務數成長率（不含價格）,2027,比例/年,0.45,0.225,0.9,Analogy,OpenAI v0.6 INP_034（0.45）；兩家同值以便並排（D1）。差異：Anthropic 2026 實際成長遠高於 OpenAI，上限放寬至 ×2；不以公司目標反推,×0.5–×2,2027 起正向推導（D15 r1）
+api_gn_2028,API 任務數成長率（不含價格）,2028,比例/年,0.35,0.175,0.7,Analogy,OpenAI v0.6 INP_035,×0.5–×2,'
+api_gn_2029,API 任務數成長率（不含價格）,2029,比例/年,0.25,0.125,0.5,Analogy,OpenAI v0.6 INP_036,×0.5–×2,'
+api_gn_2030,API 任務數成長率（不含價格）,2030,比例/年,0.2,0.1,0.4,Analogy,OpenAI v0.6 INP_037,×0.5–×2,'
+api_elast_n,價格彈性：API 任務數,—,彈性,-0.7,-1.05,-0.35,Analogy,OpenAI v0.6 INP_048（−0.7；−1.05～−0.35）；無法由公開資料分離（價格與能力同時變動）,同 OpenAI,底數＝API 組合有效單價 ÷ 前一年
+api_elast_k,價格彈性：API 每任務 token,—,彈性,-0.3,-0.45,-0.15,Analogy,OpenAI v0.6 INP_049,同 OpenAI,'
+price_chg,API 牌價年變動率（各層級；2027 起）,2027 起,比例/年,-0.15,-0.35,0,Assumed,工作單 A2 判斷類預設：每代新模型同價或降價（−15%，−35%～0%）；已發生的價格事件在 SRC（Opus 4.5 −67%、Opus 5.5 −20%、Haiku 5.5 −90%、Sonnet 5 −33%）,工作單預設區間,2027＝2026 年底牌價 ×（1＋本列）；之後逐年
+channel_delta,雲端通路占 API 營收比例：相對 2025 的變動,2026 起,比例（百分點）,0,-0.15,0.15,Assumed,2025 通路占比由 SRC 推得（總營收 47% 經雲端，SRC_ANT_027；全歸 API）；2023 11% → 2024 32% → 2025 47%（SRC_ANT_027–029）上升中，Microsoft Foundry 2026 加入；基準持平,±15 個百分點,通路占比＝2025 值 ＋ 本列
+partner_fee_rate,雲端平台抽成率（每 $1 通路營收）,2026 起,比例,0.16,0.16,0.3,Analogy,規格 D5 r1：基準取說明書隱含約 16%（Reuters，SRC_ANT_031、032）；高值取 BofA 2026 估計 $6.4B（SRC_ANT_034）÷ 本模型 2026 通路營收約 $23B ≈ 0.28，取 0.30（BofA 口徑可能含算力租金，故只作上緣；Checks 另列即時隱含值）,下緣＝說明書隱含值；上緣＝BofA 推得,2025 用報導實際通路費 SRC_ANT_031
+g_other,其他營收年增率（政府、授權等）,2026 起,比例/年,0,0,0.5,Assumed,2025 其他＝認列營收 − 訂閱 − 用量計價（約 $0.01B，含四捨五入）；無驅動,0–0.5,金額小，不影響結論
+t_to_m,單位換算：T token → M token 的乘數（定義常數）,—,M／T,1000000,1000000,1000000,Decision,定義常數,不適用,Compute：token（T）× 本列 ＝ M token（TK 產能單位 M tok/GW/年）
+mw_to_gw,單位換算：MW → GW 的除數（定義常數）,—,MW／GW,1000,1000,1000,Decision,定義常數,不適用,SRC 以 MW 揭露的容量
+usd_to_b,單位換算：$ → $B 的除數（定義常數）,—,$／$B,1000000000,1000000000,1000000000,Decision,定義常數,不適用,TK 單位成本（$/M）× 每 GW 年產出（M tok）→ $B
+arith_k2,線性爬坡付款：等差級數和的除數（定義常數）,—,—,2,2,2,Decision,同 OpenAI v0.6 INP_261（E6）；爬坡權重和＝（2n − r ＋ 1）÷ 2,定義常數,Cost 逐合約實付
+cap_fixed_year,容量上限係數固定為 1 的最後一年,—,年,2026,2026,2026,Decision,chat 端交接：2025（實際）與 2026（半校準，D15 r1）營收已校準到實際值，容量上限不得再截頂,定義值,Compute 容量上限；Revenue REV_CapFactor 改接 CMP_CapFactor（取代 A2 佔位 INP_016，該號退役）
+contract_price,每 GW 年合約價（NVIDIA 基準）,—,$B/GW/年,12,8,20,Analogy,規格 D9；同 OpenAI v0.6 INP_229（V8：12，8–20）。TPU／Trainium／AMD 再乘 TK NonNV 持有比,同 OpenAI,只揭露金額的合約：GW＝付款 ÷（本列 × 持有比）；只揭露 GW 者：付款＝GW × 本列 × 持有比（D10）
+idle_share,閒置保留比例,—,比例,0.1,0.05,0.2,Analogy,同 OpenAI v0.6 INP_232（0.1；OpenAI 未給區間，本模型補 0.05–0.2 以符合共同規則第 4 節）,補區間：常見維運與冗餘保留,2026 起；研發 GW＝供給 ×（1 − 本列）− 推論（D12）
+train_min_share,訓練最低占比（推論可用 GW 上限）,—,比例,0.3,0.2,0.4,Analogy,同 OpenAI v0.6 INP_233（0.3；V1a；OpenAI 未給區間，本模型補 0.2–0.4）,補區間,推論可用 GW＝供給 ×（1 − 閒置）×（1 − 本列）
+eta_switch,η 逐年路徑開關（0＝沿用 2025 η；1＝線性回升至目標）,—,開關,0,0,1,Decision,規格 D8；同 OpenAI v0.6 INP_258,開關,Compute η
+eta_target,η 回升情境：目標值,—,倍,1,1,1,Decision,規格 D8；同 OpenAI v0.6 INP_259,定義值,'
+eta_target_year,η 回升情境：目標年,—,年,2030,2030,2030,Decision,規格 D8；同 OpenAI v0.6 INP_260,定義值,'
+eta_warn_lo,η 合理範圍下限（Checks WARN）,—,倍,0.5,0.5,0.5,Decision,工作單 A3 第 3 步：η 合理範圍 WARN；η 偏離 1 超過一倍即提示,門檻,Checks
+eta_warn_hi,η 合理範圍上限（Checks WARN）,—,倍,2,2,2,Decision,同上,門檻,Checks
+ramp_years,合約爬坡年數（起始後線性爬坡至公告規模）,—,年,2,1,3,Assumed,工作單 A3 判斷類預設：起始與爬坡無揭露者，公告後次季起線性爬坡至公告規模（Assumed 2 年，1–3 年）；本模型對全部爬坡型合約共用,工作單預設區間,第 k 年權重＝MIN(r
+upto_share,「最高可達」GW 計入比例,—,比例,0.8,0.5,1,Assumed,工作單 A3 判斷類預設（Assumed 0.8，0.5–1.0）；只用於只以 GW 計的「最高可達」合約（AMD 最多 2 GW）；有承諾金額者以金額為準,工作單預設區間,Compute 逐合約
+unclear_facility_share,口徑未明的揭露 GW 視為設施口徑的比例,—,比例,0,0,1,Assumed,CLAUDE.md 第 7 節：GW 以 IT 為準，設施口徑以 PUE 換算；A1 判斷多數合約 GW 口徑未明；基準視同 IT（同 OpenAI v0.6 慣例），1＝全部視為設施口徑 ÷ PUE,0＝全為 IT；1＝全為設施,IT 換算係數＝（1 − 本列）＋ 本列 ÷ PUE（TK_PUE，取自 Tokenomics）
+legacy_share_trn2,既有雲端算力（2025 前簽）組合：Trainium2 占比,2025–2026,比例,0.4,0.2,0.6,Assumed,規格 D7（2025 以 Trainium2＋TPU v6e＋Hopper 為主）；外流帳單 2025 年 1–9 月付 AWS $2.66B（SRC_ANT_257）年化約占 2025 算力 $7.33B 的 48%；AWS 部分以 Trainium2（Project Rainier）為主,AWS 占比與其 GPU 比例未揭露,TPU v6e＝1 − Trainium2 − Hopper
+legacy_share_hopper,既有雲端算力（2025 前簽）組合：NVIDIA Hopper 占比,2025–2026,比例,0.1,0,0.3,Assumed,同上；AWS／Google 的 NVIDIA GPU 執行個體,同上,'
+legacy_carry_2026,既有雲端算力 2026 延續比例（相對 2025 年付款）,2026,比例,0.33,0,1,Assumed,招股書的 Google（2026-04 起）、Amazon（2026-05 起）承諾應已涵蓋既有用量；既有合約只延續至新約起算前約 4 個月（4 ÷ 12）,0＝新約完全取代；1＝既有用量全年另計,2027 起＝0
+broadcom_gw_switch,Google／Broadcom 次世代 TPU 容量採用值（0＝Broadcom 8-K 3.5 GW；1＝Anthropic 自述 5 GW）,—,開關,0,0,1,Decision,chat 端預設：報導衝突時基準取 Verified／較低值（SRC_ANT_188 Broadcom 8-K），另一值（SRC_ANT_189）作區間,兩個揭露值之間,容量＝3.5 ＋ 開關 ×（5 − 3.5）
+google_start,合約起始年：Google Cloud TPU（招股書 ≥$111.1B）,—,年,2026,2026,2026,Decision,SRC_ANT_247 期間 2026-04 至 2033-07,揭露期間,'
+google_end,合約結束年：Google Cloud TPU,—,年,2033,2033,2033,Decision,同上,揭露期間,'
+broadcom_start,合約起始年：Google／Broadcom 次世代 TPU,—,年,2027,2026,2027,Decision,SRC_ANT_188、250：容量 2027 起；v0.1.7：正式 S-1 列期間 2026–2031（SRC_ANT_454），起點視為簽約年，首個爬坡年沿用 8-K 的 2027（同 Microsoft 2026-11 → 2027 的整數化）,低＝正式 S-1 期間起點 2026（替代讀法）,'
+broadcom_end,合約結束年：Google／Broadcom 次世代 TPU（五年 TPU 租賃）,—,年,2031,2031,2031,Decision,SRC_ANT_250 五年租賃 $125.2B（2027 起）,揭露期間,'
+aws_start,合約起始年：Amazon 擴大協議（招股書 $110B）,—,年,2026,2026,2026,Decision,SRC_ANT_248 期間 2026-05 至 2036-04,揭露期間,'
+aws_end,合約結束年：Amazon 擴大協議,—,年,2035,2035,2035,Decision,同上（十年；曆年整數化）,揭露期間,'
+azure_start,合約起始年：Microsoft Azure＋NVIDIA（招股書 $31.4B）,—,年,2027,2026,2027,Assumed,SRC_ANT_211 期間 2026-11 至 2033-05；2026 只有約 2 個月，取 2027 為首個爬坡年,2026（含 2 個月）–2027,'
+azure_end,合約結束年：Microsoft Azure＋NVIDIA,—,年,2033,2033,2033,Decision,同上,揭露期間,'
+amd_start,合約起始年：AMD MI455X（最多 2 GW）,—,年,2027,2027,2027,Decision,SRC_ANT_231 首 1 GW 2027H1 起,揭露期間,'
+amd_term,合約期間（年）：AMD MI455X,—,年,5,3,7,Assumed,期間未揭露（A1 找不到）；GPU 租用常見 3–7 年,常見租期,結束年＝起始 ＋ 期間 − 1
+spacex_start,合約起始年：SpaceX／xAI（月費）,—,年,2026,2026,2026,Decision,SRC_ANT_227 期間 2026-05 至 2029-05（SpaceX IPO 申報，Verified）,揭露期間,'
+spacex_end,合約結束年：SpaceX／xAI,—,年,2029,2029,2029,Decision,同上,揭露期間,'
+spacex_m1,SpaceX 首年計費月數（2026-05～12）,—,月,8,8,8,Decision,同上（定義值）,揭露期間,年付款＝月費 × 當年月數
+spacex_m2,SpaceX 末年計費月數（2029-01～04）,—,月,4,4,4,Decision,期間 2026-05 至 2029-05 共 36 個月（同 SRC_ANT_230＝月費 × 36，Inputs spacex_term_months）→ 2026 年 8 個月、2027–2028 各 12、2029 年 4 個月,揭露期間,'
+nscale_start,合約起始年：Nscale Monarch（$45B／六年）,—,年,2028,2028,2028,Decision,SRC_ANT_221 六年、2027 年底起上線 → 首個爬坡年 2028,揭露期間,'
+nscale_end,合約結束年：Nscale Monarch,—,年,2033,2033,2033,Decision,同上（六年）,揭露期間,'
+lambda_start,合約起始年：Lambda（$35B，多年；350 MW）,—,年,2027,2027,2028,Assumed,SRC_ANT_223、224 期間未揭露；工作單預設「公告（2026-09）後次季起」→ 首個完整爬坡年 2027,1 年延後,'
+lambda_term,合約期間（年）：Lambda,—,年,6,4,8,Assumed,「多年」未揭露；比照同期 Nscale 六年,常見租期,結束年＝起始 ＋ 期間 − 1
+lambda_end,合約結束年：Lambda（U2；WSJ『至 2034』）,—,年,2034,2034,2034,Decision,Implicator 轉述草擬 S-1：'through 2033 and 2034,揭露值,只在 U2 開關＝1 時使用（Lambda 轉金額型，期間＝起始年至本列）；開關＝0 時沿用 lambda_term
+volta_start,合約起始年：Volta Infra（$10B／六年；133 MW）,—,年,2027,2027,2027,Decision,SRC_ANT_236 分兩期至 2027-03 交付,揭露期間,'
+volta_end,合約結束年：Volta Infra,—,年,2032,2032,2032,Decision,同上（六年）,揭露期間,'
+akamai_start,合約起始年：Akamai（$1.8B／七年）,—,年,2026,2026,2026,Decision,SRC_ANT_234 2026–2033,揭露期間,'
+akamai_end,合約結束年：Akamai,—,年,2032,2032,2032,Decision,同上（七年）,揭露期間,'
+fluid_start,自建（Fluidstack $50B）資本支出起始年,—,年,2026,2026,2026,Decision,SRC_ANT_212「2026 起陸續上線」,揭露期間,規格 D11
+fluid_years,自建（Fluidstack）資本支出均攤年數,—,年,3,2,5,Assumed,規格 D11：無時程者按 Inputs 均攤；首批站點 2026 上線、其餘未揭露,2–5 年,年資本支出＝總額 ÷ 年數
+own_lag,自建 GW 投產落後年數,—,年,1,1,2,Analogy,同 OpenAI v0.6 INP_262（1，1–2）,同 OpenAI,自建 GW＝累計資本支出（至年 − 本列）÷ TK IF_CapexTotal
+gw_warn_threshold,模型年底 GW 對報導值差距的 WARN 門檻,—,比例,0.25,0.25,0.25,Decision,chat 端預設：模型年底 GW 對報導約 1.4 GW（2025）、約 5 GW（2026）只作對照（WARN，不校準）,門檻,Checks
+commit_warn_threshold,逐合約金額加總對招股書總承諾差距的 WARN 門檻,—,比例,0.25,0.25,0.25,Decision,chat 端預設：逐合約加總對招股書約 $518B（SRC_ANT_245）差距 >25% 立 WARN,門檻,Checks
+hc_g_2026,員工人數年增率（年均人數）,2026,比例,0.8,0.5,1.2,Assumed,2025 年均（2024Q4 1,第三方人數口徑不一（SRC_ANT_287：2,OpenAI v0.6 INP_263 為 0.55
+hc_g_2027,員工人數年增率（年均人數）,2027,比例,0.3,0.1,0.5,Analogy,同 OpenAI v0.6 INP_264,同 OpenAI,'
+hc_g_2028,員工人數年增率（年均人數）,2028,比例,0.2,0.05,0.35,Analogy,同 OpenAI v0.6 INP_265,同 OpenAI,'
+hc_g_2029,員工人數年增率（年均人數）,2029,比例,0.15,0,0.3,Analogy,同 OpenAI v0.6 INP_266,同 OpenAI,'
+hc_g_2030,員工人數年增率（年均人數）,2030,比例,0.1,0,0.25,Analogy,同 OpenAI v0.6 INP_267,同 OpenAI,'
+pp_cost_g,每人年成本（不含股權報酬）年變動率,2026 起,比例,0.03,0,0.08,Analogy,同 OpenAI v0.6 INP_268,同 OpenAI,'
+sbc_pp_2025,每人股權報酬（2025）,2025,$M/人/年,0.8,0.4,1.1,Assumed,Anthropic 股權報酬未揭露（A1 找不到）。上限：2026Q1 員工費用約 $1.25B／季（SRC_ANT_297，Derived）× 4 ÷ 約 3,0.4（現金薪酬為主）–1.1（員工費用幾乎全為股權）,規格 D13：股權報酬單列；2025 營業費用視為含股權報酬（GAAP 常見口徑，同 OpenAI v0.6 S4 預設）
+sbc_pp_g,每人股權報酬年變動率,2026 起,比例,0,-0.2,0.2,Analogy,同 OpenAI v0.6 INP_269,同 OpenAI,'
+quarters_per_year,每年季數（定義常數）,—,季,4,4,4,Decision,定義常數,不適用,季度對照列年化
+min_cash_months,最低現金＝次年非算力成本（不含股權報酬）的月數,—,月,6,3,12,Assumed,規格 D17（基準 6 個月，區間 3–12）；OpenAI v0.6 固定 $10B 不適用（規模不同）,規格 D17 區間,Funding 最低現金；2030 無次年 → 用 2030 本年
+amzn_seriesg_switch,Amazon 2026 Q2 Series G 特別股 $5B 計入已到位（1＝計入；0＝視為已含於 Series G $30B）,—,開關,1,0,1,Decision,Amazon 10-Q（Verified）：2026 Q2 投資 Series G 無投票權特別股 $5B（2026-04-20 宣布），晚於 Series G $30B 交割（2026-02）；工作單 A4 預設「已宣布且已完成交割者計入」,開關,Funding 已到位融資
+msft_2026_switch,Microsoft $5B 另計為 2026 流入（1＝另計；0＝已含於 2025 年底現金或 Series G）,—,開關,0,0,1,Decision,SRC_ANT_331「2025-11 投資 $5B」→ 已在 2025 年底現金 20.28 內；Series G 新聞稿亦稱含 Microsoft 先前承諾的一部分 → 另計會重複（規格 D16 r1 列為已到位，本模型以期初現金涵蓋）,開關,避免重複計算
+googl_upfront_switch,Google 2026 Q2 Series G-2 $10B（S-1 Note 4、10：與 Series H 分開；1＝計入）,—,開關,1,0,1,Decision,正式 S-1 Note 10、Note 4：Q2 Series G-2 共 15.0＝Google 38.6 百萬股（2026-03 Google 2026 NPA 承諾）＋Amazon 19.3 百萬股〔每股 259.1364〕（SRC_ANT_474、475、477）；Note 9：2026-05 Google 另投 10.0 於 Series H（SRC_ANT_480）→ 兩筆分開；v0.1.7 以前的讀法「視為 Series H 的 $15B 之一」（SRC_ANT_328 未證實，基準 0）由原文否定（工作單 20261102 v0.1.7.1 V2）,開關,0＝v0.1.7 讀法（少算 10）；金額＝Google 股數 × 每股價格 ÷ 1000
+cond_in_base_switch,條件式融資與 IPO 計入基準（0＝不計入，D16；1＝計入）,—,開關,0,0,1,Decision,規格 D16 r1：最高可達與條件式承諾、IPO 不計入基準，列情境,開關,1＝IPO＋Amazon＋Google＋AMD（NVIDIA 視為 IPO 基石，不另計）
+ipo_year,IPO 募資到位年,—,年,2026,2026,2027,Assumed,SRC_ANT_340、341：報導 2026-11 掛牌、募資約 $100B,延後一年,Funding 情境
+amzn_cond_year,Amazon 剩餘融資額度 $15B（依算力交付里程碑）到位年,—,年,2027,2026,2028,Assumed,SRC_ANT_321、322：額度依算力交付里程碑提領；Amazon 新合約 2026-05 起爬坡（2 年）,里程碑時點未揭露,Funding 情境
+googl_cond_year,Google 2026 NPA 剩餘額度 $20B（條件式）到位年,—,年,2027,2027,2028,Assumed,SRC_ANT_482（正式 S-1：2026-06-30 剩餘可發行 20.0，IPO 時可發行、至 2030；v0.1.7 以前為報導 30，SRC_ANT_329）；到位時點未揭露,未揭露,Funding 情境
+nvda_cond_year,NVIDIA 最高 $10B 到位年,—,年,2026,2026,2027,Assumed,SRC_ANT_330、333：2025-11 承諾最高 $10B，已到位金額未揭露；2026-09 報導考慮作為 IPO 基石認購,隨 IPO,Funding 情境（與 IPO 合併情境時不另計）
+amd_equity_year,AMD 最高 $5B 認股到位年,—,年,2027,2026,2028,Assumed,SRC_ANT_332：招股書草稿「committed to buy up to $5bn」；時點未揭露，AMD 算力 2027H1 起,未揭露,Funding 情境
+lease_start_year,機房租約租金起算年（敏感度）,—,年,2028,2027,2029,Assumed,SRC_ANT_214、217、219：TeraWulf 2027H2 初交付、2028 初全數；Riot 2027-12 首期、2028-06 全數；Hut 8 2027Q2 完工,交付時點,Cost 第十四節（基準不計租金）
+lease_term_terawulf,租約期間（年）：TeraWulf Hawesville,—,年,20,20,20,Decision,SRC_ANT_217、218「20-year lease」「$19B over the initial term」,揭露值,年租金＝總值 ÷ 期間
+lease_term_riot,租約期間（年）：Riot Rockdale,—,年,20,20,20,Decision,SRC_ANT_219、220「20-year，$9.1 billion」,揭露值,'
+lease_term_hut8,租約期間（年）：Hut 8 River Bend,—,年,15,15,15,Decision,SRC_ANT_214、215「15-year」「$7 billion」,揭露值,經 Fluidstack 承租，可能已含於自建 $50B（重複計算風險見報告）
+partner_warn_threshold,逐家合約總額（模型）對招股書逐家金額差距的 WARN 門檻,—,比例,0.25,0.25,0.25,Decision,chat 端 A3 審查：任一合作方 |模型 ÷ 招股書 − 1| > 25% 立 WARN,門檻,Checks
+neg_start_year,U6 談判中新協議起始年（情境）,—,年,2028,2027,2029,Assumed,工作單 U6：『2028 起爬坡（沿用 A3 爬坡預設）』；談判中協議未簽、無日期,±1 年,Cost 第十六節情境；不進基準
+neg_term_years,U6 談判中新協議付款期間（年）,—,年,7,5,10,Assumed,工作單 U6 預設 7 年（5–10）；對照已揭露雲端義務『未來 7–10 年』（SRC_ANT 的 cmp_s1_cloud_total_450）,工作單區間,GW＝金額 ÷ 期間 ÷ 合約價（D10）
+u2_method,U2 新法開關（v0.1.3；1＝Nscale、Lambda 供給 GW 取揭露容量 460／350 MW；付款路徑不變＝『最高 86』按 MW 比例分攤的年付款；0＝v0.1.1／v0.1.2 的金額回推 GW；u2_switch＝0 時本開關無作用）,—,開關,1,0,1,Decision,Andy 2026-10-22 同意 v0.1.1 時的預設改法；chat 端更正 A 段工作單步驟 2（容量用揭露值、付款維持金額攤提）；SRC_ANT 的 cmp_nscale_mw、cmp_lambda_mw、cmp_s1_nscale_lambda_86,開關,設 0 且 u2_switch＝1 可重現 v0.1.1／v0.1.2 的 Nscale＋Lambda 輸出
+l1_incl_cash,資金第 1 層（營運自由現金流自給）是否計入 2025 年底現金（1＝計入；0＝不計，純營運現金流）,—,開關,0,0,1,Decision,工作單 20261022 A 段步驟 3：『不靠任何融資時的現金路徑』；2025 年底現金 20.28 是過去融資所得，故第 1 層預設不計；替代＝計入（Funding 第十節）,開關,只影響第 1 層（FND_L1_*）；第 2、3 層一律從 2025 年底現金起算
+exp_pct,持續擴張情境：每個追加年的追加金額＝當年基準合約付款 ×（本比例）,—,比例,0.3,0,0.6,Assumed,外部驗收報告 Priority 3（2029–2030 每年追加算力）；工作單 20261022 A 段步驟 4 例：2029、2030 各追加當年合約付款的 30%（區間 0–60%）；無公開依據,工作單區間 0–60%；基準模型不追加（只計已簽合約），本值只驅動情境列,Cost 第二十三節、Funding 第十節；追加金額為該批合約滿載的年付款，依既有爬坡年數（INP ramp_years）爬坡
+exp_first_year,持續擴張情境：第一個追加年,—,年,2029,2029,2029,Decision,工作單 20261022 A 段步驟 4：2029、2030,工作單指定,Cost 第二十三節
+exp_last_year,持續擴張情境：最後一個追加年,—,年,2030,2030,2030,Decision,工作單 20261022 A 段步驟 4：2029、2030,工作單指定,Cost 第二十三節
+exp_mon_none,持續擴張情境：變現比例（無需求）,—,比例,0,0,0,Decision,工作單 20261022 A 段步驟 4：變現比例 3 檔之 0（新增算力沒有對應營收）,定義值,新增 GW 的營收 ＝ 變現比例 × 當年基準每 VR 等值 GW 營收淨額
+exp_mon_half,持續擴張情境：變現比例（部分變現）,—,比例,0.5,0.25,0.75,Assumed,工作單 20261022 A 段步驟 4：變現比例 3 檔之 0.5；無實證依據,中間檔 ±0.25,同上
+exp_mon_full,持續擴張情境：變現比例（完全變現）,—,比例,1,1,1,Decision,工作單 20261022 A 段步驟 4：變現比例 3 檔之 1（新增 GW 的每 GW 營收 ＝ 當年基準每 VR 等值 GW 營收淨額）,定義值,同上
+s1f_switch,W2 2026 上半年實際營收來源（1＝正式 S-1 16.286〔SRC_ANT_414〕；0＝草擬版轉述 16.3〔SRC_ANT_380，v0.1.1–v0.1.5〕）,2026,開關,1,0,1,Decision,工作單 20261031 W2：2026 半校準基準的上半年實際改讀正式 S-1；其餘照 v0.1.1 U1 規則（Q3 實際＋Q4＝Q3 持平）,開關,設 0 可逐位元重現 v0.1.5 的基準（回歸；HTML 情境 v015）；u1_switch＝0 時本開關無作用
+s1f_warn_threshold,正式 S-1 與草擬版差距的 WARN 門檻（2026 上半年營收）,—,比例,0.05,0.05,0.05,Decision,工作單 20261031 停止條件：正式 S-1 與草擬版差異超過 5% 且會影響基準時先報告、不改基準,門檻,Checks
+s1f_commit_switch,W1 正式 S-1 承諾進基準（1＝逐家合約改讀正式 S-1＋未歸屬餘額進供給與成本；0＝v0.1.6 合約口徑）,—,開關,1,0,1,Decision,Andy 2026-10-31 13:46「同意，請繼續」＝同意 chat 端預設：S-1 揭露的正式承諾（含 6-30 後新簽 245）進基準，並列「不進基準」讀法（工作單 W1(d)）,開關,設 0 時 Compute、Cost 的合約總額、付款、供給回到 v0.1.6（未歸屬餘額＝0）
+s1u_start,W1(b) S-1 承諾未歸屬餘額付款起始年,—,年,2027,2027,2028,Assumed,工作單 W1(b) 預設：未歸屬餘額付款期間 2027–2033 平均攤提；區間 2027–2031（快）／2028–2036（慢）,低＝快讀法起點 2027、高＝慢讀法起點 2028,快讀法＝低欄（起 2027、迄 2031），慢讀法＝高欄（起 2028、迄 2036）；兩列同取低或同取高
+s1u_end,W1(b) S-1 承諾未歸屬餘額付款結束年,—,年,2033,2031,2036,Assumed,同上（工作單 W1(b)：2027–2033 平均；快 2027–2031、慢 2028–2036）,低＝快讀法迄 2031、高＝慢讀法迄 2036,年付款＝餘額 ÷（結束 − 起始 ＋ 1），期間內每年相同（不爬坡）
+s1f_spacex_cap_switch,W1(a) SpaceXAI 上限讀法（0＝沿用模型對 SpaceX 的既有規則：月費 × 月數，上限 120.5 只作區間；1＝以正式 S-1 上限 120.5 等比例放大月費路徑）,—,開關,0,0,1,Decision,工作單預設「上限型合約沿用模型對上限型的既有取值規則」；SpaceX 既有規則＝月費（Verified）為基準、招股書上限只作區間（v0.1 A3）,開關,只在 s1f_commit_switch＝1 時有作用；上限與月費的差額在基準落入未歸屬餘額
+s1f_gaddl_switch,W1(c) Google 額外 TPU 容量 125–150（不在 S-1 承諾表）計入（0＝不計，基準；1＝情境）,—,開關,0,0,1,Decision,工作單 W1(c)：不進基準，只作情境；金額取 SRC_ANT_458 低高中點,開關,只在 s1f_commit_switch＝1 時有作用
+gadd_start,W1(c) Google 額外 TPU 付款起始年（情境）,—,年,2028,2028,2028,Decision,SRC_ANT_458 期間 2028–2031,揭露期間,期間內平均攤提
+gadd_end,W1(c) Google 額外 TPU 付款結束年（情境）,—,年,2031,2031,2031,Decision,同上,揭露期間,'
+own_capex_method,W2 自建資本支出算法（1＝自建 GW 增量 × TK 每 GW 建置成本；0＝舊法 Fluidstack $50B 三年均攤）,—,開關,1,0,1,Decision,Andy 2026-10-31 10:22（Wattonomics 串，同一原則）：自建資本支出以自建 GW 增量 × TK 每 GW 建置成本為基準，不用 Fluidstack $50B 公告金額；S-1 資本支出只作對照,開關,0＝v0.1.6（每年 16.67，2026–2028）
+own_gw_add_2025,W2 自建 IT GW 年新增（上線年）,2025,GW,0,0,0,Decision,Wattonomics v0.1.7 快照（wattonomics/data/wattonomics_snapshot_v0.1.7.json）WIF_Gap_Player_ant_2025_CapexAIGW＝0：Wattonomics 無 Anthropic 自有 GW 證據（未找到≠不存在，列為資料缺口）,無證據,找到自有站點 GW 證據時只進對照，並請 chat 端轉交 Wattonomics
+own_gw_add_2026,W2 自建 IT GW 年新增（上線年）,2026,GW,0,0,0,Decision,同上（WIF_Gap_Player_ant_2026_CapexAIGW＝0）,無證據,'
+own_gw_add_2027,W2 自建 IT GW 年新增（上線年）,2027,GW,0,0,0,Decision,同上（WIF_Gap_Player_ant_2027_CapexAIGW＝0）,無證據,'
+own_gw_add_2028,W2 自建 IT GW 年新增（上線年）,2028,GW,0,0,0,Decision,同上（WIF_Gap_Player_ant_2028_CapexAIGW＝0）,無證據,'
+own_gw_add_2029,W2 自建 IT GW 年新增（上線年）,2029,GW,0,0,0,Decision,同上（WIF_Gap_Player_ant_2029_CapexAIGW＝0）,無證據,'
+own_gw_add_2030,W2 自建 IT GW 年新增（上線年）,2030,GW,0,0,0,Decision,同上（WIF_Gap_Player_ant_2030_CapexAIGW＝0）,無證據,'
+own_lag_bldg,W2 廠房資本支出提前入帳月數,—,月,18,12,24,Analogy,同 Wattonomics v0.1.7 lag_bldg（快照 18，12–24；SRC_GL_004 建物工期 12–24 月）,同 Wattonomics,權重 w0＝MAX(0
+s1f_cal25_switch,W3 2025 校準改正式 S-1（1＝營收 4.585〔SRC_ANT_412〕、算力與基礎設施費用 7.326〔SRC_ANT_424〕；0＝草擬版 4.6、7.33）,2025,開關,1,0,1,Decision,工作單 v0.1.7 W3；η 隨之重校（D8）,開關,2025 非算力費用（SRC_ANT_277＝12.65 − 7.33）不改
+s1f_d22_switch,W4 2026 非算力成本以正式 S-1 季度營業損益校準（1＝營收 − 算力與基礎設施費用 − 營業損益，扣平台抽成與股權報酬；0＝v0.1.6：2025 每人成本 × 年變動率）,2026,開關,1,0,1,Decision,工作單 v0.1.7 W4（取代 v0.1.1 的報導推估 D22）；下半年＝Q2 持平（同 U1 的 Q4＝Q3 慣例）,開關,2027 起＝2026 每人成本 × 年變動率 × 人數
+s1f_d22_warn,W4 推得 2026 非算力成本與 v0.1.6 值差距的報告門檻,—,比例,0.3,0.3,0.3,Decision,工作單 v0.1.7 預設：差 >30% 先報告、照推得值入基準並列舊值,門檻,Cost 第二十五節旗標列
+s1f_amd_switch,W1(a) AMD 改讀正式 S-1 下限 20（0＝維持模型 GW 型「最多 2 GW × 計入比例」；1＝合約總額＝20，時程與 GW 等比例縮放）,—,開關,0,0,1,Decision,正式 S-1：「若全數購買初始容量，超過 $20B」且不在承諾表內（SRC_ANT_457）→ 屬下限，與模型 73.4 不矛盾，基準維持既有 GW 型；chat 端要求列為情境並量化,開關,只在 s1f_commit_switch＝1 時有作用；Cost 第二十五節 AMD 係數
+s1f_d22_q3_switch,W4 2026 下半年非算力成本口徑（1＝與營收同期：Q3＝Q3 報導隱含非算力〔Cost 第十九節，含平台抽成、不含股權報酬〕、Q4＝Q3；0＝Q2 持平）,2026,開關,1,0,1,Decision,獨立核對：2026 營收下半年用 Q3 實際＋Q4＝Q3（U1），非算力下半年用 Q2 持平屬期間不一致；chat 端 2026-10-31 指示改為同期口徑並設開關,開關,只在 s1f_d22_switch＝1 時有作用
+s1f_sbc_proxy_switch,2026 股權報酬代理（1＝正式 S-1「調整後 − GAAP 營業損益」：上半年 2.311＋Q2 差額 × 下半年季數；0＝模型人數 × 每人 0.8）,2026,開關,1,0,1,Decision,chat 端 2026-10-31 指示：以 S-1 上半年 GAAP 與調整後營業損益之差（SRC_ANT_465 − 435）為代理，年化照營收同法（上半年實際＋Q3＝Q2、Q4＝Q3；Q2 差額＝Q2 調整後利益率約 19% × Q2 營收 − Q2 GAAP 營業損益）,開關,改的是每人股權報酬 2026 欄（2027 起依年變動率 × 人數）；W4 扣除項同步
+s1f_round_switch,V2 已到位融資各輪金額改讀正式 S-1（1＝Series G 30.2〔SRC_ANT_473〕、Series H 65.2〔SRC_ANT_478〕；0＝新聞稿 30〔SRC_ANT_302〕、65〔SRC_ANT_298〕）,2026,開關,1,0,1,Decision,工作單 20261102 v0.1.7.1 V2 預設「Series G／H 金額改原文 30.2／65.2（差 +0.4）」；正式 S-1 Note 10,開關,0 且 googl_upfront_switch＝0 時已到位融資回到 v0.1.7 的 100
+s1f_cond_switch,V3 條件式融資額度改讀正式 S-1（1＝Google 2026 NPA 剩餘 20〔SRC_ANT_482〕、Amazon 15〔SRC_ANT_484〕；0＝v0.1.7：Google 30〔SRC_ANT_329〕、Amazon 15〔SRC_ANT_322〕）,—,開關,1,0,1,Decision,正式 S-1 MD&A：Google 2026-06-30 剩餘可發行 20.0；IPO 同時認購最多 10.0 的選擇權行使則 NPA 等額減少（不相加）；Amazon 15.0（工作單 20261102 v0.1.7.1 V3）,開關,只影響 Funding 情境 S2／S3、資金三層第 ③ 層與回流對照 E 欄；基準不變（cond_in_base_switch＝0）
+s1f_cmt_tol,V2 檢查門檻：2026 已到位融資 − 正式 S-1 特別股發行收入 110.432 的容許差,2026,$B,0.5,0.5,0.5,Decision,工作單 20261102 v0.1.7.1 V2：|差| ≤ 0.5 為 OK,門檻,Checks WARN
+s1f_spacex_fee_switch,R4 SpaceXAI 付款讀法（0＝既有：月費 1.25 × 36 個月〔2026-05～2029-04〕；1＝S-1 路徑：2026-05～11 交付期間線性爬升、2026-12 起每月 3.1〔SRC_ANT_515〕、累計以上限 120.5〔SRC_ANT_453〕截頂、至 2029）,—,開關,0,0,1,Decision,工作單 v0.1.8 R4／判斷題 N1 預設「基準維持 45；S-1 路徑並列」,開關,Cost 第二節 SpaceX 付款與第十一節合約總額（Cost 第二十六節）；1 時 W1(a) 上限讀法係數不作用
+spacex_ramp_months,R4 SpaceXAI S-1 路徑：交付爬升月數（2026-05～11）,2026,月,7,7,7,Decision,S-1／S-1/A：合約自 2026-05 起、全部容量交付後約每月 3.1（預期 2026-12）→ 爬升期 05～11 共 7 個月（定義值）,揭露期間,爬升第 k 月月費＝滿載月費 × k ÷（爬升月數 ＋ 1）〔Assumed，線性〕；爬升期合計＝滿載月費 × 爬升月數 ÷ 2
+spacex_full_m26,R4 SpaceXAI S-1 路徑：2026 年滿載計費月數（2026-12）,2026,月,1,1,1,Decision,同上（預期 2026-12 滿載）,揭露期間,2027 起每年 12 個月，累計截頂於上限 120.5
+s1a_q3_switch,R5a 2026 Q3 實績改讀 S-1/A（1＝營收 16.956〔SRC_ANT_488〕、W4 下半年非算力＝Q3 實際〔營收 − 算力 − 營業損益 − 股權報酬 − 非現金捐贈〕、股權報酬代理下半年＝Q3 實際〔1.070＋1.960〕× 2；0＝v0.1.7.1：Q3 報導 16.8、Q3 隱含非算力、Q2 調整數代理）,2026,開關,1,0,1,Decision,工作單 v0.1.8 R5a（Q4＝Q3 慣例不變）；CLAUDE.md 第 8 節替換程序,開關,Revenue 營收總額基準（2026）、Cost 第二十五節 W4 與股權報酬代理
+s1a_commit_switch,R5b S-1/A 承諾進基準（1＝W1(b) 三段＝表內 320.0〔SRC_ANT_496〕＋未起租 451.2〔504〕＋9-30 後 100.2〔506〕＝871.4、Google 合約 121.3〔513〕；0＝v0.1.7.1：S-1 6-30 三段 832、Google 114.5）,—,開關,1,0,1,Decision,工作單 v0.1.8 R5b；短期 17.4、期後短期 6.6 照 N2 預設不進基準,開關,只在 s1f_commit_switch＝1 時有作用
+s1a_unalloc_switch,R5c 未歸屬餘額付款期（1＝依 S-1/A 結構合成：表內依逐年表比例、之後 148.4 依 2031–2036 平均、未起租與 9-30 後新簽依起租年起 10 年平均，以三段金額加權；0＝v0.1.7 平均攤提 s1u_start–s1u_end〔2027–2033〕）,—,開關,1,0,1,Decision,工作單 v0.1.8 R5c 預設；判斷題「未歸屬餘額付款期」結案,開關,舊讀法與快（2027–2031）／慢（2028–2037）見 HTML 情境（開關 0 ＋ s1u_start／s1u_end）
+s1a_lease_start,R5c 未起租租賃與 9-30 後新簽的付款起始年,—,年,2027,2026,2028,Assumed,工作單 v0.1.8 R5c 預設「起租 2027、10 年」；S-1/A：未起租預計 2026–2028 起租、9-30 後新簽 2026–2027 起算,S-1/A 起租期間 2026–2028,付款年數＝S-1/A 加權租期約 10 年（SRC_ANT_505）
+s1a_after_start,R5c 表內義務「2030 年之後」148.4 的攤提起始年,—,年,2031,2031,2031,Decision,S-1/A 表欄位「之後」＝2031 起（定義值）,表欄位定義,'
+s1a_after_end,R5c 表內義務「2030 年之後」148.4 的攤提結束年,—,年,2036,2033,2036,Assumed,工作單 v0.1.8 R5c 預設 2031–2036 平均；Google 合約至 2033-07、Amazon 至 2036-04,低＝Google 合約迄年、高＝Amazon 合約迄年,只影響 2031 年後（模型期間外）與年度比例的分母
+s1a_cond_deduct_switch,R5d 附條件或可終止承諾 213.8 的讀法（0＝計入，基準：S-1/A 列入總額；1＝自 W1(b) 三段合計扣除 213.8〔SRC_ANT_508〕）,—,開關,0,0,1,Decision,工作單 v0.1.8 R5d 預設「計入基準；扣除讀法並列」,開關,扣除後未歸屬餘額＝MAX(0
+m_9m,前九月月數（定義常數）,—,月,9,9,9,Decision,定義常數（2026-01～09）,不適用,Funding 第十五節 9-30 現金對照
+s1a_chr_q4_switch,R5a 判斷題：S-1/A Q3 非現金捐贈 1.960（一次性）在 2026 全成本的處理（1＝Q4＝Q3 也計一次，保守；0＝只計 Q3 一次）,2026,開關,1,0,1,Decision,獨立核對：捐贈不進每人股權報酬基準（不沿用到 2027 起）；2026 當年照 Q4＝Q3 慣例保守計入，列為判斷題,開關,只影響 2026 股權報酬（命題 1 全成本）；不影響現金
+s1a_resid_switch,R5c 並列讀法：未歸屬餘額時程＝S-1/A 結構逐年 − 模型逐家合約逐年付款（殘差法；1＝套用，0＝基準：餘額 × S-1/A 結構年度比例）,—,開關,0,0,1,Decision,獨立核對建議並列；基準維持工作單 R5c——上限型合約（SpaceXAI、Nscale）的模型付款可能超過最低承諾，殘差法會低估未歸屬付款，故基準取保守,開關,只在 s1a_unalloc_switch＝1 時有作用；累計付款以未歸屬餘額為上限
+p_ipo_base_switch,B1 IPO＋同步私募進基準（1＝2026 股權流入加 淨募資 −RSU 代扣稅款，依 ipo_px 連動；0＝v0.1.9：IPO 只在情境 S1）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 B1、J1 預設＝進基準：價格區間已申報、私募已簽約（以 IPO 完成為條件）,開關,Funding 第十六節；超額配售不計（p_overallot_switch）
+p_cond_pp_switch,B2 條件式融資改讀初步招股說明書（1＝Google NPA 剩餘 10、NVIDIA 併入私募＝0、AMD 2.5；0＝v0.1.9：20／10／5）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 B2,開關,只動情境 S2、S3 與資金第 3 層
+p_cmt_post_switch,C1 9-30 後新簽改讀初步招股說明書 105.7（0＝S-1/A 100.2）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 C1,開關,三段合計 871.4 → 876.9；未歸屬餘額重算
+p_msft_switch,C2 Microsoft 逐家合約改讀初步招股說明書下限 47.2（0＝S-1/A 44.9）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 C2,開關,上限 49.2 只列
+p_cond_cmt_switch,C3 附條件或可終止承諾改讀初步招股說明書 186.2（0＝S-1/A 213.8；只影響扣除讀法與對照）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 C3,開關,'
+p_lambda_deduct_switch,C4 Lambda 8 月合約 34.9（目前可終止）讀法（0＝照計，基準；1＝自 W1(b) 三段合計扣除）,—,開關,0,0,1,Decision,工作單 20261111 v0.2.0 C4、J4 預設＝照計（公司表示無意終止）,開關,'
+p_q4_rr_switch,D1 2026Q4 營收（1＝10-31 Run-Rate Revenue 81 ÷ 季數＝20.25；0＝v0.1.9：Q3 ×（1＋q4_growth））,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 D1、J2 預設＝改用年化（月末年化，不再外推 11–12 月成長；中性近似）,開關,q4_growth 保留（開關 0 時用）
+p_sbc_ipo_switch,E1 2026 股權報酬加 pro forma RSU 修改 14.2（一次性，2026Q4；不進每人基準）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 E1、J3 預設＝計入,開關,非現金：不影響自由現金流
+p_sbc_floor_switch,"E2 2027、2028 股權報酬下限＝未認列 24.1 ÷ 2.0 年直線攤銷（MAX(模型值, 攤銷)）",—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 E2 預設＝下限,開關,非現金：不影響自由現金流
+p_overallot_switch,超額配售計入（1＝淨募資加（93.7 − 84.6）× ipo_px ÷ 74、Val 股數加 123.75M；0＝不計，基準）,—,開關,0,0,1,Decision,工作單 20261111 v0.2.0 B1：超額配售不計，Sens 計,開關,'
+ipo_px,IPO 發行價（初步招股說明書區間中點；淨募資、私募股數、選擇權庫藏股、pro forma 現金依此連動）,—,$/股,74,70,78,Decision,初步招股說明書區間 70–78 的中點（SRC_ANT_522）。實際 IPO 定價 83 與加碼發行屬正式招股書滾入，不在 px1120 範圍；現價改由 mkt_px 讀取，與本列分開,初步招股說明書區間 70–78；Sens 用 70／78,淨募資與代扣稅款依每 $1 敏感度連動；私募股數＝26.0 ÷ 價格。只放發行價，不放市價
+mkt_px,現價（市價）＝2026-11-20 收盤（Nasdaq：ANT）,—,$/股,88.91,88.91,88.91,Verified,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20 88.910004（markets/invest_map/data/closes_20261109_20261120.csv，ANT）,已掛牌收盤價，無區間,只供 VAL_Px（現價）及上檔空間、評等、反向 DCF 等以現價比較之處讀取；不影響淨募資、股數、pro forma 現金（那些讀 ipo_px）
+val_tax,稅率（美國聯邦法定）,—,比例,0.21,0.21,0.21,Decision,工作單 20261111 v0.2.0 F2：21% × 正 EBIT,定義值,'
+val_nol_inf_switch,估值：2026Q4 以前累積的 NOL 視為無限（1＝明確期不繳稅；0＝基準：只抵用 2026Q4 起自身虧損）,—,開關,0,0,1,Decision,工作單 20261111 v0.2.0 F2 Sens「之前 NOL 無限」,開關,終值期 NOPAT 一律課稅
+val_q4_proxy_switch,估值：2026Q4 EBIT 的前九月代理（1＝GAAP 營業損益 −1.260，與 Funding F06 同口徑〔已扣股權報酬與非現金捐贈〕；0＝工作單字面：營業損益＋股權報酬＋非現金捐贈＝調整後 4.081）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 F2；建置代理判斷：F06 已扣股權報酬與非現金捐贈，前九月代理須同口徑（見報告已套用的預設）,開關,'
+val_wc_rate,估值：營運資金增加 ÷ 營收淨額增量,—,比例,0,-0.05,0.05,Assumed,工作單 20261111 v0.2.0 F2：營運資金變動 0（Sens ± 營收增量 5%）,工作單 Sens,'
+ext_g33,估值延伸期：2033 年營收淨額年增率（由 FY2030 值線性收斂）,—,比例,0.1,0.05,0.15,Assumed,工作單 20261111 v0.2.0 F3,工作單 5–15%,'
+ext_m_add,估值延伸期：EBIT 利益率至 2033 年的加碼（線性；0＝維持 FY2030）,—,比例,0,0,0.1,Assumed,工作單 20261111 v0.2.0 F3（Sens +5pt／+10pt）,工作單 Sens,'
+val_erp,股權風險溢酬 ERP,—,比例,0.05,0.04,0.06,Assumed,工作單 20261111 v0.2.0 F4；docs/plan/個股DCF標準規格.md 第 2 節,規格 4–6%,'
+val_g,永續成長率 g,—,比例,0.03,0.02,0.04,Assumed,工作單 20261111 v0.2.0 F4；個股DCF標準規格 第 3 節,規格 2–4%,'
+val_ronic_add,RONIC − WACC（0＝價值中性）,—,比例,0,0,0.05,Assumed,工作單 20261111 v0.2.0 F4：RONIC＝WACC（Sens WACC＋5pt）,工作單 Sens,'
+val_wacc_adj,WACC 加減（Sens 用；基準 0）,—,比例,0,-0.01,0.01,Decision,工作單 20261111 v0.2.0 F9：WACC ±1pt,工作單 Sens,'
+val_beta_override,β 覆寫（0＝不覆寫：同業 5 年 β 中位數經 Blume 調整；>0＝直接用此值）,—,倍,0,0,1.6,Decision,工作單 20261111 v0.2.0 F4：Sens β 1.0／1.6,Sens 1.0／1.6（Sens 表另設）,'
+val_blume_w,Blume 調整權重（調整後 β＝w × 原始 β ＋（1 − w）× 先驗）,—,比例,0.67,0.67,0.67,Decision,Blume（1971）慣用權重；個股DCF標準規格 第 2 節,定義值,'
+val_blume_prior,Blume 調整先驗 β,—,倍,1,1,1,Decision,市場 β＝1,定義值,'
+val_kd_spread,稅前債務成本＝rf ＋ 信用利差,—,比例,0.02,0.01,0.04,Assumed,工作單 20261111 v0.2.0 F4：債務只有融資租賃 1.95、循環額度 0 → WACC≈ke；利差無揭露，假設值（對 WACC 影響 <0.01pt）,假設區間,'
+val_w_dcf,目標價權重：DCF（其餘為調整後 Comparable）,—,比例,0.5,0.5,0.5,Decision,工作單 20261111 v0.2.0 F8、J5：DCF＋Comparable 50/50,判斷題,'
+val_w_a,情境權重 A,—,比例,0.25,0.25,0.25,Decision,工作單 20261111 v0.2.0 F7、J7：25／50／25,判斷題,'
+val_w_b,情境權重 B（基準）,—,比例,0.5,0.5,0.5,Decision,工作單 20261111 v0.2.0 F7、J7,判斷題,'
+val_w_c,情境權重 C,—,比例,0.25,0.25,0.25,Decision,工作單 20261111 v0.2.0 F7、J7,判斷題,'
+val_t_tgt,目標時點（評價日後年數；以 ke 推進）,—,年,1,1,1,Decision,工作單 20261111 v0.2.0 F1：12 個月,定義值,'
+val_comp_adj_switch,"Comparable 調整（1＝倍數 × MIN(上限, Anthropic FY2030 自由現金流率 ÷ 同業 FCF 利益率中位數)；0＝不調整）",—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 F6、J6,開關,Sens：不調整
+val_comp_cap,Comparable 調整係數上限,—,倍,1,1,1,Decision,工作單 20261111 v0.2.0 F6：上限 1.0,定義值,'
+val_pbi_switch,估值股數含首次公益發行 846.84M（1＝含，基準；0＝不含）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 F5（Sens 不含）,開關,'
+val_vmo_switch,估值股數含捐贈配對已歸屬義務 553.44M（1＝含，基準；0＝不含）,—,開關,1,0,1,Decision,工作單 20261111 v0.2.0 F5（Sens 不含）,開關,'
+val_r_sb,評等邊界：強力買進（上檔空間 >）,—,比例,0.5,0.5,0.5,Decision,工作單 20261111 v0.2.0 F8：>+50% 強力買進,定義值,'
+val_r_b,評等邊界：買進（上檔空間 >）,—,比例,0.25,0.25,0.25,Decision,工作單 20261111 v0.2.0 F8：>+25% 買進,定義值,'
+val_r_n,評等邊界：中立（上檔空間 ≥）,—,比例,-0.25,-0.25,-0.25,Decision,工作單 20261111 v0.2.0 F8：≥−25% 中立,定義值,'
+val_r_s,評等邊界：放空（上檔空間 ≥；其餘強力放空）,—,比例,-0.5,-0.5,-0.5,Decision,工作單 20261111 v0.2.0 F8：≥−50% 放空,定義值,'
+val_r_near,距評等邊界揭露門檻（原則 36）,—,比例,0.05,0.05,0.05,Decision,工作單 20261111 v0.2.0 F8：距邊界 5pt 內揭露,定義值,'
+year_2031,估值延伸年度,延伸 1,年,2031,2031,2031,Decision,曆年制（估值頁延伸期）,定義值,'
+year_2032,估值延伸年度,延伸 2,年,2032,2032,2032,Decision,曆年制（估值頁延伸期）,定義值,'
+year_2033,估值延伸年度,延伸 3,年,2033,2033,2033,Decision,曆年制（估值頁延伸期）,定義值,'
+d2_warn_ratio,D2 門檻：2027 營收總額 ÷ 2026Q4 年化 低於此值立 WARN,—,倍,1,1,1,Decision,工作單 20261111 v0.2.0 D2：< 1.0 立 WARN,定義值,'
+p_q4_avg_switch,D1 Q4 營收讀法：10 月取均值（1＝(9-30 年化 71＋10-31 年化 81) ÷ 2 ÷ 季數；0＝基準：10-31 年化 81 ÷ 季數）,—,開關,0,0,1,Decision,獨立核對（2026-11-11）建議並列讀法；只在 p_q4_rr_switch＝1 時有作用,開關,Sens
+val_sbc_addback_switch,估值 EBIT 只扣未來新授股權報酬（1＝自 F06 加回 2026Q4 一次性 RSU 修改 14.2 與既有獎酬攤銷〔2026Q4–2028，以當年模型股權報酬為上限〕：這批 RSU 已全數計入評價股數；0＝舊讀法：F06 照扣）,—,開關,1,0,1,Decision,獨立核對（2026-11-11）：避免股權報酬與評價股數重複計算；舊讀法放 Sens,開關,'
+val_ntm_q4_switch,NTM 營收讀法（1＝2026Q4 實值〔FY2026 − 前九月實際 33.242〕＋0.75 × FY2027；0＝舊讀法 0.25 × FY2026＋0.75 × FY2027）,—,開關,1,0,1,Decision,獨立核對（2026-11-11）判斷題 J9 預設＝改；舊讀法放 Sens,開關,'
+pl_cash_yield,PL 現金與短期投資收益率（利息收入＝收益率 × 期初期末平均現金）,2026Q4–2030,比例,0.04,0.03,0.045,Assumed,2026 前九月利息收入 2.359（SRC_ANT_619）年化約 3.15 ÷ 期初期末平均現金與短投約 76（2025 年底 20.28、2026-09-30 131.845〔SRC_ANT_620〕）≈ 4.1%；取 4%,下緣：降息至 3%；上緣：維持近期 10 年美債水準約 4.5%,只進 PL 頁的其他收入；不影響命題、現金流與估值
+pl_q4_oth_other,PL 2026Q4 其他收入中利息以外項目（Amazon 可轉債與滾存票據公允價值變動與其他；金額未揭露）,'2026,$B,0,0,0,Decision,Amazon 可轉債於 IPO 時只轉換 276.83M 股（SRC_ANT_539），其餘本金改發無息滾存票據、IPO 後每季在 12% 持股上限內轉換（S-1/A 第 2 號修訂第 25、63–64、172 頁；SRC_ANT_637；v0.2.5 更正 v0.2.1 起『於 IPO 時轉換』的誤述）；2026Q4 公允價值變動未揭露，暫以 0 計（判斷題；實際可能為大額非現金損益）,金額未揭露；Decision 以低＝高＝值表示（不給區間）,只進 PL 頁 2026 年其他收入與淨利
+val_bisect_lo_add,RevDCF 隱含 WACC 二分法下界＝永續成長率 ＋ 本列,—,比例,0.005,0.005,0.005,Decision,定義值（WACC 必須大於永續成長率）,定義值,只用於 RevDCF 頁
+val_bisect_w_hi,RevDCF 隱含 WACC 二分法上界,—,比例,0.4,0.4,0.4,Decision,定義值（遠高於任何合理折現率）,定義值,只用於 RevDCF 頁
+val_bisect_s_lo,RevDCF 隱含營收倍數二分法下界,—,倍,0.1,0.1,0.1,Decision,定義值,定義值,只用於 RevDCF 頁
+val_bisect_s_hi,RevDCF 隱含營收倍數二分法上界,—,倍,10,10,10,Decision,定義值,定義值,只用於 RevDCF 頁
+val_roll_switch,"評價股數含 Amazon 滾存可轉換票據 1,563.62M 股（1＝含，基準；0＝不含，v0.2.4 以前口徑）",—,開關,1,0,1,Decision,"個股 DCF 標準規格 v1.1.3 第 3a 節：深度價內（現價 ≥ 轉換價三倍）可轉債視為已轉換，股數計入、面額不列債務；現價 88.91 ÷ 較高轉換價 5.0478＝17.6 倍。S-1/A 第 2 號修訂第 25 頁 Additional Adjustments 列 Rollover notes 1,563,617,444 股",開關,Sens 不含（val_sens.py roll 案）；同表另 3 項小額增發（收購增發 1.41M、收購保留 1.59M、捐贈配對已發行 27.99M）不設開關、一律計入

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """產生 OpenAI 收支模型 Excel（v0.6-P1）。
 
-用法：python3 builder/build.py --tk-dir <Tokenomics checkout（v0.6.8 起讀 data/results/names_snapshot.json；--tk-source xlsx 才讀 model/CURRENT）> [--tk-source snapshot|snapshot-baseline|xlsx] --out model/<YYYYMMDD>_OpenAI_v0.6.5.xlsx [--base <前一版>] [--date 2026-10-29] [--tk-date 2026-10-08]
-  --base：前一版 xlsx；有給時依 Excel 優先規則保留 Excel 內已改過的藍字輸入（builder/preserve.py）。
-輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。同目錄寫 restore_log.txt、leafmap.csv、build_summary.json。
+用法：python3 builder/build.py --tk-dir <Tokenomics checkout（v0.6.8 起讀 data/results/names_snapshot.json；--tk-source xlsx 才讀 model/CURRENT）> [--tk-source snapshot|snapshot-baseline|xlsx] --out model/<YYYYMMDD>_OpenAI_v0.6.5.xlsx [--date 2026-10-29] [--tk-date 2026-10-08]
+  輸入只讀 data/inputs/*.csv（2026-12-19 起；不再讀前一版 xlsx，原 --base／Excel 優先已移除；見 builder/inputs_csv.py）。
+輸出經 LibreOffice 重算後才寫到 --out（內含快取值；engine 仍會強制重算）。紀錄檔（leafmap.csv、build_summary.json）寫到 build_out/
 """
 import argparse
 import shutil
@@ -622,7 +622,7 @@ def sheet_readme(wb, snap, date, summary, tkdate=None):
           "命題（Andy 2026-09-30）：OpenAI 每 VR 等值 GW 的營收能否覆蓋每 GW 全成本；若不能，缺口由誰、以什麼條件融資。FY2025–FY2030，曆年制。")
     lines = [
         ("本版範圍", "P1：repo 骨架、SRC_OAI（公司財務原始數據）、TK_Link（Tokenomics 快照）、Inputs（v0.5 Assumed 項目遷入）。P2：Demand（需求與 token 量）、Revenue（營收、Microsoft 分成、淨額）。P3：Compute（算力需求與供給、η、容量上限、VR 等值）、Revenue 第八節（截頂後營收）。P4：Cost（算力成本、供應商持有成本與雲端毛利、非算力成本、Q3、命題輸出、V16 Azure 檢查）、Compute 第十三節（自建 GW 計入供給）。融資於 P5。"),
-        ("Excel 為唯一計算引擎", "藍字＝輸入（Excel 擁有）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構，重建時保留 Excel 內已改過的藍字。"),
+        ("輸入與計算", "藍字＝輸入（由輸入表 data/inputs/*.csv 擁有；本活頁簿是成品，改輸入一律改 CSV）；黑字＝公式；綠字＝跨頁連結。builder 只產生結構，重算由 repo 內程式執行（tools/textdb）。"),
         ("SRC_OAI", f"{summary['src']} 列；v0.5『已取得的原始訊息』逐筆遷入（Interested-party／Verified）。"),
         ("TK_Link", f"單一快照（v0.6.2 起；TK_PxQ 併入，TKQ_ 前綴退役）：Tokenomics {snap['version']}（{snap['file']}），master 提交 {snap['sha'][:7]}，讀取日 {tkdate or date}；{summary['tk_ok']} 個名稱有值、{summary['tk_pending']} 個待 Tokenomics 提供。"),
         ("PxQ", "v0.6.4（v0.6.3 起）P×Q 與回本比值：實際 m×L ÷ 所需 m×L（＝營收 ÷ 算力成本）；11 欄＝2025 指數／線性 + 2026 三口徑（Q2 年化營收÷Q2 季平均 GW；FY2026 營收÷全年平均 GW；9 月底 run-rate÷年底 GW）× 低／基準／高；頂部主輸出（比值、倍數、持平門檻）、中間量、敏感度 4.1–4.7、外部支出對照、證據對帳（6B）、Fairwater 六情境（J7）、GW 路線 token 帳（具名範圍 PXQ_*）；v0.6.4 新增第 8.4 節 D2 推導式（Codex 份額 × ChatGPT token 量；候選因子，不進基準 token 帳）與第九節 Microsoft 10-Q 對照。"),
@@ -658,7 +658,6 @@ def main():
                     help="TK_Link 來源：snapshot＝Tokenomics 文字資料庫名稱快照（現行；預設）；snapshot-baseline＝v22.6 基線快照；xlsx＝舊做法（讀 model/CURRENT 活頁簿）")
     ap.add_argument("--tk-date", default=None, help="TK_Link 的讀取日期（預設同 --date）")
     ap.add_argument("--out", required=True, type=Path)
-    ap.add_argument("--base", type=Path)
     ap.add_argument("--date", default="2026-10-04")
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（輸出無快取值；僅供 LibreOffice 不可用時暫用，需在報告註明）")
     a = ap.parse_args()
@@ -672,7 +671,7 @@ def main():
     else:
         TK_VERSION_CHECK[:] = ['IF(AND(LEFT(TK_Version,7)="textdb@",MID(TK_Version,8,7)=LEFT(TK_Commit,7)),1,0)',
                                f"版本字串須為 textdb@＋Tokenomics checkout HEAD 前 7 碼（TK_Commit）。本次：Tokenomics HEAD {snap['sha'][:7]}；快照產生提交 {snap['gen_commit'][:7]}；來源 {snap['file']}。v0.6.2 起 TK_PxQ 併入 TK_Link；v0.6.3 換快照至 v21.4；v0.6.4 至 v21.7；v0.6.8 改讀文字資料庫名稱快照，88 名由快照供值"]
-    outdir = Path("build_out")            # 紀錄檔（restore_log、leafmap、build_summary）不放進 model/
+    outdir = Path("build_out")            # 紀錄檔（leafmap、build_summary）不放進 model/
     outdir.mkdir(parents=True, exist_ok=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
 
@@ -683,14 +682,8 @@ def main():
     for r in R.inp_rows:
         for col, k in zip("EFG", ("value", "lo", "hi")):
             defaults[("Inputs", r["id"], col)] = blank(r[k])
-    if a.base:
-        reg_ = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-        retired_ids = reg_.get("retired", {}).get("SRC", []) + reg_.get("retired", {}).get("INP", [])
-        final, matched, kept, unmatched = preserve.merge(defaults, a.base, outdir / "restore_log.txt", retired=retired_ids)
-    else:
-        final, matched, kept, unmatched = dict(defaults), 0, 0, []
-        (outdir / "restore_log.txt").write_text("matched: 0; Excel value kept over code default: 0; unmatched: 0\n（首次建置，無底稿）\n", encoding="utf-8")
-    print(f"restore: matched {matched}, Excel kept over code {kept}, unmatched {len(unmatched)}")
+    # 2026-12-19 起不再讀前一版 xlsx（原 --base／Excel 優先）：輸入只由 data/inputs/*.csv 決定（builder/inputs_csv.py）
+    final = dict(defaults)
 
     wb = openpyxl.Workbook()
     summary = dict(src=len(R.src_rows), inp=len(R.inp_rows), leaves=len(R.leaves), tk_ok=len(snap["rows"]),

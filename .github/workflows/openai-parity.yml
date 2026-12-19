@@ -10,9 +10,9 @@ name: openai-parity
 on:
   push:
     branches: [main]
-    paths: ['openai/**', '.github/workflows/openai-parity.yml']
+    paths: ['openai/**', '.github/workflows/openai-parity.yml', 'tools/textdb/rows_csv.py']
   pull_request:
-    paths: ['openai/**', '.github/workflows/openai-parity.yml']
+    paths: ['openai/**', '.github/workflows/openai-parity.yml', 'tools/textdb/rows_csv.py']
 
 # 2026-10-07 搬入 company-models：所有指令在 openai/ 子資料夾執行。
 defaults:
@@ -227,10 +227,10 @@ jobs:
           # 2026-12-14 起不裝 LibreOffice：重算改由 tools/textdb 的程式執行（soffice 是替身）
           echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"; echo "LibreOffice 不再安裝" > apt.log
       - run: pip install -r requirements-dev.txt
-      - name: 以現行檔為底稿重建（Excel 優先；冪等）
+      - name: 由輸入表（data/inputs/*.csv）重建（不讀前一版 xlsx）
         run: |
           set -o pipefail
-          python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --out build_out/$(cat model/CURRENT) --base model/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
+          python builder/build.py --tk-dir tokenomics-master --tk-source snapshot --out build_out/$(cat model/CURRENT) --date "$(date -u +%F)" 2>&1 | tee build.log
       - name: 失敗診斷（把錯誤最後 60 行寫成註記；Actions 紀錄經代理讀不到，註記可讀）
         if: failure()
         run: |

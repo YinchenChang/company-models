@@ -23,6 +23,8 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 from build_html import Locator, resolve_overrides  # noqa: E402
 from engine import Engine, current_model_path, resolve_key  # noqa: E402
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 
 V019 = REPO / "model" / "archive" / "20261104_Anthropic_v0.1.9.xlsx"
 YEARS = [2025, 2026, 2027, 2028, 2029, 2030]
@@ -114,10 +116,10 @@ def main():
     ws.append(["頁", "ID", "key／列名", "值", "低", "高", "單位", "標記", "來源／依據"])
     for c in ws[1]:
         c.font = B
-    src = yaml.safe_load((REPO / "data" / "anthropic_src.yaml").read_text(encoding="utf-8"))["rows"]
+    src = rows_csv.load(REPO / "data" / "inputs" / "src.csv")
     for r in src[521:]:
         ws.append(["SRC_ANT", r["id"], f"{r['key']}｜{r['metric']}", r["value"], r["lo"], r["hi"], r["unit"], r["tag"], f"{r['source']}；{r['url']}"])
-    inp = yaml.safe_load((REPO / "data" / "anthropic_inputs.yaml").read_text(encoding="utf-8"))["rows"]
+    inp = rows_csv.load(REPO / "data" / "inputs" / "inp.csv")
     reg = json.loads((REPO / "builder" / "id_registry.json").read_text(encoding="utf-8"))
     for r in inp:
         iid = reg["INP"][r["key"]]

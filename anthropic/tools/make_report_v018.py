@@ -26,6 +26,8 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "tools"))
 from build_html import Locator, load_scenarios, resolve_overrides  # noqa: E402
 from engine import Engine, current_model_path, resolve_key  # noqa: E402
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[2] / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 
 YEARS = [2025, 2026, 2027, 2028, 2029, 2030]
 KEY = [("REV_Gross", "營收總額（$B）"), ("REV_NetCapped", "營收淨額（$B）"), ("COST_Compute", "算力成本（$B）"), ("COST_Pay_S1Unalloc", "未歸屬餘額付款（$B）"),
@@ -124,7 +126,7 @@ def main():
     old = openpyxl.load_workbook(REPO / "model" / "archive" / "20261102_Anthropic_v0.1.7.1.xlsx", data_only=True)
     # ① 新增與變動列
     ws = sheet("①新增與變動列", ["頁", "列 ID", "列名／項目", "值（D 或 E）", "低／F", "高／G", "v0.1.7.1 值", "標記", "來源／說明"])
-    srcy = {r["id"]: r for r in yaml.safe_load((REPO / "data" / "anthropic_src.yaml").read_text(encoding="utf-8"))["rows"]}
+    srcy = {r["id"]: r for r in rows_csv.load(REPO / "data" / "inputs" / "src.csv")}
     for rid, r in srcy.items():
         n = int(rid[8:])
         if n >= 488:

@@ -12,10 +12,12 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "builder"))
 import build  # noqa: E402
 from engine import Engine, current_model_path  # noqa: E402
+sys.path.append(str(__import__("pathlib").Path(__file__).resolve().parents[3] / "tools" / "textdb"))
+import rows_csv  # noqa: E402
 
 EXPECT = yaml.safe_load((Path(__file__).parent / "scenarios.yaml").read_text(encoding="utf-8"))["workbook_expectations"]
-SRC = yaml.safe_load((REPO / "data" / "zhipu_src.yaml").read_text(encoding="utf-8"))["items"]
-INP = yaml.safe_load((REPO / "data" / "zhipu_inputs.yaml").read_text(encoding="utf-8"))["items"]
+SRC = rows_csv.load(REPO / "data" / "inputs" / "src.csv", sparse=("supersedes",))
+INP = rows_csv.load(REPO / "data" / "inputs" / "inp.csv")
 REG = json.loads((REPO / "builder" / "id_registry.json").read_text(encoding="utf-8"))
 
 
