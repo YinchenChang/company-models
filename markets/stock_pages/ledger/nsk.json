@@ -2,9 +2,9 @@
  {
   "page": "NSK 日本精工",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 1014.0,
-  "source": "Yahoo Finance 日線 6471.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 1023.0,
+  "source": "Yahoo Finance 日線 6471.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "NSK 日本精工",
@@ -122,14 +122,14 @@
   "page": "NSK 日本精工",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.692164246702061,
+  "value": 0.6772771712178787,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "NSK 日本精工",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.13613445378151257,
+  "value": 0.1462184873949579,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -1634,7 +1634,7 @@
   "page": "NSK 日本精工",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 10.99055060143644,
+  "value": 11.088099867129662,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {

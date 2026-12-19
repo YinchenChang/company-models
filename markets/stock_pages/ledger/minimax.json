@@ -1,0 +1,1892 @@
+[
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "現價（模型用）",
+  "value": 102.4,
+  "source": "Val!C11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "現價日",
+  "value": "現價（2026-11-20 收盤）",
+  "source": "Val!A11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "0100.HK 最新收盤",
+  "value": 155.399994,
+  "source": "markets/prices/closes_latest.csv 0100.HK"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 113.60409707733,
+  "source": "Val!C9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "現金流折現目標價",
+  "value": 60.9984418033634,
+  "source": "Val!C7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "同業比較目標價",
+  "value": 166.209752351296,
+  "source": "Val!C8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "市場共識目標價",
+  "value": 588.79,
+  "source": "Val!C10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "共識日期",
+  "value": "市場共識目標價（Investing.com 23 位平均，2026-09-30）",
+  "source": "Val!A10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "上檔（對模型用現價）",
+  "value": 0.10941501052080072,
+  "source": "本頁計算：加權目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "上檔（對最新收盤）",
+  "value": -0.26895687603868246,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!C18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "模型版本",
+  "value": "MiniMax（00100.HK，上海稀宇科技）收支模型 v0.2.7（2026-11-24）",
+  "source": "README!A1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "橫幅",
+  "label": "升一級所需目標價",
+  "value": 128.0,
+  "source": "Val!C21"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "升到買進所需的目標價變動",
+  "value": 0.1267199273004278,
+  "source": "本頁計算：升一級所需加權目標價 ÷ 加權目標價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "港元換美元係數",
+  "value": 0.12853470437018,
+  "source": "Val!C38"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "淨現金每股（美元，評價日）",
+  "value": 6.80182046682374,
+  "source": "Val!C145"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "淨現金每股（港元，評價日）",
+  "value": 52.91816323188868,
+  "source": "本頁計算：Val 淨現金每股 ÷ 港元換美元係數"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "評價股數（百萬股）",
+  "value": 352.480183,
+  "source": "Val!C40"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "淨現金（評價日 pro forma）",
+  "value": 2397.50692287918,
+  "source": "Val!C49"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價 樂觀",
+  "value": 138.397977817282,
+  "source": "Val!C162"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價 基準",
+  "value": 110.849221439557,
+  "source": "Val!D162"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價 保守",
+  "value": 94.3199676129225,
+  "source": "Val!E162"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "現金流折現企業價值 樂觀",
+  "value": -3425.24539257326,
+  "source": "Val!C140"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "現金流折現企業價值 基準",
+  "value": -18530.5448721469,
+  "source": "Val!D140"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "現金流折現企業價值 保守",
+  "value": -22628.4458770531,
+  "source": "Val!E140"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "同業比較每股 樂觀",
+  "value": 215.7975138312,
+  "source": "Val!C161"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "同業比較每股 基準",
+  "value": 160.700001075751,
+  "source": "Val!D161"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "同業比較每股 保守",
+  "value": 127.641493422482,
+  "source": "Val!E161"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "未來 12 個月營收 樂觀",
+  "value": 1216.46128525,
+  "source": "Val!C157"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "未來 12 個月營收 基準",
+  "value": 804.966575,
+  "source": "Val!D157"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "未來 12 個月營收 保守",
+  "value": 558.06974885,
+  "source": "Val!E157"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境權重 樂觀",
+  "value": 0.25,
+  "source": "Inputs!D57"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境權重 基準",
+  "value": 0.5,
+  "source": "Inputs!D58"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境權重 保守",
+  "value": 0.25,
+  "source": "Inputs!D59"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "Inputs!D56"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "同業倍數",
+  "value": 6.06628549770755,
+  "source": "Val!C153"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "同業家數",
+  "value": 1.0,
+  "source": "Val!C152"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "折現率",
+  "value": 0.100676804563158,
+  "source": "Val!C61"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "2026–2030 年自由現金流合計（基準）",
+  "value": -5982.58252390799,
+  "source": "Val!C165"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "共識未來 12 個月營收",
+  "value": 941.32035,
+  "source": "Val!C154"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "現價企業價值 ÷ 共識未來 12 個月營收",
+  "value": 2.38157066893308,
+  "source": "Val!C155"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "共識口徑倍數 ÷ 同業倍數",
+  "value": 0.392591260307988,
+  "source": "Val!C156"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "折現率（WACC） 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F170"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "折現率（WACC） 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G170"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "永續成長率 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F171"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "永續成長率 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G171"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "股價波動係數（β） 低值：相對基準",
+  "value": -0.00403724392448446,
+  "source": "Val!F172"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "股價波動係數（β） 高值：相對基準",
+  "value": 0.00575738607544052,
+  "source": "Val!G172"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "股權風險溢酬 低值：相對基準",
+  "value": -0.00406323910578499,
+  "source": "Val!F173"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "股權風險溢酬 高值：相對基準",
+  "value": 0.0040792458319312,
+  "source": "Val!G173"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "2031–2033 營收成長終點 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F174"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "2031–2033 營收成長終點 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G174"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "2031–2033 營業利益率改善 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F175"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "2031–2033 營業利益率改善 高值：相對基準",
+  "value": 1.02347599429031,
+  "source": "Val!G175"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "DCF 與同業法的權重 低值：相對基準",
+  "value": 0.231530625335447,
+  "source": "Val!F176"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "DCF 與同業法的權重 高值：相對基準",
+  "value": -0.231530625335451,
+  "source": "Val!G176"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "所得稅率 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F177"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "所得稅率 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G177"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "營運資金占營收增量 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F178"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "營運資金占營收增量 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G178"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "同業倍數是否依獲利差異打折 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F179"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "同業倍數是否依獲利差異打折 高值：相對基準",
+  "value": -0.318170143143618,
+  "source": "Val!G179"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "API token 量成長 低值：相對基準",
+  "value": -0.0727493737104595,
+  "source": "Val!F180"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "API token 量成長 高值：相對基準",
+  "value": 0.121248956184087,
+  "source": "Val!G180"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "API 單價年變動 低值：相對基準",
+  "value": -0.0419707925252677,
+  "source": "Val!F181"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "API 單價年變動 高值：相對基準",
+  "value": 0.41699883893503,
+  "source": "Val!G181"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "訓練算力擴張速度 低值：相對基準",
+  "value": 0.0,
+  "source": "Val!F182"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "訓練算力擴張速度 高值：相對基準",
+  "value": 0.0,
+  "source": "Val!G182"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "token 量成長取低端 的加權目標價",
+  "value": 105.339470164012,
+  "source": "Val!B180"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "token 量成長取高端 的加權目標價",
+  "value": 127.378475266192,
+  "source": "Val!C180"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "API 單價每年腰斬 的加權目標價",
+  "value": 108.836043088877,
+  "source": "Val!B181"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "API 單價持平 的加權目標價",
+  "value": 160.976873656839,
+  "source": "Val!C181"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "2031–2033 年營業利益率加碼 110 個百分點 的加權目標價",
+  "value": 229.875163289003,
+  "source": "Val!C175"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "現金流折現權重 25% 的加權目標價",
+  "value": 139.906924714313,
+  "source": "Val!B176"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "同業倍數依獲利能力調整 的加權目標價",
+  "value": 77.4586652485344,
+  "source": "Val!C179"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": 0.10941501052080072,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "量：token 量成長取低端 上檔",
+  "value": 0.02870576332042951,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "量：只看保守情境 上檔",
+  "value": -0.07890656628005377,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "量：token 量成長取高端 上檔",
+  "value": 0.24393042252140607,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "量：只看樂觀情境 上檔",
+  "value": 0.35154275212189434,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "價：API 單價每年腰斬 上檔",
+  "value": 0.06285198328981445,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "價：API 單價持平 上檔",
+  "value": 0.5720397818050682,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "同業倍數依獲利能力下調 上檔",
+  "value": -0.2435677221822813,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "現金流折現權重降到 25% 上檔",
+  "value": 0.3662785616632127,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1b",
+  "label": "2031–2033 年營業利益率加碼 110 個百分點 上檔",
+  "value": 1.24487464149417,
+  "source": "本頁計算：目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2025",
+  "value": 79.1,
+  "source": "PnL!D7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2026",
+  "value": 465.49,
+  "source": "PnL!E7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2027",
+  "value": 866.49,
+  "source": "PnL!F7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2028",
+  "value": 1279.12725,
+  "source": "PnL!G7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2029",
+  "value": 1631.7187875,
+  "source": "PnL!H7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "總營收 2030",
+  "value": 1944.063729,
+  "source": "PnL!I7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2025",
+  "value": 20.6052583333333,
+  "source": "PnL!D28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2026",
+  "value": 70.0540749930606,
+  "source": "PnL!E28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2027",
+  "value": 115.805740712881,
+  "source": "PnL!F28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2028",
+  "value": 162.266187054498,
+  "source": "PnL!G28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2029",
+  "value": 207.366586684235,
+  "source": "PnL!H28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "總 MW（年均） 2030",
+  "value": 248.28552401047,
+  "source": "PnL!I28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2025",
+  "value": 3.83882593075958,
+  "source": "PnL!D29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2026",
+  "value": 6.64472409415313,
+  "source": "PnL!E29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2027",
+  "value": 7.48227155809401,
+  "source": "PnL!F29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2028",
+  "value": 7.88289460188275,
+  "source": "PnL!G29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2029",
+  "value": 7.86876426714148,
+  "source": "PnL!H29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 營收 2030",
+  "value": 7.82995197463876,
+  "source": "PnL!I29"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2025",
+  "value": 19.4338257507893,
+  "source": "PnL!D30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2026",
+  "value": 16.858093884287,
+  "source": "PnL!E30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2027",
+  "value": 16.1800995973133,
+  "source": "PnL!F30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2028",
+  "value": 15.8602935403569,
+  "source": "PnL!G30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2029",
+  "value": 15.5801627786264,
+  "source": "PnL!H30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 全成本 2030",
+  "value": 15.4612709656094,
+  "source": "PnL!I30"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2025",
+  "value": 0.197533207304983,
+  "source": "PnL!D31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2026",
+  "value": 0.394156310895059,
+  "source": "PnL!E31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2027",
+  "value": 0.462436681127503,
+  "source": "PnL!F31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2028",
+  "value": 0.497020725488122,
+  "source": "PnL!G31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2029",
+  "value": 0.505050196133778,
+  "source": "PnL!H31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "覆蓋率（每 MW 營收 ÷ 每 MW 全成本） 2030",
+  "value": 0.506423565828125,
+  "source": "PnL!I31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2025",
+  "value": 12.0,
+  "source": "PnL!D32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2026",
+  "value": 12.0,
+  "source": "PnL!E32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2027",
+  "value": 12.0,
+  "source": "PnL!F32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2028",
+  "value": 12.0,
+  "source": "PnL!G32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2029",
+  "value": 12.0,
+  "source": "PnL!H32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "每 MW 合約價 2030",
+  "value": 12.0,
+  "source": "PnL!I32"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2025",
+  "value": 194.2,
+  "source": "PnL!D17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2026",
+  "value": 539.429,
+  "source": "PnL!E17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2027",
+  "value": 970.9722,
+  "source": "PnL!F17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2028",
+  "value": 1456.4583,
+  "source": "PnL!G17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2029",
+  "value": 1966.218705,
+  "source": "PnL!H17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖7",
+  "label": "訓練算力（研發） 2030",
+  "value": 2457.77338125,
+  "source": "PnL!I17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2025",
+  "value": 26.0,
+  "source": "Revenue!D7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2026",
+  "value": 373.9,
+  "source": "Revenue!E7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2027",
+  "value": 729.105,
+  "source": "Revenue!F7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2028",
+  "value": 1093.6575,
+  "source": "Revenue!G7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2029",
+  "value": 1399.8816,
+  "source": "Revenue!H7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端營收（API） 2030",
+  "value": 1665.859104,
+  "source": "Revenue!I7"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2025",
+  "value": 53.1,
+  "source": "Revenue!D9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2026",
+  "value": 91.59,
+  "source": "Revenue!E9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2027",
+  "value": 137.385,
+  "source": "Revenue!F9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2028",
+  "value": 185.46975,
+  "source": "Revenue!G9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2029",
+  "value": 231.8371875,
+  "source": "Revenue!H9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "消費端營收 2030",
+  "value": 278.204625,
+  "source": "Revenue!I9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2025",
+  "value": 0.328697850821745,
+  "source": "Revenue!D19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2026",
+  "value": 0.803239596983823,
+  "source": "Revenue!E19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2027",
+  "value": 0.841446525637919,
+  "source": "Revenue!F19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2028",
+  "value": 0.855002893574506,
+  "source": "Revenue!G19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2029",
+  "value": 0.857918417514084,
+  "source": "Revenue!H19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖6",
+  "label": "企業端占比 2030",
+  "value": 0.856895316316043,
+  "source": "Revenue!I19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "賣方預估營收 2028",
+  "value": 2469.6,
+  "source": "Revenue!G22"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "賣方預估營收 2030",
+  "value": 5800.0,
+  "source": "Revenue!I22"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "2027 年共識營收（Yahoo 24 位）",
+  "value": 1360.0,
+  "source": "Revenue!F26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "營運燒錢 2026",
+  "value": -578.250982914064,
+  "source": "Funding!E13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "營運燒錢 2027",
+  "value": -826.418961145102,
+  "source": "Funding!F13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "營運燒錢 2028",
+  "value": -1129.71145231659,
+  "source": "Funding!G13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "營運燒錢 2029",
+  "value": -1433.10907180178,
+  "source": "Funding!H13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "營運燒錢 2030",
+  "value": -1693.09205573046,
+  "source": "Funding!I13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2025",
+  "value": 1050.3,
+  "source": "Funding!D16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2026",
+  "value": 2969.28312248439,
+  "source": "Funding!E16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2027",
+  "value": 1307.38858293312,
+  "source": "Funding!F16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2028",
+  "value": 177.677130616535,
+  "source": "Funding!G16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2029",
+  "value": -1133.10907180178,
+  "source": "Funding!H16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "期末現金（新融資前） 2030",
+  "value": -1393.09205573046,
+  "source": "Funding!I16"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "需新融資 2026",
+  "value": 0.0,
+  "source": "Funding!E17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "需新融資 2027",
+  "value": 0.0,
+  "source": "Funding!F17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "需新融資 2028",
+  "value": 122.322869383465,
+  "source": "Funding!G17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "需新融資 2029",
+  "value": 1433.10907180178,
+  "source": "Funding!H17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "需新融資 2030",
+  "value": 1693.09205573046,
+  "source": "Funding!I17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計需新融資 2026",
+  "value": 0.0,
+  "source": "Funding!E18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計需新融資 2027",
+  "value": 0.0,
+  "source": "Funding!F18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計需新融資 2028",
+  "value": 122.322869383465,
+  "source": "Funding!G18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計需新融資 2029",
+  "value": 1555.43194118524,
+  "source": "Funding!H18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計需新融資 2030",
+  "value": 3248.5239969157,
+  "source": "Funding!I18"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計新股稀釋 2026",
+  "value": 0.0,
+  "source": "Funding!E26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計新股稀釋 2027",
+  "value": 0.0,
+  "source": "Funding!F26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計新股稀釋 2028",
+  "value": 0.0295683197546189,
+  "source": "Funding!G26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計新股稀釋 2029",
+  "value": 0.375984549948187,
+  "source": "Funding!H26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計新股稀釋 2030",
+  "value": 0.785244793189428,
+  "source": "Funding!I26"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "2027 年可轉債到期現金贖回",
+  "value": -835.47557840617,
+  "source": "Funding!F15"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "首次需新融資年度",
+  "value": 2028.0,
+  "source": "Funding!E21"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖9",
+  "label": "累計外部資金",
+  "value": 4276.13110539846,
+  "source": "Funding!E31"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2023",
+  "value": 3.46,
+  "source": "PL!C6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2024",
+  "value": 30.523,
+  "source": "PL!D6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2025",
+  "value": 79.038,
+  "source": "PL!E6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2026",
+  "value": 465.49,
+  "source": "PL!F6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2027",
+  "value": 866.49,
+  "source": "PL!G6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2028",
+  "value": 1279.12725,
+  "source": "PL!H6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2029",
+  "value": 1631.7187875,
+  "source": "PL!I6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營收 2030",
+  "value": 1944.063729,
+  "source": "PL!J6"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2023",
+  "value": 4.314,
+  "source": "PL!C8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2024",
+  "value": 26.785,
+  "source": "PL!D8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2025",
+  "value": 58.959,
+  "source": "PL!E8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2026",
+  "value": 324.494399916727,
+  "source": "PL!F8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2027",
+  "value": 462.021188554574,
+  "source": "PL!G8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2028",
+  "value": 554.692307153979,
+  "source": "PL!H8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2029",
+  "value": 603.766274585815,
+  "source": "PL!I8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業成本 2030",
+  "value": 618.85609332564,
+  "source": "PL!J8"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2023",
+  "value": -0.854,
+  "source": "PL!C9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2024",
+  "value": 3.738,
+  "source": "PL!D9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2025",
+  "value": 20.079,
+  "source": "PL!E9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2026",
+  "value": 140.995600083273,
+  "source": "PL!F9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2027",
+  "value": 404.468811445426,
+  "source": "PL!G9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2028",
+  "value": 724.434942846022,
+  "source": "PL!H9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2029",
+  "value": 1027.95251291419,
+  "source": "PL!I9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利 2030",
+  "value": 1325.20763567436,
+  "source": "PL!J9"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2023",
+  "value": -0.246820809248555,
+  "source": "PL!C10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2024",
+  "value": 0.122465026373554,
+  "source": "PL!D10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2025",
+  "value": 0.254042359371442,
+  "source": "PL!E10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2026",
+  "value": 0.302897162309121,
+  "source": "PL!F10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2027",
+  "value": 0.466789935770091,
+  "source": "PL!G10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2028",
+  "value": 0.566350957534539,
+  "source": "PL!H10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2029",
+  "value": 0.629981416399047,
+  "source": "PL!I10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "毛利率 2030",
+  "value": 0.681668823869282,
+  "source": "PL!J10"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2023",
+  "value": 97.098,
+  "source": "PL!C11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2024",
+  "value": 283.535,
+  "source": "PL!D11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2025",
+  "value": 310.569,
+  "source": "PL!E11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2026",
+  "value": 793.044094578313,
+  "source": "PL!F11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2027",
+  "value": 1319.96626626506,
+  "source": "PL!G11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2028",
+  "value": 1893.3680526506,
+  "source": "PL!H11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2029",
+  "value": 2470.06158471596,
+  "source": "PL!I11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業費用（不含股份支付） 2030",
+  "value": 3027.29969140482,
+  "source": "PL!J11"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2023",
+  "value": -97.952,
+  "source": "PL!C12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2024",
+  "value": -279.797,
+  "source": "PL!D12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2025",
+  "value": -290.49,
+  "source": "PL!E12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2026",
+  "value": -652.048494495041,
+  "source": "PL!F12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2027",
+  "value": -915.497454819634,
+  "source": "PL!G12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2028",
+  "value": -1168.93310980458,
+  "source": "PL!H12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2029",
+  "value": -1442.10907180178,
+  "source": "PL!I12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益（非 IFRS） 2030",
+  "value": -1702.09205573046,
+  "source": "PL!J12"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2023",
+  "value": -28.3098265895954,
+  "source": "PL!C13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2024",
+  "value": -9.16675949284146,
+  "source": "PL!D13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2025",
+  "value": -3.67532073179989,
+  "source": "PL!E13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2026",
+  "value": -1.4007787374488,
+  "source": "PL!F13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2027",
+  "value": -1.05655859250497,
+  "source": "PL!G13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2028",
+  "value": -0.913852089230826,
+  "source": "PL!H13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2029",
+  "value": -0.883797553137984,
+  "source": "PL!I13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "營業利益率 2030",
+  "value": -0.875533054981687,
+  "source": "PL!J13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2023",
+  "value": -89.074,
+  "source": "PL!C17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2024",
+  "value": -244.243,
+  "source": "PL!D17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2025",
+  "value": -250.856,
+  "source": "PL!E17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2026",
+  "value": -578.250982914064,
+  "source": "PL!F17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2027",
+  "value": -826.418961145102,
+  "source": "PL!G17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2028",
+  "value": -1129.71145231659,
+  "source": "PL!H17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2029",
+  "value": -1433.10907180178,
+  "source": "PL!I17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "稅後淨利（非 IFRS 經調整） 2030",
+  "value": -1693.09205573046,
+  "source": "PL!J17"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "每股盈餘（非 IFRS，美元） 2026",
+  "value": -1.65576323375088,
+  "source": "PL!F19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "每股盈餘（非 IFRS，美元） 2027",
+  "value": -2.36636715192927,
+  "source": "PL!G19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "每股盈餘（非 IFRS，美元） 2028",
+  "value": -3.14191343912509,
+  "source": "PL!H19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "每股盈餘（非 IFRS，美元） 2029",
+  "value": -2.98227400387089,
+  "source": "PL!I19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "每股盈餘（非 IFRS，美元） 2030",
+  "value": -2.71559282185785,
+  "source": "PL!J19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表1",
+  "label": "營收年增 2026",
+  "value": 4.8848293299620735,
+  "source": "本頁計算：PnL 總營收 2026 ÷ 2025 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表5",
+  "label": "2026 年上半年實際毛利率",
+  "value": 0.178540485361104,
+  "source": "PnL!E40"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "最新收盤的股權市值",
+  "value": 7040.542200940736,
+  "source": "本頁計算：最新收盤 × 港元換美元係數 × 評價股數"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "最新收盤企業價值 ÷ 共識未來 12 個月營收",
+  "value": 4.932470946858374,
+  "source": "本頁計算：（最新收盤股權市值 − 淨現金）÷ 共識未來 12 個月營收"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "每股淨現金 ÷ 現價",
+  "value": 0.5167789378114128,
+  "source": "本頁計算：淨現金每股（港元）÷ 現價"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖1",
+  "label": "每股淨現金 ÷ 最新收盤",
+  "value": 0.34052873407375217,
+  "source": "本頁計算：淨現金每股（港元）÷ 最新收盤"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖2",
+  "label": "共識 ÷ 模型目標價",
+  "value": 5.182823640587648,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖2",
+  "label": "現金流折現在目標價的金額占比",
+  "value": 0.268469374664551,
+  "source": "Val!C22"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價相對現價 樂觀",
+  "value": 0.35154275212189434,
+  "source": "本頁計算：情境目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價相對現價 基準",
+  "value": 0.08251192812067365,
+  "source": "本頁計算：情境目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表2",
+  "label": "情境目標價相對現價 保守",
+  "value": -0.07890656628005377,
+  "source": "本頁計算：情境目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表4",
+  "label": "現價隱含的 2033 年營業利益率",
+  "value": 0.621385436476573,
+  "source": "RevDCF!B21"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表4",
+  "label": "模型 2033 年營業利益率",
+  "value": -0.974631647255117,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表4",
+  "label": "現價隱含的企業價值 ÷ 本模型未來 12 個月營收",
+  "value": 2.78498636496779,
+  "source": "RevDCF!B24"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表4",
+  "label": "支持現價所需的未來 12 個月營收",
+  "value": 369.554142560056,
+  "source": "RevDCF!B27"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表4",
+  "label": "模型未來 12 個月營收",
+  "value": 804.966575,
+  "source": "RevDCF!B28"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "模型 2026 年均算力（GW）",
+  "value": 0.0700540749930606,
+  "source": "Coord!C37"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "資料中心層：中國合計 2026 年底",
+  "value": 11.6666666666667,
+  "source": "Coord!D37"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "模型 ÷ 中國合計",
+  "value": 0.00600463499940518,
+  "source": "Coord!E37"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表6",
+  "label": "模型 ÷ 賣方預估 2028",
+  "value": 0.5179491618075802,
+  "source": "本頁計算：PnL 總營收 2028 ÷ Revenue 賣方預估 2028"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表7",
+  "label": "檢查頁錯誤格數",
+  "value": 0.0,
+  "source": "Checks!C19"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表7",
+  "label": "敏感度快照狀態",
+  "value": "CURRENT",
+  "source": "Val!C184"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "表7",
+  "label": "情境快照狀態",
+  "value": "CURRENT",
+  "source": "Val!C186"
+ },
+ {
+  "page": "MiniMax",
+  "fig": "圖3",
+  "label": "降到放空所需的目標價",
+  "value": 76.80000000000001,
+  "source": "本頁計算：現價 × (1 − 25%)"
+ }
+]

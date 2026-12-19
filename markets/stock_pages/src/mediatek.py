@@ -60,7 +60,12 @@ limits = ["公司沒有揭露 ASIC 客戶、每顆單價與 HBM 採購方式；�
 pend = m.std_pend()
 pend.insert(1, f"<b>第二顆 ASIC 的單價。</b>模型基準不加價；賣方說新世代單價是數倍。單價 ×2 時加權目標價 {fmt(x2, 0)} {un}（{spct(U(x2))}，{rating(U(x2))}）。預設：維持基準，等公司或上游有數字再改。")
 sec9 = m.sec_data(inval, pend, limits)
-banner = m.std_banner("聯發科", f"評等貼邊：折現率低一個百分點就變放空；第二顆 ASIC 單價翻倍是 {fmt(x2, 0)} {un}（{rating(U(x2))}）。")
+# 評等貼邊的說法依現價決定（2026-12-19）：取較近的一側邊界，列出圖 1b 會跨過它的讀法
+_g = [(b[0], abs(b[1] / m.tp - 1)) for b in (m.up_b, m.dn_b) if b]
+_nb, _gx = min(_g, key=lambda t: t[1])
+_fl = [re.sub(r"^(營運單項|量)：", "", a).replace("（基準、保守下修）", "") for a, v, r_ in m.flips if r_ == _nb]
+EDGE = (f"評等貼邊：{'或'.join(_fl[:2])}就變{_nb}；" if _gx < 0.05 and _fl else "")
+banner = m.std_banner("聯發科", f"{EDGE}第二顆 ASIC 單價翻倍是 {fmt(x2, 0)} {un}（{rating(U(x2))}）。")
 k19 = m.rr
 obs = m.std_obs([
     f"<b>2028 年模型與賣方差在 ASIC。</b>ASIC 營收基準 {fmt(asicB[2], 1)} 十億美元，凱基估 {fmt(kgi, 0)}；2028 年每股盈餘基準 {fmt(epsB_[3], 1)} {un}，凱基 {fmt(k19['2028 年每股盈餘（基準）對 凱基'][0], 1)} {un}。",

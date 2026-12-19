@@ -2,9 +2,9 @@
  {
   "page": "LG Energy Solution",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 359500.0,
-  "source": "Yahoo Finance 日線 373220.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 352500.0,
+  "source": "Yahoo Finance 日線 373220.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "LG Energy Solution",
@@ -122,14 +122,14 @@
   "page": "LG Energy Solution",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.8076406789159399,
+  "value": -0.8038207775043416,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "LG Energy Solution",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.2003338898163607,
+  "value": 0.1769616026711185,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -1844,7 +1844,7 @@
   "page": "LG Energy Solution",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 59.086670201157474,
+  "value": 57.93616480085677,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {

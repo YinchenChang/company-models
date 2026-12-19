@@ -2,9 +2,9 @@
  {
   "page": "Schaeffler",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 4.99,
-  "source": "Yahoo Finance 日線 SHA0.DE（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 5.08,
+  "source": "Yahoo Finance 日線 SHA0.DE（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "Schaeffler",
@@ -122,14 +122,14 @@
   "page": "Schaeffler",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.9697930521691662,
+  "value": 0.9348951437645943,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Schaeffler",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.0331262939958592,
+  "value": 0.05175983436852993,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -1802,7 +1802,7 @@
   "page": "Schaeffler",
   "fig": "命題",
   "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
-  "value": 8.858239151986597,
+  "value": 9.018006992403189,
   "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
  },
  {

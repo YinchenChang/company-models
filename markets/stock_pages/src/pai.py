@@ -371,6 +371,9 @@ def make(key, out_html, out_json):
     if rate in ("強力買進", "買進"):
         t0 = f"<b>{'連保守情境都高於現價' if tpS[2] >= s.px2 else '保守情境低於現價，基準情境以上都高於現價' if tpS[1] >= s.px2 else '只有樂觀情境高於現價'}。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}。"
         q0 = f"現價相當於模型的哪一種算法？{P}的上檔靠什麼？"
+    elif rate == "中立" and not above:   # 加權目標價仍在 −25% 以內，但所有算法都低於最新收盤
+        t0 = (f"<b>沒有任何一種算法到得了現價，加權目標價仍在中立區間。</b>最高的是「{hi_w[0]}」{F(hi_w[1])} {UN}，最新收盤 {F(s.px2)}；{M2.rstrip('、兩法')}。")
+        q0 = f"現價相當於模型的哪一種算法？"
     elif rate == "中立":
         t0 = f"<b>現價落在模型的算法之間。</b>{M2}加權 {F(tp)} {UN}，對最新收盤 {F(s.px2)}；高於現價的有 {len(above)} 種。"
         q0 = f"現價相當於模型的哪一種算法？"
@@ -379,23 +382,26 @@ def make(key, out_html, out_json):
         q0 = f"用哪一種算法，{P}才值現在的股價？"
     c0 = card("c0", "圖 1｜本頁最重要的一張", q0, t0,
               hbar_chart(ways, UN, colors=[RCOL[rating(U(v))] for _, v in ways], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=250),
-              f"每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。{CMPN}的口徑：{esc(short(cmp_lab, 60))}。", "Val；Sens 頁各案。")
+              "每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。" + (f"{CMPN}的口徑：{esc(short(cmp_lab, 60))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), "Val；Sens 頁各案。")
 
     i27 = iy.get("FY2027")
     pe27 = calc("命題", "最新收盤 ÷ FY2027 每股盈餘（基準）", px_real / eps[i27], "最新收盤 ÷ PL 該列 FY2027") if (not c.get("no_pe")) and eps and i27 is not None and eps[i27] and eps[i27] > 0 else None
     # ── 文字代號 ──
     V = dict(px=F(s.px2), px_date=px2d, tp=F(tp), up=spct(up), rate=rate, dcf=F(tp_dcf), cmp=F(tp_cmp), tpA=F(tpS[0]), tpB=F(tpS[1]), tpC=F(tpS[2]),
              mpx=F(px), mpx_date=pxd, mv=spct(mv, 0), un=UN, mu=MU, upA=sp(U(tpS[0]), 0), upC=sp(U(tpS[2]), 0), up_dcf=sp(U(tp_dcf), 0), up_cmp=sp(U(tp_cmp), 0), pe27=fmt(pe27, 1) if pe27 else "—", nsens=str(len(s.sens_rows)), nfl=str(sum(1 for x in s.sens_rows if rating(U(x["tp"])) != rate)))
-    T = lambda t: t.format(**V)
+    # 文字欄也可以是函式 f(K)：需要依最新收盤判斷評等或讀敏感度列時用（K.sx(標籤) 取 Sens 一列；K.F／K.U／K.rating 同本頁）
+    K = type("K", (), dict(s=s, V=V, F=staticmethod(F), U=staticmethod(U), rating=staticmethod(rating), rate=rate, tp=tp, px2=s.px2,
+                            sx=staticmethod(lambda lab_: next(x for x in s.sens_rows if x["label"] == lab_))))
+    T = lambda t: t(K) if callable(t) else t.format(**V)
 
     sec1 = sec("s1", "1　命題與核心問題",
-               f"<b>模型命題（模型原文）：</b>{esc(thesis_model.replace('命題：', '').rstrip('。'))}。<br><b>我們怎麼看：</b>{T(c['thesis'])}<br><b>核心問題：</b>{T(c['core'])}" + (f" {c['fy']}" if c.get("fy") else " 會計年度＝日曆年。")) + c0 + c1
+               f"<b>模型命題（模型原文）：</b>{esc(thesis_model.replace('命題：', '').rstrip('。'))}。{c.get('model_note', '')}<br><b>我們怎麼看：</b>{T(c['thesis'])}<br><b>核心問題：</b>{T(c['core'])}" + (f" {c['fy']}" if c.get("fy") else " 會計年度＝日曆年。")) + c0 + c1
 
     # ── 2 估值 ──
     c2 = card("c2", "圖 2", "三個目標價對最新收盤，各在哪裡？",
               (f"<b>本模型採分部加總</b>，沒有單獨的現金流折現與同業比較；加權目標價 {F(tp)} {UN}（{spct(up)}，{rate}）。" if (tp_dcf is None and tp_cmp is None) else f"<b>現金流折現 {F(tp_dcf)}（{sp(U(tp_dcf), 0)}）、同業比較 {F(tp_cmp)}（{sp(U(tp_cmp), 0)}）</b>，兩法加權 {F(tp)} {UN}（{spct(up)}，{rate}）。"),
               hbar_chart([w for w in [("現金流折現", tp_dcf), (CMPN, tp_cmp), ("兩法加權（主要目標價）", tp)] if w[1] is not None], UN, colors=[C[0], C[1], RCOL[rate]], ref=(s.px2, f"最新收盤 {F(s.px2)}"), ml=230),
-              f"目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。{CMPN}：{esc(short(cmp_lab, 80))}。", f"Val!B{r_tp} 起。")
+              "目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。" + (f"{CMPN}：{esc(short(cmp_lab, 80))}。" if cmp_lab else "本模型以分部加總估值，沒有單獨的同業比較。" if tp_cmp is None else ""), f"Val!B{r_tp} 起。")
     t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
                f"樂觀 {F(tpS[0])}、基準 {F(tpS[1])}、保守 {F(tpS[2])} {UN}；相對最新收盤 {sp(U(tpS[0]), 0)}／{sp(U(tpS[1]), 0)}／{sp(U(tpS[2]), 0)}。",
                table(["項目"] + SC, ([["現金流折現（12 個月後）"] + [F(v) for v in dcfS]] if dcfS else []) + ([[f"{CMPN}（未調整）"] + [F(v) for v in cmpS]] if cmpS else []) + [["情境目標價"] + [F(v) for v in tpS], ["相對最新收盤"] + [sp(U(v), 0) for v in tpS]]),

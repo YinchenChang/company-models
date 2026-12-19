@@ -1,0 +1,2830 @@
+[
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 152.820007,
+  "source": "In!E55"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-18 收盤）",
+  "source": "In!B55"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 93.5769632566062,
+  "source": "Val!B129"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.387665495548589,
+  "source": "Val!B132"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B140"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 57.0775222061755,
+  "source": "Val!B114"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 130.076404307037,
+  "source": "Val!B160"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 136.701306520787,
+  "source": "Val!B125"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 232.38,
+  "source": "Val!B131"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：30 位分析師平均 US$232.38（中位數 228.50；區間 175–325），資料更新 2026-10-20（10 比 1 分割後）",
+  "source": "Val!E131"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E94"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E56"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E57"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E58"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 77.3334607439949,
+  "source": "Val!B111"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 52.9555902573644,
+  "source": "Val!C111"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 36.9984442714742,
+  "source": "Val!D111"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.124809598847199,
+  "source": "Val!B100"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B101"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.951537389200137,
+  "source": "Val!B159"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 22.5775865418095,
+  "source": "Val!B123"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 6.05473513600053,
+  "source": "Val!B124"
+ },
+ {
+  "page": "KLA",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 84.768139471534,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "KLA",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.09413453352741,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "KLA",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.44530731848786,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "KLA",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "KLA",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "KLA",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 114.61500525,
+  "source": "本頁計算：In!E55 × 0.75"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 76.4100035,
+  "source": "本頁計算：In!E55 × 0.5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "半導體製程控制系統（情境 B） FY2025",
+  "value": 8264.026,
+  "source": "PL!C17"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "半導體製程控制系統（情境 B） FY2026",
+  "value": 9119.058,
+  "source": "PL!D17"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "半導體製程控制系統（情境 B） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E17"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "半導體製程控制系統（情境 B） FY2028",
+  "value": 13931.6294798253,
+  "source": "PL!F17"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "半導體製程控制系統（情境 B） FY2029",
+  "value": 13904.0185819436,
+  "source": "PL!G17"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 12156.162,
+  "source": "PL!C16"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 13579.476,
+  "source": "PL!D16"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 18165.6380279146,
+  "source": "PL!E16"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 19409.3436670253,
+  "source": "PL!F16"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 19976.7970193836,
+  "source": "PL!G16"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 3.04,
+  "source": "PL!C24"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 3.66,
+  "source": "PL!D24"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.42841450241522,
+  "source": "PL!E24"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.93865280449168,
+  "source": "PL!F24"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.16405186388786,
+  "source": "PL!G24"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.609098085398994,
+  "source": "PL!C20"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.613014522798965,
+  "source": "PL!D20"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.621459251177226,
+  "source": "PL!E20"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.62306148559465,
+  "source": "PL!F20"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.623726243358664,
+  "source": "PL!G20"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統 ÷ 營收 FY2025（基準）",
+  "value": 0.6798219701251101,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統 ÷ 營收 FY2026（基準）",
+  "value": 0.6715323919715311,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統 ÷ 營收 FY2027（基準）",
+  "value": 0.7279319893743711,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統 ÷ 營收 FY2028（基準）",
+  "value": 0.7177795251002673,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統 ÷ 營收 FY2029（基準）",
+  "value": 0.696008402570865,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "製程控制系統營收 FY2028 ÷ FY2026 − 1（基準）",
+  "value": 0.5277487520997561,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "現價 ÷ FY2027 每股盈餘（基準）",
+  "value": 28.151867719756304,
+  "source": "本頁計算：In!E55 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "KLA",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2028 ÷ FY2026 − 1",
+  "value": 0.6225827334676719,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 −15%（相對基準）",
+  "value": -0.15543460794694,
+  "source": "Sens!B893"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 −15% 的目標價",
+  "value": 79.03186465995041,
+  "source": "本頁計算：Val!B129 ×（1 ＋ Sens!B893）"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：CY2027 起中國系統營收下降 50%（相對基準）",
+  "value": -0.144069692403617,
+  "source": "Sens!C899"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：CY2027 起中國系統營收下降 50% 的目標價",
+  "value": 80.09535894416238,
+  "source": "本頁計算：Val!B129 ×（1 ＋ Sens!C899）"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 96.0975498143622,
+  "source": "Sens!C838"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 91.4371153414923,
+  "source": "Sens!E838"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 96.88941436348125,
+  "source": "本頁計算：In!E94 × Val!B114 ＋（1 − 權重）× Val!B125"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.38766549554858876,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.4453073184878601,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：晶圓前段設備市場 −15% 上檔",
+  "value": -0.48284346918037757,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "營運單項：CY2027 起中國系統營收下降 50% 上檔",
+  "value": -0.47588433925302476,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.37117166985627614,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.4016679024135086,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.36598998870951993,
+  "source": "本頁計算：目標價 ÷ In!E55 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.4833034959979297,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 91073.7599663376,
+  "source": "Val!B105"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 62727.1949824633,
+  "source": "Val!C105"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 44180.2154494013,
+  "source": "Val!D105"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.582910143724512,
+  "source": "Val!B112"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.51968244108701,
+  "source": "Val!C112"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.455610746424344,
+  "source": "Val!D112"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.4939572228654924,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.6534773731729746,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.7578952848008036,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.6265049104062959,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業 118",
+  "value": "應用材料（Applied Materials）",
+  "source": "Val!A118"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 118",
+  "value": 18.62414261170171,
+  "source": "Val!C118"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業 119",
+  "value": "科林研發（Lam Research）",
+  "source": "Val!A119"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 119",
+  "value": 19.18327712368032,
+  "source": "Val!C119"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業 120",
+  "value": "ASML（美國 ADR）",
+  "source": "Val!A120"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 120",
+  "value": 22.57758654180948,
+  "source": "Val!C120"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業 121",
+  "value": "東京威力科創（Tokyo Electron）",
+  "source": "Val!A121"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 121",
+  "value": 22.94173787459381,
+  "source": "Val!C121"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業 122",
+  "value": "Lasertec",
+  "source": "Val!A122"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業前瞻本益比 122",
+  "value": 34.21266115702479,
+  "source": "Val!C122"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-18",
+  "source": "Val!D118"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 18.08825,
+  "source": "Val!B153"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 19.0095,
+  "source": "Val!B155"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B154"
+ },
+ {
+  "page": "KLA",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.9515373892001368,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "晶圓前段設備市場 −15%／＋15% 低案",
+  "value": -0.15543460794694,
+  "source": "Sens!B893"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "晶圓前段設備市場 −15%／＋15% 高案",
+  "value": 0.155420075207335,
+  "source": "Sens!C893"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "製程控制強度年增 低／高 低案",
+  "value": -0.0517226578509814,
+  "source": "Sens!B894"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "製程控制強度年增 低／高 高案",
+  "value": 0.0483778344212789,
+  "source": "Sens!C894"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "記憶體強度相對倍數 低／高 低案",
+  "value": -0.00200106834763503,
+  "source": "Sens!B895"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "記憶體強度相對倍數 低／高 高案",
+  "value": 0.002001055838039,
+  "source": "Sens!C895"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "先進封裝成長倍數 1.0／2.5 低案",
+  "value": -0.0111387939647724,
+  "source": "Sens!B896"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "先進封裝成長倍數 1.0／2.5 高案",
+  "value": 0.00576368975370456,
+  "source": "Sens!C896"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2026 先進封裝營收 1.0／1.4 十億美元 低案",
+  "value": -6.94195796276942e-05,
+  "source": "Sens!B897"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2026 先進封裝營收 1.0／1.4 十億美元 高案",
+  "value": 0.000209386757849428,
+  "source": "Sens!C897"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2026 下半營收增幅 低／高 低案",
+  "value": -0.0177104161803318,
+  "source": "Sens!B898"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2026 下半營收增幅 低／高 高案",
+  "value": 0.0177101228160799,
+  "source": "Sens!C898"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2027 起中國系統營收下降 25%／50% 低案",
+  "value": -0.0720324991009231,
+  "source": "Sens!B899"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "CY2027 起中國系統營收下降 25%／50% 高案",
+  "value": -0.144069692403617,
+  "source": "Sens!C899"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "服務營收年增 −2／＋2 個百分點 低案",
+  "value": -0.0132911274822557,
+  "source": "Sens!B900"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "服務營收年增 −2／＋2 個百分點 高案",
+  "value": 0.0137223128502062,
+  "source": "Sens!C900"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "增量毛利率 60%／65% 低案",
+  "value": -0.0306787454736402,
+  "source": "Sens!B901"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "增量毛利率 60%／65% 高案",
+  "value": 0.00233484232955239,
+  "source": "Sens!C901"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "營業費用 FY2028–29 年增 −3／＋3 個百分點 低案",
+  "value": 0.0128482537073933,
+  "source": "Sens!B902"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "營業費用 FY2028–29 年增 −3／＋3 個百分點 高案",
+  "value": -0.013084241946963,
+  "source": "Sens!C902"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "有效稅率 13%／17% 低案",
+  "value": 0.0166489776870145,
+  "source": "Sens!B903"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "有效稅率 13%／17% 高案",
+  "value": -0.0277558209035379,
+  "source": "Sens!C903"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "買回 0%／2.5%／年 低案",
+  "value": -0.0124653858034066,
+  "source": "Sens!B904"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "買回 0%／2.5%／年 高案",
+  "value": 0.0112119325043114,
+  "source": "Sens!C904"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "情境權重 低案",
+  "value": -0.220585300299352,
+  "source": "Sens!B905"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "情境權重 高案",
+  "value": 0.191598305849448,
+  "source": "Sens!C905"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0269359730219507,
+  "source": "Sens!B906"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0228672510909125,
+  "source": "Sens!C906"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0372696139291424,
+  "source": "Sens!B907"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0291458089018205,
+  "source": "Sens!C907"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0373545216719642,
+  "source": "Sens!B908"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0291977111946028,
+  "source": "Sens!C908"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00161670436683325,
+  "source": "Sens!B909"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00161670436683337,
+  "source": "Sens!C909"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.0150709805698406,
+  "source": "Sens!C910"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00407127574503963,
+  "source": "Sens!B911"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00407127574503952,
+  "source": "Sens!C911"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00229504920288015,
+  "source": "Sens!B912"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.00423405538820054,
+  "source": "Sens!C912"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": 0.0,
+  "source": "Sens!B913"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.0448668349833863,
+  "source": "Sens!C914"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": 0.156018916537576,
+  "source": "Sens!B915"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": -0.156018916537576,
+  "source": "Sens!C915"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "中國系統營收 −25%（CY2027 起）／−50%（CY2027 起） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.074536571917755,
+  "source": "Sens!H5"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "中國系統營收 −25%（CY2027 起）／−50%（CY2027 起） 後者 FY2028 每股盈餘相對基準",
+  "value": -0.14907314383551,
+  "source": "Sens!H6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "製程控制強度不再提升 FY2028 每股盈餘相對基準",
+  "value": -0.0387010204921439,
+  "source": "Sens!H7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "製程控制強度提升加倍 FY2028 每股盈餘相對基準",
+  "value": 0.035384573636098,
+  "source": "Sens!H8"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "FQ2-27 營收指引下緣 4.5B FY2028 每股盈餘相對基準",
+  "value": -0.017786412645318,
+  "source": "Sens!H9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "FQ2-27 營收指引上緣 4.9B FY2028 每股盈餘相對基準",
+  "value": 0.0177864126453189,
+  "source": "Sens!H10"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "記憶體相對強度 低（代工邏輯占 66%）／高（代工邏輯占 60%） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00213970421814369,
+  "source": "Sens!H11"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "記憶體相對強度 低（代工邏輯占 66%）／高（代工邏輯占 60%） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00213970421814347,
+  "source": "Sens!H12"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "先進封裝倍數 1.0x／2.5x 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0165527477958056,
+  "source": "Sens!H13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "先進封裝倍數 1.0x／2.5x 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00876199307844971,
+  "source": "Sens!H14"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "先進封裝 CY2026 1.4B FY2028 每股盈餘相對基準",
+  "value": 0.00197609233241125,
+  "source": "Sens!H15"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "增量毛利率 60%／65% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0338864696422848,
+  "source": "Sens!H16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "增量毛利率 60%／65% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0025789699838894,
+  "source": "Sens!H17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "營業費用 FY2028–29 年增 5%／11% 前者 FY2028 每股盈餘相對基準",
+  "value": 0.00885479354159946,
+  "source": "Sens!H18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "營業費用 FY2028–29 年增 5%／11% 後者 FY2028 每股盈餘相對基準",
+  "value": -0.00885479354159935,
+  "source": "Sens!H19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "服務年增 12%／16% 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00941013196467522,
+  "source": "Sens!H20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "服務年增 12%／16% 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0095766829728996,
+  "source": "Sens!H21"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "稅率 13%／17% 前者 FY2028 每股盈餘相對基準",
+  "value": 0.0175438596491226,
+  "source": "Sens!H22"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "稅率 13%／17% 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0292397660818714,
+  "source": "Sens!H23"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "營業外 −200 FY2028 每股盈餘相對基準",
+  "value": -0.0103022612467706,
+  "source": "Sens!H24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "股數不減 FY2028 每股盈餘相對基準",
+  "value": -0.0133599800224599,
+  "source": "Sens!H25"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "股數年減 2.5% FY2028 每股盈餘相對基準",
+  "value": 0.0119384820282464,
+  "source": "Sens!H26"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "設備市場情境 B FY2028 每股盈餘相對基準",
+  "value": -0.0743454843222388,
+  "source": "Sens!H27"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "設備市場情境 C FY2028 每股盈餘相對基準",
+  "value": -0.192794944130927,
+  "source": "Sens!H28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖4",
+  "label": "Wattonomics 錨定（情境 B 為底） FY2028 每股盈餘相對基準",
+  "value": -0.124204087267858,
+  "source": "Sens!H29"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0432513743931313,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.21832874617343,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.41613742333705,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 2.94690549639999,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 2.85187275097331,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "KLA",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -3.56124019162962e-11,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 3.04,
+  "source": "PL!C13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 3.66,
+  "source": "PL!D13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 5.47727413936998,
+  "source": "PL!E13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 6.41562559670917,
+  "source": "PL!F13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 7.51171881735465,
+  "source": "PL!G13"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 3.04,
+  "source": "PL!C24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 3.66,
+  "source": "PL!D24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 5.42841450241522,
+  "source": "PL!E24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 5.93865280449168,
+  "source": "PL!F24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 6.16405186388786,
+  "source": "PL!G24"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 3.04,
+  "source": "PL!C35"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 3.66,
+  "source": "PL!D35"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 5.35705156317097,
+  "source": "PL!E35"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 5.17872541822668,
+  "source": "PL!F35"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 4.84572750521705,
+  "source": "PL!G35"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2026 增",
+  "value": 0.20394736842105265,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 0.4831733613156337,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.09399398329833586,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": 0.03795457771595934,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 12156.162,
+  "source": "PL!C5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 13579.476,
+  "source": "PL!D5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 18281.5359679146,
+  "source": "PL!E5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 20658.5897504118,
+  "source": "PL!F5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 23371.8883585052,
+  "source": "PL!G5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 12156.162,
+  "source": "PL!C27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 13579.476,
+  "source": "PL!D27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 17996.3609279146,
+  "source": "PL!E27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 17497.8796193144,
+  "source": "PL!F27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 16657.4379408522,
+  "source": "PL!G27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 9812.247,
+  "source": "PL!C164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 12156.162,
+  "source": "PL!D164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 13579.476,
+  "source": "PL!E164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 18165.6380279146,
+  "source": "PL!F164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 19409.3436670253,
+  "source": "PL!G164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 19976.7970193836,
+  "source": "PL!H164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 20632.5166267318,
+  "source": "PL!I164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 21383.7884531915,
+  "source": "PL!J164"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 3928.073,
+  "source": "PL!C166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 4751.867,
+  "source": "PL!D166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 5255.06,
+  "source": "PL!E166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 6876.43422193023,
+  "source": "PL!F166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 7316.12916743141,
+  "source": "PL!G166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 7516.7444601449,
+  "source": "PL!H166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 7763.47454010519,
+  "source": "PL!I166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 8046.158412506,
+  "source": "PL!J166"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 5884.174,
+  "source": "PL!C167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 7404.295,
+  "source": "PL!D167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 8324.416,
+  "source": "PL!E167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 11289.2038059843,
+  "source": "PL!F167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 12093.2144995939,
+  "source": "PL!G167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 12460.0525592387,
+  "source": "PL!H167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 12869.0420866266,
+  "source": "PL!I167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 13337.6300406855,
+  "source": "PL!J167"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.599676506308901,
+  "source": "PL!C168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.609098085398994,
+  "source": "PL!D168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.613014522798965,
+  "source": "PL!E168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.621459251177226,
+  "source": "PL!F168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.62306148559465,
+  "source": "PL!G168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.623726243358664,
+  "source": "PL!H168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.623726243358664,
+  "source": "PL!I168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.623726243358664,
+  "source": "PL!J168"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 2537.964,
+  "source": "PL!C169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 2629.168,
+  "source": "PL!D169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 2663.636,
+  "source": "PL!E169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 2865.0,
+  "source": "PL!F169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 3008.25,
+  "source": "PL!G169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 3158.6625,
+  "source": "PL!H169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 3736.09382053708,
+  "source": "PL!I169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 4363.37329308888,
+  "source": "PL!J169"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 3346.21,
+  "source": "PL!C170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 4775.127,
+  "source": "PL!D170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 5660.78,
+  "source": "PL!E170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 8424.20380598433,
+  "source": "PL!F170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 9084.96449959393,
+  "source": "PL!G170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 9301.39005923869,
+  "source": "PL!H170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 9132.94826608951,
+  "source": "PL!I170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 8974.25674759666,
+  "source": "PL!J170"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.34102382461428,
+  "source": "PL!C171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.392815347475626,
+  "source": "PL!D171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.416862918716451,
+  "source": "PL!E171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.463743898950266,
+  "source": "PL!F171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.468071700694776,
+  "source": "PL!G171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.46560967958044,
+  "source": "PL!H171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.442648293047138,
+  "source": "PL!I171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.419675716828243,
+  "source": "PL!J171"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -156.178,
+  "source": "PL!C172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -130.679,
+  "source": "PL!D172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -54.855,
+  "source": "PL!E172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -100.0,
+  "source": "PL!F172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -100.0,
+  "source": "PL!G172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -100.0,
+  "source": "PL!H172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -100.0,
+  "source": "PL!I172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": -100.0,
+  "source": "PL!J172"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 3190.032,
+  "source": "PL!C173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 4644.448,
+  "source": "PL!D173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 5605.925,
+  "source": "PL!E173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 8324.20380598433,
+  "source": "PL!F173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 8984.96449959393,
+  "source": "PL!G173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 9201.39005923869,
+  "source": "PL!H173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 9032.94826608951,
+  "source": "PL!I173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 8874.25674759666,
+  "source": "PL!J173"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 428.136,
+  "source": "PL!C174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 582.805,
+  "source": "PL!D174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 775.154,
+  "source": "PL!E174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 1207.00955186773,
+  "source": "PL!F174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 1302.81985244112,
+  "source": "PL!G174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 1334.20155858961,
+  "source": "PL!H174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 1309.77749858298,
+  "source": "PL!I174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 1286.76722840152,
+  "source": "PL!J174"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 2761.896,
+  "source": "PL!C175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 4061.643,
+  "source": "PL!D175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 4830.771,
+  "source": "PL!E175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 7117.1942541166,
+  "source": "PL!F175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 7682.14464715281,
+  "source": "PL!G175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 7867.18850064908,
+  "source": "PL!H175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 7723.17076750653,
+  "source": "PL!I175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 7587.48951919514,
+  "source": "PL!J175"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 2.028,
+  "source": "PL!C178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 3.04,
+  "source": "PL!D178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 3.66,
+  "source": "PL!E178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 5.42841450241522,
+  "source": "PL!F178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 5.93865280449168,
+  "source": "PL!G178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 6.16405186388786,
+  "source": "PL!H178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 6.05121196227155,
+  "source": "PL!I178"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 5.94490381273637,
+  "source": "PL!J178"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 12156.162,
+  "source": "PL!C16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 13579.476,
+  "source": "PL!D16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 18165.6380279146,
+  "source": "PL!E16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 19409.3436670253,
+  "source": "PL!F16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 19976.7970193836,
+  "source": "PL!G16"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "半導體製程控制系統（情境 B） FY2025",
+  "value": 8264.026,
+  "source": "PL!C17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "半導體製程控制系統（情境 B） FY2026",
+  "value": 9119.058,
+  "source": "PL!D17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "半導體製程控制系統（情境 B） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "半導體製程控制系統（情境 B） FY2028",
+  "value": 13931.6294798253,
+  "source": "PL!F17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "半導體製程控制系統（情境 B） FY2029",
+  "value": 13904.0185819436,
+  "source": "PL!G17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務（情境 B） FY2025",
+  "value": 2683.308,
+  "source": "PL!C18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務（情境 B） FY2026",
+  "value": 3125.939,
+  "source": "PL!D18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務（情境 B） FY2027",
+  "value": 3501.05168,
+  "source": "PL!E18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務（情境 B） FY2028",
+  "value": 3921.1778816,
+  "source": "PL!F18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務（情境 B） FY2029",
+  "value": 4391.719227392,
+  "source": "PL!G18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB（情境 B） FY2025",
+  "value": 1208.828,
+  "source": "PL!C19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB（情境 B） FY2026",
+  "value": 1334.479,
+  "source": "PL!D19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB（情境 B） FY2027",
+  "value": 1441.23732,
+  "source": "PL!E19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB（情境 B） FY2028",
+  "value": 1556.5363056,
+  "source": "PL!F19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB（情境 B） FY2029",
+  "value": 1681.059210048,
+  "source": "PL!G19"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "製程控制系統 營收變動 FY2026→FY2028（基準）",
+  "value": 4812.571479825299,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務 營收變動 FY2026→FY2028（基準）",
+  "value": 795.2388816000002,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB 營收變動 FY2026→FY2028（基準）",
+  "value": 222.05730560000006,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "營收變動 FY2026→FY2028（基準）",
+  "value": 5829.867667025299,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "製程控制系統 占營收（2028，基準）",
+  "value": 0.7177795251002673,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "服務 占營收（2028，基準）",
+  "value": 0.20202526931715487,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖6",
+  "label": "SPTS＋PCB 占營收（2028，基準）",
+  "value": 0.0801952055825779,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2025",
+  "value": 12156.162,
+  "source": "PL!C5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2026",
+  "value": 13579.476,
+  "source": "PL!D5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2027",
+  "value": 18281.5359679146,
+  "source": "PL!E5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2028",
+  "value": 20658.5897504118,
+  "source": "PL!F5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 A） FY2029",
+  "value": 23371.8883585052,
+  "source": "PL!G5"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2025",
+  "value": 12156.162,
+  "source": "PL!C27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2026",
+  "value": 13579.476,
+  "source": "PL!D27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2027",
+  "value": 17996.3609279146,
+  "source": "PL!E27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2028",
+  "value": 17497.8796193144,
+  "source": "PL!F27"
+ },
+ {
+  "page": "KLA",
+  "fig": "表5",
+  "label": "營收（情境 C） FY2029",
+  "value": 16657.4379408522,
+  "source": "PL!G27"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 A） FY2025",
+  "value": 8264.026,
+  "source": "PL!C6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 A） FY2026",
+  "value": 9119.058,
+  "source": "PL!D6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 A） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 A） FY2028",
+  "value": 14922.1489684118,
+  "source": "PL!F6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 A） FY2029",
+  "value": 16865.8252761772,
+  "source": "PL!G6"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 B） FY2025",
+  "value": 8264.026,
+  "source": "PL!C17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 B） FY2026",
+  "value": 9119.058,
+  "source": "PL!D17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 B） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 B） FY2028",
+  "value": 13931.6294798253,
+  "source": "PL!F17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 B） FY2029",
+  "value": 13904.0185819436,
+  "source": "PL!G17"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 C） FY2025",
+  "value": 8264.026,
+  "source": "PL!C28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 C） FY2026",
+  "value": 9119.058,
+  "source": "PL!D28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 C） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 C） FY2028",
+  "value": 12381.0144293144,
+  "source": "PL!F28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 8",
+  "label": "半導體製程控制系統（情境 C） FY2029",
+  "value": 11162.3341318522,
+  "source": "PL!G28"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 A） FY2025",
+  "value": 2683.308,
+  "source": "PL!C7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 A） FY2026",
+  "value": 3125.939,
+  "source": "PL!D7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 A） FY2027",
+  "value": 3563.57046,
+  "source": "PL!E7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 A） FY2028",
+  "value": 4062.4703244,
+  "source": "PL!F7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 A） FY2029",
+  "value": 4631.216169816,
+  "source": "PL!G7"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 B） FY2025",
+  "value": 2683.308,
+  "source": "PL!C18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 B） FY2026",
+  "value": 3125.939,
+  "source": "PL!D18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 B） FY2027",
+  "value": 3501.05168,
+  "source": "PL!E18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 B） FY2028",
+  "value": 3921.1778816,
+  "source": "PL!F18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 B） FY2029",
+  "value": 4391.719227392,
+  "source": "PL!G18"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 C） FY2025",
+  "value": 2683.308,
+  "source": "PL!C29"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 C） FY2026",
+  "value": 3125.939,
+  "source": "PL!D29"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 C） FY2027",
+  "value": 3438.5329,
+  "source": "PL!E29"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 C） FY2028",
+  "value": 3782.38619,
+  "source": "PL!F29"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 9",
+  "label": "服務（情境 C） FY2029",
+  "value": 4160.624809,
+  "source": "PL!G29"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.609098085398994,
+  "source": "PL!C9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.613014522798965,
+  "source": "PL!D9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.621617770547503,
+  "source": "PL!E9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.624476648494165,
+  "source": "PL!F9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.627029191551183,
+  "source": "PL!G9"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.609098085398994,
+  "source": "PL!C20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.613014522798965,
+  "source": "PL!D20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.621459251177226,
+  "source": "PL!E20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.62306148559465,
+  "source": "PL!F20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.623726243358664,
+  "source": "PL!G20"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.609098085398994,
+  "source": "PL!C31"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.613014522798965,
+  "source": "PL!D31"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.621224053613676,
+  "source": "PL!E31"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.620505020786575,
+  "source": "PL!F31"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.619195284342596,
+  "source": "PL!G31"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：設備市場續增（2029 見頂）",
+  "source": "PL!A45"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：設備市場 2028 持平、2029 −5%",
+  "source": "PL!A75"
+ },
+ {
+  "page": "KLA",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：設備市場 2028 −20%（2027 見頂）",
+  "source": "PL!A105"
+ },
+ {
+  "page": "KLA",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 13.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "KLA",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "半導體製程控制系統（情境 B） FY2025",
+  "value": 8264.026,
+  "source": "PL!C17"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "半導體製程控制系統（情境 B） FY2026",
+  "value": 9119.058,
+  "source": "PL!D17"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "半導體製程控制系統（情境 B） FY2027",
+  "value": 13223.3490279146,
+  "source": "PL!E17"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "半導體製程控制系統（情境 B） FY2028",
+  "value": 13931.6294798253,
+  "source": "PL!F17"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "半導體製程控制系統（情境 B） FY2029",
+  "value": 13904.0185819436,
+  "source": "PL!G17"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2025",
+  "value": 3.04,
+  "source": "PL!C24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2026",
+  "value": 3.66,
+  "source": "PL!D24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2027",
+  "value": 5.42841450241522,
+  "source": "PL!E24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2028",
+  "value": 5.93865280449168,
+  "source": "PL!F24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2029",
+  "value": 6.16405186388786,
+  "source": "PL!G24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "輸入 g_q2_rev",
+  "value": 4700.0,
+  "source": "In!E44"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "輸入 g_q2_eps",
+  "value": 1.41,
+  "source": "In!E46"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2025",
+  "value": 3.04,
+  "source": "PL!C24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2026",
+  "value": 3.66,
+  "source": "PL!D24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2027",
+  "value": 5.42841450241522,
+  "source": "PL!E24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2028",
+  "value": 5.93865280449168,
+  "source": "PL!F24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "EPS（GAAP 稀釋）（情境 B） FY2029",
+  "value": 6.16405186388786,
+  "source": "PL!G24"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "現價 ÷ 基準情境 FY2027 每股盈餘",
+  "value": 28.151867719756304,
+  "source": "本頁計算：In!E55 ÷ PL 摘要 EPS"
+ },
+ {
+  "page": "KLA",
+  "fig": "重點觀察",
+  "label": "圖 3 最有利一項（情境權重 高案）的目標價",
+  "value": 111.50615088310799,
+  "source": "本頁計算：Val!B129 ×（1＋Sens 該列高案）"
+ },
+ {
+  "page": "KLA",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.6265049104062959,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

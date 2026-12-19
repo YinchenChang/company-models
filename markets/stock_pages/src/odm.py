@@ -5,16 +5,37 @@
 import sys
 from hwfam import *
 
+
+def _gapdn(m):
+    """到下一級評等邊界，加權目標價要少的比例（登錄為本頁計算）。"""
+    return m.calc("重點觀察", f"到{m.dn_b[0]}邊界的目標價變動", 1 - m.dn_b[1] / m.tp, f"{m.dn_b[0]}邊界目標價 ÷ {m.tp_cell} − 1")
+
+
+def _why_quanta(m):
+    t = "AI 伺服器已占營收近七成，現價仍" + ("低於保守情境的現金流價值" if m.px < m.dcfS[2] else m.pos()[0]) + "。"
+    if m.dn_b:
+        x = _gapdn(m)
+        vol = any(a.startswith("量：") and r_ == m.dn_b[0] for a, v, r_ in m.flips)
+        if x < 0.05:
+            t += f"但評等離{m.dn_b[0]}邊界只差目標價 {pct(x, 1)}" + ("，量換低就變" + m.dn_b[0] if vol else "") + "。"
+    return t
+
+
+def _why_wistron(m):
+    x = m.calc("重點觀察", "同業比較相對現價", m.tp_cadj / m.px - 1, f"同業比較目標價 ÷ {m.px_cell} − 1")
+    return "現價對模型獲利的本益比低，連保守情境的現金流價值都不到；現金流折現遠高於現價，同業比較" + ("比現價高 " if x >= 0 else "比現價低 ") + pct(abs(x), 0) + "。"
+
+
 CFG = {
     "foxconn": dict(name="鴻海", why="現價對模型獲利的本益比低，連保守情境的現金流價值都不到；市場看起來沒有把 AI 伺服器的獲利算進去（推論）。", title="鴻海精密", code="2317", glob="foxconn/dist/*鴻海個股模型_v*.xlsx", share="鴻海有效份額", ai="AI 伺服器營收", rev="營收",
                     seg=[("AI 伺服器", "AI 伺服器營收", "blk"), ("雲端網路（不含 AI 伺服器）", "雲端網路非 AI", "blk"), ("消費智能（手機等）", "消費智能（", "blk"), ("電腦終端", "電腦終端", "blk"), ("元件及其他", "元件及其他", "blk")]),
-    "quanta": dict(name="廣達", why="AI 伺服器已占營收近七成，現價仍低於保守情境的現金流價值；但評等離買進邊界近，量換低就變買進。", title="廣達電腦", code="2382", glob="quanta/dist/*廣達個股模型_v*.xlsx", share="廣達有效份額", ai="AI 伺服器營收", rev="營收",
+    "quanta": dict(name="廣達", why=_why_quanta, title="廣達電腦", code="2382", glob="quanta/dist/*廣達個股模型_v*.xlsx", share="廣達有效份額", ai="AI 伺服器營收", rev="營收",
                    seg=[("AI 伺服器", "AI 伺服器營收", "blk"), ("一般伺服器", "雲端伺服器：一般伺服器", "blk"), ("筆電", "筆電營收", "blk"), ("其他", "其他營收", "blk")]),
     "wiwynn": dict(name="緯穎", why="AI 伺服器占比與份額上升，每股盈餘 2027 年大增；現價低於保守情境的現金流價值，同業比較也高出許多。2028 年每股盈餘持平。", title="緯穎科技", code="6669", glob="wiwynn/dist/*緯穎個股模型_v*.xlsx", share="緯穎有效份額", ai="AI 伺服器營收", rev="營收",
                    share_note="＝校準份額 × 份額相對值（假設）× ASIC 傾斜係數（由上游 ASIC 與 GPU 顆數推得）；份額上升主要來自傾斜係數，模型稱它是最大的單一假設",
                    share_how="緯穎的份額另乘「ASIC 傾斜係數」：ASIC 機櫃占比越高，緯穎的份額越高（模型稱為最大的單一假設）。",
                    seg=[("AI 伺服器", "AI 伺服器營收", "summ"), ("通用伺服器與其他", "通用伺服器與其他", "summ")]),
-    "wistron": dict(name="緯創", why="現價對模型獲利的本益比低，連保守情境的現金流價值都不到；現金流折現遠高於現價，同業比較也高出五成左右。", title="緯創資通", code="3231", glob="wistron/dist/*緯創個股模型_v*.xlsx", share="本體 AI 系統有效份額", ai="本體 AI 系統營收", rev="合併營收", y0=2026,
+    "wistron": dict(name="緯創", why=_why_wistron, title="緯創資通", code="3231", glob="wistron/dist/*緯創個股模型_v*.xlsx", share="本體 AI 系統有效份額", ai="本體 AI 系統營收", rev="合併營收", y0=2026,
                     rest="合併營收另含 GPU 基板與運算板、子公司緯穎（併表）與非伺服器事業",
                     limits=["緯穎是併表子公司：合併營收與營業利益全數計入，歸少數股東的部分在表 5 的「少數股權損益」扣除。"],
                     pend=["<b>模型的一格公式待修。</b>獨立核對發現標準損益表 FY2030 的股數取錯欄（PL!J291），表 5 該格照模型原值顯示；不影響目標價與 2026–2029 年數字。需要改模型，等您決定。"],
@@ -85,7 +106,7 @@ def build(key, argv):
         f"<b>2027 年起的份額與客供比例是假設。</b>有效份額 2026 年 {pct(shr[0], 1)} → 2028 年 {pct(shr[2], 1)}；客供比例 2026 年 {pct(cs[0], 0)} → 2028 年 {pct(cs[2], 0)}。",
         f"<b>毛利率。</b>2025 年實績 {pct(B10[0], 1)} → 基準情境 2026 年 {pct(B10[1], 1)} → 2027 年 {pct(B10[2], 1)} → 2028 年 {pct(B10[3], 1)}。"])
     if c.get("why"):
-        sec1, banner, obs = m.core(sec1, banner, obs, c["why"], c.get("watch_top", "AI 伺服器出貨量與機櫃比重、毛利率、主要雲端客戶的資本支出指引。"), c.get("scen", ""))
+        sec1, banner, obs = m.core(sec1, banner, obs, c["why"](m) if callable(c["why"]) else c["why"], c.get("watch_top", "AI 伺服器出貨量與機櫃比重、毛利率、主要雲端客戶的資本支出指引。"), c.get("scen", ""))
     m.finish(f"{c['title']}（{c['code']}）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, argv[1:])
 
 

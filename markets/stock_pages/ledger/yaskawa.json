@@ -2,9 +2,9 @@
  {
   "page": "安川電機",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 3841.0,
-  "source": "Yahoo Finance 日線 6506.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 4091.0,
+  "source": "Yahoo Finance 日線 6506.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "安川電機",
@@ -129,14 +129,14 @@
   "page": "安川電機",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.2560614143993907,
+  "value": -0.3015233176993546,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "安川電機",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.20786163522012568,
+  "value": 0.28647798742138364,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {

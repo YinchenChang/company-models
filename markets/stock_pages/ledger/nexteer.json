@@ -2,9 +2,9 @@
  {
   "page": "耐世特",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 4.74,
-  "source": "Yahoo Finance 日線 1316.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 4.75,
+  "source": "Yahoo Finance 日線 1316.HK（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "耐世特",
@@ -122,14 +122,14 @@
   "page": "耐世特",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.41283286653551476,
+  "value": 0.4098584815533348,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "耐世特",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.13397129186602874,
+  "value": 0.13636363636363646,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
