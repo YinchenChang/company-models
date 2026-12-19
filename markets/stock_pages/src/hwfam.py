@@ -67,19 +67,19 @@ class M:
         return [(self.N(fig, f"{label} {names[i] if names else c}", sheet, f"{c}{r}") if isinstance(self.raw(sheet, f"{c}{r}"), float) else None) for i, c in enumerate(cols)]
 
     def yfix(self, t):
-        """年份標示：無標記＝摘要欄位年（會計年度公司加位移並寫成 FY）；\u2061＝模型標的實際會計年度；\u2060＝日曆年。"""
+        """年份標示：無標記＝摘要欄位年（會計年度公司加位移並寫成 FY）；\u2061＝模型標的實際會計年度；\u2060＝日曆年；\u2062＝日曆年月份原樣保留（不加「日曆年」字樣）。"""
         if not self.fyfmt:
-            return t.replace("\u2060", "").replace("\u2061", "")
+            return t.replace("\u2060", "").replace("\u2061", "").replace("\u2062", "")
         f = lambda y: f"FY{int(y) + self.yo}"
-        t = re.sub(r"(?<![\dY–\u2060\u2061])(20[23]\d)–(20[23]\d) 年", lambda m: f"{f(m.group(1))}–{f(m.group(2))}", t)
-        t = re.sub(r"(?<![\dY–\u2060\u2061])(20[23]\d)、(20[23]\d) 年", lambda m: f"{f(m.group(1))}、{f(m.group(2))}", t)
-        t = re.sub(r"(?<![\dY–\u2060\u2061])(20[23]\d) 年", lambda m: f(m.group(1)), t)
-        t = re.sub(r"(?<![\d–\u2060\u2061Y])(20[23]\d) ÷ (20[23]\d)", lambda m: f"{f(m.group(1))} ÷ {f(m.group(2))}", t)
-        t = re.sub(r"(?<![\d–\u2060\u2061Y])(20[23]\d)→(20[23]\d)", lambda m: f"{f(m.group(1))}→{f(m.group(2))}", t)
+        t = re.sub(r"(?<![\dY–\u2060\u2061\u2062])(20[23]\d)–(20[23]\d) 年", lambda m: f"{f(m.group(1))}–{f(m.group(2))}", t)
+        t = re.sub(r"(?<![\dY–\u2060\u2061\u2062])(20[23]\d)、(20[23]\d) 年", lambda m: f"{f(m.group(1))}、{f(m.group(2))}", t)
+        t = re.sub(r"(?<![\dY–\u2060\u2061\u2062])(20[23]\d) 年", lambda m: f(m.group(1)), t)
+        t = re.sub(r"(?<![\d–\u2060\u2061Y\u2062])(20[23]\d) ÷ (20[23]\d)", lambda m: f"{f(m.group(1))} ÷ {f(m.group(2))}", t)
+        t = re.sub(r"(?<![\d–\u2060\u2061Y\u2062])(20[23]\d)→(20[23]\d)", lambda m: f"{f(m.group(1))}→{f(m.group(2))}", t)
         t = re.sub(r"\u2061(20\d\d)–(20\d\d) 年", r"FY\1–FY\2", t); t = re.sub(r"\u2061(20\d\d) 年", r"FY\1", t)
         t = re.sub(r" ?\u2060(20\d\d(?:–20\d\d)?) 年", r"日曆年 \1 年", t)
         t = re.sub(r"(FY20\d\d)(?=[\u4e00-\u9fff])", r"\1 ", t)
-        return t.replace("\u2060", "").replace("\u2061", "")
+        return t.replace("\u2060", "").replace("\u2061", "").replace("\u2062", "")
 
     def row(self, fig, label, sheet, r, cols, names=None):
         return [self.N(fig, f"{label} {names[i] if names else c}", sheet, f"{c}{r}") for i, c in enumerate(cols)]
@@ -509,7 +509,7 @@ class M:
             a = a.strip()
             if dircol:
                 a = re.sub(r"（[^）]*）", "", re.sub(r"[：:](低|高)$", "", a)).strip().replace(" ", "") + " " + str(self.idx["Sens"][j].get(dircol, ""))
-            if not (a.startswith("情境") or "讀法" in a or a.startswith("顆數情境")):
+            if not (a.startswith("情境") or "讀法" in a or a.startswith("顆數情境") or any(s_ in a for s_ in getattr(self, "te_skip", ()))):
                 items.append((a, j))
             j += 1
         norm_ = lambda x: re.sub(r"[\d.,+＋−\-×x%低高]", "", x)
@@ -884,8 +884,10 @@ class M:
         assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
         navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
         sub = f"個股閱讀頁 v1.0（從底層資料重做）｜模型 {self.ver}｜現價日 {self.px_date}｜{sub_extra}"
-        foot = (f"資料：{self.wb.rel}（個股模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
-                "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
+        fsrc = "".join(f"、{x}" for x in getattr(self, "foot_src", ()))   # 本頁另讀的其他活頁簿（預設無）
+        fnote = getattr(self, "foot_note", "")   # 個股設定 foot_note：非模型輸出的外部數字說明（預設無，頁尾照舊）
+        foot = (f"資料：{self.wb.rel}（個股模型計算程式的輸出）{fsrc}。" + (f"{fnote}；其餘數字由程式自上述資料讀出或換算，沒有手寫" if fnote else "本頁所有數字由程式自上述資料讀出或換算，沒有手寫") + "；標「本頁計算」者為讀出後的加減乘除，標「推論」者未經模型重跑。"
+                "本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。") + getattr(self, "foot_extra", "")
         banner, body = self.yfix(banner), self.yfix(body); obs = [self.yfix(x) for x in obs]
         if getattr(self, "_core", False):
             body = re.sub(r"圖 1(?![\dbｂ｜])", "圖 1b", body)

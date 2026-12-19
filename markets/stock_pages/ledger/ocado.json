@@ -2,9 +2,9 @@
  {
   "page": "Ocado",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 288.200012,
-  "source": "Yahoo Finance 日線 OCDO.L（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 291.399994,
+  "source": "Yahoo Finance 日線 OCDO.L（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "Ocado",
@@ -122,14 +122,14 @@
   "page": "Ocado",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5545661409360594,
+  "value": -0.5594576315350439,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Ocado",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": -0.07092194713088318,
+  "value": -0.06060607994842038,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {

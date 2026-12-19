@@ -52,5 +52,6 @@ obs = m.std_obs([
     f"<b>同業比較靠歷史倍數加成。</b>創意十年來的倍數是同業的 {fmt(m.rm, 2)} 倍，同業比較法因此由 {fmt(m.tp_craw, 0)} 變成 {fmt(m.tp_cadj, 0)} {un}；不加成，加權目標價 {fmt(m.norm, 0)} {un}、{rating(U(m.norm))}。",
     f"<b>2028 年不再成長。</b>基準情境每股盈餘 2027 年 {fmt(epsB_[2], 1)}、2028 年 {fmt(epsB_[3], 1)} {un}；創意 CPU 顆數 2027 年 {fmt(cpu[1], 2)} → 2028 年 {fmt(cpu[2], 2)} 百萬顆。",
     f"<b>營收集中、毛利率走低。</b>Google CPU 占營收 2026 年 {pct(B10[1], 0)} → 2027 年 {pct(B10[2], 0)} → 2028 年 {pct(B10[3], 0)}；毛利率 2025 年 {pct(B9[0], 1)} → 2027 年 {pct(B9[2], 1)} → 2028 年 {pct(B9[3], 1)}。"])
-sec1, banner, obs = m.core(sec1, banner, obs, "營收變大但毛利率走低，2028 年不再成長；現價靠歷史倍數加成也到不了。", "Google 自研 CPU 的顆數與創意占比、毛利率是否守住、有沒有第二個量產客戶。", "情境差在 CPU 顆數、創意占比與其他 ASIC。")
+from simple import near_txt   # 評等貼近邊界時補一句（依現價決定）
+sec1, banner, obs = m.core(sec1, banner, obs, "營收變大但毛利率走低，2028 年不再成長；現價靠歷史倍數加成也到不了。" + near_txt(m), "Google 自研 CPU 的顆數與創意占比、毛利率是否守住、有沒有第二個量產客戶。", "情境差在 CPU 顆數、創意占比與其他 ASIC。")
 m.finish("創意電子（3443）個股閱讀頁", "金額：新台幣", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)

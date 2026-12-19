@@ -2,9 +2,9 @@
  {
   "page": "百度",
   "fig": "橫幅",
-  "label": "最新收盤（2026-12-16）",
-  "value": 61.439999,
-  "source": "Yahoo Finance 日線 BIDU（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+  "label": "最新收盤（2026-12-18）",
+  "value": 62.150002,
+  "source": "Yahoo Finance 日線 BIDU（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-19 抓取）"
  },
  {
   "page": "百度",
@@ -66,14 +66,14 @@
   "page": "百度",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.41573995495036375,
+  "value": 0.39956651033431,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "百度",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": -0.007431389097531826,
+  "value": 0.004038772082753717,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {

@@ -1,7 +1,7 @@
 """CoreWeave 個股閱讀頁 v1.0（從底層資料重做）。
 資料：company-models coreweave/dist 的個股模型活頁簿（計算程式輸出）、wattonomics/data/wattonomics_snapshot_v0.4.0.json、markets/prices/closes_latest.csv。
 不讀任何舊 HTML、html.json、版面程式。用法：python3 coreweave.py 輸出.html 清單.json"""
-import json, sys, re, csv
+import json, sys, re, csv, glob
 import lib
 from stocklib import *
 
@@ -84,6 +84,17 @@ ver = build_id.split("-")[0]
 bnd_dn = reg(P, "橫幅", "降一級的目標價邊界（現價 ×0.75）", px * 0.75, "本頁計算：Val!C4 × 0.75")
 bnd_up = reg(P, "橫幅", "升一級的目標價邊界（現價 ×1.25）", px * 1.25, "本頁計算：Val!C4 × 1.25")
 
+def _cons_px_txt():
+    """共識目標價日期當天的收盤（invest_map 的日線檔）與現價相比，由程式判斷高低。找不到該日收盤就不寫。"""
+    for f_ in sorted(glob.glob(REPO + "/markets/invest_map/data/closes_*.csv")):
+        for r_ in csv.DictReader(open(f_)):
+            if r_["symbol"] == "CRWV" and r_["date"] == cons_date:
+                c_ = reg(P, "資料狀態", f"共識目標價日（{cons_date}）收盤", float(r_["close"]), f"{f_[len(REPO) + 1:]} CRWV {cons_date}")
+                d_ = reg(P, "資料狀態", "共識目標價日收盤相對現價", c_ / px - 1, "本頁計算：該日收盤 ÷ Val!C4 − 1")
+                return f"當時股價 {fmt(c_, 2)} 美元，比現在{'高' if d_ >= 0 else '低'}約 {pct(abs(d_), 0)}。"
+    return ""
+
+
 # 最新收盤（模型若已接每週換價，即等於現價）
 px2 = px2_date = None
 for r in csv.DictReader(open(REPO + "/markets/prices/closes_latest.csv")):
@@ -154,15 +165,21 @@ old_main = float(re.search(r"WIF_PlayerGW_YE_crwv_2030＝([\d.]+) GW", j49).grou
 layer_vs_B = reg(P, "圖2", "層級讀數 ÷ 基準情境 2030", gwL[4] / (mwB[4] / 1000) - 1, "本頁計算")
 old_layer30 = N("圖2", "模型讀的 Wattonomics v0.3.5 2030 年底 MW", "Coord", "E11")
 
+_rs = [rating(v / px - 1) for v in tpS]
+S3 = "都是中立" if all(x == "中立" for x in _rs) else "評等依序是" + "／".join(_rs)
+DLY = "也跌破降級邊界" if delay_tp < bnd_dn else "仍高於降級邊界"
+LEAN = (f"偏向放空（邊界 {fmt(bnd_dn, 2)} 美元）" if delay_single < bnd_dn else f"兩端都高於放空邊界 {fmt(bnd_dn, 2)} 美元，仍是中立，只是比現行目標價更靠近邊界")
+LEAN2 = "偏向放空" if delay_single < bnd_dn else "仍是中立、但更靠近放空邊界"
+ONLY = "只有 " if gap_pt < 0.05 else " "
 c1 = card("c1", "圖 1b", "把「量」換掉，評等會變嗎？",
-          f"2030 年底建到多少（{F(mwA[4] / 1000, 1)}／{F(mwB[4] / 1000, 1)}／{F(mwC[4] / 1000, 1)} GW）影響不大：三個情境單獨的目標價 {fmt(tpS[0], 2)}／{fmt(tpS[1], 2)}／{fmt(tpS[2], 2)} 美元，都是中立。<b>影響大的是 2027–2028 年上線的快慢</b>：基準情境整條延後一年，單獨目標價從 {fmt(tpS[1], 2)} 掉到約 {fmt(delay_single, 1)} 美元（{spct(c_up[4])}，{c_rate[4]}）；連同另兩個情境加權後是 {fmt(delay_tp, 2)} 美元，也跌破降級邊界 {fmt(bnd_dn, 2)} 美元。價格與同業倍數的影響更大。",
+          f"2030 年底建到多少（{F(mwA[4] / 1000, 1)}／{F(mwB[4] / 1000, 1)}／{F(mwC[4] / 1000, 1)} GW）影響不大：三個情境單獨的目標價 {fmt(tpS[0], 2)}／{fmt(tpS[1], 2)}／{fmt(tpS[2], 2)} 美元，{S3}。<b>影響大的是 2027–2028 年上線的快慢</b>：基準情境整條延後一年，單獨目標價從 {fmt(tpS[1], 2)} 掉到約 {fmt(delay_single, 1)} 美元（{spct(c_up[4])}，{c_rate[4]}）；連同另兩個情境加權後是 {fmt(delay_tp, 2)} 美元，{DLY} {fmt(bnd_dn, 2)} 美元。價格與同業倍數的影響更大。",
           hbar_chart([cases[i] for i in KEY1], "美元", colors=[RCOL[c_rate[i]] for i in KEY1], ref=(px, f"現價 {fmt(px, 2)}"), ml=300) +
           fold(table(["讀法", "目標價（美元）", "相對現價", "只看估值的評等", "套收支關卡後"], c_rows), "展開全部 11 種讀法與評等"),
           f"口徑：「單獨」＝只看那一個情境的目標價（模型同一次計算的情境值）；「三情境加權」＝樂觀 {pct(wS[0])}／基準 {pct(wS[1])}／保守 {pct(wS[2])} 加權，評等依加權值判定。價與倍數各列都是模型換掉該輸入後整本重算的三情境加權值。延後一年一案模型只後移基準情境的路徑、另兩個情境不動，只給了加權值 {fmt(delay_tp, 2)}；「單獨（反推）」是本頁用加權公式倒推的，模型沒有直接輸出。延後一年影響這麼大，是因為同業比較法用的是 FY2028 的 EBITDA，上線慢一年，那一年的 EBITDA 就少一截，而淨負債照扣。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。收支關卡：FY2026–FY2030 自由現金流合計為負就不能列買進；這裡每一案的基準情境合計都是負的（模型敏感度頁收支欄；「只看同業比較」一列沿用基準的 {fmt(gate[1], 1)} 十億美元），所以估值評等算出買進以上的，一律改列「收支不足」。顏色＝套關卡後的評等。量的三個情境共用同一組各世代單價與成本，只有在役 MW 路徑不同。另有一案沒有畫進圖：新增產能若照公司宣稱的每 MW 年收入計價，目標價 {fmt(claim_tp, 0)} 美元，尺度差太多，見表 5。",
           f"Val!C60:E60、C64、C100、C4；Sens!C{r_k}、E{r_k}、C{r_mult}、E{r_mult}、C{r_delay}、E{r_claim}；Fund!C5:E5。")
 
 c2 = card("c2", "圖 2", "資料中心層現在給 CoreWeave 的量，落在哪一個情境？",
-          f"<b>比模型的基準情境低、上線也慢</b>：Wattonomics 主路徑讀 CoreWeave 2030 年底在役 {F(gwL[4], 2)} GW，比基準情境 {F(mwB[4] / 1000, 1)} GW 少 {pct(-layer_vs_B)}。四條模型路徑中它最接近「延後一年」：2029–2030 年幾乎重合，2027、2028 年比延後一年高 {pct(dl[0])}、{pct(dl[1])}。<b>推論</b>：單看這條路徑，目標價會落在延後一年（約 {fmt(delay_single, 1)} 美元）與基準情境（{fmt(tpS[1], 1)} 美元）之間，較靠近前者，偏向放空（邊界 {fmt(bnd_dn, 2)} 美元）；模型沒有照這條路徑重跑過。",
+          f"<b>比模型的基準情境低、上線也慢</b>：Wattonomics 主路徑讀 CoreWeave 2030 年底在役 {F(gwL[4], 2)} GW，比基準情境 {F(mwB[4] / 1000, 1)} GW 少 {pct(-layer_vs_B)}。四條模型路徑中它最接近「延後一年」：2029–2030 年幾乎重合，2027、2028 年比延後一年高 {pct(dl[0])}、{pct(dl[1])}。<b>推論</b>：單看這條路徑，目標價會落在延後一年（約 {fmt(delay_single, 1)} 美元）與基準情境（{fmt(tpS[1], 1)} 美元）之間，較靠近前者；{LEAN}。模型沒有照這條路徑重跑過。",
           line_chart(yrs5, [
               {"name": "樂觀（A）", "y": g(mwA), "color": C[2]},
               {"name": "基準（B）", "y": g(mwB), "color": C[0], "label_pts": [1, 2, 3, 4]},
@@ -457,18 +474,18 @@ mult_gap = mult_dn / mult - 1
 _trig = sorted([(abs(mult_gap), f"同業倍數（只要下跌 {pct(-mult_gap, 1)}）"), (abs(wb.raw("RevDCF", "I7")), f"每 MW 年收入（只要低 {pct(-wb.raw('RevDCF', 'I7'), 1)}）"), (abs(px_gap), f"股價（只要上漲 {pct(px_gap, 1)}）")])
 nearest = _trig[0][1]
 inval = box("什麼情況會推翻「中立」（可觀察）", [
-    f"<b>往下（放空）</b>：加權目標價跌破 {fmt(bnd_dn, 2)} 美元即降一級，現在只高出 {fmt(tp - bnd_dn, 2)} 美元。會造成的情況：同業倍數由 {fmt(mult, 2)} 倍降到 {fmt(mult_dn, 2)} 倍以下；每 MW 年收入比模型低 {pct(-wb.raw('RevDCF', 'I7'), 1)}；建置延後一年；或股價自己漲過 {fmt(px_trig, 2)} 美元而模型不變（{px2_date} 收盤 {fmt(px2, 2)} 美元，還差 {pct(px_gap, 1)}）。最近的觸發點是{nearest}。",
+    f"<b>往下（放空）</b>：加權目標價跌破 {fmt(bnd_dn, 2)} 美元即降一級，現在高出 {fmt(tp - bnd_dn, 2)} 美元。會造成的情況：同業倍數由 {fmt(mult, 2)} 倍降到 {fmt(mult_dn, 2)} 倍以下；每 MW 年收入比模型低 {pct(-wb.raw('RevDCF', 'I7'), 1)}；" + ("建置延後一年；" if delay_tp < bnd_dn else "") + f"或股價自己漲過 {fmt(px_trig, 2)} 美元而模型不變（{px2_date} 收盤 {fmt(px2, 2)} 美元，還差 {pct(px_gap, 1)}）。最近的觸發點是{nearest}。",
     f"<b>往上</b>：估值評等升一級要同業倍數 {fmt(mult_up, 2)} 倍或 FY2030 每 MW 年收入 {fmt(wb.raw('RevDCF', 'G6'), 2)} 百萬美元；但<b>收支關卡不過，最多列「收支不足」，不會是買進</b>。要真正翻多，得先看到五年自由現金流轉正，敏感度頁沒有任何一案做得到。",
     f"<b>價格（模型自列的失效條件）</b>：若季報顯示新增產能的每 MW 年收入持續高於 {fmt(reg(P, '失效', '模型 FY2027 每 MW 年收入 ×1.5', pm['模型'][0] * 1.5, '本頁計算：Recon!C43 × 1.5'), 1)} 百萬美元（模型 FY2027 的 1.5 倍），表示模型的定價倍數低估。可觀察：每季營收 ÷ 平均在役 MW；第三季實績 {fmt(wb.raw('Recon', 'B26'), 2)}。",
     "<b>資金（模型自列）</b>：若淨負債 ÷ EBITDA 超過 4.5 倍仍能以投資級利率借到錢，或客戶預付明顯高於資本支出的 8%，模型的融資成本與稀釋就估得太高。（模型說明頁原文寫「低估」，依邏輯應為高估，疑為筆誤，已列入待模型端更正。）可觀察：公司票據殖利率、10-Q 的遞延收入。",
     "<b>設備壽命（模型自列）</b>：若 GPU 實際汰換早於 6 年，折舊與汰換支出被低估。可觀察：二手 H100 租金指數。",
 ])
 pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
-    f"<b>基準情境的量，要不要改對照資料中心層的主路徑讀數。</b>模型對帳頁對照的是公司目標讀數（2030 年底 {F(old_layer30 / 1000, 0)} GW）；主路徑讀數是 {F(gwL[4], 2)} GW，比基準情境低 {pct(-layer_vs_B)}，2027–2028 年上線也較慢。推論：基準若改照這條路徑，單一情境目標價介於約 {fmt(delay_single, 1)} 與 {fmt(tpS[1], 1)} 美元之間，偏向放空。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），本頁的資料中心層讀數已改讀 v0.4.0；個股模型本身還沒重讀。建議模型端更新時把這條路徑做成正式情境重跑。",
+    f"<b>基準情境的量，要不要改對照資料中心層的主路徑讀數。</b>模型對帳頁對照的是公司目標讀數（2030 年底 {F(old_layer30 / 1000, 0)} GW）；主路徑讀數是 {F(gwL[4], 2)} GW，比基準情境低 {pct(-layer_vs_B)}，2027–2028 年上線也較慢。推論：基準若改照這條路徑，單一情境目標價介於約 {fmt(delay_single, 1)} 與 {fmt(tpS[1], 1)} 美元之間，{LEAN2}。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），本頁的資料中心層讀數已改讀 v0.4.0；個股模型本身還沒重讀。建議模型端更新時把這條路徑做成正式情境重跑。",
 ] + ([] if SAMEPX else [f"<b>現價過期。</b>模型用 {px_date} 收盤 {fmt(px, 2)} 美元，{px2_date} 收盤 {fmt(px2, 2)} 美元。預設：下次每週換價更新。"]) + [
     f"<b>現金流折現是 0 時，權重 50% 還合不合理。</b>現在的加權目標價等於同業比較目標價直接打對折。權重 30% 時目標價 {fmt(wb.raw('Sens', f'C{M[36]}'), 2)} 美元、70% 時 {fmt(wb.raw('Sens', f'E{M[36]}'), 2)} 美元。這是估值方法的判斷，尚未決定。預設：維持 50%，並列兩個數字。",
-    f"<b>市場共識目標價過期。</b>{fmt(tp_cons, 0)} 美元是 {cons_date} 的數字，當時股價遠高於現在。預設：下次改版更新（只影響對照，不影響目標價）。",
-    f"<b>同業中位數只靠一家。</b>三家同業中 Oracle 是混合業務，中位數等於 Nebius 的倍數；而評等離邊界只有 {fmt(gap_pt * 100, 1)} 個百分點。預設：維持，下次改版檢查有沒有更合適的同業。",
+    f"<b>市場共識目標價過期。</b>{fmt(tp_cons, 0)} 美元是 {cons_date} 的數字，" + _cons_px_txt() + "預設：下次改版更新（只影響對照，不影響目標價）。",
+    f"<b>同業中位數只靠一家。</b>三家同業中 Oracle 是混合業務，中位數等於 Nebius 的倍數；而評等離邊界{ONLY}{fmt(gap_pt * 100, 1)} 個百分點。預設：維持，下次改版檢查有沒有更合適的同業。",
     f"<b>模型說明頁有三處過期或筆誤</b>（不影響目標價）：失效條件第 2 條「低估」應為高估；風險登錄的利息少算金額寫 1.1，對帳頁現值是 {fmt(wb.raw('Recon', 'E16'), 1)} 十億美元；已知限制仍寫舊的估值日與中位數同業。預設：下次改版更正。",
 ], cls="pend")
 risk = box("沒有進目標價的風險（模型風險登錄）", [
@@ -482,10 +499,10 @@ risk = box("沒有進目標價的風險（模型風險登錄）", [
 sec9 = sec("s9", "9　資料狀態") + t13 + inval + pend + risk
 
 # ───────── 橫幅、重點觀察 ─────────
-banner = f"<p>加權目標價 <b>{fmt(tp, 2)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元低 {pct(-up, 1)}，離放空邊界只有 {fmt(gap_pt * 100, 1)} 個百分點。現金流折現三個情境都是 0，目標價全部來自同業倍數。三個情境到 2030 年的自由現金流合計都是負的，收支不過，不會列買進。量若改照資料中心層較低、較慢的路徑，評等偏向放空（推論，未重跑）。</p>"
+banner = f"<p>加權目標價 <b>{fmt(tp, 2)} 美元</b>，比 {px_date} 收盤 {fmt(px, 2)} 美元低 {pct(-up, 1)}，離放空邊界{ONLY}{fmt(gap_pt * 100, 1)} 個百分點。現金流折現三個情境都是 0，目標價全部來自同業倍數。三個情境到 2030 年的自由現金流合計都是負的，收支不過，不會列買進。量若改照資料中心層較低、較慢的路徑，評等{LEAN2}（推論，未重跑）。</p>"
 assert textlen(banner) <= 200, textlen(banner)
 obs = [
-    f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 2)} 美元，比現價低 {pct(-up, 1)}，離放空邊界 {fmt(gap_pt * 100, 1)} 個百分點；三個情境單獨的目標價 {fmt(tpS[0], 1)}／{fmt(tpS[1], 1)}／{fmt(tpS[2], 1)} 美元，都是中立。",
+    f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 2)} 美元，比現價低 {pct(-up, 1)}，離放空邊界 {fmt(gap_pt * 100, 1)} 個百分點；三個情境單獨的目標價 {fmt(tpS[0], 1)}／{fmt(tpS[1], 1)}／{fmt(tpS[2], 1)} 美元，{S3}。",
     f"<b>為什麼中立、不是放空：現價只要求和模型差不多的價格。</b>現價成立所需的 FY2030 每 MW 年收入 {fmt(p_need, 2)} 百萬美元，模型 {fmt(p_model, 2)}，公司宣稱新約 {fmt(p_claim, 1)}；現價沒有反映公司說法。",
     f"<b>為什麼不是買進：賺的不夠付資金成本。</b>基準情境 FY2029 稅後報酬率 {pct(roicB, 1)}，資金成本 {pct(wacc, 1)}；五年自由現金流 {fmt(gate[1], 0)} 十億美元，到 FY2030 要對外籌 {fmt(ext[1], 0)} 十億美元。",
     f"<b>往下的風險是上線快慢與倍數。</b>基準情境延後一年，單獨目標價約 {fmt(delay_single, 1)} 美元（{c_rate[4]}）；資料中心層主路徑（2030 年底 {F(gwL[4], 2)} GW）最接近這一案（推論，未重跑）。同業倍數低於 {fmt(mult_dn, 2)} 倍就降級（現在 {fmt(mult, 2)} 倍）。",
