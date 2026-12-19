@@ -15,7 +15,7 @@ v0.3：Robotaxi 讀分部 v0.3（對帳 2）；公開前清除原檔個人字樣
 v0.2：Robotaxi 分部價值（SOTP）與 FY2027–FY2035 Robotaxi 營收（PL／DCF 腿）改讀 physical_ai/tesla_robotaxi 分部 v0.3 成品
 （具名儲存格 RT_VAL_A/B/C、RT_REV_<情境>_<年>；建置時從分部成品讀值，不手打），取代暫定值與「原檔第 131 列 × rt_k」。
 用法：
-  python3 physical_ai/tesla/build_tesla.py [--base <原檔路徑>] [--nosens]
+  python3 physical_ai/tesla/build_tesla.py [--nosens]   （底稿讀 data/base/ 文字檔；輸入讀 data/inputs/in.csv）
   產出：physical_ai/tesla/dist/<DATE_TAG>_Tesla個股模型_<VER>.xlsx（LibreOffice 重算後的成品，含公式與快取值）
 """
 import glob, hashlib, os, re, shutil, subprocess, sys, tempfile, json
@@ -29,18 +29,20 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VER = "v0.5"
 DATE_TAG = "20261202"
 OUT_NAME = f"{DATE_TAG}_Tesla個股模型_{VER}.xlsx"
-# 底稿：原檔 20261028_TeslaTSLA.US_post_3Q26.xlsx 在 repo 外；2026-12-18 起預設讀 repo 內由成品還原的底稿（make_base.py；可公開、與原檔重建逐格相同）
-BASE = os.path.join(HERE, "data", "base_post3Q26.xlsx")
+# 底稿：原檔 post-3Q26 的 10 張工作表（季度引擎等）。2026-12-19 起存成文字檔 data/base/（base_text.py；常數、公式、格式分檔），
+# 建置時在記憶體組回活頁簿，不再讀任何 xlsx 底稿（規則檔《範圍_AI供應鏈》第 28 條）。改原檔引擎的常數或公式＝改 data/base/ 的 CSV。
+BASE_DIR = os.path.join(HERE, "data", "base")
 args = sys.argv[1:]
-if "--base" in args:
-    BASE = args[args.index("--base") + 1]
 DO_SENS = "--nosens" not in args
+sys.path.insert(0, HERE); import base_text  # noqa: E402
+# 寫死的 In 頁輸入改由 data/inputs/in.csv 擁有（2026-12-19；tools/textdb/textdb_inputs.py，與其他個股模型相同）
+sys.path.append(os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools", "textdb")); import textdb_inputs as _tdb  # noqa: E402
 # 每週換價（tools/weekly_px，2026-12-18 接入）：建置程式寫的價格是錨點（2026-11-20 收盤 345.82），存檔前 hook.apply 依 px_inputs.json 換到最新收盤
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "tools", "weekly_px")); import hook as _wpx  # noqa: E402
 PX_NOW, PX_DATE = _wpx.latest("TSLA")
-# 由成品還原的底稿已清過個人字樣，scrub() 只找得到文件屬性；改版紀錄沿用原檔清除時的儲存格清單（make_base.py 存下）
+# 底稿（data/base/）已清過個人字樣，scrub() 只找得到文件屬性；改版紀錄沿用原檔清除時的儲存格清單（2026-12-18 由成品還原底稿時存下）
 _SL = os.path.join(HERE, "data", "base_post3Q26_scrubbed.txt")
-SCRUB_LIST = open(_SL, encoding="utf-8").read().strip() if os.path.abspath(BASE) == os.path.join(HERE, "data", "base_post3Q26.xlsx") and os.path.exists(_SL) else None
+SCRUB_LIST = open(_SL, encoding="utf-8").read().strip() if os.path.exists(_SL) else None
 
 # ------------------------------------------------------------------ 讀 Robotaxi 分部 v0.3 成品（權威：physical_ai/tesla_robotaxi/dist）
 SEG_GLOB = os.path.join(HERE, "..", "tesla_robotaxi", "dist", "*TeslaRobotaxi個股模型_v0.3.xlsx")
@@ -346,16 +348,16 @@ def scrub(wb):
 
 
 def build(path_out):
-    wb = openpyxl.load_workbook(BASE)
+    IN[:] = _tdb.own(IN, __file__)
+    wb, base_cached = base_text.load(BASE_DIR)
     SCRUBBED = scrub(wb)
     print("個人字樣改中性：", SCRUBBED)
     # 原檔隱藏頁 Non-GAAP_legacy 有失效參照（#REF!）：該頁不屬本模型，把出現錯誤值的格改成文字，其餘公式不動（v0.3.1；zero-rows-check）
-    _vb = openpyxl.load_workbook(BASE, data_only=True)
-    _lg, _lv = wb["Non-GAAP_legacy"], _vb["Non-GAAP_legacy"]
+    _lg = wb["Non-GAAP_legacy"]
     LEGACY_ERR = 0
     for row in _lg.iter_rows():
         for c in row:
-            cv = _lv[c.coordinate].value
+            cv = base_cached.get(("Non-GAAP_legacy", c.coordinate))
             if (isinstance(c.value, str) and "#REF!" in c.value) or (isinstance(cv, str) and cv.startswith("#")):
                 c.value = "原檔參照失效"; LEGACY_ERR += 1
     print("Non-GAAP_legacy 失效參照改文字：", LEGACY_ERR)
@@ -1121,7 +1123,9 @@ def main():
     stage1 = os.path.join(work, OUT_NAME)
     meta = build(stage1)
     # build_id＝版本＋建置輸入雜湊（原檔＋本腳本）
-    h = hashlib.sha1(open(BASE, "rb").read() + open(__file__, "rb").read()).hexdigest()[:10]
+    _bh = b"".join(open(os.path.join(BASE_DIR, f), "rb").read() for f in sorted(os.listdir(BASE_DIR)))
+    _bh += open(_tdb.csv_path(__file__), "rb").read()
+    h = hashlib.sha1(_bh + open(__file__, "rb").read()).hexdigest()[:10]
     build_id = f"{VER}-{h}"
     od = os.path.join(work, "base"); os.makedirs(od)
     base_calc = recalc(stage1, od, "base")

@@ -71,7 +71,8 @@ python3 tools/textdb/recalc_all.py /tmp/rc --jobs 2
 - 重新匯出：`TEXTDB_INPUTS_EXPORT=1` 跑一次建置。單位欄目前不由輸入表接管（改單位要改建置程式）。
 - `program_fields` 列了 `low`／`value`／`high`／`tag`：建置程式在套用輸入表之後又改寫這一格（例：`fade_mA` 連到 PL 頁、`sbc_rev` 改成最近四季公式）。這些欄位不套用輸入表；輸入表裡的值是成品內容的副本，給人讀（2026-12-14，Gemini S01-818-01、A02-tsmc-01、A02-mediatek-01；46 個模型 159 個欄位；含 amd sbc_rev、tsmc beta_de 兩列的來源）。要讓輸入表真正擁有這一格：先刪掉建置程式裡的改寫，再把欄位從 `program_fields` 拿掉（各模型下次改版時做）。
 - `check_inputs_vs_dist.py`：逐列對照輸入表與成品 In 頁（低、基準、高、標記）；範本寫法（`{pe_rng}` 對 `Val!C5:C9`）結構相同即視為一致，輸入表仍擁有。輸入表擁有的欄位不等於成品＝改了沒生效；由程式產生的欄位副本過時＝要更新。兩者都讓 `textdb-export-check` 失敗；`--fix` 把差異改成成品內容並標為由程式產生（不改成品）。不查：每週換價掛鉤換過的格、範本寫法（`«…»`、`{…}` 等）、只差數字寫法或 `$`、來源欄（多數建置程式把網址改寫成短標籤）、沒有 In 頁的模型（實體 AI 五條線、MiniMax）。
-- 未搬：tesla（外部分析師檔不能進公開 repo）、chip_bridge（每列兩組低／基準／高，欄位不同）。
+- 未搬：chip_bridge（每列兩組低／基準／高，欄位不同）。tesla 2026-12-19 已搬：In 頁輸入 `physical_ai/tesla/data/inputs/in.csv`，原檔引擎底稿改存文字檔 `physical_ai/tesla/data/base/`（`base_text.py`）。
+- OpenAI、Anthropic、智譜（2026-12-19）：欄位多於 In 頁格式，另用 `rows_csv.py`（型別無損的通用列格式），輸入在各模型 `data/inputs/*.csv`；建置不再讀前一版 xlsx。
 
 定位：現行模型的算式仍是各建置程式寫出的儲存格公式。`engine.py` 讓這些算式由 repo 內的程式計算（第 28 條「計算由程式執行」），
 不需要 LibreOffice。它**不是**文字資料庫規格裡「用名稱寫的算式表」的計算器（那是 Tokenomics repo 的 `calc/`）；

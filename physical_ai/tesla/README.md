@@ -1,8 +1,8 @@
 # Tesla（TSLA）個股模型 v0.5（AI實體應用）
 
 - 成品：`physical_ai/tesla/dist/20261202_Tesla個股模型_v0.5.xlsx`（LibreOffice 重算後的成品，含公式與快取值；全部工作表 0 錯誤值；原檔隱藏頁 `Non-GAAP_legacy` 的失效參照在建置時改成文字）；HTML 展示層 `dist/20261202_Tesla個股模型_v0.5.html`（`html.json` 由 `gen_html_json.py` 依標籤找列產生，勿手改）。v0.3、v0.3.1、v0.4 在 `dist/_待刪除/`；v0.2 以前不放公開 repo（含原檔個人字樣），存於私人備份
-- 建置：`python3 physical_ai/tesla/build_tesla.py [--base <原檔>] [--nosens]`（約 5 分鐘；Sens 為整本重算快照，4 個 LibreOffice 平行）。建置時讀三份上游成品：`tesla_robotaxi/dist` 分部 v0.3、`lines/humanoid/dist` 線 2b v0.4（`SHIP_<年>`、`LEAD_SHARE_<年>`）、`lines/smart_car/dist` 線 1b v0.2（`FSD_REV_FY` 基準路徑進 PL；線自估供對帳頁）。線 2b 或線 1b 升版後要重建本模型。線 1b 的「Tesla 模型路徑」讀本模型成品的引擎年度欄（不受 In 頁影響，沒有循環）；順序：本模型 → 線 1b → 本模型
-- 底稿：以 `20261028_TeslaTSLA.US_post_3Q26.xlsx`（post-3Q26 版）為底改版，原檔全部工作表保留；預設路徑 `/mnt/user-data/uploads/03-AI實體應用/個股模型/_原始資料/`
+- 建置：`python3 physical_ai/tesla/build_tesla.py [--nosens]`（約 3.5 分鐘；Sens 為整本重算快照，重算由 `tools/textdb` 的程式執行，4 個平行）。建置時讀三份上游成品：`tesla_robotaxi/dist` 分部 v0.3、`lines/humanoid/dist` 線 2b v0.4（`SHIP_<年>`、`LEAD_SHARE_<年>`）、`lines/smart_car/dist` 線 1b v0.2（`FSD_REV_FY` 基準路徑進 PL；線自估供對帳頁）。線 2b 或線 1b 升版後要重建本模型。線 1b 的「Tesla 模型路徑」讀本模型成品的引擎年度欄（不受 In 頁影響，沒有循環）；順序：本模型 → 線 1b → 本模型
+- 輸入與底稿（2026-12-19 起，不讀任何 xlsx）：原檔 `20261028_TeslaTSLA.US_post_3Q26.xlsx`（post-3Q26 版）的 10 張工作表（Non-GAAP 季度引擎等）存成文字檔 `data/base/`：`inputs.csv`（常數 4,757 格）、`formulas.csv`（公式 26,447 格）、`format.csv`／`styles.csv`（格式）、`sheets.csv`、`extras.csv`（註解、超連結、表格）；`base_text.py` 在建置時把它們組回活頁簿。In 頁寫死的輸入由 `data/inputs/in.csv` 擁有（51 列，`tools/textdb/textdb_inputs.py`；讀上游或程式算出的列照舊由程式產生）。改原檔引擎的常數或公式＝改 `data/base/` 的 CSV；改 In 頁輸入＝改 `data/inputs/in.csv`。原 `data/base_post3Q26.xlsx` 與 `make_base.py` 已刪除（git 歷史可查）。搬家驗收（2026-12-19）：文字底稿讀回與原 xlsx 逐格相同（值、公式、格式、註解）；新舊做法建置的成品 189,192 格只差 build_id 3 格
 - 資料截止日 2026-11-16；股價基準日 2026-11-20（收盤 345.82，Yahoo Finance 日線，`physical_ai/data/closes_20261109_20261120.csv`）；市場共識目標價 412.48、forward P/E 為 2026-11-14 對照值，未更新；財報 3Q26 10-Q（2026-09-30）
 - 目標價、評等以成品 Val 頁為準；本檔數字為建置當時快照（build_id 見 README 頁 A1、Sens 頁底部）
 
