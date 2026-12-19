@@ -29,6 +29,8 @@ def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
 def lab(ws, prefix, start=1, col=1, exact=False):
     for r in range(start, ws.max_row + 1):
         v = ws.cell(r, col).value
+        if isinstance(v, str) and v.startswith('="'):   # 2026-12-19：情境標題改為連格係數的公式，取公式開頭的文字比對
+            v = v[2:]
         if isinstance(v, str) and ((v.strip() == prefix) if exact else v.strip().startswith(prefix)):
             return r
     raise KeyError((ws.title, prefix))
@@ -626,9 +628,7 @@ def readme13(wb, RVA, PLA, SEN, CO):
     put("coord", T("三層協調：本模型讀市場層 markets/network 的光學市場、Siliconomics 的 CPO 份額、匯率與情境顆數係數（Coord 頁 F 節）。C0 改以公司實績對層級隱含值（Coord 頁 G 節）：2026 年前三季營收累計 "), f'TEXT(Coord!B{CO["rm"]},"0.00")',
         T(" 十億元對層級隱含依月數折算 "), f'TEXT(Coord!C{CO["rm"]},"0.00")', T("，差 "), f'TEXT(Coord!D{CO["rm"]},"+0.0%;-0.0%")', T("；最近一季年化差 "), f'TEXT(Coord!D{CO["rs"]},"+0.0%;-0.0%")', T("；層級份額由本模型校準，判定「"), f'Coord!E{CO["rv"]}',
         T("」，對帳中項目 "), f'TEXT(Coord!B{CO["cnt"]},"0")', T(" 項。產業部署 GW 兩層差距另列參考、不計入；對帳中年份 CY2027–CY2029 依 C4 並列兩讀數目標價。"))
-    put("ver", T("v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線收盤，closes_20261109_20261120.csv）。現價 466.20 → "), 'TEXT(px,"0.00")',
-        T("；同業前瞻 P/E 中位數 23.41 → "), f'TEXT({vb("同業前瞻 P/E 中位數")},"0.00")', T("；加權目標價 599.23 → "), f'TEXT({tp},"0.00")',
-        T("；上檔空間 +28.5%（買進）→ "), f'TEXT({up},"+0.0%;-0.0%")', T("（"), rec, T("）。共識 EPS、rf、β、預測用匯率、營運假設、情境權重與三層基準讀數不變；DCF 只經市值 D/E 對 WACC 微幅變動。未換價同業：無（五家同業與本公司皆取自收盤檔）。"))
+    put("ver", T("v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；Yahoo Finance 日線收盤，closes_20261109_20261120.csv）。現價 466.20 → 393.20；同業前瞻 P/E 中位數 23.41 → 18.84；加權目標價 599.23 → 522.03；上檔空間 +28.5%（買進）→ +32.8%（買進）（該版當時值；2026-12-19 Gemini A02-innolight-01 改為固定文字，原以公式帶現值、日期又被每週換價改寫）。共識 EPS、rf、β、預測用匯率、營運假設、情境權重與三層基準讀數不變；DCF 只經市值 D/E 對 WACC 微幅變動。未換價同業：無（五家同業與本公司皆取自收盤檔）。"))
     RD.cell(r, 1, "v0.4.6（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；Yahoo Finance 日線收盤，closes_20261020_20261113.csv）。現價 493.33 → 466.20；同業前瞻 P/E 中位數 23.34 → 23.41；加權目標價 644.77 → 599.23（該版 README 建置時為 646.03，之後 Siliconomics v0.22 更新基準讀數，現行成品為 599.23）；上檔空間 +30.7%（買進）→ +28.5%（買進）。共識 EPS、rf、β、預測用匯率、營運假設與情境權重不變。")
     r += 1
     RD.cell(r, 1, f"v{VER}（{BUILT}）：個股 HTML 版面規格 v1.3、三層協調（讀取層級、C0 實績）與兩讀數目標價（三層基準協調規則 v1.4.2 C4）——章節改為命題→估值→敏感度→反向 DCF→損益→驅動因子→對帳→資料狀態；新增 Hist 頁（損益表歷史與 2026 年各季實績）、PL 頁末標準損益表"

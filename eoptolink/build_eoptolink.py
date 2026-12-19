@@ -261,7 +261,7 @@ for rr in range(4, r):
 # ---------------- Q：實績與 FY2026 錨點 ----------------
 Q = wb.create_sheet("Q")
 Q["A1"] = "Q — 實績與 FY2026 錨點（十億人民幣；EPS 為人民幣；股數為十億股，轉增後）。藍字＝輸入；黑字＝公式。口徑：歸母淨利；FY2025 毛利率以光互聯產品（占營收 99.7%）代用"
-Q["A2"] = "FY2026 錨點＝1H26 實績＋2H26（3Q、4Q 營收依季增假設；毛利率 gm_h2；營業費用率 opx_h2）。營業費用、減值與其他為殘差：毛利 − 歸母淨利 ÷［（1 − 稅率）× 歸母比例］。3Q26 季報預計 2026-10-30 公布（截至 10-25 尚未公布），公布後以實績取代 3Q"
+Q["A2"] = "FY2026 錨點＝1H26 實績＋2H26（3Q 為季報實績、4Q 營收依季增假設；毛利率 gm_h2；營業費用率 opx_h2）。營業費用、減值與其他為殘差：毛利 − 歸母淨利 ÷［（1 − 稅率）× 歸母比例］。v0.3 起 3Q 為 2026-10-29 公布的季報實績（Q 頁 D 欄），4Q 依季增假設"
 hdr(Q, 3, ["項目", "FY2025A", "1H26（實績）", "3Q26（實績）", "4Q26（假設）", "2H26 合計", "FY2026 錨點", "標記", "說明"])
 def qrow(r, label, vals, fmt="#,##0.000", tag="Verified", note=""):
     Q.cell(r, 1, label)
@@ -367,7 +367,7 @@ def engine(ws, r0, title, **over):
 PL = wb.create_sheet("PL")
 PL["A1"] = "PL — 新易盛損益（RMB B）。FY2025A 實績、FY2026 錨點（1H26 實績＋2H26 假設），FY2027 起為模型。FY(t)＝CY(t)。三情境各一個完整推導區塊（本頁下方），頂端為摘要。FY2026 三情境相同；FY2027 起三情境讀不同的網通 CPO 情境（A 替代快、C 慢），顆數係數從 CY2028 開始"
 PB = {}; r0 = 60
-SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）", "B": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85；網通 CPO 情境 B", "C": "情境 C：CY2028–29 顆數 ×0.6；網通 CPO 情境 C（替代慢）"}
+SCN_T = {"A": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）；網通 CPO 情境 A（替代快）", "B": '="情境 B：CY2028 顆數 ×"&TEXT(um28_B,"0.00")&"、CY2029 ×"&TEXT(um29_B,"0.00")&"；網通 CPO 情境 B"', "C": '="情境 C：CY2028 顆數 ×"&TEXT(um28_C,"0.00")&"、CY2029 ×"&TEXT(um29_C,"0.00")&"；網通 CPO 情境 C（替代慢）"'}
 for s in SC:
     PB[s] = engine(PL, r0, SCN_T[s], scn=s, **({"mf": WTA_ALT} if SIL.COORD_ALT and s != "A" else {}))
     r0 = PB[s]["end"] + 2
@@ -543,7 +543,7 @@ for nm, setting, ov in cases:
 for n, (nm, setting, ov) in enumerate(cases):
     put_case(5 + n, nm, setting, SB[nm], "")
 nn = 5 + len(cases)
-put_case(nn, "顆數情境 B", "CY2028 ×0.8、CY2029 ×0.85；CPO 情境 B", PB["B"], "PL!")
+put_case(nn, "顆數情境 B", '="CY2028 ×"&TEXT(um28_B,"0.00")&"、CY2029 ×"&TEXT(um29_B,"0.00")&"；CPO 情境 B"', PB["B"], "PL!")
 put_case(nn + 1, "顆數情境 C", "CY2028–29 ×0.6；CPO 情境 C", PB["C"], "PL!")
 assert nn + 3 < 40
 SENS_N = len(cases)
@@ -623,7 +623,7 @@ srcs = [("公司（轉載）：FY2025 營收、歸母淨利、EPS、10 轉 4 派
         ("資料商：companiesmarketcap 年底 P/E", "https://companiesmarketcap.com/eoptolink-technology/pe-ratio/"),
         ("資料商：stockanalysis 會計年底 P/E", "https://stockanalysis.com/quote/she/300502/financials/ratios/"),
         ("市場層：markets/network、tsmc、innolight 成品（本 repo，唯讀）", ""),
-        ("待補（人工）：3Q26 季報（10-30）；全公司 FY2025 毛利率；客戶名稱與集中度；800G／1.6T 份額第一手來源；泰國子公司稅率；52 週高點（資料商不一致）；近一個月跌幅原因；前瞻 P/E 歷史（Bloomberg）", "未找到"),
+        ("待補（人工）：全公司 FY2025 毛利率；客戶名稱與集中度；800G／1.6T 份額第一手來源；泰國子公司稅率；52 週高點（資料商不一致）；近一個月跌幅原因；前瞻 P/E 歷史（Bloomberg）", "未找到"),
         ("SemiAnalysis", "未使用")]
 for i, (a, b) in enumerate(srcs, 2): SO.cell(i, 1, a); SO.cell(i, 2, b)
 SO.column_dimensions["A"].width = 90; SO.column_dimensions["B"].width = 140
@@ -638,11 +638,11 @@ lines = [("新易盛（300502.SZ）收支與估值模型 v0.2.2（AI 半導體 P
  ("驅動因子 → 推導量（全部唯讀上游，不修改）", True),
  ("AI 營收：markets/network 的 AI 可插拔光模組市場 × 情境顆數係數 × 新易盛有效份額（FY2026 以 1H26 實績＋2H26 假設校準）× 份額相對值（Assumed）× 單價係數（基準 1）＋ CPO 光學市場 × CPO 份額（Assumed）；乘匯率換成人民幣。", False),
  ("其他營收：FY2026 營收 × 5%（Assumed）× 成長率。毛利率：FY2027 起為輸入路徑（Assumed）。營業費用、減值與其他：彈性 phi 0.6（Analogy：中際旭創）。稅率 12%（Assumed）、歸母比例 0.998（Derived）。", False),
- ("校準：FY2026 ＝ 1H26 實績（營收 20.91、綜合毛利率 48.44%、歸母淨利 7.53）＋ 2H26（季增 20%、毛利率 48%、營業費用率 5%，Assumed）。公司不給指引；不用共識（只在 Recon 對帳）。3Q26 季報預計 10-30 公布，本版未納入。", False),
- ("估值：目標價（Val 第 0 節）＝0.5 × DCF（股東現金流＝EPS ×（1 − g／ROE），FY2027–32 明確期＋永續，r 10%、g 4%，情境權重 0.3／0.5／0.2）＋0.5 × Comparable（A 股光通訊同業前瞻 P/E 中位數 × 12 個月後前瞻 EPS）。舊法規則值情境加權保留參考；現價 ÷ FY2027、FY2028 EPS；市場隱含 FY2028 EPS（Val 第 4 節）；十年 P/E 規則值（2016–2025，兩個資料商）× FY2027 EPS；循環位置以本模型營收最高年判定。本版未做先驗，無 Andy 合理 P/E 對照。", False),
+ ("校準：FY2026 ＝ 1H26 實績（營收 20.91、綜合毛利率 48.44%、歸母淨利 7.53）＋ 3Q26 實績（2026-10-29 公布，v0.3 起納入；Q 頁 D 欄）＋ 4Q26（季增 q_g、毛利率 gm_h2、營業費用率 opx_h2，Assumed；數值見 In 頁）。公司不給指引；不用共識（只在 Recon 對帳）。", False),
+ ("估值：目標價（Val 第 0 節）＝0.5 × DCF（v0.4 起標準版：無槓桿自由現金流 FCFF 以 WACC 折現到 2026 年底，FY2027–32 明確期＋永續，情境權重 0.3／0.5／0.2；WACC、永續成長率與明細見 Val 第 0.1 節與 DCF 頁）＋0.5 × Comparable（A 股光通訊同業前瞻 P/E 中位數 × 12 個月後前瞻 EPS）。舊法規則值情境加權保留參考；現價 ÷ FY2027、FY2028 EPS；市場隱含 FY2028 EPS（Val 第 4 節）；十年 P/E 規則值（2016–2025，兩個資料商）× FY2027 EPS；循環位置以本模型營收最高年判定。本版未做先驗，無 Andy 合理 P/E 對照。", False),
  ("標記：Verified、Interested-party、Analogy、Assumed、Derived。SemiAnalysis 未使用。公司原文經財經媒體轉載；客戶名稱、客戶集中度與 800G／1.6T 份額未找到第一手來源。", False),
  ("", False),
- ("已知限制：(1) 份額相對值、CPO 份額、毛利率路徑皆為 Assumed，是 FY2028 EPS 最敏感的輸入（Sens）；(2) FY2026 錨點的 2H26 為假設，3Q26 季報 10-30 公布；(3) 網通模型 2027 年可插拔光模組 +84%，未設雷射、DSP 供給上限（Sens 用市場 ×0.8）；(4) 十年 P/E 兩個來源差距大，且含低基期與高成長期溢價，規則值偏高；(5) 稅率與泰國子公司獲利占比未找到；(6) 主要客戶與美國限制風險只有次級來源；(7) R4 產業部署路徑未建（Recon 預留列）。", False)]
+ ("已知限制：(1) 份額相對值、CPO 份額、毛利率路徑皆為 Assumed，是 FY2028 EPS 最敏感的輸入（Sens）；(2) FY2026 錨點的 4Q26 為假設（3Q26 季報 2026-10-29 公布，v0.3 起以實績納入）；(3) 網通模型 2027 年可插拔光模組 +84%，未設雷射、DSP 供給上限（Sens 用市場 ×0.8）；(4) 十年 P/E 兩個來源差距大，且含低基期與高成長期溢價，規則值偏高；(5) 稅率與泰國子公司獲利占比未找到；(6) 主要客戶與美國限制風險只有次級來源；(7) R4 產業部署路徑未建（Recon 預留列）。", False)]
 lines.append(("v0.2（2026-10-25）：Val 頁最前面新增「0. 目標價」（0.1 DCF、0.2 Comparable、0.3 結論），既有內容整體下移；原「0. 目標價與上檔空間」改名「舊法：規則值情境加權（參考）」保留。PL 三情境延伸到 FY2032（FY2030 起為收斂法，非驅動因子推導；灰底），說明欄移到 K 欄。In 頁新增 K 節（tp_r、tp_g、tp_roe、tp_w_dcf、收斂法參數、共識目標價）。Sens 加目標價參數列。FY2026–FY2029 既有數字不變。", False))
 for i, (t, b) in enumerate(lines, 1): RD.cell(i, 1, t).font = Font(bold=b)
 RD.column_dimensions["A"].width = 170

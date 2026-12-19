@@ -180,7 +180,7 @@ for _row in FD.in_rows(dict(
         crp=CRP_JP,
         kd=("=rf+0.005", "Assumed", "rf ＋ 0.5 個百分點信用利差", "負債占資本不到 1%，對 WACC 影響可忽略"),
         tax_w=("=(0.2033+0.2830+0.2735)/3", "Derived", SAJ + "：近三年有效稅率（稅前淨利由稅前利益率推得，近似）2024-03 期 20.3%、2025-03 期 28.3%、2026-03 期 27.4%", "NOPAT 各年也用本稅率（PL 淨利＝營業利益 × nioi，含業外與稅）"),
-        debt=(89.486, "Verified", FR2Q + "：社債（非流動）89,486；無借款列", "2026-06-30 為 88,930（" + SAQJ + "，第一版來源）"),
+        debt=(100.0, "Verified", FR2Q + "：社債（非流動）帳面 89,486、無借款列；可轉換公司債依 DCF 規格 §3a 以面額計：p.6「¥100.0 billion from issuance of convertible bonds」、p.13 發行收入 100,000（v0.7.9；2026-12-19 Gemini A02-advantest-01）", "v0.7.8 前用帳面 89.486（負債成分，面額扣權益成分與發行成本後）；2026-06-30 帳面 88,930（" + SAQJ + "，第一版來源）"),
         lease=("=(4.82+12.94)", "Verified", FR2Q + "：租賃負債 流動 4,820＋非流動 12,940", "—"),
         cash=(401.785, "Verified", FR2Q + "：現金及約當現金 401,785", "無短期投資列"),
         inv=(432.586, "Verified", FR2Q + "：投資有價證券 432,586（2026-03-31 為 67,927；戰略投資等權益證券，公允價值）", "帳面價值計入；Sens 測不計；其他金融資產 4,150 未計入"),
@@ -938,8 +938,8 @@ V2T = dcf_v03(V2T, DPATHS, FY_X, 0.25, "v0.7",
               "DCF — 標準版（v0.7）：無槓桿自由現金流 FCFF＝NOPAT＋折舊攤銷 − 資本支出 − 營運資金增加；WACC 折現到評價日 2026-12-31（期中慣例；FY2026＝2026-04～2027-03，只計評價日後的 2027-01～03）；終值＝NOPAT ×（1＋g）×（1 − g ÷ RONIC）÷（WACC − g）。共用模組 tools/fcff_dcf.py",
               "EBIT：FY2026–FY2029 取 PL 推導區塊「營業利益」；FY2030–FY2032（PL 延伸區塊只有淨利）由淨利還原：EBIT＝淨利 ÷ nioi（與 FY2026–29 淨利＝營業利益 × nioi 同一比例）。稅率：近三年有效稅率平均 tax_w。"
               "業外收益不進 NOPAT，現金與投資另在評價時加入。折舊、資本支出：近三年占營收比例，FY2027 起線性收斂到 FY2025 實績（fc_da_ss、fc_cx_ss）；營運資金：近兩年平均占營收 × 營收增量。",
-              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="401.785+432.586-89.486-(4.82+12.94)",
-              nc_note="2026-09-30 資產負債表（¥B；第 2 四半期決算短信）：現金 401.785＋投資有價證券 432.586 − 社債 89.486 − 租賃（4.82＋12.94）",
+              CFG_V2["fmt"], CFG_V2["band_fmt"], nc_bs="401.785+432.586-100-(4.82+12.94)",
+              nc_note="2026-09-30 資產負債表（¥B；第 2 四半期決算短信）：現金 401.785＋投資有價證券 432.586 − 可轉換公司債面額 100.0（帳面 89.486；v0.7.9 起依 DCF 規格 §3a 以面額計）− 租賃（4.82＋12.94）",
               detail_title="三情境 FCFF 明細（¥B；FY2026＝2026-04～2027-03，評價日後只計 2027-01～03）", usd=True)
 if os.environ.get("V2_ROWS"):
     print("V2", V2T, V2EXT)
@@ -1407,5 +1407,6 @@ print(px1120_post.apply(wb))
 # v0.7.8（2026-12-07，Gemini G-A01 第 08 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.7.7', ver='v0.7.8', built="2026-12-07", note='更正（Gemini G-A01 第 08 批 A01-advantest-02、OBS-B08-01、SUG-B08-01）——(1) Val 頁 FY2024（2025-03 期）EPS 226.24 → 218.67：原值為 FY2024 決算短信 p. 2 參考欄的個別（日本基準）EPS，改連結 IFRS 基本 EPS（p. 1），Hist 頁 FY2024 核對差 −7.57 歸零；影響十年 P/E 表 2024 年底 P/E 與分位，不影響目標價；(2) 情境 B 顆數係數說明文字改讀 um28_B／um29_B（原寫死 ×0.8／0.85）；(3) 遠期 P/E 標籤的指引 EPS 改讀 g_eps（原寫死 7 月版 911.64）；同版修正（2026-12-07 獨立核對，規格 3a）：期間股利 dps_tgt 由現金流量表 2026-03 期實付 35,754 百萬日圓（跨兩年度）÷ 股數（約 50 日圓）改為 FY2025 年度股利總額 42,859 百萬日圓（每股 29＋30＝59 日圓；FY2025 決算短信 p.1）÷ 股數（約 59 日圓）。同版修正後以 12 月 4 日收盤計加權目標價 21,300.27 → 21,295.35，中立不變', short='FY2024 EPS 改連結口徑、情境 B 係數文字（Gemini G-A01 第 08 批）'))
+print(_vn.apply(wb, prev='v0.7.8', ver='v0.7.9', built="2026-12-19", note='依 Gemini G-A01R2 第 07 批 A02-advantest-01 更正：債務 debt_v 由社債帳面 89.486 改為可轉換公司債面額 100.0（十億日圓；DCF 規格 §3a 可轉債以面額計）；另 README 兩讀數評等文字改依 Coord 頁判斷相同或不同（A02-advantest-02）'))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "advantest")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])

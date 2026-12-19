@@ -12,7 +12,8 @@ VER, BUILT = "0.5.5", "2026-11-15"
 BOLD = Font(bold=True); BLUE = Font(color="0000FF"); HDR = PatternFill("solid", fgColor="DDEBF7")
 SAME = "讀取層級（同源，不判定）"
 ER1 = "https://links.sgx.com/1.0.0/corporate-announcements/DOATO9EIE4EEQ2Y8/898078_Earnings-Release-FY2026-1Q-EN.pdf"
-SRC_Q2 = "Kioxia FY2026 第二季財報（2026-10-30；404K Research 法說整理、PANews／TechFlow 轉載；公司原文 PDF 本輪未重開）"
+# 2026-12-19 Gemini A02-kioxia-02：v0.5.8 起 In 頁 g2_* 已改讀 TDnet 決算短信原文，這裡的來源與標籤跟著改
+SRC_Q2 = "Kioxia《2027年3月期 第2四半期（中間期）決算短信〔IFRS〕》（TDnet 140120261030561535，2026-10-30）p.12"
 
 
 def lit(t):   # Excel 公式字串常數上限 255 字元：切段以 & 相接
@@ -483,8 +484,8 @@ def coord_c0(wb, SIL, CR, X):
         inp[key] = r; r += 1
     put("q1", "合併營收：FY2026 第一季", "¥B", "2026-04～2026-06", "=q1_rev", "Verified", "In 頁 q1_rev（連格）；Kioxia Earnings Release FY2026 1Q（2026-07-31；SGX 轉載，網址見 Sources 頁）：營收 ¥1,767.1B（SSD 與儲存 1,174.7、智慧裝置 525.7、其他 66.7）", "#,##0.0")
     put("fx1", "第一季平均匯率", "¥/US$", "2026-04～2026-06", 160, "Verified", "同上（公司揭露平均匯率 160 日圓；In 頁 q1_rev 說明）", "0")
-    put("q2", "合併營收：FY2026 第二季（最近一季）", "¥B", "2026-07～2026-09", "=g2_rev", "Verified（二手轉載）", "In 頁 g2_rev（連格）；" + SRC_Q2 + "：¥2,480.0B（指引 2,390.0）", "#,##0.0")
-    put("fx2", "第二季平均匯率", "¥/US$", "2026-07～2026-09", 161, "Verified（二手轉載）", "同上（平均匯率 161；markets/nand In 頁 kx_fxg 同值）", "0")
+    put("q2", "合併營收：FY2026 第二季（最近一季）", "¥B", "2026-07～2026-09", "=g2_rev", "Verified", "In 頁 g2_rev（連格）；" + SRC_Q2 + "：¥2,480.035B（指引 2,390.0）", "#,##0.0")
+    put("fx2", "第二季平均匯率", "¥/US$", "2026-07～2026-09", 161, "Verified", "同上 p.3（平均匯率 161；markets/nand In 頁 kx_fxg 同值）", "0")
     put("h1", "合併營收（美元換算）：FY2026 第一、二季累計", "US$B", "2026-04～2026-09", f"=D{r - 4}/D{r - 3}+D{r - 2}/D{r - 1}", "Derived", "各季營收 ÷ 該季公司平均匯率後相加", "#,##0.000")
     put("q2u", "合併營收（美元換算）：FY2026 第二季", "US$B", "2026-07～2026-09", f"=D{inp['q2']}/D{inp['fx2']}", "Derived", "第二季營收 ÷ 161", "#,##0.000")
     put("mo", "已公布月數", "月", "2026-04～2026-09", 6, "Derived", "主讀數時差換算：層級 × 月數 ÷ 12", "0")
@@ -523,7 +524,7 @@ def coord_c0(wb, SIL, CR, X):
     CW.cell(r, 6, f"=D{r}/E{r}").number_format = "0.0%"
     CW.cell(r, 7, "參考（不判定）"); CW.cell(r, 8, "本列的比值是進度（上半年實績 ÷ 模型全年），不是差距；模型值是個股預測，非公司指引也非實績")
     ROW["prog"] = r; r += 1
-    CW.cell(r, 1, "讀法：公司實績是公司財報（第一季 SGX 轉載原文、第二季為二手轉載）；層級隱含值的 2026Q3 與 2026Q4 份額由 Kioxia 自己的實績與指引推得、2026Q1–Q2 為研調依財報整理，所以這一列檢驗的只是 Kioxia 自己的季別分布，結論：無可比實績（層級值同源），數字僅供參考。")
+    CW.cell(r, 1, "讀法：公司實績是公司財報（第一季 SGX 轉載原文、第二季為 TDnet 決算短信原文）；層級隱含值的 2026Q3 與 2026Q4 份額由 Kioxia 自己的實績與指引推得、2026Q1–Q2 為研調依財報整理，所以這一列檢驗的只是 Kioxia 自己的季別分布，結論：無可比實績（層級值同源），數字僅供參考。")
     ROW["read"] = r; r += 1
     CW.cell(r, 1, "對帳中項目數（C0 實績表）"); CW.cell(r, 7, f'=COUNTIF(G{ROW["judge"]},"對帳中")')
     ROW["cnt4"] = r; r += 1
@@ -535,8 +536,8 @@ def coord_c0(wb, SIL, CR, X):
     ROW["oth0"] = r
     others = [("SSD 與儲存（分部營收）", "=q1_ss", None, "無可比實績（層級無 Kioxia 分部份額）", "第一季 In 頁 q1_ss（Earnings Release FY2026 1Q）；第二季分部數本輪未取得；層級只有全產業企業級 SSD 位元，沒有 Kioxia 份額"),
               ("智慧裝置（分部營收）", "=q1_sd", None, "無可比實績（層級無對應量）", "第一季 In 頁 q1_sd；第二季未取得；層級不持有"),
-              ("營業利益", "=q1_op", "=g2_op", "無可比實績（層級無對應量）", "In 頁 q1_op（Earnings Release）、g2_op（" + SRC_Q2 + "：¥1,994.7B）；層級不持有 Kioxia 損益"),
-              ("淨利（歸屬母公司）", "=q1_ni", "=g2_ni", "無可比實績（層級無對應量）", "In 頁 q1_ni、g2_ni（約 ¥1.36 兆，二手轉載）；層級不持有"),
+              ("營業利益", "=q1_op", "=g2_op", "無可比實績（層級無對應量）", "In 頁 q1_op（Earnings Release）、g2_op（" + SRC_Q2 + "：¥1,994.71B）；層級不持有 Kioxia 損益"),
+              ("淨利（歸屬母公司）", "=q1_ni", "=g2_ni", "無可比實績（層級無對應量）", "In 頁 q1_ni、g2_ni（第二季 ¥1,355.706B，" + SRC_Q2 + "）；層級不持有"),
               ("參考：FY2025 第四季合併營收（2026-01～03；不進主讀數）", "=p4_rev", None, "參考（不判定）", "In 頁 p4_rev 1,002.9（stockanalysis 季度表，Interested-party；四季合計＝公司 FY2025 2,337.6）；該季公司平均匯率未取得，故主讀數期間取 2026-04～09")]
     for nm, a1, a2, judge, miss in others:
         CW.cell(r, 1, nm); CW.cell(r, 2, "¥B"); CW.cell(r, 3, "2026-04～06／2026-07～09" if "FY2025" not in nm else "2026-01～03")

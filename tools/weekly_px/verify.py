@@ -10,6 +10,7 @@
      （Andy 2026-11-30：一檔有問題只隔離那一檔，整週停下只限系統性問題）；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
   F. 模型隔離（skip_report.py 寫的 markets/prices/model_skipped.csv；2026-12-19）：換價失敗而沿用上週版本的模型不核 A、B、D，只列出。
+  G. 地圖抽數（models_extract.json）每格＝成品現值、檔案＝dist 現行檔；data.json 的 center、model_px＝抽數（2026-12-19）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
 import csv
@@ -114,7 +115,56 @@ def main():
             bad.append(f"地圖 {v['tk']} 上檔空間 {v['cu']} ≠ {u}")
         if v["vtier"] != tier(u):
             bad.append(f"地圖 {v['tk']} 估值分級 {v['vtier']} ≠ {tier(u)}")
-    print(f"模型輸入格 {n} 格、地圖 {k} 家已核對；不符 {len(bad)} 項")
+    # G. 地圖抽數對成品（2026-12-19 Gemini S01-858-02：地圖的目標價與現價曾停在舊成品，C 項只核地圖內部一致、抓不到）：
+    #    models_extract.json 每個「值＋檔案＋儲存格」都要等於該檔該格現值，且檔案必須是該資料夾 dist 現行唯一的 xlsx；
+    #    data.json 的 center、model_px 要等於抽數的 tp、model_px。
+    ex = json.load(open(os.path.join(ROOT, "markets/invest_map/data/models_extract.json"), encoding="utf-8"))
+    books, nf = {}, 0
+
+    def leaves(o):
+        if isinstance(o, dict):
+            if "value" in o and "cell" in o and "file" in o:
+                yield o
+            else:
+                for x in o.values():
+                    yield from leaves(x)
+        elif isinstance(o, list):
+            for x in o:
+                yield from leaves(x)
+
+    for tk, e in ex.items():
+        for lf in leaves(e):
+            f = lf["file"]
+            fp = os.path.join(ROOT, f)
+            if f not in books:
+                cur = sorted(glob.glob(os.path.join(os.path.dirname(fp), "*.xlsx")))
+                if not os.path.exists(fp):
+                    books[f] = None
+                    bad.append(f"地圖抽數 {tk}：{f} 不存在（成品已改版，地圖未重抽；現行 {', '.join(os.path.relpath(c, ROOT) for c in cur)}）")
+                else:
+                    books[f] = openpyxl.load_workbook(fp, data_only=True, read_only=True)
+                    if len(cur) == 1 and os.path.abspath(cur[0]) != os.path.abspath(fp):
+                        bad.append(f"地圖抽數 {tk}：{f} 不是 dist 現行檔 {os.path.relpath(cur[0], ROOT)}")
+            wb = books[f]
+            if wb is None or "!" not in str(lf["cell"]):
+                continue
+            sh, ref = lf["cell"].split("!", 1)
+            if sh not in wb.sheetnames or ":" in ref:
+                continue
+            v, w = wb[sh][ref.replace("$", "")].value, lf["value"]
+            nf += 1
+            if isinstance(w, (int, float)) and not isinstance(w, bool):
+                if not isinstance(v, (int, float)) or abs(v - w) > 1e-9 * max(1, abs(w)):
+                    bad.append(f"地圖抽數 {tk} {f} {lf['cell']}：抽數 {w} ≠ 成品 {v}")
+            elif v != w:
+                bad.append(f"地圖抽數 {tk} {f} {lf['cell']}：抽數 {w!r} ≠ 成品 {v!r}")
+    for v in d["valuation"]:
+        e = ex.get(v["tk"], {})
+        for key, ek in (("center", "tp"), ("model_px", "model_px")):
+            w = (e.get(ek) or {}).get("value") if isinstance(e.get(ek), dict) else None
+            if isinstance(w, (int, float)) and isinstance(v.get(key), (int, float)) and abs(v[key] - w) > 1e-9 * max(1, abs(w)):
+                bad.append(f"地圖 {v['tk']} {key} {v[key]} ≠ 抽數 {ek} {w}")
+    print(f"模型輸入格 {n} 格、地圖 {k} 家、地圖抽數 {nf} 格已核對；不符 {len(bad)} 項")
     for b in bad[:60]:
         print("  ", b)
     sys.exit(1 if bad else 0)

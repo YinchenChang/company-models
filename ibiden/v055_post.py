@@ -650,7 +650,7 @@ def readme13(wb, HR, PLA, RVA, SNS, CR, CO):
     put("o4", T("核心問題：溢價回落的代價。情境 A 的電子事業營益率由 FY2027 "), TX(f"PL!E{em_a}", "0.0%"), T(" 降到 FY2029 "), TX(f"PL!G{em_a}", "0.0%"), T("；顆數較少的情境 B 的 FY2028 EPS "), TX(f"PL!F{eps_b}", "0"),
         T(" 日圓，比情境 A 的 "), TX(f"PL!F{eps_a}", "0"), T(" 低 "), TX(f"-(PL!F{eps_b}/PL!F{eps_a}-1)", "0.0%"), T("。起點 AI 占電子事業 "), TX("ai_e", "0%"), T(" 是假設（公司未揭露）。"))
     put("o5", T("對帳中：CY2027–CY2029 的加速器顆數，Wattonomics 換算值只有 Siliconomics 基準的 "), TX(f"Coord!C{CR['ratio']}", "0.00"), T("～"), TX(f"Coord!D{CR['ratio']}", "0.00"),
-        T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 日圓（"), f"Coord!C{CR['rec']}", T("），與現行同評等。個股不裁決，對帳在 Siliconomics。"))
+        T(" 倍；另一側讀數加權目標價 "), TX(f"Coord!C{CR['tp']}", "#,##0"), T(" 日圓（"), f"Coord!C{CR['rec']}", T("），與現行"), f'IF(Coord!B{CR["rec"]}=Coord!C{CR["rec"]},"同評等","評等不同")', T("。個股不裁決，對帳在 Siliconomics。"))
     put("drv", T("分部營收推導（情境 B）：電子事業＝AI 伺服器載板（有效加速器顆數 × 每顆有效金額 × 金額指數 × 份額相對值 × 溢價指數）＋非 AI 部分（逐年成長）；陶瓷事業與其他事業各依成長率推算；三事業相加為合併營收。FY2028 AI 載板 "),
         TX(f"PL!F{lab(P, 'AI 伺服器載板營收', rb)}", "0"), T("、電子事業 "), TX(f"PL!F{lab(P, '電子事業營收', rb)}", "0"), T("、陶瓷 "), TX(f"PL!F{lab(P, '陶瓷事業營收', rb)}", "0"), T("、其他 "), TX(f"PL!F{lab(P, '其他事業營收', rb)}", "0"),
         T("，合計 "), TX(f"PL!F{lab(P, '營收', rb, exact=True)}", "0"), T(" 十億日圓。"))
