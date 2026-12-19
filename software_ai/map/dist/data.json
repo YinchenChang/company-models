@@ -5002,6 +5002,15 @@
     "derived": false
    },
    "link": "models/snowflake.html",
+   "read": {
+    "name": "Snowflake",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/snowflake.html",
+    "url": "../stocks/snowflake.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/snowflake.json",
@@ -5150,6 +5159,15 @@
     "derived": false
    },
    "link": "models/datadog.html",
+   "read": {
+    "name": "Datadog",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/datadog.html",
+    "url": "../stocks/datadog.html"
+   },
    "tier": "強力放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/datadog.json",
@@ -6696,6 +6714,15 @@
     "derived": true
    },
    "link": "models/applovin.html",
+   "read": {
+    "name": "AppLovin",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.3",
+    "px_date": "2026-12-18",
+    "page": "stocks/applovin.html",
+    "url": "../stocks/applovin.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/applovin.json",
@@ -7331,6 +7358,15 @@
     "derived": false
    },
    "link": "models/fortinet.html",
+   "read": {
+    "name": "Fortinet",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/fortinet.html",
+    "url": "../stocks/fortinet.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/fortinet.json",
@@ -8453,6 +8489,15 @@
     "derived": false
    },
    "link": "models/samsungsds.html",
+   "read": {
+    "name": "三星 SDS",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/samsungsds.html",
+    "url": "../stocks/samsungsds.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/samsungsds.json",
@@ -9253,6 +9298,15 @@
     "derived": false
    },
    "link": "models/recruit.html",
+   "read": {
+    "name": "瑞可利",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/recruit.html",
+    "url": "../stocks/recruit.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/recruit.json",
@@ -9409,6 +9463,15 @@
     "derived": false
    },
    "link": "models/capcom.html",
+   "read": {
+    "name": "卡普空",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.2",
+    "px_date": "2026-12-18",
+    "page": "stocks/capcom.html",
+    "url": "../stocks/capcom.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/capcom.json",
@@ -10195,6 +10258,15 @@
     "derived": false
    },
    "link": "models/workday.html",
+   "read": {
+    "name": "Workday",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/workday.html",
+    "url": "../stocks/workday.html"
+   },
    "tier": "放空",
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/workday.json",

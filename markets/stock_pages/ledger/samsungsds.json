@@ -1,0 +1,2228 @@
+[
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 284500.0,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 183226.711616971,
+  "source": "Val!B94"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 219792.080282696,
+  "source": "Val!B78"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 146661.342951246,
+  "source": "Val!B93"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 284500.0,
+  "source": "In!E13"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "放空",
+  "source": "Val!B98"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "放空",
+  "source": "Val!B101"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B100"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 193339.504119491,
+  "source": "Val!B103"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 182411.134348681,
+  "source": "Val!C103"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 174745.073651031,
+  "source": "Val!D103"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.35596937920221083,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題、結論與重點觀察的數字由公式自本檔其他頁組字（不手寫）。",
+  "source": "README!A2"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023A",
+  "value": 13276.844,
+  "source": "PL!C9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 13828.232,
+  "source": "PL!D9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 13929.868,
+  "source": "PL!E9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 14674.7856760062,
+  "source": "PL!H9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 15113.0375764207,
+  "source": "PL!I9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 15584.3988551271,
+  "source": "PL!J9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 16083.826841496,
+  "source": "PL!K9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 17096.5085696735,
+  "source": "PL!L9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 18127.9700822421,
+  "source": "PL!M9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 18604.2157415075,
+  "source": "PL!N9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023A",
+  "value": 13276.844,
+  "source": "PL!C33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 13828.232,
+  "source": "PL!D33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 13929.868,
+  "source": "PL!E33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 14674.7856760062,
+  "source": "PL!H33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 15034.8771317372,
+  "source": "PL!I33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 15429.1796577982,
+  "source": "PL!J33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 15851.9396018052,
+  "source": "PL!K33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 16542.6619910531,
+  "source": "PL!L33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 17251.1983256804,
+  "source": "PL!M33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 17687.8651820128,
+  "source": "PL!N33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023A",
+  "value": 13276.844,
+  "source": "PL!C57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 13828.232,
+  "source": "PL!D57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 13929.868,
+  "source": "PL!E57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 14674.7856760062,
+  "source": "PL!H57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 14971.1902692664,
+  "source": "PL!I57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 15302.9516925762,
+  "source": "PL!J57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 15663.5768725269,
+  "source": "PL!K57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 16144.861549288,
+  "source": "PL!L57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 16642.9556988563,
+  "source": "PL!M57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 17038.4606001384,
+  "source": "PL!N57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 808.2,
+  "source": "PL!C39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 911.1,
+  "source": "PL!D39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 957.1,
+  "source": "PL!E39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 790.249008827349,
+  "source": "PL!H39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 999.915959270264,
+  "source": "PL!I39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 1070.74187827789,
+  "source": "PL!J39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 1143.32532726593,
+  "source": "PL!K39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 1247.12130453575,
+  "source": "PL!L39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 1352.81339089416,
+  "source": "PL!M39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 1426.35039552368,
+  "source": "PL!N39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023A",
+  "value": 693.422,
+  "source": "PL!C47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 756.997,
+  "source": "PL!D47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 759.539,
+  "source": "PL!E47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 641.737351923438,
+  "source": "PL!H47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 789.768311378779,
+  "source": "PL!I47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 839.773468237583,
+  "source": "PL!J47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 891.019492332364,
+  "source": "PL!K47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 964.30246835886,
+  "source": "PL!L47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 1038.9241524985,
+  "source": "PL!M47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 1090.84341458431,
+  "source": "PL!N47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2023A",
+  "value": 8964.71,
+  "source": "PL!C49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 9786.62,
+  "source": "PL!D49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 9819.48,
+  "source": "PL!E49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 7891.88810711908,
+  "source": "PL!H49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 9651.48481505707,
+  "source": "PL!I49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 10245.8801342012,
+  "source": "PL!J49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 10855.0252456283,
+  "source": "PL!K49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 11726.1165621919,
+  "source": "PL!L49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 12613.1206742777,
+  "source": "PL!M49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 13230.2683505537,
+  "source": "PL!N49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2023A",
+  "value": 0.0608729002163466,
+  "source": "PL!C41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0658869478035948,
+  "source": "PL!D41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.0687084759166419,
+  "source": "PL!E41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0538508041122152,
+  "source": "PL!H41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0665064270568287,
+  "source": "PL!I41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0693972007602307,
+  "source": "PL!J41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0721252639100216,
+  "source": "PL!K41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0753881875365789,
+  "source": "PL!L41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0784185170997854,
+  "source": "PL!M41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.0806400535534478,
+  "source": "PL!N41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收（DCF 加回對照用）",
+  "value": 183226.711616971,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收（DCF 加回對照用）",
+  "value": 0.0,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：短期金融商品計入淨現金的比例（定存與有價證券性質，未逐項核對）",
+  "value": 161361.768386464,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：短期金融商品計入淨現金的比例（定存與有價證券性質，未逐項核對）",
+  "value": -0.119332727403933,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）",
+  "value": 185768.49017338,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）",
+  "value": 0.0138723144348218,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：可轉債 if-converted 規則（1＝依檢定轉換：價內則股數加轉換股、債務不計；0＝視為債務面",
+  "value": 187364.405091697,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：可轉債 if-converted 規則（1＝依檢定轉換：價內則股數加轉換股、債務不計；0＝視為債務面",
+  "value": 0.0225823704317509,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：租賃負債另加（基準 0：租賃成本已在 FCFF 內；高＝2026-06-30 流動＋非流動全額）",
+  "value": 179414.384807381,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：租賃負債另加（基準 0：租賃成本已在 FCFF 內；高＝2026-06-30 流動＋非流動全額）",
+  "value": -0.0208066104333058,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：美元兌韓元（2026-12-18 收盤；用於把 Tokenomics 美元推論成本換成韓元）",
+  "value": 183235.128749831,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌韓元（2026-12-18 收盤；用於把 Tokenomics 美元推論成本換成韓元）",
+  "value": 4.593835028599e-05,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：美元兌韓元（2026-12-18 收盤；用於把 Tokenomics 美元推論成本換成韓元）",
+  "value": 183170.047907843,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌韓元（2026-12-18 收盤；用於把 Tokenomics 美元推論成本換成韓元）",
+  "value": -0.000309254631204903,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：4Q26E 年增相對 3Q26 年增的延續比例（各產品線）",
+  "value": 182230.699551468,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：4Q26E 年增相對 3Q26 年增的延續比例（各產品線）",
+  "value": -0.00543595448891276,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：4Q26E 年增相對 3Q26 年增的延續比例（各產品線）",
+  "value": 183938.148806616,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：4Q26E 年增相對 3Q26 年增的延續比例（各產品線）",
+  "value": 0.00388282463493783,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每小時單價年增（工資與組合；AI 前；SI＋ITO）",
+  "value": 180872.13358327,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每小時單價年增（工資與組合；AI 前；SI＋ITO）",
+  "value": -0.0128506264884736,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每小時單價年增（工資與組合；AI 前；SI＋ITO）",
+  "value": 185699.458671613,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每小時單價年增（工資與組合；AI 前；SI＋ITO）",
+  "value": 0.0134955598603506,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：SI＋ITO 需求量年增 FY2027（AI 前）",
+  "value": 180798.677299645,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SI＋ITO 需求量年增 FY2027（AI 前）",
+  "value": -0.013251530281249,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：SI＋ITO 需求量年增 FY2027（AI 前）",
+  "value": 185738.107024952,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SI＋ITO 需求量年增 FY2027（AI 前）",
+  "value": 0.013706491732663,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：SI＋ITO 需求量年增 FY2032（線性收斂）",
+  "value": 182235.834777326,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SI＋ITO 需求量年增 FY2032（線性收斂）",
+  "value": -0.005407927866524,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：SI＋ITO 需求量年增 FY2032（線性收斂）",
+  "value": 184240.517571951,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SI＋ITO 需求量年增 FY2032（線性收斂）",
+  "value": 0.00553306854679225,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 基線年增 FY2027（不含 AI 資料中心增量）",
+  "value": 180479.169973302,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 基線年增 FY2027（不含 AI 資料中心增量）",
+  "value": -0.0149953116520075,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 基線年增 FY2027（不含 AI 資料中心增量）",
+  "value": 186849.993875224,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 基線年增 FY2027（不含 AI 資料中心增量）",
+  "value": 0.0197748582959201,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 基線年增 FY2032",
+  "value": 182293.162422481,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 基線年增 FY2032",
+  "value": -0.00509504965870666,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 基線年增 FY2032",
+  "value": 184672.500048587,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 基線年增 FY2032",
+  "value": 0.0078907077404653,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營收年增 FY2027（轉手性質；貨量×運價）",
+  "value": 181213.009957169,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營收年增 FY2027（轉手性質；貨量×運價）",
+  "value": -0.0109902188498123,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營收年增 FY2027（轉手性質；貨量×運價）",
+  "value": 185254.27824405,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營收年增 FY2027（轉手性質；貨量×運價）",
+  "value": 0.0110658899523208,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營收年增 FY2032",
+  "value": 183158.131193621,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營收年增 FY2032",
+  "value": -0.000374292714990898,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營收年增 FY2032",
+  "value": 183269.856801125,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營收年增 FY2032",
+  "value": 0.00023547431361548,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每 MW 年營收（₩B；DBO 公司目標 1 兆 ÷ 500 MW ＝ 2.0 之類比）",
+  "value": 181934.029496614,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 MW 年營收（₩B；DBO 公司目標 1 兆 ÷ 500 MW ＝ 2.0 之類比）",
+  "value": -0.00705509643735391,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每 MW 年營收（₩B；DBO 公司目標 1 兆 ÷ 500 MW ＝ 2.0 之類比）",
+  "value": 184835.956088711,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 MW 年營收（₩B；DBO 公司目標 1 兆 ÷ 500 MW ＝ 2.0 之類比）",
+  "value": 0.00878280496079697,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 資料中心增量營業利益率（已扣折舊）",
+  "value": 181511.58192191,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資料中心增量營業利益率（已扣折舊）",
+  "value": -0.00936069681066154,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 資料中心增量營業利益率（已扣折舊）",
+  "value": 185500.79797049,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資料中心增量營業利益率（已扣折舊）",
+  "value": 0.0124113254746008,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每 MW 建置資本支出（₩B；公司 AI 基礎設施 5 兆 ÷ 增量約 690 MW 之類比）",
+  "value": 184538.637686123,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 MW 建置資本支出（₩B；公司 AI 基礎設施 5 兆 ÷ 增量約 690 MW 之類比）",
+  "value": 0.00716012451227388,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每 MW 建置資本支出（₩B；公司 AI 基礎設施 5 兆 ÷ 增量約 690 MW 之類比）",
+  "value": 181031.686872582,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 MW 建置資本支出（₩B；公司 AI 基礎設施 5 兆 ÷ 增量約 690 MW 之類比）",
+  "value": -0.011979829387418,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：自有出資占比（DBO 由客戶出資的部分不計）",
+  "value": 185264.530221265,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自有出資占比（DBO 由客戶出資的部分不計）",
+  "value": 0.0111218423684536,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：自有出資占比（DBO 由客戶出資的部分不計）",
+  "value": 180153.676974827,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自有出資占比（DBO 由客戶出資的部分不計）",
+  "value": -0.0167717611423822,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 資料中心資產折舊年限",
+  "value": 183569.275607506,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資料中心資產折舊年限",
+  "value": 0.00186961817691267,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 資料中心資產折舊年限",
+  "value": 183055.429621703,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 資料中心資產折舊年限",
+  "value": -0.000934809088458888,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：利用率（計費工時 ÷ 工時）",
+  "value": 185711.977870147,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（計費工時 ÷ 工時）",
+  "value": 0.0135638861345249,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：利用率（計費工時 ÷ 工時）",
+  "value": 181886.407272188,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（計費工時 ÷ 工時）",
+  "value": -0.00731500518103956,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每人年工時",
+  "value": 184472.004496508,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年工時",
+  "value": 0.00679645925284222,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每人年工時",
+  "value": 182087.452923906,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年工時",
+  "value": -0.0062177544038805,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：FY2026E 每計費小時單價（AI 前；韓元）",
+  "value": 192046.039969902,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026E 每計費小時單價（AI 前；韓元）",
+  "value": 0.048133420477291,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：FY2026E 每計費小時單價（AI 前；韓元）",
+  "value": 177307.043262631,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026E 每計費小時單價（AI 前；韓元）",
+  "value": -0.0323078895107546,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每名交付人員年成本（員工＋外包，₩M）",
+  "value": 178163.339647792,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名交付人員年成本（員工＋外包，₩M）",
+  "value": -0.0276344640172541,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：每名交付人員年成本（員工＋外包，₩M）",
+  "value": 190671.871364706,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名交付人員年成本（員工＋外包，₩M）",
+  "value": 0.0406335936612718,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：自動化省下人力的成本實現率",
+  "value": 176716.661942313,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化省下人力的成本實現率",
+  "value": -0.0355300251650372,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：自動化省下人力的成本實現率",
+  "value": 189609.037044443,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化省下人力的成本實現率",
+  "value": 0.0348329420483955,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營業利益率",
+  "value": 182999.976173472,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營業利益率",
+  "value": -0.00123745845514578,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營業利益率",
+  "value": 183680.182503969,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營業利益率",
+  "value": 0.002474916910292,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：代理額外推論倍數（重試、工具呼叫、審查）",
+  "value": 183459.05890882,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理額外推論倍數（重試、工具呼叫、審查）",
+  "value": 0.00126808634941145,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：代理額外推論倍數（重試、工具呼叫、審查）（上界：只動成本一邊，價格保留率不同步）",
+  "value": 180612.804583672,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理額外推論倍數（重試、工具呼叫、審查）（上界：只動成本一邊，價格保留率不同步）",
+  "value": -0.0142659714308646,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（模型組合路由到",
+  "value": 183362.794581676,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（模型組合路由到",
+  "value": 0.000742702652381189,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（上界：只動成本",
+  "value": 182158.420682803,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（上界：只動成本",
+  "value": -0.00583043228108138,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：IT Services 營業利益率（2Q26＋3Q26 合計；含雲端；媒體轉述公司資料）",
+  "value": 178196.933626112,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IT Services 營業利益率（2Q26＋3Q26 合計；含雲端；媒體轉述公司資料）",
+  "value": -0.0274511175061284,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：IT Services 營業利益率（2Q26＋3Q26 合計；含雲端；媒體轉述公司資料）",
+  "value": 186839.857160305,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IT Services 營業利益率（2Q26＋3Q26 合計；含雲端；媒體轉述公司資料）",
+  "value": 0.01971953494907,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營業利益率（2Q26＋3Q26 合計）",
+  "value": 180945.642564982,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營業利益率（2Q26＋3Q26 合計）",
+  "value": -0.0124494350843204,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：Logistics 營業利益率（2Q26＋3Q26 合計）",
+  "value": 183483.379990246,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Logistics 營業利益率（2Q26＋3Q26 合計）",
+  "value": 0.00140082399018104,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：財務收益淨額（年；FY2025 實績）",
+  "value": 183313.727251993,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收益淨額（年；FY2025 實績）",
+  "value": 0.000474906929530672,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：財務收益淨額（年；FY2025 實績）",
+  "value": 183120.985174078,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收益淨額（年；FY2025 實績）",
+  "value": -0.000577025270824039,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：稅率（FY2025 實績 稅 ÷ 稅前）",
+  "value": 186256.891718377,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（FY2025 實績 稅 ÷ 稅前）",
+  "value": 0.0165378730790111,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：稅率（FY2025 實績 稅 ÷ 稅前）",
+  "value": 181562.752500652,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（FY2025 實績 稅 ÷ 稅前）",
+  "value": -0.00908142214437291,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占歸屬母公司淨利；FY2025 實績；公司三年 30% 政策）",
+  "value": 183329.852136696,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占歸屬母公司淨利；FY2025 實績；公司三年 30% 政策）",
+  "value": 0.000562912027481044,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占歸屬母公司淨利；FY2025 實績；公司三年 30% 政策）",
+  "value": 182707.611653254,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占歸屬母公司淨利；FY2025 實績；公司三年 30% 政策）",
+  "value": -0.00283310200317377,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（現金，有形＋無形，不含 AI 資料中心增量）÷ 營收（FY2023–FY2025 平均）",
+  "value": 187676.738401883,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（現金，有形＋無形，不含 AI 資料中心增量）÷ 營收（FY2023–FY2025 平均）",
+  "value": 0.0242869980345151,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（現金，有形＋無形，不含 AI 資料中心增量）÷ 營收（FY2023–FY2025 平均）",
+  "value": 176876.126104246,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（現金，有形＋無形，不含 AI 資料中心增量）÷ 營收（FY2023–FY2025 平均）",
+  "value": -0.0346597144962174,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷（扣租賃本金償還後；FY2025）÷ 營收（不含 AI 資料中心增量折舊）",
+  "value": 181134.78941773,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷（扣租賃本金償還後；FY2025）÷ 營收（不含 AI 資料中心增量折舊）",
+  "value": -0.011417124614527,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷（扣租賃本金償還後；FY2025）÷ 營收（不含 AI 資料中心增量折舊）",
+  "value": 185981.871952751,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷（扣租賃本金償還後；FY2025）÷ 營收（不含 AI 資料中心增量折舊）",
+  "value": 0.0150368923366349,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量",
+  "value": 184969.656285446,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量",
+  "value": 0.00951250313392404,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量",
+  "value": 179690.299322223,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量",
+  "value": -0.0193007464006707,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（韓國 10 年期國債，2026-12-02）",
+  "value": 189596.804218001,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（韓國 10 年期國債，2026-12-02）",
+  "value": 0.0347661787127767,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（韓國 10 年期國債，2026-12-02）",
+  "value": 178064.690030863,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（韓國 10 年期國債，2026-12-02）",
+  "value": -0.0281728659568971,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume：0.67×原始＋0.33）",
+  "value": 193478.411773548,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume：0.67×原始＋0.33）",
+  "value": 0.055950904025434,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume：0.67×原始＋0.33）",
+  "value": 175797.078555547,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume：0.67×原始＋0.33）",
+  "value": -0.04054885336236,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 191012.047276676,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.0424901783751923,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 177205.918035601,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0328598026359619,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債成本（可轉債票息 2.5%；有效利率含轉換權價值，未取得）",
+  "value": 183226.711616971,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債成本（可轉債票息 2.5%；有效利率含轉換權價值，未取得）",
+  "value": 0.0,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（實際取 MIN(本值, 10 年期公債殖利率)）",
+  "value": 182823.293327394,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（實際取 MIN(本值, 10 年期公債殖利率)）",
+  "value": -0.00220174387247807,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（實際取 MIN(本值, 10 年期公債殖利率)）",
+  "value": 183604.583791724,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（實際取 MIN(本值, 10 年期公債殖利率)）",
+  "value": 0.00206232034302367,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC",
+  "value": 189215.893314987,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC",
+  "value": 0.0326872738432167,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 168600.564150681,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": -0.0798254104830819,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 197852.859083261,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 0.079825410483082,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 sens.low（relmult_hist）",
+  "value": 162605.057301997,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 sens.low（relmult_hist）",
+  "value": -0.112547205224546,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 sens.high（relmult_hist）",
+  "value": 231604.222149892,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 sens.high（relmult_hist）",
+  "value": 0.26403088341209,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：推論成本取高端（最高層級、額外倍數 50）且成本轉嫁客戶（價格保留率各情境 +5 個",
+  "value": 171709.255894709,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：推論成本取高端（最高層級、額外倍數 50）且成本轉嫁客戶（價格保留率各情境 +5 個",
+  "value": -0.062859042879833,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：模型組合路由到便宜模型：推論成本取低端（最低層級、額外倍數 1），客戶同步要求分享（價格保留率各情境",
+  "value": 181551.695043938,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合路由到便宜模型：推論成本取低端（最低層級、額外倍數 1），客戶同步要求分享（價格保留率各情境",
+  "value": -0.00914177064168753,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：可轉債一律轉換（conv_on＝2：DCF 與 Comparable 都用含轉換股的股數，不做價內檢",
+  "value": 177324.125835866,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：可轉債一律轉換（conv_on＝2：DCF 與 Comparable 都用含轉換股的股數，不做價內檢",
+  "value": -0.0322146576174118,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）",
+  "value": 169282.081907358,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）",
+  "value": -0.0761058777213868,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 ps_only（只用 PS 讀數；relmult_hist；等於基準，psg_only 不",
+  "value": 183226.711616971,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 ps_only（只用 PS 讀數；relmult_hist；等於基準，psg_only 不",
+  "value": 0.0,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 29.47732970124532,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：NOPAT 部分現值（含終值，₩B）",
+  "value": 9964.12775516155,
+  "source": "RevDCF!B4"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：其餘現值（折舊 − 資本支出 − 營運資金，₩B）",
+  "value": -1084.71972131213,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：淨現金與非營業項目（₩B；未轉換時扣可轉債面額）",
+  "value": 7302.91,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的評價日每股價值（韓元）＝(現價＋股利)÷(1+ke)^τ",
+  "value": 250092.168419247,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：隱含營業利益縮放倍數 λ",
+  "value": 1.48748673840068,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2032E 營業利益率（情境 B）",
+  "value": 0.0806400535534478,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2032E 營業利益率（＝模型 × λ）",
+  "value": 0.119951010244674,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2032E 營業利益（₩B）",
+  "value": 1426.35039552368,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2032E 營業利益（₩B）",
+  "value": 2121.67729765404,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：現價 ÷ 情境 B NTM EPS（現行前瞻 P/E，模型口徑）",
+  "value": 29.6699876189407,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：本公司現行 P/S（市值 ÷ TTM 營收，peer_ps 檔）",
+  "value": 1.5303,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表4",
+  "label": "RevDCF：Comparable 單法目標價 ÷ 現價",
+  "value": 0.515505599125646,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2023A",
+  "value": 13276.844,
+  "source": "PL!C33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 13828.232,
+  "source": "PL!D33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 13929.868,
+  "source": "PL!E33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 14674.7856760062,
+  "source": "PL!H33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 15034.8771317372,
+  "source": "PL!I33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 15429.1796577982,
+  "source": "PL!J33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 15851.9396018052,
+  "source": "PL!K33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 16542.6619910531,
+  "source": "PL!L33"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 808.2,
+  "source": "PL!C39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 911.1,
+  "source": "PL!D39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 957.1,
+  "source": "PL!E39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 790.249008827349,
+  "source": "PL!H39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 999.915959270264,
+  "source": "PL!I39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 1070.74187827789,
+  "source": "PL!J39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 1143.32532726593,
+  "source": "PL!K39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 1247.12130453575,
+  "source": "PL!L39"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2023A",
+  "value": 0.0608729002163466,
+  "source": "PL!C41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0658869478035948,
+  "source": "PL!D41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.0687084759166419,
+  "source": "PL!E41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0538508041122152,
+  "source": "PL!H41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0665064270568287,
+  "source": "PL!I41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0693972007602307,
+  "source": "PL!J41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0721252639100216,
+  "source": "PL!K41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0753881875365789,
+  "source": "PL!L41"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023A",
+  "value": 693.422,
+  "source": "PL!C47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 756.997,
+  "source": "PL!D47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 759.539,
+  "source": "PL!E47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 641.737351923438,
+  "source": "PL!H47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 789.768311378779,
+  "source": "PL!I47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 839.773468237583,
+  "source": "PL!J47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 891.019492332364,
+  "source": "PL!K47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 964.30246835886,
+  "source": "PL!L47"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2023A",
+  "value": 8964.71,
+  "source": "PL!C49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2024A",
+  "value": 9786.62,
+  "source": "PL!D49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2025A",
+  "value": 9819.48,
+  "source": "PL!E49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2026",
+  "value": 7891.88810711908,
+  "source": "PL!H49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2027",
+  "value": 9651.48481505707,
+  "source": "PL!I49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2028",
+  "value": 10245.8801342012,
+  "source": "PL!J49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2029",
+  "value": 10855.0252456283,
+  "source": "PL!K49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表5",
+  "label": "EPS（韓元；完全稀釋；可轉債價內時 if-converted） FY2030",
+  "value": 11726.1165621919,
+  "source": "PL!L49"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "營業利益 模型",
+  "value": 999.915959270264,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "營業利益 對照",
+  "value": 1000.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "營業利益 說明",
+  "value": "公司口頭目標「1 兆韓元以上」（Interested-party）；本模型以最近兩季分部利益率持平推，不向目標收斂",
+  "source": "Recon!F5"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "歸屬母公司淨利 模型",
+  "value": 789.768311378779,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "歸屬母公司淨利 對照",
+  "value": 854.0,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "歸屬母公司淨利 說明",
+  "value": "賣方分析師與 AI 分析師，Interested-party",
+  "source": "Recon!F6"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "賣方目標價（韓元） 模型",
+  "value": 183226.711616971,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "賣方目標價（韓元） 對照",
+  "value": 270000.0,
+  "source": "Recon!D12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "賣方目標價（韓元） 說明",
+  "value": "只作歷史對照，Interested-party：賣方評等與交易業務誘因；賣方平均目標價與家數未找到",
+  "source": "Recon!F12"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "（對照列）同業 P/S 中位／本公司現行 P/S ÷ 中位 模型",
+  "value": 1.82765,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "（對照列）同業 P/S 中位／本公司現行 P/S ÷ 中位 對照",
+  "value": 0.837304735589418,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表8",
+  "label": "（對照列）同業 P/S 中位／本公司現行 P/S ÷ 中位 說明",
+  "value": "同業價格日 2026-12-18（8 家同日，逾期 0 家；逐家標價格日見 Val 頁）；同業前瞻 P/E 未找到，只用 P/S；歷史相對倍數 rm_adj（Derived）調整",
+  "source": "Recon!F15"
+ },
+ {
+  "page": "三星 SDS",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 79.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]
