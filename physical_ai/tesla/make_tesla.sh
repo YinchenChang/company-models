@@ -1,7 +1,8 @@
 #!/bin/bash
 # Tesla 個股模型：建置（含 Sens 整本重算快照）→ HTML → 核對。每週換價（tools/weekly_px/run_buyers.sh）也呼叫本腳本（2026-12-18）。
 #   bash physical_ai/tesla/make_tesla.sh
-# 底稿：physical_ai/tesla/data/base_post3Q26.xlsx（由成品還原，見 make_base.py）；現價依 px_inputs.json 換到 markets/prices/closes_latest.csv。
+# 底稿：physical_ai/tesla/data/base/ 的文字檔（原檔 10 張工作表的常數、公式、格式；base_text.py）；In 頁輸入：data/inputs/in.csv。
+# 不讀任何 xlsx 底稿（2026-12-19）。現價依 px_inputs.json 換到 markets/prices/closes_latest.csv。
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 python3 physical_ai/tesla/build_tesla.py
