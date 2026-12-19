@@ -307,7 +307,7 @@ def _v13(cfg):
                        {"name": f"@PL!A{revB + 2}", "y": f"@PL!C{revB + 2}:G{revB + 2}", "color": "#c29a2b"}],
               "lines": [{"name": [f"@PL!A{pa}", "營收"], "y": f"@PL!C{revA}:G{revA}", "color": "#0b7a80", "dash": True},
                         {"name": [f"@PL!A{pc}", "營收"], "y": f"@PL!C{revC}:G{revC}", "color": "#b4472f", "dash": True}],
-              "caption": "堆疊＝情境 B（基準）的半導體系統與 AGS 服務（其他含顯示器未列），頂端數字＝情境 B 合併營收；虛線＝情境 A、情境 C 的合併營收。FY2026 為前三季實績加第四季指引的錨點；三情境的差異來自晶圓廠設備市場、AGS 成長與出口管制。"}
+              "caption": "堆疊＝情境 B（基準）的半導體系統與 AGS 服務（其他含顯示器未列），頂端數字＝情境 B 合併營收；虛線＝情境 A、情境 C 的合併營收。FY2026 為四季實績（推導錨點）；三情境的差異來自晶圓廠設備市場、AGS 成長與出口管制。"}
     i_obs = next(i for i, b in enumerate(th) if b["type"] == "h3" and b.get("text") == "重點觀察")
     th[i_obs + 1] = {"type": "list", "ordered": True, "items": [f"@README!A{RM[k]}" for k in ("o1", "o2", "o3", "o4", "o5")]}
     th.insert(0, chart1)
