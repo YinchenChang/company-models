@@ -1,39 +1,39 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 mf,1.0,x,Assumed,0.8,1.2,無,,AI 部署係數（Sens 用；FY2028 起）,±20%,
-rel_28,0.9,x,Assumed,0.75,1.05,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：2Q FY27 AI 訂單 609 億美元、在手訂單 950 億美元（公司）,,Dell 份額相對值 FY2028 ÷ FY2027（全部情境）,"https://pulse2.com/dell-technologies-q2-revenue-hits-record-47-billion-as-ai-server-backlog-reaches-95-billion-and-fy27-outlook-rises-to-192-billion/：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價",source;source2
+rel_28,0.9,x,Assumed,0.75,1.05,"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 AI 訂單 602 億美元、季末 AI 在手訂單 1,323 億美元（公司；v0.2.9 以前：2Q 訂單 609 億、在手 950 億）",,Dell 份額相對值 FY2028 ÷ FY2027（全部情境）,"https://pulse2.com/dell-technologies-q2-revenue-hits-record-47-billion-as-ai-server-backlog-reaches-95-billion-and-fy27-outlook-rises-to-192-billion/：近四季 AI 訂單 1,317 億美元；份額下檔：雲端與 neocloud 直接向 ODM 採購、Supermicro／HPE 競價",source;source2
 rel_29,0.85,x,Assumed,0.65,1.0,同上；客戶集中於 neocloud 與大型 AI 實驗室（xAI、CoreWeave 等，媒體）,,Dell 份額相對值 FY2029 ÷ FY2027,—,
 rel_30,0.8,x,Assumed,0.55,1.0,同上,,Dell 份額相對值 FY2030 ÷ FY2027,—,
 srel_A,1.0,x,Assumed,,,公司特有變數依情境調整，方向 A 最有利,,情境 A：FY2029 起份額額外乘數,—,
 srel_B,0.95,x,Assumed,,,AI 資本支出消化時，neocloud 客戶（信用較弱）先縮,,情境 B：FY2029 起份額額外乘數,—,
 srel_C,0.85,x,Assumed,,,同上，下修更深,,情境 C：FY2029 起份額額外乘數,—,
-g_rev,192.0,US$B,Interested-party,190.0,194.0,"https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：FY27 營收 1,920 億美元（由 1,670 上修）",,FY2027 營收指引,https://www.zacks.com/stock/news/2984030/dell-q2-earnings-beat-estimates-strong-ai-demand-aids-revenue-growth：±20 億美元,source;source2
-g_ai,74.0,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：FY27 AI-Optimized Servers 約 740 億美元（由 600 上修）,,FY2027 AI 伺服器營收指引,https://pulse2.com/dell-technologies-q2-revenue-hits-record-47-billion-as-ai-server-backlog-reaches-95-billion-and-fy27-outlook-rises-to-192-billion/：同,source;source2
-g_eps,25.5,US$,Interested-party,25.25,25.75,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：non-GAAP 稀釋 EPS 25.50（GAAP 24.37）,,FY2027 non-GAAP EPS 指引,https://www.zacks.com/stock/news/2984030/dell-q2-earnings-beat-estimates-strong-ai-demand-aids-revenue-growth：±0.25,source;source2
-g_q3rev,49.0,US$B,Interested-party,48.5,49.5,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：3Q FY27 營收 490 億美元、non-GAAP EPS 6.50,,3Q FY27 營收指引（參考）,https://www.zacks.com/stock/news/2984030/dell-q2-earnings-beat-estimates-strong-ai-demand-aids-revenue-growth：±5 億美元,source;source2
-st_h2,1.12,x,Assumed,1.05,1.2,https://www.storagenewsletter.com/2026/09/03/dell-technologies-fiscal-2q27-financial-results/：3Q 儲存年增約 mid-teens、全年約 200 億美元（媒體轉述）,,2H FY27 儲存營收 ÷ 1H,1H FY27 91.84 億 × 1.12 ＝ 2H 102.9 億（全年 194.7 億）,source
-csg_h2,0.03,%,Assumed,-0.03,0.08,CSG 2Q FY27 年增 20%、季增 6%（公司）,,2H FY27 CSG 營收 ÷ 1H − 1,公司未給 CSG 全年指引：未找到,
-isg_h2m,0.135,%,Assumed,0.12,0.155,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：2Q FY27 ISG 營益率 15.0%、1H 12.9%（公司）,,2H FY27 ISG 營業利益率,AI 比重上升稀釋 ISG 營益率（Assumed）,source
-csg_h2m,0.075,%,Assumed,0.065,0.08,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：2Q FY27 CSG 營益率 7.6%、1H 7.8%（公司）,,2H FY27 CSG 營業利益率,FY26 5.6%,source
-h2_sh,0.642,十億股,Assumed,0.635,0.65,https://www.sec.gov/Archives/edgar/data/0001571996/000157199626000039/exhibit991earnings8kq2fy27.htm：2Q 稀釋股數 6.52 億、1H 6.54 億；2Q 買回 950 萬股（均價 401 美元）,,2H FY27 稀釋股數（3Q、4Q 平均）,https://stockanalysis.com/stocks/dell/statistics/：流通股數 6.3581 億股（2026-10-23）,source;source2
+g_rev,202.0,US$B,Interested-party,200.0,204.0,"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：FY27 營收 2,020 億美元（由 1,920 上修；v0.2.9 以前 192.0）",,FY2027 營收指引,區間沿用 ±20 億美元（Zacks 2Q 時指引區間；3Q 新聞稿只給點值）,source
+g_ai,78.0,US$B,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：FY27 AI-Optimized Servers 780 億美元（由 740 上修，年增 216%；v0.2.9 以前 74.0）,,FY2027 AI 伺服器營收指引,隱含 4Q AI 伺服器營收 780 − 9M 545.64 ＝ 234.4 億（3Q 220.31 億）,source
+g_eps,29.68,US$,Interested-party,29.43,29.93,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：non-GAAP 稀釋 EPS 29.68（GAAP 28.24；由 25.50／24.37 上修；v0.2.9 以前 25.50）,,FY2027 non-GAAP EPS 指引,區間沿用 ±0.25（Zacks 2Q 時區間）；9M 實績 21.32＋4Q 指引 8.40,source
+g_q4rev,56.3,US$B,Interested-party,55.3,57.3,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：4Q FY27 營收 563 億美元（年增 69%）、non-GAAP EPS 8.40（GAAP 7.90）,,4Q FY27 營收指引（參考）,區間 ±10 億美元（Assumed；新聞稿只給點值）。v0.2.9 以前本列為 g_q3rev（3Q 指引 490 億；3Q 實績 549.37 億）,source
+st_q4,1.15,x,Assumed,1.0,1.25,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 儲存 49.30 億（年增 24%）；9M 141.14 億,,4Q FY27 儲存營收 ÷ 3Q,FY26 4Q ÷ 3Q＝47.97 ÷ 39.82＝1.20（年底季節性）；49.30 × 1.15＝4Q 56.7 億。v0.2.9 以前本列為 st_h2（2H ÷ 1H 1.12）,source
+csg_q4,0.03,%,Assumed,-0.05,0.08,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 CSG 128.86 億（年增 3%；商用 +6%、消費 −15%）,,4Q FY27 CSG 營收 ÷ 3Q − 1,FY26 4Q ÷ 3Q − 1＝134.94 ÷ 124.78 − 1＝+8%；記憶體漲價壓抑消費 PC。公司未給 CSG 指引。v0.2.9 以前本列為 csg_h2（2H ÷ 1H − 1，+3%）,source
+isg_q4m,0.155,%,Assumed,0.135,0.175,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 ISG 營益率 17.0%、9M 14.6%（公司）,,4Q FY27 ISG 營業利益率,4Q AI 比重再升（隱含 4Q AI 234 億）稀釋營益率；4Q EPS 指引 8.40 低於 3Q 9.45（Assumed）。v0.2.9 以前本列為 isg_h2m（13.5%）,source
+csg_q4m,0.055,%,Assumed,0.045,0.065,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q FY27 CSG 營益率 5.5%（年減 0.5pt）、9M 7.1%（公司）,,4Q FY27 CSG 營業利益率,FY26 5.6%；記憶體成本上升。v0.2.9 以前本列為 csg_h2m（7.5%）,source
+q4_sh,0.63,十億股,Assumed,0.622,0.64,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000050/exhibit991earnings8kq3fy27.htm：3Q 稀釋股數 6.43 億、9M 6.50 億；3Q 回購與股利 49 億美元、11-24 再授權 250 億,,4Q FY27 稀釋股數,https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm：封面流通股 6.2353 億股（2026-12-01）。v0.2.9 以前本列為 h2_sh（2H 平均 0.642）,source;source2
 m_nai,0.16,%,Assumed,0.14,0.19,公司不揭露 AI 伺服器營益率：未找到,,非 AI ISG（傳統伺服器、網通、儲存）營業利益率（拆分 AI 毛利用）,FY26：ISG 營益率 11.7%；非 AI 取 16% 時 AI 約 5%（Q 頁檢查列）,
 ai_dm,-0.01,pt,Assumed,-0.03,0.01,Rubin 機架單價較高、GPU 轉手比重高，營益率（%）下降；規模效益為上檔,,AI 伺服器營業利益率變動（FY2028 起，相對 FY2027 校準值；全部情境）,—,
 dm_A,0.0,pt,Assumed,,,方向：A 最有利,,情境 A：FY2029 起 AI 營益率額外變動,—,
 dm_B,-0.01,pt,Assumed,,,需求放緩時價格競爭（Supermicro、HPE、ODM 直供）,,情境 B：FY2029 起 AI 營益率額外變動,—,
 dm_C,-0.025,pt,Assumed,,,同上，更深,,情境 C：FY2029 起 AI 營益率額外變動,—,
-m_naif,0.155,%,Assumed,0.135,0.175,FY2027 傳統伺服器受記憶體漲價帶動（2Q 年增 122%），FY2028 起正常化,,非 AI ISG 營業利益率（FY2028 起）,—,
+m_naif,0.155,%,Assumed,0.135,0.175,FY2027 傳統伺服器受記憶體漲價帶動（2Q 年增 122%、3Q 年增 235%），FY2028 起正常化,,非 AI ISG 營業利益率（FY2028 起）,—,
 m_csgf,0.07,%,Assumed,0.06,0.08,FY26 5.6%、1H FY27 7.8%（公司）,,CSG 營業利益率（FY2028 起）,記憶體成本上升為下檔,
 nio_f,0.75,%,Derived,0.7,0.78,1H FY27 7.781 ÷ 10.148＝0.767；FY26 7.046 ÷ 9.944＝0.709（公司）,,non-GAAP 淨利 ÷ 分部營業利益,利息費用、稅率（non-GAAP 固定稅率；數值未找到）,
 sh_g,-0.03,%,Assumed,-0.05,-0.01,FY26→1H FY27：6.84 → 6.54 億股（−4%，公司）,,稀釋股數年變動,回購授權與自由現金流（1H FY27 調整後 113 億美元）,
-c_rev27,193.4,US$B,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-10-21）,,共識 FY2027 營收（22 位）,—,source
-c_eps27,25.9,US$,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-10-21；高 28.93、低 25.50）,,共識 FY2027 non-GAAP EPS（22 位）,—,source
-c_rev28,229.12,US$B,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/：Revenue Next Year +18.44%,,共識 FY2028 營收,—,source
-c_eps28,29.93,US$,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/：EPS Next Year +15.56%,,共識 FY2028 non-GAAP EPS,FY2029 共識 EPS：未找到,source
+c_rev27,202.86,US$B,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-12-05 讀取；3Q 財報後）,,共識 FY2027 營收（24 位）,v0.2.9 以前 193.4（22 位，2026-10-21）,source
+c_eps27,29.86,US$,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-12-05 讀取；高 30.98、低 29.64）,,共識 FY2027 non-GAAP EPS（24 位）,v0.2.9 以前 25.90（2026-10-21）,source
+c_rev28,247.12,US$B,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-12-05 讀取；摘要欄 Revenue Next Year）,,共識 FY2028 營收,v0.2.9 以前 229.12（2026-10-21）,source
+c_eps28,34.78,US$,Interested-party,,,https://stockanalysis.com/stocks/dell/forecast/（2026-12-05 讀取；摘要欄 EPS Next Year）,,共識 FY2028 non-GAAP EPS,v0.2.9 以前 29.93；FY2029 共識 EPS：未找到,source
 px,278.02,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（DELL；markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.2.7 為 2026-11-13 收盤 344.53；v0.2.6 為 2026-11-05 收盤 316.91；v0.2.4 為 2026-11-04 收盤 372.36（Yahoo Finance）,
-pe_ttm,26.63,x,Interested-party,,,https://stockanalysis.com/stocks/dell/statistics/,,近 12 月 P/E（GAAP，stockanalysis）,—,source
-fpe,16.22,x,Interested-party,,,https://stockanalysis.com/stocks/dell/statistics/,,前瞻 P/E（stockanalysis，10-23）,—,source
-cons_feps,=456.44/fpe,US$,Derived,,,stockanalysis 前瞻 P/E 16.22（2026-10-23）,,共識前瞻 12 月 EPS（2026-10-23 股價 456.44 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,
-cons_tp,593,US$,Interested-party,480,735,https://stockanalysis.com/stocks/dell/forecast/：29 位平均 593、中位數 600、最高 735、最低 480（2026-10-21）,,市場共識目標價（賣方平均）,https://uk.marketscreener.com/quote/stock/DELL-TECHNOLOGIES-INC-50061235/consensus/：29 位平均 593；https://alphaspread.com/security/nyse/dell/analyst-estimates：599.25；https://www.investing.com/equities/dell-inc-consensus-estimates：23 位 502.78（日期不明）,source;source2
-so,0.63581,十億股,Interested-party,,,https://stockanalysis.com/stocks/dell/statistics/（2026-10-23）,,流通股數,—,source
+pe_ttm,15.0,x,Interested-party,,,https://stockanalysis.com/stocks/dell/statistics/（2026-12-05 讀取，12-04 收盤 355.17）,,近 12 月 P/E（GAAP，stockanalysis）,v0.2.9 以前 26.63（2026-10-23）,source
+fpe,10.51,x,Interested-party,,,https://stockanalysis.com/stocks/dell/statistics/（2026-12-05 讀取，12-04 收盤 355.17）,,前瞻 P/E（stockanalysis，12-04）,v0.2.9 以前 16.22（2026-10-23，股價 456.44）,source
+cons_feps,=355.17/fpe,US$,Derived,,,stockanalysis 前瞻 P/E 10.51（2026-12-04 收盤 355.17）,,共識前瞻 12 月 EPS（2026-12-04 股價 355.17 ÷ 前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到；v0.2.9 以前＝456.44 ÷ 16.22（10-23）,
+cons_tp,476.16,US$,Interested-party,325,700,https://stockanalysis.com/stocks/dell/forecast/：29 位平均 476.16、中位數 500、最高 700、最低 325（2026-12-01 更新；2026-12-05 讀取；3Q 財報後）,,市場共識目標價（賣方平均）,v0.2.9 以前：stockanalysis 29 位平均 593、中位數 600、最高 735、最低 480（2026-10-21）；https://uk.marketscreener.com/quote/stock/DELL-TECHNOLOGIES-INC-50061235/consensus/：29 位平均 593；https://alphaspread.com/security/nyse/dell/analyst-estimates：599.25；https://www.investing.com/equities/dell-inc-consensus-estimates：23 位 502.78（皆為 3Q 財報前）,source;source2
+so,0.623532,十億股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1571996/000157199626000054/dell-20261030.htm：封面 2026-12-01 流通股 623,532,152 股（Class C 305.58、A 276.74、B 41.21 百萬股）",,流通股數,v0.2.9 以前 0.63581（stockanalysis，2026-10-23，Interested-party）,source
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；v0.2 起不再用於 DCF，DCF 永續成長率見 I2 節 g_tv）,v0.2 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2031–FY2032 營收收斂路徑,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（Andy 2026-10-25 11:53 定各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
 nm10_k,0.8,x,Assumed,,,non-GAAP 十年淨利率序列：未找到（FY2017–FY2020 含 EMC 併購虧損，GAAP 不可比）,,十年平均淨利率替代：最後一年淨利率 × 係數,工作單：找不到十年平均用最後一年 × 0.8,
