@@ -1,0 +1,2641 @@
+[
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 127.690002,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 114.98830590575,
+  "source": "Val!B8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 65.7102108723709,
+  "source": "Val!B6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 164.266400939129,
+  "source": "Val!B7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 127.690002,
+  "source": "In!E9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B15"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B18"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+  "source": "Val!B17"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 123.991785938648,
+  "source": "Val!B25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 113.818686398624,
+  "source": "Val!C25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 108.324064887105,
+  "source": "Val!D25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.09947291013630033,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 進入開發工具與協作後，Atlassian 的價值重新分配：AI 寫程式一方面讓每個團隊需要的席位變少（生產力提高，席位侵蝕），另一方面讓軟體產出與工單、協作量增加（席位需求增加）；Rovo 與 AI 額度按任務計價是增量。情境 B 下 FY2032 AI 淨效果 US$M -353（按任務營收 255 − 席位取代損失 632 − 增量推論成本 -24）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：Data Center 客戶遷移到競品而非 Cloud（Cloud 成長與 Data Center 降幅脫鉤）；淨營收留存率明顯低於 120%；用量計價強制執行後 Cloud 年增減速；再有大型併購改變資本結構（已交割併購 The Browser Company、DX 已入模型）。",
+  "source": "README!A34"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 4358.603,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 5215.304,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 6572.308,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 7649.69419,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 8385.8830816675,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 9119.6868855814,
+  "source": "PL!H10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 10192.3303655556,
+  "source": "PL!I10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 11956.2658239227,
+  "source": "PL!J10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 14090.6296531228,
+  "source": "PL!K10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 4358.603,
+  "source": "PL!C48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 5215.304,
+  "source": "PL!D48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026A",
+  "value": 6572.308,
+  "source": "PL!E48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 7649.69419,
+  "source": "PL!F48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 8316.2703632025,
+  "source": "PL!G48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 8908.73184107163,
+  "source": "PL!H48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 9690.81280532405,
+  "source": "PL!I48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 10881.3982901236,
+  "source": "PL!J48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 11986.948387472,
+  "source": "PL!K48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 4358.603,
+  "source": "PL!C86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 5215.304,
+  "source": "PL!D86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 6572.308,
+  "source": "PL!E86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 7649.69419,
+  "source": "PL!F86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 8186.23856704,
+  "source": "PL!G86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 8596.33942573304,
+  "source": "PL!H86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 9139.00378330441,
+  "source": "PL!I86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 10034.1217302178,
+  "source": "PL!J86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 10798.1252124658,
+  "source": "PL!K86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": -117.077,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": -130.392,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 10.355,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 372.113465313914,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 490.309108364262,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 620.451435461427,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 769.671978041159,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 1023.37919083993,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 1248.13320426737,
+  "source": "PL!K58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": -300.519,
+  "source": "PL!C63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": -256.687,
+  "source": "PL!D63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026A",
+  "value": -53.828,
+  "source": "PL!E63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 273.043194598575,
+  "source": "PL!F63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 359.887162676839,
+  "source": "PL!G63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 458.795331270685,
+  "source": "PL!H63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 572.202943631281,
+  "source": "PL!I63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 765.02042535835,
+  "source": "PL!J63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 935.833475563197,
+  "source": "PL!K63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": -1.15970949280871,
+  "source": "PL!C65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": -0.980518513142364,
+  "source": "PL!D65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2026A",
+  "value": -0.206901058182755,
+  "source": "PL!E65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 1.06971262487389,
+  "source": "PL!F65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 1.4283641342211,
+  "source": "PL!G65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 1.8459960272892,
+  "source": "PL!H65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 2.33596983525847,
+  "source": "PL!I65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 3.17394906884638,
+  "source": "PL!J65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 3.95236880615436,
+  "source": "PL!K65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.81565308884521,
+  "source": "PL!C56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.828418247526894,
+  "source": "PL!D56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.848328775827304,
+  "source": "PL!E56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.854409690449632,
+  "source": "PL!F56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.854727572403808,
+  "source": "PL!G56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.855066324925473,
+  "source": "PL!H56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.855426452866535,
+  "source": "PL!I56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.856543329720139,
+  "source": "PL!J56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.857288734046701,
+  "source": "PL!K56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": -0.0268611295867047,
+  "source": "PL!C59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": -0.0250018023877419,
+  "source": "PL!D59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.00157555001987125,
+  "source": "PL!E59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0486442276085175,
+  "source": "PL!F59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0589578124508509,
+  "source": "PL!G59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0696453150156547,
+  "source": "PL!H59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0794228506424463,
+  "source": "PL!I59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0940485003447389,
+  "source": "PL!J59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.104124349577732,
+  "source": "PL!K59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：RSU 預期沒收率：高",
+  "value": 116.631728431934,
+  "source": "Sens!D4"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RSU 預期沒收率：高",
+  "value": 0.0142920839927054,
+  "source": "Sens!E4"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：股數口徑切換：高",
+  "value": 123.192427714215,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股數口徑切換：高",
+  "value": 0.0713474448018165,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：策略性投資帳面值：低",
+  "value": 114.789842934413,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：策略性投資帳面值：低",
+  "value": -0.00172594047519736,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：營業租賃負債：高",
+  "value": 114.48705564291,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業租賃負債：高",
+  "value": -0.00435914120911529,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務成本：低",
+  "value": 114.999287734782,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務成本：低",
+  "value": 9.55038770715788e-05,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務成本：高",
+  "value": 114.889741259188,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務成本：高",
+  "value": -0.000857171046966254,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：β：低",
+  "value": 120.202161183058,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β：低",
+  "value": 0.0453424827528237,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：β：高",
+  "value": 109.453420214842,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β：高",
+  "value": -0.048134335464032,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 119.776398941472,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0416398258762629,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 111.184091667482,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0330834879973467,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：稅率：低",
+  "value": 117.817327248522,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：低",
+  "value": 0.0246026873818865,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：稅率：高",
+  "value": 114.583518546613,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：高",
+  "value": -0.0035202480456481,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：低",
+  "value": 114.797606376134,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.00165842542086336,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：高",
+  "value": 115.181135886497,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.00167695296689518,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 117.995474381568,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.0261519504277479,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：低",
+  "value": 134.699543919102,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
+  "value": 0.17141950094915,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：高",
+  "value": 95.2770678923984,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
+  "value": -0.171419500949148,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：低",
+  "value": 119.647206196062,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：低",
+  "value": 0.040516296449576,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：高",
+  "value": 111.212584397711,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：高",
+  "value": -0.0328356999287726,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：終值方法開關：高",
+  "value": 114.98830590575,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值方法開關：高",
+  "value": 0.0,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：DCF 是否加回股票薪酬：高",
+  "value": 146.220094997783,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
+  "value": 0.271608393966878,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：DCF 情境企業價值下限：低",
+  "value": 114.98830590575,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 情境企業價值下限：低",
+  "value": 0.0,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數：低（歷史低／高）",
+  "value": 73.6587934072547,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
+  "value": -0.359423614192308,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數：高（歷史低／高）",
+  "value": 191.963290347145,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
+  "value": 0.669415762194873,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Cloud 核心營收年增：低",
+  "value": 111.63900890798,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Cloud 核心營收年增：低",
+  "value": -0.0291272836084336,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Cloud 核心營收年增：高",
+  "value": 117.918581753741,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Cloud 核心營收年增：高",
+  "value": 0.0254832508828566,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 Cloud 核心營收年增：低",
+  "value": 110.596247217711,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 Cloud 核心營收年增：低",
+  "value": -0.0381956987142593,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 Cloud 核心營收年增：高",
+  "value": 119.573678608643,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 Cloud 核心營收年增：高",
+  "value": 0.0398768611014346,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 Cloud 核心營收年增：低",
+  "value": 111.448275804369,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 Cloud 核心營收年增：低",
+  "value": -0.0307860010067692,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 Cloud 核心營收年增：高",
+  "value": 118.898264807163,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 Cloud 核心營收年增：高",
+  "value": 0.0340031003206334,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Data Center 營收年增：低",
+  "value": 113.264941445703,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Data Center 營收年增：低",
+  "value": -0.0149873019388568,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Data Center 營收年增：高",
+  "value": 116.711673372721,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Data Center 營收年增：高",
+  "value": 0.0149873280886792,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 Data Center 營收年增：低",
+  "value": 115.844823228075,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 Data Center 營收年增：低",
+  "value": 0.00744873416108005,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 Data Center 營收年增：高",
+  "value": 113.70353924419,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 Data Center 營收年增：高",
+  "value": -0.0111730201731398,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2029 Data Center 營收年增：低",
+  "value": 115.03856271754,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2029 Data Center 營收年增：低",
+  "value": 0.000437060198374306,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2029 Data Center 營收年增：高",
+  "value": 114.950644859121,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2029 Data Center 營收年增：高",
+  "value": -0.000327520666840497,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2030 Data Center 營收年增：低",
+  "value": 114.968346204426,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2030 Data Center 營收年增：低",
+  "value": -0.000173580271201401,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2030 Data Center 營收年增：高",
+  "value": 114.995521074882,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2030 Data Center 營收年增：高",
+  "value": 6.27469817480186e-05,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2031–FY2032 Data Center 營收年增：低",
+  "value": 115.033798807387,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2031–FY2032 Data Center 營收年增：低",
+  "value": 0.000395630679820513,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2031–FY2032 Data Center 營收年增：高",
+  "value": 114.97369535675,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2031–FY2032 Data Center 營收年增：高",
+  "value": -0.00012706117274297,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Marketplace 與其他營收年增：低",
+  "value": 114.58815681152,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Marketplace 與其他營收年增：低",
+  "value": -0.0034799112055629,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 Marketplace 與其他營收年增：高",
+  "value": 115.674271388641,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 Marketplace 與其他營收年增：高",
+  "value": 0.00596552386338445,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起 Marketplace 與其他營收年增：低",
+  "value": 114.470103027916,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起 Marketplace 與其他營收年增：低",
+  "value": -0.00450657024427215,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起 Marketplace 與其他營收年增：高",
+  "value": 115.589265933851,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起 Marketplace 與其他營收年增：高",
+  "value": 0.00522627082264759,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 營收中按席位計價的占比：低",
+  "value": 115.628202187385,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 營收中按席位計價的占比：低",
+  "value": 0.00556488137288835,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：Cloud 營收中按席位計價的占比：高",
+  "value": 114.568275630144,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Cloud 營收中按席位計價的占比：高",
+  "value": -0.00365280862516915,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 AI 額度與用量計價營收：低",
+  "value": 112.057476702807,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 AI 額度與用量計價營收：低",
+  "value": -0.025488063154399,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 AI 額度與用量計價營收：高",
+  "value": 128.537535652348,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 AI 額度與用量計價營收：高",
+  "value": 0.117831371110933,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：每計價任務：低",
+  "value": 113.92593894355,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每計價任務：低",
+  "value": -0.00923891306887226,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：每計價任務：高",
+  "value": 115.342428226483,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每計價任務：高",
+  "value": 0.00307963768961983,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：任務年增每年減速幅度：低",
+  "value": 116.373575156843,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：任務年增每年減速幅度：低",
+  "value": 0.0120470446118959,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：任務年增每年減速幅度：高",
+  "value": 113.982467799385,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：任務年增每年減速幅度：高",
+  "value": -0.00874730781049626,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
+  "value": 115.460469000061,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
+  "value": 0.0041061835861631,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
+  "value": 113.335735075661,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
+  "value": -0.0143716425515794,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 115.626945045097,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 0.00555394858908831,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：低",
+  "value": 116.454252229845,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：低",
+  "value": 0.0127486557224041,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": 112.05641325756,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": -0.025497311444811,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
+  "value": 114.98830590575,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格是否同步傳導到任務售價：高（價格傳導到售價）",
+  "value": 0.0,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：低",
+  "value": 116.925760149618,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：低",
+  "value": 0.0168491415592811,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：高",
+  "value": 103.939222949599,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：高",
+  "value": -0.0960887532790288,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：內嵌：低",
+  "value": 114.503259626409,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌：低",
+  "value": -0.00421822267508376,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：內嵌：高",
+  "value": 115.715875324761,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌：高",
+  "value": 0.00632733401261909,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：低",
+  "value": 116.146522021748,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
+  "value": 0.0100724687338833,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：高",
+  "value": 102.091144590899,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
+  "value": -0.112160634190247,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 營業成本率：高",
+  "value": 114.98830590575,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 營業成本率：高",
+  "value": 0.0,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：增量非 GAAP 營業利益率：低",
+  "value": 105.722795946056,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
+  "value": -0.0805778456053485,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：增量非 GAAP 營業利益率：高",
+  "value": 120.837788772403,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
+  "value": 0.0508702412873827,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 營業利益率水準調整：低",
+  "value": 107.118392770456,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 營業利益率水準調整：低",
+  "value": -0.0684409868751755,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 營業利益率水準調整：高",
+  "value": 122.858219041044,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 營業利益率水準調整：高",
+  "value": 0.0684409868751736,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收：低",
+  "value": 117.841821165916,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收：低",
+  "value": 0.0248156996286628,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：SBC 舊錨點切換：高",
+  "value": 114.879701965095,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SBC 舊錨點切換：高",
+  "value": -0.000944478134534243,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：非 GAAP 調節其他項：高",
+  "value": 114.314479432347,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非 GAAP 調節其他項：高",
+  "value": -0.00585995652423488,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：折舊與其他攤銷：低",
+  "value": 114.640907599004,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與其他攤銷：低",
+  "value": -0.00302116205652125,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：折舊與其他攤銷：高",
+  "value": 115.227396105551,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與其他攤銷：高",
+  "value": 0.00207925665064468,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：低",
+  "value": 115.140792917452,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：低",
+  "value": 0.00132610886386031,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：高",
+  "value": 114.401817399204,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：高",
+  "value": -0.00510041870715805,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量：低",
+  "value": 111.69422572498,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：低",
+  "value": -0.0286470885436828,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入 ÷ 營收增量：高",
+  "value": 118.274823261303,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入 ÷ 營收增量：高",
+  "value": 0.0285813181580976,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資收益率：低",
+  "value": 114.98830590575,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與投資收益率：低",
+  "value": 0.0,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：現金與投資收益率：高",
+  "value": 114.98830590575,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與投資收益率：高",
+  "value": 0.0,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：回購占自由現金流比例：低",
+  "value": 114.98830590575,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：回購占自由現金流比例：低",
+  "value": 0.0,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：回購占自由現金流比例：高",
+  "value": 114.98830590575,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：回購占自由現金流比例：高",
+  "value": 0.0,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：是否設延伸期 FY2033–FY2037：低",
+  "value": 99.4389681459566,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：是否設延伸期 FY2033–FY2037：低",
+  "value": -0.135225383462371,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點：低",
+  "value": 118.754361044305,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點：低",
+  "value": 0.0327516359936786,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：延伸期終點：高",
+  "value": 111.222250767195,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期終點：高",
+  "value": -0.0327516359936805,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占營收是否向 sbc_term 收斂：低",
+  "value": 102.268791632447,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占營收是否向 sbc_term 收斂：低",
+  "value": -0.110615720208354,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：延伸期 SBC 占比下降部分改發現金薪酬的比例：高",
+  "value": 108.628548769099,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期 SBC 占比下降部分改發現金薪酬的比例：高",
+  "value": -0.0553078601041733,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：延伸期資本支出占營收是否走到終值隱含再投資水準：低",
+  "value": 116.958514837309,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：延伸期資本支出占營收是否走到終值隱含再投資水準：低",
+  "value": 0.0171339938965078,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格與任務售價聯動（價格 2 倍）",
+  "value": 115.855220556126,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格與任務售價聯動（價格 2 倍）",
+  "value": 0.00753915490403401,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：token 價格與任務售價聯動（價格 0.5 倍）",
+  "value": 114.593956211022,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格與任務售價聯動（價格 0.5 倍）",
+  "value": -0.0034294765160845,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
+  "value": 104.16874655899,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
+  "value": -0.0940926928311158,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
+  "value": 115.669859096215,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
+  "value": 0.00592715220122941,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
+  "value": 114.312361797373,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
+  "value": -0.0058783726140913,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：RevDCF 對照案：不設延伸期且不收斂（回到無 G13 口徑）",
+  "value": 99.4389681459566,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RevDCF 對照案：不設延伸期且不收斂（回到無 G13 口徑）",
+  "value": -0.135225383462371,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：G13 讀數：SBC 不收斂且延伸期資本支出不走 c37（兩項同時撤回）",
+  "value": 103.228426624578,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：G13 讀數：SBC 不收斂且延伸期資本支出不走 c37（兩項同時撤回）",
+  "value": -0.102270219467457,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 1.00（同業中位，不加溢價；M3 診斷）",
+  "value": 97.8094238291103,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 1.00（同業中位，不加溢價；M3 診斷）",
+  "value": -0.149396775100943,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：RSU 預期沒收率 10%（v0.1 基準；基準現為 0%）",
+  "value": 115.972726178172,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RSU 預期沒收率 10%（v0.1 基準；基準現為 0%）",
+  "value": 0.0085610468357431,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖1",
+  "label": "敏感度：G3 關卡 4 合併案：FY2027 non-GAAP 營業利益率對齊指引 25.5%＋SBC 占比",
+  "value": 109.475668699612,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "圖3",
+  "label": "敏感度相對基準：G3 關卡 4 合併案：FY2027 non-GAAP 營業利益率對齊指引 25.5%＋SBC 占比",
+  "value": -0.0479408507040405,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 119.36850985100187,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：現價（美元）",
+  "value": 127.690002,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：支持現價所需的評價日每股價值（美元）",
+  "value": 112.69274855183,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：評價股數（百萬股）",
+  "value": 275.047476,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：淨現金（US$M；含策略性投資）",
+  "value": 313.206,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：支持現價所需的企業價值 EV（US$M）",
+  "value": 30682.6500526836,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：模型企業價值 EV（情境 B）",
+  "value": 15034.1833998652,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：現價所需 EV 為模型的倍數",
+  "value": 2.04085910332573,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：模型：情境 B 評價日每股價值（美元）",
+  "value": 55.7990555778278,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：增量非 GAAP 營業利益率（inc_m；營收每增 1 美元的營業利益增量）",
+  "value": 0.6148823889373722,
+  "source": "RevDCF!B17"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：對應的 FY2027 非 GAAP 營業利益率",
+  "value": 0.31404470777319,
+  "source": "RevDCF!B18"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：折現率（WACC；以 wacc_adj 調整）",
+  "value": 0.0831328067544969,
+  "source": "RevDCF!B19"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：對應的 wacc_adj",
+  "value": -0.02317344780748372,
+  "source": "RevDCF!B20"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 每股價值（目標時點；Comparable 主腿 P/S，美元）",
+  "value": 127.690002,
+  "source": "RevDCF!B25"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：隱含 P/S（現價 ÷ 目標時點每股 TTM 營收；倍）",
+  "value": 4.41106487123539,
+  "source": "RevDCF!B26"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表4",
+  "label": "RevDCF：加權（DCF 不變）：支持現價所需的 Comparable 每股價值（情境加權；美元）",
+  "value": 189.669793127629,
+  "source": "RevDCF!B27"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 4358.603,
+  "source": "PL!C48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 5215.304,
+  "source": "PL!D48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2026A",
+  "value": 6572.308,
+  "source": "PL!E48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 7649.69419,
+  "source": "PL!F48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 8316.2703632025,
+  "source": "PL!G48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 8908.73184107163,
+  "source": "PL!H48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 9690.81280532405,
+  "source": "PL!I48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 10881.3982901236,
+  "source": "PL!J48"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.81565308884521,
+  "source": "PL!C56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.828418247526894,
+  "source": "PL!D56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.848328775827304,
+  "source": "PL!E56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.854409690449632,
+  "source": "PL!F56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.854727572403808,
+  "source": "PL!G56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.855066324925473,
+  "source": "PL!H56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.855426452866535,
+  "source": "PL!I56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.856543329720139,
+  "source": "PL!J56"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": -117.077,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": -130.392,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 10.355,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 372.113465313914,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 490.309108364262,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 620.451435461427,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 769.671978041159,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 1023.37919083993,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": -0.0268611295867047,
+  "source": "PL!C59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": -0.0250018023877419,
+  "source": "PL!D59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.00157555001987125,
+  "source": "PL!E59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0486442276085175,
+  "source": "PL!F59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0589578124508509,
+  "source": "PL!G59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0696453150156547,
+  "source": "PL!H59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0794228506424463,
+  "source": "PL!I59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0940485003447389,
+  "source": "PL!J59"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": -300.519,
+  "source": "PL!C63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": -256.687,
+  "source": "PL!D63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026A",
+  "value": -53.828,
+  "source": "PL!E63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 273.043194598575,
+  "source": "PL!F63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 359.887162676839,
+  "source": "PL!G63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 458.795331270685,
+  "source": "PL!H63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 572.202943631281,
+  "source": "PL!I63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 765.02042535835,
+  "source": "PL!J63"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2024A",
+  "value": -1.15970949280871,
+  "source": "PL!C65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2025A",
+  "value": -0.980518513142364,
+  "source": "PL!D65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2026A",
+  "value": -0.206901058182755,
+  "source": "PL!E65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2027",
+  "value": 1.06971262487389,
+  "source": "PL!F65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2028",
+  "value": 1.4283641342211,
+  "source": "PL!G65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2029",
+  "value": 1.8459960272892,
+  "source": "PL!H65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2030",
+  "value": 2.33596983525847,
+  "source": "PL!I65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2031",
+  "value": 3.17394906884638,
+  "source": "PL!J65"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（FY2026 營收 ×（1＋13.75%）） 模型",
+  "value": 7649.69419,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（FY2026 營收 ×（1＋13.75%）） 對照",
+  "value": 7476.00035,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（FY2026 營收 ×（1＋13.75%）） 說明",
+  "value": "高於對照 2.3%；指引總營收年增約 13.75%（Q4 FY2026 新聞稿為約 13.0%）；公司指引歷來低於實績（FY2027 第 1 季指引 1,705–1,715 對實績 1,772.15）",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Cloud 營收（US$M） 模型",
+  "value": 5621.49629,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Cloud 營收（US$M） 對照",
+  "value": 5557.39002,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Cloud 營收（US$M） 說明",
+  "value": "高於對照 1.2%；指引 Cloud 年增約 26%（含 DX、Browser Company 併購與 Data Center 遷移貢獻）",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Data Center 營收（US$M） 模型",
+  "value": 1647.8469,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Data Center 營收（US$M） 對照",
+  "value": 1537.99044,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Data Center 營收（US$M） 說明",
+  "value": "高於對照 7.1%；指引約 −16%；第 1 季優於指引約 33 百萬美元，公司稱為 ASC 606 提前認列（Interested-party）",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Marketplace 與其他營收（US$M） 模型",
+  "value": 380.351,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Marketplace 與其他營收（US$M） 對照",
+  "value": 380.351,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 Marketplace 與其他營收（US$M） 說明",
+  "value": "低於對照 0.0%；指引約 15%",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 非 GAAP 營業利益率 模型",
+  "value": 0.297541412747705,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 非 GAAP 營業利益率 對照",
+  "value": 0.255,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 非 GAAP 營業利益率 說明",
+  "value": "高於對照 4.25 個百分點（相對差距 +16.7%）；指引約 25.5%；FY2027 第 1 季實績 32.5%、第 2 季指引約 26%；模型取近四季水準與指引之間（m_adj 基準 −4 個百分點，Assumed）",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 GAAP 營業利益率 模型",
+  "value": 0.0486442276085175,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 GAAP 營業利益率 對照",
+  "value": 0.05,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 GAAP 營業利益率 說明",
+  "value": "低於對照 0.14 個百分點（相對差距 -2.7%）；指引約 5.0%",
+  "source": "Recon!E10"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 第 1 季營收（US$M）：實績 vs 前次指引中點 模型",
+  "value": 1772.15,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 第 1 季營收（US$M）：實績 vs 前次指引中點 對照",
+  "value": 1710.0,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 第 1 季營收（US$M）：實績 vs 前次指引中點 說明",
+  "value": "高於對照 3.6%；實績對前次指引（Q4 FY2026 新聞稿 1,705–1,715）：指引偏低的證據，只有一季",
+  "source": "Recon!E11"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 模型",
+  "value": 7649.69419,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 對照",
+  "value": 7490.0,
+  "source": "Recon!C12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 說明",
+  "value": "高於對照 2.1%；StockAnalysis 預測頁（頁面日 2026-11-19，32 位）；只作對照",
+  "source": "Recon!E12"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 模型",
+  "value": 114.98830590575,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 對照",
+  "value": 218.48,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 說明",
+  "value": "低於對照 47.4%；StockAnalysis 34 位（頁面標示 2026-12-06）；只作對照",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 第 1 季實績非 GAAP 營業利益率／前次第 1 季指引 模型",
+  "value": 0.324926783850126,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表8",
+  "label": "FY2027 第 1 季實績非 GAAP 營業利益率／前次第 1 季指引 對照",
+  "value": 0.285,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "Atlassian",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 79.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]
