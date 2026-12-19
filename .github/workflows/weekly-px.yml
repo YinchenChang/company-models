@@ -133,7 +133,7 @@ jobs:
           path: markets/prices/
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'   # 智譜的 HTML 用 pycel 1.0b30（與 zhipu-parity 同版本）
+          python-version: '3.12'   # 建置程式用到 3.12 的 f-string 寫法（3.11 會 SyntaxError，12-19 排程失敗）；pycel 1.0b30 在 3.12 可裝
       - name: 安裝
         run: |
           pip install -q openpyxl numpy pyyaml pycel==1.0b30 python-docx beautifulsoup4
