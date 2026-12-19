@@ -7,7 +7,7 @@ cons_rev27,43.3,US$B,Interested-party,,,Yahoo 共識 2027-12 期：營收 43.30B
 cons_eps27,3.729,US$,Interested-party,,,Yahoo 共識 2027-12 期：EPS 3.729,,共識 FY2027 EPS（Yahoo；口徑待核）,,
 tp_w_dcf,0.5,權重,Assumed,0.3,0.7,Andy 2026-10-25：DCF／Comparable 各半,,目標價中 DCF 的權重；其餘為 Comparable,,
 pe_adj,0.0,x,Assumed,-2.0,2.0,Sens：同業中位數 −2／＋2 倍,,同業前瞻 P/E 中位數的調整（Sens 用；基準 0）,,
-wif_k,1.0,x,Assumed,0.8,1.2,Wattonomics v0.4.0 快照（sha 8932d44d）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁,,Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）,,source
+wif_k,1.0,x,Assumed,0.8,1.2,Wattonomics v0.4.1 快照（sha 28b6f6dd）WIF_Spend_fac_dist＋WIF_Spend_fac_ups；Wat 頁,,Wattonomics 設施支出（配電＋UPS）係數（1＝直接採用快照；Sens 低／高）,,source
 dc25_pct,0.14,%,Assumed,0.1,0.18,ABB 只說資料中心訂單（Q3 2026 起「三位數增長」），不揭露營收；比例為本模型假設,,FY2025 資料中心占 Electrification 營收（ABB 不揭露；本模型假設）,,
 dc26_pct,0.22,%,Assumed,0.17,0.27,同上；Electrification 9M 2026 營收 +20%、訂單 +60%（Q3 2026 新聞稿）,,FY2026E 資料中心占 Electrification 營收（本模型假設）,,
 shr27,0.075,%,Assumed,0.06,0.09,FY2025 隱含份額約 8%、FY2026E 約 7%（PL 頁：資料中心營收 ÷ Wattonomics 配電＋UPS 支出，Derived）,,ABB 占 Wattonomics 配電＋UPS 設施支出的份額：FY2027,,

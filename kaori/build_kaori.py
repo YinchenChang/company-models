@@ -1,7 +1,7 @@
 # 高力熱處理（8996.TW）個股模型 v0.1.1（2026-12-16；v0.1.0＝2026-12-07 新建；AI 供應鏈：電源與散熱，機櫃外液冷＋現場發電燃料電池熱組件）
 # 用法：python3 kaori/build_kaori.py raw.xlsx ；再以 LibreOffice headless 重算（LO_PROFILE=/tmp/lo_kaori）
 # 會計年度＝日曆年，FY(t)＝CY(t)。金額：十億新台幣（NT$B）；EPS：新台幣；股數：十億股。口徑：IFRS 合併，歸屬母公司淨利（非控制權益 < 1%，以合併稅後淨利近似）。
-# 產業變數：液冷（基準以機櫃外 CDU／浸沒槽／熱交換計）讀 Wattonomics v0.4.0 的 WIF_Spend_fac_cool；燃料電池（Bloom Energy SOFC Hot Box）讀 Wattonomics v0.4.0 的 WIF_Spend_self_gen（自建發電）。
+# 產業變數：液冷（基準以機櫃外 CDU／浸沒槽／熱交換計）讀 Wattonomics v0.4.1 的 WIF_Spend_fac_cool；燃料電池（Bloom Energy SOFC Hot Box）讀 Wattonomics v0.4.1 的 WIF_Spend_self_gen（自建發電）。
 # 分層：高力液冷產品線同時有機櫃內（In-Rack CDU、機架分歧管）與機櫃外（In-Row CDU、浸沒、後門熱交換器），營收拆分未揭露；基準讀 Wattonomics 機櫃外設施冷卻（機櫃內占比 lc_in 基準 0，區間 0–30%，機櫃內部分讀 Siliconomics AI 液冷市場成長）。板式熱交換器與其他無上游基準，為個股 [Assumed]。
 # 環境變數：KAORI_OVERRIDE="鍵=@lo;鍵=@hi;鍵=數值"（敏感度整本重算用）；KAORI_ROWMAP=路徑（輸出列位置供 gen_html_json.py）；KAORI_SENS_RUN=1（略過業務主因表）。
 import sys, os, json, glob, csv, hashlib
@@ -17,7 +17,7 @@ import fcff_dcf as FD
 import reader as SIL   # Siliconomics 快照（唯讀；只讀 AI 液冷市場成長）
 import relative_multiple as RMX
 
-VER, BUILT = "0.1.1", "2026-12-16"
+VER, BUILT = "0.1.2", "2026-12-19"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -30,12 +30,12 @@ OVR = {}
 for part in filter(None, os.environ.get("KAORI_OVERRIDE", "").split(";")):
     k, v = part.split("=", 1); OVR[k] = v
 
-# ---------------- 外部資料（唯讀）：Wattonomics 快照 v0.4.0；價格檔 ----------------
-WF = os.path.join(ROOT, "wattonomics", "data", "wattonomics_snapshot_v0.4.0.json")
+# ---------------- 外部資料（唯讀）：Wattonomics 快照 v0.4.1；價格檔 ----------------
+WF = os.path.join(ROOT, "wattonomics", "data", "wattonomics_snapshot_v0.4.1.json")
 WS = json.load(open(WF, encoding="utf-8"))
 WN = WS["names"]; WSHA = WS["source"]["sha256"]
-assert WS["source"]["version"] == "v0.4.0", WS["source"]
-assert open(os.path.join(ROOT, "wattonomics", "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip() == "wattonomics_snapshot_v0.4.0.json"
+assert WS["source"]["version"] == "v0.4.1", WS["source"]
+assert open(os.path.join(ROOT, "wattonomics", "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip() == "wattonomics_snapshot_v0.4.1.json"
 LIQ = SIL.NAMES["SIF_LiqMkt_Base"]   # AI 液冷市場（機櫃內；US$B）2026–2029
 assert len(LIQ) == 4 and SIL.NAMES["SIF_LiqPen_Base"][0] == 0.55, LIQ
 SILV = SIL.VERSION
@@ -61,7 +61,7 @@ PX = px_of("8996.TW"); PX1204 = px_of("8996.TW", "2026-12-04")
 assert PX == 923.0 and PX1204 == 1305.0, (PX, PX1204)
 PXP = {tk: px_of(tk) for tk in ("3324.TWO", "3017.TW", "3653.TW", "6805.TW", "2308.TW", "VRT", "BE", "ALFA.ST")}
 CLOSES = "工作單 20261207_新增兩家；Yahoo Finance 日線收盤 2026-11-20（markets/invest_map/data/closes_extra_20261207_new2.csv；幣別欄空白，視為新台幣）。12-04 收盤 1,305（兩週 +41%）只作 README 註記，不進估值"
-WATT = f"Wattonomics 快照 v0.4.0（wattonomics/data/wattonomics_snapshot_v0.4.0.json，sha256 {WSHA[:12]}…）"
+WATT = f"Wattonomics 快照 v0.4.1（wattonomics/data/wattonomics_snapshot_v0.4.1.json，sha256 {WSHA[:12]}…）"
 INC_SELL = "賣方與資料商報價；與公司或承銷無直接關係，但賣方有評等與覆蓋誘因"
 INC_MGMT = "公司管理層說法或指引：有行銷與維持股價的誘因，且說法偏正面"
 INC_MEDIA = "財經媒體與部落格轉述公司說法或券商報告：二手來源，有流量誘因，原文未全文讀取"
@@ -99,7 +99,7 @@ def inp(key, item, unit, lo, base, hi, tag, s1, s2="—", inc=None):
         assert base is not None, (key, v)
     rows.append((key, item, unit, lo, base, hi, tag, s1, s2, inc))
 
-sec("A. 上游市場（讀 Wattonomics v0.4.0；單位 US$B；機櫃外設施冷卻、自建發電）")
+sec("A. 上游市場（讀 Wattonomics v0.4.1；單位 US$B；機櫃外設施冷卻、自建發電）")
 for y in (2025, 2026, 2027, 2028, 2029):
     inp(f"mk_cool_{y % 100}", f"機房設施支出：冷卻（CDU、冰水機、CRAH 等；機櫃外）{y}", "US$B", None, WN[f"WIF_Spend_fac_cool_{y}"], None, "Derived",
         f"{WATT}：names.WIF_Spend_fac_cool_{y}", "邊界：機櫃內（冷板、機櫃內歧管）屬 IT 端、不計入；機櫃外冷卻屬設施端。高力液冷（CDU、浸沒槽、熱交換）歸此市場" if y == 2025 else "同上")
@@ -331,7 +331,7 @@ HS.cell(19, 1, "FY2025 稅後淨利 8.295 億元（公司董事會決議稿：8.
 HS.column_dimensions["A"].width = 40; HS.column_dimensions["F"].width = 90
 # ---------------- Units：上游市場與份額 ----------------
 UN = wb.create_sheet("Units")
-UN["A1"] = "Units — 上游市場（Wattonomics v0.4.0，US$B）與高力份額（本專案推導；份額＝高力該產品線營收 ÷ 市場，Derived）"
+UN["A1"] = "Units — 上游市場（Wattonomics v0.4.1，US$B）與高力份額（本專案推導；份額＝高力該產品線營收 ÷ 市場，Derived）"
 UN["A2"] = ("邊界：Wattonomics 設施冷卻只含機櫃外（CDU、冰水機、CRAH、浸沒槽、熱交換）；機櫃內（冷板、機櫃內歧管）屬 IT 端。高力液冷產品線兩者都有（機櫃內：In-Rack CDU、機架分歧管；機櫃外：In-Row CDU、浸沒、後門熱交換器；工商時報 2024-06、Computex 2025），營收拆分未揭露：未找到。"
             "基準把液冷營收全數讀機櫃外設施冷卻市場（lc_in＝0）；機櫃內占比 lc_in（Assumed，0–30%）的部分改讀 Siliconomics AI 液冷市場成長指數（下列 mk_liq）。Siliconomics 市占表的殘差已含高力，份額不寫回上游。"
             "燃料電池讀 Wattonomics 的自建發電設備支出（不分技術別）；份額是「高力 Hot Box 營收 ÷ 全部自建發電設備支出」，只是校準比例，不代表高力供應整個自建發電市場。"

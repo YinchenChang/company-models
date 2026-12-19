@@ -229,6 +229,12 @@ def coord(wb, C):
     W = json.load(open(os.path.join(C["HERE"], "data", "wattonomics_c0_v0.3.2.json"), encoding="utf-8"))
     WN, WR, WS = W["names"], W["rows"], W["source"]
     TR = json.load(open(os.path.join(C["HERE"], "data", "wattonomics_trace_v0.3.2.json"), encoding="utf-8"))
+    # v0.6.1 r1：反向讀取（Wattonomics 讀入的本模型寫回值）改讀 Wattonomics 現行快照的摘錄（extract_wattonomics_c0.py 不帶參數；
+    # 檔名依 wattonomics/data/CURRENT_SNAPSHOT 的版本）；C0 對帳列與追公式仍讀 v0.3.2（與追公式傾印同一版，另案換）
+    _wcur = open(os.path.join(os.path.dirname(C["HERE"]), "wattonomics", "data", "CURRENT_SNAPSHOT"), encoding="utf-8").read().strip()
+    WB_ = json.load(open(os.path.join(C["HERE"], "data", "wattonomics_c0_" + _wcur.replace("wattonomics_snapshot_", "").replace(".json", "") + ".json"), encoding="utf-8"))
+    WRB, WSB = WB_["rows"], WB_["source"]
+    WVB = f"Wattonomics {WSB['version']}（{WSB['file']}，sha256 {WSB['sha256'][:8]}；快照 {WSB['snapshot']}）"
     TRV = {x["cell"]: x["value"] for x in TR["rows"]}
     WV = f"Wattonomics {WS['version']}（{WS['file']}，sha256 {WS['sha256'][:8]}；快照 {WS['snapshot']}）"
     TKSRC = f"Tokenomics {TKV}（{TKS['source']['file']}，master {TKS['source']['commit'][:7]}；快照 oracle/data/tokenomics_snapshot_{TKV}.json）"
@@ -307,17 +313,17 @@ def coord(wb, C):
     wrows["obs"] = f1("In 列 obs_orcl｜Oracle 已連網 MW-IT（FY27Q1 末，2026-08-31）", "2026", WR["obs_orcl"]["values"][1], f"=Thesis!C{TB['conn']}", "MW-IT", WV,
                       "＝FY26 末 1,835＋Q1 交付 850 ÷ 1.2（Derived；換算係數為假設）；本模型 Thesis 頁 Q1 末已連網 MW 同值（同源）；追公式顯示 obs_orcl 不在 2026 年資本支出與 GW 的有效路徑上", "#,##0")
     r += 1
-    ws.cell(r, 1, "反向讀取：Wattonomics 讀入本模型寫回的資本支出（In 頁 gcap_orcl、gcapai_orcl、gnai_orcl；快照值 vs 本模型情境 B 現值；同源，不判定）").font = BOLD; r += 1
+    ws.cell(r, 1, f"反向讀取：Wattonomics 讀入本模型寫回的資本支出（In 頁 gcap_orcl、gcapai_orcl、gnai_orcl；Wattonomics 現行快照 {WSB['version']} 值 vs 本模型情境 B 現值；同源，不判定）").font = BOLD; r += 1
     CB = C["CR"]["B"]
     rb0 = r
     for key, nm_, crow in (("gcap_orcl", "資本支出合計", CB["cx"]), ("gcapai_orcl", "AI 資本支出", CB["cxai"]), ("gnai_orcl", "非 AI 資本支出", CB["cxna"])):
-        vals = WR[key]["values"]
+        vals = WRB[key]["values"]
         for i, v in enumerate(vals):
             if v is None:
                 continue
             yr = 2023 + i
             col = "CDEFGHI"[yr - 2026]
-            f1(f"In 列 {key}｜{nm_}", f"FY{yr}", v, f"=CF!{col}{crow}", "US$B", WV, "Wattonomics 讀入的本模型寫回值（v0.4.2 版寫回）vs 本模型 CF 頁情境 B 現值", "0.000")
+            f1(f"In 列 {key}｜{nm_}", f"FY{yr}", v, f"=CF!{col}{crow}", "US$B", WVB, "Wattonomics 讀入的本模型寫回值 vs 本模型 CF 頁情境 B 現值（寫回版本見 Wattonomics In 列說明）", "0.000")
     rb1 = r - 1
     ws.cell(r, 1, "反向讀取核對：Σ|本模型現值 − Wattonomics 讀入值|（應為 0；不為 0 代表寫回值已過期，需走對帳單）")
     ws.cell(r, 4, f"=SUMPRODUCT(ABS(D{rb0}:D{rb1}-C{rb0}:C{rb1}))").number_format = "0.000000"; rbc = r
