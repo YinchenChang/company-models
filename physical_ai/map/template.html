@@ -39,6 +39,7 @@
 .chip.nm{border-style:dashed}
 .leg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .xbadge{font-family:var(--f-mono);font-size:10px;color:var(--brass);border:1px solid var(--brass);padding:0 4px;border-radius:2px;margin-left:4px}
+.xbadge.obsb{color:var(--muted);border:1px dashed var(--muted)}
 .v[data-src]{border-bottom:1px dotted var(--faint);cursor:help}
 .kv{display:grid;grid-template-columns:170px minmax(0,1fr);border-top:1px solid var(--rule)}
 .kv dt,.kv dd{padding:8px 10px;border-bottom:1px solid var(--rule);margin:0;font-size:13px}
@@ -96,7 +97,7 @@ const PF=D.profiles||{}, PKEY=D.pkey||{};
 const pfOf=tk=>PF[PKEY[tk]||tk];
 const short=n=>String(n).replace(/（.*$/,"");
 const TIERS=["強力買進","買進","中立","放空","強力放空","收支不足","未估值","未上市"];
-function chip(p){const c=p.val_key||p.seg_key; return `<button class="chip r ${c?"":"nm"}" data-tk="${esc(p.tk)}" title="${esc(p.segname)}｜地位 ${f1(p.score)}"><span class="d ${esc(p.tier)}"></span>${esc(short(p.name))}<span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}</button>`;}
+function chip(p){const c=p.val_key||p.seg_key; return `<button class="chip r ${c?"":"nm"}" data-tk="${esc(p.tk)}" title="${esc(p.segname)}｜地位 ${f1(p.score)}"><span class="d ${esc(p.tier)}"></span>${esc(short(p.name))}<span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}</button>`;}
 function kpis(){const k=[["個股列數",D.meta.n_pos,"含同公司多列"],["有估值",Object.keys(D.valuation).length,`本專案 ${Object.values(D.valuation).filter(v=>v.map==="實體 AI 地圖").length} 家＋跨圖 ${Object.values(D.valuation).filter(v=>v.map!=="實體 AI 地圖").length} 家`],["未上市分部",Object.keys(D.segvals).length,"Waymo、Tesla Robotaxi"],["公司檔案",`${D.meta.n_prof}／${D.meta.n_prof_need}`,"跨圖公司見 AI 算力地圖"]];
   $("#kpis").innerHTML=k.map(x=>`<div class="kpi"><div class="k">${x[0]}</div><div class="v">${x[1]}</div><div class="s">${x[2]}</div></div>`).join("");}
 /* 先講結論（2026-12-17 Nomics 風格）：由資料即時計算 */
@@ -118,7 +119,7 @@ function grpStats(subs){const ps=D.positions.filter(p=>subs.includes(p.seg)); co
 function vLines(){
   const LM=Object.fromEntries(D.lines.map(l=>[l.code,l]));
   let h=`<div class="head"><span class="label">視角 01</span><h2>六條線地圖：五條應用線＋共用零組件、${D.segments.length} 個次產業</h2><p>每列一條線：左欄是線別、關鍵問題與覆蓋家數；右側上方是該線單位經濟模型的重點數字（基準值，下列低～高；滑鼠停在數字上看出處），下方每格一個次產業與公司。有個股模型者標評等色；點任何公司看公司檔案與估值。第 6 線共用零組件依功能再分 6A–6D。</p></div>
-  <div class="legend">${TIERS.map(t=>`<span><i class="d ${t} leg-dot"></i>${t}</span>`).join("")}<span><span class="xbadge">跨圖</span>主圖為 AI 算力地圖</span><span>虛線框：未建個股模型</span></div>`;
+  <div class="legend">${TIERS.map(t=>`<span><i class="d ${t} leg-dot"></i>${t}</span>`).join("")}<span><span class="xbadge">跨圖</span>主圖為 AI 算力地圖</span><span><span class="xbadge obsb">觀察</span>觀察名單：停止每週換價與季報滾入</span><span>虛線框：未建個股模型</span></div>`;
   let six=false;
   for(const g of G){
     if(g.line==="6"&&!six){six=true; const subs6=G.filter(x=>x.line==="6").flatMap(x=>x.subs); const [nc,nm]=grpStats(subs6);
@@ -134,7 +135,7 @@ function vPosition(){
   const rows=D.positions.filter(p=>posFilter==="全部"||p.grp===posFilter).sort((a,b)=>a.rank-b.rank||b.score-a.score);
   $("#v-position").innerHTML=`<div class="head"><span class="label">視角 02</span><h2>產業地位</h2><p>地位分數＝0.40 × 不可替代性＋0.35 × 市場位置＋0.25 × 價值鏈分量（零組件以人形每台 BOM 占比分級）。同一公司可出現在多個次產業，排名以列計。</p></div>
   <div class="filters">${opts.map(l=>`<button class="fbtn" data-f="${l}" aria-pressed="${l===posFilter}">${l==="全部"?"全部（"+D.positions.length+"）":"線 "+l}</button>`).join("")}</div>
-  <div class="panel tbl"><table><thead><tr><th class="n">排名</th><th>公司</th><th>線</th><th>次產業</th><th class="n">地位分數</th><th>依據</th><th>分級</th></tr></thead><tbody>${rows.map(p=>`<tr><td class="n mono">${p.rank}</td><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(p.name)}</b></button><span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}<span class="s">${esc(p.mkt)}${p.asia?"｜亞太掛牌":""}</span></td><td class="mono">${esc(p.grp)}</td><td>${esc(p.segname)}</td><td class="n mono">${f1(p.score)}</td><td style="max-width:420px">${esc(p.basis)}</td><td><span class="pill ${esc(p.tier)}">${esc(p.tier)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  <div class="panel tbl"><table><thead><tr><th class="n">排名</th><th>公司</th><th>線</th><th>次產業</th><th class="n">地位分數</th><th>依據</th><th>分級</th></tr></thead><tbody>${rows.map(p=>`<tr><td class="n mono">${p.rank}</td><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(p.name)}</b></button><span class="t">${esc(p.tk)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">${esc(p.mkt)}${p.asia?"｜亞太掛牌":""}</span></td><td class="mono">${esc(p.grp)}</td><td>${esc(p.segname)}</td><td class="n mono">${f1(p.score)}</td><td style="max-width:420px">${esc(p.basis)}</td><td><span class="pill ${esc(p.tier)}">${esc(p.tier)}</span></td></tr>`).join("")}</tbody></table></div>`;
   document.querySelectorAll("#v-position .fbtn").forEach(b=>b.onclick=()=>{posFilter=b.dataset.f;vPosition();});}
 /* ---------- 03 可投資性（v0.3：比照 AI 算力地圖：總結 → 地位 × 上檔空間散布圖 → 分級篩選表） ---------- */
 let invFilter="全部";
@@ -174,7 +175,7 @@ function vInvest(){
   const neg=listed.filter(r=>typeof r.v.gate==="number"&&r.v.gate<0);
   const own=listed.filter(r=>!r.p.cross), same=own.filter(r=>r.v.mpd===r.v.close_date);
   const mlink=k=>MD[k]?`<a class="mopen" href="${esc(rUrl(MD[k]))}" target="_blank" rel="noopener">${MD[k].read?"閱讀頁 "+esc(MD[k].read.ver):esc(MD[k].ver)} ↗</a>`:'<span class="stnote">未放上網站</span>';
-  const tr=rows.map(({p,v,key})=>`<tr><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(short(p.name))}</b></button><span class="t">${esc(key)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}<span class="s">線 ${esc(p.grp)}｜地位 ${f1(p.score)}｜主圖：${esc(v.map)}${p.asia?"｜亞太掛牌":""}</span></td>
+  const tr=rows.map(({p,v,key})=>`<tr><td class="co"><button class="linkish" data-tk="${esc(p.tk)}"><b>${esc(short(p.name))}</b></button><span class="t">${esc(key)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}<span class="s">線 ${esc(p.grp)}｜地位 ${f1(p.score)}｜主圖：${esc(v.map)}${p.asia?"｜亞太掛牌":""}</span></td>
    <td><span class="pill ${esc(v.tier)}">${esc(v.tier)}</span></td>
    <td>${typeof v.gate==="number"?V(`<span class="gate ${v.gate>=0?"ok":"no"}">${v.gate>=0?"通過":"入不敷出"}</span>`,v.gate_src):V('<span class="gate ok">依主圖</span>',v.gate_src)}</td>
    <td class="n">${V(num(v.close),v.close_src)}<span class="stnote">${esc(v.ccy)}｜${esc(v.close_date)}</span></td>
@@ -203,7 +204,7 @@ function vProfiles(){
     const seen=new Set(); const list=D.positions.filter(p=>p.grp===g.code).sort((a,b)=>b.score-a.score).filter(p=>{const k=PKEY[p.tk]||p.tk; if(seen.has(k))return false; seen.add(k); return true;});
     h+=`<div class="grp">線 ${esc(g.code)}｜${esc(g.name)}</div><div class="pgrid">${list.map(p=>{const pf=pfOf(p.tk);
       return `<button class="pcard" data-tk="${esc(p.tk)}"><span class="top"><b>${esc(short(p.name))} <span class="t">${esc(PKEY[p.tk]||p.tk)}</span></b><span class="pill ${esc(p.tier)}">${esc(p.tier)}</span></span>
-      <span class="co"><span class="s">${esc(p.segname)} · 地位 ${f1(p.score)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}</span><p>${p.cross?"公司檔案見 AI 算力地圖（主圖）。":(pf?pf.oneliner:"（撰寫中）")}</p></button>`;}).join("")}</div>`;
+      <span class="co"><span class="s">${esc(p.segname)} · 地位 ${f1(p.score)}</span>${p.cross?'<span class="xbadge">跨圖</span>':""}${p.obs?`<span class="xbadge obsb" title="${esc(p.obs)}">觀察</span>`:""}</span><p>${p.cross?"公司檔案見 AI 算力地圖（主圖）。":(pf?pf.oneliner:"（撰寫中）")}</p></button>`;}).join("")}</div>`;
   }
   $("#v-profiles").innerHTML=h;}
 const DT=[["概要",["公司在做什麼","主要產品與營收占比"]],["產業與競爭",["市場定位與產業位置","同業與競爭態勢"]],["客戶與股東",["主要客戶","前十大股東"]],["管理層",["管理層與經營風格"]],["動態與觀察",["近期重大事件","需要觀察的事項"]],["地位與估值","VAL"],["個股模型","MODEL"],["來源",["來源"]]];
@@ -243,7 +244,7 @@ function openDrawer(tk){
   const pf=p.cross?null:pfOf(tk); const m=pf?pf.meta:{}; const v=p.val_key?D.valuation[p.val_key]:null;
   const stats=[["產業位置",`線 ${esc(p.grp)}｜${esc(SEG[p.seg].code)}`],["地位分數",`${f1(p.score)} · 第 ${p.rank} 名`],["分級",`<span class="pill ${esc(p.tier)}">${esc(p.tier)}</span>`],["上檔空間",v?pct(v.up):"—"]];
   const start=pf?0:5;
-  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.segname)} · ${m.listing||esc(p.tk+"｜"+p.mkt)}${p.asia?"｜亞太掛牌":""}</div><h2 id="dname">${esc(short(p.name))}</h2>${p.cross?`<div class="xnote"><span class="xbadge">跨圖</span> 主圖為 AI 算力地圖：公司檔案、目標價與評等以該圖為準。</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
+  $("#drawer").innerHTML=`<div class="dh"><div class="row1"><div><div class="sub">${esc(p.segname)} · ${m.listing||esc(p.tk+"｜"+p.mkt)}${p.asia?"｜亞太掛牌":""}</div><h2 id="dname">${esc(short(p.name))}</h2>${p.obs?`<div class="xnote"><span class="xbadge obsb">觀察</span> ${esc(p.obs)}。閱讀頁與本列保留，評等不再隨每週收盤與新財報更新。</div>`:""}${p.cross?`<div class="xnote"><span class="xbadge">跨圖</span> 主圖為 AI 算力地圖：公司檔案、目標價與評等以該圖為準。</div>`:""}</div><button class="close" id="dclose">關閉 Esc</button></div>
    <div class="one">${pf?pf.oneliner:(p.cross?`<a class="xlink" href="../#profiles">在 AI 算力地圖看公司檔案 ↗</a>`:"公司檔案撰寫中。")}</div>
    ${pf?`<div class="dmeta" style="color:var(--navy-muted)">${["name_full","hq","founded","employees","fiscal_year_end","asof"].filter(k=>m[k]).map(k=>`<span class="mi"><span>${{name_full:"全名",hq:"總部",founded:"成立",employees:"員工",fiscal_year_end:"會計年度結束",asof:"資料日"}[k]}</span><b style="color:var(--navy-ink)">${m[k]}</b></span>`).join("")}</div>`:""}</div>
    <div class="dstats">${stats.map(([k,x])=>`<div><div class="k">${k}</div><div class="v">${x}</div></div>`).join("")}</div>
