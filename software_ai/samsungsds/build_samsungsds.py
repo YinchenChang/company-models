@@ -10,7 +10,7 @@ import facts_samsungsds as FN
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--sens"); ap.add_argument("--kreq"); ap.add_argument("--set", action="append", default=[])
 A = ap.parse_args(); OVR = {k: float(v) for k, v in (s.split("=", 1) for s in A.set)}
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
-VER = "v0.2"; VDATE = "2026-12-03"
+VER = "v0.3"; VDATE = "2026-12-19"
 # G14：市場輸入一律在建置時讀共用資料檔（不寫死）：現價與匯率、rf（software_ai/data/tools/px.py）、同業現價 P/S、歷史相對倍數（方法 v2）
 DATA = os.path.join(HERE, "..", "data")
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(DATA, "tools", "px.py")); PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
@@ -111,12 +111,14 @@ hrow("oi_log", "營業利益：Logistics", "₩B", [None, None, None, G(LO["FY20
      src="FY2025 公司新聞稿 130.0（−6.2%）；FY2024 回推；2Q26＝營業利益率 1.5% × 營收（Derived）；3Q26 39.6（ZDNet 引公司資料）", inc="FY2024／FY2025 為公司新聞稿（Verified 等級，同列混標為 Interested-party 保守）；2Q26、3Q26 為媒體轉述的公司資料，口徑未經查核")
 hrow("oi_it", "營業利益：IT Services（＝合併 − 物流）", "₩B", [None, None, None, G(FN.ANN["oi"][0][3] - LO["FY2024"]), G(FN.ANN["oi"][0][4] - LO["FY2025"]), None, None, None, None, None, G(0.115 * QT["it"][2]), G(FN.Q3_26["it_oi"])], tag="Interested-party",
      src="合併營業利益減物流（Derived）；2Q26＝營業利益率 11.5% × 營收；3Q26 201.4（ZDNet 引公司資料）；1Q26 分部營業利益未找到", inc="同上")
-hsec("D. 2026-06-30 資產負債表與股數（StockAnalysis／S&P Global 季表；2026-09-30 未取得；填在 1H26A 欄）")
+hsec("D. 資產負債表與股數（StockAnalysis／S&P Global 季表）：2026-06-30 填在 1H26A 欄、2026-09-30 填在 3Q26A 欄（v0.3 補；現金＋短期金融商品與總資產已與公司 3Q26 IR 簡報互證）")
 HB = {}
 for k, nm, v, u in [("cash", "現金及約當現金", G(FN.BS26["cash"]), "₩B"), ("sti", "短期金融商品", G(FN.BS26["sti"]), "₩B"), ("lti", "長期金融商品（不計入淨現金）", G(FN.BS26["lti"]), "₩B"),
                     ("lease_c", "租賃負債：流動", G(FN.BS26["lease_cur"]), "₩B"), ("lease_l", "租賃負債：非流動", G(FN.BS26["lease_lt"]), "₩B"), ("ltdebt", "長期借款與公司債帳面（推定即 KKR 可轉債負債成分；無其他有息借款）", G(FN.BS26["ltdebt"]), "₩B"),
                     ("nci", "非控制權益", G(FN.BS26["nci"]), "₩B"), ("eqc", "歸屬母公司權益", G(FN.BS26["eq_common"]), "₩B"), ("sh_out", "流通股數（資料商申報日股數）", FN.BS26["sh_out"], "百萬股"), ("sh_iss", "發行股數", FN.BS26["sh_issued"], "百萬股")]:
-    HB[k] = r; hrow("b_" + k, nm, u, [None] * 6 + [v], "#,##0.0000" if u == "百萬股" else "#,##0.000", "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-06-30）", "")
+    _kk = {"lease_c": "lease_cur", "lease_l": "lease_lt", "eqc": "eq_common", "sh_iss": "sh_issued"}.get(k, k)
+    v3 = FN.BS3Q[_kk] if u == "百萬股" else G(FN.BS3Q[_kk])
+    HB[k] = r; hrow("b_" + k, nm, u, [None] * 6 + [v] + [None] * 4 + [v3], "#,##0.0000" if u == "百萬股" else "#,##0.000", "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-06-30、2026-09-30）；9-30 現金＋短期金融商品 7,279.9 對公司 3Q26 IR 簡報 Cash 7,280", "")
 hsec("E. 可轉換債券（KKR；第 24 回私募，2026-04 發行）與其他公司揭露（Interested-party 為公司或媒體轉述）")
 HO = {}
 for k, nm, v, u, tg, inc in [("cb_face", "可轉債面額", G(FN.CB["face"]), "₩B", "Verified", ""), ("cb_px", "轉換價", FN.CB["conv_px"], "韓元", "Verified", ""), ("cb_sh", "轉換股數", FN.CB["conv_sh"], "百萬股", "Verified", ""),
@@ -134,7 +136,7 @@ for c in HL: HS.column_dimensions[c].width = 12
 def H_(key, col): return f"Hist!${col}${HR[key]}"
 # ===================================== In
 IN["A1"] = "In — 輸入（藍字；基準欄 E 進主模型）。金額 ₩B；每股韓元；股數百萬股；曆年制。標記：Verified／Interested-party／Analogy／Assumed／Derived（Analogy、Assumed 給低／高區間）"
-IN["A2"] = '="資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"；評價日（最近可查證資產負債表日，3Q26 原文未取得）"&TEXT(val_date,"yyyy-mm-dd")&"；目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（股價基準日＋12 個月）。黃底＝判斷題。"'
+IN["A2"] = '="資料截止日 "&TEXT(data_date,"yyyy-mm-dd")&"；股價基準日 "&TEXT(px_date,"yyyy-mm-dd")&"；評價日（最近資產負債表日）"&TEXT(val_date,"yyyy-mm-dd")&"；目標時點 "&TEXT(tp_date,"yyyy-mm-dd")&"（股價基準日＋12 個月）。黃底＝判斷題。"'
 hdr(IN, 3, ["鍵", "項目", "單位", "敏感度低", "基準", "敏感度高", "標記", "來源", "說明", "來源誘因（Interested-party 列）"])
 ROWS = []
 def sec(t): ROWS.append(("sec", t))
@@ -154,27 +156,33 @@ CS = "公司管理層（法說、新聞稿、目標；經媒體轉述）：維�
 sec("A. 日期、現價、股數與資產負債")
 inp("data_date", "資料截止日（最晚輸入：現價 %s 收盤）" % PXS, "日期", None, PXD, None, "Derived", "software_ai/data/px/%s（現價 %s 收盤）；財報實績最新為 3Q26 新聞稿（2026-10-30）" % (PXF, PXS))
 inp("px_date", "股價基準日（現價日）", "日期", None, PXD, None, "Verified", "software_ai/data/px/%s 代號 SAMSUNGSDS（Yahoo Finance 018260.KS 日線收盤，未還原股利；單一來源）" % PXF, "v0.1 現價 201,500（2026-11-27，eToday）；本版改讀全批統一資料檔")
-inp("val_date", "評價日（最近可查證資產負債表日；3Q26 資產負債表原文未取得）", "日期", None, datetime.date(2026, 6, 30), None, "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-06-30）", "照實使用 2026-06-30；3Q26 營收已有，3Q26 現金流以模型 2H26E 涵蓋")
+inp("val_date", "評價日（最近資產負債表日 2026-09-30）", "日期", None, datetime.date(2026, 9, 30), None, "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-09-30）；與公司 3Q26 IR 簡報互證", "v0.2 為 2026-06-30；v0.3 前移一季：DCF 的 2H26E 欄扣除 3Q26 已實現 FCFF（q3_fcff），只折現 4Q26E")
 inp("work_date", "工作日（本版製作日；逾期判斷基準）", "日期", None, datetime.date(2026, 12, 3), None, "Derived", "工作單日期（G14，v0.2）")
 inp("rf_date", "無風險利率資料日（全批統一值）", "日期", None, RFD, None, RFC["tag"], "software_ai/data/%s px.rf(\"KR\")：Trading Economics 南韓 10 年期公債頁（%s）" % (MPF, RFD.isoformat()), "單一來源，非官方收盤（未取得韓國銀行 ECOS 或 KOFIA）", inc="資料商頁面：非官方收盤；單一來源")
 inp("sbc_r", "股票薪酬占營收（DCF 加回對照用）", "%", 0.0, 0.0, 0.01, "Assumed", "Samsung SDS 新聞稿與可取得資料未單列股票薪酬金額（未找到），基準以 0 計；區間 0～1.0%：上限為判斷（無韓國同業揭露可類比；韓國公司股票薪酬普遍小），非觀測值", "只作對照，不進模型；高案（1.0%）的 DCF 加回讀數見 README")
 inp("psg_ref", "PSG 讀數（有效點 7 < 12，不進基準）", "倍", None, _G["psg_reading_ref_only"], None, "Derived", "relmult_hist/out/samsungsds.json psg_reading_ref_only", "只作對照，不進模型")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(px_date,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("px", "現價（%s 收盤，韓元）" % PXS, "韓元", None, PXC["close"], None, "Verified", "software_ai/data/px/%s 代號 SAMSUNGSDS（Yahoo Finance 018260.KS 日線收盤，未還原股利；單一來源）" % PXF, "v0.1 為 201,500（2026-11-27，eToday 與 ETF쇼핑互證）；本版改讀全批統一資料檔")
-inp("sh_out", "流通股數（2026-06-30；資料商申報日股數，封面股數未取得）", "百萬股", None, f"={H_('b_sh_out','I')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）", "G2-4：RSU、選擇權、庫藏股數未找到；發行 77.3778、流通 77.35")
-inp("cash_0", "現金及約當現金（2026-06-30）", "₩B", None, f"={H_('b_cash','I')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）")
-inp("sti_0", "短期金融商品（2026-06-30）", "₩B", None, f"={H_('b_sti','I')}", None, "Verified", "同上")
+inp("sh_out", "流通股數（2026-09-30；資料商申報日股數，封面股數未取得）", "百萬股", None, f"={H_('b_sh_out','N')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）", "G2-4：RSU、選擇權、庫藏股數未找到；發行 77.3778、流通 77.35")
+inp("cash_0", "現金及約當現金（2026-09-30）", "₩B", None, f"={H_('b_cash','N')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）")
+inp("sti_0", "短期金融商品（2026-09-30）", "₩B", None, f"={H_('b_sti','N')}", None, "Verified", "同上")
 inp("sti_k", "短期金融商品計入淨現金的比例（定存與有價證券性質，未逐項核對）", "比例", 0.5, 1, 1, "Assumed", "判斷；StockAnalysis 分類為短期金融商品", "低＝只計一半", judg=True)
-inp("lti_0", "長期金融商品（2026-06-30；組成未取得）", "₩B", None, f"={H_('b_lti','I')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）；組成（長期定存、權益投資、保證金等）未取得")
-inp("lti_k", "長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）", "比例", 0, 0, 1, "Assumed", "判斷；基準不加回：帳列「長期金融商品」組成未取得（DART 附註未能讀取），無法分出非營業資產（可上市權益投資）與營運相關項目（保證金、長期存款）；高＝全額加回 371.6 十億（約 4,800 韓元／股）", "高案只加股權價值，不進 FCFF；組成查明前不進基準", judg=True)
+inp("lti_0", "長期金融商品（2026-09-30；組成未取得）", "₩B", None, f"={H_('b_lti','N')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）；組成（長期定存、權益投資、保證金等）未取得")
+inp("lti_k", "長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）", "比例", 0, 0, 1, "Assumed", "判斷；基準不加回：帳列「長期金融商品」組成未取得（DART 附註未能讀取），無法分出非營業資產（可上市權益投資）與營運相關項目（保證金、長期存款）；高＝全額加回（2026-09-30 為 452.9 十億，約 5,900 韓元／股（÷77.35 百萬股）；6-30 為 371.6、約 4,800）", "高案只加股權價值，不進 FCFF；組成查明前不進基準", judg=True)
 inp("cb_face", "可轉換債面額（KKR；債務本金，未轉換時的債務）", "₩B", None, f"={H_('o_cb_face','I')}", None, "Verified", "媒體引公司公告（스마트투데이、Korea Herald 2026-04）", "2032-04-30 到期、票息 2.5%、六年鎖定、無重設；公告原文未取得")
 inp("cb_px", "可轉債轉換價", "韓元", None, f"={H_('o_cb_px','I')}", None, "Verified", "同上", "基準股價的 118.265%")
 inp("cb_sh", "可轉債轉換股數（面額 ÷ 轉換價）", "百萬股", None, f"={H_('o_cb_sh','I')}", None, "Verified", "同上", "占發行前已發行股數 8.76%")
 inp("cb_cpn", "可轉債票面利率", "%", None, f"={H_('o_cb_cpn','I')}", None, "Verified", "同上")
 inp("conv_on", "可轉債 if-converted 規則（1＝依檢定轉換：價內則股數加轉換股、債務不計；0＝視為債務面額、不加股；2＝一律轉換、不做檢定，Sens 案）", "開關", 0, 1, 1, "Assumed", "DCF 規格第 3 節、G2 第 4 條", "價內檢定：每股價值 > 轉換價才轉換；現價高於轉換價 180,000（現價見 px）", judg=True)
 inp("cv_mkt", "現價下可轉債是否價內（1／0；用於 WACC 權重與 EPS）", "開關", None, "=IF(OR(conv_on=2,AND(conv_on=1,px>cb_px)),1,0)", None, "Derived", "現價與轉換價")
-inp("lease_v", "租賃負債另加（基準 0：租賃成本已在 FCFF 內；高＝2026-06-30 流動＋非流動全額）", "₩B", 0, 0, f"={H_('b_lease_c','I')}+{H_('b_lease_l','I')}", "Assumed", "StockAnalysis 季資產負債表；口徑判斷", "G2-5：營業租賃不計；FCFF 以「折舊攤銷減租賃本金償還」為加回，租賃現金成本已扣；高案＝另加全額租賃負債（上界）", judg=True)
-inp("mi_0", "非控制權益（只扣一次）", "₩B", None, f"={H_('b_nci','I')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-06-30）", "G8：DCF 股權橋與 P/S 主腿各扣一次、不乘倍數")
+inp("lease_v", "租賃負債另加（基準 0：租賃成本已在 FCFF 內；高＝2026-09-30 流動＋非流動全額）", "₩B", 0, 0, f"={H_('b_lease_c','N')}+{H_('b_lease_l','N')}", "Assumed", "StockAnalysis 季資產負債表；口徑判斷", "G2-5：營業租賃不計；FCFF 以「折舊攤銷減租賃本金償還」為加回，租賃現金成本已扣；高案＝另加全額租賃負債（上界）", judg=True)
+inp("mi_0", "非控制權益（只扣一次）", "₩B", None, f"={H_('b_nci','N')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global；2026-09-30）", "G8：DCF 股權橋與 P/S 主腿各扣一次、不乘倍數")
+inp("q3_ocf", "3Q26 營業活動現金流（評價日前已實現）", "₩B", None, G(FN.CF3Q["ocf"]), None, "Verified", "StockAnalysis 季現金流量表（S&P Global；Q3 2026）", "資料商第二來源；DART 未逐格核對")
+inp("q3_cx", "3Q26 資本支出（有形＋無形）", "₩B", None, G(FN.CF3Q["cx_p"] + FN.CF3Q["cx_i"]), None, "Verified", "同上：有形 97.2＋無形 10.6；公司 IR 簡報 3Q26 CAPEX 107（互證）")
+inp("q3_lease", "3Q26 債務償還（無有息借款，視為租賃本金）", "₩B", None, G(FN.CF3Q["lease"]), None, "Verified", "同上", "口徑同 Hist 年度「租賃負債本金償還」")
+inp("q3_nonop", "3Q26 營業外損益（稅前）", "₩B", None, G(FN.Q3_26["nonop"]), None, "Interested-party", "ZDNet 引公司資料 10.3；公司 IR 簡報 10（互證）", "FCFF 為無槓桿口徑，已實現段扣除稅後營業外損益", inc=CS)
+inp("q3_fcff", "3Q26 已實現 FCFF（模型口徑：營業現金流 − 資本支出 − 租賃本金 − 稅後營業外損益）", "₩B", None, "=q3_ocf-q3_cx-q3_lease-q3_nonop*(1-tax)", None, "Derived", "上列四項", "DCF 2H26E 欄＝模型 2H26E FCFF − 本值（評價日 2026-09-30 之前的現金流已在期末現金內，不重複計入）")
+inp("q3_fcf", "3Q26 已實現自由現金流（公司口徑：營業現金流 − 資本支出 − 租賃本金）", "₩B", None, "=q3_ocf-q3_cx-q3_lease", None, "Derived", "上列三項", "CF 頁期末現金自 2026-09-30 起滾動時扣除")
 inp("fx", "美元兌韓元（%s 收盤；用於把 Tokenomics 美元推論成本換成韓元）" % PXS, "韓元", 1300, FXC["rate"], 1600, "Verified", "software_ai/data/px/%s 代號 FX_USDKRW（Yahoo Finance）；v0.1 為 1,450（Assumed，當時未找到收盤匯率）" % PXF, "推論成本占比極小；低高區間 1,300～1,600 沿用（Assumed）")
 sec("B. 營收：AI 前基準（SI＋ITO 人力計價、雲端基線、物流轉手）與 AI 資料中心")
 inp("h2_pers", "4Q26E 年增相對 3Q26 年增的延續比例（各產品線）", "比例", 0.4, 0.75, 1.0, "Assumed", "判斷；3Q26 年增 SI＋ITO −3.9%、Cloud +18.0%、Logistics +16.5%（Hist Derived）", "Recon 顯示 4Q26E 與公司口頭說法的差距，不用說法反推", judg=True)
@@ -262,13 +270,13 @@ for row in ROWS:
 for col, w in zip("ABCDEFGHIJ", [14, 70, 10, 10, 11, 10, 16, 80, 70, 50]): IN.column_dimensions[col].width = w
 IN.freeze_panes = "D4"
 # ===================================== Q（四季）
-Q["A1"] = "Q — 最近四季（₩B）。4Q25 為 FY2025 減前三季（分部）或公司新聞稿；3Q26 歸屬母公司淨利未找到；季淨利含非控制權益者取資料商（AlphaSquare）。"
+Q["A1"] = "Q — 最近四季（₩B）。4Q25 為 FY2025 減前三季（分部）或公司新聞稿；3Q26 歸屬母公司淨利 176.5（資料商；公司 IR 簡報 177）；季淨利含非控制權益者取資料商（AlphaSquare）。"
 Q["A2"] = "核對：4 季合計＝TTM（營收：FY2025＋1H26＋3Q26−1H25−3Q25；3Q25 為 Derived，故為算術核對）。"
 hdr(Q, 3, ["項目", "單位", "4Q25", "1Q26", "2Q26", "3Q26", "標記", "來源", "來源誘因"])
 QR = {}
 for i, (nm, k, v, tg) in enumerate([("營收", "rev", [G(x) for x in QT["rev"]], "Verified"), ("營業利益（1Q26 含退休給付準備金一次性 112.0）", "oi", [G(x) for x in QT["oi"]], "Verified"),
                                     ("IT Services 營收", "it", [G(x) for x in QT["it"]], "Verified"), ("其中 Cloud 營收", "cloud", [G(x) for x in QT["cloud"]], "Verified"), ("Logistics 營收", "log", [G(x) for x in QT["log"]], "Verified"),
-                                    ("當期淨利（含非控制權益）", "nit", [G(x) for x in QT["nit"]], "Verified"), ("歸屬母公司淨利（3Q26 原文未取得）", "ni", [G(x) for x in QT["ni"]], "Verified")]):
+                                    ("當期淨利（含非控制權益）", "nit", [G(x) for x in QT["nit"]], "Verified"), ("歸屬母公司淨利", "ni", [G(x) for x in QT["ni"]], "Verified")]):
     rr = 4 + i; QR[k] = rr; Q.cell(rr, 1, nm); Q.cell(rr, 2, "₩B")
     for j, x in enumerate(v):
         c = Q.cell(rr, 3 + j, x if x is not None else "未找到"); c.font = BLUE; c.number_format = "#,##0.000"
@@ -445,7 +453,7 @@ isr("k3", "稅前 − 所得稅 − 非控制權益 − 淨利（FY2023A–FY202
 PR["IS"] = IS
 # ===================================== CF
 widths(CF)
-CF["A1"] = "CF — 現金流與收支關卡（₩B；三情境）。自由現金流＝當期利益＋折舊攤銷（扣租賃本金償還後）＋AI 資料中心折舊 − 資本支出（現金，含 AI 資料中心自有部分）− 營運資金增加；租賃現金成本視為營業費用，淨債務不另加租賃（G2-5）。起點＝2026-06-30 現金與短期金融商品，2H26E 為第一欄。"
+CF["A1"] = "CF — 現金流與收支關卡（₩B；三情境）。自由現金流＝當期利益＋折舊攤銷（扣租賃本金償還後）＋AI 資料中心折舊 − 資本支出（現金，含 AI 資料中心自有部分）− 營運資金增加；租賃現金成本視為營業費用，淨債務不另加租賃（G2-5）。起點＝2026-09-30 現金與短期金融商品（2H26E 欄扣 3Q26 已實現自由現金流），2H26E 為第一欄。"
 r = 4; CR = {}
 for X_ in "ABC":
     head(CF, r, f"情境 {X_}" + ("（基準）" if X_ == "B" else "")); r += 1; Rr = {}; p_ = PR[X_]; E = SC[X_]
@@ -461,8 +469,8 @@ for X_ in "ABC":
     cr("fcf", "自由現金流（租賃作營業成本口徑）", lambda c: f"={c}{Rr['ni']}+{c}{Rr['da']}-{c}{Rr['cx']}-{c}{Rr['wc']}", bold=True)
     cr("div", "股利（2H26E：FY2026 股利於 2027 春支付，現金流在 FY2027 欄；此欄為 0）", lambda c: ("=0" if c == "G" else f"=payout*PL!{prv(c)}{p_['ni']}"))
     cr("fcfd", "自由現金流扣股利", lambda c: f"={c}{Rr['fcf']}-{c}{Rr['div']}", bold=True)
-    cr("cend", "期末現金與短期金融商品（自 2026-06-30 滾動；債務持平）", lambda c: (f"=cash_0+sti_k*sti_0+G{Rr['fcfd']}" if c == "G" else f"={'G' if c=='I' else chr(ord(c)-1)}{r}+{c}{Rr['fcfd']}"))
-    cr("nc", "淨現金（現金＋短期金融商品 − 可轉債面額（未轉換時）；2026-06-30 起）", lambda c: f"={c}{Rr['cend']}-IF(cv_mkt=1,0,cb_face)")
+    cr("cend", "期末現金與短期金融商品（自 2026-09-30 滾動，2H26E 扣 3Q26 已實現 q3_fcf；債務持平）", lambda c: (f"=cash_0+sti_k*sti_0+G{Rr['fcfd']}-IF(val_date>=DATE(2026,9,30),q3_fcf,0)" if c == "G" else f"={'G' if c=='I' else chr(ord(c)-1)}{r}+{c}{Rr['fcfd']}"))
+    cr("nc", "淨現金（現金＋短期金融商品 − 可轉債面額（未轉換時）；2026-09-30 起）", lambda c: f"={c}{Rr['cend']}-IF(cv_mkt=1,0,cb_face)")
     CR[X_] = Rr; r += 1
 GATE = r
 CF.cell(r, 1, "收支關卡：FY2027E–FY2031E 自由現金流扣股利合計（A／B／C，₩B）").font = BOLD
@@ -473,7 +481,7 @@ for j, X_ in enumerate("ABC"): CF.cell(r, 2 + j, f"=MIN(G{CR[X_]['cend']}:M{CR[X
 GATE_MIN = r; r += 1
 CF.cell(r, 1, "檢查：資本支出率 ≥ 折舊率 ×(1＋g)（稅後永續年）"); CF.cell(r, 2, '=IF(capex_r>=da_r*(1+MIN(g_tv,rf)),"通過","不通過")'); CHK_CX = r
 # ===================================== Val
-V["A1"] = "Val — 估值：DCF（FCFF，明確期到 FY2032，期中折現，評價日 2026-06-30＝最近可查證資產負債表日）與 Comparable（同業中位 P/S × 歷史相對倍數 × 目標時點 TTM 營收）各半；情境權重 25／50／25（In 頁）。目標價為股價基準日起 12 個月。"
+V["A1"] = "Val — 估值：DCF（FCFF，明確期到 FY2032，期中折現，評價日 2026-09-30＝最近資產負債表日；2H26E 欄只計 4Q26E＝模型 2H26E FCFF − 3Q26 已實現）與 Comparable（同業中位 P/S × 歷史相對倍數 × 目標時點 TTM 營收）各半；情境權重 25／50／25（In 頁）。目標價為股價基準日起 12 個月。"
 V["A2"] = "Comparable 不做分部加總：分部營業利益只有物流為公司揭露，同業無分部可比倍數（原則第 4 節，README 寫明）。可轉債：DCF 價內時 if-converted（股數加轉換股、債務不計，不重複計）、否則扣面額；Comparable P/S 主腿為股權口徑，不扣面額（募得現金也不在這條腿內），轉換與否只決定股數（轉換：含轉換股；不轉換：77.35 百萬股）；兩腿各以同一檢定（每股價值 > 轉換價）判定。"
 VR = {}; r = 4
 def vrow(k, label, b=None, c=None, d=None, fmt="#,##0.00", note=None, bold=False):
@@ -492,7 +500,7 @@ vrow("kdat", "稅後負債成本", "=kd*(1-tax)", fmt="0.00%")
 vrow("g", "永續成長率 g＝MIN(g 上限, rf)", "=MIN(g_tv,rf)", fmt="0.00%")
 vrow("wacc", "WACC", f"=(B{VR['emkt']}*B{VR['ke']}+B{VR['dmkt']}*B{VR['kdat']})/(B{VR['emkt']}+B{VR['dmkt']})+wacc_adj", fmt="0.00%")
 vrow("ronic", "RONIC", f"=B{VR['wacc']}+ronic_sp", fmt="0.00%")
-vrow("stub", "2H26E 期間（年）＝2026-12-31 − 評價日", "=(DATE(2026,12,31)-val_date)/365", fmt="0.000")
+vrow("stub", "評價日至 2026-12-31 期間（年；v0.3 評價日 9-30 時為 4Q26E）", "=(DATE(2026,12,31)-val_date)/365", fmt="0.000")
 vrow("tau", "評價日至目標時點（年）", "=(tp_date-val_date)/365", fmt="0.000")
 vrow("dps_t", "持有期間每股股利（FY2026 股利於 2027 春支付，韓元）", f"=PL!H{PR['B']['dps']}", fmt="#,##0.0", note="情境 B 的 FY2026E DPS（現價日尚未除權）；FY2027 股利於目標時點後")
 r += 1
@@ -513,10 +521,11 @@ for X_ in "ABC":
     fr("da", "＋折舊攤銷（扣租賃本金償還後；含 AI 資料中心折舊）", lambda c: f"=da_r*{c}{Rr['rev']}" + ("" if c == "G" else f"+Thesis!{c}{E['dda']}"))
     fr("cx", "−資本支出（含 AI 資料中心自有部分）", lambda c: f"=capex_r*{c}{Rr['rev']}" + ("" if c == "G" else f"+Thesis!{c}{E['dcx']}"))
     fr("wc", "−營運資金增加", lambda c: ("=wc_k*(PL!H%d-PL!E%d)/2" % (p_["rev"], p_["rev"])) if c == "G" else f"=wc_k*({c}{Rr['rev']}-" + (f"PL!H{p_['rev']})" if c == "I" else f"{prv(c)}{Rr['rev']})"))
-    fr("fcff", "FCFF", lambda c: f"={c}{Rr['nopat']}+{c}{Rr['da']}-{c}{Rr['cx']}-{c}{Rr['wc']}", tv=f"=O{Rr['nopat']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})")
+    fr("ytd", "−評價日前已實現 FCFF（2H26E 欄＝3Q26A q3_fcff；其餘 0）", lambda c: "=IF(val_date>=DATE(2026,9,30),q3_fcff,0)" if c == "G" else "=0")
+    fr("fcff", "FCFF（2H26E 欄＝4Q26E：扣已實現段）", lambda c: f"={c}{Rr['nopat']}+{c}{Rr['da']}-{c}{Rr['cx']}-{c}{Rr['wc']}-{c}{Rr['ytd']}", tv=f"=O{Rr['nopat']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})")
     fr("t", "折現年數（期中）", lambda c: {"G": f"=$B${VR['stub']}/2", "I": f"=$B${VR['stub']}+0.5", "J": f"=$B${VR['stub']}+1.5", "K": f"=$B${VR['stub']}+2.5", "L": f"=$B${VR['stub']}+3.5", "M": f"=$B${VR['stub']}+4.5", "N": f"=$B${VR['stub']}+5.5"}[c], "0.000", tv=f"=$B${VR['stub']}+6")
     fr("pv", "現值", lambda c: f"={c}{Rr['fcff']}/(1+$B${VR['wacc']})^{c}{Rr['t']}", tv=f"=O{Rr['fcff']}/(1+$B${VR['wacc']})^O{Rr['t']}")
-    fr("pvn", "其中 NOPAT 部分現值（反向 DCF 用）", lambda c: f"={c}{Rr['nopat']}/(1+$B${VR['wacc']})^{c}{Rr['t']}", tv=f"=O{Rr['nopat']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^O{Rr['t']}")
+    fr("pvn", "其中 NOPAT 部分現值（反向 DCF 用；2H26E 欄扣 3Q26A 營業利益 × (1 − 稅率)）", lambda c: (f"=({c}{Rr['nopat']}-IF(val_date>=DATE(2026,9,30),{H_('oi','N')}*(1-tax),0))/(1+$B${VR['wacc']})^{c}{Rr['t']}" if c == "G" else f"={c}{Rr['nopat']}/(1+$B${VR['wacc']})^{c}{Rr['t']}"), tv=f"=O{Rr['nopat']}*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^O{Rr['t']}")
     def blk(k, label, f, fmt="#,##0.0"):
         global r
         Rr[k] = r; V.cell(r, 1, label); V[f"B{r}"] = f; V[f"B{r}"].number_format = fmt; r += 1
@@ -632,12 +641,12 @@ rcrow("c1", "賣方目標價（韓元）", [f"=Val!B{VR['tp']}", None, 270000, "
 rcrow("c2", "FY2028 營收與利潤共識", [f"=PL!J{Bm['rev']}", None, "未找到", "—", "FY2028 共識未找到"])
 rch("h3", "3. 同業與日期（G2-6、G2-10）")
 rcrow("p1", "（對照列）同業 P/S 中位／本公司現行 P/S ÷ 中位", [f"=Val!C{VR['ps_medrow']}", None, f"=Val!C{VR['ps_ratio']}", "資料商 TTM", "同業價格日 " + _PSQ + "（8 家同日，逾期 0 家；逐家標價格日見 Val 頁）；同業前瞻 P/E 未找到，只用 P/S；歷史相對倍數 rm_adj（Derived）調整"])
-RC.cell(r + 1, 1, '="同業逾期 "&Val!C%d&" 家（價格日與現價日相差超過 2 個交易日）；10 年期公債殖利率資料日 "&TEXT(rf_date,"yyyy-mm-dd")&IF(ABS(NETWORKDAYS(rf_date,px_date))-1>2,"（逾期）","")&"；現價日 "&TEXT(px_date,"yyyy-mm-dd")&"；資產負債表日 "&TEXT(val_date,"yyyy-mm-dd")&"（3Q26 原文未取得）。"' % VR["ps_old"])
+RC.cell(r + 1, 1, '="同業逾期 "&Val!C%d&" 家（價格日與現價日相差超過 2 個交易日）；10 年期公債殖利率資料日 "&TEXT(rf_date,"yyyy-mm-dd")&IF(ABS(NETWORKDAYS(rf_date,px_date))-1>2,"（逾期）","")&"；現價日 "&TEXT(px_date,"yyyy-mm-dd")&"；資產負債表日 "&TEXT(val_date,"yyyy-mm-dd")&"（3Q26，資料商季表與公司 IR 簡報互證）。"' % VR["ps_old"])
 RC.cell(r + 2, 1, "4. 口徑（G6）：Comparable 主腿為 P/S＝同業中位 P/S × rel_mult × 本公司目標時點 TTM 營收 ÷ 股數，與 PS／PSG 相對值同口徑；rel_mult 只用 PS 讀數 %.4f（PSG 有效點 %d < 12，讀數 %.4f 只作參考）；Sens 缺 psg_only 一案。" % (_G["geo_base"], _RM["valid_points"]["psg"], _G["psg_reading_ref_only"]))
 RC.cell(r + 3, 1, "5. 關係人營收集中度：三星集團關係人營收占合併營收 81.6%（FY2025；FY2024 80.3%；Derived，媒體轉引 DART，第二來源，DART 原文未讀取），個別報表口徑 84.17%、三星電子單一客戶 42.8%。銷量與價格由集團決定，不另設假設；價格保留率區間（In 頁 ret_A／B／C）已用較低的保留率反映客戶議價力，但無證據可分出集團內外價差（分不出來）。")
 RC.cell(r + 4, 1, "6. 股數與可轉債：流通股 77.35 百萬股（資料商申報日股數，封面未取得）；KKR 可轉債面額 1,220.0 十億、轉換價 180,000、轉換股 6.778 百萬股；DCF 腿價內（現價高於轉換價 180,000）採 if-converted：股數加轉換股、債務不計（不重複計），不價內則扣面額；Comparable P/S 主腿（股權口徑）不扣面額，轉換檢定只決定股數：每股價值 > 轉換價用含轉換股的股數，否則用 77.35 百萬股；兩腿各以同一檢定判定。Sens 有「不轉換」（conv_on＝0）與「一律轉換」（conv_on＝2）兩案。RSU、選擇權、庫藏股數未找到。")
-RC.cell(r + 5, 1, "7. 淨債務口徑：現金 1,556.5＋短期金融商品 6,078.9（2026-06-30）全額計入（短期金融商品比例有 Sens）；無其他有息借款（長期借款與公司債帳面 1,092.7 推定即可轉債負債成分，未轉換時改以面額計）；租賃負債 839.6 不計入，租賃本金償還已自折舊攤銷加回中扣除；高案另加全額租賃負債。")
-RC.cell(r + 6, 1, "8. 未找到：見 data/research_samsungsds.md 第 9 節與 README「未找到／未查」（DART 申報全文、3Q26 資產負債表、員工數與利用率、股票薪酬、FabriX／Brity 營收與 token 量、同業前瞻 P/E、1Q26 分部營業利益、賣方平均目標價）。")
+RC.cell(r + 5, 1, "7. 淨債務口徑：現金 2,115.3＋短期金融商品 5,164.6（2026-09-30；6-30 為 1,556.5＋6,078.9）全額計入（短期金融商品比例有 Sens）；無其他有息借款（長期借款與公司債帳面 1,097.6 推定即可轉債負債成分，未轉換時改以面額計）；租賃負債 744.4 不計入，租賃本金償還已自折舊攤銷加回中扣除；高案另加全額租賃負債。")
+RC.cell(r + 6, 1, "8. 未找到：見 data/research_samsungsds.md 第 9 節與 README「未找到／未查」（DART 申報全文、員工數與利用率、股票薪酬、FabriX／Brity 營收與 token 量、同業前瞻 P/E、1Q26 分部營業利益、賣方平均目標價）。")
 RCR["sbc_h"] = r + 8
 RC.cell(r + 8, 1, "9. DCF（股票薪酬加回）對照：只作對照，不進加權目標價；Samsung SDS 未揭露股票薪酬金額（未找到），sbc_r 以 0 計，讀數等於主 DCF；填入 SBC 占營收即時加回（稅後，含終值）").font = BOLD
 for j, h in enumerate(["情境 A", "情境 B", "情境 C", "情境加權"], 2): RC.cell(r + 9, j, h).font = BOLD
@@ -726,16 +735,16 @@ RD["A11"] = FM("合理性關卡（G3，發布前）：DCF 目標價 ÷ 現價 ",
 RD["A12"] = "v1.3 展示層"
 RD["A13"] = FM("Samsung SDS：", X(VB("rec")), "，加權目標價 ", tx(VB("tp"), "0.00"), " 韓元（上檔 ", tx(VB("up"), "+0.0%;-0.0%"), "）；本版未做先驗。")
 RD["A14"] = "本版要點"
-RD["A15"] = "官方營收分部＝IT Services、Logistics（K-IFRS 8；曆年制）；Cloud 為 IT Services 內公司固定揭露的次產品線，另列用量驅動；歷史最近季到 3Q26，資產負債表只到 2026-06-30（3Q26 原文未取得，照實使用）。"
+RD["A15"] = "官方營收分部＝IT Services、Logistics（K-IFRS 8；曆年制）；Cloud 為 IT Services 內公司固定揭露的次產品線，另列用量驅動；歷史最近季到 3Q26，資產負債表 2026-09-30（v0.3 滾入；資料商季表與公司 IR 簡報互證，DART 原文未逐格核對）。"
 RD["A16"] = "命題以交付人員恆等式驅動 SI＋ITO（IT Services 不含 Cloud）；Cloud 基線以成長路徑，AI 資料中心增量以容量 × 每 MW 營收 × 實現率；Logistics 為貨量×運價的轉手營收，不套原型 L。"
 RD["A17"] = "推論成本只讀 Tokenomics v22.0 快照；Samsung SDS 無 token 或代理任務量揭露，每任務 token 與價格層級為 Analogy，額外倍數為 Assumed，待 AI供應鏈登錄。三星關係人營收占 81.6%（媒體轉引 DART，第二來源），寫入 Recon，不另設假設。"
-RD["A18"] = "未做事項：先驗；三層基準協調、Wattonomics 對照不適用；DART 全文、3Q26 資產負債表、員工數與利用率、股票薪酬、同業前瞻 P/E、1Q26 分部營業利益：未找到。"
+RD["A18"] = "未做事項：先驗；三層基準協調、Wattonomics 對照不適用；DART 全文、員工數與利用率、股票薪酬、同業前瞻 P/E、1Q26 分部營業利益：未找到。"
 RD["A19"] = FM("DCF（股票薪酬加回）對照：目標價 ", tx(f"Recon!E{RCR['sbc_a']+3}", "0.00"), " 韓元（主 DCF ", tx(f"Recon!E{RCR['sbc_a']+4}", "0.00"), " 韓元，差額 ", tx(f"Recon!E{RCR['sbc_a']+3}-Recon!E{RCR['sbc_a']+4}", "0.00"), " 韓元）；股票薪酬占營收 ", tx("sbc_r", "0.0%"), "（Samsung SDS 未揭露，未找到），只作對照，不進加權目標價。",
                X('IF(' + VB("up") + '>=-0.25,"　評等邊界：基準上檔 "&TEXT(' + VB("up") + ',"+0.0%;-0.0%")&"，距「放空」界線（−25%）"&TEXT((' + VB("up") + '+0.25)*100,"0.0")&" 個百分點。","")'),
                               *_xb)
 RD["A20"] = "市場資料日期"
 RD["A21"] = FM("現價 ", tx("px_date", "yyyy-mm-dd"), " 收盤", X('IF(NETWORKDAYS(px_date,work_date)-1>2,"（距工作日 "&TEXT(work_date,"yyyy-mm-dd")&" 逾 2 個交易日：逾期）","")'), "；無風險利率資料日 ", tx("rf_date", "yyyy-mm-dd"), X('IF(ABS(NETWORKDAYS(rf_date,px_date))-1>2,"（逾期）","（與現價日相差不逾 2 個交易日）")'), "；同業 P/S 價格日目標 ", tx("ps_q", "yyyy-mm-dd"), "，逾期 ",
-               X(f'COUNTIF(Val!F{PS_A}:F{PS_B},"逾期")'), " 家；同業價格日 ", X(f'TEXT(MIN(Val!E{PS_A}:E{PS_B}),"yyyy-mm-dd")'), " 至 ", X(f'TEXT(MAX(Val!E{PS_A}:E{PS_B}),"yyyy-mm-dd")'), "；資產負債表與股數 ", tx("val_date", "yyyy-mm-dd"), "（3Q26 原文未取得，落後現價日一季以上）。")
+               X(f'COUNTIF(Val!F{PS_A}:F{PS_B},"逾期")'), " 家；同業價格日 ", X(f'TEXT(MIN(Val!E{PS_A}:E{PS_B}),"yyyy-mm-dd")'), " 至 ", X(f'TEXT(MAX(Val!E{PS_A}:E{PS_B}),"yyyy-mm-dd")'), "；資產負債表與股數 ", tx("val_date", "yyyy-mm-dd"), "（3Q26 季底；資料商季表與公司 IR 簡報互證）。")
 RD["A22"] = FM("主要失效條件（可觀察）：IT Services 分部營業利益率跌破 ", tx("mg_it-0.015", "0.0%"), "；SI＋ITO 營收年增低於 −6%；AI 資料中心容量路徑（2029 年 230 MW）落後；價格保留率實際低於損益兩平 ", tx(f"Thesis!N{EB['be']}", "0%"), "；關係人營收占比續升而價格保留低於情境 C 的 ", tx("ret_C", "0%"), "。")
 RD["A23"] = "風險登錄"
 for j, h in enumerate(["風險", "是否建模", "理由", "觀察指標"], 1): RD.cell(24, j, h)
@@ -749,7 +758,8 @@ for i, rk in enumerate([("Thesis", "util、hrs_y、rate0、c_head、sav_r、auto
                         ("Val", "rf、beta_raw、erp、g_tv、w_dcf、ps_med、rm_adj、conv_on", "WACC、DCF、Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × 相對倍數 × TTM 營收 → 加權；可轉債 if-converted"),
                         ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")], 34):
     for j, v in enumerate(rk, 1): RD.cell(i, j, v)
-RD["A39"] = ("版本沿革：v0.2（2026-12-03）依 G14：現價、匯率、rf、同業 P/S、歷史相對倍數改讀全批統一資料檔（價格日 2026-12-02；相對倍數方法 v2，Samsung SDS 讀數不變）；"
+RD["A39"] = ("版本沿革：v0.3（2026-12-19）滾入 3Q26：評價日 2026-06-30 → 2026-09-30（現金、短期與長期金融商品、非控制權益、租賃改 9-30 值），DCF 2H26E 欄扣 3Q26 已實現 FCFF；3Q26 歸屬母公司淨利補入；預測輸入不改。"
+             "v0.2（2026-12-03）依 G14：現價、匯率、rf、同業 P/S、歷史相對倍數改讀全批統一資料檔（價格日 2026-12-02；相對倍數方法 v2，Samsung SDS 讀數不變）；"
              "終值折現量測為 FY2032 年底（評價日起 6.504 年，與評價日至 FY2032 年底的 6.510 年僅差閏日 0.006 年），不修改；3Q26 DART 分기보고서與公司 IR 財務資料原文本環境未能讀取，損益與資產負債表不滾入（仍為 2026-06-30）。"
              "v0.1（2026-11-29）首版（第二批個股模型，G11）；本版未做先驗。")
 # ===================================== 套用 In 版面、樣式與輸出

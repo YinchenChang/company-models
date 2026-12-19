@@ -5515,78 +5515,78 @@
    "price": {
     "value": 487.450012,
     "cell": "Val!B15",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "現價（2026-12-18 收盤）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 48.4064508485338,
+    "value": 47.9511012750313,
     "cell": "Val!B17",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "DCF 目標價（三情境加權）"
    },
    "comp": {
     "value": 325.786930203365,
     "cell": "Val!B18",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "Comparable 目標價（同業 P/S 法，三情境加權）"
    },
    "tp": {
-    "value": 187.096690525949,
+    "value": 186.869015739198,
     "cell": "Val!B16",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.616172559400923,
+    "value": -0.616639632497951,
     "cell": "Val!B20",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "加權目標價上檔空間"
    },
    "rating": {
     "value": "強力放空",
     "cell": "Val!B24",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "強力放空",
     "cell": "Val!B28",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     192.261463899919,
-     188.034969992153,
-     180.055358219573
+     192.033922862698,
+     187.807303270301,
+     179.827533553492
     ],
     "cells": [
      "Val!B29",
      "Val!C29",
      "Val!D29"
     ],
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "情境目標價 A／B／C"
    },
    "sbc_dcf": {
-    "value": 81.3733503136989,
+    "value": 80.1254123277888,
     "cell": "Val!B32",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "DCF（股票薪酬加回）目標價（三情境加權；只作對照，不進加權目標價）"
    },
    "sbc_abc": {
     "values": [
-     88.6715490266236,
-     83.1679809208355,
-     70.485890386501
+     87.4240599127654,
+     81.9200639666966,
+     69.2374614649966
     ],
     "cells": [
      "Val!B33",
      "Val!C33",
      "Val!D33"
     ],
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "情境 DCF（股票薪酬加回）目標價 A／B／C"
    },
    "ai_net": {
@@ -5600,26 +5600,26 @@
      "PL!K40",
      "PL_C!K40"
     ],
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "label": "AI 淨效果（增量 − 侵蝕 − 推論成本）｜FY2032E，情境 A／B／C（US$M）"
    },
    "sbc_status": {
     "status": "完整",
-    "cell": "In!A64",
-    "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+    "cell": "In!A67",
+    "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
     "zero": false,
     "basis": "sbc_pct（Derived）：股票薪酬（SBC-related charges）占營收｜%｜Derived｜PANW 8-K 附件 99.1 FY2026 Q4 新聞稿（2026-09-01）（網址見模型） 1,712÷11,480｜DCF 以 NOPAT 扣股票薪酬、不加回；敏感度上緣 v0.3 由 17% 放寬到 19%，涵蓋 FY2027 Q"
    },
-   "version": "v0.3",
-   "date": "2026-12-03",
-   "xlsx": "20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+   "version": "v0.4",
+   "date": "2026-12-19",
+   "xlsx": "20261219_Palo Alto Networks個股模型_v0.4.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 29038.3041293,
      "cell": "Val!B25",
-     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
      "label": "入不敷出判定用（收支關卡：FY2027–FY2031 自由現金流扣股利合計，情境 B）"
     },
     "abc": {
@@ -5633,13 +5633,13 @@
       "Val!C26",
       "Val!D26"
      ],
-     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
      "label": "收支關卡 A／B／C（FY2027–FY2031 自由現金流扣股利合計，US$M）"
     },
     "verdict": {
      "value": "通過",
      "cell": "Val!B27",
-     "file": "software_ai/paloalto/dist/20261203_Palo Alto Networks個股模型_v0.3.xlsx",
+     "file": "software_ai/paloalto/dist/20261219_Palo Alto Networks個股模型_v0.4.xlsx",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -8370,79 +8370,79 @@
    "ccy": "KRW",
    "price": {
     "value": 284500,
-    "cell": "Val!B77",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "cell": "Val!B80",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "現價（韓元）",
     "date": "2026-12-18"
    },
    "dcf": {
-    "value": 219792.080282696,
-    "cell": "Val!B78",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "value": 211335.584806397,
+    "cell": "Val!B81",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 146661.342951246,
-    "cell": "Val!B93",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "value": 146660.993888544,
+    "cell": "Val!B96",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "Comparable 目標價（相對倍數調整後）"
    },
    "tp": {
-    "value": 183226.711616971,
-    "cell": "Val!B94",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "value": 178998.289347471,
+    "cell": "Val!B97",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.355969379202211,
-    "cell": "Val!B95",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "value": -0.370832023383232,
+    "cell": "Val!B98",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "上檔空間：加權目標價"
    },
    "rating": {
     "value": "放空",
-    "cell": "Val!B98",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "cell": "Val!B101",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "估值評等（只看上檔空間）"
    },
    "rec": {
     "value": "放空",
-    "cell": "Val!B101",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "cell": "Val!B104",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "投資建議"
    },
    "scen": {
     "values": [
-     193339.504119491,
-     182411.134348681,
-     174745.073651031
+     189149.736115273,
+     178221.366344463,
+     170400.688585682
     ],
     "cells": [
-     "Val!B103",
-     "Val!C103",
-     "Val!D103"
+     "Val!B106",
+     "Val!C106",
+     "Val!D106"
     ],
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "情境目標價 A／B／C（加權＝w×DCF＋(1−w)×Comparable）"
    },
    "sbc_dcf": {
-    "value": 219792.080282696,
+    "value": 211335.584806397,
     "cell": "Recon!E29",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，韓元）"
    },
    "sbc_abc": {
     "values": [
-     239295.420771258,
-     218195.984701125,
-     203480.930957275
+     230916.233825524,
+     209816.797755391,
+     194792.50988928
     ],
     "cells": [
      "Recon!B29",
      "Recon!C29",
      "Recon!D29"
     ],
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "DCF（股票薪酬加回）目標價（目標時點，韓元）"
    },
    "ai_net": {
@@ -8456,33 +8456,33 @@
      "Thesis!N85",
      "Thesis!N109"
     ],
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "label": "AI 淨效果（營收口徑）＝AI 新專案增量 ＋ AI 資料中心營收增量 − 價格侵蝕 − 推論成｜FY2032E，情境 A／B／C（₩B）"
    },
    "sbc_status": {
     "status": "未揭露",
     "cell": "In!A10",
-    "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+    "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
     "zero": true,
     "basis": "sbc_r（Assumed）：股票薪酬占營收（DCF 加回對照用）｜%｜Assumed｜Samsung SDS 新聞稿與可取得資料未單列股票薪酬金額（未找到），基準以 0 計；區間 0～1.0%：上限為判斷（無韓國同業揭露可類比；韓國公司股票薪酬普遍小），非觀測值｜只作對照，不進模型；高案（1.0%）的 DCF 加回讀數見 README"
    },
-   "version": "v0.2",
-   "date": "2026-12-03",
-   "xlsx": "20261203_SamsungSDS個股模型_v0.2.xlsx",
+   "version": "v0.3",
+   "date": "2026-12-19",
+   "xlsx": "20261219_SamsungSDS個股模型_v0.3.xlsx",
    "sbc_note": null,
    "missing": [],
    "gate": {
     "basis": {
      "value": 1991.98034598996,
-     "cell": "Val!B99",
-     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+     "cell": "Val!B102",
+     "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
      "label": "入不敷出判定用：收支關卡合計（情境 B，₩B）"
     },
     "abc": null,
     "verdict": {
      "value": "通過",
-     "cell": "Val!B100",
-     "file": "software_ai/samsungsds/dist/20261203_SamsungSDS個股模型_v0.2.xlsx",
+     "cell": "Val!B103",
+     "file": "software_ai/samsungsds/dist/20261219_SamsungSDS個股模型_v0.3.xlsx",
      "label": "入不敷出判定"
     },
     "status": "通過",
@@ -15217,7 +15217,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261203_Palo Alto Networks個股模型_v0.3.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261203_SamsungSDS個股模型_v0.2.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
