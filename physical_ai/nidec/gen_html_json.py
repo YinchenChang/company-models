@@ -56,7 +56,7 @@ def vv(k, col="B", f=""): return f"@Val!{col}{VR[k]}" + (f"|{f}" if f else "")
 
 DB = find(D, "情境 B（基準）")
 DK = {k: find(D, t) for k, t in dict(ke="ke（股權成本）", e="股權市值 E（¥B）", dd="負債 D（社債及借款＋租賃代理）", kd="稅後 kd", wacc="WACC", g="永續成長率 g＝MIN(g_cap, rf)", ronic="RONIC",
-                                       nc="淨現金與投資（2026-03-31）＝現金 − 借款 − 租賃代理 − 非支配 ＋ 其他非流動金融資產 × inv_k").items()}
+                                       nc="淨現金與投資（2026-09-30）＝現金 − 借款 − 租賃代理 − 非支配 ＋ 其他非流動金融資產 × inv_k").items()}
 DBR = {k: find(D, t, DB) for k, t in dict(pvx="明確期現值合計", tv="終值（FY2032 年底）", pvtv="終值現值", ev="企業價值 EV", eq="股權價值", psv="每股價值（評價日）",
                                           d12="DCF 情境價值推到 12 個月後（×(1＋ke)^t − 期間股利）", tvsh="終值占 EV", alt="終值替代法：FCFF(FY2032)×(1＋g)÷(WACC − g) 的每股價值（推到 12 個月後）").items()}
 DA, DC = find(D, "情境 A（樂觀）"), find(D, "情境 C（保守）")
@@ -104,10 +104,10 @@ hero = {"rec": vv("rec"),
 
 QS = find(Q, "精密小型馬達（SPMS） 營收"); QS2 = QS + 5
 thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
-    {"type": "theme", "title": "六大事業單位外部營收（十億日圓）：FY2024、FY2025（原公告）、前九個月 FY2026", "x": f"@Q!A{QS}:A{QS2}", "fmt": "n0", "fmt_r": "n0", "stack": False, "pad": 1.25,
-     "bars": [{"name": ["@Q!B2"], "y": f"@Q!B{QS}:B{QS2}", "color": "#a9c9cb"}, {"name": ["@Q!C2"], "y": f"@Q!C{QS}:C{QS2}", "color": "#0b7a80"}, {"name": ["@Q!D2"], "y": f"@Q!D{QS}:D{QS2}", "color": "#b4472f"}],
+    {"type": "theme", "title": "六大事業單位外部營收（十億日圓）：FY2025 全年（原公告）、FY2026 中間期（重編）、FY2027 中間期", "x": f"@Q!A{QS}:A{QS2}", "fmt": "n0", "fmt_r": "n0", "stack": False, "pad": 1.25,
+     "bars": [{"name": ["@Q!C2"], "y": f"@Q!C{QS}:C{QS2}", "color": "#a9c9cb"}, {"name": ["@Q!E2"], "y": f"@Q!E{QS}:E{QS2}", "color": "#0b7a80"}, {"name": ["@Q!F2"], "y": f"@Q!F{QS}:F{QS2}", "color": "#b4472f"}],
      "lines": [],
-     "caption": "官方報告分部外部顧客營收；九個月累計不可與全年直接比較。家電・商業・產業用 MOEN 為最大單一單位，資料中心需求是 FY2027 預想的主要成長來源。"},
+     "caption": "官方報告分部外部顧客營收；中間期（半年）不可與全年直接比較，兩個中間期互相比較即為年增。家電・商業・產業用 MOEN 中間期年增最多，來自資料中心（AI 伺服器空冷風扇、水冷模組、非常用發電機與蓄電系統）。"},
     {"type": "h3", "text": "命題"},
     {"type": "list", "ordered": True, "items": [
         "@README!A3",
@@ -120,7 +120,7 @@ thesis = {"id": "thesis", "title": "命題與核心問題", "blocks": [
          "，投資建議", vv("rec"), "；賣方平均目標價為 ", iv("cons_tp", "n0"), " 日圓。"],
         ["盈利重置：FY2026（最近一個會計年度，三月期）營業損失 ", f"@PL!F{B['op']}|n0", " 十億日圓（含巨額資產減損）；FY2027 公司預想營業利益 ", iv("g27_op", "n0"), "（營業利益率 ", f"@PL!G{B['opm']}|p1",
          "），市場共識 ", iv("cs27_op", "n0"), "；FY2025 重編值只有 ", f"@PL!E{B['op']}|n0", "。"],
-        ["資訊缺口：FY2027 中期決算短信因調查延後公布，公司預想為最近一次發布的版本，尚未更新；會計師對有價證券報告書出具無法表示意見。"],
+        ["中間期與資訊狀態：FY2027 中間期營收 ", iv("h1_rev", "n1"), "、營業利益 ", iv("h1_op", "n1"), "（剔除非經常 ", iv("h1_oprec", "n1"), "）十億日圓，因調查延後才公布；公司同日上修全年預想，剔除非經常營業利益約 ", iv("g27_oprec", "n0"), " 十億日圓。會計師對第一季與中間期檢閱結論不表明，對 FY2026 有價證券報告書無法表示意見；適格性驗證預定明年二月底完成。"],
         ["人形機器人：情境 B FY2030 人形無框馬達只占合併營收 ", vv("hum", "B", "p1"), "，結論不靠人形；Nidec 未揭露人形營收或客戶。"],
         "@README!A6"]},
     {"type": "h3", "text": "範圍"},
@@ -144,7 +144,7 @@ valuation = {"id": "valuation", "title": "估值", "blocks": [
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("ev", "n1"), ("eq", "n1"), ("psv", "n0"), ("d12", "n0"), ("tvsh", "p1"))]},
     {"type": "table", "collapse": True, "summary": "展開：DCF 其他項目與折現率組成", "head": ["項目", "情境 A", "情境 B", "情境 C"],
      "rows": [[f"@DCF!A{DBR[k]}"] + [c + "|" + f for c in dsc(k)] for k, f in (("pvx", "n1"), ("tv", "n1"), ("pvtv", "n1"), ("alt", "n0"))]
-             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("lease_v", "n2"))]
+             + [[il(k), iv(k, f), "", ""] for k, f in (("rf", "p2"), ("beta", "n3"), ("erp", "p1"), ("crp", "p2"), ("sh_v", "n2"), ("cash_v", "n1"), ("debt_v", "n1"), ("lease_v", "n2"), ("stub_frac", "n3"), ("stub_w", "n3"))]
              + [[f"@DCF!A{DK['nc']}", f"@DCF!B{DK['nc']}|n1", "", ""], [f"@DCF!A{DK['e']}", f"@DCF!B{DK['e']}|n1", "", ""], [f"@DCF!A{DK['dd']}", f"@DCF!B{DK['dd']}|n1", "", ""]]},
     {"type": "table", "caption": "上檔三段歸因與倍數", "head": ["項目", "數值"],
      "rows": [[f"@Val!A{VR[k]}", vv(k, "B", f)] for k, f in (("a1", "sp1"), ("a2", "sp1"), ("a3", "sp1"), ("pd2", "n2"), ("pe", "x1"), ("pe1", "x1"), ("pe2", "n2"), ("wk", ""))]},
@@ -209,7 +209,7 @@ drivers = {"id": "drivers", "title": "驅動因子：核心成長與分部傾斜
               (("gm27_B", "p1"), ("gmlt_B", "p1"), ("opx_fy27", "p1"), ("opxadj_B", "p1"), ("opx_step", "p1"), ("nonop", "n1"), ("tax_w", "p0"), ("fc_da", "p1"), ("fc_cx", "p1"), ("fc_wc", "p0"), ("payout", "p0"),
                ("inv_k", "p0"), ("beta", "n3"), ("erp", "p1"), ("g_cap", "p1"), ("ronic_sp", "p1"), ("wacc_adj", "p1"), ("w_dcf", "p0"), ("pe_med", "n2"))]},
     {"type": "table", "collapse": True, "summary": "展開：分部營收與 FY2027 公司預想（固定輸入）", "head": ["@In!B3", "@In!E3", "@In!G3"],
-     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ([f"a25_{k}" for k, _ in REG] + [f"a9_{k}" for k, _ in REG] + ["g27_rev", "g27_op", "g27_pbt", "g27_ni", "cs27_rev", "cs27_op", "cs27_ni", "eq_26"])]}]}
+     "rows": [[il(k), iv(k, "n2"), f"@In!G{inr(k)}|tag"] for k in ([f"a25_{k}" for k, _ in REG] + [f"a9_{k}" for k, _ in REG] + ["h1_rev", "h1_op", "h1_oprec", "h1_ni", "g27_rev", "g27_op", "g27_oprec", "op27_x", "g27_pbt", "g27_ni", "cs27_rev", "cs27_op", "cs27_ni", "eq_26"])]}]}
 
 RE = wb["對帳"]
 QS = find(Q, "精密小型馬達（SPMS） 營收"); QE = find(Q, "檢查：分部合計 − 合併營收", exact=False)
@@ -217,8 +217,10 @@ recon = {"id": "recon", "title": "對帳：公司指引、共識、官方分部�
     {"type": "table", "caption": "@Recon!A1", "head": [f"@Recon!{c}2" for c in "ABCDE"],
      "rowgen": {"sheet": "Recon", "rows": f"3-{find(RC, '加權目標價 vs 賣方平均目標價')}", "cols": ["A", "B", "C", "D", "E"], "fmts": ["", "n1", "n1", "n1", ""],
                 "row_fmt": {str(find(RC, "FY2027 EPS（模型 B）", exact=False)): {c: "n0" for c in "BCD"}, str(find(RC, "加權目標價 vs 賣方平均目標價")): {c: "n0" for c in "BCD"}}}},
-    {"type": "table", "caption": "官方報告分部（外部顧客營收，十億日圓）與分部對帳", "head": [f"@Q!{c}2" for c in "ABCD"],
-     "rowgen": {"sheet": "Q", "rows": f"{QS}-{QE}", "cols": ["A", "B", "C", "D"], "fmts": ["", "n3", "n3", "n3"]}},
+    {"type": "table", "caption": "官方報告分部（外部顧客營收，十億日圓）與分部對帳", "head": [f"@Q!{c}2" for c in "ABCDEF"],
+     "rowgen": {"sheet": "Q", "rows": f"{QS}-{QE}", "cols": ["A", "B", "C", "D", "E", "F"], "fmts": ["", "n3", "n3", "n3", "n3", "n3"]}},
+    {"type": "table", "caption": "@Q!A14", "head": ["@Q!A15", "@Q!E15", "@Q!F15"],
+     "rowgen": {"sheet": "Q", "rows": "16-23", "cols": ["A", "E", "F"], "fmts": ["", "n3", "n3"]}},
     {"type": "note", "parts": [f"@Q!A{find(Q, '註：官方分部名稱', exact=False)}"]},
     {"type": "table", "collapse": True, "summary": "展開：線層級變數對帳（共用零組件、人形）", "head": [f"@對帳!{c}2" for c in "ABCGI"],
      "rowgen": {"sheet": "對帳", "rows": f"3-{RE.max_row}", "cols": ["A", "B", "C", "G", "I"], "fmts": ["", "", "", "tag", ""]}}]}
