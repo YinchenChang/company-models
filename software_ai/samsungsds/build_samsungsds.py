@@ -168,7 +168,7 @@ inp("cash_0", "現金及約當現金（2026-09-30）", "₩B", None, f"={H_('b_c
 inp("sti_0", "短期金融商品（2026-09-30）", "₩B", None, f"={H_('b_sti','N')}", None, "Verified", "同上")
 inp("sti_k", "短期金融商品計入淨現金的比例（定存與有價證券性質，未逐項核對）", "比例", 0.5, 1, 1, "Assumed", "判斷；StockAnalysis 分類為短期金融商品", "低＝只計一半", judg=True)
 inp("lti_0", "長期金融商品（2026-09-30；組成未取得）", "₩B", None, f"={H_('b_lti','N')}", None, "Verified", "StockAnalysis 季資產負債表（S&P Global）；組成（長期定存、權益投資、保證金等）未取得")
-inp("lti_k", "長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）", "比例", 0, 0, 1, "Assumed", "判斷；基準不加回：帳列「長期金融商品」組成未取得（DART 附註未能讀取），無法分出非營業資產（可上市權益投資）與營運相關項目（保證金、長期存款）；高＝全額加回（2026-09-30 為 452.9 十億，約 5,400 韓元／股；6-30 為 371.6）", "高案只加股權價值，不進 FCFF；組成查明前不進基準", judg=True)
+inp("lti_k", "長期金融商品加回股權價值的比例（DCF 規格第 3 節：持股或非營業資產才加回）", "比例", 0, 0, 1, "Assumed", "判斷；基準不加回：帳列「長期金融商品」組成未取得（DART 附註未能讀取），無法分出非營業資產（可上市權益投資）與營運相關項目（保證金、長期存款）；高＝全額加回（2026-09-30 為 452.9 十億，約 5,900 韓元／股（÷77.35 百萬股）；6-30 為 371.6、約 4,800）", "高案只加股權價值，不進 FCFF；組成查明前不進基準", judg=True)
 inp("cb_face", "可轉換債面額（KKR；債務本金，未轉換時的債務）", "₩B", None, f"={H_('o_cb_face','I')}", None, "Verified", "媒體引公司公告（스마트투데이、Korea Herald 2026-04）", "2032-04-30 到期、票息 2.5%、六年鎖定、無重設；公告原文未取得")
 inp("cb_px", "可轉債轉換價", "韓元", None, f"={H_('o_cb_px','I')}", None, "Verified", "同上", "基準股價的 118.265%")
 inp("cb_sh", "可轉債轉換股數（面額 ÷ 轉換價）", "百萬股", None, f"={H_('o_cb_sh','I')}", None, "Verified", "同上", "占發行前已發行股數 8.76%")
@@ -469,7 +469,7 @@ for X_ in "ABC":
     cr("fcf", "自由現金流（租賃作營業成本口徑）", lambda c: f"={c}{Rr['ni']}+{c}{Rr['da']}-{c}{Rr['cx']}-{c}{Rr['wc']}", bold=True)
     cr("div", "股利（2H26E：FY2026 股利於 2027 春支付，現金流在 FY2027 欄；此欄為 0）", lambda c: ("=0" if c == "G" else f"=payout*PL!{prv(c)}{p_['ni']}"))
     cr("fcfd", "自由現金流扣股利", lambda c: f"={c}{Rr['fcf']}-{c}{Rr['div']}", bold=True)
-    cr("cend", "期末現金與短期金融商品（自 2026-09-30 滾動，2H26E 扣 3Q26 已實現 q3_fcf；債務持平）", lambda c: (f"=cash_0+sti_k*sti_0+G{Rr['fcfd']}-q3_fcf" if c == "G" else f"={'G' if c=='I' else chr(ord(c)-1)}{r}+{c}{Rr['fcfd']}"))
+    cr("cend", "期末現金與短期金融商品（自 2026-09-30 滾動，2H26E 扣 3Q26 已實現 q3_fcf；債務持平）", lambda c: (f"=cash_0+sti_k*sti_0+G{Rr['fcfd']}-IF(val_date>=DATE(2026,9,30),q3_fcf,0)" if c == "G" else f"={'G' if c=='I' else chr(ord(c)-1)}{r}+{c}{Rr['fcfd']}"))
     cr("nc", "淨現金（現金＋短期金融商品 − 可轉債面額（未轉換時）；2026-09-30 起）", lambda c: f"={c}{Rr['cend']}-IF(cv_mkt=1,0,cb_face)")
     CR[X_] = Rr; r += 1
 GATE = r
