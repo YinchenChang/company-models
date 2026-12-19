@@ -89,6 +89,11 @@ FX_CONV = {
     "BZ":       ("USD", "CNY"),
     "KUAISHOU": ("HKD", "CNY"),
     "TENCENT":  ("HKD", "CNY"),
+    "MEITUAN":  ("HKD", "CNY"),   # 2026-12-19 新增（美團與其同業）
+    "BABA":     ("USD", "CNY"),
+    "PDD":      ("USD", "CNY"),
+    "JD":       ("USD", "CNY"),
+    "TCOM":     ("USD", "CNY"),
 }
 FX_DIR = os.path.join(DATA, "fx")
 # 每單位（序列幣別）可換多少報表幣別：(幣對檔, 乘或除)；RMB←HKD 用兩檔交叉

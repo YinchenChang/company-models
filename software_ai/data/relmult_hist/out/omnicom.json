@@ -6,6 +6,751 @@
  "method": "PS＝市值÷TTM 營收；PSG＝PS÷TTM 營收年增(pt)；相對值＝本公司÷同業中位；讀數與基準見規格第 2 節",
  "align": "財季末對齊到最近的日曆季末（例：1/31→前一年 12/31、7/31→6/30、4/30→3/31、2/28→3/31、11/30→12/31）；各公司取最近 20 個財季",
  "gaps": [
-  "OMC：本公司資料未取得"
- ]
+  "PS 有效點 10 < 12",
+  "PSG 有效點 0 < 12"
+ ],
+ "method_version": "v2（2026-11-30；規格第 4 節：A 年增以報表幣別計、B 成長比門檻 max(3,⌈n/2⌉)）",
+ "ttm_growth_method": "TTM 營收由 市值÷PS 反推，年增＝本季 TTM ÷ 4 季前 TTM − 1；最早 4 季無基期，故 PSG 最多 16 點",
+ "groups": {
+  "all": {
+   "peers": [
+    "WPP_L",
+    "PUB",
+    "DENTSU",
+    "HAVAS"
+   ],
+   "peers_missing": [],
+   "ps_series": [
+    {
+     "q": "2021-12-31",
+     "actual": "2021-12-31",
+     "company": 1.09,
+     "peer_median": 1.03,
+     "n_peers": 3,
+     "rel": 1.058252427184466
+    },
+    {
+     "q": "2022-03-31",
+     "actual": "2022-03-31",
+     "company": 1.23,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2022-06-30",
+     "actual": "2022-06-30",
+     "company": 0.92,
+     "peer_median": 0.93,
+     "n_peers": 3,
+     "rel": 0.989247311827957
+    },
+    {
+     "q": "2022-09-30",
+     "actual": "2022-09-30",
+     "company": 0.91,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2022-12-31",
+     "actual": "2022-12-31",
+     "company": 1.16,
+     "peer_median": 0.88,
+     "n_peers": 3,
+     "rel": 1.3181818181818181
+    },
+    {
+     "q": "2023-03-31",
+     "actual": "2023-03-31",
+     "company": 1.33,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-06-30",
+     "actual": "2023-06-30",
+     "company": 1.32,
+     "peer_median": 0.98,
+     "n_peers": 3,
+     "rel": 1.3469387755102042
+    },
+    {
+     "q": "2023-09-30",
+     "actual": "2023-09-30",
+     "company": 1.01,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-12-31",
+     "actual": "2023-12-31",
+     "company": 1.17,
+     "peer_median": 0.73,
+     "n_peers": 3,
+     "rel": 1.6027397260273972
+    },
+    {
+     "q": "2024-03-31",
+     "actual": "2024-03-31",
+     "company": 1.28,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-06-30",
+     "actual": "2024-06-30",
+     "company": 1.16,
+     "peer_median": 0.77,
+     "n_peers": 3,
+     "rel": 1.5064935064935063
+    },
+    {
+     "q": "2024-09-30",
+     "actual": "2024-09-30",
+     "company": 1.31,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-12-31",
+     "actual": "2024-12-31",
+     "company": 1.08,
+     "peer_median": 0.6499999999999999,
+     "n_peers": 4,
+     "rel": 1.6615384615384619
+    },
+    {
+     "q": "2025-03-31",
+     "actual": "2025-03-31",
+     "company": 1.03,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2025-06-30",
+     "actual": "2025-06-30",
+     "company": 0.88,
+     "peer_median": 0.5449999999999999,
+     "n_peers": 4,
+     "rel": 1.6146788990825691
+    },
+    {
+     "q": "2025-09-30",
+     "actual": "2025-09-30",
+     "company": 0.98,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2025-12-31",
+     "actual": "2025-12-31",
+     "company": 1.47,
+     "peer_median": 0.585,
+     "n_peers": 4,
+     "rel": 2.5128205128205128
+    },
+    {
+     "q": "2026-03-31",
+     "actual": "2026-03-31",
+     "company": 1.08,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2026-06-30",
+     "actual": "2026-06-30",
+     "company": 0.93,
+     "peer_median": 0.56,
+     "n_peers": 4,
+     "rel": 1.6607142857142856
+    },
+    {
+     "q": "2026-09-30",
+     "actual": "2026-09-30",
+     "company": 0.82,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    }
+   ],
+   "ps_stats": {
+    "n": 10,
+    "median": 1.5546166162604518,
+    "min": 0.989247311827957,
+    "max": 2.5128205128205128
+   },
+   "psg_series": [
+    {
+     "q": "2021-12-31",
+     "actual": "2021-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-03-31",
+     "actual": "2022-03-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-06-30",
+     "actual": "2022-06-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-09-30",
+     "actual": "2022-09-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2022-12-31",
+     "actual": "2022-12-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-03-31",
+     "actual": "2023-03-31",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-06-30",
+     "actual": "2023-06-30",
+     "company": null,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-09-30",
+     "actual": "2023-09-30",
+     "company": 0.39073448919711923,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2023-12-31",
+     "actual": "2023-12-31",
+     "company": 0.5662922799512546,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-03-31",
+     "actual": "2024-03-31",
+     "company": 0.2946778210043063,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-06-30",
+     "actual": "2024-06-30",
+     "company": 0.21914136298126383,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-09-30",
+     "actual": "2024-09-30",
+     "company": 0.21889523937484304,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2024-12-31",
+     "actual": "2024-12-31",
+     "company": 0.1561565547815076,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2025-03-31",
+     "actual": "2025-03-31",
+     "company": 0.16757338846532727,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2025-06-30",
+     "actual": "2025-06-30",
+     "company": 0.16515042735042768,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2025-09-30",
+     "actual": "2025-09-30",
+     "company": 0.22414873889465792,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2025-12-31",
+     "actual": "2025-12-31",
+     "company": 0.14073219451285063,
+     "peer_median": null,
+     "n_peers": 0,
+     "rel": null
+    },
+    {
+     "q": "2026-03-31",
+     "actual": "2026-03-31",
+     "company": 0.042197061519849983,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2026-06-30",
+     "actual": "2026-06-30",
+     "company": 0.02328885793871866,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    },
+    {
+     "q": "2026-09-30",
+     "actual": "2026-09-30",
+     "company": 0.015514988633906603,
+     "peer_median": null,
+     "n_peers": 1,
+     "rel": null
+    }
+   ],
+   "psg_stats": {
+    "n": 0,
+    "median": null,
+    "min": null,
+    "max": null
+   },
+   "growth_ratio": null,
+   "ps_reading": 1.5546166162604518,
+   "psg_reading": null,
+   "ps_reading_ref_only": 1.5546166162604518,
+   "geo_base": 1.0,
+   "base_source": "兩條都取不到：1.00，列承重輸入",
+   "sens": {
+    "low": null,
+    "high": null,
+    "ps_only": null,
+    "psg_only": null
+   },
+   "divergence": null,
+   "divergence_gt_30pct": null,
+   "valid_points": {
+    "ps": 10,
+    "psg": 0,
+    "window_quarters": 20,
+    "min_required": 12,
+    "meets_12": false
+   },
+   "gaps": [
+    "PS 有效點 10 < 12",
+    "PSG 有效點 0 < 12"
+   ],
+   "notes": [
+    "PS 有效點 10 < 12，只作參考，不進基準"
+   ]
+  }
+ },
+ "peers": [
+  "WPP_L",
+  "PUB",
+  "DENTSU",
+  "HAVAS"
+ ],
+ "peers_missing": [],
+ "ps_series": [
+  {
+   "q": "2021-12-31",
+   "actual": "2021-12-31",
+   "company": 1.09,
+   "peer_median": 1.03,
+   "n_peers": 3,
+   "rel": 1.058252427184466
+  },
+  {
+   "q": "2022-03-31",
+   "actual": "2022-03-31",
+   "company": 1.23,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2022-06-30",
+   "actual": "2022-06-30",
+   "company": 0.92,
+   "peer_median": 0.93,
+   "n_peers": 3,
+   "rel": 0.989247311827957
+  },
+  {
+   "q": "2022-09-30",
+   "actual": "2022-09-30",
+   "company": 0.91,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2022-12-31",
+   "actual": "2022-12-31",
+   "company": 1.16,
+   "peer_median": 0.88,
+   "n_peers": 3,
+   "rel": 1.3181818181818181
+  },
+  {
+   "q": "2023-03-31",
+   "actual": "2023-03-31",
+   "company": 1.33,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-06-30",
+   "actual": "2023-06-30",
+   "company": 1.32,
+   "peer_median": 0.98,
+   "n_peers": 3,
+   "rel": 1.3469387755102042
+  },
+  {
+   "q": "2023-09-30",
+   "actual": "2023-09-30",
+   "company": 1.01,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-12-31",
+   "actual": "2023-12-31",
+   "company": 1.17,
+   "peer_median": 0.73,
+   "n_peers": 3,
+   "rel": 1.6027397260273972
+  },
+  {
+   "q": "2024-03-31",
+   "actual": "2024-03-31",
+   "company": 1.28,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-06-30",
+   "actual": "2024-06-30",
+   "company": 1.16,
+   "peer_median": 0.77,
+   "n_peers": 3,
+   "rel": 1.5064935064935063
+  },
+  {
+   "q": "2024-09-30",
+   "actual": "2024-09-30",
+   "company": 1.31,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-12-31",
+   "actual": "2024-12-31",
+   "company": 1.08,
+   "peer_median": 0.6499999999999999,
+   "n_peers": 4,
+   "rel": 1.6615384615384619
+  },
+  {
+   "q": "2025-03-31",
+   "actual": "2025-03-31",
+   "company": 1.03,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2025-06-30",
+   "actual": "2025-06-30",
+   "company": 0.88,
+   "peer_median": 0.5449999999999999,
+   "n_peers": 4,
+   "rel": 1.6146788990825691
+  },
+  {
+   "q": "2025-09-30",
+   "actual": "2025-09-30",
+   "company": 0.98,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2025-12-31",
+   "actual": "2025-12-31",
+   "company": 1.47,
+   "peer_median": 0.585,
+   "n_peers": 4,
+   "rel": 2.5128205128205128
+  },
+  {
+   "q": "2026-03-31",
+   "actual": "2026-03-31",
+   "company": 1.08,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2026-06-30",
+   "actual": "2026-06-30",
+   "company": 0.93,
+   "peer_median": 0.56,
+   "n_peers": 4,
+   "rel": 1.6607142857142856
+  },
+  {
+   "q": "2026-09-30",
+   "actual": "2026-09-30",
+   "company": 0.82,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  }
+ ],
+ "ps_stats": {
+  "n": 10,
+  "median": 1.5546166162604518,
+  "min": 0.989247311827957,
+  "max": 2.5128205128205128
+ },
+ "psg_series": [
+  {
+   "q": "2021-12-31",
+   "actual": "2021-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-03-31",
+   "actual": "2022-03-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-06-30",
+   "actual": "2022-06-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-09-30",
+   "actual": "2022-09-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2022-12-31",
+   "actual": "2022-12-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-03-31",
+   "actual": "2023-03-31",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-06-30",
+   "actual": "2023-06-30",
+   "company": null,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-09-30",
+   "actual": "2023-09-30",
+   "company": 0.39073448919711923,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2023-12-31",
+   "actual": "2023-12-31",
+   "company": 0.5662922799512546,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-03-31",
+   "actual": "2024-03-31",
+   "company": 0.2946778210043063,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-06-30",
+   "actual": "2024-06-30",
+   "company": 0.21914136298126383,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-09-30",
+   "actual": "2024-09-30",
+   "company": 0.21889523937484304,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2024-12-31",
+   "actual": "2024-12-31",
+   "company": 0.1561565547815076,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2025-03-31",
+   "actual": "2025-03-31",
+   "company": 0.16757338846532727,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2025-06-30",
+   "actual": "2025-06-30",
+   "company": 0.16515042735042768,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2025-09-30",
+   "actual": "2025-09-30",
+   "company": 0.22414873889465792,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2025-12-31",
+   "actual": "2025-12-31",
+   "company": 0.14073219451285063,
+   "peer_median": null,
+   "n_peers": 0,
+   "rel": null
+  },
+  {
+   "q": "2026-03-31",
+   "actual": "2026-03-31",
+   "company": 0.042197061519849983,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2026-06-30",
+   "actual": "2026-06-30",
+   "company": 0.02328885793871866,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  },
+  {
+   "q": "2026-09-30",
+   "actual": "2026-09-30",
+   "company": 0.015514988633906603,
+   "peer_median": null,
+   "n_peers": 1,
+   "rel": null
+  }
+ ],
+ "psg_stats": {
+  "n": 0,
+  "median": null,
+  "min": null,
+  "max": null
+ },
+ "growth_ratio": null,
+ "ps_reading": 1.5546166162604518,
+ "psg_reading": null,
+ "geo_base": 1.0,
+ "base_source": "兩條都取不到：1.00，列承重輸入",
+ "sens": {
+  "low": null,
+  "high": null,
+  "ps_only": null,
+  "psg_only": null
+ },
+ "valid_points": {
+  "ps": 10,
+  "psg": 0,
+  "window_quarters": 20,
+  "min_required": 12,
+  "meets_12": false
+ },
+ "divergence": null,
+ "divergence_gt_30pct": null,
+ "window": {
+  "first": "2021-12-31",
+  "last": "2026-09-30"
+ }
 }

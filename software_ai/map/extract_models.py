@@ -43,6 +43,8 @@ MODELS = [
     ("workday", "WDAY"), ("atlassian", "TEAM"), ("intuit", "INTU"), ("relx", "RELX"),
     # 2026-12-15 新增（個股模型 software_ai/tencent v0.1；地位活頁簿掛 0700-GAM 列）
     ("tencent", "0700-GAM"),
+    # 2026-12-19 新增（軟體地圖侵蝕型龍頭三檔與美團；個股模型 v0.1）
+    ("teleperformance", "TEP"), ("tcs", "TCS"), ("omnicom", "OMC"), ("meituan", "3690"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")
