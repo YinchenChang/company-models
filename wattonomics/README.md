@@ -19,8 +19,8 @@
 | 規劃書 | `docs/plan/20261028_全市場GW帳_規劃.md` |
 | 工作單 | `wattonomics/docs/workorders/` |
 | 證據（查證代理產出，chat 端複核後才入 In） | `wattonomics/evidence_raw/`；`tools/import_evidence.py` → `builder/seed/evidence_v0.1.json`（DB_Evidence，附 C 段判定）；`tools/import_funding.py` → `builder/seed/funding_v<版>.json`（FundRaw、Facility，附 G／H／Q 段判定與更正） |
-| 公開網頁（公司內可開） | https://yinchenchang.github.io/company-models/wattonomics/ （gh-pages 分支 `wattonomics/index.html`；由 `markets/invest_map/publish_pages.sh` 隨地圖一併發布，取 `model/CURRENT` 對應的 explorer）；私人版 claude.ai artifact 同內容 |
-| 互動頁取數 | `data/explorer_v*.json`（`tools/export_explorer.py`；扁平紀錄，含標記與來源 ID） |
+| 公開網頁（公司內可開） | https://yinchenchang.github.io/company-models/wattonomics/ （gh-pages 分支 `wattonomics/index.html`；閱讀頁由 `tools/nomics_pages/` 產生與發布，讀 `data/wattonomics_snapshot_v<版本>.json`，見 `tools/nomics_pages/README.md`。2026-12-16 以前的互動頁 `explorer/` 與趨勢帶 `trend/` 已退場，程式在 git 歷史） |
+| 扁平取數檔 | `data/explorer_v*.json`（`tools/export_explorer.py`；扁平紀錄，含標記與來源 ID；原供互動頁使用，建置流程仍會產生，目前沒有網頁讀它） |
 | AI半導體 次產業比例 | `markets/invest_map/data/segments_ai_semis_v0.2.3.csv`（SegIn 頁鏡像；Spend 拆分） |
 
 ## 建置（每個 Excel 新版本）
@@ -38,51 +38,13 @@ soffice --headless --calc --convert-to xlsx:"Calc MS Excel 2007 XML" --outdir wa
 # 3) 匯出快照並指向它
 python3 wattonomics/tools/export_snapshot.py wattonomics/model/<檔名>.xlsx wattonomics/data/wattonomics_snapshot_vX.Y.json
 echo wattonomics_snapshot_vX.Y.json > wattonomics/data/CURRENT_SNAPSHOT; echo <檔名> > wattonomics/model/CURRENT
-# 3b) 互動頁取數
+# 3b) 扁平取數檔
 python3 wattonomics/tools/export_explorer.py wattonomics/model/<檔名>.xlsx wattonomics/data/explorer_vX.Y.json
 # 4) 核對（錯誤格 0、Checks 全過〔WGOV_Errors＝0〕、In 每列有標記與來源、快照一致、本 README 含固定規格）
 python3 wattonomics/tools/check.py wattonomics/model/<檔名>.xlsx wattonomics/data/wattonomics_snapshot_vX.Y.json
 ```
 
 Gap 頁敏感度（lag_bldg、ai_sh 低／高；只在暫存目錄改輸入格並以 LibreOffice 重算）：`python3 wattonomics/tools/gap_sensitivity.py wattonomics/model/<檔名>.xlsx`
-
-## 趨勢帶（網頁開頭五張趨勢圖；2026-12-03 增訂，2026-12-04 改 v1.1 版面）
-
-- **規格**：`docs/plan/nomics趨勢圖規格.md` v1.1（Andy 2026-12-03 指示與核可；2026-12-04 看過實物後改版：易讀第一、一張圖一列、摘要三行、詳細說明折疊、雙軸與柱上數字）；同時適用 `docs/plan/高不確定性預估工作原則.md`（實績與本庫基準分開畫；證據到哪，實線畫到哪）。共用程式 `tools/trend_charts/`（三層共用，本層不改）。
-- **檔案**（都在 `wattonomics/trend/`）：`build_trend.py`（產生與核對）、`seed_actuals.csv`（公司模型歷史頁的季度資本支出實績，逐格登錄檔名、工作表、儲存格）、`<日期>_Wattonomics_Trend_v<基準版號>-t<序號>.xlsx`（趨勢活頁簿：`Trend_Charts`、`Trend` 兩張表）、`CURRENT`（指向現行趨勢活頁簿）。
-- **資料權威**：基準活頁簿（`model/CURRENT` 指向的 xlsx）；具名範圍另與 `data/CURRENT_SNAPSHOT` 快照的 names 交叉比對，不同即停。趨勢活頁簿不是基準：不含公式、不新增具名範圍，基準版號不因趨勢圖而變動。
-- **五張圖**：W1 市場上線 IT GW（P；`WIF_MktGW_YE_*`、`WIF_MktGW_YE_A_D0_SiteOnly_*`、`WIF_MktGW_Add_*`，2024–2032）｜W2 資金缺口（A；`WIF_Gap_NeedOwn_A_D0_*`、`WIF_Gap_NonAI_*`〔兩段相加＝`WIF_Gap_Need_A_D0_*`〕、`WIF_Gap_OCF_*`、`WIF_Gap_Short_A_D0_*`、`WIF_Gap_CumUnarranged_A_D0_*`，2026–2030）｜W3 季度資本支出實績對模型路徑（A；Microsoft、Alphabet、Amazon、Meta 四家 Q 頁單季實績合計，對 CapexGW「曆年資本支出」四家合計 ÷ 4）｜W4 資金來源結構（I；`WIF_Funding_<玩家>_<yyyy>_gross_ext_pct`，Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave）｜W5 錢花到哪裡（A；`WIF_Spend_it_sum_*`、`WIF_Spend_fac_sum_*`、`WIF_Spend_self_gen_*`，2024–2032）。
-- **v1.1 版面與畫法**（Andy 2026-12-04；數值、來源、性質、標記沿用 v1.0，只有 W2 的「需要的錢」改成兩段）：
-  - 一張圖一列，寬度同頁面內容欄（`.wrap`）；每張圖有「摘要」（≤120 字，實際寫在 80 字上下，寬 390px 的手機上三行內放得完）與折疊的「詳細說明與限制」（＝趨勢活頁簿的「圖說」）。標題用中性問句（W3 改為「大廠每季實際資本支出，和模型路徑差多少？」；實績高於路徑＝模型低估支出與資金需求，無關好壞）。
-  - 摘要裡的數字只能是該圖 Trend 表某一點的顯示值（`trend_svg.fmt`）；例外逐一列在 `build_trend.py` 的 `SUMMARY_OTHER`（目前只有 W2 的「11」家）。走勢描述（哪幾年不足、哪幾家升降、何時見頂）在 `build()` 內對基準值斷言，不符即停；`--verify` 另查摘要數字與字數。
-  - 各圖畫法：
-
-    | 圖 | 左軸 | 右軸 | 圖上標數字 |
-    |---|---|---|---|
-    | W1 | 年新增＝柱（IT GW／年） | 年底上線兩條線（IT GW） | 柱每根；主路徑年底線 2025 年起每點（2024 年與柱上數字重疊，不標）；只計站點證據的線不標 |
-    | W2 | 需要的錢＝堆疊柱（下段 AI 資料中心、上段非 AI）；營業現金流＝線 | 當年尚需新融資、累計尚未安排＝線 | 柱的兩段；右軸兩條線只標各自最高的一年；營業現金流不標 |
-    | W3 | 四家季度實績＝柱；模型路徑＝線 | — | 柱每根；路徑每年一點（25Q1、26Q4、27Q4） |
-    | W4 | 六家各一條線（倍） | — | 每家最新一點 |
-    | W5 | IT 設備、廠房、自建發電＝堆疊柱 | — | 每段（自建發電一段太矮，共用程式自動略過） |
-  - W2 的 AI／非 AI：活頁簿 Gap 頁本來就有兩個數——第 708 列「需要①：11 家 AI 資料中心資本支出」（`WIF_Gap_NeedOwn_A_D0_*`）與第 703 列「需要②：11 家非 AI 資本支出」（＝第 671 列，`WIF_Gap_NonAI_*`），第 709 列需要合計＝①＋②（`WIF_Gap_Need_A_D0_*`）。兩段同為 11 家、同為曆年，所以直接畫成堆疊柱，不另計算；`build()` 斷言 ①＋②＝合計。每點備註第一行寫「合計＝AI＋非 AI」與三個名稱。非 AI 的口徑：七家＝全公司曆年資本支出 − AI（AI 占比 ai_sh 是假設，只影響兩段怎麼分），SpaceX／xAI 取個股模型值，WhiteFiber、OpenAI、Anthropic 無模型值、以 0 計（`WIF_Gap_NonAIZeroCells_*`＝3，斷言）。序列順序把「非 AI」排在最後，讓前四個序列的顏色與 v1.0 相同（橘＝營業現金流、綠＝當年尚需新融資、紫＝累計尚未安排）。
-  - 頁面端（`explorer/template.html`）對共用樣式的三個覆寫：SVG `overflow:visible`（軸單位文字靠外對齊，否則被裁）；堆疊柱內數字改用頁面文字色加底色描邊（基準柱是淡色，共用樣式的白字看不清）；寬 720px 以下摘要字級 13px。
-- **固定做法**：
-  - 圖上每一點只有三種來路：直接抄一個基準儲存格；直接抄或加總種子檔登錄的公司模型儲存格；為與季度實績同軸，把基準曆年值加總後 ÷ 4（標 Derived，備註以「算式：」開頭）。不另算成長率或比值；圖卡讀數是 Trend 表某一點的值。
-  - 來源欄可機器讀回：`檔名｜名稱 WIF_…｜工作表!儲存格` 或 `檔名｜工作表!儲存格`，多格以「；」分隔。
-  - 性質：活頁簿 Deploy、Gap、Spend 頁整列為基準，圖上一律畫基準（虛線、淡色虛框），2024–2025 也不當實績（市場 GW 來自站點觀測與第三方推估，不是公司公布值）。W3 的季度財報與法說值為實績（合計點的標記取成分中最弱者）。W4 逐點回 FundRaw 查分子各採用列的標記：全為 Verified → 實績／Verified；只含 Verified 與由財報換算的 Derived → 實績／Derived；含 Interested-party 或媒體報導列 → 自揭／Interested-party（空心點），備註列出分子組成、F# 編號與標記。本輪不畫第三方參照。
-  - 輸出層無區間（規格第 3 節）：活頁簿沒有市場 GW、Gap、Spend 輸出層的低／高值，不在活頁簿外重算；不畫色帶，圖說寫明承重輸入是假設、未畫區間，各點備註列承重輸入與標記。
-  - `WIF_Evidence_<yyyy>`（低／基準／高；2026–2030）是「該年新增 GW 有證據支撐的比例」，分母含主路徑年新增、覆蓋缺口與 W2，不是 GW 的區間，所以不畫成色帶；只寫進 W1 圖說與年新增各點的備註。圖說的定性描述由 `build_trend.py` 對基準值斷言，不符即停。
-  - W3 實績口徑：Microsoft 公司口徑含融資租賃、Alphabet 購置不動產與設備、Amazon 現金淨額、Meta 含融資租賃本金。與 CapexGW 曆年路徑相比，Alphabet、Amazon、Meta 各年同口徑；Microsoft 只有 2026 年起同口徑，路徑的 FY2024、FY2025 取 In Y2（現金 PP&E；CapexGW 第 14 列「Y2（代入）」），所以 2025 年以前兩線的差距是 Microsoft 口徑差。W2 的「當年尚需新融資」＝需要 − 營業現金流 − 推得融資租賃（`WIF_Gap_FinLeaseSrc_*`，圖上未畫）。W5 的自建發電不在 Tokenomics 內，用 Wattonomics 自有參數（self_sh、self_gw、self_px）。Oracle（財年季與曆季差一個月）、CoreWeave 與 Nebius（歷史頁只有 2026 年季度）未納入。
-- **更新流程**（基準升版、或每個財報季公司模型滾入新一季後）：
-```bash
-python3 wattonomics/trend/build_trend.py --reseed     # 公司模型升版或新增一季時：由各公司模型 dist 內現行 xlsx 重抄種子檔（列位與標籤不符即停；新增一季要先在 build_trend.py 的 QUARTERS、SEED_MAP 加欄）
-python3 wattonomics/trend/build_trend.py              # 重產趨勢活頁簿並寫 CURRENT（改檔名日期與序號：build_trend.py 的 TREND_DATE、TREND_SEQ；repo 內只留現行檔，舊檔 `git rm`）
-python3 tools/trend_charts/check_trend.py wattonomics/trend/$(cat wattonomics/trend/CURRENT) --json build/wattonomics_trend_check.json   # 須 0 ERROR
-python3 wattonomics/trend/build_trend.py --verify     # 逐點對回基準與公司模型檔，並重產比對；不同即結束碼 1
-python3 wattonomics/explorer/build_page.py wattonomics/data/explorer_vX.Y.json <out.html>   # 預設讀 trend/CURRENT；第三個參數可指定趨勢活頁簿
-```
-- 改版面後要截圖看：寬 1400 與寬 420 各一張，確認一張一列、柱上數字不重疊、左右軸刻度與單位都在、摘要三行內沒有被截斷（`.tb-sum` 的 scrollHeight 不大於 clientHeight）、詳細說明預設折疊。
-- 發布前由未參與製作的代理逐點核對圖上數字與來源（規格第 5 節）。`資料至`超過 4 個月，圖卡自動顯示「已 N 個月未更新」。
 
 ## Excel 相容（2026-11-25 增訂；Andy 以 Excel 開檔發現）
 
@@ -222,6 +184,7 @@ python3 wattonomics/explorer/build_page.py wattonomics/data/explorer_vX.Y.json <
 - v0.3.7（2026-11-18）：由 #650 拆出的 PR 甲（草稿、待 Andy 確認；Siliconomics 快照仍固定 v0.19）。只含 C4a：2028–29 證據比例區間改走分母 ④ 軸 [Assumed]。**既有 `WIF_` 名稱 4 個變動（`WIF_Evidence_Lo／Hi_2028、2029`）、0 新增／刪除**；部署與市場 GW、Spend、Gap、NVIDIA 對帳點不變。C4b（xAI 前一年存量）連動 Gap 頁，另案 v0.3.8。報告 `docs/verify/20261118_v0.3.7_build.md`；Decisions GL01-123。
 - v0.3.8（2026-11-19）：上游換讀 Siliconomics v0.22（原固定 v0.19；Andy 2026-11-19 13:43「其他照預設。」、15:04「按預設繼續進行。」）。沒有改任何輸入與公式；既有 `WIF_` 510 個改值、0 個新增或刪除：年新增 IT GW 2027 25.50 → 25.68、2028 29.31 → 29.47；證據比例 2027 0.472 → 0.469、2028 0.518 → 0.515（2028 低值 0.4522，離 0.45 剩 0.002）；NVIDIA 資料中心營收對帳點 2025 0.826 → 1.017（Checks N-K0 轉 OK；原因是 Siliconomics 每 GW NVIDIA 內容改認列口徑，不是本庫 GW 被驗證）、2026 0.998、2027 0.834；Gap 逐年缺口變動 0.01% 以內。原定佔用 v0.3.8 的 C4b（xAI 前一年存量，草稿 #658）改排 v0.3.9。Decisions GL01-124；報告 `docs/verify/20261119_v0.3.8_build.md`；影響分析 `docs/reports/20261118_三層對帳/watt-v038-impact/`。
 - v0.3.9（2026-11-19；Andy 19:29 決定合併）：C4b——In `mw_xai` 2023＝0、2024＝300 MW（SpaceX 424B4），xAI 2025 新納入存量 0.8 → 年新增 0.5（2024 年新增 0.3）。既有 `WIF_` 122 個改值、0 新增、0 刪除；部署與市場 GW 只動 2024–2025；NVIDIA 對帳點 2025 年 1.017 → 1.080；Gap 頁 xAI AI 資本支出 2024 10.18 → 21.60、2025 25.18 → 38.19（GW 推算口徑；424B4 實際 5.633／12.727；修法選項待 Andy）。原草稿 #658（當時版號 v0.3.8）以新版為底重做。Decisions GL01-125；報告 `docs/verify/20261119_v0.3.9_build.md`。 **H1（同日 19:16 Andy 選定）**：Gap 頁 2024–2025 AI 資本支出主讀法改讀實績——七家讀 CapexGW「曆年 AI 資本支出」，xAI 讀 424B4 現金口徑 5.633／12.727（In S15）；GW 推算保留為並列讀法 A；`WIF_Gap_*` 2024–25 年 66 個改值，2026 年起不變；開關 `WO_OFF=H1`。H1b（19:29）：xAI 同兩年非 AI 資本支出補 424B4 Space＋Connectivity 5.530／8.010，再改 16 個 `WIF_Gap_*`。Decisions GL01-126。
+- v0.4.0（2026-12-16；Andy 決定卡選「改基準點值」）：2029、2030 年主路徑年新增 IT GW 扣「政治與融資折減」。In 頁 S16 新增四個比例（Assumed，附低／高）：四大雲端 2029 年 10%（−5%～20%）、2030 年 5%（−10%～15%）；靠融資的買方（Oracle、OpenAI、xAI、CoreWeave、Nebius、WhiteFiber、其他新雲、主權、Anthropic）兩年各 15%（0～40%）。年新增 2029 年 29.57 → 26.63（區間 23.0–30.5）、2030 年 29.86 → 28.01（區間 24.6–31.6）；2028 年以前與 2031–32 年年新增不變；年底上線 2030 年 159.4 → 154.7；支出合計 2029 年 1480 → 1334、2030 年 1495 → 1402（十億美元）。中國、「其他」與 SiteOnly 不折減；g 與 2031–32 年走未折減鏈。新名稱 `WIF_MktGW_AddPolLo_<年>`、`WIF_MktGW_AddPolHi_<年>`（區間）。既有列位不動（新列都在 CapexGW、Deploy 頁尾）。已知限制：Gap 頁付款年資本支出金額仍讀個股模型，不隨 GW 折減；折減幅度是假設，證據比例上升只因分母變小。同輪：協調橋接 `siliconomics/docs/reports/20261216_協調橋接_v0.4.0.xlsx`、狀態檔重匯（換算值 2028 年 28.27 → 26.93、2029 年 28.48 → 26.16 GW；Siliconomics 基準未改，另案處理）；直接讀本快照的 ABB v0.1.3、Vertiv v0.1.3、高力 v0.1.1 重建；閱讀頁未更新（見建置紀錄）。報告 `docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html`、建置紀錄 `docs/verify/20261216_v0.4.0_build.md`；Decisions GL01-127。
 - v0.3.6（2026-11-16）：檢核清單 A 節修補，依據 **Andy 2026-11-16 22:22「我同意你的建议，然后去把它解决」**；Wattonomics 單層 PR。報告 `docs/verify/20261116_v0.3.6_build.md`；Decisions GL01-117 至 GL01-122。**既有 `WIF_` 名稱 0 變動（基準 GW、`WIF_MktGW_Add_2026–2030` 不變）**；新增 10 名（`WIF_Evidence_Lo_<yyyy>`、`WIF_Evidence_Hi_<yyyy>`，2026–2030）。
   - ① 上游換讀：Siliconomics 改讀 main 現行 v0.19（CURRENT_SNAPSHOT，不再 `--sil-snapshot` 固定 v0.18；v0.19 只改 2029 年 `*_Base`，只影響 Compare／Checks 並列值，例如 `SIF_DeployGW_Base` 2029 51.12 → 42.70、X4-K1 headroom 2029 43% → 37%）；Tokenomics 改讀 v22.0（`tools/tokenomics/import_tokenomics.py` 自 Tokenomics main 79f6b30 抽 `data/tokenomics_snapshot_v22.0.json`；本庫讀的 23 名與 v21.10 逐值相同）。
   - ② Checks N-K0（2025 實績年 NVIDIA 對帳點帶外 WARN；協調規則 v1.4.3 C0）；Compare F (8) 說明改為「2025 為實績年，依 C0 判讀；水準受非 NVIDIA 占比口徑影響，已開對帳單」。

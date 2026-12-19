@@ -1,0 +1,112 @@
+{
+ "folder": "zhipu",
+ "own_symbol": "2513.HK",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 zhipu_pre.xlsx → zhipu_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "Reverse",
+   "cell": "B50",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "H1059",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2513.HK"
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "H1060",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0100.HK"
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "K1059",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2513.HK"
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "K1060",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "0100.HK"
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "I1059",
+   "kind": "note",
+   "symbol": "2513.HK",
+   "anchor": 334.0,
+   "anchor_close": 334.0
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "I1060",
+   "kind": "note",
+   "symbol": "0100.HK",
+   "anchor": 102.400002,
+   "anchor_close": 102.400002
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "T1059",
+   "kind": "note",
+   "symbol": "2513.HK",
+   "anchor": 334.0,
+   "anchor_close": 334.0
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "D1059",
+   "kind": "value",
+   "symbol": "2513.HK",
+   "anchor": 334,
+   "anchor_close": 334.0
+  },
+  {
+   "sheet": "SRC_ZP",
+   "cell": "D1060",
+   "kind": "value",
+   "symbol": "0100.HK",
+   "anchor": 102.4,
+   "anchor_close": 102.400002
+  },
+  {
+   "sheet": "Val",
+   "cell": "A11",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A148",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A36",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A37",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "K152",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  }
+ ]
+}

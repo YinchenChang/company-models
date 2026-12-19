@@ -1,0 +1,137 @@
+{
+ "folder": "nebius",
+ "own_symbol": "NBIS",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 nebius_pre.xlsx → nebius_post.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B151",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWV"
+  },
+  {
+   "sheet": "In",
+   "cell": "B158",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "IREN"
+  },
+  {
+   "sheet": "In",
+   "cell": "B164",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ORCL"
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NBIS"
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "symbol": "NBIS",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "H151",
+   "kind": "note",
+   "symbol": "CRWV",
+   "anchor": 39.509998,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "H158",
+   "kind": "note",
+   "symbol": "IREN",
+   "anchor": 11.82,
+   "anchor_close": 11.82
+  },
+  {
+   "sheet": "In",
+   "cell": "H164",
+   "kind": "note",
+   "symbol": "ORCL",
+   "anchor": 101.190002,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "NBIS",
+   "anchor": 81.309998,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "In",
+   "cell": "E151",
+   "kind": "value",
+   "symbol": "CRWV",
+   "anchor": 39.51,
+   "anchor_close": 39.509998
+  },
+  {
+   "sheet": "In",
+   "cell": "E158",
+   "kind": "value",
+   "symbol": "IREN",
+   "anchor": 11.82,
+   "anchor_close": 11.82
+  },
+  {
+   "sheet": "In",
+   "cell": "E164",
+   "kind": "value",
+   "symbol": "ORCL",
+   "anchor": 101.19,
+   "anchor_close": 101.190002
+  },
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "NBIS",
+   "anchor": 81.31,
+   "anchor_close": 81.309998
+  },
+  {
+   "sheet": "Val",
+   "cell": "A42",
+   "kind": "date",
+   "anchor": "11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E38",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E39",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E40",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "E44",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
   - 常數格、新值 ÷ 舊值＝同列提到的代號（或標籤含 P/E 的自身代號）11-20 ÷ 11-13 收盤 → scale
   - 文字或公式只差 11-13 → 11-20 的日期 → date；公式新出現 DATE(2026,11,20) → datefn
   - value／sub／scale 同列、含 2026-11-20 的長出處文字 → note
-  另併入 tools/weekly_px/manual_items.json（比對抓不到的項目：px1120 前後收盤相同、或單位不同）。
+  另併入 tools/weekly_px/manual_items.json（比對抓不到的項目：px1120 前後收盤相同、或單位不同；kind＝skip 表示該格由建置程式自己換價，不列）。
 Sens、Coord 快照頁的值不列（由快照程式重跑）。最後在現行成品上逐項驗證錨點仍在原位（列號位移時依 A、B 欄標題找新位置）。
 
 用法：python3 tools/weekly_px/make_manifest.py <資料夾> <換價前 xlsx> <換價後 xlsx> [--own 代號]
@@ -244,7 +244,10 @@ def main():
     # 人工補列（同格同種類以人工為準）
     if os.path.exists(MANUAL):
         for i in json.load(open(MANUAL, encoding="utf-8")).get(folder, []):
+            if i["kind"] == "skip":      # 這一格改由建置程式自己換價（例：Microsoft 同業中位數）：位置對齊現行成品後刪掉該格全部項目
+                continue
             items = [x for x in items if not (x["sheet"] == i["sheet"] and x["cell"] == i["cell"] and x["kind"] == i["kind"])]
+            i["_manual"] = True
             items.append(i)
     cur = glob.glob(os.path.join(ROOT, folder, "dist", "*.xlsx"))
     bad = []
@@ -258,6 +261,14 @@ def main():
                 else:
                     bad.append(i)
     items = [i for i in items if i not in bad]
+    if os.path.exists(MANUAL):   # 位置對齊現行成品後再套一次人工補列：自動項目搬位後可能和人工項目落在同一格
+        man = json.load(open(MANUAL, encoding="utf-8")).get(folder, [])
+        skip = {(i["sheet"], i["cell"]) for i in man if i["kind"] == "skip"}
+        mk = {(i["sheet"], i["cell"], i["kind"]) for i in man}
+        items = [i for i in items if (i["sheet"], i["cell"]) not in skip
+                 and (i.get("_manual") or (i["sheet"], i["cell"], i["kind"]) not in mk)]
+    for i in items:
+        i.pop("_manual", None)
     items.sort(key=lambda i: (i["sheet"], i["kind"], i["cell"]))
     out = dict(folder=folder, own_symbol=own, anchor_file="markets/prices/anchor_20261120.csv",
                source=f"make_manifest.py：比對 {os.path.basename(before)} → {os.path.basename(after)}（px1120）並以現行成品驗證",

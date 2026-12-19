@@ -56,7 +56,7 @@
 - 各公司資料夾內的 `CLAUDE.md` 沿用各自來源模板的工作守則；與本 README 衝突時，以本 README 的流程與範圍為準。
 - **高不確定性預估工作原則（Andy 2026-11-19；工作方式卡 v1.12 第 9 節，適用所有專案與所有被指派的工作）：** 題目屬於高不確定性預估（未發生、關鍵輸入未揭露、來源差距大或互相引用）時，依 [`docs/plan/高不確定性預估工作原則.md`](docs/plan/高不確定性預估工作原則.md) 執行：證據到哪裡判斷到哪裡，追求真理也要追求 CP 值。派代理的工作單須寫明適用並附此路徑。
 - **代理模型分工（Andy 2026-11-14；工作方式卡 v1.11 第 6 節，適用所有 repo）：** 網路查證、工作單已寫清楚的建置，派代理時指定 Sonnet；獨立核對與需要判斷的工作（證據等級、判斷題、規則解讀）用 Opus；執行中的代理不中途更換。
-- CI：各公司一個 workflow，只在該資料夾有變動時執行（`.github/workflows/<公司>-*.yml`）。
+- CI：各公司一個 workflow，只在該資料夾有變動時執行（`.github/workflows/<公司>-*.yml`）。2026-12-16 起只在 PR 與 main 的 push 執行，分支上的 push 不觸發（要在分支上看檢查結果就開 PR，可用草稿）；同一個 PR 推新提交會取消舊提交還在跑的那一輪。
 - 成品的 Drive 位置：`02-AI供應鏈/個股模型/<類別>/`（雲端大廠、模型商、算力平台、硬體供應鏈；扁平排列、不開公司資料夾；Andy 2026-11-17），對照表 `tools/drive_sync/manifest.csv`。
 
 ## 資料、計算與成品（2026-12-12 起；規則檔《範圍_AI供應鏈》第 28 條）
@@ -65,6 +65,9 @@
 - **成品**：`dist/` 的 xlsx 與 HTML 是產出，不是事實來源；不要在 xlsx 上手改。
 - **核對**：`python3 tools/textdb/engine_all.py`（全部現行成品逐格重算比對）、`python3 tools/textdb/recalc_all.py <暫存夾>`（整本重算後與成品比對）、`python3 tools/weekly_px/check_sens_flat.py`（敏感度快照不得大面積等於基準）。詳見 `tools/textdb/README.md`。
 - 各模型 README 裡「LibreOffice 重算」的寫法沿用舊名，實際執行的是上述替身。
+
+## 共用工具：五張 Nomics 閱讀頁（`tools/nomics_pages/`）
+- Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics 在網站上的首頁（各資料夾的 `index.html`）由 `tools/nomics_pages/` 從底層資料產生；成品與數字登錄清單在 `tools/nomics_pages/site/`、`tools/nomics_pages/ledger/`。核對 `python3 tools/nomics_pages/check.py`（CI `nomics-pages-check`）；發布 `bash tools/nomics_pages/publish_nomics_pages.sh [--push]`。規格、更新做法與已退場的舊程式清單見 `tools/nomics_pages/README.md`。
 
 ## 共用工具：公司模型 HTML 展示層（`tools/company_html/`）
 - HTML 讀程式計算後的成品 xlsx；`<公司>/html.json` ＋ 共用產生器 → `<公司>/dist/<日期>_<公司>模型_v<版本>.html`（單頁自含、每個數字標註來源儲存格）。檢核（重現性、抽數、無手寫數字）在 `ai-semis-build` CI。說明見 `tools/company_html/README.md`。目前：Advantest、Disco、SK 海力士、美光、三星、台積電、NVIDIA、Arista、台達電、廣達、中際旭創、Cerebras 等。風格比照 AI 半導體價值鏈儀表板：白底、青綠主色，不做深色模式。

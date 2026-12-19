@@ -4,8 +4,11 @@ name: ai-semis-build
 # 以 repo 內的建檔程式重新產生 xlsx → LibreOffice headless 重算 → (1) 錯誤格數必須為 0；
 # (2) 與各資料夾 dist/ 的成品逐格比對（數值容差 1e-9）。任何差異都讓 CI 失敗，並輸出前 20 個差異。
 # 比對工具：tools/xlsx_diff.py（本機也可執行）。
+# 2026-12-16（工程類）：分支上的 push 不再觸發，只在 PR 與 main 的 push 執行（原本同一個提交在分支 push 與 PR 各跑一次）；
+# 同一個 PR 推了新提交時，取消舊提交還在跑的那一輪。檢查內容與門檻都沒有改。要在分支上看檢查結果：開 PR（可用草稿）。
 on:
   push:
+    branches: [main]
     paths:
       - 'markets/**'
       - 'siliconomics/**'
@@ -71,6 +74,7 @@ on:
       - 'ajinomoto/**'
       - 'kinsus/**'
       - 'victory_giant/**'
+      - 'wus/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -160,6 +164,7 @@ on:
       - 'ajinomoto/**'
       - 'kinsus/**'
       - 'victory_giant/**'
+      - 'wus/**'
       - 'mediatek/**'
       - 'gce/**'
       - 'nanya_pcb/**'
@@ -183,6 +188,10 @@ on:
       # 其他專案的路徑不觸發本 workflow（docs/OWNERSHIP.md）；'**/html.json' 會比對到 software_ai/*/html.json，須排除
       - '!software_ai/**'
       - '!physical_ai/**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -249,6 +258,7 @@ jobs:
             "gce|python3 gce/build_gce.py|gce/dist"
             "mediatek|python3 mediatek/build_mediatek.py|mediatek/dist"
             "victory_giant|python3 victory_giant/build_victory_giant.py|victory_giant/dist"
+            "wus|python3 wus/build_wus.py|wus/dist"
             "unimicron|python3 unimicron/build_unimicron.py|unimicron/dist"
             "ajinomoto|python3 ajinomoto/build_ajinomoto.py|ajinomoto/dist"
             "kinsus|python3 kinsus/build_kinsus.py|kinsus/dist"

@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symbotic（SYM）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #ec4647;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#ec4647;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+.th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
+<header><h1>Symbotic（SYM）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.2｜最新收盤 2026-12-16｜價格單位：美元</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>Symbotic 收盤 31.41 美元，模型加權目標價 <b>12.5 美元（−60.1%）</b>，強力放空。現價像是把 22 十億美元的在手訂單當成近期營收（推論）；模型認為它轉換很慢、毛利率不高，而且約九成來自 Walmart。</p></div>
+<div class="tiles"><div class="tile"><div class="k">收盤</div><div class="v">31.41 <span class="u">美元</span></div><div class="n">2026-12-16</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">12.5 <span class="u">美元</span></div><div class="n">上檔 −60.1%</div></div><div class="tile"><div class="k">在手訂單</div><div class="v">22.3 <span class="u">十億美元</span></div><div class="n">2026-09-26</div></div><div class="tile"><div class="k">FY2027 認列</div><div class="v">16% <span class="u"></span></div><div class="n">占在手訂單</div></div><div class="tile"><div class="k">Walmart 占營收</div><div class="v">86.7% <span class="u"></span></div><div class="n">FY2026</div></div><div class="tile"><div class="k">企業價值 ÷ 營收</div><div class="v">6.0 <span class="u">倍</span></div><div class="n">FY2026</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>現金流折現 12.1、同業比較 13.0 美元，兩種方法一致；連樂觀情境也只有 17.9。</li><li><b>為什麼看空：訂單轉成營收很慢。</b>FY2027 只認列在手訂單的 16%；現價要成立，一般新簽訂單要是模型的 11 倍。</li><li><b>毛利率不像軟體股。</b>Systems 毛利率 FY2026 21%，模型 FY2029 到 24%；股價卻是模型 FY2028 每股盈餘的 53 倍。</li><li><b>放空的主要風險是倍數與新訂單。</b>Walmart 再加碼或新客戶加速，評等可能改為放空。</li><li><b>最需要觀察：</b>每季 RPO 與未來 12 個月認列比例、Systems 毛利率、Walmart 以外的新客戶。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s8">6 對帳</a><a href="#s9">7 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn"><b>命題：</b>Symbotic 幫 Walmart 等零售商蓋自動化配送中心，在手訂單 22.3 十億美元，10 月又拿到 Walmart 新承諾。收盤的企業價值是 FY2026 營收的 6.0 倍，股價是模型 FY2028 每股盈餘的 53 倍；本頁的推論是，這等於相信訂單很快變成高利潤的營收。模型認為兩件事都慢：FY2027 只認列 RPO 的 16%，Systems 毛利率只到 24% 左右，而且約九成營收來自 Walmart。<b>核心問題：現價要成立，訂單要多大？</b>答案是一般新簽訂單要是模型的 11 倍（圖 1）。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>現價要成立，Symbotic 的訂單要多大？</h2>
+<p class="take"><b>大到不像同一家公司。</b>模型最寬鬆的單項換法（只看樂觀情境）每股 17.9 美元，仍比收盤 31.41 低 43%。整本反解：FY2027 一般新簽 Systems 訂單（不含 Walmart 新承諾）要由基準 2.5 變成 27.1 十億美元；Systems 毛利率在 10%～60% 內找不到能讓目標價等於現價的值。</p>
+<svg viewBox="0 0 860 318" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="274" class="grid zero"/>
+<text x="300.0" y="290" class="tick" text-anchor="middle">0</text>
+<line x1="422.5" x2="422.5" y1="34" y2="274" class="grid"/>
+<text x="422.5" y="290" class="tick" text-anchor="middle">10</text>
+<line x1="545.0" x2="545.0" y1="34" y2="274" class="grid"/>
+<text x="545.0" y="290" class="tick" text-anchor="middle">20</text>
+<line x1="667.5" x2="667.5" y1="34" y2="274" class="grid"/>
+<text x="667.5" y="290" class="tick" text-anchor="middle">30</text>
+<line x1="790.0" x2="790.0" y1="34" y2="274" class="grid"/>
+<text x="790.0" y="290" class="tick" text-anchor="middle">40</text>
+<text x="790" y="310" class="unit" text-anchor="end">單位：美元</text>
+<text x="292" y="53" class="lab" text-anchor="end">現金流折現</text>
+<rect x="300.0" y="39" width="148.5" height="20" rx="2" fill="#ec4647" data-tip="現金流折現｜12.1 美元"/>
+<text x="454.5" y="53" class="val">12.1</text>
+<text x="292" y="83" class="lab" text-anchor="end">同業比較（前瞻本益比）</text>
+<rect x="300.0" y="69" width="158.8" height="20" rx="2" fill="#ec4647" data-tip="同業比較（前瞻本益比）｜13.0 美元"/>
+<text x="464.8" y="83" class="val">13.0</text>
+<text x="292" y="113" class="lab" text-anchor="end">模型目標價（兩法各半）</text>
+<rect x="300.0" y="99" width="153.6" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（兩法各半）｜12.5 美元"/>
+<text x="459.6" y="113" class="val">12.5</text>
+<text x="292" y="143" class="lab" text-anchor="end">基準情境終值改用 FY2031（本頁粗算）</text>
+<rect x="300.0" y="129" width="157.5" height="20" rx="2" fill="#ec4647" data-tip="基準情境終值改用 FY2031（本頁粗算）｜12.9 美元"/>
+<text x="463.5" y="143" class="val">12.9</text>
+<text x="292" y="173" class="lab" text-anchor="end">一般新簽訂單取高</text>
+<rect x="300.0" y="159" width="163.0" height="20" rx="2" fill="#ec4647" data-tip="一般新簽訂單取高｜13.3 美元"/>
+<text x="469.0" y="173" class="val">13.3</text>
+<text x="292" y="203" class="lab" text-anchor="end">Systems 毛利率取高</text>
+<rect x="300.0" y="189" width="165.5" height="20" rx="2" fill="#ec4647" data-tip="Systems 毛利率取高｜13.5 美元"/>
+<text x="471.5" y="203" class="val">13.5</text>
+<text x="292" y="233" class="lab" text-anchor="end">其餘在手訂單 5 年認列完</text>
+<rect x="300.0" y="219" width="205.2" height="20" rx="2" fill="#f47230" data-tip="其餘在手訂單 5 年認列完｜16.8 美元"/>
+<text x="511.2" y="233" class="val">16.8</text>
+<text x="292" y="263" class="lab" text-anchor="end">只看樂觀情境</text>
+<rect x="300.0" y="249" width="219.9" height="20" rx="2" fill="#f47230" data-tip="只看樂觀情境｜17.9 美元"/>
+<text x="525.9" y="263" class="val">17.9</text>
+<line x1="684.8" x2="684.8" y1="28" y2="274" class="ref"/><text x="689.8" y="24" class="refl">收盤 31.41</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>長條顏色＝該算法照評等規則的評等。每一列是模型改一項輸入後整本重算的加權目標價；「終值改用 FY2031」是本頁粗算：FY2032 營收下降是 Walmart 新承諾 4 年認列完畢造成的，改用 FY2031 稅後營業利益當終值基礎、只算基準情境。反解見表 4。</p><p class="src">來源：Val!B9:B11；Sens 頁 w_A、n_rem、gms_B、o27_B 案；Recon!C16:C20；DCF!B59:B66、F46:G46。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>看空的理由拆成五個命題：模型怎麼設、已公布的數字站在哪一邊？</h2>
+<p class="take"><b>看空的是轉換速度與價格，不是訂單。</b>前三項有已公布的數字支持；第四項（倍數）是放空的主要風險；第五項是無法量化的尾端風險。</p>
+<div class="tw"><table><thead><tr><th class="">命題</th><th class="">模型怎麼設</th><th class="">已公布的證據</th><th class="">判讀</th></tr></thead><tbody><tr><td class="">在手訂單很大，但轉成營收很慢</td><td class="">RPO 22.3 十億美元，FY2027 認列 16%，其餘 7 年平均認列；FY2032 年末仍剩 4.7</td><td class="">公司揭露 RPO 約 16% 於 FY2027 認列（10-K） <span class="tg tg-v">Verified</span>；FY2027 第一季營收指引 × 4 約 3.26，模型 FY2027 3.37 <span class="tg tg-i">Interested-party</span></td><td class="">站在模型這邊。<b>看空的核心</b>：現價像是把 RPO 當成近期營收（本頁推論），模型認為 FY2027–FY2032 只有約 45% 的營收來自既有訂單；認列年數本身是 <span class="tg tg-s">Assumed</span></td></tr><tr><td class="">Walmart 新承諾讓訂單再增加，但仍是同一個客戶</td><td class="">Walmart 新承諾的 Systems 部分 5.88 十億美元計入 FY2027 新簽、自 FY2028 起 4 年認列</td><td class="">Walmart 占 FY2026 營收 86.7%、占應收 54.5%（10-K） <span class="tg tg-v">Verified</span>；新承諾金額是公司公告 <span class="tg tg-i">Interested-party</span></td><td class="">支持看空的風險面。Walmart 停止新簽約的尾端案目標價 10.1 美元</td></tr><tr><td class="">毛利率會改善，但仍是工程專案的水準</td><td class="">Systems 毛利率 FY2026 21.5% → FY2029 24%；營業利益率 FY2029 13.5%</td><td class="">Systems 毛利率 FY2024 14.0%、FY2026 21.5%（由財報毛利與營收換算） <span class="tg tg-d">Derived</span></td><td class="">站在模型這邊。要改為放空，FY2029 Systems 毛利率要到 33.8%</td></tr><tr><td class="">市場給的倍數</td><td class="">同業前瞻本益比中位數（AutoStore、Daifuku、KION、極智嘉）× FY2028 每股盈餘；目標價隱含 21 倍</td><td class="">現價是模型 FY2028 每股盈餘的 53 倍；企業價值是 FY2026 營收的 6.0 倍 <span class="tg tg-d">Derived</span></td><td class="">倍數是放空的主要風險：市場給的是成長股倍數。注意 A 類只占全部普通股 22%，只用 A 類算市值會低估成 4.1 十億美元</td></tr><tr><td class="">會計與治理風險</td><td class="">不建模</td><td class="">2026-11 收到 SEC 執法處自願提供文件請求（系統部署時程與揭露）；FY2025 內部控制有重大缺失（10-K） <span class="tg tg-v">Verified</span></td><td class="">對放空有利的尾端風險，結果無法量化</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>RPO、營收、毛利率、客戶集中取自 FY2026 10-K 與 2026-11-23 第四季財報；Walmart 新承諾取自 2026-10-29 的 8-K。</p><p class="src">來源：In；PL；Hist；Recon；Risk；Val。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把關鍵假設換掉，評等會變嗎？</h2>
+<p class="take"><b>沒有一個換法讓它回到中立。</b>會改為放空的只有 2 個（只看樂觀情境 17.9、其餘訂單 5 年認列完 16.8）；要改為放空，加權目標價要到 15.71 美元。</p>
+<svg viewBox="0 0 860 348" role="img">
+<line x1="330.0" x2="330.0" y1="34" y2="304" class="grid zero"/>
+<text x="330.0" y="320" class="tick" text-anchor="middle">0</text>
+<line x1="445.0" x2="445.0" y1="34" y2="304" class="grid"/>
+<text x="445.0" y="320" class="tick" text-anchor="middle">10</text>
+<line x1="560.0" x2="560.0" y1="34" y2="304" class="grid"/>
+<text x="560.0" y="320" class="tick" text-anchor="middle">20</text>
+<line x1="675.0" x2="675.0" y1="34" y2="304" class="grid"/>
+<text x="675.0" y="320" class="tick" text-anchor="middle">30</text>
+<line x1="790.0" x2="790.0" y1="34" y2="304" class="grid"/>
+<text x="790.0" y="320" class="tick" text-anchor="middle">40</text>
+<text x="790" y="340" class="unit" text-anchor="end">單位：美元</text>
+<text x="322" y="53" class="lab" text-anchor="end">模型目標價（基準）</text>
+<rect x="330.0" y="39" width="144.2" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（基準）｜12.5 美元"/>
+<text x="480.2" y="53" class="val">12.5</text>
+<text x="322" y="83" class="lab" text-anchor="end">只看樂觀情境</text>
+<rect x="330.0" y="69" width="206.4" height="20" rx="2" fill="#f47230" data-tip="只看樂觀情境｜17.9 美元"/>
+<text x="542.4" y="83" class="val">17.9</text>
+<text x="322" y="113" class="lab" text-anchor="end">其餘在手訂單 5 年認列完</text>
+<rect x="330.0" y="99" width="192.7" height="20" rx="2" fill="#f47230" data-tip="其餘在手訂單 5 年認列完｜16.8 美元"/>
+<text x="528.7" y="113" class="val">16.8</text>
+<text x="322" y="143" class="lab" text-anchor="end">其餘在手訂單 10 年認列完</text>
+<rect x="330.0" y="129" width="107.9" height="20" rx="2" fill="#ec4647" data-tip="其餘在手訂單 10 年認列完｜9.39 美元"/>
+<text x="443.9" y="143" class="val">9.39</text>
+<text x="322" y="173" class="lab" text-anchor="end">一般新簽訂單取高</text>
+<rect x="330.0" y="159" width="153.0" height="20" rx="2" fill="#ec4647" data-tip="一般新簽訂單取高｜13.3 美元"/>
+<text x="489.0" y="173" class="val">13.3</text>
+<text x="322" y="203" class="lab" text-anchor="end">Systems 毛利率取高</text>
+<rect x="330.0" y="189" width="155.3" height="20" rx="2" fill="#ec4647" data-tip="Systems 毛利率取高｜13.5 美元"/>
+<text x="491.3" y="203" class="val">13.5</text>
+<text x="322" y="233" class="lab" text-anchor="end">新訂單 3 年認列完</text>
+<rect x="330.0" y="219" width="169.7" height="20" rx="2" fill="#ec4647" data-tip="新訂單 3 年認列完｜14.8 美元"/>
+<text x="505.7" y="233" class="val">14.8</text>
+<text x="322" y="263" class="lab" text-anchor="end">營業費用年增取低</text>
+<rect x="330.0" y="249" width="158.0" height="20" rx="2" fill="#ec4647" data-tip="營業費用年增取低｜13.7 美元"/>
+<text x="494.0" y="263" class="val">13.7</text>
+<text x="322" y="293" class="lab" text-anchor="end">Walmart 停止新簽約</text>
+<rect x="330.0" y="279" width="116.6" height="20" rx="2" fill="#ec4647" data-tip="Walmart 停止新簽約｜10.1 美元"/>
+<text x="452.6" y="293" class="val">10.1</text>
+<line x1="691.2" x2="691.2" y1="28" y2="304" class="ref"/><text x="696.2" y="24" class="refl">最新收盤 31.41</text>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（美元）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">12.5</td><td class="n">−60.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">只看樂觀情境</td><td class="n">17.9</td><td class="n">−42.9%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">其餘在手訂單 5 年認列完</td><td class="n">16.8</td><td class="n">−46.7%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">其餘在手訂單 10 年認列完</td><td class="n">9.4</td><td class="n">−70.1%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">一般新簽訂單取高</td><td class="n">13.3</td><td class="n">−57.6%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">Systems 毛利率取高</td><td class="n">13.5</td><td class="n">−57.0%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">新訂單 3 年認列完</td><td class="n">14.8</td><td class="n">−53.0%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用年增取低</td><td class="n">13.7</td><td class="n">−56.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">Walmart 停止新簽約</td><td class="n">10.1</td><td class="n">−67.7%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝照評等規則的評等，用收盤 31.41 美元 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。</p><p class="src">來源：Val!B9、B21；Sens 頁各案。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>四個目標價對收盤，各在哪裡？</h2>
+<p class="take"><b>兩個方法幾乎一樣：現金流折現 12.1、同業比較 13.0 美元</b>，各半 12.5（−60.1%，強力放空）。賣方平均 62.5 美元是收盤的兩倍。</p>
+<svg viewBox="0 0 860 198" role="img">
+<line x1="300.0" x2="300.0" y1="34" y2="154" class="grid zero"/>
+<text x="300.0" y="170" class="tick" text-anchor="middle">0</text>
+<line x1="422.5" x2="422.5" y1="34" y2="154" class="grid"/>
+<text x="422.5" y="170" class="tick" text-anchor="middle">20</text>
+<line x1="545.0" x2="545.0" y1="34" y2="154" class="grid"/>
+<text x="545.0" y="170" class="tick" text-anchor="middle">40</text>
+<line x1="667.5" x2="667.5" y1="34" y2="154" class="grid"/>
+<text x="667.5" y="170" class="tick" text-anchor="middle">60</text>
+<line x1="790.0" x2="790.0" y1="34" y2="154" class="grid"/>
+<text x="790.0" y="170" class="tick" text-anchor="middle">80</text>
+<text x="790" y="190" class="unit" text-anchor="end">單位：美元</text>
+<text x="292" y="53" class="lab" text-anchor="end">現金流折現</text>
+<rect x="300.0" y="39" width="74.2" height="20" rx="2" fill="#257de0" data-tip="現金流折現｜12.1 美元"/>
+<text x="380.2" y="53" class="val">12.1</text>
+<text x="292" y="83" class="lab" text-anchor="end">同業比較（前瞻本益比）</text>
+<rect x="300.0" y="69" width="79.4" height="20" rx="2" fill="#f47230" data-tip="同業比較（前瞻本益比）｜13.0 美元"/>
+<text x="385.4" y="83" class="val">13.0</text>
+<text x="292" y="113" class="lab" text-anchor="end">兩法各半（主要目標價）</text>
+<rect x="300.0" y="99" width="76.8" height="20" rx="2" fill="#ec4647" data-tip="兩法各半（主要目標價）｜12.5 美元"/>
+<text x="382.8" y="113" class="val">12.5</text>
+<text x="292" y="143" class="lab" text-anchor="end">賣方平均（10-22，財報前，只作對照）</text>
+<rect x="300.0" y="129" width="382.8" height="20" rx="2" fill="#9aa0a6" data-tip="賣方平均（10-22，財報前，只作對照）｜62.5 美元"/>
+<text x="688.8" y="143" class="val">62.5</text>
+<line x1="492.4" x2="492.4" y1="28" y2="154" class="ref"/><text x="497.4" y="24" class="refl">收盤 31.41</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價是 12 個月後的價值。折現率／股權成本／永續成長／新投資報酬率：13.60%／13.60%／3.00%／13.60%（無借款）。同業比較用 4 家同業前瞻本益比中位數，相對倍數 1（沒有歷史讀數）。兩法各 50%。</p><p class="src">來源：Val!B9:B11、B30；Recon!C11。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境的目標價差多少？</h2>
+<p class="take">樂觀 17.9、基準 12.3、保守 7.6 美元，<b>連樂觀情境也比收盤低 43%</b>。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">現金流折現（12 個月後）</td><td class="n">18.52</td><td class="n">11.88</td><td class="n">6.21</td></tr><tr><td class="">同業比較</td><td class="n">17.38</td><td class="n">12.71</td><td class="n">9.06</td></tr><tr><td class="">兩法各半</td><td class="n">17.95</td><td class="n">12.29</td><td class="n">7.63</td></tr><tr><td class="">相對收盤</td><td class="n">−43%</td><td class="n">−61%</td><td class="n">−76%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境權重 25%／50%／25%；三個情境在新訂單速度、Walmart 門市後場、Systems 毛利率不同。</p><p class="src">來源：Val!B4:D7。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？（全部輸入）</h2>
+<p class="take"><b>影響最大的三項：其餘 RPO認列年數（+33.6%／−25.2%）、尾端：Walmart 停止新簽約（—／−19.2%）、新簽 Systems 訂單認列年數（+17.6%／−17.9%）</b>；其中 0 項是估值面的設定（折現率、倍數、權重等），3 項是營運面。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="487.1" x2="487.1" y1="34" y2="274" class="grid"/>
+<text x="487.1" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="524.3" x2="524.3" y1="34" y2="274" class="grid"/>
+<text x="524.3" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="561.4" x2="561.4" y1="34" y2="274" class="grid zero"/>
+<text x="561.4" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="598.6" x2="598.6" y1="34" y2="274" class="grid"/>
+<text x="598.6" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="635.7" x2="635.7" y1="34" y2="274" class="grid"/>
+<text x="635.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="672.9" x2="672.9" y1="34" y2="274" class="grid"/>
+<text x="672.9" y="290" class="tick" text-anchor="middle">+30</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+40</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="其餘 RPO認列年數">其餘 RPO認列年數</text>
+<rect x="561.4" y="39" width="124.7" height="20" rx="2" fill="#257de0" data-tip="其餘 RPO認列年數｜低案｜+33.6%"/>
+<rect x="467.9" y="39" width="93.5" height="20" rx="2" fill="#f47230" data-tip="其餘 RPO認列年數｜高案｜−25.2%"/>
+<text x="691.1" y="53" class="val">+33.6%</text>
+<text x="462.9" y="53" class="val" text-anchor="end">−25.2%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="尾端：Walmart 停止新簽約">尾端：Walmart 停止新簽約</text>
+<rect x="490.2" y="69" width="71.3" height="20" rx="2" fill="#f47230" data-tip="尾端：Walmart 停止新簽約｜高案｜−19.2%"/>
+<text x="485.2" y="83" class="val" text-anchor="end">−19.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="新簽 Systems 訂單認列年數">新簽 Systems 訂單認列年數</text>
+<rect x="494.8" y="99" width="66.6" height="20" rx="2" fill="#f47230" data-tip="新簽 Systems 訂單認列年數｜高案｜−17.9%"/>
+<rect x="561.4" y="99" width="65.5" height="20" rx="2" fill="#257de0" data-tip="新簽 Systems 訂單認列年數｜低案｜+17.6%"/>
+<text x="489.8" y="113" class="val" text-anchor="end">−17.9%</text>
+<text x="632.0" y="113" class="val">+17.6%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="尾端：既有 Systems backlog 取消…">尾端：既有 Systems backlog 取消…</text>
+<rect x="495.8" y="129" width="65.6" height="20" rx="2" fill="#f47230" data-tip="尾端：既有 Systems backlog 取消…｜高案｜−17.7%"/>
+<text x="490.8" y="143" class="val" text-anchor="end">−17.7%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="營業費用年增 FY2027 起">營業費用年增 FY2027 起</text>
+<rect x="500.3" y="159" width="61.2" height="20" rx="2" fill="#f47230" data-tip="營業費用年增 FY2027 起｜高案｜−16.5%"/>
+<rect x="561.4" y="159" width="35.4" height="20" rx="2" fill="#257de0" data-tip="營業費用年增 FY2027 起｜低案｜+9.5%"/>
+<text x="495.3" y="173" class="val" text-anchor="end">−16.5%</text>
+<text x="601.8" y="173" class="val">+9.5%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="有效稅率">有效稅率</text>
+<rect x="561.4" y="189" width="34.8" height="20" rx="2" fill="#257de0" data-tip="有效稅率｜低案｜+9.4%"/>
+<rect x="548.4" y="189" width="13.0" height="20" rx="2" fill="#f47230" data-tip="有效稅率｜高案｜−3.5%"/>
+<text x="601.2" y="203" class="val">+9.4%</text>
+<text x="543.4" y="203" class="val" text-anchor="end">−3.5%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="RPO 中 Systems 占比">RPO 中 Systems 占比</text>
+<rect x="531.6" y="219" width="29.8" height="20" rx="2" fill="#257de0" data-tip="RPO 中 Systems 占比｜低案｜−8.0%"/>
+<rect x="561.4" y="219" width="26.1" height="20" rx="2" fill="#f47230" data-tip="RPO 中 Systems 占比｜高案｜+7.0%"/>
+<text x="526.6" y="233" class="val" text-anchor="end">−8.0%</text>
+<text x="592.5" y="233" class="val">+7.0%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="情境 B：Systems 毛利率 FY2029 …">情境 B：Systems 毛利率 FY2029 …</text>
+<rect x="532.8" y="249" width="28.6" height="20" rx="2" fill="#257de0" data-tip="情境 B：Systems 毛利率 FY2029 …｜低案｜−7.7%"/>
+<rect x="561.4" y="249" width="28.6" height="20" rx="2" fill="#f47230" data-tip="情境 B：Systems 毛利率 FY2029 …｜高案｜+7.7%"/>
+<text x="527.8" y="263" class="val" text-anchor="end">−7.7%</text>
+<text x="595.0" y="263" class="val">+7.7%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 34 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>只看營運面的輸入，哪幾項最要緊？</h2>
+<p class="take"><b>營運面最大的三項：其餘 RPO認列年數（+33.6%／−25.2%）、尾端：Walmart 停止新簽約（—／−19.2%）、新簽 Systems 訂單認列年數（+17.6%／−17.9%）</b>。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="487.1" x2="487.1" y1="34" y2="274" class="grid"/>
+<text x="487.1" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="524.3" x2="524.3" y1="34" y2="274" class="grid"/>
+<text x="524.3" y="290" class="tick" text-anchor="middle">-10</text>
+<line x1="561.4" x2="561.4" y1="34" y2="274" class="grid zero"/>
+<text x="561.4" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="598.6" x2="598.6" y1="34" y2="274" class="grid"/>
+<text x="598.6" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="635.7" x2="635.7" y1="34" y2="274" class="grid"/>
+<text x="635.7" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="672.9" x2="672.9" y1="34" y2="274" class="grid"/>
+<text x="672.9" y="290" class="tick" text-anchor="middle">+30</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+40</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="其餘 RPO認列年數">其餘 RPO認列年數</text>
+<rect x="561.4" y="39" width="124.7" height="20" rx="2" fill="#257de0" data-tip="其餘 RPO認列年數｜低案｜+33.6%"/>
+<rect x="467.9" y="39" width="93.5" height="20" rx="2" fill="#f47230" data-tip="其餘 RPO認列年數｜高案｜−25.2%"/>
+<text x="691.1" y="53" class="val">+33.6%</text>
+<text x="462.9" y="53" class="val" text-anchor="end">−25.2%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="尾端：Walmart 停止新簽約">尾端：Walmart 停止新簽約</text>
+<rect x="490.2" y="69" width="71.3" height="20" rx="2" fill="#f47230" data-tip="尾端：Walmart 停止新簽約｜高案｜−19.2%"/>
+<text x="485.2" y="83" class="val" text-anchor="end">−19.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="新簽 Systems 訂單認列年數">新簽 Systems 訂單認列年數</text>
+<rect x="494.8" y="99" width="66.6" height="20" rx="2" fill="#f47230" data-tip="新簽 Systems 訂單認列年數｜高案｜−17.9%"/>
+<rect x="561.4" y="99" width="65.5" height="20" rx="2" fill="#257de0" data-tip="新簽 Systems 訂單認列年數｜低案｜+17.6%"/>
+<text x="489.8" y="113" class="val" text-anchor="end">−17.9%</text>
+<text x="632.0" y="113" class="val">+17.6%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="尾端：既有 Systems backlog 取消…">尾端：既有 Systems backlog 取消…</text>
+<rect x="495.8" y="129" width="65.6" height="20" rx="2" fill="#f47230" data-tip="尾端：既有 Systems backlog 取消…｜高案｜−17.7%"/>
+<text x="490.8" y="143" class="val" text-anchor="end">−17.7%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="營業費用年增 FY2027 起">營業費用年增 FY2027 起</text>
+<rect x="500.3" y="159" width="61.2" height="20" rx="2" fill="#f47230" data-tip="營業費用年增 FY2027 起｜高案｜−16.5%"/>
+<rect x="561.4" y="159" width="35.4" height="20" rx="2" fill="#257de0" data-tip="營業費用年增 FY2027 起｜低案｜+9.5%"/>
+<text x="495.3" y="173" class="val" text-anchor="end">−16.5%</text>
+<text x="601.8" y="173" class="val">+9.5%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="RPO 中 Systems 占比">RPO 中 Systems 占比</text>
+<rect x="531.6" y="189" width="29.8" height="20" rx="2" fill="#257de0" data-tip="RPO 中 Systems 占比｜低案｜−8.0%"/>
+<rect x="561.4" y="189" width="26.1" height="20" rx="2" fill="#f47230" data-tip="RPO 中 Systems 占比｜高案｜+7.0%"/>
+<text x="526.6" y="203" class="val" text-anchor="end">−8.0%</text>
+<text x="592.5" y="203" class="val">+7.0%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="情境 B：Systems 毛利率 FY2029 …">情境 B：Systems 毛利率 FY2029 …</text>
+<rect x="532.8" y="219" width="28.6" height="20" rx="2" fill="#257de0" data-tip="情境 B：Systems 毛利率 FY2029 …｜低案｜−7.7%"/>
+<rect x="561.4" y="219" width="28.6" height="20" rx="2" fill="#f47230" data-tip="情境 B：Systems 毛利率 FY2029 …｜高案｜+7.7%"/>
+<text x="527.8" y="233" class="val" text-anchor="end">−7.7%</text>
+<text x="595.0" y="233" class="val">+7.7%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="情境 B：一般新簽 Systems 訂單速度 F…">情境 B：一般新簽 Systems 訂單速度 F…</text>
+<rect x="538.7" y="249" width="22.7" height="20" rx="2" fill="#257de0" data-tip="情境 B：一般新簽 Systems 訂單速度 F…｜低案｜−6.1%"/>
+<rect x="561.4" y="249" width="22.7" height="20" rx="2" fill="#f47230" data-tip="情境 B：一般新簽 Systems 訂單速度 F…｜高案｜+6.1%"/>
+<text x="533.7" y="263" class="val" text-anchor="end">−6.1%</text>
+<text x="589.1" y="263" class="val">+6.1%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
+<p class="take"><b>一般新簽 Systems 訂單 FY2027 要由 2.5 變成 27.1 十億美元</b>（整本重算）；Systems 毛利率、β 在搜尋範圍內都無解。要改為放空，新訂單要 6.6、或毛利率 33.8%。基準情境終值改用 FY2031（避開 Walmart 新承諾認列完畢的落差），加權目標價約 12.9 美元（−59.1%），評等不變。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">要改的那一項</th><th class="n">模型</th><th class="n">現價成立要</th><th class="n">改為放空要</th></tr></thead><tbody><tr><td class="">FY2027 一般新簽 Systems 訂單（十億美元）</td><td class="n">2.5</td><td class="n">27.1</td><td class="n">6.6</td></tr><tr><td class="">Systems 毛利率 FY2029</td><td class="n">24%</td><td class="n">區間 0.1～0.6 內無解</td><td class="n">33.8%</td></tr><tr><td class="">β</td><td class="n">1.70</td><td class="n">區間 0.6～2.0 內無解</td><td class="n">區間 0.6～2.0 內無解</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>反解是模型整本重算（Recon 頁）；終值改年是本頁粗算，只換基準情境。</p><p class="src">來源：Recon!B16:D21；DCF 頁。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>營收與利潤率：訂單怎麼變成損益？</h2>
+<p class="take"><b>營收 FY2026 2.80 → FY2031 7.25 十億美元，營業利益率最高約 15%。</b>FY2032 營收下降，是 Walmart 新承諾 4 年認列完畢、一般新訂單補不上。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="256.4" y="34" width="453.6" height="302" class="fc"/>
+<text x="262.4" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">2</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">4</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">6</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">8</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="94.4" y="354" class="tick" text-anchor="middle">FY2023</text>
+<text x="159.2" y="354" class="tick" text-anchor="middle">FY2024</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">FY2025</text>
+<text x="288.8" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="353.6" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="418.4" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="483.2" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">FY2030</text>
+<text x="612.8" y="354" class="tick" text-anchor="middle">FY2031</text>
+<text x="677.6" y="354" class="tick" text-anchor="middle">FY2032</text>
+<path d="M94.4,291.6 L159.2,268.5 L224.0,251.2 L288.8,230.1 L353.6,208.8 L418.4,171.0 L483.2,123.7 L548.0,94.1 L612.8,62.2 L677.6,96.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="94.4" cy="291.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2023｜1.18 十億美元"/>
+<circle cx="159.2" cy="268.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2024｜1.79 十億美元"/>
+<circle cx="224.0" cy="251.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2025｜2.25 十億美元"/>
+<circle cx="288.8" cy="230.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2026｜2.80 十億美元"/>
+<circle cx="353.6" cy="208.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2027｜3.37 十億美元"/>
+<circle cx="418.4" cy="171.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2028｜4.37 十億美元"/>
+<circle cx="483.2" cy="123.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2029｜5.62 十億美元"/>
+<circle cx="548.0" cy="94.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2030｜6.41 十億美元"/>
+<circle cx="612.8" cy="62.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2031｜7.25 十億美元"/>
+<circle cx="677.6" cy="96.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="營收（十億美元）｜FY2032｜6.36 十億美元"/>
+<text x="94.4" y="282.6" class="val" text-anchor="middle">1.18</text>
+<text x="288.8" y="221.1" class="val" text-anchor="middle">2.80</text>
+<text x="612.8" y="53.2" class="val" text-anchor="middle">7.25</text>
+<text x="677.6" y="87.0" class="val" text-anchor="middle">6.36</text>
+<circle cx="720" cy="96.0" r="4" fill="#257de0"/><text x="728" y="100.0" class="lab">營收（十億美元） 6.36</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>FY2023–FY2026 是實績。</p><p class="src">來源：PL 第 59、68 列（情境 B）。</p></details>
+</section><section class="card" id="t5">
+<div class="kind">表 5</div><h2>損益與現金流（FY2023–FY2026 實績，FY2027 起基準情境）</h2>
+<p class="take">FY2026 自由現金流 0.596 十億美元；營業現金流 0.680 裡有 0.325 來自營運資金變動與其他非現金項目，稅後淨利只有 0.133。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">FY2023</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">FY2026</th><th class="n">FY2027 預估</th><th class="n">FY2028 預估</th><th class="n">FY2029 預估</th><th class="n">FY2030 預估</th><th class="n">FY2031 預估</th><th class="n">FY2032 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">1.18</td><td class="n">1.79</td><td class="n">2.25</td><td class="n">2.80</td><td class="n">3.37</td><td class="n">4.37</td><td class="n">5.62</td><td class="n">6.41</td><td class="n">7.25</td><td class="n">6.36</td></tr><tr><td class="">　年增</td><td class="n">—</td><td class="n">52%</td><td class="n">26%</td><td class="n">25%</td><td class="n">20%</td><td class="n">30%</td><td class="n">29%</td><td class="n">14%</td><td class="n">13%</td><td class="n">-12%</td></tr><tr><td class="">Systems 營收</td><td class="n">1.14</td><td class="n">1.71</td><td class="n">2.12</td><td class="n">2.62</td><td class="n">3.14</td><td class="n">4.07</td><td class="n">5.25</td><td class="n">5.98</td><td class="n">6.76</td><td class="n">5.89</td></tr><tr><td class="">毛利率</td><td class="n">16.1%</td><td class="n">13.7%</td><td class="n">18.8%</td><td class="n">22.1%</td><td class="n">23.0%</td><td class="n">23.8%</td><td class="n">24.5%</td><td class="n">24.5%</td><td class="n">24.5%</td><td class="n">24.8%</td></tr><tr><td class="">營業利益</td><td class="n">-0.223</td><td class="n">-0.117</td><td class="n">-0.115</td><td class="n">0.100</td><td class="n">0.225</td><td class="n">0.455</td><td class="n">0.759</td><td class="n">0.916</td><td class="n">1.084</td><td class="n">0.841</td></tr><tr><td class="">　營業利益率</td><td class="n">-19.0%</td><td class="n">-6.5%</td><td class="n">-5.1%</td><td class="n">3.6%</td><td class="n">6.7%</td><td class="n">10.4%</td><td class="n">13.5%</td><td class="n">14.3%</td><td class="n">14.9%</td><td class="n">13.2%</td></tr><tr><td class="">自由現金流</td><td class="n">0.209</td><td class="n">-0.102</td><td class="n">0.788</td><td class="n">0.596</td><td class="n">0.149</td><td class="n">0.363</td><td class="n">0.526</td><td class="n">0.437</td><td class="n">0.850</td><td class="n">0.415</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>會計年度至 9 月最後一個週六。</p><p class="src">來源：PL!C54:L86；Hist!F27:F29。</p></details>
+</section><h2 class="sec" id="s8">6　對帳</h2><section class="card" id="t8">
+<div class="kind">表 8</div><h2>模型和公司數字對得上嗎？</h2>
+<p class="take">第四季營收略高於指引；FY2027 模型營收比第一季指引年化高，比 RPO × 16% 低（模型的 Systems 占比與軟體服務另計）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">模型或實績</th><th class="n">對照</th></tr></thead><tbody><tr><td class="">FY2026 第四季營收（實績對指引中點）</td><td class="n">0.778</td><td class="n">0.770</td></tr><tr><td class="">FY2027 營收（模型對第一季指引 × 4）</td><td class="n">3.37</td><td class="n">3.26</td></tr><tr><td class="">FY2027 營收（模型對 RPO × FY2027 認列比例）</td><td class="n">3.37</td><td class="n">3.57</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>公司指引、RPO 認列比例取自 2026-11-23 第四季財報與 10-K。只作對照。</p><p class="src">來源：Recon!B3:C7。</p></details>
+</section><h2 class="sec" id="s9">7　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 9</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.2；86 格核對值全部為 0。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.2</td></tr><tr><td class="">核對格</td><td class="n">86 格；全部為 0</td></tr><tr><td class="">本頁用的現價</td><td class="n">2026-12-16 收盤 31.41（−60.1%，強力放空；與模型相同）</td></tr><tr><td class="">最新一季</td><td class="n">已含 FY2026 第四季（2026-11-23）與 Walmart 新承諾（2026-10-29）</td></tr><tr><td class="">股數口徑</td><td class="n">A 類 130.8 百萬股＋V 類，全部 605.7 百萬股；估值用全部股數</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。</p><p class="src">來源：各頁核對列；Val；Recon。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li><b>新訂單大幅加速</b>：每季 RPO 增加加上認列營收（隱含新簽訂單）一年超過約 7 十億美元（不含 Walmart 新承諾），評等改為放空；要到中立需要更多。</li><li><b>毛利率跳升</b>：Systems 毛利率持續高於 34%。</li><li><b>每季可觀察</b>：RPO 與「未來 12 個月認列」比例、Systems 毛利率、Walmart 以外的新客戶、SEC 調查進度。</li></ul></div><div class="box pend"><h3>之後要滾進模型的事項（本頁沒有改模型）</h3><ul><li><b>終值年</b>：FY2032 營收下降是 Walmart 新承諾 4 年認列完畢造成的；之後版本可考慮把終值基礎改成穩定年度（本頁粗算評等不變）。</li><li><b>Walmart 新承諾的開工時程</b>公司未揭露；FY2026 年末運作中系統數未找到。</li><li><b>同業前瞻本益比</b>是 2026-11-20 的值。</li></ul></div>
+<footer>資料：physical_ai/symbotic/dist/20261218_Symbotic個股模型_v0.2.xlsx（個股模型計算程式的輸出）；收盤取自 Yahoo Finance（地圖每週換價檔）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

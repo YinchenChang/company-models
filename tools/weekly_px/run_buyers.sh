@@ -1,0 +1,51 @@
+#!/bin/bash
+# 每週換價：算力買賣方的上市個股（2026-12-17 接入：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜；2026-12-18 加 SpaceX、Tesla）。
+# 這幾家的建置流程和硬體供應鏈不同（各自的 make 腳本：建置 → 重算 → 核對 → HTML；敏感度與反向 DCF 是另跑的整本重算快照），
+# 不在 ai-semis-build 的 cascade 清單裡，所以另用本腳本：
+#   1. 快照重跑（不設 WEEKLY_PX_STRICT：敏感度案例會改輸入，換價清單對不上的格依設計略過）
+#   2. 正式建置（WEEKLY_PX_STRICT=1：錨點對不上就報錯，不猜）＋該家 make 腳本內建的全部核對與 HTML
+# 一家失敗只印 BUYERS_FAIL <資料夾>，由 workflow 決定（目前與硬體股相同：任何 FAIL 整週不推 main）。
+# 用法：bash tools/weekly_px/run_buyers.sh <工作資料夾> [資料夾 …]（省略＝全部）
+# 需要：python3＋openpyxl、numpy、python-docx、bs4、pyyaml；soffice（CI 用 tools/textdb/bin 的替身）；
+#       智譜另需 Tokenomics 與 OpenAI 的固定版本（見 zhipu/tools/weekly_px.py）。
+set -u
+cd "$(dirname "$0")/../.."
+export PYTHONDONTWRITEBYTECODE=1
+W=${1:?需要工作資料夾}; shift
+mkdir -p "$W/log"
+ALL="alphabet amazon microsoft nebius coreweave zhipu spacex tesla"
+LIST=${*:-$ALL}
+
+snap() {
+  case $1 in
+    alphabet)  python3 alphabet/sens_v03.py "$W/sens_alphabet" alphabet/data/sens_v038_20261106.json ;;
+    amazon)    python3 amazon/sens_v031.py "$W/sens_amazon" amazon/data/sens_v039_20261121.json ;;
+    # Microsoft：C10 重解與變動拆解（attrib_v031.py）是重播舊版本，不隨換價重跑（px1113、px1120 同樣沿用 data/attrib_v031_20261029.json）
+    microsoft) python3 microsoft/sens_v033.py ;;
+    nebius)    python3 nebius/scripts/sens_v50.py --jobs "${JOBS:-2}" && python3 nebius/scripts/reverse_v50.py --jobs "${JOBS:-2}" ;;
+    coreweave) python3 coreweave/scripts/sens_v50.py --jobs "${JOBS:-2}" && python3 coreweave/scripts/reverse_v50.py --jobs "${JOBS:-2}" ;;
+    zhipu)     true ;;   # 智譜的快照在 zhipu/tools/weekly_px.py 內
+    # SpaceX（2026-12-18 接入）：支持現價所需 k 的反解與敏感度都是整本重算快照，隨現價重跑
+    spacex)    python3 spacex/kreq_v02.py "$W/kreq_spacex" spacex/data/kreq_0213.json && python3 spacex/sens_v02.py "$W/sens_spacex" spacex/data/sens_v0213_20261207.json ;;
+    tesla)     true ;;   # Tesla（2026-12-18 接入）：Sens 快照在 build_tesla.py 內整本重算
+  esac
+}
+build() {
+  case $1 in
+    alphabet)  bash alphabet/make_v03.sh ;;
+    amazon)    bash amazon/make_v031.sh ;;
+    microsoft) bash microsoft/make_v03.sh ;;
+    nebius)    bash nebius/make_v1.sh ;;
+    coreweave) bash coreweave/make_v5.sh ;;
+    zhipu)     python3 zhipu/tools/weekly_px.py ;;
+    spacex)    bash spacex/make_v02.sh ;;
+    tesla)     bash physical_ai/tesla/make_tesla.sh ;;
+  esac
+}
+for f in $LIST; do
+  s=$(date +%s)
+  if ! (unset WEEKLY_PX_STRICT; snap "$f") > "$W/log/$f.snap.txt" 2>&1; then echo "BUYERS_FAIL $f（快照；$W/log/$f.snap.txt）"; continue; fi
+  if ! (export WEEKLY_PX_STRICT=1 SENS=0 REV=0; build "$f") > "$W/log/$f.build.txt" 2>&1; then echo "BUYERS_FAIL $f（建置或核對；$W/log/$f.build.txt）"; continue; fi
+  echo "BUYERS_OK $f $(( $(date +%s) - s ))s"
+done
+echo DONE

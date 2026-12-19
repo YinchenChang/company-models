@@ -298,6 +298,86 @@ ul.lim{margin:0;padding-left:1.2em;display:grid;gap:5px;color:var(--muted)}
 .sv{border-bottom:1px dotted var(--faint);cursor:help}
 .gate{display:block}
 .mast .xlink{margin-top:.4em;font-size:14px}.mast .xlink a{color:inherit;text-decoration:underline}
+/* ===== Nomics 閱讀頁風格（2026-12-17 要求：地圖風格改得跟 Nomics 閱讀頁一樣）=====
+   色票、字體、卡片與標籤取自 tools/nomics_pages/lib.py 的 CSS；本段放在最後覆寫上方舊樣式。
+   三張地圖共用：AI 算力地圖與實體 AI 地圖讀本檔（實體 AI 地圖的 build_html.py 取本檔樣式），AI 軟體地圖的 template.html 放同一段（check_skin.py 核對逐字相同）。 */
+html:root:not([data-theme="x"]){
+  --paper:#f6f7f9; --surface:#ffffff; --sunken:#f3f5f8; --ink:#191919; --muted:#5f6368; --faint:#9aa0a6;
+  --rule:#e6e8eb; --rule-strong:#d5d8dc; --navy:#0e3d7e; --navy-ink:#ffffff; --navy-muted:#c9d6ea;
+  --brass:#0e3d7e; --pos:#006c10; --pos-bg:#eefaf0; --watch:#8a4b00; --watch-bg:#fff6e6; --neg:#b3261e; --neg-bg:#fdf0ef;
+  --none:#5f6368; --none-bg:#f4f5f6; --gap:#5b3bbf; --gap-bg:#f4f1fe; --bar:#257de0; --bar-soft:#dbe8f8;
+  --f-display:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-body:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --f-mono:-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  color-scheme:light}
+body{font-size:15px;line-height:1.65}
+body::before{background:var(--paper)}
+.num,td.n,.mono{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:650;letter-spacing:0}
+.mast{background:transparent;color:var(--ink)}
+.mast .wrap{padding-block:20px 4px}
+.mast h1{font-size:28px;letter-spacing:0;margin:8px 0 2px}
+.mast p{color:var(--muted)}
+.mast p a,.mast .xlink a{color:var(--navy)}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;text-transform:none;color:var(--navy);font-weight:650}
+.eyebrow::before{display:none}
+.site-switch{border:0;gap:6px;margin:0 0 10px}
+.site-switch a,.site-switch span{border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--navy);padding:3px 13px;font-size:13.5px;letter-spacing:0}
+.site-switch>*:last-child{border-right:1px solid var(--rule)}
+.site-switch a:hover{color:var(--navy);border-color:var(--navy)}
+.site-switch [aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.metabox{margin:10px 0 0}
+.metabox summary{cursor:pointer;color:var(--muted);font-size:13.5px}
+.meta{color:var(--muted);border-top:1px dashed var(--rule);margin-top:6px;padding-top:8px}
+.meta b{color:var(--ink);font-family:var(--f-body)}
+.leadwrap{padding-top:6px}
+.lead{background:#fff;border:1px solid var(--rule);border-left:5px solid var(--navy);border-radius:10px;padding:14px 18px;margin:8px 0 4px}
+.lead h3{margin:0 0 6px;font-size:17px}
+.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+.lead b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+.kpis{max-width:1240px;margin:10px auto 0;padding-inline:16px;background:transparent;border:0;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi,.kpi:last-child{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px 14px}
+.kpi .k{font-size:13px;letter-spacing:0;color:var(--muted)}
+.kpi .v{font-family:var(--f-body);font-size:25px;font-weight:650;line-height:1.25}
+.kpi .s{font-size:12.5px}
+.tabs{background:var(--paper);border-bottom:0;padding-block:8px}
+.tabs .wrap{gap:6px}
+.tab{border:1px solid var(--rule);border-radius:999px;background:#fff;color:var(--navy);padding:4px 14px;font-size:14px}
+.tab .ix{font-family:var(--f-body);color:var(--faint)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab[aria-selected="true"] .ix{color:var(--navy-muted)}
+.tab:hover{color:var(--navy);border-color:var(--navy)}
+.tab[aria-selected="true"]:hover{color:#fff}
+main{padding-block:12px 56px}
+.head h2{font-size:20px;line-height:1.35}
+.label{font-size:12.5px;letter-spacing:.04em;text-transform:none;color:var(--navy);font-weight:650}
+.panel,.flow,.pgrid,.callout,.layer{border-radius:12px;overflow:hidden}
+.layer+.layer{border-top:1px solid var(--rule);margin-top:10px}
+.panel>.ph h3{font-size:17px}
+.rail{background:#fafbfc}
+.rail .code,.seg .irr,.chip .t,.co .t,.pcard .t,.tagx,.mini,.flow .r,.rng .o,.grp,.dh .sub,.det b{font-family:var(--f-body)}
+.flow .v,.rail .fig{font-family:var(--f-body);font-weight:650}
+.chip{border-radius:999px}
+.pill{border-radius:4px}
+.fbtn{border-radius:999px;border-color:var(--rule)}
+.fbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+th{font-size:13px;letter-spacing:0;color:var(--muted);font-weight:600;background:#fafbfc}
+table{font-size:14px}
+.callout b{font-size:14px}
+.grp{font-size:12.5px;letter-spacing:.04em;color:var(--navy);font-weight:650}
+.def dt{background:#fafbfc}
+.dh{background:#fff;color:var(--ink);border-bottom:1px solid var(--rule)}
+.dh .sub,.dh .xnote,.dh .dmeta,.dh .dmeta *{color:var(--muted)!important}
+.dh .dmeta b{color:var(--ink)!important}
+.dh .xmap{color:var(--ink)}
+.dh .one,.dh .one *{color:var(--ink)}
+.dh .close{color:var(--navy);border-color:var(--rule);background:#fff;border-radius:999px}
+.drawer{border-radius:12px 0 0 12px}
+.mframe{border:1px solid var(--rule);border-radius:10px}
+.mopen{color:var(--navy)}
+.flagnote{color:var(--watch);background:var(--watch-bg);border-radius:8px;padding:6px 10px}
+@media(max-width:640px){.mast h1{font-size:24px}.kpi .v{font-size:21px}}
+/* ===== Nomics 閱讀頁風格 結束 ===== */
 </style>
 </head>
 <body>
@@ -314,9 +394,10 @@ ul.lim{margin:0;padding-left:1.2em;display:grid;gap:5px;color:var(--muted)}
       <p>追蹤 AI 進入軟體與網路服務後，價值在模型層、平台層、應用層之間如何重新分配：哪些企業軟體、SaaS、IT 服務、網路平台與 AI 原生應用公司因 AI 受益或被侵蝕。先看五個計價原型的單位經濟，再看各次產業的覆蓋公司、地位與個股模型估值。點任何一家已建模的公司，開啟公司檔案（背景、競爭、客戶與股東、管理層、動態、個股模型）。</p>
       <p class="xlink">需求面：<a href="adoptonomics/">Adoptonomics｜AI 滲透與閉環帳</a>（企業與消費者用了多少、花了多少、拿回多少；速度對供給端）</p>
     </div>
-    <div class="meta" id="meta"></div>
+    <details class="metabox"><summary>版本與資料日</summary><div class="meta" id="meta"></div></details>
   </div>
 </header>
+<div class="wrap leadwrap"><div class="lead" id="lead"></div></div>
 <section class="kpis" id="kpis" aria-label="摘要"></section>
 <nav class="tabs" aria-label="視角">
   <div class="wrap" role="tablist">
@@ -363,7 +444,15 @@ function renderHead() {
     `<span>單位經濟</span><b>${esc(m.ue_file)}（${esc(m.ue_version)}，${esc(m.ue_date)}）</b>` +
     `<span>個股模型</span><b>${esc(m.models_note)}</b>`;
   $("#kpis").innerHTML = D.kpis.map(k => `<div class="kpi"><div class="k">${esc(k.k)}</div><div class="v">${esc(k.v)}</div><div class="s">${esc(k.s)}</div></div>`).join("");
-  $("#foot").innerHTML = `資料日期：現價 ${esc(m.price_dates)}；單位經濟 ${esc(m.ue_date)}；相對倍數庫 ${esc(m.relmult_date)}；抽數 ${esc(m.extract_date)}。本頁所有數字來自 data.json（抽自各模型成品與活頁簿），網頁只呈現、不計算。游標停在數字上顯示來源儲存格。`;
+
+  /* 先講結論（2026-12-17 Nomics 風格）：由資料即時計算 */
+  { const ms = Object.values(D.models).filter(m => m.status === "ok"), n = t => ms.filter(m => m.tier === t).length;
+    const top = t => { const b = ms.filter(m => m.tier === t).sort((x, y) => y.score - x.score); const cut = b.length > 3 ? b[2].score : -1e9; return b.filter((m, i) => i < 3 || m.score === cut).map(m => esc(m.name)).join("、") || "無"; };
+    const nr = Object.values(D.models).filter(m => m.read).map(m => esc(m.name));
+    $("#lead").innerHTML = `<h3>先講結論</h3><ol>
+    <li><b>評等</b>：有個股模型的 ${ms.length} 家中強力買進 ${n("強力買進")}、買進 ${n("買進")}、中立 ${n("中立")}、放空 ${n("放空")}、強力放空 ${n("強力放空")}。強力買進：${top("強力買進")}；強力放空裡產業地位最高的是 ${top("強力放空")}。</li>
+    <li><b>股價日</b>：上檔空間用 ${[...new Set(ms.map(m => (m.price || {}).date).filter(Boolean))].sort().map(esc).join("、")} 收盤計算；中立 ${n("中立")} 家＝加權目標價與現價相差在 ±25% 內。</li>
+    <li><b>個股閱讀頁</b>：${nr.length ? nr.join("、") + "已接上閱讀頁（點公司，在「個股模型」分頁看）；其餘仍是原模型網頁版" : "尚未接上"}。</li></ol>`; }  $("#foot").innerHTML = `資料日期：現價 ${esc(m.price_dates)}；單位經濟 ${esc(m.ue_date)}；相對倍數庫 ${esc(m.relmult_date)}；抽數 ${esc(m.extract_date)}。本頁所有數字來自 data.json（抽自各模型成品與活頁簿），網頁只呈現、不計算。游標停在數字上顯示來源儲存格。`;
 }
 
 /* ---------- 01 map ---------- */
@@ -549,6 +638,12 @@ function modelPane(tk) {
   const d = (m.price && m.price.value >= 1000) ? 0 : 2;
   let h = `<section class="dsec"><h3>${esc(m.name)} 個股模型 · ${esc(m.version)}</h3>` +
     `<div class="mcard"><div><div class="k">成品日期</div><div class="v mono">${esc(m.date)}</div></div><div><div class="k">中心價（加權目標價）</div><div class="v mono">${m.tp ? money(m, m.tp.value, d) : DASH}</div></div><div><div class="k">現價（${esc((m.price || {}).date || DASH)}）</div><div class="v mono">${m.price ? money(m, m.price.value, d) : DASH}</div></div><div><div class="k">分級</div><div class="v"><span class="pill ${esc(m.tier)}">${esc(m.tier)}</span></div></div><div><div class="k">收支關卡</div><div class="v">${esc((m.gate || {}).status || DASH)}</div></div></div>`;
+  if (m.read) {   /* 2026-12-17：有個股閱讀頁者改嵌閱讀頁 */
+    const ru = location.protocol === "file:" ? `../../../markets/stock_pages/site/${m.folder}.html` : m.read.url;
+    return h.replace(`個股模型 · ${esc(m.version)}</h3>`, `個股閱讀頁 · ${esc(m.read.ver)}</h3>`) + `<p class="note">以下是本專案個股模型 ${esc(m.read.model_ver || m.version)} 的閱讀版（${esc(m.read.date)}）：先講結論，再看估值、敏感度與損益；頁上每個數字都讀自該模型的計算結果。</p>` +
+      `<p><a class="mopen" href="${esc(ru)}" target="_blank" rel="noopener">在新分頁開啟閱讀頁 ↗</a></p>` +
+      `<iframe class="mframe" src="${esc(ru)}" loading="lazy" title="${esc(m.name)} 個股閱讀頁"></iframe></section>`;
+  }
   if (!m.link) return h + `<p class="note">尚無 HTML 成品；數字的權威在 Excel 版 <code>${esc(m.xlsx)}</code>。</p></section>`;
   h += `<p class="note">以下嵌入本專案模型成品（HTML 版，與 Excel 版 <code>${esc(m.xlsx)}</code> 同一版次；可在嵌入框內切換分頁）。數字的權威在 Excel 版。${m.html_note ? esc(m.html_note) + "。" : ""}</p>` +
     `<p><a class="mopen" href="${esc(m.link)}" target="_blank" rel="noopener">在新分頁開啟完整模型 ↗</a></p>` +

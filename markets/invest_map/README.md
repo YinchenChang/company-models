@@ -39,6 +39,12 @@ python3 markets/invest_map/build_html.py
 - `build_xlsx.py --inputs <CSV>` 指定另一份輸入表；`--inputs-from-xlsx` 是舊行為（由既有活頁簿黃底格讀回），只給歷史腳本用，預設不走。
 - 搬家 PR 不改任何數值：以 CSV 建置與舊路徑（讀回活頁簿）建置的活頁簿逐格相同。每週換價（`tools/weekly_px/`）不寫黃底輸入，流程不變。
 
+## 個股閱讀頁與 Nomics 風格（2026-12-17 起）
+
+- Andy 2026-12-17 要求：三張地圖裡的個股模型換成個股的 HTML 閱讀版（做好的先換），地圖頁面風格改得跟 Nomics 閱讀頁一樣。
+- 做法：公司檔案「個股模型」分頁，有閱讀頁者（`markets/stock_pages/manifest.csv`）改嵌閱讀頁 `stocks/<資料夾>.html`、附模型 Excel 下載；沒有的維持原模型 HTML。發布：先 `markets/stock_pages/publish_stock_pages.sh`，再 `publish_map_only.sh`（不動 `stocks/`）。
+- 風格：`template.html` 的 `<style>` 最後一段「Nomics 閱讀頁風格」覆寫色票、字體、卡片與分頁按鈕；頁首加「先講結論」三點（由資料即時計算，不寫死數字），版本與資料日收合。實體 AI 地圖沿用本檔樣式，AI 軟體地圖放同一段（`markets/stock_pages/check.py` 核對一致）。
+
 ## 舊名對照
 
 **AI 投資地圖＝AI 算力地圖（2026-11-16 起）**。Andy 2026-11-16 22:06（經 AI實體應用 專案轉來）：「我們本來的 AI 投資地圖，我想要改成 AI 算力地圖。那這個 AI 實體的這個，我們就把它做成實體 AI 地圖……不然那個 AI 投資地圖感覺上就會包含著這個實體 AI 嘛。」英文名稱維持 AI Compute Investment Map。
@@ -120,6 +126,13 @@ python3 markets/invest_map/build_html.py
 
 ## 版本
 
+- v0.6.84（2026-12-19）：**每週換價（自動）**：收盤改 2026-12-18（`markets/prices/closes_latest.csv`，80 檔更新）；各模型依 `tools/weekly_px/` 以新收盤重算後重抽。Andy 2026-11-30 常設授權每週自動發布（限價格與近期重點）。
+- v0.6.83（2026-12-18）：**Siliconomics v0.24 後重抽**（HBM 2027 單價年增 +80% → +100%、情境 B 一般 DRAM 2028 年均 −47% → 約 −19.5%、HBM 2028／2029 單價較高；決策 S62）。地圖只重抽模型欄位、判斷輸入不變；目標價變動 8 家（SK 海力士、三星、美光、AMD、NVIDIA、Marvell、Broadcom、聯發科），評等改變 1 家（AMD 中立 → 放空，上檔 −22.8% → −25.5%，離邊界不到 1 個百分點）。SK 海力士、三星、美光、AMD 閱讀頁重出。
+- v0.6.82（2026-12-18）：**新增滬電股份（002463，載板與 PCB）**：新建個股模型 `wus/` v0.1.0（Work 回執 12-18 請求；新個股加入地圖與每週換價依 Andy 2026-12-15 常設授權）。地圖改動：`universe_ai_semis_v0.2.7.csv` 一列、`judgement.csv` 地位兩鍵（公司重要性 2、市場位置 4，依次產業內優先序 10 換算，同勝宏、金像電）、`model_status.csv`、`prices.csv`、`extract_models.py` SEMIS_V2、`profiles/002463.md`。重抽後 82 檔；滬電強力買進（加權目標價 129.94 元人民幣，對 12-11 收盤 78.00 上檔 +66.6%）；**其他 81 檔目標價、上檔空間與評等 0 改變**（`data.json` 逐家比對 v0.6.81）。舊活頁簿移 `dist/_待刪除/`。
+- v0.6.81（2026-12-18）：**Credo v0.4.0、Broadcom v0.6.0、Marvell v0.4.0 滾入最新一季財報後重抽**（`extract_models.py`）。三家目標價變動：Credo 134.18 → 133.44（強力買進不變）、Broadcom 152.99 → 152.50（強力放空不變）、Marvell 66.94 → 76.23（強力放空 → 放空）。三頁閱讀頁改 v2.1；同輪併入 main 的 SpaceX 換價後成品（評等不變）。黃底判斷讀 `data/inputs/judgement.csv`，未改。舊活頁簿移 `dist/_待刪除/`。
+- v0.6.80（2026-12-18）：**用現行模型重抽（`extract_models.py`）並接上三頁新閱讀頁**。起因：12-17 重建的奇鋐 v0.3.11、雙鴻 v0.2.11、健策 v0.2.10、光寶 v0.4.9 改了檔名，`models_extract.json` 仍指向舊檔，重跑 `build_html.py` 會漏掉這四家。重抽後 81 檔中 10 檔的目標價或上檔空間有變（Microsoft、Amazon、Alphabet、CoreWeave、Nebius、智譜、奇鋐、光寶、雙鴻、健策；多為模型日後更新的成品），**評等 0 改變**（`data.json` 逐家比對 v0.6.79）。新增閱讀頁：聯電、欣興、Teradyne（`markets/stock_pages/`，58 頁）；實體 AI 地圖同步重跑 `build_html.py`，只多接 Teradyne 閱讀頁與閱讀頁版本字。黃底判斷讀 `data/inputs/judgement.csv`，未改。舊活頁簿移 `dist/_待刪除/`。
+- v0.6.79（2026-12-17）：Tokenomics 快照改讀 v22.6（`data/tokenomics_snapshot_v22.6.json`，取自 `tools/nomics_pages/data/tokenomics_names_snapshot_v22_6.json` 的同一組 31 個名稱）。與 v22.0 只有 `L1_M` 不同（本地圖未使用），地圖上的每 GW 數字、估值與評等都不變。
+- v0.6.78（2026-12-17）：個股模型分頁改嵌個股閱讀頁（`markets/stock_pages/`），版面改 Nomics 閱讀頁風格；用最新模型重建。
 - v0.6.77（2026-12-13）：**每週換價（自動）**：收盤改 2026-12-11（`markets/prices/closes_latest.csv`，79 檔更新）；各模型依 `tools/weekly_px/` 以新收盤重算後重抽。Andy 2026-11-30 常設授權每週自動發布（限價格與近期重點）。
 - v0.6.76（2026-12-12）：近期重點每週更新（Gemini 草稿、Claude 核對；38 家 44 條；實體 AI 7 家 8 條、軟體 AI 4 家 4 條）。只改公司檔案「近期重大事件」與「來源」兩節（PR #812）；模型、收盤與估值不變（OpenAI 模型出處隨 main 改指 v0.6.7 成品，數值不變）。本日 weekly-px 在 GitHub 排隊逾兩小時未執行，收盤仍為 12-04。
 - v0.6.75（2026-12-07）：**新增兩家個股模型：大聯大（3702）、高力（8996）**（模型 v0.1.0 已在 main，PR #786、#788；皆 11-20 收盤）。`extract_models.py` SEMIS_V2 加 `wpg`、`kaori`（淨利列名既有清單已涵蓋，NI_LABELS 不必加）；候選母體升 v0.2.7（高力列入「機房電力與冷卻」優先序 3、重要性 2；大聯大列入新次產業「電子通路」優先序 1、重要性 3；皆 [判斷]、Andy 決定「納入（2026-12-07）」；v0.2.6 移 `data/_待刪除/`）；`build_xlsx.py` 新增層級「跨層 電子通路」（比照設備與材料的軸 B 寫法：跨層轉手量，不計入每 GW 金額、不與 IT 設備相加，其他各塊比例與合計不變；不可替代性 3、分量分 25，[判斷]）；`template.html` 在 L2 之下加「跨層｜電子零組件通路」一列顯示新次產業卡片。價格：`markets/prices/anchor_20261120.csv` 與 `closes_latest.csv` 加 3702.TW、8996.TW 與同業 3036.TW、8112.TW、ARW、AVT、BE、ALFA.ST（值取自 `data/closes_extra_20261207_new2.csv`）；`data/prices.csv` 加兩列（12-04 收盤）；`.github/workflows/ai-semis-build.yml` 加 wpg、kaori（paths 兩處、建置目標一處）。**兩家同步每週換價**（同版號、檔名不變；比照 `tools/weekly_px/run.sh`：sens 快照 → `WEEKLY_PX_STRICT=1` 建置 → LibreOffice 重算 → HTML，模型現價與同業報價換至 12-04 收盤，第二輪重建全同）：大聯大加權目標價 155.07 → 156.07（DCF 223.17 → 220.19、Comparable 86.97 → 91.95；同業前瞻 P/E 中位數 6.4 → 6.7 倍），收盤 80.60、上檔 +93.6%、強力買進；高力加權目標價 563.29 → 651.15（DCF 368.72 → 366.45、Comparable 757.85 → 935.86；同業前瞻 P/E 中位數 19.3 → 23.8 倍），收盤 1,305、上檔 −50.1%、強力放空（11-20 模型日為 923 元、−39.0%、放空）。`kaori/README.md` 建置說明改為一般建置用最新收盤（重現首建才設 `WEEKLY_PX_FILE`），兩家 README「結果」段註明現行數字見 dist；公司檔案 `profiles/3702.md`、`8996.md` 依換價後的同業倍數與敏感度同步。`wpg/build_wpg.py` 把每週換價掛鉤移到治理戳記之前（原順序使換價後輸入指紋不含新現價，Sens 模型狀態誤為 STALE；以 11-20 錨點建置時結果不變），`wpg/README.md` 版本表以 `version_table.py --update` 更新。高力 11-20→12-04 +41.4% 超過每週換價 ±40% 篩檢：12-04 收盤 1,305 經兩個獨立非 Yahoo 來源（鉅亨網昨收、HiStock 當日收盤）與 yfinance 相同，`markets/prices/px_move_ok.csv` 加放行列。其餘 79 家估值與評等 0 改變（`data.json` 逐家比對 v0.6.74：目標價、現價、上檔空間、評等全同；地位排名因新增兩家而順移）。評等統計只多出兩家：強力買進 +1、強力放空 +1。

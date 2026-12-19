@@ -137,7 +137,7 @@ for s in SC:
 sec("C. 記憶體價格路徑（讀 Broadcom 模型成品；只在 f_al > 0 的 Sens 案例有作用；情境別）")
 for s in SC:
     for y in (26, 27, 28, 29):
-        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +80%" if (s == "A" and y == 26) else "同上")
+        inp(f"hbm_{s}_{y}", f"HBM 混合單價 CY20{y}（{s}）", "US$/GB", None, AV[f"hbm_{s}_{y}"][0][1], None, "Derived", AV[f"hbm_{s}_{y}"][1], "markets/memory：2026 BofA $14.6/GB；2027 +100%" if (s == "A" and y == 26) else "同上")
 
 sec("D. 其他營收（NRE＋非 Trainium 量產：中國 ADAS、Arm CPU、日本客戶等）：簡化成長率（FY2027 起；情境別）")
 GO = {"A": (0.15, 0.12), "B": (0.05, 0.05), "C": (-0.10, -0.05)}

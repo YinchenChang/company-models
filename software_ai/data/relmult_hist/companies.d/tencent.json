@@ -1,0 +1,21 @@
+{
+ "name": "tencent",
+ "ticker": "TENCENT",
+ "groups": {
+  "all": [
+   "META",
+   "GOOGL",
+   "KUAISHOU",
+   "BIDU",
+   "NAVER",
+   "KAKAO",
+   "WB",
+   "NEXON",
+   "TTWO"
+  ]
+ },
+ "currency": {
+  "TENCENT": "HKD",
+  "KUAISHOU": "HKD"
+ }
+}

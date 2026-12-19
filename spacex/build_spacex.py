@@ -50,6 +50,28 @@ GEN = {x["code"]: x["name"] for x in TK["source"]["generations"]}
 # v0.2.10（工作單 px1113）：同業倍數由 11-06 依收盤比例換到 2026-11-13（spacex/peers_v0210.py，近似 [Derived]）
 PSI = json.load(open(os.path.join(HERE, "data", "peers_si_20261120.json"), encoding="utf-8"))
 PCN = json.load(open(os.path.join(HERE, "data", "peers_connectivity_20261120.json"), encoding="utf-8"))
+# 每週換價（tools/weekly_px，2026-12-18）：同業 EV 的市值部分在建置時換到最新收盤（方法同 px1120_peers.py 的分離淨負債：
+# EV 新＝淨負債（不變）＋11-20 市值 × 最新收盤 ÷ 11-20 收盤；NTM EBITDA 不變）。最新收盤等於錨點時一律不動（與錨點版逐位相同）。
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools", "weekly_px")); import hook as _wpx  # noqa: E402
+import statistics as _stat  # noqa: E402
+PEER_DATE = "2026-11-20"
+for _D in (PSI, PCN):
+    _moved = False
+    for p_ in _D["peers"]:
+        _now, _dt = _wpx.latest(p_["ticker"]); _k = _wpx.ratio(p_["ticker"])
+        if _k == 1.0:
+            continue
+        _moved = True; PEER_DATE = _dt
+        _mc = p_["mcap1106"] * p_["closeNew"] / p_["refPrice1106"]          # 11-20 市值（EV 的市值部分）
+        _ev = p_["evCurrent"] + _mc * (_k - 1)
+        p_["ntmEvEbitdaScaled"] = round(p_["ntmEvEbitdaScaled"] * _k, 3); p_["evCurrentScaled"] = round(p_.get("evCurrentScaled", p_["evCurrent"]) * _k, 0)
+        _old = p_["ntmEvEbitda"]
+        p_["evCurrent"] = round(_ev, 0); p_["ntmEvEbitda"] = round(_ev / p_["ntmEbitda"], 3)
+        p_["note"] = (p_.get("note") or "") + f"〔每週換價：EV 的市值部分再由 2026-11-20 收盤 {p_['closeNew']} 換到 {_dt} 收盤 {_now}（淨負債與 NTM EBITDA 不變）；倍數 {_old} → {p_['ntmEvEbitda']}〕"
+        p_["closeNew"] = _now
+    if _moved:
+        _D["median"] = round(_stat.median(x["ntmEvEbitda"] for x in _D["peers"]), 3)
+        _D["medianScaled"] = round(_stat.median(x["ntmEvEbitdaScaled"] for x in _D["peers"]), 3)
 _cn = [p_["ntmEvEbitda"] for p_ in PCN["peers"]]; CN_MED = PCN["median"]; CN_LO = min(_cn); CN_HI = max(_cn)
 _cn_lo_t = next(p_["ticker"] for p_ in PCN["peers"] if p_["ntmEvEbitda"] == CN_LO); _cn_hi_t = next(p_["ticker"] for p_ in PCN["peers"] if p_["ntmEvEbitda"] == CN_HI)
 CONS = json.load(open(os.path.join(HERE, "data", "consensus_spcx_20261030.json"), encoding="utf-8"))
@@ -212,11 +234,11 @@ inp("tv_alt", "終值改用 FY2032 無槓桿自由現金流 ×(1＋g)（1＝是�
 sec("C. 分部加總（SOTP）倍數（目標時點 NTM EBITDA × 同業 EV/EBITDA；Space 用 EV／營收；SI 對外出租用自身 DCF）")
 # 外部稽核優化 W3-7（2026-11-23）：同業換價改為分離淨負債（EV 新＝EV 原值＋市值 ×（價格比 − 1）；淨負債不隨股價變）。原式（整個倍數 × 收盤比）結果列在來源欄與 Recon 第 7 節 H 欄對照。
 for p_ in PCN["peers"]:
-    inp(f"pm_conn_{p_['ticker'].lower()}", f"Connectivity 同業：{p_['name']}（{p_['ticker']}）EV／NTM EBITDA（2026-11-20；分離淨負債換價）", "x", None, p_["ntmEvEbitda"], None, "Derived",
+    inp(f"pm_conn_{p_['ticker'].lower()}", f"Connectivity 同業：{p_['name']}（{p_['ticker']}）EV／NTM EBITDA（{PEER_DATE}；分離淨負債換價）", "x", None, p_["ntmEvEbitda"], None, "Derived",
         f"MarketScreener {p_['url']}（2026-11-06 原值 {p_['ntmEvEbitda1106']}，EV {p_['evCurrent1106']:,.0f}）；{p_.get('sepMethod', '仍為整體縮放（近似）')}；EV {p_['evCurrent']:,.0f} ÷ NTM EBITDA {p_['ntmEbitda']:,.0f}（{p_['ntmNote']}）＝{p_['ntmEvEbitda']}；原式（整體縮放）對照 {p_['ntmEvEbitdaScaled']}；收盤價 closes_20261109_20261120.csv；data/peers_connectivity_20261120.json",
         p_.get("note", "") or "賣方共識 EBITDA（第三方彙整）")
 for p_ in PSI["peers"]:
-    inp(f"pm_si_{p_['ticker'].lower()}", f"SI 同業（AI 基礎設施／雲）：{p_['name']}（{p_['ticker']}）EV／NTM EBITDA（2026-11-20；分離淨負債換價）", "x", None, p_["ntmEvEbitda"], None, "Derived",
+    inp(f"pm_si_{p_['ticker'].lower()}", f"SI 同業（AI 基礎設施／雲）：{p_['name']}（{p_['ticker']}）EV／NTM EBITDA（{PEER_DATE}；分離淨負債換價）", "x", None, p_["ntmEvEbitda"], None, "Derived",
         f"MarketScreener {p_['url']}（2026-11-06 原值 {p_['ntmEvEbitda1106']}，EV {p_['evCurrent1106']:,.0f}）；{p_.get('sepMethod', '仍為整體縮放（近似）')}；EV {p_['evCurrent']:,.0f} ÷ NTM EBITDA {p_['ntmEbitda']:,.0f}（{p_['ntmNote']}）＝{p_['ntmEvEbitda']}；原式（整體縮放）對照 {p_['ntmEvEbitdaScaled']}；收盤價 closes_20261109_20261120.csv；data/peers_si_20261120.json", p_.get("note", ""))
 inp("mult_cn_adj", "Connectivity 倍數＝同業中位數 × 本係數（Sens：同業區間下緣／上緣）", "x", round(CN_LO / CN_MED, 4), 1.0, round(CN_HI / CN_MED, 4), "Derived",
     f"data/peers_connectivity_20261120.json：五家 EV／NTM EBITDA 區間 {CN_LO:.2f}（{_cn_lo_t}）–{CN_HI:.2f}（{_cn_hi_t}），中位數 {CN_MED:.2f}（分離淨負債換價；原式整體縮放為 {PCN['medianScaled']:.2f}；v0.2.10 為 11-13 口徑 {PCN['median1113']:.2f}；v0.2.9 為 2026-11-06 口徑 {PCN['median1106']:.2f}；v0.2.6 為 FY2026 口徑 7.13）", "低／高＝區間下緣／上緣 ÷ 中位數")
@@ -1290,10 +1312,10 @@ V.cell(r, 1, "0.2 分部加總（SOTP；目標時點 NTM 分部調整後 EBITDA 
 hdr(V, r, ["同業組／倍數", "倍數", "家數", "", "說明"]); r += 1
 ck = [f"pm_conn_{p_['ticker'].lower()}" for p_ in PCN["peers"]]
 sk = [f"pm_si_{p_['ticker'].lower()}" for p_ in PSI["peers"]]
-vput("mult_conn", "Connectivity：衛星與電信同業 EV／NTM EBITDA 中位數（2026-11-20；分離淨負債換價） × mult_cn_adj × mult_cn_pm", ["=MEDIAN(" + ",".join(ck) + ")*mult_cn_adj*mult_cn_pm", len(ck)], ["0.00", "0"], note="data/peers_connectivity_20261120.json（2026-11-20 收盤，NTM；v0.2.10 為 20261113.json、v0.2.9 為 20261106.json）：" + "、".join(k.split("_")[-1].upper() for k in ck))
+vput("mult_conn", f"Connectivity：衛星與電信同業 EV／NTM EBITDA 中位數（{PEER_DATE}；分離淨負債換價） × mult_cn_adj × mult_cn_pm", ["=MEDIAN(" + ",".join(ck) + ")*mult_cn_adj*mult_cn_pm", len(ck)], ["0.00", "0"], note=f"data/peers_connectivity_20261120.json（{PEER_DATE} 收盤，NTM；v0.2.10 為 20261113.json、v0.2.9 為 20261106.json）：" + "、".join(k.split("_")[-1].upper() for k in ck))
 dn("mult_conn", f"Val!$B${VR_['mult_conn']}")
 vput("mult_si", "讀法 1 自用 AI 營運成本扣除倍數：AI 基礎設施／雲同業中位數 × mult_si_adj", ["=MEDIAN(" + ",".join(sk) + ")*mult_si_adj", len(sk)], ["0.00", "0"],
-     note="data/peers_si_20261120.json：CRWV、NBIS、ORCL 皆 EV／NTM EBITDA（2026-11-20；分離淨負債換價，W3-7；v0.2.7 統一口徑）")
+     note=f"data/peers_si_20261120.json：CRWV、NBIS、ORCL 皆 EV／NTM EBITDA（{PEER_DATE}；分離淨負債換價，W3-7；v0.2.7 統一口徑）")
 dn("mult_si", f"Val!$B${VR_['mult_si']}")
 r += 1
 hdr(V, r, ["分部（NTM 分部調整後 EBITDA；Space 為營收）", "情境 A", "情境 B", "情境 C", "倍數與說明", "EV：A", "EV：B", "EV：C"]); r += 1
@@ -1569,7 +1591,7 @@ rc6("ia_gap", "影子效益 ÷ 可歸因 EBITDA（倍）", [f"=IF({c}{r - 1}>0,{
 R6_END = r - 1
 # v0.2.7（驗收 M5，B3）：7. 同業可比性（同一估值日 2026-11-06、NTM 口徑；成長、利潤率、槓桿、資本強度並列，不做迴歸：每組 3–5 家）
 r += 1
-RC.cell(r, 1, "7. 同業可比性（2026-11-06 收盤 MarketScreener 原值，換到 2026-11-20 收盤：只有市值部分隨股價變，淨負債與 NTM EBITDA 不變〔分離淨負債；外部稽核優化 W3-7，2026-11-23〕；H＝原式〔整個倍數 × 收盤比〕對照；B＝EV／NTM EBITDA、C＝下一年度營收成長、D＝下一年度 EBITDA 率、E＝下一年度淨負債 ÷ EBITDA、F＝FCF ÷ EBITDA〔資本強度代理〕）").font = BOLD; R7 = r; r += 1
+RC.cell(r, 1, f"7. 同業可比性（2026-11-06 收盤 MarketScreener 原值，換到 {PEER_DATE} 收盤：只有市值部分隨股價變，淨負債與 NTM EBITDA 不變〔分離淨負債；外部稽核優化 W3-7，2026-11-23〕；H＝原式〔整個倍數 × 收盤比〕對照；B＝EV／NTM EBITDA、C＝下一年度營收成長、D＝下一年度 EBITDA 率、E＝下一年度淨負債 ÷ EBITDA、F＝FCF ÷ EBITDA〔資本強度代理〕）").font = BOLD; R7 = r; r += 1
 hdr(RC, r, ["同業", "EV／NTM EBITDA", "營收成長", "EBITDA 率", "淨負債 ÷ EBITDA", "FCF ÷ EBITDA", "說明", "原式（整個倍數 × 收盤比）對照"]); r += 1
 for grp, D in (("Connectivity", PCN), ("SI（只用於讀法 1）", PSI)):
     for p_ in D["peers"]:
@@ -1584,7 +1606,7 @@ RC.cell(r, 1, "  對照：本模型 Connectivity 情境 B FY2028 分部調整後
 RC.cell(r, 3, f"=PL!I{PR_['B']['e_cn']}/PL!I{PR_['B']['conn']}").number_format = "0.0%"
 RC.cell(r, 4, f"=PL!I{PR_['B']['conn']}/PL!H{PR_['B']['conn']}-1").number_format = "0.0%"
 RC.cell(r, 7, "Starlink 成長遠高於電信同業，倍數取中位數偏保守；成長型對照無可比上市公司（ASTS EBITDA 為負），以 mult_cn_pm ±30% 涵蓋"); r += 1
-RC.cell(r, 1, "  資本支出率：MarketScreener 財務頁未列 Capex，未取得；以 FCF ÷ EBITDA 代理。模型現價日與同業報價日同為 11-20。換價方法（外部稽核優化 W3-7，2026-11-23）：EV 新＝11-06 EV＋11-06 市值 ×（11-20 收盤 ÷ 11-06 參考價 − 1），淨負債與 NTM EBITDA 不變；市值＝EV − 同來源當年度預估淨負債（Connectivity 五家）或股數 × 參考價（NBIS、ORCL 用 MarketScreener 股數，反推淨負債與同來源預估值相符；CRWV 用 Q3 基本加權 559 百萬股）。八家都已分離，沒有仍用整體縮放的同業。原式（整個倍數 × 收盤比）等於假設淨負債跟著股價等比例變動，結果列 H 欄對照"); r += 1
+RC.cell(r, 1, "  資本支出率：MarketScreener 財務頁未列 Capex，未取得；以 FCF ÷ EBITDA 代理。模型現價日與同業報價日同為 " + ("11-20" if PEER_DATE == "2026-11-20" else PEER_DATE[5:]) + "。換價方法（外部稽核優化 W3-7，2026-11-23）：EV 新＝11-06 EV＋11-06 市值 ×（11-20 收盤 ÷ 11-06 參考價 − 1），淨負債與 NTM EBITDA 不變；市值＝EV − 同來源當年度預估淨負債（Connectivity 五家）或股數 × 參考價（NBIS、ORCL 用 MarketScreener 股數，反推淨負債與同來源預估值相符；CRWV 用 Q3 基本加權 559 百萬股）。八家都已分離，沒有仍用整體縮放的同業。原式（整個倍數 × 收盤比）等於假設淨負債跟著股價等比例變動，結果列 H 欄對照"); r += 1
 R7_END = r - 1
 RC.column_dimensions["A"].width = 76
 for c in "BCDEFG": RC.column_dimensions[c].width = 13
@@ -1831,5 +1853,6 @@ if os.environ.get("ROWMAP"):
     json.dump({"T": T, "SR": SR, "PR": PR_, "CR": CR, "VR": VR_, "DC": DC, "GATE": GATE, "SUMROW": SUMROW, "SE_ROWS": SE_ROWS, "SE_BASE": SE_BASE,
                "SE_STALE": SE_STALE, "SE_FP": SE_FP, "SE_STATUS": SE_STATUS, "SE_BID": SE_BID, "FINCHK": FINCHK, "SE_SPECIAL": SE_SPECIAL, "IN_ROW": IN_ROW, "RCR": RCR, "QR": QR, "TH_HDR": TH_HDR, "V28": V28},
               open(os.environ["ROWMAP"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+_wpx.apply(wb, "spacex")  # 每週換價（tools/weekly_px/README.md）：現價、日期等依 spacex/px_inputs.json 換到最新收盤
 wb.save(A.out)
 print("saved", A.out)

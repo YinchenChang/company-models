@@ -184,7 +184,7 @@ SPEC = {
     ["FY2026 基期比例與 FY2027 年增", ["ph_s", "dc_s", "au_s", "ph_u26", "g_ph27", "g_dc27", "g_au27"]],
     ["智慧型手機（出貨、費率、Qualcomm）", ["g_phu28", "g_phu29", "phr_A", "phr_B", "phr_C", "qc_adj"]],
     ["事件型尾端風險（只進敏感度；Qualcomm 停付、Arm China、SoftBank 授權）", ["qc_sh", "qc_stop", "cn_s", "cn_adj", "sb_lic"]],
-    ["資料中心（NVIDIA Grace／Vera 顆數讀 Siliconomics、雲端自研 CPU、每顆權利金率）", ["cpu_gpu"] + [k for k in sorted(IK) if k.startswith(("nvbw_", "nvrb_", "nvru_", "uc28_", "uc29_"))] + ["nv_cy25", "w_nv", "g_hc", "dcr"]],
+    ["資料中心（NVIDIA Grace／Vera 顆數讀 Siliconomics、雲端自研 CPU、每顆權利金率）", ["cpu_gpu", "cpu_rk28", "cpu_rk29"] + [k for k in sorted(IK) if k.startswith(("nvbw_", "nvrb_", "nvru_", "uc28_", "uc29_"))] + ["nv_cy25", "w_nv", "g_hc", "dcr"]],
     ["車用、物聯網與其他", ["g_au", "g_iot"]],
     ["Wattonomics 錨定係數（只進敏感度）", ["wta_27", "wta_28", "wta_29"]]]],
   ["授權及其他（含 SoftBank 協議）與 Arm AGI CPU 晶片", [
@@ -228,7 +228,7 @@ def _v13():
     RD, PLW, RV, CW, SW = wb["README"], wb["PL"], wb["RevDCF"], wb["Coord"], wb["Sens"]
     r13 = find("README", "v1.3 展示層")
     RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "coord", "ver"], range(r13 + 1, r13 + 11)))
-    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.8"), RD[f"A{RM['ver']}"].value
+    assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.9"), RD[f"A{RM['ver']}"].value
     cfg["layout"] = "v1.3"
     old_note = list(cfg["hero"]["note"])
     assert old_note[0] == "投資建議依加權目標價判定：", old_note

@@ -103,7 +103,7 @@ def enc_cell(cell):
 def models(args):
     out = []
     for p in sorted(glob.glob(os.path.join(ROOT, "**", "data", "inputs", "in.csv"), recursive=True)):
-        d = os.path.relpath(os.path.dirname(os.path.dirname(os.path.dirname(p))), ROOT)
+        d = os.path.relpath(os.path.dirname(os.path.dirname(os.path.dirname(p))), ROOT).replace(os.sep, "/")  # Gemini S01-837-01：Windows 也用正斜線
         if "_待刪除" in d or (args and d not in args):
             continue
         out.append((d, p))
@@ -176,7 +176,7 @@ def check(d, p, fix=False):
 def main():
     argv = sys.argv[1:]
     fix = "--fix" in argv
-    args = [a.rstrip("/") for a in argv if a != "--fix"]
+    args = [a.replace("\\", "/").rstrip("/") for a in argv if a != "--fix"]
     bad = skipped = n = 0
     for d, p in models(args):
         st, diffs, nfix = check(d, p, fix)

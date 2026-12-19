@@ -88,6 +88,20 @@ ALT3_TXT = "／".join("—" if ALT_RATIO[y] is None else f"{ALT_RATIO[y]:.2f}" f
 ALT4_TXT = "／".join("—" if ALT_RATIO[y] is None else f"{ALT_RATIO[y]:.2f}" for y in RECO_YEARS)           # 同上 2026–2029
 FLAG4_TXT = "／".join("—" if RECO_FLAG[y] is None else str(int(RECO_FLAG[y])) for y in RECO_YEARS)         # 對帳中旗標 2026–2029
 COORD_ALT = os.environ.get("SIL_COORD_ALT") == "1"
+# ---- 2026-12-18：情境重算（tools/coord/scen_run.py）。環境變數 SIL_SCEN_RATIO＝"r27,r28,r29"：把「另一側讀數」換成情境比值（情境 ÷ 現行基準），
+# 走同一條兩讀數掛鉤（情境 B、C 於 CY2027 起產業量 × wta；情境 A 不縮放）。只供情境目標價，不寫回任何正式建置；必須同時設 COORD_RUN＝1。
+SCEN_RATIO = os.environ.get("SIL_SCEN_RATIO")
+if SCEN_RATIO:
+    assert os.environ.get("COORD_RUN") == "1", "SIL_SCEN_RATIO 只能由 tools/coord/scen_run.py 設定（同時設 COORD_RUN＝1）"
+    _r = [float(x) for x in SCEN_RATIO.split(",")]
+    assert len(_r) == 3, SCEN_RATIO
+    _base = NAMES["SIF_DeployGW_Base"]
+    for _i, _y in enumerate((2027, 2028, 2029)):
+        ALT_RATIO[_y] = _r[_i]; RECO_FLAG[_y] = 1
+        NAMES[f"SIF_DeployGW_AltRatio_{_y}"] = _r[_i]; NAMES[f"SIF_RecoFlag_{_y}"] = 1
+        NAMES[f"SIF_DeployGW_Alt_{_y}"] = _base[_y - 2026] * _r[_i]
+    COORD_ALT = True
+    os.environ["SIL_COORD_ALT"] = "1"   # 子程序與以環境變數判斷的建檔程式一致
 if COORD_ALT:
     assert os.environ.get("COORD_RUN") == "1", "SIL_COORD_ALT＝1 只能由 tools/coord/alt_run.py 設定（同時設 COORD_RUN＝1）；環境中誤留此變數會讓正式建置讀到另一側比值"
     assert all(v is not None for v in ALT_RATIO.values()), "快照沒有 SIF_DeployGW_AltRatio_<年>（需 Siliconomics v0.19 以後）"

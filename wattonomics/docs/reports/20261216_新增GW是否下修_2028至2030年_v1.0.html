@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wattonomics 2028–2030 年新增 GW 是否需要下修 v1.0</title>
+<style>
+ :root{--ink:#1c2430;--mute:#5b6675;--line:#d9dee6;--bg:#fbfaf7;--card:#ffffff;--acc:#0f5c4d;--warn:#9a5b00;--soft:#eef4f1;--ok:#1f6f3f;--mid:#8a6d00;--no:#9b2c2c}
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.75;font-size:16px}
+ main{max-width:920px;margin:0 auto;padding:32px 20px 80px} h1{font-size:1.55rem;line-height:1.4;margin:0 0 6px}
+ h2{font-size:1.25rem;margin:44px 0 10px;padding-top:14px;border-top:2px solid var(--ink)} h3{font-size:1.05rem;margin:26px 0 6px;color:var(--acc)}
+ p{margin:8px 0} .meta{color:var(--mute);font-size:.9rem}
+ .box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);padding:14px 18px;margin:16px 0;border-radius:4px} .box.warn{border-left-color:var(--warn)}
+ .scroll{overflow-x:auto;margin:12px 0} table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+ th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;text-align:left} th{background:var(--soft)} td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .tag{display:inline-block;font-size:.78rem;padding:0 6px;border:1px solid var(--line);border-radius:3px;color:var(--mute);white-space:nowrap}
+ a.src{font-size:.78rem;color:var(--acc);text-decoration:none;margin-left:3px;border-bottom:1px dotted var(--acc)}
+ ul,ol{margin:6px 0;padding-left:22px} li{margin:3px 0} .small{font-size:.88rem;color:var(--mute)}
+ nav{font-size:.9rem;margin:14px 0} nav a{color:var(--acc);margin-right:14px;text-decoration:none}
+</style></head><body><main>
+
+<h1>2028–2030 年每年新增約 29 GW 要不要下修：2028 年不必，2029 年建議下修約一成（到約 26.5 GW），2030 年小幅下修（到約 28 GW）並把區間往下拉寬</h1>
+<p class="meta">2026-12-16｜v1.0｜AI供應鏈（L1 Wattonomics 線；只讀模型，沒有改任何模型或 repo）｜模式：FULL｜評的是 Andy 的提問；被評的基準是本專案自己建的 Wattonomics v0.3.9，判斷可能受自己模型的錨定，已用三家外部預測對照｜數字已由未參與製作的代理獨立核對（見文末）</p>
+
+<div class="box">
+<strong>先講結論（五句）</strong>
+<ol>
+<li><strong>2028 年（基準 29.5 GW）：不必下修。</strong>這一年要上線的容量大多已經動工：美國現在有 58 GW 在施工，2026 年動工量是 2025 年的兩倍；這一年有 52% 的新增量有站點或實績證據。我算出的中間值 28.7 GW、區間 26.0–32.1 GW，和基準的差距在誤差內。</li>
+<li><strong>2029 年（基準 29.6 GW）：有下修的必要，建議降到約 26.6 GW（少約 2.9 GW，約一成），區間 23.0–30.5 GW。</strong>這一年要上線的案子，必須在 2027 年到 2028 年上半取得許可並動工，正好撞上選後的政策空窗：德州（約占美國動工量四分之一）併網與許可已暫停、外界預期新州長會延續；約 40% 的美國規劃容量位在新州長主張暫停的州。而這一年的基準只有 21% 有證據，其餘 23.4 GW 是「大廠資本支出每年再成長 10%」的外推假設，基準本身沒有放任何延遲。</li>
+<li><strong>2030 年（基準 29.9 GW）：小幅下修到約 28.0 GW，區間 24.6–31.6 GW，信心低。</strong>延遲多半是往後移而不是消失，2029 年被擋的量有一部分會在 2030 年補上線；但新雲業者的融資條件惡化會持續壓低這一塊。</li>
+<li><strong>三年合計：</strong>基準 88.9 GW，建議中間值 83.3 GW（少 5.6 GW，約 6%），區間 73.6–94.2 GW。照中間值，<strong>2029 年會是第一個年新增 GW 比前一年少的年份</strong>（28.7 → 26.6 GW），不是現在基準畫的持平；2029 年全市場建置支出約少 $147B（基準 $1,480B 的約一成），其中 IT 設備約少 $108B。</li>
+<li><strong>這個結論靠的主要是假設值，不是量測值。</strong>下修幅度的兩個折減比例是我依德州占比、暫停州占比與 Bloomberg Intelligence 的下修幅度推出來的 [Assumed]／[Analogy]，所以只給區間。最強的反面證據是 SemiAnalysis 與 Goldman Sachs：兩家在 9–11 月都沒有因為反對聲浪下修，Goldman 還上修。三個觀察點會在 2027 年上半分出勝負：德州議會（1 月 12 日到 5 月 31 日）、大廠 1 月底給的 2027 年資本支出、Cleanview 每季動工量。</li>
+</ol>
+</div>
+
+<nav><a href="#f">一、事實</a><a href="#q">二、量化</a><a href="#a">三、獨立分析</a><a href="#o">其他情境</a><a href="#e">四、評估</a><a href="#j">五、判斷</a><a href="#s">來源</a></nav>
+
+<div class="scroll"><svg viewBox="0 0 860 330" role="img" aria-label="年新增 GW：基準、只計站點證據、建議值與區間" style="width:100%;height:auto;background:#fff;border:1px solid #d9dee6;border-radius:4px"><line x1="60" x2="830" y1="270.0" y2="270.0" stroke="#e6e9ee"/><text x="52" y="274.0" font-size="12" text-anchor="end" fill="#5b6675">0</text><line x1="60" x2="830" y1="235.71428571428572" y2="235.71428571428572" stroke="#e6e9ee"/><text x="52" y="239.71428571428572" font-size="12" text-anchor="end" fill="#5b6675">5</text><line x1="60" x2="830" y1="201.42857142857144" y2="201.42857142857144" stroke="#e6e9ee"/><text x="52" y="205.42857142857144" font-size="12" text-anchor="end" fill="#5b6675">10</text><line x1="60" x2="830" y1="167.14285714285717" y2="167.14285714285717" stroke="#e6e9ee"/><text x="52" y="171.14285714285717" font-size="12" text-anchor="end" fill="#5b6675">15</text><line x1="60" x2="830" y1="132.85714285714286" y2="132.85714285714286" stroke="#e6e9ee"/><text x="52" y="136.85714285714286" font-size="12" text-anchor="end" fill="#5b6675">20</text><line x1="60" x2="830" y1="98.57142857142856" y2="98.57142857142856" stroke="#e6e9ee"/><text x="52" y="102.57142857142856" font-size="12" text-anchor="end" fill="#5b6675">25</text><line x1="60" x2="830" y1="64.2857142857143" y2="64.2857142857143" stroke="#e6e9ee"/><text x="52" y="68.2857142857143" font-size="12" text-anchor="end" fill="#5b6675">30</text><line x1="60" x2="830" y1="30.0" y2="30.0" stroke="#e6e9ee"/><text x="52" y="34.0" font-size="12" text-anchor="end" fill="#5b6675">35</text><text x="52" y="20" font-size="12" text-anchor="end" fill="#5b6675">GW</text><rect x="72.25" y="93.92364084627496" width="52" height="176.07635915372504" fill="#9fb3c8"/><text x="98.25" y="88.92364084627496" font-size="12" text-anchor="middle">25.7</text><rect x="130.25" y="186.15404943195085" width="52" height="83.84595056804915" fill="#c9a227"/><text x="156.25" y="181.15404943195085" font-size="12" text-anchor="middle">12.2</text><text x="156.25" y="290" font-size="13" text-anchor="middle">2027 年</text><rect x="264.75" y="67.90943298931543" width="52" height="202.09056701068457" fill="#9fb3c8"/><text x="290.75" y="62.909432989315434" font-size="12" text-anchor="middle">29.5</text><rect x="322.75" y="156.97948301090946" width="52" height="113.02051698909054" fill="#c9a227"/><text x="348.75" y="151.97948301090946" font-size="12" text-anchor="middle">16.5</text><rect x="380.75" y="73.48267146429166" width="52" height="196.51732853570834" fill="#0f5c4d"/><line x1="406.75" x2="406.75" y1="50.055061941913095" y2="91.66743523469682" stroke="#1c2430" stroke-width="2"/><line x1="398.75" x2="414.75" y1="50.055061941913095" y2="50.055061941913095" stroke="#1c2430" stroke-width="2"/><line x1="398.75" x2="414.75" y1="91.66743523469682" y2="91.66743523469682" stroke="#1c2430" stroke-width="2"/><text x="436.75" y="77.48267146429166" font-size="12" font-weight="700" fill="#0f5c4d">28.7</text><text x="348.75" y="290" font-size="13" text-anchor="middle">2028 年</text><rect x="457.25" y="67.24124066603656" width="52" height="202.75875933396344" fill="#9fb3c8"/><text x="483.25" y="62.24124066603656" font-size="12" text-anchor="middle">29.6</text><rect x="515.25" y="223.50385144458892" width="52" height="46.49614855541108" fill="#c9a227"/><text x="541.25" y="218.50385144458892" font-size="12" text-anchor="middle">6.8</text><rect x="573.25" y="87.3629304782151" width="52" height="182.6370695217849" fill="#0f5c4d"/><line x1="599.25" x2="599.25" y1="60.82583844089967" y2="112.3452105316635" stroke="#1c2430" stroke-width="2"/><line x1="591.25" x2="607.25" y1="60.82583844089967" y2="60.82583844089967" stroke="#1c2430" stroke-width="2"/><line x1="591.25" x2="607.25" y1="112.3452105316635" y2="112.3452105316635" stroke="#1c2430" stroke-width="2"/><text x="629.25" y="91.3629304782151" font-size="12" font-weight="700" fill="#0f5c4d">26.6</text><text x="541.25" y="290" font-size="13" text-anchor="middle">2029 年</text><rect x="649.75" y="65.2444315075783" width="52" height="204.7555684924217" fill="#9fb3c8"/><text x="675.75" y="60.2444315075783" font-size="12" text-anchor="middle">29.9</text><rect x="707.75" y="223.24076556310018" width="52" height="46.75923443689982" fill="#c9a227"/><text x="733.75" y="218.24076556310018" font-size="12" text-anchor="middle">6.8</text><rect x="765.75" y="77.92019429738983" width="52" height="192.07980570261017" fill="#0f5c4d"/><line x1="791.75" x2="791.75" y1="52.97280278499545" y2="101.09173706750616" stroke="#1c2430" stroke-width="2"/><line x1="783.75" x2="799.75" y1="52.97280278499545" y2="52.97280278499545" stroke="#1c2430" stroke-width="2"/><line x1="783.75" x2="799.75" y1="101.09173706750616" y2="101.09173706750616" stroke="#1c2430" stroke-width="2"/><text x="821.75" y="81.92019429738983" font-size="12" font-weight="700" fill="#0f5c4d">28.0</text><text x="733.75" y="290" font-size="13" text-anchor="middle">2030 年</text><rect x="60" y="301" width="14" height="14" fill="#9fb3c8"/><text x="80" y="313" font-size="12">現行基準 v0.3.9</text><rect x="263" y="301" width="14" height="14" fill="#c9a227"/><text x="283" y="313" font-size="12">只計站點證據</text><rect x="401" y="301" width="14" height="14" fill="#0f5c4d"/><text x="421" y="313" font-size="12">本報告建議的中間值（黑線＝區間）</text></svg></div>
+<p class="small">單位：IT GW（資料中心裡給運算設備用的電力，全球、只算 AI，含中國）。藍：現行基準。黃：只算已經有具體站點證據的量。綠：本報告建議的中間值，黑線是區間。2027 年不在 Andy 的提問範圍，只列基準供對照。</p>
+
+<h2 id="f">一、事實與資料</h2>
+
+<h3>Andy 的原話與可能的讀法</h3>
+<p>原話（2026-12-16，語音轉寫，未改字）：「就是你看每年新增多少 G 高瓦的時候，二七年我們是估二十五點七嘛，二八年是二十九點五，二九年二十九點六。我的意思是說，你目前這種政治氛氛圍，然後。對於這種資料中心建設的一個比較放緩的情況之下，我們這種二八、二九甚至三零年這些二十九多吉高瓦的這種預估，有沒有下修的必要？請你幫我把這個部分更深、更徹底的研究，我覺得這這一塊是還蠻重要的。」</p>
+<div class="scroll"><table>
+<tr><th>原話</th><th>對應到的參數</th><th>等級／處理</th></tr>
+<tr><td>「二七年……二十五點七」「二八年是二十九點五，二九年二十九點六」「三零年這些二十九多」</td><td>Wattonomics v0.3.9 年新增 IT GW：2027 年 25.68、2028 年 29.47、2029 年 29.57、2030 年 29.86</td><td><span class="tag">Derived</span> 模型輸出；逐年核對與快照一致</td></tr>
+<tr><td>「二八、二九甚至三零年」</td><td>評估範圍＝2028、2029、2030 三年。「甚至」表示 2030 年是順帶問</td><td>三年分開評；2027 年不在提問內，只列對照</td></tr>
+<tr><td>「目前這種政治氛圍」</td><td>沒說哪一國、哪一層級。讀法：(a) 美國地方與州的反資料中心情緒與 11 月 3 日期中選舉結果；(b) 美國聯邦政策；(c) 美國以外。</td><td>主要評 (a)，(b) 一併查；(c) 沒有深入（見評估節的涵蓋清單）</td></tr>
+<tr><td>「資料中心建設的一個比較放緩的情況之下」</td><td>Andy 把「建設放緩」當成前提。讀法：(a) 動工與施工量放緩；(b) 案場取消、延後增加；(c) 上線速度放緩</td><td>三種都查數據並分開列，不替 Andy 挑一種</td></tr>
+<tr><td>「有沒有下修的必要」</td><td>要評的命題：在上述前提下，2028–2030 年的年新增 GW 基準值是否應該調低。這是提問，不是 Andy 已下的結論；語氣上他傾向懷疑基準偏高</td><td>先記 Andy 的先驗（懷疑偏高），再獨立分析，最後比較</td></tr>
+</table></div>
+
+<h3>系統定義</h3>
+<p><b>命題：</b>考慮美國選後的政治環境與資料中心建設放緩，Wattonomics 基準的 2028、2029、2030 年全球 AI 年新增上線容量（各約 29.5–29.9 IT GW）是否該下修、下修多少。<b>基準線：</b>v0.3.9（2026-11-19 版）。<b>結構限制：</b>(1) 從動工到上線約 12–24 個月（模型參數 lag_bldg 12–24 個月 <span class="tag">Assumed</span>；Sightline 說 12–18 個月 <a class="src" href="#S29">S29</a>），之前還要選址與許可，BloombergNEF 量到大廠平均 3 年、其他開發商 5.7 年 <a class="src" href="#S18">S18</a>；所以今天的政治環境主要影響 2029 年以後才上線的量。(2) 年新增 GW＝AI 資本支出 ÷ 每 GW 建置成本，錢不夠或單價上升都會讓 GW 變少。<b>時間：</b>2028–2030 年。</p>
+
+<h3>基準這三年的數字是怎麼來的</h3>
+<div class="scroll"><table>
+<tr><th>年</th><th>基準年新增</th><th>只計站點證據</th><th>證據比例</th><th>沒有證據、靠外推的量</th><th>四大雲端</th><th>靠融資的買方</th><th>中國</th><th>其他與未分配</th></tr>
+<tr><td>2027</td><td class="n">25.7</td><td class="n">12.2</td><td class="n">47%</td><td class="n">13.6</td><td class="n">15.0</td><td class="n">7.7</td><td class="n">2.0</td><td class="n">1.0</td></tr><tr><td>2028</td><td class="n">29.5</td><td class="n">16.5</td><td class="n">52%</td><td class="n">14.3</td><td class="n">17.9</td><td class="n">8.1</td><td class="n">2.3</td><td class="n">1.2</td></tr><tr><td>2029</td><td class="n">29.6</td><td class="n">6.8</td><td class="n">21%</td><td class="n">23.4</td><td class="n">18.7</td><td class="n">7.1</td><td class="n">2.6</td><td class="n">1.2</td></tr><tr><td>2030</td><td class="n">29.9</td><td class="n">6.8</td><td class="n">22%</td><td class="n">23.4</td><td class="n">17.9</td><td class="n">6.4</td><td class="n">3.0</td><td class="n">2.6</td></tr>
+</table></div>
+<p class="small">單位：IT GW。四大雲端＝Microsoft、Alphabet、Amazon、Meta。靠融資的買方＝Oracle、OpenAI、xAI、CoreWeave、Nebius、WhiteFiber、其他新雲、主權（中國以外）。證據比例是快照的 WIF_Evidence（站點證據加上已公布資本支出實績支撐的部分，除以主路徑）；「沒有證據的量」＝基準 ×（1 − 證據比例）。出處：company-models <code>wattonomics/data/wattonomics_snapshot_v0.3.9.json</code>（WIF_MktGW_Add、WIF_MktGW_Add_A_D0_SiteOnly、WIF_Evidence、WIF_PlayerGW_YE）。</p>
+<ul>
+<li><b>四大雲端的 2028–2030 年是外推出來的。</b>算法：個股模型採用的賣方共識資本支出（例：Microsoft 2027 財年 $192.8B、2028 財年 $216.8B；Alphabet 2027 年 $301.0B、2028 年 $339.5B；Amazon 2027 年 $275.1B、2028 年 $292.9B）× AI 占比 ÷ 每 GW 成本；共識最後一年之後，每年成長 10%（參數 cap_g_ext，區間 0%–15%）<span class="tag">Assumed</span>。共識本身是 <span class="tag">Interested-party</span>（賣方）。</li>
+<li><b>2029、2030 年「只計站點證據」的 6.8、6.8 GW 也不硬。</b>其中中國 2.6、3.0 GW 是 Rystad 總容量內插 <span class="tag">Analogy</span>，不是站點；扣掉中國，真正的站點證據只有 4.2、3.8 GW。這是因為 2029 年以後的案場多數還沒公布，不代表不會有。</li>
+<li><b>基準沒有放任何延遲。</b>快照的延遲量 WIF_Delay_Mkt_DelayedGW＝0；基準的定義是「公告時程＋已確認的延遲」。也就是說，選後的政治風險完全還沒進基準。</li>
+<li><b>基準已經是「持平」而不是成長。</b>2028–2030 年每年約 29.5–29.9 GW、全市場建置支出每年約 $1,477–1,495B，每 GW 約 $50B。</li>
+</ul>
+
+<h3>外部證據（2026 年 12 月 16 日查到的最新狀況）</h3>
+<div class="scroll"><table>
+<tr><th>面向</th><th>事實</th><th>等級</th><th>出處</th></tr>
+<tr><td rowspan="5">政治</td><td>11 月 3 日期中選舉民主黨拿下參眾兩院與多個州長。德州新州長 Hinojosa（1 月 19 日就任 <a class="src" href="#S8">S8</a>）主張暫停新資料中心直到議會立法要求大用戶自付電力與基礎設施成本；任何暫停令需要議會通過。喬治亞新州長主張禁建一年；俄亥俄新州長主張有條件暫停；威斯康辛新州長支持環評期間暫停。喬治亞公用事業委員會改由民主黨 3 比 2 過半</td><td><span class="tag">Verified</span></td><td><a class="src" href="#S4">S4</a><a class="src" href="#S6">S6</a></td></tr>
+<tr><td>地方公投：41 項資料中心相關提案中 40 項通過限制（另有統計為 47 項中 46 項），俄亥俄 21 項全過；Axios 的統計是 43 比 1、平均支持率 75%</td><td><span class="tag">Verified</span></td><td><a class="src" href="#S4">S4</a><a class="src" href="#S7">S7</a><a class="src" href="#S14">S14</a></td></tr>
+<tr><td>德州：前州長 Abbott 8 月 3 日下令 ERCOT 稽核、9 月 21 日下令環保機關停發資料中心許可，直到稽核完成。12 月 10 日稽核結果：252 個尚未通電的大用戶中 18 個（11.2 GW）被取消資格，其餘通過；連同已通電者共 344 個、180.1 GW 過關。但州調查發現 429 個提案中 286 個（三分之二）沒有客戶。ERCOT 已說第一批併網研究趕不上原訂 2027 年 4 月 9 日完成。德州議會會期 1 月 12 日到 5 月 31 日</td><td><span class="tag">Verified</span></td><td><a class="src" href="#S8">S8</a><a class="src" href="#S9">S9</a><a class="src" href="#S10">S10</a><a class="src" href="#S11">S11</a></td></tr>
+<tr><td>約 40% 的美國待建容量位在新州長承諾暫停或喊停的州（Cleanview 資料）。CGEP 估：暫停可能影響的量，短暫停且業者配合時不到 10 GW，最多約 50 GW（多在德州），承諾全部成真約 100 GW；時間範圍是未來兩到三年</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S13">S13</a><a class="src" href="#S7">S7</a></td></tr>
+<tr><td>S&amp;P 的看法：主要風險是成本變高、核准變慢，不是全面禁建；競選承諾還不是法律。聯邦層級的新法案會遇到總統否決與參院冗長辯論</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S5">S5</a><a class="src" href="#S7">S7</a></td></tr>
+<tr><td rowspan="4">取消與延後</td><td>Modo Energy：2026 年 1–11 月美國有 232 個案場暫停、取消或撤回，至少 66 GW；2025 全年約 65 個。62% 因地方反對與暫停令，3% 因電力。<b>87% 還沒拿到土地使用分區核准</b>。速度從第一季每天 0.4 件升到 7–11 月每天 0.9 件</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S1">S1</a></td></tr>
+<tr><td>S&amp;P 451 Research 追蹤 182 個延後或取消的美國案場，約 77% 與地方反對有關</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S4">S4</a></td></tr>
+<tr><td>SemiAnalysis（9 月 15 日，選前）：300 多個地方暫停令涵蓋約 20 GW，但真正被延後的只有 1.5 GW，加上紐約州共約 2.3 GW；「我們的預測過去 12 個月幾乎沒動」</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S2">S2</a></td></tr>
+<tr><td>Axios（選後）：約 60% 的美國 2028 年規劃容量有延後風險（文中未交代算法）。Bloomberg Intelligence：2027 年可能有多達 10 GW 無法如期上線</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S14">S14</a><a class="src" href="#S13">S13</a></td></tr>
+<tr><td rowspan="2">施工實況</td><td>Cleanview：美國第三季動工 8.4 GW，比第二季的 11.2 GW（歷史新高）少 25%；10 月單月 4.6 GW，是 6 月以來最高。今年動工合計 38 GW，是去年的兩倍。目前施工中 58 GW、營運中 65 GW。德州近 12 個月動工 9.8 GW，維吉尼亞 4.5 GW（Cleanview 未說明是 IT 還是設施口徑）</td><td><span class="tag">Verified</span></td><td><a class="src" href="#S12">S12</a></td></tr>
+<tr><td>Microsoft 10 月 28 日說部分第三方容量交付延後，相關合約遞延到 2027 財年下半；Oracle 12 月 14 日說 Abilene 園區提前完工、資本支出提前</td><td><span class="tag">Interested-party</span></td><td><a class="src" href="#S28">S28</a><a class="src" href="#S22">S22</a></td></tr>
+<tr><td rowspan="3">資本支出</td><td>2026 年：Amazon 約 $220B、Alphabet $195–205B、Meta $135–145B、Microsoft 曆年約 $170B。2027 年四家都還沒給數字，說法是 Alphabet「顯著增加」、Amazon「明顯更多」、Microsoft 下半財年加速、Meta 還在編預算</td><td><span class="tag">Interested-party</span></td><td><a class="src" href="#S20">S20</a><a class="src" href="#S21">S21</a></td></tr>
+<tr><td>賣方對 2027 年最大幾家買家的估計：約 $1.1 兆（Goldman 9 月引用的共識）到 $1.27 兆（JPMorgan 單一估計）。本模型輸入的五家 2027 年合計約 $1.07 兆（Microsoft、Oracle 用財年，口徑與賣方的公司名單不完全對得上），在這個範圍的低端</td><td><span class="tag">Interested-party</span>／<span class="tag">Derived</span></td><td><a class="src" href="#S19">S19</a><a class="src" href="#S20">S20</a></td></tr>
+<tr><td>2028 年成長明顯放慢：JPMorgan 估 +10%；Bloomberg Intelligence 自己預估成長率由 2027 年約 +40% 降到 2028 年的高個位數，並說共識同樣指向 2027 年後明顯放緩；選後 BI 估 2027 年支出可能少 5%–7%</td><td><span class="tag">Interested-party</span></td><td><a class="src" href="#S19">S19</a><a class="src" href="#S15">S15</a><a class="src" href="#S13">S13</a></td></tr>
+<tr><td rowspan="3">融資</td><td>Bloomberg Intelligence 12 月 7 日把新雲與開發商 2027–2030 年支出預測從 $1.27 兆砍到 $754.8B（少約 40%）：「幾乎每一個有利條件都轉弱」。CoreWeave 2031 年到期債殖利率 11 月底約 18%（10 月時 2031、2032 年到期債是 15%–16%）</td><td><span class="tag">Analogy</span>／<span class="tag">Verified</span></td><td><a class="src" href="#S15">S15</a><a class="src" href="#S25">S25</a></td></tr>
+<tr><td>2025 年初以來發行的資料中心債券，近 80% 的利差比發行時寬（7 月）；BB+ 發行人要付 9%–10%，更低評等 14%–15%（9 月）</td><td><span class="tag">Verified</span></td><td><a class="src" href="#S23">S23</a><a class="src" href="#S24">S24</a></td></tr>
+<tr><td>Oracle 2027 財年第二季：自由現金流 −$24.4B，當季發股 $10B、發債 $10B，未履約合約餘額從 $664B 降到 $638B（財務長說有合約因法規變動被移除）；公司說 2027–2030 財年投資已有資金</td><td><span class="tag">Interested-party</span></td><td><a class="src" href="#S22">S22</a></td></tr>
+<tr><td rowspan="3">電力與設備</td><td>GE Vernova 燃氣渦輪已售罄到 2030–2031 年，交期約三年</td><td><span class="tag">Interested-party</span></td><td><a class="src" href="#S26">S26</a></td></tr>
+<tr><td>自備電力（不經電網）：SemiAnalysis 說已有 75 GW 確定的自備發電設備訂單，2028 年起會供應美國過半新增容量；CGEP 說自備燃氣約 2 GW 運轉中、7.5 GW 施工中、60 GW 以上在施工前階段。但自備電力「不能免除地方許可」</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S2">S2</a><a class="src" href="#S7">S7</a></td></tr>
+<tr><td>BloombergNEF：美國電網單年最多接過約 10 GW 新資料中心負載；百大案場中 52 個的開發商從沒蓋過這種規模</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S18">S18</a></td></tr>
+<tr><td rowspan="3">外部預測</td><td>Goldman Sachs（11 月 3 日，選舉當天）：全球資料中心淨新增（圖表沒有定義口徑，我推斷含非 AI） 2028 年 34.8、2029 年 37.3、2030 年 40.0 GW；其中 75 MW 以上的大型案場占 66%，即約 23.0、24.6、26.4 GW。2026–2030 年平均比 2025 年第三季的版本上修 26%。10 月說美國到 2027 年的展望「大致不變」</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S16">S16</a><a class="src" href="#S17">S17</a></td></tr>
+<tr><td>SemiAnalysis（選前）：10 月 19 日說 2027 年全球新增 50 GW；9 月 15 日說 2027 年美國交付 38 GW IT；「發電問題大致已解決」，2027–28 年的頭號限制可能變成記憶體與邏輯晶片</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S3">S3</a><a class="src" href="#S2">S2</a></td></tr>
+<tr><td>BloombergNEF（7 月）：美國 2030 年裝置容量 118 GW，比前一版上修 52%</td><td><span class="tag">Analogy</span></td><td><a class="src" href="#S18">S18</a></td></tr>
+</table></div>
+<p class="small">等級說明：Verified＝可公開查證的量測或官方結果；Interested-party＝來源有利害關係（公司自己、賣方分析師）；Analogy＝第三方的估計或統計，口徑與本模型不同；Assumed＝沒有實證依據；Derived＝由其他數字換算。多數來源是二手報導，原始報告（Goldman、SemiAnalysis、Bloomberg Intelligence）有付費牆，我讀到的是公開部分或他人轉述。</p>
+
+<h2 id="q">二、量化拆解</h2>
+
+<h3>先看敏感度：結論對哪個假設最敏感</h3>
+<p>我把每年的基準拆成四塊，只對會受影響的兩塊打折：<b>四大雲端</b>（受美國許可、併網與資本支出影響）與<b>靠融資的買方</b>（受信用市場影響）。中國與其他不動。</p>
+<div class="scroll"><table>
+<tr><th>2029 年的假設每變動</th><th>年新增 GW 變動</th><th>說明</th></tr>
+<tr><td>四大雲端折減多 10 個百分點</td><td class="n">−1.9</td><td>四大雲端 2029 年 18.7 GW，占基準 63%。這一項決定結論</td></tr>
+<tr><td>靠融資的買方折減多 10 個百分點</td><td class="n">−0.7</td><td>這一塊 2029 年 7.1 GW</td></tr>
+<tr><td>四大雲端資本支出比共識外推高 10%</td><td class="n">+1.9</td><td>反方向：Wells Fargo 說資本支出一向高於共識 <span class="tag">Analogy</span></td></tr>
+<tr><td>每 GW 成本上升 10%（自備發電、社區回饋、自付電網費用）而資本支出不變</td><td class="n">−2.7</td><td>年新增＝支出 ÷ 單價；全市場 29.6 GW ÷ 1.1</td></tr>
+</table></div>
+<p><b>什麼情況下結論會翻轉：</b>四大雲端的折減只要在 0%–3% 以內、新雲不再惡化，2029 年就不需要下修（中間值會回到 29 GW 上下）。換句話說，「2029 年要下修」要成立，必須是：(1) 德州與其他暫停州的許可停滯拖過 2027 年年中，而且 (2) 被擋的案子有一半以上不能在同一年內搬到別州或改自備電力補回來。這兩件事目前都還沒有定論，所以我把它寫成「要盯的條件」，不是已確定的事實。</p>
+
+<h3>折減比例怎麼來的</h3>
+<div class="scroll"><table>
+<tr><th>年</th><th>區塊</th><th>折減（低／中／高）</th><th>依據</th><th>等級</th></tr>
+<tr><td rowspan="2">2028</td><td>四大雲端</td><td class="n">−8%／0%／+10%</td><td>要在 2028 年上線的多數已動工（美國施工中 58 GW，對照本模型 2027＋2028 年美國部分換成設施口徑約 49–55 GW，見下）。下檔：德州許可暫停與 BI 估的 2027 年支出少 5%–7%。上檔：2027 年賣方共識（$1.1–1.27 兆）比模型輸入（$1.07 兆）高 3%–19%，且 2027 年遞延的量會落到 2028 年</td><td><span class="tag">Assumed</span></td></tr>
+<tr><td>靠融資的買方</td><td class="n">−25%／−10%／+10%</td><td>這一塊 2028 年 8.1 GW 中 7.0 GW 有站點證據（Oracle、CoreWeave、其他新雲的站點證據還高於基準，OpenAI 等於基準），缺證據的主要是 xAI、Nebius、主權。下檔：融資惡化。上檔：SpaceX／xAI 說「相當有信心」2027 年新增 10 GW <a class="src" href="#S21">S21</a>，遠高於模型的 2.0 GW</td><td><span class="tag">Assumed</span></td></tr>
+<tr><td rowspan="2">2029</td><td>四大雲端</td><td class="n">−20%／−10%／+5%</td><td>中：德州約占美國動工量 26%（德州近 12 個月 9.8 GW ÷ 美國今年以來 38 GW，兩個期間不完全相同，只能當約略值）× 假設一半補不回來 × 美國占四大雲端新增約 80% ≈ 10%。低：暫停州占待建容量 40% × 六成補不回來 × 85% ≈ 20%。高：德州 2027 年年中前解套、資本支出續超共識</td><td><span class="tag">Derived</span> 自 <span class="tag">Analogy</span>＋<span class="tag">Assumed</span></td></tr>
+<tr><td>靠融資的買方</td><td class="n">−40%／−15%／0%</td><td>低：照 BI 對新雲 2027–2030 年支出的下修幅度（−40%）。中取 −15% 而不是 −40%，因為本模型這一塊本來就保守（Oracle 2029 年只有 0.9 GW、其他新雲與主權各只放 0.8 與 0.65 GW 的假設值），BI 砍的是一個比本模型高的舊預測，直接套用會重複扣</td><td><span class="tag">Analogy</span>＋<span class="tag">Assumed</span></td></tr>
+<tr><td rowspan="2">2030</td><td>四大雲端</td><td class="n">−15%／−5%／+10%</td><td>延遲是往後移：2029 年被擋的量部分在 2030 年補上線，所以中間值的折減比 2029 年小。2027 年議會會期後規則大致底定（自付成本成為新常態），2028 年又有總統大選，方向不明</td><td><span class="tag">Assumed</span></td></tr>
+<tr><td>靠融資的買方</td><td class="n">−40%／−15%／0%</td><td>同 2029 年</td><td><span class="tag">Analogy</span>＋<span class="tag">Assumed</span></td></tr>
+</table></div>
+<p class="small">美國占四大雲端新增約 80%：Goldman 的美國年底容量 2026 年 64 GW、2027 年 90 GW（+26 GW），對全球 2027 年淨新增 32.5 GW，比例約 80% <span class="tag">Analogy</span>；我用 70%–85% 的區間。「一半補不回來」沒有實證依據 <span class="tag">Assumed</span>：GLJ Research 的說法是德州沒拿到許可的案子「大概會去路易斯安那、奧克拉荷馬，或哪裡都去不了」<a class="src" href="#S13">S13</a>。</p>
+
+<h3>結果</h3>
+<div class="scroll"><table>
+<tr><th>年</th><th>基準</th><th>四大雲端</th><th>其變動（低／中／高）</th><th>靠融資的買方</th><th>其變動（低／中／高）</th><th>低</th><th>建議中間值</th><th>高</th><th>中間值對基準</th></tr>
+<tr><td>2028</td><td class="n">29.5</td><td class="n">17.9</td><td class="n">−1.4／0.0／+1.8</td><td class="n">8.1</td><td class="n">−2.0／−0.8／+0.8</td><td class="n">26.0</td><td class="n"><b>28.7</b></td><td class="n">32.1</td><td class="n">−0.8（−3%）</td></tr><tr><td>2029</td><td class="n">29.6</td><td class="n">18.7</td><td class="n">−3.7／−1.9／+0.9</td><td class="n">7.1</td><td class="n">−2.8／−1.1／0.0</td><td class="n">23.0</td><td class="n"><b>26.6</b></td><td class="n">30.5</td><td class="n">−2.9（−10%）</td></tr><tr><td>2030</td><td class="n">29.9</td><td class="n">17.9</td><td class="n">−2.7／−0.9／+1.8</td><td class="n">6.4</td><td class="n">−2.5／−1.0／0.0</td><td class="n">24.6</td><td class="n"><b>28.0</b></td><td class="n">31.6</td><td class="n">−1.8（−6%）</td></tr>
+<tr><th>三年合計</th><td class="n">88.9</td><td colspan="4"></td><td class="n">73.6</td><td class="n"><b>83.3</b></td><td class="n">94.2</td><td class="n">−5.6（−6%）</td></tr>
+</table></div>
+<p class="small">單位：IT GW。低＝兩塊都取最悲觀折減；高＝都取最樂觀。中國、其他與未分配的量不動。因為折減比例是假設值，建議對外只講到 0.5 GW：2028 年約 28.5–29.5（不改）、2029 年約 26.5、2030 年約 28。2030 年年底累計上線容量：基準 159.4 GW，照中間值約 154 GW。</p>
+
+<h3>三個情境與粗略機率（看 2029–2030 年平均每年新增）</h3>
+<div class="scroll"><table>
+<tr><th>情境</th><th>機率</th><th>2029–2030 年平均年新增</th><th>要發生什麼</th></tr>
+<tr><td>基本：延後但不停</td><td class="n">約 50%</td><td class="n">26–28.5 GW</td><td>德州立法後在 2027 年下半重開、條件變嚴（自付成本、要有客戶）；其他州零星暫停；大廠 2028 年資本支出成長 5%–10%；新雲縮手</td></tr>
+<tr><td>適應成功：不用下修</td><td class="n">約 25%</td><td class="n">29–32 GW</td><td>業者用自備電力、搬到友善州與海外、社區回饋化解；資本支出繼續高於共識</td></tr>
+<tr><td>明顯下修</td><td class="n">約 25%</td><td class="n">22–25 GW</td><td>多州暫停拖過一年以上，加上信用市場緊縮擴大到 Oracle、xAI 這一級，大廠 2028 年資本支出零成長或下降</td></tr>
+</table></div>
+<p>機率加權約 27 GW（0.5×27.3＋0.25×30.5＋0.25×23.5≈27.1），比基準 2029–2030 年平均 29.7 GW 低約 2.6 GW，和上表中間值的平均（27.3 GW）一致。機率是我的判斷 <span class="tag">Assumed</span>。</p>
+
+<h3>物理面的交叉檢查：已動工的量夠不夠撐 2028 年</h3>
+<p>本模型 2027＋2028 年全球（扣中國）新增 50.9 IT GW；假設美國占 80%，是 40.7 IT GW；換成設施口徑（乘 1.2–1.35 <span class="tag">Assumed</span>）約 49–55 GW。Cleanview 量到美國目前施工中 58 GW <a class="src" href="#S12">S12</a>。也就是說，<b>現在已經在蓋的量，大約等於本模型 2027、2028 兩年美國需要上線的量</b>（58 ÷ 55–49＝1.06–1.19 倍）。限制：Cleanview 沒說 58 GW 是哪種口徑，也不全是 AI；所以這只能說「2028 年不需要靠大量新動工」，不能說「一定準時」。2029 年以後則完全要靠 2027–2028 年的新動工。</p>
+
+<h3>對下游的含意（照中間值）</h3>
+<ul>
+<li>2029 年全市場建置支出：基準 $1,480B，少 2.9 GW × 每 GW 約 $50B ≈ 少 $147B（約一成）；其中 IT 設備（晶片、伺服器、網通，占 74%）約少 $108B。2030 年約少 $93B。</li>
+<li>形狀改變比幅度重要：基準是 2028–2030 年持平；中間值是 2028 年 28.7 → 2029 年 26.6（−7%）→ 2030 年 28.0 GW，2029 年出現第一次年減。對硬體供應鏈個股，這代表 2029 年的營收成長要全靠每 GW 內容價值上升。</li>
+</ul>
+
+<h2 id="a">三、獨立分析</h2>
+
+<h3>機制：政治怎麼變成 GW</h3>
+<ol>
+<li><b>擋住的是最前段。</b>Modo 的 232 個案子裡 87% 還沒拿到分區核准 <a class="src" href="#S1">S1</a>。這些本來就不是 2027–2028 年會上線的量，而是 2029 年以後的候選。所以反對聲浪對近兩年影響小（SemiAnalysis 說真正延後的只有 2.3 GW <a class="src" href="#S2">S2</a>），對 2029 年以後影響才大。兩家的數字看似矛盾（66 GW 對 2.3 GW），其實量的是不同階段：Modo 算的是提案被擋，SemiAnalysis 算的是已排進預測的案子被延。</li>
+<li><b>候選案場遠多於需要。</b>ERCOT 一地的排隊量就有 466 GW <a class="src" href="#S8">S8</a>，稽核後仍有 180 GW 過關；本模型全球一年只需要 29 GW。所以限制不在「有沒有地方蓋」，而在「拿到許可要多久」與「成本多高」。這是偏向「延後、變貴」而不是「消失」的理由。</li>
+<li><b>德州是關鍵。</b>它約占美國動工量四分之一 <a class="src" href="#S12">S12</a>，許可與併網從 8–9 月停到現在；稽核雖在 12 月 10 日出爐，但 ERCOT 的併網研究趕不上 2027 年 4 月，新州長要等議會立法（會期到 5 月 31 日）。合理的估計是德州的新核准停滯 9–12 個月，剛好落在 2029 年上線所需的動工窗口。</li>
+<li><b>成本管道。</b>「自付全部電網與電力成本」正在變成各州的基本條件（S&amp;P 的建議就是把它當成規劃基準 <a class="src" href="#S5">S5</a>），加上自備發電與社區回饋。同樣的資本支出能買到的 GW 變少：單價每上升 10%，全市場少約 2.7 GW。這一項我沒有另外加進中間值，避免和四大雲端的折減重複計算。</li>
+<li><b>錢的管道分兩群。</b>四大雲端自己的現金流撐得住（本模型算 11 家合計 2029 年起營業現金流重新超過支出，當年尚需新融資由 2028 年的 $256B 轉為 2029 年的 −$91B）。靠外部融資的那群（新雲、Oracle、xAI、OpenAI 的站點）正面對殖利率 15%–18% 與發債受阻，而本模型 2027、2028 年正是融資需求最高的兩年（$395B、$256B）。</li>
+</ol>
+
+<h3>誘因：各方數字該打幾折</h3>
+<ul>
+<li><b>賣方與 SemiAnalysis</b> 的讀者是買 AI 股票的人，偏多是常態；但 SemiAnalysis 是逐案場追蹤，方法比由上而下的預測硬。它 9–10 月的結論是選前寫的。</li>
+<li><b>Modo、Data Center Watch</b> 統計「被擋的金額與 GW」，數字越大越有新聞性；被擋的多是沒有客戶的投機提案（德州 429 個提案有 286 個沒有客戶 <a class="src" href="#S10">S10</a>），所以 66 GW 不能直接從預測裡扣。</li>
+<li><b>政治人物</b>的承諾還不是法律；德州的暫停令要議會通過 <a class="src" href="#S4">S4</a>。但地方分區是城鎮自己的權力，公投 40 比 1 的結果會直接生效。</li>
+<li><b>大廠</b>有強烈誘因繼續蓋（搶算力的軍備競賽），也有能力付出讓步：Amazon 承諾五年 $10 億回饋社區，OpenAI、Microsoft 提出社區方案 <a class="src" href="#S14">S14</a>。</li>
+</ul>
+
+<h3>第一最佳與同業對照</h3>
+<p><b>不受限制的強者會怎麼做：</b>提早鎖定電力與設備（渦輪已售罄到 2030–2031 年，表示 2029–2030 年要用的自備電力多半已經下單）、把新案放到友善的州與海外、接受自付成本。這些大廠都在做，所以大廠那一塊我只折一成，不是三四成。<b>同業是否一致：</b>做容量預測的機構（SemiAnalysis、Goldman、BloombergNEF）選前的版本（最晚到選舉當天）都沒有下修，Goldman 還上修；選後我沒有查到它們的更新；做支出預測的 Bloomberg Intelligence 在 12 月 7 日大砍新雲、並說大廠展望因期中選舉轉弱。這個分歧顯示：下修的理由主要來自「選後」與「信用」，容量派還沒來得及反映，或者認為不需要反映。我的分類：對 2029 年下修是<b>必要的風險調整</b>（基準沒放任何延遲、證據只有兩成），不是對已發生事實的修正。</p>
+
+<h3>把假設倒過來看</h3>
+<ul>
+<li>如果政治完全不造成延遲：2029 年仍有 23.4 GW 靠「資本支出年增 10%」的外推；共識對 2028 年就只給 +10% 或高個位數，所以基準沒有偏低的問題，最多是持平。</li>
+<li>如果反過來，資本支出持續超出共識：2027 年的共識已經比模型輸入高 3%–19%，2028–2030 年反而該上修。這是「適應成功」情境，我給 25%。</li>
+<li>如果延遲只是時間平移：2028–2032 年的總量不變，只是 2029 年的量移到 2030–2031 年。基準的 2031、2032 年是 26.3、18.6 GW，有空間接。對供應鏈而言，總量不變但 2029 年出現缺口。</li>
+</ul>
+
+<h2 id="o">其他情境（不是 Andy 的提問範圍，我另外加的）</h2>
+<p>Andy 問的是「政治氛圍與建設放緩」。下面三件事也會影響 2028–2030 年的 GW，但不是他問的，我沒有放進建議的下修幅度，只列出來：</p>
+<ul>
+<li><b>需求面（AI 營收撐不撐得起資本支出）：</b>這是 Tokenomics 與兩家模型商個股模型的主題。它和政治是兩回事：政治讓供給變慢，需求不足會讓買方自己不想蓋。若兩者同時發生，下修會比本報告大。</li>
+<li><b>晶片供給（先進封裝、記憶體）：</b>SemiAnalysis 說 2027–28 年的頭號限制可能換成記憶體與邏輯晶片 <a class="src" href="#S3">S3</a>。這歸 Siliconomics 的供給上限，本報告沒有檢查。</li>
+<li><b>美國以外：</b>中國（基準每年 2.3–3.0 GW）不受美國政治影響；中東與歐洲我只查到零星延後（OpenAI 英國案暫停、挪威案轉手 <a class="src" href="#S31">S31</a>；GlobalData 說 2025 年宣布的 583 個案場九成還沒動工 <a class="src" href="#S30">S30</a>），沒有查到可以換算成 GW 的統計。這是我沒找到，不是不存在。</li>
+</ul>
+
+<h2 id="e">四、評估</h2>
+<div class="scroll"><table>
+<tr><th>項目</th><th>判定</th><th>理由</th></tr>
+<tr><td>前提「政治氛圍不利」</td><td><b>有支持</b></td><td>期中選舉結果、公投 40 比 1、四個州長當選人主張暫停、德州實際已暫停</td></tr>
+<tr><td>前提「建設比較放緩」</td><td><b>部分支持，要分階段說</b></td><td>提案階段：取消與暫停的速度一年內加倍（支持）。動工階段：第三季比第二季少 25%，但 10 月回升、全年仍是去年兩倍（只支持「第三季放緩」，不支持「趨勢性放緩」）。上線階段：Microsoft 有第三方容量延遲，Oracle 提前，方向不一（未定）</td></tr>
+<tr><td>2028 年需要下修</td><td><b>不支持</b></td><td>已動工的量足夠、證據比例 52%、2027 年共識高於模型輸入可抵銷下檔</td></tr>
+<tr><td>2029 年需要下修</td><td><b>支持（幅度約一成，區間寬）</b></td><td>基準零延遲、證據 21%、動工窗口撞上德州與選後空窗、新雲融資惡化</td></tr>
+<tr><td>2030 年需要下修</td><td><b>未定，傾向小幅</b></td><td>延遲回補與融資壓力方向相反；證據 22%</td></tr>
+</table></div>
+
+<h3>衝突的調和</h3>
+<ul>
+<li><b>「SemiAnalysis 只有 2.3 GW 被延後、預測沒動」對「我建議 2029 年砍 3 GW」：</b>不衝突。SemiAnalysis 講的是 2027 年前後的案子，而且寫在選前；我也沒有下修 2028 年。分歧只在 2029 年以後，那一段 SemiAnalysis 的公開部分沒有給數字。</li>
+<li><b>「Goldman 上修到 2028–2030 年 34.8–40.0 GW」對「下修」：</b>Goldman 算的是全部資料中心（含非 AI）的淨新增，其中大型案場約 23.0–26.4 GW。本模型只算 AI 就有 29.5–29.9 IT GW，換成設施口徑約 35–40 GW，等於 Goldman 的全部。所以即使採用上修後的 Goldman，本模型的 2028–2030 年也不算低；下修一成後仍高於 Goldman 的大型案場數字。口徑不同（Goldman 的單位未確認），只能當方向參考。</li>
+<li><b>「候選案場 180 GW 過關、遠多於需要」對「許可會卡住」：</b>過關的是排隊資格，不是通電核准；三分之二沒有客戶，併網研究時程未定。量夠，但時間不夠，所以影響表現為延後。</li>
+<li><b>「2027 年資本支出共識高於模型輸入」對「下修」：</b>這是上修的理由，我已放進 2028 年的上檔（+10%），並因此把 2028 年判為不必下修。查得到的 2028 年成長估計（JPMorgan +10%、BI 高個位數）和模型的外推假設（+10%）相近；2029–2030 年沒有查到外部估計，沒有額外上修的依據。</li>
+</ul>
+
+<h3>方向檢查與涵蓋清單</h3>
+<p><b>我對 Andy 原話做的解讀，有沒有把他留著的彈性關掉：</b>「政治氛圍」我主要讀成美國，縮小了一項（已另列美國以外）；「建設放緩」三種讀法都保留；「下修的必要」保留成逐年回答；「甚至三零年」保留。合計：縮小 1 項、保留 3 項。</p>
+<p><b>三種第一原理各自涵蓋了什麼：</b></p>
+<ul>
+<li>物理與時間：動工到上線的時差、已施工量對需求量、渦輪產能。有做。沒做：晶片與記憶體供給（刻意排除，歸 Siliconomics）、變壓器與勞動力（沒有生成，缺的是 2028–2030 年的產能數字）。</li>
+<li>會計恆等式：GW＝支出 ÷ 單價、資金缺口、共識成長率。有做。沒做：單價上升的金額估計（缺自付電網成本每 GW 多少錢的資料，只給了每 10% 的敏感度）。</li>
+<li>誘因與資訊：政治人物承諾對法律、預測機構的立場、投機提案比例。有做。沒做：大廠之間搶算力的賽局對資本支出的下限（刻意排除，屬需求面）。</li>
+</ul>
+
+<h2 id="j">五、判斷</h2>
+<ul>
+<li><b>立場：部分同意。</b>Andy 的懷疑在 2029 年成立、2030 年大致成立、2028 年不成立。</li>
+<li><b>信心：</b>2028 年不必下修：中高。2029 年該下修：中。幅度（約一成）與 2030 年：低。</li>
+<li><b>基本情境與替代情境：</b>延後但不停（約 50%，2029–2030 年平均 26–28.5 GW）；適應成功、不用下修（約 25%）；明顯下修到 22–25 GW（約 25%）。</li>
+<li><b>市場怎麼看：</b>偏空且分歧。選後 Nasdaq 100 單日跌 6.4%、CoreWeave 五天跌 17%、債券殖利率到 18% <a class="src" href="#S13">S13</a><a class="src" href="#S27">S27</a><a class="src" href="#S15">S15</a>，信用市場對新雲的定價比我的中間情境悲觀；賣方的容量預測則還沒下修。我的看法：股市對新雲的反應可能過頭，容量預測對 2029 年的風險反映不足。</li>
+<li><b>主要驅動變數：</b>(1) 德州與其他暫停州的許可何時重開；(2) 四大雲端 2028 年資本支出成長率；(3) 新雲與 Oracle 一級的融資成本。</li>
+<li><b>承重的輸入與等級：</b>四大雲端折減 10%（Derived，底下是 Analogy 與 Assumed）、「一半補不回來」（Assumed）、美國占比 80%（Analogy）、新雲折減 15%（Assumed，參考 BI 的 −40%）。<b>結論主要建立在 Assumed 與 Analogy 上</b>，所以只給區間、對外只講到 0.5 GW。</li>
+<li><b>最強的反面證據與處理：</b>SemiAnalysis 逐案場追蹤、預測一年沒動，且說發電問題大致已解決；Goldman 選舉當天還上修。處理方式：承認它們對 2027–2028 年是對的（所以 2028 年不改）；2029 年以後它們沒有給出選後的數字，我用時差與德州占比另外推，並保留 25% 機率給「它們是對的」。</li>
+<li><b>什麼觀察會推翻這個判斷：</b>
+ <ul>
+ <li>不需要下修：德州在 2027 年 6 月前恢復核准且沒有設總量上限；Cleanview 2027 年上半美國動工量不低於 2026 年同期；大廠 1 月底給的 2027 年資本支出合計高於 $1.2 兆並暗示 2028 年續增。</li>
+ <li>需要下修更多：兩個以上的大州通過一年以上的全州暫停；任一四大雲端明說放慢 2028 年動工；Oracle 或 xAI 一級的發債失敗。</li>
+ </ul></li>
+<li><b>實務建議（由 Andy 決定，模型我沒有動）：</b>
+ <ol>
+ <li>預設建議：2028 年維持 29.5 GW；2029 年改為約 26.5 GW；2030 年改為約 28 GW；同時把 2029、2030 年的區間寫成 23–30.5、24.5–31.5 GW，並在頁面上標明這兩年八成靠假設。</li>
+ <li>較保守的做法：先不改基準點值，只在 Wattonomics 加一條「政治延遲」敏感度線（就是這份的中間值），等 2027 年 6 月德州會期結束與第二季動工數字出來再決定。優點是符合「證據到哪裡判斷到哪裡」；缺點是下游個股 2029 年營收會繼續用偏高的基準。</li>
+ <li>不論選哪個：基準現在的延遲參數是 0，建議至少把「2029 年起有非零延遲」寫進已知限制。</li>
+ </ol></li>
+<li><b>要盯的指標：</b>德州議會資料中心法案（到 2027-05-31）；ERCOT 第一批併網研究的新時程；Cleanview 每季動工 GW 與德州占比；Modo 每月取消件數；四大雲端 1 月底與 4 月底的資本支出說法；CoreWeave 債券殖利率；喬治亞、俄亥俄、威斯康辛新州長上任後的第一個行政命令。</li>
+</ul>
+
+<h2 id="s">來源</h2>
+<ol class="small">
+<li id="S1">S1：<a href="https://modoenergy.com/research/us-data-center-cancellations-local-opposition-2026">Modo Energy，2026-12-04：美國 2026 年資料中心取消與暫停統計</a></li><li id="S2">S2：<a href="https://newsletter.semianalysis.com/p/everyone-says-datacenter-moratoriums">SemiAnalysis，2026-09-15：Everyone says datacenter moratoriums…</a></li><li id="S3">S3：<a href="https://newsletter.semianalysis.com/p/datacenters-2027-the-year-of-acceleration">SemiAnalysis，2026-10-19：Datacenters 2027, the year of acceleration</a></li><li id="S4">S4：<a href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/110626-factbox-democratic-gains-data-center-backlash-set-new-course-for-us-energy-policy">S&amp;P Global，2026-11-06：期中選舉結果與能源政策 factbox</a></li><li id="S5">S5：<a href="https://www.spglobal.com/energy/en/technology-ai-research-insights/special-reports/blue-wave-brings-new-data-center-risks-to-states">S&amp;P Global，2026-11-30：Blue wave brings new data center risks to states</a></li><li id="S6">S6：<a href="https://www.latitudemedia.com/news/how-democrats-midterm-sweep-will-rewire-energy-and-data-center-policy/">Latitude Media，2026-11-04：民主黨大勝後的能源與資料中心政策</a></li><li id="S7">S7：<a href="https://www.energypolicy.columbia.edu/how-the-midterm-results-could-affect-data-center-growth-and-electricity-prices-qa/">哥倫比亞大學 CGEP，2026-11-19：期中選舉對資料中心成長的影響 Q&amp;A</a></li><li id="S8">S8：<a href="https://rbnenergy.com/daily-posts/blog/texas-moratorium-data-center-grid-connections-disrupts-us-project-pipeline">RBN Energy，2026-11-05：德州暫停資料中心併網</a></li><li id="S9">S9：<a href="https://fourweekmba.com/ai-ercot-disqualifies-18-large-loads-11-2-gw-in-texas-audit/">ERCOT 12-10 稽核報告的報導（FourWeekMBA）</a></li><li id="S10">S10：<a href="https://cryptobriefing.com/texas-ercot-data-center-audit-no-customers/">ERCOT 稽核：多數案場沒有客戶（Crypto Briefing 轉述州調查）</a></li><li id="S11">S11：<a href="https://utilitydive.com/news/ercot-texas-puc-data-center-audit/828472">Utility Dive，2026-08-21：ERCOT 稽核時程（「2027-04-09 前做不完研究」）</a></li><li id="S12">S12：<a href="https://datacenterdynamics.com/en/news/cleanview-us-data-center-construction-slows-in-q3-2026-following-record-breaking-q2">DatacenterDynamics，2026-11-18：Cleanview 美國動工統計</a></li><li id="S13">S13：<a href="https://www.energyconnects.com/news/renewables/2026/november/some-40-of-us-planned-data-center-capacity-is-in-states-wanting-to-hit-pause/">Bloomberg（Energy Connects 轉載），2026-11-06：約 40% 規劃容量在想喊停的州</a></li><li id="S14">S14：<a href="https://axios.com/2026/11/05/ai-data-center-election-backlash-concessions">Axios，2026-11-05：Big tech scrambles to offer voters a new AI deal</a></li><li id="S15">S15：<a href="https://stockanalysis.com/news/neocloud-spending-forecast-cut-40-percent/">Bloomberg Intelligence（Stock Analysis 轉述），2026-12-07：新雲支出預測下修 40%</a></li><li id="S16">S16：<a href="https://fourweekmba.com/ai-goldman-raises-2030-data-center-forecast-26-to-273-gw/">Goldman Sachs 11-03 圖表（FourWeekMBA 轉述）：2030 年全球 273 GW</a></li><li id="S17">S17：<a href="https://www.newstribune.com/news/2026/oct/05/goldman-sees-us-data-center-growth-intact-despite-opposition/">Goldman Sachs 10-05 報導：美國成長大致不受反對影響</a></li><li id="S18">S18：<a href="https://about.bnef.com/insights/data-centers/six-things-to-know-about-bnefs-new-us-data-center-capacity-outlook/">BloombergNEF，2026-07-29：美國資料中心容量展望</a></li><li id="S19">S19：<a href="https://www.tikr.com/blog/hyperscaler-capex-was-set-to-grow-nearly-40-in-2027-joe-terranova-says-cut-it-in-half-nvidia-feels-it">TIKR，2026-12-11：2027 年資本支出共識與 JPMorgan 2028 年 +10%</a></li><li id="S20">S20：<a href="https://fourweekmba.com/ai-is-2027-ais-2-trillion-capex-year-what-the-guidance-says/">FourWeekMBA，2026-12：2027 年資本支出各家說法彙整</a></li><li id="S21">S21：<a href="https://fourweekmba.com/ai-big-tech-and-spacex-guide-q4-capex-up-to-270b-above-q3/">FourWeekMBA，2026-11：大廠 Q3 實績與 Q4 指引</a></li><li id="S22">S22：<a href="https://fourweekmba.com/ai-oracle-backlog-falls-26b-to-638b-despite-42b-in-new-deals/">Oracle FY27 Q2（2026-12-14）：FourWeekMBA 整理</a></li><li id="S23">S23：<a href="https://news.bloomberglaw.com/financial-accounting/distress-watch-data-center-debt-hits-a-wall-after-deal-rush">Bloomberg Law，2026-07-21：資料中心債券發行受阻</a></li><li id="S24">S24：<a href="https://www.thestar.com.my/tech/tech-news/2026/09/30/analysis-ai-borrowers-face-tough-sell-in-risky-corners-of-us-credit-market">Reuters（The Star 轉載），2026-09-30：AI 借款人在高收益市場遇阻</a></li><li id="S25">S25：<a href="https://cryptobriefing.com/coreweave-debt-selloff-ai-financing-strain/">Crypto Briefing，2026-10-22：CoreWeave 債券殖利率 15%–16%</a></li><li id="S26">S26：<a href="https://cryptobriefing.com/ge-vernova-gas-turbines-ai-data-centers/">Crypto Briefing，2026-06-27：GE Vernova 燃氣渦輪售罄到 2030–2031</a></li><li id="S27">S27：<a href="https://www.fierce-network.com/cloud/hyperscalers-neoclouds-face-reckoning-after-ballot-blowout">Fierce Network，2026-11-06：選後股價與民調</a></li><li id="S28">S28：<a href="https://windowsforum.com/news/azure-grows-48-as-third-party-gpu-capacity-delays-push-microsoft-spending-into-fy27.451388/">Windows Forum，2026-11-08：Microsoft FY27 Q1 資本支出與第三方容量延遲</a></li><li id="S29">S29：<a href="https://axios.com/2026/02/24/ai-data-center-boom-projects-numbers">Axios，2026-02-24：Sightline Climate 延遲統計</a></li><li id="S30">S30：<a href="https://www.meed.com/big-tech-struggles-to-deliver-data-centre-promises">MEED／GlobalData，2026-06-03：已宣布案場的執行機率</a></li><li id="S31">S31：<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/openai-has-effectively-abandoned-first-party-stargate-data-centers-in-favor-of-more-flexible-deals-company-now-prefers-to-lease-compute-and-says-stargate-is-an-umbrella-term">Tom&#x27;s Hardware，2026-04-29：OpenAI 改以租用為主、英國案暫停</a></li>
+<li>模型：company-models <code>wattonomics/data/wattonomics_snapshot_v0.3.9.json</code>、<code>wattonomics/data/inputs/in.csv</code>、<code>wattonomics/README.md</code>（main，commit e02e4cd）。</li>
+</ol>
+<p class="small">查不到或沒讀到全文的：Goldman、SemiAnalysis、Bloomberg Intelligence、RBN 的原始報告有付費牆，只讀到公開部分或轉述；Axios「60% 的 2028 年容量有延後風險」找不到算法；ERCOT 稽核 PDF 原檔未直接讀，用的是兩篇報導互相對照（其中「344 個」含已通電的 110 個，是報導的推算）。德州公用事業委員會 12 月 17 日會議尚未開。</p>
+<p class="small" id="verify">獨立核對：由一個沒有參與製作的代理在 2026-12-16 核對。模型數字約 68 個，全部與快照相符；算式約 62 項，61 項重算相符（1 項進位已改）；外部事實約 80 項、讀了 31 個來源網址，約 72 項相符，6 項的歸屬或措辭有誤（BloombergNEF 的 10 GW 是單年最高紀錄、Bloomberg Intelligence 的成長率是它自己的預估、Goldman 上修 26% 的比較基準、容量預測機構都是選前版本、SemiAnalysis 38 GW 的日期、Goldman 口徑），已全部照核對結果改正；2 項無法核對（ERCOT 稽核 PDF 原檔、Goldman 的 GW 口徑）。另依核對意見補上期間不一致與財年口徑的說明。</p>
+</main></body></html>

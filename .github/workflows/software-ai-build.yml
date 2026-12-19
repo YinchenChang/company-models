@@ -7,8 +7,11 @@ name: software-ai-build
 #   3. 各公司的 check_*.py 對 dist/ 內已提交的（已重算）xlsx 執行；
 #   4. Excel 具名範圍相容檢查（tools/model_governance/excel_names.py；software_ai 全部現行 xlsx）；
 #   5. HTML 展示層檢核（tools/company_html/check_company_html.py）：先以警告呈現，不讓 CI 失敗（見該步驟說明）。
+# 2026-12-16（工程類）：分支上的 push 不再觸發，只在 PR 與 main 的 push 執行（原本同一個提交在分支 push 與 PR 各跑一次）；
+# 同一個 PR 推了新提交時，取消舊提交還在跑的那一輪。檢查內容與門檻都沒有改。要在分支上看檢查結果：開 PR（可用草稿）。
 on:
   push:
+    branches: [main]
     paths:
       - 'software_ai/**'
       - '.github/workflows/software-ai-build.yml'
@@ -16,6 +19,10 @@ on:
     paths:
       - 'software_ai/**'
       - '.github/workflows/software-ai-build.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Adobe 敏感度與反解：一次改一個 In 輸入（低／高，另加聯動與路由案），整本以 LibreOffice 重算，讀 Val 頁加權目標價。
 用法：python3 sens_adobe.py <工作資料夾> [--kreq]（環境變數 JOBS＝平行數，預設 1；LO_PROFILE＝LibreOffice 設定檔資料夾，多代理同時建置時各用各的）
-輸出：data/sens_v02_20261203.json（敏感度）；--kreq 時另輸出 data/kreq_v02.json（主導變數反解：相對倍數係數 rel_mult，使加權目標價＝現價；另解翻轉評等所需值與 inc_m 次要反解）。
+輸出：data/sens_v03_20261218.json（敏感度）；--kreq 時另輸出 data/kreq_v03.json（主導變數反解：相對倍數係數 rel_mult，使加權目標價＝現價；另解翻轉評等所需值與 inc_m 次要反解）。
 """
 import json
 import os
@@ -59,7 +59,7 @@ def sens():
             o = f.result()
             cases.append({"key": key, "side": side, "label": label, "setting": setting, "tp": o["tp"], "dcf": o["dcf"], "cmp": o["cmp"]})
             print(key, side, round(o["tp"], 2), flush=True)
-    json.dump({"base": base, "cases": cases}, open(os.path.join(HERE, "data", "sens_v02_20261203.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"base": base, "cases": cases}, open(os.path.join(HERE, "data", "sens_v03_20261218.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return base
 
 
@@ -91,7 +91,7 @@ def kreq():
     xi, oi = solve("inc_m", px, ib, ib - 0.1)
     json.dump({"key": "rel_mult", "base": base, "required": x, "cmp": o["cmp"], "tp": o["tp"], "flip_m25": y, "flip_tp": o2["tp"], "flip_p25": z, "flip_p25_tp": o3["tp"], "px": px,
                "inc_key": "inc_m", "inc_base": ib, "inc_required": xi, "inc_margin27": oi["m27"], "inc_tp": oi["tp"]},
-              open(os.path.join(HERE, "data", "kreq_v02.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              open(os.path.join(HERE, "data", "kreq_v03.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,2438 @@
+[
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 4.42,
+  "source": "Yahoo Finance 日線 MBLY（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 6.04944836750429,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 3.39023445260833,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 8.70866228240025,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 4.57,
+  "source": "In!E92"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "買進",
+  "source": "Val!B14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "買進",
+  "source": "Val!B18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 10.415229593348,
+  "source": "Val!B7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 5.86204844426634,
+  "source": "Val!C7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 2.05846698813643,
+  "source": "Val!D7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 7.33279274604698,
+  "source": "Val!B4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 3.11407253219317,
+  "source": "Val!C4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 0.0,
+  "source": "Val!D4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 13.4976664406491,
+  "source": "Val!B5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 8.61002435633951,
+  "source": "Val!C5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 4.11693397627285,
+  "source": "Val!D5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": 0.3686534768109253,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": -0.032822757111597434,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：Mobileye 的股價由三件事決定——基礎 ADAS（EyeQ 前視）的出貨與單價能否守住、Surround ADAS 與 SuperVision／Chauffeur 能否自 2027–2028 年拉高每車內容、以及扣除股票報酬後的利潤率能否擴張；Drive（Robotaxi）讀線 1 新增車輛，營收占比小",
+  "source": "README!A3"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：平均系統售價連兩季年減超過 5%；EyeQ 出貨年減（扣除安全庫存）；Surround ADAS 2028 年上市延後；R&D Law 補助取消；股票報酬占營收升破 20%",
+  "source": "README!A6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023",
+  "value": 2079.0,
+  "source": "PL!C20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024",
+  "value": 1654.0,
+  "source": "PL!D20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025",
+  "value": 1894.0,
+  "source": "PL!E20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 2007.5,
+  "source": "PL!F20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 2326.95418504759,
+  "source": "PL!G20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 2918.34578963282,
+  "source": "PL!H20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 3514.84462260319,
+  "source": "PL!I20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 4116.6270290105,
+  "source": "PL!J20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 4657.02011897971,
+  "source": "PL!K20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 5203.07481132324,
+  "source": "PL!L20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023",
+  "value": 2079.0,
+  "source": "PL!C77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024",
+  "value": 1654.0,
+  "source": "PL!D77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025",
+  "value": 1894.0,
+  "source": "PL!E77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 2007.5,
+  "source": "PL!F77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 2112.47843546705,
+  "source": "PL!G77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 2316.04228307319,
+  "source": "PL!H77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 2521.62574952664,
+  "source": "PL!I77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 2729.17210901266,
+  "source": "PL!J77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 2933.03226292889,
+  "source": "PL!K77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 3138.74666626439,
+  "source": "PL!L77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023",
+  "value": 2079.0,
+  "source": "PL!C134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024",
+  "value": 1654.0,
+  "source": "PL!D134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025",
+  "value": 1894.0,
+  "source": "PL!E134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 2007.5,
+  "source": "PL!F134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 1899.33038588598,
+  "source": "PL!G134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 1830.53305924087,
+  "source": "PL!H134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 1771.70398131832,
+  "source": "PL!I134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 1722.17345308349,
+  "source": "PL!J134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 1681.65854920777,
+  "source": "PL!K134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 1649.23512359109,
+  "source": "PL!L134"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": -33.0,
+  "source": "PL!C95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": -3225.0,
+  "source": "PL!D95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -440.0,
+  "source": "PL!E95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": -4107.0,
+  "source": "PL!F95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": -235.502563085444,
+  "source": "PL!G95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": -208.832629200753,
+  "source": "PL!H95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": -182.698863342189,
+  "source": "PL!I95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": -1.18996232561733,
+  "source": "PL!J95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 142.891367912482,
+  "source": "PL!K95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 166.165401103231,
+  "source": "PL!L95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": -27.0,
+  "source": "PL!C100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": -3090.0,
+  "source": "PL!D100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": -392.0,
+  "source": "PL!E100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": -3992.91366764995,
+  "source": "PL!F100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": -170.411586460778,
+  "source": "PL!G100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": -146.127909818402,
+  "source": "PL!H100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": -122.332428273498,
+  "source": "PL!I100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 42.936202652117,
+  "source": "PL!J100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 174.12604544786,
+  "source": "PL!K100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 195.317665142594,
+  "source": "PL!L100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2023",
+  "value": -0.03,
+  "source": "PL!C103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": -3.82,
+  "source": "PL!D103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": -0.48,
+  "source": "PL!E103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": -4.8575592063868,
+  "source": "PL!F103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": -0.186999394079516,
+  "source": "PL!G103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": -0.160351952362327,
+  "source": "PL!H103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": -0.134240226492377,
+  "source": "PL!I103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 0.0471155984565002,
+  "source": "PL!J103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 0.19107541727925,
+  "source": "PL!K103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 0.214329822245375,
+  "source": "PL!L103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.503607503607504,
+  "source": "PL!C93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.448004836759371,
+  "source": "PL!D93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.477296726504752,
+  "source": "PL!E93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.510102347090407,
+  "source": "PL!F93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.531893250891554,
+  "source": "PL!G93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.528186599728993,
+  "source": "PL!H93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.525184768046618,
+  "source": "PL!I93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.570043770252794,
+  "source": "PL!J93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.599022706443307,
+  "source": "PL!K93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.592609440324376,
+  "source": "PL!L93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": -0.0158730158730159,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": -1.94981862152358,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.232312565997888,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": -2.04582814445828,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": -0.111481641247323,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": -0.0901678828262368,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": -0.072452806835624,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": -0.000436015860519631,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0487179666308179,
+  "source": "PL!K96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.0529400486153265,
+  "source": "PL!L96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對指引（低）",
+  "value": 6.00186835961738,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對指引（低）",
+  "value": -0.007865181252309617,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對指引（高）",
+  "value": 6.09705223917517,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對指引（高）",
+  "value": 0.00786912603909351,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：全球輕型車產量年增（低）",
+  "value": 5.70011232272049,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：全球輕型車產量年增（低）",
+  "value": -0.05774676029310732,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：全球輕型車產量年增（高）",
+  "value": 6.58916409741352,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：全球輕型車產量年增（高）",
+  "value": 0.08921734629696343,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：EyeQ 滲透／份額年變化（情境 B）（低）",
+  "value": 5.67014543560416,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：EyeQ 滲透／份額年變化（情境 B）（低）",
+  "value": -0.06270041644418767,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：EyeQ 滲透／份額年變化（情境 B）（高）",
+  "value": 6.44820630833806,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：EyeQ 滲透／份額年變化（情境 B）（高）",
+  "value": 0.06591641363132728,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：基礎 ADAS 單價年變化（情境 B）（低）",
+  "value": 5.77302703176953,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：基礎 ADAS 單價年變化（情境 B）（低）",
+  "value": -0.04569364327822145,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：基礎 ADAS 單價年變化（情境 B）（高）",
+  "value": 6.33638243358643,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：基礎 ADAS 單價年變化（情境 B）（高）",
+  "value": 0.04743144310867398,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Surround ADAS 出貨 FY2032（情境 B）（低）",
+  "value": 5.78738919682045,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Surround ADAS 出貨 FY2032（情境 B）（低）",
+  "value": -0.04331951522911393,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Surround ADAS 出貨 FY2032（情境 B）（高）",
+  "value": 6.31150753818813,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Surround ADAS 出貨 FY2032（情境 B）（高）",
+  "value": 0.04331951522911393,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Surround ADAS 單價（低）",
+  "value": 5.70886150822231,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Surround ADAS 單價（低）",
+  "value": -0.05630048205907567,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Surround ADAS 單價（高）",
+  "value": 6.25380048307347,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Surround ADAS 單價（高）",
+  "value": 0.03378028923544418,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision／Chauffeur 出貨 FY2032（情境 B）（低）",
+  "value": 5.82010162836969,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision／Chauffeur 出貨 FY2032（情境 B）（低）",
+  "value": -0.03791200869926881,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision／Chauffeur 出貨 FY2032（情境 B）（高）",
+  "value": 6.27879510663888,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision／Chauffeur 出貨 FY2032（情境 B）（高）",
+  "value": 0.03791200869926703,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision 出貨 FY2026（低）",
+  "value": 6.06869396611414,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision 出貨 FY2026（低）",
+  "value": 0.003181380754190943,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision 出貨 FY2026（高）",
+  "value": 6.02071271812195,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision 出貨 FY2026（高）",
+  "value": -0.004750127224277034,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision／Chauffeur 單價（低）",
+  "value": 5.91998155499046,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision／Chauffeur 單價（低）",
+  "value": -0.02140142450165949,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision／Chauffeur 單價（高）",
+  "value": 6.69683308993716,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision／Chauffeur 單價（高）",
+  "value": 0.1070154968030497,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision 毛利率（低）",
+  "value": 5.64031830919871,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision 毛利率（低）",
+  "value": -0.06763096954480952,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：SuperVision 毛利率（高）",
+  "value": 6.45857842580987,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：SuperVision 毛利率（高）",
+  "value": 0.0676309695448094,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：其他營收毛利率（低）",
+  "value": 6.05507359879285,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他營收毛利率（低）",
+  "value": 0.0009298750806399081,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：其他營收毛利率（高）",
+  "value": 6.04382313621573,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他營收毛利率（高）",
+  "value": -0.0009298750806399081,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Drive 毛利率（低）",
+  "value": 5.70114595917476,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Drive 毛利率（低）",
+  "value": -0.0575758957131528,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Drive 毛利率（高）",
+  "value": 6.39775077583382,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Drive 毛利率（高）",
+  "value": 0.05757589571315291,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Drive 每車系統價格（低）",
+  "value": 5.88227362839766,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Drive 每車系統價格（低）",
+  "value": -0.02763470798505197,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Drive 每車系統價格（高）",
+  "value": 6.27234801964646,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Drive 每車系統價格（高）",
+  "value": 0.03684627731340195,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Mobileye 占美國 Robotaxi 新增車輛比例（情境 B）（低）",
+  "value": 5.9461022770914,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Mobileye 占美國 Robotaxi 新增車輛比例（情境 B）（低）",
+  "value": -0.01708355607563028,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Mobileye 占美國 Robotaxi 新增車輛比例（情境 B）（高）",
+  "value": 6.1321252398346,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Mobileye 占美國 Robotaxi 新增車輛比例（情境 B）（高）",
+  "value": 0.01366684486050396,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：美國以外 Drive 倍數（低）",
+  "value": 5.82654871536212,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美國以外 Drive 倍數（低）",
+  "value": -0.03684627731340206,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：美國以外 Drive 倍數（高）",
+  "value": 6.27234801964646,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美國以外 Drive 倍數（高）",
+  "value": 0.03684627731340195,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Mobileye 其他營收年增（低）",
+  "value": 6.02665066550756,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Mobileye 其他營收年增（低）",
+  "value": -0.003768558819212675,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Mobileye 其他營收年增（高）",
+  "value": 6.07381482814766,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Mobileye 其他營收年增（高）",
+  "value": 0.004027881413825929,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Moovit 營收年增（低）",
+  "value": 6.02541282637336,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Moovit 營收年增（低）",
+  "value": -0.003973178986044656,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Moovit 營收年增（高）",
+  "value": 6.07067970789403,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Moovit 營收年增（高）",
+  "value": 0.003509632465628965,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：最大客戶部分轉單（尾端）（高）",
+  "value": 4.05490780180382,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：最大客戶部分轉單（尾端）（高）",
+  "value": -0.329706188817894,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：調整後營業費用年增（低）",
+  "value": 6.71919699178541,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後營業費用年增（低）",
+  "value": 0.1107123465800282,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：調整後營業費用年增（高）",
+  "value": 5.38451734020399,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後營業費用年增（高）",
+  "value": -0.1099159769462779,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：R&D Law 補助延續（低）",
+  "value": 3.55201133503061,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：R&D Law 補助延續（低）",
+  "value": -0.4128371515474231,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：股票報酬 ÷ 營收（低）",
+  "value": 6.42327993461563,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票報酬 ÷ 營收（低）",
+  "value": 0.06179597616196619,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：股票報酬 ÷ 營收（高）",
+  "value": 5.73639870555897,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票報酬 ÷ 營收（高）",
+  "value": -0.05174846414541256,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：財務收入率（低）",
+  "value": 5.95864905422264,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收入率（低）",
+  "value": -0.01500951950749674,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：財務收入率（高）",
+  "value": 6.2090704823106,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收入率（高）",
+  "value": 0.02638622649690658,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 6.28157699015489,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.03837186608576104,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 5.69351781277337,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.05883686133150012,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（低）",
+  "value": 6.0123640676629,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（低）",
+  "value": -0.006130195282035178,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（高）",
+  "value": 6.10388044435702,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（高）",
+  "value": 0.008997857911329898,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（低）",
+  "value": 6.0873550224636,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
+  "value": 0.006266134142566271,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（高）",
+  "value": 5.96533318687144,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
+  "value": -0.01390460344858713,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（低）",
+  "value": 6.08741330547126,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
+  "value": 0.006275768576008423,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（高）",
+  "value": 5.99568057170753,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
+  "value": -0.008888049377457796,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：R&D Law 應收計入比例（低）",
+  "value": 6.01068515502403,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：R&D Law 應收計入比例（低）",
+  "value": -0.006407726808362213,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：國家風險溢酬（低）",
+  "value": 6.09096524094649,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：國家風險溢酬（低）",
+  "value": 0.00686291888450774,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：國家風險溢酬（高）",
+  "value": 5.99396157255675,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：國家風險溢酬（高）",
+  "value": -0.009172207377716846,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：β（低）",
+  "value": 6.21341924258529,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.02710509539378814,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：β（高）",
+  "value": 5.93110171825645,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.01956321338050604,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：ERP（低）",
+  "value": 6.16126138639174,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ERP（低）",
+  "value": 0.0184831760013151,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：ERP（高）",
+  "value": 5.96090895593217,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ERP（高）",
+  "value": -0.01463594797299628,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 6.04340779804811,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.0009985322775261096,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 6.05548893696047,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.0009985322775258876,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 6.09913448908432,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.008213330962030918,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（低）",
+  "value": 6.14641442374152,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（低）",
+  "value": 0.01602890881061181,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（高）",
+  "value": 5.96706502610451,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（高）",
+  "value": -0.01361832292714771,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（低）",
+  "value": 7.11313393346267,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（低）",
+  "value": 0.1758318281832374,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）",
+  "value": 4.98576280154591,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（高）",
+  "value": -0.1758318281832374,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：Comparable 改用扣股票報酬 EPS（高）",
+  "value": 2.66719847307336,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Comparable 改用扣股票報酬 EPS（高）",
+  "value": -0.5591005475142659,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 10.415229593348,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.7216825337819719,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 5.86204844426634,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": -0.03097801846604775,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 2.05846698813643,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.6597264968498848,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）",
+  "value": 4.51324034088888,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：改用現行相對倍數（Mobileye 現行前瞻 P/E ÷ 同業中位數）",
+  "value": -0.2539418362288088,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 6.105255527926516,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.009225165177374706,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.01,
+  "source": "Recon!D13"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B 的 EyeQ 出貨滲透／份額年變化（FY2027–FY2032 每年；情境 A／C 不動）",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": -0.07429504394531247,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +50%）",
+  "value": 0.01,
+  "source": "Recon!D14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +50%）",
+  "value": "情境 B 的 EyeQ 出貨滲透／份額年變化（FY2027–FY2032 每年；情境 A／C 不動）",
+  "source": "Recon!E14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +50%）",
+  "value": 0.0494110107421875,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +25%）",
+  "value": 0.01,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +25%）",
+  "value": "情境 B 的 EyeQ 出貨滲透／份額年變化（FY2027–FY2032 每年；情境 A／C 不動）",
+  "source": "Recon!E15"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +25%）",
+  "value": -0.007717895507812498,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.1726546906187625,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "股票報酬 ÷ 營收（FY2027 起；三情境同動，影響 DCF；Comparable 用調整後 EPS 不受影響）",
+  "source": "Recon!E16"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 0.3136596679687501,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +50%）",
+  "value": 0.1726546906187625,
+  "source": "Recon!D17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +50%）",
+  "value": "股票報酬 ÷ 營收（FY2027 起；三情境同動，影響 DCF；Comparable 用調整後 EPS 不受影響）",
+  "source": "Recon!E17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +50%）",
+  "value": 0.10758056640625,
+  "source": "Recon!C17"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +25%）",
+  "value": 0.1726546906187625,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +25%）",
+  "value": "股票報酬 ÷ 營收（FY2027 起；三情境同動，影響 DCF；Comparable 用調整後 EPS 不受影響）",
+  "source": "Recon!E18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +25%）",
+  "value": 0.20208740234375,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 16.72,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "同業前瞻 P/E 中位數（Comparable 倍數；其他不變）",
+  "source": "Recon!E19"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 11.03961181640625,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 +50%）",
+  "value": 16.72,
+  "source": "Recon!D20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 +50%）",
+  "value": "同業前瞻 P/E 中位數（Comparable 倍數；其他不變）",
+  "source": "Recon!E20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 +50%）",
+  "value": 19.81365966796875,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +25%）",
+  "value": 16.72,
+  "source": "Recon!D21"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +25%）",
+  "value": "同業前瞻 P/E 中位數（Comparable 倍數；其他不變）",
+  "source": "Recon!E21"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +25%）",
+  "value": 15.42547607421875,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 2079.0,
+  "source": "PL!C77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 1654.0,
+  "source": "PL!D77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 1894.0,
+  "source": "PL!E77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 2007.5,
+  "source": "PL!F77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 2112.47843546705,
+  "source": "PL!G77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 2316.04228307319,
+  "source": "PL!H77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 2521.62574952664,
+  "source": "PL!I77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 2729.17210901266,
+  "source": "PL!J77"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.503607503607504,
+  "source": "PL!C93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.448004836759371,
+  "source": "PL!D93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.477296726504752,
+  "source": "PL!E93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.510102347090407,
+  "source": "PL!F93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.531893250891554,
+  "source": "PL!G93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.528186599728993,
+  "source": "PL!H93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.525184768046618,
+  "source": "PL!I93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.570043770252794,
+  "source": "PL!J93"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": -33.0,
+  "source": "PL!C95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": -3225.0,
+  "source": "PL!D95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -440.0,
+  "source": "PL!E95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": -4107.0,
+  "source": "PL!F95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": -235.502563085444,
+  "source": "PL!G95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": -208.832629200753,
+  "source": "PL!H95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": -182.698863342189,
+  "source": "PL!I95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": -1.18996232561733,
+  "source": "PL!J95"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": -0.0158730158730159,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": -1.94981862152358,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.232312565997888,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": -2.04582814445828,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": -0.111481641247323,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": -0.0901678828262368,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": -0.072452806835624,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": -0.000436015860519631,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023",
+  "value": -27.0,
+  "source": "PL!C100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024",
+  "value": -3090.0,
+  "source": "PL!D100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025",
+  "value": -392.0,
+  "source": "PL!E100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": -3992.91366764995,
+  "source": "PL!F100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": -170.411586460778,
+  "source": "PL!G100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": -146.127909818402,
+  "source": "PL!H100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": -122.332428273498,
+  "source": "PL!I100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 42.936202652117,
+  "source": "PL!J100"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2023",
+  "value": -0.03,
+  "source": "PL!C103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2024",
+  "value": -3.82,
+  "source": "PL!D103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2025",
+  "value": -0.48,
+  "source": "PL!E103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2026",
+  "value": -4.8575592063868,
+  "source": "PL!F103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2027",
+  "value": -0.186999394079516,
+  "source": "PL!G103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2028",
+  "value": -0.160351952362327,
+  "source": "PL!H103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2029",
+  "value": -0.134240226492377,
+  "source": "PL!I103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表5",
+  "label": "EPS（GAAP，美元） FY2030",
+  "value": 0.0471155984565002,
+  "source": "PL!J103"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Mobileye 分部 FY2026",
+  "value": 1970.5,
+  "source": "PL!F75"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Mobileye 分部 FY2027",
+  "value": 2074.73843546705,
+  "source": "PL!G75"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Mobileye 分部 FY2028",
+  "value": 2277.54748307319,
+  "source": "PL!H75"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Mobileye 分部 FY2029",
+  "value": 2482.36105352664,
+  "source": "PL!I75"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Mobileye 分部 FY2030",
+  "value": 2689.12211909266,
+  "source": "PL!J75"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Other FY2026",
+  "value": 37.0,
+  "source": "PL!F76"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Other FY2027",
+  "value": 37.74,
+  "source": "PL!G76"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Other FY2028",
+  "value": 38.4948,
+  "source": "PL!H76"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Other FY2029",
+  "value": 39.264696,
+  "source": "PL!I76"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "圖6",
+  "label": "Other FY2030",
+  "value": 40.04998992,
+  "source": "PL!J76"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 營收 模型",
+  "value": 2007.5,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 營收 對照",
+  "value": 2007.5,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 營收 說明",
+  "value": "公司指引中點（Interested-party）",
+  "source": "Recon!E3"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 調整後營業利益 模型",
+  "value": 400.0,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 調整後營業利益 對照",
+  "value": 400.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 調整後營業利益 說明",
+  "value": "公司指引中點",
+  "source": "Recon!E4"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 GAAP 營業利益 模型",
+  "value": -4107.0,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 GAAP 營業利益 對照",
+  "value": -4107.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 GAAP 營業利益 說明",
+  "value": "公司指引中點（GAAP 營業虧損 4,087–4,127）",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 股票報酬 模型",
+  "value": 385.0,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 股票報酬 對照",
+  "value": 385.0,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2026 股票報酬 說明",
+  "value": "公司指引",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027–FY2033 營收合計（FY2033 以 FY2032 × (1＋FY2032 年增) 外推）vs 公司 8 年車用營收管線 模型",
+  "value": 21117.486789389,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027–FY2033 營收合計（FY2033 以 FY2032 × (1＋FY2032 年增) 外推）vs 公司 8 年車用營收管線 對照",
+  "value": 24500.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027–FY2033 營收合計（FY2033 以 FY2032 × (1＋FY2032 年增) 外推）vs 公司 8 年車用營收管線 說明",
+  "value": "口徑不同：管線為 2025 年底起 8 年（FY2026–FY2033）預期車用營收、含未量產定點；模型含 FY2026 與 Moovit，只看方向",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM 調整後 EPS 模型",
+  "value": 0.453189555678495,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM 調整後 EPS 對照",
+  "value": 0.422320862396956,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM 調整後 EPS 說明",
+  "value": "資料商 NTM（第 3 季財報前，2026-10-26）；口徑：NTM 約 FY2027，只看方向",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 模型",
+  "value": 6.04944836750429,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 對照",
+  "value": 11.11,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 說明",
+  "value": "賣方 24 位平均（第 3 季財報前，只作歷史對照）",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "Mobileye",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 70.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

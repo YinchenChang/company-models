@@ -1,0 +1,2347 @@
+[
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2024",
+  "value": 6.50938570515285,
+  "source": "WIF_MktGW_YE_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2025",
+  "value": 25.5673433333333,
+  "source": "WIF_MktGW_YE_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2026",
+  "value": 44.8614411262618,
+  "source": "WIF_MktGW_YE_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2027",
+  "value": 70.5392435028467,
+  "source": "WIF_MktGW_YE_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2028",
+  "value": 100.010784525238,
+  "source": "WIF_MktGW_YE_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2029",
+  "value": 126.645357163832,
+  "source": "WIF_MktGW_YE_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2030",
+  "value": 154.656995495462,
+  "source": "WIF_MktGW_YE_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2031",
+  "value": 180.99955746749,
+  "source": "WIF_MktGW_YE_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "年底上線GW 2032",
+  "value": 199.577809398018,
+  "source": "WIF_MktGW_YE_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2024",
+  "value": 6.50938570515285,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2025",
+  "value": 25.5673433333333,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2026",
+  "value": 37.1235147943925,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2027",
+  "value": 49.351049252233,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2028",
+  "value": 65.8332079798087,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2029",
+  "value": 72.6138963108062,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2030",
+  "value": 79.4329513328541,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2031",
+  "value": 83.0057974867002,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖1",
+  "label": "只計站點證據 年底GW 2032",
+  "value": 87.941028255931,
+  "source": "WIF_MktGW_YE_A_D0_SiteOnly_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2024",
+  "value": 1.91980834349181,
+  "source": "WIF_MktGW_Add_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2025",
+  "value": 9.54912429484715,
+  "source": "WIF_MktGW_Add_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2026",
+  "value": 19.2940977929285,
+  "source": "WIF_MktGW_Add_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2027",
+  "value": 25.6778023765849,
+  "source": "WIF_MktGW_Add_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2028",
+  "value": 29.4715410223915,
+  "source": "WIF_MktGW_Add_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2029",
+  "value": 26.6345726385936,
+  "source": "WIF_MktGW_Add_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2030",
+  "value": 28.0116383316306,
+  "source": "WIF_MktGW_Add_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2031",
+  "value": 26.3425619720277,
+  "source": "WIF_MktGW_Add_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 2032",
+  "value": 18.578251930528,
+  "source": "WIF_MktGW_Add_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "證據比例 2026",
+  "value": 0.856564782246204,
+  "source": "WIF_Evidence_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "證據比例 2027",
+  "value": 0.468525654651576,
+  "source": "WIF_Evidence_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "證據比例 2028",
+  "value": 0.515223760264879,
+  "source": "WIF_Evidence_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "證據比例 2029",
+  "value": 0.229421207753587,
+  "source": "WIF_Evidence_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "證據比例 2030",
+  "value": 0.230438576790761,
+  "source": "WIF_Evidence_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "有證據支撐的新增GW 2026",
+  "value": 16.526644674636767,
+  "source": "WIF_MktGW_Add_2026 × WIF_Evidence_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "有證據支撐的新增GW 2027",
+  "value": 12.030709168503234,
+  "source": "WIF_MktGW_Add_2027 × WIF_Evidence_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "有證據支撐的新增GW 2028",
+  "value": 15.184438186357186,
+  "source": "WIF_MktGW_Add_2028 × WIF_Evidence_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "有證據支撐的新增GW 2029",
+  "value": 6.110535822746786,
+  "source": "WIF_MktGW_Add_2029 × WIF_Evidence_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "有證據支撐的新增GW 2030",
+  "value": 6.454962070718482,
+  "source": "WIF_MktGW_Add_2030 × WIF_Evidence_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例 pol_h_2029",
+  "value": 0.1,
+  "source": "In 列 pol_h_2029（基準；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例 pol_h_2030",
+  "value": 0.05,
+  "source": "In 列 pol_h_2030（基準；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例 pol_c_2029",
+  "value": 0.15,
+  "source": "In 列 pol_c_2029（基準；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例 pol_c_2030",
+  "value": 0.15,
+  "source": "In 列 pol_c_2030（基準；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 區間低 2029",
+  "value": 22.9913234641324,
+  "source": "WIF_MktGW_AddPolLo_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 區間低 2030",
+  "value": 24.6324550109886,
+  "source": "WIF_MktGW_AddPolLo_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 區間高 2029",
+  "value": 30.5045652273688,
+  "source": "WIF_MktGW_AddPolHi_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "年新增GW 區間高 2030",
+  "value": 31.6497995938548,
+  "source": "WIF_MktGW_AddPolHi_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_h_2029",
+  "value": -0.05,
+  "source": "In 列 pol_h_2029（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_h_2030",
+  "value": -0.1,
+  "source": "In 列 pol_h_2030（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_c_2029",
+  "value": 0,
+  "source": "In 列 pol_c_2029（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖2",
+  "label": "折減比例（高情境） pol_c_2030",
+  "value": 0,
+  "source": "In 列 pol_c_2030（低值＝高情境；負值＝比現行外推多；Assumed）"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2024",
+  "value": 197.594207023542,
+  "source": "WIF_Gap_NeedOwn_A_D0_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2025",
+  "value": 381.502909137923,
+  "source": "WIF_Gap_NeedOwn_A_D0_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2026",
+  "value": 784.917826851153,
+  "source": "WIF_Gap_NeedOwn_A_D0_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2027",
+  "value": 1063.18116402226,
+  "source": "WIF_Gap_NeedOwn_A_D0_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2028",
+  "value": 1094.71611290667,
+  "source": "WIF_Gap_NeedOwn_A_D0_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2029",
+  "value": 991.75787845,
+  "source": "WIF_Gap_NeedOwn_A_D0_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家AI資料中心資本支出 2030",
+  "value": 870.978339761667,
+  "source": "WIF_Gap_NeedOwn_A_D0_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2024",
+  "value": 79.850995,
+  "source": "WIF_Gap_NonAI_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2025",
+  "value": 113.855843,
+  "source": "WIF_Gap_NonAI_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2026",
+  "value": 174.789185366667,
+  "source": "WIF_Gap_NonAI_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2027",
+  "value": 219.069778361667,
+  "source": "WIF_Gap_NonAI_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2028",
+  "value": 234.02330701,
+  "source": "WIF_Gap_NonAI_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2029",
+  "value": 231.42525605,
+  "source": "WIF_Gap_NonAI_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "11家非AI資本支出 2030",
+  "value": 207.145305321667,
+  "source": "WIF_Gap_NonAI_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2024",
+  "value": 277.445202023542,
+  "source": "WIF_Gap_Need_A_D0_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2025",
+  "value": 495.358752137922,
+  "source": "WIF_Gap_Need_A_D0_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2026",
+  "value": 959.70701221782,
+  "source": "WIF_Gap_Need_A_D0_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2027",
+  "value": 1282.25094238393,
+  "source": "WIF_Gap_Need_A_D0_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2028",
+  "value": 1328.73941991667,
+  "source": "WIF_Gap_Need_A_D0_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2029",
+  "value": 1223.1831345,
+  "source": "WIF_Gap_Need_A_D0_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "需要合計 2030",
+  "value": 1078.12364508333,
+  "source": "WIF_Gap_Need_A_D0_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2024",
+  "value": 335.253,
+  "source": "WIF_Gap_OCF_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2025",
+  "value": 589.4335,
+  "source": "WIF_Gap_OCF_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2026",
+  "value": 770.732606532403,
+  "source": "WIF_Gap_OCF_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2027",
+  "value": 884.931371467323,
+  "source": "WIF_Gap_OCF_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2028",
+  "value": 1071.04301556451,
+  "source": "WIF_Gap_OCF_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2029",
+  "value": 1312.49643399989,
+  "source": "WIF_Gap_OCF_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "營業現金流 2030",
+  "value": 1530.8448377029,
+  "source": "WIF_Gap_OCF_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2024",
+  "value": -96.0287979764578,
+  "source": "WIF_Gap_Short_A_D0_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2025",
+  "value": -352.645914528744,
+  "source": "WIF_Gap_Short_A_D0_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2026",
+  "value": 184.520818478128,
+  "source": "WIF_Gap_Short_A_D0_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2027",
+  "value": 394.791814650882,
+  "source": "WIF_Gap_Short_A_D0_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2028",
+  "value": 256.300456840891,
+  "source": "WIF_Gap_Short_A_D0_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2029",
+  "value": -91.2714355757975,
+  "source": "WIF_Gap_Short_A_D0_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖3",
+  "label": "當年尚需新融資 2030",
+  "value": -456.140101364783,
+  "source": "WIF_Gap_Short_A_D0_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Microsoft 2027缺口",
+  "value": -21.398113,
+  "source": "WIF_Gap_Player_msft_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Alphabet 2027缺口",
+  "value": 47.027835,
+  "source": "WIF_Gap_Player_googl_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Amazon 2027缺口",
+  "value": 31.445904,
+  "source": "WIF_Gap_Player_amzn_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Meta 2027缺口",
+  "value": 34.629189,
+  "source": "WIF_Gap_Player_meta_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Oracle 2027缺口",
+  "value": 21.6027271742965,
+  "source": "WIF_Gap_Player_orcl_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "CoreWeave 2027缺口",
+  "value": 29.7977543583807,
+  "source": "WIF_Gap_Player_crwv_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Nebius 2027缺口",
+  "value": 19.033178,
+  "source": "WIF_Gap_Player_nbis_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "WhiteFiber 2027缺口",
+  "value": -0.149075616069139,
+  "source": "WIF_Gap_Player_wyfi_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "SpaceX／xAI 2027缺口",
+  "value": 81.925899,
+  "source": "WIF_Gap_Player_xai_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "OpenAI 2027缺口",
+  "value": 116.01732,
+  "source": "WIF_Gap_Player_oai_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Anthropic 2027缺口",
+  "value": 37.386953,
+  "source": "WIF_Gap_Player_ant_2027_Gap"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Alphabet 2027 缺口÷營業現金流",
+  "value": 0.1932619209372768,
+  "source": "WIF_Gap_Player_googl_2027_Gap ÷ WIF_Gap_Player_googl_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Amazon 2027 缺口÷營業現金流",
+  "value": 0.14188201348833457,
+  "source": "WIF_Gap_Player_amzn_2027_Gap ÷ WIF_Gap_Player_amzn_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Meta 2027 缺口÷營業現金流",
+  "value": 0.2024190975545476,
+  "source": "WIF_Gap_Player_meta_2027_Gap ÷ WIF_Gap_Player_meta_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Oracle 2027 缺口÷營業現金流",
+  "value": 0.3208127470288866,
+  "source": "WIF_Gap_Player_orcl_2027_Gap ÷ WIF_Gap_Player_orcl_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "CoreWeave 2027 缺口÷營業現金流",
+  "value": 2.3309680460248066,
+  "source": "WIF_Gap_Player_crwv_2027_Gap ÷ WIF_Gap_Player_crwv_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "Nebius 2027 缺口÷營業現金流",
+  "value": 1.4691197513210221,
+  "source": "WIF_Gap_Player_nbis_2027_Gap ÷ WIF_Gap_Player_nbis_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "SpaceX／xAI 2027 缺口÷營業現金流",
+  "value": 1.1901663110056322,
+  "source": "WIF_Gap_Player_xai_2027_Gap ÷ WIF_Gap_Player_xai_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "2027 正缺口合計",
+  "value": 418.8667595326772,
+  "source": "11 家 WIF_Gap_Player_*_2027_Gap 中正值加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖4",
+  "label": "OpenAI 2027 自有資本支出（模型假設，未計入缺口）",
+  "value": 30,
+  "source": "WIF_Gap_Player_oai_2027_CapexAIModel"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2024",
+  "value": 51.7499963470722,
+  "source": "WIF_Spend_it_sum_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2025",
+  "value": 246.484585846028,
+  "source": "WIF_Spend_it_sum_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2026",
+  "value": 606.862719960941,
+  "source": "WIF_Spend_it_sum_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2027",
+  "value": 858.820253734887,
+  "source": "WIF_Spend_it_sum_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2028",
+  "value": 1089.80744678125,
+  "source": "WIF_Spend_it_sum_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2029",
+  "value": 983.797389178601,
+  "source": "WIF_Spend_it_sum_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2030",
+  "value": 1034.66186716066,
+  "source": "WIF_Spend_it_sum_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2031",
+  "value": 973.011433072679,
+  "source": "WIF_Spend_it_sum_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "IT設備支出 2032",
+  "value": 686.222226756212,
+  "source": "WIF_Spend_it_sum_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2024",
+  "value": 24.3239717120412,
+  "source": "WIF_Spend_fac_sum_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2025",
+  "value": 120.987404815713,
+  "source": "WIF_Spend_fac_sum_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2026",
+  "value": 244.456219036404,
+  "source": "WIF_Spend_fac_sum_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2027",
+  "value": 325.337756111331,
+  "source": "WIF_Spend_fac_sum_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2028",
+  "value": 373.404424753701,
+  "source": "WIF_Spend_fac_sum_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2029",
+  "value": 337.460035330981,
+  "source": "WIF_Spend_fac_sum_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2030",
+  "value": 354.90745766176,
+  "source": "WIF_Spend_fac_sum_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2031",
+  "value": 333.760260185591,
+  "source": "WIF_Spend_fac_sum_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "廠房支出 2032",
+  "value": 235.38645195979,
+  "source": "WIF_Spend_fac_sum_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2024",
+  "value": 0.884647684681024,
+  "source": "WIF_Spend_self_gen_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2025",
+  "value": 4.40023647506557,
+  "source": "WIF_Spend_self_gen_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2026",
+  "value": 8.89072026298144,
+  "source": "WIF_Spend_self_gen_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2027",
+  "value": 11.8323313351303,
+  "source": "WIF_Spend_self_gen_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2028",
+  "value": 13.580486103118,
+  "source": "WIF_Spend_self_gen_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2029",
+  "value": 12.2732110718639,
+  "source": "WIF_Spend_self_gen_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2030",
+  "value": 12.9077629432154,
+  "source": "WIF_Spend_self_gen_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2031",
+  "value": 12.1386525567104,
+  "source": "WIF_Spend_self_gen_2031"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "圖5",
+  "label": "自建發電支出 2032",
+  "value": 8.56085848958732,
+  "source": "WIF_Spend_self_gen_2032"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例低 2026",
+  "value": 0.59894852742452,
+  "source": "WIF_Evidence_Lo_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例高 2026",
+  "value": 1,
+  "source": "WIF_Evidence_Hi_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例低 2027",
+  "value": 0.431798106657017,
+  "source": "WIF_Evidence_Lo_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例高 2027",
+  "value": 0.625474904386774,
+  "source": "WIF_Evidence_Hi_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例低 2028",
+  "value": 0.45217057440915,
+  "source": "WIF_Evidence_Lo_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例高 2028",
+  "value": 0.541742529299275,
+  "source": "WIF_Evidence_Hi_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例低 2029",
+  "value": 0.198897106527719,
+  "source": "WIF_Evidence_Lo_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例高 2029",
+  "value": 0.242484546152243,
+  "source": "WIF_Evidence_Hi_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例低 2030",
+  "value": 0.230438576790761,
+  "source": "WIF_Evidence_Lo_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表1",
+  "label": "證據比例高 2030",
+  "value": 0.230438576790761,
+  "source": "WIF_Evidence_Hi_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "累計尚未安排 2026",
+  "value": -346.530722521872,
+  "source": "WIF_Gap_CumUnarranged_A_D0_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "累計尚未安排 2027",
+  "value": 48.2610921290102,
+  "source": "WIF_Gap_CumUnarranged_A_D0_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "累計尚未安排 2028",
+  "value": 304.561548969901,
+  "source": "WIF_Gap_CumUnarranged_A_D0_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "累計尚未安排 2029",
+  "value": 213.290113394103,
+  "source": "WIF_Gap_CumUnarranged_A_D0_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "累計尚未安排 2030",
+  "value": -242.84998797068,
+  "source": "WIF_Gap_CumUnarranged_A_D0_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2024",
+  "value": 40.7635,
+  "source": "WIF_Gap_Buyback_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2025",
+  "value": 132.939,
+  "source": "WIF_Gap_Buyback_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2026",
+  "value": 61.6318729166667,
+  "source": "WIF_Gap_Buyback_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2027",
+  "value": 72.76619025,
+  "source": "WIF_Gap_Buyback_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2028",
+  "value": 70.4633365,
+  "source": "WIF_Gap_Buyback_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2029",
+  "value": 101.517315,
+  "source": "WIF_Gap_Buyback_2029"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "股票買回與股利（備忘） 2030",
+  "value": 104.38277,
+  "source": "WIF_Gap_Buyback_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "已觀察外部融資 2024",
+  "value": 38.221,
+  "source": "WIF_Gap_ExtObs_2024"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表2",
+  "label": "已觀察外部融資 2025",
+  "value": 258.571166666667,
+  "source": "WIF_Gap_ExtObs_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 2027年底GW",
+  "value": 9.97204654905061,
+  "source": "WIF_PlayerGW_YE_msft_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 2027 AI資本支出",
+  "value": 185.939575275,
+  "source": "WIF_Gap_Player_msft_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 2027 非AI資本支出",
+  "value": 32.812866225,
+  "source": "WIF_Gap_Player_msft_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 2027 營業現金流",
+  "value": 240.1505545,
+  "source": "WIF_Gap_Player_msft_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 期初現金",
+  "value": 76.843,
+  "source": "WIF_Gap_PlayerCash_msft"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Microsoft 判讀",
+  "value": "Anthropic 型（2026–2030 皆為正）",
+  "source": "WIF_Gap_PlayerVerdict_msft"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 2027年底GW",
+  "value": 11.8504650692399,
+  "source": "WIF_PlayerGW_YE_googl_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 2027 AI資本支出",
+  "value": 246.810369,
+  "source": "WIF_Gap_Player_googl_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 2027 非AI資本支出",
+  "value": 43.554771,
+  "source": "WIF_Gap_Player_googl_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 2027 營業現金流",
+  "value": 243.337305,
+  "source": "WIF_Gap_Player_googl_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 期初現金",
+  "value": 120.53,
+  "source": "WIF_Gap_PlayerCash_googl"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Alphabet 判讀",
+  "value": "Anthropic 型（2029 起轉正）",
+  "source": "WIF_Gap_PlayerVerdict_googl"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 2027年底GW",
+  "value": 9.13672343078651,
+  "source": "WIF_PlayerGW_YE_amzn_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 2027 AI資本支出",
+  "value": 172.09445848,
+  "source": "WIF_Gap_Player_amzn_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 2027 非AI資本支出",
+  "value": 80.98562752,
+  "source": "WIF_Gap_Player_amzn_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 2027 營業現金流",
+  "value": 221.634182,
+  "source": "WIF_Gap_Player_amzn_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 期初現金",
+  "value": 123.029,
+  "source": "WIF_Gap_PlayerCash_amzn"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Amazon 判讀",
+  "value": "Anthropic 型（2028 起轉正）",
+  "source": "WIF_Gap_PlayerVerdict_amzn"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 2027年底GW",
+  "value": 6.99341122464401,
+  "source": "WIF_PlayerGW_YE_meta_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 2027 AI資本支出",
+  "value": 174.8499963,
+  "source": "WIF_Gap_Player_meta_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 2027 非AI資本支出",
+  "value": 30.8558817,
+  "source": "WIF_Gap_Player_meta_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 2027 營業現金流",
+  "value": 171.076689,
+  "source": "WIF_Gap_Player_meta_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 期初現金",
+  "value": 81.592,
+  "source": "WIF_Gap_PlayerCash_meta"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Meta 判讀",
+  "value": "Anthropic 型（2029 起轉正）",
+  "source": "WIF_Gap_PlayerVerdict_meta"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 2027年底GW",
+  "value": 4.78866128582576,
+  "source": "WIF_PlayerGW_YE_orcl_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 2027 AI資本支出",
+  "value": 83.7741648333333,
+  "source": "WIF_Gap_Player_orcl_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 2027 非AI資本支出",
+  "value": 5.16605866666667,
+  "source": "WIF_Gap_Player_orcl_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 2027 營業現金流",
+  "value": 67.3374963257035,
+  "source": "WIF_Gap_Player_orcl_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 期初現金",
+  "value": 37.077,
+  "source": "WIF_Gap_PlayerCash_orcl"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Oracle 判讀",
+  "value": "Anthropic 型（2028 起轉正）",
+  "source": "WIF_Gap_PlayerVerdict_orcl"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 2027年底GW",
+  "value": 2.59712322797406,
+  "source": "WIF_PlayerGW_YE_crwv_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 2027 AI資本支出",
+  "value": 36.19400215,
+  "source": "WIF_Gap_Player_crwv_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 2027 非AI資本支出",
+  "value": 6.38717685,
+  "source": "WIF_Gap_Player_crwv_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 2027 營業現金流",
+  "value": 12.7834246416193,
+  "source": "WIF_Gap_Player_crwv_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 期初現金",
+  "value": 3.161,
+  "source": "WIF_Gap_PlayerCash_crwv"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "CoreWeave 判讀",
+  "value": "OpenAI 型",
+  "source": "WIF_Gap_PlayerVerdict_crwv"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 2027年底GW",
+  "value": 0.872124150826478,
+  "source": "WIF_PlayerGW_YE_nbis_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 2027 AI資本支出",
+  "value": 27.1903746,
+  "source": "WIF_Gap_Player_nbis_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 2027 非AI資本支出",
+  "value": 4.7983014,
+  "source": "WIF_Gap_Player_nbis_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 2027 營業現金流",
+  "value": 12.955498,
+  "source": "WIF_Gap_Player_nbis_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 期初現金",
+  "value": 3.6781,
+  "source": "WIF_Gap_PlayerCash_nbis"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Nebius 判讀",
+  "value": "OpenAI 型",
+  "source": "WIF_Gap_PlayerVerdict_nbis"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 2027年底GW",
+  "value": 0.016548,
+  "source": "WIF_PlayerGW_YE_wyfi_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 2027 AI資本支出",
+  "value": 0.0757463839308607,
+  "source": "WIF_Gap_Player_wyfi_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 2027 非AI資本支出",
+  "value": 0,
+  "source": "WIF_Gap_Player_wyfi_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 2027 營業現金流",
+  "value": 0.224822,
+  "source": "WIF_Gap_Player_wyfi_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 期初現金",
+  "value": 0.114441,
+  "source": "WIF_Gap_PlayerCash_wyfi"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "WhiteFiber 判讀",
+  "value": "OpenAI 型",
+  "source": "WIF_Gap_PlayerVerdict_wyfi"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 2027年底GW",
+  "value": 4.41301077216375,
+  "source": "WIF_PlayerGW_YE_xai_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 2027 AI資本支出",
+  "value": 136.252477,
+  "source": "WIF_Gap_Player_xai_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 2027 非AI資本支出",
+  "value": 14.509095,
+  "source": "WIF_Gap_Player_xai_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 2027 營業現金流",
+  "value": 68.835673,
+  "source": "WIF_Gap_Player_xai_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 期初現金",
+  "value": 24.747,
+  "source": "WIF_Gap_PlayerCash_xai"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "SpaceX／xAI 判讀",
+  "value": "OpenAI 型",
+  "source": "WIF_Gap_PlayerVerdict_xai"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 2027年底GW",
+  "value": 0.522,
+  "source": "WIF_PlayerGW_YE_oai_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 2027 AI資本支出",
+  "value": 0,
+  "source": "WIF_Gap_Player_oai_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 2027 非AI資本支出",
+  "value": 0,
+  "source": "WIF_Gap_Player_oai_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 2027 營業現金流",
+  "value": -116.01732,
+  "source": "WIF_Gap_Player_oai_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 期初現金",
+  "value": 40,
+  "source": "WIF_Gap_PlayerCash_oai"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "OpenAI 判讀",
+  "value": "OpenAI 型",
+  "source": "WIF_Gap_PlayerVerdict_oai"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 2027年底GW",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 2027 AI資本支出",
+  "value": 0,
+  "source": "WIF_Gap_Player_ant_2027_CapexAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 2027 非AI資本支出",
+  "value": 0,
+  "source": "WIF_Gap_Player_ant_2027_CapexNonAI"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 2027 營業現金流",
+  "value": -37.386953,
+  "source": "WIF_Gap_Player_ant_2027_OCF"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 期初現金",
+  "value": 20.28,
+  "source": "WIF_Gap_PlayerCash_ant"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表3",
+  "label": "Anthropic 判讀",
+  "value": "Anthropic 型（2029 起轉正）",
+  "source": "WIF_Gap_PlayerVerdict_ant"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Microsoft 年底GW 2025",
+  "value": 3.729045,
+  "source": "WIF_PlayerGW_YE_msft_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Microsoft 年底GW 2026",
+  "value": 6.36072089361114,
+  "source": "WIF_PlayerGW_YE_msft_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Microsoft 年底GW 2027",
+  "value": 9.97204654905061,
+  "source": "WIF_PlayerGW_YE_msft_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Microsoft 年底GW 2028",
+  "value": 14.1232556135787,
+  "source": "WIF_PlayerGW_YE_msft_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Microsoft 年底GW 2030",
+  "value": 21.8026739298125,
+  "source": "WIF_PlayerGW_YE_msft_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Alphabet 年底GW 2025",
+  "value": 4.3,
+  "source": "WIF_PlayerGW_YE_googl_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Alphabet 年底GW 2026",
+  "value": 7.17171383102733,
+  "source": "WIF_PlayerGW_YE_googl_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Alphabet 年底GW 2027",
+  "value": 11.8504650692399,
+  "source": "WIF_PlayerGW_YE_googl_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Alphabet 年底GW 2028",
+  "value": 17.8312503744989,
+  "source": "WIF_PlayerGW_YE_googl_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Alphabet 年底GW 2030",
+  "value": 29.3662596440176,
+  "source": "WIF_PlayerGW_YE_googl_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Amazon 年底GW 2025",
+  "value": 2.2,
+  "source": "WIF_PlayerGW_YE_amzn_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Amazon 年底GW 2026",
+  "value": 5.19756603018157,
+  "source": "WIF_PlayerGW_YE_amzn_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Amazon 年底GW 2027",
+  "value": 9.13672343078651,
+  "source": "WIF_PlayerGW_YE_amzn_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Amazon 年底GW 2028",
+  "value": 13.5681068892249,
+  "source": "WIF_PlayerGW_YE_amzn_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Amazon 年底GW 2030",
+  "value": 22.1820330635868,
+  "source": "WIF_PlayerGW_YE_amzn_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Meta 年底GW 2025",
+  "value": 2.476595,
+  "source": "WIF_PlayerGW_YE_meta_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Meta 年底GW 2026",
+  "value": 4.264148549498,
+  "source": "WIF_PlayerGW_YE_meta_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Meta 年底GW 2027",
+  "value": 6.99341122464401,
+  "source": "WIF_PlayerGW_YE_meta_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Meta 年底GW 2028",
+  "value": 10.3400183978733,
+  "source": "WIF_PlayerGW_YE_meta_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Meta 年底GW 2030",
+  "value": 16.353414438155,
+  "source": "WIF_PlayerGW_YE_meta_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Oracle 年底GW 2025",
+  "value": 1.20287,
+  "source": "WIF_PlayerGW_YE_orcl_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Oracle 年底GW 2026",
+  "value": 2.76400592957672,
+  "source": "WIF_PlayerGW_YE_orcl_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Oracle 年底GW 2027",
+  "value": 4.78866128582576,
+  "source": "WIF_PlayerGW_YE_orcl_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Oracle 年底GW 2028",
+  "value": 6.48566815043661,
+  "source": "WIF_PlayerGW_YE_orcl_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Oracle 年底GW 2030",
+  "value": 7.70663910446513,
+  "source": "WIF_PlayerGW_YE_orcl_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "CoreWeave 年底GW 2025",
+  "value": 0.85,
+  "source": "WIF_PlayerGW_YE_crwv_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "CoreWeave 年底GW 2026",
+  "value": 1.7,
+  "source": "WIF_PlayerGW_YE_crwv_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "CoreWeave 年底GW 2027",
+  "value": 2.59712322797406,
+  "source": "WIF_PlayerGW_YE_crwv_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "CoreWeave 年底GW 2028",
+  "value": 3.37499391786058,
+  "source": "WIF_PlayerGW_YE_crwv_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "CoreWeave 年底GW 2030",
+  "value": 4.55648793489686,
+  "source": "WIF_PlayerGW_YE_crwv_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Nebius 年底GW 2025",
+  "value": 0.17,
+  "source": "WIF_PlayerGW_YE_nbis_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Nebius 年底GW 2026",
+  "value": 0.421383454797192,
+  "source": "WIF_PlayerGW_YE_nbis_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Nebius 年底GW 2027",
+  "value": 0.872124150826478,
+  "source": "WIF_PlayerGW_YE_nbis_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Nebius 年底GW 2028",
+  "value": 1.39335311472013,
+  "source": "WIF_PlayerGW_YE_nbis_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Nebius 年底GW 2030",
+  "value": 2.31835050747151,
+  "source": "WIF_PlayerGW_YE_nbis_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "WhiteFiber 年底GW 2025",
+  "value": 0.0055,
+  "source": "WIF_PlayerGW_YE_wyfi_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "WhiteFiber 年底GW 2026",
+  "value": 0.014574,
+  "source": "WIF_PlayerGW_YE_wyfi_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "WhiteFiber 年底GW 2027",
+  "value": 0.016548,
+  "source": "WIF_PlayerGW_YE_wyfi_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "WhiteFiber 年底GW 2028",
+  "value": 0.016548,
+  "source": "WIF_PlayerGW_YE_wyfi_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "WhiteFiber 年底GW 2030",
+  "value": 0.016548,
+  "source": "WIF_PlayerGW_YE_wyfi_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "SpaceX／xAI 年底GW 2025",
+  "value": 0.8,
+  "source": "WIF_PlayerGW_YE_xai_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "SpaceX／xAI 年底GW 2026",
+  "value": 2.40702342066936,
+  "source": "WIF_PlayerGW_YE_xai_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "SpaceX／xAI 年底GW 2027",
+  "value": 4.41301077216375,
+  "source": "WIF_PlayerGW_YE_xai_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "SpaceX／xAI 年底GW 2028",
+  "value": 6.84954369644635,
+  "source": "WIF_PlayerGW_YE_xai_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "SpaceX／xAI 年底GW 2030",
+  "value": 10.5334287011063,
+  "source": "WIF_PlayerGW_YE_xai_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "OpenAI 年底GW 2025",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_oai_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "OpenAI 年底GW 2026",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_oai_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "OpenAI 年底GW 2027",
+  "value": 0.522,
+  "source": "WIF_PlayerGW_YE_oai_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "OpenAI 年底GW 2028",
+  "value": 1.767,
+  "source": "WIF_PlayerGW_YE_oai_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "OpenAI 年底GW 2030",
+  "value": 3.7203,
+  "source": "WIF_PlayerGW_YE_oai_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Anthropic 年底GW 2025",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Anthropic 年底GW 2026",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Anthropic 年底GW 2027",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Anthropic 年底GW 2028",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "Anthropic 年底GW 2030",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_ant_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "中國業者 年底GW 2025",
+  "value": 8.33333333333333,
+  "source": "WIF_PlayerGW_YE_cn_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "中國業者 年底GW 2026",
+  "value": 11.6666666666667,
+  "source": "WIF_PlayerGW_YE_cn_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "中國業者 年底GW 2027",
+  "value": 13.6561711245072,
+  "source": "WIF_PlayerGW_YE_cn_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "中國業者 年底GW 2028",
+  "value": 15.9373851854162,
+  "source": "WIF_PlayerGW_YE_cn_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "中國業者 年底GW 2030",
+  "value": 21.5384615384615,
+  "source": "WIF_PlayerGW_YE_cn_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他新雲 年底GW 2025",
+  "value": 0.5,
+  "source": "WIF_PlayerGW_YE_neo_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他新雲 年底GW 2026",
+  "value": 0.971,
+  "source": "WIF_PlayerGW_YE_neo_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他新雲 年底GW 2027",
+  "value": 2.144,
+  "source": "WIF_PlayerGW_YE_neo_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他新雲 年底GW 2028",
+  "value": 2.944,
+  "source": "WIF_PlayerGW_YE_neo_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他新雲 年底GW 2030",
+  "value": 4.304,
+  "source": "WIF_PlayerGW_YE_neo_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "主權 AI 年底GW 2025",
+  "value": 0,
+  "source": "WIF_PlayerGW_YE_sov_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "主權 AI 年底GW 2026",
+  "value": 0.168,
+  "source": "WIF_PlayerGW_YE_sov_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "主權 AI 年底GW 2027",
+  "value": 0.818,
+  "source": "WIF_PlayerGW_YE_sov_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "主權 AI 年底GW 2028",
+  "value": 1.468,
+  "source": "WIF_PlayerGW_YE_sov_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "主權 AI 年底GW 2030",
+  "value": 2.573,
+  "source": "WIF_PlayerGW_YE_sov_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他（企業、學研） 年底GW 2025",
+  "value": 1,
+  "source": "WIF_PlayerGW_YE_oth_2025"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他（企業、學研） 年底GW 2026",
+  "value": 1.75463835023383,
+  "source": "WIF_PlayerGW_YE_oth_2026"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他（企業、學研） 年底GW 2027",
+  "value": 2.75895866782848,
+  "source": "WIF_PlayerGW_YE_oth_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他（企業、學研） 年底GW 2028",
+  "value": 3.91166118518264,
+  "source": "WIF_PlayerGW_YE_oth_2028"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "其他（企業、學研） 年底GW 2030",
+  "value": 6.17708462167582,
+  "source": "WIF_PlayerGW_YE_oth_2030"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "未分配到各玩家 2025",
+  "value": -2.842170943040401e-14,
+  "source": "WIF_MktGW_YE_2025 − 各玩家 WIF_PlayerGW_YE_*_2025 加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "未分配到各玩家 2026",
+  "value": -4.263256414560601e-14,
+  "source": "WIF_MktGW_YE_2026 − 各玩家 WIF_PlayerGW_YE_*_2026 加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "未分配到各玩家 2027",
+  "value": -5.684341886080802e-14,
+  "source": "WIF_MktGW_YE_2027 − 各玩家 WIF_PlayerGW_YE_*_2027 加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "未分配到各玩家 2028",
+  "value": -3.126388037344441e-13,
+  "source": "WIF_MktGW_YE_2028 − 各玩家 WIF_PlayerGW_YE_*_2028 加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "未分配到各玩家 2030",
+  "value": 1.5083140118129847,
+  "source": "WIF_MktGW_YE_2030 − 各玩家 WIF_PlayerGW_YE_*_2030 加總"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表4",
+  "label": "四大雲端 2027 占比",
+  "value": 0.5380359129055502,
+  "source": "四家 WIF_PlayerGW_YE_*_2027 合計 ÷ WIF_MktGW_YE_2027"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Microsoft 2026 capex",
+  "value": 140.556,
+  "source": "WIF_Funding_msft_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Microsoft 2026 ocf",
+  "value": 182.935,
+  "source": "WIF_Funding_msft_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Microsoft 2026 gross_ext",
+  "value": 24.608,
+  "source": "WIF_Funding_msft_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Microsoft 2026 gross_ext_pct",
+  "value": 0.175076126241498,
+  "source": "WIF_Funding_msft_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Alphabet 2026 capex",
+  "value": 131.953,
+  "source": "WIF_Funding_googl_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Alphabet 2026 ocf",
+  "value": 127.149,
+  "source": "WIF_Funding_googl_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Alphabet 2026 gross_ext",
+  "value": 147.155,
+  "source": "WIF_Funding_googl_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Alphabet 2026 gross_ext_pct",
+  "value": 1.11520768758573,
+  "source": "WIF_Funding_googl_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Amazon 2026 capex",
+  "value": 175.788,
+  "source": "WIF_Funding_amzn_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Amazon 2026 ocf",
+  "value": 113.841,
+  "source": "WIF_Funding_amzn_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Amazon 2026 gross_ext",
+  "value": 118.7,
+  "source": "WIF_Funding_amzn_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Amazon 2026 gross_ext_pct",
+  "value": 0.675245181696134,
+  "source": "WIF_Funding_amzn_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Meta 2026 capex",
+  "value": 85.824,
+  "source": "WIF_Funding_meta_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Meta 2026 ocf",
+  "value": 96.873,
+  "source": "WIF_Funding_meta_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Meta 2026 gross_ext",
+  "value": 41.769,
+  "source": "WIF_Funding_meta_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Meta 2026 gross_ext_pct",
+  "value": 0.486682046979866,
+  "source": "WIF_Funding_meta_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 2026 capex",
+  "value": 55.663,
+  "source": "WIF_Funding_orcl_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 2026 ocf",
+  "value": 31.977,
+  "source": "WIF_Funding_orcl_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 2026 gross_ext",
+  "value": 104,
+  "source": "WIF_Funding_orcl_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Oracle 2026 gross_ext_pct",
+  "value": 1.86838654043081,
+  "source": "WIF_Funding_orcl_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "CoreWeave 2026 capex",
+  "value": 14.117,
+  "source": "WIF_Funding_crwv_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "CoreWeave 2026 ocf",
+  "value": 3.663,
+  "source": "WIF_Funding_crwv_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "CoreWeave 2026 gross_ext",
+  "value": 19.729,
+  "source": "WIF_Funding_crwv_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "CoreWeave 2026 gross_ext_pct",
+  "value": 1.39753488701565,
+  "source": "WIF_Funding_crwv_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Nebius 2026 capex",
+  "value": 8.13,
+  "source": "WIF_Funding_nbis_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Nebius 2026 gross_ext",
+  "value": 9.149,
+  "source": "WIF_Funding_nbis_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Nebius 2026 gross_ext_pct",
+  "value": 1.12533825338253,
+  "source": "WIF_Funding_nbis_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "SpaceX／xAI 2026 capex",
+  "value": 28.5,
+  "source": "WIF_Funding_xai_2026_capex"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "SpaceX／xAI 2026 ocf",
+  "value": 3.47,
+  "source": "WIF_Funding_xai_2026_ocf"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "SpaceX／xAI 2026 gross_ext",
+  "value": 100,
+  "source": "WIF_Funding_xai_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "SpaceX／xAI 2026 gross_ext_pct",
+  "value": 3.50877192982456,
+  "source": "WIF_Funding_xai_2026_gross_ext_pct"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "OpenAI 2026 gross_ext",
+  "value": 227,
+  "source": "WIF_Funding_oai_2026_gross_ext"
+ },
+ {
+  "page": "Wattonomics",
+  "fig": "表5",
+  "label": "Anthropic 2026 gross_ext",
+  "value": 130,
+  "source": "WIF_Funding_ant_2026_gross_ext"
+ }
+]

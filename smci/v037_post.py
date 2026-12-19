@@ -631,7 +631,7 @@ def c0_actuals(wb, C, r, lay):
             for c in "ABC": C[f"{c}{r}"].font = BOLD
         r += 1; return r - 1
     a_rev = row2("　實績營收 × 公司口述 AI solutions 占比（換算；主：2026 年 1–9 月累計；第二：1Q FY27 × 4）", f"=B{cum}", f"=B{q3}*4", "#,##0.00", "US$B；主讀數為 9 個月累計、第二讀數為年化", VERIF, True)
-    l_mk = row2("　層級：商用 GPU 系統市場 CY2026（Siliconomics 基準層）", f"=B{lay['l_mk']}", f"=B{lay['l_mk']}", "#,##0.0", "US$B；連到下方「讀取層級」第 (1) 項的 Siliconomics 層列", "Siliconomics v0.22（商用 GPU 系統市場基準值）；Derived")
+    l_mk = row2("　層級：商用 GPU 系統市場 CY2026（Siliconomics 基準層）", f"=B{lay['l_mk']}", f"=B{lay['l_mk']}", "#,##0.0", "US$B；連到下方「讀取層級」第 (1) 項的 Siliconomics 層列", "Siliconomics v0.24（商用 GPU 系統市場基準值）；Derived")
     l_sh = row2("　× 美超微有效份額（2H FY26 校準）", f"=PL!D{lay['sh0']}", f"=PL!D{lay['sh0']}", "0.00%", "＝2026 年 1–6 月 AI 營收換算值 ÷（½ × CY2026 市場）（同源）", "Derived（由本模型 2H FY26 實績校準）")
     l_fy = row2("　＝ 層級隱含 CY2026 全年 AI GPU 平台營收", f"=B{l_mk}*B{l_sh}", f"=C{l_mk}*C{l_sh}", "#,##0.00", "US$B；全年", "Derived", True)
     l_tf = row2("　× 期間係數（主：已公布月數 ÷ 12；第二：1）", "=9/12", "=1", "0.000", "線性時差近似（層級值為日曆年）", "Derived")

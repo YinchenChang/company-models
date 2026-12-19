@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/nintendo.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "nintendo": {
+   "ticker": "NINTENDO",
+   "own_ps": 4.7487,
+   "groups": {
+    "all": {
+     "peer_median_ps": 6.1297,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "CAPCOM": 8.1137,
+      "KONAMI": 7.4054,
+      "SQUAREENIX": 4.053,
+      "BANDAINAMCO": 3.3325,
+      "KOEITECMO": 7.5846,
+      "NEXON": 4.8631,
+      "TTWO": 6.1297
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.55,
+      "n_peers": 7
+     },
+     "change_vs_db": 0.3471868131868132,
+     "note": ""
+    }
+   }
+  }
+ }
+}

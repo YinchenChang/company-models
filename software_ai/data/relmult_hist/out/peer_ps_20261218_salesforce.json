@@ -1,0 +1,36 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/salesforce.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "salesforce": {
+   "ticker": "CRM",
+   "own_ps": 2.953,
+   "groups": {
+    "all": {
+     "peer_median_ps": 3.54055,
+     "n_peers": 6,
+     "n_listed": 6,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "NOW": 5.3471,
+      "ADBE": 3.0736,
+      "WDAY": 3.7425,
+      "INTU": 3.3386,
+      "HUBS": 2.186,
+      "SAP": 5.2271
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.0649999999999995,
+      "n_peers": 6
+     },
+     "change_vs_db": -0.1290159901599015,
+     "note": ""
+    }
+   }
+  }
+ }
+}

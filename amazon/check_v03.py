@@ -39,7 +39,8 @@ for sh in ("Q", "Seg", "PL", "CF", "Val", "Recon", "Sens"):
             fail.append(f"{sh}!A{r}「{lab}」有非零值 {[round(v, 6) for v in vs if abs(v) > 1e-6][:5]}")
 print(f"核對列：{n_chk} 列（Q、Seg、PL、CF、Val、Recon、Sens；含三情境）")
 V, CF, IN, SE, RC = wb["Val"], wb["CF"], wb["In"], wb["Sens"], wb["Recon"]
-labs = {V.cell(r, 1).value: r for r in range(1, V.max_row + 1)}
+# 每週換價會把「現價（2026-11-20 收盤）」的日期換成最新收盤日（tools/weekly_px）；比對列名時日期一律視同錨點日
+labs = {re.sub(r"現價（\d{4}-\d{2}-\d{2} 收盤）", "現價（2026-11-20 收盤）", str(V.cell(r, 1).value)) if V.cell(r, 1).value else None: r for r in range(1, V.max_row + 1)}
 for n in ("目標價（DCF 與 Comparable 加權）", "上檔空間：加權目標價", "投資建議", "上檔空間級距", "DCF 目標價（情境加權）", "Comparable 目標價（市場主流同業法）",
           "價格帶（DCF 不如預期～順利）", "現價（2026-11-20 收盤）", "市場共識目標價", "讀法 1：加權目標價", "FY2028 AWS 營業利益率"):
     if n not in labs: fail.append(f"Val 缺列「{n}」")

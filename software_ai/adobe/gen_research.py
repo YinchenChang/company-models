@@ -28,25 +28,25 @@ a("- 官方分部：**FY2026 起單一應報導分部**（10-K FY2025 Item 1；1
 a("- 官方營收線與客群：訂閱營收（創意與行銷專業人士 CMP、商務專業人士與消費者 BP&C、其他訂閱）、產品、服務與其他。")
 a("- 產品線（無分部營收揭露）：Creative Cloud、Acrobat、Express、Firefly、Experience Cloud（AEM、Analytics、Real-Time CDP、GenStudio）、Semrush。")
 a("")
-a("## (3) 分部營收：3 個會計年度＋9M＋4 季（含對帳列）")
-a("| 項目（US$M） | FY2023 | FY2024 | FY2025 | 9M25 | 9M26 | Q4'25 | Q1'26 | Q2'26 | Q3'26 |")
-a("|---|---|---|---|---|---|---|---|---|---|")
+a("## (3) 分部營收：3 個會計年度＋9M＋5 季（含對帳列）")
+a("| 項目（US$M） | FY2023 | FY2024 | FY2025 | 9M25 | 9M26 | Q4'25 | Q1'26 | Q2'26 | Q3'26 | Q4'26 |")
+a("|---|---|---|---|---|---|---|---|---|---|---|")
 for k, lab in (("cmp", "CMP 訂閱"), ("bpc", "BP&C 訂閱"), ("osub", "其他訂閱"), ("sub", "訂閱合計"), ("prod", "產品"), ("svc", "服務與其他"), ("rev", "營收合計"),
                ("seg_dm", "（舊分部）Digital Media"), ("seg_dx", "（舊分部）Digital Experience"), ("seg_pa", "（舊分部）Publishing and Advertising")):
-    a(f"| {lab} | " + " | ".join(v(k, c) for c in "CDEFGHJKL") + " |")
+    a(f"| {lab} | " + " | ".join(v(k, c) for c in "CDEFGHJKLM") + " |")
 chk = []
-for c in "CDEFGHJKL":
+for c in "CDEFGHJKLM":
     s = sum(HR[k][1][IX[c]] for k in ("sub", "prod", "svc"))
     chk.append(f"{s - HR['rev'][1][IX[c]]:.0f}")
 a("| 對帳：訂閱＋產品＋服務 − 營收合計 | " + " | ".join(chk) + " |")
 chk = []
-for c in "CDEFGHJKL":
+for c in "CDEFGHJKLM":
     s = sum(HR[k][1][IX[c]] for k in ("cmp", "bpc", "osub"))
     chk.append(f"{s - HR['sub'][1][IX[c]]:.0f}")
 a("| 對帳：CMP＋BP&C＋其他訂閱 − 訂閱合計 | " + " | ".join(chk) + " |")
-a("| 對帳：舊分部合計 − 營收合計 | " + " | ".join(f"{sum(HR[k][1][IX[c]] for k in ('seg_dm', 'seg_dx', 'seg_pa')) - HR['rev'][1][IX[c]]:.0f}" if c in "CDE" else "—" for c in "CDEFGHJKL") + " |")
+a("| 對帳：舊分部合計 − 營收合計 | " + " | ".join(f"{sum(HR[k][1][IX[c]] for k in ('seg_dm', 'seg_dx', 'seg_pa')) - HR['rev'][1][IX[c]]:.0f}" if c in "CDE" else "—" for c in "CDEFGHJKLM") + " |")
 a("")
-a("Q4'25 為 FY2025 減 9M25（Derived）；Q1'26 與 10-Q 9M26 減 Q2 減 Q3 一致（Derived 核對）。")
+a("Q4'25 為 FY2025 減 9M25（Derived）；Q1'26 與 10-Q 9M26 減 Q2 減 Q3 一致（Derived 核對）；Q4'26 取自 2026-12-09 新聞稿（兩客群四捨五入到 1,000 萬美元；其他訂閱為差額）。")
 a("")
 a("## (4) 原型 S（席位計價）的 KPI")
 a("| KPI | FY2025 | Q1'26 | Q2'26 | Q3'26 | 標記 |")
@@ -103,7 +103,14 @@ a(f"| 無風險利率 | 4.85%（FRED DGS10，2026-11-25） | {AI.PXR['value']:.2
 a(f"| 同業中位 P/S（7 家） | 4.46（2026-11-27 目標；4 家非當日資料） | {AI.PP['peer_median_ps']:.2f}（{AI.PPD}；逾期 {AI.PP['n_stale']} 家） | data/relmult_hist/out/{AI.PPF} |")
 a(f"| 相對倍數 geo_base | {AI.RMJ['geo_base']:.4f} | {AI.RMJ['geo_base']:.4f}（方法 v2，數值不變） | data/relmult_hist/out/adobe.json |")
 a("")
-a("季度實績：截至 2026-12-02 無新季度實績（EDGAR 申報清單：最近 10-Q 為 2026-09-22 申報，期末 2026-08-28；Q4 FY2026 於 2026-11-27 結束，預計約 2026-12-09 公布）。")
+a("季度實績（v0.3，2026-12-17）：Q4 FY2026 已於 2026-12-09 公布（8-K 附件 99.1），已滾入模型；10-K 預計 2027-01 申報。")
+a("")
+a("## (7b) Q4 FY2026 財報與 FY2027 目標（2026-12-09；v0.3 滾入）")
+for t in ["Q4 營收 6,866（年增 11%）、FY2026 26,642（年增 12%）；年底 Total Adobe ARR 28.10B，年增 9.5%，低於公司目標 10.2%（Verified／Interested-party）。",
+          "新三分類（FY2027 起）：FY2026 Creativity 11,890（+9%）、Productivity 7,490（+15%）、CXO 6,390（+18%）；Q4 Creativity 只增 6%（Interested-party）。",
+          "FY2027 目標：營收 27,900–28,100（含第 53 週約 520）；年底 ARR 年增約 3%；Creativity 約持平、Productivity 高單位數、CXO 低雙位數；非 GAAP 營業利益率約 45%；非 GAAP EPS 28.00–28.20（Interested-party）。",
+          "AI-first 營收 FY2026 超過 450、FY2027 目標超過 850（法說第二來源轉述）；法說稱 ARR 未達是個人用戶獲取與企業擴約不如目標；FY2027 不假設全面調價（Interested-party）。"]:
+    a("- " + t)
 a("")
 a("## (8) 多空各 3 點（含出處）")
 a("**多方**")

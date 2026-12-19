@@ -11,8 +11,8 @@ from profiles_md import load_all
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 CSS = os.path.join(ROOT, "markets", "invest_map", "template.html")   # 版面樣式沿用 AI 算力地圖（同一套 CSS 變數與元件）
-BUILT = "2026-12-07"
-CLOSE_DATE = "2026-11-20"
+BUILT = "2026-12-17"
+CLOSE_DATE = "2026-12-16"
 ALIAS = {"TSLA-EV": "TSLA", "300124-M": "300124", "1810-EV": "1810"}   # 同一公司多列：讀同一份模型（v0.7 起含匯川伺服列、小米汽車列）
 PKEY = {"TSLA-EV": "TSLA", "TSLA-RT": "TSLA", "1810-EV": "1810", "300124-M": "300124"}   # 同一公司多列：讀同一份公司檔案
 
@@ -48,6 +48,14 @@ def model_files():
         if mm:
             M[ptk] = dict(folder=mm["folder"], file=mm["file"], xlsx=mm["xlsx"], title=mm["title"], date=mm["date"], ver=mm["ver"],
                           url=f"../models/{mm['folder']}/{mm['file']}", local=f"../../../{mm['folder']}/dist/{mm['file']}", home="AI 算力地圖")
+    sys.path.insert(0, os.path.join(ROOT, "markets", "stock_pages"))
+    from pages import reading_pages      # 2026-12-17：有個股閱讀頁者，個股模型分頁改嵌閱讀頁
+    RP = reading_pages()
+    for k, m in M.items():
+        if m["folder"] in RP:
+            r = RP[m["folder"]]
+            m["read"] = dict(r, url="../" + r["page"], local=f"../../../markets/stock_pages/site/{m['folder']}.html")
+    print("個股閱讀頁接上：", sorted(k for k, m in M.items() if "read" in m))
     return M
 
 
@@ -64,7 +72,7 @@ def table(ws):
 
 
 def main():
-    book = sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")))[-1]
+    book = sorted(glob.glob(os.path.join(HERE, "dist", "*_實體AI地圖_資料_*.xlsx")), key=lambda p: [int(x) for x in re.search(r"_v([\d.]+)\.xlsx$", p).group(1).split(".")])[-1]   # 版號用數字排序（v0.8.10 > v0.8.9）
     calc, tmp = recalc(book)
     wb = openpyxl.load_workbook(calc, data_only=True)
     shutil.rmtree(tmp, ignore_errors=True)
@@ -120,15 +128,17 @@ def main():
             continue
         seen.add(key); tiers[p["tier"]] = tiers.get(p["tier"], 0) + 1
     data = dict(meta=dict(version=ver, book=os.path.basename(book), built=BUILT, close_date=CLOSE_DATE,
-                          price_note=f"上市公司一律用 {CLOSE_DATE} 收盤（Yahoo Finance 日線，data/prices.csv）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
+                          price_note=f"上市公司用各代號最近一個交易日收盤（最新 {CLOSE_DATE}；Yahoo Finance 日線，data/prices.csv，每週換價）；上檔空間＝最新一份模型目標價 ÷ 最新收盤 − 1。台股只顯示上檔空間與評等，不顯示目標價。",
                           tiers=tiers, n_pos=len(pos), n_cross=sum(p["cross"] for p in pos), n_prof=len(profiles), n_prof_need=len(need)),
                 lines=list(lines.values()), models=model_files(), groups=groups, pkey=PKEY, profiles=profiles, segments=segs, positions=pos, valuation=vals, segvals=segv, watch=watch)
     js = json.dumps(data, ensure_ascii=False, default=str)
     json.dump(data, open(os.path.join(HERE, "dist", "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     raw = open(CSS, encoding="utf-8").read()
-    css = re.sub(r"/\*.*?\*/", "", raw[raw.index("<style>"):raw.index("</style>")], flags=re.S)  # 只取樣式（去註解：原檔註解含規格來源）
+    a, b = raw.index("/* ===== Nomics 閱讀頁風格（"), raw.index("/* ===== Nomics 閱讀頁風格 結束 ===== */")
+    skin = re.sub(r"/\*.*?\*/", "", raw[a:b], flags=re.S)   # 2026-12-17 Nomics 風格覆寫段：放在本頁自有樣式之後，才會蓋過本頁的舊樣式
+    css = re.sub(r"/\*.*?\*/", "", raw[raw.index("<style>"):a], flags=re.S)  # 只取樣式（去註解：原檔註解含規格來源）
     tpl = open(os.path.join(HERE, "template.html"), encoding="utf-8").read()
-    html = tpl.replace("/*CSS*/", css).replace("/*DATA*/", js.replace("</", "<\\/"))
+    html = tpl.replace("/*CSS*/", css).replace("</style>", skin + "</style>", 1).replace("/*DATA*/", js.replace("</", "<\\/"))
     open(os.path.join(HERE, "dist", "index.html"), "w", encoding="utf-8").write(html)
     print("index.html", len(html), "tiers", tiers, "跨圖", data["meta"]["n_cross"], "公司檔案", len(profiles), "/", len(need))
 

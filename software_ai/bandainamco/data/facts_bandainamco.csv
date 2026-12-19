@@ -222,6 +222,6 @@ Take-Two Beta（5 年；資料商）,0.92,—,2026-09～11,資料商 5Y monthly,
 賣方 EPS 共識 FY3/2027,260.56,日圓,FY3/2027,平均,https://stockanalysis.com/quote/tyo/7832/forecast/,2026-12-07,Interested-party,賣方預估／目標價：賣方有維持客戶關係與評等立場的誘因；資料商轉載
 賣方營收與 EPS 共識 FY3/2028：頁面需付費而未取得,未找到,文字,FY3/2028,未取得,https://stockanalysis.com/quote/tyo/7832/forecast/,2026-12-07,Assumed,
 "Capcom 歸屬淨利 TTM（FY3/2026 54,587＋上半期 FY3/2027 43,083－上半期 FY3/2026 27,514）",70156,百萬日圓,TTM 至 2026-09-30,Capcom 事實總帳 ni.fy2026、ni.h127、ni.h126（Derived）,software_ai/capcom/data/facts_capcom.csv（Capcom 個股模型 v0.2 事實總帳；他家資料夾，只讀）,2026-12-07,Derived,
-Capcom 流通股數（peer_fundamentals_20261211.csv；418.32 百萬股）,418.32,百萬股,2026-09-30,共用資料檔,software_ai/data/px/peer_fundamentals_20261211.csv,2026-12-07,Verified,
+Capcom 流通股數（peer_fundamentals_20261218.csv；418.32 百萬股）,418.32,百萬股,2026-09-30,共用資料檔,software_ai/data/px/peer_fundamentals_20261218.csv,2026-12-07,Verified,
 說明資料（2026-11-10）與 FY3/2026 說明資料未見生成式 AI 的成本、人數、效率或營收數字；僅提及自家遊戲引擎 SOLAVES 用於開發,未找到,文字,2025-05～2026-11,公司揭露,https://www.bandainamco.co.jp/files/ir/financialstatements/pdf/20261110_Presentation_2.pdf（說明資料 FY3/2027 第 2 季，2026-11-10）；https://www.bandainamco.co.jp/files/ir/financialstatements/pdf/20260513_Presentation_02.pdf,2026-12-07,Assumed,
 AI 營收、AI 專案成本、AI 推論成本、因 AI 減少之人數、Digital 分部開發人員數、遊戲開發投資額（ゲームコンテンツ開発等に係る支出）：未找到（補足資料該欄為「−」）,未找到,文字,—,公司未揭露,https://www.bandainamco.co.jp/files/ir/financialstatements/pdf/20261110_Highlights.pdf（補足資料 FY3/2027 第 2 季，2026-11-10；表格列標籤在轉錄中遺失，只用與 GB 互核者）,2026-12-07,Assumed,

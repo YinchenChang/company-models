@@ -18,7 +18,8 @@ W = openpyxl.load_workbook(os.path.join(WT, wt_f), data_only=True)
 
 def nv(wb, name):
     """讀具名範圍的單一值。"""
-    d = wb.defined_names[name]
+    # 像儲存格位址的名稱（vr26、pub27）存檔時會被加底線（_vr26；已知問題 G-T07），兩種寫法都接受
+    d = wb.defined_names[name] if name in wb.defined_names else wb.defined_names["_" + name]
     sh, ref = list(d.destinations)[0]
     return wb[sh][ref.replace("$", "")].value
 

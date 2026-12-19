@@ -4,7 +4,8 @@ AI 半導體 Project 的「唯一事實」Excel：加速器顆數、記憶體與
 
 | 項目 | 內容 |
 |---|---|
-| 現行版本 | 見 `model/CURRENT`（v0.22，2026-11-19；會改值：讀回 Wattonomics v0.3.8 的換算值，2028、2029 年基準依連續法由 35.05／35.42 變 36.19／36.47；v0.21：2027 NVIDIA 顆數改自建估計、2028 連續法、每 GW NVIDIA 內容改認列口徑；Wattonomics v0.3.8、Tokenomics v22.0、規則 v1.5.3） |
+| 現行版本 | 見 `model/CURRENT`（v0.24，2026-12-18；會改值：HBM 2027 單價年增 +80% → +100%、情境 B 一般 DRAM 2028 年均 −47% → 約 −19.5%、HBM 2028／2029 單價 −25%／0 → −10%／−10%，決策 S62；v0.23，2026-12-16；會改值：讀回 Wattonomics v0.4.0 的換算值，2028、2029 年基準依連續法由 36.19／36.47 變 34.48／33.50；v0.22：讀回 Wattonomics v0.3.8 的換算值；v0.21：2027 NVIDIA 顆數改自建估計、2028 連續法、每 GW NVIDIA 內容改認列口徑；Wattonomics v0.4.0、Tokenomics v22.0、規則 v1.5.3） |
+| 伺服器 CPU 出貨顆數（v0.22 r1，2026-12-16） | In 頁 M33、`SIF_scpu_gp／ai／tot_<年>`（2025–2027；DIGITIMES，二手）。只是登錄，沒有任何基準或個股計算讀取；原地修補、未升版（決策 S60） |
 | **2027 年基準註記** | **2027 年 NVIDIA 顆數為自建估計（區間 400–839 萬封裝），2027 年 2 月重估**（Andy 2026-11-18；決策 S56；`SIF_RecoNote_2027`） |
 | 下游快照 | `data/CURRENT_SNAPSHOT` 指向的 `data/siliconomics_snapshot_v*.json`（由 `tools/export_snapshot.py` 產生） |
 | Tokenomics 快照 | `data/tokenomics_snapshot_v22.0.json`（v0.20 起；名稱清單 `data/tokenomics_names.txt`；下游 chip_bridge 仍讀 `v21.7`，見 Checks K3） |
@@ -52,10 +53,10 @@ Interface E 節有五組部署 GW 欄位。**每一組只有一種語義**；寫
 
 | 名稱 | 語義（唯一） | 2029 現值（GW） | 誰可以讀、怎麼用 |
 |---|---|---|---|
-| `SIF_DeployGW_Base`（向量，欄 E–H＝2026–2029） | **依規則的基準**（規則 v1.4.3 C3：甲／乙／丙／待定／連續法決定）。成本等值、出貨年 | 42.680（v0.21：35.420；v0.22：36.466） | 硬體個股**計算基準的唯一來源**；個股不裁決 |
+| `SIF_DeployGW_Base`（向量，欄 E–H＝2026–2029） | **依規則的基準**（規則 v1.4.3 C3：甲／乙／丙／待定／連續法決定）。成本等值、出貨年 | 33.497（v0.20：42.680；v0.21：35.420；v0.22：36.466） | 硬體個股**計算基準的唯一來源**；個股不裁決 |
 | `SIF_DeployGW_Supply_<年>` | 供給側讀數＝原始顆數部署 GW（不乘任何係數；情境 A） | 60.139 | 只並列顯示與對照（個股 Coord 頁、對帳）；**不得進基準計算** |
-| `SIF_DeployGW_Demand_<年>` | 需求側讀數＝Wattonomics 換算值（平滑法 x2，由 `tools/baseline_bridge.py` 重算） | 28.482 | 只用於 Coord 頁判定與狀態檔；個股**不得讀** |
-| `SIF_DeployGW_Alt_<年>`／`SIF_DeployGW_AltRatio_<年>` | 另一側讀數（未被採為基準的那一條）及其 ÷ 基準 | 28.482／0.667 | 只用於對帳中年份的並列顯示與**兩讀數目標價（情境）**；不得取代基準 |
+| `SIF_DeployGW_Demand_<年>` | 需求側讀數＝Wattonomics 換算值（平滑法 x2，由 `tools/baseline_bridge.py` 重算） | 26.159 | 只用於 Coord 頁判定與狀態檔；個股**不得讀** |
+| `SIF_DeployGW_Alt_<年>`／`SIF_DeployGW_AltRatio_<年>` | 另一側讀數（未被採為基準的那一條）及其 ÷ 基準 | 26.159／0.781 | 只用於對帳中年份的並列顯示與**兩讀數目標價（情境）**；不得取代基準 |
 | `SIF_DeployGW_LegacyS33_<年>`（v0.20 r1 新增；Interface E2 節） | **舊取法**＝原始顆數 × 情境 B 顆數係數（舊 S33 係數；v0.18 基準）。**不是基準**；Coord 頁 A 節 `cur` 列「舊取法（原始 × 情境 B 顆數係數；非基準）」 | 51.118 | 只供「改前現行值」對照與中間估計 (ii)；**任何程式不得拿它算基準** |
 | ~~`SIF_DeployGW_Current_<年>`~~ | **v0.21 已刪除**（決策 S58）；原為 `SIF_DeployGW_LegacyS33_<年>` 的相容別名 | — | 讀取端 `nvidia/coord_post.py`、`export_baseline_status.py` 已改讀 `LegacyS33` |
 
@@ -86,58 +87,8 @@ Interface E 節有五組部署 GW 欄位。**每一組只有一種語義**；寫
 - Tokenomics 權威的量（每 GW 顆數、機架數、機架價、功率、每 GW 資本支出、NonNV 比例、產業部署路徑）只在 `TK_In` 頁鏡像；Tokenomics 升版時重抽快照、重建，Checks K3 列出下游仍用舊版的格數。
 - 本 repo 為公開 repo：不得放 Andy 的個人情境、先驗或校準紀錄。
 
-## 網頁版（展示層）
+## 網頁版（閱讀頁）
 
-- 線上版：https://yinchenchang.github.io/company-models/siliconomics/ （GitHub Pages，公司內可直接開啟；Andy 2026-10-30 要求，比照 AI 算力地圖〔原名 AI 投資地圖，Andy 2026-11-16 改稱〕）。
-- 產生：`python3 siliconomics/tools/build_html.py <輸出.html>`（讀 `model/CURRENT`）；`markets/invest_map/publish_pages.sh` 發布時自動產生，不在 repo 另存 HTML。數字全部取自重算後的 xlsx，程式不做計算；每格 title 標註來源儲存格。
-- Siliconomics 升版合併後，重跑 `publish_pages.sh` 即更新線上版。
-
-## 趨勢帶（網頁開頭的 5 張趨勢圖）
-
-規格：`docs/plan/nomics趨勢圖規格.md` v1.1（共用畫圖、寫檔、檢查程式在 `tools/trend_charts/`）；同時適用 `docs/plan/高不確定性預估工作原則.md`：實績與本庫基準分開畫，找不到「這一期是實績」的依據就標基準。v1.1（2026-12-04）：易讀第一、重點是趨勢；一張圖一列、與頁面內容欄同寬；每張圖有最多三行的摘要，口徑與限制放「詳細說明與限制」（預設折疊）；價格類用月頻。
-
-| 檔 | 用途 |
-|---|---|
-| `trend/build_trend.py` | 從現行基準活頁簿（`model/CURRENT`）、`trend/seed_actuals.csv` 與 `trend/data/*.csv` 產生趨勢活頁簿，並寫 `trend/CURRENT`；`--verify` 逐點對回來源儲存格或資料檔的列 |
-| `trend/seed_actuals.csv` | 實績點與出處（每列必有 repo 內的來源檔、工作表、儲存格；值與該儲存格不符即中止）。現有 7 列：NVIDIA 資料中心營收 FY26 Q1～FY27 Q3，取自 NVIDIA 個股模型 Q 頁第 5 列 |
-| `trend/data/` | 外部月資料與說明（`README.md` 寫來源、引用性質、取得日、限制；csv 每列有出處網址）。現有兩檔：韓國銀行積體電路出口物價月指數（官方統計）、TrendForce 月均固定交易價（媒體轉述的二手數字） |
-| `trend/<日期>_Siliconomics_Trend_v<基準版號>-t<序號>.xlsx` | 趨勢活頁簿（`Trend_Charts` 每張圖一列、`Trend` 每一點一列）；不含公式、不是基準，基準版號不因它而變 |
-| `trend/CURRENT` | 現行趨勢活頁簿檔名；`tools/build_html.py` 預設讀它 |
-
-五張圖與畫法：
-
-| 圖 | 內容 | 畫法 |
-|---|---|---|
-| S1（P） | 加速器顆數與 GPU／ASIC 組成 | GPU、ASIC 堆疊柱（標數字）＋本庫基準合計線（標數字）＋供給側原始顆數合計線（只標與基準不同的年份） |
-| S2（P） | CoWoS、HBM 需求 ÷ 供給 | 兩條線，每點標數字 |
-| S3（I） | 記憶體價格（月頻） | 同一個軸，單位「2025Q1＝1 的倍數」：韓國銀行積體電路出口物價月指數（實績、實線）、TrendForce DDR4 8Gb 與 NAND 128Gb MLC 月合約價（第三方參照，各自上色）＝當月原值 ÷ 2025 年 1–3 月平均；本庫 Path 頁季度價格路徑（基準、虛線，只標一般 DRAM 最高一季）。月序列各標最新一個月 |
-| S4（A） | NVIDIA 季度資料中心營收對層級隱含全年值 ÷ 4 | 公司實績為柱（標數字）、層級隱含值為虛線（每個會計年度標一次） |
-| S5（A） | 市場金額 | AI IT 資本支出與晶片金額為並排柱（左軸，每點標數字）；HBM 市場、晶圓前段設備為線（右軸，標 2026 與 2029 年） |
-
-固定做法：
-
-- 圖上每一點只來自基準活頁簿的儲存格、種子檔指向的 repo 內模型檔儲存格，或 `trend/data/` 資料檔的一列。「來源」欄是可重算的式子：`工作表!儲存格`、`工作表!儲存格 ÷ 4`（年度值平均分成四季）、`（儲存格＋…）× 儲存格`（平台顆數加總 × 基準係數）；後兩種標 Derived、備註寫算式。外部月資料寫成 `siliconomics/trend/data/<檔>.csv｜<序列鍵>｜<期間>｜÷2025Q1平均`。
-- `build_trend.py` 不放手打數字：摘要、讀數與圖說裡的數值都由儲存格值或資料檔的值格式化而來（`trend_svg.fmt`，四位有效數字）。
-- 摘要寫「這張圖看什麼、現在走勢如何、最重要的一個限制」，不放儲存格位址；上限 120 字（`build_trend.py` 與 `check_trend.py` [8] 都會擋），實際寫到 90 字以內，手機寬度（420px）才不會超過三行。
-- 圖卡的「單位」可寫完整口徑（共用程式 v1.1 把軸單位靠圖的左右邊緣放，不會被裁）。
-- S3 月頻（Andy 2026-12-04：頻率改為月；韓國銀行指數與 TrendForce 合約價兩條都畫）：三種單位（指數 2020＝100、美元、本庫路徑 2025Q1＝1）只有兩個軸，而且雙軸不能比水準，所以月序列一律換算成「2025 年 1–3 月平均＝1 的倍數」，與本庫 Path 頁季度路徑同軸。換算只有一步除法，標 Derived，各點備註寫算式、原值與原值的標記。韓國銀行指數含記憶體與系統晶片，不是純記憶體報價；TrendForce 是單一規格（DDR4 8Gb 是舊世代產品）、媒體轉述的二手數字；摘要與圖說都要寫明口徑不同。本庫季度路徑整條標基準（活頁簿沒有標示哪幾季是實績，而且指數是逐季連乘；日後 In 頁若加「實績截至」欄，再依該欄切分）。月資料放月底、季資料放季底；圖上月份寫成 YY-MM。缺月留空，不內插，不把季度值攤成月，不加移動平均。
-- 兩個外部來源的授權都不完全乾淨（見 `trend/data/README.md`）：韓國銀行統計是否屬可自由利用的公共資料未能確認；TrendForce 是付費資料庫、只從媒體報導取得。圖說保留這段限制與逐筆出處位置。
-- 由公式推得的輸出標 Derived，承重輸入的標記與低／高區間寫在各點備註。基準活頁簿只有輸入層的低／高（In 頁 D、F 欄），沒有輸出層的低／高值，所以除了直接等於輸入的點（S5 的 2025 年 HBM 市場）以外沒有色帶。
-- S5 的 2025 年 HBM 市場是市場規模估計（Micron、Yole），標基準並畫 In 頁的低／高，不當實績；實績只收公司財報、官方統計等已公布的數字。
-- 輸出層沒有低／高值時不在活頁簿外重算區間（規格第 3 節）：圖說寫明承重輸入是假設、未畫區間；讀數取自狀態未定的年份時，讀數說明標示該年狀態。
-- 圖卡的「內頁錨點」寫工作表名（例如 `#Units`），`build_html.py` 轉成對應分頁。
-
-更新流程：
-
-```bash
-# 基準升版（model/CURRENT 改指向新檔）時同一輪重產；NVIDIA 等公司公布新一季實績時，先在 seed_actuals.csv 加一列（指向已合併的模型檔儲存格）再重產
-# 每月：韓國銀行公布前一月出口物價（月中）、TrendForce 公布當月固定交易價（月底）後，在 trend/data/ 的 csv 各加一列（附出處網址）再重產
-python3 siliconomics/trend/build_trend.py --seq <序號>          # 檔名日期預設今天；序號與規格版次對齊（v1.0＝t1、v1.1＝t2），同一版次內重產覆寫同一檔
-python3 tools/trend_charts/check_trend.py siliconomics/trend/<新檔>.xlsx   # 須 0 ERROR
-python3 siliconomics/trend/build_trend.py --verify              # 逐點對回基準活頁簿、其他模型檔與 trend/data 月資料；須「不符 0」
-python3 siliconomics/tools/build_html.py <輸出.html>            # 目視（寬 1400 與 420 各看一次）：一張圖一列、數字標記不重疊、軸與單位都在、摘要不超過三行、詳細說明預設折疊、深色模式可讀
-```
-
-舊的趨勢活頁簿從 repo 移除（git 歷史可查）。發布前由未參與製作的代理逐點核對圖上數字與來源（規格第 5 節）。
-
-`tools/build_html.py` 的行為：預設讀 `trend/CURRENT`，檔不存在就不插入趨勢帶、不報錯；趨勢活頁簿有檢查 ERROR，或它記錄的基準活頁簿檔名不是本次建頁的 xlsx（基準已升版而趨勢活頁簿還沒重產），也不插入，並在 stderr 提示。`--trend <檔>` 指定趨勢活頁簿，`--no-trend` 不插入；不插入時輸出與加入趨勢帶之前逐位元組相同。
+- 線上版：https://yinchenchang.github.io/company-models/siliconomics/ （GitHub Pages，公司內可直接開啟）。
+- 五張 Nomics 閱讀頁（Tokenomics、Wattonomics、Siliconomics、Adoptonomics、Robonomics）由 `tools/nomics_pages/` 產生、核對與發布，見 `tools/nomics_pages/README.md`。本頁讀 `data/siliconomics_snapshot_v<版本>.json` 與 `data/baseline_status.json`（版本寫在 `tools/nomics_pages/siliconomics.py`）；本庫升版後要不要更新閱讀頁，照該 README「資料改了之後」。
+- 2026-12-16 以前的展示層（`tools/build_html.py`）與趨勢帶（`trend/build_trend.py`、趨勢活頁簿、`tools/trend_charts/`）已退場，程式在 git 歷史。`trend/data/` 的外部月資料（韓國銀行出口物價、TrendForce 固定交易價，來源與限制見其 README）保留，目前沒有程式讀它。

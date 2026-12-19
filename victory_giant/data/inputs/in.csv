@@ -27,11 +27,11 @@ pe_ttm,35.87,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,�
 fpe,14.84,x,Interested-party,,,https://stockanalysis.com/quote/she/300476/,,前瞻 P/E（stockanalysis，10-23）,—,source
 cons_feps,=px/fpe,RMB,Derived,,,stockanalysis 前瞻 P/E 14.84（2026-10-23）,,共識前瞻 12 月 EPS（10-23 股價 183.48 ÷ 當日前瞻 P/E）,共識前瞻 EPS 的直接數字：未找到,value
 cons_tp,388.3,RMB,Interested-party,,,https://stockanalysis.com/quote/she/300476/：8 位分析師平均 388.30（2026-10-23 擷取）,,市場共識目標價（賣方平均）,stockanalysis 9 月 27 日：7 位平均 416.68；高盛 550（09-03）、摩根大通 600 港元（06-11）,source
-tp_g,0.04,%,Assumed（Andy 可改）,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,tag
-tp_w_dcf,0.5,%,Assumed（Andy 可改）,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,tag
-fade_gA,=tp_g+0.02,%,Assumed（Andy 可改）,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,tag
-fade_gB,=tp_g,%,Assumed（Andy 可改）,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,tag
-fade_gC,=tp_g-0.02,%,Assumed（Andy 可改）,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,tag
+tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,PL 延伸期收斂基準（情境 B 的 FY2032 營收年增；FY2030 起資本支出率穩態更新用；v0.4 起不再用於 DCF，DCF 永續成長率見 M2 節 g_tv）,v0.4 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）,
+tp_w_dcf,0.5,%,Assumed,,,Andy 可改（2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
+fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法,,情境 A：FY2032 營收年增收斂目標（tp_g＋2pt）,FY2030 起由 FY2029 年增線性收斂,
+fade_gB,=tp_g,%,Assumed,,,同上,,情境 B：FY2032 營收年增收斂目標（＝tp_g）,—,
+fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目標（tp_g−2pt）,—,
 fade_mA,=PL!G13,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
 fade_mB,=(PL!G26+nim_avg)/2,%,Derived,,,PL 頁情境 B FY2029、In 頁 nim_avg,,情境 B：FY2032 淨利率收斂目標（情境 B FY2029 與十年平均的中點）,—,value
 fade_mC,=nim_avg,%,Derived,,,In 頁 nim_avg,,情境 C：FY2032 淨利率收斂目標（＝十年平均淨利率）,—,

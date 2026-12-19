@@ -1,0 +1,2753 @@
+[
+ {
+  "page": "Palantir",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 182.96,
+  "source": "stockanalysis.com 歷史頁 PLTR 收盤（2026-12-17 抓取）"
+ },
+ {
+  "page": "Palantir",
+  "fig": "橫幅",
+  "label": "模型現價（2026-12-11）",
+  "value": 179.830002,
+  "source": "Val!B5"
+ },
+ {
+  "page": "Palantir",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 67.835001959855,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 39.8502927677748,
+  "source": "Val!B8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "同業比較目標價",
+  "value": 95.8197111519352,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "現金流折現（股票薪酬加回，只作對照）",
+  "value": 50.3161711145742,
+  "source": "Val!B16"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "賣方平均目標價（08-31，Q3 財報前）",
+  "value": 191.68,
+  "source": "Val!B12"
+ },
+ {
+  "page": "Palantir",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "強力放空",
+  "source": "Val!B21"
+ },
+ {
+  "page": "Palantir",
+  "fig": "對帳",
+  "label": "FY2026–30 自由現金流合計（B）",
+  "value": 43897.7081133938,
+  "source": "Val!B20"
+ },
+ {
+  "page": "Palantir",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.6292358878451301,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 78.6613186056365,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 68.0795678768465,
+  "source": "Val!C11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 56.5195534800905,
+  "source": "Val!D11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 樂觀（A）",
+  "value": 51.6336964118155,
+  "source": "Val!B57"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 基準（B）",
+  "value": 39.69755838778,
+  "source": "Val!C57"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "現金流折現每股（目標時點） 保守（C）",
+  "value": 28.3723578837236,
+  "source": "Val!D57"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "同業比較每股 樂觀（A）",
+  "value": 105.688940799458,
+  "source": "Val!B83"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "同業比較每股 基準（B）",
+  "value": 96.461577365913,
+  "source": "Val!C83"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "同業比較每股 保守（C）",
+  "value": 84.6667490764573,
+  "source": "Val!D83"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "同業比較：相對倍數＝1（情境 B）",
+  "value": 27.5864390504221,
+  "source": "Val!C84"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "終值占企業價值（基準）",
+  "value": 0.590005508283225,
+  "source": "Val!C58"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.1210675,
+  "source": "Val!B44"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "β",
+  "value": 1.40535,
+  "source": "Val!B36"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "8 家同業中位股價營收比",
+  "value": 6.19255,
+  "source": "Val!B61"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "相對倍數（模型）",
+  "value": 3.49261399233404,
+  "source": "Val!B63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "成長比值上限說明",
+  "value": "觸及夾值：商業原始 1.85、政府原始 8.22 夾到 3.0",
+  "source": "Val!C86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "現價要成立的現金流倍數",
+  "value": 5.74759903654182,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2026–28 營收年複合成長：模型",
+  "value": 0.350910159164562,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2026–28 營收年複合成長：現價隱含",
+  "value": 2.23869237905982,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2028 營收：模型",
+  "value": 15533.568616376,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2028 營收：現價隱含",
+  "value": 89280.724013539,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "現行股價營收比",
+  "value": 63.8606551618802,
+  "source": "RevDCF!B20"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "現行倍數 ÷ 同業中位",
+  "value": 10.3124973010925,
+  "source": "RevDCF!B22"
+ },
+ {
+  "page": "Palantir",
+  "fig": "估值",
+  "label": "現行相對倍數（最新收盤）",
+  "value": 10.491989574731162,
+  "source": "本頁計算：RevDCF!B22 × 最新收盤 ÷ 模型現價"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2027 每客戶工作負載成長（基準）",
+  "value": 0.32,
+  "source": "Recon!B32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表4",
+  "label": "FY2027 每客戶工作負載成長（現價成立要）",
+  "value": 1.67516357421875,
+  "source": "Recon!C32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "兩法落差：股票薪酬（情境 B）",
+  "value": 10.4229368702462,
+  "source": "Recon!C22"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表2",
+  "label": "兩法落差：倍數與成長假設差（情境 B）",
+  "value": 46.3410821078869,
+  "source": "Recon!C24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2023",
+  "value": 2225.012,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2024",
+  "value": 2865.507,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2025",
+  "value": 4475.446,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2026",
+  "value": 8511.73913,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2027",
+  "value": 11724.7532134,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2028",
+  "value": 15533.568616376,
+  "source": "PL!H25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2029",
+  "value": 19722.8832138839,
+  "source": "PL!I25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2030",
+  "value": 23921.8965693449,
+  "source": "PL!J25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2031",
+  "value": 27636.0738448623,
+  "source": "PL!K25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2032",
+  "value": 30329.6759595019,
+  "source": "PL!L25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2023",
+  "value": 119.966,
+  "source": "PL!C30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2024",
+  "value": 310.403,
+  "source": "PL!D30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2025",
+  "value": 1414.015,
+  "source": "PL!E30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2026",
+  "value": 3985.07493469,
+  "source": "PL!F30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2027",
+  "value": 5490.16195635852,
+  "source": "PL!G30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2028",
+  "value": 7273.63878926386,
+  "source": "PL!H30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2029",
+  "value": 9234.37392604135,
+  "source": "PL!I30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2030",
+  "value": 11198.5826691787,
+  "source": "PL!J30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2031",
+  "value": 12935.2642432618,
+  "source": "PL!K30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益 FY2032",
+  "value": 14194.8868987239,
+  "source": "PL!L30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2023",
+  "value": 0.05391701258240404,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2024",
+  "value": 0.10832393709036482,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2025",
+  "value": 0.31594951653980413,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2026",
+  "value": 0.46818574604153784,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2027",
+  "value": 0.46825394585567204,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2028",
+  "value": 0.46825291527638735,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2029",
+  "value": 0.46820608457189583,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2030",
+  "value": 0.4681310546058169,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2031",
+  "value": 0.468057232582136,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "GAAP 營業利益率 FY2032",
+  "value": 0.4680197347864122,
+  "source": "本頁計算：PL 營業利益 ÷ 合併營收"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2023",
+  "value": 1222.215,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2024",
+  "value": 1569.605,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2025",
+  "value": 2402.287,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2026",
+  "value": 4254.076,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2027",
+  "value": 5615.38032,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2028",
+  "value": 7142.76376704,
+  "source": "PL!H23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2029",
+  "value": 8742.74285085696,
+  "source": "PL!I23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2030",
+  "value": 10281.4655926078,
+  "source": "PL!J23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2031",
+  "value": 11597.4931884616,
+  "source": "PL!K23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Government FY2032",
+  "value": 12525.2926435385,
+  "source": "PL!L23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2023",
+  "value": 1002.797,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2024",
+  "value": 1295.902,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2025",
+  "value": 2073.159,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2026",
+  "value": 4257.66313,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2027",
+  "value": 6109.3728934,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2028",
+  "value": 8390.804849336,
+  "source": "PL!H24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2029",
+  "value": 10980.1403630269,
+  "source": "PL!I24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2030",
+  "value": 13640.4309767371,
+  "source": "PL!J24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2031",
+  "value": 16038.5806564007,
+  "source": "PL!K24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "Commercial FY2032",
+  "value": 17804.3833159634,
+  "source": "PL!L24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2026 營收年增",
+  "value": 0.901875060049881,
+  "source": "本頁計算：PL!F25 ÷ PL!E25 − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2025 營收年增",
+  "value": 0.5618339093221547,
+  "source": "本頁計算：PL!E25 ÷ PL!D25 − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2026–FY2032 營收年複合成長（基準）",
+  "value": 0.23587603516859312,
+  "source": "本頁計算：(PL!L25 ÷ PL!F25)^(1/6) − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2026 政府營收占比",
+  "value": 0.4997892833682275,
+  "source": "本頁計算：PL!F23 ÷ PL!F25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "自由現金流 FY2026",
+  "value": 4883.41180475759,
+  "source": "CF!F23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "自由現金流 FY2027",
+  "value": 6550.87984187836,
+  "source": "CF!G23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "自由現金流 FY2028",
+  "value": 8595.36603714641,
+  "source": "CF!H23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "稀釋股數",
+  "value": 2588.18358123649,
+  "source": "Val!B31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "市值（最新收盤）",
+  "value": 473534.06802302826,
+  "source": "本頁計算：最新收盤 × Val!B31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "市值 ÷ FY2026 自由現金流",
+  "value": 96.96787552540518,
+  "source": "本頁計算：市值 ÷ CF!F23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "股票薪酬占營收（2026 前三季）",
+  "value": 0.1336,
+  "source": "Q!C160"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業客戶數 FY2026",
+  "value": 720.3,
+  "source": "Seg!F26"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業客戶數 FY2032",
+  "value": 1451.18041063632,
+  "source": "Seg!L26"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "每客戶年營收 FY2026",
+  "value": 4.89212827988338,
+  "source": "Seg!F27"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "每客戶年營收 FY2032",
+  "value": 11.2189366985281,
+  "source": "Seg!L27"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 營收 模型 B",
+  "value": 8511.73913,
+  "source": "Recon!D6"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 營收 共識",
+  "value": 8220.0,
+  "source": "Recon!F6"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 營收 差距",
+  "value": 0.0354913783454991,
+  "source": "Recon!G6"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 營收 模型 B",
+  "value": 11724.7532134,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 營收 共識",
+  "value": 12360.0,
+  "source": "Recon!F7"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 營收 差距",
+  "value": -0.0513953710841425,
+  "source": "Recon!G7"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 每股盈餘 模型 B",
+  "value": 1.6945995242255,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 每股盈餘 共識",
+  "value": 1.62,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 每股盈餘 差距",
+  "value": 0.0460490890280836,
+  "source": "Recon!G8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘 模型 B",
+  "value": 2.18047526638383,
+  "source": "Recon!D9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘 共識",
+  "value": 2.36,
+  "source": "Recon!F9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2027 每股盈餘 差距",
+  "value": -0.0760698023797345,
+  "source": "Recon!G9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "賣方共識 FY2027 營收年增",
+  "value": 0.4521121725214339,
+  "source": "本頁計算：Recon!F7 ÷ PL!F25 − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "2026Q4 營收 模型",
+  "value": 2630.28113,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "2026Q4 營收 指引低",
+  "value": 2649.0,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 營收 模型",
+  "value": 8511.73913,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 營收 指引低",
+  "value": 8530.0,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 美國商業營收 模型",
+  "value": 3523.8,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表8",
+  "label": "FY2026 美國商業營收 指引低",
+  "value": 3559.0,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整，兩源）：低",
+  "value": 67.8591628681951,
+  "source": "Sens!D4"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整，兩源）：低",
+  "value": 0.000356171705492292,
+  "source": "Sens!E4"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整，兩源）：高",
+  "value": 67.8109113739968,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整，兩源）：高",
+  "value": -0.000355135035927989,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 70.1394787842861,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0339717956490206,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 66.0323866961265,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0265735271120843,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：債務信用利差：低",
+  "value": 67.835001959855,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：債務信用利差：低",
+  "value": 0.0,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：債務信用利差：高",
+  "value": 67.835001959855,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：債務信用利差：高",
+  "value": 0.0,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：低",
+  "value": 69.643951755926,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：低",
+  "value": 0.0266669085841782,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：高",
+  "value": 66.3136286282982,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：高",
+  "value": -0.0224275563883251,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：低",
+  "value": 67.7338241409841,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.00149152820738141,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：高",
+  "value": 67.9361797787258,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.00149152820738019,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 68.8384222385058,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.014792072671342,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：終值方法：高",
+  "value": 70.5497941584274,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值方法：高",
+  "value": 0.0400205221513672,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：長期有效稅率：低",
+  "value": 68.9557256260833,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期有效稅率：低",
+  "value": 0.016521318402726,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：長期有效稅率：高",
+  "value": 67.0878528490361,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期有效稅率：高",
+  "value": -0.0110142122684843,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：現金與公債收益率：低",
+  "value": 67.835001959855,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與公債收益率：低",
+  "value": 0.0,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：現金與公債收益率：高",
+  "value": 67.835001959855,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現金與公債收益率：高",
+  "value": 0.0,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 美國商業營收季增：低",
+  "value": 67.1403453180972,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 美國商業營收季增：低",
+  "value": -0.0102403865510152,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 美國商業營收季增：高",
+  "value": 68.5296315800205,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 美國商業營收季增：高",
+  "value": 0.0102399882081023,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 國際商業營收季增：低",
+  "value": 67.7775179552368,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 國際商業營收季增：低",
+  "value": -0.000847409198163063,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 國際商業營收季增：高",
+  "value": 67.8924877335919,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 國際商業營收季增：高",
+  "value": 0.000847435277895769,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 政府營收季增：低",
+  "value": 67.4278302588432,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 政府營收季增：低",
+  "value": -0.00600238356671323,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 政府營收季增：高",
+  "value": 68.2421736608667,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 政府營收季增：高",
+  "value": 0.00600238356671201,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 美國商業客戶數季增：低",
+  "value": 67.8392224917529,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 美國商業客戶數季增：低",
+  "value": 6.22176129723151e-05,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：2026Q4 美國商業客戶數季增：高",
+  "value": 67.8321882719231,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026Q4 美國商業客戶數季增：高",
+  "value": -4.14784086474329e-05,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 國際商業營收年增：低",
+  "value": 67.4316142736468,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 國際商業營收年增：低",
+  "value": -0.00594660093688681,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 國際商業營收年增：高",
+  "value": 68.2095002771674,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 國際商業營收年增：高",
+  "value": 0.00552072391085101,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 美國商業客戶數年增：低",
+  "value": 67.455013116128,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 美國商業客戶數年增：低",
+  "value": -0.00560166334117407,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 美國商業客戶數年增：高",
+  "value": 68.4328868376529,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 美國商業客戶數年增：高",
+  "value": 0.00881381087232436,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 每客戶工作負載乘數成長：低",
+  "value": 67.1028211197601,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 每客戶工作負載乘數成長：低",
+  "value": -0.0107935552287329,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 每客戶工作負載乘數成長：高",
+  "value": 68.6242160064889,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 每客戶工作負載乘數成長：高",
+  "value": 0.0116343189184391,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 單價變動：低",
+  "value": 67.4397089983403,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 單價變動：低",
+  "value": -0.00582727132150207,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 單價變動：高",
+  "value": 68.2453775085861,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 單價變動：高",
+  "value": 0.0060496135752155,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 政府營收年增：低",
+  "value": 67.3362755085753,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 政府營收年增：低",
+  "value": -0.00735205184448651,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 政府營收年增：高",
+  "value": 68.3710900753305,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 政府營收年增：高",
+  "value": 0.00790282450043667,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 國際商業營收年增：低",
+  "value": 67.7617067283472,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 國際商業營收年增：低",
+  "value": -0.00108049280445455,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 國際商業營收年增：高",
+  "value": 67.9139914816142,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 國際商業營收年增：高",
+  "value": 0.00116443605037353,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：尾端事件：FY2028 政府營收一次性減少比例：低",
+  "value": 65.9368102754665,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：尾端事件：FY2028 政府營收一次性減少比例：低",
+  "value": -0.0279824814556923,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：軟體公司向模型商購買的市場價：低",
+  "value": 67.9675802555047,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：軟體公司向模型商購買的市場價：低",
+  "value": 0.00195442311224769,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：軟體公司向模型商購買的市場價：高",
+  "value": 67.6872833434287,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：軟體公司向模型商購買的市場價：高",
+  "value": -0.00217761645402048,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：代理任務 token ÷ 一般聊天 token：低",
+  "value": 67.9495374088232,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理任務 token ÷ 一般聊天 token：低",
+  "value": 0.00168844174333471,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：代理任務 token ÷ 一般聊天 token：高",
+  "value": 67.3918461105762,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理任務 token ÷ 一般聊天 token：高",
+  "value": -0.00653284936206022,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 每位美國商業客戶每年 AIP 任務數：低",
+  "value": 67.953176852996,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 每位美國商業客戶每年 AIP 任務數：低",
+  "value": 0.00174209316321594,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 每位美國商業客戶每年 AIP 任務數：高",
+  "value": 67.3918461105762,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 每位美國商業客戶每年 AIP 任務數：高",
+  "value": -0.00653284936206022,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價年變動：低",
+  "value": 68.2847831464716,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價年變動：低",
+  "value": 0.00663051778022772,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價年變動：高",
+  "value": 67.475021478757,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價年變動：高",
+  "value": -0.00530670701993974,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：Government contribution 率：低",
+  "value": 66.9946414925565,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Government contribution 率：低",
+  "value": -0.0123883016587193,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：Government contribution 率：高",
+  "value": 68.48640563569,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Government contribution 率：高",
+  "value": 0.00960276637451152,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：Commercial contribution 率：低",
+  "value": 66.4726109405748,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Commercial contribution 率：低",
+  "value": -0.020083894448569,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：Commercial contribution 率：高",
+  "value": 68.7319658647543,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Commercial contribution 率：高",
+  "value": 0.0132227298442498,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：未分攤成本率：低",
+  "value": 68.9043076442398,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：未分攤成本率：低",
+  "value": 0.015763332402019,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：未分攤成本率：高",
+  "value": 66.5541852609765,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：未分攤成本率：高",
+  "value": -0.0188813541958248,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：FY2032 未分攤成本率相對前三季水準的變動：低",
+  "value": 70.0825691911968,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2032 未分攤成本率相對前三季水準的變動：低",
+  "value": 0.0331328542257863,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷占營收：低",
+  "value": 67.8213695515908,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷占營收：低",
+  "value": -0.000200964220097632,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷占營收：高",
+  "value": 67.8797941584372,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷占營收：高",
+  "value": 0.000660311008890746,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：低",
+  "value": 67.8564243156987,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：低",
+  "value": 0.000315800917296105,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收：高",
+  "value": 67.7785248399035,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收：高",
+  "value": -0.0008325660546884,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：營運資金與其他調整 ÷ 營收年增量：低",
+  "value": 67.6596329113742,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金與其他調整 ÷ 營收年增量：低",
+  "value": -0.00258522950415141,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：營運資金與其他調整 ÷ 營收年增量：高",
+  "value": 68.0805186277281,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金與其他調整 ÷ 營收年增量：高",
+  "value": 0.003619321305812,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收：低",
+  "value": 67.835001959855,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收：低",
+  "value": 0.0,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收：高",
+  "value": 67.835001959855,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收：高",
+  "value": 0.0,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：低",
+  "value": 79.0288856366871,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
+  "value": 0.165016338961067,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：高",
+  "value": 56.6411182830229,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
+  "value": -0.165016338961067,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：成長調整指數 θ：高",
+  "value": 93.3337624517225,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成長調整指數 θ：高",
+  "value": 0.37589385649252,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：成長比值上限：低",
+  "value": 67.835001959855,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成長比值上限：低",
+  "value": 0.0,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：成長比值上限：高",
+  "value": 67.835001959855,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成長比值上限：高",
+  "value": 0.0,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PS 讀數（整體 json ps_only）：低",
+  "value": 42.5099936409437,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PS 讀數（整體 json ps_only）：低",
+  "value": -0.373332462404862,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PSG 讀數（整體 json psg_only）：高",
+  "value": 121.525671190598,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PSG 讀數（整體 json psg_only）：高",
+  "value": 0.791489167532085,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取共用庫敏感度低值（sens.low）：低",
+  "value": 39.2327129116589,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取共用庫敏感度低值（sens.low）：低",
+  "value": -0.421644994793735,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取共用庫敏感度高值（sens.high）：高",
+  "value": 176.147016678679,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取共用庫敏感度高值（sens.high）：高",
+  "value": 1.59669804067999,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（各同業 <同業>.csv 最近一季值；取代現價日口徑）：高",
+  "value": 92.3908634816083,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（各同業 <同業>.csv 最近一季值；取代現價日口徑）：高",
+  "value": 0.361993967897068,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：token 價格每年降 30% 且客戶要求分享節省（FY2027 單價變動三情境各再",
+  "value": 66.3804966183956,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：token 價格每年降 30% 且客戶要求分享節省（FY2027 單價變動三情境各再",
+  "value": -0.021441811740791,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖1",
+  "label": "敏感度：模型組合路由到便宜模型：token 價格取 Luna 層、同時每客戶任務數加倍（便宜模型使任務變多）",
+  "value": 67.9524399347281,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合路由到便宜模型：token 價格取 Luna 層、同時每客戶任務數加倍（便宜模型使任務變多）",
+  "value": 0.0017312297704748,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "相對倍數共用庫高值",
+  "value": 11.38476131574338,
+  "source": "In!F84"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "相對倍數高值對應的股價營收比",
+  "value": 70.50070368580666,
+  "source": "本頁計算：In!F84 × Val!B61"
+ },
+ {
+  "page": "Palantir",
+  "fig": "命題",
+  "label": "FY2032 營收年增（基準）",
+  "value": 0.0974668880160181,
+  "source": "本頁計算：PL!L25 ÷ PL!K25 − 1"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2023",
+  "value": 2225.012,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2024",
+  "value": 2865.507,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2025",
+  "value": 4475.446,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2026",
+  "value": 8511.73913,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2027",
+  "value": 11724.7532134,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2028",
+  "value": 15533.568616376,
+  "source": "PL!H25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2029",
+  "value": 19722.8832138839,
+  "source": "PL!I25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "合併營收 FY2030",
+  "value": 23921.8965693449,
+  "source": "PL!J25"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 431.105,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 565.99,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 789.177,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 1296.545816099,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 1797.2984283765,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 2395.89195603839,
+  "source": "PL!H31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 3059.16256647543,
+  "source": "PL!I31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 3728.2564936262,
+  "source": "PL!J31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 1793.907,
+  "source": "PL!C32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 2299.517,
+  "source": "PL!D32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 3686.269,
+  "source": "PL!E32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 7215.193313901,
+  "source": "PL!F32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 9927.4547850235,
+  "source": "PL!G32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 13137.6766603376,
+  "source": "PL!H32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 16663.7206474085,
+  "source": "PL!I32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 20193.6400757187,
+  "source": "PL!J32"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2023",
+  "value": 1673.941,
+  "source": "PL!C33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2024",
+  "value": 1989.114,
+  "source": "PL!D33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2025",
+  "value": 2272.254,
+  "source": "PL!E33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2026",
+  "value": 3230.118379211,
+  "source": "PL!F33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2027",
+  "value": 4437.29282866498,
+  "source": "PL!G33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2028",
+  "value": 5864.03787107375,
+  "source": "PL!H33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2029",
+  "value": 7429.34672136713,
+  "source": "PL!I33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業費用（殘差） FY2030",
+  "value": 8995.05740653999,
+  "source": "PL!J33"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2023",
+  "value": 119.966,
+  "source": "PL!C30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2024",
+  "value": 310.403,
+  "source": "PL!D30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2025",
+  "value": 1414.015,
+  "source": "PL!E30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2026",
+  "value": 3985.07493469,
+  "source": "PL!F30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2027",
+  "value": 5490.16195635852,
+  "source": "PL!G30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2028",
+  "value": 7273.63878926386,
+  "source": "PL!H30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2029",
+  "value": 9234.37392604135,
+  "source": "PL!I30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "營業利益（GAAP） FY2030",
+  "value": 11198.5826691787,
+  "source": "PL!J30"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2023",
+  "value": 117.125,
+  "source": "PL!C34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2024",
+  "value": 178.77,
+  "source": "PL!D34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2025",
+  "value": 243.353,
+  "source": "PL!E34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2026",
+  "value": 459.51339625,
+  "source": "PL!F34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2027",
+  "value": 425.425343166516,
+  "source": "PL!G34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2028",
+  "value": 654.706137632258,
+  "source": "PL!H34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2029",
+  "value": 955.543948932383,
+  "source": "PL!I34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "其他收入（淨額） FY2030",
+  "value": 1334.3218337849,
+  "source": "PL!J34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 237.091,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 489.173,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 1657.368,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 4444.58833094,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 5915.58729952503,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 7928.34492689611,
+  "source": "PL!H35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 10189.9178749737,
+  "source": "PL!I35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 12532.9045029636,
+  "source": "PL!J35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 19.716,
+  "source": "PL!C37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 21.255,
+  "source": "PL!D37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 22.724,
+  "source": "PL!E37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 58.653665568408,
+  "source": "PL!F37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 272.117015778151,
+  "source": "PL!G37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 624.753580239414,
+  "source": "PL!H37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 1137.19483484707,
+  "source": "PL!I37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 1809.75141022795,
+  "source": "PL!J37"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2023",
+  "value": 217.375,
+  "source": "PL!C38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2024",
+  "value": 467.918,
+  "source": "PL!D38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2025",
+  "value": 1634.644,
+  "source": "PL!E38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2026",
+  "value": 4385.93466537159,
+  "source": "PL!F38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2027",
+  "value": 5643.47028374688,
+  "source": "PL!G38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2028",
+  "value": 7303.5913466567,
+  "source": "PL!H38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2029",
+  "value": 9052.72304012667,
+  "source": "PL!I38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "淨利 FY2030",
+  "value": 10723.1530927357,
+  "source": "PL!J38"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2023",
+  "value": 0.09,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": 0.19,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": 0.63,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 1.6945995242255,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 2.18047526638383,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 2.82189849267472,
+  "source": "PL!H40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 3.49771287699839,
+  "source": "PL!I40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 4.14311920161891,
+  "source": "PL!J40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2026",
+  "value": 3523.8,
+  "source": "Seg!F28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2027",
+  "value": 5243.4144,
+  "source": "Seg!G28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2028",
+  "value": 7386.292996992,
+  "source": "Seg!H28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2029",
+  "value": 9834.99685135479,
+  "source": "Seg!I28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2030",
+  "value": 12357.8702436643,
+  "source": "Seg!J28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2031",
+  "value": 14627.7638500206,
+  "source": "Seg!K28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "美國商業營收 FY2032",
+  "value": 16280.7011650729,
+  "source": "Seg!L28"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2026",
+  "value": 733.86313,
+  "source": "Seg!F29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2027",
+  "value": 865.9584934,
+  "source": "Seg!G29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2028",
+  "value": 1004.511852344,
+  "source": "Seg!H29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2029",
+  "value": 1145.14351167216,
+  "source": "Seg!I29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2030",
+  "value": 1282.56073307282,
+  "source": "Seg!J29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2031",
+  "value": 1410.8168063801,
+  "source": "Seg!K29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "國際商業營收 FY2032",
+  "value": 1523.68215089051,
+  "source": "Seg!L29"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2026",
+  "value": 4254.076,
+  "source": "Seg!F31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2027",
+  "value": 5615.38032,
+  "source": "Seg!G31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2028",
+  "value": 7142.76376704,
+  "source": "Seg!H31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2029",
+  "value": 8742.74285085696,
+  "source": "Seg!I31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2030",
+  "value": 10281.4655926078,
+  "source": "Seg!J31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2031",
+  "value": 11597.4931884616,
+  "source": "Seg!K31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖6",
+  "label": "政府營收 FY2032",
+  "value": 12525.2926435385,
+  "source": "Seg!L31"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2027",
+  "value": 1604.91902816842,
+  "source": "Seg!G63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2028",
+  "value": 2183.8548514742,
+  "source": "Seg!H63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2029",
+  "value": 2632.48985991182,
+  "source": "Seg!I63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2030",
+  "value": 2728.31440555406,
+  "source": "Seg!J63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2031",
+  "value": 2278.00656271317,
+  "source": "Seg!K63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 A FY2032",
+  "value": 1233.64762765064,
+  "source": "Seg!L63"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2027",
+  "value": 1003.23588602432,
+  "source": "Seg!G40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2028",
+  "value": 1221.36869322767,
+  "source": "Seg!H40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2029",
+  "value": 1359.255381783,
+  "source": "Seg!I40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2030",
+  "value": 1356.07209254553,
+  "source": "Seg!J40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2031",
+  "value": 1167.17948675554,
+  "source": "Seg!K40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 B FY2032",
+  "value": 785.160288360287,
+  "source": "Seg!L40"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2027",
+  "value": 266.893678834648,
+  "source": "Seg!G86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2028",
+  "value": 295.480200226771,
+  "source": "Seg!H86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2029",
+  "value": 321.794382034997,
+  "source": "Seg!I86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2030",
+  "value": 345.639504561485,
+  "source": "Seg!J86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2031",
+  "value": 367.286657357411,
+  "source": "Seg!K86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "AI 淨效果 C FY2032",
+  "value": 387.364935572038,
+  "source": "Seg!L86"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "FY2028 AI 增量（基準）",
+  "value": 1668.664198656,
+  "source": "Seg!H34"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "FY2028 單價侵蝕（基準）",
+  "value": -417.166049664,
+  "source": "Seg!H35"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "FY2028 增量推論成本（基準）",
+  "value": 30.129455764328,
+  "source": "Seg!H39"
+ },
+ {
+  "page": "Palantir",
+  "fig": "圖7",
+  "label": "FY2028 損益兩平工作負載成長",
+  "value": 0.0729112409641784,
+  "source": "Seg!H41"
+ },
+ {
+  "page": "Palantir",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 111.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

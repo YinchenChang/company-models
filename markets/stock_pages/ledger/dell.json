@@ -1,0 +1,2795 @@
+[
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 300.799988,
+  "source": "In!E66"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B66"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 214.828558915797,
+  "source": "Val!B39"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.285809283623386,
+  "source": "Val!B42"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B49"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 246.941603714595,
+  "source": "Val!B24"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 182.715514116999,
+  "source": "Val!B154"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 248.04861937076,
+  "source": "Val!B35"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 593.0,
+  "source": "Val!B41"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis：29 位分析師平均 593（中位數 600、最高 735、最低 480），2026-10-21；MarketScreener 29 位 593",
+  "source": "Val!E41"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E77"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E73"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E74"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E75"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 338.874061808636,
+  "source": "Val!B21"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 216.415730385017,
+  "source": "Val!C21"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 185.357599897479,
+  "source": "Val!D21"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.113974382471513,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 0.736611695644604,
+  "source": "Val!B153"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 9.06132629758335,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 27.3744274540599,
+  "source": "Val!B34"
+ },
+ {
+  "page": "Dell",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 203.761798291938,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Dell",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0515143828162832,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Dell",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.322600377590646,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Dell",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Dell",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Dell",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 225.599991,
+  "source": "本頁計算：In!E66 × 0.75"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 150.399994,
+  "source": "本頁計算：In!E66 × 0.5"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收（情境 B） FY2026",
+  "value": 24.683,
+  "source": "PL!C21"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收（情境 B） FY2027",
+  "value": 74.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收（情境 B） FY2028",
+  "value": 89.6183981076996,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收（情境 B） FY2029",
+  "value": 86.0753102339551,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收（情境 B） FY2030",
+  "value": 78.4206193682574,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 113.538,
+  "source": "PL!C19"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 192.0,
+  "source": "PL!D19"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 208.3226285077,
+  "source": "PL!E19"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 208.163248392955,
+  "source": "PL!F19"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2030",
+  "value": 204.359044057307,
+  "source": "PL!G19"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 10.3,
+  "source": "PL!C29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 25.5,
+  "source": "PL!D29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 26.2967696712812,
+  "source": "PL!E29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 26.0630621591818,
+  "source": "PL!F29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2030",
+  "value": 26.5390057137126,
+  "source": "PL!G29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2026",
+  "value": 0.0875830118550617,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2027",
+  "value": 0.114193451041667,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2028",
+  "value": 0.105791660195439,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2029",
+  "value": 0.101783784428362,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "營業利益率（情境 B） FY2030",
+  "value": 0.102404662536416,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器 ÷ 營收 FY2026（基準）",
+  "value": 0.21739858021103067,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器 ÷ 營收 FY2027（基準）",
+  "value": 0.3854166666666667,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器 ÷ 營收 FY2028（基準）",
+  "value": 0.430190415461214,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器 ÷ 營收 FY2029（基準）",
+  "value": 0.4134990729558013,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器 ÷ 營收 FY2030（基準）",
+  "value": 0.3837394118278732,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "AI 伺服器營收 FY2029 ÷ FY2027 − 1（基準）",
+  "value": 0.16317986802642026,
+  "source": "本頁計算：PL 摘要 FY2029 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "現價 ÷ FY2028 每股盈餘（基準）",
+  "value": 11.438666868976867,
+  "source": "本頁計算：In!E66 ÷ PL 摘要 EPS FY2028"
+ },
+ {
+  "page": "Dell",
+  "fig": "表1",
+  "label": "基準每股盈餘 FY2029 ÷ FY2027 − 1",
+  "value": 0.022080868987521596,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（低案）（相對基準）",
+  "value": -0.124482450670507,
+  "source": "Sens!B826"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（低案） 的目標價",
+  "value": 188.0861734279452,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B826）"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（低案）（相對基準）",
+  "value": -0.0899188073541296,
+  "source": "Sens!B828"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（低案） 的目標價",
+  "value": 195.51143111248217,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!B828）"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（高案）（相對基準）",
+  "value": 0.101678770461431,
+  "source": "Sens!C826"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（高案） 的目標價",
+  "value": 236.67206264635635,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C826）"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（高案）（相對基準）",
+  "value": 0.0899188073541268,
+  "source": "Sens!C828"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（高案） 的目標價",
+  "value": 234.14568671911124,
+  "source": "本頁計算：Val!B39 ×（1 ＋ Sens!C828）"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 227.394540962452,
+  "source": "Sens!C747"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 204.310886649339,
+  "source": "Sens!E747"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 247.4951115426775,
+  "source": "本頁計算：In!E77 × Val!B24 ＋（1 − 權重）× Val!B35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.28580928362338565,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.32260037759064675,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（低案） 上檔",
+  "value": -0.3747134942440715,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（低案） 上檔",
+  "value": -0.35002846106336216,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：Dell 份額（高案） 上檔",
+  "value": -0.2131912497072428,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "營運單項：AI 伺服器營益率變動（高案） 上檔",
+  "value": -0.22159010618341102,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.24403407568469715,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.17721036763246978,
+  "source": "本頁計算：目標價 ÷ In!E66 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.7603406315844112,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 210.383700131857,
+  "source": "Val!B15"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 139.488156187912,
+  "source": "Val!C15"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 121.507484483517,
+  "source": "Val!D15"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.594427161259137,
+  "source": "Val!B22"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.552050962243143,
+  "source": "Val!C22"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.526828605307841,
+  "source": "Val!D22"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": 0.1265760482963716,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.2805327825178735,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.3837845502258498,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.17905048681519553,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "Hewlett Packard Enterprise",
+  "source": "Val!A28"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 9.06132629758335,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "Super Micro Computer（美超微）",
+  "source": "Val!A29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 4.62522161505768,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Lenovo（聯想）",
+  "source": "Val!A30"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 6.24333113338473,
+  "source": "Val!C30"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "HP Inc.",
+  "source": "Val!A31"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 9.50271666884661,
+  "source": "Val!C31"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業 32",
+  "value": "NetApp",
+  "source": "Val!A32"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業前瞻本益比 32",
+  "value": 16.5211611678578,
+  "source": "Val!C32"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D28"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 7.4035,
+  "source": "Val!B147"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 10.05075,
+  "source": "Val!B149"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B148"
+ },
+ {
+  "page": "Dell",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 0.7366116956446036,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "AI 部署 低案",
+  "value": -0.0886705277053976,
+  "source": "Sens!B825"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "AI 部署 高案",
+  "value": 0.088685243652264,
+  "source": "Sens!C825"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "Dell 份額 低案",
+  "value": -0.124482450670507,
+  "source": "Sens!B826"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "Dell 份額 高案",
+  "value": 0.101678770461431,
+  "source": "Sens!C826"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "每顆系統價值 低案",
+  "value": -0.0115352677663965,
+  "source": "Sens!B827"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "每顆系統價值 高案",
+  "value": -0.019806652910508,
+  "source": "Sens!C827"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "AI 伺服器營益率變動 低案",
+  "value": -0.0899188073541296,
+  "source": "Sens!B828"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "AI 伺服器營益率變動 高案",
+  "value": 0.0899188073541268,
+  "source": "Sens!C828"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "非 AI ISG 營益率 低案",
+  "value": -0.0530644815367076,
+  "source": "Sens!B829"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "非 AI ISG 營益率 高案",
+  "value": 0.0530644815367094,
+  "source": "Sens!C829"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "CSG營益率 低案",
+  "value": -0.0294005376590429,
+  "source": "Sens!B830"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "CSG營益率 高案",
+  "value": 0.02940053765904,
+  "source": "Sens!C830"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "傳統伺服器成長 低案",
+  "value": -0.0503924069682281,
+  "source": "Sens!B831"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "傳統伺服器成長 高案",
+  "value": 0.0438237605345679,
+  "source": "Sens!C831"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "儲存成長 低案",
+  "value": -0.0225920921928268,
+  "source": "Sens!B832"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "儲存成長 高案",
+  "value": 0.018551201732351,
+  "source": "Sens!C832"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "PC 成長 低案",
+  "value": -0.0411093669424667,
+  "source": "Sens!B833"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "PC 成長 高案",
+  "value": 0.0219860726819263,
+  "source": "Sens!C833"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 低案",
+  "value": -0.0283505934591314,
+  "source": "Sens!B834"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "淨利 ÷ 營業利益 高案",
+  "value": 0.0170103560754811,
+  "source": "Sens!C834"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "股數年變動 低案",
+  "value": 0.0158987606365266,
+  "source": "Sens!B835"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "股數年變動 高案",
+  "value": -0.0149870815181876,
+  "source": "Sens!C835"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 低案",
+  "value": 0.0584930705213218,
+  "source": "Sens!B836"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "折現率低／高一個百分點 高案",
+  "value": -0.0489584453740162,
+  "source": "Sens!C836"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "β取低／高 低案",
+  "value": 0.0794984819362012,
+  "source": "Sens!B837"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "β取低／高 高案",
+  "value": -0.0612731688572465,
+  "source": "Sens!C837"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 低案",
+  "value": 0.0688506768505042,
+  "source": "Sens!B838"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "股權風險溢酬 4%／6% 高案",
+  "value": -0.05474735084555,
+  "source": "Sens!C838"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.00346682881062688,
+  "source": "Sens!B839"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.00346682881062699,
+  "source": "Sens!C839"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "永續期新投資報酬率高於折現率 高案",
+  "value": 0.0388989660689778,
+  "source": "Sens!C840"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.0383182262354058,
+  "source": "Sens!B841"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.0383182262354059,
+  "source": "Sens!C841"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.0784967829075787,
+  "source": "Sens!B842"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0329063618416255,
+  "source": "Sens!C842"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.0107701090679136,
+  "source": "Sens!B843"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.137109265439488,
+  "source": "Sens!C844"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 低案",
+  "value": -0.0597928784903968,
+  "source": "Sens!B845"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖3",
+  "label": "現金流折現權重 30%／70% 高案",
+  "value": 0.0597928784903967,
+  "source": "Sens!C845"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "AI 部署 ×0.8／×1.2 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0819053577722388,
+  "source": "Sens!F5"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "AI 部署 ×0.8／×1.2 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0819053577722386,
+  "source": "Sens!F6"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "份額流失（低）／份額維持（高） 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0682544648101991,
+  "source": "Sens!F7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "份額流失（低）／份額維持（高） 後者 FY2028 每股盈餘相對基準",
+  "value": 0.068254464810199,
+  "source": "Sens!F8"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "每顆系統價值 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.00917657598681942,
+  "source": "Sens!F9"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "每顆系統價值 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": -0.0157567312105514,
+  "source": "Sens!F10"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "AI 營益率 −3pt／+1pt 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0813278503554027,
+  "source": "Sens!F11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "AI 營益率 −3pt／+1pt 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0813278503554027,
+  "source": "Sens!F12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "非 AI 營益率拆分 19% FY2028 每股盈餘相對基準",
+  "value": -0.0940766118477395,
+  "source": "Sens!F13"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "非 AI ISG 營益率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0507883278706434,
+  "source": "Sens!F14"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "非 AI ISG 營益率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0507883278706434,
+  "source": "Sens!F15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "CSG 營益率 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0281233814487603,
+  "source": "Sens!F16"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "CSG 營益率 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.02812338144876,
+  "source": "Sens!F17"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "傳統伺服器 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0264419048028004,
+  "source": "Sens!F18"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "傳統伺服器 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.0264419048028004,
+  "source": "Sens!F19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "PC 成長 低／高 前者 FY2028 每股盈餘相對基準",
+  "value": -0.0172016799152609,
+  "source": "Sens!F20"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "PC 成長 低／高 後者 FY2028 每股盈餘相對基準",
+  "value": 0.00955648884181159,
+  "source": "Sens!F21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "淨利 ÷ 營業利益 0.70 FY2028 每股盈餘相對基準",
+  "value": -0.0666666666666668,
+  "source": "Sens!F22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖4",
+  "label": "回購 少（−1%） FY2028 每股盈餘相對基準",
+  "value": -0.0202020202020202,
+  "source": "Sens!F23"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.0831339534867356,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 0.113810030575068,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.0838423360052217,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 1.33145671513329,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 1.35023109480501,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Dell",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -3.90571130992612e-10,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 10.3,
+  "source": "PL!C15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 25.5,
+  "source": "PL!D15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 26.2967696712812,
+  "source": "PL!E15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 33.6424959719559,
+  "source": "PL!F15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2030",
+  "value": 36.4458835653749,
+  "source": "PL!G15"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 10.3,
+  "source": "PL!C29"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 25.5,
+  "source": "PL!D29"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 26.2967696712812,
+  "source": "PL!E29"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 26.0630621591818,
+  "source": "PL!F29"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2030",
+  "value": 26.5390057137126,
+  "source": "PL!G29"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 10.3,
+  "source": "PL!C43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 25.5,
+  "source": "PL!D43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 26.2967696712812,
+  "source": "PL!E43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 23.0468342190421,
+  "source": "PL!F43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2030",
+  "value": 24.7749058374137,
+  "source": "PL!G43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2027 增",
+  "value": 1.4757281553398056,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2028 增",
+  "value": 0.031245869462007914,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2029 增",
+  "value": -0.008887308784342185,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖5",
+  "label": "基準每股盈餘 FY2030 增",
+  "value": 0.0182612293069766,
+  "source": "本頁計算：PL 摘要 EPS FY2030 ÷ FY2029 − 1"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 88.425,
+  "source": "PL!C175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 95.567,
+  "source": "PL!D175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 113.538,
+  "source": "PL!E175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 192.0,
+  "source": "PL!F175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 208.3226285077,
+  "source": "PL!G175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 208.163248392955,
+  "source": "PL!H175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 204.359044057307,
+  "source": "PL!I175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 206.578883879373,
+  "source": "PL!J175"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 66.781,
+  "source": "PL!C177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 73.757,
+  "source": "PL!D177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 90.379,
+  "source": "PL!E177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 147.806929481594,
+  "source": "PL!F177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 162.122825138976,
+  "source": "PL!G177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 162.833083263059,
+  "source": "PL!H177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 159.730410205279,
+  "source": "PL!I177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業成本 FY2031",
+  "value": 162.523205784708,
+  "source": "PL!J177"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 21.644,
+  "source": "PL!C178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 21.81,
+  "source": "PL!D178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 23.159,
+  "source": "PL!E178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 44.1930705184062,
+  "source": "PL!F178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 46.1998033687238,
+  "source": "PL!G178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 45.3301651298965,
+  "source": "PL!H178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 44.6286338520286,
+  "source": "PL!I178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利 FY2031",
+  "value": 44.0556780946646,
+  "source": "PL!J178"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.24477240599378,
+  "source": "PL!C179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.228216853097827,
+  "source": "PL!D179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.203975761419084,
+  "source": "PL!E179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.230172242283365,
+  "source": "PL!F179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.221770451437138,
+  "source": "PL!G179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.217762575670061,
+  "source": "PL!H179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.218383453778114,
+  "source": "PL!I179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.213263220651294,
+  "source": "PL!J179"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 13.766,
+  "source": "PL!C180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 13.281,
+  "source": "PL!D180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 13.168,
+  "source": "PL!E180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 22.2679279184062,
+  "source": "PL!F180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 24.1610066426165,
+  "source": "PL!G180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 24.1425219295604,
+  "source": "PL!H180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 23.7013149090756,
+  "source": "PL!I180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業費用 FY2031",
+  "value": 23.9587692483889,
+  "source": "PL!J180"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 7.878,
+  "source": "PL!C181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 8.529,
+  "source": "PL!D181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 9.991,
+  "source": "PL!E181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 21.9251426,
+  "source": "PL!F181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 22.0387967261073,
+  "source": "PL!G181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 21.1876432003361,
+  "source": "PL!H181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 20.927318942953,
+  "source": "PL!I181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 20.0969088462757,
+  "source": "PL!J181"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0890924512298558,
+  "source": "PL!C182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0892462879445834,
+  "source": "PL!D182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0879969701773855,
+  "source": "PL!E182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.114193451041667,
+  "source": "PL!F182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.105791660195439,
+  "source": "PL!G182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.101783784428362,
+  "source": "PL!H182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.102404662536416,
+  "source": "PL!I182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0972844294095948,
+  "source": "PL!J182"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": -1.324,
+  "source": "PL!C183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": -1.189,
+  "source": "PL!D183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": -0.885999999999999,
+  "source": "PL!E183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": -1.94431752012811,
+  "source": "PL!F183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": -1.95439634664509,
+  "source": "PL!G183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": -1.8789162121407,
+  "source": "PL!H183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": -1.85583070598102,
+  "source": "PL!I183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "業外 FY2031",
+  "value": -1.78219009486541,
+  "source": "PL!J183"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 6.554,
+  "source": "PL!C184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 7.34,
+  "source": "PL!D184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 9.105,
+  "source": "PL!E184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 19.9808250798719,
+  "source": "PL!F184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 20.0844003794622,
+  "source": "PL!G184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 19.3087269881954,
+  "source": "PL!H184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 19.071488236972,
+  "source": "PL!I184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "稅前利益 FY2031",
+  "value": 18.3147187514103,
+  "source": "PL!J184"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 1.132,
+  "source": "PL!C185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 1.475,
+  "source": "PL!D185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 2.059,
+  "source": "PL!E185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 3.45682507987188,
+  "source": "PL!F185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 3.55530283488174,
+  "source": "PL!G185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 3.41799458794332,
+  "source": "PL!H185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 3.37599902975724,
+  "source": "PL!I185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "所得稅 FY2031",
+  "value": 3.24203711670352,
+  "source": "PL!J185"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2024",
+  "value": 0.0,
+  "source": "PL!C186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2025",
+  "value": 0.0,
+  "source": "PL!D186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2026",
+  "value": 0.0,
+  "source": "PL!E186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2027",
+  "value": 0.0,
+  "source": "PL!F186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2028",
+  "value": 0.0,
+  "source": "PL!G186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2029",
+  "value": 0.0,
+  "source": "PL!H186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2030",
+  "value": 0.0,
+  "source": "PL!I186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "少數股權損益 FY2031",
+  "value": 0.0,
+  "source": "PL!J186"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2024",
+  "value": 5.422,
+  "source": "PL!C187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2025",
+  "value": 5.865,
+  "source": "PL!D187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2026",
+  "value": 7.046,
+  "source": "PL!E187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2027",
+  "value": 16.524,
+  "source": "PL!F187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2028",
+  "value": 16.5290975445805,
+  "source": "PL!G187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2029",
+  "value": 15.8907324002521,
+  "source": "PL!H187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2030",
+  "value": 15.6954892072148,
+  "source": "PL!I187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "歸屬母公司淨利 FY2031",
+  "value": 15.0726816347068,
+  "source": "PL!J187"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 0.73569,
+  "source": "PL!C189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 0.72052,
+  "source": "PL!D189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 0.68408,
+  "source": "PL!E189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 0.648,
+  "source": "PL!F189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 0.62856,
+  "source": "PL!G189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 0.6097032,
+  "source": "PL!H189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 0.591412104,
+  "source": "PL!I189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "股數（十億股） FY2031",
+  "value": 0.57366974088,
+  "source": "PL!J189"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 7.37,
+  "source": "PL!C190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 8.14,
+  "source": "PL!D190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 10.3,
+  "source": "PL!E190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 25.5,
+  "source": "PL!F190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 26.2967696712812,
+  "source": "PL!G190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 26.0630621591818,
+  "source": "PL!H190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 26.5390057137126,
+  "source": "PL!I190"
+ },
+ {
+  "page": "Dell",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2031",
+  "value": 26.2741444434311,
+  "source": "PL!J190"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 113.538,
+  "source": "PL!C19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 192.0,
+  "source": "PL!D19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 208.3226285077,
+  "source": "PL!E19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 208.163248392955,
+  "source": "PL!F19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2030",
+  "value": 204.359044057307,
+  "source": "PL!G19"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器營收（情境 B） FY2026",
+  "value": 24.683,
+  "source": "PL!C21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器營收（情境 B） FY2027",
+  "value": 74.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器營收（情境 B） FY2028",
+  "value": 89.6183981076996,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器營收（情境 B） FY2029",
+  "value": 86.0753102339551,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器營收（情境 B） FY2030",
+  "value": 78.4206193682574,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通（情境 B） FY2026",
+  "value": 19.512,
+  "source": "PL!C22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通（情境 B） FY2027",
+  "value": 37.59663,
+  "source": "PL!D22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通（情境 B） FY2028",
+  "value": 35.7167985,
+  "source": "PL!E22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通（情境 B） FY2029",
+  "value": 36.43113447,
+  "source": "PL!F22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通（情境 B） FY2030",
+  "value": 37.5240685041,
+  "source": "PL!G22"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存（情境 B） FY2026",
+  "value": 16.631,
+  "source": "PL!C23"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存（情境 B） FY2027",
+  "value": 19.47008,
+  "source": "PL!D23"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存（情境 B） FY2028",
+  "value": 20.2488832,
+  "source": "PL!E23"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存（情境 B） FY2029",
+  "value": 21.058838528,
+  "source": "PL!F23"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存（情境 B） FY2030",
+  "value": 21.90119206912,
+  "source": "PL!G23"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "CSG（PC）（情境 B） FY2026",
+  "value": 50.984,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "CSG（PC）（情境 B） FY2027",
+  "value": 60.17529,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "CSG（PC）（情境 B） FY2028",
+  "value": 61.9805487,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "CSG（PC）（情境 B） FY2029",
+  "value": 63.839965161,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "CSG（PC）（情境 B） FY2030",
+  "value": 65.75516411583,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 FY2026（基準）",
+  "value": 1.7279999999999944,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 FY2027（基準）",
+  "value": 0.7580000000000098,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 FY2028（基準）",
+  "value": 0.7580000000003793,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 FY2029（基準）",
+  "value": 0.7579999999999245,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 FY2030（基準）",
+  "value": 0.7579999999995835,
+  "source": "本頁計算：營收 − 其他各塊"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器 營收變動 FY2027→FY2029（基準）",
+  "value": 12.075310233955094,
+  "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通 營收變動 FY2027→FY2029（基準）",
+  "value": -1.165495529999994,
+  "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存 營收變動 FY2027→FY2029（基準）",
+  "value": 1.5887585279999996,
+  "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "PC（CSG） 營收變動 FY2027→FY2029（基準）",
+  "value": 3.6646751610000052,
+  "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 營收變動 FY2027→FY2029（基準）",
+  "value": -8.526512829121202e-14,
+  "source": "本頁計算：PL 情境 B 該分部 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "營收變動 FY2027→FY2029（基準）",
+  "value": 16.163248392955012,
+  "source": "本頁計算：PL 摘要 營收 FY2029 − FY2027"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "AI 伺服器 占營收（2028，基準）",
+  "value": 0.4134990729558013,
+  "source": "本頁計算：該分部 ÷ 營收 FY2029"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "傳統伺服器與網通 占營收（2028，基準）",
+  "value": 0.1750123268696693,
+  "source": "本頁計算：該分部 ÷ 營收 FY2029"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "儲存 占營收（2028，基準）",
+  "value": 0.10116501683451201,
+  "source": "本頁計算：該分部 ÷ 營收 FY2029"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "PC（CSG） 占營收（2028，基準）",
+  "value": 0.3066822104951384,
+  "source": "本頁計算：該分部 ÷ 營收 FY2029"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖6",
+  "label": "其他業務 占營收（2028，基準）",
+  "value": 0.0036413728448790768,
+  "source": "本頁計算：該分部 ÷ 營收 FY2029"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 A） FY2026",
+  "value": 24.683,
+  "source": "PL!C7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 A） FY2027",
+  "value": 74.0,
+  "source": "PL!D7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 A） FY2028",
+  "value": 89.6183981076996,
+  "source": "PL!E7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 A） FY2029",
+  "value": 138.710088051354,
+  "source": "PL!F7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 A） FY2030",
+  "value": 148.203662448011,
+  "source": "PL!G7"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 B） FY2026",
+  "value": 24.683,
+  "source": "PL!C21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 B） FY2027",
+  "value": 74.0,
+  "source": "PL!D21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 B） FY2028",
+  "value": 89.6183981076996,
+  "source": "PL!E21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 B） FY2029",
+  "value": 86.0753102339551,
+  "source": "PL!F21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 B） FY2030",
+  "value": 78.4206193682574,
+  "source": "PL!G21"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 C） FY2026",
+  "value": 24.683,
+  "source": "PL!C35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 C） FY2027",
+  "value": 74.0,
+  "source": "PL!D35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 C） FY2028",
+  "value": 89.6183981076996,
+  "source": "PL!E35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 C） FY2029",
+  "value": 70.7421449061903,
+  "source": "PL!F35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 8",
+  "label": "AI 伺服器營收（情境 C） FY2030",
+  "value": 75.5838678484857,
+  "source": "PL!G35"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖9",
+  "label": "AI 伺服器營業利益率變動 FY2028 起（基準設定）",
+  "value": -0.01,
+  "source": "In!E41"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖9",
+  "label": "情境 B 額外變動",
+  "value": -0.01,
+  "source": "In!E43"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖9",
+  "label": "情境 C 額外變動",
+  "value": -0.025,
+  "source": "In!E44"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 A） FY2026",
+  "value": 0.0538070736944455,
+  "source": "PL!C11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 A） FY2027",
+  "value": 0.110710097972973,
+  "source": "PL!D11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 A） FY2028",
+  "value": 0.100710097972973,
+  "source": "PL!E11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 A） FY2029",
+  "value": 0.100710097972973,
+  "source": "PL!F11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 A） FY2030",
+  "value": 0.100710097972973,
+  "source": "PL!G11"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 B） FY2026",
+  "value": 0.0538070736944455,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 B） FY2027",
+  "value": 0.110710097972973,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 B） FY2028",
+  "value": 0.100710097972973,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 B） FY2029",
+  "value": 0.090710097972973,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 B） FY2030",
+  "value": 0.090710097972973,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 C） FY2026",
+  "value": 0.0538070736944455,
+  "source": "PL!C39"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 C） FY2027",
+  "value": 0.110710097972973,
+  "source": "PL!D39"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 C） FY2028",
+  "value": 0.100710097972973,
+  "source": "PL!E39"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 C） FY2029",
+  "value": 0.075710097972973,
+  "source": "PL!F39"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 9",
+  "label": "AI 伺服器營業利益率（情境 C） FY2030",
+  "value": 0.075710097972973,
+  "source": "PL!G39"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2026",
+  "value": 0.0875830118550617,
+  "source": "PL!C12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2027",
+  "value": 0.114193451041667,
+  "source": "PL!D12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2028",
+  "value": 0.105791660195439,
+  "source": "PL!E12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2029",
+  "value": 0.104867549539628,
+  "source": "PL!F12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 A） FY2030",
+  "value": 0.104833893044964,
+  "source": "PL!G12"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2026",
+  "value": 0.0875830118550617,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2027",
+  "value": 0.114193451041667,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2028",
+  "value": 0.105791660195439,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2029",
+  "value": 0.101783784428362,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 B） FY2030",
+  "value": 0.102404662536416,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2026",
+  "value": 0.0875830118550617,
+  "source": "PL!C40"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2027",
+  "value": 0.114193451041667,
+  "source": "PL!D40"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2028",
+  "value": 0.105791660195439,
+  "source": "PL!E40"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2029",
+  "value": 0.0971613858159877,
+  "source": "PL!F40"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖 10",
+  "label": "營業利益率（情境 C） FY2030",
+  "value": 0.0969433141661162,
+  "source": "PL!G40"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A（樂觀）：顆數係數 1.0",
+  "source": "PL!A60"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B（基準）：CY2028 顆數 ×0.8、CY2029 ×0.85；份額 ×0.95、AI 營益率 −1pt",
+  "source": "PL!A97"
+ },
+ {
+  "page": "Dell",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C（保守）：CY2028–29 顆數 ×0.6；份額 ×0.85、AI 營益率 −2.5pt",
+  "source": "PL!A134"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘對照 共識",
+  "value": 25.9,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘 模型基準 共識",
+  "value": 25.5,
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2027 每股盈餘差距（基準）共識",
+  "value": -0.0154440154440154,
+  "source": "Recon!F6"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘對照 共識",
+  "value": 29.93,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘 模型基準 共識",
+  "value": 26.2967696712812,
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Dell",
+  "fig": "表6",
+  "label": "FY2028 每股盈餘差距（基準）共識",
+  "value": -0.121390923111221,
+  "source": "Recon!F8"
+ },
+ {
+  "page": "Dell",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 12.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "Dell",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 0.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "Dell",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.17905048681519553,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

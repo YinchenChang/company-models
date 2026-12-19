@@ -41,6 +41,8 @@ MODELS = [
     # 第三批（2026-12-07；工作單 20261207_G16_第三批_個股模型.md）
     ("nintendo", "7974"), ("nexon", "3659"), ("bandainamco", "7832"),
     ("workday", "WDAY"), ("atlassian", "TEAM"), ("intuit", "INTU"), ("relx", "RELX"),
+    # 2026-12-15 新增（個股模型 software_ai/tencent v0.1；地位活頁簿掛 0700-GAM 列）
+    ("tencent", "0700-GAM"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")

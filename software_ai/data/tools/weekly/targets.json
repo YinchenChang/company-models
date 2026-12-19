@@ -6,7 +6,7 @@
    "code": "ACN"
   },
   "adobe": {
-   "make": "make_v02.sh",
+   "make": "make_v03.sh",
    "code": "ADBE"
   },
   "applovin": {
@@ -132,6 +132,10 @@
   "snowflake": {
    "make": "make_v03.sh",
    "code": "SNOW"
+  },
+  "tencent": {
+   "make": "make_v01.sh",
+   "code": "TENCENT"
   },
   "thomsonreuters": {
    "make": "make_v02.sh",

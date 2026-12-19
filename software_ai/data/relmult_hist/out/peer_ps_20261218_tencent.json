@@ -1,0 +1,39 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/tencent.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "tencent": {
+   "ticker": "TENCENT",
+   "own_ps": 3.2671,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.7006,
+     "n_peers": 9,
+     "n_listed": 9,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "META": 7.5527,
+      "GOOGL": 7.3668,
+      "KUAISHOU": 0.559,
+      "BIDU": 1.084,
+      "NAVER": 1.7006,
+      "KAKAO": 1.5279,
+      "WB": 0.704,
+      "NEXON": 4.8631,
+      "TTWO": 6.1297
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 3.8,
+      "n_peers": 7
+     },
+     "change_vs_db": -0.5524736842105263,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/zscaler.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "zscaler": {
+   "ticker": "ZS",
+   "own_ps": 13.8343,
+   "groups": {
+    "all": {
+     "peer_median_ps": 17.6963,
+     "n_peers": 7,
+     "n_listed": 7,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "PANW": 32.1417,
+      "CRWD": 45.73,
+      "FTNT": 17.6963,
+      "CHKP": 6.5153,
+      "NET": 49.1531,
+      "OKTA": 12.7405,
+      "S": 10.7807
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 14.95,
+      "n_peers": 7
+     },
+     "change_vs_db": 0.18369899665551848,
+     "note": ""
+    }
+   }
+  }
+ }
+}

@@ -376,6 +376,19 @@ def oai_refs(wb):
     return bad
 
 
+def _weekly_px(wb):
+    """每週換價（../tools/weekly_px/README.md；2026-12-17 接入）：現價與同業 MiniMax 報價換成 markets/prices/closes_latest.csv 的最新收盤。
+    換價清單 px_inputs.json 的價格格先放回 2026-11-20 錨點（--base 可能帶著上週換過的價），再由 hook.apply 換上最新收盤與日期；
+    最新收盤與錨點相同時什麼都不動。價格是 SRC_ZP 藍字輸入（Excel 擁有），這裡只是代 Excel 改值，不在 Python 另算。"""
+    sys.path.insert(0, str(ROOT.parent / "tools" / "weekly_px"))
+    import hook  # noqa: E402
+    man = json.load(open(ROOT / "px_inputs.json", encoding="utf-8"))
+    for it in man["items"]:
+        if it["kind"] == "value":
+            wb[it["sheet"]][it["cell"]].value = it["anchor"]
+    hook.apply(wb, "zhipu")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
@@ -434,6 +447,7 @@ def main():
     z2.fill(wb, Z)
     D.save_registry()
     preserve.write_defaults(wb, final)
+    _weekly_px(wb)
     raw = Path(tempfile.mkdtemp()) / a.out.name
     wb.save(raw)
     if a.no_lo:

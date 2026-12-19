@@ -1,0 +1,2711 @@
+[
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "現價",
+  "value": 420.279999,
+  "source": "In!E138"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "現價標籤",
+  "value": "股價（2026-12-11 收盤）",
+  "source": "In!B138"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 313.237784401462,
+  "source": "Val!B40"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "上檔空間",
+  "value": -0.254692621236392,
+  "source": "Val!B43"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "投資建議",
+  "value": "放空",
+  "source": "Val!B177"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "現金流折現目標價",
+  "value": 101.355653030915,
+  "source": "Val!B23"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "同業比較目標價（加歷史倍數調整）",
+  "value": 525.119915772008,
+  "source": "Val!B197"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "同業比較目標價（不調整）",
+  "value": 262.559957886004,
+  "source": "Val!B36"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "市場共識目標價",
+  "value": 637.61,
+  "source": "Val!B42"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "共識說明",
+  "value": "stockanalysis.com：55 位分析師平均目標價（2026-10-25 頁面）；Interested-party",
+  "source": "Val!E42"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "現金流折現權重",
+  "value": 0.5,
+  "source": "In!E149"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "情境權重 樂觀（A）",
+  "value": 0.3,
+  "source": "In!E143"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "情境權重 基準（B）",
+  "value": 0.5,
+  "source": "In!E144"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "情境權重 保守（C）",
+  "value": 0.2,
+  "source": "In!E145"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "現金流折現 樂觀（A）",
+  "value": 154.70522278101,
+  "source": "Val!B20"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "現金流折現 基準（B）",
+  "value": 85.2935899464272,
+  "source": "Val!C20"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "現金流折現 保守（C）",
+  "value": 61.4864561169943,
+  "source": "Val!D20"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "折現率",
+  "value": 0.143932252806523,
+  "source": "Val!B9"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "永續成長率",
+  "value": 0.03,
+  "source": "Val!B10"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "相對倍數調整係數",
+  "value": 2.0,
+  "source": "Val!B196"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "同業前瞻本益比中位數",
+  "value": 20.1668792396192,
+  "source": "Val!B33"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "12 個月後前瞻每股盈餘（情境加權）",
+  "value": 13.019364809315,
+  "source": "Val!B35"
+ },
+ {
+  "page": "AMD",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 305.374425590718,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "AMD",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.0251034811326132,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "AMD",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.273402430957181,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "AMD",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "放空",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "AMD",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "AMD",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "升一級（到中立）的目標價邊界",
+  "value": 315.20999925,
+  "source": "本頁計算：In!E138 × 0.75"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "降一級（到強力放空）的目標價邊界",
+  "value": 210.1399995,
+  "source": "本頁計算：In!E138 × 0.5"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU（情境 B） FY2025",
+  "value": 6.5,
+  "source": "PL!C24"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU（情境 B） FY2026",
+  "value": 15.93946236,
+  "source": "PL!D24"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU（情境 B） FY2027",
+  "value": 35.03252472,
+  "source": "PL!E24"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU（情境 B） FY2028",
+  "value": 29.9617314344844,
+  "source": "PL!F24"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU（情境 B） FY2029",
+  "value": 28.8961285164463,
+  "source": "PL!G24"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2025",
+  "value": 34.639,
+  "source": "PL!C21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2026",
+  "value": 52.166,
+  "source": "PL!D21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2027",
+  "value": 83.397856426,
+  "source": "PL!E21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2028",
+  "value": 86.2825483149844,
+  "source": "PL!F21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "營收（情境 B） FY2029",
+  "value": 91.4033588632613,
+  "source": "PL!G21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2025",
+  "value": 4.17542787286064,
+  "source": "PL!C33"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2026",
+  "value": 8.05510843373494,
+  "source": "PL!D33"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2027",
+  "value": 11.1255413769645,
+  "source": "PL!E33"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2028",
+  "value": 12.0646988146874,
+  "source": "PL!F33"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "EPS（情境 B） FY2029",
+  "value": 13.2095024783525,
+  "source": "PL!G33"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.524408903259332,
+  "source": "PL!C28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.556032664954185,
+  "source": "PL!D28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.490072158628662,
+  "source": "PL!E28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.514469263721855,
+  "source": "PL!F28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.52777466740586,
+  "source": "PL!G28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU  ÷ 營收 FY2025（基準）",
+  "value": 0.18764975894223274,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU  ÷ 營收 FY2026（基準）",
+  "value": 0.3055527040601158,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU  ÷ 營收 FY2027（基準）",
+  "value": 0.4200650498863218,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU  ÷ 營收 FY2028（基準）",
+  "value": 0.34725135058720846,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU  ÷ 營收 FY2029（基準）",
+  "value": 0.3161385847939645,
+  "source": "本頁計算：PL 摘要 該列 ÷ 營收"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "資料中心 GPU 營收 2028 ÷ 2026 − 1（基準）",
+  "value": 0.879720329192107,
+  "source": "本頁計算：PL 摘要 FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "現價 ÷ 2027 年每股盈餘（基準）",
+  "value": 37.77613913424404,
+  "source": "本頁計算：In!E138 ÷ PL 摘要 EPS FY2027"
+ },
+ {
+  "page": "AMD",
+  "fig": "表1",
+  "label": "基準每股盈餘 2028 ÷ 2026 − 1",
+  "value": 0.4977698827939079,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2026 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 低（相對基準）",
+  "value": -0.191471562062871,
+  "source": "Sens!B822"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 低 的目標價",
+  "value": 253.26165652500129,
+  "source": "本頁計算：Val!B40 ×（1 ＋ Sens!B822）"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：世代售價係數 高（高案）（相對基準）",
+  "value": 0.155722100657678,
+  "source": "Sens!C819"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：世代售價係數 高（高案） 的目標價",
+  "value": 362.01583019381457,
+  "source": "本頁計算：Val!B40 ×（1 ＋ Sens!C819）"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 高（相對基準）",
+  "value": 0.190710417219851,
+  "source": "Sens!C822"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 高 的目標價",
+  "value": 372.97549295368657,
+  "source": "本頁計算：Val!B40 ×（1 ＋ Sens!C822）"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "折現率低一個百分點的目標價",
+  "value": 317.270128288296,
+  "source": "Sens!C26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "折現率高一個百分點的目標價",
+  "value": 309.754284558857,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整的加權目標價",
+  "value": 181.9578054584595,
+  "source": "本頁計算：In!E149 × Val!B23 ＋（1 − 權重）× Val!B36"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "模型目標價（三情境加權） 上檔",
+  "value": -0.25469262123639136,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.273402430957182,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 低 上檔",
+  "value": -0.3973977892652434,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：世代售價係數 高（高案） 上檔",
+  "value": -0.13863179057965458,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "營運單項：資料中心 CPU 成長 高 上檔",
+  "value": -0.11255474007535016,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "折現率低一個百分點 上檔",
+  "value": -0.24509819871705096,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "折現率高一個百分點 上檔",
+  "value": -0.26298114281936824,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖1",
+  "label": "同業比較不加歷史倍數調整 上檔",
+  "value": -0.5670557583244414,
+  "source": "本頁計算：目標價 ÷ In!E138 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "估值",
+  "label": "共識 ÷ 模型目標價",
+  "value": 2.0355462583109243,
+  "source": "本頁計算：市場共識目標價 ÷ 加權目標價"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "企業價值 樂觀（A）",
+  "value": 236.403650683082,
+  "source": "Val!B14"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "企業價值 基準（B）",
+  "value": 125.267921815168,
+  "source": "Val!C14"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "企業價值 保守（C）",
+  "value": 87.1500579594746,
+  "source": "Val!D14"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "終值占企業價值 樂觀（A）",
+  "value": 0.598268662754992,
+  "source": "Val!B21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "終值占企業價值 基準（B）",
+  "value": 0.51492139480118,
+  "source": "Val!C21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "終值占企業價值 保守（C）",
+  "value": 0.463811590013654,
+  "source": "Val!D21"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "現金流折現相對現價 樂觀（A）",
+  "value": -0.6318996308434606,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "現金流折現相對現價 基準（B）",
+  "value": -0.7970553199072716,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "現金流折現相對現價 保守（C）",
+  "value": -0.8537012080915268,
+  "source": "本頁計算：現金流折現情境價值 ÷ 現價 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表2",
+  "label": "現金流折現加權相對現價",
+  "value": -0.7588377908249805,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業 27",
+  "value": "NVIDIA",
+  "source": "Val!A27"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業前瞻本益比 27",
+  "value": 10.54537879523125,
+  "source": "Val!C27"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業 28",
+  "value": "Broadcom",
+  "source": "Val!A28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業前瞻本益比 28",
+  "value": 20.16687923961921,
+  "source": "Val!C28"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業 29",
+  "value": "Intel",
+  "source": "Val!A29"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業前瞻本益比 29",
+  "value": 35.41379878849062,
+  "source": "Val!C29"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業 30",
+  "value": "Qualcomm",
+  "source": "Val!A30"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業前瞻本益比 30",
+  "value": 16.81692589813358,
+  "source": "Val!C30"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業 31",
+  "value": "Marvell",
+  "source": "Val!A31"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業前瞻本益比 31",
+  "value": 26.3682339550886,
+  "source": "Val!C31"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業資料日",
+  "value": "2026-12-11",
+  "source": "Val!D27"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "本公司十年前瞻本益比中位數",
+  "value": 35.80225,
+  "source": "Val!B190"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "同業十年中位數的中位數",
+  "value": 15.77675,
+  "source": "Val!B192"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "歷史倍數比值納入的同業家數",
+  "value": 5.0,
+  "source": "Val!B191"
+ },
+ {
+  "page": "AMD",
+  "fig": "表3",
+  "label": "本公司十年倍數 ÷ 同業十年倍數（未設上下限）",
+  "value": 2.2693045145546455,
+  "source": "本頁計算：Val 相對倍數調整：本公司十年倍數 ÷ 同業十年倍數"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "同業比較法的相對倍數係數 不調整 1.00／不夾值 低案",
+  "value": -0.419106459949758,
+  "source": "Sens!B815"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "同業比較法的相對倍數係數 不調整 1.00／不夾值 高案",
+  "value": 0.112867261743485,
+  "source": "Sens!C815"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 低案",
+  "value": -0.291434185874133,
+  "source": "Sens!B816"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "情境權重 全押保守情境 C／全押樂觀情境 A 高案",
+  "value": 0.356255396322903,
+  "source": "Sens!C816"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 低案",
+  "value": -0.67642583979903,
+  "source": "Sens!B817"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "DCF 在加權中的權重 100%／0% 高案",
+  "value": 0.67642583979903,
+  "source": "Sens!C817"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "AMD 顆數係數 ×0.8／×1.2 低案",
+  "value": -0.0449766255543368,
+  "source": "Sens!B818"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "AMD 顆數係數 ×0.8／×1.2 高案",
+  "value": 0.0442408554116107,
+  "source": "Sens!C818"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "世代售價係數 高 高案",
+  "value": 0.155722100657678,
+  "source": "Sens!C819"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "HBM 漲價吸收比例 0／1 低案",
+  "value": 0.0605689428568594,
+  "source": "Sens!B820"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "HBM 漲價吸收比例 0／1 高案",
+  "value": -0.118401606377093,
+  "source": "Sens!C820"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "GPU 毛利率 40%／55% 低案",
+  "value": -0.0312224647331594,
+  "source": "Sens!B821"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "GPU 毛利率 40%／55% 高案",
+  "value": 0.0156112323665816,
+  "source": "Sens!C821"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "資料中心 CPU 成長 低／高 低案",
+  "value": -0.191471562062871,
+  "source": "Sens!B822"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "資料中心 CPU 成長 低／高 高案",
+  "value": 0.190710417219851,
+  "source": "Sens!C822"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "FY2026 GPU 占資料中心 40%／60% 低案",
+  "value": 0.0117402812747747,
+  "source": "Sens!B823"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "FY2026 GPU 占資料中心 40%／60% 高案",
+  "value": -0.0231992866381215,
+  "source": "Sens!C823"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "Q4 其他分部合計 −1.0／+1.0 低案",
+  "value": 0.0132119984648604,
+  "source": "Sens!B824"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "Q4 其他分部合計 −1.0／+1.0 高案",
+  "value": -0.013130543875608,
+  "source": "Sens!C824"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "Q4 其他分部合計 −0.5／+0.5 低案",
+  "value": 0.00659340230059025,
+  "source": "Sens!B825"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "Q4 其他分部合計 −0.5／+0.5 高案",
+  "value": -0.0065734303874071,
+  "source": "Sens!C825"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "認股權證歸屬 0％／50％ 低案",
+  "value": 0.0481636887383468,
+  "source": "Sens!B826"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "認股權證歸屬 0％／50％ 高案",
+  "value": 0.023385711164541,
+  "source": "Sens!C826"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "non-GAAP 稅率改現金稅率 低案",
+  "value": 0.0517567028600772,
+  "source": "Sens!B827"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "股票薪酬 ÷ 營收 低／高 低案",
+  "value": 0.000721580543309175,
+  "source": "Sens!B828"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "股票薪酬 ÷ 營收 低／高 高案",
+  "value": -0.0031917977807373,
+  "source": "Sens!C828"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "2030 年底已歸屬 GW 6／10 低案",
+  "value": 0.0034041789694208,
+  "source": "Sens!B829"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "2030 年底已歸屬 GW 6／10 高案",
+  "value": -0.00302325444755702,
+  "source": "Sens!C829"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "WACC ±1pt 低案",
+  "value": 0.0128731081869291,
+  "source": "Sens!B830"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "WACC ±1pt 高案",
+  "value": -0.0111209439476193,
+  "source": "Sens!C830"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "β 低／高 低案",
+  "value": 0.0177853828482153,
+  "source": "Sens!B831"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "β 低／高 高案",
+  "value": -0.0142848803009044,
+  "source": "Sens!C831"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "ERP 低／高 低案",
+  "value": 0.0230551147067599,
+  "source": "Sens!B832"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "ERP 低／高 高案",
+  "value": -0.0174972635556091,
+  "source": "Sens!C832"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 低案",
+  "value": -0.000801101352780775,
+  "source": "Sens!B833"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "永續成長率低一個百分點 高案",
+  "value": 0.000801101352780664,
+  "source": "Sens!C833"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "RONIC＝WACC＋5pt 高案",
+  "value": 0.00560169194059545,
+  "source": "Sens!C834"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 低案",
+  "value": 0.00431848914973276,
+  "source": "Sens!B835"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "資本支出占營收 ±1 個百分點 高案",
+  "value": -0.00431848914973287,
+  "source": "Sens!C835"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 低案",
+  "value": 0.00637686296202555,
+  "source": "Sens!B836"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "營運資金占營收 低／高 高案",
+  "value": -0.0054334262330421,
+  "source": "Sens!C836"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "淨現金不含權益投資 低案",
+  "value": -0.00319024765372766,
+  "source": "Sens!B837"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖3",
+  "label": "終值改用另一種算法 高案",
+  "value": 0.00916532746051857,
+  "source": "Sens!C838"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "AMD 顆數係數 低（×0.8）／高（×1.2） 前者 2028 年每股盈餘相對基準",
+  "value": -0.0366166944860824,
+  "source": "Sens!J5"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "AMD 顆數係數 低（×0.8）／高（×1.2） 後者 2028 年每股盈餘相對基準",
+  "value": 0.0361069360996304,
+  "source": "Sens!J6"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "世代售價係數 高（隨 HBM 容量） 2028 年每股盈餘相對基準",
+  "value": 0.161552147458838,
+  "source": "Sens!J7"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "對照：FY2027 起每顆＝市場層 pa_amd（k_rec 只解釋 2026 售價） 2028 年每股盈餘相對基準",
+  "value": 0.0892525758885869,
+  "source": "Sens!J8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "HBM 吸收比例 0（全額轉嫁） 2028 年每股盈餘相對基準",
+  "value": 0.0665869915093726,
+  "source": "Sens!J9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "HBM 吸收比例 1（全額吸收） 2028 年每股盈餘相對基準",
+  "value": -0.066586991509373,
+  "source": "Sens!J10"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "GPU 毛利率 低（40%）／高（55%） 前者 2028 年每股盈餘相對基準",
+  "value": -0.0122603917644022,
+  "source": "Sens!J11"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "GPU 毛利率 低（40%）／高（55%） 後者 2028 年每股盈餘相對基準",
+  "value": 0.00613019588220109,
+  "source": "Sens!J12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "資料中心 CPU 成長 低 2028 年每股盈餘相對基準",
+  "value": -0.190111575106619,
+  "source": "Sens!J13"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "資料中心 CPU 成長 高（公司說法） 2028 年每股盈餘相對基準",
+  "value": 0.250289624319426,
+  "source": "Sens!J14"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "營業費用率 −2pt／+2pt 前者 2028 年每股盈餘相對基準",
+  "value": 0.0709105350170656,
+  "source": "Sens!J15"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "營業費用率 −2pt／+2pt 後者 2028 年每股盈餘相對基準",
+  "value": -0.0709105350170653,
+  "source": "Sens!J16"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "認股權證不歸屬 2028 年每股盈餘相對基準",
+  "value": 0.036320595546353,
+  "source": "Sens!J17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖4",
+  "label": "認股權證歸屬 50％（股價門檻與條件） 2028 年每股盈餘相對基準",
+  "value": 0.0178363837333815,
+  "source": "Sens!J18"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "現價隱含的折現率",
+  "value": 0.035000000000332,
+  "source": "RevDCF!B87"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "現價隱含的營業利益率",
+  "value": 1.19919628425318,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "模型的等效營業利益率",
+  "value": 0.228956953351866,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "現價隱含的營收倍數",
+  "value": 6.27644797156724,
+  "source": "RevDCF!B39"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "企業價值需為模型的倍數",
+  "value": 5.28162626676756,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "AMD",
+  "fig": "表4",
+  "label": "隱含折現率下的每股價值 − 支持現價所需值",
+  "value": -52.1660924847477,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2025",
+  "value": 4.17542787286064,
+  "source": "PL!C17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2026",
+  "value": 8.05510843373494,
+  "source": "PL!D17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2027",
+  "value": 13.0720600578515,
+  "source": "PL!E17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2028",
+  "value": 18.0617364340591,
+  "source": "PL!F17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 A） FY2029",
+  "value": 21.2519435413909,
+  "source": "PL!G17"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2025",
+  "value": 4.17542787286064,
+  "source": "PL!C33"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2026",
+  "value": 8.05510843373494,
+  "source": "PL!D33"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2027",
+  "value": 11.1255413769645,
+  "source": "PL!E33"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2028",
+  "value": 12.0646988146874,
+  "source": "PL!F33"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 B） FY2029",
+  "value": 13.2095024783525,
+  "source": "PL!G33"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2025",
+  "value": 4.17542787286064,
+  "source": "PL!C49"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2026",
+  "value": 8.05510843373494,
+  "source": "PL!D49"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2027",
+  "value": 9.54074305718205,
+  "source": "PL!E49"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2028",
+  "value": 9.46929985080872,
+  "source": "PL!F49"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "EPS（情境 C） FY2029",
+  "value": 10.0256332655051,
+  "source": "PL!G49"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2026 年增",
+  "value": 0.9291695795037842,
+  "source": "本頁計算：PL 摘要 EPS FY2026 ÷ FY2025 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2027 年增",
+  "value": 0.38117835017223745,
+  "source": "本頁計算：PL 摘要 EPS FY2027 ÷ FY2026 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2028 年增",
+  "value": 0.08441453821451161,
+  "source": "本頁計算：PL 摘要 EPS FY2028 ÷ FY2027 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖5",
+  "label": "基準每股盈餘 2029 年增",
+  "value": 0.09488870640280145,
+  "source": "本頁計算：PL 摘要 EPS FY2029 ÷ FY2028 − 1"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 22.68,
+  "source": "PL!C249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 25.785,
+  "source": "PL!D249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 34.639,
+  "source": "PL!E249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 52.166,
+  "source": "PL!F249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 83.397856426,
+  "source": "PL!G249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 86.2825483149844,
+  "source": "PL!H249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 91.4033588632613,
+  "source": "PL!I249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 96.2385550953415,
+  "source": "PL!J249"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2023",
+  "value": 11.244,
+  "source": "PL!C251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2024",
+  "value": 12.026,
+  "source": "PL!D251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2025",
+  "value": 16.474,
+  "source": "PL!E251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2026",
+  "value": 23.16,
+  "source": "PL!F251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2027",
+  "value": 42.5268889023069,
+  "source": "PL!G251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2028",
+  "value": 41.892829211329,
+  "source": "PL!H251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2029",
+  "value": 43.1629815394251,
+  "source": "PL!I251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業成本 FY2030",
+  "value": 45.4462836882771,
+  "source": "PL!J251"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2023",
+  "value": 11.436,
+  "source": "PL!C252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2024",
+  "value": 13.759,
+  "source": "PL!D252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2025",
+  "value": 18.165,
+  "source": "PL!E252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2026",
+  "value": 29.006,
+  "source": "PL!F252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2027",
+  "value": 40.8709675236931,
+  "source": "PL!G252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2028",
+  "value": 44.3897191036554,
+  "source": "PL!H252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2029",
+  "value": 48.2403773238362,
+  "source": "PL!I252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利 FY2030",
+  "value": 50.7922714070644,
+  "source": "PL!J252"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.504232804232804,
+  "source": "PL!C253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.533604808997479,
+  "source": "PL!D253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.524408903259332,
+  "source": "PL!E253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.556032664954185,
+  "source": "PL!F253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.490072158628662,
+  "source": "PL!G253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.514469263721855,
+  "source": "PL!H253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.52777466740586,
+  "source": "PL!I253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.52777466740586,
+  "source": "PL!J253"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2023",
+  "value": 6.582,
+  "source": "PL!C254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2024",
+  "value": 7.621,
+  "source": "PL!D254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2025",
+  "value": 10.397,
+  "source": "PL!E254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2026",
+  "value": 13.849,
+  "source": "PL!F254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2027",
+  "value": 19.2896298501248,
+  "source": "PL!G254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2028",
+  "value": 20.254111342631,
+  "source": "PL!H254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2029",
+  "value": 21.2668169097626,
+  "source": "PL!I254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業費用 FY2030",
+  "value": 23.3349429516259,
+  "source": "PL!J254"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 4.854,
+  "source": "PL!C255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 6.138,
+  "source": "PL!D255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 7.768,
+  "source": "PL!E255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 15.157,
+  "source": "PL!F255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 21.5813376735683,
+  "source": "PL!G255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 24.1356077610244,
+  "source": "PL!H255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 26.9735604140736,
+  "source": "PL!I255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 27.4573284554385,
+  "source": "PL!J255"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.214021164021164,
+  "source": "PL!C256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.23804537521815,
+  "source": "PL!D256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.22425589653281,
+  "source": "PL!E256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.290553233907143,
+  "source": "PL!F256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.258775687990466,
+  "source": "PL!G256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.279727572172701,
+  "source": "PL!H256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.295104695817862,
+  "source": "PL!I256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.285304870051687,
+  "source": "PL!J256"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2023",
+  "value": 0.0899999999999999,
+  "source": "PL!C257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2024",
+  "value": 0.0920000000000005,
+  "source": "PL!D257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2025",
+  "value": 0.0810000000000004,
+  "source": "PL!E257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2026",
+  "value": 0.21,
+  "source": "PL!F257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2027",
+  "value": 0.2,
+  "source": "PL!G257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2028",
+  "value": 0.2,
+  "source": "PL!H257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2029",
+  "value": 0.2,
+  "source": "PL!I257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "業外 FY2030",
+  "value": 0.2,
+  "source": "PL!J257"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2023",
+  "value": 4.944,
+  "source": "PL!C258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2024",
+  "value": 6.23,
+  "source": "PL!D258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2025",
+  "value": 7.849,
+  "source": "PL!E258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2026",
+  "value": 15.367,
+  "source": "PL!F258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2027",
+  "value": 21.7813376735683,
+  "source": "PL!G258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2028",
+  "value": 24.3356077610244,
+  "source": "PL!H258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2029",
+  "value": 27.1735604140736,
+  "source": "PL!I258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅前利益 FY2030",
+  "value": 27.6573284554385,
+  "source": "PL!J258"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2023",
+  "value": 0.642,
+  "source": "PL!C259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2024",
+  "value": 0.81,
+  "source": "PL!D259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2025",
+  "value": 1.018,
+  "source": "PL!E259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2026",
+  "value": 1.99552,
+  "source": "PL!F259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2027",
+  "value": 2.83157389756387,
+  "source": "PL!G259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2028",
+  "value": 3.16362900893317,
+  "source": "PL!H259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2029",
+  "value": 3.53256285382957,
+  "source": "PL!I259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "所得稅 FY2030",
+  "value": 3.59545269920701,
+  "source": "PL!J259"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 4.302,
+  "source": "PL!C260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 5.42,
+  "source": "PL!D260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 6.831,
+  "source": "PL!E260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 13.37148,
+  "source": "PL!F260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 18.9497637760044,
+  "source": "PL!G260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 21.1719787520912,
+  "source": "PL!H260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 23.640997560244,
+  "source": "PL!I260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 24.0618757562315,
+  "source": "PL!J260"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2023",
+  "value": 1.625,
+  "source": "PL!C262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2024",
+  "value": 1.637,
+  "source": "PL!D262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2025",
+  "value": 1.636,
+  "source": "PL!E262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2026",
+  "value": 1.66,
+  "source": "PL!F262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2027",
+  "value": 1.70326666666667,
+  "source": "PL!G262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2028",
+  "value": 1.75487006159795,
+  "source": "PL!H262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2029",
+  "value": 1.78969628863664,
+  "source": "PL!I262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "股數（十億股） FY2030",
+  "value": 1.82521365863588,
+  "source": "PL!J262"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2023",
+  "value": 2.65,
+  "source": "PL!C263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2024",
+  "value": 3.31,
+  "source": "PL!D263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2025",
+  "value": 4.17,
+  "source": "PL!E263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2026",
+  "value": 8.05510843373494,
+  "source": "PL!F263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2027",
+  "value": 11.1255413769645,
+  "source": "PL!G263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2028",
+  "value": 12.0646988146874,
+  "source": "PL!H263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2029",
+  "value": 13.2095024783525,
+  "source": "PL!I263"
+ },
+ {
+  "page": "AMD",
+  "fig": "表5",
+  "label": "每股盈餘（美元） FY2030",
+  "value": 13.1830460737483,
+  "source": "PL!J263"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2025",
+  "value": 34.639,
+  "source": "PL!C21"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2026",
+  "value": 52.166,
+  "source": "PL!D21"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2027",
+  "value": 83.397856426,
+  "source": "PL!E21"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2028",
+  "value": 86.2825483149844,
+  "source": "PL!F21"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收（情境 B） FY2029",
+  "value": 91.4033588632613,
+  "source": "PL!G21"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU（情境 B） FY2025",
+  "value": 6.5,
+  "source": "PL!C24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU（情境 B） FY2026",
+  "value": 15.93946236,
+  "source": "PL!D24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU（情境 B） FY2027",
+  "value": 35.03252472,
+  "source": "PL!E24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU（情境 B） FY2028",
+  "value": 29.9617314344844,
+  "source": "PL!F24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU（情境 B） FY2029",
+  "value": 28.8961285164463,
+  "source": "PL!G24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU（情境 B） FY2025",
+  "value": 10.135,
+  "source": "PL!C25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU（情境 B） FY2026",
+  "value": 17.95429764,
+  "source": "PL!D25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU（情境 B） FY2027",
+  "value": 29.624591106,
+  "source": "PL!E25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU（情境 B） FY2028",
+  "value": 37.0307388825,
+  "source": "PL!F25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU（情境 B） FY2029",
+  "value": 42.585349714875,
+  "source": "PL!G25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Client＋Gaming（情境 B） FY2025",
+  "value": 14.55,
+  "source": "PL!C26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Client＋Gaming（情境 B） FY2026",
+  "value": 14.07116,
+  "source": "PL!D26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Client＋Gaming（情境 B） FY2027",
+  "value": 14.1195526,
+  "source": "PL!E26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Client＋Gaming（情境 B） FY2028",
+  "value": 14.206771198,
+  "source": "PL!F26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Client＋Gaming（情境 B） FY2029",
+  "value": 14.33024315194,
+  "source": "PL!G26"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Embedded（情境 B） FY2025",
+  "value": 3.454,
+  "source": "PL!C27"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Embedded（情境 B） FY2026",
+  "value": 4.20108,
+  "source": "PL!D27"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Embedded（情境 B） FY2027",
+  "value": 4.621188,
+  "source": "PL!E27"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Embedded（情境 B） FY2028",
+  "value": 5.0833068,
+  "source": "PL!F27"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "Embedded（情境 B） FY2029",
+  "value": 5.59163748,
+  "source": "PL!G27"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU 營收變動 2026→2028（基準）",
+  "value": 14.022269074484399,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU 營收變動 2026→2028（基準）",
+  "value": 19.076441242500003,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "個人電腦與遊戲 營收變動 2026→2028（基準）",
+  "value": 0.13561119799999943,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "嵌入式 營收變動 2026→2028（基準）",
+  "value": 0.8822267999999998,
+  "source": "本頁計算：PL 情境 B 該分部 FY2028 − FY2026"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "營收變動 2026→2028（基準）",
+  "value": 34.1165483149844,
+  "source": "本頁計算：PL 摘要 營收 FY2028 − FY2026"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心 GPU 占營收（2028，基準）",
+  "value": 0.34725135058720846,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "資料中心非 GPU 占營收（2028，基準）",
+  "value": 0.42917993969435186,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "個人電腦與遊戲 占營收（2028，基準）",
+  "value": 0.16465405201219305,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖6",
+  "label": "嵌入式 占營收（2028，基準）",
+  "value": 0.058914657706246716,
+  "source": "本頁計算：該分部 ÷ 營收 FY2028"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 A） FY2025",
+  "value": 6.5,
+  "source": "PL!C8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 A） FY2026",
+  "value": 15.93946236,
+  "source": "PL!D8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 A） FY2027",
+  "value": 42.039029664,
+  "source": "PL!E8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 A） FY2028",
+  "value": 60.694138752,
+  "source": "PL!F8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 A） FY2029",
+  "value": 68.7769977408,
+  "source": "PL!G8"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 B） FY2025",
+  "value": 6.5,
+  "source": "PL!C24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 B） FY2026",
+  "value": 15.93946236,
+  "source": "PL!D24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 B） FY2027",
+  "value": 35.03252472,
+  "source": "PL!E24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 B） FY2028",
+  "value": 29.9617314344844,
+  "source": "PL!F24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 B） FY2029",
+  "value": 28.8961285164463,
+  "source": "PL!G24"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 C） FY2025",
+  "value": 6.5,
+  "source": "PL!C40"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 C） FY2026",
+  "value": 15.93946236,
+  "source": "PL!D40"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 C） FY2027",
+  "value": 28.026019776,
+  "source": "PL!E40"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 C） FY2028",
+  "value": 20.6447083008,
+  "source": "PL!F40"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 8",
+  "label": "資料中心 GPU（情境 C） FY2029",
+  "value": 23.82497233152,
+  "source": "PL!G40"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 A） FY2025",
+  "value": 10.135,
+  "source": "PL!C9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 A） FY2026",
+  "value": 17.95429764,
+  "source": "PL!D9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 A） FY2027",
+  "value": 35.90859528,
+  "source": "PL!E9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 A） FY2028",
+  "value": 50.272033392,
+  "source": "PL!F9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 A） FY2029",
+  "value": 62.84004174,
+  "source": "PL!G9"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 B） FY2025",
+  "value": 10.135,
+  "source": "PL!C25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 B） FY2026",
+  "value": 17.95429764,
+  "source": "PL!D25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 B） FY2027",
+  "value": 29.624591106,
+  "source": "PL!E25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 B） FY2028",
+  "value": 37.0307388825,
+  "source": "PL!F25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 B） FY2029",
+  "value": 42.585349714875,
+  "source": "PL!G25"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 C） FY2025",
+  "value": 10.135,
+  "source": "PL!C41"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 C） FY2026",
+  "value": 17.95429764,
+  "source": "PL!D41"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 C） FY2027",
+  "value": 25.136016696,
+  "source": "PL!E41"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 C） FY2028",
+  "value": 27.6496183656,
+  "source": "PL!F41"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 9",
+  "label": "資料中心非 GPU（情境 C） FY2029",
+  "value": 29.03209928388,
+  "source": "PL!G41"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2025",
+  "value": 0.524408903259332,
+  "source": "PL!C12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2026",
+  "value": 0.556032664954185,
+  "source": "PL!D12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2027",
+  "value": 0.486895992258295,
+  "source": "PL!E12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2028",
+  "value": 0.487308426641419,
+  "source": "PL!F12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 A） FY2029",
+  "value": 0.493981445330835,
+  "source": "PL!G12"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2025",
+  "value": 0.524408903259332,
+  "source": "PL!C28"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2026",
+  "value": 0.556032664954185,
+  "source": "PL!D28"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2027",
+  "value": 0.490072158628662,
+  "source": "PL!E28"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2028",
+  "value": 0.514469263721855,
+  "source": "PL!F28"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 B） FY2029",
+  "value": 0.52777466740586,
+  "source": "PL!G28"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2025",
+  "value": 0.524408903259332,
+  "source": "PL!C44"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2026",
+  "value": 0.556032664954185,
+  "source": "PL!D44"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2027",
+  "value": 0.496605847729109,
+  "source": "PL!E44"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2028",
+  "value": 0.545886120415508,
+  "source": "PL!F44"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖 10",
+  "label": "毛利率（情境 C） FY2029",
+  "value": 0.540176883321013,
+  "source": "PL!G44"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖8",
+  "label": "情境 A 設定",
+  "value": "情境 A：原始顆數（顆數係數 1.0；v0.12 起本庫基準＝情境 B）",
+  "source": "PL!A70"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖8",
+  "label": "情境 B 設定",
+  "value": "情境 B：CY2028 顆數 ×0.8、CY2029 ×0.85",
+  "source": "PL!A118"
+ },
+ {
+  "page": "AMD",
+  "fig": "圖8",
+  "label": "情境 C 設定",
+  "value": "情境 C：CY2028–29 顆數 ×0.6",
+  "source": "PL!A166"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2026 年每股盈餘對照 共識",
+  "value": 7.59,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2026 年每股盈餘 模型基準 共識",
+  "value": 8.05510843373494,
+  "source": "Recon!E6"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2026 年每股盈餘差距（基準）共識",
+  "value": 0.0612791085289777,
+  "source": "Recon!F6"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘對照 共識（stockanalysis 15.76）",
+  "value": 15.76,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘 模型基準 共識（stockanalysis 15.76）",
+  "value": 11.1255413769645,
+  "source": "Recon!E10"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘差距（基準）共識（stockanalysis 15.76）",
+  "value": -0.294064633441339,
+  "source": "Recon!F10"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘對照 共識（tickflow 四季合計 11.23）",
+  "value": 11.23,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘 模型基準 共識（tickflow 四季合計 11.23）",
+  "value": 11.1255413769645,
+  "source": "Recon!E11"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2027 年每股盈餘差距（基準）共識（tickflow 四季合計 11.23）",
+  "value": -0.00930174737626954,
+  "source": "Recon!F11"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2028 年每股盈餘對照 共識約 $20（Motley Fool，二手）",
+  "value": 20.0,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2028 年每股盈餘 模型基準 共識約 $20（Motley Fool，二手）",
+  "value": 12.0646988146874,
+  "source": "Recon!E12"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2028 年每股盈餘差距（基準）共識約 $20（Motley Fool，二手）",
+  "value": -0.396765059265628,
+  "source": "Recon!F12"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2029 年每股盈餘對照 公司策略期間 EPS 逾 $20",
+  "value": 20.0,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2029 年每股盈餘 模型基準 公司策略期間 EPS 逾 $20",
+  "value": 13.2095024783525,
+  "source": "Recon!E13"
+ },
+ {
+  "page": "AMD",
+  "fig": "表6",
+  "label": "2029 年每股盈餘差距（基準）公司策略期間 EPS 逾 $20",
+  "value": -0.339524876082373,
+  "source": "Recon!F13"
+ },
+ {
+  "page": "AMD",
+  "fig": "表7",
+  "label": "核對格數",
+  "value": 33.0,
+  "source": "本頁計算：各頁 A 欄以「核對／檢查」開頭、且標明應為 0（或約為 0、接近 0）的列的數值格數"
+ },
+ {
+  "page": "AMD",
+  "fig": "表7",
+  "label": "不為 0 的核對格數",
+  "value": 1.0,
+  "source": "本頁計算：同上，絕對值超過容許（一般 0.01；標「接近 0」者 5）的格數"
+ },
+ {
+  "page": "AMD",
+  "fig": "橫幅",
+  "label": "現金流折現相對現價",
+  "value": -0.7588377908249805,
+  "source": "本頁計算：現金流折現目標價 ÷ 現價 − 1"
+ }
+]

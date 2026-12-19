@@ -1,0 +1,13 @@
+﻿key,col,old,new,source,reason
+pol_h_2029,H,,-0.05,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2029 年新增折減比例（低；Assumed；Andy 2026-12-16 選改基準點值）
+pol_h_2029,I,,0.1,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2029 年新增折減比例（基準；Assumed；Andy 2026-12-16 選改基準點值）
+pol_h_2029,J,,0.2,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2029 年新增折減比例（高；Assumed；Andy 2026-12-16 選改基準點值）
+pol_h_2030,H,,-0.1,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2030 年新增折減比例（低；Assumed；Andy 2026-12-16 選改基準點值）
+pol_h_2030,I,,0.05,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2030 年新增折減比例（基準；Assumed；Andy 2026-12-16 選改基準點值）
+pol_h_2030,J,,0.15,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：四大雲端 2030 年新增折減比例（高；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2029,H,,0.0,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2029 年新增折減比例（低；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2029,I,,0.15,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2029 年新增折減比例（基準；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2029,J,,0.4,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2029 年新增折減比例（高；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2030,H,,0.0,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2030 年新增折減比例（低；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2030,I,,0.15,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2030 年新增折減比例（基準；Assumed；Andy 2026-12-16 選改基準點值）
+pol_c_2030,J,,0.4,SRC_GL_353（wattonomics/docs/reports/20261216_新增GW是否下修_2028至2030年_v1.0.html）,新增列：靠融資的買方 2030 年新增折減比例（高；Assumed；Andy 2026-12-16 選改基準點值）

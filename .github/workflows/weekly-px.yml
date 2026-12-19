@@ -22,6 +22,41 @@ concurrency:
   group: weekly-px
   cancel-in-progress: false
 jobs:
+  # GPU 時租每週讀數（CoreWeave 每 MW 年收入追蹤指標；Andy 2026-12-17；說明見 tools/gpu_rent/README.md）。
+  # 獨立工作：不依賴、也不擋下面的換價流程（continue-on-error）；只動 markets/gpu_rent/ 三個檔，直接推 main。
+  # 燈號和上週不同時開一張 issue 提醒；沒變就只多一列讀數。
+  gpu_rent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 讀數
+        run: python3 -u tools/gpu_rent/track.py
+      - name: 推 main
+        if: ${{ github.event.inputs.publish != 'no' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A markets/gpu_rent
+          git commit -m "GPU 時租每週讀數 $(date -u +%F)（tools/gpu_rent）" || { echo "無變動"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 20
+          done
+      - name: 跨過門檻才提醒
+        if: ${{ github.event.inputs.publish != 'no' && hashFiles('markets/gpu_rent/alert.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/issues" \
+            -f title="GPU 時租追蹤指標跨過門檻（$(date -u +%F)）" \
+            -F body=@markets/gpu_rent/alert.md
   prices:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -77,13 +112,48 @@ jobs:
           if grep -E 'FAIL' /tmp/snap.txt; then exit 1; fi
           mkdir -p /tmp/snapout
           # 快照程式改過的檔（sens.json、coord_alt.json、sens_snapshot.json 等）原樣帶到下一個 job
-          git status --porcelain --untracked-files=all | awk '{print $2}' | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
+          git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
       - uses: actions/upload-artifact@v4
         with:
           name: snap-${{ matrix.shard }}
           path: /tmp/snapout/
+  # 算力買賣方的上市個股（Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜；2026-12-17 接入）：各家建置流程不同（自己的 make 腳本與敏感度快照），
+  # 不走 cascade，另跑 tools/weekly_px/run_buyers.sh；與硬體股的快照分片並行，成品交給 weekly 一起核對、推 main。
+  buyers:
+    needs: prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: markets/prices/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'   # 建置程式用到 3.12 的 f-string 寫法（3.11 會 SyntaxError，12-19 排程失敗）；pycel 1.0b30 在 3.12 可裝
+      - name: 安裝
+        run: |
+          pip install -q openpyxl numpy pyyaml pycel==1.0b30 python-docx beautifulsoup4
+          echo "$GITHUB_WORKSPACE/tools/textdb/bin" >> "$GITHUB_PATH"
+          git clone -q https://github.com/YinchenChang/Tokenomics /tmp/tokenomics && git -C /tmp/tokenomics checkout -q f2907cf   # 智譜 v0.1.9 固定的 Tokenomics 提交
+      - name: 六家重建
+        env:
+          TOKENOMICS_DIR: /tmp/tokenomics
+          JOBS: '2'
+        run: |
+          bash tools/weekly_px/run_buyers.sh /tmp/wbuy | tee /tmp/buyers.txt
+          if grep -E 'BUYERS_FAIL' /tmp/buyers.txt; then for f in /tmp/wbuy/log/*.txt; do echo "::group::$f"; tail -40 "$f"; echo "::endgroup::"; done; exit 1; fi
+          mkdir -p /tmp/buyout
+          git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/buyout/$(dirname "$j")"; cp "$j" "/tmp/buyout/$j"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buyers
+          path: /tmp/buyout/
   weekly:
-    needs: snap
+    needs: [snap, buyers]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -100,6 +170,10 @@ jobs:
         with:
           pattern: snap-*
           merge-multiple: true
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          name: buyers
           path: .
       - name: 安裝
         run: |

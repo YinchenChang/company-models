@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI（未上市）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #5f6368;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#5f6368;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+</style></head><body><div class="wrap">
+<header><h1>OpenAI（未上市）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做；12-16 檢查：這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 v0.6.8｜未上市、無股價｜金額：十億美元</p></header>
+<div class="banner"><span class="rt">未上市</span><p>OpenAI 未上市，模型沒有目標價與評等。基準：扣分成後營收 2026 年 27 → 2030 年 126 十億美元；2030 年全成本 277，<b>營收只付得起 46%</b>。2027–2030 年還要外部資金累計 443。管理層 2030 年營收目標是模型的 2.8 倍。</p></div>
+<div class="tiles"><div class="tile"><div class="k">2026 年營收（總額）</div><div class="v">34.2 <span class="u">十億美元</span></div><div class="n">實績推估 34.9</div></div><div class="tile"><div class="k">2030 年營收（總額）</div><div class="v">126 <span class="u">十億美元</span></div><div class="n">管理層目標 350</div></div><div class="tile"><div class="k">2030 年全成本</div><div class="v">277 <span class="u">十億美元</span></div><div class="n">算力 228</div></div><div class="tile"><div class="k">2030 年覆蓋率</div><div class="v">0.46 <span class="u">倍</span></div><div class="n">營收 ÷ 全成本</div></div><div class="tile"><div class="k">累計外部資金需求</div><div class="v">443 <span class="u">十億美元</span></div><div class="n">2027–2030 年</div></div><div class="tile"><div class="k">2030 年供給算力</div><div class="v">16.1 <span class="u">GW</span></div><div class="n">研發占需求 53%</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>付不起。</b>覆蓋率（營收 ÷ 全成本）2026 年 0.36、2027 年 0.25、2030 年 0.46 倍；五年差額合計 -631 十億美元。</li><li><b>缺口靠外部資金。</b>2026 年到位的 87 在 2027 年用完；2027–2030 年累計還要 443 十億美元，由誰出、什麼條件，模型沒有答案。</li><li><b>關鍵在營收。</b>管理層 2030 年目標 350，模型 126 十億美元。目標達成的話五年只燒 116；要達成，例如只靠 API 的話要是模型的 4.0 倍。</li><li><b>量：多數算力拿去訓練。</b>2030 年總需求 14.5 GW，研發占 53%；模型假設簽下的算力留一成閒置、其餘都用掉。第三方報導 2026 年底使用算力 5 GW，資料中心層有逐站證據的只有 0.82 GW（下界），模型不判定。</li><li><b>最需要觀察：</b>下一輪募資的金額與條件（誰出錢）；年化營收對管理層目標的進度；已簽算力合約有沒有延後取用或轉售。OpenAI 沒有公開財報，這些只能從報導與交易對手的財報看。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s7">7 專屬模組</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn">模型的命題（模型原文，2026-09-30）：OpenAI 每 VR 等值 GW 的營收能否覆蓋每 GW 全成本；若不能，缺口由誰、以什麼條件融資。OpenAI 未上市，這個模型是收支模型：沒有目標價、沒有評等，也沒有樂觀／保守情境。金額為十億美元；會計年度＝日曆年；2025 年是校準年。</p><section class="card" id="c1">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>核心問題：營收付得起全部成本嗎？</h2>
+<p class="take"><b>付不起，而且差距到 2029 年都在擴大。</b>基準：營收（扣 Microsoft 分成後）2026 年 27 → 2030 年 126 十億美元；全成本 76 → 277。每年差額 2026 年 -49、2028 年 -149、2030 年 -150，五年合計 <b>-631 十億美元</b>。光是算力成本，2030 年就是營收的 1.8 倍。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">200</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">300</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="85.0" y="325.5" width="30.0" height="10.5" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2025｜10.5 十億美元"/>
+<text x="100.0" y="319.5" class="val" text-anchor="middle">10.5</text>
+<rect x="117.0" y="306.6" width="30.0" height="29.4" rx="2" fill="#ec4647" data-tip="全成本｜2025｜29.2 十億美元"/>
+<text x="132.0" y="300.6" class="val" text-anchor="middle">29.2</text>
+<rect x="193.0" y="308.5" width="30.0" height="27.5" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2026｜27.4 十億美元"/>
+<text x="208.0" y="302.5" class="val" text-anchor="middle">27.4</text>
+<rect x="225.0" y="259.4" width="30.0" height="76.6" rx="2" fill="#ec4647" data-tip="全成本｜2026｜76.1 十億美元"/>
+<text x="240.0" y="253.4" class="val" text-anchor="middle">76.1</text>
+<rect x="301.0" y="291.9" width="30.0" height="44.1" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2027｜43.8 十億美元"/>
+<text x="316.0" y="285.9" class="val" text-anchor="middle">43.8</text>
+<rect x="333.0" y="162.9" width="30.0" height="173.1" rx="2" fill="#ec4647" data-tip="全成本｜2027｜172 十億美元"/>
+<text x="348.0" y="156.9" class="val" text-anchor="middle">172</text>
+<rect x="409.0" y="272.8" width="30.0" height="63.2" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2028｜62.7 十億美元"/>
+<text x="424.0" y="266.8" class="val" text-anchor="middle">62.7</text>
+<rect x="441.0" y="122.5" width="30.0" height="213.5" rx="2" fill="#ec4647" data-tip="全成本｜2028｜212 十億美元"/>
+<text x="456.0" y="116.5" class="val" text-anchor="middle">212</text>
+<rect x="517.0" y="237.7" width="30.0" height="98.3" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2029｜97.6 十億美元"/>
+<text x="532.0" y="231.7" class="val" text-anchor="middle">97.6</text>
+<rect x="549.0" y="82.4" width="30.0" height="253.6" rx="2" fill="#ec4647" data-tip="全成本｜2029｜252 十億美元"/>
+<text x="564.0" y="76.4" class="val" text-anchor="middle">252</text>
+<rect x="625.0" y="208.8" width="30.0" height="127.2" rx="2" fill="#257de0" data-tip="營收（扣分成後）｜2030｜126 十億美元"/>
+<text x="640.0" y="202.8" class="val" text-anchor="middle">126</text>
+<rect x="657.0" y="57.5" width="30.0" height="278.5" rx="2" fill="#ec4647" data-tip="全成本｜2030｜277 十億美元"/>
+<text x="672.0" y="51.5" class="val" text-anchor="middle">277</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">營收（扣分成後）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="68" class="lab">全成本</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>全成本＝算力成本（合約實付＋自有資本支出，現金口徑）＋非算力成本＋股權報酬。算力成本大半是已簽合約的付款，照模型把合約金額攤到各年；攤法是假設。分隔線右邊是預估。</p><p class="src">來源：Funding 自由現金流各列；Cost 命題輸出。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1</div><h2>模型的命題拆成哪幾項？每一項怎麼設？</h2>
+<p class="take">核心問題的答案：<b>不能。覆蓋率 2026 年 0.36 倍、2030 年 0.46 倍（最高）</b>；缺口靠外部資金，2027–2030 年累計 443 十億美元。</p>
+<div class="tw"><table><thead><tr><th class="">命題的一項</th><th class="">基準怎麼設</th><th class="">依據與疑點</th></tr></thead><tbody><tr><td class="">營收</td><td class="">2025 年 13.1 → 2026 年 34.2 → 2030 年 126 十億美元（總額）</td><td class="">2025 年是實際；之後由用戶數、訂閱價、token 量與 API 單價推（假設）</td></tr><tr><td class="">算力成本</td><td class="">2026 年 53 → 2027 年 142 → 2030 年 228 十億美元</td><td class="">其中合約實付 2030 年 158、自有資本支出 70；合約金額是揭露或報導值，各年攤法是假設</td></tr><tr><td class="">覆蓋率（營收 ÷ 全成本）</td><td class="">2025 年 0.36 → 2027 年 0.25 → 2030 年 0.46 倍</td><td class="">到 2030 年都不到 1 倍</td></tr><tr><td class="">資金</td><td class="">2026 年已到位 87；2027–2030 年還要外部資金累計 443 十億美元</td><td class="">最低現金 10 是假設；Amazon 條件式 35 不計入基準</td></tr><tr><td class="">管理層目標</td><td class="">2030 年營收 350 十億美元，是模型的 2.8 倍</td><td class="">只作對照，模型沒有照它校準</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>標「假設」的項目沒有公司揭露的對應數字。OpenAI 沒有公開財報，模型的歷史數字取自外流財報的轉載（二手）。</p><p class="src">來源：Funding、Cost、Revenue、Reverse 各列。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><p class="secn">OpenAI 未上市，模型沒有目標價，這一節改看命題的單位經濟：每 GW 的營收對每 GW 的全成本。</p><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>每一 GW 算力，一年賺多少、花多少？</h2>
+<p class="take"><b>2026–2030 年，每 GW 的營收只有全成本的 25%～46%。</b>換算成 VR200 晶片的等值算力，每 GW 一年營收 2027 年 7.3 → 2030 年 8.4 十億美元；每 GW 全成本 28.7 → 18.5，其中算力成本 23.7 → 15.2。成本逐年降，但營收沒有跟上。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">40</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">60</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">80</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2030</text>
+<path d="M126.8,253.4 L256.4,308.4 L386.0,310.0 L515.6,306.0 L645.2,304.2" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="253.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="每 GW 營收｜2026｜21.9 十億美元"/>
+<circle cx="256.4" cy="308.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="每 GW 營收｜2027｜7.32 十億美元"/>
+<circle cx="386.0" cy="310.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="每 GW 營收｜2028｜6.88 十億美元"/>
+<circle cx="515.6" cy="306.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="每 GW 營收｜2029｜7.96 十億美元"/>
+<circle cx="645.2" cy="304.2" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="每 GW 營收｜2030｜8.43 十億美元"/>
+<text x="126.8" y="244.4" class="val" text-anchor="middle">21.9</text>
+<text x="256.4" y="299.4" class="val" text-anchor="middle">7.32</text>
+<text x="645.2" y="295.2" class="val" text-anchor="middle">8.43</text>
+<path d="M126.8,106.3 L256.4,227.6 L386.0,248.2 L515.6,258.5 L645.2,266.3" fill="none" stroke="#ec4647" stroke-width="2.2"/>
+<circle cx="126.8" cy="106.3" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="每 GW 全成本｜2026｜60.9 十億美元"/>
+<circle cx="256.4" cy="227.6" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="每 GW 全成本｜2027｜28.7 十億美元"/>
+<circle cx="386.0" cy="248.2" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="每 GW 全成本｜2028｜23.3 十億美元"/>
+<circle cx="515.6" cy="258.5" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="每 GW 全成本｜2029｜20.5 十億美元"/>
+<circle cx="645.2" cy="266.3" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="每 GW 全成本｜2030｜18.5 十億美元"/>
+<text x="126.8" y="97.3" class="val" text-anchor="middle">60.9</text>
+<text x="256.4" y="218.6" class="val" text-anchor="middle">28.7</text>
+<text x="645.2" y="257.3" class="val" text-anchor="middle">18.5</text>
+<circle cx="720" cy="266.3" r="4" fill="#ec4647"/><text x="728" y="270.3" class="lab">每 GW 全成本 18.5</text>
+<circle cx="720" cy="304.2" r="4" fill="#257de0"/><text x="728" y="308.2" class="lab">每 GW 營收 8.43</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>分母是供給的 VR 等值 GW（各世代晶片依產出換算成 VR200）。2025 年的等值 GW 很小、比值很大，圖上從 2026 年畫起。本頁的推論：每 GW 營收偏低，和模型裡大部分算力拿去做研發（訓練）、不直接產生營收有關（見圖 7）。</p><p class="src">來源：Cost 命題輸出（每 VR 等值 GW 各列）。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">未上市、沒有目標價，這裡看的是資金缺口對關鍵假設的反應。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>2026–2030 年總共要燒多少錢？換個讀法差多少？</h2>
+<p class="take"><b>模型基準燒 560 十億美元，是管理層簡報 278 的 2.0 倍。</b>最大的差別在營收：把營收換成管理層目標、支出照模型，五年只燒 116，2029 年起自由現金流轉正（逐年路徑依模型擬合的 2027–2029 年營收；五年合計不受擬合影響）。簡報自己的數字比這個讀法多燒 162（算力 49、其餘 113），代表簡報的支出比模型高。</p>
+<svg viewBox="0 0 860 168" role="img">
+<line x1="280.0" x2="280.0" y1="34" y2="124" class="grid zero"/>
+<text x="280.0" y="140" class="tick" text-anchor="middle">0</text>
+<line x1="450.0" x2="450.0" y1="34" y2="124" class="grid"/>
+<text x="450.0" y="140" class="tick" text-anchor="middle">200</text>
+<line x1="620.0" x2="620.0" y1="34" y2="124" class="grid"/>
+<text x="620.0" y="140" class="tick" text-anchor="middle">400</text>
+<line x1="790.0" x2="790.0" y1="34" y2="124" class="grid"/>
+<text x="790.0" y="140" class="tick" text-anchor="middle">600</text>
+<text x="790" y="160" class="unit" text-anchor="end">單位：十億美元</text>
+<text x="272" y="53" class="lab" text-anchor="end">模型基準</text>
+<rect x="280.0" y="39" width="475.9" height="20" rx="2" fill="#ec4647" data-tip="模型基準｜560 十億美元"/>
+<text x="761.9" y="53" class="val">560</text>
+<text x="272" y="83" class="lab" text-anchor="end">管理層簡報自己的數字</text>
+<rect x="280.0" y="69" width="236.3" height="20" rx="2" fill="#9aa0a6" data-tip="管理層簡報自己的數字｜278 十億美元"/>
+<text x="522.3" y="83" class="val">278</text>
+<text x="272" y="113" class="lab" text-anchor="end">管理層營收目標達成、支出照模型</text>
+<rect x="280.0" y="99" width="98.4" height="20" rx="2" fill="#257de0" data-tip="管理層營收目標達成、支出照模型｜116 十億美元"/>
+<text x="384.4" y="113" class="val">116</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>自由現金流＝營收淨額 − 算力成本 − 非算力成本（股權報酬不付現，已加回）。圖上是五年合計的流出。另外兩個讀法：計入 Amazon 有條件的 35 十億美元，累計外部資金需求由 443 降到 408；自有資本支出改按持有成本攤（經濟口徑），五年差額合計由 -631 變成 -477。模型有算力換算（合約價、晶片組合）與供應商成本等敏感度，但沒有對資金缺口逐項重算的表，所以沒有龍捲風圖。</p><p class="src">來源：Reverse 第七節對帳；Funding 第四節；Cost 經濟口徑。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">沒有股價可以倒推；改由管理層的營收目標倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>管理層的營收目標要成立，什麼必須是真的？</h2>
+<p class="take">管理層 2030 年營收目標 350 十億美元，模型是 126。三選一：API 營收是模型的 <b>4.0 倍</b>，或訂閱營收是 <b>5.8 倍</b>（付費用戶 0.28 → 1.65 十億人），或兩者同時 <b>2.85 倍</b>。</p>
+<div class="tw"><table><thead><tr><th class="">條件（2030 年）</th><th class="n">模型基準</th><th class="n">目標成立所需</th></tr></thead><tbody><tr><td class="">只靠 API：API 營收</td><td class="n">74 十億美元</td><td class="n">4.01 倍</td></tr><tr><td class="">只靠訂閱：訂閱營收</td><td class="n">47 十億美元</td><td class="n">5.80 倍</td></tr><tr><td class="">只靠訂閱：付費用戶（百萬人）</td><td class="n">284</td><td class="n">1,646</td></tr><tr><td class="">訂閱與 API 同比例放大</td><td class="n">1 倍</td><td class="n">2.85 倍</td></tr></tbody></table></div><details class="fd"><summary>展開：差距可以怎麼拆</summary><div class="tw"><table><thead><tr><th class="">由模型走到目標的一種拆法（示意）</th><th class="n">十億美元</th></tr></thead><tbody><tr><td class="">模型 2030 年營收總額</td><td class="n">126</td></tr><tr><td class="">＋廣告提高到公司內部規劃</td><td class="n">94</td></tr><tr><td class="">＋用戶數提高到公司計畫</td><td class="n">13</td></tr><tr><td class="">＋其餘（模型稱核心殘差）</td><td class="n">116</td></tr><tr><td class="">＝管理層目標</td><td class="n">350</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>管理層目標取自投資人簡報的報導（模型註明只作對照）；2026 年 2 月的舊版 2030 年目標是 280 十億美元。公司計畫 2030 年週用戶 2.75 十億人。拆法是示意：簡報沒有揭露營收組成，換個順序各項數字會不同。OpenAI 沒有股價，這一節用管理層目標代替「股價隱含的條件」。</p><p class="src">來源：Reverse 第一至五節。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>賺不賺錢？虧損往哪裡走？</h2>
+<p class="take"><b>虧損比營收還大，而且逐年擴大到 2029 年。</b>營業損失 2025 年 21 → 2026 年 49 → 2027 年 128 → 2029 年 154 十億美元；2030 年 150，是當年營收的 1.2 倍。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-200</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">-100</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid zero"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">200</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="85.0" y="175.1" width="30.0" height="9.9" rx="2" fill="#257de0" data-tip="營收（總額）｜2025｜13.1 十億美元"/>
+<text x="100.0" y="169.1" class="val" text-anchor="middle">13.1</text>
+<rect x="117.0" y="185.0" width="30.0" height="15.8" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2025｜-20.9 十億美元"/>
+<text x="132.0" y="214.8" class="val" text-anchor="middle">-20.9</text>
+<rect x="193.0" y="159.2" width="30.0" height="25.8" rx="2" fill="#257de0" data-tip="營收（總額）｜2026｜34.2 十億美元"/>
+<text x="208.0" y="153.2" class="val" text-anchor="middle">34.2</text>
+<rect x="225.0" y="185.0" width="30.0" height="36.8" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2026｜-48.7 十億美元"/>
+<text x="240.0" y="235.8" class="val" text-anchor="middle">-48.7</text>
+<rect x="301.0" y="143.6" width="30.0" height="41.4" rx="2" fill="#257de0" data-tip="營收（總額）｜2027｜54.8 十億美元"/>
+<text x="316.0" y="137.6" class="val" text-anchor="middle">54.8</text>
+<rect x="333.0" y="185.0" width="30.0" height="96.7" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2027｜-128 十億美元"/>
+<text x="348.0" y="295.7" class="val" text-anchor="middle">-128</text>
+<rect x="409.0" y="125.8" width="30.0" height="59.2" rx="2" fill="#257de0" data-tip="營收（總額）｜2028｜78.4 十億美元"/>
+<text x="424.0" y="119.8" class="val" text-anchor="middle">78.4</text>
+<rect x="441.0" y="185.0" width="30.0" height="112.8" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2028｜-149 十億美元"/>
+<text x="456.0" y="311.8" class="val" text-anchor="middle">-149</text>
+<rect x="517.0" y="107.9" width="30.0" height="77.1" rx="2" fill="#257de0" data-tip="營收（總額）｜2029｜102 十億美元"/>
+<text x="532.0" y="101.9" class="val" text-anchor="middle">102</text>
+<rect x="549.0" y="185.0" width="30.0" height="116.5" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2029｜-154 十億美元"/>
+<text x="564.0" y="315.5" class="val" text-anchor="middle">-154</text>
+<rect x="625.0" y="89.6" width="30.0" height="95.4" rx="2" fill="#257de0" data-tip="營收（總額）｜2030｜126 十億美元"/>
+<text x="640.0" y="83.6" class="val" text-anchor="middle">126</text>
+<rect x="657.0" y="185.0" width="30.0" height="113.4" rx="2" fill="#ec4647" data-tip="營業利益（負＝虧損）｜2030｜-150 十億美元"/>
+<text x="672.0" y="312.4" class="val" text-anchor="middle">-150</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">營收（總額）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="68" class="lab">營業利益（負＝虧損）</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>模型的標準損益表只做到營業利益：業外、所得稅、淨利與每股盈餘公司未揭露、模型也沒有建。預測年的營業利益等於圖 1 的差額（含股權報酬；算力成本用現金口徑，資本支出當年全額計入，不是折舊）。</p><p class="src">來源：PL 第 6–13 列。</p></details>
+</section><section class="card" id="t5">
+<div class="kind">表 5</div><h2>標準損益表（2024–2025 年取自外流財報的轉載，2026–2030 年是模型預估）</h2>
+<p class="take">營收 2025 年 13.1 → 2026 年 34.2 → 2028 年 78 十億美元；毛利率 2026 年 59%、2028 年 60%、2030 年 24%（推論用的算力成本長得比營收快）。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">2026 預估</th><th class="n">2027 預估</th><th class="n">2028 預估</th><th class="n">2029 預估</th><th class="n">2030 預估</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">—</td><td class="n">3.7</td><td class="n">13.1</td><td class="n">34.2</td><td class="n">54.8</td><td class="n">78.4</td><td class="n">102.1</td><td class="n">126.4</td></tr><tr><td class="">營業成本</td><td class="n">—</td><td class="n">—</td><td class="n">7.5</td><td class="n">14.1</td><td class="n">18.1</td><td class="n">31.8</td><td class="n">56.4</td><td class="n">96.4</td></tr><tr><td class="">毛利</td><td class="n">—</td><td class="n">—</td><td class="n">5.6</td><td class="n">20.1</td><td class="n">36.7</td><td class="n">46.7</td><td class="n">45.7</td><td class="n">30.0</td></tr><tr><td class="">　毛利率</td><td class="n">—</td><td class="n">—</td><td class="n">43%</td><td class="n">59%</td><td class="n">67%</td><td class="n">60%</td><td class="n">45%</td><td class="n">24%</td></tr><tr><td class="">營業費用</td><td class="n">—</td><td class="n">—</td><td class="n">26.5</td><td class="n">68.8</td><td class="n">164.8</td><td class="n">196.1</td><td class="n">200.0</td><td class="n">180.3</td></tr><tr><td class="">營業利益</td><td class="n">—</td><td class="n">—</td><td class="n">-20.9</td><td class="n">-48.7</td><td class="n">-128.1</td><td class="n">-149.4</td><td class="n">-154.3</td><td class="n">-150.3</td></tr><tr><td class="">　營業利益率</td><td class="n">—</td><td class="n">—</td><td class="n">-160%</td><td class="n">-142%</td><td class="n">-234%</td><td class="n">-190%</td><td class="n">-151%</td><td class="n">-119%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>「—」＝未揭露。只有兩年實績可用（2023 年全部未揭露、2024 年只有營收）。營業成本＝推論用的算力成本；研發（訓練）用與閒置的算力列在營業費用。</p><p class="src">來源：PL 第 5–13 列。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含分項營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？</h2>
+<p class="take"><b>成長主要靠 API。</b>API 營收 2025 年 4.1 → 2026 年 16.5 → 2030 年 74 十億美元，占總額 32% → 59%；訂閱 8.9 → 47；廣告 2030 年只有 5.6。企業端（席位＋API）占比 2025 年 40% → 2030 年 75%。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="235.3" y2="235.3" class="grid"/>
+<text x="54" y="239.3" class="tick" text-anchor="end">50</text>
+<line x1="62" x2="710" y1="134.7" y2="134.7" class="grid"/>
+<text x="54" y="138.7" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">150</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="84.0" y="319.0" width="64.0" height="16.0" rx="2" fill="#257de0" data-tip="訂閱｜2025｜8.92 十億美元"/>
+<rect x="84.0" y="310.7" width="64.0" height="6.4" rx="2" fill="#f47230" data-tip="API｜2025｜4.15 十億美元"/>
+<text x="116.0" y="303.7" class="val" text-anchor="middle">13.1</text>
+<rect x="192.0" y="302.9" width="64.0" height="32.1" rx="2" fill="#257de0" data-tip="訂閱｜2026｜16.9 十億美元"/>
+<rect x="192.0" y="269.6" width="64.0" height="31.3" rx="2" fill="#f47230" data-tip="API｜2026｜16.5 十億美元"/>
+<rect x="192.0" y="268.1" width="64.0" height="1.0" rx="2" fill="#00b894" data-tip="廣告｜2026｜0.743 十億美元"/>
+<text x="224.0" y="261.1" class="val" text-anchor="middle">34.2</text>
+<rect x="300.0" y="285.9" width="64.0" height="49.1" rx="2" fill="#257de0" data-tip="訂閱｜2027｜25.4 十億美元"/>
+<rect x="300.0" y="230.4" width="64.0" height="53.5" rx="2" fill="#f47230" data-tip="API｜2027｜27.6 十億美元"/>
+<rect x="300.0" y="226.7" width="64.0" height="1.7" rx="2" fill="#00b894" data-tip="廣告｜2027｜1.86 十億美元"/>
+<text x="332.0" y="219.7" class="val" text-anchor="middle">54.8</text>
+<rect x="408.0" y="268.8" width="64.0" height="66.2" rx="2" fill="#257de0" data-tip="訂閱｜2028｜33.9 十億美元"/>
+<rect x="408.0" y="185.0" width="64.0" height="81.9" rx="2" fill="#f47230" data-tip="API｜2028｜41.7 十億美元"/>
+<rect x="408.0" y="179.1" width="64.0" height="3.9" rx="2" fill="#00b894" data-tip="廣告｜2028｜2.91 十億美元"/>
+<text x="440.0" y="172.1" class="val" text-anchor="middle">78.4</text>
+<rect x="516.0" y="255.1" width="64.0" height="79.9" rx="2" fill="#257de0" data-tip="訂閱｜2029｜40.7 十億美元"/>
+<rect x="516.0" y="139.8" width="64.0" height="113.3" rx="2" fill="#f47230" data-tip="API｜2029｜57.3 十億美元"/>
+<rect x="516.0" y="131.4" width="64.0" height="6.4" rx="2" fill="#00b894" data-tip="廣告｜2029｜4.16 十億美元"/>
+<text x="548.0" y="124.4" class="val" text-anchor="middle">102</text>
+<rect x="624.0" y="243.2" width="64.0" height="91.8" rx="2" fill="#257de0" data-tip="訂閱｜2030｜46.6 十億美元"/>
+<rect x="624.0" y="93.8" width="64.0" height="147.5" rx="2" fill="#f47230" data-tip="API｜2030｜74.2 十億美元"/>
+<rect x="624.0" y="82.5" width="64.0" height="9.2" rx="2" fill="#00b894" data-tip="廣告｜2030｜5.58 十億美元"/>
+<text x="656.0" y="75.5" class="val" text-anchor="middle">126</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">訂閱</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">API</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#00b894"/><text x="733" y="88" class="lab">廣告</text>
+</svg><details class="fd"><summary>展開分項營收表</summary><div class="tw"><table><thead><tr><th class="">十億美元</th><th class="n">2025</th><th class="n">2026</th><th class="n">2027</th><th class="n">2028</th><th class="n">2029</th><th class="n">2030</th></tr></thead><tbody><tr><td class="">訂閱</td><td class="n">8.9</td><td class="n">16.9</td><td class="n">25.4</td><td class="n">33.9</td><td class="n">40.7</td><td class="n">46.6</td></tr><tr><td class="">　其中企業席位</td><td class="n">1.1</td><td class="n">5.0</td><td class="n">9.4</td><td class="n">13.7</td><td class="n">17.3</td><td class="n">20.2</td></tr><tr><td class="">API</td><td class="n">4.1</td><td class="n">16.5</td><td class="n">27.6</td><td class="n">41.7</td><td class="n">57.3</td><td class="n">74.2</td></tr><tr><td class="">廣告</td><td class="n">0.0</td><td class="n">0.7</td><td class="n">1.9</td><td class="n">2.9</td><td class="n">4.2</td><td class="n">5.6</td></tr><tr><td class="">營收總額</td><td class="n">13.1</td><td class="n">34.2</td><td class="n">54.8</td><td class="n">78.4</td><td class="n">102.1</td><td class="n">126.4</td></tr><tr><td class="">Microsoft 分成</td><td class="n">2.6</td><td class="n">6.8</td><td class="n">11.0</td><td class="n">15.7</td><td class="n">4.5</td><td class="n">0.0</td></tr><tr><td class="">營收淨額</td><td class="n">10.5</td><td class="n">27.4</td><td class="n">43.8</td><td class="n">62.7</td><td class="n">97.6</td><td class="n">126.4</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>訂閱＝付費人數 × 實收月費 × 12；API＝計費 token × 有效單價；廣告＝看得到廣告的用戶 × 每人營收。2025 年對實際營收校準。圖上是總額；Microsoft 分成累計到 38 十億美元為止（模型的設定），2030 年起不再分。</p><p class="src">來源：Revenue 第三至五節。</p></details>
+</section><h2 class="sec" id="s7">7　OpenAI 專屬：算力與資金</h2><p class="secn">本頁的歸納：OpenAI 簽了大量算力合約；這些合約付不付得出來，關係到上游個股的「量」。</p><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>這一檔的「量」：算力用在哪裡？</h2>
+<p class="take"><b>大部分算力用在研發（訓練），不是服務客戶。</b>總需求 2026 年 2.6 → 2027 年 8.4 → 2030 年 14.5 GW，研發占 71% → 86% → 53%。供給（合約＋自建）2030 年 16.1 GW。2027 年跳升主要來自 Oracle 合約（4.5 GW、每年付 60 十億美元）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="170.0" y="34" width="540.0" height="302" class="fc"/>
+<text x="176.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">5</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">15</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">20</text>
+<text x="12" y="18" class="unit">GW</text>
+<text x="116.0" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="224.0" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="332.0" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="440.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="548.0" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="656.0" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="84.0" y="326.4" width="64.0" height="8.6" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2025｜0.700 GW"/>
+<rect x="84.0" y="311.3" width="64.0" height="13.1" rx="2" fill="#f47230" data-tip="研發（訓練）｜2025｜1.00 GW"/>
+<text x="116.0" y="304.3" class="val" text-anchor="middle">1.70</text>
+<rect x="192.0" y="325.7" width="64.0" height="9.3" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2026｜0.751 GW"/>
+<rect x="192.0" y="298.5" width="64.0" height="25.2" rx="2" fill="#f47230" data-tip="研發（訓練）｜2026｜1.80 GW"/>
+<rect x="192.0" y="294.2" width="64.0" height="2.3" rx="2" fill="#c9cdd2" data-tip="閒置｜2026｜0.283 GW"/>
+<text x="224.0" y="287.2" class="val" text-anchor="middle">2.83</text>
+<rect x="300.0" y="319.0" width="64.0" height="16.0" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2027｜1.19 GW"/>
+<rect x="300.0" y="210.1" width="64.0" height="106.9" rx="2" fill="#f47230" data-tip="研發（訓練）｜2027｜7.21 GW"/>
+<rect x="300.0" y="196.0" width="64.0" height="12.1" rx="2" fill="#c9cdd2" data-tip="閒置｜2027｜0.934 GW"/>
+<text x="332.0" y="189.0" class="val" text-anchor="middle">9.34</text>
+<rect x="408.0" y="305.4" width="64.0" height="29.6" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2028｜2.09 GW"/>
+<rect x="408.0" y="180.2" width="64.0" height="123.2" rx="2" fill="#f47230" data-tip="研發（訓練）｜2028｜8.29 GW"/>
+<rect x="408.0" y="162.8" width="64.0" height="15.4" rx="2" fill="#c9cdd2" data-tip="閒置｜2028｜1.15 GW"/>
+<text x="440.0" y="155.8" class="val" text-anchor="middle">11.5</text>
+<rect x="516.0" y="279.7" width="64.0" height="55.3" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2029｜3.80 GW"/>
+<rect x="516.0" y="146.2" width="64.0" height="131.5" rx="2" fill="#f47230" data-tip="研發（訓練）｜2029｜8.84 GW"/>
+<rect x="516.0" y="125.0" width="64.0" height="19.2" rx="2" fill="#c9cdd2" data-tip="閒置｜2029｜1.40 GW"/>
+<text x="548.0" y="118.0" class="val" text-anchor="middle">14.0</text>
+<rect x="624.0" y="234.4" width="64.0" height="100.6" rx="2" fill="#257de0" data-tip="推論（服務客戶）｜2030｜6.79 GW"/>
+<rect x="624.0" y="118.3" width="64.0" height="114.1" rx="2" fill="#f47230" data-tip="研發（訓練）｜2030｜7.69 GW"/>
+<rect x="624.0" y="94.0" width="64.0" height="22.3" rx="2" fill="#c9cdd2" data-tip="閒置｜2030｜1.61 GW"/>
+<text x="656.0" y="87.0" class="val" text-anchor="middle">16.1</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">推論（服務客戶）</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">研發（訓練）</text>
+<rect x="718" y="79" width="10" height="10" rx="2" fill="#c9cdd2"/><text x="733" y="88" class="lab">閒置</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>GW 是實體 IT 電力口徑。供給由合約推：揭露 GW 的合約照揭露值，其餘用付款金額 ÷ 每 GW 合約價（假設）反推。2026 年起，研發 GW 在模型裡是「供給扣掉閒置與推論後的餘額」（推論優先、其餘歸研發），所以供給多少、研發就多少；研發算力成本 2030 年 109、推論 96 十億美元。研發（含人事）占全部營運成本 2027 年 69%、2030 年 45%。</p><p class="src">來源：Compute 第八至十節；Cost 第二、六節。</p></details>
+</section><section class="card" id="c8">
+<div class="kind">圖 8</div><h2>錢從哪裡來？還缺多少？</h2>
+<p class="take"><b>2026 年募到的 87 十億美元，2027 年就用完。</b>之後每年要再找外部資金：2027 年 38、2028 年 135、2029 年 138、2030 年 132，累計 <b>443 十億美元</b>。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-200</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">-100</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid zero"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">200</text>
+<text x="12" y="18" class="unit">十億美元</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2026</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2027</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2028</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2029</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2030</text>
+<rect x="95.8" y="185.0" width="30.0" height="29.8" rx="2" fill="#ec4647" data-tip="自由現金流｜2026｜-39.4 十億美元"/>
+<text x="110.8" y="228.8" class="val" text-anchor="middle">-39.4</text>
+<rect x="127.8" y="185.0" width="30.0" height="1.0" rx="2" fill="#f47230" data-tip="當年要再找的外部資金｜2026｜0.000 十億美元"/>
+<text x="142.8" y="179.0" class="val" text-anchor="middle">0.000</text>
+<rect x="225.4" y="185.0" width="30.0" height="87.6" rx="2" fill="#ec4647" data-tip="自由現金流｜2027｜-116 十億美元"/>
+<text x="240.4" y="286.6" class="val" text-anchor="middle">-116</text>
+<rect x="257.4" y="156.0" width="30.0" height="29.0" rx="2" fill="#f47230" data-tip="當年要再找的外部資金｜2027｜38.4 十億美元"/>
+<text x="272.4" y="150.0" class="val" text-anchor="middle">38.4</text>
+<rect x="355.0" y="185.0" width="30.0" height="101.8" rx="2" fill="#ec4647" data-tip="自由現金流｜2028｜-135 十億美元"/>
+<text x="370.0" y="300.8" class="val" text-anchor="middle">-135</text>
+<rect x="387.0" y="83.2" width="30.0" height="101.8" rx="2" fill="#f47230" data-tip="當年要再找的外部資金｜2028｜135 十億美元"/>
+<text x="402.0" y="77.2" class="val" text-anchor="middle">135</text>
+<rect x="484.6" y="185.0" width="30.0" height="103.9" rx="2" fill="#ec4647" data-tip="自由現金流｜2029｜-138 十億美元"/>
+<text x="499.6" y="302.9" class="val" text-anchor="middle">-138</text>
+<rect x="516.6" y="81.1" width="30.0" height="103.9" rx="2" fill="#f47230" data-tip="當年要再找的外部資金｜2029｜138 十億美元"/>
+<text x="531.6" y="75.1" class="val" text-anchor="middle">138</text>
+<rect x="614.2" y="185.0" width="30.0" height="99.6" rx="2" fill="#ec4647" data-tip="自由現金流｜2030｜-132 十億美元"/>
+<text x="629.2" y="298.6" class="val" text-anchor="middle">-132</text>
+<rect x="646.2" y="85.4" width="30.0" height="99.6" rx="2" fill="#f47230" data-tip="當年要再找的外部資金｜2030｜132 十億美元"/>
+<text x="661.2" y="79.4" class="val" text-anchor="middle">132</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#ec4647"/><text x="733" y="48" class="lab">自由現金流</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">當年要再找的外部資金</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>規則（模型的設定）：先用手上現金，再用已到位的融資，年底現金低於最低現金（10 十億美元，假設）的部分就是當年外部資金需求。模型沒有回答「由誰、以什麼條件」出這筆錢。另有只列示、不算資金來源的項目：Nvidia 擔保與晶片融資（後者洽談中）兩項或有負債合計 600、表外承諾 665 十億美元（報導值）。</p><p class="src">來源：Funding 第一至五節。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t6">
+<div class="kind">表 6</div><h2>模型和實績、和資料中心層對得起來嗎？</h2>
+<p class="take">營收對得上：模型 2026 年 34.2，用到 11 月的實績推估是 34.9（34.4～35.3）十億美元，差 -0.7。<b>量還不能判定：</b>OpenAI 2026 年底使用算力的第三方報導值 5 GW，資料中心層有逐站證據的配置是 0.82 GW（只計有證據的站點，是下界），報導值是它的 6.1 倍；模型只列參考、不判定。</p>
+<div class="tw"><table><thead><tr><th class="">對照項目</th><th class="">本模型／報導值</th><th class="">對照值</th><th class="">說明</th></tr></thead><tbody><tr><td class="">2026 年營收總額（十億美元）</td><td class="">34.2</td><td class="">34.9（34.4～35.3）</td><td class="">對照值＝前三季＋第四季推估</td></tr><tr><td class="">2026 年營收：管理層目標（十億美元）</td><td class="">34.2</td><td class="">36</td><td class="">模型略低於目標</td></tr><tr><td class="">2026 年底使用算力（GW）</td><td class="">5</td><td class="">0.82</td><td class="">報導值對資料中心層配置（v0.3.9）</td></tr><tr><td class="">2025 年算力支出（十億美元）</td><td class="">14.8</td><td class="">20.4</td><td class="">模型的合約實付對實際支出</td></tr><tr><td class="">2026–2030 年自由現金流合計（十億美元）</td><td class="">-560</td><td class="">-278</td><td class="">模型基準對管理層簡報</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>模型的協調頁說明：營收與層級的每 GW 營收是同一個來源校準的，不能當獨立對照；所以沒有可判定的項目。報導值與配置值都出自資料中心層的資料，報導值不是公司實績。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</p><p class="src">來源：Revenue 第六節與 2026 實績推估段；Coord D、E 節；Reverse 第七節。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t7">
+<div class="kind">表 7</div><h2>模型自己的檢查都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.6.8（2026-12-13）。檢查頁：通過 83 項、錯誤 0 項、提示 3 項。2026 年營收已對到 11 月的實績推估。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.6.8</td></tr><tr><td class="">檢查頁</td><td class="n">通過 83／錯誤 0／提示 3</td></tr><tr><td class="">歷史數字來源</td><td class="n">外流財報的轉載與報導（二手）；OpenAI 沒有公開財報</td></tr><tr><td class="">資料中心層快照</td><td class="n">v0.3.9｜20261119_Wattonomics_v0.3.9.xlsx</td></tr><tr><td class="">股價</td><td class="n">未上市，無</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>提示（WARN）是超出期望但不計入錯誤的項目；只列示（INFO）的不計。</p><p class="src">來源：Checks；README；Coord。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「營收付不起成本、要大量外部資金」（可觀察）</h3><ul><li><b>營收</b>：2027 年營收若明顯高於模型的 55 十億美元、往模型依管理層 2026、2030 年目標與五年合計擬合的 2027 年路徑值 75 靠近（簡報沒有揭露 2027–2029 年），缺口會快速縮小（營收照目標時，五年只燒 116）。</li><li><b>合約付款</b>：算力成本大半是合約。Oracle、Microsoft 的付款時程若延後或重談，142（2027 年）這個數字會降。</li><li><b>融資</b>：2028 年起每年要 132～138 十億美元。看得到的訊號是新一輪募資的金額與條件、上市進度、供應商融資。</li><li><b>每季可觀察</b>：年化營收的報導、付費用戶數、API 價格調整、新簽或改簽的算力合約。</li></ul></div><div class="box pend"><h3>新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）</h3><ul><li><b>量的對照。</b>第三方報導的 2026 年底使用算力 5 GW，資料中心層有逐站證據的配置 0.82 GW（下界）。Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。</li><li><b>研發算力是餘額。</b>模型假設簽下的算力留一成閒置、其餘都會用掉（扣掉推論後全算研發）。若 OpenAI 實際上延後取用或轉售，算力成本與資金缺口都會比模型小。這是判斷題，尚未決定。預設：維持。</li><li><b>Amazon 條件式 35 十億美元。</b>基準不計入。預設：維持，條件成就再計入。</li></ul></div><div class="box "><h3>模型的已知限制</h3><ul><li>OpenAI 沒有公開財報：歷史數字是二手轉載，合約金額與 GW 多為報導值。</li><li>沒有目標價、評等、樂觀／保守情境，也沒有對資金缺口逐項重算的敏感度表。</li><li>算力成本用現金口徑（資本支出當年全額計入）；損益只做到營業利益。</li><li>未揭露 GW 的合約，GW 由付款 ÷ 每 GW 合約價（假設）反推。</li></ul></div>
+<footer>資料：openai/dist/20261213_OpenAI收支模型_v0_6_8.xlsx（收支模型計算程式的輸出）。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。OpenAI 未上市，本頁沒有目標價與評等。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

@@ -21,7 +21,7 @@ SCN.base("um28_C")   # A／C 讀本檔；其他鍵（含 B）讀 Siliconomics
 | 情境 | 名稱 | 記憶體價格路徑 |
 |---|---|---|
 | A | 順利 | 2027–28 高檔持平、2029 緩降（BofA、TrendForce 型） |
-| B | 平平＝Siliconomics 基準 | 2027 Q2 見頂、2028 回落約一半、2029 溫和回升（Citi、Bernstein 型） |
+| B | 平平＝Siliconomics 基準 | 一般 DRAM 2027 上半年見頂、2028 年均約 −20%、2029 再跌約兩成（Omdia、Goldman 型；v0.24 起）；NAND 2027 Q2 見頂、2028 回落約一半（Bernstein 型） |
 | C | 不如預期 | 2028 回到 2025 年價格水準、2029 自谷底回升（完整循環） |
 
 ## 數值（A、C；B 為對照，讀自 Siliconomics v0.16）

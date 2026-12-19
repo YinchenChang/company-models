@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adoptonomics｜AI 在軟體端：用了多少、付了多少、誰被替代</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+</style></head><body><div class="wrap">
+<header><h1>Adoptonomics｜AI 在軟體端：用了多少、付了多少、誰被替代</h1><p class="sub">需求層（軟體與網路服務）。讀法：先看 5 張圖，再看 5 張表；每張下方可展開看算法與來源。</p></header>
+<div class="lead"><h3>先講結論</h3><ol><li><b>用的人很多</b>：美國成人使用率 49%，日韓台都在四到五成；但企業使用率只有 17–20%，工作中的 AI 工時占比一年來持平在 5% 上下。</li><li><b>付的錢還少</b>：應用層公司 AI 營收占比中位數 4.7%。token 用量兩年 330 倍，遠快於營收，由此推論（本層沒有單價資料，不是直接量到的）每個 token 的價格在大跌，價值多數留在上游或使用者手上。</li><li><b>最該追蹤</b>：(1) AI 營收占比有沒有從個位數往上走；(2) 按人頭計價的軟體公司淨留存率是否跌破 100%；(3) IT 服務業是否出現營收成長而人數下降。</li></ol></div>
+<div class="tiles"><div class="tile"><div class="k">美國成人使用率</div><div class="v">49% <span class="u"></span></div><div class="n">2024 年 33%</div></div><div class="tile"><div class="k">AI 輔助工時占比</div><div class="v">5.3% <span class="u"></span></div><div class="n">美國全體就業者</div></div><div class="tile"><div class="k">AI 營收占比中位數</div><div class="v">4.7% <span class="u"></span></div><div class="n">應用層公司</div></div><div class="tile"><div class="k">Google 月 token</div><div class="v">3,200 <span class="u">兆</span></div><div class="n">兩年 330 倍</div></div></div>
+<nav><a href="#c1">圖1 觸及</a><a href="#c2">圖2 工時</a><a href="#c3">圖3 AI營收</a><a href="#c4">圖4 用量</a><a href="#c5">圖5 留存率</a><a href="#t1">表1 主指標</a><a href="#t2">表2 速度</a><a href="#t3">表3 籃子</a><a href="#t4">表4 替代風險</a><a href="#t5">表5 IT服務</a></nav>
+<section class="card" id="c1">
+<div class="kind">圖 1｜觸及</div><h2>有多少人已經在用生成式 AI？</h2>
+<p class="take">美、日、韓、台的個人使用率已到四到五成（歐盟較低，見圖）：美國成人 <b>49%</b>（2024 年為 33%）、日本 52%、韓國 45%、台灣 43%。企業端慢得多：美國企業使用率 <b>17%</b>、歐盟 20%。<b>個人已經普及，企業才剛開始</b>，營收成長的空間在企業端與付費轉換。</p>
+<svg viewBox="0 0 860 288" role="img">
+<line x1="190.0" x2="190.0" y1="34" y2="244" class="grid zero"/>
+<text x="190.0" y="260" class="tick" text-anchor="middle">0</text>
+<line x1="390.0" x2="390.0" y1="34" y2="244" class="grid"/>
+<text x="390.0" y="260" class="tick" text-anchor="middle">20</text>
+<line x1="590.0" x2="590.0" y1="34" y2="244" class="grid"/>
+<text x="590.0" y="260" class="tick" text-anchor="middle">40</text>
+<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
+<text x="790.0" y="260" class="tick" text-anchor="middle">60</text>
+<text x="790" y="280" class="unit" text-anchor="end">單位：% 人口</text>
+<text x="182" y="53" class="lab" text-anchor="end">日本（20 歲以上，網路問卷）</text>
+<rect x="190.0" y="39" width="522.0" height="20" rx="2" fill="#257de0" data-tip="日本（20 歲以上，網路問卷）｜52.2 % 人口"/>
+<text x="718.0" y="53" class="val">52.2</text>
+<text x="182" y="83" class="lab" text-anchor="end">美國（18–64 歲，工作以外）</text>
+<rect x="190.0" y="69" width="494.9" height="20" rx="2" fill="#257de0" data-tip="美國（18–64 歲，工作以外）｜49.5 % 人口"/>
+<text x="690.9" y="83" class="val">49.5</text>
+<text x="182" y="113" class="lab" text-anchor="end">美國（成人，聊天機器人）</text>
+<rect x="190.0" y="99" width="490.0" height="20" rx="2" fill="#257de0" data-tip="美國（成人，聊天機器人）｜49.0 % 人口"/>
+<text x="686.0" y="113" class="val">49.0</text>
+<text x="182" y="143" class="lab" text-anchor="end">韓國</text>
+<rect x="190.0" y="129" width="445.0" height="20" rx="2" fill="#257de0" data-tip="韓國｜44.5 % 人口"/>
+<text x="641.0" y="143" class="val">44.5</text>
+<text x="182" y="173" class="lab" text-anchor="end">台灣</text>
+<rect x="190.0" y="159" width="431.9" height="20" rx="2" fill="#257de0" data-tip="台灣｜43.2 % 人口"/>
+<text x="627.9" y="173" class="val">43.2</text>
+<text x="182" y="203" class="lab" text-anchor="end">歐盟（16–74 歲，近三個月）</text>
+<rect x="190.0" y="189" width="326.6" height="20" rx="2" fill="#257de0" data-tip="歐盟（16–74 歲，近三個月）｜32.7 % 人口"/>
+<text x="522.6" y="203" class="val">32.7</text>
+<text x="182" y="233" class="lab" text-anchor="end">全球（15–64 歲，遙測推估）</text>
+<rect x="190.0" y="219" width="188.0" height="20" rx="2" fill="#257de0" data-tip="全球（15–64 歲，遙測推估）｜18.8 % 人口"/>
+<text x="384.0" y="233" class="val">18.8</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>各國調查的年齡範圍、問法（「用過」或「近三個月用過」）與調查方式不同，不能精確比較，只看量級。全球數字是 Microsoft 由遙測推估，口徑最窄。</p><p class="src">來源：indicators.csv：C1_JP、C1_RPS_NW、C1_PEW、C1_KR、C1_TW、C1_EU、C3_MSFT、E1_BTOS、E1_EU 的值欄。</p></details>
+</section><section class="card" id="c2">
+<div class="kind">圖 2｜強度與回報</div><h2>工作時間裡有多少是 AI 輔助的？省下多少工時？</h2>
+<p class="take">美國全體就業者 AI 輔助的工時占 <b>5.3%</b>，省下的工時占 <b>2.1%</b>；電腦與數學職業分別是 11.6% 與 3.6%，約為全體的兩倍。<b>全體的輔助工時占比一年來沒有上升</b>（2025Q3 為 5.7%），節省工時占比只小幅上升：使用的人變多了，但每個人工作中用 AI 的時間還沒有跟著增加。這是「AI 帶來生產力」論點目前最弱的一環。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">5</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">15</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">20</text>
+<text x="12" y="18" class="unit">% 總工時</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">24Q4</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">25Q1</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">25Q2</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">25Q3</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">25Q4</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">26Q1</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">26Q2</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">26Q3</text>
+<path d="M102.5,197.4 L183.5,190.6 L264.5,156.0 L345.5,178.4 L426.5,190.4 L507.5,167.3 L588.5,107.4 L669.5,161.3" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="102.5" cy="197.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜24Q4｜9.18 % 總工時"/>
+<circle cx="183.5" cy="190.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜25Q1｜9.63 % 總工時"/>
+<circle cx="264.5" cy="156.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜25Q2｜11.9 % 總工時"/>
+<circle cx="345.5" cy="178.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜25Q3｜10.4 % 總工時"/>
+<circle cx="426.5" cy="190.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜25Q4｜9.64 % 總工時"/>
+<circle cx="507.5" cy="167.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜26Q1｜11.2 % 總工時"/>
+<circle cx="588.5" cy="107.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜26Q2｜15.1 % 總工時"/>
+<circle cx="669.5" cy="161.3" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：輔助工時｜26Q3｜11.6 % 總工時"/>
+<path d="M345.5,249.5 L426.5,251.6 L507.5,245.9 L588.5,241.3 L669.5,255.8" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="345.5" cy="249.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="全體：輔助工時｜25Q3｜5.73 % 總工時"/>
+<circle cx="426.5" cy="251.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="全體：輔助工時｜25Q4｜5.59 % 總工時"/>
+<circle cx="507.5" cy="245.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="全體：輔助工時｜26Q1｜5.97 % 總工時"/>
+<circle cx="588.5" cy="241.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="全體：輔助工時｜26Q2｜6.27 % 總工時"/>
+<circle cx="669.5" cy="255.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="全體：輔助工時｜26Q3｜5.31 % 總工時"/>
+<text x="669.5" y="246.8" class="val" text-anchor="middle">5.31</text>
+<path d="M102.5,296.1 L183.5,283.6 L264.5,278.6 L345.5,283.5 L426.5,270.8 L507.5,278.5 L588.5,263.1 L669.5,281.0" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="102.5" cy="296.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜24Q4｜2.64 % 總工時"/>
+<circle cx="183.5" cy="283.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜25Q1｜3.47 % 總工時"/>
+<circle cx="264.5" cy="278.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜25Q2｜3.80 % 總工時"/>
+<circle cx="345.5" cy="283.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜25Q3｜3.48 % 總工時"/>
+<circle cx="426.5" cy="270.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜25Q4｜4.32 % 總工時"/>
+<circle cx="507.5" cy="278.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜26Q1｜3.81 % 總工時"/>
+<circle cx="588.5" cy="263.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜26Q2｜4.83 % 總工時"/>
+<circle cx="669.5" cy="281.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="電腦與數學職業：節省工時｜26Q3｜3.64 % 總工時"/>
+<path d="M345.5,309.4 L507.5,304.7 L588.5,303.2 L669.5,304.6" fill="none" stroke="#f2a600" stroke-width="2.2"/>
+<circle cx="345.5" cy="309.4" r="4" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-tip="全體：節省工時｜25Q3｜1.76 % 總工時"/>
+<circle cx="507.5" cy="304.7" r="4" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-tip="全體：節省工時｜26Q1｜2.07 % 總工時"/>
+<circle cx="588.5" cy="303.2" r="4" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-tip="全體：節省工時｜26Q2｜2.17 % 總工時"/>
+<circle cx="669.5" cy="304.6" r="4" fill="#f2a600" stroke="#fff" stroke-width="1.5" data-tip="全體：節省工時｜26Q3｜2.08 % 總工時"/>
+<text x="669.5" y="295.6" class="val" text-anchor="middle">2.08</text>
+<circle cx="720" cy="161.3" r="4" fill="#257de0"/><text x="728" y="165.3" class="lab">電腦與數學職業：輔助工時 11.6</text>
+<circle cx="720" cy="255.8" r="4" fill="#f47230"/><text x="728" y="259.8" class="lab">全體：輔助工時 5.31</text>
+<circle cx="720" cy="281.0" r="4" fill="#00b894"/><text x="728" y="285.0" class="lab">電腦與數學職業：節省工時 3.64</text>
+<circle cx="720" cy="304.6" r="4" fill="#f2a600"/><text x="728" y="308.6" class="lab">全體：節省工時 2.08</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>來源是美國聯準會體系的即時人口調查（季度），問就業者上週工作中使用生成式 AI 的時數與自估節省的時數。節省工時是受訪者自估，偏主觀。全體序列在本資料檔自 2025 年第三季起登錄；缺值的季度圖上以直線相連。</p><p class="src">來源：timeseries.csv：E3_RPS_HRS、R1_RPS_TS、E3_RPS_HRS_CM、R1_RPS_TS_CM。</p></details>
+</section><section class="card" id="c3">
+<div class="kind">圖 3｜金額（主指標）</div><h2>軟體公司的營收裡，AI 產品已經占多少？</h2>
+<p class="take">扣掉 Microsoft（它同時是模型供應方），有揭露的軟體與服務公司 AI 相關營收占比中位數只有 <b>4.7%</b>；其中最高的是 Workday 的 7.4%。金額仍小但成長很快：Salesforce 的 Agentforce 年化營收（同一口徑）從 2025-10 的 0.5 增到 2026-04 的 1.2 十億美元；2026-07 起公司改用較寬的口徑（1.5 十億美元），與前面不能相接，圖上與中位數用的是這個最新口徑。<b>AI 對應用層公司還是「個位數百分比」的生意</b>，算力投資的回收目前主要不在這一層。</p>
+<svg viewBox="0 0 860 288" role="img">
+<line x1="190.0" x2="190.0" y1="34" y2="244" class="grid zero"/>
+<text x="190.0" y="260" class="tick" text-anchor="middle">0</text>
+<line x1="310.0" x2="310.0" y1="34" y2="244" class="grid"/>
+<text x="310.0" y="260" class="tick" text-anchor="middle">2.5</text>
+<line x1="430.0" x2="430.0" y1="34" y2="244" class="grid"/>
+<text x="430.0" y="260" class="tick" text-anchor="middle">5</text>
+<line x1="550.0" x2="550.0" y1="34" y2="244" class="grid"/>
+<text x="550.0" y="260" class="tick" text-anchor="middle">7.5</text>
+<line x1="670.0" x2="670.0" y1="34" y2="244" class="grid"/>
+<text x="670.0" y="260" class="tick" text-anchor="middle">10</text>
+<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
+<text x="790.0" y="260" class="tick" text-anchor="middle">12.5</text>
+<text x="790" y="280" class="unit" text-anchor="end">單位：% 對應營收（分母見表 3）</text>
+<text x="182" y="53" class="lab" text-anchor="end">Microsoft（2026-03）</text>
+<rect x="190.0" y="39" width="535.6" height="20" rx="2" fill="#9aa0a6" data-tip="Microsoft（2026-03）｜11.2 % 對應營收（分母見表 3）"/>
+<text x="731.6" y="53" class="val">11.2</text>
+<text x="182" y="83" class="lab" text-anchor="end">Workday（2026-10）</text>
+<rect x="190.0" y="69" width="355.5" height="20" rx="2" fill="#257de0" data-tip="Workday（2026-10）｜7.41 % 對應營收（分母見表 3）"/>
+<text x="551.5" y="83" class="val">7.41</text>
+<text x="182" y="113" class="lab" text-anchor="end">ServiceNow（2026-06）</text>
+<rect x="190.0" y="99" width="309.5" height="20" rx="2" fill="#257de0" data-tip="ServiceNow（2026-06）｜6.45 % 對應營收（分母見表 3）"/>
+<text x="505.5" y="113" class="val">6.45</text>
+<text x="182" y="143" class="lab" text-anchor="end">Accenture（2025-11）</text>
+<rect x="190.0" y="129" width="282.4" height="20" rx="2" fill="#257de0" data-tip="Accenture（2025-11）｜5.88 % 對應營收（分母見表 3）"/>
+<text x="478.4" y="143" class="val">5.88</text>
+<text x="182" y="173" class="lab" text-anchor="end">Salesforce（2026-07）</text>
+<rect x="190.0" y="159" width="166.4" height="20" rx="2" fill="#257de0" data-tip="Salesforce（2026-07）｜3.47 % 對應營收（分母見表 3）"/>
+<text x="362.4" y="173" class="val">3.47</text>
+<text x="182" y="203" class="lab" text-anchor="end">Adobe（2026-08）</text>
+<rect x="190.0" y="189" width="113.5" height="20" rx="2" fill="#257de0" data-tip="Adobe（2026-08）｜2.36 % 對應營收（分母見表 3）"/>
+<text x="309.5" y="203" class="val">2.36</text>
+<text x="182" y="233" class="lab" text-anchor="end">Snowflake（2025-10）</text>
+<rect x="190.0" y="219" width="103.6" height="20" rx="2" fill="#257de0" data-tip="Snowflake（2025-10）｜2.16 % 對應營收（分母見表 3）"/>
+<text x="299.6" y="233" class="val">2.16</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>分子是各公司自己定義並揭露的 AI 年化經常性營收、合約值或當季營收，分母是各公司最接近的營收口徑（訂閱營收年化、總年化經常性營收或當季營收，見表 3），所以橫軸是「占對應營收的百分比」，不是嚴格的占公司總營收。各家定義寬窄不一（灰色的 Microsoft 沒有揭露口徑細節，且與模型供應方同源），全部是公司自揭數字。每家取最新一次揭露。</p><p class="src">來源：ai_rev_basket.csv：納入彙總＝是、單位為十億美元且有分母的列；每家取季末最新一列。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4｜用量</div><h2>token 用量成長有多快？</h2>
+<p class="take">Google 全產品每月處理的 token 從 2024-05 的 9.7 兆增加到 2026-05 的 <b>3,200 兆</b>，兩年約 <b>330 倍</b>（縱軸是對數刻度）。另一個先行訊號：OpenRouter 平台上由代理人程式產生的 token 占比一年內從 8% 升到 <b>76%</b>。<b>用量的成長遠快於使用人數與營收</b>：每個使用者（與代理人）耗用的 token 暴增；營收沒有同步放大，推論是單價同時大跌（本層沒有單價資料）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">1</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">10</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">1,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">10,000</text>
+<text x="12" y="18" class="unit">兆 token／月（對數）</text>
+<text x="170.0" y="354" class="tick" text-anchor="middle">2024-05</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2025-05</text>
+<text x="602.0" y="354" class="tick" text-anchor="middle">2026-05</text>
+<path d="M170.0,261.5 L386.0,133.6 L602.0,71.4" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="170.0" cy="261.5" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Google 每月 token｜2024-05｜9.70 兆 token／月（對數）"/>
+<circle cx="386.0" cy="133.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Google 每月 token｜2025-05｜480 兆 token／月（對數）"/>
+<circle cx="602.0" cy="71.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Google 每月 token｜2026-05｜3,200 兆 token／月（對數）"/>
+<text x="170.0" y="252.5" class="val" text-anchor="middle">9.70</text>
+<text x="386.0" y="124.6" class="val" text-anchor="middle">480</text>
+<text x="602.0" y="62.4" class="val" text-anchor="middle">3,200</text>
+<circle cx="720" cy="71.4" r="4" fill="#257de0"/><text x="728" y="75.4" class="lab">Google 每月 token 3,200</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>Google 的數字是公司在發表會上自揭的全產品合計（媒體報導），未經校準，不能直接換算成付費需求。OpenRouter 是單一平台的樣本。</p><p class="src">來源：timeseries.csv：UP_GOOGLE_TOK；indicators.csv：E8_OR_AGENT 值與前值。</p></details>
+</section><section class="card" id="c5">
+<div class="kind">圖 5｜替代與侵蝕</div><h2>既有軟體公司的老客戶，花的錢是變多還是變少？</h2>
+<p class="take">淨留存率高於 100% 代表老客戶年年加碼。Snowflake 從 2022 年的 178% 降到 2025 年的 125%，最新為 129%，已止穩；HubSpot 從 110% 降到 <b>101%</b>，幾乎沒有加碼。<b>到目前為止，下滑主要發生在 2022–2024 年，比生成式 AI 普及還早（原因本資料沒有拆解），還看不到之後的第二波下滑</b>；若按人頭計價的公司留存率跌破 100%，才是「被 AI 替代」的實證。</p>
+<svg viewBox="0 0 860 380" role="img">
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">80</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">100</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">120</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">140</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">160</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">180</text>
+<text x="12" y="18" class="unit">% 淨留存率</text>
+<text x="126.8" y="354" class="tick" text-anchor="middle">2022</text>
+<text x="256.4" y="354" class="tick" text-anchor="middle">2023</text>
+<text x="386.0" y="354" class="tick" text-anchor="middle">2024</text>
+<text x="515.6" y="354" class="tick" text-anchor="middle">2025</text>
+<text x="645.2" y="354" class="tick" text-anchor="middle">2026</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="ref"/>
+<text x="68" y="270.6" class="refl">100%＝老客戶支出持平</text>
+<path d="M126.8,40.0 L256.4,100.4 L386.0,175.9 L515.6,200.1 L645.2,188.0" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="126.8" cy="40.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Snowflake｜2022｜178 % 淨留存率"/>
+<circle cx="256.4" cy="100.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Snowflake｜2023｜158 % 淨留存率"/>
+<circle cx="386.0" cy="175.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Snowflake｜2024｜133 % 淨留存率"/>
+<circle cx="515.6" cy="200.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Snowflake｜2025｜125 % 淨留存率"/>
+<circle cx="645.2" cy="188.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="Snowflake｜2026｜129 % 淨留存率"/>
+<path d="M386.0,218.2 L515.6,239.4 L645.2,230.3" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="386.0" cy="218.2" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="CrowdStrike｜2024｜119 % 淨留存率"/>
+<circle cx="515.6" cy="239.4" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="CrowdStrike｜2025｜112 % 淨留存率"/>
+<circle cx="645.2" cy="230.3" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="CrowdStrike｜2026｜115 % 淨留存率"/>
+<path d="M126.8,244.5 L256.4,266.5 L386.0,270.2 L515.6,265.0 L645.2,272.6" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="126.8" cy="244.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="HubSpot｜2022｜110 % 淨留存率"/>
+<circle cx="256.4" cy="266.5" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="HubSpot｜2023｜103 % 淨留存率"/>
+<circle cx="386.0" cy="270.2" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="HubSpot｜2024｜102 % 淨留存率"/>
+<circle cx="515.6" cy="265.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="HubSpot｜2025｜104 % 淨留存率"/>
+<circle cx="645.2" cy="272.6" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="HubSpot｜2026｜101 % 淨留存率"/>
+<circle cx="720" cy="188.0" r="4" fill="#257de0"/><text x="728" y="192.0" class="lab">Snowflake 129</text>
+<circle cx="720" cy="230.3" r="4" fill="#f47230"/><text x="728" y="234.3" class="lab">CrowdStrike 115</text>
+<circle cx="720" cy="272.6" r="4" fill="#00b894"/><text x="728" y="276.6" class="lab">HubSpot 101</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>淨留存率＝同一批客戶今年的經常性營收 ÷ 去年，各公司定義略有不同。橫軸是財報期末所在的曆年（同一年有多筆時取最後一筆；期末在 1 月的財年會落在該曆年）。</p><p class="src">來源：subst_nrr.csv：Snowflake、CrowdStrike、HubSpot 各期。</p></details>
+</section><section class="card" id="t1">
+<div class="kind">表 1｜四層主指標</div><h2>觸及、強度、金額、回報：每一層現在的讀數</h2>
+<p class="take">由上而下是一條漏斗：很多人用過（觸及）→ 用得多深（強度）→ 付了多少錢（金額）→ 帶來多少回報（回報）。目前上寬下窄：個人觸及已近五成，企業端的金額與回報仍是個位數百分比。消費端金額列的 Meta 是例外：那是既有廣告營收中已改用 AI 投放工具的部分，不是新增的 AI 營收。</p>
+<div class="tw"><table><thead><tr><th class="">層｜端</th><th class="">指標定義</th><th class="n">最新值</th><th class="n">期間</th><th class="n">前值</th><th class="n">來源性質</th></tr></thead><tbody><tr><td class="">觸及｜企業</td><td class="">使用 AI 的企業 ÷ 全體有雇員企業（美國）</td><td class="n">17.0 %</td><td class="n">2025-12 至 2026-05</td><td class="n">—</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">強度｜企業</td><td class="">生成式 AI 輔助的工時 ÷ 就業者總工時（美國 18–64 歲）</td><td class="n">5.3 %</td><td class="n">2026Q3</td><td class="n">6.3（2026Q2）</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">金額｜企業</td><td class="">Agentforce 年化經常性營收 ÷ 年化營收（Salesforce）</td><td class="n">2.8 %</td><td class="n">2026-04 季</td><td class="n">1.3（2025-10 季）</td><td class=""><span class="tg tg-d">Derived</span></td></tr><tr><td class="">觸及｜消費</td><td class="">使用 AI 聊天機器人的成人 ÷ 美國成人</td><td class="n">49.0 %</td><td class="n">2026-02</td><td class="n">33.0（2024）</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">觸及｜消費</td><td class="">工作以外使用生成式 AI 的人 ÷ 美國 18–64 歲人口</td><td class="n">49.5 %</td><td class="n">2026Q3</td><td class="n">41.6（2025Q3）</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">強度｜消費</td><td class="">ChatGPT 付費訂閱 ÷ 週活躍用戶</td><td class="n">5.6 %</td><td class="n">2026-02</td><td class="n">—</td><td class=""><span class="tg tg-d">Derived</span></td></tr><tr><td class="">金額｜消費</td><td class="">AI 全自動廣告產品年化營收 ÷ 年化廣告營收（Meta）</td><td class="n">31.6 %</td><td class="n">2026Q2</td><td class="n">—</td><td class=""><span class="tg tg-d">Derived</span></td></tr><tr><td class="">回報｜企業</td><td class="">生成式 AI 節省的工時 ÷ 就業者總工時（美國）</td><td class="n">2.1 %</td><td class="n">2026Q3</td><td class="n">2.2（2026Q2）</td><td class=""><span class="tg tg-v">Verified</span></td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>只列指標表中角色為「主指標」的列。由兩個數字相除的指標，本頁依指標表登錄的算式用輸入表的值計算。</p><p class="src">來源：indicators.csv（角色欄以「主指標」開頭者）、bridge_inputs.csv。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2｜成長速度</div><h2>哪些指標成長最快？</h2>
+<p class="take">換算成一年的倍數，最快的是「OpenRouter 代理人 token 占比」（9.5 倍）與「Google 全產品每月 token（未校準）」（6.7 倍），最慢的是「美國 AI 輔助工時占比」（0.93 倍）。依層取中位數：用量 6.67 倍、強度 5.21 倍、金額 2.60 倍、觸及 1.36 倍、回報 1.18 倍。<b>用量與花的錢成長遠快於使用人數，工時占比幾乎沒動</b>。注意強度、用量、回報各只有一兩項，中位數僅供參考。由此推論（不是直接量到的）：成長主要來自 token 耗用量（代理人與程式自動呼叫），不是更多人開始用，也不是每個人花更多工時在 AI 上。</p>
+<div class="tw"><table><thead><tr><th class="">指標</th><th class="">層</th><th class="n">本期（年月）</th><th class="n">前期（年月）</th><th class="n">本期 ÷ 前期</th><th class="n">換算成一年</th><th class="n">來源性質</th></tr></thead><tbody><tr><td class="">OpenRouter 代理人 token 占比</td><td class="">強度</td><td class="n">76.00 %（2026-10）</td><td class="n">8.00 %（2025-10）</td><td class="n">9.50 倍</td><td class="n">9.50 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Google 全產品每月 token（未校準）</td><td class="">用量</td><td class="n">3,200 兆 token／月（2026-05）</td><td class="n">480 兆 token／月（2025-05）</td><td class="n">6.67 倍</td><td class="n">6.67 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Salesforce Agentforce ARR（籃子）</td><td class="">金額</td><td class="n">1.20 十億美元（2026-04）</td><td class="n">0.50 十億美元（2025-10）</td><td class="n">2.40 倍</td><td class="n">5.76 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Copilot 付費席位</td><td class="">金額</td><td class="n">30.00 百萬席（2026-06）</td><td class="n">15.00 百萬席（2025-12）</td><td class="n">2.00 倍</td><td class="n">4.00 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">企業 AI 部署支出（Menlo）</td><td class="">金額</td><td class="n">177 十億美元（2026-09）</td><td class="n">33.00 十億美元（2025-06）</td><td class="n">5.36 倍</td><td class="n">3.83 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Adobe AI-first ARR（籃子）</td><td class="">金額</td><td class="n">0.65 十億美元（2026-08）</td><td class="n">0.25 十億美元（2025-08）</td><td class="n">2.60 倍</td><td class="n">2.60 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Workday AI ARR（籃子）</td><td class="">金額</td><td class="n">0.75 十億美元（2026-10）</td><td class="n">0.50 十億美元（2026-04）</td><td class="n">1.50 倍</td><td class="n">2.25 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">ChatGPT 消費者付費訂閱</td><td class="">金額</td><td class="n">0.50 億人（2026-02）</td><td class="n">0.35 億人（2025-07）</td><td class="n">1.43 倍</td><td class="n">1.84 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Gemini 應用程式月活躍用戶</td><td class="">觸及</td><td class="n">10.00 億人（2026-09）</td><td class="n">6.50 億人（2025-09）</td><td class="n">1.54 倍</td><td class="n">1.54 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">歐盟企業 AI 使用率</td><td class="">觸及</td><td class="n">19.95 %（2025-06）</td><td class="n">13.48 %（2024-06）</td><td class="n">1.48 倍</td><td class="n">1.48 倍</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">ChatGPT 週活躍用戶</td><td class="">觸及</td><td class="n">9.00 億人（2026-02）</td><td class="n">8.00 億人（2025-10）</td><td class="n">1.13 倍</td><td class="n">1.42 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Meta Advantage+ 年化營收</td><td class="">金額</td><td class="n">75.00 十億美元（2026-06）</td><td class="n">60.00 十億美元（2025-09）</td><td class="n">1.25 倍</td><td class="n">1.35 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Ramp 企業付費率</td><td class="">觸及</td><td class="n">56.80 %（2026-10）</td><td class="n">43.50 %（2025-10）</td><td class="n">1.31 倍</td><td class="n">1.31 倍</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">美國成人使用 AI 聊天機器人（Pew）</td><td class="">觸及</td><td class="n">49.00 %（2026-02）</td><td class="n">33.00 %（2024-08）</td><td class="n">1.48 倍</td><td class="n">1.30 倍</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">美國工作以外使用率</td><td class="">觸及</td><td class="n">49.49 %（2026-09）</td><td class="n">41.58 %（2025-09）</td><td class="n">1.19 倍</td><td class="n">1.19 倍</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">美國 AI 節省工時占比</td><td class="">回報</td><td class="n">2.08 %（2026-09）</td><td class="n">1.76 %（2025-09）</td><td class="n">1.18 倍</td><td class="n">1.18 倍</td><td class=""><span class="tg tg-v">Verified</span></td></tr><tr><td class="">美國 AI 輔助工時占比</td><td class="">強度</td><td class="n">5.31 %（2026-09）</td><td class="n">5.73 %（2025-09）</td><td class="n">0.93 倍</td><td class="n">0.93 倍</td><td class=""><span class="tg tg-v">Verified</span></td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>本期與前期的間隔各指標不同，所以另列「換算成一年」＝（本期 ÷ 前期）的（12 ÷ 間隔月數）次方，才能橫向比較。間隔短於一年的項目換算後會放大單季波動，請對照年月。本期與前期的數字依速度表登錄的指標，從 bridge_inputs、timeseries、ai_rev_basket、indicators 讀出。來源性質為 Interested-party 的是公司或業者自己公布的數字。</p><p class="src">來源：velocity.csv、bridge_inputs.csv、timeseries.csv、ai_rev_basket.csv、indicators.csv。</p></details>
+</section><section class="card" id="t3">
+<div class="kind">表 3｜AI 營收籃子</div><h2>圖 3 的數字：各公司揭露的 AI 營收與占比</h2>
+<p class="take">7 家公司中，占比超過 5% 的有 4 家。</p>
+<div class="tw"><table><thead><tr><th class="">公司</th><th class="">揭露的指標</th><th class="">季末</th><th class="n">AI 營收</th><th class="n">分母（年化或當季營收）</th><th class="n">占比</th><th class="n">與模型供應方同源</th><th class="n">來源性質</th></tr></thead><tbody><tr><td class="">Microsoft</td><td class="">AI 業務年化營收</td><td class="">2026-03</td><td class="n">37.0 十億美元</td><td class="n">331.6 十億美元</td><td class="n">11.2%</td><td class="n">是</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Workday</td><td class="">AI ARR</td><td class="">2026-10</td><td class="n">0.75 十億美元</td><td class="n">10.128 十億美元</td><td class="n">7.4%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">ServiceNow</td><td class="">AI ACV（由 Now Assist ACV 改稱）</td><td class="">2026-06</td><td class="n">1.0 十億美元</td><td class="n">15.508 十億美元</td><td class="n">6.4%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Accenture</td><td class="">advanced AI 當季營收</td><td class="">2025-11</td><td class="n">1.1 十億美元</td><td class="n">18.7 十億美元</td><td class="n">5.9%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Salesforce</td><td class="">Agentforce ARR（FY27Q2 起擴大口徑）</td><td class="">2026-07</td><td class="n">1.5 十億美元</td><td class="n">43.28 十億美元</td><td class="n">3.5%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Adobe</td><td class="">AI-first ARR</td><td class="">2026-08</td><td class="n">0.65 十億美元</td><td class="n">27.5 十億美元</td><td class="n">2.4%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr><tr><td class="">Snowflake</td><td class="">AI 營收年化</td><td class="">2025-10</td><td class="n">0.1 十億美元</td><td class="n">4.634 十億美元</td><td class="n">2.2%</td><td class="n">否</td><td class=""><span class="tg tg-i">Interested-party</span></td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>同源＝該公司同時是模型或算力的供應方，其 AI 營收與上游重複，不計入中位數。</p><p class="src">來源：ai_rev_basket.csv。</p></details>
+</section><section class="card" id="t4">
+<div class="kind">表 4｜誰可能被替代</div><h2>已建模的軟體公司，被 AI 替代的風險各是多少？</h2>
+<p class="take">30 家已評分的公司中：高 6 家、中 4 家、低 20 家。分數＝兩個風險題（產品是否會被模型直接取代、是否按人頭計價，各 0 或 1）相加，再減去一個保護題（是否為記錄系統或握有專有資料，是則減 1），所以最高 2 分。按用量計價的基礎設施軟體分數最低。</p>
+<div class="tw"><table><thead><tr><th class="">公司</th><th class="">代號</th><th class="n">分數（最高 2）</th><th class="n">等級</th><th class="n">AI 對其方向</th><th class="n">產品被模型取代的依據（節錄）</th><th class="n">計價方式的依據（節錄）</th></tr></thead><tbody><tr><td class="">Accenture</td><td class="">ACN</td><td class="n">2</td><td class="n">高</td><td class="n">侵蝕</td><td class="n">10-K風險因子承認AI自動化取代任務、降低需求；accenture/data/</td><td class="n">收入主要按人力投入與固定價格專案認列；accenture/data/resear</td></tr><tr><td class="">Fujitsu 富士通</td><td class="">6702</td><td class="n">2</td><td class="n">高</td><td class="n">分歧</td><td class="n">服務公司條款：交付的系統開發與維運工作屬模型可完成的工作；AI 驅動交付效益已揭</td><td class="n">Service營收＝交付人力×利用率×工時×時薪；fujitsu/README.</td></tr><tr><td class="">野村總研 NRI</td><td class="">4307</td><td class="n">2</td><td class="n">高</td><td class="n">分歧</td><td class="n">服務公司條款：交付的系統開發與維運工作屬模型可完成的工作；AI 驅動開發工具適用</td><td class="n">以人力計價的系統開發、營運與顧問為主；nri/data/research_nri</td></tr><tr><td class="">NEC</td><td class="">6701</td><td class="n">2</td><td class="n">高</td><td class="n">分歧</td><td class="n">服務公司條款：交付的系統整合與維運工作屬模型可完成的工作；nec/data/re</td><td class="n">IT Services按人力計價的SI與維運；nec/data/research</td></tr><tr><td class="">Cognizant</td><td class="">CTSH</td><td class="n">2</td><td class="n">高</td><td class="n">侵蝕</td><td class="n">逾50%開發已AI輔助；人力工時收入面臨AI自動化；cognizant/data</td><td class="n">收入按人力與工時為基礎；cognizant/data/research_cogn</td></tr><tr><td class="">Adobe</td><td class="">ADBE</td><td class="n">2</td><td class="n">高</td><td class="n">侵蝕</td><td class="n">命題：生成式工具（含第三方模型與設計工具）取代創意席位；adobe/README</td><td class="n">創意與文件產品按席位訂閱（原型S）；adobe/data/research_ad</td></tr><tr><td class="">Salesforce</td><td class="">CRM</td><td class="n">1</td><td class="n">中</td><td class="n">侵蝕</td><td class="n">AI 原生客服代理 Sierra 被列為 CRM 的替代方（Interested</td><td class="n">收費原以每使用者每月計價；map/profiles/CRM.md 公司在做什麼</td></tr><tr><td class="">Naver</td><td class="">035420</td><td class="n">1</td><td class="n">中</td><td class="n">分歧</td><td class="n">外部 AI 對話工具（ChatGPT、Gemini）分流 Naver 搜尋，列為</td><td class="n">廣告以點擊計價（原型A）；naver/data/research_naver.m</td></tr><tr><td class="">Zscaler</td><td class="">ZS</td><td class="n">1</td><td class="n">中</td><td class="n">受益</td><td class="n">雲端大廠與模型商內建基礎存取控制，屬壓價論點；zscaler/data/rese</td><td class="n">按受保護使用者計價，非使用者才非席位約占新增30%；zscaler/data/r</td></tr><tr><td class="">ServiceNow</td><td class="">NOW</td><td class="n">1</td><td class="n">中</td><td class="n">分歧</td><td class="n">map/profiles/NOW.md 的「模型商直接自動化」句在所引 (8) </td><td class="n">席位按人頭計價（席位加用量）；servicenow/data/research_</td></tr><tr><td class="">Snowflake</td><td class="">SNOW</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">空方論述稱代理繞過倉儲，無具名產品、無量化；snowflake/data/res</td><td class="n">按運算儲存傳輸消耗量計價、非席位；snowflake/data/research</td></tr><tr><td class="">Datadog</td><td class="">DDOG</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">未找到（repo 內）</td><td class="n">按主機、日誌量、事件量用量計價；datadog/data/research_da</td></tr><tr><td class="">Palantir</td><td class="">PLTR</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">威脅為模型廠商自建企業代理，未寫直接交出同樣產出；map/profiles/PL</td><td class="n">授權/訂閱與用量/部署計價；palantir/data/research_pal</td></tr><tr><td class="">CrowdStrike</td><td class="">CRWD</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">Claude Code Security 屬程式碼安全、非 Falcon 端點主</td><td class="n">按端點、身分、模組數計費；非單純人頭；crowdstrike/data/rese</td></tr><tr><td class="">Palo Alto Networks</td><td class="">PANW</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">未找到（repo 內）</td><td class="n">按防護範圍（身分、端點、工作負載）×模組計價；paloalto/data/res</td></tr><tr><td class="">Trend Micro 趨勢科技</td><td class="">4704</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">未找到（repo 內）</td><td class="n">原型P按防護範圍計價；受保護單位數未揭露；trendmicro/README.m</td></tr><tr><td class="">HubSpot</td><td class="">HUBS</td><td class="n">0</td><td class="n">低</td><td class="n">侵蝕</td><td class="n">未找到（repo 內）：通用模型字句標外部未檢核；hubspot/data/re</td><td class="n">按席位與層級計價；hubspot/data/research_hubspot.m</td></tr><tr><td class="">AppLovin</td><td class="">APP</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">AXON為機器學習競價系統、非LLM；applovin/data/researc</td><td class="n">按廣告主支付的廣告費抽成；map/profiles/APP.md 一句話定位</td></tr><tr><td class="">LY Corp</td><td class="">4689</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">Yahoo!購物接ChatGPT Apps，字句為「可能」導流；非最大分部直接被</td><td class="n">廣告／電商按曝光與交易計價（原型A）；lycorp/data/research_</td></tr><tr><td class="">Fortinet</td><td class="">FTNT</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">未找到（repo 內）</td><td class="n">設備銷售加訂閱與支援，非按人頭；fortinet/data/research_f</td></tr><tr><td class="">Cloudflare</td><td class="">NET</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">未找到（repo 內）</td><td class="n">防護範圍按受保護單位與模組、開發者平台按用量；cloudflare/data/r</td></tr><tr><td class="">MongoDB</td><td class="">MDB</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">未找到（repo 內）</td><td class="n">Atlas73.4%按消耗量計價；mongodb/data/research_m</td></tr><tr><td class="">Kakao</td><td class="">035720</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">Content年減未歸因AI；kakao/data/research_kakao</td><td class="n">廣告計價（原型A）；kakao/data/research_kakao.md 第</td></tr><tr><td class="">CyberAgent</td><td class="">4751</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">聊天介面分流、預算繞代理僅為一方說法、無金額；cyberagent/data/r</td><td class="n">毛額認列廣告費，非席位或人力計價；cyberagent/data/researc</td></tr><tr><td class="">快手 Kuaishou</td><td class="">1024.HK</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">可靈AI為自家生成產品、非外部模型取代；kuaishou/data/resear</td><td class="n">廣告與直播打賞，非席位；kuaishou/data/research_kuais</td></tr><tr><td class="">Samsung SDS</td><td class="">018260</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">最大分部Logistics53.0%為貨代，非模型可完成；samsungsds/</td><td class="n">最大分部按貨量×運價；人力計價僅SI／ITO；samsungsds/data/r</td></tr><tr><td class="">SAP</td><td class="">SAP</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">代理替代人工操作屬使用者暴露(R2)，未載模型交出ERP產出；sap/data/</td><td class="n">ERP按使用者與模組計價（使用者占比ex為Assumed）；sap/data/r</td></tr><tr><td class="">Recruit 瑞可利</td><td class="">6098</td><td class="n">0</td><td class="n">低</td><td class="n">侵蝕</td><td class="n">AI代理繞過付費職缺僅為空方說法、無統計；recruit/data/resear</td><td class="n">最新期最大分部HR Technology按效果計價；recruit/data/r</td></tr><tr><td class="">Capcom</td><td class="">9697</td><td class="n">0</td><td class="n">低</td><td class="n">受益</td><td class="n">公司稱不實裝生成式AI素材；外部AI供給稀釋無公司證據；capcom/data/</td><td class="n">按銷售本數計價；capcom/data/research_capcom.md 第</td></tr><tr><td class="">Thomson Reuters</td><td class="">TRI</td><td class="n">0</td><td class="n">低</td><td class="n">分歧</td><td class="n">Anthropic法律外掛與Harvey直接做檢索與起草；thomsonreut</td><td class="n">公司稱企業授權、非席位計價（IR，Interested-party）；thoms</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>分數是研究判斷，依據為各公司研究檔中引用的原文；「未找到」代表目前沒有證據，不代表沒有風險。</p><p class="src">來源：subst_risk.csv。</p></details>
+</section><section class="card" id="t5">
+<div class="kind">表 5｜IT 服務業：人變少了嗎</div><h2>外包與顧問公司的員工數與人均營收怎麼變？</h2>
+<p class="take">如果 AI 開始替代外包人力，會先看到「營收成長、人數不成長」。Accenture 最新一年人均營收 91.1 千美元，年增與人數年增為 +1.9%／+4.5%：<b>人數仍在增加，還看不到明確的人力替代</b>。但表中已出現過員工數減少的年度：Cognizant FY2023（+1.8%／-2.1%）、Cognizant FY2024（+5.3%／-3.1%）、Fujitsu FY2022（+3.7%／-0.1%）（括號內為人均營收年增／員工數年增），之後是否再出現要留意。這是替代論點的領先指標，每年財報更新。</p>
+<div class="tw"><table><thead><tr><th class="">公司</th><th class="">財年</th><th class="n">員工數（千人）</th><th class="n">人均營收</th><th class="n">人均營收年增／員工數年增</th></tr></thead><tbody><tr><td class="">Accenture</td><td class="">FY2022</td><td class="n">721.0</td><td class="n">85.4 千美元</td><td class="n">—</td></tr><tr><td class="">Accenture</td><td class="">FY2023</td><td class="n">733.0</td><td class="n">87.5 千美元</td><td class="n">+2.4%／+1.7%</td></tr><tr><td class="">Accenture</td><td class="">FY2024</td><td class="n">774.0</td><td class="n">83.8 千美元</td><td class="n">-4.1%／+5.6%</td></tr><tr><td class="">Accenture</td><td class="">FY2025</td><td class="n">779.0</td><td class="n">89.4 千美元</td><td class="n">+6.7%／+0.6%</td></tr><tr><td class="">Accenture</td><td class="">FY2026</td><td class="n">814.0</td><td class="n">91.1 千美元</td><td class="n">+1.9%／+4.5%</td></tr><tr><td class="">Cognizant</td><td class="">FY2022</td><td class="n">355.3</td><td class="n">54.7 千美元</td><td class="n">—</td></tr><tr><td class="">Cognizant</td><td class="">FY2023</td><td class="n">347.7</td><td class="n">55.7 千美元</td><td class="n">+1.8%／-2.1%</td></tr><tr><td class="">Cognizant</td><td class="">FY2024</td><td class="n">336.8</td><td class="n">58.6 千美元</td><td class="n">+5.3%／-3.1%</td></tr><tr><td class="">Cognizant</td><td class="">FY2025</td><td class="n">351.6</td><td class="n">60.0 千美元</td><td class="n">+2.4%／+4.4%</td></tr><tr><td class="">Fujitsu</td><td class="">FY2021</td><td class="n">124.2</td><td class="n">28,875.8 千日圓</td><td class="n">—</td></tr><tr><td class="">Fujitsu</td><td class="">FY2022</td><td class="n">124.1</td><td class="n">29,936.5 千日圓</td><td class="n">+3.7%／-0.1%</td></tr><tr><td class="">Fujitsu</td><td class="">FY2025</td><td class="n">99.2</td><td class="n">35,311.1 千日圓</td><td class="n">—</td></tr><tr><td class="">NRI</td><td class="">FY2026</td><td class="n">16.9</td><td class="n">48,224.7 千日圓</td><td class="n">—</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>人均營收＝年營收 ÷ 期末員工數。只有標示為可比的相鄰年度才計算年增。</p><p class="src">來源：subst_it.csv。</p></details>
+</section>
+<footer>資料：software_ai/adoptonomics/data/ 的輸入 CSV（indicators、timeseries、ai_rev_basket、velocity、subst_nrr、subst_risk、subst_it、bridge_inputs）。本頁所有數字由程式自 CSV 讀出或依登錄算式計算，未手寫。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>

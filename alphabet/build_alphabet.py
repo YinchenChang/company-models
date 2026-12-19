@@ -204,6 +204,18 @@ PXO = json.load(open(os.path.join(HERE, "data", "peers_own_20261120.json"), enco
 PXA_ = json.load(open(os.path.join(HERE, "data", "peers_ads_20261120.json"), encoding="utf-8"))
 META_NEW = [p["ntmEvEbitda"] for p in PXA_["peers"] if p["ticker"] == "META"][0]; META_OLD = [p["ntmEvEbitda1113"] for p in PXA_["peers"] if p["ticker"] == "META"][0]
 MED_NEW = PXA_["median"]["value"]; MED_OLD = PXA_["median1113"]["value"]
+# 每週換價（tools/weekly_px/README.md；2026-12-17 接入）：自身倍數（市值法，同 px1120_peers.py）與說明文字裡的 META／中位數改以最新收盤重算；
+# 同業倍數格（pm_*）由 hook.apply 換價。最新收盤與錨點相同時 ratio＝1，結果與錨點值相同。
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools", "weekly_px"))
+import hook as _wpx  # noqa: E402
+if not _OLDP and _wpx.ratio("GOOGL") != 1.0:
+    _ev20 = PXO["evNew"]; _mc20 = PXO["mcap1113"] * PXO["close1120"] / PXO["close1113"]
+    PXO["new"] = round(PXO["new"] * (_ev20 + _mc20 * (_wpx.ratio("GOOGL") - 1)) / _ev20, 2)
+    PXO["method"] += f"；每週換價：再以 {_wpx.latest('GOOGL')[1]} 收盤 {_wpx.latest('GOOGL')[0]:.2f} 依同法換算"
+if any(_wpx.ratio(p["ticker"]) != 1.0 for p in PXA_["peers"]):
+    import statistics as _st  # noqa: E402
+    _pm = {p["ticker"]: p["ntmEvEbitda"] * _wpx.ratio(p["ticker"]) for p in PXA_["peers"]}
+    META_NEW = round(_pm["META"], 2); MED_NEW = round(_st.median(_pm.values()), 2)
 inp("mult_ads_own", "Alphabet 自身 NTM EV/EBITDA（Sens 用）", "x", None, PXO["old"] if _OLDP else PXO["new"], None, "Derived", "事實總帳 val.googl.ownNtm（2026-10-07）換價至 2026-11-20（工作單 px1113、px1120）：" + PXO["method"], "2026-11-20 換價（[Derived]）；v0.3.10 為 11-13 值 " + str(PXO["prev1113"]) + "、v0.3.9 以前為 2026-10-07 值 " + str(PXO["old"]))
 inp("ads_mode", "Search、YouTube、Alphabet 層級的倍數（0＝META；1＝六家廣告同業中位數；2＝Alphabet 自身）", "x", 1, 0, 2, "Assumed",
     "修正一：小型廣告科技（PINS、TTD、APP、RDDT、SNAP）規模與護城河不可比 → 預設 META NTM " + f"{META_NEW}×（2026-11-20 換價；v0.3.10〔11-13〕為 {META_OLD}×、2026-10-07 為 10.79×）；Network 仍用六家中位數", f"Sens：中位數 {MED_NEW}×／自身 {PXO['new']}×", judg=True)
@@ -1597,5 +1609,6 @@ if os.environ.get("ROWMAP"):
     json.dump({"T": T, "SR": SR, "PR": PR_, "CR": CR, "VR": VR_, "DC": DC, "GATE": GATE, "SUMROW": SUMROW, "SE_ROWS": SE_ROWS, "SE_BASE": SE_BASE,
                "SE_STALE": SE_STALE, "IN_ROW": IN_ROW, "RCR": RCR, "RCV": RCV, "RC_ATT": RC_ATT, "QR": QR, "V39": V39},
               open(os.environ["ROWMAP"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "alphabet")  # 每週換價（tools/weekly_px/README.md）
 wb.save(A.out)
 print("saved", A.out)
