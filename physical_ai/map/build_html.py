@@ -27,6 +27,13 @@ MODEL_DIR = {"TSLA": "tesla", "6324": "harmonic_drive", "6268": "nabtesco", "204
              "6758": "sony", "BIDU": "baidu", "1211": "byd", "005380": "hyundai_motor", "300750": "catl", "000333": "midea", "6902": "denso",
              # 第六批（2026-12-07）
              "1810": "xiaomi", "002475": "luxshare", "6752": "panasonic", "UBER": "uber"}
+# 觀察名單（markets/prices/observe_list.csv；2026-12-19 起）：列保留、標「觀察」；停止每週換價與季報滾入
+OBS = {}
+_of = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
+if os.path.exists(_of):
+    import csv as _csv
+    OBS = {r["map_ticker"]: f"觀察名單（{r['since']} 起停止每週換價與季報滾入；價格停在 {r['map_close_date']} 收盤）"
+           for r in _csv.DictReader(open(_of, encoding="utf-8")) if r["map"] == "實體 AI 地圖"}
 CROSS = {"NVDA-C": "NVDA", "2330": "2330", "AMZN": "AMZN", "TER": "TER", "2308": "2308", "2317": "2317"}
 
 
@@ -106,7 +113,7 @@ def main():
         pos.append(dict(tk=tk, name=r["公司"], mkt=r["市場"], asia=r["亞太掛牌"] == "是", layer=r["層級"], seg=r["次產業代碼"], segname=r["次產業"],
                         line=r["所屬線"], sub=r["子分類"], imp=r["公司重要性"], posn=r["市場位置"], irr_s=r["不可替代性分"], pos_s=r["市場位置分"],
                         vc_s=r["價值鏈分量分"], score=r["地位分數"], rank=r["排名"], mapnote=r["地圖歸屬"], cross=cross,
-                        basis=r["地位依據"], tag=r["標記"], exp=r["實體 AI 營收曝險"], tier=tier, val_key=k if v else None, seg_key=tk if s else None))
+                        basis=r["地位依據"], tag=r["標記"], exp=r["實體 AI 營收曝險"], tier=tier, obs=OBS.get(tk, ""), val_key=k if v else None, seg_key=tk if s else None))
     groups = [dict(code=r["組別"], name=r["組名"], q=r["組關鍵問題"], line=str(r["線"]), subs=str(r["次產業代碼"]).split()) for r in table(wb["地圖分組"])]
     g_of = {sc: g["code"] for g in groups for sc in g["subs"]}
     for p in pos:

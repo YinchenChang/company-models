@@ -49,8 +49,13 @@ def main():
     fields = list(rows[0].keys())
     run = today_tpe().isoformat()
     held, changed, manual = [], 0, 0
+    # 觀察名單（markets/prices/observe_list.csv；2026-12-19）：停止每週換價，收盤維持列入名單時的值（不計入一成門檻）
+    op = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
+    obs = {r["map_ticker"] for r in csv.DictReader(open(op, encoding="utf-8")) if r["map"] == "實體 AI 地圖"} if os.path.exists(op) else set()
     for r in rows:
         s = r["yahoo"]
+        if r["tk"] in obs:
+            held.append((r["tk"], s, "觀察名單，停止每週換價")); manual += 1; continue
         if not r["source"].startswith("Yahoo"):
             held.append((r["tk"], s, "非 Yahoo 來源，人工更新")); manual += 1; continue
         if s not in new:

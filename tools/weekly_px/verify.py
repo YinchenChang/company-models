@@ -10,6 +10,8 @@
      （Andy 2026-11-30：一檔有問題只隔離那一檔，整週停下只限系統性問題）；收盤日期比最新日期早 7 天以上的代號列出警告。
   C. 地圖 data.json：每家現價＝prices.csv；上檔空間＝目標價 ÷ 現價 − 1；評等依五級邊界（>+50%、>+25%、≥−25%、≥−50%）。
   F. 模型隔離（skip_report.py 寫的 markets/prices/model_skipped.csv；2026-12-19）：換價失敗而沿用上週版本的模型不核 A、B、D，只列出。
+  H. 觀察名單（markets/prices/observe_list.csv；2026-12-19）：A、D 改對凍結收盤檔核（價格應停在凍結當週）；
+     地圖（AI 算力、實體 AI）上該列的收盤不得晚於列入名單時的收盤日。
   G. 地圖抽數（models_extract.json）每格＝成品現值、檔案＝dist 現行檔；data.json 的 center、model_px＝抽數（2026-12-19）。
 任何一項不符即結束碼 1，並列出不符項；自動發布只在本程式通過時進行。
 """
@@ -58,6 +60,13 @@ def main():
         f = m["folder"]
         if f in skipped:
             continue
+        # H. 觀察名單：對凍結收盤核（停止每週換價）
+        cf = H.closes_file(f)
+        fl = {r["symbol"]: r for r in csv.DictReader(open(cf, encoding="utf-8"))}
+        px = {k: float(r["close"]) for k, r in fl.items()}
+        latest = fl
+        if cf != H.LATEST:
+            print(f"觀察名單（價格凍結於 {os.path.relpath(cf, ROOT)}）：{f}")
         xs = glob.glob(os.path.join(ROOT, f, "dist", "*.xlsx"))
         if len(xs) != 1:
             bad.append(f"{f}：dist 應有一個 xlsx"); continue
@@ -115,6 +124,19 @@ def main():
             bad.append(f"地圖 {v['tk']} 上檔空間 {v['cu']} ≠ {u}")
         if v["vtier"] != tier(u):
             bad.append(f"地圖 {v['tk']} 估值分級 {v['vtier']} ≠ {tier(u)}")
+    # H. 觀察名單：兩張地圖上該列的收盤停在列入名單時（不得被每週換價改動）
+    obs = H.observe()
+    pm = {"AI 算力地圖": ("markets/invest_map/data/prices.csv", "ticker"), "實體 AI 地圖": ("physical_ai/map/data/prices.csv", "tk")}
+    for o in obs.values():
+        fp, key = pm.get(o["map"], (None, None))
+        if not fp:
+            continue
+        mr = {r[key]: r for r in csv.DictReader(open(os.path.join(ROOT, fp), encoding="utf-8"))}.get(o["map_ticker"])
+        if not mr:
+            bad.append(f"觀察名單 {o['folder']}：{o['map']} 找不到 {o['map_ticker']}"); continue
+        if mr["date"] != o["map_close_date"] or not H.same(float(mr["close"]), float(o["map_close"])):
+            bad.append(f"觀察名單 {o['folder']}：{o['map']} 收盤 {mr['date']} {mr['close']} ≠ 凍結值 {o['map_close_date']} {o['map_close']}")
+    print(f"觀察名單 {len(obs)} 檔：地圖收盤凍結已核對")
     # G. 地圖抽數對成品（2026-12-19 Gemini S01-858-02：地圖的目標價與現價曾停在舊成品，C 項只核地圖內部一致、抓不到）：
     #    models_extract.json 每個「值＋檔案＋儲存格」都要等於該檔該格現值，且檔案必須是該資料夾 dist 現行唯一的 xlsx；
     #    data.json 的 center、model_px 要等於抽數的 tp、model_px。

@@ -37,6 +37,15 @@ if os.path.exists(_sf):
     with open(_sf, encoding="utf-8") as _f:
         STATUS = {r["ticker"]: r["status"] for r in _csv.DictReader(_f)}
 
+# 觀察名單（markets/prices/observe_list.csv；2026-12-19 起）：列保留、標「觀察」；停止每週換價與季報滾入
+OBS = {}
+_of = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
+if os.path.exists(_of):
+    import csv as _csv
+    with open(_of, encoding="utf-8") as _f:
+        OBS = {r["map_ticker"]: f"觀察名單（{r['since']} 起停止每週換價與季報滾入；價格停在 {r['map_close_date']} 收盤）"
+               for r in _csv.DictReader(_f) if r["map"] == "AI 算力地圖"}
+
 # v0.6.52：跨圖標註（data/cross_map.csv）——重複個股主圖＝持有個股模型的專案所屬地圖；
 # 本地圖為主圖、實體 AI 地圖照列者加註「另見實體 AI 地圖（跨圖）」並連到該圖（v0.6.55）。不影響估值與評等。
 CROSS = {}
@@ -123,7 +132,7 @@ def main():
     position = [{"tk": str(d["代號"]), "name": d["公司"], "layer": d["層級"], "seg": d["次產業"],
                  "imp": d["公司重要性（1–3）"], "posn": d["市場位置（1–4）"], "basis": d["地位依據"], "tag": d["標記"],
                  "irr_s": d["不可替代性分"], "pos_s": d["市場位置分"], "vc_s": d["價值鏈分量分"],
-                 "score": d["地位分數"], "rank": d["排名"]} for d in rows(wb["地位"])]
+                 "score": d["地位分數"], "rank": d["排名"], "obs": OBS.get(str(d["代號"]), "")} for d in rows(wb["地位"])]
 
     prices = {str(d["代號"]): d for d in rows(wb["價格"])}
     sources = {}
@@ -151,7 +160,7 @@ def main():
             "model_px": num(p["模型內現價"]), "model_date": p["模型價日期"], "move": num(d["模型價日以來漲跌"]),
             "flag": d["價格變動旗標"] or "",
             "last": num(p["最新外部收盤"]), "last_date": sources.get(tk, {}).get("date", ""),
-            "status": STATUS.get(tk, ""),
+            "status": STATUS.get(tk, ""), "obs": OBS.get(tk, ""),
             # v0.6.20：模型日（以模型現價）的上檔空間與五級評價，供對照
             "mup": (num(d["中心價"]) / num(p["模型內現價"]) - 1) if num(d["中心價"]) and num(p["模型內現價"]) else None,
             "mtier": rec5((num(d["中心價"]) / num(p["模型內現價"]) - 1)) if num(d["中心價"]) and num(p["模型內現價"]) else "",
@@ -183,7 +192,7 @@ def main():
                                     for k in ("openai", "anthropic") if glob.glob(os.path.join(ROOT, k, "dist", "*.html"))}},
         "pergw": pergw, "segments": segments, "position": position, "valuation": valuation,
         "nodes": nodes, "params": params,
-        "cross_map": CROSS,
+        "cross_map": CROSS, "observe": OBS,
         "profiles": load_all(os.path.join(HERE, "profiles")),
         "models": model_files(valuation),
     }

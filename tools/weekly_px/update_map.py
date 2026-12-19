@@ -27,7 +27,14 @@ def main():
     rows = list(csv.DictReader(open(p, encoding="utf-8")))
     fields = list(rows[0].keys())
     changed, missing, dates = 0, [], set()
+    # 觀察名單（markets/prices/observe_list.csv；2026-12-19）：停止每週換價，該列收盤維持列入名單時的值
+    obs = set()
+    op = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
+    if os.path.exists(op):
+        obs = {r["map_ticker"] for r in csv.DictReader(open(op, encoding="utf-8")) if r["map"] == "AI 算力地圖"}
     for r in rows:
+        if r["ticker"] in obs:
+            continue
         m = SYM.search(r["source"])
         s = m.group(1) if m else None
         if s not in px:                       # 出處格式不同時：在出處文字裡找收盤檔有的代號
@@ -50,7 +57,7 @@ def main():
     w.writeheader(); w.writerows(rows)
     open(p, "w", encoding="utf-8").write(buf.getvalue())
     last = max(dates)
-    stale = sorted({r["ticker"] + "（" + r["date"] + "）" for r in rows if r["date"] < last})   # 收盤缺值、沿用舊收盤者
+    stale = sorted({r["ticker"] + "（" + r["date"] + "）" for r in rows if r["date"] < last and r["ticker"] not in obs})   # 收盤缺值、沿用舊收盤者（觀察名單另註）
     today = (dt.datetime.utcnow() + dt.timedelta(hours=8)).strftime("%Y%m%d")
     # 版號
     bx = os.path.join(M, "build_xlsx.py")
@@ -68,7 +75,8 @@ def main():
     s = re.sub(r'^BUILT = "[^"]*"', f'BUILT = "{today[:4]}-{today[4:6]}-{today[6:]}"', s, count=1, flags=re.M)
     note = (f"上市公司一律用 {last} 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價"
             f"同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）"
-            + (f"；例外：{'、'.join(stale)} 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤" if stale else ""))
+            + (f"；例外：{'、'.join(stale)} 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤" if stale else "")
+            + (f"；觀察名單 {'、'.join(sorted(obs))} 停止每週換價（2026-12-19 起），收盤停在列入名單當週" if obs else ""))
     s = re.sub(r'^PRICE_NOTE = \(.*?\)\n', f'PRICE_NOTE = ("{note}")\n', s, count=1, flags=re.M | re.S)
     open(bh, "w", encoding="utf-8").write(s)
     # README 版本列

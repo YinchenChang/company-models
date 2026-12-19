@@ -15,6 +15,8 @@
 最新收盤與錨點收盤相差在 1e-6 以內時不動任何格（建置結果與改造前相同）。
 錨點對不上：正式建置（環境變數 WEEKLY_PX_STRICT=1；run.sh 的 cascade 與 CI）直接報錯；敏感度等案例建置會改版面，略過該格。
 錨點日後有股票分割：一律報錯，需人工處理（tools/weekly_px/README.md「股票分割」）。
+觀察名單（markets/prices/observe_list.csv；2026-12-19 起）：列在名單、且有 frozen_closes 的資料夾，改讀該凍結收盤檔
+（停止每週換價：上游改版時照常重建，但價格停在列入名單當週）；凍結日之後的股票分割不影響這些模型。
 """
 import csv
 import json
@@ -43,13 +45,36 @@ def _fail(msg):
     raise _Skip()
 
 
-def _load():
+OBSERVE = os.path.join(ROOT, "markets", "prices", "observe_list.csv")
+
+
+def observe():
+    """觀察名單：{資料夾: 列}（停止每週換價與季報滾入；閱讀頁與地圖列保留並標「觀察」）。"""
+    if not os.path.exists(OBSERVE):
+        return {}
+    return {r["folder"]: r for r in csv.DictReader(open(OBSERVE, encoding="utf-8"))}
+
+
+def closes_file(folder=None):
+    """該資料夾換價要讀的收盤檔：觀察名單且有凍結檔者讀凍結檔，其餘讀最新收盤。"""
+    o = observe().get(folder) if folder else None
+    if o and o.get("frozen_closes"):
+        return os.path.join(ROOT, o["frozen_closes"])
+    return LATEST
+
+
+def _load(folder=None):
     px = {}
-    for r in csv.DictReader(open(LATEST, encoding="utf-8")):
+    src = closes_file(folder)
+    for r in csv.DictReader(open(src, encoding="utf-8")):
         px[r["symbol"]] = (float(r["close"]), r["date"])
     sp = set()
     if os.path.exists(SPLITS):
-        sp = {r["symbol"] for r in csv.DictReader(open(SPLITS, encoding="utf-8"))}
+        rows = list(csv.DictReader(open(SPLITS, encoding="utf-8")))
+        if src != LATEST:     # 凍結者：只看凍結收盤日以前的分割（之後的分割不進入這份模型）
+            last = max(d for _, d in px.values())
+            rows = [r for r in rows if r["date"] <= last]
+        sp = {r["symbol"] for r in rows}
     return px, sp
 
 
@@ -75,7 +100,7 @@ def apply(wb, folder):
     if not os.path.exists(path):
         return []
     man = json.load(open(path, encoding="utf-8"))
-    px, splits = _load()
+    px, splits = _load(folder)
     own = man.get("own_symbol")
     log = []
     for it in man["items"]:
