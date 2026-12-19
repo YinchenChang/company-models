@@ -51,7 +51,7 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ Debt
     D = wb.create_sheet("Debt")
-    D["A1"] = "Debt — 債務逐檔、到期表與再融資備忘（收支模組）。藍字＝申報數字；黑字＝公式。金額十億美元。逐檔與到期表仍為 FY27Q1 10-Q（2026-08-31）口徑＋2026-11-04 交割的五檔新票據（In 頁 I2 節）；Q2 逐檔明細待 Q2 10-Q（v0.6.1）。CF 頁借款改用 Q2 新聞稿帳面 debt_q2。"
+    D["A1"] = "Debt — 債務逐檔、到期表與再融資備忘（收支模組）。藍字＝申報數字；黑字＝公式。金額十億美元。逐檔與到期表仍為 FY27Q1 10-Q（2026-08-31）口徑＋2026-11-04 交割的五檔新票據（In 頁 I2 節）；Q2 10-Q 逐檔明細尚未補入（面額合計 134.9 已記入事實總帳 debt.face.fy27q2，待下版）。CF 頁借款改用 Q2 新聞稿帳面 debt_q2。"
     D["A2"] = "基準口徑（v0.4.7 起不變）：到期借款以原利率展延，所以排程還本不進 CF 頁的融資需求。本頁列出逐檔到期與「若以新債利率 r_new 再融資」的增額利息，作為再融資壓力的備忘；是否改進基準為判斷題。"
     _hdr(D, 4, ["工具", "類別", "到期（月底）", "票面／有效利率", "本金（2026-08-31）", "年化利息", "來源與標記"])
     r0 = 5; ins = F["debt"]["instruments"]
@@ -141,27 +141,28 @@ def add_funding_sheets(ctx):
 
     # ------------------------------------------------------------------ Lease
     Ls = wb.create_sheet("Lease")
-    Ls["A1"] = "Lease — 租賃到期表與未起租承諾（收支模組）。藍字＝申報數字（10-Q FY27Q1 附註 6；v0.3.1 事實總帳；v0.6.0 沿用，待 Q2 10-Q）。金額十億美元、未折現。"
-    Ls["A2"] = "在帳租賃付款表依 10-Q 的會計年度分欄（v0.3.1 標成曆年；債務到期表已逐檔確認為會計年度，租賃表無逐筆資料可驗證 [Derived]）。未起租 288 的起租路徑三情境相同（合約性，不隨 MW 縮放）；FY2030 起情境 A、B 的租金另含超過已簽範圍的新租約，所以「尚未支付」列 A、B 混入新租約，純 288 部分以情境 C 為準。融資租賃本金償還在 GAAP 屬融資活動，模型的自由現金流與 Fund 頁用途未單獨扣除（v0.4.7 起的設計）。"
+    Ls["A1"] = "Lease — 租賃到期表與未起租承諾（收支模組）。藍字＝申報數字（v0.6.2 起為 10-Q FY27Q2〔2026-11-30〕附註 Leases；data/funding_facts_v05.json，Q1 值保留為 *_fy27q1）。金額十億美元、未折現。"
+    Ls["A2"] = "在帳租賃付款表依 10-Q 的會計年度分欄（v0.3.1 標成曆年；債務到期表已逐檔確認為會計年度，租賃表無逐筆資料可驗證 [Derived]）。Q2 已起租 lease_c2（288 → 263 的淨減少）與未起租 263（FY27Q3 起）的起租路徑三情境相同（合約性，不隨 MW 縮放）；FY2030 起情境 A、B 的租金另含超過已簽範圍的新租約，所以「尚未支付」列 A、B 混入新租約，純已簽部分以情境 C 為準。融資租賃本金償還在 GAAP 屬融資活動，模型的自由現金流與 Fund 頁用途未單獨扣除（v0.4.7 起的設計）。"
     _hdr(Ls, 4, ["項目", "單位", ""] + PER[:5] + ["其後", "", "說明"])
     op, fn = F["leases"]["operating"], F["leases"]["finance"]
     put(Ls, 5, "在帳營業租賃付款", "US$B", {c: op[i] for i, c in enumerate("DEFGHI")}, blue=True, note="I 欄＝FY2032 以後合計")
     put(Ls, 6, "在帳融資租賃付款", "US$B", {c: fn[i] for i, c in enumerate("DEFGHI")}, blue=True)
     put(Ls, 7, "在帳租賃付款合計（未折現）", "US$B", {c: f"={c}5+{c}6" for c in "DEFGHI"}, bold=True)
-    put(Ls, 8, "在帳租賃未折現付款總額", "US$B", {"D": "=SUM(D7:I7)"}, note="對照 10-Q 揭露 63.245")
-    put(Ls, 9, "檢查：付款總額 − 申報 63.245（應為 0）", "US$B", {"D": f"=D8-{F['leases']['facts']['onBal']}"})
-    put(Ls, 10, "在帳租賃負債（現值，FY27Q1 末；In 頁 lease_on）", "US$B", {"D": "=lease_on"})
+    put(Ls, 8, "在帳租賃未折現付款總額", "US$B", {"D": "=SUM(D7:I7)"}, note="對照 10-Q 揭露 " + str(F["leases"]["facts"]["onBal"]) + "（Q2 10-Q；Q1 為 63.245）")
+    put(Ls, 9, "檢查：付款總額 − 申報 " + str(F["leases"]["facts"]["onBal"]) + "（應為 0）", "US$B", {"D": f"=D8-{F['leases']['facts']['onBal']}"})
+    put(Ls, 10, "在帳租賃負債（現值，FY27Q2 末；In 頁 lease_on）", "US$B", {"D": "=lease_on"})
     put(Ls, 12, "未起租租賃承諾（未折現；In 頁 lease_unc）", "US$B", {"D": "=lease_unc"}, bold=True, note=F["leases"]["uncommenced_note"])
+    put(Ls, 13, "Q2 已起租（288 → 263 淨減少；In 頁 lease_c2）", "US$B", {"D": "=lease_c2"}, note="淨額推論：Q2 起租額 − Q2 新簽未起租額，視為下限（判斷題 L1）")
     _hdr(Ls, 14, ["未起租租約的現金租金路徑（Thesis 頁「AI 機房租金」）", "單位", ""] + PER + ["", "說明"])
     LR = {}
     r = 15
     for s in SC:
         T = TR[s]
         LR[s] = {"rent": r, "sum": r + 1, "tail": r + 2, "ratio": r + 3, "liab": r + 4, "permw": r + 5}
-        put(Ls, r, f"情境 {s}：AI 機房租金（未起租 288 依序起租＋超過已簽範圍的新租約）", "US$B", {c: f"=Thesis!{thc(i)}{T['rent']}" for i, c in enumerate(PC)}, bold=True)
+        put(Ls, r, f"情境 {s}：AI 機房租金（Q2 已起租＋未起租 263 自 FY27Q3 依序起租＋超過已簽範圍的新租約）", "US$B", {c: f"=Thesis!{thc(i)}{T['rent']}" for i, c in enumerate(PC)}, bold=True)
         put(Ls, r + 1, "　FY27 Q3–Q4 至 FY2032 合計", "US$B", {"D": f"=SUM(D{r}:I{r})"})
-        put(Ls, r + 2, "　模型期後尚未支付（288 − 合計；負值＝已含新租約）", "US$B", {"D": f"=lease_unc-D{r+1}"})
-        put(Ls, r + 3, "　模型期內支付 ÷ 承諾總額", "%", {"D": f"=D{r+1}/lease_unc"}, "0.0%")
+        put(Ls, r + 2, "　模型期後尚未支付（已簽 lease_unc＋lease_c2 − H1 租金 − 合計；負值＝已含新租約）", "US$B", {"D": f"=lease_unc+lease_c2-Thesis!C{T['rent']}-D{r+1}"})
+        put(Ls, r + 3, "　模型期內支付 ÷ 承諾總額（lease_unc＋lease_c2）", "%", {"D": f"=D{r+1}/(lease_unc+lease_c2)"}, "0.0%")
         put(Ls, r + 4, "　租賃負債（在帳＋已起租的未起租租約現值，期末；CF 頁）", "US$B", {c: f"=CF!{c}{CR[s]['lease']}" for c in PC}, "#,##0.0")
         put(Ls, r + 5, "　模型每 MW 年租金（（在帳年租金＋AI 機房租金）÷ 平均已連網 MW）", "US$M／MW·年",
             {c: f"=(rent_on*CF!{c}{CR[s]['L']}+{c}{r})/Thesis!{thc(i)}{T['avg']}/CF!{c}{CR[s]['L']}*1000" for i, c in enumerate(PC)}, "0.00",
