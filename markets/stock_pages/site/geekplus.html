@@ -38,7 +38,7 @@ p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
 .pend{border-left:5px solid #f2a600}
 details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
 .th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
-<header><h1>極智嘉 Geek+（2590）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.1（12-19 以 12-18 收盤重出；從底層資料重做）｜模型 v0.1.1｜最新收盤 2026-12-18｜價格單位：港元</p></header>
+<header><h1>極智嘉 Geek+（2590）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.2（12-19 產生程式修正後重出（敏感度圖分類、核對文字等）；從底層資料重做）｜模型 v0.1.1｜最新收盤 2026-12-18｜價格單位：港元</p></header>
 <div class="banner"><span class="rt">強力買進</span><p>極智嘉 最新收盤 6.02 港元，模型加權目標價 <b>10.18 港元（+69.1%）</b>，強力買進。倉儲 AMR 已有實際營收與訂單，模型預估 FY2026 起營業利益轉正；上檔主要來自同業營收倍數，具身智能沒有計入營收。</p></div>
 <div class="tiles"><div class="tile"><div class="k">最新收盤</div><div class="v">6.02 <span class="u">港元</span></div><div class="n">2026-12-18</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">10.18 <span class="u">港元</span></div><div class="n">上檔 +69.1%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">7.19 <span class="u">港元</span></div><div class="n">+19%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">17.16 <span class="u">港元</span></div><div class="n">+185%</div></div><div class="tile"><div class="k">三情境（樂觀／保守）</div><div class="v">15.45／5.97 <span class="u">港元</span></div><div class="n">25%／50%／25% 加權</div></div><div class="tile"><div class="k">11-20 以來股價</div><div class="v">+11% <span class="u"></span></div><div class="n">模型現價日起</div></div></div>
 <div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力買進。</b>上檔 +69.1%。模型現價日（2026-11-20）以來股價 +11%，目標價仍是當時的計算；樂觀情境 15.45、保守情境 5.97 港元（−1%），評等靠基準與樂觀情境撐住。</li><li><b>為什麼看多：</b>營收規模已到 3,171 百萬人民幣（FY2025），毛利率 35% 上下，虧損主要來自費用。模型讓營業費用成長慢於營收（彈性 0.65），營業利益率由 FY2026 的 1.1% 升到 FY2030 的 7.5%；現價還沒反映這段轉虧為盈（推論）。</li><li><b>證據：</b>FY2025 經營虧損收斂到 −54.6 百萬人民幣；2026 中期業績（2026-08-28，公司公告）營收年增約 25%、毛利率維持 35% 以上。模型 FY2026 下半年隱含營收 2,680，與去年下半年依上半年增速外推的 2,689 相符。</li><li><b>風險：</b>上檔主要靠同業倍數：同業改用系統子群、營業費用彈性取高、或美國營收因關稅流失，都是最容易拉低評等的換法。獲利仍薄，模型 FY2026 稅後淨利只有 25.0 百萬人民幣，費用超支就會延後轉盈。</li><li><b>最需要觀察：</b>2026 年全年業績（約 2027-03）：下半年營業利益是否轉正（模型 165 百萬人民幣）、新簽訂單年增是否維持正數、毛利率是否守住 32%，以及美國營收占比是否因關稅下降。</li></ol></div>
@@ -73,11 +73,11 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="242" y="173" class="lab" text-anchor="end">只看保守（C）情境</text>
 <rect x="250.0" y="159" width="161.3" height="20" rx="2" fill="#9aa0a6" data-tip="只看保守（C）情境｜5.97 港元"/>
 <text x="417.3" y="173" class="val">5.97</text>
-<text x="242" y="203" class="lab" text-anchor="end">所有換法裡最高</text>
-<rect x="250.0" y="189" width="417.2" height="20" rx="2" fill="#008a17" data-tip="所有換法裡最高｜15.5 港元"/>
+<text x="242" y="203" class="lab" text-anchor="end">所有換法裡最高：只看情境 A（對照）</text>
+<rect x="250.0" y="189" width="417.2" height="20" rx="2" fill="#008a17" data-tip="所有換法裡最高：只看情境 A（對照）｜15.5 港元"/>
 <text x="673.2" y="203" class="val">15.5</text>
-<text x="242" y="233" class="lab" text-anchor="end">所有換法裡最低</text>
-<rect x="250.0" y="219" width="161.3" height="20" rx="2" fill="#9aa0a6" data-tip="所有換法裡最低｜5.97 港元"/>
+<text x="242" y="233" class="lab" text-anchor="end">所有換法裡最低：只看情境 C（對照）</text>
+<rect x="250.0" y="219" width="161.3" height="20" rx="2" fill="#9aa0a6" data-tip="所有換法裡最低：只看情境 C（對照）｜5.97 港元"/>
 <text x="417.3" y="233" class="val">5.97</text>
 <line x1="412.5" x2="412.5" y1="28" y2="244" class="ref"/><text x="417.5" y="24" class="refl">最新收盤 6.02</text>
 </svg>
@@ -98,35 +98,35 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <text x="322" y="53" class="lab" text-anchor="end">模型目標價（基準）</text>
 <rect x="330.0" y="39" width="312.1" height="20" rx="2" fill="#008a17" data-tip="模型目標價（基準）｜10.2 港元"/>
 <text x="648.1" y="53" class="val">10.2</text>
-<text x="322" y="83" class="lab" text-anchor="end">同業 EV ÷ 營收倍數（輸入調高）</text>
-<rect x="330.0" y="69" width="417.1" height="20" rx="2" fill="#008a17" data-tip="同業 EV ÷ 營收倍數（輸入調高）｜13.6 港元"/>
-<text x="753.1" y="83" class="val">13.6</text>
-<text x="322" y="113" class="lab" text-anchor="end">尾端：美國營收流失（輸入調高）</text>
-<rect x="330.0" y="99" width="219.6" height="20" rx="2" fill="#9aa0a6" data-tip="尾端：美國營收流失（輸入調高）｜7.16 港元"/>
-<text x="555.6" y="113" class="val">7.16</text>
-<text x="322" y="143" class="lab" text-anchor="end">營業費用彈性（輸入調高）</text>
-<rect x="330.0" y="129" width="237.7" height="20" rx="2" fill="#00b894" data-tip="營業費用彈性（輸入調高）｜7.75 港元"/>
-<text x="573.7" y="143" class="val">7.75</text>
-<text x="322" y="173" class="lab" text-anchor="end">毛利率起點（輸入調低）</text>
-<rect x="330.0" y="159" width="271.7" height="20" rx="2" fill="#00b894" data-tip="毛利率起點（輸入調低）｜8.86 港元"/>
-<text x="607.7" y="173" class="val">8.86</text>
-<text x="322" y="203" class="lab" text-anchor="end">相對倍數係數（輸入調低）</text>
-<rect x="330.0" y="189" width="217.4" height="20" rx="2" fill="#9aa0a6" data-tip="相對倍數係數（輸入調低）｜7.09 港元"/>
-<text x="553.4" y="203" class="val">7.09</text>
-<text x="322" y="233" class="lab" text-anchor="end">現金流折現 權重（輸入調高）</text>
-<rect x="330.0" y="219" width="250.9" height="20" rx="2" fill="#00b894" data-tip="現金流折現 權重（輸入調高）｜8.18 港元"/>
-<text x="586.9" y="233" class="val">8.18</text>
-<text x="322" y="263" class="lab" text-anchor="end">只看情境 C（組合案）</text>
-<rect x="330.0" y="249" width="183.2" height="20" rx="2" fill="#9aa0a6" data-tip="只看情境 C（組合案）｜5.97 港元"/>
+<text x="322" y="83" class="lab" text-anchor="end">尾端：美國營收流失（輸入調高）</text>
+<rect x="330.0" y="69" width="219.6" height="20" rx="2" fill="#9aa0a6" data-tip="尾端：美國營收流失（輸入調高）｜7.16 港元"/>
+<text x="555.6" y="83" class="val">7.16</text>
+<text x="322" y="113" class="lab" text-anchor="end">營業費用彈性（輸入調高）</text>
+<rect x="330.0" y="99" width="237.7" height="20" rx="2" fill="#00b894" data-tip="營業費用彈性（輸入調高）｜7.75 港元"/>
+<text x="573.7" y="113" class="val">7.75</text>
+<text x="322" y="143" class="lab" text-anchor="end">毛利率起點（輸入調低）</text>
+<rect x="330.0" y="129" width="271.7" height="20" rx="2" fill="#00b894" data-tip="毛利率起點（輸入調低）｜8.86 港元"/>
+<text x="607.7" y="143" class="val">8.86</text>
+<text x="322" y="173" class="lab" text-anchor="end">尾端：最大客戶流失（輸入調高）</text>
+<rect x="330.0" y="159" width="275.2" height="20" rx="2" fill="#00b894" data-tip="尾端：最大客戶流失（輸入調高）｜8.97 港元"/>
+<text x="611.2" y="173" class="val">8.97</text>
+<text x="322" y="203" class="lab" text-anchor="end">同業 EV ÷ 營收倍數（輸入調高）</text>
+<rect x="330.0" y="189" width="417.1" height="20" rx="2" fill="#008a17" data-tip="同業 EV ÷ 營收倍數（輸入調高）｜13.6 港元"/>
+<text x="753.1" y="203" class="val">13.6</text>
+<text x="322" y="233" class="lab" text-anchor="end">相對倍數係數（輸入調低）</text>
+<rect x="330.0" y="219" width="217.4" height="20" rx="2" fill="#9aa0a6" data-tip="相對倍數係數（輸入調低）｜7.09 港元"/>
+<text x="553.4" y="233" class="val">7.09</text>
+<text x="322" y="263" class="lab" text-anchor="end">只看情境 C（對照）</text>
+<rect x="330.0" y="249" width="183.2" height="20" rx="2" fill="#9aa0a6" data-tip="只看情境 C（對照）｜5.97 港元"/>
 <text x="519.2" y="263" class="val">5.97</text>
 <text x="322" y="293" class="lab" text-anchor="end">同業 EV ÷ 營收倍數（輸入調低）</text>
 <rect x="330.0" y="279" width="247.1" height="20" rx="2" fill="#00b894" data-tip="同業 EV ÷ 營收倍數（輸入調低）｜8.06 港元"/>
 <text x="583.1" y="293" class="val">8.06</text>
-<text x="322" y="323" class="lab" text-anchor="end">尾端：最大客戶流失（輸入調高）</text>
-<rect x="330.0" y="309" width="275.2" height="20" rx="2" fill="#00b894" data-tip="尾端：最大客戶流失（輸入調高）｜8.97 港元"/>
-<text x="611.2" y="323" class="val">8.97</text>
+<text x="322" y="323" class="lab" text-anchor="end">現金流折現 權重（輸入調高）</text>
+<rect x="330.0" y="309" width="250.9" height="20" rx="2" fill="#00b894" data-tip="現金流折現 權重（輸入調高）｜8.18 港元"/>
+<text x="586.9" y="323" class="val">8.18</text>
 <line x1="514.6" x2="514.6" y1="28" y2="334" class="ref"/><text x="519.6" y="24" class="refl">最新收盤 6.02</text>
-</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（港元）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">10.2</td><td class="n">+69.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">同業 EV ÷ 營收倍數（輸入調高）</td><td class="n">13.6</td><td class="n">+125.9%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">尾端：美國營收流失（輸入調高）</td><td class="n">7.2</td><td class="n">+19.0%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營業費用彈性（輸入調高）</td><td class="n">7.8</td><td class="n">+28.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">毛利率起點（輸入調低）</td><td class="n">8.9</td><td class="n">+47.2%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">相對倍數係數（輸入調低）</td><td class="n">7.1</td><td class="n">+17.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">現金流折現 權重（輸入調高）</td><td class="n">8.2</td><td class="n">+35.9%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">只看情境 C（組合案）</td><td class="n">6.0</td><td class="n">−0.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">同業 EV ÷ 營收倍數（輸入調低）</td><td class="n">8.1</td><td class="n">+33.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">尾端：最大客戶流失（輸入調高）</td><td class="n">9.0</td><td class="n">+49.1%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr></tbody></table></div></details>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（港元）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">10.2</td><td class="n">+69.1%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">尾端：美國營收流失（輸入調高）</td><td class="n">7.2</td><td class="n">+19.0%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">營業費用彈性（輸入調高）</td><td class="n">7.8</td><td class="n">+28.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">毛利率起點（輸入調低）</td><td class="n">8.9</td><td class="n">+47.2%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">尾端：最大客戶流失（輸入調高）</td><td class="n">9.0</td><td class="n">+49.1%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">同業 EV ÷ 營收倍數（輸入調高）</td><td class="n">13.6</td><td class="n">+125.9%</td><td class=""><span style="color:#008a17;font-weight:650">強力買進</span></td></tr><tr><td class="">相對倍數係數（輸入調低）</td><td class="n">7.1</td><td class="n">+17.7%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">只看情境 C（對照）</td><td class="n">6.0</td><td class="n">−0.8%</td><td class=""><span style="color:#9aa0a6;font-weight:650">中立</span></td></tr><tr><td class="">同業 EV ÷ 營收倍數（輸入調低）</td><td class="n">8.1</td><td class="n">+33.8%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr><tr><td class="">現金流折現 權重（輸入調高）</td><td class="n">8.2</td><td class="n">+35.9%</td><td class=""><span style="color:#00b894;font-weight:650">買進</span></td></tr></tbody></table></div></details>
 <details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 6.02 港元（2026-12-18）照評等規則算的評等。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。</p><p class="src">來源：Val；Sens 頁各案。</p></details>
 </section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
 <div class="kind">圖 2</div><h2>三個目標價對最新收盤，各在哪裡？</h2>
@@ -162,7 +162,7 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <details><summary>怎麼算的、資料從哪來</summary><p>情境權重 25%／50%／25%；同業比較若有相對倍數調整，以進加權的值為準（見模型 Val 頁）。</p><p class="src">來源：Val!B7:D7 等。</p></details>
 </section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動（一次只改一項、整本重算）。</p><section class="card" id="c3">
 <div class="kind">圖 3</div><h2>哪幾項最能推動目標價？（全部輸入）</h2>
-<p class="take"><b>影響最大的三項：同業 EV ÷ 營收倍數（−20.8%／+33.6%）、相對倍數係數（−30.4%／—）、尾端：美國營收流失（—／−29.6%）</b>；其中 1 項是估值面的設定（折現率、倍數、權重等），2 項是營運面。</p>
+<p class="take"><b>影響最大的三項：同業 EV ÷ 營收倍數（−20.8%／+33.6%）、相對倍數係數（−30.4%／—）、尾端：美國營收流失（—／−29.6%）</b>；其中 2 項是估值面的設定（折現率、倍數、權重等），1 項是營運面。</p>
 <svg viewBox="0 0 860 324" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
 <text x="450.0" y="290" class="tick" text-anchor="middle">-40</text>
@@ -210,58 +210,62 @@ details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color
 <rect x="553.6" y="249" width="26.4" height="20" rx="2" fill="#f47230" data-tip="具身智能額外研發｜高案｜−8.1%"/>
 <text x="548.6" y="263" class="val" text-anchor="end">−8.1%</text>
 </svg>
-<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 28 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 27 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
 </section><section class="card" id="c4">
 <div class="kind">圖 4</div><h2>只看營運面的輸入，哪幾項最要緊？</h2>
-<p class="take"><b>營運面最大的三項：同業 EV ÷ 營收倍數（−20.8%／+33.6%）、尾端：美國營收流失（—／−29.6%）、營業費用彈性（+20.6%／−23.8%）</b>。</p>
+<p class="take"><b>營運面最大的三項：尾端：美國營收流失（—／−29.6%）、營業費用彈性（+20.6%／−23.8%）、毛利率起點（−12.9%／+10.6%）</b>。</p>
 <svg viewBox="0 0 860 324" role="img">
 <line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
-<text x="450.0" y="290" class="tick" text-anchor="middle">-40</text>
-<line x1="515.0" x2="515.0" y1="34" y2="274" class="grid"/>
-<text x="515.0" y="290" class="tick" text-anchor="middle">-20</text>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-30</text>
+<line x1="493.3" x2="493.3" y1="34" y2="274" class="grid"/>
+<text x="493.3" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="536.7" x2="536.7" y1="34" y2="274" class="grid"/>
+<text x="536.7" y="290" class="tick" text-anchor="middle">-10</text>
 <line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
 <text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
-<line x1="645.0" x2="645.0" y1="34" y2="274" class="grid"/>
-<text x="645.0" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="623.3" x2="623.3" y1="34" y2="274" class="grid"/>
+<text x="623.3" y="290" class="tick" text-anchor="middle">+10</text>
+<line x1="666.7" x2="666.7" y1="34" y2="274" class="grid"/>
+<text x="666.7" y="290" class="tick" text-anchor="middle">+20</text>
 <line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
-<text x="710.0" y="290" class="tick" text-anchor="middle">+40</text>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+30</text>
 <text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
 <rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
 <rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
-<text x="292" y="53" class="lab" text-anchor="end" data-tip="同業 EV ÷ 營收倍數">同業 EV ÷ 營收倍數</text>
-<rect x="580.0" y="39" width="109.3" height="20" rx="2" fill="#f47230" data-tip="同業 EV ÷ 營收倍數｜高案｜+33.6%"/>
-<rect x="512.2" y="39" width="67.8" height="20" rx="2" fill="#257de0" data-tip="同業 EV ÷ 營收倍數｜低案｜−20.8%"/>
-<text x="694.3" y="53" class="val">+33.6%</text>
-<text x="507.2" y="53" class="val" text-anchor="end">−20.8%</text>
-<text x="292" y="83" class="lab" text-anchor="end" data-tip="尾端：美國營收流失">尾端：美國營收流失</text>
-<rect x="483.7" y="69" width="96.3" height="20" rx="2" fill="#f47230" data-tip="尾端：美國營收流失｜高案｜−29.6%"/>
-<text x="478.7" y="83" class="val" text-anchor="end">−29.6%</text>
-<text x="292" y="113" class="lab" text-anchor="end" data-tip="營業費用彈性">營業費用彈性</text>
-<rect x="502.5" y="99" width="77.5" height="20" rx="2" fill="#f47230" data-tip="營業費用彈性｜高案｜−23.8%"/>
-<rect x="580.0" y="99" width="66.8" height="20" rx="2" fill="#257de0" data-tip="營業費用彈性｜低案｜+20.6%"/>
-<text x="497.5" y="113" class="val" text-anchor="end">−23.8%</text>
-<text x="651.8" y="113" class="val">+20.6%</text>
-<text x="292" y="143" class="lab" text-anchor="end" data-tip="毛利率起點">毛利率起點</text>
-<rect x="537.9" y="129" width="42.1" height="20" rx="2" fill="#257de0" data-tip="毛利率起點｜低案｜−12.9%"/>
-<rect x="580.0" y="129" width="34.6" height="20" rx="2" fill="#f47230" data-tip="毛利率起點｜高案｜+10.6%"/>
-<text x="532.9" y="143" class="val" text-anchor="end">−12.9%</text>
-<text x="619.6" y="143" class="val">+10.6%</text>
-<text x="292" y="173" class="lab" text-anchor="end" data-tip="尾端：最大客戶流失">尾端：最大客戶流失</text>
-<rect x="541.6" y="159" width="38.4" height="20" rx="2" fill="#f47230" data-tip="尾端：最大客戶流失｜高案｜−11.8%"/>
-<text x="536.6" y="173" class="val" text-anchor="end">−11.8%</text>
-<text x="292" y="203" class="lab" text-anchor="end" data-tip="具身智能額外研發">具身智能額外研發</text>
-<rect x="553.6" y="189" width="26.4" height="20" rx="2" fill="#f47230" data-tip="具身智能額外研發｜高案｜−8.1%"/>
-<text x="548.6" y="203" class="val" text-anchor="end">−8.1%</text>
-<text x="292" y="233" class="lab" text-anchor="end" data-tip="倉儲履約相對市場年變化">倉儲履約相對市場年變化</text>
-<rect x="580.0" y="219" width="25.4" height="20" rx="2" fill="#f47230" data-tip="倉儲履約相對市場年變化｜高案｜+7.8%"/>
-<rect x="559.6" y="219" width="20.4" height="20" rx="2" fill="#257de0" data-tip="倉儲履約相對市場年變化｜低案｜−6.3%"/>
-<text x="610.4" y="233" class="val">+7.8%</text>
-<text x="554.6" y="233" class="val" text-anchor="end">−6.3%</text>
-<text x="292" y="263" class="lab" text-anchor="end" data-tip="行動機器人市場 2026–2032">行動機器人市場 2026–2032</text>
-<rect x="558.8" y="249" width="21.2" height="20" rx="2" fill="#257de0" data-tip="行動機器人市場 2026–2032｜低案｜−6.5%"/>
-<rect x="580.0" y="249" width="14.0" height="20" rx="2" fill="#f47230" data-tip="行動機器人市場 2026–2032｜高案｜+4.3%"/>
-<text x="553.8" y="263" class="val" text-anchor="end">−6.5%</text>
-<text x="599.0" y="263" class="val">+4.3%</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="尾端：美國營收流失">尾端：美國營收流失</text>
+<rect x="451.6" y="39" width="128.4" height="20" rx="2" fill="#f47230" data-tip="尾端：美國營收流失｜高案｜−29.6%"/>
+<text x="446.6" y="53" class="val" text-anchor="end">−29.6%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="營業費用彈性">營業費用彈性</text>
+<rect x="476.7" y="69" width="103.3" height="20" rx="2" fill="#f47230" data-tip="營業費用彈性｜高案｜−23.8%"/>
+<rect x="580.0" y="69" width="89.1" height="20" rx="2" fill="#257de0" data-tip="營業費用彈性｜低案｜+20.6%"/>
+<text x="471.7" y="83" class="val" text-anchor="end">−23.8%</text>
+<text x="674.1" y="83" class="val">+20.6%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="毛利率起點">毛利率起點</text>
+<rect x="523.9" y="99" width="56.1" height="20" rx="2" fill="#257de0" data-tip="毛利率起點｜低案｜−12.9%"/>
+<rect x="580.0" y="99" width="46.1" height="20" rx="2" fill="#f47230" data-tip="毛利率起點｜高案｜+10.6%"/>
+<text x="518.9" y="113" class="val" text-anchor="end">−12.9%</text>
+<text x="631.1" y="113" class="val">+10.6%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="尾端：最大客戶流失">尾端：最大客戶流失</text>
+<rect x="528.8" y="129" width="51.2" height="20" rx="2" fill="#f47230" data-tip="尾端：最大客戶流失｜高案｜−11.8%"/>
+<text x="523.8" y="143" class="val" text-anchor="end">−11.8%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="具身智能額外研發">具身智能額外研發</text>
+<rect x="544.8" y="159" width="35.2" height="20" rx="2" fill="#f47230" data-tip="具身智能額外研發｜高案｜−8.1%"/>
+<text x="539.8" y="173" class="val" text-anchor="end">−8.1%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="倉儲履約相對市場年變化">倉儲履約相對市場年變化</text>
+<rect x="580.0" y="189" width="33.8" height="20" rx="2" fill="#f47230" data-tip="倉儲履約相對市場年變化｜高案｜+7.8%"/>
+<rect x="552.8" y="189" width="27.2" height="20" rx="2" fill="#257de0" data-tip="倉儲履約相對市場年變化｜低案｜−6.3%"/>
+<text x="618.8" y="203" class="val">+7.8%</text>
+<text x="547.8" y="203" class="val" text-anchor="end">−6.3%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="毛利率每年變化">毛利率每年變化</text>
+<rect x="556.9" y="219" width="23.1" height="20" rx="2" fill="#257de0" data-tip="毛利率每年變化｜低案｜−5.3%"/>
+<rect x="580.0" y="219" width="23.1" height="20" rx="2" fill="#f47230" data-tip="毛利率每年變化｜高案｜+5.3%"/>
+<text x="551.9" y="233" class="val" text-anchor="end">−5.3%</text>
+<text x="608.1" y="233" class="val">+5.3%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="營運資金 ÷ 營收增量">營運資金 ÷ 營收增量</text>
+<rect x="561.2" y="249" width="18.8" height="20" rx="2" fill="#f47230" data-tip="營運資金 ÷ 營收增量｜高案｜−4.3%"/>
+<rect x="580.0" y="249" width="9.2" height="20" rx="2" fill="#257de0" data-tip="營運資金 ÷ 營收增量｜低案｜+2.1%"/>
+<text x="556.2" y="263" class="val" text-anchor="end">−4.3%</text>
+<text x="594.2" y="263" class="val">+2.1%</text>
 </svg>
 <details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
 </section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">

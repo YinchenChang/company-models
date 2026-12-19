@@ -1,0 +1,2697 @@
+[
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 5389.0,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 4243.40408692516,
+  "source": "Val!B77"
+ },
+ {
+  "page": "NEC",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 5205.29443359069,
+  "source": "Val!B70"
+ },
+ {
+  "page": "NEC",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 3281.51374025963,
+  "source": "Val!B76"
+ },
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 5389.0,
+  "source": "In!E12"
+ },
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B81"
+ },
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B84"
+ },
+ {
+  "page": "NEC",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B83"
+ },
+ {
+  "page": "NEC",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.212580425510269,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "NEC",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "NEC",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 4995.10528553538,
+  "source": "Val!B86"
+ },
+ {
+  "page": "NEC",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 4279.89212568168,
+  "source": "Val!C86"
+ },
+ {
+  "page": "NEC",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 3418.7268108019,
+  "source": "Val!D86"
+ },
+ {
+  "page": "NEC",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 進入 IT 服務後，按人力計價的營收＝AI 新專案增量 − 價格侵蝕（客戶分享生產力）− 推論成本；利潤再加省下的人力成本。情境 B 在 FY2032 的 AI 淨效果（營收口徑）為 -153.0 十億日圓（AI 新專案 100.4 − 價格侵蝕 250.9 − 推論成本 2.41），營業利益效果 -63.2 十億日圓；損益兩平所需價格保留率 78%（基準 70%）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 3477.262,
+  "source": "PL!C14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 3423.431,
+  "source": "PL!D14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 3582.733,
+  "source": "PL!E14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 3938.54701243777,
+  "source": "PL!H14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 4059.06992345543,
+  "source": "PL!I14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 4184.67367060537,
+  "source": "PL!J14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 4314.63173268325,
+  "source": "PL!K14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 4448.29467676055,
+  "source": "PL!L14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 4585.07497130973,
+  "source": "PL!M14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 3477.262,
+  "source": "PL!C59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 3423.431,
+  "source": "PL!D59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026A",
+  "value": 3582.733,
+  "source": "PL!E59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 3938.54701243777,
+  "source": "PL!H59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 4028.89210414316,
+  "source": "PL!I59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 4122.88379396114,
+  "source": "PL!J59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 4219.5999711256,
+  "source": "PL!K59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 4318.1787146633,
+  "source": "PL!L59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 4417.80074960162,
+  "source": "PL!M59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 3477.262,
+  "source": "PL!C104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 3423.431,
+  "source": "PL!D104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 3582.733,
+  "source": "PL!E104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 3938.54701243777,
+  "source": "PL!H104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 3989.66093903721,
+  "source": "PL!I104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 4042.55695432365,
+  "source": "PL!J104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 4096.05868110067,
+  "source": "PL!K104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 4149.02796393688,
+  "source": "PL!L104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 4200.34426138107,
+  "source": "PL!M104"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 188.012,
+  "source": "PL!C78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 256.497,
+  "source": "PL!D78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 359.913,
+  "source": "PL!E78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 445.816948112589,
+  "source": "PL!H78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 479.394586028577,
+  "source": "PL!I78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 484.77114748414,
+  "source": "PL!J78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 490.137940115997,
+  "source": "PL!K78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 495.336279904939,
+  "source": "PL!L78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 500.207390373794,
+  "source": "PL!M78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 149.521,
+  "source": "PL!C87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 175.183,
+  "source": "PL!D87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026A",
+  "value": 270.228,
+  "source": "PL!E87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 329.36581841987,
+  "source": "PL!H87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 339.496451938572,
+  "source": "PL!I87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 343.367873929955,
+  "source": "PL!J87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 347.232261827292,
+  "source": "PL!K87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 350.975354349144,
+  "source": "PL!L87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 354.482823639218,
+  "source": "PL!M87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 112.25,
+  "source": "PL!C91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 131.5,
+  "source": "PL!D91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2026A",
+  "value": 202.95,
+  "source": "PL!E91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 248.312701645308,
+  "source": "PL!H91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 255.964099499965,
+  "source": "PL!I91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 258.882966657929,
+  "source": "PL!J91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 261.796530445157,
+  "source": "PL!K91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 264.618643316234,
+  "source": "PL!L91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 267.263107531489,
+  "source": "PL!M91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0540689772585442,
+  "source": "PL!C80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.0749239578656617,
+  "source": "PL!D80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.100457667372925,
+  "source": "PL!E80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.113193252919089,
+  "source": "PL!H80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.118989184529312,
+  "source": "PL!I80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.117580599335395,
+  "source": "PL!J80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.116157442285992,
+  "source": "PL!K80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.114709536736615,
+  "source": "PL!L80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.113225430191459,
+  "source": "PL!M80"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：PSU 全額計入稀釋股數（PSU 2.214215＋RSU 0.413129；G12-1；基準只計 ",
+  "value": 4236.29561988214,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PSU 全額計入稀釋股數（PSU 2.214215＋RSU 0.413129；G12-1；基準只計 ",
+  "value": -0.00167518032631464,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：其中租賃負債（自有利子負債扣除；租賃作營業成本口徑，G2-5）",
+  "value": 4205.4180365957,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其中租賃負債（自有利子負債扣除；租賃作營業成本口徑，G2-5）",
+  "value": -0.00895178718578882,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：美元兌日圓（1H27 公司平均匯率）",
+  "value": 4245.38600268518,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌日圓（1H27 公司平均匯率）",
+  "value": 0.000467057984443686,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：美元兌日圓（1H27 公司平均匯率）",
+  "value": 4242.18290650737,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌日圓（1H27 公司平均匯率）",
+  "value": -0.000287783202536196,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：2H27 年增相對 1H27 年增的延續比例（各子列）",
+  "value": 4165.81468622695,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2H27 年增相對 1H27 年增的延續比例（各子列）",
+  "value": -0.0182847070674416,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：2H27 年增相對 1H27 年增的延續比例（各子列）",
+  "value": 4298.82508742388,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2H27 年增相對 1H27 年增的延續比例（各子列）",
+  "value": 0.013060505048172,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic 2H27 基期下移（下移延續到其後各年）：2H27 扣 100 十億日圓（地方政府",
+  "value": 4118.28767845994,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic 2H27 基期下移（下移延續到其後各年）：2H27 扣 100 十億日圓（地方政府",
+  "value": -0.0294849149178912,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic 2H27 基期下移（下移延續到其後各年）：2H27 取公司指引隱含值（FY2027",
+  "value": 4065.95193949811,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic 2H27 基期下移（下移延續到其後各年）：2H27 取公司指引隱含值（FY2027",
+  "value": -0.0418183476737034,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic 每小時單價年增（工資與組合；AI 前）",
+  "value": 4135.28817396245,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic 每小時單價年增（工資與組合；AI 前）",
+  "value": -0.0254785805801147,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic 每小時單價年增（工資與組合；AI 前）",
+  "value": 4357.13894201053,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic 每小時單價年增（工資與組合；AI 前）",
+  "value": 0.0268027396768107,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic AI 前需求量年增 FY2028",
+  "value": 4139.86959600445,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic AI 前需求量年增 FY2028",
+  "value": -0.0243989233171836,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic AI 前需求量年增 FY2028",
+  "value": 4307.27179464596,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic AI 前需求量年增 FY2028",
+  "value": 0.0150510548636151,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic AI 前需求量年增 FY2032（線性收斂）",
+  "value": 4211.91887298502,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic AI 前需求量年增 FY2032（線性收斂）",
+  "value": -0.00741980101238837,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Domestic AI 前需求量年增 FY2032（線性收斂）",
+  "value": 4275.42262376936,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Domestic AI 前需求量年增 FY2032（線性收斂）",
+  "value": 0.00754548381165399,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：International 營收年增 FY2028（FY2027 含 CSG 併入的基期效果已在 2",
+  "value": 4219.27071638132,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：International 營收年增 FY2028（FY2027 含 CSG 併入的基期效果已在 2",
+  "value": -0.00568726664948083,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：International 營收年增 FY2028（FY2027 含 CSG 併入的基期效果已在 2",
+  "value": 4268.45713781819,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：International 營收年增 FY2028（FY2027 含 CSG 併入的基期效果已在 2",
+  "value": 0.0059039983889877,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：International 營收年增 FY2032",
+  "value": 4232.2146336208,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：International 營收年增 FY2032",
+  "value": -0.0026369049647752,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：International 營收年增 FY2032",
+  "value": 4254.96523891555,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：International 營收年增 FY2032",
+  "value": 0.00272449942394415,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Aerospace／National Security 營收年增 FY2028（FY2026 +27",
+  "value": 4180.74777773045,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Aerospace／National Security 營收年增 FY2028（FY2026 +27",
+  "value": -0.0147655768602777,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Aerospace／National Security 營收年增 FY2028（FY2026 +27",
+  "value": 4338.65422116077,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Aerospace／National Security 營收年增 FY2028（FY2026 +27",
+  "value": 0.0224466330060566,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Aerospace／National Security 營收年增 FY2032",
+  "value": 4212.5843601661,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Aerospace／National Security 營收年增 FY2032",
+  "value": -0.00726297239850959,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Aerospace／National Security 營收年增 FY2032",
+  "value": 4275.74315776458,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Aerospace／National Security 營收年增 FY2032",
+  "value": 0.00762102080710703,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Submarine Systems 營收年增 FY2028（FY2026 +46%、1H27 +80",
+  "value": 4232.63629063412,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Submarine Systems 營收年增 FY2028（FY2026 +46%、1H27 +80",
+  "value": -0.00253753733334472,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Submarine Systems 營收年增 FY2028（FY2026 +46%、1H27 +80",
+  "value": 4261.86558718171,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Submarine Systems 營收年增 FY2028（FY2026 +46%、1H27 +80",
+  "value": 0.00435063450908046,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Submarine Systems 營收年增 FY2032",
+  "value": 4239.87911971352,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Submarine Systems 營收年增 FY2032",
+  "value": -0.000830693268760729,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Submarine Systems 營收年增 FY2032",
+  "value": 4247.22219624252,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Submarine Systems 營收年增 FY2032",
+  "value": 0.000899775095453359,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Network Infrastructure 營收年增（FY2026 −16.6%、1H27 −3.",
+  "value": 4243.96199695978,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Network Infrastructure 營收年增（FY2026 −16.6%、1H27 −3.",
+  "value": 0.000131476998935565,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Network Infrastructure 營收年增（FY2026 −16.6%、1H27 −3.",
+  "value": 4242.23851450451,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Network Infrastructure 營收年增（FY2026 −16.6%、1H27 −3.",
+  "value": -0.000274678629886282,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Others 營收年增（全期持平）",
+  "value": 4230.92727822482,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Others 營收年增（全期持平）",
+  "value": -0.00294028295320359,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：Others 營收年增（全期持平）",
+  "value": 4258.01211777332,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Others 營收年增（全期持平）",
+  "value": 0.00344252645963405,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：利用率（計費工時 ÷ 工時）",
+  "value": 4346.27152438316,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（計費工時 ÷ 工時）",
+  "value": 0.0242417255935998,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：利用率（計費工時 ÷ 工時）",
+  "value": 4188.94485532975,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利用率（計費工時 ÷ 工時）",
+  "value": -0.0128338547260232,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：每人年工時",
+  "value": 4294.83780565416,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年工時",
+  "value": 0.0121208627967997,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：每人年工時",
+  "value": 4197.11374006906,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人年工時",
+  "value": -0.01090877651712,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 每計費小時單價（AI 前；IT Services 平均，含維運、外包、設備與軟體組合）",
+  "value": 4585.78455133587,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 每計費小時單價（AI 前；IT Services 平均，含維運、外包、設備與軟體組合）",
+  "value": 0.0806853312569635,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 每計費小時單價（AI 前；IT Services 平均，含維運、外包、設備與軟體組合）",
+  "value": 3999.93353445532,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 每計費小時單價（AI 前；IT Services 平均，含維運、外包、設備與軟體組合）",
+  "value": -0.057376235560508,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：每名交付人員年成本（員工＋外包，¥M）",
+  "value": 4058.24269950076,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名交付人員年成本（員工＋外包，¥M）",
+  "value": -0.0436351060684799,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：每名交付人員年成本（員工＋外包，¥M）",
+  "value": 4428.56547434956,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名交付人員年成本（員工＋外包，¥M）",
+  "value": 0.0436351060684796,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：自動化省下人力的成本實現率（外包可彈性、員工難削減）",
+  "value": 3978.88781917602,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化省下人力的成本實現率（外包可彈性、員工難削減）",
+  "value": -0.0623358658121134,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：自動化省下人力的成本實現率（外包可彈性、員工難削減）",
+  "value": 4507.9203546743,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：自動化省下人力的成本實現率（外包可彈性、員工難削減）",
+  "value": 0.0623358658121134,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營業利益率（類比 BluStellar：1H27 營業利益 ÷ 營收＝54.5 ÷ 35",
+  "value": 4217.07861985789,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營業利益率（類比 BluStellar：1H27 營業利益 ÷ 營收＝54.5 ÷ 35",
+  "value": -0.00620385580255833,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：AI 新專案營業利益率（類比 BluStellar：1H27 營業利益 ÷ 營收＝54.5 ÷ 35",
+  "value": 4269.72955399243,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 新專案營業利益率（類比 BluStellar：1H27 營業利益 ÷ 營收＝54.5 ÷ 35",
+  "value": 0.00620385580255811,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：代理額外推論倍數（重試、工具呼叫、審查）",
+  "value": 4253.63797921324,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理額外推論倍數（重試、工具呼叫、審查）",
+  "value": 0.00241171759239545,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：代理額外推論倍數（重試、工具呼叫、審查）（上界：只動成本一邊，價格保留率不同步）",
+  "value": 4128.27279868427,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理額外推論倍數（重試、工具呼叫、審查）（上界：只動成本一邊，價格保留率不同步）",
+  "value": -0.027131822914446,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（模型組合路由到",
+  "value": 4249.39795236662,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（模型組合路由到",
+  "value": 0.0014125134723626,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（上界：只動成本",
+  "value": 4196.35049630391,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型層級（1＝Terra、2＝Sol、3＝Astra；選哪層價格屬 Analogy）（上界：只動成本",
+  "value": -0.0110886424336141,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：利益率改善的 2H 延續比例（1H27 相對 1H26 的利益率變化在 2H27 延續多少）",
+  "value": 4004.49162194998,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利益率改善的 2H 延續比例（1H27 相對 1H26 的利益率變化在 2H27 延續多少）",
+  "value": -0.0563020773136644,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：利益率改善的 2H 延續比例（1H27 相對 1H26 的利益率變化在 2H27 延續多少）",
+  "value": 4482.31655190034,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：利益率改善的 2H 延續比例（1H27 相對 1H26 的利益率變化在 2H27 延續多少）",
+  "value": 0.0563020773136642,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：調整額（公司層級；年）：1H27 實績年化",
+  "value": 4092.5493579992,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整額（公司層級；年）：1H27 實績年化",
+  "value": -0.0355504038351606,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：調整額（公司層級；年）：1H27 實績年化",
+  "value": 4285.68912457865,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整額（公司層級；年）：1H27 實績年化",
+  "value": 0.00996488592349221,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：M&A 無形資產攤銷（年；2Q FY2027 單季 5.8 × 4）",
+  "value": 4261.68950861316,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：M&A 無形資產攤銷（年；2Q FY2027 單季 5.8 × 4）",
+  "value": 0.00430913985880843,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：M&A 無形資產攤銷（年；2Q FY2027 單季 5.8 × 4）",
+  "value": 4147.40562306319,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：M&A 無形資產攤銷（年；2Q FY2027 單季 5.8 × 4）",
+  "value": -0.0226229842587374,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬（非 GAAP 調節項；年＝1H27 × 2）",
+  "value": 4250.83253948591,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬（非 GAAP 調節項；年＝1H27 × 2）",
+  "value": 0.00175058806764095,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬（非 GAAP 調節項；年＝1H27 × 2）",
+  "value": 4222.83298752617,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬（非 GAAP 調節項；年＝1H27 × 2）",
+  "value": -0.00484778234115735,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：M&A 相關費用（2H27；一次性）",
+  "value": 4241.09076357014,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：M&A 相關費用（2H27；一次性）",
+  "value": -0.000545157450865585,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：結構改革與減損（2H27；一次性）",
+  "value": 4239.06660563449,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：結構改革與減損（2H27；一次性）",
+  "value": -0.00102217022037454,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：2H27 其他一次性調節項＝−4.6（1H27 實績 −2.3 的 2 倍利益）",
+  "value": 4244.7342478543,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2H27 其他一次性調節項＝−4.6（1H27 實績 −2.3 的 2 倍利益）",
+  "value": 0.00031346553424827,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：2H27 其他一次性調節項＝+4.6（對稱費用）",
+  "value": 4242.07392599602,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2H27 其他一次性調節項＝+4.6（對稱費用）",
+  "value": -0.000313465534248492,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：財務收益淨額＋持分法損益（年；1H27 稅前 − 營業利益 × 2）",
+  "value": 4243.73996133099,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收益淨額＋持分法損益（年；1H27 稅前 − 營業利益 × 2）",
+  "value": 7.91521144225538e-05,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：財務收益淨額＋持分法損益（年；1H27 稅前 − 營業利益 × 2）",
+  "value": 4243.04554683002,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：財務收益淨額＋持分法損益（年；1H27 稅前 − 營業利益 × 2）",
+  "value": -8.44935075227093e-05,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：稅率（FY2025、FY2026 有效稅率平均）",
+  "value": 4399.3762751743,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（FY2025、FY2026 有效稅率平均）",
+  "value": 0.0367563835670808,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：稅率（FY2025、FY2026 有效稅率平均）",
+  "value": 4080.78454775488,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（FY2025、FY2026 有效稅率平均）",
+  "value": -0.0383228973340876,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益占當期利益比（FY2026）",
+  "value": 4243.32027454018,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益占當期利益比（FY2026）",
+  "value": -1.97512146529188e-05,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益占當期利益比（FY2026）",
+  "value": 4243.91635934173,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益占當期利益比（FY2026）",
+  "value": 0.000120722044395505,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占歸屬母公司淨利；FY2024–FY2026 平均）",
+  "value": 4246.9017180878,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占歸屬母公司淨利；FY2024–FY2026 平均）",
+  "value": 0.000824251259364361,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占歸屬母公司淨利；FY2024–FY2026 平均）",
+  "value": 4237.30306435655,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占歸屬母公司淨利；FY2024–FY2026 平均）",
+  "value": -0.0014377661056153,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起每年庫藏股",
+  "value": 4243.3776068689,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起每年庫藏股",
+  "value": -6.24028626960982e-06,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：庫藏股買進價年漲幅（自現價）",
+  "value": 4243.40408692516,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：庫藏股買進價年漲幅（自現價）",
+  "value": 0.0,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：庫藏股買進價年漲幅（自現價）",
+  "value": 4243.40408692516,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：庫藏股買進價年漲幅（自現價）",
+  "value": 0.0,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（現金，有形＋無形）÷ 營收（FY2022–FY2026 五年合計比）",
+  "value": 4318.24436499259,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（現金，有形＋無形）÷ 營收（FY2022–FY2026 五年合計比）",
+  "value": 0.0176368492216021,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（現金，有形＋無形）÷ 營收（FY2022–FY2026 五年合計比）",
+  "value": 4122.88286769495,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（現金，有形＋無形）÷ 營收（FY2022–FY2026 五年合計比）",
+  "value": -0.0284020132802253,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷（不含使用權資產）÷ 營收（FY2026：(154.502 − 59.407) ÷ 營收）",
+  "value": 4206.42715068484,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷（不含使用權資產）÷ 營收（FY2026：(154.502 − 59.407) ÷ 營收）",
+  "value": -0.00871397950392094,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷（不含使用權資產）÷ 營收（FY2026：(154.502 − 59.407) ÷ 營收）",
+  "value": 4271.54764978405,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷（不含使用權資產）÷ 營收（FY2026：(154.502 − 59.407) ÷ 營收）",
+  "value": 0.00663230799668746,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量（FY2023–FY2026 營運資金變動合計 ÷ FY2022→FY20",
+  "value": 4293.14452124793,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（FY2023–FY2026 營運資金變動合計 ÷ FY2022→FY20",
+  "value": 0.0117218236358942,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量（FY2023–FY2026 營運資金變動合計 ÷ FY2022→FY20",
+  "value": 4201.44367378462,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量（FY2023–FY2026 營運資金變動合計 ÷ FY2022→FY20",
+  "value": -0.00988838495721622,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（日本 10 年期國債，2026-12-01）",
+  "value": 4780.77349164451,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（日本 10 年期國債，2026-12-01）",
+  "value": 0.126636397032067,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（日本 10 年期國債，2026-12-01）",
+  "value": 3854.45783439395,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（日本 10 年期國債，2026-12-01）",
+  "value": -0.0916590182230435,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：β ＝基準 −0.3（Analogy）",
+  "value": 5190.76902579333,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β ＝基準 −0.3（Analogy）",
+  "value": 0.223255885949492,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：β 取富士通原始 0.74 經 Blume 調整（0.826；同業參照；原始 β 區間 0.32–0",
+  "value": 3731.60461092833,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β 取富士通原始 0.74 經 Blume 調整（0.826；同業參照；原始 β 區間 0.32–0",
+  "value": -0.120610591287734,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 4526.5974400949,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.066737305090109,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 4010.69039085923,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0548412763193992,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債成本（FY2026 財務費用 ÷ 平均有利子負債）",
+  "value": 4292.70313372058,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債成本（FY2026 財務費用 ÷ 平均有利子負債）",
+  "value": 0.0116178063143504,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債成本（FY2026 財務費用 ÷ 平均有利子負債）",
+  "value": 4218.42886587445,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債成本（FY2026 財務費用 ÷ 平均有利子負債）",
+  "value": -0.00588565701948218,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（實際取 MIN(本值, 10 年期國債殖利率)）",
+  "value": 4228.34018836951,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（實際取 MIN(本值, 10 年期國債殖利率)）",
+  "value": -0.00354995617835829,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（實際取 MIN(本值, 10 年期國債殖利率)）",
+  "value": 4243.40408692516,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（實際取 MIN(本值, 10 年期國債殖利率)）",
+  "value": 0.0,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC",
+  "value": 5374.366163957,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC",
+  "value": 0.266522361260993,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 3858.64794825895,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": -0.0906715765891178,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 4628.16022559137,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 權重（其餘為 Comparable）",
+  "value": 0.0906715765891177,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 sens.low（relmult_hist）",
+  "value": 3521.94992085166,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 sens.low（relmult_hist）",
+  "value": -0.17001778555487,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 sens.high（relmult_hist）",
+  "value": 5321.72318841974,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 sens.high（relmult_hist）",
+  "value": 0.254116525177772,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：推論成本取高端（最高層級、額外倍數 50）且成本轉嫁客戶（價格保留率各情境 +5 個",
+  "value": 3874.83418770211,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：推論成本取高端（最高層級、額外倍數 50）且成本轉嫁客戶（價格保留率各情境 +5 個",
+  "value": -0.086857129717788,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：模型組合路由到便宜模型：推論成本取低端（最低層級、額外倍數 1），客戶同步要求分享（價格保留率各情境",
+  "value": 4037.7394570712,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合路由到便宜模型：推論成本取低端（最低層級、額外倍數 1），客戶同步要求分享（價格保留率各情境",
+  "value": -0.0484668972459298,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照）",
+  "value": 3970.17833413359,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照）",
+  "value": -0.0643883418111034,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 ps_only（只用 PS 讀數；relmult_hist）",
+  "value": 4243.40408692516,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 ps_only（只用 PS 讀數；relmult_hist）",
+  "value": 0.0,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝最近 8 季中位（對照，不進基準）",
+  "value": 4919.94546153402,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝最近 8 季中位（對照，不進基準）",
+  "value": 0.159433643544208,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位 P/S；對照，不進基準）",
+  "value": 5434.048558484,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝本公司現行相對值（現行 P/S ÷ 同業中位 P/S；對照，不進基準）",
+  "value": 0.28058710581617,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖1",
+  "label": "敏感度：租賃負債全數計入債務（不扣租賃；對照租賃口徑）",
+  "value": 4205.4180365957,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "NEC",
+  "fig": "圖3",
+  "label": "敏感度相對基準：租賃負債全數計入債務（不扣租賃；對照租賃口徑）",
+  "value": -0.00895178718578882,
+  "source": "Sens!E106"
+ },
+ {
+  "page": "NEC",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 21.702474196014723,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：NOPAT 部分現值（含終值，¥B）",
+  "value": 7144.39215209078,
+  "source": "RevDCF!B4"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：其餘現值（折舊 − 資本支出 − 營運資金，¥B）",
+  "value": -295.943445329451,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：淨現金與非營業項目（現金 −（有利子負債 − 租賃負債）− 非控制權益，¥B）",
+  "value": -229.728,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的評價日每股價值（日圓）＝(現價＋股利)÷(1+ke)^τ",
+  "value": 5093.68889247456,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：隱含營業利益縮放倍數 λ",
+  "value": 1.01950724818337,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2032E 營業利益率（IFRS，情境 B）",
+  "value": 0.113225430191459,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2032E 營業利益率（＝模型 × λ）",
+  "value": 0.115434146758872,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2032E 營業利益（¥B）",
+  "value": 500.207390373794,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2032E 營業利益（¥B）",
+  "value": 509.965060080969,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：現行 P/S（現價 ÷ 情境 B 目標時點 TTM 營收 × 股數；模型口徑）",
+  "value": 1.78595663507573,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：同業中位 P/S（對照列）",
+  "value": 1.88885,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "NEC",
+  "fig": "表4",
+  "label": "RevDCF：Comparable 目標價 ÷ 現價（Comparable 單法）",
+  "value": 0.60892813884944,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 3477.262,
+  "source": "PL!C59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 3423.431,
+  "source": "PL!D59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2026A",
+  "value": 3582.733,
+  "source": "PL!E59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 3938.54701243777,
+  "source": "PL!H59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 4028.89210414316,
+  "source": "PL!I59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 4122.88379396114,
+  "source": "PL!J59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 4219.5999711256,
+  "source": "PL!K59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 4318.1787146633,
+  "source": "PL!L59"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 188.012,
+  "source": "PL!C78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 256.497,
+  "source": "PL!D78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 359.913,
+  "source": "PL!E78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 445.816948112589,
+  "source": "PL!H78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 479.394586028577,
+  "source": "PL!I78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 484.77114748414,
+  "source": "PL!J78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 490.137940115997,
+  "source": "PL!K78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 495.336279904939,
+  "source": "PL!L78"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.0540689772585442,
+  "source": "PL!C80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.0749239578656617,
+  "source": "PL!D80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.100457667372925,
+  "source": "PL!E80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.113193252919089,
+  "source": "PL!H80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.118989184529312,
+  "source": "PL!I80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.117580599335395,
+  "source": "PL!J80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.116157442285992,
+  "source": "PL!K80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.114709536736615,
+  "source": "PL!L80"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 149.521,
+  "source": "PL!C87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 175.183,
+  "source": "PL!D87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026A",
+  "value": 270.228,
+  "source": "PL!E87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 329.36581841987,
+  "source": "PL!H87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 339.496451938572,
+  "source": "PL!I87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 343.367873929955,
+  "source": "PL!J87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 347.232261827292,
+  "source": "PL!K87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 350.975354349144,
+  "source": "PL!L87"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2024A",
+  "value": 112.25,
+  "source": "PL!C91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2025A",
+  "value": 131.5,
+  "source": "PL!D91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2026A",
+  "value": 202.95,
+  "source": "PL!E91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2027",
+  "value": 248.312701645308,
+  "source": "PL!H91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2028",
+  "value": 255.964099499965,
+  "source": "PL!I91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2029",
+  "value": 258.882966657929,
+  "source": "PL!J91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2030",
+  "value": 261.796530445157,
+  "source": "PL!K91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表5",
+  "label": "EPS（日圓；分割後） FY2031",
+  "value": 264.618643316234,
+  "source": "PL!L91"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "營收 模型",
+  "value": 3938.54701243777,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "營收 對照",
+  "value": 3740.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "營收 說明",
+  "value": "差 +5.3%（本模型 ÷ 指引 − 1）。共識：財報後未找到；模型 2H27E 以 1H27 年增 × 延續比例推，不以指引反推。",
+  "source": "Recon!F4"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "非 GAAP 營業利益（公司定義） 模型",
+  "value": 501.762948112589,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "非 GAAP 營業利益（公司定義） 對照",
+  "value": 460.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "非 GAAP 營業利益（公司定義） 說明",
+  "value": "差 +9.1%（本模型 ÷ 指引 − 1）。指引為公司定義口徑（Interested-party）；差距主要來自 Domestic 營收基準（見下列分部）。",
+  "source": "Recon!F5"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "每股股利（日圓） 模型",
+  "value": 50.8192186305975,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "每股股利（日圓） 對照",
+  "value": 40.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "每股股利（日圓） 說明",
+  "value": "指引 40（中間 20 已宣告）；本模型＝配息率 × EPS（供收支關卡）；Val 持有期間股利改取指引 40（Interested-party），不用本模型值",
+  "source": "Recon!F9"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "自由現金流（十億日圓） 模型",
+  "value": 174.333227889322,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "自由現金流（十億日圓） 對照",
+  "value": -90.0,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "自由現金流（十億日圓） 說明",
+  "value": "口徑不同：公司指引 −90.0 含 CSG 收購現金流出（413.4）；本模型不含併購，故不判定差異",
+  "source": "Recon!F10"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "FY2031E 非 GAAP 營業利益率（比率）對公司中期目標 ≥ 15% 模型",
+  "value": 0.121101120277676,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "FY2031E 非 GAAP 營業利益率（比率）對公司中期目標 ≥ 15% 對照",
+  "value": 0.15,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "FY2031E 非 GAAP 營業利益率（比率）對公司中期目標 ≥ 15% 說明",
+  "value": "公司中期目標（FY2031，Interested-party）；本版基準持平於 FY2027E 利益率，不取用目標",
+  "source": "Recon!F11"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：營收 模型",
+  "value": 2316.8296365791,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：營收 對照",
+  "value": 2175.0,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：營收 說明",
+  "value": "差 +6.5%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F14"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：非 GAAP 營業利益 模型",
+  "value": 350.381556843066,
+  "source": "Recon!B15"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：非 GAAP 營業利益 對照",
+  "value": 329.0,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Domestic：非 GAAP 營業利益 說明",
+  "value": "差 +21.4 十億日圓",
+  "source": "Recon!F15"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：營收 模型",
+  "value": 635.380523974296,
+  "source": "Recon!B16"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：營收 對照",
+  "value": 620.0,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：營收 說明",
+  "value": "差 +2.5%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F16"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：非 GAAP 營業利益 模型",
+  "value": 72.0826085511714,
+  "source": "Recon!B17"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：非 GAAP 營業利益 對照",
+  "value": 77.0,
+  "source": "Recon!C17"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "International：非 GAAP 營業利益 說明",
+  "value": "差 -4.9 十億日圓",
+  "source": "Recon!F17"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：營收 模型",
+  "value": 557.282077625571,
+  "source": "Recon!B18"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：營收 對照",
+  "value": 555.0,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：營收 說明",
+  "value": "差 +0.4%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F18"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：非 GAAP 營業利益 模型",
+  "value": 83.9031926730798,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：非 GAAP 營業利益 對照",
+  "value": 83.0,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Aerospace／National Security：非 GAAP 營業利益 說明",
+  "value": "差 +0.9 十億日圓",
+  "source": "Recon!F19"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：營收 模型",
+  "value": 120.139576547231,
+  "source": "Recon!B20"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：營收 對照",
+  "value": 120.0,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：營收 說明",
+  "value": "差 +0.1%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F20"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：非 GAAP 營業利益 模型",
+  "value": 8.00013271230261,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：非 GAAP 營業利益 對照",
+  "value": 7.0,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Submarine Systems：非 GAAP 營業利益 說明",
+  "value": "差 +1.0 十億日圓",
+  "source": "Recon!F21"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：營收 模型",
+  "value": 153.538848396501,
+  "source": "Recon!B22"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：營收 對照",
+  "value": 135.0,
+  "source": "Recon!C22"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：營收 說明",
+  "value": "差 +13.7%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F22"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：非 GAAP 營業利益 模型",
+  "value": 1.66764570627009,
+  "source": "Recon!B23"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：非 GAAP 營業利益 對照",
+  "value": 14.0,
+  "source": "Recon!C23"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Network Infrastructure：非 GAAP 營業利益 說明",
+  "value": "差 -12.3 十億日圓",
+  "source": "Recon!F23"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：營收 模型",
+  "value": 155.319349315069,
+  "source": "Recon!B24"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：營收 對照",
+  "value": 135.0,
+  "source": "Recon!C24"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：營收 說明",
+  "value": "差 +15.1%（本模型 ÷ 指引 − 1）",
+  "source": "Recon!F24"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：非 GAAP 營業利益 模型",
+  "value": 13.3278116266997,
+  "source": "Recon!B25"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：非 GAAP 營業利益 對照",
+  "value": 4.0,
+  "source": "Recon!C25"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "Others：非 GAAP 營業利益 說明",
+  "value": "差 +9.3 十億日圓",
+  "source": "Recon!F25"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "調整額（公司） 模型",
+  "value": -27.6,
+  "source": "Recon!B26"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "調整額（公司） 對照",
+  "value": -54.0,
+  "source": "Recon!C26"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "調整額（公司） 說明",
+  "value": "指引 −54.0 含約 30 十億日圓備抵（Interested-party）；本模型取 1H27 年化，低端為指引",
+  "source": "Recon!F26"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "賣方平均目標價與家數（日圓） 模型",
+  "value": 4243.40408692516,
+  "source": "Recon!B28"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "賣方平均目標價與家數（日圓） 對照",
+  "value": 6307.69,
+  "source": "Recon!D28"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "賣方平均目標價與家數（日圓） 說明",
+  "value": "只作對照，不作為模型輸入；財報後共識的 EPS 與營收未找到",
+  "source": "Recon!F28"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "（對照列）同業中位 P/S／現行 NEC ÷ 中位 模型",
+  "value": 1.88885,
+  "source": "Recon!B31"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "（對照列）同業中位 P/S／現行 NEC ÷ 中位 對照",
+  "value": 1.00457950604865,
+  "source": "Recon!D31"
+ },
+ {
+  "page": "NEC",
+  "fig": "表8",
+  "label": "（對照列）同業中位 P/S／現行 NEC ÷ 中位 說明",
+  "value": "同業 6 家（資料庫最近一季中位 1.58）；價格日與股價基準日不一致者標逾期（Val 頁）；不做迴歸；以歷史相對倍數 rm_adj（Derived）調整",
+  "source": "Recon!F31"
+ },
+ {
+  "page": "NEC",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 70.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

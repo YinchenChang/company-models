@@ -1,0 +1,2746 @@
+[
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 3316.0,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 3451.60334264437,
+  "source": "Val!B33"
+ },
+ {
+  "page": "Nexon",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 2611.35362314106,
+  "source": "Val!B31"
+ },
+ {
+  "page": "Nexon",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 4291.85306214767,
+  "source": "Val!B32"
+ },
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 3316.0,
+  "source": "In!E9"
+ },
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B39"
+ },
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B42"
+ },
+ {
+  "page": "Nexon",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B41"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 3851.0943725136,
+  "source": "Val!B29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 3474.93830685506,
+  "source": "Val!C29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 3005.44238435375,
+  "source": "Val!D29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 3327.74775101755,
+  "source": "Val!B20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 2646.80443453346,
+  "source": "Val!C20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 1824.05787247978,
+  "source": "Val!D20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 4374.44099400965,
+  "source": "Val!B28"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 4303.07217917665,
+  "source": "Val!C28"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 4186.82689622773,
+  "source": "Val!D28"
+ },
+ {
+  "page": "Nexon",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": 0.04089364977212617,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Nexon",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Nexon",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 進入遊戲開發與營運後，Nexon（長營運 IP、免費遊玩加道具內購）的價值取決於（1）人力成本節省與營運加速（AI 工具降低人事與研發成本、加速內容更新）與（2）長營運 IP 的付費使用者經濟（付費人數 × ARPPU 的定價權）能否蓋過 AI 生成內容增加供給造成的 ARPPU 與注意力侵蝕；公司稱創意決策以人為中心、同時加速 AI 活用，未揭露 AI 營收、成本或人數變化；AI 推論成本在全體員工使用下仍不重大。",
+  "source": "README!A3"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023A",
+  "value": 423.356,
+  "source": "PL!C29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 446.211,
+  "source": "PL!D29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 475.102,
+  "source": "PL!E29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 523.756402879812,
+  "source": "PL!F29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 560.020664836168,
+  "source": "PL!G29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 573.553762783272,
+  "source": "PL!H29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 591.567755003485,
+  "source": "PL!I29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 612.41594089084,
+  "source": "PL!J29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 635.298263738276,
+  "source": "PL!K29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 659.804042979093,
+  "source": "PL!L29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023A",
+  "value": 423.356,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 446.211,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 475.102,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 523.756402879812,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 550.590797443982,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 554.446703460898,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 562.296897427645,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 572.38711890274,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 583.856944409007,
+  "source": "PL!K96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 596.253386148979,
+  "source": "PL!L96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023A",
+  "value": 423.356,
+  "source": "PL!C163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 446.211,
+  "source": "PL!D163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 475.102,
+  "source": "PL!E163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 523.756402879812,
+  "source": "PL!F163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 535.231461496754,
+  "source": "PL!G163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 524.07724433848,
+  "source": "PL!H163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 516.855433335701,
+  "source": "PL!I163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 511.659945890011,
+  "source": "PL!J163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 507.570122141105,
+  "source": "PL!K163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 504.108018144538,
+  "source": "PL!L163"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 134.7,
+  "source": "PL!C121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 124.176,
+  "source": "PL!D121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 124.012,
+  "source": "PL!E121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 144.676831023753,
+  "source": "PL!F121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 129.068430733593,
+  "source": "PL!G121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 126.807474320449,
+  "source": "PL!H121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 126.671907312589,
+  "source": "PL!I121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 127.677667455651,
+  "source": "PL!J121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 129.340656155582,
+  "source": "PL!K121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 131.404634275045,
+  "source": "PL!L121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023A",
+  "value": 70.609,
+  "source": "PL!C125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 134.848,
+  "source": "PL!D125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 92.052,
+  "source": "PL!E125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 136.060630730485,
+  "source": "PL!F125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 96.5134909291137,
+  "source": "PL!G125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 94.9443871783919,
+  "source": "PL!H125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 94.8503036749368,
+  "source": "PL!I125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 95.5483012142219,
+  "source": "PL!J125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 96.7024153719741,
+  "source": "PL!K125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 98.1348161868813,
+  "source": "PL!L125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2023A",
+  "value": 82.89,
+  "source": "PL!C127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 161.79,
+  "source": "PL!D127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 114.48,
+  "source": "PL!E127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 173.222979233762,
+  "source": "PL!F127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 123.545175280484,
+  "source": "PL!G127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 121.536593930353,
+  "source": "PL!H127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 121.416159338117,
+  "source": "PL!I127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 122.30965337202,
+  "source": "PL!J127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 123.787014045026,
+  "source": "PL!K127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 125.620604437892,
+  "source": "PL!L127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：股票選擇權未行使數量（2025-12-31；特別股利調整前）",
+  "value": 3469.33334181376,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票選擇權未行使數量（2025-12-31；特別股利調整前）",
+  "value": 0.00513674295952171,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：非營業權益投資：權益法投資（帳面；2026-09-30）",
+  "value": 3404.0447171512,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非營業權益投資：權益法投資（帳面；2026-09-30）",
+  "value": -0.0137787053644275,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：非營業權益投資：權益法投資（帳面；2026-09-30）",
+  "value": 3537.61106638124,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非營業權益投資：權益法投資（帳面；2026-09-30）",
+  "value": 0.0249181945892361,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：12 個月內股利（最近一次已發放的年度現金股利總額 ÷ 股數；FY2025＝中間 15＋期末 30）",
+  "value": 3444.10334264437,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：12 個月內股利（最近一次已發放的年度現金股利總額 ÷ 股數；FY2025＝中間 15＋期末 30）",
+  "value": -0.00217290321496044,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：USD/JPY：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 3249.01749109477,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：USD/JPY：FY2027 起全期持平（基準＝現價日即期）",
+  "value": -0.058693259751682,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：USD/JPY：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 3613.51850660765,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：USD/JPY：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 0.0469101307102202,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：日圓／100 韓元：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 3247.38751304724,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：日圓／100 韓元：FY2027 起全期持平（基準＝現價日即期）",
+  "value": -0.0591654976903211,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：日圓／100 韓元：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 3643.39590149136,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：日圓／100 韓元：FY2027 起全期持平（基準＝現價日即期）",
+  "value": 0.0555662223632141,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者",
+  "value": 3490.68440716125,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者",
+  "value": 0.0113225827643737,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者",
+  "value": 3435.97091683761,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：外幣成本占比：人事＋研發成本中以外幣（主要是韓元）發生者",
+  "value": -0.00452903310575192,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：韓國",
+  "value": 3370.17510189464,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：韓國",
+  "value": -0.0235914248151543,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：韓國",
+  "value": 3562.98738575312,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：韓國",
+  "value": 0.0322702327155053,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：中國",
+  "value": 3422.68762506712,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：中國",
+  "value": -0.00837747409153256,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：中國",
+  "value": 3506.51616033563,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：中國",
+  "value": 0.0159093650805164,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：日本",
+  "value": 3447.6975048384,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：日本",
+  "value": -0.00113160100342746,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：日本",
+  "value": 3454.96210870553,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：日本",
+  "value": 0.000973103143012688,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：北美及歐洲",
+  "value": 3432.09679608297,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：北美及歐洲",
+  "value": -0.00565144503147219,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：北美及歐洲",
+  "value": 3475.9869001231,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：北美及歐洲",
+  "value": 0.00706441472502717,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：其他地區",
+  "value": 3429.11540446199,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：其他地區",
+  "value": -0.00651521508990993,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Q4 2026 對 Q3 2026 營收比：其他地區",
+  "value": 3473.86338157836,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 2026 對 Q3 2026 營收比：其他地區",
+  "value": 0.00644918802197481,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：韓國",
+  "value": 3033.83272289229,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：韓國",
+  "value": -0.121036683036706,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：韓國",
+  "value": 3746.19895651655,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：韓國",
+  "value": 0.0853503675328122,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：中國",
+  "value": 3286.57271643208,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：中國",
+  "value": -0.0478127437684817,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：中國",
+  "value": 3647.57252467348,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：中國",
+  "value": 0.056776275421895,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：日本",
+  "value": 3440.88995591238,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：日本",
+  "value": -0.00310388699640729,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：日本",
+  "value": 3464.94730977604,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：日本",
+  "value": 0.00386601987743096,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：北美及歐洲",
+  "value": 3242.06618912994,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：北美及歐洲",
+  "value": -0.0607071939366873,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：北美及歐洲",
+  "value": 3715.01194822714,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：北美及歐洲",
+  "value": 0.076314854122538,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：其他地區",
+  "value": 3328.30643342234,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：其他地區",
+  "value": -0.0357216333924306,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：其他地區",
+  "value": 3652.443359119,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 量的年增（排除匯率、ARPPU 定價權與 AI 項）：其他地區",
+  "value": 0.0581874556653896,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：長期量的年增（FY2028 起 g27 向本值逐年收斂的終點）",
+  "value": 3313.50357476663,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期量的年增（FY2028 起 g27 向本值逐年收斂的終點）",
+  "value": -0.0400103239475768,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：長期量的年增（FY2028 起 g27 向本值逐年收斂的終點）",
+  "value": 3523.45135359166,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：長期量的年增（FY2028 起 g27 向本值逐年收斂的終點）",
+  "value": 0.0208158365301168,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：收斂係數：g(t)＝gL＋(g27−gL)×fade^(t−FY2027)",
+  "value": 3487.7142780735,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收斂係數：g(t)＝gL＋(g27−gL)×fade^(t−FY2027)",
+  "value": 0.0104620756918912,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：收斂係數：g(t)＝gL＋(g27−gL)×fade^(t−FY2027)",
+  "value": 3397.5030879172,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：收斂係數：g(t)＝gL＋(g27−gL)×fade^(t−FY2027)",
+  "value": -0.0156739489902459,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：IP 定價權／ARPPU：年變動（排除匯率與 AI 侵蝕；FY2027 起）",
+  "value": 2908.39609478257,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IP 定價權／ARPPU：年變動（排除匯率與 AI 侵蝕；FY2027 起）",
+  "value": -0.157378236702493,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：IP 定價權／ARPPU：年變動（排除匯率與 AI 侵蝕；FY2027 起）",
+  "value": 3919.93342738181,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IP 定價權／ARPPU：年變動（排除匯率與 AI 侵蝕；FY2027 起）",
+  "value": 0.135684792905154,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第 4 季員工淨增",
+  "value": 3466.8212321814,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第 4 季員工淨增",
+  "value": 0.00440893347998994,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第 4 季員工淨增",
+  "value": 3436.38545310733,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第 4 季員工淨增",
+  "value": -0.00440893347999294,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：員工數年增（FY2027 起）",
+  "value": 3526.44208783454,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：員工數年增（FY2027 起）",
+  "value": 0.0216823133369763,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：員工數年增（FY2027 起）",
+  "value": 3205.33686929739,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：員工數年增（FY2027 起）",
+  "value": -0.0713484282230149,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每人成本年增（薪資、獎金、外包與工具）",
+  "value": 3595.11384262438,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人成本年增（薪資、獎金、外包與工具）",
+  "value": 0.0415779235716183,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每人成本年增（薪資、獎金、外包與工具）",
+  "value": 3210.53655265338,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每人成本年增（薪資、獎金、外包與工具）",
+  "value": -0.0698419737322139,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：權利金率（權利金 ÷ 營收；TTM；全期持平）",
+  "value": 3484.02943802121,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：權利金率（權利金 ÷ 營收；TTM；全期持平）",
+  "value": 0.00939450225239313,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：權利金率（權利金 ÷ 營收；TTM；全期持平）",
+  "value": 3408.34539077203,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：權利金率（權利金 ÷ 營收；TTM；全期持平）",
+  "value": -0.012532712359468,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：支付手續費率（銷管費支付手續費 ÷ 營收；TTM；全期持平）",
+  "value": 3536.31619482569,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：支付手續費率（銷管費支付手續費 ÷ 營收；TTM；全期持平）",
+  "value": 0.0245430438471008,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：支付手續費率（銷管費支付手續費 ÷ 營收；TTM；全期持平）",
+  "value": 3428.82749241791,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：支付手續費率（銷管費支付手續費 ÷ 營收；TTM；全期持平）",
+  "value": -0.0065986290907375,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：廣告宣傳費率（TTM；全期持平）",
+  "value": 3535.04236083089,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告宣傳費率（TTM；全期持平）",
+  "value": 0.0241739881160838,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：廣告宣傳費率（TTM；全期持平）",
+  "value": 3433.08871652844,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：廣告宣傳費率（TTM；全期持平）",
+  "value": -0.0053640654148126,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：營業成本其他項目率（TTM；全期持平）",
+  "value": 3511.84517656897,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業成本其他項目率（TTM；全期持平）",
+  "value": 0.0174532899479831,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：營業成本其他項目率（TTM；全期持平）",
+  "value": 3429.9959192424,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業成本其他項目率（TTM；全期持平）",
+  "value": -0.00626011197028686,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：銷管費其他項目率（折舊攤銷＋其他；TTM；全期持平）",
+  "value": 3461.81462490462,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷管費其他項目率（折舊攤銷＋其他；TTM；全期持平）",
+  "value": 0.0029584170736221,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：銷管費其他項目率（折舊攤銷＋其他；TTM；全期持平）",
+  "value": 3439.46555239828,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷管費其他項目率（折舊攤銷＋其他；TTM；全期持平）",
+  "value": -0.00351656579309911,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 第四季成本率口徑（0＝TTM 率，與 FY2027 起一致；1＝2025 年第四季成本",
+  "value": 3446.0184607835,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 第四季成本率口徑（0＝TTM 率，與 FY2027 起一致；1＝2025 年第四季成本",
+  "value": -0.00161805436675455,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：其他收益淨額（年；其他收益－其他費用，含減損）",
+  "value": 3413.40618345883,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他收益淨額（年；其他收益－其他費用，含減損）",
+  "value": -0.0110664973328818,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：其他收益淨額（年；其他收益－其他費用，含減損）",
+  "value": 3474.52163815569,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他收益淨額（年；其他收益－其他費用，含減損）",
+  "value": 0.00663989839972801,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：金融損益淨額（年；利息、匯兌、金融資產評價；FY2027 起）",
+  "value": 3451.60334264437,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：金融損益淨額（年；利息、匯兌、金融資產評價；FY2027 起）",
+  "value": 0.0,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：金融損益淨額（年；利息、匯兌、金融資產評價；FY2027 起）",
+  "value": 3451.60334264437,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：金融損益淨額（年；利息、匯兌、金融資產評價；FY2027 起）",
+  "value": 0.0,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（營業利益稅）",
+  "value": 3514.47879782541,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（營業利益稅）",
+  "value": 0.0182163038273306,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（營業利益稅）",
+  "value": 3374.75556408976,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（營業利益稅）",
+  "value": -0.022264371344517,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷占營收（含使用權資產）",
+  "value": 3451.60334264437,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷占營收（含使用權資產）",
+  "value": 0.0,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷占營收（含使用權資產）",
+  "value": 3451.60334264437,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷占營收（含使用權資產）",
+  "value": 0.0,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）",
+  "value": 3465.53911895445,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）",
+  "value": 0.0040374790862856,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）",
+  "value": 3429.7747251346,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收（基準＝折舊攤銷率，含租賃資產更新）",
+  "value": -0.00632419642201598,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量",
+  "value": 3453.09687846033,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量",
+  "value": 0.000432707836821145,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：營運資金增加 ÷ 營收增量",
+  "value": 3448.61627101245,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金增加 ÷ 營收增量",
+  "value": -0.000865415673642178,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：普通股利（日圓／股／年；FY2026 公司公告 30＋30）",
+  "value": 3451.60334264437,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：普通股利（日圓／股／年；FY2026 公司公告 30＋30）",
+  "value": 0.0,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：普通股利（日圓／股／年；FY2026 公司公告 30＋30）",
+  "value": 3451.60334264437,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：普通股利（日圓／股／年；FY2026 公司公告 30＋30）",
+  "value": 0.0,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：庫藏股買回（每年）",
+  "value": 3451.60334264437,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：庫藏股買回（每年）",
+  "value": 0.0,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每個 AI 工具任務的 token 倍數（相對一般聊天）",
+  "value": 3452.06817601207,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個 AI 工具任務的 token 倍數（相對一般聊天）",
+  "value": 0.000134671722546109,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每個 AI 工具任務的 token 倍數（相對一般聊天）",
+  "value": 3449.80482849271,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個 AI 工具任務的 token 倍數（相對一般聊天）",
+  "value": -0.000521066290972594,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的 token 市價（依一般聊天的新鮮／快取／輸出 token 比例混合；Luna／Te",
+  "value": 3452.14215676058,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的 token 市價（依一般聊天的新鮮／快取／輸出 token 比例混合；Luna／Te",
+  "value": 0.000156105456717182,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的 token 市價（依一般聊天的新鮮／快取／輸出 token 比例混合；Luna／Te",
+  "value": 3451.00383792715,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的 token 市價（依一般聊天的新鮮／快取／輸出 token 比例混合；Luna／Te",
+  "value": -0.000173688763657531,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每名員工每年 AI 工具任務數",
+  "value": 3452.12291339929,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名員工每年 AI 工具任務數",
+  "value": 0.000150530261835424,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：每名員工每年 AI 工具任務數",
+  "value": 3449.80482849271,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每名員工每年 AI 工具任務數",
+  "value": -0.000521066290972594,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Beta（本公司兩來源各做 Blume 調整〔0.67×原值＋0.33〕後取中位數）",
+  "value": 3597.52088008385,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（本公司兩來源各做 Blume 調整〔0.67×原值＋0.33〕後取中位數）",
+  "value": 0.0422752914961799,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：Beta（本公司兩來源各做 Blume 調整〔0.67×原值＋0.33〕後取中位數）",
+  "value": 3301.44137036943,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（本公司兩來源各做 Blume 調整〔0.67×原值＋0.33〕後取中位數）",
+  "value": -0.0435049909761348,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：WACC 加減（Sens 用，基準 0）",
+  "value": 3631.95585600368,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 加減（Sens 用，基準 0）",
+  "value": 0.0522518074806175,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：WACC 加減（Sens 用，基準 0）",
+  "value": 3320.43403750618,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 加減（Sens 用，基準 0）",
+  "value": -0.0380024273118525,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 3565.15608886576,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.0328985503109387,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 3362.22967761371,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.0258933765437219,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（RONIC＝WACC）",
+  "value": 3445.07986774086,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（RONIC＝WACC）",
+  "value": -0.00188998394540663,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率（RONIC＝WACC）",
+  "value": 3458.12681754788,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率（RONIC＝WACC）",
+  "value": 0.00188998394540674,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（Comparable 為 1 減本值）",
+  "value": 3787.70323044569,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（Comparable 為 1 減本值）",
+  "value": 0.0973750035668421,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（Comparable 為 1 減本值）",
+  "value": 3115.50345484305,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（Comparable 為 1 減本值）",
+  "value": -0.0973750035668423,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位；PS 與 PSG 兩讀數幾何平均＝geo_base",
+  "value": 2157.2285846879,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位；PS 與 PSG 兩讀數幾何平均＝geo_base",
+  "value": -0.375006809723626,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位；PS 與 PSG 兩讀數幾何平均＝geo_base",
+  "value": 8287.62415699628,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位；PS 與 PSG 兩讀數幾何平均＝geo_base",
+  "value": 1.40109402334942,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：聯動：改走便宜模型（token 市價取低、每任務 token 取高）",
+  "value": 3451.96008495758,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：聯動：改走便宜模型（token 市價取低、每任務 token 取高）",
+  "value": 0.000103355535904903,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：聯動：token 市價高且用量高（價格與用量同向；推論成本仍不重大）",
+  "value": 3447.40680962384,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：聯動：token 市價高且用量高（價格與用量同向；推論成本仍不重大）",
+  "value": -0.00121582134559961,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照，G7 第 2 條）",
+  "value": 3423.63378615312,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照，G7 第 2 條）",
+  "value": -0.00810335189611378,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PS 讀數（ps_only）",
+  "value": 3571.26398088898,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PS 讀數（ps_only）",
+  "value": 0.0346681314061235,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數只用 PSG 讀數（psg_only）",
+  "value": 3338.24829404226,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數只用 PSG 讀數（psg_only）",
+  "value": -0.0328412732719355,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝1.00（不調整同業中位；診斷案，不作基準）",
+  "value": 3440.30578877142,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝1.00（不調整同業中位；診斷案，不作基準）",
+  "value": -0.0032731321508962,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：β 對照：同業中位 0.33 做 Blume 調整（0.551；同業中位不是本公司 β 來源，只作對",
+  "value": 3596.48841054043,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β 對照：同業中位 0.33 做 Blume 調整（0.551；同業中位不是本公司 β 來源，只作對",
+  "value": 0.0419761639774805,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：終值改用 FCFF×(1+g) 的替代法（DCF 規格第 4 節）",
+  "value": 3748.94321731693,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值改用 FCFF×(1+g) 的替代法（DCF 規格第 4 節）",
+  "value": 0.0861454359482567,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：不計選擇權稀釋（opt_n＝0）",
+  "value": 3469.33334181376,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：不計選擇權稀釋（opt_n＝0）",
+  "value": 0.00513674295952171,
+  "source": "Sens!E106"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：AI 全關：無 AI 節省、無營收增量、無侵蝕與注意力分流、無推論成本（對照）",
+  "value": 3457.74836281785,
+  "source": "Sens!D107"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 全關：無 AI 節省、無營收增量、無侵蝕與注意力分流、無推論成本（對照）",
+  "value": 0.0017803378787935,
+  "source": "Sens!E107"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：成本率全取 2026 年前三季（9M）實績比率（對照；FY2026 第四季與 FY2027 起同改）",
+  "value": 3591.63474016798,
+  "source": "Sens!D108"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：成本率全取 2026 年前三季（9M）實績比率（對照；FY2026 第四季與 FY2027 起同改）",
+  "value": 0.0405699565165933,
+  "source": "Sens!E108"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖1",
+  "label": "敏感度：聯動：員工年增與每人成本年增同取高（成本通膨且人力擴張；AI 節省不變）",
+  "value": 2918.44754452789,
+  "source": "Sens!D109"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖3",
+  "label": "敏感度相對基準：聯動：員工年增與每人成本年增同取高（成本通膨且人力擴張；AI 節省不變）",
+  "value": -0.15446612637361,
+  "source": "Sens!E109"
+ },
+ {
+  "page": "Nexon",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 26.840384438094823,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：市場隱含 EV（現價市值折回評價日 − 現金與其他存款 − 非營業權益投資＋租賃＋借款＋非控制權益＋",
+  "value": 2044.71162841551,
+  "source": "RevDCF!B4"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：每 1.00 營業利益率的現值（FY2027–FY2032＋終值）",
+  "value": 6436.05296143682,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：模型 FY2027–FY2032 營業利益相關現值（含終值；基準終值法）",
+  "value": 1429.19448043758,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：其餘現值（FY2026 Q4 與折舊、資本支出、營運資金；情境 B 的 EV 減上列）",
+  "value": 6.78219275961715,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 FY2027–FY2032 統一營業利益率",
+  "value": 0.316642738626709,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：模型情境 B FY2027–FY2032 營收加權營業利益率",
+  "value": 0.225441134116112,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 − 模型（百分點）",
+  "value": 9.1201604510597,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含 EV/EBIT（現價 EV ÷ FY2027E 營業利益，情境 B）",
+  "value": 13.5986277473208,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2023A",
+  "value": 423.356,
+  "source": "PL!C96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 446.211,
+  "source": "PL!D96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 475.102,
+  "source": "PL!E96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 523.756402879812,
+  "source": "PL!F96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 550.590797443982,
+  "source": "PL!G96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 554.446703460898,
+  "source": "PL!H96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 562.296897427645,
+  "source": "PL!I96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 572.38711890274,
+  "source": "PL!J96"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2023A",
+  "value": 134.7,
+  "source": "PL!C121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 124.176,
+  "source": "PL!D121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 124.012,
+  "source": "PL!E121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 144.676831023753,
+  "source": "PL!F121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 129.068430733593,
+  "source": "PL!G121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 126.807474320449,
+  "source": "PL!H121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 126.671907312589,
+  "source": "PL!I121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 127.677667455651,
+  "source": "PL!J121"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023A",
+  "value": 70.609,
+  "source": "PL!C125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 134.848,
+  "source": "PL!D125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 92.052,
+  "source": "PL!E125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 136.060630730485,
+  "source": "PL!F125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 96.5134909291137,
+  "source": "PL!G125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 94.9443871783919,
+  "source": "PL!H125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 94.8503036749368,
+  "source": "PL!I125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 95.5483012142219,
+  "source": "PL!J125"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2023A",
+  "value": 82.89,
+  "source": "PL!C127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2024A",
+  "value": 161.79,
+  "source": "PL!D127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2025A",
+  "value": 114.48,
+  "source": "PL!E127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2026",
+  "value": 173.222979233762,
+  "source": "PL!F127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2027",
+  "value": 123.545175280484,
+  "source": "PL!G127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2028",
+  "value": 121.536593930353,
+  "source": "PL!H127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2029",
+  "value": 121.416159338117,
+  "source": "PL!I127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表5",
+  "label": "EPS（日圓） FY2030",
+  "value": 122.30965337202,
+  "source": "PL!J127"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2024A",
+  "value": 195.022,
+  "source": "PL!D91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2025A",
+  "value": 249.973,
+  "source": "PL!E91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2026",
+  "value": 264.646813252838,
+  "source": "PL!F91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2027",
+  "value": 297.441655354536,
+  "source": "PL!G91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2028",
+  "value": 304.263368179472,
+  "source": "PL!H91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2029",
+  "value": 311.241534429905,
+  "source": "PL!I91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "韓國 FY2030",
+  "value": 318.379742306479,
+  "source": "PL!J91"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2024A",
+  "value": 164.116,
+  "source": "PL!D92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2025A",
+  "value": 109.513,
+  "source": "PL!E92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2026",
+  "value": 92.6022881206611,
+  "source": "PL!F92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2027",
+  "value": 89.03219868495,
+  "source": "PL!G92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2028",
+  "value": 86.809184432094,
+  "source": "PL!H92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2029",
+  "value": 86.3050537225466,
+  "source": "PL!I92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "中國 FY2030",
+  "value": 86.796081509879,
+  "source": "PL!J92"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2024A",
+  "value": 17.768,
+  "source": "PL!D93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2025A",
+  "value": 14.014,
+  "source": "PL!E93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2026",
+  "value": 12.2721523642732,
+  "source": "PL!F93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2027",
+  "value": 11.8187641380551,
+  "source": "PL!G93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2028",
+  "value": 11.6652048857055,
+  "source": "PL!H93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2029",
+  "value": 11.6812812761535,
+  "source": "PL!I93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "日本 FY2030",
+  "value": 11.7981027260544,
+  "source": "PL!J93"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2024A",
+  "value": 42.522,
+  "source": "PL!D94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2025A",
+  "value": 68.582,
+  "source": "PL!E94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2026",
+  "value": 95.97305,
+  "source": "PL!F94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2027",
+  "value": 87.3908380950251,
+  "source": "PL!G94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2028",
+  "value": 82.5923640417816,
+  "source": "PL!H94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2029",
+  "value": 80.6290549269018,
+  "source": "PL!I94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "北美及歐洲 FY2030",
+  "value": 80.21875029209,
+  "source": "PL!J94"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2024A",
+  "value": 26.783,
+  "source": "PL!D95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2025A",
+  "value": 33.02,
+  "source": "PL!E95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2026",
+  "value": 58.26209914204,
+  "source": "PL!F95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2027",
+  "value": 64.9073411714159,
+  "source": "PL!G95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2028",
+  "value": 69.1165819218455,
+  "source": "PL!H95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2029",
+  "value": 72.4399730721385,
+  "source": "PL!I95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "圖6",
+  "label": "其他地區 FY2030",
+  "value": 75.1944420682372,
+  "source": "PL!J95"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收（¥B）vs 公司指引中點 525.0（519.4–530.6） 模型",
+  "value": 523.756402879812,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收（¥B）vs 公司指引中點 525.0（519.4–530.6） 對照",
+  "value": 525.0,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收（¥B）vs 公司指引中點 525.0（519.4–530.6） 說明",
+  "value": "Q4 為模型估（Q3 對 Q4 營收比），不向指引收斂；指引為 Interested-party",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益（¥B）vs 公司指引中點 139.1（135.2–142.9） 模型",
+  "value": 144.676831023753,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益（¥B）vs 公司指引中點 139.1（135.2–142.9） 對照",
+  "value": 139.095,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益（¥B）vs 公司指引中點 139.1（135.2–142.9） 說明",
+  "value": "9M 實績 131.2；模型 Q4 營業利益見下方",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益率 vs 公司指引中點 模型",
+  "value": 0.27622923601175,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益率 vs 公司指引中點 對照",
+  "value": 0.2649428571428571,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營業利益率 vs 公司指引中點 說明",
+  "value": "差為百分點",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 歸屬淨利（¥B）vs 公司指引中點 132.6（129.7–135.6） 模型",
+  "value": 136.060630730485,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 歸屬淨利（¥B）vs 公司指引中點 132.6（129.7–135.6） 對照",
+  "value": 132.637,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 歸屬淨利（¥B）vs 公司指引中點 132.6（129.7–135.6） 說明",
+  "value": "9M 實績 125.0（含匯兌與金融資產評價利益）",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營收（¥B；模型全年減 9M 實績 411.693） 模型",
+  "value": 112.063402879812,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營收（¥B；模型全年減 9M 實績 411.693） 對照",
+  "value": 113.307,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營收（¥B；模型全年減 9M 實績 411.693） 說明",
+  "value": "對照＝公司 Q4 指引中點 113.3（107.7–118.9；Interested-party，事後對照不作錨）",
+  "source": "Recon!E10"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益（¥B；模型全年減 9M 實績 131.235） 模型",
+  "value": 13.4418310237529,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益（¥B；模型全年減 9M 實績 131.235） 對照",
+  "value": 7.8595,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益（¥B；模型全年減 9M 實績 131.235） 說明",
+  "value": "對照＝公司 Q4 指引中點 7.9（4.0–11.7）；差為十億日圓；2025Q4 實績 7.2",
+  "source": "Recon!E11"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益率 模型",
+  "value": 0.119948445954022,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益率 對照",
+  "value": 0.0693646464913906,
+  "source": "Recon!C12"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 隱含 Q4 營業利益率 說明",
+  "value": "差為百分點；2025Q4 實績 5.8%",
+  "source": "Recon!E12"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收 vs 賣方共識 511.91（2026-10-06，Q3 決算前，只作歷史對照） 模型",
+  "value": 523.756402879812,
+  "source": "Recon!B13"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收 vs 賣方共識 511.91（2026-10-06，Q3 決算前，只作歷史對照） 對照",
+  "value": 511.91,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E 營收 vs 賣方共識 511.91（2026-10-06，Q3 決算前，只作歷史對照） 說明",
+  "value": "S&P Global 經 stockanalysis；範圍 490.1–537.0",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E EPS（日圓）vs 賣方共識 141.75（2026-10-06，Q3 決算前） 模型",
+  "value": 173.222979233762,
+  "source": "Recon!B14"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E EPS（日圓）vs 賣方共識 141.75（2026-10-06，Q3 決算前） 對照",
+  "value": 141.75,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "FY2026E EPS（日圓）vs 賣方共識 141.75（2026-10-06，Q3 決算前） 說明",
+  "value": "9M EPS 實績 158.85（含匯兌利益與 2026Q1 起的金融資產評價）；共識在 9M 決算前",
+  "source": "Recon!E14"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "韓國 模型",
+  "value": 199.473,
+  "source": "Recon!B18"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "韓國 對照",
+  "value": 0.0264652909998455,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "中國 模型",
+  "value": 77.105,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "中國 對照",
+  "value": -0.169377773947516,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "日本 模型",
+  "value": 9.101,
+  "source": "Recon!B20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "日本 對照",
+  "value": -0.123048756985932,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "北美及歐洲 模型",
+  "value": 83.32,
+  "source": "Recon!B21"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "北美及歐洲 對照",
+  "value": 1.79926087686881,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "其他地區 模型",
+  "value": 42.694,
+  "source": "Recon!B22"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "其他地區 對照",
+  "value": 0.76406908519957,
+  "source": "Recon!C22"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "合計 模型",
+  "value": 411.693,
+  "source": "Recon!B23"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表8",
+  "label": "合計 對照",
+  "value": 0.171236091868348,
+  "source": "Recon!C23"
+ },
+ {
+  "page": "Nexon",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 47.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

@@ -1,0 +1,2368 @@
+[
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 157.660004,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 143.435953853515,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 138.509552871832,
+  "source": "Val!B8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 148.362354835198,
+  "source": "Val!B9"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 157.660004,
+  "source": "Val!B5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "中立",
+  "source": "Val!B12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "中立",
+  "source": "Val!B15"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "對帳",
+  "label": "入不敷出判定用合計（情境 B）",
+  "value": 55763.9170036541,
+  "source": "Val!B14"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 151.905400291616,
+  "source": "Val!C58"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 143.385183679598,
+  "source": "Val!D58"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 135.068047763247,
+  "source": "Val!E58"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 152.645938596873,
+  "source": "Val!C42"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 138.206593950294,
+  "source": "Val!D42"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 124.979084989866,
+  "source": "Val!E42"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 151.164861986359,
+  "source": "Val!C49"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 148.563773408902,
+  "source": "Val!D49"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 145.157010536628,
+  "source": "Val!E49"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.09021977537489456,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：AI 進入席位型軟體後，每單位營收＝AI 帶來的代理營收增量 − 席位被替代的侵蝕 − 推論成本；本模型以 Salesforce 的席位型營收（席位 × 每席位年費，扣替代）加上代理任務數 × 每任務單價推導 Agentforce Apps，其餘沿用公司揭露口徑。情境 B 在 FY2032 的 AI 淨效果為 -0.3 十億美元（代理營收 5.1 − 席位侵蝕 4.3 − 推論成本 1.0）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 34857.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 37895.0,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026A",
+  "value": 41525.0,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 46471.797,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 49958.455926225,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 53525.5022851753,
+  "source": "PL!H24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 56983.5360345852,
+  "source": "PL!I24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 60181.4676447673,
+  "source": "PL!J24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 63010.2054587734,
+  "source": "PL!K24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 5011.0,
+  "source": "PL!C12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 7205.0,
+  "source": "PL!D12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 8331.0,
+  "source": "PL!E12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 9993.86158657793,
+  "source": "PL!F12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 10633.0478678332,
+  "source": "PL!G12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 11255.7531212185,
+  "source": "PL!H12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 11831.8897195638,
+  "source": "PL!I12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 12342.9124096478,
+  "source": "PL!J12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 12778.5189477284,
+  "source": "PL!K12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 6197.0,
+  "source": "PL!D17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026A",
+  "value": 7457.0,
+  "source": "PL!E17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 9623.67065339656,
+  "source": "PL!F17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 7452.10781558824,
+  "source": "PL!G17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 7944.04496576261,
+  "source": "PL!H17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 8399.19287845543,
+  "source": "PL!I17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 8802.90080362179,
+  "source": "PL!J17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 9147.02996870543,
+  "source": "PL!K17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 6.36,
+  "source": "PL!D19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2026A",
+  "value": 7.8,
+  "source": "PL!E19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 11.5947839197549,
+  "source": "PL!F19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 9.16167668501136,
+  "source": "PL!G19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 9.96578354119846,
+  "source": "PL!H19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 10.7518014306486,
+  "source": "PL!I19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 11.4985588646911,
+  "source": "PL!J19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 12.19190671749,
+  "source": "PL!K19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.754970307255358,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.771922417205436,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.776760987357014,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.771314647590008,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.769100260762098,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.766550129674204,
+  "source": "PL!H10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.763899447222183,
+  "source": "PL!I10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.761357365756885,
+  "source": "PL!J10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.759063242526309,
+  "source": "PL!K10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.143758785896664,
+  "source": "PL!C13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.190130624092888,
+  "source": "PL!D13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.200626128838049,
+  "source": "PL!E13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.215052187170165,
+  "source": "PL!F13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.212837800342255,
+  "source": "PL!G13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.210287669254361,
+  "source": "PL!H13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.20763698680234,
+  "source": "PL!I13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.205094905337043,
+  "source": "PL!J13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.202800782106467,
+  "source": "PL!K13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：流通股數（10-Q 封面）",
+  "value": 141.964120827796,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：流通股數（10-Q 封面）",
+  "value": -0.0102612558858289,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：限制性股票：預計歸屬（扣預期沒收；Q2 FY27 流通 39M；沿用 Q2 值，Q3 10-Q 未取",
+  "value": 142.329284303403,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：限制性股票：預計歸屬（扣預期沒收；Q2 FY27 流通 39M；沿用 Q2 值，Q3 10-Q 未取",
+  "value": -0.00771542643514644,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：策略投資計入淨現金的比例",
+  "value": 139.314122305461,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：策略投資計入淨現金的比例",
+  "value": -0.0287363902656046,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（10 年美債）",
+  "value": 147.704905163091,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（10 年美債）",
+  "value": 0.0297620728617027,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：無風險利率（10 年美債）",
+  "value": 140.636637399627,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：無風險利率（10 年美債）",
+  "value": -0.0195161420737417,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年，單一來源）",
+  "value": 147.913670679891,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年，單一來源）",
+  "value": 0.0312175344192227,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Beta（5 年，單一來源）",
+  "value": 140.461337500237,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Beta（5 年，單一來源）",
+  "value": -0.0207382896223893,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 150.367121500407,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": 0.0483223868261833,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬",
+  "value": 137.661911047049,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬",
+  "value": -0.04025519858405,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債信用利差（相對 rf）",
+  "value": 145.257229681458,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
+  "value": 0.0126974846892511,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：稅前負債信用利差（相對 rf）",
+  "value": 142.268173855274,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前負債信用利差（相對 rf）",
+  "value": -0.00814147336750359,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率",
+  "value": 142.982072756,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率",
+  "value": -0.00316434677164956,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率",
+  "value": 143.88983495103,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率",
+  "value": 0.00316434677165156,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 137.621175136317,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": -0.0405391992800931,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：RONIC 減 WACC 的利差",
+  "value": 147.22174283793,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC 減 WACC 的利差",
+  "value": 0.0263935846118568,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：稅率（用於 NOPAT）",
+  "value": 145.809327731616,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（用於 NOPAT）",
+  "value": 0.0165465757666656,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：稅率（用於 NOPAT）",
+  "value": 140.236122918139,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率（用於 NOPAT）",
+  "value": -0.0223084299954789,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 145.406514246188,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": 0.0137382597579796,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable）",
+  "value": 141.465393460842,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable）",
+  "value": -0.0137382597579775,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
+  "value": 125.297827749415,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.low）",
+  "value": -0.126454529821885,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
+  "value": 169.46578059669,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數 rel_mult（本公司 ÷ 同業中位數；乘在同業中位 P／S 上）（sens.high）",
+  "value": 0.181473515139435,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Agentforce Apps Q4 相對 Q3 的季增（公司歷史 Q3→Q4 季節性；套用訂閱與支",
+  "value": 143.315074696831,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Agentforce Apps Q4 相對 Q3 的季增（公司歷史 Q3→Q4 季節性；套用訂閱與支",
+  "value": -0.000842739588201913,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Agentforce Apps Q4 相對 Q3 的季增（公司歷史 Q3→Q4 季節性；套用訂閱與支",
+  "value": 143.556833228496,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Agentforce Apps Q4 相對 Q3 的季增（公司歷史 Q3→Q4 季節性；套用訂閱與支",
+  "value": 0.000842741110116618,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 Q4 相對 Q3 的季增（同上，套用訂閱與支援整體讀數）",
+  "value": 143.364851979106,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 Q4 相對 Q3 的季增（同上，套用訂閱與支援整體讀數）",
+  "value": -0.000495704685601228,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 Q4 相對 Q3 的季增（同上，套用訂閱與支援整體讀數）",
+  "value": 143.507055678182,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 Q4 相對 Q3 的季增（同上，套用訂閱與支援整體讀數）",
+  "value": 0.000495704338814296,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：專業服務 Q4 相對 Q3 的季增（公司歷史 Q3→Q4）",
+  "value": 143.415368757436,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務 Q4 相對 Q3 的季增（公司歷史 Q3→Q4）",
+  "value": -0.000143514199374861,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：專業服務 Q4 相對 Q3 的季增（公司歷史 Q3→Q4）",
+  "value": 143.456538972541,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務 Q4 相對 Q3 的季增（公司歷史 Q3→Q4）",
+  "value": 0.000143514359357777,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Da",
+  "value": 143.813261385325,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 併購增量（Contentful、Fin 等 Q3 後完整一季相對 Q3 部分季的增量；歸 Da",
+  "value": 0.00263049480742805,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Agentforce 代理營收：FY2027（歸 Agentforce Apps）",
+  "value": 143.031681391783,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Agentforce 代理營收：FY2027（歸 Agentforce Apps）",
+  "value": -0.00281848763068659,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Agentforce 代理營收：FY2027（歸 Agentforce Apps）",
+  "value": 143.846344988739,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Agentforce 代理營收：FY2027（歸 Agentforce Apps）",
+  "value": 0.00286114550918826,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每任務實現單價（FY2027）",
+  "value": 139.438869784839,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務實現單價（FY2027）",
+  "value": -0.0278666816881764,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每任務實現單價（FY2027）",
+  "value": 144.76831520974,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每任務實現單價（FY2027）",
+  "value": 0.0092888938960578,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：席位毛成長（客戶人員成長與新客，未扣替代）",
+  "value": 138.881789547619,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：席位毛成長（客戶人員成長與新客，未扣替代）",
+  "value": -0.0317505073417425,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：席位毛成長（客戶人員成長與新客，未扣替代）",
+  "value": 148.270120657961,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：席位毛成長（客戶人員成長與新客，未扣替代）",
+  "value": 0.0337026155198374,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每席位淨價格／版本組合提升",
+  "value": 138.997278183404,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每席位淨價格／版本組合提升",
+  "value": -0.0309453491322259,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每席位淨價格／版本組合提升",
+  "value": 148.140236311971,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每席位淨價格／版本組合提升",
+  "value": 0.0327970939786857,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：任務量成長逐年衰減係數",
+  "value": 142.500651705902,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：任務量成長逐年衰減係數",
+  "value": -0.00652069528235621,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：任務量成長逐年衰減係數",
+  "value": 144.794822324327,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：任務量成長逐年衰減係數",
+  "value": 0.00947369494401573,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每個代理任務（AWU）的總 token 數",
+  "value": 143.715314233547,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個代理任務（AWU）的總 token 數",
+  "value": 0.00194763148657584,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每個代理任務（AWU）的總 token 數",
+  "value": 143.007353422553,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每個代理任務（AWU）的總 token 數",
+  "value": -0.00298809621609641,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）（模型組合路由到",
+  "value": 147.228085397241,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）（模型組合路由到",
+  "value": 0.0264378033669221,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）（上界：只動成本",
+  "value": 126.949001734529,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：向模型商購買的每百萬 token 價格（IF_PriceRef_Sol 層級；類比）（上界：只動成本",
+  "value": -0.114942953116366,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：每百萬 token 市場價逐年變動（FY2028 起）",
+  "value": 147.278929009908,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每百萬 token 市場價逐年變動（FY2028 起）",
+  "value": 0.0267922724613232,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 FY2028 年增",
+  "value": 140.022955359912,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 FY2028 年增",
+  "value": -0.0237945814972472,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 FY2028 年增",
+  "value": 147.006694311529,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 FY2028 年增",
+  "value": 0.0248943194651237,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 FY2032 年增",
+  "value": 142.314282971214,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 FY2032 年增",
+  "value": -0.00782001201348981,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Data 360 等 FY2032 年增",
+  "value": 144.592043525933,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Data 360 等 FY2032 年增",
+  "value": 0.0080599713067675,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：專業服務與其他逐年成長（FY2028 起）",
+  "value": 143.026767280529,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務與其他逐年成長（FY2028 起）",
+  "value": -0.00285274759913934,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：專業服務與其他逐年成長（FY2028 起）",
+  "value": 143.882522560346,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：專業服務與其他逐年成長（FY2028 起）",
+  "value": 0.00311336659208328,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營業成本率（不含代理推論）逐年下降（基準持平）",
+  "value": 135.890096328922,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業成本率（不含代理推論）逐年下降（基準持平）",
+  "value": -0.0526078526468973,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營業成本率（不含代理推論）逐年下降（基準持平）",
+  "value": 150.981811378108,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業成本率（不含代理推論）逐年下降（基準持平）",
+  "value": 0.0526078526468992,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）",
+  "value": 135.890096328922,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）",
+  "value": -0.0526078526468973,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）",
+  "value": 163.055183417457,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營業費用率逐年下降（基準持平於最近實績，改善只放敏感度）",
+  "value": 0.136780416881938,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收",
+  "value": 141.890131954577,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收",
+  "value": -0.0107770880132088,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收",
+  "value": 144.981775752453,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收",
+  "value": 0.0107770880132105,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 143.899700423196,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": 0.00323312640396112,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：資本支出占營收",
+  "value": 142.663042904046,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出占營收",
+  "value": -0.00538854400660382,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入（負營運資金）占營收增量比例",
+  "value": 142.957126051689,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入（負營運資金）占營收增量比例",
+  "value": -0.00333826902503731,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：營運資金流入（負營運資金）占營收增量比例",
+  "value": 143.91478165534,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金流入（負營運資金）占營收增量比例",
+  "value": 0.00333826902503209,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）",
+  "value": 143.435953853515,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）",
+  "value": 0.0,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）",
+  "value": 143.435953853515,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股票薪酬占營收（只用於 P／FCF 對照列與落差分解、DCF 加回對照；不進目標價）",
+  "value": 0.0,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 業外淨額（前三季實績 2,655＋Q4 假設 −467；僅影響 EPS 顯示與收支關卡",
+  "value": 143.435953853515,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 業外淨額（前三季實績 2,655＋Q4 假設 −467；僅影響 EPS 顯示與收支關卡",
+  "value": 0.0,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 業外淨額（前三季實績 2,655＋Q4 假設 −467；僅影響 EPS 顯示與收支關卡",
+  "value": 143.435953853515,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 業外淨額（前三季實績 2,655＋Q4 假設 −467；僅影響 EPS 顯示與收支關卡",
+  "value": 0.0,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起每年業外淨額（利息費用淨額）",
+  "value": 143.435953853515,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起每年業外淨額（利息費用淨額）",
+  "value": 0.0,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起每年業外淨額（利息費用淨額）",
+  "value": 143.435953853515,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起每年業外淨額（利息費用淨額）",
+  "value": 0.0,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 加權稀釋股數（僅用於 EPS 顯示）",
+  "value": 143.435953853515,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 加權稀釋股數（僅用於 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 加權稀釋股數（僅用於 EPS 顯示）",
+  "value": 143.435953853515,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 加權稀釋股數（僅用於 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 143.435953853515,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 143.435953853515,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 起每年股數淨減少（僅 EPS 顯示）",
+  "value": 0.0,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：token 價格與每任務單價同取高端（同步變動）",
+  "value": 133.777013797083,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：token 價格與每任務單價同取高端（同步變動）",
+  "value": -0.0673397415148516,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：價格與成本聯動：token 價格與每任務單價同取低端（同步變動）",
+  "value": 147.023132872291,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：價格與成本聯動：token 價格與每任務單價同取低端（同步變動）",
+  "value": 0.0250089250456658,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：同業 P／S＝資料庫最近一季中位（對照；v0.2.1 的值）",
+  "value": 154.424167124521,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P／S＝資料庫最近一季中位（對照；v0.2.1 的值）",
+  "value": 0.0766071056509858,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數僅 PS 讀數（ps_only）",
+  "value": 140.002960728044,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數僅 PS 讀數（ps_only）",
+  "value": -0.0239339791261599,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數僅 PSG 讀數（psg_only）",
+  "value": 147.035529936802,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數僅 PSG 讀數（psg_only）",
+  "value": 0.0250953543137673,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：Q4 季增改取公司 Q4 指引中值隱含的讀數 +5.61%（對照；不進基準；專業服務同基準）",
+  "value": 142.930976249352,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 季增改取公司 Q4 指引中值隱含的讀數 +5.61%（對照；不進基準；專業服務同基準）",
+  "value": -0.00352057898034808,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖1",
+  "label": "敏感度：現價 × 0.90（示意：第三方報導盤後約 −10%，非正式收盤；Assumed；只作對照，不進基準",
+  "value": 144.36177576263,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖3",
+  "label": "敏感度相對基準：現價 × 0.90（示意：第三方報導盤後約 −10%，非正式收盤；Assumed；只作對照，不進基準",
+  "value": 0.00645460140391751,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 13.597493932714249,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 每股價值（評價日；US$）",
+  "value": 126.284133991542,
+  "source": "RevDCF!B5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價（US$）",
+  "value": 157.660004,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價與 DCF 每股價值之差（股權價值；US$M）",
+  "value": 25790.9651469526,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：營業利益率全期平移 1 個百分點對股權價值的影響（US$M）",
+  "value": 5218.0201675531,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營業利益率平移（百分點）",
+  "value": 4.94267256905732,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：情境 B FY2032E 營業利益率",
+  "value": 0.202800782106467,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 FY2032 營業利益率",
+  "value": 0.25222750779704,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 企業價值（US$M）",
+  "value": 124181.558141047,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的企業價值（US$M）",
+  "value": 149972.523288,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營收規模倍數（相對情境 B；FCFF 與營收同比例）",
+  "value": 1.20768756273503,
+  "source": "RevDCF!B14"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 P／FCF 倍數（現價市值÷目標日 TTM 有槓桿自由現金流，情境 B）",
+  "value": 8.33656648115887,
+  "source": "RevDCF!B15"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表4",
+  "label": "RevDCF：同業中位數 P／FCF（TTM）",
+  "value": 17.040320421467,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 34857.0,
+  "source": "PL!C24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 37895.0,
+  "source": "PL!D24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2026A",
+  "value": 41525.0,
+  "source": "PL!E24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 46471.797,
+  "source": "PL!F24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 49958.455926225,
+  "source": "PL!G24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 53525.5022851753,
+  "source": "PL!H24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 56983.5360345852,
+  "source": "PL!I24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 60181.4676447673,
+  "source": "PL!J24"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.754970307255358,
+  "source": "PL!C10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.771922417205436,
+  "source": "PL!D10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.776760987357014,
+  "source": "PL!E10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.771314647590008,
+  "source": "PL!F10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.769100260762098,
+  "source": "PL!G10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.766550129674204,
+  "source": "PL!H10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.763899447222183,
+  "source": "PL!I10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.761357365756885,
+  "source": "PL!J10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 5011.0,
+  "source": "PL!C12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 7205.0,
+  "source": "PL!D12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 8331.0,
+  "source": "PL!E12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 9993.86158657793,
+  "source": "PL!F12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 10633.0478678332,
+  "source": "PL!G12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 11255.7531212185,
+  "source": "PL!H12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 11831.8897195638,
+  "source": "PL!I12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 12342.9124096478,
+  "source": "PL!J12"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.143758785896664,
+  "source": "PL!C13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.190130624092888,
+  "source": "PL!D13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.200626128838049,
+  "source": "PL!E13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.215052187170165,
+  "source": "PL!F13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.212837800342255,
+  "source": "PL!G13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.210287669254361,
+  "source": "PL!H13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.20763698680234,
+  "source": "PL!I13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.205094905337043,
+  "source": "PL!J13"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 6197.0,
+  "source": "PL!D17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026A",
+  "value": 7457.0,
+  "source": "PL!E17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 9623.67065339656,
+  "source": "PL!F17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 7452.10781558824,
+  "source": "PL!G17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 7944.04496576261,
+  "source": "PL!H17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 8399.19287845543,
+  "source": "PL!I17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 8802.90080362179,
+  "source": "PL!J17"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2025A",
+  "value": 6.36,
+  "source": "PL!D19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2026A",
+  "value": 7.8,
+  "source": "PL!E19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2027",
+  "value": 11.5947839197549,
+  "source": "PL!F19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2028",
+  "value": 9.16167668501136,
+  "source": "PL!G19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2029",
+  "value": 9.96578354119846,
+  "source": "PL!H19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2030",
+  "value": 10.7518014306486,
+  "source": "PL!I19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，美元） FY2031",
+  "value": 11.4985588646911,
+  "source": "PL!J19"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2024A",
+  "value": 32537.0,
+  "source": "PL!C25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2025A",
+  "value": 35679.0,
+  "source": "PL!D25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2026A",
+  "value": 39388.0,
+  "source": "PL!E25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2027",
+  "value": 44375.894,
+  "source": "PL!F25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2028",
+  "value": 47925.430016225,
+  "source": "PL!G25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2029",
+  "value": 51553.4671524753,
+  "source": "PL!H25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2030",
+  "value": 55070.6619558662,
+  "source": "PL!I25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "訂閱與支援 FY2031",
+  "value": 58325.9797884099,
+  "source": "PL!J25"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2024A",
+  "value": 2320.0,
+  "source": "PL!C26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2025A",
+  "value": 2216.0,
+  "source": "PL!D26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2026A",
+  "value": 2137.0,
+  "source": "PL!E26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2027",
+  "value": 2095.903,
+  "source": "PL!F26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2028",
+  "value": 2033.02591,
+  "source": "PL!G26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2029",
+  "value": 1972.0351327,
+  "source": "PL!H26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2030",
+  "value": 1912.874078719,
+  "source": "PL!I26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖6",
+  "label": "專業服務與其他 FY2031",
+  "value": 1855.48785635743,
+  "source": "PL!J26"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 34857.0,
+  "source": "PL!C72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 37895.0,
+  "source": "PL!D72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 41525.0,
+  "source": "PL!E72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 46471.797,
+  "source": "PL!F72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 50944.6668399,
+  "source": "PL!G72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 56013.1379483729,
+  "source": "PL!H72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 61472.5157205956,
+  "source": "PL!I72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 67032.0126355195,
+  "source": "PL!J72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 72377.9306043451,
+  "source": "PL!K72"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 34857.0,
+  "source": "PL!C124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 37895.0,
+  "source": "PL!D124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 41525.0,
+  "source": "PL!E124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 46471.797,
+  "source": "PL!F124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 48666.7710701,
+  "source": "PL!G124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 50741.8796625849,
+  "source": "PL!H124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 52623.0126214093,
+  "source": "PL!I124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 54270.8202070458,
+  "source": "PL!J124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 55653.250568128,
+  "source": "PL!K124"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "營收（US$M） 模型",
+  "value": 46471.797,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "營收（US$M） 對照",
+  "value": 46250.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "營收（US$M） 對照上緣",
+  "value": 46400.0,
+  "source": "Recon!D4"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "營收（US$M） 說明",
+  "value": "公司指引 46.25–46.40B（Q3 FY27 新聞稿，2026-12-02；舊指引 Q2 新聞稿 46.1–46.4B）；財報後共識未取得（財報前共識 46.11B 已過期，不採用），Interested-party",
+  "source": "Recon!F4"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營收（模型＝FY2027E 減前三季實績；US$M） 模型",
+  "value": 12363.797,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營收（模型＝FY2027E 減前三季實績；US$M） 對照",
+  "value": 12140.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營收（模型＝FY2027E 減前三季實績；US$M） 對照上緣",
+  "value": 12290.0,
+  "source": "Recon!D5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營收（模型＝FY2027E 減前三季實績；US$M） 說明",
+  "value": "與公司指引並列，不向指引收斂：模型 Q4 營收比指引下緣 +224、中值 +149、上緣 +74 百萬美元；模型 Q4 年增 10.4%（公司指引 8%–10%）；模型 FY2027 營收比指引區間 +72（相對上緣）、+222（相對下緣）百萬美元",
+  "source": "Recon!F5"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 模型",
+  "value": 0.215052187170165,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 對照",
+  "value": 0.2,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 對照上緣",
+  "value": 0.2,
+  "source": "Recon!D7"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "GAAP 營業利益率 說明",
+  "value": "公司 FY2027 GAAP 營業利益率指引 20.0%（Q3 FY27 新聞稿；舊指引 20.1%）。已知限制：公司 Q4 費用率歷來高於前三季（FY2025：前三季營業費用率 57.7%、Q4 59.6%），本模型依原則第 35 條讓 Q4 費用率持平於前三季實績（前三季營業利益率 21.5%），故 FY2027 營業利益率高於指引；只影響 FY2027 剩餘一季的現金流，FY2028 起費用率基準（前三季實績）不受影響；差距不調整",
+  "source": "Recon!F7"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營業利益（模型＝FY2027E 減前三季實績；指引欄＝GAAP 營業利益率指引 × FY 營收指引 − 前三季實績，隱含值；US$M） 模型",
+  "value": 2658.86158657793,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營業利益（模型＝FY2027E 減前三季實績；指引欄＝GAAP 營業利益率指引 × FY 營收指引 − 前三季實績，隱含值；US$M） 對照",
+  "value": 1915.0,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營業利益（模型＝FY2027E 減前三季實績；指引欄＝GAAP 營業利益率指引 × FY 營收指引 − 前三季實績，隱含值；US$M） 對照上緣",
+  "value": 1945.0,
+  "source": "Recon!D8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "Q4 營業利益（模型＝FY2027E 減前三季實績；指引欄＝GAAP 營業利益率指引 × FY 營收指引 − 前三季實績，隱含值；US$M） 說明",
+  "value": "模型 Q4 營業利益率 21.5%（持平於前三季實績 21.5%），指引隱含 Q4 營業利益率約 15.8%；Q4 營業利益模型比指引隱含值高 729 百萬美元（中值）。已知限制：公司 Q4 費用率歷來高於前三季，模型依原則第 35 條持平，不調整；只影響 FY2027 剩餘一季的現金流",
+  "source": "Recon!F8"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "資本支出占營收 模型",
+  "value": 0.015,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "資本支出占營收 對照",
+  "value": 0.015,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "資本支出占營收 對照上緣",
+  "value": 0.015,
+  "source": "Recon!D10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表8",
+  "label": "資本支出占營收 說明",
+  "value": "公司指引約 1.5%（Q3 FY27 新聞稿，未變），本模型直接採用（Interested-party）；前三季實際 1.4%",
+  "source": "Recon!F10"
+ },
+ {
+  "page": "Salesforce",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 127.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

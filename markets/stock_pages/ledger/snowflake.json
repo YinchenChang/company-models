@@ -136,8 +136,8 @@
   "page": "Snowflake",
   "fig": "命題",
   "label": "模型命題（模型原文）",
-  "value": "命題、結論與重點觀察的數字由公式自本檔其他頁組字（不手寫）。",
-  "source": "README!A2"
+  "value": "命題：AI 進入按用量計價的資料平台後，產品營收＝核心平台消耗＋AI 工作負載；AI 淨效果＝AI 營收增量−核心被替代的侵蝕−推論成本。情境 B 在 FY2032 的 AI 淨效果為 2.5 十億美元（AI 營收 5.0 − 核心侵蝕 1.0 − 推論成本 1.5），AI 營收占產品營收 31%。",
+  "source": "README!A3"
  },
  {
   "page": "Snowflake",
@@ -2427,6 +2427,244 @@
   "label": "EPS（非 GAAP 稀釋，美元） FY2031",
   "value": 6.08363021254783,
   "source": "PL!J19"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2024A",
+  "value": 2666.849,
+  "source": "PL!C31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2025A",
+  "value": 3462.422,
+  "source": "PL!D31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2026A",
+  "value": 4472.317,
+  "source": "PL!E31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2027",
+  "value": 6282.130765,
+  "source": "PL!F31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2028",
+  "value": 8139.93008180668,
+  "source": "PL!G31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2029",
+  "value": 10184.6629783426,
+  "source": "PL!H31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2030",
+  "value": 12325.1999884102,
+  "source": "PL!I31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Product revenue FY2031",
+  "value": 14441.0756544584,
+  "source": "PL!J31"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2024A",
+  "value": 139.64,
+  "source": "PL!C32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2025A",
+  "value": 163.974,
+  "source": "PL!D32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2026A",
+  "value": 211.629,
+  "source": "PL!E32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2027",
+  "value": 223.108,
+  "source": "PL!F32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2028",
+  "value": 229.80124,
+  "source": "PL!G32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2029",
+  "value": 236.6952772,
+  "source": "PL!H32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2030",
+  "value": 243.796135516,
+  "source": "PL!I32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖6",
+  "label": "Professional services and other revenue FY2031",
+  "value": 251.11001958148,
+  "source": "PL!J32"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 2806.489,
+  "source": "PL!C72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 3626.396,
+  "source": "PL!D72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 4683.946,
+  "source": "PL!E72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 6505.238765,
+  "source": "PL!F72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 8682.168847172,
+  "source": "PL!G72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 11154.8720066134,
+  "source": "PL!H72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 13829.5371097228,
+  "source": "PL!I72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 16570.047256273,
+  "source": "PL!J72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 19205.4176258205,
+  "source": "PL!K72"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 2806.489,
+  "source": "PL!C122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 3626.396,
+  "source": "PL!D122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 4683.946,
+  "source": "PL!E122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 6505.238765,
+  "source": "PL!F122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 8010.84218562447,
+  "source": "PL!G122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 9577.38571549783,
+  "source": "PL!H122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 11116.4070212353,
+  "source": "PL!I122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 12525.1749047554,
+  "source": "PL!J122"
+ },
+ {
+  "page": "Snowflake",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 13696.72877106,
+  "source": "PL!K122"
  },
  {
   "page": "Snowflake",
