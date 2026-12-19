@@ -87,13 +87,14 @@ add("nci", "非控制權益（1,008）＋子公司 Class B 強制可轉換特別
 add("dps", "每股股利（年；最近一個完整會計年度實付）", "INR/股", None, 109.00, None, DE, C26 + " 現金流量表：FY26 支付股利 39,437 ÷ 流通股數 3,618.09＝109.00（DCF 規格 3a 的 dps_tgt；FY26 宣告每股 110＝期中 79＋期末 31）")
 add("rf_date", "無風險利率基準日", "日期", None, RFD, None, D0, "software_ai/data/market_params_%s.json（px.rf(\"IN\")；全批統一，G14）" % PX.DATE)
 add("rf", "無風險利率（10 年期印度公債）", "比例", 0.065, RFC["value"], 0.08, RFC["tag"], "software_ai/data/market_params_%s.json：%s；第二來源：%s" % (PX.DATE, RFC["source"], RFC["second_source"]), "非官方收盤，資料商單一來源")
-add("beta_raw", "Beta（5 年，兩來源平均；Blume 調整後用）", "—", 0.0, 0.13, 0.6, AN, "StockAnalysis NSE:TCS statistics 頁 Beta (5Y) 0.18（2026-11-03 版）；Yahoo TCS.NS key-statistics Beta (5Y Monthly) 0.08（2026-12-02 版）；兩來源平均 0.13。兩者基準指數未揭露，可能不是對 Nifty 迴歸（印度 IT 服務股對本地大盤的 β 未取得），故標 Analogy、高端 0.6")
+add("beta_raw", "Beta（對印度大盤；Blume 調整後用）", "—", 0.5, 0.81, 1.1, AN, "基準 0.81＝TopStockResearch NSE:TCS Long Term Beta（對 NIFTY50，4 年月報酬，2026-12-19 讀取）；對照：GuruFocus NSE:TCS 1.06（3 年，2026-12-19 版；基準指數未揭露，印度掛牌預設為本地大盤）、Aditya Birla Capital 1.02（1 年，2026-12-18；基準未揭露）、TopStockResearch 週報酬 1 年 0.65／2 年 0.76。v0.1 初版用 StockAnalysis 0.18 與 Yahoo 0.08 的平均 0.13，兩者基準疑為美國大盤，與印度 rf 口徑不一致，2026-12-19 依獨立核對改用對印度大盤的 β；區間 0.5–1.1（專案預設）")
 add("erp", "股權風險溢酬", "比例", 0.04, 0.05, 0.06, AS, "DCF 標準規格預設 5%（4–6%）；印度國家風險溢酬未另加（rf 已用印度公債殖利率）")
 add("kd_sp", "稅前債務信用利差（相對 rf）", "比例", 0.006, 0.010, 0.02, AS, "無借款；只用於 WACC 權重為 0 的債務成本列")
 add("g_tv", "永續成長率（美元口徑；盧比口徑另乘盧比貶值率，見 Val 頁）", "比例", 0.02, 0.03, 0.04, AS, "DCF 標準規格預設 3%（2–4%）；本模型現金流為盧比，永續成長率＝(1＋g)×(1＋fx_g)−1（利率平價，見 fx_g）")
 add("ronic_sp", "RONIC 減 WACC 的利差", "比例", -0.02, 0.0, 0.02, AS, "DCF 標準規格預設 RONIC＝WACC（新投資價值中性）")
 add("wacc_adj", "WACC 平移（敏感度用；基準 0）", "比例", -0.01, 0.0, 0.01, AS, "DCF 標準規格第 4 節：敏感度至少涵蓋 WACC ±1 個百分點")
 add("tv_alt", "終值算法切換（0＝NOPAT×(1−g÷RONIC)；1＝FCFF×(1＋g) 替代法；敏感度用）", "旗標", 0, 0, 1, AS, "DCF 標準規格第 4 節：終值改用 FCFF ×(1＋g) 的替代法列敏感度")
+add("tv_usd", "終值再投資率口徑（0＝盧比口徑 g÷RONIC，規格做法；1＝美元口徑 g÷美元 RONIC；Sens 對照）", "旗標", 0, 0, 1, AS, "2026-12-19 依獨立核對，專案預設：基準維持 DCF 規格做法（盧比口徑永續成長率含盧比貶值，再投資率＝盧比 g÷盧比 RONIC）；盧比貶值帶來的名目成長對美元計價營收不需再投資，故另列美元口徑對照案：再投資率＝美元 g_tv÷((1＋RONIC)÷(1＋fx_g)−1)")
 add("tax", "稅率（NOPAT 與損益）", "比例", 0.23, 0.25, 0.27, DE, "有效稅率：FY2026 16,033÷65,487＝24.5%；FY2027 H1 9,228÷36,582＝25.2%（" + R26 + "；" + R27Q2 + "；Derived）；預測期持平")
 add("w_dcf", "DCF 權重（其餘為 Comparable）", "比例", 0.3, 0.5, 0.7, AS, "原則第 4 節預設 50／50")
 add("cm_adj", "Comparable 倍數調整係數（本公司對同業中位數的歷史相對倍數；rel_mult 基準）", "倍", RM["sens"]["low"], RM["geo_base"], RM["sens"]["high"], DE,
@@ -102,14 +103,14 @@ add("ps_use_db", "同業 P/S 來源切換（0＝現價日同業 P/S；1＝資料
 add("ps_med_db", "同業 P/S：資料庫最近一季中位（對照用）", "倍", None, PPC["db_last_quarter"]["median"], None, DE, PPF + " db_last_quarter（季末 %s，%d 家；Derived）" % (PPC["db_last_quarter"]["q"], PPC["db_last_quarter"]["n_peers"]))
 add("sbc_pct", "股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）", "比例", None, 0, None, DE, "TCS 財報未列股份基礎給付費用（" + C26 + " 現金流量表調整項）；以 0 計，故加回讀數＝標準讀數；G13 不適用")
 # ---------------- 命題（原型 L；人力與時薪以美元計）
-add("hc_y25", "期末員工數 FY2025（2025-03-31）", "千人", None, 607.979, None, IP, U25 + "：607,979", "公司自揭 KPI")
+add("hc_y25", "期末員工數 FY2025（2025-03-31）", "千人", None, 607.979, None, IP, U25 + "：607,979（公司自揭 KPI，未經查核；facts_tcs.csv 同標 Interested-party）", "公司自揭 KPI")
 add("hc_y26", "期末員工數 FY2026（2026-03-31）", "千人", None, 584.519, None, IP, U26 + "：584,519（FY2026 淨減 23,460 人，−3.9%；Derived）", "公司自揭 KPI")
 add("util", "利用率（全預測期持平）", "比例", 0.80, 0.85, 0.90, AS, "未找到：2026 年各季新聞稿未列利用率（查過 Q4 FY26、Q1 FY27、Q2 FY27 新聞稿）；0.85 為假設；只影響時薪反推與被自動化工時的絕對數（營收恆等式中可抵銷）")
 add("hrs", "每人年可用工時", "小時/年", 1800, 1880, 1960, AS, "unit_economics L_hrs 基準 1,880（約 47 週 × 40 小時）；公司未揭露；與 L_util、L_rate 同名")
 add("hg", "AI 前淨人力成長（含併購併入）", "比例/年", -0.01, 0.01, 0.03, AS, "期末員工數年增：FY2025 +1.1%（601,546→607,979）、FY2026 −3.9%（含重組，例外項目 1,388 crore）；FY2027 H1 由 584,519 增至 598,056（+2.3%，半年）（Derived）；基準 1%")
 add("rg", "AI 前每工時美元價格與組合成長", "比例/年", 0.0, 0.01, 0.02, AS, "每員工美元營收 FY2025→FY2026 +0.9%（30,179÷604.8 千人 → 30,017÷596.2 千人；Derived）；公司不揭露量價拆分")
 add("fx_h1", "FY2027 H1 平均匯率（盧比營收 ÷ 美元營收）", "INR/US$", None, 95.285, None, DE, P27Q2 + "、" + U27Q2 + "：H1 盧比營收 145,463 crore ÷ 美元營收 15,266 百萬（7,624＋7,642）＝95.29（Derived）；FY2026 全年 267,021÷30,017＝88.96")
-add("fx_g", "盧比對美元年貶值率（FY2028 起；利率平價）", "比例/年", 0.0, FXG, 0.04, DE, "(1＋印度 10 年期 %.2f%%)÷(1＋美國 10 年期 %.2f%%)−1＝%.2f%%（software_ai/data/market_params_%s.json；Derived）；FY2016–FY2026 平均匯率年貶約 3%%（FY2016 約 65.5、FY2026 88.96，未逐年核對，只作參照）" % (RFC["value"] * 100, RFU["value"] * 100, FXG * 100, PX.DATE))
+add("fx_g", "盧比對美元年貶值率（FY2028 起；利率平價）", "比例/年", 0.0, FXG, 0.04, DE, "(1＋印度 10 年期 %.2f%%，%s)÷(1＋美國 10 年期 %.2f%%，%s)−1＝%.2f%%（software_ai/data/market_params_%s.json；Derived；美國 rf 資料日早於現價日者照共用檔原值）；FY2016–FY2026 平均匯率年貶約 3%%（FY2016 約 65.5、FY2026 88.96，未逐年核對，只作參照）" % (RFC["value"] * 100, RFC["date"], RFU["value"] * 100, RFU["date"], FXG * 100, PX.DATE))
 add("a27", "AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）", "比例", 0.0, 0.02, 0.05, AS, "基期營收已含 FY2026 以前的 AI 影響；FY2026 員工 −3.9%、美元營收 −0.5%（固定匯率 −2.4%），人力減少與營收持平並存（Derived），但重組與需求疲弱分不開；起點取 unit_economics L_a26 區間下緣的一部分")
 add("n27", "AI 新專案營收占 AI 前營收 FY2027（情境共同）", "比例", 0.0, 0.015, 0.04, AS, "公司揭露年化 AI 營收：Q4 FY26 逾 23 億、Q1 FY27 26 億、Q2 FY27 31 億美元（逾營收 10%；Interested-party）；但 AI 營收含舊工作轉型，不得直接當增量；起點為假設")
 add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, None, D0, "Tokenomics v22.0 IF_TaskLen 第 5 項（8 小時；長程 Coding agent）；快照 data/tokenomics_snapshot_v22.0.json")
@@ -118,6 +119,7 @@ add("cps", "每成功任務推論成本（Sol 層級市場價；Terra 為低、A
 add("px_dec", "每件推論成本逐年變動（FY2028 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")
 add("cs", "自動化工時省下的交付成本比例（相對交付成本全額）", "比例", 0.3, 0.6, 1.0, AS, "無揭露；員工成本占營收 FY2025 57.1%→FY2026 58.0%（員工數減少但加薪與重組使比率上升；Derived）；0.6＝省下的人力一部分被再培訓、閒置與工具成本吃掉")
 add("c0_dr", "交付成本率（員工＋設備與軟體授權，不含推論）逐年變動（FY2027 起）", "百分點/年", -0.003, 0.0, 0.003, AS, "規則：比率無證據時持平於 FY2026 實績（59.70%）；FY2024 59.71%、FY2025 61.66%（含 BSNL 設備）；改善或惡化只放敏感度")
+add("opx_h1w", "FY2027 起其他營業費用率基準：FY2027 H1 實績的權重（0＝FY2026 全年實績；1＝FY2027 H1 實績）", "比例", 0.0, 1.0, 1.0, AS, "2026-12-19 依獨立核對：FY2027 H1 其他費用率 21,359÷145,463＝14.68%，高於 FY2026 全年 13.19%（FY2026 H1 12.67%，下半年季節性偏高）；H1 營業利益率 24.0%。已有 H1 證據，基準改持平於最新實績（權重 1）；低端 0＝v0.1 初版的 FY2026 全年持平（H1 原因未揭露，屬假設）")
 add("opx_dr", "其他營業費用率逐年變動（FY2027 起）", "百分點/年", -0.003, 0.0, 0.003, AS, "其他營業費用占營收 FY2024 13.60%、FY2025 11.94%、FY2026 13.19%（Derived），無單向趨勢；持平")
 add("d_bfsi", "BFSI 營收占比逐年變動", "百分點/年", -0.005, 0.0, 0.005, AS, "持平於 FY2026（38.71%）；FY2024 37.75%→FY2026 38.71%（Derived）")
 add("d_cmt", "Communication, Media & Technology 營收占比逐年變動", "百分點/年", -0.005, 0.0, 0.005, AS, "持平於 FY2026（14.78%）；FY2025 含 BSNL 等設備營收 17.97%（Derived）")
@@ -133,7 +135,7 @@ add("q1_ocf", "FY2027 H1 營業現金流", "INR crore", None, 25801, None, D0, R
 add("q1_capex", "FY2027 H1 資本支出（不動產廠房設備 1,926＋無形資產 107＋使用權資產預付 214）", "INR crore", None, 2247, None, D0, R27Q2 + " 現金流量表")
 add("q1_lease", "FY2027 H1 租賃現金支出（本金 991＋利息 409）", "INR crore", None, 1400, None, D0, R27Q2 + " 現金流量表（租賃本金）與附註 9（租賃利息）")
 add("q1_acq", "FY2027 H1 併購現金", "INR crore", None, 0, None, D0, R27Q2 + " 現金流量表：無子公司收購付款")
-add("q1_oth", "FY2027 H1 業外淨額（其他收入 2,905－財務成本 525）", "INR crore", None, 2380, None, D0, R27Q2 + " 損益表")
+add("q1_oth", "FY2027 H1 業外淨額（其他收入 2,905－財務成本 525；只供對照，Ind AS 營業現金流已排除，不自 H1 已實現 FCFF 扣除）", "INR crore", None, 2380, None, D0, R27Q2 + " 損益表")
 add("oth_net", "業外淨額（其他收入－財務成本；FY2027 起每年）", "INR crore", 3000, 4000, 5000, AS, "FY2024 3,644、FY2025 3,166、FY2026 3,175、FY2027 H1 2,380（Derived）；主要為約 5.5 萬 crore 現金與投資的利息")
 add("nci_pct", "非控制權益占淨利比例", "比例", 0.003, 0.0049, 0.007, DE, "FY2026 244÷49,454＝0.49%（" + R26 + "；Derived）")
 add("sh27", "FY2027 加權股數（EPS 顯示）", "M股", None, 3618.087518, None, D0, R27Q2 + "：361,80,87,518 股，H1 無變動")
@@ -401,7 +403,7 @@ for si, s in enumerate("ABC"):
         P[R("inf")] = f"=Seg!{c}{sr['inf']}*{fx}"
         P[R("cogs")] = f"={R('cogs_x')}+{R('inf')}"
         P[R("gp")] = f"={R('rev')}-{R('cogs')}"
-        P[R("opx_r")] = f"=({QH('othx', 'FY2026')}/{QH('rev', 'FY2026')})+{I('opx_dr')}*Seg!{c}{sr['t']}"
+        P[R("opx_r")] = f"=({QH('othx', 'FY2026')}/{QH('rev', 'FY2026')})+{I('opx_h1w')}*({QV('h1_othx','C')}/{QV('h1_rev','C')}-{QH('othx', 'FY2026')}/{QH('rev', 'FY2026')})+{I('opx_dr')}*Seg!{c}{sr['t']}"
         P[R("opex")] = f"={R('rev')}*{R('opx_r')}"
         P[R("da")] = f"={R('rev')}*{I('da_pct')}"
         P[R("ebit")] = f"={R('gp')}-{R('opex')}-{R('da')}"
@@ -476,7 +478,7 @@ Dp["A1"] = "DCF（FCFF 標準規格）：FY2027E～FY2032E；永續價值＝NOPA
 Dp["A2"] = "WACC 由 Val 頁推出（讀 In 頁基準欄）。年度起訖日：FY(y)＝(y−1)-04-01～y-03-31。金額 INR crore。"
 DR = {}
 KEYS = ["start", "end", "fcff", "ytd", "frac", "t", "df", "pv"]
-KLAB = ["年度起日", "年度迄日", "FCFF（全年）", "資產負債表日前已實現 FCFF（同口徑：營業現金流−資本支出−租賃現金支出−併購−稅後業外；只在資產負債表日落在該年度內時）", "計入比例（資產負債表日之後；只用於折現時點與跨年判斷）", "折現時點（年；自股價基準日到期中）", "折現因子", "現值"]
+KLAB = ["年度起日", "年度迄日", "FCFF（全年）", "資產負債表日前已實現 FCFF（營業現金流−資本支出−租賃現金支出−併購；Ind AS 營業現金流已排除利息與投資收益、未扣財務成本，故不再扣稅後業外；只在資產負債表日落在該年度內時）", "計入比例（資產負債表日之後；只用於折現時點與跨年判斷）", "折現時點（年；自股價基準日到期中）", "折現因子", "現值"]
 for si, s in enumerate("ABC"):
     r0 = 4 + si * 13
     DR[s] = {k: r0 + 1 + i for i, k in enumerate(KEYS)}
@@ -492,7 +494,7 @@ for si, s in enumerate("ABC"):
         st, en = f"{c}{DR[s]['start']}", f"{c}{DR[s]['end']}"
         Dp[f"{c}{DR[s]['frac']}"] = f"=MAX(0,MIN(1,({en}-MAX({st}-1,{I('bs_date')}))/({en}-{st}+1)))"
         Dp[f"{c}{DR[s]['t']}"] = f"=MAX(0,((MAX({st},{I('bs_date')}+1)+{en})/2-{I('px_date')})/365)"
-        Dp[f"{c}{DR[s]['ytd']}"] = f"=IF(AND({I('bs_date')}>={st},{I('bs_date')}<{en}),{I('q1_ocf')}-{I('q1_capex')}-{I('q1_lease')}-{I('q1_acq')}-{I('q1_oth')}*(1-{I('tax')}),0)"
+        Dp[f"{c}{DR[s]['ytd']}"] = f"=IF(AND({I('bs_date')}>={st},{I('bs_date')}<{en}),{I('q1_ocf')}-{I('q1_capex')}-{I('q1_lease')}-{I('q1_acq')},0)"
         fr = f"{c}{DR[s]['frac']}"
         Dp[f"{c}{DR[s]['pv']}"] = f"=IF(AND({fr}>0,{fr}<1),{c}{DR[s]['fcff']}-{c}{DR[s]['ytd']},{c}{DR[s]['fcff']}*{fr})*{c}{DR[s]['df']}"
     Dp.cell(DR[s]["pv"] + 1, 1, f"情境 {s}｜永續價值折現時點（年；FY2032 年底）"); Dp[f"K{DR[s]['pv']+1}"] = f"=(K{DR[s]['end']}-{I('px_date')})/365"
@@ -568,7 +570,7 @@ for col, lab in zip("CDE", ("情境 A", "情境 B", "情境 C")): V[f"{col}{VR['
 for si, s in enumerate("ABC"):
     col = "CDE"[si]; pvr = DR[s]["pv"]
     V[f"{col}{VR['pvx']}"] = f"=SUM(DCF!F{pvr}:K{pvr})"
-    tv_n = f"PL!K{PR[s]['nopat']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})"
+    tv_n = f"PL!K{PR[s]['nopat']}*(1+$B${VR['g']})*(1-IF({I('tv_usd')}=1,{I('g_tv')}/((1+$B${VR['ronic']})/(1+{I('fx_g')})-1),$B${VR['g']}/$B${VR['ronic']}))"
     tv_f = f"PL!K{PR[s]['fcff']}*(1+$B${VR['g']})"
     V[f"{col}{VR['tvpv']}"] = f"=IF({I('tv_alt')}=1,{tv_f},{tv_n})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['ev']}"] = f"={col}{VR['pvx']}+{col}{VR['tvpv']}"
@@ -639,7 +641,7 @@ for si, s_ in enumerate("ABC"):
     col = "CDE"[si]; pvr = DR[s_]["pv"]
     terms_ = "+".join(f"PL!{YC[y]}{PR[s_]['rev']}*DCF!{YC[y]}{DR[s_]['frac']}*DCF!{YC[y]}{DR[s_]['df']}" for y in YEARS[3:])
     V[f"{col}{VR['sbc_pv']}"] = f"={I('sbc_pct')}*({terms_})"
-    V[f"{col}{VR['sbc_tv']}"] = f"={I('sbc_pct')}*PL!K{PR[s_]['rev']}*(1+$B${VR['g']})*(1-$B${VR['g']}/$B${VR['ronic']})/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
+    V[f"{col}{VR['sbc_tv']}"] = f"={I('sbc_pct')}*PL!K{PR[s_]['rev']}*(1+$B${VR['g']})*(1-IF({I('tv_usd')}=1,{I('g_tv')}/((1+$B${VR['ronic']})/(1+{I('fx_g')})-1),$B${VR['g']}/$B${VR['ronic']}))/($B${VR['wacc']}-$B${VR['g']})/(1+$B${VR['wacc']})^DCF!K{pvr+1}"
     V[f"{col}{VR['sbc_ev']}"] = f"={col}{VR['ev']}+{col}{VR['sbc_pv']}+{col}{VR['sbc_tv']}"
     V[f"{col}{VR['sbc_vps']}"] = f"=({col}{VR['sbc_ev']}+$B${VR['netcash']})*10/$B${VR['sh']}"
     V[f"{col}{VR['sbc_dcf12']}"] = f"={col}{VR['sbc_vps']}*(1+$B${VR['ke']})-$B${VR['dps']}"
@@ -669,7 +671,7 @@ b_ = PR["B"]
 RD[f"B{RV['v0']}"] = f"=Val!D{VR['vps0']}"; RD[f"B{RV['px']}"] = f"=Val!B{VR['px']}"
 RD[f"B{RV['gap']}"] = f"=(B{RV['px']}-B{RV['v0']})*Val!B{VR['sh']}/10"
 terms = "+".join(f"PL!{YC[y]}{b_['rev']}*DCF!{YC[y]}{DR['B']['frac']}*DCF!{YC[y]}{DR['B']['df']}" for y in YEARS[3:])
-RD[f"B{RV['k_m']}"] = f"=0.01*(1-{I('tax')})*(({terms})+PL!K{b_['rev']}*(1+Val!B{VR['g']})*(1-Val!B{VR['g']}/Val!B{VR['ronic']})/(Val!B{VR['wacc']}-Val!B{VR['g']})/(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1})"
+RD[f"B{RV['k_m']}"] = f"=0.01*(1-{I('tax')})*(({terms})+PL!K{b_['rev']}*(1+Val!B{VR['g']})*(1-IF({I('tv_usd')}=1,{I('g_tv')}/((1+Val!B{VR['ronic']})/(1+{I('fx_g')})-1),Val!B{VR['g']}/Val!B{VR['ronic']}))/(Val!B{VR['wacc']}-Val!B{VR['g']})/(1+Val!B{VR['wacc']})^DCF!K{DR['B']['pv']+1})"
 RD[f"B{RV['d_m']}"] = f"=B{RV['gap']}/B{RV['k_m']}"
 RD[f"B{RV['m_fy32']}"] = f"=PL!K{STR['營業利益率']}"
 RD[f"B{RV['m_imp']}"] = f"=B{RV['m_fy32']}+B{RV['d_m']}/100"
@@ -708,7 +710,7 @@ for k, lab, spec in rec_rows:
     r += 1
 Rc[f"F{RCR['rev27']}"] = (f'="參照低＝H1 實績 "&TEXT({QV("h1_rev","C")},"#,##0")&" crore × 2（未計下半年季節性）；參照高＝單一賣方預估 293,649（Geojit，經第三方彙整 2026-11-07；Interested-party）。本模型 "&TEXT(B{RCR["rev27"]},"#,##0")&"，FY2027 匯率 "&TEXT(Seg!F{SR["B"]["fx"]},"0.00")&"（H1 實績 "&TEXT({I("fx_h1")},"0.00")&" 與即期 "&TEXT({I("fx_spot")},"0.00")&" 的平均）。"')
 Rc[f"F{RCR['g27']}"] = (f'="本模型 FY2027 美元營收 "&TEXT(Seg!F{SR["B"]["rev_usd"]},"#,##0")&" 百萬（年增 "&TEXT(Seg!F{SR["B"]["rev_usd"]}/Seg!E{SR["B"]["rev_usd"]}-1,"0.0%")&"），盧比年增 "&TEXT(B{RCR["g27"]},"0.0%")&"；AI 前成長＝人力 "&TEXT({I("hg")},"0.0%")&"＋價格 "&TEXT({I("rg")},"0.0%")&"，AI 淨效果 "&TEXT(Seg!F{SR["B"]["net"]},"#,##0")&" 百萬美元。"')
-Rc[f"F{RCR['om27']}"] = (f'="本模型 "&TEXT(B{RCR["om27"]},"0.0%")&"，H1 實績 "&TEXT(C{RCR["om27"]},"0.0%")&"（新聞稿 24.0%）；FY2026 為 25.0%。本模型成本率持平於 FY2026（規則：無證據不假設改善），H1 的其他費用率 "&TEXT({QV("h1_othx","C")}/{QV("h1_rev","C")},"0.0%")&" 高於 FY2026 的 13.2%。"')
+Rc[f"F{RCR['om27']}"] = (f'="本模型 "&TEXT(B{RCR["om27"]},"0.0%")&"，H1 實績 "&TEXT(C{RCR["om27"]},"0.0%")&"（新聞稿 24.0%）；FY2026 為 25.0%。交付成本率持平於 FY2026；其他費用率改持平於 H1 實績 "&TEXT({QV("h1_othx","C")}/{QV("h1_rev","C")},"0.0%")&"（FY2026 全年 "&TEXT({QH("othx","FY2026")}/{QH("rev","FY2026")},"0.0%")&"；In 頁 H1 實績權重 "&TEXT({I("opx_h1w")},"0")&"，2026-12-19 依獨立核對）；與 H1 的差距來自折舊攤銷率（模型 "&TEXT({I("da_pct")},"0.0%")&"、H1 "&TEXT({QV("h1_da","C")}/{QV("h1_rev","C")},"0.0%")&"）與推論成本等 AI 淨效果。"')
 assert RCR["rev27"] == RCR_REV27 and RCR["om27"] == RCR_OM27
 r += 1
 Rc.cell(r, 1, "4. 反解（整本重算）：支持現價所需的主導變數值（原則第 4 條）").font = BOLD
@@ -724,7 +726,7 @@ r = RC_REV + 5
 Rc.cell(r, 1, "5. 口徑與未找到").font = BOLD
 Rc.cell(r + 1, 1, "同業 P/S 取自 %s（現價日 %s；逾期 %d 家）；同業 6 家，準則（IFRS、Ind AS、US GAAP）與會計年度各異，未逐家調整；P/S 不受租賃處理與匯率影響。未取得 NTM 口徑倍數，以現價日 P/S 乘目標日 TTM 營收。" % (PPF, PP["as_of"], PPC["n_stale"]))
 Rc.cell(r + 2, 1, "FY2027 H1（2026-04-01 至 09-30）實績已滾入：資產負債表日 2026-09-30（現金與投資、非控制權益、股數）；DCF 的 FY2027 只計全年 FCFF 減 H1 已實現；Q 頁列 H1 實績與 Q1 分部。年度預測參數未向 H1 或賣方預估收斂。Q3 FY27（截至 2026-12-31）預計 2027-01 公布，截至 2026-12-19 尚未公布。")
-Rc.cell(r + 3, 1, "未找到：利用率（2026 年新聞稿未列）、計費工時與時薪、價量拆分、AI 營收的增量與轉型拆分、token 量與代理任務量、印度 IT 服務股對 Nifty 的 β、賣方共識（EPS 與營收的家數與中位數）、FY2024 資本支出與營業現金流（未查）；詳見 research_tcs.md 第 9 節。")
+Rc.cell(r + 3, 1, "未找到：利用率（2026 年新聞稿未列）、計費工時與時薪、價量拆分、AI 營收的增量與轉型拆分、token 量與代理任務量、第二個寫明基準指數的對 Nifty β 來源、賣方共識（EPS 與營收的家數與中位數）、FY2024 資本支出與營業現金流（未查）；詳見 research_tcs.md 第 9 節。")
 RC_END = r + 3
 
 r = RC_END + 2
@@ -783,13 +785,14 @@ Rm["A5"] = (f'="投資建議（在自動化、價格保留與新專案三項落�
 Rm["A6"] = (f'="一、DCF 目標價 "&TEXT({VB("dcf_tp")},"0.00")&"、Comparable 目標價 "&TEXT({VB("comp_tp")},"0.00")&" 盧比；情境 B 落差 "&TEXT({VB("gap")},"+0.00;-0.00")&" 盧比，其中時點 "&TEXT({VB("gap_t")},"+0.00;-0.00")&"、倍數 "&TEXT({VB("gap_m")},"+0.00;-0.00")&"、股票薪酬 0、槓桿（淨現金）"&TEXT({VB("gap_lev")},"+0.00;-0.00")&"；倍數項之中相對倍數回到歷史基準的重估約 "&TEXT(-{VB("gap_rr")},"+0.00;-0.00")&" 盧比。"')
 Rm["A7"] = (f'="二、情境 B FY2027 營收 "&TEXT(PL!F{STR["營收"]},"#,##0")&" crore（盧比年增 "&TEXT(PL!F{STR["營收年增率"]},"0.0%")&"；美元年增 "&TEXT(Seg!F{sb["rev_usd"]}/Seg!E{sb["rev_usd"]}-1,"0.0%")&"），參照區間 "&TEXT(Recon!C{RCR["rev27"]},"#,##0")&"–"&TEXT(Recon!D{RCR["rev27"]},"#,##0")&"；營業利益率 "&TEXT(PL!F{STR["營業利益率"]},"0.0%")&"，H1 實績 "&TEXT(Recon!C{RCR["om27"]},"0.0%")&"（TCS 不給數字指引；Recon）。"')
 Rm["A8"] = (f'="三、每任務推論成本（Tokenomics Sol 層級）"&TEXT({I("cps")},"0.00")&" 美元，FY2032 推論成本僅占美元營收 "&TEXT(Seg!K{sb["inf"]}/Seg!K{sb["rev_usd"]},"0.00%")&"；AI 對 TCS 的影響主要在定價侵蝕與新專案，不在推論成本。"')
+Rm["A11"] = (f'="終值與幣別：盧比口徑永續成長率 "&TEXT({VB("g")},"0.00%")&"＝美元口徑 "&TEXT({I("g_tv")},"0.0%")&" 疊加盧比年貶值 "&TEXT({I("fx_g")},"0.00%")&"；基準照 DCF 規格以盧比 g÷盧比 RONIC 計再投資率（"&TEXT({VB("g")}/{VB("ronic")},"0%")&"）。盧比貶值帶來的名目成長對美元計價營收不需再投資，美元口徑對照（tv_usd＝1，再投資率 "&TEXT({I("g_tv")}/((1+{VB("ronic")})/(1+{I("fx_g")})-1),"0%")&"）列在 Sens 頁。"')
 Rm["A9"] = (f'="四、現價隱含 FY2032 營業利益率 "&TEXT(RevDCF!B{RV["m_imp"]},"0.0%")&"（情境 B 為 "&TEXT(RevDCF!B{RV["m_fy32"]},"0.0%")&"）；現行 P/S "&TEXT({VB("own_ps")},"0.00")&" 倍，為同業中位數 "&TEXT({VB("ps_med")},"0.00")&" 倍的 "&TEXT({VB("own_ratio")},"0.00")&" 倍（歷史相對倍數基準 "&TEXT({I("cm_adj")},"0.00")&"）；永續價值占 EV 約 "&TEXT(Val!D{VR["tvsh"]},"0%")&"；WACC "&TEXT({VB("wacc")},"0.0%")&"、盧比口徑永續成長率 "&TEXT({VB("g")},"0.0%")&"。終值自洽檢查「"&{VB("tv_chk")}&"」；G13「"&{VB("g13")}&"」。"')
 Rm["A10"] = (f'="五、情境 A／B／C 加權目標價 "&TEXT(Val!C{VR["wb"]},"0.00")&"／"&TEXT(Val!D{VR["wb"]},"0.00")&"／"&TEXT(Val!E{VR["wb"]},"0.00")&" 盧比；分化主要來自自動化比例、價格保留率與新專案占比（FY2032 AI 淨效果 A／B／C 為 "&TEXT(Seg!K{SR["A"]["net"]}/1000,"0.00")&"／"&TEXT(Seg!K{SR["B"]["net"]}/1000,"0.00")&"／"&TEXT(Seg!K{SR["C"]["net"]}/1000,"0.00")&" 十億美元）。"')
 Rm["A12"] = "v1.3 展示層"
 Rm["A13"] = (f'="TCS："&{VB("rec")}&"，加權目標價 "&TEXT({VB("tp")},"0.00")&" 盧比（上檔 "&TEXT({VB("up")},"+0.0%;-0.0%")&"）；本版未做事前驗證。"')
 Rm["A14"] = "本版要點"
 Rm["A15"] = "官方報告分部六個（Ind AS 108：BFSI、Manufacturing、Consumer Business、Communication, Media and Technology、Life Sciences and Healthcare、Others）；分部營收與分部業績取公司法定公告，六分部合計與合併值差 0；分部業績未扣折舊攤銷與財務成本。"
-Rm["A16"] = "命題模組為原型 L；公司不揭露利用率、計費工時、時薪、價量拆分，時薪由 FY2026 美元營收與員工數反推（Derived），自動化比例、價格保留率、新專案占比為 Assumed。與 Accenture 樣板的差異：離岸人力比重高、成本為盧比而營收以美元計（匯率為獨立輸入，成本率持平）、員工數 FY2026 減少 3.9%（重組 1,388 crore）。"
+Rm["A16"] = "命題模組為原型 L；公司不揭露利用率、計費工時、時薪、價量拆分，時薪由 FY2026 美元營收與員工數反推（Derived），自動化比例、價格保留率、新專案占比為 Assumed。與 Accenture 樣板的差異：離岸人力比重高、成本為盧比而營收以美元計（匯率為獨立輸入，交付成本率持平、其他費用率持平於 FY2027 H1 實績）、員工數 FY2026 減少 3.9%（重組 1,388 crore）。"
 Rm["A17"] = "推論成本只讀 Tokenomics v22.0 快照任務 5（類比）。Comparable 主腿為 P/S：同業中位 P/S（現價日 " + PXS + "，" + PPF + "，逾期 " + str(PPC["n_stale"]) + " 家）× rel_mult（geo_base，PS 與 PSG 兩讀數幾何平均，Derived）× 目標時點 TTM 營收 ÷ 股數；PSG 讀數比 PS 讀數高約 " + "%.0f" % (RM["divergence"] * 100) + "%，代表歷史期間 TCS 的營收年增相對同業偏低（相對 P/S 除以相對成長後變大）；成長率以各自報表幣別計（TCS、WIT、HCLTECH 為盧比，其餘美元），口徑不一使成長比較有雜訊，方法不改，兩讀數各列 Sens 案例（README 診斷）。"
 Rm["A18"] = "未做事項：事前驗證；三層基準協調（Coord、C0、兩讀數）不適用：非 Siliconomics 覆蓋；HyperVault 資料中心基準視為價值中性（只出不回列 Sens）；MHP 收購未交割，只計 FY2027 併購現金。"
 Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")},"#,##0")&" crore、FY2027 營收對參照中點差 "&TEXT({VB("g3_rev")},"0.0%")&"、營業利益率相對 H1 實績差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"。兩法落差主要在倍數項：DCF 以 WACC "&TEXT({VB("wacc")},"0.0%")&" 與 RONIC＝WACC 折現，Comparable 套用 TCS 歷史上對同業的溢價（rel_mult "&TEXT({I("cm_adj")},"0.00")&"，現行 "&TEXT({VB("own_ratio")},"0.00")&"）；屬經濟判斷而非建模錯誤；恆等式核對皆為 0。"')
@@ -799,18 +802,18 @@ Rm["A22"] = "主要失效條件（可觀察）：員工數再度下降而美元�
 Rm["A23"] = "風險登錄"
 Rm["A24"] = "風險"; Rm["B24"] = "是否建模"; Rm["C24"] = "理由"; Rm["D24"] = "觀察指標"
 risks = [("AI 取代交付工時（定價侵蝕）", "是", "a32 與 r 三情境", "每員工美元營收、員工數、固定匯率成長"), ("新專案不足以填補", "是", "n32 三情境", "年化 AI 營收、TCV"), ("推論成本", "是", "Tokenomics 任務 5 成本，Sens 上界", "營業利益率"),
-         ("盧比匯率", "部分", "營收以美元換算；成本率持平；fx_g 敏感度", "USDINR、盧比與美元營收成長差"), ("資料中心投資（HyperVault）", "部分", "基準價值中性；hv_out 只出不回案", "資本支出、TPG 出資進度")]
+         ("盧比匯率", "部分", "營收以美元換算；成本率不隨匯率變動；fx_g 敏感度；終值再投資率美元口徑對照（tv_usd）", "USDINR、盧比與美元營收成長差"), ("資料中心投資（HyperVault）", "部分", "基準價值中性；hv_out 只出不回案", "資本支出、TPG 出資進度")]
 for i, rk in enumerate(risks, 25):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
 Rm.cell(31, 1, "工作表：README、In、Q、Seg、PL、DCF、Val、RevDCF、Recon、Sens、Sources")
 Rm["A33"] = "頁"; Rm["B33"] = "輸入"; Rm["C33"] = "推導量"; Rm["D33"] = "因果方向"
 mp = [("Seg", "hc_y26、util、hrs、hg、rg、a27、a32_A/B/C、r_A/B/C、n27、n32_A/B/C、tlen、cps、px_dec、fx_h1、fx_spot、fx_g、d_bfsi、d_cmt", "AI 前營收、定價侵蝕、新專案增量、推論成本、AI 後人力、美元與盧比營收、六分部營收", "人力 × 利用率 × 工時 × 時薪 → R0；自動化與價格保留 → 侵蝕；任務 × 成本 → 推論；× USDINR → 盧比"),
-      ("PL", "cs、c0_dr、opx_dr、da_pct、capex_pct、lease_pct、wc_k、acq27、acq_run、hv_out、tax、oth_net、nci_pct", "交付成本、營業利益、分部業績、FCFF、淨利、EPS", "營收 − 成本 − 費用 → 營業利益 → NOPAT → FCFF"),
-      ("Val", "rf、beta_raw、erp、kd_sp、g_tv、fx_g、ronic_sp、wacc_adj、tv_alt、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × 相對倍數 × TTM 營收 → 加權"),
+      ("PL", "cs、c0_dr、opx_h1w、opx_dr、da_pct、capex_pct、lease_pct、wc_k、acq27、acq_run、hv_out、tax、oth_net、nci_pct", "交付成本、營業利益、分部業績、FCFF、淨利、EPS", "營收 − 成本 − 費用 → 營業利益 → NOPAT → FCFF"),
+      ("Val", "rf、beta_raw、erp、kd_sp、g_tv、fx_g、ronic_sp、wacc_adj、tv_alt、tv_usd、w_dcf、cm_adj、股數與淨現金", "WACC、DCF、P/S Comparable、加權目標價、評等", "FCFF 折現＋同業 P/S × 相對倍數 × TTM 營收 → 加權"),
       ("Sens", "In 頁敏感度低／高", "加權目標價、DCF 目標價、投資建議", "一次改一個輸入、整本重算")]
 for i, rk in enumerate(mp, 34):
     for j, v in enumerate(rk, 1): Rm.cell(i, j, v)
-Rm["A39"] = "版本沿革：v0.1（2026-12-19）首版；樣板 software_ai/accenture/ v0.4，Val 與 RevDCF 的 P/S 口徑參照 software_ai/cognizant/ v0.2；FY2027 H1 實績滾入（資產負債表日 2026-09-30）。未做事前驗證。"
+Rm["A39"] = "版本沿革：v0.1（2026-12-19）首版；樣板 software_ai/accenture/ v0.4，Val 與 RevDCF 的 P/S 口徑參照 software_ai/cognizant/ v0.2；FY2027 H1 實績滾入（資產負債表日 2026-09-30）。2026-12-19 依獨立核對修正（專案預設）：β 改用對印度大盤（0.81，區間 0.5–1.1）；H1 已實現 FCFF 不再扣稅後業外（Ind AS 營業現金流已排除）；其他費用率持平於 H1 實績；新增終值再投資率美元口徑對照案。未做事前驗證。"
 for ws_ in wb.worksheets:
     ws_.column_dimensions["A"].width = 52
     for col in "BCDEFGHIJK": ws_.column_dimensions[col].width = 14

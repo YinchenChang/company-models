@@ -6,13 +6,14 @@ debt,0,INR crore,Verified,,,"TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30
 lease_v,0,INR crore,Assumed,0,11808,"TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 租賃負債 11,808（流動 1,749＋非流動 10,059）；Ind AS 116 下租賃折舊在折舊攤銷、利息在財務成本（營業利益之下）；本模型 FCFF 扣租賃本金與利息付款，故基準不再列債務；高案＝改列債務（同一義務扣兩次，作上界）",,租賃負債列為債務（Sens 對照；基準 0＝租賃現金支出已在 FCFF 扣除）,,tag;source
 nci,1134,INR crore,Verified,,,"TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 資產負債表：非控制權益 1,008；Class B CCPS 126（1,26,12,745 股，H1 無變動）；自企業價值扣除",,"非控制權益（1,008）＋子公司 Class B 強制可轉換特別股（126）（2026-09-30）",,tag;source
 dps,109.0,INR/股,Derived,,,"TCS FY26 Ind AS 合併財報（2026-04-09）tcs.com 投資人關係（Investor Relations → Financial Statements） 2025-26/q4/IND AS/Consolidated.pdf 現金流量表：FY26 支付股利 39,437 ÷ 流通股數 3,618.09＝109.00（DCF 規格 3a 的 dps_tgt；FY26 宣告每股 110＝期中 79＋期末 31）",,每股股利（年；最近一個完整會計年度實付）,,tag;source
-beta_raw,0.13,—,Analogy,0.0,0.6,StockAnalysis NSE:TCS statistics 頁 Beta (5Y) 0.18（2026-11-03 版）；Yahoo TCS.NS key-statistics Beta (5Y Monthly) 0.08（2026-12-02 版）；兩來源平均 0.13。兩者基準指數未揭露，可能不是對 Nifty 迴歸（印度 IT 服務股對本地大盤的 β 未取得），故標 Analogy、高端 0.6,,Beta（5 年，兩來源平均；Blume 調整後用）,,tag
+beta_raw,0.81,—,Analogy,0.5,1.1,基準 0.81＝TopStockResearch NSE:TCS Long Term Beta（對 NIFTY50，4 年月報酬，2026-12-19 讀取）；對照：GuruFocus NSE:TCS 1.06（3 年，2026-12-19 版；基準指數未揭露，印度掛牌預設為本地大盤）、Aditya Birla Capital 1.02（1 年，2026-12-18；基準未揭露）、TopStockResearch 週報酬 1 年 0.65／2 年 0.76。v0.1 初版用 StockAnalysis 0.18 與 Yahoo 0.08 的平均 0.13，兩者基準疑為美國大盤，與印度 rf 口徑不一致，2026-12-19 依獨立核對改用對印度大盤的 β；區間 0.5–1.1（專案預設）,,Beta（對印度大盤；Blume 調整後用）,,tag
 erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）；印度國家風險溢酬未另加（rf 已用印度公債殖利率）,,股權風險溢酬,,tag
 kd_sp,0.01,比例,Assumed,0.006,0.02,無借款；只用於 WACC 權重為 0 的債務成本列,,稅前債務信用利差（相對 rf）,,tag
 g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）；本模型現金流為盧比，永續成長率＝(1＋g)×(1＋fx_g)−1（利率平價，見 fx_g）,,永續成長率（美元口徑；盧比口徑另乘盧比貶值率，見 Val 頁）,,tag
 ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC（新投資價值中性）,,RONIC 減 WACC 的利差,,tag
 wacc_adj,0.0,比例,Assumed,-0.01,0.01,DCF 標準規格第 4 節：敏感度至少涵蓋 WACC ±1 個百分點,,WACC 平移（敏感度用；基準 0）,,tag
 tv_alt,0,旗標,Assumed,0,1,DCF 標準規格第 4 節：終值改用 FCFF ×(1＋g) 的替代法列敏感度,,終值算法切換（0＝NOPAT×(1−g÷RONIC)；1＝FCFF×(1＋g) 替代法；敏感度用）,,tag
+tv_usd,0,旗標,Assumed,0,1,2026-12-19 依獨立核對，專案預設：基準維持 DCF 規格做法（盧比口徑永續成長率含盧比貶值，再投資率＝盧比 g÷盧比 RONIC）；盧比貶值帶來的名目成長對美元計價營收不需再投資，故另列美元口徑對照案：再投資率＝美元 g_tv÷((1＋RONIC)÷(1＋fx_g)−1),,終值再投資率口徑（0＝盧比口徑 g÷RONIC，規格做法；1＝美元口徑 g÷美元 RONIC；Sens 對照）,,tag
 tax,0.25,比例,Derived,0.23,0.27,"有效稅率：FY2026 16,033÷65,487＝24.5%；FY2027 H1 9,228÷36,582＝25.2%（TCS FY26 經查核財務結果（Reg. 33 格式，含分部；2026-04-09）tcs.com corporate-actions 2025-26/financial-results-qr-mar-31-2026.pdf；TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf；Derived）；預測期持平",,稅率（NOPAT 與損益）,,tag;source
 w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
 ps_use_db,0,旗標,Assumed,,,G7 第 2 條：Sens 對照案，基準 0,,同業 P/S 來源切換（0＝現價日同業 P/S；1＝資料庫最近一季中位；Sens 對照案）,,tag
@@ -29,6 +30,7 @@ n27,0.015,比例,Assumed,0.0,0.04,公司揭露年化 AI 營收：Q4 FY26 逾 23 
 px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%,,每件推論成本逐年變動（FY2028 起）,,tag
 cs,0.6,比例,Assumed,0.3,1.0,無揭露；員工成本占營收 FY2025 57.1%→FY2026 58.0%（員工數減少但加薪與重組使比率上升；Derived）；0.6＝省下的人力一部分被再培訓、閒置與工具成本吃掉,,自動化工時省下的交付成本比例（相對交付成本全額）,,tag
 c0_dr,0.0,百分點/年,Assumed,-0.003,0.003,規則：比率無證據時持平於 FY2026 實績（59.70%）；FY2024 59.71%、FY2025 61.66%（含 BSNL 設備）；改善或惡化只放敏感度,,交付成本率（員工＋設備與軟體授權，不含推論）逐年變動（FY2027 起）,,tag
+opx_h1w,1.0,比例,Assumed,0.0,1.0,"2026-12-19 依獨立核對：FY2027 H1 其他費用率 21,359÷145,463＝14.68%，高於 FY2026 全年 13.19%（FY2026 H1 12.67%，下半年季節性偏高）；H1 營業利益率 24.0%。已有 H1 證據，基準改持平於最新實績（權重 1）；低端 0＝v0.1 初版的 FY2026 全年持平（H1 原因未揭露，屬假設）",,FY2027 起其他營業費用率基準：FY2027 H1 實績的權重（0＝FY2026 全年實績；1＝FY2027 H1 實績）,,tag
 opx_dr,0.0,百分點/年,Assumed,-0.003,0.003,其他營業費用占營收 FY2024 13.60%、FY2025 11.94%、FY2026 13.19%（Derived），無單向趨勢；持平,,其他營業費用率逐年變動（FY2027 起）,,tag
 d_bfsi,0.0,百分點/年,Assumed,-0.005,0.005,持平於 FY2026（38.71%）；FY2024 37.75%→FY2026 38.71%（Derived）,,BFSI 營收占比逐年變動,,tag
 d_cmt,0.0,百分點/年,Assumed,-0.005,0.005,持平於 FY2026（14.78%）；FY2025 含 BSNL 等設備營收 17.97%（Derived）,,"Communication, Media & Technology 營收占比逐年變動",,tag
@@ -43,7 +45,7 @@ q1_ocf,25801,INR crore,Verified,,,"TCS Q2 FY27 Ind AS 合併財報（截至 2026
 q1_capex,2247,INR crore,Verified,,,TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 現金流量表,,"FY2027 H1 資本支出（不動產廠房設備 1,926＋無形資產 107＋使用權資產預付 214）",,tag;source
 q1_lease,1400,INR crore,Verified,,,TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 現金流量表（租賃本金）與附註 9（租賃利息）,,FY2027 H1 租賃現金支出（本金 991＋利息 409）,,tag;source
 q1_acq,0,INR crore,Verified,,,TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 現金流量表：無子公司收購付款,,FY2027 H1 併購現金,,tag;source
-q1_oth,2380,INR crore,Verified,,,TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 損益表,,"FY2027 H1 業外淨額（其他收入 2,905－財務成本 525）",,tag;source
+q1_oth,2380,INR crore,Verified,,,TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf 損益表,,"FY2027 H1 業外淨額（其他收入 2,905－財務成本 525；只供對照，Ind AS 營業現金流已排除，不自 H1 已實現 FCFF 扣除）",,tag;source
 oth_net,4000,INR crore,Assumed,3000,5000,"FY2024 3,644、FY2025 3,166、FY2026 3,175、FY2027 H1 2,380（Derived）；主要為約 5.5 萬 crore 現金與投資的利息",,業外淨額（其他收入－財務成本；FY2027 起每年）,,tag
 nci_pct,0.0049,比例,Derived,0.003,0.007,"FY2026 244÷49,454＝0.49%（TCS FY26 經查核財務結果（Reg. 33 格式，含分部；2026-04-09）tcs.com corporate-actions 2025-26/financial-results-qr-mar-31-2026.pdf；Derived）",,非控制權益占淨利比例,,tag;source
 sh27,3618.087518,M股,Verified,,,"TCS Q2 FY27 Ind AS 合併財報（截至 2026-09-30；2026-10-08 公布）tcs.com 投資人關係（Investor Relations → Financial Statements） 2026-27/q2/IND AS/Consolidated.pdf：361,80,87,518 股，H1 無變動",,FY2027 加權股數（EPS 顯示）,,tag;source
