@@ -234,7 +234,7 @@ inp("tp_g", "永續成長率", "%", 0.02, 0.03, 0.04, "Assumed", "沿用 v0.3.1 
 inp("w_dcf", "目標價中 DCF 的權重（其餘為分部加總）", "%", 0.3, 0.5, 0.7, "Assumed", "工作單預設 50%（與 AI半導體 v2「DCF＋Comparable 各半」一致；Comparable 在分部層做）", "Andy 可改")
 for s, w in (("A", 0.25), ("B", 0.5), ("C", 0.25)):
     inp(f"w{s}", f"目標價情境權重 {s}", "%", None, w, None, "Assumed", "工作單預設 A 25%／B 50%／C 25%", "Andy 可改")
-PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_20261214.json"), encoding="utf-8"))   # v0.6.0 換價（oracle/px1214_peers.py；同業收盤 2026-12-11，判斷題 J6）；v0.5.4–v0.5.6 為 peers_sw_20261120.json
+PXS = json.load(open(os.path.join(HERE, "data", "peers_sw_20261214.json"), encoding="utf-8"))   # v0.6.0 換價（oracle/px1214_peers.py；v0.6.1 起同業收盤 2026-12-18（closes_latest.csv）；v0.6.0 為 12-11，判斷題 J6）；v0.5.4–v0.5.6 為 peers_sw_20261120.json
 PXD = PXS["asOf"]
 inp("ev_crwv", f"CoreWeave 企業價值（{PXD} 近似）", "US$B", None, PXS["neocloud"]["CRWV"]["evNew"], None, "Derived", f"v0.6.0（px1214_peers.py）：EV 新＝EV 現行 {PXS['neocloud']['CRWV']['evOld']}（2026-11-20）＋市值（11-20）{PXS['neocloud']['CRWV']['mcOld']} ×（{PXD} 收盤 {PXS['neocloud']['CRWV']['closeNew']} ÷ 11-20 收盤 {PXS['neocloud']['CRWV']['closeOld']} − 1）；收盤取自 markets/prices/closes_latest.csv；淨負債不變（近似）", "v0.5.4–v0.5.6 為 67.82（2026-11-20）；v0.5.3 為 75.33（2026-11-13）")
 inp("eb_crwv", "CoreWeave 2027 年共識 EBITDA", "US$B", None, 16.656, None, "Interested-party", "coreweave/data/consensus_crwv_20260925.json FY27（MarketScreener）", "—")
@@ -364,13 +364,13 @@ qline(12, "分部：Hardware", None, tag="Derived", src=K10, vals=[f"={c}8" for 
 qline(13, "分部：Services", None, tag="Derived", src=K10, vals=[f"={c}9" for c in cols])
 qline(14, "檢查：營收線合計 − 合併營收（應為 0）", None, tag="—", src="—", vals=[f"=SUM({c}4:{c}9)-{c}10" for c in cols])
 qline(15, "檢查：分部合計 − 合併營收（應為 0）", None, tag="—", src="—", vals=[f"=SUM({c}11:{c}13)-{c}10" for c in cols])
-SEGM = "10-K 附註 13（年度）；10-Q 附註 9（Q1 FY27 與去年同季）；Q2 FY27：待 Q2 10-Q（v0.6.1），空白"
+SEGM = "10-K 附註 13（年度）；10-Q 附註 9（Q1 FY27 與去年同季）；Q2 FY27：Q2 10-Q（2026-12-15）分部表（v0.6.1）"
 qline(16, "分部利潤：Cloud and software", None, tag="Verified（年度）／Interested-party（季度）", src=SEGM, note="分部利潤只含直接成本，不含研發、管理、無形資產攤銷、重組、SBC、利息。FY25 Q3–Q4、FY26 Q2–Q4 季度分部利潤：未找到（10-Q 在本環境無法開啟）；FY27 Q2：待 Q2 10-Q（PL 頁 FY2027 以 m_sw 推估 Q2，營業利益對到實績）",
-      vals=[None, None, 7.691, None, None, None, 9.358, None, 28.514, 30.930, 34.468])
-qline(17, "分部利潤：Hardware", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.452, None, 1.915, 1.918, 2.017])
-qline(18, "分部利潤：Services", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.445, None, 0.916, 0.993, 1.533])
-qline(19, "分部利潤合計", None, tag="Derived", src="—", vals=[None] * 6 + ["=SUM(H16:H18)", None] + [f"=SUM({c}16:{c}18)" for c in "JKL"])
-qline(20, "未分攤費用（＝分部利潤合計 − 營業利益）", None, tag="Derived", src="—", note="研發、管理、無形資產攤銷、重組、SBC、收購相關等；Q2 FY27 待 10-Q（PL 頁另以推估值使 H1 營業利益對到實績）", vals=[None] * 6 + ["=H19-H21", None] + [f"={c}19-{c}21" for c in "JKL"])
+      vals=[None, None, 7.691, None, None, None, 9.358, 10.765, 28.514, 30.930, 34.468])
+qline(17, "分部利潤：Hardware", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.452, 0.433, 1.915, 1.918, 2.017])
+qline(18, "分部利潤：Services", None, src=SEGM, note="季度（除 Q1 FY27）：未找到；Q2 FY27 待 10-Q", vals=[None] * 6 + [0.445, 0.398, 0.916, 0.993, 1.533])
+qline(19, "分部利潤合計", None, tag="Derived", src="—", vals=[None] * 6 + ["=SUM(H16:H18)", "=SUM(I16:I18)"] + [f"=SUM({c}16:{c}18)" for c in "JKL"])
+qline(20, "未分攤費用（＝分部利潤合計 − 營業利益）", None, tag="Derived", src="—", note="研發、管理、無形資產攤銷、重組、SBC、收購相關等；Q2 FY27 待 10-Q（PL 頁另以推估值使 H1 營業利益對到實績）", vals=[None] * 6 + ["=H19-H21", "=I19-I21"] + [f"={c}19-{c}21" for c in "JKL"])
 qline(21, "營業利益（GAAP）", "is.ebit")
 qline(22, "檢查：分部利潤三項合計 − 公司揭露分部利潤合計（FY2026 38.018，應為 0）", None, tag="—", src=K10, vals=[None] * 10 + ["=L19-L51"])
 qline(23, "營業利益（非 GAAP）", "is.ebitNG", tag="Interested-party")
@@ -585,10 +585,10 @@ for _r in range(4, IN.max_row + 1):
 CIP = CAL + 5
 TH.cell(CIP, 1, "Q2 AI 資本支出（估計）＝Q2 資本支出 − 非 AI ×（Q2 營收 − Q2 OCI AI 營收估計〔H1 − Q1〕）")
 TH[f"C{CIP}"] = f"=(capex_h1-capex_q1)-nonai_cx*(q2_rev-(C{RB['rev']}-C{Q1C+1}))"; TH[f"C{CIP}"].number_format = "#,##0.000"
-TH.cell(CIP + 1, 1, "cip_q2（In 頁引用；將就：缺 Q2 在建工程，待 Q2 10-Q）＝cip_q1＋上列 −（dep_q2 − dep_q1）× 4 × life_ai")
+TH.cell(CIP + 1, 1, "對照：Q2 末在建工程守恆推估（v0.6.0 用值；v0.6.1 起 In 頁 cip_q2 改用 10-Q 原值 48.796）＝cip_q1＋上列 −（dep_q2 − dep_q1）× 4 × life_ai")
 TH[f"C{CIP+1}"] = f"=cip_q1+C{CIP}-(dep_q2-dep_q1)*4*life_ai"; TH[f"C{CIP+1}"].number_format = "#,##0.000"
 for _r in range(4, IN.max_row + 1):
-    if IN.cell(_r, 1).value == "cip_q2" and "cip_q2" not in OVR: IN.cell(_r, 5).value = f"=Thesis!C{CIP+1}"
+    pass   # v0.6.1：cip_q2 改用 Q2 10-Q 原值（In 頁輸入表），本列推估只作對照
 # RPO 轉換檢查
 RP = CIP + 3
 TH.cell(RP, 1, "RPO 轉換檢查（命題的對照列；不作校準）").font = BOLD
@@ -722,7 +722,7 @@ for s in SC:
     prow("revg", "  合併營收年增", {c: f"={c}{R['rev']}/{p}{R['rev']}-1" for c, p in zip("DEFGHI", "CDEFGH")}, "0.0%", unit="%")
     msw = "(m_sw+m_adj)"
     # v0.6.0：FY2027＝Q1 實績＋Q2 推估（Q2 OCI AI 貢獻＝H1 − Q1 估計；其餘 × m_sw）＋H2 模型
-    q2cs = f"((Thesis!C{T['contrib']}-{Q1CON})+{msw}*(Q!I11-(Thesis!C{T['rev']}-{Q1REV})))"
+    q2cs = "Q!I16"   # v0.6.1：Q2 分部利潤改用 10-Q 原值（v0.6.0 為 m_sw 推估：((Thesis!C contrib − Q1 貢獻)＋m_sw ×（Q2 營收 − Q2 OCI AI 營收估計）)）
     v = {"C": "=Q!L16", "D": f"=Q!H16+{q2cs}+Thesis!D{T['contrib']}+{msw}*((D{R['cs']}-Q!H11-Q!I11)-Thesis!D{T['rev']})"}
     for y in range(2028, 2033): v[yc(y)] = f"=Thesis!{tc(y)}{T['contrib']}+{msw}*({yc(y)}{R['cs']}-Thesis!{tc(y)}{T['rev']})"
     prow("mcs", "分部利潤：Cloud and software", v, note="OCI AI 貢獻（Thesis，含 AI 折舊與租金）＋（分部營收 − OCI AI 營收）× m_sw")
@@ -731,7 +731,7 @@ for s in SC:
     prow("msvc", "分部利潤：Services", {"C": "=Q!L18", "D": f"=Q!H18+m_svc*(D{R['ssvc']}-Q!H13)", **{yc(y): f"=m_svc*{yc(y)}{R['ssvc']}" for y in range(2028, 2033)}})
     prow("mtot", "分部利潤合計", {c: f"={c}{R['mcs']}+{c}{R['mhw']}+{c}{R['msvc']}" for c in "CDEFGHI"})
     prow("mcsr", "  Cloud and software 分部利潤率", {c: f"={c}{R['mcs']}/{c}{R['cs']}" for c in "CDEFGHI"}, "0.0%", unit="%")
-    q2un = f"({q2cs}+m_hw*Q!I12+m_svc*Q!I13-Q!I21)"
+    q2un = "Q!I20"   # v0.6.1：Q2 未分攤費用＝10-Q 分部利潤合計 − 營業利益（v0.6.0 為推估）
     prow("un", "未分攤費用（研發、管理、攤銷、SBC 等）", {"C": "=Q!L20", "D": f"=Q!H20+{q2un}+Q!H20*2*un_rr", **{yc(y): f"={yc(y-1)}{r}*(1+un_g)" for y in range(2028, 2033)}}, note="FY2027＝Q1 實績＋Q2 推估（Q2 分部利潤推估 − Q2 營業利益實績 7.430，殘差）＋Q1 實績 × 2 × un_rr；其後年增 un_g")
     prow("oi", "營業利益（GAAP）", {c: f"={c}{R['mtot']}-{c}{R['un']}" for c in "CDEFGHI"})
     prow("oim", "  營業利益率", {c: f"={c}{R['oi']}/{c}{R['rev']}" for c in "CDEFGHI"}, "0.0%", unit="%")
@@ -1224,7 +1224,7 @@ srcs = [("Oracle Q2 FY27 財報新聞稿（8-K 附件 99.1；v0.6.0 錨點季；
         ("Reuters：Oracle forecasts third-quarter revenue（AOL 轉載；RPO 移除合約、15%／39% 認列比例、新簽 42）", "2026-12-14", "https://www.aol.com/articles/oracle-forecasts-third-quarter-revenue-210701000.html", "Interested-party"),
         ("Oracle 事實總帳 v0.6.0（Q2 FY27 新聞稿逐項再核、現價兩來源）", "2026-12-15", "oracle/data/oracle_facts_20261215.json", "Interested-party／Verified"),
         ("現價：Motley Fool Stock Market Today 2026-12-14（報價框 98.60，+1.42）；第二來源 HK MoneyClub 2026-12-15（盤後 102.17、+3.62% 反推 98.60）", "2026-12-14", "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/ ；https://www.hkmoneyclub.com/en/2026/12/15/oracle-shares-surge-as-much-as-6-post-market-as-q2-cloud-revenue-grows-80-free-cash-flow-at-negative-24-4-billion/", "Verified"),
-        ("同業收盤（2026-12-11；MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", "2026-12-11", "markets/prices/closes_latest.csv；oracle/px1214_peers.py → oracle/data/peers_sw_20261214.json", "Verified"),
+        ("同業收盤（2026-12-18；MSFT、SAP、CRM、ADBE、NOW、CRWV、NBIS）：每週換價 Yahoo Finance 日線", "2026-12-18", "markets/prices/closes_latest.csv；oracle/px1214_peers.py → oracle/data/peers_sw_20261214.json", "Verified"),
         ("Oracle FY2026 10-K（附註 13 分部、經查核財報）", "2026-06-22", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm", "Verified"),
         ("Oracle FY27 Q1 10-Q（附註 6 租賃、附註 9 分部）", "2026-09-11", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526389274/orcl-20260831.htm", "Interested-party"),
         ("Oracle Q1 FY27 財報新聞稿（8-K 附件 99.1）", "2026-09-10", "https://www.sec.gov/Archives/edgar/data/1341439/000119312526387905/orcl-ex99_1.htm", "Interested-party"),

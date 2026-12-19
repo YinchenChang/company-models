@@ -749,38 +749,154 @@
     "url": "",
     "note": "同業 12-14 收盤找不到兩個來源可互核（CP 值低）：同業換價用 12-11（判斷題 J6）"
    }
+  ],
+  "3_Q2FY27_10Q": [
+   {
+    "id": "sh.out.20261210",
+    "value": 3.139447,
+    "unit": "十億股",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "封面：shares outstanding as of December 10, 2026 3,139,447,000"
+   },
+   {
+    "id": "bs.opLease.fy27q2",
+    "value": 42.488,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "營業租賃負債合計（流動 4.693＋非流動 37.795）"
+   },
+   {
+    "id": "bs.finLease.fy27q2",
+    "value": 10.515,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "融資租賃負債合計（流動 0.826＋非流動 9.689）"
+   },
+   {
+    "id": "lease.uncommenced.fy27q2",
+    "value": 263.0,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "未起租租賃承諾 263 billion，預計 FY27 Q3 至 FY2029 起租，期限 15–19 年"
+   },
+   {
+    "id": "lease.opCost.fy27q2",
+    "value": 1.318,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "營業租賃費用 Q2（H1 2.419）"
+   },
+   {
+    "id": "bs.cip.fy27q2",
+    "value": 48.796,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "Construction in progress（2026-05-31 為 39.973）"
+   },
+   {
+    "id": "bs.ppeGross.fy27q2",
+    "value": 182.368,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "PP&E 原值合計（電腦網路設備 101.461、建物 30.363、累計折舊 29.581）"
+   },
+   {
+    "id": "bs.invNm.fy27q2",
+    "value": 2.5,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "非上市投資 2.5 billion"
+   },
+   {
+    "id": "bs.nci.fy27q2",
+    "value": 0.478,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "Noncontrolling interests 478 百萬美元"
+   },
+   {
+    "id": "is.interestIncome.fy27q2",
+    "value": 0.288,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "利息收入 Q2（H1 0.594）"
+   },
+   {
+    "id": "seg.cs.margin.fy27q2",
+    "value": 10.765,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "雲與軟體分部利潤（營收 19.965）"
+   },
+   {
+    "id": "seg.hw.margin.fy27q2",
+    "value": 0.433,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "硬體分部利潤（營收 0.723）"
+   },
+   {
+    "id": "seg.svc.margin.fy27q2",
+    "value": 0.398,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "服務分部利潤（營收 1.401）"
+   },
+   {
+    "id": "debt.face.fy27q2",
+    "value": 134.9,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "senior notes and other long-term borrowings 134.9 billion（公允價值 105.5）"
+   },
+   {
+    "id": "debt.supplierFacility.fy27q2",
+    "value": 15.7,
+    "unit": "US$B",
+    "tag": "Interested-party",
+    "src": "Oracle FY27 Q2 10-Q（2026-12-15；SEC accession 0001193125-26-497485，orcl-20261130.htm；SEC EDGAR 直接下載）",
+    "note": "供應商擔保延遲提款貸款額度 15.7（5.50%，五年 20 季攤還；11-30 未動用）"
+   }
   ]
  },
  "pending10Q": [
-  "租賃負債（營業、融資）與未起租承諾",
-  "在建工程",
-  "借款本金（面額）與逐檔明細",
-  "折舊（以 D&A − 攤銷推得，非 10-Q 原值）",
-  "分部利潤（附註分部表）",
-  "RPO 四段比例全文（37–60 個月與其後）",
-  "非上市投資",
-  "非控制權益",
-  "利息收入",
-  "營業租賃費用",
-  "期末流通股數（封面）"
+  "租賃負債與未起租承諾（已取得，見 3_Q2FY27_10Q；模型租賃排程仍以 Q1 為錨，待 v0.6.2 重排）",
+  "借款面額逐檔明細與到期表（已取得面額合計 134.9；到期表待重排）",
+  "利息收入（已取得，模型沿用 Q1 年化）",
+  "營業租賃費用（已取得，模型沿用 Q1）",
+  "PP&E 原值（已取得，僅記錄）"
  ],
  "rpo": {
   "asOf": "2026-11-30",
   "split": [
    0.15,
    0.39,
-   0.3128,
-   0.1472
+   0.33,
+   0.13
   ],
-  "splitNote": "≤12 個月 15%、13–36 個月 39%（Reuters 二手，Interested-party）；37–60 個月與其後合計 46% 依 Q1 10-Q 比例 34:16 分攤（Derived，待 Q2 10-Q）",
+  "splitNote": "v0.6.1：Q2 10-Q（2026-12-15）附註 Revenue Recognition 四段全文：≤12 個月 15%、13–36 個月 39%、37–60 個月 33%、其後 13%（v0.6.0 的 37–60 個月與其後依 Q1 比例分攤 31.28%／14.72% 作廢）",
   "bucketWeights": [
    0.075,
    0.1725,
    0.195,
-   0.1757,
-   0.1564
+   0.18,
+   0.165
   ],
-  "scheduledShare": 0.7746,
+  "scheduledShare": 0.7875,
   "weightNote": "欄 D＝FY27 Q3–Q4（2026-12～2027-05，6 個月）＝≤12 個月桶 × 6/12；FY2028＝≤12 × 6/12＋13–36 × 6/24；FY2029＝13–36 × 12/24；FY2030＝13–36 × 6/24＋37–60 × 6/24；FY2031＝37–60 × 12/24（桶內平均分攤，Derived）"
  }
 }
