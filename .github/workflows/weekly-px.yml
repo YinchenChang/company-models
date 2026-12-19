@@ -2,9 +2,14 @@
 # 每週六 06:17（台北；美股週五收盤約 1 小時後；個人網站 10:53 排程前完成）執行；也可手動觸發。全部在 GitHub Actions 標準 runner（公開 repo 免費），不用 API 額度。
 # 流程：抓收盤 → 各模型依 tools/weekly_px/hook.py 以新收盤重建（快照、cascade 兩輪、HTML）→ 地圖換價重抽 →
 #       獨立核對（tools/weekly_px/verify.py＋既有檢查）→ 全過才推 main、發布地圖（markets/invest_map/publish_map_only.sh）。
-# 任何一步失敗：不推 main、不發布；結果放在分支 weekly-px/<日期> 與 workflow 紀錄，由 Claude 次日查核處理。
+# 一檔失敗只隔離那一檔（2026-12-19）：某個模型的快照、建置、HTML 失敗時，該模型沿用上週版本（不換價），其他照常推 main 與發布，
+#   並開一張 issue 列出被隔離者（markets/prices/model_skipped.csv）。隔離超過一成、或全體步驟（治理快照、產業總表、核對）失敗才整週停下。
+# PR 試跑（2026-12-19）：PR 改到有換價清單的模型、上游或換價工具時，同一個 workflow 在同一環境先跑一遍（用已提交的收盤，不推 main、不發布）；
+#   任何模型被隔離就算失敗。範圍由 tools/weekly_px/preflight_scope.py 決定，沒改到相關檔的 PR 只跑約 1 分鐘的判斷就結束。
 name: weekly-px
 on:
+  pull_request:
+    paths: ['**/*.py', '**/*.sh', '**/*.json', '**/*.xlsx', '**/*.csv', '**/*.yaml', '.github/workflows/weekly-px.yml', '.github/workflows/ai-semis-build.yml']
   schedule:
     - cron: '17 22 * * 5'
   workflow_dispatch:
@@ -19,13 +24,14 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: weekly-px
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('weekly-px-pr-{0}', github.event.pull_request.number) || 'weekly-px' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   # GPU 時租每週讀數（CoreWeave 每 MW 年收入追蹤指標；Andy 2026-12-17；說明見 tools/gpu_rent/README.md）。
   # 獨立工作：不依賴、也不擋下面的換價流程（continue-on-error）；只動 markets/gpu_rent/ 三個檔，直接推 main。
   # 燈號和上週不同時開一張 issue 提醒；沒變就只多一列讀數。
   gpu_rent:
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     continue-on-error: true
@@ -60,10 +66,30 @@ jobs:
   prices:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      run: ${{ steps.scope.outputs.run }}
+      buyers: ${{ steps.scope.outputs.buyers }}
     steps:
       - uses: actions/checkout@v5
-      - run: pip install -q yfinance
+      - name: 試跑範圍
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != pull_request ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"; echo "buyers=" >> "$GITHUB_OUTPUT"   # 排程與手動：全部（run_buyers.sh 省略代號＝全部）
+            exit 0
+          fi
+          : > /tmp/files.txt
+          for p in $(seq 1 30); do
+            n=$(gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100&page=$p" --jq '.[].filename' | tee -a /tmp/files.txt | wc -l)
+            [ "$n" -lt 100 ] && break
+          done
+          python3 tools/weekly_px/preflight_scope.py < /tmp/files.txt | tee -a "$GITHUB_OUTPUT"
+      - if: ${{ github.event_name != 'pull_request' }}
+        run: pip install -q yfinance
       - name: 抓收盤
+        if: ${{ github.event_name != 'pull_request' }}   # PR 試跑用已提交的收盤（不受當天抓價成敗影響）
         run: |
           END="${{ github.event.inputs.end }}"
           # 排程在週五 22:17 UTC 執行：迄日＝當天（美股已收盤）；手動觸發未填時由程式取昨天（避免盤中價）
@@ -86,6 +112,7 @@ jobs:
           path: markets/prices/
   snap:
     needs: prices
+    if: ${{ needs.prices.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
@@ -110,6 +137,12 @@ jobs:
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 snap ${{ matrix.shard }}/8 | tee /tmp/snap.txt
           if grep -E 'FAIL' /tmp/snap.txt; then exit 1; fi
+          # 一檔快照失敗只隔離那一檔（資料夾已還原、記入 build/weekly_skip/）；PR 試跑時任何隔離都算失敗
+          for l in $(grep '^SKIP' /tmp/snap.txt | grep -oE '/tmp/wpx/log/[^（）；]+\.txt'); do echo "::group::$l"; tail -40 "$l"; echo "::endgroup::"; done
+          if grep -q '^SKIP' /tmp/snap.txt; then
+            echo "::warning::快照失敗而隔離：$(grep '^SKIP' /tmp/snap.txt | tr '\n' ' ')"
+            if [ "${{ github.event_name }}" = pull_request ]; then echo "::error::這個 PR 會讓每週換價隔離上列模型，請先修好"; exit 1; fi
+          fi
           mkdir -p /tmp/snapout
           # 快照程式改過的檔（sens.json、coord_alt.json、sens_snapshot.json 等）原樣帶到下一個 job
           git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/snapout/$(dirname "$j")"; cp "$j" "/tmp/snapout/$j"; done
@@ -121,6 +154,7 @@ jobs:
   # 不走 cascade，另跑 tools/weekly_px/run_buyers.sh；與硬體股的快照分片並行，成品交給 weekly 一起核對、推 main。
   buyers:
     needs: prices
+    if: ${{ needs.prices.outputs.run == 'true' && (github.event_name != 'pull_request' || needs.prices.outputs.buyers != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:
@@ -144,8 +178,13 @@ jobs:
           TOKENOMICS_DIR: /tmp/tokenomics
           JOBS: '2'
         run: |
-          bash tools/weekly_px/run_buyers.sh /tmp/wbuy | tee /tmp/buyers.txt
-          if grep -E 'BUYERS_FAIL' /tmp/buyers.txt; then for f in /tmp/wbuy/log/*.txt; do echo "::group::$f"; tail -40 "$f"; echo "::endgroup::"; done; exit 1; fi
+          bash tools/weekly_px/run_buyers.sh /tmp/wbuy ${{ needs.prices.outputs.buyers }} | tee /tmp/buyers.txt
+          # 一家失敗只隔離那一家（已還原成上週版本、記入 build/weekly_skip/buyers.csv），其他家照常；PR 試跑時任何失敗都算失敗
+          if grep -q 'BUYERS_FAIL' /tmp/buyers.txt; then
+            for f in /tmp/wbuy/log/*.txt; do echo "::group::$f"; tail -40 "$f"; echo "::endgroup::"; done
+            echo "::warning::算力買賣方換價失敗而隔離：$(grep 'BUYERS_FAIL' /tmp/buyers.txt | tr '\n' ' ')"
+            if [ "${{ github.event_name }}" = pull_request ]; then echo "::error::這個 PR 會讓每週換價隔離上列模型，請先修好"; exit 1; fi
+          fi
           mkdir -p /tmp/buyout
           git -c core.quotePath=false status --porcelain --untracked-files=all | cut -c4- | grep -v '^markets/prices/' | while read j; do mkdir -p "/tmp/buyout/$(dirname "$j")"; cp "$j" "/tmp/buyout/$j"; done
       - uses: actions/upload-artifact@v4
@@ -153,9 +192,13 @@ jobs:
           name: buyers
           path: /tmp/buyout/
   weekly:
-    needs: [snap, buyers]
+    needs: [prices, snap, buyers]
+    if: ${{ !cancelled() && needs.snap.result == 'success' && (needs.buyers.result == 'success' || needs.buyers.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
+      issues: write
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -172,6 +215,7 @@ jobs:
           merge-multiple: true
           path: .
       - uses: actions/download-artifact@v4
+        if: ${{ needs.buyers.result == 'success' }}
         with:
           name: buyers
           path: .
@@ -184,9 +228,19 @@ jobs:
       - name: 模型重建
         run: |
           bash tools/weekly_px/run.sh /tmp/wpx 4 build | tee /tmp/wpx_run.txt
+          # 全體步驟失敗（治理快照、產業總表、敏感度防呆）整週停下；單一模型的建置或 HTML 失敗是 SKIP（只隔離該模型）
           if grep -E 'FAIL' /tmp/wpx_run.txt; then exit 1; fi
+          for l in $(grep '^SKIP' /tmp/wpx_run.txt | grep -oE '/tmp/wpx/[^（）；]+'); do [ -f "$l" ] && { echo "::group::$l"; tail -40 "$l"; echo "::endgroup::"; }; done
           # 第三輪 cascade 必須全部 SAME（順序依賴與治理快照已收斂）
           test "$(grep -c '^CHANGED' /tmp/wpx/cascade3.txt)" -eq 0
+      - name: 隔離彙整
+        run: |
+          # 寫 markets/prices/model_skipped.csv（verify.py 不核這些模型）；隔離超過一成結束碼 2，整週停下
+          python3 tools/weekly_px/skip_report.py "$(tail -n +2 markets/prices/closes_latest.csv | cut -d, -f3 | sort | tail -1)"
+          if [ -s build/weekly_skip/alert.md ]; then
+            echo "::warning::本週有模型換價失敗而隔離（沿用上週版本），見 markets/prices/model_skipped.csv"
+            if [ "${{ github.event_name }}" = pull_request ]; then echo "::error::這個 PR 會讓每週換價隔離模型，請先修好"; exit 1; fi
+          fi
       - name: 地圖換價重抽
         run: |
           set +e
@@ -204,6 +258,7 @@ jobs:
           python3 tools/model_governance/check_zero_rows.py */dist/*.xlsx
           python3 tools/company_html/check_company_html.py $(ls */html.json | xargs -n1 dirname | grep -v -E '^(software_ai|physical_ai)')
       - name: 推分支與 main
+        if: ${{ github.event_name != 'pull_request' }}
         run: |
           d=$(date -u +%Y%m%d)-${{ github.run_id }}
           git config user.name "github-actions[bot]"
@@ -219,7 +274,15 @@ jobs:
             git push origin "HEAD:main"
           fi
       - name: 發布地圖
-        if: ${{ github.event.inputs.publish != 'no' }}
+        if: ${{ github.event_name != 'pull_request' && github.event.inputs.publish != 'no' }}
         run: |
           git fetch origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages --depth=1
           bash markets/invest_map/publish_map_only.sh
+      - name: 有模型被隔離時開提醒
+        if: ${{ github.event_name != 'pull_request' && hashFiles('build/weekly_skip/alert.md') != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/issues" \
+            -f title="每週換價：$(grep -c . <(tail -n +2 markets/prices/model_skipped.csv | cut -d, -f1 | sort -u)) 家模型換價失敗、沿用上週版本（$(date -u +%F)）" \
+            -F body=@build/weekly_skip/alert.md
