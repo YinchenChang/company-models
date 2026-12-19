@@ -654,7 +654,7 @@ Coding Plan 額度使用率與 Coding Plan 輸出占比不列為翻轉點：它�
     hd = "".join(f"<th>{y}</th>" for y in YEARS)
     S.append(f"""<section id="s8"><h2><span class="no">⑧</span>市值對照：市值隱含營收 vs 正向營收</h2>
 <div class="kpis">
-<div class="kpi"><div class="k">市值（2026-10-07 收盤）</div><div class="v">{n("RVS_MktCap", None, "f0")}</div><div class="s">RMB 億；HK$ {n("Reverse!X38", None, "f0")}/股 × {n("Reverse!X39", None, "f0")} 股</div></div>
+<div class="kpi"><div class="k">市值（{_pxd} 收盤）</div><div class="v">{n("RVS_MktCap", None, "f0")}</div><div class="s">RMB 億；HK$ {n("Reverse!X38", None, "f0")}/股 × {n("Reverse!X39", None, "f0")} 股</div></div>
 <div class="kpi"><div class="k">企業價值 EV＝市值 − 淨現金</div><div class="v">{n("RVS_EV", None, "f0")}</div><div class="s">RMB 億；淨現金 {n("RVS_NetCash", None, "f1")}（含 7、9 月新資金，扣 7–8 月已動用 {n("Funding!F52", H2, "f1")}）</div></div>
 <div class="kpi"><div class="k">市值隱含營收＝EV ÷ 同業倍數</div><div class="v">{n("RVS_MktImpliedRev", None, "f1")}</div><div class="s">RMB 億；區間 {n("RVS_MktImpliedRevLo", None, "f1")}–{n("RVS_MktImpliedRevHi", None, "f1")}（＝{n("Reverse!X56", None, "f2")} $B）</div></div>
 <div class="kpi"><div class="k">智譜自身 EV ÷ 1H26 年化營收</div><div class="v">{n("Reverse!X57", None, "f0")} 倍</div><div class="s">÷ 模型 2H26 年化：{n("Reverse!X58", None, "f1")} 倍；同業 MiniMax {n("RVS_PeerMult", None, "f1")} 倍</div></div>

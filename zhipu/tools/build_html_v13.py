@@ -76,6 +76,12 @@ def bars(V: Values, cells, unit, aria, f="f1"):
     return '<div class="cw">' + "\n".join(o) + "</div>"
 
 
+def peerday(V):
+    """同業倍數的價格日：同日寫「同日」，不同日（例如 MiniMax 收盤被換價隔離沿用舊收盤）寫出兩個日期（2026-12-19 獨立核對）。"""
+    a, b = pxdate(V), pxdate(V, "SRC_ZP_1056")
+    return "同日" if a == b else f"MiniMax {b} 收盤、智譜 {a} 收盤，不同日"
+
+
 def pxdate(V, rid="SRC_ZP_1055"):
     """收盤日（SRC_ZP 頁 H 欄；每週換價由 tools/weekly_px/hook.py 改寫）。SRC_ZP_1055＝智譜 2513.HK、SRC_ZP_1056＝MiniMax 0100.HK。
     2026-12-19 Gemini S01-858-03：原寫死 2026-11-20，每週換價後頁面日期與數字不符。"""
@@ -92,7 +98,7 @@ def hero(V):
              f'<div class="hero-t"><div class="hero-l">收支關卡：FY2026–FY2030 自由現金流合計（億元）</div><div class="hero-n">{V.n("VAL_Gate", None, "f1")}</div>'
              f'<div class="hero-l">估值評等 {V.n("VAL_Rating", None, "text")}</div></div>')
     floor = V.get("VAL_DCFFloorAll") == 1
-    note = (f'同業倍數法（以同日的 MiniMax 倍數計）給 {V.n("VAL_TP_Comp", None, "f0")} 港元；DCF '
+    note = (f'同業倍數法（以 MiniMax 倍數計；{peerday(V)}）給 {V.n("VAL_TP_Comp", None, "f0")} 港元；DCF '
             + ("因基準情境到 FY2030 仍大幅虧損，只剩淨現金價值 " if floor else "給 ") + f'{V.n("VAL_TP_DCF", None, "f0")} 港元。'
             f'兩者各半得 {V.n("VAL_TP_W", None, "f0")} 港元，上檔空間 {V.n("VAL_Up_W", None, "pct0")}，估值評等{V.n("VAL_Rating", None, "text")}。'
             + ("收支關卡不通過（入不敷出），依規則不給買進。" if V.get("VAL_GateFail") == 1 else ""))
@@ -103,7 +109,7 @@ def hero(V):
 def thesis(V):
     items = ["每 GW 收支：智譜每 VR 等值 GW 的年營收，能否覆蓋每 GW 年全成本（算力、本地化交付、人事與其他、股權報酬）。",
              "錢夠不夠：IPO、兩次配售與可換股債券的現金，能否撐過虧損期；不夠時何時、要多少外部資金。",
-             "值多少：DCF（現金流沿用本收支模型）與同業倍數（MiniMax，同日市值）各半的目標價與評等；收支關卡不通過時不給買進。"]
+             f"值多少：DCF（現金流沿用本收支模型）與同業倍數（MiniMax；{peerday(V)}）各半的目標價與評等；收支關卡不通過時不給買進。"]
     if V.get("FND_ExtNeedCum", 2030) > 0:
         ext_a = f'{V.n("FND_FirstGapYear", None, "yrt")} 年首次需外部資金，至 FY2030 累計 {V.n("FND_ExtNeedCum", 2030, "f1")} 億元。'
         ext_b = f'現金到 {V.n("FND_FirstGapYear", None, "yrt")} 年才不足。'
