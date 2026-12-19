@@ -72,7 +72,7 @@ PEAK, PEAK_SRC = CP.peak_years(ROOT)   # 設備股共用循環位置規則：各
 # ---------------- In ----------------
 IN = wb.active; IN.title = "In"
 IN["A1"] = "In — 輸入（藍字；基準欄 E，低 D、高 F）。金額：億韓元（₩億）；HBM 位元：EB；晶粒：百萬顆。每個輸入附兩個來源（來源2 找不到者寫「未找到」）"
-IN["A2"] = "標記：Verified／Interested-party／Analogy／Assumed／Derived；Analogy、Assumed 給低／高區間，不當點估計（放情境或 Sens）。SemiAnalysis 未使用。公司（hanmisemi.com）不出具年度指引；DART 原文在建置環境無法開啟，實績取自 DART 轉載的財務資料頁（valueline、stockanalysis）與新聞稿報導，原文待人工複核"
+IN["A2"] = "標記：Verified／Interested-party／Analogy／Assumed／Derived；Analogy、Assumed 給低／高區間，不當點估計（放情境或 Sens）。SemiAnalysis 未使用。公司（hanmisemi.com）不出具年度指引；淨利與 EPS 已改讀 DART 原文（Q 頁第 9–10 列），其餘實績取自 DART 轉載的財務資料頁（valueline、stockanalysis）與新聞稿報導，原文待人工複核"
 hdr(IN, 3, ["鍵", "項目", "單位", "低", "基準", "高", "標記", "來源1", "來源2／說明"])
 rows = []; sec = lambda t: rows.append(("sec", t)); inp = lambda *a: rows.append(a)
 
@@ -194,7 +194,7 @@ qrow(6, "oi", "營業利益", [2554, "=G6-D6-E6-F6", 863, 678, 276, 2513.9, 85, 
      "公司初步實績：FY2025 營益率 43.6%；26Q1 85（−87.9%）、26Q2 1,303（+51.0%，營益率 51.9%）；26Q3 908（+33.9%，營益率 50.2%；2026-10-30）", "valueline FY2025 2,513.9；stockanalysis 2,511.8；etfshopping 各季；25Q1＝上半年 1,559 − 863", "#,##0.0")
 qrow(7, "oim", "營業利益率", [f"={c}6/{c}4" for c in "BCDEFGHI"], "Derived", "—", "公司：FY2025 43.6%、26Q2 51.9%", "0.0%")
 qrow(8, "opx", "營業費用（毛利 − 營業利益）", ["=B5-B6", None, None, None, None, "=G5-G6", None, None], "Derived", "—", "valueline FY2025 銷管費 806.7", "#,##0.0")
-qrow(9, "ni", "淨利（歸屬母公司）", [1526, None, None, None, None, 2140.075, 190, 1084.307], "Verified", "DART《2025 사업보고서》（rcpNo=20260312001230）連結損益計算書：FY2025 지배기업 소유주 귀속 당기순이익 214,007,548,411 원；DART《2026 반기보고서》（rcpNo=20260814003665）連結損益計算書：26Q2（3개월）108,430,749,379 원；26Q3 見 J9（v0.4.8 起；Gemini G-A01 第 09 批 A01-hanmi-03）；26Q1 190（etfshopping；＝上半年 1,274.6 − 第二季 1,084.3）", "butler.works：FY2024 1,526、FY2025 2,140；stockanalysis FY2025 2,140.1；25 各季、26Q2 單季未找到（近 12 月 2026-06 為 2,220.3）", "#,##0.0")
+qrow(9, "ni", "淨利（歸屬母公司）", [1526, None, None, None, None, 2140.075, 190, 1084.307], "Verified", "DART《2025 사업보고서》（rcpNo=20260312001230）連結損益計算書：FY2025 지배기업 소유주 귀속 당기순이익 214,007,548,411 원；DART《2026 반기보고서》（rcpNo=20260814003665）連結損益計算書：26Q2（3개월）108,430,749,379 원；26Q3 見 J9（v0.4.8 起；Gemini G-A01 第 09 批 A01-hanmi-03）；26Q1 190（etfshopping；＝上半年 1,274.6 − 第二季 1,084.3）", "butler.works：FY2024 1,526、FY2025 2,140；stockanalysis FY2025 2,140.1；25 各季單季未找到（近 12 月 2026-06 為 2,220.3）；26Q2 單季見 I 欄（DART 반기보고서；2026-12-19 Gemini A02-hanmi-01）", "#,##0.0")
 qrow(10, "eps", "稀釋 EPS（韓元）", [1584, None, None, None, None, 2248, None, 1138], "Verified", "DART《2025 사업보고서》（rcpNo=20260312001230）連結損益計算書：FY2025 희석주당이익 2,248 원（기본 2,256）、FY2024 1,584（기본 1,589）；DART《2026 반기보고서》（rcpNo=20260814003665）連結損益計算書：26Q2 희석 1,138（기본 1,143）", "v0.4.8 前 FY2025 為 valueline 2,231.7（口徑不明）；stockanalysis 2,248＝稀釋、etfshopping 2,256＝基本（Gemini A01-hanmi-02）", "#,##0.0")
 qrow(11, "ck", "檢查：四季合計 − 全年（營收、營業利益；B、C 欄）", ["=SUM(C4:F4)-G4", "=SUM(C6:F6)-G6"], "—", "—", "—", "0.0")
 Q["J4"] = 1810; Q["J6"] = 908; Q["J9"] = 349.378; Q["J10"] = 367   # v0.4.8：第三季淨利 34,937,825,314 원、稀釋 EPS 367（基本 368）——DART《2026 3분기보고서》（rcpNo=20261113001455，2026-11-13） 連結損益計算書（Gemini A01-hanmi-03）
@@ -494,7 +494,7 @@ for c in "BCDEFGH": RC.column_dimensions[c].width = 12
 RC.column_dimensions["I"].width = 36; RC.column_dimensions["J"].width = 60
 
 # ---------------- Sources ----------------
-SO = wb.create_sheet("Sources"); SO["A1"] = "來源（DART 原文在建置環境無法開啟；Naver、FnGuide 頁面被擋；數字取自新聞稿報導與財務資料頁，原文待人工複核）"; SO["A1"].font = BOLD
+SO = wb.create_sheet("Sources"); SO["A1"] = "來源（v0.4.8 起淨利與 EPS 改讀 DART 原文（2025 사업보고서、2026 반기보고서，見 Q 頁第 9–10 列）；其餘數字取自新聞稿報導與財務資料頁（Naver、FnGuide 頁面被擋），原文待人工複核；2026-12-19 Gemini A02-hanmi-01）"; SO["A1"].font = BOLD
 srcs = [("亞洲經濟：2025 年創社最大營收 5,767、營益率 43.6%、TC 鍵合機市占 71.2%（2026-02-09）", "https://view.asiae.co.kr/en/article/2026020908430125470"),
  ("ddaily：2026 第二季營收 2,511、營業利益 1,303（2026-07-14）", "https://www.ddaily.co.kr/page/view/2026071411214300568"),
  ("THE FACT：第一季 509／85、目標營收撤回（2026-08）", "https://news.tf.co.kr/read/economy/2350287.htm"),

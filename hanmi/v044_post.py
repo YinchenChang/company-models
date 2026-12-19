@@ -15,7 +15,7 @@ C = dict(
     name="韓美半導體", ver=VER, built=BUILT,
     fy26_short="FY2026E 含 1–3Q26 實績（第三季為初步實績）",
     fy26_long="1–3Q26 實績（第三季 2026-10-30 初步實績）＋第四季假設",
-    eps_note="歷史為公司公告 EPS（資料商轉載，基本／稀釋口徑未解）；預測為淨利 ÷ 股數",
+    eps_note="歷史為 DART 公告稀釋 EPS（Q 頁第 10 列）；預測為淨利 ÷ 股數",
     gw_label=None,   # 本模型不讀部署 GW（以 HBM 位元推導）
     same_names="HBM 出貨位元、混合鍵合占比（情境 B）",
     a1_tail=(f"{VER}（{BUILT}）：個股 HTML 版面規格 v1.3（標準損益表、反向 DCF 頁、四個目標價、加權目標價敏感度主圖）＋三層協調（Coord 頁兩讀數目標價、讀取層級、C0（實績））；"
@@ -47,7 +47,7 @@ def hist_hanmi(wb):
         ("ni", "稅後淨利（歸屬母公司）", None, "=Q!B9", "=a25_ni", "Verified", "Q 頁（butler.works、valueline）"),
         ("nci", "非控制權益損益（＝稅前 − 所得稅 − 淨利）", None, "=D{pti}-D{tax}-D{ni}", "=E{pti}-E{tax}-E{ni}", "Derived", "資料商四捨五入差；接近 0"),
         ("sh", "EPS 換算股數（百萬股）", None, "=D{ni}/D{eps}*100", "=shares", "Derived", "淨利 ÷ 公司 EPS（FY2025 即 In 頁 shares）"),
-        ("eps", "EPS（公司公告，韓元）", None, "=Q!B10", "=a25_eps", "Verified（來源不一致）", "Q 頁：FY2024 1,584、FY2025 2,231.7（stockanalysis 2,248、etfshopping 2,256；口徑未解）"),
+        ("eps", "EPS（公司公告，韓元）", None, "=Q!B10", "=a25_eps", "Verified", "Q 頁第 10 列（DART 2025 사업보고서 稀釋 EPS）：FY2024 1,584、FY2025 2,248（基本 1,589、2,256；2026-12-19 Gemini A02-hanmi-01）"),
     ]
     for k, labl, v23, v24, v25, tag, src in rows:
         r = R[k]
