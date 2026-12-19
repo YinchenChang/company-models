@@ -1,0 +1,30 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/omnicom.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "omnicom": {
+   "ticker": "OMC",
+   "own_ps": 0.951,
+   "groups": {
+    "all": {
+     "peer_median_ps": 0.5914999999999999,
+     "n_peers": 4,
+     "n_listed": 4,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "WPP_L": 0.3303,
+      "PUB": 1.4073,
+      "DENTSU": 0.587,
+      "HAVAS": 0.596
+     },
+     "db_last_quarter": null,
+     "change_vs_db": null,
+     "note": ""
+    }
+   }
+  }
+ }
+}

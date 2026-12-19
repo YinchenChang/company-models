@@ -1,0 +1,90 @@
+{
+ "company": "TCS（Tata Consultancy Services）",
+ "ticker": "TCS",
+ "fiscal_year_end": "3 月 31 日（FY2026＝2025-04-01～2026-03-31；FY2027＝2026-04-01～2027-03-31）",
+ "model_sheet": "PL",
+ "note": "官方報告分部六個（Ind AS 108，依產業別）：BFSI、Manufacturing、Consumer Business、Communication, Media and Technology、Life Sciences and Healthcare、Others（區域市場 India、Japan、MEA 等與其他）。分部營收合計＝合併營收（FY2024–FY2026 差 0）；分部業績合計＝營業利益（新聞稿口徑，例外項目前、財務成本前）＋折舊攤銷（折舊攤銷、財務成本、例外項目列為不可分攤項）。地區別與服務別營收為公司另行揭露，不是報告分部，本模型不預測。金額 INR crore（千萬盧比）。",
+ "official_segments": [
+  {
+   "name": "Banking, Financial Services and Insurance",
+   "label": "Banking, Financial Services and Insurance（BFSI）",
+   "period": "FY2026",
+   "value": 103363,
+   "unit": "INR crore",
+   "operatingIncome": 27011,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "TCS FY2026 年報／Q4 FY26 Ind AS 合併財報（BSE 申報，2026-04）分部資訊（Ind AS 108）",
+   "date": "2026-04-09"
+  },
+  {
+   "name": "Manufacturing",
+   "label": "Manufacturing",
+   "period": "FY2026",
+   "value": 26614,
+   "unit": "INR crore",
+   "operatingIncome": 8051,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "同上",
+   "date": "2026-04-09"
+  },
+  {
+   "name": "Consumer Business",
+   "label": "Consumer Business",
+   "period": "FY2026",
+   "value": 42432,
+   "unit": "INR crore",
+   "operatingIncome": 12090,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "同上",
+   "date": "2026-04-09"
+  },
+  {
+   "name": "Communication, Media and Technology",
+   "label": "Communication, Media and Technology",
+   "period": "FY2026",
+   "value": 39474,
+   "unit": "INR crore",
+   "operatingIncome": 11473,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "同上",
+   "date": "2026-04-09"
+  },
+  {
+   "name": "Life Sciences and Healthcare",
+   "label": "Life Sciences and Healthcare",
+   "period": "FY2026",
+   "value": 27745,
+   "unit": "INR crore",
+   "operatingIncome": 7504,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "同上",
+   "date": "2026-04-09"
+  },
+  {
+   "name": "Others",
+   "label": "Others（區域市場與其他）",
+   "period": "FY2026",
+   "value": 27393,
+   "unit": "INR crore",
+   "operatingIncome": 6269,
+   "operatingIncomeBasis": "分部業績（segment result，未扣折舊攤銷）",
+   "source": "同上",
+   "date": "2026-04-09"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "value": 267021,
+  "unit": "INR crore",
+  "operatingIncome": 66838,
+  "source": "同上（營業利益為新聞稿口徑：例外項目前、財務成本前）",
+  "check": "六分部營收合計 267,021＝合併營收；分部業績合計 72,398＝營業利益 66,838＋折舊攤銷 5,560（差 0）"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部營收合計 − 合併營收",
+  "檢查：分部業績合計 −（營業利益＋折舊攤銷）",
+  "檢查：分部營收合計 − 公司揭露合併營收（歷史年度）",
+  "檢查：三情境分部營收合計 − 合併營收"
+ ]
+}

@@ -1,0 +1,81 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+sh_basic,272.847,M股,Verified,,,"10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 封面：2026-10-20 流通 272,847,468 股（ASR 已於 2026-05 結算，另收 7.5M 股）",,普通股流通股數（2026-10-20）,,tag;source
+prsu,0.356,M股,Verified,,,"10-K FY2025（SEC 0000029989-26-000006，申報 2026-02-20）https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm 股份獎酬附註：PRSU 356,057 單位；限制股 3,388,711 股已發行、含在流通股內，不重複計入",,未分配績效限制股單位 PRSU（2025-12-31）,,tag;source
+opt_n,8.828,M股,Verified,,,"10-K FY2025（SEC 0000029989-26-000006，申報 2026-02-20）https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm 股份獎酬附註：Options outstanding 8,828,208，加權履約價 75.82 美元",,"流通在外員工認股權（2025-12-31；含 IPG 轉換 86,000）",,tag;source
+opt_k,75.82,US$/股,Verified,,,10-K FY2025（SEC 0000029989-26-000006，申報 2026-02-20）https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm 股份獎酬附註,,認股權加權平均履約價,,tag;source
+cash,3796.4,US$M,Verified,,,"10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 資產負債表（2025-12-31 為 6,881.1；營運資金在第四季回流）",,現金及約當現金（2026-09-30；季節性低點）,,tag;source
+debt,10243.1,US$M,Verified,,,"10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm Note 6 Long-Term Debt, Gross 10,182.6（帳面 9,957.8，未攤銷折價 185.3 與發行成本 39.5）＋Short-term debt 60.5；依 DCF 標準規格 3a 用本金；Q3 簡報 Total Debt, Gross 10,243.1 相符",,"債務本金（2026-09-30；優先票據面額 10,182.6＋短期借款 60.5；不含營業租賃）",,tag;source
+nci,642.0,US$M,Verified,,,10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 資產負債表；自企業價值扣除,,非控制權益（375.1）＋可贖回非控制權益（266.9）（2026-09-30）,,tag;source
+dps,3.2,US$/股,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Dividends Declared Per Common Share 0.80（2025 Q3 為 0.70）,,每股股利（年；2026 Q3 宣告 0.80×4）,,tag;source
+beta_raw,0.69,—,Verified,0.6,1.0,Fox Business OMC 報價頁 Key Data Beta 0.69（頁面更新 2026-12-18；期間定義未載明；單一來源，規格要兩來源，StockAnalysis 被權限擋下、未取得第二來源）,,Beta（單一來源；Blume 調整後用）,,tag
+erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
+kd_sp,0.009,比例,Assumed,0.005,0.015,票面利率 0.8%–5.4%，美元 2033–2036 年新票據 5.0%–5.3%（10-Q Note 6，Verified）；以利差假設（BBB+ 級）,,稅前債務信用利差（相對 rf）,,tag
+g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）,,永續成長率,,tag
+ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC（新投資價值中性）,,RONIC 減 WACC 的利差,,tag
+tax,0.255,比例,Assumed,0.24,0.27,2026 前三季 GAAP 有效稅率 26.0%、調整後 25.7%（Q3 簡報 p.31）；Q3 單季 24.3% 含不確定稅務和解；基準 25.5%,,稅率（NOPAT 與損益）,,tag
+w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
+sbc_pct,0.0043,比例,Derived,,,"2026 前三季股票薪酬 83.3 ÷ 營收 19,228.2＝0.43%（10-Q 現金流量表；FY2025 100.8÷17,271.9＝0.58%）；低於 15%，G13 延伸期收斂不適用",,股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）,,tag
+c9_26,17621.4,US$M,Verified,,,"8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.14／p.16：Core Operations 17,621.4（合併報告 19,228.2 減處分與待售 1,606.8）",,2026 前三季核心業務營收（扣處分與待售）,,tag;source
+c9_25,16459.9,US$M,Interested-party,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.16 Prior period combined revenue from Core Operations（未依 S-X Article 11 編製）,,2025 前三季合併核心營收（OMC＋IPG 算術加總、扣處分與待售；2026 口徑）,,tag;source
+c4_25,6338.1,US$M,Interested-party,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.33 FOURTH QUARTER - 2025 Core Operations（未依 S-X Article 11 編製；同頁核心調整後 EBITA 率 16.5%）,,"2025 Q4 合併核心營收（OMC＋IPG 算術加總 7,228.5 減處分與待售 890.4；2026 口徑）",,tag;source
+g4q,0.06,比例,Assumed,0.03,0.09,"2026 Q1／Q2／Q3 核心有機成長 3.9%／6.1%／7.2%（Q3 簡報 p.3）、Q3 匯率 +0.1%；基準 6%；2025 Q4 合併核心營收 6,338.1 取自 Q3 2026 簡報 p.33",,2026 Q4 核心營收相對 2025 Q4 核心營收估計的成長,,tag
+dis9,1606.8,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.14,,2026 前三季已處分與待售業務營收,,tag;source
+dis4,300,US$M,Assumed,150,450,Q1／Q2／Q3 為 627.2／567.5／412.1（Q3 簡報 p.32、p.13），公司稱剩下少數處分近期完成；基準 300,,2026 Q4 已處分與待售業務營收（估計）,,tag
+dis_m,0.071,比例,Derived,0.04,0.1,"2026 前三季 113.3 ÷ 1,606.8＝7.1%（Q3 簡報 p.14）；FY2027 起為 0（假設全部完成處分）",,處分與待售業務調整後營業利益率,,tag
+tps_pct,0.22863,比例,Derived,,,"8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Detail of Operating Expenses：4,396.1 ÷ 19,228.2（FY2025 23.8%、FY2024 21.3%，10-K MD&A）",,第三方服務成本占營收（2026 前三季；自營媒體與製作的毛額部分）,,tag;source
+inc_pct,0.03372,比例,Derived,,,"8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Detail of Operating Expenses：648.3 ÷ 19,228.2",,第三方代墊費用占營收（2026 前三季；按成本轉嫁）,,tag;source
+sh_im,0.5237,比例,Derived,,,"8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.17：9,228.5 ÷ 17,621.4",,Integrated Media 占核心營收（2026 前三季）,,tag;source
+im_adv,2821.5,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.17,,Advertising 核心營收（2026 前三季）,,tag;source
+im_hea,1658.0,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.17,,Health 核心營收（2026 前三季）,,tag;source
+im_pr,2017.2,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.17,,Public Relations 核心營收（2026 前三季）,,tag;source
+im_exp,1896.2,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.17,,Experiential & Other 核心營收（2026 前三季）,,tag;source
+k_pm,0.1,比例,Assumed,0.05,0.2,"公司不揭露自營（principal）媒體的毛利；第三方服務成本 FY2023→FY2025 2,917.9→3,348.6→4,113.7（10-K，Verified）；加成為假設，決定媒體腿的利潤貢獻",,自營媒體與製作的毛利加成（毛額營收＝第三方服務成本 ×（1＋加成））,,tag
+hc26,120,千人,Interested-party,,,"10-K FY2025（SEC 0000029989-26-000006，申報 2026-02-20）https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm Item 1 Human Capital：約 120,000 人（含後來待售業務人員）",,員工數（2025-12-31，OMC＋IPG）,,tag;source
+hrs,1600,小時/年,Assumed,1400,1800,"公司不揭露；廣告代理業無利用率揭露，取低於 IT 服務（1,880×利用率）的值；只影響時薪與代理任務數（推論成本），不影響營收",,每人年可計費工時,,tag
+hg,0.01,比例/年,Assumed,0.0,0.02,OMC 薪資相關成本 FY2024 +3.2%、FY2025 +4.5%（10-K MD&A，含併購與匯率，Derived）；IPG 併入後公司整併人力，基準 1%,,AI 前人力服務量成長（不含併購）,,tag
+rg,0.02,比例/年,Assumed,0.0,0.03,代理費多為按投入工時與人力成本加成計價（10-K 收入認列：advisory and consulting services at an agreed-upon level of effort）；工資通膨轉嫁假設 2%,,AI 前每工時價格與組合成長（含工資轉嫁）,,tag
+gm,0.06,比例/年,Assumed,0.02,0.12,OMC 第三方服務成本 FY2024 +14.8%、FY2025 +22.8%（10-K，含 Flywheel 等併購與 IPG 一個月，Derived）；Integrated Media 為 2026 成長主力（10-Q MD&A）；基準 6% 不外推併購期高成長,,AI 前自營媒體與商務毛額成長,,tag
+a27,0.02,比例,Assumed,0.0,0.05,10-K 風險因子：客戶自建 AI 能力可能使服務吸引力下降（Verified 文字），無量化；起點取 unit_economics L_a 區間下緣,,AI 自動化工時占比 FY2027（相對 FY2026 基期的增量；情境共同）,,tag
+n27,0.01,比例,Assumed,0.0,0.03,公司未揭露 AI 營收；Omni 新一代 2026-01 推出（10-Q）、Acxiom 併入；起點為假設,,AI 新服務營收占 AI 前人力服務營收 FY2027（Omni、資料、AI 製作；情境共同）,,tag
+d27,0.01,比例,Assumed,0.0,0.03,WPP 2026 前三季 revenue less pass-through costs LFL −3.9%、Q3 WPP Creative −5.1%（6-K 2026-10-29，Verified）為同業侵蝕訊號；OMC 未揭露流失客戶金額,,客戶自製或改用平台 AI 工具流失的人力服務營收占比 FY2027（情境共同）,,tag
+u27,0.01,比例,Assumed,-0.02,0.03,Integrated Media 為 2026 有機成長主力（10-Q MD&A）；Meta Advantage+、Google PMax 等平台 AI 投放工具的分流未揭露；起點為假設,,AI 對自營媒體與商務毛額的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境共同）,,tag
+px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%,,每件推論成本逐年變動（FY2028 起）,,tag
+cs,0.6,比例,Assumed,0.3,1.0,"無揭露；2026 起合併綜效以人力為主（2026／2027／2028 人力相關 645／920／1,000，Q4 2025 簡報 p.5，Interested-party）；0.6＝省下的人力一部分被再培訓、工具與資料成本吃掉",,自動化工時省下的人力成本比例（相對人力成本全額）,,tag
+sal9,8894.9,US$M,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Detail of Operating Expenses（員工薪酬福利與外包人力）,,2026 前三季薪資與相關成本,,tag;source
+occ_pct,0.07962,比例,Derived,,,"8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm）：1,531.0 ÷ 19,228.2（FY2025 7.9%）",,辦公室與其他成本占營收（2026 前三季）,,tag;source
+sga_pct,0.02572,比例,Derived,,,"8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.31：494.5 ÷ 19,228.2",,銷售與一般管理費用占營收（不含整合與併購費用；2026 前三季）,,tag;source
+dep_pct,0.00752,比例,Derived,,,"8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.27：Depreciation and other 144.6 ÷ 19,228.2",,折舊與其他占營收（不含無形資產攤銷）,,tag;source
+am26,475.2,US$M,Derived,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm）：前三季 355.2、Q3 單季 120.1；第四季以 Q3 單季計,,FY2026 無形資產攤銷（前三季 355.2＋第四季約 120）,,tag;source
+am_run,440,US$M,Assumed,380,480,"取得的無形資產淨額 4,682.8（10-Q Note 4，Verified）；季攤銷約 113–120，逐年遞減",,FY2027 起每年無形資產攤銷,,tag
+occ_dr,0.0,百分點/年,Assumed,-0.002,0.002,規則：比率無證據時持平；不動產綜效另列在合併綜效,,辦公室與其他成本率逐年變動（FY2027 起）,,tag
+syn26,900,US$M,Interested-party,,,"8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.5：2026／2027／2028 綜效 900／1,300／1,500（人力 645／920／1,000、不動產 180／220／240、G&A／IT／採購 75／160／260）；Q3 2026 新聞稿稱 2026 年 900 達標在望",,合併成本綜效 2026 目標（年度）,,tag;source
+syn27,1300,US$M,Interested-party,,,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.5,,合併成本綜效 2027 目標,,tag;source
+syn28,1500,US$M,Interested-party,,,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.5,,合併成本綜效 2028 目標,,tag;source
+syn_r,0.75,比例,Assumed,0.5,1.0,公司稱邊實現綜效邊再投資（Q3 簡報 p.4：while reinvesting for future growth）；增量相對 2026 前三季成本率,,2026 之後綜效增量的實現比例（扣再投資）,,tag
+int9,275.7,US$M,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Non-GAAP 調節表,,2026 前三季重組與整合費用（重組 135.8＋整合 139.9；不含處分利得 72.5）,,tag;source
+int4,100,US$M,Assumed,50,200,公司估 2026／2027／2028 達成綜效的費用 250／100／50（Q4 2025 簡報 p.5，Interested-party），前三季已 275.7，超出目標；基準 Q4 再 100,,2026 Q4 重組與整合費用（估計）,,tag
+gain9,72.5,US$M,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） 損益表 Net gain on held for sale and dispositions (72.5),,2026 前三季處分與待售業務淨利益（營業利益內，抵減費用）,,tag;source
+occ9,1531.0,US$M,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） Detail of Operating Expenses,,2026 前三季辦公室與其他成本,,tag;source
+sga9,494.5,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.31：SG&A 634.4 減整合 139.9,,2026 前三季銷售與一般管理費用（不含整合費用 139.9）,,tag;source
+dep9,144.6,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.27,,2026 前三季折舊與其他（不含無形資產攤銷）,,tag;source
+rq4_24,4322.2,US$M,Verified,,,"10-K FY2025（SEC 0000029989-26-000006，申報 2026-02-20）https://www.sec.gov/Archives/edgar/data/29989/000002998926000006/omc-20251231.htm 季度資料；FY2024 15,689.1 減前三季 11,366.9",,OMC 單獨 2024 Q4 報告營收（季節比用）,,tag;source
+r9_cmb,19096.5,US$M,Interested-party,,,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.22（公司自編算術加總）,,OMC＋IPG 2025 前三季合併報告營收（季節比用）,,tag;source
+r4_cmb,7179.2,US$M,Interested-party,,,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.22（公司自編算術加總）,,OMC＋IPG 2024 Q4 合併報告營收（季節比用）,,tag;source
+om9_adj,0.1437,比例,Interested-party,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.31 調整後營業利益率,,2026 前三季調整後營業利益率（非 GAAP；FY2026 利益率參照高欄）,,tag;source
+int27,100,US$M,Interested-party,50,300,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.5：Estimated fees & costs to achieve 2027 為 100,,FY2027 重組與整合費用,,tag;source
+int28,50,US$M,Interested-party,0,200,8-K 2026-02-18 Q4 2025 法說簡報 Ex.99.2（SEC 0000029989-26-000002，a2025q4investorpresentat.htm） p.5：2028 為 50,,FY2028 重組與整合費用,,tag;source
+capex_pct,0.009,比例,Derived,0.007,0.012,"2026 前三季 172.8 ÷ 19,228.2＝0.90%；FY2025 0.87%（10-K）",,資本支出占營收,,tag
+wc_k,0.0,比例,Assumed,-0.1,0.1,"代理商應付媒體款大於應收（應付 18,148.8 對應收 13,223.6，2026-09-30）；年度營運資金變動 FY2023 −462.9、FY2024 −231.2、FY2025 +712.1（10-K，含 IPG 併入，Derived），方向不穩，基準 0",,營運資金增加占營收增量比例（負值＝流入）,,tag
+acq26,353.5,US$M,Derived,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.20：前三季 303.5（併購 7.1＋買回非控制權益 288.5＋或有對價 7.9）；第四季以 50 估,,FY2026 併購與買回非控制權益現金（前三季 303.5＋第四季 50）,,tag;source
+acq_run,250,US$M,Assumed,100,600,FY2023／FY2024 併購淨額 93.3／902.1（10-K；2024 含 Flywheel）、買回非控制權益 87.6／53.6；整合期以小型併購為主,,FY2027 起每年併購與買回非控制權益現金,,tag
+disp26,413.9,US$M,Verified,,,10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 現金流量表 Proceeds from assets held for sale and dispositions 413.9；待售資產 490.8 對待售負債 684.7，剩餘處分收現不大，第四季假設 0,,FY2026 處分業務收現（前三季 413.9；第四季假設 0）,,tag;source
+q_ocf,37.8,US$M,Verified,,,10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 現金流量表,,"2026 前三季營業現金流（含營運資金季節性流出 2,315.4）",,tag;source
+q_sbc,83.3,US$M,Verified,,,10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 現金流量表,,2026 前三季股票薪酬（現金流量表加回）,,tag;source
+q_capex,172.8,US$M,Verified,,,10-Q 2026 Q3（截至 2026-09-30；SEC 0000029989-26-000026，申報 2026-10-23）https://www.sec.gov/Archives/edgar/data/29989/000002998926000026/omc-20260930.htm 現金流量表,,2026 前三季資本支出,,tag;source
+q_acq,303.5,US$M,Verified,,,8-K 2026-10-22 Q3 2026 法說簡報 Ex.99.2（SEC 0000029989-26-000024，a2026q3investorpresentat.htm） p.20,,2026 前三季併購與買回非控制權益現金,,tag;source
+q_oth,-266.8,US$M,Verified,,,8-K 2026-10-22 Q3 2026 財報新聞稿 Ex.99.1（SEC 0000029989-26-000024，a2026q3earningsrelease.htm） 損益表,,2026 前三季業外淨額（利息淨額 −269.5＋權益法投資 2.7）,,tag;source
+oth26,-371.8,US$M,Derived,,,前三季見 q_oth；第四季以 Q3 利息淨額 −104.2 計（10-Q）,,FY2026 業外淨額（前三季 −266.8＋第四季約 −105）,,tag
+oth_net,-380,US$M,Assumed,-450,-300,"2026 Q3 利息淨額 −104.2（年化約 −417）；債務本金 10,243 加權票面約 3.7%（Derived）；現金季節性波動使利息收入不穩",,FY2027 起業外淨額（利息淨額＋權益法投資）,,tag
+nci_pct,0.031,比例,Derived,0.025,0.04,"2026 前三季 52.8 ÷ 1,698.8＝3.1%（10-Q）；FY2024 93.4÷1,574.0＝5.9%（OMC 單獨），併入 IPG 後下降",,非控制權益占淨利比例,,tag
+sh26,282.4,M股,Derived,,,Q1／Q2／Q3 299.2／281.0／275.4（Q3 簡報 p.30）＋Q4 約 274 的平均,,FY2026 加權稀釋股數（四季平均；僅 EPS 顯示）,,tag
+bb,0.02,比例/年,Assumed,0.0,0.04,50 億美元回購授權已用 32 億（10-Q Item 2），2026 另計畫 5–10 億（Q4 2025 簡報 p.6，Interested-party）；僅影響 EPS 顯示,,FY2027 起每年股數淨減少（僅 EPS 顯示）,,tag
