@@ -1,0 +1,2340 @@
+[
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 29.02,
+  "source": "Yahoo Finance 日線 KGX.DE（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+ },
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 52.2552910865191,
+  "source": "Val!B11"
+ },
+ {
+  "page": "KION",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 52.1503254180322,
+  "source": "Val!B12"
+ },
+ {
+  "page": "KION",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 52.3602567550061,
+  "source": "Val!B13"
+ },
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 29.200001,
+  "source": "In!E48"
+ },
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "強力買進",
+  "source": "Val!B17"
+ },
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "強力買進",
+  "source": "Val!B21"
+ },
+ {
+  "page": "KION",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B20"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 70.8172332054608,
+  "source": "Val!B9"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 52.4643799160529,
+  "source": "Val!C9"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 33.27517130851,
+  "source": "Val!D9"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 74.9254313864808,
+  "source": "Val!B4"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 52.2209716566707,
+  "source": "Val!C4"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 29.2339269723065,
+  "source": "Val!D4"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 66.7090350244408,
+  "source": "Val!B7"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 52.7077881754351,
+  "source": "Val!C7"
+ },
+ {
+  "page": "KION",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 37.3164156447135,
+  "source": "Val!D7"
+ },
+ {
+  "page": "KION",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": 0.8006647514307064,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "KION",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": -0.006164417597109062,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "KION",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：KION 的盈餘七成靠堆高機（ITS）循環，三成來自 Dematic 倉儲自動化（IAS）；股價取決於 IAS 訂單減速是否傳導到營收、IAS 利潤率能否站穩 7% 以上，以及 ITS 利潤率能否回到 9% 以上；市場把它當堆高機公司定價，倉儲自動化的成長只獲得部分估值",
+  "source": "README!A3"
+ },
+ {
+  "page": "KION",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：IAS 季度訂單連兩季年減超過 10% 且營收年增掉到個位數以下；ITS 調整後 EBIT 率跌破 8%；FY2026 全年指引再下修；自由現金流低於 3 億歐元",
+  "source": "README!A6"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023",
+  "value": 11.4337,
+  "source": "PL!C9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024",
+  "value": 11.5032,
+  "source": "PL!D9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025",
+  "value": 11.2972,
+  "source": "PL!E9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 11.56,
+  "source": "PL!F9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 12.296,
+  "source": "PL!G9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 13.0265814072733,
+  "source": "PL!H9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 13.8106395966253,
+  "source": "PL!I9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 14.6527941572708,
+  "source": "PL!J9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 15.5581031557974,
+  "source": "PL!K9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 16.5321066216737,
+  "source": "PL!L9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023",
+  "value": 11.4337,
+  "source": "PL!C49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024",
+  "value": 11.5032,
+  "source": "PL!D49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025",
+  "value": 11.2972,
+  "source": "PL!E49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 11.56,
+  "source": "PL!F49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 11.928,
+  "source": "PL!G49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 12.4662434350671,
+  "source": "PL!H49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 13.0349208953114,
+  "source": "PL!I49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 13.636084388746,
+  "source": "PL!J49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 14.2719382876564,
+  "source": "PL!K49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 14.9448511387423,
+  "source": "PL!L49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023",
+  "value": 11.4337,
+  "source": "PL!C89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024",
+  "value": 11.5032,
+  "source": "PL!D89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025",
+  "value": 11.2972,
+  "source": "PL!E89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 11.56,
+  "source": "PL!F89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 11.178,
+  "source": "PL!G89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 11.4316585344936,
+  "source": "PL!H89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 11.6954008464548,
+  "source": "PL!I89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 11.9697303796729,
+  "source": "PL!J89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 12.2551770894491,
+  "source": "PL!K89"
+ },
+ {
+  "page": "KION",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 12.552298853409,
+  "source": "PL!L89"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 0.6606,
+  "source": "PL!C61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 0.7778,
+  "source": "PL!D61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 0.5009,
+  "source": "PL!E61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 0.725,
+  "source": "PL!F61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 0.79682,
+  "source": "PL!G61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 0.853414923166698,
+  "source": "PL!H61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 0.913719581148357,
+  "source": "PL!I61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 0.962799858575954,
+  "source": "PL!J61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 1.01460170687683,
+  "source": "PL!K61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 1.06930636076735,
+  "source": "PL!L61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 0.3603,
+  "source": "PL!D68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": 0.2301,
+  "source": "PL!E68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 0.4164,
+  "source": "PL!F68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 0.4681104,
+  "source": "PL!G68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 0.508858744680023,
+  "source": "PL!H68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 0.552278098426817,
+  "source": "PL!I68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 0.587615898174687,
+  "source": "PL!J68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 0.624913228951318,
+  "source": "PL!K68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 0.664300579752493,
+  "source": "PL!L68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2023",
+  "value": 2.33,
+  "source": "PL!C72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": 2.75,
+  "source": "PL!D72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": 1.75,
+  "source": "PL!E72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 3.17620137299771,
+  "source": "PL!F72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 3.57063615560641,
+  "source": "PL!G72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 3.88145495560658,
+  "source": "PL!H72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 4.21264758525414,
+  "source": "PL!I72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 4.48219601963911,
+  "source": "PL!J72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 4.76669129634873,
+  "source": "PL!K72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 5.06712875478637,
+  "source": "PL!L72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.268925168648724,
+  "source": "PL!D58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.261144354353291,
+  "source": "PL!E58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.265,
+  "source": "PL!F58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.265,
+  "source": "PL!G58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.265,
+  "source": "PL!H58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.265,
+  "source": "PL!I58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.265,
+  "source": "PL!J58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.265,
+  "source": "PL!K58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.265,
+  "source": "PL!L58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0577765727629726,
+  "source": "PL!C62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0676159677307184,
+  "source": "PL!D62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0443384201395036,
+  "source": "PL!E62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0627162629757785,
+  "source": "PL!F62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0668024815560027,
+  "source": "PL!G62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0684580665869297,
+  "source": "PL!H62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0700978232615908,
+  "source": "PL!I62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0706067688588492,
+  "source": "PL!J62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0710906736301084,
+  "source": "PL!K62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.0715501513424468,
+  "source": "PL!L62"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：IAS 營收 FY2026（33.5–34.5 億歐元中點）（低）",
+  "value": 51.8922520460847,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：IAS 營收 FY2026（33.5–34.5 億歐元中點）（低）",
+  "value": -0.00694741207800986,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：IAS 營收 FY2026（33.5–34.5 億歐元中點）（高）",
+  "value": 52.618482928855,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：IAS 營收 FY2026（33.5–34.5 億歐元中點）（高）",
+  "value": 0.00695033622020325,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：ITS 營收 FY2026（81–83 億歐元中點）（低）",
+  "value": 51.7443010849373,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：ITS 營收 FY2026（81–83 億歐元中點）（低）",
+  "value": -0.00977872270840008,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：ITS 營收 FY2026（81–83 億歐元中點）（高）",
+  "value": 52.7659573024969,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：ITS 營收 FY2026（81–83 億歐元中點）（高）",
+  "value": 0.00977252648219462,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司本部與內部抵銷營收（FY2026 起維持）（低）",
+  "value": 52.2544147913071,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司本部與內部抵銷營收（FY2026 起維持）（低）",
+  "value": -1.67695020691916e-05,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司本部與內部抵銷營收（FY2026 起維持）（高）",
+  "value": 52.2561673817312,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司本部與內部抵銷營收（FY2026 起維持）（高）",
+  "value": 1.676950207119e-05,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：IAS 調整後 EBIT FY2026（2.30–2.50 億歐元中點）（低）",
+  "value": 52.6116426742152,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：IAS 調整後 EBIT FY2026（2.30–2.50 億歐元中點）（低）",
+  "value": 0.00681943551144104,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：IAS 調整後 EBIT FY2026（2.30–2.50 億歐元中點）（高）",
+  "value": 51.8979181739296,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：IAS 調整後 EBIT FY2026（2.30–2.50 億歐元中點）（高）",
+  "value": -0.00683898042014164,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：ITS 調整後 EBIT FY2026（6.90–7.40 億歐元中點）（低）",
+  "value": 53.5255693176551,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：ITS 調整後 EBIT FY2026（6.90–7.40 億歐元中點）（低）",
+  "value": 0.0243090834387048,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：ITS 調整後 EBIT FY2026（6.90–7.40 億歐元中點）（高）",
+  "value": 50.9826547154179,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：ITS 調整後 EBIT FY2026（6.90–7.40 億歐元中點）（高）",
+  "value": -0.0243542107342603,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司本部調整後 EBIT（＝集團指引中點 8.45 − IAS − ITS；FY2026 起維持）（",
+  "value": 50.9988435536121,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司本部調整後 EBIT（＝集團指引中點 8.45 − IAS − ITS；FY2026 起維持）（",
+  "value": -0.024044407882576,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司本部調整後 EBIT（＝集團指引中點 8.45 − IAS − ITS；FY2026 起維持）（",
+  "value": 53.5082389961528,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司本部調整後 EBIT（＝集團指引中點 8.45 − IAS − ITS；FY2026 起維持）（",
+  "value": 0.0239774362285954,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）（低）",
+  "value": 52.2552910865191,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）（低）",
+  "value": 0.0,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）（高）",
+  "value": 52.2552910865191,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整後 EBIT → EBIT 的調整項 FY2026（購買價格分攤攤銷＋非經常項目）（高）",
+  "value": 0.0,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：調整項 FY2027 起（購買價格分攤攤銷為主）（低）",
+  "value": 54.4788986544317,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整項 FY2027 起（購買價格分攤攤銷為主）（低）",
+  "value": 0.042552773540788,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：調整項 FY2027 起（購買價格分攤攤銷為主）（高）",
+  "value": 50.0316835186066,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：調整項 FY2027 起（購買價格分攤攤銷為主）（高）",
+  "value": -0.042552773540786,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：自由現金流 FY2026（4.0–5.0 億歐元中點；股權口徑，利息後）（低）",
+  "value": 52.0447203328515,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：自由現金流 FY2026（4.0–5.0 億歐元中點；股權口徑，利息後）（低）",
+  "value": -0.00402965420896728,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：公司指引：自由現金流 FY2026（4.0–5.0 億歐元中點；股權口徑，利息後）（高）",
+  "value": 52.4658618401868,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司指引：自由現金流 FY2026（4.0–5.0 億歐元中點；股權口徑，利息後）（高）",
+  "value": 0.00402965420896906,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：IAS 營收年增 FY2027（低）",
+  "value": 51.4281345665445,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：IAS 營收年增 FY2027（低）",
+  "value": -0.0158291438584675,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：IAS 營收年增 FY2027（高）",
+  "value": 53.0849031697686,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：IAS 營收年增 FY2027（高）",
+  "value": 0.0158761355261787,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：市場年增，用於 IAS FY2028 起（讀線模型 AS/RS 市場 2026→2032 ",
+  "value": 51.4914235730702,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：市場年增，用於 IAS FY2028 起（讀線模型 AS/RS 市場 2026→2032 ",
+  "value": -0.0146179936532008,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：市場年增，用於 IAS FY2028 起（讀線模型 AS/RS 市場 2026→2032 ",
+  "value": 52.9318668816524,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：市場年增，用於 IAS FY2028 起（讀線模型 AS/RS 市場 2026→2032 ",
+  "value": 0.0129475079186352,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：IAS 相對市場成長的差（FY2028 起；正＝增加市占）（低）",
+  "value": 50.535984091695,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IAS 相對市場成長的差（FY2028 起；正＝增加市占）（低）",
+  "value": -0.0329020652086206,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：IAS 相對市場成長的差（FY2028 起；正＝增加市占）（高）",
+  "value": 54.1075625971838,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：IAS 相對市場成長的差（FY2028 起；正＝增加市占）（高）",
+  "value": 0.0354465829612909,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：IAS 調整後 EBIT 率 FY2029 目標（低）",
+  "value": 50.5807734894798,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：IAS 調整後 EBIT 率 FY2029 目標（低）",
+  "value": -0.0320449386506487,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：IAS 調整後 EBIT 率 FY2029 目標（高）",
+  "value": 54.7787297932912,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：IAS 調整後 EBIT 率 FY2029 目標（高）",
+  "value": 0.0482905875042212,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 營收年增 FY2027（低）",
+  "value": 51.3469741270405,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 營收年增 FY2027（低）",
+  "value": -0.0173822964257285,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 營收年增 FY2027（高）",
+  "value": 52.7080432202466,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 營收年增 FY2027（高）",
+  "value": 0.00866423522505833,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 營收年增 FY2028 起（低）",
+  "value": 51.0729876679511,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 營收年增 FY2028 起（低）",
+  "value": -0.0226255254536898,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 營收年增 FY2028 起（高）",
+  "value": 53.5100415855672,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 營收年增 FY2028 起（高）",
+  "value": 0.024011932054318,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 調整後 EBIT 率 FY2029 目標（低）",
+  "value": 51.0767890217574,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 調整後 EBIT 率 FY2029 目標（低）",
+  "value": -0.0225527796373856,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：ITS 調整後 EBIT 率 FY2029 目標（高）",
+  "value": 55.7717469099616,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：ITS 調整後 EBIT 率 FY2029 目標（高）",
+  "value": 0.0672937754307081,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：毛利率 FY2026 起（營業費用由毛利與營業利益倒推）（低）",
+  "value": 52.2552910865191,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：毛利率 FY2026 起（營業費用由毛利與營業利益倒推）（低）",
+  "value": 0.0,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：情境 B：毛利率 FY2026 起（營業費用由毛利與營業利益倒推）（高）",
+  "value": 52.2552910865191,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B：毛利率 FY2026 起（營業費用由毛利與營業利益倒推）（高）",
+  "value": 0.0,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：淨財務費用 FY2026 起（負值）（低）",
+  "value": 51.5094056225839,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：淨財務費用 FY2026 起（負值）（低）",
+  "value": -0.0142738744426902,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：淨財務費用 FY2026 起（負值）（高）",
+  "value": 53.0011765504544,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：淨財務費用 FY2026 起（負值）（高）",
+  "value": 0.014273874442692,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 54.6166685794511,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.0451892515347827,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 49.0756914799065,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.0608474192852191,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益損益 FY2026 起（低）",
+  "value": 52.4624814931678,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益損益 FY2026 起（低）",
+  "value": 0.00396496512297007,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益損益 FY2026 起（高）",
+  "value": 52.0481006798705,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益損益 FY2026 起（高）",
+  "value": -0.00396496512296818,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占前一年歸屬母公司淨利）FY2027 起（低）",
+  "value": 52.2552910865191,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占前一年歸屬母公司淨利）FY2027 起（低）",
+  "value": 0.0,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：配息率（占前一年歸屬母公司淨利）FY2027 起（高）",
+  "value": 52.2552910865191,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：配息率（占前一年歸屬母公司淨利）FY2027 起（高）",
+  "value": 0.0,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（含租賃事業資產投資）÷ 營收（低）",
+  "value": 53.3009037169518,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（含租賃事業資產投資）÷ 營收（低）",
+  "value": 0.020009698705945,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：資本支出（含租賃事業資產投資）÷ 營收（高）",
+  "value": 50.6868721408701,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出（含租賃事業資產投資）÷ 營收（高）",
+  "value": -0.0300145480589166,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收（低）",
+  "value": 52.3943970651107,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收（低）",
+  "value": 0.00266204580817053,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收（高）",
+  "value": 52.0859275825258,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收（高）",
+  "value": -0.00324107856777389,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益價值（評價日；未取得帳面）（低）",
+  "value": 52.4237476894532,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益價值（評價日；未取得帳面）（低）",
+  "value": 0.00322372336717414,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益價值（評價日；未取得帳面）（高）",
+  "value": 51.918377880651,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益價值（評價日；未取得帳面）（高）",
+  "value": -0.0064474467343465,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（低）",
+  "value": 56.9149829487858,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（低）",
+  "value": 0.0891716755448102,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（高）",
+  "value": 48.5611697687367,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（高）",
+  "value": -0.0706937276775675,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整後）（低）",
+  "value": 56.2950011996086,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整後）（低）",
+  "value": 0.0773071975888708,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：β（Blume 調整後）（高）",
+  "value": 48.961881860904,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（Blume 調整後）（高）",
+  "value": -0.063025373261479,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 52.0227951209098,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.00444923300157984,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 52.3250398762019,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.00133476990047399,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 57.0704593902802,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.092146999923675,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（低）",
+  "value": 57.3302423681601,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（低）",
+  "value": 0.0971184195154209,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整（只用於 Sens ±1pt）（高）",
+  "value": 48.266771682189,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整（只用於 Sens ±1pt）（高）",
+  "value": -0.0763275703072117,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable：同業前瞻本益比）（低）",
+  "value": 52.2972773539139,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable：同業前瞻本益比）（低）",
+  "value": 0.000803483561603091,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（其餘為 Comparable：同業前瞻本益比）（高）",
+  "value": 52.2133048191244,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（其餘為 Comparable：同業前瞻本益比）（高）",
+  "value": -0.000803483561601093,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：ITS（堆高機與服務）適用前瞻 P/E（低）",
+  "value": 50.2483997294819,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ITS（堆高機與服務）適用前瞻 P/E（低）",
+  "value": -0.0384055148351271,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：ITS（堆高機與服務）適用前瞻 P/E（高）",
+  "value": 57.6070013719518,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ITS（堆高機與服務）適用前瞻 P/E（高）",
+  "value": 0.102414706227009,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 70.8172332054608,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.355216509811584,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 52.4643799160529,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": 0.00400129489638879,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 33.27517130851,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.363219099604358,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "KION",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 62.6263678903757,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "KION",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.198469410239917,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "KION",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 8.127403279226433,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.09,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B ITS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）；網格線性內插",
+  "source": "Recon!E15"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": "區間 0.03～0.12 內無解",
+  "source": "Recon!C15"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 0.09,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "情境 B ITS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）；網格線性內插",
+  "source": "Recon!E16"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": 0.0545697099467361,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.075,
+  "source": "Recon!D17"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B IAS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）；網格線性內插",
+  "source": "Recon!E17"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": "區間 0.0～0.13 內無解",
+  "source": "Recon!C17"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 0.075,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "情境 B IAS 調整後 EBIT 率 FY2029 目標（整本重算；情境 A／C 不動）；網格線性內插",
+  "source": "Recon!E18"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": 0.0239902356068844,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 8.0,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "ITS 適用前瞻 P/E（整本重算）；網格線性內插",
+  "source": "Recon!E19"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": "區間 3～16 內無解",
+  "source": "Recon!C19"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 8.0,
+  "source": "Recon!D20"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "ITS 適用前瞻 P/E（整本重算）；網格線性內插",
+  "source": "Recon!E20"
+ },
+ {
+  "page": "KION",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": "區間 3～16 內無解",
+  "source": "Recon!C20"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 11.4337,
+  "source": "PL!C49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 11.5032,
+  "source": "PL!D49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 11.2972,
+  "source": "PL!E49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 11.56,
+  "source": "PL!F49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 11.928,
+  "source": "PL!G49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 12.4662434350671,
+  "source": "PL!H49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 13.0349208953114,
+  "source": "PL!I49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 13.636084388746,
+  "source": "PL!J49"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.268925168648724,
+  "source": "PL!D58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.261144354353291,
+  "source": "PL!E58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.265,
+  "source": "PL!F58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.265,
+  "source": "PL!G58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.265,
+  "source": "PL!H58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.265,
+  "source": "PL!I58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.265,
+  "source": "PL!J58"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 0.6606,
+  "source": "PL!C61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 0.7778,
+  "source": "PL!D61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 0.5009,
+  "source": "PL!E61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 0.725,
+  "source": "PL!F61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 0.79682,
+  "source": "PL!G61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 0.853414923166698,
+  "source": "PL!H61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 0.913719581148357,
+  "source": "PL!I61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 0.962799858575954,
+  "source": "PL!J61"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0577765727629726,
+  "source": "PL!C62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0676159677307184,
+  "source": "PL!D62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.0443384201395036,
+  "source": "PL!E62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.0627162629757785,
+  "source": "PL!F62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0668024815560027,
+  "source": "PL!G62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.0684580665869297,
+  "source": "PL!H62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.0700978232615908,
+  "source": "PL!I62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0706067688588492,
+  "source": "PL!J62"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024",
+  "value": 0.3603,
+  "source": "PL!D68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025",
+  "value": 0.2301,
+  "source": "PL!E68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 0.4164,
+  "source": "PL!F68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 0.4681104,
+  "source": "PL!G68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 0.508858744680023,
+  "source": "PL!H68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 0.552278098426817,
+  "source": "PL!I68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 0.587615898174687,
+  "source": "PL!J68"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2023",
+  "value": 2.33,
+  "source": "PL!C72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2024",
+  "value": 2.75,
+  "source": "PL!D72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2025",
+  "value": 1.75,
+  "source": "PL!E72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2026",
+  "value": 3.17620137299771,
+  "source": "PL!F72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2027",
+  "value": 3.57063615560641,
+  "source": "PL!G72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2028",
+  "value": 3.88145495560658,
+  "source": "PL!H72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2029",
+  "value": 4.21264758525414,
+  "source": "PL!I72"
+ },
+ {
+  "page": "KION",
+  "fig": "表5",
+  "label": "EPS（歐元） FY2030",
+  "value": 4.48219601963911,
+  "source": "PL!J72"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2024",
+  "value": 2.943,
+  "source": "PL!D46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2025",
+  "value": 3.071,
+  "source": "PL!E46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2026",
+  "value": 3.4,
+  "source": "PL!F46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2027",
+  "value": 3.604,
+  "source": "PL!G46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2028",
+  "value": 3.8913234350671,
+  "source": "PL!H46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2029",
+  "value": 4.20155329531143,
+  "source": "PL!I46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "IAS FY2030",
+  "value": 4.53651576074605,
+  "source": "PL!J46"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2024",
+  "value": 8.609,
+  "source": "PL!D47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2025",
+  "value": 8.272,
+  "source": "PL!E47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2026",
+  "value": 8.2,
+  "source": "PL!F47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2027",
+  "value": 8.364,
+  "source": "PL!G47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2028",
+  "value": 8.61492,
+  "source": "PL!H47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2029",
+  "value": 8.8733676,
+  "source": "PL!I47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "ITS FY2030",
+  "value": 9.139568628,
+  "source": "PL!J47"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2024",
+  "value": -0.0488,
+  "source": "PL!D48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2025",
+  "value": -0.0457999999999998,
+  "source": "PL!E48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2026",
+  "value": -0.04,
+  "source": "PL!F48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2027",
+  "value": -0.04,
+  "source": "PL!G48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2028",
+  "value": -0.04,
+  "source": "PL!H48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2029",
+  "value": -0.04,
+  "source": "PL!I48"
+ },
+ {
+  "page": "KION",
+  "fig": "圖6",
+  "label": "公司本部與抵銷 FY2030",
+  "value": -0.04,
+  "source": "PL!J48"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 集團指引中點（11.45–11.75） 模型",
+  "value": 11.56,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 集團指引中點（11.45–11.75） 對照",
+  "value": 11.6,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 集團指引中點（11.45–11.75） 說明",
+  "value": "模型為 IAS＋ITS 指引中點＋本部抵銷；公司指引（Interested-party）",
+  "source": "Recon!E3"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBIT vs 集團指引中點（0.815–0.875） 模型",
+  "value": 0.845,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBIT vs 集團指引中點（0.815–0.875） 對照",
+  "value": 0.845,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 調整後 EBIT vs 集團指引中點（0.815–0.875） 說明",
+  "value": "本部＝指引中點倒推，故應相等",
+  "source": "Recon!E4"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 IAS 營收：模型 − 前三季 → 隱含第 4 季 模型",
+  "value": 0.881,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 IAS 營收：模型 − 前三季 → 隱含第 4 季 對照",
+  "value": 0.839666666666667,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 IAS 營收：模型 − 前三季 → 隱含第 4 季 說明",
+  "value": "對照：前三季平均每季；第 4 季隱含值應在其附近",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 EPS（模型）vs 前三季 EPS 2.30 模型",
+  "value": 3.17620137299771,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 EPS（模型）vs 前三季 EPS 2.30 對照",
+  "value": 2.3,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 EPS（模型）vs 前三季 EPS 2.30 說明",
+  "value": "全年應高於前三季；第 4 季隱含 EPS 為差額",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 股權口徑自由現金流（模型 FCFF＋稅後淨利息）vs 指引中點 0.45 模型",
+  "value": 0.418676570477641,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 股權口徑自由現金流（模型 FCFF＋稅後淨利息）vs 指引中點 0.45 對照",
+  "value": 0.45,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "FY2026 股權口徑自由現金流（模型 FCFF＋稅後淨利息）vs 指引中點 0.45 說明",
+  "value": "資本支出比率校準的結果；落在指引 0.40–0.50 內才合理",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "加權目標價 vs 現價 模型",
+  "value": 52.2552910865191,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "加權目標價 vs 現價 對照",
+  "value": 29.200001,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "KION",
+  "fig": "表8",
+  "label": "加權目標價 vs 現價 說明",
+  "value": "現價 2026-11-20；收盤檔 2026-11-18 為 31.53",
+  "source": "Recon!E10"
+ },
+ {
+  "page": "KION",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 51.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]

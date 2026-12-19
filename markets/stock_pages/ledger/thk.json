@@ -1,0 +1,2270 @@
+[
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 4949.0,
+  "source": "Yahoo Finance 日線 6481.T（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+ },
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 8332.16887851949,
+  "source": "Val!B9"
+ },
+ {
+  "page": "THK",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 8705.72871459567,
+  "source": "Val!B10"
+ },
+ {
+  "page": "THK",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 7958.60904244331,
+  "source": "Val!B11"
+ },
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 4249.0,
+  "source": "In!E74"
+ },
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "強力買進",
+  "source": "Val!B15"
+ },
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "強力買進",
+  "source": "Val!B19"
+ },
+ {
+  "page": "THK",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B18"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 12346.9209288757,
+  "source": "Val!B7"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 8406.67305331343,
+  "source": "Val!C7"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 4168.40847857539,
+  "source": "Val!D7"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 13640.8949717028,
+  "source": "Val!B4"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 8495.17272355808,
+  "source": "Val!C4"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 4191.67443956373,
+  "source": "Val!D4"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 11052.9468860487,
+  "source": "Val!B5"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 8318.17338306877,
+  "source": "Val!C5"
+ },
+ {
+  "page": "THK",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 4145.14251758706,
+  "source": "Val!D5"
+ },
+ {
+  "page": "THK",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": 0.6836065626428549,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "THK",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.1647446457990116,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "THK",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：THK 是線性導軌（LM Guide）與滾珠絲杠的全球龍頭，轉讓汽車事業後成為純產業機器零件公司；股價由產業機器循環（工具機、半導體與電子設備、機器人）帶動的營收與營業槓桿決定，人形機器人線性關節是小型選擇權",
+  "source": "README!A3"
+ },
+ {
+  "page": "THK",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：日本單體受注連兩季低於營收（受注 ÷ 營收 < 1）；電子產業受注 YoY 轉負；季度毛利率跌破 30%；FY2027 公司指引營收低於 FY2026 實績",
+  "source": "README!A6"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023",
+  "value": 351.939,
+  "source": "PL!C12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024",
+  "value": 222.737,
+  "source": "PL!D12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025",
+  "value": 240.444,
+  "source": "PL!E12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 320.0,
+  "source": "PL!F12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 392.393678630391,
+  "source": "PL!G12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 428.528438643504,
+  "source": "PL!H12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 464.821795314785,
+  "source": "PL!I12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 515.0062000293,
+  "source": "PL!J12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 552.591382663274,
+  "source": "PL!K12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 599.351241403731,
+  "source": "PL!L12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023",
+  "value": 351.939,
+  "source": "PL!C56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024",
+  "value": 222.737,
+  "source": "PL!D56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025",
+  "value": 240.444,
+  "source": "PL!E56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 320.0,
+  "source": "PL!F56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 358.755580775107,
+  "source": "PL!G56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 373.810947350663,
+  "source": "PL!H56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 390.082674844213,
+  "source": "PL!I56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 408.063220079679,
+  "source": "PL!J56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 422.477398620724,
+  "source": "PL!K56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 438.349847862543,
+  "source": "PL!L56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023",
+  "value": 351.939,
+  "source": "PL!C100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024",
+  "value": 222.737,
+  "source": "PL!D100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025",
+  "value": 240.444,
+  "source": "PL!E100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 320.0,
+  "source": "PL!F100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 320.022425494934,
+  "source": "PL!G100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 288.05700769208,
+  "source": "PL!H100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 296.748689138163,
+  "source": "PL!I100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 305.723398592988,
+  "source": "PL!J100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 311.871405726118,
+  "source": "PL!K100"
+ },
+ {
+  "page": "THK",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 318.149150646868,
+  "source": "PL!L100"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 23.707,
+  "source": "PL!C66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 15.923,
+  "source": "PL!D66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 14.436,
+  "source": "PL!E66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 52.0,
+  "source": "PL!F66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 65.3403975699313,
+  "source": "PL!G66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 70.5227370333609,
+  "source": "PL!H66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 76.1237707315314,
+  "source": "PL!I66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 82.3130115368019,
+  "source": "PL!J66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 87.2746420564774,
+  "source": "PL!K66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 92.7382366939349,
+  "source": "PL!L66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 18.398,
+  "source": "PL!C74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 10.439,
+  "source": "PL!D74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": -69.891,
+  "source": "PL!E74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 58.8,
+  "source": "PL!F74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 46.9010862503505,
+  "source": "PL!G74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 50.6323706640198,
+  "source": "PL!H74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 54.6651149267026,
+  "source": "PL!I74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 59.1213683064973,
+  "source": "PL!J74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 62.6937422806637,
+  "source": "PL!K74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 66.6275304196331,
+  "source": "PL!L74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": 88.3,
+  "source": "PL!D78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": 89.85,
+  "source": "PL!E78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 384.126071428571,
+  "source": "PL!F78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 418.488954992506,
+  "source": "PL!G78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 451.782454992085,
+  "source": "PL!H78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 487.765820563485,
+  "source": "PL!I78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 527.528072766721,
+  "source": "PL!J78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 559.403646891193,
+  "source": "PL!K78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 594.504046883036,
+  "source": "PL!L78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.231943603863169,
+  "source": "PL!C62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.306410699614343,
+  "source": "PL!D62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.293186771140058,
+  "source": "PL!E62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.3475,
+  "source": "PL!F62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.353171460179928,
+  "source": "PL!G62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.355057495990773,
+  "source": "PL!H62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.356932206725896,
+  "source": "PL!I62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.358829908765804,
+  "source": "PL!J62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.360234559162579,
+  "source": "PL!K62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.361674447745518,
+  "source": "PL!L62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0673611051915247,
+  "source": "PL!C67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.071487898283626,
+  "source": "PL!D67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.060038927983231,
+  "source": "PL!E67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.1625,
+  "source": "PL!F67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.182130679134693,
+  "source": "PL!G67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.188658832849016,
+  "source": "PL!H67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.195147786970885,
+  "source": "PL!I67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.201716321114972,
+  "source": "PL!J67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.20657825091095,
+  "source": "PL!K67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.211562150976303,
+  "source": "PL!L67"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對公司指引（低）",
+  "value": 8172.65617705063,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對公司指引（低）",
+  "value": -0.01914419928286459,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：FY2026 實績相對公司指引（高）",
+  "value": 8491.68157998836,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2026 實績相對公司指引（高）",
+  "value": 0.01914419928286604,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2027（情境 B）（低）",
+  "value": 7880.32432928324,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2027（情境 B）（低）",
+  "value": -0.05422892356408116,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2027（情境 B）（高）",
+  "value": 8848.56264907521,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2027（情境 B）（高）",
+  "value": 0.06197591264466507,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2028（情境 B）（低）",
+  "value": 7790.22679633367,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2028（情境 B）（低）",
+  "value": -0.06504213849805152,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2028（情境 B）（高）",
+  "value": 8603.1399196124,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2028（情境 B）（高）",
+  "value": 0.03252106924902587,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2029–30（情境 B）（低）",
+  "value": 8218.45693025924,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2029–30（情境 B）（低）",
+  "value": -0.01364734079663221,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2029–30（情境 B）（高）",
+  "value": 8448.02358405974,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2029–30（情境 B）（高）",
+  "value": 0.01390450760532791,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2031–32（情境 B）（低）",
+  "value": 8281.05428907904,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2031–32（情境 B）（低）",
+  "value": -0.006134607949704884,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：核心營收年增 FY2031–32（情境 B）（高）",
+  "value": 8383.7666061971,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：核心營收年增 FY2031–32（情境 B）（高）",
+  "value": 0.006192592640630545,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：人形線性關節份額（情境 B）（低）",
+  "value": 8271.06936425652,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形線性關節份額（情境 B）（低）",
+  "value": -0.007332966380516504,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：人形線性關節份額（情境 B）（高）",
+  "value": 8454.36790704545,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形線性關節份額（情境 B）（高）",
+  "value": 0.01466593276103545,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：人形營收爬坡 FY2027（低）",
+  "value": 8314.33779628143,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形營收爬坡 FY2027（低）",
+  "value": -0.002140028904602298,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：人形營收爬坡 FY2027（高）",
+  "value": 8349.99996075756,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形營收爬坡 FY2027（高）",
+  "value": 0.00214002890460363,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：美元兌日圓（低）",
+  "value": 8285.86345899501,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌日圓（低）",
+  "value": -0.005557426907639273,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：美元兌日圓（高）",
+  "value": 8351.71303169763,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：美元兌日圓（高）",
+  "value": 0.002345626146455837,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：邊際毛利率（低）",
+  "value": 7474.62768588112,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：邊際毛利率（低）",
+  "value": -0.1029193245049472,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：邊際毛利率（高）",
+  "value": 9189.71007115787,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：邊際毛利率（高）",
+  "value": 0.1029193245049485,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（低）",
+  "value": 7887.68614792121,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（低）",
+  "value": -0.05334538186619875,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：毛利率調整（情境 B）（高）",
+  "value": 8554.41024381863,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：毛利率調整（情境 B）（高）",
+  "value": 0.02667269093309943,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：銷管費用彈性（低）",
+  "value": 8491.61794402569,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷管費用彈性（低）",
+  "value": 0.0191365619001389,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：銷管費用彈性（高）",
+  "value": 7853.8216820009,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：銷管費用彈性（高）",
+  "value": -0.05740968570041571,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：其他營業損益淨額（低）",
+  "value": 8130.94463087577,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他營業損益淨額（低）",
+  "value": -0.02415028434702993,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：其他營業損益淨額（高）",
+  "value": 8410.42275260316,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他營業損益淨額（高）",
+  "value": 0.009391777246067434,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：業外金融損益（低）",
+  "value": 8255.28318084777,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外金融損益（低）",
+  "value": -0.009227573131640798,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：業外金融損益（高）",
+  "value": 8432.71171393635,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外金融損益（高）",
+  "value": 0.01206682640291445,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 9253.37403616044,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.1105600679813197,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 7867.89815458039,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.05572027292149573,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（低）",
+  "value": 8248.15309297625,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（低）",
+  "value": -0.01008330325130991,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（高）",
+  "value": 8409.08473852387,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（高）",
+  "value": 0.009231193117397396,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（低）",
+  "value": 8480.08399391252,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
+  "value": 0.01775229445653204,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收（高）",
+  "value": 8196.08697235791,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
+  "value": -0.0163321109000083,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（低）",
+  "value": 8393.83983355553,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
+  "value": 0.007401548856628359,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（高）",
+  "value": 8239.66244596543,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
+  "value": -0.01110232328494232,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：租賃負債代理（低）",
+  "value": 8330.03572429524,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：租賃負債代理（低）",
+  "value": -0.0002560142809573396,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：其他金融資產計入比例（低）",
+  "value": 8272.03418779588,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：其他金融資產計入比例（低）",
+  "value": -0.007217171375227149,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：β（低）",
+  "value": 9439.86596205498,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.1329422266501532,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：β（高）",
+  "value": 7590.61854736076,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.0889984759034903,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（低）",
+  "value": 8849.01052113679,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（低）",
+  "value": 0.0620296648030898,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（高）",
+  "value": 7912.10715889325,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（高）",
+  "value": -0.05041445099716679,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 8305.11256002581,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.003247211967034369,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 8332.16887851949,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.0,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 9351.20267528791,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.122301145311098,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（低）",
+  "value": 9183.5586051481,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（低）",
+  "value": 0.1021810454206602,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（高）",
+  "value": 7702.97726382995,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（高）",
+  "value": -0.07551354561614909,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（低）",
+  "value": 8182.74494408902,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（低）",
+  "value": -0.01793337804466344,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）",
+  "value": 8481.59281294996,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（高）",
+  "value": 0.01793337804466377,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：同業前瞻 P/E 中位數（低）",
+  "value": 7328.93001359741,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業前瞻 P/E 中位數（低）",
+  "value": -0.1204054886007473,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：同業前瞻 P/E 中位數（高）",
+  "value": 9075.23433479572,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業前瞻 P/E 中位數（高）",
+  "value": 0.08918031632698531,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 12346.9209288757,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.4818375754128468,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 8406.67305331343,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": 0.0089417504469953,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 4168.40847857539,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.499721076306838,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "THK",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 9874.82013716798,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "THK",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.1851440220595479,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "THK",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 11.825879610343893,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.12,
+  "source": "Recon!D13"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B 的 FY2027 核心營收年增（其他不變，整本重算；情境 A／C 不動；之後年度在此基礎上成長）",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": "區間 -0.40～+0.60 內無解",
+  "source": "Recon!C13"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 0.12,
+  "source": "Recon!D14"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "情境 B 的 FY2027 核心營收年增（其他不變，整本重算；情境 A／C 不動；之後年度在此基礎上成長）",
+  "source": "Recon!E14"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": -0.1834380335628991,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.4,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "邊際毛利率（三情境同動）",
+  "source": "Recon!E15"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": -0.0761484245388745,
+  "source": "Recon!C15"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 0.4,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "邊際毛利率（三情境同動）",
+  "source": "Recon!E16"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": 0.1715947763986348,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 18.4119,
+  "source": "Recon!D17"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）",
+  "source": "Recon!E17"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": "區間 +0.00～+40.00 內無解",
+  "source": "Recon!C17"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 +50%）",
+  "value": 18.4119,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 +50%）",
+  "value": "同業前瞻 P/E 中位數（Comparable；DCF 不受影響）",
+  "source": "Recon!E18"
+ },
+ {
+  "page": "THK",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 +50%）",
+  "value": 9.349307445926847,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 351.939,
+  "source": "PL!C56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 222.737,
+  "source": "PL!D56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 240.444,
+  "source": "PL!E56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 320.0,
+  "source": "PL!F56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 358.755580775107,
+  "source": "PL!G56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 373.810947350663,
+  "source": "PL!H56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 390.082674844213,
+  "source": "PL!I56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 408.063220079679,
+  "source": "PL!J56"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.231943603863169,
+  "source": "PL!C62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.306410699614343,
+  "source": "PL!D62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.293186771140058,
+  "source": "PL!E62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.3475,
+  "source": "PL!F62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.353171460179928,
+  "source": "PL!G62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.355057495990773,
+  "source": "PL!H62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.356932206725896,
+  "source": "PL!I62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.358829908765804,
+  "source": "PL!J62"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 23.707,
+  "source": "PL!C66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 15.923,
+  "source": "PL!D66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": 14.436,
+  "source": "PL!E66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 52.0,
+  "source": "PL!F66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 65.3403975699313,
+  "source": "PL!G66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 70.5227370333609,
+  "source": "PL!H66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 76.1237707315314,
+  "source": "PL!I66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 82.3130115368019,
+  "source": "PL!J66"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0673611051915247,
+  "source": "PL!C67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.071487898283626,
+  "source": "PL!D67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": 0.060038927983231,
+  "source": "PL!E67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.1625,
+  "source": "PL!F67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.182130679134693,
+  "source": "PL!G67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.188658832849016,
+  "source": "PL!H67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.195147786970885,
+  "source": "PL!I67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.201716321114972,
+  "source": "PL!J67"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023",
+  "value": 18.398,
+  "source": "PL!C74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024",
+  "value": 10.439,
+  "source": "PL!D74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025",
+  "value": -69.891,
+  "source": "PL!E74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 58.8,
+  "source": "PL!F74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 46.9010862503505,
+  "source": "PL!G74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 50.6323706640198,
+  "source": "PL!H74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 54.6651149267026,
+  "source": "PL!I74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 59.1213683064973,
+  "source": "PL!J74"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2024",
+  "value": 88.3,
+  "source": "PL!D78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2025",
+  "value": 89.85,
+  "source": "PL!E78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2026",
+  "value": 384.126071428571,
+  "source": "PL!F78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2027",
+  "value": 418.488954992506,
+  "source": "PL!G78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2028",
+  "value": 451.782454992085,
+  "source": "PL!H78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2029",
+  "value": 487.765820563485,
+  "source": "PL!I78"
+ },
+ {
+  "page": "THK",
+  "fig": "表5",
+  "label": "EPS（持續營業，日圓） FY2030",
+  "value": 527.528072766721,
+  "source": "PL!J78"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2025",
+  "value": 96.415,
+  "source": "PL!E49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2026",
+  "value": 118.0,
+  "source": "PL!F49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2027",
+  "value": 132.16,
+  "source": "PL!G49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2028",
+  "value": 137.4464,
+  "source": "PL!H49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2029",
+  "value": 142.944256,
+  "source": "PL!I49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "日本 FY2030",
+  "value": 148.66202624,
+  "source": "PL!J49"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2025",
+  "value": 27.168,
+  "source": "PL!E50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2026",
+  "value": 35.5,
+  "source": "PL!F50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2027",
+  "value": 39.76,
+  "source": "PL!G50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2028",
+  "value": 41.3504,
+  "source": "PL!H50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2029",
+  "value": 43.004416,
+  "source": "PL!I50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "美洲 FY2030",
+  "value": 44.72459264,
+  "source": "PL!J50"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2025",
+  "value": 21.611,
+  "source": "PL!E51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2026",
+  "value": 27.0,
+  "source": "PL!F51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2027",
+  "value": 30.24,
+  "source": "PL!G51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2028",
+  "value": 31.4496,
+  "source": "PL!H51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2029",
+  "value": 32.707584,
+  "source": "PL!I51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "歐洲 FY2030",
+  "value": 34.01588736,
+  "source": "PL!J51"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2025",
+  "value": 71.188,
+  "source": "PL!E52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2026",
+  "value": 104.5,
+  "source": "PL!F52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2027",
+  "value": 117.04,
+  "source": "PL!G52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2028",
+  "value": 121.7216,
+  "source": "PL!H52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2029",
+  "value": 126.590464,
+  "source": "PL!I52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "中國 FY2030",
+  "value": 131.65408256,
+  "source": "PL!J52"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2025",
+  "value": 24.059,
+  "source": "PL!E53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2026",
+  "value": 35.0,
+  "source": "PL!F53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2027",
+  "value": 39.2,
+  "source": "PL!G53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2028",
+  "value": 40.768,
+  "source": "PL!H53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2029",
+  "value": 42.39872,
+  "source": "PL!I53"
+ },
+ {
+  "page": "THK",
+  "fig": "圖6",
+  "label": "亞洲及其他 FY2030",
+  "value": 44.0946688,
+  "source": "PL!J53"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營收 模型",
+  "value": 320.0,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營收 對照",
+  "value": 320.0,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營收 說明",
+  "value": "公司指引（Interested-party）",
+  "source": "Recon!E3"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 模型",
+  "value": 52.0,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 對照",
+  "value": 52.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 說明",
+  "value": "公司指引",
+  "source": "Recon!E4"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 模型",
+  "value": 58.8,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 對照",
+  "value": 58.8,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 歸屬母公司淨利 說明",
+  "value": "公司指引；含停業單位 15.75",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 毛利 模型",
+  "value": 111.2,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 毛利 對照",
+  "value": 111.2,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 毛利 說明",
+  "value": "公司指引",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2027 持續營業 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM EPS 模型",
+  "value": 418.488954992506,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2027 持續營業 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM EPS 對照",
+  "value": 397.91723246645,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2027 持續營業 EPS（模型 B） vs 現價 ÷ 現行前瞻 P/E 隱含 NTM EPS 說明",
+  "value": "口徑：資料商 NTM（2026-10-19 頁面，第 3 季決算前；起算約 2.5/12 FY2026＋9.5/12 FY2027）vs 模型 FY2027；口徑不同，只看方向",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 模型",
+  "value": 8332.16887851949,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 對照",
+  "value": 8251.67,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "加權目標價 vs 賣方平均目標價 說明",
+  "value": "賣方 12 位平均（2026-10-19，第 3 季決算前，只作歷史對照）",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 vs 公司 ROE 10% 所需營業利益 模型",
+  "value": 52.0,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 vs 公司 ROE 10% 所需營業利益 對照",
+  "value": 40.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "THK",
+  "fig": "表8",
+  "label": "FY2026 營業利益 vs 公司 ROE 10% 所需營業利益 說明",
+  "value": "公司 ROE 10% 所需營業利益 400 億（公司 FY2026 第 2 四半期決算補足資料，2026-08-05，Interested-party）；FY2026 指引已超過",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "THK",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 70.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]
