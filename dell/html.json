@@ -849,7 +849,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值，變動達兩位數百分比的案例",
-     "rows": "826"
+     "rows": "825,826"
     },
     {
      "type": "tornado",
@@ -858,7 +858,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值，變動達兩位數百分比的案例",
-     "rows": "826,844"
+     "rows": "825,826,844"
     },
     {
      "type": "note",
@@ -873,7 +873,7 @@
      "value_col": "B",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取低值",
-     "rows": "825,827,828,829,830,831,832,833,834,835,836,837,838,839,841,842,843,845",
+     "rows": "827,828,829,830,831,832,833,834,835,836,837,838,839,841,842,843,845",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取低值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -884,7 +884,7 @@
      "value_col": "C",
      "fmt": "sp1",
      "title": "加權目標價相對基準：輸入取高值",
-     "rows": "825,827,828,829,830,831,832,833,834,835,836,837,838,839,840,841,842,845",
+     "rows": "827,828,829,830,831,832,833,834,835,836,837,838,839,840,841,842,845",
      "collapse": true,
      "summary": "展開：加權目標價相對基準：輸入取高值，變動未達兩位數百分比的案例（幾乎為零者見全部案例表）"
     },
@@ -1137,7 +1137,7 @@
      "type": "tornado",
      "title": "FY2029 EPS 相對基準的變動（變動達兩位數百分比的案例）",
      "sheet": "Sens",
-     "rows": "5,6,7,11,12,13,24,25",
+     "rows": "5,6,7,13,24,25",
      "label_col": "A",
      "value_col": "J",
      "fmt": "sp1",
@@ -1148,7 +1148,7 @@
      "type": "tornado",
      "title": "FY2029 EPS 相對基準的變動（未達兩位數百分比）",
      "sheet": "Sens",
-     "rows": "8,9,10,14,15,16,17,18,19,20,21,22,23",
+     "rows": "8,9,10,11,12,14,15,16,17,18,19,20,21,22,23",
      "label_col": "A",
      "value_col": "J",
      "fmt": "sp1",
@@ -3099,7 +3099,7 @@
      ],
      "rows": [
       {
-       "sub": "FY2027 錨點（上半年實績＋公司全年指引＋下半年假設）"
+       "sub": "FY2027 錨點（前三季實績＋公司全年指引＋第四季假設）"
       },
       [
        "@In!B30",
@@ -3300,7 +3300,7 @@
      ],
      "rows": [
       {
-       "sub": "FY2027 錨點（上半年實績＋公司全年指引＋下半年假設）"
+       "sub": "FY2027 錨點（前三季實績＋公司全年指引＋第四季假設）"
       },
       [
        "@In!B31",
@@ -3677,13 +3677,6 @@
      ],
      "rows": [
       [
-       "@Coord!A69",
-       "@Coord!B69|n1",
-       "@Coord!C69|n1",
-       "@Coord!D69",
-       "@Coord!E69"
-      ],
-      [
        "@Coord!A70",
        "@Coord!B70|n1",
        "@Coord!C70|n1",
@@ -3692,63 +3685,63 @@
       ],
       [
        "@Coord!A71",
-       "@Coord!B71|p1",
-       "@Coord!C71|p1",
+       "@Coord!B71|n1",
+       "@Coord!C71|n1",
        "@Coord!D71",
        "@Coord!E71"
       ],
       [
        "@Coord!A72",
-       "@Coord!B72|n1",
-       "@Coord!C72|n1",
+       "@Coord!B72|p1",
+       "@Coord!C72|p1",
        "@Coord!D72",
        "@Coord!E72"
       ],
       [
        "@Coord!A73",
-       "@Coord!B73|n3",
-       "@Coord!C73|n3",
+       "@Coord!B73|n1",
+       "@Coord!C73|n1",
        "@Coord!D73",
        "@Coord!E73"
       ],
       [
        "@Coord!A74",
-       "@Coord!B74|n1",
-       "@Coord!C74|n1",
+       "@Coord!B74|n3",
+       "@Coord!C74|n3",
        "@Coord!D74",
        "@Coord!E74"
       ],
       [
        "@Coord!A75",
-       "@Coord!B75|p1",
-       "@Coord!C75|p1",
+       "@Coord!B75|n1",
+       "@Coord!C75|n1",
        "@Coord!D75",
-       ""
+       "@Coord!E75"
       ],
       [
        "@Coord!A76",
-       "@Coord!B76|",
-       "",
+       "@Coord!B76|p1",
+       "@Coord!C76|p1",
        "@Coord!D76",
-       "@Coord!E76"
+       ""
       ],
       [
        "@Coord!A77",
        "@Coord!B77|",
        "",
        "@Coord!D77",
-       ""
+       "@Coord!E77"
       ],
       [
        "@Coord!A78",
-       "@Coord!B78|n1",
+       "@Coord!B78|",
        "",
        "@Coord!D78",
-       "@Coord!E78"
+       ""
       ],
       [
        "@Coord!A79",
-       "@Coord!B79|p1",
+       "@Coord!B79|n1",
        "",
        "@Coord!D79",
        "@Coord!E79"
@@ -3762,10 +3755,17 @@
       ],
       [
        "@Coord!A81",
-       "@Coord!B81|n1",
+       "@Coord!B81|p1",
        "",
        "@Coord!D81",
        "@Coord!E81"
+      ],
+      [
+       "@Coord!A82",
+       "@Coord!B82|n1",
+       "",
+       "@Coord!D82",
+       "@Coord!E82"
       ]
      ]
     },
@@ -3805,24 +3805,30 @@
       ],
       [
        "@Coord!A64",
-       "@Coord!B64|n3",
+       "@Coord!B64|n1",
        "@Coord!D64",
        "@Coord!E64"
       ],
-      {
-       "sub": "@Coord!A65"
-      },
       [
-       "@Coord!A66",
-       "@Coord!B66|n1",
-       "@Coord!D66",
-       "@Coord!E66"
+       "@Coord!A65",
+       "@Coord!B65|n3",
+       "@Coord!D65",
+       "@Coord!E65"
       ],
+      {
+       "sub": "@Coord!A66"
+      },
       [
        "@Coord!A67",
        "@Coord!B67|n1",
        "@Coord!D67",
        "@Coord!E67"
+      ],
+      [
+       "@Coord!A68",
+       "@Coord!B68|n1",
+       "@Coord!D68",
+       "@Coord!E68"
       ]
      ],
      "collapse": true,

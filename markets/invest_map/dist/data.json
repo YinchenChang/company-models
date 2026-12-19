@@ -5,7 +5,7 @@
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "cda78fcd",
+  "cm_commit": "4c43f98d8",
   "built": "2026-12-19",
   "price_date": "上市公司一律用 2026-12-18 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04）、ABBN（2026-12-17）、ASML（2026-12-17）、BESI（2026-12-17） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-18",
@@ -389,12 +389,12 @@
   {
    "layer": "L3 機房設施",
    "name": "機房電力與冷卻",
-   "share": "53.7% 占廠房（Wattonomics v0.4.0 S7，2027：配電 2.55＋UPS 0.75＋冷卻 1.90＋發電機 1.60＝6.80／廠房 12.67 $B/IT GW；不與 IT 設備相加）",
+   "share": "53.7% 占廠房（Wattonomics v0.4.1 S7，2027：配電 2.55＋UPS 0.75＋冷卻 1.90＋發電機 1.60＝6.80／廠房 12.67 $B/IT GW；不與 IT 設備相加）",
    "mid": 0.536700868192581,
    "usd": null,
    "irr": 2,
    "vc": 75,
-   "basis": "電力與機房範圍定案（2026-11-17）：機櫃外的 UPS、配電／開關設備、變壓器、發電機、列級與機房級冷卻；權威層 Wattonomics v0.4.0（WIF_Facility_*、WIF_Spend_fac_*）；機櫃內電源與散熱仍屬 L3 IT 設備「電源與散熱」[Derived]；不可替代性 2、分量分 75 為判斷（6.80 ÷ IT 37.59 約 18%，比照 10–20% 級距）"
+   "basis": "電力與機房範圍定案（2026-11-17）：機櫃外的 UPS、配電／開關設備、變壓器、發電機、列級與機房級冷卻；權威層 Wattonomics v0.4.1（WIF_Facility_*、WIF_Spend_fac_*）；機櫃內電源與散熱仍屬 L3 IT 設備「電源與散熱」[Derived]；不可替代性 2、分量分 75 為判斷（6.80 ÷ IT 37.59 約 18%，比照 10–20% 級距）"
   },
   {
    "layer": "跨層 電子通路",
@@ -2433,40 +2433,40 @@
    "price_date": "2026-12-18",
    "price_src": "Yahoo Finance 日線收盤（ORCL；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
    "price_n": "1",
-   "model_px": 101.19,
-   "model_date": "2026-11-20",
-   "move": 0.190433827453306,
+   "model_px": 120.459999,
+   "model_date": "2026-12-18",
+   "move": 0,
    "flag": "",
    "last": 120.459999,
    "last_date": "2026-12-18",
    "status": "",
-   "mup": -0.36815494345253774,
+   "mup": -0.4980985138583107,
    "mtier": "放空",
-   "center": 63.9364012720377,
-   "bear": 17.0069367195737,
-   "cu": -0.46923126512696,
-   "bu": -0.858816728700341,
+   "center": 60.4590525187264,
+   "bear": 22.6758624459114,
+   "cu": -0.498098513858311,
+   "bu": -0.811756079743024,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "oracle",
-   "mfile": "20261206_Oracle個股模型_v0.5.6.html",
+   "mfile": "20261219_Oracle個股模型_v0.6.2.html",
    "gate": "通過（現金流）",
    "gbasis": "現金流",
-   "glabel": "自由現金流扣股利五年合計（基準情境 B；A 97.1、C -1.7）",
-   "gseries": "情境 B 五年合計 59.1",
-   "gsum": 59.1004943404425,
-   "gmin": 59.1004943404425,
-   "gsrc": "[Derived] oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx CF!D4…CF!D4",
+   "glabel": "自由現金流扣股利五年合計（基準情境 B；A 82.5、C 16.1）",
+   "gseries": "情境 B 五年合計 51.8",
+   "gsum": 51.783682246677,
+   "gmin": 51.783682246677,
+   "gsrc": "[Derived] oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx CF!D4…CF!D4",
    "alt": null,
    "altlbl": "",
    "pe28": "",
-   "note": "DCF 目標價 39.8（Val!C73）；Comparable 目標價（＝分部加總，直接進加權；本模型無相對倍數調整）88.1（Val!C74）；市場共識目標價 237.4（Val!C77，外部、僅供對照）；價格帶 C～A 情境 DCF 17.0～54.3",
-   "c1src": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx Val!C75",
+   "note": "DCF 目標價 39.7（Val!C73）；Comparable 目標價（＝分部加總，直接進加權；本模型無相對倍數調整）81.2（Val!C74）；市場共識目標價 204.4（Val!C77，外部、僅供對照）；價格帶 C～A 情境 DCF 22.7～51.0",
+   "c1src": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx Val!C75",
    "c2src": "",
-   "b1src": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx Val!E30",
+   "b1src": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx Val!E30",
    "b2src": "",
    "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx Val!C75 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -36.8%（oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx Val!C78）、模型日投資建議 放空（oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx Val!C81）"
+   "recsrc": "上檔空間＝模型加權目標價 oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx Val!C75 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -49.8%（oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx Val!C78）、模型日投資建議 放空（oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx Val!C81）"
   },
   {
    "tk": "META",
@@ -2537,7 +2537,7 @@
    "center": 32.8453816363792,
    "bear": 7.60073215697142,
    "cu": -0.786718301062473,
-   "bu": -0.950644596383302,
+   "bu": -0.950644596383303,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "spacex",
@@ -3273,7 +3273,7 @@
    "center": 425.103201760472,
    "bear": 145.023291610483,
    "cu": -0.384969110475542,
-   "bu": -0.790183175117045,
+   "bu": -0.790183175117046,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "lite",
@@ -3377,7 +3377,7 @@
    "gsum": 557.749276534913,
    "gmin": 46.8943834708,
    "gsrc": "[Derived] accton/dist/20261207_智邦個股模型_v0.4.9.xlsx PL!D13…PL!G39",
-   "alt": 0.306547802600956,
+   "alt": 0.306547802600957,
    "altlbl": "舊法：規則值情境加權價（參考，Val!B56）",
    "pe28": "11.1 ／ 17.3 ／ 19.1",
    "note": "DCF 目標價 2,006.5（Val!B23）；Comparable 目標價（未調整，不進加權）1,566.3（Val!B40）、相對倍數調整後（進加權）2,358.5（Val!B161）；市場共識目標價 3,500.0（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 1,531.7～3,220.8",
@@ -3411,7 +3411,7 @@
    "center": 428.773617532647,
    "bear": 109.725640777388,
    "cu": 0.106798203855024,
-   "bu": -0.716763958500763,
+   "bu": -0.716763958500764,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "fabrinet",
@@ -4050,33 +4050,33 @@
    "last": 328.26001,
    "last_date": "2026-12-18",
    "status": "",
-   "mup": -0.27021425585871395,
+   "mup": -0.27253654355893675,
    "mtier": "放空",
-   "center": 239.559475669676,
-   "bear": 107.069529822576,
-   "cu": -0.270214255858714,
-   "bu": -0.673827068296939,
+   "center": 238.797161485978,
+   "bear": 102.505832309269,
+   "cu": -0.272536543558937,
+   "bu": -0.687729759378034,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "amat",
-   "mfile": "20261206_應用材料個股模型_v0.4.8.html",
+   "mfile": "20261219_應用材料個股模型_v0.4.9.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
-   "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 127689.45982669,
-   "gmin": 10179.92,
-   "gsrc": "[Derived] amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx PL!D11…PL!G31",
-   "alt": -0.0764793640487704,
+   "gseries": "9 個情境年度淨利（不含實績），全部為正",
+   "gsum": 118725.791391964,
+   "gmin": 10457.3982362992,
+   "gsrc": "[Derived] amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx PL!E11…PL!G31",
+   "alt": -0.0687073054337628,
    "altlbl": "舊法：規則值情境加權價（參考，Val!B47）",
-   "pe28": "16.9 ／ 19.1 ／ 24.2",
-   "note": "DCF 目標價 153.7（Val!B122）；Comparable 目標價（未調整，不進加權）389.9（Val!B137）、相對倍數調整後（進加權）325.4（Val!B166）；市場共識目標價 627.8（Val!B138，外部、僅供對照）；價格帶 C～A 情境 DCF 107.1～204.6",
-   "c1src": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx Val!B136",
+   "pe28": "16.8 ／ 18.9 ／ 24.0",
+   "note": "DCF 目標價 149.3（Val!B122）；Comparable 目標價（未調整，不進加權）393.3（Val!B137）、相對倍數調整後（進加權）328.3（Val!B166）；市場共識目標價 555.6（Val!B138，外部、僅供對照）；價格帶 C～A 情境 DCF 102.5～200.5",
+   "c1src": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx Val!B136",
    "c2src": "",
-   "b1src": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx Val!D119",
+   "b1src": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx Val!D119",
    "b2src": "",
    "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx Val!B136 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -27.0%（amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx Val!B139）、模型日投資建議 放空（amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx Val!B147）"
+   "recsrc": "上檔空間＝模型加權目標價 amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx Val!B136 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -27.3%（amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx Val!B139）、模型日投資建議 放空（amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx Val!B147）"
   },
   {
    "tk": "LRCX",
@@ -4556,33 +4556,33 @@
    "last": 354.25,
    "last_date": "2026-12-18",
    "status": "",
-   "mup": -0.3684697956452986,
-   "mtier": "放空",
-   "center": 223.719574892653,
-   "bear": 184.64101694283,
-   "cu": -0.368469795645299,
-   "bu": -0.478783297267946,
-   "tier": "放空",
-   "vtier": "放空",
+   "mup": -0.2394016534793535,
+   "mtier": "中立",
+   "center": 269.441964254939,
+   "bear": 218.991836373503,
+   "cu": -0.239401653479354,
+   "bu": -0.381815564224409,
+   "tier": "中立",
+   "vtier": "中立",
    "mfolder": "dell",
-   "mfile": "20261206_戴爾個股模型_v0.2.9.html",
+   "mfile": "20261219_戴爾個股模型_v0.3.0.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "14 個情境年度淨利（不含實績），全部為正",
-   "gsum": 238.164567645912,
-   "gmin": 12.345214564461,
-   "gsrc": "[Derived] dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx PL!D13…PL!I41",
+   "gsum": 286.119361321151,
+   "gmin": 14.7450592157885,
+   "gsrc": "[Derived] dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx PL!D13…PL!I41",
    "alt": null,
    "altlbl": "",
-   "pe28": "13.5 ／ 13.5 ／ 13.5",
-   "note": "DCF 目標價 246.0（Val!B24）；Comparable 目標價（未調整，不進加權）273.5（Val!B40）、相對倍數調整後（進加權）201.5（Val!B154）；市場共識目標價 593.0（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 184.6～337.5",
-   "c1src": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx Val!B39",
+   "pe28": "11.2 ／ 11.2 ／ 11.2",
+   "note": "DCF 目標價 295.5（Val!B24）；Comparable 目標價（未調整，不進加權）330.5（Val!B40）、相對倍數調整後（進加權）243.4（Val!B154）；市場共識目標價 476.2（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 219.0～412.9；兩讀數評等不同（對帳中，三層基準協調規則 C4；模型日價）：現行基準讀數 中立（目標價 269.4）、另一側讀數 放空（目標價 253.5，Coord!C11）",
+   "c1src": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx Val!B39",
    "c2src": "",
-   "b1src": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx Val!D21",
+   "b1src": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx Val!D21",
    "b2src": "",
-   "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -36.8%（dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx Val!B42）、模型日投資建議 放空（dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx Val!B49）"
+   "tier6": "0%～−25%",
+   "recsrc": "上檔空間＝模型加權目標價 dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -23.9%（dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx Val!B42）、模型日投資建議 中立（dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx Val!B49）"
   },
   {
    "tk": "SMCI",
@@ -5112,7 +5112,7 @@
    "mtier": "強力放空",
    "center": 14.9963843353815,
    "bear": 3.31327378864809,
-   "cu": -0.744959445741121,
+   "cu": -0.744959445741122,
    "bu": -0.943651805357206,
    "tier": "強力放空",
    "vtier": "強力放空",
@@ -5246,33 +5246,33 @@
    "last": 191.809998,
    "last_date": "2026-12-18",
    "status": "新建模型 v0.1.0（2026-11-17）；滾入 2026Q3；行業變數讀 Wattonomics 廠房拆分（電力與機房範圍定案）；模型現價為 11-20 收盤（px1120，v0.1.1）",
-   "mup": -0.3505527930582951,
+   "mup": -0.3505413550006189,
    "mtier": "放空",
-   "center": 124.570467464594,
-   "bear": 39.650366037425,
-   "cu": -0.350552793058295,
-   "bu": -0.793283111147183,
+   "center": 124.572661398414,
+   "bear": 39.6517216947953,
+   "cu": -0.350541355000619,
+   "bu": -0.793276043437552,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "vrt",
-   "mfile": "20261216_Vertiv個股模型_v0.1.3.html",
+   "mfile": "20261219_Vertiv個股模型_v0.1.4.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 55.5978032923682,
-   "gmin": 1.23316035566277,
-   "gsrc": "[Derived] vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx PL!D11…PL!J33",
+   "gsum": 55.5992394068051,
+   "gmin": 1.23322946735281,
+   "gsrc": "[Derived] vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx PL!D11…PL!J33",
    "alt": null,
    "altlbl": "",
    "pe28": "18.4 ／ 20.6 ／ 27.9",
    "note": "DCF 目標價 69.7（Val!B33）；Comparable 目標價（未調整，不進加權）184.6（Val!B49）、相對倍數調整後（進加權）179.5（Val!B75）；市場共識目標價 334.3（Val!B51，外部、僅供對照）；價格帶 C～A 情境 DCF 39.7～88.2",
-   "c1src": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx Val!B50",
+   "c1src": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx Val!B50",
    "c2src": "",
-   "b1src": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx Val!D30",
+   "b1src": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx Val!D30",
    "b2src": "",
    "tier6": "−25%～−50%",
-   "recsrc": "上檔空間＝模型加權目標價 vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx Val!B50 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -35.1%（vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx Val!B53）、模型日投資建議 放空（vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx Val!B79）"
+   "recsrc": "上檔空間＝模型加權目標價 vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx Val!B50 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -35.1%（vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx Val!B53）、模型日投資建議 放空（vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx Val!B79）"
   },
   {
    "tk": "ABBN",
@@ -5292,33 +5292,33 @@
    "last": 68.519997,
    "last_date": "2026-12-17",
    "status": "新建模型 v0.1.0（2026-11-17）；滾入 2026Q3；行業變數讀 Wattonomics 廠房拆分；股價 CHF；模型現價為 11-20 收盤（px1120，v0.1.1）",
-   "mup": -0.24416417030667414,
+   "mup": -0.24416579298840457,
    "mtier": "中立",
-   "center": 51.7898687830792,
-   "bear": 33.3213804318778,
-   "cu": -0.244164170306674,
-   "bu": -0.513698454600373,
+   "center": 51.7897575969319,
+   "bear": 33.3213385004839,
+   "cu": -0.244165792988405,
+   "bu": -0.513699066558863,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "abb",
-   "mfile": "20261216_ABB個股模型_v0.1.3.html",
+   "mfile": "20261219_ABB個股模型_v0.1.4.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 134.449618961188,
+   "gsum": 134.449400924511,
    "gmin": 5.39931114427945,
-   "gsrc": "[Derived] abb/dist/20261216_ABB個股模型_v0.1.3.xlsx PL!F24…PL!L108",
+   "gsrc": "[Derived] abb/dist/20261219_ABB個股模型_v0.1.4.xlsx PL!F24…PL!L108",
    "alt": null,
    "altlbl": "",
    "pe28": "19.1 ／ 21.0 ／ 25.0",
    "note": "DCF 目標價 41.9（Val!B8）；Comparable 目標價（直接進加權；本模型未做相對倍數調整）61.7（Val!B9）；市場共識目標價 83.7（Val!B11，外部、僅供對照）；價格帶 C～A 情境 DCF 33.3～47.6",
-   "c1src": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx Val!B10",
+   "c1src": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx Val!B10",
    "c2src": "",
-   "b1src": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx Val!D7",
+   "b1src": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx Val!D7",
    "b2src": "",
    "tier6": "0%～−25%",
-   "recsrc": "上檔空間＝模型加權目標價 abb/dist/20261216_ABB個股模型_v0.1.3.xlsx Val!B10 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -24.4%（abb/dist/20261216_ABB個股模型_v0.1.3.xlsx Val!B12）、模型日投資建議 中立（abb/dist/20261216_ABB個股模型_v0.1.3.xlsx Val!B15）"
+   "recsrc": "上檔空間＝模型加權目標價 abb/dist/20261219_ABB個股模型_v0.1.4.xlsx Val!B10 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -24.4%（abb/dist/20261219_ABB個股模型_v0.1.4.xlsx Val!B12）、模型日投資建議 中立（abb/dist/20261219_ABB個股模型_v0.1.4.xlsx Val!B15）"
   },
   {
    "tk": "3702",
@@ -5384,33 +5384,33 @@
    "last": 1360,
    "last_date": "2026-12-18",
    "status": "新建模型 v0.1.0（2026-12-07）；滾入 3Q26；模型現價為 11-20 收盤",
-   "mup": -0.5713825524502353,
+   "mup": -0.5713733877210008,
    "mtier": "強力放空",
-   "center": 582.91972866768,
-   "bear": 101.082528044865,
-   "cu": -0.571382552450235,
-   "bu": -0.925674611731717,
+   "center": 582.932192699439,
+   "bear": 101.088504494274,
+   "cu": -0.571373387721001,
+   "bu": -0.925670217283622,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "kaori",
-   "mfile": "20261216_高力個股模型_v0.1.1.html",
+   "mfile": "20261219_高力個股模型_v0.1.2.html",
    "gate": "通過（淨利）",
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 57.6196258225986,
-   "gmin": 1.08960570974748,
-   "gsrc": "[Derived] kaori/dist/20261216_高力個股模型_v0.1.1.xlsx PL!D12…PL!J36",
+   "gsum": 57.621257264857,
+   "gmin": 1.08966861752421,
+   "gsrc": "[Derived] kaori/dist/20261219_高力個股模型_v0.1.2.xlsx PL!D12…PL!J36",
    "alt": null,
    "altlbl": "",
    "pe28": "28.9 ／ 32.7 ／ 48.1",
    "note": "DCF 目標價 299.8（Val!B33）；Comparable 目標價（未調整，不進加權）866.1（Val!B54）、相對倍數調整後（進加權）866.1（Val!B85）；市場共識目標價 1,823.0（Val!B56，外部、僅供對照）；價格帶 C～A 情境 DCF 101.1～424.7",
-   "c1src": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx Val!B55",
+   "c1src": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx Val!B55",
    "c2src": "",
-   "b1src": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx Val!D30",
+   "b1src": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx Val!D30",
    "b2src": "",
    "tier6": "小於 −50%",
-   "recsrc": "上檔空間＝模型加權目標價 kaori/dist/20261216_高力個股模型_v0.1.1.xlsx Val!B55 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -57.1%（kaori/dist/20261216_高力個股模型_v0.1.1.xlsx Val!B58）、模型日投資建議 強力放空（kaori/dist/20261216_高力個股模型_v0.1.1.xlsx Val!B89）"
+   "recsrc": "上檔空間＝模型加權目標價 kaori/dist/20261219_高力個股模型_v0.1.2.xlsx Val!B55 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -57.1%（kaori/dist/20261219_高力個股模型_v0.1.2.xlsx Val!B58）、模型日投資建議 強力放空（kaori/dist/20261219_高力個股模型_v0.1.2.xlsx Val!B89）"
   }
  ],
  "nodes": [
@@ -13860,10 +13860,10 @@
    "xlsx": "20261125_NVIDIA個股模型_v0.3.16.xlsx",
    "read": {
     "name": "NVIDIA",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.3.16",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/nvidia.html"
    }
   },
@@ -13876,10 +13876,10 @@
    "xlsx": "20261218_Broadcom個股模型_v0.6.0.xlsx",
    "read": {
     "name": "Broadcom",
-    "ver": "v2.3",
-    "date": "2026-12-19",
+    "ver": "v2.2",
+    "date": "2026-12-18",
     "model_ver": "v0.6.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/avgo.html"
    }
   },
@@ -13900,10 +13900,10 @@
    "xlsx": "20261121_SK海力士個股模型_v0.7.9.xlsx",
    "read": {
     "name": "SK海力士",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.7.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/skhynix.html"
    }
   },
@@ -13916,10 +13916,10 @@
    "xlsx": "20261121_三星電子個股模型_v0.5.7.xlsx",
    "read": {
     "name": "三星電子",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.5.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/samsung.html"
    }
   },
@@ -13932,10 +13932,10 @@
    "xlsx": "20261218_美光個股模型_v0.6.0.xlsx",
    "read": {
     "name": "美光",
-    "ver": "v2.3",
-    "date": "2026-12-19",
+    "ver": "v2.2",
+    "date": "2026-12-18",
     "model_ver": "v0.6.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-17",
     "page": "stocks/micron.html"
    }
   },
@@ -13948,10 +13948,10 @@
    "xlsx": "20261121_台積電個股模型_v0.5.7.xlsx",
    "read": {
     "name": "台積電",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.5.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/tsmc.html"
    }
   },
@@ -13964,10 +13964,10 @@
    "xlsx": "20261121_Arista個股模型_v0.5.7.xlsx",
    "read": {
     "name": "Arista",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.5.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/arista.html"
    }
   },
@@ -13980,10 +13980,10 @@
    "xlsx": "20261207_中際旭創個股模型_v0.4.8.xlsx",
    "read": {
     "name": "中際旭創",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/innolight.html"
    }
   },
@@ -14004,10 +14004,10 @@
    "xlsx": "20261121_廣達個股模型_v0.4.11.xlsx",
    "read": {
     "name": "廣達",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.11",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/quanta.html"
    }
   },
@@ -14017,15 +14017,7 @@
    "title": "Ibiden個股模型",
    "date": "2026-12-07",
    "ver": "v0.5.9",
-   "xlsx": "20261207_Ibiden個股模型_v0.5.9.xlsx",
-   "read": {
-    "name": "Ibiden",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.5.9",
-    "px_date": "2026-12-18",
-    "page": "stocks/ibiden.html"
-   }
+   "xlsx": "20261207_Ibiden個股模型_v0.5.9.xlsx"
   },
   "6857": {
    "folder": "advantest",
@@ -14036,10 +14028,10 @@
    "xlsx": "20261207_Advantest個股模型_v0.7.8.xlsx",
    "read": {
     "name": "Advantest",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.7.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/advantest.html"
    }
   },
@@ -14052,10 +14044,10 @@
    "xlsx": "20261207_Disco模型_v0.3.8.xlsx",
    "read": {
     "name": "Disco",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/disco.html"
    }
   },
@@ -14068,10 +14060,10 @@
    "xlsx": "20261206_Microsoft個股模型_v0.3.12.xlsx",
    "read": {
     "name": "Microsoft",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.12",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/microsoft.html"
    }
   },
@@ -14084,10 +14076,10 @@
    "xlsx": "20261206_Amazon個股模型_v0.3.11.xlsx",
    "read": {
     "name": "Amazon",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.11",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/amazon.html"
    }
   },
@@ -14100,20 +14092,20 @@
    "xlsx": "20261206_Alphabet個股模型_v0.3.13.xlsx",
    "read": {
     "name": "Alphabet",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.13",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/alphabet.html"
    }
   },
   "ORCL": {
    "folder": "oracle",
-   "file": "20261206_Oracle個股模型_v0.5.6.html",
+   "file": "20261219_Oracle個股模型_v0.6.2.html",
    "title": "Oracle個股模型",
-   "date": "2026-12-06",
-   "ver": "v0.5.6",
-   "xlsx": "20261206_Oracle個股模型_v0.5.6.xlsx"
+   "date": "2026-12-19",
+   "ver": "v0.6.2",
+   "xlsx": "20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "META": {
    "folder": "meta",
@@ -14132,10 +14124,10 @@
    "xlsx": "20261207_SpaceX個股模型_v0.2.13.xlsx",
    "read": {
     "name": "SpaceX",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.2.13",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/spacex.html"
    }
   },
@@ -14148,10 +14140,10 @@
    "xlsx": "20261217_CoreWeave個股模型_v5.0.9.xlsx",
    "read": {
     "name": "CoreWeave",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v5.0.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/coreweave.html"
    }
   },
@@ -14164,10 +14156,10 @@
    "xlsx": "20261207_Nebius個股模型_v0.6.6.xlsx",
    "read": {
     "name": "Nebius",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.6.6",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/nebius.html"
    }
   },
@@ -14185,15 +14177,7 @@
    "title": "MiniMax個股模型",
    "date": "2026-12-07",
    "ver": "v0.2.7",
-   "xlsx": "20261207_MiniMax收支模型_v0_2_7.xlsx",
-   "read": {
-    "name": "MiniMax",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.2.7",
-    "px_date": "2026-11-20",
-    "page": "stocks/minimax.html"
-   }
+   "xlsx": "20261207_MiniMax收支模型_v0_2_7.xlsx"
   },
   "02513": {
    "folder": "zhipu",
@@ -14204,10 +14188,10 @@
    "xlsx": "20261213_智譜個股模型_v0_1_9.xlsx",
    "read": {
     "name": "智譜",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.1.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/zhipu.html"
    }
   },
@@ -14220,8 +14204,8 @@
    "xlsx": "20261213_OpenAI收支模型_v0_6_8.xlsx",
    "read": {
     "name": "OpenAI",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.6.8",
     "px_date": "",
     "page": "stocks/openai.html"
@@ -14236,8 +14220,8 @@
    "xlsx": "20261213_Anthropic收支模型_v0_2_6.xlsx",
    "read": {
     "name": "Anthropic",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.6",
     "px_date": "2026-11-20",
     "page": "stocks/anthropic.html"
@@ -14252,10 +14236,10 @@
    "xlsx": "20261216_AMD模型_v0.4.11.xlsx",
    "read": {
     "name": "AMD",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.4.11",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/amd.html"
    }
   },
@@ -14268,10 +14252,10 @@
    "xlsx": "20261207_聯發科個股模型_v0.3.8.xlsx",
    "read": {
     "name": "聯發科",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.3.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/mediatek.html"
    }
   },
@@ -14284,10 +14268,10 @@
    "xlsx": "20261218_邁威爾個股模型_v0.4.0.xlsx",
    "read": {
     "name": "Marvell",
-    "ver": "v2.3",
-    "date": "2026-12-19",
+    "ver": "v2.2",
+    "date": "2026-12-18",
     "model_ver": "v0.4.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/mrvl.html"
    }
   },
@@ -14297,15 +14281,7 @@
    "title": "世芯-KY個股模型",
    "date": "2026-12-07",
    "ver": "v0.2.8",
-   "xlsx": "20261207_世芯-KY個股模型_v0.2.8.xlsx",
-   "read": {
-    "name": "世芯-KY",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.2.8",
-    "px_date": "2026-12-18",
-    "page": "stocks/alchip.html"
-   }
+   "xlsx": "20261207_世芯-KY個股模型_v0.2.8.xlsx"
   },
   "3443": {
    "folder": "guc",
@@ -14316,10 +14292,10 @@
    "xlsx": "20261121_創意個股模型_v0.3.7.xlsx",
    "read": {
     "name": "創意",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/guc.html"
    }
   },
@@ -14332,10 +14308,10 @@
    "xlsx": "20261207_Kioxia個股模型_v0.5.8.xlsx",
    "read": {
     "name": "Kioxia",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.5.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/kioxia.html"
    }
   },
@@ -14361,15 +14337,7 @@
    "title": "Lumentum個股模型",
    "date": "2026-12-05",
    "ver": "v0.5.9",
-   "xlsx": "20261205_Lumentum個股模型_v0.5.9.xlsx",
-   "read": {
-    "name": "Lumentum",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.5.9",
-    "px_date": "2026-12-18",
-    "page": "stocks/lite.html"
-   }
+   "xlsx": "20261205_Lumentum個股模型_v0.5.9.xlsx"
   },
   "300502": {
    "folder": "eoptolink",
@@ -14377,15 +14345,7 @@
    "title": "新易盛個股模型",
    "date": "2026-12-07",
    "ver": "v0.4.8",
-   "xlsx": "20261207_新易盛個股模型_v0.4.8.xlsx",
-   "read": {
-    "name": "新易盛",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
-    "page": "stocks/eoptolink.html"
-   }
+   "xlsx": "20261207_新易盛個股模型_v0.4.8.xlsx"
   },
   "2345": {
    "folder": "accton",
@@ -14393,15 +14353,7 @@
    "title": "智邦個股模型",
    "date": "2026-12-07",
    "ver": "v0.4.9",
-   "xlsx": "20261207_智邦個股模型_v0.4.9.xlsx",
-   "read": {
-    "name": "智邦科技",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.9",
-    "px_date": "2026-12-18",
-    "page": "stocks/accton.html"
-   }
+   "xlsx": "20261207_智邦個股模型_v0.4.9.xlsx"
   },
   "FN": {
    "folder": "fabrinet",
@@ -14420,10 +14372,10 @@
    "xlsx": "20261218_Credo個股模型_v0.4.0.xlsx",
    "read": {
     "name": "Credo",
-    "ver": "v2.2",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-18",
     "model_ver": "v0.4.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/crdo.html"
    }
   },
@@ -14433,15 +14385,7 @@
    "title": "Astera Labs個股模型",
    "date": "2026-12-06",
    "ver": "v0.3.11",
-   "xlsx": "20261206_Astera Labs個股模型_v0.3.11.xlsx",
-   "read": {
-    "name": "Astera Labs",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.3.11",
-    "px_date": "2026-12-18",
-    "page": "stocks/alab.html"
-   }
+   "xlsx": "20261206_Astera Labs個股模型_v0.3.11.xlsx"
   },
   "2449": {
    "folder": "kyec",
@@ -14449,15 +14393,7 @@
    "title": "京元電個股模型",
    "date": "2026-11-21",
    "ver": "v0.4.8",
-   "xlsx": "20261121_京元電個股模型_v0.4.8.xlsx",
-   "read": {
-    "name": "京元電子",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
-    "page": "stocks/kyec.html"
-   }
+   "xlsx": "20261121_京元電個股模型_v0.4.8.xlsx"
   },
   "AMKR": {
    "folder": "amkr",
@@ -14476,10 +14412,10 @@
    "xlsx": "20261206_台光電個股模型_v0.5.7.xlsx",
    "read": {
     "name": "台光電",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.5.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/emc.html"
    }
   },
@@ -14492,10 +14428,10 @@
    "xlsx": "20261207_欣興個股模型_v0.4.8.xlsx",
    "read": {
     "name": "欣興",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-18",
     "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/unimicron.html"
    }
   },
@@ -14516,10 +14452,10 @@
    "xlsx": "20261206_金像電個股模型_v0.3.8.xlsx",
    "read": {
     "name": "金像電",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/gce.html"
    }
   },
@@ -14529,15 +14465,7 @@
    "title": "景碩個股模型",
    "date": "2026-12-07",
    "ver": "v0.4.8",
-   "xlsx": "20261207_景碩個股模型_v0.4.8.xlsx",
-   "read": {
-    "name": "景碩科技",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
-    "page": "stocks/kinsus.html"
-   }
+   "xlsx": "20261207_景碩個股模型_v0.4.8.xlsx"
   },
   "2802": {
    "folder": "ajinomoto",
@@ -14553,15 +14481,7 @@
    "title": "勝宏科技個股模型",
    "date": "2026-12-07",
    "ver": "v0.4.7",
-   "xlsx": "20261207_勝宏科技個股模型_v0.4.7.xlsx",
-   "read": {
-    "name": "勝宏科技",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.7",
-    "px_date": "2026-12-18",
-    "page": "stocks/victory_giant.html"
-   }
+   "xlsx": "20261207_勝宏科技個股模型_v0.4.7.xlsx"
   },
   "002463": {
    "folder": "wus",
@@ -14572,10 +14492,10 @@
    "xlsx": "20261218_滬電股份個股模型_v0.1.0.xlsx",
    "read": {
     "name": "滬電股份",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-18",
     "model_ver": "v0.1.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/wus.html"
    }
   },
@@ -14588,26 +14508,26 @@
    "xlsx": "20261206_ASML個股模型_v0.3.8.xlsx",
    "read": {
     "name": "ASML",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.8",
-    "px_date": "2026-12-17",
+    "px_date": "2026-12-11",
     "page": "stocks/asml.html"
    }
   },
   "AMAT": {
    "folder": "amat",
-   "file": "20261206_應用材料個股模型_v0.4.8.html",
+   "file": "20261219_應用材料個股模型_v0.4.9.html",
    "title": "應用材料個股模型",
-   "date": "2026-12-06",
-   "ver": "v0.4.8",
-   "xlsx": "20261206_應用材料個股模型_v0.4.8.xlsx",
+   "date": "2026-12-19",
+   "ver": "v0.4.9",
+   "xlsx": "20261219_應用材料個股模型_v0.4.9.xlsx",
    "read": {
     "name": "應用材料",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/amat.html"
    }
   },
@@ -14625,15 +14545,7 @@
    "title": "科磊個股模型",
    "date": "2026-12-06",
    "ver": "v0.4.8",
-   "xlsx": "20261206_科磊個股模型_v0.4.8.xlsx",
-   "read": {
-    "name": "KLA",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
-    "page": "stocks/klac.html"
-   }
+   "xlsx": "20261206_科磊個股模型_v0.4.8.xlsx"
   },
   "042700": {
    "folder": "hanmi",
@@ -14644,10 +14556,10 @@
    "xlsx": "20261207_韓美半導體個股模型_v0.4.8.xlsx",
    "read": {
     "name": "韓美半導體",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/hanmi.html"
    }
   },
@@ -14660,10 +14572,10 @@
    "xlsx": "20261121_泰瑞達個股模型_v0.4.7.xlsx",
    "read": {
     "name": "Teradyne",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-18",
     "model_ver": "v0.4.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/ter.html"
    }
   },
@@ -14681,15 +14593,7 @@
    "title": "TOWA個股模型",
    "date": "2026-12-07",
    "ver": "v0.3.9",
-   "xlsx": "20261207_TOWA個股模型_v0.3.9.xlsx",
-   "read": {
-    "name": "TOWA",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.3.9",
-    "px_date": "2026-12-18",
-    "page": "stocks/towa.html"
-   }
+   "xlsx": "20261207_TOWA個股模型_v0.3.9.xlsx"
   },
   "7729": {
    "folder": "accretech",
@@ -14708,10 +14612,10 @@
    "xlsx": "20261121_鴻海個股模型_v0.4.9.xlsx",
    "read": {
     "name": "鴻海",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/foxconn.html"
    }
   },
@@ -14724,10 +14628,10 @@
    "xlsx": "20261121_緯創個股模型_v0.4.9.xlsx",
    "read": {
     "name": "緯創",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.4.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/wistron.html"
    }
   },
@@ -14740,26 +14644,26 @@
    "xlsx": "20261207_緯穎個股模型_v0.2.10.xlsx",
    "read": {
     "name": "緯穎",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.10",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/wiwynn.html"
    }
   },
   "DELL": {
    "folder": "dell",
-   "file": "20261206_戴爾個股模型_v0.2.9.html",
+   "file": "20261219_戴爾個股模型_v0.3.0.html",
    "title": "戴爾個股模型",
-   "date": "2026-12-06",
-   "ver": "v0.2.9",
-   "xlsx": "20261206_戴爾個股模型_v0.2.9.xlsx",
+   "date": "2026-12-19",
+   "ver": "v0.3.0",
+   "xlsx": "20261219_戴爾個股模型_v0.3.0.xlsx",
    "read": {
     "name": "Dell",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/dell.html"
    }
   },
@@ -14772,10 +14676,10 @@
    "xlsx": "20261206_美超微個股模型_v0.3.10.xlsx",
    "read": {
     "name": "Supermicro",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.10",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/smci.html"
    }
   },
@@ -14788,10 +14692,10 @@
    "xlsx": "20261217_奇鋐個股模型_v0.3.11.xlsx",
    "read": {
     "name": "奇鋐",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.11",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/avc.html"
    }
   },
@@ -14801,15 +14705,7 @@
    "title": "光寶個股模型",
    "date": "2026-12-17",
    "ver": "v0.4.9",
-   "xlsx": "20261217_光寶個股模型_v0.4.9.xlsx",
-   "read": {
-    "name": "光寶科技",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.4.9",
-    "px_date": "2026-12-18",
-    "page": "stocks/liteon.html"
-   }
+   "xlsx": "20261217_光寶個股模型_v0.4.9.xlsx"
   },
   "3324": {
    "folder": "auras",
@@ -14820,10 +14716,10 @@
    "xlsx": "20261217_雙鴻個股模型_v0.2.11.xlsx",
    "read": {
     "name": "雙鴻",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.11",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/auras.html"
    }
   },
@@ -14833,15 +14729,7 @@
    "title": "健策個股模型",
    "date": "2026-12-17",
    "ver": "v0.2.10",
-   "xlsx": "20261217_健策個股模型_v0.2.10.xlsx",
-   "read": {
-    "name": "健策精密",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.2.10",
-    "px_date": "2026-12-18",
-    "page": "stocks/jentech.html"
-   }
+   "xlsx": "20261217_健策個股模型_v0.2.10.xlsx"
   },
   "ARM": {
    "folder": "arm",
@@ -14852,10 +14740,10 @@
    "xlsx": "20261216_Arm個股模型_v0.3.9.xlsx",
    "read": {
     "name": "Arm",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/arm.html"
    }
   },
@@ -14868,10 +14756,10 @@
    "xlsx": "20261205_日月光投控個股模型_v0.2.10.xlsx",
    "read": {
     "name": "日月光",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.10",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/ase.html"
    }
   },
@@ -14884,10 +14772,10 @@
    "xlsx": "20261205_聯電個股模型_v0.2.7.xlsx",
    "read": {
     "name": "聯電",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-18",
     "model_ver": "v0.2.7",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/umc.html"
    }
   },
@@ -14900,10 +14788,10 @@
    "xlsx": "20261205_世界先進個股模型_v0.3.4.xlsx",
    "read": {
     "name": "世界先進",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.3.4",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/vis.html"
    }
   },
@@ -14916,10 +14804,10 @@
    "xlsx": "20261206_台燿個股模型_v0.2.8.xlsx",
    "read": {
     "name": "台燿",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.8",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/tuc.html"
    }
   },
@@ -14932,10 +14820,10 @@
    "xlsx": "20261207_旺矽個股模型_v0.2.9.xlsx",
    "read": {
     "name": "旺矽",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.2.9",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/mpi.html"
    }
   },
@@ -14948,10 +14836,10 @@
    "xlsx": "20261121_英特爾個股模型_v0.1.1.xlsx",
    "read": {
     "name": "Intel",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.1.1",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/intc.html"
    }
   },
@@ -14961,15 +14849,7 @@
    "title": "格芯個股模型",
    "date": "2026-12-04",
    "ver": "v0.1.2",
-   "xlsx": "20261204_格芯個股模型_v0.1.2.xlsx",
-   "read": {
-    "name": "GlobalFoundries",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.1.2",
-    "px_date": "2026-12-18",
-    "page": "stocks/gfs.html"
-   }
+   "xlsx": "20261204_格芯個股模型_v0.1.2.xlsx"
   },
   "8035": {
    "folder": "tel",
@@ -14981,35 +14861,27 @@
   },
   "VRT": {
    "folder": "vrt",
-   "file": "20261216_Vertiv個股模型_v0.1.3.html",
+   "file": "20261219_Vertiv個股模型_v0.1.4.html",
    "title": "Vertiv個股模型",
-   "date": "2026-12-16",
-   "ver": "v0.1.3",
-   "xlsx": "20261216_Vertiv個股模型_v0.1.3.xlsx",
+   "date": "2026-12-19",
+   "ver": "v0.1.4",
+   "xlsx": "20261219_Vertiv個股模型_v0.1.4.xlsx",
    "read": {
     "name": "Vertiv",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.1.3",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/vrt.html"
    }
   },
   "ABBN": {
    "folder": "abb",
-   "file": "20261216_ABB個股模型_v0.1.3.html",
+   "file": "20261219_ABB個股模型_v0.1.4.html",
    "title": "ABB個股模型",
-   "date": "2026-12-16",
-   "ver": "v0.1.3",
-   "xlsx": "20261216_ABB個股模型_v0.1.3.xlsx",
-   "read": {
-    "name": "ABB",
-    "ver": "v2.0",
-    "date": "2026-12-19",
-    "model_ver": "v0.1.3",
-    "px_date": "2026-12-17",
-    "page": "stocks/abb.html"
-   }
+   "date": "2026-12-19",
+   "ver": "v0.1.4",
+   "xlsx": "20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "3702": {
    "folder": "wpg",
@@ -15020,26 +14892,26 @@
    "xlsx": "20261207_大聯大個股模型_v0.1.0.xlsx",
    "read": {
     "name": "大聯大",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.1.0",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/wpg.html"
    }
   },
   "8996": {
    "folder": "kaori",
-   "file": "20261216_高力個股模型_v0.1.1.html",
+   "file": "20261219_高力個股模型_v0.1.2.html",
    "title": "高力個股模型",
-   "date": "2026-12-16",
-   "ver": "v0.1.1",
-   "xlsx": "20261216_高力個股模型_v0.1.1.xlsx",
+   "date": "2026-12-19",
+   "ver": "v0.1.2",
+   "xlsx": "20261219_高力個股模型_v0.1.2.xlsx",
    "read": {
     "name": "高力",
-    "ver": "v2.1",
-    "date": "2026-12-19",
+    "ver": "v2.0",
+    "date": "2026-12-17",
     "model_ver": "v0.1.1",
-    "px_date": "2026-12-18",
+    "px_date": "2026-12-11",
     "page": "stocks/kaori.html"
    }
   }

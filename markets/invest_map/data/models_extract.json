@@ -6610,112 +6610,112 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "AMAT": {
-  "model": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx",
+  "model": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx",
   "v2": true,
   "tp": {
-   "value": 239.559475669676,
+   "value": 238.797161485978,
    "cell": "Val!B136",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tp_dcf": {
-   "value": 153.713437351485,
+   "value": 149.338004106058,
    "cell": "Val!B122",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tp_comp": {
-   "value": 389.85975573781,
+   "value": 393.275229802109,
    "cell": "Val!B137",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tp_cons": {
-   "value": 627.83,
+   "value": 555.57,
    "cell": "Val!B138",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "up": {
-   "value": -0.270214255858713,
+   "value": -0.272536543558936,
    "cell": "Val!B139",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "up_comp": {
-   "value": 0.187655345949115,
+   "value": 0.198060128622151,
    "cell": "Val!B140",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tp_comp_adj": {
-   "value": 325.405513987868,
+   "value": 328.256318865899,
    "cell": "Val!B166",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "old_rule": {
-   "value": 303.154893192557,
+   "value": 305.70614923124,
    "cell": "Val!B47",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!B146",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!B147",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "dcf_A": {
-   "value": 204.608164349457,
+   "value": 200.490376738536,
    "cell": "Val!B119",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "dcf_C": {
-   "value": 107.069529822576,
+   "value": 102.505832309269,
    "cell": "Val!D119",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "model_px": {
    "value": 328.26001,
    "cell": "Val!B92",
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx",
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx",
    "date": "2026-12-18"
   },
   "coord": {
    "rec_cur": {
     "value": "放空",
     "cell": "Coord!B15",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    "rec_alt": {
     "value": "放空",
     "cell": "Coord!C15",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    "tp_cur": {
-    "value": 239.559475669676,
+    "value": 238.797161485978,
     "cell": "Coord!B11",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    "tp_alt": {
-    "value": 218.955439833813,
+    "value": 218.103107147947,
     "cell": "Coord!C11",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    "differ": false
   },
   "pe_fy28": [
    {
-    "value": 16.9146955731906,
+    "value": 16.7656180461635,
     "cell": "Val!B98",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    {
-    "value": 19.1061173232985,
+    "value": 18.9408879394114,
     "cell": "Val!C98",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    },
    {
-    "value": 24.1639793651482,
+    "value": 23.957988967126,
     "cell": "Val!D98",
-    "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+    "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
    }
   ],
   "cash": {
@@ -6723,57 +6723,52 @@
    "label": "PL 頁各情境模型年度淨利（不含實績）",
    "values": [
     [
-     "FY2026（錨點）",
-     10179.92,
-     "PL!D11"
-    ],
-    [
      "FY2027",
-     12880.0307320146,
+     13010.5334842503,
      "PL!E11"
     ],
     [
      "FY2028",
-     15174.6216786038,
+     15335.4056918905,
      "PL!F11"
     ],
     [
      "FY2029",
-     16737.212205405,
+     16912.8915570541,
      "PL!G11"
     ],
     [
      "FY2027",
-     12737.5277695618,
+     12866.1578891295,
      "PL!E21"
     ],
     [
      "FY2028",
-     13434.1322095268,
+     13574.2080960322,
      "PL!F21"
     ],
     [
      "FY2029",
-     13227.2576417447,
+     13366.039039675,
      "PL!G21"
     ],
     [
      "FY2027",
-     12346.1837783788,
+     12471.5573970663,
      "PL!E31"
     ],
     [
      "FY2028",
-     10622.1786673979,
+     10731.6000005671,
      "PL!F31"
     ],
     [
      "FY2029",
-     10350.3951440562,
+     10457.3982362992,
      "PL!G31"
     ]
    ],
-   "file": "amat/dist/20261206_應用材料個股模型_v0.4.8.xlsx"
+   "file": "amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -8938,107 +8933,107 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "DELL": {
-  "model": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx",
+  "model": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx",
   "v2": true,
   "tp": {
-   "value": 223.719574892653,
+   "value": 269.441964254939,
    "cell": "Val!B39",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tp_dcf": {
-   "value": 245.969146502216,
+   "value": 295.453903717369,
    "cell": "Val!B24",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tp_comp": {
-   "value": 273.509101843386,
+   "value": 330.472657754212,
    "cell": "Val!B40",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tp_cons": {
-   "value": 593,
+   "value": 476.16,
    "cell": "Val!B41",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "up": {
-   "value": -0.3684697956453,
+   "value": -0.239401653479355,
    "cell": "Val!B42",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "up_comp": {
-   "value": -0.227920672284019,
+   "value": -0.0671202321687746,
    "cell": "Val!B43",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tp_comp_adj": {
-   "value": 201.470003283089,
+   "value": 243.430024792509,
    "cell": "Val!B154",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tier6": {
-   "value": "−25%～−50%",
+   "value": "0%～−25%",
    "cell": "Val!B48",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "rec": {
-   "value": "放空",
+   "value": "中立",
    "cell": "Val!B49",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "dcf_A": {
-   "value": 337.523451957838,
+   "value": 412.92312052023,
    "cell": "Val!B21",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "dcf_C": {
-   "value": 184.64101694283,
+   "value": 218.991836373503,
    "cell": "Val!D21",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "model_px": {
    "value": 354.25,
    "cell": "Val!B55",
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx",
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx",
    "date": "2026-12-18"
   },
   "coord": {
    "rec_cur": {
-    "value": "放空",
+    "value": "中立",
     "cell": "Coord!B15",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
    "rec_alt": {
     "value": "放空",
     "cell": "Coord!C15",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
    "tp_cur": {
-    "value": 223.719574892653,
+    "value": 269.441964254939,
     "cell": "Coord!B11",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
    "tp_alt": {
-    "value": 212.188479252138,
+    "value": 253.537402854124,
     "cell": "Coord!C11",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
-   "differ": false
+   "differ": true
   },
   "pe_fy28": [
    {
-    "value": 13.4712363696473,
+    "value": 11.2109631858425,
     "cell": "Val!B58",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
    {
-    "value": 13.4712363696473,
+    "value": 11.2109631858425,
     "cell": "Val!C58",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    },
    {
-    "value": 13.4712363696473,
+    "value": 11.2109631858425,
     "cell": "Val!D58",
-    "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+    "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
    }
   ],
   "cash": {
@@ -9047,76 +9042,76 @@
    "values": [
     [
      "FY2027（錨點）",
-     16.524,
+     19.1436,
      "PL!D13"
     ],
     [
      "FY2028",
-     16.5290975445805,
+     19.7696227189372,
      "PL!E13"
     ],
     [
      "FY2029",
-     20.5119374500886,
+     25.0356651276444,
      "PL!F13"
     ],
     [
      "FY2030",
-     21.5545366815374,
+     26.3519064383772,
      "PL!G13"
     ],
     [
      "FY2031（收斂）",
-     22.7526053501376,
+     27.8176973707754,
      "PL!H13"
     ],
     [
      "FY2032（收斂）",
-     24.1177616711458,
+     29.4867592130219,
      "PL!I13"
     ],
     [
      "FY2029",
-     15.8907324002521,
+     19.0219471532243,
      "PL!F27"
     ],
     [
      "FY2030",
-     15.6954892072148,
+     18.6611412507764,
      "PL!G27"
     ],
     [
      "FY2031（收斂）",
-     15.0726816347068,
+     17.9182949612549,
      "PL!H27"
     ],
     [
      "FY2032（收斂）",
-     14.8505579053532,
+     17.6542358776153,
      "PL!I27"
     ],
     [
      "FY2029",
-     14.0517285732194,
+     16.7506497334257,
      "PL!F41"
     ],
     [
      "FY2030",
-     14.6521791877067,
+     17.4998493017197,
      "PL!G41"
     ],
     [
      "FY2031（收斂）",
-     13.6160454755084,
+     16.2629329585903,
      "PL!H41"
     ],
     [
      "FY2032（收斂）",
-     12.345214564461,
+     14.7450592157885,
      "PL!I41"
     ]
    ],
-   "file": "dell/dist/20261206_戴爾個股模型_v0.2.9.xlsx"
+   "file": "dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -11923,84 +11918,84 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "VRT": {
-  "model": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx",
+  "model": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx",
   "v2": true,
   "tp": {
-   "value": 124.570467464594,
+   "value": 124.572661398414,
    "cell": "Val!B50",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tp_dcf": {
-   "value": 69.6830127976848,
+   "value": 69.6850713309968,
    "cell": "Val!B33",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tp_comp": {
-   "value": 184.615258006145,
+   "value": 184.617654281843,
    "cell": "Val!B49",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tp_cons": {
    "value": 334.29,
    "cell": "Val!B51",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "up": {
-   "value": -0.350552793058293,
+   "value": -0.35054135500062,
    "cell": "Val!B53",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "up_comp": {
-   "value": -0.0375097235226232,
+   "value": -0.0374972305570669,
    "cell": "Val!B54",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tp_comp_adj": {
-   "value": 179.457922131504,
+   "value": 179.460251465831,
    "cell": "Val!B75",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!B78",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!B79",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "dcf_A": {
-   "value": 88.2455581898178,
+   "value": 88.248215540536,
    "cell": "Val!B30",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "dcf_C": {
-   "value": 39.650366037425,
+   "value": 39.6517216947953,
    "cell": "Val!D30",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "model_px": {
    "value": 191.809998,
    "cell": "Val!B6",
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx",
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx",
    "date": "2026-12-18"
   },
   "pe_fy28": [
    {
-    "value": 18.4442527771118,
+    "value": 18.4439817552218,
     "cell": "Val!B9",
-    "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+    "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
    },
    {
-    "value": 20.5572825826836,
+    "value": 20.5569812877623,
     "cell": "Val!C9",
-    "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+    "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
    },
    {
-    "value": 27.9397445746414,
+    "value": 27.9390247091665,
     "cell": "Val!D9",
-    "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+    "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
    }
   ],
   "cash": {
@@ -12014,173 +12009,173 @@
     ],
     [
      "FY2027",
-     3.30512914773218,
+     3.30510981399783,
      "PL!E11"
     ],
     [
      "FY2028",
-     4.10821445491581,
+     4.10827482236039,
      "PL!F11"
     ],
     [
      "FY2029",
-     3.79055729950662,
+     3.7906740975844,
      "PL!G11"
     ],
     [
      "FY2030（收斂）",
-     3.73611477331961,
+     3.73625229703177,
      "PL!H11"
     ],
     [
      "FY2031（收斂）",
-     3.80268734959641,
+     3.80283836456237,
      "PL!I11"
     ],
     [
      "FY2032（收斂）",
-     3.99282171707623,
+     3.99298028279049,
      "PL!J11"
     ],
     [
      "FY2027",
-     3.23178306237824,
+     3.23176410279172,
      "PL!E22"
     ],
     [
      "FY2028",
-     3.68594173691416,
+     3.68599576019268,
      "PL!F22"
     ],
     [
      "FY2029",
-     3.21184201260181,
+     3.21194105549359,
      "PL!G22"
     ],
     [
      "FY2030（收斂）",
-     3.00445703064687,
+     3.00456671138337,
      "PL!H22"
     ],
     [
      "FY2031（收斂）",
-     2.91192857446107,
+     2.91204283872755,
      "PL!I22"
     ],
     [
      "FY2032（收斂）",
-     2.92035784138714,
+     2.92047243641861,
      "PL!J22"
     ],
     [
      "FY2027",
-     3.01174480631643,
+     3.01172696917338,
      "PL!E33"
     ],
     [
      "FY2028",
-     2.71201283414111,
+     2.71208271075374,
      "PL!F33"
     ],
     [
      "FY2029",
-     1.74046112054622,
+     1.74054779144963,
      "PL!G33"
     ],
     [
      "FY2030（收斂）",
-     1.44749906990463,
+     1.44757732692189,
      "PL!H33"
     ],
     [
      "FY2031（收斂）",
-     1.29277148526091,
+     1.29284393781891,
      "PL!I33"
     ],
     [
      "FY2032（收斂）",
-     1.23316035566277,
+     1.23322946735281,
      "PL!J33"
     ]
    ],
-   "file": "vrt/dist/20261216_Vertiv個股模型_v0.1.3.xlsx"
+   "file": "vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "ABBN": {
-  "model": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx",
+  "model": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx",
   "v2": true,
   "tp": {
-   "value": 51.7898687830792,
+   "value": 51.7897575969319,
    "cell": "Val!B10",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "tp_dcf": {
-   "value": 41.8801412078264,
+   "value": 41.8800837545233,
    "cell": "Val!B8",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "tp_comp": {
-   "value": 61.6995963583319,
+   "value": 61.6994314393405,
    "cell": "Val!B9",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "tp_cons": {
    "value": 83.71,
    "cell": "Val!B11",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "up": {
-   "value": -0.244164170306675,
+   "value": -0.244165792988404,
    "cell": "Val!B12",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "up_comp": {
-   "value": -0.0995388345050288,
+   "value": -0.0995412413789146,
    "cell": "Val!B13",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "tier6": {
    "value": "0%～−25%",
    "cell": "Val!B14",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "rec": {
    "value": "中立",
    "cell": "Val!B15",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "dcf_A": {
-   "value": 47.5976529245049,
+   "value": 47.5975851742923,
    "cell": "Val!B7",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "dcf_C": {
-   "value": 33.3213804318778,
+   "value": 33.3213385004839,
    "cell": "Val!D7",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "model_px": {
    "value": 68.519997,
    "cell": "Val!B6",
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx",
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx",
    "date": "2026-12-17"
   },
   "pe_fy28": [
    {
-    "value": 19.1037650035459,
+    "value": 19.1038194786095,
     "cell": "Val!B69",
-    "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+    "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
    },
    {
-    "value": 20.9502828535533,
+    "value": 20.9503386779775,
     "cell": "Val!C69",
-    "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+    "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
    },
    {
-    "value": 25.0494652506744,
+    "value": 25.0495240309396,
     "cell": "Val!D69",
-    "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+    "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
    }
   ],
   "cash": {
@@ -12194,96 +12189,96 @@
     ],
     [
      "FY2027E",
-     6.88575619786934,
+     6.88570770920325,
      "PL!G24"
     ],
     [
      "FY2028E",
-     7.60321500766103,
+     7.60319332688552,
      "PL!H24"
     ],
     [
      "FY2029E",
-     8.00224867525045,
+     8.00224575392139,
      "PL!I24"
     ],
     [
      "FY2030E",
-     8.61928320326055,
+     8.61928210095395,
      "PL!J24"
     ],
     [
      "FY2031E",
-     9.08766301959034,
+     9.08765968614792,
      "PL!K24"
     ],
     [
      "FY2032E",
-     9.25597100162782,
+     9.25596057881984,
      "PL!L24"
     ],
     [
      "FY2027E",
-     6.3772263386928,
+     6.37718496213313,
      "PL!G66"
     ],
     [
      "FY2028E",
-     6.93308218285721,
+     6.93306370891622,
      "PL!H66"
     ],
     [
      "FY2029E",
-     7.20135585152317,
+     7.2013533660015,
      "PL!I66"
     ],
     [
      "FY2030E",
-     7.63836938874766,
+     7.63836845232296,
      "PL!J66"
     ],
     [
      "FY2031E",
-     7.93202202847593,
+     7.93201920114194,
      "PL!K66"
     ],
     [
      "FY2032E",
-     7.95484933686162,
+     7.95484051089763,
      "PL!L66"
     ],
     [
      "FY2027E",
-     5.46681768382672,
+     5.46678711618245,
      "PL!G108"
     ],
     [
      "FY2028E",
-     5.79852828490536,
+     5.79851467829831,
      "PL!H108"
     ],
     [
      "FY2029E",
-     5.90135751421499,
+     5.90135568929538,
      "PL!I108"
     ],
     [
      "FY2030E",
-     6.11161380237469,
+     6.11161311706636,
      "PL!J108"
     ],
     [
      "FY2031E",
-     6.20120184396982,
+     6.20119978179247,
      "PL!K108"
     ],
     [
      "FY2032E",
-     6.07974645519922,
+     6.07974004025086,
      "PL!L108"
     ]
    ],
-   "file": "abb/dist/20261216_ABB個股模型_v0.1.3.xlsx"
+   "file": "abb/dist/20261219_ABB個股模型_v0.1.4.xlsx"
   },
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
@@ -12468,84 +12463,84 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "8996": {
-  "model": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx",
+  "model": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx",
   "v2": true,
   "tp": {
-   "value": 582.91972866768,
+   "value": 582.932192699439,
    "cell": "Val!B55",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tp_dcf": {
-   "value": 299.763479573353,
+   "value": 299.776062672806,
    "cell": "Val!B33",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tp_comp": {
-   "value": 866.075977762006,
+   "value": 866.088322726071,
    "cell": "Val!B54",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tp_cons": {
    "value": 1823,
    "cell": "Val!B56",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "up": {
-   "value": -0.571382552450235,
+   "value": -0.571373387721001,
    "cell": "Val!B58",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "up_comp": {
-   "value": -0.363179428116172,
+   "value": -0.363170350936713,
    "cell": "Val!B59",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tp_comp_adj": {
-   "value": 866.075977762006,
+   "value": 866.088322726071,
    "cell": "Val!B85",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tier6": {
    "value": "小於 −50%",
    "cell": "Val!B88",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "rec": {
    "value": "強力放空",
    "cell": "Val!B89",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "dcf_A": {
-   "value": 424.68542826888,
+   "value": 424.70278405134,
    "cell": "Val!B30",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "dcf_C": {
-   "value": 101.082528044865,
+   "value": 101.088504494274,
    "cell": "Val!D30",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "model_px": {
    "value": 1360,
    "cell": "Val!B6",
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx",
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx",
    "date": "2026-12-18"
   },
   "pe_fy28": [
    {
-    "value": 28.9323772068632,
+    "value": 28.9319006944202,
     "cell": "Val!B9",
-    "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
    },
    {
-    "value": 32.7060755058688,
+    "value": 32.705532523481,
     "cell": "Val!C9",
-    "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
    },
    {
-    "value": 48.0923927804216,
+    "value": 48.0912093843553,
     "cell": "Val!D9",
-    "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
    }
   ],
   "cash": {
@@ -12559,96 +12554,96 @@
     ],
     [
      "FY2027",
-     3.20824641372026,
+     3.20822509600676,
      "PL!E12"
     ],
     [
      "FY2028",
-     4.37755691813516,
+     4.37762901710866,
      "PL!F12"
     ],
     [
      "FY2029",
-     4.20210660541073,
+     4.20224294280243,
      "PL!G12"
     ],
     [
      "FY2030（收斂）",
-     4.19252795002516,
+     4.1926942935468,
      "PL!H12"
     ],
     [
      "FY2031（收斂）",
-     4.29256273830235,
+     4.2927481748335,
      "PL!I12"
     ],
     [
      "FY2032（收斂）",
-     4.50719087521746,
+     4.50738558357518,
      "PL!J12"
     ],
     [
      "FY2027",
-     3.12577137841635,
+     3.12575054862085,
      "PL!E24"
     ],
     [
      "FY2028",
-     3.87246485679008,
+     3.87252914805986,
      "PL!F24"
     ],
     [
      "FY2029",
-     3.50843762657288,
+     3.50855328301193,
      "PL!G24"
     ],
     [
      "FY2030（收斂）",
-     3.30570729824344,
+     3.30583949644181,
      "PL!H24"
     ],
     [
      "FY2031（收斂）",
-     3.2151088079906,
+     3.21524831735543,
      "PL!I24"
     ],
     [
      "FY2032（收斂）",
-     3.22441570190846,
+     3.2245556151162,
      "PL!J24"
     ],
     [
      "FY2027",
-     2.79587123720067,
+     2.79585235907724,
      "PL!E36"
     ],
     [
      "FY2028",
-     2.63353766942451,
+     2.63360247374444,
      "PL!F36"
     ],
     [
      "FY2029",
-     1.63010653066855,
+     1.6301870339747,
      "PL!G36"
     ],
     [
      "FY2030（收斂）",
-     1.30266368595613,
+     1.30273549644188,
      "PL!H36"
     ],
     [
      "FY2031（收斂）",
-     1.14227738936836,
+     1.14234333811508,
      "PL!I36"
     ],
     [
      "FY2032（收斂）",
-     1.08960570974748,
+     1.08966861752421,
      "PL!J36"
     ]
    ],
-   "file": "kaori/dist/20261216_高力個股模型_v0.1.1.xlsx"
+   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12892,73 +12887,73 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "ORCL": {
-  "model": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
+  "model": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 63.9364012720377,
+   "value": 60.4590525187264,
    "cell": "Val!C75",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_dcf": {
-   "value": 39.7981381496101,
+   "value": 39.7130444799763,
    "cell": "Val!C73",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_comp": {
-   "value": 88.0746643944652,
+   "value": 81.2050605574766,
    "cell": "Val!C74",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tp_cons": {
-   "value": 237.36,
+   "value": 204.36,
    "cell": "Val!C77",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up": {
-   "value": -0.368154943452538,
+   "value": -0.49809851385831,
    "cell": "Val!C78",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "up_comp": {
-   "value": -0.129610985329922,
+   "value": -0.325875301082506,
    "cell": "Val!C79",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "tier6": {
    "value": "−25%～−50%",
    "cell": "Val!C80",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "rec": {
    "value": "放空",
    "cell": "Val!C81",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_A": {
-   "value": 54.3438157412894,
+   "value": 51.0160836313585,
    "cell": "Val!C30",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "dcf_C": {
-   "value": 17.0069367195737,
+   "value": 22.6758624459114,
    "cell": "Val!E30",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx"
   },
   "model_px": {
-   "value": 101.19,
+   "value": 120.459999,
    "cell": "Val!C76",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
-   "date": "2026-11-20"
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
+   "date": "2026-12-18"
   },
   "cash": {
    "basis": "現金流",
-   "file": "oracle/dist/20261206_Oracle個股模型_v0.5.6.xlsx",
-   "label": "自由現金流扣股利五年合計（基準情境 B；A 97.1、C -1.7）",
+   "file": "oracle/dist/20261219_Oracle個股模型_v0.6.2.xlsx",
+   "label": "自由現金流扣股利五年合計（基準情境 B；A 82.5、C 16.1）",
    "values": [
     [
      "情境 B 五年合計",
-     59.1004943404425,
+     51.783682246677,
      "CF!D4"
     ]
    ]

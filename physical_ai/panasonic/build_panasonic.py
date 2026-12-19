@@ -13,8 +13,8 @@ from openpyxl.workbook.defined_name import DefinedName
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-VER = "v0.1"
-DATE = "20261207"
+VER = "v0.1.1"
+DATE = "20261219"
 NAME = f"{DATE}_Panasonic個股模型_{VER}.xlsx"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True)
 HDR = PatternFill("solid", fgColor="DDEBF7")
@@ -245,8 +245,8 @@ for s, v in (("A", 0.25), ("B", 0.50), ("C", 0.25)):
 
 sec("G. 分部倍數：Industry＝FA 同業 EV/NOPAT；產業與民生電池＝電池同業 EV/NOPAT（2026-11-20 收盤的企業價值 ÷ 該同業本專案模型情境 B FY2027 NOPAT）；Smart Life、HVAC & CC、Electric Works、Connect＝永續法 EV/NOPAT（同業收盤檔報價日未取得）")
 # 同業 EV/NOPAT（FY2027 情境 B）：EV＝2026-11-20 收盤 × 股數 − 現金與非營業投資 ＋ 有息負債 ＋ 租賃 ＋ 非控制權益；NOPAT＝情境 B 營業利益 ×(1 − 該模型稅率)。各項取自該同業模型成品的具名儲存格與 README
-PEERS_IND = [("evx_nidec", "Nidec 6594.T（馬達）", f"({CL['6594.T']}*1146/1000-852.37+1113.404)/(222.3*(1-0.30))",
-              "physical_ai/nidec 成品：sh_v 1,146 百萬股、cash_v 852.37、debt_v 1,113.404（十億日圓）；README 營業利益「FY2028」222.3（該模型 FY2028＝2028年3月期，與本模型 FY2027 同期）；tax_w 30%"),
+PEERS_IND = [("evx_nidec", "Nidec 6594.T（馬達）", f"({CL['6594.T']}*1146.307/1000-778.181+1028.631)/(223.0*(1-0.30))",
+              "physical_ai/nidec v0.2 成品（2026-09-30 資產負債表）：sh_v 1,146.307 百萬股、cash_v 778.181、debt_v 1,028.631（十億日圓）；README 營業利益「FY2028」223.0（該模型 FY2028＝2028年3月期，與本模型 FY2027 同期）；tax_w 30%"),
              ("evx_keyence", "Keyence 6861.T（FA 感測）", f"({CL['6861.T']}*1212.6246/1000-1502.125-1691.841)/(916.1*(1-0.30))",
               "physical_ai/keyence 成品：sh_v 1,212.62 百萬股（分割後）、cash_v 1,502.1、投資有價證券 inv_v 1,691.8、無有息負債；README FY2027 營業利益 916.1；tax_r 30%"),
              ("evx_smc", "SMC 6273.T（FA 氣動元件）", f"({CL['6273.T']}*61.431/1000-689.169-46.678-76.636+0.242)/(304.6*(1-0.28))",
@@ -1196,6 +1196,7 @@ def write_readme(path, VR, PR, DR, bid, sens, revs, n_names, gc):
 - 核對指令（repo 根目錄）：`python3 tools/in_layout/check_in_layout.py <xlsx>`、`python3 tools/sens_coverage/check_sens_coverage.py <xlsx> --require-keycol`、`python3 tools/model_governance/check_governance.py <xlsx>`、`python3 tools/model_governance/check_rating_gate.py <xlsx> --strict`、`python3 tools/model_governance/check_zero_rows.py <xlsx>`、`python3 tools/model_governance/check_cached_values.py <xlsx>`、`python3 tools/segment_check/check_segments.py physical_ai/panasonic`、`python3 tools/company_html/check_company_html.py physical_ai/panasonic`、`python3 tools/company_html/check_layout_v13.py <html> --xlsx <xlsx>`、`bash physical_ai/check_excel_names.sh`。
 
 ## 版本紀錄
+- v0.1.1（2026-12-19）：同業 Nidec 的股數、現金、有息負債與 FY2028 營業利益改讀 Nidec v0.2（FY2027 中間期滾入）；其他輸入不變。
 - v0.1（2026-12-07）：初版；現價 {inv('px'):,.0f}（2026-11-20 收盤）；加權目標價 {f0(tp)}、上檔 {pc(up)}、估值評等 {rt0}、投資建議 {g(f"B{VR['rec']}")}。
 """
     open(os.path.join(HERE, "README.md"), "w").write(txt)

@@ -79,7 +79,7 @@ SPEC = {
     ["營業利益率（FY2028 起）", ["m_naif", "m_csgf"]],
     ["成長率", ["g_tr28", "g_tr29", "g_tr30", "g_st28", "g_st29", "g_st30", "g_csg28", "g_csg29", "g_csg30"]]]],
   [CO, [
-    ["FY2027 錨點（上半年實績＋公司全年指引＋下半年假設）", ["g_rev", "g_ai", "g_eps", "g_q3rev", "st_h2", "csg_h2", "isg_h2m", "csg_h2m", "h2_sh"]],
+    ["FY2027 錨點（前三季實績＋公司全年指引＋第四季假設）", ["g_rev", "g_ai", "g_eps", "g_q4rev", "st_q4", "csg_q4", "isg_q4m", "csg_q4m", "q4_sh"]],
     ["淨利係數與股數（FY2028 起）", ["nio_f", "sh_g"]],
     ["股價、市場倍數與共識", ["px", "pe_ttm", "fpe", "cons_feps", "cons_tp", "so"]],
     ["目標價規則（情境權重、DCF 權重）", ["tp_wA", "tp_wB", "tp_wC", "tp_w_dcf"]],
@@ -255,7 +255,7 @@ S = {s_["id"]: s_ for s_ in cfg["sections"]}
 RD, PLW, RV = WBF["README"], WBF["PL"], WBF["RevDCF"]
 r13 = find("README", "v1.3 展示層")
 RM = dict(zip(["hero", "rec", "o1", "o2", "o3", "o4", "o5", "drv", "ver"], range(r13 + 1, r13 + 10)))
-assert str(RD[f"A{RM['ver']}"].value).startswith("v0.2.9"), RD[f"A{RM['ver']}"].value
+assert str(RD[f"A{RM['ver']}"].value).startswith("v0.3.0"), RD[f"A{RM['ver']}"].value
 cfg["layout"] = "v1.3"
 old_note = cfg["hero"]["note"]
 cfg["hero"]["note"] = [f"@README!A{RM['hero']}"]            # 橫幅只留 ≤200 字白話；評等規則與相對倍數調整說明移到估值章
