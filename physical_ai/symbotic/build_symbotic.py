@@ -852,6 +852,7 @@ def main():
     SE["H2"] = f"build_id {bid}"; wb.save(raw)
     out = recalc_many([raw], os.path.join(tmp, "o"))[0]
     shutil.copy(out, os.path.join(dist, NAME))
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "tools", "model_governance", "excel_names.py"), "--fix", os.path.join(dist, NAME)], check=True)   # Excel 不接受像儲存格位址的名稱（r12 → _r12；12-19 每週換價 verify 擋下）
     wbv = openpyxl.load_workbook(os.path.join(dist, NAME), data_only=True)
     errs = [(ws.title, c.coordinate, c.value) for ws in wbv for row in ws.iter_rows() for c in row
             if isinstance(c.value, str) and (c.value.startswith("#") or c.value.startswith("Err:"))]
