@@ -356,7 +356,17 @@
    "ver": "v0.1.1",
    "url": "models/harmonic_drive/20261123_哈默納科個股模型_v0.1.1.html",
    "local": "../../harmonic_drive/dist/20261123_哈默納科個股模型_v0.1.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "哈默納科",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/harmonic_drive.html",
+    "url": "../stocks/harmonic_drive.html",
+    "local": "../../../markets/stock_pages/site/harmonic_drive.html"
+   }
   },
   "6268": {
    "folder": "nabtesco",
@@ -400,7 +410,17 @@
    "ver": "v0.1.1",
    "url": "models/yaskawa/20261123_安川電機個股模型_v0.1.1.html",
    "local": "../../yaskawa/dist/20261123_安川電機個股模型_v0.1.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "安川電機",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/yaskawa.html",
+    "url": "../stocks/yaskawa.html",
+    "local": "../../../markets/stock_pages/site/yaskawa.html"
+   }
   },
   "WAYMO": {
    "folder": "waymo",
@@ -433,7 +453,17 @@
    "ver": "v0.1",
    "url": "models/mobileye/20261123_Mobileye個股模型_v0.1.html",
    "local": "../../mobileye/dist/20261123_Mobileye個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "Mobileye",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/mobileye.html",
+    "url": "../stocks/mobileye.html",
+    "local": "../../../markets/stock_pages/site/mobileye.html"
+   }
   },
   "9660": {
    "folder": "horizon",
@@ -444,7 +474,17 @@
    "ver": "v0.1",
    "url": "models/horizon/20261123_地平線個股模型_v0.1.html",
    "local": "../../horizon/dist/20261123_地平線個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "地平線",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/horizon.html",
+    "url": "../stocks/horizon.html",
+    "local": "../../../markets/stock_pages/site/horizon.html"
+   }
   },
   "PONY": {
    "folder": "pony",
@@ -466,7 +506,17 @@
    "ver": "v0.1",
    "url": "models/ubtech/20261123_優必選個股模型_v0.1.html",
    "local": "../../ubtech/dist/20261123_優必選個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "優必選",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/ubtech.html",
+    "url": "../stocks/ubtech.html",
+    "local": "../../../markets/stock_pages/site/ubtech.html"
+   }
   },
   "UNITREE": {
    "folder": "unitree",
@@ -477,7 +527,17 @@
    "ver": "v0.1",
    "url": "models/unitree/20261123_宇樹個股模型_v0.1.html",
    "local": "../../unitree/dist/20261123_宇樹個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "宇樹科技",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-11-20",
+    "page": "stocks/unitree.html",
+    "url": "../stocks/unitree.html",
+    "local": "../../../markets/stock_pages/site/unitree.html"
+   }
   },
   "2590": {
    "folder": "geekplus",
@@ -488,7 +548,17 @@
    "ver": "v0.1.1",
    "url": "models/geekplus/20261123_極智嘉個股模型_v0.1.1.html",
    "local": "../../geekplus/dist/20261123_極智嘉個股模型_v0.1.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "極智嘉",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/geekplus.html",
+    "url": "../stocks/geekplus.html",
+    "local": "../../../markets/stock_pages/site/geekplus.html"
+   }
   },
   "SYM": {
    "folder": "symbotic",
@@ -520,7 +590,17 @@
    "ver": "v0.1",
    "url": "models/nexteer/20261123_耐世特個股模型_v0.1.html",
    "local": "../../nexteer/dist/20261123_耐世特個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "耐世特",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/nexteer.html",
+    "url": "../stocks/nexteer.html",
+    "local": "../../../markets/stock_pages/site/nexteer.html"
+   }
   },
   "6481": {
    "folder": "thk",
@@ -531,7 +611,17 @@
    "ver": "v0.1",
    "url": "models/thk/20261123_THK個股模型_v0.1.html",
    "local": "../../thk/dist/20261123_THK個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "THK",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/thk.html",
+    "url": "../stocks/thk.html",
+    "local": "../../../markets/stock_pages/site/thk.html"
+   }
   },
   "688017": {
    "folder": "leaderdrive",
@@ -542,7 +632,17 @@
    "ver": "v0.1",
    "url": "models/leaderdrive/20261123_綠的諧波個股模型_v0.1.html",
    "local": "../../leaderdrive/dist/20261123_綠的諧波個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "綠的諧波",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/leaderdrive.html",
+    "url": "../stocks/leaderdrive.html",
+    "local": "../../../markets/stock_pages/site/leaderdrive.html"
+   }
   },
   "6273": {
    "folder": "smc",
@@ -586,7 +686,17 @@
    "ver": "v0.1",
    "url": "models/zhaowei/20261124_兆威機電個股模型_v0.1.html",
    "local": "../../zhaowei/dist/20261124_兆威機電個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "兆威機電",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/zhaowei.html",
+    "url": "../stocks/zhaowei.html",
+    "local": "../../../markets/stock_pages/site/zhaowei.html"
+   }
   },
   "WRD": {
    "folder": "weride",
@@ -608,7 +718,17 @@
    "ver": "v0.1",
    "url": "models/nsk/20261124_NSK個股模型_v0.1.html",
    "local": "../../nsk/dist/20261124_NSK個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "NSK 日本精工",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/nsk.html",
+    "url": "../stocks/nsk.html",
+    "local": "../../../markets/stock_pages/site/nsk.html"
+   }
   },
   "NOVT": {
    "folder": "novanta",
@@ -640,7 +760,17 @@
    "ver": "v0.1",
    "url": "models/autostore/20261124_AutoStore個股模型_v0.1.html",
    "local": "../../autostore/dist/20261124_AutoStore個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "AutoStore",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/autostore.html",
+    "url": "../stocks/autostore.html",
+    "local": "../../../markets/stock_pages/site/autostore.html"
+   }
   },
   "KGX": {
    "folder": "kion",
@@ -651,7 +781,17 @@
    "ver": "v0.1",
    "url": "models/kion/20261124_KION個股模型_v0.1.html",
    "local": "../../kion/dist/20261124_KION個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "KION",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/kion.html",
+    "url": "../stocks/kion.html",
+    "local": "../../../markets/stock_pages/site/kion.html"
+   }
   },
   "300124": {
    "folder": "inovance",
@@ -673,7 +813,17 @@
    "ver": "v0.1",
    "url": "models/hengli/20261124_恒立液壓個股模型_v0.1.html",
    "local": "../../hengli/dist/20261124_恒立液壓個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "恒立液壓",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/hengli.html",
+    "url": "../stocks/hengli.html",
+    "local": "../../../markets/stock_pages/site/hengli.html"
+   }
   },
   "RRX": {
    "folder": "regal_rexnord",
@@ -706,7 +856,17 @@
    "ver": "v0.1",
    "url": "models/sunny/20261124_舜宇光學個股模型_v0.1.html",
    "local": "../../sunny/dist/20261124_舜宇光學個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "舜宇光學",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/sunny.html",
+    "url": "../stocks/sunny.html",
+    "local": "../../../markets/stock_pages/site/sunny.html"
+   }
   },
   "603667": {
    "folder": "wuzhou",
@@ -717,7 +877,17 @@
    "ver": "v0.1",
    "url": "models/wuzhou/20261124_五洲新春個股模型_v0.1.html",
    "local": "../../wuzhou/dist/20261124_五洲新春個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "五洲新春",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-11-20",
+    "page": "stocks/wuzhou.html",
+    "url": "../stocks/wuzhou.html",
+    "local": "../../../markets/stock_pages/site/wuzhou.html"
+   }
   },
   "603728": {
    "folder": "moons",
@@ -728,7 +898,17 @@
    "ver": "v0.1",
    "url": "models/moons/20261124_鳴志電器個股模型_v0.1.html",
    "local": "../../moons/dist/20261124_鳴志電器個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "鳴志電器",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/moons.html",
+    "url": "../stocks/moons.html",
+    "local": "../../../markets/stock_pages/site/moons.html"
+   }
   },
   "002050": {
    "folder": "sanhua",
@@ -739,7 +919,17 @@
    "ver": "v0.1",
    "url": "models/sanhua/20261124_三花智控個股模型_v0.1.html",
    "local": "../../sanhua/dist/20261124_三花智控個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "三花智控",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/sanhua.html",
+    "url": "../stocks/sanhua.html",
+    "local": "../../../markets/stock_pages/site/sanhua.html"
+   }
   },
   "601689": {
    "folder": "tuopu",
@@ -761,7 +951,17 @@
    "ver": "v0.1",
    "url": "models/estun/20261124_埃斯頓個股模型_v0.1.html",
    "local": "../../estun/dist/20261124_埃斯頓個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "埃斯頓",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/estun.html",
+    "url": "../stocks/estun.html",
+    "local": "../../../markets/stock_pages/site/estun.html"
+   }
   },
   "2498": {
    "folder": "robosense",
@@ -794,7 +994,17 @@
    "ver": "v0.1",
    "url": "models/schaeffler/20261124_舍弗勒個股模型_v0.1.html",
    "local": "../../schaeffler/dist/20261124_舍弗勒個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "Schaeffler",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/schaeffler.html",
+    "url": "../stocks/schaeffler.html",
+    "local": "../../../markets/stock_pages/site/schaeffler.html"
+   }
   },
   "6594": {
    "folder": "nidec",
@@ -816,7 +1026,17 @@
    "ver": "v0.1",
    "url": "models/orbbec/20261124_奧比中光個股模型_v0.1.html",
    "local": "../../orbbec/dist/20261124_奧比中光個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "奧比中光",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/orbbec.html",
+    "url": "../stocks/orbbec.html",
+    "local": "../../../markets/stock_pages/site/orbbec.html"
+   }
   },
   "002472": {
    "folder": "shuanghuan",
@@ -871,7 +1091,17 @@
    "ver": "v0.1",
    "url": "models/rainbow_robotics/20261129_RainbowRobotics個股模型_v0.1.html",
    "local": "../../rainbow_robotics/dist/20261129_RainbowRobotics個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "Rainbow Robotics",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/rainbow_robotics.html",
+    "url": "../stocks/rainbow_robotics.html",
+    "local": "../../../markets/stock_pages/site/rainbow_robotics.html"
+   }
   },
   "3665": {
    "folder": "bizlink",
@@ -882,7 +1112,17 @@
    "ver": "v0.1",
    "url": "models/bizlink/20261129_貿聯個股模型_v0.1.html",
    "local": "../../bizlink/dist/20261129_貿聯個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "貿聯-KY",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/bizlink.html",
+    "url": "../stocks/bizlink.html",
+    "local": "../../../markets/stock_pages/site/bizlink.html"
+   }
   },
   "603596": {
    "folder": "bethel",
@@ -893,7 +1133,17 @@
    "ver": "v0.1",
    "url": "models/bethel/20261129_伯特利個股模型_v0.1.html",
    "local": "../../bethel/dist/20261129_伯特利個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "伯特利",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/bethel.html",
+    "url": "../stocks/bethel.html",
+    "local": "../../../markets/stock_pages/site/bethel.html"
+   }
   },
   "603662": {
    "folder": "keli",
@@ -904,7 +1154,17 @@
    "ver": "v0.1",
    "url": "models/keli/20261129_柯力傳感個股模型_v0.1.html",
    "local": "../../keli/dist/20261129_柯力傳感個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "柯力傳感",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/keli.html",
+    "url": "../stocks/keli.html",
+    "local": "../../../markets/stock_pages/site/keli.html"
+   }
   },
   "6474": {
    "folder": "nachi",
@@ -915,7 +1175,17 @@
    "ver": "v0.1",
    "url": "models/nachi/20261129_不二越個股模型_v0.1.html",
    "local": "../../nachi/dist/20261129_不二越個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "不二越",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-11-20",
+    "page": "stocks/nachi.html",
+    "url": "../stocks/nachi.html",
+    "local": "../../../markets/stock_pages/site/nachi.html"
+   }
   },
   "4585": {
    "folder": "techman",
@@ -926,7 +1196,17 @@
    "ver": "v0.1",
    "url": "models/techman/20261129_達明機器人個股模型_v0.1.html",
    "local": "../../techman/dist/20261129_達明機器人個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "達明機器人",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/techman.html",
+    "url": "../stocks/techman.html",
+    "local": "../../../markets/stock_pages/site/techman.html"
+   }
   },
   "454910": {
    "folder": "doosan_robotics",
@@ -937,7 +1217,17 @@
    "ver": "v0.1",
    "url": "models/doosan_robotics/20261129_DoosanRobotics個股模型_v0.1.html",
    "local": "../../doosan_robotics/dist/20261129_DoosanRobotics個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "斗山機器人",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/doosan_robotics.html",
+    "url": "../stocks/doosan_robotics.html",
+    "local": "../../../markets/stock_pages/site/doosan_robotics.html"
+   }
   },
   "2432": {
    "folder": "dobot",
@@ -959,7 +1249,17 @@
    "ver": "v0.1",
    "url": "models/mirle/20261129_盟立個股模型_v0.1.html",
    "local": "../../mirle/dist/20261129_盟立個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "盟立",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/mirle.html",
+    "url": "../stocks/mirle.html",
+    "local": "../../../markets/stock_pages/site/mirle.html"
+   }
   },
   "4576": {
    "folder": "hiwin_mikro",
@@ -992,7 +1292,17 @@
    "ver": "v0.1",
    "url": "models/hyundai_mobis/20261129_Hyundai Mobis個股模型_v0.1.html",
    "local": "../../hyundai_mobis/dist/20261129_Hyundai Mobis個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "現代摩比斯",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/hyundai_mobis.html",
+    "url": "../stocks/hyundai_mobis.html",
+    "local": "../../../markets/stock_pages/site/hyundai_mobis.html"
+   }
   },
   "7012": {
    "folder": "khi",
@@ -1014,7 +1324,17 @@
    "ver": "v0.1",
    "url": "models/samsung_sdi/20261129_Samsung SDI個股模型_v0.1.html",
    "local": "../../samsung_sdi/dist/20261129_Samsung SDI個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "Samsung SDI",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/samsung_sdi.html",
+    "url": "../stocks/samsung_sdi.html",
+    "local": "../../../markets/stock_pages/site/samsung_sdi.html"
+   }
   },
   "373220": {
    "folder": "lges",
@@ -1025,7 +1345,17 @@
    "ver": "v0.1",
    "url": "models/lges/20261129_LG Energy Solution個股模型_v0.1.html",
    "local": "../../lges/dist/20261129_LG Energy Solution個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "LG Energy Solution",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/lges.html",
+    "url": "../stocks/lges.html",
+    "local": "../../../markets/stock_pages/site/lges.html"
+   }
   },
   "OCDO": {
    "folder": "ocado",
@@ -1036,7 +1366,17 @@
    "ver": "v0.1",
    "url": "models/ocado/20261129_Ocado個股模型_v0.1.html",
    "local": "../../ocado/dist/20261129_Ocado個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "Ocado",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/ocado.html",
+    "url": "../stocks/ocado.html",
+    "local": "../../../markets/stock_pages/site/ocado.html"
+   }
   },
   "OUST": {
    "folder": "ouster",
@@ -1068,7 +1408,17 @@
    "ver": "v0.1",
    "url": "models/largan/20261129_大立光個股模型_v0.1.html",
    "local": "../../largan/dist/20261129_大立光個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "大立光",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/largan.html",
+    "url": "../stocks/largan.html",
+    "local": "../../../markets/stock_pages/site/largan.html"
+   }
   },
   "3406": {
    "folder": "gseo",
@@ -1090,7 +1440,17 @@
    "ver": "v0.1",
    "url": "models/hota/20261129_和大個股模型_v0.1.html",
    "local": "../../hota/dist/20261129_和大個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "和大",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/hota.html",
+    "url": "../stocks/hota.html",
+    "local": "../../../markets/stock_pages/site/hota.html"
+   }
   },
   "1597": {
    "folder": "chieftek",
@@ -1101,7 +1461,17 @@
    "ver": "v0.1",
    "url": "models/chieftek/20261129_直得個股模型_v0.1.html",
    "local": "../../chieftek/dist/20261129_直得個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "直得",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/chieftek.html",
+    "url": "../stocks/chieftek.html",
+    "local": "../../../markets/stock_pages/site/chieftek.html"
+   }
   },
   "002896": {
    "folder": "zhongda",
@@ -1112,7 +1482,17 @@
    "ver": "v0.1",
    "url": "models/zhongda/20261129_中大力德個股模型_v0.1.html",
    "local": "../../zhongda/dist/20261129_中大力德個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "中大力德",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/zhongda.html",
+    "url": "../stocks/zhongda.html",
+    "local": "../../../markets/stock_pages/site/zhongda.html"
+   }
   },
   "603009": {
    "folder": "beite",
@@ -1123,7 +1503,17 @@
    "ver": "v0.1",
    "url": "models/beite/20261129_北特科技個股模型_v0.1.html",
    "local": "../../beite/dist/20261129_北特科技個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "北特科技",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-11-20",
+    "page": "stocks/beite.html",
+    "url": "../stocks/beite.html",
+    "local": "../../../markets/stock_pages/site/beite.html"
+   }
   },
   "300580": {
    "folder": "bester",
@@ -1145,7 +1535,17 @@
    "ver": "v0.1",
    "url": "models/hanwei/20261129_漢威科技個股模型_v0.1.html",
    "local": "../../hanwei/dist/20261129_漢威科技個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "漢威科技",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/hanwei.html",
+    "url": "../stocks/hanwei.html",
+    "local": "../../../markets/stock_pages/site/hanwei.html"
+   }
   },
   "6758": {
    "folder": "sony",
@@ -1167,7 +1567,17 @@
    "ver": "v0.1",
    "url": "models/baidu/20261207_百度個股模型_v0.1.html",
    "local": "../../baidu/dist/20261207_百度個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "百度",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/baidu.html",
+    "url": "../stocks/baidu.html",
+    "local": "../../../markets/stock_pages/site/baidu.html"
+   }
   },
   "1211": {
    "folder": "byd",
@@ -1178,7 +1588,17 @@
    "ver": "v0.1",
    "url": "models/byd/20261207_比亞迪個股模型_v0.1.html",
    "local": "../../byd/dist/20261207_比亞迪個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "比亞迪",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/byd.html",
+    "url": "../stocks/byd.html",
+    "local": "../../../markets/stock_pages/site/byd.html"
+   }
   },
   "005380": {
    "folder": "hyundai_motor",
@@ -1200,7 +1620,17 @@
    "ver": "v0.1",
    "url": "models/catl/20261207_寧德時代個股模型_v0.1.html",
    "local": "../../catl/dist/20261207_寧德時代個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "寧德時代",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/catl.html",
+    "url": "../stocks/catl.html",
+    "local": "../../../markets/stock_pages/site/catl.html"
+   }
   },
   "000333": {
    "folder": "midea",
@@ -1222,7 +1652,17 @@
    "ver": "v0.1",
    "url": "models/denso/20261207_電裝個股模型_v0.1.html",
    "local": "../../denso/dist/20261207_電裝個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "電裝",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/denso.html",
+    "url": "../stocks/denso.html",
+    "local": "../../../markets/stock_pages/site/denso.html"
+   }
   },
   "1810": {
    "folder": "xiaomi",
@@ -1244,7 +1684,17 @@
    "ver": "v0.1",
    "url": "models/luxshare/20261207_立訊精密個股模型_v0.1.html",
    "local": "../../luxshare/dist/20261207_立訊精密個股模型_v0.1.html",
-   "home": "實體 AI 地圖"
+   "home": "實體 AI 地圖",
+   "read": {
+    "name": "立訊精密",
+    "ver": "v2.0",
+    "date": "2026-12-19",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-16",
+    "page": "stocks/luxshare.html",
+    "url": "../stocks/luxshare.html",
+    "local": "../../../markets/stock_pages/site/luxshare.html"
+   }
   },
   "6752": {
    "folder": "panasonic",

@@ -1,0 +1,2739 @@
+[
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-16）",
+  "value": 485500.0,
+  "source": "Yahoo Finance 日線 006400.KS（physical_ai/map/data/prices.csv，地圖每週換價；每週換價 tools/physical_px，2026-12-17 抓取）"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 283018.599336714,
+  "source": "Val!B10"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 246341.676258213,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 319695.522415215,
+  "source": "Val!B12"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 402500.0,
+  "source": "In!E110"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "放空",
+  "source": "Val!B17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "放空",
+  "source": "Val!B21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過",
+  "source": "Val!B20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 435266.460826257,
+  "source": "Val!B8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 275025.348153073,
+  "source": "Val!C8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 146757.240214451,
+  "source": "Val!D8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 樂觀（A）",
+  "value": 451799.638195843,
+  "source": "Val!B4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 基準（B）",
+  "value": 231184.00288096,
+  "source": "Val!C4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "現金流折現（12 個月後） 保守（C）",
+  "value": 71199.0610750893,
+  "source": "Val!D4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "同業比較（未調整） 樂觀（A）",
+  "value": 418733.283456672,
+  "source": "Val!B5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "同業比較（未調整） 基準（B）",
+  "value": 318866.693425186,
+  "source": "Val!C5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表2",
+  "label": "同業比較（未調整） 保守（C）",
+  "value": 222315.419353813,
+  "source": "Val!D5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.41705746789554266,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.20621118012422368,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：Samsung SDI 的股價由電池分部能否靠美國儲能（AI 資料中心與電網）與 AMPC 補貼把獲利拉回並守住決定；AMPC 在 FY2030 起法定縮減、FY2033 歸零，補貼退場後的利益率是終值的關鍵。人形機器人電池（線 4）與全固態電池目前規模極小，是選擇權而非承重項",
+  "source": "README!A3"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：電池營業利益率（不含 AMPC）連續兩季高於 9% 或轉為虧損；單季 AMPC 高於 3,000 億韓元或低於 1,000 億韓元；美國 AMPC 的法定時程被修改；同業 EV/EBITDA 的分布明顯收斂或移動",
+  "source": "README!A6"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2023",
+  "value": 21436.788,
+  "source": "PL!C9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024",
+  "value": 16592.249,
+  "source": "PL!D9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025",
+  "value": 13266.731,
+  "source": "PL!E9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026",
+  "value": 17380.8864,
+  "source": "PL!F9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 23721.4314503341,
+  "source": "PL!G9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 27431.9476551446,
+  "source": "PL!H9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 31738.4430057743,
+  "source": "PL!I9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 36747.0233924896,
+  "source": "PL!J9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 42533.9772913106,
+  "source": "PL!K9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 49248.9633458553,
+  "source": "PL!L9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2023",
+  "value": 21436.788,
+  "source": "PL!C52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024",
+  "value": 16592.249,
+  "source": "PL!D52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025",
+  "value": 13266.731,
+  "source": "PL!E52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026",
+  "value": 17004.4858,
+  "source": "PL!F52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 21084.2268747862,
+  "source": "PL!G52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 23139.7777555671,
+  "source": "PL!H52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 25400.3241115319,
+  "source": "PL!I52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 27888.45039509,
+  "source": "PL!J52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 30619.2794061704,
+  "source": "PL!K52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 33622.3034126675,
+  "source": "PL!L52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2023",
+  "value": 21436.788,
+  "source": "PL!C95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024",
+  "value": 16592.249,
+  "source": "PL!D95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025",
+  "value": 13266.731,
+  "source": "PL!E95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026",
+  "value": 16625.7182,
+  "source": "PL!F95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 18531.2805934007,
+  "source": "PL!G95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 19252.2463302286,
+  "source": "PL!H95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 20001.8369366353,
+  "source": "PL!I95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 20781.3268470834,
+  "source": "PL!J95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 21591.3480620097,
+  "source": "PL!K95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 22433.5405868131,
+  "source": "PL!L95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 1545.489,
+  "source": "PL!C60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 363.3,
+  "source": "PL!D60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -1722.4,
+  "source": "PL!E60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 856.0,
+  "source": "PL!F60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 1963.57257573931,
+  "source": "PL!G60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 2356.75431752511,
+  "source": "PL!H60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 2811.50621178758,
+  "source": "PL!I60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 2713.85867744575,
+  "source": "PL!J60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 2632.24303325422,
+  "source": "PL!K60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 2568.58908726919,
+  "source": "PL!L60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2023",
+  "value": 2009.207,
+  "source": "PL!C71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024",
+  "value": 599.29,
+  "source": "PL!D71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025",
+  "value": -636.807,
+  "source": "PL!E71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026",
+  "value": 933.015,
+  "source": "PL!F71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 1559.0960578283,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 1817.77781642123,
+  "source": "PL!H71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 2117.28429394595,
+  "source": "PL!I71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 2146.91921715933,
+  "source": "PL!J71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 2189.05901468994,
+  "source": "PL!K71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 2245.20893682161,
+  "source": "PL!L71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2023",
+  "value": 30045.28,
+  "source": "PL!C74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2024",
+  "value": 8961.66,
+  "source": "PL!D74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2025",
+  "value": -8624.65,
+  "source": "PL!E74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2026",
+  "value": 11856.843309188,
+  "source": "PL!F74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 19813.1409051761,
+  "source": "PL!G74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 23100.4932827707,
+  "source": "PL!H74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 26906.6500692077,
+  "source": "PL!I74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 27283.2534903968,
+  "source": "PL!J74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 27818.7700430796,
+  "source": "PL!K74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 28532.3285909469,
+  "source": "PL!L74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.176435340966193,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.186446334068395,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.110181551129664,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.243644944559276,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.263129930132153,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.271848615074019,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.280687808527259,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.26731120370616,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.255966851091988,
+  "source": "PL!K58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.246395393133638,
+  "source": "PL!L58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0720951758257814,
+  "source": "PL!C61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0218957659085275,
+  "source": "PL!D61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.129828516158201,
+  "source": "PL!E61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.050339658021297,
+  "source": "PL!F61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0931299301321534,
+  "source": "PL!G61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.101848615074019,
+  "source": "PL!H61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.110687808527259,
+  "source": "PL!I61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0973112037061603,
+  "source": "PL!J61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.0859668510919878,
+  "source": "PL!K61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.0763953931336379,
+  "source": "PL!L61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 2026 年第四季（B）（低）",
+  "value": 280551.329574834,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 2026 年第四季（B）（低）",
+  "value": -0.00871769476515805,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 2026 年第四季（B）（高）",
+  "value": 285485.869098594,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 2026 年第四季（B）（高）",
+  "value": 0.00871769476515794,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 2026 年第四季（B）（低）",
+  "value": 282833.797989788,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 2026 年第四季（B）（低）",
+  "value": -0.000652965378809434,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 2026 年第四季（B）（高）",
+  "value": 283177.000491221,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 2026 年第四季（B）（高）",
+  "value": 0.000559684610404565,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 FY2027（B）（低）",
+  "value": 272719.936950553,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 FY2027（B）（低）",
+  "value": -0.0363886416309639,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 FY2027（B）（高）",
+  "value": 293317.261722875,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 FY2027（B）（高）",
+  "value": 0.0363886416309638,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 FY2027（B）（低）",
+  "value": 282524.778775374,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 FY2027（B）（低）",
+  "value": -0.00174483430593375,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 FY2027（B）（高）",
+  "value": 283413.655785785,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 FY2027（B）（高）",
+  "value": 0.0013958674447434,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 FY2028–32（B）（低）",
+  "value": 275287.042179163,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 FY2028–32（B）（低）",
+  "value": -0.0273181945485942,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營收年增 FY2028–32（B）（高）",
+  "value": 292470.80029607,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營收年增 FY2028–32（B）（高）",
+  "value": 0.0333978084179212,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 FY2028–32（B）（低）",
+  "value": 282447.186968953,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 FY2028–32（B）（低）",
+  "value": -0.00201899228213331,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營收年增 FY2028–32（B）（高）",
+  "value": 283653.237265058,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營收年增 FY2028–32（B）（高）",
+  "value": 0.00224238947486599,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季營業利益（B）（低）",
+  "value": 282914.982722213,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季營業利益（B）（低）",
+  "value": -0.000366112385347894,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季營業利益（B）（高）",
+  "value": 283122.215951215,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季營業利益（B）（高）",
+  "value": 0.000366112385348005,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：尾端事件：美國儲能需求或政策急變（電池既有營收）（低）",
+  "value": 241869.947820754,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：尾端事件：美國儲能需求或政策急變（電池既有營收）（低）",
+  "value": -0.145392040001599,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：每台人形電池容量（線 4）（低）",
+  "value": 282997.864626734,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每台人形電池容量（線 4）（低）",
+  "value": -7.32627114564677e-05,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：每台人形電池容量（線 4）（高）",
+  "value": 283066.980326667,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每台人形電池容量（線 4）（高）",
+  "value": 0.000170946326730537,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：人形電池包每 kWh 價格（線 4）（低）",
+  "value": 282981.914849826,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形電池包每 kWh 價格（線 4）（低）",
+  "value": -0.00012961864334704,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：人形電池包每 kWh 價格（線 4）（高）",
+  "value": 283104.196472786,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形電池包每 kWh 價格（線 4）（高）",
+  "value": 0.000302443501142946,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：人形機器人電池份額（B）（低）",
+  "value": 282993.271727769,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形機器人電池份額（B）（低）",
+  "value": -8.94909698668789e-05,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：人形機器人電池份額（B）（高）",
+  "value": 283069.254554603,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：人形機器人電池份額（B）（高）",
+  "value": 0.000178981939730205,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：子列爬坡 FY2027（低）",
+  "value": 283010.343343239,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：子列爬坡 FY2027（低）",
+  "value": -2.91712046288639e-05,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：子列爬坡 FY2027（高）",
+  "value": 283026.855330188,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：子列爬坡 FY2027（高）",
+  "value": 2.91712046252002e-05,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：韓元兌美元（子列換算）（低）",
+  "value": 283008.50131646,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：韓元兌美元（子列換算）（低）",
+  "value": -3.56797054245073e-05,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：韓元兌美元（子列換算）（高）",
+  "value": 283032.320210795,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：韓元兌美元（子列換算）（高）",
+  "value": 4.84804677611805e-05,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營業利益率（不含 AMPC）FY2027（B）（低）",
+  "value": 269596.402275198,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營業利益率（不含 AMPC）FY2027（B）（低）",
+  "value": -0.0474251412909696,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營業利益率（不含 AMPC）FY2027（B）（高）",
+  "value": 294203.763554644,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營業利益率（不含 AMPC）FY2027（B）（高）",
+  "value": 0.0395209510758081,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營業利益率（不含 AMPC）FY2029 起（B）（低）",
+  "value": 253662.250158928,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營業利益率（不含 AMPC）FY2029 起（B）（低）",
+  "value": -0.103725865531756,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電池營業利益率（不含 AMPC）FY2029 起（B）（高）",
+  "value": 303987.420177989,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電池營業利益率（不含 AMPC）FY2029 起（B）（高）",
+  "value": 0.0740899039512519,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：AMPC FY2027（B）（低）",
+  "value": 273857.709753159,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AMPC FY2027（B）（低）",
+  "value": -0.032368507246607,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：AMPC FY2027（B）（高）",
+  "value": 292179.488920268,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AMPC FY2027（B）（高）",
+  "value": 0.0323685072466036,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：AMPC 年增 FY2028–29（B）（低）",
+  "value": 281420.472933419,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AMPC 年增 FY2028–29（B）（低）",
+  "value": -0.00564671865043642,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：AMPC 年增 FY2028–29（B）（高）",
+  "value": 284185.521128534,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AMPC 年增 FY2028–29（B）（高）",
+  "value": 0.00412312757732103,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：AMPC 縮減後補回比例（高）",
+  "value": 305993.996999075,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AMPC 縮減後補回比例（高）",
+  "value": 0.0811798154474879,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營業利益率（B）（低）",
+  "value": 281168.742708106,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營業利益率（B）（低）",
+  "value": -0.00653616629063736,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：電子材料營業利益率（B）（高）",
+  "value": 284251.837089119,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：電子材料營業利益率（B）（高）",
+  "value": 0.00435744419375705,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季權益法損益（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季權益法損益（低）",
+  "value": 0.0,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季權益法損益（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季權益法損益（高）",
+  "value": 0.0,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：權益法損益 FY2027 起（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：權益法損益 FY2027 起（低）",
+  "value": 0.0,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：權益法損益 FY2027 起（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：權益法損益 FY2027 起（高）",
+  "value": 0.0,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季業外收支（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季業外收支（低）",
+  "value": 0.0,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季業外收支（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季業外收支（高）",
+  "value": 0.0,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：業外收支淨額 FY2027 起（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外收支淨額 FY2027 起（低）",
+  "value": 0.0,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：業外收支淨額 FY2027 起（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：業外收支淨額 FY2027 起（高）",
+  "value": 0.0,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（低）",
+  "value": 290482.732693836,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（低）",
+  "value": 0.0263732962236933,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：有效稅率（高）",
+  "value": 275492.636142312,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：有效稅率（高）",
+  "value": -0.0265917618560757,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季非控制權益損益（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季非控制權益損益（低）",
+  "value": 0.0,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：2026 年第四季非控制權益損益（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：2026 年第四季非控制權益損益（高）",
+  "value": 0.0,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益損益 ÷ AMPC（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益損益 ÷ AMPC（低）",
+  "value": 0.0,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益損益 ÷ AMPC（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益損益 ÷ AMPC（高）",
+  "value": 0.0,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷 FY2026（低）",
+  "value": 282947.750369534,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷 FY2026（低）",
+  "value": -0.000250333254938173,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：折舊攤銷 FY2026（高）",
+  "value": 283089.448303894,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊攤銷 FY2026（高）",
+  "value": 0.000250333254938173,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 FY2026（低）",
+  "value": 283549.966590564,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 FY2026（低）",
+  "value": 0.00187749941203608,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 FY2026（高）",
+  "value": 281955.864829013,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 FY2026（高）",
+  "value": -0.00375499882407604,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（低）",
+  "value": 258181.342311679,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（低）",
+  "value": -0.0877583914387391,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：折舊 ÷ 營收（高）",
+  "value": 307855.856361748,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊 ÷ 營收（高）",
+  "value": 0.0877583914387354,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收 FY2027–28（低）",
+  "value": 291580.324994321,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（低）",
+  "value": 0.0302514593658239,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收 FY2027–28（高）",
+  "value": 271602.965126571,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收 FY2027–28（高）",
+  "value": -0.040335279154433,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收 FY2029 起（低）",
+  "value": 294865.583939616,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（低）",
+  "value": 0.0418593853219071,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：資本支出 ÷ 營收 FY2029 起（高）",
+  "value": 271171.614733811,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出 ÷ 營收 FY2029 起（高）",
+  "value": -0.0418593853219108,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（低）",
+  "value": 293419.435089207,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
+  "value": 0.0367496545346084,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：營運資金 ÷ 營收增量（高）",
+  "value": 272617.76358422,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
+  "value": -0.036749654534612,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：股利支付率（FY2028 起）（低）",
+  "value": 283018.599336714,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股利支付率（FY2028 起）（低）",
+  "value": 0.0,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：股利支付率（FY2028 起）（高）",
+  "value": 283018.599336714,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股利支付率（FY2028 起）（高）",
+  "value": 0.0,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益帳面（類債）（低）",
+  "value": 296900.068708771,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益帳面（類債）（低）",
+  "value": 0.0490479049949006,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：非控制權益帳面（類債）（高）",
+  "value": 270137.694836615,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：非控制權益帳面（類債）（高）",
+  "value": -0.0455125724255822,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：三星顯示持股折價（低）",
+  "value": 307375.738203028,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：三星顯示持股折價（低）",
+  "value": 0.0860619723346723,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：三星顯示持股折價（高）",
+  "value": 258661.460470399,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：三星顯示持股折價（高）",
+  "value": -0.0860619723346759,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：國家風險溢酬（低）",
+  "value": 285962.438497523,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：國家風險溢酬（低）",
+  "value": 0.01040157490606,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：國家風險溢酬（高）",
+  "value": 278827.04365512,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：國家風險溢酬（高）",
+  "value": -0.0148101774633095,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：β（低）",
+  "value": 306484.234521898,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（低）",
+  "value": 0.0829119896719803,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：β（高）",
+  "value": 265521.038158264,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β（高）",
+  "value": -0.0618247748362034,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（低）",
+  "value": 299115.491328224,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（低）",
+  "value": 0.0568757390123296,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬（高）",
+  "value": 269973.894049992,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬（高）",
+  "value": -0.0460913357542356,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（低）",
+  "value": 282125.3019367,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（低）",
+  "value": -0.00315632047543002,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率上限（高）",
+  "value": 283760.036178725,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率上限（高）",
+  "value": 0.00261974599460468,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：RONIC − WACC（高）",
+  "value": 299187.526604581,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RONIC − WACC（高）",
+  "value": 0.0571302638970042,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（低）",
+  "value": 301751.460931494,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（低）",
+  "value": 0.0661895071160785,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：WACC ±1pt（高）",
+  "value": 268077.138994777,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC ±1pt（高）",
+  "value": -0.052793209976143,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（低）",
+  "value": 297689.368568114,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（低）",
+  "value": 0.0518367671445714,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：DCF 權重（高）",
+  "value": 268347.830105313,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 權重（高）",
+  "value": -0.0518367671445751,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：同業 EV/EBITDA 中位數（低）",
+  "value": 277262.425083885,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 EV/EBITDA 中位數（低）",
+  "value": -0.0203385016614429,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：同業 EV/EBITDA 中位數（高）",
+  "value": 439003.381574281,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 EV/EBITDA 中位數（高）",
+  "value": 0.55114675361667,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數（低）",
+  "value": 240526.871209167,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數（低）",
+  "value": -0.150137581866108,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數（高）",
+  "value": 334008.67308977,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數（高）",
+  "value": 0.180165098239328,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 A",
+  "value": 435266.460826257,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 A",
+  "value": 0.537942954443111,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 B",
+  "value": 275025.348153073,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 B",
+  "value": -0.0282428476516177,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：只看情境 C",
+  "value": 146757.240214451,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：只看情境 C",
+  "value": -0.481457259139883,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：終值替代法（DCF 終值＝調整後 FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 305357.750845055,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值替代法（DCF 終值＝調整後 FCFF(FY2032)×(1＋g)÷(WACC − g)）",
+  "value": 0.0789317435698407,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖1",
+  "label": "敏感度：WACC 改為 9%",
+  "value": 284152.267238226,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 改為 9%",
+  "value": 0.00400563038672686,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 24.503939194878747,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 0.065,
+  "source": "Recon!D13"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B 電池營業利益率（不含 AMPC）FY2029 起（其他不變，整本重算；情境 A／C 不動；只動 DCF）",
+  "source": "Recon!E13"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 0.207451263196567,
+  "source": "Recon!C13"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 -25%）",
+  "value": 0.065,
+  "source": "Recon!D14"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 -25%）",
+  "value": "情境 B 電池營業利益率（不含 AMPC）FY2029 起（其他不變，整本重算；情境 A／C 不動；只動 DCF）",
+  "source": "Recon!E14"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 -25%）",
+  "value": 0.0874814747643905,
+  "source": "Recon!C14"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -50%）",
+  "value": 0.065,
+  "source": "Recon!D15"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -50%）",
+  "value": "情境 B 電池營業利益率（不含 AMPC）FY2029 起（其他不變，整本重算；情境 A／C 不動；只動 DCF）",
+  "source": "Recon!E15"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -50%）",
+  "value": "區間 -0.05～+0.43 內無解",
+  "source": "Recon!C15"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 800.0,
+  "source": "Recon!D16"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "情境 B FY2027 AMPC（十億韓元；其他不變；情境 A／C 不動）",
+  "source": "Recon!E16"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 4712.76631729454,
+  "source": "Recon!C16"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 -25%）",
+  "value": 800.0,
+  "source": "Recon!D17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 -25%）",
+  "value": "情境 B FY2027 AMPC（十億韓元；其他不變；情境 A／C 不動）",
+  "source": "Recon!E17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 -25%）",
+  "value": 1417.50773736441,
+  "source": "Recon!C17"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -50%）",
+  "value": 800.0,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -50%）",
+  "value": "情境 B FY2027 AMPC（十億韓元；其他不變；情境 A／C 不動）",
+  "source": "Recon!E18"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -50%）",
+  "value": "區間 +0.00～+9600.00 內無解",
+  "source": "Recon!C18"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：目標價＝現價（上檔 0%）",
+  "value": 5.8020409889351,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：目標價＝現價（上檔 0%）",
+  "value": "同業 EV/EBITDA 中位數（Comparable；DCF 不受影響；LG Energy Solution 約 11 倍）",
+  "source": "Recon!E19"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：目標價＝現價（上檔 0%）",
+  "value": 9.88069355622354,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：升一級邊界（上檔 -25%）",
+  "value": 5.8020409889351,
+  "source": "Recon!D20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：升一級邊界（上檔 -25%）",
+  "value": "同業 EV/EBITDA 中位數（Comparable；DCF 不受影響；LG Energy Solution 約 11 倍）",
+  "source": "Recon!E20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：升一級邊界（上檔 -25%）",
+  "value": 6.4457286804769,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "基準值：降一級邊界（上檔 -50%）",
+  "value": 5.8020409889351,
+  "source": "Recon!D21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "說明：降一級邊界（上檔 -50%）",
+  "value": "同業 EV/EBITDA 中位數（Comparable；DCF 不受影響；LG Energy Solution 約 11 倍）",
+  "source": "Recon!E21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表4",
+  "label": "反解值：降一級邊界（上檔 -50%）",
+  "value": 3.01076380473026,
+  "source": "Recon!C21"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2023",
+  "value": 21436.788,
+  "source": "PL!C52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2024",
+  "value": 16592.249,
+  "source": "PL!D52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2025",
+  "value": 13266.731,
+  "source": "PL!E52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2026",
+  "value": 17004.4858,
+  "source": "PL!F52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 21084.2268747862,
+  "source": "PL!G52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 23139.7777555671,
+  "source": "PL!H52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 25400.3241115319,
+  "source": "PL!I52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 27888.45039509,
+  "source": "PL!J52"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2023",
+  "value": 0.176435340966193,
+  "source": "PL!C58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2024",
+  "value": 0.186446334068395,
+  "source": "PL!D58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2025",
+  "value": 0.110181551129664,
+  "source": "PL!E58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2026",
+  "value": 0.243644944559276,
+  "source": "PL!F58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.263129930132153,
+  "source": "PL!G58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.271848615074019,
+  "source": "PL!H58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.280687808527259,
+  "source": "PL!I58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.26731120370616,
+  "source": "PL!J58"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2023",
+  "value": 1545.489,
+  "source": "PL!C60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2024",
+  "value": 363.3,
+  "source": "PL!D60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2025",
+  "value": -1722.4,
+  "source": "PL!E60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2026",
+  "value": 856.0,
+  "source": "PL!F60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 1963.57257573931,
+  "source": "PL!G60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 2356.75431752511,
+  "source": "PL!H60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 2811.50621178758,
+  "source": "PL!I60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 2713.85867744575,
+  "source": "PL!J60"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2023",
+  "value": 0.0720951758257814,
+  "source": "PL!C61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2024",
+  "value": 0.0218957659085275,
+  "source": "PL!D61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2025",
+  "value": -0.129828516158201,
+  "source": "PL!E61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2026",
+  "value": 0.050339658021297,
+  "source": "PL!F61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.0931299301321534,
+  "source": "PL!G61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.101848615074019,
+  "source": "PL!H61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.110687808527259,
+  "source": "PL!I61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.0973112037061603,
+  "source": "PL!J61"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2023",
+  "value": 2009.207,
+  "source": "PL!C71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024",
+  "value": 599.29,
+  "source": "PL!D71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025",
+  "value": -636.807,
+  "source": "PL!E71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026",
+  "value": 933.015,
+  "source": "PL!F71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 1559.0960578283,
+  "source": "PL!G71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 1817.77781642123,
+  "source": "PL!H71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 2117.28429394595,
+  "source": "PL!I71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 2146.91921715933,
+  "source": "PL!J71"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2023",
+  "value": 30045.28,
+  "source": "PL!C74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2024",
+  "value": 8961.66,
+  "source": "PL!D74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2025",
+  "value": -8624.65,
+  "source": "PL!E74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2026",
+  "value": 11856.843309188,
+  "source": "PL!F74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2027",
+  "value": 19813.1409051761,
+  "source": "PL!G74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2028",
+  "value": 23100.4932827707,
+  "source": "PL!H74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2029",
+  "value": 26906.6500692077,
+  "source": "PL!I74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表5",
+  "label": "EPS（基本，韓元） FY2030",
+  "value": 27283.2534903968,
+  "source": "PL!J74"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2025",
+  "value": 12384.0895354836,
+  "source": "PL!E50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2026",
+  "value": 15991.8818,
+  "source": "PL!F50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2027",
+  "value": 19990.6145547862,
+  "source": "PL!G50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2028",
+  "value": 21991.4848195671,
+  "source": "PL!H50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2029",
+  "value": 24194.6165287319,
+  "source": "PL!I50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電池 FY2030",
+  "value": 26622.45743315,
+  "source": "PL!J50"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2025",
+  "value": 882.641464516437,
+  "source": "PL!E51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2026",
+  "value": 1012.604,
+  "source": "PL!F51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2027",
+  "value": 1093.61232,
+  "source": "PL!G51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2028",
+  "value": 1148.292936,
+  "source": "PL!H51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2029",
+  "value": 1205.7075828,
+  "source": "PL!I51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "圖6",
+  "label": "電子材料 FY2030",
+  "value": 1265.99296194,
+  "source": "PL!J51"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 資料商共識（2026-09-15，財報前） 模型",
+  "value": 17004.4858,
+  "source": "Recon!B3"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 資料商共識（2026-09-15，財報前） 對照",
+  "value": 15900.0,
+  "source": "Recon!C3"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 營收 vs 資料商共識（2026-09-15，財報前） 說明",
+  "value": "第三季營收 4.69 兆高於當時共識 4.04 兆，模型高於財報前共識屬合理",
+  "source": "Recon!E3"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 資料商共識（財報前） 模型",
+  "value": 21084.2268747862,
+  "source": "Recon!B4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 資料商共識（財報前） 對照",
+  "value": 20160.0,
+  "source": "Recon!C4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 營收 vs 資料商共識（財報前） 說明",
+  "value": "共識為財報前；Interested-party",
+  "source": "Recon!E4"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 EPS（模型 B，韓元）vs 資料商共識（調整後；財報前、持股 15.22% 時） 模型",
+  "value": 19813.1409051761,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 EPS（模型 B，韓元）vs 資料商共識（調整後；財報前、持股 15.22% 時） 對照",
+  "value": 18460.0,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 EPS（模型 B，韓元）vs 資料商共識（調整後；財報前、持股 15.22% 時） 說明",
+  "value": "口徑不同（共識為調整後、三星顯示持股尚未出售），只看方向",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 AMPC vs 未來資產證券 2025-10 估計（ESS 相關） 模型",
+  "value": 800.0,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 AMPC vs 未來資產證券 2025-10 估計（ESS 相關） 對照",
+  "value": 1100.0,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2027 AMPC vs 未來資產證券 2025-10 估計（ESS 相關） 說明",
+  "value": "賣方估計較舊（Interested-party）；模型較保守",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "2026 年第四季營業利益（模型 B）vs 第三季實績 模型",
+  "value": 400.0,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "2026 年第四季營業利益（模型 B）vs 第三季實績 對照",
+  "value": 407.8,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "2026 年第四季營業利益（模型 B）vs 第三季實績 說明",
+  "value": "財報後券商第四季預估未找到；以第三季實績對照",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 前三季營業利益：分部相加 vs 合併 模型",
+  "value": 456.0,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 前三季營業利益：分部相加 vs 合併 對照",
+  "value": 456.0,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "FY2026 前三季營業利益：分部相加 vs 合併 說明",
+  "value": "分部對帳（應相等）",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "加權目標價 vs 資料商賣方平均目標價（韓元） 模型",
+  "value": 283018.599336714,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "加權目標價 vs 資料商賣方平均目標價（韓元） 對照",
+  "value": 732250.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表8",
+  "label": "加權目標價 vs 資料商賣方平均目標價（韓元） 說明",
+  "value": "賣方平均為 2026-10-02 頁面（財報前，當時股價 517,000）；只作對照",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "Samsung SDI",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 90.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ }
+]
