@@ -1,25 +1,25 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 ccg_adj,0.0,pt,Assumed,-0.03,0.03,無,,CCPG 營收年增調整（Sens 用；FY2027 起各年加減）,±3 個百分點,
 ccm_adj,0.0,pt,Assumed,-0.03,0.03,無,,CCPG 營業利益率調整（Sens 用；FY2027 起各年加減）,±3 個百分點,
-ai_sh26,0.35,%,Assumed,,,公司：DCAI 3Q26 營收 73.18 億，年增 78%（新聞稿 3Q26）；AI 相關占比與增速公司未揭露（Assumed）,,FY2026 DCAI 中「AI 相關」占比（AI 加速器周邊的伺服器 CPU、先進封裝內部需求；本模型拆分用）,公司未揭露 DCAI 內的 AI 相關占比；DCAI 3Q26 年增 78%（新聞稿），本值為拆分假設,source
-aig_L,0.4,%,Assumed,,,公司：DCAI 3Q26 營收 73.18 億，年增 78%（新聞稿 3Q26）；AI 相關占比與增速公司未揭露（Assumed）,,FY2028–29 DCAI 中 AI 相關營收年增（情境 A 路徑；B、C 再乘同字母顆數係數）,B、C 乘 um28／um29，隱含增速低於 A,source
+ai_sh26,0.35,%,Assumed,0.25,0.45,公司：DCAI 3Q26 營收 73.18 億，年增 78%（新聞稿 3Q26）；AI 相關占比與增速公司未揭露（Assumed）；區間 0.25–0.45 為假設（2026-12-20 補，Gemini A02-intc-01）,,FY2026 DCAI 中「AI 相關」占比（AI 加速器周邊的伺服器 CPU、先進封裝內部需求；本模型拆分用）,公司未揭露 DCAI 內的 AI 相關占比；DCAI 3Q26 年增 78%（新聞稿），本值為拆分假設,source
+aig_L,0.4,%,Assumed,0.25,0.55,公司：DCAI 3Q26 營收 73.18 億，年增 78%（新聞稿 3Q26）；AI 相關占比與增速公司未揭露（Assumed）；區間 0.25–0.55 為假設（2026-12-20 補，Gemini A02-intc-01）,,FY2028–29 DCAI 中 AI 相關營收年增（情境 A 路徑；B、C 再乘同字母顆數係數）,B、C 乘 um28／um29，隱含增速低於 A,source
 ai_adj,1.0,x,Assumed,0.7,1.3,無,,DCAI 中 AI 相關營收係數（Sens 用；FY2027 起）,±30%,
 dcm_adj,0.0,pt,Assumed,-0.03,0.03,無,,DCAI 營業利益率調整（Sens 用；FY2027 起各年加減）,±3 個百分點,
-oth_g,0.03,%,Assumed,,,FY2025 3.563、FY2026 約 2.62（Q 頁）；Altera 於 2025 年 9 月起不再合併（新聞稿 3Q25 說明）,,All Other 營收年增（FY2027 起；Mobileye 等）,三情境相同,
-oth_m,0.2,%,Assumed,,,FY2026 約 23%（Q 頁）,,All Other 營業利益率,三情境相同,
+oth_g,0.03,%,Assumed,0.0,0.06,FY2025 3.563、FY2026 約 2.62（Q 頁）；Altera 於 2025 年 9 月起不再合併（新聞稿 3Q25 說明）；區間 0.0–0.06 為假設（2026-12-20 補，Gemini A02-intc-01）,,All Other 營收年增（FY2027 起；Mobileye 等）,三情境相同,
+oth_m,0.2,%,Assumed,0.15,0.25,FY2026 約 23%（Q 頁）；區間 0.15–0.25 為假設（2026-12-20 補，Gemini A02-intc-01）,,All Other 營業利益率,三情境相同,
 iota,=a26_iota,%,Derived,,,FY2026 由 Q 頁（分部間沖銷 ÷ Intel Products 營收）推得；FY2025 36%、1Q–3Q26 41%／36%／41%,,內部銷售占 Intel Products 營收比（FY2027 起）,三情境相同；影響 Foundry 營收規模與沖銷，不影響合併營收,
 ext_adj,1.0,x,Assumed,0.5,1.5,無,,外部代工營收係數（Sens 用；FY2027 起）,±50%,
 fm_adj,0.0,pt,Assumed,-0.05,0.05,無,,Foundry 營業利益率調整（Sens 用；FY2027 起各年加減）,±5 個百分點,
 cu_f,-4.0,US$B,Assumed,-4.8,-3.2,FY2025 −5.518、2Q26 −1.416、3Q26 −1.058（Q 頁）；1Q26 −5.080 含重組與商譽減損,,Corporate Unallocated（FY2027 起每年；重組、股票薪酬、併購攤銷等）,三情境相同,
-opx27,20.8,US$B,Assumed,,,FY2026 約 226 億（公司指引，Q 頁 22.7）；公司 non-GAAP 約 163 億，差額為股票薪酬與併購攤銷,,FY2027 GAAP 營業費用,重組費用下降；三情境相同,
-opx_g,0.02,%,Assumed,,,無,,FY2028 起營業費用年增,—,
+opx27,20.8,US$B,Assumed,19.5,22.0,FY2026 約 226 億（公司指引，Q 頁 22.7）；公司 non-GAAP 約 163 億，差額為股票薪酬與併購攤銷；區間 19.5–22.0 為假設（2026-12-20 補，Gemini A02-intc-01）,,FY2027 GAAP 營業費用,重組費用下降；三情境相同,
+opx_g,0.02,%,Assumed,0.0,0.04,無；區間 0.0–0.04 為假設（2026-12-20 補，Gemini A02-intc-01）,,FY2028 起營業費用年增,—,
 opx_adj,1.0,x,Assumed,0.95,1.05,無,,營業費用係數（Sens 用；FY2027 起）,±5%,
 nonop_f,0.3,US$B,Assumed,-0.5,1.0,FY2026 前三季權益投資損益＋利息及其他（扣除 Escrowed Shares 評價）約 +6.5 億（Q 頁 Derived）,,營業外淨額（FY2027 起每年；權益投資損益＋利息及其他，不含 Escrowed Shares 評價）,Escrowed Shares 評價為非現金、不可預測，FY2027 起取 0,source
 tax,0.13,%,Assumed,0.1,0.2,公司 non-GAAP 稅率 11%、4Q26 GAAP 指引 31%（含一次性）；FY2025 GAAP 稅率 98%（稅前微幅正）,,有效稅率（FY2027 起；正稅前利益）,稅前為負時不計稅負（不認遞延稅利益）,
 nci_bs,16.642,US$B,Verified,,,"公司新聞稿 3Q26：2026-09-26 非控制權益 16,642 百萬美元（2025-12-27 為 12,079）",,非控制權益餘額（2026-09-26）,含 Arizona Fab（Brookfield）、Ireland 合資（Apollo）、Mobileye 少數股東等；12.079（2025-12）→ 16.642,source
 nci_r,0.05,%,Assumed,0.03,0.07,3Q26 0.200 ×4 ÷ 16.642＝4.8%；2Q26 0.185（Q 頁）,,非控制權益損益 ÷ 期初非控制權益餘額（FY2027 起）,合資夥伴挹注（財務活動）增加餘額，報酬率另計,
-nci_g,2.0,US$B,Assumed,,,FY2025 夥伴挹注 51.08 億（新聞稿 4Q25）；FY2026 至 9M 餘額增加 45.6 億,,非控制權益餘額年增（夥伴挹注，FY2027 起）,不含 Mobileye 等因素,
-sh_g,0.01,%,Assumed,,,"3Q26 期末流通 5,310 百萬股（新聞稿），較 2025-12 的 4,994 百萬股多 3.16 億股；主因為 3Q26 約 230 億美元公開增資（現金流量表「公開發行普通股淨收入」22,617 百萬美元，公司新聞稿 3Q26），其餘為員工股權計畫與託管股份轉交等（股數明細未取得）",,加權股數年變動（FY2027 起）,美國政府認股權證（Foundry 持股低於 51% 時行使）與託管股份餘額的未來稀釋未建模：金額未取得,source;source2
+nci_g,2.0,US$B,Assumed,1.0,4.0,FY2025 夥伴挹注 51.08 億（新聞稿 4Q25）；FY2026 至 9M 餘額增加 45.6 億；區間 1.0–4.0 為假設（2026-12-20 補，Gemini A02-intc-01）,,非控制權益餘額年增（夥伴挹注，FY2027 起）,不含 Mobileye 等因素,
+sh_g,0.01,%,Assumed,0.0,0.03,"3Q26 期末流通 5,310 百萬股（新聞稿），較 2025-12 的 4,994 百萬股多 3.16 億股；主因為 3Q26 約 230 億美元公開增資（現金流量表「公開發行普通股淨收入」22,617 百萬美元，公司新聞稿 3Q26），其餘為員工股權計畫與託管股份轉交等（股數明細未取得）；區間 0.0–0.03 為假設（2026-12-20 補，Gemini A02-intc-01）",,加權股數年變動（FY2027 起）,美國政府認股權證（Foundry 持股低於 51% 時行使）與託管股份餘額的未來稀釋未建模：金額未取得,source;source2
 da_g,0.04,%,Assumed,0.02,0.06,FY2025 107.57 億、FY2026 約 119 億（Q 頁）,,折舊年增（FY2027 起）,資本支出高於折舊使折舊上升,
 cx_adj,1.0,x,Assumed,0.9,1.1,無,,總資本支出係數（Sens 用；FY2027 起）,±10%,
 tp_g,0.04,%,Assumed,,,可改（工作單預設 4%）,,PL 延伸期營收年增的收斂目標（情境 B；FY2032；DCF 永續成長率見 g_tv）,只決定 FY2030–FY2032 營收收斂路徑,
@@ -30,6 +30,6 @@ fade_gC,=tp_g-0.02,%,Assumed,,,同上,,情境 C：FY2032 營收年增收斂目�
 fade_mA,=PL!G18,%,Derived,,,PL 頁情境 A FY2029（公式於建置時連結）,,情境 A：FY2032 淨利率收斂目標（＝情境 A FY2029 淨利率）,—,value
 fade_mB,=PL!G38*0.9,%,Assumed,,,十年平均未找到，依工作單以最後一年 × 0.8 代替（B 取中點 0.9）,,情境 B：FY2032 淨利率收斂目標（FY2029 × 0.9）,對轉虧為盈中的公司偏保守，見 README 待判斷,value
 fade_mC,=PL!G58*0.8,%,Assumed,,,同上,,情境 C：FY2032 淨利率收斂目標（FY2029 × 0.8）,—,value
-beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS；含 Intel 本身）無槓桿 β 中位數 2.32（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）→ Blume 調整 1.884（docs/plan/自算產業β_20261105.md）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（專案規則）；個股 Yahoo beta 2.43（YFW）未採用,
+beta_u,1.884,x,Analogy,1.584,2.184,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS；含 Intel 本身）無槓桿 β 中位數 2.32（Yahoo Finance 月報酬 2021-11～2026-10，對 S&P 500 迴歸，Hamada 去槓桿、現金修正）→ Blume 調整 1.884（docs/plan/自算產業β_20261105.md）；區間 1.584–2.184＝β_u ∓ beta_du（與 Sens β 敏感度同幅；2026-12-20 補）,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（專案規則）；個股 Yahoo beta 2.43（YFW）未採用,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（專案規則）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,—,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,

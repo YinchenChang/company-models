@@ -1169,6 +1169,21 @@ if _CR:
         print(px1120_post.apply(wb))
         import v040_post  # noqa: E402   v0.4.0：滾入 2Q27 實績與 3Q27 指引（2026-12-18）
         print(v040_post.apply(wb))
+# 2026-12-20 文字修正（Gemini S01-867-01）：情境 B 顆數係數改讀 um28_B／um29_B（原寫死 ×0.8／×0.85）；數值不變
+def _g867(wb):
+    n = 0
+    for _ws in wb:
+        for _row in _ws.iter_rows():
+            for _c in _row:
+                v = _c.value
+                if not isinstance(v, str) or "×0.8、" not in v or "×0.85" not in v: continue
+                if v.startswith("="):
+                    nv = v.replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"')
+                else:
+                    nv = '="' + v.replace('"', '""').replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"') + '"'
+                if nv != v: _c.value = nv; n += 1
+    return n
+print("g867:", _g867(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass

@@ -946,6 +946,31 @@ _CR = COORD.add_sheet(wb, _HERE, SIL)
 if _CR:
     import v010_post  # noqa: E402
     print(v010_post.apply(wb, _HERE, SIL, _CR, dict(PB=PB, C=C, SENS_ROWS=SENS_ROWS, TP_ROWS=TP_ROWS)))
+# 2026-12-20 文字修正（Gemini A02-intc-02）：README 股權橋接數字改讀 In 頁、核心問題刪除寫死現價與倍數、情境總表 Foundry 營業利益率列名去掉「情境 C」；數值不變
+def _g_intc(wb):
+    n = 0
+    RD, IN_ = wb["README"], wb["In"]
+    def _f(parts):   # parts：字串（字面）或 ("expr",)；字面每段 ≤ 250 字
+        out = []
+        for p in parts:
+            if isinstance(p, tuple): out.append(p[0]); continue
+            for i in range(0, len(p), 250): out.append('"' + p[i:i + 250].replace('"', '""') + '"')
+        return "=" + "&".join(out)
+    for c in RD["A"]:
+        v = c.value
+        if not isinstance(v, str) or v.startswith("="): continue
+        old = "加現金與短期投資 540 億美元、權益投資 85 億，扣債務 501 億、非控制權益帳面 166 億"
+        if old in v:
+            a, b = v.split(old)
+            c.value = _f([a + "加現金與短期投資 ", ('TEXT(cash_v*10,"0")',), " 億美元、權益投資 ", ('TEXT(inv_v*10,"0")',), " 億，扣債務 ", ('TEXT(debt_v*10,"0")',), " 億、非控制權益帳面 ", ('TEXT(mi_v*10,"0")',), " 億" + b]); n += 1
+        old = "現價 51.28 美元隱含的前瞻 P/E 約 29 倍（Yahoo 共識 EPS）"
+        if old in v:
+            c.value = v.replace(old, "現價隱含的前瞻 P/E（Yahoo 共識 EPS；現價與倍數見 In、Val 頁）"); n += 1
+    for r in range(4, IN_.max_row + 1):
+        if str(IN_.cell(r, 1).value or "").startswith("scn_fm") and "；情境 C）" in str(IN_.cell(r, 2).value):
+            IN_.cell(r, 2).value = IN_.cell(r, 2).value.replace("；情境 C）", "）"); n += 1
+    return n
+print("g_intc:", _g_intc(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "intc")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照；CI 不設此變數
