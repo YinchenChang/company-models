@@ -152,6 +152,32 @@
      "anchor_close": 73.449997
     }
    ]
+  },
+  {
+   "sheet": "README",
+   "cell": "A37",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "3702.TW",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Val",
+   "cell": "E12",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A51",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "RevDCF",
+   "cell": "C5",
+   "kind": "date",
+   "anchor": "2026-11-20"
   }
  ]
 }

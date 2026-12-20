@@ -159,6 +159,14 @@
    "symbol": "TSM",
    "anchor": 14.96,
    "anchor_close": 318.709991
+  },
+  {
+   "sheet": "README",
+   "cell": "A21",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AVGO",
+   "need_px_formula": true
   }
  ]
 }

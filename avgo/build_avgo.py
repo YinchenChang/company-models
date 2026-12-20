@@ -1062,6 +1062,27 @@ if COORD.add_sheet(wb, os.path.dirname(os.path.abspath(__file__)), SIL):
         print(px1120_post.apply(wb, wb._v056["RM"]["ver"]))
         import v060_post   # v0.6.0：滾入 Q4 FY2026 實績與 10-K；C0（實績）以全年重判（本資料夾 v060_post.py）
         print(v060_post.apply(wb, wb._v056["RM"]["ver"]))
+# 2026-12-20 文字修正（Gemini S01-867-01）：情境 B 顆數係數改讀 um28_B／um29_B（原寫死 ×0.8／×0.85）；README 下一個檢驗點改為下一季財報；重點觀察 1 現價日期改為換價錨點（由每週換價更新）；數值不變
+def _g867(wb):
+    n = 0
+    for _ws in wb:
+        for _row in _ws.iter_rows():
+            for _c in _row:
+                v = _c.value
+                if not isinstance(v, str) or "×0.8、" not in v or "×0.85" not in v: continue
+                if v.startswith("="):
+                    nv = v.replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"')
+                else:
+                    nv = '="' + v.replace('"', '""').replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"') + '"'
+                if nv != v: _c.value = nv; n += 1
+    for _c in wb["README"]["A"]:
+        if isinstance(_c.value, str) and '下一個檢驗點是 FY2026 第四季財報（約 2026-12 中旬）的 AI 半導體營收與下一季指引。' in _c.value:
+            _c.value = _c.value.replace('下一個檢驗點是 FY2026 第四季財報（約 2026-12 中旬）的 AI 半導體營收與下一季指引。', '下一個檢驗點是 Q1 FY2027 財報（依往年節奏約 2027-03 上旬）的 AI 半導體營收與下一季指引。'); n += 1
+    for _c in wb["README"]["A"]:
+        if isinstance(_c.value, str) and _c.value.startswith('="重點觀察 1') and '&"（2026-11-05）"&' in _c.value:
+            _c.value = _c.value.replace('&"（2026-11-05）"&', '&"（2026-11-20 收盤）"&'); n += 1
+    return n
+print("g867:", _g867(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "avgo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AVGO_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

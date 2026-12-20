@@ -6259,107 +6259,107 @@
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
  "002463": {
-  "model": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx",
+  "model": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx",
   "v2": true,
   "tp": {
-   "value": 130.857646109879,
+   "value": 131.021122931163,
    "cell": "Val!B39",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tp_dcf": {
-   "value": 85.1141295947114,
+   "value": 85.5852547279209,
    "cell": "Val!B24",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tp_comp": {
-   "value": 160.968517482604,
+   "value": 160.837107979026,
    "cell": "Val!B40",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tp_cons": {
    "value": 147.52,
    "cell": "Val!B41",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "up": {
-   "value": 0.602665559149397,
+   "value": 0.604667724700894,
    "cell": "Val!B42",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "up_comp": {
-   "value": 0.971445358722757,
+   "value": 0.969835934346041,
    "cell": "Val!B43",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tp_comp_adj": {
-   "value": 176.601162625047,
+   "value": 176.456991134406,
    "cell": "Val!B138",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tier6": {
    "value": "大於 50%",
    "cell": "Val!B118",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "rec": {
    "value": "強力買進",
    "cell": "Val!B119",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "dcf_A": {
-   "value": 107.176745842558,
+   "value": 107.554480968102,
    "cell": "Val!B21",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "dcf_C": {
-   "value": 64.1512823127201,
+   "value": 64.7111472919195,
    "cell": "Val!D21",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "model_px": {
    "value": 81.650002,
    "cell": "Val!B53",
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx",
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx",
    "date": "2026-12-18"
   },
   "coord": {
    "rec_cur": {
     "value": "強力買進",
     "cell": "Coord!B15",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    "rec_alt": {
     "value": "買進",
     "cell": "Coord!C15",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    "tp_cur": {
-    "value": 130.857646109879,
+    "value": 131.021122931163,
     "cell": "Coord!B11",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    "tp_alt": {
-    "value": 118.285131586913,
+    "value": 118.478546538612,
     "cell": "Coord!C11",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    "differ": true
   },
   "pe_fy28": [
    {
-    "value": 9.11715507443447,
+    "value": 9.12460410679664,
     "cell": "Val!B56",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    {
-    "value": 9.11715507443447,
+    "value": 9.12460410679664,
     "cell": "Val!C56",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    },
    {
-    "value": 9.11715507443447,
+    "value": 9.12460410679664,
     "cell": "Val!D56",
-    "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+    "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
    }
   ],
   "cash": {
@@ -6437,7 +6437,7 @@
      "PL!J38"
     ]
    ],
-   "file": "wus/dist/20261218_滬電股份個股模型_v0.1.0.xlsx"
+   "file": "wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
@@ -12283,79 +12283,79 @@
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "3702": {
-  "model": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx",
+  "model": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx",
   "v2": true,
   "tp": {
-   "value": 154.425275608143,
+   "value": 154.082355193482,
    "cell": "Val!B10",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "tp_dcf": {
-   "value": 215.992969234305,
+   "value": 214.19963372947,
    "cell": "Val!B8",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "tp_comp": {
-   "value": 92.8575819819815,
+   "value": 93.9650766574948,
    "cell": "Val!B9",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "tp_cons": {
    "value": 79,
    "cell": "Val!B11",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "up": {
-   "value": 0.812503298657901,
+   "value": 0.808478411020159,
    "cell": "Val!B12",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "up_comp": {
-   "value": 0.0898777611691879,
+   "value": 0.102876525423995,
    "cell": "Val!B13",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "tier6": {
    "value": "大於 50%",
    "cell": "Val!B14",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "rec": {
    "value": "強力買進",
    "cell": "Val!B15",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "dcf_A": {
-   "value": 266.170449608479,
+   "value": 264.947915654454,
    "cell": "Val!B7",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "dcf_C": {
-   "value": 139.15091336343,
+   "value": 136.462947177048,
    "cell": "Val!D7",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "model_px": {
    "value": 85.199997,
    "cell": "Val!B6",
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx",
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx",
    "date": "2026-12-18"
   },
   "pe_fy28": [
    {
     "value": 5.48940905806779,
     "cell": "Val!B72",
-    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+    "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
    },
    {
     "value": 6.74437314845155,
     "cell": "Val!C72",
-    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+    "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
    },
    {
     "value": 10.747962836192,
     "cell": "Val!D72",
-    "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+    "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
    }
   ],
   "cash": {
@@ -12458,89 +12458,89 @@
      "PL!J77"
     ]
    ],
-   "file": "wpg/dist/20261207_大聯大個股模型_v0.1.0.xlsx"
+   "file": "wpg/dist/20261220_大聯大個股模型_v0.1.1.xlsx"
   },
   "tp_comp_role": "直接進加權（本模型無相對倍數調整）"
  },
  "8996": {
-  "model": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx",
+  "model": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx",
   "v2": true,
   "tp": {
-   "value": 582.932192699439,
+   "value": 583.517365457095,
    "cell": "Val!B55",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tp_dcf": {
-   "value": 299.776062672806,
+   "value": 300.946408188119,
    "cell": "Val!B33",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tp_comp": {
    "value": 866.088322726071,
    "cell": "Val!B54",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tp_cons": {
    "value": 1823,
    "cell": "Val!B56",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "up": {
-   "value": -0.571373387721001,
+   "value": -0.570943113634489,
    "cell": "Val!B58",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "up_comp": {
    "value": -0.363170350936713,
    "cell": "Val!B59",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tp_comp_adj": {
    "value": 866.088322726071,
    "cell": "Val!B85",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tier6": {
    "value": "小於 −50%",
    "cell": "Val!B88",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "rec": {
    "value": "強力放空",
    "cell": "Val!B89",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "dcf_A": {
-   "value": 424.70278405134,
+   "value": 425.873129566653,
    "cell": "Val!B30",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "dcf_C": {
-   "value": 101.088504494274,
+   "value": 102.258850009587,
    "cell": "Val!D30",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "model_px": {
    "value": 1360,
    "cell": "Val!B6",
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx",
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx",
    "date": "2026-12-18"
   },
   "pe_fy28": [
    {
     "value": 28.9319006944202,
     "cell": "Val!B9",
-    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+    "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
    },
    {
     "value": 32.705532523481,
     "cell": "Val!C9",
-    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+    "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
    },
    {
-    "value": 48.0912093843553,
+    "value": 48.0912093843552,
     "cell": "Val!D9",
-    "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+    "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
    }
   ],
   "cash": {
@@ -12584,7 +12584,7 @@
     ],
     [
      "FY2027",
-     3.12575054862085,
+     3.12575054862086,
      "PL!E24"
     ],
     [
@@ -12604,7 +12604,7 @@
     ],
     [
      "FY2031（收斂）",
-     3.21524831735543,
+     3.21524831735544,
      "PL!I24"
     ],
     [
@@ -12643,7 +12643,7 @@
      "PL!J36"
     ]
    ],
-   "file": "kaori/dist/20261219_高力個股模型_v0.1.2.xlsx"
+   "file": "kaori/dist/20261220_高力個股模型_v0.1.3.xlsx"
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },

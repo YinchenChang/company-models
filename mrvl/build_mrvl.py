@@ -1109,6 +1109,24 @@ if _CR:
         print(px1120_post.apply(wb))
         import v040_post  # v0.4.0（2026-12-18）：滾入 Q3 FY27 實績與 Q4 指引、FY2028 展望與共識更新（本資料夾 v040_post.py；只改版本說明文字）
         print(v040_post.apply(wb))
+# 2026-12-20 文字修正（Gemini S01-867-01）：情境 B 顆數係數改讀 um28_B／um29_B（原寫死 ×0.8／×0.85）；README 下一個檢驗點改為下一季財報；數值不變
+def _g867(wb):
+    n = 0
+    for _ws in wb:
+        for _row in _ws.iter_rows():
+            for _c in _row:
+                v = _c.value
+                if not isinstance(v, str) or "×0.8、" not in v or "×0.85" not in v: continue
+                if v.startswith("="):
+                    nv = v.replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"')
+                else:
+                    nv = '="' + v.replace('"', '""').replace("×0.8、", '×"&TEXT(um28_B,"0.00")&"、').replace("×0.85", '×"&TEXT(um29_B,"0.00")&"') + '"'
+                if nv != v: _c.value = nv; n += 1
+    for _c in wb["README"]["A"]:
+        if isinstance(_c.value, str) and '下一個檢驗點是 Q3 FY27 財報（約 2026-11-30～12 月初）的資料中心營收與光互連成長。' in _c.value:
+            _c.value = _c.value.replace('下一個檢驗點是 Q3 FY27 財報（約 2026-11-30～12 月初）的資料中心營收與光互連成長。', '下一個檢驗點是 Q4 FY27 財報（依往年節奏約 2027-03 上旬）的資料中心營收與光互連成長。'); n += 1
+    return n
+print("g867:", _g867(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mrvl")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 

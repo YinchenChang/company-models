@@ -973,6 +973,44 @@ px1120_post.apply(wb, dict(ver="v0.4.6", prev="v0.4.5", px="300476.SZ", fpe="fpe
 # v0.4.7（2026-12-07，Gemini G-A01 第 10 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.4.6', ver='v0.4.7', built="2026-12-07", note='依 2026 年第三季度報告原文更正（Gemini G-A01 第 10 批 victory_giant-02）——第三季營業費用 0.444（6.5% 假設）→ 0.596（前三季三費實績 − 上半年）；評價與下半年股數 0.98234 → 0.982785（9 月 30 日股本 982,784,813 股）；現金排除受限資金 0.202；12 個月內股利改 FY2025 總額 17.40 億 ÷ 評價用股數；情境 B 係數文字改讀現行值', short='第三季報原文更正第三季營業費用、股數、受限現金與股利（Gemini G-A01 第 10 批）'))
+# 2026-12-20 文字修正（Gemini A02-victory_giant-01）：3Q26 已為實績、DCF 已改標準版 FCFF＋WACC、刪除 README 末兩列重複沿革；數值不變
+def _g_vg(wb):
+    n = 0
+    RD, Qs, PLs = wb["README"], wb["Q"], wb["PL"]
+    for c in RD["A"]:
+        v = c.value
+        if not isinstance(v, str): continue
+        if v.startswith("校準：FY2026 ＝ 1H26 實績＋假設"):
+            c.value = '="校準：FY2026 ＝ 1H26 實績＋3Q26 實績（2026-10-29 第三季度報告；第三季營業費用依前三季三費實績 − 上半年，v0.4.7）＋4Q26 假設（營收季增 "&TEXT(q4g,"0%")&"、毛利率 "&TEXT(q_gm,"0%")&"、營業費用率 "&TEXT(q_opx,"0.0%")&"）。不用券商數字（只在 Recon 對帳）。"'; n += 1
+        elif v.startswith("估值：Val 第 0 節目標價＝0.5 × DCF 目標價（股東現金流"):
+            old = "DCF 目標價（股東現金流＝EPS ×（1 − g／ROE），FY2027–32 明確期＋永續，r 10%、g 4%，三情境權重 0.3／0.5／0.2）"
+            assert old in v, v[:80]
+            c.value = v.replace(old, "DCF 目標價（標準版：無槓桿自由現金流 FCFF＋WACC，FY2027–32 明確期＋永續，明細見 DCF 頁；三情境權重 0.3／0.5／0.2）"); n += 1
+    # 沿革重複列（v0.4.7 兩列、v0.4.5 兩列）：同一版號前綴只留最長的一列，其餘刪除（html.json 讀 A63，保留的 v0.4.7 列即 A63）
+    import re as _re
+    rows = [(r, RD.cell(r, 1).value) for r in range(1, RD.max_row + 1)]
+    pref = {}
+    for r, v in rows:
+        m = _re.match(r"(v0\.4\.\d+（\d{4}-\d{2}-\d{2}）)", v) if isinstance(v, str) else None
+        if m: pref.setdefault(m.group(1), []).append((r, v))
+    drop = []
+    for k, lst in pref.items():
+        if len(lst) > 1:
+            keep = max(lst, key=lambda t: (len(t[1]), -t[0]))[0]
+            drop += [r for r, _ in lst if r != keep]
+    for r in sorted(drop, reverse=True):
+        RD.delete_rows(r); n += 1
+    a2 = Qs["A2"].value
+    old = "FY2026 錨點＝1H26 實績＋3Q、4Q 假設（營收季增、毛利率、營業費用率、營業外、淨利 ÷ 稅前）。"
+    assert a2.startswith(old)
+    a2 = "FY2026 錨點＝1H26 實績＋3Q26 實績＋4Q 假設（營收季增、毛利率、營業費用率、營業外、淨利 ÷ 稅前）。" + a2[len(old):]
+    a2 = a2.replace("營業費用仍以 6.5% 推估", "營業費用當時仍以 6.5% 推估（v0.4.7 起改用前三季三費實績 − 上半年）")
+    Qs["A2"].value = a2; n += 1
+    old = "FY2026 錨點（1H26 實績＋3Q、4Q 假設）"
+    assert old in PLs["A1"].value
+    PLs["A1"].value = PLs["A1"].value.replace(old, "FY2026 錨點（1H26 與 3Q26 實績＋4Q 假設）"); n += 1
+    return n
+print("g_vg:", _g_vg(wb))
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "victory_giant")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("VG_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
