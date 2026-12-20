@@ -622,7 +622,7 @@ DPATHS = [dict(name=s_, label=f"情境 {s_}（{ {'A': '順利', 'B': '平平', '
               ebit={y: _ebit(s_, y) for y in FY_X}, tax={y: "1-nir_f" for y in FY_X}, ebit_note="FY2030 起＝淨利 ÷ nir_f − nop_f",
               stub_fcff=f"stub_frac*(PL!$D${PB[s_]['oi']}*nir_f+PL!$D${PB[s_]['rev']}*(fc_da-fc_cx)-fc_wc*(PL!$D${PB[s_]['rev']}-PL!$C${PB[s_]['rev']}))") for s_ in SC]   # 第二輪修正：stub 期（2026-07～12）FCFF＝FY2026 FCFF × stub_frac
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1.0, conv_from=2029, stub=True, title="三情境 FCFF 明細（RMB B；會計年度＝日曆年，評價日 2026-12-31）")
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="(6552.843+1356.234+1033.852+25.977+85.015-(4178+522.26+4725)-15.82)/1000-0", nc_note="2026-09-30 資產負債表（百萬元 ÷ 1,000＝RMB B；stockanalysis 季度資產負債表）：現金及約當現金 6,553＋長期投資 1,060 −（短期借款 4,178＋一年內到期長期借款 522.26＋長期借款 4,725）− 少數股權 15.82") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="(6552.843+1356.234+1033.852+25.977+85.015-(4178+522.26+4725)-15.82)/1000-0", nc_note="2026-09-30 資產負債表（百萬元 ÷ 1,000＝RMB B；資產端依官方 2026 年第三季度報告，借款與少數股權依 stockanalysis 季度資產負債表）：貨幣資金 6,552.8＋一年內到期非流動資產 1,356.2＋三項投資 1,144.8（其他權益工具 1,033.9、長期股權 26.0、其他非流動金融資產 85.0；官方 3Q 報表）−（短期借款 4,178＋一年內到期長期借款 522.26＋長期借款 4,725）− 少數股權 15.82") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 for _rr in range(5, 26):          # 舊 0.1 節（第 5–25 列）整段改寫；0.2、0.3 節位置不動
@@ -954,6 +954,10 @@ px1120_post.apply(wb, dict(ver="v0.0.6", prev="v0.0.5", px="002463.SZ", fpe="fpe
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 import wus_final as _WF; print(_WF.apply(wb))
 print(_vn.apply(wb, prev="v0.1.0", ver="v0.1.1", built="2026-12-20", note="依官方 2026 年第三季度報告更正（Gemini G-A01R2 第 11 批 A02-wus-01～03）：(1) 現金加一年內到期的非流動資產 1.356 十億元（定期存款本息；組成依 Gemini 讀半年報附註）；(2) 非營業投資補其他非流動金融資產 0.085 十億元；(3) 股數改官方股本＋9-30 行權未交收 2.02 百萬股，評價股數再加未行權期權（庫藏股法）", short="現金、投資、稀釋股數依三季報更正（Gemini 第 11 批）"))   # 初版：README 版本沿革改為滬電實際紀錄（沿用勝宏架構的建置中間步驟不列為版本）
+for _r in range(2, wb["README"].max_row + 1):   # 版本字樣跟上目前版本（Gemini 12-19 稽核後的獨立核對指出 A2 停在 v0.1.0）
+    _v = wb["README"].cell(_r, 1).value
+    if isinstance(_v, str) and _v.startswith("版本：v0.1.0（初版）"):
+        wb["README"].cell(_r, 1).value = _v.replace("版本：v0.1.0（初版）", "版本：v0.1.1（初版 v0.1.0 為 2026-12-18；本版修正見版本沿革）", 1)
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "wus")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("VG_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
