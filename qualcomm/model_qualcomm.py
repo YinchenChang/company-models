@@ -1,0 +1,275 @@
+# Qualcomm（QCOM）個股模型 v0.1：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
+# 金額：十億美元（US$B）；每股：美元；股數：十億股。會計年度到 9 月底（FY2027＝2026-09-28～2027-09-26）。
+# 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_qualcomm.csv。本檔不含任何價格、規格、效率或比例參數。
+# 用法：from model_qualcomm import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
+import csv, os, statistics
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+YA = [2023, 2024, 2025, 2026]          # 實績
+YF = list(range(2027, 2033))           # 預估（明確期 FY2027–FY2032）
+SC = "ABC"
+
+
+class X:
+    """一個數：v＝數值；expr()＝Excel 公式文字（不含等號）。放進儲存格後 ref 改為該格位址，之後的公式改引用它。"""
+    __slots__ = ("v", "op", "args", "ref", "nm")
+
+    def __init__(self, v, op="c", args=(), nm=None):
+        self.v, self.op, self.args, self.ref, self.nm = v, op, args, None, nm
+
+    def f(self):
+        return self.ref if self.ref else self.expr()
+
+    def expr(self):
+        o, a = self.op, self.args
+        if o == "c":
+            return repr(float(self.v)) if not isinstance(self.v, str) else '"' + self.v + '"'
+        if o == "in":
+            return self.nm
+        if o == "neg":
+            return f"(-{a[0].f()})"
+        if o in "+-*/^":
+            return f"({a[0].f()}{o}{a[1].f()})"
+        if o == "fn":
+            return f"{self.nm}(" + ",".join(x.f() for x in a) + ")"
+        if o == "tmpl":
+            return self.nm.format(*[x.f() for x in a])
+        raise ValueError(o)
+
+    def __add__(s, o): o = w(o); return X(s.v + o.v, "+", (s, o))
+    def __radd__(s, o): return w(o) + s
+    def __sub__(s, o): o = w(o); return X(s.v - o.v, "-", (s, o))
+    def __rsub__(s, o): return w(o) - s
+    def __mul__(s, o): o = w(o); return X(s.v * o.v, "*", (s, o))
+    def __rmul__(s, o): return w(o) * s
+    def __truediv__(s, o): o = w(o); return X(s.v / o.v, "/", (s, o))
+    def __rtruediv__(s, o): return w(o) / s
+    def __pow__(s, o): o = w(o); return X(s.v ** o.v, "^", (s, o))
+    def __neg__(s): return X(-s.v, "neg", (s,))
+
+
+def w(x):
+    return x if isinstance(x, X) else X(float(x))
+
+
+def MAX(*a): a = [w(x) for x in a]; return X(max(x.v for x in a), "fn", a, "MAX")
+def MIN(*a): a = [w(x) for x in a]; return X(min(x.v for x in a), "fn", a, "MIN")
+def MEDIAN(*a): a = [w(x) for x in a]; return X(statistics.median([x.v for x in a]), "fn", a, "MEDIAN")
+def SUM(*a): a = [w(x) for x in a]; return X(sum(x.v for x in a), "fn", a, "SUM")
+
+
+def rating(up):
+    """常設評等規則：上檔 >50% 強力買進、>25% 買進、下檔 >50% 強力放空、>25% 放空，其餘中立。"""
+    return "強力買進" if up > 0.5 else "買進" if up > 0.25 else "中立" if up >= -0.25 else "放空" if up >= -0.5 else "強力放空"
+
+
+def RATING(up, gate):
+    """評等＋收支關卡（情境 B 收支合計 < 0 且評等為買進以上 → 收支不足）。"""
+    r = rating(up.v)
+    v = "收支不足" if (gate.v < 0 and r in ("買進", "強力買進")) else r
+    t = ('IF(AND({1}<0,{0}>0.25),"收支不足",IF({0}>0.5,"強力買進",IF({0}>0.25,"買進",IF({0}>=-0.25,"中立",IF({0}>=-0.5,"放空","強力放空")))))')
+    return X(v, "tmpl", (up, gate), t)
+
+
+def load_inputs(path=None):
+    rows = list(csv.DictReader(open(path or os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")))
+    return rows
+
+
+def load_facts(path=None):
+    F = {}
+    for r in csv.DictReader(open(path or os.path.join(HERE, "data", "facts_qualcomm.csv"), encoding="utf-8")):
+        F[(r["name"], int(r["fy"]))] = float(r["value"])
+    return F
+
+
+class Model:
+    def __init__(self, in_path=None, facts_path=None):
+        self.rows = load_inputs(in_path)
+        self.F = load_facts(facts_path)
+        self.base = {r["name"]: float(r["value"]) for r in self.rows}
+
+    def run(self, ov=None, extra=None):
+        """ov：{輸入名: 新值}（敏感度用）；extra：特殊設定（dc_k 資料中心營收倍數向量、rev_k／m_add 反解用、wacc_fix）。"""
+        ov = ov or {}; ex = extra or {}
+        I = {k: X(ov.get(k, v), "in", (), k) for k, v in self.base.items()}
+        F = self.F
+        fx = lambda n, y: X(F[(n, y)])          # 歷史事實（寫進 Hist 頁的值；PL 頁引用 Hist 格）
+        H = {n: {y: fx(n, y) for y in range(2022, 2027) if (n, y) in F} for n in {k[0] for k in F}}
+        O = {"I": I, "H": H, "S": {}}
+        # 市場：日曆年 AI IT 資本支出（Siliconomics 部署 GW × 每 GW IT 資本支出），延伸期用 mkt_g30
+        cy = {y: I[f"gw_{y}"] * I[f"cgw_{y}"] for y in range(2026, 2030)}
+        for y in range(2030, 2033):
+            cy[y] = cy[y - 1] * (1 + I["mkt_g30"])
+        mk = {y: 0.25 * cy[y - 1] + 0.75 * cy[y] for y in YF}     # 會計年度（10 月起）＝前一日曆年 1/4＋當年 3/4
+        O["cy"], O["mk"] = cy, mk
+        # FY2026 錨點（實績）
+        hs26, ap26 = H["hs"][2026], I["ap_fy26"]
+        opex26 = H["opex_ng"][2026]
+        for s in SC:
+            g = lambda k: I[f"{k}_{s}"]
+            R = {k: {} for k in ("dc_s", "dc", "ap", "hsx", "hs", "au", "io", "qtl", "qctx", "rev", "gq", "gdc", "gp", "opx", "ebit_ng", "sbc", "amort", "ebit",
+                                  "iinc", "iexp", "ebt", "tax", "ni", "ebt_ng", "ni_ng", "sh", "eps", "eps_ng", "dps", "div", "da", "cx", "dnwc", "nopat", "fcff", "gate", "opm", "gm", "rev_g")}
+            R["hsx"][2026] = hs26 - ap26; R["ap"][2026] = ap26; R["hs"][2026] = hs26
+            R["au"][2026], R["io"][2026], R["qtl"][2026] = H["au"][2026], H["io"][2026], H["qtl"][2026]
+            R["rev"][2026] = H["rev"][2026]; R["opx"][2026] = opex26; R["sh"][2026] = I["sh_v"]
+            R["dc"][2026] = H["nonrep"][2026]
+            for y in YF:
+                yy = min(y, 2029)
+                R["dc_s"][y] = g("dc_s27") if y == 2027 else g("dc_s28") if y == 2028 else g("dc_s29")
+                dc = R["dc_s"][y] * mk[y]
+                if "dc_k" in ex:
+                    dc = dc * ex["dc_k"][y]
+                R["dc"][y] = dc
+                R["ap"][y] = ap26 * (g("ap_r27") if y == 2027 else g("ap_r28"))
+                hg = g("hs_g27") if y == 2027 else g("hs_g28") if y == 2028 else g("hs_g29") if y == 2029 else g("hs_glt")
+                R["hsx"][y] = R["hsx"][y - 1] * (1 + hg)
+                R["hs"][y] = R["hsx"][y] + R["ap"][y]
+                ag = g("au_g27") if y == 2027 else g("au_g28") if y == 2028 else g("au_g29") if y == 2029 else g("au_glt")
+                R["au"][y] = R["au"][y - 1] * (1 + ag)
+                ig = g("io_g27") if y == 2027 else g("io_g28") if y == 2028 else g("io_g29") if y == 2029 else g("io_glt")
+                R["io"][y] = R["io"][y - 1] * (1 + ig)
+                R["qtl"][y] = R["qtl"][y - 1] * (1 + g("qtl_g"))
+                R["qctx"][y] = R["hs"][y] + R["au"][y] + R["io"][y]
+                rev = R["qctx"][y] + R["dc"][y] + R["qtl"][y]
+                if "rev_k" in ex:                      # 反向 DCF：營收倍數（只用於反解，不進主模型）
+                    rev = rev * ex["rev_k"]
+                R["rev"][y] = rev
+                R["rev_g"][y] = R["rev"][y] / R["rev"][y - 1] - 1
+                R["gq"][y] = g("gq27") if y == 2027 else g("gq28")
+                R["gdc"][y] = I["gdc_27"] if y == 2027 else I["gdc_28"] if y == 2028 else g("gdc")
+                gp = R["qctx"][y] * R["gq"][y] + R["dc"][y] * R["gdc"][y] + R["qtl"][y]
+                if "rev_k" in ex:
+                    gp = gp * ex["rev_k"]
+                R["gp"][y] = gp
+                R["gm"][y] = gp / R["rev"][y]
+                if y == 2027:
+                    R["opx"][y] = R["opx"][y - 1] * (1 + I["opx_g27"])
+                else:
+                    R["opx"][y] = R["opx"][y - 1] * (1 + MAX(I["opx_gmin"], I["phi"] * R["rev_g"][y]))
+                if "rev_k" in ex and y == 2027:
+                    R["opx"][y] = R["opx"][y] * ex["rev_k"]
+                R["ebit_ng"][y] = R["gp"][y] - R["opx"][y]
+                R["sbc"][y] = I["sbc_r"] * R["rev"][y]
+                R["amort"][y] = I["amort"]
+                eb = R["ebit_ng"][y] - R["sbc"][y] - R["amort"][y]
+                if "m_add" in ex:                      # 反向 DCF：營業利益率加碼（只用於反解）
+                    eb = eb + ex["m_add"] * R["rev"][y]
+                R["ebit"][y] = eb
+                R["opm"][y] = eb / R["rev"][y]
+                R["iinc"][y], R["iexp"][y] = I["int_inc"], I["int_exp"]
+                R["ebt"][y] = R["ebit"][y] + R["iinc"][y] - R["iexp"][y]
+                R["tax"][y] = MAX(0, R["ebt"][y]) * I["tax_r"]
+                R["ni"][y] = R["ebt"][y] - R["tax"][y]
+                R["ebt_ng"][y] = R["ebit_ng"][y] + R["iinc"][y] - R["iexp"][y]
+                R["ni_ng"][y] = R["ebt_ng"][y] * (1 - I["tax_ng"])
+                R["sh"][y] = R["sh"][y - 1] * (1 - I["bb_r"])
+                R["eps"][y] = R["ni"][y] / R["sh"][y]
+                R["eps_ng"][y] = R["ni_ng"][y] / R["sh"][y]
+                R["dps"][y] = H["dps"][2026] * (1 + I["dps_g"]) ** (y - 2026)
+                R["div"][y] = R["dps"][y] * R["sh"][y]
+                R["da"][y] = I["da_r"] * R["rev"][y]
+                R["cx"][y] = I["cx_r"] * R["rev"][y]
+                R["dnwc"][y] = I["nwc_r"] * (R["rev"][y] - R["rev"][y - 1])
+                R["nopat"][y] = R["ebit"][y] - MAX(0, R["ebit"][y]) * I["tax_r"]
+                R["fcff"][y] = R["nopat"][y] + R["da"][y] - R["cx"][y] - R["dnwc"][y]
+                R["gate"][y] = R["fcff"][y] - (R["iexp"][y] - R["iinc"][y]) * (1 - I["tax_r"]) - R["div"][y]
+            O["S"][s] = R
+        # FY2026 收支（實績：營業現金流 − 資本支出 − 股利；營業現金流已扣利息）
+        O["gate26"] = H["cfo"][2026] - H["capex"][2026] - H["div"][2026]
+        O["gateB"] = O["gate26"] + SUM(*[O["S"]["B"]["gate"][y] for y in range(2027, 2031)])
+        self._val(O, I, ex)
+        return O
+
+    def _val(self, O, I, ex):
+        V = O["V"] = {}
+        V["beta"] = I["blume_a"] * I["beta_1"] + 1 - I["blume_a"] + I["beta_adj"]
+        V["ke"] = I["rf"] + V["beta"] * I["erp"]
+        V["E"] = I["px"] * I["sh_v"]; V["D"] = I["debt_v"] + I["lease_v"]
+        V["wE"] = V["E"] / (V["E"] + V["D"])
+        V["kdat"] = I["kd"] * (1 - I["tax_w"])
+        V["wacc"] = V["wE"] * V["ke"] + (1 - V["wE"]) * V["kdat"] + I["wacc_adj"]
+        if "wacc_fix" in ex:
+            V["wacc"] = w(ex["wacc_fix"])
+        V["g"] = MIN(I["g_cap"], I["rf"]) + I["g_adj"]
+        V["ronic"] = V["wacc"] + I["ronic_sp"]
+        V["nc"] = I["cash_v"] + I["inv_v"] - I["debt_v"] - I["lease_v"]
+        st = I["stub_frac"]
+        O["tau"] = {y: ((1 - st) * 0.5 if y == 2027 else (1 - st) + (y - 2028) + 0.5) for y in YF}
+        O["wt"] = {y: ((1 - st) if y == 2027 else w(1.0)) for y in YF}
+        O["tau"] = {y: (O["tau"][y] if isinstance(O["tau"][y], X) else w(O["tau"][y])) for y in YF}
+        tau_end = (1 - st) + 5
+        D = V["S"] = {}
+        for s in SC:
+            R = O["S"][s]; d = D[s] = {}
+            d["df"] = {y: 1 / (1 + V["wacc"]) ** O["tau"][y] for y in YF}
+            d["pv"] = {y: O["wt"][y] * R["fcff"][y] * d["df"][y] for y in YF}
+            d["pv_sum"] = SUM(*d["pv"].values())
+            d["tv"] = R["nopat"][2032] * (1 + V["g"]) * (1 - V["g"] / V["ronic"]) / (V["wacc"] - V["g"])
+            d["pv_tv"] = d["tv"] / (1 + V["wacc"]) ** tau_end
+            d["ev"] = d["pv_sum"] + d["pv_tv"]
+            d["stub"] = R["fcff"][2027] * st
+            d["nc_vd"] = V["nc"] + d["stub"] - I["stub_div"]
+            d["ps_vd"] = (d["ev"] + d["nc_vd"]) / I["sh_v"]
+            d["ps12"] = d["ps_vd"] * (1 + V["ke"]) ** I["t_tgt"] - I["dps_tgt"]
+            d["tvsh"] = d["pv_tv"] / d["ev"]
+            d["feps"] = 0.75 * R["eps_ng"][2028] + 0.25 * R["eps_ng"][2029]
+            d["ebitda33"] = R["ebit"][2032] * (1 + V["g"]) + R["da"][2032] * (1 + V["g"])
+        W = [I["tp_wA"], I["tp_wB"], I["tp_wC"]]
+        V["dcf_tp"] = SUM(*[W[i] * D[s]["ps12"] for i, s in enumerate(SC)])
+        V["peer_med"] = MEDIAN(I["pe_mtk"], I["pe_arm"], I["pe_nxpi"], I["pe_avgo"], I["pe_amd"])
+        if "peer_set" in ex:
+            V["peer_med"] = MEDIAN(*[I[k] for k in ex["peer_set"]])
+        V["feps"] = SUM(*[W[i] * D[s]["feps"] for i, s in enumerate(SC)])
+        V["comp"] = V["peer_med"] * V["feps"]
+        V["h10_peer"] = MEDIAN(I["h10_mtk"], I["h10_avgo"], I["h10_amd"])
+        V["rm_raw"] = I["h10_own"] / V["h10_peer"]
+        V["rm"] = MIN(I["rm_hi"], MAX(I["rm_lo"], V["rm_raw"]))
+        if ex.get("rm_off"):
+            V["rm"] = w(1.0)
+        V["comp_adj"] = V["comp"] * V["rm"]
+        V["tp"] = I["tp_w_dcf"] * V["dcf_tp"] + (1 - I["tp_w_dcf"]) * V["comp_adj"]
+        V["up"] = V["tp"] / I["px"] - 1
+        V["up_comp"] = V["comp"] / I["px"] - 1
+        V["rate"] = RATING(V["up"], O["gateB"])
+        V["W"] = W
+
+    # ── 反向 DCF（情境 B；求評價日每股價值＝現價）──
+    def ps_vd_B(self, ov=None, **extra):
+        return self.run(ov, extra)["V"]["S"]["B"]["ps_vd"].v
+
+    def solve(self, fn, lo, hi, target, n=80):
+        flo = fn(lo) - target
+        for _ in range(n):
+            mid = (lo + hi) / 2; fm = fn(mid) - target
+            if (fm > 0) == (flo > 0):
+                lo, flo = mid, fm
+            else:
+                hi = mid
+        return (lo + hi) / 2
+
+    def reverse(self, ov=None):
+        px = (ov or {}).get("px", self.base["px"])
+        O = self.run(ov)
+        i_w = self.solve(lambda x: self.ps_vd_B(ov, wacc_fix=x), 0.0355, 0.30, px)
+        i_m = self.solve(lambda x: self.ps_vd_B(ov, m_add=x), -0.5, 0.8, px)
+        i_k = self.solve(lambda x: self.ps_vd_B(ov, rev_k=x), 0.2, 5.0, px)
+        R, d = O["S"]["B"], O["V"]["S"]["B"]
+        num = sum(d["df"][y].v * O["wt"][y].v * R["ebit"][y].v for y in YF)
+        den = sum(d["df"][y].v * O["wt"][y].v * R["rev"][y].v for y in YF)
+        mm = num / den
+        ev_req = px * self.base["sh_v"] - d["nc_vd"].v
+        return dict(i_wacc=i_w, i_madd=i_m, i_margin=mm + i_m, mm=mm, i_revk=i_k, ev_k=ev_req / d["ev"].v, ev_req=ev_req)
+
+
+if __name__ == "__main__":
+    m = Model(); O = m.run(); V = O["V"]
+    for s in SC:
+        R = O["S"][s]
+        print(s, "rev", [round(R["rev"][y].v, 2) for y in YF], "dc", [round(R["dc"][y].v, 2) for y in YF])
+        print("  eps_ng", [round(R["eps_ng"][y].v, 2) for y in YF], "eps", [round(R["eps"][y].v, 2) for y in YF], "opm", [round(R["opm"][y].v, 3) for y in YF])
+        print("  fcff", [round(R["fcff"][y].v, 2) for y in YF], "ps12", round(V["S"][s]["ps12"].v, 2), "tvsh", round(V["S"][s]["tvsh"].v, 2))
+    print("wacc", V["wacc"].v, "ke", V["ke"].v, "g", V["g"].v)
+    print("dcf", V["dcf_tp"].v, "peer", V["peer_med"].v, "feps", V["feps"].v, "rm", V["rm"].v, "comp", V["comp"].v, "adj", V["comp_adj"].v)
+    print("tp", V["tp"].v, "up", V["up"].v, V["rate"].v, "gate", O["gateB"].v)
+    print(m.reverse())

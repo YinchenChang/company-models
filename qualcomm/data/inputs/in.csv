@@ -1,0 +1,138 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2
+px,168.85,US$,Verified,,,markets/invest_map/data/closes_extra_20261221_b1.csv（Yahoo 日線收盤）,2026-12-18,股價（2026-12-18 收盤）,stockanalysis 統計頁同值 168.85
+tp_w_dcf,0.5,%,Assumed,0.3,0.7,常設規則：DCF 與 Comparable 各半,,目標價中 DCF 的權重；其餘為 Comparable,Sens：0.3／0.7
+tp_wA,0.25,%,Assumed,,,docs/plan/個股DCF標準規格.md 第 3 節預設 25／50／25,,情境權重 A（樂觀）,三者合計應為 100%
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B（基準）,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C（保守）,
+gw_2026,23.3995380420639,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2026（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
+cgw_2026,33.41403216,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2026,只讀，不改；建置時與快照核對
+gw_2027,30.452869226752,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2027（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
+cgw_2027,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2027,只讀，不改；建置時與快照核對
+gw_2028,34.4838856394092,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2028（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
+cgw_2028,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2028,只讀，不改；建置時與快照核對
+gw_2029,33.4966195485075,GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_DeployGW_Base,2026-12-18,AI 資料中心部署量 CY2029（IT 電力；Siliconomics 依規則的基準）,只讀，不改；建置時與快照核對
+cgw_2029,37.586352,US$B/GW,Derived,,,siliconomics/data/siliconomics_snapshot_v0.24.json（Siliconomics v0.24，2026-12-18） SIF_ITCapexPerGW,2026-12-18,每 GW 的 AI IT 資本支出 CY2029,只讀，不改；建置時與快照核對
+mkt_g30,0.05,%,Assumed,-0.1,0.15,無（Siliconomics 只到 CY2029）,,CY2030–CY2032 AI IT 資本支出年增,延伸期假設；Sens：−10%／＋15%
+ap_fy26,6.5,US$B,Assumed,5.5,7.5,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註 2 Concentrations：兩大客戶各占營收 22%、20%（約 95、86 億美元），Apple 與 Samsung 各 10% 以上,2026-11-04,FY2026 Apple 數據機（晶片）營收,推論：Apple 為兩大客戶之一（約 86–95 億美元）扣 QTL 權利金約 20–25 億美元（Assumed）；公司未揭露 Apple 晶片營收
+ap_r27_A,0.25,x,Assumed,0.08,0.25,MacRumors 2026-07-29 轉述執行長：Apple 份額遠低於原估 20%；Fierce 轉述 TechInsights：iPhone 18 只有美版 Pro Max 用高通數據機,2026-07-29,FY2027 Apple 晶片營收 ÷ FY2026（情境 A）,10-K：預期 Apple 往後主要用自研數據機
+ap_r27_B,0.15,x,Assumed,0.08,0.25,MacRumors 2026-07-29 轉述執行長：Apple 份額遠低於原估 20%；Fierce 轉述 TechInsights：iPhone 18 只有美版 Pro Max 用高通數據機,2026-07-29,FY2027 Apple 晶片營收 ÷ FY2026（情境 B）,10-K：預期 Apple 往後主要用自研數據機
+ap_r27_C,0.08,x,Assumed,0.08,0.25,MacRumors 2026-07-29 轉述執行長：Apple 份額遠低於原估 20%；Fierce 轉述 TechInsights：iPhone 18 只有美版 Pro Max 用高通數據機,2026-07-29,FY2027 Apple 晶片營收 ÷ FY2026（情境 C）,10-K：預期 Apple 往後主要用自研數據機
+ap_r28_A,0.05,x,Assumed,0,0.05,同上,,FY2028 起 Apple 晶片營收 ÷ FY2026（情境 A）,
+ap_r28_B,0.02,x,Assumed,0,0.05,同上,,FY2028 起 Apple 晶片營收 ÷ FY2026（情境 B）,
+ap_r28_C,0.0,x,Assumed,0,0.05,同上,,FY2028 起 Apple 晶片營收 ÷ FY2026（情境 C）,
+hs_g27_A,-0.04,%,Assumed,-0.14,-0.04,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） Looking Forward：記憶體供給吃緊與漲價壓抑多家手機廠需求；FY2027 Q1 營收指引 104–112 億美元（Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04））,,FY2027 手機（不含 Apple）年增（情境 A）,
+hs_g27_B,-0.08,%,Assumed,-0.14,-0.04,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） Looking Forward：記憶體供給吃緊與漲價壓抑多家手機廠需求；FY2027 Q1 營收指引 104–112 億美元（Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04））,,FY2027 手機（不含 Apple）年增（情境 B）,
+hs_g27_C,-0.14,%,Assumed,-0.14,-0.04,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） Looking Forward：記憶體供給吃緊與漲價壓抑多家手機廠需求；FY2027 Q1 營收指引 104–112 億美元（Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04））,,FY2027 手機（不含 Apple）年增（情境 C）,
+hs_g28_A,0.05,%,Assumed,0.0,0.05,無；記憶體漲價消化後回到換機週期（Assumed）,,FY2028 手機（不含 Apple）年增（情境 A）,
+hs_g28_B,0.03,%,Assumed,0.0,0.05,無；記憶體漲價消化後回到換機週期（Assumed）,,FY2028 手機（不含 Apple）年增（情境 B）,
+hs_g28_C,0.0,%,Assumed,0.0,0.05,無；記憶體漲價消化後回到換機週期（Assumed）,,FY2028 手機（不含 Apple）年增（情境 C）,
+hs_g29_A,0.03,%,Assumed,-0.02,0.03,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：FY2029 手機約占 QCT 三分之一（Interested-party）,,FY2029 手機（不含 Apple）年增（情境 A）,
+hs_g29_B,0.02,%,Assumed,-0.02,0.03,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：FY2029 手機約占 QCT 三分之一（Interested-party）,,FY2029 手機（不含 Apple）年增（情境 B）,
+hs_g29_C,-0.02,%,Assumed,-0.02,0.03,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：FY2029 手機約占 QCT 三分之一（Interested-party）,,FY2029 手機（不含 Apple）年增（情境 C）,
+hs_glt_A,0.02,%,Assumed,-0.03,0.02,無；成熟市場、中國手機廠自研晶片風險（10-K 風險因子）,,FY2030 起手機（不含 Apple）年增（情境 A）,
+hs_glt_B,0.0,%,Assumed,-0.03,0.02,無；成熟市場、中國手機廠自研晶片風險（10-K 風險因子）,,FY2030 起手機（不含 Apple）年增（情境 B）,
+hs_glt_C,-0.03,%,Assumed,-0.03,0.02,無；成熟市場、中國手機廠自研晶片風險（10-K 風險因子）,,FY2030 起手機（不含 Apple）年增（情境 C）,
+au_g27_A,0.48,%,Assumed,0.27,0.48,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 車用 19.90 億美元（年增 89%；年化約 80 億美元＝FY2026 的 1.33 倍，Derived）；非手機營收 FY2027 年增 60% 以上（Interested-party）,,FY2027 車用年增（情境 A）,
+au_g27_B,0.38,%,Assumed,0.27,0.48,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 車用 19.90 億美元（年增 89%；年化約 80 億美元＝FY2026 的 1.33 倍，Derived）；非手機營收 FY2027 年增 60% 以上（Interested-party）,,FY2027 車用年增（情境 B）,
+au_g27_C,0.27,%,Assumed,0.27,0.48,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 車用 19.90 億美元（年增 89%；年化約 80 億美元＝FY2026 的 1.33 倍，Derived）；非手機營收 FY2027 年增 60% 以上（Interested-party）,,FY2027 車用年增（情境 C）,
+au_g28_A,0.15,%,Assumed,0.05,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：車用 FY2029 100 億美元、設計案 650 億美元（Interested-party）,,FY2028 車用年增（情境 A）,
+au_g28_B,0.12,%,Assumed,0.05,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：車用 FY2029 100 億美元、設計案 650 億美元（Interested-party）,,FY2028 車用年增（情境 B）,
+au_g28_C,0.05,%,Assumed,0.05,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：車用 FY2029 100 億美元、設計案 650 億美元（Interested-party）,,FY2028 車用年增（情境 C）,
+au_g29_A,0.12,%,Assumed,0.03,0.12,同上,,FY2029 車用年增（情境 A）,
+au_g29_B,0.08,%,Assumed,0.03,0.12,同上,,FY2029 車用年增（情境 B）,
+au_g29_C,0.03,%,Assumed,0.03,0.12,同上,,FY2029 車用年增（情境 C）,
+au_glt_A,0.1,%,Assumed,0.03,0.1,無；10-K 引 TechInsights：L2 以上新車占比 2025 年 24% → 2030 年 58%,,FY2030 起車用年增（情境 A）,
+au_glt_B,0.07,%,Assumed,0.03,0.1,無；10-K 引 TechInsights：L2 以上新車占比 2025 年 24% → 2030 年 58%,,FY2030 起車用年增（情境 B）,
+au_glt_C,0.03,%,Assumed,0.03,0.1,無；10-K 引 TechInsights：L2 以上新車占比 2025 年 24% → 2030 年 58%,,FY2030 起車用年增（情境 C）,
+io_g27_A,0.16,%,Assumed,0.03,0.16,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 IoT 年增 4%；FY2026 全年 +8%（Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128））,,FY2027 IoT 年增（情境 A）,
+io_g27_B,0.1,%,Assumed,0.03,0.16,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 IoT 年增 4%；FY2026 全年 +8%（Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128））,,FY2027 IoT 年增（情境 B）,
+io_g27_C,0.03,%,Assumed,0.03,0.16,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 IoT 年增 4%；FY2026 全年 +8%（Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128））,,FY2027 IoT 年增（情境 C）,
+io_g28_A,0.15,%,Assumed,0.03,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：IoT FY2029 140 億美元以上（工業、網通、機器人 80 億；PC 與終端 AI 運算 60 億；Interested-party）,,FY2028 IoT 年增（情境 A）,
+io_g28_B,0.08,%,Assumed,0.03,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：IoT FY2029 140 億美元以上（工業、網通、機器人 80 億；PC 與終端 AI 運算 60 億；Interested-party）,,FY2028 IoT 年增（情境 B）,
+io_g28_C,0.03,%,Assumed,0.03,0.15,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：IoT FY2029 140 億美元以上（工業、網通、機器人 80 億；PC 與終端 AI 運算 60 億；Interested-party）,,FY2028 IoT 年增（情境 C）,
+io_g29_A,0.15,%,Assumed,0.03,0.15,同上,,FY2029 IoT 年增（情境 A）,
+io_g29_B,0.08,%,Assumed,0.03,0.15,同上,,FY2029 IoT 年增（情境 B）,
+io_g29_C,0.03,%,Assumed,0.03,0.15,同上,,FY2029 IoT 年增（情境 C）,
+io_glt_A,0.1,%,Assumed,0.02,0.1,無,,FY2030 起 IoT 年增（情境 A）,
+io_glt_B,0.06,%,Assumed,0.02,0.1,無,,FY2030 起 IoT 年增（情境 B）,
+io_glt_C,0.02,%,Assumed,0.02,0.1,無,,FY2030 起 IoT 年增（情境 C）,
+dc_s27_A,0.0048,x,Assumed,0.0028,0.0048,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2027 資料中心營收目標 50 億美元（Interested-party）；FY2027 Q1 至少 6.5 億美元、年底年化 70 億美元（fourweekmba 轉述 2026-11 法說）,,FY2027 資料中心營收占 AI IT 資本支出（會計年度）（情境 A）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s27_B,0.0043,x,Assumed,0.0028,0.0048,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2027 資料中心營收目標 50 億美元（Interested-party）；FY2027 Q1 至少 6.5 億美元、年底年化 70 億美元（fourweekmba 轉述 2026-11 法說）,,FY2027 資料中心營收占 AI IT 資本支出（會計年度）（情境 B）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s27_C,0.0028,x,Assumed,0.0028,0.0048,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2027 資料中心營收目標 50 億美元（Interested-party）；FY2027 Q1 至少 6.5 億美元、年底年化 70 億美元（fourweekmba 轉述 2026-11 法說）,,FY2027 資料中心營收占 AI IT 資本支出（會計年度）（情境 C）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s28_A,0.0085,x,Assumed,0.003,0.0085,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：Amazon 認股權證最多 2,500 萬股、綁定最多 600 億美元採購里程碑（以營收減項入帳）",,FY2028 資料中心營收占 AI IT 資本支出（情境 A）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s28_B,0.0055,x,Assumed,0.003,0.0085,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：Amazon 認股權證最多 2,500 萬股、綁定最多 600 億美元採購里程碑（以營收減項入帳）",,FY2028 資料中心營收占 AI IT 資本支出（情境 B）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s28_C,0.003,x,Assumed,0.003,0.0085,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：Amazon 認股權證最多 2,500 萬股、綁定最多 600 億美元採購里程碑（以營收減項入帳）",,FY2028 資料中心營收占 AI IT 資本支出（情境 C）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s29_A,0.012,x,Assumed,0.0035,0.012,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：資料中心 FY2029 150 億美元以上（Interested-party）,,FY2029 起資料中心營收占 AI IT 資本支出（情境 A）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s29_B,0.007,x,Assumed,0.0035,0.012,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：資料中心 FY2029 150 億美元以上（Interested-party）,,FY2029 起資料中心營收占 AI IT 資本支出（情境 B）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+dc_s29_C,0.0035,x,Assumed,0.0035,0.012,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：資料中心 FY2029 150 億美元以上（Interested-party）,,FY2029 起資料中心營收占 AI IT 資本支出（情境 C）,情境 A 約等於公司目標；B、C 為模型自訂折扣
+gq27_A,0.47,%,Assumed,0.44,0.47,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：投入成本上升，漲價效益 FY2027 下半年才完整反映；FY2026 QCT 分部毛利率 47.7%（10-K 附註 8：成本 194.60 ÷ 營收 372.08 億美元，Derived）,,FY2027 QCT（不含資料中心）毛利率（情境 A）,
+gq27_B,0.46,%,Assumed,0.44,0.47,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：投入成本上升，漲價效益 FY2027 下半年才完整反映；FY2026 QCT 分部毛利率 47.7%（10-K 附註 8：成本 194.60 ÷ 營收 372.08 億美元，Derived）,,FY2027 QCT（不含資料中心）毛利率（情境 B）,
+gq27_C,0.44,%,Assumed,0.44,0.47,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：投入成本上升，漲價效益 FY2027 下半年才完整反映；FY2026 QCT 分部毛利率 47.7%（10-K 附註 8：成本 194.60 ÷ 營收 372.08 億美元，Derived）,,FY2027 QCT（不含資料中心）毛利率（情境 C）,
+gq28_A,0.49,%,Assumed,0.455,0.49,FY2024 49.8%、FY2025 49.7%（10-K 附註 8，Derived）,,FY2028 起 QCT（不含資料中心）毛利率（情境 A）,
+gq28_B,0.475,%,Assumed,0.455,0.49,FY2024 49.8%、FY2025 49.7%（10-K 附註 8，Derived）,,FY2028 起 QCT（不含資料中心）毛利率（情境 B）,
+gq28_C,0.455,%,Assumed,0.455,0.49,FY2024 49.8%、FY2025 49.7%（10-K 附註 8，Derived）,,FY2028 起 QCT（不含資料中心）毛利率（情境 C）,
+gdc_A,0.5,%,Assumed,0.35,0.5,無；公司未揭露。對照：FY2026 非報導分部（資料中心、QGOV、Modular）稅前虧損 6.07 億美元（10-K 附註 8）,,FY2029 起資料中心毛利率（情境 A）,
+gdc_B,0.45,%,Assumed,0.35,0.5,無；公司未揭露。對照：FY2026 非報導分部（資料中心、QGOV、Modular）稅前虧損 6.07 億美元（10-K 附註 8）,,FY2029 起資料中心毛利率（情境 B）,
+gdc_C,0.35,%,Assumed,0.35,0.5,無；公司未揭露。對照：FY2026 非報導分部（資料中心、QGOV、Modular）稅前虧損 6.07 億美元（10-K 附註 8）,,FY2029 起資料中心毛利率（情境 C）,
+qtl_g_A,0.01,%,Assumed,-0.03,0.01,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：QTL FY2024–FY2026 55.72、55.82、55.56 億美元；與 Apple、華為、傳音續約（新聞稿）；主要授權約到期 FY2030–FY2033,,QTL 授權營收年增（情境 A）,
+qtl_g_B,0.0,%,Assumed,-0.03,0.01,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：QTL FY2024–FY2026 55.72、55.82、55.56 億美元；與 Apple、華為、傳音續約（新聞稿）；主要授權約到期 FY2030–FY2033,,QTL 授權營收年增（情境 B）,
+qtl_g_C,-0.03,%,Assumed,-0.03,0.01,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：QTL FY2024–FY2026 55.72、55.82、55.56 億美元；與 Apple、華為、傳音續約（新聞稿）；主要授權約到期 FY2030–FY2033,,QTL 授權營收年增（情境 C）,
+gdc_27,0.3,%,Assumed,0.2,0.4,無；FY2026 非報導分部營收 4.76、成本約 3.74 億美元（推算毛利率約 21%）,,FY2027 資料中心毛利率,Sens：±10pt
+gdc_28,0.4,%,Assumed,0.3,0.5,無,,FY2028 資料中心毛利率,Sens：±10pt
+opx_g27,0.07,%,Assumed,0.04,0.1,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 Q4 non-GAAP 研發＋管銷 27.05 億美元，年化 108.2 億＝FY2026 的 1.064 倍（Derived）,,FY2027 non-GAAP 營業費用年增,
+phi,0.4,x,Assumed,0.2,0.7,無,,FY2028 起營業費用年增對營收年增的彈性,"營業費用年增＝MAX(下限, 彈性 × 營收年增)"
+opx_gmin,0.03,%,Assumed,0.01,0.05,FY2024–FY2026 non-GAAP 研發＋管銷年增約 2–7%（10-K，Derived）,,營業費用年增下限,
+sbc_r,0.075,%,Assumed,0.06,0.085,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：股票薪酬 FY2025 27.83、FY2026 34.52 億美元（占營收 6.3%、8.0%）,,股票薪酬占營收（GAAP 費用，DCF 不加回）,
+amort,0.45,US$B,Assumed,0.3,0.6,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 購併相關費用 4.35 億美元；無形資產 19.25 億美元（資產負債表）,,購併無形資產攤銷（每年；計入營業成本）,
+int_inc,0.35,US$B,Assumed,0.2,0.5,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：利息與股利收入 FY2025 6.39、FY2026 4.24 億美元,,利息收入（每年）,不預測 QSI 投資損益（non-GAAP 亦排除）
+int_exp,0.9,US$B,Derived,0.85,0.95,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：利息費用 6.89 億美元；2026-11 新發 40 億美元優先債（票息 5.000–5.800%，8-K 2026-11-13）,2026-11-13,利息費用（每年）,＝6.89＋40 × 加權票息約 5.38%（Derived）
+tax_r,0.15,%,Assumed,0.12,0.19,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：FDDEI 13% 有效稅率；FY2026 GAAP −45%（遞延稅資產備抵迴轉 57 億美元，一次性）,,GAAP 有效稅率（FY2027 起）,
+tax_ng,0.13,%,Interested-party,0.12,0.15,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 non-GAAP 稅率約 13%（第一季 13.5%、其餘 12.5%）,,non-GAAP 稅率（只用於 non-GAAP EPS）,
+bb_r,0.025,%,Assumed,0,0.04,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：稀釋加權股數 FY2025 11.05 → FY2026 10.73 億股（−2.9%）；買回授權餘額 195.51 億美元,,每年股數淨減少率（買回）,
+dps_g,0.04,%,Assumed,0,0.07,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 每股股利 3.62 美元（FY2025 3.48）,,每股股利年增,
+da_r,0.037,%,Derived,0.032,0.042,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：折舊攤銷 FY2026 16.30 億美元 ÷ 營收 431.2 億＝3.8%,,折舊攤銷占營收,
+cx_r,0.045,%,Assumed,0.03,0.06,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：資本支出 FY2025 11.92、FY2026 24.94 億美元（占營收 2.7%、5.8%；資料中心投入）,,資本支出占營收,
+nwc_r,0.15,%,Assumed,0.05,0.25,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：存貨 FY2025 65.26 → FY2026 86.40 億美元,,營運資金增加 ÷ 營收增加,營收減少時營運資金同比例釋出
+rf,0.0508,%,Verified,,,software_ai/data/market_params_20261218.json（rf.US；^TNX 收盤 5.076；FRED DGS10 第二來源）,2026-12-02,無風險利率（美國 10 年期公債殖利率）,資料日 2026-12-02（與股價日 12-18 不同；12-18 值本專案未取得：美國財政部、FRED 本環境連不到）
+beta_1,1.73,x,Interested-party,,,stockanalysis.com 統計頁 Beta (5Y) 1.73,2026-12-18,原始 β（stockanalysis，5 年月報酬）,資料商；未調整
+blume_a,0.67,x,Derived,,,Blume（1971）；同 Meta、Alphabet,,Blume 調整係數,調整後 β＝a × 原始 β ＋ 1 − a
+beta_adj,0.0,x,Assumed,-0.3,0.3,專案規則：β 敏感度 ±0.3,,β 調整（Sens 用；基準 0）,
+erp,0.05,%,Assumed,0.04,0.06,docs/plan/個股DCF標準規格.md：預設 5%,,股權風險溢酬 ERP,Sens：4%／6%
+kd,0.0538,%,Derived,,,8-K 2026-11-13：五檔優先債票息 5.000%、5.150%、5.350%、5.600%、5.800%（金額加權約 5.38%）,2026-11-13,稅前債務成本 kd,
+tax_w,0.15,%,Assumed,,,同 tax_r,,WACC 用稅率,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,Sens 用,,WACC 調整（基準 0）,
+g_cap,0.03,%,Assumed,,,docs/plan/個股DCF標準規格.md：3%,,永續成長率上限,"g＝MIN(上限, rf)"
+g_adj,0.0,%,Assumed,-0.01,0.0,Sens 用,,永續成長率調整（基準 0）,Sens：−1pt
+ronic_sp,0.0,%,Assumed,0,0.05,規格：RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,Sens：＋5pt
+debt_v,15.112,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 流動性表：債務（定期債＋商業本票）151.12 億美元,2026-09-27,債務,2026-11 新發 40 億美元優先債：資產負債表日後，現金與債務同增，淨額不變，未計入
+lease_v,0.88,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 營業租賃負債 1.21＋7.59 億美元,2026-09-27,租賃負債,
+cash_v,7.681,US$B,Verified,,,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128）：現金 46.36＋有價證券 30.45 億美元（無受限現金）,2026-09-27,現金與有價證券,
+inv_v,2.0,US$B,Verified,0,2.0,Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 第 7A 項：非上市權益投資（含權益法）帳面 20 億美元,2026-09-27,非營業權益投資（帳面）,非上市帳面不等於可變現價值；Sens 設 0
+sh_v,1.073,十億股,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 第四季稀釋股數 10.73 億股,2026-09-27,評價用稀釋股數,"Amazon 認股權證 2,500 萬股（已既得約 400 萬股，履約價 161.26 美元）未計入"
+amzn_w,0.025,十億股,Verified,,,"Qualcomm FY2026 10-K（2026-11-04 申報，SEC accession 0000804328-26-000128） 附註：Amazon 認股權證最多 2,500 萬股（履約價 161.26 美元；已既得約 400 萬股）",2026-09-27,Amazon 認股權證股數（只用於 Sens）,基準不計入（多數未既得；既得部分以庫藏股法稀釋不到 0.1%）
+stub_frac,0.2603,年,Derived,,,＝(2026-12-31 − 2026-09-27) ÷ 365,,Stub 期長度（資產負債表日 → 評價日 2026-12-31）,
+stub_div,0.987,US$B,Derived,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：每季股利 0.92 美元 × 10.73 億股,,Stub 期股利（一季）,stub 期買回未計（未揭露）
+dps_tgt,3.62,US$,Verified,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2026 每股股利 3.62 美元,,評價日到目標時點的每股股利,規格：最近一次已發放年度股利
+t_tgt,1.0,年,Derived,,,目標價為 12 個月後,,目標時點距評價日,
+pe_mtk,35.09,x,Interested-party,,,"mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx Val!B61（前瞻 P/E，已換至 2026-12-18 收盤 3,630）",2026-12-18,同業前瞻 P/E：聯發科（2454.TW）,共識 EPS 未隨股價日更新（假設不變）
+pe_arm,75.86,x,Interested-party,,,stockanalysis 統計頁 Forward PE 60.98（2026-12-11 收盤 156.95）× 12-18 收盤 195.25 ÷ 156.95,2026-12-18,同業前瞻 P/E：Arm（ARM）,共識 EPS 未隨股價日更新（假設不變）
+pe_nxpi,16.26,x,Interested-party,,,stockanalysis 統計頁 Forward PE 14.73（2026-10-27 盤中 247.81）× 12-18 收盤 273.59 ÷ 247.81,2026-12-18,同業前瞻 P/E：NXP（NXPI）,共識 EPS 未隨股價日更新（假設不變）
+pe_avgo,19.8,x,Interested-party,,,stockanalysis 統計頁 Forward PE 19.80（2026-12-18 收盤 391.05）,2026-12-18,同業前瞻 P/E：Broadcom（AVGO）,共識 EPS 未隨股價日更新（假設不變）
+pe_amd,34.04,x,Interested-party,,,stockanalysis 統計頁 Forward PE 34.04（2026-12-18 收盤 512.84）,2026-12-18,同業前瞻 P/E：AMD（AMD）,共識 EPS 未隨股價日更新（假設不變）
+pe_own,17.55,x,Interested-party,,,stockanalysis 統計頁 Forward PE 17.55（2026-12-18 收盤 168.85）,2026-12-18,本公司前瞻 P/E,
+h10_own,15.20625,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：高通,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
+h10_mtk,18.127,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：聯發科,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
+h10_avgo,15.77675,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：Broadcom,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
+h10_amd,35.80225,x,Interested-party,,,tools/data/fwd_mult_hist.csv（Bloomberg BEST_PE_RATIO，2017–2026 年度窗口中位數）,2026-10-29,10 年前瞻 P/E 中位數：AMD,Arm、NXP 在資料檔中沒有（Arm 2023 年才上市）
+rm_lo,0.5,x,Assumed,,,tools/relative_multiple.py RM_LO,,相對倍數調整夾值下限,
+rm_hi,2.0,x,Assumed,,,tools/relative_multiple.py RM_HI,,相對倍數調整夾值上限,
+cons_tp,185.25,US$,Interested-party,,,stockanalysis 預測頁：37 位分析師平均 185.25（中位數 175），頁面 2026-11-18,2026-11-18,市場共識目標價,
+cons_eps27,9.57,US$,Interested-party,8.77,10.28,stockanalysis 預測頁：FY2027 EPS（non-GAAP）平均 9.57，2026-11-18,2026-11-18,共識 FY2027 non-GAAP EPS,
+cons_rev27,45.4,US$B,Interested-party,44.3,47.4,同上：FY2027 營收平均 454 億美元,2026-11-18,共識 FY2027 營收,
+co_eps29,18.0,US$,Interested-party,,,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：FY2029 non-GAAP 稀釋 EPS 超過 18 美元,2026-06-24,公司 FY2029 non-GAAP EPS 目標,
+co_dc27,5.0,US$B,Interested-party,,,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：重申 FY2027 資料中心營收目標 50 億美元,2026-11-04,公司 FY2027 資料中心營收目標,
+co_dc29,15.0,US$B,Interested-party,,,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：資料中心 FY2029 超過 150 億美元,2026-06-24,公司 FY2029 資料中心營收目標,
+co_au29,10.0,US$B,Interested-party,,,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：車用 FY2029 100 億美元,2026-06-24,公司 FY2029 車用營收目標,
+co_io29,14.0,US$B,Interested-party,,,Qualcomm Investor Day 新聞稿（2026-06-24，qualcomm.com/news/releases/2026/06）：IoT FY2029 超過 140 億美元,2026-06-24,公司 FY2029 IoT 營收目標,
+q1_rev,10.8,US$B,Interested-party,10.4,11.2,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2027 Q1 營收指引 104–112 億美元,2026-11-04,FY2027 Q1 營收指引中點,
+q1_eps,2.25,US$,Interested-party,2.15,2.35,Qualcomm FY2026 第四季財報新聞稿（8-K Ex-99.1，2026-11-04）：FY2027 Q1 non-GAAP EPS 指引 2.15–2.35 美元,2026-11-04,FY2027 Q1 non-GAAP EPS 指引中點,

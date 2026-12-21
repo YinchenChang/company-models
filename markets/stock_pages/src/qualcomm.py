@@ -1,0 +1,80 @@
+"""Qualcomm 個股閱讀頁 v2.0（從底層資料重做；重點優先、明細收合）。
+資料：company-models qualcomm/dist 的個股模型活頁簿（計算程式輸出）。不讀任何舊 HTML、html.json、版面程式。
+用法（在 company-models 根目錄或任一 worktree）：python3 markets/stock_pages/src/qualcomm.py 輸出.html 清單.json"""
+import sys, os
+import stocklib
+stocklib.REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))   # 本檔所在的 repo（worktree 亦可）
+from hwfam import *
+
+m = M("Qualcomm", "qualcomm/dist/*Qualcomm個股模型_v*.xlsx", unit="美元", munit="十億美元")
+m.fyfmt = True
+N, S, r, calc, U = m.N, m.S, m.r, m.calc, m.U
+un, px, tp = m.unit, m.px, m.tp
+m.noadj_why = "的歷史倍數有效年數不足"
+
+# ── 核心問題：FY2026→FY2029 哪幾塊增、哪幾塊減（基準情境） ──
+SEGS = [("手機（不含 Apple）", "手機（不含 Apple）"), ("Apple 數據機", "Apple 數據機"), ("車用", "車用"), ("IoT", "IoT（含 PC"), ("資料中心", "資料中心"), ("QTL 授權", "QTL 授權")]
+sv = {nm: m.summ("圖8", "B", lab, cols="DEFG") for nm, lab in SEGS}
+dlt = {nm: calc("圖8", f"{nm} 營收變動 FY2026→FY2029（基準）", v[3] - v[0], f"PL 摘要 {nm} FY2029 − FY2026") for nm, v in sv.items()}
+loss = calc("圖8", "手機與 Apple 合計變動 FY2026→FY2029（基準）", dlt["手機（不含 Apple）"] + dlt["Apple 數據機"], "兩列相加")
+gain = calc("圖8", "車用、IoT、資料中心合計變動 FY2026→FY2029（基準）", dlt["車用"] + dlt["IoT"] + dlt["資料中心"], "三列相加")
+net = calc("圖8", "營收變動 FY2026→FY2029（基準）", sum(dlt.values()), "六塊相加")
+ap = sv["Apple 數據機"]; dc = m.blk("表1", "B", "資料中心營收"); _t = m.r("PL", "情境 B：")
+dcs = m.row("表1", "資料中心份額（情境 B）", "PL", m.r("PL", "資料中心份額", after=_t), "EFG", ["FY2027", "FY2028", "FY2029"])
+mk = m.row("表1", "AI IT 資本支出（會計年度，情境 B）", "PL", m.r("PL", "AI IT 資本支出（會計年度）", after=_t), "EFG", ["FY2027", "FY2028", "FY2029"])
+au = sv["車用"]; io = sv["IoT"]; hsx = sv["手機（不含 Apple）"]
+dcA = m.blk("表1", "A", "資料中心營收"); dcC = m.blk("表1", "C", "資料中心營收")
+j = r("Recon", "FY2029 資料中心 vs 公司目標"); co_dc29 = N("表1", "公司 FY2029 資料中心目標（下限）", "Recon", f"B{j}")
+j = r("Recon", "FY2027 資料中心 vs 公司目標"); co_dc27 = N("表1", "公司 FY2027 資料中心目標", "Recon", f"B{j}")
+j = r("Recon", "FY2029 EPS vs 公司目標"); co_eps29 = N("表1", "公司 FY2029 non-GAAP EPS 目標（下限）", "Recon", f"B{j}"); eps29 = N("表1", "模型 FY2029 non-GAAP EPS（基準）", "Recon", f"E{j}")
+j = r("Recon", "FY2027 EPS vs 共識"); cons27 = N("表1", "共識 FY2027 non-GAAP EPS", "Recon", f"B{j}"); eps27 = N("表1", "模型 FY2027 non-GAAP EPS（基準）", "Recon", f"E{j}")
+pe_own = N("表1", "本公司前瞻 P/E（共識）", "Val", f"B{r('Val', '本公司前瞻 P/E')}")
+rm_ = m.rm
+# 敏感度裡的同業名單案例
+def sens_case(prefix, fig, label):
+    jj = next(i for i in sorted(m.idx["Sens"]) if str(m.idx["Sens"][i].get("B", "")).startswith(prefix))
+    return N(fig, label, "Sens", f"C{jj}")
+tp_peer3 = sens_case("同業比較法：同業不含 Arm、AMD", "圖1", "同業不含 Arm、AMD 的加權目標價")
+props = [["Apple 數據機流失", f"FY2026 {fmt(ap[0], 1)} → FY2027 {fmt(ap[1], 1)} → FY2028 {fmt(ap[2], 1)} 十億美元", "假設。公司沒有揭露 Apple 晶片營收；FY2026 值由兩大客戶占比推估，之後只留美版高階機型"],
+         ["手機（不含 Apple）", f"FY2026 {fmt(hsx[0], 1)} → FY2027 {fmt(hsx[1], 1)} → FY2029 {fmt(hsx[3], 1)}", "假設。公司說記憶體漲價壓抑手機廠需求；之後回到低成長"],
+         ["車用", f"FY2026 {fmt(au[0], 1)} → FY2029 {fmt(au[3], 1)}", "公司第四季車用已年化約八十億美元；FY2029 公司目標一百億，基準接近目標（假設）"],
+         ["資料中心份額", f"占 AI IT 資本支出 FY2027 {pct(dcs[0], 2)}、FY2029 {pct(dcs[2], 2)}（FY2029 AI IT 資本支出 {fmt(mk[2], 0)} 十億美元）", f"假設，沒有實證。FY2029 營收 {fmt(dc[3], 1)}，公司目標 {fmt(co_dc29, 0)} 以上；樂觀情境 {fmt(dcA[3], 1)}"],
+         ["估值", f"現價是共識前瞻本益比 {fmt(pe_own, 1)} 倍；同業中位數 {fmt(m.pe_peer, 1)} 倍 × 歷史倍數調整 {fmt(rm_, 2)}", f"同業法對名單很敏感：去掉 Arm、AMD 後加權目標價 {fmt(tp_peer3, 0)} {un}"]]
+sec1 = m.sec1("模型的命題：營收＝手機（不含 Apple）＋Apple 數據機＋車用＋IoT＋資料中心＋QTL 授權；資料中心＝AI IT 資本支出（讀自 Siliconomics）× 高通份額。會計年度到 9 月底；金額為美元。", props,
+              f"核心問題：資料中心推論與車用能否抵銷手機與 Apple 的流失。<b>基準情境 FY2026→FY2029 手機與 Apple 合計 {('增加 ' if loss >= 0 else '減少 ') + fmt(abs(loss), 1)}，車用、IoT、資料中心合計增加 {fmt(gain, 1)} 十億美元</b>；資料中心的份額是最大的假設。")
+sec2 = m.sec_val(); sec3 = m.sec_sens(); sec4 = m.sec_rev()
+sec5 = m.sec_pl(m.eps_take(), gaap="US GAAP", basis="美國一般公認會計原則（GAAP）稀釋 EPS。FY2026 含一次性的遞延稅資產備抵迴轉利益；公司與市場共識常用的 non-GAAP EPS 見表 6。FY2027 起為預估。")
+c6 = m.seg(SEGS, y0=2026, how="資料中心＝AI IT 資本支出 × 高通份額（假設）；Apple 數據機與其他各塊用成長率（假設）。FY2026 的 Apple 拆分是推估，手機合計是實績。")
+sec6 = sec("s6", "6　驅動因子（含分部營收推導）") + c6
+c7 = m.scen3("c7", "圖 7", "資料中心營收：三個情境差多少？", "資料中心營收", "十億美元", d=1, ref=(co_dc29, f"公司 FY2029 目標 {fmt(co_dc29, 0)} 以上"),
+             how=f"資料中心營收＝AI IT 資本支出（Siliconomics 部署 GW × 每 GW IT 資本支出，換成會計年度）× 高通份額。份額是假設：樂觀情境約等於公司目標（FY2027 {fmt(co_dc27, 0)}、FY2029 {fmt(co_dc29, 0)} 以上），基準與保守是模型自訂的折扣。FY2026 是非報導分部（含 QGOV、Modular）實績。")
+rows8 = [[nm, fmt(sv[nm][0], 1), fmt(sv[nm][3], 1), ("+" if dlt[nm] >= 0 else "−") + fmt(abs(dlt[nm]), 1)] for nm, _ in SEGS]
+c8 = card("c8", "圖 8", "成長線能抵銷手機與 Apple 的流失嗎？（FY2026→FY2029，基準）",
+          f"手機與 Apple 合計{'增加' if loss >= 0 else '減少'} {fmt(abs(loss), 1)}，車用、IoT、資料中心合計增加 <b>{fmt(gain, 1)}</b> 十億美元；營收淨{'增加' if net >= 0 else '減少'} {fmt(abs(net), 1)}。<b>增量裡資料中心 {fmt(dlt['資料中心'], 1)}、車用 {fmt(dlt['車用'], 1)}</b>，資料中心靠的是份額假設。",
+          bar_chart([nm for nm, _ in SEGS], [{"name": "FY2026→FY2029 營收變動", "y": [dlt[nm] for nm, _ in SEGS]}], "十億美元") + fold(table(["十億美元", "FY2026", "FY2029", "變動"], rows8), "展開分部營收表"),
+          "各塊營收取自模型 PL 情境 B 摘要；FY2026 的 Apple 與非 Apple 拆分是推估（合計為實績）。", "PL 情境 B 摘要的分部列。")
+c9 = m.scen3("c9", "圖 9", "Apple 數據機營收往哪裡走？", "Apple 數據機（晶片）", "十億美元", src="summ", cols="DEFG", d=1,
+             how="10-K 寫明 Apple 往後主要用自研數據機。留存比例是假設：三個情境都在 FY2027 大幅下降、FY2028 起接近零。")
+sec7 = sec("s7", "7　Qualcomm 專屬：流失與成長的對抵、資料中心、Apple") + c8 + c7 + c9
+extra_rows = [m.recon_row("表6", "FY2027 資料中心 vs 公司目標", "FY2027 資料中心營收（基準）對 公司目標", d=1, unit="十億美元"),
+              m.recon_row("表6", "FY2029 資料中心 vs 公司目標", "FY2029 資料中心營收（基準）對 公司目標下限", d=1, unit="十億美元"),
+              m.recon_row("表6", "FY2029 車用 vs 公司目標", "FY2029 車用營收（基準）對 公司目標", d=1, unit="十億美元")]
+sec8 = m.sec_recon(extra_rows=extra_rows)
+inval = m.std_inval() + ["<b>營運面</b>：每季法說的資料中心營收（公司說 FY2027 第一季至少 6.5 億美元、逐季上升）、車用營收與手機營收是最直接的觀察點。",
+                         "<b>上游</b>：Siliconomics 的部署 GW 或每 GW IT 資本支出修訂，資料中心營收會等比例變動（份額不變時）。"]
+limits = ["資料中心份額沒有實證，是模型最大的假設；公司目標是有立場的說法。", "Apple 晶片營收公司未揭露，FY2026 值是推估。",
+          "現金流折現把股票薪酬當費用、不加回；同業比較用 non-GAAP 每股盈餘（與同業共識同口徑），兩法口徑不同。", "同業中位數受名單影響大；Arm、NXP 沒有十年倍數資料，歷史倍數調整只用三家。"]
+pend = m.std_pend()
+pend.insert(0, f"<b>同業名單。</b>現行五家中位數 {fmt(m.pe_peer, 1)} 倍；去掉 Arm、AMD 後加權目標價 {fmt(tp_peer3, 0)} {un}（{spct(U(tp_peer3))}，{rating(U(tp_peer3))}）。預設：維持現行名單（看結果前定好），交方法線複核。")
+sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.24（部署 GW、每 GW IT 資本支出）")
+banner = m.std_banner("Qualcomm", f"評等主要由同業名單決定：去掉 Arm、AMD 是 {fmt(tp_peer3, 0)} {un}（{rating(U(tp_peer3))}）。")
+obs = m.std_obs([
+    f"<b>手機與 Apple 是確定的流失。</b>基準 FY2026→FY2029 手機與 Apple 合計{'增加' if loss >= 0 else '減少'} {fmt(abs(loss), 1)} 十億美元；Apple 晶片營收 FY2027 只剩 {fmt(ap[1], 1)}。",
+    f"<b>資料中心是最大的變數。</b>基準 FY2029 {fmt(dc[3], 1)}、樂觀 {fmt(dcA[3], 1)}、保守 {fmt(dcC[3], 1)} 十億美元，公司目標 {fmt(co_dc29, 0)} 以上；份額沒有實證。",
+    f"<b>模型比公司目標保守。</b>FY2029 non-GAAP 每股盈餘基準 {fmt(eps29, 2)} {un}，公司目標 {fmt(co_eps29, 0)} 以上；FY2027 基準 {fmt(eps27, 2)}，共識 {fmt(cons27, 2)}。"])
+sec1, banner, obs = m.core(sec1, banner, obs, "市場用約十七倍本益比把高通當成手機股定價；模型的現金流折現更低，同業比較較高。",
+                           "資料中心每季營收與客戶數、車用營收、Apple 以外的手機出貨。", "情境差在資料中心份額、車用與 IoT 成長、QCT 毛利率。")
+m.finish("Qualcomm（QCOM）個股閱讀頁", "金額：美元；會計年度到 9 月底", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
+# 頁首戳記：v2.0（從底層資料重做）
+p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+open(p, "w", encoding="utf-8").write(t.replace("個股閱讀頁 v1.0（從底層資料重做）", "個股閱讀頁 v2.0（從底層資料重做）"))
