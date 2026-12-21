@@ -150,6 +150,15 @@ SINGLE = {
   "cons_rev26": ("共識 FY2026 營收", 51130, "百萬美元", "2026-12-11", "StockAnalysis", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_rev27": ("共識 FY2027 營收", 56540, "百萬美元", "2026-12-11", "StockAnalysis 摘要框", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_eps27": ("共識 FY2027 EPS", 3.76, "美元", "2026-12-11", "StockAnalysis 摘要框（GAAP 口徑未標明）", SRC["cons"], "Interested-party", "賣方預估"),
+  # 同業前瞻營收年增（PSG 成長比的分母；StockAnalysis forecast 頁摘要框「Revenue This Year／Next Year」平均共識；2026-12-21 擷取，頁面更新日見口徑欄）
+  "pfg_dis27": ("同業前瞻營收年增：Disney FY2027E（2026-10～2027-09）", 0.0469, "比例", "FY2027E", "Revenue This Year 107.14B（FY2026 102.34B）；頁面更新 2026-12-16；會計年度 9 月底結束", "https://stockanalysis.com/stocks/dis/forecast/", "Interested-party", "賣方預估"),
+  "pfg_dis28": ("同業前瞻營收年增：Disney FY2028E（2027-10～2028-09）", 0.0440, "比例", "FY2028E", "Revenue Next Year 111.85B（FY2027E 107.14B）；頁面更新 2026-12-16", "https://stockanalysis.com/stocks/dis/forecast/", "Interested-party", "賣方預估"),
+  "pfg_spot": ("同業前瞻營收年增：Spotify FY2027E（曆年；報表歐元）", 0.1492, "比例", "FY2027E", "Revenue Next Year 22.42B（FY2026E 19.51B）；歐元口徑（不含匯率）；頁面更新 2026-11-09", "https://stockanalysis.com/stocks/spot/forecast/", "Interested-party", "賣方預估"),
+  "pfg_googl": ("同業前瞻營收年增：Alphabet FY2027E（曆年）", 0.2776, "比例", "FY2027E", "Revenue Next Year 638.31B（FY2026E 499.62B）；頁面更新 2026-12-16", "https://stockanalysis.com/stocks/googl/forecast/", "Interested-party", "賣方預估"),
+  "pfg_meta": ("同業前瞻營收年增：Meta FY2027E（曆年）", 0.2196, "比例", "FY2027E", "Revenue Next Year 313.32B（FY2026E 256.91B）；頁面更新 2026-12-11", "https://stockanalysis.com/stocks/meta/forecast/", "Interested-party", "賣方預估"),
+  "pfg_ttwo27": ("同業前瞻營收年增：Take-Two FY2027E（2026-04～2027-03）", 0.3644, "比例", "FY2027E", "Revenue This Year 9.08B（FY2026 6.66B；GTA VI 上市年）；頁面更新 2026-11-23；會計年度 3 月底結束", "https://stockanalysis.com/stocks/ttwo/forecast/", "Interested-party", "賣方預估"),
+  "pfg_ttwo28": ("同業前瞻營收年增：Take-Two FY2028E（2027-04～2028-03）", 0.0050, "比例", "FY2028E", "Revenue Next Year 9.13B（FY2027E 9.08B）；頁面更新 2026-11-23", "https://stockanalysis.com/stocks/ttwo/forecast/", "Interested-party", "賣方預估"),
+  "cons_g27": ("共識 FY2027 營收年增（Netflix，對照用）", 0.1059, "比例", "FY2027E", "Revenue Next Year 56.54B（FY2026E 51.13B）；頁面更新 2026-12-11", SRC["cons"], "Interested-party", "賣方預估"),
   "mkt_drop": ("市場反應：Q2'26 財報後股價盤前跌逾 10%，距 2025-06 高點跌 44%", -0.44, "比例", "2026-07-17", "報導：成長放緩、觀看時數揭露減少、廣告層採用慢、華納兄弟競購失利；預期本益比約 20 倍（Disney 13.5、Comcast 6.6）", SRC["news_jul"], "Interested-party", "媒體轉述分析師說法"),
 }
 NOTFOUND = ["2025 年起各地區付費會員數與 ARM（公司停止揭露）", "各地區廣告營收", "GenAI 對內容製作成本的節省金額", "觀看時數按來源（自製、授權）的季度數字",

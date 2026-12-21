@@ -199,9 +199,16 @@ inp("kd_sp", "負債成本相對無風險利率的利差", "%", 0.005, 0.01, 0.0
 inp("g_tv", "永續成長率（美元名目）", "%", 0.02, 0.03, 0.04, "Assumed", "DCF 規格第 3 節預設 3%（2–4%）", "", "0.0%")
 inp("rm_ps", "相對倍數 PS 讀數（歷史相對 PS 中位）", "倍", None, RMG["ps_reading"], None, "Derived", "software_ai/data/relmult_hist/out/netflix.json：ps_reading（窗口 20 季，同業 5 家）", "", "0.000")
 inp("rm_psgh", "相對倍數 PSG 歷史中位（未乘成長比）", "倍", None, RMG["psg_stats"]["median"], None, "Derived", "同上：psg_stats.median", "", "0.000")
-inp("rm_pg", f"同業中位 TTM 營收年增（{RMG['growth_ratio']['quarter']}）", "%", None, RMG["growth_ratio"]["peer_median_g"], None, "Derived", "同上：growth_ratio.peer_median_g（" + "、".join(RMG["growth_ratio"]["peers_used"]) + "）", "同業前瞻成長未取得，以 TTM 代", "0.0%")
-inp("rel_adj", "同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比用模型情境 B FY2027E 營收年增）", "倍", RMG["sens"]["low"], f"=SQRT(@rm_ps@*@rm_psgh@*(PL!G{{REVB}}/PL!F{{REVB}}-1)/@rm_pg@)", RMG["sens"]["high"], "Derived",
-    "software_ai/data/relmult_hist/out/netflix.json；規格 docs/plan/歷史相對倍數_PS與PSG.md；PSG 成長比改用前瞻成長同 Adobe v0.3（README 決策紀錄）", f"資料庫 geo_base（TTM 成長比）＝{RMG['geo_base']:.3f}，Sens 另列；低／高＝sens.low／sens.high", "0.000")
+for k_, lab_ in (("pfg_dis27", "Disney FY2027E（10 月制）"), ("pfg_dis28", "Disney FY2028E（10 月制）"), ("pfg_spot", "Spotify FY2027E（曆年，歐元）"), ("pfg_googl", "Alphabet FY2027E（曆年）"),
+                 ("pfg_meta", "Meta FY2027E（曆年）"), ("pfg_ttwo27", "Take-Two FY2027E（4 月制）"), ("pfg_ttwo28", "Take-Two FY2028E（4 月制）")):
+    inp(k_, f"同業前瞻營收年增（共識）：{lab_}", "%", None, sg(k_)[1], None, "Interested-party", sg(k_)[5] + "：" + sg(k_)[4], "賣方預估；只用於下列同業中位前瞻年增", "0.0%")
+_pf = sorted([0.75 * sg("pfg_dis27")[1] + 0.25 * sg("pfg_dis28")[1], sg("pfg_spot")[1], sg("pfg_googl")[1], sg("pfg_meta")[1], 0.25 * sg("pfg_ttwo27")[1] + 0.75 * sg("pfg_ttwo28")[1]])
+inp("rm_pg", "同業中位前瞻營收年增（FY2027E＝曆年 2027；非曆年者依與 2027 年重疊月數加權：Disney 9／12 x FY2027E＋3／12 x FY2028E、Take-Two 3／12 x FY2027E＋9／12 x FY2028E）；低／高＝五家排序第 2／第 4 位", "%", _pf[1],
+    "=MEDIAN(9/12*@pfg_dis27@+3/12*@pfg_dis28@,@pfg_spot@,@pfg_googl@,@pfg_meta@,3/12*@pfg_ttwo27@+9/12*@pfg_ttwo28@)", _pf[3], "Derived",
+    "上列 StockAnalysis forecast 頁共識（2026-12-21 擷取）；分子＝本公司模型情境 B FY2027E 營收年增，同為曆年 2027（規格「本公司 NTM ÷ 同業 NTM」）",
+    f"v0.1 初版用同業 TTM 中位 {RMG['growth_ratio']['peer_median_g']:.1%}（{RMG['growth_ratio']['quarter']}），與分子期間不一致，Sens 另列", "0.0%")
+inp("rel_adj", "同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比＝模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻年增）", "倍", RMG["sens"]["low"], f"=SQRT(@rm_ps@*@rm_psgh@*(PL!G{{REVB}}/PL!F{{REVB}}-1)/@rm_pg@)", RMG["sens"]["high"], "Derived",
+    "software_ai/data/relmult_hist/out/netflix.json；規格 docs/plan/歷史相對倍數_PS與PSG.md；PSG 成長比兩邊皆用前瞻（曆年 2027）成長（README 決策紀錄）", f"資料庫 geo_base（TTM 成長比）＝{RMG['geo_base']:.3f}，Sens 另列；低／高＝sens.low／sens.high", "0.000")
 _dbm = PSP["db_last_quarter"]["median"]
 _pb = PSP["peer_median_ps"]
 inp("ps_med_in", f"同業 P/S＝{PXD} 現價中位（低案：資料庫最近一季中位）", "倍", _dbm, _pb, None, "Derived", PSP["source"] + "；Val 同業表 P/S 欄之中位數", f"G7：主腿同業中位 P/S 取 {PXD} 現價口徑；低案改取資料庫最近一季中位 {_dbm:.2f}（季末日 {PSP['db_last_quarter']['q']}）", "0.00")
@@ -221,7 +228,7 @@ inp("cons_eps27", "市場共識 FY2027 EPS", "美元", None, sg("cons_eps27")[1]
 
 NAMES_SCN = {"adg27_A", "adg27_B", "adg27_C", "adg32_A", "adg32_B", "adg32_C", "erm_A", "erm_B", "erm_C", "era_A", "era_B", "era_C", "kp_A", "kp_B", "kp_C", "tpw_A", "tpw_B", "tpw_C"}
 SENS_SKIP = set()
-SENS_NOMODEL = {"cons_tp", "cons_rev26", "cons_rev27", "cons_eps27", "mem25", "g_q4rev", "g_q4oi", "g_fcf26", "rm_ps", "rm_psgh", "rm_pg", "beta_raw"}
+SENS_NOMODEL = {"cons_tp", "cons_rev26", "cons_rev27", "cons_eps27", "mem25", "g_q4rev", "g_q4oi", "g_fcf26", "rm_ps", "rm_psgh", "beta_raw"}
 
 put(IN, "A1", "In — 輸入（藍字；基準欄 E 進主模型；D／F＝敏感度低／高，只用於 Sens 頁，不進目標價）。標記＝Verified／Interested-party／Analogy／Assumed／Derived。本版未預設投資觀點。", BOLD)
 put(IN, "A2", "事實來源：facts_netflix.py（寫出 data/facts_netflix.csv）、data/research_netflix.md。金額百萬美元（US GAAP），會計年度＝曆年；股數已按 2025-11-14 一拆十調整。Tokenomics：不適用（見 README）。", None)
@@ -811,11 +818,11 @@ for tk_, d_ in PSP["peers"].items():
 VR["peer_end"] = r - 1
 r += 1
 put(V, f"A{r}", "本公司現行倍數 vs 同業（G2 第 6 條，第 47 條）", BOLD); r += 1
-for k, lab in (("own_ps", "本公司現行 P/S（股權市值 ÷ 近四季營收）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
+for k, lab in (("own_ps", "本公司現行 P/S（現價 x 流通股〔基本，10-Q 封面〕÷ 近四季營收；與同業 P/S 及歷史相對倍數庫同為基本股數口徑）"), ("own_ratio", "本公司現行倍數 ÷ 同業中位數"), ("own_rerate", "隱含重估（Comparable 目標價 ÷ 現價 − 1）"),
                ("own_pe", "本公司現行本益比（現價 ÷ 情境 B FY2027E EPS）"),
                ("rm_geo", "歷史相對倍數資料庫 geo_base（TTM 成長比；PS 與 PSG 兩讀數幾何平均；Derived）"), ("rm_ps", "　PS 讀數（歷史相對中位）"), ("rm_psg", "　PSG 讀數（歷史相對中位 x TTM 成長比；資料庫）"),
                ("rm_g", f"　TTM 成長比（本公司 ÷ 同業中位的 TTM 營收年增；取 {RMG['growth_ratio']['quarter']} 季，同業 {RMG['growth_ratio']['n_peers']} 家：{'、'.join(RMG['growth_ratio']['peers_used'])}）"), ("rm_cg", f"　本公司 TTM 營收年增（{RMG['growth_ratio']['quarter']}）"), ("rm_pg", "　同業中位 TTM 營收年增"), ("rm_div", "　兩讀數差異（相對；資料庫）"),
-               ("rm_fg", "　本版前瞻成長比（模型情境 B FY2027E 營收年增 ÷ 同業中位 TTM 年增）"), ("rm_fpsg", "　本版前瞻 PSG 讀數（PSG 歷史中位 x 前瞻成長比）")):
+               ("rm_fg", "　本版前瞻成長比（模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻〔曆年 2027〕年增，In 頁 rm_pg）"), ("rm_fpsg", "　本版前瞻 PSG 讀數（PSG 歷史中位 x 前瞻成長比）")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
 put(V, f"A{r}", "DCF 與 Comparable 落差分解（情境 B，每股，美元；G2 第 8 條）", BOLD); r += 1
@@ -896,7 +903,7 @@ put(V, f"B{VR['tvck']}", f'=IF(AND({_ebt[0]}>0,{_ebt[1]}>0,{_ebt[2]}>0,B{VR["ev"
 put(V, f"B{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['mem']}", None, None, "#,##0")
 put(V, f"C{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['ad']}", None, None, "#,##0")
 put(V, f"D{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['ad']}/PL!{CL[9]}{PR['B']['rev']}", None, None, "0.0%")
-put(V, f"B{VR['own_ps']}", f"=B{VR['emkt']}/Q!N{QROW['rev']}", None, None, "0.00")
+put(V, f"B{VR['own_ps']}", f"={I('px')}*{I('sh_out')}/Q!N{QROW['rev']}", None, None, "0.00")
 put(V, f"B{VR['own_ratio']}", f"=B{VR['own_ps']}/B{VR['ps_med']}", None, None, "0.00")
 put(V, f"B{VR['own_rerate']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['own_pe']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['px']}/PL!{CL[4]}{PR['B']['eps']})", None, None, "0.0")
@@ -1015,12 +1022,15 @@ def e(x): return ("e", x)
 T0 = lambda ref, f: e(f'TEXT({ref},"{f}")')
 RCR["arm"] = r
 put(RC_, f"A{r}", "FY2026E 推得訂閱 ARM（美元／月，情境 B）vs Q4'24 最後一次揭露 ARM（含廣告）", BOLD)
-for c_, h_ in zip("CDF", ("FY2026E 訂閱 ARM（Derived）", "Q4'24 ARM（Verified，含廣告）", "說明")):
+for c_, h_ in zip("CDEFGH", ("FY2026E 訂閱 ARM（Derived，不含廣告）", "Q4'24 ARM（Verified，含廣告）", "差距（口徑不同）", "說明", "FY2026E 含廣告 ARM（Derived，同口徑）", "同口徑差距")):
     put(RC_, f"{c_}{r}", h_, BOLD)
 r += 1
 for r_ in REGS:
     put(RC_, f"A{r}", f"{RNAME[r_]}"); put(RC_, f"C{r}", f"=PL!{CL[3]}{RBd['arm_' + r_]}", None, None, "0.00"); put(RC_, f"D{r}", FN.MEM[r_][2], BLUE, None, "0.00")
-    put(RC_, f"E{r}", f"=C{r}/D{r}-1", None, None, "0.0%"); put(RC_, f"F{r}", "兩年累計（美元計價；含匯率）；ARM 依 Assumed 會員數推得")
+    put(RC_, f"E{r}", f"=C{r}/D{r}-1", None, None, "0.0%")
+    put(RC_, f"F{r}", "口徑差異：C 欄訂閱 ARM 已扣分攤廣告（模型 ARM＝訂閱營收 ÷ 平均會員 ÷ 12），D 欄公司揭露的 ARM 含廣告；同口徑比較看 G、H 欄（地區營收 ÷ 平均會員 ÷ 12）。兩年累計、美元計價含匯率；會員為 Assumed")
+    put(RC_, f"G{r}", f"=PL!{CL[3]}{RBd[r_]}/((PL!{CL[2]}{RBd['mem_' + r_]}+PL!{CL[3]}{RBd['mem_' + r_]})/2)/12", None, None, "0.00")
+    put(RC_, f"H{r}", f"=G{r}/D{r}-1", None, None, "0.0%")
     r += 1
 r += 1
 RCR["tpc"] = r
@@ -1095,6 +1105,7 @@ for row_ in IN_ROWS:
         if isinstance(v, str): continue
         SENS_DEF.append((k, side, {k: v}, lab, f"基準 → {v}"))
 SENS_DEF.append(("rel_adj,ttm", "高", {"rel_adj": RMG["geo_base"]}, "相對倍數改用資料庫 geo_base（PSG 成長比用 TTM；方法規格原讀法）", f"rel_adj＝{RMG['geo_base']:.3f}"))
+SENS_DEF.append(("rm_pg,ttm", "高", {"rm_pg": RMG["growth_ratio"]["peer_median_g"]}, f"同業成長改用 TTM 中位（{RMG['growth_ratio']['quarter']}；分子仍為前瞻 FY2027E，v0.1 初版口徑不一致的讀法）", f"rm_pg＝{RMG['growth_ratio']['peer_median_g']:.4f}"))
 SENS_DEF.append(("rel_adj,ps_only", "低", {"rel_adj": RMG["sens"]["ps_only"]}, "相對倍數只用 PS 讀數（歷史相對中位）", f"rel_adj＝{RMG['sens']['ps_only']:.3f}"))
 SENS_DEF.append(("rel_adj,psg_only", "高", {"rel_adj": RMG["sens"]["psg_only"]}, "相對倍數只用 PSG 讀數（資料庫 TTM 成長比）", f"rel_adj＝{RMG['sens']['psg_only']:.3f}"))
 SENS_DEF.append(("rel_adj,one", "低", {"rel_adj": 1.0}, "相對倍數＝1.00（G16 第 3 節第 5 條診斷案）", "rel_adj＝1.000"))
@@ -1176,7 +1187,7 @@ PB_ = PR["B"]
 put(RD, "A1", FX("Netflix（NFLX）個股模型 v" + VER + "｜build_id ", e(f"Sens!D{SE_BID}"), "｜資料截止日 ", T0(I("data_date"), "yyyy-mm-dd"), f"｜成品日 {BUILDDATE.isoformat()}｜股價基準日 ", T0(I("px_date"), "yyyy-mm-dd"),
                  "｜評價日 ", T0(I("val_date"), "yyyy-mm-dd"), "｜目標時點 ", T0(I("tp_date"), "yyyy-mm-dd"), "（本版未預設投資觀點；Tokenomics：不適用）"))
 put(RD, "A2", ("方向未定（兩讀數評等不同級距，並列見 A51）。" if DIR_UNDET else "") + f"v0.1 要點（首版，{BUILDDATE.isoformat()}）：樣板＝阿里巴巴（版面、檢查與流程），訂閱營收拆法參照 Adobe、內容與 IP 參照任天堂；依 G16 規則與 DCF 標準規格 v1.1.4。會計年度＝曆年：FY2026E＝前三季實績（Q1'26–Q3'26）＋第四季預測。"
-              f"市場輸入建置時讀資料檔：NFLX {PXD} 收盤（Yahoo Finance）、美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（PS 讀數 {RMG['ps_reading']:.3f}；PSG 成長比改用模型前瞻成長，見 README.md 決策紀錄）。"
+              f"市場輸入建置時讀資料檔：NFLX {PXD} 收盤（Yahoo Finance）、美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，{RF['tag']}）、同業中位 P/S 取 {PXD} 現價口徑（{len(PSP['peers'])} 家）、歷史相對倍數方法 v2（PS 讀數 {RMG['ps_reading']:.3f}；PSG 成長比兩邊皆用前瞻曆年 2027 營收年增：本公司模型情境 B、同業 StockAnalysis 共識中位，見 README.md 決策紀錄）。"
               "營收拆四個報告地區（UCAN、EMEA、LATAM、APAC）× 付費會員 × 訂閱 ARM，加廣告；內容攤銷與內容現金支出分開（FCFF 以現金支出計）。DCF（標準 FCFF）與 Comparable（同業中位 P/S x 歷史相對倍數 x TTM 營收，G6 主腿）各 50%。")
 put(RD, "A3", "命題（營運因果）：(1) 對上投資主軸——軟體地圖「內容、串流與 IP」次產業，AI 方向「分歧」：AI 生成內容讓製作成本下降（受益；公司稱 2026 年約 300 部作品用 GenAI 工作流程、以更低成本交付，Interested-party），但也讓內容供給暴增、使用者時間被短影音與 AI 內容分走（侵蝕；觀看時數 2025 年只 +1.5%、2026 上半年 +2%）。"
               "核心問題：會員與 ARM 成長能否延續（營收年增由 2025 年 16% 降到 Q3'26 的 12%）、廣告層能否放大（2026 年廣告指引由約 30 億下修到約 27 億美元），以及 AI 降低內容成本有多少留在公司手上。"
@@ -1206,7 +1217,7 @@ put(RD, "A12", FX("落差歸因（情境 B，每股，美元；G12 第 3 條）�
 put(RD, "A13", "情境分化依據：A／B／C 只在廣告營收成長（FY2027 40%／30%／18%、FY2032 15%／12%／7%）、AI 與短影音對會員年增與 ARM 年增的侵蝕（每年各扣 0／0.5／1.5 個百分點）、AI 內容成本節省的留存比例（60%／35%／10%）分化；"
               "GenAI 可節省的內容成本比例（FY2027 1% 線性到 FY2032 10%）三情境相同。依據：公司稱 GenAI 已用於約 300 部作品、廣告層 2027 年再進 15 國、2026 年廣告指引下修；觀看時數 2025 年 +1.5%、2026 上半年 +2%（均為 Interested-party）。分化幅度為判斷，不是觀測值；權重 25／50／25（Assumed）。")
 put(RD, "A14", "與標準規格與樣板的偏離：(1) 公司自 2025 年起停止揭露會員數與 ARM，FY2025、FY2026 會員為 Assumed（mg25、mg26；合計對照公司「超過 325M」），ARM 由地區營收推得；(2) 廣告營收只有公司總數說法，地區分攤占比為 Assumed，只影響地區內拆分；"
-              "(3) EBIT（DCF）＝GAAP 營業利益（股份薪酬計為費用）；FCFF 加回內容攤銷、扣內容現金支出（內容以現金計）；(4) 相對倍數的 PSG 成長比改用模型情境 B FY2027E 營收年增（前瞻），不用 TTM，理由見 README.md 決策紀錄，資料庫 TTM 法列在 Sens；"
+              "(3) EBIT（DCF）＝GAAP 營業利益（股份薪酬計為費用）；FCFF 加回內容攤銷、扣內容現金支出（內容以現金計）；(4) 相對倍數的 PSG 成長比＝模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻（曆年 2027）營收年增（規格「NTM 對 NTM」），不用 TTM，理由見 README.md 決策紀錄；資料庫 TTM 法與「同業改用 TTM」列在 Sens；"
               "(5) 收支關卡期間 FY2026–FY2030；股利為 0；(6) 租賃負債不另扣（營業租賃成本已在營業費用內）；表外內容承諾 25.2B 屬未來內容現金支出，已在 FCFF 內，不另扣；(7) 預測年以固定匯率（美元）推，不預測匯率。")
 put(RD, "A15", "路線歸屬：Netflix 屬 AI 軟體地圖「內容、串流與 IP」次產業（AI 方向分歧）；模型檔放 software_ai/netflix。整合由主持者依 README.md「整合待辦」處理。")
 put(RD, "A16", "已知限制：2025 年起各地區會員數與 ARM、各地區廣告營收、GenAI 節省金額、Q4 不動產交易金額、第二個 β 來源、FY2028 共識均未找到（見 research_netflix.md）；地區營收含匯率與避險損益，預測年不預測匯率。")
@@ -1248,13 +1259,13 @@ for i_, rowv in enumerate(RISKS):
 put(RD, "A40", f"工作表：README／In／Q／Seg／Hist／PL／DCF／CF／Val／RevDCF／Recon／Sens／Sources。成品 dist/{VDATE}_Netflix個股模型_v{VER}.xlsx 與同名 .html。")
 put(RD, "A41", FX("歷史相對倍數（G4，PS 與 PSG，方法 v2）：資料庫 geo_base ", T0(Vv("rm_geo"), "0.000"), "（PS 讀數 ", T0(Vv("rm_ps"), "0.000"), "、PSG 讀數 ", T0(Vv("rm_psg"), "0.000"),
                   "，兩讀數差 ", T0(Vv("rm_div"), "0%"), e(f'IF({Vv("rm_div")}>0.3,"，大於 30%","，未超過 30%")'),
-                  f"）。TTM 成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%} ÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家）。本版 PSG 成長比改用模型情境 B FY2027E 營收年增 ÷ 同業中位 TTM 年增＝", T0(Vv("rm_fg"), "0.000"),
+                  f"）。TTM 成長比 {_GR['value']:.3f}＝本公司 TTM 營收年增 {_GR['company_g']:.1%} ÷ 同業中位 {_GR['peer_median_g']:.1%}（{_GR['quarter']} 季同業 {_GR['n_peers']} 家）。本版 PSG 成長比依規格「本公司 NTM ÷ 同業 NTM」，兩邊同為曆年 2027：模型情境 B FY2027E 營收年增 ÷ 同業中位前瞻年增（StockAnalysis 共識，非曆年者按重疊月數加權）＝", T0(Vv("rm_fg"), "0.000"),
                   "，前瞻 PSG 讀數 ", T0(Vv("rm_fpsg"), "0.000"), "，相對倍數＝√（PS 讀數 x 前瞻 PSG 讀數）＝", T0(Vv("rel"), "0.000"), "。同業名單在看結果前定好：串流與影視（Disney）、訂閱制媒體（Spotify）、注意力與影音廣告（Alphabet／YouTube、Meta）、娛樂 IP（Take-Two）；WBD、Paramount Skydance、Roku、Comcast 不在本批收盤檔（缺）。"))
 put(RD, "A42", FX("DCF（股票薪酬加回）對照：每股價值 ", T0(f"Recon!C{SB['shv']}", "0.00"), " 美元（情境 B），目標價 ", T0(f"Recon!B{RCR['sbc_tp']}", "0.00"), " 美元（情境加權），標準 DCF ", T0(Vv("tpdcf"), "0.00"),
                   " 美元；股份薪酬近四季占營收 ", T0(I("sbc_pct"), "0.00%"), "（Derived；低於 15%，G13 延伸期收斂不適用），主模型已計為費用，加回讀數只作對照。"))
 put(RD, "A43", FX("股數（DCF 規格第 3a 節）：基準＝2026-09-30 流通股 ", T0(I("sh_out"), "#,##0.0"), " 百萬＋選擇權 ", T0(I("opt_n"), "#,##0.0"), " 百萬（加權履約價 ", T0(I("opt_k"), "0.00"), " 美元）以現價做庫藏股法＋RSU ", T0(I("rsu_n"), "0.00"), "＝",
                   T0(I("sh_val"), "#,##0.0"), " 百萬股（Derived）；Sens 低案＝流通股、高案＝全部選擇權與 RSU。現金、債務與股數同為 2026-09-30。"))
-put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以評價日股數（不加淨現金、Netflix 無非控制權益）。本公司現行 P/S 取市值 ÷ 近四季營收。")
+put(RD, "A44", "G6 口徑一致：歷史 PS 與 PSG 相對值已含利潤率差；Comparable 主腿為同業中位 P/S（" + PXD + " 現價口徑）乘相對倍數乘目標日 TTM 營收，除以評價日股數（稀釋口徑，不加淨現金、Netflix 無非控制權益）。股數口徑：所有 P/S 倍數（本公司現行、同業、歷史相對倍數庫）一律用基本流通股（市值＝價格 x 流通股），每股價值（DCF 與 Comparable）一律除以稀釋股數（庫藏股法）；WACC 權重與反向 DCF 的現價股權價值亦用稀釋股數。")
 put(RD, "A45", FX("G7 同業 P/S：中位數取 " + PXD + " 現價口徑 ", T0(Vv("ps_med"), "0.00"), "（資料庫最近一季中位 ", "%.2f" % PSP["db_last_quarter"]["median"], "）；資料日早於現價日者標逾期（",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家）。Spotify 報表歐元，資料商換美元；歷史序列未在 relmult_hist.py 的換匯表內，年增為美元序列（README.md 整合待辦）。"))
 put(RD, "A46", "無風險利率（G11 第 5 條）：現金流為美元，讀 software_ai/data/market_params_" + FN.PX.DATE + ".json 的 US＝" + f"{RF['value']:.2%}（{RF['date']}，{RF['tag']}）；ERP 5%，β＝StockAnalysis 5 年 {sg('beta_ss')[1]} 的 Blume 調整（區間 ∓0.30）。")
@@ -1269,7 +1280,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬美元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(1) 相對倍數 PSG 成長比用前瞻（本版）或 TTM（方法規格原讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）；(3) Spotify 歷史序列是否加入 relmult_hist.py 換匯表（共用檔）。")
+put(RD, "A53", "待判斷（交專案負責人）：(1) 相對倍數 PSG 成長比用前瞻對前瞻（本版）或 TTM 對 TTM（資料庫讀法，Sens 列）；(2) 同業名單是否加入 WBD、Paramount Skydance、Roku、Comcast（需補收盤檔）；(3) Spotify 歷史序列是否加入 relmult_hist.py 換匯表（共用檔）。")
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]:
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 RD.column_dimensions["A"].width = 120
