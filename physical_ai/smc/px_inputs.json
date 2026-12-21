@@ -1,0 +1,166 @@
+{
+ "folder": "physical_ai/smc",
+ "own_symbol": "6273.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E47",
+   "kind": "value",
+   "symbol": "6273.T",
+   "anchor": 55300,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B47",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6273.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H47",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E48",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6273.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E77",
+   "kind": "scale",
+   "symbol": "6861.T",
+   "anchor": 29.8353471749489,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H77",
+   "kind": "note",
+   "symbol": "6861.T",
+   "anchor": 14025.0,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E78",
+   "kind": "scale",
+   "symbol": "6954.T",
+   "anchor": 20.4505989144675,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H78",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E79",
+   "kind": "scale",
+   "symbol": "6268.T",
+   "anchor": 14.6736010072748,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H79",
+   "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 3105.0,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E80",
+   "kind": "scale",
+   "symbol": "6103.T",
+   "anchor": 10.5625158831004,
+   "anchor_close": 3630.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H80",
+   "kind": "note",
+   "symbol": "6103.T",
+   "anchor": 3630.0,
+   "anchor_close": 3630.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E81",
+   "kind": "scale",
+   "symbol": "6141.T",
+   "anchor": 23.7848260447036,
+   "anchor_close": 2361.5
+  },
+  {
+   "sheet": "In",
+   "cell": "H81",
+   "kind": "note",
+   "symbol": "6141.T",
+   "anchor": 2361.5,
+   "anchor_close": 2361.5
+  },
+  {
+   "sheet": "In",
+   "cell": "E82",
+   "kind": "scale",
+   "symbol": "6506.T",
+   "anchor": 15.6738990825688,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H82",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E83",
+   "kind": "scale",
+   "symbol": "6481.T",
+   "anchor": 10.6780788096795,
+   "anchor_close": 4249.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H83",
+   "kind": "note",
+   "symbol": "6481.T",
+   "anchor": 4249.0,
+   "anchor_close": 4249.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E84",
+   "kind": "scale",
+   "symbol": "6594.T",
+   "anchor": 11.5719333333333,
+   "anchor_close": 1644.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H84",
+   "kind": "note",
+   "symbol": "6594.T",
+   "anchor": 1644.0,
+   "anchor_close": 1644.0
+  }
+ ]
+}

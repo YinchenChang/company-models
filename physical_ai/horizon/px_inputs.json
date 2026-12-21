@@ -1,0 +1,118 @@
+{
+ "folder": "physical_ai/horizon",
+ "own_symbol": "9660.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E68",
+   "kind": "value",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  },
+  {
+   "sheet": "In",
+   "cell": "B68",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9660.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H68",
+   "kind": "note",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  },
+  {
+   "sheet": "In",
+   "cell": "E69",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "9660.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E101",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MBLY",
+     "anchor_close": 4.57,
+     "text": "4.57"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H101",
+   "kind": "note",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E102",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AMBA",
+     "anchor_close": 53.07,
+     "text": "53.07"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H102",
+   "kind": "note",
+   "symbol": "AMBA",
+   "anchor": 53.07,
+   "anchor_close": 53.07
+  },
+  {
+   "sheet": "In",
+   "cell": "E103",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "HSAI",
+     "anchor_close": 11.83,
+     "text": "11.83"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H103",
+   "kind": "note",
+   "symbol": "HSAI",
+   "anchor": 11.83,
+   "anchor_close": 11.83
+  },
+  {
+   "sheet": "In",
+   "cell": "E104",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2498.HK",
+     "anchor_close": 13.32,
+     "text": "13.32"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  }
+ ]
+}

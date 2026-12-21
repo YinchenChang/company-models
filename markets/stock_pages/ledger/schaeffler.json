@@ -10,28 +10,28 @@
   "page": "Schaeffler",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Val!B9"
  },
  {
   "page": "Schaeffler",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 12.496593283477,
+  "value": 12.2394785648414,
   "source": "Val!B10"
  },
  {
   "page": "Schaeffler",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 7.16194137717134,
+  "value": 7.33910519018557,
   "source": "Val!B11"
  },
  {
   "page": "Schaeffler",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 4.83,
+  "value": 5.08,
   "source": "In!E74"
  },
  {
@@ -59,77 +59,77 @@
   "page": "Schaeffler",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 15.4810579815203,
+  "value": 15.4182560709027,
   "source": "Val!B7"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 10.2762269369875,
+  "value": 10.2406915262076,
   "source": "Val!C7"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 3.28355746580123,
+  "value": 3.25752838673596,
   "source": "Val!D7"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 20.7659754853373,
+  "value": 20.3881513470222,
   "source": "Val!B4"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 12.8770969724736,
+  "value": 12.6161620591399,
   "source": "Val!C4"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 3.46620370362317,
+  "value": 3.33743879406368,
   "source": "Val!D4"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 10.1961404777032,
+  "value": 10.4483607947833,
   "source": "Val!B5"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 7.67535690150141,
+  "value": 7.86522099327539,
   "source": "Val!C5"
  },
  {
   "page": "Schaeffler",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 3.10091122797929,
+  "value": 3.17761797940825,
   "source": "Val!D5"
  },
  {
   "page": "Schaeffler",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.9348951437645943,
+  "value": 0.9270259601404507,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "Schaeffler",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.05175983436852993,
+  "value": 0.0,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -710,525 +710,525 @@
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司指引（低）",
-  "value": 9.43684825229276,
+  "value": 9.39662684982455,
   "source": "Sens!D7"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司指引（低）",
-  "value": -0.0399235329392997,
+  "value": -0.0401116886289714,
   "source": "Sens!E7"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司指引（高）",
-  "value": 10.2216864083555,
+  "value": 10.1819569052024,
   "source": "Sens!D8"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司指引（高）",
-  "value": 0.039923532939298,
+  "value": 0.0401116886289683,
   "source": "Sens!E8"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 EBIT 利益率（低）",
-  "value": 7.18635974571867,
+  "value": 7.14081398280614,
   "source": "Sens!D9"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 EBIT 利益率（低）",
-  "value": -0.268881443121592,
+  "value": -0.27054846538911,
   "source": "Sens!E9"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 EBIT 利益率（高）",
-  "value": 12.4721749149296,
+  "value": 12.4377697722208,
   "source": "Sens!D10"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 EBIT 利益率（高）",
-  "value": 0.268881443121591,
+  "value": 0.270548465389106,
   "source": "Sens!E10"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（低）",
-  "value": 9.93088483044186,
+  "value": 9.89001065773876,
   "source": "Sens!D11"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 毛利率（低）",
-  "value": 0.0103382578479905,
+  "value": 0.0102886686274648,
   "source": "Sens!E11"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（高）",
-  "value": 9.74035201772114,
+  "value": 9.70116294481638,
   "source": "Sens!D12"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 毛利率（高）",
-  "value": -0.00904597561699116,
+  "value": -0.00900258504903162,
   "source": "Sens!E12"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 特殊項目（低）",
-  "value": 9.80722445777557,
+  "value": 9.76724900496492,
   "source": "Sens!D13"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 特殊項目（低）",
-  "value": -0.00224257534237216,
+  "value": -0.00225173310024629,
   "source": "Sens!E13"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 特殊項目（高）",
-  "value": 9.84730240786388,
+  "value": 9.80732695505323,
   "source": "Sens!D14"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 特殊項目（高）",
-  "value": 0.00183483437103194,
+  "value": 0.00184232708201981,
   "source": "Sens!E14"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2027（情境 B）（低）",
-  "value": 9.18898562586084,
+  "value": 9.14775562485523,
   "source": "Sens!D15"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2027（情境 B）（低）",
-  "value": -0.0651403286680357,
+  "value": -0.0655344902047411,
   "source": "Sens!E15"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2027（情境 B）（高）",
-  "value": 10.3094786086716,
+  "value": 10.2704440670072,
   "source": "Sens!D16"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2027（情境 B）（高）",
-  "value": 0.0488552465010255,
+  "value": 0.0491508676535573,
   "source": "Sens!E16"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2028（情境 B）（低）",
-  "value": 9.13643624968,
+  "value": 9.09500642278614,
   "source": "Sens!D17"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2028（情境 B）（低）",
-  "value": -0.07048654364163,
+  "value": -0.0709229496284771,
   "source": "Sens!E17"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2028（情境 B）（高）",
-  "value": 10.2141734862376,
+  "value": 10.1750060190287,
   "source": "Sens!D18"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2028（情境 B）（高）",
-  "value": 0.0391591909120217,
+  "value": 0.0394016386824889,
   "source": "Sens!E18"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2029–30（情境 B）（低）",
-  "value": 9.35120626634779,
+  "value": 9.31867320444235,
   "source": "Sens!D19"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2029–30（情境 B）（低）",
-  "value": -0.0486364901788244,
+  "value": -0.0480748433042614,
   "source": "Sens!E19"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2029–30（情境 B）（高）",
-  "value": 10.1555810182568,
+  "value": 10.1105226282472,
   "source": "Sens!D20"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2029–30（情境 B）（高）",
-  "value": 0.0331981700127286,
+  "value": 0.0328145033116842,
   "source": "Sens!E20"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2031–32（情境 B）（低）",
-  "value": 9.61599609605528,
+  "value": 9.57966531185116,
   "source": "Sens!D21"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2031–32（情境 B）（低）",
-  "value": -0.0216975718638661,
+  "value": -0.0214138640756899,
   "source": "Sens!E21"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：核心營收年增 FY2031–32（情境 B）（高）",
-  "value": 10.0455800915929,
+  "value": 10.0019067535626,
   "source": "Sens!D22"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：核心營收年增 FY2031–32（情境 B）（高）",
-  "value": 0.0220070076435317,
+  "value": 0.0217191272575597,
   "source": "Sens!E22"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：人形致動器份額（情境 B）（低）",
-  "value": 9.76134531397942,
+  "value": 9.72222785219772,
   "source": "Sens!D23"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：人形致動器份額（情境 B）（低）",
-  "value": -0.00691018099947016,
+  "value": -0.0068507534717418,
   "source": "Sens!E23"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：人形致動器份額（情境 B）（高）",
-  "value": 9.92629878224517,
+  "value": 9.8850976279646,
   "source": "Sens!D24"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：人形致動器份額（情境 B）（高）",
-  "value": 0.00987168714210052,
+  "value": 0.00978679067391797,
   "source": "Sens!E24"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：人形營收爬坡 FY2027（低）",
-  "value": 9.81150061840649,
+  "value": 9.77117252014043,
   "source": "Sens!D25"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：人形營收爬坡 FY2027（低）",
-  "value": -0.00180753166238934,
+  "value": -0.00185093647219581,
   "source": "Sens!E25"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：人形營收爬坡 FY2027（高）",
-  "value": 9.84703404224178,
+  "value": 9.80741123488654,
   "source": "Sens!D26"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：人形營收爬坡 FY2027（高）",
-  "value": 0.00180753166238845,
+  "value": 0.00185093647219481,
   "source": "Sens!E26"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：EURUSD（低）",
-  "value": 9.88787533162069,
+  "value": 9.84712631246303,
   "source": "Sens!D27"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：EURUSD（低）",
-  "value": 0.00596260121196823,
+  "value": 0.00590792834386611,
   "source": "Sens!E27"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：EURUSD（高）",
-  "value": 9.77737722151626,
+  "value": 9.73808666566555,
   "source": "Sens!D28"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：EURUSD（高）",
-  "value": -0.00527914310029931,
+  "value": -0.00523073706337851,
   "source": "Sens!E28"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：邊際毛利率（低）",
-  "value": 7.79691732796979,
+  "value": 7.77491627300805,
   "source": "Sens!D29"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：邊際毛利率（低）",
-  "value": -0.206765156959805,
+  "value": -0.205773372549302,
   "source": "Sens!E29"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：邊際毛利率（高）",
-  "value": 12.3697048332671,
+  "value": 12.3072613831453,
   "source": "Sens!D30"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：邊際毛利率（高）",
-  "value": 0.258456446199758,
+  "value": 0.257216715686629,
   "source": "Sens!E30"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：毛利率調整（情境 B）（低）",
-  "value": 8.44637719150805,
+  "value": 8.4040495476052,
   "source": "Sens!D31"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：毛利率調整（情境 B）（低）",
-  "value": -0.140691070081058,
+  "value": -0.14150587675195,
   "source": "Sens!E31"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：毛利率調整（情境 B）（高）",
-  "value": 10.5207123997322,
+  "value": 10.4819130424676,
   "source": "Sens!D32"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：毛利率調整（情境 B）（高）",
-  "value": 0.0703455350405309,
+  "value": 0.0707529383759715,
   "source": "Sens!E32"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：費用彈性（低）",
-  "value": 10.5558324561658,
+  "value": 10.5094311561242,
   "source": "Sens!D33"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：費用彈性（低）",
-  "value": 0.0739185436131282,
+  "value": 0.073563980686377,
   "source": "Sens!E33"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：費用彈性（高）",
-  "value": 8.73941964156162,
+  "value": 8.70908295959745,
   "source": "Sens!D34"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：費用彈性（高）",
-  "value": -0.110877815419695,
+  "value": -0.110345971029563,
   "source": "Sens!E34"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組節省（年化）（低）",
-  "value": 8.40083043888419,
+  "value": 8.36506040901615,
   "source": "Sens!D35"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組節省（年化）（低）",
-  "value": -0.145324859263223,
+  "value": -0.145488712188557,
   "source": "Sens!E35"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組節省實現度（低）",
-  "value": 8.40083043888419,
+  "value": 8.36506040901615,
   "source": "Sens!D36"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組節省實現度（低）",
-  "value": -0.145324859263223,
+  "value": -0.145488712188557,
   "source": "Sens!E36"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組節省實現度（高）",
-  "value": 10.7815585912841,
+  "value": 10.7387795231784,
   "source": "Sens!D37"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組節省實現度（高）",
-  "value": 0.0968832395088146,
+  "value": 0.0969924747923732,
   "source": "Sens!E37"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：其他營業損益淨額（低）",
-  "value": 7.17784189013112,
+  "value": 7.13074546927001,
   "source": "Sens!D38"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營業損益淨額（低）",
-  "value": -0.26974802404785,
+  "value": -0.271576988561379,
   "source": "Sens!E38"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：其他營業損益淨額（高）",
-  "value": 10.3595524183627,
+  "value": 10.3210011591622,
   "source": "Sens!D39"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營業損益淨額（高）",
-  "value": 0.0539496048095656,
+  "value": 0.0543153977122772,
   "source": "Sens!E39"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：業外金融損益（低）",
-  "value": 9.40634698662021,
+  "value": 9.35590982004425,
   "source": "Sens!D40"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：業外金融損益（低）",
-  "value": -0.0430266396763046,
+  "value": -0.044271032357789,
   "source": "Sens!E40"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：業外金融損益（高）",
-  "value": 10.1676036052873,
+  "value": 10.1359975234889,
   "source": "Sens!D41"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：業外金融損益（高）",
-  "value": 0.0344213117410455,
+  "value": 0.0354168258862331,
   "source": "Sens!E41"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 10.5492170694293,
+  "value": 10.5198701677035,
   "source": "Sens!D42"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.0732455141273911,
+  "value": 0.0746303511358351,
   "source": "Sens!E42"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 8.92940498931859,
+  "value": 8.87755735286305,
   "source": "Sens!D43"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.0915492793882405,
+  "value": -0.0931359015604327,
   "source": "Sens!E43"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外（低）",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Sens!D44"
  },
  {
@@ -1242,7 +1242,7 @@
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外（高）",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Sens!D45"
  },
  {
@@ -1256,7 +1256,7 @@
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 有效稅率（低）",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Sens!D46"
  },
  {
@@ -1270,7 +1270,7 @@
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：FY2026 有效稅率（高）",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Sens!D47"
  },
  {
@@ -1284,518 +1284,518 @@
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：非支配損益（低）",
-  "value": 9.98475275080353,
+  "value": 9.94862351628895,
   "source": "Sens!D48"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配損益（低）",
-  "value": 0.0158186175280537,
+  "value": 0.0162761148374229,
   "source": "Sens!E48"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：非支配損益（高）",
-  "value": 9.73597607803651,
+  "value": 9.69369289424822,
   "source": "Sens!D49"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配損益（高）",
-  "value": -0.00949117051683168,
+  "value": -0.00976566890245301,
   "source": "Sens!E49"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 9.45658324374417,
+  "value": 9.41740173675169,
   "source": "Sens!D50"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.0379157544561034,
+  "value": -0.0379894833472123,
   "source": "Sens!E50"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 10.5746355034841,
+  "value": 10.5330721590371,
   "source": "Sens!D51"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.075831508912209,
+  "value": 0.0759789666944257,
   "source": "Sens!E51"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 10.2192645019607,
+  "value": 10.1784951033318,
   "source": "Sens!D52"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.0396771354903927,
+  "value": 0.0397580571391818,
   "source": "Sens!E52"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 8.65927581541461,
+  "value": 8.62168220005847,
   "source": "Sens!D53"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.119031406471162,
+  "value": -0.119274171417555,
   "source": "Sens!E53"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 10.0251847779502,
+  "value": 9.98473190218223,
   "source": "Sens!D54"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.0199320499730065,
+  "value": 0.0199646743721755,
   "source": "Sens!E54"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 9.63334988269809,
+  "value": 9.59385185284475,
   "source": "Sens!D55"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.0199320499730054,
+  "value": -0.0199646743721755,
   "source": "Sens!E55"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組現金支出 FY2027（低）",
-  "value": 9.91428346497211,
+  "value": 9.87427683366187,
   "source": "Sens!D56"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組現金支出 FY2027（低）",
-  "value": 0.0086492850169706,
+  "value": 0.00868142018970697,
   "source": "Sens!E56"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組現金支出 FY2027（高）",
-  "value": 9.74425119567618,
+  "value": 9.70430692136512,
   "source": "Sens!D57"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組現金支出 FY2027（高）",
-  "value": -0.00864928501696949,
+  "value": -0.00868142018970597,
   "source": "Sens!E57"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組現金支出 FY2028（低）",
-  "value": 9.88254522104539,
+  "value": 9.84251117292525,
   "source": "Sens!D58"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組現金支出 FY2028（低）",
-  "value": 0.00542033184476365,
+  "value": 0.00543648060326074,
   "source": "Sens!E58"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：重組現金支出 FY2028（高）",
-  "value": 9.77598943960289,
+  "value": 9.73607258210173,
   "source": "Sens!D59"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：重組現金支出 FY2028（高）",
-  "value": -0.00542033184476343,
+  "value": -0.00543648060326063,
   "source": "Sens!E59"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：租賃負債代理（高）",
-  "value": 9.70622529810543,
+  "value": 9.6643406647909,
   "source": "Sens!D60"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：租賃負債代理（高）",
-  "value": -0.0125179250989659,
+  "value": -0.0127640706075594,
   "source": "Sens!E60"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：退休金負債（低）",
-  "value": 10.2969288323138,
+  "value": 10.2569533795032,
   "source": "Sens!D61"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：退休金負債（低）",
-  "value": 0.0475784701212556,
+  "value": 0.0477727610782506,
   "source": "Sens!E61"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：退休金負債（高）",
-  "value": 9.42006351608318,
+  "value": 9.38008806327253,
   "source": "Sens!D62"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：退休金負債（高）",
-  "value": -0.0416311613560992,
+  "value": -0.0418011659434655,
   "source": "Sens!E62"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：非支配股東權益（低）",
-  "value": 9.91695386194721,
+  "value": 9.87697840913655,
   "source": "Sens!D63"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配股東權益（低）",
-  "value": 0.00892096314773627,
+  "value": 0.00895739270217089,
   "source": "Sens!E63"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：非支配股東權益（高）",
-  "value": 9.74158079870108,
+  "value": 9.70160534589043,
   "source": "Sens!D64"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：非支配股東權益（高）",
-  "value": -0.00892096314773527,
+  "value": -0.00895739270217089,
   "source": "Sens!E64"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 10.7609454872998,
+  "value": 10.7313386278004,
   "source": "Sens!D65"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.0947861245060813,
+  "value": 0.0962323692126128,
   "source": "Sens!E65"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 9.04175655457938,
+  "value": 8.99573251945058,
   "source": "Sens!D66"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.080118970140859,
+  "value": -0.0810640205637097,
   "source": "Sens!E66"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：負債成本（低）",
-  "value": 10.5878791715616,
+  "value": 10.5136791428789,
   "source": "Sens!D67"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本（低）",
-  "value": 0.0771788797418376,
+  "value": 0.0739979228762568,
   "source": "Sens!E67"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：負債成本（高）",
-  "value": 9.16654713582649,
+  "value": 9.15383301252895,
   "source": "Sens!D68"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本（高）",
-  "value": -0.0674231529397009,
+  "value": -0.0649136702568059,
   "source": "Sens!E68"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 10.7218681606998,
+  "value": 10.6917555641218,
   "source": "Sens!D69"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.0908105152071621,
+  "value": 0.0921888628820351,
   "source": "Sens!E69"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 9.06985817937374,
+  "value": 9.02400779191875,
   "source": "Sens!D70"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.0772599956262819,
+  "value": -0.0781756326371917,
   "source": "Sens!E70"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 9.75606188119026,
+  "value": 9.71728892042573,
   "source": "Sens!D71"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.00744770150955554,
+  "value": -0.00735527737743258,
   "source": "Sens!E71"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 9.90247277945803,
+  "value": 9.86129483460125,
   "source": "Sens!D72"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.00744770150955665,
+  "value": 0.00735527737743258,
   "source": "Sens!E72"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 11.3269622653124,
+  "value": 11.2267320255579,
   "source": "Sens!D73"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.152370963639146,
+  "value": 0.146838010964438,
   "source": "Sens!E73"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（低）",
-  "value": 11.8108399123932,
+  "value": 11.7182571932758,
   "source": "Sens!D74"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（低）",
-  "value": 0.20159921543244,
+  "value": 0.197048503599453,
   "source": "Sens!E74"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（高）",
-  "value": 8.39119947575942,
+  "value": 8.38399600964891,
   "source": "Sens!D75"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（高）",
-  "value": -0.1463046843917,
+  "value": -0.143554394480015,
   "source": "Sens!E75"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 8.76233694906302,
+  "value": 8.80921720258233,
   "source": "Sens!D76"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": -0.108546277703685,
+  "value": -0.10011701430442,
   "source": "Sens!E76"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 10.8961977115853,
+  "value": 10.7693665524447,
   "source": "Sens!D77"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": 0.108546277703689,
+  "value": 0.100117014304425,
   "source": "Sens!E77"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（低）",
-  "value": 9.05135589031123,
+  "value": 8.92279853099346,
   "source": "Sens!D78"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（低）",
-  "value": -0.0791423626879071,
+  "value": -0.0885144050623734,
   "source": "Sens!E78"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（高）",
-  "value": 10.5138215852188,
+  "value": 10.385264225901,
   "source": "Sens!D79"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（高）",
-  "value": 0.0696444843638295,
+  "value": 0.0608800264456808,
   "source": "Sens!E79"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數（低）",
-  "value": 8.75497612374844,
+  "value": 8.68842609898566,
   "source": "Sens!D80"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數（低）",
-  "value": -0.109295145861118,
+  "value": -0.112456119635842,
   "source": "Sens!E80"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 15.4810579815203,
+  "value": 15.4182560709027,
   "source": "Sens!D81"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.574996127509921,
+  "value": 0.5750123976096,
   "source": "Sens!E81"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 10.2762269369875,
+  "value": 10.2406915262076,
   "source": "Sens!D82"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": 0.0454723217553004,
+  "value": 0.0461115731701696,
   "source": "Sens!E82"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 3.28355746580123,
+  "value": 3.25752838673596,
   "source": "Sens!D83"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.665940771020525,
+  "value": -0.667235543949949,
   "source": "Sens!E83"
  },
  {
   "page": "Schaeffler",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 12.8484757656198,
+  "value": 12.7023020506439,
   "source": "Sens!D84"
  },
  {
   "page": "Schaeffler",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.307165156245283,
+  "value": 0.2975710817063,
   "source": "Sens!E84"
  },
  {
@@ -1823,7 +1823,7 @@
   "page": "Schaeffler",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": -0.292316737803068,
+  "value": -0.273625924209279,
   "source": "Recon!C11"
  },
  {
@@ -1844,7 +1844,7 @@
   "page": "Schaeffler",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +50%）",
-  "value": -0.141445645709358,
+  "value": -0.115256074369911,
   "source": "Recon!C12"
  },
  {
@@ -1865,7 +1865,7 @@
   "page": "Schaeffler",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.00321234730109314,
+  "value": 0.0129726405748564,
   "source": "Recon!C13"
  },
  {
@@ -1886,7 +1886,7 @@
   "page": "Schaeffler",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +50%）",
-  "value": 0.0982747134172589,
+  "value": 0.113847571518974,
   "source": "Recon!C14"
  },
  {
@@ -1928,7 +1928,7 @@
   "page": "Schaeffler",
   "fig": "表4",
   "label": "反解值：降一級邊界（上檔 +50%）",
-  "value": 3.27130826816272,
+  "value": 4.92404811234629,
   "source": "Recon!C16"
  },
  {
@@ -2565,7 +2565,7 @@
   "page": "Schaeffler",
   "fig": "表8",
   "label": "加權目標價 vs 賣方平均目標價 模型",
-  "value": 9.82926733032414,
+  "value": 9.78929187751349,
   "source": "Recon!B7"
  },
  {

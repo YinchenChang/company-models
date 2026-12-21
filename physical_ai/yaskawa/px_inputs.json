@@ -1,0 +1,39 @@
+{
+ "folder": "physical_ai/yaskawa",
+ "own_symbol": "6506.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "6506.T",
+   "anchor": 3180,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E7",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6506.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H7",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  }
+ ]
+}

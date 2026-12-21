@@ -10,28 +10,28 @@
   "page": "AutoStore",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 6.9724275107875,
+  "value": 7.52425085171391,
   "source": "Val!B9"
  },
  {
   "page": "AutoStore",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 6.39856193521217,
+  "value": 6.39283591098065,
   "source": "Val!B10"
  },
  {
   "page": "AutoStore",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 7.54629308636282,
+  "value": 8.65566579244716,
   "source": "Val!B11"
  },
  {
   "page": "AutoStore",
   "fig": "橫幅",
   "label": "模型現價",
-  "value": 14.79,
+  "value": 17.389999,
   "source": "In!E40"
  },
  {
@@ -59,77 +59,77 @@
   "page": "AutoStore",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 9.9677158708912,
+  "value": 10.6776016773623,
   "source": "Val!B7"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 6.98657815907463,
+  "value": 7.54434375082409,
   "source": "Val!C7"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 3.94883785410953,
+  "value": 4.33071422784513,
   "source": "Val!D7"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 10.2114328483434,
+  "value": 10.2016894871231,
   "source": "Val!B4"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 6.34656177254502,
+  "value": 6.34091521586914,
   "source": "Val!C4"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 2.68969134741517,
+  "value": 2.68782372506123,
   "source": "Val!D4"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "同業比較（未調整） 樂觀（A）",
-  "value": 9.72399889343894,
+  "value": 11.1535138676016,
   "source": "Val!B5"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "同業比較（未調整） 基準（B）",
-  "value": 7.62659454560423,
+  "value": 8.74777228577903,
   "source": "Val!C5"
  },
  {
   "page": "AutoStore",
   "fig": "表2",
   "label": "同業比較（未調整） 保守（C）",
-  "value": 5.20798436080389,
+  "value": 5.97360473062902,
   "source": "Val!D5"
  },
  {
   "page": "AutoStore",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5990553242247167,
+  "value": -0.567323100380057,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
   "page": "AutoStore",
   "fig": "命題",
   "label": "模型現價日以來股價變動",
-  "value": 0.17579438810006764,
+  "value": 0.0,
   "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
  },
  {
@@ -500,7 +500,7 @@
   "page": "AutoStore",
   "fig": "表5",
   "label": "EPS FY2023",
-  "value": -0.00953495174027493,
+  "value": -0.00953495174027494,
   "source": "PL!C52"
  },
  {
@@ -710,91 +710,91 @@
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司指引（低）",
-  "value": 6.75820696405604,
+  "value": 7.29265469304281,
   "source": "Sens!D7"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司指引（低）",
-  "value": -0.03072395466285238,
+  "value": -0.0307799624487992,
   "source": "Sens!E7"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 實績相對公司指引（高）",
-  "value": 7.18668360498738,
+  "value": 7.75588298728114,
   "source": "Sens!D8"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 實績相對公司指引（高）",
-  "value": 0.03072905295442507,
+  "value": 0.0307847439076898,
   "source": "Sens!E8"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（低）",
-  "value": 7.19947035610006,
+  "value": 7.76968031938642,
   "source": "Sens!D9"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 毛利率（低）",
-  "value": 0.03256295529229769,
+  "value": 0.0326184589681249,
   "source": "Sens!E9"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 毛利率（高）",
-  "value": 6.74538466547493,
+  "value": 7.2788213840414,
   "source": "Sens!D10"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 毛利率（高）",
-  "value": -0.03256295529229913,
+  "value": -0.0326184589681251,
   "source": "Sens!E10"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 營業利益率（低）",
-  "value": 6.2841179972118,
+  "value": 6.78078147105838,
   "source": "Sens!D11"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 營業利益率（低）",
-  "value": -0.09871877656824268,
+  "value": -0.0988097546596521,
   "source": "Sens!E11"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 營業利益率（高）",
-  "value": 7.66073702436319,
+  "value": 8.26772023236944,
   "source": "Sens!D12"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 營業利益率（高）",
-  "value": 0.09871877656824135,
+  "value": 0.098809754659652,
   "source": "Sens!E12"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外（低）",
-  "value": 6.9724275107875,
+  "value": 7.52425085171391,
   "source": "Sens!D13"
  },
  {
@@ -808,7 +808,7 @@
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2026 業外（高）",
-  "value": 6.9724275107875,
+  "value": 7.52425085171391,
   "source": "Sens!D14"
  },
  {
@@ -822,546 +822,546 @@
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：美元兌挪威克朗（低）",
-  "value": 6.42140322195628,
+  "value": 6.92993314934418,
   "source": "Sens!D15"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：美元兌挪威克朗（低）",
-  "value": -0.07902904518959775,
+  "value": -0.0789869601748264,
   "source": "Sens!E15"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：美元兌挪威克朗（高）",
-  "value": 7.49479500263955,
+  "value": 8.08761063535797,
   "source": "Sens!D16"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：美元兌挪威克朗（高）",
-  "value": 0.074919027991881,
+  "value": 0.0748725414325779,
   "source": "Sens!E16"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：AutoStore 份額每年變動（情境 B）（低）",
-  "value": 6.43967056020639,
+  "value": 6.96425790877549,
   "source": "Sens!D17"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：AutoStore 份額每年變動（情境 B）（低）",
-  "value": -0.07640910568906545,
+  "value": -0.0744250761935804,
   "source": "Sens!E17"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：AutoStore 份額每年變動（情境 B）（高）",
-  "value": 7.51525331215333,
+  "value": 8.09446074832348,
   "source": "Sens!D18"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：AutoStore 份額每年變動（情境 B）（高）",
-  "value": 0.07785320113059457,
+  "value": 0.0757829460828894,
   "source": "Sens!E18"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2027 起毛利率（情境 B）（低）",
-  "value": 6.73666370561123,
+  "value": 7.2696298748074,
   "source": "Sens!D19"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起毛利率（情境 B）（低）",
-  "value": -0.03381373342519578,
+  "value": -0.0338400436036116,
   "source": "Sens!E19"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：FY2027 起毛利率（情境 B）（高）",
-  "value": 7.20819131596376,
+  "value": 7.77887182862042,
   "source": "Sens!D20"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 起毛利率（情境 B）（高）",
-  "value": 0.03381373342519445,
+  "value": 0.0338400436036115,
   "source": "Sens!E20"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營業費用基本年增（低）",
-  "value": 7.79013469245581,
+  "value": 8.38426834220617,
   "source": "Sens!D21"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用基本年增（低）",
-  "value": 0.1172772582293873,
+  "value": 0.114299417635227,
   "source": "Sens!E21"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營業費用基本年增（高）",
-  "value": 6.07779647250852,
+  "value": 6.58616936268004,
   "source": "Sens!D22"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用基本年增（高）",
-  "value": -0.128309837125569,
+  "value": -0.124674403807283,
   "source": "Sens!E22"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營業費用彈性（低）",
-  "value": 7.42032890761439,
+  "value": 7.99551042554946,
   "source": "Sens!D23"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用彈性（低）",
-  "value": 0.0642389463546107,
+  "value": 0.0626320923003523,
   "source": "Sens!E23"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營業費用彈性（高）",
-  "value": 6.2395822249002,
+  "value": 6.75544959904746,
   "source": "Sens!D24"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用彈性（高）",
-  "value": -0.1051061893083101,
+  "value": -0.102176451558806,
   "source": "Sens!E24"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：業外財務損益（低）",
-  "value": 6.78253142857217,
+  "value": 7.3064383437527,
   "source": "Sens!D25"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：業外財務損益（低）",
-  "value": -0.02723528956328758,
+  "value": -0.0289480656950181,
   "source": "Sens!E25"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：業外財務損益（高）",
-  "value": 7.07467924736498,
+  "value": 7.64153450984686,
   "source": "Sens!D26"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：業外財務損益（高）",
-  "value": 0.01466515591869255,
+  "value": 0.0155874199896238,
   "source": "Sens!E26"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：有效稅率（低）",
-  "value": 7.15863335176333,
+  "value": 7.724658317271,
   "source": "Sens!D27"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（低）",
-  "value": 0.02670602751878581,
+  "value": 0.0266348729603347,
   "source": "Sens!E27"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：有效稅率（高）",
-  "value": 6.69308461334204,
+  "value": 7.22361061255529,
   "source": "Sens!D28"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：有效稅率（高）",
-  "value": -0.04006393713140366,
+  "value": -0.0399561690703254,
   "source": "Sens!E28"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（低）",
-  "value": 6.79888751371046,
+  "value": 7.35075571259988,
   "source": "Sens!D29"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（低）",
-  "value": -0.02488946594404107,
+  "value": -0.023058127982869,
   "source": "Sens!E29"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：折舊 ÷ 營收（高）",
-  "value": 7.07655150903372,
+  "value": 7.62834793518233,
   "source": "Sens!D30"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊 ÷ 營收（高）",
-  "value": 0.01493367956642411,
+  "value": 0.0138348767897216,
   "source": "Sens!E30"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（低）",
-  "value": 7.14596750786453,
+  "value": 7.69774599082794,
   "source": "Sens!D31"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（低）",
-  "value": 0.02488946594403951,
+  "value": 0.023058127982869,
   "source": "Sens!E31"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：資本支出 ÷ 營收（高）",
-  "value": 6.79888751371046,
+  "value": 7.35075571259988,
   "source": "Sens!D32"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 ÷ 營收（高）",
-  "value": -0.02488946594404107,
+  "value": -0.023058127982869,
   "source": "Sens!E32"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（低）",
-  "value": 7.03032006527009,
+  "value": 7.58213043971101,
   "source": "Sens!D33"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（低）",
-  "value": 0.008303070113388822,
+  "value": 0.00769240541520699,
   "source": "Sens!E33"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：營運資金 ÷ 營收增量（高）",
-  "value": 6.8855886790636,
+  "value": 7.43743146971825,
   "source": "Sens!D34"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金 ÷ 營收增量（高）",
-  "value": -0.01245460517008545,
+  "value": -0.0115386081228118,
   "source": "Sens!E34"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：淨負債（低）",
-  "value": 6.99446105159367,
+  "value": 7.54735358530928,
   "source": "Sens!D35"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：淨負債（低）",
-  "value": 0.003160096074441787,
+  "value": 0.00307043638638227,
   "source": "Sens!E35"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：淨負債（高）",
-  "value": 6.88410208312577,
+  "value": 7.43170129007042,
   "source": "Sens!D36"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：淨負債（高）",
-  "value": -0.01266781583961629,
+  "value": -0.0123001696072387,
   "source": "Sens!E36"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：β（低）",
-  "value": 7.37408933222265,
+  "value": 7.92584829152541,
   "source": "Sens!D37"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：β（低）",
-  "value": 0.05760717064662391,
+  "value": 0.053373744140923,
   "source": "Sens!E37"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：β（高）",
-  "value": 6.65442384571215,
+  "value": 7.20634480301157,
   "source": "Sens!D38"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：β（高）",
-  "value": -0.04560874452740393,
+  "value": -0.0422508572570951,
   "source": "Sens!E38"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（低）",
-  "value": 7.42215296945202,
+  "value": 7.97390853031065,
   "source": "Sens!D39"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（低）",
-  "value": 0.06450055708269753,
+  "value": 0.0597611227294894,
   "source": "Sens!E39"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬（高）",
-  "value": 6.6250275513765,
+  "value": 7.17695966742921,
   "source": "Sens!D40"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬（高）",
-  "value": -0.04982482196817606,
+  "value": -0.0461562474629076,
   "source": "Sens!E40"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（低）",
-  "value": 6.95493386818928,
+  "value": 7.50678119444154,
   "source": "Sens!D41"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（低）",
-  "value": -0.002508974467092639,
+  "value": -0.0023217802830684,
   "source": "Sens!E41"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：永續成長率上限（高）",
-  "value": 6.98992115338571,
+  "value": 7.54172050898627,
   "source": "Sens!D42"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率上限（高）",
-  "value": 0.002508974467091196,
+  "value": 0.00232178028306707,
   "source": "Sens!E42"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：RONIC − WACC（高）",
-  "value": 7.11558408453277,
+  "value": 7.66697921086419,
   "source": "Sens!D43"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：RONIC − WACC（高）",
-  "value": 0.02053181241738011,
+  "value": 0.0189691122695315,
   "source": "Sens!E43"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（低）",
-  "value": 7.26266525457278,
+  "value": 7.81398008805603,
   "source": "Sens!D44"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（低）",
-  "value": 0.04162649856685263,
+  "value": 0.038506057553374,
   "source": "Sens!E44"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：WACC ±1pt（高）",
-  "value": 6.72459172963197,
+  "value": 7.276819378238,
   "source": "Sens!D45"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC ±1pt（高）",
-  "value": -0.035545121232467,
+  "value": -0.0328845327398341,
   "source": "Sens!E45"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（低）",
-  "value": 7.20197374101763,
+  "value": 7.97681682800721,
   "source": "Sens!D46"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（低）",
-  "value": 0.03292199594402145,
+  "value": 0.0601476459533792,
   "source": "Sens!E46"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：DCF 權重（高）",
-  "value": 6.74288128055736,
+  "value": 7.07168487542061,
   "source": "Sens!D47"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 權重（高）",
-  "value": -0.0329219959440229,
+  "value": -0.0601476459533792,
   "source": "Sens!E47"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（低）",
-  "value": 5.24447918273732,
+  "value": 5.24161617062157,
   "source": "Sens!D48"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（低）",
-  "value": -0.2478259294021714,
+  "value": -0.30337035886734,
   "source": "Sens!E48"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：同業前瞻 P/E 中位數（高）",
-  "value": 12.7185392326739,
+  "value": 12.7156762205582,
   "source": "Sens!D49"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：同業前瞻 P/E 中位數（高）",
-  "value": 0.8241192487116162,
+  "value": 0.689959103059644,
   "source": "Sens!E49"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：只看情境 A",
-  "value": 9.9677158708912,
+  "value": 10.6776016773623,
   "source": "Sens!D50"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 A",
-  "value": 0.4295904626429594,
+  "value": 0.419091666106547,
   "source": "Sens!E50"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：只看情境 B",
-  "value": 6.98657815907463,
+  "value": 7.54434375082409,
   "source": "Sens!D51"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 B",
-  "value": 0.002029515296535722,
+  "value": 0.00267041855809502,
   "source": "Sens!E51"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：只看情境 C",
-  "value": 3.94883785410953,
+  "value": 4.33071422784513,
   "source": "Sens!D52"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：只看情境 C",
-  "value": -0.4336494932360324,
+  "value": -0.424432503222742,
   "source": "Sens!E52"
  },
  {
   "page": "AutoStore",
   "fig": "圖1",
   "label": "敏感度：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 7.222253181411213,
+  "value": 7.77325460397518,
   "source": "Sens!D53"
  },
  {
   "page": "AutoStore",
   "fig": "圖3",
   "label": "敏感度相對基準：終值替代法（DCF 終值＝FCFF(FY2032)×(1＋g)÷(WACC − g)）",
-  "value": 0.03583051530291148,
+  "value": 0.0330934942452843,
   "source": "Sens!E53"
  },
  {
@@ -1382,7 +1382,7 @@
   "page": "AutoStore",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 0.02723435387509165,
+  "value": 0.032564235487957,
   "source": "Recon!C12"
  },
  {
@@ -1403,7 +1403,7 @@
   "page": "AutoStore",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 0.00155920093703257,
+  "value": 0.00407524951838851,
   "source": "Recon!C13"
  },
  {
@@ -1445,14 +1445,14 @@
   "page": "AutoStore",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 1.342962950433443,
+  "value": 0.939982700691531,
   "source": "Recon!C15"
  },
  {
   "page": "AutoStore",
   "fig": "表4",
   "label": "基準值：目標價＝現價（上檔 0%）",
-  "value": 16.22242954503592,
+  "value": 16.2224295450359,
   "source": "Recon!D16"
  },
  {
@@ -1466,14 +1466,14 @@
   "page": "AutoStore",
   "fig": "表4",
   "label": "反解值：目標價＝現價（上檔 0%）",
-  "value": 40.18104325130142,
+  "value": 49.2042721634764,
   "source": "Recon!C16"
  },
  {
   "page": "AutoStore",
   "fig": "表4",
   "label": "基準值：升一級邊界（上檔 -50%）",
-  "value": 16.22242954503592,
+  "value": 16.2224295450359,
   "source": "Recon!D17"
  },
  {
@@ -1487,7 +1487,7 @@
   "page": "AutoStore",
   "fig": "表4",
   "label": "反解值：升一級邊界（上檔 -50%）",
-  "value": 14.545117299432,
+  "value": 19.0616942955194,
   "source": "Recon!C17"
  },
  {
@@ -1774,7 +1774,7 @@
   "page": "AutoStore",
   "fig": "表5",
   "label": "EPS（美元） FY2023",
-  "value": -0.00953495174027493,
+  "value": -0.00953495174027494,
   "source": "PL!C52"
  },
  {

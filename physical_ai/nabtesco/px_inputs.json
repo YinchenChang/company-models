@@ -1,0 +1,65 @@
+{
+ "folder": "physical_ai/nabtesco",
+ "own_symbol": "6268.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E76",
+   "kind": "value",
+   "symbol": "6268.T",
+   "anchor": 3105,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B76",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6268.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H76",
+   "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 3105.0,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E77",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6268.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E109",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 5047.0,
+     "text": "5047"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B109",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H109",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  }
+ ]
+}
