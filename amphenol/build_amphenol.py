@@ -8,11 +8,12 @@ from openpyxl.workbook.defined_name import DefinedName
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model_amphenol import Model, X, w, YF, SC, MK, SUM
 
-ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected"); ap.add_argument("rowmap"); ap.add_argument("--sens", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected", nargs="?"); ap.add_argument("rowmap", nargs="?"); ap.add_argument("--sens", required=True)   # expected、rowmap 省略時不寫（ai-semis-build 只需活頁簿）
 A = ap.parse_args()
 VER, VDATE = "v0.1", "2026-12-21"
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 m = Model(); O = m.run(); I, H, S, V = O["I"], O["H"], O["S"], O["V"]
+PXD = next(r["date"] for r in m.rows if r["name"] == "px")   # 現價日（每週換價時為最新收盤日）
 SJ = json.load(open(A.sens, encoding="utf-8"))
 REV = m.reverse()
 assert abs(SJ["base"]["tp"] - V["tp"].v) < 1e-9, "敏感度快照與現行模型不一致：請 SENS=1 重跑"
@@ -322,10 +323,10 @@ for j, h in enumerate(["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "�
     text(VA, 28, j, h, True); VA.cell(28, j).fill = HDR
 PEERS = [("pe_tel", "TE Connectivity（連接器、汽車與工業）", "TEL"), ("pe_glw", "Corning（光纖與光連接；對 CCS）", "GLW"), ("pe_crdo", "Credo（AI 主動銅纜 AEC）", "CRDO"), ("pe_lotes", "嘉澤（AI 伺服器連接器與插座）", "3533.TW")]
 for i, (k, nm, tk) in enumerate(PEERS):
-    rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, "2026-12-18"); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
+    rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
 vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "4 家中位數；缺：Molex（非上市）、鴻騰精密（6088.HK，收盤檔無）、貿聯（3665.TW，收盤檔無）")
 vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；公司調整後；＝FY2028）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月＝2028 曆年")
-vrow(36, "comp", "Comparable 目標價", [V["comp"]], N, "同業中位數 × 前瞻 EPS")
+vrow(36, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS")
 text(VA, 37, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}37", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
 text(VA, 39, 1, "0.5 相對倍數調整（tools/relative_multiple.py 同法；本公司不在 tools/data/fwd_mult_hist.csv，不調整）", True)
 text(VA, 40, 1, "本公司 10 年中位數（納入值）"); text(VA, 40, 2, "無資料（tools/data/fwd_mult_hist.csv 未收 APH）"); VR["own10"] = 40
@@ -337,11 +338,11 @@ for j, h in enumerate(["項目", "數值", "", "", "說明"], 1):
     text(VA, 45, j, h, True); VA.cell(45, j).fill = HDR
 vrow(46, "tp", "目標價（DCF 與 Comparable 加權）", [V["tp"]], N, "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable")
 vrow(47, "cons", "市場共識目標價", [I["cons_tp"]], N, "stockanalysis：19 位分析師平均 105.79（中位數 107），頁面日期 2026-12-01")
-vrow(48, "up", "上檔空間：加權目標價", [V["up"]], P1, "現價＝In 頁 px（2026-12-18 收盤）")
+vrow(48, "up", "上檔空間：加權目標價", [V["up"]], P1, f"現價＝In 頁 px（{PXD} 收盤）")
 vrow(49, "up_comp", "上檔空間：Comparable 目標價（未調整）", [V["up_comp"]], P1, "市場主流同業法")
 vrow(50, "gate", "收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）", [O["gateB"]], N, "2026 為前三季實績＋第四季估計；≥ 0 為通過")
 vrow(51, "rate", "投資建議", [V["rate"]], None, "上檔 >50% 強力買進、>25% 買進、下檔 >25% 放空、>50% 強力放空，其餘中立；收支關卡未過且買進以上＝收支不足")
-vrow(52, "px", "現價（2026-12-18 收盤）", [I["px"]], N)
+vrow(52, "px", f"現價（{PXD} 收盤）", [I["px"]], N)
 vrow(53, "pe_own", "本公司前瞻 P/E（stockanalysis 共識）", [I["pe_own"]], "0.00")
 vrow(54, "pe27", "現價 ÷ FY2027／FY2028 調整後 EPS（情境 B）", [I["px"] / S["B"]["eps_adj"][2027], I["px"] / S["B"]["eps_adj"][2028]], "0.00", "B 欄 FY2027、C 欄 FY2028")
 vrow(55, "w_sum", "核對：情境權重合計 − 1（應為 0）", [I["tp_wA"] + I["tp_wB"] + I["tp_wC"] - 1], "0.000")
@@ -478,9 +479,9 @@ for ws, addr, x, fmt, first in REC:
         ws[addr] = "=" + x.ref
     if fmt: ws[addr].number_format = fmt
 EXP = {f"{ws.title}!{addr}": x.v for ws, addr, x, fmt, first in REC}
-json.dump(EXP, open(A.expected, "w", encoding="utf-8"), ensure_ascii=False)
+if A.expected: json.dump(EXP, open(A.expected, "w", encoding="utf-8"), ensure_ascii=False)
 RM["VER"] = VER
-json.dump(RM, open(A.rowmap, "w", encoding="utf-8"), ensure_ascii=False)
+if A.rowmap: json.dump(RM, open(A.rowmap, "w", encoding="utf-8"), ensure_ascii=False)
 
 # ───────── README（文字；數字取自程式值）─────────
 SBv, SA, SCc = S["B"], S["A"], S["C"]
@@ -488,7 +489,7 @@ _cs = lambda pre: [o for o in SJ['cases'] if o['group'].startswith(pre)][0]
 top3 = sorted([g for g in groups.items() if all(x["kind"] != "估值" for x in g[1].values())], key=lambda kv: -max(abs(x["rel"]) for x in kv[1].values()))[:3]
 flat = _cs("AI IT 資本支出 2027 年起持平"); own = _cs("同業比較法：改用本公司現價前瞻")
 README = [
-    f"Amphenol（APH）個股模型 {VER}（{VDATE}；現價 2026-12-18 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable {f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）。",
+    f"Amphenol（APH）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤 {I['px'].v:.2f} 美元）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable {f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）與 AI 網通模型 v0.2.3（銅互連強度）。",
     "命題與核心問題",
     f"(1) 對上投資主軸：網通與互連屬「靠出貨量」的硬體段，12-15 方向表為偏空。Amphenol 的 AI 營收（2026E 約 {f2(O['ai26'].v)} 十億美元，占營收 {SBv['ai_sh'][2026].v * 100:.0f}%）＝AI 機櫃的銅背板與線纜匣、電源與光纖連接，隨 AI IT 資本支出等比例變動；其餘約 {100 - SBv['ai_sh'][2026].v * 100:.0f}% 是國防、航太、工業、汽車、行動裝置與通訊網路（含 2026-01 完成收購的 CommScope CCS，2026 營收約 {I['ccs_26'].v:.1f} 十億美元）。核心問題：AI 機櫃銅互連在 CPO 普及前的量與份額，以及 AI 出貨放慢時非 AI 分部撐不撐得住。",
     f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是共識前瞻 P/E {I['pe_own'].v:.1f} 倍，高於 4 家同業中位數 {V['peer_med'].v:.1f} 倍；反向 DCF 要 WACC {REV['i_wacc'] * 100:.1f}%（模型 {V['wacc'].v * 100:.1f}%）才成立。模型基準 FY2027 調整後 EPS {SBv['eps_adj'][2027].v:.2f}（共識約 {I['cons_eps27'].v:.2f}），差距不大；差在 2028 年以後：Siliconomics 的 AI IT 資本支出 CY2029 比 CY2028 少 {(1 - O['cy'][2029].v / O['cy'][2028].v) * 100:.0f}%，加上 NVIDIA 把連接器 IO 規格授權多家的份額稀釋（[Interested-party] 專家講座，份額影響是本模型推論，標 [Assumed]），基準 AI 營收 FY2029 {f2(SBv['ai'][2029].v)}、低於 FY2028 的 {f2(SBv['ai'][2028].v)}。非 AI 部分基準 FY2027 年增 {(SBv['nonai'][2027].v / SBv['nonai'][2026].v - 1) * 100:.1f}%（含已簽約併購）、之後約 {(SBv['nonai'][2029].v / SBv['nonai'][2028].v - 1) * 100:.1f}%：撐得住營收，但 2029 年 AI 下滑時基準營收仍小減；撐不起約 22 倍的本益比。",
