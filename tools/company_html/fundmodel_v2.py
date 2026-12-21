@@ -349,7 +349,7 @@ def tornado_html(B: Book) -> tuple[str, str]:
 def _obs_anthropic(B):
     obs = []
     if B.has("VAL_TP_W"):
-        obs.append(f'<li><b>IPO 價格偏貴或合理，看你相信哪一種估值：</b>加權目標價 {span(*B.cell("VAL_TP_W"), "n2")} 美元，對 IPO 區間中點 '
+        obs.append(f'<li><b>現價偏貴或合理，看你相信哪一種估值：</b>加權目標價 {span(*B.cell("VAL_TP_W"), "n2")} 美元，對最新收盤 '
                    f'{span(*B.cell("VAL_Px"), "n2")} 的上檔空間 {span(*B.cell("VAL_Up_W"), "sp1")}；其中 DCF 只有 {span(*B.cell("VAL_TP_DCF"), "n2")}、'
                    f'市場主流的同業倍數法則是 {span(*B.cell("VAL_TP_CompMain"), "n2")}——兩者差距本身就是這檔股票的核心爭議。</li>')
     obs.append(f'<li><b>算力承諾要到 {span(*B.cell("COST_GapPosSustainYear"), "t")} 年才被營收穩定覆蓋：</b>在那之前每 VR 等值 GW 的營收多數年度低於全成本，'

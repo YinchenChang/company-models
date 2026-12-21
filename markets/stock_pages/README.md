@@ -11,6 +11,7 @@
 | `ledger/<資料夾>.json` | 該頁每個數字的來源格（獨立核對用） |
 | `src/` | 產生程式快照（2026-12-17）：`stocklib.py`、`lib.py` 為共用元件，`hwfam.py`、`simple.py`、`odm.py`、`memstock.py`、`hyper.py` 等為各類個股的版面，其餘為單檔程式 |
 | `pages.py` | 三張地圖的 `build_html.py` 讀 manifest 用 |
+| `refresh_px.py` | 每週換價：更新每頁頁首的「最新價格」框與 `px_status.csv`（`--check` 只核對） |
 | `check.py` | 核對 manifest／成品／登錄清單一對一、三張地圖都接上、Nomics 風格覆寫段三張一致（CI：`invest-map-check`） |
 | `publish_stock_pages.sh` | 發布到 gh-pages `stocks/`（只換這個目錄） |
 
@@ -18,7 +19,8 @@
 
 - 三張地圖公司檔案的「個股模型」分頁：資料夾在 `manifest.csv` 裡的公司改嵌閱讀頁（`stocks/<資料夾>.html`；算力與實體 AI 地圖另附模型 Excel 下載）；閱讀頁讀的模型版本或現價日與地圖不同時，分頁上方會註明，評等以地圖卡片為準；沒有閱讀頁的公司維持原模型 HTML。實體 AI 地圖的跨圖公司（NVIDIA、台積電、Amazon、鴻海）與 Tesla、AI 軟體地圖的騰訊同樣接上。
 - 新增或改版一頁：把成品放進 `site/`、登錄清單放進 `ledger/`、在 `manifest.csv` 加或改一列 → 重跑三張地圖的 `build_html.py` → `python3 markets/stock_pages/check.py` → PR → 發布（`publish_stock_pages.sh`，再發布地圖）。對外發布要有明確指示。
-- 閱讀頁是某一天的快照（頁首寫現價日與模型版本）；地圖的現價每週換價更新，閱讀頁不會跟著自動重算。兩者差距大時要重出閱讀頁。
+- 閱讀頁內文是某一天的快照。**現價、目標價、上檔空間、評等每週自動更新**（2026-12-21 起）：`refresh_px.py` 在每頁頁首放「最新價格」框，數字讀三張地圖的 data.json；由 workflow `stock-pages-px` 在三張地圖換價後執行並發布（只換框，不發布內文改動）。內文與框不同時以框為準；評等已變或差距大時要重出內文。
+- `px_status.csv`：每檔的收盤日、模型現價日與狀態（最新／模型落後／觀察名單／無目標價），隨換價更新。
 
 ## 產生程式的現況
 
