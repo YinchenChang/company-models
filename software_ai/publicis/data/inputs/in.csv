@@ -1,0 +1,87 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+sh_basic,249.721,M股,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Outstanding shares at June 30, 2026 249,721,079；第二來源 StockAnalysis 統計頁 Shares Outstanding 249.72M（2026-11-08）",,普通股流通股數（2026-06-30；已扣庫藏股）,,tag;source
+sh_dil,1.647,M股,Derived,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf EPS 附註：稀釋股數 251,676,436 − 基本平均（254,311,860 − 庫藏 4,282,666＝250,029,194）",,稀釋股（績效與免費配股計畫；上半年稀釋平均 − 基本平均）,,tag;source
+cash,2111.0,EUR M,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 資產負債表（2025-12-31 為 4,031；營運資金下半年回流）",,現金及約當現金（2026-06-30；季節性低點）,,tag;source
+debt,3326.0,EUR M,Verified,,,"Publicis 2026 上半年法說簡報 https://documents.publicisgroupe.com/resultats2026/Slides-H1-2026-FINAL-Mise-en-ligne.pdf Gross debt 3,326（資產負債表長期借款 3,117＋短期 184＝3,301，差額為衍生性工具）；淨債務 1,215＝3,326 − 2,111，與新聞稿一致；租賃負債 2,142 不列債務，因 FCFF 已扣租賃付款（見 lease_pct）",,金融負債總額（2026-06-30；含衍生性工具公允價值；不含租賃負債）,,tag;source
+nci,-23.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 資產負債表：Non-controlling interests (23)；自企業價值扣除（負值等於加回）,,非控制權益（2026-06-30；帳面為負值）,,tag;source
+dps,3.75,EUR/股,Verified,,,Publicis 2025 年度業績新聞稿（2026-02-03）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-02/CP_FY%202025_ENG.pdf：擬配 3.75（FY2024 3.60）；上半年權益變動表股利 (936),,每股股利（FY2025，2026 年 7 月發放）,,tag;source
+beta_raw,0.64,—,Verified,0.5,1.0,StockAnalysis 統計頁 Beta (5Y) 0.64（https://stockanalysis.com/quote/epa/PUB/statistics/，頁面更新 2026-11-08）；第二來源未取得（試過 gurufocus 搜尋結果為墨西哥掛牌代號，不適用）；區間 0.5–1.0,,Beta（Blume 調整後用；單一來源）,,tag
+erp,0.05,比例,Assumed,0.04,0.06,DCF 標準規格預設 5%（4–6%）,,股權風險溢酬,,tag
+kd_sp,0.009,比例,Assumed,0.005,0.015,"FY2025 利息費用 115 ÷ 平均借款約 3,500＝約 3.3%（新聞稿，Derived）；2026-09 新發 5 億歐元債；以利差假設（BBB+ 級）",,稅前債務信用利差（相對 rf）,,tag
+g_tv,0.03,比例,Assumed,0.02,0.04,DCF 標準規格預設 3%（2–4%）,,永續成長率,,tag
+ronic_sp,0.0,比例,Assumed,-0.02,0.02,DCF 標準規格預設 RONIC＝WACC（新投資價值中性）,,RONIC 減 WACC 的利差,,tag
+tax,0.259,比例,Assumed,0.24,0.27,公司預估 2026 有效稅率 25.9%（上半年新聞稿，Interested-party）；FY2025 25.1%、FY2024 24.9%（Verified）,,稅率（NOPAT 與損益）,,tag
+w_dcf,0.5,比例,Assumed,0.3,0.7,原則第 4 節預設 50／50,,DCF 權重（其餘為 Comparable）,,tag
+ps_use_db,0,旗標,Assumed,,,G7 第 2 條：Sens 對照案，基準 0,,同業 P/S 來源切換（0＝現價日同業 P/S；1＝資料庫最近一季中位；Sens 對照案）,,tag
+sbc_pct,0.005,比例,Derived,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表 Share-based payments 44 ÷ 營收 8,734＝0.50%；低於 15%，G13 延伸期收斂不適用",,股票薪酬占營收（只用於「股票薪酬加回」DCF 對照讀數）,,tag;source
+h1_nr,7229.0,EUR M,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf（2025 上半年 7,152）",,2026 上半年淨營收（net revenue）,,tag;source
+h1_rev,8734.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,"2026 上半年營收（含代墊 pass-through 1,505）",,tag;source
+q3_nr,3808.0,EUR M,Verified,,,"Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）（2025 第三季 3,529；有機 +5.0%、匯率 +52、併購 +50）",,2026 第三季淨營收,,tag;source
+q3_rev,4614.0,EUR M,Verified,,,"Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）（2025 第三季 4,134）",,2026 第三季營收（含代墊）,,tag;source
+q4_25_nr,3866.0,EUR M,Derived,,,Publicis 2025 年度業績新聞稿（2026-02-03）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-02/CP_FY%202025_ENG.pdf；前三季見 Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）,,"2025 第四季淨營收（FY2025 14,547 − 前三季 10,681）",,tag;source
+g4q,0.06,比例,Assumed,0.04,0.08,公司稱第四季有機成長落在全年 +4.5%～+5% 區間內（Q3 新聞稿，Interested-party）；第三季小型併購貢獻 +50（約 1.4%）、匯率 +52；基準 6%,,2026 第四季淨營收相對 2025 第四季的報告成長（有機＋小型併購＋匯率；LiveRamp 另列）,,tag
+org_lo,0.045,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：+4.5% to +5%（7 月由 +4%～+5% 上修）,,FY2026 淨營收有機成長指引下緣,,tag;source
+org_hi,0.05,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）,,FY2026 淨營收有機成長指引上緣,,tag;source
+fxacq9,-0.013,比例,Derived,,,"Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：匯率 (276)、併購淨額 +137，÷ 2025 前九月淨營收 10,681",,前九月匯率＋併購對淨營收的影響（占 2025 前九月淨營收）,,tag;source
+om_g,0.182,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：operating margin slightly above 18.2%,,FY2026 營業利潤率指引（略高於 18.2%）,,tag;source
+fcf_g,2200,EUR M,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：circa EUR 2.2bn（EUR＝1.161 USD）,,FY2026 營運資金變動前自由現金流指引,,tag;source
+sh_cm,0.62,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：Connected Media 62%（高個位數成長）,,Connected Media 占淨營收（2026 第三季）,,tag;source
+sh_ic,0.25,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：Intelligent Creativity 25%（低個位數成長）,,Intelligent Creativity 占淨營收（2026 第三季）,,tag;source
+sh_te,0.13,比例,Interested-party,,,Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：Technology 13%（低個位數衰退；上半年中個位數衰退，H1 簡報）,,Technology（Publicis Sapient）占淨營收（2026 第三季）,,tag;source
+pt_r,0.2093,比例,Derived,,,"Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：前九月營收 13,348 − 淨營收 11,038＝2,310，÷ 11,038（FY2025 2,852÷14,547＝19.6%）",,代墊（pass-through）占淨營收,,tag;source
+h1_sal,4821.0,EUR M,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf（2025 上半年 4,835）",,2026 上半年人事與自由工作者成本（含重組 76）,,tag;source
+h1_sal25,4835.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2025 上半年人事與自由工作者成本（含重組 63）,,tag;source
+h1_nr25,7152.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2025 上半年淨營收,,tag;source
+h1_om25,1242.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2025 上半年營業利潤（operating margin）,,tag;source
+h1_dep25,259.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2025 上半年折舊攤銷（不含收購無形資產）,,tag;source
+h1_oox,881.0,EUR M,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Other operating costs 2,386 − pass-through 1,505",,2026 上半年其他營業費用（不含代墊；含 LiveRamp 交易費用 7）,,tag;source
+h1_dep,266.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2026 上半年折舊攤銷（不含收購無形資產；含使用權資產）,,tag;source
+om_h2d,0.002,比例,Assumed,-0.005,0.008,"2025 下半年營業利潤率 19.0%（FY2025 2,648 − 上半年 1,242，÷ 7,395，Derived）；全年指引略高於 18.2%（Interested-party）；上半年與去年同為 17.4%；基準 +0.2 點",,FY2026 下半年營業利潤率相對 2025 下半年的變動,,tag
+hc26,114,千人,Interested-party,,,"Publicis 2025 年度業績新聞稿（2026-02-03）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-02/CP_FY%202025_ENG.pdf、Publicis 2026 第三季營收新聞稿（2026-10-13；menafn 轉載 https://menafn.com/1111798458/Publicis-Groupe-Third-Quarter-2026-Revenue）：around 114,000 professionals",,員工數（約）,,tag;source
+hrs,1600,小時/年,Assumed,1400,1800,"公司不揭露；廣告代理業無利用率揭露，取低於 IT 服務（1,880×利用率）的值；只影響每工時淨營收與代理任務數（推論成本），不影響營收",,每人年可計費工時,,tag
+hg,0.01,比例/年,Assumed,0.0,0.02,"員工數 FY2025、2026 前三季都約 114,000（公司自揭約數）；基準 1%",,AI 前員工數成長（任務數與所需人力換算用）,,tag
+g_cm,0.06,比例/年,Assumed,0.03,0.09,2026 第三季 Connected Media 高個位數成長、上半年 AI-powered marketing services 有機 +6.5%（Q2，H1 簡報，Interested-party）；基準 6% 不外推,,AI 前 Connected Media 淨營收成長（媒體、資料、商務；不含 LiveRamp）,,tag
+g_ic,0.02,比例/年,Assumed,0.0,0.04,2026 第三季低個位數成長（Interested-party）；同業 WPP Creative 第三季 −5.1%（6-K 2026-10-29，Verified）,,AI 前 Intelligent Creativity 淨營收成長（創意與製作）,,tag
+g_te,0.02,比例/年,Assumed,-0.02,0.05,2026 上半年中個位數衰退、第三季低個位數衰退、美國轉正（Interested-party）；客戶延後轉型專案；基準假設 2027 起恢復 2%,,AI 前 Technology（Publicis Sapient）淨營收成長,,tag
+k_cm,0.5,比例,Assumed,0.3,0.8,媒體企劃與購買已高度程式化，剩下的人力在策略、資料與客服；無揭露；基準 0.5,,Connected Media 的自動化強度（相對創意與科技顧問的工時自動化比例）,,tag
+a27,0.02,比例,Assumed,0.0,0.05,公司自稱 Marcel 與自動化使利潤率提升（H1 簡報，無期間，Interested-party）；起點取 unit_economics L_a 區間下緣，與 Omnicom 同,,AI 自動化工時占比 FY2027（創意與科技顧問；相對 FY2026 基期的增量；情境共同）,,tag
+n27,0.01,比例,Assumed,0.0,0.03,公司稱 AI 相關淨營收 2023 年起年增約 20%，金額標示不清（H1 簡報）；起點為假設,,AI 新服務營收占 AI 前創意與科技淨營收 FY2027（情境共同）,,tag
+d27,0.01,比例,Assumed,0.0,0.03,公司稱過去 12 個月無重大客戶流失、留存率近 100%（H1 簡報，Interested-party）；同業 WPP 前三季淨營收 LFL −3.9%（Verified）為產業侵蝕訊號,,客戶自製或改用平台 AI 工具流失的創意與科技淨營收占比 FY2027（情境共同）,,tag
+u27,0.01,比例,Assumed,-0.02,0.03,Connected Media 高個位數成長、客戶需求含 AI 產品與服務（Q3 新聞稿，Interested-party）；平台 AI 投放工具的分流未揭露；起點為假設,,AI 對 Connected Media 淨營收的淨效果 FY2027（資料與身分帶來的增量 − 平台自助投放的分流；情境共同）,,tag
+c_u,0.5,比例,Assumed,0.3,1.0,資料與身分產品（Epsilon、LiveRamp 協作平台）以平台收費，人力需求低於按工時計價的服務；無揭露；基準 0.5,,Connected Media AI 增量的人事成本強度（相對整體人事成本率）,,tag
+px_dec,0.0,比例/年,Assumed,-0.25,0.0,價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%,,每件推論成本逐年變動（FY2028 起）,,tag
+cs,0.6,比例,Assumed,0.3,1.0,無揭露；人事成本占淨營收 2026 上半年 65.6%、2025 上半年 66.7%（不含重組；H1 簡報，Interested-party）；0.6＝省下的人力一部分被再培訓、工具與資料成本吃掉；與 Omnicom 同,,自動化工時省下的人力成本比例（相對人力成本全額）,,tag
+fxu,1.15,USD/EUR,Assumed,1.07,1.17,收購完成日（約 2026-11 初）匯率未取得；Q3 新聞稿指引口徑 1.161、上半年 1.155（Interested-party）；2026-12-18 收盤 1.0731（software_ai/data/px/closes_20261218.csv）；基準 1.15,,美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）,,tag;source
+lr_rev,847.0,US$M,Derived,,,LiveRamp 10-K FY2026（截至 2026-03-31；SEC 0000733269-26-000025）與 10-Q（0000733269-26-000047、0000733269-26-000053），data.sec.gov XBRL：FY2026（2025-04～2026-03）812.9 − 2025-04～09 394.7 ＋ 2026-04～09 428.7,,LiveRamp 近 12 個月營收（至 2026-09-30）,,tag;source
+lr_g,0.07,比例/年,Assumed,0.03,0.1,2026 年 7–9 月營收 214.7 對去年同期 199.8＝+7.4%（10-Q，Verified）；基準 7%,,LiveRamp 營收成長,,tag
+lr_om,0.15,比例,Assumed,0.08,0.25,LiveRamp FY2026 GAAP 營業利益 83.5 ÷ 營收 812.9＝10.3%、股票薪酬 83.0（加回後約 20.5%）（10-K，Verified）；併入後無綜效目標；基準 15%,,LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）,,tag
+lr_m26,2,月,Derived,,,exchange4media 2026-11-03（Publicis 完成收購 LiveRamp 公告轉載）https://www.exchange4media.com/announcements-news/publicis-groupe-completes-217-billion-liveramp-acquisition-launches-ai-growth-engine-159806.html：2026-11-03 報導已完成收購（確切交割日未載明）；以 11–12 月兩個月計,,LiveRamp FY2026 併入月數,,tag;source
+lr_ev,2167.0,US$M,Verified,,,exchange4media 2026-11-03（Publicis 完成收購 LiveRamp 公告轉載）https://www.exchange4media.com/announcements-news/publicis-groupe-completes-217-billion-liveramp-acquisition-launches-ai-growth-engine-159806.html；2026-05-17 宣布（Euronext 公告）,,"LiveRamp 收購企業價值（每股 38.50 美元全現金；股權價值 2,546 含取得淨現金 379）",,tag;source
+lr_am,100,EUR M,Assumed,50,160,收購價格分攤未公布；企業價值約 19 億歐元，假設約一半為客戶與技術無形資產、8–10 年攤銷,,LiveRamp 收購無形資產攤銷（每年）,,tag
+am_h1,109.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf（FY2025 212、FY2024 234）,,2026 上半年收購無形資產攤銷,,tag;source
+am_run,220,EUR M,Assumed,180,260,FY2025 212、2026 上半年 109（新聞稿，Verified）；基準 220,,FY2027 起每年收購無形資產攤銷（不含 LiveRamp）,,tag
+h1_imp,3.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Impairment loss 6、Non-current income 3,,2026 上半年減損減非經常收入（6 − 3）,,tag;source
+oo_dr,0.0,百分點/年,Assumed,-0.002,0.002,規則：比率無證據時持平,,其他營業費用率逐年變動（FY2027 起）,,tag
+h1_fin,-66.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Financial result (66)（2025 上半年 (5)）,,2026 上半年財務收支淨額（含租賃利息與 earn-out 重估）,,tag;source
+h1_assoc,-5.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2026 上半年權益法投資損益,,tag;source
+h2_fin,-100,EUR M,Assumed,-140,-70,2025 下半年 −154（FY2025 −159 − 上半年 −5，Derived）；2026 上半年 −66；9 月新發 5 億歐元債、11 月支付 LiveRamp 價款,,2026 下半年財務收支淨額（含 LiveRamp 收購的利息）,,tag
+oth_net,-210,EUR M,Assumed,-280,-150,FY2025 −159（淨債務利息淨額 +8、其他財務 −108、earn-out −59；Verified）；LiveRamp 後淨債務增加約 19 億歐元 × 約 3.5%,,FY2027 起財務收支淨額（淨債務利息＋租賃利息＋其他）,,tag
+h1_tax,281.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf,,2026 上半年所得稅,,tag;source
+nci_pct,0.005,比例,Derived,0.0,0.01,"FY2025 8 ÷ 1,661＝0.5%；2026 上半年 4 ÷ 797（新聞稿）",,非控制權益占淨利比例,,tag
+capex_pct,0.017,比例,Derived,0.013,0.02,"FY2025 250 ÷ 14,547＝1.72%；FY2024 238 ÷ 13,965＝1.70%；2026 上半年 92 ÷ 7,229＝1.27%",,資本支出占淨營收,,tag
+lease_pct,0.031,比例,Derived,0.028,0.034,"FY2025 367＋86＝453 ÷ 14,547＝3.11%；FY2024 453 ÷ 13,965＝3.24%；2026 上半年 219 ÷ 7,229＝3.03%；FCFF 扣租賃付款、租賃負債不列債務（與公司自由現金流定義一致）",,租賃付款（本金＋利息）占淨營收,,tag
+wc_k,0.0,比例,Assumed,-0.1,0.1,代理商應付媒體款大於應收；年度營運資金變動 FY2025 +234 流入、FY2024 −161（新聞稿，Verified），方向不穩，基準 0,,營運資金增加占營收增量比例（負值＝流入）,,tag
+h1_wc,2089.0,EUR M,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Change in WCR (2,089)（2025 上半年 (1,745)，FY2025 全年 +234 流入）",,2026 上半年營運資金季節性流出,,tag;source
+wc_h2r,1.0,比例,Assumed,0.8,1.0,"2025 上半年流出 1,745、全年流入 234，下半年回流 1,979（113%，Derived）；資產負債表日用季節性低點現金 2,111，口徑一致；低案回流八成",,上半年營運資金流出在下半年回流的比例（FY2026 FCFF 的季節性承重假設）,,tag
+acq_h2,100,EUR M,Assumed,0,300,上半年 663（Adge.AI、160over90 等；新聞稿）；FY2025 670、FY2024 915,,2026 下半年小型併購現金（不含 LiveRamp）,,tag
+acq_run,0,EUR M,Assumed,0,700,預測只計有機成長、不計併購帶來的營收，所以併購支出基準為 0（假設併購價值中性，NPV＝0）；FY2025 670、FY2024 915；高端 700 為只扣支出、不計營收的保守案,,FY2027 起每年併購現金,,tag
+h1_ocf,-794.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表（公司自由現金流＝營業現金流 − 利息 − 租賃付款）,,"2026 上半年營業現金流（含營運資金流出 2,089）",,tag;source
+h1_sbc,44.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表,,2026 上半年股份基礎給付（現金流量表加回）,,tag;source
+h1_capex,92.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表,,2026 上半年資本支出,,tag;source
+h1_lease,219.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表,,2026 上半年租賃付款（本金 178＋利息 41）,,tag;source
+h1_acq,663.0,EUR M,Verified,,,Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf 現金流量表,,2026 上半年併購現金（扣取得現金）,,tag;source
+sh26,251.676,M股,Verified,,,"Publicis 2026 上半年業績新聞稿（2026-07）https://www.publicisgroupe.com/sites/default/files/press-releases/2026-07/Communiqu%C3%A9%20de%20presse%20-%202026.06%20-%20EN_0.pdf：Diluted shares 251,676,436（僅 EPS 顯示）",,FY2026 稀釋股數（上半年稀釋平均）,,tag;source
+bb,0.007,比例/年,Assumed,0.0,0.015,淨買回 FY2025 147、2026 上半年 181（新聞稿）；約占市值 0.7%,,FY2027 起每年股數淨減少（僅 EPS 顯示）,,tag
+cons_nr26,15200,EUR M,Interested-party,,,StockAnalysis 預測頁 https://stockanalysis.com/quote/epa/PUB/forecast/（S&P Global 共識；頁面更新 2026-10-14，Q3 營收公告後）：revenue 2026 平均 15.2B（15.1B–15.3B；數值與淨營收相符）,,賣方共識 FY2026 淨營收（僅 Recon 對照）,,tag;source
+cons_eps26,7.87,EUR/股,Interested-party,,,StockAnalysis 預測頁 https://stockanalysis.com/quote/epa/PUB/forecast/（S&P Global 共識；頁面更新 2026-10-14，Q3 營收公告後）：平均 7.87（7.44–8.03）,,賣方共識 FY2026 EPS（11 家；headline 口徑，與本模型 IFRS 稀釋 EPS 不可比；僅 Recon 對照）,,tag;source
+cons_tp,114.38,EUR/股,Interested-party,,,StockAnalysis 預測頁 https://stockanalysis.com/quote/epa/PUB/forecast/（S&P Global 共識；頁面更新 2026-10-14，Q3 營收公告後）：平均 114.38、中位 115、低 90、高 135；共識評等 Buy,,賣方平均目標價（16 家；僅 Recon 對照）,,tag;source
