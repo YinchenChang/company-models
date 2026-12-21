@@ -93,6 +93,10 @@
    "make": "make_v02.sh",
    "code": "NEC"
   },
+  "netflix": {
+   "make": "make_v01.sh",
+   "code": "NFLX"
+  },
   "nexon": {
    "make": "make_v01.sh",
    "code": "NEXON"
@@ -149,6 +153,10 @@
    "make": "make_v03.sh",
    "code": "SNOW"
   },
+  "spgi": {
+   "make": "make_v01.sh",
+   "code": "SPGI"
+  },
   "tcs": {
    "make": "make_v01.sh",
    "code": "TCS"
@@ -168,6 +176,10 @@
   "trendmicro": {
    "make": "make_v03.sh",
    "code": "TRENDMICRO"
+  },
+  "veeva": {
+   "make": "make_v01.sh",
+   "code": "VEEV"
   },
   "workday": {
    "make": "make_v01.sh",

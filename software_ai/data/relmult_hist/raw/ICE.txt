@@ -1,0 +1,21 @@
+# ICE USD millions; FY Dec; source https://stockanalysis.com/stocks/ice/financials/ratios/?period=quarterly ; fetched 2026-12-21 (WebFetch) ; 'Current' 2026-12-18 snapshot (98,532, 9.03) excluded ; PS uses source revenue (total revenue as shown by StockAnalysis, not 'revenues less transaction-based expenses') ; added 2026-12-21 for SPGI model
+2026-09-30,85349,7.82
+2026-06-30,69733,6.61
+2026-03-31,89088,8.54
+2025-12-31,92346,9.30
+2025-09-30,96442,9.89
+2025-06-30,105243,10.86
+2025-03-31,99101,10.47
+2024-12-31,85558,9.22
+2024-09-30,92230,10.07
+2024-06-30,78518,8.91
+2024-03-31,78695,9.39
+2023-12-31,73509,9.20
+2023-09-30,61644,8.16
+2023-06-30,63310,8.60
+2023-03-31,58372,8.01
+2022-12-31,57302,7.86
+2022-09-30,50457,6.85
+2022-06-30,52703,7.17
+2022-03-31,74232,10.24
+2021-12-31,77057,10.78

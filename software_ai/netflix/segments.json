@@ -1,0 +1,99 @@
+{
+ "company": "Netflix",
+ "ticker": "NFLX",
+ "model_sheet": "PL",
+ "note": "公司報告的營收分區（股東信與 10-K 的地區營收）：UCAN、EMEA、LATAM、APAC 四區，金額含廣告營收。2025 年起公司不再揭露付費會員數與 ARM，所以模型的會員與 ARM 是 FY2024 實績往後推的 Assumed，並以地區營收實績校準（FY2025A、FY2026E 9 個月實績）。命題模組：地區營收＝平均付費會員 x 訂閱 ARM x 12 ＋ 分攤廣告營收。金額百萬美元。",
+ "official_segments": [
+  {
+   "name": "美國與加拿大（UCAN）",
+   "label": "美國與加拿大（UCAN） 營收",
+   "period": "FY2025（Q1'25–Q4'25 合計）",
+   "value": 19957.152,
+   "unit": "百萬美元",
+   "source": "Netflix 股東信 F/X 中性營收調節表 As Reported 欄（SEC 8-K 附件 99.1；data/facts_netflix.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
+  },
+  {
+   "name": "歐洲、中東與非洲（EMEA）",
+   "label": "歐洲、中東與非洲（EMEA） 營收",
+   "period": "FY2025（Q1'25–Q4'25 合計）",
+   "value": 14514.646,
+   "unit": "百萬美元",
+   "source": "Netflix 股東信 F/X 中性營收調節表 As Reported 欄（SEC 8-K 附件 99.1；data/facts_netflix.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
+  },
+  {
+   "name": "拉丁美洲（LATAM）",
+   "label": "拉丁美洲（LATAM） 營收",
+   "period": "FY2025（Q1'25–Q4'25 合計）",
+   "value": 5357.521,
+   "unit": "百萬美元",
+   "source": "Netflix 股東信 F/X 中性營收調節表 As Reported 欄（SEC 8-K 附件 99.1；data/facts_netflix.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
+  },
+  {
+   "name": "亞太（APAC）",
+   "label": "亞太（APAC） 營收",
+   "period": "FY2025（Q1'25–Q4'25 合計）",
+   "value": 5353.717,
+   "unit": "百萬美元",
+   "source": "Netflix 股東信 F/X 中性營收調節表 As Reported 欄（SEC 8-K 附件 99.1；data/facts_netflix.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000106528026000033/ex991_q425.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 45183.036,
+  "check": "UCAN 19,957.152＋EMEA 14,514.646＋LATAM 5,357.521＋APAC 5,353.717＝45,183.036，差 0（百萬美元）；Q1'24–Q3'26 共 11 季逐季對帳亦為 0（Seg 頁）"
+ },
+ "sublines": [
+  {
+   "parent": "美國與加拿大（UCAN）",
+   "labels": [
+    "UCAN 訂閱收入",
+    "UCAN 分攤廣告收入"
+   ],
+   "drivers": {
+    "UCAN 訂閱收入": "平均付費會員 x 訂閱 ARM x 12；會員年增與 ARM 年增 Assumed（In 頁）",
+    "UCAN 分攤廣告收入": "廣告營收 x 地區分攤比例（Assumed）"
+   }
+  },
+  {
+   "parent": "歐洲、中東與非洲（EMEA）",
+   "labels": [
+    "EMEA 訂閱收入",
+    "EMEA 分攤廣告收入"
+   ],
+   "drivers": {
+    "EMEA 訂閱收入": "平均付費會員 x 訂閱 ARM x 12；會員年增與 ARM 年增 Assumed（In 頁）",
+    "EMEA 分攤廣告收入": "廣告營收 x 地區分攤比例（Assumed）"
+   }
+  },
+  {
+   "parent": "拉丁美洲（LATAM）",
+   "labels": [
+    "LATAM 訂閱收入",
+    "LATAM 分攤廣告收入"
+   ],
+   "drivers": {
+    "LATAM 訂閱收入": "平均付費會員 x 訂閱 ARM x 12；會員年增與 ARM 年增 Assumed（In 頁）",
+    "LATAM 分攤廣告收入": "廣告營收 x 地區分攤比例（Assumed）"
+   }
+  },
+  {
+   "parent": "亞太（APAC）",
+   "labels": [
+    "APAC 訂閱收入",
+    "APAC 分攤廣告收入"
+   ],
+   "drivers": {
+    "APAC 訂閱收入": "平均付費會員 x 訂閱 ARM x 12；會員年增與 ARM 年增 Assumed（In 頁）",
+    "APAC 分攤廣告收入": "廣告營收 x 地區分攤比例（Assumed）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：地區合計 − 合併營收",
+  "檢查：訂閱＋廣告 − 地區合計"
+ ]
+}
