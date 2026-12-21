@@ -1,0 +1,99 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,163.717,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10：『As of October 31, 2026, we had 163,717,201 shares of common stock outstanding』；封面 2026-12-01 為 163,769,007",,流通股數（10-Q 附註 10：2026-10-31）,,source
+rsu_dil,3.367,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10 RSU 表：Balance at October 31, 2026 3,367,464（加權授予日公允價值 176.69）；未認列成本 4.89 億美元（約 2.7 年）",,未歸屬 RSU（2026-10-31）,,source
+prsu,0.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10：只列選擇權與 RSU 兩表，未見績效型股權另列（未找到）,,績效型股權（未見另列）：不進基準股數,,source
+forfeit,0.0,%,Assumed,0.0,0.1,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10：9M 沒收 0.202 百萬（期初 0.890、授予 4.024）,,RSU 預期沒收率,,source
+opt_n,12.819,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10 選擇權表：Options outstanding at October 31, 2026 12,819,487（其中已既得 7,600,390，履約價 150.82）",,選擇權流通數（2026-10-31）,,source
+opt_k,178.82,US$,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10 選擇權表：weighted average exercise price 178.82,,選擇權加權平均履約價,,source
+opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,,庫藏股法（opt_n、opt_k、現價）,,選擇權庫藏股法淨增股數,,
+sh_wd,167.65,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 損益表：Weighted-average shares diluted 167,650 千股（上年同季 168,935）",,對照：最近一期稀釋加權股數（Q3 FY2027，三個月；GAAP）,,source
+sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU 全額＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）,,
+cash_0,7727.203,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：現金 1,869.028＋短期投資 5,858.175＝7,727.203",,現金、現金等價物與短期投資（2026-10-31）,,source
+acq_cash,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 後續事項：未見評價日後交割的併購（未找到）,,（保留列）評價日後併購現金：未見,,source
+strat_inv,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 資產負債表與附註：未見非流通權益投資單列（其他長期資產 54.1 未拆分，未找到）,,非流通權益投資帳面值,,source
+debt_0,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：無借款科目；10-Q 流動性一節『financed our operations primarily through cash generated from operations』,,債務本金（2026-10-31）,,source
+kd_pre,0.0,%,Verified,,,無債務（同上）,,稅前債務成本（無債務；權重 0）,,
+sh_eps0,167.7,百萬股,Derived,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Q3 稀釋加權 167.650、基本加權 162.661；Q4 假設與 Q3 持平,,Q4 FY2027 稀釋加權股數（EPS 用）,,source
+bb_q4,100,US$M,Assumed,0,400,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10：Q3 回購 69.6（0.298 百萬股、均價 233.75）、9M 536.4；授權餘額 13 億美元（2026-01 授權 20 億、兩年期）,,Q4 FY2027 回購金額,,source
+beta_sa,0.88,x,Analogy,,,https://stockanalysis.com/stocks/veev/statistics/（頁面更新 2026-11-29；價格 2026-11-27 收盤）,,原始 β：StockAnalysis（5 年）,,source
+beta_yh,0.92,x,Analogy,,,https://finance.yahoo.com/quote/VEEV/key-statistics/（頁面價格 2026-12-18 收盤 270.53）,,原始 β：Yahoo Finance（5 年月報酬）,,source
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.63,1.23,兩來源 Blume 調整後平均；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+tax,0.21,%,Assumed,0.19,0.25,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027）：有效稅率 Q3 FY2027 19.1%（上年 24.5%）、9M 21.9%（上年 24.2%），下降主因 OBBBA 的 FDDEI 扣除；https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：管理層非 GAAP 估計年稅率 21.0%（Interested-party）,,稅率（NOPAT 與損益）,,source
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ps_peer,"=MEDIAN(psp_crm,psp_iqv,psp_wday,psp_now,psp_tri,psp_relx,psp_wkl,psp_vrsk)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261218_veeva.json：groups.all.peer_median_ps＝4.5448（n_peers 8；n_stale 1）,,同業中位 P/S（8 家；價格日 2026-12-18）,,source
+rel_ps_now,=veev_ps_now/ps_peer,x,Derived,,,veev_ps_now ÷ ps_peer,,VEEV 現行 P/S 相對值（現價日 VEEV ÷ 同業中位）,,
+q4_yoy,0.155,%,Assumed,0.14,0.17,趨勢：訂閱營收年增 Q1 15.0%、Q2 16.3%、Q3 16.1%（Derived）；低＝較 Q3 減速 2 個百分點；高＝再加速 1 個百分點,,Q4 FY2027 訂閱營收年增（相對 Q4 FY2026 的 707.7）,,
+q4_ps_yoy,0.18,%,Assumed,0.12,0.24,趨勢：專業服務年增 Q1 22.9%、Q2 24.1%、Q3 25.2%（Derived；含 Vault CRM 遷移與 Ostro）；Q4 季節性較低,,Q4 FY2027 專業服務與其他營收年增（相對 Q4 FY2026 的 128.2）,,
+g_com_28,0.12,%,Assumed,0.09,0.14,商業解決方案訂閱年增 Q1 10.6%、Q2 13.0%、Q3 13.9%（Derived）；FY2025／FY2026 為 11.0%／13.8%；含 Vault CRM 套件（Campaign Manager、Patient CRM）、資料雲與 Crossix,,FY2028 商業解決方案訂閱年增（不含業務代表減少與 Salesforce 流失；不含 AI 加價）,,
+g_com_33,0.07,%,Assumed,0.05,0.09,收斂假設；無直接證據,,FY2033 商業解決方案訂閱年增（同上口徑）,,
+g_rd_28,0.16,%,Assumed,0.13,0.19,R&D 與品質訂閱年增 Q1 19.1%、Q2 19.3%、Q3 18.0%（Derived）；FY2025／FY2026 為 30.2%（含會計口徑）／20.9%；臨床（EDC、eTMF、CTMS、RTSM）、安全、品質（LIMS）與法規；IQVIA 採用 eTMF／CTMS 標準化（Interested-party，Q3 新聞稿）,,FY2028 R&D 與品質解決方案訂閱年增（不含席位侵蝕與 AI 加價）,,
+g_rd_33,0.09,%,Assumed,0.07,0.12,收斂假設；無直接證據,,FY2033 R&D 與品質解決方案訂閱年增,,
+crm_sh,0.55,%,Assumed,0.4,0.7,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm（10-K FY2026）：訂閱營收取決於『the number of end users or other subscription usage metric』；『If a customer adds end users … to an existing order for a CRM application』；CRM 營收占比未揭露（未找到）；商業解決方案另含資料雲（OpenData、Link、Compass）、Crossix 與 PromoMats 等內容產品，不全按席位,,商業解決方案訂閱中按 CRM 使用者席位計價的占比,,source
+repl_A,0.01,%,Assumed,,,情境設定：減少慢,,情境 A：每年因 AI 而減少的生技醫藥業務代表（CRM 席位）占比（淨）,,
+repl_B,0.03,%,Assumed,,,情境設定：基準；公司未揭露 CRM 席位數與淨留存率（未找到）；商業解決方案訂閱 9M 年增 12.5%（Derived）尚未見席位萎縮,,情境 B：每年因 AI 而減少的生技醫藥業務代表（CRM 席位）占比（淨）,,
+repl_C,0.06,%,Assumed,,,情境設定：減少快,,情境 C：每年因 AI 而減少的生技醫藥業務代表（CRM 席位）占比（淨）,,
+rd_fac,0.25,x,Assumed,0.0,0.5,臨床、品質、法規流程受 GxP 與 21 CFR Part 11 等法規約束，系統紀錄與稽核軌跡需保留；AI 代理也在 Vault 上執行（Vault AI、Falcon）；無量化證據,,R&D 與品質使用者席位受 AI 侵蝕的比例（相對業務代表減少率）,,
+sf_A,0.08,%,Assumed,,,情境設定：流失少,,情境 A：CRM 席位營收因轉往 Salesforce 等競爭者而累計流失的比例（FY2029–FY2031 分攤）,,
+sf_B,0.15,%,Assumed,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：前 20 大藥廠的 CRM 決定已全部完成，其中 14 家承諾 Vault CRM（Interested-party）→ 6 家未承諾；https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm（10-K FY2026）：前 10 大客戶占總營收 28%（FY2024–FY2026）；https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027）：Salesforce 已宣布若干大型 Veeva CRM 客戶承諾改用其產品（Verified）,,情境 B：CRM 席位營收累計流失比例,,source
+sf_C,0.25,%,Assumed,,,情境設定：流失多（未承諾者幾乎全部流失，且中型客戶跟進）,,情境 C：CRM 席位營收累計流失比例,,
+sf_n0,2,年,Assumed,1,3,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027）：Veeva CRM 支援到 2029-12-31；與 Salesforce 的平台協議 2030-09-01 完全終止（Verified）,,Salesforce 流失開始的年數（自 FY2027 起算；2＝FY2029）,,source
+sf_len,3,年,Assumed,2,4,同上：2026–2030 的遷移窗口,,Salesforce 流失分攤年數,,
+ai_rev_27,15.0,US$M,Assumed,5.0,40.0,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Vault AI 代理『supported by a simple 10% pricing model』、Falcon MLR 已有客戶上線（Interested-party）；AI 營收金額未揭露（未找到）,,FY2027 AI 代理加價營收（Vault AI 代理與 Falcon）,,source
+ai_px,0.1,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：『a simple 10% pricing model』,,AI 代理加價率（占所適用應用訂閱的比例）,,source
+ad_A,0.5,%,Assumed,,,情境設定：放量,,情境 A：FY2033 AI 代理採用率（占訂閱基礎）,,
+ad_B,0.3,%,Assumed,,,情境設定：基準；無採用率揭露（未找到）,,情境 B：FY2033 AI 代理採用率,,
+ad_C,0.12,%,Assumed,,,情境設定：慢,,情境 C：FY2033 AI 代理採用率,,
+price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy，不同公司、不同任務定義）,,每 AI 代理任務的等效售價（只用於換算任務數與推論成本）,,
+ctx_m,6,x,Assumed,2,20,多步驟工作流與文件檢索（MLR 審查、臨床資料錄入）使每任務 token 高於基礎任務；無揭露,,代理工作流任務相對 0.1 小時任務的 token 倍數,,
+mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027）：產品使用第三方提供的大型語言模型（未揭露廠商與用量）,,模型組合：Luna 占比,,source
+mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+route,0,0／1,Assumed,0,1,工作單 G2.2：模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
+tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
+link_pass,0,0／1,Assumed,,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到 AI 加價售價（0＝否；1＝是）,,
+pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
+emb_pct,0.005,%,Assumed,0.002,0.015,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027）：訂閱成本 9M 增加中計算基礎設施與資料成本增 42（使用者數與使用量增加）；非 GAAP 訂閱毛利率 9M 86.9%（上年 87.0%）；AI 推論未單列（未找到）,,內嵌（未計價）AI 推論成本占營收（FY2027；已含於近四季成本率）,,source
+emb_g,0.4,%,Assumed,0.2,1.0,無揭露；Vault CRM 內嵌代理（Agentic Call Report）與 Vault AI 使用量增加,,內嵌 AI 使用量年增,,
+ng_cogs,=h_ngcogs_9m27/h_rev_9m27,%,Derived,,0.245,9M FY2027（Hist 頁）：非 GAAP 訂閱成本 299.3＋非 GAAP 專業服務成本 333.2（Q3 新聞稿調節表）,,非 GAAP 營業成本率（公司揭露：訂閱成本＋專業服務成本扣 SBC 與購入無形資產攤銷）,,
+ng_opex,=h_ngopx_9m27/h_rev_9m27,%,Derived,,,9M FY2027（Hist 頁）：營收 − 非 GAAP 營業成本 − 非 GAAP 營業利益,,非 GAAP 營業費用率（只用於 Q4 FY2027 單季；FY2028 起改依增量利益率 inc_m）,,
+inc_m,0.48,%,Assumed,=h_ngoi_ltm/h_rev_ltm,=(h_ngoi_26-h_ngoi_24)/(h_rev_26-h_rev_24),"非 GAAP 營業利益率 FY2024 35.6%、FY2025 42.0%、FY2026 44.9%、近四季 44.8%；FY2027 指引 1,662÷3,715.5＝44.7%（Interested-party）；FY2024→FY2026 斜率 71.1%，但 FY2026→近四季斜率約 44%（利益率持平，投入 AI 與 Vault CRM 遷移）",,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量）：FY2028 起,,
+sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）,,
+sbc_inc,=(h_sbc_26-h_sbc_24)/(h_rev_26-h_rev_24),%,Derived,0.06,=h_sbc_ltm/h_rev_ltm,FY2024 至 FY2026 斜率：SBC 393.7→472.7（Hist 頁）；SBC 占營收 FY2024 16.7%、FY2025 15.9%、FY2026 14.8%、近四季 14.0%,,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2028 起,,
+am_q4,4.132,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 無形資產附註：Remaining for 2027 4.132、2028 14.828、2029 14.194、2030 10.634、2031 4.283、Thereafter 3.199，合計 51.270（＝資產負債表帳面）,,Q4 FY2027 購入無形資產攤銷（10-Q 預估未來攤銷表）,,source
+am_28,14.828,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上,,FY2028 購入無形資產攤銷,,source
+am_29,14.194,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上,,FY2029 購入無形資產攤銷,,source
+am_30,10.634,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上,,FY2030 購入無形資產攤銷,,source
+am_31,4.283,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上,,FY2031 購入無形資產攤銷,,source
+am_32,2.0,US$M,Assumed,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上：其後合計 3.199；年別分配未揭露,,FY2032 購入無形資產攤銷（FY2031 後合計 3.199 的分配）,,source
+am_33,1.199,US$M,Assumed,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 同上,,FY2033 購入無形資產攤銷（FY2031 後合計 3.199 的分配）,,source
+oadj_pct,0.0,%,Assumed,,0.003,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：非 GAAP 調節只有 SBC、購入無形資產攤銷與訴訟和解相關費用（FY2026 30.6、FY2025 5.0、9M FY2027 0）,,非 GAAP 調節其他項（訴訟和解等一次性項目）占營收：FY2028 起,,source
+restr_q4,0.0,US$M,Assumed,,10.0,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：9M FY2027 無此類項目,,Q4 FY2027 訴訟和解等其他調節項,,source
+ps_pct,=h_ps_ltm/h_sub_ltm,%,Derived,0.16,0.22,近四季（Hist 頁）；FY2024 24.3%、FY2025 20.2%、FY2026 19.0%、近四季 20.1%（Vault CRM 遷移服務使近期回升）,,專業服務與其他營收 ÷ 訂閱營收（FY2028 起）,,
+dep_pct,=(h_da_ltm-h_am_ltm)/h_rev_ltm,%,Derived,0.005,0.012,近四季 D&A（現金流量表）扣購入無形資產攤銷（Hist 頁）,,折舊與其他攤銷（不含購入無形資產攤銷）占營收,,
+cx_pct,0.008,%,Assumed,=h_ppe_ltm/h_rev_ltm,0.011,近四季 21.0（占營收 0.58%）；FY2024／FY2025／FY2026 為 1.11%／0.75%／0.91%（Hist 頁）,,資本支出占營收（現金流量表『Long-term assets』）,,
+nwc_k,"=AVERAGE(h_nwc_25/(h_rev_25-h_rev_24),h_nwc_26/(h_rev_26-h_rev_25),h_nwc_ltm/(h_rev_ltm-h_rev_ltm1_ltm))",x,Derived,"=MIN(h_nwc_25/(h_rev_25-h_rev_24),h_nwc_26/(h_rev_26-h_rev_25),h_nwc_ltm/(h_rev_ltm-h_rev_ltm1_ltm))",0.2,FY2025、FY2026、近四季三個比率的平均（營運資金＝營業現金流 − 淨利、折舊攤銷、SBC、遞延所得稅、使用權資產減少；Hist 頁）；低＝三者最負者；高＝20%（遞延營收隨營收增長的典型 SaaS 水準，Assumed）,,營運資金與其他非現金項流入 ÷ 營收增量（全年）,,
+nwc_q4r,=h_nwc_q426/h_rev_q426,%,Derived,-0.45,-0.2,Q4 FY2026 營運資金 −281.9（FY2026 −81.9 減 9M −200.0；Hist 頁）÷ Q4 FY2026 營收 836.0,,Q4 單季營運資金流入 ÷ Q4 營收（季節性：第四季開票、第一季收款）,,
+int_y,0.036,%,Assumed,0.025,0.042,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Q3 FY2027 其他收入淨額 74.3 年化 297 ÷ 期末現金與短期投資 7,727＝3.85%（Derived）；其他收入含利息收入與匯兌",,現金與投資收益率（其他收入淨額 ÷ 現金與投資）,,source
+bb_pct,0.4,%,Assumed,0.2,0.8,"9M FY2027 回購 546.4 對營業現金流 − 資本支出 1,588.6＝34%（Derived）；FY2026 回購 169.9",,回購占自由現金流比例（FY2028 起）,,
+g_rev_q4,951.5,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Total revenues between $950 and $953 million,,指引 Q4 FY2027 總營收（中點）,,source
+g_ngop_q4,415.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Non-GAAP operating income of about $415 million,,指引 Q4 FY2027 非 GAAP 營業利益,,source
+g_rev27,3715.5,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Total revenues between $3,714 and $3,717 million（已含 Q3 實績）",,指引 FY2027 總營收（中點）,,source
+g_ngm27,=1662/g_rev27,%,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Non-GAAP operating income of about $1,662 million",,"指引 FY2027 非 GAAP 營業利益率（1,662 ÷ 3,715.5）",,source
+g_fcfm27,=(h_cfo_ltm-h_ppe_ltm-h_capsw_ltm)/h_rev_ltm,%,Derived,,,"Hist 頁近四季：營業現金流 Q4 FY2026 106.8＋9M 1,602.6，減資本支出 21.0，÷ 營收 3,600.3",,近四季自由現金流率（營業現金流 − 資本支出）÷ 營收,,
+g_fcfadd9m,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：營業現金流非 GAAP 調節只扣超額稅務利益（9M 18.3）,,（保留列）併購相關現金流調節：本公司自由現金流不另加回,,source
+g_run30,6000.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000007/veev-20260131q426xex991.htm（8-K 附件 99.1 Q4／FY2026 新聞稿，2026-03-04）：『our trajectory toward our $6 billion revenue run rate target by 2030』,,管理層目標：2030 年營收年化規模（run rate）,,source
+c_tp,325.51,US$,Interested-party,,,https://stockanalysis.com/stocks/veev/statistics/（頁面更新 2026-11-29；價格 2026-11-27 收盤）：average price target $325.51（30 analysts）,,賣方平均目標價（30 位；Buy）,,source
