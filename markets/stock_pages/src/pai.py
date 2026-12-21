@@ -911,7 +911,8 @@ def make(key, out_html, out_json):
         c2 = N("表8", f"{a} 對照上緣", "Recon", f"{H8['c2_']}{j}") if isinstance(c2, float) else None
         nv = raw("Recon", f"{H8['n']}{j}") if H8["n"] else None
         nt = Sx("表8", f"{a} 說明", "Recon", f"{H8['n']}{j}") if isinstance(nv, str) else ""
-        fz = lambda v: pct(v, 1) if abs(v) < 1.5 and ("率" in a or "占" in a or "份額" in a or "年增" in a or "成長" in a) else fmt(v, 2 if abs(v) < 100 else 0)
+        isp8 = ("率" in a or "占" in a or "份額" in a or "年增" in a or "成長" in a) and (abs(b_) < 1.5 or abs(c_) < 1.5)   # 同一列兩欄同格式（模型年增 151%、對照 25% 時兩欄都用百分比）
+        fz = lambda v: pct(v, 1) if isp8 else fmt(v, 2 if abs(v) < 100 else 0)
         rr8.append([esc(decode(a)), fz(b_), fz(c_) + (f"～{fz(c2)}" if c2 is not None and fz(c2) != fz(c_) else ""), esc(short(str(nt), 50, keep=True))])
     t8 = tcard("t8", "表 8", "模型和公司指引、市場共識對得上嗎？", T(c.get("recon_take", "模型（基準情境）與公司指引、資料商共識、賣方目標價的對照；公司與賣方是有立場的一方，只作對照。")),
                table(["項目", "模型（基準）", "公司、共識或對照", "說明"], rr8) if rr8 else "<p>—</p>", "對照值多數是公司指引或資料商、賣方的數字（Interested-party），取得日期見說明欄。", "Recon 頁。")

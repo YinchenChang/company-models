@@ -50,7 +50,7 @@ def scn_table(keys):
             "rows": [[f"@PL!A{PB[k]}"] + [f"@PL!L{PR[s][k]}|n1" for s in "ABC"] for k in keys]}
 
 
-std_keys = ["rev", "yoy", "cogs", "gp", "gm", "opx", "oi", "opm", "oth", "pti", "tax", "ni", "nm", "eps"]
+std_keys = ["rev", "yoy", "cogs", "gp", "gm", "opx", "oi", "opm", "oth", "pti", "tax", "ni", "nia", "nm", "eps"]
 
 
 def row_std(k):
@@ -181,7 +181,7 @@ kl = {"id": "capex", "title": "AI 模組：雲端資本支出、折舊與 Tokeno
      "rows": [[f"@Val!A{VR[k]}", f"@Val!B{VR[k]}|{f}", f"@Val!C{VR[k]}|{f}", f"@Val!D{VR[k]}|{f}"] for k, f in (("ai_B", "n0"), ("ai_net", "n0"), ("kl_B", "n0"), ("kn_B", "n2"))]},
     {"type": "kv", "items": [[f"@Val!A{VR['ai_ref']}", vv("ai_ref", "B", "n2")], ["FY2027E 雲端資本支出（百萬人民幣）", vv("ai_ref", "C", "n0")], ["FY2027E 雲端回本比", vv("ai_ref", "D", "n2")]]},
     {"type": "table", "caption": "AI 模組輸入", "head": ["@In!B3", "@In!D3", "@In!E3", "@In!F3", "@In!G3"],
-     "rows": [[f"@In!B{INR[k]}", f"@In!D{INR[k]}|{f}", f"@In!E{INR[k]}|{f}", f"@In!F{INR[k]}|{f}", f"@In!G{INR[k]}|tag"] for k, f in (("capex_2h", "n0"), ("capex28", "n0"), ("cxi29", "p0"), ("cxi33", "p0"), ("ncx_pct", "p1"), ("cl_sh", "p0"), ("life", "n0"), ("life_nc", "n0"), ("tk_cx", "n2"), ("tk_hold", "p1"), ("tk_turn", "n2"))]}]}
+     "rows": [[f"@In!B{INR[k]}", f"@In!D{INR[k]}|{f}", f"@In!E{INR[k]}|{f}", f"@In!F{INR[k]}|{f}", f"@In!G{INR[k]}|tag"] for k, f in (("capex_2h", "n0"), ("cxi28", "p0"), ("cxi33", "p0"), ("ncx_pct", "p1"), ("cl_sh", "p0"), ("life", "n0"), ("life_nc", "n0"), ("tk_cx", "n2"), ("tk_hold", "p1"), ("tk_turn", "n2"))]}]}
 recon = {"id": "recon", "title": "對帳：公司指引、市場共識與反解", "blocks": [
     {"type": "note", "parts": ["@Recon!A2"]},
     {"type": "table", "caption": "模型情境 B 與財報後共識（FY2027 營收與 EPS；其餘未找到）", "head": ["項目", "年度", "模型情境 B", "共識", "差距", "說明"],
