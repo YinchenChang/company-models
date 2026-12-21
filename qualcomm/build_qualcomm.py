@@ -13,6 +13,7 @@ A = ap.parse_args()
 VER, VDATE = "v0.1", "2026-12-21"
 HERE = os.path.dirname(os.path.abspath(__file__))
 m = Model(); O = m.run(); I, H, S, V = O["I"], O["H"], O["S"], O["V"]
+PXD = next(r["date"] for r in m.rows if r["name"] == "px")   # 現價日（每週換價時為最新收盤日）
 SJ = json.load(open(A.sens, encoding="utf-8"))
 REV = m.reverse()
 assert abs(SJ["base"]["tp"] - V["tp"].v) < 1e-9, "敏感度快照與現行模型不一致：請 SENS=1 重跑"
@@ -293,7 +294,7 @@ for j, h in enumerate(["同業與前瞻 P/E", "代號", "前瞻 12 月 P/E", "�
     text(VA, 28, j, h, True); VA.cell(28, j).fill = HDR
 PEERS = [("pe_mtk", "聯發科（手機 SoC、ASIC）", "2454.TW"), ("pe_arm", "Arm（授權、CPU）", "ARM"), ("pe_nxpi", "NXP（車用、IoT）", "NXPI"), ("pe_avgo", "Broadcom（客製晶片、連網、射頻）", "AVGO"), ("pe_amd", "AMD（資料中心推論、PC）", "AMD")]
 for i, (k, nm, tk) in enumerate(PEERS):
-    rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, "2026-12-18"); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
+    rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
 vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "5 家中位數；缺：Samsung System LSI、Apple 自研晶片部門（非獨立掛牌）、MediaTek 以外的手機 SoC（收盤檔無）")
 vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；non-GAAP；＝0.75 × FY2028＋0.25 × FY2029）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月")
 vrow(36, "comp", "Comparable 目標價", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
@@ -316,11 +317,11 @@ for j, h in enumerate(["項目", "數值", "", "", "說明"], 1):
     text(VA, 55, j, h, True); VA.cell(55, j).fill = HDR
 vrow(56, "tp", "目標價（DCF 與 Comparable 加權）", [V["tp"]], N, "tp_w_dcf × DCF＋（1 − tp_w_dcf）× Comparable（相對倍數調整後）")
 vrow(57, "cons", "市場共識目標價", [I["cons_tp"]], N, "stockanalysis：37 位分析師平均 185.25（中位數 175），頁面日期 2026-11-18")
-vrow(58, "up", "上檔空間：加權目標價", [V["up"]], P1, "現價＝In 頁 px（2026-12-18 收盤）")
+vrow(58, "up", "上檔空間：加權目標價", [V["up"]], P1, f"現價＝In 頁 px（{PXD} 收盤）")
 vrow(59, "up_comp", "上檔空間：Comparable 目標價（未調整）", [V["up_comp"]], P1, "市場主流同業法；不進加權")
 vrow(60, "gate", "收支關卡（FY2026–FY2030 FCFF − 稅後淨利息 − 股利，情境 B；十億美元）", [O["gateB"]], N, "FY2026 為實績（營業現金流 − 資本支出 − 股利）；≥ 0 為通過")
 vrow(61, "rate", "投資建議", [V["rate"]], None, "上檔 >50% 強力買進、>25% 買進、下檔 >25% 放空、>50% 強力放空，其餘中立；收支關卡未過且買進以上＝收支不足")
-vrow(62, "px", "現價（2026-12-18 收盤）", [I["px"]], N)
+vrow(62, "px", f"現價（{PXD} 收盤）", [I["px"]], N)
 vrow(63, "pe_own", "本公司前瞻 P/E（stockanalysis 共識）", [I["pe_own"]], "0.00")
 vrow(64, "pe27", "現價 ÷ FY2027／FY2028 non-GAAP EPS（情境 B）", [I["px"] / S["B"]["eps_ng"][2027], I["px"] / S["B"]["eps_ng"][2028]], "0.00", "B 欄 FY2027、C 欄 FY2028")
 vrow(65, "w_sum", "核對：情境權重合計 − 1（應為 0）", [I["tp_wA"] + I["tp_wB"] + I["tp_wC"] - 1], "0.000")
@@ -465,7 +466,7 @@ SBv = S["B"]
 _cs = lambda pre: [o for o in SJ['cases'] if o['group'].startswith(pre)][0]
 top3 = sorted([g for g in groups.items() if all(x["kind"] != "估值" for x in g[1].values())], key=lambda kv: -max(abs(x["rel"]) for x in kv[1].values()))[:3]
 README = [
-    f"Qualcomm（QCOM）個股模型 {VER}（{VDATE}；現價 2026-12-18 收盤）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）。",
+    f"Qualcomm（QCOM）個股模型 {VER}（{VDATE}；現價 {PXD} 收盤）— 加權目標價 {f2(V['tp'].v)} 美元、上檔 {pc(V['up'].v)}，{V['rate'].v}。DCF {f2(V['dcf_tp'].v)}、Comparable（相對倍數調整後）{f2(V['comp_adj'].v)}。讀 Siliconomics v0.24（部署 GW、每 GW IT 資本支出）。",
     "命題與核心問題",
     "(1) 對上投資主軸：算力硬體段多為中性偏空（靠出貨量）。高通的資料中心推論是新進者、規模小（FY2026 非報導分部營收 4.76 億美元、稅前虧損 6.07 億美元）；手機是成熟市場，Apple 改用自研數據機是確定的逆風；車用與邊緣 AI（含自駕與機器人）是成長線。核心問題：資料中心推論與車用能否抵銷手機與 Apple 的流失。",
     f"(2) 市場怎麼定價、模型認為的營運現實差在哪：現價是共識前瞻 P/E {I['pe_own'].v:.2f} 倍，同業中位數 {V['peer_med'].v:.2f} 倍，高通 10 年來一直比同業便宜（比值 {V['rm'].v:.2f}）。模型基準 FY2027 營收 {f2(SBv['rev'][2027].v)}、non-GAAP EPS {f2(SBv['eps_ng'][2027].v)}（共識 {I['cons_eps27'].v:.2f}）；FY2029 non-GAAP EPS {f2(SBv['eps_ng'][2029].v)}，低於公司目標 18 美元以上——差在資料中心份額（基準 FY2029 {f2(SBv['dc'][2029].v)} 十億美元，公司 15 以上）與 IoT（基準 {f2(SBv['io'][2029].v)}，公司 14 以上）。資料中心份額沒有實證，標 [Assumed]。",

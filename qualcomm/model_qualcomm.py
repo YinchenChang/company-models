@@ -1,6 +1,6 @@
 # Qualcomm（QCOM）個股模型 v0.1：計算程式（算式只寫一次，同時產生數值與 Excel 公式）。
 # 金額：十億美元（US$B）；每股：美元；股數：十億股。會計年度到 9 月底（FY2027＝2026-09-28～2027-09-26）。
-# 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_qualcomm.csv。本檔不含任何價格、規格、效率或比例參數。
+# 輸入：data/inputs/in.csv（一個輸入一列）；歷史：data/facts_qualcomm.csv。本檔不含任何價格、規格、效率或比例參數（每週換價的代號對照 PX_SYM 只是名稱）。
 # 用法：from model_qualcomm import Model；m = Model()；m.run(overrides) 回傳全部推導量（X 物件，.v 為數值）。
 import csv, os, statistics
 
@@ -71,9 +71,46 @@ def RATING(up, gate):
     return X(v, "tmpl", (up, gate), t)
 
 
+# 每週換價（tools/weekly_px；2026-12-21 接入）：現價與同業前瞻 P/E 隨 markets/prices/closes_latest.csv 的最新收盤換算。
+# in.csv 的值是建置當日（px 列的 date）的收盤口徑；最新收盤日不晚於該日時不動任何值（建置結果與接入前逐位相同）。
+# 換算法同 tools/weekly_px（px1113、px1120）：現價＝最新收盤；前瞻 P/E＝原值 × 最新收盤 ÷ 建置日收盤（共識 EPS 不變）。
+# 建置日收盤讀 in.csv px 列 source 欄所指的收盤檔（同一天同代號），不寫死。
+PX_SYM = {"px": "QCOM", "pe_own": "QCOM", "pe_mtk": "2454.TW", "pe_arm": "ARM", "pe_nxpi": "NXPI", "pe_avgo": "AVGO", "pe_amd": "AMD"}
+ROOT = os.path.dirname(HERE)
+
+
+def _weekly_px(rows):
+    by = {r["name"]: r for r in rows}
+    d0 = by["px"]["date"]
+    lat = os.environ.get("WEEKLY_PX_FILE", os.path.join(ROOT, "markets", "prices", "closes_latest.csv"))
+    if not os.path.exists(lat):
+        return rows
+    L = {r["symbol"]: (float(r["close"]), r["date"]) for r in csv.DictReader(open(lat, encoding="utf-8"))}
+    if L.get("QCOM", (0, d0))[1] <= d0:
+        return rows
+    ref_f = os.path.join(ROOT, by["px"]["source"].split("（")[0])
+    R = {r["symbol"]: float(r["close"]) for r in csv.DictReader(open(ref_f, encoding="utf-8-sig")) if r["date"] == d0}
+    sp = os.path.join(ROOT, "markets", "prices", "splits_since_anchor.csv")
+    splits = {r["symbol"] for r in csv.DictReader(open(sp, encoding="utf-8"))} if os.path.exists(sp) else set()
+    for k, sym in PX_SYM.items():
+        if sym in splits:
+            raise RuntimeError(f"{sym} 在錨點日後有股票分割，需人工處理（tools/weekly_px/README.md「股票分割」）")
+        if sym not in L or sym not in R:
+            raise RuntimeError(f"每週換價：{sym} 缺最新收盤或 {d0} 收盤（{lat}、{ref_f}）")
+        c, d = L[sym]
+        r = by[k]
+        v0 = float(r["value"])
+        r["value"] = repr(c if k == "px" else v0 * c / R[sym])
+        r["date"] = d
+        r["source"] = f"{r['source']}〔每週換價：換至 {d} 收盤 {c:g}（{d0} 收盤 {R[sym]:g}{'' if k == 'px' else f'；原值 {v0:g} × 收盤比'}）〕"
+        if k == "px":
+            r["note_zh"] = r["note_zh"].replace(d0, d)
+    return rows
+
+
 def load_inputs(path=None):
     rows = list(csv.DictReader(open(path or os.path.join(HERE, "data", "inputs", "in.csv"), encoding="utf-8")))
-    return rows
+    return _weekly_px(rows) if path is None else rows
 
 
 def load_facts(path=None):

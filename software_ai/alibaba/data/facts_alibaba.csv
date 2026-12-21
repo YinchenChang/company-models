@@ -322,7 +322,7 @@ AI 實驗室與應用（通義千問模型、千問 App、QwenWork）,4435,百�
 自由現金流,156210,百萬人民幣,FY2024,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465925049400/tm2515233d1_ex99-1.htm）,2026-12-21,Verified,
 自由現金流,73870,百萬人民幣,FY2025,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm）,2026-12-21,Verified,
 自由現金流,-46609,百萬人民幣,FY2026,US GAAP 合併,阿里巴巴年度業績公告（https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm）,2026-12-21,Verified,
-股價（9988.HK 收盤，港元）,81.45,港元,2026-12-18,收盤（Yahoo Finance 日線，未還原股利）,markets/invest_map/data/closes_extra_20261221_b1.csv（Yahoo Finance 日線收盤 9988.HK，交易所當地日期）,2026-12-21,Verified,
+股價（9988.HK 收盤，港元）,81.45,港元,2026-12-18,收盤（Yahoo Finance 日線，未還原股利）,software_ai/data/px/closes_20261218.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b1.csv 9988.HK 2026-12-18 列 81.449997，取至港股跳動單位 0.05；2026-12-21 阿里巴巴模型接上每週換價補列））,2026-12-21,Verified,
 ADS 收盤（BABA，美元；1 ADS＝8 股）,83.639999,美元,2026-12-18,收盤；對照港股（ADS ÷ 8 x 美元兌港元）,software_ai/data/px/closes_20261218.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；tools/px_closes/fetch_closes.py 於 GitHub Actions 執行，run 50521384261；2026-12-19 為軟體地圖新增四檔補列））,2026-12-21,Verified,
 港元兌人民幣（1 人民幣折合港元）,1.1683767821988904,港元/人民幣,2026-12-18,美元兌港元 7.83420 ÷ 美元兌人民幣 6.7052（同日 Yahoo 收盤交叉）,software_ai/data/px/closes_20261218.csv,2026-12-21,Derived,
 人民幣兌美元（1 美元折合人民幣）,6.7052,人民幣/US$,2026-12-18,收盤（Yahoo Finance 日線）,software_ai/data/px/closes_20261218.csv（Yahoo Finance 日線收盤（未還原股利、交易所當地日期；software_ai/data/tools/weekly/new_px_date.py 於 GitHub Actions 執行，run 50450646562））,2026-12-21,Verified,
