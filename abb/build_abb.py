@@ -1,4 +1,4 @@
-# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.4（v0.1.4＝改讀 Wattonomics v0.4.1〔Oracle 寫回值換新，市場值變動 0.05% 以內〕；v0.1.3＝改讀 Wattonomics v0.4.0〔2029、2030 年新增 GW 扣政治與融資折減〕；v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
+# ABB（ABBN；SIX 瑞士證交所，股價 CHF；財報 USD）個股模型 v0.1.5（v0.1.5＝12 個月內股利改扣最近一次已發放年度股利 CHF 0.94〔規格 §3a；Gemini G-A01R2〕；v0.1.4＝改讀 Wattonomics v0.4.1〔Oracle 寫回值換新，市場值變動 0.05% 以內〕；v0.1.3＝改讀 Wattonomics v0.4.0〔2029、2030 年新增 GW 扣政治與融資折減〕；v0.1.2＝改讀 Wattonomics v0.3.9、租賃與非控制權益改 Q3 2026 資產負債表；v0.1.1＝工作單 px1120 換價；v0.1.0 新增五家工作單，2026-11-17；AI 供應鏈 Project：電源與散熱）
 # 用法：python3 abb/build_abb.py raw.xlsx ；再以 LibreOffice headless 重算。金額：十億美元（US$B）；股數：十億股；EPS：美元；股價：瑞士法郎（CHF）。
 # 結構：README、In、Hist、Q、Wat、PL、DCF、Val、RevDCF、Sens、Recon、Coord、Sources。
 # 資料口徑：公司原文＝ABB Q4 2025 financial information、Q3 2026 新聞稿（2026-10-20；Nasdaq／EQS 附件）；Yahoo 只作交叉核對，差異列 Recon。
@@ -15,7 +15,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD  # noqa: E402
 
-VER, BUILD_DATE, PX_DATE = "v0.1.4", "2026-12-19", "2026-11-20"
+VER, BUILD_DATE, PX_DATE = "v0.1.5", "2026-12-21", "2026-11-20"
 FX_DATE, PEER_QDATE = "2026-11-13", "2026-11-17"   # 匯率固定（預測用，不換）；同業前瞻 P/E 的報價日
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 SUB = PatternFill("solid", fgColor="EDEDED")
@@ -186,7 +186,7 @@ P = dict(date="2026-12-31", ccy="US$", amt="US$B", shu="十億股",
          stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src="ABB Q3 2026 新聞稿資產負債表（2026-09-30）",
                    frac=("=(DATE(2026,12,31)-DATE(2026,9,30))/365", "Derived", "＝(2026-12-31 − 2026-09-30) ÷ 365", "stub FCFF 用 Q 頁 Q4 模型數"),
                    div=(0.0, "Assumed", "Q4 無已宣告股利；買回以每股價值中性處理，不調整現金與股數", "—")),
-         dps=(0.0, "Assumed", "ABB 年度股利 2026-03 已付；評價日（2026-12-31）到 2027-12-31 的股利（約 0.9 瑞士法郎）未扣除，列 README 待判斷", "—"))
+         dps=("=0.94/fx", "Verified", "最近一次已發放年度股利：2026 年股東會（2026-03）核准每股 CHF 0.94，2026-03-25 起發放（ABB 新聞稿 new.abb.com/news/detail/134229）；依個股 DCF 標準規格 §3a，dps_tgt＝最近一次已發放的年度股利，換成美元＝0.94 ÷ fx", "v0.1.5 起扣除（v0.1.4 以前為 0，未扣）；2027 年實際配息待 2027-03 股東會"))
 dcf_rows = FD.in_rows(P)
 LOHI = {"inv_v": (3.5, 5.4), "mi_v": (0.483, 3.0)}   # v0.1.2 起基準＝0.483（公司 2026-09-30），低值同基準   # Robotics 價值 35／54 億美元（35＝交易失敗且保留事業價值打折）；非控制權益：Yahoo 2026-09 帳面 0.483／ABB India 市價假設 3.0（Assumed）
 sec("G. 折現率與無槓桿自由現金流（標準版 DCF；tools/fcff_dcf.py；評價日 2026-12-31）")

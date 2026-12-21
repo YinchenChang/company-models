@@ -170,7 +170,7 @@ inp("tp_wC", "目標價情境權重 C", "%", None, 0.2, None, "Assumed", "Andy �
 sec("I. 價格與估值")
 inp("px", "股價（2026-11-20 收盤）", "US$", None, 99.86, None, "Verified", "工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（CRDO；本公司、同業統一同日；markets/invest_map/data/closes_20261109_20261120.csv）", "v0.3.7 為 2026-11-13 收盤 131.51；v0.3.6 為 2026-11-05 收盤 112.33；原 v0.3.4：136.5（2026-11-04 收盤）；v0.3.3 為 2026-10-23 收盤 147.29（stockanalysis、CoinMarketCap）")
 inp("px_hi", "52 週高點", "US$", None, 308.67, None, "Interested-party", SA + "：52 週區間 86.49–308.67", TK + "：2026-06-22 收盤 302.52")
-inp("sh_out", "流通股數（2026-10）", "十億股", None, 0.18795, None, "Interested-party", SA + "：187.95 百萬股", K10 + "：186,477,898 股（2026-06-08，公司）")
+inp("sh_out", "流通股數（2026-11-24，10-Q 封面）", "十億股", None, 0.189092, None, "Verified", "Credo 10-Q（季度結束 2026-10-31）封面：189,091,968 股普通股（ordinary shares，2026-11-24；Gemini G-A01R2 crdo-01）", SA + "：187.95 百萬股（2026-10，資料商；v0.4.0 以前用此值）")
 
 import re
 NAMES = {PR4: "公司 4Q26 新聞稿", PR1: "公司 1Q27 新聞稿", PR2: "公司 2Q27 新聞稿", Q10: "公司 2Q27 10-Q", WS247: "24/7 Wall St.", QTR: "Quartr", K10: "公司 FY2026 10-K", LDS: "Let's Data Science", TIG: "老虎證券新聞", ZAC: "Zacks 轉載",
@@ -1185,6 +1185,7 @@ def _g867(wb):
     return n
 print("g867:", _g867(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="評價股數基礎改用 10-Q 封面流通股 189,091,968 股（2026-11-24；原為資料商 2026-10 的 187.95 百萬；Gemini G-A01R2 crdo-01）", short="流通股改用 10-Q 封面 2026-11-24 股數"))  # v0.4.1
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass
