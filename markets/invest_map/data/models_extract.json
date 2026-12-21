@@ -14057,7 +14057,7 @@
    "value": 510,
    "cell": "Val!C37",
    "file": "zhipu/dist/20261213_智譜個股模型_v0_1_9.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-18"
   },
   "cash": {
    "basis": "現金流",
@@ -14236,32 +14236,32 @@
   "v2": true,
   "ipo": false,
   "tp": {
-   "value": 76.4210226481937,
+   "value": 93.0474388227658,
    "cell": "Val!C10",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "tp_dcf": {
-   "value": 49.5452654062809,
+   "value": 49.5338410324209,
    "cell": "Val!C7",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "tp_comp": {
-   "value": 103.296779890107,
+   "value": 136.561036613111,
    "cell": "Val!C9",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "tp_comp_adj": {
-   "value": 103.296779890107,
+   "value": 136.561036613111,
    "cell": "Val!C9",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "tp_comp_main": {
-   "value": 142.821602796346,
+   "value": 190.441925982658,
    "cell": "Val!C8",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "dcf_A": {
-   "value": 122.101593608865,
+   "value": 122.069414159823,
    "cell": "Val!C158",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
@@ -14271,25 +14271,25 @@
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "up": {
-   "value": -0.140467634144711,
+   "value": -0.399964953746563,
    "cell": "Val!C12",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "up_comp": {
-   "value": 0.606361520597745,
+   "value": 0.228102904404063,
    "cell": "Val!C13",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "rec": {
-   "value": "中立",
+   "value": "放空",
    "cell": "Val!C15",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx"
   },
   "model_px": {
-   "value": 88.91,
+   "value": 155.070007,
    "cell": "Val!C46",
    "file": "anthropic/dist/20261213_Anthropic收支模型_v0_2_6.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-18"
   },
   "tp_comp_role": "相對倍數調整後，進加權（未調整值見 tp_comp_main，不進加權）"
  }

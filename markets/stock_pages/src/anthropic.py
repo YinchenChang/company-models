@@ -33,8 +33,13 @@ tpS = row("表2", "情境目標價", "Val", V("情境目標價＝"), "CDE", SC);
 cmpS = row("表2", "調整後同業比較每股", "Val", V("調整後 Comparable 每股"), "CDE", SC); adjS = row("表2", "調整係數", "Val", V("調整係數＝"), "CDE", SC)
 evS = row("表2", "企業價值", "Val", V("企業價值 EV"), "CDE", SC); tvS = row("表2", "終值占企業價值", "Val", V("終值占 EV（"), "CDE", SC); ntmS = row("表2", "未來 12 個月營收總額", "Val", V("NTM 營收總額"), "CDE", SC)
 relS = [calc("表2", f"情境目標價相對現價 {s}", U(v), "情境目標價 ÷ 現價 − 1") for s, v in zip(SC, tpS)]
-up_buy = calc("圖3", "升到買進所需的目標價", px * 1.25, "現價 × 1.25"); dn_short = calc("圖3", "降到放空的目標價", px * 0.75, "現價 × 0.75")
-need_up = calc("圖3", "升到買進所需變動", up_buy / tp - 1, "現價 × 1.25 ÷ 加權目標價 − 1"); need_dn = calc("圖3", "降到放空所需變動", dn_short / tp - 1, "現價 × 0.75 ÷ 加權目標價 − 1")
+# 評等邊界依目前評等取上下相鄰的門檻（2026-12-21：每週換價後評等會變，原本寫死買進／放空）
+_B = [(-0.5, "強力放空", "放空"), (-0.25, "放空", "中立"), (0.25, "中立", "買進"), (0.5, "買進", "強力買進")]
+_hi = next(((b, x) for b, _, x in _B if b >= up), None); _lo = next(((b, x) for b, x, _ in reversed(_B) if b < up), None)
+assert _hi and _lo, "評等在最高或最低級時，邊界文字要改寫"
+up_nm, dn_nm = _hi[1], _lo[1]
+up_buy = calc("圖3", f"升到{up_nm}所需的目標價", px * (1 + _hi[0]), f"現價 × {1 + _hi[0]}"); dn_short = calc("圖3", f"降到{dn_nm}的目標價", px * (1 + _lo[0]), f"現價 × {1 + _lo[0]}")
+need_up = calc("圖3", f"升到{up_nm}所需變動", up_buy / tp - 1, "門檻目標價 ÷ 加權目標價 − 1"); need_dn = calc("圖3", f"降到{dn_nm}所需變動", dn_short / tp - 1, "門檻目標價 ÷ 加權目標價 − 1")
 
 # 敏感度（Val 第 7 節）
 j0, j1 = V("案例", exact=True), V("Sens 快照的基準加權目標價")
@@ -103,7 +108,7 @@ c0 = card("c0", "圖 1｜本頁最重要的一張", "現在的股價，相當於
           f"每個情境的目標價＝該情境的現金流折現與調整後同業比較各半。長條顏色＝該數字對現價的評等（相對 {px_date} 收盤 {fmt(px, 2)} {UN}）。保守情境另外假設 2026 年第四季營收停在較低的讀法。",
           "Val 情境目標價列、結論各列。")
 c1 = card("c1", "圖 1b", "量變了、關鍵假設換掉，評等會變嗎？",
-          f"<b>會，而且兩頭都翻。</b>模型目標價 {fmt(tp, 0)} {UN}（{spct(up)}，{rate}）是三個情境的加權；量（API 任務數成長）取高端是 {fmt(tpS[0], 0)}（{c_rate[1]}），取低端是 {fmt(tpS[2], 0)}（{c_rate[2]}）。只看現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）。「中立」是很寬的兩端平均出來的。",
+          f"<b>會，而且兩頭都翻。</b>模型目標價 {fmt(tp, 0)} {UN}（{spct(up)}，{rate}）是三個情境的加權；量（API 任務數成長）取高端是 {fmt(tpS[0], 0)}（{c_rate[1]}），取低端是 {fmt(tpS[2], 0)}（{c_rate[2]}）。只看現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）。「{rate}」是很寬的兩端平均出來的。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 0)}"), ml=320)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 1), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
           f"長條顏色＝該讀法的評等（相對 {px_date} 收盤 {fmt(px, 2)} {UN}）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。這一檔的「量」是 API 任務數（token 需求）的成長：樂觀情境取高端；保守情境取低端，並假設 2026 年第四季營收停在第三季水準。算力供給（合約）三個情境相同。",
@@ -121,7 +126,7 @@ sec1 = sec("s1", "1　命題與核心問題", intro) + c0 + c1 + t1
 # ───────── 2 估值 ─────────
 four = [("現金流折現", tp_dcf), ("同業比較（調整後）", tp_cmp), ("加權（主要目標價）", tp), ("同業比較（未調整，市場常用）", tp_raw)]
 c2 = card("c2", "圖 2", "四個目標價對現價，各在哪裡？",
-          f"現金流折現 {fmt(tp_dcf, 0)}、同業比較（調整後）{fmt(tp_cmp, 0)}，各半得 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>。不打折的同業比較是 {fmt(tp_raw, 0)} {UN}（{spct(U(tp_raw), 0)}）：市場若照軟體同業的營收倍數給價，現價還有空間；照現金流算，現價太高。",
+          f"現金流折現 {fmt(tp_dcf, 0)}、同業比較（調整後）{fmt(tp_cmp, 0)}，各半得 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>。不打折的同業比較是 {fmt(tp_raw, 0)} {UN}（{spct(U(tp_raw), 0)}）：市場若照軟體同業的營收倍數給價，現價{"還有空間" if tp_raw > px else "也偏高"}；照現金流算，現價太高。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(px, f"現價 {fmt(px, 0)}"), ml=260),
           f"現金流折現：折現率 {pct(wacc, 1)}；營業利益用現金口徑（算力成本＝合約實付）。同業比較：五家軟體同業的企業價值 ÷ 未來 12 個月營收中位數 {fmt(mult, 1)} 倍；「調整後」再乘上 Anthropic 2030 年自由現金流率 ÷ 同業中位數 {pct(peer_fcf, 0)}（上限 1；基準情境 {fmt(adjS[1], 2)}）。兩個方法各 50%、同業名單與打折方式都是判斷。模型沒有市場共識目標價可對照。上市發行價區間中點 {fmt(ipo_mid, 0)} {UN}。",
           "Val 結論、第 1a、5 節。")
@@ -136,7 +141,7 @@ sec2 = sec("s2", "2　估值", "四個目標價對現價。") + c2 + t2
 f2 = lambda x: spct(x[2]) if abs(x[1]) < 1e-9 else spct(x[1]) if abs(x[2]) < 1e-9 else "／".join(spct(v) for v in x[1:])
 cross_txt = ("單項就會過線的：" + "、".join(f"{x[0]}（{f2(x)}）" for x in cross) + "。") if cross else "表上的單項沒有一項單獨過線。"
 c3 = card("c3", "圖 3", "哪幾項最能推動目標價？",
-          f"影響最大的是{nz[0][0]}（{f2(nz[0])}），其次{nz[1][0]}（{f2(nz[1])}）、{nz[2][0]}（{f2(nz[2])}）。評等邊界：往上到買進要 {fmt(up_buy, 0)} {UN}（目標價多 {pct(need_up, 1)}）；往下到放空是 {fmt(dn_short, 0)} {UN}（少 {pct(-need_dn, 1)}）。{cross_txt}比這些單項大得多的是情境本身（圖 1）。",
+          f"影響最大的是{nz[0][0]}（{f2(nz[0])}），其次{nz[1][0]}（{f2(nz[1])}）、{nz[2][0]}（{f2(nz[2])}）。評等邊界：往上到{up_nm}要 {fmt(up_buy, 0)} {UN}（目標價多 {pct(need_up, 1)}）；往下到{dn_nm}是 {fmt(dn_short, 0)} {UN}（少 {pct(-need_dn, 1)}）。{cross_txt}比這些單項大得多的是情境本身（圖 1）。",
           tornado(nz[:10]),
           f"每一列是模型換掉該項輸入後整本重算的加權目標價相對基準的變動；共 {len(tv)} 項，圖上是有變動的前 {min(10, len(nz))} 項。括號內依序是低值／高值設定的結果，不代表目標價的低與高；只有單邊設定的項目只列一個數。這張表沒有包含「量」（API 任務數）：量的影響在三個情境裡。",
           "Val 第 7 節敏感度表。")
@@ -147,9 +152,13 @@ R = lambda lab: f"B{r('RevDCF', lab)}"
 ev_x = N("表4", "所需企業價值 ÷ 模型", "RevDCF", R("EV 需為模型的倍數")); i_w = N("表4", "現價隱含的折現率", "RevDCF", R("現價隱含的 WACC")); i_s = N("表4", "現價隱含的營收倍數", "RevDCF", R("現價隱含的營收倍數（模型＝1）"))
 i_rev = N("表4", "現價隱含的 2030 營收淨額", "RevDCF", R("現價隱含的 2030 營收淨額")); m_rev = N("表4", "模型 2030 營收淨額", "RevDCF", R("模型：2030 營收淨額")); i_m = N("表4", "現價隱含的終值期營業利益率", "RevDCF", R("現價隱含的終值期營業利益率"))
 m_m = N("表4", "模型 2033 年營業利益率", "RevDCF", R("模型：2033 年營業利益率")); i_mult = N("表4", "現價隱含的營收倍數（企業價值 ÷ 未來 12 個月營收）", "RevDCF", R("現價隱含的 EV／未來 12 個月營收倍數")); a_mult = N("表4", "模型調整後倍數", "RevDCF", R("模型：調整後倍數"))
+# 反向 DCF 是否有解（2026-12-21）：折現率停在搜尋下界、或利益率超過 100%，都不能當成「要變成多少」印出
+w_ok = i_w - N("表4", "折現率搜尋下界", "RevDCF", f"B{r('RevDCF', '次', exact=True) + 1}") > 1e-6; m_ok = i_m <= 1
+t_m = f"2033 年營業利益率由 {pct(m_m, 0)} 升到 {pct(i_m, 0)}" + ("" if m_ok else "（超過 100%，不可能）")
+t_w = f"折現率由 {pct(wacc, 1)} 降到 {pct(i_w, 1)}" if w_ok else f"折現率降到 {pct(i_w, 1)}（接近永續成長率）仍撐不起，這一項無解"
 t4 = card("t4", "表 4", "股價要成立，哪一項要變成多少？",
-          f"照現金流折現，現價隱含的企業價值是基準情境的 <b>{fmt(ev_x, 1)} 倍</b>。三選一：2027–2033 年營收是模型的 {fmt(i_s, 1)} 倍（2030 年營收淨額 {fmt(i_rev, 0)} 對 {fmt(m_rev, 0)} {MU}），或 2033 年營業利益率由 {pct(m_m, 0)} 升到 {pct(i_m, 0)}，或折現率由 {pct(wacc, 1)} 降到 {pct(i_w, 1)}。照同業比較則相反：現價只要 {fmt(i_mult, 1)} 倍營收，低於模型打折後的 {fmt(a_mult, 1)} 倍。",
-          table(["一次只動一項", "模型基準", "現價隱含"], [["2027–2033 年營收規模", "1 倍", f"{fmt(i_s, 2)} 倍"], ["2033 年營業利益率", pct(m_m, 1), pct(i_m, 1)], ["折現率", pct(wacc, 1), pct(i_w, 1)], ["企業價值 ÷ 未來 12 個月營收", f"{fmt(a_mult, 1)} 倍（打折後）", f"{fmt(i_mult, 1)} 倍"]]),
+          f"照現金流折現，現價隱含的企業價值是基準情境的 <b>{fmt(ev_x, 1)} 倍</b>。三選一：2027–2033 年營收是模型的 {fmt(i_s, 1)} 倍（2030 年營收淨額 {fmt(i_rev, 0)} 對 {fmt(m_rev, 0)} {MU}），或{t_m}，或{t_w}。照同業比較：現價要 {fmt(i_mult, 1)} 倍營收，{"低於" if i_mult < a_mult else "略高於" if i_mult < a_mult * 1.1 else "高於"}模型打折後的 {fmt(a_mult, 1)} 倍。",
+          table(["一次只動一項", "模型基準", "現價隱含"], [["2027–2033 年營收規模", "1 倍", f"{fmt(i_s, 2)} 倍"], ["2033 年營業利益率", pct(m_m, 1), pct(i_m, 1) + ("" if m_ok else "（不可能）")], ["折現率", pct(wacc, 1), pct(i_w, 1) if w_ok else "無解"], ["企業價值 ÷ 未來 12 個月營收", f"{fmt(a_mult, 1)} 倍（打折後）", f"{fmt(i_mult, 1)} 倍"]]),
           "前三列只看現金流折現、只看基準情境；第四列只看同業比較。反解值不是評等門檻。", "RevDCF 各節。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
@@ -213,19 +222,19 @@ sec8 = sec("s8", "8　對帳") + t6
 
 # ───────── 9 資料狀態 ─────────
 je = r("Checks", "CHK_Errors", exact=True); nerr = N("表7", "檢查頁錯誤數", "Checks", f"C{je}"); nwarn = N("表7", "檢查頁提示數", "Checks", f"C{r('Checks', 'CHK_Warnings', exact=True)}")
-px2, px2_date = latest_px(P, "ANTH")
+px2, px2_date = latest_px(P, "ANT")
 t7 = tcard("t7", "表 7", "模型自己的檢查都通過嗎？這份資料多新？",
-           f"模型版本 {ver}（2026-12-13）；檢查頁錯誤 {fmt(nerr, 0)} 項、提示 {fmt(nwarn, 0)} 項。<b>股價是 {px_date} 的 {fmt(px, 2)} {UN}</b>；每週換價的價格檔裡沒有這一檔，本頁沒有更新的股價。",
-           table(["項目", "狀態"], [["模型版本", ver], ["檢查頁", f"錯誤 {fmt(nerr, 0)}／提示 {fmt(nwarn, 0)}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["最新收盤", "價格檔沒有這一檔"], ["資料中心層快照", esc(wt_ver)], ["實績", "到 2026 年前九月"]]),
+           f"模型版本 {ver}（2026-12-13）；檢查頁錯誤 {fmt(nerr, 0)} 項、提示 {fmt(nwarn, 0)} 項。<b>股價是 {px_date} 的 {fmt(px, 2)} {UN}</b>；2026-12-21 起接入每週換價。",
+           table(["項目", "狀態"], [["模型版本", ver], ["檢查頁", f"錯誤 {fmt(nerr, 0)}／提示 {fmt(nwarn, 0)}"], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["最新收盤（價格檔）", f"{px2_date} {fmt(px2, 2)} {UN}"], ["資料中心層快照", esc(wt_ver)], ["實績", "到 2026 年前九月"]]),
            "提示（WARN）不計入錯誤數。", "Checks；Val；Coord；markets/prices/closes_latest.csv。")
-assert px2 is None
+assert px2 is not None, "價格檔沒有 ANT"
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
-    f"<b>評等邊界</b>：往上到買進要 {fmt(up_buy, 0)} {UN}（目標價多 {pct(need_up, 1)}）；往下到放空是 {fmt(dn_short, 0)} {UN}（少 {pct(-need_dn, 1)}）。{cross_txt}",
+    f"<b>評等邊界</b>：往上到{up_nm}要 {fmt(up_buy, 0)} {UN}（目標價多 {pct(need_up, 1)}）；往下到{dn_nm}是 {fmt(dn_short, 0)} {UN}（少 {pct(-need_dn, 1)}）。{cross_txt}",
     f"<b>量（API 任務數成長）</b>：走樂觀情境是 {fmt(tpS[0], 0)} {UN}（{c_rate[1]}），走保守情境是 {fmt(tpS[2], 0)}（{c_rate[2]}）。最直接的訊號是每季營收：2027 年基準 {fmt(gross[2], 0)} {MU}。",
     f"<b>市場用哪種算法</b>：照軟體同業的營收倍數不打折是 {fmt(tp_raw, 0)} {UN}；只照現金流是 {fmt(tp_dcf, 0)}。",
     "<b>每季可觀察</b>：季報營收與年化營收、雲端平台抽成、算力合約的新簽與付款時程、自由現金流。"])
 pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
-    f"<b>股價。</b>模型用 {px_date} 的 {fmt(px, 2)} {UN}，價格檔沒有這一檔。預設：下次更新時補上股價來源。",
+    f"<b>股價。</b>模型用 {px_date} 的 {fmt(px, 2)} {UN}；2026-12-21 起接入每週換價，現價與五家同業股價每週更新、目標價跟著重算。",
     f"<b>2026 年營收。</b>模型比里程碑推估低 {pct(-msd, 0)}；第四季實績出來後可對準。預設：等年報。",
     f"<b>同業比較怎麼打折。</b>依 2030 年自由現金流率對同業打折是判斷題，尚未決定；不打折的話加權目標價是 {fmt(c_raw, 0)} {UN}。預設：維持。",
     "<b>量的對照。</b>Wattonomics v0.4.0 的新 GW 已出來（2026-12-16），但這個模型還沒重讀，協調頁仍是舊快照；待模型更新時對準。"], cls="pend")
@@ -240,8 +249,8 @@ sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 banner = (f"<p>Anthropic 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 0)} {UN}（{spct(up)}）</b>，{rate}。但量一換就翻：API 需求取高端 {fmt(tpS[0], 0)}（{c_rate[1]}）、取低端 {fmt(tpS[2], 0)}（{c_rate[2]}）。"
           f"基準情境營收 {YX} 年起付得起全成本，模型期間內不需再募資。</p>")
 assert textlen(banner) <= 200, textlen(banner)
-obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}。往上到買進要 {fmt(up_buy, 0)}（多 {pct(need_up, 0)}），往下到放空是 {fmt(dn_short, 0)}（少 {pct(-need_dn, 0)}）。",
-       f"<b>為什麼中立：現價落在基準與樂觀情境之間。</b>樂觀 {fmt(tpS[0], 0)}（{c_rate[1]}）、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}（{c_rate[2]}）；三個情境主要差在 API 需求成長，量一換評等就翻。",
+obs = [f"<b>評等：{rate}。</b>加權目標價 {fmt(tp, 0)} {UN}，相對現價 {spct(up)}。往上到{up_nm}要 {fmt(up_buy, 0)}（多 {pct(need_up, 0)}），往下到{dn_nm}是 {fmt(dn_short, 0)}（少 {pct(-need_dn, 0)}）。",
+       f"<b>為什麼是{rate}：現價落在基準與樂觀情境之間。</b>樂觀 {fmt(tpS[0], 0)}（{c_rate[1]}）、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}（{c_rate[2]}）；三個情境主要差在 API 需求成長，量一換評等就翻。",
        f"<b>方法也差很多。</b>現金流折現 {fmt(tp_dcf, 0)}（{c_rate[3]}）、同業比較打折後 {fmt(tp_cmp, 0)}、不打折 {fmt(tp_raw, 0)} {UN}。照現金流折現，營收要是模型的 {fmt(i_s, 1)} 倍股價才成立。",
        f"<b>收支。</b>覆蓋率 2027 年 {fmt(cov[2], 2)} → 2030 年 {fmt(cov[5], 2)} 倍；2027、2028 年共燒 {fmt(-fcf[2] - fcf[3], 0)} {MU}，手上現金夠，最低仍有 {fmt(trough, 0)}。",
        "<b>最需要觀察：</b>每季營收年增率（落在哪個情境的路徑上）；算力合約的實付金額；毛利率。"]
@@ -249,7 +258,7 @@ assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for
 tiles = [("現價（模型用）", fmt(px, 2), UN, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 0), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 0), UN, spct(U(tp_dcf), 0)),
          ("同業比較（調整後）", fmt(tp_cmp, 0), UN, spct(U(tp_cmp), 0)), ("樂觀／保守情境", f"{fmt(tpS[0], 0)}／{fmt(tpS[2], 0)}", UN, "主要差在 API 需求"), ("2030 年覆蓋率", fmt(cov[5], 2), "倍", "營收 ÷ 全成本")]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s7", "7 專屬模組"), ("s8", "8 對帳"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：美元"
+sub = f"個股閱讀頁 v2.2（12-21 接入每週換價後以 12-18 收盤重出；從底層資料重做；這個模型還沒改讀 Wattonomics v0.4.0，頁上數字未反映下修）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：美元"
 foot = (f"資料：{k.wb.rel}（收支模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9).replace("⁠", "").replace("⁡", "")

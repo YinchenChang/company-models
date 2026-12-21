@@ -1,0 +1,53 @@
+# 閱讀頁每週換價（2026-12-21，Andy 要求閱讀頁的現價與上檔空間跟著每週換價更新；常設授權限「價格」）。
+# 三張地圖換價之後執行：AI 算力與實體 AI（physical-px 在 weekly-px 之後跑）、AI 軟體（swai-weekly-px）。
+# 只更新每頁頁首的「最新價格」框（markets/stock_pages/refresh_px.py），內文不動；發布時直接在 gh-pages 現有頁面上換框，
+# 不會把 main 上尚未發布的內文改動帶上網站。沒有變動就不提交、不發布。
+name: stock-pages-px
+on:
+  workflow_run:
+    workflows: [physical-px, swai-weekly-px]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stock-pages-px
+  cancel-in-progress: false
+jobs:
+  px:
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: 換框與核對
+        run: |
+          python3 markets/stock_pages/refresh_px.py
+          python3 markets/stock_pages/refresh_px.py --check
+          python3 markets/stock_pages/check.py
+          n=$(grep -c '模型落後' markets/stock_pages/px_status.csv || true)
+          if [ "$n" -gt 0 ]; then echo "::warning::$n 檔模型沒有跟著最新收盤重算（目標價停在舊價），見 markets/stock_pages/px_status.csv"; fi
+      - name: 推 main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add markets/stock_pages/site markets/stock_pages/px_status.csv
+          git diff --cached --quiet && { echo "無變動"; exit 0; }
+          git commit -q -m "閱讀頁每週換價：最新價格框（markets/stock_pages/refresh_px.py）"
+          for i in 1 2 3; do
+            git fetch -q origin main --depth=50 && git rebase origin/main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 20
+          done
+          exit 1
+      - name: 發布（只換框）
+        run: |
+          git fetch -q origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages --depth=1
+          WT=$(mktemp -d); git worktree add -q --detach "$WT" origin/gh-pages
+          python3 markets/stock_pages/refresh_px.py --dir "$WT/stocks"
+          cd "$WT"; git add stocks
+          git diff --cached --quiet && { echo "無變動，不發布"; exit 0; }
+          git commit -q -m "閱讀頁每週換價（只更新頁首最新價格框）"
+          git push origin HEAD:gh-pages

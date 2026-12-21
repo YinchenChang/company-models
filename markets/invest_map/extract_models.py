@@ -363,6 +363,14 @@ def main():
     # DCF（FCFF）＋同業 EV／NTM 營收，三情境加權）。讀 Val 頁具名範圍（與 Anthropic 同法），走估值 v2 讀法：
     # 中心價＝VAL_TP_W、悲觀情境＝VAL_TP_DCF_C；上檔空間與評等依最新收盤重算（模型日值只作對照）。
     # 取代舊的 MiniMax 反向檢驗折現價值（Valuation V13，v0.2.3 已無值）與智譜「未估值（反向模式）」。
+    def px_day(bk):
+        """模型現價日：讀 Val 頁 A 欄「現價…（YYYY-MM-DD 收盤）」標籤（2026-12-21；原本寫死 2026-11-20，每週換價後日期仍顯示舊日）。"""
+        for (v,) in bk.wb["Val"].iter_rows(min_col=1, max_col=1, values_only=True):
+            m = re.match(r"現價[^（]*（[^）]*?(\d{4}-\d\d-\d\d)[^）]*收盤", str(v or ""))
+            if m:
+                return m.group(1)
+        raise KeyError(f"{bk.rel} Val 頁找不到現價日")
+
     def val_names(bk, px_date):
         def nm(name):
             sh, c = bk.wb.defined_names[name].attr_text.split("!")
@@ -377,7 +385,7 @@ def main():
                 "model_px": dict(nm("VAL_Px"), date=px_date)}
     for tk, folder in (("00100", "minimax"), ("02513", "zhipu")):
         b = Book(dist_xlsx(folder))
-        out[tk] = {"model": b.rel, **val_names(b, "2026-11-20")}   # Val 頁「現價（2026-11-20 收盤）」（px1120）
+        out[tk] = {"model": b.rel, **val_names(b, px_day(b))}   # 現價日讀 Val 頁標籤
 
     # --- 收支關卡：只有損益的半導體模型 ---
     for tk, folder in SEMIS_V2:
@@ -413,7 +421,7 @@ def main():
                                  "tp": nm("VAL_TP_W"), "tp_dcf": nm("VAL_TP_DCF"), "tp_comp": nm("VAL_TP_CompAdj"),
                                  "tp_comp_adj": nm("VAL_TP_CompAdj"), "tp_comp_main": nm("VAL_TP_CompMain"), "dcf_A": nm("VAL_TP_DCF_A"), "dcf_C": nm("VAL_TP_DCF_C"),
                                  "up": nm("VAL_Up_W"), "up_comp": nm("VAL_Up_CompMain"), "rec": nm("VAL_Rating"),
-                                 "model_px": dict(nm("VAL_Px"), date="2026-11-20")})
+                                 "model_px": dict(nm("VAL_Px"), date=px_day(ba))})
         out["Anthropic"]["model_px"]["value"] = out["Anthropic"]["model_px"]["value"]
     # --- v0.6.22：2027 VR200 每 GW 營收校準用（Andy 2026-11-03「該校準，就去校準」）---
     # OpenAI 模型 PxQ 頁口徑一（2026 Q2 年化營收 ÷ Q2 平均上線 GW）：營收、GW（低／基準／高）、
