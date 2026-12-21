@@ -39,21 +39,21 @@ def sens_case(prefix, fig, label):
     return N(fig, label, "Sens", f"C{jj}")
 tp_own = sens_case("同業比較法：改用本公司現價前瞻", "圖1", "同業法改用本公司現價倍數的加權目標價")
 tp_uc = sens_case("ASIC 顆數不乘基準顆數係數", "圖1", "ASIC 顆數不乘 Siliconomics 基準顆數係數的加權目標價")
-tp_altw = sens_case("產業部署 GW 改用另一側讀數", "圖1", "產業部署改讀 Wattonomics 換算值的加權目標價")
+tp_alt3 = sens_case("產業部署 GW 改用另一側讀數，三個情境都乘", "圖1", "三個情境的產業量都乘另一側讀數比值的加權目標價（只供對照）")
 tp_flat = sens_case("2028 年起份額不再增加", "圖1", "2028 年起份額不再增加的加權目標價")
 tp_ems = sens_case("同業比較法：只用美股 EMS", "圖1", "同業只用 Flex、Jabil 的加權目標價")
 tp_lo = sens_case("ASIC 系統與交換器份額（三情境、各年） 全取 in.csv 低值／高值（低）", "圖1", "份額全取低值的加權目標價")
-m.why_noalt = (f"本模型不另做兩讀數並列的目標價；量改讀 Wattonomics 換算值（AI 營收乘讀數比）列為敏感度一案："
-               f"加權目標價 {fmt(tp_altw, 2)} {un}（相對模型 {spct(tp_altw / tp - 1)}，{rating(U(tp_altw))}）")
+cons_x = calc("圖1", "分析師平均目標價 ÷ 2027 年共識 EPS", cons_tp / cons27, "Val 市場共識目標價 ÷ Recon 共識 2027 調整後 EPS")
+peer_x = calc("圖1", "同業中位數 × 相對倍數調整", m.pe_peer * m.rm, "Val 同業前瞻 P/E 中位數 × 相對倍數調整係數")
 props = [["AI 的量（兩個市場）", f"AI 交換器市場 2026 {fmt(swm[0], 0)} → 2027 {fmt(swm[1], 0)} → 2028 {fmt(swm[2], 0)}；ASIC 系統市場 {fmt(asm[0], 0)} → {fmt(asm[1], 0)} → {fmt(asm[2], 0)} 十億美元", "讀 Siliconomics v0.24 基準（ASIC 顆數 2028 年乘 0.653 的基準顆數係數）與網通模型的交換器強度"],
-         ["AI 營收的起點", f"2026 年 AI 約占營收 {pct(ai_sh26, 0)}：Networking 的 85%、Compute & Storage 的 80%", "假設。公司只揭露 Networking、Compute & Storage 與 HPS（設計參與）金額，沒有拆 AI"],
+         ["AI 營收的起點", f"2026 年 AI 約占營收 {pct(ai_sh26, 0)}：Networking 的 85%、Compute & Storage 的 80%", "假設。公司只揭露 Networking、Compute & Storage 與 HPS（設計參與）金額，沒有拆 AI；下限錨點：HPS 前三季約 59 億美元、約占 Networking 71%（10-Q）"],
          ["2026 年份額", f"占 AI 交換器市場 {pct(shsw, 1)}、占 ASIC 系統市場 {pct(shas, 1)}", "由上兩列反推（校準），不是第三方份額"],
          ["2027 年份額變化", f"交換器 ×{fmt(swk[0], 2)}、ASIC 系統 ×{fmt(cpk[0], 2)}：使 2027 年營收 {fmt(rev27, 1)}，約等於公司指引 {fmt(co27, 1)}", "假設（接受指引）。依據：OpenAI 推論系統、AMD Helios 交換器、1.6T 十案，公司說 2027 年下半年明顯高於上半年"],
          ["2028 年以後份額", f"交換器 ×{fmt(swk[1], 2)}、ASIC 系統 ×{fmt(cpk[1], 2)}（2029 年起持平）", "假設。2027 年新案的全年效果；沒有實證"],
          ["利益率", "CCS 分部利益率 2027 9.25%、2029 起 9.0%；ATS 6.7%", "2027 年由公司指引 9.0% 反推；之後守在指引附近是假設"],
          ["估值", f"現價是 2027 年共識每股盈餘的 {fmt(pe_own, 1)} 倍；同業中位數 {fmt(m.pe_peer, 1)} 倍", f"反向現金流折現：現價要折現率 {pct(iw, 1)} 才成立（模型 {pct(wacc_, 1)}）"]]
 sec1 = m.sec1("模型的命題：營收＝AI 交換器＋Networking 其他＋AI 客製 ASIC 運算平台＋儲存＋ATS；兩塊 AI＝上游市場（讀自 Siliconomics 與網通模型）× Celestica 份額。曆年制；金額為美元。", props,
-              f"對上投資主軸：算力硬體多屬「靠出貨量」的段落，方向表偏空；代工毛利薄、前三大客戶占營收約三分之二。Celestica 的差異是設計參與（白牌交換器與客製 ASIC 平台由它設計），不是純組裝。"
+              f"對上投資主軸：算力硬體多屬「靠出貨量」的段落，方向表偏空；代工毛利薄、前三大客戶占營收約三分之二。Celestica 的差異是設計參與（白牌交換器與客製 ASIC 平台由它設計 [Interested-party]），不是純組裝。"
               f"<b>模型接受公司 2027 年指引；分歧在 2028 年：Siliconomics 基準的 ASIC 系統市場 2028 年比 2027 年少 {pct(1 - asm[2] / asm[1], 0)}，基準營收只成長 {spct(g28[1] - 1, 0)}</b>，公司則說 2028 年客戶需求預測明顯高於 2027 年 [Interested-party]。")
 sec2 = m.sec_val(); sec3 = m.sec_sens(); sec4 = m.sec_rev()
 sec5 = m.sec_pl(m.eps_take(), gaap="US GAAP", basis="美國一般公認會計原則（GAAP）稀釋 EPS；圖上的每股盈餘是公司調整後口徑（排除股票薪酬、總報酬交換公允價值、攤銷與重組，與共識同口徑）。2026 年含前三季實績與第四季指引，2027 年起為預估。")
@@ -79,18 +79,16 @@ limits = ["AI 與非 AI 的拆分、2027 年以後的份額路徑都沒有公司
           "2027 年營運資金占用以公司說法反推（營運資金增加約為營收增加的 8%），與實際可能差很多。"]
 pend = m.std_pend()
 pend.insert(0, f"<b>2028 年的量讀 Siliconomics 還是公司。</b>公司說 2028 年客戶需求預測明顯高於 2027 年；Siliconomics 基準的 ASIC 顆數 2028 年乘 0.653。ASIC 顆數不打折時加權目標價 {fmt(tp_uc, 2)} {un}（{spct(U(tp_uc))}，{rating(U(tp_uc))}）。預設：維持 Siliconomics 基準，交上游層級判斷。")
-pend.insert(1, f"<b>同業名單。</b>只用美股 EMS（Flex、Jabil）時 {fmt(tp_ems, 2)} {un}（{spct(U(tp_ems))}，{rating(U(tp_ems))}）；台灣代工倍數較低。預設：維持 5 家（看結果前定好）。")
+pend.insert(1, f"<b>另一側讀數要不要連樂觀情境一起縮放。</b>照兩讀數固定規格，另一側讀數只縮放基準與保守情境的產業量；本公司三個情境的上游市場相同（樂觀情境不是供給側讀數），若樂觀情境也縮放為 {fmt(tp_alt3, 2)} {un}（{spct(U(tp_alt3))}，{rating(U(tp_alt3))}）。預設：照固定規格，交方法線判斷。")
+pend.insert(2, f"<b>同業名單。</b>只用美股 EMS（Flex、Jabil）時 {fmt(tp_ems, 2)} {un}（{spct(U(tp_ems))}，{rating(U(tp_ems))}）；台灣代工倍數較低。預設：維持 5 家（看結果前定好）。")
 sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.24（AI IT 資本支出、TPU 與其他 ASIC 顆數、基準顆數係數）與 AI 網通模型 v0.2.3（交換器強度）")
 banner = m.std_banner("Celestica", f"ASIC 顆數不打折是 {fmt(tp_uc, 0)} {un}（{rating(U(tp_uc))}）。")
 obs = m.std_obs([
     f"<b>2027 年照指引，2028 年是分歧點。</b>基準 AI 營收 2026 {fmt(aiB[0], 1)} → 2027 {fmt(aiB[1], 1)} → 2028 {fmt(aiB[2], 1)} 十億美元；樂觀 2028 {fmt(aiA[2], 1)}、保守 {fmt(aiC[2], 1)}。",
-    f"<b>為什麼模型 {fmt(tp, 0)} 美元遠低於分析師平均目標價 {fmt(cons_tp, 0)}（stockanalysis 2026-12-10）？</b>共識目標價隱含 2028 年以後繼續高成長；模型照 Siliconomics 基準，2028 年 ASIC 系統市場縮小，基準 2028 年調整後每股盈餘只比 2027 年略高，終值占基準企業價值 {pct(tvshB, 0)}。",
+    f"<b>為什麼模型 {fmt(tp, 0)} 美元遠低於分析師平均目標價 {fmt(cons_tp, 0)}（stockanalysis 2026-12-10）？</b>主因是估值水準，不是量：分析師平均目標價約是 2027 年共識每股盈餘的 {fmt(cons_x, 1)} 倍；模型的同業法只用 {fmt(peer_x, 1)} 倍（5 家同業中位數 {fmt(m.pe_peer, 1)} 倍 × 相對倍數調整 {fmt(m.rm, 3)}），現金流折現用折現率 {pct(wacc_, 1)}。量的部分：ASIC 顆數不打折也只到 {fmt(tp_uc, 0)} {un}（{spct(U(tp_uc))}）。",
     f"<b>模型與共識在 2027 年接近。</b>2027 年調整後每股盈餘基準 {fmt(eps27, 2)} {un}，共識約 {fmt(cons27, 2)}。"])
 sec1, banner, obs = m.core(sec1, banner, obs, f"市場用 2027 年每股盈餘約 {fmt(pe_own, 0)} 倍定價，接近代工同業；模型同意 2027 年，但 Siliconomics 的量在 2028 年不再成長，份額再升 [Assumed] 也只撐住營收，所以兩種估值都在現價附近或略低。",
                            "2027 年第一季財報是否維持 400 億美元指引、2028 年客戶需求的具體數字、Siliconomics 2028–2029 年 ASIC 顆數修訂。", "情境差在份額路徑與 CCS 利益率。")
 m.finish("Celestica（CLS）個股閱讀頁", "金額：美元；曆年制", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 p = sys.argv[1]; t = open(p, encoding="utf-8").read()
-for o_ in ("模型把日曆年 2027 年以後標為「對帳中」（上游兩層的量還沒對齊）。", "模型把 2027 年以後標為「對帳中」（上游兩層的量還沒對齊）。"):
-    t = t.replace(o_, "AI 營收讀 Siliconomics 基準（Coord 頁）；Wattonomics 換算值不做並列目標價，只列為敏感度一案（加權目標價 " + fmt(tp_altw, 2) + " " + un + "，" + spct(tp_altw / tp - 1) + "）。")
-assert "對帳中" not in t
 open(p, "w", encoding="utf-8").write(t.replace("個股閱讀頁 v1.0（從底層資料重做）", "個股閱讀頁 v2.0（從底層資料重做）"))

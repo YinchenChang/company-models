@@ -155,6 +155,48 @@
  },
  {
   "page": "Celestica",
+  "fig": "對帳",
+  "label": "另一側讀數加權目標價",
+  "value": 186.780187235067,
+  "source": "Coord!C11"
+ },
+ {
+  "page": "Celestica",
+  "fig": "對帳",
+  "label": "另一側讀數相對現行",
+  "value": -0.12250368900926,
+  "source": "Coord!D11"
+ },
+ {
+  "page": "Celestica",
+  "fig": "對帳",
+  "label": "另一側讀數上檔空間",
+  "value": -0.233879471137386,
+  "source": "Coord!C14"
+ },
+ {
+  "page": "Celestica",
+  "fig": "對帳",
+  "label": "另一側讀數投資建議",
+  "value": "中立",
+  "source": "Coord!C15"
+ },
+ {
+  "page": "Celestica",
+  "fig": "對帳",
+  "label": "另一側讀數 ÷ 現行基準 CY2028",
+  "value": 0.780944475967743,
+  "source": "Coord!D6"
+ },
+ {
+  "page": "Celestica",
+  "fig": "資料狀態",
+  "label": "另一側讀數快照狀態",
+  "value": "CURRENT",
+  "source": "Coord!B16"
+ },
+ {
+  "page": "Celestica",
   "fig": "橫幅",
   "label": "升一級（到買進）的目標價邊界",
   "value": 304.75000375,
@@ -515,7 +557,7 @@
   "fig": "圖1",
   "label": "同業法改用本公司現價倍數的加權目標價",
   "value": 227.445111041487,
-  "source": "Sens!C85"
+  "source": "Sens!C86"
  },
  {
   "page": "Celestica",
@@ -527,9 +569,9 @@
  {
   "page": "Celestica",
   "fig": "圖1",
-  "label": "產業部署改讀 Wattonomics 換算值的加權目標價",
-  "value": 189.848615864055,
-  "source": "Sens!C22"
+  "label": "三個情境的產業量都乘另一側讀數比值的加權目標價（只供對照）",
+  "value": 174.666806092547,
+  "source": "Sens!C23"
  },
  {
   "page": "Celestica",
@@ -543,7 +585,7 @@
   "fig": "圖1",
   "label": "同業只用 Flex、Jabil 的加權目標價",
   "value": 288.690967080843,
-  "source": "Sens!C81"
+  "source": "Sens!C82"
  },
  {
   "page": "Celestica",
@@ -555,58 +597,72 @@
  {
   "page": "Celestica",
   "fig": "圖1",
+  "label": "分析師平均目標價 ÷ 2027 年共識 EPS",
+  "value": 20.246852517985612,
+  "source": "本頁計算：Val 市場共識目標價 ÷ Recon 共識 2027 調整後 EPS"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖1",
+  "label": "同業中位數 × 相對倍數調整",
+  "value": 9.61308783079098,
+  "source": "本頁計算：Val 同業前瞻 P/E 中位數 × 相對倍數調整係數"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖1",
   "label": "營運單項：AI IT 資本支出與 ASIC 系統市場 2027 年起持平在 2026 年（低案）（相對基準）",
   "value": -0.328862447402859,
-  "source": "Sens!B92"
+  "source": "Sens!B93"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "營運單項：AI IT 資本支出與 ASIC 系統市場 2027 年起持平在 2026 年（低案） 的目標價",
   "value": 142.85552675776574,
-  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B92）"
+  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B93）"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "營運單項：ASIC 系統與交換器份額 全取 in.csv 低值（相對基準）",
   "value": -0.251489499512181,
-  "source": "Sens!B94"
+  "source": "Sens!B95"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "營運單項：ASIC 系統與交換器份額 全取 in.csv 低值 的目標價",
   "value": 159.32480818144842,
-  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B94）"
+  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B95）"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
   "value": 0.0498527248724165,
-  "source": "Sens!B110"
+  "source": "Sens!B112"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
   "value": 223.4672511608817,
-  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B110）"
+  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!B112）"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
   "value": -0.0415801625982013,
-  "source": "Sens!C110"
+  "source": "Sens!C112"
  },
  {
   "page": "Celestica",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
   "value": 204.00522992238444,
-  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!C110）"
+  "source": "本頁計算：Val!B56 ×（1 ＋ Sens!C112）"
  },
  {
   "page": "Celestica",
@@ -620,6 +676,13 @@
   "fig": "圖1",
   "label": "模型目標價（三情境加權） 上檔",
   "value": -0.12692450182768045,
+  "source": "本頁計算：目標價 ÷ In!E4 − 1"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖1",
+  "label": "量：改用資料中心層讀數（基準、保守下修） 上檔",
+  "value": -0.2338794711373856,
   "source": "本頁計算：目標價 ÷ In!E4 − 1"
  },
  {
@@ -844,567 +907,574 @@
   "fig": "圖3",
   "label": "同業比較法：只用美股 EMS 低案",
   "value": 0.356274786848637,
-  "source": "Sens!B91"
+  "source": "Sens!B92"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI IT 資本支出與 ASIC 系統市場 2027 年起持平在 2026 年 低案",
   "value": -0.328862447402859,
-  "source": "Sens!B92"
+  "source": "Sens!B93"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 低案",
   "value": -0.273985095978764,
-  "source": "Sens!B93"
+  "source": "Sens!B94"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 高案",
   "value": 0.24419753827883,
-  "source": "Sens!C93"
+  "source": "Sens!C94"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統與交換器份額 全取 in.csv 低值／高值 低案",
   "value": -0.251489499512181,
-  "source": "Sens!B94"
+  "source": "Sens!B95"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統與交換器份額 全取 in.csv 低值／高值 高案",
   "value": 0.189530147349786,
-  "source": "Sens!C94"
+  "source": "Sens!C95"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 顆數不乘基準顆數係數 低案",
   "value": 0.201428150918569,
-  "source": "Sens!B95"
+  "source": "Sens!B96"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖3",
+  "label": "量：改用資料中心層讀數 低案",
+  "value": -0.179412547617527,
+  "source": "Sens!B97"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 低案",
   "value": -0.163805545110205,
-  "source": "Sens!B96"
+  "source": "Sens!B98"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 高案",
   "value": 0.163805545110205,
-  "source": "Sens!C96"
+  "source": "Sens!C98"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "同業比較法：只用台灣伺服器代工 低案",
   "value": -0.126528951039378,
-  "source": "Sens!B97"
+  "source": "Sens!B99"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖3",
+  "label": "量：改用資料中心層讀數 低案",
+  "value": -0.122503689009261,
+  "source": "Sens!B100"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CCS 分部利益率 −1pt／+1pt 低案",
   "value": -0.108231214493739,
-  "source": "Sens!B98"
+  "source": "Sens!B101"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CCS 分部利益率 −1pt／+1pt 高案",
   "value": 0.108231214493739,
-  "source": "Sens!C98"
- },
- {
-  "page": "Celestica",
-  "fig": "圖3",
-  "label": "量：改用資料中心層讀數 低案",
-  "value": -0.108088162168147,
-  "source": "Sens!B99"
+  "source": "Sens!C101"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出與 ASIC 系統市場年增 低／高 低案",
   "value": -0.0975141106377963,
-  "source": "Sens!B100"
+  "source": "Sens!B102"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出與 ASIC 系統市場年增 低／高 高案",
   "value": 0.0814037453986281,
-  "source": "Sens!C100"
+  "source": "Sens!C102"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2028 年起份額不再增加 低案",
   "value": -0.0813346745257835,
-  "source": "Sens!B101"
+  "source": "Sens!B103"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "同業比較法：同業不含 Jabil 低案",
   "value": -0.0707382633627227,
-  "source": "Sens!B102"
+  "source": "Sens!B104"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 低案",
   "value": 0.0699301176561444,
-  "source": "Sens!B103"
+  "source": "Sens!B105"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 高案",
   "value": -0.0532878685663966,
-  "source": "Sens!C103"
+  "source": "Sens!C105"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "同業比較法：改用本公司現價前瞻 P/E 低案",
   "value": 0.0685407742985345,
-  "source": "Sens!B104"
+  "source": "Sens!B106"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI 交換器份額 ×0.85／×1.15 低案",
   "value": -0.0674131961614259,
-  "source": "Sens!B105"
+  "source": "Sens!B107"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI 交換器份額 ×0.85／×1.15 高案",
   "value": 0.0586216626302867,
-  "source": "Sens!C105"
+  "source": "Sens!C107"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2 低案",
   "value": -0.0627118772295032,
-  "source": "Sens!B106"
+  "source": "Sens!B108"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2 高案",
   "value": 0.062711877229503,
-  "source": "Sens!C106"
+  "source": "Sens!C108"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
   "value": 0.0605205708137317,
-  "source": "Sens!B107"
+  "source": "Sens!B109"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
   "value": -0.047643091429914,
-  "source": "Sens!C107"
+  "source": "Sens!C109"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CCS 分部利益率 −0.5pt／+0.5pt 低案",
   "value": -0.0541156072468698,
-  "source": "Sens!B108"
+  "source": "Sens!B110"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "CCS 分部利益率 −0.5pt／+0.5pt 高案",
   "value": 0.0541156072468696,
-  "source": "Sens!C108"
+  "source": "Sens!C110"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "同業比較不加歷史倍數調整 低案",
   "value": 0.0514908325816244,
-  "source": "Sens!B109"
+  "source": "Sens!B111"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
   "value": 0.0498527248724165,
-  "source": "Sens!B110"
+  "source": "Sens!B112"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
   "value": -0.0415801625982013,
-  "source": "Sens!C110"
+  "source": "Sens!C112"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統份額 ×0.85／×1.15 低案",
   "value": -0.049506892251466,
-  "source": "Sens!B111"
+  "source": "Sens!B113"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統份額 ×0.85／×1.15 高案",
   "value": 0.0399564170568469,
-  "source": "Sens!C111"
+  "source": "Sens!C113"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2028 年起資本支出占營收 低／高 低案",
   "value": 0.0149807685433505,
-  "source": "Sens!B112"
+  "source": "Sens!B114"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2028 年起資本支出占營收 低／高 高案",
   "value": -0.0449423056300515,
-  "source": "Sens!C112"
+  "source": "Sens!C114"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統市場 CY2027–CY2029 ×0.8／×1.2 低案",
   "value": -0.0440291162696919,
-  "source": "Sens!B113"
+  "source": "Sens!B115"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ASIC 系統市場 CY2027–CY2029 ×0.8／×1.2 高案",
   "value": 0.0440291162696918,
-  "source": "Sens!C113"
+  "source": "Sens!C115"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 年 Compute & Storage 中 AI 客製 ASIC 運算平台的比 低案",
   "value": -0.0400504588261577,
-  "source": "Sens!B114"
+  "source": "Sens!B116"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 年 Compute & Storage 中 AI 客製 ASIC 運算平台的比 高案",
   "value": 0.0267003058841049,
-  "source": "Sens!C114"
+  "source": "Sens!C116"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "有效稅率 低／高 低案",
   "value": 0.0388580429462926,
-  "source": "Sens!B115"
+  "source": "Sens!B117"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "有效稅率 低／高 高案",
   "value": -0.0388580429462929,
-  "source": "Sens!C115"
+  "source": "Sens!C117"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "永續期 RONIC 高於 WACC 5pt 低案",
   "value": 0.0306473013227899,
-  "source": "Sens!B116"
+  "source": "Sens!B118"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 年 Networking 中 AI 資料中心交換器的比例 低／高 低案",
   "value": -0.026438155125597,
-  "source": "Sens!B117"
+  "source": "Sens!B119"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 年 Networking 中 AI 資料中心交換器的比例 低／高 高案",
   "value": 0.0264381551255968,
-  "source": "Sens!C117"
+  "source": "Sens!C119"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 低案",
   "value": -0.0112982874027429,
-  "source": "Sens!B118"
+  "source": "Sens!B120"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 高案",
   "value": 0.0225965748054855,
-  "source": "Sens!C118"
+  "source": "Sens!C120"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "每年稀釋股數淨減少率 低／高 低案",
   "value": -0.00962314803619468,
-  "source": "Sens!B119"
+  "source": "Sens!B121"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "每年稀釋股數淨減少率 低／高 高案",
   "value": 0.0201375620411166,
-  "source": "Sens!C119"
+  "source": "Sens!C121"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
   "value": 0.0178726029860872,
-  "source": "Sens!B120"
+  "source": "Sens!B122"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
   "value": -0.0178726029860872,
-  "source": "Sens!C120"
+  "source": "Sens!C122"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "淨財務成本 低／高 低案",
   "value": 0.0126022351872213,
-  "source": "Sens!B121"
+  "source": "Sens!B123"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "淨財務成本 低／高 高案",
   "value": -0.0154027318954926,
-  "source": "Sens!C121"
+  "source": "Sens!C123"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ATS 分部利益率 −1pt／+1pt 低案",
   "value": -0.0129256842105966,
-  "source": "Sens!B122"
+  "source": "Sens!B124"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "ATS 分部利益率 −1pt／+1pt 高案",
   "value": 0.0129256842105963,
-  "source": "Sens!C122"
+  "source": "Sens!C124"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "股票薪酬占營收 低／高 低案",
   "value": 0.00646025086641444,
-  "source": "Sens!B123"
+  "source": "Sens!B125"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "股票薪酬占營收 低／高 高案",
   "value": -0.00969037629962177,
-  "source": "Sens!C123"
+  "source": "Sens!C125"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 低案",
   "value": -0.00929061445881962,
-  "source": "Sens!B124"
+  "source": "Sens!B126"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 高案",
   "value": 0.00929061445881962,
-  "source": "Sens!C124"
+  "source": "Sens!C126"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季營收指引中點 低／高 低案",
   "value": -0.00715150993627345,
-  "source": "Sens!B125"
+  "source": "Sens!B127"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季營收指引中點 低／高 高案",
   "value": 0.00715150993627312,
-  "source": "Sens!C125"
+  "source": "Sens!C127"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2027 年資本支出 低／高 低案",
   "value": 0.00487829862270606,
-  "source": "Sens!B126"
+  "source": "Sens!B128"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2027 年資本支出 低／高 高案",
   "value": -0.00487829862270617,
-  "source": "Sens!C126"
+  "source": "Sens!C128"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "AI 營收 2027 年 ×0.9 低案",
   "value": -0.00465630787792348,
-  "source": "Sens!B127"
+  "source": "Sens!B129"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "Networking 非 AI年增 −3pt／+3pt 低案",
   "value": -0.00412402272613521,
-  "source": "Sens!B128"
+  "source": "Sens!B130"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "Networking 非 AI年增 −3pt／+3pt 高案",
   "value": 0.00454277154871918,
-  "source": "Sens!C128"
+  "source": "Sens!C130"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2028 年起 ATS年增 −2pt／+2pt 低案",
   "value": -0.00311620144726976,
-  "source": "Sens!B129"
+  "source": "Sens!B131"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2028 年起 ATS年增 −2pt／+2pt 高案",
   "value": 0.00328764091840483,
-  "source": "Sens!C129"
+  "source": "Sens!C131"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "儲存年增 −3pt／+3pt 低案",
   "value": -0.00281120016885039,
-  "source": "Sens!B130"
+  "source": "Sens!B132"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "儲存年增 −3pt／+3pt 高案",
   "value": 0.0030970799230392,
-  "source": "Sens!C130"
+  "source": "Sens!C132"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季自由現金流 低／高 低案",
   "value": -0.0030395304892723,
-  "source": "Sens!B131"
+  "source": "Sens!B133"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季自由現金流 低／高 高案",
   "value": 0.0021122161027145,
-  "source": "Sens!C131"
+  "source": "Sens!C133"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "每年重組與其他費用 低／高 低案",
   "value": 0.0029451833630405,
-  "source": "Sens!B132"
+  "source": "Sens!B134"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "每年重組與其他費用 低／高 高案",
   "value": -0.00294518336304073,
-  "source": "Sens!C132"
+  "source": "Sens!C134"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
   "value": -0.00279446964222452,
-  "source": "Sens!B133"
+  "source": "Sens!B135"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2027 年 ATS年增 −3pt／+3pt 低案",
   "value": -0.00200021385715199,
-  "source": "Sens!B134"
+  "source": "Sens!B136"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2027 年 ATS年增 −3pt／+3pt 高案",
   "value": 0.00200021385715155,
-  "source": "Sens!C134"
+  "source": "Sens!C136"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "稅前債務成本 kd 低／高 低案",
   "value": 0.00115384923349171,
-  "source": "Sens!B135"
+  "source": "Sens!B137"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "稅前債務成本 kd 低／高 高案",
   "value": -0.0011485599793023,
-  "source": "Sens!C135"
+  "source": "Sens!C137"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "每顆 ASIC 的 IT 資本支出取上游低值 低案",
   "value": 0.0,
-  "source": "Sens!B136"
+  "source": "Sens!B138"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季調整後營業利益率 低／高 低案",
   "value": 0.0,
-  "source": "Sens!B137"
+  "source": "Sens!B139"
  },
  {
   "page": "Celestica",
   "fig": "圖3",
   "label": "2026 第四季調整後營業利益率 低／高 高案",
   "value": 0.0,
-  "source": "Sens!C137"
+  "source": "Sens!C139"
  },
  {
   "page": "Celestica",
@@ -1528,436 +1598,443 @@
  {
   "page": "Celestica",
   "fig": "圖4",
-  "label": "產業部署 GW 改用另一側讀數（Wattonomics 換算；AI 營收 × 讀數比 ÷ 2026 讀數比） 2028 年每股盈餘相對基準",
-  "value": -0.116071551781661,
+  "label": "產業部署 GW 改用另一側讀數（情境 B、C 的產業量 CY2027 起 × 另一側讀數比值；三層協調 C4 規格，＝Coord 頁另一側讀數） 2028 年每股盈餘相對基準",
+  "value": -0.192663954991405,
   "source": "Sens!F22"
+ },
+ {
+  "page": "Celestica",
+  "fig": "圖4",
+  "label": "產業部署 GW 改用另一側讀數，三個情境都乘（情境 A 也縮放；只供對照，不是 C4 規格） 2028 年每股盈餘相對基準",
+  "value": -0.192663954991405,
+  "source": "Sens!F23"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CCS 分部利益率（三情境、各年） −0.5pt／+0.5pt 前者 2028 年每股盈餘相對基準",
   "value": -0.0519107418851436,
-  "source": "Sens!F23"
+  "source": "Sens!F24"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CCS 分部利益率（三情境、各年） −0.5pt／+0.5pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0519107418851432,
-  "source": "Sens!F24"
+  "source": "Sens!F25"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CCS 分部利益率（三情境、各年） −1pt／+1pt 前者 2028 年每股盈餘相對基準",
   "value": -0.103821483770286,
-  "source": "Sens!F25"
+  "source": "Sens!F26"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CCS 分部利益率（三情境、各年） −1pt／+1pt 後者 2028 年每股盈餘相對基準",
   "value": 0.103821483770287,
-  "source": "Sens!F26"
+  "source": "Sens!F27"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "ATS 分部利益率（三情境） −1pt／+1pt 前者 2028 年每股盈餘相對基準",
   "value": -0.0117841106205368,
-  "source": "Sens!F27"
+  "source": "Sens!F28"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "ATS 分部利益率（三情境） −1pt／+1pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0117841106205365,
-  "source": "Sens!F28"
+  "source": "Sens!F29"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "Networking 非 AI年增（三情境） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00279916211266096,
-  "source": "Sens!F29"
+  "source": "Sens!F30"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "Networking 非 AI年增（三情境） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00288189596820776,
-  "source": "Sens!F30"
+  "source": "Sens!F31"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "儲存年增（三情境） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00180612213464493,
-  "source": "Sens!F31"
+  "source": "Sens!F32"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "儲存年增（三情境） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00185847350086643,
-  "source": "Sens!F32"
+  "source": "Sens!F33"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2027 年 ATS年增（三情境） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00215327839520729,
-  "source": "Sens!F33"
+  "source": "Sens!F34"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2027 年 ATS年增（三情境） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00215327839520718,
-  "source": "Sens!F34"
+  "source": "Sens!F35"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2028 年起 ATS年增（三情境） −2pt／+2pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00148968945580374,
-  "source": "Sens!F35"
+  "source": "Sens!F36"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2028 年起 ATS年增（三情境） −2pt／+2pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00148968945580363,
-  "source": "Sens!F36"
+  "source": "Sens!F37"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 年 Networking 中 AI 資料中心交換器的比例 0.75／0.95 前者 2028 年每股盈餘相對基準",
   "value": -0.0286674344380996,
-  "source": "Sens!F37"
+  "source": "Sens!F38"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 年 Networking 中 AI 資料中心交換器的比例 0.75／0.95 後者 2028 年每股盈餘相對基準",
   "value": 0.0286674344380997,
-  "source": "Sens!F38"
+  "source": "Sens!F39"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 年 Compute & Storage 中 AI 客製 ASIC 運算平台的比例 0.65／0.9 前者 2028 年每股盈餘相對基準",
   "value": -0.0433625072131612,
-  "source": "Sens!F39"
+  "source": "Sens!F40"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 年 Compute & Storage 中 AI 客製 ASIC 運算平台的比例 0.65／0.9 後者 2028 年每股盈餘相對基準",
   "value": 0.0289083381421074,
-  "source": "Sens!F40"
+  "source": "Sens!F41"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CY2030–CY2032 AI IT 資本支出與 ASIC 系統市場年增 -0.1／0.15 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F41"
+  "source": "Sens!F42"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "CY2030–CY2032 AI IT 資本支出與 ASIC 系統市場年增 -0.1／0.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F42"
+  "source": "Sens!F43"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季調整後營業利益率 0.085／0.089 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F43"
+  "source": "Sens!F44"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季調整後營業利益率 0.085／0.089 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F44"
+  "source": "Sens!F45"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季營收指引中點 6.275／6.575 前者 2028 年每股盈餘相對基準",
   "value": -0.00742348156478301,
-  "source": "Sens!F45"
+  "source": "Sens!F46"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季營收指引中點 6.275／6.575 後者 2028 年每股盈餘相對基準",
   "value": 0.0074234815647829,
-  "source": "Sens!F46"
+  "source": "Sens!F47"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "股票薪酬占營收 0.0035／0.006 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F47"
+  "source": "Sens!F48"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "股票薪酬占營收 0.0035／0.006 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F48"
+  "source": "Sens!F49"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "每年重組與其他費用 0.0／0.04 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F49"
+  "source": "Sens!F50"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "每年重組與其他費用 0.0／0.04 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F50"
+  "source": "Sens!F51"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "淨財務成本 0.05／0.25 前者 2028 年每股盈餘相對基準",
   "value": 0.025265742449623,
-  "source": "Sens!F51"
+  "source": "Sens!F52"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "淨財務成本 0.05／0.25 後者 2028 年每股盈餘相對基準",
   "value": -0.0308803518828725,
-  "source": "Sens!F52"
+  "source": "Sens!F53"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "有效稅率 0.18／0.24 前者 2028 年每股盈餘相對基準",
   "value": 0.0379746835443038,
-  "source": "Sens!F53"
+  "source": "Sens!F54"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "有效稅率 0.18／0.24 後者 2028 年每股盈餘相對基準",
   "value": -0.0379746835443038,
-  "source": "Sens!F54"
+  "source": "Sens!F55"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "每年稀釋股數淨減少率 -0.01／0.02 前者 2028 年每股盈餘相對基準",
   "value": -0.0197039505930792,
-  "source": "Sens!F55"
+  "source": "Sens!F56"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "每年稀釋股數淨減少率 -0.01／0.02 後者 2028 年每股盈餘相對基準",
   "value": 0.0412328196584757,
-  "source": "Sens!F56"
+  "source": "Sens!F57"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "折舊攤銷占營收 0.009／0.018 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F57"
+  "source": "Sens!F58"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "折舊攤銷占營收 0.009／0.018 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F58"
+  "source": "Sens!F59"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2027 年資本支出 1.5／2.0 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F59"
+  "source": "Sens!F60"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2027 年資本支出 1.5／2.0 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F60"
+  "source": "Sens!F61"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2028 年起資本支出占營收 0.015／0.035 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F61"
+  "source": "Sens!F62"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2028 年起資本支出占營收 0.015／0.035 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F62"
+  "source": "Sens!F63"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "營運資金增加 ÷ 營收增加 0.04／0.12 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F63"
+  "source": "Sens!F64"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "營運資金增加 ÷ 營收增加 0.04／0.12 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F64"
+  "source": "Sens!F65"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季自由現金流 -0.1／0.15 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F65"
+  "source": "Sens!F66"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "2026 第四季自由現金流 -0.1／0.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F66"
+  "source": "Sens!F67"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "稅前債務成本 kd 0.045／0.065 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F67"
+  "source": "Sens!F68"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "稅前債務成本 kd 0.045／0.065 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F68"
+  "source": "Sens!F69"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "折現率（WACC） −1pt／+1pt 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F69"
+  "source": "Sens!F70"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "折現率（WACC） −1pt／+1pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F70"
+  "source": "Sens!F71"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "無槓桿 β −0.3／+0.3 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F71"
+  "source": "Sens!F72"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "無槓桿 β −0.3／+0.3 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F72"
+  "source": "Sens!F73"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F73"
+  "source": "Sens!F74"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F74"
+  "source": "Sens!F75"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "永續成長率 −1pt 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F75"
+  "source": "Sens!F76"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "永續期 RONIC 高於 WACC 5pt 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F76"
+  "source": "Sens!F77"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "DCF 權重 30%／70% 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F77"
+  "source": "Sens!F78"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "DCF 權重 30%／70% 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F78"
+  "source": "Sens!F79"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "同業比較法：只用美股 EMS（Flex、Jabil） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F81"
+  "source": "Sens!F82"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "同業比較法：只用台灣伺服器代工（鴻海、廣達、緯穎） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F82"
+  "source": "Sens!F83"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "同業比較法：同業不含 Jabil（12 月財報後跳漲，倍數可能偏高） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F83"
+  "source": "Sens!F84"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "同業比較法不加歷史倍數調整（係數 1） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F84"
+  "source": "Sens!F85"
  },
  {
   "page": "Celestica",
   "fig": "圖4",
   "label": "同業比較法：改用本公司現價前瞻 P/E（10.96 倍；不調整） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F85"
+  "source": "Sens!F86"
  },
  {
   "page": "Celestica",

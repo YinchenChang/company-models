@@ -124,6 +124,13 @@ class Model:
         self.rows = load_inputs(in_path)
         self.F = load_facts(facts_path)
         self.base = {r["name"]: float(r["value"]) for r in self.rows}
+        # 三層協調 C4 另一側讀數建置（tools/coord/alt_run.py 設 SIL_COORD_ALT＝1）：wta_<yy> 改為 Siliconomics 另一側讀數比值（只在對帳中年份；其他年份＝1）
+        if os.environ.get("SIL_COORD_ALT") == "1":
+            import sys as _s
+            _s.path.insert(0, os.path.join(ROOT, "siliconomics"))
+            import reader as SIL
+            for y in (2027, 2028, 2029):
+                self.base[f"wta_{y % 100}"] = float(SIL.WTA[y])
 
     def run(self, ov=None, extra=None):
         """ov：{輸入名: 新值}；extra：ai_k（AI 營收倍數向量）、cy_k（AI IT 資本支出倍數）、as_k（ASIC 系統市場倍數）、rev_k／m_add（反解用）、wacc_fix、peer_set、rm_off。"""
@@ -144,6 +151,20 @@ class Model:
             asm = {y: (asm[y] * ex["as_k"][y] if y in ex["as_k"] else asm[y]) for y in asm}
         swm = {y: cy[y] * I[f"swint_{min(y, 2029)}"] for y in cy}
         O.update(cy=cy, asm=asm, swm=swm)
+        # 三層協調 C4 兩讀數：情境 B、C 的產業量（AI IT 資本支出、ASIC 系統市場）CY2027 起 × wta_<yy>（現行讀數＝1；CY2030 起 × wta_29）；
+        # 情境 A 不縮放；2026 年校準份額讀未縮放值（tools/coord/README.md 固定規格）
+        cyS, asmS, swmS = {}, {}, {}
+        for s in SC:
+            if s == "A":
+                cyS[s], asmS[s], swmS[s] = cy, asm, swm; continue
+            c_, a_ = dict(cy), dict(asm)
+            for y in range(2027, 2030):
+                c_[y] = cy[y] * I[f"wta_{y % 100}"]; a_[y] = asm[y] * I[f"wta_{y % 100}"]
+            for y in range(2030, 2033):   # 延伸期沿 CY2029 的係數（＝現行延伸值 × wta_29；不改延伸期年增）
+                c_[y] = cy[y] * I["wta_29"]; a_[y] = asm[y] * I["wta_29"]
+            cyS[s], asmS[s] = c_, a_
+            swmS[s] = {y: c_[y] * I[f"swint_{min(y, 2029)}"] for y in c_}
+        O.update(cyS=cyS, asmS=asmS, swmS=swmS)
         # 2026 錨點：前三季實績＋第四季指引；三塊＝公司說的全年金額，再按營收縮放
         rev26 = H["rev"][2026] + I["q4_rev"]
         raw = {"net": I["co_net26"], "cs": I["co_cs26"], "ats": I["co_ats26"]}
@@ -172,7 +193,7 @@ class Model:
                 t = "27" if y == 2027 else "28" if y == 2028 else "29"
                 R["swk"][y] = g(f"swk{t}"); R["cpk"][y] = g(f"cpk{t}")
                 R["shsw"][y] = sh_sw * R["swk"][y]; R["shas"][y] = sh_as * R["cpk"][y]
-                nai = swm[y] * R["shsw"][y]; cai = asm[y] * R["shas"][y]
+                nai = swmS[s][y] * R["shsw"][y]; cai = asmS[s][y] * R["shas"][y]
                 if "ai_k" in ex:
                     nai = nai * ex["ai_k"][y]; cai = cai * ex["ai_k"][y]
                 R["nai"][y], R["cai"][y] = nai, cai

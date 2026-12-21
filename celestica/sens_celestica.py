@@ -45,8 +45,12 @@ one("ASIC 顆數不乘基準顆數係數（2028、2029 年係數＝1；Siliconom
 one("每顆 ASIC 的 IT 資本支出取上游低值（TPU 15、其他 12 千美元；2026 份額重新校準）", "低值", {"it_tpu": 15.0, "it_asic": 12.0}, kind="量")
 asb = m.run()["asm"]; cyb = m.run()["cy"]
 one("AI IT 資本支出與 ASIC 系統市場 2027 年起持平在 2026 年（極端案）", "持平", {}, {"cy_k": {y: cyb[2026].v / cyb[y].v for y in range(2027, 2033)}, "as_k": {y: asb[2026].v / asb[y].v for y in range(2027, 2033)}}, "量")
-dk = {y: (alt[f"SIF_DeployGW_AltRatio_{min(y, 2029)}"] / alt["SIF_DeployGW_AltRatio_2026"]) for y in YF}
-one("產業部署 GW 改用另一側讀數（Wattonomics 換算；AI 營收 × 讀數比 ÷ 2026 讀數比）", "×AltRatio", {}, {"ai_k": dk}, "量")
+# 三層協調 C4 另一側讀數（tools/coord/README.md 固定規格）：情境 B、C 的產業量 CY2027 起 × 另一側讀數比值（只在對帳中年份），情境 A 不縮放，2026 年校準份額不重算。
+# 與 Coord 頁兩讀數表（coord_alt.json 整本重建）同一算法，建置時核對兩者相等。
+ar = {y: (alt[f"SIF_DeployGW_AltRatio_{y}"] if alt[f"SIF_RecoFlag_{y}"] == 1 else 1.0) for y in (2027, 2028, 2029)}
+one("產業部署 GW 改用另一側讀數（情境 B、C 的產業量 CY2027 起 × 另一側讀數比值；三層協調 C4 規格，＝Coord 頁另一側讀數）", "×AltRatio（B、C）", {f"wta_{y % 100}": ar[y] for y in ar}, kind="量")
+ak = {y: ar[min(y, 2029)] for y in YF}
+one("產業部署 GW 改用另一側讀數，三個情境都乘（情境 A 也縮放；只供對照，不是 C4 規格）", "×AltRatio（A、B、C）", {}, {"cy_k": ak, "as_k": ak}, "量")
 pair("CCS 分部利益率（三情境、各年） −0.5pt／+0.5pt", "−0.5pt", "+0.5pt", (scen(MC, lambda v: v - 0.005), {}), (scen(MC, lambda v: v + 0.005), {}))
 pair("CCS 分部利益率（三情境、各年） −1pt／+1pt", "−1pt", "+1pt", (scen(MC, lambda v: v - 0.01), {}), (scen(MC, lambda v: v + 0.01), {}))
 pair("ATS 分部利益率（三情境） −1pt／+1pt", "−1pt", "+1pt", (scen(["mats"], lambda v: v - 0.01), {}), (scen(["mats"], lambda v: v + 0.01), {}))
