@@ -8,7 +8,7 @@ from openpyxl.workbook.defined_name import DefinedName
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model_qualcomm import Model, X, w, YF, YA, SC, rating, SUM
 
-ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected"); ap.add_argument("rowmap"); ap.add_argument("--sens", required=True)
+ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("expected", nargs="?"); ap.add_argument("rowmap", nargs="?"); ap.add_argument("--sens", required=True)   # expected、rowmap 省略時不寫（ai-semis-build 只需活頁簿）
 A = ap.parse_args()
 VER, VDATE = "v0.1", "2026-12-21"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -297,7 +297,7 @@ for i, (k, nm, tk) in enumerate(PEERS):
     rr_ = 29 + i; text(VA, rr_, 1, nm); text(VA, rr_, 2, tk); put(VA, f"C{rr_}", I[k], "0.00"); text(VA, rr_, 4, m.rows[IR[k] - 4]["date"]); text(VA, rr_, 5, m.rows[IR[k] - 4]["source"])
 vrow(34, "peer_med", "同業前瞻 P/E 中位數", [V["peer_med"]], "0.00", "5 家中位數；缺：Samsung System LSI、Apple 自研晶片部門（非獨立掛牌）、MediaTek 以外的手機 SoC（收盤檔無）")
 vrow(35, "feps", "12 個月後的前瞻 EPS（情境加權；non-GAAP；＝0.75 × FY2028＋0.25 × FY2029）", [V["feps"]], N, "目標時點 2027-12-31 起算的 12 個月")
-vrow(36, "comp", "Comparable 目標價", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
+vrow(36, "comp", "Comparable 目標價（市場主流同業法）", [V["comp"]], N, "同業中位數 × 前瞻 EPS（未調整，不進加權）")
 text(VA, 37, 1, "  各情境前瞻 EPS（A／B／C）"); [put(VA, f"{c}37", V["S"][s]["feps"], N) for c, s in zip("BCD", SC)]
 text(VA, 39, 1, "0.5 相對倍數調整（Comparable 目標倍數＝同業中位數 × 本公司 10 年相對同業的前瞻 P/E 比；tools/relative_multiple.py 同法）", True)
 for j, h in enumerate(["公司", "代號", "10 年中位數（2017–2026 年度窗口）", "納入"], 1):
@@ -456,9 +456,9 @@ for ws, addr, x, fmt, first in REC:
 EXP = {}
 for ws, addr, x, fmt, first in REC:
     EXP[f"{ws.title}!{addr}"] = x.v
-json.dump(EXP, open(A.expected, "w", encoding="utf-8"), ensure_ascii=False)
+if A.expected: json.dump(EXP, open(A.expected, "w", encoding="utf-8"), ensure_ascii=False)
 RM["VER"] = VER
-json.dump(RM, open(A.rowmap, "w", encoding="utf-8"), ensure_ascii=False)
+if A.rowmap: json.dump(RM, open(A.rowmap, "w", encoding="utf-8"), ensure_ascii=False)
 
 # ───────── README（文字；數字取自程式值）─────────
 f2 = lambda v: f"{v:,.2f}"; pc = lambda v: f"{v * 100:+.1f}%"

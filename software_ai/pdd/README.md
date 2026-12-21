@@ -104,3 +104,5 @@
 
 4. 同業與歷史倍數檔（本版新增，非共用檔修改）：`software_ai/data/relmult_hist/companies.d/pdd.json`、`raw/SE.txt`、`raw/MELI.txt`、`SE.csv`、`MELI.csv`、`out/pdd.json`、`peer_ps.d/20261218/pdd.csv`、`out/peer_ps_20261218_pdd.json`。`relmult_hist/summary.md` 未重產；整合時若要列入總表，跑 `python3 software_ai/data/tools/relmult_hist.py`（全體）。
 5. 三張地圖、Gemini 範圍檔、`tools/weekly_px` 未改。
+
+整合狀態（2026-12-21）：上列 1–3 已接上（閱讀頁清單、targets.json、軟體地圖 PDD 列掛模型）；同業 SE、MELI 補進 `data/px/closes_20261218.csv` 與 `peer_fundamentals_20261218.csv`（每週換價的同業 P/S 批次需要）。
