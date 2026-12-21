@@ -1,0 +1,1 @@
+{"name": "publicis", "ticker": "PUB", "groups": {"all": ["OMC", "WPP_L", "DENTSU", "HAVAS"]}, "currency": {"PUB": "EUR", "OMC": "USD", "WPP_L": "GBP", "DENTSU": "JPY", "HAVAS": "EUR"}}
