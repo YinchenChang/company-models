@@ -14,7 +14,7 @@ base_raw = os.path.join(WD, "base_raw.xlsx")
 subprocess.run([sys.executable, os.path.join(HERE, "build_meitu.py"), base_raw], check=True, env=dict(os.environ, ROWMAP=rm_path), stdout=subprocess.DEVNULL)
 rm = json.load(open(rm_path, encoding="utf-8"))
 VR = rm["VR"]
-NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "dil", "fxh", "ps_med_in", "fv_hc", "lease_in", "dps_g", "life", "rf", "fin_net", "tax", "wc_k"}
+NONOP = {"ev_floor", "beta", "erp", "kd_sp", "g_tv", "rel_adj", "w_dcf", "dil", "fxh", "ps_med_in", "fv_hc", "lease_in", "dps_g", "life", "rf", "fin_net", "tax", "wc_k", "cb_conv"}
 
 
 def recalc(raw, tag):
