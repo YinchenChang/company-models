@@ -1,0 +1,78 @@
+{
+ "folder": "physical_ai/fanuc",
+ "own_symbol": "6954.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E5",
+   "kind": "value",
+   "symbol": "6954.T",
+   "anchor": 5047,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B5",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H5",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E6",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C40",
+   "kind": "value",
+   "symbol": "6273.T",
+   "anchor": 55300,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C41",
+   "kind": "value",
+   "symbol": "6861.T",
+   "anchor": 14025,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C42",
+   "kind": "value",
+   "symbol": "6268.T",
+   "anchor": 3105,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C43",
+   "kind": "value",
+   "symbol": "6103.T",
+   "anchor": 3630,
+   "anchor_close": 3630.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "C44",
+   "kind": "value",
+   "symbol": "6141.T",
+   "anchor": 2361.5,
+   "anchor_close": 2361.5
+  }
+ ]
+}

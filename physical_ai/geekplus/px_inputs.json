@@ -1,0 +1,118 @@
+{
+ "folder": "physical_ai/geekplus",
+ "own_symbol": "2590.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E49",
+   "kind": "value",
+   "symbol": "2590.HK",
+   "anchor": 5.405,
+   "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "B49",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2590.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H49",
+   "kind": "note",
+   "symbol": "2590.HK",
+   "anchor": 5.405,
+   "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "E50",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "2590.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E79",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "SYM",
+     "anchor_close": 31.1,
+     "text": "31.1"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H79",
+   "kind": "note",
+   "symbol": "SYM",
+   "anchor": 31.1,
+   "anchor_close": 31.1
+  },
+  {
+   "sheet": "In",
+   "cell": "E81",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6383.T",
+     "anchor_close": 4129.0,
+     "text": "4129"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H81",
+   "kind": "note",
+   "symbol": "6383.T",
+   "anchor": 4129.0,
+   "anchor_close": 4129.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E83",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AUTO.OL",
+     "anchor_close": 14.79,
+     "text": "14.79"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H83",
+   "kind": "note",
+   "symbol": "AUTO.OL",
+   "anchor": 14.79,
+   "anchor_close": 14.79
+  },
+  {
+   "sheet": "In",
+   "cell": "E84",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2432.HK",
+     "anchor_close": 14.4,
+     "text": "14.4"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H84",
+   "kind": "note",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  }
+ ]
+}

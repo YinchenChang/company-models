@@ -1,7 +1,8 @@
 # 實體 AI 地圖每週換價（2026-12-17 起；專案負責人 2026-11-30 常設授權「收盤價每週更新一次、更新完自動發布」，限價格）。
 # 在 AI 算力地圖的每週換價（weekly-px）跑完後執行，跨圖公司的目標價才讀得到當週重算的模型；也可手動觸發。
 # 流程：抓收盤（tools/physical_px/fetch_closes.py）→ 換價與版號（update_prices.py）→ 重建活頁簿與網頁 → check_map.py →
-#       全過才推 main、發布 gh-pages physical_ai/（physical_ai/map/publish_physical_map.sh）。個股模型本身不重算，只換收盤。
+#       全過才推 main、發布 gh-pages physical_ai/（physical_ai/map/publish_physical_map.sh）。
+# 2026-12-21 起：有 px_inputs.json 的實體 AI 個股模型也以新收盤重算（tools/physical_px/rebuild_models.sh；一檔失敗只隔離該檔）。
 # 任何一步失敗：不推 main、不發布；可疑或缺值的代號只沿用原值（列在 workflow 紀錄），超過一成整份停下。
 name: physical-px
 on:
@@ -27,7 +28,7 @@ jobs:
     # 由 weekly-px 觸發時，只在它成功時跑（它失敗或只試跑時不推、不發布）
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     env:
       PYTHONDONTWRITEBYTECODE: '1'
     steps:
@@ -55,6 +56,8 @@ jobs:
           if [ "$rc" -eq 3 ]; then echo "收盤沒變"; echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
           test "$rc" -eq 0
           if grep -q '^沿用原值' /tmp/upd.txt; then echo "::warning::$(grep '^沿用原值' /tmp/upd.txt | tr '\n' '；')"; fi
+          # 個股模型以新收盤重算（地圖讀模型目標價，所以在地圖重建之前）
+          bash tools/physical_px/rebuild_models.sh
           python3 physical_ai/map/build_xlsx.py
           python3 physical_ai/map/build_html.py
           python3 tools/physical_px/update_prices.py --prune
@@ -65,7 +68,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A physical_ai/map
+          git add -A physical_ai
           git commit -m "實體 AI 地圖每週換價：收盤 $(grep -o 'CLOSE_DATE = "[^"]*"' physical_ai/map/build_html.py | cut -d'"' -f2)（tools/physical_px）"
           # 淺層 checkout 要加深歷史，rebase 才找得到共同祖先（同 weekly-px S01-729-03）
           ok=no

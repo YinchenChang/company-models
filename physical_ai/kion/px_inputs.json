@@ -1,0 +1,146 @@
+{
+ "folder": "physical_ai/kion",
+ "own_symbol": "KGX.DE",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E48",
+   "kind": "value",
+   "symbol": "KGX.DE",
+   "anchor": 29.200001,
+   "anchor_close": 29.200001
+  },
+  {
+   "sheet": "In",
+   "cell": "B48",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KGX.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "H48",
+   "kind": "note",
+   "symbol": "KGX.DE",
+   "anchor": 29.200001,
+   "anchor_close": 29.200001
+  },
+  {
+   "sheet": "In",
+   "cell": "E49",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "KGX.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "E69",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AUTO.OL",
+     "anchor_close": 14.79,
+     "text": "14.79"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B69",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AUTO.OL"
+  },
+  {
+   "sheet": "In",
+   "cell": "H69",
+   "kind": "note",
+   "symbol": "AUTO.OL",
+   "anchor": 14.79,
+   "anchor_close": 14.79
+  },
+  {
+   "sheet": "In",
+   "cell": "E70",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6383.T",
+     "anchor_close": 4129.0,
+     "text": "4129"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B70",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6383.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H70",
+   "kind": "note",
+   "symbol": "6383.T",
+   "anchor": 4129.0,
+   "anchor_close": 4129.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E71",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "2590.HK",
+     "anchor_close": 5.405,
+     "text": "5.405"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B71",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "2590.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H71",
+   "kind": "note",
+   "symbol": "2590.HK",
+   "anchor": 5.405,
+   "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "E74",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KGX.DE",
+     "anchor_close": 29.200001,
+     "text": "29.2"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B74",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "KGX.DE"
+  },
+  {
+   "sheet": "In",
+   "cell": "H74",
+   "kind": "note",
+   "symbol": "KGX.DE",
+   "anchor": 29.200001,
+   "anchor_close": 29.200001
+  }
+ ]
+}

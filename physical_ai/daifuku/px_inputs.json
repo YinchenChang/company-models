@@ -1,0 +1,153 @@
+{
+ "folder": "physical_ai/daifuku",
+ "own_symbol": "6383.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E90",
+   "kind": "value",
+   "symbol": "6383.T",
+   "anchor": 4129,
+   "anchor_close": 4129.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B90",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6383.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H90",
+   "kind": "note",
+   "symbol": "6383.T",
+   "anchor": 4129.0,
+   "anchor_close": 4129.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E91",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6383.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E116",
+   "kind": "scale",
+   "symbol": "6954.T",
+   "anchor": 21.1499,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H116",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E117",
+   "kind": "scale",
+   "symbol": "6506.T",
+   "anchor": 15.6739,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H117",
+   "kind": "note",
+   "symbol": "6506.T",
+   "anchor": 3180.0,
+   "anchor_close": 3180.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E118",
+   "kind": "scale",
+   "symbol": "6268.T",
+   "anchor": 13.7701,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "H118",
+   "kind": "note",
+   "symbol": "6268.T",
+   "anchor": 3105.0,
+   "anchor_close": 3105.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "KGX.DE",
+     "anchor_close": 29.200001,
+     "text": "29.2"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "KGX.DE",
+   "anchor": 29.200001,
+   "anchor_close": 29.200001
+  },
+  {
+   "sheet": "In",
+   "cell": "E120",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "AUTO.OL",
+     "anchor_close": 14.79,
+     "text": "14.79"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H120",
+   "kind": "note",
+   "symbol": "AUTO.OL",
+   "anchor": 14.79,
+   "anchor_close": 14.79
+  },
+  {
+   "sheet": "In",
+   "cell": "E122",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6383.T",
+     "anchor_close": 4129.0,
+     "text": "4129"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B122",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6383.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H122",
+   "kind": "note",
+   "symbol": "6383.T",
+   "anchor": 4129.0,
+   "anchor_close": 4129.0
+  }
+ ]
+}

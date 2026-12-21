@@ -26,6 +26,8 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LATEST = os.environ.get("WEEKLY_PX_FILE", os.path.join(ROOT, "markets", "prices", "closes_latest.csv"))
 SPLITS = os.path.join(ROOT, "markets", "prices", "splits_since_anchor.csv")
+# 出處說明裡寫的收盤檔名稱（實體 AI 模型讀合併後的暫存收盤檔，見 tools/physical_px/build_with_px.py）
+LABEL = os.environ.get("WEEKLY_PX_LABEL", "markets/prices/closes_latest.csv")
 _NOTE = re.compile(r"〔每週換價：[^〕]*〕")
 # 公式裡的數字（不含儲存格位址、名稱、函數裡的數字）
 _TOK = re.compile(r"(?<![A-Za-z0-9_.$])\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\d.A-Za-z_(])")
@@ -164,7 +166,7 @@ def apply(wb, folder):
                     log.append((it["sheet"], it["cell"], k, sym, ac, now, d))
             elif k == "note":
                 if not same(now, ac) and isinstance(v, str):
-                    tag = f"〔每週換價：已換至 {d} 收盤 {_fmt(now)}（{sym}；markets/prices/closes_latest.csv；本格其餘文字為 2026-11-20 錨點說明）〕"
+                    tag = f"〔每週換價：已換至 {d} 收盤 {_fmt(now)}（{sym}；{LABEL}；本格其餘文字為 2026-11-20 錨點說明）〕"
                     c.value = _NOTE.sub("", v) + tag
             else:
                 raise RuntimeError(f"未知項目種類 {k}")

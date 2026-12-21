@@ -1,0 +1,105 @@
+{
+ "folder": "physical_ai/novanta",
+ "own_symbol": "NOVT",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E79",
+   "kind": "value",
+   "symbol": "NOVT",
+   "anchor": 101.99,
+   "anchor_close": 101.989998
+  },
+  {
+   "sheet": "In",
+   "cell": "B79",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NOVT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H79",
+   "kind": "note",
+   "symbol": "NOVT",
+   "anchor": 101.989998,
+   "anchor_close": 101.989998
+  },
+  {
+   "sheet": "In",
+   "cell": "E80",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "NOVT"
+  },
+  {
+   "sheet": "In",
+   "cell": "E104",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H104",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E106",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "RRX",
+     "anchor_close": 152.350006,
+     "text": "152.35"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H106",
+   "kind": "note",
+   "symbol": "RRX",
+   "anchor": 152.350006,
+   "anchor_close": 152.350006
+  },
+  {
+   "sheet": "In",
+   "cell": "E111",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NOVT",
+     "anchor_close": 101.989998,
+     "text": "101.99"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "B111",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NOVT"
+  },
+  {
+   "sheet": "In",
+   "cell": "H111",
+   "kind": "note",
+   "symbol": "NOVT",
+   "anchor": 101.989998,
+   "anchor_close": 101.989998
+  }
+ ]
+}

@@ -9,9 +9,11 @@
 - 之後照常 `build_xlsx.py` → `build_html.py` → `check_map.py` → `publish_physical_map.sh`。
 
 ## 範圍與限制
-- **個股模型不重算**：本專案個股模型的現價日仍是最後一次重建時（2026-11-20），目標價是該版模型的值，只有收盤（上檔空間的分母）換新。
-  與 AI 算力地圖對尚未接入每週換價的算力買賣方（Meta、Oracle 等）做法相同。地圖頁「可投資性」說明框與「先講結論」都寫明這一點。
+- **個股模型以新收盤重算（2026-12-21 起）**：有 `physical_ai/<模型>/px_inputs.json` 的 27 檔，在 `update_prices.py` 之後由 `rebuild_models.sh` 逐檔重建
+  （`build_with_px.py`：合併 `markets/prices/closes_latest.csv` 與本圖 `prices.csv` 取最新收盤，建置時以 `tools/weekly_px/hook.py` 換現價、同業收盤、同業倍數與 11-20 日期；
+  接著 gen_html_json → build_company_html → check_company_html）。一檔失敗只隔離該檔（還原成已提交版本，目標價沿用上一版）；失敗達一成整份停下。
+  匯率是營運假設，不換。Symbotic（模型價 12-16）與 Unitree（無報價）未接，仍只換分母。個股閱讀頁本身不隨週重出，只換頁首最新價格框。
+- `make_px_inputs.py <模型資料夾>`：掃描現行活頁簿產生 `px_inputs.json`（新模型接入時跑一次，檢查「疑似漏列」）。
 - 跨圖公司（NVIDIA、台積電、Amazon、Teradyne、台達電、鴻海）的目標價讀 AI 算力地圖 data.json；其中硬體供應鏈模型與 Amazon（2026-12-17 起）每週以新收盤重算。
 - check_map.py：模型現價日與收盤同日時必須同值；收盤日不可早於模型現價日。
-- 要讓模型本身也隨收盤重算，需比照 `tools/weekly_px` 為各模型做 `px_inputs.json` 與 hook（屬實體 AI 專案的模型，未做）。
 - 觀察名單（`markets/prices/observe_list.csv`，2026-12-19 起）：名單代號的收盤不換、不計入一成門檻；說明見 `tools/weekly_px/README.md`「觀察名單」。
