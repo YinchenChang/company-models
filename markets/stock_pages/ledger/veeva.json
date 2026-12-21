@@ -94,7 +94,7 @@
   "page": "Veeva Systems",
   "fig": "命題",
   "label": "模型命題（模型原文）",
-  "value": "命題：Veeva 是生技醫藥的垂直雲：商業端（CRM 按業務代表席位計價）承受 AI 減少業務代表與 Salesforce 分手後競爭的雙重壓力；R&D 與品質端（臨床、安全、品質、法規文件）是受法規約束的系統紀錄，AI 代理也需要它。情境 B 下 FY2033 AI 淨效果 US$M -181（AI 加價營收 160 − 席位侵蝕 346 − 增量推論成本 -5）；另有 Salesforce 競爭流失 US$M 165（非 AI）。",
+  "value": "命題：Veeva 是生技醫藥的垂直雲：商業端（CRM 按業務代表席位計價）承受 AI 減少業務代表與 Salesforce 分手後競爭的雙重壓力；R&D 與品質端（臨床、安全、品質、法規文件）是受法規約束的系統紀錄，AI 代理也需要它。情境 B 下 FY2033 AI 淨效果 US$M -181（AI 加價營收 160 − 席位侵蝕 346 ＋ 推論成本低於 FY2027 基期的節省 5）；另有 Salesforce 競爭流失 US$M 165（非 AI）。",
   "source": "README!A3"
  },
  {
@@ -639,1234 +639,1248 @@
  {
   "page": "Veeva Systems",
   "fig": "圖1",
-  "label": "敏感度：Q4 FY2027 回購金額：低",
-  "value": 187.739773029655,
+  "label": "敏感度：非流通權益投資帳面值：高",
+  "value": 187.914890288879,
   "source": "Sens!D6"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 FY2027 回購金額：低",
-  "value": 0.0,
+  "label": "敏感度相對基準：非流通權益投資帳面值：高",
+  "value": 0.00093276590462299,
   "source": "Sens!E6"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
-  "label": "敏感度：Q4 FY2027 回購金額：高",
+  "label": "敏感度：Q4 FY2027 回購金額：低",
   "value": 187.739773029655,
   "source": "Sens!D7"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
-  "label": "敏感度相對基準：Q4 FY2027 回購金額：高",
+  "label": "敏感度相對基準：Q4 FY2027 回購金額：低",
   "value": 0.0,
   "source": "Sens!E7"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
+  "label": "敏感度：Q4 FY2027 回購金額：高",
+  "value": 187.739773029655,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "Veeva Systems",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q4 FY2027 回購金額：高",
+  "value": 0.0,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "Veeva Systems",
+  "fig": "圖1",
   "label": "敏感度：β：低",
   "value": 197.434503677368,
-  "source": "Sens!D8"
+  "source": "Sens!D9"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：β：低",
   "value": 0.0516391944619075,
-  "source": "Sens!E8"
+  "source": "Sens!E9"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：β：高",
   "value": 180.950666810013,
-  "source": "Sens!D9"
+  "source": "Sens!D10"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：β：高",
   "value": -0.0361623225067492,
-  "source": "Sens!E9"
+  "source": "Sens!E10"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
   "value": 193.287225254097,
-  "source": "Sens!D10"
+  "source": "Sens!D11"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
   "value": 0.0295486253920496,
-  "source": "Sens!E10"
+  "source": "Sens!E11"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
   "value": 183.233493853812,
-  "source": "Sens!D11"
+  "source": "Sens!D12"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
   "value": -0.0240027944165644,
-  "source": "Sens!E11"
+  "source": "Sens!E12"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
   "value": 189.142849469786,
-  "source": "Sens!D12"
+  "source": "Sens!D13"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
   "value": 0.00747351729198642,
-  "source": "Sens!E12"
+  "source": "Sens!E13"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
   "value": 184.933620149393,
-  "source": "Sens!D13"
+  "source": "Sens!D14"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
   "value": -0.0149470345839772,
-  "source": "Sens!E13"
+  "source": "Sens!E14"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：永續成長率：低",
   "value": 187.404006500102,
-  "source": "Sens!D14"
+  "source": "Sens!D15"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：低",
   "value": -0.00178846775051889,
-  "source": "Sens!E14"
+  "source": "Sens!E15"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：永續成長率：高",
   "value": 188.075539559209,
-  "source": "Sens!D15"
+  "source": "Sens!D16"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率：高",
   "value": 0.00178846775052133,
-  "source": "Sens!E15"
+  "source": "Sens!E16"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
   "value": 193.070439671255,
-  "source": "Sens!D16"
+  "source": "Sens!D17"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
   "value": 0.0283939122519217,
-  "source": "Sens!E16"
+  "source": "Sens!E17"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：低",
   "value": 199.563734846807,
-  "source": "Sens!D17"
+  "source": "Sens!D18"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：低",
   "value": 0.0629805907738261,
-  "source": "Sens!E17"
+  "source": "Sens!E18"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：目標價中 DCF 的權重：高",
   "value": 175.915811212503,
-  "source": "Sens!D18"
+  "source": "Sens!D19"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：目標價中 DCF 的權重：高",
   "value": -0.0629805907738291,
-  "source": "Sens!E18"
+  "source": "Sens!E19"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：低",
   "value": 194.621332817521,
-  "source": "Sens!D19"
+  "source": "Sens!D20"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：低",
   "value": 0.0366547784564473,
-  "source": "Sens!E19"
+  "source": "Sens!E20"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：WACC 調整：高",
   "value": 182.183353096329,
-  "source": "Sens!D20"
+  "source": "Sens!D21"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：WACC 調整：高",
   "value": -0.0295963920892169,
-  "source": "Sens!E20"
+  "source": "Sens!E21"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：終值方法開關：高",
   "value": 202.555116917155,
-  "source": "Sens!D21"
+  "source": "Sens!D22"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：終值方法開關：高",
   "value": 0.0789142526829385,
-  "source": "Sens!E21"
+  "source": "Sens!E22"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：DCF 是否加回股票薪酬：高",
   "value": 197.813396989825,
-  "source": "Sens!D22"
+  "source": "Sens!D23"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
   "value": 0.0536573779631582,
-  "source": "Sens!E22"
+  "source": "Sens!E23"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：低（歷史低／高）",
   "value": 153.119920715073,
-  "source": "Sens!D23"
+  "source": "Sens!D24"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
   "value": -0.184403399215326,
-  "source": "Sens!E23"
+  "source": "Sens!E24"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：相對倍數係數：高（歷史低／高）",
   "value": 243.073998494972,
-  "source": "Sens!D24"
+  "source": "Sens!D25"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
   "value": 0.294738960063492,
-  "source": "Sens!E24"
+  "source": "Sens!E25"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 訂閱營收年增：低",
   "value": 187.166314842855,
-  "source": "Sens!D25"
+  "source": "Sens!D26"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訂閱營收年增：低",
   "value": -0.00305453755241147,
-  "source": "Sens!E25"
+  "source": "Sens!E26"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 訂閱營收年增：高",
   "value": 188.313231217298,
-  "source": "Sens!D26"
+  "source": "Sens!D27"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訂閱營收年增：高",
   "value": 0.00305453755689866,
-  "source": "Sens!E26"
+  "source": "Sens!E27"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 專業服務與其他營收年增：低",
   "value": 187.717758418155,
-  "source": "Sens!D27"
+  "source": "Sens!D28"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 專業服務與其他營收年增：低",
   "value": -0.000117261308805405,
-  "source": "Sens!E27"
+  "source": "Sens!E28"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 專業服務與其他營收年增：高",
   "value": 187.761787641155,
-  "source": "Sens!D28"
+  "source": "Sens!D29"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 專業服務與其他營收年增：高",
   "value": 0.000117261308802297,
-  "source": "Sens!E28"
+  "source": "Sens!E29"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2028 商業解決方案訂閱年增：低",
   "value": 184.76233656782,
-  "source": "Sens!D29"
+  "source": "Sens!D30"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 商業解決方案訂閱年增：低",
   "value": -0.0158593803208922,
-  "source": "Sens!E29"
+  "source": "Sens!E30"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2028 商業解決方案訂閱年增：高",
   "value": 189.7848964466,
-  "source": "Sens!D30"
+  "source": "Sens!D31"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 商業解決方案訂閱年增：高",
   "value": 0.0108933945319176,
-  "source": "Sens!E30"
+  "source": "Sens!E31"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2033 商業解決方案訂閱年增：低",
   "value": 186.716859489488,
-  "source": "Sens!D31"
+  "source": "Sens!D32"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 商業解決方案訂閱年增：低",
   "value": -0.00544857130516341,
-  "source": "Sens!E31"
+  "source": "Sens!E32"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2033 商業解決方案訂閱年增：高",
   "value": 188.80460393478,
-  "source": "Sens!D32"
+  "source": "Sens!D33"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 商業解決方案訂閱年增：高",
   "value": 0.00567184506479901,
-  "source": "Sens!E32"
+  "source": "Sens!E33"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2028 R&D 與品質解決方案訂閱年增：低",
   "value": 183.692591352504,
-  "source": "Sens!D33"
+  "source": "Sens!D34"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 R&D 與品質解決方案訂閱年增：低",
   "value": -0.02155740156622,
-  "source": "Sens!E33"
+  "source": "Sens!E34"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2028 R&D 與品質解決方案訂閱年增：高",
   "value": 191.939982140187,
-  "source": "Sens!D34"
+  "source": "Sens!D35"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2028 R&D 與品質解決方案訂閱年增：高",
   "value": 0.0223725055311974,
-  "source": "Sens!E34"
+  "source": "Sens!E35"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2033 R&D 與品質解決方案訂閱年增：低",
   "value": 186.188154264137,
-  "source": "Sens!D35"
+  "source": "Sens!D36"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 R&D 與品質解決方案訂閱年增：低",
   "value": -0.00826473123131544,
-  "source": "Sens!E35"
+  "source": "Sens!E36"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2033 R&D 與品質解決方案訂閱年增：高",
   "value": 190.182103512167,
-  "source": "Sens!D36"
+  "source": "Sens!D37"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2033 R&D 與品質解決方案訂閱年增：高",
   "value": 0.0130091266389565,
-  "source": "Sens!E36"
+  "source": "Sens!E37"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：商業解決方案訂閱中按 CRM 使用者席位計價的占比：低",
   "value": 188.942223343594,
-  "source": "Sens!D37"
+  "source": "Sens!D38"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：商業解決方案訂閱中按 CRM 使用者席位計價的占比：低",
   "value": 0.00640487785051702,
-  "source": "Sens!E37"
+  "source": "Sens!E38"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：商業解決方案訂閱中按 CRM 使用者席位計價的占比：高",
   "value": 186.581115301865,
-  "source": "Sens!D38"
+  "source": "Sens!D39"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：商業解決方案訂閱中按 CRM 使用者席位計價的占比：高",
   "value": -0.00617161568426561,
-  "source": "Sens!E38"
+  "source": "Sens!E39"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：R&D 與品質使用者席位受 AI 侵蝕的比例：低",
   "value": 189.506025488825,
-  "source": "Sens!D39"
+  "source": "Sens!D40"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：R&D 與品質使用者席位受 AI 侵蝕的比例：低",
   "value": 0.00940798228668749,
-  "source": "Sens!E39"
+  "source": "Sens!E40"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：R&D 與品質使用者席位受 AI 侵蝕的比例：高",
   "value": 186.032007346283,
-  "source": "Sens!D40"
+  "source": "Sens!D41"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：R&D 與品質使用者席位受 AI 侵蝕的比例：高",
   "value": -0.00909645119844971,
-  "source": "Sens!E40"
+  "source": "Sens!E41"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 流失開始的年數：低",
   "value": 186.491327570583,
-  "source": "Sens!D41"
+  "source": "Sens!D42"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 流失開始的年數：低",
   "value": -0.00664987199529155,
-  "source": "Sens!E41"
+  "source": "Sens!E42"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 流失開始的年數：高",
   "value": 187.856195880801,
-  "source": "Sens!D42"
+  "source": "Sens!D43"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 流失開始的年數：高",
   "value": 0.000620128858509483,
-  "source": "Sens!E42"
+  "source": "Sens!E43"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 流失分攤年數：低",
   "value": 187.669374657404,
-  "source": "Sens!D43"
+  "source": "Sens!D44"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 流失分攤年數：低",
   "value": -0.000374978466817222,
-  "source": "Sens!E43"
+  "source": "Sens!E44"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 流失分攤年數：高",
   "value": 187.803025007545,
-  "source": "Sens!D44"
+  "source": "Sens!D45"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 流失分攤年數：高",
   "value": 0.000336913041221854,
-  "source": "Sens!E44"
+  "source": "Sens!E45"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 代理加價營收：低",
   "value": 187.913697275191,
-  "source": "Sens!D45"
+  "source": "Sens!D46"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 代理加價營收：低",
   "value": 0.00092641129116644,
-  "source": "Sens!E45"
+  "source": "Sens!E46"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：FY2027 AI 代理加價營收：高",
   "value": 187.304962415815,
-  "source": "Sens!D46"
+  "source": "Sens!D47"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2027 AI 代理加價營收：高",
   "value": -0.00231602822792165,
-  "source": "Sens!E46"
+  "source": "Sens!E47"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：每 AI 代理任務的等效售價：低",
   "value": 187.660617200823,
-  "source": "Sens!D47"
+  "source": "Sens!D48"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：每 AI 代理任務的等效售價：低",
   "value": -0.000421625250499158,
-  "source": "Sens!E47"
+  "source": "Sens!E48"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：每 AI 代理任務的等效售價：高",
   "value": 187.779350944072,
-  "source": "Sens!D48"
+  "source": "Sens!D49"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：每 AI 代理任務的等效售價：高",
   "value": 0.000210812625252688,
-  "source": "Sens!E48"
+  "source": "Sens!E49"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
   "value": 187.792543582211,
-  "source": "Sens!D49"
+  "source": "Sens!D50"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
   "value": 0.000281083500337509,
-  "source": "Sens!E49"
+  "source": "Sens!E50"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
   "value": 187.555076095712,
-  "source": "Sens!D50"
+  "source": "Sens!D51"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
   "value": -0.000983792251171622,
-  "source": "Sens!E50"
+  "source": "Sens!E51"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
   "value": 187.811149510945,
-  "source": "Sens!D51"
+  "source": "Sens!D52"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
   "value": 0.000380188385965763,
-  "source": "Sens!E51"
+  "source": "Sens!E52"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：低",
   "value": 188.097651788532,
-  "source": "Sens!D52"
+  "source": "Sens!D53"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：低",
   "value": 0.00190624902279057,
-  "source": "Sens!E52"
+  "source": "Sens!E53"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
   "value": 187.024015511902,
-  "source": "Sens!D53"
+  "source": "Sens!D54"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
   "value": -0.00381249804558048,
-  "source": "Sens!E53"
+  "source": "Sens!E54"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格是否同步傳導到 AI 加價售價：高（價格傳導到售價）",
   "value": 187.739773029655,
-  "source": "Sens!D54"
+  "source": "Sens!D55"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格是否同步傳導到 AI 加價售價：高（價格傳導到售價）",
   "value": 0.0,
-  "source": "Sens!E54"
+  "source": "Sens!E55"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：低",
   "value": 188.250629987801,
-  "source": "Sens!D55"
+  "source": "Sens!D56"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：低",
   "value": 0.00272109074119853,
-  "source": "Sens!E55"
+  "source": "Sens!E56"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格年變動：高",
   "value": 184.906279192242,
-  "source": "Sens!D56"
+  "source": "Sens!D57"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格年變動：高",
   "value": -0.0150926667891822,
-  "source": "Sens!E56"
+  "source": "Sens!E57"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：內嵌：低",
   "value": 187.637709469585,
-  "source": "Sens!D57"
+  "source": "Sens!D58"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：低",
   "value": -0.000543643781087178,
-  "source": "Sens!E57"
+  "source": "Sens!E58"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：內嵌：高",
   "value": 188.079984896558,
-  "source": "Sens!D58"
+  "source": "Sens!D59"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌：高",
   "value": 0.00181214593696644,
-  "source": "Sens!E58"
+  "source": "Sens!E59"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：低",
   "value": 188.068757234039,
-  "source": "Sens!D59"
+  "source": "Sens!D60"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
   "value": 0.00175234154742343,
-  "source": "Sens!E59"
+  "source": "Sens!E60"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：內嵌 AI 使用量年增：高",
   "value": 184.103093935708,
-  "source": "Sens!D60"
+  "source": "Sens!D61"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
   "value": -0.0193708505942044,
-  "source": "Sens!E60"
+  "source": "Sens!E61"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 營業成本率：高",
   "value": 187.700178398483,
-  "source": "Sens!D61"
+  "source": "Sens!D62"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 營業成本率：高",
   "value": -0.000210901667416219,
-  "source": "Sens!E61"
+  "source": "Sens!E62"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：低",
   "value": 185.675183078804,
-  "source": "Sens!D62"
+  "source": "Sens!D63"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：低",
   "value": -0.0109970834497876,
-  "source": "Sens!E62"
+  "source": "Sens!E63"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：增量非 GAAP 營業利益率：高",
   "value": 202.664660293618,
-  "source": "Sens!D63"
+  "source": "Sens!D64"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：增量非 GAAP 營業利益率：高",
   "value": 0.0794977378693496,
-  "source": "Sens!E63"
+  "source": "Sens!E64"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：低",
   "value": 189.99806642829,
-  "source": "Sens!D64"
+  "source": "Sens!D65"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：低",
   "value": 0.0120288490935696,
-  "source": "Sens!E64"
+  "source": "Sens!E65"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：增量股票薪酬率：高",
   "value": 184.845535993161,
-  "source": "Sens!D65"
+  "source": "Sens!D66"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：增量股票薪酬率：高",
   "value": -0.0154162167653047,
-  "source": "Sens!E65"
+  "source": "Sens!E66"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：非 GAAP 調節其他項：高",
   "value": 187.255748456232,
-  "source": "Sens!D66"
+  "source": "Sens!D67"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：非 GAAP 調節其他項：高",
   "value": -0.0025781674581381,
-  "source": "Sens!E66"
+  "source": "Sens!E67"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 FY2027 訴訟和解等其他調節項：高",
   "value": 187.714496404432,
-  "source": "Sens!D67"
+  "source": "Sens!D68"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 FY2027 訴訟和解等其他調節項：高",
   "value": -0.00013463649612111,
-  "source": "Sens!E67"
+  "source": "Sens!E68"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：低",
   "value": 182.276748637987,
-  "source": "Sens!D68"
+  "source": "Sens!D69"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：低",
   "value": -0.0290989186974534,
-  "source": "Sens!E68"
+  "source": "Sens!E69"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：專業服務與其他營收 ÷ 訂閱營收：高",
   "value": 190.204221848206,
-  "source": "Sens!D69"
+  "source": "Sens!D70"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：專業服務與其他營收 ÷ 訂閱營收：高",
   "value": 0.0131269404387819,
-  "source": "Sens!E69"
+  "source": "Sens!E70"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：低",
   "value": 187.515354444928,
-  "source": "Sens!D70"
+  "source": "Sens!D71"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：低",
   "value": -0.00119537049132279,
-  "source": "Sens!E70"
+  "source": "Sens!E71"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：折舊與其他攤銷：高",
   "value": 188.074422391512,
-  "source": "Sens!D71"
+  "source": "Sens!D72"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：折舊與其他攤銷：高",
   "value": 0.00178251713239175,
-  "source": "Sens!E71"
+  "source": "Sens!E72"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
   "value": 187.911880362822,
-  "source": "Sens!D72"
+  "source": "Sens!D73"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
   "value": 0.000916733467763997,
-  "source": "Sens!E72"
+  "source": "Sens!E73"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
   "value": 187.500172481119,
-  "source": "Sens!D73"
+  "source": "Sens!D74"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
   "value": -0.00127623755302209,
-  "source": "Sens!E73"
+  "source": "Sens!E74"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：低",
   "value": 186.907351679072,
-  "source": "Sens!D74"
+  "source": "Sens!D75"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：低",
   "value": -0.00443391049829267,
-  "source": "Sens!E74"
+  "source": "Sens!E75"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：高",
   "value": 189.538503815012,
-  "source": "Sens!D75"
+  "source": "Sens!D76"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：高",
   "value": 0.0095809788002279,
-  "source": "Sens!E75"
+  "source": "Sens!E76"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：低",
   "value": 187.390348866929,
-  "source": "Sens!D76"
+  "source": "Sens!D77"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：低",
   "value": -0.00186121543180451,
-  "source": "Sens!E76"
+  "source": "Sens!E77"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Q4 單季營運資金流入 ÷ Q4 營收：高",
   "value": 188.165228253902,
-  "source": "Sens!D77"
+  "source": "Sens!D78"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 單季營運資金流入 ÷ Q4 營收：高",
   "value": 0.00226619654099358,
-  "source": "Sens!E77"
+  "source": "Sens!E78"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：低",
   "value": 187.739773029655,
-  "source": "Sens!D78"
+  "source": "Sens!D79"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：低",
   "value": 0.0,
-  "source": "Sens!E78"
+  "source": "Sens!E79"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：現金與投資收益率：高",
   "value": 187.739773029655,
-  "source": "Sens!D79"
+  "source": "Sens!D80"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：現金與投資收益率：高",
   "value": 0.0,
-  "source": "Sens!E79"
+  "source": "Sens!E80"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：低",
   "value": 187.739773029655,
-  "source": "Sens!D80"
+  "source": "Sens!D81"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：低",
   "value": 0.0,
-  "source": "Sens!E80"
+  "source": "Sens!E81"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：回購占自由現金流比例：高",
   "value": 187.739773029655,
-  "source": "Sens!D81"
+  "source": "Sens!D82"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：回購占自由現金流比例：高",
   "value": 0.0,
-  "source": "Sens!E81"
+  "source": "Sens!E82"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格與 AI 加價售價聯動（價格 2 倍）",
   "value": 189.52157551088,
-  "source": "Sens!D82"
+  "source": "Sens!D83"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與 AI 加價售價聯動（價格 2 倍）",
   "value": 0.0094908098186699,
-  "source": "Sens!E82"
+  "source": "Sens!E83"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：token 價格與 AI 加價售價聯動（價格 0.5 倍）",
   "value": 186.848871789043,
-  "source": "Sens!D83"
+  "source": "Sens!D84"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：token 價格與 AI 加價售價聯動（價格 0.5 倍）",
   "value": -0.00474540490933462,
-  "source": "Sens!E83"
+  "source": "Sens!E84"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
   "value": 217.02990295417,
-  "source": "Sens!D84"
+  "source": "Sens!D85"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（工作單 G7 對照案）",
   "value": 0.156014516539807,
-  "source": "Sens!E84"
+  "source": "Sens!E85"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
   "value": 180.34575709807,
-  "source": "Sens!D85"
+  "source": "Sens!D86"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only（工作單 G5.1）",
   "value": -0.0393843872945202,
-  "source": "Sens!E85"
+  "source": "Sens!E86"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
   "value": 195.673723061376,
-  "source": "Sens!D86"
+  "source": "Sens!D87"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數取 PSG 單讀數：relmult_hist 的 psg_only（工作單 G5.1）",
   "value": 0.0422603580673737,
-  "source": "Sens!E86"
+  "source": "Sens!E87"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
   "value": 228.824357602461,
-  "source": "Sens!D87"
+  "source": "Sens!D88"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
   "value": 0.218837936734461,
-  "source": "Sens!E87"
+  "source": "Sens!E88"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：業務代表減少率加倍（三情境同動）",
   "value": 183.471547100456,
-  "source": "Sens!D88"
+  "source": "Sens!D89"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：業務代表減少率加倍（三情境同動）",
   "value": -0.0227347986008541,
-  "source": "Sens!E88"
+  "source": "Sens!E89"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：業務代表不因 AI 減少（三情境同動）",
   "value": 192.256478667028,
-  "source": "Sens!D89"
+  "source": "Sens!D90"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：業務代表不因 AI 減少（三情境同動）",
   "value": 0.0240583311915439,
-  "source": "Sens!E89"
+  "source": "Sens!E90"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 流失加倍（三情境同動）",
   "value": 186.113325338115,
-  "source": "Sens!D90"
+  "source": "Sens!D91"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 流失加倍（三情境同動）",
   "value": -0.00866330913952562,
-  "source": "Sens!E90"
+  "source": "Sens!E91"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：Salesforce 無流失（三情境同動）",
   "value": 189.4648708793,
-  "source": "Sens!D91"
+  "source": "Sens!D92"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：Salesforce 無流失（三情境同動）",
   "value": 0.00918877136051632,
-  "source": "Sens!E91"
+  "source": "Sens!E92"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：AI 代理採用率減半（三情境同動）",
   "value": 186.783770848426,
-  "source": "Sens!D92"
+  "source": "Sens!D93"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 代理採用率減半（三情境同動）",
   "value": -0.00509216649089195,
-  "source": "Sens!E92"
+  "source": "Sens!E93"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖1",
   "label": "敏感度：情境權重偏 C（A／B／C＝10%／40%／50%）",
   "value": 185.466046161665,
-  "source": "Sens!D93"
+  "source": "Sens!D94"
  },
  {
   "page": "Veeva Systems",
   "fig": "圖3",
   "label": "敏感度相對基準：情境權重偏 C（A／B／C＝10%／40%／50%）",
   "value": -0.0121110558050538,
-  "source": "Sens!E93"
+  "source": "Sens!E94"
  },
  {
   "page": "Veeva Systems",
@@ -1941,9 +1955,30 @@
  {
   "page": "Veeva Systems",
   "fig": "命題",
+  "label": "VEEV 對同業 P/S 相對值（Recon!B50）",
+  "value": 1.83102143757882,
+  "source": "Recon!B50"
+ },
+ {
+  "page": "Veeva Systems",
+  "fig": "命題",
+  "label": "VEEV 對同業 P/S 相對值（Recon!D50）",
+  "value": 2.768,
+  "source": "Recon!D50"
+ },
+ {
+  "page": "Veeva Systems",
+  "fig": "命題",
   "label": "現價所需 EV 為模型的倍數（RevDCF!B12）",
   "value": 2.03011472683479,
   "source": "RevDCF!B12"
+ },
+ {
+  "page": "Veeva Systems",
+  "fig": "命題",
+  "label": "現價隱含的營收倍數（RevDCF!B32）",
+  "value": 2.08189581967541,
+  "source": "RevDCF!B32"
  },
  {
   "page": "Veeva Systems",
@@ -2516,7 +2551,7 @@
   "page": "Veeva Systems",
   "fig": "表8",
   "label": "Q4 FY2027 總營收（US$M）：模型 vs 指引中點 說明",
-  "value": "高於對照 1.8%；指引 950–953；模型為 Q4E（訂閱與專業服務年增 Assumed）；Q1–Q3 實績分別高於指引上緣約 2.3%、2.2%、2.0%",
+  "value": "高於對照 1.8%；指引 950–953；模型為 Q4E（訂閱與專業服務年增 Assumed），高於指引上緣 953 約 1.6%；Q1–Q3 實績分別高於當季指引上緣 2.9%（882.9 對 858）、2.5%（928.0 對 905）、2.0%（953.4 對 935）（Q4 FY2026、Q1、Q2 FY2027 新聞稿，Interested-party 指引對 Verified 實績）",
   "source": "Recon!E5"
  },
  {
@@ -2537,7 +2572,7 @@
   "page": "Veeva Systems",
   "fig": "表8",
   "label": "Q4 FY2027 非 GAAP 營業利益（US$M） 說明",
-  "value": "高於對照 5.3%；指引約 415；Q4 單季成本率持平於 9M FY2027（Hist 頁）",
+  "value": "高於對照 5.3%；指引約 415；Q4 單季成本率持平於 9M FY2027（Hist 頁），高於指引約 5%；Q1–Q3 實績分別高於當季指引上緣 3.8%（395.4 對 381）、5.3%（415.9 對 395）、3.7%（435.4 對 420）（同上）",
   "source": "Recon!E6"
  },
  {

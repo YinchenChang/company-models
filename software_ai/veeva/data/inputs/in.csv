@@ -11,13 +11,13 @@ sh_wd,167.65,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/13930
 sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU 全額＋選擇權庫藏股法；1＝最近一期稀釋加權股數；只用於敏感度）,,
 cash_0,7727.203,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：現金 1,869.028＋短期投資 5,858.175＝7,727.203",,現金、現金等價物與短期投資（2026-10-31）,,source
 acq_cash,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 後續事項：未見評價日後交割的併購（未找到）,,（保留列）評價日後併購現金：未見,,source
-strat_inv,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 資產負債表與附註：未見非流通權益投資單列（其他長期資產 54.1 未拆分，未找到）,,非流通權益投資帳面值,,source
+strat_inv,0.0,US$M,Assumed,0.0,54.1,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 資產負債表與附註：未見非流通權益投資單列（其他長期資產 54.1 未拆分，未找到）,,非流通權益投資帳面值,,source
 debt_0,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03） 資產負債表：無借款科目；10-Q 流動性一節『financed our operations primarily through cash generated from operations』,,債務本金（2026-10-31）,,source
 kd_pre,0.0,%,Verified,,,無債務（同上）,,稅前債務成本（無債務；權重 0）,,
 sh_eps0,167.7,百萬股,Derived,,,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-12-03）：Q3 稀釋加權 167.650、基本加權 162.661；Q4 假設與 Q3 持平,,Q4 FY2027 稀釋加權股數（EPS 用）,,source
 bb_q4,100,US$M,Assumed,0,400,https://www.sec.gov/Archives/edgar/data/1393052/000139305226000050/veev-20261031.htm（10-Q Q3 FY2027） 附註 10：Q3 回購 69.6（0.298 百萬股、均價 233.75）、9M 536.4；授權餘額 13 億美元（2026-01 授權 20 億、兩年期）,,Q4 FY2027 回購金額,,source
-beta_sa,0.88,x,Analogy,,,https://stockanalysis.com/stocks/veev/statistics/（頁面更新 2026-11-29；價格 2026-11-27 收盤）,,原始 β：StockAnalysis（5 年）,,source
-beta_yh,0.92,x,Analogy,,,https://finance.yahoo.com/quote/VEEV/key-statistics/（頁面價格 2026-12-18 收盤 270.53）,,原始 β：Yahoo Finance（5 年月報酬）,,source
+beta_sa,0.88,x,Verified,,,https://stockanalysis.com/stocks/veev/statistics/（頁面更新 2026-11-29；價格 2026-11-27 收盤）,,原始 β：StockAnalysis（5 年）,,source
+beta_yh,0.92,x,Verified,,,https://finance.yahoo.com/quote/VEEV/key-statistics/（頁面價格 2026-12-18 收盤 270.53）,,原始 β：Yahoo Finance（5 年月報酬）,,source
 blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
 beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.63,1.23,兩來源 Blume 調整後平均；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
 erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
