@@ -11,7 +11,13 @@ _DATA = os.path.join(HERE, "..", "data")
 ROOT = os.path.dirname(os.path.dirname(HERE))
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tools", "px.py"))
 PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
-PXRF = PX.rf("US")
+# rf：共用檔 market_params 的 US 值取值日 2026-12-02，與現價日相差超過 2 個交易日（逾期）。本模型改用現價同日的美國財政部 10 年期殖利率（獨立核對建議，2026-12-21）；
+# 共用檔未改。現價日換成其他日期時改回共用檔（下一行條件）。
+_RF_SHARED = PX.rf("US")
+_RF_LOCAL = {"value": 0.0498, "date": "2026-12-18",
+             "source": "美國財政部每日公債殖利率曲線 10 年期，2026-12-18 收盤 4.98%（Advisor Perspectives 轉載：https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026 ，「The yield on the 10-year note finished December 18, 2026 at 4.98%」）",
+             "second_source": None, "tag": "Verified",
+             "note": "財政部數據經轉載取得，單一來源；共用檔 market_params_20261218.json 的 US 值為 5.08%（2026-12-02，^TNX）。"}
 # SHOP 收盤：先讀每週換價檔 data/px/closes_<日>.csv 的 SHOP 列；該檔沒有 SHOP 列時讀本批收盤檔（Yahoo）。兩者都是建置時讀檔、不寫死。
 CLOSES_EXTRA = "markets/invest_map/data/closes_extra_20261221_b2.csv"
 try:
@@ -24,6 +30,8 @@ except KeyError:
     PXC = {"close": round(float(_last["close"]), 4), "date": _last["date"], "source": f"{CLOSES_EXTRA}（Yahoo Finance 日線收盤 SHOP〔NASDAQ，美元〕，未還原股利）"}
     PXFILE = CLOSES_EXTRA
 PXDATE = datetime.date.fromisoformat(PXC["date"])
+PXRF = _RF_LOCAL if PXC["date"] == _RF_LOCAL["date"] else _RF_SHARED
+RF_LOCAL = PXRF is _RF_LOCAL
 _OUT = os.path.join(_DATA, "relmult_hist", "out")
 _RMJ = _j.load(open(os.path.join(_OUT, "shopify.json"), encoding="utf-8"))
 RMG = dict(_RMJ["groups"]["all"], window=_RMJ.get("window"), method_version=_RMJ["method_version"])
@@ -129,7 +137,7 @@ SINGLE = {
   "cash": ("現金及約當現金", 1868, "百萬美元", "2026-09-30", "合併資產負債表", SRC["Q326"], "Verified", ""),
   "ms": ("有價證券（流動）", 2859, "百萬美元", "2026-09-30", "同上", SRC["Q326"], "Verified", ""),
   "lti": ("長期投資（長期有價證券）", 524, "百萬美元", "2026-09-30", "同上（XBRL MarketableSecuritiesNoncurrent 524）", SRC["Q326"], "Verified", ""),
-  "eqinv": ("股權及其他投資（公允價值為主：Affirm 1,405、Global-E 879、Klaviyo、Flexport 可轉債 351 等）", 4911, "百萬美元", "2026-09-30", "合併資產負債表；10-Q 公允價值附註", SQ3, "Verified", ""),
+  "eqinv": ("股權及其他投資（以公允價值列帳 3,205：Affirm 1,405、Global-E 879、Klaviyo、Flexport 可轉債 351 等；其他 1,706：無易於決定公允價值者，衡量替代法，主要為私募股權）", 4911, "百萬美元", "2026-09-30", "合併資產負債表；10-Q 公允價值附註", SQ3, "Verified", ""),
   "eqm": ("權益法投資（Flexport）", 538, "百萬美元", "2026-09-30", "合併資產負債表", SRC["Q326"], "Verified", ""),
   "debt": ("有息債務（可轉換公司債已於 2025 年 11 月到期清償）", 0, "百萬美元", "2026-09-30", "XBRL ConvertibleDebtCurrent：2025-09-30 920、2025-12-31 0；2026-09-30 資產負債表無借款", SRC["xbrl"], "Verified", ""),
   "pen_q326": ("Shopify Payments 滲透率（Q3 2026）", 0.68, "比例", "Q3'26", "經 Shopify Payments 的 GMV 81.4B ÷ GMV；Q3 2025 為 65%（60.2B）", SQ3, "Verified", ""),
@@ -144,7 +152,7 @@ SINGLE = {
   "mkt_q3": ("市場反應：Q3 2026 財報後盤前下跌 6.65%（156.22 → 145.83 美元）", -0.0665, "比例", "2026-11-03", "營收符合預期、調整後 EPS 0.49 對共識 0.47；毛利率 47.6%（上年 48.9%，支付占比上升）", SRC["ai_q3"], "Interested-party", "媒體轉述"),
   "beta_ss": ("β（StockAnalysis，5 年）", 2.68, "倍", "2026-12-20", "統計頁 Beta (5Y)", SRC["beta"], "Verified", ""),
   "beta_yh": ("β（Yahoo Finance，5 年月報酬）", 2.62, "倍", "2026-10-19", "key-statistics 頁 Beta (5Y Monthly)（頁面快照 2026-10-19）", SRC["beta_yh"], "Verified", ""),
-  "rf": ("無風險利率（美國 10 年期公債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）", PXRF["tag"], ""),
+  "rf": ("無風險利率（美國 10 年期公債）", PXRF["value"], "比例", PXRF["date"], "殖利率；" + (PXRF.get("note") or ""), (PXRF["source"] if RF_LOCAL else f"software_ai/data/market_params_{PX.DATE}.json（{PXRF['source']}）"), PXRF["tag"], ""),
   "cons_tp": ("共識目標價（美元）", 177.29, "美元", "2026-11-13", "StockAnalysis：平均 177.29（中位 180、低 120、高 220；55 位分析師），共識評等 Buy；頁面價格日 2026-11-13（逾期）", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_rev26": ("共識 FY2026 營收", 15310, "百萬美元", "2026-11-05", "StockAnalysis Revenue This Year 15.31B（+32.51%）", SRC["cons"], "Interested-party", "賣方預估"),
   "cons_rev27": ("共識 FY2027 營收", 19360, "百萬美元", "2026-11-05", "StockAnalysis Revenue Next Year 19.36B（+26.40%）", SRC["cons"], "Interested-party", "賣方預估"),

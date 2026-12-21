@@ -249,7 +249,7 @@ Class B 限制表決權股（2026-09-30）,78.065084,百萬股,2026-09-30,"10-Q 
 現金及約當現金,1868,百萬美元,2026-09-30,合併資產負債表,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm,2026-12-21,Verified,
 有價證券（流動）,2859,百萬美元,2026-09-30,同上,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm,2026-12-21,Verified,
 長期投資（長期有價證券）,524,百萬美元,2026-09-30,同上（XBRL MarketableSecuritiesNoncurrent 524）,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm,2026-12-21,Verified,
-"股權及其他投資（公允價值為主：Affirm 1,405、Global-E 879、Klaviyo、Flexport 可轉債 351 等）",4911,百萬美元,2026-09-30,合併資產負債表；10-Q 公允價值附註,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm,2026-12-21,Verified,
+"股權及其他投資（以公允價值列帳 3,205：Affirm 1,405、Global-E 879、Klaviyo、Flexport 可轉債 351 等；其他 1,706：無易於決定公允價值者，衡量替代法，主要為私募股權）",4911,百萬美元,2026-09-30,合併資產負債表；10-Q 公允價值附註,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm,2026-12-21,Verified,
 權益法投資（Flexport）,538,百萬美元,2026-09-30,合併資產負債表,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000067/exhibit991pressreleaseq320.htm,2026-12-21,Verified,
 有息債務（可轉換公司債已於 2025 年 11 月到期清償）,0,百萬美元,2026-09-30,XBRL ConvertibleDebtCurrent：2025-09-30 920、2025-12-31 0；2026-09-30 資產負債表無借款,https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json,2026-12-21,Verified,
 Shopify Payments 滲透率（Q3 2026）,0.68,比例,Q3'26,經 Shopify Payments 的 GMV 81.4B ÷ GMV；Q3 2025 為 65%（60.2B）,https://www.sec.gov/Archives/edgar/data/1594805/000159480526000068/shop-20260930.htm,2026-12-21,Verified,
@@ -264,7 +264,7 @@ Google 2026-01-11 發布 Universal Commerce Protocol（Shopify 共同主導）�
 市場反應：Q3 2026 財報後盤前下跌 6.65%（156.22 → 145.83 美元）,-0.0665,比例,2026-11-03,營收符合預期、調整後 EPS 0.49 對共識 0.47；毛利率 47.6%（上年 48.9%，支付占比上升）,https://ppc.land/shopify-revenue-gains-32-to-3-7bn-as-ai-referred-orders-rise-3-3x/,2026-12-21,Interested-party,媒體轉述
 β（StockAnalysis，5 年）,2.68,倍,2026-12-20,統計頁 Beta (5Y),https://stockanalysis.com/stocks/shop/statistics/,2026-12-21,Verified,
 β（Yahoo Finance，5 年月報酬）,2.62,倍,2026-10-19,key-statistics 頁 Beta (5Y Monthly)（頁面快照 2026-10-19）,https://finance.yahoo.com/quote/SHOP/key-statistics/,2026-12-21,Verified,
-無風險利率（美國 10 年期公債）,0.0508,比例,2026-12-02,殖利率；11-30 至 12-02 上升約 15bp（^TNX 12-01 5.054、12-02 5.076）。FRED 公布 12-02 值後應複核。,software_ai/data/market_params_20261218.json（CBOE 10 年期殖利率指數 ^TNX 收盤 5.076（Yahoo Finance，GitHub Actions run 47047016225））,2026-12-21,Verified,
+無風險利率（美國 10 年期公債）,0.0498,比例,2026-12-18,殖利率；財政部數據經轉載取得，單一來源；共用檔 market_params_20261218.json 的 US 值為 5.08%（2026-12-02，^TNX）。,"美國財政部每日公債殖利率曲線 10 年期，2026-12-18 收盤 4.98%（Advisor Perspectives 轉載：https://www.advisorperspectives.com/dshort/updates/2026/12/18/treasury-yields-snapshot-december-18-2026 ，「The yield on the 10-year note finished December 18, 2026 at 4.98%」）",2026-12-21,Verified,
 共識目標價（美元）,177.29,美元,2026-11-13,StockAnalysis：平均 177.29（中位 180、低 120、高 220；55 位分析師），共識評等 Buy；頁面價格日 2026-11-13（逾期）,https://stockanalysis.com/stocks/shop/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2026 營收,15310,百萬美元,2026-11-05,StockAnalysis Revenue This Year 15.31B（+32.51%）,https://stockanalysis.com/stocks/shop/forecast/,2026-12-21,Interested-party,賣方預估
 共識 FY2027 營收,19360,百萬美元,2026-11-05,StockAnalysis Revenue Next Year 19.36B（+26.40%）,https://stockanalysis.com/stocks/shop/forecast/,2026-12-21,Interested-party,賣方預估

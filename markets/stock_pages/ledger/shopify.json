@@ -10,14 +10,14 @@
   "page": "Shopify",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 73.8158359628916,
+  "value": 73.8992653102453,
   "source": "Val!B8"
  },
  {
   "page": "Shopify",
   "fig": "估值",
   "label": "現金流折現目標價（情境加權）",
-  "value": 35.1997417813777,
+  "value": 35.3666004760851,
   "source": "Val!B6"
  },
  {
@@ -59,28 +59,28 @@
   "page": "Shopify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 樂觀（A）",
-  "value": 36.8417886526494,
+  "value": 37.0218636734817,
   "source": "Val!B50"
  },
  {
   "page": "Shopify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 基準（B）",
-  "value": 35.4780286440995,
+  "value": 35.6469719900055,
   "source": "Val!C50"
  },
  {
   "page": "Shopify",
   "fig": "表2",
   "label": "現金流折現（12 個月後） 保守（C）",
-  "value": 33.0011211846626,
+  "value": 33.1505942508479,
   "source": "Val!D50"
  },
  {
   "page": "Shopify",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": -0.5545480902607471,
+  "value": -0.5540446242819064,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,21 +94,21 @@
   "page": "Shopify",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 74.9437107721489,
+  "value": 75.033748282565,
   "source": "Val!B98"
  },
  {
   "page": "Shopify",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 74.0013202409918,
+  "value": 74.0857919139449,
   "source": "Val!B99"
  },
  {
   "page": "Shopify",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 72.3169925974338,
+  "value": 72.3917291305265,
   "source": "Val!B100"
  },
  {
@@ -668,511 +668,511 @@
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 74.3677230934291,
+  "value": 74.4517762037263,
   "source": "Sens!D4"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 0.00747654108821516,
+  "value": 0.0074765410882156,
   "source": "Sens!E4"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": 73.4447013973335,
+  "value": 73.5277112748786,
   "source": "Sens!D5"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": -0.0050278447804164,
+  "value": -0.00502784478041607,
   "source": "Sens!E5"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：股權投資計入比例（股權及其他投資＋權益法投資進股權橋的比例）：低",
-  "value": 72.5619148625386,
+  "value": 72.6466634797547,
   "source": "Sens!D6"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：股權投資計入比例（股權及其他投資＋權益法投資進股權橋的比例）：低",
-  "value": -0.0169871557233784,
+  "value": -0.0169501256234674,
   "source": "Sens!E6"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 GMV、MRR 與分部營收相對『Q3 2026 x (Q4 2025 ÷ Q3 20",
-  "value": 72.9217599707513,
+  "value": 73.0037904555466,
   "source": "Sens!D7"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 GMV、MRR 與分部營收相對『Q3 2026 x (Q4 2025 ÷ Q3 20",
-  "value": -0.0121122518017647,
+  "value": -0.0121175068647745,
   "source": "Sens!E7"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 GMV、MRR 與分部營收相對『Q3 2026 x (Q4 2025 ÷ Q3 20",
-  "value": 74.7060230870984,
+  "value": 74.790842122136,
   "source": "Sens!D8"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 GMV、MRR 與分部營收相對『Q3 2026 x (Q4 2025 ÷ Q3 20",
-  "value": 0.0120595684190898,
+  "value": 0.0120647588057563,
   "source": "Sens!E8"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：基準 GMV 年增 FY2027（代理式購物增量之前）：低",
-  "value": 71.5215184875623,
+  "value": 71.5995122774481,
   "source": "Sens!D9"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：基準 GMV 年增 FY2027（代理式購物增量之前）：低",
-  "value": -0.0310816431921558,
+  "value": -0.0311201068527858,
   "source": "Sens!E9"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：基準 GMV 年增 FY2027（代理式購物增量之前）：高",
-  "value": 76.1589861537645,
+  "value": 76.2483799352421,
   "source": "Sens!D10"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：基準 GMV 年增 FY2027（代理式購物增量之前）：高",
-  "value": 0.0317431911500785,
+  "value": 0.0317880646733726,
   "source": "Sens!E10"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：基準 GMV 年增 FY2032（FY2027 起線性）：低",
-  "value": 73.4479163002015,
+  "value": 73.5271304242715,
   "source": "Sens!D11"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：基準 GMV 年增 FY2032（FY2027 起線性）：低",
-  "value": -0.00498429175651494,
+  "value": -0.00503570481264581,
   "source": "Sens!E11"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：基準 GMV 年增 FY2032（FY2027 起線性）：高",
-  "value": 74.1100192720724,
+  "value": 74.1968278876684,
   "source": "Sens!D12"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：基準 GMV 年增 FY2032（FY2027 起線性）：高",
-  "value": 0.00398536852347919,
+  "value": 0.00402659723576249,
   "source": "Sens!E12"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：抽成率 FY2027（商家解決方案營收 ÷ GMV；代理效果前）：低",
-  "value": 72.3773614567562,
+  "value": 72.4607531623479,
   "source": "Sens!D13"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率 FY2027（商家解決方案營收 ÷ GMV；代理效果前）：低",
-  "value": -0.0194873428901968,
+  "value": -0.0194658518167699,
   "source": "Sens!E13"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：抽成率 FY2027（商家解決方案營收 ÷ GMV；代理效果前）：高",
-  "value": 75.0745011557601,
+  "value": 75.1579634396555,
   "source": "Sens!D14"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率 FY2027（商家解決方案營收 ÷ GMV；代理效果前）：高",
-  "value": 0.0170514250289227,
+  "value": 0.0170326203396733,
   "source": "Sens!E14"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：抽成率 FY2032（FY2027 起線性；代理效果前）：低",
-  "value": 73.2884063031207,
+  "value": 73.3674011481887,
   "source": "Sens!D15"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率 FY2032（FY2027 起線性；代理效果前）：低",
-  "value": -0.00714521014211711,
+  "value": -0.007197150875908,
   "source": "Sens!E15"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：抽成率 FY2032（FY2027 起線性；代理效果前）：高",
-  "value": 74.2377796907083,
+  "value": 74.3247566398905,
   "source": "Sens!D16"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：抽成率 FY2032（FY2027 起線性；代理效果前）：高",
-  "value": 0.00571616811369324,
+  "value": 0.00575772070072533,
   "source": "Sens!E16"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：MRR 年增 FY2027：低",
-  "value": 72.8227626686368,
+  "value": 72.9008872265488,
   "source": "Sens!D17"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：MRR 年增 FY2027：低",
-  "value": -0.0134533908788086,
+  "value": -0.0135099865946581,
   "source": "Sens!E17"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：MRR 年增 FY2027：高",
-  "value": 74.8776143963585,
+  "value": 74.9669011125033,
   "source": "Sens!D18"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：MRR 年增 FY2027：高",
-  "value": 0.0143841551019035,
+  "value": 0.0144471774891919,
   "source": "Sens!E18"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：MRR 年增 FY2032（FY2027 起線性）：低",
-  "value": 73.5077837049194,
+  "value": 73.5885199725973,
   "source": "Sens!D19"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：MRR 年增 FY2032（FY2027 起線性）：低",
-  "value": -0.00417325434242943,
+  "value": -0.00420498548048376,
   "source": "Sens!E19"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：MRR 年增 FY2032（FY2027 起線性）：高",
-  "value": 74.2502202850091,
+  "value": 74.3374624334324,
   "source": "Sens!D20"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：MRR 年增 FY2032（FY2027 起線性）：高",
-  "value": 0.00588470368791705,
+  "value": 0.0059296546636487,
   "source": "Sens!E20"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：代理式購物（AI 代理推薦與代買）占 GMV 比例 FY2026E：低",
-  "value": 73.8209958960516,
+  "value": 73.9044618371154,
   "source": "Sens!D21"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：代理式購物（AI 代理推薦與代買）占 GMV 比例 FY2026E：低",
-  "value": 6.99027937933749e-05,
+  "value": 7.03190599837811e-05,
   "source": "Sens!E21"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：代理式購物（AI 代理推薦與代買）占 GMV 比例 FY2026E：高",
-  "value": 73.8053975336082,
+  "value": 73.8887527456275,
   "source": "Sens!D22"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：代理式購物（AI 代理推薦與代買）占 GMV 比例 FY2026E：高",
-  "value": -0.000141411787148771,
+  "value": -0.000142255333306252,
   "source": "Sens!E22"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：訂閱解決方案營收成本率 FY2027：低",
-  "value": 73.8896361839355,
+  "value": 73.9731184917832,
   "source": "Sens!D23"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱解決方案營收成本率 FY2027：低",
-  "value": 0.000999788461123696,
+  "value": 0.000999376397422092,
   "source": "Sens!E23"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：訂閱解決方案營收成本率 FY2027：高",
-  "value": 73.7420357418477,
+  "value": 73.8254121287074,
   "source": "Sens!D24"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱解決方案營收成本率 FY2027：高",
-  "value": -0.000999788461123696,
+  "value": -0.000999376397422203,
   "source": "Sens!E24"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：訂閱解決方案營收成本率 FY2032（FY2027 起線性）：低",
-  "value": 74.2098621409507,
+  "value": 74.2964611240956,
   "source": "Sens!D25"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱解決方案營收成本率 FY2032（FY2027 起線性）：低",
-  "value": 0.00533796268672204,
+  "value": 0.0053748276411516,
   "source": "Sens!E25"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：訂閱解決方案營收成本率 FY2032（FY2027 起線性）：高",
-  "value": 73.4218097848324,
+  "value": 73.502069496395,
   "source": "Sens!D26"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱解決方案營收成本率 FY2032（FY2027 起線性）：高",
-  "value": -0.00533796268672315,
+  "value": -0.0053748276411516,
   "source": "Sens!E26"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：商家解決方案營收成本率 FY2027：低",
-  "value": 74.047364011606,
+  "value": 74.1309769978693,
   "source": "Sens!D27"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：商家解決方案營收成本率 FY2027：低",
-  "value": 0.00313656339041946,
+  "value": 0.00313550732407442,
   "source": "Sens!E27"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：商家解決方案營收成本率 FY2027：高",
-  "value": 73.5843079141771,
+  "value": 73.6675536226213,
   "source": "Sens!D28"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：商家解決方案營收成本率 FY2027：高",
-  "value": -0.00313656339042057,
+  "value": -0.00313550732407453,
   "source": "Sens!E28"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：商家解決方案營收成本率 FY2032（FY2027 起線性）：低",
-  "value": 75.2709812834597,
+  "value": 75.3663159422027,
   "source": "Sens!D29"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：商家解決方案營收成本率 FY2032（FY2027 起線性）：低",
-  "value": 0.0197131862233415,
+  "value": 0.0198520327069343,
   "source": "Sens!E29"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：商家解決方案營收成本率 FY2032（FY2027 起線性）：高",
-  "value": 72.3606906423235,
+  "value": 72.4322146782879,
   "source": "Sens!D30"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：商家解決方案營收成本率 FY2032（FY2027 起線性）：高",
-  "value": -0.0197131862233413,
+  "value": -0.0198520327069341,
   "source": "Sens!E30"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 營業費用（含交易與放款損失）占營收：低",
-  "value": 73.8497048886804,
+  "value": 73.9331457073916,
   "source": "Sens!D31"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 營業費用（含交易與放款損失）占營收：低",
-  "value": 0.000458830078221117,
+  "value": 0.000458467306867938,
   "source": "Sens!E31"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：Q4 2026 營業費用（含交易與放款損失）占營收：高",
-  "value": 73.7819670371027,
+  "value": 73.8653849130989,
   "source": "Sens!D32"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4 2026 營業費用（含交易與放款損失）占營收：高",
-  "value": -0.000458830078222228,
+  "value": -0.00045846730686927,
   "source": "Sens!E32"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：營業費用（含交易與放款損失）占營收 FY2032（由 FY2026E 線性）：低",
-  "value": 75.6655204830335,
+  "value": 75.7633360736328,
   "source": "Sens!D33"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用（含交易與放款損失）占營收 FY2032（由 FY2026E 線性）：低",
-  "value": 0.0250580989297713,
+  "value": 0.0252244830251251,
   "source": "Sens!E33"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：營業費用（含交易與放款損失）占營收 FY2032（由 FY2026E 線性）：高",
-  "value": 71.3495899360357,
+  "value": 71.4138376257286,
   "source": "Sens!D34"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用（含交易與放款損失）占營收 FY2032（由 FY2026E 線性）：高",
-  "value": -0.0334107985730286,
+  "value": -0.0336326440335005,
   "source": "Sens!E34"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：低",
-  "value": 73.866796799746,
+  "value": 73.9503108752166,
   "source": "Sens!D35"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：低",
-  "value": 0.000690378103690659,
+  "value": 0.000690745229428247,
   "source": "Sens!E35"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收：高",
-  "value": 73.6629534523284,
+  "value": 73.7461286153315,
   "source": "Sens!D36"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收：高",
-  "value": -0.00207113431107198,
+  "value": -0.00207223568828319,
   "source": "Sens!E36"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：放款與商家預支款餘額占年度 GMV（Shopify Capital）：低",
-  "value": 74.3270083705956,
+  "value": 74.4106033575573,
   "source": "Sens!D37"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：放款與商家預支款餘額占年度 GMV（Shopify Capital）：低",
-  "value": 0.0069249694328597,
+  "value": 0.00691939284058241,
   "source": "Sens!E37"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：放款與商家預支款餘額占年度 GMV（Shopify Capital）：高",
-  "value": 73.4113604884359,
+  "value": 73.4946587701099,
   "source": "Sens!D38"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：放款與商家預支款餘額占年度 GMV（Shopify Capital）：高",
-  "value": -0.00547952169313681,
+  "value": -0.0054751091020564,
   "source": "Sens!E38"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：Shopify Capital 放款增量是否扣入 FCFF（1＝扣；0＝不扣，同公司自由現金流定義）",
-  "value": 75.0963315690171,
+  "value": 75.1815215808368,
   "source": "Sens!D39"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：Shopify Capital 放款增量是否扣入 FCFF（1＝扣；0＝不扣，同公司自由現金流定義）",
-  "value": 0.0173471666265383,
+  "value": 0.0173514075574137,
   "source": "Sens!E39"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：現金與有價證券收益率（EPS 用）：低",
-  "value": 73.8158359628916,
+  "value": 73.8992653102453,
   "source": "Sens!D40"
  },
  {
@@ -1186,7 +1186,7 @@
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：現金與有價證券收益率（EPS 用）：高",
-  "value": 73.8158359628916,
+  "value": 73.8992653102453,
   "source": "Sens!D41"
  },
  {
@@ -1200,189 +1200,189 @@
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 74.8758600887138,
+  "value": 74.966152978863,
   "source": "Sens!D42"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.0143603890953032,
+  "value": 0.014437053793954,
   "source": "Sens!E42"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 72.8441471808879,
+  "value": 72.9212849473458,
   "source": "Sens!D43"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0131636900040282,
+  "value": -0.0132339659777905,
   "source": "Sens!E43"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（不含放款）：低",
-  "value": 74.0318305024863,
+  "value": 74.1155911843813,
   "source": "Sens!D44"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（不含放款）：低",
-  "value": 0.00292612739227516,
+  "value": 0.00292730750742676,
   "source": "Sens!E44"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量（不含放款）：高",
-  "value": 73.5998414232968,
+  "value": 73.6829394361093,
   "source": "Sens!D45"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量（不含放款）：高",
-  "value": -0.00292612739227649,
+  "value": -0.00292730750742676,
   "source": "Sens!E45"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 75.205678126641,
+  "value": 75.3103786072791,
   "source": "Sens!D46"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 0.0188285094332346,
+  "value": 0.0190950923680993,
   "source": "Sens!E46"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": 72.6951533064339,
+  "value": 72.7626991700837,
   "source": "Sens!D47"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：β（兩來源各自 Blume 調整後平均＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": -0.015182144073002,
+  "value": -0.0153799382901851,
   "source": "Sens!E47"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 75.8688859233414,
+  "value": 75.9843510555226,
   "source": "Sens!D48"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0278131370276955,
+  "value": 0.0282152432304117,
   "source": "Sens!E48"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 72.3065574172772,
+  "value": 72.3688592109781,
   "source": "Sens!D49"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0204465413948998,
+  "value": -0.0207093547255472,
   "source": "Sens!E49"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：低",
-  "value": 73.7455811843701,
+  "value": 73.828248700512,
   "source": "Sens!D50"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：低",
-  "value": -0.000951757540981091,
+  "value": -0.000960992094240054,
   "source": "Sens!E50"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：高",
-  "value": 73.8860907414131,
+  "value": 73.9702819199786,
   "source": "Sens!D51"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：高",
-  "value": 0.00095175754098098,
+  "value": 0.000960992094240165,
   "source": "Sens!E51"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
-  "value": 54.4677539386089,
+  "value": 54.5511832859626,
   "source": "Sens!D52"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
-  "value": -0.262112889082626,
+  "value": -0.261816973999068,
   "source": "Sens!E52"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
-  "value": 104.157247992733,
+  "value": 104.240677340087,
   "source": "Sens!D53"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：同業倍數相對調整：相對倍數（relmult_hist 同口徑讀數：歷史 PS 讀數與 PSG 讀數〔",
-  "value": 0.411042043134139,
+  "value": 0.410577992926747,
   "source": "Sens!E53"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：同業 P/S＝2026-12-18 現價中位（高案：資料庫最近一季中位）：高",
-  "value": 81.3345918806977,
+  "value": 81.4180212280514,
   "source": "Sens!D54"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（高案：資料庫最近一季中位）：高",
-  "value": 0.101858304789583,
+  "value": 0.101743310792614,
   "source": "Sens!E54"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
-  "value": 73.8158359628916,
+  "value": 73.8992653102453,
   "source": "Sens!D55"
  },
  {
@@ -1396,112 +1396,112 @@
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 89.2622736354971,
+  "value": 89.3123312439094,
   "source": "Sens!D56"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": 0.209256421350707,
+  "value": 0.208568594950933,
   "source": "Sens!E56"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 58.3693982902861,
+  "value": 58.4861993765812,
   "source": "Sens!D57"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": -0.209256421350707,
+  "value": -0.208568594950933,
   "source": "Sens!E57"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
-  "value": 67.6640736401151,
+  "value": 67.7475029874688,
   "source": "Sens!D58"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數改用前瞻 PSG 版（共識 FY2027E 營收年增：本公司 ÷ 同業中位；與 PS 讀數幾",
-  "value": -0.0833393301387128,
+  "value": -0.0832452433315818,
   "source": "Sens!E58"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：低",
-  "value": 71.5805945706719,
+  "value": 71.6640239180256,
   "source": "Sens!D59"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：低",
-  "value": -0.0302813259927501,
+  "value": -0.0302471395735215,
   "source": "Sens!E59"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
-  "value": 76.1436345448057,
+  "value": 76.2270638921594,
   "source": "Sens!D60"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
-  "value": 0.0315352193949863,
+  "value": 0.031499617379706,
   "source": "Sens!E60"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
-  "value": 30.1684614286417,
+  "value": 30.2518907759954,
   "source": "Sens!D61"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
-  "value": -0.591300958187239,
+  "value": -0.590633402795125,
   "source": "Sens!E61"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：代理式購物不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.20、agc_B",
-  "value": 73.3150637120675,
+  "value": 73.3956319850948,
   "source": "Sens!D62"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：代理式購物不利組合：情境 B 的代理占比與抽成流失改用情境 C 值（agp_B＝0.20、agc_B",
-  "value": -0.00678407613070786,
+  "value": -0.00681513304680559,
   "source": "Sens!E62"
  },
  {
   "page": "Shopify",
   "fig": "圖1",
   "label": "敏感度：代理式購物有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.50、agc",
-  "value": 74.2870312284701,
+  "value": 74.3732434945554,
   "source": "Sens!D63"
  },
  {
   "page": "Shopify",
   "fig": "圖3",
   "label": "敏感度相對基準：代理式購物有利組合：情境 B 的新增需求比例與抽成流失改用情境 A 值（agu_B＝0.50、agc",
-  "value": 0.00638338995192544,
+  "value": 0.00641384163049841,
   "source": "Sens!E63"
  },
  {
@@ -1536,7 +1536,7 @@
   "page": "Shopify",
   "fig": "表4",
   "label": "RevDCF：現價隱含 FY2028–FY2032 EBIT 利益率",
-  "value": 1.31166136647069,
+  "value": 1.30130674924936,
   "source": "RevDCF!B9"
  },
  {
@@ -1578,7 +1578,7 @@
   "page": "Shopify",
   "fig": "表4",
   "label": "RevDCF：模型 WACC",
-  "value": 0.156075,
+  "value": 0.155075,
   "source": "RevDCF!B15"
  },
  {
@@ -2068,7 +2068,7 @@
   "page": "Shopify",
   "fig": "表8",
   "label": "Q4'26 自由現金流利益率（Q4 不含營運資金變動） 說明",
-  "value": "對照公司指引：與 Q4 2025 相當（差距欄為百分點差）",
+  "value": "對照公司指引：與 Q4 2025 相當。口徑不同：模型自由現金流扣 Shopify Capital 放款與商家預支款餘額增量，公司定義（2026-04 起改列投資活動）不扣（差距欄為百分點差）",
   "source": "Recon!F7"
  },
  {
@@ -2137,64 +2137,64 @@
  {
   "page": "Shopify",
   "fig": "表8",
-  "label": "FY2024A 模型",
-  "value": 292275.0,
-  "source": "Recon!C14"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
-  "label": "FY2024A 對照",
-  "value": 6530.0,
-  "source": "Recon!D14"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
-  "label": "FY2025A 模型",
-  "value": 378441.0,
-  "source": "Recon!C15"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
-  "label": "FY2025A 對照",
-  "value": 8804.0,
-  "source": "Recon!D15"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
-  "label": "FY2026E 模型",
-  "value": 495813.166183039,
-  "source": "Recon!C16"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
-  "label": "FY2026E 對照",
-  "value": 12029.0839160839,
-  "source": "Recon!D16"
- },
- {
-  "page": "Shopify",
-  "fig": "表8",
   "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 模型",
-  "value": 73.8158359628916,
-  "source": "Recon!C19"
+  "value": 73.8992653102453,
+  "source": "Recon!C14"
  },
  {
   "page": "Shopify",
   "fig": "表8",
   "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 對照",
   "value": 177.29,
-  "source": "Recon!D19"
+  "source": "Recon!D14"
  },
  {
   "page": "Shopify",
   "fig": "表8",
   "label": "共識平均目標價（StockAnalysis；頁面價格日 2026-11-13） 說明",
   "value": "55 位分析師；中位 180、低 120、高 220",
+  "source": "Recon!F14"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "抽成率（商家解決方案營收 ÷ GMV） 模型",
+  "value": 0.0242613240965109,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "抽成率（商家解決方案營收 ÷ GMV） 對照",
+  "value": 0.0232638641162031,
+  "source": "Recon!D18"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "抽成率（商家解決方案營收 ÷ GMV） 說明",
+  "value": "FY2024A 2.23%；上升來自 Shopify Payments 滲透率提高（Q3'26 68%，上年 65%）",
+  "source": "Recon!F18"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "訂閱換算係數（訂閱營收 ÷ 平均 MRR x 12） 模型",
+  "value": 1.2305377728845,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "訂閱換算係數（訂閱營收 ÷ 平均 MRR x 12） 對照",
+  "value": 1.19756309834639,
+  "source": "Recon!D19"
+ },
+ {
+  "page": "Shopify",
+  "fig": "表8",
+  "label": "訂閱換算係數（訂閱營收 ÷ 平均 MRR x 12） 說明",
+  "value": "FY2024A 1.216；FY2027E 起固定在 FY2026E 值",
   "source": "Recon!F19"
  },
  {
