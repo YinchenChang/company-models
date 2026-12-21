@@ -518,6 +518,20 @@ def scan(wb):
     return dict(e6=len(e6), e6_cells=e6, oai_refs=len(oai), oai_cells=oai, rvs_refs=len(rvs), rvs_cells=rvs, bridge_refs=len(brg), bridge_cells=brg)
 
 
+def weekly_px(wb):
+    """每週換價（../tools/weekly_px/README.md；2026-12-21 接入）：現價 mkt_px 與五家同業收盤換成 markets/prices/closes_latest.csv 的最新收盤。
+    輸入表保留 2026-11-20 錨點；換價清單 px_inputs.json。最新收盤與錨點相同時什麼都不動。發行價 ipo_px 不隨市價變動。"""
+    sys.path.insert(0, str(ROOT.parent / "tools" / "weekly_px"))
+    import hook  # noqa: E402
+    log = hook.apply(wb, "anthropic")
+    # SRC_ANT 換過價的列，日期序列值（J 欄）跟著期間（I 欄）
+    ws = wb["SRC_ANT"]
+    for x in log:
+        if x[0] == "SRC_ANT" and x[2] == "date" and x[1].startswith("I"):
+            ws["J" + x[1][1:]].value = dt.datetime.fromisoformat(x[3])
+    return log
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tk-dir", required=True, type=Path)
@@ -526,12 +540,15 @@ def main():
     ap.add_argument("--oai-xlsx", required=True, type=Path)
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--oai-commit", default="", help="OAI_Link 記錄的提交（每週換價沿用現行成品的值；空白＝目前 HEAD）")
     ap.add_argument("--no-lo", action="store_true", help="略過 LibreOffice 重算（輸出無快取值；僅供除錯）")
     a = ap.parse_args()
     D = Data()
     snap = read_snapshot(a.tk_dir, source=a.tk_source)
     snap["nonnv"] = read_nonnv(a.tk_dir, source=a.tk_source)
     oai = read_oai(a.oai_xlsx)
+    if a.oai_commit:
+        oai["commit"] = a.oai_commit
     outdir = ROOT / "build_out"
     outdir.mkdir(parents=True, exist_ok=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -570,6 +587,7 @@ def main():
     ids = sheet_checks(ctx, rows)
     preserve.write_defaults(wb, final)
     D.save_registry()
+    weekly_px(wb)
     raw = Path(tempfile.mkdtemp()) / a.out.name
     wb.save(raw)
     if a.no_lo:

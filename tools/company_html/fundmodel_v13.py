@@ -270,23 +270,27 @@ def sens_v13(B, M, s6_html: str):
 def revdcf_v13(B, M):
     sp = M.span
     g = lambda n: B.cell(n)  # noqa: E731
+    # 2026-12-21：每週換價後反解可能無解、同業法與現價的高低也會變，文字依數字走，不寫死
+    w_ok = g("RVD_WACC")[1] > g("VAL_g")[1] + 0.0051   # 搜尋下界＝永續成長率＋0.5 個百分點；停在下界＝無解
+    cheap = g("RVD_CompMult")[1] < g("RVD_AdjMult")[1]
 
     def tr(lab, imp, base, fi, fb, note):
         b_ = sp(*g(base), fb) if base else "1（模型）"
         return f'<tr><td>{lab}</td><td><b>{sp(*g(imp), fi)}</b></td><td>{b_}</td><td class="note">{note}</td></tr>'
     main = ('<div class="tw"><table class="rd"><thead><tr><th>現價隱含什麼</th><th>現價隱含</th><th>模型基準</th><th>讀法</th></tr></thead><tbody>'
             + tr("支持現價所需的企業價值（十億美元）", "RVD_EVReq", "RVD_EVB", "n0", "n0", "DCF 情境 B 路徑；約為模型的 " + sp(*g("RVD_EVMult"), "n2") + " 倍")
-            + tr("(a) 隱含 WACC（折現率）", "RVD_WACC", "RVD_WACC0", "p1", "p1", "其餘不變，折現率要降到這個水準，DCF 才等於現價")
+            + tr("(a) 隱含 WACC（折現率）", "RVD_WACC", "RVD_WACC0", "p1", "p1", "其餘不變，折現率要降到這個水準，DCF 才等於現價" if w_ok else "無解：左欄是搜尋下界（接近永續成長率），折現率降到這裡仍撐不起現價")
             + tr("(b) 隱含營收倍數（2027 年起營收等比例放大）", "RVD_RevMult", None, "n2", "n2", "模型＝1；利益率不變，營收要放大這麼多倍")
             + tr("　對應 2030 年營收總額（十億美元）", "RVD_Rev2030Gross", "RVD_Rev2030Gross0", "n0", "n0", "同一倍數下的 2030 年營收")
             + tr("(c) 隱含終值期營業利益率", "RVD_TermMargin", "RVD_TermMargin0", "p1", "p1", "只改永續期的獲利率；其餘不變")
             + tr("(d) 隱含同業倍數（企業價值 ÷ 未來 12 個月營收）", "RVD_CompMult", "RVD_AdjMult", "n2", "n2", "模型欄為調整後倍數；同業中位數 " + sp(*g("RVD_PeerMult"), "n2"))
             + tr("　隱含相對同業係數", "RVD_CompCoef", "RVD_AdjCoef", "n2", "n2", "1＝與同業中位數同價")
             + "</tbody></table></div>")
-    read = ('<p class="note">讀法：以 DCF 看，現價 ' + sp(*g("RVD_Px"), "n2") + ' 美元需要折現率降到 ' + sp(*g("RVD_WACC"), "p1")
+    read = ('<p class="note">讀法：以 DCF 看，現價 ' + sp(*g("RVD_Px"), "n2") + ' 美元需要' + ('折現率降到 ' + sp(*g("RVD_WACC"), "p1") if w_ok else '的折現率無解（降到 ' + sp(*g("RVD_WACC"), "p1") + ' 仍不夠）')
             + '，或營收放大到模型的約 ' + sp(*g("RVD_RevMult"), "n1") + ' 倍，或永續期營業利益率達 ' + sp(*g("RVD_TermMargin"), "p0")
-            + '——三者都明顯超出模型基準，DCF 單獨無法支持現價。以同業倍數看則相反：現價只隱含約 ' + sp(*g("RVD_CompMult"), "n1")
-            + ' 倍營收，低於同業中位數，所以同業倍數法給出的目標價高於現價。兩種方法對現價的判讀方向相反，是本檔的核心爭議。</p>')
+            + '——三者都明顯超出模型基準，DCF 單獨無法支持現價。以同業倍數看，現價隱含約 ' + sp(*g("RVD_CompMult"), "n1") + ' 倍營收，'
+            + ('低於模型調整後的倍數，所以同業倍數法給出的目標價高於現價。兩種方法對現價的判讀方向相反，是本檔的核心爭議。</p>' if cheap
+               else '高於模型調整後的倍數，所以兩種方法都認為現價偏高。</p>'))
     chk = ('<details class="more"><summary>展開：反解方法與核對</summary><ul class="note">'
            '<li>DCF 以情境 B（基準）路徑反解「評價日每股價值推到目標時點＝現價」；DCF 目標價本身是三情境加權。一次只動一個驅動，其餘維持基準。</li>'
            '<li>(a) 折現率與 (b) 營收倍數用二分法 40 次（營收放大時，虧損扣抵與稅逐年重算）；(c)、(d) 為封閉解。</li>'
