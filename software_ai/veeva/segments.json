@@ -1,0 +1,76 @@
+{
+ "company": "Veeva Systems",
+ "ticker": "VEEV",
+ "model_sheet": "PL",
+ "note": "官方報告分部：單一營運與應報導分部（10-K FY2026：主要營運決策者為執行長，以合併基礎檢視財務，『the Company operates as a single operating and reportable segment』）。官方營收線＝Subscription services（訂閱服務）與 Professional services and other（專業服務與其他）；另揭露產品領域（Veeva Commercial Solutions 商業解決方案、Veeva R&D and Quality Solutions 研發與品質解決方案）的訂閱營收，是揭露備註，不是分部。命題模組（S 原型：按席位＋AI 加價）：商業訂閱＝無侵蝕路徑 ×（1＋年增 − 業務代表減少侵蝕 − Salesforce 流失）；研發與品質訂閱＝無侵蝕路徑 ×（1＋年增 − 使用者席位侵蝕）；AI 代理加價營收另列。會計年度截止 1 月 31 日。金額 US$M。",
+ "official_segments": [
+  {
+   "name": "Veeva 單一分部（合併營收）",
+   "label": "營收",
+   "period": "FY2026",
+   "value": 3195.311,
+   "unit": "US$M",
+   "source": "Veeva Q4／FY2026 新聞稿（8-K 附件 99.1）與 10-K FY2026（單一營運與應報導分部）；data/facts_veeva.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm",
+   "operatingIncome": 916.369,
+   "ttm2027q3": 3600.298,
+   "ttmOperatingIncome": 1096.13
+  }
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "revenue": 3195.311,
+  "operatingIncome": 916.369,
+  "ttm2027q3Revenue": 3600.298,
+  "ttm2027q3OperatingIncome": 1096.13,
+  "check": "單一分部＝合併；訂閱服務＋專業服務與其他 − 營收合計：FY2026 差 0（2,684.194＋511.117＝3,195.311）；近四季（Q4 FY2026＋9M FY2027）差 0（2,996.883＋603.415＝3,600.298）；商業＋研發與品質訂閱＝訂閱營收（FY2026：1,257.568＋1,426.626＝2,684.194）。US$M。"
+ },
+ "sublines": [
+  {
+   "parent": "營收",
+   "labels": [
+    "訂閱",
+    "專業服務與其他"
+   ],
+   "values": {
+    "FY2026": {
+     "訂閱": 2684.194,
+     "專業服務與其他": 511.117
+    },
+    "TTM2027Q3": {
+     "訂閱": 2996.883,
+     "專業服務與其他": 603.415
+    }
+   },
+   "drivers": {
+    "訂閱": "商業訂閱（命題模組）＋研發與品質訂閱（命題模組）＋AI 代理加價營收",
+    "專業服務與其他": "訂閱營收 × 專業服務比率（ps_pct，近四季水準）"
+   }
+  },
+  {
+   "parent": "訂閱",
+   "labels": [
+    "訂閱：商業解決方案（官方產品領域揭露；AI 加價依核心占比分攤）",
+    "訂閱：R&D 與品質解決方案（官方產品領域揭露）"
+   ],
+   "values": {
+    "FY2026": {
+     "訂閱：商業解決方案（官方產品領域揭露；AI 加價依核心占比分攤）": 1257.568,
+     "訂閱：R&D 與品質解決方案（官方產品領域揭露）": 1426.626
+    },
+    "TTM2027Q3": {
+     "訂閱：商業解決方案（官方產品領域揭露；AI 加價依核心占比分攤）": 1374.077,
+     "訂閱：R&D 與品質解決方案（官方產品領域揭露）": 1622.806
+    }
+   },
+   "drivers": {
+    "訂閱：商業解決方案（官方產品領域揭露；AI 加價依核心占比分攤）": "無侵蝕路徑年增 g_com 減業務代表減少侵蝕 repl×crm_sh、減 Salesforce 流失 sf×crm_sh（分 sf_len 年）",
+    "訂閱：R&D 與品質解決方案（官方產品領域揭露）": "無侵蝕路徑年增 g_rd 減使用者席位侵蝕 repl×rd_fac"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：訂閱＋專業服務 − 營收合計",
+  "檢查：命題子列（核心＋AI 加價）− 訂閱營收"
+ ]
+}
