@@ -1,0 +1,83 @@
+{
+ "company": "Booking Holdings",
+ "ticker": "BKNG",
+ "model_sheet": "PL",
+ "note": "公司揭露的營收分類（10-K 附註「營收」與季度新聞稿）：商家營收（Merchant revenues）、代理營收（Agency revenues）、廣告及其他營收（Advertising and other revenues）。Booking 只有一個報告部門（10-K 部門資訊），故以三類營收作為分部。命題模組：總預訂額＝間夜數 x 每間夜總預訂額 x (1＋AI 代理占比增量 x 新增需求比例)；商家／代理營收＝各自總預訂額 x 抽成率 x (1 − 代理占比增量 x 抽成流失比例)；廣告及其他營收以年增推。FY2026 另有 FTC 案一次性營收減項 −900（Q3 2026）。金額百萬美元。",
+ "official_segments": [
+  {
+   "name": "商家營收",
+   "label": "商家營收",
+   "period": "FY2025",
+   "value": 17755,
+   "unit": "百萬美元",
+   "source": "Booking FY2025 10-K 與 Q4'25 新聞稿（SEC；data/facts_booking.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"
+  },
+  {
+   "name": "代理營收",
+   "label": "代理營收",
+   "period": "FY2025",
+   "value": 7968,
+   "unit": "百萬美元",
+   "source": "Booking FY2025 10-K 與 Q4'25 新聞稿（SEC；data/facts_booking.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"
+  },
+  {
+   "name": "廣告及其他營收",
+   "label": "廣告及其他營收",
+   "period": "FY2025",
+   "value": 1194,
+   "unit": "百萬美元",
+   "source": "Booking FY2025 10-K 與 Q4'25 新聞稿（SEC；data/facts_booking.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1075531/000107553126000009/bkng-20251231.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 26917,
+  "check": "商家 17,755＋代理 7,968＋廣告及其他 1,194＝26,917，差 0（百萬美元）；Q4'24–Q3'26 共 8 季逐季對帳亦為 0（Seg 頁；Q3'26 含 FTC 減項 −900）"
+ },
+ "sublines": [
+  {
+   "parent": "商家營收",
+   "labels": [
+    "間夜數",
+    "每間夜總預訂額（含機票、租車；類平均房價）",
+    "商家總預訂額",
+    "商家抽成率（代理效果前）"
+   ],
+   "drivers": {
+    "間夜數": "間夜年增（Assumed）",
+    "每間夜總預訂額（含機票、租車；類平均房價）": "每間夜總預訂額年增（Assumed）",
+    "商家總預訂額": "總預訂額 x 商家占比（FY2025A 實績線性到 FY2032，Assumed）",
+    "商家抽成率（代理效果前）": "FY2026E 實績線性到 FY2032（Assumed）"
+   }
+  },
+  {
+   "parent": "代理營收",
+   "labels": [
+    "代理總預訂額",
+    "代理抽成率（代理效果前）",
+    "AI 代理總預訂額上流失的抽成營收（侵蝕）"
+   ],
+   "drivers": {
+    "代理總預訂額": "總預訂額 x (1 − 商家占比)",
+    "代理抽成率（代理效果前）": "FY2026E 實績線性到 FY2032（Assumed）",
+    "AI 代理總預訂額上流失的抽成營收（侵蝕）": "代理占比增量 x 抽成流失比例（Assumed，三情境）"
+   }
+  },
+  {
+   "parent": "廣告及其他營收",
+   "labels": [
+    "廣告及其他營收"
+   ],
+   "drivers": {
+    "廣告及其他營收": "年增 FY2027 8% 線性到 FY2032 5%（Assumed）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：類別合計 − 營收合計",
+  "檢查：總預訂額 − 基準總預訂額 x (1＋占比增量 x 新增需求比例)"
+ ]
+}
