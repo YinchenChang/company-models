@@ -6847,6 +6847,187 @@
   },
   "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
  },
+ "CLS": {
+  "model": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx",
+  "v2": true,
+  "tp": {
+   "value": 212.855809073638,
+   "cell": "Val!B56",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "tp_dcf": {
+   "value": 217.799712217197,
+   "cell": "Val!B25",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "tp_comp": {
+   "value": 229.832151588154,
+   "cell": "Val!B36",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "tp_cons": {
+   "value": 450.29,
+   "cell": "Val!B57",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "up": {
+   "value": -0.126924501827678,
+   "cell": "Val!B58",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "up_comp": {
+   "value": -0.0572922528300622,
+   "cell": "Val!B59",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "tp_comp_adj": {
+   "value": 207.91190593008,
+   "cell": "Val!B52",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "rec": {
+   "value": "中立",
+   "cell": "Val!B61",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "dcf_A": {
+   "value": 277.989127444347,
+   "cell": "Val!B22",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "dcf_C": {
+   "value": 153.78479856763,
+   "cell": "Val!D22",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "model_px": {
+   "value": 243.800003,
+   "cell": "Val!B62",
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx",
+   "date": "2026-12-18"
+  },
+  "coord": {
+   "rec_cur": {
+    "value": "中立",
+    "cell": "Coord!B15",
+    "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+   },
+   "rec_alt": {
+    "value": "中立",
+    "cell": "Coord!C15",
+    "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+   },
+   "tp_cur": {
+    "value": 212.855809073638,
+    "cell": "Coord!B11",
+    "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+   },
+   "tp_alt": {
+    "value": 186.780187235067,
+    "cell": "Coord!C11",
+    "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+   },
+   "differ": false
+  },
+  "cash": {
+   "basis": "淨利",
+   "label": "PL 頁各情境模型年度淨利（不含實績）",
+   "values": [
+    [
+     "FY2027E",
+     2.77268600097556,
+     "PL!E73"
+    ],
+    [
+     "FY2028E",
+     3.12543946823116,
+     "PL!F73"
+    ],
+    [
+     "FY2029E",
+     3.30869975834896,
+     "PL!G73"
+    ],
+    [
+     "FY2030E",
+     3.49000551305102,
+     "PL!H73"
+    ],
+    [
+     "FY2031E",
+     3.68096644271384,
+     "PL!I73"
+    ],
+    [
+     "FY2032E",
+     3.88210915287529,
+     "PL!J73"
+    ],
+    [
+     "FY2027E",
+     2.54328842541118,
+     "PL!E115"
+    ],
+    [
+     "FY2028E",
+     2.62029120843592,
+     "PL!F115"
+    ],
+    [
+     "FY2029E",
+     2.50956523639733,
+     "PL!G115"
+    ],
+    [
+     "FY2030E",
+     2.64252759929526,
+     "PL!H115"
+    ],
+    [
+     "FY2031E",
+     2.78219151187896,
+     "PL!I115"
+    ],
+    [
+     "FY2032E",
+     2.92889760908947,
+     "PL!J115"
+    ],
+    [
+     "FY2027E",
+     2.16407420524937,
+     "PL!E157"
+    ],
+    [
+     "FY2028E",
+     1.89168002337511,
+     "PL!F157"
+    ],
+    [
+     "FY2029E",
+     1.61110580462897,
+     "PL!G157"
+    ],
+    [
+     "FY2030E",
+     1.68571531654858,
+     "PL!H157"
+    ],
+    [
+     "FY2031E",
+     1.76408791188787,
+     "PL!I157"
+    ],
+    [
+     "FY2032E",
+     1.84640576752972,
+     "PL!J157"
+    ]
+   ],
+   "file": "celestica/dist/20261221_Celestica個股模型_v0.1.xlsx"
+  },
+  "tp_comp_role": "未調整，不進加權（進加權的是 tp_comp_adj）"
+ },
  "ASML": {
   "model": "asml/dist/20261206_ASML個股模型_v0.3.8.xlsx",
   "v2": true,
