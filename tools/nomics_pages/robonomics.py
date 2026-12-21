@@ -72,11 +72,20 @@ human = g(T, "RT_PRICE_HUMAN", "圖3", "人類叫車每英里價格", 3, FR)
 own = g(T, "RT_PRICE_OWN_AVG", "圖3", "自有新車每英里全成本", 3, FR)
 cw = next((y for y, c, p in zip(y3, way, price) if c <= p), None)
 ct = next((y for y, c, p in zip(y3, tsl, price) if c <= p), None)
+# 各家自己的定價（模型只給偶數年）：對自家定價比，到 2032 年跨過了沒
+yo = [2026, 2028, 2030, 2032]
+opw = {y: g(T, f"RT_OPPRICE_WAYMO_{y}", "圖3", f"Waymo 自家定價 {y}", 3, FR) for y in yo}
+opt = {y: g(T, f"RT_OPPRICE_TSLA_MY_{y}", "圖3", f"Tesla（Model Y）自家定價 {y}", 3, FR) for y in yo}
+assert all(way[y3.index(y)] > opw[y] for y in yo) and all(tsl[y3.index(y)] > opt[y] for y in yo), "圖3：對自家定價已有一家跨過，重點句要改"
+assert cw is not None and ct is not None
+mw = reg(P, "圖3", f"Waymo {cw} 年全成本低於全美平均價格的幅度", 1 - way[y3.index(cw)] / price[y3.index(cw)], f"1 − RT_CPM_WAYMO_{cw} ÷ RT_PRICE_{cw}")
+mt = reg(P, "圖3", f"Tesla {ct} 年全成本低於全美平均價格的幅度", 1 - tsl[y3.index(ct)] / price[y3.index(ct)], f"1 − RT_CPM_TSLA_MY_{ct} ÷ RT_PRICE_{ct}")
+assert mw < 0.02 and mt < 0.02, "圖3：跨過幅度不再低於 2%，重點句要改"
 opx_w = g(T, "RT_OPEX_WAYMO_2026", "圖3", "Waymo 每英里營運成本 2026", 3, FR); opx_t = g(T, "RT_OPEX_TSLA_MY_2026", "圖3", "Tesla（Model Y）每英里營運成本 2026", 3, FR)
 cards.append(card("c3", "圖 3｜Robotaxi 每英里（主指標）", "Robotaxi 每英里的成本，什麼時候低於收得到的價格？",
-    f"2026 年 Waymo 每付費英里全成本約 <b>${fmt(way[0], 0)}</b>、Tesla 約 ${fmt(tsl[0], 0)}，都遠高於每英里實收價格 ${fmt(price[0], 2)}（縱軸是對數刻度）。依基準路徑，Tesla（現行 Model Y 車型）約在 <b>{ct} 年</b>、Waymo 約在 <b>{cw} 年</b>成本降到全美平均價格以下，但兩者跨過時都只低不到 2%，對假設非常敏感；而且若改用模型裡 Tesla 自己較低的定價來比，Tesla 到 2032 年都還沒跨過。2026 年全成本與營運成本的差距很大（Waymo ${fmt(way[0], 0)} 對 ${fmt(opx_w, 2)}），顯示目前的成本主要是研發攤提等固定費用，要靠車隊規模攤薄。人類叫車現在每英里 ${fmt(human, 2)}，自己開車 ${fmt(own, 2)}：<b>要搶到自有車的里程，價格得再降一大截。</b>",
+    f"2026 年 Waymo 每付費英里全成本約 <b>${fmt(way[0], 0)}</b>、Tesla 約 ${fmt(tsl[0], 0)}，都遠高於每英里實收價格 ${fmt(price[0], 2)}（縱軸是對數刻度）。依基準路徑，Tesla（現行 Model Y 車型）約在 <b>{ct} 年</b>、Waymo 約在 <b>{cw} 年</b>成本降到全美平均價格以下，但兩者跨過時都只低不到 2%（Tesla {pct(mt, 1)}、Waymo {pct(mw, 1)}），對假設非常敏感。而且這是對全美平均價格比：若改用模型裡各家自己較低的定價來比（2032 年 Waymo ${fmt(opw[2032], 2)}、Tesla ${fmt(opt[2032], 2)}），<b>兩家到 2032 年都還沒跨過</b>（2032 年全成本 Waymo ${fmt(way[-1], 2)}、Tesla ${fmt(tsl[-1], 2)}）。2026 年全成本與營運成本的差距很大（Waymo ${fmt(way[0], 0)} 對 ${fmt(opx_w, 2)}），顯示目前的成本主要是研發攤提等固定費用，要靠車隊規模攤薄。人類叫車現在每英里 ${fmt(human, 2)}，自己開車 ${fmt(own, 2)}：<b>要搶到自有車的里程，價格得再降一大截。</b>",
     line_chart([str(y) for y in y3], [{"name": "Waymo 全成本", "y": way}, {"name": "Tesla 全成本", "y": tsl}, {"name": "每英里實收價格", "y": price, "color": "#191919", "dash": True}], "美元／付費英里（對數）", log=True, split=1),
-    "全成本＝每付費英里的車輛折舊與營運成本，加上研發攤提與平台抽成。實收價格是全美營運商平均（名目、不含小費），基準路徑逐年下降；模型另有 Tesla 自己較低的定價，若用它比，Tesla 到 2032 年仍未跨過。Tesla 用的是現行 Model Y 車型的序列。奇數年是模型錨點之間的內插值。低與高情境的範圍非常寬（見表 3），尤其 Tesla。",
+    "全成本＝每付費英里的車輛折舊與營運成本，加上研發攤提與平台抽成。實收價格是全美營運商平均（名目、不含小費），基準路徑逐年下降；模型另有各家自己的定價（只給 2026、2028、2030、2032 年），若用它比，Waymo 與 Tesla 到 2032 年都仍未跨過。Tesla 用的是現行 Model Y 車型的序列。奇數年是模型錨點之間的內插值。低與高情境的範圍非常寬（見表 3），尤其 Tesla。",
     f"{FR}｜下游取數：RT_PRICE_&lt;年&gt;、RT_CPM_WAYMO_&lt;年&gt;、RT_CPM_TSLA_MY_&lt;年&gt;、RT_PRICE_HUMAN、RT_PRICE_OWN_AVG。"))
 
 # ---------- 圖4 Robotaxi 滲透率
@@ -114,7 +123,7 @@ prodreq = H["HUM_PROD_REQ"][3]
 cards.append(card("t1", "表 1｜人形機器人單位經濟", "一台人形機器人：成本、售價、回本",
     f"除了降成本，另一條路是提高生產力：以現在的售價，機器人只要做到一名工人 <b>{pct(prodreq)}</b> 的產出就達到回本門檻。<b>所以關鍵不只是 BOM，而是機器人實際能做多少事</b>；這一項目前沒有公開的量產實測數字。",
     table(["項目", "基準", "區間（低與高情境）"], rows),
-    "致動器（減速機、絲杠、馬達等關節零件）占 BOM 以比例表示。區間為全部輸入同時取低或取高的極端值。",
+    "致動器（減速機、絲杠、馬達等關節零件）占 BOM 以比例表示。區間的定義分兩種，不能直接比寬窄：2026 年各列是全部輸入同時取低或取高的極端值；「每台 BOM（2030）」「每台售價（2030）」兩列是低、高出貨情境的學習曲線結果（出貨少則 BOM 與售價較高），（推論）沒有同時把零件單價取極端值，所以看起來比 2026 年窄得多。",
     f"{FH}｜下游取數。"))
 
 # ---------- 表2 人形零件價值
@@ -127,8 +136,15 @@ for k, lab in PARTS:
 for k, lab, mult_key in [("P_HAND", "靈巧手（每隻單價）", None), ("P_FT_SENSOR", "六維力感測器（每顆單價）", None), ("P_COMPUTE", "主控運算", None)]:
     b, lo, hi = tri(H, k, "表2", lab, FH)
     rows.append([lab, fmt(b, 0), f"{fmt(lo, 0)}–{fmt(hi, 0)}", "—"])
+qh = g(H, "Q_HARMONIC_AVG_2026", "表2", "全球平均每台諧波減速機用量 2026", 3, FH); qhf = g(H, "Q_ROTARY", "表2", "全尺寸每台諧波減速機用量", 3, FH)
+qs = g(H, "Q_SCREW_AVG_2026", "表2", "全球平均每台滾柱絲杠用量 2026", 3, FH); qsf = g(H, "Q_ROLLER_SCREW", "表2", "全尺寸每台線性關節數", 3, FH)
+hm = {y: g(H, f"HARM_MKT_{y}", "表2", f"人形用諧波減速機市場 {y}（百萬美元）", 3, FH) for y in (2026, 2030)}
+sm = {y: g(H, f"SCREW_MKT_{y}", "表2", f"人形用滾柱絲杠市場 {y}（百萬美元）", 3, FH) for y in (2026, 2030)}
+over = [reg(P, "表2", f"{lab} {y} 直接相乘÷模型市場規模", H[vk][3] * H[f"SHIP_{y}"][3] / 1e6 / m[y], f"{vk} × SHIP_{y} ÷ {mk}_{y}")
+        for vk, mk, lab, m in (("V_HARMONIC", "HARM_MKT", "諧波減速機", hm), ("V_ROLLER_SCREW", "SCREW_MKT", "滾柱絲杠", sm)) for y in (2026, 2030)]
+assert min(over) > 1.5, "表2：直接相乘不再明顯高估，導言要改"
 cards.append(card("t2", "表 2｜錢落在哪些零件", "一台人形機器人裡，各關鍵零件值多少錢？",
-    f"以基準值看，單台價值最高的是{max(rows[:3], key=lambda r: float(r[1].replace(',', '')))[0]}（高情境下不一定）。三種關節零件合計（基準）約占 BOM 的 {pct(sum(H[k][3] for k, _ in PARTS) / bom26)}。這些是台、日、中零組件供應商（減速機、絲杠、馬達）的營收來源，每台價值乘上圖 2 的出貨量就是市場規模。",
+    f"以基準值看，單台價值最高的是{max(rows[:3], key=lambda r: float(r[1].replace(',', '')))[0]}（高情境下不一定）。三種關節零件合計（基準）約占 BOM 的 {pct(sum(H[k][3] for k, _ in PARTS) / bom26)}。這些是台、日、中零組件供應商（減速機、絲杠、馬達）的營收來源。<b>市場規模不能用本表的每台價值直接乘圖 2 的出貨量</b>：本表是全尺寸機，圖 2 的出貨含小型機，全球平均每台用量低得多（2026 年諧波減速機平均每台 {fmt(qh, 1)} 顆，全尺寸 {fmt(qhf, 0)} 顆；滾柱絲杠 {fmt(qs, 1)} 支對 {fmt(qsf, 0)} 支），單價也逐年下降。模型自己算的人形用市場規模（基準）：諧波減速機 2026 年 ${fmt(hm[2026], 0)}M、2030 年 ${fmt(hm[2030], 0)}M；滾柱絲杠 ${fmt(sm[2026], 0)}M、${fmt(sm[2030], 0)}M。直接相乘算出來會是模型值的 {fmt(min(over), 1)}–{fmt(max(over), 1)} 倍。",
     table(["零件", "每台價值（美元，基準）", "低–高", "占 2026 年 BOM"], rows),
     "前三列是每台用量 × 單價；後三列只列單價。",
     f"{FH}｜下游取數：V_HARMONIC、V_ROLLER_SCREW、V_MOTOR、P_HAND、P_FT_SENSOR、P_COMPUTE、HUM_BOM_2026。"))
@@ -172,18 +188,18 @@ hh = g(W_, "WH_HUMANOID_COST_HR", "表5", "人形每人工當量小時成本", 3
 ok = lambda b: f'<span class="{"good" if b else "bad"}">{"已跨過" if b else "尚未"}</span>'
 rows = [["倉儲機器人（AMR）", "每訂單行成本：機器 vs 人工", f"${fmt(ca, 2)} vs ${fmt(cm, 2)}", f"回本期 {fmt(amr, 1)} 年", ok(ca < cm)],
         ["Tesla FSD", "已有付費用戶與經常性營收", f"採用率 {pct(ad26)}", f"年化營收 ${fmt(rev26, 1)}B", ok(True)],
-        ["Robotaxi（Waymo）", "每英里全成本 vs 實收價格", f"${fmt(way[0], 1)} vs ${fmt(price[0], 2)}", f"基準 {cw} 年跨過", ok(way[0] <= price[0])],
-        ["Robotaxi（Tesla）", "每英里全成本 vs 實收價格", f"${fmt(tsl[0], 1)} vs ${fmt(price[0], 2)}", f"基準 {ct} 年跨過", ok(tsl[0] <= price[0])],
+        ["Robotaxi（Waymo）", "每英里全成本 vs 實收價格", f"${fmt(way[0], 1)} vs ${fmt(price[0], 2)}", f"對全美平均價格：基準 {cw} 年跨過；對自家定價：到 2032 年未跨過", ok(way[0] <= price[0])],
+        ["Robotaxi（Tesla）", "每英里全成本 vs 實收價格", f"${fmt(tsl[0], 1)} vs ${fmt(price[0], 2)}", f"對全美平均價格：基準 {ct} 年跨過；對自家定價：到 2032 年未跨過", ok(tsl[0] <= price[0])],
         ["人形機器人（工廠）", "每台 BOM vs 回本門檻", f"${fmt(bom26, 0)} vs ${fmt(req, 0)}", f"回本期 {fmt(pay, 1)} 年；基準 {cross} 年跨過", ok(bom26 <= req)],
         ["人形機器人（倉儲，示意值，生產力為假設）", "每人工當量小時成本 vs 時薪", f"${fmt(hh, 0)} vs ${fmt(wage, 0)}", "—", ok(hh <= wage)]]
 cards.append(card("t5", "表 5｜誰已經跨過商業化門檻", "把各條線放在一起看：哪些已經划算、哪些還沒？",
-    f"已經跨過的是倉儲機器人（基準回本 {fmt(amr, 1)} 年，區間 {fmt(min(amr_lo, amr_hi), 1)}–{fmt(max(amr_lo, amr_hi), 1)} 年）與 FSD（門檻定義是已有付費用戶，不是成本對價格）；Waymo 每英里的營運成本（${fmt(opx_w, 2)}）已低於價格，但全成本還沒有，Tesla 連營運成本（${fmt(opx_t, 1)}）都還高於價格；人形機器人 2026 年還沒跨過，模型基準 {cross} 年跨過，但最缺實測佐證。<b>投資上的順序：倉儲與 FSD 看營收兌現，Robotaxi 看規模，人形看成本與實測生產力。</b>表中 Tesla 的全成本是對全美平均價格比。",
+    f"已經跨過的是倉儲機器人（基準回本 {fmt(amr, 1)} 年，區間 {fmt(min(amr_lo, amr_hi), 1)}–{fmt(max(amr_lo, amr_hi), 1)} 年）與 FSD（門檻定義是已有付費用戶，不是成本對價格）；Waymo 每英里的營運成本（${fmt(opx_w, 2)}）已低於價格，但全成本還沒有，Tesla 連營運成本（${fmt(opx_t, 1)}）都還高於價格；人形機器人 2026 年還沒跨過，模型基準 {cross} 年跨過，但最缺實測佐證。<b>投資上的順序：倉儲與 FSD 看營收兌現，Robotaxi 看規模，人形看成本與實測生產力。</b>表中 Waymo 與 Tesla 的全成本都是對全美平均價格比；改用模型裡各家自己的定價，兩家到 2032 年都還沒跨過（見圖 3）。",
     table(["產品", "門檻怎麼定義", "2026 年讀數", "補充", "是否跨過"], rows, num_from=2),
     "各條線的門檻定義不同（回本期、每單位成本對價格），不能互相換算，只用來排先後。倉儲與人形（倉儲）的數字來自倉儲物流單位經濟模型。",
     f"{FW}、{FH}、{FR}、{FS}｜下游取數。"))
 
 lead = [f"<b>已經跨過門檻的</b>：倉儲機器人（基準回本 {fmt(amr, 1)} 年，但悲觀情境要 {fmt(max(amr_lo, amr_hi), 1)} 年）與 Tesla FSD（採用率 {pct(ad26)}，已有經常性營收）。",
-        f"<b>方向明確但還要好幾年的</b>：Robotaxi。Waymo 的營運成本（基準）已低於每英里價格，但全成本還差很遠（Waymo ${fmt(way[0], 0)} 對價格 ${fmt(price[0], 2)}），基準要到 {cw} 年才跨過（Tesla {ct} 年，以全美平均價格比）；滲透率 2030 年基準 {pct(pen[4][0])}。",
+        f"<b>方向明確但還要好幾年的</b>：Robotaxi。Waymo 的營運成本（基準）已低於每英里價格，但全成本還差很遠（Waymo ${fmt(way[0], 0)} 對價格 ${fmt(price[0], 2)}），對全美平均價格，基準要到 {cw} 年才跨過（Tesla {ct} 年）；若改用模型裡各家自己的定價，兩家到 2032 年都還沒跨過；滲透率 2030 年基準 {pct(pen[4][0])}。",
         f"<b>模型最樂觀、但最缺實測佐證的</b>：人形機器人。BOM ${fmt(bom26 / 1000, 0)}K 對門檻 ${fmt(req / 1000, 1)}K，模型基準 {cross} 年就跨過，比 Robotaxi 還早；但這個結論建立在零件降價與生產力的假設上。最該追蹤的是關鍵零件量產價格與工廠實測生產力，兩者目前都沒有可靠的公開數字。"]
 tiles = [("人形每台 BOM", f"${fmt(bom26 / 1000, 0)}K", "", f"門檻 ${fmt(req / 1000, 1)}K"), ("人形回本期", fmt(pay, 1), "年", "對美國工人，2026"), ("Waymo 每英里全成本", f"${fmt(way[0], 0)}", "", f"價格 ${fmt(price[0], 2)}"), ("FSD 採用率", pct(ad26), "", "2026 年底")]
 navs = [("c1", "圖1 人形成本"), ("c2", "圖2 人形出貨"), ("c3", "圖3 Robotaxi每英里"), ("c4", "圖4 Robotaxi滲透"), ("c5", "圖5 FSD"), ("t1", "表1 人形經濟"), ("t2", "表2 零件價值"), ("t3", "表3 Robotaxi"), ("t4", "表4 智慧車"), ("t5", "表5 門檻總表")]
