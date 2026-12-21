@@ -1,0 +1,100 @@
+name,fy,value,unit,tag,source,label
+rev,2023,7.961,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營收
+rev,2024,9.646,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營收
+rev,2025,12.3909,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營收
+rev,2026,14.5753,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,營收
+net,2023,2.6756,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Networking（原 Communications）
+net,2024,3.9467,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Networking（原 Communications）
+net,2025,7.1264,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Networking（原 Communications）
+net,2026,8.327,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,CCS：Networking（原 Communications）
+cs,2023,1.9656,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Compute & Storage（原 Enterprise）
+cs,2024,2.5438,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Compute & Storage（原 Enterprise）
+cs,2025,2.0621,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS：Compute & Storage（原 Enterprise）
+cs,2026,3.5966,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,CCS：Compute & Storage（原 Enterprise）
+ats,2023,3.3198,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS（航太國防、工業、醫療、資本設備）
+ats,2024,3.1555,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS（航太國防、工業、醫療、資本設備）
+ats,2025,3.2024,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS（航太國防、工業、醫療、資本設備）
+ats,2026,2.6517,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,ATS（航太國防、工業、醫療、資本設備）
+ccs_oi,2023,0.2866,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS 分部利益
+ccs_oi,2024,0.4785,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS 分部利益
+ccs_oi,2025,0.7579,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,CCS 分部利益
+ccs_oi,2026,1.0403,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,CCS 分部利益
+ats_oi,2023,0.155,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS 分部利益
+ats_oi,2024,0.1441,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS 分部利益
+ats_oi,2025,0.1691,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 分部附註,ATS 分部利益
+ats_oi,2026,0.1673,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,ATS 分部利益
+cogs,2023,7.2069,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業成本
+cogs,2024,8.6123,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業成本
+cogs,2025,10.8968,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業成本
+cogs,2026,12.9198,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,營業成本
+sga,2023,0.3032,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,管銷費用
+sga,2024,0.2935,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,管銷費用
+sga,2025,0.2599,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,管銷費用
+sga,2026,0.2937,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,管銷費用
+rnd,2023,0.0609,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,研發費用
+rnd,2024,0.078,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,研發費用
+rnd,2025,0.1182,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,研發費用
+rnd,2026,0.1387,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,研發費用
+amort,2023,0.0396,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,無形資產攤銷
+amort,2024,0.0435,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,無形資產攤銷
+amort,2025,0.0456,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,無形資產攤銷
+amort,2026,0.0333,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,無形資產攤銷
+restr,2023,0.0121,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,重組與其他費用（淨額）
+restr,2024,0.0194,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,重組與其他費用（淨額）
+restr,2025,0.0297,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,重組與其他費用（淨額）
+restr,2026,-0.0006,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,重組與其他費用（淨額）
+ebit,2023,0.3383,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業利益（GAAP）
+ebit,2024,0.5993,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業利益（GAAP）
+ebit,2025,1.0407,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,營業利益（GAAP）
+ebit,2026,1.1904,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,營業利益（GAAP）
+fin,2023,0.0789,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,財務成本（2026 欄已扣利息收入 0.0255）
+fin,2024,0.0521,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,財務成本（2026 欄已扣利息收入 0.0255）
+fin,2025,0.0526,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,財務成本（2026 欄已扣利息收入 0.0255）
+fin,2026,0.0378,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,財務成本（2026 欄已扣利息收入 0.0255）
+misc,2023,-0.0466,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,雜項費用（收入）
+misc,2024,0.015,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,雜項費用（收入）
+misc,2025,0.0049,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,雜項費用（收入）
+misc,2026,-0.0011,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,雜項費用（收入）
+ebt,2023,0.306,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稅前利益
+ebt,2024,0.5322,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稅前利益
+ebt,2025,0.9832,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稅前利益
+ebt,2026,1.1537,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,稅前利益
+tax,2023,0.0616,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,所得稅
+tax,2024,0.1042,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,所得稅
+tax,2025,0.1507,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,所得稅
+tax,2026,0.1754,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,所得稅
+ni,2023,0.2444,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,淨利
+ni,2024,0.428,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,淨利
+ni,2025,0.8325,US$B,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,淨利
+ni,2026,0.9783,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,淨利
+sh,2023,0.1203,十億股,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稀釋加權股數
+sh,2024,0.1187,十億股,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稀釋加權股數
+sh,2025,0.1162,十億股,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,稀釋加權股數
+sh,2026,0.1179,十億股,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,稀釋加權股數
+eps,2023,2.03,US$,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,EPS（GAAP 稀釋）
+eps,2024,3.61,US$,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,EPS（GAAP 稀釋）
+eps,2025,7.16,US$,Verified,Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 合併損益表,EPS（GAAP 稀釋）
+eps,2026,8.3,US$,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,EPS（GAAP 稀釋）
+ebit_adj,2023,0.4416,US$B,Verified,Celestica 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001030894-26-000006） Schedule 1；2023＝分部利益合計（Derived）,調整後營業利益（adjusted EBIAT；＝兩分部利益合計）
+ebit_adj,2024,0.6226,US$B,Verified,Celestica 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001030894-26-000006） Schedule 1；2023＝分部利益合計（Derived）,調整後營業利益（adjusted EBIAT；＝兩分部利益合計）
+ebit_adj,2025,0.927,US$B,Verified,Celestica 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001030894-26-000006） Schedule 1；2023＝分部利益合計（Derived）,調整後營業利益（adjusted EBIAT；＝兩分部利益合計）
+ebit_adj,2026,1.2076,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,調整後營業利益（adjusted EBIAT；＝兩分部利益合計）
+eps_adj,2024,3.88,US$,Verified,Celestica 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001030894-26-000006） Schedule 1,non-GAAP EPS（公司調整後）
+eps_adj,2025,6.05,US$,Verified,Celestica 2025 第四季財報新聞稿（8-K Ex-99.1，2026-01-28，accession 0001030894-26-000006） Schedule 1,non-GAAP EPS（公司調整後）
+eps_adj,2026,8.03,US$,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,non-GAAP EPS（公司調整後）
+da,2023,0.1308,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） DepreciationDepletionAndAmortization,折舊攤銷
+da,2024,0.1519,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） DepreciationDepletionAndAmortization,折舊攤銷
+da,2025,0.1757,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） DepreciationDepletionAndAmortization,折舊攤銷
+da,2026,0.1321,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,折舊攤銷
+sbc,2023,0.0556,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） ShareBasedCompensation,股票薪酬
+sbc,2024,0.0574,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） ShareBasedCompensation,股票薪酬
+sbc,2025,0.0698,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） ShareBasedCompensation,股票薪酬
+sbc,2026,0.0711,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,股票薪酬
+cfo,2023,0.3262,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） NetCashProvidedByUsedInOperatingActivities,營業現金流
+cfo,2024,0.4739,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） NetCashProvidedByUsedInOperatingActivities,營業現金流
+cfo,2025,0.6595,US$B,Verified,SEC XBRL companyfacts（CIK 1030894，10-K 年度值） NetCashProvidedByUsedInOperatingActivities,營業現金流
+cfo,2026,1.1569,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,營業現金流
+capex,2023,0.1224,US$B,Verified,"Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 現金流量表（Purchase of PP&E, net of sales proceeds）",資本支出（扣處分收入）
+capex,2024,0.168,US$B,Verified,"Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 現金流量表（Purchase of PP&E, net of sales proceeds）",資本支出（扣處分收入）
+capex,2025,0.2012,US$B,Verified,"Celestica FY2025 10-K（2026-02-27 申報，SEC accession 0001030894-26-000011） 現金流量表（Purchase of PP&E, net of sales proceeds）",資本支出（扣處分收入）
+capex,2026,0.7444,US$B,Verified,Celestica 2026 第三季 10-Q（2026-10-26 申報，accession 0001030894-26-000050）與第三季財報新聞稿（8-K Ex-99.1，2026-10-26，accession 0001030894-26-000049）；2026 欄＝前三季,資本支出（扣處分收入）
