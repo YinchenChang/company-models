@@ -1,0 +1,1 @@
+{"name": "dentsu", "ticker": "DENTSU", "groups": {"all": ["OMC", "PUB", "WPP_L", "HAVAS"]}, "currency": {"DENTSU": "JPY", "OMC": "USD", "PUB": "EUR", "WPP_L": "GBP", "HAVAS": "EUR"}}
