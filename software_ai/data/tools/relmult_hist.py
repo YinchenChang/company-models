@@ -94,6 +94,7 @@ FX_CONV = {
     "PDD":      ("USD", "CNY"),
     "JD":       ("USD", "CNY"),
     "TCOM":     ("USD", "CNY"),
+    "SPOT":     ("USD", "EUR"),   # 2026-12-21 新增（Spotify 歐元報表）
 }
 FX_DIR = os.path.join(DATA, "fx")
 # 每單位（序列幣別）可換多少報表幣別：(幣對檔, 乘或除)；RMB←HKD 用兩檔交叉
