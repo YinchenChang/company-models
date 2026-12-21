@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shopify（SHOP）個股閱讀頁</title><style>
+:root{--ink:#191919;--ink2:#5f6368;--line:#e6e8eb;--bg:#f6f7f9;--accent:#0e3d7e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:28px;margin:8px 0 2px}header .sub{color:var(--ink2);margin:0 0 14px}
+.lead{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:14px 18px;margin:12px 0}
+.lead h3{margin:0 0 6px;font-size:17px}.lead ol{margin:0;padding-left:22px}.lead li{margin:4px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}nav a{font-size:13.5px;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:14px 0}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.tile .k{font-size:13px;color:var(--ink2)}.tile .v{font-size:25px;font-weight:650;line-height:1.25}.tile .u{font-size:13px;color:var(--ink2);font-weight:400}.tile .n{font-size:12.5px;color:var(--ink2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px 12px;margin:16px 0}
+.kind{font-size:12.5px;color:var(--accent);font-weight:650;letter-spacing:.04em}
+.card h2{font-size:20px;margin:2px 0 4px;line-height:1.35}.take{margin:0 0 8px;color:#2b2f33}
+.take b{background:#fff3c4;padding:0 3px;border-radius:3px;font-weight:650}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.grid{stroke:#e9ebee;stroke-width:1}.grid.zero{stroke:#9aa0a6}.tick{font-size:12px;fill:#5f6368}.unit{font-size:12px;fill:#5f6368}
+.lab{font-size:12.5px;fill:#191919}.val{font-size:12px;fill:#191919;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ref{stroke:#dc3c3d;stroke-width:1.5;stroke-dasharray:5 4}.refl{font-size:12px;fill:#b3261e}
+.fc{fill:#f3f5f8}.fcl{font-size:11.5px;fill:#5f6368}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}summary{cursor:pointer;color:var(--ink2);font-size:14px}details p{font-size:14px;color:#3c4043;margin:6px 0}.src{color:var(--ink2)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:13px;color:var(--ink2);font-weight:600;background:#fafbfc;position:sticky;top:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tg{font-size:11.5px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid}.tg-v{color:#006c10;border-color:#9bd3a4;background:#eefaf0}.tg-i{color:#8a4b00;border-color:#f1cf9a;background:#fff6e6}.tg-a{color:#5b3bbf;border-color:#cdc2f3;background:#f4f1fe}.tg-s{color:#b3261e;border-color:#f0b4b0;background:#fdf0ef}.tg-d{color:#3c4043;border-color:#d5d8dc;background:#f4f5f6}
+.good{color:#006c10;font-weight:600}.bad{color:#b3261e;font-weight:600}.warn{color:#8a4b00;font-weight:600}
+footer{color:var(--ink2);font-size:13px;margin-top:26px}
+#tip{position:fixed;pointer-events:none;background:#191919;color:#fff;font-size:12.5px;padding:5px 9px;border-radius:6px;display:none;z-index:9;max-width:320px}
+@media(max-width:640px){.card h2{font-size:18px}.wrap{padding:12px 10px 40px}}
+
+.banner{background:#fff;border:1px solid var(--line);border-left:6px solid #ec4647;border-radius:10px;padding:14px 18px;margin:12px 0}
+.banner .rt{display:inline-block;color:#fff;background:#ec4647;border-radius:6px;padding:2px 12px;font-weight:650;font-size:18px;margin-right:8px}
+.banner p{margin:8px 0 0;font-size:16.5px}
+h2.sec{font-size:23px;margin:34px 0 4px;padding-top:10px;border-top:2px solid var(--accent);color:var(--accent)}
+p.secn{margin:0 0 6px;color:var(--ink2);font-size:14.5px}
+.card h2{font-size:19px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:12px 0}
+.box h3{margin:0 0 6px;font-size:17px}.box ul,.box ol{margin:0;padding-left:22px}.box li{margin:5px 0}
+.pend{border-left:5px solid #f2a600}
+details.fd{border-top:none;margin-top:4px;padding-top:0}details.fd>summary{color:var(--accent);font-size:14.5px}
+.th .vd{font-weight:700;font-size:16px;margin:4px 0 8px}.th .gt{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:6px}.th .gt th{white-space:nowrap}.th .gt td,.th .gt th{border-top:1px solid #e3e6ea;padding:5px 8px;text-align:left;vertical-align:top}.th .gt td.ok{color:#1a7f37;font-weight:700;white-space:nowrap}.th .gt td.ng{color:#c62828;font-weight:700;white-space:nowrap}.th{border-left:6px solid var(--accent)}.th .thk{margin:10px 0 2px;font-weight:650;color:var(--accent);font-size:15px}.th ul{margin:0}</style></head><body><div class="wrap">
+<header><h1>Shopify（SHOP）個股閱讀頁</h1><p class="sub">個股閱讀頁 v2.0（從底層資料重做）｜模型 v0.1｜最新收盤 2026-12-18｜價格單位：美元</p></header>
+<div class="banner"><span class="rt">強力放空</span><p>Shopify 最新收盤 165.7 美元，模型加權目標價 <b>73.9 美元（−55.4%）</b>，強力放空。評等強力放空：加權目標價 73.9 美元（−55.4%），兩個算法都在現價之下。現金流折現 35.4 美元（−79%），同業比較 112.4 美元（−32%）。營運不差（營收年增三成、自由現金流率約兩成、無負債），問題在價格：現行 P/S 約為同業中位的 8.7 倍，高於自身歷史最高的相對倍數。</p></div>
+<div class="tiles"><div class="tile"><div class="k">最新收盤</div><div class="v">165.7 <span class="u">美元</span></div><div class="n">2026-12-18</div></div><div class="tile"><div class="k">加權目標價</div><div class="v">73.9 <span class="u">美元</span></div><div class="n">上檔 −55.4%</div></div><div class="tile"><div class="k">現金流折現</div><div class="v">35.4 <span class="u">美元</span></div><div class="n">−79%</div></div><div class="tile"><div class="k">同業比較</div><div class="v">112.4 <span class="u">美元</span></div><div class="n">−32%</div></div><div class="tile"><div class="k">三情境（樂觀／保守）</div><div class="v">75.0／72.4 <span class="u">美元</span></div><div class="n">25%／50%／25% 加權</div></div><div class="tile"><div class="k">12-18 以來股價</div><div class="v">0% <span class="u"></span></div><div class="n">模型現價日起</div></div></div>
+<div class="lead"><h3>重點觀察</h3><ol><li><b>評等：強力放空。</b>上檔 −55.4%：現金流折現 −79%、同業比較 −32%；樂觀 −55%、基準 −55%、保守 −56%。60 項敏感度中估值評等級距改變 2 項：都升為放空；估值面 2 項（同業倍數相對調整：相對倍數、加權目標價：現金流折現 權重）。</li><li><b>為什麼看空：</b>Shopify 是好公司，但價格已經走在營運前面：模型讓營收年增由 33% 放慢到 13%、營業利益率由 14% 升到 19%，仍只值現價的四成五左右。三個情境只差約 3 美元，因為代理式購物的增益與流失在 FY2032 前都不到營收的一成；真正決定評等的是相對倍數與折現率。</li><li><b>證據：</b>2026 年第三季新聞稿與 10-Q：營收 3,742 百萬美元（年增 32%）、GMV 1,191 億美元（年增 29%）、MRR 230 百萬美元、Payments 滲透率 68%、自由現金流 816 百萬美元（利益率 22%）；無有息債務（可轉債 2025-11 已清償）。第四季指引營收年增「低三十幾 %」、毛利年增「高二十幾 %」。</li><li><b>風險：</b>「強力放空」在界線附近（上檔 −55.4%，界線 −50%），站得穩的結論是「至少放空」。單獨就落到放空：相對倍數取高值 6.89（104 美元）、DCF 權重 30%（89）、相對倍數用近 4 季中位 5.96（93）；同業 P/S 用資料庫最近一季或 β 1.0 單獨約 81.5（−50.9%），兩項一起約 89。</li><li><b>最需要觀察：</b>2027-02 公布的第四季財報：營收年增是否維持 30% 以上、GMV 年增是否維持 20% 以上、商家解決方案營收 ÷ GMV 是否持平；公司是否揭露代理式購物的 GMV 金額或與模型商的分潤條件；OpenAI、Google 的代理結帳是否改由代理方收款。</li></ol></div>
+<nav><a href="#s1">1 命題</a><a href="#s2">2 估值</a><a href="#s3">3 敏感度</a><a href="#s4">4 反向 DCF</a><a href="#s5">5 損益</a><a href="#s6">6 驅動因子</a><a href="#s8">8 對帳</a><a href="#s9">9 資料狀態</a></nav>
+<h2 class="sec" id="s1">1　命題與核心問題</h2><p class="secn"><b>模型命題（模型原文）：</b>命題（營運因果）：(1) 對上投資主軸——軟體地圖「電商平台」次產業，AI 方向「受益」：代理式購物需要代理讀得懂的商店目錄與可被代理呼叫的結帳與支付，Shopify 與模型商合作（共同制定 Google UCP、ChatGPT 與 Gemini 商品目錄接入、Agentic Storefronts），公司稱 Q3&#x27;26 來自 AI 的訂單為一年前的 3.3 倍（Interested-party）；風險是代理把購物入口集中到模型商手上，結帳與支付改走代理方，壓縮平台抽成（OpenAI 2026-03 已收掉 Instant Checkout，改導回商家結帳，方向未定）。核心問題：GMV 成長（Q3&#x27;26 +29%）與抽成率（商家解決方案營收 ÷ GMV 約 2.4%、Payments 滲透率 68%）能否守住，以及高估值隱含的成長是否合理。(2) 市場定價：現價隱含的 FY2028–FY2032 EBIT 利益率與模型情境 B 的差距見觀察二；現行 P/S 約為同業中位的 8.7 倍，高於本公司歷史相對倍數的最高值（觀察四）。(3) 上檔空間見投資建議列；代理式購物三個量、基準 GMV 年增與抽成率路徑皆為 [Assumed]。<br><b>我們怎麼看：</b>Shopify 對上投資主軸：軟體地圖「電商平台」次產業，AI 方向「受益」。代理式購物（AI 代理替使用者找商品、下單）需要代理讀得懂的商品目錄、可以被代理呼叫的結帳與支付；Shopify 共同制定 Google 的 Universal Commerce Protocol，並把商家目錄接到 ChatGPT、Gemini、Copilot 與 Perplexity。公司稱 2026 年第三季來自 AI 的訂單是一年前的 3.3 倍、經濟條件與一般訂單相同（有立場的一方，基期小、未揭露金額）。風險在另一面：代理把購物入口集中到模型商，結帳與支付可能改走代理方，Shopify 的抽成被壓縮；OpenAI 2026 年 3 月已收掉 Instant Checkout、改導回商家結帳，方向還沒定。營運因果：商家解決方案營收＝GMV x 抽成率（含 Shopify Payments，滲透率 68%），訂閱解決方案營收＝MRR 年化。2026 年第三季營收 3,742 百萬美元、年增 32%，GMV 年增 29%，營業利益率 15.2%。市場怎麼定價：WACC 15.5%（β 2.11）下，現價隱含 FY2028–FY2032 營業利益率超過 100%，模型情境 B 約 17%；就算只看同業比較，相對倍數回到歷史水準也只值約 112 美元。<br><b>核心問題：</b>GMV 成長與抽成率能否守住（代理式購物帶來新增需求，還是把結帳與支付讓給模型商），以及高估值隱含的成長是否合理？ 會計年度＝曆年（FY2026＝2026 年 1 月至 12 月；FY2026E＝前三季實績＋第四季預測）。</p><section class="card" id="c0">
+<div class="kind">圖 1｜本頁最重要的一張</div><h2>用哪一種算法，Shopify才值現在的股價？</h2>
+<p class="take"><b>沒有任何一種算法到得了現價。</b>最高的是「同業比較（情境加權）」112.4 美元，最新收盤 165.7；現金流折現 35.4、同業比較 112.4。</p>
+<svg viewBox="0 0 860 288" role="img">
+<line x1="250.0" x2="250.0" y1="34" y2="244" class="grid zero"/>
+<text x="250.0" y="260" class="tick" text-anchor="middle">0</text>
+<line x1="385.0" x2="385.0" y1="34" y2="244" class="grid"/>
+<text x="385.0" y="260" class="tick" text-anchor="middle">50</text>
+<line x1="520.0" x2="520.0" y1="34" y2="244" class="grid"/>
+<text x="520.0" y="260" class="tick" text-anchor="middle">100</text>
+<line x1="655.0" x2="655.0" y1="34" y2="244" class="grid"/>
+<text x="655.0" y="260" class="tick" text-anchor="middle">150</text>
+<line x1="790.0" x2="790.0" y1="34" y2="244" class="grid"/>
+<text x="790.0" y="260" class="tick" text-anchor="middle">200</text>
+<text x="790" y="280" class="unit" text-anchor="end">單位：美元</text>
+<text x="242" y="53" class="lab" text-anchor="end">現金流折現（情境加權）</text>
+<rect x="250.0" y="39" width="95.5" height="20" rx="2" fill="#ec4647" data-tip="現金流折現（情境加權）｜35.4 美元"/>
+<text x="351.5" y="53" class="val">35.4</text>
+<text x="242" y="83" class="lab" text-anchor="end">同業比較（情境加權）</text>
+<rect x="250.0" y="69" width="303.6" height="20" rx="2" fill="#f47230" data-tip="同業比較（情境加權）｜112 美元"/>
+<text x="559.6" y="83" class="val">112</text>
+<text x="242" y="113" class="lab" text-anchor="end">模型目標價（兩法加權）</text>
+<rect x="250.0" y="99" width="199.5" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（兩法加權）｜73.9 美元"/>
+<text x="455.5" y="113" class="val">73.9</text>
+<text x="242" y="143" class="lab" text-anchor="end">只看樂觀（A）情境</text>
+<rect x="250.0" y="129" width="202.6" height="20" rx="2" fill="#ec4647" data-tip="只看樂觀（A）情境｜75.0 美元"/>
+<text x="458.6" y="143" class="val">75.0</text>
+<text x="242" y="173" class="lab" text-anchor="end">只看保守（C）情境</text>
+<rect x="250.0" y="159" width="195.5" height="20" rx="2" fill="#ec4647" data-tip="只看保守（C）情境｜72.4 美元"/>
+<text x="451.5" y="173" class="val">72.4</text>
+<text x="242" y="203" class="lab" text-anchor="end">所有換法裡最高：同業倍數相對調整：相對倍數（輸入調高）</text>
+<rect x="250.0" y="189" width="281.4" height="20" rx="2" fill="#f47230" data-tip="所有換法裡最高：同業倍數相對調整：相對倍數（輸入調高）｜104 美元"/>
+<text x="537.4" y="203" class="val">104</text>
+<text x="242" y="233" class="lab" text-anchor="end">所有換法裡最低：相對倍數＝1.00（輸入調低）</text>
+<rect x="250.0" y="219" width="81.7" height="20" rx="2" fill="#ec4647" data-tip="所有換法裡最低：相對倍數＝1.00（輸入調低）｜30.3 美元"/>
+<text x="337.7" y="233" class="val">30.3</text>
+<line x1="697.4" x2="697.4" y1="28" y2="244" class="ref"/><text x="702.4" y="24" class="refl">最新收盤 165.7</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型在那個算法、情境或換法下的 12 個月目標價；長條顏色＝用最新收盤算的評等。同業比較的口徑：同業比較 目標價。</p><p class="src">來源：Val；Sens 頁各案。</p></details>
+</section><section class="card" id="c1">
+<div class="kind">圖 1b</div><h2>把關鍵假設換掉，強力放空撐得住嗎？</h2>
+<p class="take"><b>模型一共試了 60 個換法，58 個維持強力放空。</b>目標價最高的換法是「同業倍數相對調整：相對倍數」104.2 美元（放空），最低的是「相對倍數＝1.00」30.3（強力放空）；改變評等的有 2 個（往上 2 個）。</p>
+<svg viewBox="0 0 860 318" role="img">
+<line x1="330.0" x2="330.0" y1="34" y2="274" class="grid zero"/>
+<text x="330.0" y="290" class="tick" text-anchor="middle">0</text>
+<line x1="445.0" x2="445.0" y1="34" y2="274" class="grid"/>
+<text x="445.0" y="290" class="tick" text-anchor="middle">50</text>
+<line x1="560.0" x2="560.0" y1="34" y2="274" class="grid"/>
+<text x="560.0" y="290" class="tick" text-anchor="middle">100</text>
+<line x1="675.0" x2="675.0" y1="34" y2="274" class="grid"/>
+<text x="675.0" y="290" class="tick" text-anchor="middle">150</text>
+<line x1="790.0" x2="790.0" y1="34" y2="274" class="grid"/>
+<text x="790.0" y="290" class="tick" text-anchor="middle">200</text>
+<text x="790" y="310" class="unit" text-anchor="end">單位：美元</text>
+<text x="322" y="53" class="lab" text-anchor="end">模型目標價（基準）</text>
+<rect x="330.0" y="39" width="170.0" height="20" rx="2" fill="#ec4647" data-tip="模型目標價（基準）｜73.9 美元"/>
+<text x="506.0" y="53" class="val">73.9</text>
+<text x="322" y="83" class="lab" text-anchor="end">營業費用占營收 FY2032（輸入調高）</text>
+<rect x="330.0" y="69" width="164.3" height="20" rx="2" fill="#ec4647" data-tip="營業費用占營收 FY2032（輸入調高）｜71.4 美元"/>
+<text x="500.3" y="83" class="val">71.4</text>
+<text x="322" y="113" class="lab" text-anchor="end">基準 GMV 年增 FY2027（輸入調高）</text>
+<rect x="330.0" y="99" width="175.4" height="20" rx="2" fill="#ec4647" data-tip="基準 GMV 年增 FY2027（輸入調高）｜76.2 美元"/>
+<text x="511.4" y="113" class="val">76.2</text>
+<text x="322" y="143" class="lab" text-anchor="end">商家解決方案營收成本率 FY2032（輸入調低）</text>
+<rect x="330.0" y="129" width="173.3" height="20" rx="2" fill="#ec4647" data-tip="商家解決方案營收成本率 FY2032（輸入調低）｜75.4 美元"/>
+<text x="509.3" y="143" class="val">75.4</text>
+<text x="322" y="173" class="lab" text-anchor="end">抽成率 FY2027（輸入調低）</text>
+<rect x="330.0" y="159" width="166.7" height="20" rx="2" fill="#ec4647" data-tip="抽成率 FY2027（輸入調低）｜72.5 美元"/>
+<text x="502.7" y="173" class="val">72.5</text>
+<text x="322" y="203" class="lab" text-anchor="end">相對倍數＝1.00（輸入調低）</text>
+<rect x="330.0" y="189" width="69.6" height="20" rx="2" fill="#ec4647" data-tip="相對倍數＝1.00（輸入調低）｜30.3 美元"/>
+<text x="405.6" y="203" class="val">30.3</text>
+<text x="322" y="233" class="lab" text-anchor="end">同業倍數相對調整：相對倍數（輸入調高）</text>
+<rect x="330.0" y="219" width="239.8" height="20" rx="2" fill="#f47230" data-tip="同業倍數相對調整：相對倍數（輸入調高）｜104 美元"/>
+<text x="575.8" y="233" class="val">104</text>
+<text x="322" y="263" class="lab" text-anchor="end">加權目標價：現金流折現 權重（輸入調低）</text>
+<rect x="330.0" y="249" width="205.4" height="20" rx="2" fill="#f47230" data-tip="加權目標價：現金流折現 權重（輸入調低）｜89.3 美元"/>
+<text x="541.4" y="263" class="val">89.3</text>
+<line x1="711.1" x2="711.1" y1="28" y2="274" class="ref"/><text x="716.1" y="24" class="refl">最新收盤 165.71</text>
+</svg><details class="fd"><summary>展開各換法的目標價與評等</summary><div class="tw"><table><thead><tr><th class="">換法</th><th class="n">目標價（美元）</th><th class="n">相對最新收盤</th><th class="n">照評等規則</th></tr></thead><tbody><tr><td class="">模型目標價（基準）</td><td class="n">73.9</td><td class="n">−55.4%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">營業費用占營收 FY2032（輸入調高）</td><td class="n">71.4</td><td class="n">−56.9%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">基準 GMV 年增 FY2027（輸入調高）</td><td class="n">76.2</td><td class="n">−54.0%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">商家解決方案營收成本率 FY2032（輸入調低）</td><td class="n">75.4</td><td class="n">−54.5%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">抽成率 FY2027（輸入調低）</td><td class="n">72.5</td><td class="n">−56.3%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">相對倍數＝1.00（輸入調低）</td><td class="n">30.3</td><td class="n">−81.7%</td><td class=""><span style="color:#ec4647;font-weight:650">強力放空</span></td></tr><tr><td class="">同業倍數相對調整：相對倍數（輸入調高）</td><td class="n">104.2</td><td class="n">−37.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr><tr><td class="">加權目標價：現金流折現 權重（輸入調低）</td><td class="n">89.3</td><td class="n">−46.1%</td><td class=""><span style="color:#f47230;font-weight:650">放空</span></td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>每一列是模型改一項輸入後整本重算的加權目標價；長條顏色＝用最新收盤 165.7 美元（2026-12-18）照評等規則算的評等。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。本公司不讀算力層，沒有「量換低」的讀法。</p><p class="src">來源：Val；Sens 頁各案。</p></details>
+</section><h2 class="sec" id="s2">2　估值</h2><section class="card" id="c2">
+<div class="kind">圖 2</div><h2>三個目標價對最新收盤，各在哪裡？</h2>
+<p class="take"><b>現金流折現 35.4（−79%）、同業比較 112.4（−32%）</b>，兩法加權 73.9 美元（−55.4%，強力放空）。</p>
+<svg viewBox="0 0 860 168" role="img">
+<line x1="230.0" x2="230.0" y1="34" y2="124" class="grid zero"/>
+<text x="230.0" y="140" class="tick" text-anchor="middle">0</text>
+<line x1="370.0" x2="370.0" y1="34" y2="124" class="grid"/>
+<text x="370.0" y="140" class="tick" text-anchor="middle">50</text>
+<line x1="510.0" x2="510.0" y1="34" y2="124" class="grid"/>
+<text x="510.0" y="140" class="tick" text-anchor="middle">100</text>
+<line x1="650.0" x2="650.0" y1="34" y2="124" class="grid"/>
+<text x="650.0" y="140" class="tick" text-anchor="middle">150</text>
+<line x1="790.0" x2="790.0" y1="34" y2="124" class="grid"/>
+<text x="790.0" y="140" class="tick" text-anchor="middle">200</text>
+<text x="790" y="160" class="unit" text-anchor="end">單位：美元</text>
+<text x="222" y="53" class="lab" text-anchor="end">現金流折現</text>
+<rect x="230.0" y="39" width="99.0" height="20" rx="2" fill="#257de0" data-tip="現金流折現｜35.4 美元"/>
+<text x="335.0" y="53" class="val">35.4</text>
+<text x="222" y="83" class="lab" text-anchor="end">同業比較</text>
+<rect x="230.0" y="69" width="314.8" height="20" rx="2" fill="#f47230" data-tip="同業比較｜112 美元"/>
+<text x="550.8" y="83" class="val">112</text>
+<text x="222" y="113" class="lab" text-anchor="end">兩法加權（主要目標價）</text>
+<rect x="230.0" y="99" width="206.9" height="20" rx="2" fill="#ec4647" data-tip="兩法加權（主要目標價）｜73.9 美元"/>
+<text x="442.9" y="113" class="val">73.9</text>
+<line x1="694.0" x2="694.0" y1="28" y2="124" class="ref"/><text x="699.0" y="24" class="refl">最新收盤 165.7</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>目標價是 12 個月後的價值，三個情境以 25%／50%／25% 加權。同業比較：同業比較 目標價。</p><p class="src">來源：Val!B8 起。</p></details>
+</section><section class="card" id="t2">
+<div class="kind">表 2</div><h2>三個情境的目標價差多少？</h2>
+<p class="take">樂觀 75.0、基準 74.1、保守 72.4 美元；相對最新收盤 −55%／−55%／−56%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">樂觀（A）</th><th class="n">基準（B）</th><th class="n">保守（C）</th></tr></thead><tbody><tr><td class="">現金流折現（12 個月後）</td><td class="n">37.0</td><td class="n">35.6</td><td class="n">33.2</td></tr><tr><td class="">情境目標價</td><td class="n">75.0</td><td class="n">74.1</td><td class="n">72.4</td></tr><tr><td class="">相對最新收盤</td><td class="n">−55%</td><td class="n">−55%</td><td class="n">−56%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>情境權重 25%／50%／25%；同業比較若有相對倍數調整，以進加權的值為準（見模型 Val 頁）。</p><p class="src">來源：Val 頁各情境現金流折現、同業比較與 DCF 權重列（情境目標價由兩法依權重加權算出）。</p></details>
+</section><h2 class="sec" id="s3">3　敏感度</h2><p class="secn">加權目標價相對基準的變動（一次只改一項、整本重算）。</p><section class="card" id="c3">
+<div class="kind">圖 3</div><h2>哪幾項最能推動目標價？（全部輸入）</h2>
+<p class="take"><b>影響最大的三項：相對倍數＝1.00（−59.1%／—）、同業倍數相對調整：相對倍數（−26.2%／+41.1%）、加權目標價：現金流折現 權重（+20.9%／−20.9%）</b>；其中 3 項是估值面的設定（折現率、倍數、權重等），0 項是營運面。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-60</text>
+<line x1="493.3" x2="493.3" y1="34" y2="274" class="grid"/>
+<text x="493.3" y="290" class="tick" text-anchor="middle">-40</text>
+<line x1="536.7" x2="536.7" y1="34" y2="274" class="grid"/>
+<text x="536.7" y="290" class="tick" text-anchor="middle">-20</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="623.3" x2="623.3" y1="34" y2="274" class="grid"/>
+<text x="623.3" y="290" class="tick" text-anchor="middle">+20</text>
+<line x1="666.7" x2="666.7" y1="34" y2="274" class="grid"/>
+<text x="666.7" y="290" class="tick" text-anchor="middle">+40</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+60</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="相對倍數＝1.00">相對倍數＝1.00</text>
+<rect x="452.0" y="39" width="128.0" height="20" rx="2" fill="#257de0" data-tip="相對倍數＝1.00｜低案｜−59.1%"/>
+<text x="447.0" y="53" class="val" text-anchor="end">−59.1%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="同業倍數相對調整：相對倍數">同業倍數相對調整：相對倍數</text>
+<rect x="580.0" y="69" width="89.0" height="20" rx="2" fill="#f47230" data-tip="同業倍數相對調整：相對倍數｜高案｜+41.1%"/>
+<rect x="523.3" y="69" width="56.7" height="20" rx="2" fill="#257de0" data-tip="同業倍數相對調整：相對倍數｜低案｜−26.2%"/>
+<text x="674.0" y="83" class="val">+41.1%</text>
+<text x="518.3" y="83" class="val" text-anchor="end">−26.2%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="加權目標價：現金流折現 權重">加權目標價：現金流折現 權重</text>
+<rect x="580.0" y="99" width="45.2" height="20" rx="2" fill="#257de0" data-tip="加權目標價：現金流折現 權重｜低案｜+20.9%"/>
+<rect x="534.8" y="99" width="45.2" height="20" rx="2" fill="#f47230" data-tip="加權目標價：現金流折現 權重｜高案｜−20.9%"/>
+<text x="630.2" y="113" class="val">+20.9%</text>
+<text x="529.8" y="113" class="val" text-anchor="end">−20.9%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="同業 股價營收比＝2026-12-18 現價中位">同業 股價營收比＝2026-12-18 現價中位</text>
+<rect x="580.0" y="129" width="22.0" height="20" rx="2" fill="#f47230" data-tip="同業 股價營收比＝2026-12-18 現價中位｜高案｜+10.2%"/>
+<text x="607.0" y="143" class="val">+10.2%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="營業費用占營收 FY2032">營業費用占營收 FY2032</text>
+<rect x="572.7" y="159" width="7.3" height="20" rx="2" fill="#f47230" data-tip="營業費用占營收 FY2032｜高案｜−3.4%"/>
+<rect x="580.0" y="159" width="5.5" height="20" rx="2" fill="#257de0" data-tip="營業費用占營收 FY2032｜低案｜+2.5%"/>
+<text x="567.7" y="173" class="val" text-anchor="end">−3.4%</text>
+<text x="590.5" y="173" class="val">+2.5%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="基準 GMV 年增 FY2027">基準 GMV 年增 FY2027</text>
+<rect x="580.0" y="189" width="6.9" height="20" rx="2" fill="#f47230" data-tip="基準 GMV 年增 FY2027｜高案｜+3.2%"/>
+<rect x="573.3" y="189" width="6.7" height="20" rx="2" fill="#257de0" data-tip="基準 GMV 年增 FY2027｜低案｜−3.1%"/>
+<text x="591.9" y="203" class="val">+3.2%</text>
+<text x="568.3" y="203" class="val" text-anchor="end">−3.1%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="相對倍數只用 PSG 讀數">相對倍數只用 PSG 讀數</text>
+<rect x="580.0" y="219" width="6.8" height="20" rx="2" fill="#f47230" data-tip="相對倍數只用 PSG 讀數｜高案｜+3.1%"/>
+<text x="591.8" y="233" class="val">+3.1%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="相對倍數只用 PS 讀數">相對倍數只用 PS 讀數</text>
+<rect x="573.4" y="249" width="6.6" height="20" rx="2" fill="#257de0" data-tip="相對倍數只用 PS 讀數｜低案｜−3.0%"/>
+<text x="568.4" y="263" class="val" text-anchor="end">−3.0%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>一次只改一項輸入、整本重算的加權目標價相對基準的變動；共 34 項，圖上是影響最大的 8 項。「低案／高案」指輸入值的低與高，不代表目標價的低與高。只有一個方向的項目只畫一條。組合案與診斷案不在圖內（見圖 1）。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><section class="card" id="c4">
+<div class="kind">圖 4</div><h2>只看營運面的輸入，哪幾項最要緊？</h2>
+<p class="take"><b>營運面最大的三項：營業費用占營收 FY2032（+2.5%／−3.4%）、基準 GMV 年增 FY2027（−3.1%／+3.2%）、商家解決方案營收成本率 FY2032（+2.0%／−2.0%）</b>。</p>
+<svg viewBox="0 0 860 324" role="img">
+<line x1="450.0" x2="450.0" y1="34" y2="274" class="grid"/>
+<text x="450.0" y="290" class="tick" text-anchor="middle">-4</text>
+<line x1="515.0" x2="515.0" y1="34" y2="274" class="grid"/>
+<text x="515.0" y="290" class="tick" text-anchor="middle">-2</text>
+<line x1="580.0" x2="580.0" y1="34" y2="274" class="grid zero"/>
+<text x="580.0" y="290" class="tick" text-anchor="middle">+0</text>
+<line x1="645.0" x2="645.0" y1="34" y2="274" class="grid"/>
+<text x="645.0" y="290" class="tick" text-anchor="middle">+2</text>
+<line x1="710.0" x2="710.0" y1="34" y2="274" class="grid"/>
+<text x="710.0" y="290" class="tick" text-anchor="middle">+4</text>
+<text x="800" y="312" class="unit" text-anchor="end">單位：加權目標價相對基準的變動（%）</text>
+<rect x="300" y="12" width="10" height="10" rx="2" fill="#257de0"/><text x="315" y="21" class="lab">低案</text>
+<rect x="380" y="12" width="10" height="10" rx="2" fill="#f47230"/><text x="395" y="21" class="lab">高案</text>
+<text x="292" y="53" class="lab" text-anchor="end" data-tip="營業費用占營收 FY2032">營業費用占營收 FY2032</text>
+<rect x="470.7" y="39" width="109.3" height="20" rx="2" fill="#f47230" data-tip="營業費用占營收 FY2032｜高案｜−3.4%"/>
+<rect x="580.0" y="39" width="82.0" height="20" rx="2" fill="#257de0" data-tip="營業費用占營收 FY2032｜低案｜+2.5%"/>
+<text x="465.7" y="53" class="val" text-anchor="end">−3.4%</text>
+<text x="667.0" y="53" class="val">+2.5%</text>
+<text x="292" y="83" class="lab" text-anchor="end" data-tip="基準 GMV 年增 FY2027">基準 GMV 年增 FY2027</text>
+<rect x="580.0" y="69" width="103.3" height="20" rx="2" fill="#f47230" data-tip="基準 GMV 年增 FY2027｜高案｜+3.2%"/>
+<rect x="478.9" y="69" width="101.1" height="20" rx="2" fill="#257de0" data-tip="基準 GMV 年增 FY2027｜低案｜−3.1%"/>
+<text x="688.3" y="83" class="val">+3.2%</text>
+<text x="473.9" y="83" class="val" text-anchor="end">−3.1%</text>
+<text x="292" y="113" class="lab" text-anchor="end" data-tip="商家解決方案營收成本率 FY2032">商家解決方案營收成本率 FY2032</text>
+<rect x="580.0" y="99" width="64.5" height="20" rx="2" fill="#257de0" data-tip="商家解決方案營收成本率 FY2032｜低案｜+2.0%"/>
+<rect x="515.5" y="99" width="64.5" height="20" rx="2" fill="#f47230" data-tip="商家解決方案營收成本率 FY2032｜高案｜−2.0%"/>
+<text x="649.5" y="113" class="val">+2.0%</text>
+<text x="510.5" y="113" class="val" text-anchor="end">−2.0%</text>
+<text x="292" y="143" class="lab" text-anchor="end" data-tip="抽成率 FY2027">抽成率 FY2027</text>
+<rect x="516.7" y="129" width="63.3" height="20" rx="2" fill="#257de0" data-tip="抽成率 FY2027｜低案｜−1.9%"/>
+<rect x="580.0" y="129" width="55.4" height="20" rx="2" fill="#f47230" data-tip="抽成率 FY2027｜高案｜+1.7%"/>
+<text x="511.7" y="143" class="val" text-anchor="end">−1.9%</text>
+<text x="640.4" y="143" class="val">+1.7%</text>
+<text x="292" y="173" class="lab" text-anchor="end" data-tip="Shopify Capital 放款增量是否扣入…">Shopify Capital 放款增量是否扣入…</text>
+<rect x="580.0" y="159" width="56.4" height="20" rx="2" fill="#257de0" data-tip="Shopify Capital 放款增量是否扣入…｜低案｜+1.7%"/>
+<text x="641.4" y="173" class="val">+1.7%</text>
+<text x="292" y="203" class="lab" text-anchor="end" data-tip="MRR 年增 FY2027">MRR 年增 FY2027</text>
+<rect x="580.0" y="189" width="47.0" height="20" rx="2" fill="#f47230" data-tip="MRR 年增 FY2027｜高案｜+1.4%"/>
+<rect x="536.1" y="189" width="43.9" height="20" rx="2" fill="#257de0" data-tip="MRR 年增 FY2027｜低案｜−1.4%"/>
+<text x="632.0" y="203" class="val">+1.4%</text>
+<text x="531.1" y="203" class="val" text-anchor="end">−1.4%</text>
+<text x="292" y="233" class="lab" text-anchor="end" data-tip="Q4 2026 GMV、MRR 與分部營收相對『…">Q4 2026 GMV、MRR 與分部營收相對『…</text>
+<rect x="540.6" y="219" width="39.4" height="20" rx="2" fill="#257de0" data-tip="Q4 2026 GMV、MRR 與分部營收相對『…｜低案｜−1.2%"/>
+<rect x="580.0" y="219" width="39.2" height="20" rx="2" fill="#f47230" data-tip="Q4 2026 GMV、MRR 與分部營收相對『…｜高案｜+1.2%"/>
+<text x="535.6" y="233" class="val" text-anchor="end">−1.2%</text>
+<text x="624.2" y="233" class="val">+1.2%</text>
+<text x="292" y="263" class="lab" text-anchor="end" data-tip="抽成率 FY2032">抽成率 FY2032</text>
+<rect x="556.6" y="249" width="23.4" height="20" rx="2" fill="#257de0" data-tip="抽成率 FY2032｜低案｜−0.7%"/>
+<rect x="580.0" y="249" width="18.7" height="20" rx="2" fill="#f47230" data-tip="抽成率 FY2032｜高案｜+0.6%"/>
+<text x="551.6" y="263" class="val" text-anchor="end">−0.7%</text>
+<text x="603.7" y="263" class="val">+0.6%</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>從圖 3 的表裡去掉估值面的設定（折現率各項、永續成長、同業倍數與相對倍數、兩法權重、稅率、股數與資本結構開關、一次性事件）之後的排序。</p><p class="src">來源：Sens 頁 D、E 欄。</p></details>
+</section><h2 class="sec" id="s4">4　反向 DCF</h2><p class="secn">由股價倒推需要成立的條件。</p><section class="card" id="t4">
+<div class="kind">表 4</div><h2>股價要成立，哪一項要變成多少？</h2>
+<p class="take"><b>以模型現價 165.7（2026-12-18）反推：</b>現價隱含股權價值 214,760 百萬美元；現價隱含企業價值 EV 204,060；現價隱含 FY2028–FY2032 EBIT 利益率 130.1%。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目（模型 RevDCF 頁）</th><th class="n">數值</th></tr></thead><tbody><tr><td class="">現價</td><td class="n">166</td></tr><tr><td class="">現價隱含股權價值</td><td class="n">214,760 百萬美元</td></tr><tr><td class="">現價隱含企業價值 EV</td><td class="n">204,060</td></tr><tr><td class="">現價隱含 FY2028–FY2032 EBIT 利益率</td><td class="n">130.1%</td></tr><tr><td class="">模型情境 B FY2028–FY2032 平均 EBIT 利益率</td><td class="n">17.1%</td></tr><tr><td class="">同業比較：現價 ÷ 模型每股價值</td><td class="n">1.47</td></tr><tr><td class="">同業比較 主腿：現價隱含 股價營收比</td><td class="n">11.45</td></tr><tr><td class="">同業比較 主腿：模型 股價營收比</td><td class="n">7.77</td></tr><tr><td class="">模型情境 B FY2028 營收</td><td class="n">22,706 百萬美元</td></tr><tr><td class="">模型 折現率</td><td class="n">15.5%</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>反推＝模型在情境 B 路徑上以封閉解求出「目標價等於現價」需要的值；用的是模型現價。</p><p class="src">來源：RevDCF 頁（封閉解；用模型現價）。</p></details>
+</section><h2 class="sec" id="s5">5　損益</h2><section class="card" id="c5">
+<div class="kind">圖 5</div><h2>利潤率往哪裡走？</h2>
+<p class="take">基準情境的毛利率、營業利益率（FY2023A–FY2030）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="305.0" y="34" width="405.0" height="302" class="fc"/>
+<text x="311.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">-40</text>
+<line x1="62" x2="710" y1="275.6" y2="275.6" class="grid"/>
+<text x="54" y="279.6" class="tick" text-anchor="end">-20</text>
+<line x1="62" x2="710" y1="215.2" y2="215.2" class="grid zero"/>
+<text x="54" y="219.2" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="154.8" y2="154.8" class="grid"/>
+<text x="54" y="158.8" class="tick" text-anchor="end">20</text>
+<line x1="62" x2="710" y1="94.4" y2="94.4" class="grid"/>
+<text x="54" y="98.4" class="tick" text-anchor="end">40</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">60</text>
+<text x="12" y="18" class="unit">%（占營收）</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">FY2023A</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">FY2024A</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">FY2025A</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">FY2030</text>
+<path d="M102.5,64.8 L183.5,63.1 L264.5,70.0 L345.5,72.9 L426.5,73.8 L507.5,74.8 L588.5,75.7 L669.5,76.4" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="102.5" cy="64.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2023A｜49.8 %（占營收）"/>
+<circle cx="183.5" cy="63.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2024A｜50.4 %（占營收）"/>
+<circle cx="264.5" cy="70.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2025A｜48.1 %（占營收）"/>
+<circle cx="345.5" cy="72.9" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2026｜47.1 %（占營收）"/>
+<circle cx="426.5" cy="73.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2027｜46.8 %（占營收）"/>
+<circle cx="507.5" cy="74.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2028｜46.5 %（占營收）"/>
+<circle cx="588.5" cy="75.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2029｜46.2 %（占營收）"/>
+<circle cx="669.5" cy="76.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="毛利率｜FY2030｜46.0 %（占營收）"/>
+<text x="102.5" y="55.8" class="val" text-anchor="middle">49.8</text>
+<text x="669.5" y="67.4" class="val" text-anchor="middle">46.0</text>
+<path d="M102.5,275.9 L183.5,178.6 L264.5,176.8 L345.5,171.8 L426.5,169.8 L507.5,167.9 L588.5,165.8 L669.5,163.5" fill="none" stroke="#f47230" stroke-width="2.2"/>
+<circle cx="102.5" cy="275.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2023A｜-20.1 %（占營收）"/>
+<circle cx="183.5" cy="178.6" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2024A｜12.1 %（占營收）"/>
+<circle cx="264.5" cy="176.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2025A｜12.7 %（占營收）"/>
+<circle cx="345.5" cy="171.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2026｜14.4 %（占營收）"/>
+<circle cx="426.5" cy="169.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2027｜15.0 %（占營收）"/>
+<circle cx="507.5" cy="167.9" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2028｜15.7 %（占營收）"/>
+<circle cx="588.5" cy="165.8" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2029｜16.4 %（占營收）"/>
+<circle cx="669.5" cy="163.5" r="4" fill="#f47230" stroke="#fff" stroke-width="1.5" data-tip="營業利益率｜FY2030｜17.1 %（占營收）"/>
+<text x="102.5" y="266.9" class="val" text-anchor="middle">-20.1</text>
+<text x="669.5" y="154.5" class="val" text-anchor="middle">17.1</text>
+<circle cx="720" cy="76.4" r="4" fill="#257de0"/><text x="728" y="80.4" class="lab">毛利率 46.0</text>
+<circle cx="720" cy="163.5" r="4" fill="#f47230"/><text x="728" y="167.5" class="lab">營業利益率 17.1</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>實績與指引之後是模型基準情境。</p><p class="src">來源：PL（情境 B）。</p></details>
+</section><section class="card" id="t6">
+<div class="kind">表 5</div><h2>標準損益表（基準情境；US GAAP（美元；Class A 與 Class B 普通股合計））</h2>
+<p class="take">營收 FY2023A 7,060.0 → FY2030 31,299.6 百萬美元；FY2027 營業利益率 15.0%；最新收盤是 FY2027 每股盈餘的 89.2 倍。</p>
+<div class="tw"><table><thead><tr><th class="">百萬美元</th><th class="n">FY2023A</th><th class="n">FY2024A</th><th class="n">FY2025A</th><th class="n">FY2026</th><th class="n">FY2027</th><th class="n">FY2028</th><th class="n">FY2029</th><th class="n">FY2030</th></tr></thead><tbody><tr><td class="">營收</td><td class="n">7,060</td><td class="n">8,880</td><td class="n">11,556</td><td class="n">15,346</td><td class="n">18,890</td><td class="n">22,706</td><td class="n">26,871</td><td class="n">31,300</td></tr><tr><td class="">毛利率</td><td class="n">49.8%</td><td class="n">50.4%</td><td class="n">48.1%</td><td class="n">47.1%</td><td class="n">46.8%</td><td class="n">46.5%</td><td class="n">46.2%</td><td class="n">46.0%</td></tr><tr><td class="">營業利益（GAAP）</td><td class="n">-1,418</td><td class="n">1,075</td><td class="n">1,468</td><td class="n">2,203</td><td class="n">2,839</td><td class="n">3,559</td><td class="n">4,399</td><td class="n">5,353</td></tr><tr><td class="">營業利益率</td><td class="n">-20.1%</td><td class="n">12.1%</td><td class="n">12.7%</td><td class="n">14.4%</td><td class="n">15.0%</td><td class="n">15.7%</td><td class="n">16.4%</td><td class="n">17.1%</td></tr><tr><td class="">稅後淨利（歸屬母公司）</td><td class="n">132.0</td><td class="n">2,019</td><td class="n">1,231</td><td class="n">2,029</td><td class="n">2,409</td><td class="n">2,978</td><td class="n">3,641</td><td class="n">4,395</td></tr><tr><td class="">EPS（淨利 ÷ 評價日股數，美元／股；不預測買回）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">1.57</td><td class="n">1.86</td><td class="n">2.30</td><td class="n">2.81</td><td class="n">3.39</td></tr></tbody></table></div>
+<details><summary>怎麼算的、資料從哪來</summary><p>前 4 欄三個情境相同（實績或公司指引），之後是模型預估。每股盈餘單位：見列名。</p><p class="src">來源：PL 第 61 列起（情境 B）。</p></details>
+</section><h2 class="sec" id="s6">6　驅動因子（含營收推導）</h2><section class="card" id="c6">
+<div class="kind">圖 6</div><h2>營收由哪幾塊組成？</h2>
+<p class="take">FY2030 最大的一塊是「商家解決方案」25,726.4 百萬美元（占 82%）。分部營收為公司報告的兩類：訂閱解決方案（方案月費、應用與主題分潤）與商家解決方案（Shopify Payments、交易手續費、Shopify Capital、合作夥伴分潤等）。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="305.0" y="34" width="405.0" height="302" class="fc"/>
+<text x="311.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">10,000</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">20,000</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">30,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">40,000</text>
+<text x="12" y="18" class="unit">百萬美元</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">FY2023A</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">FY2024A</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">FY2025A</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">FY2030</text>
+<rect x="75.8" y="297.6" width="53.5" height="37.4" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2023A｜5,223 百萬美元"/>
+<rect x="75.8" y="283.7" width="53.5" height="11.9" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2023A｜1,837 百萬美元"/>
+<text x="102.5" y="276.7" class="val" text-anchor="middle">7,060</text>
+<rect x="156.8" y="287.7" width="53.5" height="47.3" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2024A｜6,530 百萬美元"/>
+<rect x="156.8" y="270.0" width="53.5" height="15.7" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2024A｜2,350 百萬美元"/>
+<text x="183.5" y="263.0" class="val" text-anchor="middle">8,880</text>
+<rect x="237.8" y="270.5" width="53.5" height="64.5" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2025A｜8,804 百萬美元"/>
+<rect x="237.8" y="249.8" width="53.5" height="18.8" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2025A｜2,752 百萬美元"/>
+<text x="264.5" y="242.8" class="val" text-anchor="middle">11,556</text>
+<rect x="318.8" y="246.2" width="53.5" height="88.8" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2026｜12,029 百萬美元"/>
+<rect x="318.8" y="221.1" width="53.5" height="23.0" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2026｜3,317 百萬美元"/>
+<text x="345.5" y="214.1" class="val" text-anchor="middle">15,346</text>
+<rect x="399.8" y="223.7" width="53.5" height="111.3" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2027｜15,012 百萬美元"/>
+<rect x="399.8" y="194.4" width="53.5" height="27.3" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2027｜3,878 百萬美元"/>
+<text x="426.5" y="187.4" class="val" text-anchor="middle">18,890</text>
+<rect x="480.8" y="199.0" width="53.5" height="136.0" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2028｜18,275 百萬美元"/>
+<rect x="480.8" y="165.6" width="53.5" height="31.5" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2028｜4,431 百萬美元"/>
+<text x="507.5" y="158.6" class="val" text-anchor="middle">22,706</text>
+<rect x="561.8" y="171.9" width="53.5" height="163.1" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2029｜21,871 百萬美元"/>
+<rect x="561.8" y="134.1" width="53.5" height="35.8" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2029｜5,000 百萬美元"/>
+<text x="588.5" y="127.1" class="val" text-anchor="middle">26,871</text>
+<rect x="642.8" y="142.8" width="53.5" height="192.2" rx="2" fill="#257de0" data-tip="商家解決方案｜FY2030｜25,726 百萬美元"/>
+<rect x="642.8" y="100.7" width="53.5" height="40.1" rx="2" fill="#f47230" data-tip="訂閱解決方案｜FY2030｜5,573 百萬美元"/>
+<text x="669.5" y="93.7" class="val" text-anchor="middle">31,300</text>
+<rect x="718" y="39" width="10" height="10" rx="2" fill="#257de0"/><text x="733" y="48" class="lab">商家解決方案</text>
+<rect x="718" y="59" width="10" height="10" rx="2" fill="#f47230"/><text x="733" y="68" class="lab">訂閱解決方案</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>基準情境的分部營收（模型 PL 頁）；未揭露的年度為 0。</p><p class="src">來源：PL 第 57–60 列（情境 B）。</p></details>
+</section><section class="card" id="c7">
+<div class="kind">圖 7</div><h2>三個情境的營收差多少？</h2>
+<p class="take">FY2030 營收：樂觀 31,917.6、基準 31,299.6、保守 30,236.0 百萬美元。三情境只在代理式購物的三個量分化：FY2032 代理式購物占 GMV（10%／10%／20%）、其中屬新增需求的比例（50%／25%／10%）、代理式 GMV 上 Shopify 抽成的流失比例（5%／20%／40%）。基準 GMV 年增、抽成率、MRR、成本率與營業費用率三情境相同，所以三個情境目標價差距很小。</p>
+<svg viewBox="0 0 860 380" role="img">
+<rect x="305.0" y="34" width="405.0" height="302" class="fc"/>
+<text x="311.0" y="47" class="fcl">預估 →</text>
+<line x1="62" x2="710" y1="336.0" y2="336.0" class="grid zero"/>
+<text x="54" y="340.0" class="tick" text-anchor="end">0</text>
+<line x1="62" x2="710" y1="260.5" y2="260.5" class="grid"/>
+<text x="54" y="264.5" class="tick" text-anchor="end">10,000</text>
+<line x1="62" x2="710" y1="185.0" y2="185.0" class="grid"/>
+<text x="54" y="189.0" class="tick" text-anchor="end">20,000</text>
+<line x1="62" x2="710" y1="109.5" y2="109.5" class="grid"/>
+<text x="54" y="113.5" class="tick" text-anchor="end">30,000</text>
+<line x1="62" x2="710" y1="34.0" y2="34.0" class="grid"/>
+<text x="54" y="38.0" class="tick" text-anchor="end">40,000</text>
+<text x="12" y="18" class="unit">百萬美元</text>
+<text x="102.5" y="354" class="tick" text-anchor="middle">FY2023A</text>
+<text x="183.5" y="354" class="tick" text-anchor="middle">FY2024A</text>
+<text x="264.5" y="354" class="tick" text-anchor="middle">FY2025A</text>
+<text x="345.5" y="354" class="tick" text-anchor="middle">FY2026</text>
+<text x="426.5" y="354" class="tick" text-anchor="middle">FY2027</text>
+<text x="507.5" y="354" class="tick" text-anchor="middle">FY2028</text>
+<text x="588.5" y="354" class="tick" text-anchor="middle">FY2029</text>
+<text x="669.5" y="354" class="tick" text-anchor="middle">FY2030</text>
+<path d="M102.5,282.7 L183.5,269.0 L264.5,248.8 L345.5,220.1 L426.5,192.7 L507.5,162.9 L588.5,130.1 L669.5,95.0" fill="none" stroke="#00b894" stroke-width="2.2"/>
+<circle cx="102.5" cy="282.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2023A｜7,060 百萬美元"/>
+<circle cx="183.5" cy="269.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2024A｜8,880 百萬美元"/>
+<circle cx="264.5" cy="248.8" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2025A｜11,556 百萬美元"/>
+<circle cx="345.5" cy="220.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2026｜15,346 百萬美元"/>
+<circle cx="426.5" cy="192.7" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2027｜18,981 百萬美元"/>
+<circle cx="507.5" cy="162.9" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2028｜22,925 百萬美元"/>
+<circle cx="588.5" cy="130.1" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2029｜27,265 百萬美元"/>
+<circle cx="669.5" cy="95.0" r="4" fill="#00b894" stroke="#fff" stroke-width="1.5" data-tip="樂觀｜FY2030｜31,918 百萬美元"/>
+<text x="669.5" y="86.0" class="val" text-anchor="middle">31,918</text>
+<path d="M102.5,282.7 L183.5,269.0 L264.5,248.8 L345.5,220.1 L426.5,193.4 L507.5,164.6 L588.5,133.1 L669.5,99.7" fill="none" stroke="#257de0" stroke-width="2.2"/>
+<circle cx="102.5" cy="282.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2023A｜7,060 百萬美元"/>
+<circle cx="183.5" cy="269.0" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2024A｜8,880 百萬美元"/>
+<circle cx="264.5" cy="248.8" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2025A｜11,556 百萬美元"/>
+<circle cx="345.5" cy="220.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2026｜15,346 百萬美元"/>
+<circle cx="426.5" cy="193.4" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2027｜18,890 百萬美元"/>
+<circle cx="507.5" cy="164.6" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2028｜22,706 百萬美元"/>
+<circle cx="588.5" cy="133.1" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2029｜26,871 百萬美元"/>
+<circle cx="669.5" cy="99.7" r="4" fill="#257de0" stroke="#fff" stroke-width="1.5" data-tip="基準｜FY2030｜31,300 百萬美元"/>
+<text x="669.5" y="90.7" class="val" text-anchor="middle">31,300</text>
+<path d="M102.5,282.7 L183.5,269.0 L264.5,248.8 L345.5,220.1 L426.5,194.5 L507.5,167.4 L588.5,138.2 L669.5,107.7" fill="none" stroke="#ec4647" stroke-width="2.2"/>
+<circle cx="102.5" cy="282.7" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2023A｜7,060 百萬美元"/>
+<circle cx="183.5" cy="269.0" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2024A｜8,880 百萬美元"/>
+<circle cx="264.5" cy="248.8" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2025A｜11,556 百萬美元"/>
+<circle cx="345.5" cy="220.1" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2026｜15,346 百萬美元"/>
+<circle cx="426.5" cy="194.5" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2027｜18,736 百萬美元"/>
+<circle cx="507.5" cy="167.4" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2028｜22,329 百萬美元"/>
+<circle cx="588.5" cy="138.2" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2029｜26,195 百萬美元"/>
+<circle cx="669.5" cy="107.7" r="4" fill="#ec4647" stroke="#fff" stroke-width="1.5" data-tip="保守｜FY2030｜30,236 百萬美元"/>
+<text x="669.5" y="98.7" class="val" text-anchor="middle">30,236</text>
+<circle cx="720" cy="95.0" r="4" fill="#00b894"/><text x="728" y="99.0" class="lab">樂觀 31,918</text>
+<circle cx="720" cy="109.0" r="4" fill="#257de0"/><text x="728" y="113.0" class="lab">基準 31,300</text>
+<circle cx="720" cy="123.0" r="4" fill="#ec4647"/><text x="728" y="127.0" class="lab">保守 30,236</text>
+</svg>
+<details><summary>怎麼算的、資料從哪來</summary><p>三個情境的合併營收（模型 PL 頁各區塊）。</p><p class="src">來源：PL（情境 A、B、C）。</p></details>
+</section><h2 class="sec" id="s8">8　對帳</h2><section class="card" id="t8">
+<div class="kind">表 8</div><h2>模型和公司指引、市場共識對得上嗎？</h2>
+<p class="take">模型（基準情境）與公司指引、資料商共識、賣方目標價的對照；公司與賣方是有立場的一方，只作對照。最後兩列是抽成率與訂閱換算係數：模型 FY2026E 對 FY2025A 實績（三年明細在模型 Recon 頁）。自由現金流利益率口徑不同：模型扣 Shopify Capital 放款與商家預支款增量，公司定義不扣。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">模型（基準）</th><th class="n">公司、共識或對照</th><th class="n">說明</th></tr></thead><tbody><tr><td class="">Q4&#x27;26 營收年增</td><td class="n">32.1%</td><td class="n">32.0%</td><td class="n">對照公司指引「低三十幾 %」</td></tr><tr><td class="">Q4&#x27;26 毛利年增</td><td class="n">29.7%</td><td class="n">28.0%</td><td class="n">對照公司指引「高二十幾 %」</td></tr><tr><td class="">Q4&#x27;26 自由現金流利益率（Q4 不含營運資金變動）</td><td class="n">16.5%</td><td class="n">19.5%</td><td class="n">對照公司指引：與 Q4 2025 相當。口徑不同：模型自由現金流扣 Shopify Capital …</td></tr><tr><td class="">合併營收</td><td class="n">15,346</td><td class="n">15,310</td><td class="n">共識：StockAnalysis 平均</td></tr><tr><td class="">合併營收</td><td class="n">18,890</td><td class="n">19,360</td><td class="n">共識：StockAnalysis 摘要框</td></tr><tr><td class="">EPS（美元／股）</td><td class="n">1.86</td><td class="n">2.46</td><td class="n">模型為 GAAP、以評價日股數、不預測買回；共識為非 GAAP，口徑不同</td></tr><tr><td class="">共識平均目標價（StockAnalysis；頁面價格日 2026-11-13）</td><td class="n">73.90</td><td class="n">177</td><td class="n">55 位分析師；中位 180、低 120、高 220</td></tr><tr><td class="">抽成率（商家解決方案營收 ÷ GMV）</td><td class="n">2.4%</td><td class="n">2.3%</td><td class="n">FY2024A 2.23%；上升來自 Shopify Payments 滲透率提高</td></tr><tr><td class="">訂閱換算係數（訂閱營收 ÷ 平均 MRR x 12）</td><td class="n">1.23</td><td class="n">1.20</td><td class="n">FY2024A 1.216；FY2027E 起固定在 FY2026E 值</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>對照值多數是公司指引或資料商、賣方的數字（Interested-party），取得日期見說明欄。</p><p class="src">來源：Recon 頁。</p></details>
+</section><h2 class="sec" id="s9">9　資料狀態</h2><section class="card" id="t9">
+<div class="kind">表 9</div><h2>模型自己的核對列都通過嗎？這份資料多新？</h2>
+<p class="take">模型版本 v0.1；72 格核對值全部為 0。本頁的上檔與評等用最新收盤；目標價是模型用當時資料（含同業倍數）算的。</p>
+<details class="fd"><summary>展開明細表</summary><div class="tw"><table><thead><tr><th class="">項目</th><th class="n">狀態</th></tr></thead><tbody><tr><td class="">模型版本</td><td class="n">v0.1</td></tr><tr><td class="">核對格</td><td class="n">72 格；全部為 0</td></tr><tr><td class="">模型用的現價</td><td class="n">2026-12-18 收盤 165.7（模型評等 強力放空，投資建議 強力放空）</td></tr><tr><td class="">本頁用的現價</td><td class="n">2026-12-18 收盤 165.7（−55.4%，強力放空）</td></tr><tr><td class="">收支關卡</td><td class="n">通過</td></tr><tr><td class="">模型資料截止</td><td class="n">2026-12-18；之後股價 0%，目標價仍是模型當時的計算</td></tr></tbody></table></div></details>
+<details><summary>怎麼算的、資料從哪來</summary><p>核對格＝模型各頁以「檢查／核對」開頭的數值列（不含標明應為 1 的）。</p><p class="src">來源：各頁核對列；Val；README。</p></details>
+</section><div class="box "><h3>什麼情況會推翻「強力放空」（可觀察）</h3><ul><li>模型列的失效條件：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 11,131 百萬美元）通過；敏感度 60 案中收支關卡不通過 0 案。估值評等（強力放空）的推翻條件見重判觸發點與 Recon 頁反解。</li><li>2027-02 公布的第四季財報：營收年增是否維持 30% 以上、GMV 年增是否維持 20% 以上、商家解決方案營收 ÷ GMV 是否持平；公司是否揭露代理式購物的 GMV 金額或與模型商的分潤條件；OpenAI、Google 的代理結帳是否改由代理方收款。</li></ul></div><div class="box pend"><h3>之後要滾進模型的事項（本頁沒有改模型）</h3><ul><li><b>股價與同業倍數</b>：模型現價是 2026-12-18 的 165.7，之後股價 0%；同業倍數也是當時的報價，要重建模型才會更新。</li><li>代理式購物的 GMV 金額與占比、模型商對商家的分潤或費率未揭露：模型的三個代理量都是 [Assumed]。</li><li>Shopify Payments 營收與活躍商家數未揭露：抽成率以商家解決方案營收 ÷ GMV 表示（Derived）。</li><li>同業名單缺 Wix、GoDaddy、Etsy、eBay、Adyen、Global-E、Toast（收盤檔沒有），Stripe 未上市；同業中位 P/S 受 PayPal、Block 等低成長支付股拉低。</li><li>待判斷：Shopify Capital 放款增量本版扣入自由現金流（公司自己的自由現金流定義不扣；不扣時加權目標價約 75 美元，評等不變）；股權投資（Affirm、Global-E、Klaviyo 等）本版 100% 計入。</li></ul></div>
+<footer>資料：software_ai/shopify/dist/20261221_Shopify個股模型_v0.1.xlsx（個股模型計算程式的輸出）；最新收盤取自 Yahoo Finance（AI 軟體地圖每週換價，已寫入模型）。估值與模型數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。重點觀察與命題中的公司公告、新聞數字已標來源。本頁沒有改動模型的任何輸入。目標價與評等是模型在所列假設下的計算結果；「我們怎麼看」與重點觀察是研究判讀，市場怎麼想屬推論。</footer></div><div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}
+tip.textContent=t.dataset.tip;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-330)+'px';tip.style.top=(e.clientY+14)+'px'});
+</script></body></html>
