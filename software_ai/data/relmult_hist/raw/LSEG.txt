@@ -1,0 +1,11 @@
+# LSEG GBP millions; FY Dec; semiannual data only; London Stock Exchange Group (LON:LSEG); source https://stockanalysis.com/quote/lon/LSEG/financials/ratios/?period=quarterly ; fetched 2026-12-21 (WebFetch) ; 'Current' 2026-12-17 snapshot (50,522, 5.23) excluded ; added 2026-12-21 for SPGI model
+2026-06-30,39742,4.11
+2025-12-31,45551,4.87
+2025-06-30,55978,6.12
+2024-12-31,59840,6.76
+2024-06-30,49829,5.80
+2023-12-31,50168,5.99
+2023-06-30,46101,5.63
+2022-12-31,39525,5.11
+2022-06-30,42555,5.87
+2021-12-31,38591,5.91
