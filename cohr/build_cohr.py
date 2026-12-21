@@ -1146,6 +1146,7 @@ _a1 = wb["README"]["A1"].value; _h, _t = _a1.split("；", 1)
 import re as _re
 assert _re.search(r"v0\.4\.[456]", _h)
 wb["README"]["A1"] = _re.sub(r"v0\.4\.[4567]", "v0.4.9", _h, count=1) + "；v0.4.9（2026-12-05）：借款由帳面 4.0006 改本金 4.0334（Gemini G-A01 第 14 批）；v0.4.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）；v0.4.8（2026-11-24）：全年利息與其他淨支出假設改為 FY2027 Q1 實績 × 4（外部稽核優化 W3；會改值，現價與同業報價不變）；" + _t
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "cohr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("COHR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

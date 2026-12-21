@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import fcff_dcf as FD
 import relative_multiple as RMX
 
-VER, BUILT = "0.1.4", "2026-12-19"
+VER, BUILT = "0.1.5", "2026-12-21"
 BLUE = Font(color="0000FF"); BOLD = Font(bold=True); HDR = PatternFill("solid", fgColor="DDEBF7"); KEY = PatternFill("solid", fgColor="FFF2CC")
 wb = openpyxl.Workbook()
 def hdr(ws, row, labels):
@@ -118,7 +118,7 @@ KD = "=(0.850*0.04125+0.600*0.0485+0.500*0.0565+0.500*0.058+0.500*0.0595)/2.95"
 for _row in FD.in_rows(dict(
         date="2026-12-31", ccy="US$", amt="US$B", shu="十億股",
         stub=dict(bs_date="2026-09-30", val_date="2026-12-31", bs_src=Q310 + "（資產負債表）",
-                  div=(0.024, "Verified", Q310 + "：2026 年 3Q 宣告股利 24.0（百萬美元）；於 4Q 發放", "UtilityInnovation 收購（2026-10-26 交割，現金 14.5 億）見 uig_adj：基準視為價值中性，不扣也不加")),
+                  div=("=0.024+0.10*0.385060421", "Verified", Q310 + "：2026 年 3Q 宣告股利 24.0（百萬美元）；於 4Q 發放；加 " + "Vertiv 8-K（2026-11-13，Item 7.01）：年度股利由每股 0.25 調高為 0.40 美元、按季發放；第四季每股 0.10 美元於 2026-11-13 宣告、2026-12-17 發放（登記日 11-24）" + "，× 流通 385.06M 股＝38.5（百萬美元），亦在評價日前發放", "UtilityInnovation 收購（2026-10-26 交割，現金 14.5 億）見 uig_adj：基準視為價值中性，不扣也不加")),
         rf=(0.0500, "美國財政部每日殖利率曲線 10 Yr：2026-10-23 5.00%（https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610；與 NVIDIA 模型同值）",
             "FRED DGS10（https://fred.stlouisfed.org/series/DGS10）", "無風險利率（美國 10 年期公債殖利率）"),
         betas=[("Yahoo Finance", 2.11, "Yahoo quoteSummary 2026-11-17：Beta 2.11（5 年月報酬）；其餘來源：未找到")],
@@ -130,7 +130,7 @@ for _row in FD.in_rows(dict(
         cash=("=3.5129+0.1988", "Verified", Q3PR + "：現金 3,512.9＋短期投資 198.8（百萬美元）", "2025-12-31：1,728.4＋99.5（公司）"),
         inv=(0.0, "Verified", Q310 + "：資產負債表無單列的權益證券或非營業投資", "現金流量表有對關聯企業投資 29.0 百萬美元（九個月），金額小、帳面餘額未單列，不計"),
         mi=(0.0, "Verified", Q310 + "：資產負債表無非控制權益", "—"),
-        dps=("=4*0.024/0.385060421", "Derived", Q310 + "：季度股利 24.0 ÷ 流通 385.06M 股＝每股約 0.062；評價日到目標時點假設四次、金額不變", "—"),
+        dps=(0.40, "Verified", "Vertiv 8-K（2026-11-13，Item 7.01）：年度股利由每股 0.25 調高為 0.40 美元、按季發放；第四季每股 0.10 美元於 2026-11-13 宣告、2026-12-17 發放（登記日 11-24）；評價日到目標時點四次 × 0.10＝0.40", "v0.1.5 起改用調高後的年度股利（原為 3Q 每股約 0.062 × 4；Gemini G-A01R2 vrt-01）。偏離規格 §3a 字面（最近一次已發放年度總額，2026 年約 0.29）：公司已宣告新年率且第一次已發放，採新年率；差約 0.11 美元／股，目標價影響約 0.1%"),
         sh=("=q_sh", "Derived", "＝In 頁 q_sh（3Q26 稀釋加權股數）", "流通股 385.06M 較稀釋股少約 7.6M（RSU 等）；評價用稀釋股"),
         fc_da=(None, 0.032, None, "Derived", Q310 + "：9M26 折舊 106.7＋攤銷 224.7＝331.4 ÷ 營收 10,236.6＝3.2%（FY2025 3.0%）", "—"),
         fc_cx=(None, 0.040, None, "Verified", Q310 + "：FY2026 資本支出（含資本化軟體）指引 575–600，約占營收 4.0%（公司）", "FY2025 2.2%；Sens 用 fc_cx_d ±1pt"),

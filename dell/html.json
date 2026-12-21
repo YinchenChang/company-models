@@ -3196,6 +3196,25 @@
        "@In!G70|tag"
       ],
       {
+       "sub": "收斂法（FY2031 起）"
+      },
+      [
+       "@In!B78",
+       "@In!D78|n2",
+       "@In!E78|n2",
+       "@In!F78|n2",
+       "@In!C78",
+       "@In!G78|tag"
+      ],
+      [
+       "@In!B84",
+       "@In!D84|p1",
+       "@In!E84|p1",
+       "@In!F84|p1",
+       "@In!C84",
+       "@In!G84|tag"
+      ],
+      {
        "sub": "折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）"
       },
       [
@@ -3205,6 +3224,14 @@
        "@In!F88|n2",
        "@In!C88",
        "@In!G88|tag"
+      ],
+      [
+       "@In!B115",
+       "@In!D115|n2",
+       "@In!E115|n2",
+       "@In!F115|n2",
+       "@In!C115",
+       "@In!G115|tag"
       ],
       [
        "@In!B89",
@@ -3400,14 +3427,6 @@
        "@In!G76|tag"
       ],
       [
-       "@In!B78",
-       "@In!D78|n2",
-       "@In!E78|n2",
-       "@In!F78|n2",
-       "@In!C78",
-       "@In!G78|tag"
-      ],
-      [
        "@In!B79",
        "@In!D79|p1",
        "@In!E79|p1",
@@ -3447,14 +3466,6 @@
        "@In!C83",
        "@In!G83|tag"
       ],
-      [
-       "@In!B84",
-       "@In!D84|p1",
-       "@In!E84|p1",
-       "@In!F84|p1",
-       "@In!C84",
-       "@In!G84|tag"
-      ],
       {
        "sub": "折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）"
       },
@@ -3465,14 +3476,6 @@
        "@In!F87|p1",
        "@In!C87",
        "@In!G87|tag"
-      ],
-      [
-       "@In!B115",
-       "@In!D115|n2",
-       "@In!E115|n2",
-       "@In!F115|n2",
-       "@In!C115",
-       "@In!G115|tag"
       ],
       [
        "@In!B116",
@@ -3720,8 +3723,8 @@
       ],
       [
        "@Coord!A76",
-       "@Coord!B76|p1",
-       "@Coord!C76|p1",
+       "@Coord!B76|sp1",
+       "@Coord!C76|sp1",
        "@Coord!D76",
        ""
       ],
@@ -3755,7 +3758,7 @@
       ],
       [
        "@Coord!A81",
-       "@Coord!B81|p1",
+       "@Coord!B81|sp1",
        "",
        "@Coord!D81",
        "@Coord!E81"
@@ -3870,10 +3873,10 @@
       ],
       [
        "@Coord!A41",
-       "@Coord!B41|p1",
-       "@Coord!C41|p1",
-       "@Coord!D41|p1",
-       "@Coord!E41|p1",
+       "@Coord!B41|sp1",
+       "@Coord!C41|sp1",
+       "@Coord!D41|sp1",
+       "@Coord!E41|sp1",
        "",
        ""
       ],
@@ -3921,10 +3924,10 @@
       ],
       [
        "@Coord!A49",
-       "@Coord!B49|p1",
-       "@Coord!C49|p1",
-       "@Coord!D49|p1",
-       "@Coord!E49|p1",
+       "@Coord!B49|sp1",
+       "@Coord!C49|sp1",
+       "@Coord!D49|sp1",
+       "@Coord!E49|sp1",
        "",
        ""
       ],

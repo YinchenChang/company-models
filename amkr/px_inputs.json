@@ -71,7 +71,8 @@
    "sheet": "Val",
    "cell": "D32",
    "kind": "date",
-   "anchor": "2026-11-20"
+   "anchor": "2026-11-20",
+   "symbol": "8150.TW"
   },
   {
    "sheet": "Val",
@@ -110,6 +111,14 @@
    "symbol": "6257.TW",
    "anchor": 128.0,
    "anchor_close": 128.0
+  },
+  {
+   "sheet": "Val",
+   "cell": "E32",
+   "kind": "note",
+   "symbol": "8150.TW",
+   "anchor": 61.0,
+   "anchor_close": 61.0
   },
   {
    "sheet": "Val",
@@ -158,6 +167,26 @@
      "anchor_close": 128.0
     }
    ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "C32",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "8150.TW",
+     "text": "61",
+     "anchor_close": 61.0
+    }
+   ]
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMKR",
+   "need_px_formula": true
   }
  ]
 }

@@ -289,6 +289,12 @@
      "anchor_close": 261.109985
     }
    ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "E82",
+   "kind": "date",
+   "anchor": "2026-11-20"
   }
  ]
 }

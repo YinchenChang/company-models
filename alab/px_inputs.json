@@ -199,6 +199,13 @@
      "anchor_close": 194.910004
     }
    ]
+  },
+  {
+   "sheet": "Val",
+   "cell": "E154",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "need_px_formula": false
   }
  ]
 }

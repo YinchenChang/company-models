@@ -1074,6 +1074,7 @@ _a1 = wb["README"]["A1"].value
 _h, _sep, _rest = _a1.partition("；")
 assert "v0.1.0" in _h
 wb["README"]["A1"].value = _h.replace("v0.1.0", "v0.1.2", 1) + _sep + _rest.replace("\u30002026-11-17；", "\u30002026-12-04；", 1) + "；v0.1.1（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120）；共識 EPS、rf、β、ERP、匯率與營運假設不變；v0.1.2（2026-12-04）：Hist 營業利益 FY2022–FY2024 改公司原文，租賃補流動部分，未上市權益投資 0.124 計入"
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "gfs")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

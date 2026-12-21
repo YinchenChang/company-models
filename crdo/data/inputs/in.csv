@@ -52,7 +52,7 @@ tp_wB,0.5,%,Assumed,,,Andy 可改,,目標價情境權重 B,—,
 tp_wC,0.2,%,Assumed,,,Andy 可改,,目標價情境權重 C,—,
 px,99.86,US$,Verified,,,工作單 px1120；Yahoo Finance 日線收盤 2026-11-20（CRDO；本公司、同業統一同日；markets/invest_map/data/closes_20261109_20261120.csv）,,股價（2026-11-20 收盤）,v0.3.7 為 2026-11-13 收盤 131.51；v0.3.6 為 2026-11-05 收盤 112.33；原 v0.3.4：136.5（2026-11-04 收盤）；v0.3.3 為 2026-10-23 收盤 147.29（stockanalysis、CoinMarketCap）,
 px_hi,308.67,US$,Interested-party,,,https://stockanalysis.com/stocks/crdo/：52 週區間 86.49–308.67,,52 週高點,https://www.tikr.com/blog/credo-stock-fell-22-last-week-as-it-launched-a-new-optical-cable-heres-where-it-could-go-by-2031：2026-06-22 收盤 302.52,source;source2
-sh_out,0.18795,十億股,Interested-party,,,https://stockanalysis.com/stocks/crdo/：187.95 百萬股,,流通股數（2026-10）,"https://www.sec.gov/Archives/edgar/data/0001807794/000162828026043303/crdo-20260502.htm：186,477,898 股（2026-06-08，公司）",source;source2
+sh_out,0.189092,十億股,Verified,,,"Credo 10-Q（季度結束 2026-10-31）封面：189,091,968 股普通股（ordinary shares，2026-11-24；Gemini G-A01R2 crdo-01）",,流通股數（2026-11-24，10-Q 封面）,https://stockanalysis.com/stocks/crdo/：187.95 百萬股（2026-10，資料商；v0.4.0 以前用此值）,source;source2
 tp_g,0.04,%,Assumed,,,Andy 可改（工作單預設 4%）,,收斂法情境 B 的 FY2032 營收年增（v0.3 起不再用於 DCF，DCF 永續成長率見 K2 節 g_tv）,v0.3 刪除 tp_r、tp_roe（舊股東現金流法 DCF 參數）；本值只決定 FY2030–FY2032 營收收斂路徑,
 tp_w_dcf,0.5,%,Assumed,,,Andy 可改（工作單 2026-10-25 11:53 定 DCF／Comparable 各半）,,目標價中 DCF 的權重；其餘為 Comparable,—,
 fade_gA,=tp_g+0.02,%,Assumed,,,工作單 2026-10-25 11:20 收斂法；FY2030 起由 FY2029 年增線性收斂,,收斂法：情境 A 於 FY2032 的營收年增（＝tp_g＋2pt）,FY2030 起為收斂法，非驅動因子推導,
@@ -63,7 +63,7 @@ fade_mB,=(PL!$G$124+PL!$G$124*0.8)/2,%,Assumed,,,十年平均淨利率（2016–
 fade_mC,=PL!$G$159*0.8,%,Assumed,,,十年平均淨利率：未找到，依工作單以情境 C FY2029 淨利率 × 0.8 代替,,收斂法：情境 C 的中段淨利率（＝十年平均；以情境 C FY2029 × 0.8 代替）,Andy 可改,value
 cons_tp,=tp_street,US$,Interested-party,,,賣方平均目標價（In 頁 tp_street：stockanalysis 21 家 201.11，2026-12-14）,,市場共識目標價（賣方平均）,247wallst 2026-12-15：202.86,
 cons_feps,=cons_eps28,US$,Derived,,,FY2028 non-GAAP 共識 9.92（In 頁 cons_eps28；247wallst 2026-12-15）；本模型前瞻 EPS 含 6／12 的 FY2029,,共識 12 個月後前瞻 EPS（≈ FY2028；FY2029 共識未找到）,共識只放 Recon 與本列，不作校準,
-beta_u,1.884,x,Analogy,,,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
+beta_u,1.884,x,Analogy,1.584,2.184,自算產業 β：US 半導體 同業 13 家（NVDA AMD AVGO MRVL QCOM INTC MU ARM CRDO ALAB RMBS MTSI GFS）中位數（Yahoo Finance 含股利調整月收盤價 2021-11～2026-10 共 60 個月，對 S&P 500（^GSPC） 迴歸，Hamada 去槓桿、現金修正）2.32 → Blume 調整 1.884,,產業無槓桿 β（採用）：自算 US 半導體 同業中位數 Blume 調整（0.67 × 中位數＋0.33）,Blume 調整 0.67β＋0.33（Andy 2026-11-05 22:55）；本組不變（工作單第二輪修正：只改 Sens 規則）,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務本金 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 稀釋股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代上一版的低＝中位數 × 0.8 再 Blume、高＝未調整中位數,
 gaap_k,=0.44501/(a26_gp_in-a26_opx_in),x,Derived,,,stockanalysis（S&P Global）Credo 年度損益表 FY2024–FY2026（GAAP，US$ 百萬）（2026-11-05 讀取）：FY2026 GAAP 營業利益 445.01 ÷ 公司 non-GAAP 營業利益（In 頁 a26_gp_in − a26_opx_in）,,GAAP 營業利益 ÷ non-GAAP 營業利益（FY2026；EBIT 換成 GAAP 口徑，股權報酬視為費用）,差額主要為股權報酬（FY2026 182.64）與併購攤銷；各年沿用 FY2026 比例,source

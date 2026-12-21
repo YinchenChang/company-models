@@ -249,7 +249,7 @@ for _row in FD.in_rows(dict(
         debt=(4.9999, "Verified", XB + "：DebtInstrumentCarryingAmount 2026-10-31 為 4,999.9（US$M；帳面長期債務 4,964.7）", "Q3 FY27 新聞稿資產負債表：Long-term debt 4,964.7（" + Q3PR + "）"),
         lease=("=0.0618+0.2698", "Verified", XB + "：Q3 FY27 10-Q（2026-10-31）營業租賃負債 流動 61.8＋非流動 269.8（US$M）", "前一版取 FY2026 10-K（2026-01-31）319.7"),
         cash=(3.922, "Verified", XB + "：CashAndCashEquivalentsAtCarryingValue 2026-10-31 為 3,922.0", "Q3 FY27 新聞稿資產負債表（" + Q3PR + "）"),
-        inv=(0.0, "Assumed", "非營業投資未單獨揭露，不計", "—"),
+        inv=("=0.0292+0.2737", "Verified", Q10 + "：權益投資，皆列於 Other non-current assets（2,337.9）：上市權益投資 29.2（公允價值 Level 1，p.16）＋非上市權益投資 273.7（p.27）＝302.9（US$M）", "v0.4.1 起計入（Gemini G-A01R2 mrvl-01；原為 0）；遠期股票購買合約 148.2（Level 3，列流動資產）不計"),
         mi=(0.0, "Verified", "無少數股權", "—"),
         stub=dict(bs_date="2026-10-31", val_date="2026-12-31", bs_src="Marvell 10-Q（季度結束 2026-10-31，Q3 FY27，最新已公布一季）；" + Q10,
                   div=(0.0, "Derived", "2026-10-31～2026-12-31 之間無已宣告且發放的股利：Q3 股利已於 2026-10-29 發放（資產負債表日前）；2026-12-10 宣告的每股 0.06 美元於 2027-01-28 發放（https://www.sec.gov/Archives/edgar/data/1835632/000162828026078397/a20261210dividendpressrele.htm），在評價日之後",
@@ -813,8 +813,8 @@ def _tax(s_, y):
 DPATHS = [dict(name=s, label=f"情境 {s}（{ {'A': '樂觀', 'B': '基準', 'C': '保守'}[s] }）", rev={y: f"PL!{XC[y]}{XR[(s, 'rev')]}" for y in FY_X}, rev0=f"PL!{XC[2026]}{XR[(s, 'rev')]}",
               ebit={y: _ebit(s, y) for y in FY_X}, tax={y: _tax(s, y) for y in FY_X}, ebit_note="non-GAAP 營業利益 − sbc_rev × 營收；FY2031 起營業利益＝淨利 ÷（1 − tx_f）＋int_f") for s in SC]
 RD_ = FD.write_detail(DCFW, 4, DPATHS, FY_X, 1 / 12, title="三情境 FCFF 明細（US$B；FY2027＝2026-02～2027-01，評價日後只計 2027-01）", stub=True)
-RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.922-4.9647-0.0352-(0.0618+0.2698)",
-                             nc_note="2026-10-31 資產負債表（US$B；Q3 FY27 新聞稿與 SEC XBRL）：現金 3.922 − 長期債務帳面 4.9647 − 未攤銷折價與發行成本 0.0352（＝本金 4.9999 − 帳面） − 營業租賃 0.3316（Q3 FY27 10-Q：流動 0.0618＋非流動 0.2698）") + 1
+RD_["end"] = FD.write_checks(DCFW, RD_["end"], nc_bs="3.922-4.9647-0.0352-(0.0618+0.2698)+(0.0292+0.2737)",
+                             nc_note="2026-10-31 資產負債表（US$B；Q3 FY27 新聞稿與 SEC XBRL）：現金 3.922 − 長期債務帳面 4.9647 − 未攤銷折價與發行成本 0.0352（＝本金 4.9999 − 帳面） − 營業租賃 0.3316（Q3 FY27 10-Q：流動 0.0618＋非流動 0.2698）＋權益投資 0.3029（10-Q：上市 0.0292＋非上市 0.2737，Other non-current assets；v0.4.1）") + 1
 DCFW.column_dimensions["A"].width = 58; DCFW.column_dimensions["B"].width = 40
 for _c in "CDEFGH": DCFW.column_dimensions[_c].width = 13
 _r1, _r2 = TPL["eps_h"] - 2, TPL["dcf"]            # 舊 0.1 節（標題列～DCF 目標價列）整段改寫；列數不變，0.2、0.3 節位置不動
@@ -1127,6 +1127,8 @@ def _g867(wb):
             _c.value = _c.value.replace('下一個檢驗點是 Q3 FY27 財報（約 2026-11-30～12 月初）的資料中心營收與光互連成長。', '下一個檢驗點是 Q4 FY27 財報（依往年節奏約 2027-03 上旬）的資料中心營收與光互連成長。'); n += 1
     return n
 print("g867:", _g867(wb))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="權益投資 302.9 百萬美元（上市 29.2＋非上市 273.7，Q3 FY27 10-Q）計入評價（原為 0；Gemini G-A01R2 mrvl-01）", short="權益投資 302.9 百萬美元計入評價"))  # v0.4.1
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mrvl")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 

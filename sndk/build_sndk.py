@@ -251,6 +251,8 @@ inp("beta_de", "市值負債權益比 D/E（重新加槓桿用）", "x", None, "
 # v0.5.3（2026-11-06，第三輪修正第 39 項）：情境 B 循環中段係數補成輸入列（＝1；原 fade_mB 直接＝nim10，情境驅動對照 B 欄為佔位 0）。放在模型輸入最後，只有其後的情境驅動對照下移
 sec("E2. 目標價參數（續）：情境 B 循環中段係數（v0.5.3）")
 inp("cyc_mB", "循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均", "x", None, 1, None, "Assumed", "＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）", "v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改")
+sec("F. 展示用實績（Q 頁；不進估值，v0.5.9）")
+inp("g_epsg", "FQ1 FY27 GAAP 稀釋 EPS 實績（分割後＝分割前 52.60 ÷ 8；Q 頁 G8）", PXU, None, 52.60/8, None, "Verified", "SanDisk FQ1 FY27 10-Q（2026-10-02 止）合併損益表：Diluted 52.60（分割前，稀釋股數 154 百萬）；8-K EX-99.1 新聞稿同值", "v0.5.9 起（Gemini G-A01R2 sndk-01：Q 頁 GAAP 列原誤填 non-GAAP 49.51 ÷ 8）；10-Q 期後事項 8 比 1 分割擬制表列 6.58（稀釋股數 1,232 百萬，四捨五入差）")
 flush()
 for col, w in zip("ABCDEFGHI", [12, 60, 10, 9, 11, 9, 18, 90, 70]): IN.column_dimensions[col].width = w
 IN.freeze_panes = "D4"
@@ -295,7 +297,7 @@ for i, (lab, key, fm) in enumerate((("營收", "rev", "#,##0.000"), ("GAAP 毛�
 Q["F4"] = "=SUM(B4:E4)"; Q["F6"] = "=SUM(B6:E6)"; Q["F7"] = "=SUM(B7:E7)"; Q["F8"] = "=a26_eps"
 Q["F5"] = "=SUMPRODUCT(B4:E4,B5:E5)/F4"
 for c, f in (("F4", "#,##0.000"), ("F5", "0.0%"), ("F6", "#,##0.000"), ("F7", "#,##0.000"), ("F8", EF)): Q[c].number_format = f
-Q["G4"] = "=g_rev"; Q["G5"] = "=g_gm"; Q["G8"] = "=g_eps"; Q["G4"].number_format = "#,##0.000"; Q["G5"].number_format = "0.0%"; Q["G8"].number_format = EF
+Q["G4"] = "=g_rev"; Q["G5"] = "=g_gm"; Q["G8"] = "=g_epsg"; Q["G4"].number_format = "#,##0.000"; Q["G5"].number_format = "0.0%"; Q["G8"].number_format = EF
 Q.cell(9, 1, "檢查：四季營收、淨利合計 − FY2026（應約為 0）"); Q["B9"] = "=F4-a26_rev"; Q["C9"] = "=F7-a26_ni"
 Q.cell(10, 1, "季增：營收"); [Q.cell(10, 1 + k, f"={GL(1 + k)}4/{GL(k)}4-1").__setattr__("number_format", "0.0%") for k in range(2, 5)]
 Q.cell(12, 1, "v0.3（2026-10-31）：FQ1 FY27（2026-07～09）實績已滾入（2026-10-29 公布：營收 11.031、資料中心 4.802、邊緣 5.832、消費 0.397；GAAP 毛利率 85.0%）；FY2027 第一季＝市場層推導（營收等於實績，為恆等式）。FQ2 FY27 指引：營收 12.2–12.6、non-GAAP 毛利率 84.5–85.5%、non-GAAP EPS 55–57（分割前）、稀釋股數 151。董事會核准一股分八股（2026-11-20 起分割後交易），v0.5.6 以前 EPS 與股價為分割前，v0.5.7（工作單 px1120）起改分割後口徑（股數 ×8、每股金額 ÷8）；此列為當時原文")
@@ -952,6 +954,8 @@ if _CR:
         _RD6["A1"] = _h8[0].replace("v0.5.7", "v0.5.8", 1) + "；" + _h8[1] + "；v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用改 10-Q 實績、現金加計短期定存、Val 頁方法與共識說明更正"
         _RD6.cell(_vr, 1).value = ("v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用由推估 0.582 改 10-Q 實績 0.598（固定費用校準隨之上調）；現金加計短期定存 0.070（5.136 → 5.206）；"
                                    "Val 頁「目標價方法」改寫為現行標準版 FCFF（原文字仍是 v0.4 股東現金流法）；共識每股淨值與 EPS 說明改列 8:1 分割後數字。上一版：" + _RD6.cell(_vr, 1).value)
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.5.8", ver="v0.5.9", built="2026-12-21", note="Q 頁 FQ1 FY27 GAAP 稀釋 EPS 改為 GAAP 實績 52.60 ÷ 8＝6.575（原誤填 non-GAAP 49.51 ÷ 8；Gemini G-A01R2 sndk-01）；只改展示列，目標價不變", short="Q 頁 GAAP 稀釋 EPS 改為 GAAP 實績"))  # v0.5.9
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "sndk")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]
