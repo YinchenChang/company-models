@@ -135,7 +135,7 @@ class Model:
             R["nonai"][2026] = rev26 - ai26; R["ai_sh"][2026] = ai26 / rev26
             R["sh"][2026] = I["sh_v"]
             R["eps_adj"][2026] = H["eps_adj"][2026] + I["q4_eps"]
-            R["eps"][2026] = H["eps"][2026] + I["q4_eps"]
+            R["eps"][2026] = H["eps"][2026] + I["q4_eps_g"]
             R["cuint"][2026] = cuint[2026]
             for y in YF:
                 t = "27" if y == 2027 else "28" if y == 2028 else "29"

@@ -758,6 +758,48 @@
  {
   "page": "Amphenol",
   "fig": "表1",
+  "label": "營收 2026E（基準）",
+  "value": 37.00790000000003,
+  "source": "本頁計算：PL 情境 B 摘要各終端市場 2026 年相加"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "表1",
+  "label": "非 AI 營收占比 2026E",
+  "value": 0.6763766209359139,
+  "source": "本頁計算：1 − AI 營收 2026E ÷ 營收 2026E"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖1",
+  "label": "市場共識目標價（平均）",
+  "value": 105.79,
+  "source": "Val!B47"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖1",
+  "label": "終值現值占 EV（情境 B）",
+  "value": 0.547844314621249,
+  "source": "Val!C23"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖1",
+  "label": "永續期 RONIC",
+  "value": 0.119362930807944,
+  "source": "Val!B13"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖1",
+  "label": "WACC",
+  "value": 0.119362930807944,
+  "source": "Val!B11"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "表1",
   "label": "共識 2027 調整後 EPS",
   "value": 3.51,
   "source": "Recon!B8"
@@ -788,84 +830,84 @@
   "fig": "圖1",
   "label": "同業法改用本公司現價倍數的加權目標價",
   "value": 56.3905323565976,
-  "source": "Sens!C88"
+  "source": "Sens!C90"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "AI IT 資本支出 2027 年起持平的加權目標價",
   "value": 39.5824118199021,
-  "source": "Sens!C16"
+  "source": "Sens!C18"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "產業部署改讀 Wattonomics 換算值的加權目標價",
   "value": 45.2961138908263,
-  "source": "Sens!C17"
+  "source": "Sens!C19"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "同業不含 Credo 的加權目標價",
   "value": 51.5817691303542,
-  "source": "Sens!C85"
+  "source": "Sens!C87"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "營運單項：AI IT 資本支出 2027 年起持平在 2026 年（低案）（相對基準）",
   "value": -0.175864784422856,
-  "source": "Sens!B95"
+  "source": "Sens!B97"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "營運單項：AI IT 資本支出 2027 年起持平在 2026 年（低案） 的目標價",
   "value": 39.582411819902056,
-  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B95）"
+  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B97）"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "營運單項：AI 營收 ×1.2（相對基準）",
   "value": 0.086232777498964,
-  "source": "Sens!C99"
+  "source": "Sens!C101"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "營運單項：AI 營收 ×1.2 的目標價",
   "value": 52.170702475236446,
-  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!C99）"
+  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!C101）"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價（相對基準）",
   "value": 0.0381005870895017,
-  "source": "Sens!B108"
+  "source": "Sens!B111"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "折現率低一個百分點的目標價",
   "value": 49.858960243414614,
-  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B108）"
+  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!B111）"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價（相對基準）",
   "value": -0.0320554018692812,
-  "source": "Sens!C108"
+  "source": "Sens!C111"
  },
  {
   "page": "Amphenol",
   "fig": "圖1",
   "label": "折現率高一個百分點的目標價",
   "value": 46.48943641515016,
-  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!C108）"
+  "source": "本頁計算：Val!B46 ×（1 ＋ Sens!C111）"
  },
  {
   "page": "Amphenol",
@@ -1061,1162 +1103,1190 @@
   "fig": "圖3",
   "label": "同業比較法：只用美股連接器與光纖 低案",
   "value": 0.186047638415408,
-  "source": "Sens!B94"
+  "source": "Sens!B96"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI IT 資本支出 2027 年起持平在 2026 年 低案",
   "value": -0.175864784422856,
-  "source": "Sens!B95"
+  "source": "Sens!B97"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "同業比較法：改用本公司現價前瞻 P/E 低案",
   "value": 0.174092770083494,
-  "source": "Sens!B96"
+  "source": "Sens!B98"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 低案",
   "value": -0.155560798306526,
-  "source": "Sens!B97"
+  "source": "Sens!B99"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "情境權重 全押C／全押A 高案",
   "value": 0.143930742876375,
-  "source": "Sens!C97"
+  "source": "Sens!C99"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 低案",
   "value": 0.130198410520376,
-  "source": "Sens!B98"
+  "source": "Sens!B100"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "DCF 權重 30%／70% 高案",
   "value": -0.130198410520376,
-  "source": "Sens!C98"
+  "source": "Sens!C100"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 低案",
   "value": -0.086232777498964,
-  "source": "Sens!B99"
+  "source": "Sens!B101"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI 營收 ×0.8／×1.2 高案",
   "value": 0.086232777498964,
-  "source": "Sens!C99"
+  "source": "Sens!C101"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "同業比較法：同業不含 Credo 低案",
   "value": 0.0739707478037166,
-  "source": "Sens!B100"
+  "source": "Sens!B102"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "同業比較法：同業不含嘉澤 低案",
   "value": -0.0739707478037165,
-  "source": "Sens!B101"
+  "source": "Sens!B103"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖3",
+  "label": "銅互連份額與轉光折減 全取 in.csv 低值／高值 低案",
+  "value": -0.0425954390699013,
+  "source": "Sens!B104"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖3",
+  "label": "銅互連份額與轉光折減 全取 in.csv 低值／高值 高案",
+  "value": 0.0714623921618245,
+  "source": "Sens!C104"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2 低案",
   "value": -0.0653553843242393,
-  "source": "Sens!B102"
+  "source": "Sens!B105"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2 高案",
   "value": 0.0653553843242392,
-  "source": "Sens!C102"
+  "source": "Sens!C105"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非 AI 終端市場年增 −3pt／+3pt 低案",
   "value": -0.0558516616899443,
-  "source": "Sens!B103"
+  "source": "Sens!B106"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非 AI 終端市場年增 −3pt／+3pt 高案",
   "value": 0.0607728781595169,
-  "source": "Sens!C103"
+  "source": "Sens!C106"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "量：改用資料中心層讀數 低案",
   "value": -0.0569012632157656,
-  "source": "Sens!B104"
+  "source": "Sens!B107"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 低案",
   "value": 0.0527209064700216,
-  "source": "Sens!B105"
+  "source": "Sens!B108"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "無槓桿 β −0.3／+0.3 高案",
   "value": -0.0410881745830717,
-  "source": "Sens!C105"
+  "source": "Sens!C108"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 低案",
   "value": 0.0506846436640827,
-  "source": "Sens!B106"
+  "source": "Sens!B109"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "股權風險溢酬 4%／6% 高案",
   "value": -0.039840690824577,
-  "source": "Sens!C106"
+  "source": "Sens!C109"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "其他 AI 內容 ×0.85／×1.15 低案",
   "value": -0.0402752192003155,
-  "source": "Sens!B107"
+  "source": "Sens!B110"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "其他 AI 內容 ×0.85／×1.15 高案",
   "value": 0.0402752192003153,
-  "source": "Sens!C107"
+  "source": "Sens!C110"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 低案",
   "value": 0.0381005870895017,
-  "source": "Sens!B108"
+  "source": "Sens!B111"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "折現率低／高一個百分點 高案",
   "value": -0.0320554018692812,
-  "source": "Sens!C108"
+  "source": "Sens!C111"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出年增 低／高 低案",
   "value": -0.0353117869807554,
-  "source": "Sens!B109"
+  "source": "Sens!B112"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "CY2030–CY2032 AI IT 資本支出年增 低／高 高案",
   "value": 0.0294181723728311,
-  "source": "Sens!C109"
+  "source": "Sens!C112"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "有效稅率 低／高 低案",
   "value": 0.0296098377435277,
-  "source": "Sens!B110"
+  "source": "Sens!B113"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "有效稅率 低／高 高案",
   "value": -0.0148049188717638,
-  "source": "Sens!C110"
+  "source": "Sens!C113"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖3",
+  "label": "銅轉光額外折減 再 ×0.85／取 in.csv 高值 低案",
+  "value": -0.0243993639239079,
+  "source": "Sens!B114"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖3",
+  "label": "銅轉光額外折減 再 ×0.85／取 in.csv 高值 高案",
+  "value": 0.0252850131501694,
+  "source": "Sens!C114"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "銅互連份額 ×0.85／×1.15 低案",
   "value": -0.0243993639239079,
-  "source": "Sens!B111"
+  "source": "Sens!B115"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "銅互連份額 ×0.85／×1.15 高案",
-  "value": 0.0243993639239075,
-  "source": "Sens!C111"
- },
- {
-  "page": "Amphenol",
-  "fig": "圖3",
-  "label": "銅轉光額外折減 再 ×0.85／不折減 低案",
-  "value": -0.0243993639239079,
-  "source": "Sens!B112"
- },
- {
-  "page": "Amphenol",
-  "fig": "圖3",
-  "label": "銅轉光額外折減 再 ×0.85／不折減 高案",
-  "value": 0.00819888230384636,
-  "source": "Sens!C112"
+  "value": 0.0217373007177713,
+  "source": "Sens!C115"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "增量營業利益率 −3pt／+3pt 低案",
   "value": -0.0232530205167881,
-  "source": "Sens!B113"
+  "source": "Sens!B116"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "增量營業利益率 −3pt／+3pt 高案",
   "value": 0.0232530205167878,
-  "source": "Sens!C113"
+  "source": "Sens!C116"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "永續期 RONIC 高於 WACC 5pt 低案",
   "value": 0.0218179624674637,
-  "source": "Sens!B114"
+  "source": "Sens!B117"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 年 AI 營收中銅高速互連的比例 低／高 低案",
   "value": 0.0126712417023369,
-  "source": "Sens!B115"
+  "source": "Sens!B118"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 年 AI 營收中銅高速互連的比例 低／高 高案",
   "value": -0.0190068625535056,
-  "source": "Sens!C115"
+  "source": "Sens!C118"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "工業年增 −3pt／+3pt 低案",
   "value": -0.01548307823943,
-  "source": "Sens!B116"
+  "source": "Sens!B119"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "工業年增 −3pt／+3pt 高案",
   "value": 0.0168498195686806,
-  "source": "Sens!C116"
+  "source": "Sens!C119"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非 AI IT datacom年增 −3pt／+3pt 低案",
   "value": -0.0113947496918925,
-  "source": "Sens!B117"
+  "source": "Sens!B120"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非 AI IT datacom年增 −3pt／+3pt 高案",
   "value": 0.0123981279322101,
-  "source": "Sens!C117"
+  "source": "Sens!C120"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "每年稀釋股數淨減少率 低／高 低案",
   "value": -0.0105092172754318,
-  "source": "Sens!B118"
+  "source": "Sens!B121"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "每年稀釋股數淨減少率 低／高 高案",
   "value": 0.00940532814499528,
-  "source": "Sens!C118"
+  "source": "Sens!C121"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "通訊網路年增 −4pt／+4pt 低案",
   "value": -0.00887051841191167,
-  "source": "Sens!B119"
+  "source": "Sens!B122"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "通訊網路年增 −4pt／+4pt 高案",
   "value": 0.00992650636657455,
-  "source": "Sens!C119"
+  "source": "Sens!C122"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 低案",
   "value": 0.00914982306655832,
-  "source": "Sens!B120"
+  "source": "Sens!B123"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "資本支出占營收 ±1 個百分點 高案",
   "value": -0.00914982306655854,
-  "source": "Sens!C120"
+  "source": "Sens!C123"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "汽車年增 −3pt／+3pt 低案",
   "value": -0.0082992808500193,
-  "source": "Sens!B121"
+  "source": "Sens!B124"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "汽車年增 −3pt／+3pt 高案",
   "value": 0.00902906713719642,
-  "source": "Sens!C121"
+  "source": "Sens!C124"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 全年 AI 占 IT datacom 營收 低／高 低案",
   "value": -0.00764342171164223,
-  "source": "Sens!B122"
+  "source": "Sens!B125"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 全年 AI 占 IT datacom 營收 低／高 高案",
   "value": 0.00764342171164234,
-  "source": "Sens!C122"
+  "source": "Sens!C125"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "國防年增 −3pt／+3pt 低案",
   "value": -0.00684170466344569,
-  "source": "Sens!B123"
+  "source": "Sens!B126"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "國防年增 −3pt／+3pt 高案",
   "value": 0.00744641416091296,
-  "source": "Sens!C123"
+  "source": "Sens!C126"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 第四季調整後營業利益率 低／高 低案",
   "value": -0.00589553452921698,
-  "source": "Sens!B124"
+  "source": "Sens!B127"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 第四季調整後營業利益率 低／高 高案",
   "value": 0.00252665765537863,
-  "source": "Sens!C124"
+  "source": "Sens!C127"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "行動裝置年增 −4pt／+4pt 低案",
   "value": -0.0050435866005546,
-  "source": "Sens!B125"
+  "source": "Sens!B128"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "行動裝置年增 −4pt／+4pt 高案",
   "value": 0.00564179211521432,
-  "source": "Sens!C125"
+  "source": "Sens!C128"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 低案",
   "value": -0.00365992922662339,
-  "source": "Sens!B126"
+  "source": "Sens!B129"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "折舊攤銷占營收 低／高 高案",
   "value": 0.00548989383993503,
-  "source": "Sens!C126"
+  "source": "Sens!C129"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "利息費用 低／高 低案",
   "value": 0.00259926158990598,
-  "source": "Sens!B127"
+  "source": "Sens!B130"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "利息費用 低／高 高案",
   "value": -0.0051985231798124,
-  "source": "Sens!C127"
+  "source": "Sens!C130"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 低案",
   "value": 0.0049370200296015,
-  "source": "Sens!B128"
+  "source": "Sens!B131"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "營運資金占營收 低／高 高案",
   "value": -0.0049370200296015,
-  "source": "Sens!C128"
+  "source": "Sens!C131"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "其他收入淨額 低／高 低案",
   "value": -0.00415881854384992,
-  "source": "Sens!B129"
+  "source": "Sens!B132"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "其他收入淨額 低／高 高案",
   "value": 0.00207940927192474,
-  "source": "Sens!C129"
+  "source": "Sens!C132"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "已簽約併購的 2027 年營收增量 低／高 低案",
   "value": -0.00371193549909277,
-  "source": "Sens!B130"
+  "source": "Sens!B133"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "已簽約併購的 2027 年營收增量 低／高 高案",
   "value": 0.00159082949961098,
-  "source": "Sens!C130"
+  "source": "Sens!C133"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "商用航太年增 −3pt／+3pt 低案",
   "value": -0.00325313203575617,
-  "source": "Sens!B131"
+  "source": "Sens!B134"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "商用航太年增 −3pt／+3pt 高案",
   "value": 0.00353972508423817,
-  "source": "Sens!C131"
+  "source": "Sens!C134"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非控制權益占淨利 低／高 低案",
   "value": 0.00334721218762857,
-  "source": "Sens!B132"
+  "source": "Sens!B135"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "非控制權益占淨利 低／高 高案",
   "value": -0.00334721218762868,
-  "source": "Sens!C132"
+  "source": "Sens!C135"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "每年併購相關費用 低／高 低案",
   "value": 0.00173984312168685,
-  "source": "Sens!B133"
+  "source": "Sens!B136"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "每年併購相關費用 低／高 高案",
   "value": -0.00260976468253049,
-  "source": "Sens!C133"
+  "source": "Sens!C136"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "AI 營收 2027 年 ×0.85 低案",
   "value": -0.0021781950935631,
-  "source": "Sens!B134"
+  "source": "Sens!B137"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "永續成長率低一個百分點 低案",
   "value": -0.00213728024129956,
-  "source": "Sens!B135"
+  "source": "Sens!B138"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "WACC 用稅率 21% 低案",
   "value": -0.00195569199497547,
-  "source": "Sens!B136"
+  "source": "Sens!B139"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "尚未付款的已簽約併購價款 低／高 低案",
   "value": 0.00104479316546224,
-  "source": "Sens!B137"
+  "source": "Sens!B140"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "尚未付款的已簽約併購價款 低／高 高案",
   "value": -0.00168075422270031,
-  "source": "Sens!C137"
+  "source": "Sens!C140"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 第四季自由現金流 低／高 低案",
   "value": -0.00136277369408122,
-  "source": "Sens!B138"
+  "source": "Sens!B141"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2026 第四季自由現金流 低／高 高案",
   "value": 0.00136277369408111,
-  "source": "Sens!C138"
+  "source": "Sens!C141"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "已簽約併購營收 2028 年起年增 低／高 低案",
   "value": -0.00093755139573759,
-  "source": "Sens!B139"
+  "source": "Sens!B142"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "已簽約併購營收 2028 年起年增 低／高 高案",
   "value": 0.00100551886916622,
-  "source": "Sens!C139"
+  "source": "Sens!C142"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2028 年起每股股利年增 低／高 低案",
   "value": 0.0,
-  "source": "Sens!B140"
+  "source": "Sens!B143"
  },
  {
   "page": "Amphenol",
   "fig": "圖3",
   "label": "2028 年起每股股利年增 低／高 高案",
   "value": 0.0,
-  "source": "Sens!C140"
+  "source": "Sens!C143"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
-  "label": "銅互連份額（三情境、各年） ×0.85／×1.15 前者 2028 年每股盈餘相對基準",
+  "label": "銅互連份額（三情境、各年） ×0.85／×1.15（上限為 in.csv 高值 1.1） ×0.85／×1.15 前者 2028 年每股盈餘相對基準",
   "value": -0.0255295908140067,
   "source": "Sens!F5"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
-  "label": "銅互連份額（三情境、各年） ×0.85／×1.15 後者 2028 年每股盈餘相對基準",
+  "label": "銅互連份額（三情境、各年） ×0.85／×1.15（上限為 in.csv 高值 1.1） ×0.85／×1.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0255295908140065,
   "source": "Sens!F6"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
-  "label": "銅轉光額外折減（三情境、各年） 再 ×0.85 2028 年每股盈餘相對基準",
+  "label": "銅轉光額外折減（三情境、各年） 再 ×0.85／取 in.csv 高值（1.1，轉光慢於網通模型） ×0.85 2028 年每股盈餘相對基準",
   "value": -0.0255295908140067,
   "source": "Sens!F7"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
-  "label": "銅轉光額外折減（三情境、各年） 再 ＝1 2028 年每股盈餘相對基準",
-  "value": 0.00526383315752721,
+  "label": "銅轉光額外折減（三情境、各年） 再 ×0.85／取 in.csv 高值（1.1，轉光慢於網通模型） 高值 1.1 2028 年每股盈餘相對基準",
+  "value": 0.0228099436826175,
   "source": "Sens!F8"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖4",
+  "label": "銅互連份額與轉光折減（三情境、各年） 全取 in.csv 低值 2028 年每股盈餘相對基準",
+  "value": -0.0415257949093804,
+  "source": "Sens!F9"
+ },
+ {
+  "page": "Amphenol",
+  "fig": "圖4",
+  "label": "銅互連份額與轉光折減（三情境、各年） 全取 in.csv 高值 1.1 2028 年每股盈餘相對基準",
+  "value": 0.0657004360772828,
+  "source": "Sens!F10"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "其他 AI 內容（電源、光纖、連接器；三情境、各年） ×0.85／×1.15 前者 2028 年每股盈餘相對基準",
   "value": -0.0396210408856754,
-  "source": "Sens!F9"
+  "source": "Sens!F11"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "其他 AI 內容（電源、光纖、連接器；三情境、各年） ×0.85／×1.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0396210408856752,
-  "source": "Sens!F10"
+  "source": "Sens!F12"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI 營收（2027–2032） ×0.8／×1.2 前者 2028 年每股盈餘相對基準",
   "value": -0.086867508932909,
-  "source": "Sens!F11"
+  "source": "Sens!F13"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI 營收（2027–2032） ×0.8／×1.2 後者 2028 年每股盈餘相對基準",
   "value": 0.086867508932909,
-  "source": "Sens!F12"
+  "source": "Sens!F14"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI 營收 2027 年 ×0.85（拉貨延後一季到兩季；2028 年起不變） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F13"
+  "source": "Sens!F15"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2（Siliconomics 部署量） ×0.8／×1.2 前者 2028 年每股盈餘相對基準",
   "value": -0.086867508932909,
-  "source": "Sens!F14"
+  "source": "Sens!F16"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI IT 資本支出 CY2027–CY2029 ×0.8／×1.2（Siliconomics 部署量） ×0.8／×1.2 後者 2028 年每股盈餘相對基準",
   "value": 0.086867508932909,
-  "source": "Sens!F15"
+  "source": "Sens!F17"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "AI IT 資本支出 2027 年起持平在 2026 年（AI 出貨放慢的極端案） 2028 年每股盈餘相對基準",
   "value": -0.172327965866876,
-  "source": "Sens!F16"
+  "source": "Sens!F18"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "產業部署 GW 改用另一側讀數（Wattonomics 換算；AI 營收 × 讀數比 ÷ 2026 讀數比） 2028 年每股盈餘相對基準",
   "value": -0.0573200949111108,
-  "source": "Sens!F17"
+  "source": "Sens!F19"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非 AI IT datacom年增（三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.0076731452442611,
-  "source": "Sens!F18"
+  "source": "Sens!F20"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非 AI IT datacom年增（三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00789663491156989,
-  "source": "Sens!F19"
+  "source": "Sens!F21"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "國防年增（三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00439771944262213,
-  "source": "Sens!F20"
+  "source": "Sens!F22"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "國防年增（三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0045221832004323,
-  "source": "Sens!F21"
+  "source": "Sens!F23"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "商用航太年增（三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00212991507687932,
-  "source": "Sens!F22"
+  "source": "Sens!F24"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "商用航太年增（三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00219048138238298,
-  "source": "Sens!F23"
+  "source": "Sens!F25"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "工業年增（三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.0101548159643271,
-  "source": "Sens!F24"
+  "source": "Sens!F26"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "工業年增（三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0104463417814846,
-  "source": "Sens!F25"
+  "source": "Sens!F27"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "汽車年增（三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00566294956459423,
-  "source": "Sens!F26"
+  "source": "Sens!F28"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "汽車年增（三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00582950690472917,
-  "source": "Sens!F27"
+  "source": "Sens!F29"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "行動裝置年增（三情境、各年） −4pt／+4pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00355322325621599,
-  "source": "Sens!F28"
+  "source": "Sens!F30"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "行動裝置年增（三情境、各年） −4pt／+4pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00369535218646466,
-  "source": "Sens!F29"
+  "source": "Sens!F31"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "通訊網路年增（三情境、各年） −4pt／+4pt 前者 2028 年每股盈餘相對基準",
   "value": -0.00624326449917945,
-  "source": "Sens!F30"
+  "source": "Sens!F32"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "通訊網路年增（三情境、各年） −4pt／+4pt 後者 2028 年每股盈餘相對基準",
   "value": 0.00649809162159487,
-  "source": "Sens!F31"
+  "source": "Sens!F33"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非 AI 終端市場年增（全部、三情境、各年） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.0374031257391679,
-  "source": "Sens!F32"
+  "source": "Sens!F34"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非 AI 終端市場年增（全部、三情境、各年） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0384930164067068,
-  "source": "Sens!F33"
+  "source": "Sens!F35"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "增量營業利益率（三情境） −3pt／+3pt 前者 2028 年每股盈餘相對基準",
   "value": -0.020929072945222,
-  "source": "Sens!F34"
+  "source": "Sens!F36"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "增量營業利益率（三情境） −3pt／+3pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0209290729452218,
-  "source": "Sens!F35"
+  "source": "Sens!F37"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 全年 AI 占 IT datacom 營收 0.65／0.75 前者 2028 年每股盈餘相對基準",
   "value": -0.00842682174975851,
-  "source": "Sens!F36"
+  "source": "Sens!F38"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 全年 AI 占 IT datacom 營收 0.65／0.75 後者 2028 年每股盈餘相對基準",
   "value": 0.00842682174975851,
-  "source": "Sens!F37"
+  "source": "Sens!F39"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 年 AI 營收中銅高速互連的比例 0.35／0.6 前者 2028 年每股盈餘相對基準",
   "value": 0.0102038880830986,
-  "source": "Sens!F38"
+  "source": "Sens!F40"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 年 AI 營收中銅高速互連的比例 0.35／0.6 後者 2028 年每股盈餘相對基準",
   "value": -0.0153058321246478,
-  "source": "Sens!F39"
+  "source": "Sens!F41"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "CY2030–CY2032 AI IT 資本支出年增 -0.1／0.15 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F40"
+  "source": "Sens!F42"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "CY2030–CY2032 AI IT 資本支出年增 -0.1／0.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F41"
+  "source": "Sens!F43"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 第四季調整後營業利益率 0.29／0.3 前者 2028 年每股盈餘相對基準",
   "value": -0.00568063760681348,
-  "source": "Sens!F42"
+  "source": "Sens!F44"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 第四季調整後營業利益率 0.29／0.3 後者 2028 年每股盈餘相對基準",
   "value": 0.00243455897434841,
-  "source": "Sens!F43"
+  "source": "Sens!F45"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "已簽約併購的 2027 年營收增量 0.5／0.7 前者 2028 年每股盈餘相對基準",
   "value": -0.0035558606558036,
-  "source": "Sens!F44"
+  "source": "Sens!F46"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "已簽約併購的 2027 年營收增量 0.5／0.7 後者 2028 年每股盈餘相對基準",
   "value": 0.00152394028105873,
-  "source": "Sens!F45"
+  "source": "Sens!F47"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "已簽約併購營收 2028 年起年增 0.02／0.08 前者 2028 年每股盈餘相對基準",
   "value": -0.000464438942798684,
-  "source": "Sens!F46"
+  "source": "Sens!F48"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "已簽約併購營收 2028 年起年增 0.02／0.08 後者 2028 年每股盈餘相對基準",
   "value": 0.000464438942799017,
-  "source": "Sens!F47"
+  "source": "Sens!F49"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "每年併購相關費用 0.0／0.15 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F48"
+  "source": "Sens!F50"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "每年併購相關費用 0.0／0.15 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F49"
+  "source": "Sens!F51"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "利息費用 0.8／0.95 前者 2028 年每股盈餘相對基準",
   "value": 0.00390153681786631,
-  "source": "Sens!F50"
+  "source": "Sens!F52"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "利息費用 0.8／0.95 後者 2028 年每股盈餘相對基準",
   "value": -0.00780307363573274,
-  "source": "Sens!F51"
+  "source": "Sens!F53"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "其他收入淨額 0.0／0.12 前者 2028 年每股盈餘相對基準",
   "value": -0.0062424589085861,
-  "source": "Sens!F52"
+  "source": "Sens!F54"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "其他收入淨額 0.0／0.12 後者 2028 年每股盈餘相對基準",
   "value": 0.00312122945429305,
-  "source": "Sens!F53"
+  "source": "Sens!F55"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "有效稅率 0.25／0.28 前者 2028 年每股盈餘相對基準",
   "value": 0.0273972602739727,
-  "source": "Sens!F54"
+  "source": "Sens!F56"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "有效稅率 0.25／0.28 後者 2028 年每股盈餘相對基準",
   "value": -0.0136986301369863,
-  "source": "Sens!F55"
+  "source": "Sens!F57"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非控制權益占淨利 0.005／0.015 前者 2028 年每股盈餘相對基準",
   "value": 0.00505050505050497,
-  "source": "Sens!F56"
+  "source": "Sens!F58"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "非控制權益占淨利 0.005／0.015 後者 2028 年每股盈餘相對基準",
   "value": -0.00505050505050531,
-  "source": "Sens!F57"
+  "source": "Sens!F59"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "每年稀釋股數淨減少率 -0.005／0.01 前者 2028 年每股盈餘相對基準",
   "value": -0.0158570332417514,
-  "source": "Sens!F58"
+  "source": "Sens!F60"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "每年稀釋股數淨減少率 -0.005／0.01 後者 2028 年每股盈餘相對基準",
   "value": 0.0141914090398938,
-  "source": "Sens!F59"
+  "source": "Sens!F61"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2028 年起每股股利年增 0.05／0.2 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F60"
+  "source": "Sens!F62"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2028 年起每股股利年增 0.05／0.2 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F61"
+  "source": "Sens!F63"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "折舊攤銷占營收 0.03／0.04 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F62"
+  "source": "Sens!F64"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "折舊攤銷占營收 0.03／0.04 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F63"
+  "source": "Sens!F65"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "資本支出占營收 0.03／0.05 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F64"
+  "source": "Sens!F66"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "資本支出占營收 0.03／0.05 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F65"
+  "source": "Sens!F67"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "營運資金增加 ÷ 營收增加 0.1／0.3 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F66"
+  "source": "Sens!F68"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "營運資金增加 ÷ 營收增加 0.1／0.3 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F67"
+  "source": "Sens!F69"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 第四季自由現金流 1.5／2.1 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F68"
+  "source": "Sens!F70"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "2026 第四季自由現金流 1.5／2.1 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F69"
+  "source": "Sens!F71"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "尚未付款的已簽約併購價款 1.0／1.6 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F70"
+  "source": "Sens!F72"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "尚未付款的已簽約併購價款 1.0／1.6 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F71"
+  "source": "Sens!F73"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "折現率（WACC） −1pt／+1pt 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F72"
+  "source": "Sens!F74"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "折現率（WACC） −1pt／+1pt 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F73"
+  "source": "Sens!F75"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "無槓桿 β −0.3／+0.3 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F74"
+  "source": "Sens!F76"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "無槓桿 β −0.3／+0.3 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F75"
+  "source": "Sens!F77"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F76"
+  "source": "Sens!F78"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "股權風險溢酬 4%／6% 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F77"
+  "source": "Sens!F79"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "永續成長率 −1pt 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F78"
+  "source": "Sens!F80"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "永續期 RONIC 高於 WACC 5pt 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F79"
+  "source": "Sens!F81"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "WACC 用稅率 21%（美國聯邦法定） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F80"
+  "source": "Sens!F82"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "DCF 權重 30%／70% 前者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F81"
+  "source": "Sens!F83"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "DCF 權重 30%／70% 後者 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F82"
+  "source": "Sens!F84"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "同業比較法：同業不含 Credo（TE、Corning、嘉澤中位數） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F85"
+  "source": "Sens!F87"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "同業比較法：同業不含嘉澤（TE、Corning、Credo 中位數） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F86"
+  "source": "Sens!F88"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "同業比較法：只用美股連接器與光纖（TE、Corning） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F87"
+  "source": "Sens!F89"
  },
  {
   "page": "Amphenol",
   "fig": "圖4",
   "label": "同業比較法：改用本公司現價前瞻 P/E（22.40 倍） 2028 年每股盈餘相對基準",
   "value": 0.0,
-  "source": "Sens!F88"
+  "source": "Sens!F90"
  },
  {
   "page": "Amphenol",

@@ -28,8 +28,12 @@ def one(name, txt, ov, ex=None, kind="營運"):
     C.append((name, "單", txt, ov, ex or {}, kind))
 
 CU = ["cush27", "cush28", "cush29"]; CP = ["cpo27", "cpo28", "cpo29"]; OT = ["oth27", "oth28", "oth29"]
-pair("銅互連份額（三情境、各年） ×0.85／×1.15", "×0.85", "×1.15", (scen(CU, lambda v: v * 0.85), {}), (scen(CU, lambda v: v * 1.15), {}))
-pair("銅轉光額外折減（三情境、各年） 再 ×0.85／不折減", "×0.85", "＝1", (scen(CP, lambda v: v * 0.85), {}), (scen(CP, lambda v: 1.0), {}))
+HI = lambda k, s: float(ROWS[f"{k}_{s}"]["high"])
+def scen_hi(keys, f):
+    return {f"{k}_{s}": min(f(B[f"{k}_{s}"]), HI(k, s)) for k in keys for s in SC}
+pair("銅互連份額（三情境、各年） ×0.85／×1.15（上限為 in.csv 高值 1.1）", "×0.85", "×1.15", (scen(CU, lambda v: v * 0.85), {}), (scen_hi(CU, lambda v: v * 1.15), {}))
+pair("銅轉光額外折減（三情境、各年） 再 ×0.85／取 in.csv 高值（1.1，轉光慢於網通模型）", "×0.85", "高值 1.1", (scen(CP, lambda v: v * 0.85), {}), (scen_hi(CP, lambda v: 9.9), {}))
+pair("銅互連份額與轉光折減（三情境、各年） 全取 in.csv 低值／高值", "低值", "高值 1.1", ({f"{k}_{s}": float(ROWS[f"{k}_{s}"]["low"]) for k in CU + CP for s in SC}, {}), (scen_hi(CU + CP, lambda v: 9.9), {}))
 pair("其他 AI 內容（電源、光纖、連接器；三情境、各年） ×0.85／×1.15", "×0.85", "×1.15", (scen(OT, lambda v: v * 0.85), {}), (scen(OT, lambda v: v * 1.15), {}))
 pair("AI 營收（2027–2032） ×0.8／×1.2", "×0.8", "×1.2", ({}, {"ai_k": {y: 0.8 for y in YF}}), ({}, {"ai_k": {y: 1.2 for y in YF}}), "量")
 one("AI 營收 2027 年 ×0.85（拉貨延後一季到兩季；2028 年起不變）", "2027 ×0.85", {}, {"ai_k": {y: (0.85 if y == 2027 else 1.0) for y in YF}}, "量")
