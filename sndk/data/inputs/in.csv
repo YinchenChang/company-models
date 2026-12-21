@@ -49,3 +49,4 @@ beta_u_med,2.294,x,Derived,,,自算產業 β：記憶體 同業 5 家中位數�
 beta_du,0.3,x,Assumed,,,工作單第二輪修正（Andy 2026-11-05 23:16 定案）：β 敏感度改為 β_u ± 0.3,,β 敏感度幅度（低／高＝β_u ∓ 本值，各自重新加槓桿）,取代 v0.5.1 的中位數 × 0.8 再 Blume／中位數未調整,
 beta_de,=(debt_v+lease_v)/(px*sh_v),x,Derived,,,＝(債務 debt_v ＋ 租賃 lease_v) ÷ (股價 px × 評價用股數 sh_v),,市值負債權益比 D/E（重新加槓桿用）,與 WACC 權重同一口徑,
 cyc_mB,1,x,Assumed,,,＝1：情境 B 收斂到十年平均淨利率（fade_mB＝nim10 × 本值）,,循環中段係數：情境 B 淨利率收斂目標 ÷ 十年平均,v0.5.3 前 fade_mB 直接＝nim10，數值不變；Andy 可改,
+g_epsg,6.575,USD,Verified,,,SanDisk FQ1 FY27 10-Q（2026-10-02 止）合併損益表：Diluted 52.60（分割前，稀釋股數 154 百萬）；8-K EX-99.1 新聞稿同值,,FQ1 FY27 GAAP 稀釋 EPS 實績（分割後＝分割前 52.60 ÷ 8；Q 頁 G8）,"v0.5.9 起（Gemini G-A01R2 sndk-01：Q 頁 GAAP 列原誤填 non-GAAP 49.51 ÷ 8）；10-Q 期後事項 8 比 1 分割擬制表列 6.58（稀釋股數 1,232 百萬，四捨五入差）",
