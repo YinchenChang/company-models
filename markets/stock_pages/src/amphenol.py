@@ -32,6 +32,13 @@ cpo = m.row("表1", "銅轉光額外折減（情境 B）", "PL", r("PL", "銅轉
 j = r("PL", "Amphenol 占 AI 銅互連市場"); shcu = N("表1", "Amphenol 占 AI 銅互連市場（2026 校準）", "PL", f"E{j}")
 j = r("PL", "CommScope CCS 2026 營收"); ccs = N("表1", "CommScope CCS 2026 營收", "PL", f"E{j}")
 j = r("PL", "AI 營收 2026E"); ai26 = N("表1", "AI 營收 2026E", "PL", f"E{j}")
+rev26 = calc("表1", "營收 2026E（基準）", sum(v[0] for v in sv.values()), "PL 情境 B 摘要各終端市場 2026 年相加")
+nonai_sh = calc("表1", "非 AI 營收占比 2026E", 1 - ai26 / rev26, "1 − AI 營收 2026E ÷ 營收 2026E")
+cons_tp = N("圖1", "市場共識目標價（平均）", "Val", f"B{r('Val', '市場共識目標價')}")
+_ds = r("Val", "0.1 DCF")
+tvshB = N("圖1", "終值現值占 EV（情境 B）", "Val", f"C{r('Val', '其中：終值現值占 EV', after=_ds)}")
+ronic_ = N("圖1", "永續期 RONIC", "Val", f"B{r('Val', '永續期 RONIC', after=_ds)}")
+wacc_ = N("圖1", "WACC", "Val", f"B{r('Val', 'WACC', exact=True, after=_ds)}")
 j = r("Recon", "FY2027 EPS vs 共識"); cons27 = N("表1", "共識 2027 調整後 EPS", "Recon", f"B{j}"); eps27 = N("表1", "模型 2027 調整後 EPS（基準）", "Recon", f"E{j}")
 pe_own = N("表1", "本公司前瞻 P/E（共識）", "Val", f"B{r('Val', '本公司前瞻 P/E')}")
 iw = N("表1", "現價隱含的 WACC", "RevDCF", f"B{r('RevDCF', '現價隱含的 WACC')}")
@@ -51,6 +58,7 @@ props = [["AI 營收的量", f"AI IT 資本支出 2026 {fmt(cy[0], 0)} → 2028 
          ["非 AI 終端市場", "國防、航太、工業、汽車、行動裝置、通訊網路各自成長率；2027 年加已簽約併購", f"假設。CommScope CCS（2026 年約 {fmt(ccs, 1)} 十億美元）已併入通訊網路、IT datacom 與工業"],
          ["估值", f"現價是共識前瞻本益比 {fmt(pe_own, 1)} 倍；同業中位數 {fmt(m.pe_peer, 1)} 倍", f"反向現金流折現：現價要折現率 {pct(iw, 1)} 才成立"]]
 sec1 = m.sec1("模型的命題：營收＝AI（銅高速互連＋電源、光纖等其他 AI 內容）＋七個非 AI 終端市場＋已簽約併購；AI＝AI IT 資本支出（讀自 Siliconomics）× 內容比。曆年制；金額為美元。", props,
+              f"對上投資主軸：網通與互連屬「靠出貨量」的硬體段，方向表為偏空；但 Amphenol 2026 年約 {pct(nonai_sh, 0)} 營收是非 AI 分部（國防、航太、工業、汽車、行動裝置、通訊網路與非 AI IT datacom），不是純 AI 出貨股。"
               f"核心問題：AI 機櫃銅互連在 CPO 普及前的量與份額，以及 AI 出貨放慢時非 AI 撐不撐得住。<b>基準情境 2028→2029 年 AI 營收{'增加' if ai_dd >= 0 else '減少'} {fmt(abs(ai_dd), 1)}，非 AI 增加 {fmt(non_dd, 1)} 十億美元</b>；非 AI 撐得住營收，但撐不起現在的本益比。")
 sec2 = m.sec_val(); sec3 = m.sec_sens(); sec4 = m.sec_rev()
 sec5 = m.sec_pl(m.eps_take(), gaap="US GAAP", basis="美國一般公認會計原則（GAAP）稀釋 EPS；圖上的每股盈餘是公司調整後口徑（只排除併購費用與一次性稅務，與共識同口徑）。2026 年含前三季實績與第四季指引，2027 年起為預估。")
@@ -81,8 +89,9 @@ sec9 = m.sec_data(inval, pend, limits, upstream="Siliconomics v0.24（部署 GW�
 banner = m.std_banner("Amphenol", f"即使同業法改用本公司現價倍數，加權目標價也只有 {fmt(tp_own, 2)} {un}（{spct(U(tp_own))}，{rating(U(tp_own))}）。")
 obs = m.std_obs([
     f"<b>AI 是成長的來源，也是 2029 年的缺口。</b>基準 AI 營收 2026 {fmt(aiB[0], 1)} → 2028 {fmt(aiB[2], 1)} → 2029 {fmt(aiB[3], 1)} 十億美元；樂觀 2029 {fmt(aiA[3], 1)}、保守 {fmt(aiC[3], 1)}。",
+    f"<b>為什麼模型 {fmt(tp, 0)} 美元低於分析師目標價最低值 85 美元（共識平均 {fmt(cons_tp, 2)}，區間 85–130，stockanalysis 2026-12-01）？</b>主因有二：一是 Siliconomics v0.24 的 AI IT 資本支出 2029 年（{fmt(cy[3], 0)} 十億美元）比 2028 年（{fmt(cy[2], 0)}）少，AI 營收 2029 年跟著下滑，而共識目標價隱含 2028 年以後的成長延續；二是終值口徑：永續期 RONIC＝WACC（{pct(ronic_, 1)}），成長不再創造價值，終值占基準情境企業價值 {pct(tvshB, 0)}。",
     f"<b>模型與共識在 2027 年接近。</b>2027 年調整後每股盈餘基準 {fmt(eps27, 2)} {un}，共識約 {fmt(cons27, 2)}；差異在 2028 年以後的成長與估值。"])
-sec1, banner, obs = m.core(sec1, banner, obs, f"市場用約 {fmt(pe_own, 0)} 倍本益比定價，等於假設 AI 銅互連的成長延續到 2028 年以後；模型照 Siliconomics 的部署量，2029 年 AI 資本支出下滑，加上份額稀釋，兩種估值都低於現價。",
+sec1, banner, obs = m.core(sec1, banner, obs, f"市場用約 {fmt(pe_own, 0)} 倍本益比定價，等於假設 AI 銅互連的成長延續到 2028 年以後；模型照 Siliconomics 的部署量，2029 年 AI 資本支出下滑，加上份額稀釋 [Assumed]，兩種估值都低於現價。",
                            "每季 IT datacom 營收與 AI 占比、NVIDIA 下一代機櫃背板與線纜的供應商家數、Siliconomics 2028–2029 年部署量修訂。", "情境差在銅份額、轉光速度、其他 AI 內容與非 AI 成長。")
 m.finish("Amphenol（APH）個股閱讀頁", "金額：美元；曆年制；每股已按 2026-09 一拆二調整", banner, m.std_tiles(), obs, sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + sec9, sys.argv)
 p = sys.argv[1]; t = open(p, encoding="utf-8").read()
@@ -91,4 +100,7 @@ _old5b = "模型把 2027 年以後標為「對帳中」（上游兩層的量還�
 for o_ in (_old5, _old5b):
     t = t.replace(o_, "AI 營收讀 Siliconomics 基準部署量（Coord 頁）；Wattonomics 換算值不做並列目標價，只列為敏感度一案（加權目標價 " + fmt(tp_altw, 2) + " " + un + "，" + spct(tp_altw / tp - 1) + "）。")
 assert "對帳中" not in t
+_c1 = "同業比較是同業倍數（含歷史相對倍數調整）乘上本公司的前瞻獲利或淨值"
+assert t.count(_c1) == 1
+t = t.replace(_c1, "同業比較是同業前瞻本益比中位數乘上本公司 12 個月後的前瞻調整後每股盈餘（本公司不在專案的十年前瞻倍數資料檔內，不做歷史相對倍數調整）")
 open(p, "w", encoding="utf-8").write(t.replace("個股閱讀頁 v1.0（從底層資料重做）", "個股閱讀頁 v2.0（從底層資料重做）"))
