@@ -1,6 +1,6 @@
 name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
 mk_adj,1.0,x,Assumed,0.85,1.15,Sens 用 ±15%,,設施市場 2028–2029 倍數（Sens 用；三情境同乘）,—,
-dcp_25,0.7,%,Assumed,,,"10-Q 3Q26 營收分類（Note 4）：產品（不含備品）3,593.8 ÷ 營收 4,312.8＝83%（Verified）；扣除非資料中心產品（商業、工業等）後推為 70%（Assumed）",,2025 年資料中心設施產品營收 ÷ 營收,公司未揭露資料中心占比：未找到,
+dcp_25,0.7,%,Assumed,0.6,0.8,"10-Q 3Q26 營收分類（Note 4）：產品（不含備品）3,593.8 ÷ 營收 4,312.8＝83%（Verified）；扣除非資料中心產品（商業、工業等）後推為 70%（Assumed）",,2025 年資料中心設施產品營收 ÷ 營收,公司未揭露資料中心占比：未找到,
 dcp_26,0.72,%,Assumed,0.65,0.8,Vertiv 3Q26 10-Q（2026-09-30；https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm）：3Q26 產品（不含備品）占 83%；9M 服務占 17.7%,,2026 年資料中心設施產品營收 ÷ 營收,Derived 份額＝本值 × FY2026 營收 ÷ 可及市場，區間進 Sens（份額基準變動）,source
 g_oth,0.06,%,Assumed,0.02,0.1,Vertiv 3Q26 10-Q（2026-09-30；https://www.sec.gov/Archives/edgar/data/1674101/000162828026067893/vrt-20260930.htm）：9M 服務 18.2 億美元（年增 38%，含併購）；備品與服務年增低於產品,,其餘營收（服務、備品、非資料中心）年增（FY2027 起）,—,source
 gm_x,0.0,pt,Assumed,-0.02,0.015,FY2025 36.3%、9M26 37.9%、3Q26 38.1%（公司）；AI 機架混合與價格壓力互抵,,毛利率相對 FY2026 錨點的變動（FY2027 起，各情境共用）,—,
@@ -22,4 +22,4 @@ tp_w_dcf,0.5,%,Assumed,0.3,0.7,個股 DCF 標準規格：DCF 與 Comparable 各�
 cons_tp,334.29,US$,Interested-party,,,Yahoo quoteSummary 2026-11-17：目標價均值 334.29（30 位分析師）；docs/workorders/20261117_新增五家_INTC_GFS_VRT_ABB_TEL_Yahoo基本面快照.md,,市場共識目標價（賣方平均）,第二來源：未找到,
 cons_eps27,9.874,US$,Interested-party,,,Yahoo quoteSummary 2026-11-17：2027-12 EPS 9.874、營收 19.54B（共識為 Non-GAAP，本模型為 GAAP）,,共識 FY2027 EPS（調整後口徑）,共識 FY2026 EPS 7.191、營收 14.72B,
 cons_rev27,19.54,US$B,Interested-party,,,同上,,共識 FY2027 營收,—,
-uig_adj,0.0,US$B,Assumed,,1.45,2026-10-26 交割：現金 14.5 億美元、另有最多 11.5 億美元 EBITDA 對價（unite.ai 2026-09-02 轉述公告；10-Q 僅列合併協議，未載金額）,,UtilityInnovation 收購現金（Sens 用；基準 0＝價值中性）,基準：被收購業務價值≈價格，不調整淨現金也不加營收；高：現金流出但不計獲利（下緣）,
+uig_adj,0.0,US$B,Assumed,0.0,1.45,2026-10-26 交割：現金 14.5 億美元、另有最多 11.5 億美元 EBITDA 對價（unite.ai 2026-09-02 轉述公告；10-Q 僅列合併協議，未載金額）,,UtilityInnovation 收購現金（Sens 用；基準 0＝價值中性）,基準：被收購業務價值≈價格，不調整淨現金也不加營收；高：現金流出但不計獲利（下緣）,

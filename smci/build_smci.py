@@ -1080,6 +1080,7 @@ VER_NOTE_SMCI = '依 1Q FY27 10-Q 更正（Gemini G-A01 第 16 批 A01-smci-01�
 # v0.3.10（2026-12-06，Gemini G-A01 第 16 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.9', ver='v0.3.10', built="2026-12-06", note=VER_NOTE_SMCI, short='權益投資、租賃負債與情境 B 係數文字（Gemini G-A01 第 16 批）'))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "smci")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("R4_NOOP"): pass

@@ -1143,6 +1143,7 @@ import re as _re
 assert _re.search(r"v0\.3\.[45]", _h)
 wb["README"]["A1"] = (_re.sub(r"v0\.3\.[45]", "v0.3.8", _h, count=1) + "；v0.3.8（2026-12-05）：非上市權益證券 0.0676 十億美元計入非營業投資（原 0；Gemini G-A01 第 14 批）；Val 頁一處標籤改為實績年化；v0.3.7（2026-11-21）：現價與同業報價改 2026-11-20 收盤（工作單 px1120；只換價格，共識 EPS 與模型假設不變）"
                       + "；v0.3.6（2026-11-16）：現價與同業報價改 2026-11-13 收盤（工作單 px1113；只換價格，共識 EPS 與模型假設不變）；" + _t)
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "fabrinet")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("FN_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數

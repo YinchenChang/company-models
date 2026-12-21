@@ -28,22 +28,6 @@
    "anchor_close": 183.270004
   },
   {
-   "sheet": "README",
-   "cell": "A70",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "LRCX",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A74",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "LRCX",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A85",
    "kind": "date",

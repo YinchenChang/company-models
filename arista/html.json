@@ -3510,6 +3510,17 @@
      ],
      "rows": [
       {
+       "sub": "共識與先驗（只作對帳）"
+      },
+      [
+       "@In!B63",
+       "@In!D63|n2",
+       "@In!E63|n2",
+       "@In!F63|n2",
+       "@In!C63",
+       "@In!G63|tag"
+      ],
+      {
        "sub": "折現率（標準版 DCF：股權成本、WACC、永續成長率、RONIC）"
       },
       [
@@ -3674,14 +3685,6 @@
        "@In!F62|p1",
        "@In!C62",
        "@In!G62|tag"
-      ],
-      [
-       "@In!B63",
-       "@In!D63|n2",
-       "@In!E63|n2",
-       "@In!F63|n2",
-       "@In!C63",
-       "@In!G63|tag"
       ],
       [
        "@In!B78",
@@ -4069,8 +4072,8 @@
       ],
       [
        "@Coord!A80",
-       "@Coord!B80|p1",
-       "@Coord!C80|p1",
+       "@Coord!B80|sp1",
+       "@Coord!C80|sp1",
        "@Coord!D80",
        ""
       ],
@@ -4104,14 +4107,14 @@
       ],
       [
        "@Coord!A85",
-       "@Coord!B85|p1",
+       "@Coord!B85|sp1",
        "",
        "@Coord!D85",
        "@Coord!E85"
       ],
       [
        "@Coord!A86",
-       "@Coord!B86|p1",
+       "@Coord!B86|sp1",
        "",
        "@Coord!D86",
        "@Coord!E86"
@@ -4231,10 +4234,10 @@
       ],
       [
        "@Coord!A41",
-       "@Coord!B41|p1",
-       "@Coord!C41|p1",
-       "@Coord!D41|p1",
-       "@Coord!E41|p1",
+       "@Coord!B41|sp1",
+       "@Coord!C41|sp1",
+       "@Coord!D41|sp1",
+       "@Coord!E41|sp1",
        "",
        ""
       ],
@@ -4282,10 +4285,10 @@
       ],
       [
        "@Coord!A49",
-       "@Coord!B49|p1",
-       "@Coord!C49|p1",
-       "@Coord!D49|p1",
-       "@Coord!E49|p1",
+       "@Coord!B49|sp1",
+       "@Coord!C49|sp1",
+       "@Coord!D49|sp1",
+       "@Coord!E49|sp1",
        "",
        ""
       ],

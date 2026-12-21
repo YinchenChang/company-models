@@ -73,6 +73,7 @@ if os.environ.get("VRT_ROWMAP"):
                "INLAST": INLAST, "SEC_LABELS": {k: [x[1] for x in BIZ if x[0] == k] for k, _, _ in BIZ}},
               open(os.environ["VRT_ROWMAP"], "w"), ensure_ascii=False, indent=1, default=str)
 out = sys.argv[1]
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "vrt")  # 每週換價（tools/weekly_px/README.md）
 wb.save(out)
 print("saved", out, BUILD_ID)

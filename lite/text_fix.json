@@ -1,0 +1,16 @@
+{
+ "_說明": "Gemini G-A01R2 第 12–17 批文字修正（tools/text_fix.py；2026-12-21）；只改說明文字，不改數值。",
+ "replace": [
+  {
+   "sheet": "README",
+   "cell": "A11",
+   "old": "DCF（股東現金流＝EPS ×（1 − g／ROE），FY2027–32 明確期＋永續，r 10%、g 4%，",
+   "new": "DCF（標準版：無槓桿自由現金流 FCFF＋WACC，明細見 DCF 頁；"
+  },
+  {
+   "sheet": "In",
+   "old": "Z. Wattonomics 錨定係數（敏感度用；Siliconomics v0.13）",
+   "new": "Z. Wattonomics 錨定係數（敏感度用；決策 S37，自 Siliconomics v0.13 起；數值讀現行快照）"
+  }
+ ]
+}
