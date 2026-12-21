@@ -33,11 +33,21 @@ cards = []
 
 # ---------- 圖1 年底上線 GW
 ye = S("圖1", "年底上線GW", "WIF_MktGW_YE_Y", YA)
-site = S("圖1", "只計站點證據 年底GW", "WIF_MktGW_YE_A_D0_SiteOnly_Y", YA)
+site = S("圖1", "站點清單與公司目標 年底GW", "WIF_MktGW_YE_A_D0_SiteOnly_Y", YA)
+# 這條線不只含已查證園區：中國整段是第三方總量推估（與基準相同），CoreWeave 用公司目標（高於基準）。把這兩塊登錄出來寫在頁上。
+cn_s = {y: R("圖1", f"中國 站點線 年底GW {y}", f"WIF_PlayerGW_YE_cn_SiteOnly_{y}") for y in (2025, 2028, 2030)}
+cn_b = {y: N[f"WIF_PlayerGW_YE_cn_{y}"] for y in (2025, 2028, 2030)}
+cw_s = {y: R("圖1", f"CoreWeave 站點線 年底GW {y}", f"WIF_PlayerGW_YE_crwv_SiteOnly_{y}") for y in (2025, 2030)}
+cw_b30 = R("圖1", "CoreWeave 基準 年底GW 2030", "WIF_PlayerGW_YE_crwv_2030")
+assert all(abs(cn_s[y] - cn_b[y]) < 1e-6 for y in cn_s), "圖1：中國的站點線不再等於基準，說明要改"
+assert cw_s[2030] > cw_b30, "圖1：CoreWeave 站點線不再高於基準，說明要改"
+site_inc = site[6] - site[1]
+nonsite_inc = reg(P, "圖1", "站點線 2025→2030 增量中屬中國推估與 CoreWeave 公司目標的 GW", (cn_s[2030] - cn_s[2025]) + (cw_s[2030] - cw_s[2025]), "（中國＋CoreWeave 的 SiteOnly 2030）−（同 2025）")
+nonsite_share = reg(P, "圖1", "上列占站點線 2025→2030 增量的比例", nonsite_inc / site_inc, "÷（WIF_MktGW_YE_A_D0_SiteOnly_2030 − 同 2025）")
 cards.append(card("c1", "圖 1｜市場規模", "全球 AI 資料中心到每年年底會有多少 GW 上線？",
-    f"基準路徑從 2025 年底 <b>{fmt(ye[1], 1)} GW</b> 增加到 2028 年底 <b>{fmt(ye[4], 0)} GW</b>、2030 年底 {fmt(ye[6], 0)} GW。但只算「已有具體站點證據」的部分，2028 年底只有 {fmt(site[4], 0)} GW、2030 年底 {fmt(site[6], 0)} GW：<b>兩條線的差距就是還沒有看到工地的部分</b>，越往後越大。",
-    line_chart([str(y) for y in YA], [{"name": "基準路徑", "y": ye, "label_pts": [1, 2, 3, 4, 6]}, {"name": "只計站點證據", "y": site, "dash": True}], "年底上線 IT GW", split=2),
-    "GW＝IT 關鍵電力（設施電力約為 1.2 倍）。基準路徑＝公司公告時程加上已確認延遲，2029、2030 年另扣模型假設的政治與融資折減（見圖 2 說明）；2027 年起主要七家雲端與新雲業者（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius）以資本支出換算 GW 為主路徑。「只計站點證據」只加總已查證的個別園區。2024–2025 年多數來自站點觀測與第三方推估，只有少數出自公司文件。",
+    f"基準路徑從 2025 年底 <b>{fmt(ye[1], 1)} GW</b> 增加到 2028 年底 <b>{fmt(ye[4], 0)} GW</b>、2030 年底 {fmt(ye[6], 0)} GW。但只算「已列入站點清單或有公司目標」的部分，2028 年底只有 {fmt(site[4], 0)} GW、2030 年底 {fmt(site[6], 0)} GW：<b>兩條線的差距是連站點清單或公司目標都還沒有的部分</b>，越往後越大。這條線本身也不全是工地證據：2030 年底的 {fmt(site[6], 0)} GW 裡，中國 {fmt(cn_s[2030], 1)} GW 是第三方總量推估、CoreWeave {fmt(cw_s[2030], 1)} GW 是公司目標，真正有個別園區可查的量比這條線更少。",
+    line_chart([str(y) for y in YA], [{"name": "基準路徑", "y": ye, "label_pts": [1, 2, 3, 4, 6]}, {"name": "站點清單與公司目標", "y": site, "dash": True}], "年底上線 IT GW", split=2),
+    f"GW＝IT 關鍵電力（設施電力約為 1.2 倍）。基準路徑＝公司公告時程加上已確認延遲，2029、2030 年另扣模型假設的政治與融資折減（見圖 2 說明）；2027 年起主要七家雲端與新雲業者（Microsoft、Alphabet、Amazon、Meta、Oracle、CoreWeave、Nebius）以資本支出換算 GW 為主路徑。「站點清單與公司目標」這條線（模型內部名稱是「只計站點證據」）＝2025 年底存量＋已列入清單的個別園區（多數出自公司公告，部分上線時程是模型假設）＋中國（Rystad 總容量 × AI 占比的推估，整段與基準路徑相同）＋CoreWeave（公司目標 2030 年最多 8 GW 線性內插，{fmt(cw_s[2030], 1)} GW 高於基準路徑的 {fmt(cw_b30, 1)} GW）＋Nebius、SpaceX／xAI 的 2026 年公司目標；「其他（企業、學研）」持平不增。2025→2030 年這條線增加 {fmt(site_inc, 0)} GW，其中 {fmt(nonsite_inc, 0)} GW（{pct(nonsite_share)}）來自中國推估與 CoreWeave 公司目標，不是個別園區證據。2024–2025 年多數來自站點觀測與第三方推估，只有少數出自公司文件。",
     f"{SN}：WIF_MktGW_YE_&lt;年&gt;、WIF_MktGW_YE_A_D0_SiteOnly_&lt;年&gt;。"))
 
 # ---------- 圖2 年新增 GW：有證據 vs 推估
@@ -96,10 +106,13 @@ gocf = {lab: reg(P, "圖4", f"{lab} 2027 缺口÷營業現金流", gd[lab] / N[f
 b3 = [gd[l] for l in ("Alphabet", "Amazon", "Meta")]; b3r = [gocf[l] for l in ("Alphabet", "Amazon", "Meta")]
 pos27 = reg(P, "圖4", "2027 正缺口合計", sum(v for v in gd.values() if v > 0), "11 家 WIF_Gap_Player_*_2027_Gap 中正值加總")
 assert abs(tot27 - short[3]) < 3, (tot27, short[3])
+oai_cx = R("圖4", "OpenAI 2027 自有資本支出（模型假設，已含在自由現金流與缺口內）", "WIF_Gap_Player_oai_2027_CapexAIModel")
+oai_pre = reg(P, "圖4", "OpenAI 2027 扣自有資本支出前的營業現金流", N["WIF_Gap_Player_oai_2027_OCF"] + oai_cx, "WIF_Gap_Player_oai_2027_OCF ＋ WIF_Gap_Player_oai_2027_CapexAIModel")
+assert N["WIF_Gap_Player_oai_2027_CapexAI"] == 0 and abs(gd["OpenAI"] + N["WIF_Gap_Player_oai_2027_OCF"]) < 1e-6, "圖4：OpenAI 缺口不再等於負的自由現金流，說明要改"
 cards.append(card("c4", "圖 4｜缺口在誰身上", "2027 年的資金缺口，集中在哪幾家？",
     f"缺口最大的是 <b>{gs[0][0]}（${fmt(gs[0][1], 0)}B）</b>與 {gs[1][0]}（${fmt(gs[1][1], 0)}B），兩家都沒有足夠的本業現金流。Alphabet、Amazon、Meta 三家也有缺口（${fmt(min(b3), 0)}–{fmt(max(b3), 0)}B，合計占全部正缺口的 {pct(sum(b3) / pos27)}），但只相當於各自營業現金流的 {pct(min(b3r))}–{pct(max(b3r))}；Microsoft 有餘 ${fmt(-gd['Microsoft'], 0)}B。相對之下 CoreWeave 的缺口是營業現金流的 {fmt(gocf['CoreWeave'], 1)} 倍。<b>以金額看大廠也缺錢，但以還款能力看，風險在靠外部融資的模型商與新雲。</b>",
     hbar_chart(gs, "十億美元（正＝不夠，負＝有餘）", colors=[C[1] if v > 0 else C[2] for _, v in gs]),
-    f"缺口＝該玩家 2027 年需要的資本支出（AI＋非 AI）− 營業現金流。OpenAI 與 Anthropic 在本口徑下的自有資料中心資本支出計為 0，缺口＝負的營業現金流（燒錢）。模型另外假設 OpenAI 2027 年有自有資本支出 ${fmt(R('圖4', 'OpenAI 2027 自有資本支出（模型假設，未計入缺口）', 'WIF_Gap_Player_oai_2027_CapexAIModel'), 0)}B，沒有計入，所以 OpenAI 的缺口可能低估。11 家合計 ${fmt(tot27, 0)}B；圖 3 與表 2 的 2027 年「尚需新融資」${fmt(short[3], 0)}B 是再扣掉融資租賃來源後的數字。",
+    f"缺口＝該玩家 2027 年需要的資本支出（AI＋非 AI）− 營業現金流。OpenAI 與 Anthropic 的現金流用的是各自模型的自由現金流（已扣自有資本支出），不是營業現金流；所以這兩家的資本支出欄計為 0，缺口＝負的自由現金流（燒錢）。OpenAI 模型假設 2027 年自有資本支出 ${fmt(oai_cx, 0)}B，已經含在缺口 ${fmt(gd['OpenAI'], 0)}B 裡；扣這筆之前的營業現金流約 −${fmt(-oai_pre, 0)}B（本頁計算）。11 家合計 ${fmt(tot27, 0)}B；圖 3 與表 2 的 2027 年「尚需新融資」${fmt(short[3], 0)}B 是再扣掉融資租賃來源後的數字。",
     f"{SN}：WIF_Gap_Player_&lt;玩家&gt;_2027_Gap。"))
 
 # ---------- 圖5 錢花到哪
@@ -124,8 +137,8 @@ for i, y in enumerate(YA):
                  f"{pct(ev[y])}（{pct(lo)}–{pct(hi)}）" if y in ev else "—"])
 cards.append(card("t1", "表 1｜市場 GW 逐年", "圖 1、圖 2 的數字",
     f"2026–2028 三年合計新增 <b>{fmt(sum(add[2:5]), 0)} GW</b>，是 2025 年底存量的 {fmt(sum(add[2:5]) / ye[1], 1)} 倍。2025 年底比 2024 年底多 {fmt(ye[1] - ye[0], 1)} GW，大於當年新增 {fmt(add[1], 1)} GW，差額推測是模型在這兩年新納入統計的既有存量（快照沒有明寫），2024 年底的數字與之後口徑不連續；2026 年起年底差額就等於年新增。",
-    table(["年", "年底上線（GW）", "年新增（GW）", "只計站點證據的年底上線（GW）", "差距（GW）", "新增量的證據比例（低–高）"], rows),
-    "差距＝基準路徑 − 只計站點證據。證據比例只有 2026–2030 年有值。",
+    table(["年", "年底上線（GW）", "年新增（GW）", "站點清單與公司目標的年底上線（GW）", "差距（GW）", "新增量的證據比例（低–高）"], rows),
+    "差距＝基準路徑 − 站點清單與公司目標（後者的組成見圖 1 說明：含中國的第三方推估與 CoreWeave 等公司目標，不全是已查證園區）。證據比例只有 2026–2030 年有值。",
     f"{SN}：WIF_MktGW_YE_*、WIF_MktGW_Add_*、WIF_MktGW_YE_A_D0_SiteOnly_*、WIF_Evidence_*（含 _Lo／_Hi）。"))
 
 # ---------- 表2 資金缺口逐年
@@ -150,8 +163,8 @@ for k, lab in PL:
                  esc(reg(P, "表3", f"{lab} 判讀", N[f"WIF_Gap_PlayerVerdict_{k}"], f"WIF_Gap_PlayerVerdict_{k}"))])
 cards.append(card("t3", "表 3｜11 家逐家（2027 年）", "每一家 2027 年要花多少、賺多少、缺多少？",
     "判讀分兩型：「Anthropic 型」＝幾年後現金流轉正，缺口是暫時的；「OpenAI 型」＝預測期內多數年份仍要靠外部融資。這是模型給的分類，各家程度不同（例如 SpaceX／xAI 到 2030 年轉為有餘，WhiteFiber 金額很小）。<b>被歸為 OpenAI 型的五家（CoreWeave、Nebius、WhiteFiber、SpaceX／xAI、OpenAI）是融資市場轉緊時最先受影響的。</b>判讀欄裡的「轉正」指現金流轉正，也就是缺口轉為負值（有餘）。",
-    table(["玩家", "2027 年底 GW", "AI 資本支出", "非 AI 資本支出", "營業現金流", "缺口（正＝不夠）", "期初現金（各家最近一期財報，日期不同）", "模型判讀"], rows),
-    "金額單位：十億美元。OpenAI 與 Anthropic 向雲端業者租用算力，GW 計在擁有者（出租方）身上，所以自有 GW 與 AI 資本支出為 0 或很小。",
+    table(["玩家", "2027 年底 GW", "AI 資本支出", "非 AI 資本支出", "營業現金流（OpenAI、Anthropic 為自由現金流）", "缺口（正＝不夠）", "期初現金（各家最近一期財報，日期不同）", "模型判讀"], rows),
+    "金額單位：十億美元。OpenAI 與 Anthropic 向雲端業者租用算力，GW 計在擁有者（出租方）身上，所以自有 GW 與 AI 資本支出為 0 或很小。這兩家的現金流欄是各自模型的自由現金流（已扣自有資本支出），其餘九家是營業現金流。",
     f"{SN}：WIF_PlayerGW_YE_*、WIF_Gap_Player_*_2027_*、WIF_Gap_PlayerCash_*、WIF_Gap_PlayerVerdict_*。"))
 
 # ---------- 表4 各玩家年底 GW
@@ -177,6 +190,7 @@ cards.append(card("t4", "表 4｜誰擁有這些 GW", "各玩家年底擁有多�
 
 # ---------- 表5 資金來源結構（最新一期實績）
 rows = []
+COV = {}
 for k, lab in PL:
     ys = sorted({n.split("_")[3] for n in N if n.startswith(f"WIF_Funding_{k}_")})
     if not ys:
@@ -184,13 +198,19 @@ for k, lab in PL:
     y = ys[-1]
     g = lambda f: R("表5", f"{lab} {y} {f}", f"WIF_Funding_{k}_{y}_{f}")
     cap, o, ext, ep = g("capex"), g("ocf"), g("gross_ext"), g("gross_ext_pct")
-    rows.append([lab, y, fmt(cap, 1) if cap is not None else "—", fmt(o, 0) if o is not None else "—", fmt(ext, 0) if ext is not None else "—",
+    cov = reg(P, "表5", f"{lab} {y} 營業現金流÷資本支出", o / cap, f"WIF_Funding_{k}_{y}_ocf ÷ WIF_Funding_{k}_{y}_capex") if (o is not None and cap) else None
+    COV[lab] = cov
+    rows.append([lab, y, fmt(cap, 1) if cap is not None else "—", fmt(o, 0) if o is not None else "—", pct(cov) if cov is not None else "—", fmt(ext, 0) if ext is not None else "—",
                  (fmt(ep, 2) + " 倍") if ep is not None else "—"])
-hi = [r for r in rows if r[5] != "—" and float(r[5].split()[0]) > 1]
+hi = [r for r in rows if r[6] != "—" and float(r[6].split()[0]) > 1]
+_cv = sorted(((l, v) for l, v in COV.items() if v is not None), key=lambda x: -x[1])
+cv_hi = [(l, v) for l, v in _cv if v >= 0.8]; cv_mid = [(l, v) for l, v in _cv if 0.5 <= v < 0.8]; cv_lo = [(l, v) for l, v in _cv if v < 0.5]
+cv_na = [r[0] for r in rows if COV.get(r[0]) is None and r[2] != "—"]
+_j = lambda xs: "、".join(f"{l} {pct(v)}" for l, v in xs)
 cards.append(card("t5", "表 5｜已經發生的融資", "到目前為止，各家實際向外面借了或募了多少錢？",
-    f"外部融資金額已超過資本支出的有 <b>{'、'.join(r[0] for r in hi)}</b>（倍數大於 1）：這幾家已經在用別人的錢蓋。其餘大型雲端業者的倍數低於 1（" + "、".join(f"{r[0]} {r[5]}" for r in rows if r[0] in ("Microsoft", "Amazon", "Meta") and r[5] != "—") + "），仍以自有現金流為主。各家「最新一期」涵蓋的月份不同（有的是上半年、有的是前三季），倍數只能看量級。",
-    table(["玩家", "最新年度", "資本支出", "營業現金流", "外部融資毛額（舉債＋增資＋租賃與合資）", "外部融資 ÷ 資本支出"], rows),
-    "金額單位：十億美元。這是財報與公告的實績（不是模型路徑）；各家「最新年度」涵蓋的期間不同（有的是完整財年，有的只到已公布的季度），不宜橫向比較。外部融資毛額未扣還款。",
+    f"判斷誰在「用別人的錢蓋」要看營業現金流付得起多少資本支出，不是看募了多少：<b>{_j(cv_lo)}</b> 主要靠外部資金；{_j(cv_mid)} 有一部分要靠外部資金；{_j(cv_hi)} 仍以自有現金流為主" + (f"（{'、'.join(cv_na)} 缺營業現金流資料）" if cv_na else "") + f"。外部融資毛額超過資本支出的有 {'、'.join(r[0] for r in hi)}，但毛額未必用在資本支出：例如 Alphabet 募資毛額是資本支出的 {fmt(N['WIF_Funding_googl_' + [r[1] for r in rows if r[0] == 'Alphabet'][0] + '_gross_ext_pct'], 2)} 倍，營業現金流卻已付得起 {pct(COV['Alphabet'])}。各家「最新一期」涵蓋的月份不同（有的是上半年、有的是前三季），比例只能看量級。",
+    table(["玩家", "最新年度", "資本支出", "營業現金流", "營業現金流 ÷ 資本支出", "外部融資毛額（舉債＋增資＋租賃與合資）", "外部融資毛額 ÷ 資本支出"], rows),
+    "金額單位：十億美元。這是財報與公告的實績（不是模型路徑）；各家「最新年度」涵蓋的期間不同（有的是完整財年，有的只到已公布的季度），不宜橫向比較。外部融資毛額未扣還款，也未必用於資本支出（可能用於買回、併購或留作現金）。",
     f"{SN}：WIF_Funding_&lt;玩家&gt;_&lt;年&gt;_capex／ocf／gross_ext／gross_ext_pct。"))
 
 lead = [f"<b>規模</b>：全球 AI 資料中心 2025 年底 {fmt(ye[1], 0)} GW，基準路徑 2028 年底 {fmt(ye[4], 0)} GW；年新增 2028 年 {fmt(a2[2], 1)} GW，2029、2030 年扣掉模型假設的政治與融資折減後是 {fmt(a2[3], 1)}、{fmt(a2[4], 1)} GW（模型區間 {fmt(plo[2029], 1)}–{fmt(phi[2029], 1)}、{fmt(plo[2030], 1)}–{fmt(phi[2030], 1)} GW），基準是高原不是加速。",
