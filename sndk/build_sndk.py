@@ -952,6 +952,7 @@ if _CR:
         _RD6["A1"] = _h8[0].replace("v0.5.7", "v0.5.8", 1) + "；" + _h8[1] + "；v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用改 10-Q 實績、現金加計短期定存、Val 頁方法與共識說明更正"
         _RD6.cell(_vr, 1).value = ("v0.5.8（2026-12-04）：FQ1 FY27 GAAP 營業費用由推估 0.582 改 10-Q 實績 0.598（固定費用校準隨之上調）；現金加計短期定存 0.070（5.136 → 5.206）；"
                                    "Val 頁「目標價方法」改寫為現行標準版 FCFF（原文字仍是 v0.4 股東現金流法）；共識每股淨值與 EPS 說明改列 8:1 分割後數字。上一版：" + _RD6.cell(_vr, 1).value)
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "sndk")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 RULER = [i for i in range(nr, tr) if isinstance(V.cell(i, 1).value, str) and V.cell(i, 1).value.startswith("規則值：")]

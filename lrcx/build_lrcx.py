@@ -1301,6 +1301,7 @@ print(px1120_post.apply(wb))
 # v0.3.8（2026-12-06，Gemini G-A01 第 15 批）：版本文字（tools/ver_note.py）
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.3.7', ver='v0.3.8', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-lrcx-01、02）——(1) 租賃負債改只計營業租賃 387.002 百萬美元（10-K FY2026）；融資租賃已含在債務兩行，原 399.5 重複計入約 12.5；(2) 12 個月內股利改 10-K FY2026 已付 1,270.635 百萬美元 ÷ 評價用股數（每股 1.01，同一口徑）。以 12 月 4 日收盤 196.50 計加權目標價 145.60 → 145.61，放空不變', short='租賃不重複計融資租賃、股利改 10-K 原值（Gemini G-A01 第 15 批）'))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lrcx")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LRCX_ROWS"):

@@ -28,22 +28,6 @@
    "anchor_close": 302.630005
   },
   {
-   "sheet": "README",
-   "cell": "A69",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "AMAT",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A75",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "AMAT",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A92",
    "kind": "date",

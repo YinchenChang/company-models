@@ -158,6 +158,14 @@
      "anchor_close": 128.0
     }
    ]
+  },
+  {
+   "sheet": "README",
+   "cell": "A20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "AMKR",
+   "need_px_formula": true
   }
  ]
 }

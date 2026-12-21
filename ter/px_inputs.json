@@ -78,22 +78,6 @@
    "anchor_close": 204.779999
   },
   {
-   "sheet": "README",
-   "cell": "A72",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "TER",
-   "need_px_formula": true
-  },
-  {
-   "sheet": "README",
-   "cell": "A77",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "TER",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A73",
    "kind": "date",

@@ -1183,6 +1183,7 @@ if _CR and not OVR:
     _a1 = _RD["A1"].value; _h, _t = _a1.split("；", 1)
     assert "v0.5.8" in _h, _h
     _RD["A1"].value = _h.replace("v0.5.8", "v0.5.9", 1) + "；v0.5.9（2026-12-05）：債務改列本金 1.4083（原 0）、MRVL 對照值改建置時讀取、普通股股數改 10-Q 封面；" + _t
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "lite")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("LITE_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
