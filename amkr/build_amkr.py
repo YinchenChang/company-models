@@ -992,6 +992,7 @@ print(P1120.apply(wb, os.path.dirname(os.path.abspath(__file__)), dict(ver="v0.4
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools")); import ver_note as _vn
 print(_vn.apply(wb, prev='v0.4.6', ver='v0.4.7', built="2026-12-06", note='更正（Gemini G-A01 第 15 批 A01-amkr-01、02、03）——(1) 債務改本金 2,495.821 百萬美元（10-Q 附註 11；原帳面 2,466.96，差未攤銷折價與發行成本 28.586）；(2) 情境 B 顆數係數說明文字改讀 In 頁 um28_B、um29_B（原寫死 ×0.8／0.85）；(3) Coord 頁上游版號改讀現行台積電成品與 Wattonomics CURRENT（原寫死 v0.5.4、v0.3.2）。以 12 月 4 日收盤 33.31 計加權目標價 36.60 → 36.54，中立不變', short='債務改本金、情境係數與上游版號文字改讀現行值（Gemini G-A01 第 15 批）'))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.7", ver="v0.4.8", built="2026-12-21", note="Comparable 同業南茂（8150.TW）前瞻 P/E 接上每週換價（原停在 11 月 20 日收盤 61；Gemini G-A01R2 amkr-01）", short="南茂前瞻 P/E 接上每週換價"))  # v0.4.8
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "amkr")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("AMKR_ROWMAP"):   # 除錯用：輸出列號對照（供撰寫 html.json）；CI 不設此變數
