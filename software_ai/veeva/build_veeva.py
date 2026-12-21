@@ -962,8 +962,8 @@ def recon(wb, RC, VR, kreq, keyrow):
     q = Q4
     sec("1. 公司指引對帳（2026-12-03 指引；Interested-party，只作對照）", ["項目", "模型（情境 B）", "指引或共識", "差距（模型相對對照）", "說明"])
     for key, lab, fm, ref, nf, note in [
-        ("q4rev", "Q4 FY2027 總營收（US$M）：模型 vs 指引中點", f"=Q4E!B{q['rev']}", "=g_rev_q4", "#,##0.0", "指引 950–953；模型為 Q4E（訂閱與專業服務年增 Assumed）；Q1–Q3 實績分別高於指引上緣約 2.3%、2.2%、2.0%"),
-        ("q4ngoi", "Q4 FY2027 非 GAAP 營業利益（US$M）", f"=Q4E!B{q['ngop']}", "=g_ngop_q4", "#,##0.0", "指引約 415；Q4 單季成本率持平於 9M FY2027（Hist 頁）"),
+        ("q4rev", "Q4 FY2027 總營收（US$M）：模型 vs 指引中點", f"=Q4E!B{q['rev']}", "=g_rev_q4", "#,##0.0", "指引 950–953；模型為 Q4E（訂閱與專業服務年增 Assumed），高於指引上緣 953 約 1.6%；Q1–Q3 實績分別高於當季指引上緣 2.9%（882.9 對 858）、2.5%（928.0 對 905）、2.0%（953.4 對 935）（Q4 FY2026、Q1、Q2 FY2027 新聞稿，Interested-party 指引對 Verified 實績）"),
+        ("q4ngoi", "Q4 FY2027 非 GAAP 營業利益（US$M）", f"=Q4E!B{q['ngop']}", "=g_ngop_q4", "#,##0.0", "指引約 415；Q4 單季成本率持平於 9M FY2027（Hist 頁），高於指引約 5%；Q1–Q3 實績分別高於當季指引上緣 3.8%（395.4 對 381）、5.3%（415.9 對 395）、3.7%（435.4 對 420）（同上）"),
         ("fy26rev", "FY2027 總營收（US$M）", f"=PL!F{PBB['rev']}", "=g_rev27", "#,##0.0", "指引 3,714–3,717（9M 實績＋Q4E）"),
         ("fy26ngoi", "FY2027 非 GAAP 營業利益率", f"=PL!F{PBB['ngopm']}", "=g_ngm27", "0.0%", "指引 1,662 ÷ 3,715.5"),
         ("fy26fcf", "FY2027 自由現金流率（模型）對近四季實績自由現金流率（營業現金流 − 資本支出）÷ 營收", f"=CF!F{CB['B']['fcf']}/PL!F{PBB['rev']}", "=g_fcfm27", "0.0%", "對照基準為近四季實績（Derived）；公司未提供 FY2027 自由現金流指引（未找到）"),
@@ -1022,6 +1022,14 @@ def recon(wb, RC, VR, kreq, keyrow):
     row("pe_med", f"同業中位 P/S（{HI.PP_N} 家）", ["=ps_peer"], ["0.00"], "股權倍數：乘 VEEV 目標時點 TTM 營收再除以稀釋股數（股權口徑，無少數股權、無債務）")
     row("ps_med", f"同業中位 P/S（主腿；B＝現價日中位，C＝資料庫最近一季中位，僅 {HI.PP['db_last_quarter']['n_peers']} 家同業有該季）", ["=ps_peer", "=ps_peer_db"], ["0.00", "0.00"], f"{HI.PP_N} 家同業價格日 {HI.PPD}（逾期 {HI.PP['n_stale']} 家：{HI.PP_STALE}），見第 4 節；C 為 Sens 對照案（資料庫最近一季中位）")
     row("ps_rel", "VEEV 現行 P/S 相對值（現價日）／模型相對倍數係數", ["=rel_ps_now", "=rel_mult"], ["0.00", "0.00"], f"係數取 P/S 讀數 {HI.RM['ps_reading']:.2f} 與 PSG 讀數 {HI.RM['psg_reading']:.2f} 的幾何平均；現行相對值 {HI.PP_OWN / HI.PP['peer_median_ps']:.2f} {"高於" if HI.PP_OWN / HI.PP["peer_median_ps"] > HI.RM["geo_base"] else "低於"}係數，Comparable 主腿隱含 VEEV 相對同業的溢價回到歷史中位水準")
+    _pst = HI.RM["ps_stats"]
+    row("ps_hist", f"VEEV 對同業 P/S 相對值，近 {_pst['n']} 季（單看 P/S）：中位／最低／最高", [_pst["median"], _pst["min"], _pst["max"]], ["0.00", "0.00", "0.00"],
+        f"{HI.RELJ}：ps_stats（Derived）；現價日現行相對值見上一列 B 欄。模型的相對倍數係數 rel_mult 是 P/S 讀數與 PSG 讀數的幾何平均（合成值），不是單一歷史序列的中位")
+    row("sh_ps", "股數口徑：VEEV 現價日 P/S 的股數（流通股，百萬股）／Comparable 主腿除數（評價股數，百萬股）", ["=sh_basic", "=sh_val"], ["0.000", "0.000"],
+        "現價日 P/S 與相對倍數歷史序列以流通股計市值（peer_ps.d 檔用 10-Q 封面 2026-12-01 的 163.769，與 10-31 的 sh_basic 差 0.03%）；主腿以含 RSU 與選擇權的評價股數除，口徑不一致")
+    row("sh_ps_tp", "口徑統一（主腿改除流通股）後：Comparable 目標價／加權目標價／上檔空間（只作對照，不進目標價）",
+        [f"=Val!B{VR['tpcomp']}*sh_val/sh_basic", f"=w_dcf*Val!B{VR['tpdcf']}+(1-w_dcf)*B{r}", f"=C{r}/px-1"], ["0.00", "0.00", "+0.0%;-0.0%"],
+        "本版保留評價股數口徑（保守，與 DCF 同一股數）；統一後加權目標價較高，但上檔仍低於 −25%，評等不變")
     r += 1
     sec("6. AI 淨效果（情境 A／B／C，FY2033E，US$M）", ["項目", "情境 A", "情境 B", "情境 C"])
     for k, lab, key, nf in [("ai_rev", "AI 增量：AI 代理加價營收", "aiRev", "#,##0.0"), ("ai_loss", "AI 侵蝕：業務代表與 R&D 席位減少的營收損失", "loss", "#,##0.0"), ("ai_lsf", "（非 AI）競爭流失：轉往 Salesforce 等的商業訂閱損失", "lsf", "#,##0.0"), ("ai_inc", "增量推論成本", "inc", "#,##0.0"),
@@ -1066,7 +1074,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A1", tf(f"Veeva Systems（VEEV）個股模型 {VERSION}｜build_id {build_id}｜資料截止日 ", ("data_date", "yyyy-mm-dd"), f"｜成品日 {BUILD_DATE}｜股價基準日 ", ("px_date", "yyyy-mm-dd"), "｜評價日 ", ("val_date", "yyyy-mm-dd"), "｜Tokenomics 快照 v22.5｜本版未做先驗"))
     f_(RD, "A2", tf(f"{VERSION} 要點（新建）：（1）市場輸入讀資料檔（來源見 In 頁與 Sources 頁）：現價 ", ("px", "0.00"), "（", ("px_date", "yyyy-mm-dd"), "）、rf ", ("rf", "0.00%"), "（美國財政部 2026-12-18）、同業中位 P/S ", ("ps_peer", "0.00"), f"（{HI.PPD}，{HI.PP_N} 家，逾期 {HI.PP['n_stale']} 家）、相對倍數係數 ", ("rel_mult", "0.00"), "（P/S 讀數 ", ("rm_ps", "0.00"), "、PSG 讀數 ", ("rm_psg", "0.00"), f"，相差 {HI.RM['divergence']:.1%}）。（2）終值折現年數：", ("((DATE(2027,1,31)-val_date)/365+6)", "0.000"), " 年＝評價日到 FY2033 年底。（3）財報實績：最近實績季為 Q3 FY2027（2026-10-31；8-K 新聞稿 2026-12-03、10-Q 2026-12-04）。（4）無債務；現金與短期投資 US$M ", ("cash_0", "#,##0"), " 全數計入淨現金。（5）加權目標價 US$", (f"Val!B{VR['tp']}", "0.00"), "（DCF ", (f"Val!B{VR['tpdcf']}", "0.00"), "、Comparable ", (f"Val!B{VR['tpcomp']}", "0.00"), "），上檔空間 ", (f"Val!B{VR['up']}", "+0.0%;-0.0%"), "，評等 ", (f"Val!B{VR['rec']}", "@"), "。（6）股票薪酬（G13）：情境 B 的 FY2033 SBC 占營收 ", (f"Val!C{VR['g13_sbc']}", "0.0%"), "，", (f"Val!B{VR['g13_flag']}", "@"), "。"))
     f_(RD, "A3", tf("命題：Veeva 是生技醫藥的垂直雲：商業端（CRM 按業務代表席位計價）承受 AI 減少業務代表與 Salesforce 分手後競爭的雙重壓力；R&D 與品質端（臨床、安全、品質、法規文件）是受法規約束的系統紀錄，AI 代理也需要它。情境 B 下 FY2033 AI 淨效果 US$M ", (f"Thesis!L{TBB['net']}", "#,##0"),
-                    "（AI 加價營收 ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), " − 席位侵蝕 ", (f"Thesis!L{TBB['loss']}", "#,##0"), " − 增量推論成本 ", (f"Thesis!L{TBB['inc']}", "#,##0"), "）；另有 Salesforce 競爭流失 US$M ", (f"Thesis!L{TBB['lsf']}", "#,##0"), "（非 AI）。"))
+                    "（AI 加價營收 ", (f"Thesis!L{TBB['aiRev']}", "#,##0"), " − 席位侵蝕 ", (f"Thesis!L{TBB['loss']}", "#,##0"), (f'IF(Thesis!L{TBB["inc"]}<0," ＋ 推論成本低於 FY2027 基期的節省 "&TEXT(-Thesis!L{TBB["inc"]},"#,##0")," − 增量推論成本 "&TEXT(Thesis!L{TBB["inc"]},"#,##0"))', "@"), "）；另有 Salesforce 競爭流失 US$M ", (f"Thesis!L{TBB['lsf']}", "#,##0"), "（非 AI）。"))
     f_(RD, "A4", tf("核心問題：CRM 席位的流失（業務代表減少＋轉往 Salesforce）對比 R&D 與品質訂閱的成長：FY2033 情境 B 商業訂閱（含侵蝕）US$M ", (f"Thesis!L{TBB['com']}", "#,##0"), "、R&D 與品質 ", (f"Thesis!L{TBB['rd']}", "#,##0"),
                     "；FY2026 實績分別為 ", ("h_subcom_26", "#,##0"), "、", ("h_subrd_26", "#,##0"), "。AI 淨效果情境 A／B／C 為 US$M ", (f"Thesis!L{TB['A']['net']}", "#,##0"), "／", (f"Thesis!L{TB['B']['net']}", "#,##0"), "／", (f"Thesis!L{TB['C']['net']}", "#,##0"), "。"))
     f_(RD, "A5", tf("投資建議：", (f"Val!B{VR['rec']}", "@"), "——在『商業與 R&D 訂閱依年增收斂路徑、業務代表減少與 Salesforce 流失依情境、AI 代理加價依採用率情境、非 GAAP 利益率依增量利益率延伸、股票薪酬費用化（不加回）』的基準假設下；加權目標價 US$",
@@ -1076,7 +1084,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
                     (f"Val!B{VR['perel']}", "0.00"), " 倍（相對倍數係數 ", ("rel_mult", "0.00"), "，P/S 與 PSG 兩讀數的幾何平均，Derived）。"))
     f_(RD, "A7", tf("重點觀察 2：距評等界線 ", (f"Val!B{VR['bdist']}", "0.0"), " 個百分點（最近界線 ", (f"Val!C{VR['bdist']}", None), "）；", (f"Val!E{VR['bdist']}", "@"), "。"))
     f_(RD, "A8", tf("重點觀察 3：收支關卡（FY2027–FY2031 自由現金流減股利，情境 B）US$M ", (f"Val!B{VR['gatev']}", "#,##0"), "，", (f"IF(Val!B{VR['gatev']}<0,\"未通過\",\"通過\")", "@"),
-                    "；DCF 終值占 EV（情境 B）", (f"Val!C{VR['tvsh2']}", "0%"), "；現價要成立，FY2029 起現金流須為模型基準的 ", (f"RevDCF!B{RVA['evx']}", "0.00"), " 倍。"))
+                    "；DCF 終值占 EV（情境 B）", (f"Val!C{VR['tvsh2']}", "0%"), "；現價要成立，所需企業價值為情境 B 的 ", (f"RevDCF!B{RVA['evx']}", "0.00"), " 倍（RevDCF!B", str(RVA['evx']), "），換成 FY2029 起營收與營業利益等比例放大則為 ", (f"RevDCF!B{RVA['s1']}", "0.00"), " 倍（RevDCF!B", str(RVA['s1']), "）。"))
     f_(RD, "A9", tf("指引對照（Interested-party）：Q4 FY2027 總營收模型 US$M ", (f"Recon!B{RCA['q4rev']}", "#,##0"), " 對指引中點 ", (f"Recon!C{RCA['q4rev']}", "#,##0"), "（", (f"Recon!D{RCA['q4rev']}", "+0.0%;-0.0%"), "）；"
                     "FY2027 非 GAAP 營業利益率模型 ", (f"Recon!B{RCA['fy26ngoi']}", "0.0%"), " 對指引 ", (f"Recon!C{RCA['fy26ngoi']}", "0.0%"), "（指引只在 Recon 對照，不進基準）。"))
     f_(RD, "A10", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", bold=True)
@@ -1122,7 +1130,7 @@ def readme(wb, RD, build_id, VR, RVA, RCA, vw, SENS):
     f_(RD, "A45", tf("1. AI 為 Veeva 帶來增量還是侵蝕：FY2033 情境 A／B／C 的 AI 淨效果 US$M ", (f"Thesis!L{TB['A']['net']}", "#,##0"), "／", (f"Thesis!L{TB['B']['net']}", "#,##0"), "／", (f"Thesis!L{TB['C']['net']}", "#,##0"),
                     "（AI 加價營收減席位侵蝕與增量推論成本）；AI 加價營收在情境 B 占 FY2033 營收 ", (f"Thesis!L{TB['B']['aiRev']}/Thesis!L{TB['B']['rev']}", "0.0%"), "。"))
     f_(RD, "A46", tf("2. CRM 流失對比 R&D 成長：FY2026→FY2033 情境 B 商業訂閱年複合成長 ", (f"(Thesis!L{TBB['com']}/h_subcom_26)^(1/7)-1", "0.0%"), "、R&D 與品質 ", (f"(Thesis!L{TBB['rd']}/h_subrd_26)^(1/7)-1", "0.0%"), "；推論成本占非 GAAP 營業成本 ", (f"Thesis!L{TBB['share']}", "0.0%"), "。"))
-    f_(RD, "A47", tf("3. 現價隱含什麼：FY2029 起現金流須為情境 B 基準的 ", (f"RevDCF!B{RVA['evx']}", "0.00"), " 倍；或目標時點每股 TTM 營收的 P/S 為 ", (f"RevDCF!B{RVA['spe']}", "0.00"), " 倍（模型採用 ", (f"RevDCF!C{RVA['spe']}", "0.00"), "）。"))
+    f_(RD, "A47", tf("3. 現價隱含什麼：所需企業價值為情境 B 的 ", (f"RevDCF!B{RVA['evx']}", "0.00"), " 倍；換成 FY2029 起營收與營業利益等比例放大，須為情境 B 的 ", (f"RevDCF!B{RVA['s1']}", "0.00"), " 倍（與 FY2029 起營業利益無關的企業價值 US$M ", (f"RevDCF!B{RVA['E0']}", "#,##0"), " 不跟著放大，所以營收倍數略高於企業價值倍數）；或目標時點每股 TTM 營收的 P/S 為 ", (f"RevDCF!B{RVA['spe']}", "0.00"), " 倍（模型採用 ", (f"RevDCF!C{RVA['spe']}", "0.00"), "）。"))
     f_(RD, "A49", "未做先驗：本版未套用任何先驗；公開 repo，內容只含公司與市場事實。")
     f_(RD, "A50", "不適用：算力 MW、Tokenomics 自用 AI 讀法 2、Wattonomics（Veeva 不自建算力，運算基礎設施向 AWS 等第三方購買，大型語言模型亦由第三方提供）。")
     f_(RD, "A51", "不適用：三層協調（Coord 頁、C0、兩讀數）：非 Siliconomics 覆蓋。")
