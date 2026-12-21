@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.85",
-  "book": "20261221_AI算力地圖_資料_v0.6.85.xlsx",
+  "version": "v0.6.86",
+  "book": "20261221_AI算力地圖_資料_v0.6.86.xlsx",
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "ef627e57",
+  "cm_commit": "7045e97c",
   "built": "2026-12-19",
   "price_date": "上市公司一律用 2026-12-18 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04）、ABBN（2026-12-17）、ASML（2026-12-17）、BESI（2026-12-17） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-18",
@@ -597,7 +597,7 @@
    "pos_s": 75,
    "vc_s": 25,
    "score": 58.5,
-   "rank": 50,
+   "rank": 51,
    "obs": ""
   },
   {
@@ -757,7 +757,7 @@
    "pos_s": 75,
    "vc_s": 50,
    "score": 56.75,
-   "rank": 51,
+   "rank": 52,
    "obs": ""
   },
   {
@@ -773,7 +773,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 33.25,
-   "rank": 80,
+   "rank": 81,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -821,7 +821,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 53,
+   "rank": 54,
    "obs": ""
   },
   {
@@ -837,7 +837,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 53,
+   "rank": 54,
    "obs": ""
   },
   {
@@ -1013,7 +1013,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 62,
+   "rank": 63,
    "obs": ""
   },
   {
@@ -1029,7 +1029,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 62,
+   "rank": 63,
    "obs": ""
   },
   {
@@ -1045,7 +1045,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 62,
+   "rank": 63,
    "obs": ""
   },
   {
@@ -1061,7 +1061,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 45.5,
-   "rank": 73,
+   "rank": 74,
    "obs": ""
   },
   {
@@ -1125,7 +1125,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 55.75,
-   "rank": 52,
+   "rank": 53,
    "obs": ""
   },
   {
@@ -1141,7 +1141,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 66,
+   "rank": 67,
    "obs": ""
   },
   {
@@ -1157,7 +1157,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 76,
+   "rank": 77,
    "obs": ""
   },
   {
@@ -1173,7 +1173,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 81,
+   "rank": 82,
    "obs": ""
   },
   {
@@ -1189,7 +1189,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 66,
+   "rank": 67,
    "obs": ""
   },
   {
@@ -1205,7 +1205,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 76,
+   "rank": 77,
    "obs": ""
   },
   {
@@ -1221,7 +1221,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 76,
+   "rank": 77,
    "obs": ""
   },
   {
@@ -1238,6 +1238,22 @@
    "vc_s": 100,
    "score": 65.75,
    "rank": 36,
+   "obs": ""
+  },
+  {
+   "tk": "APH",
+   "name": "Amphenol",
+   "layer": "L3 IT 設備",
+   "seg": "網通",
+   "imp": 1,
+   "posn": 4,
+   "basis": "NVIDIA 機櫃 scale-up 銅互連主要供應商（專家講座，Interested-party）；IT datacom 占 2026 第三季營收約 48%、其中 AI 約四分之三（公司法說，Interested-party）；2026E AI 營收約 119.8 億美元、模型校準約占 AI 銅互連市場兩成（本專案個股模型 v0.1，Assumed）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 10 換算）",
+   "tag": "[判斷]",
+   "irr_s": 80,
+   "pos_s": 25,
+   "vc_s": 75,
+   "score": 59.5,
+   "rank": 50,
    "obs": ""
   },
   {
@@ -1317,7 +1333,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 58,
+   "rank": 59,
    "obs": ""
   },
   {
@@ -1333,7 +1349,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 58,
+   "rank": 59,
    "obs": ""
   },
   {
@@ -1349,7 +1365,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 70,
+   "rank": 71,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-17 收盤）"
   },
   {
@@ -1365,7 +1381,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 70,
+   "rank": 71,
    "obs": ""
   },
   {
@@ -1381,7 +1397,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 70,
+   "rank": 71,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -1413,7 +1429,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 49.75,
-   "rank": 65,
+   "rank": 66,
    "obs": ""
   },
   {
@@ -1429,7 +1445,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 74,
+   "rank": 75,
    "obs": ""
   },
   {
@@ -1445,7 +1461,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 74,
+   "rank": 75,
    "obs": ""
   },
   {
@@ -1461,7 +1477,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 27,
-   "rank": 83,
+   "rank": 84,
    "obs": ""
   },
   {
@@ -1493,7 +1509,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 66,
+   "rank": 67,
    "obs": ""
   },
   {
@@ -1509,7 +1525,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 66,
+   "rank": 67,
    "obs": ""
   },
   {
@@ -1525,7 +1541,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 81,
+   "rank": 82,
    "obs": ""
   },
   {
@@ -1573,7 +1589,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 55,
+   "rank": 56,
    "obs": ""
   },
   {
@@ -1589,7 +1605,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 55,
+   "rank": 56,
    "obs": ""
   },
   {
@@ -1605,7 +1621,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 76,
+   "rank": 77,
    "obs": ""
   },
   {
@@ -1621,7 +1637,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 58,
+   "rank": 59,
    "obs": ""
   },
   {
@@ -1653,7 +1669,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 55,
+   "rank": 56,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -1717,7 +1733,7 @@
    "pos_s": 100,
    "vc_s": 25,
    "score": 53.25,
-   "rank": 58,
+   "rank": 59,
    "obs": ""
   },
   {
@@ -4183,6 +4199,53 @@
    "recsrc": "上檔空間＝模型加權目標價 qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B56 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +14.1%（qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B58）、模型日投資建議 中立（qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B61）"
   },
   {
+   "tk": "APH",
+   "name": "Amphenol",
+   "layer": "L3 IT 設備",
+   "seg": "網通",
+   "method": "加權目標價（DCF 50%＋Comparable 50%）",
+   "ccy": "USD",
+   "price": 78.620003,
+   "price_date": "2026-12-18",
+   "price_src": "Yahoo Finance 日線收盤（APH；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
+   "price_n": "1",
+   "model_px": 78.62,
+   "model_date": "2026-12-18",
+   "move": 3.81582294650684e-08,
+   "flag": "",
+   "last": 78.620003,
+   "last_date": "2026-12-18",
+   "status": "新建模型 v0.1（2026-12-21）；2026 第三季 10-Q 已滾入；模型現價為 12-18 收盤（每週換價）",
+   "obs": "",
+   "mup": -0.3890991331751298,
+   "mtier": "放空",
+   "center": 48.0290261497713,
+   "bear": 25.7970263755302,
+   "cu": -0.389099156486024,
+   "bu": -0.671877061928754,
+   "tier": "放空",
+   "vtier": "放空",
+   "mfolder": "amphenol",
+   "mfile": "20261221_Amphenol個股模型_v0.1.html",
+   "gate": "通過（淨利）",
+   "gbasis": "淨利",
+   "glabel": "PL 頁各情境模型年度淨利（不含實績）",
+   "gseries": "18 個情境年度淨利（不含實績），全部為正",
+   "gsum": 169.4936177400712,
+   "gmin": 7.512045819246,
+   "gsrc": "[Derived] amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx PL!E89…PL!J179",
+   "alt": null,
+   "altlbl": "",
+   "pe28": "",
+   "note": "DCF 目標價 32.4（Val!B25）；Comparable 目標價（未調整，不進加權）63.7（Val!B36）、相對倍數調整後（進加權）63.7（Val!B43）；市場共識目標價 105.8（Val!B47，外部、僅供對照）；價格帶 C～A 情境 DCF 25.8～38.5",
+   "c1src": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx Val!B46",
+   "c2src": "",
+   "b1src": "amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx Val!D22",
+   "b2src": "",
+   "tier6": "−25%～−50%",
+   "recsrc": "上檔空間＝模型加權目標價 amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx Val!B46 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 -38.9%（amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx Val!B48）、模型日投資建議 放空（amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx Val!B51）"
+  },
+  {
    "tk": "ASML",
    "name": "ASML",
    "layer": "L2 半導體製造與設備",
@@ -6479,6 +6542,18 @@
    "imp": "2",
    "pos": "資料中心推論加速器新進者（AI200／AI250）：FY2026 非報導分部（含資料中心）營收 4.76 億美元、稅前虧損 6.07 億美元（10-K，Verified）；AI 加速器份額 <1%（本專案個股模型 v0.1 假設，Assumed）；主業手機 SoC 與授權，車用 FY2026 營收 60.04 億美元（10-K，Verified）",
    "tag": "[Verified]／[Assumed]",
+   "status": "有模型"
+  },
+  {
+   "seg": "網通",
+   "order": "10",
+   "name": "Amphenol",
+   "tk": "APH",
+   "listing": "美",
+   "role": "AI 機櫃銅背板與線纜匣、高速線、電源與光纖連接（連接器與互連系統）",
+   "imp": "1",
+   "pos": "NVIDIA 機櫃 scale-up 銅互連主要供應商（專家講座，Interested-party）；IT datacom 占 2026 第三季營收約 48%、其中 AI 約四分之三（公司法說，Interested-party）；2026E AI 營收約 119.8 億美元、模型校準約占 AI 銅互連市場兩成（本專案個股模型 v0.1，Assumed）",
+   "tag": "[Interested-party]／[Assumed]",
    "status": "有模型"
   },
   {
@@ -11121,6 +11196,91 @@
    },
    "missing": []
   },
+  "APH": {
+   "meta": {
+    "ticker": "APH",
+    "name": "Amphenol",
+    "name_full": "Amphenol Corporation（安費諾）",
+    "listing": "NYSE｜APH",
+    "hq": "美國康乃狄克州沃靈福德<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核；待核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1932<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核；待核\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "本專案未建立",
+    "fiscal_year_end": "12 月 31 日<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md（曆年制）\" aria-label=\"出處\">ⓘ</sup>",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "全球主要的連接器與互連系統廠，AI 機櫃裡的銅背板、線纜匣、高速線、電源與光纖連接都有供貨；在 AI 算力地圖屬「網通」次產業，但 2026 年約六成八營收來自國防、航太、工業、汽車、行動裝置與通訊網路等非 AI 市場<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 1；dist/20261221_Amphenol個股模型_v0.1.xlsx PL 頁\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>連接器與互連系統：把電訊號、電源或光訊號從一塊板子、一條線接到另一處的零件與組件；用在資料中心、車子、飛機、工廠與手機<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 方法\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI 資料中心：機櫃內 GPU 之間的銅背板與線纜匣（scale-up 互連，即同一機櫃內晶片互相直連的高速通道）、高速線、電源連接與光纖連接<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 1\" aria-label=\"出處\">ⓘ</sup>。</li><li>2026-01-09 以約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/inputs/in.csv ccs_px、ccs_26，Verified／Interested-party\">105 億</span>美元現金併入 CommScope 的 CCS（連接與纜線事業），補足光纖與建築佈線；公司預期 CCS 2026 年營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/inputs/in.csv ccs_px、ccs_26，Verified／Interested-party\">51 億</span>美元。</li><li>三個報導分部：Communications Solutions、Harsh Environment Solutions（嚴苛環境，國防與航太為主）、Interconnect and Sensor Systems（汽車與工業感測）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/facts_amphenol.csv，Verified：FY2025 10-K\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_amphenol.csv，Verified：SEC XBRL、第三季 8-K\">23.09B</span>；2026 前三季 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_amphenol.csv，Verified：SEC XBRL、第三季 8-K\">26.61B</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Communications Solutions</td><td>資料中心、通訊網路、行動裝置的連接器與線纜</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；占比＝12.056÷23.0947，換算\">52.2%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；占比＝12.056÷23.0947，換算\">12.06B</span>）</td><td>FY2025</td></tr><tr><td>Harsh Environment Solutions</td><td>國防、航太、工業用耐嚴苛環境連接器</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；換算\">25.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；換算\">5.88B</span>）</td><td>FY2025</td></tr><tr><td>Interconnect and Sensor Systems</td><td>汽車、工業的連接器與感測器</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；換算\">22.3%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv；換算\">5.16B</span>）</td><td>FY2025</td></tr></tbody></table></div><div class=\"ptbl\"><table><thead><tr><th>終端市場</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>IT datacom（含 AI）</td><td>約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_amphenol.csv m_it，Verified：10-K 第 1 項約略值\">36%</span></td><td>FY2025</td></tr><tr><td>工業</td><td>約 19%</td><td>FY2025</td></tr><tr><td>汽車</td><td>約 15%</td><td>FY2025</td></tr><tr><td>通訊網路</td><td>約 10%</td><td>FY2025</td></tr><tr><td>國防</td><td>約 9%</td><td>FY2025</td></tr><tr><td>行動裝置</td><td>約 6%</td><td>FY2025</td></tr><tr><td>商用航太</td><td>約 5%</td><td>FY2025</td></tr></tbody></table></div><ul><li>公司第三季法說：IT datacom 占第三季營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 2，Interested-party：公司法說\">48%</span>，其中 AI 約四分之三。</li><li>模型 2026E AI 營收約 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 方法、D6，Assumed\">11.98B</span>（占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 方法、D6，Assumed\">32%</span>；假設全年 AI 占 IT datacom 七成）。</li><li>調整後營業利益率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 1\">29%</span>（公司調整後口徑只排除併購費用與一次性稅務）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>AI 算力地圖：「網通」次產業，公司重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">4</span>（次產業內優先序 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">10</span> 換算，同滬電、Qualcomm 新增時的做法）。</li><li>NVIDIA 機櫃 scale-up 銅互連以 Amphenol 為主要供應商<sup class=\"sm\" tabindex=\"0\" data-src=\"Interested-party：專家講座 2026-12-18，轉寫品質差，可信度中；本專案：amphenol/README.md D5\" aria-label=\"出處\">ⓘ</sup>。</li><li>模型校準：2026 年約占 AI 銅互連市場兩成（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 方法，Assumed\">20.7%</span>），份額是模型推論，公司不揭露。</li><li>份額風險：NVIDIA 把下一代連接器 IO 規格收回並授權多家，基準情境假設 2029 年份額降到 2026 年的 <span class=\"sv\" tabindex=\"0\" data-src=\"Interested-party：專家講座；本專案：amphenol/README.md D5，Assumed\">0.85 倍</span>。</li><li>轉光風險：機櫃內 scale-up 改走光（CPO）會減少銅互連用量；網通模型已含 2029 年 scale-up 光學兩成<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/data/inputs/in.csv cpo*；markets/network 網通模型 v0.2.3\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>董事長暨執行長</td><td>R. Adam Norwitt</td><td>未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：公司 2026 第三季財報新聞稿，2026-10-28\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>資本配置：新 3 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：in.csv bb_r；外部新聞：公司財報新聞稿 2026-10-28\">40 億</span>美元買回（2027-01 起）；第三季宣布季股利由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：in.csv bb_r；外部新聞：公司財報新聞稿 2026-10-28\">0.125</span> 提高到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：in.csv bb_r；外部新聞：公司財報新聞稿 2026-10-28\">0.15 美元</span>（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：in.csv bb_r；外部新聞：公司財報新聞稿 2026-10-28\">20%</span>）。</li><li>以併購擴張：2026 年完成 CommScope CCS、Empire，另有 AdvancedPCB、Humanetics Sensors、Dexgreen 已簽約（合計約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：in.csv acq_27；外部新聞：公司財報新聞稿 2026-10-28\">16 億</span>美元）。</li><li>經營風格：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>TE Connectivity</td><td>連接器與感測器（汽車、工業、資料中心）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Corning</td><td>光纖與光連接（對 CCS）</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Credo</td><td>AI 主動銅纜（AEC）</td><td>個股模型 crdo/<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>嘉澤</td><td>AI 伺服器連接器與 CPU 插座</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Molex、鴻騰精密、貿聯</td><td>連接器、線纜組件</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 同業「缺」\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>規格授權多家（FIT 等）會讓 AI 機櫃連接器的競爭變多<sup class=\"sm\" tabindex=\"0\" data-src=\"Interested-party：專家講座；本專案：amphenol/README.md D5\" aria-label=\"出處\">ⓘ</sup>。</li><li>替代技術：共同封裝光學（CPO）與近封裝光學（NPO）；下一代機櫃預期「銅光並存」<sup class=\"sm\" tabindex=\"0\" data-src=\"Interested-party：專家講座；本專案：in.csv cpo27_A 說明\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報客戶集中度：本版未查（本專案模型未收錄）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>NVIDIA</td><td>AI 機櫃 scale-up 銅互連</td><td>專家講座<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：專家講座 2026-12-18，轉寫品質差\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，資料日 2026-11-30\">8.32%</span></td></tr><tr><td>2</td><td>Vanguard Capital Management</td><td>7.11%</td></tr><tr><td>3</td><td>Capital Research and Management</td><td>6.43%</td></tr><tr><td>4</td><td>State Street Investment Management</td><td>4.75%</td></tr><tr><td>5</td><td>FMR</td><td>4.51%</td></tr><tr><td>6</td><td>T. Rowe Price Group</td><td>2.92%</td></tr><tr><td>7</td><td>Vanguard Portfolio Management</td><td>2.92%</td></tr><tr><td>8</td><td>Geode Capital Management</td><td>2.54%</td></tr><tr><td>9</td><td>JP Morgan Asset Management</td><td>1.80%</td></tr><tr><td>10</td><td>Norges Bank Investment Management</td><td>1.55%</td></tr></tbody></table></div><ul><li>口徑：13F 機構持股彙總（二手），資料日 2026-11-30。</li></ul>",
+    "近期重大事件": "<ul><li>2026-10-28｜第三季營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">102.3 億</span>美元（年增約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">65%</span>），第四季營收指引 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">103</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">105 億</span>美元、調整後 EPS <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">0.81</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">0.83</span>、GAAP EPS <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">0.80</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g\">0.82</span>｜IT datacom（AI）是主要成長來源</li><li>2026-10-28｜股利提高 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿\">20%</span>、新 3 年 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿\">40 億</span>美元買回（2027-01-01 起）｜資本配置</li><li>2026-10-28｜宣布併購 AdvancedPCB、Humanetics Sensors、Dexgreen（預計 2026Q4／2027Q1 完成）｜2027 年併購營收增量約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿；本專案：in.csv acq_27\">0.64</span> 十億美元</li><li>2026-09-02｜股票一拆二｜每股數字口徑改變<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md\" aria-label=\"出處\">ⓘ</sup></li><li>2026-09｜完成併購 Empire Electronics（2026 年營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司財報新聞稿\">3.2 億</span>美元）｜汽車與工業</li></ul>",
+    "需要觀察的事項": "<ul><li>AI 銅互連份額｜NVIDIA 規格授權多家後的份額路徑是模型承重假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md D5\" aria-label=\"出處\">ⓘ</sup>｜NVIDIA 下一代機櫃（Rubin 世代）供應商名單。</li><li>scale-up 轉光時點｜轉光折減直接乘在銅營收上<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：in.csv cpo*\" aria-label=\"出處\">ⓘ</sup>｜CPO 良率與導入時程。</li><li>AI IT 資本支出 2028–2029｜Siliconomics v0.24 的 2029 年比 2028 年少，是模型 2029 年 AI 營收下滑的主因<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 2\" aria-label=\"出處\">ⓘ</sup>｜Siliconomics 下一版。</li><li>2027 年拉貨時點｜專家講座說 VR200 拉貨延後<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 待判斷\" aria-label=\"出處\">ⓘ</sup>｜2027 年第一季財報。</li><li>非 AI 市場成長｜約六成八營收，決定 AI 放慢時營收撐不撐得住<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：amphenol/README.md 命題 2\" aria-label=\"出處\">ⓘ</sup>｜每季終端市場成長說法。</li></ul>",
+    "來源": "<ol><li><a href=\"https://www.ariva.de/news/amphenol-reports-record-third-quarter-2026-results-and-12184992\" target=\"_blank\" rel=\"noopener\">Amphenol Reports Record Third Quarter 2026 Results（ariva.de 轉載新聞稿）</a>（2026-10-28）</li><li><a href=\"https://simplywall.st/stocks/us/tech/nyse-aph/amphenol/ownership\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Amphenol ownership</a>（資料日 2026-11-30）</li><li>本專案：`amphenol/README.md`、`amphenol/data/inputs/in.csv`、`amphenol/data/facts_amphenol.csv`、`amphenol/dist/20261221_Amphenol個股模型_v0.1.xlsx`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核；待核",
+     "本專案：amphenol/README.md（曆年制）",
+     "本專案：amphenol/README.md 命題 1；dist/20261221_Amphenol個股模型_v0.1.xlsx PL 頁"
+    ],
+    "公司在做什麼": [
+     "本專案：amphenol/README.md 方法",
+     "本專案：amphenol/README.md 命題 1",
+     "本專案：data/inputs/in.csv ccs_px、ccs_26，Verified／Interested-party",
+     "本專案：data/facts_amphenol.csv，Verified：FY2025 10-K"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_amphenol.csv，Verified：SEC XBRL、第三季 8-K",
+     "本專案：facts_amphenol.csv；占比＝12.056÷23.0947，換算",
+     "本專案：facts_amphenol.csv；換算",
+     "本專案：facts_amphenol.csv m_it，Verified：10-K 第 1 項約略值",
+     "本專案：amphenol/README.md 命題 2，Interested-party：公司法說",
+     "本專案：amphenol/README.md 方法、D6，Assumed",
+     "本專案：amphenol/README.md 命題 1"
+    ],
+    "市場定位與產業位置": [
+     "本專案：markets/invest_map/data/inputs/judgement.csv，判斷",
+     "Interested-party：專家講座 2026-12-18，轉寫品質差，可信度中；本專案：amphenol/README.md D5",
+     "本專案：amphenol/README.md 方法，Assumed",
+     "Interested-party：專家講座；本專案：amphenol/README.md D5，Assumed",
+     "本專案：amphenol/data/inputs/in.csv cpo*；markets/network 網通模型 v0.2.3"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：公司 2026 第三季財報新聞稿，2026-10-28",
+     "本專案：in.csv bb_r；外部新聞：公司財報新聞稿 2026-10-28",
+     "本專案：in.csv acq_27；外部新聞：公司財報新聞稿 2026-10-28"
+    ],
+    "同業與競爭態勢": [
+     "本專案：amphenol 模型同業名單",
+     "本專案：amphenol/README.md 同業「缺」",
+     "Interested-party：專家講座；本專案：amphenol/README.md D5",
+     "Interested-party：專家講座；本專案：in.csv cpo27_A 說明"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核：專家講座 2026-12-18，轉寫品質差"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：Simply Wall St，資料日 2026-11-30"
+    ],
+    "近期重大事件": [
+     "外部新聞：公司財報新聞稿；本專案：in.csv q4_rev、q4_eps、q4_eps_g",
+     "外部新聞：公司財報新聞稿",
+     "外部新聞：公司財報新聞稿；本專案：in.csv acq_27",
+     "本專案：amphenol/README.md"
+    ],
+    "需要觀察的事項": [
+     "本專案：amphenol/README.md D5",
+     "本專案：in.csv cpo*",
+     "本專案：amphenol/README.md 命題 2",
+     "本專案：amphenol/README.md 待判斷"
+    ]
+   },
+   "missing": []
+  },
   "ARM": {
    "meta": {
     "ticker": "ARM",
@@ -15009,6 +15169,22 @@
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
     "page": "stocks/qualcomm.html"
+   }
+  },
+  "APH": {
+   "folder": "amphenol",
+   "file": "20261221_Amphenol個股模型_v0.1.html",
+   "title": "Amphenol個股模型",
+   "date": "2026-12-21",
+   "ver": "v0.1",
+   "xlsx": "20261221_Amphenol個股模型_v0.1.xlsx",
+   "read": {
+    "name": "Amphenol",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/amphenol.html"
    }
   },
   "ASML": {

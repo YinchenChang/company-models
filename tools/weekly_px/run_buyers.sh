@@ -1,5 +1,5 @@
 #!/bin/bash
-# 每週換價：算力買賣方的上市個股（2026-12-17 接入：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜；2026-12-18 加 SpaceX、Tesla；2026-12-21 加 Qualcomm）。
+# 每週換價：算力買賣方的上市個股（2026-12-17 接入：Alphabet、Amazon、Microsoft、Nebius、CoreWeave、智譜；2026-12-18 加 SpaceX、Tesla；2026-12-21 加 Qualcomm、Amphenol）。
 # 這幾家的建置流程和硬體供應鏈不同（各自的 make 腳本：建置 → 重算 → 核對 → HTML；敏感度與反向 DCF 是另跑的整本重算快照），
 # 不在 ai-semis-build 的 cascade 清單裡，所以另用本腳本：
 #   1. 快照重跑（不設 WEEKLY_PX_STRICT：敏感度案例會改輸入，換價清單對不上的格依設計略過）
@@ -16,7 +16,7 @@ cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
 W=${1:?需要工作資料夾}; shift
 mkdir -p "$W/log"
-ALL="alphabet amazon microsoft nebius coreweave zhipu spacex tesla qualcomm"
+ALL="alphabet amazon microsoft nebius coreweave zhipu spacex tesla qualcomm amphenol"
 LIST=${*:-$ALL}
 
 snap() {
@@ -33,6 +33,8 @@ snap() {
     tesla)     true ;;   # Tesla（2026-12-18 接入）：Sens 快照在 build_tesla.py 內整本重算
     # Qualcomm（2026-12-21 接入）：敏感度是整本重算快照（純程式），隨現價重跑；現價與同業 P/E 在 model_qualcomm.py 讀最新收盤換算
     qualcomm)  python3 qualcomm/sens_qualcomm.py qualcomm/data/sens_v01.json ;;
+    # Amphenol（2026-12-21 接入）：同 Qualcomm（純程式；現價與同業 P/E 在 model_amphenol.py 讀最新收盤換算）
+    amphenol)  python3 amphenol/sens_amphenol.py amphenol/data/sens_v01.json ;;
   esac
 }
 build() {
@@ -46,6 +48,7 @@ build() {
     spacex)    bash spacex/make_v02.sh ;;
     tesla)     bash physical_ai/tesla/make_tesla.sh ;;
     qualcomm)  bash qualcomm/make_v01.sh ;;
+    amphenol)  bash amphenol/make_v01.sh ;;
   esac
 }
 folder() { case $1 in tesla) echo physical_ai/tesla ;; *) echo "$1" ;; esac; }
