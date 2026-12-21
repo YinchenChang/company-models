@@ -36,14 +36,6 @@
    "need_px_formula": true
   },
   {
-   "sheet": "README",
-   "cell": "A63",
-   "kind": "date",
-   "anchor": "2026-11-20",
-   "symbol": "FN",
-   "need_px_formula": true
-  },
-  {
    "sheet": "Val",
    "cell": "A64",
    "kind": "date",

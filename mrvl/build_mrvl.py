@@ -1127,6 +1127,7 @@ def _g867(wb):
             _c.value = _c.value.replace('下一個檢驗點是 Q3 FY27 財報（約 2026-11-30～12 月初）的資料中心營收與光互連成長。', '下一個檢驗點是 Q4 FY27 財報（依往年節奏約 2027-03 上旬）的資料中心營收與光互連成長。'); n += 1
     return n
 print("g867:", _g867(wb))
+import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "mrvl")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 

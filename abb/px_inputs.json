@@ -92,6 +92,46 @@
      "anchor_close": 166.240005
     }
    ]
+  },
+  {
+   "sheet": "README",
+   "cell": "A1",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A51",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D53",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ETN"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D54",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SU.PA"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D55",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NVT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "D56",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "VRT"
   }
  ]
 }
