@@ -1,0 +1,43 @@
+{
+ "company": "Publicis Groupe",
+ "ticker": "PUB",
+ "fiscal_year_end": "12 月 31 日（FY2026＝2026-01-01～2026-12-31）",
+ "model_sheet": "PL",
+ "note": "Publicis 以淨營收（營收扣代墊）管理整個集團，對外揭露淨營收的地區別（北美、歐洲、亞太、中東與非洲、拉丁美洲）與三大業務占比（Connected Media、Intelligent Creativity、Technology；2026 第三季 62%／25%／13%），未把各業務列為報告分部的金額與利益率。本模型以單一報告分部處理：三大業務（按第三季占比分配）＋LiveRamp（2026-11 併入）＋代墊（零毛利）為子列，合計等於合併營收（PL 頁核對列）。FY2024–FY2025 業務別金額未揭露，子列不回填。金額 EUR M。",
+ "official_segments": [
+  {
+   "name": "營收合計（單一報告分部）",
+   "label": "營收合計（單一報告分部）",
+   "period": "2026 上半年",
+   "value": 8734,
+   "unit": "EUR M",
+   "source": "Publicis 2026 上半年業績新聞稿（2026-07）損益表：營收 8,734＝淨營收 7,229＋代墊 1,505",
+   "date": "2026-07"
+  }
+ ],
+ "consolidated": {
+  "period": "2026 上半年",
+  "value": 8734,
+  "unit": "EUR M",
+  "source": "Publicis 2026 上半年業績新聞稿 損益表",
+  "check": "營收 8,734＝淨營收 7,229＋代墊 1,505（差 0）；前九月地區別淨營收合計 6,782＋2,648＋961＋296＋351＝11,038（差 0）"
+ },
+ "sublines": [
+  {
+   "parent": "營收合計（單一報告分部）",
+   "labels": [
+    "Connected Media",
+    "Intelligent Creativity",
+    "Technology",
+    "LiveRamp",
+    "代墊（pass-through）"
+   ]
+  }
+ ],
+ "check_labels": [
+  "檢查：業務營收合計 − 合併營收",
+  "檢查：業務營收合計 − 公司揭露合併營收（歷史年度）",
+  "檢查：營收 − 營業成本 − 營業費用 − 營業利益",
+  "檢查：三情境業務合計 − 淨營收"
+ ]
+}
