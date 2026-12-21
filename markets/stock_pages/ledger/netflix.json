@@ -10,7 +10,7 @@
   "page": "Netflix",
   "fig": "橫幅",
   "label": "加權目標價",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Val!B8"
  },
  {
@@ -24,7 +24,7 @@
   "page": "Netflix",
   "fig": "估值",
   "label": "同業比較目標價（情境加權）",
-  "value": 136.430543665186,
+  "value": 103.672592885789,
   "source": "Val!B7"
  },
  {
@@ -38,14 +38,14 @@
   "page": "Netflix",
   "fig": "橫幅",
   "label": "模型估值評等",
-  "value": "強力買進",
+  "value": "買進",
   "source": "Val!B14"
  },
  {
   "page": "Netflix",
   "fig": "橫幅",
   "label": "模型投資建議",
-  "value": "強力買進",
+  "value": "買進",
   "source": "Val!B17"
  },
  {
@@ -80,7 +80,7 @@
   "page": "Netflix",
   "fig": "橫幅",
   "label": "上檔空間（最新收盤）",
-  "value": 0.5668093162333367,
+  "value": 0.3006143643448447,
   "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
  },
  {
@@ -94,21 +94,21 @@
   "page": "Netflix",
   "fig": "表2",
   "label": "情境目標價 樂觀（A）",
-  "value": 100.184641712365,
+  "value": 83.591285364584,
   "source": "Val!B96"
  },
  {
   "page": "Netflix",
   "fig": "表2",
   "label": "情境目標價 基準（B）",
-  "value": 96.7742806530464,
+  "value": 80.3648096456389,
   "source": "Val!B97"
  },
  {
   "page": "Netflix",
   "fig": "表2",
   "label": "情境目標價 保守（C）",
-  "value": 91.8899058928909,
+  "value": 75.7863026966911,
   "source": "Val!B98"
  },
  {
@@ -122,7 +122,7 @@
   "page": "Netflix",
   "fig": "資料狀態",
   "label": "模型失效條件（模型原文）",
-  "value": "失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 76,645 百萬美元）通過；敏感度 102 案中收支關卡不通過 0 案。估值評等（強力買進）的推翻條件見重判觸發點與 Recon 頁反解。",
+  "value": "失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B 76,645 百萬美元）通過；敏感度 105 案中收支關卡不通過 0 案。估值評等（買進）的推翻條件見重判觸發點與 Recon 頁反解。",
   "source": "README!A52"
  },
  {
@@ -598,147 +598,147 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 97.3905797511162,
+  "value": 80.8460867381161,
   "source": "Sens!D4"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：低",
-  "value": 0.0102151816166747,
+  "value": 0.0102376314079742,
   "source": "Sens!E4"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": 94.5499668690111,
+  "value": 78.4829954836019,
   "source": "Sens!D5"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：評價日股數（流通股＋選擇權庫藏股法增量＋RSU；低＝流通股、高＝流通股＋全部選擇權＋RSU）：高",
-  "value": -0.0192499911539555,
+  "value": -0.0192911164644421,
   "source": "Sens!E5"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：Q4'26 各地區營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": 95.6222157685589,
+  "value": 79.3640170799712,
   "source": "Sens!D6"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 各地區營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：低",
-  "value": -0.00812774381172687,
+  "value": -0.00828203480513434,
   "source": "Sens!E6"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：Q4'26 各地區營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": 97.1893211799762,
+  "value": 80.6895712361535,
   "source": "Sens!D7"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 各地區營收相對『Q3'26 x (Q4'25 ÷ Q3'25)』的調整：高",
-  "value": 0.0081275622132817,
+  "value": 0.00828184286754019,
   "source": "Sens!E7"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：UCAN：低",
-  "value": 96.2975975508903,
+  "value": 79.9403540743189,
   "source": "Sens!D8"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：UCAN：低",
-  "value": -0.00112212857006699,
+  "value": -0.00108023514414834,
   "source": "Sens!E8"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：UCAN：高",
-  "value": 96.5139012790386,
+  "value": 80.1132073323521,
   "source": "Sens!D9"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：UCAN：高",
-  "value": 0.00112155157409188,
+  "value": 0.00107970695103643,
   "source": "Sens!E9"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：EMEA：低",
-  "value": 96.3811908195333,
+  "value": 80.0072873687137,
   "source": "Sens!D10"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：EMEA：低",
-  "value": -0.000255030445382665,
+  "value": -0.000243849172731125,
   "source": "Sens!E10"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：EMEA：高",
-  "value": 96.4338722662386,
+  "value": 80.0491012667083,
   "source": "Sens!D11"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：EMEA：高",
-  "value": 0.000291424842050914,
+  "value": 0.000278649503139716,
   "source": "Sens!E11"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：LATAM：低",
-  "value": 96.4036052360552,
+  "value": 80.0256122202616,
   "source": "Sens!D12"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：LATAM：低",
-  "value": -2.25296848843648e-05,
+  "value": -1.48652432599983e-05,
   "source": "Sens!E12"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：廣告營收地區占比：LATAM：高",
-  "value": 96.4079491052124,
+  "value": 80.027991369078,
   "source": "Sens!D13"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：廣告營收地區占比：LATAM：高",
-  "value": 2.25284981634211e-05,
+  "value": 1.48641569126529e-05,
   "source": "Sens!E13"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：UCAN：低",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Sens!D14"
  },
  {
@@ -752,7 +752,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：UCAN：高",
-  "value": 96.4057772278372,
+  "value": 80.0268018381382,
   "source": "Sens!D15"
  },
  {
@@ -766,7 +766,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：EMEA：低",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Sens!D16"
  },
  {
@@ -780,7 +780,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：EMEA：高",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Sens!D17"
  },
  {
@@ -794,7 +794,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：LATAM：低",
-  "value": 96.4057772278372,
+  "value": 80.0268018381382,
   "source": "Sens!D18"
  },
  {
@@ -808,7 +808,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：LATAM：高",
-  "value": 96.4057772278372,
+  "value": 80.0268018381382,
   "source": "Sens!D19"
  },
  {
@@ -822,7 +822,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：APAC：低",
-  "value": 96.4057772278372,
+  "value": 80.0268018381382,
   "source": "Sens!D20"
  },
  {
@@ -836,7 +836,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2025：APAC：高",
-  "value": 96.4057772278372,
+  "value": 80.0268018381382,
   "source": "Sens!D21"
  },
  {
@@ -850,819 +850,819 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：UCAN：低",
-  "value": 94.6195872522553,
+  "value": 78.645003366684,
   "source": "Sens!D22"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：UCAN：低",
-  "value": -0.0185278312871286,
+  "value": -0.0172666961532347,
   "source": "Sens!E22"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：UCAN：高",
-  "value": 98.1384341268864,
+  "value": 81.3674408002803,
   "source": "Sens!D23"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：UCAN：高",
-  "value": 0.0179725421947941,
+  "value": 0.0167523745963711,
   "source": "Sens!E23"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：EMEA：低",
-  "value": 94.3916929335015,
+  "value": 78.467046709557,
   "source": "Sens!D24"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：EMEA：低",
-  "value": -0.020891738568486,
+  "value": -0.0194904093723002,
   "source": "Sens!E24"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：EMEA：高",
-  "value": 98.3390226511686,
+  "value": 81.5242878895991,
   "source": "Sens!D25"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：EMEA：高",
-  "value": 0.0200532113211698,
+  "value": 0.018712306590605,
   "source": "Sens!E25"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：LATAM：低",
-  "value": 95.6272361703694,
+  "value": 79.4233173749544,
   "source": "Sens!D26"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：LATAM：低",
-  "value": -0.00807566807565729,
+  "value": -0.00754102937169054,
   "source": "Sens!E26"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：LATAM：高",
-  "value": 97.1585270363791,
+  "value": 80.6103467583895,
   "source": "Sens!D27"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：LATAM：高",
-  "value": 0.00780814003255159,
+  "value": 0.00729186855962971,
   "source": "Sens!E27"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：APAC：低",
-  "value": 95.4398427672864,
+  "value": 79.2784517635925,
   "source": "Sens!D28"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：APAC：低",
-  "value": -0.0100194665540425,
+  "value": -0.00935124305053903,
   "source": "Sens!E28"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2026：APAC：高",
-  "value": 97.3303618606948,
+  "value": 80.7431942730529,
   "source": "Sens!D29"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2026：APAC：高",
-  "value": 0.0095905521374775,
+  "value": 0.00895190634212284,
   "source": "Sens!E29"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：UCAN（情境侵蝕前）：低",
-  "value": 94.7238485851416,
+  "value": 78.6522855279248,
   "source": "Sens!D30"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：UCAN（情境侵蝕前）：低",
-  "value": -0.0174463470038798,
+  "value": -0.0171756996236528,
   "source": "Sens!E30"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：UCAN（情境侵蝕前）：高",
-  "value": 98.0893526339266,
+  "value": 81.4056144853107,
   "source": "Sens!D31"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：UCAN（情境侵蝕前）：高",
-  "value": 0.0174634285880046,
+  "value": 0.0172293858495212,
   "source": "Sens!E31"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：UCAN（FY2027 起線性；情境侵蝕前）：低",
-  "value": 96.3097097371346,
+  "value": 79.9307343474357,
   "source": "Sens!D32"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：UCAN（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.000996491013972589,
+  "value": -0.00120044145831111,
   "source": "Sens!E32"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：UCAN（FY2027 起線性；情境侵蝕前）：高",
-  "value": 96.6005150073353,
+  "value": 80.2215396176364,
   "source": "Sens!D33"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：UCAN（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.00201998039015749,
+  "value": 0.0024334069964711,
   "source": "Sens!E33"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：EMEA（情境侵蝕前）：低",
-  "value": 93.7637698539977,
+  "value": 77.8630613638238,
   "source": "Sens!D34"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：EMEA（情境侵蝕前）：低",
-  "value": -0.0274050731170974,
+  "value": -0.0270376976789704,
   "source": "Sens!E34"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：EMEA（情境侵蝕前）：高",
-  "value": 98.1746620560089,
+  "value": 81.4804256890446,
   "source": "Sens!D35"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：EMEA（情境侵蝕前）：高",
-  "value": 0.0183483280674279,
+  "value": 0.018164212707718,
   "source": "Sens!E35"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：EMEA（FY2027 起線性；情境侵蝕前）：低",
-  "value": 96.167840536381,
+  "value": 79.7888651466821,
   "source": "Sens!D36"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：EMEA（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.00246807502929902,
+  "value": -0.00297321254868343,
   "source": "Sens!E36"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：EMEA（FY2027 起線性；情境侵蝕前）：高",
-  "value": 96.6500818599326,
+  "value": 80.2711064702336,
   "source": "Sens!D37"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：EMEA（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.00253412854623902,
+  "value": 0.00305278514802421,
   "source": "Sens!E37"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：LATAM（情境侵蝕前）：低",
-  "value": 95.3736504124798,
+  "value": 79.1789146750965,
   "source": "Sens!D38"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：LATAM（情境侵蝕前）：低",
-  "value": -0.0107060680909001,
+  "value": -0.0105950399561974,
   "source": "Sens!E38"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：LATAM（情境侵蝕前）：高",
-  "value": 97.1008095405063,
+  "value": 80.5995403140997,
   "source": "Sens!D39"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：LATAM（情境侵蝕前）：高",
-  "value": 0.00720944670179402,
+  "value": 0.00715683324593996,
   "source": "Sens!E39"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：LATAM（FY2027 起線性；情境侵蝕前）：低",
-  "value": 96.3085396904121,
+  "value": 79.9295643007132,
   "source": "Sens!D40"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：LATAM（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.00100862770075771,
+  "value": -0.00121506214407685,
   "source": "Sens!E40"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：LATAM（FY2027 起線性；情境侵蝕前）：高",
-  "value": 96.5056140450955,
+  "value": 80.1266386553966,
   "source": "Sens!D41"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：LATAM（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.0010355895686871,
+  "value": 0.00124754226040769,
   "source": "Sens!E41"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：APAC（情境侵蝕前）：低",
-  "value": 95.0912109756376,
+  "value": 78.9499380196231,
   "source": "Sens!D42"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：APAC（情境侵蝕前）：低",
-  "value": -0.0136357621918534,
+  "value": -0.0134562895652535,
   "source": "Sens!E42"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2027：APAC（情境侵蝕前）：高",
-  "value": 97.4047481717879,
+  "value": 80.8485415578457,
   "source": "Sens!D43"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2027：APAC（情境侵蝕前）：高",
-  "value": 0.0103621481271796,
+  "value": 0.0102683063777744,
   "source": "Sens!E43"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：APAC（FY2027 起線性；情境侵蝕前）：低",
-  "value": 96.2855960656849,
+  "value": 79.906620675986,
   "source": "Sens!D44"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：APAC（FY2027 起線性；情境侵蝕前）：低",
-  "value": -0.00124661784395197,
+  "value": -0.00150176140232783,
   "source": "Sens!E44"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：付費會員年增 FY2032：APAC（FY2027 起線性；情境侵蝕前）：高",
-  "value": 96.5301780601246,
+  "value": 80.1512026704257,
   "source": "Sens!D45"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：付費會員年增 FY2032：APAC（FY2027 起線性；情境侵蝕前）：高",
-  "value": 0.00129038773260892,
+  "value": 0.00155448961385529,
   "source": "Sens!E45"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：UCAN（情境侵蝕前）：低",
-  "value": 90.0756157106598,
+  "value": 74.8837945661332,
   "source": "Sens!D46"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：UCAN（情境侵蝕前）：低",
-  "value": -0.0656616408186536,
+  "value": -0.0642660602932411,
   "source": "Sens!E46"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：UCAN（情境侵蝕前）：高",
-  "value": 100.638752486751,
+  "value": 83.4903543503495,
   "source": "Sens!D47"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：UCAN（情境侵蝕前）：高",
-  "value": 0.0439079003420093,
+  "value": 0.0432799066394858,
   "source": "Sens!E47"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：EMEA（情境侵蝕前）：低",
-  "value": 91.2966613261633,
+  "value": 75.8602746521469,
   "source": "Sens!D48"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：EMEA（情境侵蝕前）：低",
-  "value": -0.0529959515766304,
+  "value": -0.0520641471393365,
   "source": "Sens!E48"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：EMEA（情境侵蝕前）：高",
-  "value": 99.8444978032931,
+  "value": 82.8510172393636,
   "source": "Sens!D49"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：EMEA（情境侵蝕前）：高",
-  "value": 0.0356692376155958,
+  "value": 0.035290869263245,
   "source": "Sens!E49"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：LATAM（情境侵蝕前）：低",
-  "value": 94.4356770911605,
+  "value": 78.414760352432,
   "source": "Sens!D50"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：LATAM（情境侵蝕前）：低",
-  "value": -0.0204354987151933,
+  "value": -0.0201437699455586,
   "source": "Sens!E50"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：LATAM（情境侵蝕前）：高",
-  "value": 98.4272027923857,
+  "value": 81.6937567627244,
   "source": "Sens!D51"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：LATAM（情境侵蝕前）：高",
-  "value": 0.020967888260174,
+  "value": 0.0208299580427782,
   "source": "Sens!E51"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：APAC（情境侵蝕前）：低",
-  "value": 94.4325196739663,
+  "value": 78.4151289198931,
   "source": "Sens!D52"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：APAC（情境侵蝕前）：低",
-  "value": -0.0204682500428107,
+  "value": -0.0201391643952599,
   "source": "Sens!E52"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：APAC（情境侵蝕前）：高",
-  "value": 97.7492503275572,
+  "value": 81.1312669800398,
   "source": "Sens!D53"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：訂閱 ARM 年增（FY2027 起，美元、固定匯率）：APAC（情境侵蝕前）：高",
-  "value": 0.0139356077856723,
+  "value": 0.0138011905578261,
   "source": "Sens!E53"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：FY2026 內容攤銷年增（公司指引約 10%）：低",
-  "value": 96.4483793922582,
+  "value": 80.0694040025593,
   "source": "Sens!D54"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 內容攤銷年增（公司指引約 10%）：低",
-  "value": 0.00044190468295624,
+  "value": 0.000532348706214769,
   "source": "Sens!E54"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：FY2026 內容攤銷年增（公司指引約 10%）：高",
-  "value": 96.3631750634162,
+  "value": 79.9841996737172,
   "source": "Sens!D55"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：FY2026 內容攤銷年增（公司指引約 10%）：高",
-  "value": -0.000441904682955907,
+  "value": -0.000532348706214991,
   "source": "Sens!E55"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收（營收成本 − 內容攤銷；Q1'26–Q3'26）：低",
-  "value": 97.189936188419,
+  "value": 80.81096079872,
   "source": "Sens!D56"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收（營收成本 − 內容攤銷；Q1'26–Q3'26）：低",
-  "value": 0.00813394158659819,
+  "value": 0.00979870421621731,
   "source": "Sens!E56"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：其他營收成本占營收（營收成本 − 內容攤銷；Q1'26–Q3'26）：高",
-  "value": 95.6216182672554,
+  "value": 79.2426428775565,
   "source": "Sens!D57"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：其他營收成本占營收（營收成本 − 內容攤銷；Q1'26–Q3'26）：高",
-  "value": -0.00813394158659764,
+  "value": -0.00979870421621731,
   "source": "Sens!E57"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：Q4'26 營業費用相對上列規則的調整：低",
-  "value": 96.4667835331741,
+  "value": 80.0878081434752,
   "source": "Sens!D58"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 營業費用相對上列規則的調整：低",
-  "value": 0.000632807567048088,
+  "value": 0.000762323420850031,
   "source": "Sens!E58"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：Q4'26 營業費用相對上列規則的調整：高",
-  "value": 96.3447709225002,
+  "value": 79.9657955328013,
   "source": "Sens!D59"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：Q4'26 營業費用相對上列規則的調整：高",
-  "value": -0.000632807567048532,
+  "value": -0.000762323420850364,
   "source": "Sens!E59"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容攤銷占營收 FY2027（AI 節省前的基準強度）：低",
-  "value": 96.7828255995375,
+  "value": 80.4038502098386,
   "source": "Sens!D60"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容攤銷占營收 FY2027（AI 節省前的基準強度）：低",
-  "value": 0.00391105577427431,
+  "value": 0.00471152617672965,
   "source": "Sens!E60"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容攤銷占營收 FY2027（AI 節省前的基準強度）：高",
-  "value": 96.0287288561368,
+  "value": 79.6497534664379,
   "source": "Sens!D61"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容攤銷占營收 FY2027（AI 節省前的基準強度）：高",
-  "value": -0.00391105577427475,
+  "value": -0.00471152617672976,
   "source": "Sens!E61"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容攤銷占營收 FY2032（AI 節省前；FY2027 起線性）：低",
-  "value": 98.1509824201631,
+  "value": 81.7720070304642,
   "source": "Sens!D62"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容攤銷占營收 FY2032（AI 節省前；FY2027 起線性）：低",
-  "value": 0.0181027034116581,
+  "value": 0.0218077588038041,
   "source": "Sens!E62"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容攤銷占營收 FY2032（AI 節省前；FY2027 起線性）：高",
-  "value": 94.6605720355113,
+  "value": 78.2815966458123,
   "source": "Sens!D63"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容攤銷占營收 FY2032（AI 節省前；FY2027 起線性）：高",
-  "value": -0.0181027034116578,
+  "value": -0.0218077588038043,
   "source": "Sens!E63"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：GenAI 可節省的內容成本比例 FY2027：低",
-  "value": 96.3834451345392,
+  "value": 80.0044697448403,
   "source": "Sens!D64"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 可節省的內容成本比例 FY2027：低",
-  "value": -0.000231646836321819,
+  "value": -0.00027905767549119,
   "source": "Sens!E64"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：GenAI 可節省的內容成本比例 FY2027：高",
-  "value": 96.4504414144332,
+  "value": 80.0714660247342,
   "source": "Sens!D65"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 可節省的內容成本比例 FY2027：高",
-  "value": 0.000463293672644305,
+  "value": 0.000558115350983046,
   "source": "Sens!E65"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：GenAI 可節省的內容成本比例 FY2032（FY2027 起線性）：低",
-  "value": 95.9421763815889,
+  "value": 79.56320099189,
   "source": "Sens!D66"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 可節省的內容成本比例 FY2032（FY2027 起線性）：低",
-  "value": -0.00480884921608637,
+  "value": -0.00579306976662552,
   "source": "Sens!E66"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：GenAI 可節省的內容成本比例 FY2032（FY2027 起線性）：高",
-  "value": 97.068064151049,
+  "value": 80.6890887613501,
   "source": "Sens!D67"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：GenAI 可節省的內容成本比例 FY2032（FY2027 起線性）：高",
-  "value": 0.00686978459440901,
+  "value": 0.00827581395232291,
   "source": "Sens!E67"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收 FY2032（由 FY2026E 線性）：低",
-  "value": 97.3381642600303,
+  "value": 80.9591888703313,
   "source": "Sens!D68"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收 FY2032（由 FY2026E 線性）：低",
-  "value": 0.009671485039632,
+  "value": 0.0116509345716314,
   "source": "Sens!E68"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：營業費用占營收 FY2032（由 FY2026E 線性）：高",
-  "value": 94.8517988408487,
+  "value": 78.4728234511498,
   "source": "Sens!D69"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：營業費用占營收 FY2032（由 FY2026E 線性）：高",
-  "value": -0.0161191417327193,
+  "value": -0.0194182242860527,
   "source": "Sens!E69"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2026E（公司指引約 1.1 倍）：低",
-  "value": 96.5290992827401,
+  "value": 80.1501238930412,
   "source": "Sens!D70"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2026E（公司指引約 1.1 倍）：低",
-  "value": 0.00127919776645213,
+  "value": 0.00154100941272617,
   "source": "Sens!E70"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2026E（公司指引約 1.1 倍）：高",
-  "value": 96.2824551729342,
+  "value": 79.9034797832353,
   "source": "Sens!D71"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2026E（公司指引約 1.1 倍）：高",
-  "value": -0.00127919776645258,
+  "value": -0.00154100941272639,
   "source": "Sens!E71"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2027：低",
-  "value": 96.7437441260336,
+  "value": 80.3647687363347,
   "source": "Sens!D72"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2027：低",
-  "value": 0.003505670592725,
+  "value": 0.00422317136801253,
   "source": "Sens!E72"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2027：高",
-  "value": 96.0678103296407,
+  "value": 79.6888349399418,
   "source": "Sens!D73"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2027：高",
-  "value": -0.00350567059272555,
+  "value": -0.00422317136801276,
   "source": "Sens!E73"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2032（FY2027 起線性）：低",
-  "value": 96.6380011691543,
+  "value": 80.2590257794554,
   "source": "Sens!D74"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2032（FY2027 起線性）：低",
-  "value": 0.00240881768701784,
+  "value": 0.00290182708771547,
   "source": "Sens!E74"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：內容現金支出 ÷ 內容攤銷 FY2032（FY2027 起線性）：高",
-  "value": 96.17355328652,
+  "value": 79.7945778968211,
   "source": "Sens!D75"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：內容現金支出 ÷ 內容攤銷 FY2032（FY2027 起線性）：高",
-  "value": -0.00240881768701839,
+  "value": -0.00290182708771558,
   "source": "Sens!E75"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起）：低",
-  "value": 96.645268692885,
+  "value": 80.2662933031861,
   "source": "Sens!D76"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起）：低",
-  "value": 0.00248420241954816,
+  "value": 0.00299264070969918,
   "source": "Sens!E76"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：資本支出占營收（FY2027 起）：高",
-  "value": 96.0465400302654,
+  "value": 79.6675646405665,
   "source": "Sens!D77"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出占營收（FY2027 起）：高",
-  "value": -0.0037263036293228,
+  "value": -0.00448896106454877,
   "source": "Sens!E77"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：資本支出 Q4'26（含不動產交易）：低",
-  "value": 96.4740452985671,
+  "value": 80.0950699088682,
   "source": "Sens!D78"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 Q4'26（含不動產交易）：低",
-  "value": 0.000708132569364528,
+  "value": 0.000853065087719207,
   "source": "Sens!E78"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：資本支出 Q4'26（含不動產交易）：高",
-  "value": 96.3375091571072,
+  "value": 79.9585337674083,
   "source": "Sens!D79"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：資本支出 Q4'26（含不動產交易）：高",
-  "value": -0.000708132569364972,
+  "value": -0.000853065087719429,
   "source": "Sens!E79"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：現金收益率（EPS 用）：低",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Sens!D80"
  },
  {
@@ -1676,7 +1676,7 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：現金收益率（EPS 用）：高",
-  "value": 96.4057772278372,
+  "value": 80.0268018381383,
   "source": "Sens!D81"
  },
  {
@@ -1690,337 +1690,379 @@
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：稅率：低",
-  "value": 97.2720682407377,
+  "value": 80.8930928510388,
   "source": "Sens!D82"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：低",
-  "value": 0.00898588277394619,
+  "value": 0.0108250110338373,
   "source": "Sens!E82"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：稅率：高",
-  "value": 94.3209509691808,
+  "value": 77.9419755794819,
   "source": "Sens!D83"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：稅率：高",
-  "value": -0.0216255323965625,
+  "value": -0.0260516003485071,
   "source": "Sens!E83"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：低",
-  "value": 96.4976816907212,
+  "value": 80.1187063010223,
   "source": "Sens!D84"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：低",
-  "value": 0.000953308666002739,
+  "value": 0.00114842103861568,
   "source": "Sens!E84"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：營運資金增加占營收增量：高",
-  "value": 96.3138727649531,
+  "value": 79.9348973752542,
   "source": "Sens!D85"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：營運資金增加占營收增量：高",
-  "value": -0.000953308666003183,
+  "value": -0.0011484210386159,
   "source": "Sens!E85"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 100.432816583037,
+  "value": 84.0538411933378,
   "source": "Sens!D86"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：低",
-  "value": 0.0417717637987882,
+  "value": 0.050321133204156,
   "source": "Sens!E86"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": 93.2791247517885,
+  "value": 76.9001493620896,
   "source": "Sens!D87"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：β（Blume 調整＝0.67 x 原始＋0.33；低／高＝∓0.30）：高",
-  "value": -0.0324322106616018,
+  "value": -0.0390700665806013,
   "source": "Sens!E87"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：低",
-  "value": 100.110754667995,
+  "value": 83.7317792782956,
   "source": "Sens!D88"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：低",
-  "value": 0.0384310727706887,
+  "value": 0.0462967075411937,
   "source": "Sens!E88"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：股權風險溢酬：高",
-  "value": 93.4719326854202,
+  "value": 77.0929572957213,
   "source": "Sens!D89"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：股權風險溢酬：高",
-  "value": -0.0304322482197658,
+  "value": -0.0366607745783835,
   "source": "Sens!E89"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：低",
-  "value": 96.4736959810584,
+  "value": 80.0947205913595,
   "source": "Sens!D90"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：低",
-  "value": 0.000704509160905475,
+  "value": 0.000848700081238052,
   "source": "Sens!E90"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：負債成本相對無風險利率的利差：高",
-  "value": 96.2708146070175,
+  "value": 79.8918392173186,
   "source": "Sens!D91"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：負債成本相對無風險利率的利差：高",
-  "value": -0.00139994328867576,
+  "value": -0.0016864677547983,
   "source": "Sens!E91"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：低",
-  "value": 96.2362184803272,
+  "value": 79.8572430906282,
   "source": "Sens!D92"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：低",
-  "value": -0.00175880276458185,
+  "value": -0.00211877450573372,
   "source": "Sens!E92"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：永續成長率（美元名目）：高",
-  "value": 96.5753359753472,
+  "value": 80.1963605856483,
   "source": "Sens!D93"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：永續成長率（美元名目）：高",
-  "value": 0.00175880276458229,
+  "value": 0.00211877450573383,
   "source": "Sens!E93"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
-  "label": "敏感度：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比用模型情境 ",
-  "value": 69.4707883162253,
+  "label": "敏感度：同業中位前瞻營收年增（FY2027E＝曆年 2027；非曆年者依與 2027 年重疊月數加權：Dis",
+  "value": 93.2034308392969,
   "source": "Sens!D94"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比用模型情境 ",
-  "value": -0.279391854784346,
+  "label": "敏感度相對基準：同業中位前瞻營收年增（FY2027E＝曆年 2027；非曆年者依與 2027 年重疊月數加權：Dis",
+  "value": 0.164652700076777,
   "source": "Sens!E94"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
-  "label": "敏感度：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比用模型情境 ",
-  "value": 266.913572517213,
+  "label": "敏感度：同業中位前瞻營收年增（FY2027E＝曆年 2027；非曆年者依與 2027 年重疊月數加權：Dis",
+  "value": 70.9174864919097,
   "source": "Sens!D95"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比用模型情境 ",
-  "value": 1.76864706859229,
+  "label": "敏感度相對基準：同業中位前瞻營收年增（FY2027E＝曆年 2027；非曆年者依與 2027 年重疊月數加權：Dis",
+  "value": -0.1138283067297,
   "source": "Sens!E95"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
-  "label": "敏感度：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
-  "value": 95.5188240058104,
+  "label": "敏感度：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比＝模型情境 ",
+  "value": 69.4707883162253,
   "source": "Sens!D96"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
-  "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
-  "value": -0.00920020819842182,
+  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比＝模型情境 ",
+  "value": -0.131905977490685,
   "source": "Sens!E96"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
-  "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
-  "value": 96.4057772278372,
+  "label": "敏感度：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比＝模型情境 ",
+  "value": 266.913572517213,
   "source": "Sens!D97"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業倍數相對調整：相對倍數（歷史 PS 讀數與前瞻 PSG 讀數幾何平均；PSG 成長比＝模型情境 ",
+  "value": 2.33530225357588,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
+  "value": 79.3528124379231,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝2026-12-18 現價中位（低案：資料庫最近一季中位）：低",
+  "value": -0.00842204592379381,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖1",
+  "label": "敏感度：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
+  "value": 80.0268018381383,
+  "source": "Sens!D99"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數",
   "value": 0.0,
-  "source": "Sens!E97"
+  "source": "Sens!E99"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：低",
-  "value": 112.415683802777,
-  "source": "Sens!D98"
+  "value": 89.4851182571984,
+  "source": "Sens!D100"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：低",
-  "value": 0.166067916626027,
-  "source": "Sens!E98"
+  "value": 0.118189359087353,
+  "source": "Sens!E100"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：加權目標價：DCF 權重：高",
-  "value": 80.3958706528975,
-  "source": "Sens!D99"
+  "value": 70.5684854190781,
+  "source": "Sens!D101"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：加權目標價：DCF 權重：高",
-  "value": -0.166067916626026,
-  "source": "Sens!E99"
+  "value": -0.118189359087353,
+  "source": "Sens!E101"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：相對倍數改用資料庫 geo_base（PSG 成長比用 TTM；方法規格原讀法）：高",
   "value": 109.779379458205,
-  "source": "Sens!D100"
+  "source": "Sens!D102"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數改用資料庫 geo_base（PSG 成長比用 TTM；方法規格原讀法）：高",
-  "value": 0.138722000018337,
-  "source": "Sens!E100"
+  "value": 0.371782664515872,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖1",
+  "label": "敏感度：同業成長改用 TTM 中位（2026-09-30；分子仍為前瞻 FY2027E，v0.1 初版口徑不",
+  "value": 96.4057772278372,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "Netflix",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業成長改用 TTM 中位（2026-09-30；分子仍為前瞻 FY2027E，v0.1 初版口徑不",
+  "value": 0.204668623679689,
+  "source": "Sens!E103"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PS 讀數（歷史相對中位）：低",
   "value": 87.3043847558885,
-  "source": "Sens!D101"
+  "source": "Sens!D104"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PS 讀數（歷史相對中位）：低",
-  "value": -0.0944071271832518,
-  "source": "Sens!E101"
+  "value": 0.0909393197102872,
+  "source": "Sens!E104"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
   "value": 140.799328278445,
-  "source": "Sens!D102"
+  "source": "Sens!D105"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數只用 PSG 讀數（資料庫 TTM 成長比）：高",
-  "value": 0.460486418212177,
-  "source": "Sens!E102"
+  "value": 0.759402163330541,
+  "source": "Sens!E105"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
   "value": 69.6174015794605,
-  "source": "Sens!D103"
+  "source": "Sens!D106"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：相對倍數＝1.00（G16 第 3 節第 5 條診斷案）：低",
-  "value": -0.277871061451715,
-  "source": "Sens!E103"
+  "value": -0.130073925479763,
+  "source": "Sens!E106"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：侵蝕組合案：情境 B 的會員與 ARM 侵蝕改用情境 C 值（erm_B＝era_B＝0.015）：",
-  "value": 89.6346957246478,
-  "source": "Sens!D104"
+  "value": 74.603532315734,
+  "source": "Sens!D107"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：侵蝕組合案：情境 B 的會員與 ARM 侵蝕改用情境 C 值（erm_B＝era_B＝0.015）：",
-  "value": -0.0702352255009281,
-  "source": "Sens!E104"
+  "value": -0.0677681651376414,
+  "source": "Sens!E107"
  },
  {
   "page": "Netflix",
   "fig": "圖1",
   "label": "敏感度：AI 組合案：情境 B 留存比例改用 A 值且 FY2032 節省潛力取高值（kp_B＝0.60、a",
-  "value": 97.5369548097592,
-  "source": "Sens!D105"
+  "value": 81.1579794200602,
+  "source": "Sens!D108"
  },
  {
   "page": "Netflix",
   "fig": "圖3",
   "label": "敏感度相對基準：AI 組合案：情境 B 留存比例改用 A 值且 FY2032 節省潛力取高值（kp_B＝0.60、a",
-  "value": 0.0117335040953894,
-  "source": "Sens!E105"
+  "value": 0.0141349842295317,
+  "source": "Sens!E108"
  },
  {
   "page": "Netflix",
@@ -2068,7 +2110,7 @@
   "page": "Netflix",
   "fig": "表4",
   "label": "RevDCF：Comparable：現價 ÷ 模型每股價值",
-  "value": 0.450160572810219,
+  "value": 0.592400073882485,
   "source": "RevDCF!B11"
  },
  {
@@ -2082,7 +2124,7 @@
   "page": "Netflix",
   "fig": "表4",
   "label": "RevDCF：Comparable 主腿：模型 P/S（同業中位 x 相對倍數）",
-  "value": 10.0934221548453,
+  "value": 7.66991919677214,
   "source": "RevDCF!B13"
  },
  {
@@ -2700,111 +2742,6 @@
   "label": "付費會員合計（2025 年底；mg25 推得） 說明",
   "value": "公司稱「超過 325M」：模型合計應大於 325",
   "source": "Recon!F11"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "UCAN 模型",
-  "value": 18.4199994059943,
-  "source": "Recon!C14"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "UCAN 對照",
-  "value": 17.26,
-  "source": "Recon!D14"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "UCAN 說明",
-  "value": "兩年累計（美元計價；含匯率）；ARM 依 Assumed 會員數推得",
-  "source": "Recon!F14"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "EMEA 模型",
-  "value": 11.6288624944463,
-  "source": "Recon!C15"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "EMEA 對照",
-  "value": 11.11,
-  "source": "Recon!D15"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "EMEA 說明",
-  "value": "兩年累計（美元計價；含匯率）；ARM 依 Assumed 會員數推得",
-  "source": "Recon!F15"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "LATAM 模型",
-  "value": 8.52872601444647,
-  "source": "Recon!C16"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "LATAM 對照",
-  "value": 8.0,
-  "source": "Recon!D16"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "LATAM 說明",
-  "value": "兩年累計（美元計價；含匯率）；ARM 依 Assumed 會員數推得",
-  "source": "Recon!F16"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "APAC 模型",
-  "value": 7.11923089078645,
-  "source": "Recon!C17"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "APAC 對照",
-  "value": 7.34,
-  "source": "Recon!D17"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "APAC 說明",
-  "value": "兩年累計（美元計價；含匯率）；ARM 依 Assumed 會員數推得",
-  "source": "Recon!F17"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "共識平均目標價（StockAnalysis 2026-12-11） 模型",
-  "value": 96.4057772278372,
-  "source": "Recon!C20"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "共識平均目標價（StockAnalysis 2026-12-11） 對照",
-  "value": 83.81,
-  "source": "Recon!D20"
- },
- {
-  "page": "Netflix",
-  "fig": "表8",
-  "label": "共識平均目標價（StockAnalysis 2026-12-11） 說明",
-  "value": "52 位分析師；中位 81.50、低 57、高 126",
-  "source": "Recon!F20"
  },
  {
   "page": "Netflix",
