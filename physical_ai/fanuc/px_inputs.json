@@ -73,6 +73,13 @@
    "symbol": "6141.T",
    "anchor": 2361.5,
    "anchor_close": 2361.5
+  },
+  {
+   "sheet": "Val",
+   "cell": "A25",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6954.T"
   }
  ]
 }
