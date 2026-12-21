@@ -1,0 +1,59 @@
+{
+ "company": "Dentsu Group（電通集團）",
+ "ticker": "4324.T",
+ "fiscal_year_end": "12 月 31 日（FY2026＝2026-01-01～2026-12-31）",
+ "model_sheet": "PL",
+ "note": "電通的報告分部（IFRS 8）為日本、Americas、EMEA、APAC 四個，以淨營收（net revenue）與調整後營業利益管理。PL 頁列四分部淨營收、其他與消除（集團減四分部）與營業成本（轉嫁），合計等於合併營收（PL 頁核對列）。FY2024 分部金額未回填。金額 JPY M。",
+ "official_segments": [
+  {
+   "name": "日本",
+   "label": "營收：日本",
+   "period": "FY2025",
+   "value": 495600,
+   "unit": "JPY M",
+   "source": "Integrated Report 2026 分部表（十億位）",
+   "date": "2026"
+  },
+  {
+   "name": "Americas",
+   "label": "營收：Americas",
+   "period": "FY2025",
+   "value": 315700,
+   "unit": "JPY M",
+   "source": "Integrated Report 2026 分部表（十億位）",
+   "date": "2026"
+  },
+  {
+   "name": "EMEA",
+   "label": "營收：EMEA",
+   "period": "FY2025",
+   "value": 271900,
+   "unit": "JPY M",
+   "source": "Integrated Report 2026 分部表（十億位）",
+   "date": "2026"
+  },
+  {
+   "name": "APAC",
+   "label": "營收：APAC",
+   "period": "FY2025",
+   "value": 107300,
+   "unit": "JPY M",
+   "source": "Integrated Report 2026 分部表（十億位）",
+   "date": "2026"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 1435245,
+  "unit": "JPY M",
+  "source": "FY2025 決算（預測與實績差異公告 2026-02-13）",
+  "check": "營收 1,435,245＝淨營收 1,197,530＋轉嫁成本 237,715；四分部淨營收合計 1,190,500，其他與消除 7,030"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部營收合計 − 合併營收",
+  "檢查：分部營收合計 − 公司揭露合併營收（歷史年度）",
+  "檢查：營收 − 營業成本 − 營業費用 − 營業利益",
+  "檢查：三情境分部合計 − 淨營收"
+ ]
+}
