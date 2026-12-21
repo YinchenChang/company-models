@@ -1,0 +1,689 @@
+{
+ "company": "Qualcomm",
+ "ticker": "QCOM",
+ "thesis": "@README!A3",
+ "question": "資料中心推論與車用能否抵銷手機與 Apple 數據機的流失",
+ "scenarios": [
+  {
+   "key": "A",
+   "name": "情境 A（樂觀：資料中心約達公司目標）"
+  },
+  {
+   "key": "B",
+   "name": "情境 B（基準）"
+  },
+  {
+   "key": "C",
+   "name": "情境 C（保守）"
+  }
+ ],
+ "wide_text": true,
+ "hero": {
+  "rec": "@Val!B61",
+  "tiles": [
+   [
+    "@Val!A56",
+    "@Val!B56|n2",
+    [
+     "上檔空間 ",
+     "@Val!B58|sp1"
+    ]
+   ],
+   [
+    "@Val!A36",
+    "@Val!B36|n2",
+    [
+     "上檔空間 ",
+     "@Val!B59|sp1"
+    ]
+   ]
+  ],
+  "note": [
+   "@README!A1"
+  ]
+ },
+ "sections": [
+  {
+   "id": "thesis",
+   "title": "命題與核心問題",
+   "blocks": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      "@README!A3",
+      "@README!A4",
+      "@README!A5"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "重點觀察"
+    },
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      "@README!A7",
+      "@README!A8",
+      "@README!A9",
+      "@README!A10",
+      "@README!A11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drivers",
+   "title": "驅動因子：資料中心份額、Apple 流失、車用與 IoT",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A2"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "情境 B 推導（十億美元除另註）",
+     "head": [
+      "項目",
+      "@PL!E4",
+      "@PL!F4",
+      "@PL!G4",
+      "@PL!H4",
+      "@PL!I4",
+      "@PL!J4"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "88-100",
+      "cols": [
+       "A",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "90": {
+        "E": "p2",
+        "F": "p2",
+        "G": "p2",
+        "H": "p2",
+        "I": "p2",
+        "J": "p2"
+       },
+       "100": {
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pl",
+   "title": "三情境損益與標準損益表",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@PL!A1"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "三情境摘要（營收、分部、毛利率、營業利益率、EPS）",
+     "head": [
+      "項目",
+      "@PL!C4",
+      "@PL!D4",
+      "@PL!E4",
+      "@PL!F4",
+      "@PL!G4",
+      "@PL!H4",
+      "@PL!I4",
+      "@PL!J4"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "5-42",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "13": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "14": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "26": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "27": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "39": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "40": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       }
+      }
+     }
+    },
+    {
+     "type": "pl",
+     "years": "@PL!C4:J4",
+     "metrics": [
+      {
+       "name": "營收（十億美元）",
+       "fmt": "n1",
+       "rows": {
+        "A": "@PL!C6:J6",
+        "B": "@PL!C19:J19",
+        "C": "@PL!C32:J32"
+       },
+       "chart": true
+      },
+      {
+       "name": "non-GAAP EPS（美元）",
+       "fmt": "n2",
+       "rows": {
+        "A": "@PL!C16:J16",
+        "B": "@PL!C29:J29",
+        "C": "@PL!C42:J42"
+       },
+       "chart": true
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "標準損益表（US GAAP；情境 B）",
+     "head": [
+      "項目",
+      "@PL!C178",
+      "@PL!D178",
+      "@PL!E178",
+      "@PL!F178",
+      "@PL!G178",
+      "@PL!H178",
+      "@PL!I178",
+      "@PL!J178"
+     ],
+     "rowgen": {
+      "sheet": "PL",
+      "rows": "179-191",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G",
+       "H",
+       "I",
+       "J"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "182": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       },
+       "185": {
+        "C": "p1",
+        "D": "p1",
+        "E": "p1",
+        "F": "p1",
+        "G": "p1",
+        "H": "p1",
+        "I": "p1",
+        "J": "p1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "valuation",
+   "title": "估值",
+   "blocks": [
+    {
+     "type": "bars",
+     "title": "目標價與現價（美元；豎線＝現價）",
+     "fmt": "n2",
+     "items": [
+      {
+       "label": "@Val!A25",
+       "value": "@Val!B25",
+       "series": 1
+      },
+      {
+       "label": "@Val!A52",
+       "value": "@Val!B52",
+       "series": 2
+      },
+      {
+       "label": "@Val!A56",
+       "value": "@Val!B56",
+       "series": 0
+      }
+     ],
+     "ref": {
+      "label": "@Val!A62",
+      "value": "@Val!B62"
+     }
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Val!A1"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Val!A2"
+     ]
+    },
+    {
+     "type": "kv",
+     "items": [
+      [
+       "@Val!A8",
+       "@Val!B8|p2"
+      ],
+      [
+       "@Val!A9",
+       "@Val!B9|p2"
+      ],
+      [
+       "@Val!A11",
+       "@Val!B11|p2"
+      ],
+      [
+       "@Val!A13",
+       "@Val!B13|p2"
+      ],
+      [
+       "@Val!A12",
+       "@Val!B12|p2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "DCF 彙總（三情境）",
+     "head": [
+      "項目",
+      "情境 A",
+      "情境 B",
+      "情境 C"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "14-23",
+      "cols": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "n2"
+      ],
+      "row_fmt": {
+       "23": {
+        "B": "p1",
+        "C": "p1",
+        "D": "p1"
+       },
+       "20": {
+        "B": "n3",
+        "C": "n3",
+        "D": "n3"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "caption": "Comparable 與結論",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rowgen": {
+      "sheet": "Val",
+      "rows": "34-36,47-52,56-60",
+      "cols": [
+       "A",
+       "B"
+      ],
+      "fmts": [
+       "",
+       "n2"
+      ],
+      "row_fmt": {
+       "58": {
+        "B": "sp1"
+       },
+       "59": {
+        "B": "sp1"
+       },
+       "50": {
+        "B": "n3"
+       },
+       "51": {
+        "B": "n3"
+       },
+       "48": {
+        "B": "n0"
+       }
+      }
+     }
+    },
+    {
+     "type": "table",
+     "caption": "反向 DCF（情境 B）",
+     "head": [
+      "項目",
+      "數值"
+     ],
+     "rowgen": {
+      "sheet": "RevDCF",
+      "rows": "5-13",
+      "cols": [
+       "A",
+       "B"
+      ],
+      "fmts": [
+       "",
+       "n2"
+      ],
+      "row_fmt": {
+       "7": {
+        "B": "p2"
+       },
+       "8": {
+        "B": "p2"
+       },
+       "10": {
+        "B": "p1"
+       },
+       "11": {
+        "B": "p1"
+       },
+       "12": {
+        "B": "n3"
+       },
+       "13": {
+        "B": "n3"
+       },
+       "9": {
+        "B": "n3"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "recon",
+   "title": "對帳：公司目標與共識",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@Recon!A1"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "模型（情境 B）對公司目標與共識",
+     "head": [
+      "項目",
+      "對照值",
+      "模型",
+      "差距"
+     ],
+     "rowgen": {
+      "sheet": "Recon",
+      "rows": "4-11",
+      "cols": [
+       "A",
+       "B",
+       "E",
+       "F"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "n2",
+       "sp1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "title": "敏感度",
+   "blocks": [
+    {
+     "type": "note",
+     "parts": [
+      "@Sens!A1"
+     ]
+    },
+    {
+     "type": "note",
+     "parts": [
+      "@Sens!A2"
+     ]
+    },
+    {
+     "type": "table",
+     "caption": "加權目標價相對基準（依影響排序）",
+     "head": [
+      "項目",
+      "低案",
+      "高案"
+     ],
+     "rowgen": {
+      "sheet": "Sens",
+      "rows": "97-116",
+      "cols": [
+       "A",
+       "B",
+       "C"
+      ],
+      "fmts": [
+       "",
+       "sp1",
+       "sp1"
+      ]
+     }
+    },
+    {
+     "type": "table",
+     "collapse": true,
+     "summary": "展開：全部案例",
+     "head": [
+      "案例",
+      "加權目標價",
+      "相對基準",
+      "投資建議"
+     ],
+     "rowgen": {
+      "sheet": "Sens",
+      "rows": "5-91",
+      "cols": [
+       "A",
+       "C",
+       "D",
+       "G"
+      ],
+      "fmts": [
+       "",
+       "n2",
+       "sp1",
+       ""
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "title": "資料狀態",
+   "blocks": [
+    {
+     "type": "kv",
+     "items": [
+      [
+       "模型版本",
+       [
+        "$version",
+        "（",
+        "$date",
+        "）"
+       ]
+      ],
+      [
+       "來源 xlsx",
+       "$xlsx"
+      ],
+      [
+       "來源 xlsx 的雜湊指紋",
+       "$sha"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "items": [
+      "@Coord!A3",
+      "@Coord!A4",
+      "@Coord!A5",
+      "@Coord!A6"
+     ]
+    },
+    {
+     "type": "h3",
+     "text": "決策紀錄"
+    },
+    {
+     "type": "list",
+     "items": [
+      "@README!A13",
+      "@README!A14",
+      "@README!A15",
+      "@README!A16"
+     ]
+    }
+   ]
+  }
+ ]
+}

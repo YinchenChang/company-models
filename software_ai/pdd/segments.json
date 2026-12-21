@@ -1,0 +1,48 @@
+{
+ "company": "拼多多",
+ "ticker": "PDD",
+ "model_sheet": "Hist",
+ "note": "PDD Holdings 只有單一營運分部（20-F：chief operating decision maker 以合併數評估），營收只按收入類型揭露：線上行銷服務及其他、交易服務。本模型另把營收推估拆成國內主站（線上行銷服務＋交易服務 x (1 − Temu 占比)）與 Temu（交易服務 x Temu 占比）；Temu 占比 65% 與 Temu 實績利潤率 0% 為 Assumed（In 頁 temu_sh、m_temuH，有低／高區間），不是官方分部。合併數不受拆分影響。命題模組在國內主站內：營收＝基礎營收 x（1 − 第三方 AI 代理下單占比 λ x 流失比 k）＋ AI 增量；經營利潤＝利潤率路徑 x 營收 ＋ AI 淨效果。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "線上行銷服務及其他（收入類型）",
+   "label": "營收：線上行銷服務及其他",
+   "period": "FY2025",
+   "value": 217783.028,
+   "unit": "百萬人民幣",
+   "source": "PDD 4Q25 業績公告（6-K 附件 99.1）；data/facts_pdd.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926034813/tm269789d1_ex99-1.htm"
+  },
+  {
+   "name": "交易服務（收入類型）",
+   "label": "營收：交易服務",
+   "period": "FY2025",
+   "value": 214062.685,
+   "unit": "百萬人民幣",
+   "source": "PDD 4Q25 業績公告（6-K 附件 99.1）；data/facts_pdd.csv",
+   "url": "https://www.sec.gov/Archives/edgar/data/1737806/000110465926034813/tm269789d1_ex99-1.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 431845.713,
+  "operatingIncome": 94624.061,
+  "check": "線上行銷服務及其他 217,783.028＋交易服務 214,062.685＝431,845.713，與公司揭露合併營收相同，差 0（百萬人民幣）。推估拆分：PL 頁「檢查：分部合計 − 合併營收」三情境皆為 0（check_pdd.py 核對）。"
+ },
+ "estimated_split": {
+  "labels_in_PL": [
+   "國內主站營收（推估分部）",
+   "Temu 營收（推估分部）"
+  ],
+  "inputs": [
+   "temu_sh",
+   "m_temuH"
+  ],
+  "tag": "Assumed"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：線上行銷服務＋交易服務 − 營收",
+  "檢查：分部營收合計 − 營收（FY2025）"
+ ]
+}

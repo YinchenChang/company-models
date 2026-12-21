@@ -7,35 +7,38 @@ hq: 美國加州聖地牙哥 [外部・未經本專案檢核；待核]
 founded: 1985 [外部・未經本專案檢核；待核]
 employees: 本專案未建立
 fiscal_year_end: 9 月最後一個星期日 [外部・未經本專案檢核：FY2026 10-K 期末 2026-09-27]
-asof: 2026-11-17
+asof: 2026-12-21
 ---
 
 ## 一句話定位
-實體 AI 產業鏈「線 6 共用零組件」中的運算晶片供應商，主要是車用 SoC（智慧座艙與輔助駕駛平台，線 1b）與機器人用處理器（線 2b）；靠賣晶片與收手機專利授權金賺錢。運算晶片的規格、單價、份額以 AI供應鏈 專案為準，本專案只讀 [本專案：產業地位 v0.5「地位依據」；segments.csv CMP]。
+手機 SoC 與行動通訊專利授權的龍頭，正把業務延伸到車用、邊緣 AI 與資料中心推論加速器（AI200／AI250）；在 AI 算力地圖屬「運算」次產業的新進者，資料中心推論營收規模仍小 [本專案：qualcomm/README.md 命題；data/facts_qualcomm.csv]。整家公司模型在本圖（`qualcomm/`）；實體 AI 地圖的 QCOM 列（車用與機器人運算晶片）改讀這份模型。
 
 ## 公司在做什麼
-- SoC（系統單晶片）：把 CPU、GPU、AI 運算單元與通訊做在一顆晶片上；手機是最大市場 [外部・未經本專案檢核]。
-- 車用：數位座艙、輔助駕駛平台與車聯網晶片，賣給車廠與 Tier 1 [外部・未經本專案檢核]。
-- IoT 與機器人：工業、網通與機器人用處理器 [外部・未經本專案檢核：Zacks 2026-11-05]。
-- 授權（QTL）：向手機廠收行動通訊專利授權金 [外部・未經本專案檢核]。
-- 資料中心：新進的 AI 推論晶片業務 [外部・未經本專案檢核]。
+- SoC（系統單晶片）：把 CPU、GPU、AI 運算單元與通訊做在一顆晶片上；手機是最大市場（QCT 手機）[本專案：data/facts_qualcomm.csv，Verified：FY2026 10-K]。
+- 車用：數位座艙、輔助駕駛平台與車聯網晶片，賣給車廠與 Tier 1 [本專案：data/facts_qualcomm.csv]。
+- IoT 與機器人：工業、網通、機器人與消費性處理器 [本專案：data/facts_qualcomm.csv]。
+- 授權（QTL）：向手機廠收行動通訊專利授權金 [本專案：data/facts_qualcomm.csv]。
+- 資料中心：AI200／AI250 推論加速器，列在非報導分部；FY2026 仍虧損 [本專案：data/facts_qualcomm.csv；qualcomm/README.md]。
 
 ## 主要產品與營收占比
+FY2026（至 2026-09-27）合併營收 US$43.12B [本專案：data/facts_qualcomm.csv，Verified：SEC XBRL]。
+
 | 產品／部門 | 內容（白話） | 營收占比 | 期間 | 標記 |
 |---|---|---|---|---|
-| 手機晶片 | 手機 SoC、數據機 | 本專案未建立 | — | — |
-| 車用 | 座艙、輔助駕駛、車聯網晶片 | 本專案未建立 | — | — |
-| IoT | 工業、網通、機器人、消費 | 本專案未建立 | — | — |
-| 授權（QTL） | 通訊專利授權 | 本專案未建立 | — | — |
+| QCT 手機 | 手機 SoC、數據機 | 55.8%（US$24.07B） | FY2026 | [本專案：facts_qualcomm.csv；占比＝24.072÷43.12，換算] |
+| QCT IoT | 工業、網通、機器人、消費 | 16.5%（US$7.13B） | FY2026 | [本專案：facts_qualcomm.csv；換算] |
+| QCT 車用 | 座艙、輔助駕駛、車聯網 | 13.9%（US$6.00B） | FY2026 | [本專案：facts_qualcomm.csv；換算] |
+| QTL 授權 | 通訊專利授權 | 12.9%（US$5.56B） | FY2026 | [本專案：facts_qualcomm.csv；換算] |
+| 非報導分部 | 資料中心、QGOV、Modular | 1.1%（US$0.48B；稅前虧損 US$0.61B） | FY2026 | [本專案：facts_qualcomm.csv，Verified：10-K 附註 8；換算] |
 
-- 晶片數字權威在 AI供應鏈；本專案不自建 Qualcomm 的晶片量、價或份額 [本專案：segments.csv CMP「依據與標記」]。
+- 各分部加總與合併營收的差額為分部間抵銷與四捨五入。
+- 手機客戶 Apple 改用自研數據機是確定的逆風；車用與邊緣 AI 是成長線 [本專案：qualcomm/README.md 命題]。
 
 ## 市場定位與產業位置
-- 運算晶片次產業地位分數 77，排名 17；依據「車用 SoC；權威 AI供應鏈」[本專案：產業地位 v0.5「地位依據」；原標記 判斷]。
-- 運算在人形 BOM 約占 5–15% [本專案：segments.csv CMP；Analogy]；人形單位經濟的主控運算基準 4,000 美元／台（3,000–6,000），為 Goldman 等賣方估計，晶片細節只讀 AI供應鏈 [本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；Interested-party]。
-- 智慧車模型的城市 NOA 運算（SoC＋域控）放暫定區間 200–500 美元／車，待接 AI供應鏈 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25；Assumed]。
-- 零組件線不重複合計不含運算（AI供應鏈權威）[本專案：20261116_共用零組件單位經濟_v0.1.xlsx 說明!A13]。
-- 實體 AI 營收曝險判斷為「低」（手機仍是主體）[本專案：positions.csv「實體 AI 營收曝險」]。
+- AI 算力地圖：「運算」次產業，公司重要性 2、市場位置 4（次產業內優先序 10 換算，同 Arm、Cerebras）[本專案：markets/invest_map/data/inputs/judgement.csv，判斷]。
+- 資料中心推論是新進者：本專案模型假設 AI 加速器份額 <1%（Assumed），公司目標遠高於模型基準 [本專案：qualcomm/README.md]。
+- 實體 AI 地圖：運算晶片次產業（車用 SoC、機器人處理器），公司重要性 2、市場位置 2；FY2026 車用營收 US$6.00B [本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv]。
+- 實體 AI 單位經濟只讀運算晶片的數字：人形主控運算基準 4,000 美元／台（3,000–6,000，Interested-party）、智慧車城市 NOA 運算暫定 200–500 美元／車（Assumed）[本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25]。
 
 ## 管理層與經營風格
 | 職位 | 姓名 | 任職起 | 背景 |
@@ -49,7 +52,11 @@ asof: 2026-11-17
 ## 同業與競爭態勢
 | 同業 | 重疊領域 | 市占或規模 | 標記 |
 |---|---|---|---|
-| NVIDIA | 車用與機器人運算平台 | 權威 AI供應鏈，本專案未建立 | — |
+| 聯發科 | 手機 SoC、ASIC | 個股模型 mediatek/ | [本專案：qualcomm 模型同業名單] |
+| Arm | CPU 架構授權 | 個股模型 arm/ | [本專案：qualcomm 模型同業名單] |
+| Broadcom、AMD | 客製晶片、資料中心推論 | 個股模型 avgo/、amd/ | [本專案：qualcomm 模型同業名單] |
+| NXP | 車用、IoT | 本專案未建立 | [本專案：qualcomm 模型同業名單] |
+| NVIDIA | 車用與機器人運算平台、資料中心加速器 | 個股模型 nvidia/ | — |
 | Ambarella AMBA | 車用與機器人視覺 SoC | 本專案未建立 | — |
 | 地平線、Mobileye | 輔助駕駛 SoC | 本專案未建立 | [本專案：20261116_智慧車單位經濟_v0.1.xlsx 下游取數!A1] |
 
@@ -90,7 +97,9 @@ asof: 2026-11-17
 - 2026-11-04｜FY2027 Q1 營收指引 104–112 億美元｜手機需求受記憶體成本影響 [外部新聞：Zacks]
 
 ## 需要觀察的事項
-- 車用運算每車內容｜本專案智慧車模型的運算為暫定區間，需改讀 AI供應鏈 數字 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 說明!A10]｜AI供應鏈 專案交付時。
+- 資料中心推論份額｜模型假設份額 <1%，是目標價最敏感的營運輸入之一 [本專案：qualcomm/README.md]｜FY2027 Q1 財報（2027-02 前後）。
+- Apple 數據機流失速度｜手機營收的主要逆風 [本專案：qualcomm/README.md]｜同上。
+- 車用運算每車內容｜本專案智慧車模型的運算為暫定區間，可改讀 qualcomm/ 模型 [本專案：20261116_智慧車單位經濟_v0.1.xlsx 說明!A10]｜AI供應鏈 專案交付時。
 - 人形主控運算單價｜在人形單位經濟敏感度（依回本期擺幅）排第 22，擺幅約 0.23 年，小於滾柱絲杠、諧波等關節件 [本專案：20261116_人形機器人單位經濟_v0.1.xlsx 敏感度!A27:G27、A8:G8、A13:G13]｜各家人形 BOM 拆解。
 - 整車廠自研晶片｜壓縮外購 SoC 空間 [本專案：segments.csv ADAS]｜中國車廠新車發表。
 - 機器人營收是否單獨揭露｜目前併在 IoT [外部新聞：Zacks]｜FY2027 Q1 財報（2027-02 前後）。
@@ -100,6 +109,6 @@ asof: 2026-11-17
 2. [Qualcomm FY2026 Q4 non-handset gap（xenospectrum）](https://xenospectrum.com/en/qualcomm-fy2026-q4-nonhandset-gap/)（2026-11-05）
 3. [Qualcomm FY2026 10-K analysis（sec-api）](https://sec-api.io/insights/qualcomm-qcom-fy2026-and-q4-fy2026-earnings-sec-filing-analysis-apple-modem-exit-and-data-center-ramp)（2026-11-05）
 4. [Simply Wall St：Qualcomm ownership](https://simplywall.st/stocks/us/semiconductors/nasdaq-qcom/qualcomm/ownership)（頁面 2026-09-08）
-5. 本專案：`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
+5. 本專案：`qualcomm/README.md`、`qualcomm/data/facts_qualcomm.csv`、`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`
 6. [Qualcomm Form 8-K（Value Creation Awards）](https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm)（2026-11-24）
 7. [Qualcomm Form 8-K（優先債發行）](https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm)（2026-11-13）

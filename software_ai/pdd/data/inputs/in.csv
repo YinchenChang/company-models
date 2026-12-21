@@ -1,0 +1,84 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(@px_date@,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+fxh,=1/@fxu@,美元/人民幣,Derived,0.142,0.152,上一列的倒數；人民幣估值換成美元目標價,,1 人民幣折合美元（＝1 ÷ 美元兌人民幣）,,
+ads_r,4,股,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：one American depositary share representing four Class A ordinary shares,,每 ADS 代表的普通股數,,source
+sh_b,5631,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；公告損益表下方 Weighted-average number of ordinary shares（basic 5,631、diluted 5,897）",,加權平均普通股（基本，3Q26）,,source
+dil,=5897/5631-1,%,Derived,0.03,0.065,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm：稀釋 5,897 ÷ 基本 5,631；FY2025 為 5,929.6 ÷ 5,590.9＝6.1%",,稀釋係數（3Q26 稀釋 ÷ 基本加權股數 − 1；公司庫藏股法結果）,,source
+sh_out,=@sh_b@/@ads_r@,百萬 ADS,Derived,,,上列兩項,,流通 ADS 等值（基本股數 ÷ 每 ADS 股數）,,
+sh_val,=@sh_out@*(1+@dil@),百萬 ADS,Derived,,,流通 ADS x（1＋稀釋係數）,,評價日完全稀釋 ADS 等值,,
+cash_c,125518,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；簡明合併資產負債表,,現金及約當現金（2026-09-30）,,source
+st_inv,329862,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,短期投資,,source
+cash_like,=@cash_c@+@st_inv@,百萬人民幣,Derived,,,上列兩項相加；受限制現金依 DCF 規格 3a 排除,,"類現金合計（現金＋短期投資；不含受限制現金 82,197）",,
+rcash,82197,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,受限制現金（不計入類現金）,,source
+pay_m,111966,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,應付商家款,,source
+m_dep,18895,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,商家保證金,,source
+flt_in,0,旗標,Assumed,,1,"基準比照樣板（應付商家款列營運負債）；高案＝扣除 48,664 百萬",,商家浮存扣減旗標（1＝應付商家款＋商家保證金 − 受限制現金 視為類債，自類現金扣除；0＝視為營運負債）,,
+cash_hc,1.0,%,Assumed,0.5,1.0,DCF 規格 3a 預設全額（高案＝全額 100%，為上限、與基準同，不另列敏感度案）；公司 2023–2025 年未派息、未回購（20-F），市場可能不給全額價值；無折價實證,,類現金計入比例（現金不分配折價：公司未派息、未回購，資金留在集團）,,
+inv_v,115747,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；同上；公告文字：mainly included time deposits, held-to-maturity debt securities, and available-for-sale debt securities",,其他非流動資產（主要為長期定存、持有至到期與可供出售債券、權益法投資）,,source
+fv_hc,0.95,倍,Assumed,0.85,1.0,多為定存與債券，帳面接近可變現價值；權益法投資金額未拆出,,其他非流動資產估值係數（相對帳面）,,
+debt0,0,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm；資產負債表已無可轉債列（2025 年償還 5,228.7 百萬，20-F 現金流量表）；無其他有息負債",,有息負債（可轉債已於 2025 年償還，無借款）,,source
+lease,4780,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm,,"租賃負債（流動 2,365＋非流動 2,415）",,source
+lease_in,1,旗標,Assumed,0,,DCF 規格 3a 預設全額計入；低案＝不計,,租賃負債是否列入淨債務（0＝否；1＝是）,,
+nci_v,0,百萬人民幣,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926130116/tm2630261d1_ex99-1.htm：資產負債表無非控制性權益列；淨利全數歸屬普通股股東,,非控制性權益（2026-09-30）,,source
+temu_sh,0.65,%,Assumed,0.55,0.75,公司只有單一分部、不揭露 Temu 營收（20-F）。依據：交易服務 FY2023 94.1→FY2024 195.9 十億（Temu 擴張期，+108%）；華泰證券 Temu 2026E GMV 593.7 十億（Interested-party），以 25% 左右抽成約 150 十億，相當交易服務的 6–7 成；其餘為多多買菜與國內佣金,,交易服務中 Temu 的占比（FY2025–FY2026 實績拆分用）,,
+clc_g27,0.06,%,Assumed,0.02,0.1,線上行銷服務 FY2024 +28.9%、FY2025 +10.0%、9M26 +6.1%、3Q26 +12.1%（Hist、Q 頁）；共識 FY2026 營收 466 十億（Interested-party，只作參照）,,國內主站營收年增：FY2027,,
+clc_g32,0.03,%,Assumed,0.015,0.05,無證據；中國名目消費成長約中個位數、電商滲透已高,,國內主站營收年增：FY2032（FY2027 起線性）,,
+ni_g27,0.03,%,Assumed,-0.1,0.15,交易服務 3Q26 −11.7%（美國小額豁免取消、歐盟自 2026-07-01 每件 3 歐元關稅，背景資料見 README）；9M26 +6.2%,,Temu 營收年增：FY2027,,
+ni_g32,0.06,%,Assumed,0.0,0.1,無證據,,Temu 營收年增：FY2032（FY2027 起線性）,,
+m_temuH,0.0,%,Assumed,-0.06,0.06,公司未揭露；依據只有方向：全託管轉半託管與本地倉、美國小額豁免取消後投入（電話會議「strategic investment phase」，Interested-party）,,Temu 經營利潤率（FY2025–FY2026 實績拆分與 Q4 26E 用；不含股票薪酬）,,
+m_q4clc,0.36,%,Assumed,0.32,0.4,推估實績（Q 頁，Temu 利潤率 0% 下）：4Q25 35.8%、1Q26 約 30%、2Q26 約 38%、3Q26 約 42%；第四季有雙 11、雙 12 行銷費用,,國內主站 Q4 26E 經營利潤率（不含股票薪酬）,,
+mc27_A,0.38,%,Assumed,,,無證據；A＝商家扶持投入持平、廣告變現隨 AI 投放工具改善,,情境 A：國內主站經營利潤率 FY2027,,
+mc27_B,0.35,%,Assumed,,,同上；基準＝略低於 9M26 推估 37%：管理層稱仍在投資期、百億扶持延伸到研發生產與履約（Interested-party）,,情境 B：同上,,
+mc27_C,0.3,%,Assumed,,,同上；C＝抖音、淘寶加碼補貼，「no platform is pulling back」（3Q26 電話會議，Interested-party）,,情境 C：同上,,
+mcT_A,0.38,%,Assumed,,,推估 FY2025 35.0%、9M26 37.1%（Hist、Q 頁，Temu 利潤率 0% 下）,,情境 A：國內主站經營利潤率 FY2029 起（長期）,,
+mcT_B,0.33,%,Assumed,,,同上；基準＝長期競爭與商家讓利使利潤率較 9M26 低約 4 個百分點,,情境 B：同上,,
+mcT_C,0.25,%,Assumed,,,同上；C＝長期讓利戰（監管要求降低商家負擔、競爭補貼）,,情境 C：同上,,
+mc_adj,0.0,pt,Assumed,-0.05,0.05,首要承重變數的單一參數敏感度；基準 0,,國內主站長期利潤率平移（三情境 FY2027 起同加；敏感度與反解用）,,
+mn27_A,0.04,%,Assumed,,,無證據；A＝半託管與本地倉降低關稅影響、歐美以外市場擴張,,情境 A：Temu 經營利潤率 FY2027,,
+mn27_B,0.0,%,Assumed,,,同上；基準＝損益兩平,,情境 B：同上,,
+mn27_C,-0.06,%,Assumed,,,同上；C＝歐盟與美國再加徵、合規成本上升,,情境 C：同上,,
+mnT_A,0.08,%,Assumed,,,無證據；對照：跨境平台 Sea、MercadoLibre 的經營利潤率約一成上下（未逐家核對）,,情境 A：Temu 經營利潤率 FY2030 起,,
+mnT_B,0.03,%,Assumed,,,同上；基準,,情境 B：同上,,
+mnT_C,-0.04,%,Assumed,,,同上；C＝主要市場長期受限、持續虧損,,情境 C：同上,,
+s26,0.15,%,Assumed,0.05,0.3,公司未揭露 AI 投放工具的消耗（未找到）,,FY2026 經 AI 投放工具帶動的廣告消耗占比,,
+sai_A,0.5,%,Assumed,,,無證據,,情境 A：FY2032 AI 工具帶動廣告消耗占比,,
+sai_B,0.4,%,Assumed,,,同上；基準,,情境 B：同上,,
+sai_C,0.3,%,Assumed,,,同上,,情境 C：同上,,
+rai_A,1.08,倍,Assumed,,,無證據；R＞1＝AI 推薦與投放提高商家出價（增量）,,情境 A：AI 帶動消耗的單位營收相對值 R（相對非 AI）,,
+rai_B,1.03,倍,Assumed,,,同上；基準近 1,,情境 B：同上,,
+rai_C,1.0,倍,Assumed,,,同上；C＝AI 只改變買量方式、不增加預算,,情境 C：同上,,
+lam_A,0.03,%,Assumed,,,無證據；拼多多以推薦流量為主、搜尋占比較低,,情境 A：FY2032 經第三方 AI 代理下單的國內主站交易占比,,
+lam_B,0.08,%,Assumed,,,同上；基準,,情境 B：同上,,
+lam_C,0.18,%,Assumed,,,同上；C＝代理比價成為主要入口，壓縮廣告位,,情境 C：同上,,
+kl,0.4,%,Assumed,0.2,0.6,線上行銷服務約占國內主站營收 74%（mk）：代理下單不經廣告位，流失比高於樣板美團的 0.30；無證據,,代理下單交易的營收流失比（相對經 App 下單）,,
+sav_A,0.01,%,Assumed,,,客服、審核與商家工具 AI 化的節省未揭露,,情境 A：FY2032 自用 AI 降低的成本占國內主站營收,,
+sav_B,0.005,%,Assumed,,,同上；基準,,情境 B：同上,,
+sav_C,0.001,%,Assumed,,,同上,,情境 C：同上,,
+ses_A,6.0,十億次,Assumed,,,公司未揭露自有 AI 助理與呼叫量（未找到）,,情境 A：FY2032 拼多多自有 AI 購物助理年對話次數,,
+ses_B,4.0,十億次,Assumed,,,同上,,情境 B：同上,,
+ses_C,2.0,十億次,Assumed,,,同上；C＝自有助理不普及（第三方代理分流高）,,情境 C：同上,,
+ptok_idx,2,級,Analogy,1,3,選擇哪一層 token 價格屬類比（G2 第 1 條）,,採用的單價級距（1／2／3）,,
+m_inc,0.75,%,Assumed,0.5,0.9,廣告增量邊際利益高；無揭露,,AI 增量營收的流入經營利潤比（邊際）,,
+m_lost,0.8,%,Assumed,0.6,0.95,流失的廣告收入，平台成本不減；無揭露,,AI 侵蝕（流失營收）的流出經營利潤比（邊際）,,
+og_f,0.0,百萬人民幣,Assumed,,3000.0,"近四季 −11,876（含 2Q26 其他損失 −7,399，公告未說明）；不可預測，基準 0",,其他收益（損失）與匯兌淨額（年，FY2027 起；營業外，只進損益表、不進 DCF）,,
+tax,0.18,%,Assumed,0.15,0.25,FY2025 有效稅率 18.0%、9M26 19.5%（含不可扣除的投資損失）；高新技術企業 15% 優惠至 2026 年、法定 25%（20-F）,,稅率（NOPAT 與預測期損益）,,
+da26,1000,百萬人民幣,Assumed,700,1600,"FY2025 601.5、FY2024 708.8（20-F 現金流量表）；物業設備帳面 1,306 → 6,352（2026-09-30）使折舊上升；季報未列折舊（未找到）",,折舊攤銷 FY2026E,,
+capex_q4,2500,百萬人民幣,Assumed,1000,4000,9M26 推估約 5.8 十億（季均約 1.9）；管理層稱持續投資供應鏈（Interested-party，無金額）,,資本支出 Q4 26E（DCF stub 用）,,
+capex26,=@capex_9m@+@capex_q4@,百萬人民幣,Derived,,,公式；區間由 capex_q4 帶動,,資本支出 FY2026E（＝9M26 推估＋Q4 26E）,,
+capex_pct,0.012,%,Assumed,0.005,0.025,"FY2025 1,145（0.27%）、FY2026E 約 1.8%（供應鏈與倉儲投資）",,資本支出占營收（FY2027 起，持平）,,
+capex25,1145.1,百萬人民幣,Verified,,,"https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：Our capital expenditures were RMB583.9 million in 2023, RMB967.1 million in 2024, and RMB1,145.1 million in 2025",,資本支出 FY2025,,source
+life,4,年,Assumed,3,6,公司未揭露加權年限；FY2025 折舊攤銷 601.5（20-F 現金流量表，與 da26 列同口徑）÷ 期初帳面 879 推不出年限（期初帳面小）,,折舊年限（伺服器、倉儲與設備）,,
+wc_k,0.0,%,Assumed,-0.1,0.03,"平台代收代付為負營運資金（應付商家款 111,966、商家保證金 18,895）；歷史比率未計算",,營運資金增加占營收增量,,
+dps0,0.0,美元,Verified,,,https://www.sec.gov/Archives/edgar/data/1737806/000110465926050727/pdd-20251231x20f.htm：公司自上市以來未宣派或支付股利,,每 ADS 股利（美元；未派息）,,source
+dps_g,0.0,%,Assumed,,,無股利政策,,每 ADS 股利年增,,
+rf,0.0152,%,Interested-party,,,"Trading Economics 中國 10 年期公債頁：報價 1.5188，敘述句「rose to 1.52% on December 18, 2026」（前值 1.50）https://tradingeconomics.com/china/government-bond-yield ，2026-12-21 擷取",2026-12-18,非官方收盤（中債估值曲線與外匯交易中心頁面 2026-12-21 擷取時無法讀出數值）；兩來源互核差 1.7bp；取 Trading Economics 兩位小數讀數，與共用利率檔口徑一致。取代共用檔 2026-12-02 讀數 1.56%（單一來源、早於現價日 12 個交易日）,新華財經《債市日報：12月18日》（2026-12-18 15:41 發稿）：10 年期國債活躍券「26附息國債16」收益率上行 1.7BP 報 1.502% https://www.cnfin.com/zs-lb/detail/20261218/4511044_1.html,
+beta,=(0.67*1.27+0.33+0.67*0.75+0.33)/2,倍,Analogy,0.8,1.3,software_ai/kuaishou/data/inputs/in.csv beta 列（StockAnalysis 1.27，Blume 1.18）；software_ai/tencent/data/inputs/in.csv beta 列（StockAnalysis 0.75，Blume 0.83）；兩家中位數＝平均；與樣板美團同口徑,,β（中國網路平台同業快手、騰訊 Blume β 的中位數；資料商 PDD β −0.11 不用）,,
+erp,0.05,%,Assumed,0.04,0.06,DCF 標準規格預設 5%；與樣板美團相同,,股權風險溢酬,,
+kd_sp,0.015,%,Assumed,0.008,0.03,無有息負債，只影響租賃部分；與樣板相同,,負債成本相對無風險利率的利差,,
+g_tv,0.02,%,Assumed,0.015,0.025,與樣板美團同：人民幣名目永續成長不宜高於人民幣長期無風險利率太多；RONIC＝WACC 時 g 只經 (1+g) 影響,,永續成長率（人民幣名目）,,
+ev_floor,1,0／1,Assumed,0,,工作單 G9 第 1 條（原則第 56 條）；比照樣板,,"情境 DCF 企業價值下限 0（1＝加權用每股價值以 MAX(0, EV) 計；0＝撤回，用原始讀數）",,
+w_dcf,0.5,%,Assumed,0.3,0.7,預設 DCF 50%＋Comparable 50%（個股模型原則第 4 節）,,加權目標價：DCF 權重,,
+tpw_A,0.25,%,Assumed,,,DCF 標準規格第 3 節預設 25／50／25,,情境權重 A（樂觀）,,
+tpw_B,0.5,%,Assumed,,,同上,,情境權重 B（基準）,,
+tpw_C,0.25,%,Assumed,,,同上,,情境權重 C（保守）,,
+cons_tp,114.92,美元,Interested-party,,,https://stockanalysis.com/stocks/pdd/forecast/；StockAnalysis 預測頁，分析師資料更新 2026-09-10（3Q26 財報前）；中位 114.84、低 85.62、高 151.06；評等 Buy,,市場共識平均目標價（3Q26 財報前，美元；已過時）,,source

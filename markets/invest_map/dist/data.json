@@ -1,11 +1,11 @@
 {
  "meta": {
-  "version": "v0.6.84",
-  "book": "20261219_AI算力地圖_資料_v0.6.84.xlsx",
+  "version": "v0.6.85",
+  "book": "20261221_AI算力地圖_資料_v0.6.85.xlsx",
   "tk_file": "20261212_Tokenomics_v22.6.xlsx",
   "tk_version": "v22.6",
   "tk_commit": "fc36329",
-  "cm_commit": "322a7f01",
+  "cm_commit": "db3075c9a",
   "built": "2026-12-19",
   "price_date": "上市公司一律用 2026-12-18 收盤（Yahoo Finance；每週六自動更新，tools/weekly_px）；硬體供應鏈個股模型的現價、同業報價與目標價同步以該收盤重算（模型價與收盤同日）；算力買賣方模型的換價接入前，上檔空間仍以最新收盤計（模型目標價 ÷ 最新收盤 − 1）；例外：00100（2026-12-04）、ABBN（2026-12-17）、ASML（2026-12-17）、BESI（2026-12-17） 當週收盤未取得或待確認（自動隔離），沿用括號內日期的收盤",
   "last_close_date": "2026-12-18",
@@ -27,7 +27,7 @@
   "每 GW 資本支出：IT 設備｜VR200": {
    "lo": 31.9970232,
    "base": 37.586352,
-   "hi": 42.63757519999999,
+   "hi": 42.6375752,
    "unit": "$B",
    "name": "IF_CapexIT",
    "cell": "Interface!M9"
@@ -59,31 +59,31 @@
   "每 GW 資本支出：合計｜VR200": {
    "lo": 42.2090232,
    "base": 50.256352,
-   "hi": 58.82357519999999,
+   "hi": 58.8235752,
    "unit": "$B",
    "name": "IF_CapexTotal",
    "cell": "Interface!M11"
   },
   "每 GW 年經濟持有成本｜GB300": {
-   "lo": 8.428899120854954,
-   "base": 10.88641100211006,
-   "hi": 16.68915561413693,
+   "lo": 8.42889912085495,
+   "base": 10.8864110021101,
+   "hi": 16.6891556141369,
    "unit": "$B/GW/年",
    "name": "IF_HoldEcon",
    "cell": "Interface!J13"
   },
   "每 GW 年經濟持有成本｜VR200": {
-   "lo": 9.219071462815956,
+   "lo": 9.21907146281596,
    "base": 12.2254710045841,
-   "hi": 17.74752125963454,
+   "hi": 17.7475212596345,
    "unit": "$B/GW/年",
    "name": "IF_HoldEcon",
    "cell": "Interface!M13"
   },
   "VR200 每 GW 營收 P×Q：模型值（校準前；m＝2026 Q2、2026 牌價）｜VR200": {
-   "lo": 37.86642972579814,
-   "base": 51.75078729192413,
-   "hi": 82.04393107256266,
+   "lo": 37.8664297257981,
+   "base": 51.7507872919241,
+   "hi": 82.0439310725627,
    "unit": "$B/GW/年",
    "name": "L1_RevGW_PQ_VR200",
    "cell": "L1!D129（低／高＝利用率 0.30／0.65）"
@@ -185,9 +185,9 @@
    "cell": "持有成本＝IF_HoldEcon VR200 基準（年金化，WACC 10%）；低／高只動 g"
   },
   "壽命期價格係數（折現；6 年）｜—": {
-   "lo": 0.4459986297594336,
-   "base": 0.6988445266105243,
-   "hi": 1.094144413236957,
+   "lo": 0.445998629759434,
+   "base": 0.698844526610524,
+   "hi": 1.09414441323696,
    "unit": "倍",
    "name": "L1_LTotalDisc",
    "cell": "L1!D114"
@@ -330,7 +330,7 @@
    "layer": "L3 IT 設備",
    "name": "代工與封測",
    "share": "5.4%（VR200 2027 3.0%）",
-   "mid": 0.05400000000000001,
+   "mid": 0.054,
    "usd": 1.740810096,
    "irr": 1,
    "vc": 75,
@@ -390,7 +390,7 @@
    "layer": "L3 機房設施",
    "name": "機房電力與冷卻",
    "share": "53.7% 占廠房（Wattonomics v0.4.1 S7，2027：配電 2.55＋UPS 0.75＋冷卻 1.90＋發電機 1.60＝6.80／廠房 12.67 $B/IT GW；不與 IT 設備相加）",
-   "mid": 0.5367008681925808,
+   "mid": 0.536700868192581,
    "usd": null,
    "irr": 2,
    "vc": 75,
@@ -597,7 +597,7 @@
    "pos_s": 75,
    "vc_s": 25,
    "score": 58.5,
-   "rank": 49,
+   "rank": 50,
    "obs": ""
   },
   {
@@ -741,7 +741,7 @@
    "pos_s": 100,
    "vc_s": 50,
    "score": 65.5,
-   "rank": 39,
+   "rank": 40,
    "obs": ""
   },
   {
@@ -757,7 +757,7 @@
    "pos_s": 75,
    "vc_s": 50,
    "score": 56.75,
-   "rank": 50,
+   "rank": 51,
    "obs": ""
   },
   {
@@ -773,7 +773,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 33.25,
-   "rank": 79,
+   "rank": 80,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -821,7 +821,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 52,
+   "rank": 53,
    "obs": ""
   },
   {
@@ -837,7 +837,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 54.25,
-   "rank": 52,
+   "rank": 53,
    "obs": ""
   },
   {
@@ -917,7 +917,7 @@
    "pos_s": 25,
    "vc_s": 100,
    "score": 59.75,
-   "rank": 48,
+   "rank": 49,
    "obs": ""
   },
   {
@@ -965,7 +965,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 60.25,
-   "rank": 44,
+   "rank": 45,
    "obs": ""
   },
   {
@@ -981,7 +981,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 60.25,
-   "rank": 44,
+   "rank": 45,
    "obs": ""
   },
   {
@@ -997,7 +997,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 60.25,
-   "rank": 44,
+   "rank": 45,
    "obs": ""
   },
   {
@@ -1013,7 +1013,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 61,
+   "rank": 62,
    "obs": ""
   },
   {
@@ -1029,7 +1029,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 61,
+   "rank": 62,
    "obs": ""
   },
   {
@@ -1045,7 +1045,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 51.5,
-   "rank": 61,
+   "rank": 62,
    "obs": ""
   },
   {
@@ -1061,7 +1061,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 45.5,
-   "rank": 72,
+   "rank": 73,
    "obs": ""
   },
   {
@@ -1109,7 +1109,7 @@
    "pos_s": 75,
    "vc_s": 25,
    "score": 64.5,
-   "rank": 40,
+   "rank": 41,
    "obs": ""
   },
   {
@@ -1125,7 +1125,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 55.75,
-   "rank": 51,
+   "rank": 52,
    "obs": ""
   },
   {
@@ -1141,7 +1141,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 65,
+   "rank": 66,
    "obs": ""
   },
   {
@@ -1157,7 +1157,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 75,
+   "rank": 76,
    "obs": ""
   },
   {
@@ -1173,7 +1173,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 80,
+   "rank": 81,
    "obs": ""
   },
   {
@@ -1189,7 +1189,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 65,
+   "rank": 66,
    "obs": ""
   },
   {
@@ -1205,7 +1205,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 75,
+   "rank": 76,
    "obs": ""
   },
   {
@@ -1221,7 +1221,23 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 75,
+   "rank": 76,
+   "obs": ""
+  },
+  {
+   "tk": "QCOM",
+   "name": "Qualcomm",
+   "layer": "L3 IT 設備",
+   "seg": "運算",
+   "imp": 2,
+   "posn": 4,
+   "basis": "資料中心推論加速器新進者（AI200／AI250）：FY2026 非報導分部（含資料中心）營收 4.76 億美元、稅前虧損 6.07 億美元（10-K，Verified）；AI 加速器份額 <1%（本專案個股模型 v0.1 假設，Assumed）；主業手機 SoC 與授權，車用 FY2026 營收 60.04 億美元（10-K，Verified）（AI半導體 候選母體 v0.2.2；市場位置由次產業內優先序 10 換算）",
+   "tag": "[判斷]",
+   "irr_s": 80,
+   "pos_s": 25,
+   "vc_s": 100,
+   "score": 65.75,
+   "rank": 36,
    "obs": ""
   },
   {
@@ -1301,7 +1317,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 57,
+   "rank": 58,
    "obs": ""
   },
   {
@@ -1317,7 +1333,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 57,
+   "rank": 58,
    "obs": ""
   },
   {
@@ -1333,7 +1349,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 69,
+   "rank": 70,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-17 收盤）"
   },
   {
@@ -1349,7 +1365,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 69,
+   "rank": 70,
    "obs": ""
   },
   {
@@ -1365,7 +1381,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 47.25,
-   "rank": 69,
+   "rank": 70,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -1397,7 +1413,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 49.75,
-   "rank": 64,
+   "rank": 65,
    "obs": ""
   },
   {
@@ -1413,7 +1429,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 73,
+   "rank": 74,
    "obs": ""
   },
   {
@@ -1429,7 +1445,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 41.75,
-   "rank": 73,
+   "rank": 74,
    "obs": ""
   },
   {
@@ -1445,7 +1461,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 27,
-   "rank": 82,
+   "rank": 83,
    "obs": ""
   },
   {
@@ -1461,7 +1477,7 @@
    "pos_s": 75,
    "vc_s": 25,
    "score": 64.5,
-   "rank": 40,
+   "rank": 41,
    "obs": ""
   },
   {
@@ -1477,7 +1493,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 65,
+   "rank": 66,
    "obs": ""
   },
   {
@@ -1493,7 +1509,7 @@
    "pos_s": 50,
    "vc_s": 25,
    "score": 47.75,
-   "rank": 65,
+   "rank": 66,
    "obs": ""
   },
   {
@@ -1509,7 +1525,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 33,
-   "rank": 80,
+   "rank": 81,
    "obs": ""
   },
   {
@@ -1557,7 +1573,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 54,
+   "rank": 55,
    "obs": ""
   },
   {
@@ -1573,7 +1589,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 54,
+   "rank": 55,
    "obs": ""
   },
   {
@@ -1589,7 +1605,7 @@
    "pos_s": 25,
    "vc_s": 25,
    "score": 39,
-   "rank": 75,
+   "rank": 76,
    "obs": ""
   },
   {
@@ -1605,7 +1621,7 @@
    "pos_s": 25,
    "vc_s": 50,
    "score": 53.25,
-   "rank": 57,
+   "rank": 58,
    "obs": ""
   },
   {
@@ -1621,7 +1637,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 62.25,
-   "rank": 43,
+   "rank": 44,
    "obs": ""
   },
   {
@@ -1637,7 +1653,7 @@
    "pos_s": 25,
    "vc_s": 75,
    "score": 53.5,
-   "rank": 54,
+   "rank": 55,
    "obs": "觀察名單（2026-12-19 起停止每週換價與季報滾入；價格停在 2026-12-18 收盤）"
   },
   {
@@ -1685,7 +1701,7 @@
    "pos_s": 75,
    "vc_s": 75,
    "score": 63,
-   "rank": 42,
+   "rank": 43,
    "obs": ""
   },
   {
@@ -1701,7 +1717,7 @@
    "pos_s": 100,
    "vc_s": 25,
    "score": 53.25,
-   "rank": 57,
+   "rank": 58,
    "obs": ""
   },
   {
@@ -1717,7 +1733,7 @@
    "pos_s": 50,
    "vc_s": 75,
    "score": 60.25,
-   "rank": 44,
+   "rank": 45,
    "obs": ""
   }
  ],
@@ -1755,7 +1771,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "13 個情境年度淨利（不含實績），全部為正",
-   "gsum": 5341.184913854148,
+   "gsum": 5341.18491385415,
    "gmin": 230.362843888417,
    "gsrc": "[Derived] nvidia/dist/20261125_NVIDIA個股模型_v0.3.16.xlsx PL!D12…PL!G292",
    "alt": 2.47254836963907,
@@ -1802,7 +1818,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "7 個情境年度淨利（不含實績），全部為正",
-   "gsum": 617.9269988539381,
+   "gsum": 617.926998853938,
    "gmin": 72.7066519143488,
    "gsrc": "[Derived] avgo/dist/20261218_Broadcom個股模型_v0.6.0.xlsx PL!E13…PL!G39",
    "alt": 0.608324354546407,
@@ -1849,7 +1865,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部含負值",
-   "gsum": 14.66244468888245,
+   "gsum": 14.6624446888825,
    "gmin": -1.00526995230894,
    "gsrc": "[Derived] cbrs/dist/20261206_Cerebras個股模型_v0.1.6.xlsx PL!D28…PL!J96",
    "alt": null,
@@ -1896,7 +1912,7 @@
    "gbasis": "現金流",
    "glabel": "自由現金流（淨利＋折舊 − 資本支出）",
    "gseries": "2026（基準） 232.0、2027 A 341.3、2028 A 394.0、2029 A 441.1、2027 B 338.9、2028 B 262.7、2029 B 244.1、2027 C 332.3、2028 C 93.7、2029 C 79.1",
-   "gsum": 2759.056861420759,
+   "gsum": 2759.05686142076,
    "gmin": 79.1201343460788,
    "gsrc": "[Derived] skhynix/dist/20261121_SK海力士個股模型_v0.7.9.xlsx Y!C22…Y!L22",
    "alt": 0.206518201061159,
@@ -1943,7 +1959,7 @@
    "gbasis": "現金流",
    "glabel": "自由現金流（淨利＋折舊 − 資本支出）",
    "gseries": "2026（基準） 275.2、2027 A 523.4、2028 A 599.0、2029 A 657.8、2027 B 519.1、2028 B 411.3、2029 B 388.1、2027 C 509.6、2028 C 172.5、2029 C 146.0",
-   "gsum": 4201.808225758449,
+   "gsum": 4201.80822575845,
    "gmin": 145.957822773289,
    "gsrc": "[Derived] samsung/dist/20261121_三星電子個股模型_v0.5.7.xlsx Y!C22…Y!L22",
    "alt": 0.576187441814189,
@@ -1990,7 +2006,7 @@
    "gbasis": "現金流",
    "glabel": "自由現金流（淨利＋折舊 − 資本支出）",
    "gseries": "FY2026（基準） 67.1、FY2027 A 152.4、FY2028 A 177.5、FY2029 A 201.0、FY2027 B 153.1、FY2028 B 130.1、FY2029 B 108.3、FY2027 C 154.4、FY2028 C 59.4、FY2029 C 9.1",
-   "gsum": 1212.466645622879,
+   "gsum": 1212.46664562288,
    "gmin": 9.12209340520373,
    "gsrc": "[Derived] micron/dist/20261218_美光個股模型_v0.6.0.xlsx Y!C22…Y!L22",
    "alt": -0.553654334030927,
@@ -2037,7 +2053,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 2109.486922113204,
+   "gsum": 2109.4869221132,
    "gmin": 84.8226156343512,
    "gsrc": "[Derived] tsmc/dist/20261121_台積電個股模型_v0.5.7.xlsx PL!B12…PL!T12",
    "alt": 0.339432691076871,
@@ -2084,7 +2100,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 57.43784152488379,
+   "gsum": 57.4378415248838,
    "gmin": 5.5647425,
    "gsrc": "[Derived] arista/dist/20261121_Arista個股模型_v0.5.7.xlsx PL!D12…PL!G36",
    "alt": -0.242018277913456,
@@ -2131,7 +2147,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 997.0990857925445,
+   "gsum": 997.099085792545,
    "gmin": 32.6498097383429,
    "gsrc": "[Derived] innolight/dist/20261207_中際旭創個股模型_v0.4.8.xlsx PL!D12…PL!J36",
    "alt": 2.39949888216445,
@@ -2178,7 +2194,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 1225.313274715482,
+   "gsum": 1225.31327471548,
    "gmin": 95.38052277,
    "gsrc": "[Derived] delta/dist/20261121_台達電個股模型_v0.5.9.xlsx PL!D17…PL!G51",
    "alt": 0.0365378995361716,
@@ -2225,7 +2241,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 1159.677752974662,
+   "gsum": 1159.67775297466,
    "gmin": 107.599912838086,
    "gsrc": "[Derived] quanta/dist/20261121_廣達個股模型_v0.4.11.xlsx PL!D16…PL!G48",
    "alt": 0.231090711564473,
@@ -2272,7 +2288,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 828.3015262384542,
+   "gsum": 828.301526238454,
    "gmin": 88.2142677729864,
    "gsrc": "[Derived] ibiden/dist/20261207_Ibiden個股模型_v0.5.9.xlsx PL!D11…PL!G33",
    "alt": 0.339468387570456,
@@ -2319,7 +2335,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 8302.502429676215,
+   "gsum": 8302.50242967622,
    "gmin": 606.804193993516,
    "gsrc": "[Derived] advantest/dist/20261219_Advantest個股模型_v0.7.9.xlsx PL!D12…PL!G34",
    "alt": -0.131359502685604,
@@ -2366,7 +2382,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 1819.785454838471,
+   "gsum": 1819.78545483847,
    "gmin": 146.381575803981,
    "gsrc": "[Derived] disco/dist/20261207_Disco模型_v0.3.8.xlsx PL!D16…PL!G52",
    "alt": 0.0431554173800279,
@@ -2639,7 +2655,7 @@
    "center": 32.8453816363792,
    "bear": 7.60073215697142,
    "cu": -0.786718301062473,
-   "bu": -0.950644596383302,
+   "bu": -0.950644596383303,
    "tier": "強力放空",
    "vtier": "強力放空",
    "mfolder": "spacex",
@@ -2836,7 +2852,7 @@
    "gbasis": "現金流",
    "glabel": "F06 營運燒錢（經調整淨利）＋F07 算力預付與自建資本支出",
    "gseries": "FY2026 -900.3、FY2027 -826.4、FY2028 -1,129.7、FY2029 -1,433.1、FY2030 -1,693.1",
-   "gsum": -5982.582523907996,
+   "gsum": -5982.582523908,
    "gmin": -1693.09205573046,
    "gsrc": "[Derived] minimax/dist/20261207_MiniMax收支模型_v0_2_7.xlsx Funding!E13＋E14…Funding!I13＋I14",
    "alt": null,
@@ -2883,7 +2899,7 @@
    "gbasis": "現金流",
    "glabel": "F09 自由現金流",
    "gseries": "2026 -41.2、2027 -40.4、2028 -39.3、2029 -56.8、2030 -94.3",
-   "gsum": -272.0770652740635,
+   "gsum": -272.077065274064,
    "gmin": -94.2872151973512,
    "gsrc": "[Derived] zhipu/dist/20261213_智譜個股模型_v0_1_9.xlsx Funding!E16…Funding!I16",
    "alt": null,
@@ -3024,7 +3040,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 222.0031413323781,
+   "gsum": 222.003141332378,
    "gmin": 13.37148,
    "gsrc": "[Derived] amd/dist/20261216_AMD模型_v0.4.11.xlsx PL!D15…PL!G47",
    "alt": 0.145829194071466,
@@ -3071,7 +3087,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 3936.312918794891,
+   "gsum": 3936.31291879489,
    "gmin": 112.892073870092,
    "gsrc": "[Derived] mediatek/dist/20261207_聯發科個股模型_v0.3.8.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -3118,7 +3134,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 65.66156717117084,
+   "gsum": 65.6615671711708,
    "gmin": 3.964327,
    "gsrc": "[Derived] mrvl/dist/20261218_邁威爾個股模型_v0.4.0.xlsx PL!D13…PL!G39",
    "alt": 0.126410778470356,
@@ -3165,7 +3181,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 338.2433869935689,
+   "gsum": 338.243386993569,
    "gmin": 7.43292942571707,
    "gsrc": "[Derived] alchip/dist/20261207_世芯-KY個股模型_v0.2.8.xlsx PL!D11…PL!J35",
    "alt": null,
@@ -3212,7 +3228,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 322.2761025940451,
+   "gsum": 322.276102594045,
    "gmin": 6.28281541665569,
    "gsrc": "[Derived] guc/dist/20261121_創意個股模型_v0.3.7.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -3259,7 +3275,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "22 個情境年度淨利（不含實績），全部為正",
-   "gsum": 70419.78973711935,
+   "gsum": 70419.7897371194,
    "gmin": 798.194469198481,
    "gsrc": "[Derived] kioxia/dist/20261207_Kioxia個股模型_v0.5.8.xlsx PL!D13…PL!G167",
    "alt": 0.284996809712377,
@@ -3306,7 +3322,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "12 個情境年度淨利（不含實績），全部為正",
-   "gsum": 275.4552818533231,
+   "gsum": 275.455281853323,
    "gmin": 3.615,
    "gsrc": "[Derived] sndk/dist/20261204_SanDisk個股模型_v0.5.8.xlsx PL!E13…PL!G73",
    "alt": -0.348346695427777,
@@ -3353,7 +3369,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "18 個情境年度淨利（不含實績），全部為正",
-   "gsum": 54.10078321792105,
+   "gsum": 54.1007832179211,
    "gmin": 1.91859756014596,
    "gsrc": "[Derived] cohr/dist/20261205_Coherent個股模型_v0.4.9.xlsx PL!E13…PL!J39",
    "alt": 0.00990142414277861,
@@ -3391,7 +3407,7 @@
    "center": 425.103201760472,
    "bear": 145.023291610483,
    "cu": -0.384969110475542,
-   "bu": -0.790183175117045,
+   "bu": -0.790183175117046,
    "tier": "放空",
    "vtier": "放空",
    "mfolder": "lite",
@@ -3400,7 +3416,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "18 個情境年度淨利（不含實績），全部為正",
-   "gsum": 52.88013182637794,
+   "gsum": 52.8801318263779,
    "gmin": 1.92957094683936,
    "gsrc": "[Derived] lite/dist/20261205_Lumentum個股模型_v0.5.9.xlsx PL!E13…PL!J39",
    "alt": -0.423594845573526,
@@ -3447,7 +3463,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 559.9716737891503,
+   "gsum": 559.97167378915,
    "gmin": 16.1558063706898,
    "gsrc": "[Derived] eoptolink/dist/20261207_新易盛個股模型_v0.4.8.xlsx PL!D12…PL!J36",
    "alt": 2.83911751556102,
@@ -3494,10 +3510,10 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 557.7492765349133,
+   "gsum": 557.749276534913,
    "gmin": 46.8943834708,
    "gsrc": "[Derived] accton/dist/20261207_智邦個股模型_v0.4.9.xlsx PL!D13…PL!G39",
-   "alt": 0.306547802600956,
+   "alt": 0.306547802600957,
    "altlbl": "舊法：規則值情境加權價（參考，Val!B56）",
    "pe28": "11.1 ／ 17.3 ／ 19.1",
    "note": "DCF 目標價 2,006.5（Val!B23）；Comparable 目標價（未調整，不進加權）1,566.3（Val!B40）、相對倍數調整後（進加權）2,358.5（Val!B161）；市場共識目標價 3,500.0（Val!B41，外部、僅供對照）；價格帶 C～A 情境 DCF 1,531.7～3,220.8",
@@ -3532,7 +3548,7 @@
    "center": 428.773617532647,
    "bear": 109.725640777388,
    "cu": 0.106798203855024,
-   "bu": -0.716763958500763,
+   "bu": -0.716763958500764,
    "tier": "中立",
    "vtier": "中立",
    "mfolder": "fabrinet",
@@ -3541,7 +3557,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "18 個情境年度淨利（不含實績），全部為正",
-   "gsum": 16.59436233297803,
+   "gsum": 16.594362332978,
    "gmin": 0.490455594266929,
    "gsrc": "[Derived] fabrinet/dist/20261205_Fabrinet個股模型_v0.3.8.xlsx PL!E15…PL!J45",
    "alt": 0.0518783041148705,
@@ -3588,7 +3604,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "16 個情境年度淨利（不含實績），全部為正",
-   "gsum": 28.54142683847024,
+   "gsum": 28.5414268384702,
    "gmin": 1.14503252903219,
    "gsrc": "[Derived] crdo/dist/20261218_Credo個股模型_v0.4.0.xlsx PL!E13…PL!J39",
    "alt": 4.66771813208962,
@@ -3635,7 +3651,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 27.76635301517071,
+   "gsum": 27.7663530151707,
    "gmin": 0.258740839359097,
    "gsrc": "[Derived] alab/dist/20261206_Astera Labs個股模型_v0.3.11.xlsx PL!D12…PL!J36",
    "alt": 1.59577793406084,
@@ -3682,7 +3698,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 219.0348212897286,
+   "gsum": 219.034821289729,
    "gmin": 10.5701580383681,
    "gsrc": "[Derived] kyec/dist/20261121_京元電個股模型_v0.4.8.xlsx PL!D14…PL!J42",
    "alt": null,
@@ -3729,7 +3745,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 15395.34529695018,
+   "gsum": 15395.3452969502,
    "gmin": 539.340319871087,
    "gsrc": "[Derived] amkr/dist/20261206_艾克爾個股模型_v0.4.7.xlsx PL!D14…PL!J44",
    "alt": null,
@@ -3776,7 +3792,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 712.9412933978783,
+   "gsum": 712.941293397878,
    "gmin": 47.554959459375,
    "gsrc": "[Derived] emc/dist/20261206_台光電個股模型_v0.5.7.xlsx PL!D12…PL!G36",
    "alt": -0.198599880865447,
@@ -3823,7 +3839,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 656.5596221806968,
+   "gsum": 656.559622180697,
    "gmin": 25.1384314306676,
    "gsrc": "[Derived] unimicron/dist/20261207_欣興個股模型_v0.4.8.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -3870,7 +3886,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 341.7860526131804,
+   "gsum": 341.78605261318,
    "gmin": 11.1101650330555,
    "gsrc": "[Derived] nanya_pcb/dist/20261207_南電個股模型_v0.3.9.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -3917,7 +3933,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 731.1000116038701,
+   "gsum": 731.10001160387,
    "gmin": 20.5576615587638,
    "gsrc": "[Derived] gce/dist/20261206_金像電個股模型_v0.3.8.xlsx PL!D12…PL!J38",
    "alt": null,
@@ -3964,7 +3980,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 322.9926086752996,
+   "gsum": 322.9926086753,
    "gmin": 7.08158217050778,
    "gsrc": "[Derived] kinsus/dist/20261207_景碩個股模型_v0.4.8.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -4011,7 +4027,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 2872.961153664953,
+   "gsum": 2872.96115366495,
    "gmin": 135,
    "gsrc": "[Derived] ajinomoto/dist/20261219_味之素個股模型_v0.3.10.xlsx PL!D14…PL!J46",
    "alt": null,
@@ -4058,7 +4074,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 210.2407494156826,
+   "gsum": 210.240749415683,
    "gmin": 5.29420369307832,
    "gsrc": "[Derived] victory_giant/dist/20261207_勝宏科技個股模型_v0.4.7.xlsx PL!D12…PL!J38",
    "alt": null,
@@ -4105,7 +4121,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "14 個情境年度淨利（不含實績），全部為正",
-   "gsum": 251.2999120586106,
+   "gsum": 251.299912058611,
    "gmin": 8.70961085413534,
    "gsrc": "[Derived] wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx PL!D12…PL!J38",
    "alt": null,
@@ -4118,6 +4134,53 @@
    "b2src": "",
    "tier6": "大於 50%",
    "recsrc": "上檔空間＝模型加權目標價 wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx Val!B39 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +60.5%（wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx Val!B42）、模型日投資建議 強力買進（wus/dist/20261220_滬電股份個股模型_v0.1.1.xlsx Val!B119）"
+  },
+  {
+   "tk": "QCOM",
+   "name": "Qualcomm",
+   "layer": "L3 IT 設備",
+   "seg": "運算",
+   "method": "加權目標價（DCF 50%＋Comparable 50%）",
+   "ccy": "USD",
+   "price": 168.850006,
+   "price_date": "2026-12-18",
+   "price_src": "Yahoo Finance 日線收盤（QCOM；每週換價，GitHub Actions yfinance，markets/prices/closes_latest.csv）",
+   "price_n": "1",
+   "model_px": 168.85,
+   "model_date": "2026-12-18",
+   "move": 3.55344982327921e-08,
+   "flag": "",
+   "last": 168.850006,
+   "last_date": "2026-12-18",
+   "status": "新建模型 v0.1（2026-12-21）；FY2026 10-K 已滾入；模型現價為 12-18 收盤（每週換價）",
+   "obs": "",
+   "mup": 0.14109261686279528,
+   "mtier": "中立",
+   "center": 192.673488357283,
+   "bear": 21.5604170413416,
+   "cu": 0.141092576314643,
+   "bu": -0.872310238227995,
+   "tier": "中立",
+   "vtier": "中立",
+   "mfolder": "qualcomm",
+   "mfile": "20261221_Qualcomm個股模型_v0.1.html",
+   "gate": "通過（淨利）",
+   "gbasis": "淨利",
+   "glabel": "PL 頁各情境模型年度淨利（不含實績）",
+   "gseries": "36 個情境年度淨利（不含實績），全部為正",
+   "gsum": 369.741516442077,
+   "gmin": 3.19290481887903,
+   "gsrc": "[Derived] qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx PL!E73…PL!J156",
+   "alt": null,
+   "altlbl": "",
+   "pe28": "",
+   "note": "DCF 目標價 60.8（Val!B25）；Comparable 目標價（未調整，不進加權）386.8（Val!B36）、相對倍數調整後（進加權）324.5（Val!B52）；市場共識目標價 185.2（Val!B57，外部、僅供對照）；價格帶 C～A 情境 DCF 21.6～99.3",
+   "c1src": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B56",
+   "c2src": "",
+   "b1src": "qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!D22",
+   "b2src": "",
+   "tier6": "0%–25%",
+   "recsrc": "上檔空間＝模型加權目標價 qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B56 ÷ 最新收盤 − 1，依五級規則自算；對照：模型日上檔空間 +14.1%（qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B58）、模型日投資建議 中立（qualcomm/dist/20261221_Qualcomm個股模型_v0.1.xlsx Val!B61）"
   },
   {
    "tk": "ASML",
@@ -4152,7 +4215,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 194.7080723603234,
+   "gsum": 194.708072360323,
    "gmin": 14.9899036904928,
    "gsrc": "[Derived] asml/dist/20261206_ASML個股模型_v0.3.8.xlsx PL!D12…PL!G34",
    "alt": 0.368985406330716,
@@ -4199,7 +4262,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "9 個情境年度淨利（不含實績），全部為正",
-   "gsum": 118725.7913919642,
+   "gsum": 118725.791391964,
    "gmin": 10457.3982362992,
    "gsrc": "[Derived] amat/dist/20261219_應用材料個股模型_v0.4.9.xlsx PL!E11…PL!G31",
    "alt": -0.0687073054337628,
@@ -4246,7 +4309,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "7 個情境年度淨利（不含實績），全部為正",
-   "gsum": 82.74624392905844,
+   "gsum": 82.7462439290584,
    "gmin": 9.07246969158074,
    "gsrc": "[Derived] lrcx/dist/20261206_科林研發模型_v0.3.8.xlsx PL!E11…PL!G31",
    "alt": -0.228113326816083,
@@ -4293,7 +4356,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "9 個情境年度淨利（不含實績），全部為正",
-   "gsum": 67641.50266396946,
+   "gsum": 67641.5026639695,
    "gmin": 6184.60917398537,
    "gsrc": "[Derived] klac/dist/20261206_科磊個股模型_v0.4.8.xlsx PL!E12…PL!G34",
    "alt": -0.31051289116923,
@@ -4340,7 +4403,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 18740.13714803757,
+   "gsum": 18740.1371480376,
    "gmin": 1355.84741444902,
    "gsrc": "[Derived] hanmi/dist/20261207_韓美半導體個股模型_v0.4.8.xlsx PL!D11…PL!G31",
    "alt": -0.541350977055711,
@@ -4387,7 +4450,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 21980.96110888046,
+   "gsum": 21980.9611088805,
    "gmin": 1435.525,
    "gsrc": "[Derived] ter/dist/20261121_泰瑞達個股模型_v0.4.7.xlsx PL!D12…PL!G34",
    "alt": 0.428115021699503,
@@ -4434,7 +4497,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 5161.048240327647,
+   "gsum": 5161.04824032765,
    "gmin": 279.552909410754,
    "gsrc": "[Derived] besi/dist/20261206_BESI模型_v0.2.7.xlsx PL!D11…PL!G31",
    "alt": 0.476205856827564,
@@ -4481,7 +4544,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 87.61391589969519,
+   "gsum": 87.6139158996952,
    "gmin": 7.10273295442593,
    "gsrc": "[Derived] towa/dist/20261219_TOWA個股模型_v0.3.10.xlsx PL!D16…PL!G48",
    "alt": -0.196809929575711,
@@ -4528,7 +4591,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 348.2372542960361,
+   "gsum": 348.237254296036,
    "gmin": 23.0337825955442,
    "gsrc": "[Derived] accretech/dist/20261207_東京精密個股模型_v0.3.9.xlsx PL!D12…PL!G34",
    "alt": -0.116900779718236,
@@ -4575,7 +4638,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 2906.356351679188,
+   "gsum": 2906.35635167919,
    "gmin": 275.538255447173,
    "gsrc": "[Derived] foxconn/dist/20261121_鴻海個股模型_v0.4.9.xlsx PL!D17…PL!G51",
    "alt": 0.0190067144893258,
@@ -4622,7 +4685,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 1673.180437346853,
+   "gsum": 1673.18043734685,
    "gmin": 60.895661567195,
    "gsrc": "[Derived] wistron/dist/20261121_緯創個股模型_v0.4.9.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -4669,7 +4732,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "17 個情境年度淨利（不含實績），全部為正",
-   "gsum": 2269.445999641503,
+   "gsum": 2269.4459996415,
    "gmin": 77.344089059808,
    "gsrc": "[Derived] wiwynn/dist/20261207_緯穎個股模型_v0.2.10.xlsx PL!D12…PL!J38",
    "alt": null,
@@ -4706,7 +4769,7 @@
    "mtier": "中立",
    "center": 269.441964254939,
    "bear": 218.991836373503,
-   "cu": -0.239401653479353,
+   "cu": -0.239401653479354,
    "bu": -0.381815564224409,
    "tier": "中立",
    "vtier": "中立",
@@ -4716,7 +4779,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "14 個情境年度淨利（不含實績），全部為正",
-   "gsum": 286.1193613211512,
+   "gsum": 286.119361321151,
    "gmin": 14.7450592157885,
    "gsrc": "[Derived] dell/dist/20261219_戴爾個股模型_v0.3.0.xlsx PL!D13…PL!I41",
    "alt": null,
@@ -4763,7 +4826,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "18 個情境年度淨利（不含實績），全部為正",
-   "gsum": 118.1343568666263,
+   "gsum": 118.134356866626,
    "gmin": 3.1022689563809,
    "gsrc": "[Derived] smci/dist/20261206_美超微個股模型_v0.3.10.xlsx PL!E12…PL!J38",
    "alt": null,
@@ -4857,7 +4920,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 947.2712493382836,
+   "gsum": 947.271249338284,
    "gmin": 20.4573090423823,
    "gsrc": "[Derived] liteon/dist/20261217_光寶個股模型_v0.4.9.xlsx PL!D16…PL!J50",
    "alt": null,
@@ -4904,7 +4967,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 89.69892495025593,
+   "gsum": 89.6989249502559,
    "gmin": 4.699245594792,
    "gsrc": "[Derived] auras/dist/20261217_雙鴻個股模型_v0.2.11.xlsx PL!D14…PL!G42",
    "alt": null,
@@ -4951,7 +5014,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 499.8222707883013,
+   "gsum": 499.822270788301,
    "gmin": 10.076322907315,
    "gsrc": "[Derived] jentech/dist/20261217_健策個股模型_v0.2.10.xlsx PL!D13…PL!J41",
    "alt": null,
@@ -5045,7 +5108,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 2441.341167676611,
+   "gsum": 2441.34116767661,
    "gmin": 79.8722572706168,
    "gsrc": "[Derived] ase/dist/20261205_日月光投控個股模型_v0.2.10.xlsx PL!D15…PL!J47",
    "alt": null,
@@ -5092,7 +5155,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 1519.786216953583,
+   "gsum": 1519.78621695358,
    "gmin": 25.03887386424,
    "gsrc": "[Derived] umc/dist/20261205_聯電個股模型_v0.2.7.xlsx PL!D14…PL!J44",
    "alt": null,
@@ -5186,7 +5249,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "8 個情境年度淨利（不含實績），全部為正",
-   "gsum": 197.3174486884709,
+   "gsum": 197.317448688471,
    "gmin": 11.38050420145,
    "gsrc": "[Derived] tuc/dist/20261206_台燿個股模型_v0.2.8.xlsx PL!D12…PL!G36",
    "alt": null,
@@ -5233,7 +5296,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 217.0671055675795,
+   "gsum": 217.06710556758,
    "gmin": 6.77732948955,
    "gsrc": "[Derived] mpi/dist/20261219_旺矽個股模型_v0.2.10.xlsx PL!D14…PL!J44",
    "alt": null,
@@ -5270,7 +5333,7 @@
    "mtier": "強力放空",
    "center": 14.9963843353815,
    "bear": 3.31327378864809,
-   "cu": -0.744959445741121,
+   "cu": -0.744959445741122,
    "bu": -0.943651805357206,
    "tier": "強力放空",
    "vtier": "強力放空",
@@ -5280,7 +5343,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部含負值",
-   "gsum": 161.2651345363573,
+   "gsum": 161.265134536357,
    "gmin": -10.950655,
    "gsrc": "[Derived] intc/dist/20261121_英特爾個股模型_v0.1.1.xlsx PL!D17…PL!J57",
    "alt": null,
@@ -5327,7 +5390,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 23.86093156805405,
+   "gsum": 23.8609315680541,
    "gmin": 0.2701,
    "gsrc": "[Derived] gfs/dist/20261204_格芯個股模型_v0.1.2.xlsx PL!D14…PL!J44",
    "alt": null,
@@ -5374,7 +5437,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "10 個情境年度淨利（不含實績），全部為正",
-   "gsum": 10004.19262839658,
+   "gsum": 10004.1926283966,
    "gmin": 688.034267179942,
    "gsrc": "[Derived] tel/dist/20261207_東京威力科創個股模型_v0.1.2.xlsx PL!D12…PL!G34",
    "alt": -0.0406923669949499,
@@ -5421,7 +5484,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 55.59923940680513,
+   "gsum": 55.5992394068051,
    "gmin": 1.23322946735281,
    "gsrc": "[Derived] vrt/dist/20261219_Vertiv個股模型_v0.1.4.xlsx PL!D11…PL!J33",
    "alt": null,
@@ -5468,7 +5531,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 134.4494009245105,
+   "gsum": 134.449400924511,
    "gmin": 5.39931114427945,
    "gsrc": "[Derived] abb/dist/20261219_ABB個股模型_v0.1.4.xlsx PL!F24…PL!L108",
    "alt": null,
@@ -5562,7 +5625,7 @@
    "gbasis": "淨利",
    "glabel": "PL 頁各情境模型年度淨利（不含實績）",
    "gseries": "19 個情境年度淨利（不含實績），全部為正",
-   "gsum": 57.62125726485698,
+   "gsum": 57.621257264857,
    "gmin": 1.08966861752421,
    "gsrc": "[Derived] kaori/dist/20261220_高力個股模型_v0.1.3.xlsx PL!D12…PL!J36",
    "alt": null,
@@ -6404,6 +6467,18 @@
    "imp": "2",
    "pos": "高速交換器與路由板主要供應商之一（公司 2025 年報分產品營收：交換器與路由 81.69 億元；本專案個股模型 v0.1.0）",
    "tag": "[判斷]",
+   "status": "有模型"
+  },
+  {
+   "seg": "運算",
+   "order": "10",
+   "name": "Qualcomm",
+   "tk": "QCOM",
+   "listing": "美",
+   "role": "資料中心推論加速器（AI200／AI250）、手機與車用 SoC、授權（邊緣 AI）",
+   "imp": "2",
+   "pos": "資料中心推論加速器新進者（AI200／AI250）：FY2026 非報導分部（含資料中心）營收 4.76 億美元、稅前虧損 6.07 億美元（10-K，Verified）；AI 加速器份額 <1%（本專案個股模型 v0.1 假設，Assumed）；主業手機 SoC 與授權，車用 FY2026 營收 60.04 億美元（10-K，Verified）",
+   "tag": "[Verified]／[Assumed]",
    "status": "有模型"
   },
   {
@@ -13449,6 +13524,89 @@
    },
    "missing": []
   },
+  "QCOM": {
+   "meta": {
+    "ticker": "QCOM",
+    "name": "Qualcomm",
+    "name_full": "QUALCOMM Incorporated（高通）",
+    "listing": "Nasdaq｜QCOM",
+    "hq": "美國加州聖地牙哥<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核；待核\" aria-label=\"出處\">ⓘ</sup>",
+    "founded": "1985<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核；待核\" aria-label=\"出處\">ⓘ</sup>",
+    "employees": "本專案未建立",
+    "fiscal_year_end": "9 月最後一個星期日<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：FY2026 10-K 期末 2026-09-27\" aria-label=\"出處\">ⓘ</sup>",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "手機 SoC 與行動通訊專利授權的龍頭，正把業務延伸到車用、邊緣 AI 與資料中心推論加速器（AI200／AI250）；在 AI 算力地圖屬「運算」次產業的新進者，資料中心推論營收規模仍小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm/README.md 命題；data/facts_qualcomm.csv\" aria-label=\"出處\">ⓘ</sup>。整家公司模型在本圖（`qualcomm/`）；實體 AI 地圖的 QCOM 列（車用與機器人運算晶片）改讀這份模型。",
+   "sections": {
+    "公司在做什麼": "<ul><li>SoC（系統單晶片）：把 CPU、GPU、AI 運算單元與通訊做在一顆晶片上；手機是最大市場（QCT 手機）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv，Verified：FY2026 10-K\" aria-label=\"出處\">ⓘ</sup>。</li><li>車用：數位座艙、輔助駕駛平台與車聯網晶片，賣給車廠與 Tier <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv\">1</span>。</li><li>IoT 與機器人：工業、網通、機器人與消費性處理器<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv\" aria-label=\"出處\">ⓘ</sup>。</li><li>授權（QTL）：向手機廠收行動通訊專利授權金<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv\" aria-label=\"出處\">ⓘ</sup>。</li><li>資料中心：AI200／AI250 推論加速器，列在非報導分部；FY2026 仍虧損<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv；qualcomm/README.md\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2026（至 2026-09-27）合併營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_qualcomm.csv，Verified：SEC XBRL\">43.12B</span>。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>QCT 手機</td><td>手機 SoC、數據機</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；占比＝24.072÷43.12，換算\">55.8%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；占比＝24.072÷43.12，換算\">24.07B</span>）</td><td>FY2026</td></tr><tr><td>QCT IoT</td><td>工業、網通、機器人、消費</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">16.5%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">7.13B</span>）</td><td>FY2026</td></tr><tr><td>QCT 車用</td><td>座艙、輔助駕駛、車聯網</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">13.9%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">6.00B</span>）</td><td>FY2026</td></tr><tr><td>QTL 授權</td><td>通訊專利授權</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">12.9%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv；換算\">5.56B</span>）</td><td>FY2026</td></tr><tr><td>非報導分部</td><td>資料中心、QGOV、Modular</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv，Verified：10-K 附註 8；換算\">1.1%</span>（US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv，Verified：10-K 附註 8；換算\">0.48B</span>；稅前虧損 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_qualcomm.csv，Verified：10-K 附註 8；換算\">0.61B</span>）</td><td>FY2026</td></tr></tbody></table></div><ul><li>各分部加總與合併營收的差額為分部間抵銷與四捨五入。</li><li>手機客戶 Apple 改用自研數據機是確定的逆風；車用與邊緣 AI 是成長線<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>AI 算力地圖：「運算」次產業，公司重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">4</span>（次產業內優先序 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/invest_map/data/inputs/judgement.csv，判斷\">10</span> 換算，同 Arm、Cerebras）。</li><li>資料中心推論是新進者：本專案模型假設 AI 加速器份額 &lt;<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：qualcomm/README.md\">1%</span>（Assumed），公司目標遠高於模型基準。</li><li>實體 AI 地圖：運算晶片次產業（車用 SoC、機器人處理器），公司重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv\">2</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv\">2</span>；FY2026 車用營收 US$<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv\">6.00B</span>。</li><li>實體 AI 單位經濟只讀運算晶片的數字：人形主控運算基準 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25\">4,000 美元</span>／台（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25\">3,000</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25\">6,000</span>，Interested-party）、智慧車城市 NOA 運算暫定 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25\">200</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25\">500 美元</span>／車（Assumed）。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>總裁暨執行長</td><td>Cristiano Amon</td><td>未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api 整理 FY2026 10-K\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>財務長暨營運長</td><td>Akash Palkhiwala</td><td>未查證</td><td><sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>FY2026 未揭露高階主管異動；董事 Neil Smit、Christopher Young 於 2026 年股東會卸任<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：同上\" aria-label=\"出處\">ⓘ</sup>。</li><li>經營風格：本專案尚未研究。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>聯發科</td><td>手機 SoC、ASIC</td><td>個股模型 mediatek/<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Arm</td><td>CPU 架構授權</td><td>個股模型 arm/<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Broadcom、AMD</td><td>客製晶片、資料中心推論</td><td>個股模型 avgo/、amd/<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>NXP</td><td>車用、IoT</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm 模型同業名單\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>NVIDIA</td><td>車用與機器人運算平台、資料中心加速器</td><td>個股模型 nvidia/</td></tr><tr><td>Ambarella AMBA</td><td>車用與機器人視覺 SoC</td><td>本專案未建立</td></tr><tr><td>地平線、Mobileye</td><td>輔助駕駛 SoC</td><td>本專案未建立<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_智慧車單位經濟_v0.1.xlsx 下游取數!A1\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div><ul><li>整車廠自研晶片（Tesla 等）會壓縮外購運算空間<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：segments.csv ADAS「依據與標記」；判斷\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>FY2026 10-K：Apple 與 Samsung 各占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api 整理 FY2026 10-K，2026-11-04\">10%</span> 以上；前兩大客戶分別占 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api 整理 FY2026 10-K，2026-11-04\">22%</span> 與 <span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api 整理 FY2026 10-K，2026-11-04\">20%</span>（來源未明確對應到哪一家）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>Apple</td><td>晶片客戶、長期專利授權續約</td><td>10-K、Q4 財報<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api 2026-11-05；xenospectrum 2026-11-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Samsung</td><td>手機晶片客戶</td><td>10-K<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：sec-api，2026-11-04\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>華為、傳音</td><td>專利授權續約</td><td>Q4 財報<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：xenospectrum，2026-11-05\" aria-label=\"出處\">ⓘ</sup></td></tr><tr><td>Amazon</td><td>資料中心合作</td><td>Q4 財報<sup class=\"sm\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：xenospectrum，2026-11-05\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1</td><td>BlackRock</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"外部・未經本專案檢核：Simply Wall St，頁面更新 2026-09-08\">8.91%</span></td></tr><tr><td>2</td><td>Vanguard Capital Management</td><td>7%</td></tr><tr><td>3</td><td>State Street Investment Management</td><td>4.95%</td></tr><tr><td>4</td><td>Invesco Capital Management</td><td>3.18%</td></tr><tr><td>5</td><td>Vanguard Portfolio Management</td><td>3.17%</td></tr><tr><td>6</td><td>Geode Capital Management</td><td>2.78%</td></tr><tr><td>7</td><td>Charles Schwab Investment Management</td><td>2.09%</td></tr><tr><td>8</td><td>Van Eck Associates</td><td>1.61%</td></tr><tr><td>9</td><td>UBS Asset Management</td><td>1.56%</td></tr><tr><td>10</td><td>Norges Bank Investment Management</td><td>1.52%</td></tr></tbody></table></div><ul><li>口徑：13F 機構持股彙總（二手）；頁面未標個別資料日。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-20｜董事會授予執行長 Cristiano Amon 目標價值 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5,000 萬</span>、財務長兼營運長 Akash Palkhiwala US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">1,500 萬</span>的五年期績效型限制股（Value Creation Awards）（11-24 申報）｜綁定核心管理層推動車用與邊緣 AI 轉型，股權激勵費用增加</li><li>2026-11-12｜發行五檔優先無擔保公司債共 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">40 億</span>：2028 年到期 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.5 億</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5.000%</span>）、2029 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.5 億</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5.150%</span>）、2031 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">10 億</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5.350%</span>）、2033 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.5 億</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5.600%</span>）、2036 年 US$<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">7.5 億</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：公司公告（SEC 8-K）\">5.800%</span>）（承銷協議 11-09 簽訂）｜債務本金與平均債務成本</li><li>2026-11-04｜FY2026 Q4 車用營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks；xenospectrum\">20 億</span>美元，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks；xenospectrum\">89%</span>；手機晶片年減 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks；xenospectrum\">26%</span>｜車用成為成長主力，抵銷部分手機下滑</li><li>2026-11-04｜IoT 中的工業、網通與機器人產品年增 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks\">20%</span>｜機器人運算開始出現在財報口徑</li><li>2026-11-04｜重申資料中心營收目標，與 Amazon 合作｜運算業務多角化<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：xenospectrum\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-04｜FY2027 Q1 營收指引 <span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks\">104</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"外部新聞：Zacks\">112 億</span>美元｜手機需求受記憶體成本影響</li></ul>",
+    "需要觀察的事項": "<ul><li>資料中心推論份額｜模型假設份額 &lt;<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：qualcomm/README.md\">1%</span>，是目標價最敏感的營運輸入之一｜FY2027 Q1 財報（2027-02 前後）。</li><li>Apple 數據機流失速度｜手機營收的主要逆風<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：qualcomm/README.md\" aria-label=\"出處\">ⓘ</sup>｜同上。</li><li>車用運算每車內容｜本專案智慧車模型的運算為暫定區間，可改讀 qualcomm/ 模型<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：20261116_智慧車單位經濟_v0.1.xlsx 說明!A10\" aria-label=\"出處\">ⓘ</sup>｜AI供應鏈 專案交付時。</li><li>人形主控運算單價｜在人形單位經濟敏感度（依回本期擺幅）排第 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：20261116_人形機器人單位經濟_v0.1.xlsx 敏感度!A27:G27、A8:G8、A13:G13\">22</span>，擺幅約 0.23 年，小於滾柱絲杠、諧波等關節件｜各家人形 BOM 拆解。</li><li>整車廠自研晶片｜壓縮外購 SoC 空間<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：segments.csv ADAS\" aria-label=\"出處\">ⓘ</sup>｜中國車廠新車發表。</li><li>機器人營收是否單獨揭露｜目前併在 IoT<sup class=\"sm\" tabindex=\"0\" data-src=\"外部新聞：Zacks\" aria-label=\"出處\">ⓘ</sup>｜FY2027 Q1 財報（2027-02 前後）。</li></ul>",
+    "來源": "<ol><li><a href=\"https://zacks.com/stock/news/3024519/qcom-q4-earnings-beat-estimates-on-robust-automotive-growth\" target=\"_blank\" rel=\"noopener\">QCOM Q4 earnings beat estimates on robust automotive growth（Zacks）</a>（2026-11-05）</li><li><a href=\"https://xenospectrum.com/en/qualcomm-fy2026-q4-nonhandset-gap/\" target=\"_blank\" rel=\"noopener\">Qualcomm FY2026 Q4 non-handset gap（xenospectrum）</a>（2026-11-05）</li><li><a href=\"https://sec-api.io/insights/qualcomm-qcom-fy2026-and-q4-fy2026-earnings-sec-filing-analysis-apple-modem-exit-and-data-center-ramp\" target=\"_blank\" rel=\"noopener\">Qualcomm FY2026 10-K analysis（sec-api）</a>（2026-11-05）</li><li><a href=\"https://simplywall.st/stocks/us/semiconductors/nasdaq-qcom/qualcomm/ownership\" target=\"_blank\" rel=\"noopener\">Simply Wall St：Qualcomm ownership</a>（頁面 2026-09-08）</li><li>本專案：`qualcomm/README.md`、`qualcomm/data/facts_qualcomm.csv`、`physical_ai/lines/humanoid/dist/20261116_人形機器人單位經濟_v0.1.xlsx`、`physical_ai/lines/smart_car/dist/20261116_智慧車單位經濟_v0.1.xlsx`、`physical_ai/map/data/positions.csv`、`segments.csv`</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/804328/000080432826000138/qcom-20261120.htm\" target=\"_blank\" rel=\"noopener\">Qualcomm Form 8-K（Value Creation Awards）</a>（2026-11-24）</li><li><a href=\"https://www.sec.gov/Archives/edgar/data/804328/000110465926127163/tm2629667d1_8k.htm\" target=\"_blank\" rel=\"noopener\">Qualcomm Form 8-K（優先債發行）</a>（2026-11-13）</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "外部・未經本專案檢核；待核",
+     "外部・未經本專案檢核：FY2026 10-K 期末 2026-09-27",
+     "本專案：qualcomm/README.md 命題；data/facts_qualcomm.csv"
+    ],
+    "公司在做什麼": [
+     "本專案：data/facts_qualcomm.csv，Verified：FY2026 10-K",
+     "本專案：data/facts_qualcomm.csv",
+     "本專案：data/facts_qualcomm.csv；qualcomm/README.md"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_qualcomm.csv，Verified：SEC XBRL",
+     "本專案：facts_qualcomm.csv；占比＝24.072÷43.12，換算",
+     "本專案：facts_qualcomm.csv；換算",
+     "本專案：facts_qualcomm.csv，Verified：10-K 附註 8；換算",
+     "本專案：qualcomm/README.md 命題"
+    ],
+    "市場定位與產業位置": [
+     "本專案：markets/invest_map/data/inputs/judgement.csv，判斷",
+     "本專案：qualcomm/README.md",
+     "本專案：physical_ai/map/data/positions.csv；facts_qualcomm.csv",
+     "本專案：20261116_人形機器人單位經濟_v0.1.xlsx 輸入!E25:G25；20261116_智慧車單位經濟_v0.1.xlsx 輸入!D25:F25"
+    ],
+    "管理層與經營風格": [
+     "外部・未經本專案檢核：sec-api 整理 FY2026 10-K",
+     "外部・未經本專案檢核：同上"
+    ],
+    "同業與競爭態勢": [
+     "本專案：qualcomm 模型同業名單",
+     "本專案：20261116_智慧車單位經濟_v0.1.xlsx 下游取數!A1",
+     "本專案：segments.csv ADAS「依據與標記」；判斷"
+    ],
+    "主要客戶": [
+     "外部・未經本專案檢核：sec-api 整理 FY2026 10-K，2026-11-04",
+     "外部・未經本專案檢核：sec-api 2026-11-05；xenospectrum 2026-11-05",
+     "外部・未經本專案檢核：sec-api，2026-11-04",
+     "外部・未經本專案檢核：xenospectrum，2026-11-05"
+    ],
+    "前十大股東": [
+     "外部・未經本專案檢核：Simply Wall St，頁面更新 2026-09-08"
+    ],
+    "近期重大事件": [
+     "外部新聞：公司公告（SEC 8-K）",
+     "外部新聞：Zacks；xenospectrum",
+     "外部新聞：Zacks",
+     "外部新聞：xenospectrum"
+    ],
+    "需要觀察的事項": [
+     "本專案：qualcomm/README.md",
+     "本專案：20261116_智慧車單位經濟_v0.1.xlsx 說明!A10",
+     "本專案：20261116_人形機器人單位經濟_v0.1.xlsx 敏感度!A27:G27、A8:G8、A13:G13",
+     "本專案：segments.csv ADAS",
+     "外部新聞：Zacks"
+    ]
+   },
+   "missing": []
+  },
   "SMCI": {
    "meta": {
     "ticker": "SMCI",
@@ -14835,6 +14993,22 @@
     "model_ver": "v0.1.0",
     "px_date": "2026-12-18",
     "page": "stocks/wus.html"
+   }
+  },
+  "QCOM": {
+   "folder": "qualcomm",
+   "file": "20261221_Qualcomm個股模型_v0.1.html",
+   "title": "Qualcomm個股模型",
+   "date": "2026-12-21",
+   "ver": "v0.1",
+   "xlsx": "20261221_Qualcomm個股模型_v0.1.xlsx",
+   "read": {
+    "name": "Qualcomm",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/qualcomm.html"
    }
   },
   "ASML": {

@@ -1,0 +1,79 @@
+{
+ "company": "阿里巴巴集團",
+ "ticker": "9988",
+ "model_sheet": "PL",
+ "note": "公司報告分部（FY27Q1 起新口徑，業績公告分部表）：阿里巴巴電商集團（中國電商＝客戶管理收入＋直營、物流及其他；中國即時零售；國際電商；全球批發）、AI 雲與算力服務、AI 實驗室與應用、所有其他；另有未分配與分部間抵銷。公司只重編前一年同季（FY26Q1、FY26Q2），所以官方分部值取 FY27 上半年（FY27Q1＋FY27Q2）。命題模組：AI 雲營收＝前一年 x（1＋情境成長率）；雲端經調整 EBITA＝雲營收 x 雲端 EBITDA 利益率 − 雲端折舊（隨雲端資本支出滾動）。金額百萬人民幣。",
+ "official_segments": [
+  {
+   "name": "阿里巴巴電商集團",
+   "label": "阿里巴巴電商集團營收",
+   "period": "FY2027 上半年（FY27Q1＋FY27Q2）",
+   "value": 403099,
+   "unit": "百萬人民幣",
+   "source": "阿里巴巴 FY27Q1、FY27Q2 業績公告（SEC 6-K 附件 99.1；data/facts_alibaba.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+  },
+  {
+   "name": "AI 雲與算力服務",
+   "label": "AI 雲與算力服務營收",
+   "period": "FY2027 上半年（FY27Q1＋FY27Q2）",
+   "value": 109410,
+   "unit": "百萬人民幣",
+   "source": "阿里巴巴 FY27Q1、FY27Q2 業績公告（SEC 6-K 附件 99.1；data/facts_alibaba.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+  },
+  {
+   "name": "AI 實驗室與應用",
+   "label": "AI 實驗室與應用營收",
+   "period": "FY2027 上半年（FY27Q1＋FY27Q2）",
+   "value": 7773,
+   "unit": "百萬人民幣",
+   "source": "阿里巴巴 FY27Q1、FY27Q2 業績公告（SEC 6-K 附件 99.1；data/facts_alibaba.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+  },
+  {
+   "name": "所有其他",
+   "label": "所有其他營收",
+   "period": "FY2027 上半年（FY27Q1＋FY27Q2）",
+   "value": 56517,
+   "unit": "百萬人民幣",
+   "source": "阿里巴巴 FY27Q1、FY27Q2 業績公告（SEC 6-K 附件 99.1；data/facts_alibaba.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1577552/000110465926130115/tm2630263d1_ex99-1.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2027 上半年",
+  "revenue": 540472,
+  "operatingIncome": 44277,
+  "check": "電商集團 403,099＋AI 雲 109,410＋AI 實驗室 7,773＋所有其他 56,517＋未分配 1,325＋分部間抵銷 −37,652＝540,472，差 0（百萬人民幣）；FY26Q1、FY26Q2 重編值同樣對帳為 0（Seg 頁）"
+ },
+ "sublines": [
+  {
+   "parent": "阿里巴巴電商集團",
+   "labels": [
+    "中國電商（淘天：CMR＋直營、物流及其他）",
+    "中國即時零售（淘寶閃購、盒馬）",
+    "國際電商",
+    "全球批發"
+   ],
+   "values": {
+    "FY2027 上半年": {
+     "中國電商（淘天：CMR＋直營、物流及其他）": 209397,
+     "中國即時零售（淘寶閃購、盒馬）": 112052,
+     "國際電商": 53484,
+     "全球批發": 28166
+    }
+   },
+   "drivers": {
+    "中國電商（淘天：CMR＋直營、物流及其他）": "FY2027 下半年＝上半年 x 舊口徑 CMR 下半年／上半年季節性；FY2028 起年增 Assumed 線性",
+    "中國即時零售（淘寶閃購、盒馬）": "FY2027 下半年＝FY27Q2 x 2；FY2028 起年增 Assumed 線性",
+    "國際電商": "同上",
+    "全球批發": "同上"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：電商集團子線合計 − 電商集團"
+ ]
+}

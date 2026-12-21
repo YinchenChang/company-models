@@ -1,0 +1,231 @@
+{
+ "source": {
+  "file": "20261212_Tokenomics_v22.6.xlsx",
+  "current": "20261212_Tokenomics_v22.6.xlsx",
+  "version": "v22.6",
+  "commit": "58468b7d378cb6bc8025199942c5f9bfcb583ebb",
+  "extractedAt": "2026-12-21",
+  "repo": "YinchenChang/Tokenomics",
+  "recalculated": false,
+  "optional": [],
+  "generations": [
+   {
+    "name": "Hopper H100",
+    "code": "H100"
+   },
+   {
+    "name": "GB200 NVL72",
+    "code": "GB200"
+   },
+   {
+    "name": "GB300 NVL72",
+    "code": "GB300"
+   },
+   {
+    "name": "VR200 NVL72",
+    "code": "VR200"
+   },
+   {
+    "name": "Rubin Ultra（MGX NVL 單架，72 GPU）",
+    "code": "RU"
+   }
+  ],
+  "note": "主值取「基準」成本情境；低成本／高成本只作敏感度。每 GW＝IT 關鍵電力（Tokenomics Interface 第 1 列）。"
+ },
+ "items": {
+  "IF_CapexTotal": {
+   "sheet": "Interface",
+   "ref": "Interface!C11:Q11",
+   "label": "每 GW 資本支出 — 合計",
+   "unit": "$B",
+   "kind": "gen_cost",
+   "values": {
+    "Hopper H100": {
+     "低成本": 31.6322694,
+     "基準": 40.180214,
+     "高成本": 50.3067434
+    },
+    "GB200 NVL72": {
+     "低成本": 30.8513904,
+     "基準": 36.685174,
+     "高成本": 43.8362044
+    },
+    "GB300 NVL72": {
+     "低成本": 38.7669024,
+     "基準": 44.907224,
+     "高成本": 55.4686064
+    },
+    "VR200 NVL72": {
+     "低成本": 42.2090232,
+     "基準": 50.256352,
+     "高成本": 58.8235752
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": 46.057578,
+     "基準": 62.75578,
+     "高成本": 81.667558
+    }
+   },
+   "cells": {
+    "Hopper H100": {
+     "低成本": "Interface!C11",
+     "基準": "Interface!D11",
+     "高成本": "Interface!E11"
+    },
+    "GB200 NVL72": {
+     "低成本": "Interface!F11",
+     "基準": "Interface!G11",
+     "高成本": "Interface!H11"
+    },
+    "GB300 NVL72": {
+     "低成本": "Interface!I11",
+     "基準": "Interface!J11",
+     "高成本": "Interface!K11"
+    },
+    "VR200 NVL72": {
+     "低成本": "Interface!L11",
+     "基準": "Interface!M11",
+     "高成本": "Interface!N11"
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": "Interface!O11",
+     "基準": "Interface!P11",
+     "高成本": "Interface!Q11"
+    }
+   }
+  },
+  "IF_HoldEcon": {
+   "sheet": "Interface",
+   "ref": "Interface!C13:Q13",
+   "label": "每 GW 年持有成本 — 經濟口徑",
+   "unit": "$B/年",
+   "kind": "gen_cost",
+   "values": {
+    "Hopper H100": {
+     "低成本": 6.79107465326444,
+     "基準": 9.70308728611469,
+     "高成本": 15.0607832531286
+    },
+    "GB200 NVL72": {
+     "低成本": 6.6118162762144,
+     "基準": 8.82816556596761,
+     "高成本": 13.0195731573887
+    },
+    "GB300 NVL72": {
+     "低成本": 8.42889912085495,
+     "基準": 10.8864110021101,
+     "高成本": 16.6891556141369
+    },
+    "VR200 NVL72": {
+     "低成本": 9.21907146281596,
+     "基準": 12.2254710045841,
+     "高成本": 17.7475212596345
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": 10.1025446864987,
+     "基準": 15.3544827030524,
+     "高成本": 24.953933015791
+    }
+   },
+   "cells": {
+    "Hopper H100": {
+     "低成本": "Interface!C13",
+     "基準": "Interface!D13",
+     "高成本": "Interface!E13"
+    },
+    "GB200 NVL72": {
+     "低成本": "Interface!F13",
+     "基準": "Interface!G13",
+     "高成本": "Interface!H13"
+    },
+    "GB300 NVL72": {
+     "低成本": "Interface!I13",
+     "基準": "Interface!J13",
+     "高成本": "Interface!K13"
+    },
+    "VR200 NVL72": {
+     "低成本": "Interface!L13",
+     "基準": "Interface!M13",
+     "高成本": "Interface!N13"
+    },
+    "Rubin Ultra（MGX NVL 單架，72 GPU）": {
+     "低成本": "Interface!O13",
+     "基準": "Interface!P13",
+     "高成本": "Interface!Q13"
+    }
+   }
+  },
+  "L1_RevPerGW25": {
+   "sheet": "L1",
+   "ref": "L1!D139",
+   "label": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
+   "unit": "$B/GW/年",
+   "condition": "＝SRC_DEM_007 ÷ AL_FleetGW25；低＝÷ 高端 GW、高＝÷ 低端 GW",
+   "kind": "single",
+   "values": 11.5888624576113,
+   "cell": "L1!D139",
+   "range": {
+    "低": 10.456,
+    "高": 13.07,
+    "def": "低＝÷ GW 1.25；高＝÷ GW 1.0",
+    "cells": {
+     "低": "L1!E139",
+     "高": "L1!F139"
+    }
+   },
+   "external": {
+    "srcId": "無外部對照",
+    "外部低": "—",
+    "外部高": "—"
+   }
+  },
+  "L1_RevPerGW25_Lo": {
+   "sheet": "L1",
+   "ref": "L1!E139",
+   "label": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
+   "unit": "$B/GW/年",
+   "condition": "＝SRC_DEM_007 ÷ AL_FleetGW25；低＝÷ 高端 GW、高＝÷ 低端 GW",
+   "kind": "single",
+   "values": 10.456,
+   "cell": "L1!E139",
+   "range": {
+    "低": 10.456,
+    "高": 13.07,
+    "def": "低＝÷ GW 1.25；高＝÷ GW 1.0",
+    "cells": {
+     "低": "L1!E139",
+     "高": "L1!F139"
+    }
+   },
+   "external": {
+    "srcId": "無外部對照",
+    "外部低": "—",
+    "外部高": "—"
+   }
+  },
+  "L1_RevPerGW25_Hi": {
+   "sheet": "L1",
+   "ref": "L1!F139",
+   "label": "每上線 GW 營收（2025；$B/GW/年）＝SRC_DEM_007 ÷ 平均上線 GW",
+   "unit": "$B/GW/年",
+   "condition": "＝SRC_DEM_007 ÷ AL_FleetGW25；低＝÷ 高端 GW、高＝÷ 低端 GW",
+   "kind": "single",
+   "values": 13.07,
+   "cell": "L1!F139",
+   "range": {
+    "低": 10.456,
+    "高": 13.07,
+    "def": "低＝÷ GW 1.25；高＝÷ GW 1.0",
+    "cells": {
+     "低": "L1!E139",
+     "高": "L1!F139"
+    }
+   },
+   "external": {
+    "srcId": "無外部對照",
+    "外部低": "—",
+    "外部高": "—"
+   }
+  }
+ }
+}
