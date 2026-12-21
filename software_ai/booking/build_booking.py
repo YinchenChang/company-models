@@ -112,6 +112,7 @@ inp("val_date", "評價日（資產負債表日；DCF 價值日）", "日期", N
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(@px_date@,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("fye26", "FY2026 會計年度結束日", "日期", None, FYE26, None, "Verified", "會計年度＝曆年")
 inp("px", f"現價（BKNG，NASDAQ，{PXD} 收盤，美元／股）", "美元", None, sg("px")[1], None, "Verified", sg("px")[5], "Yahoo Finance 日線收盤（未還原股利）；單一來源；2026-04-02 一拆二十五後", "0.00")
+inp("sh_cover", "流通股數（10-Q 封面 2026-10-26；只用於本公司現行 P/S，與同業 P/S 檔、StockAnalysis 市值口徑一致）", "百萬股", None, sg("sh_cover")[1], None, "Verified", sg("sh_cover")[5], "本公司現行 P/S＝現價 x 封面流通股 ÷ 近四季營收；每股價值、WACC 權重與股權橋不用此值", "#,##0.0")
 inp("sh_out", "流通股數（2026-09-30：發行 1,618 − 庫藏 872）", "百萬股", None, sg("sh_out")[1], None, "Verified", sg("sh_out")[5], "評價日之後的買回不計（現金與股數同一日）；資產負債表以百萬股取整", "#,##0.0")
 inp("rsu_n", "未既得限制型股票單位（RSU，2026-09-30）", "百萬股", None, sg("rsu_n")[1], None, "Verified", sg("rsu_n")[5], "", "#,##0.000")
 inp("psu_n", "未既得績效股票單位（PSU，2026-09-30）", "百萬股", None, sg("psu_n")[1], None, "Verified", sg("psu_n")[5], "以目前可能達成數計", "#,##0.000")
@@ -128,7 +129,7 @@ inp("debt_lt", "長期債務（2026-09-30，帳面值）", "百萬美元", None,
 inp("debt0", "有息債務合計（短期＋長期）", "百萬美元", None, "=@debt_st@+@debt_lt@", None, "Derived", "上列兩項相加", "", "#,##0.0")
 inp("ftc_liab", "FTC 案應計負債（2026-09-30；尚未支付）", "百萬美元", None, sg("ftc_liab")[1], None, "Verified", sg("ftc_liab")[5], "已在 Q3 2026 損益認列、現金尚未流出 → 股權橋視同債務扣除（評價日之後的現金流不含此項，不重複）", "#,##0.0")
 inp("esp_liab", "西班牙 CNMC 罰款應計負債（2026-09-30）", "百萬美元", None, sg("esp_liab")[1], None, "Verified", sg("esp_liab")[5], "上訴中、繳納暫停；同上視同債務", "#,##0.0")
-inp("legal_k", "法律應計負債計入股權橋的比例（FTC＋西班牙罰款）", "%", 0.0, 1.0, None, "Assumed", "兩項皆已認列負債、預期以現金支付；低案＝0（假設上訴成功或和解金額已含在營運現金流）", "", "0%")
+inp("legal_k", "法律應計負債計入股權橋的比例（FTC＋西班牙罰款）", "%", 0.0, 1.0, 1.0, "Assumed", "兩項皆已認列負債、預期以現金支付；低案＝0（假設上訴成功或和解金額已含在營運現金流）；高案＝全額計入（基準已是上限，應計金額上修另列待判斷）", "", "0%")
 inp("dps_q4", "第四季已宣告、評價日後支付的每股股利（2026-12-31 支付）", "美元", None, sg("dps_q4")[1], None, "Verified", sg("dps_q4")[5], "只在 DCF 推到目標時點時扣一次（Val 頁 dcf12）；股權橋不再扣，避免重複", "0.00")
 
 sec("B. 營收：間夜數 x 每間夜總預訂額＝總預訂額；商家／代理總預訂額 x 抽成率；廣告及其他（FY2026E 第四季由 Q3 2026 x 上年季節性 x (1＋h_q4) 推得）")
@@ -150,13 +151,13 @@ inp("g_adv27", "廣告及其他營收年增 FY2027", "%", 0.03, 0.08, 0.12, "Ass
 inp("g_adv32", "廣告及其他營收年增 FY2032（FY2027 起線性）", "%", 0.0, 0.05, 0.08, "Assumed", "無直接證據", "", "0.0%")
 inp("ag26", "AI 代理（大型語言模型與消費者代理）帶來的總預訂額占比 FY2026E", "%", 0.002, 0.005, 0.01, "Assumed", "公司法說：LLM 轉介的間夜「遠低於」Booking.com 間夜的 1%（Interested-party，PhocusWire 整理）", "只作代理效果的起點；FY2026E 實績已含", "0.0%")
 inp("agp_A", "情境 A：AI 代理帶來的總預訂額占比 FY2032（由 FY2026E 線性）", "%", None, 0.10, None, "Assumed", "Google AI Mode 2026-08 起在美國提供對話內訂房，Booking.com、Priceline 為夥伴且仍是交易方（Interested-party，Skift）；OpenAI 付費轉介合作", "A＝代理普及較慢（執行長稱消費端代理在歐洲等地可能比預期慢）", "0%")
-inp("agp_B", "情境 B：同上", "%", None, 0.15, None, "Assumed", "同上；基準＝FY2032 約七分之一總預訂額經 AI 代理", "", "0%")
+inp("agp_B", "情境 B：同上", "%", 0.10, 0.15, 0.25, "Assumed", "同上；基準＝FY2032 約七分之一總預訂額經 AI 代理", "", "0%")
 inp("agp_C", "情境 C：同上", "%", None, 0.25, None, "Assumed", "同上；C＝代理成為主要旅遊搜尋與比價入口", "", "0%")
 inp("agu_A", "情境 A：AI 代理總預訂額中屬新增需求的比例（其餘為由直接通路或付費搜尋移轉）", "%", None, 0.30, None, "Assumed", "Priceline、Agoda 的 AI 助理使用者轉換率約為兩倍（Interested-party）；代理把長尾住宿與連結行程（機票＋住宿）帶給新旅客", "受益端：Booking 成為代理的後端（庫存、評論、會員價、支付）", "0%")
-inp("agu_B", "情境 B：同上", "%", None, 0.15, None, "Assumed", "同上；基準", "", "0%")
+inp("agu_B", "情境 B：同上", "%", 0.05, 0.15, 0.30, "Assumed", "同上；基準", "", "0%")
 inp("agu_C", "情境 C：同上", "%", None, 0.05, None, "Assumed", "同上；C＝代理主要是把既有訂房搬到模型商介面", "", "0%")
 inp("agc_A", "情境 A：AI 代理總預訂額上的抽成流失比例（代理方分潤、比價壓價、飯店直訂）", "%", None, 0.10, None, "Assumed", "Google AI Mode 夥伴同時有 Marriott、Hilton、IHG 等直訂連鎖；是否向夥伴收費未揭露（Interested-party，Skift）", "侵蝕端：代理繞過 Booking 的搜尋入口、壓低抽成", "0%")
-inp("agc_B", "情境 B：同上", "%", None, 0.25, None, "Assumed", "同上；基準＝四分之一抽成流失（付費轉介分潤＋部分轉飯店直訂）", "", "0%")
+inp("agc_B", "情境 B：同上", "%", 0.10, 0.25, 0.45, "Assumed", "同上；基準＝四分之一抽成流失（付費轉介分潤＋部分轉飯店直訂）", "", "0%")
 inp("agc_C", "情境 C：同上", "%", None, 0.45, None, "Assumed", "同上；C＝代理掌握比價與結帳、對 OTA 收高額通路費或直接導向飯店", "", "0%")
 
 sec("C. 成本：行銷與銷售及其他費用占總預訂額、固定費用（人事＋一般及行政＋資訊科技）占營收")
@@ -173,6 +174,7 @@ inp("y_cash", "現金收益率（EPS 用）", "%", 0.04, 0.05, 0.06, "Assumed", 
 inp("fin_net", "營業外淨額（年；現金收益 − 債務 x 稅前負債成本；不預測匯兌與股權投資損益）", "百萬美元", None, "=@y_cash@*@cash_c@-(@rf@+@kd_sp@)*@debt0@", None, "Derived", "上列與 F 節", "只進損益與 EPS，不進 FCFF；實際利息費用 Q3 2026 年化約 1,244（含稅務應計利息）", "#,##0")
 inp("tax", "稅率", "%", 0.17, 0.21, 0.24, "Assumed", "有效稅率 FY2023 21.7%、FY2024 19.3%、FY2025 20.9%、9M 2026 22.1%（Hist、Q 頁）；荷蘭創新盒 9%、法定 25.8%", "", "0.0%")
 inp("wc_k", "營運資金增加占營收增量（負＝現金流入）", "%", -0.15, 0.0, 0.05, "Assumed", "商家模式下旅客先付款（遞延商家預訂 9M 2026 增 1,180）而應收也增加（+497）；FY2025 營運資金合計流入約 535（Q 頁現金流量）", "基準不計營運資金流入（保守）", "0%")
+inp("div_n", "目標時點前、FY2026 年底之後的季度股利支付次數（支付日＝FY2026 年底後每隔三個月的月底：2027-03-31、06-30、09-30、12-31；支付日在目標時點當日或之前者計入）", "次", None, "=" + "+".join(f"IF(EDATE(@fye26@,{3*k})<=@tp_date@,1,0)" for k in range(1, 9)), None, "Derived", "季度支付日型態（2026-12-31 支付第四季股利，沿用同一季末月底型態；2027 年各季支付日公司尚未宣告，Assumed）；最多算到 FY2026 年底後兩年", "每次金額＝每股股利（年）÷ 4＝0.42", "0")
 inp("dps0", "每股股利（年；2026 年每季 0.42）", "美元", None, 1.68, None, "Verified", FN.SRC["xbrl"] + "（XBRL CommonStockDividendsPerShareDeclared：2026 Q1–Q3 各 0.42）", "收支關卡的股利項＝每股股利 x 流通股數；不預測調升與買回", "0.00")
 
 sec("F. 折現率與估值規則")
@@ -762,7 +764,7 @@ r += 1
 for k, lab in (("pvx", "明確期 FCFF 現值（含 stub）"), ("nop33", "FY2033 NOPAT＝MAX(0, FY2032 NOPAT x (1 + g))（持續虧損不外推到永續）"), ("tv", "永續價值＝NOPAT(FY2033) x (1 − g／RONIC)／(WACC − g)"), ("pvtv", "永續價值現值"), ("ev", "企業價值 EV"),
                ("tvsh", "永續價值占 EV（EV ≤ 0 時顯示 N/M）"), ("evf", "加權用企業價值 EV（下限 0＝MAX(0, EV)；G9 第 1 條，預設、可撤回：In 頁 ev_floor 改 0；原始讀數見 EV 列）"), ("ncash", "＋現金及約當現金（2026-09-30）"),
                ("inv", "＋長期投資 x 計入比例（In 頁 inv_k）"), ("debt", "− 有息債務（短期＋長期，帳面值）"), ("legal", "− 法律應計負債（FTC 案＋西班牙罰款）x 計入比例（In 頁 legal_k）"), ("eqv", "股權價值"), ("shv", "每股價值（美元，評價日）"), ("shvf", "加權用每股價值（美元，評價日；以加權用 EV 計）"),
-               ("nonop_ps", "其中非營運資產每股（美元；現金＋長期投資 − 債務 − 法律應計負債）"), ("dcf12", "DCF 情境價值推到 12 個月後（美元；加權用每股價值 x (1+ke) − 評價日後至目標時點的股利〔第四季已宣告 0.42＋FY2027 起每年 1.68 按天數〕）"),
+               ("nonop_ps", "其中非營運資產每股（美元；現金＋長期投資 − 債務 − 法律應計負債）"), ("dcf12", "DCF 情境價值推到 12 個月後（美元；加權用每股價值 x (1+ke) − 評價日後至目標時點的股利〔第四季已宣告 0.42＋FY2026 年底後、目標時點前的季度支付次數 x 0.42〕）"),
                ("tvck", "終值假設是否自洽（DCF 規格 v1.1 檢查列）：終端年（FY2032）EBIT 為正且情境企業價值排序 A≥B≥C")):
     VR[k] = r; put(V, f"A{r}", lab); r += 1
 r += 1
@@ -838,7 +840,7 @@ for j in range(3, 10):
         c_ = DC[f"{CL[j]}{DR[s]['int']}"]
         c_.value = c_.value.replace("KDROW", str(VR["kd"]))
 SCOL = {"A": "B", "B": "C", "C": "D"}
-DIVW = f"({I('dps_q4')}+{I('dps0')}*({I('tp_date')}-{I('fye26')})/365)"
+DIVW = f"({I('dps_q4')}+{I('dps0')}/4*{I('div_n')})"
 Tyrs = f"(({I('tp_date')}-{I('val_date')})/365)"
 put(V, f"B{VR['rel']}", f"={I('rel_adj')}", None, None, "0.00")
 put(V, f"B{VR['ps_med']}", f"={I('ps_med_in')}", None, None, "0.00")
@@ -880,7 +882,7 @@ put(V, f"B{VR['tvck']}", f'=IF(AND({_ebt[0]}>0,{_ebt[1]}>0,{_ebt[2]}>0,B{VR["ev"
 put(V, f"B{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['gb']}", None, None, "#,##0")
 put(V, f"C{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['ag_gb']}", None, None, "#,##0")
 put(V, f"D{VR['ai_ref']}", f"=PL!{CL[9]}{PR['B']['take']}", None, None, "0.00%")
-put(V, f"B{VR['own_ps']}", f"={I('px')}*{I('sh_out')}/Q!N{QROW['rev']}", None, None, "0.00")
+put(V, f"B{VR['own_ps']}", f"={I('px')}*{I('sh_cover')}/Q!N{QROW['rev']}", None, None, "0.00")
 put(V, f"B{VR['own_ratio']}", f"=B{VR['own_ps']}/B{VR['ps_med']}", None, None, "0.00")
 put(V, f"B{VR['own_rerate']}", f"=B{VR['tpcomp']}/B{VR['px']}-1", None, None, "0.0%")
 put(V, f"B{VR['own_pe']}", f"=IF(PL!{CL[4]}{PR['B']['eps']}<=0,\"不適用（EPS 非正）\",B{VR['px']}/PL!{CL[4]}{PR['B']['eps']})", None, None, "0.0")
@@ -1042,7 +1044,7 @@ for s_, c_ in zip("ABC", "BCD"):
     put(RC_, f"{c_}{SB['tv']}", f"={I('sbc_pct')}*PL!{CL[9]}{Rr['rev']}*(1+Val!$B${VR['g']})*(1-Val!$B${VR['g']}/Val!$B${VR['ronic']})/(Val!$B${VR['wacc']}-Val!$B${VR['g']})*DCF!{CL[9]}$7*(1+Val!$B${VR['wacc']})^(-0.5)", None, None, "#,##0.0")
     put(RC_, f"{c_}{SB['eqv']}", f"=Val!{c_}{VR['eqv']}-Val!{c_}{VR['ev']}+IF({I('ev_floor')}=1,MAX(0,Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']}),Val!{c_}{VR['ev']}+{c_}{SB['pv']}+{c_}{SB['tv']})", None, None, "#,##0.0")
     put(RC_, f"{c_}{SB['shv']}", f"={c_}{SB['eqv']}/{I('sh_val')}", None, None, "0.00")
-    put(RC_, f"{c_}{SB['d12']}", f"={c_}{SB['shv']}*(1+Val!$B${VR['ke']})^{Tyrs}-{I('dps0')}*{Tyrs}", None, None, "0.00")
+    put(RC_, f"{c_}{SB['d12']}", f"={c_}{SB['shv']}*(1+Val!$B${VR['ke']})^{Tyrs}-{DIVW}", None, None, "0.00")
 put(RC_, f"E{SB['pv']}", "股票薪酬加回＝占營收比 x 營收，加到 FCFF（FY2026 取第四季約四分之一年）；永續價值同比例")
 RCR["sbc_tp"] = r
 put(RC_, f"A{r}", "DCF 目標價（股票薪酬加回，情境加權）"); put(RC_, f"B{r}", f"={I('tpw_A')}*B{SB['d12']}+{I('tpw_B')}*C{SB['d12']}+{I('tpw_C')}*D{SB['d12']}", None, None, "0.00"); put(RC_, f"E{r}", "對照：標準 DCF 目標價見 Val 頁；不進加權目標價"); r += 1
@@ -1231,7 +1233,7 @@ put(RD, "A14", "與標準規格與樣板的偏離：(1) 公司不揭露平均房
               "(3) EBIT（DCF）＝GAAP 營業利益（股份薪酬計為費用）；FY2026E 含 FTC 案一次性減項（營收 −900、一般及行政 −100），預測年不再發生，費用率起點剔除；(4) 股權橋扣有息債務（帳面值，多為歐元債）與法律應計負債（FTC 1,000、西班牙罰款 469，legal_k），加長期投資（inv_k）；"
               "(5) 第四季已宣告股利 0.42 只在 DCF 推到目標時點時扣一次，股權橋不扣；(6) 收支關卡期間 FY2026–FY2030，股利每年 1.68 美元 x 流通股、不預測調升與買回；(7) 預測年不預測歐元債匯兌與股權投資損益。")
 put(RD, "A15", "路線歸屬：Booking 屬 AI 軟體地圖「電商、旅遊與本地服務平台」次產業（AI 方向分歧：被代理侵蝕的代表命題）；模型檔放 software_ai/booking。整合由主持者依 README.md「整合待辦」處理。")
-put(RD, "A16", "已知限制：AI 代理成交的間夜與總預訂額占比、Google 與 OpenAI 的通路費率、平均房價金額、直接通路比例精確值、分品牌營收、FY2028 共識均未找到（見 research_booking.md）；同業只有 3 家（Expedia、Airbnb、Trip.com），中位數就是中間那家 Trip.com 的倍數，兩端的 Airbnb 與 Expedia 差距很大（Sens 列 ps_med_in 低案與 rel_adj 區間）。")
+put(RD, "A16", "已知限制：AI 代理成交的間夜與總預訂額占比、Google 與 OpenAI 的通路費率、平均房價金額、直接通路比例精確值、分品牌營收、FY2028 共識均未找到（見 research_booking.md）；同業只有 3 家（Expedia、Airbnb、Trip.com），中位數就是中間那家 Trip.com 的倍數，兩端的 Airbnb 與 Expedia 差距很大（Sens 列 ps_med_in 低案與 rel_adj 區間）。因此同業中位數實際由 Trip.com 一家決定；相對倍數取資料庫低值 0.437 時目標價轉為放空（評等級距改變），這個結論高度依賴 Trip.com 一家與 3 家同業的倍數。補同業（MakeMyTrip、TripAdvisor、trivago、Despegar）留給後續版本，需先把收盤價進收盤檔。")
 put(RD, "A17", FX("逾期標示（G2 第 10 條，與現價基準日 ", T0(I("px_date"), "yyyy-mm-dd"), " 相差超過 2 個交易日者）：無風險利率 ", e(Vv("rf_flag")), "；同業 P/S 資料日早於現價日者 ",
                   e(f'COUNTIF(Val!E{VR["peers"][list(PSP["peers"])[0]]}:E{VR["peer_end"]},"逾期*")'), " 家。逾期值仍列入，下次改版更新。"))
 put(RD, "A18", "驅動 → 推導對照表（每頁輸入、推導量、因果方向）", BOLD)
@@ -1292,7 +1294,7 @@ _SC = list((SENS or {}).get("cases", {}).items())
 _NG = [(k, v) for k, v in _SC if isinstance(v.get("gate"), (int, float)) and v["gate"] < 0]
 put(RD, "A52", FX("失效條件（可觀察）：收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利，情境 B ", T0(Vv("gate_B"), "#,##0"), " 百萬美元）", e(Vv("gate_chk")), "；敏感度 ", str(len(_SC)), " 案中收支關卡不通過 ", str(len(_NG)), " 案。",
                   "估值評等（", e(Vv("val_rating")), "）的推翻條件見重判觸發點與 Recon 頁反解。"))
-put(RD, "A53", "待判斷（交專案負責人）：(1) 法律應計負債（FTC 1,000、西班牙罰款 469）是否全額扣入股權橋（本版扣，Sens 列 legal_k）；(2) 同業名單是否加入 MakeMyTrip、TripAdvisor、trivago（需補收盤檔）；(3) 營運資金流入（商家模式的旅客預付款）本版不計，wc_k＝0（Sens 低案 −15%）。")
+put(RD, "A53", "待判斷（交專案負責人）：(1) 法律應計負債（FTC 1,000、西班牙罰款 469）是否全額扣入股權橋（本版扣，Sens 列 legal_k）；(2) 同業名單是否加入 MakeMyTrip、TripAdvisor、trivago、Despegar（需先補收盤檔；現行 3 家的中位數由 Trip.com 一家決定）；(3) 營運資金流入（商家模式的旅客預付款）本版不計，wc_k＝0（Sens 低案 −15%）。")
 for rr_ in list(range(1, 18)) + [29, 30, 31, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]:
     RD[f"A{rr_}"].alignment = Alignment(wrap_text=True, vertical="top")
 RD.column_dimensions["A"].width = 120
