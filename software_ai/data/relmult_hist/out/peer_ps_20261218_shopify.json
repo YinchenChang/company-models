@@ -1,0 +1,35 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/shopify.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "shopify": {
+   "ticker": "SHOP",
+   "own_ps": 15.0483,
+   "groups": {
+    "all": {
+     "peer_median_ps": 1.7376,
+     "n_peers": 5,
+     "n_listed": 5,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "AMZN": 3.58,
+      "MELI": 1.92,
+      "SE": 1.51,
+      "PYPL": 1.3408,
+      "XYZ": 1.7376
+     },
+     "db_last_quarter": {
+      "q": "2026-09-30",
+      "median": 1.97,
+      "n_peers": 5
+     },
+     "change_vs_db": -0.11796954314720809,
+     "note": ""
+    }
+   }
+  }
+ }
+}
