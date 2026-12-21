@@ -1,15 +1,20 @@
-"""Intuit（INTU）個股閱讀頁 v1.0。用法：python3 intuit.py 輸出.html 清單.json（在 company-models 根目錄的相對路徑讀模型）。"""
+"""Intuit（INTU）個股閱讀頁（v2.1 起現價讀模型：AI 軟體地圖每週換價寫入模型 In 頁現價）。用法：python3 intuit.py 輸出.html 清單.json（在 company-models 根目錄的相對路徑讀模型）。"""
 import sys, math
 from swp import *
 
 P = "Intuit"
-s = S(P, "software_ai/intuit/dist/*Intuit個股模型_v*.xlsx", "美元", "百萬美元", 269.89, "2026-12-16",
-      "stockanalysis.com 歷史頁 INTU 收盤（2026-12-17 抓取）")
+GLOB = "software_ai/intuit/dist/*Intuit個股模型_v*.xlsx"
+import glob as _g, os as _os, openpyxl as _ox, stocklib as _sl
+_v = _ox.load_workbook(sorted(_g.glob(_os.path.join(_sl.REPO, GLOB)))[-1], data_only=True)["Val"]
+assert str(_v["A5"].value).startswith("現價") and str(_v["A6"].value).startswith("股價基準日")
+PXD = _v["B6"].value.strftime("%Y-%m-%d"); MD = PXD[5:]           # 模型現價日（每週換價後＝最新收盤日）
+s = S(P, GLOB, "美元", "百萬美元", float(_v["B5"].value), PXD,
+      "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價；software_ai/data/px/closes_" + PXD.replace("-", "") + ".csv）")
 N, Sx, A, raw, calc = s.N, s.Sx, s.A, s.raw, s.calc
 UN, MU = s.un, s.mu
 SC = ["樂觀（A）", "基準（B）", "保守（C）"]
 
-px = N("橫幅", "模型現價（2026-12-11）", "Val", f"B{A('Val', 5, '現價')}")
+px = N("橫幅", f"模型現價（{PXD}）", "Val", f"B{A('Val', 5, '現價')}")
 tp = N("橫幅", "加權目標價", "Val", f"B{A('Val', 10, '加權目標價')}")
 tp_dcf = N("估值", "現金流折現目標價", "Val", f"B{A('Val', 8, 'DCF 目標價')}")
 tp_cmp = N("估值", "同業比較目標價", "Val", f"B{A('Val', 9, 'Comparable 目標價')}")
@@ -50,8 +55,8 @@ cases, rates, flips, up_fl, ch1 = fig1(s, tp, rate, picks)
 tp_relnow_r = rating(U(tp_relnow))
 op_fl = [x for x in flips if not x["val"]]
 c1 = card("c1", "圖 1b", "把關鍵假設換掉，評等會變嗎？",
-          (f"<b>營運面的換法沒有一個把評等往下改</b>（{len(op_fl)} 個往上）<b>；唯一會降到中立的，是假設同業倍數永遠停在現況。</b>" if all(x["tp"] > tp for x in op_fl) else f"<b>有 {sum(1 for x in op_fl if x['tp'] < tp)} 個營運面換法會把評等往下改：</b>" + "、".join(short(x["name"]) for x in op_fl if x["tp"] < tp) + "。")
-          + f"Intuit 現在的股價營收比只有同業的 {fmt(rel_now, 2)} 倍（模型現價日 12-11，同業同日），模型假設回到 {fmt(rel_mult, 2)} 倍；若停在現況，加權目標價 {fmt(tp_relnow, 0)} {UN}（{spct(U(tp_relnow))}），是{tp_relnow_r}。"
+          (("<b>營運面的換法沒有一個改變評等</b><b>；" if not op_fl else f"<b>營運面的換法沒有一個把評等往下改</b>（{len(op_fl)} 個往上）<b>；") + f"唯一會降到中立的，是假設同業倍數永遠停在現況。</b>" if all(x["tp"] > tp for x in op_fl) else f"<b>有 {sum(1 for x in op_fl if x['tp'] < tp)} 個營運面換法會把評等往下改：</b>" + "、".join(short(x["name"]) for x in op_fl if x["tp"] < tp) + "。")
+          + f"Intuit 現在的股價營收比只有同業的 {fmt(rel_now, 2)} 倍（模型現價日 {MD}，同業同日），模型假設回到 {fmt(rel_mult, 2)} 倍；若停在現況，加權目標價 {fmt(tp_relnow, 0)} {UN}（{spct(U(tp_relnow))}），是{tp_relnow_r}。"
           f"敏感度表 {len(s.sens_rows)} 個案例中，有 {len(flips)} 個以最新收盤算會改評等，{up_fl} 個往上。",
           ch1,
           f"每一列是模型改一項輸入後整本重算的加權目標價（長條顏色＝該讀法照評等規則的評等，用最新收盤 {fmt(s.px2, 2)} {UN} 算）。評等規則：上檔大於 +50% 強力買進、+25%～+50% 買進、−25%～+25% 中立、−50%～−25% 放空、小於 −50% 強力放空。"
@@ -122,9 +127,9 @@ dcf_only = U(tp_dcf)
 
 c1b = card("c1b", "圖 1｜本頁最重要的一張", "市場現在的定價，相當於模型的哪一個情境？",
            f"<b>比保守情境還低。</b>保守情境假設自助型 TurboTax 每年縮 {pct(rho[2], 0)}、Credit Karma 的風險部分每年縮 {pct(rhock[2], 0)}，TurboTax 營收由 {fmt(tt_c[0], 0)} 掉到 2033 年 {fmt(tt_c[1], 0)} {MU}；這樣算出的現金流價值仍有每股 {fmt(vps[2], 0)} {UN}，最新收盤只有 {fmt(s.px2, 2)}。"
-           f"換成企業價值：12-11 收盤 {fmt(px, 2)} 隱含 {fmt(ev_im / 1000, 1)} 十億美元，保守情境 {fmt(evS[2] / 1000, 1)}、基準 {fmt(evS[1] / 1000, 1)}。",
+           f"換成企業價值：{MD} 收盤 {fmt(px, 2)} 隱含 {fmt(ev_im / 1000, 1)} 十億美元，保守情境 {fmt(evS[2] / 1000, 1)}、基準 {fmt(evS[1] / 1000, 1)}。",
            hbar_chart([(f"{nm}情境的現金流價值", v) for nm, v in zip(("樂觀", "基準", "保守"), vps)], UN, colors=[C[1], C[0], C[7]], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=250),
-           "現金流價值＝模型把各情境的未來自由現金流（股票薪酬當成本）折現到評價日的每股價值，還沒加 12 個月的報酬，所以比目標價低。三個情境只差在 AI 侵蝕與代理取用費；QuickBooks 的成長與費用假設相同。現價隱含的企業價值是模型用 12-11 收盤反解的。",
+           "現金流價值＝模型把各情境的未來自由現金流（股票薪酬當成本）折現到評價日的每股價值，還沒加 12 個月的報酬，所以比目標價低。三個情境只差在 AI 侵蝕與代理取用費；QuickBooks 的成長與費用假設相同。現價隱含的企業價值是模型用 " + MD + " 收盤反解的。",
            "Val!C43:E43、C41:E41；RevDCF!B13；In!E108:E113；Seg 保守情境 TurboTax 列。")
 
 T1 = [["企業記帳（QuickBooks）是成長引擎，AI 代理要讀寫它、不是取代它",
@@ -162,15 +167,15 @@ four = [("現金流折現", tp_dcf), ("同業比較（股價營收比）", tp_cm
 c2 = card("c2", "圖 2", "四個目標價對最新收盤，各在哪裡？",
           f"<b>兩個方法都在現價之上：現金流折現 {fmt(tp_dcf, 0)}、同業比較 {fmt(tp_cmp, 0)} {UN}</b>，各半 {fmt(tp, 0)}（{spct(up)}，{rate}）。賣方平均 {fmt(cons, 0)} {UN}是財報與 Credit Karma 下修前的舊值。",
           hbar_chart(four, UN, colors=[C[0], C[1], RCOL[rate], "#9aa0a6"], ref=(s.px2, f"最新收盤 {fmt(s.px2, 2)}"), ml=250),
-          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}、股票薪酬當成本。同業比較：6 家同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 相對倍數 {fmt(rel_mult, 2)}，乘 12 個月後的近四季營收。兩法各 50%。模型的評等用 {fmt(px, 2)}（12-11）算是{rate_m}。", "Val!B8:B10；Recon!E18。")
+          f"目標價都是 12 個月後的價值。現金流折現：折現率 {pct(wacc, 1)}、股票薪酬當成本。同業比較：6 家同業中位股價營收比 {fmt(ps_peer, 2)} 倍 × 相對倍數 {fmt(rel_mult, 2)}，乘 12 個月後的近四季營收。兩法各 50%。模型的評等用 {fmt(px, 2)}（{MD}）算是{rate_m}。", "Val!B8:B10；Recon!E18。")
 t2 = tcard("t2", "表 2", "三個情境的目標價差多少？",
            f"樂觀 {fmt(tpS[0], 0)}、基準 {fmt(tpS[1], 0)}、保守 {fmt(tpS[2], 0)} {UN}；<b>連保守情境都比最新收盤高 {pct(U(tpS[2]), 0)}</b>。三個情境只在 AI 侵蝕與代理取用費不同，差距不大。",
            table(["項目"] + SC, [["現金流折現"] + [fmt(v, 0) for v in dcfS], ["同業比較"] + [fmt(v, 0) for v in cmpS], ["兩法各半"] + [fmt(v, 0) for v in tpS], ["相對最新收盤"] + [spct(U(v), 0) for v in tpS]]),
            f"情境權重 25%／50%／25%。基準情境永續價值占企業價值 {pct(tvs, 0)}。", "Val!C44:E44、C54:E54、C59:E59、D45。")
 t3 = tcard("t3", "表 3", "同業比較用的倍數哪來？",
            f"同業中位 {fmt(ps_peer, 2)} 倍；Intuit 現在 {fmt(ps_own, 2)} 倍（模型現價），是同業的 {fmt(rel_now, 2)} 倍。<b>模型假設相對位置回到 {fmt(rel_mult, 2)} 倍</b>（歷史讀數的幾何平均），等於把倍數往上重估 {pct(N('表3', '隱含重估', 'Val', 'B75'), 0)}。",
-           table(["同業", "股價營收比（倍，近四季）"], peers + [["中位數", fmt(ps_peer, 2)], ["Intuit（模型現價 12-11）", fmt(ps_own, 2)]]),
-           "同業 SAP、Salesforce、ServiceNow、Adobe、Workday、Autodesk，價格日 2026-12-11。", "Val!A64:B75。")
+           table(["同業", "股價營收比（倍，近四季）"], peers + [["中位數", fmt(ps_peer, 2)], [f"Intuit（模型現價 {MD}）", fmt(ps_own, 2)]]),
+           f"同業 SAP、Salesforce、ServiceNow、Adobe、Workday、Autodesk，價格日 {PXD}。", "Val!A64:B75。")
 sec2 = sec("s2", "2　估值") + c2 + t2 + t3
 
 # ── 3 敏感度 ──
@@ -180,10 +185,10 @@ sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c
 
 # ── 4 反向 DCF ──
 t4 = tcard("t4", "表 4", "股價要成立，哪一項要變成多少？",
-           f"只動一項、讓加權目標價等於模型現價 {fmt(px, 2)}：<b>費用彈性要由 {fmt(eta_b, 1)} 升到 {fmt(eta_need, 2)}</b>，或相對倍數由 {fmt(rel_mult, 2)} 降到 {fmt(rel_need, 2)}；只看現金流折現，2033 年營業利益率要由 {pct(om[9], 1)} 降到 {pct(im_m, 1)}。維持買進只要相對倍數至少 {fmt(rel_buy, 2)}（以 12-11 現價計；以最新收盤計是 {fmt(rel_buy2, 2)}）。",
+           f"只動一項、讓加權目標價等於模型現價 {fmt(px, 2)}：<b>費用彈性要由 {fmt(eta_b, 1)} 升到 {fmt(eta_need, 2)}</b>，或相對倍數由 {fmt(rel_mult, 2)} 降到 {fmt(rel_need, 2)}；只看現金流折現，2033 年營業利益率要由 {pct(om[9], 1)} 降到 {pct(im_m, 1)}。維持買進只要相對倍數至少 {fmt(rel_buy, 2)}（以 {MD} 模型現價整本重算；本頁線性內插讀數 {fmt(rel_buy2, 2)}）。",
            table(["要改的那一項", "模型", "現價成立要"], [["2028 年起營業費用成長 ÷ 營收成長（整本重算）", fmt(eta_b, 2), fmt(eta_need, 2)], ["相對倍數（整本重算）", fmt(rel_mult, 2), fmt(rel_need, 2)],
                                                     ["2033 年營業利益率（只看現金流折現）", pct(om[9], 1), pct(im_m, 1)], ["營收規模（只看現金流折現）", "1.00 倍", f"{fmt(im_s, 2)} 倍"], ["TurboTax 2027 年後三季年增（整本重算）", "+2%", "−50% 也不夠"]]),
-           "前兩列與最後一列是模型整本重算的反解；中間兩列是現金流折現的封閉解，只看基準情境。反解以 12-11 模型現價為目標；最新收盤低 3%，所需變動略大。", "Recon!B32:C36；RevDCF!B11、B14。")
+           "前兩列與最後一列是模型整本重算的反解；中間兩列是現金流折現的封閉解，只看基準情境。反解以 " + MD + " 模型現價為目標" + ("（＝最新收盤）。" if abs(s.px2 / px - 1) < 1e-9 else f"；最新收盤與模型現價差 {spct(s.px2 / px - 1, 1)}。"), "Recon!B32:C36；RevDCF!B11、B14。")
 sec4 = sec("s4", "4　反向 DCF", "由股價倒推需要成立的條件。") + t4
 
 # ── 5 損益 ──
@@ -252,16 +257,16 @@ t8 = tcard("t8", "表 8", "模型和公司 FY2027 指引對得上嗎？",
 sec8 = sec("s8", "8　對帳") + t8
 
 # ── 9 資料狀態 ──
-t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"2026-12-11 收盤 {fmt(px, 2)} {UN}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)} {UN}（上檔 {spct(up)}，{rate}）"],
+t9, bad = checks_card(s, "t9", "表 9", [["模型用的現價", f"{PXD} 收盤 {fmt(px, 2)} {UN}（模型評等 {rate_m}）"], ["本頁用的現價", f"{s.px2_date} 收盤 {fmt(s.px2, 2)} {UN}（上檔 {spct(up)}，{rate}）"],
                                        ["無風險利率", "2026-12-02（模型標逾期）"], ["賣方目標價", "2026-11-11 更新，財報前"]],
-                      f"本頁的上檔與評等用最新收盤 {fmt(s.px2, 2)} {UN}；目標價是模型用 12-11 資料算的。", "目標價裡的折現率權重用模型現價的市值，最新收盤低 3%，影響很小，本頁沒有重算。", "Val；Recon；最新收盤檔。")
+                      f"本頁的上檔與評等用最新收盤 {fmt(s.px2, 2)} {UN}；目標價是模型用 {MD} 資料算的。", ("模型現價就是最新收盤，折現率權重與上檔空間同口徑。" if abs(s.px2 / px - 1) < 1e-9 else f"目標價裡的折現率權重用模型現價的市值，最新收盤與模型現價差 {spct(s.px2 / px - 1, 1)}，本頁沒有重算。"), "Val；Recon；最新收盤檔。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
     f"<b>往下</b>：Intuit 的股價營收比相對同業長期停在現況（{fmt(rel_now, 2)} 倍左右）而不回升；模型的讀法是同業倍數停在現況時只有{tp_relnow_r}。",
     "<b>營運面（模型說明的失效條件）</b>：TurboTax 美國聯邦申報件數連兩個稅季年減超過 4%；Credit Karma 營收年增轉負；QuickBooks Online 單季年增低於 12%；每任務推論成本占單價超過基準的兩倍。",
     "<b>每季可觀察</b>：QuickBooks Online 年增、營業費用年增對營收年增、TurboTax 稅季件數（2027 年 4 月）、Credit Karma 各垂直營收。"])
 pend = box("之後要滾進模型的事項（本頁沒有改模型）", [
     "<b>Mailchimp 出售</b>（2026-11-19 簽約、約 36.8 億美元，未交割）：基準不建模；敏感度表的量化案目標價約低 1.8%，不改評等。預設：交割後再滾入。",
-    "<b>現價</b>：模型用 12-11 收盤，本頁用 12-16；下次每週換價後模型會更新。",
+    f"<b>現價</b>：模型與本頁都用 {MD} 收盤（AI 軟體地圖每週換價寫入模型）；之後的週次由每週換價更新模型，本頁不會自動重出。",
     "<b>模型未做事前驗證</b>（v0.1）。"], cls="pend")
 sec9 = sec("s9", "9　資料狀態") + t9 + inval + pend
 

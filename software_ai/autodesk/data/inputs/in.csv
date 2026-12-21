@@ -1,0 +1,109 @@
+name,value,unit,tag,low,high,source,date,note_zh,source2,program_fields
+tp_date,"=EDATE(px_date,12)",日期,Derived,,,原則第 10 節第 26 條,,"目標時點＝EDATE(股價基準日, 12)",,
+sh_basic,208.0,百萬股,Verified,,,"https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027） 封面：流通普通股 208 百萬股（XBRL dei 208,000,000；四捨五入到百萬）",,流通股數（10-Q 封面 2026-11-19）,,source
+rsu_dil,4.477,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026） 股票薪酬附註：未歸屬 RSU 與績效型股權合計 4.477 百萬股（2026-01-31）；https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027）：9M FY2027 授予 RSU 4 百萬、PSU 0.35 百萬,,未歸屬 RSU 與 PSU（10-K：2026-01-31）,,source
+prsu,0.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）：RSU 與 PSU 合併計入上列,,績效型股權另列：已含於上列,,source
+forfeit,0.0,%,Assumed,0.0,0.066,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）：FY2026 沒收 0.529 百萬（約占期初加授予 6.6%）,,RSU 預期沒收率,,source
+opt_n,0.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）：無流通選擇權（只發 RSU 與 PSU）,,選擇權流通數,,source
+opt_k,0.0,US$,Verified,,,同上,,選擇權加權平均履約價（無選擇權）,,
+opt_dil,"=MAX(0,opt_n*(1-opt_k/px))",百萬股,Derived,,,庫藏股法（opt_n、opt_k、現價）,,選擇權庫藏股法淨增股數,,
+sh_wd,210.0,百萬股,Verified,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24） 損益表與 XBRL：稀釋加權股數 210 百萬股,,對照：最近一期稀釋加權股數（Q3 FY2027，三個月；GAAP）,,source
+sh_alt,0,0／1,Assumed,0,1,DCF 標準規格 3a：差距超過 1% 時放一個 Sens 案,,股數口徑切換（0＝流通股＋RSU 全額；1＝最近一期稀釋加權股數；只用於敏感度）,,
+cash_0,1901.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24） 資產負債表：現金 1,677＋有價證券 36＋長期有價證券 188＝1,901",,現金、有價證券（含長期有價證券；2026-10-31）,,source
+acq_cash,0.0,US$M,Verified,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027） 後續事項：未見評價日後交割的併購（未找到）,,（保留列）評價日後併購現金：未見,,source
+strat_inv,392.0,US$M,Verified,286.0,392.0,https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027） 策略性投資附註：帳面 392；2026-11 出售一筆策略性投資，第四季入帳價款 286（10-Q 後續事項）,,策略性投資帳面值（長期其他資產內）,,source
+debt_0,4500.0,US$M,Verified,,,"https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027） 借款附註：優先票據本金 3,500（3.50% 2027-06 500、2.85% 2030 500、2.40% 2031 1,000、5.05% 2029 500、5.65% 2033 500、5.30% 2035 500）＋商業本票 1,000（4.30%）",,債務本金（2026-10-31）,,source
+kd_pre,=(500*0.035+500*0.0285+1000*0.024+500*0.0505+500*0.0565+500*0.053+1000*0.043)/debt_0,%,Derived,,,上列各債券票面以本金加權（約 3.97%）,,稅前債務成本（本金加權票面）,,
+sh_eps0,209.5,百萬股,Assumed,208.5,210.0,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：Q3 稀釋加權 210；Q4 回購約 1 百萬股,,Q4 FY2027 稀釋加權股數（EPS 用）,,source
+bb_q4,250,US$M,Assumed,150,400,"https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027）：9M 回購 1,251（6 百萬股、均價 226.03）；Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：FY2027 回購約 15 億美元（Interested-party）",,Q4 FY2027 回購金額,,source
+tx_q4adj,-163.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24） 指引附註：Q4 含約 1.63 億美元稅務準備迴轉,,Q4 FY2027 稅務準備迴轉（GAAP 稅費減項）,,source
+beta_sa,1.24,x,Verified,,,https://stockanalysis.com/stocks/adsk/statistics/（頁面 2026-12-05；價格 2026-12-04 收盤）,,原始 β：StockAnalysis（5 年）,,source
+beta_yh,1.33,x,Verified,,,https://finance.yahoo.com/quote/ADSK/key-statistics/（頁面 2026-10-23 存檔）,,原始 β：Yahoo Finance（5 年月報酬）,,source
+blume_a,0.67,x,Assumed,,,Blume (1971) 慣例 β_adj＝0.67×β＋0.33,,Blume 調整權重,,
+beta,"=AVERAGE(blume_a*beta_sa+1-blume_a,blume_a*beta_yh+1-blume_a)",x,Derived,0.89,1.49,兩來源 Blume 調整後平均；低／高＝基準 ∓ 0.3（Analogy）,,β（Blume 調整後兩來源平均）,,
+erp,0.05,%,Assumed,0.04,0.06,個股 DCF 標準規格 v1.0 第 2 節預設 5%（4–6%）,,股權風險溢酬,,
+tax,0.21,%,Assumed,0.17,0.25,GAAP 有效稅率 FY2024 20.2%、FY2025 19.7%、FY2026 29.9%（含一次性）、9M FY2027 9.9%（含稅務準備迴轉；Hist 頁 Derived）,,稅率（NOPAT 與損益）,,
+g_tv,0.03,%,Assumed,0.02,0.04,個股 DCF 標準規格 v1.0 第 3 節：預設 3%（2–4%）,,永續成長率,,
+ronic_sp,0,%,Assumed,0,0.05,個股 DCF 標準規格：預設 RONIC＝WACC,,永續期 RONIC 相對 WACC 的差,,
+mid,0.5,年,Derived,,,個股 DCF 標準規格,,期中慣例：年度現金流距期初,,
+tp_wA,0.25,%,Assumed,,,個股 DCF 標準規格：預設 25／50／25,,情境權重 A,,
+tp_wB,0.5,%,Assumed,,,同上,,情境權重 B,,
+tp_wC,0.25,%,Assumed,,,同上,,情境權重 C,,
+w_dcf,0.5,%,Assumed,0.3,0.7,原則第 4 節預設 DCF 50%＋Comparable 50%,,目標價中 DCF 的權重（其餘＝Comparable）,,
+t_tgt,=(tp_date-val_date)/365,年,Derived,,,(tp_date − val_date) ÷ 365,,折現期間：評價日 → 目標時點,,
+t_hold,=(tp_date-px_date)/365,年,Derived,,,(tp_date − px_date) ÷ 365,,持有期間：股價基準日 → 目標時點,,
+wacc_adj,0.0,%,Assumed,-0.01,0.01,個股 DCF 標準規格第 4 節：WACC ±1pt,,WACC 調整（只用於敏感度；基準 0）,,
+tv_alt,0,0／1,Assumed,0,1,個股 DCF 標準規格第 4 節,,終值方法開關（0＝NOPAT 價值驅動式；1＝FCFF×(1+g) 替代法）,,
+sbc_ab,0,0／1,Assumed,0,1,個股 DCF 標準規格第 1 節：預設不加回,,DCF 是否加回股票薪酬（0＝不加回；1＝加回）,,
+ps_peer,"=MEDIAN(psp_adbe,psp_ptc,psp_bsy,psp_trmb,psp_fig)",x,Derived,,,software_ai/data/relmult_hist/out/peer_ps_20261218_autodesk.json：groups.all.peer_median_ps＝5.6402（n_peers 5；n_stale 0）,,同業中位 P/S（5 家；價格日 2026-12-18）,,source
+rel_ps_now,=adsk_ps_now/ps_peer,x,Derived,,,adsk_ps_now ÷ ps_peer,,ADSK 現行 P/S 相對值（現價日 ADSK ÷ 同業中位）,,
+g_ntm_co,0.1043,%,Derived,,,"https://stockanalysis.com/stocks/adsk/forecast/（頁面 2026-11-18）：Revenue Next Year 9.24B ÷ FY2027 指引中點 g_rev27 8,367.5 − 1＝10.43%（頁面的 +10.99% 以賣方 FY2027 估值為基期，未用）",,ADSK 前瞻營收年增（賣方共識 FY2028 對 FY2027 指引中點）,,source
+g_ntm_adbe,0.0524,%,Interested-party,,,https://stockanalysis.com/stocks/adbe/forecast/（FY2027 Revenue This Year 卡片；Adobe 十一月底年度，2026-12-14 頁面上 FY2027 為『This Year』）,,Adobe 前瞻營收年增（賣方共識 FY2027）,,
+g_ntm_ptc,0.0637,%,Interested-party,,,https://stockanalysis.com/stocks/ptc/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,PTC 前瞻營收年增（賣方共識 FY2027，9 月底年度）,,source
+g_ntm_bsy,0.1051,%,Interested-party,,,https://stockanalysis.com/stocks/bsy/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,Bentley 前瞻營收年增（賣方共識 FY2027）,,source
+g_ntm_trmb,0.0787,%,Interested-party,,,https://stockanalysis.com/stocks/trmb/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,Trimble 前瞻營收年增（賣方共識 FY2027）,,source
+g_ntm_fig,0.2392,%,Interested-party,,,https://stockanalysis.com/stocks/fig/forecast/（Revenue Next Year 卡片；頁面 2026-12）,,Figma 前瞻營收年增（賣方共識 FY2027）,,source
+g_ntm_peer,"=MEDIAN(g_ntm_adbe,g_ntm_ptc,g_ntm_bsy,g_ntm_trmb,g_ntm_fig)",%,Derived,,,上列五家中位（約 7.9%）,,同業前瞻營收年增中位數（5 家）,,
+rm_psg,=rm_psg_med*g_ntm_co/g_ntm_peer,x,Derived,,,In 頁 rm_psg_med、g_ntm_co、g_ntm_peer,,前瞻 PSG 讀數＝PSG 歷史中位數 × 前瞻成長比,,
+q4_yoy,0.135,%,Assumed,0.12,0.15,三大家族年增 Q1 16.2%、Q2 15.8%、Q3 15.5%（Derived；Q1 含 NTM 墊高約 3.5 個百分點，Q3 起無 NTM 效果，Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法））,,"Q4 FY2027 三大產品家族（AEC＋AutoCAD＋MFG）營收年增（相對 Q4 FY2026 的 1,852.7）",,source
+q4_ps_yoy,0.32,%,Assumed,0.25,0.4,其他產品年增 Q3 35%（135 對 100；MaintainX 2026-08-03 起併入，Derived）,,Q4 FY2027 其他產品營收年增（相對 Q4 FY2026 的 104.3；含 MaintainX 整季）,,
+g_acad_28,0.08,%,Assumed,0.06,0.1,AutoCAD 與 LT 年增 Q3 11%（固定匯率 9%）、9M 13.5%（含 NTM）、FY2026 13.4%（含 NTM 與 FY2025 年度開票轉換）（Derived）,,FY2028 AutoCAD 與 AutoCAD LT 年增（席位 × 單價；不含 AI 席位侵蝕與 NTM）,,
+g_acad_33,0.05,%,Assumed,0.03,0.07,收斂假設；無直接證據,,FY2033 AutoCAD 與 LT 年增（同上口徑）,,
+g_aec_28,0.12,%,Assumed,0.1,0.15,AEC 年增 Q3 19%、9M 18.9%（含 NTM 墊高；Derived）；Forma、ACC 與 Revit 訂閱,,FY2028 AEC 年增（雲端與 BIM 平台；不含 AI 侵蝕與 NTM）,,
+g_aec_33,0.07,%,Assumed,0.05,0.09,收斂假設；無直接證據,,FY2033 AEC 年增,,
+g_mfg_28,0.1,%,Assumed,0.08,0.12,MFG 年增 Q3 12.6%、9M 15.6%（含 NTM；Derived）,,FY2028 MFG 年增（Fusion、Inventor、Vault 等；不含 AI 侵蝕與 NTM）,,
+g_mfg_33,0.06,%,Assumed,0.04,0.08,收斂假設；無直接證據,,FY2033 MFG 年增,,
+g_oth_28,0.22,%,Assumed,0.12,0.3,"其他產品 9M 年增 20.6%；MaintainX FY2027 貢獻約 6,000 萬美元（約半年；法說會分析師問答，Interested-party）",,FY2028 其他產品年增（M&E＋營運維護；含 MaintainX 由 6 個月變 12 個月）,,
+g_oth_33,0.08,%,Assumed,0.05,0.12,收斂假設；無直接證據,,FY2033 其他產品年增,,
+acad_exp,0.6,%,Assumed,0.4,0.8,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026）：AutoCAD LT 以 2D 製圖為主；AutoCAD 含 3D 與產業工具組；席位數未揭露（未找到）,,AutoCAD 與 LT 中以 2D 製圖與文件為主、可被 AI 自動化取代的席位占比,,source
+repl_A,0.01,%,Assumed,,,情境設定：侵蝕慢,,情境 A：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+repl_B,0.03,%,Assumed,,,情境設定：基準；公司未揭露席位數（未找到）；AutoCAD 與 LT 營收 Q3 仍年增 11%（尚未見席位萎縮），NR3 在 100–110% 上緣（Interested-party）,,情境 B：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+repl_C,0.06,%,Assumed,,,情境設定：侵蝕快,,情境 C：每年因 AI 製圖自動化而淨減少的可取代席位占比,,
+plat_fac,0.25,x,Assumed,0.0,0.5,BIM 與 CAD／CAM 檔案格式（RVT、DWG、Fusion 資料模型）承載工程資料與跨團隊協作，模型需要可稽核的設計紀錄；AI 生成設計也在 Autodesk 平台上執行；無量化證據,,AEC 與 MFG 席位受 AI 侵蝕的比例（相對 AutoCAD 可取代席位的減少率）,,
+ntm_27,0.015,%,Interested-party,,,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：NTM 使 FY2027 全年營收年增約多 1.5 個百分點（Q1 約 3.5 個百分點，Q3、Q4 無效果）；新交易模式（NTM）：通路夥伴從『轉售』改為『代理』，公司直接向客戶開票並以總額認列營收，夥伴佣金改列營業費用,,對照：NTM 對 FY2027 營收年增的墊高（已含於實績）,,source
+ntm_28,-0.007,%,Assumed,-0.015,0.0,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：NTM 在 FY2028 上半年轉為營收年增逆風（Interested-party；幅度未揭露，未找到）；以 Q1 FY2027 墊高 3.5 與 Q2 約 2 個百分點的一半延續推得全年約 −0.7%（Assumed）,,NTM 對 FY2028 三大家族營收的水準效果（Q1–Q2 FY2028 轉為逆風）,,source
+ai_rev_27,10.0,US$M,Assumed,0.0,30.0,Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：尚未對無頭代理自動化收費；AI 營收未揭露（未找到）,,FY2027 AI 計價營收（AI 功能點數、代理自動化與用量計價）,,source
+ai_px,0.1,%,Assumed,0.05,0.15,公司未揭露 AI 計價結構（未找到）；以 Veeva 公開的 10% 加價作量級類比（Analogy，不同公司、不同產業）,,AI 計價加價率（占所適用產品訂閱的比例）,,
+ad_A,0.4,%,Assumed,,,情境設定：工程資料與代理自動化放量,,情境 A：FY2033 AI 計價採用率（占三大家族訂閱）,,
+ad_B,0.2,%,Assumed,,,情境設定：基準；無採用率揭露（未找到）；Fusion 限制條件統計 380 萬次（法說會，Interested-party）只顯示使用量,,情境 B：FY2033 AI 計價採用率,,
+ad_C,0.08,%,Assumed,,,情境設定：慢,,情境 C：FY2033 AI 計價採用率,,
+price_0,0.5,US$,Assumed,0.25,1.0,公司未揭露每任務價格（未找到）；以 HubSpot 公開每解決任務 0.50 美元作量級類比（Analogy）,,每 AI 任務的等效售價（只用於換算任務數與推論成本）,,
+ctx_m,6,x,Assumed,2,20,多步驟設計與檔案檢索（圖紙、BIM 模型、限制條件）使每任務 token 高於基礎任務；無揭露,,設計代理任務相對 0.1 小時任務的 token 倍數,,
+mix_L,0.2,%,Analogy,,,選哪一層價格屬類比（工作單 G2.1）；公司未揭露所用模型與用量（未找到）,,模型組合：Luna 占比,,
+mix_T,0.6,%,Analogy,,,同上,,模型組合：Terra 占比,,
+mix_S,0.2,%,Analogy,,,同上,,模型組合：Sol 占比,,
+route,0,0／1,Assumed,0,1,工作單 G2.2：模型組合案例,,路由到便宜模型（0＝基準組合；1＝全部走 Luna）,,
+tk_pscale,1.0,x,Assumed,0.5,2.0,Tokenomics 價格不確定度；高案為上界（只動成本、售價不連動）,,token 價格倍數（基準 1；只動成本一邊）,,
+link_pass,0,0／1,Assumed,,1,工作單 G2.2：價格與成本聯動案例,,token 價格是否同步傳導到 AI 計價售價（0＝否；1＝是）,,
+pd_tok,-0.25,%,Assumed,-0.4,0.0,Tokenomics 無年降幅登錄；待 AI供應鏈 登錄,,token 價格年變動（待 AI供應鏈 登錄）,,
+emb_pct,0.005,%,Assumed,0.002,0.015,https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027）：訂閱成本 9M 增加含雲端託管成本；非 GAAP 毛利率約 93%（Derived）；AI 推論未單列（未找到）,,內嵌（未計價）AI 推論成本占營收（FY2027；已含於近四季成本率）,,source
+emb_g,0.4,%,Assumed,0.2,1.0,無揭露；Autodesk Assistant 與 Fusion 內嵌 AI 使用量增加,,內嵌 AI 使用量年增,,
+ng_cogs,=h_ngcogs_9m27/h_rev_9m27,%,Derived,,0.085,9M FY2027（Hist 頁）：營業成本 555 − 開發技術攤銷 90 − 成本內 SBC 40（訂閱 29＋其他 11）＝425,,非 GAAP 營業成本率（GAAP 營業成本扣開發技術攤銷與成本內 SBC）,,
+q4_ngm,0.38,%,Assumed,0.37,0.395,"Q4 FY2026 非 GAAP 營業利益率 38.3%（750 ÷ 1,957）；9M FY2027 39.8%（Derived）；Q4 季節性偏低（行銷活動）",,Q4 FY2027 非 GAAP 營業利益率,,
+inc_m,0.47,%,Assumed,=h_ngoi_ltm/h_rev_ltm,0.55,非 GAAP 營業利益率 FY2024 35.7%、FY2025 36.4%、FY2026 38.0%、近四季 39.4%（Hist 頁 Derived）；FY2024→FY2026 斜率 45.3%（Derived）；https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm（8-K 附件 99.1 Q4／FY2026 新聞稿）：FY2029 非 GAAP 營業利益率目標 41%（Interested-party）,,增量非 GAAP 營業利益率（營收每增 1 美元的營業利益增量；不含 NTM 營收）：FY2028 起,,source
+sbc_pct,=h_sbc_ltm/h_rev_ltm,%,Derived,,,近四季現金流量表 SBC ÷ 營收（Hist 頁）,,股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）,,
+sbc_inc,=(h_sbc_26-h_sbc_24)/(h_rev_26-h_rev_24),%,Derived,0.0,=h_sbc_ltm/h_rev_ltm,FY2024 至 FY2026 斜率：SBC 703→788（Hist 頁）；SBC 占營收 FY2024 12.8%、FY2025 11.1%、FY2026 10.9%、近四季 8.7%；Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：FY2027 約 9%（Interested-party）,,增量股票薪酬率（營收每增 1 美元的 SBC 增量）：FY2028 起,,source
+am_q4,61.0,US$M,Assumed,,,延用 Q3 實績（Assumed）；https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：Q3 FY2027 開發技術攤銷 41＋購入無形資產攤銷 20＝61（含 MaintainX 整季）,,Q4 FY2027 開發技術與購入無形資產攤銷,,source
+am_28,187.0,US$M,Derived,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000015/adsk-20260131.htm（10-K FY2026） 無形資產附註預估表（FY2028 105、FY2029 80、FY2030 31、FY2031 16、其後 79）＋MaintainX 直線攤銷（https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm（10-Q Q3 FY2027）：開發技術 262、客戶關係 216、商標約 40；年限 5／10／5 年為推估（10-Q 未逐項揭露），合計每年約 82）；未納入：9M FY2027 另購無形資產 96（10-Q）的攤銷,,FY2028 無形資產攤銷,,source
+am_29,162.0,US$M,Derived,,,同上（80＋82）,,FY2029 無形資產攤銷,,
+am_30,113.0,US$M,Derived,,,同上（31＋82）,,FY2030 無形資產攤銷,,
+am_31,98.0,US$M,Derived,,,同上（16＋82）,,FY2031 無形資產攤銷,,
+am_32,92.0,US$M,Assumed,,,10-K 其後合計 79 的年別分配未揭露；約 40＋MaintainX（開發技術半年 26、客戶關係 22、商標 4）,,FY2032 無形資產攤銷,,
+am_33,61.0,US$M,Assumed,,,同上：約 39＋MaintainX 客戶關係 22,,FY2033 無形資產攤銷,,
+oadj_pct,0.005,%,Assumed,0.0,0.015,https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm（8-K 附件 99.1 Q4／FY2026 新聞稿）：重組 FY2025 15、FY2026 216；併購費用 FY2025 47、FY2026 16；9M FY2027 重組 30、併購費用約 64（Derived）,,非 GAAP 調節其他項（重組、併購費用）占營收：FY2028 起,,source
+restr_q4,30.0,US$M,Assumed,10.0,45.0,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24） Q4 指引 EPS 調節：重組 0.07–0.02、併購費用 0.14–0.09（每股，Interested-party）× 約 210 百萬股≈ 15–44,,Q4 FY2027 重組與併購費用,,source
+dep_pct,=(h_da_ltm-h_am_ltm)/h_rev_ltm,%,Derived,0.005,0.012,近四季 D&A（現金流量表『折舊、攤銷與增值』）扣無形資產攤銷（Hist 頁）,,折舊與其他攤銷（不含無形資產攤銷）占營收,,
+cx_pct,=h_ppe_ltm/h_rev_ltm,%,Derived,0.005,0.01,近四季 61（占營收 0.75%）；FY2024／FY2025／FY2026 為 0.56%／0.65%／0.60%（Hist 頁）；FY2027 指引約 70（Interested-party）,,資本支出占營收,,
+nwc_k,"=AVERAGE((h_nwc_26-ntm_b_q426)/(h_rev_26-h_rev_25),(h_nwc_ltm-ntm_b_q426)/(h_rev_ltm-h_rev_ltm1_ltm))",x,Derived,"=MIN(h_nwc_25/(h_rev_25-h_rev_24),(h_nwc_26-ntm_b_q426)/(h_rev_26-h_rev_25),(h_nwc_ltm-ntm_b_q426)/(h_rev_ltm-h_rev_ltm1_ltm))",0.4,FY2026 與近四季兩個比率的平均（營運資金＝營業現金流 − 淨利、折舊攤銷、SBC；Hist 頁）；兩個分子都含 Q4 FY2026，先扣 NTM 開票墊高 ntm_b_q426（185），與 nwc_q4r 同口徑；FY2025 為多年期合約改年度開票的轉換年（現金流出），列為低案,,營運資金與其他非現金項流入 ÷ 營收增量（全年）,,
+ntm_b_q426,185.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm（8-K 附件 99.1 Q4／FY2026 新聞稿） 與 Q4 FY2026 法說會：NTM 使 Q4 開票約多 1.85 億美元、營收約多 1.07 億美元,,Q4 FY2026 NTM 帶來的開票墊高（扣出 Q4 營運資金基期）,,source
+nwc_q4r,0.0501,%,Derived,0.0,=(h_nwc_q426-ntm_b_q426)/h_rev_q426,"校到公司指引隱含的 Q4 自由現金流：FY2027 指引中點 g_fcf27 2,737.5 − 9M FY2027 實績自由現金流 1,942（營業現金流 1,986 − 資本支出 44；Hist 頁）＝Q4 隱含 795.5；模型 Q4 自由現金流扣營運資金後的其餘項 683.3（Q4E 頁）→ 所需營運資金 112.2 ÷ Q4 營收 2,240.5＝5.01%（指引含 MaintainX 交易費用約 45，Interested-party）；高＝Q4 FY2026 實績扣 NTM 開票墊高 185（442 − 185）÷ 1,957＝13.1%；低＝0（Q4 無營運資金流入，Assumed）",,Q4 單季營運資金流入 ÷ Q4 營收（第四季為開票旺季）,,
+int_y,0.035,%,Assumed,0.025,0.042,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：利息與其他收入淨額 9M 24（含利息收入 67、利息費用 90 與策略性投資損益；Q3 10-Q）,,現金與投資收益率,,source
+bb_pct,0.6,%,Assumed,0.4,0.8,"FY2026 回購 1,402 對自由現金流 2,409＝58%；9M FY2027 回購 1,251 對自由現金流 1,942＝64%（Derived）",,回購占自由現金流比例（FY2028 起）,,
+g_rev_q4,2227.5,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：Q4 營收 22.20–22.35 億美元,,指引 Q4 FY2027 總營收（中點）,,source
+g_rev27,8367.5,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：FY2027 營收 83.60–83.75 億美元（含 MaintainX）,,指引 FY2027 總營收（中點）,,source
+g_ngm27,0.3925,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：非 GAAP 營業利益率 39.2–39.3%,,指引 FY2027 非 GAAP 營業利益率（中點）,,source
+g_fcf27,2737.5,US$M,Interested-party,,,"https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：自由現金流 27.25–27.50 億美元（含 MaintainX 交易費用約 4,500 萬）",,指引 FY2027 自由現金流（中點）,,source
+g_bill27,8625.0,US$M,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000069/q327pressrelease.htm（8-K 附件 99.1 Q3 FY2027 新聞稿，2026-11-24）：開票 86.00–86.50 億美元,,指引 FY2027 開票（billings，中點）,,source
+g_ngm29,0.41,%,Interested-party,,,https://www.sec.gov/Archives/edgar/data/769397/000076939726000010/q426pressrelease.htm（8-K 附件 99.1 Q4／FY2026 新聞稿） 與 Q3 FY2027 法說會逐字稿（2026-11-24；管理層說法）：重申 FY2029 41%,,管理層目標：FY2029 非 GAAP 營業利益率,,source
+c_tp,307.69,US$,Interested-party,,,https://stockanalysis.com/stocks/adsk/statistics/（頁面 2026-12-05；價格 2026-12-04 收盤）：average price target $307.69（36 analysts）,,賣方平均目標價（36 位）,,source
+c_rev28,9240.0,US$M,Interested-party,,,https://stockanalysis.com/stocks/adsk/forecast/（頁面 2026-11-18）：Revenue Next Year 9.24B,,賣方共識 FY2028 營收,,source

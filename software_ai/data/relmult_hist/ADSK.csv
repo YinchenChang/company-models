@@ -1,9 +1,8 @@
 ﻿季末日（對齊日曆季末）,財季實際期末日,市值（百萬）,TTM 營收（百萬；市值÷PS 反推）,TTM 營收年增,PS,PSG,幣別,來源,擷取日,標記
-2021-09-30,2021-10-31,69827.0,4214.1,,16.57,,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
 2021-12-31,2022-01-31,54947.0,4385.2,,12.53,,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
 2022-03-31,2022-04-30,41132.0,4565.1,,9.01,,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
 2022-06-30,2022-07-31,47000.0,4742.7,,9.91,,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
-2022-09-30,2022-10-31,46259.0,4900.3,0.1628,9.44,0.5797,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2022-09-30,2022-10-31,46259.0,4900.3,,9.44,,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,年增：視窗起點前 4 季，無基期
 2022-12-31,2023-01-31,46425.0,5002.7,0.1408,9.28,0.6591,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
 2023-03-31,2023-04-30,41838.0,5102.2,0.1176,8.2,0.697,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
 2023-06-30,2023-07-31,45308.0,5213.8,0.0993,8.69,0.8748,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
@@ -19,3 +18,4 @@
 2025-12-31,2026-01-31,53504.0,7201.1,0.1745,7.43,0.4258,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
 2026-03-31,2026-04-30,50007.0,7508.6,0.1826,6.66,0.3648,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
 2026-06-30,2026-07-31,49450.0,7787.4,0.1792,6.35,0.3543,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
+2026-09-30,2026-10-31,52170.0,8100.9,0.1764,6.44,0.3652,USD,https://stockanalysis.com/stocks/adsk/financials/ratios/?p=quarterly（WebFetch 取自 StockAnalysis；Derived：TTM 營收＝市值÷PS）,2026-11-29,
