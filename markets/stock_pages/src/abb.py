@@ -32,6 +32,10 @@ w_dcf = IN("tp_w_dcf"); wS = [IN("tp_wA"), IN("tp_wB"), IN("tp_wC")]
 dn = calc("圖1", "降到放空的目標價界線", px * 0.75, "現價 × (1 − 25%)")
 gap = calc("圖1", "離放空界線", tp / dn - 1, "加權目標價 ÷ 放空界線 − 1")
 tp_up = calc("圖1", "升到買進的目標價界線", px * 1.25, "現價 × (1 + 25%)")
+SHORT = rate == "放空"   # v0.1.5 起：扣除 12 個月內股利後越過 −25%（貼著界線）
+dps_chf = calc("命題", "12 個月內股利（瑞士法郎）", IN("dps_tgt") * fx, "In dps_tgt（美元）× 每美元兌瑞士法郎")
+to_n = calc("圖1", "回到中立需要的目標價變動", dn / tp - 1, "放空界線 ÷ 加權目標價 − 1")
+px_n = calc("圖1", "回到中立需要的股價變動", (tp / 0.75) / px - 1, "加權目標價 ÷ 0.75 ÷ 現價 − 1")
 dcfS = row("表2", "DCF 情境價值推到 12 個月後（瑞士法郎）", "Val", V("DCF 情境價值推到 12 個月後（瑞士法郎）"), "BCD", SC)
 evS = row("表2", "企業價值", "Val", V("企業價值 EV"), "BCD", SC); tvs = row("表2", "終值占企業價值", "Val", V("其中：終值現值占 EV"), "BCD", SC)
 wacc = N("表2", "WACC", "Val", f"B{V('WACC')}"); g = N("表2", "永續成長率", "Val", f"B{V('永續成長率 g')}")
@@ -94,8 +98,13 @@ cons_eps27 = IN("cons_eps27"); cons_rev27 = IN("cons_rev27")
 wver = "Wattonomics " + re.search(r"快照 \S*?(v\d+\.\d+\.\d+)", S("圖6", "Wattonomics 快照", "Wat", "A1")).group(1)
 # ───────── 1 命題 ─────────
 intro = (f"模型的命題：ABB 的 AI 資料中心暴露有多大，現價是否已經把它算進去。ABB 有三個分部：電氣化（Electrification，含資料中心的配電與不斷電系統）、馬達驅動（Motion）、自動化（Automation）。"
-         f"資料中心營收 ABB 不揭露，模型用 Wattonomics 的「配電＋UPS 設施支出」乘上 ABB 的份額推估 [Assumed]。財報金額為十億美元，股價與目標價為瑞士法郎（每美元 {fmt(fx, 4)} 瑞士法郎）；會計年度＝日曆年。")
+         f"資料中心營收 ABB 不揭露，模型用 Wattonomics 的「配電＋UPS 設施支出」乘上 ABB 的份額推估 [Assumed]。財報金額為十億美元，股價與目標價為瑞士法郎（每美元 {fmt(fx, 4)} 瑞士法郎）；會計年度＝日曆年。"
+         + (f"<br><b>營運因果與評等：</b>資料中心營收 {dc_pk} 年見頂（占集團 {pct(max(p_dcg[2:]), 0)}）後隨 Wattonomics 設施支出回落，其餘事業每年成長約 {pct(IN('g_mo27'), 0)}～{pct(IN('g_el27'), 0)}、集團 Operational EBITA 率維持約 {pct(p_ebita[i28], 0)}，每股盈餘 2026–2032 年複合 {pct(eps_cagr, 1)}；"
+            f"這樣的成長撐不起現價對 2027 年每股盈餘 {fmt(pe27[1], 1)} 倍（同業 {fmt(pe_med, 1)} 倍），所以兩個方法都低於現價。模型 v0.1.5 依規格扣除 12 個月內股利每股 {fmt(dps_chf, 2)} 瑞士法郎後，加權上檔 {spct(up)}，"
+            f"剛越過 −25% 的放空界線（只低 {pct(-gap, 1)}）；營運假設沒有改，評等由中立改為放空完全來自這一項口徑修正，所以這個放空貼著邊界，股價跌約 {pct(-px_n, 1)} 或目標價高 {pct(to_n, 1)} 就回到中立。" if SHORT else ""))
 c1 = card("c1", "圖 1b", "把量換掉、把關鍵假設換掉，評等會變嗎？",
+          (f"<b>會，一半回到中立：{len(cases)} 種讀法裡 {n_same} 種仍是放空，{len(cases) - n_same} 種回到中立；最高的 {fmt(c_max, 1)} {UN}也低於現價。</b>模型目標價只比放空界線（{fmt(dn, 1)} {UN}）低 {pct(-gap, 1)}，"
+           + "、".join(nm.replace("量：", "") for (nm, v), rt in zip(cases[1:], c_rate[1:]) if rt == "中立" and "全給" not in nm) + "，任一項就回到中立。") if SHORT else
           f"<b>會，而且多半往下：{len(cases)} 種讀法裡 {n_short} 種變成放空，{n_same} 種仍是{rate}；最高的 {fmt(c_max, 1)} {UN}也低於現價。</b>模型目標價離放空界線（{fmt(dn, 1)} {UN}）只有 {pct(gap, 1)}，Wattonomics 設施支出打八折、ABB 份額取低、電氣化利潤率取低，任一項就跨過界線。",
           hbar_chart(cases, UN, colors=[RCOL[x] for x in c_rate], ref=(px, f"現價 {fmt(px, 1)}"), ml=300)
           + fold(table(["讀法", f"目標價（{UN}）", "相對現價", "照評等規則"], [[esc(nm), fmt(v, 2), spct(u), rspan(rt)] for (nm, v), u, rt in zip(cases, c_up, c_rate)]), "展開各讀法的目標價與評等"),
@@ -129,7 +138,7 @@ sec2 = sec("s2", "2　估值") + c2 + t2
 # ───────── 3 敏感度 ─────────
 f2 = lambda x: "／".join(spct(v) for v in x[1:3])
 c3 = card("c3", "圖 3", "哪幾項最能推動目標價？",
-          f"{len(tv)} 項裡 {len(nz)} 項會讓目標價變動，但都不大：最大的是{nz[0][0]}（{f2(nz[0])}），其次是{nz[1][0]}（{f2(nz[1])}）與{nz[2][0]}（{f2(nz[2])}）。要升到買進得多 {pct(tp_up / tp - 1, 0)}，沒有一項做得到；要跌到放空只差 {pct(gap, 1)}，很多項都做得到。",
+          f"{len(tv)} 項裡 {len(nz)} 項會讓目標價變動，但都不大：最大的是{nz[0][0]}（{f2(nz[0])}），其次是{nz[1][0]}（{f2(nz[1])}）與{nz[2][0]}（{f2(nz[2])}）。" + (f"要回到中立只要高 {pct(to_n, 1)}，很多項都做得到；要升到買進得多 {pct(tp_up / tp - 1, 0)}，沒有一項做得到。" if SHORT else f"要升到買進得多 {pct(tp_up / tp - 1, 0)}，沒有一項做得到；要跌到放空只差 {pct(gap, 1)}，很多項都做得到。"),
           tornado([x[:3] for x in nz[:14]]),
           "一次只改一項、其餘不動。上段（DCF 參數與權重）是閉式公式，下段（經營輸入）是整本重算的快照。圖上列變動最大的 14 項；括號內依序是低／高設定的結果，「0」代表該項只有單邊。", "Sens 兩段。")
 sec3 = sec("s3", "3　敏感度", "加權目標價相對基準的變動。") + c3
@@ -153,7 +162,7 @@ sec5 = sec("s5", "5　損益") + t5
 
 # ───────── 6 驅動因子 ─────────
 c6 = card("c6", "圖 6", "資料中心這塊有多大？之後往哪裡走？",
-          f"跟著 Wattonomics 走：配電＋UPS 設施支出 {wat_pk} 年最高 {fmt(max(p_wat[2:]), 1)} {MU}，2032 年較高峰 {spct(wat_chg, 0)}；ABB 份額約 {pct(p_sh[i27], 1)}，資料中心營收 {dc_pk} 年最高 {fmt(max(p_dc[2:]), 1)}、2032 年 {spct(dc_chg, 0)}。<b>本庫對 AI 硬體年新增量偏空（Wattonomics 已下修），模型讀的正是下修後的 {wver}；對 ABB 的影響有限</b>：設施支出 ×0.8 只讓目標價變 {spct(c_wlo / tp - 1)}，但已足以跨過放空界線。",
+          f"跟著 Wattonomics 走：配電＋UPS 設施支出 {wat_pk} 年最高 {fmt(max(p_wat[2:]), 1)} {MU}，2032 年較高峰 {spct(wat_chg, 0)}；ABB 份額約 {pct(p_sh[i27], 1)}，資料中心營收 {dc_pk} 年最高 {fmt(max(p_dc[2:]), 1)}、2032 年 {spct(dc_chg, 0)}。<b>本庫對 AI 硬體年新增量偏空（Wattonomics 已下修），模型讀的正是下修後的 {wver}；對 ABB 的影響有限</b>：設施支出 ×0.8 只讓目標價變 {spct(c_wlo / tp - 1)}" + ("；反過來 ×1.2（" + spct(c_whi / tp - 1) + "）就足以回到中立。" if SHORT else "，但已足以跨過放空界線。"),
           bar_chart(PL_[2:], [{"name": "ABB 資料中心營收", "y": p_dc[2:], "color": C[0]}, {"name": "其餘營收", "y": [a - b for a, b in zip(p_rev[2:], p_dc[2:])], "color": C[2]}], MU, stacked=True, split=1)
           + fold(table([MU] + PL_[2:], [["Wattonomics 配電＋UPS 設施支出"] + pr(p_wat[2:], 1), ["ABB 份額"] + pr(p_sh[2:], p=True), ["ABB 資料中心營收"] + pr(p_dc[2:], 1), ["占集團營收"] + pr(p_dcg[2:], p=True)]), "展開資料中心推導表"),
           f"資料中心營收＝Wattonomics 配電＋UPS 設施支出（機櫃外的電力設備）× ABB 份額；2025、2026 年以資料中心占電氣化營收的比例校準 [Assumed]。Wattonomics 快照版本 {wver}。", "PL 情境 B 第 80–83 列；In C 節。")
@@ -167,8 +176,10 @@ t7 = tcard("t9", "表 7", "模型自己的核對列都通過嗎？這份資料�
            table(["項目", "狀態"], [["模型版本", ver], ["敏感度快照", st], ["模型用的現價", f"{px_date} 收盤 {fmt(px, 2)} {UN}"], ["匯率", f"每美元 {fmt(fx, 4)} 瑞士法郎（模型註明不隨股價更新）"]]),
            "敏感度下段是建置時的快照，改輸入後須重跑。", "README；Sens；In A 節；markets/prices/closes_latest.csv。")
 inval = box(f"什麼情況會推翻「{rate}」（可觀察）", [
-    f"<b>往下（放空）</b>：加權目標價低於 {fmt(dn, 2)} {UN}即是，只差 {pct(gap, 1)}；股價再漲約 {pct((tp / 0.75) / px - 1, 1)} 也會變成放空。",
-    f"<b>往上（買進）</b>：加權目標價要到 {fmt(tp_up, 2)} {UN}；單項敏感度都做不到。",
+    *([f"<b>往上（回到中立）</b>：加權目標價高於 {fmt(dn, 2)} {UN}即是，只差 {pct(to_n, 1)}；股價跌約 {pct(-px_n, 1)} 也會回到中立。",
+       f"<b>往下（強力放空）</b>：加權目標價要低於 {fmt(px * 0.5, 2)} {UN}；全給保守情境（{fmt(c_wc, 2)}）也還不到。"] if SHORT else
+      [f"<b>往下（放空）</b>：加權目標價低於 {fmt(dn, 2)} {UN}即是，只差 {pct(gap, 1)}；股價再漲約 {pct((tp / 0.75) / px - 1, 1)} 也會變成放空。",
+       f"<b>往上（買進）</b>：加權目標價要到 {fmt(tp_up, 2)} {UN}；單項敏感度都做不到。"]),
     "<b>每季可觀察</b>：電氣化在手訂單與資料中心訂單的說法、Operational EBITA 率、Wattonomics 對配電與 UPS 支出的下一版數字。"])
 pend = box("新證據可能要改模型輸入的地方（先列出，尚未決定；本頁沒有改模型）", [
     "<b>匯率</b>沿用 2026-11-13 的每美元兌瑞士法郎；股價已換到最新，匯率未換。",
@@ -184,26 +195,28 @@ sec9 = sec("s9", "9　資料狀態") + t7 + inval + pend + limits
 ways0 = [(f"現金流折現：{SC[2]}", dcfS[2]), (f"現金流折現：{SC[1]}", dcfS[1]), (f"現金流折現：{SC[0]}", dcfS[0]), ("加權目標價", tp), ("同業比較（前瞻本益比 {:.1f} 倍）".format(pe_med), tp_cmp), (f"現價（{px_date}）", px), ("市場共識目標價", tp_cons)]
 c0 = card("c0", "圖 1｜本頁最重要的一張", "現價相當於模型的哪一種讀法？",
           f"<b>哪一種都不是：現價 {fmt(px, 2)} {UN}高於三個情境的現金流折現（{fmt(dcfS[2], 1)}～{fmt(dcfS[0], 1)}），也高於照同業本益比算的 {fmt(tp_cmp, 1)}；只有賣方的共識目標價 {fmt(tp_cons, 1)} 在現價之上。</b>"
-          f"看空的理由：資料中心最多只占營收 {pct(max(p_dcg[2:]), 0)}，其餘是成長個位數的電網、工業與馬達事業，現價卻是模型 2027 年每股盈餘的 {fmt(pe27[1], 1)} 倍（同業 {fmt(pe_med, 1)} 倍）。為什麼還是{rate}：加權目標價只比放空界線高 {pct(gap, 1)}，貼著邊界。",
+          f"看空的理由：資料中心最多只占營收 {pct(max(p_dcg[2:]), 0)}，其餘是成長個位數的電網、工業與馬達事業，現價卻是模型 2027 年每股盈餘的 {fmt(pe27[1], 1)} 倍（同業 {fmt(pe_med, 1)} 倍）。" + (f"為什麼是放空、又為什麼說它貼著邊界：扣除 12 個月內股利 {fmt(dps_chf, 2)} {UN}後，加權目標價比放空界線低 {pct(-gap, 1)}，剛好跨過 −25%，貼著邊界。" if SHORT else f"為什麼還是{rate}：加權目標價只比放空界線高 {pct(gap, 1)}，貼著邊界。"),
           hbar_chart(ways0, UN, colors=["#9aa0a6", C[0], C[1], RCOL[rate], C[2], "#191919", "#9aa0a6"], ref=(px, f"現價 {fmt(px, 1)}"), ml=300),
           f"現金流折現是以股權成本推到 12 個月後的情境價值；同業比較＝同業中位數 × 2028 年每股盈餘（情境加權）；兩者各半得加權目標價。共識目標價為 Yahoo 彙整的 27 家賣方平均（Interested-party）。",
           "Val 第 0、0.1、0.2 節；In A 節。")
 sec1 = sec1.replace("@@C0@@", c0)
 
 # ───────── 橫幅、重點觀察 ─────────
-banner = (f"<p>ABB 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 2)} {UN}（{spct(up)}）</b>，{rate}，離放空界線只差 {pct(gap, 1)}。資料中心最多占營收 {pct(max(p_dcg[2:]), 0)}；"
+banner = (f"<p>ABB 現價 {fmt(px, 2)} {UN}（{px_date}），模型加權目標價 <b>{fmt(tp, 2)} {UN}（{spct(up)}）</b>，{rate}，" + (f"剛越過 −25% 界線 {pct(-gap, 1)}（扣股利後由中立改放空）。" if SHORT else f"離放空界線只差 {pct(gap, 1)}。") + f"資料中心最多占營收 {pct(max(p_dcg[2:]), 0)}；"
           f"現價是 2027 年每股盈餘的 {fmt(pe27[1], 1)} 倍，同業 {fmt(pe_med, 1)} 倍。</p>")
 assert textlen(banner) <= 200, textlen(banner)
-obs = [f"<b>評等：{rate}（貼近放空）。</b>加權目標價 {fmt(tp, 2)} {UN}，比現價低 {pct(-up, 1)}；低於 {fmt(dn, 2)} {UN}就是放空。",
-       f"<b>為什麼中立偏空：現價已高於模型每一種估值。</b>三情境現金流折現 {fmt(dcfS[2], 1)}～{fmt(dcfS[0], 1)} {UN}，同業本益比法 {fmt(tp_cmp, 1)} {UN}；現價對 2027 年每股盈餘 {fmt(pe27[1], 1)} 倍，同業 {fmt(pe_med, 1)} 倍。",
+obs = [(f"<b>評等：放空（剛越過 −25% 界線）。</b>加權目標價 {fmt(tp, 2)} {UN}，比現價低 {pct(-up, 1)}；模型 v0.1.5 扣除 12 個月內股利 {fmt(dps_chf, 2)} {UN}後由中立改放空，高於 {fmt(dn, 2)} {UN}就回到中立。" if SHORT else
+        f"<b>評等：{rate}（貼近放空）。</b>加權目標價 {fmt(tp, 2)} {UN}，比現價低 {pct(-up, 1)}；低於 {fmt(dn, 2)} {UN}就是放空。"),
+       f"<b>{'為什麼放空' if SHORT else '為什麼中立偏空'}：現價已高於模型每一種估值。</b>三情境現金流折現 {fmt(dcfS[2], 1)}～{fmt(dcfS[0], 1)} {UN}，同業本益比法 {fmt(tp_cmp, 1)} {UN}；現價對 2027 年每股盈餘 {fmt(pe27[1], 1)} 倍，同業 {fmt(pe_med, 1)} 倍。",
        f"<b>AI 暴露有限。</b>資料中心營收 2026 年占 {pct(p_dcg[i26], 0)}、{dc_pk} 年最高 {pct(max(p_dcg[2:]), 0)}，之後隨 Wattonomics 設施支出回落；Wattonomics 打八折只讓目標價變 {spct(c_wlo / tp - 1)}。",
-       f"<b>跨界線容易。</b>{len(cases)} 種讀法 {n_short} 種是放空；反向 DCF 要 WACC 降到 {pct(im_w, 1)} 或利潤率到 {pct(im_opm, 0)} 才撐得住現價。",
-       f"<b>最需要觀察：</b>電氣化的資料中心訂單與 Operational EBITA 率（模型 2028 年集團 {pct(p_ebita[i28], 1)}）、Wattonomics 下一版配電與 UPS 支出、股價是否再漲約 {pct((tp / 0.75) / px - 1, 0)}（就跨進放空）。"]
+       f"<b>跨界線容易。</b>{len(cases)} 種讀法 {n_short} 種是放空{'、其餘回到中立' if SHORT else ''}；反向 DCF 要 WACC 降到 {pct(im_w, 1)} 或利潤率到 {pct(im_opm, 0)} 才撐得住現價。",
+       f"<b>最需要觀察：</b>電氣化的資料中心訂單與 Operational EBITA 率（模型 2028 年集團 {pct(p_ebita[i28], 1)}）、Wattonomics 下一版配電與 UPS 支出、" + (f"股價是否跌約 {pct(-px_n, 1)}（就回到中立）。" if SHORT else f"股價是否再漲約 {pct((tp / 0.75) / px - 1, 0)}（就跨進放空）。")]
 assert len(obs) <= 5 and sum(textlen(x) for x in obs) <= 750, sum(textlen(x) for x in obs)
 tiles = [("現價", fmt(px, 2), UN, f"{px_date} 收盤"), ("加權目標價", fmt(tp, 2), UN, f"上檔 {spct(up)}"), ("現金流折現", fmt(tp_dcf, 2), UN, f"WACC {pct(wacc, 1)}"),
-         ("同業比較", fmt(tp_cmp, 2), UN, f"本益比 {fmt(pe_med, 1)} 倍"), ("資料中心占營收（最高）", pct(max(p_dcg[2:]), 0), "", f"{PL_[2 + p_dcg[2:].index(max(p_dcg[2:]))]} 年"), ("放空界線", fmt(dn, 2), UN, f"只差 {pct(gap, 1)}")]
+         ("同業比較", fmt(tp_cmp, 2), UN, f"本益比 {fmt(pe_med, 1)} 倍"), ("資料中心占營收（最高）", pct(max(p_dcg[2:]), 0), "", f"{PL_[2 + p_dcg[2:].index(max(p_dcg[2:]))]} 年"), (("中立界線", fmt(dn, 2), UN, f"高 {pct(to_n, 1)} 即回中立") if SHORT else ("放空界線", fmt(dn, 2), UN, f"只差 {pct(gap, 1)}"))]
 navs = [("s1", "1 命題"), ("s2", "2 估值"), ("s3", "3 敏感度"), ("s4", "4 反向 DCF"), ("s5", "5 損益"), ("s6", "6 驅動因子"), ("s9", "9 資料狀態")]
-sub = f"個股閱讀頁 v2.0（從底層資料重做）｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：瑞士法郎"
+PAGEV = "v2.2（12-21 依模型 v0.1.5 重出：扣除 12 個月內股利後評等由中立改放空；從底層資料重做）"   # 閱讀頁版本：與 manifest.csv 同步
+sub = f"個股閱讀頁 {PAGEV}｜模型 {ver}｜現價日 {px_date}｜金額：十億美元；股價：瑞士法郎"
 foot = (f"資料：{k.wb.rel}（個股模型計算程式的輸出）、markets/prices/closes_latest.csv。本頁所有數字由程式自上述資料讀出或換算，沒有手寫；標「本頁計算」者為讀出後的加減乘除。本頁沒有改動模型的任何輸入。"
         "目標價與評等是模型在所列假設下的計算結果，不含流通量與時點的判斷。")
 body = (sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec9).replace("⁠", "").replace("⁡", "")

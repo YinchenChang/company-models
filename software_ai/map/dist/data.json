@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "44／44 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "47／47 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "44／44",
+   "v": "47／47",
    "s": "個股模型現行成品"
   },
   {
@@ -57,7 +57,7 @@
     "VRT"
    ],
    "n_cov": 17,
-   "n_model": 10
+   "n_model": 12
   },
   {
    "code": "S3",
@@ -80,7 +80,7 @@
     "CNT"
    ],
    "n_cov": 29,
-   "n_model": 15
+   "n_model": 16
   },
   {
    "code": "S5",
@@ -1147,7 +1147,7 @@
    "sub_name": "內容、串流與 IP",
    "imp": 1,
    "posn": 1,
-   "basis": "全球串流影音龍頭",
+   "basis": "全球串流影音龍頭；個股模型在本圖（software_ai/netflix）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 85.8,
@@ -1204,7 +1204,7 @@
    "sub_name": "垂直軟體與專業資訊（法律、醫療、金融、政府）",
    "imp": 1,
    "posn": 1,
-   "basis": "金融資料與評等",
+   "basis": "金融資料與評等；個股模型在本圖（software_ai/spgi）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 85.8,
@@ -1280,7 +1280,7 @@
    "sub_name": "垂直軟體與專業資訊（法律、醫療、金融、政府）",
    "imp": 1,
    "posn": 1,
-   "basis": "生技醫藥垂直雲龍頭",
+   "basis": "生技醫藥垂直雲龍頭；個股模型在本圖（software_ai/veeva）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 85.8,
@@ -9594,6 +9594,517 @@
      "MELI"
     ]
    }
+  },
+  "NFLX": {
+   "tk": "NFLX",
+   "score": 85.8,
+   "rank_all": 10,
+   "folder": "netflix",
+   "name": "Netflix",
+   "sub": "CNT",
+   "sub_name": "內容、串流與 IP",
+   "layer": "S4 網路平台層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 61.53,
+    "cell": "Val!B9",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 56.3810107904879,
+    "cell": "Val!B6",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 103.672592885789,
+    "cell": "Val!B7",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 80.0268018381383,
+    "cell": "Val!B8",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": 0.300614364344844,
+    "cell": "Val!B11",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "買進",
+    "cell": "Val!B14",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "買進",
+    "cell": "Val!B17",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     83.591285364584,
+     80.3648096456389,
+     75.7863026966911
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 58.3828409727866,
+    "cell": "Recon!B34",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     1629.67383370909,
+     -3099.79789757472,
+     -11056.3208505053
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：留存的 AI 內容成本節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬美元）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A78",
+    "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Netflix個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 76644.8766340302,
+     "cell": "Val!B15",
+     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/netflix.html",
+   "read": {
+    "name": "Netflix 網飛",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/netflix.html",
+    "url": "../stocks/netflix.html"
+   },
+   "tier": "買進",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/netflix.json",
+    "generated": "2026-12-21",
+    "ps_reading": 1.4269444444444443,
+    "psg_reading": 2.718253918479757,
+    "geo_base": 1.9694662544872483,
+    "divergence": 0.9049472662112372,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "DIS",
+     "SPOT",
+     "GOOGL",
+     "META",
+     "TTWO"
+    ]
+   }
+  },
+  "SPGI": {
+   "tk": "SPGI",
+   "score": 85.8,
+   "rank_all": 10,
+   "folder": "spgi",
+   "name": "S&P Global",
+   "sub": "VRT",
+   "sub_name": "垂直軟體與專業資訊（法律、醫療、金融、政府）",
+   "layer": "S2 企業應用層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 461.329987,
+    "cell": "Val!B5",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "現價（US$）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 247.220562668578,
+    "cell": "Val!B8",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權；US$）"
+   },
+   "comp": {
+    "value": 488.34596448599,
+    "cell": "Val!B9",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
+   },
+   "tp": {
+    "value": 367.783263577284,
+    "cell": "Val!B10",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "加權目標價（DCF 與 Comparable 加權；US$）"
+   },
+   "upside": {
+    "value": -0.202776160359843,
+    "cell": "Val!B11",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "上檔空間（相對現價）"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B12",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "估值評等（依上檔空間五級；未套收支關卡）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B16",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     373.169082690617,
+     368.776779515778,
+     360.410412586962
+    ],
+    "cells": [
+     "Val!C56",
+     "Val!D56",
+     "Val!E56"
+    ],
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$）"
+   },
+   "sbc_dcf": {
+    "value": 256.348216868434,
+    "cell": "Val!B91",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "DCF（股票薪酬加回）目標價（情境加權；US$；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     66.4683398997998,
+     -575.021142988473,
+     -1806.80163549089
+    ],
+    "cells": [
+     "Val!C106",
+     "Val!D106",
+     "Val!E106"
+    ],
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "label": "AI 淨效果 FY2032E（US$M；增量 − 侵蝕 − 推論成本；情境 A／B／C）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A72",
+    "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 DCF 加回對照與落差分解；不進目標價）｜比例｜Derived｜9M 2026 127÷11,074＝1.15%（Q3 2026 10-Q Note 7）；FY2025 含 Mobility 236÷15,336＝1.54%（10-K）；遠低於 G13 門檻 15%"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_SPGlobal個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 26538.2423225662,
+     "cell": "Val!B14",
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用（情境 B 收支合計；US$M）"
+    },
+    "abc": {
+     "values": [
+      26819.1094475178,
+      26538.2423225662,
+      25996.7825782384
+     ],
+     "cells": [
+      "Val!C13",
+      "Val!D13",
+      "Val!E13"
+     ],
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "收支關卡（FY2026–FY2030 FCFF − 稅後利息 − 股利 合計；US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2026–FY2030 FCFF 扣稅後利息與股利合計為正）",
+     "cell": "Val!B15",
+     "file": "software_ai/spgi/dist/20261221_SPGlobal個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/spgi.html",
+   "read": {
+    "name": "S&P Global",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/spgi.html",
+    "url": "../stocks/spgi.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/spgi.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.0865733114684124,
+    "psg_reading": 0.6744353309452386,
+    "geo_base": 1.0865733114684124,
+    "divergence": null,
+    "divergence_gt_30pct": null,
+    "valid_points": {
+     "ps": 18,
+     "psg": 11,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": false
+    },
+    "gaps": [
+     "PSG 有效點 11 < 12",
+     "SPGI 2025-06-30：PS 缺（資料商未提供）",
+     "SPGI 2026-06-30：PS 缺（資料商未提供）",
+     "同業 VRSK 2021-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2022-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+     "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "peers": [
+     "MCO",
+     "MSCI",
+     "ICE",
+     "LSEG",
+     "FDS",
+     "VRSK"
+    ]
+   }
+  },
+  "VEEV": {
+   "tk": "VEEV",
+   "score": 85.8,
+   "rank_all": 10,
+   "folder": "veeva",
+   "name": "Veeva",
+   "sub": "VRT",
+   "sub_name": "垂直軟體與專業資訊（法律、醫療、金融、政府）",
+   "layer": "S2 企業應用層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 270.529999,
+    "cell": "Val!B9",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 158.179868486775,
+    "cell": "Val!B6",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 217.299677572536,
+    "cell": "Val!B7",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 187.739773029655,
+    "cell": "Val!B8",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.306029742639908,
+    "cell": "Val!B11",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B15",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B18",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     192.96694259576,
+     188.044538098902,
+     181.903073325057
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 198.173501341205,
+    "cell": "Val!B33",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     131.953688287693,
+     -135.735244202382,
+     -467.727952719923
+    ],
+    "cells": [
+     "Thesis!K44",
+     "Thesis!K82",
+     "Thesis!K120"
+    ],
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 加價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A113",
+    "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Veeva個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 10314.3940867488,
+     "cell": "Val!B16",
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      10566.9900829477,
+      10314.3940867488,
+      9987.99320982628
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/veeva/dist/20261221_Veeva個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/veeva.html",
+   "read": {
+    "name": "Veeva Systems",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/veeva.html",
+    "url": "../stocks/veeva.html"
+   },
+   "tier": "放空",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/veeva.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.8310214375788147,
+    "psg_reading": 2.1081989221129187,
+    "geo_base": 1.9647283326376968,
+    "divergence": 0.15137861242117379,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [
+     "同業 TRI 2021-12-31：PS 缺（資料商未提供）",
+     "同業 TRI 2022-03-31：PS 缺（資料商未提供）",
+     "同業 TRI 2022-06-30：PS 缺（資料商未提供）",
+     "同業 TRI 2022-09-30：PS 缺（資料商未提供）",
+     "同業 VRSK 2021-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2022-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+     "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
+     "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "peers": [
+     "CRM",
+     "IQV",
+     "WDAY",
+     "NOW",
+     "TRI",
+     "RELX",
+     "WKL",
+     "VRSK"
+    ]
+   }
   }
  },
  "profiles": {
@@ -12222,6 +12733,84 @@
    },
    "missing": []
   },
+  "NFLX": {
+   "meta": {
+    "ticker": "NFLX",
+    "name": "Netflix",
+    "name_full": "Netflix, Inc.（網飛）",
+    "listing": "Nasdaq｜NFLX（2025-11 已 10 比 1 分割）",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底（會計年度＝曆年）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "全球串流影音龍頭，靠付費會員的月費（訂閱）與廣告方案賺錢；AI 方向「分歧」：AI 讓內容製作變便宜，但同一股力量讓內容供給暴增、使用者時間被短影音與 AI 內容分走<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/netflix/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>串流影音訂閱：會員每月付費觀看影集、電影與節目；營收＝平均付費會員 × 每會員月收入（ARM）× <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/netflix/README.md 命題\">12</span>，再加廣告營收。</li><li>廣告方案：較便宜、含廣告的訂閱方案；公司稱 2025 年廣告營收「超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_netflix.md 2，Interested-party\">15 億</span>美元」，2026 年指引由約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_netflix.md 2，Interested-party\">30 億</span>下修到約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/research_netflix.md 2，Interested-party\">27 億</span>美元。</li><li>最大成本是內容攤銷（自製與授權內容的成本分年認列），2025 年占營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Verified\">36.3%</span>。</li><li>AI：公司稱 2026 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2，Interested-party\">300</span> 部作品用了 GenAI（生成式 AI）製作工作流程（以後期製作為主），並收購 GenAI 製片工具 InterPositive。</li><li>2025 年起公司不再揭露各地區付費會員數與 ARM；本專案模型的會員與 ARM 為假設，以地區營收實績校準<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題，Assumed\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_netflix.csv，Verified\">45,183</span> 百萬美元、營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_netflix.csv，Verified\">13,327</span> 百萬美元。公司按地區揭露營收（金額含廣告）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>美國與加拿大（UCAN）</td><td>最大市場</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/netflix/segments.json；占比＝19,957÷45,183，換算\">44.2%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/netflix/segments.json；占比＝19,957÷45,183，換算\">19,957</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>歐洲、中東與非洲（EMEA）</td><td>第二大市場</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">32.1%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">14,515</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>拉丁美洲（LATAM）</td><td>—</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">11.9%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">5,358</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>亞太（APAC）</td><td>—</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">11.8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">5,354</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_netflix.csv\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_netflix.csv\">45,183</span> 百萬美元）</td><td>FY2025</td></tr></tbody></table></div><ul><li>Q3'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Verified\">26</span> 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Verified\">12,874</span> 百萬美元、年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Verified\">11.8%</span>，營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Verified\">34.6%</span>。</li><li>公司 2026 年指引：營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2，Interested-party\">511 億</span>美元（年增約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2，Interested-party\">13%</span>）、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2，Interested-party\">31.5%</span>、自由現金流約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2，Interested-party\">120 億</span>美元。</li><li>2025 年底付費會員「超過 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題；facts_netflix.csv\">325M</span>」（公司說法）；模型推得 FY2025 會員合計 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題；facts_netflix.csv\">326.3</span> 百萬。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在內容、串流與 IP 次產業（CNT），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py NFLX 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py NFLX 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/netflix），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>受益面：內容攤銷是最大成本，GenAI 節省一點就有感；侵蝕面：觀看時數 2025 年只增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Interested-party\">1.5%</span>、2026 上半年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題，Interested-party\">2%</span>，YouTube、Reels、TikTok 同時爭奪時間與廣告預算。</li><li>市場在 2026 年把 Netflix 的 P/S 從同業的約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題；research_netflix.md 3，Interested-party\">1.5 倍</span>降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題；research_netflix.md 3，Interested-party\">0.83 倍</span>；新聞歸因成長放緩、觀看資料揭露減少、廣告層進度慢。</li><li>2026-02 華納兄弟探索合併協議終止，公司收到終止費 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1，Verified\">28 億</span>美元（列營業外）。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：剩餘買回授權 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 折現率與股權橋\">223 億</span>美元；本專案模型不預測買回。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Disney（DIS）</td><td>串流（Disney+、Hulu）與影視內容</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3、4\">2.16 倍</span></td></tr><tr><td>Spotify（SPOT）</td><td>訂閱制媒體＋廣告層（音訊）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3、4\">5.76 倍</span>；本圖另列</td></tr><tr><td>Alphabet（GOOGL；YouTube）</td><td>使用時間與影音廣告</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3、4\">7.37 倍</span>；本圖另列</td></tr><tr><td>Meta（META）</td><td>短影音（Reels）分走使用時間</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3、4\">7.55 倍</span>；本圖另列</td></tr><tr><td>Take-Two（TTWO）</td><td>娛樂 IP</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3、4\">6.13 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3，Derived\">6.13 倍</span>，本公司 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 3，Derived\">5.08 倍</span>（2026-12-18 現價口徑）。</li><li>華納兄弟探索、Paramount Skydance、Roku、Comcast 不在收盤檔，未納入同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 4\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到；客戶為大量個人付費會員與廣告主。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>消費者訂閱業務，公司不列客戶清單<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_netflix.md\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-10-20｜Q3'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3，Verified／Interested-party\">26</span> 財報：營收年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3，Verified／Interested-party\">11.8%</span>、營業利益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3，Verified／Interested-party\">34.6%</span>；2026 年廣告營收指引下修到約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3，Verified／Interested-party\">27 億</span>美元，財報後股價下跌</li><li>2026-07-17｜Q2'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3\">26</span> 財報：GenAI 用於約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3\">300</span> 部作品；觀看時數上半年 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3\">2%</span>，之後改為每年第一季公布一次；財報後盤前跌逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1、2、3\">10%</span></li><li>2026 年第一季｜Q1'<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1，Verified\">26</span> 財報：華納兄弟終止費 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1，Verified\">28 億</span>美元列營業外</li><li>2026-02-27｜華納兄弟探索合併協議終止<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 1，Verified\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>UCAN 訂閱 ARM 年增｜模型營運輸入中最承重的一項<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/netflix/README.md 結果\" aria-label=\"出處\">ⓘ</sup>｜Q4'26 財報（約 2027-01）</li><li>廣告營收進度｜2026 年指引已由約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2\">30 億</span>下修到約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 2\">27 億</span>美元｜同上</li><li>相對同業的 P/S 倍數｜估值上檔主要來自倍數重估；若 2026 年是結構性降級，倍數應低於歷史中位<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 待判斷\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li><li>觀看時數與使用時間｜AI 內容與短影音侵蝕的直接指標<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題\" aria-label=\"出處\">ⓘ</sup>｜2027 年第一季公布</li><li>GenAI 節省的內容成本｜受益面的承重量，目前沒有金額揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_netflix.md 5\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/netflix/data/research_netflix.md`；`software_ai/netflix/data/facts_netflix.csv`；`software_ai/netflix/segments.json`；`software_ai/netflix/README.md`；`software_ai/data/relmult_hist/companies.d/netflix.json`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/netflix/README.md 命題"
+    ],
+    "公司在做什麼": [
+     "本專案：software_ai/netflix/README.md 命題",
+     "本專案：data/research_netflix.md 2，Interested-party",
+     "本專案：README 命題，Verified",
+     "本專案：research_netflix.md 2，Interested-party",
+     "本專案：README 命題，Assumed"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_netflix.csv，Verified",
+     "本專案：software_ai/netflix/segments.json；占比＝19,957÷45,183，換算",
+     "本專案：segments.json；換算",
+     "本專案：facts_netflix.csv",
+     "本專案：README 命題，Verified",
+     "本專案：research_netflix.md 2，Interested-party",
+     "本專案：README 命題；facts_netflix.csv"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py NFLX 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 命題，Interested-party",
+     "本專案：README 命題；research_netflix.md 3，Interested-party",
+     "本專案：research_netflix.md 1，Verified"
+    ],
+    "管理層與經營風格": [
+     "本專案：README 折現率與股權橋"
+    ],
+    "同業與競爭態勢": [
+     "本專案：research_netflix.md 3、4",
+     "本專案：research_netflix.md 3，Derived",
+     "本專案：research_netflix.md 4"
+    ],
+    "主要客戶": [
+     "本專案：research_netflix.md"
+    ],
+    "近期重大事件": [
+     "本專案：research_netflix.md 1、2、3，Verified／Interested-party",
+     "本專案：research_netflix.md 1、2、3",
+     "本專案：research_netflix.md 1，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：software_ai/netflix/README.md 結果",
+     "本專案：research_netflix.md 2",
+     "本專案：README 待判斷",
+     "本專案：README 命題",
+     "本專案：research_netflix.md 5"
+    ]
+   },
+   "missing": []
+  },
   "NOW": {
    "meta": {
     "ticker": "NOW",
@@ -12923,6 +13512,85 @@
    },
    "missing": []
   },
+  "SPGI": {
+   "meta": {
+    "ticker": "SPGI",
+    "name": "S&amp;P Global",
+    "name_full": "S&amp;P Global Inc.（標普全球）",
+    "listing": "NYSE｜SPGI",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "12 月底",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "信用評等雙寡占之一（另一家為 Moody's）兼 S&amp;P 道瓊指數的擁有者，另有能源與商品資料（Energy）及金融資料終端（Market Intelligence，含 Capital IQ）；AI 方向「分歧」：專有資料可能是授權給模型商的護城河，也可能被通用代理繞過，最受威脅的是 Market Intelligence<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/spgi/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>Ratings（信用評等）：替企業與政府發行的債券評等，收入隨發債量變動<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/spgi/README.md 命題\" aria-label=\"出處\">ⓘ</sup>。</li><li>Indices（S&amp;P Dow Jones Indices）：S&amp;P <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；data/research_spgi.md 1，Verified\">500</span> 等指數的授權費，收入隨追蹤指數的資產規模變動；CME 集團持有該分部 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；data/research_spgi.md 1，Verified\">27%</span>。</li><li>Energy（原 Commodity Insights）：能源與商品價格評估、資料與研究；2026-07 起含自 MI 移入的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json，Verified\">451</span> Research 與 Maritime &amp; Trade。</li><li>Market Intelligence（MI）：Capital IQ 終端、研究與資料工具，賣給金融機構與企業；2026-10 公司宣布對 Capital IQ 與相關資料進行策略檢討<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>Mobility（汽車資料）已於 2026-07-01 分拆為 Mobility Global，列終止營業，不在模型內<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 開頭，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2025 持續經營合併營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_spgi.csv；segments.json，Verified\">13,589</span> 百萬美元（2026-07-06 重編口徑，已扣分部間沖銷 −<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：data/facts_spgi.csv；segments.json，Verified\">200</span>）。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>Ratings</td><td>信用評等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝4,724÷13,589，換算\">34.8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；占比＝4,724÷13,589，換算\">4,724</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>Indices</td><td>S&amp;P 道瓊指數授權</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">13.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">1,850</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>Energy</td><td>能源與商品資料（新口徑）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">18.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">2,525</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>Market Intelligence</td><td>Capital IQ 終端與資料（新口徑）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">34.5%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：segments.json；換算\">4,690</span> 百萬美元）</td><td>FY2025</td></tr><tr><td>分部間沖銷</td><td>—</td><td>−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_spgi.csv\">1.5%</span>（−<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_spgi.csv\">200</span> 百萬美元）</td><td>FY2025</td></tr></tbody></table></div><ul><li>Ratings 與 Indices 兩個寡占業務近四季占分部調整後營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/spgi/README.md 整合待辦地位列，判斷依據\">63%</span>。</li><li>Q3 2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified／Interested-party\">3,678</span> 百萬美元、調整後營業利益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified／Interested-party\">1,969</span> 百萬美元；2026 年營收成長指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified／Interested-party\">7.4%</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified／Interested-party\">8.4%</span>。</li><li>管理層稱 AI 產品對 MI 成長貢獻約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 2，Interested-party\">0.5</span> 個百分點、MI ACV 成長約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 2，Interested-party\">6.5%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在垂直軟體與專業資訊次產業（VRT），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SPGI 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py SPGI 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/spgi），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>本專案模型的承重結構假設：Ratings、Indices 的營收由發行量與資產規模驅動，不受通用代理替代<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 決策紀錄 5，Assumed\" aria-label=\"出處\">ⓘ</sup>；MI 與 Energy 則以替代率三情境建模<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 結構\" aria-label=\"出處\">ⓘ</sup>。</li><li>市場仍按資料與基準業務的倍數定價：現價 P/S 約為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Derived；推論\">6</span> 家同業中位的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Derived；推論\">1.06 倍</span>，歷史相對倍數讀數 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Derived；推論\">1.09</span>。</li><li>非控制權益：CME 持有 S&amp;P DJI <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\">27%</span>（可贖回非控制權益 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\">5,348</span> 百萬美元）。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：2026 年加速股份買回（7 月付 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1、2，Verified／Interested-party\">26 億</span>美元），管理層預期全年買回逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1、2，Verified／Interested-party\">70 億</span>美元；季配息 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1、2，Verified／Interested-party\">0.97 美元</span>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Moody's（MCO）</td><td>信用評等雙寡占的另一家</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業選擇；data/relmult_hist/peer_ps.d/20261218/spgi.csv\">9.93 倍</span></td></tr><tr><td>MSCI</td><td>指數與分析</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">13.24 倍</span></td></tr><tr><td>ICE</td><td>交易所、固定收益資料與指數</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">9.03 倍</span>（總營收口徑，偏低）</td></tr><tr><td>LSEG</td><td>Workspace 終端與資料（與 Capital IQ 直接競爭）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">5.26 倍</span>（英鎊、半年報）</td></tr><tr><td>FactSet（FDS）</td><td>終端與研究工具（AI 替代最直接的對照）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">4.31 倍</span></td></tr><tr><td>Verisk（VRSK）</td><td>垂直資料分析</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">8.35 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Derived\">8.69 倍</span>（2026-12-18 現價口徑）。</li><li>通用代理繞過終端與研究工具時，FactSet 與 LSEG 同受壓<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 風險表\" aria-label=\"出處\">ⓘ</sup>。</li><li>Morningstar、Nasdaq、CME 不在收盤檔，未列入同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 4\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：未找到。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>公司不列客戶清單；MI 客戶數或席位數亦未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 4\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-16｜發行 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\">20 億</span>美元票據（2031／2034／2036 年到期）</li><li>2026-10-27｜Q3 2026 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\">3,678</span> 百萬美元；宣布對 Capital IQ 與相關資料進行策略檢討</li><li>2026-07-06｜分部重編：<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 1，Verified\">451</span> Research 與 Maritime &amp; Trade 由 MI 移到 Energy，費用分攤改依用量</li><li>2026-07-01｜Mobility 分拆完成（Mobility Global）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 開頭，Verified\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>MI 有機成長與 ACV 成長｜AI 替代暴露最大的分部；目前 ACV 成長約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：markets/stock_pages/src/pai_cfg/spgi.py 觀察項；research_spgi.md 2\">6.5%</span>｜Q4 2026 財報與 2027 年指引（約 2027-02）</li><li>Capital IQ 策略檢討結果｜若出售，MI 的營收、利潤與替代暴露都會改變<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 待判斷\" aria-label=\"出處\">ⓘ</sup>｜公司公告時</li><li>Ratings、Indices 是否仍不受替代｜模型的承重結構假設；模型商自建評等或基準被市場接受即為反證<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 決策紀錄 5\" aria-label=\"出處\">ⓘ</sup>｜持續觀察</li><li>AI 產品營收與 token 量｜目前未揭露，模型以假設代入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_spgi.md 4\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/spgi/data/research_spgi.md`；`software_ai/spgi/data/facts_spgi.csv`；`software_ai/spgi/segments.json`；`software_ai/spgi/README.md`；`software_ai/data/relmult_hist/companies.d/spgi.json`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/spgi/README.md 命題"
+    ],
+    "公司在做什麼": [
+     "本專案：software_ai/spgi/README.md 命題",
+     "本專案：segments.json；data/research_spgi.md 1，Verified",
+     "本專案：segments.json，Verified",
+     "本專案：research_spgi.md 1，Verified",
+     "本專案：README 開頭，Verified"
+    ],
+    "主要產品與營收占比": [
+     "本專案：data/facts_spgi.csv；segments.json，Verified",
+     "本專案：segments.json；占比＝4,724÷13,589，換算",
+     "本專案：segments.json；換算",
+     "本專案：facts_spgi.csv",
+     "本專案：software_ai/spgi/README.md 整合待辦地位列，判斷依據",
+     "本專案：research_spgi.md 1，Verified／Interested-party",
+     "本專案：research_spgi.md 2，Interested-party"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py SPGI 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 決策紀錄 5，Assumed",
+     "本專案：README 結構",
+     "本專案：README 命題 2，Derived；推論",
+     "本專案：research_spgi.md 1，Verified"
+    ],
+    "管理層與經營風格": [
+     "本專案：research_spgi.md 1、2，Verified／Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業選擇；data/relmult_hist/peer_ps.d/20261218/spgi.csv",
+     "本專案：同上",
+     "本專案：README 命題 2，Derived",
+     "本專案：README 風險表",
+     "本專案：research_spgi.md 4"
+    ],
+    "主要客戶": [
+     "本專案：research_spgi.md 4"
+    ],
+    "近期重大事件": [
+     "本專案：research_spgi.md 1，Verified",
+     "本專案：README 開頭，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：markets/stock_pages/src/pai_cfg/spgi.py 觀察項；research_spgi.md 2",
+     "本專案：README 待判斷",
+     "本專案：README 決策紀錄 5",
+     "本專案：research_spgi.md 4"
+    ]
+   },
+   "missing": []
+  },
   "TCS": {
    "meta": {
     "ticker": "TCS",
@@ -13281,6 +13949,85 @@
    },
    "missing": []
   },
+  "VEEV": {
+   "meta": {
+    "ticker": "VEEV",
+    "name": "Veeva",
+    "name_full": "Veeva Systems Inc.",
+    "listing": "NYSE｜VEEV",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/veeva/data/research_veeva.md (4)，Verified\">7,928</span>（2026-01-31）",
+    "fiscal_year_end": "1 月底（FY2027＝2026-02-01 至 2027-01-31）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "生技醫藥產業的垂直雲：商業端（CRM、資料雲等，按業務代表等使用者席位計價）與研發與品質端（臨床、安全、品質、法規文件 Vault），靠訂閱費賺錢；AI 方向「分歧」：AI 代理可加價，但若藥廠以 AI 減少業務代表，按席位計價的基礎會縮小<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/veeva/README.md 命題；data/research_veeva.md (1)\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>商業解決方案：藥廠業務代表用的 CRM（客戶關係管理軟體）、資料雲、Crossix、PromoMats 等，按使用者席位計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (1)(4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>研發與品質解決方案：臨床營運、電子資料擷取（EDC）、藥物安全、品質與法規文件的 Vault 平台，按使用者或研究與產品計價<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (1)(4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>公司只有單一營運分部；營收按「訂閱」與「專業服務」揭露，另揭露兩個產品領域的訂閱營收<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (2)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>AI：Vault AI 代理採「簡單 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (5)，Interested-party／Verified\">10%</span> 加價」定價；Falcon 代理平台的 MLR（醫藥法規審查）已上線，使用第三方大型語言模型；AI 營收與採用率未揭露。</li><li>與 Salesforce 的平台協議 2025-09-01 到期，過渡期至 2030-09-01；Veeva 正把客戶由舊 CRM 移到自有的 Vault CRM<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)，Verified\">3,195.3</span> 百萬美元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>訂閱：商業解決方案</td><td>CRM、資料雲、Crossix、PromoMats 等</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；占比＝1,257.6÷3,195.3，換算\">39.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；占比＝1,257.6÷3,195.3，換算\">1,257.6</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>訂閱：研發與品質解決方案</td><td>臨床、安全、品質、法規 Vault</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；換算\">44.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；換算\">1,426.6</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>專業服務與其他</td><td>導入、遷移與顧問</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；換算\">16.0%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)；換算\">511.1</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)\">3,195.3</span> 百萬美元）</td><td>FY2026</td></tr></tbody></table></div><ul><li>研發與品質訂閱 FY2024→FY2026 由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(8)，Derived\">905.8</span> 升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(8)，Derived\">1,426.6</span> 百萬美元（年複合約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(8)，Derived\">25%</span>），Q3 FY2027 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(8)，Derived\">18.0%</span>；商業解決方案訂閱 Q3 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(8)，Derived\">13.9%</span>。</li><li>非 GAAP 營業利益率 FY2024→FY2026 由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (6)，Verified／Derived\">35.6%</span> 升到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (6)，Verified／Derived\">44.9%</span>，近四季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (6)，Verified／Derived\">44.8%</span> 已持平；股票薪酬占營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (6)，Verified／Derived\">14%</span>。</li><li>無債務，現金與短期投資 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (6)，Verified\">7,727</span> 百萬美元（2026-10-31）。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在垂直軟體與專業資訊次產業（VRT），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py VEEV 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py VEEV 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/veeva），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">1,552</span> 家（商業 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">767</span>、研發與品質 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">1,196</span>，2026-01-31）；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">10</span> 大客戶占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">28%</span>，無單一客戶逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">10%</span>。</li><li>前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Interested-party\">20</span> 大藥廠的 CRM 決定已全部完成，<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Interested-party\">14</span> 家承諾 Vault CRM，逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Interested-party\">200</span> 家上線。</li><li>現價日 P/S 為同業中位的 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/veeva/README.md 命題 2，Derived\">2.71 倍</span>，接近近 20 季相對值的最高 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/veeva/README.md 命題 2，Derived\">2.77</span>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>公司說法：2030 年 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (9)(10)，Interested-party\">60 億</span>美元年化營收規模目標（定義未找到）。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Salesforce（CRM）</td><td>CRM 直接競爭者；同為按席位 SaaS</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/veeva.csv\">2.95 倍</span>；本圖另列</td></tr><tr><td>IQVIA（IQV）</td><td>生技醫藥資料與商業軟體；營收以 CRO 服務為主</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">2.56 倍</span></td></tr><tr><td>Workday（WDAY）、ServiceNow（NOW）</td><td>按席位企業 SaaS、工作流平台</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.74</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">5.35 倍</span>；本圖另列</td></tr><tr><td>Thomson Reuters、RELX、Wolters Kluwer、Verisk</td><td>垂直專業資訊與受監管產業資料</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">5.51</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">5.59</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.42</span>／<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">8.35 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業，Derived\">4.54 倍</span>，Veeva <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業，Derived\">12.31 倍</span>（2026-12-18 現價口徑）。</li><li>Salesforce 已宣布部分大型 Veeva CRM 客戶承諾轉用其 CRM；IQVIA 把 CRM 軟體授權給 Salesforce；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (8)，Verified\">20</span> 大藥廠中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (8)，Verified\">6</span> 家未承諾 Vault CRM。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">10</span> 大客戶占總營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">28%</span>，無單一客戶逾 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (4)，Verified\">10%</span>（FY2024–FY2026）。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>公司不列具名客戶；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (9)\">20</span> 大藥廠占 CRM 營收比例亦未揭露</td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-12-03｜Q3 FY2027 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(4)(5)，Verified／Interested-party\">953.4</span> 百萬美元；Vault AI 代理「<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(4)(5)，Verified／Interested-party\">10%</span> 加價」；前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(4)(5)，Verified／Interested-party\">20</span> 大藥廠 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (3)(4)(5)，Verified／Interested-party\">14</span> 家承諾 Vault CRM</li><li>2026-12｜10-Q（Q3 FY2027）風險因子：Salesforce 稱部分大型 Veeva CRM 客戶承諾轉用其 CRM<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (8)，Verified\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>業務代表人數與 CRM 席位｜AI 侵蝕按席位計價的直接量，目前沒有產業統計與公司揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (5)(9)\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>Vault CRM 轉換與 Salesforce 流失｜前 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (8)(9)\">20</span> 大中 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (8)(9)\">6</span> 家未承諾，流失比例為假設｜Q4 FY2027 財報（期末 2027-01-31 之後）</li><li>AI 代理營收與採用率｜<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_veeva.md (5)\">10%</span> 加價的適用範圍未揭露，模型以採用率情境代入｜公司揭露時</li><li>增量營業利益率｜非 GAAP 利益率已持平在約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 結果；research_veeva.md (6)\">45%</span>，模型反解顯示評等對此敏感｜FY2028 指引</li><li>相對同業的 P/S 倍數｜現行相對值接近歷史高點<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 2\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/veeva/data/research_veeva.md`；`software_ai/veeva/data/facts_veeva.csv`；`software_ai/veeva/README.md`；`software_ai/data/relmult_hist/companies.d/veeva.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/veeva.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/veeva/data/research_veeva.md (4)，Verified",
+     "本專案：software_ai/veeva/README.md 命題；data/research_veeva.md (1)"
+    ],
+    "公司在做什麼": [
+     "本專案：research_veeva.md (1)(4)，Verified",
+     "本專案：research_veeva.md (2)，Verified",
+     "本專案：research_veeva.md (5)，Interested-party／Verified",
+     "本專案：research_veeva.md (4)，Verified"
+    ],
+    "主要產品與營收占比": [
+     "本專案：research_veeva.md (3)，Verified",
+     "本專案：research_veeva.md (3)；占比＝1,257.6÷3,195.3，換算",
+     "本專案：research_veeva.md (3)；換算",
+     "本專案：research_veeva.md (3)",
+     "本專案：research_veeva.md (3)(8)，Derived",
+     "本專案：research_veeva.md (6)，Verified／Derived",
+     "本專案：research_veeva.md (6)，Verified"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py VEEV 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：research_veeva.md (4)，Verified",
+     "本專案：research_veeva.md (4)，Interested-party",
+     "本專案：software_ai/veeva/README.md 命題 2，Derived"
+    ],
+    "管理層與經營風格": [
+     "本專案：research_veeva.md (9)(10)，Interested-party"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/veeva.csv",
+     "本專案：同上",
+     "本專案：README 同業，Derived",
+     "本專案：research_veeva.md (8)，Verified"
+    ],
+    "主要客戶": [
+     "本專案：research_veeva.md (4)，Verified",
+     "本專案：research_veeva.md (9)"
+    ],
+    "近期重大事件": [
+     "本專案：research_veeva.md (3)(4)(5)，Verified／Interested-party",
+     "本專案：research_veeva.md (8)，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：research_veeva.md (5)(9)",
+     "本專案：research_veeva.md (8)(9)",
+     "本專案：research_veeva.md (5)",
+     "本專案：README 結果；research_veeva.md (6)",
+     "本專案：README 命題 2"
+    ]
+   },
+   "missing": []
+  },
   "WDAY": {
    "meta": {
     "ticker": "WDAY",
@@ -13478,7 +14225,9 @@
   "NOW",
   "ADBE",
   "RELX",
+  "SPGI",
   "TRI",
+  "VEEV",
   "ACN",
   "6702",
   "TCS",
@@ -13501,7 +14250,8 @@
   "0700-GAM",
   "9697",
   "3659",
-  "7832"
+  "7832",
+  "NFLX"
  ],
  "ue": {
   "file_name": "20261116_AI對軟體單位經濟_v0.1.xlsx",
@@ -14361,7 +15111,9 @@
   "RELX（RELX）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12；同業 SPGI 2025-06-30：PS 缺（資料商未提供）；同業 SPGI 2026-06-30：PS 缺（資料商未提供）；同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
   "Teleperformance（TEP）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
   "Omnicom（OMC）相對倍數庫註記：PS 有效點 10 < 12；PSG 有效點 0 < 12",
-  "美團（3690）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+  "美團（3690）相對倍數庫註記：同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）；同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）",
+  "S&P Global（SPGI）相對倍數庫註記：PSG 有效點 11 < 12；SPGI 2025-06-30：PS 缺（資料商未提供）；SPGI 2026-06-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）",
+  "Veeva（VEEV）相對倍數庫註記：同業 TRI 2021-12-31：PS 缺（資料商未提供）；同業 TRI 2022-03-31：PS 缺（資料商未提供）；同業 TRI 2022-06-30：PS 缺（資料商未提供）；同業 TRI 2022-09-30：PS 缺（資料商未提供）；同業 VRSK 2021-12-31：PS 缺（資料商未提供）；同業 VRSK 2022-12-31：PS 缺（資料商未提供）；同業 VRSK 2023-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）；同業 VRSK 2024-12-31：PS 缺（資料商未提供）；同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
  ],
  "sources": [
   {
@@ -14378,7 +15130,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -14390,7 +15142,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，44 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，47 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

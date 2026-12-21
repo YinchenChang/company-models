@@ -1,0 +1,58 @@
+{
+ "company": "S&P Global",
+ "ticker": "SPGI",
+ "fiscal_year_end": "12 月 31 日（曆年制；FY2026＝2026-01-01～2026-12-31；美元報表，US GAAP）",
+ "model_sheet": "PL",
+ "note": "官方報告分部（2026-07-06 重編後，持續經營）：Ratings、Indices（S&P Dow Jones Indices，CME 集團持有 27%）、Energy（原 Commodity Insights，2026 起改名；含自 MI 移入的 451 Research 與 Maritime & Trade）、Market Intelligence。Mobility 於 2026-07-01 分拆（Mobility Global），列終止營業，不在模型內。金額 US$M。FY2025 分部營收：Ratings 4,724；Indices 1,850；Energy 2,525；MI 4,690；分部間沖銷 −200；合併（持續經營）13,589。命題讀數（替代侵蝕、AI 增量）為模型自建，不是公司揭露。",
+ "official_segments": [
+  {
+   "name": "Ratings",
+   "label": "Ratings",
+   "period": "FY2025",
+   "value": 4724,
+   "unit": "US$M",
+   "source": "S&P Global 2026-07-06 重編新聞稿（8-K/A 附件 99.1；SEC 0001104659-26-080571）：FY2025 持續經營、重編後分部營收",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "S&P Dow Jones Indices",
+   "label": "Indices",
+   "period": "FY2025",
+   "value": 1850,
+   "unit": "US$M",
+   "source": "S&P Global 2026-07-06 重編新聞稿（8-K/A 附件 99.1；SEC 0001104659-26-080571）：FY2025 持續經營、重編後分部營收",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Energy（原 Commodity Insights）",
+   "label": "Energy",
+   "period": "FY2025",
+   "value": 2525,
+   "unit": "US$M",
+   "source": "S&P Global 2026-07-06 重編新聞稿（8-K/A 附件 99.1；SEC 0001104659-26-080571）：FY2025 持續經營、重編後分部營收",
+   "date": "2026-12-21"
+  },
+  {
+   "name": "Market Intelligence",
+   "label": "Market Intelligence",
+   "period": "FY2025",
+   "value": 4690,
+   "unit": "US$M",
+   "source": "S&P Global 2026-07-06 重編新聞稿（8-K/A 附件 99.1；SEC 0001104659-26-080571）：FY2025 持續經營、重編後分部營收",
+   "date": "2026-12-21"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "value": 13589,
+  "unit": "US$M",
+  "source": "S&P Global 2026-07-06 未經審計備考財務報表（8-K/A 附件 99.2）；分部合計 13,789 − 沖銷 200"
+ },
+ "sublines": [],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：四分部＋沖銷 − 合併營收（三情境）",
+  "檢查：分部合計 − 公司揭露持續經營營收（FY2024–FY2025）",
+  "檢查：Q 頁單季與年度分部合計 − 合併"
+ ]
+}
