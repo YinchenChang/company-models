@@ -17,7 +17,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BUYERS = {"alphabet": "alphabet", "amazon": "amazon", "microsoft": "microsoft", "nebius": "nebius",
-          "coreweave": "coreweave", "zhipu": "zhipu", "spacex": "spacex", "physical_ai/tesla": "tesla",
+          "coreweave": "coreweave", "zhipu": "zhipu", "anthropic": "anthropic", "spacex": "spacex", "physical_ai/tesla": "tesla",
           "qualcomm": "qualcomm", "amphenol": "amphenol", "celestica": "celestica"}
 SHARED = ("tools/weekly_px/", ".github/workflows/weekly-px.yml", ".github/workflows/ai-semis-build.yml",
           "siliconomics/tools/", "tools/company_html/", "tools/textdb/", "tools/coord/", "tools/model_governance/",

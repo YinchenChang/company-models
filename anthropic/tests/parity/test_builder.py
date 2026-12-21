@@ -73,12 +73,15 @@ def test_stable_ids():
 
 
 def test_src_and_inputs_values_equal_yaml(eng):
-    """SRC_ANT／Inputs 每個有值的列：Excel 具名範圍的值等於 yaml（Derived 公式列除外，另測）。"""
+    """SRC_ANT／Inputs 每個有值的列：Excel 具名範圍的值等於 yaml（Derived 公式列除外，另測）。
+    每週換價的六個收盤價列（../tools/weekly_px；px_inputs.json）例外：輸入表保留 2026-11-20 錨點，活頁簿是最新收盤，由 verify.py 逐格核對。"""
+    weekly = {"mkt_px", "px_ddog_1120", "px_pltr_1120", "px_crwd_1120", "px_net_1120", "px_snow_1120"}
     for r in SRC:
-        if r["value"] is not None and not DERIVED.get(r["key"]):
+        if r["value"] is not None and not DERIVED.get(r["key"]) and r["key"] not in weekly:
             assert _same(eng.get_name(r["id"]), r["value"]), r["id"]
     for r in INP:
-        assert _same(eng.get_name(REG["INP"][r["key"]]), r["value"]), r["key"]
+        if r["key"] not in weekly:
+            assert _same(eng.get_name(REG["INP"][r["key"]]), r["value"]), r["key"]
 
 
 def test_derived_rows_are_formulas(wb):
@@ -633,8 +636,9 @@ def test_v020_val_identities(eng):
     assert all(n(f"VAL_TP_DCF_{x}") >= n("VAL_NetCashPS") * (1 + n("VAL_Ke")) - 1e-9 for x in "ABC")          # 下限＝淨現金每股（推到目標時點）
     assert abs(n("VAL_Ke") - (n("VAL_Rf") + n("VAL_Beta") * n("VAL_ERP"))) < 1e-12
     assert abs(n("VAL_EV_B") - (n("VAL_PVExp_B") + n("VAL_PVTV_B"))) < 1e-9
-    # px1120：同業中位數＝Cloudflare，倍數 26.32（2026-11-06）× 11-20 收盤 274.959991 ÷ 11-06 收盤 268.75
-    assert abs(n("VAL_PeerMult") - 26.32 * 274.959991 / 268.75) < 1e-9 and abs(n("VAL_PeerFCFm") - 0.298) < 1e-12 and abs(n("VAL_Beta") - (0.67 * 1.37 + 0.33)) < 1e-12
+    # 同業中位數：五家原倍數 × 最新收盤 ÷ 原報價日收盤（2026-12-21 起每週換價，收盤讀活頁簿 SRC_ANT 的現值，不寫死 11-20）
+    peers = sorted(g(f"peer_{k}_evfs_old") * g(f"px_{k}_1120") / g(f"px_{k}_{d}") for k, d in (("ddog", "1030"), ("pltr", "1106"), ("crwd", "1106"), ("net", "1106"), ("snow", "1106")))
+    assert abs(n("VAL_PeerMult") - peers[2]) < 1e-9 and abs(n("VAL_PeerFCFm") - 0.298) < 1e-12 and abs(n("VAL_Beta") - (0.67 * 1.37 + 0.33)) < 1e-12
     assert abs(n("VAL_SensBase") - n("VAL_TP_W")) < 1e-9
     assert n("VAL_Yr")[0] == "2026Q4" and n("VAL_Yr")[-1] == 2033
 

@@ -242,9 +242,10 @@ def build_revdcf(ctx):
         put(ws, f"E{n}", "=" + val_w(f"D{n}"), fmt="0.00")
         r[0] += 1
     wl = r[0] - 1
-    kv("w1", "現價隱含的 WACC", f"=D{wl}", "0.00%", name="RVD_WACC", bold=True)
+    kv("w1", "現價隱含的 WACC", f"=D{wl}", "0.00%", name="RVD_WACC", bold=True,
+       note="等於搜尋下界（第 1 次的下界）＝無解：折現率降到接近永續成長率，現金流折現仍撐不起現價")
     kv("w0", "模型：WACC", "=VAL_WACC", "0.00%", name="RVD_WACC0")
-    kv("w1chk", "核對：隱含 WACC 下的每股價值 − 支持現價所需（應為 0）", f"=E{wl}-{b('ps0r')}", "0.000000", name="RVD_WACCChk")
+    kv("w1chk", "核對：隱含 WACC 下的每股價值 − 支持現價所需（應為 0；無解時改核隱含值停在下界）", f"=IF(B{wl}=B{w0},D{wl}-B{w0},E{wl}-{b('ps0r')})", "0.000000", name="RVD_WACCChk")
 
     # (b) 營收倍數
     sec("三、(b) 現價隱含的營收規模（2027–2033 營收淨額等比例放大 s 倍；各年營業利益率、資本支出比率不變；2026Q4 不動；累積虧損扣抵與稅逐年重算；二分法 40 次）")

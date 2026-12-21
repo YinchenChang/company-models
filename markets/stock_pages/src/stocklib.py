@@ -4,7 +4,7 @@ import csv, os, subprocess, sys, glob, statistics
 import lib
 from lib import reg, esc, fmt, pct, C, tag, table, card, line_chart, bar_chart, hbar_chart
 
-REPO = "/home/user/company-models"
+REPO = os.environ.get("REPO", os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
 
 
 class WB:

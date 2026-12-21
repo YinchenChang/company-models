@@ -1,0 +1,351 @@
+{
+ "folder": "anthropic",
+ "own_symbol": "ANT",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "2026-12-21 人工列出（v0.2.6 成品逐格搜尋 11-20 收盤與日期）；儲存格移位時建置會報錯，須重列",
+ "items": [
+  {
+   "sheet": "Inputs",
+   "cell": "E245",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.91,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "Inputs",
+   "cell": "F245",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.91,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "Inputs",
+   "cell": "G245",
+   "kind": "value",
+   "symbol": "ANT",
+   "anchor": 88.91,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "Inputs",
+   "cell": "B245",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "Inputs",
+   "cell": "I245",
+   "kind": "note",
+   "symbol": "ANT",
+   "anchor": 88.910004,
+   "anchor_close": 88.910004
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "E628",
+   "kind": "value",
+   "symbol": "DDOG",
+   "anchor": 157.369995,
+   "anchor_close": 157.369995
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "D628",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DDOG"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "I628",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DDOG"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "N628",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DDOG"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "L628",
+   "kind": "note",
+   "symbol": "DDOG",
+   "anchor": 157.369995,
+   "anchor_close": 157.369995
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "E631",
+   "kind": "value",
+   "symbol": "PLTR",
+   "anchor": 143.490005,
+   "anchor_close": 143.490005
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "D631",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "PLTR"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "I631",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "PLTR"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "N631",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "PLTR"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "L631",
+   "kind": "note",
+   "symbol": "PLTR",
+   "anchor": 143.490005,
+   "anchor_close": 143.490005
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "E634",
+   "kind": "value",
+   "symbol": "CRWD",
+   "anchor": 229.440002,
+   "anchor_close": 229.440002
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "D634",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWD"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "I634",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWD"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "N634",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWD"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "L634",
+   "kind": "note",
+   "symbol": "CRWD",
+   "anchor": 229.440002,
+   "anchor_close": 229.440002
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "E637",
+   "kind": "value",
+   "symbol": "NET",
+   "anchor": 274.959991,
+   "anchor_close": 274.959991
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "D637",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "I637",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "N637",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "L637",
+   "kind": "note",
+   "symbol": "NET",
+   "anchor": 274.959991,
+   "anchor_close": 274.959991
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "E640",
+   "kind": "value",
+   "symbol": "SNOW",
+   "anchor": 254.820007,
+   "anchor_close": 254.820007
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "D640",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNOW"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "I640",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNOW"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "N640",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNOW"
+  },
+  {
+   "sheet": "SRC_ANT",
+   "cell": "L640",
+   "kind": "note",
+   "symbol": "SNOW",
+   "anchor": 254.820007,
+   "anchor_close": 254.820007
+  },
+  {
+   "sheet": "Val",
+   "cell": "F30",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "PLTR"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F30",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "PLTR"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F31",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "CRWD"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F31",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "CRWD"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F32",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F32",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F33",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "SNOW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F33",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "SNOW"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F34",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "DDOG"
+  },
+  {
+   "sheet": "Val",
+   "cell": "F34",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "DDOG"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A1",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A11",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "C20",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A46",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "Val",
+   "cell": "K161",
+   "kind": "date",
+   "anchor": "11-20",
+   "symbol": "NET"
+  },
+  {
+   "sheet": "RevDCF",
+   "cell": "A1",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  },
+  {
+   "sheet": "RevDCF",
+   "cell": "A6",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "ANT"
+  }
+ ]
+}
