@@ -64,7 +64,6 @@ C = dict(
     mu="百萬美元",
     gaap="US GAAP（美元；股數與每股數字為 2026-04-02 一拆二十五後）",
     fy="會計年度＝曆年（FY2026＝2026 年 1 月至 12 月；FY2026E＝前三季實績＋第四季預測）。",
-    px_src="Yahoo Finance 日線收盤（markets/invest_map/data/closes_extra_20261221_b2.csv；本檔尚未接上 AI 軟體地圖每週換價）",
     lede=_f("評等{rate}：加權目標價 {tp} 美元（{up}）；現金流折現 {dcf}（{up_dcf}）、同業比較 {cmp}（{up_cmp}）。"
             "基準情境已讓 AI 代理吃掉一部分抽成，現價隱含的利益率與它相近。"),
     thesis=_f("Booking 對上投資主軸：軟體地圖「電商、旅遊與本地服務平台」次產業，AI 方向「分歧」，是「被 AI 代理侵蝕」的代表命題。"

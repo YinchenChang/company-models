@@ -8,7 +8,6 @@ C = dict(
     mu="百萬歐元",
     gaap="IFRS（歐元報表；每股價值以 2026-12-18 EURUSD 換成美元）",
     fy="會計年度＝曆年（FY2026＝2026 年 1 月至 12 月；FY2026E＝前三季實績＋第四季預測）。",
-    px_src="Yahoo Finance 日線收盤（software_ai/data/px/closes_20261218.csv；尚未接上 AI 軟體地圖每週換價）",
     lede=lambda K: ("評等{rate}：加權目標價 {tp} 美元（{up}）。兩個算法都遠低於現價："
                     "現金流折現 {dcf} 美元（{up_dcf}），同業比較 {cmp} 美元（{up_cmp}）。"
                     "現價需要的利益率遠高於模型路徑，同業比較用的歷史相對倍數（約同業的四成）也遠低於現在市場給的接近同業水準。").format(**K.V),

@@ -134,3 +134,5 @@
    |---|---|---|---|---|---|
    | SPOT | 內容、串流與 IP（CNT） | 2 | 1 | 全球音樂串流龍頭（2025 年營收 172 億歐元、MAU 7.5 億、Premium 訂閱 2.9 億）；AI 方向分歧：AI 音樂供給可能壓低版稅占比，也可能稀釋平台內容與使用時間 | [判斷] |
 4. ~~`software_ai/data/tools/relmult_hist.py` 的換匯表加 EUR~~：已於獨立核對後修正加入（FX_CONV 一列 SPOT），合併時連同本分支一起進主目錄；Netflix 重跑的影響見待判斷第 2 項。
+
+整合狀態（2026-12-21）：上列 1–3 已接上——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（SPOT、NFLX、DIS、GOOGL、META 與 FX_EURUSD 原已在收盤檔與同業基本資料檔；2026-12-18 重建數值逐格不變；`pai_cfg/spotify.py` 刪 `px_src`）、軟體地圖掛既有 SPOT 列（重要性 2、市場位置 1 不變）與公司檔案 `software_ai/map/profiles/SPOT.md`。第 4 項的連帶影響已處理：Netflix 依新換匯口徑重跑（`software_ai/netflix/README.md` 決策紀錄第 14 項）。限制：同業基本資料檔的 SPOT 列（股數 205.53、TTM 營收 21,360 百萬美元，StockAnalysis 美元換算，Netflix 建置時補入）與本模型 `peer_ps.d/20261218/spotify.csv` 的本公司列（205.53、20,184.4＝歐元四季合計 x 現價日匯率）口徑不同；每週換價產生新一份同業 P/S 檔時，本公司現行 P/S 會改用前者（約 6.10→5.76 倍，只影響診斷列與落差分解，Comparable 主腿用同業中位、不含本公司），統一與否待判斷。

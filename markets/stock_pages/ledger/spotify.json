@@ -4,7 +4,7 @@
   "fig": "橫幅",
   "label": "最新收盤（2026-12-18）",
   "value": 598.789978,
-  "source": "Yahoo Finance 日線收盤（software_ai/data/px/closes_20261218.csv；尚未接上 AI 軟體地圖每週換價）"
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Spotify",

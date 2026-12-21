@@ -7438,19 +7438,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 103.672592885789,
+    "value": 100.742157064036,
     "cell": "Val!B7",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P/S 主腿，情境加權）"
    },
    "tp": {
-    "value": 80.0268018381383,
+    "value": 78.5615839272618,
     "cell": "Val!B8",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": 0.300614364344844,
+    "value": 0.276801298996616,
     "cell": "Val!B11",
     "file": "software_ai/netflix/dist/20261221_Netflix個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -7484,9 +7484,9 @@
    },
    "scen": {
     "values": [
-     83.591285364584,
-     80.3648096456389,
-     75.7863026966911
+     82.1068895251705,
+     78.8968636810102,
+     74.3457188218561
     ],
     "cells": [
      "Val!B96",
@@ -7539,10 +7539,10 @@
     ],
     "peers_missing": [],
     "ps_reading": 1.4269444444444443,
-    "psg_reading": 2.718253918479757,
-    "geo_base": 1.9694662544872483,
+    "psg_reading": 1.9154858669565455,
+    "geo_base": 1.653267043240593,
     "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
-    "divergence": 0.9049472662112372,
+    "divergence": 0.3423689159127048,
     "divergence_gt_30pct": true,
     "valid_points": {
      "ps": 20,
@@ -7552,14 +7552,14 @@
      "meets_12": true
     },
     "sens": {
-     "low": 0.9964609160535884,
-     "high": 5.762513948919036,
+     "low": 0.8608102876324685,
+     "high": 4.748730103412212,
      "ps_only": 1.4269444444444443,
-     "psg_only": 2.718253918479757,
+     "psg_only": 1.9154858669565455,
      "ps_low": 0.6830601092896175,
      "ps_high": 1.7845953002610966,
-     "psg_low": 1.4536558989735302,
-     "psg_high": 18.607337476809533
+     "psg_low": 1.0848157302942596,
+     "psg_high": 12.636163275648043
     },
     "gaps": [],
     "groups": []
@@ -8589,6 +8589,322 @@
      "ps_high": 6.83756345177665,
      "psg_low": 3.399615268791858,
      "psg_high": 6.936392343000188
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "BKNG": {
+   "folder": "booking",
+   "ticker": "BKNG",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.html",
+    "name": "20261221_Booking個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Booking個股模型"
+   },
+   "xlsx": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Booking個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 153.22,
+    "cell": "Val!B9",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 161.220194499231,
+    "cell": "Val!B6",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 129.566023896156,
+    "cell": "Val!B7",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 145.393109197694,
+    "cell": "Val!B8",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.0510826967909307,
+    "cell": "Val!B11",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B14",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B17",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 36137.2508154814,
+     "cell": "Val!B15",
+     "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬美元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     154.3874336578,
+     147.941011712337,
+     131.3029797083
+    ],
+    "cells": [
+     "Val!B97",
+     "Val!B98",
+     "Val!B99"
+    ],
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 174.256443403779,
+    "cell": "Recon!B34",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     212.092164784708,
+     -1059.27365845851,
+     -4342.33121768618
+    ],
+    "cells": [
+     "Val!B105",
+     "Val!C105",
+     "Val!D105"
+    ],
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：代理帶來的新增抽成 − 代理總預訂額上流失的抽成 − 新增總預訂額的行銷與交易成本）FY2032E：A／B／C（百"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A56",
+    "file": "software_ai/booking/dist/20261221_Booking個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；DCF 計為費用）｜%｜Derived｜Q 頁近四季（營收剔除 FTC 減項）｜營業利益已含（GAAP）；低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/booking.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "EXPE",
+     "ABNB",
+     "TCOM"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.2366478845569981,
+    "psg_reading": 1.1056388204943215,
+    "geo_base": 1.1693100138322587,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.10593885753470378,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.43700935384975426,
+     "high": 1.7204907287253608,
+     "ps_only": 1.2366478845569981,
+     "psg_only": 1.1056388204943215,
+     "ps_low": 0.6429699842022117,
+     "ps_high": 1.8807692307692305,
+     "psg_low": 0.29702346928238266,
+     "psg_high": 1.5738711050793048
+    },
+    "gaps": [
+     "同業 TCOM 2023-03-31：隱含 TTM 營收單季變動 +25%（重編／併購／資料錯誤，使用前核對）",
+     "同業 TCOM 2023-06-30：隱含 TTM 營收單季變動 +29%（重編／併購／資料錯誤，使用前核對）"
+    ],
+    "groups": []
+   }
+  },
+  "SPOT": {
+   "folder": "spotify",
+   "ticker": "SPOT",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.html",
+    "name": "20261221_Spotify個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Spotify個股模型"
+   },
+   "xlsx": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Spotify個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 598.789978,
+    "cell": "Val!B9",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "現價（2026-12-18 收盤）",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 327.859739257014,
+    "cell": "Val!B6",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 301.807013047719,
+    "cell": "Val!B7",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（P/S 主腿，情境加權）"
+   },
+   "tp": {
+    "value": 314.833376152366,
+    "cell": "Val!B8",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.474217358807622,
+    "cell": "Val!B11",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B14",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B17",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 16249.3069008483,
+     "cell": "Val!B15",
+     "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用收支合計（百萬歐元，FY2026–FY2030）"
+    },
+    "abc": null,
+    "verdict": {
+     "value": "通過",
+     "cell": "Val!B16",
+     "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+     "label": "入不敷出判定"
+    }
+   },
+   "scen": {
+    "values": [
+     336.719524180243,
+     315.844395035751,
+     290.925190357719
+    ],
+    "cells": [
+     "Val!B96",
+     "Val!B97",
+     "Val!B98"
+    ],
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "情境 A／B／C 目標價"
+   },
+   "sbc_dcf": {
+    "value": 356.127787396896,
+    "cell": "Recon!B34",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（股票薪酬加回，情境加權）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     1285.40471312232,
+     -63.6699888346706,
+     -1792.18670178255
+    ],
+    "cells": [
+     "Val!B104",
+     "Val!C104",
+     "Val!D104"
+    ],
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（營業利益層：版稅節省 − 侵蝕損失 x 貢獻率）FY2032E：A／B／C（百萬歐元）"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A58",
+    "file": "software_ai/spotify/dist/20261221_Spotify個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股份基礎薪酬占營收（近四季；營業利益已含）｜%｜Derived｜Q 頁近四季｜低於 15%，G13 延伸期收斂不適用；Recon 頁另列加回讀數"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/spotify.json",
+    "generated": "2026-12-21",
+    "ccy": "USD",
+    "peers": [
+     "NFLX",
+     "DIS",
+     "GOOGL",
+     "META"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.5357586563977289,
+    "psg_reading": 0.3478503601735113,
+    "geo_base": 0.4316987857222052,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.3507331033858666,
+    "divergence_gt_30pct": true,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.15618838444356806,
+     "high": 0.9304717017585545,
+     "ps_only": 0.5357586563977289,
+     "psg_only": 0.3478503601735113,
+     "ps_low": 0.3609467455621302,
+     "ps_high": 0.9987623762376238,
+     "psg_low": 0.06758562512345108,
+     "psg_high": 0.8668504224547163
     },
     "gaps": [],
     "groups": []
