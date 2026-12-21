@@ -1,0 +1,30 @@
+{
+ "company": "ADP（Automatic Data Processing）",
+ "ticker": "ADP",
+ "model_sheet": "PL",
+ "note": "官方報告分部（10-K FY2026）：雇主服務（Employer Services）與 PEO 服務（PEO Services），另有「其他」（含分部間沖銷，FY2026 −12.1）。官方損益表營收線＝Revenues, other than interest on funds held for clients and PEO revenues（雇主服務核心）、Interest on funds held for clients（客戶資金利息）、PEO revenues（含福利代收付）。客戶資金利息依分部附註分攤：FY2026 1,354.8，其中 PEO 12.4（peo_ish）。命題模組：雇主服務核心＝上年 ×（1＋非人數成長＋按人數計價占比 × 每客戶受薪人數年增），每客戶受薪人數年增扣 AI 白領減少；PEO＝WSE × 每 WSE 營收＋代收付；客戶資金利息＝平均餘額 × 收益率（收益率向情境再投資利率收斂）。會計年度截止 6 月 30 日。金額 US$M。",
+ "official_segments": [
+  {"name": "雇主服務（Employer Services）", "label": "雇主服務（Employer Services）", "period": "FY2026", "value": 14831.4, "unit": "US$M",
+   "source": "ADP 10-K FY2026 分部附註；data/facts_adp.csv", "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm"},
+  {"name": "PEO 服務（PEO Services）", "label": "PEO 服務（PEO Services）", "period": "FY2026", "value": 7128.1, "unit": "US$M",
+   "source": "ADP 10-K FY2026 分部附註；data/facts_adp.csv", "url": "https://www.sec.gov/Archives/edgar/data/8670/000000867026000030/adp-20260630.htm"}
+ ],
+ "consolidated": {
+  "period": "FY2026",
+  "revenue": 21947.4,
+  "check": "雇主服務 14,831.4＋PEO 7,128.1＋其他與沖銷 −12.1＝21,947.4；營收線：雇主服務核心 13,476.8＋客戶資金利息 1,354.8＋PEO 7,115.8＝21,947.4。US$M。"
+ },
+ "sublines": [
+  {"parent": "營收", "labels": ["雇主服務核心營收（含 AI 計價）", "客戶資金利息", "PEO 營收（含福利代收付）"],
+   "drivers": {"雇主服務核心營收（含 AI 計價）": "命題模組：非人數成長 gx＋emp_sh × 每客戶受薪人數年增（ppc0 − repl × wc_sh）；另加 AI 計價營收",
+               "客戶資金利息": "平均餘額（g_balx＋每客戶受薪人數年增）× 收益率（向 rr 收斂，roll）",
+               "PEO 營收（含福利代收付）": "WSE（g_wse0 − repl × wc_sh）× 每 WSE 營收（g_rpw）＋代收付（g_ppw）"}},
+  {"parent": "PEO 營收（含福利代收付）", "labels": ["PEO 營收：不含代收付（命題子列）", "PEO 營收：福利代收付（零毛利）"]},
+  {"parent": "雇主服務核心營收（含 AI 計價）", "labels": ["雇主服務核心：不含 AI 計價（命題子列）", "雇主服務核心：AI 計價營收（命題子列）"]}
+ ],
+ "check_labels": [
+  "檢查：雇主服務核心＋客戶資金利息＋PEO − 營收合計",
+  "檢查：命題子列（不含 AI＋AI 計價）− 雇主服務核心；PEO 子列 − PEO",
+  "檢查：兩分部＋其他與沖銷 − 營收合計"
+ ]
+}
