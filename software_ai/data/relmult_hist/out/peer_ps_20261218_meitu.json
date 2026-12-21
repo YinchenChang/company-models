@@ -1,0 +1,33 @@
+{
+ "as_of": "2026-12-18",
+ "source": "data/relmult_hist/peer_ps.d/20261218/meitu.csv（Derived）",
+ "min_peers": 2,
+ "companies": {
+  "meitu": {
+   "ticker": "MEITU",
+   "own_ps": 3.1317,
+   "groups": {
+    "all": {
+     "peer_median_ps": 2.9961,
+     "n_peers": 3,
+     "n_listed": 3,
+     "missing": [],
+     "n_stale": 0,
+     "stale": [],
+     "peers": {
+      "KUAISHOU": 0.559,
+      "TENCENT": 3.2671,
+      "ADBE": 2.9961
+     },
+     "db_last_quarter": {
+      "q": "2026-06-30",
+      "median": 4.16,
+      "n_peers": 3
+     },
+     "change_vs_db": -0.2797836538461538,
+     "note": ""
+    }
+   }
+  }
+ }
+}

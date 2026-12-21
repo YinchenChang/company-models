@@ -1,0 +1,11 @@
+# MEITU HKD millions; FY Dec; 1357.HK; semiannual data only; market cap from https://stockanalysis.com/quote/hkg/1357/financials/ratios/?period=quarterly ; PS self-computed (Derived) = market cap ÷ (TTM revenue CNY × period-end USDHKD÷USDCNY from fx/) because the vendor PS column uses half-year revenue for semiannual reporters; TTM CNY from Meitu interim/annual results (FY2021 1,666; FY2022 2,085; FY2023 2,696; FY2024 2,996 restated continuing; 2H24 approximated as FY2024 restated − 1H24 1,621×2,996/3,341); fetched 2026-12-21 ; 'Current' 2026-12-18 snapshot excluded
+2026-06-30,16980,3.4498
+2025-12-31,32103,7.4749
+2025-06-30,41233,11.2146
+2024-12-31,13530,4.2437
+2024-06-30,11973,3.6464
+2023-12-31,16120,5.4350
+2023-06-30,13162,5.1282
+2022-12-31,6087,2.5808
+2022-06-30,4589,2.1390
+2021-12-31,6746,3.3084
