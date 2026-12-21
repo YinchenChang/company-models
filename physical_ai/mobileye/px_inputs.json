@@ -1,0 +1,70 @@
+{
+ "folder": "physical_ai/mobileye",
+ "own_symbol": "MBLY",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "value",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "B92",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "MBLY"
+  },
+  {
+   "sheet": "In",
+   "cell": "H92",
+   "kind": "note",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "MBLY"
+  },
+  {
+   "sheet": "In",
+   "cell": "E121",
+   "kind": "scale",
+   "symbol": "QCOM",
+   "anchor": 15.58,
+   "anchor_close": 149.940002
+  },
+  {
+   "sheet": "In",
+   "cell": "H121",
+   "kind": "note",
+   "symbol": "QCOM",
+   "anchor": 149.940002,
+   "anchor_close": 149.940002
+  },
+  {
+   "sheet": "In",
+   "cell": "E122",
+   "kind": "scale",
+   "symbol": "HSAI",
+   "anchor": 17.86,
+   "anchor_close": 11.83
+  },
+  {
+   "sheet": "In",
+   "cell": "H122",
+   "kind": "note",
+   "symbol": "HSAI",
+   "anchor": 11.83,
+   "anchor_close": 11.83
+  }
+ ]
+}

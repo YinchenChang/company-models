@@ -16,7 +16,7 @@ cd "$(dirname "$0")/../.."
 export PYTHONDONTWRITEBYTECODE=1
 W=${1:?需要工作資料夾}; shift
 mkdir -p "$W/log"
-ALL="alphabet amazon microsoft nebius coreweave zhipu anthropic spacex tesla qualcomm amphenol celestica"
+ALL="alphabet amazon microsoft nebius coreweave zhipu anthropic spacex tesla qualcomm amphenol celestica meta"
 LIST=${*:-$ALL}
 
 snap() {
@@ -39,6 +39,8 @@ snap() {
     # Celestica（2026-12-21 接入）：同 Amphenol（純程式；現價與同業 P/E 在 model_celestica.py 讀最新收盤換算）；
     # 另有三層協調兩讀數快照 coord_alt.json（Coord 頁以現行加權目標價比對快照，不同即 STALE），隨現價以 tools/coord/alt_run.py 重跑
     celestica) python3 celestica/sens_celestica.py celestica/data/sens_v01.json && python3 tools/coord/alt_run.py celestica "$W/coord_celestica" ;;
+    # Meta（2026-12-21 接入）：支持現價所需 k 的反解（約 20 次整本重算）與敏感度（約 110 次）隨現價重跑；現價日在 build_meta.py 以最新收盤日寫入
+    meta)      python3 meta/kreq_v020.py "$W/kreq_meta" meta/data/kreq_v024.json && python3 meta/sens_v02.py "$W/sens_meta" meta/data/sens_v024_20261206.json ;;
   esac
 }
 build() {
@@ -55,6 +57,7 @@ build() {
     qualcomm)  bash qualcomm/make_v01.sh ;;
     amphenol)  bash amphenol/make_v01.sh ;;
     celestica) bash celestica/make_v01.sh ;;
+    meta)      bash meta/make_v02.sh ;;
   esac
 }
 folder() { case $1 in tesla) echo physical_ai/tesla ;; *) echo "$1" ;; esac; }

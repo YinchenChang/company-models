@@ -1,0 +1,134 @@
+{
+ "folder": "physical_ai/pony",
+ "own_symbol": "PONY",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E92",
+   "kind": "value",
+   "symbol": "PONY",
+   "anchor": 3.31,
+   "anchor_close": 3.31
+  },
+  {
+   "sheet": "In",
+   "cell": "B92",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "PONY"
+  },
+  {
+   "sheet": "In",
+   "cell": "H92",
+   "kind": "note",
+   "symbol": "PONY",
+   "anchor": 3.31,
+   "anchor_close": 3.31
+  },
+  {
+   "sheet": "In",
+   "cell": "E93",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "PONY"
+  },
+  {
+   "sheet": "In",
+   "cell": "E94",
+   "kind": "value",
+   "symbol": "2026.HK",
+   "anchor": 26.780001,
+   "anchor_close": 26.780001
+  },
+  {
+   "sheet": "In",
+   "cell": "H94",
+   "kind": "note",
+   "symbol": "2026.HK",
+   "anchor": 26.780001,
+   "anchor_close": 26.780001
+  },
+  {
+   "sheet": "In",
+   "cell": "E119",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "WRD",
+     "anchor_close": 2.985,
+     "text": "2.985"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H119",
+   "kind": "note",
+   "symbol": "WRD",
+   "anchor": 2.985,
+   "anchor_close": 2.985
+  },
+  {
+   "sheet": "In",
+   "cell": "E120",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "BIDU",
+     "anchor_close": 61.900002,
+     "text": "61.9"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H120",
+   "kind": "note",
+   "symbol": "BIDU",
+   "anchor": 61.900002,
+   "anchor_close": 61.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "E123",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "MBLY",
+     "anchor_close": 4.57,
+     "text": "4.57"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H123",
+   "kind": "note",
+   "symbol": "MBLY",
+   "anchor": 4.57,
+   "anchor_close": 4.57
+  },
+  {
+   "sheet": "In",
+   "cell": "E126",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "9660.HK",
+     "anchor_close": 3.12,
+     "text": "3.12"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H126",
+   "kind": "note",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  }
+ ]
+}

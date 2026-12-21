@@ -1640,5 +1640,16 @@ if os.environ.get("ROWMAP"):
     json.dump({"T": T, "T0": T0, "SR": SR, "PR": PR_, "CR": CR, "VR": VR_, "DC": DC, "GATE": GATE, "SUMROW": SUMROW, "SE_ROWS": SE_ROWS, "SE_BASE": SE_BASE,
                "SE_STALE": SE_STALE, "SE_FP": SE_FP, "SE_STATUS": SE_STATUS, "SE_BID": SE_BID, "SE_TORN": SE_TORN, "FINCHK": FINCHK, "RC6": RC6, "RC7": RC7, "RC8": RC8, "IN_ROW": IN_ROW, "RCR": RCR, "RCM": RCM, "QR": QR, "V": V},
               open(os.environ["ROWMAP"], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+# 每週換價（tools/weekly_px/README.md；2026-12-21 接入）：換價清單 meta/px_inputs.json（make_manifest.py 比對 px1120 前後成品產生）
+# 列的現價、同業倍數、日期與出處換成 markets/prices/closes_latest.csv 的最新收盤；建置程式裡寫的價格是 2026-11-20 錨點，不再逐週改寫。
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools", "weekly_px"))
+import hook  # noqa: E402
+hook.apply(wb, "meta")
+# 現價日 px_date 是日期常數（不是 =DATE() 公式，換價清單表達不了）：跟著 META 最新收盤日換，目標時點 tp_date＝EDATE(px_date,12) 隨之移動
+_pxc, _pxd = hook.latest("META")
+if _pxd != "2026-11-20":
+    for _r in wb["In"].iter_rows(min_col=1, max_col=1):
+        if _r[0].value == "px_date":
+            wb["In"].cell(_r[0].row, 5).value = datetime.datetime.strptime(_pxd, "%Y-%m-%d")
 wb.save(A.out)
 print("saved", A.out)

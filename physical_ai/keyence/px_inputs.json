@@ -1,0 +1,98 @@
+{
+ "folder": "physical_ai/keyence",
+ "own_symbol": "6861.T",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E58",
+   "kind": "value",
+   "symbol": "6861.T",
+   "anchor": 14025,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "B58",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "6861.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "H58",
+   "kind": "note",
+   "symbol": "6861.T",
+   "anchor": 14025.0,
+   "anchor_close": 14025.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E59",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "6861.T"
+  },
+  {
+   "sheet": "In",
+   "cell": "E88",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "NOVT",
+     "anchor_close": 101.989998,
+     "text": "101.99"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H88",
+   "kind": "note",
+   "symbol": "NOVT",
+   "anchor": 101.989998,
+   "anchor_close": 101.989998
+  },
+  {
+   "sheet": "In",
+   "cell": "E89",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6273.T",
+     "anchor_close": 55300.0,
+     "text": "55300"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H89",
+   "kind": "note",
+   "symbol": "6273.T",
+   "anchor": 55300.0,
+   "anchor_close": 55300.0
+  },
+  {
+   "sheet": "In",
+   "cell": "E90",
+   "kind": "sub",
+   "subs": [
+    {
+     "symbol": "6954.T",
+     "anchor_close": 5047.0,
+     "text": "5047"
+    }
+   ]
+  },
+  {
+   "sheet": "In",
+   "cell": "H90",
+   "kind": "note",
+   "symbol": "6954.T",
+   "anchor": 5047.0,
+   "anchor_close": 5047.0
+  }
+ ]
+}

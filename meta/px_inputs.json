@@ -1,0 +1,201 @@
+{
+ "folder": "meta",
+ "own_symbol": "META",
+ "anchor_file": "markets/prices/anchor_20261120.csv",
+ "source": "make_manifest.py：比對 20261116_Meta個股模型_v0.2.2.xlsx → meta_v023.xlsx（px1120）並以現行成品驗證",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "B72",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "In",
+   "cell": "B9",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "META"
+  },
+  {
+   "sheet": "In",
+   "cell": "H66",
+   "kind": "note",
+   "symbol": "GOOGL",
+   "anchor": 265.290009,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "H66",
+   "kind": "note",
+   "symbol": "PINS",
+   "anchor": 16.33,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "In",
+   "cell": "H67",
+   "kind": "note",
+   "symbol": "TTD",
+   "anchor": 13.38,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "In",
+   "cell": "H68",
+   "kind": "note",
+   "symbol": "APP",
+   "anchor": 348.290009,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "H69",
+   "kind": "note",
+   "symbol": "RDDT",
+   "anchor": 85.330002,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "In",
+   "cell": "H70",
+   "kind": "note",
+   "symbol": "SNAP",
+   "anchor": 4.55,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "In",
+   "cell": "H9",
+   "kind": "note",
+   "symbol": "META",
+   "anchor": 560.840027,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "In",
+   "cell": "I66",
+   "kind": "note",
+   "symbol": "GOOGL",
+   "anchor": 265.290009,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "I66",
+   "kind": "note",
+   "symbol": "PINS",
+   "anchor": 16.33,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "In",
+   "cell": "I67",
+   "kind": "note",
+   "symbol": "TTD",
+   "anchor": 13.38,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "In",
+   "cell": "I68",
+   "kind": "note",
+   "symbol": "APP",
+   "anchor": 348.290009,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "I69",
+   "kind": "note",
+   "symbol": "RDDT",
+   "anchor": 85.330002,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "In",
+   "cell": "I70",
+   "kind": "note",
+   "symbol": "SNAP",
+   "anchor": 4.55,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "In",
+   "cell": "E66",
+   "kind": "scale",
+   "symbol": "GOOGL",
+   "anchor": 11.01,
+   "anchor_close": 265.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "E67",
+   "kind": "scale",
+   "symbol": "PINS",
+   "anchor": 5.5,
+   "anchor_close": 16.33
+  },
+  {
+   "sheet": "In",
+   "cell": "E68",
+   "kind": "scale",
+   "symbol": "TTD",
+   "anchor": 7.08,
+   "anchor_close": 13.38
+  },
+  {
+   "sheet": "In",
+   "cell": "E69",
+   "kind": "scale",
+   "symbol": "APP",
+   "anchor": 14.15,
+   "anchor_close": 348.290009
+  },
+  {
+   "sheet": "In",
+   "cell": "E70",
+   "kind": "scale",
+   "symbol": "RDDT",
+   "anchor": 7.62,
+   "anchor_close": 85.330002
+  },
+  {
+   "sheet": "In",
+   "cell": "E71",
+   "kind": "scale",
+   "symbol": "SNAP",
+   "anchor": 5.82,
+   "anchor_close": 4.55
+  },
+  {
+   "sheet": "In",
+   "cell": "E9",
+   "kind": "value",
+   "symbol": "META",
+   "anchor": 560.84,
+   "anchor_close": 560.840027
+  },
+  {
+   "sheet": "README",
+   "cell": "A72",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "META",
+   "need_px_formula": true
+  },
+  {
+   "sheet": "Sources",
+   "cell": "C15",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  },
+  {
+   "sheet": "Val",
+   "cell": "A9",
+   "kind": "date",
+   "anchor": "2026-11-20"
+  }
+ ]
+}

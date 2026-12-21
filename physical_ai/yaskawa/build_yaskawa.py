@@ -181,6 +181,14 @@ def base_inputs():
     P["stub_div"] = 36 * P["sh_b"] / 1000
     P["h1_fcff"] = 45.628 - 27.286
     P["da_26"] = 13.148 * 2
+    # 每週換價（2026-12-21，tools/physical_px/build_with_px.py）：試算表的現價由 hook 換成最新收盤，Python 鏡像跟著換（只有現價；鏡像不讀日期）
+    _pxf = os.environ.get("WEEKLY_PX_FILE")
+    if _pxf:
+        import csv as _csv, json as _json
+        _own = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "px_inputs.json"), encoding="utf-8"))["own_symbol"]
+        _now = {r["symbol"]: float(r["close"]) for r in _csv.DictReader(open(_pxf, encoding="utf-8"))}
+        if _own in _now:
+            P["px"] = _now[_own]
     return P
 
 
@@ -1004,7 +1012,7 @@ def write_readme(P0, V0, RS, bid, SENS=()):
     R = V0["R"]
     mB = S["B"]["m"]
     f0 = lambda x: f"{x:,.0f}"
-    pc = lambda x: f"{x:.1%}"
+    pc = lambda x: "（搜尋區間內無解）" if x is None else f"{x:.1%}"   # 反解無解時（換價後現價超出區間）
     rs = {r[0]: r for r in RS}
     alt = dict(P0); alt["px"] = P0["px_alt"]; Va = valuation(alt)
     L = []

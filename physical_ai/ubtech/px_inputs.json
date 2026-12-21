@@ -1,0 +1,102 @@
+{
+ "folder": "physical_ai/ubtech",
+ "own_symbol": "9880.HK",
+ "anchor_file": "physical_ai/data/closes*_20261109_20261120.csv＋markets/prices/anchor_20261120.csv",
+ "source": "tools/physical_px/make_px_inputs.py：掃描現行成品 In 頁（2026-12-21）",
+ "items": [
+  {
+   "sheet": "In",
+   "cell": "E63",
+   "kind": "value",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "B63",
+   "kind": "date",
+   "anchor": "2026-11-20",
+   "symbol": "9880.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "H63",
+   "kind": "note",
+   "symbol": "9880.HK",
+   "anchor": 57.900002,
+   "anchor_close": 57.900002
+  },
+  {
+   "sheet": "In",
+   "cell": "E64",
+   "kind": "datefn",
+   "anchor": "2026-11-20",
+   "symbol": "9880.HK"
+  },
+  {
+   "sheet": "In",
+   "cell": "E91",
+   "kind": "value",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "H91",
+   "kind": "note",
+   "symbol": "2432.HK",
+   "anchor": 14.4,
+   "anchor_close": 14.4
+  },
+  {
+   "sheet": "In",
+   "cell": "E96",
+   "kind": "value",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  },
+  {
+   "sheet": "In",
+   "cell": "H96",
+   "kind": "note",
+   "symbol": "9660.HK",
+   "anchor": 3.12,
+   "anchor_close": 3.12
+  },
+  {
+   "sheet": "In",
+   "cell": "E101",
+   "kind": "value",
+   "symbol": "2590.HK",
+   "anchor": 5.405,
+   "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "H101",
+   "kind": "note",
+   "symbol": "2590.HK",
+   "anchor": 5.405,
+   "anchor_close": 5.405
+  },
+  {
+   "sheet": "In",
+   "cell": "E106",
+   "kind": "value",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  },
+  {
+   "sheet": "In",
+   "cell": "H106",
+   "kind": "note",
+   "symbol": "2498.HK",
+   "anchor": 13.32,
+   "anchor_close": 13.32
+  }
+ ]
+}

@@ -13552,17 +13552,17 @@
   "v2": true,
   "seg_model": true,
   "tp": {
-   "value": 709.961759054374,
+   "value": 781.873999554978,
    "cell": "Val!B8",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tp_dcf": {
-   "value": 707.41268449906,
+   "value": 712.799561174264,
    "cell": "Val!B6",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tp_comp": {
-   "value": 712.510833609688,
+   "value": 850.948437935691,
    "cell": "Val!B7",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
@@ -13572,40 +13572,40 @@
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "up": {
-   "value": 0.265890020423605,
+   "value": 0.0974285930600296,
    "cell": "Val!B11",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "up_comp": {
-   "value": 0.270435121620584,
+   "value": 0.194380613170308,
    "cell": "Val!B12",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "tier6": {
-   "value": "25%–50%",
+   "value": "0%–25%",
    "cell": "Val!B13",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "rec": {
-   "value": "買進",
+   "value": "中立",
    "cell": "Val!B14",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "dcf_A": {
-   "value": 822.357919030376,
+   "value": 828.644803360044,
    "cell": "Val!B131",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "dcf_C": {
-   "value": 592.482018214277,
+   "value": 596.969001302672,
    "cell": "Val!D131",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx"
   },
   "model_px": {
-   "value": 560.84,
+   "value": 712.460022,
    "cell": "Val!B9",
    "file": "meta/dist/20261206_Meta個股模型_v0.2.4.xlsx",
-   "date": "2026-11-20"
+   "date": "2026-12-18"
   },
   "cash": {
    "basis": "現金流",

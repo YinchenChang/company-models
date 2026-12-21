@@ -179,7 +179,9 @@ def check_company(cdir, errs):
         errs.append(f'{name}：章節順序 {ps.section_ids} 不符 {REQUIRED}')
     if ps.svg_charts == 0 or n_pt == 0:
         errs.append(f'{name}：沒有折線圖資料點')
-    if not ps.bar_widths or min(ps.bar_widths) <= 0:
+    # 2026-12-21：敏感度案例對目標價影響為 0（例：永續成長上限未綁定）時，該條長條寬度本來就是 0，屬正確結果；
+    # 只在沒有長條、或零寬長條超過一成（多半是版面壞掉）時判失敗
+    if not ps.bar_widths or sum(1 for w in ps.bar_widths if w <= 0) > 0.1 * len(ps.bar_widths):
         errs.append(f'{name}：長條寬度為零或沒有長條')
     print(f'{name}：數字 {n_x}、圖上資料點 {n_pt}、標籤 {n_lbl}、空格 {n_na}、未標記文字節點 {len(ps.untagged)}')
 
