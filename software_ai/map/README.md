@@ -41,6 +41,7 @@ python3 software_ai/map/check_map.py          # 全部通過結束碼 0
 - v0.2 才有的欄位（股票薪酬加回 DCF、相對倍數讀數）缺值顯示「—」，並列入方法頁「限制與未找到摘要」。
 
 ## 版本紀錄
+- v0.2（2026-12-21 重建，版面不變）：覆蓋檢視（AI供應鏈〈三張地圖覆蓋檢視 v1.0〉）拿掉 97 列沒有模型、地位不足或同次產業已有代表的公司（170 → 73 列）；Sony、百度兩列改註模型在實體 AI 地圖。模型與數字不變，排名重算。待建模：阿里巴巴（整家公司，主圖 AI 算力地圖）、拼多多、Netflix、S&P Global、Veeva、Autodesk、ADP、Publicis、Shopify、Booking、Spotify、電通、美圖。
 - v0.2（2026-12-19 重建，版面不變）：加入 Teleperformance、TCS、Omnicom、美團 四家個股模型 v0.1（`software_ai/<slug>/`）與公司檔案（共 42 家）；四家接上每週換價（`data/tools/weekly/targets.json`）與個股閱讀頁 v2.0。
 - v0.2（2026-12-15 重建並發布，版面不變）：加入騰訊個股模型（`software_ai/tencent/` v0.1）與公司檔案（共 38 家）；地位活頁簿騰訊兩列（0700-ADS、0700-GAM）改為主圖在本圖，模型掛在 0700-GAM 列（同一公司多列時，模型只掛一列）。
 - v0.2（2026-12-07 重建並發布，版面不變）：加入第三批 7 家（任天堂、Nexon、萬代南夢宮、Workday、Atlassian、Intuit、RELX）個股模型與公司檔案（共 37 家）；工作單 `software_ai/docs/workorders/20261207_G16_第三批_個股模型.md`。
