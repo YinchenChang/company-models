@@ -1185,7 +1185,7 @@ def _g867(wb):
     return n
 print("g867:", _g867(wb))
 import os as _o2, sys as _s2; _s2.path.insert(0, _o2.path.join(_o2.path.dirname(_o2.path.dirname(_o2.path.abspath(__file__))), "tools")); import text_fix as _tfx; print(_tfx.apply(wb, _o2.path.dirname(_o2.path.abspath(__file__))))  # 說明文字共用修正（Gemini G-A01R2 第 12–17 批）
-import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="評價股數基礎改用 10-Q 封面流通股 189,091,968 股（2026-11-24；原為資料商 2026-10 的 187.95 百萬；Gemini G-A01R2 crdo-01）", short="流通股改用 10-Q 封面 2026-11-24 股數"))  # v0.4.1
+import ver_note as _vn; print(_vn.apply(wb, prev="v0.4.0", ver="v0.4.1", built="2026-12-21", note="揭露用流通股數改用 10-Q 封面 189,091,968 股（2026-11-24；原為資料商 2026-10 的 187.95 百萬；Gemini G-A01R2 crdo-01）；評價用稀釋股數不變，目標價與評等不變", short="揭露用流通股數改用 10-Q 封面股數（評價不變）"))  # v0.4.1
 import os as _o; sys.path.insert(0, _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "tools", "weekly_px")); import hook as _wpx; _wpx.apply(wb, "crdo")  # 每週換價（tools/weekly_px/README.md）
 wb.save(sys.argv[1])
 if os.environ.get("CRDO_NOOP"): pass
