@@ -50,8 +50,6 @@ C = dict(
     mu='百萬美元',
     gaap="美國 GAAP（另列公司調整後口徑；調整後 EBIT 不排除股票薪酬）",
     fy="會計年度到 6 月底（FY2027＝2026 年 7 月至 2027 年 6 月）。",
-    px_src="Yahoo Finance 收盤（markets/invest_map/data/closes_extra_20261221_b2.csv，寫入模型 In 頁現價；尚未接上 AI 軟體地圖每週換價）",
-    px_foot="markets/invest_map/data/closes_extra_20261221_b2.csv，已寫入模型",
     lede=lambda K: ("AI 減少白領人數對 ADP 的按人數計價是真的侵蝕、但金額不大；降息會壓縮客戶資金利息，也只移動幾個百分點。"
                     "評等由估值決定：現金流折現與回到歷史相對倍數的同業比較都低於現價，合為{rate}。").format(**K.V),
     thesis=_thesis,

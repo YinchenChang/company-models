@@ -9,6 +9,10 @@
    "make": "make_v03.sh",
    "code": "ADBE"
   },
+  "adp": {
+   "make": "make_v01.sh",
+   "code": "ADP"
+  },
   "alibaba": {
    "make": "make_v01.sh",
    "code": "ALIBABA"
@@ -20,6 +24,10 @@
   "atlassian": {
    "make": "make_v01.sh",
    "code": "TEAM"
+  },
+  "autodesk": {
+   "make": "make_v01.sh",
+   "code": "ADSK"
   },
   "bandainamco": {
    "make": "make_v01.sh",

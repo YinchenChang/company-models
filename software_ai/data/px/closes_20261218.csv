@@ -133,3 +133,10 @@ ICE,ICE,USD,2026-12-18,176.309998,Yahoo Finance 日線收盤（未還原股利�
 LSEG,LSEG.L,GBp,2026-12-18,10615.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,"S&P Global 同業；倫敦普通股，收盤單位便士 GBp（10,615 便士＝106.15 英鎊）"
 VEEV,VEEV,USD,2026-12-18,270.529999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Veeva 本公司
 IQV,IQV,USD,2026-12-18,268.910004,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Netflix、S&P Global、Veeva 模型接上每週換價補列）,Veeva 同業
+ADP,ADP,USD,2026-12-18,311.019989,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,ADP 本公司
+PAYX,PAYX,USD,2026-12-18,109.809998,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,ADP 同業
+PAYC,PAYC,USD,2026-12-18,243.0,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,ADP 同業
+PTC,PTC,USD,2026-12-18,195.899994,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業
+BSY,BSY,USD,2026-12-18,38.720001,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業
+TRMB,TRMB,USD,2026-12-18,56.389999,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業
+FIG,FIG,USD,2026-12-18,14.72,Yahoo Finance 日線收盤（未還原股利、交易所當地日期；markets/invest_map/data/closes_extra_20261221_b2.csv 同日列；2026-12-21 Autodesk、ADP 模型接上每週換價補列）,Autodesk 同業；Figma（2025-07 上市）

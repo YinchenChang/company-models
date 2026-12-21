@@ -15,18 +15,13 @@ TKS = "data/tokenomics_snapshot_v22.5.json（Tokenomics v22.5 快照，commit 27
 
 # ───────── 市場輸入（工作單 G14）：讀資料檔，不寫死；換價時只換資料檔 ─────────
 _SA = os.path.dirname(HERE)                                   # software_ai/
-PXD = "20261218"
-CLOSES = "markets/invest_map/data/closes_extra_20261221_b2.csv"
-
-
-def _close(sym, date="2026-12-18"):
-    for r in csv.DictReader(open(os.path.join(ROOT, CLOSES), encoding="utf-8")):
-        if r["symbol"] == sym and r["date"] == date:
-            return float(r["close"])
-    raise KeyError(f"{CLOSES} 沒有 {sym} {date}")
-
-
-PXC = {"close": _close("ADSK"), "date": "2026-12-18", "source": f"{CLOSES}（Yahoo Finance 日線收盤，代號 ADSK）"}
+import importlib.util as _ilu
+_ps = _ilu.spec_from_file_location("swai_px", os.path.join(_SA, "data", "tools", "px.py"))
+PX = _ilu.module_from_spec(_ps); _ps.loader.exec_module(PX)
+PXD = PX.DATE                                                  # 每週換價：讀 software_ai/data/px 下最新一份收盤檔（2026-12-21 接上）
+CLOSES = f"software_ai/data/px/closes_{PXD}.csv"
+_w = PX.close("ADSK")
+PXC = {"close": _w["close"], "date": _w["date"], "source": f"{CLOSES}（{_w['source']}；代號 ADSK）"}
 PXR = {"value": 0.0498, "date": "2026-12-18", "source": "美國財政部 Daily Treasury Par Yield Curve Rates（home.treasury.gov，10 Yr 欄）：2026-12-18 為 4.98%（12-17 4.99%、12-16 4.90%）", "tag": "Verified"}
 PPF = f"peer_ps_{PXD}_autodesk.json"
 _PPJ = json.load(open(os.path.join(_SA, "data", "relmult_hist", "out", PPF), encoding="utf-8"))

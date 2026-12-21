@@ -102,3 +102,5 @@
 4. 同業與歷史倍數檔（本版新增，非共用檔修改）：`software_ai/data/relmult_hist/companies.d/adp.json`、`raw/ADP.txt`、`raw/PAYX.txt`、`raw/PAYC.txt`、`ADP.csv`、`PAYX.csv`、`PAYC.csv`、`out/adp.json`、`peer_ps.d/20261218/adp.csv`、`out/peer_ps_20261218_adp.json`。`relmult_hist/summary.md` 未重產。
 5. 閱讀頁：`markets/stock_pages/src/stocklib.py` 的 `REPO` 寫死為主目錄路徑，本版在工作樹以外部包裝程式把 `REPO` 指到工作樹後執行 `pai.py adp`；整合到主目錄後直接執行即可。
 6. 三張地圖、Gemini 範圍檔、`tools/weekly_px` 未改。
+
+整合狀態（2026-12-21）：上列 1–3、5 已處理——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（`adp_inputs.py` 改由 `data/tools/px.py` 讀最新一份收盤檔的 ADP 列，同業 P/S 檔日期跟著收盤檔；`pai_cfg/adp.py` 的 `px_src`、`px_foot` 已刪）、軟體地圖掛既有 ADP 列（重要性 1、市場位置 1 不變；公司檔案 `software_ai/map/profiles/ADP.md`）。ADP、PAYX、PAYC 補進 `data/px/closes_20261218.csv` 與 `peer_fundamentals_20261218.csv`（自 `peer_ps.d/20261218/adp.csv` 同列）。2026-12-18 收盤重建後，數值逐格不變，只有現價出處文字與 build_id 改變。

@@ -80,10 +80,10 @@ Autodesk 賣建築、工程、營建（AEC）、製造（MFG）與媒體娛樂�
 ## (8a) 市場輸入（2026-12-21 建置時讀共用資料檔）
 | 項目 | 數值 | 來源檔 |
 |---|---|---|
-| 現價 | 222.76（2026-12-18） | markets/invest_map/data/closes_extra_20261221_b2.csv |
+| 現價 | 222.76（2026-12-18） | software_ai/data/px/closes_20261218.csv |
 | 無風險利率 | 4.98%（2026-12-18） | 美國財政部 10 年期（In 頁 rf） |
 | 同業中位 P/S（5 家） | 5.64（2026-12-18；逾期 0 家） | data/relmult_hist/out/peer_ps_20261218_autodesk.json |
-| 相對倍數（P/S 讀數 × 前瞻 PSG 讀數，幾何平均） | 1.1158（工具原方法 geo_base 1.1240） | data/relmult_hist/out/autodesk.json |
+| 相對倍數（P/S 讀數 × 前瞻 PSG 讀數，幾何平均） | 1.0870（工具原方法 geo_base 1.1240） | data/relmult_hist/out/autodesk.json |
 
 ## (9) 多空各 3 點（含出處）
 **多方**
