@@ -1,0 +1,59 @@
+{
+ "company": "Shopify",
+ "ticker": "SHOP",
+ "model_sheet": "PL",
+ "note": "公司報告的營收分類（10-K 與季度新聞稿）：訂閱解決方案（Subscription solutions）與商家解決方案（Merchant solutions，含 Shopify Payments、交易手續費、Shopify Capital、合作夥伴分潤等）。命題模組：商家解決方案營收＝GMV x 抽成率 x (1 − 代理占比增量 x 抽成流失比例)；GMV＝基準 GMV x (1＋代理占比增量 x 新增需求比例)；訂閱解決方案營收＝平均 MRR x 12 x 換算係數。金額百萬美元。",
+ "official_segments": [
+  {
+   "name": "訂閱解決方案",
+   "label": "訂閱解決方案營收",
+   "period": "FY2025",
+   "value": 2752,
+   "unit": "百萬美元",
+   "source": "Shopify FY2025 10-K 與 Q4'25 新聞稿（SEC；data/facts_shopify.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm"
+  },
+  {
+   "name": "商家解決方案",
+   "label": "商家解決方案營收",
+   "period": "FY2025",
+   "value": 8804,
+   "unit": "百萬美元",
+   "source": "Shopify FY2025 10-K 與 Q4'25 新聞稿（SEC；data/facts_shopify.csv）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm"
+  }
+ ],
+ "consolidated": {
+  "period": "FY2025",
+  "revenue": 11556,
+  "check": "訂閱解決方案 2,752＋商家解決方案 8,804＝11,556，差 0（百萬美元）；Q4'24–Q3'26 共 8 季逐季對帳亦為 0（Seg 頁）"
+ },
+ "sublines": [
+  {
+   "parent": "商家解決方案",
+   "labels": [
+    "GMV（商品交易總額）",
+    "抽成率（商家解決方案營收 ÷ GMV；代理效果前）",
+    "代理式 GMV 上流失的抽成營收（侵蝕）"
+   ],
+   "drivers": {
+    "GMV（商品交易總額）": "基準 GMV 年增（Assumed）x 代理式購物新增需求（Assumed，三情境）",
+    "抽成率（商家解決方案營收 ÷ GMV；代理效果前）": "FY2025A 實績往後線性到 FY2032（Assumed）",
+    "代理式 GMV 上流失的抽成營收（侵蝕）": "代理占比增量 x 抽成流失比例（Assumed，三情境）"
+   }
+  },
+  {
+   "parent": "訂閱解決方案",
+   "labels": [
+    "MRR（期末）"
+   ],
+   "drivers": {
+    "MRR（期末）": "MRR 年增（Assumed）；訂閱營收＝平均 MRR x 12 x 換算係數（FY2026E 實績固定）"
+   }
+  }
+ ],
+ "check_labels": [
+  "檢查：分部合計 − 合併營收",
+  "檢查：GMV − 基準 GMV x (1＋占比增量 x 新增需求比例)"
+ ]
+}
