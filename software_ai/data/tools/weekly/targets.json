@@ -33,6 +33,10 @@
    "make": "make_v01.sh",
    "code": "BANDAINAMCO"
   },
+  "booking": {
+   "make": "make_v01.sh",
+   "code": "BKNG"
+  },
   "capcom": {
    "make": "make_v02.sh",
    "code": "CAPCOM"
@@ -172,6 +176,10 @@
   "spgi": {
    "make": "make_v01.sh",
    "code": "SPGI"
+  },
+  "spotify": {
+   "make": "make_v01.sh",
+   "code": "SPOT"
   },
   "tcs": {
    "make": "make_v01.sh",

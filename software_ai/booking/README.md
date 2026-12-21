@@ -133,3 +133,5 @@ AI 代理成交的間夜與總預訂額占比；Google、OpenAI 對 OTA 的通�
    |---|---|---|---|---|---|
    | BKNG | 電商、旅遊與本地服務平台（ECM） | 2 | 1 | 全球最大線上旅遊平台（FY2025 間夜 12.35 億、總預訂額 1,861 億美元、營收 269 億美元）；被 AI 代理繞過搜尋入口的代表命題，同時是 Google AI Mode 訂房夥伴；AI 方向分歧 | [判斷] |
 4. 本版新增的共用資料檔（新增、未改既有檔）：`software_ai/data/relmult_hist/raw/BKNG.txt`、`EXPE.txt`、`ABNB.txt`、`BKNG.csv`、`EXPE.csv`、`ABNB.csv`、`companies.d/booking.json`、`out/booking.json`、`peer_ps.d/20261218/booking.csv`、`out/peer_ps_20261218_booking.json`。
+
+整合狀態（2026-12-21）：上列 1–3 已接上——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（收盤檔與同業基本資料檔補 BKNG、EXPE、ABNB 三列，TCOM 原已在檔；`facts_booking.py` 改讀每週收盤檔的 BKNG 列，取到小數 4 位與備援一致，2026-12-18 重建數值逐格不變，只換現價出處文字；`pai_cfg/booking.py` 刪 `px_src`）、軟體地圖掛既有 BKNG 列（重要性 2、市場位置 1 不變）與公司檔案 `software_ai/map/profiles/BKNG.md`。

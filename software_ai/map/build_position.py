@@ -209,7 +209,7 @@ add("BABA-EC", "阿里巴巴（淘天）", "港／美", A, "ECM", 1, 1, "中國�
 add("PDD", "拼多多（含 Temu）", "美", ADR, "ECM", 1, 2, "中國第二大電商＋跨境", ai="分歧")
 add("3690", "美團", "港", A, "ECM", 1, 2, "中國本地生活服務龍頭", ai="分歧")
 add("SHOP", "Shopify", "美／加", US, "ECM", 2, 1, "電商開店平台龍頭；代理式購物介面；個股模型在本圖（software_ai/shopify）", ai="受益")
-add("BKNG", "Booking Holdings", "美", US, "ECM", 2, 1, "全球線上旅遊龍頭；被代理繞過風險", ai="分歧")
+add("BKNG", "Booking Holdings", "美", US, "ECM", 2, 1, "全球線上旅遊龍頭；被代理繞過風險；個股模型在本圖（software_ai/booking）", ai="分歧")
 # GAM
 add("0700-GAM", "騰訊（遊戲）", "港", A, "GAM", 1, 1, "全球遊戲營收最大；整家公司模型在本圖（software_ai/tencent）", ai="受益")
 add("7974", "任天堂", "日", A, "GAM", 1, 1, "主機與 IP 龍頭", ai="受益")
@@ -220,7 +220,7 @@ add("9697", "Capcom", "日", A, "GAM", 2, 3, "IP 與主機遊戲", ai="受益")
 add("7832", "萬代南夢宮", "日", A, "GAM", 2, 3, "IP 授權與遊戲", ai="受益")
 # CNT
 add("NFLX", "Netflix", "美", US, "CNT", 1, 1, "全球串流影音龍頭；個股模型在本圖（software_ai/netflix）", ai="分歧")
-add("SPOT", "Spotify", "美", US, "CNT", 2, 1, "音樂串流龍頭；AI 音樂供給衝擊", ai="分歧")
+add("SPOT", "Spotify", "美", US, "CNT", 2, 1, "音樂串流龍頭；AI 音樂供給衝擊；個股模型在本圖（software_ai/spotify）", ai="分歧")
 # AIN
 add("ANYSPHERE", "Anysphere（Cursor）", "未上市", PV, "AIN", 2, 1, "AI 寫程式工具年化營收領先（媒體報導）", "[Interested-party：媒體]", "受益")
 add("PERPLEXITY", "Perplexity", "未上市", PV, "AIN", 3, 2, "AI 搜尋；直接分流搜尋廣告", "[Interested-party：媒體]", "受益")

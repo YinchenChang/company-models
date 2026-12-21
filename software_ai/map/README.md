@@ -1,6 +1,6 @@
 # software_ai/map — AI 軟體地圖（暫名）v0.2
 
-仿 AI 算力地圖（`markets/invest_map/`）的軟體版：五層 × 17 次產業的價值鏈地圖、產業地位、可投資性（51 家個股模型的估值與評等）、公司檔案、方法與來源。公開 repo，不含任何個人情境。
+仿 AI 算力地圖（`markets/invest_map/`）的軟體版：五層 × 17 次產業的價值鏈地圖、產業地位、可投資性（53 家個股模型的估值與評等）、公司檔案、方法與來源。公開 repo，不含任何個人情境。
 
 ## 檔案
 
@@ -41,6 +41,7 @@ python3 software_ai/map/check_map.py          # 全部通過結束碼 0
 - v0.2 才有的欄位（股票薪酬加回 DCF、相對倍數讀數）缺值顯示「—」，並列入方法頁「限制與未找到摘要」。
 
 ## 版本紀錄
+- v0.2（2026-12-21 重建，版面不變）：加入 Booking Holdings（`software_ai/booking`，掛 BKNG 列）與 Spotify（`software_ai/spotify`，掛 SPOT 列）兩家個股模型 v0.1 與公司檔案（共 53 家）；兩列重要性與市場位置不變，依據文字加註「個股模型在本圖」。兩家接上每週換價（`data/tools/weekly/targets.json`；收盤檔與同業基本資料補 BKNG、EXPE、ABNB 三列，SPOT 與其同業原已在檔；2026-12-18 重建數值逐格不變，Booking 只換現價出處文字）與個股閱讀頁 v2.0。共用 `relmult_hist.py` 換匯表加 SPOT（Spotify 歐元報表）後，同業含 SPOT 的 Netflix 依新口徑重跑（相對倍數 1.251→1.216，加權目標價 80.03→78.56 美元，上檔 +30.1%→+27.7%，評等買進不變），閱讀頁重出 v2.1；relmult 同業含 SPOT 的只有 Netflix。其他 51 家目標價與評等 0 改變（`models_extract.json` 逐家比對；Netflix 除外，只有目標價與 Comparable 變動）。
 - v0.2（2026-12-21 重建，版面不變）：加入 Publicis（`software_ai/publicis`，掛 PUB 列）與 Shopify（`software_ai/shopify`，掛 SHOP 列）兩家個股模型 v0.1 與公司檔案（共 51 家）；兩列重要性與市場位置不變，依據文字加註「個股模型在本圖」。兩家接上每週換價（`data/tools/weekly/targets.json`；收盤檔與同業基本資料補 SHOP 一列，PUB 與兩家同業原已在檔；2026-12-18 重建數值逐格不變，Shopify 只換現價出處文字）與個股閱讀頁 v2.0。`extract_models.py` 的 AI 淨效果列排除條件由「之一～之三」放寬為「之＋中文數字」：Publicis 與 Omnicom 的命題模組有「之四」分項，原本會被誤讀成合計；Omnicom 地圖上的 FY2032 AI 淨效果因此由分項 1.30／0.43／−0.87 改為模型合計 0.53／−1.99／−6.12 十億美元（與模型 README 相同）。其他 49 家目標價與評等 0 改變（`models_extract.json` 逐家比對）。
 - v0.2（2026-12-21 重建，版面不變）：加入 Autodesk（`software_ai/autodesk`，掛 ADSK 列）與 ADP（`software_ai/adp`，掛 ADP 列）兩家個股模型 v0.1 與公司檔案（共 49 家）；兩列重要性與市場位置不變，依據文字加註「個股模型在本圖」。兩家接上每週換價（`data/tools/weekly/targets.json`；收盤檔與同業基本資料補 ADP、PAYX、PAYC、PTC、BSY、TRMB、FIG，2026-12-18 重建數值逐格不變，只換現價出處文字）與個股閱讀頁 v2.0。Intuit、Atlassian 因共用的 ADSK 歷史倍數原始檔補 2026-10-31 一列而重建（目標價 395.61→396.87、114.99→114.02，評等不變），閱讀頁重出 v2.1。
 - v0.2（2026-12-21 重建，版面不變）：加入 Netflix（`software_ai/netflix`，掛 NFLX 列）、S&P Global（`software_ai/spgi`，掛 SPGI 列）、Veeva（`software_ai/veeva`，掛 VEEV 列）三家個股模型 v0.1 與公司檔案（共 47 家）；三列重要性與市場位置不變，依據文字加註「個股模型在本圖」。三家接上每週換價（`data/tools/weekly/targets.json`；收盤檔補 NFLX、DIS、SPOT、MSCI、ICE、LSEG〔便士〕、VEEV、IQV 八列，同業基本資料補同八列）與個股閱讀頁 v2.0。其他 44 家目標價與評等 0 改變（`models_extract.json` 逐家比對）。
