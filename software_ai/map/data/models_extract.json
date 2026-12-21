@@ -4199,13 +4199,13 @@
      "meets_12": true
     },
     "sens": {
-     "low": 0.7010412533665952,
+     "low": 0.7505349561333599,
      "high": 1.8123266791149757,
      "ps_only": 1.091817459915184,
      "psg_only": 1.1050457376567075,
-     "ps_low": 0.5736334405144694,
+     "ps_low": 0.6788432267884322,
      "ps_high": 1.7115869017632241,
-     "psg_low": 0.8567471911697415,
+     "psg_low": 0.8297979535614678,
      "psg_high": 1.918995750930494
     },
     "gaps": [],
@@ -5759,19 +5759,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 164.266400939129,
+    "value": 162.333510086123,
     "cell": "Val!B7",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 114.98830590575,
+    "value": 114.021860479247,
     "cell": "Val!B8",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.0994729101362994,
+    "value": -0.107041595322028,
     "cell": "Val!B11",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -5818,9 +5818,9 @@
    },
    "scen": {
     "values": [
-     123.991785938648,
-     113.818686398624,
-     108.324064887105
+     123.020518606553,
+     112.851381246768,
+     107.364160816899
     ],
     "cells": [
      "Val!B25",
@@ -5874,15 +5874,15 @@
      "WDAY"
     ],
     "peers_missing": [],
-    "ps_reading": 1.2749691738594329,
-    "psg_reading": 1.2540699121563053,
-    "geo_base": 1.2644763658779457,
+    "ps_reading": 1.2461802391036296,
+    "psg_reading": 1.2530241676408307,
+    "geo_base": 1.2495975179365861,
     "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
-    "divergence": 0.01639197412111848,
+    "divergence": 0.005491925102362183,
     "divergence_gt_30pct": false,
     "valid_points": {
-     "ps": 19,
-     "psg": 15,
+     "ps": 20,
+     "psg": 16,
      "window_quarters": 20,
      "min_required": 12,
      "meets_12": true
@@ -5890,8 +5890,8 @@
     "sens": {
      "low": 0.6281905342187963,
      "high": 2.449539751129011,
-     "ps_only": 1.2749691738594329,
-     "psg_only": 1.2540699121563053,
+     "ps_only": 1.2461802391036296,
+     "psg_only": 1.2530241676408307,
      "ps_low": 0.7461538461538462,
      "ps_high": 3.1644054269752595,
      "psg_low": 0.5288766509966245,
@@ -5932,19 +5932,19 @@
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 438.687633393461,
+    "value": 441.210707125678,
     "cell": "Val!B9",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 395.607974269708,
+    "value": 396.869511135817,
     "cell": "Val!B10",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.424279810004716,
+    "value": 0.428821633235888,
     "cell": "Val!B11",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "上檔空間（相對現價）"
@@ -5991,9 +5991,9 @@
    },
    "scen": {
     "values": [
-     415.38781965268,
-     396.256209143879,
-     374.531659138394
+     416.65622155714,
+     397.518850633306,
+     375.784121719515
     ],
     "cells": [
      "Val!C59",
@@ -6046,11 +6046,11 @@
      "ADSK"
     ],
     "peers_missing": [],
-    "ps_reading": 1.1383108005468632,
-    "psg_reading": 1.1189094866992924,
-    "geo_base": 1.1285684531937579,
+    "ps_reading": 1.1468374152157192,
+    "psg_reading": 1.1234021794688158,
+    "geo_base": 1.135059316401448,
     "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
-    "divergence": 0.017043951298933546,
+    "divergence": 0.020434662695841044,
     "divergence_gt_30pct": false,
     "valid_points": {
      "ps": 20,
@@ -6062,8 +6062,8 @@
     "sens": {
      "low": 0.9192404472702714,
      "high": 1.56216095250362,
-     "ps_only": 1.1383108005468632,
-     "psg_only": 1.1189094866992924,
+     "ps_only": 1.1468374152157192,
+     "psg_only": 1.1234021794688158,
      "ps_low": 0.9757869249394674,
      "ps_high": 1.4340320591861901,
      "psg_low": 0.8659708162722801,
@@ -7923,6 +7923,347 @@
      "同業 VRSK 2024-12-31：PS 缺（資料商未提供）",
      "同業 VRSK 2025-12-31：隱含 TTM 營收單季變動 +34%（重編／併購／資料錯誤，使用前核對）"
     ],
+    "groups": []
+   }
+  },
+  "ADSK": {
+   "folder": "autodesk",
+   "ticker": "ADSK",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.html",
+    "name": "20261221_Autodesk個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "Autodesk個股模型"
+   },
+   "xlsx": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "Autodesk個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 222.759995,
+    "cell": "Val!B9",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 168.207667439191,
+    "cell": "Val!B6",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 262.613285273717,
+    "cell": "Val!B7",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 215.410476356454,
+    "cell": "Val!B8",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.0329929915986306,
+    "cell": "Val!B11",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B15",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B18",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 17396.234576516,
+     "cell": "Val!B16",
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      17779.6422545721,
+      17396.234576516,
+      16938.6488844173
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    }
+   },
+   "scen": {
+    "values": [
+     221.355449570982,
+     215.633656976908,
+     209.019141901018
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 206.945176916369,
+    "cell": "Val!B33",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     206.810592706231,
+     -349.487467022484,
+     -985.95625377658
+    ],
+    "cells": [
+     "Thesis!K48",
+     "Thesis!K88",
+     "Thesis!K128"
+    ],
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A120",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/autodesk.json",
+    "generated": "2026-11-30",
+    "ccy": "USD",
+    "peers": [
+     "ADBE",
+     "PTC",
+     "BSY",
+     "TRMB",
+     "FIG"
+    ],
+    "peers_missing": [],
+    "ps_reading": 1.0642979186082635,
+    "psg_reading": 1.1869684772998192,
+    "geo_base": 1.1239608889297783,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.11525960593060902,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.820635608946093,
+     "high": 1.405522402542243,
+     "ps_only": 1.0642979186082635,
+     "psg_only": 1.1869684772998192,
+     "ps_low": 0.7008250108554059,
+     "ps_high": 1.43018018018018,
+     "psg_low": 0.9609286087668887,
+     "psg_high": 1.3812897503580552
+    },
+    "gaps": [],
+    "groups": []
+   }
+  },
+  "ADP": {
+   "folder": "adp",
+   "ticker": "ADP",
+   "status": "ok",
+   "html": {
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.html",
+    "name": "20261221_ADP個股模型_v0.1.html",
+    "date": "20261221",
+    "version": "v0.1",
+    "title": "ADP個股模型"
+   },
+   "xlsx": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+   "date": "2026-12-21",
+   "version": "v0.1",
+   "title": "ADP個股模型",
+   "html_matches": true,
+   "recalculated": false,
+   "price": {
+    "value": 311.019989,
+    "cell": "Val!B9",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 196.238800183469,
+    "cell": "Val!B6",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 171.244823694133,
+    "cell": "Val!B7",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 183.741811938801,
+    "cell": "Val!B8",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.409228286163945,
+    "cell": "Val!B11",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B15",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B18",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "gate": {
+    "basis": {
+     "value": 11498.9530314114,
+     "cell": "Val!B16",
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      12266.651137701,
+      11498.9530314114,
+      10478.4739138279
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    }
+   },
+   "scen": {
+    "values": [
+     189.221162397303,
+     184.146461940251,
+     177.4531614774
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 204.405395229769,
+    "cell": "Val!B33",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "sbc_note": null,
+   "ai_net": {
+    "values": [
+     4.66805026747915,
+     -242.495061905569,
+     -577.784195582453
+    ],
+    "cells": [
+     "Thesis!K48",
+     "Thesis!K91",
+     "Thesis!K134"
+    ],
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A128",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（現金流量表；已含在調整後 EBIT 內，只用於現金流加回）｜%｜Derived｜近四季（Hist 頁）｜ADP 調整後 EBIT 不排除股票薪酬"
+   },
+   "missing": [],
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/adp.json",
+    "generated": "2026-12-21",
+    "ccy": "USD",
+    "peers": [
+     "PAYX",
+     "PAYC",
+     "WDAY",
+     "INTU"
+    ],
+    "peers_missing": [],
+    "ps_reading": 0.6527891208741307,
+    "psg_reading": 0.6640968450775713,
+    "geo_base": 0.658418708477722,
+    "base_source": "PS 與 PSG 兩讀數幾何平均（Derived）",
+    "divergence": 0.01732217011873427,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 18,
+     "psg": 14,
+     "window_quarters": 18,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "sens": {
+     "low": 0.44281861094871794,
+     "high": 1.0177372741399107,
+     "ps_only": 0.6527891208741307,
+     "psg_only": 0.6640968450775713,
+     "ps_low": 0.5260960334029228,
+     "ps_high": 1.029003783102144,
+     "psg_low": 0.3727234378373906,
+     "psg_high": 1.0065941215989855
+    },
+    "gaps": [],
     "groups": []
    }
   }

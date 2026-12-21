@@ -6,7 +6,7 @@
   "ue_file": "20261116_AI對軟體單位經濟_v0.1.xlsx",
   "ue_version": "v0.1",
   "ue_date": "2026-11-16",
-  "models_note": "47／47 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
+  "models_note": "49／49 家有現行成品（版本 v0.1、v0.2、v0.3、v0.4）",
   "price_dates": "2026-12-17、2026-12-18",
   "relmult_date": "2026-11-30",
   "extract_date": "2026-12-21"
@@ -24,7 +24,7 @@
   },
   {
    "k": "已建模",
-   "v": "47／47",
+   "v": "49／49",
    "s": "個股模型現行成品"
   },
   {
@@ -57,7 +57,7 @@
     "VRT"
    ],
    "n_cov": 17,
-   "n_model": 12
+   "n_model": 14
   },
   {
    "code": "S3",
@@ -1508,7 +1508,7 @@
    "sub_name": "設計、文件與協作生產力",
    "imp": 1,
    "posn": 1,
-   "basis": "設計與 CAD 龍頭（工程資料護城河較深）",
+   "basis": "設計與 CAD 龍頭（工程資料護城河較深）；個股模型在本圖（software_ai/autodesk）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 79.8,
@@ -1546,7 +1546,7 @@
    "sub_name": "人資、薪酬與招聘平台",
    "imp": 1,
    "posn": 1,
-   "basis": "薪酬外包龍頭",
+   "basis": "薪酬外包龍頭；個股模型在本圖（software_ai/adp）",
    "tag": "[判斷]",
    "ai": "分歧",
    "score": 79.5,
@@ -7969,19 +7969,19 @@
     "label": "DCF 目標價（情境加權）"
    },
    "comp": {
-    "value": 164.266400939129,
+    "value": 162.333510086123,
     "cell": "Val!B7",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
    },
    "tp": {
-    "value": 114.98830590575,
+    "value": 114.021860479247,
     "cell": "Val!B8",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "目標價（DCF 與 Comparable 加權）"
    },
    "upside": {
-    "value": -0.0994729101362994,
+    "value": -0.107041595322028,
     "cell": "Val!B11",
     "file": "software_ai/atlassian/dist/20261207_Atlassian個股模型_v0.1.xlsx",
     "label": "上檔空間：加權目標價"
@@ -8000,9 +8000,9 @@
    },
    "scen": {
     "values": [
-     123.991785938648,
-     113.818686398624,
-     108.324064887105
+     123.020518606553,
+     112.851381246768,
+     107.364160816899
     ],
     "cells": [
      "Val!B25",
@@ -8078,8 +8078,8 @@
    "link": "models/atlassian.html",
    "read": {
     "name": "Atlassian",
-    "ver": "v2.0",
-    "date": "2026-12-19",
+    "ver": "v2.1",
+    "date": "2026-12-21",
     "model_ver": "v0.1",
     "px_date": "2026-12-18",
     "page": "stocks/atlassian.html",
@@ -8089,14 +8089,14 @@
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/atlassian.json",
     "generated": "2026-11-30",
-    "ps_reading": 1.2749691738594329,
-    "psg_reading": 1.2540699121563053,
-    "geo_base": 1.2644763658779457,
-    "divergence": 0.01639197412111848,
+    "ps_reading": 1.2461802391036296,
+    "psg_reading": 1.2530241676408307,
+    "geo_base": 1.2495975179365861,
+    "divergence": 0.005491925102362183,
     "divergence_gt_30pct": false,
     "valid_points": {
-     "ps": 19,
-     "psg": 15,
+     "ps": 20,
+     "psg": 16,
      "window_quarters": 20,
      "min_required": 12,
      "meets_12": true
@@ -8138,19 +8138,19 @@
     "label": "DCF 目標價（情境加權；US$）"
    },
    "comp": {
-    "value": 438.687633393461,
+    "value": 441.210707125678,
     "cell": "Val!B9",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "Comparable 目標價（P／S 主腿；情境加權；US$）"
    },
    "tp": {
-    "value": 395.607974269708,
+    "value": 396.869511135817,
     "cell": "Val!B10",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "加權目標價（DCF 與 Comparable 加權；US$）"
    },
    "upside": {
-    "value": 0.424279810004716,
+    "value": 0.428821633235888,
     "cell": "Val!B11",
     "file": "software_ai/intuit/dist/20261207_Intuit個股模型_v0.1.xlsx",
     "label": "上檔空間（相對現價）"
@@ -8169,9 +8169,9 @@
    },
    "scen": {
     "values": [
-     415.38781965268,
-     396.256209143879,
-     374.531659138394
+     416.65622155714,
+     397.518850633306,
+     375.784121719515
     ],
     "cells": [
      "Val!C59",
@@ -8247,10 +8247,10 @@
    "link": "models/intuit.html",
    "read": {
     "name": "Intuit",
-    "ver": "v2.0",
-    "date": "2026-12-17",
+    "ver": "v2.1",
+    "date": "2026-12-21",
     "model_ver": "v0.1",
-    "px_date": "2026-12-16",
+    "px_date": "2026-12-18",
     "page": "stocks/intuit.html",
     "url": "../stocks/intuit.html"
    },
@@ -8258,10 +8258,10 @@
    "relmult": {
     "file": "software_ai/data/relmult_hist/out/intuit.json",
     "generated": "2026-11-30",
-    "ps_reading": 1.1383108005468632,
-    "psg_reading": 1.1189094866992924,
-    "geo_base": 1.1285684531937579,
-    "divergence": 0.017043951298933546,
+    "ps_reading": 1.1468374152157192,
+    "psg_reading": 1.1234021794688158,
+    "geo_base": 1.135059316401448,
+    "divergence": 0.020434662695841044,
     "divergence_gt_30pct": false,
     "valid_points": {
      "ps": 20,
@@ -10105,6 +10105,339 @@
      "VRSK"
     ]
    }
+  },
+  "ADSK": {
+   "tk": "ADSK",
+   "score": 79.8,
+   "rank_all": 29,
+   "folder": "autodesk",
+   "name": "Autodesk",
+   "sub": "PRD",
+   "sub_name": "設計、文件與協作生產力",
+   "layer": "S2 企業應用層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 222.759995,
+    "cell": "Val!B9",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 168.207667439191,
+    "cell": "Val!B6",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 262.613285273717,
+    "cell": "Val!B7",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 215.410476356454,
+    "cell": "Val!B8",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.0329929915986306,
+    "cell": "Val!B11",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "中立",
+    "cell": "Val!B15",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "中立",
+    "cell": "Val!B18",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     221.355449570982,
+     215.633656976908,
+     209.019141901018
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 206.945176916369,
+    "cell": "Val!B33",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     206.810592706231,
+     -349.487467022484,
+     -985.95625377658
+    ],
+    "cells": [
+     "Thesis!K48",
+     "Thesis!K88",
+     "Thesis!K128"
+    ],
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A120",
+    "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（只用於 Q4 FY2027 單季；FY2028 起改依增量 sbc_inc）｜%｜Derived｜近四季現金流量表 SBC ÷ 營收（Hist 頁）｜Q4 為單季預測"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_Autodesk個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 17396.234576516,
+     "cell": "Val!B16",
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      17779.6422545721,
+      17396.234576516,
+      16938.6488844173
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/autodesk/dist/20261221_Autodesk個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/autodesk.html",
+   "read": {
+    "name": "Autodesk",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/autodesk.html",
+    "url": "../stocks/autodesk.html"
+   },
+   "tier": "中立",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/autodesk.json",
+    "generated": "2026-11-30",
+    "ps_reading": 1.0642979186082635,
+    "psg_reading": 1.1869684772998192,
+    "geo_base": 1.1239608889297783,
+    "divergence": 0.11525960593060902,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 20,
+     "psg": 16,
+     "window_quarters": 20,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "ADBE",
+     "PTC",
+     "BSY",
+     "TRMB",
+     "FIG"
+    ]
+   }
+  },
+  "ADP": {
+   "tk": "ADP",
+   "score": 79.5,
+   "rank_all": 32,
+   "folder": "adp",
+   "name": "ADP",
+   "sub": "HCM",
+   "sub_name": "人資、薪酬與招聘平台",
+   "layer": "S2 企業應用層",
+   "status": "ok",
+   "ccy": "USD",
+   "price": {
+    "value": 311.019989,
+    "cell": "Val!B9",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "現價",
+    "date": "2026-12-18"
+   },
+   "dcf": {
+    "value": 196.238800183469,
+    "cell": "Val!B6",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "DCF 目標價（情境加權）"
+   },
+   "comp": {
+    "value": 171.244823694133,
+    "cell": "Val!B7",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "Comparable 目標價（同業 P/S 中位數法；情境加權）"
+   },
+   "tp": {
+    "value": 183.741811938801,
+    "cell": "Val!B8",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "目標價（DCF 與 Comparable 加權）"
+   },
+   "upside": {
+    "value": -0.409228286163945,
+    "cell": "Val!B11",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "上檔空間：加權目標價"
+   },
+   "rating": {
+    "value": "放空",
+    "cell": "Val!B15",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "估值評等（依加權目標價上檔空間；五級）"
+   },
+   "rec": {
+    "value": "放空",
+    "cell": "Val!B18",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "投資建議"
+   },
+   "scen": {
+    "values": [
+     189.221162397303,
+     184.146461940251,
+     177.4531614774
+    ],
+    "cells": [
+     "Val!B25",
+     "Val!C25",
+     "Val!D25"
+    ],
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "情境加權目標價（各情境 DCF 與 Comparable 加權；US$；情境 A／B／C）"
+   },
+   "sbc_dcf": {
+    "value": 204.405395229769,
+    "cell": "Val!B33",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "對照：DCF（股票薪酬加回）目標價（US$；情境加權；不進加權目標價）"
+   },
+   "sbc_abc": null,
+   "ai_net": {
+    "values": [
+     4.66805026747915,
+     -242.495061905569,
+     -577.784195582453
+    ],
+    "cells": [
+     "Thesis!K48",
+     "Thesis!K91",
+     "Thesis!K134"
+    ],
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "label": "AI 淨效果（US$M）＝AI 計價營收 − AI 侵蝕合計 − 增量推論成本｜FY2032E，情境 A／B／C"
+   },
+   "sbc_status": {
+    "status": "完整",
+    "cell": "In!A128",
+    "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+    "zero": false,
+    "basis": "sbc_pct（Derived）：股票薪酬占營收（現金流量表；已含在調整後 EBIT 內，只用於現金流加回）｜%｜Derived｜近四季（Hist 頁）｜ADP 調整後 EBIT 不排除股票薪酬"
+   },
+   "version": "v0.1",
+   "date": "2026-12-21",
+   "xlsx": "20261221_ADP個股模型_v0.1.xlsx",
+   "sbc_note": null,
+   "missing": [],
+   "gate": {
+    "basis": {
+     "value": 11498.9530314114,
+     "cell": "Val!B16",
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "入不敷出判定用：收支關卡（情境 B；FY2027–FY2031 自由現金流減股利合計，US$M）"
+    },
+    "abc": {
+     "values": [
+      12266.651137701,
+      11498.9530314114,
+      10478.4739138279
+     ],
+     "cells": [
+      "Val!B20",
+      "Val!C20",
+      "Val!D20"
+     ],
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "收支關卡：FY2027–FY2031 自由現金流減股利合計（US$M；情境 A／B／C）"
+    },
+    "verdict": {
+     "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+     "cell": "Val!B17",
+     "file": "software_ai/adp/dist/20261221_ADP個股模型_v0.1.xlsx",
+     "label": "收支關卡判定"
+    },
+    "status": "通過",
+    "derived": false
+   },
+   "link": "models/adp.html",
+   "read": {
+    "name": "ADP",
+    "ver": "v2.0",
+    "date": "2026-12-21",
+    "model_ver": "v0.1",
+    "px_date": "2026-12-18",
+    "page": "stocks/adp.html",
+    "url": "../stocks/adp.html"
+   },
+   "tier": "放空",
+   "relmult": {
+    "file": "software_ai/data/relmult_hist/out/adp.json",
+    "generated": "2026-12-21",
+    "ps_reading": 0.6527891208741307,
+    "psg_reading": 0.6640968450775713,
+    "geo_base": 0.658418708477722,
+    "divergence": 0.01732217011873427,
+    "divergence_gt_30pct": false,
+    "valid_points": {
+     "ps": 18,
+     "psg": 14,
+     "window_quarters": 18,
+     "min_required": 12,
+     "meets_12": true
+    },
+    "gaps": [],
+    "peers": [
+     "PAYX",
+     "PAYC",
+     "WDAY",
+     "INTU"
+    ]
+   }
   }
  },
  "profiles": {
@@ -11761,6 +12094,170 @@
      "本專案：data/research_adobe.md (5)(6)",
      "本專案：data/research_adobe.md (8)(9)",
      "本專案：data/research_adobe.md (9)"
+    ]
+   },
+   "missing": []
+  },
+  "ADP": {
+   "meta": {
+    "ticker": "ADP",
+    "name": "ADP",
+    "name_full": "Automatic Data Processing, Inc.",
+    "listing": "Nasdaq｜ADP",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "本專案未查",
+    "fiscal_year_end": "6 月底（FY2027＝2026-07-01 至 2027-06-30）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "美國最大的薪酬外包商：替雇主處理薪資、扣繳稅務、人資與勞動法遵，多數服務按受薪人數（每名員工每月）收費，另賺客戶薪資資金在付出前的利息；AI 方向「分歧」：薪資與稅務是受法規約束的必要流程，AI 不易取代處理本身，但若 AI 減少白領人數，按人數計價的基礎會成長變慢<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/adp/README.md 命題 1\" aria-label=\"出處\">ⓘ</sup>。",
+   "sections": {
+    "公司在做什麼": "<ul><li>雇主服務（Employer Services）：薪資處理、扣繳稅務、人資、福利、時間與出勤、退休計畫等，客戶從小企業到跨國企業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1；data/facts_adp.csv 分部營收，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>PEO 服務（共同雇用）：ADP 成為客戶員工的共同雇主，代辦薪資、福利與保險；營收以總額認列，含零毛利的福利代收付<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節；facts_adp.csv，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>客戶資金利息：薪資與稅款付出前，ADP 代管的客戶資金（FY2026 平均餘額 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party（公司 KPI）\">404 億</span>美元）投資債券賺取利息。</li><li>規模：約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified（10-K FY2026）\">110 萬</span>家客戶、約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項，Verified（10-K FY2026）\">4,200 萬</span>名受薪者（FY2026）。</li><li>AI：ADP Assist 與代理等 AI 加購已推出，營收未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1；未找到清單\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">21,947.4</span> 百萬美元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>雇主服務核心</td><td>薪資、稅務、人資等服務費（不含客戶資金利息與 PEO）</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；占比＝13,476.8÷21,947.4，換算\">61.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；占比＝13,476.8÷21,947.4，換算\">13,476.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>PEO（含福利代收付）</td><td>共同雇用；其中零毛利福利代收付 4,607.3</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；換算\">32.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；換算\">7,115.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>客戶資金利息</td><td>代管薪資資金的利息收入</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；換算\">6.2%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；換算\">1,354.8</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv\">21,947.4</span> 百萬美元）</td><td>FY2026</td></tr></tbody></table></div><ul><li>官方兩個應報導分部：雇主服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">14,831.4</span>、PEO 服務 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">7,128.1</span> 百萬美元（FY2026；分部營收含客戶資金利息分配）。</li><li>調整後 EBIT <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party；利益率換算\">5,874.6</span> 百萬美元（FY2026，利益率約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party；利益率換算\">26.8%</span>），公司口徑不排除股票薪酬。</li><li>客戶資金利息約占調整後 EBIT 四分之一；平均收益率 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1；facts_adp.csv，Interested-party\">2.9%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1；facts_adp.csv，Interested-party\">3.4%</span> → Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 命題 1；facts_adp.csv，Interested-party\">3.6%</span>。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在人資、薪酬與招聘平台次產業（HCM），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py ADP 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py ADP 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/adp），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>美國每客戶受薪人數（pays per control）年增 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">2%</span> → FY2025、FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">1%</span>，Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">2%</span>；這是 AI 減少白領人數時最直接受影響的 KPI。</li><li>PEO 平均共同雇用員工（WSE）FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">72.9 萬</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">76.2 萬</span> → Q1 FY2027 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Interested-party\">77.1 萬</span>。</li><li>股利連續調升 52 年<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 2，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>資本配置：股利支付 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">2,626.3</span> 百萬美元；2026-11-11 每季股利由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">1.70</span> 調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">1.90 美元</span>。</li><li>2026-11-19 宣布收購 ZenBusiness（小企業設立與合規服務），金額未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1；未找到清單，Verified\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Paychex（PAYX）</td><td>中小企業薪資、人資外包與 PEO；含 Paycor</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/adp.csv\">5.92 倍</span></td></tr><tr><td>Paycom（PAYC）</td><td>單一資料庫的薪資與人資 SaaS（中型企業）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">4.91 倍</span></td></tr><tr><td>Workday（WDAY）</td><td>大型企業人資雲，按員工數訂閱；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.74 倍</span></td></tr><tr><td>Intuit（INTU）</td><td>QuickBooks Payroll，與 ADP 中小企業薪資直接競爭；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.34 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業節，Derived\">4.33 倍</span>，ADP <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業節，Derived\">5.51 倍</span>（2026-12-18 現價口徑；ADP 營收含 PEO 福利代收付，扣除後為 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業節，Derived\">6.99 倍</span>）。</li><li>同業 P/S 中位由 2022–2025 年約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「相對倍數怎麼讀」，Derived\">8</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「相對倍數怎麼讀」，Derived\">10 倍</span>跌到 2025 年底以來 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「相對倍數怎麼讀」，Derived\">4.0</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README「相對倍數怎麼讀」，Derived\">5.8 倍</span>，ADP 自身跌幅較小。</li><li>Paylocity、TriNet、Insperity、Dayforce 不在共用收盤檔，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：本專案未查到集中度揭露；客戶約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 整合待辦第 3 項\">110 萬</span>家，分散。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名客戶</td><td>未找到</td><td>公司不列具名客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到清單\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-19｜宣布收購 ZenBusiness（金額未揭露）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\" aria-label=\"出處\">ⓘ</sup></li><li>2026-11-11｜每季股利調升 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">12%</span> 至 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">1.90 美元</span>（2027-01-01 起發放）</li><li>2026-10-28｜Q1 FY2027 財報：每客戶受薪人數 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；README 結果，Verified／Interested-party\">2%</span>、平均 WSE <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；README 結果，Verified／Interested-party\">77.1 萬</span>、客戶資金平均收益率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；README 結果，Verified／Interested-party\">3.6%</span>；FY2027 營收指引約 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv；README 結果，Verified／Interested-party\">6%</span></li><li>2026-07-29｜FY2026 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">21,947.4</span> 百萬美元、客戶資金利息 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：facts_adp.csv，Verified\">1,354.8</span> 百萬美元</li></ul>",
+    "需要觀察的事項": "<ul><li>每客戶受薪人數｜AI 減少白領人數的最直接量；模型的白領比例與 AI 減少率都沒有直接證據<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>客戶資金再投資利率｜模型基準已假設降息（情境 B <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 3\">4.25%</span>，低於現價日 10 年期 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 3\">4.98%</span>）｜各季財報與利率變化</li><li>PEO 共同雇用員工與福利代收付｜代收付零毛利但年增高於總營收，影響 P/S 口徑<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 同業節\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>相對同業的 P/S 倍數｜現行相對值高於歷史最高，是唯一能翻評等的輸入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 承重輸入 1\" aria-label=\"出處\">ⓘ</sup>｜每週換價</li><li>AI 加購營收與 ZenBusiness 收購金額｜目前皆未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 未找到清單\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/adp/data/facts_adp.csv`；`software_ai/adp/README.md`；`software_ai/data/relmult_hist/companies.d/adp.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/adp.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/adp/README.md 命題 1"
+    ],
+    "公司在做什麼": [
+     "本專案：README 命題 1；data/facts_adp.csv 分部營收，Verified",
+     "本專案：README 同業節；facts_adp.csv，Verified",
+     "本專案：facts_adp.csv，Interested-party（公司 KPI）",
+     "本專案：README 整合待辦第 3 項，Verified（10-K FY2026）",
+     "本專案：README 命題 1；未找到清單"
+    ],
+    "主要產品與營收占比": [
+     "本專案：facts_adp.csv，Verified",
+     "本專案：facts_adp.csv；占比＝13,476.8÷21,947.4，換算",
+     "本專案：facts_adp.csv；換算",
+     "本專案：facts_adp.csv",
+     "本專案：facts_adp.csv，Interested-party；利益率換算",
+     "本專案：README 命題 1；facts_adp.csv，Interested-party"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py ADP 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：facts_adp.csv，Interested-party",
+     "本專案：README 命題 2，Interested-party"
+    ],
+    "管理層與經營風格": [
+     "本專案：facts_adp.csv，Verified",
+     "本專案：README 命題 1；未找到清單，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/adp.csv",
+     "本專案：同上",
+     "本專案：README 同業節，Derived",
+     "本專案：README「相對倍數怎麼讀」，Derived",
+     "本專案：README 同業節"
+    ],
+    "主要客戶": [
+     "本專案：README 整合待辦第 3 項",
+     "本專案：README 未找到清單"
+    ],
+    "近期重大事件": [
+     "本專案：README 命題 1，Verified",
+     "本專案：facts_adp.csv，Verified",
+     "本專案：facts_adp.csv；README 結果，Verified／Interested-party"
+    ],
+    "需要觀察的事項": [
+     "本專案：README 命題 1",
+     "本專案：README 承重輸入 3",
+     "本專案：README 同業節",
+     "本專案：README 承重輸入 1",
+     "本專案：README 未找到清單"
+    ]
+   },
+   "missing": []
+  },
+  "ADSK": {
+   "meta": {
+    "ticker": "ADSK",
+    "name": "Autodesk",
+    "name_full": "Autodesk, Inc.",
+    "listing": "Nasdaq｜ADSK",
+    "hq": "本專案未查",
+    "founded": "本專案未查",
+    "employees": "<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/autodesk/data/research_autodesk.md (4)，Verified\">14,300</span>（2026-01-31）",
+    "fiscal_year_end": "1 月底（FY2027＝2026-02-01 至 2027-01-31）",
+    "asof": "2026-12-21"
+   },
+   "oneliner": "建築、工程、營建（AEC）、製造（MFG）與媒體娛樂的設計與製作軟體：AutoCAD／LT 是按席位計價的 2D／3D 製圖工具，Revit、ACC、Forma、Fusion 是承載 BIM 與 CAD／CAM 工程資料的平台，經常性營收約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/autodesk/README.md 命題；data/research_autodesk.md (1)(6)\">97%</span>；AI 方向「分歧」：以 2D 製圖為主的席位最容易被 AI 取代，工程資料平台則可以用點數或用量加價。",
+   "sections": {
+    "公司在做什麼": "<ul><li>AutoCAD 與 AutoCAD LT：通用的 2D／3D 製圖軟體，按具名使用者席位訂閱<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (1)(4)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>AEC：Revit（BIM，建築資訊模型：把建築的幾何、材料與工程資訊存在同一個模型裡）、Autodesk Construction Cloud（ACC，營建協作）、Forma（前期規劃）<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (1)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>MFG：Fusion、Inventor、Vault 等產品設計、CAD／CAM（電腦輔助設計與製造）與資料管理工具<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>其他產品：媒體娛樂（M&amp;E）與營運維護；2026-08 併入的 MaintainX（設備維護軟體）列在這裡<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (2)，Verified\" aria-label=\"出處\">ⓘ</sup>。</li><li>新交易模式（NTM）：通路夥伴由轉售改為代理，公司直接開票並以總額認列；直接營收占比 FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)(5)，Verified\">42%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)(5)，Verified\">63%</span>。</li><li>AI：管理層說尚未對無頭代理自動化收費；AI 營收與計價結構未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (6)，Interested-party\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要產品與營收占比": "<p>公司為單一營運分部；下表是產品家族揭露（Q3 FY2027 起的新口徑，FY2026 以公司重分類比例換算）。FY2026 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (2)(3)，Verified／Derived\">7,206</span> 百萬美元。</p><div class=\"ptbl\"><table><thead><tr><th>產品／部門</th><th>內容（白話）</th><th>營收占比</th><th>期間</th></tr></thead><tbody><tr><td>AEC</td><td>Revit、ACC、Forma 等建築與營建平台</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)；占比＝3,585.7÷7,206，換算\">49.8%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)；占比＝3,585.7÷7,206，換算\">3,585.7</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>AutoCAD 與 AutoCAD LT</td><td>按席位的通用製圖</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">25.6%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">1,844.1</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>MFG</td><td>Fusion、Inventor、Vault 等製造設計</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">19.3%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">1,389.9</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>其他產品</td><td>媒體娛樂與營運維護</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">5.4%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上；換算\">386.3</span> 百萬美元）</td><td>FY2026</td></tr><tr><td>合計</td><td>US GAAP 合併</td><td><span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)\">100%</span>（<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)\">7,206.0</span> 百萬美元）</td><td>FY2026</td></tr></tbody></table></div><ul><li>Q3 FY2027 營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">2,160</span> 百萬美元，年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">16.6%</span>（固定匯率 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">14%</span>）；AEC +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">19%</span>、AutoCAD 與 LT +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">11%</span>、MFG +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">12.6%</span>、其他產品 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)，Verified／Derived\">35%</span>（MaintainX 併入）。</li><li>非 GAAP 營業利益率 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified／Derived\">35.7%</span> → 近四季 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified／Derived\">39.4%</span>；股票薪酬占營收 FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified／Derived\">10.9%</span>。</li><li>現金與有價證券 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified\">1,901</span>、債務本金 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified\">4,500</span> 百萬美元（2026-10-31）；MaintainX 淨現金支出 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (7)，Verified\">3,538</span> 百萬美元。</li></ul>",
+    "市場定位與產業位置": "<ul><li>本圖歸在設計、文件與協作生產力次產業（PRD），重要性 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py ADSK 列，判斷\">1</span>、市場位置 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：software_ai/map/build_position.py ADSK 列，判斷\">1</span>，AI 方向「分歧」。</li><li>個股模型在本圖（software_ai/autodesk），掛在本列<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：software_ai/map/extract_models.py\" aria-label=\"出處\">ⓘ</sup>。</li><li>護城河：設計檔（DWG、RVT、Fusion 資料模型）承載跨團隊、可稽核的工程紀錄，AI 要生成或修改設計也得讀寫這些資料<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：README 命題 1，判斷\" aria-label=\"出處\">ⓘ</sup>。</li><li>剩餘履約義務 RPO <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified／Interested-party\">7,592</span>、一年內 cRPO <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified／Interested-party\">5,302</span> 百萬美元（2026-10-31；cRPO 年增 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified／Interested-party\">10%</span>）；NR3（淨留存率）在公司 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified／Interested-party\">100</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified／Interested-party\">110%</span> 區間上緣。</li><li>通路：TD Synnex 占營收由 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified\">39%</span> 降到 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified\">14%</span>（FY2024–FY2026），反映 NTM 改由公司直接開票。</li></ul>",
+    "管理層與經營風格": "<div class=\"ptbl\"><table><thead><tr><th>職位</th><th>姓名</th><th>任職起</th><th>背景</th></tr></thead><tbody><tr><td>管理層名單</td><td>本專案未查</td><td>—</td><td>—</td></tr></tbody></table></div><ul><li>經營風格：本專案尚未研究。</li><li>公司說法：FY2029 非 GAAP 營業利益率目標 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)(11)，Interested-party\">41%</span>；無股利。</li><li>資本配置：2026-08 以約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)，Verified\">36 億</span>美元收購 MaintainX，帶來商譽約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)，Verified\">31 億</span>美元。</li></ul>",
+    "同業與競爭態勢": "<div class=\"ptbl\"><table><thead><tr><th>同業</th><th>重疊領域</th><th>市占或規模</th></tr></thead><tbody><tr><td>Adobe（ADBE）</td><td>同設計群組（創意與文件），按席位＋AI 點數；本圖另列</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/autodesk.csv\">3.00 倍</span></td></tr><tr><td>PTC</td><td>CAD／PLM 直接競爭者（Creo、Windchill、Onshape）</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">7.81 倍</span></td></tr><tr><td>Bentley Systems（BSY）</td><td>基礎建設工程軟體，AEC 直接競爭者</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">7.30 倍</span></td></tr><tr><td>Trimble（TRMB）</td><td>營建與測量軟體</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">3.36 倍</span></td></tr><tr><td>Figma（FIG）</td><td>雲端協作設計平台</td><td>P/S <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：同上\">5.64 倍</span></td></tr></tbody></table></div><ul><li>同業 P/S 中位 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps.d/20261218/autodesk.csv，Derived\">5.64 倍</span>，Autodesk <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：peer_ps.d/20261218/autodesk.csv，Derived\">5.72 倍</span>（2026-12-18 現價口徑）。</li><li>Dassault Systèmes、Synopsys、Cadence 不在共用收盤檔，未列為同業<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (10)\" aria-label=\"出處\">ⓘ</sup>。</li><li>以 2D 製圖與文件為主的 AutoCAD 席位最容易被 AI 自動化取代；席位數與單價公司未揭露<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)(10)，Assumed\" aria-label=\"出處\">ⓘ</sup>。</li></ul>",
+    "主要客戶": "<ul><li>財報揭露的客戶集中度：通路夥伴 TD Synnex 占營收 FY2024 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified\">39%</span> → FY2025 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified\">33%</span> → FY2026 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (4)，Verified\">14%</span>。</li></ul><div class=\"ptbl\"><table><thead><tr><th>客戶</th><th>關係</th><th>依據</th></tr></thead><tbody><tr><td>具名終端客戶</td><td>未找到</td><td>公司不列具名終端客戶<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md\" aria-label=\"出處\">ⓘ</sup></td></tr></tbody></table></div>",
+    "前十大股東": "<div class=\"ptbl\"><table><thead><tr><th>排名</th><th>股東</th><th>持股比例</th></tr></thead><tbody><tr><td>1–10</td><td>本專案未查</td><td>—</td></tr></tbody></table></div><ul><li>口徑：本專案未查（下次滾入財報時補代理委託書主要股東表）。</li></ul>",
+    "近期重大事件": "<ul><li>2026-11-24｜Q3 FY2027 財報：營收 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">2,160</span> 百萬美元（+<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">16.6%</span>）；FY2027 營收指引 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">8,360</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">8,375</span>、自由現金流 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">2,725</span>–<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)(11)，Verified／Interested-party\">2,750</span> 百萬美元</li><li>2026-11｜Q3 法說會：NTM 對營收的墊高在 FY2027 約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (5)，Interested-party\">1.5</span> 個百分點，FY2028 上半年轉為逆風（幅度未揭露）</li><li>2026-08｜併入 MaintainX（營運維護軟體），列在其他產品<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (2)(7)，Verified\" aria-label=\"出處\">ⓘ</sup></li></ul>",
+    "需要觀察的事項": "<ul><li>AutoCAD 與 LT 的席位｜AI 侵蝕按席位計價的直接量，席位數未揭露，模型以可取代占比與減少率假設代入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (6)(10)\" aria-label=\"出處\">ⓘ</sup>｜各季財報</li><li>AEC 與 MFG 雲端平台成長｜模型命題的受益面（AEC Q3 +<span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (3)\">19%</span>）｜Q4 FY2027 財報（期末 2027-01-31 之後）</li><li>NTM 在 FY2028 的逆風幅度｜管理層只說方向，模型以假設代入<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (5)(10)\" aria-label=\"出處\">ⓘ</sup>｜FY2028 指引（預計 2027-02）</li><li>AI 計價與採用率｜公司尚未對代理自動化收費，模型的 AI 加價與採用率皆為假設<sup class=\"sm\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (6)\" aria-label=\"出處\">ⓘ</sup>｜公司揭露時</li><li>MaintainX 整合與淨負債｜併購帶來商譽約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)\">31 億</span>美元、淨負債約 <span class=\"sv\" tabindex=\"0\" data-src=\"本專案：research_autodesk.md (9)\">22 億</span>美元｜各季財報</li></ul>",
+    "來源": "<ol><li>本專案：`software_ai/autodesk/data/research_autodesk.md`；`software_ai/autodesk/data/facts_autodesk.csv`；`software_ai/autodesk/README.md`；`software_ai/data/relmult_hist/companies.d/autodesk.json`；`software_ai/data/relmult_hist/peer_ps.d/20261218/autodesk.csv`；`software_ai/map/build_position.py`</li></ol>"
+   },
+   "notes": {
+    "基本資料": [
+     "本專案：software_ai/autodesk/data/research_autodesk.md (4)，Verified",
+     "本專案：software_ai/autodesk/README.md 命題；data/research_autodesk.md (1)(6)"
+    ],
+    "公司在做什麼": [
+     "本專案：research_autodesk.md (1)(4)，Verified",
+     "本專案：research_autodesk.md (1)，Verified",
+     "本專案：README 命題 1，Verified",
+     "本專案：research_autodesk.md (2)，Verified",
+     "本專案：research_autodesk.md (4)(5)，Verified",
+     "本專案：research_autodesk.md (6)，Interested-party"
+    ],
+    "主要產品與營收占比": [
+     "本專案：research_autodesk.md (2)(3)，Verified／Derived",
+     "本專案：research_autodesk.md (3)；占比＝3,585.7÷7,206，換算",
+     "本專案：同上；換算",
+     "本專案：research_autodesk.md (3)",
+     "本專案：research_autodesk.md (3)，Verified／Derived",
+     "本專案：research_autodesk.md (7)，Verified／Derived",
+     "本專案：research_autodesk.md (7)，Verified"
+    ],
+    "市場定位與產業位置": [
+     "本專案：software_ai/map/build_position.py ADSK 列，判斷",
+     "本專案：software_ai/map/extract_models.py",
+     "本專案：README 命題 1，判斷",
+     "本專案：research_autodesk.md (4)，Verified／Interested-party",
+     "本專案：research_autodesk.md (4)，Verified"
+    ],
+    "管理層與經營風格": [
+     "本專案：research_autodesk.md (9)(11)，Interested-party",
+     "本專案：research_autodesk.md (9)，Verified"
+    ],
+    "同業與競爭態勢": [
+     "本專案：README 同業；data/relmult_hist/peer_ps.d/20261218/autodesk.csv",
+     "本專案：同上",
+     "本專案：peer_ps.d/20261218/autodesk.csv，Derived",
+     "本專案：research_autodesk.md (10)",
+     "本專案：research_autodesk.md (9)(10)，Assumed"
+    ],
+    "主要客戶": [
+     "本專案：research_autodesk.md (4)，Verified",
+     "本專案：research_autodesk.md"
+    ],
+    "近期重大事件": [
+     "本專案：research_autodesk.md (3)(11)，Verified／Interested-party",
+     "本專案：research_autodesk.md (5)，Interested-party",
+     "本專案：research_autodesk.md (2)(7)，Verified"
+    ],
+    "需要觀察的事項": [
+     "本專案：research_autodesk.md (6)(10)",
+     "本專案：research_autodesk.md (3)",
+     "本專案：research_autodesk.md (5)(10)",
+     "本專案：research_autodesk.md (6)",
+     "本專案：research_autodesk.md (9)"
     ]
    },
    "missing": []
@@ -14220,10 +14717,12 @@
   "HUBS",
   "INTU",
   "SAP",
+  "ADP",
   "6098",
   "WDAY",
   "NOW",
   "ADBE",
+  "ADSK",
   "RELX",
   "SPGI",
   "TRI",
@@ -15130,7 +15629,7 @@
   },
   {
    "k": "個股模型",
-   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx"
+   "v": "Snowflake 20261203_Snowflake個股模型_v0.3.xlsx；Datadog 20261203_Datadog個股模型_v0.3.xlsx；Palantir 20261203_Palantir個股模型_v0.3.xlsx；CrowdStrike 20261203_CrowdStrike個股模型_v0.3.xlsx；Palo Alto Networks 20261219_Palo Alto Networks個股模型_v0.4.xlsx；Trend Micro 趨勢科技 20261203_趨勢科技個股模型_v0.3.xlsx；Salesforce 20261203_Salesforce個股模型_v0.4.xlsx；HubSpot 20261203_HubSpot個股模型_v0.3.xlsx；Accenture 20261219_Accenture個股模型_v0.4.xlsx；Fujitsu 富士通 20261203_Fujitsu個股模型_v0.3.xlsx；野村總研 NRI 20261203_野村總研個股模型_v0.3.xlsx；AppLovin 20261203_AppLovin個股模型_v0.3.xlsx；Naver 20261203_Naver個股模型_v0.3.xlsx；LY Corp 20261203_LY個股模型_v0.3.xlsx；Zscaler 20261203_Zscaler個股模型_v0.3.xlsx；Fortinet 20261203_Fortinet個股模型_v0.2.xlsx；Cloudflare 20261203_Cloudflare個股模型_v0.3.xlsx；MongoDB 20261203_MongoDB個股模型_v0.2.xlsx；Kakao 20261203_Kakao個股模型_v0.2.xlsx；CyberAgent 20261203_CyberAgent個股模型_v0.2.xlsx；快手 20261203_快手個股模型_v0.2.xlsx；NEC 20261203_NEC個股模型_v0.2.xlsx；Samsung SDS 20261219_SamsungSDS個股模型_v0.3.xlsx；Cognizant 20261203_Cognizant個股模型_v0.2.xlsx；Adobe 20261218_Adobe個股模型_v0.3.xlsx；ServiceNow 20261203_ServiceNow個股模型_v0.2.xlsx；SAP 20261203_SAP個股模型_v0.2.xlsx；Recruit 瑞可利 20261203_Recruit個股模型_v0.2.xlsx；Capcom 20261203_Capcom個股模型_v0.2.xlsx；Thomson Reuters 20261203_ThomsonReuters個股模型_v0.2.xlsx；任天堂 20261207_任天堂個股模型_v0.1.xlsx；Nexon 20261207_Nexon個股模型_v0.1.xlsx；萬代南夢宮 20261207_萬代南夢宮個股模型_v0.1.xlsx；Workday 20261207_Workday個股模型_v0.1.xlsx；Atlassian 20261207_Atlassian個股模型_v0.1.xlsx；Intuit 20261207_Intuit個股模型_v0.1.xlsx；RELX 20261207_RELX個股模型_v0.1.xlsx；騰訊 20261215_騰訊個股模型_v0.1.xlsx；Teleperformance 20261219_Teleperformance個股模型_v0.1.xlsx；Tata Consultancy Services 20261219_TCS個股模型_v0.1.xlsx；Omnicom 20261219_Omnicom個股模型_v0.1.xlsx；美團 20261219_美團個股模型_v0.1.xlsx；阿里巴巴 20261221_阿里巴巴個股模型_v0.1.xlsx；拼多多 20261221_拼多多個股模型_v0.1.xlsx；Netflix 20261221_Netflix個股模型_v0.1.xlsx；S&P Global 20261221_SPGlobal個股模型_v0.1.xlsx；Veeva 20261221_Veeva個股模型_v0.1.xlsx；Autodesk 20261221_Autodesk個股模型_v0.1.xlsx；ADP 20261221_ADP個股模型_v0.1.xlsx"
   },
   {
    "k": "相對倍數庫",
@@ -15142,7 +15641,7 @@
   },
   {
    "k": "公司檔案",
-   "v": "software_ai/map/profiles/<代號>.md，47 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
+   "v": "software_ai/map/profiles/<代號>.md，49 家；格式規格 markets/invest_map/profiles/00_格式規格.md；工作單 software_ai/docs/workorders/20261123_AI軟體地圖_v0.2_版面對齊與公司檔案.md"
   }
  ],
  "relmult_window": 20,

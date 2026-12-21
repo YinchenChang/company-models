@@ -1,0 +1,3194 @@
+[
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "最新收盤（2026-12-18）",
+  "value": 311.019989,
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
+ },
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "加權目標價",
+  "value": 183.741811938801,
+  "source": "Val!B8"
+ },
+ {
+  "page": "ADP",
+  "fig": "估值",
+  "label": "現金流折現目標價（情境加權）",
+  "value": 196.238800183469,
+  "source": "Val!B6"
+ },
+ {
+  "page": "ADP",
+  "fig": "估值",
+  "label": "同業比較目標價（情境加權）",
+  "value": 171.244823694133,
+  "source": "Val!B7"
+ },
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "模型現價",
+  "value": 311.019989,
+  "source": "In!E9"
+ },
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "模型估值評等",
+  "value": "放空",
+  "source": "Val!B15"
+ },
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "模型投資建議",
+  "value": "放空",
+  "source": "Val!B18"
+ },
+ {
+  "page": "ADP",
+  "fig": "對帳",
+  "label": "入不敷出判定",
+  "value": "通過（FY2027–FY2031 自由現金流減股利合計為正）",
+  "source": "Val!B17"
+ },
+ {
+  "page": "ADP",
+  "fig": "表2",
+  "label": "情境目標價 樂觀（A）",
+  "value": 189.221162397303,
+  "source": "Val!B25"
+ },
+ {
+  "page": "ADP",
+  "fig": "表2",
+  "label": "情境目標價 基準（B）",
+  "value": 184.146461940251,
+  "source": "Val!C25"
+ },
+ {
+  "page": "ADP",
+  "fig": "表2",
+  "label": "情境目標價 保守（C）",
+  "value": 177.4531614774,
+  "source": "Val!D25"
+ },
+ {
+  "page": "ADP",
+  "fig": "橫幅",
+  "label": "上檔空間（最新收盤）",
+  "value": -0.4092282861639449,
+  "source": "本頁計算：加權目標價 ÷ 最新收盤 − 1"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "模型現價日以來股價變動",
+  "value": 0.0,
+  "source": "本頁計算：最新收盤 ÷ 模型現價 − 1"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "模型命題（模型原文）",
+  "value": "命題：ADP 的薪資、稅務與合規處理是受法規約束的必要流程，AI 不易取代；但 ADP 按受薪人數收費，AI 減少白領人數會拖慢每客戶受薪人數與 PEO 共同雇用員工的成長，客戶資金餘額也跟著變慢；客戶資金利息另受降息壓縮。情境 B 下 FY2033 AI 淨效果 US$M -297（AI 計價營收 145 − 人數侵蝕 439 − 增量推論成本 2）。",
+  "source": "README!A3"
+ },
+ {
+  "page": "ADP",
+  "fig": "資料狀態",
+  "label": "模型失效條件（模型原文）",
+  "value": "失效條件（可觀察）：每客戶受薪人數年增轉負（白領減少提早出現）；雇主服務新簽約（bookings）年增跌破 0；客戶資金平均收益率連兩季下降；調整後 EBIT 利益率擴張停止。",
+  "source": "README!A34"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2024A",
+  "value": 19202.6,
+  "source": "PL!C10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2025A",
+  "value": 20560.9,
+  "source": "PL!D10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2026A",
+  "value": 21947.4,
+  "source": "PL!E10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2027",
+  "value": 23295.8634,
+  "source": "PL!F10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2028",
+  "value": 24606.529641042,
+  "source": "PL!G10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2029",
+  "value": 25914.4981741501,
+  "source": "PL!H10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2030",
+  "value": 27229.1560110889,
+  "source": "PL!I10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2031",
+  "value": 28557.5670629204,
+  "source": "PL!J10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 A FY2032",
+  "value": 29905.2557231421,
+  "source": "PL!K10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2024A",
+  "value": 19202.6,
+  "source": "PL!C53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2025A",
+  "value": 20560.9,
+  "source": "PL!D53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2026A",
+  "value": 21947.4,
+  "source": "PL!E53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2027",
+  "value": 23295.8634,
+  "source": "PL!F53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2028",
+  "value": 24451.18806344,
+  "source": "PL!G53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2029",
+  "value": 25620.5455922685,
+  "source": "PL!H53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2030",
+  "value": 26806.9591942614,
+  "source": "PL!I53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2031",
+  "value": 28012.7718404676,
+  "source": "PL!J53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 B FY2032",
+  "value": 29239.9894597561,
+  "source": "PL!K53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2024A",
+  "value": 19202.6,
+  "source": "PL!C96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2025A",
+  "value": 20560.9,
+  "source": "PL!D96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2026A",
+  "value": 21947.4,
+  "source": "PL!E96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2027",
+  "value": 23295.8634,
+  "source": "PL!F96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2028",
+  "value": 24239.57573158,
+  "source": "PL!G96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2029",
+  "value": 25220.8987437153,
+  "source": "PL!H96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2030",
+  "value": 26233.9952403857,
+  "source": "PL!I96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2031",
+  "value": 27274.7011668249,
+  "source": "PL!J96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖7",
+  "label": "營收 情境 C FY2032",
+  "value": 28340.2281524868,
+  "source": "PL!K96"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 4846.7,
+  "source": "PL!C72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 5328.1,
+  "source": "PL!D72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 5770.0,
+  "source": "PL!E72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 6445.12481727895,
+  "source": "PL!F72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 6780.88099764066,
+  "source": "PL!G72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 7117.05791609855,
+  "source": "PL!H72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 7448.04836504262,
+  "source": "PL!I72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 7775.9805929933,
+  "source": "PL!J72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2032",
+  "value": 8102.39586935237,
+  "source": "PL!K72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2024A",
+  "value": 3752.0,
+  "source": "PL!C77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2025A",
+  "value": 4079.7,
+  "source": "PL!D77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2026A",
+  "value": 4413.5,
+  "source": "PL!E77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2027",
+  "value": 4918.11050390479,
+  "source": "PL!F77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2028",
+  "value": 5193.06918522246,
+  "source": "PL!G77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2029",
+  "value": 5462.47334659711,
+  "source": "PL!H77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2030",
+  "value": 5728.02836453587,
+  "source": "PL!I77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2031",
+  "value": 5991.26479051644,
+  "source": "PL!J77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利 FY2032",
+  "value": 6253.26107059776,
+  "source": "PL!K77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2024A",
+  "value": 9.1,
+  "source": "PL!C79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2025A",
+  "value": 9.98,
+  "source": "PL!D79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2026A",
+  "value": 10.94,
+  "source": "PL!E79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2027",
+  "value": 12.4323050731767,
+  "source": "PL!F79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2028",
+  "value": 13.2269156462955,
+  "source": "PL!G79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2029",
+  "value": 14.0776498470389,
+  "source": "PL!H79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2030",
+  "value": 14.9240387963182,
+  "source": "PL!I79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2031",
+  "value": 15.7667846548227,
+  "source": "PL!J79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS FY2032",
+  "value": 16.6056794267119,
+  "source": "PL!K79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.454412423317676,
+  "source": "PL!C70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.460271680714366,
+  "source": "PL!D70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.464164320147261,
+  "source": "PL!E70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.465323981795655,
+  "source": "PL!F70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.463878831856854,
+  "source": "PL!G70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.462192604056859,
+  "source": "PL!H70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.460288597589451,
+  "source": "PL!I70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.458182905299622,
+  "source": "PL!J70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2032",
+  "value": 0.455887266851639,
+  "source": "PL!K70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.252398112755564,
+  "source": "PL!C73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.259137489117694,
+  "source": "PL!D73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.262901300381822,
+  "source": "PL!E73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.276663916962998,
+  "source": "PL!F73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.277323170557082,
+  "source": "PL!G73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.277787133395249,
+  "source": "PL!H73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.27784010529016,
+  "source": "PL!I73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.277586974872655,
+  "source": "PL!J73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2032",
+  "value": 0.277099821821207,
+  "source": "PL!K73"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：績效型股票單位：高",
+  "value": 183.32766417324,
+  "source": "Sens!D4"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：績效型股票單位：高",
+  "value": -0.00225396582950344,
+  "source": "Sens!E4"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：RSU 預期沒收率：高",
+  "value": 183.802447227049,
+  "source": "Sens!D5"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：RSU 預期沒收率：高",
+  "value": 0.000330002668462281,
+  "source": "Sens!E5"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：股數口徑切換：高",
+  "value": 183.177291309743,
+  "source": "Sens!D6"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股數口徑切換：高",
+  "value": -0.00307235801748884,
+  "source": "Sens!E6"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：評價日後併購現金：ZenBusiness：高",
+  "value": 182.338813675412,
+  "source": "Sens!D7"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：評價日後併購現金：ZenBusiness：高",
+  "value": -0.00763570495242738,
+  "source": "Sens!E7"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：策略性投資：高",
+  "value": 184.162711417818,
+  "source": "Sens!D8"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：策略性投資：高",
+  "value": 0.00229071148572912,
+  "source": "Sens!E8"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務成本：低",
+  "value": 183.890892273145,
+  "source": "Sens!D9"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務成本：低",
+  "value": 0.000811357702260818,
+  "source": "Sens!E9"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：稅前債務成本：高",
+  "value": 183.544875208926,
+  "source": "Sens!D10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅前債務成本：高",
+  "value": -0.00107181227722253,
+  "source": "Sens!E10"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 稀釋加權股數：低",
+  "value": 183.741811938801,
+  "source": "Sens!D11"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 稀釋加權股數：低",
+  "value": 0.0,
+  "source": "Sens!E11"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 稀釋加權股數：高",
+  "value": 183.741811938801,
+  "source": "Sens!D12"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 稀釋加權股數：高",
+  "value": 0.0,
+  "source": "Sens!E12"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 回購金額：低",
+  "value": 183.741811938801,
+  "source": "Sens!D13"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 回購金額：低",
+  "value": 0.0,
+  "source": "Sens!E13"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 回購金額：高",
+  "value": 183.741811938801,
+  "source": "Sens!D14"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 回購金額：高",
+  "value": 0.0,
+  "source": "Sens!E14"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：β：低",
+  "value": 201.805973348715,
+  "source": "Sens!D15"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β：低",
+  "value": 0.0983127423165422,
+  "source": "Sens!E15"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：β：高",
+  "value": 171.018033132358,
+  "source": "Sens!D16"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：β：高",
+  "value": -0.0692481404868317,
+  "source": "Sens!E16"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：低",
+  "value": 192.868004023064,
+  "source": "Sens!D17"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：低",
+  "value": 0.0496685647538,
+  "source": "Sens!E17"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：股權風險溢酬：高",
+  "value": 176.148528402099,
+  "source": "Sens!D18"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：股權風險溢酬：高",
+  "value": -0.0413258335518711,
+  "source": "Sens!E18"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：稅率：低",
+  "value": 186.309059311446,
+  "source": "Sens!D19"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：低",
+  "value": 0.0139720368791179,
+  "source": "Sens!E19"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：稅率：高",
+  "value": 181.172978311218,
+  "source": "Sens!D20"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：稅率：高",
+  "value": -0.0139806699437508,
+  "source": "Sens!E20"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：低",
+  "value": 183.167744319617,
+  "source": "Sens!D21"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：低",
+  "value": -0.00312431674166425,
+  "source": "Sens!E21"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：永續成長率：高",
+  "value": 184.315879557985,
+  "source": "Sens!D22"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續成長率：高",
+  "value": 0.00312431674166302,
+  "source": "Sens!E22"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：永續期 RONIC 相對 WACC 的差：高",
+  "value": 194.587207899414,
+  "source": "Sens!D23"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：永續期 RONIC 相對 WACC 的差：高",
+  "value": 0.0590251932653476,
+  "source": "Sens!E23"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：低",
+  "value": 178.743016640934,
+  "source": "Sens!D24"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：低",
+  "value": -0.027205540454407,
+  "source": "Sens!E24"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：目標價中 DCF 的權重：高",
+  "value": 188.740607236668,
+  "source": "Sens!D25"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：目標價中 DCF 的權重：高",
+  "value": 0.027205540454406,
+  "source": "Sens!E25"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：低",
+  "value": 196.732029092368,
+  "source": "Sens!D26"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：低",
+  "value": 0.0706982097133861,
+  "source": "Sens!E26"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：WACC 調整：高",
+  "value": 173.426061888637,
+  "source": "Sens!D27"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：WACC 調整：高",
+  "value": -0.0561426380926295,
+  "source": "Sens!E27"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：終值方法開關：高",
+  "value": 211.980882822845,
+  "source": "Sens!D28"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：終值方法開關：高",
+  "value": 0.153688866927303,
+  "source": "Sens!E28"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：DCF 是否加回股票薪酬：高",
+  "value": 185.904486466078,
+  "source": "Sens!D29"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：DCF 是否加回股票薪酬：高",
+  "value": 0.0117701817809286,
+  "source": "Sens!E29"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數：低（歷史低／高）",
+  "value": 155.704637254661,
+  "source": "Sens!D30"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數：低（歷史低／高）",
+  "value": -0.152590063134233,
+  "source": "Sens!E30"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數係數：高（歷史低／高）",
+  "value": 230.468494849371,
+  "source": "Sens!D31"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數係數：高（歷史低／高）",
+  "value": 0.254306205090288,
+  "source": "Sens!E31"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分：低",
+  "value": 181.884648029495,
+  "source": "Sens!D32"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分：低",
+  "value": -0.0101074648699158,
+  "source": "Sens!E32"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分：高",
+  "value": 185.631877811734,
+  "source": "Sens!D33"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2028 雇主服務核心營收年增：不含每客戶受薪人數成長的部分：高",
+  "value": 0.0102865311547184,
+  "source": "Sens!E33"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2033 雇主服務核心營收年增：低",
+  "value": 182.382189789296,
+  "source": "Sens!D34"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2033 雇主服務核心營收年增：低",
+  "value": -0.00739963394917398,
+  "source": "Sens!E34"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2033 雇主服務核心營收年增：高",
+  "value": 185.129587684257,
+  "source": "Sens!D35"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2033 雇主服務核心營收年增：高",
+  "value": 0.00755285762566715,
+  "source": "Sens!E35"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：雇主服務核心營收中按受薪人數：低",
+  "value": 183.463880460935,
+  "source": "Sens!D36"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：雇主服務核心營收中按受薪人數：低",
+  "value": -0.00151261966415506,
+  "source": "Sens!E36"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：雇主服務核心營收中按受薪人數：高",
+  "value": 184.020886530295,
+  "source": "Sens!D37"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：雇主服務核心營收中按受薪人數：高",
+  "value": 0.00151884096792765,
+  "source": "Sens!E37"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每客戶受薪人數：低",
+  "value": 180.128320282546,
+  "source": "Sens!D38"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每客戶受薪人數：低",
+  "value": -0.0196661370546332,
+  "source": "Sens!E38"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每客戶受薪人數：高",
+  "value": 185.596056489251,
+  "source": "Sens!D39"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每客戶受薪人數：高",
+  "value": 0.0100915764946712,
+  "source": "Sens!E39"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：ADP 受薪人口中屬 AI 可替代白領職務的比例：低",
+  "value": 184.201719459443,
+  "source": "Sens!D40"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ADP 受薪人口中屬 AI 可替代白領職務的比例：低",
+  "value": 0.00250300960782446,
+  "source": "Sens!E40"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：ADP 受薪人口中屬 AI 可替代白領職務的比例：高",
+  "value": 183.28411581468,
+  "source": "Sens!D41"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：ADP 受薪人口中屬 AI 可替代白領職務的比例：高",
+  "value": -0.00249097426052125,
+  "source": "Sens!E41"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金投資組合每年重新定價的比例：低",
+  "value": 183.41100428546,
+  "source": "Sens!D42"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金投資組合每年重新定價的比例：低",
+  "value": -0.00180039398681497,
+  "source": "Sens!E42"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金投資組合每年重新定價的比例：高",
+  "value": 183.943025339728,
+  "source": "Sens!D43"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金投資組合每年重新定價的比例：高",
+  "value": 0.00109508771467826,
+  "source": "Sens!E43"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金平均餘額年增：不含每客戶受薪人數成長的部分：低",
+  "value": 182.526946444005,
+  "source": "Sens!D44"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金平均餘額年增：不含每客戶受薪人數成長的部分：低",
+  "value": -0.00661180752479318,
+  "source": "Sens!E44"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金平均餘額年增：不含每客戶受薪人數成長的部分：高",
+  "value": 185.0098326957,
+  "source": "Sens!D45"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金平均餘額年增：不含每客戶受薪人數成長的部分：高",
+  "value": 0.00690110075392769,
+  "source": "Sens!E45"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 共同雇用員工：低",
+  "value": 183.054874047833,
+  "source": "Sens!D46"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 共同雇用員工：低",
+  "value": -0.0037386040973455,
+  "source": "Sens!E46"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 共同雇用員工：高",
+  "value": 184.454272650046,
+  "source": "Sens!D47"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 共同雇用員工：高",
+  "value": 0.00387750998930048,
+  "source": "Sens!E47"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 每 WSE 營收：低",
+  "value": 183.154090510105,
+  "source": "Sens!D48"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 每 WSE 營收：低",
+  "value": -0.00319862649929603,
+  "source": "Sens!E48"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 每 WSE 營收：高",
+  "value": 184.354324144973,
+  "source": "Sens!D49"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 每 WSE 營收：高",
+  "value": 0.00333354830731669,
+  "source": "Sens!E49"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 每 WSE 福利代收付：低",
+  "value": 183.600860937949,
+  "source": "Sens!D50"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 每 WSE 福利代收付：低",
+  "value": -0.00076711446003952,
+  "source": "Sens!E50"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：PEO 每 WSE 福利代收付：高",
+  "value": 183.883874597009,
+  "source": "Sens!D51"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：PEO 每 WSE 福利代收付：高",
+  "value": 0.000773164565587292,
+  "source": "Sens!E51"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金延伸策略淨額：低",
+  "value": 183.26949502327,
+  "source": "Sens!D52"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金延伸策略淨額：低",
+  "value": -0.00257054673918433,
+  "source": "Sens!E52"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：客戶資金延伸策略淨額：高",
+  "value": 183.977970396567,
+  "source": "Sens!D53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：客戶資金延伸策略淨額：高",
+  "value": 0.00128527336959405,
+  "source": "Sens!E53"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 AI 計價營收：低",
+  "value": 183.421945850605,
+  "source": "Sens!D54"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 AI 計價營收：低",
+  "value": -0.00174084540051589,
+  "source": "Sens!E54"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 AI 計價營收：高",
+  "value": 185.021276291586,
+  "source": "Sens!D55"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 AI 計價營收：高",
+  "value": 0.00696338160206578,
+  "source": "Sens!E55"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：AI 計價營收年增：低",
+  "value": 183.511480586261,
+  "source": "Sens!D56"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 計價營收年增：低",
+  "value": -0.00125355981912723,
+  "source": "Sens!E56"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：AI 計價營收年增：高",
+  "value": 184.585854237229,
+  "source": "Sens!D57"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：AI 計價營收年增：高",
+  "value": 0.00459363217071696,
+  "source": "Sens!E57"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每 AI 任務的等效售價：低",
+  "value": 183.75022795904,
+  "source": "Sens!D58"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 AI 任務的等效售價：低",
+  "value": 4.58035117325561e-05,
+  "source": "Sens!E58"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每 AI 任務的等效售價：高",
+  "value": 183.737603928682,
+  "source": "Sens!D59"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每 AI 任務的等效售價：高",
+  "value": -2.29017558643907e-05,
+  "source": "Sens!E59"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
+  "value": 183.736201258642,
+  "source": "Sens!D60"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：低",
+  "value": -3.05356744874086e-05,
+  "source": "Sens!E60"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
+  "value": 183.761449319359,
+  "source": "Sens!D61"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：代理工作流任務相對 0.1 小時任務的 token 倍數：高",
+  "value": 0.000106874860711814,
+  "source": "Sens!E61"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": 183.734223035748,
+  "source": "Sens!D62"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：路由到便宜模型：高（路由到便宜模型：全部走 Luna）",
+  "value": -4.13019931231329e-05,
+  "source": "Sens!E62"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：低",
+  "value": 184.438467246185,
+  "source": "Sens!D63"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：低",
+  "value": 0.00379149035286508,
+  "source": "Sens!E63"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": 182.348501324033,
+  "source": "Sens!D64"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格倍數：高（上界：只動成本一邊，售價不連動；聯動案另列）",
+  "value": -0.0075829807057316,
+  "source": "Sens!E64"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格是否同步傳導到 AI 計價售價：高（價格傳導到售價）",
+  "value": 183.741811938801,
+  "source": "Sens!D65"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格是否同步傳導到 AI 計價售價：高（價格傳導到售價）",
+  "value": 0.0,
+  "source": "Sens!E65"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：低",
+  "value": 184.690641256347,
+  "source": "Sens!D66"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：低",
+  "value": 0.00516392707535673,
+  "source": "Sens!E66"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格年變動：高",
+  "value": 178.417631418714,
+  "source": "Sens!D67"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格年變動：高",
+  "value": -0.0289764232969491,
+  "source": "Sens!E67"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：內嵌：低",
+  "value": 183.762909745622,
+  "source": "Sens!D68"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌：低",
+  "value": 0.000114823112922879,
+  "source": "Sens!E68"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：內嵌：高",
+  "value": 183.69961632516,
+  "source": "Sens!D69"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌：高",
+  "value": -0.000229646225841873,
+  "source": "Sens!E69"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：低",
+  "value": 184.474650183613,
+  "source": "Sens!D70"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：低",
+  "value": 0.00398841307310049,
+  "source": "Sens!E70"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：內嵌 AI 使用量年增：高",
+  "value": 175.565629047981,
+  "source": "Sens!D71"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：內嵌 AI 使用量年增：高",
+  "value": -0.0444982162989845,
+  "source": "Sens!E71"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 雇主服務核心營收年增：低",
+  "value": 183.072178269123,
+  "source": "Sens!D72"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 雇主服務核心營收年增：低",
+  "value": -0.00364442726787284,
+  "source": "Sens!E72"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 雇主服務核心營收年增：高",
+  "value": 184.327741399769,
+  "source": "Sens!D73"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 雇主服務核心營收年增：高",
+  "value": 0.00318887385938615,
+  "source": "Sens!E73"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 PEO 營收：低",
+  "value": 183.584359870207,
+  "source": "Sens!D74"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 PEO 營收：低",
+  "value": -0.000856920191069754,
+  "source": "Sens!E74"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 PEO 營收：高",
+  "value": 183.977990041693,
+  "source": "Sens!D75"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 PEO 營收：高",
+  "value": 0.00128538028660863,
+  "source": "Sens!E75"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 PEO 福利代收付年增：低",
+  "value": 183.483511913001,
+  "source": "Sens!D76"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 PEO 福利代收付年增：低",
+  "value": -0.00140577706878253,
+  "source": "Sens!E76"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 PEO 福利代收付年增：高",
+  "value": 184.000111964602,
+  "source": "Sens!D77"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 PEO 福利代收付年增：高",
+  "value": 0.00140577706878675,
+  "source": "Sens!E77"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 客戶資金平均餘額年增：低",
+  "value": 183.427942853608,
+  "source": "Sens!D78"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 客戶資金平均餘額年增：低",
+  "value": -0.00170820719509213,
+  "source": "Sens!E78"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 客戶資金平均餘額年增：高",
+  "value": 184.055681023995,
+  "source": "Sens!D79"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 客戶資金平均餘額年增：高",
+  "value": 0.00170820719509623,
+  "source": "Sens!E79"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 客戶資金平均收益率：低",
+  "value": 183.439026057181,
+  "source": "Sens!D80"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 客戶資金平均收益率：低",
+  "value": -0.00164788775306601,
+  "source": "Sens!E80"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：FY2027 客戶資金平均收益率：高",
+  "value": 184.044597820421,
+  "source": "Sens!D81"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：FY2027 客戶資金平均收益率：高",
+  "value": 0.00164788775306479,
+  "source": "Sens!E81"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 核心調整後 EBIT 利益率相對近四季的變動：低",
+  "value": 182.919811571938,
+  "source": "Sens!D82"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 核心調整後 EBIT 利益率相對近四季的變動：低",
+  "value": -0.00447367073498162,
+  "source": "Sens!E82"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 核心調整後 EBIT 利益率相對近四季的變動：高",
+  "value": 185.057012525782,
+  "source": "Sens!D83"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 核心調整後 EBIT 利益率相對近四季的變動：高",
+  "value": 0.00715787317597005,
+  "source": "Sens!E83"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 客戶資金延伸策略淨額：低",
+  "value": 183.705186246717,
+  "source": "Sens!D84"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 客戶資金延伸策略淨額：低",
+  "value": -0.000199332376760841,
+  "source": "Sens!E84"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 客戶資金延伸策略淨額：高",
+  "value": 183.75750866398,
+  "source": "Sens!D85"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 客戶資金延伸策略淨額：高",
+  "value": 8.54281614688368e-05,
+  "source": "Sens!E85"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 FY2027 一次性項目：高",
+  "value": 183.637167104275,
+  "source": "Sens!D86"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 FY2027 一次性項目：高",
+  "value": -0.000569521076460133,
+  "source": "Sens!E86"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：增量核心調整後 EBIT 利益率：低",
+  "value": 182.873610569023,
+  "source": "Sens!D87"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量核心調整後 EBIT 利益率：低",
+  "value": -0.00472511596907133,
+  "source": "Sens!E87"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：增量核心調整後 EBIT 利益率：高",
+  "value": 185.526490265101,
+  "source": "Sens!D88"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：增量核心調整後 EBIT 利益率：高",
+  "value": 0.00971296792748677,
+  "source": "Sens!E88"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：一次性項目占營收：高",
+  "value": 182.711614769366,
+  "source": "Sens!D89"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：一次性項目占營收：高",
+  "value": -0.00560676505017932,
+  "source": "Sens!E89"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收：低",
+  "value": 183.225987795,
+  "source": "Sens!D90"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收：低",
+  "value": -0.00280733132191435,
+  "source": "Sens!E90"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：折舊與攤銷占營收：高",
+  "value": 184.376463463657,
+  "source": "Sens!D91"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：折舊與攤銷占營收：高",
+  "value": 0.00345403976459791,
+  "source": "Sens!E91"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：資本支出＋無形資產增加：低",
+  "value": 184.351071201446,
+  "source": "Sens!D92"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出＋無形資產增加：低",
+  "value": 0.0033158444243917,
+  "source": "Sens!E92"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：資本支出＋無形資產增加：高",
+  "value": 183.008849588012,
+  "source": "Sens!D93"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：資本支出＋無形資產增加：高",
+  "value": -0.00398908850987734,
+  "source": "Sens!E93"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：低",
+  "value": 183.010536353007,
+  "source": "Sens!D94"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：低",
+  "value": -0.00397990842736251,
+  "source": "Sens!E94"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：營運資金與其他非現金項流入 ÷ 營收增量：高",
+  "value": 184.107449731698,
+  "source": "Sens!D95"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：營運資金與其他非現金項流入 ÷ 營收增量：高",
+  "value": 0.00198995421368053,
+  "source": "Sens!E95"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 營運資金流入 ÷ Q2–Q4 營收：低",
+  "value": 183.239374944387,
+  "source": "Sens!D96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 營運資金流入 ÷ Q2–Q4 營收：低",
+  "value": -0.00273447284051731,
+  "source": "Sens!E96"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：Q2–Q4 營運資金流入 ÷ Q2–Q4 營收：高",
+  "value": 184.20728059514,
+  "source": "Sens!D97"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：Q2–Q4 營運資金流入 ÷ Q2–Q4 營收：高",
+  "value": 0.00253327564057071,
+  "source": "Sens!E97"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：公司自有現金與投資收益率：低",
+  "value": 183.741811938801,
+  "source": "Sens!D98"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司自有現金與投資收益率：低",
+  "value": 0.0,
+  "source": "Sens!E98"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：公司自有現金與投資收益率：高",
+  "value": 183.741811938801,
+  "source": "Sens!D99"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：公司自有現金與投資收益率：高",
+  "value": 0.0,
+  "source": "Sens!E99"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每股股利年增：低",
+  "value": 183.741811938801,
+  "source": "Sens!D100"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每股股利年增：低",
+  "value": 0.0,
+  "source": "Sens!E100"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：每股股利年增：高",
+  "value": 183.741811938801,
+  "source": "Sens!D101"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：每股股利年增：高",
+  "value": 0.0,
+  "source": "Sens!E101"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：回購占：低",
+  "value": 183.741811938801,
+  "source": "Sens!D102"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：回購占：低",
+  "value": 0.0,
+  "source": "Sens!E102"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：回購占：高",
+  "value": 183.741811938801,
+  "source": "Sens!D103"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：回購占：高",
+  "value": 0.0,
+  "source": "Sens!E103"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格與 AI 計價售價聯動（價格 2 倍）",
+  "value": 182.845672903585,
+  "source": "Sens!D104"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格與 AI 計價售價聯動（價格 2 倍）",
+  "value": -0.00487716446115472,
+  "source": "Sens!E104"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：token 價格與 AI 計價售價聯動（價格 0.5 倍）",
+  "value": 184.189881456409,
+  "source": "Sens!D105"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：token 價格與 AI 計價售價聯動（價格 0.5 倍）",
+  "value": 0.00243858223057658,
+  "source": "Sens!E105"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：同業 P/S＝資料庫最近一季中位（對照案）",
+  "value": 209.544809788119,
+  "source": "Sens!D106"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：同業 P/S＝資料庫最近一季中位（對照案）",
+  "value": 0.14043073580831,
+  "source": "Sens!E106"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only",
+  "value": 183.00972631894,
+  "source": "Sens!D107"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取 P/S 單讀數：relmult_hist 的 ps_only",
+  "value": -0.00398431697247514,
+  "source": "Sens!E107"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取 PSG 單讀數：歷史相對倍數的 psg_only",
+  "value": 184.480210991283,
+  "source": "Sens!D108"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取 PSG 單讀數：歷史相對倍數的 psg_only",
+  "value": 0.00401867732058636,
+  "source": "Sens!E108"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數取前瞻 PSG 版：rel_fwd（成長比＝ADP 賣方共識 FY2027／FY2028 平",
+  "value": 204.581238815642,
+  "source": "Sens!D109"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數取前瞻 PSG 版：rel_fwd（成長比＝ADP 賣方共識 FY2027／FY2028 平",
+  "value": 0.113416900905396,
+  "source": "Sens!E109"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
+  "value": 263.891456191598,
+  "source": "Sens!D110"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：相對倍數＝現行相對值（溢價維持現價水準；診斷案）",
+  "value": 0.436207977961447,
+  "source": "Sens!E110"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：白領職務減少率加倍（三情境同動）",
+  "value": 181.9241807895,
+  "source": "Sens!D111"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：白領職務減少率加倍（三情境同動）",
+  "value": -0.00989231101033494,
+  "source": "Sens!E111"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：白領職務不因 AI 減少（三情境同動）",
+  "value": 185.5948264651,
+  "source": "Sens!D112"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：白領職務不因 AI 減少（三情境同動）",
+  "value": 0.010084882187382,
+  "source": "Sens!E112"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：白領職務每年減少 5%（三情境同動；壓力案）",
+  "value": 177.017347909669,
+  "source": "Sens!D113"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：白領職務每年減少 5%（三情境同動；壓力案）",
+  "value": -0.0365973534176958,
+  "source": "Sens!E113"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：再投資利率再降 100bp（三情境同動）",
+  "value": 178.701941645388,
+  "source": "Sens!D114"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：再投資利率再降 100bp（三情境同動）",
+  "value": -0.0274290878065998,
+  "source": "Sens!E114"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：再投資利率維持 5%（三情境同動）",
+  "value": 187.799100445497,
+  "source": "Sens!D115"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：再投資利率維持 5%（三情境同動）",
+  "value": 0.0220814656385737,
+  "source": "Sens!E115"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 再投資利率＝5.0%（只動 B；約等於 10 年期公債）",
+  "value": 185.634456534718,
+  "source": "Sens!D116"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 再投資利率＝5.0%（只動 B；約等於 10 年期公債）",
+  "value": 0.0103005656466872,
+  "source": "Sens!E116"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：情境 B 再投資利率＝5.3%（只動 B；公司揭露的新買入混合殖利率）",
+  "value": 186.391514373085,
+  "source": "Sens!D117"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境 B 再投資利率＝5.3%（只動 B；公司揭露的新買入混合殖利率）",
+  "value": 0.0144207919053634,
+  "source": "Sens!E117"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：模型組合偏便宜（三列同動）",
+  "value": 183.739502183198,
+  "source": "Sens!D118"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合偏便宜（三列同動）",
+  "value": -1.25706586798779e-05,
+  "source": "Sens!E118"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：模型組合偏貴（三列同動）",
+  "value": 183.743379346443,
+  "source": "Sens!D119"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：模型組合偏貴（三列同動）",
+  "value": 8.53048974192028e-06,
+  "source": "Sens!E119"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖1",
+  "label": "敏感度：情境權重偏 C（A／B／C＝10%／40%／50%）",
+  "value": 181.30728175453,
+  "source": "Sens!D120"
+ },
+ {
+  "page": "ADP",
+  "fig": "圖3",
+  "label": "敏感度相對基準：情境權重偏 C（A／B／C＝10%／40%／50%）",
+  "value": -0.0132497342797619,
+  "source": "Sens!E120"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "最新收盤 ÷ FY2027 每股盈餘（基準）",
+  "value": 25.017081480009743,
+  "source": "本頁計算：最新收盤 ÷ PL 該列 FY2027"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "AI 淨效果（US$M）（Thesis!L48）",
+  "value": 10.82494594631,
+  "source": "Thesis!L48"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "AI 淨效果（US$M）（Thesis!L91）",
+  "value": -296.728926099961,
+  "source": "Thesis!L91"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "AI 淨效果（US$M）（Thesis!L134）",
+  "value": -711.664038887583,
+  "source": "Thesis!L134"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "客戶資金利息（PL!L8）",
+  "value": 2656.18181800298,
+  "source": "PL!L8"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "客戶資金利息（PL!L51）",
+  "value": 2258.16288002153,
+  "source": "PL!L51"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "客戶資金利息（PL!L94）",
+  "value": 1743.35315124732,
+  "source": "PL!L94"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "每客戶受薪人數年增（Thesis!G60）",
+  "value": 0.006,
+  "source": "Thesis!G60"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "AI 侵蝕合計（Thesis!L90）",
+  "value": 439.489396022496,
+  "source": "Thesis!L90"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "AI 計價營收（Thesis!L83）",
+  "value": 144.80427,
+  "source": "Thesis!L83"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "FY2027 客戶資金策略淨效果占調整後 EBIT（Recon!B17）",
+  "value": 0.253523872124148,
+  "source": "Recon!B17"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "現行相對倍數（Val!B26）",
+  "value": 1.2747529615718,
+  "source": "Val!B26"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "ADP 對同業 P/S 相對值（Recon!D48）",
+  "value": 1.02900378310214,
+  "source": "Recon!D48"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "ADP 對同業 P/S 相對值（Recon!B48）",
+  "value": 0.652789120874131,
+  "source": "Recon!B48"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "ps_peer（In!E52）",
+  "value": 4.32625,
+  "source": "In!E52"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "adp_ps_min（In!E71）",
+  "value": 3.79,
+  "source": "In!E71"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "adp_ps_med（In!E72）",
+  "value": 5.365,
+  "source": "In!E72"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "rel_mult（In!E69）",
+  "value": 0.658418708477722,
+  "source": "In!E69"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "ps_impl（In!E70）",
+  "value": 2.84848393755174,
+  "source": "In!E70"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "現價所需 EV 為模型的倍數（RevDCF!B12）",
+  "value": 1.56689949641709,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "現價隱含的營收倍數（RevDCF!B32）",
+  "value": 1.64311641014714,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價（美元）",
+  "value": 311.019989,
+  "source": "RevDCF!B6"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：支持現價所需的評價日每股價值（美元）",
+  "value": 279.621826060457,
+  "source": "RevDCF!B7"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：評價股數（百萬股）",
+  "value": 396.396768168132,
+  "source": "RevDCF!B8"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：淨現金（US$M；含策略性投資）",
+  "value": -1470.8,
+  "source": "RevDCF!B9"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：支持現價所需的企業價值 EV（US$M）",
+  "value": 112311.988159637,
+  "source": "RevDCF!B10"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型企業價值 EV（情境 B）",
+  "value": 71677.850695882,
+  "source": "RevDCF!B11"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價所需 EV 為模型的倍數",
+  "value": 1.56689949641709,
+  "source": "RevDCF!B12"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型：情境 B 評價日每股價值（美元）",
+  "value": 177.113075417667,
+  "source": "RevDCF!B13"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：營收（US$M；FY2027 欄為 Q2–Q4 三季）",
+  "value": 17805.1634,
+  "source": "RevDCF!B16"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：營業利益 EBIT（US$M；財報口徑）",
+  "value": 4975.12481727895,
+  "source": "RevDCF!B17"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：營業利益率",
+  "value": 0.279420340353571,
+  "source": "RevDCF!B18"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：折現因子",
+  "value": 0.968656811967659,
+  "source": "RevDCF!B19"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：終值係數（只在 FY2033：(1＋g)(1 − g ÷ RONIC) ÷ (WACC − g) ×",
+  "value": 0.0,
+  "source": "RevDCF!B20"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：每 1 美元營業利益對 EV 的貢獻（Q2–Q4 FY2027 與 FY2028 為錨點不動，記 0",
+  "value": 0.0,
+  "source": "RevDCF!B21"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：營收 × 貢獻係數合計（US$M）",
+  "value": 228311.742653103,
+  "source": "RevDCF!B24"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：與 FY2029 起營業利益無關的 EV（US$M）",
+  "value": 8494.67448916964,
+  "source": "RevDCF!B25"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型：基準的等效營業利益率（FY2029–FY2033，以同一係數加權）",
+  "value": 0.276740808302239,
+  "source": "RevDCF!B26"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營業利益率（GAAP，SBC 費用化）",
+  "value": 0.454717363478792,
+  "source": "RevDCF!B27"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：FY2029–FY2033 營業利益 × 貢獻係數合計（US$M；調整一倍所改變的 EV）",
+  "value": 63183.1762067124,
+  "source": "RevDCF!B31"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的營收倍數（模型＝1）",
+  "value": 1.64311641014714,
+  "source": "RevDCF!B32"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 FY2029 營收（US$M）",
+  "value": 42097.5388995792,
+  "source": "RevDCF!B33"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型：FY2029 營收（情境 B；US$M）",
+  "value": 25620.5455922685,
+  "source": "RevDCF!B34"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 FY2029 營收年增率",
+  "value": 0.721697072156771,
+  "source": "RevDCF!B35"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型：FY2029 營收年增率（情境 B）",
+  "value": 0.0478241599465243,
+  "source": "RevDCF!B36"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：現價隱含的 WACC",
+  "value": 0.0573151767223544,
+  "source": "RevDCF!B80"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：模型 WACC",
+  "value": 0.0888836764416257,
+  "source": "RevDCF!B81"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：核對：以模型 WACC 代入同一公式的 EV − 情境 B EV（應為 0）",
+  "value": 0.0,
+  "source": "RevDCF!B82"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：核對：隱含 WACC 下的評價日每股價值 − 支持現價所需值（美元；在區間內有解時應接近 0）",
+  "value": -1.64726543516736e-09,
+  "source": "RevDCF!B83"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：情境 B 每股價值（目標時點；Comparable 主腿 P/S，美元）",
+  "value": 311.019989,
+  "source": "RevDCF!B88"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：隱含 P/S（現價 ÷ 目標時點每股 TTM 營收；倍）",
+  "value": 5.17207163201621,
+  "source": "RevDCF!B89"
+ },
+ {
+  "page": "ADP",
+  "fig": "表4",
+  "label": "RevDCF：加權（DCF 不變）：支持現價所需的 Comparable 每股價值（情境加權；美元）",
+  "value": 425.801177816531,
+  "source": "RevDCF!B90"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2024A",
+  "value": 19202.6,
+  "source": "PL!C53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2025A",
+  "value": 20560.9,
+  "source": "PL!D53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2026A",
+  "value": 21947.4,
+  "source": "PL!E53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2027",
+  "value": 23295.8634,
+  "source": "PL!F53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2028",
+  "value": 24451.18806344,
+  "source": "PL!G53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2029",
+  "value": 25620.5455922685,
+  "source": "PL!H53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2030",
+  "value": 26806.9591942614,
+  "source": "PL!I53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營收 FY2031",
+  "value": 28012.7718404676,
+  "source": "PL!J53"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2024A",
+  "value": 0.454412423317676,
+  "source": "PL!C70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2025A",
+  "value": 0.460271680714366,
+  "source": "PL!D70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2026A",
+  "value": 0.464164320147261,
+  "source": "PL!E70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2027",
+  "value": 0.465323981795655,
+  "source": "PL!F70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2028",
+  "value": 0.463878831856854,
+  "source": "PL!G70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2029",
+  "value": 0.462192604056859,
+  "source": "PL!H70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2030",
+  "value": 0.460288597589451,
+  "source": "PL!I70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "毛利率 FY2031",
+  "value": 0.458182905299622,
+  "source": "PL!J70"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2024A",
+  "value": 4846.7,
+  "source": "PL!C72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2025A",
+  "value": 5328.1,
+  "source": "PL!D72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2026A",
+  "value": 5770.0,
+  "source": "PL!E72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2027",
+  "value": 6445.12481727895,
+  "source": "PL!F72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2028",
+  "value": 6780.88099764066,
+  "source": "PL!G72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2029",
+  "value": 7117.05791609855,
+  "source": "PL!H72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2030",
+  "value": 7448.04836504262,
+  "source": "PL!I72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益 FY2031",
+  "value": 7775.9805929933,
+  "source": "PL!J72"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2024A",
+  "value": 0.252398112755564,
+  "source": "PL!C73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2025A",
+  "value": 0.259137489117694,
+  "source": "PL!D73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2026A",
+  "value": 0.262901300381822,
+  "source": "PL!E73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2027",
+  "value": 0.276663916962998,
+  "source": "PL!F73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2028",
+  "value": 0.277323170557082,
+  "source": "PL!G73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2029",
+  "value": 0.277787133395249,
+  "source": "PL!H73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2030",
+  "value": 0.27784010529016,
+  "source": "PL!I73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "營業利益率 FY2031",
+  "value": 0.277586974872655,
+  "source": "PL!J73"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2024A",
+  "value": 3752.0,
+  "source": "PL!C77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2025A",
+  "value": 4079.7,
+  "source": "PL!D77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2026A",
+  "value": 4413.5,
+  "source": "PL!E77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2027",
+  "value": 4918.11050390479,
+  "source": "PL!F77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2028",
+  "value": 5193.06918522246,
+  "source": "PL!G77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2029",
+  "value": 5462.47334659711,
+  "source": "PL!H77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2030",
+  "value": 5728.02836453587,
+  "source": "PL!I77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "稅後淨利（歸屬母公司） FY2031",
+  "value": 5991.26479051644,
+  "source": "PL!J77"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2024A",
+  "value": 9.1,
+  "source": "PL!C79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2025A",
+  "value": 9.98,
+  "source": "PL!D79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2026A",
+  "value": 10.94,
+  "source": "PL!E79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2027",
+  "value": 12.4323050731767,
+  "source": "PL!F79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2028",
+  "value": 13.2269156462955,
+  "source": "PL!G79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2029",
+  "value": 14.0776498470389,
+  "source": "PL!H79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2030",
+  "value": 14.9240387963182,
+  "source": "PL!I79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表5",
+  "label": "EPS（GAAP 稀釋，US$） FY2031",
+  "value": 15.7667846548227,
+  "source": "PL!J79"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（約 +6%） 模型",
+  "value": 23295.8634,
+  "source": "Recon!B5"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（約 +6%） 對照",
+  "value": 23264.244,
+  "source": "Recon!C5"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 指引（約 +6%） 說明",
+  "value": "高於對照 0.1%；指引只給年增約 6%（FY2026 × 1.06）",
+  "source": "Recon!E5"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBIT 利益率：模型 vs 指引（FY2026 26.8% ＋ 70–90bp 中點） 模型",
+  "value": 0.276663916962998,
+  "source": "Recon!B6"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBIT 利益率：模型 vs 指引（FY2026 26.8% ＋ 70–90bp 中點） 對照",
+  "value": 0.27566724076656,
+  "source": "Recon!C6"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EBIT 利益率：模型 vs 指引（FY2026 26.8% ＋ 70–90bp 中點） 說明",
+  "value": "高於對照 0.10 個百分點；模型基準：Q2–Q4 核心利益率持平於近四季，落在指引上緣附近",
+  "source": "Recon!E6"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 客戶資金利息（US$M）：模型 vs 指引中點 模型",
+  "value": 1625.393,
+  "source": "Recon!B7"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 客戶資金利息（US$M）：模型 vs 指引中點 對照",
+  "value": 1600.0,
+  "source": "Recon!C7"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 客戶資金利息（US$M）：模型 vs 指引中點 說明",
+  "value": "高於對照 1.6%；指引 15.9–16.1 億；模型＝FY2026 平均餘額 ×（1＋餘額年增假設）× 收益率假設",
+  "source": "Recon!E7"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（US$）：模型 vs 指引中點（+10–12%） 模型",
+  "value": 12.4223050731767,
+  "source": "Recon!B8"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（US$）：模型 vs 指引中點（+10–12%） 對照",
+  "value": 12.3432,
+  "source": "Recon!C8"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 調整後 EPS（US$）：模型 vs 指引中點（+10–12%） 說明",
+  "value": "高於對照 0.6%；FY2026 調整後 EPS 11.12",
+  "source": "Recon!E8"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 模型",
+  "value": 23295.8634,
+  "source": "Recon!B9"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 對照",
+  "value": 23280.0,
+  "source": "Recon!C9"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 營收（US$M）：模型 vs 賣方共識 說明",
+  "value": "高於對照 0.1%；StockAnalysis 共識 23.28B",
+  "source": "Recon!E9"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 EPS（US$）：模型調整後 vs 賣方共識 模型",
+  "value": 12.4223050731767,
+  "source": "Recon!B10"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 EPS（US$）：模型調整後 vs 賣方共識 對照",
+  "value": 12.37,
+  "source": "Recon!C10"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 EPS（US$）：模型調整後 vs 賣方共識 說明",
+  "value": "高於對照 0.4%；共識口徑應為調整後 EPS（未核）",
+  "source": "Recon!E10"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型）對近四季實績（營業現金流 − 資本支出 − 無形資產增加）÷ 營收 模型",
+  "value": 0.219817698698441,
+  "source": "Recon!B11"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型）對近四季實績（營業現金流 − 資本支出 − 無形資產增加）÷ 營收 對照",
+  "value": 0.213619968647391,
+  "source": "Recon!C11"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2027 自由現金流率（模型）對近四季實績（營業現金流 − 資本支出 − 無形資產增加）÷ 營收 說明",
+  "value": "高於對照 0.62 個百分點；公司未提供 FY2027 自由現金流指引（未找到）",
+  "source": "Recon!E11"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 模型",
+  "value": 183.741811938801,
+  "source": "Recon!B12"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 對照",
+  "value": 314.06,
+  "source": "Recon!C12"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "目標價（US$）：模型加權 vs 賣方平均 說明",
+  "value": "低於對照 41.5%；StockAnalysis 20 位（2026-12-19 頁面）；只作對照",
+  "source": "Recon!E12"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2033 客戶資金利息（US$M；情境 A／B／C） 模型",
+  "value": 2656.18181800298,
+  "source": "Recon!B18"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2033 客戶資金利息（US$M；情境 A／B／C） 對照",
+  "value": 2258.16288002153,
+  "source": "Recon!C18"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2033 客戶資金收益率（情境 A／B／C） 模型",
+  "value": 0.0486470365,
+  "source": "Recon!B19"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "FY2033 客戶資金收益率（情境 A／B／C） 對照",
+  "value": 0.042029404,
+  "source": "Recon!C19"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "模型 FY2028 調整後 EBIT 利益率（情境 B）／FY2027 指引 模型",
+  "value": 0.277323170557082,
+  "source": "Recon!B20"
+ },
+ {
+  "page": "ADP",
+  "fig": "表8",
+  "label": "模型 FY2028 調整後 EBIT 利益率（情境 B）／FY2027 指引 對照",
+  "value": 0.27566724076656,
+  "source": "Recon!C20"
+ },
+ {
+  "page": "ADP",
+  "fig": "表 9",
+  "label": "核對格數",
+  "value": 129.0,
+  "source": "本頁計算：各頁以「檢查／核對」開頭的列，數值格計數"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "WACC（含敏感度調整）（Val!B59）",
+  "value": 0.0888836764416257,
+  "source": "Val!B59"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "調整後 EBIT 利益率（PL!F84）",
+  "value": 0.276663916962998,
+  "source": "PL!F84"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "調整後 EBIT 利益率（PL!L84）",
+  "value": 0.27642851049468,
+  "source": "PL!L84"
+ },
+ {
+  "page": "ADP",
+  "fig": "命題",
+  "label": "現價隱含 P/E（Val!B35）",
+  "value": 22.8302583724217,
+  "source": "Val!B35"
+ }
+]
