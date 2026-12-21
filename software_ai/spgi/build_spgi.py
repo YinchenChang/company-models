@@ -30,6 +30,8 @@ PXC = PX.close("SPGI"); MP_SH = PX.rf("US")
 PXD = datetime.date.fromisoformat(PXC["date"])
 PXS = PXD.isoformat(); PXF = "closes_%s.csv" % PX.DATE
 PPDATE = PX.DATE
+# MSCI、ICE、LSEG 收盤：2026-12-18 的同業檔取自本批收盤檔；2026-12-21 起每週換價檔已有這三列（之後各日只讀 data/px）
+PP_XTRA = " 與 markets/invest_map/data/closes_extra_20261221_b2.csv" if PPDATE == "20261218" else ""
 PPF = "peer_ps_%s_spgi.json" % PPDATE
 _PPJ = json.load(open(os.path.join(RHD, "out", PPF), encoding="utf-8"))
 PP = _PPJ["companies"]["spgi"]["groups"]["all"]
@@ -859,7 +861,7 @@ for k, lab, spec in rec_rows:
             if v is not None: Rc.cell(r, j, v)
     r += 1
 Rc.cell(r + 1, 1, "3. 同業日期與口徑").font = BOLD
-Rc.cell(r + 2, 1, "同業 P／S 價格日 " + PPD + "（收盤價讀 data/px/" + PXF + " 與 markets/invest_map/data/closes_extra_20261221_b2.csv；股數與 TTM 營收見 peer_ps.d/" + PPDATE + "/spgi.csv；逾期 " + str(PP["n_stale"]) + " 家）；家數 6，少於 8 不做迴歸；LSEG 只有半年資料；SPGI 歷史 P/S 以含 Mobility 營收計；未取得 NTM 口徑倍數，以 TTM 代理。收盤檔沒有 CME、Nasdaq、Morningstar，未列入。")
+Rc.cell(r + 2, 1, "同業 P／S 價格日 " + PPD + "（收盤價讀 data/px/" + PXF + PP_XTRA + "；股數與 TTM 營收見 peer_ps.d/" + PPDATE + "/spgi.csv；逾期 " + str(PP["n_stale"]) + " 家）；家數 6，少於 8 不做迴歸；LSEG 只有半年資料；SPGI 歷史 P/S 以含 Mobility 營收計；未取得 NTM 口徑倍數，以 TTM 代理。收盤檔沒有 CME、Nasdaq、Morningstar，未列入。")
 Rc.cell(r + 3, 1, "4. 最新已公布季為 Q3 2026（截至 2026-09-30，2026-10-27 公布）；Q4／FY2026 預計 2027-02 公布。")
 Rc.cell(r + 4, 1, "5. 分部重編：2026-07-06 起 451 Research 與 Maritime & Trade 由 MI 移到 Energy、費用分攤改依用量；新口徑只有 FY2025 與各季，FY2024 的 Energy／MI 為舊口徑。Mobility 2026-07-01 分拆，所有期間改列終止營業。")
 Rc.cell(r + 5, 1, "6. 未找到清單：見 README「未找到／未查」與 research_spgi.md；另 AI 產品營收或占 ACV 比例的書面揭露、token 量與推論成本、MI 席位或使用者數、Capital IQ 營收（分析師引用約占營收 6%，非公司揭露）、FY2024 新口徑分部、持續經營口徑的 FY2025 資本支出與股票薪酬、FY2027 共識皆未找到。")
@@ -912,7 +914,7 @@ So["A1"] = "來源與版本"
 src_rows = [("Tokenomics 快照", f"{TK['source']['version']}（{TK['source']['file']}；commit {TK['source']['commit'][:7]}）；名稱：IF_PriceFresh／Cached／Out_Luna／Terra／Sol、IF_TaskTokFresh／Cached／Dec、IF_FullCostDefault_Sol（data/tokenomics_snapshot_v22.5.json；tk_names.txt）"),
             ("研究包", "software_ai/spgi/data/research_spgi.md、facts_spgi.csv"),
             ("公司申報", "S&P Global Q3 2026 業績新聞稿（2026-10-27）與 10-Q（2026-10-28）；2026-07-06 重編新聞稿與備考財務報表（8-K/A）；2026-07-01 分拆完成新聞稿；FY2025 Form 10-K（2026-02-11）；2026-11-16 發債新聞稿；2026-09-29 股利新聞稿"),
-            ("同業倍數", "software_ai/data/relmult_hist/out/" + PPF + "（來源檔 peer_ps.d/" + PPDATE + "/spgi.csv；價格＝" + PXF + " 與 closes_extra_20261221_b2.csv）；歷史相對倍數 out/spgi.json（方法 " + RM_METHOD + "；本版新建 raw/MSCI.txt、ICE.txt、LSEG.txt）"),
+            ("同業倍數", "software_ai/data/relmult_hist/out/" + PPF + "（來源檔 peer_ps.d/" + PPDATE + "/spgi.csv；價格＝" + PXF + PP_XTRA.replace("markets/invest_map/data/", "") + "）；歷史相對倍數 out/spgi.json（方法 " + RM_METHOD + "；本版新建 raw/MSCI.txt、ICE.txt、LSEG.txt）"),
             ("市場資料", "現價：software_ai/data/px/" + PXF + "（SPGI，" + PXS + "）；無風險利率：美國財政部殖利率曲線 2026-12-18 10 年期 4.98%（in.csv rf 列；共用檔 market_params 的 US 列為 " + MP_SH["date"] + " 讀數，未改）"),
             ("本版事前驗證", "未做（工作單 G11：本版未做先驗）")]
 for i, (a, b2) in enumerate(src_rows, 3):

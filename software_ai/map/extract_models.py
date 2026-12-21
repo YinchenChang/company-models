@@ -47,6 +47,8 @@ MODELS = [
     ("teleperformance", "TEP"), ("tcs", "TCS"), ("omnicom", "OMC"), ("meituan", "3690"),
     # 2026-12-21 新增（個股模型 v0.1；阿里巴巴整家公司模型掛 BABA-EC 列）
     ("alibaba", "BABA-EC"), ("pdd", "PDD"),
+    # 2026-12-21 新增（個股模型 v0.1；三家都掛地圖既有列，地位值不變）
+    ("netflix", "NFLX"), ("spgi", "SPGI"), ("veeva", "VEEV"),
 ]
 
 NAME_RE = re.compile(r"^(\d{8})_(.+)_v(\d+(?:\.\d+)*)\.(xlsx|html)$")

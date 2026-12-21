@@ -862,11 +862,17 @@ def make(key, out_html, out_json):
             y_ = []
             for cc, y in zip(COLS[:len(Y7)], Y7):
                 v = raw("PL", f"{cc}{j}")
-                y_.append(N("圖6", f"{nm} {y}", "PL", f"{cc}{j}") if isinstance(v, float) else 0.0)
+                y_.append(N("圖6", f"{nm} {y}", "PL", f"{cc}{j}") if isinstance(v, float) else None)
             sser.append({"name": short(nm, 16), "y": y_})
-        big = max(sser, key=lambda x: x["y"][len(Y7) - 1])
+        # 設定 seg_skip_empty=True 時：開頭幾年所有分部都是空白（模型未收該年分部實績）就不畫那幾年，不把空白畫成 0。
+        # 預設關閉：2026-12-21 試產全部 pai 頁，另有約 50 頁的開頭年度同樣是空白，一律打開會改到那些頁；其餘空白照舊以 0 計（堆疊圖本來就不畫 0）
+        k0 = next((i for i in range(len(Y7)) if any(x["y"][i] is not None for x in sser)), 0) if c.get("seg_skip_empty") else 0
+        for x in sser:
+            x["y"] = [0.0 if v is None else v for v in x["y"][k0:]]
+        big = max(sser, key=lambda x: x["y"][len(Y7) - k0 - 1])
         c6 = card("c6", "圖 6", "營收由哪幾塊組成？", f"{Y7[-1]} 最大的一塊是「{esc(big['name'])}」{fmt(big['y'][-1], 1)} {MU}（占 {pct(big['y'][-1] / rev[len(Y7) - 1], 0)}）。" + (T(c["seg_note"]) if c.get("seg_note") else ""),
-                  bar_chart(Y7, sser, MU, stacked=True, split=max(na - 1, 0)), "基準情境的分部營收（模型 PL 頁）；未揭露的年度為 0。", f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
+                  bar_chart(Y7[k0:], sser, MU, stacked=True, split=max(na - 1 - k0, 0)),
+                  "基準情境的分部營收（模型 PL 頁）；未揭露的年度為 0。" if not k0 else f"基準情境的分部營收（模型 PL 頁）；{'、'.join(Y7[:k0])} 模型未收分部實績，不畫。", f"PL 第 {segs[0][0]}–{segs[-1][0]} 列（情境 B）。")
     else:
         c6 = ""
     if len(SCS) < 3 and len(rev_alt) == 2:

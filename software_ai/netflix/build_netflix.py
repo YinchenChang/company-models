@@ -107,7 +107,7 @@ Qr = QROW
 
 sec("A. 日期、現價、股數與資產負債（DCF 規格 v1.1.4 第 3a 節取數規則）")
 inp("data_date", "資料截止日（最新財報＝Q3'26，2026-10-20 發布；Q4'26 預計 2027-01-21 公布）", "日期", None, DATADATE, None, "Derived", "最新季度實績 Q3'26；2026-12-21 前無新季度實績（G14 第 5 點）")
-inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"{FN.CLOSES_EXTRA} 價格日（Yahoo Finance 日線收盤）")
+inp("px_date", "股價基準日（現價日）", "日期", None, PXDATE, None, "Verified", f"{FN.PXFILE} 價格日（Yahoo Finance 日線收盤）")
 inp("val_date", "評價日（資產負債表日；DCF 價值日）", "日期", None, VALDATE, None, "Derived", "Q3'26 資產負債表日")
 inp("tp_date", "目標時點＝EDATE(股價基準日, 12)", "日期", None, "=EDATE(@px_date@,12)", None, "Derived", "原則第 10 節第 26 條")
 inp("fye26", "FY2026 會計年度結束日", "日期", None, FYE26, None, "Verified", "會計年度＝曆年")
@@ -1237,7 +1237,7 @@ MAP = [("Seg→Q→PL", "Q3'26 地區營收 x 上年同期季節性（h_q4）", 
 for i_, rowv in enumerate(MAP):
     for j, v in enumerate(rowv):
         put(RD, f"{L(j+1)}{20+i_}", v)
-put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（NFLX，{FN.CLOSES_EXTRA}，Yahoo Finance，單一來源）；美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，software_ai/data/market_params_{FN.PX.DATE}.json，CBOE ^TNX）；同業 P/S {PXD}（peer_ps.d/{FN.PX.DATE}/netflix.csv）；β StockAnalysis 5 年 {sg('beta_ss')[1]}（{sg('beta_ss')[3]}）。")
+put(RD, "A29", f"市場資料日期：現價 {PXD} 收盤（NFLX，{FN.PXFILE}，Yahoo Finance，單一來源）；美國 10 年期公債 {RF['value']:.2%}（{RF['date']}，software_ai/data/market_params_{FN.PX.DATE}.json，CBOE ^TNX）；同業 P/S {PXD}（peer_ps.d/{FN.PX.DATE}/netflix.csv）；β StockAnalysis 5 年 {sg('beta_ss')[1]}（{sg('beta_ss')[3]}）。")
 put(RD, "A30", FX("合理性關卡診斷（G3 第 3 條）：DCF 目標價 ", T0(Vv("tpdcf"), "0.00"), " 美元為現價的 ", T0(f"{Vv('tpdcf')}/{Vv('px')}", "0.00"), " 倍（界線 0.25 至 4 倍：",
                   e(f'IF(OR({Vv("tpdcf")}/{Vv("px")}<0.25,{Vv("tpdcf")}/{Vv("px")}>4),"觸發","未觸發")'), "）；DCF 企業價值為負：", e(f'IF({Vv("ev","C")}<0,"是","否")'), "；現價隱含企業價值為負：", e(f'IF(RevDCF!B{RVR["evr"]}<0,"是","否")'),
                   "；評等 ", e(Vv("val_rating")), "（強力評等：", e(f'IF(OR({Vv("val_rating")}="強力買進",{Vv("val_rating")}="強力放空"),"是","否")'), "）；終值自洽檢查：", e(Vv("tvck")), "；永續價值占 EV（情境 B）", T0(Vv("tvsh", "C"), "0.0%"),
@@ -1290,7 +1290,7 @@ SO = S["Sources"]
 put(SO, "A1", "Sources — 來源與版本", BOLD)
 for i_, (a, b_) in enumerate([("事實總帳", "facts_netflix.py → data/facts_netflix.csv、data/research_netflix.md"),
                               ("官方資料", "Netflix 股東信（SEC EDGAR 8-K 附件 99.1，Q4'24–Q3'26）、10-Q（Q3'26）、10-K（FY2025）、8-K（2026-02-27 Item 1.02）；URL 見 facts_netflix.csv 出處欄"),
-                              ("現價", f"{FN.CLOSES_EXTRA}（NFLX、DIS、SPOT）、software_ai/data/px/closes_{FN.PX.DATE}.csv（GOOGL、META、TTWO）"),
+                              ("現價", f"software_ai/data/px/closes_{FN.PX.DATE}.csv（NFLX 與同業 DIS、SPOT、GOOGL、META、TTWO；每週換價）"),
                               ("利率與 β", f"software_ai/data/market_params_{FN.PX.DATE}.json（US）、StockAnalysis 統計頁"), ("同業與歷史倍數", f"StockAnalysis ratios 頁（data/relmult_hist/raw、peer_ps.d/{FN.PX.DATE}/netflix.csv、out/netflix.json）"),
                               ("市場反應", "BNN Bloomberg 2026-07-17、bdnews24（路透轉載）2026-10-21；StockAnalysis 預估頁 2026-12-11")]):
     put(SO, f"A{3+i_}", a); put(SO, f"B{3+i_}", b_)

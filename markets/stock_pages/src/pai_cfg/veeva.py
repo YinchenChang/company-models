@@ -45,8 +45,6 @@ C = dict(
     mu='百萬美元',
     gaap="美國 GAAP（另列 Non-GAAP）",
     fy="會計年度到 1 月底（FY2027＝2026 年 2 月至 2027 年 1 月）。",
-    px_src="Yahoo Finance 收盤（markets/invest_map/data/closes_extra_20261221_b2.csv，寫入模型 In 頁現價；尚未接上 AI 軟體地圖每週換價）",
-    px_foot="markets/invest_map/data/closes_extra_20261221_b2.csv，已寫入模型",
     lede=lambda K: ("CRM 席位的侵蝕與 Salesforce 競爭流失在模型裡是真的、但金額不大；R&D 與品質訂閱照常成長。"
                     "評等由估值決定：股票薪酬費用化後的現金流折現與回到歷史溢價的同業比較都低於現價，合為{rate}。").format(**K.V),
     thesis=_thesis,

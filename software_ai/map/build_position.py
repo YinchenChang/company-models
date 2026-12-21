@@ -175,8 +175,8 @@ add("CANVA", "Canva", "未上市", PV, "PRD", 2, 2, "大眾設計平台（澳洲
 # VRT
 add("TRI", "Thomson Reuters", "美／加", US, "VRT", 1, 1, "法律與稅務資訊龍頭（Westlaw）", ai="分歧")
 add("RELX", "RELX（LexisNexis）", "歐（英）", US, "VRT", 1, 1, "法律、科學與風險資訊龍頭", ai="分歧")
-add("SPGI", "S&P Global", "美", US, "VRT", 1, 1, "金融資料與評等", ai="分歧")
-add("VEEV", "Veeva", "美", US, "VRT", 1, 1, "生技醫藥垂直雲龍頭", ai="分歧")
+add("SPGI", "S&P Global", "美", US, "VRT", 1, 1, "金融資料與評等；個股模型在本圖（software_ai/spgi）", ai="分歧")
+add("VEEV", "Veeva", "美", US, "VRT", 1, 1, "生技醫藥垂直雲龍頭；個股模型在本圖（software_ai/veeva）", ai="分歧")
 # ITS
 add("ACN", "Accenture", "美", US, "ITS", 1, 1, "全球 IT 服務龍頭；印度廠的對照指標", ai="侵蝕")
 add("TCS", "Tata Consultancy Services", "印", IN, "ITS", 1, 2, "印度 IT 服務龍頭；AI 年化營收約 26 億美元（Q1 FY27，公司揭露）", "[Interested-party：公司揭露]", "侵蝕")
@@ -219,7 +219,7 @@ add("3659", "Nexon", "日", A, "GAM", 2, 3, "線上遊戲（韓系、東京掛�
 add("9697", "Capcom", "日", A, "GAM", 2, 3, "IP 與主機遊戲", ai="受益")
 add("7832", "萬代南夢宮", "日", A, "GAM", 2, 3, "IP 授權與遊戲", ai="受益")
 # CNT
-add("NFLX", "Netflix", "美", US, "CNT", 1, 1, "全球串流影音龍頭", ai="分歧")
+add("NFLX", "Netflix", "美", US, "CNT", 1, 1, "全球串流影音龍頭；個股模型在本圖（software_ai/netflix）", ai="分歧")
 add("SPOT", "Spotify", "美", US, "CNT", 2, 1, "音樂串流龍頭；AI 音樂供給衝擊", ai="分歧")
 # AIN
 add("ANYSPHERE", "Anysphere（Cursor）", "未上市", PV, "AIN", 2, 1, "AI 寫程式工具年化營收領先（媒體報導）", "[Interested-party：媒體]", "受益")

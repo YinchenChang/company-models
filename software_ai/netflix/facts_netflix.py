@@ -12,15 +12,17 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 _s = importlib.util.spec_from_file_location("swai_px", os.path.join(_DATA, "tools", "px.py"))
 PX = importlib.util.module_from_spec(_s); _s.loader.exec_module(PX)
 PXRF = PX.rf("US")
-# NFLX 收盤：每週換價檔 data/px/closes_<日>.csv 有 NETFLIX 列時優先用（接上每週換價後）；目前沒有，改讀本批收盤檔（Yahoo）。兩者都是建置時讀檔、不寫死。
+# NFLX 收盤：讀每週換價檔 data/px/closes_<日>.csv 的 NFLX 列（2026-12-21 接上每週換價）；該檔沒有 NFLX 列時才讀本批收盤檔（Yahoo）。兩者都是建置時讀檔、不寫死。
 CLOSES_EXTRA = "markets/invest_map/data/closes_extra_20261221_b2.csv"
 try:
-    _w = PX.close("NETFLIX")
+    _w = PX.close("NFLX")
     PXC = {"close": _w["close"], "date": _w["date"], "source": f"software_ai/data/px/closes_{PX.DATE}.csv（{_w['source']}）"}
+    PXFILE = f"software_ai/data/px/closes_{PX.DATE}.csv"
 except KeyError:
     _rows = [r for r in csv.DictReader(open(os.path.join(ROOT, CLOSES_EXTRA), encoding="utf-8-sig")) if r["symbol"] == "NFLX"]
     _last = max(_rows, key=lambda r: r["date"])
     PXC = {"close": round(float(_last["close"]), 4), "date": _last["date"], "source": f"{CLOSES_EXTRA}（Yahoo Finance 日線收盤 NFLX，未還原股利）"}
+    PXFILE = CLOSES_EXTRA
 PXDATE = datetime.date.fromisoformat(PXC["date"])
 _OUT = os.path.join(_DATA, "relmult_hist", "out")
 _RMJ = _j.load(open(os.path.join(_OUT, "netflix.json"), encoding="utf-8"))

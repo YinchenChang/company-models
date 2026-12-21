@@ -4,7 +4,7 @@
   "fig": "橫幅",
   "label": "最新收盤（2026-12-18）",
   "value": 270.529999,
-  "source": "Yahoo Finance 收盤（markets/invest_map/data/closes_extra_20261221_b2.csv，寫入模型 In 頁現價；尚未接上 AI 軟體地圖每週換價）"
+  "source": "Yahoo Finance 收盤（AI 軟體地圖每週換價寫入模型 In 頁現價）"
  },
  {
   "page": "Veeva Systems",

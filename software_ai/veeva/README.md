@@ -95,3 +95,5 @@
 4. 同業與歷史倍數檔（本版新增，非共用檔修改）：`software_ai/data/relmult_hist/companies.d/veeva.json`、`raw/VEEV.txt`、`raw/IQV.txt`、`VEEV.csv`、`IQV.csv`、`out/veeva.json`、`peer_ps.d/20261218/veeva.csv`、`out/peer_ps_20261218_veeva.json`。`relmult_hist/summary.md` 未重產。VEEV 與 IQV 不在 `data/px/closes_20261218.csv` 與 `peer_fundamentals_20261218.csv`（`make_peer_ps_batch.py` 因此失敗，本版手寫 `peer_ps.d` 一檔）；接上每週換價前需補這兩檔。
 5. 閱讀頁：`markets/stock_pages/src/stocklib.py` 的 `REPO` 寫死為主目錄路徑，本版在工作樹以外部包裝程式把 `REPO` 指到工作樹後執行 `pai.py veeva`；整合到主目錄後直接執行即可。
 6. 三張地圖、Gemini 範圍檔、`tools/weekly_px` 未改。
+
+整合狀態（2026-12-21）：上列 1–5 已處理——閱讀頁清單（主圖 AI 軟體地圖）、每週換價 `targets.json`（`veeva_inputs.py` 改由 `data/tools/px.py` 讀最新一份收盤檔的 VEEV 列，同業 P/S 檔日期跟著收盤檔；`pai_cfg/veeva.py` 的 `px_src`、`px_foot` 已刪）、軟體地圖掛既有 VEEV 列（重要性 1、市場位置 1 不變）。VEEV、IQV 補進 `data/px/closes_20261218.csv` 與 `peer_fundamentals_20261218.csv`。2026-12-18 收盤重建後，數值逐格不變，只有現價出處文字與 build_id 改變。
