@@ -85,8 +85,11 @@ add("bs_date", "資產負債表日（2026 上半年底）", "日期", None, date
 add("sh_basic", "普通股流通股數（2026-06-30；已扣庫藏股）", "M股", None, 249.721, None, D0, H1PR + "：Outstanding shares at June 30, 2026 249,721,079；第二來源 StockAnalysis 統計頁 Shares Outstanding 249.72M（2026-11-08）")
 add("sh_dil", "稀釋股（績效與免費配股計畫；上半年稀釋平均 − 基本平均）", "M股", None, 1.647, None, DE, H1PR + " EPS 附註：稀釋股數 251,676,436 − 基本平均（254,311,860 − 庫藏 4,282,666＝250,029,194）")
 add("cash", "現金及約當現金（2026-06-30；季節性低點）", "EUR M", None, 2111.0, None, D0, H1PR + " 資產負債表（2025-12-31 為 4,031；營運資金下半年回流）")
-add("debt", "金融負債總額（2026-06-30；含衍生性工具公允價值；不含租賃負債）", "EUR M", None, 3326.0, None, D0, H1SL + " Gross debt 3,326（資產負債表長期借款 3,117＋短期 184＝3,301，差額為衍生性工具）；淨債務 1,215＝3,326 − 2,111，與新聞稿一致；租賃負債 2,142 不列債務，因 FCFF 已扣租賃付款（見 lease_pct）")
+add("debt", "金融負債總額（2026-06-30；公司毛債務口徑，含衍生性工具與 earn-out／買斷承諾；不含租賃負債）", "EUR M", None, 3326.0, None, D0, H1SL + " Gross debt 3,326（資產負債表長期借款 3,117＋短期 184＝3,301，差額為衍生性工具）；淨債務 1,215＝3,326 − 2,111，與新聞稿一致；同頁毛債務表列 Earn out / Buy out 550，已含在 3,326 內，不另扣；租賃負債 2,142 不列債務，因 FCFF 已扣租賃付款（見 lease_pct）")
 add("nci", "非控制權益（2026-06-30；帳面為負值）", "EUR M", None, -23.0, None, D0, H1PR + " 資產負債表：Non-controlling interests (23)；自企業價值扣除（負值等於加回）")
+add("div_h2", "FY2025 股利總額（2026 年 7 月發放；資產負債表日後付現，自淨現金扣除）", "EUR M", None, 936.0, None, D0, H1PR + " 權益變動表：股利 (936)（每股 3.75）；上半年現金流量表對母公司股東股利為 0，7 月才付現；DCF 的 FY2026 下半年 FCFF 不含股利，故自 6-30 淨現金扣除")
+add("assoc_bs", "權益法投資帳面值（2026-06-30）", "EUR M", None, 45.0, None, D0, H1PR + " 資產負債表 Equity-accounted investees 45（2025-12-31 為 68）；權益法損益不在 FCFF 內，故以帳面值加入估值橋")
+add("oncfa", "其他非流動金融資產（2026-06-30；不計入估值橋，只作對照）", "EUR M", None, 304.0, None, D0, H1PR + " 資產負債表 Other non-current financial assets 304（2025-12-31 為 287）；新聞稿未揭露組成，此類科目一般含押金、保證金與非合併投資，多與營運相連、無法確定可變現，不計入淨現金；計入的影響列在 Val 頁對照列")
 add("dps", "每股股利（FY2025，2026 年 7 月發放）", "EUR/股", None, 3.75, None, D0, FY25 + "：擬配 3.75（FY2024 3.60）；上半年權益變動表股利 (936)")
 add("rf_date", "無風險利率基準日", "日期", None, RFD, None, D0, "software_ai/data/market_params_%s.json（px.rf(\"FR\")）" % PX.DATE)
 add("rf", "無風險利率（法國 10 年期公債）", "比例", 0.04, RFC["value"], 0.05, RFC["tag"], "software_ai/data/market_params_%s.json：%s" % (PX.DATE, RFC["source"]), "非官方收盤、單一來源" if RFC["tag"] == IP else "")
@@ -144,14 +147,14 @@ add("tlen", "代理任務長度（人類完成時間）", "小時", None, TLEN, 
 add("cps", "每成功任務推論成本（美元；Sol 層級市場價；Terra 為低、Astra 為高）", "US$/件", CPS["Terra"], CPS["Sol"], CPS["Astra"], AN,
     "Tokenomics v22.0：任務 5 每次嘗試 token × 層級有效牌價 ÷ 成功率（IF_TaskTok*、IF_Price*、IF_TaskSucc）；公司未揭露 token 量與代理任務量；廣告創意、媒體規劃與科技顧問任務以長程代理任務類比。高端＝只動成本一邊的上界")
 add("px_dec", "每件推論成本逐年變動（FY2028 起）", "比例/年", -0.25, 0.0, 0.0, AS, "價格路徑待 AI供應鏈 登錄；基準持平（保守）；低端每年降 25%")
-add("cs", "自動化工時省下的人力成本比例（相對人力成本全額）", "比例", 0.3, 0.6, 1.0, AS, "無揭露；人事成本占淨營收 2026 上半年 65.6%、2025 上半年 66.7%（不含重組；H1 簡報，Interested-party）；0.6＝省下的人力一部分被再培訓、工具與資料成本吃掉；與 Omnicom 同")
+add("cs", "自動化工時實際省下的人力成本比例（Publicis 成本端；相對被自動化工時的人力成本全額；讓價給客戶另由價格保留率 r 處理）", "比例", 0.3, 0.6, 1.0, AS, "無揭露；人事成本占淨營收 2026 上半年 65.6%、2025 上半年 66.7%（不含重組；H1 簡報，Interested-party）；0.6＝省下的人力一部分被再培訓、工具與資料成本吃掉；與 Omnicom 同")
 add("fxu", "美元換歐元匯率（EURUSD；LiveRamp 收購價、營收與推論成本換算）", "USD/EUR", 1.07, 1.15, 1.17, AS, "收購完成日（約 2026-11 初）匯率未取得；Q3 新聞稿指引口徑 1.161、上半年 1.155（Interested-party）；%s 收盤 %.4f（software_ai/data/px/%s）；基準 1.15" % (FXC["date"], FXC["rate"], PXF))
 # ---------------- LiveRamp（2026-11 初完成；FY2026 併入約 2 個月）
 add("lr_rev", "LiveRamp 近 12 個月營收（至 2026-09-30）", "US$M", None, 847.0, None, DE, LRK + "：FY2026（2025-04～2026-03）812.9 − 2025-04～09 394.7 ＋ 2026-04～09 428.7")
 add("lr_g", "LiveRamp 營收成長", "比例/年", 0.03, 0.07, 0.10, AS, "2026 年 7–9 月營收 214.7 對去年同期 199.8＝+7.4%（10-Q，Verified）；基準 7%")
 add("lr_om", "LiveRamp 營業利益率（併入後，含股票薪酬，不含收購攤銷）", "比例", 0.08, 0.15, 0.25, AS, "LiveRamp FY2026 GAAP 營業利益 83.5 ÷ 營收 812.9＝10.3%、股票薪酬 83.0（加回後約 20.5%）（10-K，Verified）；併入後無綜效目標；基準 15%")
 add("lr_m26", "LiveRamp FY2026 併入月數", "月", None, 2, None, DE, LRD + "：2026-11-03 報導已完成收購（確切交割日未載明）；以 11–12 月兩個月計")
-add("lr_ev", "LiveRamp 收購企業價值（每股 38.50 美元全現金；股權價值 2,546 含取得淨現金 379）", "US$M", None, 2167.0, None, D0, LRD + "；2026-05-17 宣布（Euronext 公告）")
+add("lr_ev", "LiveRamp 收購企業價值（每股 38.50 美元全現金；股權價值 2,546 含取得淨現金 379）", "US$M", None, 2167.0, None, IP, LRD + "；2026-05-17 宣布（Euronext 公告）；交易雙方公告經媒體轉載，Publicis 交割公告原文未取得", "收購方與被收購方公告（交易當事人）")
 add("lr_am", "LiveRamp 收購無形資產攤銷（每年）", "EUR M", 50, 100, 160, AS, "收購價格分攤未公布；企業價值約 19 億歐元，假設約一半為客戶與技術無形資產、8–10 年攤銷")
 # ---------------- 成本結構
 add("am_h1", "2026 上半年收購無形資產攤銷", "EUR M", None, 109.0, None, D0, H1PR + "（FY2025 212、FY2024 234）")
@@ -166,6 +169,9 @@ add("h1_tax", "2026 上半年所得稅", "EUR M", None, 281.0, None, D0, H1PR)
 add("nci_pct", "非控制權益占淨利比例", "比例", 0.0, 0.005, 0.01, DE, "FY2025 8 ÷ 1,661＝0.5%；2026 上半年 4 ÷ 797（新聞稿）")
 add("capex_pct", "資本支出占淨營收", "比例", 0.013, 0.017, 0.02, DE, "FY2025 250 ÷ 14,547＝1.72%；FY2024 238 ÷ 13,965＝1.70%；2026 上半年 92 ÷ 7,229＝1.27%")
 add("lease_pct", "租賃付款（本金＋利息）占淨營收", "比例", 0.028, 0.031, 0.034, DE, "FY2025 367＋86＝453 ÷ 14,547＝3.11%；FY2024 453 ÷ 13,965＝3.24%；2026 上半年 219 ÷ 7,229＝3.03%；FCFF 扣租賃付款、租賃負債不列債務（與公司自由現金流定義一致）")
+add("li_pct", "租賃付款中的利息比例（現金財務收支用：財務收支已含租賃利息，FCFF 的租賃付款也已扣，扣回以免重複）", "比例", None, 0.19, None, DE, "FY2025 租賃利息 86 ÷ 租賃付款 453＝19.0%；2026 上半年 41 ÷ 219＝18.7%（新聞稿現金流量表）")
+add("eo26", "FY2026 財務收支中的 earn-out 重估（非現金；上半年實績，下半年假設 0）", "EUR M", None, -5.0, None, D0, H1PR + "：earn-out 重估費用 5，已在上半年財務收支 (66) 內")
+add("h1_taxpd", "2026 上半年付現所得稅（公司自由現金流口徑）", "EUR M", None, 266.0, None, D0, H1SL + " 自由現金流表 Tax paid (266)（2025 上半年 (350)）；同期帳面所得稅 281（h1_tax）")
 add("wc_k", "營運資金增加占營收增量比例（負值＝流入）", "比例", -0.10, 0.0, 0.10, AS, "代理商應付媒體款大於應收；年度營運資金變動 FY2025 +234 流入、FY2024 −161（新聞稿，Verified），方向不穩，基準 0")
 add("h1_wc", "2026 上半年營運資金季節性流出", "EUR M", None, 2089.0, None, D0, H1PR + "：Change in WCR (2,089)（2025 上半年 (1,745)，FY2025 全年 +234 流入）")
 add("wc_h2r", "上半年營運資金流出在下半年回流的比例（FY2026 FCFF 的季節性承重假設）", "比例", 0.8, 1.0, 1.0, AS, "2025 上半年流出 1,745、全年流入 234，下半年回流 1,979（113%，Derived）；資產負債表日用季節性低點現金 2,111，口徑一致；低案回流八成")
@@ -447,14 +453,15 @@ P = SH["PL"]
 P["A1"] = "損益表：公司以淨營收管理（營收＝淨營收＋代墊）；淨營收依三大業務（Connected Media、Intelligent Creativity、Technology）＋LiveRamp 呈現。EUR M；IFRS。"
 P["A2"] = ("FY2024A–FY2025A 取自 Q 頁；FY2026E＝上半年實績＋下半年估計：下半年淨營收＝第三季實績＋第四季估計（＋LiveRamp 兩個月），人事成本率＝2025 下半年比率＋上半年同比變動，折舊率＝2025 下半年比率，"
            "其他營業費用為下半年營業利潤率（2025 下半年＋om_h2d）倒推的餘數；FY2027E 起人事成本隨 AI 前淨營收扣自動化節省（cs）與流失、加新服務與 Connected Media 增量（強度 c_u），其他營業費用與折舊按 FY2026 核心淨營收比率；LiveRamp 以自身利益率計。")
-PLB = ["core", "lrr", "nr", "ptr", "rev", "sal", "oox", "ptc", "dep", "lrc", "om", "am", "imp", "ebit", "ebita", "nopat", "da", "capex", "lease", "dwc", "acq", "fcff", "oth", "ebt", "taxx", "ni", "nci", "ni_own", "shs", "eps", "gate"]
+PLB = ["core", "lrr", "nr", "ptr", "rev", "sal", "oox", "ptc", "dep", "lrc", "om", "am", "imp", "ebit", "ebita", "nopat", "da", "capex", "lease", "dwc", "acq", "fcff", "oth", "ebt", "taxx", "ni", "nci", "ni_own", "shs", "eps", "cfin", "gate"]
 PLL = {"core": "核心淨營收（三大業務）", "lrr": "LiveRamp 淨營收", "nr": "淨營收（net revenue）", "ptr": "代墊營收（pass-through）", "rev": "營收",
        "sal": "人事與自由工作者成本（含重組；扣自動化節省）", "oox": "其他營業費用（不含代墊）", "ptc": "代墊成本（轉嫁，零毛利）", "dep": "折舊攤銷（不含收購無形資產；含使用權資產）",
        "lrc": "LiveRamp 營業成本與費用", "om": "營業利潤（operating margin；公司口徑）", "am": "收購無形資產攤銷", "imp": "減損與非經常損益（淨額）",
        "ebit": "營業利益", "ebita": "EBITA（營業利益＋收購無形資產攤銷）", "nopat": "NOPAT（營業利益×(1−稅率)；股票薪酬已在費用內，不加回）",
        "da": "折舊與攤銷（含使用權資產與收購無形資產）", "capex": "資本支出", "lease": "租賃付款（本金＋利息）", "dwc": "營運資金增加", "acq": "併購現金（FY2026 含 LiveRamp 企業價值）",
        "fcff": "無槓桿自由現金流 FCFF（NOPAT＋折舊攤銷−資本支出−租賃付款−營運資金增加−併購）", "oth": "財務收支與權益法淨額", "ebt": "稅前利益", "taxx": "所得稅",
-       "ni": "淨利（含非控制權益）", "nci": "非控制權益", "ni_own": "歸屬母公司淨利", "shs": "稀釋股數（M）", "eps": "EPS（IFRS 稀釋，歐元）", "gate": "收支（FCFF＋稅後財務收支−股利）"}
+       "ni": "淨利（含非控制權益）", "nci": "非控制權益", "ni_own": "歸屬母公司淨利", "shs": "稀釋股數（M）", "eps": "EPS（IFRS 稀釋，歐元）", "cfin": "現金財務收支（財務收支與權益法淨額，扣回租賃利息〔租賃付款已在 FCFF 扣〕與 earn-out 重估、權益法等非現金項）",
+       "gate": "收支（FCFF＋稅後現金財務收支−股利）"}
 PR = {}
 BASE0 = 70
 H2NR25 = f"({QH('nr','FY2025')}-{I('h1_nr25')})"
@@ -526,11 +533,12 @@ for si, s in enumerate("ABC"):
         P[R("nci")] = f"={R('ni')}*{I('nci_pct')}"; P[R("ni_own")] = f"={R('ni')}-{R('nci')}"
         P[R("shs")] = f"={I('sh26')}" if y == "FY2026" else f"={Pv('shs')}*(1-{I('bb')})"
         P[R("eps")] = f"={R('ni_own')}/{R('shs')}"
-        P[R("gate")] = f"={R('fcff')}+{R('oth')}*(1-{I('tax')})-{I('dps')}*{R('shs')}"
+        P[R("cfin")] = (f"={R('oth')}+{R('lease')}*{I('li_pct')}-{I('eo26')}-{I('h1_assoc')}" if y == "FY2026" else f"={R('oth')}+{R('lease')}*{I('li_pct')}")
+        P[R("gate")] = f"={R('fcff')}+{R('cfin')}*(1-{I('tax')})-{I('dps')}*{R('shs')}"
     for y in HIST:   # 歷史年度 NOPAT／FCFF 只作參考
         c = YC[y]
         P[f"{c}{rows['nopat']}"] = f"=MAX(0,{c}{rows['ebit']})*(1-{I('tax')})"
-        P[f"{c}{rows['dwc']}"] = "—"; P[f"{c}{rows['fcff']}"] = "—"; P[f"{c}{rows['gate']}"] = "—"
+        P[f"{c}{rows['dwc']}"] = "—"; P[f"{c}{rows['fcff']}"] = "—"; P[f"{c}{rows['cfin']}"] = "—"; P[f"{c}{rows['gate']}"] = "—"
 PL_END = BASE0 + 3 * (len(PLB) + 4)
 b = PR["B"]
 STD = ["營收", "營收年增率", "營業成本", "毛利", "毛利率", "營業費用", "營業利益", "營業利益率", "其他收入", "稅前利益", "所得稅", "稅後淨利", "淨利率", "EPS（IFRS 稀釋，歐元）", "淨利年增率"]
@@ -555,17 +563,16 @@ for y, c in YC.items():
     P[f"{c}{STR['淨利年增率']}"] = f"={c}{STR['稅後淨利']}/{p}{STR['稅後淨利']}-1" if y != "FY2024" else "未找到"
 P.cell(STR["淨利年增率"] + 1, 1, "營業利益率以營收（含代墊）為分母；公司口徑的營業利潤率以淨營收為分母，見下方「營業利潤率（淨營收口徑）」列。FY2024 年增率需 FY2023 同口徑資料，本表未列（未找到）。")
 OMR = STR["淨利年增率"] + 2
-P.cell(OMR, 1, "營業利潤率（淨營收口徑；公司指引口徑）")
+P.cell(OMR, 1, "營業利潤率（分母為 net revenue；公司指引口徑）")
 for y, c in YC.items(): P[f"{c}{OMR}"] = f"={c}{b['om']}/{c}{b['nr']}"
 P.cell(23, 1, "營收依業務（情境 B；三大業務為公司第三季揭露的淨營收占比分配，LiveRamp 2026-11 併入；代墊為零毛利轉嫁）").font = BOLD
-SEGP = {"Connected Media": "seg_cm", "Intelligent Creativity": "seg_ic", "Technology": "seg_te", "LiveRamp": "seg_lr", "代墊（pass-through）": "pt", "營收合計（單一報告分部）": None}
+SEGP = {"營收：Connected Media": "seg_cm", "營收：Intelligent Creativity": "seg_ic", "營收：Technology": "seg_te", "營收：LiveRamp": "seg_lr", "營收：代墊（pass-through）": "pt", "營收合計（單一報告分部）": None}
 SPR = {}
 for i, (lab, k) in enumerate(SEGP.items()):
     rw = 24 + i; SPR[lab] = rw; P.cell(rw, 1, lab)
     for y, c in YC.items():
         if y in HIST:
             if lab.startswith("營收合計"): P[f"{c}{rw}"] = f"={QH('rev', y)}"
-            elif k == "pt": P[f"{c}{rw}"] = f"={QH('pt', y)}"
             else: P[f"{c}{rw}"] = "—"
             continue
         if k: P[f"{c}{rw}"] = f"=Seg!{c}{SR['B'][k]}"
@@ -579,7 +586,7 @@ for y, c in YC.items():
     P[f"{c}{CK+1}"] = f"=ROUND({c}{SPR['營收合計（單一報告分部）']}-{QH('rev', y)},6)" if y in HIST else 0
     P[f"{c}{CK+2}"] = f"=ROUND({c}{STR['營收']}-{c}{STR['營業成本']}-{c}{STR['營業費用']}-{c}{STR['營業利益']},6)"
     P[f"{c}{CK+3}"] = 0 if y in HIST else "=MAX(" + ",".join(f"ABS(Seg!{c}{SR[s]['chk1']})" for s in "ABC") + ")"
-P.cell(CK + 5, 1, "註：Publicis 揭露淨營收依地區（北美、歐洲、亞太、中東與非洲、拉丁美洲；見 Q 頁）與三大業務占比（Connected Media、Intelligent Creativity、Technology）；本模型以三大業務呈現，因為 AI 影響的路徑依業務而不同。FY2024–FY2025 業務別金額未揭露（只揭露占比），不回填。")
+P.cell(CK + 5, 1, "註：Publicis 揭露淨營收依地區（北美、歐洲、亞太、中東與非洲、拉丁美洲；見 Q 頁）與三大業務占比（Connected Media、Intelligent Creativity、Technology）；本模型以三大業務呈現，因為 AI 影響的路徑依業務而不同。FY2024–FY2025 業務別金額未揭露（只揭露占比），本表歷史年度只列合計、不回填各子列（代墊歷史值見上方損益表）；預估年度三大業務金額依第三季占比分攤（Derived）。")
 
 # ---------------- DCF 頁
 Dp = SH["DCF"]
@@ -625,7 +632,7 @@ RCR_REV27, RCR_OM27 = 5, 6
 V = SH["Val"]
 VR = {}
 vrows = ["intro", "hint", "blank0", "cap", "px", "px_date", "tp_date", "dcf_tp", "comp_tp", "tp", "up", "valr", "gate", "rec", "tp_ref", "sp1", "wh", "ke", "kd", "kdat", "wacc", "ronic", "g", "emkt", "dmkt", "ewt",
-         "sp2", "ndh", "cashx", "ndebt", "nciv", "netcash", "sh_dil", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
+         "sp2", "ndh", "cashx", "ndebt", "nciv", "divv", "assocv", "netcash", "oncfav", "sh_dil", "sh", "dps", "sp3", "sumh", "pvx", "tvpv", "ev", "eq", "vps0", "dcf12", "tvsh", "sp4", "ch", "ttm_rev", "mult", "ev_c", "comp12", "ref1",
          "sp8", "g3h", "g3_dcf", "g3_ev", "g3_rate", "g3_rev", "g3_om", "g3_flag", "sp7", "gaph", "gap", "gap_t", "gap_m", "gap_sbc", "gap_lev", "ownh", "own_ev", "own_mult", "own_ps", "own_ratio", "rerate", "sp5", "scenh", "wa", "wb", "wc", "chk_w",
          "sp6", "stale_rf",
          "sp10", "psh", "ps1", "ps2", "ps3", "ps4", "ps_med", "ps_n", "ps_note",
@@ -665,11 +672,14 @@ vrow("ewt", "股權權重", f"=B{VR['emkt']}/(B{VR['emkt']}+B{VR['dmkt']})")
 vrow("wacc", "WACC", f"=B{VR['ewt']}*B{VR['ke']}+(1-B{VR['ewt']})*B{VR['kdat']}")
 vrow("ronic", "RONIC（＝WACC＋利差）", f"=B{VR['wacc']}+{I('ronic_sp')}")
 vrow("g", "永續成長率", f"={I('g_tv')}")
-V.cell(VR["ndh"], 1, "淨現金（2026-06-30 資產負債表；EUR M；金融負債含衍生性工具、不含租賃負債 2,142〔FCFF 已扣租賃付款〕；現金為季節性低點，DCF 的 FY2026 下半年含營運資金回流與 LiveRamp 價款）").font = BOLD
+V.cell(VR["ndh"], 1, "淨現金（2026-06-30 資產負債表；EUR M；金融負債為公司毛債務口徑，含衍生性工具與 earn-out／買斷承諾〔H1 簡報列 550〕，不另扣；不含租賃負債 2,142〔FCFF 已扣租賃付款〕；扣 7 月發放的 FY2025 股利、加權益法投資；現金為季節性低點，DCF 的 FY2026 下半年含營運資金回流與 LiveRamp 價款）").font = BOLD
 vrow("cashx", "現金及約當現金", f"={I('cash')}")
 vrow("ndebt", "金融負債", f"={I('debt')}")
 vrow("nciv", "非控制權益（帳面；自股權價值扣除）", f"={I('nci')}")
-vrow("netcash", "淨現金減非控制權益（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}-B{VR['nciv']}")
+vrow("divv", "減：FY2025 股利（2026-07 發放，資產負債表日後付現）", f"={I('div_h2')}")
+vrow("assocv", "加：權益法投資帳面值（權益法損益不在 FCFF 內）", f"={I('assoc_bs')}")
+vrow("netcash", "淨現金減非控制權益、股利，加權益法投資（負值＝淨債務）", f"=B{VR['cashx']}-B{VR['ndebt']}-B{VR['nciv']}-B{VR['divv']}+B{VR['assocv']}")
+vrow("oncfav", "對照（不計入）：其他非流動金融資產（EUR M；組成未揭露、多與營運相連）；C 欄＝若計入，評價日每股價值增加（EUR）", f"={I('oncfa')}", f"=B{VR['oncfav']}/B{VR['sh']}")
 vrow("sh_dil", "稀釋股（績效與免費配股計畫；M）", f"={I('sh_dil')}")
 vrow("sh", "評價股數（M；流通＋稀釋股）", f"={I('sh_basic')}+B{VR['sh_dil']}")
 vrow("dps", "期間股利（EUR/股；持有期間）", f"={I('dps')}")
@@ -804,7 +814,8 @@ rec_rows = [
  ("g27", "核心淨營收報告成長率（本模型；指引欄＝有機成長指引）", (f"={_core}/{QH('nr','FY2025')}-1", f"={I('org_lo')}", f"={I('org_hi')}", f"=PL!E{b_['nr']}/{QH('nr','FY2025')}-1", "")),
  ("rev27", "核心淨營收（EUR M；指引欄＝FY2025 × (1＋有機指引＋前九月匯率與併購影響)）", (f"={_core}", f"={QH('nr','FY2025')}*(1+{I('org_lo')}+{I('fxacq9')})", f"={QH('nr','FY2025')}*(1+{I('org_hi')}+{I('fxacq9')})", f"={I('cons_nr26')}", "")),
  ("om27", "營業利潤率（淨營收口徑）", (f"=PL!E{OMR}", f"={I('om_g')}", f"={I('om_g')}+0.003", "未找到", "")),
- ("fcf27", "營運資金變動前自由現金流（EUR M；公司口徑）", (f"=PL!E{b_['fcff']}+PL!E{b_['dwc']}+PL!E{b_['acq']}+PL!E{b_['oth']}*(1-{I('tax')})", f"={I('fcf_g')}", f"={I('fcf_g')}", "未找到", "")),
+ ("fcf27", "營運資金變動前自由現金流（EUR M；公司口徑）", (f"=PL!E{b_['fcff']}+PL!E{b_['dwc']}+PL!E{b_['acq']}+PL!E{b_['cfin']}*(1-{I('tax')})", f"={I('fcf_g')}", f"={I('fcf_g')}", "未找到", "")),
+ ("tax27", "2026 上半年所得稅：帳面（本模型欄）對付現（指引低欄；公司自由現金流用付現稅）（EUR M）", (f"={I('h1_tax')}", f"={I('h1_taxpd')}", None, "未找到", "")),
  ("eps27", "IFRS 稀釋 EPS（EUR）", (f"=PL!E{STR['EPS（IFRS 稀釋，歐元）']}", None, None, f"={I('cons_eps26')}", "共識 7.87 為 StockAnalysis 預測頁平均（2026-10-14），多為 headline EPS（排除收購攤銷、減損等），與本模型 IFRS 不可比；FY2025 IFRS 6.52 對 headline 7.48")),
  ("capex27", "資本支出（EUR M）", (f"=PL!E{b_['capex']}", f"={I('h1_capex')}", None, "未找到", "指引低欄為上半年實績")),
  ("h2", "2. FY2027（情境 B）", None),
@@ -826,7 +837,8 @@ for k, lab, spec in rec_rows:
 Rc[f"F{RCR['g27']}"] = (f'="本模型核心淨營收報告成長 "&TEXT(B{RCR["g27"]},"0.0%")&"（含匯率與小型併購；第四季假設 "&TEXT({I("g4q")},"0%")&"），含 LiveRamp 兩個月為 "&TEXT(E{RCR["g27"]},"0.0%")&"（共識欄位置放含 LiveRamp 讀數）；公司指引為有機 +4.5%～+5%，前九月匯率＋併購 "&TEXT({I("fxacq9")},"0.0%")&"。"')
 Rc[f"F{RCR['rev27']}"] = (f'="本模型 "&TEXT(B{RCR["rev27"]},"#,##0")&"；指引推算區間 "&TEXT(C{RCR["rev27"]},"#,##0")&"–"&TEXT(D{RCR["rev27"]},"#,##0")&"（FY2025 14,547 × 有機指引，加前九月匯率與併購影響）；StockAnalysis 共識 15.2B（2026-10-14；不含 LiveRamp）。"')
 Rc[f"F{RCR['om27']}"] = (f'="本模型 FY2026 營業利潤率 "&TEXT(B{RCR["om27"]},"0.0%")&"（淨營收口徑，含 LiveRamp 兩個月）；指引「略高於 18.2%」，高欄 18.5% 為本模型對「略高」的解讀 [Assumed]。"')
-Rc[f"F{RCR['fcf27']}"] = (f'="本模型近似＝FCFF＋營運資金增加＋併購＋稅後財務收支（租賃付款已在 FCFF 內扣）＝"&TEXT(B{RCR["fcf27"]},"#,##0")&"，比指引約 2,200 低 "&TEXT(1-B{RCR["fcf27"]}/C{RCR["fcf27"]},"0%")&"：公司口徑自營業現金流起算，含股份基礎給付、earn-out 重估等非現金項目加回與稅款時差；同口徑套到 FY2025，本模型算法約 1,700 對公司 2,032。本模型 FCFF 不做這些加回（保守）。"')
+Rc[f"F{RCR['fcf27']}"] = (f'="本模型近似＝FCFF＋營運資金增加＋併購＋稅後現金財務收支（PL 頁現金財務收支列：財務收支扣回租賃利息〔租賃付款已在 FCFF 內扣，不重複〕、earn-out 重估與權益法等非現金項）＝"&TEXT(B{RCR["fcf27"]},"#,##0")&"，比指引約 2,200 低 "&TEXT(1-B{RCR["fcf27"]}/C{RCR["fcf27"]},"0%")&"：其餘差在公司口徑自營業現金流起算，含股份基礎給付（上半年 "&TEXT({I("h1_sbc")},"0")&"）等非現金加回，以及付現稅與帳面稅的差（見下一列）；指引另以歐元兌美元 1.155 為基準。本模型 FCFF 不做這些加回（保守）。"')
+Rc[f"F{RCR['tax27']}"] = (f'="上半年帳面所得稅 "&TEXT(B{RCR["tax27"]},"0")&"、付現 "&TEXT(C{RCR["tax27"]},"0")&"，付現少 "&TEXT(B{RCR["tax27"]}-C{RCR["tax27"]},"0")&"（2025 上半年付現 350）；本模型 FCFF 以帳面稅率 "&TEXT({I("tax")},"0.0%")&" 計 NOPAT 稅（FY2026 全年帳面所得稅 "&TEXT(PL!E{b_["taxx"]},"#,##0")&"），不模擬付現時差。"')
 assert RCR["rev27"] == RCR_REV27 and RCR["om27"] == RCR_OM27
 r += 1
 Rc.cell(r, 1, "4. 反解（整本重算）：支持現價所需的主導變數值（原則第 4 條）").font = BOLD
@@ -842,7 +854,7 @@ r = RC_REV + 5
 Rc.cell(r, 1, "5. 口徑與未找到").font = BOLD
 Rc.cell(r + 1, 1, "同業 P/S 取自 %s（現價日 %s；逾期 %d 家）；分母為各家毛額營收（含代墊），Dentsu 股數為第三方研究報告值；Publicis 自身 P/S 用 2025-12-31 股數 250.87M；歷史相對倍數：%s。" % (PPF, PP["as_of"], PPC["n_stale"], RM_TXT))
 Rc.cell(r + 2, 1, "2026 上半年（截至 2026-06-30）已滾入：資產負債表日 2026-06-30（現金、金融負債、非控制權益、股數）；DCF 的 FY2026 只計全年 FCFF 減上半年已實現；第三季淨營收已滾入 FY2026 基期。2026-09-30 淨債務 1,598（Q3 新聞稿）未用作資產負債表日，因第三季無完整現金流量表。LiveRamp 於 2026-11 初完成收購，價款列在 FY2026 下半年 FCFF。")
-Rc.cell(r + 3, 1, "未找到：earn-out 與少數股權買回承諾的負債金額（新聞稿未揭露，未計入債務）、各業務別淨營收金額與利益率（只揭露占比）、Epsilon 與 Sapient 單獨營收、AI 相關營收金額（簡報數字標示不清）、員工計費工時、LiveRamp 收購價格分攤與完成日匯率、賣方 IFRS EPS 共識、β 第二來源；詳見 research_publicis.md。")
+Rc.cell(r + 3, 1, "earn-out 與少數股權買斷承諾：已含在公司毛債務 3,326 內（H1 簡報毛債務表列 Earn out / Buy out 550），估值不另扣。權益法投資 45 計入估值橋；其他非流動金融資產 304 組成未揭露，不計入（影響見 Val 頁對照列）。未找到：各業務別淨營收金額與利益率（只揭露占比）、Epsilon 與 Sapient 單獨營收、AI 相關營收金額（簡報數字標示不清）、員工計費工時、LiveRamp 收購價格分攤與完成日匯率、賣方 IFRS EPS 共識、β 第二來源；詳見 research_publicis.md。")
 RC_END = r + 3
 r = RC_END + 2
 Rc.cell(r, 1, "6. 股票薪酬加回 DCF 讀數（G5 第 3 條；只作對照，不進加權目標價）").font = BOLD
@@ -912,7 +924,7 @@ Rm["A14"] = "本版要點"
 Rm["A15"] = "公司以淨營收（營收扣代墊）管理；淨營收依三大業務（Connected Media、Intelligent Creativity、Technology，按第三季占比分配）＋LiveRamp 呈現，加代墊等於合併營收，核對差 0；地區別淨營收（北美占 61%）列 Q 頁。"
 Rm["A16"] = "命題模組為原型 L＋D：創意與科技按工時計價（自動化、價格保留、新服務、客戶自製流失），Connected Media 套部分自動化（k_cm）與資料平台淨效果 u；LiveRamp 以自身成長與利益率計。三大業務的 AI 前成長率、自動化比例、價格保留率、新服務、流失與 u 皆為 Assumed，情境分化依據見 In 頁。"
 Rm["A17"] = "LiveRamp：2026-05-17 宣布、2026-11 初完成，企業價值 21.67 億美元（每股 38.50 美元全現金），列入 FY2026 下半年併購現金；FY2026 併入兩個月。預測只計有機成長，FY2027 起併購支出基準為 0（價值中性）。Comparable 主腿為 P/S（同業中位 P/S × rel_mult × 目標時點 TTM 營收 ÷ 股數）；rel_mult：" + RM_TXT + "。"
-Rm["A18"] = "未做事項：股票薪酬加回 DCF 只作對照（不進加權目標價；占營收 0.5%，G13 不適用）；事前驗證；匯率：美國占淨營收約 59%，本模型以 2026 年平均匯率口徑外推、不另做美元走勢（2026-12-18 EURUSD 1.073 低於指引口徑 1.161，若維持，以歐元計的營收與利潤會高於模型）；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：Publicis 不自建算力。"
+Rm["A18"] = "未做事項：股票薪酬加回 DCF 只作對照（不進加權目標價；占營收 0.5%，G13 不適用）；事前驗證；匯率：美國占淨營收約 59%，本模型以 2026 年平均匯率口徑外推、不另做美元走勢；2026-12-18 EURUSD 1.073 低於指引口徑 1.161＝美元走強，對以歐元報告的淨營收是順風（粗估約 +4～5%：美國占 59% × 美元相對指引基準升值約 8%），若維持，以歐元計的營收與利潤會高於模型；未入模型，屬保守，不列為下檔風險；Tokenomics 自用 AI 讀法 2 與 Wattonomics 對照不適用：Publicis 不自建算力。"
 Rm["A19"] = (f'="合理性關卡（工作單 G3 第 3 條）："&IF({VB("g3_flag")}=1,"觸發，須診斷：","未觸發；")&"DCF 目標價÷現價 "&TEXT({VB("g3_dcf")},"0.00")&"、EV 最小值 "&TEXT({VB("g3_ev")}/1000,"0.0")&" 十億歐元、FY2026 核心淨營收對指引推算區間中點差 "&TEXT({VB("g3_rev")},"0.0%")&"、營業利潤率相對差 "&TEXT({VB("g3_om")},"0.0%")&"、評等 "&{VB("valr")}&"；cm_adj 達 "&TEXT({VB("cm_be")},"0.00")&" 時評等升為買進；恆等式核對皆為 0。"')
 Rm["A20"] = "市場資料日期"
 Rm["A21"] = (f'="現價 "&TEXT({I("px_date")},"yyyy-mm-dd")&" 收盤；無風險利率 "&TEXT({I("rf_date")},"yyyy-mm-dd")&"（與現價日相差 "&TEXT({VB("stale_rf")},"0")&" 個交易日，"&{VB("stale_rf","C")}&"）；同業 P/S 價格日 {PP["as_of"]}（逾期 {PPC["n_stale"]} 家）；無風險利率取 {RFC["source"].split("（")[0]}。2026 上半年（2026-07 公布）與第三季淨營收（2026-10-13 公布）已滾入。"')

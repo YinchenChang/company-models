@@ -26,11 +26,11 @@
   {
    "parent": "營收合計（單一報告分部）",
    "labels": [
-    "Connected Media",
-    "Intelligent Creativity",
-    "Technology",
-    "LiveRamp",
-    "代墊（pass-through）"
+    "營收：Connected Media",
+    "營收：Intelligent Creativity",
+    "營收：Technology",
+    "營收：LiveRamp",
+    "營收：代墊（pass-through）"
    ]
   }
  ],

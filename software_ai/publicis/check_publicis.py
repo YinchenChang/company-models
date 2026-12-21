@@ -63,7 +63,7 @@ emkt = E["px"] * sh
 ewt = emkt / (emkt + E["debt"])
 wacc = ewt * ke + (1 - ewt) * (E["rf"] + E["kd_sp"]) * (1 - E["tax"])
 near(vv("wacc"), wacc, 1e-9, "WACC")
-netcash = E["cash"] - E["debt"] - E["nci"]
+netcash = E["cash"] - E["debt"] - E["nci"] - E["div_h2"] + E["assoc_bs"]   # 7 月發放的 FY2025 股利自 6-30 淨現金扣除；權益法投資加回
 near(vv("netcash"), netcash, 1e-9, "淨現金減非控制權益")
 peers = [V.cell(VR[f"ps{i}"], 2).value for i in range(1, 5)]
 psm = statistics.median(peers) if not E["ps_use_db"] else E["ps_med_db"]
@@ -89,6 +89,11 @@ near(vv("up"), up, 1e-9, "上檔空間")
 tier = "強力買進" if up > 0.5 else "買進" if up > 0.25 else "中立" if up >= -0.25 else "放空" if up >= -0.5 else "強力放空"
 gate = sum(PL.cell(PR["B"]["gate"], c).value for c in range(5, 10))
 near(vv("gate"), gate, 1e-9, "收支關卡 B（FY2026–FY2030 逐年加總）")
+# 收支關卡逐年：FCFF＋現金財務收支×(1−稅率)−股利；現金財務收支＝財務收支＋租賃付款×利息比例（FY2026 另扣回 earn-out 重估與權益法）
+for c in range(5, 10):
+    cf = PL.cell(PR["B"]["oth"], c).value + PL.cell(PR["B"]["lease"], c).value * E["li_pct"] - ((E["eo26"] + E["h1_assoc"]) if c == 5 else 0)
+    near(PL.cell(PR["B"]["cfin"], c).value, cf, 1e-9, f"情境 B 現金財務收支（第 {c} 欄）")
+    near(PL.cell(PR["B"]["gate"], c).value, PL.cell(PR["B"]["fcff"], c).value + cf * (1 - E["tax"]) - E["dps"] * PL.cell(PR["B"]["shs"], c).value, 1e-9, f"情境 B 收支（第 {c} 欄）")
 want = "收支不足" if gate < 0 and tier in ("買進", "強力買進") else tier
 if vv("rec") != want:
     fail.append(f"投資建議 {vv('rec')} 對程式 {want}")
